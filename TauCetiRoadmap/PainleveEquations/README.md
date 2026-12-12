@@ -82,7 +82,7 @@ Construct the category of actual connection-preserving arrows, its isomorphisms,
 - Under the noncritical time change `τ=2t`, the vector field normalized to project to `∂_τ` is one half of the vector field normalized to project to `∂_t`.
 - A fiber product connection can be defined along a ramified time map; this alone asserts neither completeness nor invertibility of its first-jet observation map.
 
-*Needs:* [Smooth bundle and connection foundations](#supplier-smooth) (B1.5; B5.0; B5.2); [Complex manifolds, holomorphic bundles and observations](#supplier-complex) (K1; K3.0; K3.HolomorphicStalk; K3.MeromorphicGermField; K4; K7.1).
+*Needs:* [Smooth bundle and connection foundations](#supplier-smooth) (SmoothBundlesConnections §B1.5, §B5.0, §B5.2); [Complex manifolds, holomorphic bundles and observations](#supplier-complex) (K1; K3.0; K3.HolomorphicStalk; K3.MeromorphicGermField; K4; K7.1).
 
 The construction applies to every submersion and splitting satisfying the stated manifold and regularity hypotheses.
 
@@ -175,7 +175,7 @@ Construct endpoint transport, prove concatenation, reversal and homotopy invaria
 
 In a submersion chart express the horizontal splitting as the graph field f:E×F→(E→L[ℝ]F). Prove that zero curvature gives the native IsFrobeniusIntegrableAt condition. Apply TauCeti.exists_frobenius_flat_coordinate at smooth regularity and transport its actual OpenPartialHomeomorph and inverse back to the manifold. Prove compatibility of these product charts by horizontal uniqueness, then carry out the finite homotopy subdivision and gluing. For the holomorphic category use the local holomorphic solution-family construction of 0.3. The smooth real theorem is a named input; its nonlinear global adapter and all coherence maps are proved here.
 
-*Needs:* Internal: 0.1, 0.2, 0.3; [Covering spaces and universal covers](#supplier-covers) (Stage 0.2–0.4; Stage 1.5; Stage 2.6–2.8); [Smooth bundle and connection foundations](#supplier-smooth) (B1.5; B5.0; B5.2); [Native real Frobenius product coordinates](#supplier-frobenius) (TauCeti.exists_frobenius_flat_coordinate).
+*Needs:* Internal: 0.1, 0.2, 0.3; [Covering spaces and universal covers](#supplier-covers) (Stage 0.2–0.4; Stage 1.5; Stage 2.6–2.8); [Smooth bundle and connection foundations](#supplier-smooth) (SmoothBundlesConnections §B1.5, §B5.0, §B5.2); [Native real Frobenius product coordinates](#supplier-frobenius) (TauCeti.exists_frobenius_flat_coordinate).
 
 Flat-connection and covering theory give the transport and descent theorem. IIS06 gives geometric monodromy applications; the symplectic isomonodromy setting of BOA01 also uses the preservation hypotheses of §0.6.
 
@@ -357,7 +357,7 @@ Use ComplexComparisonPartII C−1.1–C−1.2's single category of complex analy
 
 - For a smooth proper curve family with a nonempty relative marked divisor, prove that the divisor has positive degree on every geometric fiber and is relatively ample. Locally on the Noetherian algebraic base choose a sufficiently positive multiple that is relatively very ample, construct the projective embedding used by the Quot presentations, and record comparisons of the chosen powers and bases of sections by passing to a common positive multiple. The comparison of the resulting moduli presentations is proved after their construction in 1.3. Thus the nonempty marked divisor supplies projectivity and a polarization for the bounded construction.
 
-*Needs:* Internal: 1.1; [Marked-curve charts](#supplier-curves) (ComplexCurveModuli D0.3, D3–D5; SchemeAndStackFoundations 4.15); [Complex manifolds, holomorphic bundles and observations](#supplier-complex) (K1; K3.0; K3.HolomorphicStalk; K3.MeromorphicGermField; K4; K7.1); [Complex analytic spaces and analytification](#supplier-analytic-spaces) (C−1.1–C−1.2; C0.3–C0.5; C0.7; C5.2: ordinary connection comparison prefix); [Fixed-model manifold realization of smooth schemes](#supplier-algebraic-manifolds) (FormalConnectionsOpers §F2.4); [Proper coherent GAGA and direct images](#supplier-coherent-gaga) (C1.9); [Differential operators, principal parts and analytic comparison](#supplier-differential-operators) (C5.1: DifferentialOperatorAnalytification); [Cohomology, duality and curve degree](#supplier-cohomology) (2.2; 2.6; 2.20; 3.3); [Proper coherent direct images and base change](#supplier-proper-cohomology) (Layer C).
+*Needs:* Internal: 1.1; [Marked-curve charts](#supplier-curves) (ComplexCurveModuli §0.3, Layers 3–5; SchemeAndStackFoundations 4.15); [Complex manifolds, holomorphic bundles and observations](#supplier-complex) (ComplexKahlerGeometry Layer 1, §3.1, §3.2, §3.3, Layer 4, §7.1); [Complex analytic spaces and analytification](#supplier-analytic-spaces) (C−1.1–C−1.2; C0.3–C0.5; C0.7; C5.2: ordinary connection comparison prefix); [Fixed-model manifold realization of smooth schemes](#supplier-algebraic-manifolds) (FormalConnectionsOpers §F2.4); [Proper coherent GAGA and direct images](#supplier-coherent-gaga) (ComplexComparisonPartII §C1.9); [Differential operators, principal parts and analytic comparison](#supplier-differential-operators) (ComplexComparisonPartII §C5.1: DifferentialOperatorAnalytification); [Cohomology, duality and curve degree](#supplier-cohomology) (SchemeAndStackFoundations §§2.2, 2.6, 2.20, 3.3); [Proper coherent direct images and base change](#supplier-proper-cohomology) (JacobianChallenge Layer C).
 
 I23 §5 constructs the curve/jet/coefficient time scheme and §§10–11 use it. Construct the rank-one transport with the stated pole, integrability, initial-value and gluing conditions, and prove coordinate descent for the admitted time groupoid.
 
@@ -417,7 +417,7 @@ Build the total Čech complex in sheaves of ℂ-vector spaces, with coherent und
 
 - Construct framed infinitesimal and versal charts from the actual lifting equations and the deformation complex. Prove their tangent, obstruction and lifting comparisons with the bounded GIT moduli construction of 1.3.
 
-*Needs:* Internal: 1.3; [Cohomology, duality and curve degree](#supplier-cohomology) (2.2; 2.6; 2.20; 3.3); [Elementary deformation theory](#supplier-deformation) (4.2–4.6); [Differential operators, principal parts and analytic comparison](#supplier-differential-operators) (C5.1: shared algebraic operators/principal parts; C5.1: DifferentialOperatorAnalytification; C5.1: boundedOperatorHyperGaga); [Proper coherent GAGA and direct images](#supplier-coherent-gaga) (C1.9).
+*Needs:* Internal: 1.3; [Cohomology, duality and curve degree](#supplier-cohomology) (SchemeAndStackFoundations §§2.2, 2.6, 2.20, 3.3); [Elementary deformation theory](#supplier-deformation) (SchemeAndStackFoundations §§4.2–4.6); [Differential operators, principal parts and analytic comparison](#supplier-differential-operators) (ComplexComparisonPartII §C5.1: shared algebraic operators/principal parts; §C5.1: DifferentialOperatorAnalytification; §C5.1: boundedOperatorHyperGaga); [Proper coherent GAGA and direct images](#supplier-coherent-gaga) (ComplexComparisonPartII §C1.9).
 
 I23 §6, (6.9), Proposition 6.3 and §7, Proposition 7.2. Construct the comparison of the specified-determinant fiber with the homotopy fiber of the trace map, including its compatible trace-free complex.
 
@@ -444,7 +444,7 @@ Apply the supplied fppf relative Picard algebraic space to the projective flat f
 
 - Test formal smoothness locally on affine square-zero thickenings T₀↪T with quasi-coherent ideal I. Flatness identifies the ideal of C_T0 in C_T with p*I. Construct the obstruction in H²(C_T0,p*I), the torsor of isomorphism classes of lifts with a specified restriction isomorphism under H¹(C_T0,p*I), and their infinitesimal automorphisms from H⁰. Prove R^q p_*(p*I)=0 for q>1 by proper relative dimension at most one and use the affine base and Leray to obtain H²=0. Compare this calculation on Artinian tests with the supplied framed lifting interface. On general test bases the lifting criterion is local. Use the affine vanishing with the supplied local finite presentation to deduce smoothness. See PICREL tags 0D2C, 0DNI, 0DPJ and 0DPK.
 
-*Needs:* Internal: 1.3, 1.4; [Cohomology, duality and curve degree](#supplier-cohomology) (2.2; 2.6; 2.20; 3.3); [Elementary deformation theory](#supplier-deformation) (4.2–4.6); [Picard over a field and Picard foundations](#supplier-field-picard) (JacobianChallenge Layer D; SchemeAndStackFoundations 1.1, 2.6, 3.4, 4.6, 4.14); [Relative Picard spaces and identity components](#supplier-relative-picard) (ComplexComparisonPartII §C3.2d.2–§C3.2d.3 and §C3.2f.1–§C3.2f.2); [Framed Artinian line-bundle lifts](#supplier-relative-picard) (AlgebraicModuliForArithmeticGeometry §7.3); [Proper coherent direct images and base change](#supplier-proper-cohomology) (Layer C).
+*Needs:* Internal: 1.3, 1.4; [Cohomology, duality and curve degree](#supplier-cohomology) (SchemeAndStackFoundations §§2.2, 2.6, 2.20, 3.3); [Elementary deformation theory](#supplier-deformation) (SchemeAndStackFoundations §§4.2–4.6); [Picard over a field and Picard foundations](#supplier-field-picard) (JacobianChallenge Layer D; SchemeAndStackFoundations §§1.1, 2.6, 3.4, 4.6, 4.14); [Relative Picard spaces and identity components](#supplier-relative-picard) (ComplexComparisonPartII §C3.2d.2–§C3.2d.3 and §C3.2f.1–§C3.2f.2); [Framed Artinian line-bundle lifts](#supplier-relative-picard) (AlgebraicModuliForArithmeticGeometry §7.3); [Proper coherent direct images and base change](#supplier-proper-cohomology) (JacobianChallenge Layer C).
 
 I23 Theorem 7.5 and its determinant-obstruction argument give the unfixed-determinant smoothness theorem. Prove the splitting of the full cone, orthogonality and smoothness of the determinant map to obtain the stated fixed-determinant conclusions.
 
@@ -466,7 +466,7 @@ Construct the finite-flat unfolding, the moduli of simple connections and the un
 - For r = 2, local order 2 and q₁ = 2, the unfolding equation is (z − 2h²)(z − h²). Its fiber at h = 0 is z² and at h = 1 is (z − 2)(z − 1); modulo h² it is again z². Compare the central and pulled-back complexes and forms, including those on the nonreduced polar divisors.
 - For each admitted rank, genus and local model, construct the finite-flat unfolding, both generic comparison maps and the closedness proof from the moduli and deformation data of §§1.3–1.5.
 
-*Needs:* Internal: 1.3, 1.4, 1.5; [Cohomology, duality and curve degree](#supplier-cohomology) (2.2; 2.6; 2.20; 3.3); [Elementary deformation theory](#supplier-deformation) (4.2–4.6); [Algebraic vector bundles and finite locally free sheaves](#supplier-bundles) (L0A–L0C; L1A–L1B; L2A–L2B).
+*Needs:* Internal: 1.3, 1.4, 1.5; [Cohomology, duality and curve degree](#supplier-cohomology) (SchemeAndStackFoundations §§2.2, 2.6, 2.20, 3.3); [Elementary deformation theory](#supplier-deformation) (SchemeAndStackFoundations §§4.2–4.6); [Algebraic vector bundles and finite locally free sheaves](#supplier-bundles) (L0A–L0C; L1A–L1B; L2A–L2B).
 
 I23 Theorem 8.1, Propositions 8.2–8.3 and the complex preceding (8.2). Construct the auxiliary finite-flat family, both deformation-complex comparisons and trace-form descent in this target.
 
@@ -887,7 +887,7 @@ Construct restriction, gluing, gauge-conjugation and change-of-marking functors,
 
 Construct the finite-type framed representation/Stokes varieties and their affine quotients using §1.3, and apply §1.2 analytification and the exponent pullbacks. Use reductive invariant theory at the reductive framing-group stages and explicit descent at the other quotient stages, retaining the local unipotent Stokes groups. Prove root/deck isotopy, ramified descent, stabilizer compatibility, holomorphicity and Hausdorff/local-compactness on every admitted stratum. Express the constructed quotient universal properties using SchemeAndStackFoundations §1.17.
 
-*Needs:* Internal: 1.2, 1.3, 3.2, 4.1; [Quotient predicates](#supplier-quotient-predicates) (1.17); [Covering spaces and universal covers](#supplier-covers) (Stage 0.2–0.4; Stage 1.5; Stage 2.6–2.8); [Smooth bundle and connection foundations](#supplier-smooth) (B1.5; B5.0; B5.2); [Marked-curve charts](#supplier-curves) (ComplexCurveModuli D0.3, D3–D5; SchemeAndStackFoundations 4.15); [Reductive GIT](#supplier-reductive-git).
+*Needs:* Internal: 1.2, 1.3, 3.2, 4.1; [Quotient predicates](#supplier-quotient-predicates) (1.17); [Covering spaces and universal covers](#supplier-covers) (Stage 0.2–0.4; Stage 1.5; Stage 2.6–2.8); [Smooth bundle and connection foundations](#supplier-smooth) (SmoothBundlesConnections §B1.5, §B5.0, §B5.2); [Marked-curve charts](#supplier-curves) (ComplexCurveModuli §0.3, Layers 3–5; SchemeAndStackFoundations 4.15); [Reductive GIT](#supplier-reductive-git).
 
 ### 4.3 Riemann–Hilbert and compatibility on the whole phase space
 
@@ -1070,7 +1070,7 @@ Construct R_∂, R_∂^⊥ and δ inside Pic(S), their pairings with the declare
 
 For the possibly nonreduced anticanonical Y, verify projectivity, flatness and finite presentation for the admitted family and prove the universal-functions condition. Apply the supplied relative Picard space and identity-component criterion with the affine H² vanishing and dimension calculation of §1.5. Compute the identity component with normalization, units and successive nilpotent-thickening exact sequences, and prove the additive-group comparison defining additive type. Construct Θ(−log D) as derivations preserving the reduced-boundary ideal, with D=Yred SNC; multiplicities belong to Y, not to the SNC predicate. Prove the relative Picard lattice/intersection and deformation comparisons on the actual surface family. SchemeAndStackFoundations §5.9 supplies intersection pairings for surfaces over fields or arithmetic surfaces. Construct the family comparison over the admitted bases using these pairings and the supplied relative Picard space.
 
-*Needs:* Internal: 1.5; [Relative Picard spaces and identity components](#supplier-relative-picard) (ComplexComparisonPartII §C3.2d.2–§C3.2d.3 and §C3.2f.1–§C3.2f.2); [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (3.4; 4.11; 4.17; 5.9–5.10); [Algebraic vector bundles and finite locally free sheaves](#supplier-bundles) (L0A–L0C; L1A–L1B; L2A–L2B).
+*Needs:* Internal: 1.5; [Relative Picard spaces and identity components](#supplier-relative-picard) (ComplexComparisonPartII §C3.2d.2–§C3.2d.3 and §C3.2f.1–§C3.2f.2); [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (SchemeAndStackFoundations §3.4, §4.11, §4.17, §5.9, §5.10); [Algebraic vector bundles and finite locally free sheaves](#supplier-bundles) (L0A–L0C; L1A–L1B; L2A–L2B).
 
 ### 5.2 PVI compactification and the boundary classification
 
@@ -1084,7 +1084,7 @@ Classify the eight affine boundary diagrams of additive pairs in §5.1 using STT
 - Compare the complement of det φ = 0 with the stable connection family, including the PVI exceptional curves.
 - Check the pole multiplicities of the rational two-form against Y, including components of multiplicity greater than one.
 
-*Needs:* Internal: 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 5.1; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (3.4; 4.11; 4.17; 5.9–5.10); [Quot/Hilbert and parameter schemes](#supplier-quot) (4.14).
+*Needs:* Internal: 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 5.1; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (SchemeAndStackFoundations §3.4, §4.11, §4.17, §5.9, §5.10); [Quot/Hilbert and parameter schemes](#supplier-quot) (4.14).
 
 ### 5.3 The boundary deformation space and time direction
 
@@ -1104,7 +1104,7 @@ Construct the first boundary-layer line, its injection into supported cohomology
 
 Use SchemeAndStackFoundations 2.6 and 2.7 for quasi-coherent and supported cohomology, the localization exact sequence, and the Noetherian colimit-of-Ext comparison. Use JacobianChallenge Layer C for coherent proper pushforwards and its separately stated base-change criteria. For the family of logarithmic surfaces, construct F and N_D as sheaves, the first boundary-layer injection and its connecting-map/intersection-matrix comparison. Prove the properness, coefficient flatness and cohomology/base-change hypotheses that make the relative H0(D,F tensor N_D) invertible, and prove arbitrary base-change compatibility through the finite-projective complex or the precise surjectivity criterion, including over nonreduced bases. Compare this line with the Kodaira–Spencer time line through its injection into supported H1_D.
 
-*Needs:* Internal: 3.9, 3.10, 3.11, 3.12, 5.1, 5.2; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (3.4; 4.11; 4.17; 5.9–5.10); [Cohomology, duality and curve degree](#supplier-cohomology) (2.2; 2.6; 2.20; 3.3); [Elementary deformation theory](#supplier-deformation) (4.2–4.6); [Proper coherent direct images and base change](#supplier-proper-cohomology) (Layer C).
+*Needs:* Internal: 3.9, 3.10, 3.11, 3.12, 5.1, 5.2; [Cohomology with supports](#supplier-supports) (SchemeAndStackFoundations §2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (SchemeAndStackFoundations §§3.4, 4.11, 4.17, 5.9–5.10); [Cohomology, duality and curve degree](#supplier-cohomology) (SchemeAndStackFoundations §§2.2, 2.6, 2.20, 3.3); [Elementary deformation theory](#supplier-deformation) (SchemeAndStackFoundations §§4.2–4.6); [Proper coherent direct images and base change](#supplier-proper-cohomology) (JacobianChallenge Layer C).
 
 #### Examples
 
@@ -1145,7 +1145,7 @@ Construct the profile-specific symmetry root data in R_∂^⊥, the marked-pair 
 - A reflection squared must give the original marked family with its comparison arrow, not merely the same boundary diagram.
 - A birational formula with a pole on an invariant curve is not an automorphism of that curve until a regular extension is proved.
 
-*Needs:* Internal: 3.6, 3.7, 3.12, 5.1, 5.2, 5.3, 5.4; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (3.4; 4.11; 4.17; 5.9–5.10).
+*Needs:* Internal: 3.6, 3.7, 3.12, 5.1, 5.2, 5.3, 5.4; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (SchemeAndStackFoundations §3.4, §4.11, §4.17, §5.9, §5.10).
 
 ### 5.6 Invariant rational curves and Riccati dynamics
 
@@ -1164,7 +1164,7 @@ Construct restriction of h to the invariant curve family and prove that its proj
 - A family of curves can be permuted by continuation around the time base; a local invariant curve does not automatically give a globally labeled subfamily.
 - A rational solution need not lie on a Riccati curve; ST04 §6.2 supplies this distinction. The classification above concerns interior nodal curves and their invariant Riccati dynamics.
 
-*Needs:* Internal: 3.9, 3.10, 3.11, 3.12, 5.1, 5.2, 5.3, 5.4, 5.5; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (3.4; 4.11; 4.17; 5.9–5.10); [Quot/Hilbert and parameter schemes](#supplier-quot) (4.14); [Complex manifolds, holomorphic bundles and observations](#supplier-complex) (K1; K3.0; K3.HolomorphicStalk; K3.MeromorphicGermField; K4; K7.1).
+*Needs:* Internal: 3.9, 3.10, 3.11, 3.12, 5.1, 5.2, 5.3, 5.4, 5.5; [Cohomology with supports](#supplier-supports) (2.7); [Divisors, modifications and surface intersections](#supplier-surfaces) (SchemeAndStackFoundations §3.4, §4.11, §4.17, §5.9, §5.10); [Quot/Hilbert and parameter schemes](#supplier-quot) (4.14); [Complex manifolds, holomorphic bundles and observations](#supplier-complex) (K1; K3.0; K3.HolomorphicStalk; K3.MeromorphicGermField; K4; K7.1).
 
 ### Examples
 
@@ -1241,7 +1241,7 @@ Construct RHP marking charts and the operator-family functor from their connecti
 
 For the initial closed-contour model construct the actual Hardy/Toeplitz comparison and apply T1–T3 to its continuous invertible matrix symbol. Verify zero determinant winding and holomorphic dependence. Prove normalized solvability equivalent to invertibility through the reconstruction map. Zero Fredholm index alone is insufficient for matrix symbols. Sectorial, resonant and ramified models require the separate comparisons specified in this target.
 
-*Needs:* Internal: 3.1, 3.5, 3.6, 3.9, 4.1, 4.2, 4.3, 6.2, 1.2; [Cohomology, duality and curve degree](#supplier-cohomology) (2.2; 2.6; 2.20; 3.3); [Elementary deformation theory](#supplier-deformation) (4.2–4.6); [Stacks, inertia and restricted coarse-space criteria](#supplier-stacks) (1.18–1.23); [Trace-class ideal carrier](#supplier-trace-ideal) (OI-B01–OI-B19; OI-B23; OI-B29–OI-B30); [Matrix-symbol Toeplitz index](#supplier-toeplitz) (T1–T3); [Generic trace-class determinant](#supplier-trace-determinant) (8.3, generic operator-theory prefix).
+*Needs:* Internal: 3.1, 3.5, 3.6, 3.9, 4.1, 4.2, 4.3, 6.2, 1.2; [Cohomology, duality and curve degree](#supplier-cohomology) (SchemeAndStackFoundations §§2.2, 2.6, 2.20, 3.3); [Elementary deformation theory](#supplier-deformation) (SchemeAndStackFoundations §§4.2–4.6); [Stacks, inertia and restricted coarse-space criteria](#supplier-stacks) (SchemeAndStackFoundations §§1.18–1.23); [Trace-class ideal carrier](#supplier-trace-ideal) (OI-B01–OI-B19; OI-B23; OI-B29–OI-B30); [Matrix-symbol Toeplitz index](#supplier-toeplitz) (T1–T3); [Generic trace-class determinant](#supplier-trace-determinant) (RandomMatrices §8.3, generic operator-theory prefix).
 
 ### 6.4 The tau divisor and variational formulas
 

@@ -235,7 +235,7 @@ Proving only an algebraic bijection of untopologized homomorphisms would miss
 the analytic map. Naturality uses the marked-untilt slice equivalence; it is
 proved before the affinoid calculation is glued into a `v`-sheaf isomorphism.
 
-### The bounded Witt–theta correspondence
+### F1.1 The bounded Witt–theta correspondence
 
 Prove the bounded Witt–`θ` correspondence: Let `T=Spa(A,A^+)` be a characteristic-`p` affinoid perfectoid test space with marked `ℚ_p`-untilt `T^♯=Spa(A^♯,A^{♯,+})`. Continuous bounded maps `W(O_F)→A^{♯,+}` whose `[ϖ]` image is a unit of `A^♯` are naturally in bijection with continuous bounded maps `O_F→A^+` whose `ϖ` image is a unit of `A`. In the forward construction from `f`, the map is `θ_{A^♯} ∘ W(f)`, using the marking `A^+ ≅ (A^{♯,+})^♭`. Both sides require the specified `(p,[ϖ])`-adic/source and untilt-plus topologies. The inverse uses compatible `p`-power roots and reduction modulo `p`; it is not an assertion about all algebraic ring homomorphisms.
 
@@ -247,11 +247,11 @@ Checks: The map on `[x]` is `f(x)^♯`, not an additive sharp map. Invertibility
 
 (FS II.1.2, p.49; II.1.17, p.55.)
 
-### The affinoid untilt-product bijection
+### F1.2 The affinoid untilt-product bijection
 
 Construct the affinoid untilt-product bijection. For every affinoid characteristic-`p` perfectoid `T`, construct `α_T:Y^◇(T) ≃ Hom_Perf(T,S) × Spd(ℚ_p)(T)`. The forward map sends the isomorphism class of `((T^♯,ι),h:T^♯→Y)` to (the tilted `O_F`-map recovered by the bounded Witt–`θ` correspondence, `(T^♯,ι)` with its induced `ℚ_p` structure). The inverse composes `W(f)` with `θ` and factors through the actual open `Y`. This respects isomorphisms of marked untilts.
 
-*Needs:* F1, the bounded Witt–`θ` correspondence; DiamondsAndVStacks, Layer D6 (spd of a tate pair); DiamondsAndVStacks, Layer D6 (gluing and the diamond functor); PerfectoidSpaces, §P1.22 (marked untilt).
+*Needs:* §F1.1; DiamondsAndVStacks, Layer D6 (spd of a tate pair); DiamondsAndVStacks, Layer D6 (gluing and the diamond functor); PerfectoidSpaces, §P1.22 (marked untilt).
 
 Construct the two functions from the preceding theorem; retain the untilt marking throughout. Use equality of bounded ring maps and the supplier’s morphism/affinoid dictionary to verify both composites.
 
@@ -277,11 +277,11 @@ The API is used by FS II.1.2 and II.1.17 to build the fixed-field product formul
   multiplicativity of `f` and sharp, together with the marked values, gives
   `(p^{1/p^{m+1}})^p=p^{1/p^m}` in the target.
 
-### Restriction and naturality of the point bijections
+### F1.3 Restriction and naturality of the point bijections
 
 Prove naturality of the point bijections: For every morphism `g:T′→T` of characteristic-`p` perfectoid test spaces, `α_T′(g^*z)=(f∘g,g^*u)` when `α_T(z)=(f,u)`. This includes rational restrictions and arbitrary test spaces after gluing. Untilts are pulled back in the perfectoid slice category, with the induced marking. The affinoid formulas agree on overlaps and are invariant under isomorphic presentations of the untilt.
 
-*Needs:* F1, the affinoid untilt-product bijection; PerfectoidSpaces, §P2.12 (tilting slice equivalence); PerfectoidSpaces, §P2.11 (perfectoid spaces and glued tilting); DiamondsAndVStacks, Layer D6 (untilt descent along v covers).
+*Needs:* §F1.2; PerfectoidSpaces, §P2.12 (tilting slice equivalence); PerfectoidSpaces, §P2.11 (perfectoid spaces and glued tilting); DiamondsAndVStacks, Layer D6 (untilt descent along v covers).
 
 Use functoriality of Witt maps and `θ` in the plus-ring dictionary. Pull back the marked untilt via the supplier slice equivalence; do not assert arbitrary adic fibre products are perfectoid. Check on affinoid covers of both tests, then apply sheaf descent to equality of maps.
 
@@ -289,11 +289,11 @@ Checks: Restriction to a rational subspace commutes with both directions.
 
 (FS II.1.2, p.49; II.1.17, p.55.)
 
-### The fixed-field diamond product isomorphism
+### F1.4 The fixed-field diamond product isomorphism
 
 Construct the diamond product isomorphism. Glue the `α_T` into a natural isomorphism of `v`-sheaves `α_F:Y^◇ ≅ S × Spd(ℚ_p)`, and regard it as an isomorphism of locally spatial diamonds. Its component on an arbitrary `T` is obtained by affinoid restriction and gluing of the bounded formulas. The locally spatial structures are those supplied by D6 and the representable/`Spd` factors.
 
-*Needs:* F1, naturality of the point bijections; DiamondsAndVStacks, Layer D6 (etale site comparison); DiamondsAndVStacks, Layer D6 (spd is a spatial diamond).
+*Needs:* §F1.3; DiamondsAndVStacks, Layer D6 (etale site comparison); DiamondsAndVStacks, Layer D6 (spd is a spatial diamond).
 
 Natural inverse point bijections give a natural isomorphism on an affinoid basis. Use the supplied `v`-sheaf property on both sides to extend the isomorphism; apply Yoneda, then retain the supplied local spatiality.
 
@@ -314,11 +314,11 @@ The API is used by FS II.1.17 to identify the generic period domain as the produ
 - Rational restriction (compatibility): Restricting a test `T` to a rational open gives the restriction of `α_T`, with the same untilt and tilted base map.
 - Both factors (characterisation): For two points with the same `ℚ_p`-untilt, equality of their images under `α_T` holds exactly when their maps to `S` agree; forgetting the first factor is not injective in general.
 
-### Structural projection and field-map naturality
+### F1.5 Structural projection and field-map naturality
 
 Prove projection and field-map naturality: The `α_F` diagram commutes over `Spd ℚ_p`. Let `F′` also be a complete rank-one characteristic-`p` perfectoid field with valuation ring `O_F′`, using the same prime `p`. For a continuous isometric field embedding `F→F′` carrying `O_F` into `O_F′`, the induced maps `S′→S` and `Y_F′→Y_F` satisfy `α_F ∘ (Y_F′→Y_F)^◇ = ((S′→S)×id) ∘ α_F′`. The same statement holds for continuous bounded field maps with the corresponding admissible topology and plus-ring hypotheses. Choice transport intertwines these diagrams.
 
-*Needs:* F1, the diamond product isomorphism; AdicSpaces §6.4 (canonical choice transport); F1, the bounded Witt–`θ` correspondence.
+*Needs:* §§F1.1, F1.4; AdicSpaces §6.4 (canonical choice transport).
 
 Prove the structural projection formula affinoid-locally by retaining the untilt structure in both directions. Use `θ` naturality and `W(f′∘f)=W(f′)∘W(f)`, then glue.
 
@@ -346,11 +346,11 @@ preserves all colimits. The product action is Frobenius on `S` with identity on
 `Spd ℚ_p`. Local spatiality comes from D6, and qcqs has its own finite-overlap
 argument from bounded-radius windows.
 
-### Equivariance for the chosen Frobenius generator
+### F2.1 Equivariance for the chosen Frobenius generator
 
 Prove Frobenius equivariance: With `φ_Y` induced contravariantly by Witt Frobenius and `φ_S` induced by `x↦x^p`, `α_F ∘ φ_Y^◇ = (φ_S×id) ∘ α_F`. On an affinoid point represented by `θ_u ∘ W(f)`, postcomposition with `φ_Y` changes `f` to `f∘Frob_O_F`, while retaining `u`. The radius `κ=log|[ϖ]|/log|p|`, evaluated on the unique rank-one generalization of an analytic point, satisfies `κ(φ_Y x)=p·κ(x)`.
 
-*Needs:* F1, the diamond product isomorphism; F1, the bounded Witt–`θ` correspondence; AdicSpaces, Layer 6; Mathlib `WittVector.frobeniusEquiv`.
+*Needs:* §§F1.1, F1.4; AdicSpaces, Layer 6; Mathlib `WittVector.frobeniusEquiv`.
 
 Evaluate the composed ring map on `[a]`, where Witt Frobenius sends `[a]` to `[a^p]` and fixes `p`. Use the marked-untilt formula to identify the first factor, and the AdicSpaces construction’s valuation precomposition convention to compute the radius. Check the positive generator before extending to its integer powers.
 
@@ -358,7 +358,7 @@ Checks: For `ϖ`, the value is `f(ϖ^p)^♯`, not `f(ϖ^(1/p))^♯`. The `Spd �
 
 (FS II.1.16–17, pp.54–55.)
 
-### The adic Frobenius graph relation
+### F2.2 The adic Frobenius graph relation
 
 Prove the adic Frobenius graph relation: The map `⨿_{n∈ℤ}Y → Y×_X Y`, on the `n`-th component `y↦(y,φ_Y^n(y))`, is an isomorphism in the analytic Yoneda-adic category. Locally on both factors it is the coproduct of the actual graph isomorphisms between wandering charts. The cocycle composition is addition of integer exponents.
 
@@ -370,11 +370,11 @@ Checks: The `n=0` summand is the diagonal. Composing the `n` and `m` graphs give
 
 (FS II.1.16–17, pp.54–55; SW Lecture 13, Definition 13.5.1, p.112.)
 
-### The diamond Frobenius graph relation
+### F2.3 The diamond Frobenius graph relation
 
 Prove the diamond Frobenius graph relation: The same graph maps give an isomorphism `⨿_ℤ Y^◇ ≅ Y^◇×_{X^◇}Y^◇` of `v`-sheaves. Source and target are `(y,n)↦y` and `(y,n)↦φ_Y^{◇,n}(y)`; the diagonal, inverse and composition have labels `0,−n,n+m`.
 
-*Needs:* F2, the adic Frobenius graph relation; DiamondsAndVStacks, Layer D6 (gluing and the diamond functor).
+*Needs:* §F2.2; DiamondsAndVStacks, Layer D6 (gluing and the diamond functor).
 
 Apply D6’s fibre-product and open-restriction comparisons on every wandering-chart pullback. Identify a disjoint union via the locally constant component label on tests, then glue. This argument proves this coproduct comparison locally; it uses no unrestricted colimit-preservation claim.
 
@@ -382,7 +382,7 @@ Checks: A nonconnected test may have a locally constant integer label, rather th
 
 (FS II.1.16–17, pp.54–55.)
 
-### The local-isomorphism cover of the curve diamond
+### F2.4 The local-isomorphism cover of the curve diamond
 
 Prove the local-isomorphism cover: `q^◇:Y^◇→X^◇` is a surjective étale morphism and hence a cover for the `v`-topology. It restricts to isomorphisms `U_n^◇→q(U_n)^◇` and `V_n^◇→q(V_n)^◇`; `q(U₀)^◇` and `q(V₀)^◇` cover `X^◇`.
 
@@ -394,11 +394,11 @@ Checks: The images `q(U₀)^◇` and `q(V₀)^◇` cover `X^◇` (underlying cov
 
 (FS II.1.16–17, pp.54–55.)
 
-### Effectiveness of the fixed-field quotient sheaf
+### F2.5 Effectiveness of the fixed-field quotient sheaf
 
 Prove effectiveness of the quotient sheaf: `q^◇` is the effective quotient of the Frobenius graph relation: for every `v`-sheaf `Z`, composition with `q^◇` identifies `Hom(X^◇,Z)` with the morphisms `h:Y^◇→Z` such that `h∘φ_Y^◇=h`. The quotient is the sheaf quotient; an arbitrary pointwise orbit presheaf need not satisfy this universal property before sheafification.
 
-*Needs:* F2, the diamond Frobenius graph relation; F2, the local-isomorphism cover; DiamondsAndVStacks, §D0.26 (groupoid quotients and two fibre products); DiamondsAndVStacks, §D4.3 (atlas characterisation of diamonds).
+*Needs:* §§F2.3, F2.4; DiamondsAndVStacks, §D0.26 (groupoid quotients and two fibre products); DiamondsAndVStacks, §D4.3 (atlas characterisation of diamonds).
 
 Use effective epimorphism descent in the `v`-sheaf topos for `q^◇`. Its Cech relation is the preceding graph relation. Descent on all graph components is exactly invariance under the generator.
 
@@ -406,11 +406,11 @@ Checks: Invariant maps descend uniquely as morphisms of sheaves. Local integer l
 
 (FS II.1.16–17, pp.54–55.)
 
-### The fixed-field quotient comparison
+### F2.6 The fixed-field quotient comparison
 
 Construct the quotient comparison. Construct `β_F:X^◇ ≅ (S×Spd(ℚ_p))/(φ_S^ℤ×id)` as the unique isomorphism induced by `α_F` between the two effective quotient sheaves. If `π:S×Spd(ℚ_p)→Q_F` is the quotient map, `β_F∘q^◇=π∘α_F`. The action is on `S`; `Q_F` is an imported quotient sheaf, not a newly defined curve carrier.
 
-*Needs:* F2, Frobenius equivariance; F2, effectiveness of the quotient sheaf; DiamondsAndVStacks, §D0.26 (groupoid quotients and two fibre products).
+*Needs:* §§F2.1, F2.5; DiamondsAndVStacks, §D0.26 (groupoid quotients and two fibre products).
 
 Use equivariance to descend `π∘α_F`; descend `α_F` inverse in the reverse direction. Check both composites after the respective covers and use uniqueness of effective descent.
 
@@ -430,11 +430,11 @@ The API is used by FS II.1.17 to describe the diamond of the existing curve; F3 
 - Positive generator (compatibility): Under `β_F`, the `q`-relation for `φ_Y` maps to the `φ_S` graph, with the `ℚ_p` factor fixed.
 - Locally constant labels (characterisation): A locally constant integer shift on a disjoint union of test spaces gives equal quotient sections; a construction quotienting only by a single global integer fails this test.
 
-### Local spatiality, qcqs and independence of choices
+### F2.7 Local spatiality, qcqs and independence of choices
 
 Prove local spatiality, qcqs and choice independence: `X^◇` and `Q_F` are locally spatial and qcqs. Their underlying spaces agree with the adic quotient. Prove qcqs from the finite affinoid cover `q(U₀),q(V₀)` and quasi-compact intersections computed by finitely many translates between bounded-radius intervals. `β_F` is compatible with the AdicSpaces construction’s `ϖ`-change isomorphisms and independent of wandering-window choices.
 
-*Needs:* F2, the quotient comparison; AdicSpaces §6.4 (canonical choice transport); F2, the adic Frobenius graph relation; DiamondsAndVStacks, Layer D6 (etale site comparison); AdicSpaces, Layer 6.
+*Needs:* §§F2.2, F2.6; AdicSpaces §6.4 (canonical choice transport); DiamondsAndVStacks, Layer D6 (etale site comparison); AdicSpaces, Layer 6.
 
 Use D6 for local spatiality and the topology comparison. For any two bounded-radius windows only finitely many `φ`-translates can meet; overlaps are finite unions of rational interval intersections and hence quasi-compact. Transfer the two-chart qcqs proof. Compare two `β` maps after `q`, where the bounded point formula is choice independent, and use uniqueness.
 
@@ -464,7 +464,7 @@ This stage is the geometric endpoint of viewing the AdicSpaces construction's cu
 
 Prove chart restriction of the site equivalence: For each wandering chart `W⊂Y` on which `q` is an isomorphism onto an open of `X`, the restriction/pullback functors on the two étale sites commute with `η` through the D6 open comparison and `α_F`. The induced square is a natural isomorphism, coherent for nested charts and for overlaps. Under `β_F` it is the restriction of the quotient presentation.
 
-*Needs:* DiamondsAndVStacks §D6.5 (the étale-site comparison); F2, the quotient comparison; DiamondsAndVStacks, Layer D6 (gluing and the diamond functor).
+*Needs:* DiamondsAndVStacks §D6.5 (the étale-site comparison); §F2.6; DiamondsAndVStacks, Layer D6 (gluing and the diamond functor).
 
 Compute on an étale object by the fibre-product comparison. Use D6 functoriality for inclusions and the defining `β` square to identify restriction on all overlaps; coherence follows from the same canonical product comparison.
 
@@ -476,7 +476,7 @@ Checks: Restricting twice along nested rational charts agrees with direct restri
 
 Construct Frobenius descent of étale sheaves. For any coefficient category for which étale sheaf descent is defined (in particular sets and modules over a discrete commutative ring), construct the equivalence between sheaves on `X^◇_et` and pairs `(M,c)` with `M` a sheaf on `Y^◇_et` and `c:φ_Y^{◇,*}M≅M`. The induced `c_n:φ_Y^{◇,n,*}M≅M` satisfy `c₀=id` and `c_{m+n}=c_n∘φ^{n,*}(c_m)`, with the chosen pullback associators. Morphisms intertwine `c`. Use D0’s graph-relation Cech descent category, specialized to the étale-sheaf pseudofunctor specified above. Its quotient-stack API alone does not establish that the étale-sheaf pseudofunctor is a stack.
 
-*Needs:* F2, the diamond Frobenius graph relation; F2, the local-isomorphism cover; F3, chart restriction of the site equivalence; DiamondsAndVStacks, §D0.26 (groupoid quotients and two fibre products); Mathlib `CategoryTheory.Equivalence`.
+*Needs:* §§F2.3, F2.4; F3, chart restriction of the site equivalence; DiamondsAndVStacks, §D0.26 (groupoid quotients and two fibre products); Mathlib `CategoryTheory.Equivalence`.
 
 Establish étale sheaf descent along the surjective étale map `q^◇`. Identify the Cech relation by its integer-indexed graphs, with composition `n+m`. Recover all `c_n` from the generator and inverse. Transport to the product description through `α_F`, where pullback is on the `S` factor.
 
@@ -541,7 +541,7 @@ repeated on rational affinoids. Berkeley 5.3.9 expressly warns that closedness
 of the original global ideal need not survive such restriction. The boundary theorem, its finite-root approximation and its geometric-fiber
 passage are the substantive input to the norm estimate below.
 
-### Analytic Cartier ideals and their closedness criterion
+### F4.1 Analytic Cartier ideals and their closedness criterion
 
 Define an analytic Cartier ideal on a uniform analytic adic space `Z` as an ideal
 subsheaf of `O_Z` that is locally free of rank one; call it closed Cartier when
@@ -581,11 +581,11 @@ rational restriction (SW Remark 5.3.9, p.40).
 
 *Needs:* F0; AdicSpacesPartII §R0.8.
 
-### Sections and marked `Q_p`-untilts
+### F4.2 Sections and marked `Q_p`-untilts
 
 Construct the section–untilt bijection. Construct the natural bijection between sections of `Y^◇→S`, morphisms `S→Spd ℚ_p`, and isomorphism classes of marked `ℚ_p`-untilts `(S^♯,ι)`. A section corresponding to `u` is `α_F` inverse composed with the graph `(id_S,u)`. The projection `Y^◇→S` is available here; no structural map `X^◇→S` is asserted.
 
-*Needs:* F1, the diamond product isomorphism; PerfectoidSpaces, §P1.22 (marked untilt); PerfectoidSpaces, §P1.21 (untilts classified by primitive ideals); PerfectoidSpaces, §P1.16 (primitive degree one ideals).
+*Needs:* §F1.4; PerfectoidSpaces, §P1.22 (marked untilt); PerfectoidSpaces, §P1.21 (untilts classified by primitive ideals); PerfectoidSpaces, §P1.16 (primitive degree one ideals).
 
 Use the product isomorphism and the ordinary graph/section universal property. Use the imported definition and classification of marked untilts to identify the second set. Do not re-prove the primitive-kernel classification here.
 
@@ -605,11 +605,11 @@ The API is used by FS II.1.18 to provide the map of the untilt into the generic 
 - Marking (characterisation): Replacing `u` by `u∘φ_S` replaces the second coordinate of the section by `u∘φ_S`; both first projections remain `id_S`. The section bijection retains this marking data before quotienting.
 - Characteristic-`p` exclusion (non-example): The characteristic-`p` untilt `S` with `p=0` gives no element of `Spd ℚ_p` and hence no section in this bijection.
 
-### The primitive equation on the imported domain
+### F4.3 The primitive equation on the imported domain
 
 Prove the primitive equation: For a marked `ℚ_p`-untilt of `S`, import the surjective bounded `θ:W(O_F)→O_{F^♯}` and principal primitive kernel. After choosing a suitable pseudouniformizer `ϖ` with `ϖ^♯` dividing `p`, choose `a∈W(O_F)` with `θ(a)=p/ϖ^♯` and use a primitive generator `ξ=p−a[ϖ]`, up to an allowed unit multiple. The `θ` map induces `i:S^♯→Y` because `p` and `θ([ϖ])` are units in `F^♯`. This statement specifies the equation and map, not yet a closed Cartier divisor.
 
-*Needs:* F4, the section–untilt bijection; F1, the bounded Witt–`θ` correspondence; PerfectoidSpaces, §P1.18 (fontaine theta and primitive kernel).
+*Needs:* §§F1.1, F4.2; PerfectoidSpaces, §P1.18 (fontaine theta and primitive kernel); AdicSpaces §6.4 (canonical choice transport).
 
 Use the imported primitive-kernel theorem and `θ` surjectivity to choose `a`; verify the prescribed primitive generator and equality of its ideal with `ker θ`. Apply the actual open-locus factorization. Transport to any original `ϖ` by AdicSpaces §6.4 choice transport.
 
@@ -617,7 +617,7 @@ Checks: For any commutative ring `B` and unit `u∈B`, `(u ξ)=(ξ)` as embedded
 
 (FS II.1.4, pp.49–50; II.1.18, p.55.)
 
-### The split root-extension frame on fixed-field annuli
+### F4.4 The split root-extension frame on fixed-field annuli
 
 Prove the split root-extension frame: Let `K_∞` be the completion of `ℚ_p(p^{1/p^∞})` with compatible roots `p_m^p=p_{m−1}`. For each imported rational period annulus `B^I`, form `B̃^I=B^I ⊗̂_{ℚ_p} K_∞` with the R0.3 completed tensor topology and the integral closure of the base-changed plus ring. The inclusion `B^I→B̃^I` has a continuous `B^I`-linear retraction induced by the coefficient retraction of `K_∞` onto `ℚ_p`. It is a closed topological embedding, compatible with rational restrictions. This is ordinary completed base extension; no uniform completion is inserted.
 
@@ -629,11 +629,11 @@ Checks: The retraction sends 1 to 1. On a pure tensor `b⊗x` it is `b·σ(x)`, 
 
 (FS Proof of II.1.1, p.48.)
 
-### Perfectoid root annuli and their tilt coordinates
+### F4.5 Perfectoid root annuli and their tilt coordinates
 
 Prove that the root annuli are perfectoid: On the `n=1` integral chart of the auxiliary analytic domain `D([ϖ])`, put `C=W(O_F)⊗_{ℤ_p}O_{K_∞}` using the algebraic tensor product. Take compatible `v_m=[ϖ^{1/p^m}]`, and form the subring `C[s_m:m≥0]` of `C[1/[ϖ]]`, where `s_m=p_m/v_m`, so `s_{m+1}^p=s_m`. Let `A₀^+` be its `[ϖ]`-adic completion and `A=A₀^+[1/[ϖ]]`. Identify `A`, with its integral-closure plus ring, with the completed scalar extension of the actual `n=1` auxiliary chart, using the ring-of-definition topology. Establish `[ϖ]`-torsion freeness and the integral perfectoid criterion, then `A` is perfectoid. Its tilt is the chart `F⟨t₁^{1/p^∞}⟩` with `t₁^♯=p/[ϖ]`; the coordinate in the perfect open disc is `t=ϖ·t₁`, so the chart is `|t|≤|ϖ|≠0`. Rational subannuli of this chart, and their Frobenius translates, which together cover `Y`, inherit this perfectoid frame. The roots are quotients of compatible roots, not arbitrarily chosen roots with missing relations.
 
-*Needs:* F4, the split root-extension frame; PerfectoidSpaces, §P1.20 (perfectoid tate ring from integral perfectoid); PerfectoidSpaces, §P2.3 (rational localization of perfectoid affinoids); PerfectoidSpaces, §P2.2 (tilting homeomorphism and rational subsets); PerfectoidSpaces §P1.24 (integral Frobenius criterion).
+*Needs:* §F4.4; PerfectoidSpaces, §P1.20 (perfectoid tate ring from integral perfectoid); PerfectoidSpaces, §P2.3 (rational localization of perfectoid affinoids); PerfectoidSpaces, §P2.2 (tilting homeomorphism and rational subsets); PerfectoidSpaces §P1.24 (integral Frobenius criterion).
 
 Use the algebraic tensor and the explicit `[ϖ]`-adic ring of definition to construct the auxiliary scalar extension and its comparison with the actual chart; the integral map `ℤ_p→W(O_F)` is not an adic scalar map for R0.3. The separate generic `ℚ_p` base extension remains that of the split root-extension frame. Compute the quotients `A₀^+/(π)` and `A₀^+/(π^p)`, with `π=v₁`, using compatible relations `p_m=v_m s_m` as in FS II.1.1. Verify the nonzerodivisor and Frobenius quotient criterion using PerfectoidSpaces §P1.24 with `π=v₁` and its integral/Tate dictionary. Use the root `π=v₁` as pseudouniformizer: `π^p=[ϖ]` divides `p` by the `s₀` relation; do not require `[ϖ]^p` to divide `p`. Identify the tilt coordinate and its sharp image, then rationally localize to the generic annuli. Use only the auxiliary frame, not a reconstruction of the AdicSpaces construction’s sheafiness or the general relative curve.
 
@@ -654,11 +654,11 @@ Dropping the unit condition on `v_m` fails: in
 `ℤ/4`, take `p_m=v_m=0` and `s_m=2` for every `m`; the product equation `2·0=0`
 and the power equations `0²=0` hold, but `2²=0≠2`. The actual period chart inverts its denominator.
 
-### The boundary supremum on an untilt neighborhood
+### F4.6 The boundary supremum on an untilt neighborhood
 
 Prove the boundary supremum: For a sufficiently small affinoid neighborhood `U_n={|ξ|≤|[ϖ]|^n}` of the untilt locus, normalize rank-one residue norms by `|[ϖ]|=p⁻¹`. For every `b∈O(U_n)`, the spectral supremum norm equals its supremum over boundary points where `|ξ|=|[ϖ]|^n`. The same norm detection holds after the split root extension. Geometric-fiber reduction, tilting and approximation by finite root levels must preserve this equality. The required classical one-variable input is the maximum-modulus boundary theorem for affinoid subdomains of the open disc without isolated components. Proving that input and its approximation and fiber passages is part of this target.
 
-*Needs:* F4, the perfectoid root annuli; PerfectoidSpaces, §P1.7 (spectral norm under sharp); PerfectoidSpaces, §P1.3 (spectral gauge); PerfectoidSpaces, §P2.2 (tilting homeomorphism and rational subsets).
+*Needs:* §F4.5; PerfectoidSpaces, §P1.7 (spectral norm under sharp); PerfectoidSpaces, §P1.3 (spectral gauge); PerfectoidSpaces, §P2.2 (tilting homeomorphism and rational subsets).
 
 Reduce rank-one points to complete algebraically closed residue-field fibers. After root extension pass to the perfect disc tilt; approximate functions and affinoid domains by finite root levels with compatible spectral norms. Apply P1.3 to `π=v₁` and its tilt parameter `π♭=ϖ^{1/p}`. The supplied gauges give `g_π(π)=g_{π♭}(π♭)=1/2`; power-multiplicativity gives `g_π([ϖ])=g_{π♭}(ϖ)=2^−p`. Take the `1/p` power of both gauges to obtain `|[ϖ]|=|ϖ|=1/2`, then raise both to `log(p)/log(2)` to obtain `|[ϖ]|=|ϖ|=1/p`. Equivalently, raise the supplied gauges directly to `log(p)/(p log(2))`. These simultaneous positive powers preserve P1.7's sharp compatibility. Apply the classical boundary theorem and identify the boundary via specializations leaving `U_n`. Prove the classical boundary theorem for these affinoid domains and the finite-level norm passage as part of this target. Principality of the `θ` kernel does not establish either input.
 
@@ -670,11 +670,11 @@ Reduce rank-one points to complete algebraically closed residue-field fibers. Af
 
 (FS Proof of II.1.4, p.50.)
 
-### The primitive-generator multiplication bound
+### F4.7 The primitive-generator multiplication bound
 
 Prove the multiplication lower bound: Under the preceding neighborhood and normalization, every `b∈O(U_n)` satisfies `||ξ·b||_sp ≥ p^−n ||b||_sp`. The spectral norm induces the affinoid topology and is a genuine norm. For any rational affinoid `U⊂Y`, there is a positive constant `c_U` such that `||ξ·b||_U ≥ c_U||b||_U`, after an equivalent chart norm. Prove the analogous inequalities on every rational restriction needed for the closed-divisor criterion.
 
-*Needs:* F4, the boundary supremum; F4, the primitive equation; F4, the split root-extension frame; AdicSpaces, Layer 6.
+*Needs:* §§F4.3, F4.4, F4.6; AdicSpaces, Layer 6.
 
 Evaluate `|ξ b|=p^−n|b|` on the boundary and take suprema. Away from the zero locus `ξ` is bounded below; use a rational cover by `{|ξ|≤|[ϖ]|^n}` and `{|[ϖ]|^n≤|ξ|}`. Use the FS/SW quasicompact-neighborhood argument and the split embedding to transfer the norm control; finite rational covers give a positive minimum of constants.
 
@@ -682,11 +682,11 @@ Checks: For `b=1` on `U_n` the bound has the factor `p^−n`, not `p^n`. A zero 
 
 (SW Lecture 11, Proposition 11.3.1 and proof, pp.94–95.)
 
-### Closed image and quotient on rational affinoids
+### F4.8 Closed image and quotient on rational affinoids
 
 Prove rational strict exactness: For every rational affinoid `U=Spa(B,B^+)⊂Y`, multiplication by `ξ` on `B` is injective and has closed image; `B/ξ B` is its separated complete quotient. If `V=U×_Y S^♯` is nonempty it is affinoid perfectoid and `B/ξ B ≅ O(V)` as topological rings, with plus ring the integral closure of the image of `B^+`. If `V` is empty the quotient is zero. These identifications commute with further rational restrictions.
 
-*Needs:* F4, the multiplication lower bound; F4, the primitive equation; PerfectoidSpaces, §P2.3 (rational localization of perfectoid affinoids); AdicSpacesPartII §R0.8 (closed adic subspaces and embeddings).
+*Needs:* §§F4.3, F4.7; PerfectoidSpaces, §P2.3 (rational localization of perfectoid affinoids); AdicSpacesPartII §R0.8 (closed adic subspaces and embeddings); Mathlib `AddMonoidHomClass.antilipschitz_of_bound`, `AntilipschitzWith.isClosed_range`.
 
 The normed-ring step is supplied by Mathlib: in a complete normed commutative
 ring `B`, the bound `c·‖b‖≤‖ξ b‖` for every `b`, with `c>0`, makes multiplication
@@ -700,11 +700,11 @@ Checks: For `ξ=1` and `c=1` in any complete normed commutative ring, the range 
 
 (FS II.1.4, pp.49–50; II.1.18, p.55.)
 
-### The analytic untilt divisor on `Y`
+### F4.9 The analytic untilt divisor on `Y`
 
 Construct the untilt divisor on `Y`. Construct the actual closed immersion `i_u:S^♯→Y` as the closed Cartier divisor with ideal sheaf `ξ O_Y`. Cartier means this ideal embeds in `O_Y` and is locally free of rank one; closed means its quotient ringed space with inherited valuations is an adic space. Its affinoid quotient pairs are those of rational strict exactness. The construction is independent of the chosen primitive generator, auxiliary `ϖ` and root-extension frame.
 
-*Needs:* F4, rational strict exactness; AdicSpacesPartII §R0.8 (closed adic subspaces and embeddings); F4, the analytic Cartier closedness criterion.
+*Needs:* F0; §§F4.1, F4.8; AdicSpacesPartII §R0.8 (closed adic subspaces and embeddings).
 
 Apply F4's analytic Cartier closedness criterion to the rational injectivity and closedness theorem, and use AdicSpacesPartII §R0.8 to construct the closed quotient subspace. Glue the quotient pairs and identify their morphisms with the original `θ` map. Unit multiples give the same ideal sheaf, and F0 transports choices.
 
@@ -724,11 +724,11 @@ The API is used by FS II.1.4/II.1.18 to upgrade an untilt section to an actual a
 - Disjoint chart (degenerate): On a rational chart disjoint from `S^♯`, `ξ` is a unit and the divisor quotient is zero.
 - Rational restriction (compatibility): Restricting the divisor to any rational `U` gives the closed quotient pair above; global principality alone would not pass this test.
 
-### The exact analytic divisor sequence
+### F4.10 The exact analytic divisor sequence
 
 Prove the exact divisor sequence: The canonical sequence `0→O_Y --ξ→ O_Y → i_{u,*}O_{S^♯}→0` is exact as sheaves of modules on `Y`, with strict exact quotient sequences on rational affinoid charts. The last map is the actual untilt restriction map. With unit-rescaled generators, the two sequences are identified by the unit multiplication in the first term.
 
-*Needs:* F4, the untilt divisor on `Y`; F4, rational strict exactness.
+*Needs:* §§F4.8, F4.9.
 
 Check exactness on a rational basis via the topological quotient identifications. Sheafify/glue these maps; use the actual kernel ideal and retain the unit-change identification.
 
@@ -736,11 +736,11 @@ Checks: On a rational chart disjoint from the untilt locus the sequence is `0→
 
 (FS II.1.4, pp.49–50; II.1.18, p.55.)
 
-### The descended untilt divisor on `X`
+### F4.11 The descended untilt divisor on `X`
 
 Construct the untilt divisor on `X`. The composite `j_u=q∘i_u:S^♯→X` is a closed Cartier immersion. On each wandering chart of `X` its inverse image is obtained from the appropriate Frobenius translate of `i_u`; these local ideal sheaves glue to the Cartier ideal `I_{D_u}`. The pullback `q^*I_{D_u}` has support the locally finite union of all translates of the untilt locus. The ideal on `X` is not asserted globally principal and is not defined by a divergent product of all `φ`-translates of `ξ`.
 
-*Needs:* F4, the untilt divisor on `Y`; F4, the exact divisor sequence; F2, the adic Frobenius graph relation; F2, local spatiality, qcqs and choice independence; F4, the analytic Cartier closedness criterion.
+*Needs:* §§F2.2, F2.7, F4.1, F4.9, F4.10.
 
 For a fixed-field untilt the zero locus lies at its rank-one radius, so distinct `φ`-translates are disjoint. On any bounded-radius chart only finitely many translates occur. Use the actual quotient-chart isomorphisms to transport the local closed Cartier ideals, and compare them on overlap graphs. Apply ideal-sheaf and closed-immersion gluing; identify the descended space with `S^♯` and its map with `q∘i_u`.
 
@@ -760,7 +760,7 @@ The API is used by FS II.1.18 to descend the analytic untilt divisor to the exis
 - Frobenius-shifted marking (compatibility): Precomposing the marking by `φ_S` gives the same closed divisor on `X`, because its lifted graph is related by `φ_Y`.
 - Window change (compatibility): Two overlapping wandering windows yield the same Cartier ideal on their common quotient open, including the transition unit.
 
-### Sections of the untilt quotient over the fixed field
+### F4.12 Sections of the untilt quotient over the fixed field
 
 Construct the untilt-quotient section bijection: For `S=Spa(F,O_F)`, with `F` a complete rank-one characteristic-`p` perfectoid field, the quotient projection `π:Spd(ℚ_p)→Spd(ℚ_p)/φ^ℤ` induces a bijection
 
@@ -768,7 +768,7 @@ Construct the untilt-quotient section bijection: For `S=Spa(F,O_F)`, with `F` a 
 
 On the left `n` acts by `u↦u∘φ_S^n`; on the right the quotient is in `v`-sheaves. The comparison sends `[u]` to `π∘u`. Every section on the right has a global lift `u`, and `π∘u=π∘v` holds exactly when `v=u∘φ_S^n` for some `n∈ℤ`. No algebraic-closedness hypothesis on `F` is imposed.
 
-*Needs:* F4, the section–untilt bijection; DiamondsAndVStacks, §D0.26 (groupoid quotients and two fibre products).
+*Needs:* §F4.2; DiamondsAndVStacks, §D0.26 (groupoid quotients and two fibre products).
 
 Use the untilt-specific identification of the `v`-sheaf quotient with the quotient for the topology of open covers (FS, paragraph after Definition II.1.19, p.56). Its sections have open-local lifts, and equality of two lifts is open-locally an integer Frobenius shift. Since `O_F` is the rank-one valuation ring, `|S|` is a single point. An open cover therefore contains `S` itself, and a locally constant integer on `S` is constant. This proves global liftability and the equality-of-lifts clause, hence the displayed bijection. The generic quotient construction remains D0's; this target supplies its fixed-field section comparison.
 
@@ -780,11 +780,11 @@ Use the untilt-specific identification of the `v`-sheaf quotient with the quotie
 
 (FS II.1.18, p.55; Definition II.1.19 and the following paragraph, p.56.)
 
-### Frobenius-orbit invariance of the marked-untilt divisor
+### F4.13 Frobenius-orbit invariance of the marked-untilt divisor
 
 Prove Frobenius-orbit invariance: The assignment `u↦D_u` is invariant under integer Frobenius shifts of the marking, with canonical isomorphism of closed immersions over `X`. On the `Y` lift, the section `(id,u∘φ_S⁻¹)` is obtained from `(id,u)` by positive `φ_Y` followed by reparametrization by `φ_S⁻¹`: `(φ_S×id)∘(id,u)∘φ_S⁻¹=(id,u∘φ_S⁻¹)`. Thus positive `φ_Y` corresponds to inverse precomposition of the marking when one resets the first coordinate to `id`. Prove this convention explicitly. The resulting map on the ordinary orbit set factors through `(Spd(ℚ_p)/φ^ℤ)(S)` via the untilt-quotient section bijection: a quotient section is sent to the embedded Cartier divisor `D_u` of any global lift `u`. This moduli quotient is distinct from `X^◇`.
 
-*Needs:* F4, the untilt divisor on `X`; F4, the section–untilt bijection; F4, the untilt-quotient section bijection; F2, Frobenius equivariance.
+*Needs:* §§F2.1, F4.2, F4.11, F4.12.
 
 Compute the graph identity under `α_F`, retaining the reparametrization. Use `q∘φ_Y=q` and transport the `θ` kernel ideals contravariantly; identify the closed immersions over `X`. First descend `u↦D_u` to the ordinary orbit set, then compose with the inverse of the untilt-quotient section bijection. Its equality-of-lifts clause makes the embedded ideal independent of the lift. No classification of all closed points or identification of quotient functors is made.
 
@@ -823,7 +823,7 @@ system, `I=(ℓ)`, `ℓ≠p`, is the principal test. This adic route supplies ne
 `ℤ_p` comparison nor a rational `ℓ`-adic theory without a separately specified
 localization.
 
-### The enhanced left-completed étale comparison
+### F5.1 The enhanced left-completed étale comparison
 
 Construct the left-completed comparison. For every discrete commutative ring `Λ`, enhance the exact sheaf equivalence induced by `η` to an equivalence of ordinary enhanced derived categories of the two étale topoi, then left-complete in the standard `t`-structure. Compose with C2’s identification on the diamond side to obtain `E_Λ:hat D(X_et,Λ) ≃ D_et(X^◇,Λ)`. Retain the inverse, unit, counit and `t`-exactness as coherent enhanced data, not only an equivalence of triangulated homotopy categories.
 
@@ -848,11 +848,11 @@ The API implements the left-completion comparison of ECD Proposition 14.15 and b
 - Postnikov towers (characterisation): For an unbounded compatible Postnikov tower, `E_Λ` is the limit of its finite-below truncation comparisons; the underlying uncompleted representative is not declared equal to this limit.
 - Residue-characteristic coefficients (computation): For `p=2` and `Λ=𝔽₂`, so that `ℓ=p`, restrict both sides to a geometric point `Spa(C,O_C)→X`; both categories become `D(𝔽₂)`. The constant unit maps to `𝔽₂`, its derived tensor square is `𝔽₂`, and the degree-zero global-sections map is `a↦a`. No adic `ℤ₂` comparison is asserted.
 
-### The ordinary comparison in the bounded-below range
+### F5.2 The ordinary comparison in the bounded-below range
 
 Prove the bounded-below comparison: On `D^+(X_et,Λ)`, `E_Λ` agrees with the ordinary site-derived comparison and gives `D^+(X_et,Λ) ≃ D_et^+(X^◇,Λ)`. Ordinary enhanced derived categories of the two étale sites are equivalent in all degrees because their module topoi are exactly equivalent; the comparison with diamond `D_et` in unbounded degrees is the separately stated left-completed comparison, without an extra left-completeness assumption.
 
-*Needs:* F5, the left-completed comparison; DiamondEtaleCohomology, Layer C2 (enhanced left completion and coherent operations).
+*Needs:* §F5.1; DiamondEtaleCohomology, Layer C2 (enhanced left completion and coherent operations).
 
 Use `t`-exactness and C2’s bounded-below agreement. Keep the ordinary topos-derived equivalence separate from the identification with the enhanced `v`-derived subcategory.
 
@@ -860,11 +860,11 @@ Checks: A degree-zero module and any shift agree with the ordinary construction.
 
 (ECD Definition 14.13; Remark 14.14; Proposition 14.15, p.88.)
 
-### The actual global-sections comparison map
+### F5.3 The actual global-sections comparison map
 
 Prove the global-sections comparison: Let `η^*` be the exact module-sheaf equivalence. For bounded-below `A` the natural map `RΓ(X_et,A)→RΓ(X^◇_et,η^*A)` induced by the site functor is an equivalence. For a left-completed object represented by the compatible tower `A_n=τ_{≥−n}A`, the corresponding completed global sections are `lim_n RΓ(X_et,A_n)`; compare them to `RΓ_et(X^◇,E_Λ A)` by the compatible actual finite-truncation comparison maps. The diamond right adjoint preserves this limit. Do not replace this map by a noncanonical equivalence of abstract cohomology groups.
 
-*Needs:* F5, the bounded-below comparison; F5, the left-completed comparison; DiamondEtaleCohomology §C3.2 (the exact, limit-preserving right adjoint `Rf_*` and `RΓ(Y,−)` as the mapping object out of `Λ_Y`); EnhancedDerivedSheaves §E3.4 (enhanced mates and ringed-site operations).
+*Needs:* §§F5.1, F5.2; DiamondEtaleCohomology §C3.2 (the exact, limit-preserving right adjoint `Rf_*` and `RΓ(Y,−)` as the mapping object out of `Λ_Y`); EnhancedDerivedSheaves §E3.4 (enhanced mates and ringed-site operations).
 
 Identify the underived section maps by the terminal object under the site equivalence. Derive via the supplied enhancements; use the exact inverse equivalence for bounded-below objects. For the tower, use §C3.2's global sections `RΓ(X^◇,−)`, corepresented by the unit `Λ`, and the limit preservation of its right adjoint `Rf_*`, together with C2's truncation comparison; take the coherent limit of the maps.
 
@@ -872,11 +872,11 @@ Checks: On constant `Λ` in degree zero the degree-zero comparison sends a secti
 
 (ECD Definition 14.13; Remark 14.14; Proposition 14.15, p.88; Lemma 17.5, p.98.)
 
-### Pullback and tensor compatibility of the derived comparison
+### F5.4 Pullback and tensor compatibility of the derived comparison
 
 Prove pullback and tensor compatibility: For inclusions of imported rational and wandering charts, the completed derived comparison commutes with pullback via the coherent square of F3. For discrete coefficients use the derived tensor product of §C3.8 on the diamond side, symmetric monoidal with unit `Λ`, and its transport along `E_Λ` on the left-completed adic-site side; prove that `E_Λ` is symmetric monoidal. For ordinary site complexes `A` and `B`, left completion of their ordinary derived tensor identifies with the transported tensor of their left completions. Adic coefficients use the derived `I`-completed tensor of L0. These natural isomorphisms agree on nested restrictions, associativity and units; tensor compatibility does not assert that a general inverse limit commutes with ordinary tensor.
 
-*Needs:* F5, the left-completed comparison; F3, chart restriction of the site equivalence; DiamondEtaleCohomology §C3.8 (the derived tensor product on `D_et`, with unit `Λ_Y`), §C3.11 (coefficient reduction); EnhancedDerivedSheaves §E3.4 (ringed-site coherence).
+*Needs:* §F5.1; F3, chart restriction of the site equivalence; DiamondEtaleCohomology §C3.8 (the derived tensor product on `D_et`, with unit `Λ_Y`), §C3.11 (coefficient reduction); EnhancedDerivedSheaves §E3.4 (ringed-site coherence); AdicCoefficientsAndComparisons, Layer L0 (completed tensor).
 
 Enhance the sheaf-level chart square and its associators. Use the exact monoidal site equivalence and §C3.8's restriction of ordinary `v`-derived tensor. Relate the ordinary site-derived tensor to this structure by the completion comparison of ECD Proposition 14.15 and Lemma 17.7; retain the associativity, symmetry and unit maps. Use §C3.11 for coefficient-reduction transformations.
 
@@ -884,7 +884,7 @@ Checks: The tensor unit maps to `Λ` and restriction of its unit isomorphism is 
 
 (ECD Definition 14.13; Remark 14.14; Proposition 14.15, p.88; Lemma 17.7, p.100.)
 
-### The derived-complete adic coefficient comparison
+### F5.5 The derived-complete adic coefficient comparison
 
 Construct the adic comparison. Using L0 and EnhancedDerivedSheaves Layer E4, define the adic comparison `E_{Λ,I}:D_et,adic(X,Λ) ≃ D_et(X^◇,Λ)` by the coherent inverse limit of the completed comparisons `E_{Λ/I^n}`. On the adic side, define the adic étale category of the curve as the enhanced inverse limit, for `n≥1`,
 of the left-completed adic étale-site categories with coefficients `Λ/I^n`,
@@ -894,7 +894,7 @@ with L0's derived `I`-complete diamond category. This defines the derived-comple
 left-completed coefficient system, without asserting reconstruction for the
 uncompleted ordinary adic étale topos. The diamond side is L0’s derived `I`-complete subcategory, not the same ring viewed with the discrete topology.
 
-*Needs:* F5, the left-completed comparison; AdicCoefficientsAndComparisons, Layer L0 (derived-complete coefficient limits); EnhancedDerivedSheaves §E3.4 and Layer E4; Mathlib `CategoryTheory.Equivalence`.
+*Needs:* §F5.1; AdicCoefficientsAndComparisons, Layer L0 (derived-complete coefficient limits); EnhancedDerivedSheaves §E3.4 and Layer E4; Mathlib `CategoryTheory.Equivalence`.
 
 Construct each finite-level functor as the left-completed comparison for the discrete ring `Λ/I^n`. Verify coefficient-reduction natural transformations before taking the enhanced inverse limit. Apply L0’s reconstruction on the diamond side and the defining enhanced limit on the adic side; retain the inverse, unit and counit.
 
@@ -919,11 +919,11 @@ The API is used by ECD Proposition 26.2 to use the enhanced inverse-limit descri
 - Transition squares (compatibility): For `I=(ℓ)`, the square for `ℤ/ℓ^(n+1)→ℤ/ℓ^n` commutes with derived coefficient reduction.
 - Non-Noetherian coefficients (computation): For `ℓ≠p`, `Λ=(∏_{m≥0}𝔽_ℓ)[[t]]` and `I=(t)`, the comparison applies although `Λ` is non-Noetherian. Its reductions are the comparisons for `(∏𝔽_ℓ)[t]/(t^n)`, coherently in `n`. Here `t` is a nonzerodivisor, the ring is `t`-adically complete and `ℓ=0` lies in `I`. EnhancedDerivedSheaves §E4.5 (`coefficientSystemReconstruction`), restricted to étale objects by L0, supplies this case.
 
-### Finite-level and global-sections compatibility for adic coefficients
+### F5.6 Finite-level and global-sections compatibility for adic coefficients
 
 Prove adic global-sections compatibility: The adic comparison commutes with chart pullbacks, derived reduction modulo every `I^n`, and L0 completed tensor. For `A` in the adic category, the actual global-sections comparison is the coherent inverse limit of the finite-level maps `RΓ(X_et,A_n)→RΓ_et(X^◇,E_n A_n)`, using the completed interpretation for unbounded `A_n`. Both sides are derived `I`-complete; for `Λ=ℤ_ℓ` the reductions recover the finite `ℤ/ℓ^n` comparisons. No statement for `ℤ_p` or rational `ℓ`-adic coefficients is obtained by this completion argument.
 
-*Needs:* F5, the adic comparison; F5, the global-sections comparison; F5, pullback and tensor compatibility; AdicCoefficientsAndComparisons, Layer L0 (derived-complete coefficient limits).
+*Needs:* §§F5.3, F5.4, F5.5; AdicCoefficientsAndComparisons, Layer L0 (derived-complete coefficient limits).
 
 Use L0’s finite-level detection and completed tensor compatibility. The global-sections right adjoints commute with the enhanced limit; transport the actual compatible maps rather than only their values.
 
@@ -1003,7 +1003,7 @@ and identifies its data with the cyclic relation.
 Curves for general coefficient fields, arbitrary perfectoid bases and ramified
 Witt coefficients, with their marked-untilt Cartier divisors and `Div¹`, are
 VectorBundlesAndIsocrystals Layer 0 and RelativeFarguesFontaine Layers 2–4.
-Vector-bundle classification is VectorBundlesAndIsocrystals Layer 4, and
+Vector-bundle classification is VectorBundlesAndIsocrystals §4.2, and
 the effective divisor moduli `Div^d` are its Layer 5, “Effective divisors and projective sections”. `Bun_G` is
 BunGAndNewtonStrata Layer 2. These roadmaps consume this one; see Downstream
 consumers. The fixed curve diamond is distinct from the moduli quotient
@@ -1152,7 +1152,7 @@ prerequisites:
    functor preserves Postnikov limits, being corepresented by `Λ_Y`. These contracts
    are stated for an arbitrary commutative coefficient ring, so they apply
    directly at every finite level `Λ/I^n` of L0.
-6. **AdicCoefficientsAndComparisons, Layer L0**, targets
+6. **AdicCoefficientsAndComparisons §§L0.1–L0.3**, targets
    `L0/derived-I-complete-etale-category`, `L0/adic-coefficient-limit` and
    `L0/completed-tensor-and-colimits`, supplies derived `I`-complete étale
    systems on the diamond `v`-topos, their enhanced finite-coefficient limit,

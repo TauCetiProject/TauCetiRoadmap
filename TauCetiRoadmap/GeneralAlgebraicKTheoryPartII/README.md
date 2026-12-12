@@ -476,7 +476,7 @@ A proof route is as follows. Use the suspension/loop adjunction to identify the 
 - The criterion is acyclicity, not an identification of T(n) with K(n) as spectra.
 - Hℤ; Hℚ; S/p; n=1: positive periodic groups of Hℤ and Hℚ=0; p-completion of Hℚ=0 yet T(0)Hℚ=Hℚ; positive-height Moore equivalence is retained.
 
-*Needs:* §4.1 (Telescopes); §4.2 (Periodic homotopy groups); BordismFormalGroups F1–F3; GeneralizedCohomology G2 and G5.1; BordismFormalGroups F6.2–F6.3; StableHomotopyKTheory Layers 3–7.
+*Needs:* §4.1 (Telescopes); §4.2 (Periodic homotopy groups); BordismFormalGroups Layers 1–3; GeneralizedCohomology Layer 2 and §G5.1; BordismFormalGroups F6.2–F6.3; StableHomotopyKTheory Layers 3–7.
 
 ### 4.4 Ring-spectrum acyclicity comparison
 
@@ -516,7 +516,7 @@ The interface includes:
 - L_n^f kills S/q for q≠p while L_n^(p,f) preserves this spectrum.
 - n=0; Hℚ; H𝔽₃,p=2: L₀^fS=Hℚ, L₀^(p,f)S=S[1/p]; both fix Hℚ; only global p-finite tower fixes H𝔽₃.
 
-*Needs:* BordismFormalGroups F6.1; §4.1 (Telescopes); BordismFormalGroups F1–F3; BordismFormalGroups F6.2–F6.3.
+*Needs:* BordismFormalGroups F6.1; §4.1 (Telescopes); BordismFormalGroups Layers 1–3; BordismFormalGroups F6.2–F6.3.
 
 ### 4.6 Finite localization kernels
 
@@ -627,7 +627,7 @@ The interface includes:
 - There is no height-zero functor with this unrestricted comparison on all spectra, since Ω∞ annihilates strictly negative Eilenberg–Mac Lane spectra.
 - X=Hℤ; X=T(n); X=Σ^(−1)Hℚ: ΦₙΩ∞Hℤ=0; ΦₙΩ∞T(n)=L_T(n)T(n)≠0; last Ω∞=*, ruling out height-zero analogue.
 
-*Needs:* §4.10 (Finite telescopic functors); BordismFormalGroups F6.1; §4.3 (Telescope acyclicity criteria); GeneralizedCohomology G2 and G5.1.
+*Needs:* §4.10 (Finite telescopic functors); BordismFormalGroups F6.1; §4.3 (Telescope acyclicity criteria); GeneralizedCohomology Layer 2 and §G5.1.
 
 ### 4.12 Detection by suspension and loops
 
@@ -731,7 +731,7 @@ A proof route is as follows. Use the supplied BP quotients, localizations and th
 - The HF_p summand is essential before v_n inversion.
 - n=0,1; smash HF_p before and after inversion: BP[p⁻¹] has rational class Hℚ; BP⟨1⟩⊗HF_p≠0 whereas E(1)⊗HF_p=0.
 
-*Needs:* BordismFormalGroups F1–F3 and F6.1–F6.3 (including the BP-inversion and E(n) class identity).
+*Needs:* BordismFormalGroups Layers 1–3 and §F6.1–F6.3 (including the BP-inversion and E(n) class identity).
 
 ### 4.18 Finite-height locality
 
@@ -747,7 +747,7 @@ A proof route is as follows. Convert the finite uniform height bound into the un
 - The additive characteristic-p theory has infinite height and does not meet a finite bound.
 - multiplicative law; additive law over 𝔽_p; elliptic law: heights 1,∞ and ≤2; additive [p]=0 fails every finite unit-ideal bound.
 
-*Needs:* BordismFormalGroups F1–F3; §4.17 (Ravenel’s Bousfield class formula).
+*Needs:* BordismFormalGroups Layers 1–3; §4.17 (Ravenel’s Bousfield class formula).
 
 ### 4.19 Telescopes on chromatically local spectra
 
@@ -782,7 +782,7 @@ A proof route is as follows. At odd p, compute the homotopy of the v₁-telescop
 - The n≥2 comparisons in this roadmap require a ring structure or Lₙ-locality; the height-one theorem has no such restriction.
 - p=2,3; Hℤ; KU_p^∧: T(1) and K(1) both kill Hℤ and both detect KU_p^∧; no n≥2 equivalence used.
 
-*Needs:* §4.19 (Telescopes on chromatically local spectra); §4.1 (Telescopes); BordismFormalGroups F1–F3; BordismFormalGroups F6.3 (type, periodic self-maps and Bousfield classes); GeneralizedCohomology G5.1–G5.4 (ko and KU); for the p odd comparison with `heightOneFromZeroSpace` only, §4.11 (Bousfield–Kuhn functor) and KTheoryFiniteLocalFields §0.4 (Height-one localization and realization).
+*Needs:* §4.19 (Telescopes on chromatically local spectra); §4.1 (Telescopes); BordismFormalGroups Layers 1–3; BordismFormalGroups F6.3 (type, periodic self-maps and Bousfield classes); GeneralizedCohomology G5.1–G5.4 (ko and KU); for the p odd comparison with `heightOneFromZeroSpace` only, §4.11 (Bousfield–Kuhn functor) and KTheoryFiniteLocalFields §0.4 (Height-one localization and realization).
 
 ### 4.21 Chromatic support of BP truncations
 
@@ -798,7 +798,7 @@ A proof route is as follows. Smash Ravenel’s class formula ⟨BP⟨n⟩⟩=⟨
 - For n=0, BP⟨0⟩=HZ_(p) has no positive finite-height support.
 - n=0,1; p=2; rationalized BP⟨1⟩→E(1): HZ_(2) has no positive finite-height support; in degree −2 the rational groups are 0 versus ℚ for BP⟨1⟩ and E(1).
 
-*Needs:* §4.17 (Ravenel’s Bousfield class formula); §4.3 (Telescope acyclicity criteria); BordismFormalGroups F1–F3.
+*Needs:* §4.17 (Ravenel’s Bousfield class formula); §4.3 (Telescope acyclicity criteria); BordismFormalGroups Layers 1–3.
 
 ### 4.22 Localized norms and Tate spectra
 
@@ -891,7 +891,7 @@ The interface includes:
 - For scalar 2 in the Morava E coefficient ring, basepoint restriction of P(2) is 4 at p=2 and 8 at p=3, while restriction of P(1)+P(1) is 2. The full cohomology difference belongs to the transfer ideal and has basepoint value 2 or 6, respectively. Those integer restrictions are not themselves identifications of the cohomology transfer with a constant class. At p=2, P(2)=2+tr(1), whereas the constant class c(2) remains nonzero modulo the transfer ideal; replacing tr(1) by c(2) would contradict the first Check (hahn line 53, weight-p operation and transfer quotient; StableHomotopyKTheoryPartII §§4.4–4.5).
 - p=2,h=2,k=1; P(2): [2](z) mod2 starts u₁z²+_F u₂z⁴+_F z⁸; mod(2,u₁), g₂ has constant u₂; res P(2)=4 at p=2 and 8 at p=3, versus res(P(1)+P(1))=2; the full transfer differences restrict to 2 and 6.
 
-*Needs:* StableHomotopyKTheoryPartII §§4.4–4.5 (Degree-zero power operation; The transfer ideal for a prime power operation); EllipticCohomology E2, with the all-height extension in the supplier contract; §4.22 (Localized norms and Tate spectra); BordismFormalGroups F1–F3; EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3.
+*Needs:* StableHomotopyKTheoryPartII §§4.4–4.5 (Degree-zero power operation; The transfer ideal for a prime power operation); EllipticCohomology Layer 2, with the all-height extension in the supplier contract; §4.22 (Localized norms and Tate spectra); BordismFormalGroups Layers 1–3; EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3.
 
 ### 4.27 Hahn’s acyclicity theorem
 
@@ -907,7 +907,7 @@ A proof route is as follows. After base change to height-(h+1) Morava E and K(h+
 - The h=0 implication is valid for HF_p, which is nonzero but acyclic at all finite Morava heights.
 - R=H𝔽_p,Hℚ; h=0,1: all finite K(i) of H𝔽_p=0; K(0)Hℚ≠0 but K(1)Hℚ=0; implication is one-way.
 
-*Needs:* §4.26 (Morava power operations); §4.4 (Ring-spectrum acyclicity comparison); EllipticCohomology E2, with the all-height extension in the supplier contract; BordismFormalGroups F6.2–F6.3.
+*Needs:* §4.26 (Morava power operations); §4.4 (Ring-spectrum acyclicity comparison); EllipticCohomology Layer 2, with the all-height extension in the supplier contract; BordismFormalGroups F6.2–F6.3.
 
 ### 4.28 Chromatic height of a commutative ring
 
@@ -946,7 +946,7 @@ A proof route is as follows. Use the ring-acyclicity comparison and Hahn to redu
 - At p=2 take R=KU₂^∧ with trivial C₂-action. Then π₀(R^tC₂)=ℤ₂[[x]][x⁻¹]/([2](x))=ℤ₂((x))/(x−2)≅ℚ₂ for the multiplicative formal group law [2](x)=2x−x², so R^tC₂[1/2]≠0 and the i=0 hypothesis fails, consistently with L_(T(1))R≠0. At i=1 the same Tate spectrum is rational, so its T(1)-localization vanishes, and indeed L_(T(j))R=0 for every j≥2: the conclusion starts exactly at height i+1.
 - R=0; rational R; i=0: Tate(0)=0 and all T(j)R=0; rational Tate=0 and every positive T(j)R=0.
 
-*Needs:* §4.22 (Localized norms and Tate spectra); §4.27 (Hahn’s acyclicity theorem); EllipticCohomology E2, with the all-height extension in the supplier contract; §4.4 (Ring-spectrum acyclicity comparison); §4.26 (Morava power operations).
+*Needs:* §4.22 (Localized norms and Tate spectra); §4.27 (Hahn’s acyclicity theorem); EllipticCohomology Layer 2, with the all-height extension in the supplier contract; §4.4 (Ring-spectrum acyclicity comparison); §4.26 (Morava power operations).
 
 ### 4.30 Chromatic bounds for modular forms
 
@@ -962,7 +962,7 @@ A proof route is as follows. Apply the uniform height-two locality theorem to ea
 - There is no assertion that the connective tmf spectrum itself is L₂-local.
 - p=2,3; tmf,Tmf,TMF; n=2,3: T(2) comparison goes through compactified and smooth models; T(3) coefficient values=0; Δ²⁴ degree=24·24=576.
 
-*Needs:* EllipticCohomology E1–E4 and E6, with the spectral comparisons in the supplier contract; §4.18 (Finite-height locality); §4.19 (Telescopes on chromatically local spectra); §4.3 (Telescope acyclicity criteria); ModularCurves §7E (p-divisible groups and formal heights).
+*Needs:* EllipticCohomology Layers 1–4 and 6, with the spectral comparisons in the supplier contract; §4.18 (Finite-height locality); §4.19 (Telescopes on chromatically local spectra); §4.3 (Telescope acyclicity criteria); ModularCurves §§7.1, 7.3 (p-divisible groups and formal heights).
 
 ### 4.30a Real Bott localization at positive height
 
@@ -1042,7 +1042,7 @@ The interface includes:
 - One suspension is needed. In J₂S²=S²∪e⁴ the square of the degree-two cohomology generator is twice a generator (the divided powers of §4.30b), so J₂S² is not S²∨S⁴, whose cup square vanishes; cup products vanish on a suspension, and ΣJ₂S²≃S³∨S⁵.
 - Let W be the Moore space S²∪₂e³, with H̃_*(W;ℤ)=ℤ/2 in degree 2. Only the summand r=2 contributes in degree 5, and H̃₅(J(W);ℤ)≅H̃₅(W∧W;ℤ)≅Tor₁^ℤ(ℤ/2,ℤ/2)=ℤ/2, while the tensor algebra on H̃_*(W;ℤ) is zero in degree 5: integrally the answer is the smash-power sum, H̃_*(W;ℤ) not being flat. Over 𝔽₂, H̃_*(W;𝔽₂) has classes in degrees 2 and 3, and both the tensor algebra and H̃₅(W∧W;𝔽₂) have rank two in degree 5.
 
-*Needs:* §4.30b (The James reduced product); GeneralizedCohomology G2 (spectra, derived smash and the stable category), including G2.5 (suspension spectra of spaces); AlgebraicTopology Stage 4 (CW pairs, homotopy extension and cofibrations, the reduced suspension of item 4), Stage 5 item 1 (Künneth) and Stage 8 item 5 (homological Whitehead theorem).
+*Needs:* §4.30b (The James reduced product); GeneralizedCohomology Layer 2 (spectra, derived smash and the stable category), including §G2.5 (suspension spectra of spaces); AlgebraicTopology Stage 4 (CW pairs, homotopy extension and cofibrations, the reduced suspension of item 4), Stage 5 item 1 (Künneth) and Stage 8 item 5 (homological Whitehead theorem).
 
 ### 4.31 Hopkins–Mahowald Thom theorem
 
@@ -1060,7 +1060,7 @@ A proof route is as follows. Use the module-colimit Thom universal property to i
 - The fiber S³⟨4⟩ of S³→K(ℤ,3), identity on π₃, has zero π₂ and π₃, and π₄=π₄S³=ℤ/2; under §4.13 S³⟨3⟩ is S³ itself with π₃=ℤ, so the cover index 4 is forced. Replacing the target by K(ℤ_p,3) gives π₂=ℤ_p/ℤ.
 - p=2; completed and integral cover variants: unit 1−2=−1; π₀ Thom values 𝔽₂,ℤ₂,ℤ; fiber(S³→K(ℤ,3)) has π₂=0, whereas target K(ℤ₂,3) gives π₂=ℤ₂/ℤ.
 
-*Needs:* EllipticCohomology E5, with the module-colimit extension in the supplier contract; §4.13 (Postnikov and connected-cover conventions); StableHomotopyKTheory Layers 3–7; BordismFormalGroups F6.1; EllipticCohomology E5 (the stable J-homomorphism bo→bgl₁(S)); gap:spectral-units-and-lines; gap:relative-thom-colimit; gap:multiplicative-thom-refinement.
+*Needs:* EllipticCohomology Layer 5, with the module-colimit extension in the supplier contract; §4.13 (Postnikov and connected-cover conventions); StableHomotopyKTheory Layers 3–7; BordismFormalGroups F6.1; EllipticCohomology E5.1 (the stable J-homomorphism bo→bgl₁(S)); gap:spectral-units-and-lines; gap:relative-thom-colimit; gap:multiplicative-thom-refinement.
 
 ### 4.32 James-filtered Thom spectra
 
@@ -1097,7 +1097,7 @@ A proof route for acyclicity is as follows. The equality π₀y(m)=𝔽_p makes 
 - For p=3,m=2,i=1 the vanishing-line slope is 1/(18−2)=1/16, whereas the v₁ slope is 1/(6−2)=1/4. The strict difference 3/16 forces each iterated class above the line; at i=m both slopes are 1/16, so this argument asserts no vanishing there.
 - For p=5,m=2,i=1 the slopes are 1/(50−2)=1/48 and 1/(10−2)=1/8; their difference is 5/48>0. Both denominators are nonzero, and the positive slope difference gives v₁-power torsion; replacing i<m by i≤m would lose this strict inequality.
 
-*Needs:* §4.30b (the word filtration J_rS², the connectivity of its stages and the James equivalence J(S²)≃ΩS³); EllipticCohomology E5, with the module-colimit extension in the supplier contract and the stable J-homomorphism bo→bgl₁(S); §4.31 (Hopkins–Mahowald Thom theorem); §4.13 (Postnikov and connected-cover conventions); §4.3 (Telescope acyclicity criteria, including completion invariance); §4.4 (Ring-spectrum acyclicity comparison); BordismFormalGroups F6.3 (periodicity, Margolis homology and Adams comparisons); gap:relative-thom-colimit; gap:multiplicative-thom-refinement.
+*Needs:* §4.30b (the word filtration J_rS², the connectivity of its stages and the James equivalence J(S²)≃ΩS³); EllipticCohomology Layer 5, with the module-colimit extension in the supplier contract and the stable J-homomorphism bo→bgl₁(S); §4.31 (Hopkins–Mahowald Thom theorem); §4.13 (Postnikov and connected-cover conventions); §4.3 (Telescope acyclicity criteria, including completion invariance); §4.4 (Ring-spectrum acyclicity comparison); BordismFormalGroups F6.3 (periodicity, Margolis homology and Adams comparisons); gap:relative-thom-colimit; gap:multiplicative-thom-refinement.
 
 ### 4.33 Acyclicity under the James splitting
 
@@ -1229,7 +1229,7 @@ A proof route is as follows. Write I=fib(A→A′) and J=fib(A→B), which are c
 - If one side is an equivalence, the comparison is an equivalence; the finite estimate specializes accordingly.
 - m=n=0; identity-side square: bound m+n+2=2; identity-side correction fiber=0 and is d-connective for every d.
 
-*Needs:* RefinedTraceMethods §4.18, Truncating invariants: nil-invariance and excision; RefinedTraceMethods §4.14 (Square-zero extensions and linearization) for connective bimodules; GeneralizedCohomology G3 item 8 (spectral homotopy limits and Postnikov covers); gap:multiplicative-postnikov for the relative tensor connectivity bound.
+*Needs:* RefinedTraceMethods §4.18, Truncating invariants: nil-invariance and excision; RefinedTraceMethods §4.14 (Square-zero extensions and linearization) for connective bimodules; GeneralizedCohomology G3.8 (spectral homotopy limits and Postnikov covers); gap:multiplicative-postnikov for the relative tensor connectivity bound.
 
 ### 4.40 One finite Postnikov stage suffices
 
@@ -1246,7 +1246,7 @@ A proof route is as follows. For k>0 use the square-zero extension description o
 - For k=0 the conclusion is precisely the assumption; the induction never assumes continuity of F.
 - k=0; k=1; R=HA: τ≤₀R=Hπ₀R; k=1 uses one square-zero step; τ≤₁HA = HA.
 
-*Needs:* §2.1 (Truncating invariants on acyclic rings); §4.39 (Connectivity of the replacement algebra); EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; RefinedTraceMethods §4.14 (Square-zero extensions and linearization); GeneralizedCohomology G3 item 8 (spectral homotopy limits and Postnikov covers); gap:multiplicative-postnikov.
+*Needs:* §2.1 (Truncating invariants on acyclic rings); §4.39 (Connectivity of the replacement algebra); EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; RefinedTraceMethods §4.14 (Square-zero extensions and linearization); GeneralizedCohomology G3.8 (spectral homotopy limits and Postnikov covers); gap:multiplicative-postnikov.
 
 ### 4.41 Telescopic K is truncating on finite-acyclic rings
 
@@ -1315,7 +1315,7 @@ A proof route is as follows. Smashing localization commutes with A-modules and i
 - For n=0 the finite p-torsion generators yield p-inversion; replacing T(0) globally by Hℚ changes the kernel.
 - A = S,n=0; A = 0; q≠p: S/p maps to 0 under p-inversion; S/q maps to S/q≠0; zero A gives zero kernel.
 
-*Needs:* §0.1 (Thomason–Neeman localization); RefinedTraceMethods §4.9 and EnhancedDerivedSheaves E5:abstract.2 and E5:presentability.1–2; §4.6 (Finite localization kernels); GeneralizedCohomology G2 and G5.1.
+*Needs:* §0.1 (Thomason–Neeman localization); RefinedTraceMethods §4.9 and EnhancedDerivedSheaves E5:abstract.2 and E5:presentability.1–2; §4.6 (Finite localization kernels); GeneralizedCohomology Layer 2 and §G5.1.
 
 ### 4.45 Mitchell vanishing and the p-inverted sphere
 
@@ -1620,7 +1620,7 @@ The perfect-algebra realization and cover interface includes:
 - For R=E(L), L algebraically closed of characteristic p, the identity is a cover with A=L, perfect of Krull dimension zero, and π₀E(L)/𝔪=L recovers L as the tilt. A ring with π₁≠0, such as the free E(k)-algebra on a degree-one class, is not of the form E(A), since π_*E(A) is even.
 - For the discrete rational ring R=Hℚ[x], the single map to Hℚ(x)[u^(±1)] does not detect nilpotence: the identity of the compact module R/x becomes zero after tensoring with ℚ(x) but is not nilpotent. The product of HF[u^(±1)] over the residue fields F of all primes of ℚ[x] does detect nilpotence, and a product of fields is reduced of Krull dimension zero, while ℚ[x] itself has Krull dimension one.
 
-*Needs:* EllipticCohomology E2, with gap:all-height-morava-realization; RefinedTraceMethods §6.1 (Spherical lifts of perfect δ-rings, with their universal property); PrismaticCohomology §0.65 (perfect δ-rings and Witt vectors of perfect rings); BordismFormalGroups F1–F3 (Morava E-theory coefficients) and F6.2 (nilpotence); EnhancedDerivedSheaves E5:abstract.1–4 and E5:presentability.1–3 (commutative algebra and module objects, compact objects, presentability); Mathlib `WittVector` for the p-typical Witt ring.
+*Needs:* EllipticCohomology Layer 2, with gap:all-height-morava-realization; RefinedTraceMethods §6.1 (Spherical lifts of perfect δ-rings, with their universal property); PrismaticCohomology §0.65 (perfect δ-rings and Witt vectors of perfect rings); BordismFormalGroups Layers 1–3 (Morava E-theory coefficients) and §F6.2 (nilpotence); EnhancedDerivedSheaves E5:abstract.1–4 and E5:presentability.1–3 (commutative algebra and module objects, compact objects, presentability); Mathlib `WittVector` for the p-typical Witt ring.
 
 ### 6.2 Chromatic field maps
 
@@ -1635,7 +1635,7 @@ A proof route is as follows. Apply the Lubin–Tate cover theorem of §6.1a to o
 - For Hℚ the rational field map exists; H𝔽_q, q≠p, survives p-inversion but has no characteristic-zero field map.
 - R=E₁(L); R=Hℚ; R=H𝔽_q,q≠p: identity field map in height1; rational case maps to E₀(L); last has rationalization 0 and no characteristic-zero unital field map.
 
-*Needs:* §6.1a (Lubin–Tate theories of perfect algebras and Lubin–Tate covers); EllipticCohomology E2, with the all-height extension in the supplier contract.
+*Needs:* §6.1a (Lubin–Tate theories of perfect algebras and Lubin–Tate covers); EllipticCohomology Layer 2, with the all-height extension in the supplier contract.
 
 ### 6.3 Yuan’s Lubin–Tate nonvanishing input
 
@@ -1652,7 +1652,7 @@ A proof route is as follows. Use the residual circle action on E^tCp and the cir
 - For height-one E₁, the theorem gives nonzero T(2)-localized K; the lower-bound proof uses two-height purity, not just the finite-local Theorem A.
 - E₁,E₂; p=2,3: height E₁=1, E₂=2; L_T(2)K(E₁)≠0 and L_T(3)K(E₂)≠0.
 
-*Needs:* §5.5 (The chromatic purity theorem); RefinedTraceMethods §2.3 (Postnikov bounds and the Tate fixpoint lemma); RefinedTraceMethods §2.9 (TC, its fiber formula and arithmetic completion); EllipticCohomology E2, with the all-height extension in the supplier contract; EllipticCohomology E2 items 2–3 (gap:all-height-morava-realization); KTheoryFiniteLocalFields §§1.6 and 6.5a, with the spectral comparison contract; AInfCohomology §AI.7.2; gap:spectral-etale-descent; gap:spectral-strict-henselian-detection.
+*Needs:* §5.5 (The chromatic purity theorem); RefinedTraceMethods §2.3 (Postnikov bounds and the Tate fixpoint lemma); RefinedTraceMethods §2.9 (TC, its fiber formula and arithmetic completion); EllipticCohomology Layer 2, with the all-height extension in the supplier contract; EllipticCohomology E2.2–E2.3 (gap:all-height-morava-realization); KTheoryFiniteLocalFields §§1.6 and 6.5a, with the spectral comparison contract; AInfCohomology §AI.7.2; gap:spectral-etale-descent; gap:spectral-strict-henselian-detection.
 
 ### 6.4 The height-zero lower bound
 
@@ -1704,7 +1704,7 @@ A proof route is as follows. To rule out factorization through T(n), choose a he
 - For M=HA with A an abelian group, π₁ΣHA=A and π₀ΣHA=0; ΩHA instead has π₋₁=A. For the ordinary square-zero ring ℤ⊕A, the relative units 1+A give the same degree-one class.
 - n=1 with periodic characteristic-zero field; square-zero M with support at n: T(1)R=0 but T(1)K(R)≠0; colim_r Ω^r fib(K(S⊕Σ^rM)→K(S))≃ΣM, with T(n−1)M=0,T(n)M≠0 (RefinedTraceMethods §4.15).
 
-*Needs:* §6.3 (Yuan’s Lubin–Tate nonvanishing input); §6.4 (The height-zero lower bound); RefinedTraceMethods §4.15 (Stable K-theory is THH); RefinedTraceMethods §4.14 (Square-zero extensions and linearization); BordismFormalGroups F3 (Morava coefficient spectra); §4.3 (positive-height invariance under connective cover); §4.20 (Separation above height one).
+*Needs:* §6.3 (Yuan’s Lubin–Tate nonvanishing input); §6.4 (The height-zero lower bound); RefinedTraceMethods §4.15 (Stable K-theory is THH); RefinedTraceMethods §4.14 (Square-zero extensions and linearization); BordismFormalGroups Layer 3 (Morava coefficient spectra); §4.3 (positive-height invariance under connective cover); §4.20 (Separation above height one).
 
 ### 6.7 Redshift in chromatic graded pieces
 
@@ -1729,7 +1729,7 @@ For a characteristic-zero algebraically closed field L, E₀(L)=HL[u±1] has hei
 
 ### Dependencies
 
-AInfCohomology §AI.7.2; BordismFormalGroups F1–F3 and F6.2; EllipticCohomology E2, with the all-height extension in the supplier contract; EnhancedDerivedSheaves E5:abstract.1–4 and E5:presentability.1–3; PrismaticCohomology §0.65; KTheoryFiniteLocalFields §§1.6 and 6.5a, with the spectral comparison contract; Layer 2; Layer 3; Layer 4; §§4.27–4.28 and §6.2 (Hahn, height and chromatic field maps); EllipticCohomology E2 items 2–3 (gap:all-height-morava-realization); Layer 5; RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; RefinedTraceMethods §§2.3, 2.9 and 4.14–4.15; RefinedTraceMethods §6.1 (Spherical lifts of perfect δ-rings); Mathlib `WittVector`.
+AInfCohomology §AI.7.2; BordismFormalGroups F1–F3 and F6.2; EllipticCohomology E2, with the all-height extension in the supplier contract; EnhancedDerivedSheaves E5:abstract.1–4 and E5:presentability.1–3; PrismaticCohomology §0.65; KTheoryFiniteLocalFields §§1.6 and 6.5a, with the spectral comparison contract; Layer 2; Layer 3; Layer 4; §§4.27–4.28 and §6.2 (Hahn, height and chromatic field maps); EllipticCohomology E2.2–E2.3 (gap:all-height-morava-realization); Layer 5; RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; RefinedTraceMethods §§2.3, 2.9 and 4.14–4.15; RefinedTraceMethods §6.1 (Spherical lifts of perfect δ-rings); Mathlib `WittVector`.
 
 ## Layer 7: Telescopic K-theory of coefficient rings
 
@@ -1827,7 +1827,7 @@ A proof route is as follows. The finite Postnikov ring is acyclic at every posit
 - At r=0 this recovers the high-height vanishing of K(Z).
 - r=0,1;i=2: τ≤₀S=Hℤ; L_T(2)K(τ≤₀S)=L_T(2)K(τ≤₁S)=0.
 
-*Needs:* §5.5 (The chromatic purity theorem); §5.1 (High-height connective-cover invariance); GeneralizedCohomology G3 item 8 (spectral Postnikov truncations); EnhancedDerivedSheaves E5:abstract.2 (multiplicative Postnikov contract).
+*Needs:* §5.5 (The chromatic purity theorem); §5.1 (High-height connective-cover invariance); GeneralizedCohomology G3.8 (spectral Postnikov truncations); EnhancedDerivedSheaves E5:abstract.2 (multiplicative Postnikov contract).
 
 ### 7.6 Truncated Brown–Peterson localization
 
@@ -1844,7 +1844,7 @@ A proof route is as follows. Use the chromatic localization behavior of BP⟨n�
 - For n≥2 the corresponding rational/unlocalized fiber sequence can fail; the localized statement must survive that negative control.
 - n=0,1,2; i=n+1,n+2: high comparisons at i=1,2,3 respectively; vanishing begins at i=2,3,4; first three-term sequence only n≥1.
 
-*Needs:* §5.5 (The chromatic purity theorem); BordismFormalGroups F1–F3; §4.21 (Chromatic support of BP truncations); §6.1 (Theorem B and vanishing for algebras).
+*Needs:* §5.5 (The chromatic purity theorem); BordismFormalGroups Layers 1–3; §4.21 (Chromatic support of BP truncations); §6.1 (Theorem B and vanishing for algebras).
 
 ### 7.7 Purity for suspension A-theory
 
@@ -1895,7 +1895,7 @@ A proof route is as follows. Import the distinct chromatic comparisons tmf→Tmf
 - With A = tmf the T(2) comparison is with Tmf; the displayed periodic TMF comparison is asserted at T(3).
 - A = tmf; A = 0;i=2,3,4: height 2 comparison goes to Tmf, height 3 to TMF, height 4 K=0; zero algebra gives all values 0.
 
-*Needs:* §5.5 (The chromatic purity theorem); §6.1 (Theorem B and vanishing for algebras); EllipticCohomology E1–E4 and E6, with the spectral comparisons in the supplier contract; §4.30 (Chromatic bounds for modular forms).
+*Needs:* §5.5 (The chromatic purity theorem); §6.1 (Theorem B and vanishing for algebras); EllipticCohomology Layers 1–4 and 6, with the spectral comparisons in the supplier contract; §4.30 (Chromatic bounds for modular forms).
 
 ### 7.10 K-theory of Morava K-theory
 
@@ -1912,7 +1912,7 @@ A proof route is as follows. Use the known chromatic support of the E1 Morava co
 - At m=1 only heights 0,1,2 can remain; the displayed splitting identifies its p-inverted K-spectrum, alongside the positive-height support statement.
 - m=1,p=2,3; i=3; p-inverted splitting: remaining possible heights {0,1,2}; L_T(3)K(K(1))=0; rational ranks in degrees (0,1) of the splitting summands are (1,0) and (0,1), giving (1,1) for the sum.
 
-*Needs:* §5.5 (The chromatic purity theorem); §3.4 (Regular ring-spectrum devissage); §2.3 (Rational and p-adic truncation); RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; BordismFormalGroups F1–F3; §4.4 (Ring-spectrum acyclicity comparison).
+*Needs:* §5.5 (The chromatic purity theorem); §3.4 (Regular ring-spectrum devissage); §2.3 (Rational and p-adic truncation); RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; BordismFormalGroups Layers 1–3; §4.4 (Ring-spectrum acyclicity comparison).
 
 ### 7.11 Classical regular localization checks
 
@@ -1929,7 +1929,7 @@ A proof route is as follows. Prove the right-regular noetherian and coherent-sup
 - The general tmf-algebra case is supplied by purity and does not inherit a K(Z) fiber without regularity.
 - ko→KO; tmf→Tmf; i=2: both coefficient fibers have K(ℤ) under the stated regular models; L_T(2)K(ℤ)=0.
 
-*Needs:* §3.4 (Regular ring-spectrum devissage); GeneralizedCohomology G5.4 and TopologicalKTheory T7.1; EllipticCohomology E1–E4 and E6, with the spectral comparisons in the supplier contract; §4.45 (Mitchell vanishing and the p-inverted sphere); §4.30; EllipticCohomology E1–E4 and E6.
+*Needs:* §3.4 (Regular ring-spectrum devissage); GeneralizedCohomology G5.4 and TopologicalKTheory T7.1; EllipticCohomology Layers 1–4 and 6, with the spectral comparisons in the supplier contract; §4.45 (Mitchell vanishing and the p-inverted sphere); §4.30; EllipticCohomology Layers 1–4 and 6.
 
 ### Examples
 
@@ -1967,7 +1967,7 @@ The interface includes:
 - The ε condition has a uniform finite set of primes; arbitrary pointwise periodic acyclicity is not its definition.
 - Σ=∅; T=0; zero tower; constant tower: F=0 allowed for empty Σ, giving T_(ε,∅)=T; zero tower nilpotence length 1; constant nonzero tower rapid but not nilpotent.
 
-*Needs:* RefinedTraceMethods §4.9, Localizing and truncating small-category invariants; EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; GeneralizedCohomology G2 and G5.1.
+*Needs:* RefinedTraceMethods §4.9, Localizing and truncating small-category invariants; EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; GeneralizedCohomology Layer 2 and §G5.1.
 
 ### 8.1a Linear weakly additive motives
 
@@ -2053,7 +2053,7 @@ A proof route is as follows. Use the equivariant finite-complex construction of 
 - At H=1 the sphere is a rank-one witness; a free twisted k[H]-module of rank d has k-dimension d|H|.
 - H=1; nontrivial finite H; X from even-cell theorem: H=1 admits X=S, rank1; free k[H] rank d has k-dimension d|H|; d≥1 makes d|H| nonzero in ℚ.
 
-*Needs:* EllipticCohomology E2, with the all-height extension in the supplier contract; GeneralizedCohomology G2 and G5.1.
+*Needs:* EllipticCohomology Layer 2, with the all-height extension in the supplier contract; GeneralizedCohomology Layer 2 and §G5.1.
 
 ### 8.5 Rational transfer for higher real K-theories
 
@@ -2070,7 +2070,7 @@ A proof route is as follows. Use the even finite equivariant complex of the prec
 - The argument retains the field-automorphism factor; at p=3 it applies to the full order-24 supersingular group.
 - H=1; p=2 and p=3 supersingular groups: transfer=id at H=1; finite-group orders 48 and 24; after rationalizing a free rank d|H| class, divide by nonzero d|H|.
 
-*Needs:* RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; §8.3 (Telescopic K-theory Galois descent); EllipticCohomology E2, with the all-height extension in the supplier contract; EllipticCohomology E2 items 2–3 (gap:all-height-morava-realization); §8.4 (Even finite complexes for semilinear Morava modules).
+*Needs:* RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; §8.3 (Telescopic K-theory Galois descent); EllipticCohomology Layer 2, with the all-height extension in the supplier contract; EllipticCohomology E2.2–E2.3 (gap:all-height-morava-realization); §8.4 (Even finite complexes for semilinear Morava modules).
 
 ### 8.6 Supersingular fixed-point description
 
@@ -2088,7 +2088,7 @@ A proof route is as follows. Use the modular chromatic comparison to replace tmf
 - p=2,3; full versus geometric groups: |GL₂(𝔽₃)|=(9−1)(9−3)=48; at 3 the semilinear group has 12·2=24 elements.
 - At p=3, TMF(3) has 3 inverted and hence K(2)-localization zero; it cannot model the nonzero E₂ used here. The p=3 action instead comes from the supersingular curve over 𝔽₉.
 
-*Needs:* §7.9 (Purity for tmf-algebras); §8.3 (Telescopic K-theory Galois descent); §8.5 (Rational transfer for higher real K-theories); EllipticCohomology E1–E4 and E6, with the spectral comparisons in the supplier contract; gap:elliptic-level-three-galois; gap:elliptic-supersingular-at-two; gap:elliptic-supersingular-at-three.
+*Needs:* §7.9 (Purity for tmf-algebras); §8.3 (Telescopic K-theory Galois descent); §8.5 (Rational transfer for higher real K-theories); EllipticCohomology Layers 1–4 and 6, with the spectral comparisons in the supplier contract; gap:elliptic-level-three-galois; gap:elliptic-supersingular-at-two; gap:elliptic-supersingular-at-three.
 
 ### Examples
 
@@ -2096,7 +2096,7 @@ For the degree-two trivial torsor A→A×A, the transfer on K₀ is (a,b)↦a+b 
 
 ### Dependencies
 
-EllipticCohomology E1–E4 and E6, with the spectral comparisons in the supplier contract; EllipticCohomology E2, with the all-height extension in the supplier contract; EllipticCohomology E2 items 2–3 (gap:all-height-morava-realization); EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; GeneralizedCohomology G2 and G5.1; Layer 0; Layer 4; §7.9 (Purity for tmf-algebras); RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; RefinedTraceMethods §4.9, Localizing and truncating small-category invariants; RefinedTraceMethods §§2.1–2.2; BordismFormalGroups F6.5.
+EllipticCohomology E1–E4 and E6, with the spectral comparisons in the supplier contract; EllipticCohomology E2, with the all-height extension in the supplier contract; EllipticCohomology E2.2–E2.3 (gap:all-height-morava-realization); EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; GeneralizedCohomology G2 and G5.1; Layer 0; Layer 4; §7.9 (Purity for tmf-algebras); RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; RefinedTraceMethods §4.9, Localizing and truncating small-category invariants; RefinedTraceMethods §§2.1–2.2; BordismFormalGroups F6.5.
 
 ## Layer 9: Height-one structure and its limits
 

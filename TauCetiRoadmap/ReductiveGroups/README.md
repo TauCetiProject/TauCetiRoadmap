@@ -98,7 +98,7 @@ nothing here is imported from it. ReductiveGroupsPartII RG2.3.7 states Lang's th
 again under its own name; it is a consumer of Layer 7a, not a second supplier of it.
 IntegralHeckeAndGaloisDeterminants §0.7 states the rational cohomology and induction of
 Layer 1.1; it is a consumer of Layer 1.1 and is not imported here.
-AdelicAlgebraicGroups AA.3.1 states the characteristic-zero Levi decomposition of Layer 6A
+AdelicAlgebraicGroups §3.1 states the characteristic-zero Levi decomposition of Layer 6A
 again, for closed subgroups, and is a consumer of Layer 6A.
 
 Generic fpqc descent of quasi-coherent modules and sheaves belongs to
@@ -1310,11 +1310,24 @@ Citations of this roadmap in its earlier layer numbering map as follows (old →
   relative reductive groups with the schemes of maximal tori and of Borel subgroups, central
   isogenies and the simply connected and adjoint forms, and pseudo-reductive groups) → Layer 9D.
 - Layer 8's bullet *Relative reductive groups over an affine Noetherian base* → Layer 9D's
-  bullet *Relative reductive groups over an arbitrary affine base*, which drops the
-  Noetherian hypothesis.
+  former bullet *Relative reductive groups over an arbitrary affine base*, now §§9D.1–9D.2 and
+  9D.4–9D.8, which drops the Noetherian hypothesis.
 - Layer 7g, *Steinberg endomorphisms and extension of Layers 7a–7f* → Layer 9E.
 - Layer 9B's bullets *Split reductive group schemes over a base* and *Pinnings* → §§8.1–8.2,
   the present Layer 8, *split groups and pinnings*.
+- Layer 5's bullets *Unipotent groups*, *Solvable groups* and *Radical descent and quotient
+  comparison* → §§5.1, 5.3 and 5.2.
+- The bullets of Layers 3, 4 and 6 are now §§3.1–3.5, 4.1–4.3 and 6.1–6.3, in order; Layer 3's
+  first bullet is §§3.1–3.2 and Layer 6's second is §§6.2–6.3.
+- Layer 6A's items 1–4 → §§6A.1–6A.4; the statement of the Levi decomposition and its exports,
+  formerly the layer's opening and closing paragraphs, are in §6A.4.
+- Layer 7's items *Parabolic subgroup schemes and Levi decompositions* and *Bruhat
+  decomposition* → §§7.3–7.4.
+- Layer 7a's paragraphs *Lang's theorem* and *Fixed-coset lifting* → §§7a.2–7a.3; its Frobenius
+  and rational-point setup is §7a.1.
+- Layer 9D's bullets *isomorphism and existence theorems* → §9D.3, *Relative reductive groups
+  over an arbitrary affine base* → §§9D.1–9D.2 and 9D.4–9D.8, and *Pseudo-reductive basic theory
+  over arbitrary fields* → §9D.9.
 - All other layer and section numbers, including 3A.1–3A.7, 5P, 6A, 6B, 7C, 7a–7f, 9A–9C
   and 10–11, are unchanged.
 
@@ -1349,7 +1362,7 @@ Citations of this roadmap in its earlier layer numbering map as follows (old →
   p. 116, for flat sheaves and sheafification). Construct the Hopf/points descent adapters
   and prove the group-specific representability theorems of Layer 3. *Needs:* Tau Ceti's
   base-change functors and `CommHopfAlgCat.baseChangePointsMulEquiv`; SchemeAndStackFoundations
-  §1.1, §§1.13–1.15; ModularCurves §0E; the native fppf quotient sheaves.
+  §1.1, §§1.13–1.15; ModularCurves §0.5; the native fppf quotient sheaves.
 
 ### Examples
 
@@ -1381,7 +1394,7 @@ Citations of this roadmap in its earlier layer numbering map as follows (old →
 ### Dependencies
 
 Tau Ceti's affine group-scheme dictionary, points functors and base change (supplier
-contracts); SchemeAndStackFoundations §1.1, §§1.13–1.15 and ModularCurves §0E for the descent
+contracts); SchemeAndStackFoundations §1.1, §§1.13–1.15 and ModularCurves §0.5 for the descent
 adapters.
 
 ## Layer 1: representations = comodules
@@ -1647,124 +1660,152 @@ modules. Smoothness is required for equality of geometric
 and tangent dimensions, not for constructing the tangent Lie algebra.
 
 ## Layer 3: subgroups, quotients, components
-- **Hopf ideals ↔ closed subgroup schemes:** an ideal `I` with `Δ(I) ⊆ I⊗A + A⊗I`,
-  `ε(I)=0`, `S(I) ⊆ I`, and the quotient Hopf algebra `A/I` (Milne, Definition 3.10,
-  Propositions 3.11 and 3.15, pp. 67–68). The order-reversing bijection between Hopf ideals of
-  `A` and closed subgroup schemes of `Spec A`, over every commutative ring, and the kernel of a
-  homomorphism as the closed subgroup cut out by the kernel Hopf ideal and as the fibre over the
-  identity section are pinned (`TauCeti.CommHopfAlgCat.hopfIdealOrderIsoClosedSubgroup`,
-  `TauCeti.CommHopfAlgCat.isPullback_kernelSpec`, supplier contracts) and consumed. Prove that a
-  homomorphism of affine group schemes of finite type over a field is a monomorphism exactly
-  when it is a closed immersion (Milne, Theorem 5.34, p. 107; for affine groups, Corollary 3.35,
-  p. 75). Route, for affine groups: factor `H → G` through its image, a closed subgroup, with
-  `H → image` faithfully flat (Theorem 3.34, p. 75). This needs that a finitely generated Hopf
-  algebra is faithfully flat over each Hopf subalgebra (Theorem 3.31, p. 73). A faithfully flat
-  homomorphism with trivial kernel is then an isomorphism, by faithfully flat descent of points.
-  This route needs no quotient `G/H` by a subgroup that is not normal. *Needs:* the pinned image
-  factorization `TauCeti.CommHopfAlgCat.image`, `TauCeti.CommHopfAlgCat.imageι` and its faithful
-  flatness for a geometrically reduced source, `TauCeti.CommHopfAlgCat.faithfullyFlat_imageι`
-  (supplier contracts, *Closed subgroups and kernels*). The extension of that faithful flatness
-  to nonreduced sources, such as `μ_p → GL₁` in characteristic `p`, whose source
-  `k[t]/(t^p − 1)` is not geometrically reduced, is part of this target. Also needed are the
-  pinned descent of points `TauCeti.AlgHom.faithfullyFlatDescentMulEquiv` (same contract) and the
-  scheme kernels of this section.
-  Transport the native kernel–differential Lie equivalence through Layer 0's
-  scheme/Hopf dictionary and Layer 2's tangent comparison: for a group morphism
-  f:G→H, its inclusion Lie(ker f)→Lie(G) agrees with the inclusion ker(df)→Lie(G).
-  No kernel smoothness is assumed (Milne, 10.14, p. 190). When ker f is smooth, deduce
-  dim ker(df) = dim ker f, with the scheme dimension of ker f, not the dimension of its reduced
-  point set (Milne, Proposition 1.37, p. 18). *Needs:* Layer 0's
-  dictionary; Layer 2's tangent comparison; the native kernel Lie equivalence
-  in the supplier contract; the scheme-kernel construction in this section. For Frobenius on
-  𝔾_a in characteristic p the kernel α_p has tangent space k, matching the kernel
-  of the zero differential, while its geometric dimension is 0. For the identity
-  of 𝔾_a both kernels have tangent dimension 0; for 𝔾_a→1 both have tangent
-  dimension 1 and the comparison is the identity on k.
-- **Normality and quotients:** normal = Hopf ideal stable under the adjoint coaction
-  (needs the conjugation/adjoint morphism at Hopf level), the pinned `TauCeti.HopfIdeal.IsNormal`:
-  the conjugation coordinate map carries the ideal into `H ⊗ I` (supplier contracts). The quotient `G/H` is first the
-  native **fppf sheaf quotient** (`CommHopfAlgCat.fppfHomogeneousQuotient` for any closed
-  `H`, `TauCeti.CommHopfAlgCat.fppfQuotientSheaf` for normal `H`); whether it is represented
-  by a scheme (and when by an *affine* one, e.g. `H` reductive, by the pinned affine direction
-  of Matsushima's criterion and its extension in Layer 6B)
-  is a **theorem with hypotheses**, not automatic. For a geometrically reduced group the
-  quotient by a normal closed subgroup is represented by its coinvariant Hopf algebra, by the
-  pinned `TauCeti.CommHopfAlgCat.coinvariantsFppfQuotientIso`. Prove that every normal closed
-  subgroup of an affine group scheme of finite type over a field, nonreduced groups included,
-  is the kernel of a quotient map to an affine group scheme, that the quotient sheaf is then
-  represented by it, and the short exact sequences and isomorphism theorems this gives (Milne,
-  Theorem 5.14 and Proposition 5.18, pp. 102–103). No perfectness, smoothness or
-  characteristic hypothesis is imposed. The quotient map `q : G → Q` is faithfully flat with
-  scheme kernel `N`, and every homomorphism `G → K` that is trivial on `N` factors uniquely
-  through `q` (Milne, Theorem 5.13, p. 101). The identification of `Q` with the fppf quotient
-  carries its projection to `q` and its kernel inclusion to `N → G`; it is not an
-  identification with `G(k)/N(k)`. Extension of the base field preserves `Q`, `q` and this
-  kernel comparison, by the universal property of the sheaf quotient and faithfully flat
-  descent. The headline
-  `StructureAcceptance.isIso_coinvariantsQuotient_of_isNormal` states the representation in
-  coinvariant form: for a normal Hopf ideal `I` of a finite-type commutative Hopf algebra `O(G)`
-  over a field, the map from the fppf homogeneous quotient `G/N` to the fppf sheaf of points of
-  `Spec O(G)^N`, with `O(G)^N` the right `I`-coinvariants, is an isomorphism, and `O(G)` is
-  faithfully flat over `O(G)^N` (Milne, Propositions 5.21 and 5.25, pp. 104–105, for the
-  universal property and faithful flatness of the quotient map). For `μ_p ⊂ μ_{p²}` in
-  characteristic `p`, with `O(μ_{p²}) = k[t]/(t^{p²} − 1)`, the coinvariants are `k[t^p]`, the
-  quotient is `μ_p` and `O(μ_{p²})` is free of rank `p` over it; for `N = G` the coinvariants are
-  `k`, and for `N = 1` they are all of `O(G)`. *Needs:* the native fppf quotient sheaves
-  and the pinned geometrically reduced case; Layer 1's faithful representations (the quotient
-  is constructed inside a representation); SchemeAndStackFoundations §§1.13–1.15 for torsors;
-  ModularCurves §0E's affine faithfully flat descent for the base-change statement.
-- **Takeuchi correspondence:** for a commutative Hopf algebra `A = O(G)` of finite type over a
-  field, `B ↦ A·B⁺` (with `B⁺ = B ∩ ker ε`; the pinned
-  `TauCeti.CommHopfAlgCat.kernelHopfIdeal (hopfSubalgebraι hB)`, normal by
-  `isNormal_kernelHopfIdeal`) and `I ↦ A^{co A/I}` (`TauCeti.HopfIdeal.coinvariants`, a Hopf
-  subalgebra by `IsNormal.isHopfSubalgebra_coinvariants`) form a Galois connection between Hopf
-  subalgebras and normal Hopf ideals, both ordered by inclusion: `A·B⁺ ≤ I ↔ B ≤ A^{co A/I}` is
-  the pinned `TauCeti.HopfIdeal.forall_hom_mem_coinvariants_iff` for the inclusion of `B`. Package
-  it, and prove it is an order isomorphism (Takeuchi 1972, Theorem 4.3, p. 261):
-  `kernelHopfIdeal_coinvariantsι` and `coinvariants_kernelHopfIdeal_hopfSubalgebraι`.
-  Geometrically it is the order-reversing bijection between normal closed subgroups and quotients
-  of `G`. *Route:* the first identity is the scheme kernel of `q` in the quotient item above; for
-  geometrically reduced `A` it is the pinned
-  `TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_eq`. The second is faithfully flat
-  descent along `B → A`, the pinned `TauCeti.CommHopfAlgCat.coinvariants_kernelHopfIdeal_eq_range`
-  for the inclusion of `B`, whose range is `B`. It uses that `A` is faithfully flat over every
-  Hopf subalgebra (Takeuchi 1972, Theorem 3.1, p. 253); for a finitely generated one this is
-  Milne, Theorem 3.31, p. 73, which the monomorphism item above also needs. *Needs:* this
-  section's quotient and monomorphism items. *Checks:* `I = 0 ↔ B = k`; `I = A⁺ ↔ B = A`;
-  for `μ_p ⊂ μ_{p²}`, `I = (t^p − 1) ↔ B = k[t^p]`. Normality is needed: for the constant group
-  `S₃` and the non-normal `⟨(12)⟩`, the coinvariants are the 3-dimensional algebra of functions on
-  `S₃/⟨(12)⟩`, which is not a Hopf subalgebra, since `S₃` has no normal subgroup of order 2.
-- **Identity component `G°` and component group `π₀(G)`:** `G°` is the connected
-  component of the identity; it is an open and closed normal subgroup scheme with the
-  inherited scheme structure, its formation commutes
-  with extension of the base field, and it is geometrically connected (Milne,
-  Proposition 1.34, p. 16). For a group scheme over a field, connected and geometrically
-  connected therefore agree, because of the rational point `e`; the distinction between
-  `k` and `k̄` survives in `π₀(G) = G/G°`, whose `k`-points need not exhaust its geometric
-  points. `π₀(G)` is a finite étale group scheme and `G°` is the unique connected normal
-  subgroup with étale quotient (Milne, Proposition 5.58, p. 114); no smoothness or
-  perfectness hypothesis is needed for this. The geometric points of `π₀(G)` are the
-  connected components of `G_k̄`, with the continuous action of the absolute Galois group and
-  the multiplication induced from `G`. Prove (Milne, Proposition 2.37 and Definition 2.38,
-  pp. 51–52):
-  - the sequence `1 → G° → G → π₀(G) → 1` is exact as fppf sheaves, with faithfully flat
-    projection, and every homomorphism from `G` to a finite étale `k`-group factors uniquely
-    through `π₀(G)`;
-  - `G°`, `π₀(G)` and this sequence commute with every field extension, inseparable ones
-    included, and with finite products;
-  - the degree of `π₀(G)` is the number of geometric connected components of `G`, so `π₀(G)`
-    is trivial exactly when `G` is geometrically connected, that is, when `O(G) ⊗_k k̄` has no
-    idempotents other than `0` and `1`;
-  - `G°` keeps the nilpotents of `G`, and its reduction is in general a different subgroup
-    scheme; when `G` is smooth, so is its open subgroup `G°`.
 
-  *Needs:* Layer 0's dictionary; the quotient construction above; the pinned identity
-  component `TauCeti.FiniteTypeCommHopfAlgCat.identityComponent` over an algebraically closed
-  field (supplier contracts, *Native reductive structure*); ModularCurves §0E for descent
-  along the field extension; Mathlib's connected components and idempotents.
-  ⚠ Reserve the term **connected–étale sequence** for *finite* group schemes; here use
-  "identity component and component group", and "connected" always means the geometric
-  notion.
+### 3.1 Hopf ideals, closed subgroups and monomorphisms
+
+**Hopf ideals ↔ closed subgroup schemes:** an ideal `I` with `Δ(I) ⊆ I⊗A + A⊗I`,
+`ε(I)=0`, `S(I) ⊆ I`, and the quotient Hopf algebra `A/I` (Milne, Definition 3.10,
+Propositions 3.11 and 3.15, pp. 67–68). The order-reversing bijection between Hopf ideals of
+`A` and closed subgroup schemes of `Spec A`, over every commutative ring, and the kernel of a
+homomorphism as the closed subgroup cut out by the kernel Hopf ideal and as the fibre over the
+identity section are pinned (`TauCeti.CommHopfAlgCat.hopfIdealOrderIsoClosedSubgroup`,
+`TauCeti.CommHopfAlgCat.isPullback_kernelSpec`, supplier contracts) and consumed. Prove that a
+homomorphism of affine group schemes of finite type over a field is a monomorphism exactly
+when it is a closed immersion (Milne, Theorem 5.34, p. 107; for affine groups, Corollary 3.35,
+p. 75). Route, for affine groups: factor `H → G` through its image, a closed subgroup, with
+`H → image` faithfully flat (Theorem 3.34, p. 75). This needs that a finitely generated Hopf
+algebra is faithfully flat over each Hopf subalgebra (Theorem 3.31, p. 73). A faithfully flat
+homomorphism with trivial kernel is then an isomorphism, by faithfully flat descent of points.
+This route needs no quotient `G/H` by a subgroup that is not normal. The faithful flatness of
+the image factorization is pinned for a geometrically reduced source; its extension to
+nonreduced sources, such as `μ_p → GL₁` in characteristic `p`, whose source
+`k[t]/(t^p − 1)` is not geometrically reduced, is part of this target.
+
+*Needs:* Layer 0's dictionary; the pinned image
+factorization `TauCeti.CommHopfAlgCat.image`, `TauCeti.CommHopfAlgCat.imageι` and its faithful
+flatness for a geometrically reduced source, `TauCeti.CommHopfAlgCat.faithfullyFlat_imageι`
+(supplier contracts, *Closed subgroups and kernels*). Also needed are the
+pinned descent of points `TauCeti.AlgHom.faithfullyFlatDescentMulEquiv` (same contract) and the
+scheme kernels of this section.
+
+### 3.2 The Lie algebra of a kernel
+
+Transport the native kernel–differential Lie equivalence through Layer 0's
+scheme/Hopf dictionary and Layer 2's tangent comparison: for a group morphism
+f:G→H, its inclusion Lie(ker f)→Lie(G) agrees with the inclusion ker(df)→Lie(G).
+No kernel smoothness is assumed (Milne, 10.14, p. 190). When ker f is smooth, deduce
+dim ker(df) = dim ker f, with the scheme dimension of ker f, not the dimension of its reduced
+point set (Milne, Proposition 1.37, p. 18).
+
+*Needs:* Layer 0's
+dictionary; Layer 2's tangent comparison; the native kernel Lie equivalence
+in the supplier contract; §3.1's scheme-kernel construction.
+
+For Frobenius on
+𝔾_a in characteristic p the kernel α_p has tangent space k, matching the kernel
+of the zero differential, while its geometric dimension is 0. For the identity
+of 𝔾_a both kernels have tangent dimension 0; for 𝔾_a→1 both have tangent
+dimension 1 and the comparison is the identity on k.
+
+### 3.3 Normality and quotients
+
+**Normality and quotients:** normal = Hopf ideal stable under the adjoint coaction
+(needs the conjugation/adjoint morphism at Hopf level), the pinned `TauCeti.HopfIdeal.IsNormal`:
+the conjugation coordinate map carries the ideal into `H ⊗ I` (supplier contracts). The quotient `G/H` is first the
+native **fppf sheaf quotient** (`CommHopfAlgCat.fppfHomogeneousQuotient` for any closed
+`H`, `TauCeti.CommHopfAlgCat.fppfQuotientSheaf` for normal `H`); whether it is represented
+by a scheme (and when by an *affine* one, e.g. `H` reductive, by the pinned affine direction
+of Matsushima's criterion and its extension in Layer 6B)
+is a **theorem with hypotheses**, not automatic. For a geometrically reduced group the
+quotient by a normal closed subgroup is represented by its coinvariant Hopf algebra, by the
+pinned `TauCeti.CommHopfAlgCat.coinvariantsFppfQuotientIso`. Prove that every normal closed
+subgroup of an affine group scheme of finite type over a field, nonreduced groups included,
+is the kernel of a quotient map to an affine group scheme, that the quotient sheaf is then
+represented by it, and the short exact sequences and isomorphism theorems this gives (Milne,
+Theorem 5.14 and Proposition 5.18, pp. 102–103). No perfectness, smoothness or
+characteristic hypothesis is imposed. The quotient map `q : G → Q` is faithfully flat with
+scheme kernel `N`, and every homomorphism `G → K` that is trivial on `N` factors uniquely
+through `q` (Milne, Theorem 5.13, p. 101). The identification of `Q` with the fppf quotient
+carries its projection to `q` and its kernel inclusion to `N → G`; it is not an
+identification with `G(k)/N(k)`. Extension of the base field preserves `Q`, `q` and this
+kernel comparison, by the universal property of the sheaf quotient and faithfully flat
+descent. The headline
+`StructureAcceptance.isIso_coinvariantsQuotient_of_isNormal` states the representation in
+coinvariant form: for a normal Hopf ideal `I` of a finite-type commutative Hopf algebra `O(G)`
+over a field, the map from the fppf homogeneous quotient `G/N` to the fppf sheaf of points of
+`Spec O(G)^N`, with `O(G)^N` the right `I`-coinvariants, is an isomorphism, and `O(G)` is
+faithfully flat over `O(G)^N` (Milne, Propositions 5.21 and 5.25, pp. 104–105, for the
+universal property and faithful flatness of the quotient map). For `μ_p ⊂ μ_{p²}` in
+characteristic `p`, with `O(μ_{p²}) = k[t]/(t^{p²} − 1)`, the coinvariants are `k[t^p]`, the
+quotient is `μ_p` and `O(μ_{p²})` is free of rank `p` over it; for `N = G` the coinvariants are
+`k`, and for `N = 1` they are all of `O(G)`.
+
+*Needs:* §3.1's closed subgroups and scheme kernels; the native fppf quotient sheaves
+and the pinned geometrically reduced case; Layer 1's faithful representations (the quotient
+is constructed inside a representation); SchemeAndStackFoundations §§1.13–1.15 for torsors;
+ModularCurves §0.5's affine faithfully flat descent for the base-change statement.
+
+### 3.4 The Takeuchi correspondence
+
+**Takeuchi correspondence:** for a commutative Hopf algebra `A = O(G)` of finite type over a
+field, `B ↦ A·B⁺` (with `B⁺ = B ∩ ker ε`; the pinned
+`TauCeti.CommHopfAlgCat.kernelHopfIdeal (hopfSubalgebraι hB)`, normal by
+`isNormal_kernelHopfIdeal`) and `I ↦ A^{co A/I}` (`TauCeti.HopfIdeal.coinvariants`, a Hopf
+subalgebra by `IsNormal.isHopfSubalgebra_coinvariants`) form a Galois connection between Hopf
+subalgebras and normal Hopf ideals, both ordered by inclusion: `A·B⁺ ≤ I ↔ B ≤ A^{co A/I}` is
+the pinned `TauCeti.HopfIdeal.forall_hom_mem_coinvariants_iff` for the inclusion of `B`. Package
+it, and prove it is an order isomorphism (Takeuchi 1972, Theorem 4.3, p. 261):
+`kernelHopfIdeal_coinvariantsι` and `coinvariants_kernelHopfIdeal_hopfSubalgebraι`.
+Geometrically it is the order-reversing bijection between normal closed subgroups and quotients
+of `G`. *Route:* the first identity is the scheme kernel of `q` in §3.3; for
+geometrically reduced `A` it is the pinned
+`TauCeti.CommHopfAlgCat.kernelHopfIdeal_coinvariantsι_eq`. The second is faithfully flat
+descent along `B → A`, the pinned `TauCeti.CommHopfAlgCat.coinvariants_kernelHopfIdeal_eq_range`
+for the inclusion of `B`, whose range is `B`. It uses that `A` is faithfully flat over every
+Hopf subalgebra (Takeuchi 1972, Theorem 3.1, p. 253); for a finitely generated one this is
+Milne, Theorem 3.31, p. 73, which the monomorphism criterion of §3.1 also needs.
+
+*Needs:* §3.1's monomorphism criterion; §3.3's quotients.
+
+*Checks:* `I = 0 ↔ B = k`; `I = A⁺ ↔ B = A`;
+for `μ_p ⊂ μ_{p²}`, `I = (t^p − 1) ↔ B = k[t^p]`. Normality is needed: for the constant group
+`S₃` and the non-normal `⟨(12)⟩`, the coinvariants are the 3-dimensional algebra of functions on
+`S₃/⟨(12)⟩`, which is not a Hopf subalgebra, since `S₃` has no normal subgroup of order 2.
+
+### 3.5 Identity component and component group
+
+**Identity component `G°` and component group `π₀(G)`:** `G°` is the connected
+component of the identity; it is an open and closed normal subgroup scheme with the
+inherited scheme structure, its formation commutes
+with extension of the base field, and it is geometrically connected (Milne,
+Proposition 1.34, p. 16). For a group scheme over a field, connected and geometrically
+connected therefore agree, because of the rational point `e`; the distinction between
+`k` and `k̄` survives in `π₀(G) = G/G°`, whose `k`-points need not exhaust its geometric
+points. `π₀(G)` is a finite étale group scheme and `G°` is the unique connected normal
+subgroup with étale quotient (Milne, Proposition 5.58, p. 114); no smoothness or
+perfectness hypothesis is needed for this. The geometric points of `π₀(G)` are the
+connected components of `G_k̄`, with the continuous action of the absolute Galois group and
+the multiplication induced from `G`. Prove (Milne, Proposition 2.37 and Definition 2.38,
+pp. 51–52):
+- the sequence `1 → G° → G → π₀(G) → 1` is exact as fppf sheaves, with faithfully flat
+  projection, and every homomorphism from `G` to a finite étale `k`-group factors uniquely
+  through `π₀(G)`;
+- `G°`, `π₀(G)` and this sequence commute with every field extension, inseparable ones
+  included, and with finite products;
+- the degree of `π₀(G)` is the number of geometric connected components of `G`, so `π₀(G)`
+  is trivial exactly when `G` is geometrically connected, that is, when `O(G) ⊗_k k̄` has no
+  idempotents other than `0` and `1`;
+- `G°` keeps the nilpotents of `G`, and its reduction is in general a different subgroup
+  scheme; when `G` is smooth, so is its open subgroup `G°`.
+
+⚠ Reserve the term **connected–étale sequence** for *finite* group schemes; here use
+"identity component and component group", and "connected" always means the geometric
+notion.
+
+*Needs:* Layer 0's dictionary; §3.3's quotient construction; the pinned identity
+component `TauCeti.FiniteTypeCommHopfAlgCat.identityComponent` over an algebraically closed
+field (supplier contracts, *Native reductive structure*); ModularCurves §0.5 for descent
+along the field extension; Mathlib's connected components and idempotents.
 
 ### Examples
 
@@ -1808,10 +1849,12 @@ and tangent dimensions, not for constructing the tangent Lie algebra.
 
 ### Dependencies
 
-Layers 0–2; the native fppf quotient sheaves, closed-subgroup classification and scheme kernels,
-and the pinned image factorization, its faithful flatness for a geometrically reduced source and
-the faithfully flat descent of points, and the identity component over an algebraically closed
-field (supplier contracts); SchemeAndStackFoundations §§1.13–1.15; ModularCurves §0E.
+Each section states its needs. The layer as a whole uses Layers 0–2; the native fppf quotient
+sheaves, closed-subgroup classification and scheme kernels, and the pinned image factorization,
+its faithful flatness for a geometrically reduced source and the faithfully flat descent of
+points, and the identity component over an algebraically closed field (supplier contracts);
+SchemeAndStackFoundations §§1.13–1.15 for the quotients of §3.3; ModularCurves §0.5 for the
+base-change statements of §§3.3 and 3.5.
 
 ## Layer 3A: algebraic actions, orbit boundaries and projective closed orbits
 
@@ -2243,122 +2286,138 @@ universal openness of schemes over a field, and the native analytic inverse func
 
 
 ## Layer 4: Jordan decomposition, diagonalizable groups, tori
-- **Jordan decomposition.** For an affine group `G` over a field `k` and a perfect extension
-  field `K`, the unique commuting factorization `g = g_s g_u` of `g ∈ G(K)` with `ρ(g_s) = ρ(g)_s`
-  and `ρ(g_u) = ρ(g)_u` for every finite-dimensional representation `ρ`, and its compatibility
-  with homomorphisms, are pinned (`TauCeti.HopfAlgebra.Point.jordanDecomposition`,
-  `TauCeti.HopfAlgebra.Point.isSemisimple_isUnipotent_unique`,
-  `TauCeti.HopfAlgebra.Point.jordanDecomposition_mapDomain`, supplier contracts; Milne,
-  Theorem 9.18, p. 170, which takes `K = k` perfect, and §§9.19–9.21, p. 171, for homomorphisms
-  and the choice of a faithful representation) and consumed. So are the componentwise
-  decomposition of a product of commuting points,
-  `TauCeti.HopfAlgebra.Point.jordanDecomposition_mul_of_commute` (the parts of an automorphism
-  are polynomials in it, Milne, Theorem 9.11, pp. 168–169), and the compatibility with every
-  homomorphism `K → L` of perfect value fields,
-  `TauCeti.HopfAlgebra.Point.jordanDecomposition_mapValue`. Over an imperfect field `k`
-  it applies with `K` the perfect closure or `k̄`, and the parts of a `k`-point need not be
-  `k`-points (Checks). The remaining target is the unique commuting factorization of a locally
-  finite automorphism of a possibly infinite-dimensional vector space over a perfect field,
-  compatible with every finite-dimensional stable subspace (Milne, Theorem 9.17, p. 170), applied
-  to the regular representation of `G`. *Needs:* the pinned point Jordan decomposition; Layer 1's
-  comodule dictionary and the regular representation; Mathlib's Jordan–Chevalley decomposition of
-  a single endomorphism.
-- **Diagonalizable groups and groups of multiplicative type.** The following are pinned and
-  consumed (supplier contracts), not restated: the scheme anti-equivalence and closed-subgroup
-  stability of diagonalizable groups; the points comparison `D(M)(R) = Hom(M, Rˣ)` for every
-  commutative `k`-algebra `R`, `TauCeti.DiagonalizableGroup.schemePointsMulEquiv`, under which
-  `M → N` induces `D(N) → D(M)` by precomposition (Milne, Proposition 12.3, pp. 231–232); the
-  character-group comparison
-  `TauCeti.DiagonalizableGroup.geometricCharacterGroupEquiv` with trivial Galois action; and
-  exactness in both directions, `TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`
-  (Milne, Theorems 12.8–12.9(a)–(b), p. 233). Also pinned are the weight decomposition
-  `TauCeti.Comodule.isInternal_weightSpace` (Theorem 12.12, (a) ⇒ (b), p. 234) and the
-  definition `TauCeti.multiplicativeTypeCommHopfAlgProperty` of multiplicative type
-  (Definition 12.17, p. 236). For such groups, faithfulness of the character functor over every
-  field and fullness over a perfect field are pinned, as is the classification of the groups
-  split by a given finite Galois extension (Milne, Theorem 12.23, p. 240, in that case). Four
-  targets remain.
-  - Quotient groups of diagonalizable groups are diagonalizable (Milne, Theorem 12.9(c),
-    p. 233). The quotient map makes `O(Q)` a Hopf subalgebra of `k[M]`, and a subcoalgebra of a
-    coalgebra spanned by group-like elements is spanned by the group-like elements it contains.
-    With it, identify the pinned exact sequence of group algebras for `0 → M′ → M → M″ → 0`
-    with the Layer 3 fppf sequence `1 → D(M″) → D(M) → D(M′) → 1`, kernel and represented
-    quotient included (Milne, Theorem 12.9(b)–(c), pp. 233–234).
-  - The converse direction of Milne, Theorem 12.12, pp. 234–235: if every finite-dimensional
-    representation of an affine group `G` over `k` is a sum of characters, then `O(G)` is
-    spanned by its group-like elements. Apply the hypothesis to the finite-dimensional
-    subcomodules of the regular representation; a vector spanning a `G`-stable line of `O(G)` is
-    a scalar multiple of a group-like element.
-  - Every group of multiplicative type over `k` splits over a finite separable extension of `k`
-    (Milne, Theorem 12.18, (a) ⇔ (d), p. 237, and Corollaries 12.19–12.20, p. 238). Route: start
-    from the pinned finite splitting field
-    `TauCeti.multiplicativeTypeCommHopfAlgProperty.exists_finiteDimensional_groupLikeSpanned_baseChange`.
-    Then descend the splitting along its purely inseparable part, since a group of
-    multiplicative type that splits over a purely inseparable extension is already split
-    (Corollary 12.20).
-  - The character functor `G ↦ X*(G)` is an anti-equivalence, over every field `k`, from groups
-    of multiplicative type to finitely generated abelian groups with a continuous action of
-    `Gal(k_s/k)`, and it matches short exact sequences (Milne, Theorem 12.23, p. 240). Base
-    change restricts the Galois action, and a purely inseparable extension of `k` leaves the
-    morphisms between groups of multiplicative type unchanged (Corollary 12.25, p. 240). Route:
-    combine the separable splitting above with the pinned finite Galois descent of
-    `TauCeti/Algebra/AlgebraicGroup/GroupAlgebra/Galois/`. Over an imperfect field the descent
-    goes through `k_s`, not `k̄`, which is not Galois over `k`. This is why the pinned fullness
-    `TauCeti.multiplicativeTypeCommHopfAlgProperty.existsUnique_geometricCharacterMap_eq` assumes
-    `k` perfect.
-  (*Cartier duality* proper is the duality of **finite locally free** commutative group schemes,
-  a related but distinct statement owned by ModularCurves §0B.) *Needs:* the pinned diagonalizable
-  and multiplicative-type theory and finite Galois descent (supplier contracts); Layer 0's
-  dictionary; Layer 1's comodules; Layer 3's quotient maps for the first target; Mathlib's group
-  algebras and `GroupLike`.
-  **Checks.**
-  - In characteristic `p`, the coordinate surjection `k[t,t⁻¹] → k[t]/(t^p−1)` presents
-    `μ_p ⊂ 𝔾_m`. The target has group-like basis `1, t, …, t^(p−1)` and length `p`, but only one
-    geometric point; closed-subgroup stability does not require reducedness.
-  - Quotients: in characteristic `p`, `μ_{p²}/μ_p` has coordinate ring the coinvariants `k[t^p]`,
-    spanned by the group-like elements `t^(pj)`. It is `μ_p = D(ℤ/p)`, whose character group
-    `pℤ/p²ℤ ≅ ℤ/p` is the subgroup of `X*(μ_{p²}) = ℤ/p²` killed by restriction to `μ_p`, as
-    exactness requires.
-  - Converse of 12.12, a non-example: for `𝔾_a`, the representation `a ↦ [[1,a],[0,1]]` has the
-    single stable line `⟨e₁⟩`, so it is not a sum of characters. Likewise the only group-like
-    element of `O(𝔾_a) = k[a]` is `1`, whose span `k` is not `k[a]`. Both conditions fail
-    together, as the equivalence requires.
-  - Separable splitting over an imperfect field: for `k = 𝔽₂(a)` and `b² + b = a`, the extension
-    `k(b)/k` is separable of degree 2. The norm-one torus of `k(b)/k` has `X* = ℤ` with the
-    nontrivial automorphism acting by `−1`, so it is not split over `k`. It stays nonsplit over
-    the purely inseparable `k(√a)`, by Corollary 12.20, and splits over `k(b)`. A splitting field
-    taken inside `k̄` with no separability control can be `k(b, √a)`, of degree 4; its separable
-    part `k(b)` is the one Galois descent uses.
-  - The anti-equivalence over `ℝ`: `μ₄` is diagonalizable, so `X*(μ₄) = ℤ/4` with trivial action.
-    The constant group `ℤ/4` is of multiplicative type with `X* = μ₄(ℂ) ≅ ℤ/4`, on which complex
-    conjugation acts by `−1`. They are not isomorphic over `ℝ`: `μ₄(ℝ) = {±1}` has two points
-    and the constant group has four. A functor to bare abelian groups, without the Galois
-    action, would identify them.
-- **Tori:** split and non-split (Milne, Definition 12.14, p. 236); the **character lattice**
-  `X*(T)` and **cocharacter lattice** `X_*(T)` with their perfect pairing `⟨χ, λ⟩`, defined by
-  `χ ∘ λ : 𝔾_m → 𝔾_m`, `t ↦ t^⟨χ,λ⟩`: the input to root data. That `X*` and `X_*` are free of
-  the same rank with the pairing perfect, and that the character-lattice functor is an
-  anti-equivalence of tori over a perfect field with continuous Galois lattices, are pinned
-  (`TauCeti.TorusCommHopfAlgCat.instCharacterCocharacterPairingIsPerfPair`,
-  `TauCeti.TorusCommHopfAlgCat.finrank_cocharacterLattice_eq_characterLattice`,
-  `TauCeti.TorusCommHopfAlgCat.characterLatticeFunctor_isEquivalence`, supplier contracts) and
-  consumed. Prove, over every field, that the characters defined over `k` are the Galois-fixed
-  geometric characters, and that a group of multiplicative type, in particular a torus, is split
-  exactly when its Galois action on `X*` is trivial (Milne, §12g, pp. 239–240). Prove that a
-  group of multiplicative type is a torus exactly when `X*` is torsion-free, and that the
-  pairing is natural: `⟨f*χ, λ⟩ = ⟨χ, f_*λ⟩` for `f : T → T′`. For a diagonalizable `D(M)`, with
-  `p` the characteristic exponent of `k`, prove that `D(M)` is smooth exactly when `M` has no
-  `p`-torsion, so every `D(M)` is smooth in characteristic zero, and a split torus exactly when
-  `M` is torsion-free (Milne, Remark 12.5, p. 232, and Definition 12.14, p. 236). The
-  torsion-free direction of the last statement is pinned
-  (`TauCeti.splitTorusCommHopfAlgProperty_coordinateRing`), as is the characterization of tori
-  as the geometrically connected and geometrically reduced groups of multiplicative type
-  (`TauCeti.torusCommHopfAlgProperty.iff_multiplicativeType_and_geometricallyConnected_and_geometricallyReduced`).
-  On tori, the anti-equivalence of the previous bullet over every field restricts
-  to the pinned perfect-field equivalence. *Needs:* the pinned torus lattices and
-  character-lattice equivalence; the anti-equivalence of the previous bullet; Layer 0's
-  smoothness dictionary for the smoothness criterion; Mathlib's `RootPairing` vocabulary for the
-  pairing.
+
+### 4.1 Jordan decomposition
+
+For an affine group `G` over a field `k` and a perfect extension
+field `K`, the unique commuting factorization `g = g_s g_u` of `g ∈ G(K)` with `ρ(g_s) = ρ(g)_s`
+and `ρ(g_u) = ρ(g)_u` for every finite-dimensional representation `ρ`, and its compatibility
+with homomorphisms, are pinned (`TauCeti.HopfAlgebra.Point.jordanDecomposition`,
+`TauCeti.HopfAlgebra.Point.isSemisimple_isUnipotent_unique`,
+`TauCeti.HopfAlgebra.Point.jordanDecomposition_mapDomain`, supplier contracts; Milne,
+Theorem 9.18, p. 170, which takes `K = k` perfect, and §§9.19–9.21, p. 171, for homomorphisms
+and the choice of a faithful representation) and consumed. So are the componentwise
+decomposition of a product of commuting points,
+`TauCeti.HopfAlgebra.Point.jordanDecomposition_mul_of_commute` (the parts of an automorphism
+are polynomials in it, Milne, Theorem 9.11, pp. 168–169), and the compatibility with every
+homomorphism `K → L` of perfect value fields,
+`TauCeti.HopfAlgebra.Point.jordanDecomposition_mapValue`. Over an imperfect field `k`
+it applies with `K` the perfect closure or `k̄`, and the parts of a `k`-point need not be
+`k`-points (Checks). The remaining target is the unique commuting factorization of a locally
+finite automorphism of a possibly infinite-dimensional vector space over a perfect field,
+compatible with every finite-dimensional stable subspace (Milne, Theorem 9.17, p. 170), applied
+to the regular representation of `G`.
+
+*Needs:* the pinned point Jordan decomposition; Layer 1's
+comodule dictionary and the regular representation; Mathlib's Jordan–Chevalley decomposition of
+a single endomorphism.
+
+### 4.2 Diagonalizable groups and groups of multiplicative type
+
+The following are pinned and
+consumed (supplier contracts), not restated: the scheme anti-equivalence and closed-subgroup
+stability of diagonalizable groups; the points comparison `D(M)(R) = Hom(M, Rˣ)` for every
+commutative `k`-algebra `R`, `TauCeti.DiagonalizableGroup.schemePointsMulEquiv`, under which
+`M → N` induces `D(N) → D(M)` by precomposition (Milne, Proposition 12.3, pp. 231–232); the
+character-group comparison
+`TauCeti.DiagonalizableGroup.geometricCharacterGroupEquiv` with trivial Galois action; and
+exactness in both directions, `TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`
+(Milne, Theorems 12.8–12.9(a)–(b), p. 233). Also pinned are the weight decomposition
+`TauCeti.Comodule.isInternal_weightSpace` (Theorem 12.12, (a) ⇒ (b), p. 234) and the
+definition `TauCeti.multiplicativeTypeCommHopfAlgProperty` of multiplicative type
+(Definition 12.17, p. 236). For such groups, faithfulness of the character functor over every
+field and fullness over a perfect field are pinned, as is the classification of the groups
+split by a given finite Galois extension (Milne, Theorem 12.23, p. 240, in that case). Four
+targets remain.
+- Quotient groups of diagonalizable groups are diagonalizable (Milne, Theorem 12.9(c),
+  p. 233). The quotient map makes `O(Q)` a Hopf subalgebra of `k[M]`, and a subcoalgebra of a
+  coalgebra spanned by group-like elements is spanned by the group-like elements it contains.
+  With it, identify the pinned exact sequence of group algebras for `0 → M′ → M → M″ → 0`
+  with the Layer 3 fppf sequence `1 → D(M″) → D(M) → D(M′) → 1`, kernel and represented
+  quotient included (Milne, Theorem 12.9(b)–(c), pp. 233–234).
+- The converse direction of Milne, Theorem 12.12, pp. 234–235: if every finite-dimensional
+  representation of an affine group `G` over `k` is a sum of characters, then `O(G)` is
+  spanned by its group-like elements. Apply the hypothesis to the finite-dimensional
+  subcomodules of the regular representation; a vector spanning a `G`-stable line of `O(G)` is
+  a scalar multiple of a group-like element.
+- Every group of multiplicative type over `k` splits over a finite separable extension of `k`
+  (Milne, Theorem 12.18, (a) ⇔ (d), p. 237, and Corollaries 12.19–12.20, p. 238). Route: start
+  from the pinned finite splitting field
+  `TauCeti.multiplicativeTypeCommHopfAlgProperty.exists_finiteDimensional_groupLikeSpanned_baseChange`.
+  Then descend the splitting along its purely inseparable part, since a group of
+  multiplicative type that splits over a purely inseparable extension is already split
+  (Corollary 12.20).
+- The character functor `G ↦ X*(G)` is an anti-equivalence, over every field `k`, from groups
+  of multiplicative type to finitely generated abelian groups with a continuous action of
+  `Gal(k_s/k)`, and it matches short exact sequences (Milne, Theorem 12.23, p. 240). Base
+  change restricts the Galois action, and a purely inseparable extension of `k` leaves the
+  morphisms between groups of multiplicative type unchanged (Corollary 12.25, p. 240). Route:
+  combine the separable splitting above with the pinned finite Galois descent of
+  `TauCeti/Algebra/AlgebraicGroup/GroupAlgebra/Galois/`. Over an imperfect field the descent
+  goes through `k_s`, not `k̄`, which is not Galois over `k`. This is why the pinned fullness
+  `TauCeti.multiplicativeTypeCommHopfAlgProperty.existsUnique_geometricCharacterMap_eq` assumes
+  `k` perfect.
+(*Cartier duality* proper is the duality of **finite locally free** commutative group schemes,
+a related but distinct statement owned by ModularCurves §0B.)
+
+*Needs:* the pinned diagonalizable
+and multiplicative-type theory and finite Galois descent (supplier contracts); Layer 0's
+dictionary; Layer 1's comodules; Layer 3's quotient maps for the first target; Mathlib's group
+algebras and `GroupLike`.
+
+**Checks.**
+- In characteristic `p`, the coordinate surjection `k[t,t⁻¹] → k[t]/(t^p−1)` presents
+  `μ_p ⊂ 𝔾_m`. The target has group-like basis `1, t, …, t^(p−1)` and length `p`, but only one
+  geometric point; closed-subgroup stability does not require reducedness.
+- Quotients: in characteristic `p`, `μ_{p²}/μ_p` has coordinate ring the coinvariants `k[t^p]`,
+  spanned by the group-like elements `t^(pj)`. It is `μ_p = D(ℤ/p)`, whose character group
+  `pℤ/p²ℤ ≅ ℤ/p` is the subgroup of `X*(μ_{p²}) = ℤ/p²` killed by restriction to `μ_p`, as
+  exactness requires.
+- Converse of 12.12, a non-example: for `𝔾_a`, the representation `a ↦ [[1,a],[0,1]]` has the
+  single stable line `⟨e₁⟩`, so it is not a sum of characters. Likewise the only group-like
+  element of `O(𝔾_a) = k[a]` is `1`, whose span `k` is not `k[a]`. Both conditions fail
+  together, as the equivalence requires.
+- Separable splitting over an imperfect field: for `k = 𝔽₂(a)` and `b² + b = a`, the extension
+  `k(b)/k` is separable of degree 2. The norm-one torus of `k(b)/k` has `X* = ℤ` with the
+  nontrivial automorphism acting by `−1`, so it is not split over `k`. It stays nonsplit over
+  the purely inseparable `k(√a)`, by Corollary 12.20, and splits over `k(b)`. A splitting field
+  taken inside `k̄` with no separability control can be `k(b, √a)`, of degree 4; its separable
+  part `k(b)` is the one Galois descent uses.
+- The anti-equivalence over `ℝ`: `μ₄` is diagonalizable, so `X*(μ₄) = ℤ/4` with trivial action.
+  The constant group `ℤ/4` is of multiplicative type with `X* = μ₄(ℂ) ≅ ℤ/4`, on which complex
+  conjugation acts by `−1`. They are not isomorphic over `ℝ`: `μ₄(ℝ) = {±1}` has two points
+  and the constant group has four. A functor to bare abelian groups, without the Galois
+  action, would identify them.
+
+### 4.3 Tori
+
+**Tori:** split and non-split (Milne, Definition 12.14, p. 236); the **character lattice**
+`X*(T)` and **cocharacter lattice** `X_*(T)` with their perfect pairing `⟨χ, λ⟩`, defined by
+`χ ∘ λ : 𝔾_m → 𝔾_m`, `t ↦ t^⟨χ,λ⟩`: the input to root data. That `X*` and `X_*` are free of
+the same rank with the pairing perfect, and that the character-lattice functor is an
+anti-equivalence of tori over a perfect field with continuous Galois lattices, are pinned
+(`TauCeti.TorusCommHopfAlgCat.instCharacterCocharacterPairingIsPerfPair`,
+`TauCeti.TorusCommHopfAlgCat.finrank_cocharacterLattice_eq_characterLattice`,
+`TauCeti.TorusCommHopfAlgCat.characterLatticeFunctor_isEquivalence`, supplier contracts) and
+consumed. Prove, over every field, that the characters defined over `k` are the Galois-fixed
+geometric characters, and that a group of multiplicative type, in particular a torus, is split
+exactly when its Galois action on `X*` is trivial (Milne, §12g, pp. 239–240). Prove that a
+group of multiplicative type is a torus exactly when `X*` is torsion-free, and that the
+pairing is natural: `⟨f*χ, λ⟩ = ⟨χ, f_*λ⟩` for `f : T → T′`. For a diagonalizable `D(M)`, with
+`p` the characteristic exponent of `k`, prove that `D(M)` is smooth exactly when `M` has no
+`p`-torsion, so every `D(M)` is smooth in characteristic zero, and a split torus exactly when
+`M` is torsion-free (Milne, Remark 12.5, p. 232, and Definition 12.14, p. 236). The
+torsion-free direction of the last statement is pinned
+(`TauCeti.splitTorusCommHopfAlgProperty_coordinateRing`), as is the characterization of tori
+as the geometrically connected and geometrically reduced groups of multiplicative type
+(`TauCeti.torusCommHopfAlgProperty.iff_multiplicativeType_and_geometricallyConnected_and_geometricallyReduced`).
+On tori, the anti-equivalence of §4.2 over every field restricts
+to the pinned perfect-field equivalence.
+
+*Needs:* the pinned torus lattices and
+character-lattice equivalence; §4.2's anti-equivalence; Layer 0's
+smoothness dictionary for the smoothness criterion; Mathlib's `RootPairing` vocabulary for the
+pairing.
 
 ### Examples
 
@@ -2392,13 +2451,17 @@ universal openness of schemes over a field, and the native analytic inverse func
 
 ### Dependencies
 
-Layers 0–1 and Layer 3's quotient maps; Tau Ceti's point Jordan decomposition, torus lattices
+Each section states its needs. The layer as a whole uses Layers 0–1 and, in §4.2, Layer 3's
+quotient maps; Tau Ceti's point Jordan decomposition, torus lattices
 and character-lattice equivalence, diagonalizable and multiplicative-type theory and finite
 Galois descent of group algebras (supplier contracts); Mathlib's Jordan–Chevalley
 decomposition, group algebras and group-like elements; Mathlib's `RootPairing` vocabulary for
 the pairing.
 
 ## Layer 5: solvable and unipotent groups; the unipotent radical
+
+### 5.1 Unipotent groups
+
 - **Unipotent groups** (correct, comodule definition): `G` is unipotent iff every nonzero
   representation has a nonzero fixed vector, equivalently every finite-dimensional
   representation is unipotent (Milne, 6.45, p. 135, and Proposition 14.3, p. 280). Prove the
@@ -2412,8 +2475,7 @@ the pairing.
   finite-dimensional representation, the native
   `TauCeti.geometricallyUnipotentPointsCommHopfAlgProperty` (Corollary 14.12, p. 283). Prove that
   every homomorphism from a unipotent group to a group of multiplicative type is trivial
-  (Corollary 14.18, p. 284). *Needs:* Layer 1's comodules and the embedding theorem; Layer 3's
-  quotients; Layer 0's base change; Layer 4's groups of multiplicative type.
+  (Corollary 14.18, p. 284).
   - ⚠ "No nontrivial characters" is **not** equivalent to unipotent (e.g. `SLₙ` has no
     nontrivial characters but is semisimple). The implication is one-way: a *connected
     unipotent* group has no nontrivial characters; the converse needs solvability. Prove the
@@ -2423,27 +2485,13 @@ the pairing.
   - ⚠ A naïve `IsUnipotent` that tests nilpotence of `ρ(g) − id` only on geometric points
     is wrong for nonsmooth groups: `μ_p(k̄) = {1}`, so every such test passes for `μ_p`,
     which is not unipotent. The correct definition uses comodules (Layer 1).
-- **Solvable groups.** The Lie–Kolchin theorem (Milne, Theorem 16.30, p. 334) is consumed from
-  Tau Ceti and not restated: over an algebraically closed field a smooth connected group with
-  solvable points stabilizes a line in every nonzero representation and puts every
-  finite-dimensional representation in upper-triangular form
-  (`TauCeti.Comodule.hasNonzeroWeightVector_of_isSolvable` and
-  `TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable`, supplier
-  contracts); applied to the faithful representation of the embedding theorem it embeds the group
-  in the upper-triangular `Bₙ`. For smooth `G`, prove that termination of the scheme-theoretic
-  derived series, iterating the pinned derived subgroup
-  `TauCeti.CommHopfAlgCat.derivedDefiningIdeal`, is equivalent to solvability of the group of
-  geometric points, so that the pinned theorem applies to solvable groups in the scheme sense.
-  Over `k̄` the quotient `G/G_u` by the native unipotent radical is a torus
-  (`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical`). Prove,
-  over `k̄`, the decomposition `G = G_u ⋊ T` for a maximal torus `T`, with every subgroup of
-  multiplicative type conjugate into `T` by a point of `G_u(k̄)` (Milne, Theorem 16.33(d),
-  p. 336). For a smooth connected solvable `G` over a perfect field `k`, prove that `G/G_u` is a
-  torus and that `G_u` commutes with extension of `k` (Milne, Theorem 16.33(a)–(c),
-  pp. 335–336), by the base-change comparison of the next item, since a torus over `k` is a
-  group that becomes a split torus over `k̄`.
-  *Needs:* the unipotent theory above; the pinned Lie–Kolchin theorem and torus quotient;
-  Layer 4's tori; Layer 3's quotients; for the perfect-field case, the next item.
+
+*Needs:* Layer 1's comodules and the embedding theorem; Layer 3's
+quotients; Layer 0's base change; Layer 4's groups of multiplicative type; the pinned
+Lie–Kolchin theorem (supplier contracts) for the converse of the character criterion.
+
+### 5.2 Radical descent and quotient comparison
+
 - **Radical descent and quotient comparison.** For a smooth connected G over any field k,
   identify the subgroup scheme cut out by the native k-radical ideal with the greatest smooth
   connected normal unipotent k-subgroup of G, as subgroup schemes and not only on k-points:
@@ -2464,8 +2512,34 @@ the pairing.
   with arbitrary extension of k (Milne, Remark 17.94(a), p. 382, and
   Propositions 19.9 and 19.11, pp. 399–400). Over an imperfect field the radical of G over k̄ need not descend;
   Layer 9D treats the native k-radical and the pseudo-reductive distinction.
-  *Needs:* the native radical and its maximality; the pinned quotient theorems; the unipotent
-  theory above; Layer 3's normal quotients; Layer 0's base-change comparisons.
+
+*Needs:* the native radical and its maximality; the pinned quotient theorems; §5.1;
+Layer 3's normal quotients; Layer 0's base-change comparisons.
+
+### 5.3 Solvable groups
+
+- **Solvable groups.** The Lie–Kolchin theorem (Milne, Theorem 16.30, p. 334) is consumed from
+  Tau Ceti and not restated: over an algebraically closed field a smooth connected group with
+  solvable points stabilizes a line in every nonzero representation and puts every
+  finite-dimensional representation in upper-triangular form
+  (`TauCeti.Comodule.hasNonzeroWeightVector_of_isSolvable` and
+  `TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable`, supplier
+  contracts); applied to the faithful representation of the embedding theorem it embeds the group
+  in the upper-triangular `Bₙ`. For smooth `G`, prove that termination of the scheme-theoretic
+  derived series, iterating the pinned derived subgroup
+  `TauCeti.CommHopfAlgCat.derivedDefiningIdeal`, is equivalent to solvability of the group of
+  geometric points, so that the pinned theorem applies to solvable groups in the scheme sense.
+  Over `k̄` the quotient `G/G_u` by the native unipotent radical is a torus
+  (`TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical`). Prove,
+  over `k̄`, the decomposition `G = G_u ⋊ T` for a maximal torus `T`, with every subgroup of
+  multiplicative type conjugate into `T` by a point of `G_u(k̄)` (Milne, Theorem 16.33(d),
+  p. 336). For a smooth connected solvable `G` over a perfect field `k`, prove that `G/G_u` is a
+  torus and that `G_u` commutes with extension of `k` (Milne, Theorem 16.33(a)–(c),
+  pp. 335–336), by the base-change comparison of §5.2, since a torus over `k` is a
+  group that becomes a split torus over `k̄`.
+
+*Needs:* §5.1; the pinned Lie–Kolchin theorem and torus quotient; Layer 1's embedding
+theorem; Layer 4's tori; Layer 3's quotients; for the perfect-field case, §5.2.
 
 ### Examples
 
@@ -2579,79 +2653,95 @@ exponential of a nilpotent element; Tau Ceti's finite logarithm, exponential coo
 `Uₙ` and the unipotent matrix-group theorems (supplier contracts).
 
 ## Layer 6: reductive and semisimple groups
-- **Reductive:** smooth, connected, with `R_u(G_{k̄})` trivial; the native predicate is
-  `TauCeti.reductiveCommHopfAlgProperty`. **Semisimple:** radical `R(G)` (maximal connected
-  normal solvable smooth, geometric) trivial (Milne, 6.44 and 6.46, p. 135); the native
-  predicate is `TauCeti.semisimpleCommHopfAlgProperty`. The radical, the centre `Z(G)`
-  (`TauCeti.CommHopfAlgCat.centerDefiningIdeal`), the derived group `G_der`
-  (`TauCeti.CommHopfAlgCat.derivedDefiningIdeal`), **central isogenies**
-  (`TauCeti.CommHopfAlgCat.IsCentralIsogeny`) and the simply connected and adjoint predicates
-  (`TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`,
-  `TauCeti.adjointSemisimpleCommHopfAlgProperty`) are pinned definitions (supplier contracts);
-  this layer owns their structure theorems, which the classification needs. The
-  pinned reductive-structure theorems of the supplier contracts make the radical of a reductive
-  group a central torus over every field, identify it with the identity component of the
-  centre over an algebraically closed field of characteristic zero, make `G_der` semisimple,
-  and characterize semisimple groups as the reductive ones with finite centre (Milne,
-  Proposition 19.10, p. 400); they are not restated. Prove that both predicates are invariant
-  under isomorphism and under every field extension (Milne, Propositions 19.5 and 19.13,
-  pp. 398–400). For a smooth connected `G` over a perfect field, prove `R(G)_k̄ = R(G_k̄)` and
-  that `G/R(G)`, with its represented quotient map, is semisimple (Milne, Propositions
-  19.1–19.2, pp. 397–398), by base change to `k̄` and the pinned
-  `TauCeti.FiniteTypeCommHopfAlgCat.semisimple_coinvariants_solvableRadical`, as Layer 5 does for
-  `R_u`. Prove that over a perfect field the radical is `(Z(G)_red)°`, and over an arbitrary
-  field the descent of the geometric central torus. Prove that descent, rather than assuming
-  reduction over an imperfect field commutes with base change (Milne, §19.a, p. 400, and
-  Corollary 17.62(b)–(c), pp. 372–373). Prove that `G = R(G)·G_der`, the multiplication map
-  `R(G) × G_der → G` being a central isogeny, and that `Z(G)` is of multiplicative
-  type (Conrad, Reductive Group Schemes, Theorem 3.3.4, p. 98, over a field). *Needs:*
-  Layer 5's radicals; Layer 4's tori and multiplicative type; Layer 3's quotients; the pinned
-  reductive-structure theorems.
-- **Alternative characterization, linearly reductive:** every f.d. representation is completely
-  reducible; the native predicates are `TauCeti.Coalgebra.IsLinearlyReductive` and
-  `TauCeti.linearlyReductiveCommHopfAlgProperty` (Milne, Definition 12.52, p. 248). For
-  linearly reductive `G`, construct the Reynolds projection `V → V^G` of every rational
-  `G`-module along the sum of its simple submodules with nontrivial action (Milne, §12l,
-  p. 249): it is natural for module maps and linear over the invariants of a `G`-algebra, but it
-  is not multiplicative.
-  ⚠ Reductive groups are **not** linearly reductive in characteristic `p`
-  (rational representations are generally not semisimple). Both implications for smooth
-  geometrically connected groups in **characteristic 0** are pinned and not restated:
-  `TauCeti.reductiveCommHopfAlgProperty.of_smooth_of_geometricallyConnected_of_baseChange_linearlyReductive`
-  (linear reductivity of the geometric fibre implies reductivity, in every characteristic) and
-  `TauCeti.reductiveCommHopfAlgProperty.linearlyReductive` (a reductive group is linearly
-  reductive in characteristic 0; Milne, Theorem 22.42, p. 477), assembled in
-  `TauCeti.reductiveCommHopfAlgProperty_iff_linearlyReductive`, which assumes only geometric
-  connectedness, smoothness being automatic by Cartier's theorem. The first target is the
-  corollary for groups that need not be connected: an affine group `G` of finite type over a
-  field of characteristic 0 is linearly reductive iff its identity component `G°` is reductive
-  (Milne, Corollary 22.43, p. 478). Its headline signature is
-  `StructureAcceptance.linearlyReductive_iff_reductive_identityComponent`, which takes the
-  identity component after extension to an algebraic closure `k̄`, where the native
-  `TauCeti.FiniteTypeCommHopfAlgCat.identityComponent` is defined; `(G_k̄)° = (G°)_k̄` and
-  reductivity is a geometric condition, so this is the statement over `k`. Route: `G°` is
-  normal of finite index, a restriction to it of a completely reducible representation is
-  completely reducible, and averaging over the finite group `G/G°` lifts complete reducibility
-  from `G°` to `G` in characteristic 0. The second target is Nagata's theorem: over an
-  algebraically closed field of characteristic `p > 0`, a **smooth connected affine** group is
-  linearly reductive iff it is a torus (Kohls, *A user friendly proof of Nagata's
-  characterization of linearly reductive groups in positive characteristics*, pp. 271–278, which
-  proves the smooth case). Milne, Remark 12.56, p. 249, states the theorem without proof and
-  attributes it to Nagata. Its 2017 printing reads "`G°` is a torus" for every affine group,
-  which `μ_p` refutes; the statement here assumes smoothness. Milne, Proposition 12.54, p. 248,
-  proves only the commutative case: a commutative group is linearly reductive iff it is of
-  multiplicative type. Its headline signature is `StructureAcceptance.linearlyReductive_iff_torus`,
-  stated over every field of characteristic `p > 0` for smooth geometrically connected groups,
-  with the native `TauCeti.torusCommHopfAlgProperty` (a split torus after base change to an
-  algebraic closure). Both sides are geometric: linear reductivity is insensitive to extension of
-  the base field (Milne, footnote to Proposition 12.54, p. 248), so the statement reduces to the
-  algebraically closed case. Tori are linearly reductive
-  (`TauCeti.torusCommHopfAlgProperty.linearlyReductive`) and the solvable case, a reduced
-  connected group with solvable rational points over an algebraically closed field, is
-  `TauCeti.linearlyReductiveCommHopfAlgProperty_iff_torus_of_isSolvable`, both pinned; the target
-  is the general smooth connected case.
-  *Needs:* Layer 1's comodules; Layer 3's identity component and quotients; Layer 4's tori;
-  Layer 5's unipotent groups; the pinned implications above.
+
+### 6.1 Reductive and semisimple groups
+
+**Reductive:** smooth, connected, with `R_u(G_{k̄})` trivial; the native predicate is
+`TauCeti.reductiveCommHopfAlgProperty`. **Semisimple:** radical `R(G)` (maximal connected
+normal solvable smooth, geometric) trivial (Milne, 6.44 and 6.46, p. 135); the native
+predicate is `TauCeti.semisimpleCommHopfAlgProperty`. The radical, the centre `Z(G)`
+(`TauCeti.CommHopfAlgCat.centerDefiningIdeal`), the derived group `G_der`
+(`TauCeti.CommHopfAlgCat.derivedDefiningIdeal`), **central isogenies**
+(`TauCeti.CommHopfAlgCat.IsCentralIsogeny`) and the simply connected and adjoint predicates
+(`TauCeti.simplyConnectedSemisimpleCommHopfAlgProperty`,
+`TauCeti.adjointSemisimpleCommHopfAlgProperty`) are pinned definitions (supplier contracts);
+this layer owns their structure theorems, which the classification needs. The
+pinned reductive-structure theorems of the supplier contracts make the radical of a reductive
+group a central torus over every field, identify it with the identity component of the
+centre over an algebraically closed field of characteristic zero, make `G_der` semisimple,
+and characterize semisimple groups as the reductive ones with finite centre (Milne,
+Proposition 19.10, p. 400); they are not restated. Prove that both predicates are invariant
+under isomorphism and under every field extension (Milne, Propositions 19.5 and 19.13,
+pp. 398–400). For a smooth connected `G` over a perfect field, prove `R(G)_k̄ = R(G_k̄)` and
+that `G/R(G)`, with its represented quotient map, is semisimple (Milne, Propositions
+19.1–19.2, pp. 397–398), by base change to `k̄` and the pinned
+`TauCeti.FiniteTypeCommHopfAlgCat.semisimple_coinvariants_solvableRadical`, as §5.2 does for
+`R_u`. Prove that over a perfect field the radical is `(Z(G)_red)°`, and over an arbitrary
+field the descent of the geometric central torus. Prove that descent, rather than assuming
+reduction over an imperfect field commutes with base change (Milne, §19.a, p. 400, and
+Corollary 17.62(b)–(c), pp. 372–373). Prove that `G = R(G)·G_der`, the multiplication map
+`R(G) × G_der → G` being a central isogeny, and that `Z(G)` is of multiplicative
+type (Conrad, Reductive Group Schemes, Theorem 3.3.4, p. 98, over a field).
+
+*Needs:*
+§5.2's radicals; Layer 4's tori and multiplicative type; Layer 3's quotients; the pinned
+reductive-structure theorems.
+
+### 6.2 Linear reductivity and the characteristic-zero criterion
+
+**Alternative characterization, linearly reductive:** every f.d. representation is completely
+reducible; the native predicates are `TauCeti.Coalgebra.IsLinearlyReductive` and
+`TauCeti.linearlyReductiveCommHopfAlgProperty` (Milne, Definition 12.52, p. 248). For
+linearly reductive `G`, construct the Reynolds projection `V → V^G` of every rational
+`G`-module along the sum of its simple submodules with nontrivial action (Milne, §12l,
+p. 249): it is natural for module maps and linear over the invariants of a `G`-algebra, but it
+is not multiplicative.
+⚠ Reductive groups are **not** linearly reductive in characteristic `p`
+(rational representations are generally not semisimple). Both implications for smooth
+geometrically connected groups in **characteristic 0** are pinned and not restated:
+`TauCeti.reductiveCommHopfAlgProperty.of_smooth_of_geometricallyConnected_of_baseChange_linearlyReductive`
+(linear reductivity of the geometric fibre implies reductivity, in every characteristic) and
+`TauCeti.reductiveCommHopfAlgProperty.linearlyReductive` (a reductive group is linearly
+reductive in characteristic 0; Milne, Theorem 22.42, p. 477), assembled in
+`TauCeti.reductiveCommHopfAlgProperty_iff_linearlyReductive`, which assumes only geometric
+connectedness, smoothness being automatic by Cartier's theorem. The first target is the
+corollary for groups that need not be connected: an affine group `G` of finite type over a
+field of characteristic 0 is linearly reductive iff its identity component `G°` is reductive
+(Milne, Corollary 22.43, p. 478). Its headline signature is
+`StructureAcceptance.linearlyReductive_iff_reductive_identityComponent`, which takes the
+identity component after extension to an algebraic closure `k̄`, where the native
+`TauCeti.FiniteTypeCommHopfAlgCat.identityComponent` is defined; `(G_k̄)° = (G°)_k̄` and
+reductivity is a geometric condition, so this is the statement over `k`. Route: `G°` is
+normal of finite index, a restriction to it of a completely reducible representation is
+completely reducible, and averaging over the finite group `G/G°` lifts complete reducibility
+from `G°` to `G` in characteristic 0.
+
+*Needs:* Layer 1's comodules; Layer 3's identity component and quotients; Layer 4's tori;
+§5.1's unipotent groups; the pinned implications above.
+
+### 6.3 Nagata's theorem
+
+The second target is Nagata's theorem: over an
+algebraically closed field of characteristic `p > 0`, a **smooth connected affine** group is
+linearly reductive iff it is a torus (Kohls, *A user friendly proof of Nagata's
+characterization of linearly reductive groups in positive characteristics*, pp. 271–278, which
+proves the smooth case). Milne, Remark 12.56, p. 249, states the theorem without proof and
+attributes it to Nagata. Its 2017 printing reads "`G°` is a torus" for every affine group,
+which `μ_p` refutes; the statement here assumes smoothness. Milne, Proposition 12.54, p. 248,
+proves only the commutative case: a commutative group is linearly reductive iff it is of
+multiplicative type. Its headline signature is `StructureAcceptance.linearlyReductive_iff_torus`,
+stated over every field of characteristic `p > 0` for smooth geometrically connected groups,
+with the native `TauCeti.torusCommHopfAlgProperty` (a split torus after base change to an
+algebraic closure). Both sides are geometric: linear reductivity is insensitive to extension of
+the base field (Milne, footnote to Proposition 12.54, p. 248), so the statement reduces to the
+algebraically closed case. Tori are linearly reductive
+(`TauCeti.torusCommHopfAlgProperty.linearlyReductive`) and the solvable case, a reduced
+connected group with solvable rational points over an algebraically closed field, is
+`TauCeti.linearlyReductiveCommHopfAlgProperty_iff_torus_of_isSolvable`, both pinned; the target
+is the general smooth connected case.
+
+*Needs:* Layer 1's comodules; Layer 4's tori; §5.1's unipotent groups; the pinned
+linear reductivity of tori and solvable case above.
 
 ### Examples
 
@@ -2690,7 +2780,8 @@ exponential of a nilpotent element; Tau Ceti's finite logarithm, exponential coo
 
 ### Dependencies
 
-Layers 1, 3, 4, 5; the pinned reductive-structure and linear-reductivity theorems and the
+Each section states its needs. The layer as a whole uses Layers 1, 3, 4, 5; the pinned
+reductive-structure and linear-reductivity theorems and the
 pinned centre, derived group, central isogeny and simply connected and adjoint predicates of the
 supplier contracts.
 
@@ -2698,7 +2789,110 @@ supplier contracts.
 
 Let k be a field of characteristic zero and G a smooth connected affine k-group
 of finite type. Here G need not be reductive or be a parabolic in another
-reductive group. Consume Layer 5's geometric unipotent radical U=R_u(G),
+reductive group.
+
+Build the following algebraic splitting machinery (§§6A.1–6A.3) before proving the Levi
+decomposition theorem of §6A.4.
+It uses Layers 0–1's same affine/Hopf and native right-comodule carriers,
+Layer 3's quotients and Layer 5's unipotent structure, followed by the pinned
+characteristic-zero implication from reductivity to linear reductivity,
+`TauCeti.reductiveCommHopfAlgProperty.linearlyReductive`.
+It uses neither the parabolic Levi theorem of Layer 7 nor an integration of an
+arbitrary Lie subalgebra.
+
+### 6A.1 Equivariant vector layers and regular sections
+
+For a connected
+unipotent k-group U normal in G, construct a finite descending filtration
+`U=U₀⊃U₁⊃⋯⊃U_m=1` by smooth connected k-subgroups characteristic in U,
+normal in G, with `[U,U_i]⊂U_(i+1)` and vector-group quotients
+`V_i=U_i/U_(i+1)`. The strictly descending nontrivial layers can be obtained
+from the lower central series. Prove in characteristic zero that each
+commutative unipotent layer is canonically linearizable through its Lie
+algebra, using polynomial unipotent exponential/logarithm on a faithful
+matrix realization and proving subgroup preservation and independence of
+the realization. Conjugation consequently gives an actual rational linear
+Q-action on V_i. Retain Q's central torus in this action. These are
+constructions of the filtration and linearization, not additional hypotheses
+restricting G. From Layer 0's faithfully-flat torsor/descent machinery prove
+vector-group torsors over affine k-schemes trivial: construct the additive
+descent cocycle and solve it by the exact affine module/Amitsur sequence.
+Induct through split-unipotent layers to obtain regular sections for the
+quotients used here. Prove in particular U(k)→(U/U₁)(k) surjective.
+A regular section of varieties is not asserted a group homomorphism.
+
+*Needs:* Layer 0's faithfully flat torsor and descent machinery; Layer 1's faithful
+representations; Layer 3's quotients; Layer 5's unipotent structure; Layer 5P's polynomial
+unipotent exponential and logarithm.
+
+### 6A.2 Rational algebraic cohomology and averaging
+
+For an affine k-group H
+and rational H-module V consume Layer 1's rational cohomology construction for a flat
+commutative coordinate Hopf algebra and an arbitrary right comodule, specialized to the
+field k; its cofree-resolution, enough-injectives and derived-invariants API consumes the
+native comodule/cofree foundations of Layer 1, and no later relative, spectral or
+arithmetic layer is an input. Preserve its arbitrary-module generality. Transport its
+complex `V ⊗ k[H]^(⊗n)` by the tensor permutation to
+`Cⁿ_alg(H,V)=k[H]^(⊗n)⊗V`, with C⁰=V and tensor unit in degree 0.
+Here V^H is defined by `coact(v)=v⊗1`, not only by invariance under H(k). For
+finite-dimensional V construct the identification with regular maps Hⁿ→V; no
+complex of arbitrary functions on H(k) is substituted. With the left point action
+and left-factor-first Hopf convention, the inhomogeneous differential is
+`dc(g₁,…,g_(n+1))=g₁·c(g₂,…,g_(n+1))`
+`+Σ_(j=1)^n(−1)^j c(g₁,…,g_j g_(j+1),…,g_(n+1))`
+`+(−1)^(n+1)c(g₁,…,g_n)`.
+Transport Layer 1's d²=0, H⁰=V^H, coefficient functoriality, connecting maps
+and derived-invariants comparisons through these exact coface/convention maps.
+Construct the normalized-subcomplex comparison and extension-of-field compatibility
+needed here. Consume the native abelian `TauCeti.ComoduleCat` for flat coordinate
+coalgebras and `Comodule.cofree`, `Comodule.Hom.cofreeUnit`,
+`Comodule.Hom.cofreeEquiv` and `ComoduleCat.cofree`; Layer 1 constructs
+their categorical injectivity/cofree-resolution comparisons without requiring V
+flat, finite-dimensional or injective. This layer constructs the regular-function,
+normalization and field transports and the reductive averaging application below. For reductive Q in characteristic zero, obtain the native
+`Coalgebra.IsLinearlyReductive` hypothesis from
+`TauCeti.reductiveCommHopfAlgProperty.linearlyReductive` and
+`TauCeti.linearlyReductiveCommHopfAlgProperty_iff`, and consume
+`Comodule.Hom.exists_fixed_preimage_of_isLinearlyReductive`,
+`fixedMap_surjective_of_isLinearlyReductive` and
+`exact_fixedMap_of_isLinearlyReductive` from
+`TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Fixed`.
+These already lift invariant vectors in arbitrary rational modules by
+Layer 1's finite-subcomodule reduction and an equivariant splitting of its
+finite-dimensional image; retain this comparison with the scheme-level
+invariants. Construct the resulting Reynolds splittings/acyclicity
+comparison, and prove `Hⁿ_alg(Q,V)=0` for n>0. This algebraic averaging
+uses rational representations over k, not a Haar probability measure on Q(k).
+
+*Needs:* Layers 0–1, including Layer 1's rational cohomology (§1.1); the pinned
+characteristic-zero linear reductivity of reductive groups; the native cofree and fixed-map
+comodule lemmas named above.
+
+### 6A.3 Vector extensions and explicit sign conventions
+
+For a smooth affine
+extension `1→V→E→H→1` by a vector group with the specified rational
+H-action, construct a regular normalized section s using §6A.1. Define
+`s(g)s(h)=i(c(g,h))s(gh)`; associativity is exactly the algebraic
+2-cocycle equation. Identify E, as a variety and as an extension, with
+V×H having product
+`(v,g)(w,h)=(v+g·w+c(g,h),gh)`.
+If `s_b(g)=i(b(g))s(g)`, prove `c_b=c+db`, where
+`db(g,h)=g·b(h)−b(gh)+b(g)`. Thus a solution c=da gives the
+homomorphic section s_(−a). Prove independence of the cohomology class,
+classification of these extensions with identified kernel/quotient/action
+by H²_alg, and the split criterion. In the split extension, sections are
+precisely regular 1-cocycles a:H→V. If `a(g)=g·v−v`, then
+`s_a(g)=i(−v)s₀(g)i(v)`; prove this identity with the displayed product.
+Vanishing H¹_alg gives conjugacy by V(k). Include V=0 and the trivial
+action, and prove that the kernel coordinate action term cannot be omitted.
+
+*Needs:* §§6A.1–6A.2; Layer 3's quotients.
+
+### 6A.4 The Levi decomposition: induction and all complements
+
+Consume §5.2's geometric unipotent radical U=R_u(G),
 its k-descent and smooth connectedness, and Layer 3's represented quotient
 q:G→Q=G/U; prove Q reductive with this actual quotient map. A Levi complement
 is a closed k-subgroup L⊂G for which q|L:L→Q is a group-scheme isomorphism.
@@ -2717,101 +2911,22 @@ isomorphism (McNinch §3.1, p. 6; in characteristic `p` the Greenberg transform 
 length-two Witt vectors has no such `J`, McNinch (3.2.1), p. 7). The `k`-unipotent radical is
 the geometric one since `k` is perfect, and a connected group is geometrically connected.
 
-Build the following algebraic splitting machinery before proving this theorem.
-It uses Layers 0–1's same affine/Hopf and native right-comodule carriers,
-Layer 3's quotients and Layer 5's unipotent structure, followed by the pinned
-characteristic-zero implication from reductivity to linear reductivity,
-`TauCeti.reductiveCommHopfAlgProperty.linearlyReductive`.
-It uses neither the parabolic Levi theorem of Layer 7 nor an integration of an
-arbitrary Lie subalgebra.
-
-1. **Equivariant vector layers and regular sections.** For a connected
-   unipotent k-group U normal in G, construct a finite descending filtration
-   `U=U₀⊃U₁⊃⋯⊃U_m=1` by smooth connected k-subgroups characteristic in U,
-   normal in G, with `[U,U_i]⊂U_(i+1)` and vector-group quotients
-   `V_i=U_i/U_(i+1)`. The strictly descending nontrivial layers can be obtained
-   from the lower central series. Prove in characteristic zero that each
-   commutative unipotent layer is canonically linearizable through its Lie
-   algebra, using polynomial unipotent exponential/logarithm on a faithful
-   matrix realization and proving subgroup preservation and independence of
-   the realization. Conjugation consequently gives an actual rational linear
-   Q-action on V_i. Retain Q's central torus in this action. These are
-   constructions of the filtration and linearization, not additional hypotheses
-   restricting G. From Layer 0's faithfully-flat torsor/descent machinery prove
-   vector-group torsors over affine k-schemes trivial: construct the additive
-   descent cocycle and solve it by the exact affine module/Amitsur sequence.
-   Induct through split-unipotent layers to obtain regular sections for the
-   quotients used here. Prove in particular U(k)→(U/U₁)(k) surjective.
-   A regular section of varieties is not asserted a group homomorphism.
-2. **Rational algebraic cohomology and averaging.** For an affine k-group H
-   and rational H-module V consume Layer 1's rational cohomology construction for a flat
-   commutative coordinate Hopf algebra and an arbitrary right comodule, specialized to the
-   field k; its cofree-resolution, enough-injectives and derived-invariants API consumes the
-   native comodule/cofree foundations of Layer 1, and no later relative, spectral or
-   arithmetic layer is an input. Preserve its arbitrary-module generality. Transport its
-   complex `V ⊗ k[H]^(⊗n)` by the tensor permutation to
-   `Cⁿ_alg(H,V)=k[H]^(⊗n)⊗V`, with C⁰=V and tensor unit in degree 0.
-   Here V^H is defined by `coact(v)=v⊗1`, not only by invariance under H(k). For
-   finite-dimensional V construct the identification with regular maps Hⁿ→V; no
-   complex of arbitrary functions on H(k) is substituted. With the left point action
-   and left-factor-first Hopf convention, the inhomogeneous differential is
-   `dc(g₁,…,g_(n+1))=g₁·c(g₂,…,g_(n+1))`
-   `+Σ_(j=1)^n(−1)^j c(g₁,…,g_j g_(j+1),…,g_(n+1))`
-   `+(−1)^(n+1)c(g₁,…,g_n)`.
-   Transport Layer 1's d²=0, H⁰=V^H, coefficient functoriality, connecting maps
-   and derived-invariants comparisons through these exact coface/convention maps.
-   Construct the normalized-subcomplex comparison and extension-of-field compatibility
-   needed here. Consume the native abelian `TauCeti.ComoduleCat` for flat coordinate
-   coalgebras and `Comodule.cofree`, `Comodule.Hom.cofreeUnit`,
-   `Comodule.Hom.cofreeEquiv` and `ComoduleCat.cofree`; Layer 1 constructs
-   their categorical injectivity/cofree-resolution comparisons without requiring V
-   flat, finite-dimensional or injective. This layer constructs the regular-function,
-   normalization and field transports and the reductive averaging application below. For reductive Q in characteristic zero, obtain the native
-   `Coalgebra.IsLinearlyReductive` hypothesis from
-   `TauCeti.reductiveCommHopfAlgProperty.linearlyReductive` and
-   `TauCeti.linearlyReductiveCommHopfAlgProperty_iff`, and consume
-   `Comodule.Hom.exists_fixed_preimage_of_isLinearlyReductive`,
-   `fixedMap_surjective_of_isLinearlyReductive` and
-   `exact_fixedMap_of_isLinearlyReductive` from
-   `TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive.Fixed`.
-   These already lift invariant vectors in arbitrary rational modules by
-   Layer 1's finite-subcomodule reduction and an equivariant splitting of its
-   finite-dimensional image; retain this comparison with the scheme-level
-   invariants. Construct the resulting Reynolds splittings/acyclicity
-   comparison, and prove `Hⁿ_alg(Q,V)=0` for n>0. This algebraic averaging
-   uses rational representations over k, not a Haar probability measure on Q(k).
-3. **Vector extensions and explicit sign conventions.** For a smooth affine
-   extension `1→V→E→H→1` by a vector group with the specified rational
-   H-action, construct a regular normalized section s using item 1. Define
-   `s(g)s(h)=i(c(g,h))s(gh)`; associativity is exactly the algebraic
-   2-cocycle equation. Identify E, as a variety and as an extension, with
-   V×H having product
-   `(v,g)(w,h)=(v+g·w+c(g,h),gh)`.
-   If `s_b(g)=i(b(g))s(g)`, prove `c_b=c+db`, where
-   `db(g,h)=g·b(h)−b(gh)+b(g)`. Thus a solution c=da gives the
-   homomorphic section s_(−a). Prove independence of the cohomology class,
-   classification of these extensions with identified kernel/quotient/action
-   by H²_alg, and the split criterion. In the split extension, sections are
-   precisely regular 1-cocycles a:H→V. If `a(g)=g·v−v`, then
-   `s_a(g)=i(−v)s₀(g)i(v)`; prove this identity with the displayed product.
-   Vanishing H¹_alg gives conjugacy by V(k). Include V=0 and the trivial
-   action, and prove that the kernel coordinate action term cannot be omitted.
-4. **Induction and all complements.** Apply H² vanishing to
-   `G/U₁`, an extension of Q by V₀. Pull back its resulting complement to
-   G and induct on the remaining unipotent filtration. Prove that this
-   pullback is smooth connected affine of finite type, with unipotent radical
-   U₁ and reductive quotient Q, before
-   applying the induction. This constructs L and the scheme isomorphism
-   above without assuming a Levi complement in the induction inputs.
-   For two Levi complements first use H¹ vanishing in G/U₁, lift its
-   conjugating V₀(k)-point to U(k) by item 1, and then induct in the
-   preimage of the common complement. Prove that U(k) acts transitively
-   on the set of k-Levi complements and that the stabilizer of L is
-   C_U(L)(k): an element of U normalizing L acts trivially on its quotient
-   Q and hence centralizes L. Construct the orbit bijection with
-   `U(k)/C_U(L)(k)` as a set of group cosets, and distinguish this from
-   any asserted representability of a complement-parameter functor.
-   Conjugators need not be unique.
+Apply H² vanishing to
+`G/U₁`, an extension of Q by V₀. Pull back its resulting complement to
+G and induct on the remaining unipotent filtration. Prove that this
+pullback is smooth connected affine of finite type, with unipotent radical
+U₁ and reductive quotient Q, before
+applying the induction. This constructs L and the scheme isomorphism
+above without assuming a Levi complement in the induction inputs.
+For two Levi complements first use H¹ vanishing in G/U₁, lift its
+conjugating V₀(k)-point to U(k) by §6A.1, and then induct in the
+preimage of the common complement. Prove that U(k) acts transitively
+on the set of k-Levi complements and that the stabilizer of L is
+C_U(L)(k): an element of U normalizing L acts trivially on its quotient
+Q and hence centralizes L. Construct the orbit bijection with
+`U(k)/C_U(L)(k)` as a set of group cosets, and distinguish this from
+any asserted representability of a complement-parameter functor.
+Conjugators need not be unique.
 
 Export the quotient, chosen section/complement, multiplication isomorphism,
 its point-functor/Hopf comparisons and their identity/composition diagrams.
@@ -2835,9 +2950,9 @@ positive characteristic; Layer 7's separate all-field parabolic theorem
 retains its hypotheses and is not replaced by this characteristic-zero lane.
 The regular extension/cohomology route is discussed in
 [McNinch §§2.2–2.3,3.1,4.1,4.3–4.5,5.1–5.2](https://arxiv.org/html/1007.2777v1).
-*Needs:* Layers 0–1 (including Layer 1's rational cohomology), 3, 5 and 5P; Layer 3A.5e for
-`k = ℂ`; the pinned characteristic-zero linear reductivity of reductive groups; the native
-fixed-map lemmas named above.
+
+*Needs:* §§6A.1–6A.3; Layers 0–2, 3 and 5; Layer 3A.5e for `k = ℂ`; the pinned
+characteristic-zero linear reductivity of reductive groups.
 
 ### Examples
 
@@ -2869,7 +2984,8 @@ fixed-map lemmas named above.
 
 ### Dependencies
 
-Layers 0–1 (including §1.1), 3, 5, 5P, and 3A.5e for `k = ℂ`; the pinned characteristic-zero
+Each section states its needs. The layer as a whole uses Layers 0–1 (including §1.1), 2, 3, 5,
+5P, and 3A.5e for `k = ℂ` (§6A.4); the pinned characteristic-zero
 linear reductivity of reductive groups; the native cofree and fixed-point comodule interfaces.
 
 ## Layer 6B: complex reductive coset affineness
@@ -2952,9 +3068,10 @@ Layers 0, 6; the native homogeneous quotient sheaf, coinvariants and pinned Mats
 the supplier contracts.
 
 ## Layer 7: structure theory
-Layer 7C's unipotent factors are built on §7.1 (Borel subgroups and maximal tori) and §7.2 (the
-root datum and Weyl group). The parabolic and Bruhat items, §§7.3–7.4, use them, and
-the Bruhat item also uses Layer 7C's cell coordinates.
+§7.1 (Borel subgroups and maximal tori) and §7.2 (the root datum and Weyl group) come first:
+Layer 7C's unipotent factors are built on them. §7.3 (parabolic subgroups and Levi
+decompositions) and §7.4 (the Bruhat decomposition) use them, and §7.4 also uses Layer 7C's
+cell coordinates.
 
 ### 7.1 Borel subgroups and maximal tori
 
@@ -2982,17 +3099,17 @@ into one fixed maximal torus, which its `GLₙ`, `SLₙ` and symplectic instance
 those groups; the target removes these hypotheses. A route: every maximal torus
 lies in a Borel subgroup (`TauCeti.HopfIdeal.IsMaximalTorus.exists_isBorelOverAlgClosed_le`,
 `Borel/Torus.lean`), any two Borel subgroups are conjugate (the pinned theorem above), and two
-maximal tori of one Borel subgroup are conjugate by a rational point of it (Layer 5's
+maximal tori of one Borel subgroup are conjugate by a rational point of it (§5.3's
 solvable decomposition, Milne, Theorem 16.33(d), pp. 335–336). Equivalently, the pinned
 `TauCeti.HopfIdeal.IsBorelOverAlgClosed.exists_le_conjugate_of_isBorelCandidate`
 (`Borel/Conjugacy/Containment.lean`) conjugates every smooth geometrically connected solvable
 closed subgroup, each of the two tori in particular, into one prescribed Borel subgroup.
 The Bruhat decomposition is
-the item *Bruhat decomposition* of this layer. These algebraic prerequisites are consumed by
+§7.4. These algebraic prerequisites are consumed by
 Layer 7b. The route to completeness of `G/B` and to the
 conjugacy of maximal tori is the Borel fixed-point theorem for a Borel subgroup acting on a
 complete homogeneous space, built on the pinned closed orbits of Layer 3A and the pinned
-Lie–Kolchin theorem. *Needs:* Layer 5's solvable decomposition and the pinned Lie–Kolchin theorem
+Lie–Kolchin theorem. *Needs:* §5.3's solvable decomposition and the pinned Lie–Kolchin theorem
 (`TauCeti.Comodule.exists_basis_coefficientMatrix_isUpperTriangular_of_isSolvable`); the pinned
 orbit theorems of §§3A.1–3A.4 and the proper orbits of §3A.5a; Borel conjugacy; Layer 3's quotients; Layer 4's tori; the native Borel and
 maximal-torus predicates, the pinned containment of maximal tori in Borel subgroups, and
@@ -3022,105 +3139,108 @@ Tau Ceti's finite root-system API and Weyl Coxeter presentation (supplier contra
 
 ### 7.3 Parabolic subgroup schemes and Levi decompositions
 
-- **Parabolic subgroup schemes and Levi decompositions.** For a connected smooth
-  affine reductive group of finite type over a field `k`, its parabolic `k`-subgroups `P` are
-  the pinned `TauCeti.HopfIdeal.IsParabolic` (`Parabolic/Basic.lean`): the smooth closed
-  subgroups whose base change to `k̄` contains a Borel subgroup, with
-  `TauCeti.HopfIdeal.IsParabolicOverAlgClosed` the geometric form; the library supplies that
-  Borel subgroups are parabolic, that a smooth closed subgroup containing a parabolic is
-  parabolic, invariance under conjugation by rational points, and over `k̄` that every
-  parabolic has a conjugate containing a prescribed Borel
-  (`TauCeti.HopfIdeal.isParabolicOverAlgClosed_iff_exists_conjugate_le`). Prove the
-  completeness characterization: a smooth closed subgroup `P` is parabolic exactly when `G/P`
-  is complete (Milne, Definition 17.15 and Theorem 17.16, p. 356), with `G/P` the quotient
-  sheaf of Layer 3, represented by a separated scheme for every closed subgroup of the smooth
-  affine `G` (Milne, Theorem 7.18, p. 143), as for `G/B` in §7.1; define the Levi complements of
-  `P` (Conrad–Feng, Definition H.1.1, p. 238). Prove that the geometric unipotent
-  radical of `P` descends to a smooth connected `k`-split normal subgroup `U`, the
-  `k`-unipotent radical cut out by the pinned
-  `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal` of `O(P)`,
-  and that a reductive `k`-subgroup `L` exists with `P=L⋉U` (Conrad–Feng, §H.1, p. 238). In
-  the form of Layer 6A's complement, this headline,
-  `StructureAcceptance.exists_levi_complement_of_isParabolic`, reads: `U` is the `k`-unipotent
-  radical of `P`, and there is a Hopf ideal `J` of `O(P)` such that the composite
-  `O(P)^U → O(P) → O(P)/J = O(L)` of the inclusion of the right coinvariants of its defining
-  ideal with the quotient map is bijective, that is, `L = V(J)` maps isomorphically onto
-  `P/U`; for `P = G` the radical is trivial and `J = 0`, and for the Borel `B = T ⋉ U` of
-  `GL₂` over any field `O(B)^U = k[a^{±1}, d^{±1}]` and `J` cuts out `T`. Prove that conjugation
-  by `U(k)` acts simply transitively on the Levi `k`-subgroups of this fixed `P`, and that
-  every maximal `k`-torus of `P` lies in exactly one of them (Conrad–Feng,
-  Proposition 12.3.1, p. 127). For the dynamic Levi subgroups of a fixed cocharacter, freeness of
-  the conjugation action of the rational points of `U_G(λ)` is the pinned
-  `BialgHom.injOn_conjugate_leviDefiningHopfIdeal`, and the identification of the fppf quotient
-  `P_G(λ)/U_G(λ)` with `Z_G(λ)` is the pinned `BialgHom.parabolicLeviFppfQuotientIso` (supplier
-  contracts); the target is transitivity on all Levi `k`-subgroups and the comparison of the
-  dynamic subgroups with `TauCeti.HopfIdeal.IsParabolic` below.
-  These targets hold over every field; they include the algebraically closed case. Prove that
-  the quotient projection `P → P/U`, the splitting `P/U ≅ L` and the multiplication
-  isomorphism `U ⋊ L → P` with its inverse are compatible with field extension and with
-  conjugation by rational points. The characteristic-zero Levi theorem of Layer 6A is not used
-  for these arbitrary-field statements.
-  Representability, smoothness and the multiplication isomorphism `U_G(λ) × Z_G(λ) → P_G(λ)` of
-  the dynamic subgroups of a cocharacter `λ` (Conrad, Reductive Group Schemes, Theorem 4.1.7,
-  p. 112) are pinned and consumed: `TauCeti.Cocharacter.parabolicDefiningHopfIdeal`,
-  `BialgHom.unipotentDefiningHopfIdeal`, `TauCeti.Cocharacter.leviDefiningHopfIdeal`, the three
-  `BialgHom.smoothCommHopfAlgProperty_quotient_*DefiningHopfIdeal` theorems and
-  `BialgHom.parabolicCoordinateAlgEquiv` (supplier contracts). Prove the cocharacter description:
-  for connected reductive `G` and a cocharacter `λ`, the Hopf ideal of `P_G(λ)` satisfies
-  `TauCeti.HopfIdeal.IsParabolic`, that of `U_G(λ)` cuts out its `k`-unipotent radical and that of
-  `Z_G(λ)` a Levi complement, and every parabolic `k`-subgroup is `P_G(λ)` for some `λ` over `k`
-  (Conrad–Feng,
-  [*Reductive Groups over Fields*](https://math.stanford.edu/~conrad/249BW16Page/handouts/AMSalggroups2.pdf),
-  Example H.1.2, p. 238, which recalls from the end of §6.3 that every parabolic `k`-subgroup is
-  some `P_G(λ)`; Proposition 12.3.1, p. 127).
-  Layer 7b owns the additional finite-field intersection, transporter, and rational-point
-  comparisons; its common-Levi statements take the specified `F`-stable complement as input.
-  *Needs:* §7.1's Borel theory; the pinned parabolic predicate; Layer 5's unipotent
-  radicals; Layer 4's cocharacters and tori; Tau Ceti's dynamic point subgroups.
+For a connected smooth
+affine reductive group of finite type over a field `k`, its parabolic `k`-subgroups `P` are
+the pinned `TauCeti.HopfIdeal.IsParabolic` (`Parabolic/Basic.lean`): the smooth closed
+subgroups whose base change to `k̄` contains a Borel subgroup, with
+`TauCeti.HopfIdeal.IsParabolicOverAlgClosed` the geometric form; the library supplies that
+Borel subgroups are parabolic, that a smooth closed subgroup containing a parabolic is
+parabolic, invariance under conjugation by rational points, and over `k̄` that every
+parabolic has a conjugate containing a prescribed Borel
+(`TauCeti.HopfIdeal.isParabolicOverAlgClosed_iff_exists_conjugate_le`). Prove the
+completeness characterization: a smooth closed subgroup `P` is parabolic exactly when `G/P`
+is complete (Milne, Definition 17.15 and Theorem 17.16, p. 356), with `G/P` the quotient
+sheaf of Layer 3, represented by a separated scheme for every closed subgroup of the smooth
+affine `G` (Milne, Theorem 7.18, p. 143), as for `G/B` in §7.1; define the Levi complements of
+`P` (Conrad–Feng, Definition H.1.1, p. 238). Prove that the geometric unipotent
+radical of `P` descends to a smooth connected `k`-split normal subgroup `U`, the
+`k`-unipotent radical cut out by the pinned
+`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal` of `O(P)`,
+and that a reductive `k`-subgroup `L` exists with `P=L⋉U` (Conrad–Feng, §H.1, p. 238). In
+the form of Layer 6A's complement, this headline,
+`StructureAcceptance.exists_levi_complement_of_isParabolic`, reads: `U` is the `k`-unipotent
+radical of `P`, and there is a Hopf ideal `J` of `O(P)` such that the composite
+`O(P)^U → O(P) → O(P)/J = O(L)` of the inclusion of the right coinvariants of its defining
+ideal with the quotient map is bijective, that is, `L = V(J)` maps isomorphically onto
+`P/U`; for `P = G` the radical is trivial and `J = 0`, and for the Borel `B = T ⋉ U` of
+`GL₂` over any field `O(B)^U = k[a^{±1}, d^{±1}]` and `J` cuts out `T`. Prove that conjugation
+by `U(k)` acts simply transitively on the Levi `k`-subgroups of this fixed `P`, and that
+every maximal `k`-torus of `P` lies in exactly one of them (Conrad–Feng,
+Proposition 12.3.1, p. 127). For the dynamic Levi subgroups of a fixed cocharacter, freeness of
+the conjugation action of the rational points of `U_G(λ)` is the pinned
+`BialgHom.injOn_conjugate_leviDefiningHopfIdeal`, and the identification of the fppf quotient
+`P_G(λ)/U_G(λ)` with `Z_G(λ)` is the pinned `BialgHom.parabolicLeviFppfQuotientIso` (supplier
+contracts); the target is transitivity on all Levi `k`-subgroups and the comparison of the
+dynamic subgroups with `TauCeti.HopfIdeal.IsParabolic` below.
+These targets hold over every field; they include the algebraically closed case. Prove that
+the quotient projection `P → P/U`, the splitting `P/U ≅ L` and the multiplication
+isomorphism `U ⋊ L → P` with its inverse are compatible with field extension and with
+conjugation by rational points. The characteristic-zero Levi theorem of Layer 6A is not used
+for these arbitrary-field statements.
+Representability, smoothness and the multiplication isomorphism `U_G(λ) × Z_G(λ) → P_G(λ)` of
+the dynamic subgroups of a cocharacter `λ` (Conrad, Reductive Group Schemes, Theorem 4.1.7,
+p. 112) are pinned and consumed: `TauCeti.Cocharacter.parabolicDefiningHopfIdeal`,
+`BialgHom.unipotentDefiningHopfIdeal`, `TauCeti.Cocharacter.leviDefiningHopfIdeal`, the three
+`BialgHom.smoothCommHopfAlgProperty_quotient_*DefiningHopfIdeal` theorems and
+`BialgHom.parabolicCoordinateAlgEquiv` (supplier contracts). Prove the cocharacter description:
+for connected reductive `G` and a cocharacter `λ`, the Hopf ideal of `P_G(λ)` satisfies
+`TauCeti.HopfIdeal.IsParabolic`, that of `U_G(λ)` cuts out its `k`-unipotent radical and that of
+`Z_G(λ)` a Levi complement, and every parabolic `k`-subgroup is `P_G(λ)` for some `λ` over `k`
+(Conrad–Feng,
+[*Reductive Groups over Fields*](https://math.stanford.edu/~conrad/249BW16Page/handouts/AMSalggroups2.pdf),
+Example H.1.2, p. 238, which recalls from the end of §6.3 that every parabolic `k`-subgroup is
+some `P_G(λ)`; Proposition 12.3.1, p. 127).
+Layer 7b owns the additional finite-field intersection, transporter, and rational-point
+comparisons; its common-Levi statements take the specified `F`-stable complement as input.
+
+*Needs:* §7.1's Borel theory; the pinned parabolic predicate; Layer 3's quotient sheaves;
+§5.2's unipotent radicals; Layer 4's cocharacters and tori; Tau Ceti's dynamic point
+subgroups.
 
 ### 7.4 Bruhat decomposition
 
-- **Bruhat decomposition.** Let `G` be a connected reductive group over a field `k`, `T` a split
-  maximal torus and `B ⊇ T` a Borel subgroup, with `N = N_G(T)` the scheme normalizer and
-  `S` the reflections in the simple roots of the base determined by `B`. Prove that
-  `(G(k), B(k), N(k), S)` is a Tits system (Milne, Example 21.47, p. 439, and
-  Proposition 21.75, p. 448), in the native `TauCeti.TitsSystem`. The headline
-  `StructureAcceptance.exists_titsSystem_of_isBorel` states this with `T` presented by a
-  surjective bialgebra map `π : O(G) → k[X]` whose kernel is a maximal torus, `B` given by
-  `TauCeti.HopfIdeal.IsBorel` with `I ≤ ker π`, `subgroupB` the rational points of `B`
-  (`TauCeti.CommHopfAlgCat.quotientPointsSubgroup`) and `subgroupN` the rational points of the
-  scheme normalizer (`BialgHom.normalizerPoints`). The Bruhat decomposition
-  `G(k) = ⨆_{w∈W} B(k) w B(k)` and the double-coset identification `B(k)\G(k)/B(k) ≃ W` follow
-  from the pinned `TauCeti.TitsSystem.existsUnique_mem_bruhatCell` (Milne, Theorem 21.45, p. 438)
-  and are not restated; prove that the Weyl quotient `N(k)/T(k)` is the Weyl group of the root
-  datum of `(G, T)`, and that over an algebraically closed field `N(k)` is the normalizer of
-  `T(k)` in `G(k)`, since `T(k)` is dense in `T`. The pinned `TauCeti.glTitsSystem`, with `N` the
-  normalizer of the rational diagonal torus, and `TauCeti.slTitsSystem`, with `N` the
-  determinant-one monomial matrices, are its `GLₙ₊₁` and `SLₙ₊₁` cases over a field with
-  nontrivial unit group; in both `N` is the group of rational points of the scheme normalizer.
-  The scheme-theoretic cells `B w B` and the cellular decomposition of `G/B` are Layer 7C's
-  (Milne, §21.h, p. 446, and Theorem 21.73, p. 447). Keep the **dynamic** approach to parabolics/Levi/unipotent radical as a
-  route that avoids full root data, useful for consumers that require only a BN-pair.
-  *Needs:* §§7.1–7.2's Borel and root-datum targets; Layer 7C's ordered root coordinates for the
-  cells; the pinned Tits systems, normalizer points and Borel predicate (supplier contracts).
+Let `G` be a connected reductive group over a field `k`, `T` a split
+maximal torus and `B ⊇ T` a Borel subgroup, with `N = N_G(T)` the scheme normalizer and
+`S` the reflections in the simple roots of the base determined by `B`. Prove that
+`(G(k), B(k), N(k), S)` is a Tits system (Milne, Example 21.47, p. 439, and
+Proposition 21.75, p. 448), in the native `TauCeti.TitsSystem`. The headline
+`StructureAcceptance.exists_titsSystem_of_isBorel` states this with `T` presented by a
+surjective bialgebra map `π : O(G) → k[X]` whose kernel is a maximal torus, `B` given by
+`TauCeti.HopfIdeal.IsBorel` with `I ≤ ker π`, `subgroupB` the rational points of `B`
+(`TauCeti.CommHopfAlgCat.quotientPointsSubgroup`) and `subgroupN` the rational points of the
+scheme normalizer (`BialgHom.normalizerPoints`). The Bruhat decomposition
+`G(k) = ⨆_{w∈W} B(k) w B(k)` and the double-coset identification `B(k)\G(k)/B(k) ≃ W` follow
+from the pinned `TauCeti.TitsSystem.existsUnique_mem_bruhatCell` (Milne, Theorem 21.45, p. 438)
+and are not restated; prove that the Weyl quotient `N(k)/T(k)` is the Weyl group of the root
+datum of `(G, T)`, and that over an algebraically closed field `N(k)` is the normalizer of
+`T(k)` in `G(k)`, since `T(k)` is dense in `T`. The pinned `TauCeti.glTitsSystem`, with `N` the
+normalizer of the rational diagonal torus, and `TauCeti.slTitsSystem`, with `N` the
+determinant-one monomial matrices, are its `GLₙ₊₁` and `SLₙ₊₁` cases over a field with
+nontrivial unit group; in both `N` is the group of rational points of the scheme normalizer.
+The scheme-theoretic cells `B w B` and the cellular decomposition of `G/B` are Layer 7C's
+(Milne, §21.h, p. 446, and Theorem 21.73, p. 447). Keep the **dynamic** approach to parabolics/Levi/unipotent radical as a
+route that avoids full root data, useful for consumers that require only a BN-pair.
 
-  **Checks.**
-  - Over `𝔽₂`, the diagonal torus `T` of `GL₂` has `T(𝔽₂) = 1`, so the normalizer of `T(𝔽₂)` in
-    `GL₂(𝔽₂) ≅ S₃` is the whole group and `B(𝔽₂) = {[[1,b],[0,1]]}`, of order two, is not normal
-    in it: the abstract normalizer fails axiom (T1). The scheme normalizer has `N(𝔽₂)` the two
-    monomial matrices, `B(𝔽₂) ∩ N(𝔽₂) = 1`, `W` of order two, and `6 = |B| + |BsB| = 2 + 4`.
-  - For `G = T = B = 𝔾_m`, `N = G`, the Weyl quotient is trivial and `S` is empty: the Tits system
-    has one cell.
-  - Over `𝔽₃` the rational diagonal torus of `SL₂` is the centre `{±1}`, whose normalizer is all of
-    `SL₂(𝔽₃)`, of order 24, while `N(𝔽₃)` is the four determinant-one monomial matrices
-    `diag(a, a⁻¹)` and `[[0, b], [−b⁻¹, 0]]`; with `B(𝔽₃)` of order 6, `B ∩ N = T(𝔽₃)` of order 2
-    and `24 = |B| + |BsB| = 6 + 18`.
-  - Over an algebraically closed field, with `B` upper triangular in `GL₂` and `T` the
-    conjugate of the diagonal torus by `g = [[1,0],[1,1]]`, so `T ⊄ B`, the intersection
-    `B(k) ∩ N_G(T)(k)` is the scalars times `⟨[[−1,1],[0,1]]⟩`, which conjugation by
-    `g·diag(a,d)·g⁻¹` with `a ≠ ±d` does not preserve: containment `T ⊆ B` is needed.
-  - For the constant group `ℤ/3`, which is not connected, `B = T = 1` and the Weyl quotient
-    `ℤ/3` is not generated by involutions: connectedness, part of reductivity, is needed.
+*Needs:* §§7.1–7.2's Borel and root-datum targets; Layer 7C's ordered root coordinates for the
+cells; the pinned Tits systems, normalizer points and Borel predicate (supplier contracts).
+
+**Checks.**
+- Over `𝔽₂`, the diagonal torus `T` of `GL₂` has `T(𝔽₂) = 1`, so the normalizer of `T(𝔽₂)` in
+  `GL₂(𝔽₂) ≅ S₃` is the whole group and `B(𝔽₂) = {[[1,b],[0,1]]}`, of order two, is not normal
+  in it: the abstract normalizer fails axiom (T1). The scheme normalizer has `N(𝔽₂)` the two
+  monomial matrices, `B(𝔽₂) ∩ N(𝔽₂) = 1`, `W` of order two, and `6 = |B| + |BsB| = 2 + 4`.
+- For `G = T = B = 𝔾_m`, `N = G`, the Weyl quotient is trivial and `S` is empty: the Tits system
+  has one cell.
+- Over `𝔽₃` the rational diagonal torus of `SL₂` is the centre `{±1}`, whose normalizer is all of
+  `SL₂(𝔽₃)`, of order 24, while `N(𝔽₃)` is the four determinant-one monomial matrices
+  `diag(a, a⁻¹)` and `[[0, b], [−b⁻¹, 0]]`; with `B(𝔽₃)` of order 6, `B ∩ N = T(𝔽₃)` of order 2
+  and `24 = |B| + |BsB| = 6 + 18`.
+- Over an algebraically closed field, with `B` upper triangular in `GL₂` and `T` the
+  conjugate of the diagonal torus by `g = [[1,0],[1,1]]`, so `T ⊄ B`, the intersection
+  `B(k) ∩ N_G(T)(k)` is the scalars times `⟨[[−1,1],[0,1]]⟩`, which conjugation by
+  `g·diag(a,d)·g⁻¹` with `a ≠ ±d` does not preserve: containment `T ⊆ B` is needed.
+- For the constant group `ℤ/3`, which is not connected, `B = T = 1` and the Weyl quotient
+  `ℤ/3` is not generated by involutions: connectedness, part of reductivity, is needed.
 
 ### Examples
 
@@ -3176,8 +3296,8 @@ Tau Ceti's finite root-system API and Weyl Coxeter presentation (supplier contra
 ### Dependencies
 
 Layers 2, 3, 4 and 5 and §§3A.1–3A.5 (the pinned orbit theorems and the complex charts); Tau Ceti's Tits systems, normalizer points and finite root-system API and Weyl Coxeter presentation (supplier contracts); Tau Ceti's Lie–Kolchin theorem and its Borel, reductive and dynamic interfaces; Mathlib's root pairings
-and Coxeter groups. §§7.1–7.2 need no other item of this layer; the parabolic and Bruhat items,
-§§7.3–7.4, use them, and the Bruhat item uses Layer 7C for the ordered coordinates of the cells.
+and Coxeter groups. Each section states its needs. §§7.1–7.2 need no other section of this layer;
+§§7.3–7.4 use them, and §7.4 uses Layer 7C for the ordered coordinates of the cells.
 
 ## Layer 7C: ordered unipotent factors and the contraction proof of Bruhat coordinates
 
@@ -3264,6 +3384,8 @@ This layer owns Lang's theorem for the `q`-Frobenius, its quotient and `H¹` con
 and the fixed-coset bijection built on the pinned fixed-lift lemma; Layer 9E owns their
 extension to Steinberg endomorphisms. Nothing in this layer is imported from a roadmap that consumes this one.
 
+### 7a.1 The q-Frobenius and rational points
+
 Let `q=p^f`, `k=F̄_q`, and let `G₀` be a connected reductive group scheme of finite type over
 `F_q`, with base change `G=G₀×_{F_q}k`. Define the q-power Frobenius `F` on `G` from the
 `F_q`-structure: on the coordinate algebra it is the scalar extension of the `q`-power map
@@ -3292,7 +3414,19 @@ for a `ℤ`-model and `q = p^n` the pinned
 `TauCeti.FiniteField.baseChangePointsMulEquiv_symm_frobeniusPoints` identifies the
 `q^m`-Frobenius with the iterated prime-power map.
 
-**Lang's theorem.** For a smooth geometrically connected affine group scheme `G₀` of finite
+Consume
+`FiniteTypeCommHopfAlgCat.baseChangePointsMulEquiv` for the comparison
+`G₀×_{F_q}k`-points `≃ Hom_{F_q}(O(G₀),k)` when `k/F_q` is a field extension.
+Identify `G₀(F_q)` with `Hom_{F_q}(O(G₀),F_q)` by the points functor. The `q`-power
+map is `F_q`-linear on `F_q`-algebras. For a `ℤ`-model, identify the iterated prime-power
+point map with this construction.
+
+*Needs:* Layer 0's points comparison; the pinned Frobenius, rational-point and finiteness
+theorems above (supplier contracts).
+
+### 7a.2 Lang's theorem
+
+For a smooth geometrically connected affine group scheme `G₀` of finite
 type over `F_q`, with `q`-Frobenius `F` on `G = G₀ ×_{F_q} k`, the Lang map `G(k) → G(k)`,
 `x ↦ x⁻¹F(x)`, is surjective; so is `x ↦ xF(x)⁻¹`, by composing with inversion. Route: let
 `G` act on itself by `(x, g) ↦ g⁻¹xF(g)`; an orbit of minimal dimension is closed (3A.4, the
@@ -3318,11 +3452,15 @@ Frobenius convention, it specifies the same map as the pinned
 Derive the consequences: `H¹(F_q, G₀) = 1` for Galois cohomology
 with coefficients in `G₀(k)` (Milne, Corollary 17.98, p. 383); every `F`-stable `G(k)`-torsor has a fixed point; and for an
 exact sequence `1 → G' → G → G'' → 1` of smooth groups over `F_q` with `G'` geometrically
-connected, `G(F_q) → G''(F_q)` is surjective. *Needs:* the pinned closed orbits of 3A.4; SchemeAndStackFoundations §0.7's dimension-of-fibres
+connected, `G(F_q) → G''(F_q)` is surjective.
+
+*Needs:* §7a.1's q-Frobenius; the pinned closed orbits of 3A.4; SchemeAndStackFoundations §0.7's dimension-of-fibres
 theorem; the pinned finiteness of Frobenius-fixed points
 `TauCeti.FiniteField.finite_fixedSubgroup_frobeniusPoints`; Layer 0's points comparison.
 
-**Fixed-coset lifting.** Let `H` be a group, `σ` an automorphism of `H` and `J ≤ H` a
+### 7a.3 Fixed-coset lifting
+
+Let `H` be a group, `σ` an automorphism of `H` and `J ≤ H` a
 `σ`-stable subgroup, not necessarily normal, on which `x ↦ x⁻¹σ(x)` is surjective. That every
 `σ`-stable coset contains a `σ`-fixed element is the pinned
 `MonoidHom.exists_fixed_inv_mul_of_surjective_commutatorMap` (supplier contracts), stated for
@@ -3340,15 +3478,10 @@ smoothness, geometric connectedness, and compatibility of its restricted Frobeni
 q-Frobenius structure. Establish these hypotheses separately for each
 parabolic, unipotent radical, or connected centralizer to which the theorem is applied. Smoothness
 is retained as an explicit hypothesis and a convenient adapter condition; this makes no
-claim that point-level Lang fails for nonsmooth connected groups. *Needs:* Lang's theorem
-above; Layer 3's closed subgroups; Layer 7's parabolics and Levis for the applications.
+claim that point-level Lang fails for nonsmooth connected groups.
 
-Consume
-`FiniteTypeCommHopfAlgCat.baseChangePointsMulEquiv` for the comparison
-`G₀×_{F_q}k`-points `≃ Hom_{F_q}(O(G₀),k)` when `k/F_q` is a field extension.
-Identify `G₀(F_q)` with `Hom_{F_q}(O(G₀),F_q)` by the points functor. The `q`-power
-map is `F_q`-linear on `F_q`-algebras. For a `ℤ`-model, identify the iterated prime-power
-point map with this construction.
+*Needs:* §7a.2's Lang's theorem;
+Layer 3's closed subgroups; Layer 7's parabolics and Levis for the applications.
 
 ### Examples
 
@@ -3381,8 +3514,10 @@ point map with this construction.
 
 ### Dependencies
 
-Layers 0 and 3 for the point comparison and subgroup hypotheses; the pinned closed orbits of §3A.4 and SchemeAndStackFoundations §0.7 for
-the proof of Lang's theorem; Layer 7 for the reductive examples.
+Each section states its needs. Layer 0 for the point comparison (§§7a.1–7a.2) and Layer 3 for
+the subgroup hypotheses (§7a.3); the pinned closed orbits of §3A.4 and SchemeAndStackFoundations
+§0.7 for the proof of Lang's theorem in §7a.2; Layer 7 for the applications of §7a.3 and the
+reductive examples.
 
 ## Layer 7b: algebraic parabolics and Levi intersections
 
@@ -5450,197 +5585,242 @@ precede §9B, §§9B.5–9B.8 follow §§9B.1–9B.4 in order, §9B.9 follows §
 uses §9B.9, and §9B precedes the distributions of §9C.
 
 ## Layer 9D: classification, relative groups and forms
-- The **isomorphism** and **existence theorems**: split reductive groups ↔ root data
-  (Conrad, Reductive Group Schemes, Theorems 6.1.16–6.1.17, pp. 196–197, over any
-  non-empty base; Milne, Theorem 23.25, p. 492, for the isogeny theorem over a field);
-  classification of split semisimple groups up to central isogeny by Dynkin diagrams,
-  and of split simply connected or adjoint semisimple groups up to isomorphism (Milne,
-  Theorem 23.58, p. 501); central isogenies and the isogeny theorem; Chevalley existence,
-  realized by Layer 9's construction over `ℤ` (Milne, Theorem 23.74, p. 511). Every reduced
-  root datum with finite free character and cocharacter lattices occurs, the root-free and
-  rank-zero data included (Milne, Theorem 23.55, p. 501). For split groups with specified split
-  maximal tori over a nonempty base `S`, an isomorphism of root data lifts to an isomorphism of
-  split groups that is unique up to the action of `(T/Z_G)(S)`; a compatible pinning makes the
-  lift unique (Conrad, Theorem 6.1.17, p. 197; over a field, Milne, Theorem 23.25 and
-  Remark 23.26, pp. 492–493). For a general isogeny the isogeny theorem keeps the
-  characteristic-exponent powers on the roots: the induced map of root data sends each root to
-  a power of the characteristic exponent times the corresponding root (Milne, Theorem 23.25).
-  Compare root-datum extraction and Layer 9's realization in both directions on the full datum,
-  retaining the lattice maps, roots, coroots and pinning; simply connected and adjoint forms
-  are distinguished by their full lattices. *Needs:*
-  Layer 7's root data; §§8.1–8.2's split data and pinnings; for the central kernels `D_S(M)`, the
-  pinned `TauCeti.DiagonalizableGroup.groupScheme` and this layer's multiplicative-type theory
-  over `S` (below); §§9B and 9B.0–9B.3 for the split models over `ℤ`, their central quotients and pinned comparison; Tau Ceti's `TauCeti.existsUnique_dynkinType`,
-  `TauCeti.HasCartanType.of_base` and `TauCeti.nonempty_equiv_of_hasCartanType` for the
-  Dynkin classification.
-- **Relative reductive groups over an arbitrary affine base.** For `S=Spec R`, `R`
-  any commutative ring, a reductive S-group means a smooth affine group scheme
-  of finite presentation with connected reductive geometric fibers; semisimple means all
-  those fibers are semisimple. Transport the native relative reductivity predicate to scheme group objects and prove
-  that comparison. Consume its isomorphism invariance and arbitrary base change at their
-  full commutative-ring generality. Define the semisimple fibre predicate and prove its
-  isomorphism and base-change invariance; prove products and fpqc descent for both
-  predicates with the actual comparison maps. Construct the relative center and derived subgroup, prove
-  the derived subgroup semisimple and the center of multiplicative type, identify their
-  pullbacks along every base map `S′ → S` with the center and derived subgroup of `G_(S′)`,
-  compatibly with their inclusion and quotient maps, and state
-  smoothness only where it holds; for example the center of SL_p need not be smooth in
-  characteristic p. Construct central isogenies and the simply-connected and adjoint
-  semisimple forms, their kernels and their base-change compatibilities.
 
-  Construct the smooth scheme of maximal tori and the smooth projective scheme of Borels,
-  with their functor-of-points descriptions, pullback equations and étale-local sections;
-  the Borel scheme carries the relatively ample determinant line bundle of the Lie algebra of
-  its universal Borel subgroup. Construct root subgroup and relative root-space
-  decompositions after an étale splitting cover, and descend the character/cocharacter
-  perfect pairing and root datum as étale locally constant sheaves. Prove the split root
-  datum is locally constant in the étale topology and that the group is étale-locally a split group from Layer 9. The identification
-  retains the full root datum, not merely its Dynkin diagram. Prove the based-root-datum
-  classification of split pinned models over every nonempty base `S`, with a specified
-  constant character lattice and a fixed based root datum on all connected components, and
-  the identity, composition, isomorphism, base-change and pinning-change equations. An
-  isomorphism here respects that splitting datum: automorphisms of the datum that vary from
-  component to component are not identified with a single automorphism of the fixed datum.
-  Extend the field-level subgroup/quotient and multiplicative-type comparisons of
-  Layers 3–4 to these bases in this lane: use the supplied fppf sheaf coequalizers and effective
-  affine descent, and prove representability of the center, derived group, maximal-torus and
-  Borel functors specified here, with their base-change maps. Field-only quotient results do
-  not imply these relative theorems. Use Layer 0's actual affine/Hopf dictionaries and the
-  independent Layer 9 split integral models. This relative extension is not a prerequisite
-  of Layer 9.
+### 9D.1 Groups of multiplicative type over a base
 
-  The multiplicative-type theory over `S` is owned here. For a finitely generated abelian group
-  `M`, `D_S(M) = Spec(R[M])` is the pinned `TauCeti.DiagonalizableGroup.groupScheme` (supplier
-  contracts), whose fibres over `S` are Layer 4's diagonalizable groups. Three of its properties
-  are pinned and consumed, not restated. First, `M ↦ D_S(M)` is fully faithful over a connected
-  base, `TauCeti.DiagonalizableGroup.fullyFaithfulSchemeFunctor`, and faithful over every
-  nonempty one. Second, it is exact in both directions over every nonempty affine base,
-  `TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`. Third, over a field `k`,
-  `D_k(M)` is of multiplicative type,
-  `TauCeti.DiagonalizableGroup.multiplicativeTypeAffineGroupSchemeProperty_groupScheme`. An
-  `S`-group is of multiplicative type when it is isomorphic to some `D_(S_i)(M_i)` on the members
-  of an fppf cover `{S_i}` of `S` (Conrad, Reductive Group Schemes, Definition B.1.1, p. 280).
-  Prove that over `S = Spec k` this is the pinned `TauCeti.multiplicativeTypeAffineGroupSchemeProperty`,
-  which asks for diagonalizability over `k̄`. A group split over `k̄` is split over a finite
-  extension, by the pinned
-  `TauCeti.multiplicativeTypeCommHopfAlgProperty.exists_finiteDimensional_groupLikeSpanned_baseChange`,
-  and a finite extension is an fppf cover of `Spec k`. Conversely, a nonempty fppf cover of
-  `Spec k` has a point whose residue field is finite over `k`, and that field embeds in `k̄`.
-  Prove that a monomorphism from an `S`-group of multiplicative type to an affine `S`-group of
-  finite presentation is a closed immersion (Lemma B.1.3, p. 281); this is the relative form of
-  Layer 3's monomorphism criterion. Prove that an fppf closed subgroup of an `S`-group of
-  multiplicative type is of multiplicative type (Corollary B.3.3, p. 290). Each proof reduces,
-  by limit arguments, to a noetherian and then local base (the proofs of Lemma B.1.3, p. 281,
-  and Corollary B.3.3, p. 290).
+The multiplicative-type theory over `S` is owned here. For a finitely generated abelian group
+`M`, `D_S(M) = Spec(R[M])` is the pinned `TauCeti.DiagonalizableGroup.groupScheme` (supplier
+contracts), whose fibres over `S` are Layer 4's diagonalizable groups. Three of its properties
+are pinned and consumed, not restated. First, `M ↦ D_S(M)` is fully faithful over a connected
+base, `TauCeti.DiagonalizableGroup.fullyFaithfulSchemeFunctor`, and faithful over every
+nonempty one. Second, it is exact in both directions over every nonempty affine base,
+`TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`. Third, over a field `k`,
+`D_k(M)` is of multiplicative type,
+`TauCeti.DiagonalizableGroup.multiplicativeTypeAffineGroupSchemeProperty_groupScheme`. An
+`S`-group is of multiplicative type when it is isomorphic to some `D_(S_i)(M_i)` on the members
+of an fppf cover `{S_i}` of `S` (Conrad, Reductive Group Schemes, Definition B.1.1, p. 280).
+Prove that over `S = Spec k` this is the pinned `TauCeti.multiplicativeTypeAffineGroupSchemeProperty`,
+which asks for diagonalizability over `k̄`. A group split over `k̄` is split over a finite
+extension, by the pinned
+`TauCeti.multiplicativeTypeCommHopfAlgProperty.exists_finiteDimensional_groupLikeSpanned_baseChange`,
+and a finite extension is an fppf cover of `Spec k`. Conversely, a nonempty fppf cover of
+`Spec k` has a point whose residue field is finite over `k`, and that field embeds in `k̄`.
+Prove that a monomorphism from an `S`-group of multiplicative type to an affine `S`-group of
+finite presentation is a closed immersion (Lemma B.1.3, p. 281); this is the relative form of
+Layer 3's monomorphism criterion. Prove that an fppf closed subgroup of an `S`-group of
+multiplicative type is of multiplicative type (Corollary B.3.3, p. 290). Each proof reduces,
+by limit arguments, to a noetherian and then local base (the proofs of Lemma B.1.3, p. 281,
+and Corollary B.3.3, p. 290).
 
-  Define the locally constant abelian sheaves on the small étale site of `S` whose geometric
-  fibres are finitely generated abelian groups. This extends EtaleCohomologyFoundations F.0.1,
-  whose lisse sheaves have finite fibres, to lattice fibres. Prove that `H ↦ Hom_(S-gp)(H, 𝔾_m)`
-  is an anti-equivalence from `S`-groups of multiplicative type to these sheaves, so that every
-  such group splits étale-locally on `S` (Proposition B.3.4, pp. 290–291). Over `S = Spec k` this
-  anti-equivalence is Layer 4's classification by Galois modules (Milne, Theorem 12.23, p. 240).
-  Prove that when `S = Spec R` is a normal scheme, every `S`-group of multiplicative type is
-  isotrivial on the members of a Zariski cover of `S`, and isotrivial when `S` is moreover
-  irreducible (Corollary B.3.6, p. 293). So for irreducible normal `S` and a geometric point `s`, `H ↦ Hom_(S-gp)(H, 𝔾_m)_s` is
-  an anti-equivalence to discrete `π₁(S, s)`-modules that are finitely generated as abelian
-  groups. Here `π₁` is EtaleCohomologyFoundations F.0.2's étale fundamental group, and the
-  comparison extends the equivalence that roadmap proposes as *VanishingCycles.lisseMonodromyEquiv*
-  from finite to finitely generated fibres for sheaves trivialized by a finite étale cover. This
-  theory supplies the centre of multiplicative type, the scheme of maximal tori, the étale-local
-  splitting and the descended character and cocharacter sheaves above.
+*Needs:* §3.1's monomorphism criterion; §4.2's diagonalizable groups and groups of
+multiplicative type; the pinned
+`TauCeti.DiagonalizableGroup.groupScheme`, `TauCeti.DiagonalizableGroup.fullyFaithfulSchemeFunctor`,
+`TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`,
+`TauCeti.multiplicativeTypeAffineGroupSchemeProperty` and the finite splitting field of a group
+of multiplicative type (supplier contracts); SchemeAndStackFoundations §0.9 for the reduction
+to a noetherian base.
 
-  Prove the finite-presentation comparison for relative groups, with no Noetherian hypothesis
-  on `R`. If `R` is a filtered colimit of rings `Rᵢ`, a reductive group over `Spec R` and any
-  finite diagram of its finitely presented group schemes and maps descend to some stage, with
-  the specified equations after enlarging the stage. Apply SchemeAndStackFoundations §0.9 to
-  the multiplication, inverse and unit diagrams, and retain reductivity at a stage by openness
-  of the locus of reductive geometric fibres (Conrad, Reductive Group Schemes,
-  Proposition 3.1.9 and Corollary 3.1.11, pp. 85–88). Identify the pullbacks of the center,
-  derived group, scheme of maximal tori and scheme of Borels at that stage with those over `R`
-  by their base-change isomorphisms; two such choices agree after passage to a common stage.
+### 9D.2 Character sheaves and isotriviality
 
-  Extend the reductive and semisimple predicates and the constructions above to an arbitrary
-  scheme `S`: a group scheme affine over `S` is reductive, or semisimple, when its restriction
-  to every affine open of `S` is, using the Hopf presentations over the affine opens, and the
-  invariance statements above hold for
-  base change along every scheme morphism `S′ → S`. Prove the affine-local gluing comparison:
-  for an open cover of `S`, the relative center, derived subgroup, scheme of maximal tori and
-  scheme of Borels constructed on its members restrict to the corresponding constructions on
-  the overlaps, satisfy the cocycle equation and glue to the schemes representing these
-  functors over `S`. The gluing is independent of the cover and compatible with every pullback
-  `S′ → S`. The Borel scheme is glued as a scheme, not as an affine scheme.
+Define the locally constant abelian sheaves on the small étale site of `S` whose geometric
+fibres are finitely generated abelian groups. This extends EtaleCohomologyFoundations F.0.1,
+whose lisse sheaves have finite fibres, to lattice fibres. Prove that `H ↦ Hom_(S-gp)(H, 𝔾_m)`
+is an anti-equivalence from `S`-groups of multiplicative type to these sheaves, so that every
+such group splits étale-locally on `S` (Proposition B.3.4, pp. 290–291). Over `S = Spec k` this
+anti-equivalence is Layer 4's classification by Galois modules (Milne, Theorem 12.23, p. 240).
+Prove that when `S = Spec R` is a normal scheme, every `S`-group of multiplicative type is
+isotrivial on the members of a Zariski cover of `S`, and isotrivial when `S` is moreover
+irreducible (Corollary B.3.6, p. 293). So for irreducible normal `S` and a geometric point `s`, `H ↦ Hom_(S-gp)(H, 𝔾_m)_s` is
+an anti-equivalence to discrete `π₁(S, s)`-modules that are finitely generated as abelian
+groups. Here `π₁` is EtaleCohomologyFoundations F.0.2's étale fundamental group, and the
+comparison extends the equivalence that roadmap proposes as *VanishingCycles.lisseMonodromyEquiv*
+from finite to finitely generated fibres for sheaves trivialized by a finite étale cover. This
+theory supplies the centre of multiplicative type, the scheme of maximal tori, the étale-local
+splitting and the descended character and cocharacter sheaves of §§9D.4–9D.5.
 
-  For each fixed split reductive model G₀ over S, construct its automorphism sheaf and its
-  inner/outer and pinned-automorphism interfaces, and the actual `Isom(G₀,G)` torsor.
-  Prove the equivalence between étale forms of G₀ and torsors under this automorphism sheaf
-  by effective affine descent, with inverse functors and the resulting nonabelian H¹
-  classification. Use SchemeAndStackFoundations §1.1 and §§1.13–1.16 and ModularCurves §0E
-  for the sheaf, torsor, twisting and effective affine descent operations; prove their
-  compatibility with the specified group automorphism and Isom sheaves here. This classifies forms with that specified split type; it asserts
-  no chosen global splitting or Borel on every base. Include a nonsplit real torus and
-  SL₂ versus PGL₂ as tests of the Galois/root-datum and global-form distinctions.
-  (Conrad, Reductive Group Schemes, Definition 3.1.1, p. 81, for the fibrewise definition;
-  Theorem 3.3.4, p. 98, for the centre of multiplicative type and the reductive quotient;
-  Theorem 5.3.1, pp. 160–161, for the derived group; Theorems 3.2.6 and 5.2.11, pp. 94–95 and
-  157–158, for the schemes of maximal tori and of Borels;
-  Theorems 6.1.16–6.1.17, pp. 196–197, for the relative isogeny and isomorphism theorems.)
-  *Needs:* Layer 0's dictionaries and base change; Layers 3 and 4 for the field-level
-  comparisons; Layers 5–7 for the geometric radicals, the reductivity predicate over fields and
-  root-datum extraction on the fibres; §§9B and 9B.0–9B.4 for the split integral models;
-  SchemeAndStackFoundations §0.9 for the finite-presentation comparison, §1.1 for descent and
-  gluing along open covers, §§1.13–1.16 and ModularCurves §0E. For the multiplicative-type
-  theory over `S`: the pinned
-  `TauCeti.DiagonalizableGroup.groupScheme`, `TauCeti.DiagonalizableGroup.fullyFaithfulSchemeFunctor`,
-  `TauCeti.DiagonalizableGroup.isShortExact_mapDomainBialgHom_iff`,
-  `TauCeti.multiplicativeTypeAffineGroupSchemeProperty` and the finite splitting field of a group
-  of multiplicative type (supplier contracts); SchemeAndStackFoundations §0.9 for the reduction
-  to a noetherian base; EtaleCohomologyFoundations F.0.1 for étale module sheaves and their
-  stalks; and F.0.2 for the étale fundamental group and its monodromy equivalence.
+*Needs:* §9D.1; §4.2's classification by Galois modules; EtaleCohomologyFoundations F.0.1
+for étale module sheaves and their stalks; and EtaleCohomologyFoundations §F.0.2 for the étale
+fundamental group and its monodromy equivalence.
 
-- **Pseudo-reductive basic theory over arbitrary fields.** For any field k, the basic theory
-  is pinned and consumed (supplier contracts): the native k-unipotent radical with its
-  isomorphism transport, the predicate `TauCeti.pseudoReductiveCommHopfAlgProperty` (smooth,
-  geometrically connected, trivial k-unipotent radical), reductive implies pseudo-reductive
-  (`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`), equality over an algebraically closed
-  field (`TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive`), pseudo-reductivity of the
-  represented quotient `G/R_(u,k)(G)` of a smooth geometrically connected `G`
-  (`TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`), and the
-  failure for `𝔾_a`. Prove equality of the two notions over perfect fields, by Galois descent of
-  the geometric unipotent radical (Layer 5's radical comparison). For a finite separable
-  extension K/k, prove that the k-unipotent radical commutes with extension to K, hence
-  pseudo-reductivity is preserved and reflected by that extension; extend both statements, with
-  the radical base-change isomorphism, to every separable algebraic extension. Do not claim
-  pseudo-reductivity survives arbitrary inseparable extension: for an inseparable extension
-  K/k prove only that `R_(u,k)(G)_K` is contained in the K-unipotent radical of `G_K`.
-  Identify the radical after algebraic closure and the obstruction to descending it. Keep the
-  schematic center without an unproved smoothness assertion.
+### 9D.3 Isomorphism and existence theorems
 
-  For every nontrivial finite purely inseparable extension K/k, take `Res_(K/k) 𝔾_m` to be the
-  pinned Weil restriction of the multiplicative group, with points
-  `TauCeti.Algebra.WeilRestriction.multiplicativeGroupPoints` (`(K ⊗_k A)ˣ` over every
-  commutative k-algebra A), and with smoothness, commutativity and geometric connectedness
-  supplied by `TauCeti.Algebra.WeilRestriction.instSmooth`,
-  `TauCeti.Algebra.WeilRestriction.instIsCocomm` and
-  `TauCeti.Algebra.WeilRestriction.geometricallyConnectedCommHopfAlgProperty_multiplicativeGroup`.
-  Prove it pseudo-reductive and not reductive. On an algebraic closure, identify `K ⊗_k k̄` as a
-  local algebra with residue field k̄; the units have quotient `𝔾_m` and unipotent kernel
-  `1 + nilradical` of dimension `[K:k] − 1`, so the group is not reductive. Prove the kernel
-  filtration by powers of the nilradical and its additive successive quotients. Prove the
-  k-unipotent radical is trivial using the Weil adjunction and the absence of characters of
-  unipotent groups, rather than deducing it from the geometric fibre. Give coordinate
-  calculations for `K = k(a^(1/p))`, and recover `𝔾_m` when K = k. Develop homomorphism,
-  product, central-subgroup and quotient API at the hypotheses proved here; no general closure
-  under inseparable base change is implicit. These are basic-theory and example targets. They
-  neither assume nor substitute for a full classification of pseudo-reductive groups over all
-  imperfect fields.
-  (Conrad–Feng, *Reductive Groups over Fields*, Appendix F: the definition of
-  pseudo-reductivity and Proposition F.5.10, p. 218; Theorem F.3.7, p. 208, for the
-  compatibility of the `k`-split unipotent radical with separable extensions; Conrad–Gabber–Prasad,
-  *Pseudo-reductive Groups*, 2nd ed., Definition 1.1.1 and Proposition 1.1.9, for the
-  separable-extension compatibility of `R_(u,k)`; Milne, 6.47 and 6.48, p. 136, for a
-  pseudo-reductive group that is not reductive and whose geometric unipotent radical is not
-  defined over `k`.) *Needs:* the pinned pseudo-reductive theory
-  and Weil restriction of `𝔾_m`; Layer 5's radical comparison; Layer 0's Hopf dictionary.
+The **isomorphism** and **existence theorems**: split reductive groups ↔ root data
+(Conrad, Reductive Group Schemes, Theorems 6.1.16–6.1.17, pp. 196–197, over any
+non-empty base; Milne, Theorem 23.25, p. 492, for the isogeny theorem over a field);
+classification of split semisimple groups up to central isogeny by Dynkin diagrams,
+and of split simply connected or adjoint semisimple groups up to isomorphism (Milne,
+Theorem 23.58, p. 501); central isogenies and the isogeny theorem; Chevalley existence,
+realized by Layer 9's construction over `ℤ` (Milne, Theorem 23.74, p. 511). Every reduced
+root datum with finite free character and cocharacter lattices occurs, the root-free and
+rank-zero data included (Milne, Theorem 23.55, p. 501). For split groups with specified split
+maximal tori over a nonempty base `S`, an isomorphism of root data lifts to an isomorphism of
+split groups that is unique up to the action of `(T/Z_G)(S)`; a compatible pinning makes the
+lift unique (Conrad, Theorem 6.1.17, p. 197; over a field, Milne, Theorem 23.25 and
+Remark 23.26, pp. 492–493). For a general isogeny the isogeny theorem keeps the
+characteristic-exponent powers on the roots: the induced map of root data sends each root to
+a power of the characteristic exponent times the corresponding root (Milne, Theorem 23.25).
+Compare root-datum extraction and Layer 9's realization in both directions on the full datum,
+retaining the lattice maps, roots, coroots and pinning; simply connected and adjoint forms
+are distinguished by their full lattices.
+
+*Needs:*
+Layer 7's root data; Layer 6's central isogenies and simply connected and adjoint forms;
+§§8.1–8.2's split data and pinnings; for the central kernels `D_S(M)`, the
+pinned `TauCeti.DiagonalizableGroup.groupScheme` and §9D.1's multiplicative-type theory
+over `S`; §§9B and 9B.0–9B.3 for the split models over `ℤ`, their central quotients and pinned comparison; Tau Ceti's `TauCeti.existsUnique_dynkinType`,
+`TauCeti.HasCartanType.of_base` and `TauCeti.nonempty_equiv_of_hasCartanType` for the
+Dynkin classification.
+
+### 9D.4 Relative reductive groups: predicates, centre and derived group
+
+For `S=Spec R`, `R`
+any commutative ring, a reductive S-group means a smooth affine group scheme
+of finite presentation with connected reductive geometric fibers; semisimple means all
+those fibers are semisimple. Transport the native relative reductivity predicate to scheme group objects and prove
+that comparison. Consume its isomorphism invariance and arbitrary base change at their
+full commutative-ring generality. Define the semisimple fibre predicate and prove its
+isomorphism and base-change invariance; prove products and fpqc descent for both
+predicates with the actual comparison maps. Construct the relative center and derived subgroup, prove
+the derived subgroup semisimple and the center of multiplicative type, identify their
+pullbacks along every base map `S′ → S` with the center and derived subgroup of `G_(S′)`,
+compatibly with their inclusion and quotient maps, and state
+smoothness only where it holds; for example the center of SL_p need not be smooth in
+characteristic p. Construct central isogenies and the simply-connected and adjoint
+semisimple forms, their kernels and their base-change compatibilities.
+
+(Conrad, Reductive Group Schemes, Definition 3.1.1, p. 81, for the fibrewise definition;
+Theorem 3.3.4, p. 98, for the centre of multiplicative type and the reductive quotient;
+Theorem 5.3.1, pp. 160–161, for the derived group; Theorems 3.2.6 and 5.2.11, pp. 94–95 and
+157–158, for the schemes of maximal tori and of Borels;
+Theorems 6.1.16–6.1.17, pp. 196–197, for the relative isogeny and isomorphism theorems.)
+
+*Needs:* §9D.1 for the centre of multiplicative type; Layer 0's dictionaries and
+base change; Layers 3 and 4 for the field-level comparisons; Layers 5–7 for the geometric
+radicals and the reductivity predicate over fields; SchemeAndStackFoundations §1.1 for descent;
+ModularCurves §0.5.
+
+### 9D.5 Maximal tori, Borel subgroups and étale-local splitting
+
+Construct the smooth scheme of maximal tori and the smooth projective scheme of Borels,
+with their functor-of-points descriptions, pullback equations and étale-local sections;
+the Borel scheme carries the relatively ample determinant line bundle of the Lie algebra of
+its universal Borel subgroup. Construct root subgroup and relative root-space
+decompositions after an étale splitting cover, and descend the character/cocharacter
+perfect pairing and root datum as étale locally constant sheaves. Prove the split root
+datum is locally constant in the étale topology and that the group is étale-locally a split group from Layer 9. The identification
+retains the full root datum, not merely its Dynkin diagram. Prove the based-root-datum
+classification of split pinned models over every nonempty base `S`, with a specified
+constant character lattice and a fixed based root datum on all connected components, and
+the identity, composition, isomorphism, base-change and pinning-change equations. An
+isomorphism here respects that splitting datum: automorphisms of the datum that vary from
+component to component are not identified with a single automorphism of the fixed datum.
+Extend the field-level subgroup/quotient and multiplicative-type comparisons of
+Layers 3–4 to these bases in this lane: use the supplied fppf sheaf coequalizers and effective
+affine descent, and prove representability of the center, derived group, maximal-torus and
+Borel functors specified here, with their base-change maps. Field-only quotient results do
+not imply these relative theorems. Use Layer 0's actual affine/Hopf dictionaries and the
+independent Layer 9 split integral models. This relative extension is not a prerequisite
+of Layer 9.
+
+*Needs:* §§9D.2–9D.4; Layer 0's dictionaries; Layers 3 and 4 for the field-level subgroup,
+quotient and multiplicative-type comparisons; Layers 5–7 for root-datum extraction on the fibres;
+§§9B and 9B.0–9B.4 for the split integral models; SchemeAndStackFoundations §§1.13–1.16 and
+ModularCurves §0.5 for the fppf sheaf coequalizers and effective affine descent.
+
+### 9D.6 Finite presentation over an arbitrary affine base
+
+Prove the finite-presentation comparison for relative groups, with no Noetherian hypothesis
+on `R`. If `R` is a filtered colimit of rings `Rᵢ`, a reductive group over `Spec R` and any
+finite diagram of its finitely presented group schemes and maps descend to some stage, with
+the specified equations after enlarging the stage. Apply SchemeAndStackFoundations §0.9 to
+the multiplication, inverse and unit diagrams, and retain reductivity at a stage by openness
+of the locus of reductive geometric fibres (Conrad, Reductive Group Schemes,
+Proposition 3.1.9 and Corollary 3.1.11, pp. 85–88). Identify the pullbacks of the center,
+derived group, scheme of maximal tori and scheme of Borels at that stage with those over `R`
+by their base-change isomorphisms; two such choices agree after passage to a common stage.
+
+*Needs:* §§9D.4–9D.5; SchemeAndStackFoundations §0.9 for the finite-presentation
+comparison.
+
+### 9D.7 Arbitrary base schemes and gluing
+
+Extend the reductive and semisimple predicates and the constructions above to an arbitrary
+scheme `S`: a group scheme affine over `S` is reductive, or semisimple, when its restriction
+to every affine open of `S` is, using the Hopf presentations over the affine opens, and the
+invariance statements above hold for
+base change along every scheme morphism `S′ → S`. Prove the affine-local gluing comparison:
+for an open cover of `S`, the relative center, derived subgroup, scheme of maximal tori and
+scheme of Borels constructed on its members restrict to the corresponding constructions on
+the overlaps, satisfy the cocycle equation and glue to the schemes representing these
+functors over `S`. The gluing is independent of the cover and compatible with every pullback
+`S′ → S`. The Borel scheme is glued as a scheme, not as an affine scheme.
+
+*Needs:* §§9D.4–9D.5; SchemeAndStackFoundations §1.1 for descent and gluing along open
+covers.
+
+### 9D.8 Forms and the automorphism sheaf
+
+For each fixed split reductive model G₀ over S, construct its automorphism sheaf and its
+inner/outer and pinned-automorphism interfaces, and the actual `Isom(G₀,G)` torsor.
+Prove the equivalence between étale forms of G₀ and torsors under this automorphism sheaf
+by effective affine descent, with inverse functors and the resulting nonabelian H¹
+classification. Use SchemeAndStackFoundations §1.1 and §§1.13–1.16 and ModularCurves §0E
+for the sheaf, torsor, twisting and effective affine descent operations; prove their
+compatibility with the specified group automorphism and Isom sheaves here. This classifies forms with that specified split type; it asserts
+no chosen global splitting or Borel on every base. Include a nonsplit real torus and
+SL₂ versus PGL₂ as tests of the Galois/root-datum and global-form distinctions.
+
+*Needs:* §§9D.3–9D.5; SchemeAndStackFoundations §§1.1 and 1.13–1.16 and ModularCurves §0.5
+for the sheaf, torsor, twisting and effective affine descent operations.
+
+### 9D.9 Pseudo-reductive groups
+
+For any field k, the basic theory
+is pinned and consumed (supplier contracts): the native k-unipotent radical with its
+isomorphism transport, the predicate `TauCeti.pseudoReductiveCommHopfAlgProperty` (smooth,
+geometrically connected, trivial k-unipotent radical), reductive implies pseudo-reductive
+(`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`), equality over an algebraically closed
+field (`TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive`), pseudo-reductivity of the
+represented quotient `G/R_(u,k)(G)` of a smooth geometrically connected `G`
+(`TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`), and the
+failure for `𝔾_a`. Prove equality of the two notions over perfect fields, by Galois descent of
+the geometric unipotent radical (§5.2's radical comparison). For a finite separable
+extension K/k, prove that the k-unipotent radical commutes with extension to K, hence
+pseudo-reductivity is preserved and reflected by that extension; extend both statements, with
+the radical base-change isomorphism, to every separable algebraic extension. Do not claim
+pseudo-reductivity survives arbitrary inseparable extension: for an inseparable extension
+K/k prove only that `R_(u,k)(G)_K` is contained in the K-unipotent radical of `G_K`.
+Identify the radical after algebraic closure and the obstruction to descending it. Keep the
+schematic center without an unproved smoothness assertion.
+
+For every nontrivial finite purely inseparable extension K/k, take `Res_(K/k) 𝔾_m` to be the
+pinned Weil restriction of the multiplicative group, with points
+`TauCeti.Algebra.WeilRestriction.multiplicativeGroupPoints` (`(K ⊗_k A)ˣ` over every
+commutative k-algebra A), and with smoothness, commutativity and geometric connectedness
+supplied by `TauCeti.Algebra.WeilRestriction.instSmooth`,
+`TauCeti.Algebra.WeilRestriction.instIsCocomm` and
+`TauCeti.Algebra.WeilRestriction.geometricallyConnectedCommHopfAlgProperty_multiplicativeGroup`.
+Prove it pseudo-reductive and not reductive. On an algebraic closure, identify `K ⊗_k k̄` as a
+local algebra with residue field k̄; the units have quotient `𝔾_m` and unipotent kernel
+`1 + nilradical` of dimension `[K:k] − 1`, so the group is not reductive. Prove the kernel
+filtration by powers of the nilradical and its additive successive quotients. Prove the
+k-unipotent radical is trivial using the Weil adjunction and the absence of characters of
+unipotent groups, rather than deducing it from the geometric fibre. Give coordinate
+calculations for `K = k(a^(1/p))`, and recover `𝔾_m` when K = k. Develop homomorphism,
+product, central-subgroup and quotient API at the hypotheses proved here; no general closure
+under inseparable base change is implicit. These are basic-theory and example targets. They
+neither assume nor substitute for a full classification of pseudo-reductive groups over all
+imperfect fields.
+(Conrad–Feng, *Reductive Groups over Fields*, Appendix F: the definition of
+pseudo-reductivity and Proposition F.5.10, p. 218; Theorem F.3.7, p. 208, for the
+compatibility of the `k`-split unipotent radical with separable extensions; Conrad–Gabber–Prasad,
+*Pseudo-reductive Groups*, 2nd ed., Definition 1.1.1 and Proposition 1.1.9, for the
+separable-extension compatibility of `R_(u,k)`; Milne, 6.47 and 6.48, p. 136, for a
+pseudo-reductive group that is not reductive and whose geometric unipotent radical is not
+defined over `k`.)
+
+*Needs:* the pinned pseudo-reductive theory
+and Weil restriction of `𝔾_m`; §5.2's radical comparison; Layer 0's Hopf dictionary.
 
 ### Examples
 
@@ -5715,8 +5895,9 @@ uses §9B.9, and §9B precedes the distributions of §9C.
 
 ### Dependencies
 
-Layers 0, 3, 4, 5, 6, 7 and 8.1–8.2; §§9B and 9B.0–9B.4; Tau Ceti's Cartan–Killing classification and numbered root data (supplier contracts); SchemeAndStackFoundations §§0.9, 1.1 and
-1.13–1.16; ModularCurves §0E; EtaleCohomologyFoundations F.0.1–F.0.2; Tau Ceti's diagonalizable
+Each section states its needs. The layer as a whole uses Layers 0, 3, 4, 5, 6, 7 and
+8.1–8.2; §§9B and 9B.0–9B.4; Tau Ceti's Cartan–Killing classification and numbered root data (supplier contracts); SchemeAndStackFoundations §§0.9, 1.1 and
+1.13–1.16; ModularCurves §0.5; EtaleCohomologyFoundations F.0.1–F.0.2; Tau Ceti's diagonalizable
 group schemes and multiplicative-type theory, pseudo-reductive theory and Weil restriction of
 `𝔾_m` (supplier contracts).
 
@@ -6225,7 +6406,7 @@ coherent vanishing and compatible Frobenius splitting are owned by that
 application, not used as unnamed assumptions to establish this generic algebra.
 *Needs:* Layer 1's comodules and cotensor induction; 9A–9C's integral form and
 distributions; 10A–10C; Tau Ceti's binary forms and matrix-monoid extension criterion
-(supplier contracts); GroebnerGeometry G5 for the flag-minor comparison.
+(supplier contracts); GroebnerGeometry Layer 5 for the flag-minor comparison.
 
 **Checks.**
 - On the `SL₂/N⁺` overlap, `s_a·n(t)=[[a,at],[c,ct+a⁻¹]]`, and `t=−1/(ac)` gives
@@ -6251,7 +6432,7 @@ distributions; 10A–10C; Tau Ceti's binary forms and matrix-monoid extension cr
 
 ### Dependencies
 
-Layers 1, 4, 6, 7 and 9; LieHighestWeight Layers 3–4; GroebnerGeometry G5; SchubertGeometry
+Layers 1, 4, 6, 7 and 9; LieHighestWeight Layer 3 and Tau Ceti's highest-weight classification (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`); GroebnerGeometry Layer 5; SchubertGeometry
 only as a consumer.
 
 ---

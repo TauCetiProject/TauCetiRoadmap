@@ -268,7 +268,7 @@ The supplied API gives pullback, products, twist addition, derived p-completenes
 
 Sources: Bhatt–Morrow–Scholze, *Topological Hochschild homology and integral p-adic Hodge theory*, Theorem 1.12(3)–(5), Remark 1.14, Theorem 1.15 and §10; AMMN Example 6.13, equation (54), and Construction 6.16, pp.43–44. The cycle products and projective-bundle descent are the additional compatibility targets of §§6.7–6.8.
 
-*Needs:* PrismaticCohomologyPartII §§3.9–3.10, 3.20, 4.25–4.31; PrismaticCohomologyPartIII §§6.8–6.9, 7.0; PrismaticCohomology §§2.1–2.30; AInfCohomology AI.1–AI.4; DerivedDeRhamCohomology §§1.14–1.22, 2.22–2.26; EnhancedDerivedSheaves E0, E2 and E5:abstract. AInfCohomology §AI.7.2 supplies the cyclic bar, circle-action and cyclotomic constructions used to identify the graded TC object; PartIII §7.0 supplies the graded comparison and cartesian-square theorem.
+*Needs:* PrismaticCohomologyPartII §§3.9–3.10, 3.20, 4.25–4.31; PrismaticCohomologyPartIII §§6.8–6.9, 7.0; PrismaticCohomology §§2.1–2.30; AInfCohomology AI.1–AI.4; DerivedDeRhamCohomology §§1.14–1.22, 2.22–2.26; EnhancedDerivedSheaves E0, E2 and E5:abstract. AInfCohomology §AI.7.2 supplies the cyclic bar, circle-action and cyclotomic constructions used to identify the graded TC object; PrismaticCohomologyPartIII §7.0 supplies the graded comparison and cartesian-square theorem.
 
 ### Examples
 

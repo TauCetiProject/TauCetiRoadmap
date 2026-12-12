@@ -1756,7 +1756,7 @@ Used by `Castella–Hsieh, §7.2, Definitions 7.1–7.2 and Theorem 7.3`: the in
 
 Used by `Layer 3.8 Derivative classes of ring-class anticyclotomic Euler systems and their local conditions at p`: the derivative classes `κ(n)` are built from the `c_n`
 
-*Needs:* Layer 2.2 The module of Euler systems; Layer 2.8 Variants: rigidity conditions, finite depth and anticyclotomic systems; `TauCetiRoadmap.ClassFieldTheory Layer 13`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber H1.4 conductor residue-unit exact sequence.
+*Needs:* Layer 2.2 The module of Euler systems; Layer 2.8 Variants: rigidity conditions, finite depth and anticyclotomic systems; `TauCetiRoadmap.ClassFieldTheory Layer 13`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber §1.4 conductor residue-unit exact sequence.
 
 ### Examples
 
@@ -1977,7 +1977,7 @@ The same bound holds for `K_c→K_{cn}` and `K_{cm}→K_{cn}`; it is independent
 
 The argument uses one finite `W(K_c)`, not an unbounded collection of finite groups.
 
-*Needs:* Layer 2.9 Anticyclotomic Euler systems over ring class fields; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber H1.4 conductor residue-unit exact sequence; `SelmerIwasawaCohomology §4.25 (Uniform local annihilation away from p)`; `SelmerIwasawaCohomology Layer 2`.
+*Needs:* Layer 2.9 Anticyclotomic Euler systems over ring class fields; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber §1.4 conductor residue-unit exact sequence; `SelmerIwasawaCohomology §4.25 (Uniform local annihilation away from p)`; `SelmerIwasawaCohomology Layer 2`.
 
 ### 3.7 The finite–singular relation with its Frobenius operator
 
@@ -2020,7 +2020,7 @@ If `u₁,u₂ span` a submodule containing `π^dT_M` and `A_ℓv_i=B_ℓu_i`, th
 - If `ℓ | n` has `ℓ + 1 ≢` 0 mod `π^M`, then `D_n c_n` need not be `G_n`-invariant modulo `π^M` and `κ(n)` is not defined; `M`-admissibility is part of the construction, not a convenience.
 - For the reduction map `ℤ/p² → ℤ/p`, the kernel and cokernel are killed by `p`, but the zero target has `p` distinct preimages. This rules out deducing uniqueness of a descent from bounded kernel and cokernel alone.
 
-*Needs:* Layer 3.1 The norm and Kolyvagin derivative operators; Layer 3.5 Selected descent through a map with bounded kernel and cokernel; Layer 3.6 Uniform restriction control throughout the ring-class tower; Layer 2.9 Anticyclotomic Euler systems over ring class fields; `SelmerIwasawaCohomology Layer 2`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber H1.4 conductor residue-unit exact sequence.
+*Needs:* Layer 3.1 The norm and Kolyvagin derivative operators; Layer 3.5 Selected descent through a map with bounded kernel and cokernel; Layer 3.6 Uniform restriction control throughout the ring-class tower; Layer 2.9 Anticyclotomic Euler systems over ring class fields; `SelmerIwasawaCohomology Layer 2`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber §1.4 conductor residue-unit exact sequence.
 
 ### 3.8 Derivative classes of ring-class anticyclotomic Euler systems and their local conditions at `p`
 
@@ -2225,7 +2225,7 @@ For `r = 1, (c)` says `(c_F)_Q` mod `M` lies in `H¹_f(F_Q, W_M)`, as it must si
 
 The hypothesis that the decomposition group of `q` in `K_∞/K` is infinite is used to kill the inverse limit of local `H⁰`; for a finite decomposition group the lift need not exist.
 
-*Needs:* Layer 3.2 The induced module, the connecting map and lifts of an Euler system; Layer 3.9 Kolyvagin's derivative classes `κ_{F,r,M}`; Layer 3.4 Invariance of the derivative of the universal class; Layer 3.10 Derivative classes are unramified away from `pr`, finite up to a bounded factor; Layer 2.7 The universal Euler system; `SelmerIwasawaCohomology §3.6 (Semilocal cohomology and descent of local classes)`; `TauCeti.coind`; `TauCeti.ContCohomology.explicitShapiro1`; `TauCetiRoadmap.ProfiniteCohomology Layer 11`; `ArithmeticGaloisDuality §R02.1.2 (Continuous cochains into inverse limits)`; `DerivedModuleAlgebra §1.T.1 (The Milnor sequence for towers of complexes)`; `DerivedModuleAlgebra §1.T.1 (Mittag-Leffler towers have vanishing lim¹)`; `ArithmeticGaloisDuality §R02.1.2 (Long exact sequences for continuous cohomology)`.
+*Needs:* Layer 3.2 The induced module, the connecting map and lifts of an Euler system; Layer 3.9 Kolyvagin's derivative classes `κ_{F,r,M}`; Layer 3.4 Invariance of the derivative of the universal class; Layer 3.10 Derivative classes are unramified away from `pr`, finite up to a bounded factor; Layer 2.7 The universal Euler system; `SelmerIwasawaCohomology §3.6 (Semilocal cohomology and descent of local classes)`; `TauCeti.coind`; `TauCeti.ContCohomology.explicitShapiro1`; `TauCetiRoadmap.ProfiniteCohomology Layer 11`; `ArithmeticGaloisDuality §R02.1.2 (Continuous cochains into inverse limits)`; `Tau Ceti's module towers (The Milnor sequence for towers of complexes)`; `Tau Ceti's module towers (Mittag-Leffler towers have vanishing lim¹)`; `ArithmeticGaloisDuality §R02.1.2 (Long exact sequences for continuous cohomology)`.
 
 ### 3.13 Local behaviour of derivative classes
 
@@ -2604,7 +2604,7 @@ For a proof route, apply `TauCeti.IsTopologicallyFinitelyGenerated.finite_H1` to
 - For trivial action of `G=C₃²` on `W[3]=𝔽₃`, evaluation on the two generators identifies the cocycles with `𝔽₃²`: there are 9 cocycles, all coboundaries are zero, and H¹ has 9 elements. For the trivial group there is one cocycle and H¹ is zero; the finiteness input does not assert vanishing for all finitely generated groups.
 - For the ramified extension `Φ=ℚ₃(√3)`, uniformizer `π=√3` and trivial `G=C₃`, `T=O`, rational H¹ is zero and `H¹(G,Φ/O)=(Φ/O)[3]≅O/π²` has order 9 and maximal divisible subgroup zero. For `G=ℤ₃` with the same coefficients the image is all of `Φ/O`, and the cokernel is zero. This distinguishes the coefficient degree and ramification from the `ℚ₃` example.
 
-*Needs:* `TauCeti.IsTopologicallyFinitelyGenerated.finite_H1` for the finite discrete module `W[ϖ]`; `TauCeti.ContCohomology.explicitCoeff1` and `Submodule.continuous_mkQ` for the canonical coefficient map; ArithmeticGaloisDuality §R02.1.3 (Rationalisation of lattice cohomology and cohomology of the discrete quotient); its coefficient long exact sequence from §R02.1.2; DerivedModuleAlgebra §1.M.1 (Matlis duality on finite-type and cofinite-type modules); Mathlib's finite-module structure theorem over a DVR. The compact irreducible vanishing theorem is a target here, not an assumed property of continuous cohomology.
+*Needs:* `TauCeti.IsTopologicallyFinitelyGenerated.finite_H1` for the finite discrete module `W[ϖ]`; `TauCeti.ContCohomology.explicitCoeff1` and `Submodule.continuous_mkQ` for the canonical coefficient map; ArithmeticGaloisDuality §R02.1.3 (Rationalisation of lattice cohomology and cohomology of the discrete quotient); its coefficient long exact sequence from ArithmeticGaloisDuality §R02.1.2; DerivedModuleAlgebra §1.M.1 (Matlis duality on finite-type and cofinite-type modules); Mathlib's finite-module structure theorem over a DVR. The compact irreducible vanishing theorem is a target here, not an assumed property of continuous cohomology.
 
 ### 4.2b Analytic cohomology over a possibly infinite base
 
@@ -2702,7 +2702,7 @@ With `d_R = 0`: a basis of `S` diagonalising the localisations, with `exp ≥ m 
 
 The linear-algebra step of the printed form fails when the loss is positive: for `A = (λ, 1; 0, λ)` over `O_λ/λ^n` with `n ≥ 3`, whose image contains `λ²(O_λ/λ^n)²`, there is no basis `s₁, s₂` with `A(s_j)` supported on the `j`-th coordinate, since that would write `A = D·B` with `D` diagonal and `B` invertible, and the second row `(0, λ)` forces `det B ∈ λO_λ`. The corrected statement uses the scaled inverse `C = λ²A^{-1} = (λ, −1; 0, λ)`.
 
-*Needs:* Layer 1.11 `γ`-associated places and `(S, γ)`-abundant tuples; Layer 1.3 Exponents, orders and reducibility depth; Layer 1.6 The field cut out by a Selmer module and saturation of `θ_S`; `SelmerIwasawaCohomology Layer 4`, §4.25 (uniform local annihilation); Layer 1.15 Existence of abundant tuples under the corrected span hypothesis.
+*Needs:* Layer 1.11 `γ`-associated places and `(S, γ)`-abundant tuples; Layer 1.3 Exponents, orders and reducibility depth; Layer 1.6 The field cut out by a Selmer module and saturation of `θ_S`; `SelmerIwasawaCohomology Layer 4`, SelmerIwasawaCohomology §4.25 (uniform local annihilation); Layer 1.15 Existence of abundant tuples under the corrected span hypothesis.
 
 ### 4.5 Cassels structure without residual irreducibility
 
@@ -3412,7 +3412,7 @@ Additional arithmetic check: An inert prime `ℓ ∈ 𝓛_k` is not in Mazur–R
 
 Additional arithmetic check: For `R` a field `H`.3 is automatic.
 
-*Needs:* Layer 3.3 Kolyvagin systems, weak Kolyvagin systems and their limits; Layer 1.5 The transverse local condition; Layer 2.9 Anticyclotomic Euler systems over ring class fields; Layer 0.4 Cartesian local conditions; Layer 1.4 The ideals `I_q, I_n` and the groups `G_q, G_n`; `TauCetiRoadmap.ClassFieldTheory Layer 7`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber H1.4 conductor residue-unit exact sequence.
+*Needs:* Layer 3.3 Kolyvagin systems, weak Kolyvagin systems and their limits; Layer 1.5 The transverse local condition; Layer 2.9 Anticyclotomic Euler systems over ring class fields; Layer 0.4 Cartesian local conditions; Layer 1.4 The ideals `I_q, I_n` and the groups `G_q, G_n`; `TauCetiRoadmap.ClassFieldTheory Layer 7`; the ClassFieldTheory Layer 13 ring-class correspondence and ImaginaryQuadraticClassNumber §1.4 conductor residue-unit exact sequence.
 
 ### 5.3 Kolyvagin systems in core rank one
 

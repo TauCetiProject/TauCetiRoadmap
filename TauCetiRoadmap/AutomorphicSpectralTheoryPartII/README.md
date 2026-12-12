@@ -599,7 +599,7 @@ The defining construction has the following API.
 
 - For fixed K_f, V is the topological direct sum of its K_f-isotypic Fréchet subspaces, and a closed invariant subspace inherits that decomposition.
 
-*Needs:* §1.2a (joint continuity); §1.9; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; AutomorphicSpectralTheory §0.11; SpectralManifolds SM3.
+*Needs:* §1.2a (joint continuity); §1.9; AutomorphicFormsOnReductiveGroups §§2.1–2.4, 2.7; AutomorphicSpectralTheory §0.11; SpectralManifolds Layer 3.
 
 **Checks.**
 
@@ -908,7 +908,7 @@ For P⊂Q and a weight w on [G]_Q there are weights w_P^−,w_P^+ on [G]_P, comp
 
 A proof route is as follows. Construct upper and lower weights by separating the deep-cusp and complementary regions using the approximation estimate. Use a partition across parabolic cusp regions to control the graph norm, then apply Fréchet duality/open mapping to the adjoint sum.
 
-*Needs:* §2.17; §2.1; §2.5; AutomorphicSpectralTheory §§0.11–0.15; SpectralManifolds SM3.
+*Needs:* §2.17; §2.1; §2.5; AutomorphicSpectralTheory §§0.11–0.15; SpectralManifolds Layer 3.
 
 **Checks.**
 

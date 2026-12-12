@@ -414,7 +414,7 @@ the upper error bound; positivity of the base metric is not assumed.
 - There is ε₀>0 with g_ε in R⁺(E) for 0<ε<ε₀; the family ε↦g_ε is continuous
   in the C∞ topology.
 
-*Needs:* 1.2–1.3; SmoothBundlesConnections B1, B3.1; CharacteristicClasses C1
+*Needs:* 1.2–1.3; SmoothBundlesConnections Layer 1, §B3.1; CharacteristicClasses C1
 items 3–4; RiemannianGeometry R1 (submersion formulas); 2.1 for the isometry
 structure group.
 
@@ -781,7 +781,7 @@ structure in additivity, products and bordism laws.
   connected sum.
 - If a closed Spin manifold carries a PSC metric then α(M)=0.
 
-*Needs:* 1.2; SpinGeometry G5–G6; TopologicalKTheory T7.
+*Needs:* 1.2; SpinGeometry Layers 5–6; TopologicalKTheory T7.
 
 **Checks.**
 
@@ -1014,7 +1014,7 @@ the round metric.
 - α(Σ_(8j+1))=ηb^j and α(Σ_(8j+2))=η²b^j are the nonzero elements of
   KO_(8j+1) and KO_(8j+2).
 
-*Needs:* 5.1; 1.2; GeneralizedCohomology G2; BordismFormalGroups F4;
+*Needs:* 5.1; 1.2; GeneralizedCohomology Layer 2; BordismFormalGroups Layer 4;
 TopologicalKTheory T7.
 
 **Checks.**
@@ -1104,7 +1104,7 @@ comparison.
   Dirac operators, hence a null index bundle.
 - Isotopic PSC metrics are concordant.
 
-*Needs:* 1.2, 1.4; 4.4; 5.1; SpinGeometry G5–G6; PseudodifferentialOperators
+*Needs:* 1.2, 1.4; 4.4; 5.1; SpinGeometry Layers 5–6; PseudodifferentialOperators
 Layer 5.
 
 **Checks.**

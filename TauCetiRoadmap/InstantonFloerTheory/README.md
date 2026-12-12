@@ -574,7 +574,7 @@ and disjoint-union comparisons with their exact degree and Koszul conventions.
 
 *Needs:* §§3.1–3.2, 0.4; PseudodifferentialOperators P1, P5–P7; IndexTheory I1–I2 and I7 (§7.1 the de
 Rham and §7.2 the signature operator, whose indices χ and σ give the untwisted term); SpinGeometry
-G6.1 and G6.4 (`D=d+d*` on exterior forms and its symbol, for the symbol of `d_A*⊕d_A⁺`) and G2
+G6.1 and G6.4 (`D=d+d*` on exterior forms and its symbol, for the symbol of `d_A*⊕d_A⁺`) and Layer 2
 (volume, chirality and exterior-form comparisons); HeegaardFloer F0.2 (§2.4); Donaldson–Kronheimer
 Chapter 4; Donaldson §3.2 (p. 47) and §3.3.2 (p. 64).
 
@@ -635,7 +635,7 @@ configuration is not a gluing theorem. Retain the scale, rotation and centre var
 charts whenever the operation uses them. Identify which regularity and compactness theorems control
 each chart.
 
-*Needs:* §§3.1–3.2, 4.1–4.2; HeegaardFloer F0.0 (§2.2, determinant lines and their gluing) and F1
+*Needs:* §§3.1–3.2, 4.1–4.2; HeegaardFloer F0.0 (§2.2, determinant lines and their gluing) and Layer 3
 (Layer 3 there, the Cauchy–Riemann elliptic package; F1.4 its Fredholm, determinant and exact-sequence
 interfaces); GeometricTopology §1.1 (collars) and §1.3 (gluing along the boundary); Donaldson §4.4
 (p. 91); Donaldson–Kronheimer Chapter 7.
@@ -1300,7 +1300,7 @@ H¹(Σ; ℤ/2), which has fixed points; it is not the smooth target (Daemi–Fuk
   SO(3) quotient is a quotient of `M(P,δ)` with isotropy and not the smooth target.
 - Line tensoring: `d↦d+2ℓ` takes `d=2k+1` to 1 with `ℓ=−k`, and `d=−3` to 1 with `ℓ=2`.
 
-*Needs:* GaugeQuiltFieldTheory GQ1 (the rank-two odd-degree `M(P,δ)`, its tangent space, `Ω`, dimension,
+*Needs:* GaugeQuiltFieldTheory Layer 1 (the rank-two odd-degree `M(P,δ)`, its tangent space, `Ω`, dimension,
 simple connectivity, `c₁=4[Ω]`, line tensoring, the `H¹(Σ;ℤ/2)` action); SymplecticGeometry/HamiltonianReduction
 R5 through GQ1 (the surface quotient and holonomy); §§0.1–0.2, 9.1; Daemi–Fukaya–Lipyanskiy,
 *Atiyah–Floer*, §2.2 (pp. 7–8).
@@ -1466,7 +1466,7 @@ Definition 2.37, p. 16).
 
 *Needs:* §9.4 (the coherent pair-strip complex); FukayaTheory FK1.1 (geometric and orientation
 carriers: relative spin lifts and backgrounds), FK1.2b (labelled integral classes, caps and coefficient
-transport), FK6 (the monotone decorated branch) and FK8.0 (sign laws); SpinGeometry G4 (G4.2 principal
+transport), FK6 (the monotone decorated branch) and FK8.0 (sign laws); SpinGeometry Layer 4 (G4.2 principal
 spin lifts, G4.3 the spin obstruction); §4.4 and §10.1 (the gauge and mixed determinant systems); §7.4
 (the framing data); Daemi–Fukaya–Lipyanskiy, *Atiyah–Floer*, §2.2 (p. 8) and Definition 2.37 (p. 16).
 

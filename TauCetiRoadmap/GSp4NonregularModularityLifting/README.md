@@ -84,7 +84,7 @@ Compute the highest weight of the Hodge bundle representation and compare each i
 
 Test Ω(0,2)=ω(2,2) and its λ=(−1,0;4) in the Pilloni convention; it is not literally BCGP’s λ without its separate normalization. Record the precise conversion on polynomials and the full central character, even at trace zero.
 
-*Needs:* IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; AutomorphicBundles Layer 11; ShimuraData §§5.9–5.10, 5.18; PadicFamiliesPartII E6/four-pieces and F8
+*Needs:* IntegralHeckeAndGaloisDeterminants Layers 3a–3b; AutomorphicBundles Layer 11; ShimuraData §§5.9–5.10, 5.18; PadicFamiliesPartII §7.8 and Layer 9
 
 ### 0.3 Nonregular lifting data
 
@@ -198,7 +198,7 @@ The construction has the following interfaces.
 
 A relation in an abstract double-coset algebra is transported to the actual image; no faithfulness of that abstract algebra is assumed.
 
-*Needs:* §0.4; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; AutomorphicBundles Layer 12; AutomorphicBundlesPartII §§4.1–4.3 (the arithmetic normalization, the sheaf-level unique integral division and the geometric generators); AlgebraicModularFormsAndSerreWeightsPartII §§7.3–7.6.
+*Needs:* §0.4; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; IntegralHeckeAndGaloisDeterminants Layers 3a–3b; AutomorphicBundles Layer 12; AutomorphicBundlesPartII §§4.1–4.3 (the arithmetic normalization, the sheaf-level unique integral division and the geometric generators); AlgebraicModularFormsAndSerreWeightsPartII §§7.3–7.6.
 
 ### 1.2 Joint ordinary root selectors
 
@@ -247,7 +247,7 @@ The construction has the following interfaces.
 
 The zero section never witnesses modularity; an eigenclass at an unspecified larger level does not meet the minimal-level hypothesis.
 
-*Needs:* §1.1; §1.2; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b.
+*Needs:* §1.1; §1.2; IntegralHeckeAndGaloisDeterminants Layers 3a–3b.
 
 ### Examples
 
@@ -315,7 +315,7 @@ The independent finite-lattice comparison with the CG integral model is the targ
 
 Do not infer CG20 Lemma 6.9 for its torsion lattice solely from this characteristic-zero theorem. Symplectic descent and de Rhamness are separate conclusions requiring their own hypotheses.
 
-*Needs:* §2.1; IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; IntegralHeckeAndGaloisDeterminants IHG.4; AutomorphicBundles Layer 12; AutomorphicBundlesPartII Layer 4; HodgeTateAndCanonicalSubgroups §§0.2–0.5; AutomorphicBundles Layer 10; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26.
+*Needs:* §2.1; IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants Layers 3a–3b; IntegralHeckeAndGaloisDeterminants Layer 4; AutomorphicBundles Layer 12; AutomorphicBundlesPartII Layer 4; HodgeTateAndCanonicalSubgroups §§0.2–0.5; AutomorphicBundles Layer 10; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26.
 
 ### 2.4 Qualified crystalline specialization
 
@@ -352,7 +352,7 @@ Use the ordinary families with dense regular classical points and the fixed cent
 
 The statement is over Q̄p, so no integral descent is involved, also at p=2; the GSp₄-valued interpolation uses Lafforgue's GSp₄ pseudocharacters and their reconstruction over Q̄p.
 
-*Needs:* §2.3; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5, AG2.6; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; IntegralHeckeAndGaloisDeterminants §1.7 (the pseudocharacter-reconstruction contract).
+*Needs:* §2.3; IntegralHeckeAndGaloisDeterminants Layers 3a–3b; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5, AG2.6; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; IntegralHeckeAndGaloisDeterminants §1.7 (the pseudocharacter-reconstruction contract).
 
 ### 2.6 Pure general-type monodromy upgrade
 
@@ -390,7 +390,7 @@ Here Art(p) is geometric Frobenius. The integer exponents require even w; no hal
 
 Never identify this dual-spin representation with the geometric-spin ρπ without the indicated dual and cyclotomic twist.
 
-*Needs:* §2.5; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; IntegralHeckeAndGaloisDeterminants IHG.4; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; IntegralHeckeAndGaloisDeterminants §1.7 (the pseudocharacter-reconstruction contract).
+*Needs:* §2.5; IntegralHeckeAndGaloisDeterminants Layers 3a–3b; IntegralHeckeAndGaloisDeterminants Layer 4; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; IntegralHeckeAndGaloisDeterminants §1.7 (the pseudocharacter-reconstruction contract).
 
 ### 2.8 Completed eigenspace isotypy
 
@@ -408,7 +408,7 @@ Use the four higher-Coleman graded pieces and exactness of χ-isotypic parts for
 
 The conclusion includes W≠0, not only a multiple-of-four dimension assertion. Only the Frobenius characteristic polynomials are known to annihilate V[mf]; the image hypothesis is what makes this enough.
 
-*Needs:* §2.7; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; ArithmeticGaloisRepresentations §7.6.
+*Needs:* §2.7; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; ArithmeticGaloisRepresentations §7.6.
 
 ### Examples
 
@@ -506,7 +506,7 @@ Import the residual realization and its absolutely irreducible symplectic pairin
 
 Keep Arthur/classification assumptions visible from Lemma 6.9 onward. Absolute irreducibility, not irreducibility over the residue field alone, is required for the integral reconstruction and unique pairing.
 
-*Needs:* §1.1; IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b; IntegralHeckeAndGaloisDeterminants IHG.4; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; ModularityAndLanglandsExtensions §3.30; §3.3.
+*Needs:* §1.1; IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants Layers 3a–3b; IntegralHeckeAndGaloisDeterminants Layer 4; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; ModularityAndLanglandsExtensions §3.30; §3.3.
 
 ### 3.5 Regular-weight Hecke-valued Galois representation
 
@@ -524,7 +524,7 @@ At high regular weight use vanishing, a torsion-free characteristic-zero eigenfo
 
 The proof must identify the local characters on the selected quotient; a p-polynomial identity requires more than a good-prime trace descent. Do not use the unproved torsion-freeness expectation of Remark 6.14.
 
-*Needs:* §3.3; §3.4; §2.4; IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants IHG.4; LocalGaloisDeformationRings §§2.7, 2.25 and §6.3; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5; AutomorphicGaloisRepresentationsPartII AG2.6; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26.
+*Needs:* §3.3; §3.4; §2.4; IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants Layer 4; LocalGaloisDeformationRings §§2.7, 2.25 and §6.3; AutomorphicGaloisRepresentationsPartII AG2.P, AG2.5; AutomorphicGaloisRepresentationsPartII AG2.6; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26.
 
 ### Examples
 
@@ -753,7 +753,7 @@ Construct representations over the selected O/ϖᵐ image quotients by the two r
 
 Do not identify a torsion-ring representation merely from a characteristic-zero product embedding. The ring map is not yet an isomorphism.
 
-*Needs:* §5.1; §3.3; §3.4; GlobalGaloisDeformations G7 (the CG Selmer-presentation contract); LocalGaloisDeformationRings §§2.7, 2.25, 6.14 and §2.17; IntegralHeckeAndGaloisDeterminants IHG.4.
+*Needs:* §5.1; §3.3; §3.4; GlobalGaloisDeformations G7 (the CG Selmer-presentation contract); LocalGaloisDeformationRings §§2.7, 2.25, 6.14 and §2.17; IntegralHeckeAndGaloisDeterminants Layer 4.
 
 ### Examples
 
@@ -1096,7 +1096,7 @@ The construction has the following interfaces.
 
 This branch has no dyadic case and does not use the CG weight-(a,2) balanced module. Admissibility includes the actual automorphic seed, not only an abstract residual representation.
 
-*Needs:* ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; GlobalGaloisDeformations G7 (the variable-weight patching contract); LocalGaloisDeformationRings §§6.3, 6.27 (the flag-orientation contract); PadicFamiliesPartII F8 (the horizontal-control contract in Layer 9).
+*Needs:* ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; GlobalGaloisDeformations G7 (the variable-weight patching contract); LocalGaloisDeformationRings §§6.3, 6.27 (the flag-orientation contract); PadicFamiliesPartII Layer 9 (the horizontal-control contract in Layer 9).
 
 ### 9.2 Variable-weight ordinary R = T
 
@@ -1114,7 +1114,7 @@ Use the supplied horizontal Hida control theorem to build fixed-weight finite fr
 
 The flag/Ext comparison of the flag-orientation contract is a hypothesis of this theorem.
 
-*Needs:* §9.1; PadicFamiliesPartII F8 (the horizontal-control contract in Layer 9); GlobalGaloisDeformations G7 (the variable-weight patching contract); GlobalGaloisDeformations R04.5–R04.6 (the variable-weight patching contract); DeformationAndDerivedPatchingAlgebra §§5.5–5.8; IntegralHeckeAndGaloisDeterminants §§1.1–1.7.
+*Needs:* §9.1; PadicFamiliesPartII Layer 9 (the horizontal-control contract in Layer 9); GlobalGaloisDeformations G7 (the variable-weight patching contract); GlobalGaloisDeformations R04.5–R04.6 (the variable-weight patching contract); DeformationAndDerivedPatchingAlgebra §§5.5–5.8; IntegralHeckeAndGaloisDeterminants §§1.1–1.7.
 
 ### 9.3 Modularity as an ordinary p-adic form
 
@@ -1132,7 +1132,7 @@ The local and residual conditions define an O-valued point of R̃ over κ′. Tr
 
 For κ′=(2,2), the conclusion remains p-adic; the BCGP classicality branch needs additional geometric and multiplicity inputs.
 
-*Needs:* §9.2; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; LocalGaloisDeformationRings §§6.3, 6.27 (the flag-orientation contract).
+*Needs:* §9.2; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; LocalGaloisDeformationRings §§6.3, 6.27 (the flag-orientation contract).
 
 ### 9.4 Parallel-weight parabolic ordinary lifting
 
@@ -1150,7 +1150,7 @@ Use the supplied parabolic horizontal-control theorem instead of the Borel Hida 
 
 Do not transfer a regular-weight classicality assertion to the parallel singular specialization.
 
-*Needs:* §9.1; §9.2; PadicFamiliesPartII F8 (the horizontal-control contract in Layer 9); LocalGaloisDeformationRings §§6.3, 6.27 (the flag-orientation contract).
+*Needs:* §9.1; §9.2; PadicFamiliesPartII Layer 9 (the horizontal-control contract in Layer 9); LocalGaloisDeformationRings §§6.3, 6.27 (the flag-orientation contract).
 
 ### Examples
 
@@ -1213,7 +1213,7 @@ The construction has the following interfaces.
 
 The fixed-center partial character condition is part of the construction; taking full central eigenspaces too early can destroy the projectivity argument.
 
-*Needs:* §10.1; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; IntegralHeckeAndGaloisDeterminants §§2.1–2.3.
+*Needs:* §10.1; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; IntegralHeckeAndGaloisDeterminants §§2.1–2.3.
 
 ### 10.3 Freeness over weight and diamond algebras
 
@@ -1231,7 +1231,7 @@ Import the finite projective complex/module theorem with the same torus and cent
 
 Finite freeness does not imply positive rank. No division by the Weyl order is valid in the dyadic case.
 
-*Needs:* §10.2; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; DeformationAndDerivedPatchingAlgebra §§3.1–3.3, 5.8.
+*Needs:* §10.2; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; DeformationAndDerivedPatchingAlgebra §§3.1–3.3, 5.8.
 
 ### 10.4 Characteristic-zero auxiliary Hecke image
 
@@ -1255,7 +1255,7 @@ The construction has the following interfaces.
 
 Nonvanishing of this image is a conclusion of §11.4.
 
-*Needs:* §10.2; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b.
+*Needs:* §10.2; IntegralHeckeAndGaloisDeterminants §§2.1–2.3; IntegralHeckeAndGaloisDeterminants Layers 3a–3b.
 
 ### 10.5 Deformation action on the higher-Hida modules
 
@@ -1273,7 +1273,7 @@ If the localized module is zero, use the unique algebra map to its zero image. O
 
 Dense field-valued points do not automatically provide an integral GSp₄-valued representation over a nonreduced ring.
 
-*Needs:* §10.4; IntegralHeckeAndGaloisDeterminants §1.5 (the all-characteristic symplectic-descent contract); §2.5; GlobalGaloisDeformations G7 (the torus Taylor–Wiles contract); LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p); IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants IHG.4.
+*Needs:* §10.4; IntegralHeckeAndGaloisDeterminants §1.5 (the all-characteristic symplectic-descent contract); §2.5; GlobalGaloisDeformations G7 (the torus Taylor–Wiles contract); LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p); IntegralHeckeAndGaloisDeterminants §§1.1–1.7; IntegralHeckeAndGaloisDeterminants Layer 4.
 
 ### 10.6 Projective Satake comparison and diamond coinvariants
 
@@ -1291,7 +1291,7 @@ Apply the norm/invariants/coinvariants comparison only to the supplied projectiv
 
 A blanket assertion that invariants commute with quotient or base change is not valid here.
 
-*Needs:* §10.3; §10.5; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.5; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; SmoothRepresentationsOfLocalGroups SR.4.5 (the projective Satake contract); DeformationAndDerivedPatchingAlgebra §5.9.
+*Needs:* §10.3; §10.5; SmoothRepresentationsOfLocalGroups SR.4.1–SR.4.5; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; SmoothRepresentationsOfLocalGroups SR.4.5 (the projective Satake contract); DeformationAndDerivedPatchingAlgebra §5.9.
 
 ### 10.7 Characteristic-zero local freeness
 
@@ -1348,7 +1348,7 @@ The construction has the following interfaces.
 
 Do not replace the second inequality by a difference of the weights, or apply the predicate to arbitrary smooth characters.
 
-*Needs:* §10.1; PadicFamiliesPartII E6/four-pieces and F8; ShimuraData §§5.9–5.10, 5.18.
+*Needs:* §10.1; PadicFamiliesPartII §7.8 and Layer 9; ShimuraData §§5.9–5.10, 5.18.
 
 ### 11.2 The dyadic and odd-prime automorphic seeds
 
@@ -1372,7 +1372,7 @@ The construction has the following interfaces.
 
 Do not strengthen residual matching to p-adic matching in a way that would assume the conclusion. Near adequacy (A2) is OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3, strong residual oddness (A4) is PotentialAutomorphyInfrastructurePartII PL.4, GSp₄-reasonableness (B2) is OrdinaryAutomorphicFormsAndModularityLiftingPartII §5.2 and tidiness (B3) is ArithmeticGaloisRepresentations §7.11; each is a separate imported predicate with one supplier.
 
-*Needs:* §10.1; ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3 (the dyadic ordinary-support contract); OrdinaryAutomorphicFormsAndModularityLiftingPartII §5.2 (the symplectic component-support contract); PotentialAutomorphyInfrastructurePartII PL.4; LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p).
+*Needs:* §10.1; ArithmeticGaloisRepresentations §§7.3–7.5, 7.9–7.12; OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3 (the dyadic ordinary-support contract); OrdinaryAutomorphicFormsAndModularityLiftingPartII §5.2 (the symplectic component-support contract); PotentialAutomorphyInfrastructurePartII Layer 5; LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p).
 
 ### 11.3 Multiplicity one at a nonzero regular point
 
@@ -1391,7 +1391,7 @@ Apply the source after a finite coefficient extension L/E containing E′ and th
 
 A point on another local deformation component is not covered by the conductor/refinement argument.
 
-*Needs:* §11.1; §10.2; §2.6; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p); SmoothRepresentationsOfLocalGroups SR.4.5 (the paramodular newvector contract); SmoothRepresentationsOfLocalGroups SR.4.5 (the refinement-line contract).
+*Needs:* §11.1; §10.2; §2.6; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26; LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p); SmoothRepresentationsOfLocalGroups SR.4.5 (the paramodular newvector contract); SmoothRepresentationsOfLocalGroups SR.4.5 (the refinement-line contract).
 
 ### 11.4 Support through the singular point
 
@@ -1413,7 +1413,7 @@ Use the finiteness of §4.7 and the reduced R=T of §4.8 at p=2, and the reduced
 
 This is the nonvanishing proof; local freeness alone gives no support. The regular ordinary support is OrdinaryAutomorphicFormsAndModularityLiftingPartII §§4.7–4.8 and 6.3–6.4 and the solvable descent is EndoscopicTransferAndUnitaryTraceComparison §13.2.
 
-*Needs:* §11.2; §10.7; GlobalGaloisDeformations G7 (the torus Taylor–Wiles contract); LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p); PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; EndoscopicTransferAndUnitaryTraceComparison §13.2; OrdinaryAutomorphicFormsAndModularityLiftingPartII §§4.7–4.8 (the dyadic ordinary-support contract) and §§6.3–6.4 (the symplectic component-support contract).
+*Needs:* §11.2; §10.7; GlobalGaloisDeformations G7 (the torus Taylor–Wiles contract); LocalGaloisDeformationRings §§6.29 and 6.31 (ordinary points) and §§1.22 and 2.24 (pure points away from p); PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; EndoscopicTransferAndUnitaryTraceComparison §13.2; OrdinaryAutomorphicFormsAndModularityLiftingPartII §§4.7–4.8 (the dyadic ordinary-support contract) and §§6.3–6.4 (the symplectic component-support contract).
 
 ### 11.5 Rank one at the weight-two point
 
@@ -1449,7 +1449,7 @@ At the E-rational point q use the arithmetic specialization/control theorem to o
 
 Classicality requires both de Rhamness and the four matching multiplicities. All source and supplier proof premises of Layer 10–Layer 11 propagate to this endpoint.
 
-*Needs:* §11.5; §2.8; §2.7; PadicFamiliesPartII E6, S7 and F8; OverconvergentAutomorphicForms §§8.6–8.7; PadicHodgeTheory §§3.2–3.6, 4.4, 5.3–5.4; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26.
+*Needs:* §11.5; §2.8; §2.7; PadicFamiliesPartII Layers 7, 8 and 9; OverconvergentAutomorphicForms §§8.6–8.7; PadicHodgeTheory §§3.2–3.6, 4.4, 5.3–5.4; ModularityAndLanglandsExtensions §§3.2, 3.9, 3.26.
 
 ### Examples
 

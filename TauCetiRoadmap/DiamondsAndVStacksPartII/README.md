@@ -969,7 +969,7 @@ For example, for X = Spec O, X^⋄ = X^♢ = Spd O.
 
 Applications include KPZ §3.1.9 and Lemma 3.4.1: local models and Grassmannians are proper, so their two v-sheaves agree; AGLR §2.2: ♢ is used for G_m-actions and nearby cycles, ⋄ for specialization maps; D10.12: reduces proper schemes to formal schemes.
 
-*Needs:* DiamondsAndVStacks D6.6, AdicCoefficientsAndComparisons L1, *mixed-characteristic-scheme-diamond*, AdicSpacesPartIII F0.5, Mathlib `AlgebraicGeometry.ext_of_isDominant_of_isSeparated`, Mathlib `AlgebraicGeometry.Scheme`, AdicSpacesPartII R1, DiamondsAndVStacks D2.7, DiamondsAndVStacks D2.8, PerfectoidSpaces P1.
+*Needs:* DiamondsAndVStacks D6.6, AdicCoefficientsAndComparisons §L1.3 (*mixed-characteristic-scheme-diamond*), AdicSpacesPartIII F0.5, Mathlib `AlgebraicGeometry.ext_of_isDominant_of_isSeparated`, Mathlib `AlgebraicGeometry.Scheme`, AdicSpacesPartII R1, DiamondsAndVStacks D2.7, DiamondsAndVStacks D2.8, PerfectoidSpaces P1.
 
 (AGLR, §2.2, Definition 2.10, Lemma 2.11 and the following two paragraphs, pp. 10–11.)
 
@@ -1157,7 +1157,7 @@ For example, for 𝔛 = 𝔜 = Spf O_E[[q]], endomorphisms of 𝔛^♢ over Spd 
 
 Applications include KPZ §3.1.9, Lemma 3.4.1, §7.1.8: constructs ρ_\* : `M^loc_(G,μ)` → `Gr(d, Λ)_(O_E)` and proves uniqueness of local models; SW20 Lecture 21–25: uniqueness of local models and of integral models of local Shimura varieties.
 
-*Needs:* D10.10, D10.6, D10.7, D10.3, D10.8, D10.9, D9.8, D7.6, DiamondsAndVStacks D6.9, DiamondsAndVStacks D6.7, DiamondsAndVStacks D3.8, SchemeAndStackFoundations §0.21, SchemeAndStackFoundations §0.21 (gap:strict-henselization-g-ring), ModularCurves 4D, SchemeAndStackFoundations §0.23a, AdicSpacesPartIII F0.3, Mathlib `Algebra.IsEffective.of_faithfullyFlat`.
+*Needs:* D10.10, D10.6, D10.7, D10.3, D10.8, D10.9, D9.8, D7.6, DiamondsAndVStacks D6.9, DiamondsAndVStacks D6.7, DiamondsAndVStacks D3.8, SchemeAndStackFoundations §0.21, SchemeAndStackFoundations §0.21 (gap:strict-henselization-g-ring), ModularCurves 0.9, SchemeAndStackFoundations §0.23a, AdicSpacesPartIII F0.3, Mathlib `Algebra.IsEffective.of_faithfullyFlat`.
 
 (SW20, Lecture 18, §18.4, Proposition 18.4.1 and proof, pp. 167–168; KPZ, §3.1.9, p. 19; Lemma 3.4.1, arXiv v3 p. 29.)
 

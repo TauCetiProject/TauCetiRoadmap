@@ -396,7 +396,7 @@ For an ℛ-module M, define L_HM=RHom_ℛ(fib(ℛ→ℛ_r),M). The fiber triangl
 
 The comparison with derived modules over an Eilenberg–Mac Lane ring is symmetric monoidal when tensors are relative to that ring. Restricting such modules along `ℛ→Hℤ[q^{±1}]` gives a lax monoidal functor, not a strong monoidal identification of all spherical modules with complexes. The statement uses actual spectra, module categories, internal Hom and coherent monoidal localization from the named suppliers.
 
-*Needs:* [§2.6](#26-spherical-cyclotomic-localization); EnhancedDerivedSheaves §E5:abstract; EnhancedDerivedSheaves Layer E3; BordismFormalGroups §F6.5 (monoidal structures); GeneralizedCohomology §§G2.1–G2.7; EnhancedDerivedSheaves Layer E5:spectra-comparison (`symmetricSpectra_equiv_spectra`); DerivedModuleAlgebra §§1.1–1.5; [§2.2][r30]; [§2.3][r33]; HabiroCohomologyFoundations §0.1 (the enhanced reflection, the two tower formulas, cyclotomic detection); HabiroCyclotomicCompletions §1.4; EnhancedDerivedSheaves §E5:abstract.
+*Needs:* [§2.6](#26-spherical-cyclotomic-localization); EnhancedDerivedSheaves §E5:abstract; EnhancedDerivedSheaves Layer E3; BordismFormalGroups §F6.5 (monoidal structures); GeneralizedCohomology §§G2.1–G2.7; EnhancedDerivedSheaves §E5:spectra-comparison.2 (`symmetricSpectra_equiv_spectra`); DerivedModuleAlgebra §§1.1–1.5; [§2.2][r30]; [§2.3][r33]; HabiroCohomologyFoundations §0.1 (the enhanced reflection, the two tower formulas, cyclotomic detection); HabiroCyclotomicCompletions §1.4; EnhancedDerivedSheaves §E5:abstract.
 
 See [Q], B.1–B.5, printed/PDF pp.77–79; [HA], Proposition 2.2.1.9, printed p.197; [HA], Theorem 7.1.2.13, printed p.1212.
 

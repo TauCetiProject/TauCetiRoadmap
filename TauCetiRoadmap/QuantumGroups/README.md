@@ -182,7 +182,7 @@ The analytic-category and duality interfaces have the following API.
 - On ℂ², J(z₁,z₂)=(−conj z₂,conj z₁) satisfies J²=−I; ordinary conjugation squares to I. Both are antiunitary, so antiunitarity alone does not choose the sign.
 - The forgetful functor of SU(2) sends the invariant cup e₀⊗e₁−e₁⊗e₀, of zigzag sign −1, to a cup of sign −1 on ℂ². The symmetric cup e₀⊗e₀+e₁⊗e₁ of Hilb_f has sign +1 and is not SU(2)-invariant, so it cannot replace the image.
 
-*Needs:* HilbertModules H2 for the module-category example; Mathlib `CategoryTheory.Category`, `CategoryTheory.Linear`, `CategoryTheory.MonoidalCategory`, `CategoryTheory.Idempotents.Karoubi` and native rigid pairings; PivotalSpherical Layers 0–2,7. Longo–Roberts §§2–3 and Appendix; Neshveyev–Tuset §§2.2 and 2.7; signed equations also follow by transporting the two conjugate equations, and sign preservation by applying τ to the zigzag equation.
+*Needs:* HilbertModules Layer 2 for the module-category example; Mathlib `CategoryTheory.Category`, `CategoryTheory.Linear`, `CategoryTheory.MonoidalCategory`, `CategoryTheory.Idempotents.Karoubi` and native rigid pairings; Tau Ceti's duals and pivotal structures and PivotalSpherical Layers 2 and 7. Longo–Roberts §§2–3 and Appendix; Neshveyev–Tuset §§2.2 and 2.7; signed equations also follow by transporting the two conjugate equations, and sign preservation by applying τ to the zigzag equation.
 
 ### 0.2 Temperley–Lieb comparison for self-dual objects
 
@@ -430,7 +430,7 @@ The defining objects have the following API.
 - On the monoid {1,0} with absorbing 0, Δf(0,1)=Δf(0,0)=f(0); the span Δ(A)(A⊗1) has dimension 3 instead of 4 and fails cancellation.
 - For ℂΓ, h(u_g)=0 for g≠e and h(1)=1; convolution of two such functionals has the same values. On Γ=ℤ, W(δ_1⊗δ_2)=δ_1⊗δ_3 and W(λ_1⊗1)W* sends δ_1⊗δ_2 to δ_2⊗δ_3.
 
-*Needs:* CStarAlgebras C2, C5.1; VonNeumannAlgebras V13b.SpatialNorm for slice maps and Layer 0 for the weak-* compact state space, state separation and the GNS cyclic vector; Mathlib `PositiveLinearMap.GNS`; OperatorAlgebraDynamics D1–D2; RepresentationTheory/CompactGroups, Haar measure. Haar existence: Timmermann Theorem 5.1.6.
+*Needs:* CStarAlgebras Layer 2, C5.1; VonNeumannAlgebras V13b.SpatialNorm for slice maps and Layer 0 for the weak-* compact state space, state separation and the GNS cyclic vector; Mathlib `PositiveLinearMap.GNS`; OperatorAlgebraDynamics D1–D2; RepresentationTheory/CompactGroups, Haar measure. Haar existence: Timmermann Theorem 5.1.6.
 
 ### Examples
 
@@ -517,7 +517,7 @@ The defining objects have the following API.
 - For the counit `ε:C(C₂)→ℂ` and the norm-one projection `T=1[s]` at the nonidentity element s, `T_ε=ε(1[s])=0`: the leg along a non-injective homomorphism is contractive but not isometric.
 - For H=ℂ, A=C(C₂) and the flip σ of `A⊗min A`, the leg of `U_12=u⊗1` along σ is `σ(u⊗1)=1⊗u=U_13`. The coefficientwise flip W sends `(1⊗1)(u⊗1)=u⊗1` to `1⊗u`, whereas `W(1⊗1)·(u⊗1)=u⊗1`: W is not right `(A⊗min A)`-linear, so no unitary of the Hilbert module `A⊗min A` has its formula.
 
-*Needs:* Layer 1; HilbertModules H1–H3 for the free module, its adjointable operators with the strict topology, the multiplier identification and the interior tensor products carrying the legs; CStarAlgebras C5, with C5.1 for the flip and the unit inclusions ι₁, ι₂ of `A⊗min A`; VonNeumannAlgebras V13b.SpatialNorm for the minimal tensor product itself and its slice maps; §0.1 for the fiber functor. Timmermann Definitions 5.1.4 and §5.3; Kustermans–Vaes, Notations and conventions, p.840, for the unique strictly continuous extension of a nondegenerate star homomorphism to multiplier algebras and for leg numbering; the legs along unital φ are derived above.
+*Needs:* Layer 1; HilbertModules Layers 1–3 for the free module, its adjointable operators with the strict topology, the multiplier identification and the interior tensor products carrying the legs; CStarAlgebras Layer 5, with C5.1 for the flip and the unit inclusions ι₁, ι₂ of `A⊗min A`; VonNeumannAlgebras V13b.SpatialNorm for the minimal tensor product itself and its slice maps; §0.1 for the fiber functor. Timmermann Definitions 5.1.4 and §5.3; Kustermans–Vaes, Notations and conventions, p.840, for the unique strictly continuous extension of a nondegenerate star homomorphism to multiplier algebras and for leg numbering; the legs along unital φ are derived above.
 
 ### 2.2 Unitarization and complete reducibility
 
@@ -545,7 +545,7 @@ The defining objects have the following API.
 - For the C₂ representation U(s)=[[1,2],[0,−1]], averaging U*U and I gives T=[[1,1],[1,3]], determinant 2; U(s)*TU(s)=T.
 - For U=0 on ℂ, averaging gives T=0, which has no inverse. This excludes noninvertible solutions of the corepresentation equation.
 
-*Needs:* §2.1; Layer 1 Haar state; HilbertModules H2 module compacts; the native compact self-adjoint spectral theorem, Mathlib's `ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot` and `ContinuousLinearMap.finite_dimensional_eigenspace` applied to the Haar-averaged compact operators without separability of H, and OperatorTheory/SelfAdjointSpectralTheory Part B for the spectral projections. Timmermann Theorem 5.3.3.
+*Needs:* §2.1; Layer 1 Haar state; HilbertModules Layer 2 module compacts; the native compact self-adjoint spectral theorem, Mathlib's `ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot` and `ContinuousLinearMap.finite_dimensional_eigenspace` applied to the Haar-averaged compact operators without separability of H, and OperatorTheory/SelfAdjointSpectralTheory Part B for the spectral projections. Timmermann Theorem 5.3.3.
 
 ### 2.3 The regular corepresentation
 
@@ -736,7 +736,7 @@ The defining objects have the following API.
 - For F=diag(2,1/2), both traces are 5/2>2, but tr(F diag(1,0))=2 and tr(F⁻¹ diag(1,0))=1/2; the latter projection is not an irreducible intertwiner.
 - For the trivial object, evaluation and coevaluation are scalar identities and both triangle composites are 1; on a two-dimensional classical object the cup norm squared is 2, so it is not a unitary map.
 
-*Needs:* §§3.1–3.2; §0.1; PivotalSpherical Layers 0–2,7; native Tau Ceti Finite/RightRigid and commutative Finite/Rigid. Timmermann §3.2 and §5.4.
+*Needs:* §§3.1–3.2; §0.1; Tau Ceti's duals and pivotal structures and PivotalSpherical Layers 2 and 7; native Tau Ceti Finite/RightRigid and commutative Finite/Rigid. Timmermann §3.2 and §5.4.
 
 ### 3.4 Tomita comparison
 
@@ -895,7 +895,7 @@ The defining objects have the following API.
 - For the trivial core ℂ, universal and reduced norms of 2+i are both √5 and the quotient is the identity.
 - For C₂ the core element 1+u has norm 2 in both completions and Haar square norm 2; equality of C*-norm and Haar norm would give the wrong value √2.
 
-*Needs:* §4.1; CStarAlgebras C1–C5, with C5.1 for minimal tensor products of star homomorphisms; HilbertModules H2 and the legs of §2.1 for the comparison with Q2's regular corepresentation; VonNeumannAlgebras Layer 0 for states, GNS representations and state separation, and V13b.SpatialNorm for the spatial norm of `A_r⊗min A_r` on `L²(h)⊗L²(h)`. Bédos–Murphy–Tuset §2 and §3, especially Theorem 3.6.
+*Needs:* §4.1; CStarAlgebras Layers 1–5, with C5.1 for minimal tensor products of star homomorphisms; HilbertModules Layer 2 and the legs of §2.1 for the comparison with Q2's regular corepresentation; VonNeumannAlgebras Layer 0 for states, GNS representations and state separation, and V13b.SpatialNorm for the spatial norm of `A_r⊗min A_r` on `L²(h)⊗L²(h)`. Bédos–Murphy–Tuset §2 and §3, especially Theorem 3.6.
 
 ### 4.3 Coamenability
 
@@ -943,7 +943,7 @@ The defining objects have the following API.
 - For the free group on two generators, the adjacency sum has reduced norm 2√3<4 but counit value 4; it cannot have a bounded star-character extension.
 - For the reduced free-group CQG, Haar is faithful while the reduced counit is unbounded. Faithfulness alone therefore does not characterize coamenability of an intermediate completion.
 
-*Needs:* §4.2; OperatorAlgebraDynamics D2; AmenableGroups Layers 1,5,7; FreeProbability F3. Bédos–Murphy–Tuset Theorems 2.2,2.8,3.6 and Corollary 2.9.
+*Needs:* §4.2; OperatorAlgebraDynamics D2; AmenableGroups Layers 1,5,7; FreeProbability Layer 3. Bédos–Murphy–Tuset Theorems 2.2,2.8,3.6 and Corollary 2.9.
 
 ### Examples
 
@@ -991,7 +991,7 @@ The defining objects have the following API.
 - At q=1, a=0,c=1 gives u=[[0,−1],[1,0]], whose adjoint product is I₂; q=1/2 with this same tuple gives aa*+q²c*c=1/4≠1.
 - At q=1/2, S(c)=−c/2 and S(c*)=−2c*, so S²(c)=c/4; replacing both factors by −1 would incorrectly make S²(c)=c.
 
-*Needs:* Layers 1,3,4; CStarAlgebras C1–C5, with C5.1 for minimal tensor products of star homomorphisms; VonNeumannAlgebras Layer 0 for representations and state separation. Timmermann Chapter 6 §2; Bédos–Murphy–Tuset §2, pp.13–14.
+*Needs:* Layers 1,3,4; CStarAlgebras Layers 1–5, with C5.1 for minimal tensor products of star homomorphisms; VonNeumannAlgebras Layer 0 for representations and state separation. Timmermann Chapter 6 §2; Bédos–Murphy–Tuset §2, pp.13–14.
 
 ### 5.2 Free orthogonal quantum groups
 
@@ -1161,7 +1161,7 @@ The defining objects have the following API.
 - For the finite absorbing monoid {1,0}, 0·1=0·0 with 1≠0, so it fails cancellation and cannot pass group reconstruction.
 - For C(C₂), the recovered identity is e, the inverse fixes both elements, and Haar gives each point mass 1/2; both points lie in its support.
 
-*Needs:* §§6.1–6.2; §4.2 for the reconstructed universal and reduced completions and §4.3 for A_u=A_r=C(G); CStarAlgebras C1 Gelfand duality, with Mathlib `gelfandStarTransform`, `gelfandStarTransform_naturality`, `WeakDual.CharacterSpace.compContinuousMap` and `WeakDual.CharacterSpace.homeoEval` for the unital case; CStarAlgebras C5.2 for `C(X)⊗min C(X)≅C(X×X)`; Layer 1 cancellation. Malacarne Theorem 4.1 for fiber reconstruction; the compact-semigroup step is the idempotent/cancellation argument stated above.
+*Needs:* §§6.1–6.2; §4.2 for the reconstructed universal and reduced completions and §4.3 for A_u=A_r=C(G); CStarAlgebras Layer 1 Gelfand duality, with Mathlib `gelfandStarTransform`, `gelfandStarTransform_naturality`, `WeakDual.CharacterSpace.compContinuousMap` and `WeakDual.CharacterSpace.homeoEval` for the unital case; CStarAlgebras C5.2 for `C(X)⊗min C(X)≅C(X×X)`; Layer 1 cancellation. Malacarne Theorem 4.1 for fiber reconstruction; the compact-semigroup step is the idempotent/cancellation argument stated above.
 
 ### Examples
 
@@ -1227,7 +1227,7 @@ The defining objects have the following API.
 - For r₁⊗r₁, Hilbert dimensions give 2·2=1+3; at q=1/2 intrinsic dimensions give (5/2)²=1+21/4.
 - At q=−1,t=0,z=1, the matrix model has a=σ₃,c=0; evaluation on the positive σ₃ eigenspace sends a to 1,c to 0, the counit character.
 
-*Needs:* Layers 3–6; CStarAlgebras C2,C4,C8; RepresentationTheory/CompactGroups, SU(2). Bédos–Murphy–Tuset Theorem 2.12, pp.13–14, for the weighted shift model, and Corollary 2.13; Timmermann Chapter 6 §2. Endpoint integration follows the explicit models above.
+*Needs:* Layers 3–6; CStarAlgebras Layer 2,Layer 4,Layer 8; RepresentationTheory/CompactGroups, SU(2). Bédos–Murphy–Tuset Theorem 2.12, pp.13–14, for the weighted shift model, and Corollary 2.13; Timmermann Chapter 6 §2. Endpoint integration follows the explicit models above.
 
 ### 7.2 Free orthogonal fusion and coamenability
 
@@ -1285,7 +1285,7 @@ The defining objects have the following API.
 - For n=2,d=5/2, Hilbert dimensions start 1,2,3,4; intrinsic dimensions start 1,5/2,21/4,85/8. Equality of the sequences would already fail at r₁.
 - For n=3, ε(χ)=3 lies outside [−2,2], excluding coamenability. Semicircular moments m₂=1,m₄=2 differ from the n=1 two-point law with m₂=m₄=1.
 
-*Needs:* §7.1; §§5.2,6.1–6.2; TemperleyLieb Layers 0–7; §0.2; Subfactors 3.2–3.3; FreeProbability F1,F6. Banica Theorem 1 and Proposition 2, pp.1–4.
+*Needs:* §7.1; §§5.2,6.1–6.2; TemperleyLieb Layers 0–7; §0.2; Subfactors 3.2–3.3; FreeProbability Layer 1,Layer 6. Banica Theorem 1 and Proposition 2, pp.1–4.
 
 ### Examples
 
@@ -1711,7 +1711,7 @@ The defining objects have the following API.
 - For H=ℂ[C₂] with generator u, both g=1 and g=u are group-like units with S²=id=Ad(g). On the sign module, where u acts by −1, the right dimension tr(g) is 1 for g=1 and −1 for g=u, and the left dimension tr(g⁻¹) agrees with it in both cases: the pivotal structure depends on the pivot, not only on S².
 - For L₁⊗L₁, dimensions give 4=3+1; for L₀⁻⊗L₀⁻ the resulting sign is + and dimension 1. For H=k[C₂], S=S⁻¹ sends the nonidentity generator to itself, so the two dual actions agree.
 
-*Needs:* §§8.1–8.4; Tau Ceti `Algebra/Category/FiniteHopfModuleCat/`, `Algebra/HopfAlgebra/InverseAntipode.lean`, `CategoryTheory/Monoidal/Pivotal/` and `QuantumGroups/UqSl2/{Antipode,Hopf,ComulPow,TensorProduct,QuantumTrace,Character}` with `QuantumGroups/UqSl2/ClebschGordan/`, `QuantumGroups/UqSl2/Dual/` and `QuantumGroups/UqSl2/LadderModule/SignTensor.lean`; Mathlib ModuleCat, FGModuleCat, ExactPairing and Rep.equivalenceModuleMonoidAlgebra; PivotalSpherical Layers 0–2,7. Virelizier Lemma 2.3 and Proposition 4.1, pp.6–7,13–14; the signed normalization and trace comparisons are the displayed constructions.
+*Needs:* §§8.1–8.4; Tau Ceti `Algebra/Category/FiniteHopfModuleCat/`, `Algebra/HopfAlgebra/InverseAntipode.lean`, `CategoryTheory/Monoidal/Pivotal/` and `QuantumGroups/UqSl2/{Antipode,Hopf,ComulPow,TensorProduct,QuantumTrace,Character}` with `QuantumGroups/UqSl2/ClebschGordan/`, `QuantumGroups/UqSl2/Dual/` and `QuantumGroups/UqSl2/LadderModule/SignTensor.lean`; Mathlib ModuleCat, FGModuleCat, ExactPairing and Rep.equivalenceModuleMonoidAlgebra; Tau Ceti's duals and pivotal structures and PivotalSpherical Layers 2 and 7. Virelizier Lemma 2.3 and Proposition 4.1, pp.6–7,13–14; the signed normalization and trace comparisons are the displayed constructions.
 
 ### 8.6 Compact real form and the SUq(2) comparison
 

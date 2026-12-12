@@ -165,7 +165,7 @@ the principal polarisation) is `−log Ω_K` (`GlobalTheory.chowla_selberg_lie_l
 this value from (a) when that mean is minus the class mean of `Per`.
 *Needs:* ComplexMultiplicationAndExplicitReciprocityPartII
 §4.6 (the Faltings height of a CM elliptic curve); ArakelovGeometryAndAbelianHeights §2.9 (the Faltings height of an
-elliptic curve from its minimal discriminant and its periods); ImaginaryQuadraticClassNumber H3.1 (the CM dictionary and the
+elliptic curve from its minimal discriminant and its periods); ImaginaryQuadraticClassNumber §3.1 (the CM dictionary and the
 class-group action on CM `j`-values).
 
 ### 8.11 The flat line and its arithmetic degree
@@ -2377,8 +2377,8 @@ rationality at `1 − 2s` IntegralIwasawaTheory §6.0 (the Siegel–Klingen rati
 the expansion of the Hilbert–Eisenstein series of a pair of ideals with an additive shift, weight two included (a step of this
 roadmap not given here, see the route);
 modular forms of level one with coefficients in a ring (`f = Δ^wP(j)`; the field case, `F₁ = ℚ(j)` with the `q`-expansion
-principle for coefficient subfields, is ImaginaryQuadraticClassNumber H3.1, and the integral algebraic case is
-EllipticCohomology Layer 1); ModularCurvesPartII §5.6 (the modular polynomial) for the integrality of `j` at CM points;
+principle for coefficient subfields, is ImaginaryQuadraticClassNumber §3.1, and the integral algebraic case is
+EllipticCohomology §1.4); ModularCurvesPartII §5.6 (the modular polynomial) for the integrality of `j` at CM points;
 Weierstrass functions: ModularCurvesPartII §1.4a (the quasi-period homomorphism and Legendre's relation), the isogeny formula
 for `G₂^*` (a step of this roadmap not given here, see the route), and ModularForms §10D (the complex Tate curve and the division values) for the `℘` part of the expansion of
 `(G₂ + ℘(t))/(2πi)²` at torsion points and of its transformation law; for (ii), IntegralIwasawaTheory §6.0 (the rationality of
@@ -2416,7 +2416,7 @@ dictionary, the main theorem of complex multiplication in adelic form with the a
 Weierstrass model `y² = 4x³ − g₂x − g₃` of `ℂ/𝒪_K`); the conjugation form of the `q`-expansion principle for families of
 elliptic modular forms permuted by `SL₂(ℤ)` (a step of this roadmap not given here, see the route; it extends
 ComplexMultiplicationAndExplicitReciprocity §2.3, level functions with their semilinear action of `GSp_{2g}(ℤ/N)` (`GL₂(ℤ/N)` for `g = 1`), from weight `0` to
-weight `w` divided by `ω^w`); ImaginaryQuadraticClassNumber H3.1 (the CM dictionary).
+weight `w` divided by `ω^w`); ImaginaryQuadraticClassNumber §3.1 (the CM dictionary).
 
 ### 8.19d Toric sums: Hecke's formula, the Euler-factor relation, and the twisted values
 

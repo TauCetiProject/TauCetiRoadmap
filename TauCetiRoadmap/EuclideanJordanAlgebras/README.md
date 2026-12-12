@@ -31,7 +31,7 @@ derivations of a Jordan algebra; this roadmap builds on them.
 [CompactQuantumMetricSpaces](../CompactQuantumMetricSpaces/README.md) Layer 0 supplies order-unit
 spaces and their states, and Euclidean Jordan algebras become finite-dimensional examples of them
 with an explicit norm and state space.
-[LieHighestWeight](../RepresentationTheory/LieHighestWeight/README.md) Layer 8 supplies the compact
+[LieHighestWeight](../RepresentationTheory/LieHighestWeight/README.md) §8.5 supplies the compact
 Albert algebra, whose spectral and frame statements are instances of the general theory here.
 [LieGroups](../RepresentationTheory/LieGroups/README.md) Layer 2 supplies the closed-subgroup
 theorem, used once, for the automorphism group of a cone. For `Herm_n(ℂ)` the roadmap gives the
@@ -650,7 +650,7 @@ Jordan homomorphism `Herm_n(ℂ) → Herm_m(ℂ)` has a unique complex-linear ex
 `M_n(ℂ) → M_m(ℂ)`, which preserves the adjoint and the symmetrized product, and that restriction
 is its inverse.
 
-The compact Albert algebra is `TauCeti.CompactAlbertAlgebra ℝ` of LieHighestWeight Layer 8. This
+The compact Albert algebra is `TauCeti.CompactAlbertAlgebra ℝ` of LieHighestWeight §8.5. This
 roadmap takes from that layer the carrier, its coordinate product, formal reality, the Peirce
 calculations at the three diagonal idempotents, the coordinate trace and cubic determinant with
 the associativity of the trace form and the cubic characteristic identity, and the Jordan
@@ -664,7 +664,7 @@ keeps its model-specific targets as it states them; this roadmap supplies the ge
 and the comparison.
 
 *Needs:* §0.2, §2.4, §4.1, §4.2, §6.1, §6.2; Mathlib `Matrix.IsHermitian` spectral theory;
-LieHighestWeight Layer 8; CompactQuantumMetricSpaces §0.2.
+LieHighestWeight §8.5; CompactQuantumMetricSpaces §0.2.
 
 **Checks.**
 

@@ -134,7 +134,7 @@ The adopted Mackey bridge: require that the question order and `q′` form a non
 - Each state evaluation `m_α` is a countably additive logic probability, derived from (a), (c), (f) and the bridge.
 - The operations `A ↦ f(A)` form an action of Borel functions under composition.
 
-*Needs:* Mathlib Borel measures on ℝ, `MeasureTheory.Measure.map`; VonNeumannAlgebras V2 for the Hilbert model's projection lattice; SelfAdjointSpectralTheory SA-B31 for the bounded spectral calculus in the Hilbert model.
+*Needs:* Mathlib Borel measures on ℝ, `MeasureTheory.Measure.map`; VonNeumannAlgebras Layer 2 for the Hilbert model's projection lattice; SelfAdjointSpectralTheory SA-B31 for the bounded spectral calculus in the Hilbert model.
 
 **Checks.**
 
@@ -154,7 +154,7 @@ The Hilbert model (Principle IV) is the postulate that the question logic is iso
 - Principles II and III and the reconstruction formula, with `J` the image of `S`.
 - The Hilbert, W* and Boolean models satisfy the bridge; the Boolean model's questions are the measurable sets.
 
-*Needs:* §1.1; Mathlib measurable spaces and probability measures; VonNeumannAlgebras V2 (projection lattice), V1 (weak-operator closure).
+*Needs:* §1.1; Mathlib measurable spaces and probability measures; VonNeumannAlgebras Layer 2 (projection lattice), Layer 1 (weak-operator closure).
 
 **Checks.**
 
@@ -186,7 +186,7 @@ Let `MO_n` (`n ≥ 2`) be the horizontal sum of `n` four-element Boolean algebra
 - `MO_n` is not the projection lattice of a von Neumann algebra.
 - `MO_2` embeds in `P(M₂(ℂ))` as a sublattice while its full state space does not embed into the normal states.
 
-*Needs:* §1.2, §1.3; VonNeumannAlgebras V2 (projection lattice of `M₂(ℂ)`), V3 (matrix units).
+*Needs:* §1.2, §1.3; VonNeumannAlgebras Layer 2 (projection lattice of `M₂(ℂ)`), Layer 3 (matrix units).
 
 **Checks.**
 
@@ -260,7 +260,7 @@ Identify the Segal states of `B(H)_sa` with VonNeumannAlgebras V0's positive nor
 - The bounded Segal/Mackey adapter and its uniqueness among bounded-support PVMs.
 - The affine bijection between real Segal states of `B(H)_sa` and V0 states of `B(H)`.
 
-*Needs:* §1.5, §1.7; SelfAdjointSpectralTheory SA-B31, SA-B35, SA-E44, SA-E45; VonNeumannAlgebras V0, V4.Core.
+*Needs:* §1.5, §1.7; SelfAdjointSpectralTheory SA-B31, SA-B35, SA-E44, SA-E45; VonNeumannAlgebras Layer 0, §V4.Core.
 
 **Checks.**
 
@@ -302,7 +302,7 @@ A quantum model consists of a unital C*-algebra `A`, a unital `*`-representation
 - Contractivity is a theorem; label transport is an action with identity and composition laws.
 - `FinitePOVM`: finite-outcome POVMs on `ℂⁿ`, the carrier of §2.2's finite dilation theorem.
 
-*Needs:* VonNeumannAlgebras V0 (states), V4.Core (trace pairing); CStarAlgebras C2 (pure states); SelfAdjointSpectralTheory SA-B01, SA-E01; Mathlib `Matrix.PosSemidef`.
+*Needs:* VonNeumannAlgebras Layer 0 (states), §V4.Core (trace pairing); CStarAlgebras Layer 2 (pure states); SelfAdjointSpectralTheory SA-B01, SA-E01; Mathlib `Matrix.PosSemidef`.
 
 **Checks.**
 
@@ -318,7 +318,7 @@ For a normalized weak-operator countably additive POVM `E` on `(Ω,Σ)` with val
 - The Stinespring route through the bounded-measurable-function C*-algebra, with matrix positivity identified pointwise.
 - `naimark_dilation_finite`: finite POVMs on `ℂⁿ` dilate to PVMs on `ℂᵐ` with `m ≤ n·outcomes`.
 
-*Needs:* §2.1; CStarAlgebras C4; SelfAdjointSpectralTheory SA-B37, SA-B39; Mathlib `Matrix.conjTranspose`, `IsStarProjection`.
+*Needs:* §2.1; CStarAlgebras Layer 4; SelfAdjointSpectralTheory SA-B37, SA-B39; Mathlib `Matrix.conjTranspose`, `IsStarProjection`.
 
 **Checks.**
 
@@ -336,7 +336,7 @@ Prove that for a standard Borel outcome space and a nonzero separable `H`, a sha
 - Lüders instruments and their repeatability law; the single-event Lüders operation.
 - Repeatable normal instruments exist exactly for discrete sharp observables; weak versus strong repeatability.
 
-*Needs:* §2.1, §2.2; OperatorIdeals Part B (trace class), VonNeumannAlgebras V4.Core (normal duality), CStarAlgebras C4 (CP maps); Mathlib standard Borel spaces.
+*Needs:* §2.1, §2.2; OperatorIdeals Part B (trace class), VonNeumannAlgebras V4.Core (normal duality), CStarAlgebras Layer 4 (CP maps); Mathlib standard Borel spaces.
 
 **Checks.**
 
@@ -362,7 +362,7 @@ Consume VonNeumannAlgebras V2's projection lattice of `B(H)`: closed subspaces w
 - Finitely, countably and completely additive probabilities on `P(H)`; vector-state measures are completely additive.
 - Modularity holds exactly in finite dimension (through V2 and V5).
 
-*Needs:* VonNeumannAlgebras V2 (projection lattice, V2.NonmodularProjectionLattice), V5.LatticeFinite; Mathlib `Submodule.starProjection`, `tsum`.
+*Needs:* VonNeumannAlgebras Layer 2 (projection lattice, §V2.NonmodularProjectionLattice), §V5.LatticeFinite; Mathlib `Submodule.starProjection`, `tsum`.
 
 **Checks.**
 
@@ -378,7 +378,7 @@ Consume VonNeumannAlgebras V12.J.Frame for the finite-dimensional Gleason theore
 - Extreme logic probabilities are vector-state measures, and a vector-state measure determines its ray.
 - Dimensions one and two are exceptional in the stated ways.
 
-*Needs:* §1.2, §3.1; VonNeumannAlgebras V12.J.Frame, V12.J.Scalar, V4.Normality (normal states are density operators); CStarAlgebras C2 (pure normal states of `B(H)` are vector states).
+*Needs:* §1.2, §3.1; VonNeumannAlgebras V12.J.Frame, V12.J.Scalar, V4.Normality (normal states are density operators); CStarAlgebras Layer 2 (pure normal states of `B(H)` are vector states).
 
 **Checks.**
 
@@ -395,7 +395,7 @@ On an arbitrary complete complex Hilbert space `H`, including nonseparable `H`, 
 - `Tr(ρA) = Σλ_i⟪ψ_i,Aψ_i⟫` for density operators, with absolute convergence.
 - The zero eigenspace may be nonseparable; no injectivity or separability is assumed.
 
-*Needs:* OperatorIdeals OI-A29, OI-B29, OI-B30; VonNeumannAlgebras V0, V4.Core, V4.Normality; Tau Ceti `TauCeti.ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`, `hasSum_smul_repr_of_apply_eq_smul`; Mathlib `ContinuousLinearMap.finite_dimensional_eigenspace`.
+*Needs:* OperatorIdeals OI-A29, OI-B29, OI-B30; VonNeumannAlgebras Layer 0, §V4.Core, §V4.Normality; Tau Ceti `TauCeti.ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`, `hasSum_smul_repr_of_apply_eq_smul`; Mathlib `ContinuousLinearMap.finite_dimensional_eigenspace`.
 
 **Checks.**
 
@@ -469,7 +469,7 @@ For a von Neumann algebra model define sector projections as central projections
 - Pure normal states of `∏B(H_i)` are vector states in one sector; the Gleason-type identification through V12.J.Scalar.
 - Sector preservation versus membership; purity in multiplicity models.
 
-*Needs:* §3.2; VonNeumannAlgebras V12.J.Scalar, V4.Normality, V2 (centre); CStarAlgebras C2.
+*Needs:* §3.2; VonNeumannAlgebras V12.J.Scalar, V4.Normality, Layer 2 (centre); CStarAlgebras Layer 2.
 
 **Checks.**
 
@@ -511,7 +511,7 @@ For a nonzero complex W*-algebra `M` (VonNeumannAlgebras V0, V1, V2, V4.Core's f
 - Bounded observables are `M_sa`; all real PVMs are the affiliated self-adjoint operators.
 - Presentations and their transport laws.
 
-*Needs:* §1.1, §1.2; VonNeumannAlgebras V0, V1, V2.BorelCalculus, V4.Core, V4.Normality, V10.Affiliation.
+*Needs:* §1.1, §1.2; VonNeumannAlgebras Layers 0, 1, §V2.BorelCalculus, §V4.Core, §V4.Normality, §V10.Affiliation.
 
 **Checks.**
 
@@ -527,7 +527,7 @@ Consume VonNeumannAlgebras V3, V5 (V5.LatticeFinite) and V6 (V6.LatticeTypes) wi
 - Named examples of every type as operational models.
 - Projection probabilities are normal states away from type I₂ (V12.J.Scalar).
 
-*Needs:* §5.1; VonNeumannAlgebras V3, V4.0.Decomposition, V5.LatticeFinite, V6.LatticeTypes, V8, V10, V11, V12.J.Scalar, V13.
+*Needs:* §5.1; VonNeumannAlgebras Layer 3, §V4.0.Decomposition, §V5.LatticeFinite, §V6.LatticeTypes, Layers 8, 10, 11, §V12.J.Scalar, Layer 13.
 
 **Checks.**
 
@@ -559,7 +559,7 @@ On a real base-norm space `V` with closed pointed generating cone `V⁺`, contin
 - The global 3-ball property characterizes von Neumann normal state spaces (Theorems 2.9–2.10), with an explicit `O(3)` extension.
 - Equivalence with the dynamical-correspondence criterion.
 
-*Needs:* §5.3; VonNeumannAlgebras V4.PositivePredual, V2 (corners); Alfsen–Shultz 1978, Iochum–Shultz 1983.
+*Needs:* §5.3; VonNeumannAlgebras V4.PositivePredual, Layer 2 (corners); Alfsen–Shultz 1978, Iochum–Shultz 1983.
 
 **Checks.**
 
@@ -575,7 +575,7 @@ Consume §5.3, VonNeumannAlgebras V4.PositivePredual, V10.ModularTheory and V11 
 - The standard-form converse with the explicit orientation `I_M`; recovery of full presentations.
 - Theorem 5.8 and the autopolar form `s_φ`, with countable genus identified with faithful normal functionals.
 
-*Needs:* §5.3; VonNeumannAlgebras V4.PositivePredual, V10.ModularTheory, V11; Connes 1974.
+*Needs:* §5.3; VonNeumannAlgebras V4.PositivePredual, V10.ModularTheory, Layer 11; Connes 1974.
 
 **Checks.**
 
@@ -607,7 +607,7 @@ Consume V12.J.CentralSplitting and V11's standard form `(L²(M),M,J,P)` with its
 - Continuity: norm continuity on the predual gives strong continuity of the implementers and local constancy of the grade on factors.
 - The `B(H)` dictionary between Jordan maps and Wigner's unitary/antiunitary operators.
 
-*Needs:* §5.6; VonNeumannAlgebras V11, V12.J.CentralSplitting; NoncompactQuantumSymmetry P.1 for the `B(H)` comparison.
+*Needs:* §5.6; VonNeumannAlgebras Layer 11, §V12.J.CentralSplitting; NoncompactQuantumSymmetry P.1 for the `B(H)` comparison.
 
 **Checks.**
 
@@ -633,7 +633,7 @@ Consume VonNeumannAlgebras V2's completed Hilbert tensor product `H ⊗̂ K` (el
 - The Schmidt decomposition with its exact uniqueness statement.
 - Corners of tensor products as `B(K)`.
 
-*Needs:* VonNeumannAlgebras V2, V4.Core; CStarAlgebras C5; OperatorIdeals Part B; Mathlib `TensorProduct`, singular value decomposition in finite dimension.
+*Needs:* VonNeumannAlgebras Layer 2, §V4.Core; CStarAlgebras Layer 5; OperatorIdeals Part B; Mathlib `TensorProduct`, singular value decomposition in finite dimension.
 
 **Checks.**
 
@@ -648,7 +648,7 @@ Consume OperatorAlgebraDynamics D8 for the permutation unitaries `U_σ` on `H^(�
 - The two sectors are orthogonal for `n ≥ 2` and exhaust the tensor power only for `n ≤ 2`.
 - Permutation-symmetric observables and states restrict to each sector.
 
-*Needs:* OperatorAlgebraDynamics D8; VonNeumannAlgebras V2.
+*Needs:* OperatorAlgebraDynamics D8; VonNeumannAlgebras Layer 2.
 
 **Checks.**
 
@@ -664,7 +664,7 @@ Let `F(h) = ⊕_(n≥0) h^(⊗̂n)` be the auxiliary unsymmetrized space built f
 - `N = dΓ(1)` with its domain and the square-root domain.
 - `Γ(exp(itA)) = exp(it dΓ(A))`.
 
-*Needs:* §6.1; OperatorAlgebraDynamics D8; VonNeumannAlgebras V2; UnboundedOperators UO-F02, UO-F03; SelfAdjointSpectralTheory Part E.
+*Needs:* §6.1; OperatorAlgebraDynamics D8; VonNeumannAlgebras Layer 2; UnboundedOperators UO-F02, UO-F03; SelfAdjointSpectralTheory Part E.
 
 **Checks.**
 
@@ -680,7 +680,7 @@ For `n ≥ 1` define the first-factor contraction `b̄_n(f) = ⟨f,·⟩⊗1` on
 - Occupation bases and Fock irreducibility.
 - The Segal-field adapter, strong continuity of `h ↦ W(h)` in the norm of `h`, `‖W(h)−1‖ = 2`, `σ(Φ(h)) = ℝ` and the field bound.
 
-*Needs:* §6.3; OperatorAlgebraDynamics D8; CStarAlgebras C2; UnboundedOperators UO-E01 (invariant-core theorem); SelfAdjointSpectralTheory Part A.
+*Needs:* §6.3; OperatorAlgebraDynamics D8; CStarAlgebras Layer 2; UnboundedOperators UO-E01 (invariant-core theorem); SelfAdjointSpectralTheory Part A.
 
 **Checks.**
 
@@ -714,7 +714,7 @@ For a real nondegenerate symplectic space `(S,B)` the source-convention Weyl alg
 - An explicit irreducible nonregular representation on `ℓ²(ℝ)`.
 - The Weyl-pair/Heisenberg dictionary, the Schrödinger convention and the Fock intertwiner, with uniqueness from MetaplecticAutomorphicForms §1.2.
 
-*Needs:* §6.4; OperatorAlgebraDynamics D8; VonNeumannAlgebras V0 (GNS uniqueness); MetaplecticAutomorphicForms §1.2 and its Layer 0 Schrödinger model; NoncompactQuantumSymmetry P.5 (position and momentum).
+*Needs:* §6.4; OperatorAlgebraDynamics D8; VonNeumannAlgebras Layer 0 (GNS uniqueness); MetaplecticAutomorphicForms §1.2 and its Layer 0 Schrödinger model; NoncompactQuantumSymmetry P.5 (position and momentum).
 
 **Checks.**
 
@@ -846,7 +846,7 @@ For `n ≥ 2` on `H = L²(ℝⁿ)` with translations `T_af(x) = f(x−a)` and ro
 - The commutant of the character multipliers is the commutant of all `L^∞` multipliers; the measurable descent of the resolvent symbol.
 - Cores, bounds and spectral projections of `g(−Δ)`.
 
-*Needs:* §8.2; UnboundedOperators UO-A07, UO-B03; VonNeumannAlgebras V2 (multiplication MASA); Mathlib `Measure.ext_of_charFun`, Haar measure on `SO(n)`, polar coordinates.
+*Needs:* §8.2; UnboundedOperators UO-A07, UO-B03; VonNeumannAlgebras Layer 2 (multiplication MASA); Mathlib `Measure.ext_of_charFun`, Haar measure on `SO(n)`, polar coordinates.
 
 **Checks.**
 
@@ -881,13 +881,13 @@ The free particle in dimension three with the rotation flow of §8.1: `A_X` is t
 
 ### 9.1 Euclidean-invariant spin Hamiltonians
 
-Fix an irreducible spin-`j` space `V_j`, `2j ∈ ℕ`, ℏ=1 (Tau Ceti's `TauCeti.Sl2Std` model of the irreducible `sl₂`-module of dimension `2j+1`, with `TauCeti.finrank_eq_of_hasPrimitiveVectorWith` and the ladder-basis eigenvalues `2j, 2j−2, …, −2j` of `h = 2S_z` from `TauCeti.lie_h_basisOfHasPrimitiveVectorWith`), on `H_j = L²(ℝ³;V_j)` with translations and `(U_sf)(x) = D_j(s)f(R_s⁻¹x)`, `R_s` the rotation covered by `s ∈ SU(2)`, normalized by `D_j(s_z(θ)) = exp(−iθS_z)` and its cyclic companions, so the physical rotation generator is `L_z+S_z` and the positive Stone generator of `U` is its negative. Identify `S_z` and its `2j+1` eigenvalues `m = −j,…,j`. For each unit `n ∈ S²` construct the spectral projections `P_m(n)` of `n·S` by `P_m(n) = ∏_(m′≠m)(n·S − m′)/(m−m′)`, prove rank one, orthogonality, sum one, continuity on `S²` and `P_m(R_sn) = D_j(s)P_m(n)D_j(s)*`, with no global continuous eigenvector choice assumed. Classify the densely defined self-adjoint `A` commuting with translations and all `U_s` on their full invariant domains: in the Fourier picture they are exactly the maximal matrix multipliers `a(ξ) = Σ_m g_m(λ(ξ))P_m(ξ/|ξ|)`, `λ(ξ) = 4π²|ξ|²`, `ξ ≠ 0`, with Borel `g_m : [0,∞) → ℝ`, maximal domain `{f : ∫Σ_m|g_m(λ(ξ))|²‖P_m(ξ/|ξ|)f̂(ξ)‖²dξ < ∞}`, each `g_m` unique modulo `ν₃` of §8.3, spectral projections with symbol `Σ_m1_B(g_m(λ(ξ)))P_m(ξ/|ξ|)`, bounds as common essential bounds, and the cutoff graph core `|ξ| ≤ k`, `max_m|g_m| ≤ k`. Supply the finite-multiplicity resolvent adapter (translations give a measurable matrix resolvent field; injectivity and dense range recover an almost-everywhere finite Hermitian symbol; rotation covariance and the multiplicity-one little-circle weights of NoncompactQuantumSymmetry M3's localized model diagonalize it in the displayed projections after Haar averaging), and compare with M3's direct integral, its radial measure and covered-circle convention; M3 owns that decomposition. For `j = 0` recover §8.3 in dimension three; for `j = 1/2` with the Pauli matrices prove `a(ξ) = a₀(λ)·1 + b₀(λ)n·σ`, `n = ξ/|ξ|`, projectors `(1±n·σ)/2` and channel values `a₀±b₀`; the fixed-energy model has all `g_m ≡ E`, and the spin-independent free model `g_m(λ) = λ/(2m_mass)`.
+Fix an irreducible spin-`j` space `V_j`, `2j ∈ ℕ`, ℏ=1 (Tau Ceti's `TauCeti.Sl2Std` model of the irreducible `sl₂`-module of dimension `2j+1`, with `TauCeti.finrank_eq_of_hasPrimitiveVectorWith` and the ladder-basis eigenvalues `2j, 2j−2, …, −2j` of `h = 2S_z` from `TauCeti.lie_h_basisOfHasPrimitiveVectorWith`), on `H_j = L²(ℝ³;V_j)` with translations and `(U_sf)(x) = D_j(s)f(R_s⁻¹x)`, `R_s` the rotation covered by `s ∈ SU(2)`, normalized by `D_j(s_z(θ)) = exp(−iθS_z)` and its cyclic companions, so the physical rotation generator is `L_z+S_z` and the positive Stone generator of `U` is its negative. Identify `S_z` and its `2j+1` eigenvalues `m = −j,…,j`. For each unit `n ∈ S²` construct the spectral projections `P_m(n)` of `n·S` by `P_m(n) = ∏_(m′≠m)(n·S − m′)/(m−m′)`, prove rank one, orthogonality, sum one, continuity on `S²` and `P_m(R_sn) = D_j(s)P_m(n)D_j(s)*`, with no global continuous eigenvector choice assumed. Classify the densely defined self-adjoint `A` commuting with translations and all `U_s` on their full invariant domains: in the Fourier picture they are exactly the maximal matrix multipliers `a(ξ) = Σ_m g_m(λ(ξ))P_m(ξ/|ξ|)`, `λ(ξ) = 4π²|ξ|²`, `ξ ≠ 0`, with Borel `g_m : [0,∞) → ℝ`, maximal domain `{f : ∫Σ_m|g_m(λ(ξ))|²‖P_m(ξ/|ξ|)f̂(ξ)‖²dξ < ∞}`, each `g_m` unique modulo `ν₃` of §8.3, spectral projections with symbol `Σ_m1_B(g_m(λ(ξ)))P_m(ξ/|ξ|)`, bounds as common essential bounds, and the cutoff graph core `|ξ| ≤ k`, `max_m|g_m| ≤ k`. Supply the finite-multiplicity resolvent adapter (translations give a measurable matrix resolvent field; injectivity and dense range recover an almost-everywhere finite Hermitian symbol; rotation covariance and the multiplicity-one little-circle weights of NoncompactQuantumSymmetry M3.2's localized model diagonalize it in the displayed projections after Haar averaging), and compare with M3.2's direct integral, its radial measure and covered-circle convention; M3.2 owns that decomposition. For `j = 0` recover §8.3 in dimension three; for `j = 1/2` with the Pauli matrices prove `a(ξ) = a₀(λ)·1 + b₀(λ)n·σ`, `n = ξ/|ξ|`, projectors `(1±n·σ)/2` and channel values `a₀±b₀`; the fixed-energy model has all `g_m ≡ E`, and the spin-independent free model `g_m(λ) = λ/(2m_mass)`.
 
 - The rank-one projection fields `P_m(n)` and their covariance.
 - Euclidean-invariant spin-`j` Hamiltonians are channelwise Borel functions of `−Δ`.
 - The spin-half formula and the recovery of the scalar case.
 
-*Needs:* §8.3; NoncompactQuantumSymmetry M3; Tau Ceti `TauCeti.Sl2Std`, `TauCeti.finrank_eq_of_hasPrimitiveVectorWith`, `TauCeti.lie_h_basisOfHasPrimitiveVectorWith`; CompactGroups Layer 2; UnboundedOperators UO-A07, UO-B03.
+*Needs:* §8.3; NoncompactQuantumSymmetry M3.2; Tau Ceti `TauCeti.Sl2Std`, `TauCeti.finrank_eq_of_hasPrimitiveVectorWith`, `TauCeti.lie_h_basisOfHasPrimitiveVectorWith`; CompactGroups Layer 2; UnboundedOperators UO-A07, UO-B03.
 
 **Checks.**
 
@@ -935,7 +935,7 @@ Use `ℳ(a,b,z) = Complex.regularizedHGFun {a} {b} z`, entire in `z` for all `a,
 - `U` on the logarithmic cover with Laplace representation, recurrence, Wronskian, connection formula and asymptotics.
 - The terminating identity of exact degree `n` for `b` outside the nonpositive integers, and the Laguerre comparison for `α+1` outside the nonpositive integers.
 
-*Needs:* SpecialFunctionsParabolicCylinder Milestones 1.3 and 1.6; Mathlib `Complex.regularizedHGFun`, `regularizedHGFunCoeff_eq_zero_right`, `radius_regularizedHGFunSeries_eq_top`, `Complex.Gamma`, `Complex.Gamma_neg_nat_eq_zero`, `Complex.slitPlane`; LaguerreJacobi A1–A3; DLMF Chapter 13.
+*Needs:* SpecialFunctionsParabolicCylinder Milestones 1.3 and 1.6; Mathlib `Complex.regularizedHGFun`, `regularizedHGFunCoeff_eq_zero_right`, `radius_regularizedHGFunSeries_eq_top`, `Complex.Gamma`, `Complex.Gamma_neg_nat_eq_zero`, `Complex.slitPlane`; LaguerreJacobi §§1.1–1.3; DLMF Chapter 13.
 
 **Checks.**
 
@@ -953,7 +953,7 @@ On `L²(ℝ³×ℝ³)` with masses `m₁,m₂ > 0`, ℏ=1 and signed coupling α
 - The bound spectrum `−μα²/(2n²)` with multiplicity `n²` for `α < 0`, from the Laguerre bases.
 - The Coulomb transform `𝒞_ℓ`, unitary onto `L²(dk)`, diagonalizing each radial channel; the full spectral representation.
 
-*Needs:* §8.2, §9.3, §9.4; UnboundedOperators UO-B03, UO-D06, UO-D07, UO-E06, UO-F02, UO-F03; SelfAdjointSpectralTheory SA-E01, SA-E05; RandomMatrices §3.1; LaguerreJacobi A1–A3, B1–B4; DLMF Chapter 33.
+*Needs:* §8.2, §9.3, §9.4; UnboundedOperators UO-B03, UO-D06, UO-D07, UO-E06, UO-F02, UO-F03; SelfAdjointSpectralTheory SA-E01, SA-E05; RandomMatrices §3.1; LaguerreJacobi §§1.1–1.3, B1–B4; DLMF Chapter 33.
 
 **Checks.**
 
@@ -969,7 +969,7 @@ Define finite composite outcomes on V2's completed tensor product. For countably
 - The raw-prefix criterion and its sufficient summability condition.
 - Coherence of iterated identifications.
 
-*Needs:* §6.1; VonNeumannAlgebras V2 (incomplete tensor product); Mathlib product σ-algebras, Kolmogorov extension on standard Borel spaces.
+*Needs:* §6.1; VonNeumannAlgebras Layer 2 (incomplete tensor product); Mathlib product σ-algebras, Kolmogorov extension on standard Borel spaces.
 
 **Checks.**
 
@@ -1001,12 +1001,12 @@ Consume NoncompactQuantumSymmetry M0–M6 at the named targets with their hypoth
 - The localization event law and its transport to §1.1 observables.
 - The cocycle and symplectic-sign dictionaries between M3, M5.AffineG5 and §6.6.
 
-*Needs:* §1.1, §6.6, §7.2; NoncompactQuantumSymmetry M0–M6, P.3, P.4; VonNeumannAlgebras V4.
+*Needs:* §1.1, §6.6, §7.2; NoncompactQuantumSymmetry Layers 3–9, P.3, P.4; VonNeumannAlgebras Layer 4.
 
 **Checks.**
 
 - The sign dictionary: `ω((q₂,p₂),(q₁,p₁)) = q₂p₁ − q₁p₂` and `B((q₂,p₂),(q₁,p₁)) = p₂q₁ − q₂p₁`, so `ω = −B` on these arguments; a Weyl family satisfying `W(x)W(y) = exp(−iB(x,y)/2)W(x+y)` satisfies `exp(+iω(x,y)/2)` in M5's form.
-- With `Λ₂ = R₂`, `a₁` a translation and `b₂ = v₂` a boost, `η(R₂a₁,v₂) = v₂·R₂a₁` under `diag(1,1,1,−1)` restricted to spatial vectors, and `η(v₂,v₂) = |v₂|²`, giving `c_f(g₂,g₁) = −v₂·R₂a₁ − σ₁|v₂|²/2`, which is `−τ(g₂,g₁)` for the Galilei mass cocycle `τ(g₁,g₂) = v₁·R₁a₂ + (t₂/2)|v₁|²` of NoncompactQuantumSymmetry M3 (P.4's Check) with `σ₁ = t₁`: the two agree up to the order of the group elements and a global sign, and P.4's Check identifies the opposite sign of the extension law as the mass `−m` sector.
+- With `Λ₂ = R₂`, `a₁` a translation and `b₂ = v₂` a boost, `η(R₂a₁,v₂) = v₂·R₂a₁` under `diag(1,1,1,−1)` restricted to spatial vectors, and `η(v₂,v₂) = |v₂|²`, giving `c_f(g₂,g₁) = −v₂·R₂a₁ − σ₁|v₂|²/2`, which is `−τ(g₂,g₁)` for the Galilei mass cocycle `τ(g₁,g₂) = v₁·R₁a₂ + (t₂/2)|v₁|²` of NoncompactQuantumSymmetry M3.3 (P.4's Check) with `σ₁ = t₁`: the two agree up to the order of the group elements and a global sign, and P.4's Check identifies the opposite sign of the extension law as the mass `−m` sector.
 - Normality on the abelian PVM algebra: for a vector state the law `E ↦ ‖P(E)ψ‖²` is countably additive by strong additivity of the PVM; a state that is a weak-star limit of vector states along an ultrafilter is not normal and its event law can fail countable additivity.
 
 ### 9.9 A family of regular CCR representations

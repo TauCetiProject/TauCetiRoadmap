@@ -934,7 +934,7 @@ and the `τ`-valued forms `Hom_{K_∞}(τ,𝒜_W(U,ω))` for irreducible `τ` of
 an admissible `(𝔤,K_∞)`-module, and that `S_W(U,ω)=⊕_π m(π)·(π^∞)^U⊗π_∞` over the finitely many
 cuspidal `π` with central character `ω` and the infinitesimal character of `ι(W)` (ALS.F.6(iv),
 ALS.F.7). The Hecke algebra acts by ALS.3.1 and preserves type, central character, `K_∞`-types and
-cuspidality. *Needs:* §0.1; ALS.F.1, F.6, F.7, 3.1.
+cuspidality. *Needs:* §0.1; ArithmeticLocallySymmetricSpaces §ALS.F.1, §ALS.F.6, §ALS.F.7, §ALS.3.1.
 
 **Restriction to components.** For representatives `g_1,…,g_h` of `Cl(U)` (AdelicAlgebraicGroups
 §5.3, for every quaternion algebra including `M₂(F)`) and `Γ_i=Dˣ∩g_iUg_i⁻¹`, prove that
@@ -942,7 +942,7 @@ cuspidality. *Needs:* §0.1; ALS.F.1, F.6, F.7, 3.1.
 `Γ_i\G(F_∞)` with the transported central-character, growth, `K_∞`-finiteness and `Z(𝔤)`
 conditions, compatibly with reconstruction and the Hecke action. For `D=M₂(F)`, `Cl(U)` is
 `Fˣ\𝔸_{F,f}ˣ/det(U)` by AdelicAlgebraicGroups §4.5. *Needs:* AdelicAlgebraicGroups §§4.5, 5.3;
-ALS.0.7.
+ArithmeticLocallySymmetricSpaces §ALS.0.7.
 
 - Replacing `W` by `W^∨` inverts the archimedean central character.
 - The restriction map is injective because `Dˣ g_i U` cover `D_fˣ`.
@@ -1019,7 +1019,7 @@ summands of §7.6 (`CentralCharacterAlgebraicModularForm`), using §1.3's parall
 for the finite central image, and prove the realisation of each summand from ALS.F.6(iv) for the
 compact-modulo-centre quotient (Loeffler, Proposition 3.8.1, p. 22, which also fixes an embedding
 of its coefficient field into `ℂ`). *Needs:* §2.4; AutomorphicFormsOnReductiveGroups §§7.5–7.6;
-ALS.F.6; Tau Ceti `TauCeti.SU2.symPower`.
+ArithmeticLocallySymmetricSpaces §ALS.F.6; Tau Ceti `TauCeti.SU2.symPower`.
 
 - Combining the two theorems gives `M(U,L_{n,v})` and the automorphic side as the two scalar
   extensions of the single `E`-rational space `M_E(U,λ)`, with matching Hecke actions up to §1.3's
@@ -1051,7 +1051,7 @@ KleinianGroups' upper half-space `H^3` by the orbit map of the base point, equiv
 (ALS.0.6) is the Bianchi threefold, with components `Γ_x\H^3`, `Γ_x=GL₂(F)∩xUx⁻¹` (ALS.0.7),
 indexed by `Fˣ\𝔸_{F,f}ˣ/det(U)` (§2.4). At `U=GL₂(Ô_F)` and the trivial class the image of
 `GL₂(𝒪_F)` in `PSL₂(ℂ)` contains KleinianGroups' `bianchi` group `PSL₂(𝒪_F)` with finite index.
-*Needs:* §2.4; ALS.0.4, 0.6–0.8; KleinianGroups Layers 0 and 3.
+*Needs:* §2.4; ArithmeticLocallySymmetricSpaces §ALS.0.4, §ALS.0.6, §ALS.0.7, §ALS.0.8; KleinianGroups Layers 0 and 3.
 
 **Weight `(k,k)`.** For `k≥0` let `V_{k,k}=Sym^k(ℂ²)⊗conj(Sym^k(ℂ²))`, with `conj` the
 complex-conjugate representation (`GL₂(ℂ)` acting through `g↦ḡ`), the `V_λ` of `Res_{F/ℚ}GL₂`
@@ -1128,7 +1128,7 @@ archimedean computation `dim H^j(𝔪_G,K_∞;π_∞⊗V_{k,k})=1` for `j=1,2` a
 `SU₂(ℂ)`-modules. At non-neat level take invariants of a neat normal refinement (ALS.1.3). The
 cuspidal classes lie in interior cohomology and inject into `H^1`; `H^1_cusp` is not replaced by
 `H^1` or `H^1_c`. (Harder 1987, §3, uncertified; Şengün, §5, for `S_{k+2}(Γ)` as the weight-`(k,k)`
-space.) *Needs:* ALS.F.5, F.7, 1.1, 1.3, 5b.1, 5b.5.
+space.) *Needs:* ArithmeticLocallySymmetricSpaces §ALS.F.5, §ALS.F.7, §ALS.1.1, §ALS.1.3, §ALS.5b.1, §ALS.5b.5.
 
 **Checks.**
 - At `k=1` and the central element `z=2`: Williams's factor is `|2|^{−1}=1/2`, ours is

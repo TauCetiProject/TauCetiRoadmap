@@ -181,7 +181,7 @@ This layer proves that every endomorphism of an elliptic curve over ℚ that is 
 is multiplication by an integer, defines Galois-stable cyclic subgroups, and records the
 j-invariant relations of rational cyclic 3-, 5- and 15-isogenies.
 
-### Rational endomorphisms, including geometric complex multiplication
+### R29.1.1 Rational endomorphisms, including geometric complex multiplication
 
 Prove that for every elliptic curve E over ℚ, every ℚ-defined endomorphism is
 multiplication by a unique integer, so the canonical ring map `ℤ → End_ℚ(E)`,
@@ -215,7 +215,7 @@ FaltingsFinitenessAndIsogenyTheorems §R28.6.1(i) (`Hom_ℚ(E, E′)` and
 `Hom_ℚ(E_ab, E′_ab)` correspond compatibly with composition and degree); neither is a
 Faltings theorem.
 
-### Cyclic subgroups and their Galois stability
+### R29.1.2 Cyclic subgroups and their Galois stability
 
 The intended predicate `HasRationalCyclicSubgroup E p` uses the native point action
 listed in the supplier contracts. Its API identifies stability under each Galois
@@ -241,7 +241,9 @@ but rationality of a chosen generator does not.
   This Check asserts the stable order-7 subgroup and the absence of rational
   seven-torsion together.
 
-### Rational 3-, 5- and 15-isogenies
+*Needs:* ArithmeticGaloisRepresentations §6.1; EllipticCurves Layer 1.
+
+### R29.1.3 Rational 3-, 5- and 15-isogenies
 
 **Hauptmodul relations** (`three_isogeny_j` and `five_isogeny_j` in `Suggested.lean`). For every elliptic
 curve E over ℚ with a rational cyclic 3-isogeny, there is `u∈ℚ`, `u≠0`, such that
@@ -298,7 +300,9 @@ Layers 2 and 6. EllipticCurves Layer 4 supplies the valuation criteria.
 - The remaining three j-values have 5-adic valuations `2,1,1`, so the same local
   obstruction excludes each; the four-value theorem itself retains all four.
 
-### Concrete models used in the Checks
+*Needs:* §R29.1.2; ModularCurvesPartII §§3.9, 5.6; EllipticCurves Layers 2, 4 and 6.
+
+### R29.1.4 Concrete models used in the Checks
 
 The worked Checks use the following coefficient tuples, in the order
 `a₁,a₂,a₃,a₄,a₆`. They use Mathlib's `WeierstrassCurve` coefficient
@@ -326,6 +330,8 @@ lookup or classification is a target. The formulas are those of Silverman, AEC I
 - The c₄ formula gives the displayed value, independently fixing the j-invariant by
   `j = c₄³/Δ`. This distinguishes isogenous models at level 11 and checks that the
   twist has the same j-invariant as 11a1 despite a different discriminant.
+
+*Needs:* Mathlib `WeierstrassCurve`, `WeierstrassCurve.Δ`, `WeierstrassCurve.c₄`.
 
 ### Examples
 
@@ -414,7 +420,7 @@ uniqueness, and determines the coefficient field. It then obtains an attached ne
 every elliptic curve over ℚ, as the case `K=ℚ` of the modularity theorem over totally real
 fields, and selects the newform of the curve.
 
-### Vanishing of an algebraic integer
+### R29.3.1 Vanishing of an algebraic integer
 
 Let `K` be a number field and `α∈𝓞_K`. Suppose `P` is an infinite set of
 distinct rational primes and, for each `p∈ P`, there is a prime ideal `𝔭_p⊂𝓞_K` above `p` containing `α`. Then `α=0`.
@@ -450,7 +456,10 @@ classes; and `3∤2`. The two-class example asserts that one fibre is infinite, 
 that the pigeonhole theorem identifies which fibre, or proves infinitude of each class
 separately.
 
-### Attachment and uniqueness across levels
+*Needs:* Mathlib `NumberField.RingOfIntegers`, `Algebra.norm`, `Algebra.norm_eq_zero_iff`,
+`Int.eq_zero_of_abs_lt_dvd`.
+
+### R29.3.2 Attachment and uniqueness across levels
 
 For `E/ℚ`, a positive integer `M`, and a normalized newform `F` of weight two
 and level `M`, define `IsNewformOf E F` by
@@ -502,7 +511,10 @@ The defining predicate has three Checks:
   This test follows from the explicit character clause, regardless
   of any sample coefficient agreement.
 
-### Existence of an attached newform
+*Needs:* ModularForms Layer 5; Tau Ceti `HeckeRing.GL2.Newform`; Mathlib
+`WeierstrassCurve.LFunction`.
+
+### R29.3.3 Existence of an attached newform
 
 For every elliptic curve E over ℚ, prove that there is a normalized newform `F` of weight
 two, level `N_E` and trivial character with
@@ -539,7 +551,11 @@ for newforms and cuspidal representations of `GL₂(𝔸_ℚ)`; AutomorphicGaloi
 - A weight-two newform with nontrivial character cannot arise: the central character of
   `π_E` is trivial.
 
-### Rationality of the whole coefficient field
+*Needs:* §R29.3.2; EllipticCurveModularityTotallyReal §§4.2, 4.4;
+GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2; AutomorphicGaloisRepresentations
+§3.10.
+
+### R29.3.4 Rationality of the whole coefficient field
 
 For any attached newform `F` of any level, the headline statement
 `IsNewformOf.coeff_int` in `Suggested.lean` asserts that each
@@ -570,7 +586,9 @@ and rationality**
 Algebraic integrality of normalized newform coefficients is part of the modular-form
 input, as in Cremona §2.6, pp. 24–25.
 
-### The newform of an elliptic curve
+*Needs:* §R29.3.2; ModularForms Layer 5; ModularForms §8.2.
+
+### R29.3.5 The newform of an elliptic curve
 
 For every elliptic E over ℚ, define F_E to be an attached normalized newform of
 weight two and level N_E, with positivity supplied by the conductor contract.
@@ -618,6 +636,8 @@ level and of the bundled newform condition used in attachment uniqueness. The di
 multiplicity behind the example is Cremona, §2.7, p. 26, and is used again in the
 geometric converse.
 
+*Needs:* §§R29.3.2, R29.3.3, R29.3.4; ModularForms Layer 4; Tau Ceti `HeckeRing.GL2.Newform`.
+
 ### Examples
 
 The level-11 isogeny and quadratic-twist Checks above test uniqueness, rationality and
@@ -628,7 +648,7 @@ residual characteristics.
 
 *Needs:* EllipticCurveModularityTotallyReal §§4.2 and 4.4,
 GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2 and
-AutomorphicGaloisRepresentations §3.10, for existence; ModularForms Layers 4, 5 and 8G;
+AutomorphicGaloisRepresentations §3.10, for existence; ModularForms Layers 4, 5 and §8.2;
 Mathlib `Algebra.norm` and `Algebra.norm_eq_zero_iff`.
 Attachment uniqueness and rationality use only the attached-form hypothesis.
 
@@ -894,7 +914,7 @@ the Abel–Jacobi and nonzero composite interfaces specified next.
 
 ### The morphism from X₀ at the conductor
 
-Let F_E be the selected attached newform of R29.3.
+Let F_E be the selected attached newform of §R29.3.5.
 For a chosen quotient isogeny λ:A_(F_E)⁰→E, define the modular parametrisation
 φ_E:X₀(N_E)→E in schemes over ℚ by the composite
 
@@ -1027,7 +1047,7 @@ conjugation. This is the CM acceptance test for `r=5`.
 p. 361, supply semisimplicity and the commutant comparison. The direct inputs are
 FaltingsFinitenessAndIsogenyTheorems **§R28.6.3**,
 **§R28.6.2**, and the
-**R29.1** assertion `End_ℚ(E)=ℤ`, together with
+**§R29.1.1** assertion `End_ℚ(E)=ℤ`, together with
 ArithmeticGaloisRepresentations **§§6.1–6.3** for the representation. The matrix-algebra
 step uses RepresentationTheory/SemisimpleAlgebras Layer 3, finite-dimensional density and the double-centralizer
 theorem for semisimple modules, in the faithful simple-module/scalar-commutant case.
@@ -1273,7 +1293,7 @@ For K=ℚ, the unique ideal of norm n gives the rational coefficient-bound miles
 Dirichlet convolution of n↦√n with itself, with value zero at n=0.
 Mathlib's `LSeriesSummable.convolution` gives this specialization directly.
 
-*Sources and prerequisites.* Silverman, AEC V.1.1, via EllipticCurves Layer 3's
+*Sources and prerequisites.* Silverman, AEC V.1.1, via EllipticCurves §3.4's
 Hasse bound, supplied as `WeierstrassCurve.hasse_bound` in
 `TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound`; the native local polynomials
 in Mathlib `AlgebraicGeometry/EllipticCurve/LFunction.lean`; EllipticCurves Layer 4
@@ -1304,7 +1324,7 @@ summability deduction are the targets of this subsection.
 
 ### Continuation and the functional equation
 
-Let F_E be the selected attached newform of R29.3.
+Let F_E be the selected attached newform of §R29.3.5.
 The all-coefficient comparison gives equality of the formal Dirichlet coefficients of `E` and `F_E`.
 The headline statement `exists_entire_completed_LSeries E` in `Suggested.lean`
 is unconditional; its pinned signature exhibits a positive level N together with an
@@ -1441,7 +1461,7 @@ nonvanishing example tests the normalization of the completed L-function.
 theorem of R29.3 for the unconditional statements; ModularCurvesPartII §§16.3–16.7 and §17.3;
 FaltingsFinitenessAndIsogenyTheorems §§R28.6.2–R28.6.3; ArithmeticGaloisRepresentations
 §6.1; AbelianSchemesAndArithmeticModuli A4.1 and A6.5; RepresentationTheory/SemisimpleAlgebras Layer 3;
-ModularForms Layers 4, 7 and 8G; JacobianChallenge Layer F; EllipticCurves Layer 3
+ModularForms Layers 4, 7 and §8.2; JacobianChallenge Layer F; EllipticCurves Layer 3
 for Hasse's bound; ArithmeticDirichletSeries Layers 1, 2 and 5 for ideal
 norm fibres, convolution and convergence; Mathlib `NumberTheory/LSeries/Convolution.lean` and
 `NumberTheory/LSeries/Deriv.lean` for elliptic summability and holomorphy.
@@ -1487,7 +1507,7 @@ over ℚ (subfields of Laurent series generated by the `j(q^d)` with `d ∣ N`),
 has no modular curve as a scheme over ℚ and no modular Jacobian or quotient as an abelian
 variety over ℚ, so the overlap is small.
 
-- **Cyclic subgroups and their Galois stability (R29.1), geometric half only.** Over an
+- **Cyclic subgroups and their Galois stability (§R29.1.2), geometric half only.** Over an
   algebraically closed field of characteristic zero, a point of odd order `2n+1` is the
   kernel of a degree-`2n+1` map onto the Vélu quotient, given on function fields
   (`WeierstrassCurve.exists_veluFunctionFieldHom_pointMapOfPushforward_ker_eq_zmultiples`;
@@ -1499,7 +1519,7 @@ variety over ℚ, so the overlap is small.
   The Vélu coefficient formulas are stated over any commutative ring. Nothing there
   descends a Galois-stable subgroup to an isogeny over ℚ, which is the relation the API of
   `HasRationalCyclicSubgroup` needs.
-- **Rational 3-, 5- and 15-isogenies (R29.1), nearest material only.**
+- **Rational 3-, 5- and 15-isogenies (§R29.1.3), nearest material only.**
   `ModularCurve.x0_modularPolynomialPresentation` presents the q-expansion function field of
   `X₀(N)` as `ℚ(X)[Y]/(Φ_N(X,Y))`. There is no genus-zero parameter on `X₀(3)` or `X₀(5)`
   and no rational point of `X₀(15)`, so `three_isogeny_j`, `five_isogeny_j` and

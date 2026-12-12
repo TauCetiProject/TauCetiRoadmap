@@ -624,7 +624,7 @@ For compact Hausdorff X,Y,S, continuous i:S→X and j:S→Y, let M be their push
 - X=Y=[0,1], S={0,1} embedded as the endpoints of each: M is a circle, and C(S¹) is the fibre product of two copies of C([0,1]) over ℂ²; here both legs are surjective.
 - Two disks glued along S¹ with clutching function z^k: δ([z^k])=kδ([z])=kβ for every k∈ℤ, so degree k gives the k-th power of the Hopf line class; k=0 gives the trivial bundle, class 0; k=1 gives β and k=−1 gives −β.
 
-*Needs:* 0.1, 6.1, 6.2, 6.3; Mathlib `CompHaus.hasColimits`, the Tietze extension theorem; HilbertModules H2 and H5; TopologicalKTheory T1 and T4.
+*Needs:* 0.1, 6.1, 6.2, 6.3; Mathlib `CompHaus.hasColimits`, the Tietze extension theorem; HilbertModules Layer 2 and Layer 5; TopologicalKTheory T1 and T4.
 
 ### 7.2 Arithmetic and polynomial Milnor squares
 
@@ -680,7 +680,7 @@ For a surjective continuous unital homomorphism of complex Banach algebras, prov
 - Restriction C(D²,ℂ)→C(S¹,ℂ) is surjective by Tietze and is onto on each GLₙ identity component by exponential lifting. Its stable-component map has image 0: an invertible matrix extending over the disk has determinant winding 0, whereas z has winding 1, so [z] is missed.
 - For the surjection C([0,1],ℂ)→C({0,1},ℂ)=ℂ², the unit (1,−1) lifts to the exponential of a continuous function (log along the interval), as the lifting statement requires; the kernel of K₁ᵗᵒᵖ(C([0,1]))→K₁ᵗᵒᵖ(ℂ²) is everything, both groups being 0.
 
-*Needs:* 8.1; BanachAlgebras A2; Mathlib `NormedRing`, `exp`.
+*Needs:* 8.1; BanachAlgebras Layer 2; Mathlib `NormedRing`, `exp`.
 
 ### Examples
 

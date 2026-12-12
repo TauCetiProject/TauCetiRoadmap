@@ -93,7 +93,7 @@ targets of FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.23.
   `End⁰(A) = ℚ ⊗_ℤ End A`. The dimension `A.dim` has type `WithBot ℕ∞`; a statement for dimension
   `g` carries the hypothesis `A.dim = g`.
 - **Picard objects.** The relative Picard functor is the fppf sheafification of line-bundle classes
-  (AlgebraicModuli §7.6.1); a section `e` rigidifies it, and the base-line ambiguity is removed only
+  (AlgebraicModuliForArithmeticGeometry §7.6.1); a section `e` rigidifies it, and the base-line ambiguity is removed only
   through the rigidification. The Poincaré bundle `P` on `A ×_S A^∨` carries trivializations along
   both zero sections which agree at `(0, 0)`.
 - **The Mumford map.** `φ_L(a) = t_a^*L ⊗ L^{-1}`, corrected by the base lines of A2.3 over a general
@@ -139,7 +139,7 @@ targets of FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.23.
 
 This layer fixes the relative carrier and connects it with the two carriers that already exist:
 abelian varieties over a field in Tau Ceti, and elliptic curves over a base in ModularCurves. It
-also records how the Picard sheaves of AlgebraicModuli Layer 7 and their algebraicity and component
+also records how the Picard sheaves of AlgebraicModuliForArithmeticGeometry Layer 7 and their algebraicity and component
 theorems in ComplexComparisonPartII C3.2d.2, C3.2f.1–C3.2f.2 apply to an abelian scheme,
 so that later layers use one Picard object with known hypotheses.
 
@@ -271,13 +271,13 @@ in A2.2, and the Cartier–Nishi and Weil pairings in A3.5–A3.7. *Needs:* A0.1
 
 Prove abelianPicardInputs. Let `π : A → S` be an abelian scheme. (1) `π` is proper, flat and
 finitely presented with geometrically reduced and geometrically connected fibres, so
-`O_T → (π_T)_*O_{A_T}` is an isomorphism for every `T → S` (AlgebraicModuli §7.2 `universal_functions`).
-(2) Consequently the relative Picard sheaf `Pic_{A/S}` (AlgebraicModuli §7.6.1 `relativePicardSheaf`) is
+`O_T → (π_T)_*O_{A_T}` is an isomorphism for every `T → S` (AlgebraicModuliForArithmeticGeometry §7.2 `universal_functions`).
+(2) Consequently the relative Picard sheaf `Pic_{A/S}` (AlgebraicModuliForArithmeticGeometry §7.6.1 `relativePicardSheaf`) is
 an algebraic space, quasi-separated and locally of finite presentation over `S`
 (ComplexComparisonPartII C3.2d.2 `relative_picard_algebraicSpace`), and the zero section identifies
 it with the sheaf of line
 bundles rigidified along `e`: `Pic_{A/S}(T) ≅ ker(e_T^* : Pic(A_T) → Pic(T))` naturally in `T`
-(AlgebraicModuli §7.6.1a `sectionPicardSplit`). In particular every point of `Pic_{A/S}` over `T`
+(AlgebraicModuliForArithmeticGeometry §7.6.1a `sectionPicardSplit`). In particular every point of `Pic_{A/S}` over `T`
 is represented by a line bundle on `A_T`, unique up to unique rigidified isomorphism.
 (3) The identity-component subsheaf
 `Pic⁰_{A/S}` of ComplexComparisonPartII C3.2f.1 `picardZeroSheaf`, including its nilpotents,
@@ -290,7 +290,7 @@ over `S`, the Hom functor of
 Each conclusion is used only under the hypotheses of the supplier that proves it; a Picard sheaf is
 never replaced by the unsheafified quotient of line-bundle groups, and no algebraic space is
 asserted to be a scheme before A2.1 (Faltings–Chai I.1.5–1.9, pp. 3–7; Stacks, §99.11, Lemmas
-99.11.3–99.11.5, tag 0D24). *Needs:* A0.1; AlgebraicModuli §§2.1, 7.2, 7.6.1–7.6.1a;
+99.11.3–99.11.5, tag 0D24). *Needs:* A0.1; AlgebraicModuliForArithmeticGeometry §§2.1, 7.2, 7.6.1–7.6.1a;
 ComplexComparisonPartII C3.2d.2, C3.2f.1–C3.2f.2.
 
 ### Examples
@@ -371,7 +371,7 @@ T. Feng), Lemma 2.2.1, p. 17, and §1.5, pp. 8–10; Caro–Pasten §8.1, p. 26,
 proof, p. 31, for the lattice of differentials over a discrete valuation ring). Over a discrete valuation ring
 `ω_A` is free of rank `g` and restricts to the invariant differentials of both fibres; for `g = 0` it
 is zero. *Needs:* A0.1, A0.3; SchemeAndStackFoundations Layer 3 §3.8 (`invariant_differentials`);
-AlgebraicModuli Layer 1; AlgebraicVectorBundles L0B.
+AlgebraicModuliForArithmeticGeometry Layer 1; AlgebraicVectorBundles L0B.
 
 ### A1.3a Serre tensor over an arbitrary base
 
@@ -466,7 +466,7 @@ base change on reduced bases, and the full rigidified Picard class in general
 nonzero infinitesimal point of `A^∨` over `K[ε]` is trivial on the geometric fibre but is not the
 trivial Picard section; on a product `X × S`, `π^*M` is recovered from `M` by `e^*`.
 `Suggested.lean` states the reduced-base class identity as `relativeSeesaw`. *Needs:* A0.3;
-AlgebraicModuli Layer 1; EnhancedDerivedSheaves E1.9 (`perfect_proper_pushforward`).
+AlgebraicModuliForArithmeticGeometry Layer 1; EnhancedDerivedSheaves E1.9 (`perfect_proper_pushforward`).
 
 ### A1.5 The theorem of the cube and multiplication pullbacks
 
@@ -500,7 +500,7 @@ differential and the fibrewise trivial canonical bundle give genus one; it uses 
 Weierstrass and pole-sheaf construction and its unique pointed group law, and in the converse
 direction the elliptic proper smooth group scheme; invariant forms compare the differential bundles (Faltings–Chai I.1.1–1.2, pp. 1–2). Over `K[ε]` the comparison preserves
 the whole pointed scheme and its differential, not only the reduced fibre. *Needs:* A0.1 (including its field adapters),
-A1.3; ModularCurves 1C, 1D.
+A1.3; ModularCurves 1.3, 1.4.
 
 ### A1.7 Torsion restrictions of rigidified line bundles
 
@@ -759,7 +759,7 @@ sum–difference map pulls `L ⊠ L` back to `L² ⊠ L²`, not to a diagonal pu
 
 ### Dependencies
 
-A0; JacobianChallenge Layer E; ModularCurves 1C, 1D, 2D; AlgebraicModuli Layers 1 and 7;
+A0; JacobianChallenge Layer E; ModularCurves 1C, 1D, 2D; AlgebraicModuliForArithmeticGeometry Layers 1 and 7;
 SchemeAndStackFoundations Layer 3, Layer 4; AlgebraicVectorBundles L0B.
 
 
@@ -904,7 +904,7 @@ On `E²` with the product of degrees `1` and `2`, `h⁰ = 2`, the top self-inter
 `deg φ_L = 4`: `φ_L` is a polarization of degree `d = 2` in the sense of A2.5. *Needs:* A1.3, A1.5,
 A2.3; JacobianChallenge Layer E; SchemeAndStackFoundations §5.8 (`grothendieck_riemann_roch`),
 SchemeAndStackFoundations §5.2 (proper Chow pushforward and projection formula), SchemeAndStackFoundations §5.3 (`Chow.c1`);
-AlgebraicModuli Layer 1; EnhancedDerivedSheaves E1.9 (`perfect_proper_pushforward`).
+AlgebraicModuliForArithmeticGeometry Layer 1; EnhancedDerivedSheaves E1.9 (`perfect_proper_pushforward`).
 
 **Checks.**
 
@@ -990,7 +990,7 @@ Theorem 2.1.11, p. 302; Conrad, *Polarizations*, Example 2.2, p. 6, and the disc
 kernel, p. 8; Milne 2008, §6, pp. 30–31, states the very ampleness of the cube and refers to Mumford
 for its proof, which is part of this target). The API is graphBundle_baseChange,
 mumfordMap_graphBundle, graphBundle_eq_of_mumford, cubicVeryAmple, sectionRank and
-hilbertPolynomial. *Needs:* A2.3, A2.4, A2.5; AlgebraicModuli Layer 1
+hilbertPolynomial. *Needs:* A2.3, A2.4, A2.5; AlgebraicModuliForArithmeticGeometry Layer 1
 (`relativeVeryAmple`); EnhancedDerivedSheaves E1.9 (`perfect_proper_pushforward`).
 
 **Checks.**
@@ -1038,7 +1038,7 @@ section-multiplication proof of projective normality and the extension of a pres
 bundle are not proved in these sources and are part of this target. The graph bundle of a global
 polarization (A2.6) gives an alternative canonical projective presentation; without a global
 polarization the normality hypothesis is kept, and no projectivity is asserted over arbitrary
-non-normal bases. *Needs:* A1.5, A2.1, A2.4, A2.6; AlgebraicModuli Layer 1.
+non-normal bases. *Needs:* A1.5, A2.1, A2.4, A2.6; AlgebraicModuliForArithmeticGeometry Layer 1.
 
 ### A2.9 Normalized symmetric line bundles over curves are nef
 
@@ -1070,7 +1070,7 @@ line bundle is in `Pic⁰`), AbelianNS.toSymmetricHom (the injective Mumford map
 homomorphisms `A → A^∨`), AbelianNS.pullback (contravariant, with identity, composition and
 `[n]^* = n²` on classes), AbelianNS.tensorQ, AbelianNS.picardNumber (invariant under extension of
 algebraically closed fields) and AbelianNS.ext (equality is algebraic equivalence of
-representatives). *Needs:* A2.3; AlgebraicModuli Layer 7 (`relativePicardSheaf`); JacobianChallenge
+representatives). *Needs:* A2.3; AlgebraicModuliForArithmeticGeometry Layer 7 (`relativePicardSheaf`); JacobianChallenge
 Layer E.
 
 **Checks.**
@@ -1099,7 +1099,7 @@ principal. For a type-`(1, 2)` polarization of an abelian surface, `deg λ = 4` 
 
 ### Dependencies
 
-A0, A1; JacobianChallenge Layer E; ModularCurves §2.4; AlgebraicModuli Layers 1 and 7;
+A0, A1; JacobianChallenge Layer E; ModularCurves §2.4; AlgebraicModuliForArithmeticGeometry Layers 1 and 7;
 SchemeAndStackFoundations Layer 1, Layer 5; ComplexComparisonPartII C3.2f.2.
 
 
@@ -1207,7 +1207,7 @@ of the sheaf coequalizer (Faltings–Chai I.1.7–1.9, pp. 4–7). The API is Ab
 AbelianQuotient.kernel_rank (`ker q = H` and `rk q = rk H`). `Suggested.lean` states existence,
 the scheme-theoretic kernel, the rank and the universal property as
 `AbelianScheme.exists_abelianQuotient`. *Needs:* A2.1, A3.1;
-ModularCurves 0E; SchemeAndStackFoundations §§1.5–1.6 (quotient sheaves), SchemeAndStackFoundations §§1.13 and 1.15
+ModularCurves 0.5; SchemeAndStackFoundations §§1.5–1.6 (quotient sheaves), SchemeAndStackFoundations §§1.13 and 1.15
 (the induced group law and the `H`-torsor `q`), SchemeAndStackFoundations §1.14a (`artinBootstrap`); AlgebraicModuliForArithmeticGeometry §3.5
 (`ModuliDescent.finiteQuotientComparison`).
 
@@ -1248,7 +1248,7 @@ the inverse under exchange of factors is checked on the normalized biextension (
 p. 5; Conrad, *Polarizations*, §1, pp. 2–5, and Remark 2.4, p. 7). For `n` invertible these are perfect
 pairings of finite étale group schemes with target `μ_n`; for `n = p` in characteristic `p` the
 finite-flat pairing is kept although geometric points do not detect it. *Needs:* A2.2, A3.3;
-ModularCurves 0B; Tau Ceti `cartierDualBaseChangeIso` over affine bases.
+ModularCurves 0.2; Tau Ceti `cartierDualBaseChangeIso` over affine bases.
 
 **Evaluation convention and elliptic compatibility.** In dualIsogenyCartierKernel,
 use the fibre-coordinate Cartier-dual isomorphism β:ker(f^∨)≅H^D: a descended
@@ -1423,7 +1423,7 @@ Theorem 8, p. 7). The API is FullLevel.torsionBasis, FullLevel.baseChange,
 FullLevel.changeBasis (precomposition makes the étale sheaf of full level structures a
 `GL_{2g}(ℤ/Nℤ)`-torsor over `S`), FullLevel.weilPairing (for a polarization `λ` of degree prime
 to `N`, the matrix of `e_{λ,N}` in the basis, a function to `μ_N`-valued alternating matrices) and
-FullLevel.levelFunctor (the torsor is a level functor in the sense of AlgebraicModuli
+FullLevel.levelFunctor (the torsor is a level functor in the sense of AlgebraicModuliForArithmeticGeometry
 `rigidLevelStructure`; its rigidity for `N ≥ 3` on polarized abelian schemes is the polarized
 automorphism theorem of A6). *Needs:* A3.2, A3.7; SchemeAndStackFoundations §1.15 (torsors);
 AlgebraicModuliForArithmeticGeometry §5.2.
@@ -1494,7 +1494,7 @@ of a maximal isotropic subgroup scheme with a splitting of the restricted theta 
 kernels included, and the descent of the prescribed `L` are not proved in these sources and are part
 of this target. For an elliptic degree-`d` line bundle the quotient has degree `d` whereas
 `deg φ_L = d²`; a maximal isotropic kernel is a group scheme, not a set of geometric torsion points.
-*Needs:* A2.4, A2.6, A3.3, A3.6; AlgebraicModuli Layer 1.
+*Needs:* A2.4, A2.6, A3.3, A3.6; AlgebraicModuliForArithmeticGeometry Layer 1.
 
 ### A3.12 Differences of Weierstrass points in genus two
 
@@ -1562,7 +1562,7 @@ product principal polarization, the Rosati involution is `(α, β) ↦ (α̂, β
 ### Dependencies
 
 A0–A2; Tau Ceti `IsIsogeny`, group-scheme kernels and Cartier duality; JacobianChallenge Layers D
-and E; ModularCurves 0B, 0E; AlgebraicModuli Layers 1, 3 and 5; SchemeAndStackFoundations Layer 1;
+and E; ModularCurves 0B, 0E; AlgebraicModuliForArithmeticGeometry Layers 1, 3 and 5; SchemeAndStackFoundations Layer 1;
 EquivariantIntersectionTheory §§1.1, 1.4.
 
 
@@ -1682,7 +1682,7 @@ is used. The API is AbelianH1dR.mk, AbelianH1dR.hodgeSequence, AbelianH1dR.baseC
 AbelianH1dR.pullback (contravariant in homomorphisms), AbelianH1dR.connection (on smooth `S/k`,
 with horizontal pullbacks) and AbelianH1dR.dualPairing (perfect between `A` and `A^∨`; the
 self-pairing `⟨λ^*x, y⟩` of `λ` on `H¹_dR(A^∨/S)` is perfect only when `deg λ` is invertible). *Needs:* A1.3, A2.2, A4.2;
-SchemeAndStackFoundations Layer 3; AlgebraicModuli Layer 7.
+SchemeAndStackFoundations Layer 3; AlgebraicModuliForArithmeticGeometry Layer 7.
 
 **Checks.**
 
@@ -1748,8 +1748,8 @@ not proved in the cited sources and are part of this target. For `g = 2` the de 
 characteristic `2`. *Needs:* A3.2, A4.1, A4.2, A4.3; EnhancedDerivedSheaves E1.9
 (`perfect_proper_pushforward`); ComplexComparisonPartII C5.1;
 Supplied by EtaleCohomologyFoundations §F.3 /
-`VanishingCycles.etaleCohomologicalDimension`, `VanishingCycles.etaleFiniteness`; §F.2 /
-`VanishingCycles.etaleKunneth`; §F.4 / `VanishingCycles.classicalAdicRealization`,
+`VanishingCycles.etaleCohomologicalDimension`, `VanishingCycles.etaleFiniteness`; EtaleCohomologyFoundations §F.2.6 /
+`VanishingCycles.etaleKunneth`; EtaleCohomologyFoundations §F.4.2, §F.4.4 / `VanishingCycles.classicalAdicRealization`,
 `VanishingCycles.adicFiniteness`.
 The étale inputs use proper `A` over algebraically closed `k`, invertible `ℓ` and the whole
 constant tower with coherent derived reductions and uniform bounds.
@@ -1768,7 +1768,7 @@ henselian local base whose connected parts are finite flat at every level, the c
 sequence of ModularCurves 7E PD-2 applied levelwise; not asserted over arbitrary bases) (Katz,
 *Serre–Tate local moduli*, §§1.1–1.2, pp. 139–146; Faltings–Chai I.3, pp. 14–15). The general theory
 of `p`-divisible groups beyond the interfaces of A4.5–A4.5a belongs to FiniteFlatGroupsAndIntegralPadicHodgeTheory,
-which imports it. *Needs:* A3.2, A3.5; ModularCurves 0B, 7E.
+which imports it. *Needs:* A3.2, A3.5; ModularCurves 0.2, 7.1.
 
 **Checks.**
 
@@ -1807,7 +1807,7 @@ Its broader flat-affine Frobenius and Verschiebung of R07.1.1 agree with these c
 on finite locally free groups, including naturality, base change and `VF = [p] = FV`.
 A4.12 owns compatible mixed-characteristic polarized tower lifting with a prescribed
 level-one group; its construction uses A4.CR.7.2's deformation theory.
-*Needs:* A4.5; ModularCurves 0B, 0E; SchemeAndStackFoundations §0.29
+*Needs:* A4.5; ModularCurves 0.2, 0.5; SchemeAndStackFoundations §0.29
 (`SchemeFrobenius.relativeFrobenius`, `SchemeFrobenius.schemeFrobeniusTwist`).
 
 **Checks.**
@@ -2119,7 +2119,7 @@ required lift as a quotient (A3.3); structures are transported by duality and th
 positivity is checked on the special fibre (Katz, *Serre–Tate local moduli*, Theorem 1.2.1 and its
 proof, pp. 143–146). ModularCurves 7F ST-1 is the elliptic case. An automorphism of the
 Barsotti–Tate lift that is the identity on the special fibre comes from a unique automorphism of the
-abelian scheme. *Needs:* A3.3, A3.4, A4.5, A4.7; ModularCurves 7F.
+abelian scheme. *Needs:* A3.3, A3.4, A4.5, A4.7; ModularCurves 7.5.
 
 ### A4.10 Ordinary Serre–Tate coordinates
 
@@ -2251,7 +2251,7 @@ ranks of `H^n_dR` are `1, 4, 6, 4, 1`.
 ### Dependencies
 
 A0–A3; Tau Ceti `TateModule`; StableReduction Layer 2 (relative Gorenstein-curve duality and dualizing bundles); ModularCurves 0B, 7E, 7F; JacobianChallenge Layer D; AlgebraicVectorBundles
-L0B, L2B; AlgebraicModuli Layer 7; EnhancedDerivedSheaves E1.9;
+L0B, L2B; AlgebraicModuliForArithmeticGeometry Layer 7; EnhancedDerivedSheaves E1.9;
 CrystallineCohomology CR.1, CR.7.1; SchemeAndStackFoundations Layers 1–4; ComplexComparisonPartII C5.1;
 Supplied by EtaleCohomologyFoundations §F.3 /
 `VanishingCycles.etaleCohomologicalDimension`, `VanishingCycles.etaleFiniteness`; §F.2 /
@@ -3050,7 +3050,7 @@ finite étale. (2) If `n ≥ 3` and an automorphism of `(A, λ)` is the identity
 suffices that the automorphism fix the points `A[n](K̄)`. (3) For a polarized abelian scheme over any base the
 polarization-preserving Isom functor is unramified, and an automorphism that is the identity on a full
 level-`N` structure (A3.8), `N ≥ 3` invertible, is the identity; so full level `N ≥ 3` is a rigid level
-structure in the sense of AlgebraicModuli `rigidLevelStructure`. The test on points in (2) needs `n`
+structure in the sense of AlgebraicModuliForArithmeticGeometry `rigidLevelStructure`. The test on points in (2) needs `n`
 prime to the characteristic: for the supersingular curve `y² + y = x³` over `𝔽̄₂`, `E[4](𝔽̄₂) = 0`, so
 every automorphism fixes the points of `E[4]`, while `α : (x, y) ↦ (ζx, y)` with `ζ³ = 1, ζ ≠ 1` is a
 nontrivial automorphism preserving the principal polarization; it is not the identity on the group
@@ -3077,7 +3077,7 @@ locally Noetherian approximations, with the polarizations and their equations re
 For `E` with
 `j = 1728` over `ℂ`, `Aut(E, λ) = μ₄` and `[i]` acts nontrivially on `E[3]`. *Needs:* A1.2, A3.4, A3.8, A6.7,
 A6.11, A6.14; A0.3(4) (`homAndIsomSchemes`), A2.2, A2.6;
-AlgebraicModuli Layer 5 §5.2; ModularCurves 0E (approximation and descent).
+AlgebraicModuliForArithmeticGeometry Layer 5 §5.2; ModularCurves 0.5 (approximation and descent).
 
 Prove the algebraic tool eq_one_of_root_of_unity: over a field `F` of characteristic
 zero, if `π` is integral over `ℤ`, `n : ℤ` satisfies `3 ≤ n`, `ζ = 1 + nπ`, and
@@ -3155,7 +3155,7 @@ rationalizes the additive Hom groups and composition (Tau Ceti `leftComp`, `righ
 in each variable); in a finite-dimensional algebra, invertibility of left multiplication is equivalent to
 being a two-sided unit. The API is CoefficientHom.points, CoefficientHom.id, CoefficientHom.comp,
 CoefficientHom.units and CoefficientHom.baseChange (a `ℚ`-algebra map `R → R′` extends coefficients and
-preserves identities and inverses). *Needs:* A6.7; AlgebraicModuli Layer 1; Tau Ceti `End`,
+preserves identities and inverses). *Needs:* A6.7; AlgebraicModuliForArithmeticGeometry Layer 1; Tau Ceti `End`,
 `AbelianVariety.Hom.leftComp`, `AbelianVariety.Hom.rightComp`.
 
 **Checks.**
@@ -3299,7 +3299,7 @@ contains infinitely many `[n]`, with graphs of distinct Hilbert polynomials, so 
 fail; for elliptic curves `E`, `E′` over a field with no homomorphism between them over an algebraic
 closure, the Hom functor is the zero group, represented by the base, and is finite. A jump of the
 endomorphism ring of a special fibre does not lift every special homomorphism. *Needs:* A0.3, A1.2,
-A1.8, A2.6, A2.8, A3.2, A5.6, A6.7, finiteEtaleHomExtension above; AlgebraicModuli Layer 2 §2.1,
+A1.8, A2.6, A2.8, A3.2, A5.6, A6.7, finiteEtaleHomExtension above; AlgebraicModuliForArithmeticGeometry Layer 2 §2.1,
 Layer 3 §3.4.
 
 **Checks.**
@@ -3489,7 +3489,7 @@ transports the filtration and connection, not only the rank. *Needs:* A4.1, A4.3
 
 Prove weilRestriction. For a finite locally free morphism `S′ → S` and an `S′`-scheme `X`, the restriction
 of scalars `Res_{S′/S}(X)(T) = Hom_{S′}(T ×_S S′, X)` is an fppf sheaf represented by an algebraic space
-(AlgebraicModuli `ModuliDescent.weilRestriction`, `ModuliDescent.weilRestriction_algebraicity`), compatible with base change
+(AlgebraicModuliForArithmeticGeometry `ModuliDescent.weilRestriction`, `ModuliDescent.weilRestriction_algebraicity`), compatible with base change
 (`ModuliDescent.weilRestriction_baseChange`). It is a scheme when every finite subset of each fibre of the composite `X → S′ → S` lies in an
 affine open of `X`. This holds for quasi-projective varieties over fields and for abelian schemes:
 after restricting to affine `S`, the finite scheme `S′` is affine, and A2.1(3) contains finite
@@ -3504,7 +3504,7 @@ not freely available; its proof in the affine-neighbourhood form is part of this
 with `K`-points `L^×`. For inseparable `L/K` it is not a torus: `L ⊗_K K̄` has a nonzero nilradical `N`,
 and `1 + N` gives a nontrivial unipotent subgroup over `K̄`. For `K = 𝔽₂(s)` and `L = K(√s)`,
 `L ⊗_K K̄ ≅ K̄[ε]/(ε²)`, and by base change `Res_{L/K} 𝔾_m` becomes `𝔾_m × 𝔾_a` over `K̄` through
-`a + bε ↦ (a, b/a)`. The separable case, where it is a torus, is A6.31. *Needs:* A2.1; AlgebraicModuli Layer 3 §3.4.
+`a + bε ↦ (a, b/a)`. The separable case, where it is a torus, is A6.31. *Needs:* A2.1; AlgebraicModuliForArithmeticGeometry Layer 3 §3.4.
 
 ### A6.31 Weil restriction along a separable extension splits geometrically
 
@@ -3791,7 +3791,7 @@ to isomorphism. For `L/K` quadratic and `E/K`, `Res_{L/K}(E_L) ∼ E × E^χ` by
 ### Dependencies
 
 A0–A5; Tau Ceti `AbelianVariety`, `End`, `IsIsogeny`, `prod`, `ClosedSubgroupScheme`, `IsAlbanese`,
-`leftComp`, `rightComp`; JacobianChallenge Layers D, E and F; AlgebraicModuli Layers 1–3, 5 and 7;
+`leftComp`, `rightComp`; JacobianChallenge Layers D, E and F; AlgebraicModuliForArithmeticGeometry Layers 1–3, 5 and 7;
 SchemeAndStackFoundations Layer 1, Layer 5; StableReduction Layer 2; AlgebraicVectorBundles L0C; Mathlib polynomial, matrix,
 semisimplicity and `p`-adic libraries.
 A6.39 uses AlgebraicVectorBundles §3.2.
@@ -4232,7 +4232,7 @@ consumes these.
 
 ### From TauCetiRoadmap roadmaps
 
-Here `AlgebraicModuli` abbreviates the roadmap AlgebraicModuliForArithmeticGeometry.
+Here `AlgebraicModuliForArithmeticGeometry` abbreviates the roadmap AlgebraicModuliForArithmeticGeometry.
 
 - *JacobianChallenge, Layer E*: `[n]` as an isogeny, the cube and square, the dual abelian variety
   and polarizations over a field; the field carrier with its Hom, End and products is the Tau Ceti
@@ -4308,17 +4308,17 @@ The exterior structure and freeness of abelian cohomology are A4.4 here.
 
 Each statement listed above is consumed with its own hypotheses. In particular:
 ComplexComparisonPartII C3.2d.2 `relative_picard_algebraicSpace` represents the relative fppf
-Picard sheaf of AlgebraicModuli §7.6.1 and needs a proper flat finitely presented morphism with
-universal functions, which AlgebraicModuli §7.2 `universal_functions` supplies for proper flat
+Picard sheaf of AlgebraicModuliForArithmeticGeometry §7.6.1 and needs a proper flat finitely presented morphism with
+universal functions, which AlgebraicModuliForArithmeticGeometry §7.2 `universal_functions` supplies for proper flat
 finitely presented morphisms with geometrically reduced and geometrically connected fibres.
 ComplexComparisonPartII C3.2f.1 `picardZeroSheaf` retains the full geometric identity components,
 including nilpotents. Its C3.2f.2 `picardZeroCriterion` needs a locally
 Noetherian base and identity components of the geometric fibres that are smooth of locally constant
 dimension (for an algebraic-space Picard sheaf through the neutral-component construction
-`spaceSectionComponentCriterion` of AlgebraicModuli §7.9), and over a nonreduced base formal smoothness along the neutral component.
+`spaceSectionComponentCriterion` of AlgebraicModuliForArithmeticGeometry §7.9), and over a nonreduced base formal smoothness along the neutral component.
 Its properness conclusion additionally requires separatedness of the Picard space and proper
 geometric identity components. The relative Picard sheaf remains an fppf sheafification;
-AlgebraicModuli §7.6.1a `sectionPicardSplit` supplies rigidified representatives when a section
+AlgebraicModuliForArithmeticGeometry §7.6.1a `sectionPicardSplit` supplies rigidified representatives when a section
 and universal functions are given.
 `grothendieck_existence` supplies coherent sheaves on a given proper scheme, and
 `algebraize_hom` supplies compatible morphisms between given schemes, rather than existence
@@ -4340,7 +4340,7 @@ and its universal property. Its §1.6 algebraic-space quotient theorem requires 
 when that cover is representable by algebraic spaces, flat, locally of finite
 presentation and fppf locally surjective. The kernel pair `A ×_S H` proves these
 cover properties for `A → A/H`, using ModularCurves 0E's effective descent of finite
-locally free schemes. AlgebraicModuli §3.5 `ModuliDescent.finiteQuotientComparison`
+locally free schemes. AlgebraicModuliForArithmeticGeometry §3.5 `ModuliDescent.finiteQuotientComparison`
 identifies this quotient with ModularCurves 0C's quotient on its affine or
 invariant-affine-cover domain; that comparison is not a construction of the general
 non-affine quotient.

@@ -444,7 +444,7 @@ The two points to keep in view are that completeness is a property of complexes,
 products and colimits must be completed, and that the reconstruction from the finite levels is a
 limit of enhanced categories.
 
-#### The adic étale category (`L0/derived-I-complete-etale-category`)
+#### L0.1 The adic étale category (`L0/derived-I-complete-etale-category`)
 
 Let `Y` be a small v-stack and `(Λ, I)` a coefficient pair as in §2.1. Define
 
@@ -478,11 +478,11 @@ the same inclusion.
 
 *Source:* [ECD] Definition 26.1, pp. 161–162, with the standing hypotheses at the start of §26.
 
-*Needs:* EnhancedDerivedSheaves §E1.3; EnhancedDerivedSheaves §E4.1; `DiamondEtaleCohomology:C0`; `DiamondEtaleCohomology:C2`; Mathlib `CategoryTheory.ObjectProperty.FullSubcategory`.
-
 *Target names:* `adicProperty`, `AdicEtale`, `AdicEtale.forget`, `AdicEtale.ofComplete`, `AdicEtale.mem_iff`, `AdicEtale.reduce`, `AdicEtale.ext`, `AdicEtale.discrete_zeroIdeal`.
 
-#### Reconstruction from the finite levels (`L0/adic-coefficient-limit`)
+*Needs:* §2.1; EnhancedDerivedSheaves §E1.3; EnhancedDerivedSheaves §E4.1; DiamondEtaleCohomology §§C0.4, C0.21; DiamondEtaleCohomology §§C2.2, C2.9, C2.12; Mathlib `CategoryTheory.ObjectProperty.FullSubcategory`.
+
+#### L0.2 Reconstruction from the finite levels (`L0/adic-coefficient-limit`)
 
 Under the hypotheses of §2.1, `D_ét(Y, Λ)` is a presentable stable ∞-category, and reduction
 modulo the powers of `I` gives an equivalence
@@ -508,11 +508,11 @@ every `A ⊗ᴸ Λ/Iⁿ`, by the finite `I`-adic filtration of `Λ/Iⁿ`.
 
 *Source:* [ECD] Proposition 26.2 and its proof, p. 162.
 
-*Needs:* `L0/derived-I-complete-etale-category`; EnhancedDerivedSheaves §E4.5 (`CompatibleCoefficientSystems`); EnhancedDerivedSheaves §E4.5 (`coefficientSystemReconstruction`); `DiamondEtaleCohomology:C0`.
-
 *Target names:* `adicCoefficientLimit`.
 
-#### Completed tensor product and completed colimits (`L0/completed-tensor-and-colimits`)
+*Needs:* §2.1; §L0.1; EnhancedDerivedSheaves §E4.5 (`CompatibleCoefficientSystems`); EnhancedDerivedSheaves §E4.5 (`coefficientSystemReconstruction`); DiamondEtaleCohomology §C0.21.
+
+#### L0.3 Completed tensor product and completed colimits (`L0/completed-tensor-and-colimits`)
 
 On `D_ét(Y, Λ)` define the completed tensor product and the completed colimit by
 
@@ -553,11 +553,11 @@ preserve colimits, contrary to the ℓ-telescope Check.
 
 *Source:* [ECD] §26, the paragraph after Proposition 26.2, p. 162.
 
-*Needs:* `L0/adic-coefficient-limit`; EnhancedDerivedSheaves §E4.4; EnhancedDerivedSheaves §E4.1 (`derivedComplete_colimit`); EnhancedDerivedSheaves §E4.4 (`completedTensor_hom_adjunction`); EnhancedDerivedSheaves §E4.4 (`derivedComplete_internalHom`); EnhancedDerivedSheaves §E4.5 (`completedCoefficientRing`); EnhancedDerivedSheaves §§E1.3–E1.4.
-
 *Target names:* `AdicEtale.tensor`, `AdicEtale.colimit`, `AdicEtale.tensor_reduce`, `AdicEtale.internalHom`, `AdicEtale.unit_tensor`.
 
-#### The six operations on adic coefficients (`L0/six-operations-for-adic-coefficients`)
+*Needs:* §L0.2; EnhancedDerivedSheaves §E4.4; EnhancedDerivedSheaves §E4.1 (`derivedComplete_colimit`); EnhancedDerivedSheaves §E4.4 (`completedTensor_hom_adjunction`); EnhancedDerivedSheaves §E4.4 (`derivedComplete_internalHom`); EnhancedDerivedSheaves §E4.5 (`completedCoefficientRing`); EnhancedDerivedSheaves §§E1.3–E1.4.
+
+#### L0.4 The six operations on adic coefficients (`L0/six-operations-for-adic-coefficients`)
 
 Let `f : Y' → Y` be a map of small v-stacks.
 
@@ -600,11 +600,11 @@ from presentability. Identify the finite-level right adjoints with scalar extens
 
 *Source:* [ECD] §26, the paragraph on the operations, and Remark 26.3, p. 162.
 
-*Needs:* `L0/adic-coefficient-limit`; `L0/completed-tensor-and-colimits`; EnhancedDerivedSheaves §§E4.2/E4.5 (`regularIdeal_quotients`, `perfectCoefficientChange`); `DiamondEtaleCohomology:C3`; `DiamondSixOperations:S0`; `DiamondSixOperations:S2`; `DiamondSixOperations:S3`.
-
 *Target names:* `AdicSix.pullback`, `AdicSix.support`, `AdicSix.pushAdjunction`, `AdicSix.shriekAdjunction`, `AdicSix.reduce`, `AdicSix.baseChange`.
 
-#### Adic forms of the main theorems (`L0/adic-forms-of-introduction-theorems`)
+*Needs:* §§L0.2, L0.3; EnhancedDerivedSheaves §§E4.2, E4.5 (`regularIdeal_quotients`, `perfectCoefficientChange`); DiamondEtaleCohomology §§C3.1, C3.2, C3.5, C3.7–C3.11; DiamondSixOperations Layer S0; DiamondSixOperations Layer S2; DiamondSixOperations Layer S3.
+
+#### L0.5 Adic forms of the main theorems (`L0/adic-forms-of-introduction-theorems`)
 
 Let `(Λ, I)` be as in §2.1 and use `⊗̂` and the operations above. For a map `f : Y → X` of small
 v-stacks:
@@ -651,11 +651,11 @@ and the discrete theorems apply. For 1.10, `Rf^!Λ̂ = Rlimₙ Rf^!(Λ/Iⁿ)` is
 *Source:* [ECD] the last sentence of §26, p. 163, and Theorems 1.8–1.10 and 1.13, pp. 5–8. Theorem
 1.8(iii) is used with `A` on the source and `B` on the target (§7).
 
-*Needs:* `L0/six-operations-for-adic-coefficients`; EnhancedDerivedSheaves §E4.5 (`isIso_of_isIso_mod`, `perfectCoefficientChange`); `L0/completed-tensor-and-colimits`; `DiamondEtaleCohomology:C3`; `DiamondEtaleCohomology:C6`; `DiamondSixOperations:S2`; `DiamondSixOperations:S3`; `DiamondSixOperations:S4`.
-
 *Target names:* `AdicSix.baseChange`, `adicPullbackTensor`, `adicPushforwardInternalHom`, `adicProjectionFormula`, `adicShriekInternalHom`, `adicUpperShriekInternalHom`, `adicBaseChange`, `adicBaseChange_support`, `adicBaseChange_upperShriek`, `adicSmoothUpperShriek`, `adicSmoothBaseChange`, `adicFieldChange_fullyFaithful`.
 
-#### Rational coefficients from integral lattices (`L0/rational-constructible-coefficients`)
+*Needs:* §2.1; §§L0.3, L0.4; EnhancedDerivedSheaves §E4.5 (`isIso_of_isIso_mod`, `perfectCoefficientChange`); DiamondEtaleCohomology §§C3.1, C3.2, C3.5, C3.7–C3.11; DiamondEtaleCohomology §§C6.1, C6.5, C6.6; DiamondSixOperations Layer S2; DiamondSixOperations Layer S3; DiamondSixOperations Layer S4.
+
+#### L0.6 Rational coefficients from integral lattices (`L0/rational-constructible-coefficients`)
 
 For a prime `ℓ ≠ p` and a site on which an integral bounded constructible `ℓ`-adic category
 `D_cons(X, ℤ_ℓ)` is available, define the rational lattice category `D_cons(X, ℤ_ℓ)[1/ℓ]` as its
@@ -695,9 +695,9 @@ category with the enhanced composition specified above.
 
 *Source:* [BS] Proposition 6.8.14(2), §6.8, pp. 61–62 of the arXiv PDF, for `X` topologically noetherian.
 
-*Needs:* `L0/derived-I-complete-etale-category`; EnhancedDerivedSheaves §§E1.3/E3.2; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3/F.4.5 (`VanishingCycles.rationalAdicRealization`); SchemeAndStackFoundations §2.17.
-
 *Target names:* `RationalLattice`, `RationalLattice.localise`, `RationalLattice.invert`, `RationalLattice.hom`, `RationalLattice.torsion`, `RationalLattice.schemeComparison`.
+
+*Needs:* §L0.1; EnhancedDerivedSheaves §§E1.3, E3.2; EtaleCohomologyFoundations §§F.0.1, 0.8, F.2.1, F.3, F.4.5 (`VanishingCycles.rationalAdicRealization`); SchemeAndStackFoundations §2.17; Mathlib `CategoryTheory.MorphismProperty.Localization`.
 
 #### Examples
 
@@ -722,7 +722,7 @@ residue avatars that are related by a canonical map and differ in general (they 
 `k` is algebraic over `𝔽_p`). The scheme side of the adic comparison
 lives on the pro-étale site, with the left-completed étale category as its reduction.
 
-#### The v-sheaf of a scheme of characteristic `p` (`L1/char-p-scheme-diamond-and-comparison-functor`)
+#### L1.1 The v-sheaf of a scheme of characteristic `p` (`L1/char-p-scheme-diamond-and-comparison-functor`)
 
 For a scheme `X` of characteristic `p`, define the small v-sheaf `X◇` on perfectoid spaces of
 characteristic `p` by `X◇(S) = Hom(S, Xᵃᵈ)`, where the adic avatar `Xᵃᵈ` is glued from the
@@ -760,11 +760,11 @@ infinite-dimensional balls), and `Spd K → *` is a v-surjection. Frobenius is a
 
 *Source:* [ECD] §27, opening paragraph, p. 163.
 
-*Needs:* Tau Ceti `TauCeti.ValuationSpectrum.spa`; Tau Ceti `TauCeti.ValuationSpectrum.spa_integralClosure`; `DiamondsAndVStacks:D2/v-descent-of-functions`; `DiamondsAndVStacks:D4/small-v-sheaves-and-small-v-stacks`; `DiamondsAndVStacks:D6/gluing-and-the-diamond-functor`; `AdicSpacesPartII:R1/analytification-universal-property`; `PerfectoidSpaces:P1/characteristic-p-perfectoid-iff-perfect`.
-
 *Target names:* `SchemeDiamond.charP`, `SchemeDiamond.charP_points`, `SchemeDiamond.charP_open`, `SchemeDiamond.charP_perfection`, `SchemeDiamond.charP_functor`, `SchemeDiamond.charP_spa`, `SchemeDiamond.charP_baseChangeField`.
 
-#### The adic étale category of a scheme (`L1/scheme-adic-category`)
+*Needs:* Tau Ceti `TauCeti.ValuationSpectrum.spa`; Tau Ceti `TauCeti.ValuationSpectrum.spa_integralClosure`; DiamondsAndVStacks §D2.7 (`v-descent-of-functions`); DiamondsAndVStacks §D4.7 (`small-v-sheaves-and-small-v-stacks`); DiamondsAndVStacks §D6.4 (`gluing-and-the-diamond-functor`); AdicSpacesPartII §R1.3 (`analytification-universal-property`); PerfectoidSpaces §P1.2 (`characteristic-p-perfectoid-iff-perfect`).
+
+#### L1.2 The adic étale category of a scheme (`L1/scheme-adic-category`)
 
 Construct `schemeEtaleToProEt`, the fully faithful embedding of the left-completed
 étale category into the pro-étale derived category for every scheme X and ring Λ. Its essential
@@ -812,11 +812,11 @@ complexes); take the full subcategory.
 
 *Source:* [ECD] §27, the paragraph on the pro-étale site, p. 163.
 
-*Needs:* Mathlib `CategoryTheory.ObjectProperty.FullSubcategory`; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17; EnhancedDerivedSheaves §§E1.4/E2.3/E3.2/E4.1–E4.5 (derived operations, presentability, completion and tensor–Hom).
-
 *Target names:* `schemeAdicProperty`, `SchemeAdic`, `SchemeAdic.ofComplete`, `SchemeAdic.forget`, `SchemeAdic.reduce`, `SchemeAdic.boundedBelow`, `SchemeAdic.leftComplete`, `SchemeAdic.ext`, `schemeAdicSymmetric`, `schemeAdicMonoidalClosed`, `SchemeAdic.pullback`, `SchemeAdic.pushforward`, `SchemeAdic.pullbackAdj`.
 
-#### The v-sheaf of a scheme over a complete discrete valuation ring (`L1/mixed-characteristic-scheme-diamond`)
+*Needs:* §2.1; Mathlib `CategoryTheory.ObjectProperty.FullSubcategory`; EtaleCohomologyFoundations §§F.0.1, 0.8, F.2.1, F.3; SchemeAndStackFoundations §2.17; EnhancedDerivedSheaves §§E1.4, E2.3, E3.2, E4.1–E4.5 (derived operations, presentability, completion and tensor–Hom).
+
+#### L1.3 The v-sheaf of a scheme over a complete discrete valuation ring (`L1/mixed-characteristic-scheme-diamond`)
 
 Fix a complete discrete valuation ring `O` with perfect residue field `k` of characteristic `p`.
 For `X` locally of finite type over `O`, let `X◇(S)` be the set of pairs of an untilt `S♯` of `S`
@@ -862,11 +862,11 @@ representability assertion.
 
 *Source:* [ECD] §27, the mixed-characteristic paragraph, pp. 165–166 (read in the relative form, §7).
 
-*Needs:* `PerfectoidSpaces:P1/marked-untilt`; PerfectoidSpaces P3.17a.2–P3.17a.4 (`sousperfectoid-rings`, `sousperfectoid-sheafy`, `sousperfectoid-adic-space`); `AdicSpacesPartII:R1/scheme-fibre-product-analytification` (R1.2, complete stably sheafy charts); `DiamondsAndVStacks:D6/untilt-descent-along-v-covers`; `DiamondsAndVStacks:D6/spd-of-a-tate-pair`; `DiamondsAndVStacks:D2/v-descent-of-functions`; `DiamondsAndVStacks:D6/gluing-and-the-diamond-functor`; Tau Ceti `TauCeti.ValuationSpectrum.spa`; `DiamondsAndVStacks:D6/etale-site-comparison`.
-
 *Target names:* `SchemeDiamond.overDVR`, `SchemeDiamond.overDVR_points`, `SchemeDiamond.overDVR_functor`, `SchemeDiamond.overDVR_closedFibre`, `SchemeDiamond.overDVR_generic`, `SchemeDiamond.overDVR_empty`, `SchemeDiamond.overDVR_representable`.
 
-#### The comparison functor (`L1/comparison-pullback`)
+*Needs:* PerfectoidSpaces §P1.22 (`marked-untilt`); PerfectoidSpaces P3.17a.2–P3.17a.4 (`sousperfectoid-rings`, `sousperfectoid-sheafy`, `sousperfectoid-adic-space`); AdicSpacesPartII §R1.2 (`scheme-fibre-product-analytification`, complete stably sheafy charts); DiamondsAndVStacks §D6.2 (`untilt-descent-along-v-covers`); DiamondsAndVStacks §D6.1 (`spd-of-a-tate-pair`); DiamondsAndVStacks §D2.7 (`v-descent-of-functions`); DiamondsAndVStacks §D6.4 (`gluing-and-the-diamond-functor`); Tau Ceti `TauCeti.ValuationSpectrum.spa`; DiamondsAndVStacks §D6.5 (`etale-site-comparison`).
+
+#### L1.4 The comparison functor (`L1/comparison-pullback`)
 
 For a scheme `X` of characteristic `p`, the morphism of sites `c_X : X◇_v → X_ét` gives, for
 `Λ` killed by an integer prime to `p`, the derived pullback
@@ -907,11 +907,11 @@ convention for the residue field.
 
 *Source:* [ECD] §27, p. 163, and the mixed-characteristic paragraph, pp. 165–166.
 
-*Needs:* `L1/char-p-scheme-diamond-and-comparison-functor`; `L1/scheme-adic-category`; `L0/derived-I-complete-etale-category`; Mathlib `AlgebraicGeometry.Scheme.smallEtaleTopology`; EnhancedDerivedSheaves §§E1.3–E1.4/E3.2; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17.
-
 *Target names:* `SchemeComparison.pullback`, `SchemeComparison.reduce`, `SchemeComparison.stalk`, `SchemeComparison.unit`, `SchemeComparison.colimit`, `SchemeComparison.pushforwardAdicDVR`, `SchemeComparison.adjAdicDVR`.
 
-#### Comparison of the two residue-field conventions (`L1/plus-convention-comparison`)
+*Needs:* §§2.1, 2.4; §§L1.1, L1.2, L1.3; §§L0.1, L0.3; Mathlib `AlgebraicGeometry.Scheme.smallEtaleTopology`; EnhancedDerivedSheaves §§E1.3–E1.4, E3.2; EtaleCohomologyFoundations §§F.0.1, 0.8, F.2.1, F.3; SchemeAndStackFoundations §2.17.
+
+#### L1.5 Comparison of the two residue-field conventions (`L1/plus-convention-comparison`)
 
 Let `k` be a perfect field of characteristic `p` and `k⁺` the integral closure of `𝔽_p` in `k`.
 The inclusion `k⁺ ⊂ k` gives a natural map `Spd(k, k) → Spd(k, k⁺)` from the residue avatar of
@@ -923,9 +923,9 @@ differ.
 
 *Source:* [ECD] §27, the mixed-characteristic paragraph, pp. 165–166.
 
-*Needs:* `L1/char-p-scheme-diamond-and-comparison-functor`; `L1/mixed-characteristic-scheme-diamond`; Tau Ceti `TauCeti.ValuationSpectrum.spa_antitone`.
-
 *Target names:* `SchemeDiamond.isIso_plusConventionMap`, `SchemeDiamond.plusConvention_avatars`.
+
+*Needs:* §§L1.1, L1.3; Tau Ceti `TauCeti.ValuationSpectrum.spa_antitone`.
 
 #### Examples
 
@@ -952,7 +952,7 @@ The targets refine supplied compactification geometry by strictness and finite p
 establish asymmetric Hom continuity, and extend proper support to the stated coefficient domains.
 The shared limits, Nagata and continuity contracts are fixed in §3.
 
-#### Maps and strict maps of compactifications (`L2/compactification-morphism`)
+#### L2.1 Maps and strict maps of compactifications (`L2/compactification-morphism`)
 
 Use EtaleCohomologyFoundations §G.1's `Compactification.Hom` for a map
 `g : C' → C`, with its two commuting triangles. Define only its strictness predicate here:
@@ -975,11 +975,11 @@ The direction is from the finer compactification to the coarser one.
 
 *Source:* [Zav] Definition 2.1.1 and Remark 2.1.3, p. 10.
 
-*Needs:* EtaleCohomologyFoundations §G.1 (`Compactification`).
-
 *Target names:* `Compactification.Hom.strict_iff`, `Compactification.Hom.strict_comp`, `Compactification.Hom.strict_baseChange`.
 
-#### Finitely presented compactifications (`L2/fp-compactification`)
+*Needs:* EtaleCohomologyFoundations §G.1 (`Compactification`).
+
+#### L2.2 Finitely presented compactifications (`L2/fp-compactification`)
 
 For `f : Y → X` separated and finitely presented, with `X` quasi-compact and quasi-separated, a
 finitely presented compactification is a compactification whose proper map `p` is locally of
@@ -1004,11 +1004,11 @@ presentation.
 
 *Source:* [Zav] Definition 2.1.1, p. 10.
 
-*Needs:* EtaleCohomologyFoundations §G.1 (`Compactification`); Mathlib `AlgebraicGeometry.LocallyOfFinitePresentation`; Mathlib `AlgebraicGeometry.AffineSpace`.
-
 *Target names:* `fpProperty`, `FPCompactification`, `FPCompactification.mk`, `FPCompactification.forget`, `FPCompactification.finitePresentation`, `FPCompactification.baseChange`.
 
-#### Strictness from a dense source (`L2/strict-from-dense`)
+*Needs:* EtaleCohomologyFoundations §G.1 (`Compactification`); Mathlib `AlgebraicGeometry.LocallyOfFinitePresentation`; Mathlib `AlgebraicGeometry.AffineSpace`.
+
+#### L2.3 Strictness from a dense source (`L2/strict-from-dense`)
 
 A morphism `g : C' → C` of compactifications whose source open `j'(Y)` is topologically dense in
 `Ȳ'` is strict. Topological density suffices even over non-reduced schemes; schematic density is
@@ -1019,11 +1019,11 @@ closed immersion; its image is open and dense, so it is all of `g⁻¹(j(Y))`.
 
 *Source:* [BP] Lemma 2.1.4 and its proof, p. 7; [Stacks] Lemma 38.32.1 (Tag 0ATU), last assertion.
 
-*Needs:* `L2/compactification-morphism`.
-
 *Target names:* `strictFromDense`.
 
-#### Finitely presented compactifications over a limit (`L2/fp-compactification-limit`)
+*Needs:* §L2.1; EtaleCohomologyFoundations §G.1 (`Compactification`).
+
+#### L2.4 Finitely presented compactifications over a limit (`L2/fp-compactification-limit`)
 
 Let `(Yᵢ)` be a directed system of quasi-compact quasi-separated schemes with affine transition
 maps, a least index `0` and limit `Y`, and let `X₀ → Y₀` be separated and finitely presented. The
@@ -1043,11 +1043,11 @@ the equality of the two quasi-compact opens `g⁻¹(j(Y))` and `j'(Y)`.
 
 *Source:* [Zav] Lemma 2.1.4 and its proof, pp. 10–11.
 
-*Needs:* EtaleCohomologyFoundations §0.5 (`ClassicalCoefficients.finitePresentationDescent`); SchemeAndStackFoundations §0.9 (`finite_presentation_limits`); EtaleCohomologyFoundations §§G.1–G.3 (compactification category); Mathlib `AlgebraicGeometry.exists_map_preimage_eq_map_preimage`.
-
 *Target names:* `fpCompactificationLimit`.
 
-#### Strict cofilteredness of finitely presented compactifications (`L2/fp-strict-cofiltered`)
+*Needs:* §§L2.1, L2.2; EtaleCohomologyFoundations §0.5 (`ClassicalCoefficients.finitePresentationDescent`); SchemeAndStackFoundations §0.9 (`finite_presentation_limits`); EtaleCohomologyFoundations §§G.1–G.3 (compactification category); Mathlib `AlgebraicGeometry.exists_map_preimage_eq_map_preimage`.
+
+#### L2.5 Strict cofilteredness of finitely presented compactifications (`L2/fp-strict-cofiltered`)
 
 Let `X` be quasi-compact and quasi-separated and `f : Y → X` separated and finitely presented.
 Then `Comp_fp(f)` is nonempty, any two objects have a finitely presented common refinement by
@@ -1080,8 +1080,6 @@ and `E → B` is a strict refinement equalising `u,v`. No coherence assumption o
 
 *Source:* [Zav] Corollary 2.1.5 and its proof, p. 11; [Stacks] Lemma 29.22.12 (Tag 0818).
 
-*Needs:* SchemeAndStackFoundations §0.9 (`noetherian_approximation`); `L2/fp-compactification-limit`; EtaleCohomologyFoundations §G.3 (coherent refinements); Mathlib `CategoryTheory.IsCofiltered`.
-
 The theorem `fpStrictCofiltered` in `Suggested.lean` states all three geometric clauses
 directly on scheme maps: existence, common strict refinement, and strict equalisation of
 parallel arrows. The predicates `IsCompactification` and `IsStrictRefinement` spell out the
@@ -1089,7 +1087,9 @@ factorisation, the two commuting triangles and equality of the interior opens.
 
 *Target names:* `fpStrictCofiltered`, `fpCompactification_isCofiltered`, `fpCompactification_equalizer`.
 
-#### Effective Cartier ideal sheaves
+*Needs:* §§L2.1, L2.2, L2.4; SchemeAndStackFoundations §0.9 (`noetherian_approximation`); EtaleCohomologyFoundations §G.3 (coherent refinements); Mathlib `CategoryTheory.IsCofiltered`.
+
+#### L2.6 Effective Cartier ideal sheaves
 
 Use the pinned predicate `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`:
 every point has an affine neighborhood on which the ideal is generated by an element whose
@@ -1106,7 +1106,6 @@ The new geometric target here is `L2/cartier-boundary-cofinal`.
 *Source:* Tau Ceti `2fd255d`, `TauCeti/AlgebraicGeometry/EffectiveCartierDivisor/Basic.lean`,
 `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`; Stacks §31.14,
 Definition 31.14.1 and Lemma 31.14.2 (Tag 01WQ).
-*Needs:* the pinned Tau Ceti effective Cartier divisor API.
 
 **Checks.**
 
@@ -1118,7 +1117,9 @@ Definition 31.14.1 and Lemma 31.14.2 (Tag 01WQ).
 - The ideal (ε) in k[ε]/(ε²) fails because ε is a zero-divisor, although its support is
   the same closed point as that of the ideal (0).
 
-#### Compactifications with Cartier boundary (`L2/cartier-boundary-cofinal`)
+*Needs:* Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier` (the pinned effective Cartier divisor API).
+
+#### L2.7 Compactifications with Cartier boundary (`L2/cartier-boundary-cofinal`)
 
 Let `S` be a noetherian affine scheme and `f : Y → S` separated of finite type. The
 compactifications whose boundary `Ȳ ∖ j(Y)` is the support of an effective Cartier divisor form
@@ -1134,15 +1135,15 @@ EtaleCohomologyFoundations §G.3 (coherent refinements).
 
 *Source:* [BP] Lemma 2.1.5 and its proof, p. 7, with the blow-up taken on the ambient compactification (§7).
 
-*Needs:* EtaleCohomologyFoundations §G.3 (coherent refinements); `L2/strict-from-dense`; Tau Ceti roadmap `StableReduction`, Layer 4 (blow-ups).
-
 The theorem `cartierBoundary_strictRefinement` in `Suggested.lean` states the strict
 refinement existence assertion underlying this initiality, using the native effective
 Cartier ideal-sheaf predicate and its support.
 
 *Target names:* `cartierBoundary_initial`, `cartierBoundary_strictRefinement`.
 
-#### Compactifications to which a vector bundle extends (`L2/vector-bundle-extension-cofinal`)
+*Needs:* §§L2.1, L2.3, L2.6; EtaleCohomologyFoundations §G.3 (coherent refinements); Tau Ceti roadmap `StableReduction`, Layer 4 (blow-ups).
+
+#### L2.8 Compactifications to which a vector bundle extends (`L2/vector-bundle-extension-cofinal`)
 
 Let `S` be a noetherian affine scheme, `f : Y → S` separated of finite type and `F` a finite
 locally free `𝒪_Y`-module, whose rank is locally constant and may differ between open and closed
@@ -1160,8 +1161,6 @@ rank two on another.
 
 *Source:* [BP] Lemma 2.1.6 and its proof, p. 7, completed as in §7; [Stacks] Lemma 31.36.3 (Tag 0ESN) and Lemma 28.23.5 (Tag 0G41).
 
-*Needs:* EtaleCohomologyFoundations §G.3 (coherent refinements); `L2/strict-from-dense`; Mathlib `AlgebraicGeometry.Scheme.Hom.image`; Mathlib `AlgebraicGeometry.IsSchemeTheoreticallyDominant`; SchemeAndStackFoundations §§0.4/0.23–0.23a; Tau Ceti roadmap `StableReduction`, Layer 4 (blow-ups); `AdicSpacesPartIII:R2/fitting-ideal-invertible-locally-free`.
-
 The theorem `vectorBundleExtension_strictRefinement` in `Suggested.lean` states the strict
 refinement existence assertion underlying this initiality, with the native finite locally
 free predicate on module sheaves and the pullback isomorphism. Its ranks may vary between
@@ -1169,7 +1168,9 @@ components.
 
 *Target names:* `vectorBundleExtension_initial`, `vectorBundleExtension_strictRefinement`.
 
-#### Continuity of maps between constructible complexes (`L2/constructible-Hom-continuity`)
+*Needs:* §§L2.1, L2.3; EtaleCohomologyFoundations §G.3 (coherent refinements); Mathlib `AlgebraicGeometry.Scheme.Hom.image`; Mathlib `AlgebraicGeometry.IsSchemeTheoreticallyDominant`; Tau Ceti `AlgebraicGeometry.Scheme.Modules.isFiniteLocallyFree`; SchemeAndStackFoundations §§0.4/0.23–0.23a; Tau Ceti roadmap `StableReduction`, Layer 4 (blow-ups); `AdicSpacesPartIII:R2/fitting-ideal-invertible-locally-free`.
+
+#### L2.9 Continuity of maps between constructible complexes (`L2/constructible-Hom-continuity`)
 
 Let `(X_α)` be a small filtered system of quasi-compact quasi-separated schemes with affine
 transition maps and limit `X`, and `Λ` a noetherian ring. Let `F₀ ∈ D⁻_c(X_{α₀}, Λ)` be bounded
@@ -1193,11 +1194,11 @@ SchemeAndStackFoundations §2.15 (`etale_cohomology_limits`).
 
 *Source:* [Abe] §1.4, the proof of the continuity lemma, pp. 4–5 (the statement on maps is proved inside it).
 
-*Needs:* SchemeAndStackFoundations §2.15 (`etale_cohomology_limits`); EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17.
-
 *Target names:* `constructibleHomContinuity`.
 
-#### Proper-support direct image over qcqs bases (`L2/scheme-support-extension`)
+*Needs:* SchemeAndStackFoundations §2.15 (`etale_cohomology_limits`); EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17.
+
+#### L2.10 Proper-support direct image over qcqs bases (`L2/scheme-support-extension`)
 
 Extend EtaleCohomologyFoundations §0.8's étale direct image with proper support from
 separated finitely presented maps to separated finite-type morphisms `f : Y → X` of qcqs
@@ -1264,11 +1265,11 @@ finite-presentation diagram is used.
 *Source:* [ECD] proof of Proposition 27.4, p. 165; Stacks §63.9 (Tag 0F7H),
 Lemma 63.8.6 (Tag 0F7G), and Lemma 59.91.12 (Tag 0DDE).
 
-*Needs:* EtaleCohomologyFoundations §§G.1–G.3 (general compactifications and coherent refinements); `L2/strict-from-dense`; EtaleCohomologyFoundations §§0.7–0.8/F.2.1 (`VanishingCycles.properBaseChange`)/F.3; EnhancedDerivedSheaves §§E1.3–E1.4/E3.4.
-
 *Target names:* `SchemeSupport.extend`, `SchemeSupport.strictRefinement`, `SchemeSupport.compactification`, `SchemeSupport.«open»`, `SchemeSupport.compose`, `SchemeSupport.baseChange`, `SchemeSupport.projection`, `SchemeSupport.adic`, `SchemeSupport.proper`.
 
-#### Larger coefficients and unbounded complexes for the qcqs support (`L2/coefficient-and-unbounded-extension`)
+*Needs:* §§L2.1, L2.3; EtaleCohomologyFoundations §§G.1–G.3 (general compactifications and coherent refinements); EtaleCohomologyFoundations §§0.7–0.8/F.2.1 (`VanishingCycles.properBaseChange`)/F.3; EnhancedDerivedSheaves §§E1.3–E1.4/E3.4.
+
+#### L2.11 Larger coefficients and unbounded complexes for the qcqs support (`L2/coefficient-and-unbounded-extension`)
 
 The direct image with proper support of `L2/scheme-support-extension` extends to coefficient
 rings killed by an integer invertible on the schemes without any finiteness condition on the
@@ -1357,9 +1358,9 @@ subcategories carry the corresponding amplitude bounds. EnhancedDerivedSheaves
 EtaleCohomologyFoundations §0.8 and §§F.4.2–F.4.3 for the restriction comparisons;
 [BS] §§5–6 for the two realizations and their Rν_* comparison.
 
-*Needs:* `L2/scheme-support-extension`; `L1/scheme-adic-category`; EtaleCohomologyFoundations §§0.8/F.4.2–F.4.3 (`ClassicalAlgebraic.properSupports`, `VanishingCycles.classicalAdicRealization`, `VanishingCycles.etaleProetaleAdicComparison`); EnhancedDerivedSheaves §§E1.3–E1.4/E3.2; EnhancedDerivedSheaves §E2.3; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17; EnhancedDerivedSheaves §E4.5 (`coefficientSystemReconstruction`); EnhancedDerivedSheaves §§E4.2/E4.5 (`regularIdeal_quotients`, `perfectCoefficientChange`); SchemeAndStackFoundations §§0.4/0.23–0.23a.
-
 *Target names:* `SchemeSupport.extendAdic`, `SchemeSupport.restrictUnbounded`, `SchemeSupport.normalizedAdicRestriction`, `coefficientExtension`, `SchemeSupport.upperShriek`, `SchemeSupport.extendAdj`, `SchemeSupport.upperShriekAdic`, `SchemeSupport.extendAdicAdj`.
+
+*Needs:* §L2.10; Layer L1 (`L1/scheme-adic-category`); EtaleCohomologyFoundations §§0.8/F.4.2–F.4.3 (`ClassicalAlgebraic.properSupports`, `VanishingCycles.classicalAdicRealization`, `VanishingCycles.etaleProetaleAdicComparison`); EnhancedDerivedSheaves §§E1.3–E1.4/E3.2; EnhancedDerivedSheaves §E2.3; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17; EnhancedDerivedSheaves §E4.5 (`coefficientSystemReconstruction`); EnhancedDerivedSheaves §§E4.2/E4.5 (`regularIdeal_quotients`, `perfectCoefficientChange`); SchemeAndStackFoundations §§0.4/0.23–0.23a.
 
 #### Examples
 
@@ -1378,7 +1379,7 @@ finiteness hypotheses for 27.1–27.3 and for separated finite-type maps of qcqs
 The analytic input is the change of algebraically closed base field (ECD Theorem 19.5) and
 Huber's comparison theorems.
 
-#### Compatibility with tensor products and pullback (`L3/commutation-and-adjoints-27-1-27-3`)
+#### L3.1 Compatibility with tensor products and pullback (`L3/commutation-and-adjoints-27-1-27-3`)
 
 For a scheme `X` of characteristic `p`, `c_X*` is symmetric monoidal: for the derived tensor
 product with discrete coefficients, and for the completed tensor product with adic
@@ -1399,11 +1400,11 @@ identity and composition coherences inherited from the morphisms of sites.
 
 *Source:* [ECD] Proposition 27.1, p. 163, and its mixed-characteristic version, p. 166.
 
-*Needs:* `L1/comparison-pullback`; `L0/completed-tensor-and-colimits`; EnhancedDerivedSheaves §E4.5 (`isIso_of_isIso_mod`, `perfectCoefficientChange`).
-
 *Target names:* `SchemeComparison.pullbackMonoidal_charP`, `SchemeComparison.pullbackMonoidalAdic_charP`, `SchemeComparison.pullbackCommutes_charP`, `SchemeComparison.pullbackCommutesAdic_charP`, `SchemeComparison.pullbackMonoidal_DVR`, `SchemeComparison.pullbackCommutes_DVR`.
 
-#### Full faithfulness in characteristic `p` (`L3/full-faithfulness-27-2`)
+*Needs:* Layer L1 (`L1/comparison-pullback`, `L1/mixed-characteristic-scheme-diamond`); Layer L0 (`L0/completed-tensor-and-colimits`); EnhancedDerivedSheaves §E4.5 (`isIso_of_isIso_mod`, `perfectCoefficientChange`).
+
+#### L3.2 Full faithfulness in characteristic `p` (`L3/full-faithfulness-27-2`)
 
 For every scheme `X` of characteristic `p`, with no finiteness or noetherian hypothesis, the
 functor
@@ -1429,11 +1430,11 @@ natural restriction maps are isomorphisms; equality of cardinalities would not s
 
 *Source:* [ECD] Proposition 27.2 and its proof, pp. 163–164.
 
-*Needs:* `L1/comparison-pullback`; EnhancedDerivedSheaves §E4.5 (`isIso_of_isIso_mod`, `perfectCoefficientChange`); EtaleCohomologyFoundations §0.6 (`ClassicalCoefficients.constructibleDerivedDescent`); ClassicalAdicEtaleCohomology §11.2 (radius stabilization); ClassicalAdicEtaleCohomology §11.1; `DiamondEtaleCohomology:C6`; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17; EnhancedDerivedSheaves §E2.3; ClassicalAdicEtaleCohomology §11.2 (affine-space exhaustion).
-
 *Target names:* `comparisonUnit_isIso_charP`, `comparisonUnitAdic_isIso_charP`, `fullyFaithful_charP`, `fullyFaithfulAdic_charP`.
 
-#### Internal Hom and the right adjoint (`L3/internal-Hom-right-adjoint`)
+*Needs:* Layer L1 (`L1/comparison-pullback`); EnhancedDerivedSheaves §E4.5 (`isIso_of_isIso_mod`, `perfectCoefficientChange`); EtaleCohomologyFoundations §0.6 (`ClassicalCoefficients.constructibleDerivedDescent`); ClassicalAdicEtaleCohomology §11.2 (radius stabilization); ClassicalAdicEtaleCohomology §11.1; `DiamondEtaleCohomology:C6`; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17; EnhancedDerivedSheaves §E2.3; ClassicalAdicEtaleCohomology §11.2 (affine-space exhaustion).
+
+#### L3.3 Internal Hom and the right adjoint (`L3/internal-Hom-right-adjoint`)
 
 For `A ∈ D_ét(X, Λ)` and `B ∈ D_ét(X◇, Λ)` there is a natural isomorphism
 
@@ -1450,11 +1451,11 @@ under the tensor–Hom adjunctions; check it on mapping objects and after reduct
 
 *Source:* [ECD] Proposition 27.3(i), p. 165.
 
-*Needs:* `L3/commutation-and-adjoints-27-1-27-3`; EnhancedDerivedSheaves §§E1.3–E1.4; EnhancedDerivedSheaves §E3.2.
-
 *Target names:* `internalHomComparison_charP`, `internalHomComparisonAdic_charP`, `internalHomComparison_DVR`, `internalHomComparisonAdic_DVR`.
 
-#### Direct images and the right adjoint (`L3/pushforward-right-adjoint`)
+*Needs:* §L3.1; Layer L1 (`L1/comparison-pullback`); EnhancedDerivedSheaves §§E1.3–E1.4; EnhancedDerivedSheaves §E3.2.
+
+#### L3.4 Direct images and the right adjoint (`L3/pushforward-right-adjoint`)
 
 For a morphism `f : Y → X` in either comparison setting,
 
@@ -1474,11 +1475,11 @@ the isomorphism of left adjoints by `CategoryTheory.conjugateIsoEquiv`.
 
 *Source:* [ECD] Proposition 27.3(ii), p. 165.
 
-*Needs:* `L3/commutation-and-adjoints-27-1-27-3`; `L3/internal-Hom-right-adjoint`; Mathlib `CategoryTheory.conjugateIsoEquiv`.
-
 *Target names:* `SchemeComparison.pushforwardRightAdjoint_charP`, `SchemeComparison.pushforwardRightAdjointAdic_charP`, `SchemeComparison.pushforwardRightAdjoint_DVR`, `SchemeComparison.pushforwardRightAdjointAdic_DVR`.
 
-#### Proper support in characteristic `p` (`L3/rf-shriek-comparison-27-4`)
+*Needs:* §§L3.1, L3.3; Mathlib `CategoryTheory.conjugateIsoEquiv`.
+
+#### L3.5 Proper support in characteristic `p` (`L3/rf-shriek-comparison-27-4`)
 
 Let `f : Y → X` be a separated morphism of finite type between quasi-compact quasi-separated
 schemes of characteristic `p`, or the perfection of such a morphism. Then `f◇` is compactifiable,
@@ -1505,9 +1506,9 @@ mates.
 
 *Source:* [ECD] Proposition 27.4 and its proof, p. 165.
 
-*Needs:* EtaleCohomologyFoundations §G.2 (`nagataCompactification`); `L2/scheme-support-extension`; EtaleCohomologyFoundations §0.6 (`ClassicalCoefficients.constructibleDerivedDescent`); `L3/full-faithfulness-27-2`; `L0/six-operations-for-adic-coefficients`; ClassicalAdicEtaleCohomology §8.2; `DiamondEtaleCohomology:C6`; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17; Mathlib `CategoryTheory.conjugateIsoEquiv`; `DiamondsAndVStacks:D6/etale-site-comparison`; `DiamondSixOperations:S0`; `L1/char-p-scheme-diamond-and-comparison-functor`; SchemeAndStackFoundations §§0.4/0.23–0.23a.
-
 *Target names:* `SchemeDiamond.charPSupportData`, `properSupportComparison_charP`, `properSupportComparisonAdic_charP`, `properPushforwardComparison_charP`, `upperShriekComparison_charP`, `upperShriekComparisonAdic_charP`.
+
+*Needs:* §§L2.10, L3.2; Layer L0 (`L0/six-operations-for-adic-coefficients`); Layer L1 (`L1/char-p-scheme-diamond-and-comparison-functor`, `L1/comparison-pullback`); EtaleCohomologyFoundations §G.2 (`nagataCompactification`); EtaleCohomologyFoundations §0.6 (`ClassicalCoefficients.constructibleDerivedDescent`); ClassicalAdicEtaleCohomology §8.2; `DiamondEtaleCohomology:C6`; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17; Mathlib `CategoryTheory.conjugateIsoEquiv`; `DiamondsAndVStacks:D6/etale-site-comparison`; `DiamondSixOperations:S0`; SchemeAndStackFoundations §§0.4/0.23–0.23a.
 
 #### Examples
 
@@ -1524,7 +1525,7 @@ L0–L2; ClassicalAdicEtaleCohomology §§8.2/11.1–11.2; DiamondEtaleCohomolog
 Over `O` the base `Spd O` is not analytic, so the comparison is detected on an analytic test
 space whose diamond covers `Spd O` and is cohomologically smooth over it.
 
-#### The analytic test space over `O` (`L4/analytic-test-space`)
+#### L4.1 The analytic test space over `O` (`L4/analytic-test-space`)
 
 Let `O` be as in §2.4, with uniformiser `π`. Give `O[[x]]` the `(π, x)`-adic topology and let
 `T = {x ≠ 0} ⊂ Spa(O[[x]], O[[x]])`, with its structure map to `Spa(O, O)`. Then:
@@ -1584,11 +1585,11 @@ below test the locus separately from the construction of its adic structure.
 
 *Source:* [ECD] proof of Proposition 27.5, p. 166, with the base change to perfectoid test objects explained in §7.
 
-*Needs:* `L1/mixed-characteristic-scheme-diamond`; Tau Ceti `TauCeti.ValuationSpectrum.spa`; `DiamondsAndVStacks:D6/gluing-and-the-diamond-functor`; `AdicSpacesPartII:R1/scheme-fibre-product-analytification`; `AdicSpacesPartIII:R2/noetherian-formal-scheme-as-adic-space`; `DiamondSixOperations:S4`; `DiamondSixOperations:S5`.
-
 *Target names:* `DVRTestSpace.mk`, `DVRTestSpace.analytic`, `DVRTestSpace.diamondCover`, `DVRTestSpace.conservative`, `DVRTestSpace.fibreProduct`.
 
-#### Proper support over `O` (`L4/proper-support-comparison-27-5`)
+*Needs:* Layer L1 (`L1/mixed-characteristic-scheme-diamond`); Tau Ceti `TauCeti.ValuationSpectrum.spa`; `DiamondsAndVStacks:D6/gluing-and-the-diamond-functor`; `AdicSpacesPartII:R1/scheme-fibre-product-analytification`; `AdicSpacesPartIII:R2/noetherian-formal-scheme-as-adic-space`; `DiamondSixOperations:S4`; `DiamondSixOperations:S5`.
+
+#### L4.2 Proper support over `O` (`L4/proper-support-comparison-27-5`)
 
 Let `f : Y → X` be a separated morphism between schemes of finite type over `O` (global finite
 type, not only locally). Then `f◇` is compactifiable, representable in locally spatial diamonds
@@ -1613,9 +1614,9 @@ coefficients by reduction and for the right adjoints by mates.
 
 *Source:* [ECD] Proposition 27.5 and its proof, p. 166.
 
-*Needs:* `L1/mixed-characteristic-scheme-diamond`; `L1/comparison-pullback`; `L4/analytic-test-space`; `L2/scheme-support-extension`; `L0/six-operations-for-adic-coefficients`; ClassicalAdicEtaleCohomology §8.2; `DiamondEtaleCohomology:C3`; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17; `DiamondsAndVStacks:D6/etale-site-comparison`; `DiamondSixOperations:S0`.
-
 *Target names:* `SchemeDiamond.overDVRSupportData`, `properSupportComparison_DVR`, `properSupportComparisonAdic_DVR`, `properPushforwardComparison_DVR`, `upperShriekComparison_DVR`, `upperShriekComparisonAdic_DVR`.
+
+*Needs:* §§L2.10, L4.1; Layer L0 (`L0/six-operations-for-adic-coefficients`); Layer L1 (`L1/mixed-characteristic-scheme-diamond`, `L1/comparison-pullback`); ClassicalAdicEtaleCohomology §8.2; `DiamondEtaleCohomology:C3`; EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3; SchemeAndStackFoundations §2.17; `DiamondsAndVStacks:D6/etale-site-comparison`; `DiamondSixOperations:S0`.
 
 #### Examples
 
@@ -1634,7 +1635,7 @@ finite field extensions, descent of the comparison along proper hypercovers, and
 comparison of direct images along a normal-crossing boundary. The regular-model and semistable
 alteration theorems are imported.
 
-#### Smooth alteration pairs over finite field extensions (`L5/smooth-alteration-pairs`)
+#### L5.1 Smooth alteration pairs over finite field extensions (`L5/smooth-alteration-pairs`)
 
 For any field F, integral separated finite-type F-scheme X and proper closed subset Z of X,
 construct a finite extension `F'/F`, an alteration `φ : X₁ → X`, and an open immersion
@@ -1666,11 +1667,11 @@ smooth; regularity over an imperfect field alone does not imply these hypotheses
 
 *Source:* [dJ] Theorem 4.1, Remark 4.2 and §4.5, p. 66.
 
-*Needs:* SchemeAndStackFoundations §4.19 (`alteration_theorem`), §§4.16–4.17 (alterations and strict normal crossings), and §0.9 (finite-presentation descent).
-
 *Target names:* `smoothAlterationPair`.
 
-#### Descent along proper hypercovers by alterations (`L5/alteration-hypercover-descent`)
+*Needs:* SchemeAndStackFoundations §4.19 (`alteration_theorem`), §§4.16–4.17 (alterations and strict normal crossings), and §0.9 (finite-presentation descent).
+
+#### L5.2 Descent along proper hypercovers by alterations (`L5/alteration-hypercover-descent`)
 
 Let `Λ` be a finite ring killed by an integer prime to `p`. For a scheme of finite type over a
 field or over `O`, with the open subscheme whose direct image is being compared, build a proper
@@ -1705,11 +1706,11 @@ identifies the two augmentations, so the comparison is detected on the hypercove
 
 *Source:* [ECD] proof of Proposition 27.6, p. 166 (the reduction by alterations, whose descent step is not written there; §7); Stacks Tags 0DHM/0DHP.
 
-*Needs:* `L5/smooth-alteration-pairs` (`smoothAlterationPair`, retaining the finite field extension and smooth boundary strata); SchemeAndStackFoundations §2.16 (`proper_hypercover_descent`) and §§4.16–4.20 (`alteration_theorem` for regular projective models and the semistable trait alteration); EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3 (proper base change); SchemeAndStackFoundations §2.17; `L4/proper-support-comparison-27-5`; EnhancedDerivedSheaves §§E1.3–E1.4/E2.6/E3.4.
-
 *Target names:* `alterationHypercoverDescent`, `alterationHypercover_detectsUnit`.
 
-#### The comparison along a normal-crossing boundary (`L5/normal-crossing-local-comparison`)
+*Needs:* §L5.1 (`smoothAlterationPair`, retaining the finite field extension and smooth boundary strata); §L4.2; Layer L1 (`L1/comparison-pullback`); SchemeAndStackFoundations §2.16 (`proper_hypercover_descent`) and §§4.16–4.20 (`alteration_theorem` for regular projective models and the semistable trait alteration); EtaleCohomologyFoundations §§F.0.1/0.8/F.2.1/F.3 (proper base change); SchemeAndStackFoundations §2.17; EnhancedDerivedSheaves §§E1.3–E1.4/E2.6/E3.4.
+
+#### L5.3 The comparison along a normal-crossing boundary (`L5/normal-crossing-local-comparison`)
 
 Let `F` be a finite extension of the residue field `k` of `O` or of its fraction field `K`, let `X`
 be smooth over `F`, `D ⊂ X` a strict normal-crossing divisor with smooth strata, and
@@ -1747,9 +1748,9 @@ and `L5/alteration-hypercover-descent`.
 
 *Source:* [ECD] proof of Proposition 27.6, pp. 166–167 (the local calculation is asserted there without detail; §7).
 
-*Needs:* `L5/smooth-alteration-pairs` (`smoothAlterationPair`, smooth ambient and boundary strata over the retained finite extension); `L5/alteration-hypercover-descent`; `L4/analytic-test-space`; EtaleCohomologyFoundations §0.10 (`ClassicalAlgebraic.smoothBoundaryPurity`); EtaleCohomologyFoundations §F.6 (`VanishingCycles.smoothPairGysin`); EtaleCohomologyFoundations §0.9 (`ClassicalAlgebraic.cycleClasses`); EtaleCohomologyFoundations §§0.7/0.10/F.6; ClassicalAdicEtaleCohomology §10.4; ClassicalAdicEtaleCohomology §§8.2/11.1–11.2; SchemeAndStackFoundations §§4.16–4.20 (`alteration_theorem` for regular projective models and the semistable trait alteration).
-
 *Target names:* `normalCrossingComparison`, `normalCrossingStalks`.
+
+*Needs:* §L5.1 (`smoothAlterationPair`, smooth ambient and boundary strata over the retained finite extension); §§L4.1, L5.2; Layer L1 (`L1/comparison-pullback`); EtaleCohomologyFoundations §0.10 (`ClassicalAlgebraic.smoothBoundaryPurity`); EtaleCohomologyFoundations §F.6 (`VanishingCycles.smoothPairGysin`); EtaleCohomologyFoundations §0.9 (`ClassicalAlgebraic.cycleClasses`); EtaleCohomologyFoundations §§0.7/0.10/F.6; ClassicalAdicEtaleCohomology §10.4; ClassicalAdicEtaleCohomology §§8.2/11.1–11.2; SchemeAndStackFoundations §§4.16–4.20 (`alteration_theorem` for regular projective models and the semistable trait alteration).
 
 #### Examples
 

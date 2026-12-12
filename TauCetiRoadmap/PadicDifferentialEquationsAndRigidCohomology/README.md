@@ -10883,7 +10883,7 @@ The API:
 
 - For `Z(A) = (A ×_S A^∨)^4`, the relative dimension is `8·dim(A)`, fibrewise over `S` and compatibly with every base change.
 
-*Needs:* AbelianSchemesAndArithmeticModuli §A1.1 *Products, base change and relative dimension*; §A2.2 *The dual abelian scheme and the Poincaré bundle*; §A3.3 *Quotients by finite locally free subgroups*; §A3.6 *Theta groups and polarized descent*; §A3.11 *Principally polarized quotients and spreading* (field quotient input); Mathlib `Nat.sum_four_squares`.
+*Needs:* AbelianSchemesAndArithmeticModuli §A1.1 *Products, base change and relative dimension*; AbelianSchemesAndArithmeticModuli §A2.2 *The dual abelian scheme and the Poincaré bundle*; AbelianSchemesAndArithmeticModuli §A3.3 *Quotients by finite locally free subgroups*; AbelianSchemesAndArithmeticModuli §A3.6 *Theta groups and polarized descent*; AbelianSchemesAndArithmeticModuli §A3.11 *Principally polarized quotients and spreading* (field quotient input); Mathlib `Nat.sum_four_squares`.
 
 **Checks.**
 
@@ -13536,7 +13536,7 @@ The extraction theorem itself is `degreeFactorExtraction` of DeligneWeightsAndPu
 
 *Proof sketch.*
 
-1. Supersingular iff `p |` a is TauCetiRoadmap EllipticCurves Layer 3.
+1. Supersingular iff `p |` a is TauCetiRoadmap EllipticCurves §3.3.
 2. For supersingular `E`, some power `π^m` of the Frobenius endomorphism is a power of `p` times a root of unity in `End(E)` (Deuring), so both eigenvalues of `π` have valuation `f/2`; equivalently Waterhouse's classification gives the listed values of `a²`.
 3. The root valuations of `T² − aT + q` then follow from §RD.1.60.
 
@@ -14386,7 +14386,7 @@ Each item below is used as stated; the targets that use it are listed after it.
 - AdicSpaces: adic spectra, rational subsets and the analytic vocabulary on which AdicSpacesPartII builds; used throughout Layers RD.3–RD.5 through AdicSpacesPartII.
 - LocalFieldsRamification, Layers 3–4: finite and absolute lower/upper ramification, Herbrand functions, subgroup and quotient compatibility, upper numbering on open subgroups, invariance under completed maximal unramified base change and the full Hasse–Arf theorem over complete discretely valued fields with any perfect residue field. The finite lower groups use `Ideal.ramificationGroup` and the real-indexed `TauCeti.IsLocalRing.ramificationGroupReal`; on finite residue fields this package agrees with the pinned Tau Ceti declarations listed above. ArithmeticGaloisRepresentations Layer 3 supplies representation breaks and conductors on this filtration, and §RD.2.45 extends their coefficient domain.
 - AlgebraicCurves, Layer 9: Kähler differentials of a function field are identified with Weil differentials compatibly with residues; regular differentials have dimension `g` and principal parts at the missing points of an affine curve have one-dimensional cokernel (residue theorem). Used in the index computation for affine curves (§RD.5.25).
-- EllipticCurves, Layer 3: an elliptic curve over `𝔽_q` is supersingular if and only if `p` divides its Frobenius trace. Used in §RD.7.11.
+- EllipticCurves, §3.3: an elliptic curve over `𝔽_q` is supersingular if and only if `p` divides its Frobenius trace. Used in §RD.7.11.
 - JacobianChallenge, Layer F: the Jacobian of a smooth proper geometrically connected curve with a rational point after a finite extension, the Abel–Jacobi map and its universal property for maps to abelian varieties. Used in §RD.6.62.
 - FormalLaurentPuiseux §L3: formal Laurent residues, their coordinate formula and coefficient duality; the Robba LF duality of RD.5.45 has two-sided analytic tails and a different topology.
 - CompactOperators §§1.2–1.5 and §3.2: principal-minor Fredholm coefficients, cyclicity, (Pr)-module determinants and nonzero generalized eigenspaces. Used in RD.6.5, RD.6.7 and RD.6.16–RD.6.17.

@@ -393,7 +393,7 @@ leaves it unchanged.
 - For odd ell, the residual cyclotomic character is unramified away from ell, so its prime-to-ell conductor is 1 although it ramifies at ell. This tests exclusion of the coefficient prime.
 - A nontrivial tame unipotent inertia action on a residual plane has a one-dimensional fixed space and Sw=0, giving exponent 1; the semisimplification of that inertia action has exponent 0 and cannot replace it.
 
-Consume EllipticCurves Layer 8's semistable algorithmic–Artin comparison
+Consume EllipticCurves §8.4's semistable algorithmic–Artin comparison
 and NeronModelsAndSemistableAbelianVarieties §§5.3g–5.3h's conductor values,
 wild bounds and actual-torsion residual-discriminant formula. Verify their
 local hypotheses on both progression Frey families, then specialize them to
@@ -432,7 +432,7 @@ and Theorem 4, pp. 359–360; Lemmas 3.3, 3.5, pp. 362–363.)
 - N=1 with g₀⁺(1)=0 gives F_K(1)=1, G_K(1)=4 and H_K(1)=4; replacing the maximum by the first term loses the dyadic constraint.
 - N=11 with g₀⁺(11)=1 gives μ(11)=12, μ(44)=72 and H_K(11)=169; replacing the newspace by a Γ₁ space changes this value.
 
-*Needs:* EllipticCurves Layers 2–4 and Layer 8’s semistable conductor comparison; NeronModelsAndSemistableAbelianVarieties §§5.3g–5.3h; EllipticCurveModularity R29.3, R29.4 and R29.6; SerreWeightAndLevelOptimisation §§6.1–6.3; AutomorphicGaloisRepresentations §1.5; EtaleCohomologyFoundations §F.4.0; ArithmeticGaloisRepresentations §1.9 and §§3.1–3.3; WeightsInEtaleCohomology R34.5–R34.6; ModularForms Layers 2–4, 8 and 10; EllipticCurveModularityPartII §§1.4–1.8, 2.2, 4.7 and 5.4–5.5 (EC.0–EC.4); Tau Ceti `TauCeti.inertiaSubgroup`, `TauCeti.wildInertiaSubgroup`, `TauCeti.LocalFieldsRamification.lowerRamificationGroup` and `TauCeti.LocalFieldsRamification.upperRamificationGroup`; §0.9's prime estimates only for the later progression level bounds.
+*Needs:* EllipticCurves Layers 2–4 and EllipticCurves §8.4 (semistable conductor comparison); NeronModelsAndSemistableAbelianVarieties §§5.3g–5.3h; EllipticCurveModularity R29.3, R29.4 and R29.6; SerreWeightAndLevelOptimisation §§6.1–6.3; AutomorphicGaloisRepresentations §1.5; EtaleCohomologyFoundations §F.4.0; ArithmeticGaloisRepresentations §1.9 and §§3.1–3.3; WeightsInEtaleCohomology R34.5–R34.6; ModularForms Layers 2–4, 8 and 10; EllipticCurveModularityPartII §§1.4–1.8, 2.2, 4.7 and 5.4–5.5 (EC.0–EC.4); Tau Ceti `TauCeti.inertiaSubgroup`, `TauCeti.wildInertiaSubgroup`, `TauCeti.LocalFieldsRamification.lowerRamificationGroup` and `TauCeti.LocalFieldsRamification.upperRamificationGroup`; §0.9's prime estimates only for the later progression level bounds.
 
 ### 1.2 Progression Frey specialization
 
@@ -720,7 +720,7 @@ consumed from ImaginaryQuadraticClassNumber H3.1. These statements concern
 actual torsion representations. (BS20, §6, final Case-II argument and
 the rational-isogeny surjectivity result cited there, p. 373, and its cited Lemos theorem.)
 
-*Needs:* ModularCurves §4C; EllipticLegendreCharacterInterfaces §§0.1–0.6, 0.8–0.10, 1.2, 1.4–1.5, 2.1, 2.3, 2.5–2.8, 3.1, 3.7, 4.1, 5.1–5.2; Tau Ceti `WeierstrassCurve.quadraticTwistOf` and its point-equivariance comparison; EllipticCurves Layers 2–5 and Layer 6, the `x − θ` Kummer map and its kernel 2E(K); EllipticCurveModularityPartII §6.18 (EC.5); §1.1's modular comparison interfaces; ClassicalArithmeticCompletion §1.51; ImaginaryQuadraticClassNumber H3.1.
+*Needs:* ModularCurves §3.5; EllipticLegendreCharacterInterfaces §§0.1–0.6, 0.8–0.10, 1.2, 1.4–1.5, 2.1, 2.3, 2.5–2.8, 3.1, 3.7, 4.1, 5.1–5.2; Tau Ceti `WeierstrassCurve.quadraticTwistOf` and its point-equivariance comparison; EllipticCurves Layers 2–5 and Layer 6, the `x − θ` Kummer map and its kernel 2E(K); EllipticCurveModularityPartII §6.18 (EC.5); §1.1's modular comparison interfaces; ClassicalArithmeticCompletion §1.51; ImaginaryQuadraticClassNumber §3.1.
 
 ### 2.2 Legendre case partition
 
@@ -782,7 +782,7 @@ Under H, the native elliptic curve E_a is not CM, for every a in A(k). Its j-inv
 
 Import algebraic integrality of CM j-values and deduce integer j for rational j. At an odd divisor of abc the numerator is a unit, contradicting integrality. Classify the elementary signed powers-of-two relation and use gcd(n,d)=1 and index bounds. The contradiction uses a prime p>3 in the half interval, which Bertrand's postulate at ⌊k/2⌋ supplies for k≥8.
 
-*Needs:* §1.3 — first-family invariants and odd local properties; §1.9 — half-interval primes divide the difference; ImaginaryQuadraticClassNumber H3.1; Mathlib `Nat.exists_prime_lt_and_le_two_mul`; Mathlib `WeierstrassCurve.j`.
+*Needs:* §1.3 — first-family invariants and odd local properties; §1.9 — half-interval primes divide the difference; ImaginaryQuadraticClassNumber §3.1; Mathlib `Nat.exists_prime_lt_and_le_two_mul`; Mathlib `WeierstrassCurve.j`.
 
 ([BS20], §6 final Case-II proof, p. 373.)
 
@@ -1734,7 +1734,7 @@ exactly at some bad reduction). Over ℚ the norm of this ideal is the conductor
 M of the Conventions: the Ogg exponent equals the conductor exponent f(E) by
 Ogg's formula in every residue characteristic, which is
 NeronModelsAndSemistableAbelianVarieties §5.3e; the pinned declaration makes
-no such identification, and EllipticCurves Layer 8 compares the two only at
+no such identification, and EllipticCurves §8.4 compares the two only at
 semistable primes. Use `WeierstrassCurve.minimalDiscriminantIdeal` in
 `TauCeti/AlgebraicGeometry/EllipticCurve/MinimalModel/DiscriminantIdeal.lean`,
 the ideal whose exponent at each height-one prime is the local minimal

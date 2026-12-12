@@ -273,7 +273,7 @@ Use `ClassicalAlgebraic.IsUniversallyLocallyAcyclic` and `ClassicalAlgebraic.rel
 
 Construct the extension by descent of the perfect-constructible data and comparison maps to finitely generated `ℤ/n`-subalgebras, decomposition into prime-power coefficient factors, and descent over qcqs scheme charts. Prove independence of these presentations, compatibility with derived scalar extension and agreement with the supplied interface on its domain. Universal strict-local acyclicity is tested within the finite-Tor range; bounded constructibility alone does not imply it is a kernel adjoint. The analytification comparison is the next target.
 
-*Needs:* ClassicalAdicEtaleCohomology §5.6 (`ClassicalAlgebraic.IsUniversallyLocallyAcyclic`, `ClassicalAlgebraic.relativeDuality`), `EtaleCohomologyFoundations F.2 and F.5–F.6`, EnhancedDerivedSheaves §§E1.4 and E2.6.
+*Needs:* ClassicalAdicEtaleCohomology §5.6 (`ClassicalAlgebraic.IsUniversallyLocallyAcyclic`, `ClassicalAlgebraic.relativeDuality`), `EtaleCohomologyFoundations F.2.1–F.2.7 and F.5–F.6`, EnhancedDerivedSheaves §§E1.4 and E2.6.
 
 **Checks.**
 
@@ -380,7 +380,7 @@ On perfectoid spaces of characteristic `p`, the v-sheaves `B=O⁺` and `A¹=O` a
 
 Throughout this target, in IV.3.3 the base is the point, on perfectoid spaces of characteristic `p`; `E` is a nonarchimedean local field. In IV.3.4, `f` is a smooth morphism of analytic adic spaces over `ℤ_p`. In IV.3.8, `S` is a perfectoid space and `[E_1→E_0]` a map of vector bundles on `X_S` with `E_0` everywhere of positive and `E_1` everywhere of negative Harder–Narasimhan slopes. (FS, Propositions IV.3.3 and IV.3.8; Corollary IV.3.4, pp.131–133; used in the proof of Lemma IV.4.28, pp.147–148.)
 
-*Needs:* [VS1/formal-smoothness](#formal-smoothness-of-v-stacks), [VS1/formal-smoothness-calculus](#formal-smoothness-and-local-sections), RelativeFarguesFontaine §3.1, RelativeFarguesFontaine §§3.1–3.4, VectorBundlesAndIsocrystals Layer 2, “Slope-sensitive cohomology of standard bundles”, VectorBundlesAndIsocrystals Layer 3, “Global generation and vanishing after positive twists”, VectorBundlesAndIsocrystals Layer 5, “Banach–Colmez section and hypercohomology sheaves” and “Two-term Banach–Colmez geometry”, VectorBundlesAndIsocrystals Layer 5, “Étale positive-slope presentations”, VectorBundlesAndIsocrystals Layer 6, “Slope-dependent cohomology vanishing”, AdicSpacesPartII §§R0.16 and R0.17 (analytic smoothness and its local structure); VS1.3, sousperfectoid geometry.
+*Needs:* [VS1/formal-smoothness](#formal-smoothness-of-v-stacks), [VS1/formal-smoothness-calculus](#formal-smoothness-and-local-sections), RelativeFarguesFontaine §3.1, RelativeFarguesFontaine §§3.1–3.4, VectorBundlesAndIsocrystals Layer 2, “Slope-sensitive cohomology of standard bundles”, VectorBundlesAndIsocrystals §3.1, “Global generation and vanishing after positive twists”, VectorBundlesAndIsocrystals Layer 5, “Banach–Colmez section and hypercohomology sheaves” and “Two-term Banach–Colmez geometry”, VectorBundlesAndIsocrystals Layer 5, “Étale positive-slope presentations”, VectorBundlesAndIsocrystals §6.1, “Slope-dependent cohomology vanishing”, AdicSpacesPartII §§R0.16 and R0.17 (analytic smoothness and its local structure); VS1.3, sousperfectoid geometry.
 
 #### Relative section spaces and positive tangent locus
 
@@ -388,7 +388,7 @@ For perfectoid `S/𝔽_q` and a smooth sousperfectoid map `Z→X_S` over the rel
 
 Throughout this target, `S` is a perfectoid space over `𝔽_q`. `Z→X_S` is a smooth map of sous-perfectoid adic spaces. Locally on `S`, `Z` admits a Zariski closed immersion into an open subset of the adic projective space over `X_S`. (FS, Proposition II.3.4(iii), p.79; IV.4 preamble, p.133–134; Definition IV.4.1; Theorem IV.4.2; Remark IV.4.6; Example IV.4.7, pp.134–135; Definition IV.4.20, p.141.)
 
-*Needs:* RelativeFarguesFontaine §§4.3–4.7, RelativeFarguesFontaine §§2.1–2.4 and 5.2–5.4; VectorBundlesAndIsocrystals Layer 3, “Global generation and vanishing after positive twists” and “Global Proj map and compatible schematic twists”, VectorBundlesAndIsocrystals Layer 2, “Finite locally free bundles on the curve”, VectorBundlesAndIsocrystals Layer 2, “Two-term Frobenius complex for curve cohomology”, VectorBundlesAndIsocrystals Layer 2, “V-descent of bundles and their derived cohomology”, VectorBundlesAndIsocrystals Layer 2, “Rank, determinant degree and rational slope”, VectorBundlesAndIsocrystals Layer 2, “Harder–Narasimhan filtration of geometric bundles”, VectorBundlesAndIsocrystals Layer 5, “Banach–Colmez section and hypercohomology sheaves” and “Two-term Banach–Colmez geometry”, VectorBundlesAndIsocrystals Layer 5, “Small-slope resolutions of positive bundles”, VectorBundlesAndIsocrystals Layer 6, “Slope-dependent cohomology vanishing”, VS1.3, sousperfectoid geometry, [VS1/formal-smoothness](#formal-smoothness-of-v-stacks).
+*Needs:* RelativeFarguesFontaine §§4.3–4.7, RelativeFarguesFontaine §§2.1–2.4 and 5.2–5.4; VectorBundlesAndIsocrystals §3.1, “Global generation and vanishing after positive twists” and “Global Proj map and compatible schematic twists”, VectorBundlesAndIsocrystals Layer 2, “Finite locally free bundles on the curve”, VectorBundlesAndIsocrystals Layer 2, “Two-term Frobenius complex for curve cohomology”, VectorBundlesAndIsocrystals Layer 2, “V-descent of bundles and their derived cohomology”, VectorBundlesAndIsocrystals Layer 2, “Rank, determinant degree and rational slope”, VectorBundlesAndIsocrystals Layer 2, “Harder–Narasimhan filtration of geometric bundles”, VectorBundlesAndIsocrystals Layer 5, “Banach–Colmez section and hypercohomology sheaves” and “Two-term Banach–Colmez geometry”, VectorBundlesAndIsocrystals Layer 5, “Small-slope resolutions of positive bundles”, VectorBundlesAndIsocrystals §6.1, “Slope-dependent cohomology vanishing”, VS1.3, sousperfectoid geometry, [VS1/formal-smoothness](#formal-smoothness-of-v-stacks).
 
 #### Jacobian criterion for cohomological smoothness
 
@@ -410,7 +410,7 @@ The API has the following interfaces, with the hypotheses of the definitions abo
 - Two `T`-points agree iff their sections agree as maps over `X_T`.
 - Pullback along `T′→T` pulls back sections, and obeys identity/composition.
 - Membership in `M_Z^sm` is precisely strict positivity of every geometric pulled-back tangent bundle.
-- The candidate cohomology is `RΓ(X_T,s*T_Z/X_S)` and the normal-cone zero-section fibre is `BC(s*T_Z/X_S)`. Positive slopes give `H¹=0` at geometric sections and, étale locally on a family’s perfectoid parameter base, on every affinoid perfectoid test over that cover (VectorBundlesAndIsocrystals Layer 6, “Slope-dependent cohomology vanishing”). They do not assert global vanishing for arbitrary perfectoid tests.
+- The candidate cohomology is `RΓ(X_T,s*T_Z/X_S)` and the normal-cone zero-section fibre is `BC(s*T_Z/X_S)`. Positive slopes give `H¹=0` at geometric sections and, étale locally on a family’s perfectoid parameter base, on every affinoid perfectoid test over that cover (VectorBundlesAndIsocrystals §6.1, “Slope-dependent cohomology vanishing”). They do not assert global vanishing for arbitrary perfectoid tests.
 - Sections of a vector bundle `V` give the existing `BC(V)`, not a new bundle-cohomology construction.
 - For the Quot example a surjection `E→F` is in the smooth locus when `max slope(ker)<min slope(F)`, because its tangent is `Hom(ker,F)`.
 
@@ -485,7 +485,7 @@ For `E` a nonarchimedean local field and `C0` an algebraically closed characteri
 
 Throughout this target, `E` is a nonarchimedean local field; `C_0` is an algebraically closed nonarchimedean field of characteristic `p` over `k`. The printed lemma is for `E=ℚ_p`; the `E`-generality rests on the supplier's finite étale theorem for the curve of `E`. (SW, Lemma 16.3.2 and the paragraph after it, p.144; Theorem 13.5.7, p.114; FS, Proof of Proposition IV.7.3, p.166.)
 
-*Needs:* VectorBundlesAndIsocrystals Layer 4, “Geometric simple connectivity via finite étale algebras”, DiamondsAndVStacks §D5.3 (*limits-and-finite-stage-comparisons*), DiamondsAndVStacks §D6.5 (*etale-site-comparison*), RelativeFarguesFontaine §§4.3–4.7, [VS1/divisor-weil-map](#the-divisor-to-weil-classifying-map).
+*Needs:* VectorBundlesAndIsocrystals §4.3, “Geometric simple connectivity via finite étale algebras”, DiamondsAndVStacks §D5.3 (*limits-and-finite-stage-comparisons*), DiamondsAndVStacks §D6.5 (*etale-site-comparison*), RelativeFarguesFontaine §§4.3–4.7, [VS1/divisor-weil-map](#the-divisor-to-weil-classifying-map).
 
 #### Fully faithful divisor descent
 
@@ -925,7 +925,7 @@ For `Λ=lim_n ℤ/n` over a specified system of integers prime to `p` and eligib
 
 Throughout this target, `Λ` is a quotient of `Ẑ^p` of the form `lim_n ℤ/n` over a set of integers prime to `p`. `f:X→S` is a compactifiable map of small v-stacks, representable in locally spatial diamonds, with locally finite dim.trg; proper and representable in spatial diamonds with dim.trg finite for VII.5.3–VII.5.4. `A∈D_ULA(X/S,Λ)` has bounded Tor-amplitude. (FS, VII.5, Propositions VII.5.2–VII.5.3; Corollary VII.5.4, pp.264–268.)
 
-*Needs:* [VS2/torsion-solid-comparisons](#torsion-embeddings-into-solid-categories), [VS2/relative-solid-homology](#relative-solid-homology), [VS1/ula-dualizability-criterion](#ula-as-a-kernel-adjoint), [VS3/solid-kernel-category](#solid-cohomological-kernels), `AdicCoefficientsAndComparisons L0/adic-coefficient-limit`, [VS1/perfect-rhom-and-la-characterisation](#perfect-internal-hom-and-local-acyclicity).
+*Needs:* [VS2/torsion-solid-comparisons](#torsion-embeddings-into-solid-categories), [VS2/relative-solid-homology](#relative-solid-homology), [VS1/ula-dualizability-criterion](#ula-as-a-kernel-adjoint), [VS3/solid-kernel-category](#solid-cohomological-kernels), AdicCoefficientsAndComparisons §L0.2 (`L0/adic-coefficient-limit`), [VS1/perfect-rhom-and-la-characterisation](#perfect-internal-hom-and-local-acyclicity).
 
 #### Solid embedding of constructible coefficients
 
@@ -945,7 +945,7 @@ For an Artin v-stack `X` and the relative-discrete coefficient `Λ` of the conve
 
 Throughout this target, `X` is an Artin v-stack. `ℓ≠p`; `Λ=ℤ_ℓ⊗_(ℤ_ℓ,disc)Λ_disc` for a discrete `ℤ_ℓ-algebra Λ_disc` (this includes `ℚ_ℓ-algebras`). (FS, Definition VII.6.1; Proposition VII.6.2, pp.268–269.)
 
-*Needs:* [VS0/artin-v-stack-definition](#artin-v-stacks), [VS2/relative-solid-homology](#relative-solid-homology), [VS2/solid-four-operations](#four-operations-for-solid-sheaves), EnhancedDerivedSheaves §§E0.4 and E5:abstract.4, `AdicCoefficientsAndComparisons L0/adic-coefficient-limit`.
+*Needs:* [VS0/artin-v-stack-definition](#artin-v-stacks), [VS2/relative-solid-homology](#relative-solid-homology), [VS2/solid-four-operations](#four-operations-for-solid-sheaves), EnhancedDerivedSheaves §§E0.4 and E5:abstract.4, AdicCoefficientsAndComparisons §L0.2 (`L0/adic-coefficient-limit`).
 
 #### Lisse adjoints and operations
 
@@ -989,7 +989,7 @@ For any condensed ring `A` with underlying `A(point)`, derived relative-discrete
 
 Throughout this target, `X` is an Artin v-stack; `C` is a complete algebraically closed nonarchimedean field. `ℓ≠p`; `Λ=ℤ_ℓ⊗_(ℤ_ℓ,disc)Λ_disc` for a discrete `ℤ_ℓ-algebra Λ_disc` (this includes `ℚ_ℓ-algebras`). For VII.6.6, `Λ` is killed by a power of `ℓ`. (FS, Propositions VII.6.4–VII.6.6, pp.269–270.)
 
-*Needs:* [VS3/lisse-category-definition](#lisse-coefficient-categories), [VS2/torsion-solid-comparisons](#torsion-embeddings-into-solid-categories), [VS3/completed-ula-solid-duality](#completed-ula-and-solid-kernel-duality), [VS2/proper-smooth-solid-poincare](#proper-smooth-solid-poincaré-duality), `AdicCoefficientsAndComparisons L0/derived-I-complete-etale-category`, `AdicCoefficientsAndComparisons L0/adic-coefficient-limit`.
+*Needs:* [VS3/lisse-category-definition](#lisse-coefficient-categories), [VS2/torsion-solid-comparisons](#torsion-embeddings-into-solid-categories), [VS3/completed-ula-solid-duality](#completed-ula-and-solid-kernel-duality), [VS2/proper-smooth-solid-poincare](#proper-smooth-solid-poincaré-duality), AdicCoefficientsAndComparisons §§L0.1, L0.2 (`L0/derived-I-complete-etale-category`, `L0/adic-coefficient-limit`).
 
 #### Lisse scalar extension and completion
 
@@ -997,7 +997,7 @@ For a map of discrete `ℤ_ℓ-algebras Λ_disc→Λ′_disc`, derived solid sca
 
 Throughout this target, `Λ_disc→Λ′_disc` is a map of discrete `ℤ_ℓ-algebras`, `ℓ≠p`. Detection by reductions is asserted only for derived `ℓ`-complete objects. (FS, VII.6, coefficient convention before Definition VII.6.1, p.268; proof of Proposition VII.6.3, p.269; Proposition VII.3.1(ii), pp.257–258.)
 
-*Needs:* [VS3/lisse-category-definition](#lisse-coefficient-categories), [VS2/relative-solid-homology](#relative-solid-homology), EnhancedDerivedSheaves §E4.1, `AdicCoefficientsAndComparisons L0/completed-tensor-and-colimits`.
+*Needs:* [VS3/lisse-category-definition](#lisse-coefficient-categories), [VS2/relative-solid-homology](#relative-solid-homology), EnhancedDerivedSheaves §E4.1, AdicCoefficientsAndComparisons §L0.3 (`L0/completed-tensor-and-colimits`).
 
 #### Coefficient stages and scheme coefficients
 

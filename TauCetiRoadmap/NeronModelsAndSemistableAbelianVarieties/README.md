@@ -1200,9 +1200,9 @@ recovered from it, consume the dual Raynaud extensions, their torsion sequences 
 from 3.13–3.14 (`RaynaudExtension.dual_abelian`, `RaynaudOneMotive.torsion_exact` and
 `RaynaudOneMotive.dual`). Those subsections need only 2.4 and 3.1, so they are built before
 this one, and 3.7–3.12 after it.
-*Needs:* 3.5, 3.13, 3.14; `AbelianSchemesAndArithmeticModuli:A3` and A4.1 for Cartier duality
+*Needs:* 3.5, 3.13, 3.14; `AbelianSchemesAndArithmeticModuli:A3` and AbelianSchemesAndArithmeticModuli §A4.1 for Cartier duality
 and the integral Weil pairing `AbelianTate.dualPairing`, with its Galois packaging in
-`ArithmeticGaloisRepresentations:§§6.1–6.2`; A4.5 for transitions; SchemeAndStackFoundations §1.1
+`ArithmeticGaloisRepresentations:§§6.1–6.2`; AbelianSchemesAndArithmeticModuli §A4.5 for transitions; SchemeAndStackFoundations §1.1
 (flat descent).
 
 **Checks.**
@@ -1949,7 +1949,7 @@ is the curried pairing itself, quotient classes have kernel `range(u♯)`, and
 `rankOne n y x = n*y*x`. This last arithmetic definition permits `n = 0`, unlike
 the finite discriminant-group contract of the symmetric integral-lattice supplier;
 its coefficient is `n`, whereas that supplier's rank-one form has coefficient `2m`. *Needs:* 2.4, 3.13; `AbelianSchemesAndArithmeticModuli:A2` (dual abelian variety and Poincaré biextension),
-A3 (finite flat torsion and Cartier duality), A4.5 (the full BT tower);
+AbelianSchemesAndArithmeticModuli Layer A3 (finite flat torsion and Cartier duality), AbelianSchemesAndArithmeticModuli §A4.5 (the full BT tower);
 the dual `1`-motive data of 3.14; EtaleCohomologyFoundations §F.3a for the general-trait
 inertia, twist and tame character, identified with the Galois and coefficient carriers of 3.5.
 
@@ -3105,7 +3105,7 @@ configurations above, `χ(X_k̄) = m − 1 + ε(E)`
 (Milne, *Étale Cohomology*, Ch. III, §4, the Kummer sequence and Picard groups;
 Saito 1988, §1; Liu 1994, Introduction, p. 51).
 *Needs:* 5.3a–5.3b; ArithmeticGaloisRepresentations §6.1 (elliptic Tate comparison)
-and §3.4 (conductor duality); EtaleCohomologyFoundations §F.0
+and §3.4 (conductor duality); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2
 `universalHomeomorphismEtaleEquivalence`, §F.1 `finiteCoefficientCohomology`,
 §F.3 `etaleFiniteness`, and §F.4 `classicalAdicRealization`,
 `rationalAdicRealization`, `adicFiniteness`; AbelianSchemesAndArithmeticModuli
@@ -3997,7 +3997,7 @@ a purely toric fibre has `B = 0` and is ordinary. Prove that the `p`-primary fin
 parts of 3.5 (through `p`-divisible groups, not inertia invariants) give the connected–étale
 decomposition of the `p`-divisible group of `B`. *Needs:* 2.3, 3.1, 3.5, 3.6;
 `AbelianSchemesAndArithmeticModuli:A4.5` (the connected–étale BT tower)
-and its ordinary specialisation in A4.10.
+and its ordinary specialisation in AbelianSchemesAndArithmeticModuli §A4.10.
 
 **Checks.**
 

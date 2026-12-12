@@ -681,8 +681,8 @@ The annihilator identity over `R_𝔭`, with normalized complex `ω_𝔭[−δ(�
 is `depth M_𝔭` by §2.7's depth vanishing and nonvanishing targets; negative degrees vanish.
 Thus vanishing for `j < d` is Cohen–Macaulayness of `M_𝔭`. (Česnavičius, Lemma 3.6(b), pp. 11–12; Stacks, Lemma 47.17.3, tag 0A7Z, Lemma 47.17.4, tag
 0A80, and Lemma 47.16.5, tag 0A7U.) *Needs:* the identity above; SchemeAndStackFoundations §§0.16–0.17
-`Excellence.IsCatenary`, `Module.IsCohenMacaulay`; §2.21 localization shifts;
-§2.7 depth vanishing and nonvanishing; the preceding catenarity target; K0.4.
+`Excellence.IsCatenary`, `Module.IsCohenMacaulay`; SchemeAndStackFoundations §2.21 localization shifts;
+SchemeAndStackFoundations §2.7 depth vanishing and nonvanishing; the preceding catenarity target; K0.4.
 
 **Checks.**
 

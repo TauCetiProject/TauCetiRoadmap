@@ -2348,7 +2348,7 @@ their outward-first orientations, the integral of top forms, coordinate area, an
 manifold theorems are constructed independently before that comparison;
 neither consumes it as a prerequisite. *Needs:* Tau Ceti's `TauCeti.Green.green_ac_winding`,
 `TauCeti.Green.green_ac_winding_sum`, `TauCeti.Contour.Cycle.green_winding`,
-`TauCeti.Green.green_ac_index_one` and `TauCeti.Green.green_ac_flux`; nothing of layers 0–5.5
+`TauCeti.Green.green_ac_index_one` and `TauCeti.Green.green_ac_flux`; nothing of layers 0–5
 and 12.
 
 **Acceptance examples.** Tau Ceti proves them (`Analysis/Green/Examples/` and
@@ -2785,7 +2785,7 @@ signed count of 10.3 are Tau Ceti's; the rest are targets.*
   are consumed, never re-proved; the comparison of this degree with the homological degree is
   the algebraic-topology roadmap's (*Scope and ownership*). *Acceptance* (dimension `≥ 1`):
   `deg id = 1`, `deg const = 0`, `deg (z ↦ zⁿ) = n`, `deg antipodal = (−1)^(n+1)`, and for the
-  loop `t ↦ exp(2πikt)`, `TauCeti.Circle.degree = k`. *Needs:* 10.3–10.4; 5.4; 8.3; Tau Ceti's
+  loop `t ↦ exp(2πikt)`, `TauCeti.Circle.degree = k`. *Needs:* 10.3; 5.4; 8.3; Tau Ceti's
   `Circle.degree`.
 
 ### Layer 11: the hairy ball theorem

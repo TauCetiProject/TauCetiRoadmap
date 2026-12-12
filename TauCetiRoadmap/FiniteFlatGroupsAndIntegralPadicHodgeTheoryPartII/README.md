@@ -341,7 +341,7 @@ The API includes the following facts.
 
 A proof can proceed as follows. Import the Grassmannian universal summand and its formal completion; the complete-local splitting lifts the residual normal basis. Prove the stated functorial description of its points.
 
-*Needs:* §0.6 (Normal-decomposable frame pair); §0.1 (Zink coefficient ring); Mathlib `Module.Grassmannian.functor`; SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G.
+*Needs:* §0.6 (Normal-decomposable frame pair); §0.1 (Zink coefficient ring); Mathlib `Module.Grassmannian.functor`; SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7.
 
 
 ### 1.2 Tilde factorization through an enlarged frame ideal
@@ -555,7 +555,7 @@ The API includes the following facts.
 
 A proof can proceed as follows. Take the indicated completed local rings and pull back the universal summand. Obtain flatness, normality and the orbit description from gap:scheme-local-model-representative; the immersion is the given good embedding of §2.1. Formal completion alone does not establish these properties.
 
-*Needs:* §2.1 (Integral tensor and local-model datum); §1.1 (Universal marked filtration pair); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G; gap:scheme-local-model-representative.
+*Needs:* §2.1 (Integral tensor and local-model datum); §1.1 (Universal marked filtration pair); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7; gap:scheme-local-model-representative.
 
 
 ### 2.4 Integral tensors on the filtration lattice
@@ -987,7 +987,7 @@ For a crystalline Γ_K-lattice L and invariant cutting tensors with smooth full 
 
 A proof can proceed as follows. Apply the Dedekind-base integral Tannakian torsor theorem to the exact faithful tensor functor on U, using finite-rank stable pieces of the group coordinate algebra. Kill its connected-parahoric torsor by the stated H¹ vanishing, then extend the tensor frame through the puncture by Hartogs for finite free modules. Tannakian representability and purity have separate exact supplier contracts.
 
-*Needs:* §4.1 (Exactness of the integral functor on the punctured disc); §4.2 (The crystalline Galois image has trivial Kottwitz invariant); SchemeAndStackFoundations §§1.15 and 2.3; ReductiveGroupsPartII §§RG2.3.3 and RG2.3.5; SchemeAndStackFoundations §0.6; VectorBundlesAndIsocrystals Layer 6, “Integral group torsors and Frobenius”; gap:parahoric-disc-purity.
+*Needs:* §4.1 (Exactness of the integral functor on the punctured disc); §4.2 (The crystalline Galois image has trivial Kottwitz invariant); SchemeAndStackFoundations §§1.15 and 2.3; ReductiveGroupsPartII §§RG2.3.3 and RG2.3.5; SchemeAndStackFoundations §0.6; VectorBundlesAndIsocrystals §6.7, “Integral group torsors and Frobenius”; gap:parahoric-disc-purity.
 
 
 ### 4.4 Integral crystalline and Witt tensor comparison
@@ -1094,7 +1094,7 @@ A proof can proceed as follows. After a finite scalar extension and a marked �
 
 Regularity of R_G[1/p] turns equality of tangent spaces into the completed-ideal containment; finite dimensionality of the tangent spaces gives the stabilization; p-torsion-freeness of the quotients gives the contraction, by `IsLocalization.algebraMap_mem_map_algebraMap_iff`; T-adic separatedness of B gives ∩ₙI_n=ker(R_E→B), by `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson`.
 
-*Needs:* §4.10 (Four infinitesimal adaptedness criteria); §4.9 (Interpolation of two tensor displays); §1.6 (The rational section preserves lifted tensors); §2.3 (Completed orbit deformation ring); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G; Mathlib `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson` and `IsLocalization.algebraMap_mem_map_algebraMap_iff`; gap:scheme-local-model-representative; gap:formal-dvr-point-detection.
+*Needs:* §4.10 (Four infinitesimal adaptedness criteria); §4.9 (Interpolation of two tensor displays); §1.6 (The rational section preserves lifted tensors); §2.3 (Completed orbit deformation ring); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7; Mathlib `Ideal.iInf_pow_smul_eq_bot_of_le_jacobson` and `IsLocalization.algebraMap_mem_map_algebraMap_iff`; gap:scheme-local-model-representative; gap:formal-dvr-point-detection.
 
 
 ### 4.12 Versal adapted deformation theorem
@@ -1137,7 +1137,7 @@ At a height-two ordinary point the ambient tangent module has rank 1. Imposing t
 
 ### Dependencies
 
-Layers 0–3; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.2–R07.3.3 and R07.4.16–R07.4.25; VectorBundlesAndIsocrystals Layer 6, “Integral group torsors and Frobenius”; SchemeAndStackFoundations §§0.6, 4.1 and 4.7–4.8; the scheme-local-model representative, tensor-cutting, purity and point-detection contracts.
+Layers 0–3; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.2–R07.3.3 and R07.4.16–R07.4.25; VectorBundlesAndIsocrystals §6.7, “Integral group torsors and Frobenius”; SchemeAndStackFoundations §§0.6, 4.1 and 4.7–4.8; the scheme-local-model representative, tensor-cutting, purity and point-detection contracts.
 
 
 ## Layer 5: hyperspecial comparisons and lattice specialization
@@ -1149,7 +1149,7 @@ Let k be perfect, K/W(k)[1/p] finite totally ramified, and L a crystalline Z_p-l
 
 A proof can proceed as follows. Use the imported crystalline-lattice functor and integral reductive tensor-descent theorem. Trivialize its reductive torsor by strict henselianity in the first case and the finite-field connected-group vanishing in the second. Compare φ*𝔐/u with the contravariant crystal.
 
-*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.25; ReductiveGroupsPartII §§RG2.3.3, RG2.3.5 and RG2.3.7; SchemeAndStackFoundations §§1.15 and 2.3; VectorBundlesAndIsocrystals Layer 6, “Integral group torsors and Frobenius”.
+*Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.16; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.25; ReductiveGroupsPartII §§RG2.3.3, RG2.3.5 and RG2.3.7; SchemeAndStackFoundations §§1.15 and 2.3; VectorBundlesAndIsocrystals §6.7, “Integral group torsors and Frobenius”.
 
 
 ### 5.2 Relative evaluation of the crystalline period construction
@@ -1301,7 +1301,7 @@ The API includes the following facts.
 
 A proof can proceed as follows. Construct the ambient connection by crystalline evaluation. Its rational construction can also use iteration in the Frobenius-stable Lie algebra Lie(GL(D[1/p])). Formal characteristic-zero integration gives its parallel sections on A. Apply the iteration separately on R_G in Lie(G) after inverting p, retaining Frobenius-conjugation stability; identify the result with the pulled-back connection by Frobenius horizontality and uniqueness. Express their images in the finite locally free quotient by Fil⁰ and take the closed ideal of their coefficients.
 
-*Needs:* §5.4 (Hyperspecial adapted lift); §1.6 (The rational section preserves lifted tensors); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0G; AbelianSchemesAndArithmeticModuli §A4.CR.7.2; CrystallineCohomology §CR.7.1.
+*Needs:* §5.4 (Hyperspecial adapted lift); §1.6 (The rational section preserves lifted tensors); SchemeAndStackFoundations §§4.1–4.4 and 4.7–4.8; ModularCurves §0.7; AbelianSchemesAndArithmeticModuli §A4.CR.7.2; CrystallineCohomology §CR.7.1.
 
 
 ### 5.11 Equality of the horizontal Fil⁰ locus and the adapted locus
@@ -1574,7 +1574,7 @@ The following ownership boundaries determine the direction of supply.
 - General Grassmannians belong to ModularCurves §0G; torsor descent, Hartogs, formal schemes, deformation functors and smooth lifting belong to SchemeAndStackFoundations §§0.6, 1.15, 2.3 and 4.1–4.12. Their tensor-display applications are the targets here.
 - ReductiveGroupsPartII §§RG2.1.5, RG2.3.3, RG2.3.5 and RG2.4.3 owns Kottwitz maps, parahorics, full fixers, classical lattice-chain stabilizers, tame hyperspecial lattices and affine Weyl combinatorics. In particular the ordinary-Levi fixer intersection is assigned to that owner through the exact contract below. Layer 3 owns the type-A and Dᴴ scalar enlargements and paired trace/different lattice constructions needed to prove its very-good existence theorems.
 - GeometricSatakeAndFusion Layer GS0, §0.31 “Witt affine flags and components” and §0.37 “Bounded admissible affine flag loci”, owns the Witt affine flag varieties, their component labels and the reduced perfect admissible loci; its Layer GS4, §4.17 “Integral local models and admissible special fibres” and §4.18 “Functoriality of integral local models”, owns the integral v-sheaf local models, the identification of their reduced special fibres with the admissible loci, and their functoriality. The scheme geometry of these local models used here, namely the normal scheme representative of the v-sheaf local model (KPZ26 Theorem 3.2.15), the closed local-model immersion after a representation power with its tame-descent form (KPZ26 Theorem 3.3.25 and Proposition 3.4.6) and the curve-spanned tangent theorems for equal-characteristic affine Schubert varieties and for reductive Weil-restriction special fibres (KPZ26 Theorems 4.1.6 and 4.4.3), is stated in GeometricSatakeAndFusionPartII §§0.5, 1.3, 2.4, 3.1, 3.3, 4.10 and 4.11; what those sections leave of the first two is requested from GeometricSatakeAndFusionPartII through the two exact contracts below. They extend GeometricSatakeAndFusion §4.17 from v-sheaves to their scheme representatives and its §0.29 from Schubert models to their tangent spaces; they are consumed with the hypotheses of those theorems, as geometric inputs rather than consequences of a smooth integral fixer, and none of them is planned here. The notion of a good integral Hodge embedding, KPZ26 Definition 3.4.4, is stated here in §2.1 on top of these inputs, and very-goodness (§2.10) with the very-good criteria and existence theorems of Layer 3 is owned here.
-- VectorBundlesAndIsocrystals Layer 6, “Integral group torsors and Frobenius”, states the integral scheme tensor–torsor dictionary. PadicHodgeTheory §5.5 states G-isocrystals, B(G), Newton and Kottwitz invariants, general perfect-residue admissibility and the period-torsor class theorem. The rational tensor-isomorphism torsor for two admissible, conjugate filtrations over a finite extension of ℚ̆_p is a consequence of that theorem and is consumed here; §5.17 reaches residue fields algebraic over 𝔽_p by unramified base change, and the remaining perfect residue fields through the exact supplier contract below (gap:perfect-residue-period-torsor-comparison). These constructions are not repeated.
+- VectorBundlesAndIsocrystals §6.7, “Integral group torsors and Frobenius”, states the integral scheme tensor–torsor dictionary. PadicHodgeTheory §5.5 states G-isocrystals, B(G), Newton and Kottwitz invariants, general perfect-residue admissibility and the period-torsor class theorem. The rational tensor-isomorphism torsor for two admissible, conjugate filtrations over a finite extension of ℚ̆_p is a consequence of that theorem and is consumed here; §5.17 reaches residue fields algebraic over 𝔽_p by unramified base change, and the remaining perfect residue fields through the exact supplier contract below (gap:perfect-residue-period-torsor-comparison). These constructions are not repeated.
 - The Fontaine PD envelope and absolute period-ring structures belong to DerivedDeRhamCohomology §PD.7 and PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1. This roadmap constructs the relative-cover Frobenius and filtration in §5.2 and the relative p-divisible comparison in §5.5. Only the relative ring constants theorem is a supplier extension.
 - ShimuraVarieties §7.0i owns absolute Hodge tensors and their rational family realizations. The rational absolute-Hodge crystalline comparison is the extension in its exact contract below; the local integral p-divisible comparison is owned here. Integral moduli spaces and global tensor extension on them are downstream applications. Lubin–Tate formal modules, local reciprocity through them and quasi-canonical lifts are not constructed here.
 - PrismaticCohomologyPartIII §6.0 owns the perfect-base classification of finite locally free commutative group schemes of p-power order by W(O_S)-modules, in its covariant normalization. §0.2 here classifies p-divisible groups over perfect rings in the contravariant normalization; the two agree through H↦H[pⁿ] and Cartier duality, as stated in §0.2.

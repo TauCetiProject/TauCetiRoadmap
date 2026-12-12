@@ -213,7 +213,7 @@ same invariant.
 
 *Needs:* 0.1; SpecialFunctionsGroupModels §§1.3, 2.6. That the `T_R`, `R > 0`, and the characters
 exhaust the irreducible unitary representations of `M(2)` [VK1, p. 167] is the application of
-NoncompactQuantumSymmetry M2 to `ℝ² ⋊ SO(2)`, whose orbits in the dual of `ℝ²` are the circles
+NoncompactQuantumSymmetry Layer 5 to `ℝ² ⋊ SO(2)`, whose orbits in the dual of `ℝ²` are the circles
 `|y| = R` and the origin; it is stated in prose and is not a target here.
 
 ### 1.2 Matrix elements
@@ -492,7 +492,7 @@ translations lies on opposite branches of `y₁² − y₂² = ρ²`.
 - Negative control: the Euclidean form `x₁y₁ + x₂y₂` in place of `[x, y]` breaks the law, since
   `Λ_s` does not preserve it.
 
-*Needs:* SpecialFunctionsGroupModels §§0.3, 1.3; NoncompactQuantumSymmetry M2.
+*Needs:* SpecialFunctionsGroupModels §§0.3, 1.3; NoncompactQuantumSymmetry Layer 5.
 
 ### 4.2 The Laplace realization and the Macdonald kernel
 

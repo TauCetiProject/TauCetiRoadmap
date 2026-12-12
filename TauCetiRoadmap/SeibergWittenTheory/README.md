@@ -1149,7 +1149,7 @@ vector bundle. Construct the comparison of the C(T)-module Fredholm index of Ope
 through the continuous section modules of HilbertModules H5 and the Serre–Swan maps of
 TopologicalKTheory, and prove that it equals the same class I. This compares existing index carriers.
 *Needs:* §9.1; TopologicalKTheory T1, T6.5; OperatorKTheory
-§§4.1–4.2; HilbertModules H5; ComplexKahlerGeometry §5.4; Tau Ceti
+§§4.1–4.2; HilbertModules Layer 5; ComplexKahlerGeometry §5.4; Tau Ceti
 `ContinuousLinearMap.IsFredholm.exists_stabilization_kernel_coordinates`,
 `ContinuousLinearMap.kernelHomeomorph` (local product charts of the stabilized kernels).
 

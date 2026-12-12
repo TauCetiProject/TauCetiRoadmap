@@ -75,7 +75,7 @@ The interface has the following laws.
 - For R=ℝ, S=ℂ, the real-part retraction has ρ(i²)=−1 while ρ(i)²=0; requiring a ring retraction would reject a valid splitting.
 - For a field K and the zero K-algebra, any linear map sends 1=0 to 0, so the value-one condition fails.
 
-*Needs:* Mathlib `Module.Finite`; Mathlib `Module.FaithfullyFlat`; Mathlib `Module.Dual`; PerfectoidSpacesPartII §RA.5 (pure map).
+*Needs:* Mathlib `Module.Finite`; Mathlib `Module.FaithfullyFlat`; Mathlib `Module.Dual`; PerfectoidSpacesPartII §5.1 (pure map).
 
 ### 0.2 Splinters
 
@@ -110,7 +110,7 @@ The interface has the following laws.
 - K[t², t³] is not a splinter: K[t²,t³] → K[t] is finite and injective but the quotient is torsion of generic rank 0 and nonzero, so no splitting exists.
 - A Noetherian domain containing ℚ is a splinter iff it is integrally closed (Mathlib IsIntegrallyClosed).
 
-*Needs:* §0.1; PerfectoidSpacesPartII §RA.5 (pure map); Mathlib `IsNoetherianRing`; Mathlib `IsReduced`; Mathlib `Algebra.IsIntegral`.
+*Needs:* §0.1; PerfectoidSpacesPartII §5.1 (pure map); Mathlib `IsNoetherianRing`; Mathlib `IsReduced`; Mathlib `Algebra.IsIntegral`.
 
 ### 0.3 Big Cohen–Macaulay modules and algebras
 
@@ -358,7 +358,7 @@ A proof route is the following. Let E be the injective hull of the residue field
 - For ℤ→ℚ, tensoring ℤ/2 gives zero; the nonzero class 1 maps to 0, so this algebra is not pure.
 - For the diagonal R→R×R, the tensor of the first projection retracts the tensor-unit map.
 
-*Needs:* §0.1; PerfectoidSpacesPartII §RA.5 (pure map); DerivedModuleAlgebra §1.M.2; Mathlib `IsAdicComplete`.
+*Needs:* §0.1; PerfectoidSpacesPartII §5.1 (pure map); DerivedModuleAlgebra §1.M.2; Mathlib `IsAdicComplete`.
 
 ### 1.3 The direct summand theorem in characteristic p
 
@@ -421,7 +421,7 @@ A proof route is the following. Injectivity: A is integrally closed in A[1/p] an
 
 - For A=ℤ₂ and g=1, p·g has class 0 modulo p but class 2≠0 modulo p²; perform Krull detection at m≥2, then reduce to m=1.
 
-*Needs:* §0.1; §0.7; §0.8; PerfectoidSpacesPartII §RA.5 (flat integral model); PerfectoidSpacesPartII §RA.5 (ramified kummer almost flatness); PerfectoidSpacesPartII §RA.5 (almost pure map); PerfectoidSpacesPartII §RA.5 (krull detection lemma); PerfectoidSpaces §P0 (almost algebra lower shriek shriek); Mathlib `WittVector`; Mathlib `MvPowerSeries`.
+*Needs:* §0.1; §0.7; §0.8; PerfectoidSpacesPartII §5.11 (flat integral model); PerfectoidSpacesPartII §5.12 (ramified kummer almost flatness); PerfectoidSpacesPartII §5.2 (almost pure map); PerfectoidSpacesPartII §5.3 (krull detection lemma); PerfectoidSpaces §P0 (almost algebra lower shriek shriek); Mathlib `WittVector`; Mathlib `MvPowerSeries`.
 
 ### 2.3 André's direct summand theorem for W(k)⟦T₁, …, T_n⟧
 
@@ -439,7 +439,7 @@ A proof route is the following. Reduce to B a domain with a discriminant g ∈ A
 
 - For k = 𝔽₂ and n = 0, A = ℤ₂ and B = ℤ₂[√2]: the coefficient functional a + b√2 ↦ a sends 1 to 1 and √2 to 0; the trace sends a + b√2 to 2a, so half the trace is the same functional and is ℤ₂-valued here, although 2 is not a unit. The zero functional sends 1 to 0 and is no splitting.
 
-*Needs:* §0.2; §0.8; §2.2; §2.1; PerfectoidSpacesPartII §RA.5 (kummer purity).
+*Needs:* §0.2; §0.8; §2.2; §2.1; PerfectoidSpacesPartII §5.9 (kummer purity).
 
 ### Examples
 
@@ -550,7 +550,7 @@ A proof route is the following. Since g | pⁿ in A∞⟨pⁿ/g⟩, the algebra 
 
 - For 𝔽₄=𝔽₂[ω] with ω²+ω+1=0, the field trace has Tr(1)=0 and Tr(ω)=1. The functional z↦Tr(ωz) takes 1 to 1. Thus a faithful finite étale algebra can split even when its degree is not invertible; dividing its trace by the degree is not the argument (PerfectoidSpaces §P0.12, trace pairing).
 
-*Needs:* §3.4; §0.7; PerfectoidSpacesPartII §RA.1 (annular tower); PerfectoidSpaces §P3 (almost purity theorem); PerfectoidSpaces §P3 (integral closure almost finite etale); PerfectoidSpaces §P0 (almost dual and trace).
+*Needs:* §3.4; §0.7; PerfectoidSpacesPartII §1.1 (annular tower); PerfectoidSpaces §P3 (almost purity theorem); PerfectoidSpaces §P3 (integral closure almost finite etale); PerfectoidSpaces §P0 (almost dual and trace).
 
 ### 3.6 From the annuli back to A∞: the limit argument
 
@@ -566,7 +566,7 @@ A proof route is the following. Represent K by a bounded complex of finite proje
 
 - For a constant tower V with identity transitions, lim V=V and lim¹ V=0; for the zero perfect complex both Hom groups are zero.
 
-*Needs:* §3.4; PerfectoidSpacesPartII §RA.1 (quantitative riemann extension derived); PerfectoidSpacesPartII §RA.1 (quantitative riemann extension general); PerfectoidSpacesPartII §RA.0 (almost pro zero linear functor); PerfectoidSpacesPartII §RA.0 (almost pro zero derived limit); PerfectoidSpacesPartII §RA.0 (almost pro zero tower); DerivedModuleAlgebra §1.E.0; DeformationAndDerivedPatchingAlgebra §7.3.
+*Needs:* §3.4; PerfectoidSpacesPartII §1.3 (quantitative riemann extension derived); PerfectoidSpacesPartII §1.4 (quantitative riemann extension general); PerfectoidSpacesPartII §0.4 (almost pro zero linear functor); PerfectoidSpacesPartII §0.3 (almost pro zero derived limit); PerfectoidSpacesPartII §0.1 (almost pro zero tower); DerivedModuleAlgebra §1.E.0; DeformationAndDerivedPatchingAlgebra §7.3.
 
 ### 3.7 Bhatt's direct summand theorem for complete regular local rings
 
@@ -731,7 +731,7 @@ A proof route is the following. m_A B is m_B-primary, so J ⊄ m_B D iff J ⊄ m
 - André's application uses (b) with x₁ = p² and π = ϖg, where (π) ∩ A = pgA ⊄ p²A.
 - For A=ℤ₂, x₁=4 and g=1, the element 2∈(π)∩A is not in 4A; the condition modulo x₁ is nonzero.
 
-*Needs:* §4.1; PerfectoidSpacesPartII §RA.5 (krull detection lemma); PerfectoidSpaces §P0 (change of basic setup); Mathlib `Module.FaithfullyFlat`.
+*Needs:* §4.1; PerfectoidSpacesPartII §5.3 (krull detection lemma); PerfectoidSpaces §P0 (change of basic setup); Mathlib `Module.FaithfullyFlat`.
 
 ### 4.7 Reductions for the existence of big Cohen–Macaulay algebras
 
@@ -765,7 +765,7 @@ A proof route is the following. Complete and take a maximal-dimensional domain q
 - For B Cohen–Macaulay, e.g. regular unramified, B itself is the answer; the theorem has content for B not Cohen–Macaulay, e.g. B = ℤ_p⟦x, y, u, v⟧/((x, y) ∩ (u, v)), which has dimension 3 and depth 2, so B itself is not a balanced big Cohen–Macaulay algebra over B.
 - The mixed-characteristic ring B=ℤ₂⟦X,Y⟧/(2X,2Y) has minimal primes (2) and (X,Y), with quotients 𝔽₂⟦X,Y⟧ of dimension 2 and ℤ₂ of dimension 1. Thus dim B=2 and every maximal-dimensional domain quotient has characteristic 2, forcing the characteristic-p branch although B has characteristic zero. In contrast, ℤ₂⟦X,Y⟧/(2X) also has the dimension-two mixed-characteristic quotient ℤ₂⟦Y⟧.
 
-*Needs:* §4.7; §4.6; §4.5; §0.8; DeformationAndDerivedPatchingAlgebra §§1.9, 1.10, 4.1; PerfectoidSpacesPartII §RA.5 (kummer almost faithful flatness); PerfectoidSpacesPartII §RA.5 (ramified kummer almost flatness); PerfectoidSpacesPartII §RA.5 (flat integral model); PerfectoidSpaces §P0 (almost algebra lower shriek shriek); §4.9.
+*Needs:* §4.7; §4.6; §4.5; §0.8; DeformationAndDerivedPatchingAlgebra §§1.9, 1.10, 4.1; PerfectoidSpacesPartII §5.8 (kummer almost faithful flatness); PerfectoidSpacesPartII §5.12 (ramified kummer almost flatness); PerfectoidSpacesPartII §5.11 (flat integral model); PerfectoidSpaces §P0 (almost algebra lower shriek shriek); §4.9.
 
 ### 4.9 Hochster–Huneke: R⁺ is big Cohen–Macaulay in characteristic p
 
@@ -879,7 +879,7 @@ A proof route is the following. Reduce to A a complete regular local ring with a
 
 - Let A=𝔽₂[a,b,c]/(a³+b³+c³) localized at (a,b,c), and S the same cubic in x,y,z with a↦x², b↦y², c↦z². This finite injective map has normal source: the projective cubic is smooth, and the hypersurface has only the vertex as a singular point. In A/(a,b)=𝔽₂[c]/c³ the element c² is nonzero, but its image z⁴=x³z+y³z lies in (x²,y²)S. Thus a normal ring can fail ideal contraction and fail to be a splinter (ANDRE18B §0.2, p.72; SchemeAndStackFoundations §4.13, Serre normality criterion).
 
-*Needs:* statement: §0.1; §0.2; Mathlib `IsRegularRing`. Shared reductions: §0.8; §0.9; §1.3. Bhatt route: §3.7. Flat-domination route: §5.3 (hence §§5.2, 4.11); PerfectoidSpacesPartII §RA.5 (pure map); for unramified A also §2.3.
+*Needs:* statement: §0.1; §0.2; Mathlib `IsRegularRing`. Shared reductions: §0.8; §0.9; §1.3. Bhatt route: §3.7. Flat-domination route: §5.3 (hence §§5.2, 4.11); PerfectoidSpacesPartII §5.1 (pure map); for unramified A also §2.3.
 
 ### 5.2 Products of flat modules over a Noetherian ring are flat
 
@@ -939,7 +939,7 @@ A proof route is the following. R⁺ is the filtered union of its finite R-subal
 - In characteristic p the splitting of R → R⁺ also follows from §0.6 and §4.9, which make R⁺ faithfully flat over R.
 - For a field K, K⁺ is its algebraic closure and projection onto a basis containing 1 sends 1 to 1; the field need not be perfect.
 
-*Needs:* SchemeAndStackFoundations §0.11; §5.1; §1.2; PerfectoidSpacesPartII §RA.5 (pure map); Mathlib `integralClosure`; Mathlib `AlgebraicClosure`; Mathlib `IsAdicComplete`.
+*Needs:* SchemeAndStackFoundations §0.11; §5.1; §1.2; PerfectoidSpacesPartII §5.1 (pure map); Mathlib `integralClosure`; Mathlib `AlgebraicClosure`; Mathlib `IsAdicComplete`.
 
 ### 5.5 Contracted ideals and the monomial theorem
 
@@ -987,7 +987,7 @@ A proof route is the following. Put C=`completion_{m_B B′}`(B′). This is Noe
 - A faithfully flat local map is pure and stays so after completion; a split local map stays split.
 - For the split local map k[X]_(X)→k[X,Y]_(X,Y), evaluation Y=0 extends to the completions k⟦X,Y⟧→k⟦X⟧; it fixes every X-power.
 
-*Needs:* PerfectoidSpacesPartII §RA.5 (pure map); DeformationAndDerivedPatchingAlgebra §1.10 (common Cohen extension); DeformationAndDerivedPatchingAlgebra §1.10; Mathlib `AdicCompletion`; Mathlib `Ideal.iInf_pow_eq_bot_of_isLocalRing`.
+*Needs:* PerfectoidSpacesPartII §5.1 (pure map); DeformationAndDerivedPatchingAlgebra §1.10 (common Cohen extension); DeformationAndDerivedPatchingAlgebra §1.10; Mathlib `AdicCompletion`; Mathlib `Ideal.iInf_pow_eq_bot_of_isLocalRing`.
 
 ### 6.2 Weak functoriality of big Cohen–Macaulay algebras for regular targets
 
@@ -1020,7 +1020,7 @@ The predicate `SeparableResidueMap` uses general separability of the induced res
 - The residue extension 𝔽₂→𝔽₄ is separable of degree 2.
 - The local field inclusion 𝔽₂(t)→𝔽₂(`t^{1/2}`) has inseparable degree 2 and fails the separability condition.
 
-*Needs:* §4.8; §4.6; §4.12; §4.7; DeformationAndDerivedPatchingAlgebra §1.10 (common Cohen extension); PerfectoidSpacesPartII §RA.3 (perfectoid riemann extension); PerfectoidSpacesPartII §RA.5 (kummer almost faithful flatness); PerfectoidSpacesPartII §RA.5; DeformationAndDerivedPatchingAlgebra §§1.9–1.15.
+*Needs:* §4.8; §4.6; §4.12; §4.7; DeformationAndDerivedPatchingAlgebra §1.10 (common Cohen extension); PerfectoidSpacesPartII §3.6 (perfectoid riemann extension); PerfectoidSpacesPartII §5.8 (kummer almost faithful flatness); PerfectoidSpacesPartII Layer 5; DeformationAndDerivedPatchingAlgebra §§1.9–1.15.
 
 ### 6.3 Cohen–Macaulayness descends along pure maps to regular rings with a big Cohen–Macaulay square
 
@@ -1037,7 +1037,7 @@ A proof route is the following. Let 0 ≤ i < d and b ∈ B with `x_{i+1}`b ∈ 
 - For B = B′ regular and C = C′ = B the conclusion is that regular local rings are Cohen–Macaulay.
 - For B=k⟦X,Y⟧, the X-colon at the first step is zero and (X):Y=(X); these are the two parameter-colon equalities that descend.
 
-*Needs:* §0.6; §0.4; PerfectoidSpacesPartII §RA.5 (pure map); Mathlib `RingTheory.Sequence.IsRegular`; Mathlib `IsRegularLocalRing`.
+*Needs:* §0.6; §0.4; PerfectoidSpacesPartII §5.1 (pure map); Mathlib `RingTheory.Sequence.IsRegular`; Mathlib `IsRegularLocalRing`.
 
 ### 6.4 Pure subrings of regular rings are Cohen–Macaulay (mixed characteristic, separable residue extension)
 
@@ -1262,7 +1262,7 @@ A proof route is the following. Reduce to A₀ complete regular local of one of 
 - For d = 0, that is A₀ = k a field, the maximal ideal is zero, the Rees algebra is k in degree zero and 0 in every positive degree, its Proj is empty and RΓ(∅, O) = 0. The map k → 0 has no left inverse; the blow-up is proper but not surjective, so the surjectivity hypothesis excludes it and cannot be dropped.
 - For the blow-up of Spec k⟦X,Y⟧ at (X,Y), H⁰(O)=k⟦X,Y⟧ and all positive Hⁱ(O) vanish; the unit is an isomorphism. The same value occurs for the identity cover.
 
-*Needs:* §7.1; §7.3; §7.7; §7.6; §7.2; §7.4; §3.4; §3.6; §3.2; PerfectoidQuotients §1.3; PerfectoidSpacesPartII §RA.1 (annular tower).
+*Needs:* §7.1; §7.3; §7.7; §7.6; §7.2; §7.4; §3.4; §3.6; §3.2; PerfectoidQuotients §1.3; PerfectoidSpacesPartII §1.1 (annular tower).
 
 ### Examples
 

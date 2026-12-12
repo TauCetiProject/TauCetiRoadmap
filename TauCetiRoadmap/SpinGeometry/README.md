@@ -874,7 +874,7 @@ dimensional Hom/tensor and scalar-extension maps. Prove the intertwining
 equation is equivalent to that tensor being G-fixed, with the induced
 tensor representation written explicitly (Nicolaescu, §12.1.5 and
 Example 12.1.33, pp. 636–637). *Needs:*
-SmoothBundlesConnections B1–B5 (principal and associated bundles,
+SmoothBundlesConnections Layers 1–5 (principal and associated bundles,
 descent, frames, tensors, duals, scalar extension, metrics) on Mathlib's
 `FiberBundle`, `VectorBundle` and `ContMDiffVectorBundle`; G1.1's
 negative-form comparisons; G1.3's `*Cl_base` and exterior Gram norm.
@@ -921,7 +921,7 @@ algebra-bundle action obtained by the Clifford universal property; prove
 the two presentations equivalent. Define module maps, isometries, direct
 sums, pullbacks, tensor twists and graded modules with anticommutation
 equations, and supply local-frame change and smoothness APIs. *Needs:*
-SmoothBundlesConnections B1–B5's Hermitian vector bundles, sums, duals,
+SmoothBundlesConnections Layers 1–5's Hermitian vector bundles, sums, duals,
 pullbacks and tensor products; Mathlib `CliffordAlgebra.lift`; G1.2's
 geometric convention; G3.1's algebra bundle.
 
@@ -959,7 +959,7 @@ tensor/dual/pullback connections and curvature compatibility
 use B3's invariant-vector parallel-section theorem on the invariant tensor
 c (Nicolaescu, Lemma 12.1.31, p. 636). The principal connection must induce the prescribed V connection;
 an arbitrary principal connection is not automatically Levi-Civita.
-*Needs:* SmoothBundlesConnections B5's connections and curvature on
+*Needs:* SmoothBundlesConnections Layer 5's connections and curvature on
 Mathlib's `CovariantDerivative`, and B3's invariant-vector
 parallel-section theorem; Mathlib's
 `CovariantDerivative.leviCivitaConnection` for the tangent connection ∇^V;
@@ -1236,7 +1236,7 @@ extension. *Needs:* G4.1a/G4.1b's structure groups; Tau Ceti's principal
 bundles, cocycle gluing, orthonormal frame bundle and frame orientations
 listed under the suppliers; TopologicalKTheory T6.4's numerable
 principal-bundle category; CharacteristicClasses C1.0's oriented frames and
-metric-change transport; SmoothBundlesConnections B1's descent and frames
+metric-change transport; SmoothBundlesConnections Layer 1's descent and frames
 and B2; G1.1's μ₂ with Tau Ceti
 `TauCeti.Lie.nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed`.
 
@@ -1345,7 +1345,7 @@ G4.2's lifts and
 equivalences; Tau Ceti's cocycle gluing and cohomologous-cocycle
 homeomorphism listed under the suppliers; TopologicalKTheory T6.4 for
 numerability, refinement and associated bundles;
-SmoothBundlesConnections B1's descent; CharacteristicClasses
+SmoothBundlesConnections Layer 1's descent; CharacteristicClasses
 C1's canonical zero-frame bundle; G4.1a's covering with its central
 kernel; G1.1's μ₂.
 
@@ -1480,7 +1480,7 @@ existence and a chosen trivialization.
 G1.1; the Tau Ceti covering, Lie projection, principal bundles, cocycle gluing,
 orthonormal frame bundle, orientation double cover and integral Thom and Euler
 classes; Mathlib's CW complexes and continuous Riemannian bundles;
-SmoothBundlesConnections B1, B2 and B6.0; TopologicalKTheory T6.4;
+SmoothBundlesConnections Layers 1 and 2 and §B6.0; TopologicalKTheory T6.4;
 CharacteristicClasses C1, C3.2, C3.5 and C7.3; AlgebraicTopology Stages 2–6
 and §8.9; SpinRepresentations Layer 2.
 
@@ -1593,7 +1593,7 @@ G1.4's odd factors; G2.1's half-spin eigenspaces; G4.1b's Lie algebra
 isomorphism; G4.2's lift; for tangent bundles Mathlib's
 `CovariantDerivative.leviCivitaConnection` with Tau Ceti's smoothness
 instance `CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`;
-SmoothBundlesConnections B5;
+SmoothBundlesConnections Layer 5;
 G3.3's compatibility.
 
 **Checks.**
@@ -1674,7 +1674,7 @@ bivector sign; G1.2's Fock action; G2.1's Γ; G4.2's lifts; G4.4's torsor
 and G4.4a's rank-two criterion; G5.1's
 connection; ComplexKahlerGeometry K1/K4's Hermitian line bundles;
 CharacteristicClasses C1.6's classification of complex lines by H²(X;ℤ)
-and C3.2's c₁=e; SmoothBundlesConnections B5's curvature.
+and C3.2's c₁=e; SmoothBundlesConnections Layer 5's curvature.
 
 **Checks.**
 - z=cos θ+sin θ e₁e₂ has (e₁e₂)²=−1 and ze₁=e₁z^(−1), so
@@ -1969,8 +1969,8 @@ H^(s+1)(E⁺)→H^s(E⁻) is independent of s. *Needs:* Mathlib's
 `CovariantDerivative.leviCivitaConnection` for ∇^LC, with Tau Ceti's
 smoothness instance
 `CovariantDerivative.instContMDiffCovariantDerivativeLeviCivitaConnection`;
-G3.2; G3.3; SmoothBundlesConnections B5's `CovariantDerivative`; Mathlib
-`OrthonormalBasis`; DifferentialGeometry L5–L9's integration; the
+G3.2; G3.3; SmoothBundlesConnections Layer 5's `CovariantDerivative`; Mathlib
+`OrthonormalBasis`; DifferentialGeometry Layers 5–9's integration; the
 differential-operator, ΨDO-identification, Sobolev-mapping and
 elliptic-estimate contracts P1.0/P4–P6 whose owner the supplier section
 names; ComplexKahlerGeometry K5a and K5a.DistributionalAction; G2.1's Γ.
@@ -2017,12 +2017,12 @@ curvature contraction and normal-frame calculation. This is the connection-induc
 Dirac operator; an arbitrary first-order Dirac-type operator may carry an
 additional zero-order term. Compare its Bochner connection with PDO P1's
 canonical construction and its Laplace-type realization with K5. *Needs:*
-G6.1; G3.3's curvature compatibility; SmoothBundlesConnections B5's
+G6.1; G3.3's curvature compatibility; SmoothBundlesConnections Layer 5's
 curvature, with Tau Ceti's `CovariantDerivative.curvatureOperator` for
 R^E; RiemannianGeometry R1's orthonormal geodesic frames (item 4) for the
 normal-frame calculation; the
-differential-operator contract P1.0 whose owner the supplier section
-names, with P1's Bochner connection; ComplexKahlerGeometry §5.7's
+differential-operator contract PseudodifferentialOperators §P1.0 whose owner the supplier section
+names, with PseudodifferentialOperators Layer 1's Bochner connection; ComplexKahlerGeometry §5.7's
 Laplace-type theory.
 
 **Checks.**
@@ -2162,7 +2162,7 @@ or twisted class in `K_c(TM)` constructed here. Export the graded product, pullb
 spin isometries and twisted-bundle comparisons. Numerical analytic versus
 topological index equality is outside this roadmap. *Needs:* G5.1's
 half-spin bundles; G2.1's Γ; G6.1's symbol; TopologicalKTheory T3's
-compact-support K-theory; SmoothBundlesConnections B1's pullback bundles.
+compact-support K-theory; SmoothBundlesConnections Layer 1's pullback bundles.
 
 **Checks.**
 - Flat plane with c(v)=v₁iZ+v₂iY and G2.1's S⁺=ℂ(1,−1), S⁻=ℂ(1,1):
@@ -2244,7 +2244,7 @@ This symmetry is asserted for the untwisted spin operator. A general
 Hermitian twist W has no asserted quaternionic kernel or even complex index;
 a compatible quaternionic symmetry for a twist requires its own intertwining
 data. IndexTheory I7.5 consumes the numerical Â/signature comparison; it
-is not an input to this construction. *Needs:* SpinRepresentations L7's
+is not an input to this construction. *Needs:* SpinRepresentations Layer 7's
 real Clifford classification; Tau Ceti
 `Representation.IsQuaternionicStructure`; Mathlib `Quaternion.ofComplex`;
 G5.1; G6.0; G6.1's domains and chiral adjoints; ComplexKahlerGeometry

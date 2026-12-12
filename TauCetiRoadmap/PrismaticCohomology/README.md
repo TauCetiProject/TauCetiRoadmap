@@ -2511,7 +2511,7 @@ That the map in `(3)` is an equivalence is BS22 Proposition 8.5; `(3)` only cons
 
 (BS22, Example 8.3; p. 63; BS22, §8.1, before Proposition 8.5; p. 64; BS22, Remark 4.6; p. 38.)
 
-*Needs:* EnhancedDerivedSheaves §E5:animation.2 (`frobenius_zero_on_positive_homotopy`, `perfection_isDiscrete`), §2.22, §2.3, §2.10, §2.2, §0.84, §0.65, §1.20, DerivedModuleAlgebra §§0.1–0.17, 0.25, DerivedDeRhamCohomology §§5.1–5.7, 5.17, PerfectoidSpaces §§P1.16–P1.18, P1.24–P1.25, §1.25, Mathlib `PerfectRing`.
+*Needs:* EnhancedDerivedSheaves §E5:animation.2 (`frobenius_zero_on_positive_homotopy`, `perfection_isDiscrete`); §2.22, §2.3, §2.10, §2.2, §0.84, §0.65, §1.20, DerivedModuleAlgebra §§0.1–0.17, 0.25, DerivedDeRhamCohomology §§5.1–5.7, 5.17, PerfectoidSpaces §§P1.16–P1.18, P1.24–P1.25, PerfectoidSpaces §P4.15.2, Mathlib `PerfectRing`.
 
 **Proof route.** Use the localization universal property of the colimit. After the characteristic-p conjugate-filtration comparison, apply the supplied generic animated-perfection theorems to identify the colimit with the discrete perfection of `π₀S` (BS22 Example 8.3, p.63).
 
@@ -2523,7 +2523,7 @@ The operation `P⁰` below is a natural map of underlying spectra; it is not ass
 
 (BS22, Lemma 8.4 and its proof; p. 63; BS22, Proof of Lemma 8.4; p. 63.)
 
-*Needs:* AInfCohomology §AI.7.2 (`AInf.Trace.tateFinite`, `AInf.Trace.tateDiagonal`), EnhancedDerivedSheaves §E5:presentability.2 (`spectra`) and §E5:spectra-comparison (`eilenbergMacLane`, `moduleSpectra_equiv_derived`), §2.22, §2.12, §0.65, §0.61, §0.84, §1.7, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, EnhancedDerivedSheaves §E5:abstract.2, §0.67.
+*Needs:* AInfCohomology §AI.7.2 (`AInf.Trace.tateFinite`, `AInf.Trace.tateDiagonal`), EnhancedDerivedSheaves §E5:presentability.2 (`spectra`) and §E5:spectra-comparison.1 (`eilenbergMacLane`, `moduleSpectra_equiv_derived`); §2.22, §2.12, §0.65, §0.61, §0.84, §1.7, DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §§1.10–1.23, EnhancedDerivedSheaves §E5:abstract.2; §0.67.
 
 Prerequisite API: the natural underlying-spectrum `P⁰` operation on characteristic-p `E∞-algebras` kills `π_n` for `n>0`, is `x↦x^p` on discrete algebras, and is identified with termwise Frobenius on simplicial-cosimplicial ordinary algebras. It need not be an `E∞-ring` map or linear over an arbitrary coefficient ring (Lur11 Construction 2.2.6 and Warnings 2.2.8, 2.2.10, pp.34–35).
 
@@ -2794,7 +2794,7 @@ A supplier row specifies the interface used, under the hypotheses shown. Its the
 | PerfectoidSpaces §§P1.16–P1.18, P1.24–P1.25; §§P4.15.2–P4.15.5 | 0–2 | Integral perfectoid predicate, tilt, `A_inf`, `θ` and primitive `ξ`; prisms, rigidity, regular prismatic envelopes, completed perfection and perfect-prism equivalence; initial Fontaine prism; oriented smooth affine `Δ`, Hodge–Tate comparison, completed base change and Construction 7.6, QRSP initial prism and retract argument; André covers and surjective semiperfectoid perfectoidization. Extensions to an invertible ideal, formal schemes and general animated inputs are identified above. |
 | PerfectoidQuotients §0.0; §§0.1, 0.3 | 0–2 | `perfectoid_tor_independence` and `fontaine_tor_independence` for completed perfectoid maps; `delta_etale_extension`, `completeEtale_algebraization`, `delta_witt2_etale`, `delta_derivedCompletion`, `perfectPrism_completeEtale_lift` with the stated complete étale hypotheses. Quasisyntomic/QRSP predicates, p-completed cotangent consequences and bounded Witt torsion retain their original hypotheses; the semiperfectoid universal quotient is supplied by PerfectoidSpaces §§P4.15.2–P4.15.5. |
 | EnhancedDerivedSheaves §E1.9; DerivedDeRhamCohomology §5.23 | `1` | `perfect_proper_pushforward` for perfect complexes tensored with bounded finitely presented, target-flat modules of proper support over arbitrary bases; effectivity and perfectness for the compatible proper smooth p-adic tower. |
-| AInfCohomology §AI.7.2; EnhancedDerivedSheaves §§E5:presentability.2, E5:spectra-comparison | `2` | `AInf.Trace.tateFinite`, `AInf.Trace.tateDiagonal`, `spectra`, `eilenbergMacLane` and `moduleSpectra_equiv_derived` for the underlying-spectrum power operation of §2.24. |
+| AInfCohomology §AI.7.2; EnhancedDerivedSheaves §§E5:presentability.2, E5:spectra-comparison.1 | `2` | `AInf.Trace.tateFinite`, `AInf.Trace.tateDiagonal`, `spectra`, `eilenbergMacLane` and `moduleSpectra_equiv_derived` for the underlying-spectrum power operation of §2.24. |
 | EnhancedDerivedSheaves §E5:animation.2 | `2` | `frobenius_zero_on_positive_homotopy` and `perfection_isDiscrete` for characteristic-p animated rings. |
 | EtaleCohomologyFoundations §§0.5–0.6, F.0.4, F.1, F.2.1 | `2` | Qcqs continuity, `VanishingCycles.universalHomeomorphismEtaleEquivalence`, `VanishingCycles.finiteCoefficientCohomology` and `VanishingCycles.properBaseChange` for arbitrary torsion. |
 

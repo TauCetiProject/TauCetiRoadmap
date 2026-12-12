@@ -323,7 +323,7 @@ Over F_q of characteristic p>k choose ℓ≠p, E=Q_ℓ(μ_p), and a nontrivial a
 
 A proof route is as follows. Pull back the rank-one Artin–Schreier sheaf along e and apply the supplied compact-support direct image. Use exceptional base change to identify geometric stalks; distinguish a complex from its trace function.
 
-*Needs:* §3.4; EtaleCohomologyFoundations §§F.2–F.4; EtaleCohomologyFoundations §§F.1–F.4.6; EtaleDualityAndPerverseSheaves §3.4; FourierDeligneTransform §§2.2–2.5; EtaleDualityAndPerverseSheaves §§3.2–3.8.
+*Needs:* §3.4; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6; EtaleCohomologyFoundations §§F.1–F.4.6; EtaleDualityAndPerverseSheaves §3.4; FourierDeligneTransform §§2.2–2.5; EtaleDualityAndPerverseSheaves §§3.2–3.8.
 
 **Checks.**
 
@@ -750,7 +750,7 @@ For n≥3 and the parameter maps used in the two-factor monodromy argument, prov
 
 A proof route is as follows. Factor h_n through the dense open of H_(n,k) where the fixed hyperplane section is smooth; its fibres are the punctured affine cones over these connected sections. Factor h_(n−1) through the incidence of a leading form and a nonzero vector on its cone; the remaining lower coefficients form a nonempty smooth open of affine space. For n≥3 the projective sections are geometrically connected, and their punctured cones are 𝔾_m-bundles, hence geometrically connected. Apply IG.5.7 first to these smooth surjections and then to the dense opens in the normal connected spaces H_(n,k) and H_(n−1,k).
 
-*Needs:* InverseGaloisAndArithmeticFundamentalGroups IG.5.7, *Finite-cover criteria for full monodromy image*; §6.1; EtaleCohomologyFoundations §§F.2–F.4.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups IG.5.7, *Finite-cover criteria for full monodromy image*; §6.1; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6.
 
 **Checks.**
 

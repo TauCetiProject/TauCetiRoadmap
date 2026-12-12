@@ -543,7 +543,7 @@ Its API includes:
 - On the interval-first cylinder I×[0,1] with orientation (e_t,e_s), the outward-first faces are [0,1] with direction +e_s at t=1 (det(e_t,e_s)=+1) and −e_s at t=0 (det(−e_t,−e_s)=+1), and on the free face +e_t at s=0 (det(−e_s,e_t)=+1) and −e_t at s=1, which is minus the product orientation of I×∂[0,1]=I×([1]−[0]), the sign (−1)^(dim I) of DifferentialGeometry 5.5b's product rule. Reversing the cylinder puts +[0,1] at t=0 and −[0,1] at t=1, the M⊔(−N) convention with M=N=[0,1]; inward-first faces would give the opposite end signs.
 - On ℝ with its increasing orientation, the pin's oriented-chart generator at 0 has reduced connecting-map image [−1]−[1] (the zero-sphere generator [−b₀]−[b₀] with b₀=1), while AlgebraicTopology 6.3's segment [−1,1] has [1]−[−1], so u₁=−1; identifying the two generators without u₁ would reverse the fundamental class of every oriented 1-manifold and give the positive interval the boundary [0]−[1], against the outward-first rule.
 
-*Needs:* Tau Ceti `TauCeti.Manifold.Orientation`, `TauCeti.Manifold.Orientation.neg`, `TauCeti.Manifold.Orientation.pullback`, `TauCeti.Manifold.Orientation.prod`, `TauCeti.boundaryOrientation`, `TauCeti.Manifold.Orientation.interval`, `TauCeti.IsOrientedAtlas.orientation`, `TauCeti.orientable_closedBall`, `TauCeti.localOrientationOfManifoldOrientation` and `TauCeti.reducedSingularHomologySphereIso`; B1.6 corner models; DifferentialGeometry §§2.1–2.2 and 5.5b; AlgebraicTopology 6.3; SpinGeometry G4–G5.0; GeneralizedCohomology G5 bundle diagrams.
+*Needs:* Tau Ceti `TauCeti.Manifold.Orientation`, `TauCeti.Manifold.Orientation.neg`, `TauCeti.Manifold.Orientation.pullback`, `TauCeti.Manifold.Orientation.prod`, `TauCeti.boundaryOrientation`, `TauCeti.Manifold.Orientation.interval`, `TauCeti.IsOrientedAtlas.orientation`, `TauCeti.orientable_closedBall`, `TauCeti.localOrientationOfManifoldOrientation` and `TauCeti.reducedSingularHomologySphereIso`; B1.6 corner models; DifferentialGeometry §§2.1–2.2 and 5.5b; AlgebraicTopology 6.3; SpinGeometry Layer 4–§5.0; GeneralizedCohomology Layer 5 bundle diagrams.
 
 ### 2.3 Quotient and bundle adapters (B1.5)
 
@@ -642,7 +642,7 @@ Its API includes:
 - For ([0,1],{0,1}), the relative interval has boundary [1]−[0], not zero in H₀({0,1}).
 - For X=A every relative class becomes zero; forgetting the free face would leave an incorrect absolute class.
 
-*Needs:* B1.1–B1.2; DifferentialGeometry §5.5b; GeneralizedCohomology G5 structure maps.
+*Needs:* B1.1–B1.2; DifferentialGeometry §5.5b; GeneralizedCohomology Layer 5 structure maps.
 
 ### 2.6 Small representatives (B1.4)
 
@@ -726,7 +726,7 @@ Their API includes:
   giving (1,1,1) in the bounding/nonbounding convention. A meridian bounding
   a Spin disc would give (1,1,0) and would not identify the Lie Spin filling.
 
-*Needs:* B1.5–B1.6; Mathlib `sigPos` and `sigNeg` for the signature of the relative intersection form; AffineMorseLefschetz A0, A5–A6; ComplexKahlerGeometry K7.1; CharacteristicClasses C3; SpinGeometry G4; IndexTheory I7.2.
+*Needs:* B1.5–B1.6; Mathlib `sigPos` and `sigNeg` for the signature of the relative intersection form; AffineMorseLefschetz A0, A5–A6; ComplexKahlerGeometry K7.1; CharacteristicClasses C3; SpinGeometry Layer 4; IndexTheory I7.2.
 
 ### Examples
 
@@ -989,7 +989,7 @@ The transgression, operation-algebra and Adams APIs include:
 The algebraic Borel input is Guillou–Weibel v1, Theorem 6.2, p.18, at ℓ=2;
 the Steenrod algebra computation is Miller, Chapter 1, Theorem 11.2.
 
-*Needs:* B4.1; DGFloer Layer 1 items 2–4; AlgebraicTopology §§8.8c, 8.10 and 8.11b (EM models, universal classes and loop comparison); GeneralizedCohomology G2–G3 HA, towers and completion.
+*Needs:* B4.1; DGFloer Layer 1 items 2–4; AlgebraicTopology §§8.8c, 8.10 and 8.11b (EM models, universal classes and loop comparison); GeneralizedCohomology Layers 2–3 HA, towers and completion.
 
 ### 4.3 Thom and Wu classes (B4.3)
 
@@ -1111,7 +1111,7 @@ The odd-prime and p-simple-system API includes:
 - With τx=ι₂ and y=βx, τy=−βι₂=2βι₂ at p=3; applying β again gives zero on both sides since β²=0.
 - The degree-three generator z has z²=−z², hence z²=0 at p=3; at p=2 this argument yields no vanishing. The transpotence has degree 2·3+2=8.
 
-*Needs:* B4.1–B4.2 coherent diagonals and towers; DGFloer Layer 1 item 2's multiplicative Serre sequence and item 4's loop-fibre identification ΩK(A,n)≃K(A,n−1); AlgebraicTopology §§8.8c, 8.10 and 8.11b (EM models, universal classes, loop comparison and cohomology suspension); GeneralizedCohomology G2–G3; DGAInfinity Layer 0 graded tensors.
+*Needs:* B4.1–B4.2 coherent diagonals and towers; DGFloer Layer 1 item 2's multiplicative Serre sequence and item 4's loop-fibre identification ΩK(A,n)≃K(A,n−1); AlgebraicTopology §§8.8c, 8.10 and 8.11b (EM models, universal classes, loop comparison and cohomology suspension); GeneralizedCohomology Layers 2–3; DGAInfinity Layer 0 graded tensors.
 
 ### Examples
 
@@ -1517,7 +1517,7 @@ Its API includes:
 - The empty manifold gives stable degree 0.
 - The interval boundary gives 1−1=0 after passage to coefficients, with the endpoint signs retained before augmentation.
 
-*Needs:* B5.4; B2.4; StringOrientation S2.3 framed isomorphism; GeneralizedCohomology G5 Thom-to-ordinary orientation and sphere spectrum.
+*Needs:* B5.4; B2.4; StringOrientation S2.3 framed isomorphism; GeneralizedCohomology Layer 5 Thom-to-ordinary orientation and sphere spectrum.
 
 ### 5.6 Umkehr comparison (B5.6)
 
@@ -1595,7 +1595,7 @@ Its API includes:
 - For connective coefficients and total degree 0 only (p,q)=(0,0) contributes.
 - For two target components degree-zero coefficients are two copies of Ω₀, not their sum collapsed to a single copy.
 
-*Needs:* B5.4; AlgebraicTopology Layer 4 CW skeleta; GeneralizedCohomology G3 homotopy-colimit and spectral filtration comparisons.
+*Needs:* B5.4; AlgebraicTopology Layer 4 CW skeleta; GeneralizedCohomology Layer 3 homotopy-colimit and spectral filtration comparisons.
 
 ### Examples
 
@@ -1805,7 +1805,7 @@ Its API includes:
 - CP⁴ has Newton number 5; gcd(5,10)=5, whereas CP² has 3 and generates the degree-four lattice.
 - H_C(1,1) is CP¹: its Chern Newton number is +2, not −2, explaining the m,n≥2 hypothesis.
 
-*Needs:* B4.7–B4.8; B5.4; B1.6; CharacteristicClasses C3; GeneralizedCohomology G3.9 and G5 stable Hurewicz; ComplexKahlerGeometry K7.1; IndexTheory I7.2.
+*Needs:* B4.7–B4.8; B5.4; B1.6; CharacteristicClasses C3; GeneralizedCohomology G3.9 and Layer 5 stable Hurewicz; ComplexKahlerGeometry K7.1; IndexTheory I7.2.
 
 ### 6.6 Wall calculation and integral SO ring (B6.2)
 
@@ -2079,7 +2079,7 @@ Its API includes:
 - The Lie-spin torus has q(a)=q(b)=q(a+b)=1 and Arf 1.
 - S² has H₁=0 and Arf 0; disconnected surfaces use the orthogonal direct sum.
 
-*Needs:* B3.2(a) (GeometricTopology Layer 4.3.1); SpinGeometry G4.3–G4.4 existence and torsor of lifts on Σ, and G6 item 5 circle and torus lifts; AlgebraicTopology Layer 6 H₁ and mod2 duality. No bordism coefficient calculation is used.
+*Needs:* §1.1 (GeometricTopology Layer 4.3.1); SpinGeometry G4.3–G4.4 existence and torsor of lifts on Σ, and G6 item 5 circle and torus lifts; AlgebraicTopology Layer 6 H₁ and mod2 duality. No bordism coefficient calculation is used.
 
 ### 8.2 Spin-surface filling classification (B3.2(c))
 
@@ -2106,7 +2106,7 @@ classification alone is not cited as a proof of this filling theorem.
 - A torus refinement with q(a)=q(b)=0 has a q-zero line and the corresponding handlebody filling.
 - The product Lie-spin torus has Arf 1, so it cannot be the entire Spin boundary; two copies have Arf 0 and admit the surgery construction.
 
-*Needs:* B3.2(a) (GeometricTopology Layer 4.3.1) and B3.2(b); B1–B2; GeometricTopology Layer 1 handles; AlgebraicTopology Layer 6 relative duality.
+*Needs:* §1.1 (GeometricTopology Layer 4.3.1) and §8.1; Layers 2–3; GeometricTopology Layer 1 handles; AlgebraicTopology Layer 6 relative duality.
 
 ### 8.3 Spin three-manifolds (B3.3)
 
@@ -2253,7 +2253,7 @@ early lift criterion does not depend on this bordism application.
 - A countable disjoint union of oriented half-spaces admits the componentwise coordinate frames, each of determinant 1; compactness and connectedness are unnecessary. On the empty manifold the frame and both total-space maps are empty functions.
 - The closed half-space ℍ³ has boundary and is not compact, so it has neither a finite triangulation nor B1.5's compact relative one; the obstruction route runs on its interior ℝ²×(0,∞)≅ℝ³, whose smooth triangulation is infinite and locally finite, and the inclusion of the interior is a homotopy equivalence of contractible spaces. For the solid torus S¹×D², and for S¹×[0,1)×ℝ, the interior and the manifold are both homotopy equivalent to S¹; the closed unit ball D³ is compact, yet its interior's triangulation is infinite.
 
-*Needs:* B2.4; B3.2(c), B3.3–B3.4; B4.3–B4.6; B6.1–B6.2; B1.5–B1.6; GeometricTopology Layers 1.1 and 11.3; Tau Ceti `AbstractSimplicialComplex.realizationCWComplex` and `TauCeti.IsSmoothTriangulation`, and for the nullbordism headlines `TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`, `TauCeti.boundaryOrientation` and `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`; SpinGeometry G4; SpinRepresentations Layer 7; AlgebraicTopology Layer 8; CharacteristicClasses C1.
+*Needs:* B2.4; §8.2, B3.3–B3.4; B4.3–B4.6; B6.1–B6.2; B1.5–B1.6; GeometricTopology Layers 1.1 and 11.3; Tau Ceti `AbstractSimplicialComplex.realizationCWComplex` and `TauCeti.IsSmoothTriangulation`, and for the nullbordism headlines `TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`, `TauCeti.boundaryOrientation` and `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`; SpinGeometry Layer 4; SpinRepresentations Layer 7; AlgebraicTopology Layer 8; CharacteristicClasses C1.
 
 ### 8.5 Projective boundary constructions (B3.5)
 
@@ -2296,7 +2296,7 @@ The disk-filling API includes:
 - At the chart q=1, the Hopf derivative sends (1,0) to −2k and (0,1) to −2j; its oriented determinant is negative, giving fibre degree −1.
 - At n=2 the horizontal factor contributes −1 and the fibre factor −1, giving total +1=(-1)²; at n=1 the total sign is −1.
 
-*Needs:* B1.5 disc and sphere bundles; GeneralizedCohomology G4 quaternionic projective carriers; CharacteristicClasses C1–C3; DifferentialGeometry §§2.1–2.2 boundary orientations.
+*Needs:* B1.5 disc and sphere bundles; GeneralizedCohomology Layer 4 quaternionic projective carriers; CharacteristicClasses C1–C3; DifferentialGeometry §§2.1–2.2 boundary orientations.
 
 ### Examples
 
@@ -2312,7 +2312,7 @@ Layers 1–7; StringOrientation S2.3; SpinGeometry G4; AlgebraicTopology Layers 
 
 StringOrientation S1.5 owns the Cayley plane OP², the trace-one
 idempotents of the exceptional Jordan algebra J₃(𝕆) of 3×3 Hermitian
-octonionic matrices, which S1.5 takes to be LieHighestWeight Layer 8's
+octonionic matrices, which S1.5 takes to be LieHighestWeight §8.5's
 compact real Albert algebra `compactAlbertAlgebra` over the Cayley–Dickson
 division octonions `TauCeti.DivisionOctonionReal`, in its fixed
 27-coordinate Euclidean topology. S1.5 also owns the compactness of OP²,
@@ -2357,7 +2357,7 @@ Its API includes:
 
 The idempotent and projective geometry is Baez, §§3.4 and 4.2; the chart, cell and smooth-structure comparisons are constructed here.
 
-*Needs:* StringOrientation S1.5; LieHighestWeight Layer 8 compact Albert algebra and division octonions; AlgebraicTopology Layers 4 and 6 cells and cup products; Mathlib finite-dimensional real topology.
+*Needs:* StringOrientation S1.5; LieHighestWeight §§8.4–8.5 compact Albert algebra and division octonions; AlgebraicTopology Layers 4 and 6 cells and cup products; Mathlib finite-dimensional real topology.
 
 ### 9.2 Compact automorphisms and Spin isotropy (B3.7)
 
@@ -2441,7 +2441,7 @@ module above, volume sign included. Supply inverse continuous/smooth
 comparisons on these actual group maps.
 Derive from S1.5's transitivity on OP² that S1.5's F₄ acts transitively on
 ordered Jordan frames: triples (E₁,E₂,E₃) of pairwise orthogonal trace-one
-idempotents with E₁+E₂+E₃=1 (LieHighestWeight Layer 8 identifies the
+idempotents with E₁+E₂+E₃=1 (LieHighestWeight §8.5 identifies the
 trace-one idempotents with the primitive ones and shows that every complete
 orthogonal primitive frame has three members). By S1.5's theorem some
 automorphism sends E₁ to E_0. It then sends E₂ and E₃ into the Peirce
@@ -2487,7 +2487,7 @@ Its API includes:
 - The frames (E_0,diag(0,1,0),diag(0,0,1)) and (E_0,diag(0,0,1),diag(0,1,0)) correspond to the antipodal points t=1 and t=−1, a=0, of S⁸. The antipodal map of ℝ⁹ has determinant −1 and is not in SO(9), but the rotation by π in the plane of t and the real part of a lies in SO(9) and exchanges the two points. So ordered frames, and not only unordered ones, form a single orbit.
 - The ordered frames fibre over OP² (dimension 16) with fibre S⁸, so they form a 24-dimensional orbit, and the stabilizer of a frame has dimension 52−24=28. The action is therefore transitive but not simply transitive.
 
-*Needs:* B3.6; StringOrientation S1.5; SmoothBundlesConnections B1.4; LieGroups Layers 2 and 4; LieHighestWeight Layer 8 derivations, primitive idempotents and frames; SpinRepresentations Layer 7; Tau Ceti `TauCeti.CliffordAlgebra.realCliffordSpinUnitsRangeLieGroup`, `TauCeti.CliffordAlgebra.realCliffordSpinContinuousMulEquivUnitsRange`, `TauCeti.CliffordAlgebra.isLocalDiffeomorph_realCliffordSpinToSpecialOrthogonalSmoothRange`, `TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalLieEquivSo`, `TauCeti.CliffordAlgebra.realCliffordSpinLieEquivQuadratic`, `CliffordAlgebra.bivectorEquivSo`, `CliffordAlgebra.bivectorExteriorEquivQuadraticLieSubalgebra`, `CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_posDef`, `TauCeti.posDef_realCliffordForm_zero` and `ContinuousMonoidHom.toContMDiffMonoidMorphism`; Mathlib `exteriorPower.finrank_eq`.
+*Needs:* B3.6; StringOrientation S1.5; SmoothBundlesConnections B1.4; LieGroups Layers 2 and 4; LieHighestWeight §8.5 derivations, primitive idempotents and frames; SpinRepresentations Layer 7; Tau Ceti `TauCeti.CliffordAlgebra.realCliffordSpinUnitsRangeLieGroup`, `TauCeti.CliffordAlgebra.realCliffordSpinContinuousMulEquivUnitsRange`, `TauCeti.CliffordAlgebra.isLocalDiffeomorph_realCliffordSpinToSpecialOrthogonalSmoothRange`, `TauCeti.CliffordAlgebra.realCliffordSpecialOrthogonalLieEquivSo`, `TauCeti.CliffordAlgebra.realCliffordSpinLieEquivQuadratic`, `CliffordAlgebra.bivectorEquivSo`, `CliffordAlgebra.bivectorExteriorEquivQuadraticLieSubalgebra`, `CliffordAlgebra.spinToSpecialOrthogonal_surjective_of_posDef`, `TauCeti.posDef_realCliffordForm_zero` and `ContinuousMonoidHom.toContMDiffMonoidMorphism`; Mathlib `exteriorPower.finrank_eq`.
 
 ### 9.3 Normal Bott comparison and sign witness (B3.8)
 
@@ -2564,7 +2564,7 @@ the kernel theorem for Cayley-plane bundles is StringOrientation S5's.
 - For HP² the expansion gives p₁=2u, p₂=7u², and (7·7−4)/45=1; an integral half-class is u≠0.
 - CP² has w₂ equal to the nonzero hyperplane class, while RP² has nonzero w₁. Neither reaches the Spin obstruction test on the OP² carrier.
 
-*Needs:* B3.8; StringOrientation S1.5; GeneralizedCohomology G4; CharacteristicClasses C3 and C7.3a; IndexTheory I7.2.
+*Needs:* B3.8; StringOrientation S1.5; GeneralizedCohomology Layer 4; CharacteristicClasses C3 and C7.3a; IndexTheory I7.2.
 
 ### Examples
 
@@ -2759,7 +2759,7 @@ Its API includes:
 - For F=S¹ with its chosen orientation, ∂(I×S¹)=S¹−S¹; the two end coefficients are +1 and −1 and sum to 0.
 - For G trivial, base point and A empty, F=I would give a total space with two boundary points and is excluded. The square I×I has four boundary edges, whereas I×S¹ has only its two end circles; compactness alone would not justify the boundary formula.
 
-*Needs:* B1–B2 and B5.4; CharacteristicClasses C1.3–C1.4; GeneralizedCohomology G5 bundle-diagram collapses and coherent comparison.
+*Needs:* Layers 2–3 and B5.4; CharacteristicClasses C1.3–C1.4; GeneralizedCohomology Layer 5 bundle-diagram collapses and coherent comparison.
 
 ### 10.3 Orientation kernels (B6.5)
 
@@ -3029,7 +3029,7 @@ explained immediately after it. Its route uses that paper’s §§3–4, the ABP
 splitting and Stolz's 2-primary transfer theorem; none of these statements
 asserts an arbitrary-parameter-space kernel equality.
 
-*Needs:* B6.4; B3.0, B3.4; B4.2, B4.7–B4.8 and B6.1–B6.2; GeneralizedCohomology G3.8–G3.9 and G4–G5; TopologicalKTheory T5–T7; RiemannianGeometry R1; IndexTheory I2–I5.
+*Needs:* B6.4; B3.0, B3.4; B4.2, B4.7–B4.8 and B6.1–B6.2; GeneralizedCohomology G3.8–G3.9 and Layers 4–5; TopologicalKTheory T5–T7; RiemannianGeometry R1; IndexTheory I2–I5.
 
 ### Examples
 
@@ -3472,7 +3472,7 @@ retain their native hypotheses and chosen smooth structures.
 | [DifferentialGeometry](../DifferentialGeometry/README.md), 2.1, 2.2, 5.5b, 10.2 | 2.1's manifold orientation, the pinned `TauCeti.Manifold.Orientation` (the quotient of `OrientationLift`, a model orientation with locally constant chart signs obeying the transition-Jacobian rule); 2.2's oriented-atlas criterion for boundaryless manifolds, in the direction from an orientation to an oriented atlas (2.2's orientation-preserving maps, pullback and product orientations and the direction from an oriented atlas to an orientation are realised at the pin and consumed from it, as in From Tau Ceti); 5.5b's smooth face structure (its local quadrant data and the depth they count) and face-indexed abstract boundary of a manifold with corners, with the outward-first orientation of its sheets and the product boundary sign; 5.5b gives no manifold structure on the depth strata, which B1.6 constructs from those quadrant charts for its corner Sard and transversality theorems; 10.2's Sard theorem in all dimensions, consumed for boundaryless sources: for a C^∞ map f:M→N between manifolds over finite-dimensional real models, M boundaryless and Lindelöf, the image of the points where `mfderiv` is not surjective is `TauCeti.IsNullSet` in N, with no relation between the two dimensions | B1.1 owns the comparisons of this one orientation with cycle and witness records (the faces of a witness among 5.5b's boundary sheets included), frames, local homology, half-space and corner atlases in dimension at least2, and the point sign σ; B1.6 extends 10.2's Sard theorem to half-space and face-structured sources through their depth strata and derives its transversality theorems from 10.2 applied on those strata |
 | [GeometricTopology](../GeometricTopology/README.md), Layer1, Layer4.3.1 and Layer11.3 | finite nonsingular-F₂ quadratic Arf algebra (Layer4.3.1, itemized below); collar neighbourhoods, gluing along a codimension-zero piece of the boundary, handle attachment and the isotopy uniqueness of tubular neighbourhoods (Layer1; their existence for boundaryless models is the pinned `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_subset`), and the interior of a second-countable manifold with boundary as a boundaryless manifold whose inclusion is a homotopy equivalence (Layer1.1); the existence of Whitehead's smooth triangulation of a smooth manifold, a homeomorphism satisfying the pinned `TauCeti.IsSmoothTriangulation` (Layer11.3) | B1.6 owns neat embeddings, relative/parametric transversality with relative Whitney approximation, corner rounding, compact neighbourhoods, doubles; B1.5 owns the relative boundary triangulation |
 | [SmoothBundlesConnections](../SmoothBundlesConnections/README.md), B1.4 | free proper smooth quotients, their principal projections and submersion uniqueness, homogeneous spaces and native discrete quotient comparison | B1.5 only adapts their tangent and structure data to cycles |
-| StringOrientation S1.3, S1.5, S2.2, S2.3, S5.3 | S1.3's existence criterion and H³-torsor of String lifts; S1.5's Cayley plane OP² (trace-one idempotents of LieHighestWeight Layer 8's compact Albert algebra), a closed smooth 16-manifold F₄/Spin(9), F₄ (its automorphism group) as a compact connected 52-dimensional Lie group with its smooth transitive action and Spin(9) isotropy acting on the Peirce complement by the real spin representation, the cells, H*(OP²;ℤ)=ℤ[u]/(u³), p₂=6u, p₄=39u², the Euler class 3u², signature 1, the unique Spin structure and String lift class, and p(HP²)=1+2u+7u²; S2.2's isomorphism Ω^θ_n≅π_nMθ for every G5 bundle diagram θ, natural and multiplicative; S2.3's Ω^fr_n≅π_nS and π₃S≅ℤ/24 with generator ν; S5.3's equivalence MSpin[1/2]≃MSO[1/2] alone, whose proof there uses no BordismFormalGroups item, and not its Hovey splitting | B5 owns the finite-rank bijections, the theories over spaces and pairs and the comparison of their point specializations with S2.2–S2.3; B4.8 owns the odd-primary oriented Adams and comodule-algebra calculation and B3.4 its transport to MSpin; Layer 9 defines neither OP² nor F₄ again and owns the idempotent charts and their comparison with S1.5's smooth structure, the Peirce Clifford module and its identification of S1.5's isotropy group with the native Spin(9), the transitivity of F₄ on ordered Jordan frames derived from S1.5's transitivity on OP², the type-F₄ Lie-algebra comparison, the sign witness and the HP^k Pontryagin formula |
+| StringOrientation S1.3, S1.5, S2.2, S2.3, S5.3 | S1.3's existence criterion and H³-torsor of String lifts; S1.5's Cayley plane OP² (trace-one idempotents of LieHighestWeight §8.5's compact Albert algebra), a closed smooth 16-manifold F₄/Spin(9), F₄ (its automorphism group) as a compact connected 52-dimensional Lie group with its smooth transitive action and Spin(9) isotropy acting on the Peirce complement by the real spin representation, the cells, H*(OP²;ℤ)=ℤ[u]/(u³), p₂=6u, p₄=39u², the Euler class 3u², signature 1, the unique Spin structure and String lift class, and p(HP²)=1+2u+7u²; S2.2's isomorphism Ω^θ_n≅π_nMθ for every G5 bundle diagram θ, natural and multiplicative; S2.3's Ω^fr_n≅π_nS and π₃S≅ℤ/24 with generator ν; S5.3's equivalence MSpin[1/2]≃MSO[1/2] alone, whose proof there uses no BordismFormalGroups item, and not its Hovey splitting | B5 owns the finite-rank bijections, the theories over spaces and pairs and the comparison of their point specializations with S2.2–S2.3; B4.8 owns the odd-primary oriented Adams and comodule-algebra calculation and B3.4 its transport to MSpin; Layer 9 defines neither OP² nor F₄ again and owns the idempotent charts and their comparison with S1.5's smooth structure, the Peirce Clifford module and its identification of S1.5's isotropy group with the native Spin(9), the transitivity of F₄ on ordered Jordan frames derived from S1.5's transitivity on OP², the type-F₄ Lie-algebra comparison, the sign witness and the HP^k Pontryagin formula |
 | [DGFloer](../DGFloer/README.md), Layer1 items2–4 | item 2's ordinary homology and multiplicative cohomology Serre spectral sequence of a Serre fibration over a CW base, with local coefficients, and item 3's convergence theorems for the spectral sequence of a filtered complex; item 4's functorial abelian Eilenberg–MacLane spaces K(A,n) with their uniqueness, and its identification of the loop fibre ΩK(A,n) of the path-loop fibration with K(A,n−1) for n≥2 | B4.2 owns transgression, Kudo's theorem and Borel's transgression theorem, and B4.7 their odd-prime forms; the path-loop inductions computing H*(K(F₂,n);F₂) and H*(K(Z/p,n);F_p) are B4.2's and B4.7's |
 | [DGAInfinity](../DGAInfinity/README.md), Layer 0 | ℤ-graded modules with the Koszul sign rule: homogeneous multilinear maps of a degree, tensor products, duals under finite-projectivity hypotheses, and the braiding x⊗y↦(−1)^(deg x·deg y) y⊗x of the symmetric monoidal structure on cochain complexes | B4.1 builds its signed integral higher diagonals on it and B4.7 its odd Hopf objects and exterior Q_i; the Steenrod and Adams constructions and their Ext and Yoneda-product signs are here |
 | [GeneralizedCohomology](../GeneralizedCohomology/README.md), G1–G5 | actual spectral homology on pairs, G1.1 morphisms of theories, G3.3's arbitrary-CW comparison theorem, G3.8 connective covers, finite duality and G5.2's unframed Thom collapse with its stabilized embedding comparison, compatible universal bundle diagrams with cofinal reindexing, MO/MSO/MSpin/MU^(2) and quaternionic smooth carriers, G5.5's ABS orientation | geometric cycles, ξ-lifts and PT, coefficient rings and transfer/kernel calculations are here |

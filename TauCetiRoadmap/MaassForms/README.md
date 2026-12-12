@@ -1141,7 +1141,7 @@ Prove the **Euler product**
 `L(s, f) = ∏_p (1 - λ_f(p) p^{-s} + χ(p) p^{-2s})^{-1}` on `Re s > 1` from the multiplicativity of
 4.6 (i), and the bad-prime factors from 4.6 (iv): for trivial `χ` and `p ‖ N` the factor is
 `(1 + η_p(f) p^{-1/2 - s})^{-1}`, and for `p² ∣ N` it is `1`.
-*Needs:* 4.6, 2.4; AutomorphicLFunctionsAndLocalFactors AL.2.1.1, AL.2.2.4, AL.3.5.3, AL.3.6.1 and AL.R.1–AL.R.3; Mathlib's `LSeries` and Euler products.
+*Needs:* 4.6, 2.4; AutomorphicLFunctionsAndLocalFactors §AL.3.3.5, AL.2.2.4, AL.3.5.3, AL.3.6.1 and AL.R.1–AL.R.3; Mathlib's `LSeries` and Euler products.
 
 
 The series and the coefficient comparison.

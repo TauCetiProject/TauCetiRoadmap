@@ -1046,7 +1046,7 @@ root, so positive degree is essential. For the fixed-field construction,
 
 *Needs:* Layer 0; PerfectoidSpaces P0.6–P0.7, P0.11, P0.27, P1, P2, P4.14, P4.15.1–P4.15.4 and P5.1–P5.5; DerivedDeRhamCohomology §§PD.6 and 4.2.
 
-Layer 0; P4.15.1, P4.15.3 and P4.15.4 for limits, relative prismatic
+Layer 0; PerfectoidSpaces §P4.15.1, PerfectoidSpaces §P4.15.3 and PerfectoidSpaces §P4.15.4 for limits, relative prismatic
 cohomology and quasisyntomic lifting; DerivedDeRhamCohomology §PD.6
 and §4.2 for characteristic-`p` divided powers and their Frobenius base change. The field-based branch uses `P0`, `P1`,
 `P2`, `P4` and `P5` on the fixed root ideal and explicit plus rings.

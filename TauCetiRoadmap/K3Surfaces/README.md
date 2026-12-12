@@ -190,7 +190,7 @@ classes, Poincaré duality, the projection formula, étale Gauss–Bonnet and th
 blow-up decomposition, F.0.4 for the invariance of étale cohomology under the
 universal homeomorphism X→Y and F.2.5 for the localization sequence of
 compact-support cohomology; GlobalQuadraticForms §5.5 for Hasse–Minkowski isotropy;
-ModularCurves §2B for the norm along the quotient map in case (b);
+ModularCurves §2.2 for the norm along the quotient map in case (b);
 NeronModelsAndSemistableAbelianVarieties §5.3e for Ogg's formula in step 3.
 Step 1 also constructs the vector-field-to-pencil
 argument used in Martin v3, proof of Corollary 1.1, p.40, citing
@@ -888,7 +888,7 @@ The clean fixed-locus API is:
   an involution on a real normal line contributes 2>0. These fix the sign
   of the normal factor without dividing by a tangent determinant.
 
-*Needs:* MorseNovikov N5–N7 for continuous local index, the topological trace
+*Needs:* MorseNovikov Layers 5–7 for continuous local index, the topological trace
 formula and vector-field Poincaré–Hopf; GeometricTopology Layer 1 for tubular
 neighbourhoods; AlgebraicTopology Stages 6–7 for rational cohomology and Euler
 characteristic; DifferentialGeometry Layers 0–3, 8 and §12.1 for smooth flows,

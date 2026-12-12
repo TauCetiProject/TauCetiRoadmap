@@ -265,7 +265,7 @@ Its explicit estimate is
 
 `|#A_v(𝔽_{q_v^m}) − q_v^{mg}| ≤ 2g q_v^{m(g−1/2)} + (2^{2g} − 2g − 1) q_v^{m(g−1)}.`
 
-At `g = 1`, identify `a_v` with the trace of geometric Frobenius on `H¹`, and obtain `|a_v| ≤ 2√(q_v)`. Verify agreement with Tau Ceti's EllipticCurves Layer 3 Hasse theorem. The trace on the geometric Tate representation is instead `a_v/q_v`, by the inverse-root formula. The statement is about the finite-field reduction and its arithmetic specialization, not about counting points of the generic variety over a local field.
+At `g = 1`, identify `a_v` with the trace of geometric Frobenius on `H¹`, and obtain `|a_v| ≤ 2√(q_v)`. Verify agreement with Tau Ceti's EllipticCurves §3.4 Hasse theorem. The trace on the geometric Tate representation is instead `a_v/q_v`, by the inverse-root formula. The statement is about the finite-field reduction and its arithmetic specialization, not about counting points of the generic variety over a local field.
 
 Sources are [Milne, Chapter II, Theorem 1.1, pp. 75–76][AV]. Prerequisites are R34.2's good-reduction comparison and DWP.1 abelian point counts (§1.5), the Hasse comparison (§1.8). The point-count proof and positivity input stay with DWP.1; this target identifies their arithmetic traces and retains the formula at every residue extension.
 
@@ -293,7 +293,7 @@ For `y²=x³−x`, the residue fields `F₃` and `F₅` give the displayed `H¹`
 
 ### Dependencies
 
-*Needs:* R34.1's numerical portion; DeligneWeightsAndPurity DWP.0–DWP.1; AbelianSchemesAndArithmeticModuli §§A4.1, A4.4, A6.10–A6.11; ArithmeticGaloisRepresentations §§6.1–6.2; NeronModelsAndSemistableAbelianVarieties §5.1; EtaleCohomologyFoundations §§F.2.1–F.2.2, F.4; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T1, IG.0.T3; SchemeAndStackFoundations §3.6; JacobianChallenge Layers D–F; EllipticCurves Layer 3.
+*Needs:* R34.1's numerical portion; DeligneWeightsAndPurity DWP.0–DWP.1; AbelianSchemesAndArithmeticModuli §§A4.1, A4.4, A6.10–A6.11; ArithmeticGaloisRepresentations §§6.1–6.2; NeronModelsAndSemistableAbelianVarieties §5.1; EtaleCohomologyFoundations §§F.2.1–F.2.2, F.4.0–F.4.6; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T1, IG.0.T3; SchemeAndStackFoundations §3.6; JacobianChallenge Layers D–F; EllipticCurves Layer 3.
 
 ## Layer 3: Arithmetic specialization and comparison models (R34.3)
 
@@ -478,7 +478,7 @@ Good reduction has no vanishing-cycle contribution; a split nodal genus-one fibr
 
 ### Dependencies
 
-*Needs:* R34.1; DeligneWeightsAndPurity §§0.12, 4.3; EtaleCohomologyFoundations §§F.2.1, F.3a, F.4, F.5–F.6; LefschetzPencilsAndVanishingCycles §§0.2–2.8, 7a.1–7a.9; ModularCurvesPartII Layer 11; PadicHodgeTheory §§8.1–8.2; AInfCohomology §§AI.6.4–AI.6.6; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; CrystallineCohomology §§CR.3.3–CR.3.4, CR.3:duality.1, CR.5–CR.6; StableReduction Layers 4, 5, 7 and 8; PadicDifferentialEquationsAndRigidCohomology §RD.7.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0, R07.4.27–R07.4.28; EnhancedDerivedSheaves §§0.1–0.4; DerivedModuleAlgebra §1.T.1. The model-specific constructions and coefficient/descent identifications are targets of R34.3.
+*Needs:* R34.1; DeligneWeightsAndPurity §§0.12, 4.3; EtaleCohomologyFoundations §§F.2.1, F.3a, F.4.0–F.4.6, F.5–F.6; LefschetzPencilsAndVanishingCycles §§0.2–2.8, 7a.1–7a.9; ModularCurvesPartII Layer 11; PadicHodgeTheory §§8.1–8.2; AInfCohomology §§AI.6.4–AI.6.6; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; CrystallineCohomology §§CR.3.3–CR.3.4, CR.3:duality.1, CR.5–CR.6; StableReduction Layers 4, 5, 7 and 8; PadicDifferentialEquationsAndRigidCohomology §RD.7.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0, R07.4.27–R07.4.28; EnhancedDerivedSheaves §§0.1–0.4; Tau Ceti's module towers. The model-specific constructions and coefficient/descent identifications are targets of R34.3.
 
 ## Layer 4: Descended pencils and original-coefficient monodromy (R34.4)
 
@@ -632,7 +632,7 @@ Weight two gives parabolic weight one and the Jacobian branch; weight twelve giv
 
 ### Dependencies
 
-*Needs:* R34.1–R34.3; DeligneWeightsAndPurity DWP.0, §4.3, DWP.7–DWP.9; EtaleCohomologyFoundations §§F.5–F.7; ModularCurvesPartII §§14.1–14.4a, 14.11, 16.1–16.4; AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2. The classical compactification, Scholl correspondence and Hilbert projector comparisons are R34.5 targets with the detailed contracts in §§3.9, 5.5–5.7.
+*Needs:* R34.1–R34.3; DeligneWeightsAndPurity DWP.0, §4.3, DWP.7–DWP.9; EtaleCohomologyFoundations §§F.5–F.7; ModularCurvesPartII §§14.1–14.4a, 14.11, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §§6.1–6.2. The classical compactification, Scholl correspondence and Hilbert projector comparisons are R34.5 targets with the detailed contracts in §§3.9, 5.5–5.7.
 
 ## Layer 6: Eigenform purity, compatibility and the restricted local export (R34.6)
 
@@ -778,7 +778,7 @@ For `Δ` at 2 the common cohomological polynomial is `X²+24X+2048` and the weig
 
 ### Dependencies
 
-*Needs:* R34.1–R34.5; DeligneWeightsAndPurity DWP.0, DWP.1, DWP.10; AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2; ArithmeticGaloisRepresentations §§2.4–2.6; ClassFieldTheory Layers 11–12; EtaleCohomologyFoundations §§F.5–F.6; PadicDifferentialEquationsAndRigidCohomology §RD.7.7; GL2AutomorphicRepresentationsAndTransfer §§R17.3.1, R17.3.3, R17.3.5–R17.3.8 for global transfer, multiplicities and coefficient models, and §§R16.0.1, R16.3.1–R16.3.4 for local parameters and normalization. The source-qualified Hilbert comparison and its degree/twist normalization are targets here; its crystalline spectral-sequence, correspondence-trace and coefficient-vanishing inputs are targets of R34.3.
+*Needs:* R34.1–R34.5; DeligneWeightsAndPurity DWP.0, DWP.1, DWP.10; AlgebraicModularFormsAndSerreWeights §§6.1–6.2; ArithmeticGaloisRepresentations §§2.4–2.6; ClassFieldTheory Layers 11–12; EtaleCohomologyFoundations §§F.5–F.6; PadicDifferentialEquationsAndRigidCohomology §RD.7.7; GL2AutomorphicRepresentationsAndTransfer §§R17.3.1, R17.3.3, R17.3.5–R17.3.8 for global transfer, multiplicities and coefficient models, and §§R16.0.1, R16.3.1–R16.3.4 for local parameters and normalization. The source-qualified Hilbert comparison and its degree/twist normalization are targets here; its crystalline spectral-sequence, correspondence-trace and coefficient-vanishing inputs are targets of R34.3.
 
 ## Suggested Lean forms
 
@@ -809,7 +809,7 @@ The rest of this roadmap has no counterpart in AxiomMath/Weil: §1.3's operation
 
 DeligneWeightsAndPurity owns the general theory of Weil numbers, weights, cohomological bounds and weight transport. LefschetzPencilsAndVanishingCycles owns nearby and vanishing cycles, pencil geometry, the vanishing quotient, geometric monodromy, and the early semistable-curve/SNC comparisons. EtaleCohomologyFoundations §§F.5–F.7 owns cup products, trace pairings, Chern and cycle classes, weak Lefschetz and blowup comparisons. R34.1–4 instantiate those interfaces on arithmetic representations, fields and models; they do not construct a second version of them.
 
-ArithmeticGaloisRepresentations §§1.1–1.12, 2.1–2.6 supplies continuous representations, their operations, decomposition and inertia groups, arithmetic Frobenius classes, tame characters and the arithmetic Weil–Deligne carrier. ArithmeticGaloisRepresentations §§6.1–6.2 supplies the Tate module functor and Weil pairing; NeronModelsAndSemistableAbelianVarieties §5.0a supplies good-reduction torsion specialization. AbelianSchemesAndArithmeticModuli A4 supplies the Tate/cohomology comparison, and A6 supplies endomorphism characteristic polynomials. NeronModelsAndSemistableAbelianVarieties §5.1 supplies Néron–Ogg–Shafarevich. The finite-field Weil bound comes from DWP.1; the genus-one comparison agrees with Tau Ceti's EllipticCurves, Layer 3, rather than providing a second proof of Hasse's theorem.
+ArithmeticGaloisRepresentations §§1.1–1.12, 2.1–2.6 supplies continuous representations, their operations, decomposition and inertia groups, arithmetic Frobenius classes, tame characters and the arithmetic Weil–Deligne carrier. ArithmeticGaloisRepresentations §§6.1–6.2 supplies the Tate module functor and Weil pairing; NeronModelsAndSemistableAbelianVarieties §5.0a supplies good-reduction torsion specialization. AbelianSchemesAndArithmeticModuli A4 supplies the Tate/cohomology comparison, and A6 supplies endomorphism characteristic polynomials. NeronModelsAndSemistableAbelianVarieties §5.1 supplies Néron–Ogg–Shafarevich. The finite-field Weil bound comes from DWP.1; the genus-one comparison agrees with Tau Ceti's EllipticCurves, §3.4, rather than providing a second proof of Hasse's theorem.
 
 ModularCurvesPartII Layer 11 and R34.3's Hilbert model construction supply the actual bad-fibre models for R34.3. ModularCurvesPartII Layer 12 consumes the degeneration comparison and is not its model-construction prerequisite. PadicHodgeTheory §§8.1–8.2 owns the general finite-local-field semistable comparison, normalized monodromy, filtered de Rham agreement and geometric functoriality, using AInfCohomology §§AI.6.4–AI.6.6. R34.3 owns its application to Saito's specified model: verification of the model hypotheses, extension to L_μ, restriction by the specified L-coefficient correspondences, the chosen C_μ factor and descent preserving the original Weil action.
 
@@ -831,7 +831,7 @@ For finite-dimensional `ρ` and a group element g, the consumed duality identity
 
 * ArithmeticGaloisRepresentations §§1.1–1.6, 1.12: continuous representations, coefficient extension, restriction, induction, duals, tensors, twists and lattices; §§2.1–2.4: actual place groups, arithmetic Frobenius, unramified characters and Weil–Deligne adapters; §2.6: monodromy filtration and graded purity; §§6.1–6.2: Tate modules, torsion specialization and cyclotomic/Weil pairings. Its Frobenius polynomial uses arithmetic Frobenius. Here the geometric polynomial is its polynomial on the dual, with the inverse-root convention made explicit.
 * AbelianSchemesAndArithmeticModuli §§A4.1, A4.4 / `exteriorCohomology`: the integral Tate module and canonical Galois-equivariant `H¹`/Tate duality, cup-product exterior powers, finite-level reduction, functoriality and base-change naturality. Over a geometric field, `ℓ` is invertible and each finite-level `Hⁱ` is free of binomial rank; derived realization supplies the integral limit. Sections A6.10–A6.11 supply the integer endomorphism polynomial and its Tate realization, independently of coefficient prime. These are different inputs. Sources: [Milne I, Theorem 12.1 and Remark 12.5, pp. 55–56][AV].
-* NeronModelsAndSemistableAbelianVarieties §§5.0a–5.0c supplies finite-étale torsion specialization, the good-reduction arithmetic Frobenius/endomorphism polynomial and the geometric `H¹` Euler factor; §5.1 supplies Néron–Ogg–Shafarevich for abelian varieties over the stated local fields. EllipticCurves Layer 3 supplies the existing Hasse bound. JacobianChallenge Layers D–F supply the pointed Jacobian, principal polarization and Abel–Jacobi map. SchemeAndStackFoundations §3.6 supplies `Pic⁰`/Jacobian and `Pic¹` without a rational point; InverseGaloisAndArithmeticFundamentalGroups §IG.0.T1 supplies the finite-level curve–Jacobian `H¹` comparison and its rational realization. For a geometric Abel–Jacobi map, the addition-map coproduct of A4.4 proves that translations act trivially on `H¹`, making the comparison independent of that point and Galois-equivariant.
+* NeronModelsAndSemistableAbelianVarieties §§5.0a–5.0c supplies finite-étale torsion specialization, the good-reduction arithmetic Frobenius/endomorphism polynomial and the geometric `H¹` Euler factor; §5.1 supplies Néron–Ogg–Shafarevich for abelian varieties over the stated local fields. EllipticCurves §3.4 supplies the existing Hasse bound. JacobianChallenge Layers D–F supply the pointed Jacobian, principal polarization and Abel–Jacobi map. SchemeAndStackFoundations §3.6 supplies `Pic⁰`/Jacobian and `Pic¹` without a rational point; InverseGaloisAndArithmeticFundamentalGroups §IG.0.T1 supplies the finite-level curve–Jacobian `H¹` comparison and its rational realization. For a geometric Abel–Jacobi map, the addition-map coproduct of A4.4 proves that translations act trivially on `H¹`, making the comparison independent of that point and Galois-equivariant.
 
 ### From scheme cohomology and degeneration theory
 

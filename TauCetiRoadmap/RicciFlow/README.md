@@ -157,7 +157,7 @@ every nonzero tangent vector, not only on a chosen basis.
 - The family `g_t = (1 + t) ḡ` on `ℝ` is in `IsSmoothMetricFamilyOn` on every interval; the family
   `g_t = (1 + |t|) ḡ` is smooth at each time but not jointly smooth at `t = 0`.
 
-*Needs:* SmoothBundlesConnections B2 (Hom and tensor bundles, frames); Mathlib
+*Needs:* SmoothBundlesConnections Layer 2 (Hom and tensor bundles, frames); Mathlib
 `ContMDiffRiemannianMetric`, `ContMDiffOn`; PseudodifferentialOperators P1 (scalar jets) for the
 jet comparison only.
 
@@ -311,7 +311,7 @@ negative slab. Coefficients are actual tensors, not an unspecified predicate of 
 - A frame change by a smooth invertible matrix function multiplies every norm by at most a
   constant depending on its `C^(2,α)` norm.
 
-*Needs:* PDE F27.1; PseudodifferentialOperators P5 (§5.4); SmoothBundlesConnections B2 (frames);
+*Needs:* PDE F27.1; PseudodifferentialOperators P5 (§5.4); SmoothBundlesConnections Layer 2 (frames);
 1.1.
 
 ### 2.2 Linear solution and Schauder theory (R2.2)
@@ -643,7 +643,7 @@ frames only after proving the change-of-frame law.
 - On the sphere `Rop = κ I` and `Q(κ I) = 2(κ² I + κ² (n−2) I) = 2(n−1)κ² I`, which equals
   `D_t Rop = κ′ I`; this pins the normalization `I# = (n−2) I`.
 
-*Needs:* 1.2, 1.3, 5.1, 5.2; SmoothBundlesConnections B3–B4 (induced connections, curvature).
+*Needs:* 1.2, 1.3, 5.1, 5.2; SmoothBundlesConnections Layers 3–4 (induced connections, curvature).
 
 ### 4.2 Scalar and convex-bundle maximum principles (R4.2)
 
@@ -764,7 +764,7 @@ dimension three Weyl vanishes, while dimension two has its one-dimensional curva
 
 *Needs:* Mathlib `ContinuousMultilinearMap`, `exteriorPower`, finite-dimensional spectral theory;
 Tau Ceti `curvatureTensor`, `ricciTensor`, `scalarCurvature`, `sectionalCurvature`;
-RiemannianGeometry R1; SmoothBundlesConnections B2.
+RiemannianGeometry R1; SmoothBundlesConnections Layer 2.
 
 ### 5.2 Reaction (R5.2)
 

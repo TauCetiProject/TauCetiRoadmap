@@ -196,10 +196,10 @@ Systems*, Appendix B, §2, Proposition 2.3,
 printed p. 152 (PDF p. 162)). On §F.3's domain both sequences are the Milnor sequence of the same
 tower `C^•(G, T_n)`, read through DerivedModuleAlgebra §1.T.1's integral-module adapter, so the
 identification is the naturality of that adapter. *Needs:* *Continuous cochains into an inverse limit*
-(PerfectoidTowers §P9.0); *The Milnor sequence for towers of complexes* (DerivedModuleAlgebra §1.T.1);
+(PerfectoidTowers §P9.0); *The Milnor sequence for towers of complexes* (Tau Ceti's module towers);
 NoncommutativeAndEquivariantIwasawa §F.3 (`arithmeticContinuousCochains` and its countable-tower
 Milnor sequence);
-*Mittag-Leffler towers have vanishing `lim¹`* (DerivedModuleAlgebra §1.T.1);
+*Mittag-Leffler towers have vanishing `lim¹`* (Tau Ceti's module towers);
 *Comparison with the canonical carrier for compact coefficients* (PerfectoidTowers §P9.0).
 
 **Checks.**
@@ -306,7 +306,7 @@ cohomology*](https://epub.uni-regensburg.de/26684/1/jannsen12.pdf), §4, Proposi
 Corollary 4.9, p. 227, Remark 4.14(b), p. 228; Rubin, *Euler
 Systems*, Appendix B, §2, Proposition 2.4,
 printed p. 152 (PDF p. 162), which states the result after Tate). *Needs:* *Continuous cochains
-into `V` land in a lattice*; *Tate's inverse-limit theorem*; *The six-term sequence of `lim` and `lim¹`* (DerivedModuleAlgebra §1.T.1).
+into `V` land in a lattice*; *Tate's inverse-limit theorem*; *The six-term sequence of `lim` and `lim¹`* (Tau Ceti's module towers).
 
 **Checks.**
 
@@ -566,7 +566,7 @@ module and use completeness of `M` (Nekovář, *Selmer
 complexes*, §§2.1–2.3, pp. 51–53;
 §§3.1–3.2, pp. 75–78; §4.1, pp. 95–96; [Nakamura, *Zeta morphisms for rank two universal
 deformations*](https://arxiv.org/pdf/2006.13647), Appendix B, Lemmas B.29–B.31, author
-pp. 104–106; journal pp. 285–288). *Needs:* *`lim` and `lim¹` of a tower* (DerivedModuleAlgebra §1.T.1); Mathlib `AdicCompletion`.
+pp. 104–106; journal pp. 285–288). *Needs:* *`lim` and `lim¹` of a tower* (Tau Ceti's module towers); Mathlib `AdicCompletion`.
 
 **Checks.**
 
@@ -1063,7 +1063,7 @@ Systems*, Appendix B, §2, Proposition 2.5,
 printed p. 152 (PDF p. 162)). *Needs:* PadicPeriodRings §0.2 (*Low-degree continuous descent*);
 Tau Ceti continuous inflation and restriction; *The five-term sequence and the transgression*; *Tate's
 inverse-limit theorem* (Layer R02.1); *Rationalisation of lattice cohomology* (Layer R02.1);
-*Mittag-Leffler towers have vanishing `lim¹`* (DerivedModuleAlgebra §1.T.1); ProfiniteCohomology Layer 5.
+*Mittag-Leffler towers have vanishing `lim¹`* (Tau Ceti's module towers); ProfiniteCohomology Layer 5.
 
 **Checks.**
 
@@ -4245,7 +4245,7 @@ commutatifs*](https://www.imo.universite-paris-saclay.fr/~david.harari/articles/
 §2, proof of Theorem 2, author pp. 10–11, specialized to `[0 → T]`.)
 *Needs:* *Local torus evaluation and modified adelic points*; *All-place Sha duality and transfer
 adjunction*; *Tate's duality theorem for a class formation*; *Ext of discrete G-modules*;
-*The Milnor sequence for towers of complexes* (DerivedModuleAlgebra §1.T.1); ProfiniteCohomology Layers 7 and 9.
+*The Milnor sequence for towers of complexes* (Tau Ceti's module towers); ProfiniteCohomology Layers 7 and 9.
 
 **Checks.**
 
@@ -4630,7 +4630,7 @@ remaining identifications. Apply DerivedModuleAlgebra §1.1's native module Miln
 degreewise-surjective replacement; its natural long exact sequence identifies all the Milnor maps. ([Stacks
 Project](https://stacks.math.columbia.edu/tag/091D), More on Algebra, Lemmas 15.89.1, 15.89.3–15.89.4,
 tags 091D, 0CQD, 0CQE; Lemmas 15.88.1, 15.88.9–15.88.10, tags 07KW, 07KX, 07KY.) *Needs:*
-DerivedModuleAlgebra §1.T.1 *`lim` and `lim¹` of a tower*, *The six-term sequence of `lim` and `lim¹`*,
+Tau Ceti's module towers *`lim` and `lim¹` of a tower*, *The six-term sequence of `lim` and `lim¹`*,
 *The Milnor sequence for towers of complexes*, `ModuleTower.lim`, `ModuleTower.limOne`,
 `Tower.toModuleFunctor`, `Tower.limComparison` and `Tower.limOneComparison`; DerivedModuleAlgebra
 §1.1 `DerivedDeRham.derivedLimit`, `derivedLimit_surjective`, `derivedLimit_milnor`.
@@ -5030,7 +5030,7 @@ complexes*, §§3.3–3.6, pp. 79–93; §§4.1 and
 cohomology*](https://epub.uni-regensburg.de/26684/1/jannsen12.pdf), §2, Theorem 2.2, pp. 215–216.)
 *Needs:* *Admissible compact and cofinite coefficients*; *Comparison with the canonical carrier for
 compact coefficients* (PerfectoidTowers §P9.0); *The Milnor sequence for towers of complexes*
-(DerivedModuleAlgebra §1.T.1);
+(Tau Ceti's module towers);
 *Derived tensor, perfect amplitude and Tor*; *Matlis duality for arithmetic coefficients* (DerivedModuleAlgebra §1.M.1);
 ProfiniteCohomology Layer 10; IntegralIwasawaTheory §§2.0, 10.0
 (`compactArithmeticShapiro`); NoncommutativeAndEquivariantIwasawa §F.3
@@ -5090,7 +5090,7 @@ complexes*, §§3.6.2–3.6.5, pp. 91–93;
 §§4.2.1–4.2.2, pp. 96–97; §§4.4.1–4.4.7, pp. 102–104; [Jannsen, *Continuous étale
 cohomology*](https://epub.uni-regensburg.de/26684/1/jannsen12.pdf), §2, Theorem 2.2, pp. 215–216.)
 *Needs:* *The Hochschild–Serre spectral sequence* (Layer R02.2); *The Milnor sequence for towers of
-complexes* (DerivedModuleAlgebra §1.T.1); *Admissible compact and cofinite coefficients*; *Derived tensor, perfect
+complexes* (Tau Ceti's module towers); *Admissible compact and cofinite coefficients*; *Derived tensor, perfect
 amplitude and Tor*; *Derived composite spectral sequence*; *Continuous cochains in the derived
 category*; *Tate's inverse-limit theorem* (Layer R02.1); NoncommutativeAndEquivariantIwasawa §F.3
 (compact-coefficient `arithmeticHochschildSerre`).
@@ -5465,8 +5465,8 @@ Mittag-Leffler lemmas (Nekovář 4.1.2, 4.2.4); dually for `A` of cofinite type.
 sequence is 2.8.6 applied to the diagram. (Nekovář, *Selmer
 complexes*, §5.2.4–5.2.6 and 5.2.10,
 pp. 116–121 (PDF 125–130).) *Needs:* *The local duality morphisms `α_{J,X}`*; *The local invariant map
-as a quasi-isomorphism*; *The Milnor sequence for towers of complexes* (DerivedModuleAlgebra §1.T.1); *Mittag-Leffler
-towers have vanishing `lim¹`* (DerivedModuleAlgebra §1.T.1); *Matlis duality for arithmetic coefficients* (DerivedModuleAlgebra §1.M.1);
+as a quasi-isomorphism*; *The Milnor sequence for towers of complexes* (Tau Ceti's module towers); *Mittag-Leffler
+towers have vanishing `lim¹`* (Tau Ceti's module towers); *Matlis duality for arithmetic coefficients* (DerivedModuleAlgebra §1.M.1);
 *Cohomological finiteness and perfect amplitude*; *Derived tensor, perfect amplitude and Tor*;
 *Grothendieck local duality for a complete Noetherian local ring*; ClassFieldTheory Layer 5;
 NoncommutativeAndEquivariantIwasawa §F.3 (`arithmeticLocalDuality`).
@@ -5992,7 +5992,7 @@ Systems*, Appendix B, §2, Propositions
 2.3–2.5, pp. 151–152; §3, pp. 153–154; Nekovář, *Selmer
 complexes*, §§5.2, 5.4, 5.7, pp. 116–133.)
 *Needs:* *Poitou–Tate duality and the nine-term exact sequence* (Layer R02.4); *The Milnor sequence
-for towers of complexes* (DerivedModuleAlgebra §1.T.1); *Tate's inverse-limit theorem* (Layer R02.1);
+for towers of complexes* (Tau Ceti's module towers); *Tate's inverse-limit theorem* (Layer R02.1);
 *Rationalisation of lattice cohomology* (Layer R02.1); *The sequence `T → V → W` and the torsion of
 `H¹(T)`* (Layer R02.1); *Duality when `p = 2` and `K` has real places*; *Adic continuous-map flatness*;
 IntegralIwasawaTheory §2.0 (`arithmeticCompactDuality`);
@@ -6554,20 +6554,20 @@ cohomology* (Layer R02.1).
 - Earlier layers of this roadmap: R02.1, R02.2, R02.3, R02.4.
 - PerfectoidTowers: §P9.0 (continuous cochains and their comparison with the canonical carrier).
 - SchemeAndStackFoundations: Layer 2, §2.21 *Dualising complexes* (`DualizingComplex`,
-  `NormalizedDualizing`); §2.7 *Cohomology with supports and local cohomology*; §2.9 (`Gm`); §2.15
-  (`etale_galois_comparison`); §2.18 *Derived categories of quasi-coherent complexes*
+  `NormalizedDualizing`); SchemeAndStackFoundations §2.7 *Cohomology with supports and local cohomology*; SchemeAndStackFoundations §2.9 (`Gm`); SchemeAndStackFoundations §2.15
+  (`etale_galois_comparison`); SchemeAndStackFoundations §2.18 *Derived categories of quasi-coherent complexes*
   (`derivedTensor`, `derivedHom`; the affine case `⊗^L_A`).
 - DerivedModuleAlgebra: §0.2 *Derived tensor products on module derived categories*;
-  §1.1 *Derived limits of towers*; §1.3 *The derived completion reflector*; §1.5 *When ordinary
+  DerivedModuleAlgebra §1.1 *Derived limits of towers*; DerivedModuleAlgebra §1.3 *The derived completion reflector*; DerivedModuleAlgebra §1.5 *When ordinary
   quotient towers compute completion*; §1.T.1 (tower algebra, Milnor, `ModuleTower` and the
-  integral-module adapter); §1.M.1 (Matlis duality for arithmetic coefficients); §1.M.2 (Matlis
-  duality and completion inputs); §S.1 (the double-complex spectral sequence).
+  integral-module adapter); DerivedModuleAlgebra §1.M.1 (Matlis duality for arithmetic coefficients); §1.M.2 (Matlis
+  duality and completion inputs); DerivedModuleAlgebra §S.1 (the double-complex spectral sequence).
 - NoncommutativeAndEquivariantIwasawa: §F.3 (arithmetic cochains, compact Hochschild–Serre
-  comparison and duality); §F.4 (`arithmeticSelmerComplex`).
+  comparison and duality); NoncommutativeAndEquivariantIwasawa §F.4 (`arithmeticSelmerComplex`).
 - IntegralIwasawaTheory: §2.0 (`arithmeticCompactSupport`, `arithmeticCompactDuality` and the
   ordinary-to-Tate comparison, for finite p-primary and finite-free `ℤ_p` number-field
-  coefficients); §10.0 (the tower comparison, `compactArithmeticShapiro` on its abelian p-adic Lie
-  tower domain, `arithmeticLocalMappingFiber`); §10.1 (`burnsFlachFiniteComplex`,
+  coefficients); IntegralIwasawaTheory §10.0 (the tower comparison, `compactArithmeticShapiro` on its abelian p-adic Lie
+  tower domain, `arithmeticLocalMappingFiber`); IntegralIwasawaTheory §10.1 (`burnsFlachFiniteComplex`,
   `burnsFlachFinite_perfect`), the ordinary Burns–Flach complex, which is kept distinct from the
   modified-support comparison at real dyadic places.
 - EnhancedDerivedSheaves: §E1.8.DMA.1 (`derivedTensor_affine`).

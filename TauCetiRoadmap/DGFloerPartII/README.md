@@ -483,8 +483,8 @@ contained in the chart the two maps agree on the nose after the chart identifica
 arbitrary tubes they are based homotopic by the independence theorems of DGFloer Layer 1 item 5
 and GeneralizedCohomology G5 item 2. State the comparison for the chosen framings, and prove its
 compatibility with the effect on fundamental classes and, for `n = 0`, with TangentialBordism
-B5.5's signed count of framed points. *Needs:* DGFloer Layer 1 item 5, GeneralizedCohomology G5
-item 2, TangentialBordism B5.1 and B5.5, GeometricTopology Layer 1.
+B5.5's signed count of framed points. *Needs:* DGFloer Layer 1 item 5, GeneralizedCohomology
+G5.2, TangentialBordism B5.1 and B5.5, GeometricTopology Layer 1.
 
 **Checks.**
 - `N = ∅`: `Th(ν)` is a point and both collapses are the constant map to the base point of
@@ -746,7 +746,7 @@ denominators and then kill the finite-order torsion difference to obtain a close
 oriented manifold `S` (a finite disjoint union) and a continuous map `f : S → U` with
 `f_*[S] = Nα` for
 some integer `N ≥ 1` (Thom's theorem, as used in the source's proof of Theorem 5.14). *Needs:*
-GeneralizedCohomology G5 and its Thom and duality comparisons, TangentialBordism B5 and B6.3,
+GeneralizedCohomology Layer 5 and its Thom and duality comparisons, TangentialBordism Layer 5 and B6.3,
 DGFloer Layer 1 items 2 and 4.
 
 **Checks.**

@@ -515,7 +515,7 @@ recovers s′+as, fixing the supplier convention.
 
 ### Dependencies
 
-R1 connection algebra uses HopfRinow Layer 0, SmoothBundlesConnections B2–B5,
+R1 connection algebra uses HopfRinow Layer 0, SmoothBundlesConnections Layers 2–5,
 finite-dimensional tensor algebra and Tau Ceti's curvature identities, parallel
 curvature, constant-scaling, product and warped-product connection theorems. Its
 homogeneous metrics use LieGroups
@@ -1906,7 +1906,7 @@ Supply annulus/restricted-polar versions, the small-ball limit 1, measure-zero c
 
 For every smooth positive-definite Riemannian metric g on the standard smooth S², construct three distinct nonconstant embedded closed geodesic images. Identify all changes of parametrization and reversal, so neither a multiple traversal nor an orientation change gives another image. Allow degenerate closed geodesics and nonisolated geodesic families. Transport the theorem along an actual smooth diffeomorphism to an abstract smooth two-sphere: the headline `three_simple_closed_geodesics` takes any smooth manifold diffeomorphic to the standard two-sphere with any smooth Riemannian metric and produces three periodic geodesics, each injective on one period, with pairwise distinct images (the Lyusternik–Shnirel'man theorem as stated and proved in Taimanov, Izv. RAN Ser. Mat. 56:3 (1992), 605–635, abstract; English translation Russian Acad. Sci. Izv. Math. 40:3 (1993), 565–590). Construct the following curve-space, finite-family and relative-homology APIs before the multiplicity theorem.
 
-*Needs:* R4.6 (injectivity radius, short geodesics), R3 (geodesic ODE, second variation), ConformalMapping (Completed) L3/L5, GeometricMeasureTheory G1/G3–G6, Isoperimetry I3/I6, CharacteristicClasses C1.5/C2/C3, AlgebraicTopology Stage 6, DifferentialGeometry 5.6, Mathlib `Besicovitch.exist_disjoint_covering_families`.
+*Needs:* R4.6 (injectivity radius, short geodesics), R3 (geodesic ODE, second variation), ConformalMapping (Completed) L3/L5, GeometricMeasureTheory Layers 1, 3–6, Isoperimetry Layer 3/I6, CharacteristicClasses C1.5/C2/C3, AlgebraicTopology Stage 6, DifferentialGeometry 5.6, Mathlib `Besicovitch.exist_disjoint_covering_families`.
 
 Notation in this section is scoped. V is the curve-image/point space and A its point locus; V_space denotes the spacing balls. The width c, contact component c_contact, selected-side area A_side, annulus area A_ann, graph coefficient A_par and graph error E_diff have separate meanings. Use B_len for a length ceiling, a_cover for the component-cover class, a_cut for the positive clock cutoff, a_diff for diffusion, L_min for a positive length floor, K_gauss for Gaussian curvature, K_c for the critical image set and K_image for a compact parameter image. Q_disk is the Thom disk bundle, Q_graph the graph curvature expression and Q_low the low-length sublevel. The round ambient chord is D_ch; the arbitrary-metric sine comparison is ψ_CA, its ratio is β_CA and the family-clock cutoff is χ_clock; inside code spans Greek letters are spelled out by name. The endpoint labels are A_endpt,B_endpt; the normal-graph metric bounds G_min,v_max are positive numerical box constants, while g₀ is the round metric. Defect scale η_def, V-neighborhood radius η_V, spacing radius C_space, local ε allowances and their declared time windows are fixed in the clause using them.
 
@@ -1928,7 +1928,7 @@ Let V consist of rectifiable Jordan curve images and point-curves A={p:p∈S²}.
   same-parameter uniform distance may be positive. An oriented metric would
   incorrectly distinguish those representatives.
 
-*Needs:* GeometricMeasureTheory G1/G6 (rectifiable curves and arclength);
+*Needs:* GeometricMeasureTheory Layers 1 and 6 (rectifiable curves and arclength);
 HopfRinow Layer 0 (intrinsic distance); R4.6 (normal charts). The length term
 is part of the definition, independent of later shortening or minimax.
 
@@ -1951,8 +1951,8 @@ For each p set V_p={C:p∉image(C)}, including constants q≠p. Prove it open an
   component. Crossing the curve changes the selected side, so avoidance
   of the tested point is necessary.
 
-*Needs:* R4.9.0; ConformalMapping L3/L5; DifferentialGeometry 5.6 and
-GeometricMeasureTheory G1/G6 (Jordan components, index and area-null trace).
+*Needs:* R4.9.0; ConformalMapping Layers 3 and 5; DifferentialGeometry 5.6 and
+GeometricMeasureTheory Layers 1 and 6 (Jordan components, index and area-null trace).
 
 #### R4.9.2. Relative cover class and finite Thom detection
 
@@ -2353,7 +2353,7 @@ The normal-connection API comprises:
   and the derivative of ⟨n₁,n₂⟩ is 1−1=0.
 
 *Needs:* R1 curvature and tensor connections; R5a smooth normal comparison;
-SmoothBundlesConnections B2–B4; Tau Ceti's Gauss formula for a flat ambient
+SmoothBundlesConnections Layers 2–4; Tau Ceti's Gauss formula for a flat ambient
 (supplier contract).
 
 #### R5a.1. Orientation-free C² relative volume
@@ -2861,7 +2861,7 @@ minus c.
 
 *Needs:* R5b (the Dirichlet realization for (E,∇,K)); ComplexKahlerGeometry
 K5a (closed case); PDE A4, A6 and E20; PseudodifferentialOperators P1.0 (the
-connection Laplacian); SmoothBundlesConnections B2–B4; Tau Ceti
+connection Laplacian); SmoothBundlesConnections Layers 2–4; Tau Ceti
 `TauCeti.Manifold.laplaceBeltrami`,
 `TauCeti.Manifold.laplaceBeltrami_eq_sum_hessian` and
 `IsCoercive.formSolutionOperator`.
@@ -3110,7 +3110,7 @@ geodesic residual −1; the actual turning geodesic has r″=1/5.
 
 ### Dependencies
 
-R5a uses R1, SmoothBundlesConnections B2–B4 and GeometricTopology Layer 1.
+R5a uses R1, SmoothBundlesConnections Layers 2–4 and GeometricTopology Layer 1.
 R5a.1 uses DifferentialGeometry Layer 12 densities; R5a.2 and R5b use R5a.1.
 R5a.3 additionally uses R2, R3, R4.3 and HopfRinow. R5b consumes PDE's Sobolev, trace and
 boundary estimates and Tau Ceti's Lax–Milgram solution operator
@@ -3118,14 +3118,14 @@ boundary estimates and Tau Ceti's Lax–Milgram solution operator
 normal Jacobi operator, principal symbol and formal self-adjointness use
 PseudodifferentialOperators P1.0's operator, symbol and formal-adjoint carriers.
 R5b's Dirichlet realization is stated for a bundle with a metric connection of
-SmoothBundlesConnections B2–B4 and for P1.0's connection Laplacian.
+SmoothBundlesConnections Layers 2–4 and for P1.0's connection Laplacian.
 R5c uses R5b's Dirichlet realization with its PDE and Tau Ceti inputs, PDE
 A3, A4 and A6, C13's strong maximum principle and E20's global regularity,
 ComplexKahlerGeometry K5a on closed manifolds and its Seeley extension across a
 boundary, VariationalMethods 3.1 and
 4.1–4.4 for the ordered eigenvalues and the min–max principle,
 PseudodifferentialOperators
-P1.0's connection Laplacian, SmoothBundlesConnections B2–B4, GeometricTopology
+P1.0's connection Laplacian, SmoothBundlesConnections Layers 2–4, GeometricTopology
 Layer 1's tubular neighbourhoods, collars (§1.1) and gluing along the boundary
 (§1.3), and Tau Ceti's Laplace–Beltrami
 operator,
@@ -3828,7 +3828,7 @@ may choose g=0 and both the approximation error and derivative bound are zero.
 ### Dependencies
 
 R7 uses R1 tensor curvature, DifferentialGeometry exterior calculus and
-integration, SmoothBundlesConnections B2–B4, PseudodifferentialOperators P1.0
+integration, SmoothBundlesConnections Layers 2–4, PseudodifferentialOperators P1.0
 and ComplexKahlerGeometry K5a; its vanishing theorems are stated on Tau Ceti's
 de Rham cohomology and curvature endomorphism. The scalar local identity precedes the global
 analytic realization. R7.8 uses Mathlib real Lipschitz extension and owns

@@ -3535,7 +3535,7 @@ realization is a K(G,1) for every discrete group G, without assuming commutativi
 
 ### 8.8c Functorial abelian Eilenberg–MacLane models
 
-*Needs:* §§4.7 and 4.10, §§8.1–8.7 and 8.8a; §5.5's based path fibration for the loop
+*Needs:* §§4.7 and 4.10, §§8.1–8.8; §5.5's based path fibration for the loop
 identification; Mathlib's Dold–Kan equivalence; Tau Ceti's presentation complex, killing
 tower and cellular classifying space (supplier contracts). No input from §§8.9–8.12.
 
@@ -3634,7 +3634,7 @@ Own the single functorial abelian
 `CategoryTheory.ObjectProperty.epiModSerre` and `Tor`; Tau Ceti's torsion Serre classes, the torsion
 of the homology of Milnor's classifying space of a finite group, `HomotopyGroup.hurewiczHom`
 and `TauCeti.classifyingSpace` (supplier contracts); §4.10's CW approximation; §5.3's
-transfer; §5.5's homological Serre spectral sequence and path fibrations; §§8.3, 8.4, 8.8b
+transfer; §5.5's homological Serre spectral sequence and path fibrations; §§8.3, 8.4, 8.8
 and 8.8c.
 
 A Serre class is
@@ -4394,7 +4394,7 @@ geometrization.
 
 ### 8.15 Classifying spaces of finite groups and free actions
 
-*Needs:* the finite-cyclic periodic resolution, Tau Ceti's CW approximation, compact-manifold homology vanishing, universal coefficient sequence and group-cohomology identification of Milnor's model (supplier contracts); §§4.1, 5.1 and 8.8b.
+*Needs:* the finite-cyclic periodic resolution, Tau Ceti's CW approximation, compact-manifold homology vanishing, universal coefficient sequence and group-cohomology identification of Milnor's model (supplier contracts); §§4.1, 5.1 and 8.8.
 
 Consume the two-periodic resolution of a finite cyclic group with its
 comparison maps, Mathlib's and Tau Ceti's

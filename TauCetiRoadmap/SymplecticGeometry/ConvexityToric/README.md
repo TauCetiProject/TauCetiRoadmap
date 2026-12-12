@@ -676,7 +676,7 @@ These are Hamiltonian applications of that measure, with its symplectic normaliz
 - For 2dx∧dy the same square has mass 2, excluding an unnormalized volume choice.
 - A point in dimension zero has mass 1; the product of two unit symplectic squares has mass 1.
 
-*Needs:* SmoothBundlesConnections B2.4; DifferentialGeometry §5.5; Layer 1.1's
+*Needs:* SmoothBundlesConnections B2.4; DifferentialGeometry §5.5a; Layer 1.1's
 `HamiltonianTorusData`.
 
 For a Hamiltonian torus space with **proper** μ define the Duistermaat–Heckman (DH) measure as μ_*Liouville
@@ -708,7 +708,7 @@ The pushforward and level-bundle API includes:
   full-isotropy integral of 1 is 1/k; for k=1 both are the ordinary point model.
 
 *Needs:* SmoothBundlesConnections B2.4; HamiltonianReduction R3;
-Orbifolds O4, item 1 (orbibundles and principal bundles), O4-N/S/R/K/W/T and O5; Layer 1's character lattice.
+Orbifolds §4.1 (orbibundles and principal bundles), O4-N/S/R/K/W/T and O5; Layer 1's character lattice.
 
 ### 4.2 Reduced classes and chamberwise density
 
@@ -757,7 +757,7 @@ For chamber identifications, curvature and volume prove:
   full-isotropy volume is 2πc/k². At k=2 these are πc and πc/2, respectively.
 
 *Needs:* Layer 4.1; HamiltonianReduction R3; SmoothBundlesConnections B6.2–B6.3;
-Orbifolds O4-W/T and O5; DifferentialGeometry Layer 6.
+Orbifolds §4.8, §§4.9–4.9c and O5; DifferentialGeometry Layer 6.
 
 ### Examples
 
@@ -940,7 +940,7 @@ The slice and labeled-polytope API includes:
   the order-three rotation is nontrivial off zero. The two power-map axes go to [1:0] and [0:1].
 
 *Needs:* HamiltonianReduction R3; Layer 4's full-isotropy integration;
-Orbifolds O1–O5; Layer 5.1 for labeled-polytope reconstruction.
+Orbifolds Layers 1–5; Layer 5.1 for labeled-polytope reconstruction.
 
 ### Examples
 

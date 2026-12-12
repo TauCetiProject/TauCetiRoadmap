@@ -213,7 +213,7 @@ This layer identifies the shared finite Euler products with motivic local factor
 
 ### PS.1.1 The motivic Euler product of a compatible system
 
-For positive rank use the supplied `AutomorphicSystemData` of SmallRamificationAndAbelianVarietyBaseCases §5.0d and the predicates `Weak` and all-place `Strict` of AutomorphicGaloisRepresentationsPartII AG2.P, ‘Arbitrary-rank compatible data and operations’. Retain the member's finite local realization field L_λ/E_λ and coefficient embedding: no descent to E_λ follows from E-valued good polynomials. Purity of weight w is an additional condition on the WD data. A geometric motive supplies its marked Hodge and infinity realizations as additional data (BCGP, §2.8, pp. 35–37). Identify the realization of a zero-rank motive with `rankZeroSystem` of PotentialModularityAndCompatibleSystems §1.7, preserving its coefficient and restriction transport: its representations are zero, its Hodge multisets empty, and every local polynomial and finite function is 1. This is the zero-motive adapter to the shared rank-zero extension.
+For positive rank use the supplied `AutomorphicSystemData` of SmallRamificationAndAbelianVarietyBaseCases §5.0d and the predicates `Weak` and all-place `Strict` of AutomorphicGaloisRepresentationsPartII §AG2.P.4, ‘Arbitrary-rank compatible data and operations’. Retain the member's finite local realization field L_λ/E_λ and coefficient embedding: no descent to E_λ follows from E-valued good polynomials. Purity of weight w is an additional condition on the WD data. A geometric motive supplies its marked Hodge and infinity realizations as additional data (BCGP, §2.8, pp. 35–37). Identify the realization of a zero-rank motive with `rankZeroSystem` of PotentialModularityAndCompatibleSystems §1.7, preserving its coefficient and restriction transport: its representations are zero, its Hodge multisets empty, and every local polynomial and finite function is 1. This is the zero-motive adapter to the shared rank-zero extension.
 
 Use PotentialModularityAndCompatibleSystems §1.15's partial and full finite functions as L_fin^S and L_fin on their common scope. Prove the equality adapter from its monic good polynomial Q_v(X) of degree d to the motivic polynomial P_v(T) = T^d Q_v(T⁻¹), interpreted as a polynomial identity (P_v(0)=1). Thus for q_v>1 and complex s,
 
@@ -245,7 +245,7 @@ The interface includes the following facts.
 - Removing one good factor multiplies the finite L-function by `P_v(q_v^{−s});` it does not divide by it.
 - The rank-one unit system over F = ℚ(i) has f = (1) and N = 4, whereas the unit system over ℚ has N = 1. Omitting the discriminant gives the wrong first value; the zero-rank system has N = 1 over either field.
 
-*Needs:* SmallRamificationAndAbelianVarietyBaseCases §5.0d (raw carrier and operations); AutomorphicGaloisRepresentationsPartII AG2.P, ‘Arbitrary-rank compatible data and operations’ (Weak and all-place Strict); PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15 (away-coefficient strictness, the shared rank-zero extension and the common finite functions, coefficient comparison and convergence); ArithmeticGaloisRepresentations §§2.4–2.6, §3.3 (Weil–Deligne adapters, local factors, purity and conductors); SmoothRepresentationsOfLocalGroups SR.5.2 (Frobenius semisimplification); AutomorphicLFunctionsAndLocalFactors AL.1 (completed Hecke L-function) and AL.4 (local parameter comparison); Mathlib `Matrix.det`, `riemannZeta_eulerProduct`.
+*Needs:* SmallRamificationAndAbelianVarietyBaseCases §5.0d (raw carrier and operations); AutomorphicGaloisRepresentationsPartII §AG2.P.4, ‘Arbitrary-rank compatible data and operations’ (Weak and all-place Strict); PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15 (away-coefficient strictness, the shared rank-zero extension and the common finite functions, coefficient comparison and convergence); ArithmeticGaloisRepresentations §§2.4–2.6, §3.3 (Weil–Deligne adapters, local factors, purity and conductors); SmoothRepresentationsOfLocalGroups SR.5.2 (Frobenius semisimplification); AutomorphicLFunctionsAndLocalFactors AL.1 (completed Hecke L-function) and AL.4 (local parameter comparison); Mathlib `Matrix.det`, `riemannZeta_eulerProduct`.
 
 ### PS.1.2 Archimedean factors and the completed L-function
 
@@ -355,7 +355,7 @@ The interface includes the following facts.
 - Passing from the primitive conductor to an induced modulus multiplies by the missing factors (1 − `χ(p)p^{−s});` if one of them vanishes at the point, no normalized quotient is formed.
 - For the character χ mod 5 with χ(2) = i (odd, E = ℚ(i)), geometric Frobenius at 2 acts on A_χ by i and P₂(T) = 1 − iT, the Euler factor of L(χ, s); Deligne's [χ] gives 1 + iT, the factor of L(χ̄, s). Its critical integers are the positive odd and the nonpositive even integers, and c⁺(A_χ(1)) ~ 2πi·τ(χ).
 
-*Needs:* Layer PS.1.4; Layer PS.0.5; DirichletPadicLFunctions L0 (normalized values in a complex embedding); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives and Galois representations) and MC.2 (realizations and comparison); AutomorphicLFunctionsAndLocalFactors AL.1 (local epsilon and gamma factors) and AL.5 (Euler correction and leading term); Mathlib DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, hurwitzZeta_neg_nat, `riemannZeta_neg_nat_eq_bernoulli`.
+*Needs:* Layer PS.1.4; Layer PS.0.5; DirichletPadicLFunctions Layer 0 (normalized values in a complex embedding); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives and Galois representations) and MC.2 (realizations and comparison); AutomorphicLFunctionsAndLocalFactors AL.1 (local epsilon and gamma factors) and AL.5 (Euler correction and leading term); Mathlib DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, hurwitzZeta_neg_nat, `riemannZeta_neg_nat_eq_bernoulli`.
 
 ### PS.1.6 The modular period adapter
 
@@ -462,7 +462,7 @@ The interface includes the following facts.
 
 ### Dependencies
 
-Layer PS.0; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5; DirichletPadicLFunctions L0; MotivesAndAlgebraicCycles Layer 1, MC.2 and §6.10; ModularCurvesPartII §§14.1–14.4a, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; TauCetiRoadmap ModularForms Layer 8; Mathlib `Complex.Gammaℝ`, `Complex.Gammaℂ`, riemannZeta, DirichletCharacter.completedLFunction; SmallRamificationAndAbelianVarietyBaseCases §5.0d; AutomorphicGaloisRepresentationsPartII AG2.P, ‘Arbitrary-rank compatible data and operations’; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; EllipticIntegrals Milestones 1 and 3.
+Layer PS.0; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5; DirichletPadicLFunctions L0; MotivesAndAlgebraicCycles Layer 1, MC.2 and §6.10; ModularCurvesPartII §§14.1–14.4a, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; TauCetiRoadmap ModularForms Layer 8; Mathlib `Complex.Gammaℝ`, `Complex.Gammaℂ`, riemannZeta, DirichletCharacter.completedLFunction; SmallRamificationAndAbelianVarietyBaseCases §5.0d; AutomorphicGaloisRepresentationsPartII §AG2.P.4, ‘Arbitrary-rank compatible data and operations’; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; EllipticIntegrals Milestones 1 and 3.
 
 ## Layer PS.2: formal periods and the evaluation comparison
 
@@ -757,7 +757,7 @@ The interface includes the following facts.
 - Over a DVR, [O --π^a--> O] in degrees 0, 1 is perfect and acyclic after inverting π, and its determinant lattice is π^a·O.
 - The residue field 𝔽₂ over R=ℤ₂[C₂] has infinite projective dimension: R has Krull dimension 1 while its maximal ideal (2,g−1) has cotangent dimension 2, so R is not regular (Stacks, Tag 00OC, regular-local-ring criterion). Its self-Ext¹ has dimension 2, whereas H¹(C₂,𝔽₂) has dimension 1; these are different Ext groups. Thus this finite module is not perfect and has no perfect-complex determinant.
 
-*Needs:* Layers PS.3.1–PS.3.2; ArithmeticGaloisDuality D7 (Tate-modified cochains, finiteness and perfectness); NoncommutativeAndEquivariantIwasawa §F.3 (ordinary-real comparison and determinant correction); SelmerIwasawaCohomology L2 (Selmer groups and complexes, condition-change triangles, lattice-change cones); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1.
+*Needs:* Layers PS.3.1–PS.3.2; ArithmeticGaloisDuality D7 (Tate-modified cochains, finiteness and perfectness); NoncommutativeAndEquivariantIwasawa §F.3 (ordinary-real comparison and determinant correction); SelmerIwasawaCohomology Layer 2 (Selmer groups and complexes, condition-change triangles, lattice-change cones); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1.
 
 ### PS.4.2 The finite lattice correction
 
@@ -787,7 +787,7 @@ The interface includes the following facts.
 - A finite H¹ = O/π contributes +1 to the exponent of the lattice, not −1.
 - A unit differential gives O; a zero differential is excluded, since the complex is then not acyclic after inverting π.
 
-*Needs:* Layer PS.4.1; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1 (rational trivialization and characteristic divisor); ArithmeticGaloisDuality D7 (derived tensor and Tor); SelmerIwasawaCohomology L3 (Selmer determinant).
+*Needs:* Layer PS.4.1; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1 (rational trivialization and characteristic divisor); ArithmeticGaloisDuality D7 (derived tensor and Tor); SelmerIwasawaCohomology Layer 3 (Selmer determinant).
 
 ### PS.4.3 Local Euler and Tamagawa corrections
 
@@ -811,7 +811,7 @@ The interface includes the following facts.
 - For v=ℓ≠p and V=ℚ_p(1), geometric Frobenius has eigenvalue ℓ⁻¹, so RΓ_f is acyclic because 1−ℓ⁻¹≠0. Full local cohomology has dim H¹=dim H²=1 by Kummer theory and local duality; replacing RΓ by this finite complex loses both groups.
 - At v | p, omitting the tangent quotient breaks the Bloch–Kato comparison triangle: for V = ℚ_p(1) over ℚ_p, dim H¹_f = 1 = dim H⁰ + dim t_V with H⁰ = 0 and t_V one-dimensional, whereas the triangle without t_V predicts 0.
 
-*Needs:* Layers PS.4.2 and PS.1.1; SelmerIwasawaCohomology L2 and L4 (Bloch–Kato condition); AutomorphicLFunctionsAndLocalFactors AL.5; TauCetiRoadmap EllipticCurves Layer 4.
+*Needs:* Layers PS.4.2 and PS.1.1; SelmerIwasawaCohomology Layer 2 and Layer 4 (Bloch–Kato condition); AutomorphicLFunctionsAndLocalFactors AL.5; TauCetiRoadmap EllipticCurves Layer 4.
 
 ### PS.4.4 The real dyadic restriction
 
@@ -948,7 +948,7 @@ The interface includes the following facts.
 - For ℚ(0) over ℚ at odd p, deg d RΓ_c,Tate⁻¹ = −1 and deg d(T⁺) = 1; their product, d RΓ_c,ord⁻¹, has degree 0, as required for an arrow from 1. Shifting C_ord gives degree 0 again, whereas the uncorrected inverse has degree −1.
 - The unshifted pair [RΓ_c,ord, ζ] is rejected when ζ has inverse-determinant target; no untyped composition supplies a normalized leading term.
 
-*Needs:* Layers PS.5.2 and PS.3.1; NoncommutativeAndEquivariantIwasawa NE.7 (Fukaya–Kato zeta isomorphism, local epsilon isomorphism, and the shifted determinant comparison).
+*Needs:* Layers PS.5.2 and PS.3.1; NoncommutativeAndEquivariantIwasawa Layer 7 (Fukaya–Kato zeta isomorphism, local epsilon isomorphism, and the shifted determinant comparison).
 
 ### PS.5.4 Transport of proved cases
 
@@ -971,7 +971,7 @@ The interface includes the following facts.
 - An SK₁ ambiguity is not removed by comparing scalar Artin values.
 - The sign character of C₂ is the regular permutation character minus the trivial one, but is not itself a permutation character (its value at the generator is −1, while fixed-point counts are nonnegative); n_ρ = 1 for an integral combination does not characterize permutation characters.
 
-*Needs:* Layers PS.5.3, PS.4.1 and PS.3.3; IntegralIwasawaTheory §11.1 and §11.7 (integral determinant main conjecture); NoncommutativeAndEquivariantIwasawa NE.7 (Tate motive interpolation and its rational version).
+*Needs:* Layers PS.5.3, PS.4.1 and PS.3.3; IntegralIwasawaTheory §11.1 and §11.7 (integral determinant main conjecture); NoncommutativeAndEquivariantIwasawa Layer 7 (Tate motive interpolation and its rational version).
 
 ### Examples
 
@@ -1008,7 +1008,7 @@ The interface includes the following facts.
 - The unit pair ℚ(0) has V_∞^+ ≠ 0 and D_∞⁰ = D_∞, so it fails weight ≤ −3 at i = 0.
 - For E : y² = x³ − 2, P = (3, 5) has 2P with x-coordinate 129/100, which is not integral, so P has infinite order (Nagell–Lutz). For h¹(E)(1), of weight −1, D_∞ has dimension 2 and D_∞⁰ and V_∞^+ are complementary lines, so D_∞/(D_∞⁰ + V_∞^+) = 0, while the Kummer map puts E(ℚ) ⊗ ℚ_p ≠ 0 into H¹_f(ℚ, V_p) (BK Proposition 5.4). No triple exists for this pair.
 
-*Needs:* MotivesAndAlgebraicCycles MC.2 (realization equivalence); the explicit regulator comparisons of the triple; SelmerIwasawaCohomology L2 (Galois Selmer groups) and §§4.7, 4.9 (small-weight comparison and finite condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5 (period sequences and realizations).
+*Needs:* MotivesAndAlgebraicCycles MC.2 (realization equivalence); the explicit regulator comparisons of the triple; SelmerIwasawaCohomology Layer 2 (Galois Selmer groups) and §§4.7, 4.9 (small-weight comparison and finite condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5 (period sequences and realizations).
 
 ### PS.6.2 Bloch–Kato points, the Tamagawa measure and Sha
 
@@ -1051,7 +1051,7 @@ The interface includes the following facts.
 - The global torsion is H⁰(ℚ, T ⊗ ℚ/ℤ) (BK Lemma 5.10); the numerator in the conjecture is the dual torsion H⁰(ℚ, T^* ⊗ ℚ/ℤ(1)), a different group.
 - For V = D = Φ = 0 and T = 0, every point group and Sha are zero, the quotient has total mass 1, and Tam(T) = 1.
 
-*Needs:* Layer PS.6.1; SelmerIwasawaCohomology L2 and L4; Mathlib MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.infinitePi.
+*Needs:* Layer PS.6.1; SelmerIwasawaCohomology Layer 2 and Layer 4; Mathlib MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.infinitePi.
 
 ### PS.6.3 The elliptic fundamental-line adapter
 
@@ -1132,7 +1132,7 @@ The interface includes the following facts.
 - ⊕_p ℤ/p has finite p-primary parts but is infinite, so primary finiteness does not witness the predicate.
 - Scaling the top form by a nonzero rational a changes the product measure by ∏_v |a|_v = 1.
 
-*Needs:* Layers PS.6.1–PS.6.2 and PS.4.1; SelmerIwasawaCohomology L2 and L4.
+*Needs:* Layers PS.6.1–PS.6.2 and PS.4.1; SelmerIwasawaCohomology Layer 2 and Layer 4.
 
 ### PS.6.6 The Rankin–Selberg Beilinson–Bloch–Kato prediction
 
@@ -1158,7 +1158,7 @@ The interface includes the following facts.
 - For n=2 the even and odd dimensions are (2,3), the tensor has dimension 6 and twist 2; for n=3 they are (4,3), tensor dimension 12 and twist 3. Swapping the labels while retaining the parity-dependent polarizations fails.
 - Extending E to a finite strong field preserves a fixed Selmer dimension after scalar extension; it does not make a prime admissible. The zero tensor representation is outside the relevant cuspidal data.
 
-*Needs:* Layer PS.1.7; SelmerIwasawaCohomology L2 and L4; AutomorphicLFunctionsAndLocalFactors AL.3; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6.
+*Needs:* Layer PS.1.7; SelmerIwasawaCohomology Layer 2 and Layer 4; AutomorphicLFunctionsAndLocalFactors AL.3; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6.
 
 ### PS.6.7 Transport of a Beilinson–Bloch–Kato witness
 
@@ -1404,7 +1404,7 @@ The interface includes the following facts.
 - The ambient K3 lattice has rank 22 and determinant −1, whereas T₀ has rank 3 and determinant −4. For primitive orthogonal M₂,T₀ in a unimodular lattice, their discriminant groups have the same order 4 and opposite discriminant forms; [H²:M₂⊕T₀]=4. Thus the direct-sum determinant is −16, not −1, and an integral direct-sum claim fails.
 - At a Picard-rank-20 specialization the actual transcendental rank is 2, while the marked M₂-orthogonal local system still has rank 3. The period line can specialize inside the latter, without identifying the two lattices.
 
-*Needs:* Layers PS.8.1 and PS.0.1; K3Surfaces K2 and K3SurfacesAndSymplecticBoundedness §3.1; IntegralLattices Layer 5 milestones 5G–5H and Layer 6 milestone 6A.
+*Needs:* Layers PS.8.1 and PS.0.1; K3Surfaces Layer 2 and K3SurfacesAndSymplecticBoundedness §3.1; IntegralLattices Layer 5 milestones 5G–5H and Layer 6 milestone 6A.
 
 ### PS.8.5 Integral monodromy and period normalization
 
@@ -2049,7 +2049,7 @@ The interface includes the following facts.
 - The deconcatenation of 01 is ∅ ⊗ 01 + 0 ⊗ 1 + 01 ⊗ ∅, with ∅ the empty word (the unit); omitting the two outer cuts breaks the counit law.
 - 0 and 1 are not points of X; the ordinary point-based torsor cannot replace the tangential one.
 
-*Needs:* Layers PS.9.8, PS.9.9, PS.9.2 and PS.9.3; AnabelianGeometryAndNonabelianChabauty NC.2; MotivesAndAlgebraicCycles Layer 6 (tensor isomorphism torsors).
+*Needs:* Layers PS.9.8, PS.9.9, PS.9.2 and PS.9.3; AnabelianGeometryAndNonabelianChabauty Layer 2; MotivesAndAlgebraicCycles Layer 6 (tensor isomorphism torsors).
 
 ### PS.9.11 Brown's motivic multiple zeta values
 
@@ -2401,7 +2401,7 @@ This roadmap owns:
 The following are imported from their named owners and sections:
 
 - **TauCetiRoadmap EllipticCurves** Layers 1, 2, 4, 6 and 7: the invariant differential, Tate modules and the Weil pairing, reduction types and local Tamagawa numbers, Mordell–Weil, canonical heights and the regulator, Selmer groups, Sha and the conditional BSD quotient over ℚ with its all-components real period. Complex uniformization is not supplied there and is not used here.
-- **SmallRamificationAndAbelianVarietyBaseCases** §5.0d: the positive-rank raw compatible-system carrier and its coefficient fields, local realization fields and operations; **AutomorphicGaloisRepresentationsPartII** AG2.P, ‘Arbitrary-rank compatible data and operations’: Weak and all-place Strict; **PotentialModularityAndCompatibleSystems** §§1.6, 1.7 and 1.15: away-coefficient strictness, the rank-zero family extension, partial/full finite Euler products, convergence and regular-system completion. PS.1 owns their motivic adapters, including the zero-motive adapter, all-place conductor assembly and the general Hodge-multiplicity and Gamma-normalization extension; its regular-completion comparison has the real-place parity restriction of PS.1.2.
+- **SmallRamificationAndAbelianVarietyBaseCases** §5.0d: the positive-rank raw compatible-system carrier and its coefficient fields, local realization fields and operations; **AutomorphicGaloisRepresentationsPartII** §AG2.P.4, ‘Arbitrary-rank compatible data and operations’: Weak and all-place Strict; **PotentialModularityAndCompatibleSystems** §§1.6, 1.7 and 1.15: away-coefficient strictness, the rank-zero family extension, partial/full finite Euler products, convergence and regular-system completion. PS.1 owns their motivic adapters, including the zero-motive adapter, all-place conductor assembly and the general Hodge-multiplicity and Gamma-normalization extension; its regular-completion comparison has the real-place parity restriction of PS.1.2.
 - **EllipticIntegrals** Milestones 1 and 3: canonical modulus-based K and E, their algebraic integral forms and endpoint integrability, and Legendre's relation. PS.7.1 owns the parameter adapter λ=k², rational substitution, midpoint error bound and marked-cycle comparison.
 - **ColemanIntegration** L1.12: the generic shuffle word algebra; **AnabelianGeometryAndNonabelianChabauty** §2.0 ‘Word algebra and shuffle coordinates’ and §2.4: its coordinate coalgebra and completed-dual comparison. PS.9 owns the two-letter/index specialization, admissible subalgebras, stuffle and motivic mixed Tate applications.
 - **TauCetiRoadmap ModularForms**: the L-function of a newform with its Euler product and continuation, and (Layer 8) modular symbols and the Eichler–Shimura period map.
@@ -2501,7 +2501,7 @@ The arithmetic Weil–Deligne adapter (2.4), local factors (2.5), monodromy filt
 
 ### SmallRamificationAndAbelianVarietyBaseCases §5.0d and AutomorphicGaloisRepresentationsPartII AG2.P
 
-SmallRamificationAndAbelianVarietyBaseCases §5.0d supplies `AutomorphicSystemData` for rank n ≥ 1 over every number field, including the finite realization fields L_λ/E_λ without descent to E_λ, geometric Frobenius and HT(χ_cyc)=−1. AutomorphicGaloisRepresentationsPartII AG2.P, ‘Arbitrary-rank compatible data and operations’, supplies `Weak` and `Strict` on this carrier: Strict includes the common Frobenius-semisimple WD parameter with N at all finite places, including coefficient-prime comparison via D_pst. Purity is separate. PS.1 uses these predicates; it introduces no alternative system carrier.
+SmallRamificationAndAbelianVarietyBaseCases §5.0d supplies `AutomorphicSystemData` for rank n ≥ 1 over every number field, including the finite realization fields L_λ/E_λ without descent to E_λ, geometric Frobenius and HT(χ_cyc)=−1. AutomorphicGaloisRepresentationsPartII §AG2.P.4, ‘Arbitrary-rank compatible data and operations’, supplies `Weak` and `Strict` on this carrier: Strict includes the common Frobenius-semisimple WD parameter with N at all finite places, including coefficient-prime comparison via D_pst. Purity is separate. PS.1 uses these predicates; it introduces no alternative system carrier.
 
 ### PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15
 

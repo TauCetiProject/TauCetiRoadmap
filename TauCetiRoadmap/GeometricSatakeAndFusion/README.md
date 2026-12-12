@@ -129,7 +129,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.1.5, p. 192.)
 
-*Needs:* RelativeFarguesFontaine §3.8; RelativeFarguesFontaine §§3.7–3.8, 7.6; RelativeFarguesFontaine §3.5; ReductiveGroupsPartII RG2.3; AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
+*Needs:* RelativeFarguesFontaine §3.8; RelativeFarguesFontaine §§3.7–3.8, 7.6; RelativeFarguesFontaine §3.5; ReductiveGroupsPartII RG2.3; AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
 
 ### 0.2 Local Hecke stack
 
@@ -179,7 +179,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.1.8–VI.1.9, pp. 193–194; VI.2.2–VI.2.3 and VI.2.6, pp. 196–200; [SW](#source-sw), 21.1.3, pp. 191–192.)
 
-*Needs:* [Local Hecke stack](#02-local-hecke-stack); RelativeFarguesFontaine §§7.0–7.6; AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
+*Needs:* [Local Hecke stack](#02-local-hecke-stack); RelativeFarguesFontaine §§7.0–7.6; AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
 
 ### 0.4 Generic change of group and closed immersions
 
@@ -248,7 +248,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.2.2–VI.2.3, pp. 196–197.)
 
-*Needs:* [Beilinson–Drinfeld Grassmannian](#03-beilinsondrinfeld-grassmannian); ReductiveGroupsPartII RG2.4; [proper pushforward calculus](#supplier-calculus); DiamondSixOperations §S2.4; DiamondsAndVStacks D6, `pre-adic-diamondification`; AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
+*Needs:* [Beilinson–Drinfeld Grassmannian](#03-beilinsondrinfeld-grassmannian); ReductiveGroupsPartII RG2.4; [proper pushforward calculus](#supplier-calculus); DiamondSixOperations §S2.4; DiamondsAndVStacks D6, `pre-adic-diamondification`; AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); DiamondsAndVStacks D6, `pre-adic-topological-comparison`.
 
 ### 0.7 Galois descent of bounded modifications
 
@@ -598,7 +598,7 @@ The general fibral criterion used by [Descent on Witt resolution fibres](#023-de
 - The trivial line on every fibre descends to the unit line, with endomorphisms descending as well as objects.
 - The map `Spec k ⊔ Spec k→Spec k` has disconnected fibres and pullback is not full: independent scalars on the two components need not be equal.
 
-*Needs:* [Finite and formal Witt-bundle descent](#022-finite-and-formal-witt-bundle-descent); SchemeAndStackFoundations §§0.24–0.26, 2.6, 4.9; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §§E1.8, E2.8.
+*Needs:* [Finite and formal Witt-bundle descent](#022-finite-and-formal-witt-bundle-descent); SchemeAndStackFoundations §§0.24–0.26, 2.6, 4.9; AlgebraicVectorBundles Layers 1–3; EnhancedDerivedSheaves §§E1.8, E2.8.
 
 ### 0.24 Geometric determinant line
 
@@ -623,7 +623,7 @@ Provide the following API.
 
 ([BS](#source-bs), 6.11 and 8.8, pp. 25, 33–34.)
 
-*Needs:* [Descent on Witt resolution fibres](#023-descent-on-witt-resolution-fibres); [Witt Demazure filtration space](#020-witt-demazure-filtration-space); AlgebraicVectorBundles, L0A–L0C; SchemeAndStackFoundations §3.4; AlgebraicVectorBundles §L0C.
+*Needs:* [Descent on Witt resolution fibres](#023-descent-on-witt-resolution-fibres); [Witt Demazure filtration space](#020-witt-demazure-filtration-space); AlgebraicVectorBundles, Layers 1–3; SchemeAndStackFoundations §3.4; AlgebraicVectorBundles Layer 3.
 
 ### Positivity, projectivity and integral families
 
@@ -657,7 +657,7 @@ For a nef line `L₀` on a projective scheme in characteristic `p`, define its c
 - For a constant map from a projective curve, the trivial line has the entire curve as exceptional locus. Strict positivity excludes that contraction in the Witt-bound application.
 - On the Demazure resolution a curve contracted to the lower-type boundary has degree zero for the pulled-back determinant, even though the descended line is positive on every nonconstant curve of the bound. Ampleness of this pullback is not asserted.
 
-*Needs:* SchemeAndStackFoundations §§0.24–0.26, 3.3, 3.4, 4.9, 5.3–5.4; AlgebraicVectorBundles §L0C; [Determinant line](#024-geometric-determinant-line).
+*Needs:* SchemeAndStackFoundations §§0.24–0.26, 3.3, 3.4, 4.9, 5.3–5.4; AlgebraicVectorBundles Layer 3; [Determinant line](#024-geometric-determinant-line).
 
 ### 0.27 Projectivity of the Witt Grassmannian
 
@@ -685,7 +685,7 @@ Use SchemeAndStackFoundations §§0.24–0.26 for Zhu A.3, A.15–A.17 and BS §
 
 ([SW](#source-sw), 20.3.1–20.3.4, p. 185.)
 
-*Needs:* [Witt lattice functor](#016-witt-lattice-functor); SchemeAndStackFoundations §§0.9, 0.24–0.26; SchemeAndStackFoundations §§1.5–1.6, 1.13–1.17; AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; DiamondsAndVStacks D6, `pre-adic-diamondification`.
+*Needs:* [Witt lattice functor](#016-witt-lattice-functor); SchemeAndStackFoundations §§0.9, 0.24–0.26; SchemeAndStackFoundations §§1.5–1.6, 1.13–1.17; AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); DiamondsAndVStacks D6, `pre-adic-diamondification`.
 
 ### 0.29 Equal-characteristic Schubert models and coefficient comparison
 
@@ -703,7 +703,7 @@ Use the loop quotient construction and successive minimal-parahoric quotients to
 
 ([PR](#source-pr), Theorem 1.4, p. 9; §§8.b–8.c, especially Proposition 8.8, pp. 37–39; [SW](#source-sw), §§20.3–20.5, pp. 185–190; [Zhu](#source-zhu), §1.4.1, pp. 425–426, for ramified restriction of scalars.)
 
-*Needs:* [Beilinson–Drinfeld Grassmannian](#03-beilinsondrinfeld-grassmannian); [Witt lattice functor](#016-witt-lattice-functor); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; RelativeFarguesFontaine §§3.1–3.9; ReductiveGroupsPartII RG2.3; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§0.24–0.26, 1.5–1.6, 1.13–1.17; AlgebraicVectorBundles §L0C.
+*Needs:* [Beilinson–Drinfeld Grassmannian](#03-beilinsondrinfeld-grassmannian); [Witt lattice functor](#016-witt-lattice-functor); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; RelativeFarguesFontaine §§3.1–3.9; ReductiveGroupsPartII RG2.3; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§0.24–0.26, 1.5–1.6, 1.13–1.17; AlgebraicVectorBundles Layer 3.
 
 ### 0.30 Integral bounded Grassmannian families
 
@@ -832,7 +832,7 @@ Provide the following API.
 
 ([BS](#source-bs), 10.1 and discussion through 10.4, pp. 37–39.)
 
-*Needs:* [Determinant line](#024-geometric-determinant-line); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; AlgebraicVectorBundles §L0C.
+*Needs:* [Determinant line](#024-geometric-determinant-line); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; AlgebraicVectorBundles Layer 3.
 
 ### 0.36 Sections of the Witt determinant line
 
@@ -1025,7 +1025,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.3.1–VI.3.5, pp. 201–206.)
 
-*Needs:* [Generic Schubert bounds](#06-generic-schubert-bounds); ReductiveGroupsPartII RG2.4; VStackSheavesAndLisseCategories VS0, `artin-v-stack-definition`; VStackSheavesAndLisseCategories VS1; [dual six-operation calculus](#supplier-calculus); AdicCoefficientsAndComparisons L0, `derived-I-complete-etale-category`; AdicCoefficientsAndComparisons L0, `adic-coefficient-limit`; AdicCoefficientsAndComparisons L0, `completed-tensor-and-colimits`; AdicCoefficientsAndComparisons L0, `six-operations-for-adic-coefficients`; VStackSheavesAndLisseCategories VS0; [Semicontinuity of lattice position](#12-semicontinuity-of-lattice-position); VStackSheavesAndLisseCategories VS1, `hyperbolic-localization`; VStackSheavesAndLisseCategories VS1, `braden-theorem`; VStackSheavesAndLisseCategories VS1, `hyperbolic-base-change-duality-and-ula`.
+*Needs:* [Generic Schubert bounds](#06-generic-schubert-bounds); ReductiveGroupsPartII RG2.4; VStackSheavesAndLisseCategories VS0, `artin-v-stack-definition`; VStackSheavesAndLisseCategories VS1; [dual six-operation calculus](#supplier-calculus); AdicCoefficientsAndComparisons §§L0.1–L0.4 (`derived-I-complete-etale-category`, `adic-coefficient-limit`, `completed-tensor-and-colimits`, `six-operations-for-adic-coefficients`); VStackSheavesAndLisseCategories VS0; [Semicontinuity of lattice position](#12-semicontinuity-of-lattice-position); VStackSheavesAndLisseCategories VS1, `hyperbolic-localization`; VStackSheavesAndLisseCategories VS1, `braden-theorem`; VStackSheavesAndLisseCategories VS1, `hyperbolic-base-change-duality-and-ula`.
 
 ### 1.4 Affine semi-infinite intersections
 
@@ -1073,7 +1073,7 @@ Descend along `S→[H^{<m}\S]` to reduce to a trivially acting deep kernel. Use 
 
 ([FS](#source-fs), VI.4.1, pp. 207–208.)
 
-*Needs:* [Finite truncation of bounded actions](#014-finite-truncation-of-bounded-actions); [Congruence filtration of positive loops](#011-congruence-filtration-of-positive-loops); [smooth diamond calculus](#supplier-calculus); DiamondSixOperations §S5.5; AdicCoefficientsAndComparisons L0, `derived-I-complete-etale-category`; AdicCoefficientsAndComparisons L0, `adic-coefficient-limit`; AdicCoefficientsAndComparisons L0, `completed-tensor-and-colimits`; AdicCoefficientsAndComparisons L0, `six-operations-for-adic-coefficients`; [dual six-operation calculus](#supplier-calculus); VStackSheavesAndLisseCategories VS1.
+*Needs:* [Finite truncation of bounded actions](#014-finite-truncation-of-bounded-actions); [Congruence filtration of positive loops](#011-congruence-filtration-of-positive-loops); [smooth diamond calculus](#supplier-calculus); DiamondSixOperations §S5.5; AdicCoefficientsAndComparisons §§L0.1–L0.4 (`derived-I-complete-etale-category`, `adic-coefficient-limit`, `completed-tensor-and-colimits`, `six-operations-for-adic-coefficients`); [dual six-operation calculus](#supplier-calculus); VStackSheavesAndLisseCategories VS1.
 
 ### 1.7 Conservativity of constant terms
 
@@ -1145,7 +1145,7 @@ Use the cellwise locally constant perfect criterion, whose restriction over the 
 
 ([FS](#source-fs), VI.6.7, p. 214; VI.7.4, pp. 217–219.)
 
-*Needs:* [ULA recognition by constant terms](#19-ula-recognition-by-constant-terms); [Integral bounded Grassmannian families](#030-integral-bounded-grassmannian-families); [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); AdicCoefficientsAndComparisons L1, `char-p-scheme-diamond-and-comparison-functor`; AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`; EtaleDualityAndPerverseSheaves §2.2; AdicCoefficientsAndComparisons L3, `full-faithfulness-27-2`; AdicCoefficientsAndComparisons L3, `commutation-and-adjoints-27-1-27-3`.
+*Needs:* [ULA recognition by constant terms](#19-ula-recognition-by-constant-terms); [Integral bounded Grassmannian families](#030-integral-bounded-grassmannian-families); [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); AdicCoefficientsAndComparisons §L3.5; EtaleDualityAndPerverseSheaves §2.2; AdicCoefficientsAndComparisons §L3.2; AdicCoefficientsAndComparisons §L3.1.
 
 ### Perverse descent and flatness
 
@@ -1173,7 +1173,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.7.1–VI.7.4, pp. 215–219.)
 
-*Needs:* [Affine semi-infinite intersections](#14-affine-semi-infinite-intersections); [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); EtaleDualityAndPerverseSheaves §§2.1–2.4; EtaleDualityAndPerverseSheaves §2.2; EnhancedDerivedSheaves §E0.4; EnhancedDerivedSheaves §E5:presentability.1; EnhancedDerivedSheaves §§E5:presentability.1–E5:presentability.2; `CategoryTheory.Triangulated.TStructure`; AdicCoefficientsAndComparisons L3, `full-faithfulness-27-2`; AdicCoefficientsAndComparisons L3, `commutation-and-adjoints-27-1-27-3`; EtaleDualityAndPerverseSheaves §§2.1–2.4.
+*Needs:* [Affine semi-infinite intersections](#14-affine-semi-infinite-intersections); [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); EtaleDualityAndPerverseSheaves §§2.1–2.4; EtaleDualityAndPerverseSheaves §2.2; EnhancedDerivedSheaves §E0.4; EnhancedDerivedSheaves §E5:presentability.1; EnhancedDerivedSheaves §§E5:presentability.1–E5:presentability.2; `CategoryTheory.Triangulated.TStructure`; AdicCoefficientsAndComparisons §L3.2; AdicCoefficientsAndComparisons §L3.1; EtaleDualityAndPerverseSheaves §§2.1–2.4.
 
 ### 1.12 Equivariant perverse descent and constant terms
 
@@ -1185,7 +1185,7 @@ Use FS 7.3: for a connected cohomologically smooth map with section, `H⁰Rf_*f*
 
 ([FS](#source-fs), VI.7.2–VI.7.4, pp. 216–219.)
 
-*Needs:* [Relative perverse t-structure](#111-relative-perverse-t-structure); [Conservativity of constant terms](#17-conservativity-of-constant-terms); [Finite truncation of bounded actions](#014-finite-truncation-of-bounded-actions); EtaleDualityAndPerverseSheaves §2.7; AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`; [Affine semi-infinite intersections](#14-affine-semi-infinite-intersections); EtaleDualityAndPerverseSheaves §§2.1–2.4.
+*Needs:* [Relative perverse t-structure](#111-relative-perverse-t-structure); [Conservativity of constant terms](#17-conservativity-of-constant-terms); [Finite truncation of bounded actions](#014-finite-truncation-of-bounded-actions); EtaleDualityAndPerverseSheaves §2.7; AdicCoefficientsAndComparisons §L3.5; [Affine semi-infinite intersections](#14-affine-semi-infinite-intersections); EtaleDualityAndPerverseSheaves §§2.1–2.4.
 
 ### 1.13 Flat perverse objects
 
@@ -1358,7 +1358,7 @@ Provide the following API.
 
 ([FS](#source-fs), VI.7.10–VI.7.11, pp. 222–223.)
 
-*Needs:* [Satake category](#21-satake-category); [Conservativity of constant terms](#17-conservativity-of-constant-terms); [Flat perversity](#113-flat-perverse-objects); [proper pushforward calculus](#supplier-calculus); DiamondSixOperations §S2.4; `Module.Projective`; AdicCoefficientsAndComparisons L0, `rational-constructible-coefficients`; `Module.Finite`; EtaleDualityAndPerverseSheaves §§2.1–2.4.
+*Needs:* [Satake category](#21-satake-category); [Conservativity of constant terms](#17-conservativity-of-constant-terms); [Flat perversity](#113-flat-perverse-objects); [proper pushforward calculus](#supplier-calculus); DiamondSixOperations §S2.4; `Module.Projective`; AdicCoefficientsAndComparisons §L0.6 (`rational-constructible-coefficients`); `Module.Finite`; EtaleDualityAndPerverseSheaves §§2.1–2.4.
 
 ### 2.3 Verdier duality of Satake objects
 
@@ -1427,7 +1427,7 @@ Use the lattice-chain Demazure and bounded proper map.
 
 ([Zhu](#source-zhu), 2.1.2 and 2.2–2.4, pp. 431–432.)
 
-*Needs:* [Ambient Hecke convolution](#24-ambient-hecke-convolution); [Rational special-fibre weights](#117-rational-special-fibre-weights); [Witt Demazure filtration space](#020-witt-demazure-filtration-space); EtaleDualityAndPerverseSheaves §2.12; AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`.
+*Needs:* [Ambient Hecke convolution](#24-ambient-hecke-convolution); [Rational special-fibre weights](#117-rational-special-fibre-weights); [Witt Demazure filtration space](#020-witt-demazure-filtration-space); EtaleDualityAndPerverseSheaves §2.12; AdicCoefficientsAndComparisons §L3.5.
 
 ### Perverse closure, duals and one-leg comparison
 
@@ -1513,7 +1513,7 @@ Use t-exact base change and the all-module tensor criterion on the ULA equivalen
 
 ([FS](#source-fs), VI.6.7, VI.7.4–VI.7.8 and VI.8, pp. 214, 217–226.)
 
-*Needs:* [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); [Equivariant perverse descent and constant terms](#112-equivariant-perverse-descent-and-constant-terms); [Duals of Satake objects](#210-duals-of-satake-objects); [Associativity and unit of convolution](#25-associativity-and-unit-of-convolution); AdicCoefficientsAndComparisons L3, `rf-shriek-comparison-27-4`; AdicCoefficientsAndComparisons L3, `full-faithfulness-27-2`; AdicCoefficientsAndComparisons L3, `commutation-and-adjoints-27-1-27-3`.
+*Needs:* [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); [Equivariant perverse descent and constant terms](#112-equivariant-perverse-descent-and-constant-terms); [Duals of Satake objects](#210-duals-of-satake-objects); [Associativity and unit of convolution](#25-associativity-and-unit-of-convolution); AdicCoefficientsAndComparisons §L3.5; AdicCoefficientsAndComparisons §L3.2; AdicCoefficientsAndComparisons §L3.1.
 
 
 ### Examples
@@ -1881,7 +1881,7 @@ Zhu's ring `W_O(R) =` `W(R)` `⊗_{W(k)} O` equals `W(R)` `⊗_{W(F_q)} O_E`, so
 
 ([Zhu](#source-zhu), §2 opening p429; §2.1.1 p430; §2.5 p454, first paragraph; [FS](#source-fs), VI.7 p219 after the proof of Proposition VI.7.4; Remark I.2.14 p17.)
 
-*Needs:* [One-leg Satake equivalence](#212-one-leg-satake-equivalence); [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); AdicCoefficientsAndComparisons L0, `rational-constructible-coefficients`; [Cohomology](#22-satake-cohomology-functor); [Duals of Satake objects](#210-duals-of-satake-objects); [Fusion product and ordinary symmetry](#34-fusion-product-and-ordinary-symmetry); [Geometric rational semisimplicity](#45-geometric-rational-semisimplicity); [Reductivity of the generic Satake group](#46-reductivity-of-the-generic-satake-group); [Coefficient reconstruction](#44-multileg-and-coefficient-reconstruction); MotivesAndAlgebraicCycles §§6.1–6.2; [Rational parity and integral torsion bounds](#116-rational-parity-and-integral-torsion-bounds).
+*Needs:* [One-leg Satake equivalence](#212-one-leg-satake-equivalence); [One-leg ULA special/generic comparison](#110-one-leg-ula-specialgeneric-comparison); AdicCoefficientsAndComparisons §L0.6 (`rational-constructible-coefficients`); [Cohomology](#22-satake-cohomology-functor); [Duals of Satake objects](#210-duals-of-satake-objects); [Fusion product and ordinary symmetry](#34-fusion-product-and-ordinary-symmetry); [Geometric rational semisimplicity](#45-geometric-rational-semisimplicity); [Reductivity of the generic Satake group](#46-reductivity-of-the-generic-satake-group); [Coefficient reconstruction](#44-multileg-and-coefficient-reconstruction); MotivesAndAlgebraicCycles §§6.1–6.2; [Rational parity and integral torsion bounds](#116-rational-parity-and-integral-torsion-bounds).
 
 
 ### Examples
@@ -2162,7 +2162,7 @@ Prove that the stable idempotent completion of the exact category of finite-proj
 - For a split torus the comparison preserves the character grading, shifts, cones and retracts, so weight `m` is not identified with weight `−m`.
 - For `Ĝ=PGL₂` and `ℓ=2`, the base-change and extension statement still applies; no invertibility of `|π₁(Ĝ)_tors|` is assumed.
 
-*Needs:* ReductiveGroups §10B and LanglandsParameterStacks §4.1; ReductiveGroups Layer 9; ReductiveGroupsPartII §RG2.5; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §§E1.8, E5:abstract.1–E5:abstract.4, E5:presentability.1; SchemeAndStackFoundations §2.18.
+*Needs:* ReductiveGroups §10B and LanglandsParameterStacks §4.1; ReductiveGroups Layer 9; ReductiveGroupsPartII §RG2.5; AlgebraicVectorBundles Layers 1–3; EnhancedDerivedSheaves §§E1.8, E5:abstract.1–E5:abstract.4, E5:presentability.1; SchemeAndStackFoundations §2.18.
 
 ### 4.25 Perfect-complex Satake extension
 

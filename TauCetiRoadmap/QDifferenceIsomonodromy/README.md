@@ -179,7 +179,7 @@ Laurent coefficients by exponent modulo `r` and prove convergence of each groupe
 [RSZ13, §2.1.1][RSZ13], [VPR07, §1][VPR07].
 
 *Needs:* §0.2, Mathlib's [`RatFunc`][ml-rat] and [`LaurentSeries`][ml-laurent], Tau Ceti's
-meromorphic germs and pullback, FormalLaurentPuiseux Layers 1, 4 and 6, and ComplexKahlerGeometry
+meromorphic germs and pullback, FormalLaurentPuiseux L1, L4 and L6, and ComplexKahlerGeometry
 §§3.2–3.3.
 
 ### 0.5 Skew Laurent operators and cyclic vectors

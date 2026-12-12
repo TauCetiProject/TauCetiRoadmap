@@ -2127,13 +2127,13 @@ contains the ideal built with `κβ^n`, which is `J` by (inv).
 
 *Route of (f).* Let `π` be the cuspidal representation attached to `ρ` and `s` an element of the decomposition group at `v` with
 `χ_ℓ(s) = 1` lifting a power of a Frobenius, of norm `Q`, a power of the residue cardinality of `v` (such `s` exist, as `χ_ℓ` has
-open image on inertia). The comparison at `ℓ` (AutomorphicGaloisRepresentationsPartII AG2.6, *Polarized coefficient-prime
+open image on inertia). The comparison at `ℓ` (AutomorphicGaloisRepresentationsPartII §AG2.6.9, *Polarized coefficient-prime
 domination*, with ModularityAndLanglandsExtensions §2.43) makes the values at `s` of the flag characters the eigenvalues of `s` on the
 semisimplified Weil representation of `rec(π_v|det|^{−3/2})` times the powers `Q^{m_{v,i}}`; the four characters of that Weil
 representation may be ramified, as the flag characters agree with `χ_ℓ^{m_{v,i}}` only up to characters of finite order on inertia.
 The values at `s` are `ℓ`-adic units, so the eigenvalues have valuations `−m_{v,i}·v_ℓ(Q)`, pairwise at least `2v_ℓ(Q)` apart: no two
 of the four characters differ by `|·|^{±1}` (that would give two eigenvalues of ratio `Q^{±1}`), and the monodromy of `rec(π_v)`
-vanishes. As `L` is CM, `π_v` is tempered (AutomorphicGaloisRepresentationsPartII AG2.5, *Temperedness of regular unitary-type
+vanishes. As `L` is CM, `π_v` is tempered (AutomorphicGaloisRepresentationsPartII §AG2.5.8, *Temperedness of regular unitary-type
 cuspidal forms*), so with vanishing monodromy the four characters are unitary up to one common twist and the four eigenvalues have
 one complex absolute value under the coefficient isomorphism of the comparison. A ratio `ψ_{v,i}(s)/ψ_{v,j}(s)` of finite order
 would then give `Q^{m_{v,i} − m_{v,j}}` absolute value `1`, against `m_{v,i} ≠ m_{v,j}`. An element with free ratios has separable
@@ -2518,7 +2518,7 @@ Layer 10.
 ### 3.23 The conjugate-norm twist of an imaginary quadratic field
 
 Let `K` be an imaginary quadratic field with character `η_K` and discriminant `d_K`, and `ℓ` an odd prime with `ℓ ∤ d_K`. Prove that
-there is a continuous character `κ` of `G_K`, the `ℓ`-adic character (AutomorphicGaloisRepresentationsPartII AG2.0) of an algebraic
+there is a continuous character `κ` of `G_K`, the `ℓ`-adic character (AutomorphicGaloisRepresentationsPartII §AG2.0.4) of an algebraic
 Hecke character of `K` with exponents `−1` and `0` at the two embeddings, unramified outside `ℓd_K`, such that `κκ^c = χ_ℓ⁻¹`,
 `κ ∘ Ver = η_Kχ_ℓ⁻¹` (`Ver : G_ℚ^{ab} → G_K^{ab}` the transfer; equivalently `κ(t²) = −χ_ℓ(t)⁻¹` for `t ∉ G_K`), and `κ` has order prime to
 `ℓ` on every inertia group at a place not above `ℓ` ([FormalProof],
@@ -2815,7 +2815,7 @@ weights at both embeddings are read off from the inertial characters at the plac
 automorphy from `L` to `ℚ` (`W|_{G_L}` is irreducible by 4.1) and the inertial flag `(χ_ℓ^e, χ_ℓ^{−e})`. (d) For `e ≥ 2` the ordinary
 characters have cyclotomic exponents differing by `e` and `2e`, never by `1`. For `e = 1`: by 4.1 (local chart)(ii) the restriction of
 a type I point to the decomposition group at a place `v` of `K` above `ℓ` is potentially crystalline; by (b), `ρ ⊗ χ_ℓ⁻¹` is attached
-to `π`, and the full comparison at `ℓ` (AutomorphicGaloisRepresentationsPartII AG2.6, *Full polarized local–global compatibility
+to `π`, and the full comparison at `ℓ` (AutomorphicGaloisRepresentationsPartII §AG2.6.10, *Full polarized local–global compatibility
 at `ℓ`*, whose hypothesis `ExtremelyRegularIrreducibility 3` is ModularityAndLanglandsExtensions §2.43) gives
 `WD(ρ|_{G_{K_v}} ⊗ χ_ℓ⁻¹)^{F-ss} ≅ rec^T(π_v)` with monodromy; so `rec^T(π_v)` has `N = 0`, and `π_v`, generic, is an irreducible product of
 characters, no two of which are in ratio `|·|` (SmoothRepresentationsOfLocalGroups SR.5.2). The Weil–Deligne characters of the
@@ -3104,7 +3104,7 @@ subset. Over `k[[t]]` the ratios of the ordinary characters on `I_ℓ ∩ ker χ
 so the element exists. Free ratios at characteristic zero: the route of 3.20(f) applies to `ρ|_{G_L}` and the cuspidal
 representation `π` of `GL₄(𝔸_L)` attached to it, with two changes. The cyclotomic exponents `m_i` of the ordinary characters `κ_i`
 are distinct but need not differ by `2`, and unlinkedness excludes the monodromy instead. By the comparison with monodromy
-(AutomorphicGaloisRepresentationsPartII AG2.6, *Full polarized local–global compatibility at `ℓ`*) the monodromy of `rec(π_v)` is
+(AutomorphicGaloisRepresentationsPartII §AG2.6.10, *Full polarized local–global compatibility at `ℓ`*) the monodromy of `rec(π_v)` is
 that of the Weil–Deligne representation of `ρ` at `ℓ`, which restriction to an open subgroup does not change. If it were nonzero,
 two of the Weil–Deligne characters of the `κ_i` over `ℚ_ℓ` would differ by `|·|^{±1}`; the `ℓ`-adic valuations of their values at an
 element of `ker χ_ℓ` lifting `Frob_ℓ` would make them those of `κ_i` and of `κ_jχ_ℓ^{±1}` with one cyclotomic exponent, so
@@ -3444,7 +3444,7 @@ away-prime compatibility*) the Weil–Deligne parameter of `π_w` is that of `r|
 finite, a sum of characters of conductor dividing `M`; so `π_w` is an irreducible principal series of these characters
 (SmoothRepresentationsOfLocalGroups SR.5.2, *modular-generic-segments*), and a principal series of characters trivial on
 `1 + M𝒪_w` has a vector fixed by `K_w(M)` (the function supported on `B·K_w(M)`). Above `ℓ`: the semisimple Weil comparison
-(AutomorphicGaloisRepresentationsPartII AG2.6, *Polarized coefficient-prime domination*, whose hypothesis
+(AutomorphicGaloisRepresentationsPartII §AG2.6.9, *Polarized coefficient-prime domination*, whose hypothesis
 `ExtremelyRegularIrreducibility n` is proved for every `n ≥ 2` by ModularityAndLanglandsExtensions §2.43) gives the characteristic polynomials
 of the Weil–Deligne representation of `π_w`: those of a sum of characters `ω_i` read off from the `κ_i`, trivial on the inertia
 elements fixing `μ_M`, with `ω_i = ω_j|·|^{±1}` only if `κ_i = κ_jχ_ℓ` or `κ_j = κ_iχ_ℓ`. If `w | M`, the cuspidal support of `π_w` is a
@@ -3457,7 +3457,7 @@ cyclotomic exponents `m_i`. (a) Away from `ℓ`, inertia acts through `r̄(I_p)`
 `ℓ` (as `ℓ ∤ o_ψ`), hence through the characters `ψ^{w_i}|_{I_p}`, of conductor dividing `N`; at `ℓ` the flag of 4.1 (points) has
 inertial characters `χ_ℓ^{m_i}(comp_ℓψ)^{w_i}`, of level `N`; then (0) over `K`. For `W` the corner gives a sum of two characters of
 level `N|d_K|` on each inertia group, and the same argument over `ℚ` uses the compatibility of the cuspidal representations of
-`GL₂(𝔸_ℚ)` (GL2AutomorphicRepresentationsAndTransfer R17.6.4 away from `ℓ`; at `ℓ`, AutomorphicGaloisRepresentationsPartII AG2.6,
+`GL₂(𝔸_ℚ)` (GL2AutomorphicRepresentationsAndTransfer R17.6.4 away from `ℓ`; at `ℓ`, AutomorphicGaloisRepresentationsPartII §AG2.6.26,
 *Totally real polarized coefficient-prime descent*, with its hypothesis from ModularityAndLanglandsExtensions §2.43). (b) The
 same, with 4.5(b). (c) Away from `T` inertia acts through `(ψ, ξ, ω)`, a finite abelian quotient of level `M`; at `p ∈ S_b` through
 `ψ(I_p)`; at `ℓ` the flag of 4.4 has inertial characters `χ_ℓ^{e+1}ω⁻¹ξψ, χ_ℓ^eψ, χ_ℓω⁻¹ξ, 1`, whose finite parts involve `ω`, so
@@ -3661,7 +3661,7 @@ For `χ` there is `C` such that for every host field `E`, every odd `ℓ`, every
 5. For each `ρ ∈ 𝒳`, `ρ|_{G_{K_χ}}` is attached to a cuspidal representation of `GL₄(𝔸_{K_χ})` with `K(M)`-fixed vectors,
    `M = ℓ2^mNp₁` (4.8(c), with (0) in its alternative `ℓ | M`). Let `I_{K_χ}` be the set of regular algebraic cuspidal `π` of
    `GL₄(𝔸_{K_χ})` with the infinitesimal character of the exponents `(e + 1, e, 1, 0)` at both embeddings (weight
-   `(−3, −3, −e − 1, −e − 1)`, 4.8), with `π^{K(M)} ≠ 0`, and polarizable (AutomorphicGaloisRepresentationsPartII AG2.0 (iv):
+   `(−3, −3, −e − 1, −e − 1)`, 4.8), with `π^{K(M)} ≠ 0`, and polarizable (AutomorphicGaloisRepresentationsPartII §AG2.0.3 (iv):
    `π^c ≅ π^∨ ⊗ (χ′ ∘ N_{K_χ/ℚ} ∘ det)` for some Hecke character `χ′` of `ℚ`; no weight or parity condition is put on `χ′`). Such `π`
    have Galois representations (AG2.0, AG2.2, AG2.3); the set is stable under `Aut(ℂ)` and contains the representation attached to
    `ρ|_{G_{K_χ}}` (`ρ` extends to `G_ℚ` and is self-dual up to the twist by `θ`). (The set `I_{K_χ}` is not a set of representations
@@ -4031,7 +4031,7 @@ representations by segments (SmoothRepresentationsOfLocalGroups SR.5.2); the min
 numbers (BernoulliBoundsForClassGroupEigenspaces §10.1); the class-number bounds of number fields through divisor sums (ExplicitNumberFields §§0.3, 5.3); Hilbert modular forms: the adelic carrier with its finite Hecke action (GL2AutomorphicRepresentationsAndTransfer R16.1.6), the classical forms of parallel weight at least two with their coefficients, integral lattices and Hecke operators (NoncommutativeAndEquivariantIwasawa §F.5), and the level-one Hasse lift (IntegralIwasawaTheory §9.3). Washington's theorem on the prime-to-`p` part of class numbers in a
 cyclotomic `ℤ_p`-tower is not used. Towers at an odd tower prime are not treated. The routes use purity of Frobenius
 eigenvalues only through the temperedness of the local components above `ℓ` of regular algebraic conjugate self-dual cuspidal
-representations over CM fields (AutomorphicGaloisRepresentationsPartII AG2.5, *Temperedness of regular unitary-type cuspidal
+representations over CM fields (AutomorphicGaloisRepresentationsPartII §AG2.5.8, *Temperedness of regular unitary-type cuspidal
 forms*), in the free ratios of 3.20(f) and 4.4; elsewhere the Jacquet–Shalika bound replaces it, and the weak purity of
 pro-modular points in 4.4 comes from the Hecke side. They consume local–global compatibility away from `ℓ` (AutomorphicGaloisRepresentationsPartII
 AG2.5, *Caraiani's full away-prime compatibility*) in 4.8, and at the places above `ℓ` (AG2.6, *Polarized coefficient-prime
@@ -4107,7 +4107,7 @@ Additions to DeformationAndDerivedPatchingAlgebra: §4.8: graded local algebras 
 
 ### From TauCetiRoadmap.ModularityAndLanglandsExtensions
 
-§2.43 (irreducibility of `r_{ℓ,ι}(π)` for a density-one set of `ℓ`, for `π` a regular algebraic polarizable cuspidal representation of `GL_n` over a CM field, of extremely regular weight, which proves AutomorphicGaloisRepresentationsPartII AG2.6's `ExtremelyRegularIrreducibility n` for every `n ≥ 2`), in 3.20(f), 4.2(d), 4.4 and 4.8.
+§2.43 (irreducibility of `r_{ℓ,ι}(π)` for a density-one set of `ℓ`, for `π` a regular algebraic polarizable cuspidal representation of `GL_n` over a CM field, of extremely regular weight, which proves AutomorphicGaloisRepresentationsPartII §AG2.6.6's `ExtremelyRegularIrreducibility n` for every `n ≥ 2`), in 3.20(f), 4.2(d), 4.4 and 4.8.
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII
 

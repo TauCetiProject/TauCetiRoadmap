@@ -65,7 +65,7 @@ The API:
 
 Source: SW, Theorems 19.5.1–19.5.2, pp. 178–180; Zie15, Theorem 1.3, p. 2, §4.3, Theorems 4.14–4.16, pp. 24–25, and Proposition 4.24, Lemma 4.25, Theorem 4.26, pp. 26–27; FS, Proposition III.5.2, p. 105.
 
-*Needs:* RelativeFarguesFontaine §7.0 (tensor–torsor dictionary); HodgeTateAndCanonicalSubgroups §2.14 (filtered fibre functors); PadicHodgeTheory §5.5 (tensor-isomorphism torsor); ReductiveGroups Layer 1 (representations and comodules); ReductiveGroups Layer 7 (structure theory); ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness).
+*Needs:* RelativeFarguesFontaine §7.0 (tensor–torsor dictionary); HodgeTateAndCanonicalSubgroups §2.14 (filtered fibre functors); PadicHodgeTheory §5.5 (tensor-isomorphism torsor); ReductiveGroups Layer 1 (representations and comodules); ReductiveGroups Layer 7 (structure theory); ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness).
 
 ### 0.6 The Kottwitz set B(G)
 
@@ -125,7 +125,7 @@ The API:
 
 Source: FS, III.4.1 p. 100.
 
-*Needs:* RelativeFarguesFontaine §7.0 (tensor–torsor dictionary); ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks).
+*Needs:* RelativeFarguesFontaine §7.0 (tensor–torsor dictionary); ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks).
 
 ### 0.8 Families of `G`-isocrystals
 
@@ -150,7 +150,7 @@ The API:
 
 Source: FS, I.2 pp. 10–11; Ans22, Lemma 11.3 pp. 34–35 and Theorem 11.4 pp. 35–36.
 
-*Needs:* VStackSheavesAndLisseCategories §VS4.0; ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”, and Layer 1, “Finite isocrystals over the completed maximal unramified coefficient field”; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks).
+*Needs:* VStackSheavesAndLisseCategories §VS4.0; ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”, and Layer 1, “Finite isocrystals over the completed maximal unramified coefficient field”; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks).
 
 ### 0.9 Locally profinite classifying stacks
 
@@ -499,7 +499,7 @@ The API:
 
 Source: Kot97, Sections 4.3–4.4 pp. 268–269; Kisin17, 1.2.12 p. 14; FS, Example III.4.4 pp. 101–102.
 
-*Needs:* VStackSheavesAndLisseCategories §VS4.0; §1.8 Newton and Kottwitz invariants; §1.12 Existence of decent representatives; §0.2 Relative tensor torsors and filtered automorphism groups; §1.6 Rational Levi descent, elliptic tori and transfer of maximal tori; ReductiveGroups Layer 7 (structure theory); ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 1, “Division endomorphisms of a simple isocrystal”; VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”; Mathlib `Subgroup`, `Algebra.TensorProduct.map`, `Algebra.TensorProduct.congr`; Tau Ceti `ReductiveAffineGroupSchemeCat`, `AlgHom.mapValue`, `FGComoduleCat.scalarExtensionMonoidalFunctor`, `Comodule.pointsAction`, `Tannaka.scalarExtensionComponent`, `Tannaka.fgPointTensorIsoEquiv`.
+*Needs:* VStackSheavesAndLisseCategories §VS4.0; §1.8 Newton and Kottwitz invariants; §1.12 Existence of decent representatives; §0.2 Relative tensor torsors and filtered automorphism groups; §1.6 Rational Levi descent, elliptic tori and transfer of maximal tori; ReductiveGroups Layer 7 (structure theory); ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 1, “Division endomorphisms of a simple isocrystal”; VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”; Mathlib `Subgroup`, `Algebra.TensorProduct.map`, `Algebra.TensorProduct.congr`; Tau Ceti `ReductiveAffineGroupSchemeCat`, `AlgHom.mapValue`, `FGComoduleCat.scalarExtensionMonoidalFunctor`, `Comodule.pointsAction`, `Tannaka.scalarExtensionComponent`, `Tannaka.fgPointTensorIsoEquiv`.
 
 ### 1.14 Change of sigma-centralizer representative
 
@@ -547,7 +547,7 @@ For the degree-r unramified extension `K_0/Q_p, δ∈G(K_0), σ^r=id`, and `γ=�
 
 Source: Kisin17, Section 2.1.2 p. 29.
 
-*Needs:* §1.13 Algebraic sigma-centralizer; §0.2 Relative tensor torsors and filtered automorphism groups; ReductiveGroups Layer 7 (structure theory); ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness).
+*Needs:* §1.13 Algebraic sigma-centralizer; §0.2 Relative tensor torsors and filtered automorphism groups; ReductiveGroups Layer 7 (structure theory); ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness).
 
 ### 1.17 Central Newton morphism of the centralizer
 
@@ -616,13 +616,13 @@ For a simple isocrystal `D(a,h)` of slope `λ=a/h, gcd(a,h)=1` and `h>0`, set `A
 
 Hypotheses: The local field and arithmetic Frobenius conventions of VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”, apply; `λ` is the isocrystal slope, so the bundle slope is `−λ`. Right modules use `Hom(E_b, E)`; the functor `Hom(E, E_b)` of FS Example III.4.4 uses left modules.
 
-*Proof outline.* Take the presentation of the simple-block endomorphism algebra and its arithmetic Brauer invariant from VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”, (its parameter is the bundle slope `−λ`) and the stable-bundle endomorphism comparison of VectorBundlesAndIsocrystals Layer 4, “Stable-bundle division endomorphism comparison”. Then apply basic inner twisting (§1.19) and the explicit right-module Hom/tensor adjunction.
+*Proof outline.* Take the presentation of the simple-block endomorphism algebra and its arithmetic Brauer invariant from VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”, (its parameter is the bundle slope `−λ`) and the stable-bundle endomorphism comparison of VectorBundlesAndIsocrystals §4.2, “Stable-bundle division endomorphism comparison”. Then apply basic inner twisting (§1.19) and the explicit right-module Hom/tensor adjunction.
 
 *Remark.* For isocrystal slope `1/3` the bundle slope is `−1/3` and `inv_E(A_λ)=2/3` mod `Z`, rather than `1/3`. The quaternion slope `1/2` example cannot distinguish the signs. The chosen `Hom` functor is covariant in `E` and right A_λ-linear by precomposition; exchanging the `Hom` arguments exchanges sidedness.
 
 Source: FS, Example III.4.4 pp. 101–102.
 
-*Needs:* §1.19 Basic inner form equivalence; ReductiveGroups Layer 7 (structure theory); VectorBundlesAndIsocrystals Layer 1, “Division endomorphisms of a simple isocrystal”; VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”; VectorBundlesAndIsocrystals Layer 4, “Stable-bundle division endomorphism comparison”.
+*Needs:* §1.19 Basic inner form equivalence; ReductiveGroups Layer 7 (structure theory); VectorBundlesAndIsocrystals Layer 1, “Division endomorphisms of a simple isocrystal”; VectorBundlesAndIsocrystals Layer 1, “Arithmetic Brauer invariant and slope normalization”; VectorBundlesAndIsocrystals §4.2, “Stable-bundle division endomorphism comparison”.
 
 ### 1.22 Representations detect Newton dominance
 
@@ -1184,13 +1184,13 @@ Source: FS, Lemma III.2.6, p. 92; Remark III.2.5 supplies the inverse-limit desc
 
 `Bun_G^1` is open and `[*/G(E)]→Bun_G^1` is an equivalence, where `G(E)` has its locally profinite topology and torsors are pro-étale. Prove openness before `κ`-local-constancy: on strictly disconnected bases the `ν=0` locus yields `E`-local systems; their continuous fibre functor is a reductive torsor over `C^0(π_0S,E)`, whose triviality is open by henselian local rings.
 
-*Proof outline.* Use the equivalence of VectorBundlesAndIsocrystals Layer 6, “Slope-zero bundles and E-local systems”, between bundles that are trivial at every geometric point and pro-étale `E`-local systems. On a strictly disconnected base trivialize each local system, preserving its tensor structure. Henselian continuity makes triviality of the fibre-functor torsor an open condition. Identify the automorphism sheaf of the trivial bundle with the constant locally profinite `G(E)` sheaf.
+*Proof outline.* Use the equivalence of VectorBundlesAndIsocrystals §6.1, “Slope-zero bundles and E-local systems”, between bundles that are trivial at every geometric point and pro-étale `E`-local systems. On a strictly disconnected base trivialize each local system, preserving its tensor structure. Henselian continuity makes triviality of the fibre-functor torsor an open condition. Identify the automorphism sheaf of the trivial bundle with the constant locally profinite `G(E)` sheaf.
 
 *Remark.* The entire `ν=0` locus can contain nontrivial torsion `κ`; it is not automatically `Bun_G^1`.
 
 Source: FS, Theorem III.2.4 pp. 91–92.
 
-*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals Layer 6, “Geometric family filtrations and cohomology”; ReductiveGroups Layer 7 (structure theory); DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals Layer 6, “Slope-zero bundles and E-local systems”.
+*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals §6.1, “Geometric family filtrations and cohomology”; ReductiveGroups Layer 7 (structure theory); DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals §6.1, “Slope-zero bundles and E-local systems”.
 
 ### 2.9 Diagonalizable Weil–curve comparison
 
@@ -1317,7 +1317,7 @@ denominator and tensor-preservation requirements of the family theorem.
 
 Source: FS, Theorem I.2.1, p. 11; Iva23, Corollary 5.6, p. 13, Lemmas 5.8–5.9 and Proposition 5.10, pp. 14–15; Ans22, Lemmas 11.2–11.3 and Theorem 11.4, pp. 34–36; HK22, v5, Lemmas 2.8–2.9, pp. 7–8, Proposition 2.10, p. 8, and Theorem 2.11, p. 9; Zin01, Lemma 9 and its proof, pp. 11–12 of the author copy; Conrad12, proof of Lemma A.2.1, p. 62 (the local continuous-section argument for a smooth map); GIZ26, Theorem 6.8, p. 41; RR96, Theorem 3.6(ii) and proof, pp. 171–172; HV11, Theorem 7.3, p. 28 of arXiv v3.
 
-*Needs:* §0.8 Families of `G`-isocrystals; §1.13 Algebraic sigma-centralizer; §2.16 Kottwitz invariant in isocrystal families; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); ModularCurves §0E (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”, and Layer 1, “Finite isocrystals over the completed maximal unramified coefficient field”; DiamondsAndVStacks Layer D2 (pro-étale and v-sites); ReductiveGroups Layer 1 (representations and comodules); ReductiveGroupsPartII RG2.3 (parahoric group schemes and Lang’s theorem); Mathlib `Submodule`.
+*Needs:* §0.8 Families of `G`-isocrystals; §1.13 Algebraic sigma-centralizer; §2.16 Kottwitz invariant in isocrystal families; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); ModularCurves §0.5 (effective faithfully flat descent of affine schemes); SchemeAndStackFoundations §§1.15 and 2.3 (torsor carriers and descent); AlgebraicModuliForArithmeticGeometry §3.1 (module descent and finite local freeness); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”, and Layer 1, “Finite isocrystals over the completed maximal unramified coefficient field”; DiamondsAndVStacks Layer D2 (pro-étale and v-sites); ReductiveGroups Layer 1 (representations and comodules); ReductiveGroupsPartII RG2.3 (parahoric group schemes and Lang’s theorem); Mathlib `Submodule`.
 
 ### 2.18 Grassmannian components and Kottwitz sign
 
@@ -1524,7 +1524,7 @@ Over affinoid perfectoid `S`, every J̃_b-torsor is induced from a J_b(E)-torsor
 
 Source: FS, Remark III.5.4 p. 106.
 
-*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals Layer 6, “Slope-zero bundles and E-local systems”.
+*Needs:* VStackSheavesAndLisseCategories §VS4.0; §2.7 Pro-étale torsors on strictly disconnected bases; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; DiamondsAndVStacks Layer D3 (effective descent and morphisms of stacks); VectorBundlesAndIsocrystals §6.1, “Slope-zero bundles and E-local systems”.
 
 ### 3.11 Cohomological dimension of Newton strata
 
@@ -1609,7 +1609,7 @@ For graded bundle `O⊕O(1), M̃_b=BC(O(−1)[1])` parametrizes framed extension
 
 Source: FS, Example V.3.1 p. 173.
 
-*Needs:* §4.7 Smooth specialization neighborhoods; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; VectorBundlesAndIsocrystals Layer 5, “Ordinary Banach–Colmez properness”; VectorBundlesAndIsocrystals Layer 4, “Geometric classification of vector bundles”; VectorBundlesAndIsocrystals Layer 6, “Geometric family filtrations and cohomology”.
+*Needs:* §4.7 Smooth specialization neighborhoods; VectorBundlesAndIsocrystals Layer 5, “Two-term Banach–Colmez geometry”; VectorBundlesAndIsocrystals Layer 5, “Ordinary Banach–Colmez properness”; VectorBundlesAndIsocrystals §4.2, “Geometric classification of vector bundles”; VectorBundlesAndIsocrystals §6.1, “Geometric family filtrations and cohomology”.
 
 ### Examples
 

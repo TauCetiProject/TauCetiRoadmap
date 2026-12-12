@@ -263,7 +263,7 @@ For every normalized CM newform of even weight k≥2, every prime p and every λ
 
 **Checks.** Weight two at p=2 and K=ℚ(i) is included. Also at p=2, ζ₈+ζ₈³ has square −2, so K=ℚ(√−2) lies in ℚ(μ₈) and uses Kato §15.14. Weight two at ramified p=3 and K=ℚ(ζ₃) is included. For K=ℚ(√−7),p=7, the cyclotomic-field case is also included. There is no condition p∤N, no integral characteristic-ideal equality and no leading-term valuation in the conclusion.
 
-*Needs:* statement: the CM predicate of AutomorphicGaloisRepresentations §3.15 and the central carriers of §0.3. Route: §3.2; KatoEulerSystems §§5.1, 5.3; ModularIwasawaMainConjecturesPartII §CZ.4 rational-equivariant-main-conjecture, §CZ.5 cm-contained-descent and cm-h2-torsion, and §CZ.6 cm-kato-main-conjecture and cm-kato-normalization-dictionary.
+*Needs:* statement: the CM predicate of AutomorphicGaloisRepresentations §3.15 and the central carriers of §0.3. Route: §3.2; KatoEulerSystems §§5.1, 5.3; ModularIwasawaMainConjecturesPartII §6.2 rational-equivariant-main-conjecture, §CZ.5 cm-contained-descent and cm-h2-torsion, and §CZ.6 cm-kato-main-conjecture and cm-kato-normalization-dictionary.
 
 ### Examples
 
@@ -477,7 +477,7 @@ For each fixed n≠0, prove that the model of §6.2 over K=ℚ(ζ₃) has full C
 - The field polynomial T²+T+1 has discriminant −3; the prime above three has norm three and square norm nine.
 - At n=0 the singular cubic is outside the elliptic statement. The parameter n is fixed, so no density of rational cube sums in integer n follows.
 
-*Needs:* statement: §6.2 and the native algebraic endomorphism ring. Route: j=0 in §6.2; ImaginaryQuadraticClassNumber §H3.1, the all-order complex elliptic dictionary and full endomorphism-order comparison, and gap:cube-sum-full-cm for descent to the coefficient field. For the application of §6.1 use Mathlib `IsCyclotomicExtension.Rat.discr_odd_prime'`, `IsCyclotomicExtension.Rat.absNorm_span_zeta_sub_one`, `IsCyclotomicExtension.Rat.map_eq_span_zeta_sub_one_pow` and `IsCyclotomicExtension.Rat.ramificationIdx_span_zeta_sub_one` at p=3; they give discriminant −3, prime norm 3 and ramification index 2.
+*Needs:* statement: §6.2 and the native algebraic endomorphism ring. Route: j=0 in §6.2; ImaginaryQuadraticClassNumber §3.1, the all-order complex elliptic dictionary and full endomorphism-order comparison, and gap:cube-sum-full-cm for descent to the coefficient field. For the application of §6.1 use Mathlib `IsCyclotomicExtension.Rat.discr_odd_prime'`, `IsCyclotomicExtension.Rat.absNorm_span_zeta_sub_one`, `IsCyclotomicExtension.Rat.map_eq_span_zeta_sub_one_pow` and `IsCyclotomicExtension.Rat.ramificationIdx_span_zeta_sub_one` at p=3; they give discriminant −3, prime norm 3 and ramification index 2.
 
 ### 6.4 Descending twists lie in at most two cosets
 

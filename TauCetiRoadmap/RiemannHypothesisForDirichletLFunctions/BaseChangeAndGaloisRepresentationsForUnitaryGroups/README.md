@@ -22,7 +22,7 @@ Notation and conventions not restated here are those of EndoscopicTransferAndUni
 
 Local notation (Layer 10 and the local statements of Layers 14–15). `F` is a finite extension of `ℚ_p` with ring of integers `𝒪`, maximal ideal `𝔭`, uniformiser `ϖ`, normalised valuation `v` and residue field `k ≅ 𝔽_q`; `F_n/F` is unramified of degree `n`, with residue field `k_n` and Frobenius generator `φ` of `Gal(F_n/F)`. `W_F ⊃ I_F` are the Weil group and inertia, and `Art_geo = Art_{geo,F}` is the reciprocity map sending uniformisers to geometric Frobenius. `rec_n = LLC_WD` is the trace-defined correspondence of EndoscopicTransferAndUnitaryTraceComparison §10.26, from irreducible smooth complex representations of `GL_n(F)` to Frobenius-semisimple `n`-dimensional Weil–Deligne representations `(ρ, N)`, and `σ_ss` its semisimple Weil parameter. `ψ` is a nontrivial additive character of `F`, `a(χ)` the conductor exponent of a character `χ` of `F^×`, and `ν = |det|`; `χ_1 × ⋯ × χ_n` is normalised parabolic induction, and two characters are linked when their quotient is `ν^{±1}`. `K = GL_n(𝒪)`. The tame characters `t_n : I_F → k_n^×` are defined in 10.34. Depth zero, depth zero up to twist, the label `m_π` of a representation of depth zero and its lift `m_π^{(l)}`, the representations `π(σ, c)` and `π_θ̃`, the Gauss sums `G_n` and `w`, and the Shintani lift `Sh_d` are those of FiniteReductiveGroups §§5.10, 5.11 and 6.1–6.4. Base change along an unramified cyclic extension of prime degree is that of EndoscopicTransferAndUnitaryTraceComparison §6.12 with AutomorphicSpectralTheory §7.0b.
 
-Global notation (Layers 14–16). `E` is a CM field with complex conjugation `c`; `(π, χ)` is a regular algebraic polarized cuspidal representation of `GL_n(𝔸_E)` of weight `a ∈ (ℤⁿ)_w`; `ℓ` is a prime, `ι : ℚ̄_ℓ ≅ ℂ`, and `r_{ℓ,ι}(π)` is the attached Galois representation. It exists for every `ℓ` and `ι`, is continuous and semisimple, and is unique up to isomorphism: AutomorphicGaloisRepresentationsPartII AG2.3 *Arbitrary regular conjugate-self-dual existence*, after the twist of AG2.2 *Twisting an essentially self-dual form into unitary type*, with the uniqueness of AG2.0 *A Galois representation attached to `π` at the good places*. At every `w ∣ ℓ` it is de Rham with the labelled weights `a_{τ,i} + n − i`, and crystalline where `π_w` is spherical (AG2.6 *Polarized admissibility at the coefficient prime*). As in AutomorphicGaloisRepresentationsPartII, Frobenius elements are geometric, the cyclotomic character `ε_ℓ` has Hodge–Tate weight `−1`, the labelled Hodge–Tate weights of the weight `a` are `a_{τ,i} + n − i`, `rec^T(π_w) = rec(π_w ⊗ |det|^{(1−n)/2})` (the twist of [FormalProof], `Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/GaloisRepOfPolarizedCuspidal.lean` (`GlobalTheory.GalOfCusp.algNorm`)), and `P_w(π_w; X)` is the good-place polynomial. `WD` is the Weil–Deligne representation of a representation of `G_{E_w}` for `w ∤ ℓ`, or of its `D_pst` for `w ∣ ℓ`, and `F-ss` denotes Frobenius semisimplification. In Layers 14–16 `rec` is the correspondence in the geometric normalisation, `rec(χ) = χ∘Art⁻¹` with `Art` sending uniformisers to geometric Frobenius elements: it is `rec_n = LLC_WD` of Layer 10 (10.29a). The classical correspondence of SmoothRepresentationsOfLocalGroups SR.5.2 that 10.30 calls `rec` is in the arithmetic normalisation and goes from parameters to representations; the two are related by `LLC_WD(π) = (rec⁻¹(π))^∨` (10.30).
+Global notation (Layers 14–16). `E` is a CM field with complex conjugation `c`; `(π, χ)` is a regular algebraic polarized cuspidal representation of `GL_n(𝔸_E)` of weight `a ∈ (ℤⁿ)_w`; `ℓ` is a prime, `ι : ℚ̄_ℓ ≅ ℂ`, and `r_{ℓ,ι}(π)` is the attached Galois representation. It exists for every `ℓ` and `ι`, is continuous and semisimple, and is unique up to isomorphism: AutomorphicGaloisRepresentationsPartII §AG2.3.11 *Arbitrary regular conjugate-self-dual existence*, after the twist of AG2.2 *Twisting an essentially self-dual form into unitary type*, with the uniqueness of AG2.0 *A Galois representation attached to `π` at the good places*. At every `w ∣ ℓ` it is de Rham with the labelled weights `a_{τ,i} + n − i`, and crystalline where `π_w` is spherical (AG2.6 *Polarized admissibility at the coefficient prime*). As in AutomorphicGaloisRepresentationsPartII, Frobenius elements are geometric, the cyclotomic character `ε_ℓ` has Hodge–Tate weight `−1`, the labelled Hodge–Tate weights of the weight `a` are `a_{τ,i} + n − i`, `rec^T(π_w) = rec(π_w ⊗ |det|^{(1−n)/2})` (the twist of [FormalProof], `Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/GaloisRepOfPolarizedCuspidal.lean` (`GlobalTheory.GalOfCusp.algNorm`)), and `P_w(π_w; X)` is the good-place polynomial. `WD` is the Weil–Deligne representation of a representation of `G_{E_w}` for `w ∤ ℓ`, or of its `D_pst` for `w ∣ ℓ`, and `F-ss` denotes Frobenius semisimplification. In Layers 14–16 `rec` is the correspondence in the geometric normalisation, `rec(χ) = χ∘Art⁻¹` with `Art` sending uniformisers to geometric Frobenius elements: it is `rec_n = LLC_WD` of Layer 10 (10.29a). The classical correspondence of SmoothRepresentationsOfLocalGroups SR.5.2 that 10.30 calls `rec` is in the arithmetic normalisation and goes from parameters to representations; the two are related by `LLC_WD(π) = (rec⁻¹(π))^∨` (10.30).
 
 **Statements of the formal proof.** Where a target names [FormalProof], the form that proof establishes is recorded at the target: its
 hypotheses, ranges and constants are those of the proof, including restrictions that the route written here does not
@@ -536,7 +536,7 @@ InductionRestriction Layer 5.
 **Checks.**
 - (d) for `GL₂`: the Steinberg representation has `N ≠ 0` and no `GL₂(𝒪)`-fixed vector, though its Weil part is
   unramified; it has depth zero and a tame parameter.
-- (d): AutomorphicGaloisRepresentationsPartII AG2.5 *Comparison of the early polynomial with normalized local Langlands* gives the
+- (d): AutomorphicGaloisRepresentationsPartII §AG2.5.1 *Comparison of the early polynomial with normalized local Langlands* gives the
   direction "`GL_n(𝒪)`-fixed vector ⇒ unramified" with the Frobenius polynomial, and EndoscopicTransferAndUnitaryTraceComparison
   §10.20 the weaker converse that an unramified `σ_ss(π)` forces an Iwahori-fixed vector, which (d) sharpens to `GL_n(𝒪)` with `N = 0`.
 
@@ -721,10 +721,10 @@ the central character unitary); and strong multiplicity one makes the two cusp r
 
 For `E` CM, `(π, χ)` regular algebraic polarized cuspidal of `GL_n(𝔸_E)`, every `ℓ`,
 `ι` and every finite place `w ∤ ℓ`: `WD(r_{ℓ,ι}(π)|_{G_{E_w}})^{F-ss} ≅ ι⁻¹rec^T(π_w)`, including the monodromy. In
-particular (by AutomorphicGaloisRepresentationsPartII AG2.5 *Comparison of the early polynomial with normalized local Langlands*)
+particular (by AutomorphicGaloisRepresentationsPartII §AG2.5.1 *Comparison of the early polynomial with normalized local Langlands*)
 `r_{ℓ,ι}(π)` is unramified at every `w ∤ ℓ` at which `π_w` is unramified, with
 `ι det(X − r(Frob_w)) = P_w(π_w; X)`.
-This is the away-from-`ℓ` part of AutomorphicGaloisRepresentationsPartII AG2.7 *Polarized Hodge and Weil–Deligne export*, whose
+This is the away-from-`ℓ` part of AutomorphicGaloisRepresentationsPartII §AG2.7.14 *Polarized Hodge and Weil–Deligne export*, whose
 irreducibility premise for `n ≥ 2` is proved by ModularityAndLanglandsExtensions §2.43. The form that the family uses is
 [FormalProof], `Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean`
 (`UpperTheory.GalStar.Row0b`), with
@@ -732,7 +732,7 @@ irreducibility premise for `n ≥ 2` is proved by ModularityAndLanglandsExtensio
 In that form the clauses for tame parameters at places `E_w ≅ ℚ_p` (14.2, 15.1) are stated for `n = 1` or `p > 16n²`;
 [FormalProof] also has them without that bound.
 
-*Route.* AutomorphicGaloisRepresentationsPartII AG2.7 *Polarized Hodge and Weil–Deligne export* with ModularityAndLanglandsExtensions
+*Route.* AutomorphicGaloisRepresentationsPartII §AG2.7.14 *Polarized Hodge and Weil–Deligne export* with ModularityAndLanglandsExtensions
 §2.43; what follows is an alternative route that does not use that irreducibility input.
 By AutomorphicGaloisRepresentationsPartII AG2.2 *Twisting an essentially self-dual form into unitary type* choose an algebraic Hecke character `ψ`
 with `π′ = π ⊗ ψ⁻¹∘det` conjugate self-dual, regular algebraic and cuspidal, and `r_{ℓ,ι}(π) = r_{ℓ,ι}(π′) ⊗ r_{ℓ,ι}(ψ)`.
@@ -742,10 +742,10 @@ Frobenius; and `rec^T(π_w) = rec^T(π′_w) ⊗ ψ_w∘Art_{E_w}⁻¹` (compati
 EndoscopicTransferAndUnitaryTraceComparison §10.30). Tensoring a Weil–Deligne representation with a character
 twists both sides alike. [FormalProof] passes between its two forms of the polarisation condition by 14.0a.
 
-*Needs:* AutomorphicGaloisRepresentationsPartII AG2.7 *Polarized Hodge and Weil–Deligne export*; ModularityAndLanglandsExtensions §2.43;
-AutomorphicGaloisRepresentationsPartII AG2.5 *Comparison of the early polynomial with normalized local Langlands*; for the alternative
+*Needs:* AutomorphicGaloisRepresentationsPartII §AG2.7.14 *Polarized Hodge and Weil–Deligne export*; ModularityAndLanglandsExtensions §2.43;
+AutomorphicGaloisRepresentationsPartII §AG2.5.1 *Comparison of the early polynomial with normalized local Langlands*; for the alternative
 route, AutomorphicGaloisRepresentationsPartII AG2.5 *Caraiani's full away-prime compatibility*; AutomorphicGaloisRepresentationsPartII AG2.2 *Twisting an essentially self-dual form into
-unitary type*; AutomorphicGaloisRepresentationsPartII AG2.0 *The `l`-adic character `r_{l,ι}(χ)`* (its local compatibility away from `l`); EndoscopicTransferAndUnitaryTraceComparison
+unitary type*; AutomorphicGaloisRepresentationsPartII §AG2.0.4 *The `l`-adic character `r_{l,ι}(χ)`* (its local compatibility away from `l`); EndoscopicTransferAndUnitaryTraceComparison
 §10.30; 14.0a.
 
 **Checks.**
@@ -754,7 +754,7 @@ unitary type*; AutomorphicGaloisRepresentationsPartII AG2.0 *The `l`-adic charac
   representation has Frobenius semisimplification `⊕_j ι⁻¹χ_j` (14.1 says nothing about the Frobenius
   semisimplicity of `WD(r|_{G_{E_w}})` itself: an unramified representation with Frobenius `[[1, 1], [0, 1]]` has `N = 0`
   and semisimplification `1 ⊕ 1`, and is not a sum of characters).
-- `n = 1`: the rank-one dictionary at `w ∤ ℓ` (AutomorphicGaloisRepresentationsPartII AG2.0 *The `l`-adic character `r_{l,ι}(χ)`*).
+- `n = 1`: the rank-one dictionary at `w ∤ ℓ` (AutomorphicGaloisRepresentationsPartII §AG2.0.4 *The `l`-adic character `r_{l,ι}(χ)`*).
 - `n = 2`, `π_w` the depth-zero supercuspidal attached to a regular `θ` of `k_{w,2}^×`: `r|_{I_w} ≅ ι⁻¹∘(θ∘t₂) ⊕ ι⁻¹∘(θ^q∘t₂)` (with
   `t₂` as in 14.2), irreducible over the decomposition group and reducible over inertia.
 
@@ -789,7 +789,7 @@ Hecke character of infinity type `(1, 0)` at a complex place has unitary twist o
 (3)–(4) of the route of 15.1 but for the chain `E_w = L_0 ⊂ ⋯ ⊂ L_m = E_{w,f}` of unramified extensions of prime degree (and with `π` itself: no
 twist into conjugate self-dual type is needed below), a CM field `M` reached from `E` by cyclic steps of prime degree and a place
 `u | w` of `M` with `M_u ≅ E_{w,f}`, such that at each step the place below `u` is split (the first step) or inert, and the successive
-base changes `π_i` of `π` stay cuspidal (at each step the self-twist fields of the current `π_i` are avoided; AutomorphicGaloisRepresentationsPartII AG2.3 *The automorphic
+base changes `π_i` of `π` stay cuspidal (at each step the self-twist fields of the current `π_i` are avoided; AutomorphicGaloisRepresentationsPartII §AG2.3.1 *The automorphic
 S-general extension family*). (3) At an inert step the component above `w` is the local base change of the component below
 (EndoscopicTransferAndUnitaryTraceComparison §6.24), the irreducible product of the lifts of the `y_iν^{t+α_i}` (the exponents
 `t + α_i` are kept, `ν^s∘N = ν^s` of the extension, and their pairwise differences stay below `1` in absolute value); by 10.33d (b)
@@ -809,7 +809,7 @@ formula of the statement. This route covers depth zero only (the statement cover
 away-prime comparison only at a place whose component is an irreducible principal series of tamely ramified characters.
 
 *Needs:* 14.1, 10.35; FiniteReductiveGroups §6.2 (the
-`π_{θ̃}`), FiniteReductiveGroups §6.4 (depth zero up to twist). For the second route: 10.33d, 10.35 (b), the construction of 15.1; EndoscopicTransferAndUnitaryTraceComparison §6.24; FiniteReductiveGroups §6.3; AutomorphicGaloisRepresentationsPartII AG2.2 *Attachment under cuspidal solvable base change*; AutomorphicGaloisRepresentationsPartII AG2.3 *The automorphic S-general
+`π_{θ̃}`), FiniteReductiveGroups §6.4 (depth zero up to twist). For the second route: 10.33d, 10.35 (b), the construction of 15.1; EndoscopicTransferAndUnitaryTraceComparison §6.24; FiniteReductiveGroups §6.3; AutomorphicGaloisRepresentationsPartII AG2.2 *Attachment under cuspidal solvable base change*; AutomorphicGaloisRepresentationsPartII §AG2.3.1 *The automorphic S-general
 extension family*; AutomorphicGaloisRepresentationsPartII AG2.5 *Varma's semisimplified comparison and monodromy bound*; LocalFactorsOfTwistsAndTypes
 §6.3; ArithmeticGaloisDuality §R02.4.6 (Grunwald–Wang, through the construction of 15.1); ClassFieldTheory Layer 9.
 
@@ -862,13 +862,13 @@ irreducibility hypothesis on `r`.
 another, with `N = 0` and the equality on inertia. The form that the family uses is [FormalProof],
 `Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean`
 (`UpperTheory.GalStar.AboveB`).
-This is the case of these parameters of AutomorphicGaloisRepresentationsPartII AG2.6 *Full polarized local–global compatibility
+This is the case of these parameters of AutomorphicGaloisRepresentationsPartII §AG2.6.10 *Full polarized local–global compatibility
 at `ℓ`*, whose irreducibility premise for `n ≥ 2` is proved by ModularityAndLanglandsExtensions §2.43, and which gives
 `WD(D_pst(r|_{G_{E_w}}))^{F-ss} ≅ ι⁻¹rec^T(π_w)` on all of `W_{E_w}`, with monodromy, for every `π_w`.
 
-*Route.* AutomorphicGaloisRepresentationsPartII AG2.6 *Full polarized local–global compatibility at `ℓ`* with
+*Route.* AutomorphicGaloisRepresentationsPartII §AG2.6.10 *Full polarized local–global compatibility at `ℓ`* with
 ModularityAndLanglandsExtensions §2.43: `N = 0` in `rec^T(π_w)` gives `N = 0` in `WD(D_pst(r|_{G_{E_w}}))`, so `r|_{G_{E_w}}`, de Rham
-(AutomorphicGaloisRepresentationsPartII AG2.6 *Polarized admissibility at the coefficient prime*) and hence potentially semistable
+(AutomorphicGaloisRepresentationsPartII §AG2.6.3 *Polarized admissibility at the coefficient prime*) and hence potentially semistable
 (NoncommutativeAndEquivariantIwasawa §F.6.3), is potentially crystalline. Steps (0)–(8) are an alternative route that does not use
 that irreducibility input.
 (0) The equivalence in the hypothesis: an irreducible `Ind_{W_{E_{w,d}}}^{W_{E_w}}η` with `E_{w,d}/E_w` unramified
@@ -877,7 +877,7 @@ restricts to `W_{E_{w,N}}`, `d ∣ N`, as the sum of the conjugates of `η|_{W_{
 quotient by `W_{E_{w,N}}`, so `η` extends to `H` and the `η`-isotypic part is a character of `H`; Clifford theory makes `ρ`
 induced from it, and `H = W_{E_{w,d}}`. Twisting by `χ` replaces `η` by `η·χ|_{W_{E_{w,d}}}`. Tame irreducible parameters are
 induced from tame characters of unramified extensions (Clifford theory for the tame quotient). (1) Twisting: as in
-14.1, with the twist matched at `w ∣ ℓ` by the rank-one compatibility (AutomorphicGaloisRepresentationsPartII AG2.0 *The `l`-adic character `r_{l,ι}(χ)`* and the rank-one clause of AutomorphicGaloisRepresentationsPartII AG2.6 *Full polarized local–global compatibility at `ℓ`*) and the compatibility of `D_pst` with tensor products
+14.1, with the twist matched at `w ∣ ℓ` by the rank-one compatibility (AutomorphicGaloisRepresentationsPartII §AG2.0.4 *The `l`-adic character `r_{l,ι}(χ)`* and the rank-one clause of AutomorphicGaloisRepresentationsPartII §AG2.6.10 *Full polarized local–global compatibility at `ℓ`*) and the compatibility of `D_pst` with tensor products
 (PadicHodgeTheory §5.3), reduce to `π` conjugate self-dual; the hypothesis is preserved by (0). (2) Local extension:
 let `σ ∈ W_{E_{w,N₀}}` have nonzero degree. By (0), `rec^T(π_w)|_{W_{E_{w,N₀}}} = ⊕_k η_k` with characters `η_k`. For
 `x = Art⁻¹(σ) ∈ E_{w,N₀}^×` the subgroup `H = ⟨x⟩·∩_k ker(η_k|_{𝒪^×})` is open (the `η_k` are continuous) of finite index and
@@ -895,7 +895,7 @@ above `w` that splits over `E_i⁺`, `(E_i)_{u_i} ≅ L_i`, and the cuspidal reg
 `π_i` of `π` to `E_i`, choose by Grunwald–Wang in its prime-degree case a cyclic totally real extension `F_i′/E_i⁺` of degree
 `[L_{i+1} : L_i]`, with local character at the place below `u_i` cutting out `L_{i+1}/L_i`, trivial characters at the real
 places, and such that `E_{i+1} = E_iF_i′` is none of the cyclic extensions of prime degree of `E_i` cut out by a character `η`
-with `π_i ≅ π_i ⊗ η∘det` (finitely many; this is AutomorphicGaloisRepresentationsPartII AG2.3 *The automorphic S-general extension family* with the self-twist fields
+with `π_i ≅ π_i ⊗ η∘det` (finitely many; this is AutomorphicGaloisRepresentationsPartII §AG2.3.1 *The automorphic S-general extension family* with the self-twist fields
 of `π_i` as forbidden fields). `E_{i+1}` is CM, cyclic of prime degree over `E_i`, and has a place `u_{i+1}` above `u_i` with
 completion `L_{i+1}`, split over `E_{i+1}⁺ = F_i′`. (4) Base change: at each step the character of `E_{i+1}/E_i` is not a
 self-twist of `π_i`, so `π_{i+1} = BC_{E_{i+1}/E_i}(π_i)` is cuspidal (EndoscopicTransferAndUnitaryTraceComparison §6.24, its
@@ -908,7 +908,7 @@ under cuspidal solvable base change*), and `rec(BC(π)_u)` has Weil semisimplifi
 support `ρ_iν^{α_i}` has `|α_i| < 1/2` (LocalFactorsOfTwistsAndTypes §6.3), and the characters of the support
 of `BC(π)_u`, of absolute values `ν_{M_u}^{α_i}`, are pairwise unlinked; the generic `BC(π)_u` is then the irreducible
 unramified principal series (SmoothRepresentationsOfLocalGroups *modular-generic-segments*), spherical. (6) By
-AutomorphicGaloisRepresentationsPartII AG2.6 *Polarized admissibility at the coefficient prime* at `u`, `r|_{G_{M_u}}` is crystalline (so `r|_{G_{E_w}}` is potentially
+AutomorphicGaloisRepresentationsPartII §AG2.6.3 *Polarized admissibility at the coefficient prime* at `u`, `r|_{G_{M_u}}` is crystalline (so `r|_{G_{E_w}}` is potentially
 crystalline), and its Iwahori case gives `WD(D_cris(r|_{G_{M_u}}))^{F-ss} ≅ ι⁻¹rec^T(BC(π)_u)`, unramified with `N = 0`.
 (7) `D_pst` is compatible with restriction to `G_{M_u}` (PadicHodgeTheory §5.3), so the trace of `σ` on
 `WD(D_pst(r|_{G_{E_w}}))`, which is its trace on the Frobenius semisimplification, equals its trace on `ι⁻¹rec^T(π_w)`, for
@@ -920,9 +920,9 @@ to the finite-index subgroup `W_{M_u}`. (8) Full equality: for `N₀ = 1` this i
 is irreducible, Frobenius reciprocity and (7) give a nonzero map from the semisimple `WD(D_pst(r|_{G_{E_w}}))^{F-ss}` to the
 irreducible `ι⁻¹Ind ξ` of the same dimension.
 
-*Needs:* AutomorphicGaloisRepresentationsPartII AG2.6 *Full polarized local–global compatibility at `ℓ`*; ModularityAndLanglandsExtensions §2.43;
+*Needs:* AutomorphicGaloisRepresentationsPartII §AG2.6.10 *Full polarized local–global compatibility at `ℓ`*; ModularityAndLanglandsExtensions §2.43;
 AutomorphicGaloisRepresentationsPartII AG2.2 *Twisting an essentially self-dual form into unitary type*, *Attachment under cuspidal solvable base
-change*; AutomorphicGaloisRepresentationsPartII AG2.3 *The automorphic S-general extension family*; AutomorphicGaloisRepresentationsPartII AG2.6 *Polarized admissibility at the coefficient prime*; AutomorphicGaloisRepresentationsPartII AG2.0 *The `l`-adic character `r_{l,ι}(χ)`*;
+change*; AutomorphicGaloisRepresentationsPartII §AG2.3.1 *The automorphic S-general extension family*; AutomorphicGaloisRepresentationsPartII §AG2.6.3 *Polarized admissibility at the coefficient prime*; AutomorphicGaloisRepresentationsPartII §AG2.0.4 *The `l`-adic character `r_{l,ι}(χ)`*;
 PadicHodgeTheory §5.3 (`WD(D_pst)` and restriction); NoncommutativeAndEquivariantIwasawa §F.6.3
 (stage 3: a de Rham representation is potentially semistable); ArithmeticGaloisDuality §R02.4.6 (Grunwald–Wang);
 EndoscopicTransferAndUnitaryTraceComparison §6.24, EndoscopicTransferAndUnitaryTraceComparison §10.20; LocalFactorsOfTwistsAndTypes §6.3;
@@ -947,7 +947,7 @@ InductionRestriction Layer 3 (the Mackey decomposition) and Layer 5 (Clifford th
   restriction to `V₄`, of index `3` in `A₄`, is the sum of the three nontrivial characters. Both steps are cyclic of prime
   degree and neither is cut out by a self-twist of `ρ` (it has none); the second is cut out by a self-twist of the current
   restriction `ρ|_{A₄}`, and irreducibility is lost there.
-- Rank one: 15.1 is the rank-one compatibility at `ℓ` (AutomorphicGaloisRepresentationsPartII AG2.0 *The `l`-adic character `r_{l,ι}(χ)`*).
+- Rank one: 15.1 is the rank-one compatibility at `ℓ` (AutomorphicGaloisRepresentationsPartII §AG2.0.4 *The `l`-adic character `r_{l,ι}(χ)`*).
 
 ### 15.2 Weight symmetry
 
@@ -957,9 +957,9 @@ For `(π, χ)` regular algebraic polarized of weight `a ∈ (ℤⁿ)_w` and ever
 `Development/AutomorphicArithmetic/Foundations/GaloisRepresentations/TypeConditions/WeightsConjBis.lean`
 (`UpperTheory.GalStar.PropsB`).
 
-*Route.* The labelled weights at the places above `ℓ` (AutomorphicGaloisRepresentationsPartII AG2.6 *Polarized admissibility at the coefficient prime*: de Rham with `HT_τ = {a_{τ,i} + n − i}` for every `τ`) and the conjugation formula of AutomorphicGaloisRepresentationsPartII AG2.0's Hodge multiset.
+*Route.* The labelled weights at the places above `ℓ` (AutomorphicGaloisRepresentationsPartII §AG2.6.3 *Polarized admissibility at the coefficient prime*: de Rham with `HT_τ = {a_{τ,i} + n − i}` for every `τ`) and the conjugation formula of AutomorphicGaloisRepresentationsPartII §AG2.0.6's Hodge multiset.
 
-*Needs:* AutomorphicGaloisRepresentationsPartII AG2.0 *The Hodge–Tate multiset attached to a weight*, AutomorphicGaloisRepresentationsPartII AG2.6 *Polarized admissibility at the coefficient prime*.
+*Needs:* AutomorphicGaloisRepresentationsPartII §AG2.0.6 *The Hodge–Tate multiset attached to a weight*, AutomorphicGaloisRepresentationsPartII §AG2.6.3 *Polarized admissibility at the coefficient prime*.
 
 ### Examples
 
@@ -997,9 +997,9 @@ unramified, with `ι det(X − r(Frob_w)) = P_w(BC(Π)_w; X)`, de Rham at every 
 `a_{ι∘τ,i} = −λ_{ι∘τ,n+1−i}`, and crystalline at `w ∣ ℓ` where `BC(Π)_w` is unramified. Here `a` is the
 weight of `BC(Π)` in the sense of AutomorphicGaloisRepresentationsPartII AG2.0 (the infinitesimal character of `BC(Π)_∞` at `σ`
 is that of `Ξ_a^∨`): `a_σ = −w₀λ_σ = (−λ_{σ,n}, …, −λ_{σ,1})`, equivalently `a_σ = λ_{σ∘c}`, so that `a ∈ (ℤⁿ)_0`.
-It differs from AutomorphicGaloisRepresentationsPartII AG2.7 *Unitary discrete-parameter export*, which concerns the quasi-split unitary datum of [CS],
+It differs from AutomorphicGaloisRepresentationsPartII §AG2.7.15 *Unitary discrete-parameter export*, which concerns the quasi-split unitary datum of [CS],
 Corollary 5.5.5 with two blocks and no comparison at `ℓ`: here the group is compact at infinity, any number of
-Speh blocks occurs with all their twists, and the comparison at `ℓ` (de Rham with the labelled weights, AutomorphicGaloisRepresentationsPartII AG2.6 *Polarized admissibility at the coefficient prime*) holds for every block.
+Speh blocks occurs with all their twists, and the comparison at `ℓ` (de Rham with the labelled weights, AutomorphicGaloisRepresentationsPartII §AG2.6.3 *Polarized admissibility at the coefficient prime*) holds for every block.
 For the definite unitary group of PotentialAutomorphyInfrastructurePartII §3.1 with `S(B) = ∅` (the standard
 Hermitian form over a CM extension unramified at every finite place) and `ℓ` odd with every place of `E⁺` above it
 split in `E`, `r_{ℓ,ι}(Π)` is the representation that §3.6 of that roadmap attaches to the finite part of `Π`, built by
@@ -1031,13 +1031,13 @@ add up to `λ + ρ` ([FormalProof],
 proved in `Development/AutomorphicArithmetic/Foundations/BaseChangeIdentities/DefiniteNHolds.lean`
 (`UpperTheory.BaseChangeIdentities.baseChangeN`)). It is EndoscopicTransferAndUnitaryTraceComparison §6.29 for this group.
 
-*Route.* Each block by AutomorphicGaloisRepresentationsPartII AG2.3 *Arbitrary regular conjugate-self-dual existence* with AutomorphicGaloisRepresentationsPartII AG2.2 *Twisting an essentially self-dual form into unitary type* and the uniqueness of a semisimple attached representation in AutomorphicGaloisRepresentationsPartII AG2.0 *A Galois representation attached to `π` at the good places* (existence, continuity, semisimplicity, uniqueness), 14.1 at every unramified `w ∤ ℓ` (with AutomorphicGaloisRepresentationsPartII AG2.5 *Comparison of the early polynomial with normalized local Langlands*), and AutomorphicGaloisRepresentationsPartII AG2.6 *Polarized admissibility at the coefficient prime*; the Frobenius eigenvalues of the block
+*Route.* Each block by AutomorphicGaloisRepresentationsPartII §AG2.3.11 *Arbitrary regular conjugate-self-dual existence* with AutomorphicGaloisRepresentationsPartII AG2.2 *Twisting an essentially self-dual form into unitary type* and the uniqueness of a semisimple attached representation in AutomorphicGaloisRepresentationsPartII §AG2.0.8 *A Galois representation attached to `π` at the good places* (existence, continuity, semisimplicity, uniqueness), 14.1 at every unramified `w ∤ ℓ` (with AutomorphicGaloisRepresentationsPartII §AG2.5.1 *Comparison of the early polynomial with normalized local Langlands*), and AutomorphicGaloisRepresentationsPartII §AG2.6.3 *Polarized admissibility at the coefficient prime*; the Frobenius eigenvalues of the block
 `(i, j)` are `q_w^{(n_i−1)/2}·α·q_w^{−s_{ij}} = q_w^{(n−1)/2}·α·q_w^{−(d_i−1)/2+j}` for the Satake parameters `α` of `π_{i,w}`,
 exactly the factor of `P_w(BC(Π)_w; X)` contributed by that block of the Speh segment; assembly and the Satake
 identity at unramified places as in AutomorphicGaloisRepresentationsPartII AG2.2's discrete assembly, the definite group replacing the quasi-split one of [HLTT].
 
-*Needs:* 14.1; AutomorphicGaloisRepresentationsPartII AG2.2 (twisting; the assembly pattern), AutomorphicGaloisRepresentationsPartII AG2.3, AutomorphicGaloisRepresentationsPartII AG2.5 *Comparison of
-the early polynomial with normalized local Langlands*, AutomorphicGaloisRepresentationsPartII AG2.6 *Polarized admissibility at the
+*Needs:* 14.1; AutomorphicGaloisRepresentationsPartII AG2.2 (twisting; the assembly pattern), AutomorphicGaloisRepresentationsPartII AG2.3, AutomorphicGaloisRepresentationsPartII §AG2.5.1 *Comparison of
+the early polynomial with normalized local Langlands*, AutomorphicGaloisRepresentationsPartII §AG2.6.3 *Polarized admissibility at the
 coefficient prime*; EndoscopicTransferAndUnitaryTraceComparison §6.29; AutomorphicFormsOnReductiveGroups
 §§7.4–7.5 (automorphic forms on groups compact at infinity).
 
@@ -1074,7 +1074,7 @@ This sub-roadmap of [RiemannHypothesisForDirichletLFunctions](../README.md) is i
 
 This roadmap owns: the existence of splitting characters for every quadratic extension of number fields (6.3a); the explicit threshold on the Weil side in the highly ramified argument, with `c_χ` fixed on a specified ideal (10.27); local automorphic induction from unramified extensions (10.33a); characters of depth-zero supercuspidal representations at very regular elements (10.33b); the matching of functions inflated from the residue field (10.33c); the labels of depth-zero representations under unramified base change of prime degree (10.33d); the explicit parameters, `ε`-factors and conductors of depth-zero supercuspidal representations (10.34); the correspondence on representations of depth zero up to twist (10.35); the equality of cuspidal multiplicities of inner forms in an odd number of variables (13.8a); the depth-zero away-prime comparison (14.2); routes for the polarized away-prime comparison (14.1) and for the trivial-monodromy comparison at the coefficient prime for parameters induced from unramified extensions (15.1) that avoid the irreducibility input of AutomorphicGaloisRepresentationsPartII AG2.6; the weight symmetry (15.2); the Galois representations of definite unitary groups (16.1); and the statements of three published results: Brauer's theorem in degree zero (10.0a), the shuffle algebra as a polynomial algebra on the Lyndon words (13.0a) and the contragredient of a cuspidal representation of `GL_n` by transpose-inverse (14.0a).
 
-The theory these statements extend is owned by [EndoscopicTransferAndUnitaryTraceComparison](../../EndoscopicTransferAndUnitaryTraceComparison/README.md) and [AutomorphicGaloisRepresentationsPartII](../../AutomorphicGaloisRepresentationsPartII/README.md). EndoscopicTransferAndUnitaryTraceComparison owns the trace-defined correspondence and its compatibilities (its Layer 10), the Hecke character extending the quadratic character of a CM extension of an imaginary quadratic field (EndoscopicTransferAndUnitaryTraceComparison §6.3), local and global cyclic base change (EndoscopicTransferAndUnitaryTraceComparison §§6.12, 6.24) and weak base change from unitary groups (EndoscopicTransferAndUnitaryTraceComparison §6.29 and its Layer 13); 10.27 above adds a clause to EndoscopicTransferAndUnitaryTraceComparison §10.27, which keeps its other clauses, and 10.29a and 10.30 restate EndoscopicTransferAndUnitaryTraceComparison §§10.20–10.30 in the terms of LocalFactorsOfTwistsAndTypes §6.5. AutomorphicGaloisRepresentationsPartII owns the existence and the properties of the attached Galois representations (Layers AG2.0–AG2.7), among them the full polarized comparison at `ℓ` with monodromy of AG2.6 *Full polarized local–global compatibility at `ℓ`*, which takes an irreducibility input that ModularityAndLanglandsExtensions §2.43 proves in every rank `m ≥ 2`; 15.1 is a case of that comparison and 14.1 the away-from-`ℓ` part of AG2.7 *Polarized Hodge and Weil–Deligne export*, each with an alternative route here that does not use that input. The representations of `GL_n` over finite fields, their Gauss sums and Shintani lifts, and the depth-zero representations of `GL_n(F)` with their labels are owned by [FiniteReductiveGroups](../FiniteReductiveGroups/README.md). The characterisation of local Langlands correspondences by `ε`-factors of pairs and its uniqueness, the local converse theorem and the exponent bound for unitary generic representations are owned by [LocalFactorsOfTwistsAndTypes](../LocalFactorsOfTwistsAndTypes/README.md). The Galois representations attached to automorphic representations of the definite unitary group of PotentialAutomorphyInfrastructurePartII §3.1 are owned by its §3.6; 16.1 agrees with them on that group, for the primes `ℓ` that §3.6 admits, and states the general case. The classical correspondence is owned by SmoothRepresentationsOfLocalGroups SR.5.2. Fields of positive characteristic (Laumon–Rapoport–Stuhler) are not treated.
+The theory these statements extend is owned by [EndoscopicTransferAndUnitaryTraceComparison](../../EndoscopicTransferAndUnitaryTraceComparison/README.md) and [AutomorphicGaloisRepresentationsPartII](../../AutomorphicGaloisRepresentationsPartII/README.md). EndoscopicTransferAndUnitaryTraceComparison owns the trace-defined correspondence and its compatibilities (its Layer 10), the Hecke character extending the quadratic character of a CM extension of an imaginary quadratic field (EndoscopicTransferAndUnitaryTraceComparison §6.3), local and global cyclic base change (EndoscopicTransferAndUnitaryTraceComparison §§6.12, 6.24) and weak base change from unitary groups (EndoscopicTransferAndUnitaryTraceComparison §6.29 and its Layer 13); 10.27 above adds a clause to EndoscopicTransferAndUnitaryTraceComparison §10.27, which keeps its other clauses, and 10.29a and 10.30 restate EndoscopicTransferAndUnitaryTraceComparison §§10.20–10.30 in the terms of LocalFactorsOfTwistsAndTypes §6.5. AutomorphicGaloisRepresentationsPartII owns the existence and the properties of the attached Galois representations (Layers AG2.0–AG2.7), among them the full polarized comparison at `ℓ` with monodromy of AG2.6 *Full polarized local–global compatibility at `ℓ`*, which takes an irreducibility input that ModularityAndLanglandsExtensions §2.43 proves in every rank `m ≥ 2`; 15.1 is a case of that comparison and 14.1 the away-from-`ℓ` part of §AG2.7.14 *Polarized Hodge and Weil–Deligne export*, each with an alternative route here that does not use that input. The representations of `GL_n` over finite fields, their Gauss sums and Shintani lifts, and the depth-zero representations of `GL_n(F)` with their labels are owned by [FiniteReductiveGroups](../FiniteReductiveGroups/README.md). The characterisation of local Langlands correspondences by `ε`-factors of pairs and its uniqueness, the local converse theorem and the exponent bound for unitary generic representations are owned by [LocalFactorsOfTwistsAndTypes](../LocalFactorsOfTwistsAndTypes/README.md). The Galois representations attached to automorphic representations of the definite unitary group of PotentialAutomorphyInfrastructurePartII §3.1 are owned by its §3.6; 16.1 agrees with them on that group, for the primes `ℓ` that §3.6 admits, and states the general case. The classical correspondence is owned by SmoothRepresentationsOfLocalGroups SR.5.2. Fields of positive characteristic (Laumon–Rapoport–Stuhler) are not treated.
 
 In this family, ThetaLiftsForDefiniteUnitaryGroups uses 6.3a for the splitting data of a definite pair, and ThetaChainsOnDefiniteUnitaryGroups and RowTowerAndRallisIdentities use it for the characters along a chain; RowTowerAndRallisIdentities uses 13.8a for its comparison of multiplicities; CongruenceModulesOfThetaLifts uses 10.33d, 10.34 and 10.35 for the local parameters at the level, type and twist primes, and 14.1, 14.2, 15.1, 15.2 and 16.1 for the Galois representations of its eigensystems; HeckeIdealsAndTaylorWilesRelations and UniformWildKernelBounds use 16.1.
 
@@ -1098,7 +1098,7 @@ AG2.0: *The `l`-adic character `r_{l,ι}(χ)`* (with its local compatibility at 
 
 ### From TauCetiRoadmap.ModularityAndLanglandsExtensions
 
-§2.43: the irreducibility of `r_{l,ι}(π)` for a set of primes `l` of Dirichlet density one, which proves the irreducibility premise of AutomorphicGaloisRepresentationsPartII AG2.6 *Full polarized local–global compatibility at `ℓ`* and AG2.7 *Polarized Hodge and Weil–Deligne export* in every rank `n ≥ 2` (14.1, 15.1).
+§2.43: the irreducibility of `r_{l,ι}(π)` for a set of primes `l` of Dirichlet density one, which proves the irreducibility premise of AutomorphicGaloisRepresentationsPartII AG2.6 *Full polarized local–global compatibility at `ℓ`* and §AG2.7.14 *Polarized Hodge and Weil–Deligne export* in every rank `n ≥ 2` (14.1, 15.1).
 
 ### From TauCetiRoadmap.PotentialAutomorphyInfrastructurePartII
 

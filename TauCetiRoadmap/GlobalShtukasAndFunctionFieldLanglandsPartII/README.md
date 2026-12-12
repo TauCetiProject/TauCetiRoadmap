@@ -109,7 +109,7 @@ The construction has the following API.
 - For G_m and ϕ(Frob)=q, the identity representation is pure of weight 2, while the faithful identity ⊕ trivial representation with N=0 has weights 2 and 0 and is not pure of any common weight.
 - For a rank-one WD representation with Frobenius a unit-circle root of x⁴−x³−x²−x+1, the chosen complex realization is bounded and ι-pure of weight 0, but the representation is not arithmetically pure of weight 0: another conjugate has absolute value 1.7221….
 
-*Needs:* LanglandsParameterStacks §§1.13–1.15; DeligneWeightsAndPurity §0.1; §0.1; NilpotentOrbits §N2; ArithmeticGaloisRepresentations §2.6; DeligneWeightsAndPurity §0.19; SmoothRepresentationsOfLocalGroups §SR.5.2.
+*Needs:* LanglandsParameterStacks §§1.13–1.15; DeligneWeightsAndPurity §0.1; §0.1; NilpotentOrbits Layer 2; ArithmeticGaloisRepresentations §2.6; DeligneWeightsAndPurity §0.19; SmoothRepresentationsOfLocalGroups §SR.5.2.
 
 ### 0.4 Uniqueness of pure completions
 
@@ -126,7 +126,7 @@ Throughout this statement, F = k((t)) is a local field of characteristic p with 
 - For GL₂ and ρ unramified with ρ(Frob) = diag(q^(1/2), q^(−1/2)) (weights 1 and −1), the pure completion is the Steinberg parameter with N ≠ 0; N = 0 is not pure.
 - For GL₂, diag(1,q²) has no essentially tempered completion: with N=0 its two real Weil exponents differ, while the WD relation prevents a nonzero N from joining eigenvalues whose ratio is q².
 
-*Needs:* §0.3; NilpotentOrbits §N2.
+*Needs:* §0.3; NilpotentOrbits Layer 2.
 
 ### Examples
 
@@ -523,7 +523,7 @@ The construction has the following API.
 - For PGL₂, which is not simply connected, Ω≅ℤ/2 and the functions on Bun_(PGL₂)(0,2)(k) on which I₁ acts through ψφ form a plane, so the count no longer forces a single π. This is why the anchor is stated for simply connected G₀; §4.2 reaches other reductive groups through the central isogeny from the product of the simply connected cover of the derived group with the identity component of the centre.
 - Geometric semisimplicity does not control local inertia invariants. Kl_H,Ad is geometrically semisimple, yet I_0 acts on it through the principal unipotent exp(ad N). For H=PGL₂ the I_0-invariants ker(ad N) have dimension 1, while the W_(F_0)-semisimplification, with Frobenius weights −2, 0 and 2 on three lines and I_0 acting trivially, has I_0-invariants of dimension 3. At ∞ the vanishing of the invariants forces N_∞=0, and both dimensions are 0. Reading the semisimplification step as a consequence of geometric semisimplicity would predict equality at 0, which fails.
 
-*Needs:* KloostermanSheavesAndBesselIsocrystals §KB.0 (*affine-depth*, *level-model*), §KB.1 (*clean-datum*, *hecke-action*, *eigenobject*, *trace-companions*), §KB.4 (*bessel-isocrystal*, *log-extension*), §KB.6 (*rigidity-local*) and §KB.11 (*all-prime-corollaries*); GlobalShtukasAndFunctionFieldLanglands §1.4 (étale trace formula and the trace formula for stacks), §§1.9–1.14 (Satake), §§5.3, 5.8–5.10 (excursions) and §§7.6–7.9 (every-place semisimple comparison); FunctionFieldArithmetic §5.8 (Chebotarev), §§6.2–6.4 (automorphic functions, constant terms and finiteness of cusp forms) and §6.6 (normalized Hecke–Satake action); §2.1 (the cusp module of a level); SmoothRepresentationsOfLocalGroups §SR.2.1 (*frobenius-reciprocity*) and §SR.3a.1 (*compact-induction-criterion*, Schur's lemma, *harish-chandra-compactness*); LanglandsParameterStacks §§1.13–1.15 (the monodromy operator of a group-valued representation); §3.2; §3.3 (no-proper-Levi criterion); EtaleCohomologyFoundations §§F.0–F.4 (étale cohomology of curves and the extension-by-zero sequence); EtaleDualityAndPerverseSheaves §5.2 (curve Euler–Poincaré formula with Swan conductors); ReductiveGroupsPartII §§RG2.3–RG2.5 (Iwahori filtration, Iwahori–Bruhat decomposition and dual groups); NilpotentOrbits §N2 (Jacobson–Morozov); RepresentationTheory/LieHighestWeight Layer 0 (principal sl₂ strings); ArithmeticGaloisRepresentations §§3.1–3.4 (étale Swan conductors); DeligneWeightsAndPurity §§5.2–5.12 and 8.19 (curve weights and geometric semisimplicity of pure lisse sheaves); PadicDifferentialEquationsAndRigidCohomology §§RD.4.12, RD.5.46, RD.6.23 and RD.6.51–RD.6.55 (compactly supported rigid cohomology, duality, the trace formula and the p-adic Grothendieck–Ogg–Shafarevich formula).
+*Needs:* KloostermanSheavesAndBesselIsocrystals §§0.2–0.3 (*affine-depth*, *level-model*), §§1.4–1.6, 1.8 (*clean-datum*, *hecke-action*, *eigenobject*, *trace-companions*), §§4.1–4.2 (*bessel-isocrystal*, *log-extension*), §6.6 (*rigidity-local*) and §11.5 (*all-prime-corollaries*); GlobalShtukasAndFunctionFieldLanglands §1.4 (étale trace formula and the trace formula for stacks), §§1.9–1.14 (Satake), §§5.3, 5.8–5.10 (excursions) and §§7.6–7.9 (every-place semisimple comparison); FunctionFieldArithmetic §5.8 (Chebotarev), §§6.2–6.4 (automorphic functions, constant terms and finiteness of cusp forms) and §6.6 (normalized Hecke–Satake action); §2.1 (the cusp module of a level); SmoothRepresentationsOfLocalGroups §SR.2.1 (*frobenius-reciprocity*) and §SR.3a.1 (*compact-induction-criterion*, Schur's lemma, *harish-chandra-compactness*); LanglandsParameterStacks §§1.13–1.15 (the monodromy operator of a group-valued representation); §3.2; §3.3 (no-proper-Levi criterion); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 (étale cohomology of curves and the extension-by-zero sequence); EtaleDualityAndPerverseSheaves §5.2 (curve Euler–Poincaré formula with Swan conductors); ReductiveGroupsPartII §§RG2.3–RG2.5 (Iwahori filtration, Iwahori–Bruhat decomposition and dual groups); NilpotentOrbits Layer 2 (Jacobson–Morozov); RepresentationTheory/LieHighestWeight Layer 0 (principal sl₂ strings); ArithmeticGaloisRepresentations §§3.1–3.4 (étale Swan conductors); DeligneWeightsAndPurity §§5.2–5.12 and 8.19 (curve weights and geometric semisimplicity of pure lisse sheaves); PadicDifferentialEquationsAndRigidCohomology §§RD.4.12, RD.5.46, RD.6.23 and RD.6.51–RD.6.55 (compactly supported rigid cohomology, duality, the trace formula and the p-adic Grothendieck–Ogg–Shafarevich formula).
 
 ### 4.1 ι-tempered and ι-discrete representations
 
@@ -757,7 +757,7 @@ The construction has the following API.
 - The two lifts ±I in SL₂ of the identity of PGL₂ have the same real part 0 (the isogeny Ĝ_sc → Ĝ is an isomorphism on Lie algebras) but traces 2 and −2; the lift statement identifies real parts, not characteristic polynomials.
 - For a nontrivial Galois action on Z, the difference satisfies c(γδ)=c(γ)·γ(c(δ)); the untwisted homomorphism law is not the lift-ambiguity law.
 
-*Needs:* §0.4; §2.1; NilpotentOrbits §N2; §0.1.
+*Needs:* §0.4; §2.1; NilpotentOrbits Layer 2; §0.1.
 
 **5.3 Integrality of Frobenius weights from a tempered place.** Let π ⊂ A₀(G, ℚ̄) belong to σ (§2.1) and let u be a place. (a) If π_u is ι-tempered, then for every algebraic τ of LG the sheaf L(π, τ) has integer punctual ι-weights, and ⟨α, ν_w^ι(σ)⟩ ∈ ½ℤ for every weight α of τ and every w ∉ S. (b) If π_u is ι-discrete series, then for every τ the eigenvalues of τ(σ(Frob_w)), w ∉ S, are Weil q_w-numbers of integer weights (σ is geometric at every unramified place) and L(π, τ) has the weight filtration of §1.2. The same holds for τ ∈ T(G) composed with the lift σ̃′ of §5.2.
 
@@ -955,7 +955,7 @@ The construction has the following API.
 - If ψ(Frob_w) is bounded at the chosen ι, the Deligne ι-weights of τ(the Satake evaluation of ψ at w) are the integer eigenvalues of h_(N_ψ). Arithmetic Weil weights additionally require algebraicity and the same boundedness for every embedding.
 - Take G=PGL₂ and an unramified Weil homomorphism whose dual Frobenius is diag(q,q^(−1)), with trivial SL₂. These are valid weak homomorphism data and are unbounded at the chosen complex embedding.
 
-*Needs:* LanglandsParameterStacks §§0.1–0.4; NilpotentOrbits §N2.
+*Needs:* LanglandsParameterStacks §§0.1–0.4; NilpotentOrbits Layer 2.
 
 ### 7.2 Arthur's weight prediction at unramified places
 
@@ -1205,7 +1205,7 @@ Throughout this statement, a has finite support; no other hypothesis.
 
 - Sp(6), O^∨ = (2,2,2): standard weights ±e_i, central (½, ½, ½) gives n(±1) = 3; x = (0, ½, 1) gives n(2) = 1, n(1) = 1, n(0) = 2, n(−1) = 1, n(−2) = 1; i₀ = 2.
 
-*Needs:* §8.0 (weight multiplicity functions); SmoothRepresentationsOfLocalGroupsPartII §§7.10–7.11 (extraneous lists); NilpotentOrbits §N2 (triples) and §N2.4 (exceptional-named-orbit-profiles contract); RepresentationTheory/LieHighestWeight Layer 0 (sl₂ strings).
+*Needs:* §8.0 (weight multiplicity functions); SmoothRepresentationsOfLocalGroupsPartII §§7.10–7.11 (extraneous lists); NilpotentOrbits Layer 2 (triples) and §2.4 (exceptional-named-orbit-profiles contract); RepresentationTheory/LieHighestWeight Layer 0 (sl₂ strings).
 
 ### 8.6 Elimination of extraneous points
 
@@ -1221,7 +1221,7 @@ Throughout this statement, K = k₁(X) is the function field of a smooth project
 
 - For O^∨ = 0, σ_u supercuspidal and AZ(σ_u) = σ_u: the theorem says the real part is 0 at every split unramified place, recovering the generic statement in that case.
 
-*Needs:* §8.2; §8.3; §8.4; §8.5; §8.1; §4.5; §8.0 (weight recognition and L_F(AZ(π)) = L_F(π)); SmoothRepresentationsOfLocalGroupsPartII §§7.1 and 7.9–7.12 (Aubert representative and extraneous lists); NilpotentOrbits §N2.4 (exceptional-named-orbit-profiles contract).
+*Needs:* §8.2; §8.3; §8.4; §8.5; §8.1; §4.5; §8.0 (weight recognition and L_F(AZ(π)) = L_F(π)); SmoothRepresentationsOfLocalGroupsPartII §§7.1 and 7.9–7.12 (Aubert representative and extraneous lists); NilpotentOrbits §2.4 (exceptional-named-orbit-profiles contract).
 
 ### Examples
 

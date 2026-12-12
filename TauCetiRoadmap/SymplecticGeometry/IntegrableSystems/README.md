@@ -709,7 +709,7 @@ V_ℓ < E between them) prove that the improper integrals converge, that the tim
 swept from r₋ to r₊ are t = ∫ dr/√((2/m)(E − V_ℓ)) and θ = ∫ ℓ dr/(r²√(2m(E − V_ℓ))), and that the
 radial motion is periodic with period twice the time integral; Tau Ceti's `TauCeti.radialPeriod` and
 `TauCeti.apsidalAngle` are these integrals (Arnold, Ch. 2). *Needs:* §§1.1, 3.1; Tau Ceti
-declarations named above, `TauCeti.CotangentBundle.momentMap`; HamiltonianReduction Layers 1 and 3.
+declarations named above, `TauCeti.CotangentBundle.momentMap`; HamiltonianReduction §R1 and §R3.
 
 **Checks.**
 - With q = r e_r, e_r = (cos θ, sin θ), e_θ = (−sin θ, cos θ), dq = e_r dr + r e_θ dθ, and

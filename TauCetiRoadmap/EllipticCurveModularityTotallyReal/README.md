@@ -251,7 +251,7 @@ For m = 1 put `C^δ_1 = B^δ_t`, the quadratic twist of `B_t ⊗_k L` by δ. Pro
 ([LeHung26](#references), §3.2, (9) and Lemma 3.2 with proof, p.6, LeHung26 lines 237–240 and
 line 245.)
 
-*Needs:* §1.1; EllipticCurveModularityImaginaryQuadratic §§1.1–1.3; ModularCurves §0E;
+*Needs:* §1.1; EllipticCurveModularityImaginaryQuadratic §§1.1–1.3; ModularCurves §0.5;
 EllipticCurves Layer 5; Tau Ceti `WeierstrassCurve.quadraticTwist`; JacobianChallenge Layers D–F.
 
 **API.**
@@ -560,7 +560,7 @@ Layers D–F the Jacobians; EllipticCurves Layer 5 and Tau Ceti the quadratic tw
 EtaleCohomologyFoundations §0.11 the cup product; FaltingsFinitenessAndIsogenyTheorems R28.4,
 AbelianSchemesAndArithmeticModuli A4.1 and A6.11 and NeronModelsAndSemistableAbelianVarieties §5.1
 semisimplicity and compatibility; SmallRamificationAndAbelianVarietyBaseCases §5.0d and
-AutomorphicGaloisRepresentationsPartII AG2.P the carrier and its predicate; Mathlib the field
+AutomorphicGaloisRepresentationsPartII §AG2.P.4 the carrier and its predicate; Mathlib the field
 statements.
 
 ## Layer 2: Totally real lifting and the elliptic seed
@@ -688,7 +688,7 @@ preimages in `Y(K)` and infinitely many parameters t give infinitely many j-inva
 ([FLHS15](#references), Lemma 6.1 and its proof, p.10, FLHS15 line 421 and lines 430–452.)
 
 *Needs:* EllipticCurveModularityImaginaryQuadratic §0.2 `fixed_pairing_twist` and
-`fixed_pairing_twist_rational`; ModularCurves Layers 3 and 5B (level structures and the
+`fixed_pairing_twist_rational`; ModularCurves Layers 3 and 5.2 (level structures and the
 Chinese-remainder splitting of full level 15); ModularCurvesPartII §4.10
 `fixedPairingGeometricConnectedness`; InverseGaloisAndArithmeticFundamentalGroups IG.2.4, IG.2.6
 and IG.2.7; ArithmeticGaloisRepresentations §6.2; for the statement, Mathlib
@@ -918,7 +918,7 @@ identification and the weight conversion R16.6.3–R16.6.4. Finally `H¹(E) ≅ 
 lines 357–360.)
 
 *Needs:* §§1.6, 3.1 and 3.3; PotentialAutomorphyInfrastructure §2.3
-`soluble_base_change_and_descent`; AutomorphicGaloisRepresentationsPartII AG2.0 `IsAttached` and
+`soluble_base_change_and_descent`; AutomorphicGaloisRepresentationsPartII §AG2.0.8 `IsAttached` and
 AG2.P; AutomorphicGaloisRepresentations §3.10; GL2AutomorphicRepresentationsAndTransfer
 R16.6.3–R16.6.4.
 
