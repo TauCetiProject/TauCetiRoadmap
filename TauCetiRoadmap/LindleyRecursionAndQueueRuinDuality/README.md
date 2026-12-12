@@ -98,7 +98,7 @@ increments: `max_{0 ≤ m ≤ n} ∑ j ∈ range m, ξ (n − 1 − j)` (Durrett
 p. 330, for `w = 0`; proved here for every `w ≥ 0`).
 
 *Needs:* 1.1; Mathlib `Finset.sum_Ico_succ_top`, `Finset.sup'`, `Finset.sum_Ico_eq_sum_range`,
-`Finset.sum_range_reflect`.
+`Finset.sum_range_reflect`, `max_add_add_right`.
 
 Route. Write `Tₙ` for the maximum over `k ≤ n` of `∑ i ∈ Ico k n, ξ i`. For `k ≤ n` the sum over
 `Ico k (n + 1)` is the sum over `Ico k n` plus `ξ n`, and the term `k = n + 1` is `0`, so
@@ -151,7 +151,7 @@ recursion started at `0` stays at `0`; for a constant `ξ = c < 0` started at `w
 ### Dependencies
 
 Mathlib `Finset.sup'`, `Finset.sum_Ico_succ_top`, `Finset.sum_Ico_eq_sum_range`,
-`Finset.sum_range_reflect`. No other roadmap.
+`Finset.sum_range_reflect`, `max_add_add_right`. No other roadmap.
 
 ## Layer 2: waiting times and the maximum of the walk
 
@@ -386,16 +386,18 @@ invariant probability measure, and (b) for every `W₀ : Ω → ℝ` with `W₀ 
 every real `u`, `P {u < Wₙ(W₀)} → 1` (Durrett, Exercise 5.8.5, p. 330, states transience for
 positive mean; proved here).
 
-*Needs:* 1.2; 2.2; 3.1; 3.2; RuinTheory §1.3 (`TauCetiRoadmap.RuinTheory.ruinProb_eq_one`); Mathlib
-`MeasureTheory.measure_mono_ae`,
-`MeasureTheory.prob_le_one`, `MeasureTheory.tendsto_measure_iInter_atTop`,
+*Needs:* 1.2; 2.2; 3.1; 3.2; RuinTheory §1.3 (`TauCetiRoadmap.RuinTheory.ruinProb_eq_one`); Tau Ceti
+`TauCeti.Probability.Exchangeable.of_iIndepFun_identDistrib`; Mathlib
+`MeasureTheory.measure_mono_ae`, `MeasureTheory.prob_le_one`,
+`MeasureTheory.tendsto_measure_iInter_atTop`,
 `MeasureTheory.Measure.map_fst_prod`, `MeasureTheory.Measure.map_snd_prod`,
 `MeasureTheory.Measure.map_map`, `MeasureTheory.Measure.map_prod_map`,
 `ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map`,
 `ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`.
 
 Route. (b) Where `W₀ ≥ 0`, 1.2 gives `Wₙ(W₀) ≥ Wₙ`, so `P {u < Wₙ} ≤ P {u < Wₙ(W₀)} ≤ 1`
-(`measure_mono_ae`, `prob_le_one`); by 2.2 and RuinTheory 1.3
+(`measure_mono_ae`, `prob_le_one`); the increments are exchangeable (Tau Ceti
+`Exchangeable.of_iIndepFun_identDistrib`), so by 2.2 and RuinTheory 1.3
 `TauCetiRoadmap.RuinTheory.ruinProb_eq_one`, `P {u < Wₙ}` tends to `ruinProb P ξ u = 1`. No
 measurability of `W₀` is used. (a) If `ν` were an invariant probability measure, the construction of
 the uniqueness part of 3.3 (with 3.1 and 3.2) on `Ω′ = ℝ × Ω` would give
@@ -408,7 +410,7 @@ the uniqueness part of 3.3 (with 3.1 and 3.2) on `Ω′ = ℝ × Ω` would give
   `P(W₈ > 2) = 152/243`, increasing in `n` to `1`.
 - For `ξ = 1`, `lindleyKernel (dirac 1)` moves every point of `[0, ∞)` up by `1`. An invariant
   probability measure `ν` would be carried by `[0, ∞)` (3.1), and invariance would give
-  `ν [0, 1) = ν [−1, 0) = 0` and `ν [k + 1, k + 2) = ν [k, k + 1)` for `k ≥ 0`, so `ν = 0`.
+  `ν [0, 1) = ν (Iio 0) = 0` and `ν [k + 1, k + 2) = ν [k, k + 1)` for `k ≥ 0`, so `ν = 0`.
 
 ### Examples
 
@@ -426,9 +428,10 @@ the uniqueness part of 3.3 (with 3.1 and 3.2) on `Ω′ = ℝ × Ω` would give
 §3.2 uses §1.1; §§3.3 and 3.4 use §1.2; §3.3 uses §2.3; §3.4 uses §2.2 and RuinTheory §1.3
 (`TauCetiRoadmap.RuinTheory.ruinProb_eq_one`), and the Examples use RuinTheory §1.3
 (`TauCetiRoadmap.RuinTheory.ruinProb_lt_one_and_tendsto_zero`). Tau Ceti `ruinProb`,
-`ruinProb_le_exp`; Mathlib kernels (`Kernel.deterministic`, `Kernel.const`, `Kernel.prod`,
-`Kernel.map`, `Kernel.Invariant`), `Measure.infinitePi`, `iIndepFun_iff_map_fun_eq_infinitePi_map`,
-`indep_iSup_of_disjoint`, `Measure.ext_of_Iic`.
+`ruinProb_le_exp`, `Exchangeable.of_iIndepFun_identDistrib`; Mathlib kernels
+(`Kernel.deterministic`, `Kernel.const`, `Kernel.prod`, `Kernel.map`, `Kernel.Invariant`),
+`Measure.infinitePi`, `iIndepFun_iff_map_fun_eq_infinitePi_map`, `indep_iSup_of_disjoint`,
+`Measure.ext_of_Iic`.
 
 ## Layer 4: the M/M/1 queue
 
@@ -448,9 +451,9 @@ RuinTheory 4.2).
 (`TauCetiRoadmap.RuinTheory.ruinProb_eq_of_exponential_claims_and_waiting_times`); Mathlib
 `ProbabilityTheory.expMeasure`, `ProbabilityTheory.isProbabilityMeasure_expMeasure`,
 `MeasureTheory.Measure.infinitePi`, `ProbabilityTheory.iIndepFun_infinitePi`,
-`MeasureTheory.Measure.dirac_apply'`, `MeasureTheory.Measure.ext_of_Iic`; Tau Ceti
-`TauCeti.Probability.measure_Ioi_expMeasure`, `TauCeti.Probability.integral_id_expMeasure`,
-`TauCeti.Probability.integrable_pow_expMeasure`.
+`MeasureTheory.Measure.dirac_apply'`, `MeasureTheory.prob_compl_eq_one_sub`,
+`MeasureTheory.Measure.ext_of_Iic`; Tau Ceti `TauCeti.Probability.measure_Ioi_expMeasure`,
+`TauCeti.Probability.integral_id_expMeasure`, `TauCeti.Probability.integrable_pow_expMeasure`.
 
 Route. Take `Ω = ℕ → ℝ × ℝ` with `P = Measure.infinitePi` of copies of
 `(expMeasure μ).prod (expMeasure λ)` (both factors are probability measures, Mathlib
@@ -527,6 +530,16 @@ Left to other roadmaps and stated differently here:
   simple random walk; it leaves Sparre Andersen's theorem and Spitzer's identity outside its scope.
   Nothing here is about the simple walk in particular, and this roadmap does not depend on that
   one.
+- QueueingTheory writes the recursion with gaps `u n`, service times `s n` and an initial value
+  `c` as `w₀ = c`, `wₙ₊₁ = max(0, wₙ + sₙ − uₙ)`; for every real `c` this is
+  `lindley c (fun n ↦ s n − u n)` here. This roadmap owns the recursion in the one-increment form
+  `lindley w ξ`, its nonnegativity and its monotonicity in `w` (1.1), the pathwise identity (1.2)
+  and the discrete Skorokhod characterization (1.3). QueueingTheory owns the comparison of waiting
+  times when the gaps, the service times and the initial value change together (the monotonicity
+  in `w` of 1.1 is its case of equal gaps and service times), the bound of the waiting time by the
+  total service time for a queue started empty with nonnegative inputs, the first-in-first-out
+  queue built from random gaps and service times, customer traces and Little's law; none of these
+  is a target here, and this roadmap does not depend on that one.
 - QueueingModels owns finite birth–death queues and the Erlang and Engset loss systems, and leaves
   waiting-time laws, M/G/1 and the Pollaczek–Khinchine formula outside its scope; the stationary
   M/M/1 queue length is its limit of finite waiting rooms, and nothing here concerns queue
@@ -553,7 +566,7 @@ general state-space Markov chains beyond this kernel.
 - `Finset.sum_Ico_succ_top`, `Finset.sum_Ico_eq_sum_range`
   (`∑ k ∈ Ico m n, f k = ∑ k ∈ range (n − m), f (m + k)`), `Finset.sum_range_reflect`
   (`∑ j ∈ range n, f (n − 1 − j) = ∑ j ∈ range n, f j`); `Fin.revPerm`
-  (`Mathlib/Data/Fin/Rev.lean`).
+  (`Mathlib/Data/Fin/Rev.lean`); `max_add_add_right` (`max (a + c) (b + c) = max a b + c`).
 - `Mathlib/Probability/IdentDistrib.lean`: `ProbabilityTheory.IdentDistrib`,
   `IdentDistrib.comp` (with a measurable map), `IdentDistrib.measure_mem_eq` (measurable sets).
 - `Mathlib/MeasureTheory/Measure/Continuity.lean`: `MeasureTheory.tendsto_measure_iUnion_atTop`
