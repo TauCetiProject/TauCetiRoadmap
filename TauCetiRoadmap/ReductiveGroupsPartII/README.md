@@ -4417,7 +4417,7 @@ variable and linear in the second, such that `h(y, x)` is the conjugate of `h(x,
 group `U(V)` is the closed `K`-subgroup of `Res_{K′/K} GL_{K′}(V)` (RG2.0a
 *weil-restriction-group-scheme*) whose points over a `K`-algebra `R` are the `K′ ⊗_K R`-linear
 automorphisms `g` of `V ⊗_K R` with `h_R(gx, gy) = h_R(x, y)`. For an `O′`-lattice `Λ ⊂ V` (a
-finitely generated `O′`-submodule spanning `V`, Mathlib `Submodule.IsLattice`) write
+finitely generated `O′`-submodule spanning `V`, Mathlib `Submodule.IsFullLattice`) write
 `Λ^∨ = {x ∈ V : h(x, Λ) ⊆ O′}` for its dual, call `Λ` unimodular if `Λ^∨ = Λ`, and write
 `U(Λ) = {g ∈ U(V)(K) : gΛ = Λ}` for its stabilizer. Define the integral model `𝒢_Λ` as the
 schematic closure (*schematic-closure*) of `U(V)` in the affine `O`-group scheme
@@ -4463,20 +4463,18 @@ therefore smooth over `O` by the Jacobian criterion (Mathlib `Algebra.Submersive
 gives `Algebra.IsStandardSmooth` and so `Algebra.Smooth`, on the principal opens where a maximal
 minor of the differential is a unit; these cover the fibre and are glued by
 `RingHom.Smooth.ofLocalizationSpanTarget`), hence `O`-flat (`Algebra.Smooth.flat`), with generic
-fibre `U(V)`, connected reductive by ReductiveGroups §9D.1 as `char K ≠ 2`, and it is `𝒢_Λ` by the
+fibre `U(V)`, connected reductive by ReductiveGroups §9D.1, and it is `𝒢_Λ` by the
 uniqueness clause of *schematic-closure*. Its special fibre is the fibre over `H mod ϖ` of the same
 morphism over `κ`, the unitary group of the nondegenerate reduction of `h` on `Λ/ϖΛ` over the
-residue field `κ′` of `O′`, which is connected reductive in every characteristic: by ReductiveGroups
-§9D.1 if `char κ ≠ 2`, and if `char κ = 2` because base change along `κ′ ⊗_κ κ′ ≅ κ′ × κ′` makes it
-`GL_n` over `κ′` by the argument of the split case, connected reductivity being geometric; so
-`𝒢_Λ` is reductive.
+residue field `κ′` of `O′`, which is connected reductive in every characteristic by ReductiveGroups
+§9D.1, `κ′/κ` being a separable quadratic field extension; so `𝒢_Λ` is reductive.
 The passage to almost all places of a number field belongs to AdelicAlgebraicGroups AA.1.1
 (*Reductive models outside finitely many places*, *Uniqueness of integral models up to enlarging
 `S`*).
 
 *Needs:* *smooth-affine-model*; *schematic-closure*; *reductive-model*; RG2.0a
 *weil-restriction-group-scheme*; RG2.0a *integral-weil-restriction*; RG2.0a
-*weil-restriction-base-change*; ReductiveGroups layer 6 and §9D.1; Mathlib `Submodule.IsLattice`,
+*weil-restriction-base-change*; ReductiveGroups layer 6 and §9D.1; Mathlib `Submodule.IsFullLattice`,
 `Algebra.SubmersivePresentation`, `Algebra.IsStandardSmooth`,
 `RingHom.Smooth.ofLocalizationSpanTarget` and `Algebra.Smooth.flat`.
 *Lean:* none (README-only).
@@ -7288,7 +7286,7 @@ theory over a field — maximal split tori `S`, `Z = Z_G(S)`, `N`, the relative 
 `Φ(G,S)`, the root subgroups `U_a`, parabolic and Levi subgroups, the absolute root datum with its
 Galois action, the Bruhat decomposition and BN-pairs; layer 9 for the pinned Chevalley–Demazure
 group schemes over `ℤ` and the isomorphism theorem for pinned groups; §9D.1 for the unitary group
-of a Hermitian space over a separable quadratic field extension in characteristic other than two,
+of a Hermitian space over a separable quadratic field extension,
 a connected reductive form of `GL_n` (RG2.3.5a). The valued theory here
 consumes these objects; RG2.1.2 states from the coordinate Hopf algebra the maximal split torus,
 relative roots, root subgroups, coroots, centralizer, normalizer and absolute root datum that it
