@@ -1,0 +1,86 @@
+import Mathlib
+
+/-!
+# Equivariant gl(N) link homology and its deformations: target signatures
+
+This file is not the roadmap: the roadmap is `README.md`. This file states, against the pinned
+Mathlib and Tau Ceti and with `sorry` proofs, those parts of the roadmap that are statable there:
+the circle polynomial of the universal ring `Λ_N`, the specialization attached to a monic
+polynomial and its defining property (README §1.1); and the circle algebra of a coefficient system
+and its splitting at the roots when the polynomial is split separable (README §1.3).
+
+The other headline theorems are not statable at the pins, and nothing is stated in their place.
+
+* The complexes over the foam disk categories, the colored complexes, their invariance and their
+  specializations (README §1.5 and Layers 2–4) lack the gl(N) foam 2-category and the disk
+  categories of Foams.
+* The split deformation theorem, the generalized Lee theorem, the spectral sequences and the
+  filtration invariants `j_r`, `s̃_{P,α}`, `s_P^{(m)}` and `ℷ_N` (README Layers 5–7) lack the same
+  complexes and their quantum filtrations.
+-/
+
+namespace TauCetiRoadmap.EquivariantGlNLinkHomology
+
+open Polynomial
+
+/-! ## Layer 1: coefficients and circle algebras -/
+
+section Coefficients
+
+variable (N : ℕ)
+
+/-- The **circle polynomial** `P_N(x) = xᴺ − e₁xᴺ⁻¹ + ⋯ + (−1)ᴺe_N` over `Λ_N = ℤ[e₁, …, e_N]`,
+with `e_{i+1}` the variable `i : Fin N` (README Conventions 3). -/
+noncomputable def circlePolynomial : (MvPolynomial (Fin N) ℤ)[X] :=
+  X ^ N + ∑ i : Fin N, C ((-1) ^ (i.val + 1) * MvPolynomial.X i) * X ^ (N - (i.val + 1))
+
+variable {R : Type*} [CommRing R]
+
+/-- The **specialization** `Λ_N → R` attached to a polynomial `P = xᴺ + Σ_{k ≥ 1} p_k xᴺ⁻ᵏ`:
+`e_k ↦ (−1)ᵏ p_k` (README §1.1). -/
+noncomputable def specialization (P : R[X]) : MvPolynomial (Fin N) ℤ →+* R :=
+  MvPolynomial.eval₂Hom (Int.castRingHom R)
+    fun i ↦ (-1) ^ (i.val + 1) * P.coeff (N - (i.val + 1))
+
+/-- The specialization of a monic polynomial of degree `N` carries the circle polynomial to it, so
+that ring maps `Λ_N → R` and monic polynomials of degree `N` over `R` correspond
+(README §1.1). -/
+theorem map_circlePolynomial_specialization {P : R[X]} (hP : P.Monic) (hN : P.natDegree = N) :
+    (circlePolynomial N).map (specialization N P) = P := by
+  sorry
+
+/-- The **circle algebra** `A_(1,P) = R[x]/(P)` of a coefficient system with polynomial `P`
+(README §1.3). -/
+abbrev circleAlgebra (P : R[X]) : Type _ := AdjoinRoot P
+
+/-- `P` is **split separable** with roots `λ : Fin N → R`: it is the product of the `x − λ_i`, and
+differences of distinct roots are units (README Conventions 5). -/
+structure IsSplitSeparable (P : R[X]) (roots : Fin N → R) : Prop where
+  eq_prod : P = ∏ i, (X - C (roots i))
+  isUnit_sub : ∀ i j, i ≠ j → IsUnit (roots i - roots j)
+
+variable {N}
+
+/-- A split separable polynomial vanishes at each of its roots: evaluated at the tuple of roots in
+the product algebra `R^N`, `P` is zero. This is the auxiliary fact that makes `circleAlgebraEval`
+well defined, not a target of the roadmap (README §1.3). -/
+theorem IsSplitSeparable.aeval_eq_zero {P : R[X]} {roots : Fin N → R}
+    (h : IsSplitSeparable N P roots) : aeval roots P = 0 := by
+  funext j
+  simp [h.eq_prod, map_prod, Finset.prod_eq_zero (Finset.mem_univ j)]
+
+/-- Evaluation at the roots, `R[x]/(P) → R^N`, `x ↦ (λ_i)_i` (README §1.3). -/
+noncomputable def circleAlgebraEval {P : R[X]} {roots : Fin N → R}
+    (h : IsSplitSeparable N P roots) : circleAlgebra P →ₐ[R] (Fin N → R) :=
+  AdjoinRoot.liftAlgHom P (Algebra.ofId R (Fin N → R)) roots (by
+    simpa [aeval_def] using h.aeval_eq_zero)
+
+/-- **The split separable circle algebra** (README §1.3): evaluation at the roots is an
+isomorphism `R[x]/(P) ≅ Rᴺ`, its inverse given by the Lagrange idempotents. -/
+theorem circleAlgebraEval_bijective {P : R[X]} {roots : Fin N → R}
+    (h : IsSplitSeparable N P roots) : Function.Bijective (circleAlgebraEval h) := by
+  sorry
+
+end Coefficients
+
+end TauCetiRoadmap.EquivariantGlNLinkHomology
