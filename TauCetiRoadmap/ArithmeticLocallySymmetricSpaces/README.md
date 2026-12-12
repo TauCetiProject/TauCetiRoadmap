@@ -743,7 +743,7 @@ LocallySymmetric.cohomologicalRepresentation.twist_cAlgebraic — (iv).
 
 *Needs:* ALS.F.5; ALS.F.6;
 RepresentationTheory/LieHighestWeight,
-Layers 4, 5, 7 and 9. Within this target the compatible-module conventions and the finite-fibre
+Layers 5 (duality), 7 and 9, and Tau Ceti's highest-weight classification (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`) and complete reducibility (`TauCeti.exists_isCompl_of_isKilling`). Within this target the compatible-module conventions and the finite-fibre
 theorem precede the fixed-weight finiteness conclusion. Algebraic coefficients and Wigner's lemma
 precede the specialized cuspidal degree and twisting results (iii)–(iv), whose proofs are targets
 of this section with the cited sources.
@@ -809,14 +809,14 @@ involutions of the
 factors `G_{F_v}`. Its fixed group `K_θ = G(F_∞)^θ` is the associated maximal compact subgroup (see
 ALS.0.3). The statement assumes: `H` connected linear algebraic group
 over `ℝ` (reductive for existence); `G` connected reductive over a number field `F`. Rational
-and restriction-of-scalars existence uses AdelicAlgebraicGroups AA.3.7 and the comparison below;
+and restriction-of-scalars existence uses AdelicAlgebraicGroups §3.7 and the comparison below;
 existence over arbitrary real groups is owned here. ([Mil17, §1,
 definition (9), p. 15]; [Mil17, §1, Theorem 1.16, p. 15]; [Mil17, §1, Example 1.17(a)–(c), p. 15])
 
 The API: `IsCartanInvolution` — The predicate on an involution `θ` of `G_ℝ`: the
 twisted real form `G^(θ)(ℝ)` is compact; `IsCartanInvolution.exists` — Every
 connected reductive group over `ℝ` has a Cartan involution (Satake; Milne Theorem 1.16),
-with the rational case obtained from AA.3.7;
+with the rational case obtained from AdelicAlgebraicGroups §3.7;
 `IsCartanInvolution.conj` — Any two Cartan involutions `θ, θ′` of `G` differ by `ad(g)`
 for some `g ∈ G(ℝ): θ′ = ad(g) ∘ θ ∘ ad(g)⁻¹`; LocallySymmetric.IsCartanInvolution.transposeInverse
 — If `G ⊂ GL_n` is stable under `g ↦ gᵗ`, then `g ↦ (gᵗ)⁻¹` restricts to a Cartan involution of `G`;
@@ -836,7 +836,7 @@ and `IsCartanInvolution.conj` states conjugacy by a real point. The latter uses 
 `CommHopfAlgCat.innerConjugationIso`, retaining the contravariance of coordinate pullback.
 
 *Needs:* Mathlib `Matrix.GeneralLinearGroup`; RepresentationTheory/LieGroups, Layer 9;
-AdelicAlgebraicGroups AA.3.7 (rational inverse-adjoint data and existence).
+AdelicAlgebraicGroups §3.7 (rational inverse-adjoint data and existence).
 
 **Checks.**
 
@@ -853,18 +853,18 @@ AdelicAlgebraicGroups AA.3.7 (rational inverse-adjoint data and existence).
 For a connected reductive `ℚ`-group `𝐆` and a specified real algebraic involution `θ` of `𝐆_ℝ`,
 prove that `IsCartanInvolution θ` holds exactly when there are a faithful rational matrix
 representation `ρ` and a positive definite real symmetric form `b` satisfying
-`ρ(θ(g)) = b⁻¹ρ(g⁻¹)ᵀb` on every real coefficient algebra, the datum of AA.3.7. Forward from the
+`ρ(θ(g)) = b⁻¹ρ(g⁻¹)ᵀb` on every real coefficient algebra, the datum of AdelicAlgebraicGroups §3.7. Forward from the
 inverse-adjoint equation, the twisted real points embed as a closed subgroup of `U(b)`, hence are
 compact. Conversely, apply the transpose-stable realization to a faithful rational representation
 base changed to `ℝ`; conjugacy of Cartan involutions transports its positive form to the specified
 `θ`. The comparison preserves `θ` itself and identifies both compact subgroups with the literal
 `Fix(θ)`, including all components. It preserves `A_𝐆`, `A_∞` and `𝔞_G`; `θ` acts by inversion on
-the split central torus. Apply AA.3.7 to `Res_{F/ℚ}G` for number-field existence. The Lie adapter
+the split central torus. Apply AdelicAlgebraicGroups §3.7 to `Res_{F/ℚ}G` for number-field existence. The Lie adapter
 ALS.0.2 and the horospherical coordinates of ALS.2.1 consume this same datum.
-([Mil17, §1, Theorem 1.16 and Example 1.17(b)–(c), p. 15]; AdelicAlgebraicGroups AA.3.7)
+([Mil17, §1, Theorem 1.16 and Example 1.17(b)–(c), p. 15]; AdelicAlgebraicGroups §3.7)
 
-*Needs:* the predicate and conjugacy API above; AdelicAlgebraicGroups AA.3.7. This bridge is owned
-here; rational inverse-adjoint existence is owned by AA.3.7.
+*Needs:* the predicate and conjugacy API above; AdelicAlgebraicGroups §3.7. This bridge is owned
+here; rational inverse-adjoint existence is owned by AdelicAlgebraicGroups §3.7.
 
 **Checks.**
 
@@ -873,7 +873,7 @@ here; rational inverse-adjoint existence is owned by AA.3.7.
   twist is `U(2)`.
 - For the split central `G_m`, `θ(a) = a⁻¹`, the fixed compact is `{±1}`, and the positive real
   component lies in `exp(𝔭)`; identity has noncompact twist and satisfies neither presentation.
-- For `SL₂` and the upper Borel, the AA.3.7 datum with `b = 1` gives `SO(2)` in both the imported
+- For `SL₂` and the upper Borel, the AdelicAlgebraicGroups §3.7 datum with `b = 1` gives `SO(2)` in both the imported
   Siegel coordinates and the symmetric-space basepoint. ALS.2.1 uses its `θ`-stable Levi; changing
   to a conjugate compact requires transporting the whole datum and coordinates together.
 
@@ -883,7 +883,7 @@ Prove LocallySymmetric.realPoints_cartanDatum. Let `G` be connected reductive ov
 `F` and `𝐆 = Res_{F/ℚ} G` (AdelicAlgebraicGroups §1.4). Then `G(F_∞) = 𝐆(ℝ) = ∏_{v|∞} G(F_v)` is a
 real Lie group with finitely many connected components whose Lie algebra is `𝔤 = Lie(𝐆) ⊗_ℚ ℝ`
 (ALS.F.1). For the specified Cartan involution `θ` of
-`𝐆_ℝ`, identified with the AA.3.7 datum by ALS.0.1, the differential `dθ` is
+`𝐆_ℝ`, identified with the AdelicAlgebraicGroups §3.7 datum by ALS.0.1, the differential `dθ` is
 an involution of `𝔤`
 with eigenspace decomposition `𝔤 = 𝔨 ⊕ 𝔭`, the fixed group `K_θ = G(F_∞)^θ` has Lie algebra `𝔨`, and
 `(G(F_∞), K_θ, θ)` is a real reductive group in the sense of RepresentationTheory/LieGroups, Layer
@@ -1847,7 +1847,7 @@ subgroup of `𝐆` (equivalently an `F`-parabolic of `G`) with unipotent radical
 quotient `L_P = P/N_P`. Let `S_P` be the maximal `ℚ`-split central torus of the Levi quotient `L_P`,
 modulo the image of
 the maximal `ℚ`-split central torus of `𝐆` (equivalently the split-radical quotient `Rd(P)/(R_u(P)·Rd(𝐆))`
-in NT16's convention), and `A_P = S_P(ℝ)°`. At the basepoint use the AA.3.7 Cartan datum identified
+in NT16's convention), and `A_P = S_P(ℝ)°`. At the basepoint use the AdelicAlgebraicGroups §3.7 Cartan datum identified
 in ALS.0.1, with the same fixed compact as the imported Siegel coordinates; transport it by the
 action of `𝐆(ℝ)` at other points.
 For `x ∈ X^G` let `L′_x ⊂ P_ℝ` be the unique Levi subgroup
@@ -3269,8 +3269,9 @@ after [Kos61])
 *Needs:* ALS.F.5 (absolute cochains and base change);
 ALS.F.7 (algebraic weights);
 RepresentationTheory/LieHighestWeight,
-Layers 4, 5, 7 and 9 (highest weights, complete reducibility, the Casimir element and Weyl group
-combinatorics).
+Layers 7 and 9 (Weyl group combinatorics), and Tau Ceti's highest weights, complete reducibility
+and Casimir element (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`,
+`TauCeti.exists_isCompl_of_isKilling`, `TauCeti.casimirElement`).
 
 **Checks.**
 
@@ -4593,7 +4594,7 @@ action on level spaces, the covering property and fibre masses (§4.4) and Hecke
 correspondences with their degrees (§4.5), and its worked examples for `GL_1`, `GL_2` over `ℚ` and
 definite quaternion groups (§§5.1–5.3), which the checks above reuse; its level quotient
 `LevelMaps.LevelQuotient` is the carrier that `X_K` specializes, never reconstructed here.
-For rational groups, including `Res_{F/ℚ} G`, Cartan existence is supplied by AA.3.7; ALS.0.1
+For rational groups, including `Res_{F/ℚ} G`, Cartan existence is supplied by AdelicAlgebraicGroups §3.7; ALS.0.1
 compares its datum with the compact-twist predicate and ALS.0.2 adapts it to LieGroups. Adelic
 reduction theory uses its own datum without a dependency on arithmetic cohomology. Its Siegel
 coordinates and the symmetric space use the same involution and fixed compact subgroup.

@@ -1157,7 +1157,7 @@ not declared self-adjoint.
   both split to `X_1`; a construction that only split self-adjoint idempotents would still produce
   every object of the Karoubi envelope.
 
-*Needs:* 3.1–3.3; TemperleyLieb Layer 7; PivotalSpherical Layers 2–4; Subfactors 3.3 (`Q_n`); 1.3.
+*Needs:* 3.1–3.3; TemperleyLieb Layer 7; PivotalSpherical Layers 2–3 and Tau Ceti's Grothendieck based ring (`TauCeti.SplitK0`, `TauCeti.fusionCoeff`); Subfactors 3.3 (`Q_n`); 1.3.
 
 ### Examples
 

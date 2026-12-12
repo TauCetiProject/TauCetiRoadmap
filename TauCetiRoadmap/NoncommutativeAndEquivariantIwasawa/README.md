@@ -462,7 +462,7 @@ Export this compact balanced tensor, compact homology, derived coinvariants and 
 - For `K=ℤ_p` and trivial `O`, the augmentation resolution has differential `γ−1` and gives `H₀=H₁=O`. Taking the ordinary coinvariants of homology before deriving would lose `H₁`.
 - For the compact regular module `O[[K]]`, higher homology is zero and `H₀=O`; closed-subgroup Shapiro for the trivial subgroup gives this comparison.
 
-*Needs:* the pinned completed group algebra and compact-module action; §F.0’s balanced tensor; ProfiniteCohomology Layers 5–8, 10 for the discrete dual; PadicMeasuresIwasawaAlgebras §5.2 for exact compact inverse systems; DerivedModuleAlgebra §§0.2, 1.1.1, 1.T.1.
+*Needs:* the pinned completed group algebra and compact-module action; §F.0’s balanced tensor; ProfiniteCohomology Layers 5–8, 10 for the discrete dual; PadicMeasuresIwasawaAlgebras §5.2 for exact compact inverse systems; DerivedModuleAlgebra §§0.2 and 1.1.1; Tau Ceti's module towers (`TauCeti.ModuleTower`, `TauCeti.ComplexTower`).
 
 ### 0.13 Lazard exterior cohomology of uniform groups
 
@@ -1775,7 +1775,7 @@ The API is arithmeticContinuousCochains, its finite/compact/rational comparisons
 - For `G=ℤ_p²`, `H` the first factor and trivial discrete `A=ℤ`, which is not a filtered union of finite modules: `H¹(G,ℤ)=Hom_cont(G,ℤ)=0` and `H²(G,ℤ)=Hom_cont(G,ℚ/ℤ)=(ℚ_p/ℤ_p)²`. The spectral sequence has `E₂^(2,0)=H²(Q,ℤ)=ℚ_p/ℤ_p`, `E₂^(1,1)=0` and `E₂^(0,2)=H²(H,ℤ)^Q=ℚ_p/ℤ_p`, matching the abutment; a finite-coefficient prefix does not see this module.
 - For `Q=C₂` and trivial `𝔽₂` coefficients, derived quotient invariants have nonzero degree-one cohomology. Ordinary averaging cannot replace them, even when the quotient is finite; open finite-index transfer still retains its restriction/corestriction identities.
 
-*Needs:* IntegralIwasawaTheory §2.0 (shared finite arithmetic duality and compact-support carriers); ProfiniteCohomology Layers 5–12; ClassFieldTheory Layers 5, 10–13; DerivedModuleAlgebra §§0.2, 1.1, 1.1.1, 1.T.1, S.1 (module derived limits, Milnor maps and totalization spectral sequences); §F.2; PadicMeasuresIwasawaAlgebras §5.2.
+*Needs:* IntegralIwasawaTheory §2.0 (shared finite arithmetic duality and compact-support carriers); ProfiniteCohomology Layers 5–12; ClassFieldTheory Layers 5, 10–13; DerivedModuleAlgebra §§0.2, 1.1, 1.1.1, S.1 and Tau Ceti's module towers `TauCeti.ModuleTower` and `TauCeti.ComplexTower` (module derived limits, Milnor maps and totalization spectral sequences); §F.2; PadicMeasuresIwasawaAlgebras §5.2.
 
 ### F.4 Selmer mapping fibres, Iwasawa cochains and control
 
@@ -1806,7 +1806,7 @@ The API includes the three local-condition maps and their coefficient compatibil
 - For a non-CM cubic field of signature `(1,1)` only the logarithm-matrix criterion applies; the scalar regulator form is not asserted there.
 - Leopoldt’s defect is unchanged by a change of unit basis, and by replacing each local unit group with a finite-index principal-unit subgroup after tensoring with `ℚ_p`. A nontrivial linear relation among the localized fundamental units makes the defect positive and the regulator zero. This distinguishes the proposition from the automatic upper rank bound.
 
-*Needs:* IntegralIwasawaTheory §§2.2, 4.1, 10.0, 10.2 (Leopoldt, its logarithm-matrix and regulator criteria, and the generic local-condition fibre); TauCetiRoadmap.EllipticCurves Layer 7 (discrete Selmer structures, Selmer groups, Kummer maps); §F.3; §§0.3–0.4, 0.11, F.1–F.2; ProfiniteCohomology Layers 5–12; PadicMeasuresIwasawaAlgebras §§1.7, 5.1–5.2; ClassFieldTheory Layers 5, 10–13; DerivedModuleAlgebra §§0.2, 1.1.1, 1.T.1, 1.E.0; SchemeAndStackFoundations (finite étale descent); EtaleCohomologyFoundations (continuous étale coefficients).
+*Needs:* IntegralIwasawaTheory §§2.2, 4.1, 10.0, 10.2 (Leopoldt, its logarithm-matrix and regulator criteria, and the generic local-condition fibre); TauCetiRoadmap.EllipticCurves Layer 7 (discrete Selmer structures, Selmer groups, Kummer maps); §F.3; §§0.3–0.4, 0.11, F.1–F.2; ProfiniteCohomology Layers 5–12; PadicMeasuresIwasawaAlgebras §§1.7, 5.1–5.2; ClassFieldTheory Layers 5, 10–13; DerivedModuleAlgebra §§0.2, 1.1.1, 1.E.0 and Tau Ceti's module towers (`TauCeti.ModuleTower`, `TauCeti.ComplexTower`); SchemeAndStackFoundations (finite étale descent); EtaleCohomologyFoundations (continuous étale coefficients).
 
 ## Layer 4: Equivariant arithmetic complexes
 

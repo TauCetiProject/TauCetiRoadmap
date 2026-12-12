@@ -255,7 +255,7 @@ and connections; constructing them globally by partitions of unity has separate 
   as `Γ(∂_x) = 0`; the opposite convention `∇ = D − Γ` would give `e^{s}σ₀`.
 - On the trivial line bundle over `ℝ²` with `Γ = x dy`, the curvature formula gives `R(∂_x, ∂_y) = DΓ(∂_x)(∂_y) − DΓ(∂_y)(∂_x) = 1 − 0 = 1`: a connection with commuting coefficients is still curved, so the derivative terms cannot be dropped.
 
-*Needs:* Mathlib local connections, continuous multilinear maps, Banach ODE; SmoothBundlesConnections B3–B5 and the existing Tau Ceti curvature interfaces.
+*Needs:* Mathlib local connections, continuous multilinear maps, Banach ODE; SmoothBundlesConnections Layers 3–5 and the existing Tau Ceti curvature interfaces.
 
 ### 2.2 Regularity-graded pairings and strong inverses
 
