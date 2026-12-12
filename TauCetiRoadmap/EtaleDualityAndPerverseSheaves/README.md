@@ -18,7 +18,7 @@ Layer 0 holds the duality theorem, Layers 5 to 8 the other results above. Layer 
 
 Layer 0 extends finite-level duality and traces, and Layer 1 builds the higher cycle theory. Layer 2 supplies abstract hearts and the detailed perverse calculus. Layer 3 treats normalized ramified coefficients and comparison maps before Layer 4 applies them to stronger Lefschetz and blow-up statements. Layer 5 adds perverse weights and decomposition, using the imported Weil II theory. Layers 6 and 7 construct trace classes and identify local terms by contraction or normal cones; §7.6 computes Lefschetz numbers of finite-order automorphisms on compactly supported cohomology. Layer 8 isolates the linear algebra exported to functional equations. In each subsection, the named API records the intended interface, and the Checks distinguish the definition from plausible incorrect alternatives. `Suggested.lean` records only signatures expressible using the pinned carriers; the geometric and enhanced constructions remain targets of this README.
 
-`Suggested.lean` states the theorems on coefficient duality, abelian hearts, finite-length splitting, signs of similitudes and graded Frobenius reciprocity expressible using the pinned carriers.
+`Suggested.lean` states the theorems on abelian hearts, finite-length splitting, signs of similitudes and graded Frobenius reciprocity expressible using the pinned carriers.
 
 ## Conventions
 
@@ -48,7 +48,9 @@ coefficient rings.
 
 Work with the following additional hypotheses. `O` a discrete valuation ring; `n ≥ 1`.
 
-Name the resulting statement selfInjectiveCoefficients. In `Suggested.lean`, `uniformizerQuotient_selfInjective` states self-injectivity for arbitrary DVR quotients and `finiteModule_eval_bijective` states the general evaluation theorem.
+Name the resulting statement selfInjectiveCoefficients.
+
+*In Tau Ceti:* `Module.Injective.quotient_self`, `TauCeti.quotientMaximalIdealPow_injective`, `Module.IsReflexive.of_injective_of_finite`.
 
 A proof proceeds as follows.
 
@@ -7640,6 +7642,8 @@ factor `c`; no semisimplicity of `φ`.
 
 Name the resulting statement formSimilitudeDeterminant. In `Suggested.lean`, `form_similitude_det_alt` states the alternating determinant and even self-paired multiplicities, and `form_similitude_det_symm` states the symmetric multiplicity parity and both determinant signs. Both use scalar extension to an algebraically closed field and a chosen square root `s` of the multiplier.
 
+*In Tau Ceti:* (a) `LinearMap.det_mul_det_eq_of_compl₁₂_eq_smul`; (b) `LinearMap.BilinForm.IsAlt.even_finrank`, `LinearMap.BilinForm.even_finrank_maxGenEigenspace_of_isAlt_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.det_eq_pow_of_isAlt_of_compl₁₂_self_eq_smul`; (c) `LinearMap.BilinForm.even_finrank_sub_finrank_maxGenEigenspace_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.algebraMap_det_eq_neg_one_pow_mul_pow_of_compl₁₂_self_eq_smul`, `LinearMap.BilinForm.det_eq_neg_one_pow_finrank_sub_mul_pow_of_compl₁₂_self_eq_smul`.
+
 A proof proceeds as follows.
 
 Use the primary-space decomposition and perfect pairings `V_α × V_(c/α)` supplied by DeligneWeightsAndPurity
@@ -7703,6 +7707,8 @@ The interface consists of the following maps and identities.
 
 - The datum of a smooth proper `X₀` of pure dimension `d` over `𝔽_q` (§§0.3–0.7), with `E = ℚ_ℓ`.
 
+*In Tau Ceti:* `TauCeti.GradedFrobeniusDuality`, `TauCeti.gradedEulerChar`, `TauCeti.gradedDelta`, `TauCeti.GradedFrobeniusDuality.finrank_eq`, `TauCeti.GradedFrobeniusDuality.pairing_self_comm`.
+
 A proof proceeds as follows.
 
 The data are linear algebra; the main instance is built from §§0.3–0.7's Poincaré duality: for `X₀` smooth
@@ -7752,6 +7758,8 @@ an integer because `b_d` is even. For even `d` use `(d/2)·b_d`; writing `d·(b_
 odd.
 
 Name the resulting statement `poincareReciprocityExport`. In `Suggested.lean`, `poincareReciprocityExport` states polynomial reciprocity in the rational-function field, complementary determinant products, both middle-degree sign formulas, `Δ² = q^{dχ}` and evenness of `dχ`. Its definitions `gradedEulerChar` and `gradedDelta` take the finite sum and alternating unit-group product over the integer interval `0 ≤ i ≤ 2d`. Give these numerical expressions invariance under degreewise linear equivalence, additivity of the Euler sum and multiplicativity of the determinant product under direct sums. The definition `frobPoly` is the reversed characteristic polynomial of an automorphism. The statement retains the specified perfect pairings, Koszul sign and multiplier without a semisimplicity assumption.
+
+*In Tau Ceti:* (a) `TauCeti.GradedFrobeniusDuality.finrank_eq`; (b) `TauCeti.GradedFrobeniusDuality.C_det_mul_reverse_charpoly`; (c) `TauCeti.GradedFrobeniusDuality.det_mul_det`; in (d), the evenness of `b_d` for odd `d`, `TauCeti.GradedFrobeniusDuality.even_finrank_self`; (e) `TauCeti.GradedFrobeniusDuality.gradedDelta_sq`, `TauCeti.GradedFrobeniusDuality.even_mul_gradedEulerChar`; the invariance and multiplicativity of `Δ` and the additivity of `χ`, `TauCeti.gradedDelta_conj`, `TauCeti.gradedDelta_prodCongr`, `TauCeti.gradedEulerChar_add`.
 
 A proof proceeds as follows.
 
