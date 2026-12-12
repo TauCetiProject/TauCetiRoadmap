@@ -2710,6 +2710,29 @@ separately, and retain its full multi-intertwiner analytic endpoint. Selected
 source producer bodies do not certify their complete native closure or the
 canonical transported proofs.
 
+
+For the maintained Nice producer, record the scalar normalization in the
+actual assembly, rather than identifying its raw A-cycle eigenvalue with the
+final transfer eigenvalue. With the same `F`, `H : OrdinaryFourPointInput F`,
+family `D`, labels a,b, vacuum label v₀, transfer choice c and specified
+transfer scalars β, `vacuumChannelTransport_of_inputs` constructs an A-cycle
+scalar Ω_A with Ω_A(v₀)≠0 and a reversed-pair conjugation scalar μ≠0. Its
+output is
+
+`Ω_final(x)=exp(2πi·h_b)·Ω_A(x)/μ`,
+
+and satisfies `Σ_y S_xy·B_yz=Ω_final(x)·S_xz` for every x,z. Compare
+`IsTransferScalar F H c β`, the chosen retraction/section and the actual
+A/B-cycle functions with the canonical block space. Retain the phase,
+nonzero denominator and common normalization through the transfer-matrix
+and zigzag comparisons; do not equate Ω_A, Ω_final or a separately
+normalized abstract eigenvalue without proving the intervening scalar
+identity. The theorem retains Nice, ZhuModularityAnalytic, irredundancy,
+completeness and the specified vacuum-module equivalence. Its four named
+inputs are discharged by HuangRigidG1, while `H` and the source-to-canonical
+analytic, fusion-choice and associator comparisons remain explicit
+suppliers. This adds no premise of already-established rigidity or Verlinde.
+
 The maintained conditional implication from vacuum-channel transport to
 fusion eigenvalues, and its equivalence with fusion eigenvalues plus
 nonzero zigzag, are comparison tools. They are not an independent producer
