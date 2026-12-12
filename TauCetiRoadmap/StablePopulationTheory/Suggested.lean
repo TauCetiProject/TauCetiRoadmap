@@ -38,8 +38,9 @@ theorem existsUnique_eulerLotka_root {k : ℕ → ℝ} (hk : ∀ s, 0 ≤ k s) (
     ∃! ρ : ℝ, 0 < ρ ∧ HasSum (fun s => k s * (ρ ^ s)⁻¹) 1 := by
   sorry
 
-/-- 1.2 The Euler–Lotka root and the net reproductive number `R₀ = ∑ k s` lie on the same side
-of one, and when some age `s ≥ 2` is fertile the root lies strictly between one and `R₀`. -/
+/-- 1.2 For a summable net maternity, the Euler–Lotka root and the net reproductive number
+`R₀ = ∑ k s` lie on the same side of one, and when some age `s ≥ 2` is fertile and `R₀ ≠ 1` the
+root lies strictly between one and `R₀`. -/
 theorem eulerLotka_root_compare {k : ℕ → ℝ} (hk : ∀ s, 0 ≤ k s) (hk0 : k 0 = 0)
     (hR : Summable k) {ρ : ℝ} (hρ : 0 < ρ) (hEL : HasSum (fun s => k s * (ρ ^ s)⁻¹) 1) :
     (1 < ρ ↔ 1 < ∑' s, k s) ∧ (ρ = 1 ↔ ∑' s, k s = 1) ∧
@@ -83,8 +84,9 @@ theorem tendsto_renewalSeq {p : ℕ → ℝ} (hp : ∀ s, 0 ≤ p s) (hp0 : p 0 
 /-- 2.2 The **discrete Lotka theorem**. Let `b` solve the renewal equation
 `b t = g t + ∑_{1 ≤ s ≤ t} k s * b (t - s)`, let `ρ > 0` be an Euler–Lotka root, `d` the gcd of
 the fertile ages, `μ = ∑ s k s ρ⁻ˢ ∈ (0, ∞]` and `r = 1 / μ` (zero for `μ = ∞`). If
-`∑ g j ρ⁻ʲ` converges, then `ρ⁻ᵗ b t` is asymptotic to `d r ∑_{j ≤ t, d ∣ t - j} g j ρ⁻ʲ`, and
-for `d = 1` it converges to `r ∑ g j ρ⁻ʲ`. -/
+`∑ g j ρ⁻ʲ` converges absolutely (in `ℝ`, the same as `Summable`), then `ρ⁻ᵗ b t` is
+asymptotic to `d r ∑_{j ≤ t, d ∣ t - j} g j ρ⁻ʲ`, and for `d = 1` it converges to
+`r ∑ g j ρ⁻ʲ`. -/
 theorem tendsto_lotka {k g b : ℕ → ℝ} (hk : ∀ s, 0 ≤ k s) (hk0 : k 0 = 0) {ρ : ℝ}
     (hρ : 0 < ρ) (hEL : HasSum (fun s => k s * (ρ ^ s)⁻¹) 1)
     (hg : Summable (fun j => g j * (ρ ^ j)⁻¹))
@@ -151,10 +153,11 @@ future daughters of an individual now in class `i`,
 def reproductiveValue (n : ℕ) (f s : ℕ → ℝ) (ρ : ℝ) (i : ℕ) : ℝ :=
   ∑ j ∈ Finset.Ico i n, f j * (∏ m ∈ Finset.Ico i j, s m) * (ρ ^ (j - i + 1))⁻¹
 
-/-- 3.3 At an Euler–Lotka root `ρ > 0` the reproductive value is a left eigenvector of the Leslie
-matrix for `ρ` with `v 0 = 1`; its pairing with the stable vector `ℓ i ρ⁻ⁱ` is the mean age of
-childbearing discounted at the rate `ρ`; and the total reproductive value of every population
-grows exactly by the factor `ρ` per step. -/
+/-- 3.3 At a real root `ρ` of the Euler–Lotka equation the reproductive value is a left
+eigenvector of the Leslie matrix for `ρ` with `v 0 = 1`; its pairing with the stable vector
+`ℓ i ρ⁻ⁱ` is `∑ (a + 1) f a ℓ a ρ^(-(a + 1))`, the mean age of childbearing discounted at the rate
+`ρ` when the rates are nonnegative and `ρ > 0`; and the total reproductive value of every
+population grows exactly by the factor `ρ` per step. -/
 theorem reproductiveValue_vecMul_leslie {n : ℕ} (f s : ℕ → ℝ) {ρ : ℝ}
     (hEL : ∑ a ∈ Finset.range n, f a * survivorship s a * (ρ ^ (a + 1))⁻¹ = 1) :
     (fun i : Fin n => reproductiveValue n f s ρ i) ᵥ* leslie n f s =

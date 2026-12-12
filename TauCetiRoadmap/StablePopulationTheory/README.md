@@ -10,14 +10,15 @@ to the individuals present at time zero.
 The headline theorems are these.
 
 - *The Euler–Lotka root.* The equation has at most one positive root `ρ`, and one whenever its
-  left side converges to a value at least one at some positive point. `ρ` and the net reproductive
-  number `R₀ = ∑ k(s)` lie on the same side of one. Every complex root has modulus at most `ρ`, and
-  the roots of modulus `ρ` are exactly the `z` with `zᵈ = ρᵈ`, where `d` is the gcd of the fertile
-  ages.
-- *Lotka's theorem in discrete time.* If `∑ g(j) ρ⁻ʲ` converges, then `ρ⁻ᵗ b(t)` differs from
-  `(d/μ) ∑_{j ≤ t, d | t − j} g(j) ρ⁻ʲ` by a term tending to zero, where `μ = ∑ s k(s) ρ⁻ˢ` is the
-  mean age of childbearing discounted at the rate `ρ` (the term is zero for `μ = ∞`). For `d = 1`,
-  `ρ⁻ᵗ b(t) → ∑ g(j) ρ⁻ʲ / μ`. The route goes through the renewal theorem for renewal sequences.
+  left side converges to a value at least one at some positive point. When `∑ k(s)` converges, `ρ`
+  and the net reproductive number `R₀ = ∑ k(s)` lie on the same side of one. Every complex root
+  has modulus at most `ρ`, and the roots of modulus `ρ` are exactly the `z` with `zᵈ = ρᵈ`, where
+  `d` is the gcd of the fertile ages.
+- *Lotka's theorem in discrete time.* If `∑ g(j) ρ⁻ʲ` converges absolutely, then `ρ⁻ᵗ b(t)`
+  differs from `(d/μ) ∑_{j ≤ t, d | t − j} g(j) ρ⁻ʲ` by a term tending to zero, where
+  `μ = ∑ s k(s) ρ⁻ˢ` is the mean age of childbearing discounted at the rate `ρ` (the term is zero
+  for `μ = ∞`). For `d = 1`, `ρ⁻ᵗ b(t) → ∑ g(j) ρ⁻ʲ / μ`. The route goes through the renewal
+  theorem for renewal sequences.
 - *Leslie matrices.* Every Leslie matrix has characteristic polynomial
   `Xⁿ − ∑ f_a ℓ_a X^(n−1−a)`, with `ℓ` the survivorship. Let the fertilities and survival
   probabilities be nonnegative and let `ρ > 0` be the Euler–Lotka root of the matrix, which exists
@@ -29,17 +30,17 @@ The headline theorems are these.
   (reproductive value of the initial state)/`μ`. With positive survival probabilities and a fertile
   last class the matrix is irreducible of period `d`, so it is primitive exactly when `d = 1`.
 
-The roadmap builds on MarkovChainsAndRenewal (the lattice renewal theorem for renewal measures)
-and PeriodicNonnegativeMatrices (the period of a nonnegative matrix and primitivity), and on Tau
-Ceti's renewal measures. Layer 1 studies the Euler–Lotka equation for a single sequence. Layer 2
-proves the renewal theorem for sequences and Lotka's theorem. Layer 3 applies both to Leslie
-matrices.
+The roadmap builds on Tau Ceti's renewal measures and its lattice renewal theorem, and on
+PeriodicNonnegativeMatrices (the period of a nonnegative matrix and primitivity). Layer 1 studies
+the Euler–Lotka equation for a single sequence. Layer 2 proves the renewal theorem for sequences
+and Lotka's theorem. Layer 3 applies both to Leslie matrices.
 
 ## Conventions
 
 - **Ages and maternities.** Ages are natural numbers. A net maternity is `k : ℕ → ℝ` with
   `k 0 = 0` and `k s ≥ 0`. Its fertile ages are the `s` with `k s > 0`, and `d` is their gcd,
-  Mathlib's `Nat.setGcd {s | 0 < k s}`. The net reproductive number is `R₀ = ∑' s, k s`.
+  Mathlib's `Nat.setGcd {s | 0 < k s}`. The net reproductive number is `R₀ = ∑' s, k s`, used
+  only for summable `k`: the `tsum` of a non-summable family is `0`.
 - **Roots.** A real or complex `z` is a root of the Euler–Lotka equation when
   `HasSum (fun s => k s * (z ^ s)⁻¹) 1`. The convergence is part of the definition, so the value
   `0` that Lean gives to the `tsum` of a non-summable family plays no role.
@@ -64,17 +65,20 @@ matrices.
 
 ## Layer 1: The discrete Euler–Lotka equation
 
-Throughout, `k` is a net maternity (Conventions) and `F(z) = ∑ k(s) z⁻ˢ` for real `z > 0` where
-the series converges. The set `D` of `z > 0` where it converges contains every `z' ≥ z` when it
-contains `z`, since the terms decrease in `z`. On `D` the function `F` is strictly decreasing as
-soon as `k` is not zero, because some fertile age `s ≥ 1` has a strictly decreasing term (Mathlib
-`hasSum_lt`).
+Throughout, `k` is a net maternity (Conventions), `D` is the set of real `z > 0` where the series
+`∑ k(s) z⁻ˢ` converges, and `F(z) = ∑ k(s) z⁻ˢ` for `z ∈ D`.
 
 ### 1.1 Existence and uniqueness of the root
 
 `existsUnique_eulerLotka_root`: if `k s ≥ 0`, `k 0 = 0`, and `F(z) ≥ 1` for some `z ∈ D`, then the
 Euler–Lotka equation has exactly one positive root `ρ` (BDM, §2.1, p. 5, the paragraph after
 (2.4)).
+
+Two facts on `F`, proved first, serve 1.2 and 1.3 as well.
+
+- `D` contains every `z' ≥ z` when it contains `z`, since the terms decrease in `z`.
+- On `D` the function `F` is strictly decreasing as soon as `k` is not zero, because some fertile
+  age `s ≥ 1` has a strictly decreasing term (Mathlib `hasSum_lt`).
 
 Route (proved here). Since `F(z) ≥ 1 > 0`, `k` is not zero and `F` is strictly decreasing on `D`;
 two roots in `D` would have equal values, so there is at most one. On `[z, ∞)` the series
@@ -113,8 +117,12 @@ Route (proved here). `1 ∈ D` with `F(1) = R₀`, and `F` is strictly decreasin
 - `k(1) = 1`, `k(2) = 2`: `R₀ = 3` and `1 < ρ = 2 < 3`.
 - With `k(1) = c > 0` the only fertile age, `ρ = c = R₀`; this is why the strict inequalities need
   a fertile age `s ≥ 2`.
+- `k(2) = 1` and `k(s) = 0` otherwise: `ρ = R₀ = 1`, so a fertile age `s ≥ 2` alone does not make
+  the comparison strict; `R₀ ≠ 1` is needed as well.
+- Summability is needed: for `k(s) = 1` at every `s ≥ 1`, `∑ 2⁻ˢ = 1`, so `ρ = 2 > 1`, while the
+  `tsum` defining `R₀` is `0`.
 
-*Needs:* the facts on `F` stated at the head of this layer; Mathlib `hasSum_lt`.
+*Needs:* §1.1; Mathlib `hasSum_lt`.
 
 ### 1.3 The complex roots
 
@@ -141,8 +149,9 @@ the other terms vanish, so the complex series is the real series for `ρ`, with 
 - `k 0 = 0` is needed: for `k 0 = 1` and `k s = 0` otherwise, `d = Nat.setGcd {0} = 0`, and every
   complex `z`, of any modulus, is a root.
 
-*Needs:* Mathlib `norm_tsum_le_tsum_norm`, `hasSum_zero_iff_of_nonneg`, `Nat.span_singleton_setGcd`,
-`Submodule.mem_span_image_iff_exists_fun`, `Nat.setGcd_dvd_of_mem`, `Nat.setGcd_eq_zero_iff`.
+*Needs:* §1.1; Mathlib `norm_tsum_le_tsum_norm`, `hasSum_zero_iff_of_nonneg`,
+`Nat.span_singleton_setGcd`, `Submodule.mem_span_image_iff_exists_fun`, `Nat.setGcd_dvd_of_mem`,
+`Nat.setGcd_eq_zero_iff`.
 
 ### Examples
 
@@ -151,8 +160,7 @@ and `k(s) = 1/(2 s² 2ˢ)` (no root).
 
 ### Dependencies
 
-1.1, 1.2 and 1.3 use only the facts on `F` stated at the head of the layer and the Mathlib
-declarations named in their *Needs:* lines.
+1.1 uses no other target. 1.2 and 1.3 use 1.1.
 
 ## Layer 2: Renewal sequences and Lotka's theorem
 
@@ -165,31 +173,26 @@ Define `renewalSeq` (Conventions). Prove `tendsto_renewalSeq`: let `p s ≥ 0`, 
 process with lattice span `d` and mean `μ`, the renewal measure of `{nd}` tends to `d/μ`, read as
 zero for `μ = ∞`; and p. 65 for `λλ_d`, `d` times counting measure on `dℤ`).
 
-Route (proved here, from MarkovChainsAndRenewal §5.3). The bounds and the vanishing follow by
-strong induction on `n` from `u (n + 1) = ∑_{1 ≤ s ≤ n + 1} p s * u (n + 1 − s)`, a combination
+Route (proved here, from Tau Ceti's lattice renewal theorem). The bounds and the vanishing follow
+by strong induction on `n` from `u (n + 1) = ∑_{1 ≤ s ≤ n + 1} p s * u (n + 1 − s)`, a combination
 of earlier values with nonnegative weights summing to at most one, in which a fertile `s` is a
 multiple of `d`. For the limit, let `F = ∑_s p(s) δ_s`, a probability measure on `ℝ≥0`, and let
 `U` be its renewal measure (`MeasureTheory.Measure.renewalMeasure`).
 
-1. Every convolution power of `F` is carried by `ℕ`, so `U` is too.
-2. `U({m}) = u(m)` for every `m ∈ ℕ`, by strong induction from Tau Ceti's
+1. `U({m}) = u(m)` for every `m ∈ ℕ`, by strong induction from Tau Ceti's
    `MeasureTheory.Measure.renewalMeasure_eq_dirac_add_conv`, `U = δ₀ + F ∗ U`. Indeed
    `F ∗ U = ∑_s p(s) (δ_s ∗ U)` and `δ_s ∗ U` is `U` translated by `s` (Tau Ceti
    `MeasureTheory.Measure.conv_sum`; Mathlib `MeasureTheory.Measure.conv_comm`,
    `MeasureTheory.Measure.conv_smul_left`, `MeasureTheory.Measure.dirac_conv`), so
    `(F ∗ U)({m}) = ∑_{1 ≤ s ≤ m} p(s) U({m − s})`: no point `x + y = m` with `y ≥ 0` has `x > m`,
    and `F({0}) = 0`.
-3. By `MeasureTheory.Measure.renewalMeasure_Iic`, `U([0, t]) = 1 + m(t)`, finite by
-   `MeasureTheory.Measure.renewalMeasure_Iic_lt_top` since `F({0}) = 0 < 1`, so
-   `m(d(n + 1)) − m(dn) = U((dn, d(n + 1)]) = u(d(n + 1))`, the other integers of that interval
-   not being multiples of `d`.
-4. `d` is a span of `F` in the sense of `IsLatticeSpan`, and it is the largest one. If `b` is a
-   span, every fertile `s` is `n_s b`, and `d = ∑ cᵢ sᵢ` with integers `cᵢ`
-   (`Nat.span_singleton_setGcd`) is a positive integer multiple of `b`, so `b ≤ d`.
-5. `∫⁻ x ∂F = ∑ s p(s) = μ`.
+2. `F` is carried by `ℕ`, so `1` is a span of `F` (`MeasureTheory.Measure.IsLatticeSpan`), and
+   `F({0}ᶜ) = 1 ≠ 0`. Since `F({n}) > 0` exactly when `p(n) > 0`, and `p(0) = 0`, Tau Ceti's
+   `MeasureTheory.Measure.IsLatticeSpan.isGreatest_setGcd_mul` makes `d` the greatest span of `F`.
+3. `∫⁻ x ∂F = ∑ s p(s) = μ`.
 
-MarkovChainsAndRenewal's `tendsto_renewalFunction_lattice`, applied with the span `d`, now gives
-`u(d(n + 1)) → d · (μ⁻¹).toReal`.
+Tau Ceti's `MeasureTheory.Measure.IsLatticeSpan.tendsto_renewalMeasure_real_mul`, applied with the
+greatest span `d`, gives `U({dn}) → d · (μ⁻¹).toReal` in `ℝ`, and `U({dn}) = u(dn)` by step 1.
 
 **Checks.**
 - `p(1) = p(2) = 1/2`: `u = 1, 1/2, 3/4, 5/8, 11/16, …`, which is `2/3 + (1/3)(−1/2)ⁿ`, and
@@ -199,20 +202,20 @@ MarkovChainsAndRenewal's `tendsto_renewalFunction_lattice`, applied with the spa
 - `p 0 = 0` is needed: `p(0) = p(1) = 1/2` gives `u(n) = 2⁻ⁿ → 0`, while `d = Nat.setGcd {0, 1} = 1`
   and `μ = 1/2` give `d/μ = 2`.
 
-*Needs:* MarkovChainsAndRenewal `IsLatticeSpan`, `tendsto_renewalFunction_lattice` (§5.3); Tau Ceti
-`MeasureTheory.Measure.renewalMeasure`, `MeasureTheory.Measure.renewalFunction`,
-`MeasureTheory.Measure.renewalMeasure_eq_dirac_add_conv`,
-`MeasureTheory.Measure.renewalMeasure_Iic`, `MeasureTheory.Measure.renewalMeasure_Iic_lt_top`,
-`MeasureTheory.Measure.conv_sum`; Mathlib `Nat.span_singleton_setGcd`, `Nat.setGcd_dvd_of_mem`,
-`MeasureTheory.Measure.dirac`, `MeasureTheory.Measure.sum`, `MeasureTheory.Measure.conv_comm`,
-`MeasureTheory.Measure.conv_smul_left`, `MeasureTheory.Measure.dirac_conv`.
+*Needs:* Tau Ceti `MeasureTheory.Measure.renewalMeasure`,
+`MeasureTheory.Measure.renewalMeasure_eq_dirac_add_conv`, `MeasureTheory.Measure.conv_sum`,
+`MeasureTheory.Measure.IsLatticeSpan`, `MeasureTheory.Measure.IsLatticeSpan.isGreatest_setGcd_mul`,
+`MeasureTheory.Measure.IsLatticeSpan.tendsto_renewalMeasure_real_mul`; Mathlib
+`Nat.setGcd_dvd_of_mem`, `MeasureTheory.Measure.dirac`, `MeasureTheory.Measure.sum`,
+`MeasureTheory.Measure.conv_comm`, `MeasureTheory.Measure.conv_smul_left`,
+`MeasureTheory.Measure.dirac_conv`.
 
 ### 2.2 The discrete Lotka theorem
 
 `tendsto_lotka`: let `k s ≥ 0`, `k 0 = 0`, `ρ > 0` a root of the Euler–Lotka equation, `d` the
 gcd of the fertile ages, `μ = ∑ s k(s) ρ⁻ˢ` and `r = (μ⁻¹).toReal`. Let `g` be real with
-`∑ g(j) ρ⁻ʲ` convergent, and let `b` solve `b(t) = g(t) + ∑_{1 ≤ s ≤ t} k(s) b(t − s)` for every
-`t`. Then
+`∑ g(j) ρ⁻ʲ` absolutely convergent, and let `b` solve
+`b(t) = g(t) + ∑_{1 ≤ s ≤ t} k(s) b(t − s)` for every `t`. Then
 
 ```text
 ρ⁻ᵗ b(t) − d r ∑_{j ≤ t, d | t − j} g(j) ρ⁻ʲ → 0,
@@ -230,7 +233,8 @@ recursion of `u` shows this, and strong induction on `t` then gives
 `∑_j 1{j ≤ t} γ(j) (u(t − j) − d r 1{d | t − j})`. For fixed `j` the factor tends to zero as
 `t → ∞`, by 2.1: it is `0` when `d ∤ t − j`, and `u(dm) − dr → 0` otherwise. It is bounded by
 `2 |γ(j)|`, since `0 ≤ u ≤ 1` and `d r ≤ 1` as a limit of values of `u`. The series `∑ |γ(j)|`
-converges because summability in `ℝ` is absolute. Dominated convergence for series
+converges by hypothesis; in `ℝ` a summable family is absolutely summable (`Summable.abs`), so the
+hypothesis can be stated as summability. Dominated convergence for series
 (`tendsto_tsum_of_dominated_convergence`) gives the limit zero. For `d = 1` the subtracted term is
 `r ∑_{j ≤ t} γ(j) → r ∑ γ(j)`.
 
@@ -243,7 +247,7 @@ converges because summability in `ℝ` is absolute. Dominated convergence for se
   `∑_{j ≤ t, 2 | t − j} γ(j)` is `1` for even `t` and `0` for odd `t`: the difference is
   identically zero.
 
-*Needs:* 2.1; Mathlib `tendsto_tsum_of_dominated_convergence`, `Summable.abs`,
+*Needs:* §2.1; Mathlib `tendsto_tsum_of_dominated_convergence`, `Summable.abs`,
 `Finset.sum_comm`.
 
 ### Examples
@@ -253,18 +257,16 @@ maternities `k(1) = 1, k(2) = 2` and `k(2) = 4`.
 
 ### Dependencies
 
-2.1 uses MarkovChainsAndRenewal §5.3 and Tau Ceti's renewal measures. 2.2 uses 2.1.
+2.1 uses Tau Ceti's renewal measures and lattice renewal theorem. 2.2 uses 2.1.
 
 ## Layer 3: Leslie matrices
 
-Define `leslie`, `survivorship` and `leslieMaternity` (Conventions).
-
 ### 3.1 The characteristic polynomial
 
-`charpoly_leslie`: for every `n`, `f` and `s`,
-`charpoly (leslie n f s) = Xⁿ − ∑_{a < n} C (f a ℓ a) X^(n−1−a)`. So a nonzero complex `λ` is an
-eigenvalue exactly when `∑_{a < n} f a ℓ a λ^(−(a+1)) = 1`, the Euler–Lotka equation of the net
-maternity of `L` (BDM, Example 3.1, p. 15, for `n = 3`).
+Define `leslie`, `survivorship` and `leslieMaternity` (Conventions). Prove `charpoly_leslie`: for
+every `n`, `f` and `s`, `charpoly (leslie n f s) = Xⁿ − ∑_{a < n} C (f a ℓ a) X^(n−1−a)`. So a
+nonzero complex `λ` is an eigenvalue exactly when `∑_{a < n} f a ℓ a λ^(−(a+1)) = 1`, the
+Euler–Lotka equation of the net maternity of `L` (BDM, Example 3.1, p. 15, for `n = 3`).
 
 Route (proved here). For `n = 0` both sides are `1`. Otherwise expand `det (X − L)` along row `0`
 (Mathlib's `Matrix.det_succ_row_zero`). Deleting row `0` and column `j` of `X − L` leaves a block
@@ -324,7 +326,7 @@ a root of `P` but not of `P′`, and its multiplicity is one (`Polynomial.rootMu
 - `ρ > 0` is needed: for `f = (0, 4)`, `s 0 = 1`, also `ρ = −2` solves the Euler–Lotka equation,
   and no eigenvalue has modulus `−2`, while `λ² = 4` has two solutions.
 
-*Needs:* 1.3, 3.1; Mathlib `Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.charpoly_map`,
+*Needs:* §1.3, §3.1; Mathlib `Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.charpoly_map`,
 `Polynomial.rootMultiplicity_pos`, `Polynomial.one_lt_rootMultiplicity_iff_isRoot`,
 `Polynomial.derivative`.
 
@@ -337,12 +339,14 @@ division by the survivorship, so zero survival probabilities are allowed. Prove
 
 - `v L = ρ v`;
 - `v 0 = 1`;
-- `v ⬝ w = ∑_{a < n} (a + 1) f a ℓ a ρ^(−(a+1))`, which is the `μ` of Layer 2 for the net maternity
-  of `L`;
+- `v ⬝ w = ∑_{a < n} (a + 1) f a ℓ a ρ^(−(a+1))`;
 - `v ⬝ Lᵗ x = ρᵗ (v ⬝ x)` for every `x` and `t`.
 
-(BDM, §3.1, (3.25)–(3.28), pp. 14–15, for the reproductive value as the left eigenvector and for
-the denominator of (3.28) as the discounted mean age of the parent of a newborn.)
+The pairing identity holds at every real root `ρ`. When moreover `f a ≥ 0` for `a < n`,
+`s a ≥ 0` for `a + 1 < n` and `ρ > 0`, the right side is the `μ` of Layer 2 for the net maternity
+of `L`, the mean age of childbearing discounted at the rate `ρ` (BDM, §3.1, (3.25)–(3.28),
+pp. 14–15, for the reproductive value as the left eigenvector and for the denominator of (3.28)
+as the discounted mean age of the parent of a newborn). Without them the two can differ.
 
 Route (proved here). `v 0 = 1` is the hypothesis, because `∏_{0 ≤ m < j} s m = ℓ j`. The `j`-th
 entry of `v L` is `v 0 f j + v (j+1) s j` for `j + 1 < n` and `v 0 f j` for `j = n − 1`. With
@@ -356,8 +360,11 @@ follows from the first by induction on `t`, with `Matrix.dotProduct_mulVec` and
 **Checks.**
 - `L = [[1, 2], [1, 0]]`, `ρ = 2`: `v = (1, 1)`, `v L = (2, 2) = 2v`, and
   `v ⬝ w = 1 + 1/2 = 3/2`, which is `1 · 1 · 1/2 + 2 · 2 · 1/4`, the `μ` of 2.2's first Check.
+- The same matrix at its other root `ρ = −1`: the discounted terms `f a ℓ a ρ^(−(a+1))` are `−1`
+  and `2`, so the pairing is `1 · (−1) + 2 · 2 = 3`, while the `ℝ≥0∞` sum defining the mean in
+  the Conventions, which applies `ENNReal.ofReal` to each term, gives `1 · 0 + 2 · 2 = 4`.
 
-*Needs:* Mathlib `Matrix.vecMul`, `Matrix.dotProduct_mulVec`, `Matrix.vecMul_vecMul`.
+*Needs:* §3.1; Mathlib `Matrix.vecMul`, `Matrix.dotProduct_mulVec`, `Matrix.vecMul_vecMul`.
 
 ### 3.4 The period of a Leslie matrix
 
@@ -384,10 +391,8 @@ period, and its §1.4, `isPrimitive_iff_period_eq_one`, gives the last statement
   positive entry leads into class `1`, so `L` is not irreducible and `L² = L` is not positive,
   although the gcd of the fertile ages is 1.
 
-*Needs:* PeriodicNonnegativeMatrices `period` (§1.1),
-`TauCetiRoadmap.PeriodicNonnegativeMatrices.period_eq_setGcd_cycleLengths` (§1.2),
-`isPrimitive_iff_period_eq_one` (§1.4); Mathlib `Matrix.IsIrreducible`, `Matrix.toQuiver`,
-`finRotate`.
+*Needs:* §3.1; PeriodicNonnegativeMatrices §§1.1, 1.2, 1.4; Mathlib `Matrix.IsIrreducible`,
+`Matrix.toQuiver`, `finRotate`.
 
 ### 3.5 The births of a Leslie population
 
@@ -418,7 +423,7 @@ coefficient of `x a` in `∑_t g(t) ρ⁻ᵗ` is `1 = v 0` for `a = 0` and
   `b = 1, 1, 3, 5, 11, …`, the births of 2.2's first Check. Here `g = (1, 0, 0, …)` and
   `∑ g(t) 2⁻ᵗ = 1 = v ⬝ x`.
 
-*Needs:* 3.3; Mathlib `Matrix.mulVec_mulVec`, `hasSum_sum_of_ne_finset_zero`.
+*Needs:* §3.1, §3.3; Mathlib `Matrix.mulVec_mulVec`, `hasSum_sum_of_ne_finset_zero`.
 
 ### 3.6 The asymptotics of every Leslie population
 
@@ -454,7 +459,7 @@ first statement. For `d = 1` it gives `ρ⁻ᵗ (Lᵗ x) i → w i (∑ g(j) ρ�
   `μ = 2`, `g = (1, 0, 0, …)` and `w = (1, 1/2)`, the periodic term is `(1, 0)` for even `t` and
   `(0, 1/2)` for odd `t`, so the difference is identically zero.
 
-*Needs:* 2.2, 3.5.
+*Needs:* §2.2, §3.5.
 
 ### Examples
 
@@ -464,14 +469,16 @@ matrices of size 4 of 3.4's Checks.
 
 ### Dependencies
 
-3.1 uses no other target. 3.2 uses 1.3 and 3.1. 3.3 uses no other target. 3.4 uses
-PeriodicNonnegativeMatrices §§1.1, 1.2, 1.4. 3.5 uses 3.3. 3.6 uses 2.2 and 3.5.
+3.1 uses no other target. 3.2 uses 1.3 and 3.1. 3.3 uses 3.1. 3.4 uses 3.1 and
+PeriodicNonnegativeMatrices §§1.1, 1.2, 1.4. 3.5 uses 3.1 and 3.3. 3.6 uses 2.2 and 3.5.
 
 ## Scope and ownership
 
 - **Strong ergodic theorem.** For a primitive Leslie matrix the case `d = 1` of 3.6 is an instance
   of the finite Perron–Frobenius convergence `B^t/ρ^t → v uᵀ/(u ⬝ v)` of ClassicalErgodicTheory
-  §8.6 item 1, with the eigenvectors of 3.2 and 3.3. That theorem is not restated here. Target 3.6
+  §8.6 item 1, with the eigenvectors of 3.2 and 3.3, which Tau Ceti proves as
+  `Matrix.IsPrimitive.tendsto_inv_pow_smul_pow` for strictly positive eigenvectors `u`, `v`. That
+  theorem is not restated here. Target 3.6
   covers every period and reducible Leslie matrices, which that theorem does not.
 - **Peripheral spectrum.** For an irreducible matrix of period at least two, the eigenvalues of
   maximal modulus and their simplicity are PeriodicNonnegativeMatrices §2.2. For an irreducible
@@ -482,8 +489,9 @@ PeriodicNonnegativeMatrices §§1.1, 1.2, 1.4. 3.5 uses 3.3. 3.6 uses 2.2 and 3.
   this gives the simplicity of `ρ`, one case of the last item of 3.2. It does not treat the other
   eigenvalues of maximal modulus of a reducible matrix, and 3.2 does not depend on it.
 - **Renewal theory.** The renewal measure, the renewal equation for measures on `[0, ∞)` and the
-  renewal theorems are owned by MarkovChainsAndRenewal and Tau Ceti. This roadmap uses the lattice
-  renewal theorem (§5.3) and states only the sequence form 2.1 that the Lotka theorem needs.
+  renewal theorems are owned by MarkovChainsAndRenewal and Tau Ceti. This roadmap uses Tau Ceti's
+  lattice renewal theorem, the content of MarkovChainsAndRenewal §5.3, and states only the
+  sequence form 2.1 that the Lotka theorem needs.
 - **Continuous time.** Lotka's renewal equation `B = G + B ∗ m` in continuous time is not treated.
   Its forcing is not monotone in general. MarkovChainsAndRenewal §6.3 states the key renewal
   theorem only for nonincreasing forcings, and a theorem for directly Riemann integrable forcings
@@ -550,27 +558,26 @@ generality stated here.
   `Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.dotProduct_mulVec`, `Matrix.vecMul_vecMul`,
   `Matrix.mulVec_mulVec`, `Matrix.IsIrreducible`, `Matrix.IsPrimitive`, `Matrix.toQuiver`.
 - `Polynomial.rootMultiplicity_pos` (for `p ≠ 0`, `0 < rootMultiplicity x p ↔ IsRoot p x`) and
-  `Polynomial.one_lt_rootMultiplicity_iff_isRoot` (over a field of characteristic zero, for
-  `p ≠ 0`, `1 < rootMultiplicity t p ↔ IsRoot p t ∧ IsRoot (derivative p) t`).
+  `Polynomial.one_lt_rootMultiplicity_iff_isRoot` (over a commutative ring, for `p ≠ 0`,
+  `1 < rootMultiplicity t p ↔ IsRoot p t ∧ IsRoot (derivative p) t`).
 - `hasSum_sum_of_ne_finset_zero`, `MeasureTheory.Measure.dirac`, `MeasureTheory.Measure.sum`.
 
 ### From Tau Ceti
 
-- `MeasureTheory.Measure.renewalMeasure μ = Measure.sum μ.convolutionPower` and
-  `MeasureTheory.Measure.renewalFunction μ t = (μ ∗ μ.renewalMeasure) (Iic t)`
+- `MeasureTheory.Measure.renewalMeasure μ = Measure.sum μ.convolutionPower`
   (`TauCeti/Probability/Renewal/Measure.lean`).
 - `MeasureTheory.Measure.renewalMeasure_eq_dirac_add_conv` (s-finite `μ`):
   `μ.renewalMeasure = dirac 0 + μ ∗ μ.renewalMeasure`.
-- `MeasureTheory.Measure.renewalMeasure_Iic` (s-finite `μ` on `ℝ≥0`):
-  `μ.renewalMeasure (Iic t) = 1 + μ.renewalFunction t`.
-
-### From TauCetiRoadmap.MarkovChainsAndRenewal
-
-- §5.3 `IsLatticeSpan μ a`: `0 < a` and `μ`-almost every point is a natural multiple of `a`.
-- §5.3 `tendsto_renewalFunction_lattice`: for a probability measure `μ` on `ℝ≥0` and a span `a` with
-  `b ≤ a` for every span `b`,
-  `(μ.renewalFunction (a * (n + 1))).toReal − (μ.renewalFunction (a * n)).toReal` tends to
-  `a * (∫⁻ x, (x : ℝ≥0∞) ∂μ)⁻¹.toReal`.
+- `MeasureTheory.Measure.conv_sum` (`TauCeti/MeasureTheory/Group/Convolution/Power.lean`):
+  `μ ∗ Measure.sum ν = Measure.sum (fun i ↦ μ ∗ ν i)` for countably many s-finite `ν i`.
+- `MeasureTheory.Measure.IsLatticeSpan μ a` for `μ` on `ℝ≥0`: `0 < a` and `μ`-almost every point is
+  a natural multiple of `a` (`TauCeti/Probability/Renewal/Lattice/Basic.lean`).
+- `MeasureTheory.Measure.IsLatticeSpan.isGreatest_setGcd_mul` (same file): if `a` is a span of `μ`
+  and `μ {0}ᶜ ≠ 0`, the greatest span is `Nat.setGcd {n | 0 < n ∧ 0 < μ {n * a}} * a`.
+- `MeasureTheory.Measure.IsLatticeSpan.tendsto_renewalMeasure_real_mul`
+  (`TauCeti/Probability/Renewal/Lattice/Blackwell.lean`): for a probability measure `F` on `ℝ≥0`
+  and its greatest span `a`, `F.renewalMeasure.real {n * a}` tends to
+  `a * ((∫⁻ t, (t : ℝ≥0∞) ∂F)⁻¹).toReal`.
 
 ### From TauCetiRoadmap.PeriodicNonnegativeMatrices
 
