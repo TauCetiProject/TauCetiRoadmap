@@ -179,6 +179,8 @@ import sys
 import textwrap
 import tomllib
 
+from roadmap_ids import Ids
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ROADMAP_DIR = "TauCetiRoadmap"
 COMPLETED_DIR = "Completed"
@@ -1839,6 +1841,9 @@ class Tree:
     def __init__(self, root: pathlib.Path, gone=()):
         self.root = root
         self.roadmaps, self.shadowed, self.problems = read_tree(root)
+        ids = Ids(root).by_rel
+        self.id_of: dict[Roadmap, str] = {rm: ids[rm.rel].id if rm.rel in ids else rm.name
+                                          for rm in [*self.roadmaps.values(), *self.shadowed.values()]}
         self.active = {n for n, r in self.roadmaps.items() if not r.completed}
         self.names = set(self.roadmaps)
         self.gone = set(gone) - self.names       # names of roadmaps another commit had (`unknown_names`)
@@ -2930,7 +2935,8 @@ class Goal:
 
     def name_units(self, all_keys) -> None:
         """Each unit's (kind, id), from its README alone (`Roadmap.unit_name`); only a line that names
-        no id resolving to it is named by the id it is cited by."""
+        no id resolving to it is named by the id it is cited by. A slug starts with the roadmap's id
+        (`roadmap_ids.py`), which archival keeps, so a section has one key in every list."""
         self.name, self.aliases = {}, {}
         self.naming = collections.Counter({"alias": 0, "ordinal": 0, "cited": 0})
         slugs = {}
@@ -2941,7 +2947,7 @@ class Goal:
                 key, how = max(pool, key=lambda k: (len(pool[k]), k)), "cited"
             self.naming[how] += 1
             self.name[u], self.aliases[u] = key, aliases
-            slug = make_slug(u.roadmap.name, *key)
+            slug = make_slug(self.tree.id_of[u.roadmap], *key)
             if not valid_slug(slug):
                 raise SystemExit(f"{u.roadmap.rel}/README.md:{u.line}: the item's name {slug!r} is not a "
                                  "valid slug")

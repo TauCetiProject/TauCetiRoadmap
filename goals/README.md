@@ -77,7 +77,13 @@ the place of each dependency, as JSON; the goals workflow uploads it as an artif
 
 The items file carries no target-list marker, so a worker does not take work from it yet. An
 item's mark and any clause the generator does not write (`partial: #17`) are kept by slug when the
-file is regenerated.
+file is regenerated, and are one state per section: what any list records for a section, a goal's
+items file or an umbrella's target list, is carried into every list that contains it. Two lists
+that record different state for one section fail the check; change such a record in every list
+that has it. A worker key, an item's area heading and slug, names one section across the lists, and
+a section has one key in all of them: the check fails on a slug that names two different sections
+under one area heading in two lists, and on a section that two lists name differently. Every list,
+an umbrella's included, starts a slug with the roadmap's id, which archival keeps.
 
 ## An example
 

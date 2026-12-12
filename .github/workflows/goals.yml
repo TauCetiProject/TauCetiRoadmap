@@ -1,17 +1,19 @@
 name: Goals
 
 # The items files in goals/ are generated from the goal files and the roadmaps' READMEs by
-# .github/scripts/gen_goals.py. This checks a pull request that touches them or their generator: the
-# generator's tests pass, every goal resolves, no cycle among a goal's items is left that
-# goals/cycle-exceptions.toml does not break, and the committed items files and goals/DIAGNOSTICS.md
-# equal what the generator makes of the roadmaps. The stated graph of every roadmap is uploaded as an
-# artifact, `goals-graph`. Pull requests that only change roadmaps are not checked here: sync-main brings
-# the items files on main up to date within a day.
+# .github/scripts/gen_goals.py. This checks a pull request that touches them, their generator or an
+# umbrella, whose target list shares each section's state with the items files: the generator's tests
+# pass, every goal resolves, no cycle among a goal's items is left that goals/cycle-exceptions.toml does
+# not break, no two lists record different state for a section, and the committed items files and
+# goals/DIAGNOSTICS.md equal what the generator makes of the roadmaps. The stated graph of every
+# roadmap is uploaded as an artifact, `goals-graph`. Pull requests that only change roadmaps are not
+# checked here: sync-main brings the items files on main up to date within a day.
 
 on:
   pull_request:
     paths:
       - "goals/**"
+      - "umbrellas/**"
       - ".github/scripts/gen_goals.py"
       - ".github/scripts/test_gen_goals.py"
       - ".github/scripts/gen_umbrella.py"
