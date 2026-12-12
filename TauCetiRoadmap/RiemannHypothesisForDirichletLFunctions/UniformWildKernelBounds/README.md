@@ -2204,7 +2204,7 @@ statement of [FormalProof], which uses them for the other verifications of the C
 (e) (*the Hecke ideal of a layer*) the ideal `J` is the sum `J₁ + J₂` of the extensions to `B` of the Hecke ideals for the two
 auxiliary places, taken for the same `κ`, and the clauses are proved from the summands: (fin) and (pur) for `J₁`, whence for `J`;
 (P1₄) and (seed) for each summand, whence for `J`; (aut) from (e₀)–(e₂) below. The existence of the maps with their classifying
-property, (P1₄) and (pur) for one summand, (e₀), (e₁), the second sentence of (e₂) and the clause (w2) of (wit) are theorems of
+property, (P1₄) and (pur) for one summand, (e₁), the second sentence of (e₂) and the clause (w2) of (wit) are theorems of
 [FormalProof] whose route is not given here; the clauses (fin), (inv) and (seed) and the clause (w1) of (wit) have routes below,
 that of (seed) using (wit). For `T₁` as in (c),
 every large `m`, the layer `T = (K, F_{T₁,m}, g_{T₁}^{ℓ^m})`, `B ⊂ A` the rings of 3.19(a) over `T` and `L = L_T`, there are a character `κ`
@@ -2313,7 +2313,7 @@ dimension `d_v + 1` or `d_v + 2`, and the number of places above the
 primes of `S` is bounded in the tower; the `ℓ`-part of `ψ`, trivial on `G_{F_{T₁}(μ_{ℓ^∞})}`, factors through the cyclotomic
 `ℤ_ℓ`-extension and dies on a layer. The routes of (a), (a′), (b), (c), (f), of the clauses (fin), (inv) and (seed) of (e)
 (for (seed), from (wit)), of the clause (w1) of (wit), of the first sentence of (e₂) and of the character `κ₀` in the
-construction of `κ` are given; for the rest of (d) and (e), (e₀) apart, the mechanism is outlined.
+construction of `κ` are given, and that of (e₀) in §3.24; for the rest of (d) and (e) the mechanism is outlined.
 
 *Route of (c).* (1) Conjugate `ρ` so that the marked element is diagonal and the flag lower unitriangular; as the image of `ρ`
 spans `M₄` (absolute irreducibility), or, in the block case, that of `⟨e₂, e₄⟩` spans `M₂`, the entries of weights `±Ψ` occur, and one
@@ -2751,13 +2751,13 @@ ideal of every Hecke operator, with the eigenvalues of `E`. The Deligne–Serre 
 (AlgebraicModularFormsAndSerreWeights Layer 2), gives an eigenform with these eigenvalues modulo the maximal ideal, normalized
 because an eigenform of all the `T_n` with first coefficient `0` is `0`.
 (c) `φ`, the primitive character attached to `χ′²η_K`, is odd and nontrivial, of conductor prime to `ℓw`, with `φ(w) = 1`; (b), with
-the Galois representation of the eigenform and its ordinarity (PadicFamilies §§1.7, 1.8, 1.8a, 1.9), gives for `k = 2m + 1`,
+the Galois representation of the eigenform and its ordinarity (PadicFamilies §§1.7, 1.8, 1.8a, 1.9, 4.1), gives for `k = 2m + 1`,
 `m = j + (ℓ − 1)t`, `t` large, an irreducible `ρ` with `det ρ = χ_ℓ^{2m}φθ_w`, residually `1 ⊕ χ̄_ℓ^{2m}φ̄`, ordinary with exponents
 `(2m, 0)`. Put `σ := ρ ⊗ (χ_ℓ^mχ′)⁻¹`. The form is `P = Jσ(c)`, `J` the standard alternating matrix: `det σ(c) = −1` and `det σ = 1` on
 `G_L`. `σ|_{G_L}` is irreducible because `ρ` is irreducible on open subgroups, `L/ℚ` is abelian and the two residual characters of `ρ`
 differ on `G_L` (the hypothesis `(χ̄_ℓ^jχ̄′)² ≠ 1` there). Automorphy of the twist: base change to `K`, twist by `κ`, soluble base
 change to `L` (PotentialAutomorphyInfrastructurePartII §0.9).
-(b′) (i)–(iv): the Galois representation of the eigenform of (b) and its ordinarity (PadicFamilies §§1.7, 1.8, 1.8a, 1.9);
+(b′) (i)–(iv): the Galois representation of the eigenform of (b) and its ordinarity (PadicFamilies §§1.7, 1.8, 1.8a, 1.9, 4.1);
 [FormalProof] deduces the plainness from the data of the ordinary eigenform (among them: the eigenvalues of `U_p` at the primes
 dividing the level are `ℓ`-adic units). (v) follows from two properties of the Frobenius eigenvalues `α, β` of `ρ` at `p ≠ ℓ`:
 `|α| < p|β|` (3.24) and `|α|² ≠ p|β|²`; no bound of Ramanujan type is used ([FormalProof],
@@ -2822,7 +2822,7 @@ eigenvalues at a place of `P` above `ℓ` and at a place above `ℓ` outside `P`
 hypothesis. *Needs:* 3.23, 3.24; ModularForms Layer 0 and Conventions; AlgebraicModularFormsAndSerreWeights §§1.2, 2.10, 2.15,
 2.1, 2.5–2.8 (q-expansions, integral Hecke operators and eigensequences on the integral cusp lattice), §5.10; GL2AutomorphicRepresentationsAndTransfer R16.1.6; NoncommutativeAndEquivariantIwasawa §F.5;
 ArithmeticLocallySymmetricSpaces ALS.F.6; AdelicAlgebraicGroups §4.2;
-DirichletPadicLFunctions §§0.4, 2.3, 2.4; PadicFamilies §§1.7, 1.8, 1.8a, 1.9; PotentialAutomorphyInfrastructurePartII §§0.8, 0.9;
+DirichletPadicLFunctions §§0.4, 2.3, 2.4; PadicFamilies §§1.7, 1.8, 1.8a, 1.9, 4.1; PotentialAutomorphyInfrastructurePartII §§0.8, 0.9;
 HeckeIdealsAndTaylorWilesRelations §3.13a (with its contract for PotentialAutomorphyInfrastructurePartII §3.5 (1));
 BaseChangeAndGaloisRepresentationsForUnitaryGroups §§14.1, 16.1; IntegralIwasawaTheory §9.3; ClassFieldTheory Layer 11; Chebotarev
 Layer 10.
@@ -2896,6 +2896,24 @@ AG2.0.
 
 ### 3.24 The window at principal series components
 
+*Origin:* adapted from Bernstein (1984) and Tadić (1986): the exponents of an irreducible unitary generic representation of
+`GL_n` over a nonarchimedean local field lie in `(−1/2, 1/2)` (AutomorphicLFunctionsAndLocalFactors AL.3.3.8a; in the
+unramified case Jacquet and Shalika (1981)), applied at every finite place to the twist of `Π` that is unitary; the converse
+compares two characters of the support.
+
+*Method of the formal proof:* write `Π = Π₀ ⊗ |det|^s` with `Π₀` unitary and `s` real; the local components of `Π₀` are unitary
+and generic, and the exponent bound, which [FormalProof] proves by Bernstein's method, writes each of them as an irreducible
+product of representations of segments twisted by exponents `e` with `|e| < 1/2`. By the uniqueness of the cuspidal support, a
+segment of length at least two would put two characters with an unramified ratio of value `Nw` at a uniformiser into the
+support of `Π_w`; at the places of the statement every segment is therefore one unitary character, and every `ξ` of the support
+of `Π_w` has `|ξ(ϖ_w)| = (Nw)^{−s−e}`, so that `t = −s`. For the converse, two characters in the window have a ratio of absolute
+value less than `Nw` at `ϖ_w`. This is the deduction from AutomorphicLFunctionsAndLocalFactors AL.3.3.8a that the next line
+names.
+
+*Corollary of:* AutomorphicLFunctionsAndLocalFactors AL.3.3.8a (an irreducible unitary generic representation of `GL_n(F)`, `F`
+nonarchimedean, is an irreducible induction of twists `π_i|det|^{t_i}` of representations `π_i` square-integrable modulo the
+centre with unitary central character, with `|t_i| < 1/2`), for the window; the converse is not a case of it.
+
 Let `M` be a totally complex number field, `n ≥ 1` and `Π` a cuspidal
 automorphic representation of `GL_n(𝔸_M)`. There is a real `t` such that at every finite place `w` at which `Π_w` has cuspidal
 support made of characters, no two of them with an unramified ratio of value `Nw` at a uniformiser, every character `ξ` of the
@@ -2910,7 +2928,12 @@ ratio ([FormalProof],
 `Development/AutomorphicArithmetic/AutomorphicVarieties/ModularityArgument/LeviSmoothLocalization/PrincipalSeriesMatching/WinUnl.lean`
 (`UpperTheory.V.Z.ImaginaryQuadraticEtaCharacter.winUnl`)).
 
-*Needs:* the cited [FormalProof] development.
+*Needs:* AutomorphicLFunctionsAndLocalFactors AL.3.3.8a, AL.3.4.2 (the local components of a cuspidal representation are
+generic) and AL.R.3 (those of a unitary one are unitary, as the factors of its restricted Hilbert tensor);
+ArithmeticLocallySymmetricSpaces ALS.F.6 (iii), (iv) (a cuspidal representation whose central character is unitary on `A_∞`, as
+a twist by a real power of `|det|` makes it, lies in the cuspidal `L²` and is unitary); SmoothRepresentationsOfLocalGroups
+SR.3.1 *cuspidal-support*, SR.5.2 *segment-representations* and SR.5.2a (v) (the essentially square-integrable representations
+are those of segments).
 
 ### Examples
 
@@ -2923,7 +2946,7 @@ ratio ([FormalProof],
 
 ### Dependencies
 
-Layer 0 above, and the settings of 4.4 and 4.5 below (definitions only, using only Layer 0) in 3.20 and 3.21, and the cyclotomic exponents of 4.8 (a definition) in a remark of 3.1. From this family: ReducibilityIdealsAndUltrafilterPatching, HeckeIdealsAndTaylorWilesRelations, BaseChangeAndGaloisRepresentationsForUnitaryGroups. Other roadmaps: ArithmeticLocallySymmetricSpaces, AdelicAlgebraicGroups, AutomorphicFormsOnReductiveGroups, RepresentationTheory/LieHighestWeight, ArithmeticGaloisDuality, CyclotomicClassGroupsAndStickelberger, DirichletPadicLFunctions, ClassFieldTheory, GlobalGaloisDeformations, LocalGaloisDeformationRings, ArithmeticGaloisRepresentations, IntegralHeckeAndGaloisDeterminants, IntegralIwasawaTheory, Chebotarev, PadicHodgeTheory, NoncommutativeAndEquivariantIwasawa, DeformationAndDerivedPatchingAlgebra, EndoscopicTransferAndUnitaryTraceComparison, PotentialAutomorphyInfrastructurePartII, ModularForms, AlgebraicModularFormsAndSerreWeights, GL2AutomorphicRepresentationsAndTransfer, PadicFamilies, AutomorphicGaloisRepresentationsPartII, ModularityAndLanglandsExtensions, AutomorphicLFunctionsAndLocalFactors. Mathlib.
+Layer 0 above, and the settings of 4.4 and 4.5 below (definitions only, using only Layer 0) in 3.20 and 3.21, and the cyclotomic exponents of 4.8 (a definition) in a remark of 3.1. From this family: ReducibilityIdealsAndUltrafilterPatching, HeckeIdealsAndTaylorWilesRelations, BaseChangeAndGaloisRepresentationsForUnitaryGroups. Other roadmaps: ArithmeticLocallySymmetricSpaces, AdelicAlgebraicGroups, AutomorphicFormsOnReductiveGroups, RepresentationTheory/LieHighestWeight, ArithmeticGaloisDuality, CyclotomicClassGroupsAndStickelberger, DirichletPadicLFunctions, ClassFieldTheory, GlobalGaloisDeformations, LocalGaloisDeformationRings, ArithmeticGaloisRepresentations, IntegralHeckeAndGaloisDeterminants, IntegralIwasawaTheory, Chebotarev, PadicHodgeTheory, NoncommutativeAndEquivariantIwasawa, DeformationAndDerivedPatchingAlgebra, EndoscopicTransferAndUnitaryTraceComparison, PotentialAutomorphyInfrastructurePartII, ModularForms, AlgebraicModularFormsAndSerreWeights, GL2AutomorphicRepresentationsAndTransfer, PadicFamilies, AutomorphicGaloisRepresentationsPartII, ModularityAndLanglandsExtensions, AutomorphicLFunctionsAndLocalFactors, SmoothRepresentationsOfLocalGroups. Mathlib.
 
 ## Layer 4: residually reducible Eisenstein components
 
@@ -4702,11 +4725,11 @@ AG2.0 (*Rationality of the good Hecke polynomials*; the Hodge–Tate multiset at
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-AL.3.3.8 (the Jacquet–Shalika bound: the normalized Satake parameters of a unitary generic unramified local component lie strictly between `q^{−1/2}` and `q^{1/2}` in absolute value).
+AL.3.3.8 (the Jacquet–Shalika bound: the normalized Satake parameters of a unitary generic unramified local component lie strictly between `q^{−1/2}` and `q^{1/2}` in absolute value). AL.3.3.8a (the exponent bound: an irreducible unitary generic representation of `GL_n(F)`, `F` nonarchimedean, is an irreducible induction of twists `π_i|det|^{t_i}` of representations square-integrable modulo the centre, with `|t_i| < 1/2`), AL.3.4.2 (genericity of the local components of a cuspidal representation) and AL.R.3 (the restricted Hilbert tensor of a unitary cuspidal representation), in 3.24.
 
 ### From TauCetiRoadmap.SmoothRepresentationsOfLocalGroups
 
-SR.1.4 (Iwahori decompositions), SR.2.1 (smooth induction), SR.2.2 (Jacquet functors and Jacquet's lemma), SR.2.3 (Jacquet's lemma on invariants, Iwahori invariants); SR.5.2, *modular-generic-segments* (a product of pairwise unlinked segments is irreducible and generic, and every generic irreducible representation is such a product); all in 4.8(0).
+SR.1.4 (Iwahori decompositions), SR.2.1 (smooth induction), SR.2.2 (Jacquet functors and Jacquet's lemma), SR.2.3 (Jacquet's lemma on invariants, Iwahori invariants); SR.5.2, *modular-generic-segments* (a product of pairwise unlinked segments is irreducible and generic, and every generic irreducible representation is such a product); all in 4.8(0). SR.3.1 *cuspidal-support*, SR.5.2 *segment-representations* and SR.5.2a (v) (the essentially square-integrable representations are those of segments), in 3.24.
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations
 
@@ -4715,7 +4738,7 @@ SR.1.4 (Iwahori decompositions), SR.2.1 (smooth induction), SR.2.2 (Jacquet func
 ### From TauCetiRoadmap.ArithmeticLocallySymmetricSpaces
 
 ALS.F.6(i) (finite dimensionality of the automorphic forms of a fixed level, `K_∞`-types and infinitesimal-character ideal), in
-the route of 3.22(g); ALS.1.5 (Betti cohomology as group cohomology); ALS.2.11 (finite triangulation at a neat level, with free lifting to smaller normal levels); ALS.2.4 (finiteness of Betti cohomology from that cell structure); ALS.5b.5 (cuspidal cohomology injects into Betti cohomology); ALS.5b.6 (for `F` totally real or CM, regular algebraic cuspidal representations of `GL_n` contribute to cohomology).
+the route of 3.22(g); ALS.1.5 (Betti cohomology as group cohomology); ALS.2.11 (finite triangulation at a neat level, with free lifting to smaller normal levels); ALS.2.4 (finiteness of Betti cohomology from that cell structure); ALS.5b.5 (cuspidal cohomology injects into Betti cohomology); ALS.5b.6 (for `F` totally real or CM, regular algebraic cuspidal representations of `GL_n` contribute to cohomology); ALS.F.6 (iii), (iv) (cusp forms with unitary central character on `A_∞` are square integrable, and the cuspidal `L²` is a Hilbert sum of irreducible summands), in 3.24.
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 
@@ -4845,7 +4868,11 @@ Layer 1 (`NumberField.classNumber_le_bound`, `h_F ≤ |d_F|·4^{[F:ℚ]}`), in s
 - K. Iwasawa, *Riemann–Hurwitz formula and p-adic Galois representations for number fields*, Tôhoku Math. J. 33 (1981), and
   Y. Kida, *ℓ-extensions of CM-fields and cyclotomic invariants*, J. Number Theory 12 (1980): context for 2.3.
 - H. Jacquet and J. Shalika, *On Euler products and the classification of automorphic representations I*, Amer. J. Math. 103
-  (1981): the bound used in 3.2, 5.4, 5.7 and 6.4.
+  (1981): the bound used in 3.2, 5.4, 5.7 and 6.4, and its unramified case in the origin of 3.24.
+- J. Bernstein, *P-invariant distributions on GL(N) and the classification of unitary representations of GL(N)
+  (non-Archimedean case)*, Lecture Notes in Math. 1041 (1984), §8.9, and M. Tadić, *Classification of unitary representations in
+  irreducible representations of general linear group (non-Archimedean case)*, Ann. Sci. ÉNS 19 (1986), Theorem D, pp. 338–339:
+  the exponents of the unitary generic representations of `GL_n` (AutomorphicLFunctionsAndLocalFactors AL.3.3.8a), the origin of 3.24.
 - L. Clozel, *Motifs et formes automorphes: applications du principe de fonctorialité* (1990): 3.1.
 - K. Horie, *Ideal class groups of Iwasawa-theoretical abelian extensions over the rational field*, J. London Math. Soc. 66
   (2002), and T. Fukuda and K. Komatsu, *Weber's class number problem in the cyclotomic ℤ₂-extension of ℚ*, Experiment.
