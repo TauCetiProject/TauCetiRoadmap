@@ -9454,6 +9454,21 @@ Define `nonarchEtaleQuotient R U` for an étale equivalence relation in this ana
 - The full relation on two equal chart copies returns one copy with its nilpotent structure.
 - Separated finite-type spaces satisfy the closed diagonal hypothesis; the smooth locally separated nonanalytifiable surface of Conrad–Temkin Example 3.1.1, pp. 14–15, does not justify dropping it.
 
+### 7.10.3 Relative representability of Picard sheaves along surjective proper morphisms
+
+Let S be an integral locally Noetherian scheme and g : X′ → X a surjective morphism of proper S-schemes. Prove that there is a nonempty open V ⊂ S over which pullback along g, the morphism `Pic_{X_V/V} → Pic_{X′_V/V}` of fppf relative Picard sheaves (§7.6.1), is representable by quasi-affine morphisms of finite type: for every locally Noetherian V-scheme T and every T-point of `Pic_{X′_V/V}`, the fibre product of `Pic_{X_V/V}` and T over `Pic_{X′_V/V}` is a scheme whose projection to T is of finite type and quasi-affine (the inverse image of every affine open of T is a quasi-affine scheme). When S is the spectrum of a field k, V = S. Hence, for a surjective morphism g : X′ → X of proper k-schemes, if `Pic_{X′/k}` is represented by a k-scheme P′ locally of finite type, then `Pic_{X/k}` is represented by a scheme P, and the morphism P → P′ induced by g is quasi-affine and of finite type; so P is locally of finite type over k, and the inverse image in P of an open or closed subscheme of P′ of finite type over k is of finite type over k.
+
+([Steven L. Kleiman](https://arxiv.org/pdf/math/0504020), Theorem 4.18.5, p. 35; test schemes are locally Noetherian, as throughout that text.)
+
+For the proof, the source records Raynaud's argument, which combines Oort's dévissage along nilpotent thickenings with descent of invertible sheaves along the nonflat surjection g. The statement over a field is formal: take T = P′ with its universal point, for which the fibre product is `Pic_{X/k}` itself.
+
+*Needs:* §7.6.1 (`relativePicardSheaf`), Mathlib `AlgebraicGeometry.Scheme.IsQuasiAffine` (quasi-affine schemes).
+
+**Checks.**
+
+- Surjectivity is needed. For a k-point x : Spec k → P¹_k, pullback sends `Pic_{P¹/k}`, the constant group scheme ℤ, to `Pic_{Spec k/k}` = 0; its fibre over the zero point is the constant k-scheme ℤ, which is not of finite type.
+- For the normalization ν : P¹_k → C of a plane nodal cubic whose two branches at the node are k-rational, every fibre of ν* : `Pic_{C/k} → Pic_{P¹/k}` = ℤ is a torsor under G_m, the units of the two branches modulo those of the node; for the cuspidal cubic it is a torsor under G_a. Both are affine of finite type, although neither pullback is an isomorphism.
+
 ### Examples
 
 For the identity family the Picard stack is B`G_m` while its relative Picard sheaf is zero. For two points its trivial line has automorphism group `(k×)²`, so scalar automorphisms require universal functions. The dual numbers distinguish full `μ₂` in characteristic two from its reduction. In `K/O` a class of π⁻¹ is nonzero and killed by π; no division by a ramification index is used in boundary trace.
@@ -10269,7 +10284,7 @@ theory). §9.12 uses §9.10, §9.4 and Tau Ceti's Koszul complexes.
 
 ## Downstream consumers
 
-AlgebraicModuliForArithmeticGeometryPartII uses §8.4 for the descent of curves of negative self-intersection (its §4.7).
+AlgebraicModuliForArithmeticGeometryPartII uses §8.4 for the descent of curves of negative self-intersection (its §4.7). It also uses §7.10.3 for the Picard scheme of a proper scheme over a field and the finite type of its torsion component (its §§2.1 and 2.5).
 
 ModularCurvesPartII uses rigidification (§5.1), finite correspondence descent (§5.3), closures
 and normalization (§5.4), `picard_infinitesimal_lifting` (§7.3),

@@ -418,9 +418,9 @@ Layer 0; SchemeAndStackFoundations §§2.1–2.2, 2.6, 2.11, 2.15, 4.12, 4.15 an
 
 For every proper k-scheme X, prove that the fppf sheafification of T ↦ Pic(X_T)/Pic(T), equivalently of T ↦ Pic(X_T), is represented by a separated commutative k-group scheme locally of finite type, a disjoint union of open quasi-projective subschemes. It commutes with every extension of the field. No reducedness, connectedness, equidimensionality or universal-functions hypothesis is imposed. Representability of the pinned sheaf `TauCeti.AlgebraicGeometry.relativePicardFppfSheaf` of X → Spec k by a separated k-scheme locally of finite type is `picardFppfSheaf_representable`; the group law is determined by the group-valued sheaf, and quasi-projectivity of the components and compatibility with field extension are the remaining clauses of this target. (KLE05, Corollary 4.18.3 and the following paragraphs, pp. 34–35; Proposition 4.17, p. 33, for local finite type; Proposition 5.3, p. 37, for separatedness; KLE05 lines 1630, 1578 and 1782; SCH23, §1, p. 4; SCH23 line 167).
 
-One proof route is as follows. Combine the supplied projective Picard functor with nilpotent dévissage and nonflat relative representability along a surjective proper projective cover, on the exact parent extension contract. Kleiman Corollary 4.18.3 supplies the theorem and Theorem 4.18.5 its relative-representability input. Intersections of components and nilpotent extensions retain gluing data, so independent representability of components does not suffice. Base change then follows from the sheaf universal property.
+One proof route is as follows. Combine the supplied projective Picard functor with relative representability along a surjective proper projective cover (AlgebraicModuliForArithmeticGeometry §7.10.3, proved by nilpotent dévissage and nonflat descent). Kleiman Corollary 4.18.3 supplies the theorem and Theorem 4.18.5 its relative-representability input. Intersections of components and nilpotent extensions retain gluing data, so independent representability of components does not suffice. Base change then follows from the sheaf universal property.
 
-*Needs:* JacobianChallenge Layer D; AlgebraicModuliForArithmeticGeometry §§7.3, 7.6.1–7.6.1a; SchemeAndStackFoundations §§4.9–4.12; SchemeAndStackFoundations §§1.1–1.11 and 1.14a; ComplexComparisonPartII §§C3.2d.2–C3.2e.
+*Needs:* JacobianChallenge Layer D; AlgebraicModuliForArithmeticGeometry §§7.3, 7.6.1–7.6.1a and 7.10.3; SchemeAndStackFoundations §§4.9–4.12; SchemeAndStackFoundations §§1.1–1.11 and 1.14a; ComplexComparisonPartII §§C3.2d.2–C3.2e.
 
 **Checks.**
 
@@ -484,9 +484,9 @@ One proof route is as follows. R¹h_*G_m is the fppf Picard sheaf `Pic_{X/k}` (H
 
 Let X be proper over k and G = `Pic_{X/k}`. Put `Pic^τ_{X/k}` := `⋃_{n≥1}` `[n]^{-1}(G⁰)`, with G⁰ the identity component. Then `Pic^τ_{X/k}` is an open and closed subgroup scheme of finite type, its formation commutes with every field extension, and for every field K ⊃ k and L ∈ Pic(X_K), the class of L lies in `Pic^τ_{X/k}(K)` iff L is numerically trivial on X_K. In particular `Pic^τ_{X/k}(k̄)` = `Pic^τ(X_{k̄}/k̄)` of §0.4 (`Pic_{X/k}(k̄)` = `Pic(X_{k̄})` over an algebraically closed field). (KLE05, Definition 6.8, Lemma 6.9, Exercise 6.11, Proposition 6.12 and Remark 6.14, pp. 56–58; KLE05 line 2701; SCH23, §1, p. 4; SCH23 line 167).
 
-One proof route is as follows. Use the identity component of the locally finite-type commutative group scheme and take the union of its inverse images under positive multiplication maps. The subgroup is open and commutes with field extension. Over an algebraic closure numerical triviality is Kleiman Theorem 6.3 and Remark 6.14. A projective Chow cover gives a finite-type pullback map on Picard schemes, using the nonflat representability contract, so the preimage of the projective finite-type torsion component is finite type; the torsion component is then closed and finite type.
+One proof route is as follows. Use the identity component of the locally finite-type commutative group scheme and take the union of its inverse images under positive multiplication maps. The subgroup is open and commutes with field extension. Over an algebraic closure numerical triviality is Kleiman Theorem 6.3 and Remark 6.14. A projective Chow cover gives a finite-type pullback map on Picard schemes (AlgebraicModuliForArithmeticGeometry §7.10.3), so the preimage of the projective finite-type torsion component is finite type; the torsion component is then closed and finite type.
 
-*Needs:* §2.1; §0.4; §0.3; §2.4; AlgebraicModuliForArithmeticGeometry §§7.3, 7.6.1–7.6.1a; ComplexComparisonPartII §§C3.2d.2–C3.2e.
+*Needs:* §2.1; §0.4; §0.3; §2.4; AlgebraicModuliForArithmeticGeometry §§7.3, 7.6.1–7.6.1a and 7.10.3; ComplexComparisonPartII §§C3.2d.2–C3.2e.
 
 **Checks.**
 
@@ -640,7 +640,7 @@ The pointless real conic has Pic image 2ℤ inside the rational points ℤ of it
 
 ### Dependencies
 
-Layer 0 and the absolute finiteness theorem of §1.2; AlgebraicVectorBundles L0A–L0C and L1A–L1B; JacobianChallenge Layer D; AlgebraicModuliForArithmeticGeometry §§7.3, 7.6 and its proper Picard supplier extension; ComplexComparisonPartII §§C3.2d–C3.2f; SchemeAndStackFoundations §§2.1–2.2, 2.10–2.11, 2.15, 2.22, 3.5 and 4.9. Norms and the Brauer obstruction precede the uniform exponent criterion.
+Layer 0 and the absolute finiteness theorem of §1.2; AlgebraicVectorBundles L0A–L0C and L1A–L1B; JacobianChallenge Layer D; AlgebraicModuliForArithmeticGeometry §§7.3, 7.6 and 7.10.3; ComplexComparisonPartII §§C3.2d–C3.2f; SchemeAndStackFoundations §§2.1–2.2, 2.10–2.11, 2.15, 2.22, 3.5 and 4.9. Norms and the Brauer obstruction precede the uniform exponent criterion.
 
 ## Layer 3: contractions, semiampleness and descent
 
@@ -1618,13 +1618,11 @@ What SchemeAndStackFoundations must provide (gap:projective-nef-big-criterion): 
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
-Consume §§1.4–1.5 for projective embeddings, twists and Hilbert polynomials, §1.6 for `bigLineBundle`, `boundedSupportParameters` and the finite-family support reduction, §2.1 for Hilbert functors as Quot, §2.3 `coherentDevissage` for the section-growth bound in the route of §1.6 here, Layer 3 for effective and polarized descent, §§7.3 and 7.6.1–7.6.1a for Picard stacks, sheafification and section rigidification, and §7.9 for group-space components. The projective big predicate `bigLineBundle` agrees with the section-growth bigness of §1.6 here on projective geometrically integral schemes; that comparison is a §1.6 statement here, not a supplier obligation. The parent's projective Hilbert scheme does not by itself give the proper nonprojective Hilbert algebraic space; §8.4 gives it, with its tangent space Hom(I_C, O_C) at a field point, for §4.7 here.
+Consume §§1.4–1.5 for projective embeddings, twists and Hilbert polynomials, §1.6 for `bigLineBundle`, `boundedSupportParameters` and the finite-family support reduction, §2.1 for Hilbert functors as Quot, §2.3 `coherentDevissage` for the section-growth bound in the route of §1.6 here, Layer 3 for effective and polarized descent, §§7.3 and 7.6.1–7.6.1a for Picard stacks, sheafification and section rigidification, §7.9 for group-space components, and §7.10.3 for the representability of pullback of Picard sheaves along a surjective morphism of proper schemes by quasi-affine morphisms of finite type (§§2.1 and 2.5 here). The projective big predicate `bigLineBundle` agrees with the section-growth bigness of §1.6 here on projective geometrically integral schemes; that comparison is a §1.6 statement here, not a supplier obligation. The parent's projective Hilbert scheme does not by itself give the proper nonprojective Hilbert algebraic space; §8.4 gives it, with its tangent space Hom(I_C, O_C) at a field point, for §4.7 here.
 
 Layer 6 consumes §§9.4 and 9.7 for log resolutions of pairs by blow-ups, and §9.10 for `algebraicAdjointVanishing` (Kawamata–Viehweg vanishing, used in §§6.2–6.3) and `algebraicMultiplierIdeal`, the multiplier ideal of a nonzero coherent ideal on a smooth variety, with which §6.2 compares the multiplier ideal of a pair and whose vanishing clause is the smooth case of §6.3; §6.8 compares its statement with `uniformAdjointVeryAmpleness` (§9.10).
 
 What AlgebraicModuliForArithmeticGeometry must provide (gap:relative-numerical-component-reduction): For every proper morphism f : X → S with S Noetherian, provide finitely many points s₁, …, s_n of S such that an invertible sheaf on X has degree zero, over the residue field, on every integral curve in every fibre of f if and only if it has degree zero on every integral curve in the fibres over s₁, …, s_n. This extends §1.6; it is stated in curve degrees and uses no numerical quotient of this roadmap. On P¹ ⊔ P¹ over a field, O(1) ⊔ O(−1) has degree 1 on a curve of the only fibre, so the criterion separates it from O, although both have the Euler polynomial 2n + 2.
-
-What AlgebraicModuliForArithmeticGeometry must provide (gap:proper-picard-nonflat-descent): Provide nilpotent dévissage and nonflat relative representability for pullback of Picard sheaves along surjective maps of proper schemes over a field, by quasi-affine maps of finite type, together with the representability descent used in Kleiman Corollary 4.18.3. This extends §7.3.
 
 ### From TauCetiRoadmap.ComplexComparisonPartII
 
