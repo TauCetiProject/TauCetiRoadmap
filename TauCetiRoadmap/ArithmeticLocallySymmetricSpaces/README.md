@@ -69,8 +69,8 @@ in which the targets are built is not the order of the text. It is the following
 every target's *Needs* precede it:
 
 ```text
-ALS.F.1–F.7; ALS.0.1–0.13; ALS.2.1–2.3; ALS.5a.1; ALS.2.4 (geometric clause);
-ALS.1.1–1.6; ALS.2.4 (cohomological clause); ALS.1.7–1.8; ALS.2.5–2.10;
+ALS.F.1–F.7; ALS.0.1–0.13; ALS.2.1–2.3; ALS.5a.1; ALS.2.11;
+ALS.1.1–1.6; ALS.2.4; ALS.1.7–1.8; ALS.2.5–2.10;
 ALS.3.1–3.8; ALS.3.11–3.12; ALS.3.9–3.10; ALS.3.13–3.14;
 ALS.5a.2–5a.4; ALS.4.1–4.7; ALS.4.9; ALS.4.10; ALS.4.8;
 ALS.4.11–4.13; ALS.5a.5–5a.6; ALS.5b.1–5b.9; ALS.6.1–6.4.
@@ -78,8 +78,8 @@ ALS.4.11–4.13; ALS.5a.5–5a.6; ALS.5b.1–5b.9; ALS.6.1–6.4.
 
 Thus the Borel–Serre bordification, its compact quotients and the manifold-with-boundary bridge
 (ALS.2.1–2.3 and ALS.5a.1) come before the Betti complexes built on them; the finite triangulation
-of ALS.2.4 comes next, before the compact-support comparison ALS.1.4 and the finite-cell
-criterion ALS.1.6. Its cohomological consequences then precede coefficient change ALS.1.7.
+of ALS.2.11 comes next, before the compact-support comparison ALS.1.4 and the finite-cell
+criterion ALS.1.6. Its cohomological consequences, ALS.2.4, then precede coefficient change ALS.1.7.
 The character twist ALS.3.12 precedes its cup-product use in ALS.3.9. Verdier
 duality, the pairings and the Hecke adjoints (ALS.5a.2–5a.4), which use only geometry, Betti
 complexes and Hecke operators, come before the boundary statements ALS.4.8 and ALS.4.11–4.13 that
@@ -1585,7 +1585,7 @@ pair `(X̄_K, ∂X̄_K)`. Equivalently, `RΓ(X_K, V_K) ≅ Hom_{ℤ[Γ_i]}(C_•
 with `Γ_i` acting through the slice representation. Apply the supplied derived comparison of
 ComplexComparisonPartII §C6.1 / `topologicalCoefficientComparison`: `X_K` is a locally contractible
 paracompact manifold. Its compact-support comparison applies to the relative Borel–Serre model
-using the finite boundary-compatible triangulation of ALS.2.4's geometric clause. For arbitrary
+using the finite boundary-compatible triangulation of ALS.2.11. For arbitrary
 commutative `R`, apply the arbitrary-stalk comparison of ALS.F.3, absolute on `X_K` and relative on
 the pair `(X̄_K, ∂X̄_K)`. This target transports
 the supplied maps to the arithmetic slice system, proves naturality in level maps and translations,
@@ -1601,7 +1601,7 @@ Tau Ceti's Hom-of-twisted-chains carrier uses `L = V_K^∨`. ([Sel16, Introducti
 [ACC+23, §2.1.2, proof of Lemma 2.1.7, p. 912])
 
 *Needs:* ALS.1.2; ALS.0.9;
-ALS.2.4 (geometric clause, for compact support and relative cochains);
+ALS.2.11 (for compact support and relative cochains);
 ComplexComparisonPartII §C6.1 / `topologicalCoefficientComparison`, §C6.4 /
 `artinComparisonCompactSupport` on its domain; ALS.F.3, including its arbitrary-stalk comparison
 for the wider coefficient domain; AlgebraicTopology, Stage 2;
@@ -1650,7 +1650,7 @@ adapter uses the arithmetic slice representation with its compatible left action
 sheaf-to-cochain comparison of ALS.1.4 to reach the complex in `D(R)`.
 
 For neat components, discharge the Hausdorff CW and covering-space hypotheses using
-ALS.0.9 and the finite boundary-compatible triangulation of ALS.2.4's geometric clause, whose
+ALS.0.9 and the finite boundary-compatible triangulation of ALS.2.11, whose
 interior inclusion is a homotopy equivalence, transporting the slice local system to the resulting
 CW model. For arbitrary `V` use the ordinary comparison with cochains valued directly in `V`,
 supplied by ALS.F.3's arbitrary-stalk comparison when `V` is outside the finite local-system supplier domain; no
@@ -1662,7 +1662,7 @@ corrections above.
 *Needs:* ALS.1.2; ALS.0.7;
 ALS.0.5; ALS.0.9;
 ALS.1.4; ClassifyingSpaces §Stage 4, items 16–18
-(neat-component group cohomology); ALS.2.4 (geometric clause); Mathlib `groupCohomology`; Mathlib `Rep`.
+(neat-component group cohomology); ALS.2.11; Mathlib `groupCohomology`; Mathlib `Rep`.
 
 **Checks.**
 
@@ -1706,7 +1706,7 @@ model.
 
 *Needs:* ALS.1.2; ALS.1.4; AlgebraicTopology,
 Stage 4; ClassifyingSpaces §Stage 3, item 13 (cellular freeness);
-ALS.2.4 (geometric clause, supplying the arithmetic cell structure);
+ALS.2.11 (supplying the arithmetic cell structure);
 ALS.F.2; Mathlib `Module.Projective`.
 
 **Checks.**
@@ -1826,8 +1826,8 @@ Tau Ceti `TauCeti.LocalCoefficientSystem.pullback`.
 
 ### Dependencies
 
-Layers ALS.F and ALS.0; ALS.2.1–2.3, ALS.5a.1 and the geometric clause of ALS.2.4 precede
-ALS.1.2; the cohomological clause of ALS.2.4 precedes ALS.1.7 in *How to read the build*.
+Layers ALS.F and ALS.0; ALS.2.1–2.3, ALS.5a.1 and ALS.2.11 precede
+ALS.1.2; ALS.2.4 precedes ALS.1.7 in *How to read the build*.
 AlgebraicTopology, Stages 2, 4, 5 and 6; Mathlib
 (`groupCohomology`, `Rep`, `DerivedCategory`, `Module.Projective`, `Module.Flat`);
 Tau Ceti (`TauCeti.LocalCoefficientSystem`, `TopPair.singularChainComplexFunctor`).
@@ -1971,18 +1971,12 @@ quotients of anisotropic groups are compact).
   complex conjugation fixes both real embeddings. Thus `X_K` is a finite union of circles,
   compact with empty boundary.
 
-### ALS.2.4 Finite triangulations and finiteness of Betti cohomology
+### ALS.2.4 Finiteness of Betti cohomology
 
-Prove LocallySymmetric.BorelSerre.finiteTriangulation. The geometric clause assumes `K` neat and
-applies the smooth triangulation target below to the rounded compact manifold with boundary of
-ALS.5a.1, which gives a finite triangulation of `X̄_K` compatible with its boundary. Lift its cells along the
-quotient covering of ALS.2.3 to `X̄^G × G(A^∞)^δ`: the full discrete group `G(F) × K` permutes these
-cells freely, with one orbit per quotient cell, and the boundary lifts to a subcomplex. In
-particular `G(F) × K′` acts freely for each `K′ ⊂ K`. This clause uses only geometry, the
-smooth triangulation target and the CW-cover lifting of ClassifyingSpaces Stage 3, item 13.
-([BS73, §11.1, pp. 481–483]; [ACC+23, §2.1.2, proof of Lemma 2.1.7, p. 912])
+The finite boundary-compatible triangulation of `X̄_K` and its lift are ALS.2.11; this section is the
+cohomological clause of `LocallySymmetric.BorelSerre.finiteTriangulation`.
 
-The cohomological clause applies ALS.1.4 and ALS.1.6 to this cell structure. Consequently:
+The cohomological clause applies ALS.1.4 and ALS.1.6 to the cell structure of ALS.2.11. Consequently:
 `(i) X_K` has the homotopy type of a finite CW complex; (ii) for `K′ ⊂ K` normal and both neat and `V`
 finite projective over a commutative ring `R, RΓ_{K/K′}(X_{K′}, V)` and `RΓ_{c,K/K′}(X_{K′}, V)` are
 perfect in `D(R[K/K′])` and `RΓ(X_K, V), RΓ_c(X_K, V), RΓ(∂X̄_K, V)` are perfect in `D(R)`; (iii)
@@ -1996,31 +1990,19 @@ and `RΓ(∂X̄_K, V)` are perfect in `D(O)`: by the triangles of ALS.1.2 for
 `V/V_tors`, which is
 finite free over `O`, and the graded pieces, which are finite projective over `O/ϖ`, so that (ii) over
 `O/ϖ` and ALS.F.2 (restriction along `O → O/ϖ`, a perfect `O`-module) apply. The
-statement assumes the geometric clause's hypotheses; `K′ ⊂ K` normal for (ii); `V` finite projective
+statement assumes the hypotheses of ALS.2.11's geometric clause (`K` neat); `K′ ⊂ K` normal for (ii); `V` finite projective
 over `R` for (ii)–(iii), `R` noetherian for the finite generation in (iii), and `V` finite over the
 discrete valuation ring `O` for (iv).
 ([ACC+23, §2.1.2, proof
 of Lemma 2.1.7, p. 912]; [ACC+23, §2.1.2, Lemma 2.1.4, p. 911]; [BS73, §11.1, pp. 481–483])
 
-*Needs (geometric clause):* ALS.2.3;
-ALS.5a.1; ClassifyingSpaces Stage 3, item 13 (CW-cover lifting);
-GeometricTopology, Layer 11 (`IsTriangulable`); the smooth triangulation target below, including
-compatibility with the boundary.
-
-*Needs (cohomological clause):* the geometric clause;
+*Needs:* ALS.2.11;
 ALS.1.2; ALS.1.4;
 ALS.1.6; AlgebraicTopology, Stage 4;
 ALS.F.2 (restriction of scalars).
 
 **Checks.**
 
-- For a neat modular-curve level, the geometric clause triangulates a compact surface with its
-  cusp circles as a boundary subcomplex, before any coefficient module is chosen.
-- If `G` is anisotropic modulo its split centre, the boundary is empty and the geometric clause
-  is a finite triangulation of `X_K` itself.
-- For `K′` normal in neat `K` with `Q = K/K′`, each lifted quotient cell has exactly `|Q|` cells at
-  level `K′`, freely permuted by `Q`. Cell freeness here is geometric and holds in every coefficient
-  characteristic, including those dividing `|Q|`.
 - `H^*(X_K, ℤ)` is finitely generated for every neat `K`.
 - Non-example for the finite generation in (iii): `R` noetherian cannot be dropped. Let
   `R = ℚ[x_1, x_2, …]/(x_1 x_i : i ≥ 1)`: the annihilator of `x_1` is the ideal `(x_1, x_2, …)`,
@@ -2036,36 +2018,6 @@ ALS.F.2 (restriction of scalars).
   (ALS.1.5), so neatness is needed for (ii).
 - (iv) at a neat modular-curve level with `O = ℤ_p` and `V = O/ϖ ⊕ O`, which is not projective over `O`
   or over any `O/ϖ^m, RΓ(X_K, V)` is perfect over `O` and splits as `RΓ(X_K, F_p) ⊕ RΓ(X_K, ℤ_p)`.
-
-**Smooth triangulation of compact manifolds with boundary — LocallySymmetric.BorelSerre.smoothTriangulation.**
-Let `M` be a compact smooth manifold with boundary of dimension `n ≥ 1`, modelled on Mathlib's
-`modelWithCornersEuclideanHalfSpace n`. Prove that there are a finite simplicial complex `L`, a
-subcomplex `L₀` and a homeomorphism `h : |L| → M` with `h(|L₀|) = ∂M`, whose restriction to each
-closed simplex is smooth of rank equal to the dimension of that simplex. In particular `M` and
-`∂M` are triangulable in the sense of GeometricTopology Layer 11 (`IsTriangulable`), by compatible
-triangulations. Route: form a collar of `∂M` and the closed double `DM`, in which `∂M` is a closed
-smooth submanifold; embed `DM` in some `ℝ^N` (Mathlib's compact Whitney embedding in
-`Mathlib.Geometry.Manifold.WhitneyEmbedding`);
-take a fine linear triangulation of a neighbourhood in general position with respect to the
-tangent planes and push it to `DM` by the nearest-point retraction of a tubular neighbourhood
-(Whitehead's secant approximation); run the construction relative to `∂M`, so that it becomes a
-subcomplex, and restrict to one copy of `M`. The collar, the double and the tubular neighbourhood
-are part of this target. ALS.2.4 applies it to the rounded `X̄_K` of ALS.5a.1 and ALS.2.10 to the
-rounded `Ȳ^P_{L_g}`. The statement assumes: `M` compact and smooth with boundary.
-([Whi40]; [Mun66, Chapter II]; [BS73, §11.1, pp. 481–483], for the application to `X̄_K`)
-
-**Checks.**
-
-- The closed disc: the cone from the centre over the boundary of a triangle triangulates
-  `(D², S¹)` with `4` vertices, `6` edges and `3` triangles, Euler characteristic `1`, and the
-  boundary `3`-cycle of Euler characteristic `0` is a subcomplex.
-- The annulus `S¹ × [0,1]`: the prism over a triangle boundary, with each square split by a
-  diagonal, has `6` vertices, `12` edges and `6` triangles, Euler characteristic `0`, and its two
-  boundary circles are disjoint `3`-cycles.
-- Compactness is needed for finiteness: the realization of a finite complex is compact, so the
-  open interval `(0,1)` has no finite triangulation, although it has an infinite one.
-- Smoothness cannot be dropped: Freedman's `E₈` manifold is a closed topological `4`-manifold
-  with no triangulation at all.
 
 ### ALS.2.5 The stratification of the Borel–Serre boundary by parabolic classes
 
@@ -2264,7 +2216,7 @@ arithmetic component the quotient `Γ_{P,g}\ē(P)`, with interior `Y^P_{L_g}` an
 the
 natural map to `X̄_K` carries it onto the closure of the corresponding piece of the stratum `X^P_K`.
 Rounding its corners as in ALS.5a.1 gives a compact smooth manifold
-with boundary of dimension `d_P = dim e(P)`, which by the smooth triangulation target of ALS.2.4
+with boundary of dimension `d_P = dim e(P)`, which by the smooth triangulation target of ALS.2.11
 has a finite triangulation with the boundary a subcomplex. Consequently, for a commutative ring `R` and `V` finite projective over `R` with its
 `R[P(F) × (L_g)_S]`-action (through `l ↦ g_S⁻¹ l g_S` on the `K_S`-factor),
 `RΓ(Y^P_{L_g}, V) ≅ RΓ(Ȳ^P_{L_g}, V̄)` and `RΓ_c(Y^P_{L_g}, V) ≅ RΓ(Ȳ^P_{L_g}, j_!V)` are perfect in
@@ -2279,7 +2231,7 @@ p. 476]; [BS73, §9.5, p. 477]; [DH73, Theorem and Definition 6.2, pp. 487–489
 ALS.2.3; ALS.2.4;
 ALS.5a.1; ALS.1.6;
 ALS.F.2;
-ALS.F.3; ALS.2.4 (smooth triangulation of compact manifolds with boundary).
+ALS.F.3; ALS.2.11 (smooth triangulation of compact manifolds with boundary).
 
 **Checks.**
 
@@ -2290,6 +2242,62 @@ ALS.F.3; ALS.2.4 (smooth triangulation of compact manifolds with boundary).
   boundary circles, consists of three-dimensional nilmanifolds, the Borel faces in its closure.
 - Non-example: the open piece is not compact: for the same `P`, `Y^P` fibres over a noncompact
   modular curve, and `H⁰_c(Y^P, ℚ) = 0` while `H⁰(Y^P, ℚ) ≠ 0`.
+
+### ALS.2.11 Finite boundary-compatible triangulations of the Borel–Serre quotient
+
+Prove LocallySymmetric.BorelSerre.finiteTriangulation. The geometric clause assumes `K` neat and
+applies the smooth triangulation target below to the rounded compact manifold with boundary of
+ALS.5a.1, which gives a finite triangulation of `X̄_K` compatible with its boundary. Lift its cells along the
+quotient covering of ALS.2.3 to `X̄^G × G(A^∞)^δ`: the full discrete group `G(F) × K` permutes these
+cells freely, with one orbit per quotient cell, and the boundary lifts to a subcomplex. In
+particular `G(F) × K′` acts freely for each `K′ ⊂ K`. This clause uses only geometry, the
+smooth triangulation target and the CW-cover lifting of ClassifyingSpaces Stage 3, item 13.
+([BS73, §11.1, pp. 481–483]; [ACC+23, §2.1.2, proof of Lemma 2.1.7, p. 912])
+
+*Needs:* ALS.2.3;
+ALS.5a.1; ClassifyingSpaces Stage 3, item 13 (CW-cover lifting);
+GeometricTopology, Layer 11 (`IsTriangulable`); the smooth triangulation target below, including
+compatibility with the boundary.
+
+**Checks.**
+
+- For a neat modular-curve level, the geometric clause triangulates a compact surface with its
+  cusp circles as a boundary subcomplex, before any coefficient module is chosen.
+- If `G` is anisotropic modulo its split centre, the boundary is empty and the geometric clause
+  is a finite triangulation of `X_K` itself.
+- For `K′` normal in neat `K` with `Q = K/K′`, each lifted quotient cell has exactly `|Q|` cells at
+  level `K′`, freely permuted by `Q`. Cell freeness here is geometric and holds in every coefficient
+  characteristic, including those dividing `|Q|`.
+
+**Smooth triangulation of compact manifolds with boundary — LocallySymmetric.BorelSerre.smoothTriangulation.**
+Let `M` be a compact smooth manifold with boundary of dimension `n ≥ 1`, modelled on Mathlib's
+`modelWithCornersEuclideanHalfSpace n`. Prove that there are a finite simplicial complex `L`, a
+subcomplex `L₀` and a homeomorphism `h : |L| → M` with `h(|L₀|) = ∂M`, whose restriction to each
+closed simplex is smooth of rank equal to the dimension of that simplex. In particular `M` and
+`∂M` are triangulable in the sense of GeometricTopology Layer 11 (`IsTriangulable`), by compatible
+triangulations. Route: form a collar of `∂M` and the closed double `DM`, in which `∂M` is a closed
+smooth submanifold; embed `DM` in some `ℝ^N` (Mathlib's compact Whitney embedding in
+`Mathlib.Geometry.Manifold.WhitneyEmbedding`);
+take a fine linear triangulation of a neighbourhood in general position with respect to the
+tangent planes and push it to `DM` by the nearest-point retraction of a tubular neighbourhood
+(Whitehead's secant approximation); run the construction relative to `∂M`, so that it becomes a
+subcomplex, and restrict to one copy of `M`. The collar, the double and the tubular neighbourhood
+are part of this target. ALS.2.11 applies it to the rounded `X̄_K` of ALS.5a.1 and ALS.2.10 to the
+rounded `Ȳ^P_{L_g}`. The statement assumes: `M` compact and smooth with boundary.
+([Whi40]; [Mun66, Chapter II]; [BS73, §11.1, pp. 481–483], for the application to `X̄_K`)
+
+**Checks.**
+
+- The closed disc: the cone from the centre over the boundary of a triangle triangulates
+  `(D², S¹)` with `4` vertices, `6` edges and `3` triangles, Euler characteristic `1`, and the
+  boundary `3`-cycle of Euler characteristic `0` is a subcomplex.
+- The annulus `S¹ × [0,1]`: the prism over a triangle boundary, with each square split by a
+  diagonal, has `6` vertices, `12` edges and `6` triangles, Euler characteristic `0`, and its two
+  boundary circles are disjoint `3`-cycles.
+- Compactness is needed for finiteness: the realization of a finite complex is compact, so the
+  open interval `(0,1)` has no finite triangulation, although it has an infinite one.
+- Smoothness cannot be dropped: Freedman's `E₈` manifold is a closed topological `4`-manifold
+  with no triangulation at all.
 
 ### Examples
 
@@ -2304,8 +2312,8 @@ ALS.F.3; ALS.2.4 (smooth triangulation of compact manifolds with boundary).
 
 ### Dependencies
 
-Layers ALS.F and ALS.0; ALS.1.1–1.6 (used by the cohomological clause of ALS.2.4, ALS.2.9 and
-ALS.2.10) and ALS.5a.1 (used by the geometric clause of ALS.2.4 and ALS.2.10), in the build order
+Layers ALS.F and ALS.0; ALS.1.1–1.6 (used by ALS.2.4, ALS.2.9 and
+ALS.2.10) and ALS.5a.1 (used by ALS.2.10 and ALS.2.11), in the build order
 of *How to read the build*; AdelicAlgebraicGroups §§1.3,
 1.4, 3.1, 3.2, 3.4, 3.6; ReductiveGroupsPartII RG2.4.4; AlgebraicTopology, Stages 2, 4, 5 and 6;
 GeometricTopology, Layer 11; Mathlib (`ModelWithCorners`, `ContractibleSpace`); Tau Ceti
@@ -2463,6 +2471,7 @@ ALS.3.2.
 - heckeAction_modularCurve_Tp: For `GL_{2,ℚ}, K = K_1(N), p ∤ N` and `V = ℂ, T_K([K diag(p,1) K])` on
   `H¹(X_K, ℂ)` agrees, under the Eichler–Shimura isomorphism, with the classical `T_p` on weight-two
   forms (normalised by the right coset decomposition).
+  Here `K_1(N)` is the compact open subgroup of `GL_2(Ẑ)` with `c ≡ 0, d ≡ 1 mod N` (AdelicAlgebraicGroups §5.2), not the local subgroup `K_1(v)` of `PGL_n` of ALS.0.10.
 - heckeAction_not_on_cochains: The geometric formulas give operators up to chain homotopy on a
   chosen singular cochain complex. A ring homomorphism to `End_D(R)` does not by itself specify a
   strict `D(H⊗R)` lift; the latter needs the equivariant-derived-invariants construction and its
@@ -2836,7 +2845,7 @@ translation, trace and the boundary triangle. Construct the limit on the compati
 complexes of ALS.3.4, so it carries the same `H(G^S,K^S) ⊗ O`-action as the discrete complex.
 Use ALS.1.6 and ALS.2.4's bounded finite free coefficient models: their reductions have surjective
 transition maps in each degree, so the derived inverse limit is the termwise limit and completeness
-identifies it with the original model. The finite models rest on ALS.2.4's smooth triangulation
+identifies it with the original model. The finite models rest on ALS.2.11's smooth triangulation
 target. There is
 no assertion that the integral limit is an object of the smooth discrete category. The statement
 assumes precisely these coefficient, good-level and finite-model hypotheses.
@@ -4630,7 +4639,7 @@ GeometricTopology supplies triangulations (Layer 11, `IsTriangulable`). Whitehea
 triangulation theorem appears there only as item 1 ("Smooth implies PL") of the section *The
 smoothing-and-triangulation comparison*, which is not a layer and does not treat manifolds with
 boundary, so the boundary-compatible smooth triangulation of compact manifolds with boundary used
-by ALS.2.4 and ALS.2.10 is a target of ALS.2.4. IntegralHeckeAndGaloisDeterminants supplies
+by ALS.2.10 and ALS.2.11 is a target of ALS.2.11. IntegralHeckeAndGaloisDeterminants supplies
 derived Hecke
 images, ghosts, finite local factors and idempotent splitting of a perfect complex with a
 commutative action (Layer 2), the spherical Hecke polynomials (Layer 3a)
@@ -4819,7 +4828,7 @@ canonical models and their compactifications are not treated.
   coefficients).
 - **GeometricTopology**: Layer 11 (`IsTriangulable`). The smooth triangulation theorem is item 1
   ("Smooth implies PL") of its section *The smoothing-and-triangulation comparison*, outside its
-  layers and without boundary; ALS.2.4 states the form with boundary as its own target.
+  layers and without boundary; ALS.2.11 states the form with boundary as its own target.
 - **EnhancedDerivedSheaves**: §0.1 (`ClassicalDerived.enhancedCategory`, the derived category of
   module sheaves over a commutative ring on an essentially small site, here the site of opens of
   a topological space, with its `D⁺` and the identification of its homotopy category with

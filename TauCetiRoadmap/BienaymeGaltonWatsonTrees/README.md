@@ -57,11 +57,9 @@ and its route use; every claim carries a source locator in parentheses or says t
 here. `AD` is Abraham–Delmas, `J` is Janson's survey of simply generated trees, `JF` is Janson's
 article on fringe subtrees, `LG` is Le Gall's survey, `P` is Pitman's lecture notes, `LP` is the
 book of Lyons and Peres, `N` is Neveu's article and `K` is Kesten's, all listed under References;
-page numbers are the printed ones. `Suggested.lean` states the headline theorems of each layer and
-declares every Lean name that this README gives as the roadmap's own, except
-`PlaneTree.exists_equiv_planeTreeUnit` (1.2): its statement uses the `PlaneTree α` of
-WellQuasiOrdersAndKruskal, which is not on `main`, so `Suggested.lean` cannot import it, and the
-README gives its Lean form.
+page numbers are the printed ones. `Suggested.lean` states the headline theorems of each layer.
+The equivalence of 1.2 is given only in the README, because `Suggested.lean` does not import
+WellQuasiOrdersAndKruskal.
 
 ## Conventions
 
@@ -172,8 +170,8 @@ property determines `e` by induction. (Proved here.)
 
 WellQuasiOrdersAndKruskal 1.1 specifies the labelled plane trees `PlaneTree α`, with the single
 constructor `PlaneTree.node : α → List (PlaneTree α) → PlaneTree α`, and their size, the number of
-nodes (WellQuasiOrdersAndKruskal, Conventions). At `α = Unit` these are the trees of 1.1. Prove
-`PlaneTree.exists_equiv_planeTreeUnit`: there is an equivalence `e : PlaneTree ≃ PlaneTree Unit`
+nodes (WellQuasiOrdersAndKruskal, Conventions). At `α = Unit` these are the trees of 1.1. Prove that
+there is an equivalence `e : PlaneTree ≃ PlaneTree Unit` (Lean form below)
 with `e (node ts) = node () (ts.map e)`, which determines `e` by induction, and
 
 - `e` preserves the ordered list of children: the children of `e (node ts)` are the images of the
@@ -183,9 +181,9 @@ with `e (node ts) = node () (ts.map e)`, which determines `e` by induction, and
 
 (Proved here, by induction on trees.) The general induction principle for plane trees, in which
 the hypothesis for `node a ts` may use every member of `ts`, is that of WellQuasiOrdersAndKruskal
-1.1; this roadmap uses its `α = Unit` case through `e`. The Lean form is given here and not in
-`Suggested.lean`, because WellQuasiOrdersAndKruskal is not on `main`; `size` stands for the size
-function of its 1.1, which its `Suggested.lean` does not name.
+1.1; this roadmap uses its `α = Unit` case through `e`. The Lean form is given here, since
+`Suggested.lean` does not import WellQuasiOrdersAndKruskal; `size` stands for the size function of
+its 1.1, which its `Suggested.lean` does not name.
 
 ```lean
 theorem PlaneTree.exists_equiv_planeTreeUnit :
@@ -419,8 +417,9 @@ The contour determines the tree, and its image is the set of Dyck paths. Define
 `DyckStep`, and `PlaneForest.dyckSteps f`, the steps of the tree `node f` (not of the forest
 contour `PlaneForest.contour f`: for `f = [leaf, leaf]` they are `U D U D`, while the forest
 contour is `[0, 0]`). Prove `PlaneTree.exists_equiv_dyckWord`: there is an
-equivalence `e : PlaneTree ≃ DyckWord` with `(e t).toList = t.dyckSteps`, `semilength (e t) + 1 =
-|t|`, and `C_i = #U − #D` among the first `i` steps (proved here). Its inverse is the first-return
+equivalence `e : PlaneTree ≃ DyckWord` with `(e t).toList = t.dyckSteps`,
+`semilength (e t) + 1 = |t|`, and `C_i = #U − #D` among the first `i` steps (proved here). Its
+inverse is the first-return
 decomposition: Mathlib's `DyckWord.insidePart` and `DyckWord.outsidePart` split a nonzero Dyck
 word `p` as `nest (insidePart p) + outsidePart p`. The tree of `p` is `node (s :: ts)`, where `s` is
 the tree of the inside part and `ts` are the root subtrees of the tree of the outside part; the
@@ -541,8 +540,9 @@ Proposition, pp. 202–203; LG, Proposition 1.3, p. 251, for the subcritical and
 Prove: `prune` is measurable, `bgwLaw ν` is a probability measure, and the cylinder formula
 `bgwLaw_truncate`: for a finite tree `t` of height at most `h`,
 `P(truncate h T = t) = ∏_{u ∈ t, |u| < h} ν{k_u(t)}` (AD, (10), p. 6). Route: the event is the
-intersection over the vertices `u` of `t` of depth less than `h` of `{the offspring number at u is
-k_u(t)}`, a cylinder of the product measure (Mathlib's `Measure.infinitePi_map_restrict`).
+intersection over the vertices `u` of `t` of depth less than `h` of
+`{the offspring number at u is k_u(t)}`, a cylinder of the product measure (Mathlib's
+`Measure.infinitePi_map_restrict`).
 
 **Checks.**
 
@@ -932,8 +932,9 @@ and tilted laws.
   If `ρ > 1` (J, Lemma 13.3): let `τ_n` solve `Ψ(τ_n) = (n − 1)/n` (4.3), so `τ_n → 1`. The laws
   `tiltedLaw ν τ_n` have span `d`, mean `(n − 1)/n`, converge to `ν`, and have bounded third
   moments because `τ_n ≤ τ_* < ρ`; and `ν` has a finite variance because `ρ > 1`. So (a) applies.
-  The tilt identity for words, `∑_{x ∈ ℕ^n, ∑ x = m} ∏ a b^(x_i) w(x_i) = a^n b^m ∑_{x ∈ ℕ^n, ∑ x = m}
-  ∏ w(x_i)` (J, (10.9), p. 33, proved as in 4.1), turns it into
+  The tilt identity for words,
+  `∑_{x ∈ ℕ^n, ∑ x = m} ∏ a b^(x_i) w(x_i) = a^n b^m ∑_{x ∈ ℕ^n, ∑ x = m} ∏ w(x_i)`
+  (J, (10.9), p. 33, proved as in 4.1), turns it into
   `P(S_n = n − 1) = τ_n^(−(n−1)) Φ(τ_n)^n (d + o(1))/√(2πσ²n) = e^(o(n))`. If `ρ = 1` (J, Lemma 13.4):
   truncate `ν` to `w^(K)_k = p_k 1{k ≤ K}`, with `K` so large that `w^(K)` has span `d` and charges
   some `k ≥ 2`. Its generating function `Φ_K` is a polynomial, and some `τ_K` has `Ψ_K(τ_K) = 1`.
@@ -1008,8 +1009,9 @@ the size-biased BGW process of generation sizes alone is not treated here (Scope
   children (Tau Ceti `weighted_poissonMeasure`);
 - `kestenLaw_truncate` (size biasing): for a tree `t` of height at most `h`,
   `P(truncate h T* = t) = Z_h(t) m^(−h) P(truncate h T = t)` (AD, Lemma 2.11, p. 11; LP, (12.2),
-  p. 415; J, (5.11), p. 16); with the spine marked, `P(truncate h T* = t, the spine passes through
-  v) = m^(−h) P(truncate h T = t)` for each `v` of depth `h`;
+  p. 415; J, (5.11), p. 16); with the spine marked,
+  `P(truncate h T* = t, the spine passes through v) = m^(−h) P(truncate h T = t)` for each `v` of
+  depth `h`;
 - the grafting form: for a finite tree `t`, a leaf `x` of `t` and the set `T(t, x)` of trees
   obtained by grafting a tree on `x`, `P(T* ∈ T(t, x)) = m^(−|x|) P(T ∈ T(t, x))` (AD, Lemma 3.2,
   p. 15);
@@ -1381,8 +1383,7 @@ Imported from its `Suggested.lean` (namespace `TauCetiRoadmap.RungeKuttaOrderThe
 
 ### From TauCetiRoadmap.WellQuasiOrdersAndKruskal
 
-Not imported: that roadmap is not on `main`, so the statement of 1.2 that uses it is given in the
-README only.
+Not imported by `Suggested.lean`: the statement of 1.2 that uses it is given in the README only.
 
 - 1.1: `PlaneTree α`, with the single constructor
   `PlaneTree.node : α → List (PlaneTree α) → PlaneTree α`; its size, the number of nodes; and the
@@ -1425,8 +1426,7 @@ of the local limit 5.4 for every critical law, or of the ratio limit 5.5. Other 
 of the total progeny and the hitting-time theorem are listed in BranchingProcessesAndRandomGraphs.
 
 **What this roadmap takes from the library.** The library's author is the author of this roadmap,
-and the library is released under Apache-2.0. Each declaration name of `Suggested.lean` was
-searched for in the library's `BGW/` directory at `v1.0.1`.
+and the library is released under Apache-2.0.
 
 - *Names.* Comparing final identifiers, with the root namespace ignored (`BGW` there,
   `TauCetiRoadmap.BienaymeGaltonWatsonTrees` here), many declarations of `Suggested.lean` share their name

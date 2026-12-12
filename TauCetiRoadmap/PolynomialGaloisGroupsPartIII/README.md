@@ -111,15 +111,10 @@ pointwise on `Subgroup (Equiv.Perm (Fin n))`, that contain a subgroup acting tra
 - For `1 ≤ n ≤ 5`, sending a label `j` to the class of `TauCeti.referenceSubgroup n j` is a
   bijection from `TauCeti.TransitiveGroupIndex n` onto `TransitiveSubgroupClass n`; this is the
   native classification of the base roadmap (Layer 6) in counting form.
-- **The count** (`card_transitiveSubgroupClass`). For `n = 1, …, 11`,
-  `Nat.card (TransitiveSubgroupClass n)` is `1, 1, 2, 5, 5, 16, 7, 50, 34, 45, 8` (Butler–McKay,
-  the classification through degree eleven, uncertified; the numbers for degrees 2 to 11 are Table
-  2 of Conway–Hulpke–McKay, p. 7, `conway-hulpke-mckay` lines 282–285). The proof is 1.2 applied to the
-  rows of 1.3, together with their pairwise nonconjugacy.
 
 *Needs:* Mathlib `ConjAct`, `MulAction.orbitRel`, `MulAction.IsPretransitive`; the native
 classification for `n ≤ 5` (Tau Ceti `TauCeti.existsUnique_transitiveGroupLabel_five` and its
-degree-three and degree-four forms); 1.2 and 1.3 for `6 ≤ n ≤ 11`.
+degree-three and degree-four forms).
 
 **Checks.**
 
@@ -127,13 +122,10 @@ degree-three and degree-four forms); 1.2 and 1.3 for `6 ≤ n ≤ 11`.
   group, the three conjugates of `D₄`, `A₄` and `S₄`, nine subgroups in five classes. A definition
   counting subgroups instead of classes gives 9.
 - `n = 0`: `Fin 0` is empty, the trivial subgroup acts transitively vacuously, and there is one
-  class, whereas `TauCeti.numTransitiveGroups 0 = 0`. The count is therefore stated from `n = 1`,
-  and the class count is not the native row count at `n = 0`.
+  class, whereas `TauCeti.numTransitiveGroups 0 = 0`. The count of 1.4 is therefore stated from
+  `n = 1`, and the class count is not the native row count at `n = 0`.
 - `n = 2`: the trivial subgroup does not act transitively on two points, so the only class is
   `S₂`. A definition that dropped the transitivity condition would count 2.
-- Conjugacy, not abstract isomorphism: the two subgroups `6T7` and `6T8` are isomorphic to
-  `S₄` and have different parity (1.3), so they are not conjugate and count twice; abstract
-  isomorphism types would count them once.
 
 ### 1.2 Completeness by descent through transitive maximal subgroups
 
@@ -149,13 +141,6 @@ of `𝓡` of smaller order.
 Prove the invariants that separate rows: conjugate subgroups of `Equiv.Perm α` have the same
 order, the same parity (containment in `alternatingGroup α`), the same primitivity, and the same
 number of elements of each full cycle type.
-
-For each degree `6 ≤ n ≤ 11`, the rows of 1.3 satisfy the hypothesis of the descent criterion,
-and any two distinct rows of the same degree are not conjugate. Both are finite statements about
-explicitly generated subgroups; for each row they consist of the list of its transitive maximal
-subgroups up to conjugacy in the row, each matched by an explicit conjugating permutation to a
-row of smaller order, and, for each pair of rows, a separating invariant or a direct argument.
-How a finite statement is proved is not prescribed.
 
 *Needs:* Mathlib `Finite.to_isCoatomic`, `Subgroup.closure`, `alternatingGroup`,
 `MulAction.IsPreprimitive`, `Equiv.Perm.cycleType`; 1.3 for the rows.
@@ -196,9 +181,6 @@ Its API:
   the vanishing of the count above eleven; their consumers are refactored. Unrestricted, the
   primitivity column would assert that `6T6` is primitive (it has `n ≠ 4`) and the solvability
   column that `6T16 = S₆` is solvable (it has `n ≠ 5`); both are false;
-- **the labelled classification**: for `1 ≤ n ≤ 11`, every transitive subgroup of
-  `Equiv.Perm (Fin n)` has exactly one label `j`, and distinct labels are not conjugate. With 1.1
-  this is the count read through the rows;
 - **the `6T6` comparison**: for `r = (0 2 4)(1 3 5)` and `t = (2 5)`, the closure of `{r, t}` is
   `TauCeti.referenceSubgroup 6 5` (the label `6T6`). It has order 24, acts transitively, preserves
   the block system `{{0,3},{1,4},{2,5}}`, acts on the three blocks through the cyclic group of
@@ -211,7 +193,7 @@ These statements are not expressible at the pinned Tau Ceti, where
 
 *Needs:* the TransGrp generator input; Mathlib `Subgroup.closure`, `alternatingGroup`,
 `MulAction.IsBlock`, `MulAction.IsPreprimitive`; Tau Ceti's native family and its degree-at-most-five
-theorems; 1.2 for completeness and separation.
+theorems.
 
 **Checks.** The degree-six rows, computed from the TransGrp generators (order, parity `+` for even,
 primitive, solvable):
@@ -251,6 +233,33 @@ primitive, solvable):
 - `6T6` is odd, imprimitive and solvable; `6T16` is odd, primitive and not solvable. These are the
   two rows at which the unrestricted degree-five columns fail.
 
+### 1.4 Completeness and separation of the rows through degree eleven
+
+For each degree `6 ≤ n ≤ 11`, the rows of 1.3 satisfy the hypothesis of the descent criterion,
+and any two distinct rows of the same degree are not conjugate. Both are finite statements about
+explicitly generated subgroups; for each row they consist of the list of its transitive maximal
+subgroups up to conjugacy in the row, each matched by an explicit conjugating permutation to a
+row of smaller order, and, for each pair of rows, a separating invariant or a direct argument.
+How a finite statement is proved is not prescribed.
+
+- **the labelled classification**: for `1 ≤ n ≤ 11`, every transitive subgroup of
+  `Equiv.Perm (Fin n)` has exactly one label `j` of 1.3, and distinct labels are not conjugate.
+  With 1.1 this is the count read through the rows.
+- **The count** (`card_transitiveSubgroupClass`). For `n = 1, …, 11`,
+  `Nat.card (TransitiveSubgroupClass n)` is `1, 1, 2, 5, 5, 16, 7, 50, 34, 45, 8` (Butler–McKay,
+  the classification through degree eleven, uncertified; the numbers for degrees 2 to 11 are Table
+  2 of Conway–Hulpke–McKay, p. 7, `conway-hulpke-mckay` lines 282–285). The proof is 1.2 applied to the
+  rows of 1.3, together with their pairwise nonconjugacy.
+
+*Needs:* 1.1 (the classes and the native classification for `n ≤ 5`); 1.2 (the descent criterion
+and the invariants that separate rows); 1.3 (the rows).
+
+**Checks.**
+
+- Conjugacy, not abstract isomorphism: the two subgroups `6T7` and `6T8` are isomorphic to
+  `S₄` and have different parity (1.3), so they are not conjugate and count twice; abstract
+  isomorphism types would count them once.
+
 ### Examples
 
 - `6T6`, with its blocks and quotient `3T1`, as above.
@@ -272,13 +281,13 @@ For a field `F` and a separable irreducible `f : F[X]` with `1 ≤ f.natDegree �
 there is exactly one `j : TauCeti.TransitiveGroupIndex f.natDegree` with
 `TauCeti.HasGaloisLabel f j`. The Galois image, read through any numbering of the roots, is
 transitive (`TauCeti.isPretransitive_map_range_galActionHom_iff`); its label exists and is unique
-by the labelled classification of 1.3; independence of the numbering is the native API. The label
+by the labelled classification of 1.4; independence of the numbering is the native API. The label
 determines the order of `f.Gal`, the parity of its action on the roots, primitivity and
 solvability, by the comparison lemmas of `TauCeti.HasGaloisLabel` extended to the new rows. Like
 1.3, this is not expressible at the pinned Tau Ceti for `f.natDegree ≥ 6`.
 
 *Needs:* Tau Ceti `TauCeti.HasGaloisLabel`, `TauCeti.isPretransitive_map_range_galActionHom_iff`;
-1.3.
+1.3 and 1.4.
 
 **Checks.**
 
@@ -816,8 +825,8 @@ it is implemented by the Tau Ceti declarations listed above.
 ## References
 
 - G. Butler and J. McKay, *The transitive groups of degree up to eleven*, Comm. Algebra 11 (1983)
-  863–911: the whole article is the list of transitive groups of degree at most eleven (1.1,
-  1.3). Uncertified (paywalled): cited by its locator, not read; the counts used are those of
+  863–911: the whole article is the list of transitive groups of degree at most eleven (1.3,
+  1.4). Uncertified (paywalled): cited by its locator, not read; the counts used are those of
   Conway–Hulpke–McKay, Table 2.
 - J. H. Conway, A. Hulpke and J. McKay, *On transitive permutation groups*, LMS J. Comput. Math. 1
   (1998) 1–8, `conway-hulpke-mckay`. Table 2, p. 7 (lines 282–285): the numbers of transitive and
