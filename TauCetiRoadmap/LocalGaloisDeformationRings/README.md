@@ -1199,7 +1199,7 @@ The coefficient period comparison supplies exact tensor and dual comparisons, co
 - A Tate-curve representation retains `N≠0` after finite extension; it is excluded by the crystalline subcategory.
 - Over `E[ε]/(ε²)`, the comparison transports extension classes and projective filtrations, not just the residue representation.
 
-*Needs:* the finite-flat targets listed above; [F.0.1](#f01-completed-coefficient-products-and-dimensions); `ArithmeticGaloisDuality`, `D7` local coefficient comparison.
+*Needs:* the finite-flat targets listed above; PadicPeriodRings §§6.1–6.3 and 7.3; NoncommutativeAndEquivariantIwasawa §F.6.4; [F.0.1](#f01-completed-coefficient-products-and-dimensions); `ArithmeticGaloisDuality`, `D7` local coefficient comparison.
 
 (Sources: [KisinPST], Proposition (2.7.2), Lemma (3.2.1) and Proposition (3.3.1), author DVI pp. 22–23, 27–29; [BellovinGee], §3.2 and Proposition 3.3.2, arXiv v3 pp. 29–30.)
 
@@ -1283,7 +1283,7 @@ The consumer `PadicHodgeTheory`, §§4.3 and 4.5, uses the `A=E` specialization 
 - For scalar commuting operators `φ=2`, `γ=3`, `d⁰(1)=(1,2)` and `d¹(1,2)=0`. At `(a,b)=(1,0)`, the degree-two value is 2 and Liu's value after swapping is `−2`, forcing the sign adapter.
 - Over `ℚ₂`, retain the finite Gamma torsion invariants; the character-first Kummer cup has trace 1 and its reverse has trace `−1`.
 
-*Needs:* [0.2](#02-period-descent-and-finite-coefficient-comparisons); `PhiGammaModulesAndIwasawaCohomology`, §§1.1–1.2 (coefficient Robba modules, étale equivalence, relative `D_rig`), §§3.4–3.6 and 3.8 (arithmetic Herr complex, Herr cohomology, Ext/Galois and cup/trace comparisons), §§4.4–4.5 (perfectness and derived coefficient change) and §§7.1, 7.5 (character lines and saturated triangulations).
+*Needs:* [0.2](#02-period-descent-and-finite-coefficient-comparisons); NoncommutativeAndEquivariantIwasawa §F.6.1; `PhiGammaModulesAndIwasawaCohomology`, §§1.1–1.2 (coefficient Robba modules, étale equivalence, relative `D_rig`), §§3.4–3.6 and 3.8 (arithmetic Herr complex, Herr cohomology, Ext/Galois and cup/trace comparisons), §§4.4–4.5 (perfectness and derived coefficient change) and §§7.1, 7.5 (character lines and saturated triangulations).
 
 (Sources: [DING25], §3.2.2, arXiv p. 61, deformation rings and tangent identifications; Kedlaya–Pottharst–Xiao, [Cohomology of arithmetic families of (φ,Γ)-modules](https://arxiv.org/abs/1203.5718), Theorem 2.2.17, Definition 2.3.3, Proposition 2.3.7, Definition 2.3.10 and Theorems 4.4.2–4.4.5; [Pottharst, Analytic families of finite-slope Selmer groups](https://msp.org/ant/2013/7-7/p02.xhtml), Theorems 2.3, 2.8 and Lemma 2.9, pp. 1594, 1598; [Liu, Cohomology and duality for (φ,Γ)-modules over the Robba ring](https://arxiv.org/abs/0711.4346), §2.1 and Theorems 2.8, 4.7.)
 
@@ -1294,7 +1294,7 @@ For `A=E[ε]/(ε²)`, the trivial rank-one representation has `D_rig(A)` with th
 
 ### Dependencies
 
-The canonical-module, coefficient-period, ordinary-period and Herr-cohomology inputs enter from DeformationAndDerivedPatchingAlgebra §3.9, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3–R07.4, ClassFieldTheory Layer 7 and PhiGammaModulesAndIwasawaCohomology. Among this roadmap's targets Layer 0 depends only on Layer F; 1.7, 1.23 and the later type and ordinary targets consume it.
+The canonical-module, coefficient-period, ordinary-period and Herr-cohomology inputs enter from DeformationAndDerivedPatchingAlgebra §3.9, FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.3–R07.4, ClassFieldTheory Layer 7, PhiGammaModulesAndIwasawaCohomology, PadicPeriodRings §§6.1–6.3 and 7.3 and NoncommutativeAndEquivariantIwasawa §§F.6.1 and F.6.4. Among this roadmap's targets Layer 0 depends only on Layer F; 1.7, 1.23 and the later type and ordinary targets consume it.
 
 ## Layer 1: Universal lifting rings and coefficient infrastructure
 
