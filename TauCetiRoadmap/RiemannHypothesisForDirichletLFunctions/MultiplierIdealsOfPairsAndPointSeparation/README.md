@@ -513,7 +513,8 @@ extension).
 ### 9.13 Bertini for a birational base-point-free linear system
 
 *Origin:* adapted from Chow and van der Waerden (1937), §1, p. 693, and Satz 1, p. 695, the factorisation of the associated form of a variety at the
-points where it meets a general linear space, and from Jouanolou (1983), Bertini's theorems: the statement that
+points where it meets a general linear space, and from Jouanolou (1983), Théorème I.6.10 and Corollaire I.6.11,
+Bertini's theorems for the inverse image of a general hyperplane under a morphism to a projective space: the statement that
 packages them for the image of a birational base-point-free linear system over a field of characteristic zero, with
 one polynomial `Q` over `k` valid over every extension, the open set `U`, the degree `δ = (L^D)` and the injectivity
 of `φ_V` on `Z(s)`, is this roadmap's own formulation.
@@ -751,7 +752,7 @@ Layer 5: Chow groups, proper pushforward and degrees of zero-cycles (§5.2), the
 - Lawrence Ein and Robert Lazarsfeld, *A geometric effective Nullstellensatz*, Invent. Math. 137 (1999), 427–448, arXiv:math/9810004, Proposition 1.2 (ii), with its case Proposition 1.1 (ii): global division by the monomials in sections generating a twisted ideal (9.13a).
 - Lawrence Ein, Robert Lazarsfeld and Karen E. Smith, *Uniform bounds and symbolic powers on smooth varieties*, Invent. Math. 144 (2001), 241–252, arXiv:math/0005098, proof of Theorem 2.2, the case of a smooth subvariety of codimension equal to the dimension: the identity `I_ℓ = I_Z^{ℓ+1−D}` between the multiplier ideals and the powers of its ideal (9.13a).
 - Wei-Liang Chow and B. L. van der Waerden, *Zur algebraischen Geometrie IX: Über zugeordnete Formen und algebraische Systeme von algebraischen Mannigfaltigkeiten*, Math. Ann. 113 (1937), 692–704, §1, p. 693, and Satz 1, p. 695: the associated form of a variety as the product of the linear forms at the points where it meets a general linear space (9.13).
-- J.-P. Jouanolou, *Théorèmes de Bertini et applications*, Progress in Math. 42, Birkhäuser, 1983: Bertini's theorems (9.13).
+- J.-P. Jouanolou, *Théorèmes de Bertini et applications*, Progress in Math. 42, Birkhäuser, 1983, Théorème I.6.10 and Corollaire I.6.11: Bertini's theorems for the inverse image of a general hyperplane under a morphism to a projective space, smoothness in characteristic zero among them (9.13).
 - J. Kollár and T. Matsusaka, *Riemann–Roch type inequalities*, Amer. J. Math. 105 (1983), 229–252: the nearest published result to 9.13b.
 - H. Esnault and E. Viehweg, *Lectures on Vanishing Theorems*, DMV Seminar, Birkhäuser, 1992 (the authors' web edition, p. 44), Properties 5.4 d): Kodaira's lemma (9.10d).
 - The Stacks Project, Divisors, Definition 31.14.12 (01WV) and Lemma 31.14.13 (02OO): pullback of effective Cartier divisors (9.10a); Varieties, Definition 33.45.3 (0BEP), Lemma 33.45.6 (0BES) and Proposition 33.45.13 (0BJ8): numerical intersections, their additivity over the components of top dimension, and asymptotic Riemann–Roch (Conventions, 9.10d, 9.12c).
