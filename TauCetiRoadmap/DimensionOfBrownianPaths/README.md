@@ -25,20 +25,21 @@ The headline theorems are these.
   `{t ≤ T : B s ≤ B t for all s ≤ t}` have Hausdorff dimension at least `1/2`. On the way, the
   probability that `B` vanishes somewhere in `[a, a + ε]`, `a > 0`, is `(2/π) arctan √(ε/a)`.
 
-The probabilistic inputs are named theorems of StochasticCalculus (Lévy's uniform modulus, the
-reflection principle) and Mathlib's Brownian motion (Gaussian increments, the weak Markov property,
-symmetry, shifts), with the negative moments of a Gaussian vector derived from Tau Ceti's chi
-distribution. The geometric inputs are FractalGeometry's box-counting dimensions, its mass
-distribution principle and energy criterion, and the capacitary dimension of compact sets of
-ProjectionsSlicesAndKakeya; this roadmap is the "random fractals and Brownian paths" topic that
-FractalGeometry leaves outside its scope.
+The probabilistic inputs are Mathlib's Brownian motion (Gaussian increments, the weak Markov
+property, symmetry, shifts), Tau Ceti's Hölder regularity of Brownian paths and reflection
+principle, StochasticCalculus' predicate for Brownian motion in `d` coordinates, and the negative
+moments of a Gaussian vector derived from Tau Ceti's chi distribution. The geometric inputs are
+FractalGeometry's box-counting dimensions, their comparison with the Hausdorff dimension and its
+energy criterion, and the capacitary dimension of compact sets of ProjectionsSlicesAndKakeya; this
+roadmap is the "random fractals and Brownian paths" topic that FractalGeometry leaves outside its
+scope.
 
 Layer 1 copies the definitions. Layer 2 treats the range: the uniform upper bound, McKean's
 theorem through the energy of the image of a capacitary measure, and the range of time sets with
 nonempty interior. Layer 3 computes the
 Hausdorff and box dimensions of the Brownian graph. Layer 4 computes the zero-hitting
 probability, bounds the level sets by counting dyadic intervals, and bounds the record times
-from below by the mass distribution principle.
+from below through their image, which contains every level up to the running maximum.
 
 ## Conventions
 
@@ -84,26 +85,21 @@ from below by the mass distribution principle.
   `Y t − Y s` has the law of `X t − X s`. For a Brownian `B` the hypotheses hold by
   `IsPreBrownianReal.aemeasurable` and the continuity field; for `X` in `E`, by the same for each
   coordinate, since `X t = b.repr.symm (fun i => b.repr (X t) i)`.
-- *(H) Hölder paths.* For `IsBrownianReal B P`: almost surely, for every `γ ∈ [0, 1/2)` and every
-  `T`, `B` is `γ`-Hölder on `[0, T]`. Apply StochasticCalculus' `brownian_exact_uniform_modulus`
-  at every integer horizon `n ≥ 1` and intersect with the continuity event; fix `ω` there and
-  `n`. Let `S(h)` be the supremum of `|B t − B s|` over `s, t ≤ n` with `|t − s| ≤ h`; the path is
-  continuous on `[0, n]`, so this set is bounded and `|B t − B s| ≤ S(h)` whenever `|t − s| ≤ h`.
-  The limit gives `h₀ ∈ (0, 1)` with `S(h) ≤ 2 √(2 h log(1/h))` for `0 < h ≤ h₀`. For `0 ≤ γ < 1/2`
-  the function `√(2 log(1/h)) h^(1/2 − γ)` is at most `K_γ = √(2/(e(1 − 2γ)))` on `(0, 1)` (its
-  maximum, at `h = e^(−1/(1 − 2γ))`). For `0 < |t − s| ≤ h₀` take `h = |t − s|`:
-  `|B t − B s| ≤ 2 K_γ |t − s|^γ`. For `|t − s| > h₀`, `|B t − B s| ≤ 2 max_{[0, n]} |B|`, which
-  is at most `2 max_{[0, n]} |B| · h₀^(−γ) |t − s|^γ`. So `B` is Hölder with exponent `γ` on
-  `[0, n]`, for every `γ ∈ [0, 1/2)` at once, and on `[0, T]` for every `T ≤ n`. For `X` in `E`,
+- *(H) Hölder paths.* For `IsBrownianReal B P`: almost surely, for every `γ` with `0 < γ < 1/2`
+  and every `T`, `B` is Hölder of exponent `γ` on `[0, T]`, with a constant depending on `γ`, `T`
+  and the path. This is Tau Ceti's `ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith`, one
+  null set for all exponents `γ ∈ ℝ≥0` below `1/2` and all horizons at once. For `X` in `E`, apply
+  it to each of the `d` coordinates `b.repr (X ·) i`, which are `IsBrownianReal` by the first part
+  of `IsBrownianVector`, and intersect the `d` events. Then
   `‖X t − X s‖ = ‖b.repr (X t − X s)‖ ≤ Σᵢ |b.repr (X t) i − b.repr (X s) i|`, so `X` is Hölder
-  with the same exponents.
+  with the same exponents and the sum of the coordinate constants.
 - *(M) Monotonicity and order of the box dimensions.* If `A ⊆ A'` then
   `upperBoxDim A ≤ upperBoxDim A'` and `lowerBoxDim A ≤ lowerBoxDim A'` (FractalGeometry 2.4, from
   Mathlib's `coveringNumber_subset_le`, `N(ε, A) ≤ N(ε/2, A')`), and
   `lowerBoxDim A ≤ upperBoxDim A` (FractalGeometry 2.1). With FractalGeometry's
   `dimH_le_lowerBoxDim` (2.2), `dimH A ≤ lowerBoxDim A ≤ upperBoxDim A`.
 - *(R) Rational windows.* A set `I ⊆ ℝ≥0` with nonempty interior contains `[q, q']` for some
-  rationals `0 ≤ q < q'`, and `dimH [q, q'] = 1` (`isometry_subtype_coe`, `Isometry.dimH_image`,
+  rationals `0 ≤ q < q'`, and `dimH [q, q'] = 1` (`isometry_subtypeVal`, `Isometry.dimH_image`,
   `Real.dimH_of_nonempty_interior`). Every `I ⊆ ℝ≥0` has `dimH I ≤ 1`, the dimension of `ℝ`
   (`Real.dimH_univ_eq_finrank`).
 - *(G) Negative moments of a Gaussian vector.* If `E` is a finite-dimensional real inner-product
@@ -136,6 +132,8 @@ Copy verbatim, in this roadmap's namespace, `IsBrownianVector` from StochasticCa
 The copies are what the statements below mention; the theorems of those roadmaps about them are
 cited, not restated.
 
+*Needs:* StochasticCalculus §6.4; FractalGeometry §2.1.
+
 ### Examples
 
 For the increment `X t − X s` of 2.2's route in `E` of dimension `2`, `t ≠ s`, the moment of (G)
@@ -155,11 +153,13 @@ Prove `ae_forall_dimH_image_le`: if the coordinates of `X` in `b` satisfy `IsBro
 almost surely, for every `A ⊆ ℝ≥0`, `dimH X(A) ≤ 2 dimH A` (BP Corollary 6.4.2, p. 171, for
 `d = 1`, and the upper half of the proof of Theorem 7.1.2, p. 199).
 
-Route (proved here). Work on the event of (H) for `X`. For `γ < 1/2` and `n ∈ ℕ`, `X` is Hölder of
-exponent `γ` on `A ∩ [0, n]` (`HolderOnWith.mono`), so Mathlib's `HolderOnWith.dimH_image_le`
-gives `dimH X(A ∩ [0, n]) ≤ dimH (A ∩ [0, n]) / γ ≤ dimH A / γ`. Since `X(A)` is the union over
-`n` of these images, `dimH_iUnion` gives `dimH X(A) ≤ dimH A / γ`. Let `γ = 1/2 − 1/k`,
-`k → ∞`: `dimH A / γ` decreases to `2 dimH A` (`dimH A ≤ 1` is finite, (R)).
+Route (proved here). Work on the event of (H) for `X`. For `0 < γ < 1/2` and `n ∈ ℕ`, `X` is
+Hölder of exponent `γ` on `A ∩ [0, n]` (`HolderOnWith.mono`), so Mathlib's
+`HolderOnWith.dimH_image_le`, which needs the exponent positive, gives
+`dimH X(A ∩ [0, n]) ≤ dimH (A ∩ [0, n]) / γ ≤ dimH A / γ`. Since `X(A)` is the union over `n` of
+these images, `dimH_iUnion` gives `dimH X(A) ≤ dimH A / γ`. Let `γ = 1/2 − 1/k` for `k ≥ 3`, so
+that `1/6 ≤ γ < 1/2`, and `k → ∞`: `dimH A / γ` decreases to `2 dimH A` (`dimH A ≤ 1` is finite,
+(R)).
 
 **Checks.**
 
@@ -167,7 +167,9 @@ gives `dimH X(A ∩ [0, n]) ≤ dimH (A ∩ [0, n]) / γ ≤ dimH A / γ`. Since
   most `1`; the bound is not sharp when `2 dimH A > d`.
 - For `d = 0` every image is a point or empty, of dimension `0`.
 
-*Needs:* (H), (R); Mathlib `HolderOnWith.mono`, `HolderOnWith.dimH_image_le`, `dimH_iUnion`.
+*Needs:* §1.1; (H), (R); Tau Ceti `ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith`;
+Mathlib `HolderOnWith.mono`, `HolderOnWith.dimH_image_le`, `dimH_iUnion`,
+`Real.dimH_univ_eq_finrank`.
 
 ### 2.2 McKean's dimension doubling
 
@@ -218,8 +220,10 @@ many `α` approach `dimH A`.
   continuous path and of dimension at most `1/2` by 4.3, is mapped to `{0}`; a version of the
   theorem uniform in `A` would give it dimension `0`, which BP Theorem 6.10.6 (p. 187) excludes.
 
-*Needs:* (G), 2.1, (V); ProjectionsSlicesAndKakeya 1.1 (`capacity`) and 1.2
-(`dimH_eq_iSup_capacity`); FractalGeometry 3.3 (`hausdorffMeasure_eq_top_of_energy_ne_top`);
+*Needs:* §1.1, §2.1; (G), (V); ProjectionsSlicesAndKakeya §1.1, §1.2; FractalGeometry §3.3;
+Tau Ceti `TauCeti.Probability.stdGaussian_map_norm`,
+`TauCeti.Probability.integrable_rpow_chiMeasure_iff`,
+`TauCeti.Probability.chiMeasure_eq_withDensity`;
 Mathlib `IsPreBrownianReal.hasLaw_sub`, `iIndepFun.comp`, `iIndepFun_iff_map_fun_eq_pi_map`,
 `gaussianReal_map_const_mul`, `stdGaussian_eq_map_pi_orthonormalBasis`, `lintegral_lintegral_swap`,
 `Measure.le_map_apply`, `le_dimH_of_hausdorffMeasure_ne_zero`,
@@ -246,7 +250,7 @@ uses the occupation measure, the image of Lebesgue measure on `[0, 1]`, in place
 - `d = 1`: `X([0, 1])` is an interval, of dimension `1`.
 - `I = [0, ∞)` is allowed: the range of the whole path has dimension `2`.
 
-*Needs:* 2.1, 2.2, (R).
+*Needs:* §1.1, §2.1, §2.2; (R); Mathlib `Real.dimH_of_nonempty_interior`, `Isometry.dimH_image`.
 
 ### Examples
 
@@ -256,8 +260,8 @@ Remark 6.4.7, p. 173; not proved here): dimension `2` does not mean positive are
 
 ### Dependencies
 
-Layer 1; StochasticCalculus 6.3 through (H); Tau Ceti's chi distribution through (G);
-ProjectionsSlicesAndKakeya 1.1–1.2; FractalGeometry 3.3.
+§§2.1–2.3 use §1.1; §2.2 uses ProjectionsSlicesAndKakeya §1.1 and §1.2 and FractalGeometry §3.3;
+Tau Ceti's Hölder regularity enters through (H) and its chi distribution through (G).
 
 ## Layer 3: the graph
 
@@ -270,7 +274,7 @@ p. 174, for `I = [0, 1]`; Corollary 6.4.1, p. 171).
 
 Route.
 
-- *Upper bounds (proved here).* On the event of (H), for `n ≥ 1` and `γ < 1/2` the function
+- *Upper bounds (proved here).* On the event of (H), for `n ≥ 1` and `0 < γ < 1/2` the function
   `x ↦ B x.toNNReal` is `γ`-Hölder on `[0, n]` (`Real.toNNReal` is `1`-Lipschitz), and its graph
   over `[0, n]` is the graph of `B` over `[0, n] ⊆ ℝ≥0`. Its upper box dimension is at most
   `2 − γ` (BP Lemma 5.1.2, pp. 136–137), by the following count. Let `C` be the Hölder constant
@@ -311,10 +315,10 @@ Route.
 - At `α = 3/2` the first exponent of the route's bound is `1/2 − α = −1`, and `∫₀¹ du/u = ∞`: the
   bound stops exactly at the claimed dimension.
 
-*Needs:* (V), (H), (M), (R); FractalGeometry 2.1, 2.2 (`dimH_le_lowerBoxDim`), 2.4 and 3.3;
-Mathlib `Metric.coveringNumber_two_mul_le_externalCoveringNumber`,
-Mathlib `IsPreBrownianReal.hasLaw_sub`, `lintegral_lintegral_swap`,
-`le_dimH_of_hausdorffMeasure_ne_zero`, `dimH_iUnion`.
+*Needs:* §1.1; (V), (H), (M), (R); FractalGeometry §2.1, §2.2, §2.4, §3.3; Tau Ceti
+`ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith`; Mathlib
+`Metric.coveringNumber_two_mul_le_externalCoveringNumber`, `IsPreBrownianReal.hasLaw_sub`,
+`lintegral_lintegral_swap`, `le_dimH_of_hausdorffMeasure_ne_zero`, `dimH_iUnion`.
 
 ### Examples
 
@@ -323,7 +327,8 @@ is `(2/√(2π)) · 6`), integrable on `(0, 1]`; at `α = 1.49` the first expone
 
 ### Dependencies
 
-Layer 1; StochasticCalculus 6.3 through (H); FractalGeometry 2.1, 2.2, 2.4 and 3.3.
+§3.1 uses §1.1 and FractalGeometry §2.1, §2.2, §2.4 and §3.3; Tau Ceti's Hölder regularity
+enters through (H).
 
 ## Layer 4: level sets and record times
 
@@ -352,8 +357,9 @@ principle). Work for a general level `c`; `c = 0` gives this statement and 4.2 t
   `∫ P{∃ u ≤ ε, W u = c − x} d(gaussianReal 0 a)(x)` (`Measure.prod_apply_symm`).
 - *Reflection.* The point `x = c` is null for `gaussianReal 0 a`, `a > 0`. For `x ≠ c` let
   `σ = ±1` be the sign of `c − x`; `σ W` is Brownian (`IsBrownianReal.neg`), and on continuous
-  paths `∃ u ≤ ε, W u = c − x` holds if and only if `∃ u ≤ ε, |c − x| ≤ σ W u`. StochasticCalculus'
-  `brownian_reflection` gives probability `2 P{|c − x| ≤ σ W ε} = P{|c − x| ≤ |W ε|}`, by the
+  paths `∃ u ≤ ε, W u = c − x` holds if and only if `∃ u ≤ ε, |c − x| ≤ σ W u`. Tau Ceti's
+  reflection principle `ProbabilityTheory.IsBrownianReal.measure_exists_le_ge` gives probability
+  `2 P{|c − x| ≤ σ W ε} = P{|c − x| ≤ |W ε|}`, by the
   symmetry of `gaussianReal 0 ε` (for `ε = 0` all three are `0`).
 - *The Gaussian computation.* Hence the probability is `P{|c − √a G| ≤ √ε |G'|}` for independent
   standard Gaussians `G`, `G'`. For `c = 0` and `ε > 0`, polar coordinates
@@ -369,7 +375,8 @@ principle). Work for a general level `c`; `c = 0` gives this statement and 4.2 t
   formula would read `arctan √(ε/0) = arctan 0 = 0` with Lean's division.
 - `arctan x ≤ x` gives `(2/π) √(ε/a)`, the case `c = 0` of 4.2.
 
-*Needs:* (V); StochasticCalculus 6.2 (`brownian_reflection`); Mathlib `IsBrownianReal.shift`,
+*Needs:* (V); Tau Ceti `ProbabilityTheory.IsBrownianReal.measure_exists_le_ge`; Mathlib
+`IsBrownianReal.shift`,
 `IsBrownianReal.neg`, `IsPreBrownianReal.congr`, `IsPreBrownianReal.indepFun_shift`,
 `IndepFun.congr`, `IsPreBrownianReal.hasLaw_eval`, `indepFun_iff_map_prod_eq_prod_map_map`,
 `Measure.prod_apply_symm`, `lintegral_comp_polarCoord_symm`, `Real.arctan_inv_of_pos`,
@@ -391,7 +398,7 @@ Route (proved here). By 4.1's route the probability is `P{|c − √a G| ≤ √
 - `ε = a`, `c = 0`: the probability is `1/2` by 4.1 and the bound is `2/π`.
 - `a = 0`, `c = 0`: the probability is `1`; the bound is not claimed there.
 
-*Needs:* 4.1 (its route); Mathlib `gaussianReal_of_var_ne_zero`.
+*Needs:* §4.1; Mathlib `gaussianReal_of_var_ne_zero`.
 
 ### 4.3 Level sets have dimension at most one half
 
@@ -421,7 +428,7 @@ Route (BP's proof, with 4.2 in place of Lemma 6.10.4). Fix `n ≥ 1` and write `
 **Checks.**
 
 - A level `c > 0` is not reached on `[0, T]`, `T > 0`, with probability
-  `1 − 2 P{c ≤ B T} > 0` (StochasticCalculus' `brownian_reflection`); on that event
+  `1 − 2 P{c ≤ B T} > 0` (Tau Ceti's reflection principle); on that event
   `L ∩ [0, T] = ∅`, whose box dimensions are `0`. Negative levels follow by symmetry. A Brownian
   motion started at `x`, `x + B`, has zero set `{t | B t = −x}`, the level set at `c = −x`.
 - `I` unbounded: for `c = 0`, StochasticCalculus' `brownian_lil` makes `B` take both signs at
@@ -429,7 +436,7 @@ Route (BP's proof, with 4.2 in place of Lemma 6.10.4). Fix `n ≥ 1` and write `
   for bounded `I`.
 - At `m = 4`, `Σ_{j=1}^{15} j^(−1/2) = 6.41… ≤ 2 √15 = 7.74…`, and `1 + (2/π) · 6.41… = 5.08… ≤ 12`.
 
-*Needs:* 4.2, (M); FractalGeometry 2.1, 2.2 (`dimH_le_lowerBoxDim`) and 2.4; Mathlib
+*Needs:* §1.1, §4.2; (M); FractalGeometry §2.1, §2.2, §2.4; Mathlib
 `lintegral_tsum`, `ae_lt_top`, `Metric.coveringNumber_anti`, `dimH_iUnion`.
 
 ### 4.4 Record times have dimension at least one half
@@ -438,29 +445,26 @@ Prove `ae_le_dimH_recordTimes`: if `IsBrownianReal B P`, then almost surely, for
 the set `{t ≤ T : B s ≤ B t for all s ≤ t}` has Hausdorff dimension at least `1/2`
 (BP Lemma 6.10.3, p. 184, for `T = 1`).
 
-Route (BP's proof, written out).
+Route (proved here). BP's proof bounds the record times from below by the mass distribution
+principle applied to the measure `dM`; the image of the record times gives a shorter route.
 
-- *A positive maximum.* For `t > 0` and `k ≥ 1`, StochasticCalculus' `brownian_reflection` gives
-  `P{∃ s ≤ t, 1/k ≤ B s} = 2 P{1/k ≤ B t}`, which tends to `2 · (1/2) = 1` as `k → ∞`. These events
-  lie in `{M t > 0}`, so `P{M t > 0} = 1`; intersect over `t = 1/j` to get, almost surely,
-  `M T > 0` for every `T > 0`. Intersect with the events of (H), of path continuity and of
-  `B 0 = 0` (`IsPreBrownianReal.eval_zero_ae_eq_zero`).
-- *The measure of the running maximum.* Fix such `ω`, `T > 0` and `γ < 1/2`. `M` is continuous and
-  nondecreasing with `M 0 = 0`; let `ν` be the measure on `ℝ≥0` obtained from the Stieltjes measure
-  of `x ↦ M (min (max x 0) T)` on `ℝ` (`StieltjesFunction.measure`) by restriction to `ℝ≥0`. It
-  gives `(u, v]` the mass `M v − M u` for `u ≤ v ≤ T` (`StieltjesFunction.measure_Ioc`), has no
-  atoms, and does not charge `(T, ∞)`.
-- *Ball bound.* For `u ≤ v ≤ T`, `M v − M u ≤ max_{[u, v]} B − B u ≤ C (v − u)^γ` with the Hölder
-  constant `C` of (H) on `[0, T]`, because `M u ≥ B u`. So every closed ball of radius `r` has
-  `ν`-mass at most `C (2r)^γ`.
-- *`ν` lives on the record times `R`.* The set `U = {t ≤ T : B t < M t}` is relatively open in
-  `[0, T]` and does not contain `0`. If `[u, v] ⊆ U` then `M v = M u`: otherwise the maximum of `B`
-  on `[u, v]` exceeds `M u` and is attained at some `w`, which is then a record time. So `U` is the
-  union of the countably many `ν`-null intervals `(u, v]` with rational `u` and `v` rational or
-  equal to `T` and `[u, v] ⊆ U`, and `ν(R) = ν([0, T]) = M T > 0`.
-- *Conclusion.* FractalGeometry's `measure_le_mul_hausdorffMeasure` with `s = γ` and constant
-  `C 2^γ` gives `0 < M T ≤ C 2^γ μH[γ] R`, so `μH[γ] R ≠ 0` and `dimH R ≥ γ`
-  (`le_dimH_of_hausdorffMeasure_ne_zero`); let `γ ↑ 1/2` through rationals.
+- *A positive maximum.* For `t > 0` and `k ≥ 1`, Tau Ceti's reflection principle
+  `ProbabilityTheory.IsBrownianReal.measure_exists_le_ge` gives
+  `P{∃ s ≤ t, 1/k ≤ B s} = 2 P{1/k ≤ B t}`, which tends to `2 P{0 < B t} = 2 · (1/2) = 1` as
+  `k → ∞`. These events lie in `{M t > 0}`, so `P{M t > 0} = 1`; intersect over `t = 1/j` to get,
+  almost surely, `M T > 0` for every `T > 0`. Intersect with the event of (H), of path continuity
+  and of `B 0 = 0` (`IsPreBrownianReal.eval_zero_ae_eq_zero`).
+- *The image of the record times.* Fix such `ω`, `T > 0`, and write `R` for the record times up
+  to `T`. For `0 ≤ y ≤ M T`, the set `{s ≤ T : B s = y}` is closed and nonempty (intermediate
+  value theorem between `0`, where `B 0 = 0 ≤ y`, and a point of `[0, T]` where `B` attains
+  `M T`); let `t` be its least element (`IsClosed.csInf_mem`). If some `s < t` had `B s > y`, the
+  intermediate value theorem on `[0, s]` would give a point before `t` with value `y`; so
+  `B s ≤ y = B t` for all `s ≤ t`, and `t ∈ R`. Hence `[0, M T] ⊆ B(R)`.
+- *Conclusion.* For `0 < γ < 1/2`, `B` is Hölder of exponent `γ` on `R ⊆ [0, T]` by (H), so
+  Mathlib's `HolderOnWith.dimH_image_le` gives `dimH B(R) ≤ dimH R / γ`. As `M T > 0`, the
+  interval `[0, M T]` has nonempty interior in `ℝ` and dimension `1`
+  (`Real.dimH_of_nonempty_interior`), so `1 ≤ dimH B(R) ≤ dimH R / γ` (`dimH_mono`), that is,
+  `γ ≤ dimH R`. Let `γ ↑ 1/2` through rationals.
 
 **Checks.**
 
@@ -472,11 +476,11 @@ Route (BP's proof, written out).
   theorem that `M − B` is a Markov process with the transition kernels of `|B|` (BP Theorem 6.9.5,
   p. 182); that step is not taken here (Scope).
 
-*Needs:* (H); StochasticCalculus 6.2 (`brownian_reflection`); FractalGeometry 3.1
-(`measure_le_mul_hausdorffMeasure`); Mathlib `StieltjesFunction.measure`,
-`StieltjesFunction.measure_Ioc`, `StieltjesFunction.measure_Icc`, `Measure.comap`,
+*Needs:* (H); Tau Ceti `ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith`,
+`ProbabilityTheory.IsBrownianReal.measure_exists_le_ge`; Mathlib
 `IsPreBrownianReal.eval_zero_ae_eq_zero`, `IsPreBrownianReal.hasLaw_eval`,
-`le_dimH_of_hausdorffMeasure_ne_zero`.
+`intermediate_value_Icc`, `IsClosed.csInf_mem`, `HolderOnWith.dimH_image_le`,
+`Real.dimH_of_nonempty_interior`, `dimH_mono`.
 
 ### Examples
 
@@ -486,8 +490,9 @@ the count grows like the square root of the number of intervals.
 
 ### Dependencies
 
-StochasticCalculus 6.2 and 6.3; FractalGeometry 2.1, 2.2, 2.4 and 3.1; Mathlib's Brownian
-motion.
+§4.3 uses §1.1 and FractalGeometry §2.1, §2.2 and §2.4; §4.2 uses §4.1 and §4.3 uses §4.2;
+§4.1 and §4.4 use Tau Ceti's reflection principle, §4.4 also its Hölder regularity through (H),
+and all four Mathlib's Brownian motion.
 
 ## Scope and ownership
 
@@ -508,14 +513,16 @@ Already owned elsewhere and therefore not targets:
   `TauCeti.Probability.integrable_rpow_chiMeasure_iff`,
   `TauCeti.Probability.integral_rpow_chiMeasure`), from which (G) derives the negative moments
   that 2.2 uses.
-- StochasticCalculus owns Lévy's uniform modulus (6.3, `brownian_exact_uniform_modulus`), the
-  reflection principle (6.2), the strong Markov property (6.1), the local time and the Tanaka
-  formula (6.6), and the predicate `IsBrownianVector` (6.4), copied here. Its §1.1 constructs a
-  Brownian motion with Hölder paths of every exponent below `1/2` in prose; (H) derives the
-  property for every `IsBrownianReal` from its 6.3 statement. YoungIntegrationAndRoughPaths 7.2
-  contains Hölder exponents in `(1/3, 1/2)` inside its rough-path lift.
-- FractalGeometry owns the box-counting dimensions (copied), `dimH_le_lowerBoxDim` (2.2), the mass
-  distribution principle (3.1), Frostman's lemma for compact sets (3.2) and the energy criterion
+- Tau Ceti owns the Hölder regularity of Brownian paths of every exponent below `1/2`
+  (`ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith`), which is (H) for scalar paths, and
+  the reflection principle (`ProbabilityTheory.IsBrownianReal.measure_exists_le_ge`), used in 4.1
+  and 4.4.
+- StochasticCalculus owns Lévy's uniform modulus (6.3), the strong Markov property (6.1), the
+  local time and the Tanaka formula (6.6), and the predicate `IsBrownianVector` (6.4), copied
+  here. YoungIntegrationAndRoughPaths 7.2 contains Hölder exponents in `(1/3, 1/2)` inside its
+  rough-path lift.
+- FractalGeometry owns the box-counting dimensions (copied), `dimH_le_lowerBoxDim` (2.2),
+  Frostman's lemma for compact sets (3.2) and the energy criterion
   (3.3); it lists random fractals and Brownian paths among the topics outside it.
   ProjectionsSlicesAndKakeya owns Riesz capacity and the capacitary dimension of compact sets
   (1.1, 1.2), which 2.2 consumes.
@@ -585,8 +592,8 @@ everywhere continuous, measurable modification of a pre-Brownian process, almost
 every exponent below `1/2` on every `[0, T]`, which also covers (V) for scalar processes); and
 LeanPool (commit `c948577d`), `LeanPool/KLS/BrownianMotion/Gaussian/BrownianMotion.lean`,
 `IsPreBrownianReal.memHolder_mk` (local Hölder continuity of the continuous modification, by Rémy
-Degenne). (H) is derived here from StochasticCalculus 6.3 so that the routes rest on statements of
-this repository. formal-papers also proves, in
+Degenne). (H) is cited from Tau Ceti, whose statement covers all exponents and horizons with
+one null set. formal-papers also proves, in
 `PaperLib/MeasureTheory/Geometric/GraphDimension/HolderOscillation.lean`,
 the theorem upperBoxDim_graphOn_Icc_le_of_holderOnWith: the graph of a function Hölder of exponent
 `σ ∈ (0, 1]` on `[a, b]` has upper box dimension at most `2 − σ` (with its own `upperBoxDim`); the
@@ -625,7 +632,7 @@ material but no dimension statement on Brownian paths.
   `Real.arctan_inv_of_pos`.
 - `Mathlib/Topology/MetricSpace/HausdorffDimension.lean`: `HolderOnWith.dimH_image_le`
   (`dimH (f '' s) ≤ dimH s / r`, `0 < r`), `dimH_iUnion` (countable index), `dimH_mono`,
-  `Isometry.dimH_image`, `Real.dimH_of_nonempty_interior`; `isometry_subtype_coe`;
+  `Isometry.dimH_image`, `Real.dimH_of_nonempty_interior`; `isometry_subtypeVal`;
   `le_dimH_of_hausdorffMeasure_ne_zero`.
 - `Mathlib/Topology/MetricSpace/CoveringNumbers.lean`: `Metric.coveringNumber`,
   `Metric.coveringNumber_subset_le` (`A ⊆ B → N(ε, A) ≤ N(ε/2, B)`), `Metric.coveringNumber_anti`,
@@ -634,10 +641,9 @@ material but no dimension statement on Brownian paths.
   `measurable_uncurry_of_continuous_of_measurable`, `lintegral_lintegral_swap` (a.e.-measurable
   integrand for the product of s-finite measures), `lintegral_tsum`, `ae_lt_top`,
   `Measure.le_map_apply` (`μ (f ⁻¹' s) ≤ μ.map f s` for a.e.-measurable `f`, any `s`),
-  `Measure.prod_apply_symm`, `Measure.comap`, `iIndepFun.comp`,
-  `indepFun_iff_map_prod_eq_prod_map_map` (finite measure), `StieltjesFunction.measure`,
-  `StieltjesFunction.measure_Ioc`, `StieltjesFunction.measure_Icc`, `HolderOnWith.mono`,
-  `intermediate_value_Icc`.
+  `Measure.prod_apply_symm`, `iIndepFun.comp`,
+  `indepFun_iff_map_prod_eq_prod_map_map` (finite measure), `HolderOnWith.mono`,
+  `intermediate_value_Icc`, `IsClosed.csInf_mem`.
 
 ### From Tau Ceti
 
@@ -653,18 +659,18 @@ material but no dimension statement on Brownian paths.
   (hk : 0 < k) (hs : 0 < s)`: `chiMeasure k s` is Lebesgue measure with the chi density. Used in
   (G).
 
-Tau Ceti's Brownian files (filtered Brownian motion, Girsanov, the exponential martingale,
-geometric Brownian motion) contain no statement on path geometry and are not used.
+- `TauCeti/Probability/BrownianMotion/Regularity.lean`:
+  `ProbabilityTheory.IsBrownianReal.ae_exists_holderOnWith (hB : IsBrownianReal B P)`: almost
+  surely, for every `γ : ℝ≥0` with `γ < 1/2` and every `T : ℝ≥0`, there is `C` with
+  `HolderOnWith C γ (B · ω) (Iic T)`. Used in (H).
+- `TauCeti/Probability/BrownianMotion/Reflection.lean`:
+  `ProbabilityTheory.IsBrownianReal.measure_exists_le_ge (hB : IsBrownianReal B P) (t : ℝ≥0)
+  (ha : 0 < a)`: `P {ω | ∃ s ≤ t, a ≤ B s ω} = 2 * P {ω | a ≤ B t ω}`. Used in 4.1 and 4.4.
 
 ### From TauCetiRoadmap.StochasticCalculus
 
 - §6.4, `IsBrownianVector {d : ℕ} (P : Measure Ω) (B : Fin d → ℝ≥0 → Ω → ℝ)`: every coordinate
   `IsBrownianReal`, coordinate paths `iIndepFun` (copied in 1.1).
-- §6.3, `brownian_exact_uniform_modulus (P) [IsProbabilityMeasure P] (B) (hB : IsBrownianReal B P)
-  (T : ℝ≥0) (hT : 0 < T)`: almost surely, as `h → 0⁺`, the supremum of `|B t − B s|` over
-  `s, t ≤ T` with `dist s t ≤ h`, divided by `√(2 h log(1/h))`, tends to `1`. Used in (H).
-- §6.2, `brownian_reflection (P) [IsProbabilityMeasure P] (B) (hB : IsBrownianReal B P) (t : ℝ≥0)
-  (a : ℝ) (ha : 0 < a)`: `P {ω | ∃ s ≤ t, a ≤ B s ω} = 2 * P {ω | a ≤ B t ω}`. Used in 4.1 and 4.4.
 
 ### From TauCetiRoadmap.FractalGeometry
 
@@ -672,9 +678,6 @@ geometric Brownian motion) contain no statement on path geometry and are not use
 - §2.1, the fact `lowerBoxDim A ≤ upperBoxDim A` listed under the definitions. Used in (M).
 - §2.2, `dimH_le_lowerBoxDim (A : Set X)` on an `EMetricSpace`: `dimH A ≤ lowerBoxDim A`.
 - §2.4, the fact that both box-counting dimensions are monotone in the set. Used in (M).
-- §3.1, `measure_le_mul_hausdorffMeasure (μ) (hs : 0 ≤ s) (hC : C ≠ 0) (hε : 0 < ε)
-  (h : ∀ x ∈ E, ∀ r, 0 < r → r ≤ ε → μ (closedBall x r) ≤ C * ENNReal.ofReal r ^ s)`:
-  `μ E ≤ C * μH[s] E`, on a Borel metric space. Used in 4.4.
 - §3.3, `hausdorffMeasure_eq_top_of_energy_ne_top (μ) (hA : μ A ≠ 0) (hs : 0 < s)
   (h : ∫⁻ x, ∫⁻ y, edist x y ^ (-s) ∂μ ∂μ ≠ ∞)`: `μH[s] A = ∞`, on a Borel metric space. Used in
   2.2 and 3.1.
