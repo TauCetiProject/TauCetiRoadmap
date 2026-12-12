@@ -558,6 +558,47 @@ not conclusions from a numerical object match. The extension/local-module
 correspondence remains owned here, with actual field and P(z) construction
 owned by the VOA supplier.
 
+For the rationality/Jacobi proof route cited in HKL Theorem 3.4, record
+Huang [Hu3], *Generalized Rationality and a “Jacobi Identity” for
+Intertwining Operator Algebras*, q-alg/9704008v3, Lemma 4.1,
+Theorems 4.2–4.3, Remark 4.5 and Proposition 1.7. On a supplied finite-colour
+realization satisfying Definition 2.1's module, associativity, skew and
+other axioms, replace its arbitrary-length product-convergence requirement
+by the specified three-field absolute convergence on |z₁|>|z₂|>|z₃|>0,
+exactly as in Remark 4.5; retain the other convergence premises of this route.
+For this selected source proof require each colour's weight support to lie
+in h_a+ℤ with h_a∈ℝ, as assumed immediately after Definition 2.1.
+Two-field formal identities do not supply the three-field analytic premise.
+Theorem 2.5's rationality and finite-family assumptions belong to its
+conditional realization route; they are not new hypotheses of general
+HKL Theorems 3.2–3.4 or a global restriction on all extension modules.
+
+In that realization, use the fixed multivalued function-module basis over
+ℂ[x₁,x₁⁻¹,x₂,x₂⁻¹,(x₁−x₂)⁻¹]. Each input has only finitely many rational
+coordinates; no finite basis or single rational function for an arbitrary
+intertwiner correlation is inferred. Compare the product, opposite product
+and iterate through their respective expansions and the same fusing and
+braiding maps, including the x₁=x₀+x₂ substitution in the iterate.
+
+For each actual extension-module M, prove the module-specific two-A-state
+product/iterate rationality and all-mode Jacobi comparison on the same
+A-action, pairing and P(z) branches. Proposition 1.7 is a VOA specialization,
+so it cannot directly replace this module proof. When using the finite-colour
+route, supply its closed realization and the exact specialization of the
+three-field sums; otherwise retain the module-specific proof obligation.
+Match integer A-modes, the ordinary weight pieces, truncation, conformal
+action and pairings; do not assume the A-module Jacobi identity being proved.
+The source's ordinary and older generalized-module definitions do not
+establish the modern logarithmic/Jordan or arbitrary weak-module branch.
+Those original targets retain their full carriers and analytic suppliers.
+
+The v3 reproduced OCR selected statements and proofs were read; this does
+not qualify a PDF/journal-page dictionary, the cited FHL formal-Jacobi proof,
+or native inverse-functor and action/field adapters. Associativity and
+convergence are inputs to this source route, not a construction of the
+vertex tensor structure it uses. The VOA supplier owns these analytic
+inputs; this roadmap consumes them for its existing conditional comparison.
+
 When that same underlying A is supplied with a finite semisimple
 presentation `A≅⊕_i M_i^(m_i)`, construct its restriction to every actual
 weight α piece and prove `dim A_α=Σ_i m_i dim (M_i)_α`. Under the specified
