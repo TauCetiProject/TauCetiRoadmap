@@ -785,8 +785,9 @@ of this section with the cited sources.
 ### Dependencies
 
 Mathlib (`DerivedCategory`, `CategoryTheory.Sheaf.H`, `LieModule.Cohomology`, `Module.Projective`);
-RepresentationTheory/LieGroups, Layers 2 and 9; RepresentationTheory/LieHighestWeight, Layers 4, 5,
-7 and 9; DifferentialGeometry, Layers 0 and 6; AdelicAlgebraicGroups §§1.3–1.4, 2.1, 3.4, 3.6;
+RepresentationTheory/LieGroups, Layers 2 and 9; RepresentationTheory/LieHighestWeight, Layers 5,
+7 and 9; Tau Ceti (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`,
+`TauCeti.exists_isCompl_of_isKilling`); DifferentialGeometry, Layers 0 and 6; AdelicAlgebraicGroups §§1.3–1.4, 2.1, 3.4, 3.6;
 ALS.F.4; SmoothRepresentationsOfLocalGroups SR.0 and SR.0d.2.
 
 ## Layer ALS.0: Symmetric spaces, arithmetic quotients and local geometry
@@ -3764,7 +3765,8 @@ Layers ALS.0–ALS.3; the first four targets of Layer ALS.5a; IntegralHeckeAndGa
 Layers 2, 3a and 3b; SmoothRepresentationsOfLocalGroups SR.2.2 and SR.4.1; ReductiveGroupsPartII
 RG2.3.3, RG2.4.2 and RG2.4.4; Layer ALS.F (ALS.F.2, ALS.F.5 and ALS.F.7);
 RepresentationTheory/LieHighestWeight,
-Layers 4, 5 and 9; Mathlib (`groupCohomology`,
+Layers 7 and 9; Tau Ceti (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`,
+`TauCeti.exists_isCompl_of_isKilling`, `TauCeti.casimirElement`); Mathlib (`groupCohomology`,
 `CategoryTheory.IsIdempotentComplete`).
 
 ## Layer ALS.5a: Finite-level duality with orientation coefficients
@@ -4756,10 +4758,13 @@ coordinates and the symmetric space use the same involution and fixed compact su
 RepresentationTheory/LieGroups supplies the closed-subgroup theorem (Layer 2) and, in Layer 9 (the
 Cartan, Iwasawa, and KAK decompositions), the Cartan, Iwasawa and `KAK` decompositions of a real
 reductive group, with its notions of a Cartan involution and of a real reductive structure on an abstract Lie group.
-RepresentationTheory/LieHighestWeight supplies the classification of finite-dimensional irreducible
-modules of split semisimple and reductive Lie algebras in characteristic zero by dominant integral
-highest weights, complete reducibility, and the centre of the enveloping algebra with the
-Harish-Chandra isomorphism (Layers 4, 5, 7 and 9). ClassFieldTheory supplies the local and global
+RepresentationTheory/LieHighestWeight supplies the duals of the irreducibles `L(λ)` (Layer 5), the
+centre of the enveloping algebra with the Harish-Chandra isomorphism (Layer 7), and reductive Lie
+algebras and `gl_n` (Layer 9). Tau Ceti supplies, for a Lie algebra with nondegenerate Killing form
+over a field of characteristic zero, Weyl's complete reducibility
+(`TauCeti.exists_isCompl_of_isKilling`) and, over an algebraically closed such field, the unique
+dominant integral highest weight of a finite-dimensional irreducible module
+(`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`). ClassFieldTheory supplies the local and global
 Artin maps, arithmetically normalized, with local–global compatibility and reciprocity (Layers 7,
 10 and 11). AlgebraicTopology supplies local coefficient systems and
 twisted and relative singular chains (Stage 2, item 6), cellular chains of CW pairs (Stage 4),
@@ -4971,11 +4976,14 @@ canonical models and their compactifications are not treated.
   reductive structures are defined on an abstract Lie group; ALS.0.2 shows that the algebraic
   Cartan involutions of ALS.0.1 give such structures on `G(F_∞)`. The right quotient `G/K` used
   here is reached from the left form by `g ↦ g⁻¹`.
-- **RepresentationTheory/LieHighestWeight**: Layer 4 (finite-dimensional irreducibles are the
-  `L(λ)` with `λ` dominant integral), Layer 5 (Weyl's complete reducibility), Layer 7 (the centre of
+- **RepresentationTheory/LieHighestWeight**: Layer 5 (for `λ` dominant integral, the dual of
+  `L(λ)` is `L(−w₀λ)`), Layer 7 (the centre of
   `U(L)` and the Harish-Chandra isomorphism, giving infinitesimal characters), Layer 9 (reductive
   Lie
-  algebras and `gl_n`).
+  algebras and `gl_n`). The highest-weight classification and Weyl's complete reducibility, which
+  LieHighestWeight also takes from Tau Ceti, are cited from Tau Ceti directly:
+  `TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible` and
+  `TauCeti.exists_isCompl_of_isKilling`.
 - **ClassFieldTheory**: Layer 7 (`artinMap`, its unramified normalization and
   `geometricArtinMap`), Layer 10 (global carriers and `infiniteArtinAt`), Layer 11
   (`globalArtinMap`, `globalArtinMap_local`, `globalArtinMap_principal`,
