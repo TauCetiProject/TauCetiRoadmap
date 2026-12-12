@@ -36,8 +36,11 @@ mathematical sources.
 
 G is a finite group, multiplication is ordered gh. The action constructions
 of §0.1 and the abelian and tensor constructions of §1.1 are over an arbitrary
-field k. Their finite-category and FP-dimension conclusions retain the
-algebraically closed field hypotheses of the named finite-tensor suppliers.
+field k. Unless a section explicitly specifies a different field, the
+remaining constructions in Layers 0–1, including §§0.2–0.4, 1.2 and 1.3,
+are over an algebraically closed field of arbitrary characteristic. Their
+finite-category and FP-dimension conclusions retain the algebraically
+closed field hypotheses of the named finite-tensor suppliers.
 Full faithfulness of the Rep_k(G) embedding requires End_C(1)=k explicitly;
 fusion and inverse-construction results in Layers 2–3 use an algebraically
 closed field of characteristic zero. General finite tensor categories are
