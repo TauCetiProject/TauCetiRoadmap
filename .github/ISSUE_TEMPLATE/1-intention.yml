@@ -478,6 +478,7 @@ body:
         - HeightsRationalPointsAndObstructions
         - HeightsRationalPointsAndObstructionsPartII
         - HermitianKTheoryOfPoincareCategories
+        - HiddenMarkovIdentifiabilityAndGrowthTransforms
         - HiddenMarkovModels
         - HigherHidaAndColemanTheory
         - HilbertModularForms
@@ -990,6 +991,7 @@ body:
         - SplinesAndMultiresolution
         - SporadicOrders
         - SpringerResolutionAndCharacteristicCycles
+        - StableHeightProcess
         - StableHomotopyKTheory
         - StableHomotopyKTheoryPartII
         - StableLocalLimitTheorems
