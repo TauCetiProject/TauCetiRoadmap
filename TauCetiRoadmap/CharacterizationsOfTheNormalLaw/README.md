@@ -24,7 +24,7 @@ has the law of `X₁` are centered normal) and the Herschel–Maxwell theorem (a
 exactly when its coordinates are centered normal with a common variance).
 
 Layer 1 proves Cramér's theorem by complex analysis (a summand of a normal law has an entire
-moment generating function without zeros, of order two). Layer 2 turns smoothness of a
+moment generating function without zeros, of order at most two). Layer 2 turns smoothness of a
 characteristic function into moments and analyticity into exponential moments, and proves
 Marcinkiewicz's theorem (a characteristic function equal to `exp` of a polynomial near `0` is
 normal). Layers 3–5 treat stability and rotations, independent linear forms, and independent
@@ -71,7 +71,7 @@ Route. The backward direction is Mathlib's `iIndepFun.hasGaussianLaw_fun_add`. F
    `mgf (X + Y) = mgf X · mgf Y` (`IndepFun.mgf_add`), so by the identity theorem
    `complexMGF X · complexMGF Y = complexMGF S = exp(m z + v z²/2)` on `ℂ`
    (`complexMGF_gaussianReal`). Hence `complexMGF X` has no zeros.
-3. *A logarithm of order two.* As `ℂ` is convex, hence simply connected (Tau Ceti
+3. *A logarithm of degree at most two.* As `ℂ` is convex, hence simply connected (Tau Ceti
    `Convex.isSimplyConnected`), `complexMGF X = exp ∘ g` for an entire `g` (Tau Ceti
    `TauCeti.exists_differentiableOn_eqOn_exp_comp`), normalized by `g 0 = 0`. Then
    `Re g z = log ‖complexMGF X z‖ ≤ log (mgf X (Re z)) ≤ log C + ‖z‖²/(4a)`
@@ -114,12 +114,16 @@ Let `μ` be a probability measure on `ℝ` and `C > 1`. If for every `q ∈ (0, 
 with `N(C x) ≤ q N(x)` for all `x > x₀`, then `μ` has finite moments of every finite order:
 `MemLp id p μ` for every `p ≠ ∞` (`memLp_of_tail_le_mul`) (Bryc, Cor 1.3.3, p. 8).
 
-Route. Fix `q ∈ (0, 1)`, take `x₀` from the hypothesis and `x₁ > max x₀ 0`. By induction
+Route. For `p = 0`, `MemLp id 0 μ` is a.e. strong measurability of `id`
+(`MeasureTheory.memLp_zero_iff_aestronglyMeasurable`), which holds. For `0 < p < ∞`, fix
+`q ∈ (0, 1)`, take `x₀` from the hypothesis and `x₁ > max x₀ 0`. By induction
 `N(Cʲ x₁) ≤ qʲ` for all `j`. For `x ≥ x₁` pick `j` with `Cʲ x₁ ≤ x < Cʲ⁺¹ x₁`; then
 `N(x) ≤ qʲ ≤ q⁻¹ (x/x₁)^(−β)` with `β = log(1/q)/log C`. The layer-cake formula
-`E|X|^p = ∫₀^∞ p x^(p−1) N(x) dx` is then finite for `p < β`, and `β` is as large as we like.
+`E|X|^p = ∫₀^∞ p x^(p−1) N(x) dx`, valid for `p > 0`, is then finite for `0 < p < β`, and `β`
+is as large as we like.
 
-*Needs:* Mathlib `MeasureTheory.lintegral_rpow_eq_lintegral_meas_le_mul` (layer cake).
+*Needs:* Mathlib `MeasureTheory.memLp_zero_iff_aestronglyMeasurable`,
+`MeasureTheory.lintegral_rpow_eq_lintegral_meas_le_mul` (layer cake).
 
 **Checks.**
 
@@ -183,15 +187,13 @@ J. Marcinkiewicz, 1938).
 
 Route. Let `X` have law `μ` and `φ(z) = ∫ exp(i z x) dμ`.
 
-0. *Extension to `ℂ`.* By 2.3 with radius `ε`, `E exp(a|X|) < ∞` for `a < ε`; let `R₀` be the
-   supremum of such `a`. On the strip `|Im z| < R₀`, `φ` is holomorphic
-   (`analyticOnNhd_complexMGF`) and equals `exp(Q(z))` near `0`, hence on the whole strip.
-   Suppose `R₀ < ∞` and take `0 < y < R₀`, `0 ≤ h < R₀`. With `F(w) = exp(Q(−i w))`, entire,
-   `E[X^k e^(yX)] = F^(k)(y)` (`iteratedDeriv_mgf`), and `|X^k e^(yX)| ≤ |X|^k` on `{X < 0}`,
-   so monotone convergence gives `E[e^((y+h)X); X ≥ 0] = ∑ hᵏ E[X^k e^(yX); X ≥ 0]/k!`
-   `≤ ∑ |F^(k)(y)| hᵏ/k! + E exp(h|X|) < ∞`, the Taylor series of `F` at `y` converging
-   absolutely. The same for `−X` (with `Q(−z)`) bounds `E[e^((y+h)|X|); X < 0]`, and `y + h`
-   exceeds `R₀` for `y, h` near `R₀`, a contradiction. So `R₀ = ∞` and `φ = exp ∘ Q` on `ℂ`.
+0. *Extension to `ℂ`.* By 2.3 with radius `ε` and the entire function `exp ∘ Q`,
+   `E exp(a|X|) < ∞` for `0 ≤ a < ε`, so `φ` is holomorphic on the strip `|Im z| < ε`
+   (`analyticOnNhd_complexMGF`). The strip is connected and contains the real line, and `φ`
+   equals `exp ∘ Q` on the real segment `(−ε, ε)`, so the identity theorem gives
+   `charFun μ t = exp(Q(t))` for every real `t`. Now 2.3 applies with every radius `R > 0` and
+   `f = exp ∘ Q`, holomorphic on the disc of radius `R`, and its second conclusion gives
+   `φ = exp ∘ Q` on every such disc, hence on `ℂ`.
 
 Write `z = x + i y` and `U = Re Q`.
 
@@ -212,7 +214,7 @@ Write `z = x + i y` and `U = Re Q`.
    is the characteristic function of `gaussianReal β (2γ)` (`charFun_gaussianReal`), and
    `Measure.ext_of_charFun` gives `μ = gaussianReal β (2γ)`.
 
-*Needs:* 2.3; Mathlib `analyticOnNhd_complexMGF`, `iteratedDeriv_mgf`,
+*Needs:* 2.3; Mathlib `analyticOnNhd_complexMGF`,
 `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`, `charFun_gaussianReal`,
 `Measure.ext_of_charFun`.
 
@@ -465,7 +467,8 @@ Forward, let `U = X + Y`, `V = X/U ∈ (0, 1)`, `c = E V`, `d = E V²`, and `L_X
 - A common rate is needed: for independent `Exp(1)` and `Exp(2)`, `E V = 2 − 2 log 2`,
   `E U = 3/2` and `E[VU] = E X = 1`, so `cov(V, U) = 3 log 2 − 2 ≠ 0`.
 - For `V ∼ Beta(p, q)`, `c = p/(p + q)` and `d = p(p + 1)/((p + q)(p + q + 1))` give `κ = 1/p`,
-  the shape found in step 3.
+  so step 3 finds the shape `a = 1/κ = p` for `X`; for `Beta(2, 3)`, `c = 2/5`, `d = 1/5`,
+  `κ = 1/2` and `a = 2`.
 
 ### Examples
 
@@ -474,7 +477,7 @@ Forward, let `U = X + Y`, `V = X/U ∈ (0, 1)`, `c = E V`, `d = E V²`, and `L_X
 
 ### Dependencies
 
-Layer 2; Tau Ceti gamma laws.
+§5.1 uses §2.1. §5.2 uses no other layer, only Mathlib mgfs and Tau Ceti gamma laws.
 
 ## Scope and ownership
 
@@ -496,7 +499,7 @@ forms, and the matrix (Wishart) forms of Lukacs' theorem.
 - `ProbabilityTheory.HasGaussianLaw` (`Probability/Distributions/Gaussian/HasGaussianLaw/Def.lean`),
   `ProbabilityTheory.IsGaussian`, `IsGaussian.eq_gaussianReal` (`…/Gaussian/Basic.lean`).
 - `iIndepFun.hasGaussianLaw_fun_add`, `IndepFun.hasGaussianLaw`,
-  `HasGaussianLaw.indepFun_of_covariance_eq_zero`, `IndepFun.hasGaussianLaw_sub_of_sub`
+  `HasGaussianLaw.indepFun_of_covariance_eq_zero`
   (`Probability/Distributions/Gaussian/HasGaussianLaw/Independence.lean`);
   `HasGaussianLaw.memLp_two`.
 - `charFun_gaussianReal`, `complexMGF_gaussianReal`, `gaussianReal_map_const_mul`
@@ -504,7 +507,9 @@ forms, and the matrix (Wishart) forms of Lukacs' theorem.
   equivalence), `map_pi_eq_stdGaussian` (`Probability/Distributions/Gaussian/Multivariate.lean`).
 - `Measure.ext_of_charFun` (finite measures,
   `MeasureTheory/Measure/CharacteristicFunction/Basic.lean`);
-  `iteratedDeriv_charFun`, `contDiff_charFun`, `contDiff_charFun'` (under `MemLp id n μ`),
+  `iteratedDeriv_charFun` (the `n`-th derivative) and `contDiff_charFun` (`C^n`), both for
+  `n : ℕ` under the single moment `MemLp id n μ`; `contDiff_charFun'` (`C^n` for every `n : ℕ∞`)
+  under every moment, `MemLp id k μ` for all `k : ℕ`;
   `taylor_charFun_two` (centered, unit variance)
   (`MeasureTheory/Measure/CharacteristicFunction/TaylorExpansion.lean`).
 - `complexMGF_mul_I`, `norm_complexMGF_le_mgf`, `analyticOnNhd_complexMGF` (on
@@ -520,7 +525,8 @@ forms, and the matrix (Wishart) forms of Lukacs' theorem.
   `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le` (Cauchy estimates);
   `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq` (identity theorem).
 - `MeasureTheory.lintegral_liminf_le` (Fatou),
-  `MeasureTheory.lintegral_rpow_eq_lintegral_meas_le_mul` (layer cake), `Matrix.det_vandermonde`.
+  `MeasureTheory.lintegral_rpow_eq_lintegral_meas_le_mul` (layer cake, for exponents `p > 0`),
+  `MeasureTheory.memLp_zero_iff_aestronglyMeasurable` (`LpSeminorm/Basic.lean`).
 
 ### From Tau Ceti
 
