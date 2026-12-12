@@ -916,7 +916,7 @@ inputs, not targets:
 - the theta functions, `λ` and `K = (π/2)θ₃²(0|τ)` with its Carlson form are SpecialFunctionsTheta's
   (its Layers 1–6);
 - `℘` and its differential equation (Mathlib), Weierstrass's `ζ` with its quasi-periods (Tau Ceti,
-  `TauCeti/Analysis/SpecialFunctions/Elliptic/WeierstrassZeta.lean`).
+  `TauCeti/Analysis/SpecialFunctions/Elliptic/Weierstrass/Zeta.lean`).
 
 **Auxiliary results.** The no-common-zero statement of 1.1, the Taylor-coefficient argument of
 3.2 and the star-shapedness of the domain of 8.1 are proved here as lemmas; they are not owned as
@@ -984,7 +984,7 @@ functions with Legendre's relation, and `arcsn` as `R_F`; it consumes the theta 
   (`TauCeti/Analysis/Complex/UpperHalfPlane/PeriodPair.lean`), for 7.1, 7.5.
 - `PeriodPair.weierstrassZeta`, `PeriodPair.hasDerivAt_weierstrassZeta`,
   `PeriodPair.weierstrassZeta_add_coe`, `PeriodPair.quasiPeriod`
-  (`TauCeti/Analysis/SpecialFunctions/Elliptic/WeierstrassZeta.lean`), for 7.5.
+  (`TauCeti/Analysis/SpecialFunctions/Elliptic/Weierstrass/Zeta.lean`), for 7.5.
 
 ### From Mathlib
 

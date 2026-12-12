@@ -1,0 +1,41 @@
+<!--tauceti-status:v1 {"roadmap":"FunctionFieldArithmeticPartII","to_sha":"de90b9f049eeed48e9df3e674da3180b10db207b","ts":"2026-12-10T01:28:24Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"framed root coordinates, normalization covers, chart-point groupoids, coordinate equivalences, local normalized coordinates (§1.111)","state":"partial"},{"id":"Layer 2","remaining":"root stacks over algebraic stacks, fpqc descent and stackification, algebraicity, coarse space, Deligne–Mumford locus","state":"partial"},{"id":"Layer 3","remaining":"Hopf instances, coefficient change, positive-divisibility coaction, coherent roots of unity, fpqc torsor towers and quotient, the infinite root stack","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"}],"readme_sha":"6a525bab9451e544e5b07069ceede70d25a1e2553ac083071851e2178d18b488","roadmap":"FunctionFieldArithmeticPartII","to_sha":"de90b9f049eeed48e9df3e674da3180b10db207b"}-->
+# Status: FunctionFieldArithmeticPartII
+
+This file documents the status of the FunctionFieldArithmeticPartII roadmap up until `de90b9f` (2026-12-10T01:28:24Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The affine algebra of roots, finite and infinite, works over an arbitrary commutative ring. This covers the μ_n-coaction on A[t]/(tⁿ − f) with its sharp comparison criteria, and the factorial and divisibility colimits with the universal coaction, the identification of the unity-root algebra with A[ℚ/ℤ], and invariants equal to A. Layers 1–3 are each partial, because nothing about framed coordinates, descent, torsors or stacks has landed. Layers 4–10, the geometric class field theory half, have not begun.
+
+### Named results
+
+- **The sharp comparison criteria for the finite root action.** The coordinate map B ⊗_A B → A[h]/(hⁿ − 1) ⊗_A B of μ_n × Spec B → Spec B ×_A Spec B, with B = A[t]/(tⁿ − f), is bijective exactly when n = 1 or f is a unit ([`rootChartComparison_bijective_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/RootChart/Basic.html#TauCeti.rootChartComparison_bijective_iff)). It is injective exactly when n = 1 or f is a nonzerodivisor ([`rootChartComparison_injective_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/RootChart/Basic.html#TauCeti.rootChartComparison_injective_iff)).
+- **Invariants of the infinite root chart.** An element of the factorial root chart C_A(f) is coinvariant for the rational-character coaction exactly when it is a constant from A, with nilpotents, torsion and f = 0 allowed ([`ratCharacterCoaction_eq_includeRight_iff`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RootsOfUnity/FactorialRootChart.html#TauCeti.factorialRootChart.ratCharacterCoaction_eq_includeRight_iff)). So the invariant subalgebra is A ([`invariantEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RootsOfUnity/FactorialRootChart.html#TauCeti.factorialRootChart.invariantEquiv)). This extends the finite-chart result ([`rootChartCoaction_eq_includeRight_iff`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/RootChart/Basic.html#TauCeti.rootChartCoaction_eq_includeRight_iff)).
+- **The unity-root algebra is the group algebra of ℚ/ℤ.** The map C_A(1) → A[ℚ/ℤ] with h_i ↦ e_[1/(i+1)!] is an isomorphism over every commutative ring, and it intertwines comultiplication, counit and antipode ([`ratCharacterEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RootsOfUnity/FactorialRootChart.html#TauCeti.factorialRootChart.ratCharacterEquiv)).
+- **Divisibility and factorial root charts agree.** The colimit of A[t]/(tⁿ − f) over all positive n ordered by divisibility is isomorphic to the factorial colimit, since factorials are cofinal ([`equivFactorialRootChart`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/RootChart/DivisibilityColimit.html#TauCeti.divisibilityRootChart.equivFactorialRootChart)).
+- **The universal property of the factorial root chart.** A compatible system of roots r_i, with r_0 = f and r_{i+1}^{i+2} = r_i, gives a unique A-algebra map out of C_A(f) ([`factorialRootChart.lift`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/RootChart/Colimit.html#TauCeti.factorialRootChart.lift)).
+
+### Notable definitions and infrastructure
+
+- **The universal coaction on the factorial chart** u_i ↦ h_i ⊗ u_i of C_A(1) on C_A(f) ([`coaction`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/RootChart/Colimit.html#TauCeti.factorialRootChart.coaction)). Together with the augmentation and the root-inverting [`antipode`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/RootChart/Colimit.html#TauCeti.factorialRootChart.antipode), it satisfies the counit, coassociativity and both antipode laws. This is what the D(ℚ/ℤ)-quotient will be built from.
+- **The finite root-chart coaction** t ↦ h ⊗ t on A[t]/(tⁿ − f) ([`rootChartCoaction`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/RootChart/Basic.html#TauCeti.rootChartCoaction)), with A[h]/(hⁿ − 1) identified with A[ℤ/n] ([`rootChartEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/AlgebraicGroup/RootsOfUnity/RootChart.html#TauCeti.RootsOfUnityGroup.rootChartEquiv)). Its character coordinates drive both the comparison criteria and every invariant computation.
+- **The divisibility root chart** D_A(f) ([`divisibilityRootChart`](https://taucetiproject.org/docs/TauCeti/RingTheory/AdjoinRoot/RootChart/DivisibilityColimit.html#TauCeti.divisibilityRootChart)), into which every finite chart embeds injectively. It is the form the README's coefficient-change and scheme comparisons are phrased in.
+
+### Roadmap coverage
+
+- **Layer 1** is partial. The coaction-and-comparison strand is complete, including the weighted permutation formula and the sharp injectivity, surjectivity and bijectivity criteria. Nothing has landed for framed root coordinates, normalization covers, chart-point groupoids, the coordinate equivalences, or local normalized coordinates.
+- **Layer 2** is partial. Only the affine invariant computation (§§2.2–2.3) is done. Root stacks over algebraic stacks, fpqc descent, stackification, algebraicity, the coarse space and the Deligne–Mumford locus are untouched.
+- **Layer 3** is partial, and its affine-algebra core is now largely in place. This covers both colimits and their comparison, the universal coaction with its Hopf laws, the infinite character isomorphism, and infinite coinvariants and invariants (§§3.163, 3.172–3.173). Still missing: the bundled bialgebra and Hopf instances (§§3.98, 3.107), cocommutativity, coefficient change of the colimits, the coaction over positive divisibilities, represented coherent roots of unity, the torsor towers and fpqc quotient, and the infinite root stack.
+- **Layers 4–10** are untouched.
+
+## The frontier
+
+- **Bundled Hopf structure on C_A(1) (§§3.87, 3.98, 3.107).** Every law needed by the bialgebra and Hopf algebra factories is proved. What remains is installing the instances and proving cocommutativity.
+- **Coefficient change and the positive-divisibility coaction (§§3.70, 3.79, 3.116, 3.138, 3.165–3.166, 3.174).** Transport the coaction and invariants along A → A′ and across the divisibility–factorial isomorphism, which is now available.
+- **Coherent roots of unity and the infinite fpqc torsor (§§3.127, 3.156–3.157, 3.170).** Represent coherent unit families as points of C_A(1), then build the infinite coframe torsor and the affine quotient equivalence. The invariant computation is the key input already in place.
+- **Framed root coordinates and normalization (rest of Layer 1, through §1.111).** Layer 2's fpqc descent and affine stackification depend on it.
+- **The graded root Picard stack (§4.1).** This opens the class field theory half. That half does not use infinite roots, so it can proceed in parallel.

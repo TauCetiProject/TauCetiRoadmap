@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.ExteriorPower.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
-public import TauCeti.AlgebraicGeometry.Modules.TensorProduct
+public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 public import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
 
 /-!

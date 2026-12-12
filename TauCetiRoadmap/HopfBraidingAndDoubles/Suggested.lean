@@ -1,0 +1,72 @@
+import Mathlib
+import TauCeti.Algebra.Category.FiniteHopfModuleCat.Monoidal
+
+/-!
+# Hopf braiding and doubles: native algebraic target signatures
+
+R lives in the unit group of the native tensor-product algebra. The two leg
+identities explicitly retain their different parenthesizations. The theorem
+`antipode_sq` is the inverse-free form of S²(h)=u h u⁻¹, including that u is a
+unit. It is a roadmap goal with `sorry`, not an established theorem.
+
+The finite-module braiding correspondence additionally uses the native
+TauCeti.FiniteHopfModuleCat monoidal carrier; the all-module correspondence
+needs the monoidal structure supplied by HopfologicalAlgebra 2.1. The double
+D(H) and its braided centre equivalence lack the double carrier at the pin:
+these are constructed by Layer 3 of the README. No formal double symbol or
+placeholder centre-equivalence proposition is introduced here. The ribbon
+dictionary of README 2.2 needs explicit rigid and braiding instances: the
+native `FiniteHopfModuleCat.rigidCategory` is a definition depending on
+antipode bijectivity, and no braiding is yet attached to each R-matrix.
+A `RibbonCategory` statement therefore needs those supplied instance data.
+-/
+
+open scoped TensorProduct
+
+universe u
+
+namespace TauCetiRoadmap.HopfBraidingAndDoubles
+
+open Algebra.TensorProduct in
+/-- The ordinary R-matrix axioms, on the existing Hopf/tensor carriers. -/
+structure RMat (k H : Type*) [Field k] [Ring H] [HopfAlgebra k H] where
+  R : (H ⊗[k] H)ˣ
+  twist : ∀ h : H,
+    Algebra.TensorProduct.comm k H H (Bialgebra.comulAlgHom k H h) * R =
+      R * Bialgebra.comulAlgHom k H h
+  comul_left :
+    map (Bialgebra.comulAlgHom k H) (AlgHom.id k H) (R : H ⊗[k] H) =
+      map (includeLeft : H →ₐ[k] H ⊗[k] H) (AlgHom.id k H) (R : H ⊗[k] H) *
+      map (includeRight : H →ₐ[k] H ⊗[k] H) (AlgHom.id k H) (R : H ⊗[k] H)
+  comul_right :
+    map (AlgHom.id k H) (Bialgebra.comulAlgHom k H) (R : H ⊗[k] H) =
+      map (AlgHom.id k H) (includeRight : H →ₐ[k] H ⊗[k] H) (R : H ⊗[k] H) *
+      map (AlgHom.id k H) (includeLeft : H →ₐ[k] H ⊗[k] H) (R : H ⊗[k] H)
+
+/-- The Drinfeld element u=Σ S(bᵢ)aᵢ for R=Σ aᵢ⊗bᵢ. -/
+noncomputable def RMat.u {k H : Type*} [Field k] [Ring H] [HopfAlgebra k H]
+    (r : RMat k H) : H :=
+  LinearMap.mul' k H (TensorProduct.map (HopfAlgebra.antipode k) LinearMap.id
+    (TensorProduct.comm k H H (r.R : H ⊗[k] H)))
+
+/-- The invertible Drinfeld element implements the antipode square (EGNO §8.9). -/
+theorem RMat.antipode_sq {k H : Type*} [Field k] [Ring H] [HopfAlgebra k H]
+    (r : RMat k H) : IsUnit r.u ∧ ∀ h : H,
+      HopfAlgebra.antipode k (HopfAlgebra.antipode k h) * r.u = r.u * h := by
+  sorry
+
+open TauCeti CategoryTheory in
+/-- The finite R-matrix/braiding dictionary pins flip-after-R on pure tensors.
+The native statement uses k and H in the same universe u. -/
+theorem exists_equiv_rMat_braidedCategory (k H : Type u) [Field k] [Ring H]
+    [HopfAlgebra k H] [Module.Finite k H] :
+    ∃ e : RMat k H ≃ BraidedCategory (FiniteHopfModuleCat k H),
+      ∀ (r : RMat k H) (M N : FiniteHopfModuleCat k H) (m : M) (n : N),
+        BialgebraModule.tensorEquiv k H N M
+          (((e r).braiding M N).hom.hom.hom (BialgebraModule.tmul k H m n)) =
+        TensorProduct.map ((LinearMap.toSpanSingleton H N n).restrictScalars k)
+          ((LinearMap.toSpanSingleton H M m).restrictScalars k)
+          (TensorProduct.comm k H H (r.R : H ⊗[k] H)) := by
+  sorry
+
+end TauCetiRoadmap.HopfBraidingAndDoubles
