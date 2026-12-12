@@ -702,6 +702,65 @@ and gluing theorems supply its commutative spectral refinement.
 *Needs:* E2.1–E2.5's comparison diagrams and E1's site/Hodge descent;
 the ordinary Tate model for the nodal chart (DFHH Chapter 12 §§8–9).
 
+6. Extend the realization of item 2 to every finite height. Fix a prime
+   p. Let FG_p be the category whose objects are pairs (k,Γ₀) of a
+   perfect field k of characteristic p and a commutative one-dimensional
+   formal group Γ₀ over k of finite height h≥1, and whose morphisms
+   (k,Γ₀)→(k′,Γ₀′) are pairs (i,f) of a field homomorphism i:k→k′ and an
+   isomorphism f:i^*Γ₀→Γ₀′ of formal groups over k′, composed by
+   (i′,f′)∘(i,f)=(i′∘i,f′∘i′^*f). Write 𝔾(k,Γ₀) for the automorphism
+   group of (k,Γ₀): the pairs (σ,f) of a field automorphism σ of k and an
+   isomorphism f:σ^*Γ₀→Γ₀. Let Γ over A(k,Γ₀)=W(k)[[u₁,…,u_(h−1)]] be
+   F5's universal deformation of Γ₀, with base W(k) and its residue map.
+   A marking of an E∞ ring E for (k,Γ₀) consists of: π_oddE=0, π₂E an
+   invertible π₀E-module and multiplication π_(2i)E⊗π_(2j)E→π_(2i+2j)E
+   an isomorphism for all integers i,j; a ring isomorphism
+   a:A(k,Γ₀)→π₀E; and an isomorphism from the base change a_*Γ to the
+   formal group Spf E⁰(ℂP^∞) of E. Prove, for every height h≥1, the
+   Goerss–Hopkins–Miller theorem:
+   - every object (k,Γ₀) has an E∞ ring E(k,Γ₀) with a marking (Goerss
+     Theorem 3.6);
+   - (k,Γ₀)↦E(k,Γ₀) extends to a functor from FG_p to the ∞-category of
+     E∞ rings, and E(i,f) induces on π₀ a local homomorphism lifting i
+     whose isomorphism of formal groups reduces to f (Lurie, Elliptic
+     Cohomology II, Theorem 5.0.2 and Remarks 5.0.6–5.0.7);
+   - for any two objects of the same height, sending an E∞ map
+     E(k,Γ₀)→E(k′,Γ₀′) to its map of residue fields and the reduction of
+     its isomorphism of formal groups is a homotopy equivalence from the
+     space of E∞ maps to the discrete set of morphisms (k,Γ₀)→(k′,Γ₀′) in
+     FG_p (Lurie, Elliptic Cohomology II, Theorem 5.0.2(ii) and
+     Remark 5.0.6);
+   - an E∞ ring with a marking for (k,Γ₀) receives an E∞ equivalence from
+     E(k,Γ₀) compatible with the markings, and the space of such
+     equivalences is contractible (Goerss Theorem 3.6(1)).
+   Lurie writes a morphism of formal-group pairs with the inverse
+   isomorphism of formal groups, f⁻¹:Γ₀′→i^*Γ₀.
+   Deduce the coherent semilinear action. Restricting the functor to the
+   object (k,Γ₀) gives an action of 𝔾(k,Γ₀) on E(k,Γ₀) by E∞
+   automorphisms, a functor from its classifying space, in which (σ,f)
+   acts on W(k)⊂π₀E(k,Γ₀) by the Witt-vector automorphism W(σ). By the
+   mapping-space statement the ∞-groupoid of E∞ automorphisms of E(k,Γ₀)
+   is the discrete group 𝔾(k,Γ₀), so every coherent action of a group H
+   on E(k,Γ₀) by E∞ automorphisms is equivalent, through the identity of
+   E(k,Γ₀), to the restriction of this action along the homomorphism
+   H→𝔾(k,Γ₀) that it induces on π₀ and formal groups. For h∈{1,2} the
+   realizations of item 2 carry markings, and the uniqueness statement
+   identifies them, with their automorphism actions, with these.
+*Needs:* BordismFormalGroups §1.5, §5.4 and §5.5;
+   GeneralizedCohomology §2.11; E2.2 and E2.3.
+
+   **Checks.**
+   - At h=1, k=𝔽_p and Γ₀ the multiplicative formal group,
+     A(k,Γ₀)=ℤ_p and 𝔾(k,Γ₀) is Aut(Γ₀)=ℤ_p×, since 𝔽_p has no
+     nontrivial automorphism. The element [−1] acts trivially on π₀ but
+     by −1 on π₂, the invariant differentials; an action read off π₀
+     alone loses it.
+   - The Honda formal group of height 2 over 𝔽_(p²) has coefficients in
+     𝔽_p, so (Frobenius, identity) lies in 𝔾(k,Γ₀). It acts on
+     W(𝔽_(p²))⊂π₀ by the Witt Frobenius, which sends a primitive
+     Teichmüller (p²−1)-th root of unity ζ to ζ^p≠ζ; an action through the
+     automorphisms of Γ₀ over k alone omits this element.
+
 ### Examples
 
 The multiplicative p-series, Honda residue field, Mahler difference and
@@ -711,6 +770,7 @@ Tate Frobenius tests distinguish the local models at every prime.
 
 E2 uses E1, G2/G3.8 and F4–F6. The obstruction machinery in E2.3
 precedes its realization applications in E2.2 and E2.4–E2.5.
+E2.6 uses E2.2–E2.3, F1, F5 and G2.11.
 
 ## Layer 3: E3. The elliptic sheaf and global spectra
 
@@ -803,6 +863,71 @@ The completed boundary algebra has the following API:
   no lower bound. The constant-term map on KO[[q]] cannot extend to
   KO((q)), since it would send the unit q⁻¹q to 0.
 
+1. Prove the K(2)-local description of the global sections, and compute
+   it at the prime 3. For an étale U→Mbar_ell and a prime p, let U^ss be
+   the formal completion of U along the supersingular locus of U⊗𝔽_p,
+   which lies over M_ell, and O_ss the supersingular model of E2.5 on it.
+   Prove L_K(2)Γ(U,O^top)≃Γ(U^ss,O_ss), naturally in U: E2.5 glues the
+   p-completion of O^top as a pullback of sheaves whose vertices other
+   than O_ss are K(1)-local, global sections preserve pullbacks and carry
+   sheaves of K(2)-local spectra to K(2)-local spectra, and K(1)-local
+   spectra are K(2)-acyclic. For N≥3 with p∤N, let Y_full(N) be the
+   ordered full-level-N moduli scheme of ModularCurves and
+   Y_full(N)→M_ell[1/N] the étale GL₂(ℤ/N)-torsor of E2.5. Prove the
+   descent Γ(U^ss,O_ss)≃Γ((U×_(Mbar_ell)Y_full(N))^ss,O_ss)^hGL₂(ℤ/N), and
+   that on the completion at a closed supersingular point x of an affine
+   chart, with residue field k(x) and curve C_x, the sections carry a
+   marking for (k(x),Ĉ_x), from E2.5's chart coefficients and E1's
+   supersingular Serre–Tate comparison, so that they are E2.6's
+   E(k(x),Ĉ_x).
+
+   At p=3 let C be the curve y²=x³−x over 𝔽₃, C₉ its base change to 𝔽₉
+   and E₂=E(𝔽₉,Ĉ₉) the realization of E2.6. Using ModularCurves §7.3 and
+   Tau Ceti
+   `WeierstrassCurve.isSupersingular_iff_j_eq_zero_of_char_three`,
+   identify C as supersingular and every supersingular elliptic curve over
+   an algebraically closed field of characteristic 3 with its base change.
+   Prove: the automorphisms of C₉ are the twelve coordinate changes
+   (u,r,0,0) with u⁴=1 and r∈𝔽₃; and the group G₂₄=Aut(C₉)⋊Gal(𝔽₉/𝔽₃) of
+   pairs (σ,α), with product (σ,α)(τ,β)=(στ,α∘σ(β)), where σ(β) applies σ
+   to the coefficients of β, maps injectively into 𝔾(𝔽₉,Ĉ₉) by
+   (σ,α)↦(σ,α̂), α̂ the automorphism of Ĉ₉ induced by α. Let G₂₄ act on E₂
+   through this map and E2.6. Prove that the K(2)-localized restriction
+   L_K(2)Tmf→L_K(2)TMF is an equivalence and that L_K(2)TMF≃E₂^hG₂₄.
+
+   For the proof take N=4 and use ModularCurves §2.6 for the
+   characteristic-polynomial identity and trace bound. The Frobenius
+   endomorphism π of C satisfies π²=−3, so C₉[4] lies in C₉(𝔽₉), and the
+   96 ordered bases of C₉[4] form eight free Aut(C₉)-orbits, the
+   supersingular geometric points of Y_full(4)⊗𝔽₃. None is defined over
+   𝔽₃: that needs an automorphism α with π−α∈4End(C₉), so 16 would divide
+   deg(π−α)=4−Tr(πα⁻¹), an integer between 1 and 7 because |Tr(πα⁻¹)|≤2√3.
+   Hence Y_full(4)⊗𝔽₃ has four supersingular closed points, each with
+   residue field 𝔽₉, permuted transitively by GL₂(ℤ/4); the stabilizer of
+   one of them, x₀, has order 96/4=24 and acts on its completion and
+   universal curve through an isomorphism onto G₂₄. The descent and
+   marking statements above, the coinduction equivalence
+   (∏_x E_x)^hGL₂(ℤ/4)≃E_(x₀)^hStab(x₀) for the action permuting the
+   closed points x, and E2.6's comparison of coherent actions give
+   L_K(2)TMF≃E₂^hG₂₄.
+*Needs:* E1; E2.5 and E2.6; E3; BordismFormalGroups §6.4 and §6.5;
+   ModularCurves §2.6, §5.2 and §7.3; Tau Ceti
+   `WeierstrassCurve.isSupersingular_iff_j_eq_zero_of_char_three`; Mathlib
+   `WeierstrassCurve.variableChange_def`.
+
+   **Checks.**
+   - x³−x vanishes on 𝔽₃, so #C(𝔽₃)=4=3+1, the Frobenius trace is 0 and
+     π²=−3. Consistently deg(π−1)=4−Tr(π)=4 is that point count, not
+     divisible by 16, and #C(𝔽₉)=9+1+6=16=#C₉[4].
+   - (u,r)=(i,0), with i²=−1 in 𝔽₉, gives x=−x′, y=−iy′ and preserves
+     y²=x³−x; Frobenius sends it to (−i,0). The supersingular closed
+     points of Y_full(4)⊗𝔽₃ number 96/12/2=4, so the stabilizer has order
+     24 and contains elements acting on 𝔽₉ by Frobenius; the 12
+     𝔽₉-linear automorphisms alone do not exhaust it.
+   - The auxiliary level must be prime to 3 and at least 3: at N=2 the
+     automorphism −1 fixes every basis of C₉[2], so the Aut(C₉)-orbits of
+     level-2 bases are not free.
+
 ### Examples
 
 The chart groups R,0,Ru, the stem 2k−s and the geometric-series inverse
@@ -812,6 +937,8 @@ above test sheaf grading, global sections and the completed boundary.
 
 E3 uses E1 sites, E2 realizations, G2.8 localization and G3.8 limits
 and covers; it does not require the E4 coefficient computation.
+E3.1 additionally uses E2.5–E2.6, F6's fracture squares and finite-group
+actions, and ModularCurves §2.6, §5.2 and §7.3.
 
 ## Layer 4: E4. Coefficients and connective/periodic comparisons
 
@@ -1723,6 +1850,105 @@ E4's coefficients and coherent detections (Devalapurkar §§4–5).
   c₄Δ and 2c₆Δ. Their degrees are 8,12,32,36, and the edge image
   permits coefficient 1 on c₄Δ but requires 2 on c₆Δ.
 
+1. Construct the R-lines of an E∞ ring R and identify their classifying
+   space. Regard R, through GeneralizedCohomology §2.11, as a commutative
+   algebra in spectra, and let Mod_R be its symmetric monoidal stable
+   ∞-category of modules under ⊗_R, with unit R. Let Pic(R) be the
+   ∞-groupoid of invertible R-modules, those M with M⊗_RN≃R for some N,
+   a grouplike E∞ space under ⊗_R, and Line_R its path component of R,
+   the R-modules equivalent to R. Write GL₁R=Ω^∞gl₁(R) and
+   BGL₁R=Ω^∞bgl₁(R) for the units spectrum gl₁(R) above. Prove that
+   evaluation at the unit, Map_R(R,M)≃Ω^∞M, identifies the automorphism
+   space Aut_R(R) with GL₁R, a unit acting by multiplication, and
+   construct an equivalence of grouplike E∞ spaces BGL₁R≃Line_R that
+   restricts to this identification on loop spaces at the base points.
+   Prove it natural in maps of E∞ rings R→R′, acting by base change
+   R′⊗_R(−) on lines and by gl₁ on the other side. The identification
+   Aut_R(R)≃GL₁R respects the grouplike E∞ structures induced by tensor
+   product and multiplication. Deloop this identification in grouplike E∞
+   spaces: looping and connected delooping are inverse on connected
+   objects, and Line_R is connected by definition. Evaluation and
+   extension of scalars commute, so the resulting delooping equivalence is
+   natural in R.
+*Needs:* E5; GeneralizedCohomology §2.11;
+   EnhancedDerivedSheaves §E5:abstract.2 and §E5:presentability.2.
+
+   **Checks.**
+   - π₀Line_R is a point, π₁Line_R=(π₀R)^× and π_kLine_R=π_(k−1)R for
+     k≥2, as for BGL₁R. For R=Hℤ this gives Line_Hℤ≃Bℤ/2, while ΣHℤ is
+     invertible but lies in another component of Pic(Hℤ).
+   - For the zero ring R=0, Mod_R has only zero objects, Pic(0) and
+     Line_0 are points, and GL₁(0) is a point; the zero ring is not
+     excluded.
+   - The loop space of Line_R at R is Aut_R(R), not the full endomorphism
+     space Ω^∞R: for R=Hℤ, π₀ of the latter is ℤ while π₀Aut_R(R)=ℤ^×.
+
+2. Construct Thom R-modules. For an E∞ ring R and a map of spaces
+   f:X→BGL₁R, let L_f:X→Line_R⊂Mod_R be its composite with the
+   equivalence of item 1, an R-line local system on the ∞-groupoid X,
+   and define the Thom R-module Mf=colim_X L_f in Mod_R. Prove: a map
+   g:Y→X induces M(f∘g)→Mf, the map of colimits along g, compatibly with
+   composition and with homotopies of maps over BGL₁R; a map φ:R→R′ of E∞
+   rings induces an equivalence R′⊗_R Mf≃M(BGL₁φ∘f), natural in f,
+   because base change preserves colimits and item 1 is natural in R;
+   and for X a point Mf=R.
+*Needs:* E5.1; EnhancedDerivedSheaves §E3.1 and §E5:abstract.2.
+
+   **Checks.**
+   - For f constant at the base point, L_f is constant at R and
+     Mf=R⊗Σ^∞_+X; for X empty, Mf=0.
+   - For X=S¹ and f the loop given by a unit a∈(π₀R)^×=π₁BGL₁R, Mf is
+     the cofiber of 1−a:R→R. For R=S and a=−1 this is the mod-2 Moore
+     spectrum S/2, with π₀=ℤ/2; for a=1 it is R⊕ΣR, as for the constant
+     map.
+
+3. Construct the multiplicative Thom R-modules. Let R be an E∞ ring and
+   O^⊗ an ∞-operad with one colour, in the sense of EnhancedDerivedSheaves
+   §E5:abstract.1, with space O(r) of r-ary operations; the little-cubes
+   ∞-operads E_n, n≥1, are the instances its consumers use. Give BGL₁R
+   the O-algebra structure obtained from its E∞ structure along the
+   structure map O^⊗→N(Fin_*), the commutative ∞-operad. For an
+   O-monoidal ∞-groupoid X^⊗→O^⊗ with underlying ∞-groupoid X, and an
+   O-monoidal map f:X→BGL₁R, item 1 makes L_f an O-monoidal functor to
+   Mod_R. Construct the O-algebra structure on Mf=colim_X L_f as follows.
+   For each arity r, the O-monoidal structures of X and of L_f give
+   coherent maps from the tensor product of its r values to its value on
+   the corresponding product in X, parametrized by O(r)×X^r. Mod_R has
+   small colimits and ⊗_R preserves them in each variable, so taking these
+   parametrized colimits gives O(r)⊗(Mf)^(⊗_R r)→Mf. Prove that these
+   maps are the operations of one algebra over O in Mod_R, in the sense of
+   EnhancedDerivedSheaves §E5:abstract.2: the operadic left Kan extension
+   of L_f, as a map of ∞-operads X^⊗→Mod_R^⊗, along the coCartesian
+   fibration X^⊗→O^⊗. Its underlying object is the colimit, over the
+   pairs of a list (x₁,…,x_r) of points of X and an operation in O(r), of
+   the tensor products of the L_f(x_i); the pairs with r=1 and the
+   identity operation form a copy of X, the fibre over a terminal object,
+   which is final by EnhancedDerivedSheaves §E3.1, so the underlying
+   object is colim_X L_f. Operadic composition, the symmetric-group
+   actions and the units are part of this one map over O^⊗; they are not
+   verified arity by arity. As a left Kan extension Mf has the mapping
+   property: for an O-algebra A in Mod_R, the space of O-algebra maps
+   Mf→A is the space of lax O-monoidal transformations from L_f to the
+   constant lax O-monoidal functor X→Mod_R with value A. When O(0) is a
+   point, as for E_n, the nullary operation is the unit R→Mf given by the
+   unit of X. Prove naturality in O-monoidal maps over BGL₁R and in R;
+   item 2's base-change equivalence is then an equivalence of O-algebras
+   in Mod_R′. For O the commutative ∞-operad, for instance for Ω^∞ of a
+   map of connective spectra to bgl₁(R), it gives E∞ R-algebras.
+*Needs:* E5.1 and E5.2; EnhancedDerivedSheaves §E3.1, §E5:abstract.1
+   and §E5:abstract.2.
+
+   **Checks.**
+   - For f constant, Mf=R⊗Σ^∞_+X with the O-algebra structure induced by
+     that of X; for X=ℤ discrete under addition, an algebra over every O
+     through the commutative ∞-operad, it is the Laurent polynomial algebra
+     over R.
+   - For R=Hℤ, O the associative ∞-operad and X a discrete nonabelian
+     group with constant f, π₀Mf is the noncommutative group algebra ℤ[X]:
+     distinct products gh and hg remain distinct basis elements. An
+     associative input therefore does not supply a symmetric
+     multiplication.
+
 ### Examples
 
 The groups of bstring and its single delooping, units of Hℤ, Dirac
@@ -1734,6 +1960,8 @@ The MString construction uses G2–G5; orientation uses E2–E4 and
 PadicMeasuresIwasawaAlgebras §§1.6 and 2.1; the B-side
 surjectivity argument also uses the independently constructed E6 DA(1)
 comparison. The sevenfold calculations are not surjectivity inputs.
+E5.1–E5.3 use E5's units spectrum, GeneralizedCohomology §2.11 and
+EnhancedDerivedSheaves §E3.1, §E5:abstract.1–2 and §E5:presentability.2.
 
 ## Layer 6: E6. Levels, boundary maps and reusable applications
 
@@ -1859,6 +2087,58 @@ E3's q-expansion and E6's actual comparison maps.
   image; therefore zero q-expansion alone does not imply a class is
   zero. The localization test asks for actual D-power annihilation.
 
+1. Prove the K(2)-local level-three comparison at p=2. Let
+   TMF(3)=Γ(Y_full(3),O^top) be the sections of the level-three sheaf
+   pullback over ModularCurves' affine scheme Y_full(3) over ℤ[1/3], with
+   the deck action of GL₂(𝔽₃) and the forgetful map TMF[1/3]→TMF(3)
+   above. Let C be the curve y²+y=x³ over 𝔽₂, C₄ its base change to 𝔽₄
+   and E₂=E(𝔽₄,Ĉ₄) the realization of E2.6. Using ModularCurves §7.3 and
+   Tau Ceti `WeierstrassCurve.isSupersingular_iff_j_eq_zero_of_char_two`,
+   identify C as supersingular and every supersingular elliptic curve over
+   an algebraically closed field of characteristic 2 with its base change.
+   Prove: C₄[3]=C₄(𝔽₄); the automorphisms of C₄ are the 24 coordinate
+   changes (u,s²,s,t) with u³=1, s∈𝔽₄ and t²+t=s³, and they act on C₄[3]
+   through an isomorphism onto SL₂(𝔽₃); and the supersingular locus of
+   Y_full(3)⊗𝔽₂ is one closed point x with residue field 𝔽₄, whose two
+   geometric points are the two Aut(C₄)-orbits of ordered bases of C₄[3],
+   distinguished by their Weil pairing and exchanged by Frobenius. Every
+   g∈GL₂(𝔽₃) fixes x; its action on the completion at x and on the
+   universal curve there defines ρ(g)∈𝔾(𝔽₄,Ĉ₄), which acts on 𝔽₄ trivially
+   exactly when det g=1, and ρ is an injective homomorphism with image
+   G₄₈=Aut(C₄)⋊Gal(𝔽₄/𝔽₂), multiplied as G₂₄ in E3.1. Prove:
+   - L_K(2)TMF(3) carries a marking for (𝔽₄,Ĉ₄), so E2.6 gives an E∞
+     equivalence L_K(2)TMF(3)≃E₂, equivariant for the K(2)-localized deck
+     action of GL₂(𝔽₃) and the action on E₂ through ρ;
+   - the composite L_K(2)TMF→L_K(2)TMF(3)≃E₂, whose first map is the
+     K(2)-localized forgetful map (at p=2, L_K(2)TMF[1/3]=L_K(2)TMF), is
+     invariant under GL₂(𝔽₃), and the induced map L_K(2)TMF→E₂^hGL₂(𝔽₃)
+     is an equivalence.
+   For the proof, apply ModularCurves §2.6 and the point count below to
+   obtain π²=−2 for the Frobenius π of C, so C₄(𝔽₄) has 4+1+4=9 points and
+   equals C₄[3]; Aut(C₄) acts freely on the 48 ordered bases by rigidity
+   and preserves the Weil pairing. Since Y_full(3) is affine and étale
+   over M_ell[1/3], E3.1 identifies L_K(2)TMF(3) with the sections over
+   the completion at x, which is W(𝔽₄)[[u₁]] with the universal
+   deformation of Ĉ₄ as formal group by E1's supersingular Serre–Tate
+   comparison; E2.6's comparison of coherent actions turns the deck action
+   into the action through ρ; and the descent of E3.1 with N=3 gives the
+   last equivalence.
+*Needs:* E1; E2.6 and E3.1; E6; BordismFormalGroups §6.5;
+   ModularCurves §2.6, §5.2 and §7.3; Tau Ceti
+   `WeierstrassCurve.isSupersingular_iff_j_eq_zero_of_char_two`; Mathlib
+   `WeierstrassCurve.variableChange_def`.
+
+   **Checks.**
+   - #C(𝔽₂)=3: x=0 gives y∈{0,1}, x=1 gives y²+y=1, with no solution in
+     𝔽₂, and there is the point at infinity; so the Frobenius trace is 0,
+     as is the Hasse invariant a₁.
+   - (u,r,s,t)=(1,1,1,ω) with ω²+ω+1=0 sends (x′,y′) to (x′+1,y′+x′+ω)
+     and preserves y²+y=x³; it is defined over 𝔽₄ and not over 𝔽₂, and
+     Frobenius sends it to (1,1,1,ω²).
+   - |GL₂(𝔽₃)|=(9−1)(9−3)=48=2·24. An element of determinant −1 inverts
+     the Weil pairing and acts on 𝔽₄ by Frobenius; fixing the Weil pairing
+     keeps only SL₂(𝔽₃), of order 24, and loses this involution.
+
 ### Examples
 
 The tame chart q=t², Néron 2-gon contraction, eight DA(1) cells and
@@ -1869,6 +2149,8 @@ D-power annihilation tests distinguish levels and periodic detection.
 The early log-level construction uses E1–E3 and the ModularCurves level
 contracts; its finite-complex and coefficient comparison uses E4's Gap
 Theorem. The detection maps use E3's q-expansion and E4's localization.
+E6.1 uses E1, E2.6, E3.1, E6's level sheaves and ModularCurves §2.6,
+§5.2 and §7.3.
 
 ## Downstream consumers
 
@@ -1877,6 +2159,11 @@ consumes E4's permanent classes Δ⁸, Δ³ and Δ²⁴ with the localization
 tmf[D⁻¹]≃TMF, E5's orientation and genus comparison, and E6's detection
 maps and localization criterion; nothing in this roadmap is consumed from
 it.
+
+ChromaticHomotopyTheory §4.2 consumes E2.6's Morava E-theories at every
+height with their semilinear automorphism actions.
+GeneralAlgebraicKTheoryPartII consumes E2.6 in its Layers 4, 6 and 8,
+E3.1 and E6.1 in §8.6, and E5.1–E5.3 in §§4.31 and 4.32.
 
 ## Scope and ownership
 
@@ -1957,6 +2244,15 @@ Weierstrass curve W over R, specialization is a ring homomorphism from
 `MvPolynomial WeierstrassCurve.Coeff ℤ` to R, taking Aᵢ to W.aᵢ and
 recovering W from the universal curve, including singular W and the zero ring.
 
+Consume the supersingularity criteria
+`WeierstrassCurve.isSupersingular_iff_j_eq_zero_of_char_two` and
+`WeierstrassCurve.isSupersingular_iff_j_eq_zero_of_char_three` from
+TauCeti/AlgebraicGeometry/EllipticCurve/Supersingular.lean: an elliptic
+curve over a field of characteristic 2, respectively 3, is supersingular,
+with no nonzero point of order dividing 2, respectively 3, over an
+algebraic closure, exactly when its j-invariant is 0. E6.1 uses the first
+and E3.1 the second.
+
 ### From TauCetiRoadmap.GeneralizedCohomology
 
 G2 supplies the chosen enriched spectral and commutative-ring models;
@@ -1983,6 +2279,12 @@ character, without fixing a Weil pairing. §§7C–7F supply complete-local
 formal groups, p-divisible groups and the marked Serre–Tate comparison
 in their stated residue-field setting. Layer 10 supplies its coarse
 compactification; E6 compares the generalized-elliptic boundary stacks.
+§5.2 supplies the affine schemes Y_full(N), N≥3, with their rigidity,
+adjugate GL₂(ℤ/N)-action and Weil-pairing determinant, and §7.3 the
+supersingular points, used in E3.1 and E6.1. §2.6 supplies the degree
+and trace of an endomorphism α, the characteristic-polynomial identity
+α²−[tr α]α+[deg α]=0 and the bound (tr α)²≤4 deg α, used in E3.1 and
+E6.1.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
@@ -2009,6 +2311,17 @@ corresponding even characters on ℤ_pˣ/{±1}, for every prime p, on
 `AbstractMeasure` with the scalar and value-module topologies specified
 by the p-adic coefficient objects.
 
+### From TauCetiRoadmap.EnhancedDerivedSheaves
+
+§E3.1 supplies Kan extensions and the finality of a terminal fibre of a
+coCartesian fibration; §E5:abstract.1–2 supply symmetric monoidal
+∞-categories, ∞-operads and the O-monoidal ∞-categories over them,
+operadic algebras and the module categories Mod_R of commutative
+algebras with relative tensor product and extension of scalars;
+§E5:presentability.2 supplies spectra as a presentable stable
+∞-category. This roadmap's E5.1–E5.3 use them for R-lines and Thom
+R-modules.
+
 ## References
 
 - Goerss, [*Topological modular forms (after Hopkins, Miller, and Lurie)*](https://arxiv.org/abs/0910.5130), for the realization and algebraic geometry.
@@ -2021,4 +2334,5 @@ by the p-adic coefficient objects.
 - Mathew, [*The homology of tmf*](https://arxiv.org/abs/1305.6100), for the Gap-dependent connective homology and the Γ₁(3) finite-complex comparison.
 - Ando–Hopkins–Rezk, [*Multiplicative orientations of KO-theory and of the spectrum of topological modular forms*](https://rezk.web.illinois.edu/koandtmf.pdf), preprint (2010), for the orientation criterion, the Eisenstein normalization and the ABS comparison.
 - Ando–Blumberg–Gepner–Hopkins–Rezk, [*Units of ring spectra, orientations, and Thom spectra via rigid infinite loop space theory*](https://arxiv.org/abs/1403.4320), for the coherent Thom/units machinery.
+- Lurie, [*Elliptic Cohomology II: Orientations*](https://www.math.ias.edu/~lurie/papers/Elliptic-II.pdf), Theorem 5.0.2 and Remarks 5.0.6–5.0.7, for the maps between Lubin–Tate spectra of one height and their functoriality.
 - Devalapurkar, [*The Ando–Hopkins–Rezk orientation is surjective*](https://arxiv.org/abs/1911.10534), for the coefficient-image theorem and its additional proof constructions.

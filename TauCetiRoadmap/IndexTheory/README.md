@@ -685,9 +685,9 @@ on compact M, and prove derivative convergence by differentiation under Haar int
 smooth coefficient estimates. Assemble the finite matrix coefficients into an equivariant
 vector-valued map and preserve injectivity and immersion by compact `C¹` stability: extract the
 immersion and separation estimates from CharacteristicClasses C2.5's compact-stage general
-position, then prove stability for the finite Peter–Weyl approximants. Apply CompactGroups'
-G-finite density theorem for Banach representations of compact groups, under the contract
-`gap:banach-gfinite-density`, to the `C¹`-section norm after building the strongly continuous
+position, then prove stability for the finite Peter–Weyl approximants. Apply CompactGroupsPartII
+§2.1's G-finite density theorem for Banach representations of compact groups
+to the `C¹`-section norm after building the strongly continuous
 action and the differentiation bounds, as TopologicalKTheory T6.1 does for the sup and L² norms.
 Average the representation metric.
 Prove equivariant tubular and normal comparisons by averaging connections and invariant metrics,
@@ -703,8 +703,8 @@ disconnected G.
 - O(1) acting on `S¹ ⊂ ℝ²` by `(x, y) ↦ (x, −y)` embeds equivariantly in `ℝ ⊕ ℝ_sgn`.
 - Restricting `ind_t^G` along `{1} → G` gives the dimension of `ind_t^G(a)`.
 
-*Needs:* Layer 3.3; RepresentationTheory CompactGroups (Peter–Weyl, and the G-finite density of
-`gap:banach-gfinite-density`) and LieGroups Layer 6; TopologicalKTheory T6 and T6.1;
+*Needs:* Layer 3.3; RepresentationTheory CompactGroups (Peter–Weyl), CompactGroupsPartII §2.1
+(G-finite density) and LieGroups Layer 6; TopologicalKTheory T6 and T6.1;
 CharacteristicClasses C2.5.
 
 ### 3.5 Uniqueness of index assignments (I3.5)
@@ -739,7 +739,8 @@ action on `S¹`.
 ### Dependencies
 
 Layer 2 for supports; TopologicalKTheory T4–T6; GeometricTopology Layer 1; HopfRinow Layer 1;
-RepresentationTheory CompactGroups and LieGroups Layer 6; CharacteristicClasses C2.5.
+RepresentationTheory CompactGroups, CompactGroupsPartII §2.1 and LieGroups Layer 6;
+CharacteristicClasses C2.5.
 
 ## Layer 4: Equivariant analytic indices and associated fibres (I4)
 
@@ -1321,8 +1322,8 @@ reciprocal charts. Apply 2.5's cut-and-paste theorem to the two surfaces, their 
 connected sum and the sphere. Prove additivity of `b₁` by Mayer–Vietoris, so that the glued
 connected sum X of g tori (`ℂP¹` when `g = 0`) has `b₁ = 2g`. X is compact, connected and oriented
 by its holomorphic atlas, and a compact connected Riemann surface Σ of genus g has `b₁ = 2g` by
-K7's dictionary; GeometricTopology's smooth classification of compact surfaces (the contract
-`gap:smooth-surface-classification`), with `rank H₁(F; ℚ) = 2g` for closed orientable surfaces,
+K7's dictionary; GeometricTopology §1.7's smooth classification of compact surfaces, with
+`rank H₁(F; ℚ) = 2g` for closed orientable surfaces,
 places both on the orientable genus-g standard model, so there is a diffeomorphism `f : X → Σ`. If f reverses orientation, replace its
 transported complex structure `J′` by `−J′`; for the trivial line, complex conjugation on functions
 and forms intertwines `∂̄_(−J′)` with `∂̄_(J′)` by antilinear Sobolev isomorphisms, so their complex
@@ -1350,8 +1351,7 @@ Hirzebruch–Riemann–Roch and the genus dictionary.
   = −*dy = dx`.
 
 *Needs:* Layers 2.5, 6.1 and 7.3; ComplexKahlerGeometry K5 and K7; CharacteristicClasses C1.4–C1.6
-and C4; SmoothBundlesConnections B6; GeometricTopology Layer 1 and its contract
-`gap:smooth-surface-classification`.
+and C4; SmoothBundlesConnections B6; GeometricTopology Layer 1, including §1.7.
 
 ### 7.5 Twisted spin Dirac operators and Rokhlin's theorem (I7.5)
 
@@ -1411,8 +1411,8 @@ pseudodifferential symbols: 5.2's circle operator has index −1.
 ### Dependencies
 
 Layers 2, 5 and 6; ComplexKahlerGeometry K2, K5 and K7; CharacteristicClasses C1, C2, C4 and C5;
-SpinGeometry G2, G5, G6 and G6.7; SmoothBundlesConnections B6; GeometricTopology Layer 1 and its
-contract `gap:smooth-surface-classification`.
+SpinGeometry G2, G5, G6 and G6.7; SmoothBundlesConnections B6; GeometricTopology Layer 1,
+including §1.7.
 
 ## Layer 8: Holomorphic fixed-map Lefschetz traces (I8)
 
@@ -1562,9 +1562,8 @@ It leaves to other roadmaps, by section:
   for continuous Toeplitz symbols: **OperatorTheory/ToeplitzOperators** T3.
 - The identity `⟨e(TM),[M]⟩ = χ(M)` on closed oriented manifolds: **CharacteristicClasses** C2
   item 3. Layer 7.1 proves only the index statements and the symbol evaluation.
-- The smooth classification of compact surfaces: **GeometricTopology**, under the contract
-  `gap:smooth-surface-classification` of the supplier contracts. Layer 7.4 consumes it for the
-  diffeomorphism between a model surface and a Riemann surface of the same genus.
+- The smooth classification of compact surfaces: **GeometricTopology** §1.7. Layer 7.4 consumes it
+  for the diffeomorphism between a model surface and a Riemann surface of the same genus.
 - Equivariant Thom isomorphisms in K-theory, proved by projective-family stabilization
   independently of index theory, and the sphere Koszul reflection homotopy: **TopologicalKTheory**
   T6 and T7.5.
@@ -1692,8 +1691,7 @@ continuous-representation SplitK0 ring, equivariant descent, the strongly contin
 continuous-section and L²-section actions and the finite equivariant embedding of a G-bundle
 over a compact base, associated products and associated Koszul/folding naturality (T6, including
 T6.1, T6.2, T6.8 and T6.9), and the sphere Koszul reflection homotopy (T7.5). The G-finite density
-theorem that T6.1 applies is consumed here from CompactGroups under the same contract,
-`gap:banach-gfinite-density`.
+theorem that T6.1 applies is consumed here from CompactGroupsPartII §2.1.
 
 ### From TauCetiRoadmap.CharacteristicClasses, AlgebraicTopology and DifferentialGeometry
 
@@ -1710,11 +1708,10 @@ cohomology, cup products and excision come from [AlgebraicTopology Stages 6 and
 
 [GeometricTopology](../GeometricTopology/README.md) Layer 1 (smooth collars, gluing along the
 boundary, tubular neighbourhoods and the normal bundle) and Layer 3 (diffeomorphism groups and
-isotopy extension). What GeometricTopology must provide (gap:smooth-surface-classification): the
-smooth classification of compact surfaces, that every compact connected smooth surface is
-diffeomorphic to exactly one standard model (the orientable surface of genus g with b boundary
-components, or the non-orientable one with k ≥ 1 crosscaps and b boundary components), with
-`rank H₁(F; ℚ) = 2g` for a closed orientable surface F of genus g.
+isotopy extension). §1.7: the smooth classification of compact surfaces, that every compact
+connected smooth surface is diffeomorphic to exactly one standard model (the orientable surface
+of genus g with b boundary components, or the non-orientable one with k ≥ 1 crosscaps and b
+boundary components), with `rank H₁(F; ℚ) = 2g` for a closed orientable surface F of genus g.
 [HopfRinow Layer 1](../../Completed/HopfRinow/README.md): the Levi-Civita connection.
 
 ### From TauCetiRoadmap.RepresentationTheory
@@ -1723,10 +1720,10 @@ components, or the non-orientable one with k ≥ 1 crosscaps and b boundary comp
 Layer 6](../RepresentationTheory/LieGroups/README.md) and
 [ClassicalGroups](../RepresentationTheory/ClassicalGroups/README.md): Haar averaging, continuous
 finite-dimensional representations, Peter–Weyl and character detection, and connected compact
-torus theory. What CompactGroups must provide (gap:banach-gfinite-density): for a compact
-Hausdorff group acting on a complex Banach space by continuous linear automorphisms whose orbit
-maps are continuous, the G-finite vectors (those with finite-dimensional orbit span) are dense;
-this is the contract that TopologicalKTheory T6.1 consumes for its section actions.
+torus theory. [CompactGroupsPartII §2.1](../RepresentationTheory/CompactGroupsPartII/README.md):
+for a compact Hausdorff group acting on a complex Banach space by continuous linear automorphisms
+whose orbit maps are continuous, the G-finite vectors (those with finite-dimensional orbit span)
+are dense; this is the theorem that TopologicalKTheory T6.1 applies to its section actions.
 
 ### From TauCetiRoadmap.SpinGeometry
 
