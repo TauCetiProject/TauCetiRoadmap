@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.Topology.Algebra.Group.Perm
 public import TauCeti.Combinatorics.Ramsey.Hypergraph
 public import TauCeti.GroupTheory.Amenable.Basic
+public import TauCeti.GroupTheory.Amenable.Int
 public import TauCeti.Combinatorics.SimpleGraph.ExtensionProperty
 
 /-!
@@ -13,14 +14,29 @@ public import TauCeti.Combinatorics.SimpleGraph.ExtensionProperty
 These statements suggest Lean forms for its definitions and milestones; discharging them finishes
 neither a layer nor the roadmap.
 
-Stated here: flows, extreme amenability, universal minimal flows and unique ergodicity (Layer 1);
-automorphism groups as subgroups of `Equiv.Perm M` and the space of linear orders with its orbit
-closure `X*` (Layer 0); the embedding and copy forms of the Ramsey property and the ordering
-property (Layer 2); the Nešetřil–Rödl theorem for ordered `K_n`-free graphs (§2.4); the
-Kechris–Pestov–Todorčević correspondence (Layer 3); and the applications to `Aut(ℚ, <)`, `S∞`,
-the Rado graph and the Henson graphs (Layer 4).
+Definitions: extreme amenability, universal minimal flows and unique ergodicity of flows and of
+groups (Layer 1); automorphism groups as subgroups of `Equiv.Perm M`, binary relations with the
+logic action, the space of linear orders and orbit closures (Layer 0); the embedding and copy
+forms of the Ramsey property, ordered graph embeddings and the ordering property (Layers 2–3);
+`ℚ` with the discrete topology, ordered embedding counts and Henson graphs (Layer 4).
 
-Admitted: every statement below, with `sorry`.
+Proved here:
+* `autGroup` is a subgroup, and `orbitClosure`, `linearOrdersFlow` and `linearOrdersFlowOf` are
+  invariant;
+* `exists_orderingProperty`, the ordering property for `K_n`-free graphs, from the stated
+  Nešetřil–Rödl theorem `nesetril_rodl` (TRACE §D);
+* `extremelyAmenable_autGroup_rat` (Pestov), from the stated correspondence
+  `extremelyAmenable_autGroup_iff` and the stated finite Ramsey theorem
+  `embeddingRamsey_finite_linearOrders`, with Mathlib's Fraïssé limit for dense linear orders;
+* `amenable_and_not_extremelyAmenable`, and through it `rado_dynamics` and `henson_dynamics`,
+  from the stated universal minimal flow identifications and the stated uniform measure;
+* `not_extremelyAmenable_perm_nat`, `amenable_perm_nat`, `uniquelyErgodic_perm_nat` and
+  `uniquelyErgodic_autGroup_rado`, from the stated universal minimal flows, the stated
+  Angel–Kechris–Lyons transfer and the stated unique ergodicity of the flows;
+* `amenable_and_not_uniquelyErgodic_int`, from the stated Oxtoby subshift and Tau Ceti's
+  amenability of `ℤ`.
+
+Admitted, with `sorry`: every other theorem below.
 -/
 
 @[expose] public section
@@ -53,9 +69,16 @@ def IsUniversalMinimalFlow (X : Type u) [TopologicalSpace X] [MulAction G X] : P
 
 /-- A flow is *uniquely ergodic* when it carries exactly one invariant regular Borel probability
 measure. -/
-def IsUniquelyErgodic (X : Type u) [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
+def IsUniquelyErgodic (X : Type w) [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
     [MulAction G X] : Prop :=
   ∃! μ : ProbabilityMeasure X, (μ : Measure X).Regular ∧ SMulInvariantMeasure G X (μ : Measure X)
+
+/-- A topological group is *uniquely ergodic* when every minimal flow (in universe `v`) is uniquely
+ergodic (Angel–Kechris–Lyons). -/
+def UniquelyErgodic : Prop :=
+  ∀ (X : Type v) [TopologicalSpace X] [CompactSpace X] [T2Space X] [Nonempty X]
+    [MeasurableSpace X] [BorelSpace X] [MulAction G X] [ContinuousSMul G X]
+    [MulAction.IsMinimal G X], IsUniquelyErgodic G X
 
 /-- §1.3: universal minimal flows are unique up to equivariant homeomorphism (Gutman–Li). -/
 theorem IsUniversalMinimalFlow.exists_homeomorph {X Y : Type u} [TopologicalSpace X]
@@ -81,6 +104,13 @@ theorem amenable_iff_exists_smulInvariantMeasure {X : Type u} [TopologicalSpace 
     TauCeti.Amenable G ↔
       ∃ μ : ProbabilityMeasure X, (μ : Measure X).Regular ∧
         SMulInvariantMeasure G X (μ : Measure X) := by
+  sorry
+
+/-- §1.5 (Angel–Kechris–Lyons, Proposition 8.1): unique ergodicity of the group is unique
+ergodicity of its universal minimal flow. -/
+theorem uniquelyErgodic_iff_isUniquelyErgodic {X : Type u} [TopologicalSpace X]
+    [MeasurableSpace X] [BorelSpace X] [MulAction G X] (hX : IsUniversalMinimalFlow G X) :
+    UniquelyErgodic.{u, u} G ↔ IsUniquelyErgodic G X := by
   sorry
 
 end Flows
@@ -131,10 +161,34 @@ instance : MulAction (Equiv.Perm M) (BinRel M) where
 theorem smul_apply (g : Equiv.Perm M) (r : BinRel M) (x y : M) :
     (g • r) x y = r (g⁻¹ x) (g⁻¹ y) := rfl
 
+/-- Each permutation acts continuously, whatever the topology on `M`. -/
+theorem continuous_const_smul (g : Equiv.Perm M) : Continuous fun r : BinRel M => g • r :=
+  continuous_pi fun x => continuous_pi fun y =>
+    (continuous_apply (g⁻¹ y)).comp (continuous_apply (g⁻¹ x))
+
 /-- The strict linear orders on `M`. -/
 def linearOrders (M : Type w) : Set (BinRel M) :=
   {r | (∀ x, r x x = false) ∧ (∀ x y z, r x y = true → r y z = true → r x z = true) ∧
     ∀ x y, x ≠ y → r x y = true ∨ r y x = true}
+
+theorem smul_mem_linearOrders (g : Equiv.Perm M) {r : BinRel M} (hr : r ∈ linearOrders M) :
+    g • r ∈ linearOrders M := by
+  obtain ⟨h₁, h₂, h₃⟩ := hr
+  exact ⟨fun x => h₁ _, fun x y z => h₂ _ _ _, fun x y hxy => h₃ _ _ (g⁻¹.injective.ne hxy)⟩
+
+/-- The order of a linearly ordered `M`. -/
+def ofLT (M : Type w) [LinearOrder M] : BinRel M := fun x y => decide (x < y)
+
+theorem ofLT_mem_linearOrders [LinearOrder M] : ofLT M ∈ linearOrders M := by
+  refine ⟨fun x => by simp [ofLT], fun x y z => ?_, fun x y hxy => ?_⟩
+  · simpa [ofLT] using lt_trans
+  · simpa [ofLT] using hxy.lt_or_gt
+
+/-- The reverse of a linear order is a linear order. -/
+theorem flip_mem_linearOrders {r : BinRel M} (hr : r ∈ linearOrders M) :
+    (flip r : BinRel M) ∈ linearOrders M := by
+  obtain ⟨h₁, h₂, h₃⟩ := hr
+  exact ⟨h₁, fun x y z hxy hyz => h₂ z y x hyz hxy, fun x y hxy => (h₃ x y hxy).symm⟩
 
 end BinRel
 
@@ -152,13 +206,16 @@ instance : ContinuousSMul (Equiv.Perm M) (BinRel M) := by
 theorem isClosed_linearOrders : IsClosed (linearOrders M) := by
   sorry
 
-/-- The invariant closed subsets of `BinRel M` used as flows. -/
-def orbitClosure (H : Subgroup (Equiv.Perm M)) (r : BinRel M) : SubMulAction H (BinRel M) where
-  carrier := closure (MulAction.orbit H r)
-  smul_mem' := by
-    sorry
-
 end Orders
+
+/-- The orbit closure of `r` under a group of permutations, as an invariant subset. -/
+def orbitClosure {M : Type w} (H : Subgroup (Equiv.Perm M)) (r : BinRel M) :
+    SubMulAction H (BinRel M) where
+  carrier := closure (MulAction.orbit H r)
+  smul_mem' c s hs := by
+    refine map_mem_closure (continuous_const_smul (c : Equiv.Perm M)) hs ?_
+    rintro _ ⟨d, rfl⟩
+    exact ⟨c * d, mul_smul c d r⟩
 
 /-! ### Layer 2: structural Ramsey theory -/
 
@@ -177,48 +234,265 @@ def CopyRamsey (K : Set (CategoryTheory.Bundled.{w} L.Structure)) : Prop :=
     ∃ f : B ↪[L] C, ∀ e₁ e₂ : A ↪[L] B,
       c (Set.range (f.comp e₁)) = c (Set.range (f.comp e₂))
 
-/-- §2.1: the embedding form is the copy form together with rigidity. -/
+/-- §2.1: the embedding form is the copy form together with rigidity, for an arbitrary class.
+
+Rigidity: if `α ≠ id` is an automorphism of `A ∈ K`, join each embedding `f : A ↪ C` to `f ∘ α`.
+Every vertex has degree at most two and no loops, so the components are cycles or bi-infinite
+paths and the graph has a proper `3`-colouring. A copy `f : A ↪ C` of `B = A` that is
+monochromatic for it gives `c f = c (f ∘ α)` on an edge. Conversely, with rigidity an embedding of
+`A` is determined by its image, so the two colourings correspond. -/
 theorem embeddingRamsey_iff (K : Set (CategoryTheory.Bundled.{w} L.Structure)) :
     EmbeddingRamsey K ↔ CopyRamsey K ∧ ∀ A ∈ K, Subsingleton (A ≃[L] A) := by
   sorry
 
+/-- §2.2: finite linear orders form a Ramsey class: the finite Ramsey theorem, from Tau Ceti's
+`exists_hypergraphRamseyProp`, read through the rigidity of finite linear orders. -/
+theorem embeddingRamsey_finite_linearOrders :
+    EmbeddingRamsey {A : CategoryTheory.Bundled.{0} Language.order.Structure |
+      Finite A ∧ A ⊨ Language.order.linearOrderTheory} := by
+  sorry
+
 end Ramsey
 
-/-- An *ordered embedding* of graphs on `Fin a` and `Fin c` with their natural orders: an induced
-embedding that is strictly monotone. -/
-structure OrdEmb {a c : ℕ} (A : SimpleGraph (Fin a)) (C : SimpleGraph (Fin c)) where
+section OrderedGraphs
+
+/-- An *ordered embedding* of finite linearly ordered graphs: an induced embedding that is strictly
+monotone. -/
+structure OrdEmb {V W : Type*} [LinearOrder V] [LinearOrder W] (A : SimpleGraph V)
+    (C : SimpleGraph W) where
   /-- The underlying induced embedding. -/
   toEmbedding : A ↪g C
   /-- It is increasing. -/
   strictMono : StrictMono toEmbedding
 
 /-- Composition of ordered embeddings. -/
-def OrdEmb.comp {a b c : ℕ} {A : SimpleGraph (Fin a)} {B : SimpleGraph (Fin b)}
-    {C : SimpleGraph (Fin c)} (f : OrdEmb B C) (e : OrdEmb A B) : OrdEmb A C :=
+def OrdEmb.comp {U V W : Type*} [LinearOrder U] [LinearOrder V] [LinearOrder W]
+    {A : SimpleGraph U} {B : SimpleGraph V} {C : SimpleGraph W} (f : OrdEmb B C)
+    (e : OrdEmb A B) : OrdEmb A C :=
   ⟨f.toEmbedding.comp e.toEmbedding, f.strictMono.comp e.strictMono⟩
 
 /-- §2.4 (Nešetřil–Rödl): for `n ≥ 3`, finite ordered `K_n`-free graphs form a Ramsey class. -/
-theorem nesetril_rodl {n : ℕ} (hn : 3 ≤ n) {a b : ℕ} (A : SimpleGraph (Fin a))
-    (B : SimpleGraph (Fin b)) (hB : B.CliqueFree n) (k : ℕ) :
-    ∃ (c : ℕ) (C : SimpleGraph (Fin c)), C.CliqueFree n ∧ ∀ χ : OrdEmb A C → Fin k,
-      ∃ f : OrdEmb B C, ∀ e₁ e₂ : OrdEmb A B, χ (f.comp e₁) = χ (f.comp e₂) := by
+theorem nesetril_rodl {n : ℕ} (hn : 3 ≤ n) {V W : Type} [Fintype V] [LinearOrder V]
+    [Fintype W] [LinearOrder W] (A : SimpleGraph V) (B : SimpleGraph W) (hB : B.CliqueFree n)
+    (k : ℕ) :
+    ∃ (U : Type) (_ : Fintype U) (_ : LinearOrder U) (C : SimpleGraph U), C.CliqueFree n ∧
+      ∀ χ : OrdEmb A C → Fin k,
+        ∃ f : OrdEmb B C, ∀ e₁ e₂ : OrdEmb A B, χ (f.comp e₁) = χ (f.comp e₂) := by
   sorry
 
 /-- §2.4 (Nešetřil–Rödl, Abramson–Harrington): finite ordered graphs form a Ramsey class. -/
-theorem nesetril_rodl_graph {a b : ℕ} (A : SimpleGraph (Fin a)) (B : SimpleGraph (Fin b))
-    (k : ℕ) :
-    ∃ (c : ℕ) (C : SimpleGraph (Fin c)), ∀ χ : OrdEmb A C → Fin k,
-      ∃ f : OrdEmb B C, ∀ e₁ e₂ : OrdEmb A B, χ (f.comp e₁) = χ (f.comp e₂) := by
+theorem nesetril_rodl_graph {V W : Type} [Fintype V] [LinearOrder V] [Fintype W] [LinearOrder W]
+    (A : SimpleGraph V) (B : SimpleGraph W) (k : ℕ) :
+    ∃ (U : Type) (_ : Fintype U) (_ : LinearOrder U) (C : SimpleGraph U),
+      ∀ χ : OrdEmb A C → Fin k,
+        ∃ f : OrdEmb B C, ∀ e₁ e₂ : OrdEmb A B, χ (f.comp e₁) = χ (f.comp e₂) := by
   sorry
 
-/-- §2.5: the ordering property for `K_n`-free graphs. Every finite `K_n`-free graph with its
-order embeds, in order, into one `K_n`-free graph under every linear order of its vertices. -/
-theorem exists_orderingProperty {n : ℕ} (hn : 3 ≤ n) {a : ℕ} (A : SimpleGraph (Fin a))
+/-- A disjoint union of `K_n`-free graphs is `K_n`-free. -/
+theorem cliqueFree_sum {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W} {n : ℕ}
+    (hG : G.CliqueFree n) (hH : H.CliqueFree n) : (G ⊕g H).CliqueFree n := by
+  rw [SimpleGraph.cliqueFree_iff_isEmpty_copy_top_fin] at hG hH ⊢
+  refine ⟨fun f => ?_⟩
+  rcases n with _ | n
+  · exact hG.false ⟨⟨Fin.elim0, fun {x} => x.elim0⟩, fun x => x.elim0⟩
+  have hadj : ∀ i, i ≠ 0 → (G ⊕g H).Adj (f 0) (f i) := fun i hi =>
+    f.toHom.map_adj (by simpa using (Ne.symm hi))
+  rcases h0 : f 0 with v | w
+  · have hl : ∀ i, ∃ v', f i = .inl v' := by
+      intro i
+      by_cases hi : i = 0
+      · exact ⟨v, hi ▸ h0⟩
+      · have ha := hadj i hi
+        rw [h0] at ha
+        rcases hfi : f i with v' | w'
+        · exact ⟨v', rfl⟩
+        · rw [hfi] at ha; exact absurd ha (by simp)
+    choose g hg using hl
+    refine hG.false ⟨⟨g, fun {i j} h => ?_⟩, fun i j hij => ?_⟩
+    · have : (G ⊕g H).Adj (f i) (f j) := f.toHom.map_adj h
+      rwa [hg, hg, SimpleGraph.sum_adj_inl] at this
+    · apply f.injective
+      change f i = f j
+      rw [hg, hg]
+      exact congrArg _ hij
+  · have hr : ∀ i, ∃ w', f i = .inr w' := by
+      intro i
+      by_cases hi : i = 0
+      · exact ⟨w, hi ▸ h0⟩
+      · have ha := hadj i hi
+        rw [h0] at ha
+        rcases hfi : f i with v' | w'
+        · rw [hfi] at ha; exact absurd ha (by simp)
+        · exact ⟨w', rfl⟩
+    choose g hg using hr
+    refine hH.false ⟨⟨g, fun {i j} h => ?_⟩, fun i j hij => ?_⟩
+    · have : (G ⊕g H).Adj (f i) (f j) := f.toHom.map_adj h
+      rwa [hg, hg, SimpleGraph.sum_adj_inr] at this
+    · apply f.injective
+      change f i = f j
+      rw [hg, hg]
+      exact congrArg _ hij
+
+/-- The ordered path `0 ~ 1 ~ 2` with `0 ≁ 2`. -/
+def path3 : SimpleGraph (Fin 3) := SimpleGraph.fromRel fun i j => j.val = i.val + 1
+
+instance : DecidableRel path3.Adj := by
+  intro i j; unfold path3; infer_instance
+
+theorem path3_cliqueFree : path3.CliqueFree 3 := by
+  rw [SimpleGraph.cliqueFree_iff_isEmpty_copy_top_fin]
+  refine ⟨fun f => ?_⟩
+  have hs : Function.Surjective f := Finite.injective_iff_surjective.1 f.injective
+  obtain ⟨i, hi⟩ := hs 0
+  obtain ⟨j, hj⟩ := hs 2
+  have hij : i ≠ j := by rintro rfl; rw [hi] at hj; exact absurd hj (by decide)
+  have : path3.Adj (f i) (f j) := f.toHom.map_adj (by simpa using hij)
+  rw [hi, hj] at this
+  exact absurd this (by decide)
+
+variable {V : Type} [LinearOrder V]
+
+/-- Vertices of the test graph of TRACE §D: `A`, then `A` reversed, then the ordered path. -/
+abbrev GadgetV (V : Type) [LinearOrder V] : Type := Lex (V ⊕ Lex (Vᵒᵈ ⊕ Fin 3))
+
+/-- The test graph of TRACE §D: `A`, `A` with the reversed order, and the ordered path, disjointly
+and in that order. -/
+def gadget (A : SimpleGraph V) : SimpleGraph (GadgetV V) :=
+  (A ⊕g ((A.comap OrderDual.ofDual ⊕g path3).comap ofLex)).comap ofLex
+
+/-- The first block of the test graph. -/
+def in1 (v : V) : GadgetV V := toLex (.inl v)
+
+/-- The reversed block of the test graph. -/
+def in2 (v : V) : GadgetV V := toLex (.inr (toLex (.inl (OrderDual.toDual v))))
+
+/-- The path block of the test graph. -/
+def in3 (i : Fin 3) : GadgetV V := toLex (.inr (toLex (.inr i)))
+
+theorem gadget_adj_in1 (A : SimpleGraph V) (a b : V) :
+    (gadget A).Adj (in1 a) (in1 b) ↔ A.Adj a b := by
+  simp [gadget, in1]
+
+theorem gadget_adj_in2 (A : SimpleGraph V) (a b : V) :
+    (gadget A).Adj (in2 a) (in2 b) ↔ A.Adj a b := by
+  simp [gadget, in2]
+
+theorem gadget_adj_in3 (A : SimpleGraph V) (i j : Fin 3) :
+    (gadget A).Adj (in3 i : GadgetV V) (in3 j) ↔ path3.Adj i j := by
+  simp [gadget, in3]
+
+theorem in1_lt_in1 {a b : V} : in1 a < in1 b ↔ a < b := by simp [in1]
+
+theorem in2_lt_in2 {a b : V} : in2 a < in2 b ↔ b < a := by simp [in2]
+
+theorem in3_lt_in3 {i j : Fin 3} : (in3 i : GadgetV V) < in3 j ↔ i < j := by simp [in3]
+
+theorem gadget_cliqueFree {n : ℕ} (hn : 3 ≤ n) (A : SimpleGraph V) (hA : A.CliqueFree n) :
+    (gadget A).CliqueFree n := by
+  have hA' : (A.comap OrderDual.ofDual).CliqueFree n :=
+    hA.comap ⟨(SimpleGraph.Embedding.comap OrderDual.ofDual.toEmbedding A).toCopy⟩
+  have h₂ := cliqueFree_sum hA' (path3_cliqueFree.mono hn)
+  have h₂' : ((A.comap OrderDual.ofDual ⊕g path3).comap ofLex).CliqueFree n :=
+    h₂.comap ⟨(SimpleGraph.Embedding.comap ofLex.toEmbedding _).toCopy⟩
+  exact (cliqueFree_sum hA h₂').comap ⟨(SimpleGraph.Embedding.comap ofLex.toEmbedding _).toCopy⟩
+
+/-- The first block as an embedding. -/
+def in1Emb (A : SimpleGraph V) : A ↪g gadget A :=
+  ⟨⟨in1, fun a b h => by simpa [in1] using h⟩, fun {a b} => gadget_adj_in1 A a b⟩
+
+/-- The reversed block as an embedding. -/
+def in2Emb (A : SimpleGraph V) : A ↪g gadget A :=
+  ⟨⟨in2, fun a b h => by simpa [in2] using h⟩, fun {a b} => gadget_adj_in2 A a b⟩
+
+section Pairs
+
+variable {W : Type*} [LinearOrder W] {C : SimpleGraph W} {x y : W}
+
+theorem pair_strictMono (hxy : x < y) : StrictMono ![x, y] :=
+  Fin.strictMono_iff_lt_succ.2 fun i => by fin_cases i; simpa using hxy
+
+/-- An adjacent increasing pair, as an ordered embedding of the edge. -/
+def topPair (hxy : x < y) (hadj : C.Adj x y) : OrdEmb (⊤ : SimpleGraph (Fin 2)) C where
+  toEmbedding := ⟨⟨![x, y], (pair_strictMono hxy).injective⟩, fun {i j} => by
+    fin_cases i <;> fin_cases j <;> simp [hadj, hadj.symm]⟩
+  strictMono := pair_strictMono hxy
+
+/-- A non-adjacent increasing pair, as an ordered embedding of the non-edge. -/
+def botPair (hxy : x < y) (hadj : ¬ C.Adj x y) : OrdEmb (⊥ : SimpleGraph (Fin 2)) C where
+  toEmbedding := ⟨⟨![x, y], (pair_strictMono hxy).injective⟩, fun {i j} => by
+    have hadj' : ¬ C.Adj y x := fun h' => hadj h'.symm
+    fin_cases i <;> fin_cases j <;> simp [hadj, hadj']⟩
+  strictMono := pair_strictMono hxy
+
+end Pairs
+
+/-- §2.5: the ordering property for `K_n`-free graphs, derived from the Nešetřil–Rödl theorem
+(TRACE §D). Apply `nesetril_rodl` to edges and then to non-edges, colouring an increasing pair by
+whether `r` agrees with the order on it. In the resulting copy of the test graph all edges and all
+non-edges compare alike, and the path forces the two to agree, so `r` agrees with the order on the
+whole copy or reverses it on the whole copy; embed `A` by the first or the reversed block. -/
+theorem exists_orderingProperty {n : ℕ} (hn : 3 ≤ n) [Fintype V] (A : SimpleGraph V)
     (hA : A.CliqueFree n) :
-    ∃ (b : ℕ) (B : SimpleGraph (Fin b)), B.CliqueFree n ∧
-      ∀ r : Fin b → Fin b → Prop, IsStrictTotalOrder (Fin b) r →
+    ∃ (U : Type) (_ : Fintype U) (B : SimpleGraph U), B.CliqueFree n ∧
+      ∀ r : U → U → Prop, IsStrictTotalOrder U r →
         ∃ f : A ↪g B, ∀ i j, i < j → r (f i) (f j) := by
-  sorry
+  classical
+  obtain ⟨U₁, _, _, B₁, hB₁, h₁⟩ :=
+    nesetril_rodl hn (⊤ : SimpleGraph (Fin 2)) (gadget A) (gadget_cliqueFree hn A hA) 2
+  obtain ⟨U, _, _, B, hB, h₂⟩ := nesetril_rodl hn (⊥ : SimpleGraph (Fin 2)) B₁ hB₁ 2
+  refine ⟨U, inferInstance, B, hB, fun r hr => ?_⟩
+  obtain ⟨f, hf⟩ := h₂ fun e => if r (e.toEmbedding 0) (e.toEmbedding 1) then 0 else 1
+  obtain ⟨g, hg⟩ := h₁ fun e =>
+    if r (f.toEmbedding (e.toEmbedding 0)) (f.toEmbedding (e.toEmbedding 1)) then 0 else 1
+  set h : gadget A ↪g B := f.toEmbedding.comp g.toEmbedding with hh
+  have ite_iff : ∀ p q : Prop, [Decidable p] → [Decidable q] →
+      ((if p then (0 : Fin 2) else 1) = if q then 0 else 1) → (p ↔ q) := by
+    intro p q _ _ hpq; split_ifs at hpq with hp hq hq <;> simp_all
+  -- Increasing pairs of the same adjacency type compare alike under `r`.
+  have key : ∀ x y x' y' : GadgetV V, x < y → x' < y' →
+      ((gadget A).Adj x y ↔ (gadget A).Adj x' y') → (r (h x) (h y) ↔ r (h x') (h y')) := by
+    intro x y x' y' hxy hxy' hiff
+    by_cases hadj : (gadget A).Adj x y
+    · exact ite_iff _ _ (hg (topPair hxy hadj) (topPair hxy' (hiff.1 hadj)))
+    · exact ite_iff _ _ (hf (g.comp (botPair hxy hadj))
+        (g.comp (botPair hxy' (fun h' => hadj (hiff.2 h')))))
+  have htri : ∀ u v : U, u ≠ v → r u v ∨ r v u := fun u v huv => by
+    by_contra hc
+    simp only [not_or] at hc
+    exact huv (hr.trichotomous u v hc.1 hc.2)
+  have hasymm : ∀ u v : U, r u v → ¬ r v u := fun u v h₁ h₂ =>
+    hr.irrefl u (hr.trans _ _ _ h₁ h₂)
+  have hinj : Function.Injective h := h.injective
+  -- The path decides the common comparison.
+  have p01 : (in3 0 : GadgetV V) < in3 1 := in3_lt_in3.2 (by decide)
+  have p12 : (in3 1 : GadgetV V) < in3 2 := in3_lt_in3.2 (by decide)
+  have p02 : (in3 0 : GadgetV V) < in3 2 := in3_lt_in3.2 (by decide)
+  have a01 : (gadget A).Adj (in3 0) (in3 1) := (gadget_adj_in3 A 0 1).2 (by decide)
+  have a12 : (gadget A).Adj (in3 1) (in3 2) := (gadget_adj_in3 A 1 2).2 (by decide)
+  have n02 : ¬ (gadget A).Adj (in3 0) (in3 2) := fun h' =>
+    absurd ((gadget_adj_in3 A 0 2).1 h') (by decide)
+  have e12 := key _ _ _ _ p12 p01 (iff_of_true a12 a01)
+  have hEN : r (h (in3 0)) (h (in3 1)) ↔ r (h (in3 0)) (h (in3 2)) := by
+    constructor
+    · intro h01
+      exact hr.trans _ _ _ h01 (e12.2 h01)
+    · intro h02
+      by_contra h01
+      have h10 := (htri _ _ (hinj.ne p01.ne)).resolve_left h01
+      have h21 := (htri _ _ (hinj.ne p12.ne)).resolve_left (fun h12 => h01 (e12.1 h12))
+      exact hasymm _ _ h02 (hr.trans _ _ _ h21 h10)
+  have hall : ∀ x y : GadgetV V, x < y → (r (h x) (h y) ↔ r (h (in3 0)) (h (in3 1))) := by
+    intro x y hxy
+    by_cases hadj : (gadget A).Adj x y
+    · exact key _ _ _ _ hxy p01 (iff_of_true hadj a01)
+    · exact (key _ _ _ _ hxy p02 (iff_of_false hadj n02)).trans hEN.symm
+  by_cases hc : r (h (in3 0)) (h (in3 1))
+  · exact ⟨h.comp (in1Emb A), fun i j hij => (hall _ _ (in1_lt_in1.2 hij)).2 hc⟩
+  · refine ⟨h.comp (in2Emb A), fun i j hij => ?_⟩
+    have hji := in2_lt_in2.2 hij
+    exact (htri _ _ (hinj.ne hji.ne')).resolve_right fun h' => hc ((hall _ _ hji).1 h')
+
+end OrderedGraphs
 
 /-! ### Layer 3: the Kechris–Pestov–Todorčević correspondence -/
 
@@ -237,9 +511,6 @@ theorem extremelyAmenable_autGroup_iff [L.IsRelational] [Countable M]
 
 variable [LinearOrder M] [Language.order.Structure M] [Language.order.OrderedStructure M]
 
-/-- The expansion order of `M`, as a point of `BinRel M`. -/
-def ltRel : BinRel M := fun x y => decide (x < y)
-
 /-- KPT Definition 7.3 read inside `M`: each finite set `A` has a finite set `B` such that `A`
 under any admissible order embeds, by the restriction of an automorphism, into `B` under any
 admissible order. The admissible orders on a finite set are the restrictions of the translates
@@ -256,7 +527,7 @@ def HasOrderingProperty : Prop :=
 ordering property holds. -/
 theorem isMinimal_orbitClosure_iff [L.IsRelational] [Countable M] (hM : L.IsUltrahomogeneous M)
     (hM' : (L.sum Language.order).IsUltrahomogeneous M) :
-    MulAction.IsMinimal (autGroup L M) (orbitClosure (autGroup L M) (ltRel M)) ↔
+    MulAction.IsMinimal (autGroup L M) (orbitClosure (autGroup L M) (ofLT M)) ↔
       HasOrderingProperty L M := by
   sorry
 
@@ -265,7 +536,7 @@ property, the orbit closure of the expansion order is the universal minimal flow
 theorem isUniversalMinimalFlow_orbitClosure [L.IsRelational] [Countable M]
     (hM : L.IsUltrahomogeneous M) (hM' : (L.sum Language.order).IsUltrahomogeneous M)
     (hR : EmbeddingRamsey ((L.sum Language.order).age M)) (hO : HasOrderingProperty L M) :
-    IsUniversalMinimalFlow (autGroup L M) (orbitClosure (autGroup L M) (ltRel M)) := by
+    IsUniversalMinimalFlow (autGroup L M) (orbitClosure (autGroup L M) (ofLT M)) := by
   sorry
 
 end KPT
@@ -274,17 +545,39 @@ end KPT
 
 section Applications
 
-/-- §4.1 (Pestov; KPT Theorem 6.5): `Aut(ℚ, <)` is extremely amenable. -/
+/-- `ℚ` with the discrete topology. `Aut(ℚ, <)` is a closed subgroup of the permutation group of
+this carrier; the order topology on `ℚ` would give the permutation group a different topology. -/
+def DiscreteRat : Type := ℚ
+
+instance : LinearOrder DiscreteRat := inferInstanceAs (LinearOrder ℚ)
+instance : DenselyOrdered DiscreteRat := inferInstanceAs (DenselyOrdered ℚ)
+instance : NoMaxOrder DiscreteRat := inferInstanceAs (NoMaxOrder ℚ)
+instance : NoMinOrder DiscreteRat := inferInstanceAs (NoMinOrder ℚ)
+instance : Countable DiscreteRat := inferInstanceAs (Countable ℚ)
+instance : Nonempty DiscreteRat := inferInstanceAs (Nonempty ℚ)
+instance : TopologicalSpace DiscreteRat := ⊥
+instance : DiscreteTopology DiscreteRat := ⟨rfl⟩
+
+/-- §4.1 (Pestov; KPT Theorem 6.5): `Aut(ℚ, <)` is extremely amenable. Derived from the
+correspondence and the finite Ramsey theorem. -/
 theorem extremelyAmenable_autGroup_rat :
-    letI := Language.orderStructure (M := ℚ)
-    ExtremelyAmenable.{0, 0} (autGroup Language.order ℚ) := by
-  sorry
+    letI := Language.orderStructure DiscreteRat
+    ExtremelyAmenable.{0, 0} (autGroup Language.order DiscreteRat) := by
+  let := Language.orderStructure DiscreteRat
+  have : Language.order.OrderedStructure DiscreteRat := ⟨fun _ => Iff.rfl⟩
+  have h := isFraisseLimit_of_countable_nonempty_dlo DiscreteRat
+  rw [extremelyAmenable_autGroup_iff Language.order DiscreteRat h.ultrahomogeneous, h.age]
+  exact embeddingRamsey_finite_linearOrders
 
 /-- The linear orders on `ℕ` as an `S∞`-flow. -/
 def linearOrdersFlow : SubMulAction (Equiv.Perm ℕ) (BinRel ℕ) where
   carrier := linearOrders ℕ
-  smul_mem' := by
-    sorry
+  smul_mem' g _ hr := smul_mem_linearOrders g hr
+
+/-- The linear orders on `ℕ` as a flow of a subgroup of `S∞`. -/
+def linearOrdersFlowOf (H : Subgroup (Equiv.Perm ℕ)) : SubMulAction H (BinRel ℕ) where
+  carrier := linearOrders ℕ
+  smul_mem' g _ hr := smul_mem_linearOrders (g : Equiv.Perm ℕ) hr
 
 /-- §4.2 (Glasner–Weiss; KPT Theorem 8.1(iii)): the universal minimal flow of `S∞` is the space
 of linear orders of `ℕ`. -/
@@ -292,9 +585,14 @@ theorem isUniversalMinimalFlow_linearOrders :
     IsUniversalMinimalFlow (Equiv.Perm ℕ) linearOrdersFlow := by
   sorry
 
-/-- §4.2: `S∞` is not extremely amenable. -/
+/-- §4.2: `S∞` is not extremely amenable: its universal minimal flow has two points. -/
 theorem not_extremelyAmenable_perm_nat : ¬ ExtremelyAmenable.{0, 0} (Equiv.Perm ℕ) := by
-  sorry
+  intro hEA
+  have hsub := (extremelyAmenable_iff_subsingleton _ isUniversalMinimalFlow_linearOrders).1 hEA
+  let lt : linearOrdersFlow := ⟨ofLT ℕ, ofLT_mem_linearOrders⟩
+  let gt : linearOrdersFlow := ⟨flip (ofLT ℕ), flip_mem_linearOrders ofLT_mem_linearOrders⟩
+  have := congrArg (fun r : linearOrdersFlow => (r : BinRel ℕ) 0 1) (hsub.elim lt gt)
+  simp [lt, gt, ofLT, flip] at this
 
 /-- §4.2 (Angel–Kechris–Lyons, §10, example (i)): the universal minimal flow of `S∞` is uniquely
 ergodic; its invariant measure gives each order of `n` points mass `1 / n!`. -/
@@ -306,24 +604,95 @@ theorem isUniquelyErgodic_linearOrders :
 
 /-- §4.2: `S∞` is amenable. -/
 theorem amenable_perm_nat : TauCeti.Amenable (Equiv.Perm ℕ) := by
+  let : MeasurableSpace linearOrdersFlow := borel _
+  have : BorelSpace linearOrdersFlow := ⟨rfl⟩
+  obtain ⟨μ, hμ, -⟩ := isUniquelyErgodic_linearOrders
+  exact (amenable_iff_exists_smulInvariantMeasure _ isUniversalMinimalFlow_linearOrders).2 ⟨μ, hμ⟩
+
+/-- §4.2: `S∞` is uniquely ergodic. -/
+theorem uniquelyErgodic_perm_nat : UniquelyErgodic.{0, 0} (Equiv.Perm ℕ) := by
+  let : MeasurableSpace linearOrdersFlow := borel _
+  have : BorelSpace linearOrdersFlow := ⟨rfl⟩
+  exact (uniquelyErgodic_iff_isUniquelyErgodic _ isUniversalMinimalFlow_linearOrders).2
+    isUniquelyErgodic_linearOrders
+
+/-- §4.3 (Angel–Kechris–Lyons, Proposition 9.3): the uniform measure on the linear orders of `ℕ`,
+giving each order of `n` points mass `1 / n!`, is invariant under every group of permutations. -/
+theorem exists_smulInvariantMeasure_linearOrdersFlowOf (H : Subgroup (Equiv.Perm ℕ)) :
+    letI : MeasurableSpace (linearOrdersFlowOf H) := borel _
+    ∃ μ : ProbabilityMeasure (linearOrdersFlowOf H),
+      (μ : Measure (linearOrdersFlowOf H)).Regular ∧
+        SMulInvariantMeasure H (linearOrdersFlowOf H) (μ : Measure (linearOrdersFlowOf H)) := by
   sorry
 
-/-- The linear orders on `ℕ` as a flow of a subgroup of `S∞`. -/
-def linearOrdersFlowOf (H : Subgroup (Equiv.Perm ℕ)) : SubMulAction H (BinRel ℕ) where
-  carrier := linearOrders ℕ
-  smul_mem' := by
-    sorry
+/-- A closed subgroup of `S∞` whose universal minimal flow is the space of all linear orders is
+amenable and not extremely amenable. -/
+theorem amenable_and_not_extremelyAmenable {H : Subgroup (Equiv.Perm ℕ)}
+    (hH : IsUniversalMinimalFlow H (linearOrdersFlowOf H)) :
+    TauCeti.Amenable H ∧ ¬ ExtremelyAmenable.{0, 0} H := by
+  let : MeasurableSpace (linearOrdersFlowOf H) := borel _
+  have : BorelSpace (linearOrdersFlowOf H) := ⟨rfl⟩
+  refine ⟨(amenable_iff_exists_smulInvariantMeasure _ hH).2
+    (exists_smulInvariantMeasure_linearOrdersFlowOf H), fun hEA => ?_⟩
+  have hsub := (extremelyAmenable_iff_subsingleton _ hH).1 hEA
+  let lt : linearOrdersFlowOf H := ⟨ofLT ℕ, ofLT_mem_linearOrders⟩
+  let gt : linearOrdersFlowOf H := ⟨flip (ofLT ℕ), flip_mem_linearOrders ofLT_mem_linearOrders⟩
+  have := congrArg (fun r : linearOrdersFlowOf H => (r : BinRel ℕ) 0 1) (hsub.elim lt gt)
+  simp [lt, gt, ofLT, flip] at this
 
 /-- §4.3 (KPT Theorem 8.1(i)): the universal minimal flow of the automorphism group of the Rado
-graph is the space of linear orders of `ℕ`; the group is amenable (Angel–Kechris–Lyons,
-Proposition 9.3) but not extremely amenable. -/
-theorem rado_dynamics :
+graph is the space of linear orders of `ℕ`. -/
+theorem isUniversalMinimalFlow_rado :
     letI := TauCeti.radoGraph.structure
     IsUniversalMinimalFlow (autGroup Language.graph ℕ)
-        (linearOrdersFlowOf (autGroup Language.graph ℕ)) ∧
-      TauCeti.Amenable (autGroup Language.graph ℕ) ∧
-      ¬ ExtremelyAmenable.{0, 0} (autGroup Language.graph ℕ) := by
+      (linearOrdersFlowOf (autGroup Language.graph ℕ)) := by
   sorry
+
+/-- §4.3: the automorphism group of the Rado graph is amenable (Angel–Kechris–Lyons) but not
+extremely amenable. -/
+theorem rado_dynamics :
+    letI := TauCeti.radoGraph.structure
+    TauCeti.Amenable (autGroup Language.graph ℕ) ∧
+      ¬ ExtremelyAmenable.{0, 0} (autGroup Language.graph ℕ) :=
+  let := TauCeti.radoGraph.structure
+  amenable_and_not_extremelyAmenable isUniversalMinimalFlow_rado
+
+/-- The number of induced embeddings of `H` in `G` carrying the order `τ` into the order `σ`,
+where a permutation `τ` orders by `i <_τ j ↔ τ i < τ j`. -/
+noncomputable def ordCount {k n : ℕ} (H : SimpleGraph (Fin k)) (G : SimpleGraph (Fin n))
+    (τ : Equiv.Perm (Fin k)) (σ : Equiv.Perm (Fin n)) : ℕ :=
+  Nat.card {f : H ↪g G // ∀ i j, τ i < τ j → σ (f i) < σ (f j)}
+
+/-- §4.6 (Angel–Kechris–Lyons, Theorem 2.2 for graphs, qualitative form): every finite graph `H`
+embeds into some finite graph `G` so that, for every order of `G` and of `H`, the proportion of
+the embeddings that are increasing is within `ε` of `1 / k!`. The proof is McDiarmid's inequality
+for `G(n, 1/2)` and a union bound over the orders of `G`. -/
+theorem exists_graph_uniform_ordCount {k : ℕ} (H : SimpleGraph (Fin k)) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (n : ℕ) (G : SimpleGraph (Fin n)), 0 < Nat.card (H ↪g G) ∧
+      ∀ τ σ, |(ordCount H G τ σ : ℝ) / Nat.card (H ↪g G) - 1 / k.factorial| < ε := by
+  sorry
+
+/-- §4.6 (Angel–Kechris–Lyons, Theorem 1.1 and §9): the universal minimal flow of the automorphism
+group of the Rado graph is uniquely ergodic. An invariant measure is a consistent random ordering
+of the finite subgraphs (AKL §9); averaging over the embeddings of `exists_graph_uniform_ordCount`
+(AKL Lemma 2.1) and the extension property force it to be uniform. -/
+theorem isUniquelyErgodic_rado :
+    letI := TauCeti.radoGraph.structure
+    letI : MeasurableSpace (linearOrdersFlowOf (autGroup Language.graph ℕ)) := borel _
+    haveI : BorelSpace (linearOrdersFlowOf (autGroup Language.graph ℕ)) := ⟨rfl⟩
+    IsUniquelyErgodic (autGroup Language.graph ℕ)
+      (linearOrdersFlowOf (autGroup Language.graph ℕ)) := by
+  sorry
+
+/-- §4.6: the automorphism group of the Rado graph is uniquely ergodic. -/
+theorem uniquelyErgodic_autGroup_rado :
+    letI := TauCeti.radoGraph.structure
+    UniquelyErgodic.{0, 0} (autGroup Language.graph ℕ) := by
+  let := TauCeti.radoGraph.structure
+  let : MeasurableSpace (linearOrdersFlowOf (autGroup Language.graph ℕ)) := borel _
+  have : BorelSpace (linearOrdersFlowOf (autGroup Language.graph ℕ)) := ⟨rfl⟩
+  exact (uniquelyErgodic_iff_isUniquelyErgodic _ isUniversalMinimalFlow_rado).2
+    isUniquelyErgodic_rado
 
 /-- The Henson graph `H_n` on `ℕ`: `K_n`-free, and every finite `K_{n-1}`-free set `s` has, for
 each finite `t` disjoint from it, a vertex outside `s ∪ t` adjacent to all of `s` and to none of
@@ -332,14 +701,44 @@ def IsHensonGraph (n : ℕ) (G : SimpleGraph ℕ) : Prop :=
   G.CliqueFree n ∧ ∀ s t : Finset ℕ, Disjoint s t → (G.induce (s : Set ℕ)).CliqueFree (n - 1) →
     ∃ v, v ∉ s ∧ v ∉ t ∧ (∀ x ∈ s, G.Adj v x) ∧ ∀ y ∈ t, ¬ G.Adj v y
 
-/-- §4.4 (KPT Theorem 8.1(ii)): the same conclusions for the Henson graphs. -/
-theorem henson_dynamics {n : ℕ} (hn : 3 ≤ n) {G : SimpleGraph ℕ} (hG : IsHensonGraph n G) :
+/-- §4.4 (KPT Theorem 8.1(ii)): the universal minimal flow of the automorphism group of a Henson
+graph is the space of linear orders of `ℕ`. -/
+theorem isUniversalMinimalFlow_henson {n : ℕ} (hn : 3 ≤ n) {G : SimpleGraph ℕ}
+    (hG : IsHensonGraph n G) :
     letI := G.structure
     IsUniversalMinimalFlow (autGroup Language.graph ℕ)
-        (linearOrdersFlowOf (autGroup Language.graph ℕ)) ∧
-      TauCeti.Amenable (autGroup Language.graph ℕ) ∧
-      ¬ ExtremelyAmenable.{0, 0} (autGroup Language.graph ℕ) := by
+      (linearOrdersFlowOf (autGroup Language.graph ℕ)) := by
   sorry
+
+/-- §4.4: the automorphism groups of the Henson graphs are amenable and not extremely amenable. -/
+theorem henson_dynamics {n : ℕ} (hn : 3 ≤ n) {G : SimpleGraph ℕ} (hG : IsHensonGraph n G) :
+    letI := G.structure
+    TauCeti.Amenable (autGroup Language.graph ℕ) ∧
+      ¬ ExtremelyAmenable.{0, 0} (autGroup Language.graph ℕ) :=
+  let := G.structure
+  amenable_and_not_extremelyAmenable (isUniversalMinimalFlow_henson hn hG)
+
+/-- §4.5 (Oxtoby, *Ergodic sets*, 1952; Downarowicz, *Survey of odometers and Toeplitz flows*,
+Example 10.3): the discrete group `ℤ` has a minimal flow with two distinct invariant measures.
+The flow is Oxtoby's Toeplitz subshift of `{0,1}^ℤ` built from a sequence `(s_j)` with
+`∑ 1 / s_j < 1`; its two ergodic measures give the cylinder `{x₀ = 1}` different masses. -/
+theorem exists_minimal_two_smulInvariantMeasures_int :
+    ∃ (X : Type) (_ : TopologicalSpace X) (_ : CompactSpace X) (_ : T2Space X) (_ : Nonempty X)
+      (_ : MeasurableSpace X) (_ : BorelSpace X) (_ : MulAction (Multiplicative ℤ) X)
+      (_ : ContinuousSMul (Multiplicative ℤ) X) (_ : MulAction.IsMinimal (Multiplicative ℤ) X)
+      (μ ν : ProbabilityMeasure X), μ ≠ ν ∧ (μ : Measure X).Regular ∧ (ν : Measure X).Regular ∧
+        SMulInvariantMeasure (Multiplicative ℤ) X (μ : Measure X) ∧
+        SMulInvariantMeasure (Multiplicative ℤ) X (ν : Measure X) := by
+  sorry
+
+/-- §4.5: the discrete group `ℤ` is amenable but not uniquely ergodic. -/
+theorem amenable_and_not_uniquelyErgodic_int :
+    TauCeti.Amenable (Multiplicative ℤ) ∧ ¬ UniquelyErgodic.{0, 0} (Multiplicative ℤ) := by
+  refine ⟨TauCeti.Amenable.multiplicative_int, fun hU => ?_⟩
+  obtain ⟨X, _, _, _, _, _, _, _, _, _, μ, ν, hne, hμ, hν, hμi, hνi⟩ :=
+    exists_minimal_two_smulInvariantMeasures_int
+  obtain ⟨m, -, hm⟩ := hU X
+  exact hne ((hm μ ⟨hμ, hμi⟩).trans (hm ν ⟨hν, hνi⟩).symm)
 
 end Applications
 
