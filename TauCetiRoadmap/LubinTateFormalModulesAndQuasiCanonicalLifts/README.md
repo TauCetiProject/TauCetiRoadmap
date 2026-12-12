@@ -1548,7 +1548,7 @@ Lubin–Tate module for `−p`. The comparison identifies logarithms (normalized
 differential), torsion and `π`-adic Tate modules; the passage to `p`-adic Tate generators, with
 its signs, is built on this comparison in §8.5 (H70, Theorem 9 and its
 proof, pp.240–241, which treats curves over `ℚ` by Lemma 4.2; H68, Corollary 4, p.212; BKO21, Lemma
-5.1 and its application, pp.955–957). A proof route: the characteristic polynomial
+5.1 and its application, pp.955–958). A proof route: the characteristic polynomial
 `T² − a_q T + q = (T − sp)²` of EllipticCurves Layer 3 gives `(Frob_q − [sp])² = 0`, and the
 endomorphism ring of `W̄` has no nonzero nilpotents by positivity of the degree, so
 `Frob_q = [sp]`; its action on the parameter `z` is `z ↦ z^q`. No global complex multiplication of
