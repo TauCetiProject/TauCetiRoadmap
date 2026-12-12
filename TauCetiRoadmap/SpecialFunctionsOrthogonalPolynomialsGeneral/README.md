@@ -30,6 +30,18 @@ most 2n − 1, the x_i being the zeros of p_n. For Lebesgue measure on [−1, 1]
 are ±1/√3 and both weights are 1. When μ is concentrated on a bounded interval [a, b], the
 quadrature sums converge to ∫ f dμ for every f continuous on [a, b].
 
+Changing the measure changes the polynomials in closed form. If `π = ∏ (x − a_i)` has `m`
+distinct real zeros and does not change sign on the support, the orthogonal polynomials of
+`|π| dμ` are `π⁻¹` times the determinant with rows `(p_n(a_i), …, p_{n+m}(a_i))` and last row
+`(p_n, …, p_{n+m})` (Christoffel). Adding a mass `M ≥ 0` at a real point `a` replaces `p_n`, for
+`n ≥ 1`, by `p_n − M p_n(a) K_{n−1}(·, a)/(1 + M K_{n−1}(a, a))`, with the reproducing kernel `K`
+of `μ` (Uvarov). If `μ` is concentrated on `(a, ∞)` and `∫ (x − a)⁻¹ dμ` is finite, the finite
+measures `ν` on `[a, ∞)` with `(x − a) dν = dμ` are `(x − a)⁻¹ dμ + M δ_a` with `M ≥ 0`, and their
+monic orthogonal polynomials are `p_n + c_n p_{n−1}` with `c_n > 0` for `n ≥ 1` (Geronimus). On
+the recurrence coefficients, multiplying `μ` by `x − a`, for `a` to the left of the support,
+factors the monic Jacobi matrix as `J − a = LU` into bidiagonal factors with positive entries and
+replaces it by `UL + a`; the Geronimus transformation reverses the order.
+
 The recurrence coefficients also define the J-fraction `1/(z − α₀ − β₁/(z − α₁ − ⋯))`. Markov's
 theorem states that, for an orthogonality measure concentrated on a bounded interval [a, b], its
 approximants converge to the normalized Stieltjes transform `μ(ℝ)⁻¹ ∫ dμ(x)/(z − x)`, uniformly
@@ -69,13 +81,15 @@ norms off the Gram matrix of the moments. Layer 3 proves that an orthogonal syst
 recurrence of Layer 1, which identifies `monic μ` with `monicThreeTerm` and the Jacobi matrix of
 the measure with that of Layer 1. Layer 4 sums the recurrence into the Christoffel–Darboux formula.
 Layer 5 uses the kernel and the Jacobi matrix for the zeros and builds Gauss quadrature on them.
-Layer 6 changes the measure (by a linear factor, or by the substitution `x ↦ x²` for an even
-measure) and identifies the new orthogonal polynomials. Layer 7 runs Layer 3 backwards: from the
-recurrence coefficients alone it constructs the measure as a weak limit of the Gauss measures of
-Layer 5, and proves it unique under bounded data. Layer 8 is the `L²` theory. Layer 9 reads the
-Gauss measures of Layer 5 as the J-fraction of Layer 1 and passes to the limit. Layer 10 collects
-the operators that act on orthogonal systems: the difference operators of the discrete families,
-the delta operators of a Sheffer sequence, and the derivative in the structure relations.
+Layer 6 changes the measure (by a linear factor or a product of linear factors, by the
+substitution `x ↦ x²` for an even measure, by adding a point mass, or by dividing by a linear
+factor) and identifies the new orthogonal polynomials and, for multiplication and division by a
+linear factor, the new recurrence coefficients. Layer 7 runs Layer 3 backwards: from the recurrence
+coefficients alone it constructs the measure as a weak limit of the Gauss measures of Layer 5, and
+proves it unique under bounded data. Layer 8 is the `L²` theory. Layer 9 reads the Gauss measures
+of Layer 5 as the J-fraction of Layer 1 and passes to the limit. Layer 10 collects the operators
+that act on orthogonal systems: the difference operators of the discrete families, the delta
+operators of a Sheffer sequence, and the derivative in the structure relations.
 
 ```text
 Layer 1 ──┐
@@ -761,7 +775,8 @@ For an orthogonality measure, an orthogonal system and `y` with `x ≤ y` for `�
 - `|y − x| dμ(x)` is an orthogonality measure and `q_n = kernelPolynomial μ p y n` (4.3) is an
   orthogonal system for it (`isOrthogonal_kernelPolynomial`; Chihara, Ch. I, Theorem 7.1, p. 36;
   Andrews–Askey–Roy, Theorem 5.6.3 and Remark 5.6.1, p. 260; DLMF 18.2.15); Christoffel's
-  theorem for a product of linear factors (Ismail, Theorem 2.7.1, p. 37) is the iterate;
+  theorem for a product of linear factors (Ismail, Theorem 2.7.1, p. 37) is the iterate, and 6.4
+  states it in determinant form;
 - `q_n − q_{n−1} = (p_n(y)/h_n) p_n` for `n ≥ 1` (DLMF 18.2.16);
 - `p_n(y) p_{n+1}(x) − p_{n+1}(y) p_n(x) = (h_n k_{n+1}/k_n)(x − y) q_n(x)`, for every `y`
   (`kernelPolynomial_mul_sub`; DLMF 18.2.17); this is 4.1 read as a polynomial identity.
@@ -818,6 +833,204 @@ Route: the even and odd parts are orthogonal by the change of variables `t = x²
   `(0, ∞)`, `s₀, s₂` for `t^{1/2} e^{−t²}`.
 - The weight `(1 − x²)^{0.3}(1 + x²)` on `(−1, 1)`: `r₁, r₂` orthogonal for `(1 + t)^{−1/2} v(t)`.
 - `He_{2n}(x) = (−2)ⁿ n! L_n^{(−1/2)}(x²/2)`: the Laguerre case of the first bullet.
+
+### 6.4 Christoffel's theorem
+
+Let `a₀, …, a_{m−1}` be distinct reals and `Φ(x) = ∏_i (x − a_i)`, with `Φ ≥ 0` `μ`-a.e. or
+`Φ ≤ 0` `μ`-a.e. For an orthogonality measure `μ`, `p_n = monic μ n` and every `n`:
+- `|Φ| dμ` is an orthogonality measure, the `m × m` determinant
+  `C_{n,m} = det (p_{n+j}(a_i))_{i,j<m}` is nonzero, and the `(m + 1) × (m + 1)` determinant with
+  rows `(p_n(a_i), …, p_{n+m}(a_i))` for `i < m` and last row `(p_n, …, p_{n+m})` is the
+  polynomial `C_{n,m} Φ S_n`, where `S_n` is the monic orthogonal polynomial of degree `n` for
+  `|Φ| dμ` (`christoffel_det`; Ismail, Theorem 2.7.1, p. 37; Chihara, Ch. I, Exercise 7.12, p. 40;
+  Gautschi, Theorem 2.52, pp. 122–123, the case without a divisor). Ismail and Chihara take `Φ ≥ 0`
+  on the support; Gautschi ((2.4.1), p. 122) allows either sign but puts the zeros off the support
+  interval; the proof below covers both signs and zeros on the support.
+
+For `m = 1` this is 6.1 at `y = a₀`: the `2 × 2` determinant is `p_n(a₀) p_{n+1} − p_{n+1}(a₀) p_n`,
+which `kernelPolynomial_mul_sub` writes as a multiple of `(X − a₀) q_n(·; a₀)`.
+
+Route (Ismail's proof): if `C_{n,m} = 0`, a nonzero combination `π` of `p_n, …, p_{n+m−1}` vanishes
+at every `a_i`, so `π = Φ G` with `deg G < n`, and `∫ |Φ| G² dμ = ±∫ π G dμ = 0` by 2.3, which
+forces `G = 0` because `|Φ| dμ` has infinite support. The big determinant `D` vanishes at every
+`a_i`, so `D = Φ S` with `deg S ≤ n`; expanding along the last row (`Matrix.det_succ_row`) shows
+that `D` is a constant combination of `p_n, …, p_{n+m}` with coefficient `C_{n,m}` on `p_{n+m}`.
+Hence `S` has leading coefficient `C_{n,m}`, and `∫ S q |Φ| dμ = ±∫ D q dμ = 0` for
+`deg q < n`, so 2.2 (`eq_monic`) identifies `S/C_{n,m}` with `S_n`.
+
+*Needs:* 2.1–2.3; Mathlib `Matrix.det_succ_row`, `RingHom.map_det` with
+`Polynomial.evalRingHom` and `Matrix.det_zero_of_row_eq` (for `D(a_i) = 0`),
+`Polynomial.dvd_iff_isRoot` and `Finset.prod_dvd_of_coprime` (for `Φ ∣ D`).
+
+**Checks.**
+- `m = 0`: the determinants are `1` and `p_n`, `Φ = 1`, and the statement is `p_n = monic μ n`.
+- Lebesgue measure on `[−1, 1]`, `a = (−1, −2)`, `n = 1`: `C_{1,2} = −7/3` and `S₁ = X − 3/7`.
+- Lebesgue measure on `[−1, 1]`, `a = (−1, 1)`, so `Φ = x² − 1 ≤ 0`: at `n = 2`, `C_{2,2} = 8/15`
+  and `S₂ = X² − 1/5`, the monic orthogonal polynomial of `(1 − x²) dx`.
+- The measure `(1 − x²)^{−1/2} dx` on `(−1, 1)`, `a = (2, 3)`, `n = 1`: `C_{1,2} = 13/2` and
+  `S₁ = X + 5/13`.
+- The sign condition is needed: for Lebesgue measure on `[−1, 1]` and `a₀ = 0`, where `Φ = x`
+  changes sign, `C_{1,1} = p₁(0) = 0`.
+
+### 6.5 Adding a point mass: Uvarov's formula
+
+For an orthogonality measure `μ`, a real `a`, `M ≥ 0` and `ν = μ + M δ_a`, write `p_n = monic μ n`,
+`h_n = normSq μ (monic μ) n`, `K_n = cdKernel μ (monic μ) n` and `K_n(·, a)` for the kernel
+polynomial `kernelPolynomial μ (monic μ) a n` of 4.3. For every `n`:
+- `ν` is an orthogonality measure,
+  `monic ν (n + 1) = p_{n+1} − (M p_{n+1}(a)/(1 + M K_n(a, a))) K_n(·, a)`, and
+  `h_{n+1}(ν) = h_{n+1} (1 + M K_{n+1}(a, a))/(1 + M K_n(a, a))` (`monic_add_dirac`; Ismail,
+  (2.9.3)–(2.9.6), p. 44, for one mass point, the denominator coming from (2.9.6) at `r = 1`; the
+  norm is a corollary).
+- Finitely many masses are added one at a time by iterating `monic_add_dirac`. Ismail's
+  simultaneous solution (2.9.6)–(2.9.7), p. 44, is the same result in one step and is not a
+  separate target.
+
+Route: write `monic ν (n + 1) = p_{n+1} + Σ_{s≤n} C_s p_s` (2.3); orthogonality to `p_s` for `ν`
+gives `h_s C_s + M R(a) p_s(a) = 0` with `R = monic ν (n + 1)`, so `R = p_{n+1} − M R(a) K_n(·, a)`,
+and evaluating at `a` gives `R(a) = p_{n+1}(a)/(1 + M K_n(a, a))`, with `1 + M K_n(a, a) ≥ 1`. For
+the norm, `h_{n+1}(ν) = ∫ R p_{n+1} dν = h_{n+1} + M R(a) p_{n+1}(a)` and
+`K_{n+1}(a, a) = K_n(a, a) + p_{n+1}(a)²/h_{n+1}`.
+
+*Needs:* 2.1–2.3, 4.1, 4.3.
+
+**Checks.**
+- Lebesgue measure on `[−1, 1]`, `a = 1`, `M = 1/2`: `monic ν 1 = X − 1/5`.
+- The same `ν`: `monic ν 2 = X² − X/4 − 5/12`.
+- The same `ν`: `h₂(ν) = 13/45`.
+- `monic ν 0 = 1` and `h₀(ν) = μ(ℝ) + M`.
+- At `M = 0` the formula returns `p_{n+1}`.
+- Lebesgue measure on `[−1, 1]`, `a = 0`, `M = 2`: `ν` is even and `monic ν 2 = X² − 1/6`, with no
+  odd part, as 6.2 requires.
+- The denominator is needed: at `a = 1`, `M = 1/2`, `n = 0`, the formula without it gives
+  `X − 1/4`, while the mean of `ν` is `M/(2 + M) = 1/5`.
+
+### 6.6 Dividing by a linear factor: the Geronimus transformation
+
+Define `geronimusMeasure μ a M = (x − a)⁻¹ dμ + M δ_a` for a real `a` and `M ≥ 0`, the density
+being `ENNReal.ofReal (x − a)⁻¹`. Let `μ` be an orthogonality measure with `a < x` for `μ`-a.e.
+`x` and with `(x − a)⁻¹` `μ`-integrable, let `ν = geronimusMeasure μ a M` and `p_n = monic μ n`.
+- **The transform** (`geronimusMeasure_spec`): `ν` is an orthogonality measure with
+  `(x − a) dν = dμ` and `ν(ℝ) = ∫ (x − a)⁻¹ dμ + M`; conversely every measure `ν′` concentrated on
+  `[a, ∞)` with `ν′{a} < ∞` and `(x − a) dν′ = dμ` is `geronimusMeasure μ a ν′{a}`.
+- **The polynomials** (`monic_geronimusMeasure`): `(−1)ⁿ ∫ p_n dν > 0`, the coefficient
+  `c_{n+1} = −∫ p_{n+1} dν/∫ p_n dν` is positive, and `monic ν (n + 1) = p_{n+1} + c_{n+1} p_n`
+  (Gautschi, (2.4.22)–(2.4.23), p. 128, for `M = 0` and `a` off the support interval, where
+  `c_{n+1} = −ρ_{n+1}(a)/ρ_n(a)` with `ρ_k(a) = ∫ p_k(x)/(a − x) dμ(x)`).
+- **Different masses give different systems**: `c₁` is strictly increasing in `M`, so the measures
+  `geronimusMeasure μ a M`, `M ≥ 0`, have pairwise different monic orthogonal polynomials, all
+  with the kernel polynomials `p_n` at `a` (6.1); this is Chihara's observation that infinitely
+  many orthogonal systems have the same kernel polynomials (Ch. I, Exercise 7.2, p. 39). Route:
+  with `I₀ = ∫ (x − a)⁻¹ dμ` and `I₁ = ∫ p₁/(x − a) dμ`,
+  `c₁ = −(I₁ + M p₁(a))/(I₀ + M)` has derivative `(I₁ − p₁(a) I₀)/(I₀ + M)² = μ(ℝ)/(I₀ + M)²`,
+  since `(p₁(x) − p₁(a))/(x − a) = 1`.
+- **The mirror case**: for `x < a` `μ`-a.e. with `(a − x)⁻¹` `μ`-integrable, the measure
+  `ν = (a − x)⁻¹ dμ + M δ_a` is an orthogonality measure with `(a − x) dν = dμ`, `∫ p_n dν > 0`,
+  and `monic ν (n + 1) = p_{n+1} + c_{n+1} p_n` with the same formula for `c_{n+1}`, which is
+  negative here.
+  Route: apply `geronimusMeasure_spec` and `monic_geronimusMeasure` to `μ.map (x ↦ −x)` at `−a`,
+  whose Geronimus transform is
+  `ν.map (x ↦ −x)`, and use that `(−1)ⁿ (monic μ n).comp (−X)` is the monic orthogonal polynomial
+  of `μ.map (x ↦ −x)`, by 2.2 (`eq_monic`) as in 6.2 but without evenness.
+
+Route for the transform: `x^k = (x − a) r_k(x) + a^k` with a polynomial `r_k`, so every moment of
+`ν` is finite; `ν ≥ (x − a)⁻¹ dμ` has infinite support; `(x − a)(x − a)⁻¹ = 1` off `a`,
+`μ{a} = 0` and `(x − a) δ_a = 0` (Mathlib `MeasureTheory.withDensity_mul` and
+`MeasureTheory.withDensity_add_measure`); the mass is
+`MeasureTheory.ofReal_integral_eq_lintegral_ofReal`; the converse
+restricts `ν′` to `(a, ∞)` and to `{a}`. Route for the polynomials: for `k ≤ n` (with
+`r₀ = 0`) and any polynomial `Q`, `∫ Q x^k dν = ∫ Q r_k dμ + a^k ∫ Q dν`; for
+`Q = p_{n+1} + c_{n+1} p_n` the first term vanishes by 2.3 (`deg r_k ≤ n − 1`) and the second by
+the choice of `c_{n+1}`, and 2.2 (`eq_monic`) identifies `Q`. For the sign,
+`p_n(x) (p_n(a) − p_n(x))/(x − a)` integrates to `0` against `μ` (the quotient is a polynomial of
+degree `n − 1`), so
+`p_n(a) ∫ p_n dν = ∫ p_n²/(x − a) dμ + M p_n(a)² > 0`, and `(−1)ⁿ p_n(a) > 0` because the zeros of
+`p_n` lie to the right of `a` (5.1).
+
+*Needs:* 2.1–2.3, 5.1, 6.1; Mathlib `MeasureTheory.withDensity_mul`,
+`MeasureTheory.withDensity_add_measure`, `MeasureTheory.ofReal_integral_eq_lintegral_ofReal`.
+
+**Checks.**
+- `μ = (1 + x) dx` on `[−1, 1]`, `a = −1`: `geronimusMeasure μ (−1) 0` is Lebesgue measure on
+  `[−1, 1]`.
+- The same `μ`: `geronimusMeasure μ (−1) 1` has mass `3` and mean `−1/3`.
+- The same `μ`, `a = −1`, `M = 0`: `∫ p_n dν = 2, −2/3, 4/15, −4/35` for `n = 0, …, 3`.
+- The same `μ`, `a = −1`, `M = 0`: `c_n = 1/3, 2/5, 3/7, 4/9` for `n = 1, …, 4`.
+- The same `μ`, `a = −1`, `M = 0`: `monic ν n` is the monic Legendre polynomial for `n ≤ 4`.
+- The same `μ`, `a = −1`, `M = 1`: `c₁ = 2/3`, `c₂ = 11/15`, `c₃ = 54/77`.
+- Lebesgue measure on `[−1, 1]`, `a = −2`: at `M = 0`, `c₁ = 2 − 2/log 3 = 0.17952154674632521277`,
+  and at `M = 1/3`, `c₁ = 0.60329891773084067169`.
+- The hypothesis `a < x` `μ`-a.e. is needed: for `μ = (1 + x) dx + δ_{−1}` on `[−1, 1]` and
+  `a = −1`, the density `ENNReal.ofReal (x + 1)⁻¹` vanishes at `−1`, and `(x + 1)` times
+  `geronimusMeasure μ (−1) M` is `(1 + x) dx`, which has lost the atom of `μ`.
+- `c₁` increases with `M`: for `μ = (1 + x) dx`, `a = −1`, `c₁ = 2(2M + 1)/(3(M + 2))`, which is
+  `1/3` at `M = 0` and `2/3` at `M = 1`.
+- The mirror case, `μ = (1 − x) dx` on `[−1, 1]`, `a = 1`, `M = 0`: `c_n = −1/3, −2/5, −3/7, −4/9`.
+- The sign of `c_n` matters: for `μ = (1 + x) dx`, `a = −1`, `M = 0`, `p₁ = X − 1/3` and
+  `c₁ = 1/3` give the Legendre `X`; the opposite sign gives `X − 2/3`.
+
+### 6.7 The Darboux factorization of the Jacobi matrix
+
+For an orthogonality measure `μ` with `p_n = monic μ n`, monic coefficients `α_n = alpha μ n`,
+`β_n = beta μ n` (3.3), and `a` with `a ≤ x` for `μ`-a.e. `x`, put `q_k = −p_{k+1}(a)/p_k(a)`
+and `e_k = β_{k+1}/q_k`, and let `μ̂ = (x − a) dμ`, an orthogonality measure by 6.1.
+- `q_n > 0`, `e_n > 0`, `α₀ = a + q₀` and `α_{n+1} = a + q_{n+1} + e_n`; the monic coefficients of
+  `μ̂` are `α̂_n = a + q_n + e_n` and `β̂_{n+1} = q_{n+1} e_n`; and `μ̂(ℝ) = q₀ μ(ℝ)`
+  (`alpha_beta_withDensity_sub`; Gautschi, (1.6.3) and Lemma 1.53, pp. 36–37, and Theorem 1.57,
+  p. 39; Gautschi, (2.4.13), p. 125, in the form `α̂_k = α_{k+1} + r_{k+1} − r_k`,
+  `β̂_k = β_k r_k/r_{k−1}` with `r_k = −q_k`).
+
+In matrix form, let `J` be the infinite monic Jacobi matrix of `μ` (1 above the diagonal, `α_k`
+on it, `β_k` below; its `n × n` truncation is `jacobiMatrix 1 α β n` of 1.3 and 3.4). The
+identities for `α` and `β_{n+1} = q_n e_n` say `J − a = LU`, with `L` unit lower bidiagonal with
+subdiagonal `e_k` and `U` upper bidiagonal with diagonal `q_k` and superdiagonal `1`, and the
+identities for `μ̂` say that its infinite Jacobi matrix `Ĵ` is `UL + a`. For the `n × n`
+truncations the first identity holds exactly, `J_n − a = L_n U_n`, while `U_n L_n` differs from
+`Ĵ_n − a` in the last diagonal entry only, which is `q_{n−1}` instead of `q_{n−1} + e_{n−1}`.
+This exchange of factors is a Darboux transformation; Ismail (§2.7, p. 37) notes the connection.
+
+Route: `q_k > 0` because `p_k(a)` has the sign `(−1)^k` (5.1), and `e_k > 0` since `β_{k+1} > 0`
+(3.3). The identities for `α` are the recurrence (3.3) at `x = a` divided by `p_k(a)`. By 6.1 and
+2.2, `monic μ̂ n = (p_{n+1} + q_n p_n)/(X − a)`, and the recurrence of `monic μ̂` follows by
+writing `(X − a) X monic μ̂ n` in two ways through the recurrence of `p` (Gautschi, proof of
+Theorem 1.57, p. 39, and (2.4.9)–(2.4.10), p. 124); `μ̂(ℝ) = ∫ (p₁ + α₀ − a) dμ = q₀ μ(ℝ)`.
+
+The Geronimus transformation is the reverse exchange. For `ν = geronimusMeasure μ a M` as in 6.6,
+`μ = (x − a) dν` by `geronimusMeasure_spec`, so the bullet applied to `ν`, with its quantities
+`q′_n`, `e′_n`, factors `J_ν − a = LU` and `J_μ − a = UL` for the infinite monic Jacobi matrices
+`J_ν`, `J_μ` of `ν`, `μ`. Here `e′_n = c_{n+1}`, the coefficient
+of 6.6: Gautschi's (1.6.10), p. 39, read with `ν` as the measure and `p` as its kernel
+polynomials at `a` (6.1), gives `monic ν (n + 1) = p_{n+1} + e′_n p_n`, and `p_{n+1}`, `p_n` are
+independent. Then `q′_n = α_n − a − c_{n+1}` and `q′₀ = μ(ℝ)/ν(ℝ) = μ(ℝ)/(∫ (x − a)⁻¹ dμ + M)`,
+so `α₀(ν) = a + q′₀`, `α_{n+1}(ν) = a + q′_{n+1} + c_{n+1}`, `β_{n+1}(ν) = c_{n+1} q′_n` and
+`β_{n+1} = q′_{n+1} c_{n+1}`. The free mass is the free parameter of the factorization
+`J_μ − a = UL`: `M ↦ q′₀` is a strictly decreasing bijection from `[0, ∞)` onto
+`(0, μ(ℝ)/∫ (x − a)⁻¹ dμ]`.
+
+The mirror case `x ≤ a` `μ`-a.e., with `μ̂ = (a − x) dμ`, has the same identities with `q_n < 0`,
+`e_n < 0` and `μ̂(ℝ) = −q₀ μ(ℝ)`, so `J − a = LU` with negative factors and `J_μ̂ = UL + a`. Route:
+the bullet for `μ.map (x ↦ −x)` at `−a`; the reflection of 6.6 sends `p_k` to
+`(−1)^k p_k(−x)`, hence `α ↦ −α`, `β ↦ β` (3.3), `q ↦ −q` and `e ↦ −e`.
+
+*Needs:* 2.2, 3.3, 3.4, 5.1, 6.1, 6.6.
+
+**Checks.**
+- Lebesgue measure on `[−1, 1]`, `a = −1`: `q₀, …, q₃ = 1, 2/3, 3/5, 4/7`.
+- The same case: `e₀, …, e₃ = 1/3, 2/5, 3/7, 4/9`.
+- The same case: `α̂₀ = a + q₀ + e₀ = 1/3`, the mean of `(1 + x) dx/2`.
+- The same case: `β̂₁ = q₁ e₀ = 2/9`.
+- Lebesgue measure on `[−1, 1]`, `a = −2`: `q₀, q₁, q₂ = 2, 11/6, 102/55`.
+- The same case: `e₀, e₁, e₂ = 1/6, 8/55, 33/238`.
+- Truncation: for `n = 4` and symbolic `q`, `e`, `J₄ − a = L₄U₄`, and `Ĵ₄ − a − U₄L₄` is zero
+  except for the entry `e₃` in position `(3, 3)`.
+- The indices matter: `q₀ e₀ = 1/3` is `β₁`, not `β̂₁ = 2/9`.
+- `μ̂(ℝ) = q₀ μ(ℝ)`: for Lebesgue measure on `[−1, 1]` and `a = −1`, `∫ (1 + x) dx = 2 = 1 · 2`.
+- The reverse exchange for `μ = (1 + x) dx` on `[−1, 1]`, `a = −1`, `M = 1`:
+  `q′₀ = μ(ℝ)/ν(ℝ) = 2/3`, and `α₀(ν) = −1 + 2/3 = −1/3` is the mean of `ν`.
+- The range of `q′₀` for the same `μ` and `a`: `q′₀ = 2/(2 + M)`, which is `1` at `M = 0` and
+  tends to `0`; no `M ≥ 0` gives `q′₀ > 1`.
+- The mirror case, Lebesgue measure on `[−1, 1]`, `a = 1`: `q₀, q₁, q₂ = −1, −2/3, −3/5` and
+  `e₀, e₁, e₂ = −1/3, −2/5, −3/7`.
 
 ### Examples
 
@@ -1215,6 +1428,9 @@ Mathlib (10.1–10.3); Layers 2–3 (10.3 for the non-orthogonality, 10.4).
 - LaguerreJacobi defines the Laguerre, Jacobi and Gegenbauer polynomials and proves their
   orthogonality and `L²` bases; Layers 3–5 then give their recurrences, kernels, zeros and
   quadrature as instances.
+- Quadrature rules with prescribed nodes at the ends of the interval (Radau and Lobatto rules)
+  use the polynomials of `|x − a| dμ` and `(x − a)(b − x) dμ` from 6.1 and 6.4, and modification
+  algorithms for recurrence coefficients use the Darboux factorization of 6.7.
 
 ## Beyond this roadmap (a roadmap for a roadmap; do not implement)
 
@@ -1238,8 +1454,11 @@ Contributors should not attempt it under this roadmap.
   which needs the Euler polynomials; neither Mathlib nor Tau Ceti has them.
 - **The `q`-Pochhammer symbols and infinite `q`-products** (DLMF §18.1(i)), which belong with the
   basic hypergeometric functions.
-- **Modifications beyond a linear factor**: Uvarov's rational modifications and the Toda flow
-  (Ismail, §§2.7–2.8), and Sobolev orthogonal polynomials (Gautschi, §1.7).
+- **Rational modifications beyond 6.4–6.6**: Uvarov's determinant formula for `u(x)/v(x) dμ`
+  beyond the cases `v = 1` (6.4) and `u = 1` with `v` linear (6.6) (Ismail, Theorem 2.7.3, p. 39;
+  Gautschi, Theorems 2.52–2.53, pp. 122–123), Christoffel's formula for a factor with repeated
+  zeros (Ismail, Theorem 2.7.1, p. 37), the modification by an exponential factor and the Toda flow
+  (Ismail, §2.8), and Sobolev orthogonal polynomials (Gautschi, §1.7).
 
 ## Prior formalization
 
@@ -1257,7 +1476,7 @@ Jacobi matrix (5.3), and Markov's theorem in locally uniform form. Several of th
 admitted there, and they remain proof work here: Favard's theorem, the extremal property, least
 squares, the Markov–Stieltjes inequalities, the convergence of Gauss quadrature, the moments from
 the Jacobi matrix and Markov's theorem. The quadratic transformations and the Sheffer equivalence
-are not stated there.
+are not stated there, nor are the modifications of 6.4–6.7.
 
 Mathlib pull requests that are prior art: #38496 (an algebraic Favard theorem for a
 linear functional), #38485 (Hankel determinants through J-fractions), and #39498 (umbral operators
@@ -1290,7 +1509,7 @@ The roadmap is complete when Tau Ceti proves all of the following.
 3. **The recurrence of an orthogonal system** (3.1–3.5).
 4. **Reproducing kernels** (4.1–4.3).
 5. **Zeros and Gauss quadrature** (5.1–5.7).
-6. **Modifications of the measure** (6.1–6.3).
+6. **Modifications of the measure** (6.1–6.7).
 7. **The moment problem** (7.1–7.4).
 8. **Orthogonal expansions** (8.1–8.2).
 9. **Continued fractions and the Stieltjes transform** (9.1–9.3).
@@ -1334,8 +1553,11 @@ provides:
 - The Szegő and Nevai classes, the indeterminate moment problem, M. Riesz's completeness theorem
   for determinate measures, Meixner's classification of the orthogonal Sheffer polynomials, the
   nonnegativity of Poisson kernels, the converse of the structure relation, the Euler polynomials
-  as a Sheffer system that is not orthogonal, and the `q`-Pochhammer symbols. See the last
-  section for these.
+  as a Sheffer system that is not orthogonal, the `q`-Pochhammer symbols, and rational
+  modifications beyond 6.4–6.6 with the Toda flow. See the last section for these.
+- Geronimus' theorem that the Schur parameters of a measure on the unit circle are its Verblunsky
+  coefficients is a different result from the Geronimus transformation of 6.6 and belongs with the
+  polynomials orthogonal on the unit circle.
 
 **The boundary in one sentence:** this roadmap owns the general theory of polynomials orthogonal
 for a positive measure on `ℝ` with finite moments and infinite support (and its finite-support
@@ -1377,13 +1599,17 @@ At the pinned Tau Ceti:
   `ascPochhammer_succ_eval`, `descPochhammer_succ_eval`, `Finset.sum_range_by_parts` (10.1).
 - `MeasureTheory.Measure.support`, `MeasureTheory.Measure.withDensity`,
   `MeasureTheory.Measure.dirac`, `MeasureTheory.Measure.sum`, `StieltjesFunction.measure`,
-  `MeasureTheory.Lp`, `HilbertBasis`, `ProbabilityTheory.moment`.
+  `MeasureTheory.Lp`, `HilbertBasis`, `ProbabilityTheory.moment`, and
+  `MeasureTheory.withDensity_mul`, `MeasureTheory.withDensity_add_measure`,
+  `MeasureTheory.ofReal_integral_eq_lintegral_ofReal` (6.6).
 - `Polynomial.Sequence`, `Polynomial.nextCoeff`, `Polynomial.divByMonic`, `Lagrange.basis`,
   `Polynomial.discr`, `Polynomial.discr_of_degree_eq_two`, `Polynomial.resultant_eq_prod_roots_sub`,
   `Polynomial.roots`, `Multiset.sort`.
 - `Matrix.charpoly`, `Matrix.IsHermitian.eigenvalues`, `Matrix.IsHermitian.charpoly_eq`,
   `Matrix.IsHermitian.roots_charpoly_eq_eigenvalues`, `Matrix.det_succ_row`, `eigenvalue_mem_ball`
-  (Gershgorin), `InnerProductSpace.gramSchmidtNormed`.
+  (Gershgorin), `InnerProductSpace.gramSchmidtNormed`, and for 6.4 `RingHom.map_det`,
+  `Polynomial.evalRingHom`, `Matrix.det_zero_of_row_eq`, `Polynomial.dvd_iff_isRoot`,
+  `Finset.prod_dvd_of_coprime`.
 - `isCompact_closure_of_isTightMeasureSet` (Prokhorov), `MeasureTheory.IsTightMeasureSet`,
   `MeasureTheory.ProbabilityMeasure`, `MeasureTheory.resolventTransform`.
 - `GenContFract`, `GenContFract.convs'`, `GenContFract.conts`.
@@ -1405,12 +1631,12 @@ states both in prose and names no declarations.
 - G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Encyclopedia of Mathematics and its
   Applications 71, Cambridge University Press, 1999, Chapter 5 (§§5.2–5.8).
 - T. S. Chihara, *An Introduction to Orthogonal Polynomials*, Gordon and Breach, 1978,
-  Chapters I–III.
+  Chapters I–III, with Exercises 7.2 and 7.12 of Chapter I.
 - W. Gautschi, *Orthogonal Polynomials: Computation and Approximation*, Oxford University Press,
-  2004, Chapter 1 (§§1.1–1.4) and §3.1.
+  2004, Chapter 1 (§§1.1–1.4, 1.6), §2.4 and §3.1.
 - M. E. H. Ismail, *Classical and Quantum Orthogonal Polynomials in One Variable*, Encyclopedia of
-  Mathematics and its Applications 98, Cambridge University Press, 2005, Chapters 2, 3 (§§3.2,
-  3.4) and 10 (§10.1), and Theorem 4.7.12.
+  Mathematics and its Applications 98, Cambridge University Press, 2005, Chapters 2 (with
+  §§2.7 and 2.9), 3 (§§3.2, 3.4) and 10 (§10.1), and Theorem 4.7.12.
 - R. Koekoek, P. A. Lesky and R. F. Swarttouw, *Hypergeometric Orthogonal Polynomials and Their
   q-Analogues*, Springer Monographs in Mathematics, Springer, 2010, §1.16.
 - A. P. Magnus, Painlevé-type differential equations for the recurrence coefficients of
