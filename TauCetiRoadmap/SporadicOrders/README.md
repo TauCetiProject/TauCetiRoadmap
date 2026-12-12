@@ -235,16 +235,19 @@ API of each carrier, inherited from `Subgroup.closure` rather than proved again:
 - The carrier acts on `Fin n` through `Equiv.Perm (Fin n)`, so the orbit, stabilizer and
   `fixingSubgroup` API of Layer 0 applies to it directly.
 
+*In Tau Ceti:* `TauCeti.Sporadic.M11`, `TauCeti.Sporadic.M12`, `TauCeti.Sporadic.M22`, `TauCeti.Sporadic.M23`, `TauCeti.Sporadic.M24`, `TauCeti.Sporadic.J1`, `TauCeti.Sporadic.J2`, `TauCeti.Sporadic.HS`, `TauCeti.Sporadic.McL`, `TauCeti.Sporadic.Co3`, each the closure of the same two permutations as the carrier of the same name here.
+
 ### 1.2 Orders
 
-Prove `card_M11`, `card_M12`, `card_M22`, `card_M23`, `card_M24`, `card_J1`, `card_J2`, `card_HS`,
-`card_McL` and `card_Co3`: `Nat.card <Name> = N` with `N` from the table. The route is Layer 0.1
+Prove `Nat.card <Name> = N` for each name of the table, with `N` from its row. The route is Layer 0.1
 applied to the base `0, 1, 2, …` of the table: each basic orbit is the least set closed under
 Schreier generators of the previous pointwise stabilizer (Layer 0.2), and the last pointwise
 stabilizer is trivial. Any other base, or any other proof (for instance a kernel-checked
 stabilizer-chain certificate, as in [Hex][hex], or the per-group arguments of [FiniteSimpleGroups][fsg]),
 is acceptable; the statement prescribes no route. Proofs elaborate within Lean's default
 resource limits. *Needs:* Layer 0.1, Layer 0.2, Mathlib `Subgroup.closure_mul_image_eq`.
+
+*In Tau Ceti:* `TauCeti.Sporadic.card_M11`, `TauCeti.Sporadic.card_M12`, `TauCeti.Sporadic.card_M22`, `TauCeti.Sporadic.card_M23`, `TauCeti.Sporadic.card_M24`, `TauCeti.Sporadic.card_J1`, `TauCeti.Sporadic.card_J2`, `TauCeti.Sporadic.card_HS`, `TauCeti.Sporadic.card_McL`, `TauCeti.Sporadic.card_Co3`.
 
 **Checks.** Each check is computed on the generators of the named file with the conventions above.
 
@@ -463,21 +466,23 @@ closure of the `τᵢ`.
 
 ### 2.2 The surjections
 
-Prove `exists_surjective_M11`, `exists_surjective_M12`, `exists_surjective_M22`,
-`exists_surjective_M23`, `exists_surjective_M24`, `exists_surjective_J1`, `exists_surjective_J2`,
-`exists_surjective_HS`, `exists_surjective_McL` and `exists_surjective_Co3`: there is a surjective
-hom from `TauCeti.SporadicName.<Name>.Group` onto the carrier `<Name>`. The route is
+Prove, for each name of Layer 1, that there is a surjective hom from
+`TauCeti.SporadicName.<Name>.Group` onto the carrier `<Name>`. The route is
 `PresentedGroup.toGroup` applied to the assignment of 2.1, its hypothesis discharged through
 `TauCeti.GroupPresentation.mem_relatorSet_iff`; its range is the closure of the `τᵢ` by
-`PresentedGroup.toGroup.of` and `PresentedGroup.closure_range_of`, hence the carrier; corestrict
+`PresentedGroup.toGroup.of` and `PresentedGroup.closure_range_of`, carried through the hom by
+`MonoidHom.range_eq_map` and `MonoidHom.map_closure`, hence the carrier; corestrict
 to the carrier. *Needs:* 2.1, Mathlib `PresentedGroup.toGroup`, `PresentedGroup.toGroup.of`,
-`PresentedGroup.closure_range_of`, Tau Ceti `TauCeti.GroupPresentation.mem_relatorSet_iff`.
+`PresentedGroup.closure_range_of`, `MonoidHom.range_eq_map`, `MonoidHom.map_closure`, Tau Ceti
+`TauCeti.GroupPresentation.mem_relatorSet_iff`.
 
 From a surjection and the Layer 1 order, derive that `TauCeti.SporadicName.<Name>.Group` is
 nontrivial and that `0 < Nat.card (TauCeti.SporadicName.<Name>.Group)` implies
 `N ≤ Nat.card (TauCeti.SporadicName.<Name>.Group)`. The positivity hypothesis is needed because a
 surjection gives no finiteness: with Mathlib's junk value an infinite presented group has
 `Nat.card` equal to `0`.
+
+*In Tau Ceti:* `TauCeti.Sporadic.exists_surjective_M11`, `TauCeti.Sporadic.exists_surjective_M12`, `TauCeti.Sporadic.exists_surjective_M22`, `TauCeti.Sporadic.exists_surjective_M23`, `TauCeti.Sporadic.exists_surjective_M24`, `TauCeti.Sporadic.exists_surjective_J1`, `TauCeti.Sporadic.exists_surjective_J2`, `TauCeti.Sporadic.exists_surjective_HS`, `TauCeti.Sporadic.exists_surjective_McL`, `TauCeti.Sporadic.exists_surjective_Co3`; for the corollaries, a `Nontrivial` instance on each presented group and `TauCeti.Sporadic.le_natCard_group_M11`, `TauCeti.Sporadic.le_natCard_group_M12`, `TauCeti.Sporadic.le_natCard_group_M22`, `TauCeti.Sporadic.le_natCard_group_M23`, `TauCeti.Sporadic.le_natCard_group_M24`, `TauCeti.Sporadic.le_natCard_group_J1`, `TauCeti.Sporadic.le_natCard_group_J2`, `TauCeti.Sporadic.le_natCard_group_HS`, `TauCeti.Sporadic.le_natCard_group_McL`, `TauCeti.Sporadic.le_natCard_group_Co3`.
 
 **Checks.**
 
@@ -502,7 +507,7 @@ Layer 1 (the carriers, and their orders for the corollaries). Tau Ceti
 `TauCeti.SporadicName.presentation`, `TauCeti.SporadicName.Group`,
 `TauCeti.GroupPresentation.mem_relatorSet_iff`, `TauCeti.Relator.toFreeGroup` (CFSGStatement
 S0–S1). Mathlib `FreeGroup.lift`, `PresentedGroup.toGroup`, `PresentedGroup.toGroup.of`,
-`PresentedGroup.closure_range_of`.
+`PresentedGroup.closure_range_of`, `MonoidHom.range_eq_map`, `MonoidHom.map_closure`.
 
 ## Downstream consumers
 
