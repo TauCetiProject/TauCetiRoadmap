@@ -36,8 +36,19 @@ amenability, unique ergodicity and amenability.
 Mathlib supplies Fraïssé theory (`IsFraisse`, `IsUltrahomogeneous`, `IsFraisseLimit` and the
 Fraïssé limit of dense linear orders), the Hales–Jewett theorem, minimal actions, character spaces
 and invariant measures. Tau Ceti supplies the Polish topology on `Equiv.Perm` of a countable
-discrete space, the finite hypergraph Ramsey theorem, the Rado graph, amenability of topological
-groups with `UCB`, and McDiarmid's inequality.
+discrete space, the logic action on relational configurations, the finite hypergraph Ramsey
+theorem, the Rado graph, amenability of topological groups with `UCB`, the non-amenability of free
+groups, and McDiarmid's inequality.
+
+Three other roadmaps supply the rest:
+
+- RandomGraphs: the Fraïssé limit of a Fraïssé class (§2.2), the transport between simple graphs
+  and graph-language structures (§0.1), and the identification of Tau Ceti's Rado graph as the
+  Fraïssé limit of the finite graphs (§4.2);
+- AmenableGroups: Day's fixed point theorem (§9.4) and invariant measures of amenable groups on
+  compact spaces (§9.6);
+- CountableStructureSpaces: automorphism groups as stabilizers under the logic action, and their
+  closedness (§1.2).
 
 Layer 0 sets up automorphism groups, cosets and spaces of orders. Layer 1 develops the topological
 dynamics. Layer 2 is structural Ramsey theory. Layer 3 proves the Kechris–Pestov–Todorčević
@@ -63,7 +74,9 @@ correspondence. Layer 4 works the applications.
     `[Countable M] [L.IsRelational]` and Mathlib's `L.IsUltrahomogeneous M`.
 - **Relations and orders.**
   - `BinRel M := M → M → Bool` with the product topology. `Equiv.Perm M` acts by the logic
-    action `(g • r) x y = r (g⁻¹ x) (g⁻¹ y)`.
+    action `(g • r) x y = r (g⁻¹ x) (g⁻¹ y)`. It is Tau Ceti's
+    `RelationalConfiguration Language.order M` (the order language has one binary symbol) under an
+    equivariant homeomorphism (§0.3), through which the topological facts come from Tau Ceti.
   - `linearOrders M ⊆ BinRel M` is the set of strict linear orders. `ofLT M` is the order of a
     linearly ordered `M`.
   - For `H ≤ Equiv.Perm M`, `orbitClosure H r` is the closure of the `H`-orbit of `r`, as an
@@ -98,14 +111,19 @@ Define `autGroup L M` and prove that it is a subgroup.
 
 Prove, for a relational language and a discrete carrier:
 
-- `autGroup L M` is closed in `Equiv.Perm M`, hence Polish when `M` is countable;
+- a permutation lies in `autGroup L M` iff it preserves every relation in both directions, that
+  is, iff it fixes the configuration of `M` (Tau Ceti `RelationalConfiguration.ofStructure`) under
+  the logic action. So `autGroup L M` is a stabilizer, closed in `Equiv.Perm M` by
+  CountableStructureSpaces §1.2, and Polish when `M` is countable;
 - the pointwise stabilizers of finite sets, intersected with `autGroup L M`, form a basis of
   neighbourhoods of `1` consisting of open subgroups;
-- a permutation lies in `autGroup L M` iff it preserves every relation in both directions.
+- for the empty language `autGroup L M = ⊤`, identified with `Equiv.Perm M` as a topological group
+  by `Subgroup.topEquiv`.
 
-*Needs:* Mathlib `FirstOrder.Language.Equiv`; Tau Ceti `Equiv.Perm.instTopologicalSpace`,
-`Equiv.Perm.instPolishSpace`, `Equiv.Perm.hasBasis_nhds_one_fixingSubgroup`,
-`Equiv.Perm.isOpen_fixingSubgroup`.
+*Needs:* Mathlib `FirstOrder.Language.Equiv`, `Subgroup.topEquiv`; Tau Ceti
+`Equiv.Perm.instTopologicalSpace`, `Equiv.Perm.instPolishSpace`,
+`Equiv.Perm.hasBasis_nhds_one_fixingSubgroup`, `Equiv.Perm.isOpen_fixingSubgroup`,
+`RelationalConfiguration.ofStructure`; CountableStructureSpaces §1.2 (stabilizers are closed).
 
 **Checks.**
 
@@ -115,10 +133,11 @@ Prove, for a relational language and a discrete carrier:
 
 ### 0.2 Cosets and embeddings
 
-For ultrahomogeneous `M` and finite `A ⊆ M` with induced substructure `𝐀`, prove that
-`g G_(A) ↦ g|_A` is a `G`-equivariant bijection from the left cosets of the pointwise stabilizer
-`G_(A)` onto the embeddings `𝐀 ↪[L] M`. In particular `G` acts transitively on these embeddings.
-For relational `L`, finite subsets are exactly the finitely generated substructures.
+For relational `L` (`[L.IsRelational]`), finite subsets of `M` are exactly the finitely generated
+substructures. For ultrahomogeneous `M` and finite `A ⊆ M` with induced substructure `𝐀`, prove
+that `g G_(A) ↦ g|_A` is a `G`-equivariant bijection from the left cosets of the pointwise
+stabilizer `G_(A)` onto the embeddings `𝐀 ↪[L] M`. In particular `G` acts transitively on these
+embeddings.
 
 *Needs:* §0.1; Mathlib `FirstOrder.Language.IsUltrahomogeneous`,
 `FirstOrder.Language.Substructure.closure`.
@@ -134,14 +153,19 @@ Define `BinRel`, the logic action, `linearOrders` and `orbitClosure`.
 
 Prove:
 
-- each permutation acts continuously on `BinRel M`, and the action of `Equiv.Perm M` is jointly
-  continuous;
+- `BinRel M ≃ₜ RelationalConfiguration Language.order M`, equivariantly for the logic action and
+  Tau Ceti's relabelling action. So the action of `Equiv.Perm M` on `BinRel M` is jointly
+  continuous, by Tau Ceti's `instContinuousSMulPerm`;
 - `linearOrders M` is closed and invariant, so it is a flow of every subgroup of `Equiv.Perm M`;
 - `orbitClosure H r` is a closed `H`-invariant subset;
 - a linear order lies in `X*` iff every restriction to a finite set `B` is the restriction of a
-  translate `g • (<)` to `B` (KPT Proposition 7.1, read inside `M`).
+  translate `g • (<)` to `B` (KPT Proposition 7.1, read inside `M`). In particular, if every
+  linear order of every finite set is such a restriction, `X* = linearOrders M`.
 
-*Needs:* §0.1; Mathlib `continuous_pi`, `map_mem_closure`.
+*Needs:* §0.1; Mathlib `continuous_pi`, `map_mem_closure`, `nhds_pi`, `Filter.mem_pi'`; Tau Ceti
+`RelationalConfiguration`, `RelationalConfiguration.instContinuousSMulPerm`,
+`RelationalConfiguration.continuous_iff`, `RelationalConfiguration.continuous_eval`,
+`RelationalConfiguration.eval_perm_smul`.
 
 **Checks.**
 
@@ -152,24 +176,34 @@ Prove:
 ### 0.4 Order expansions
 
 Define, for a class `K`, the class `K ∗ LO` of its members with all linear orders, and reasonable
-expansion classes (KPT Definition 5.1).
+expansion classes (KPT Definition 5.1). Define, for `n ≥ 3`, the class of finite `K_n`-free
+graphs, and the *Henson graph* property of a graph `G` on `ℕ`: `G` is `K_n`-free, and for every
+finite `K_{n−1}`-free set `s` and every finite `t` disjoint from it some vertex outside `s ∪ t` is
+adjacent to every vertex of `s` and to none of `t`.
 
 Prove:
 
 - KPT Proposition 5.2: for a Fraïssé order class `K*`, the reduct of its Fraïssé limit to `L` is
   the Fraïssé limit of the reducts iff `K*` is reasonable;
 - KPT Proposition 5.3: `K ∗ LO` has amalgamation iff `K` has strong amalgamation;
-- finite graphs and finite `K_n`-free graphs (`n ≥ 3`) have free, hence strong, amalgamation;
-- so the ordered random graph and the ordered Henson graphs exist as Fraïssé limits, and their
-  reducts are the Rado graph and the Henson graphs.
+- finite graphs and finite `K_n`-free graphs (`n ≥ 3`) have free, hence strong, amalgamation, and
+  form Fraïssé classes (a clique of a free amalgam lies in one factor);
+- *the Henson characterization*: a graph on `ℕ` is a Henson graph iff it is a Fraïssé limit of
+  the finite `K_n`-free graphs. So a Henson graph `H_n` exists and is unique up to isomorphism;
+- so the ordered random graph and the ordered Henson graphs exist as Fraïssé limits of
+  `K ∗ LO`, and their reducts are the Rado graph and the Henson graphs.
 
 *Needs:* Mathlib `IsFraisse`, `IsFraisseLimit`, `IsFraisseLimit.nonempty_equiv`,
-`FirstOrder.Language.sum`; RandomGraphs §2.2 `exists_isFraisseLimit_of_isFraisse`.
+`FirstOrder.Language.sum`, `SimpleGraph.CliqueFree`, `Language.Theory.simpleGraph`,
+`Language.simpleGraphOfStructure`; RandomGraphs §2.2 `exists_isFraisseLimit_of_isFraisse`,
+RandomGraphs §4.2 `isFraisseLimit_radoGraph`.
 
 **Checks.**
 
 - Finite linear orders form `K ∗ LO` for the class of finite sets, and its Fraïssé limit is
   `(ℚ, <)` (Mathlib `isFraisseLimit_of_countable_nonempty_dlo`).
+- A Henson graph `H_3` is triangle-free, and every finite triangle-free graph embeds in it as an
+  induced subgraph.
 
 ### Examples
 
@@ -178,8 +212,8 @@ Prove:
 
 ### Dependencies
 
-Mathlib model theory and topology; Tau Ceti's topology on `Equiv.Perm`; RandomGraphs §2.2 for
-Fraïssé existence.
+Mathlib model theory and topology; Tau Ceti's topology on `Equiv.Perm` and relational
+configurations; RandomGraphs §§2.2 and 4.2; CountableStructureSpaces §1.2.
 
 ## Layer 1: topological dynamics of topological groups
 
@@ -188,7 +222,7 @@ Fraïssé existence.
 Define flows and factor maps as in the conventions. Prove:
 
 - every flow contains a minimal subflow (Zorn's lemma on nonempty closed invariant sets);
-- a closed invariant subset of a flow, and a product of flows, are flows;
+- a nonempty closed invariant subset of a flow, and a product of flows, are flows;
 - the image of a minimal flow under a factor map is minimal.
 
 *Needs:* Mathlib `MulAction.IsMinimal`, `isMinimal_iff_isClosed_smul_invariant`, `zorn_superset`.
@@ -267,27 +301,35 @@ an equivariant homeomorphism.
 
 - The `2`-adic odometer is the inverse limit of the minimal `ℤ`-flows `ZMod (2^n)` under
   translation, along the reduction maps, and is minimal.
-- For a compact group `G`, `G` itself with left translation is the universal minimal flow, and
+- For a compact Hausdorff group `G`, `G` itself with left translation is the universal minimal
+  flow, and
   every self-factor map is a right translation, hence injective.
 
 ### 1.4 Existence and extreme amenability
 
 Prove:
 
-- the *greatest ambit*: the character space `S(G)` of Tau Ceti's `UCB G`, with the point
-  evaluation at `1`, is a flow, and every flow `X` with a point `x₀` receives a factor map from
-  `S(G)` sending the base point to `x₀`. The input is that orbit functions `g ↦ f (g • x₀)`
-  lie in `UCB G` for `f ∈ C(X)`, the same lemma as in AmenableGroups §9.4;
-- every topological group has a universal minimal flow: any minimal subflow of `S(G)`
-  (KPT Theorems 1.1–1.3);
+- *orbit functions*: for a flow `X`, a point `x₀` and `f ∈ C(X)`, the function `g ↦ f (g • x₀)`
+  lies in Tau Ceti's `UCB G`. It is bounded by compactness, and
+  `sup_g |f (u g • x₀) − f (g • x₀)| ≤ sup_(y ∈ X) |f (u • y) − f y|`, which tends to `0` as
+  `u → 1` by joint continuity and compactness of `X`. (AmenableGroups §9.4 proves the case of a
+  continuous affine function on a compact convex set by the same estimate.)
+- the *greatest ambit*: the character space `S(G)` of `UCB G`, with the point evaluation `e` at
+  `1`, is a flow in which the orbit of `e` is dense. For every flow `X` and point `x₀` there is a
+  continuous equivariant map `S(G) → X` sending `e` to `x₀`, built from the orbit functions. Its
+  image is the orbit closure of `x₀`, so it is a factor map when the orbit of `x₀` is dense, in
+  particular when `X` is minimal;
+- every topological group has a universal minimal flow: any minimal subflow `M` of `S(G)`
+  (KPT Theorems 1.1–1.3). For a minimal flow `Y`, the image of `M` under the map `S(G) → Y` is a
+  nonempty closed invariant subset of `Y`, hence all of `Y`;
 - `G` is extremely amenable iff its universal minimal flow is a point.
 
-*Needs:* §§1.1, 1.3; Mathlib `WeakDual.CharacterSpace`, `WeakDual.CharacterSpace.homeoEval`;
-Tau Ceti `TauCeti.UCB`; AmenableGroups §9.4 (orbit functions).
+*Needs:* §§1.1, 1.3; Mathlib `WeakDual.characterSpace`, `WeakDual.CharacterSpace.homeoEval`;
+Tau Ceti `TauCeti.UCB`.
 
 **Checks.**
 
-- For a compact group, `S(G) = G`.
+- For a compact Hausdorff group, `S(G) = G`.
 - For a discrete group, `S(G)` is the Stone–Čech compactification of `G`.
 
 ### 1.5 Amenability and unique ergodicity
@@ -299,13 +341,23 @@ universal minimal flow `M` (Angel–Kechris–Lyons, Proposition 8.1):
 - `G` is uniquely ergodic iff `M` is uniquely ergodic;
 - extremely amenable groups are uniquely ergodic, and uniquely ergodic groups are amenable.
 
-For the first item, the forward direction is AmenableGroups §9.6. For the reverse, an invariant
-measure on `M` and the factor map from `M` onto the means space of AmenableGroups §9.4 give an
-invariant mean by integration. For the second, invariant measures lift along factor maps by Day's
-theorem (AmenableGroups §9.4) applied to the compact convex set of lifts.
+For the first item, the forward direction is AmenableGroups §9.6. For the reverse, let `ν` be an
+invariant measure on `M`. Map `M` onto a minimal subflow `Y` of `S(G)` (§1.4) and push `ν` forward
+to an invariant measure `ν_Y` on `Y`. Characters of `UCB G` are positive and unital, hence means,
+so `m(f) = ∫ φ(f) dν_Y(φ)` is a mean on `UCB G`, and it is invariant because `ν_Y` is.
+
+For the second item, suppose `M` is uniquely ergodic. It carries an invariant measure, so `G` is
+amenable by the first item. Let `π : M → Y` be a factor map onto a minimal flow and `ν` an
+invariant measure on `Y`. The probability measures on `M` with image `ν` form a compact convex
+set, nonempty because `π` is onto: the functional `f ∘ π ↦ ∫ f dν` extends positively from
+`C(Y) ∘ π` to `C(M)` (Hahn–Banach), and the Riesz–Markov–Kakutani theorem represents the
+extension. `G` acts on this set affinely and jointly continuously, so Day's theorem (AmenableGroups
+§9.4) gives an invariant lift. Distinct invariant measures on `Y` have distinct lifts, so `Y` is
+uniquely ergodic. The converse is the case `Y = M`.
 
 *Needs:* §§1.1, 1.4; Mathlib `ProbabilityMeasure`, `MeasureTheory.Measure.Regular`,
-`SMulInvariantMeasure`, `MeasureTheory.Measure.map`; AmenableGroups §§9.4, 9.6.
+`SMulInvariantMeasure`, `MeasureTheory.Measure.map`, `RealRMK.rieszMeasure`,
+`WeakDual.characterSpace`; AmenableGroups §§9.4, 9.6.
 
 **Checks.**
 
@@ -375,7 +427,7 @@ vertex has degree at most two, so the graph has a proper `3`-colouring. A monoch
 
 - The class of finite sets satisfies `CopyRamsey` (the finite Ramsey theorem) but not
   `EmbeddingRamsey`: a two-element set has a nontrivial automorphism.
-- A class consisting of one rigid structure `A` satisfies both, with `C = A`.
+- A class consisting of one finite rigid structure `A` satisfies both, with `C = A`.
 
 ### 2.2 Finite linear orders
 
@@ -392,16 +444,25 @@ is the finite Ramsey theorem for `|A|`-subsets.
 
 ### 2.3 The partite lemma
 
-For a transversal ordered graph `A` (one vertex in each of `a` levels), a `p`-partite ordered
-graph `B` and `r` colours, construct a `p`-partite `C` such that every `r`-colouring of the
-transversal copies of `A` in `C` has a monochromatic copy of `B`, through the Nešetřil–Rödl power
-(Bodirsky, Lemma 4.3 and Definition 4.6).
+A *partite graph with `n` levels* is a finite graph with a linear quasi-order whose equivalence
+classes, the *levels*, number exactly `n` (Bodirsky, Definition 4.2). It is *transversal* when
+every level is a single vertex. Copies are graph embeddings that preserve the quasi-order, so they
+map the levels in order into the levels.
+
+For a transversal `A` and an arbitrary `B`, both with `n` levels, and `r` colours, construct `C`
+with `n` levels such that every `r`-colouring of the copies of `A` in `C` is constant on the
+copies of `A` inside some copy of `B` (Bodirsky, Lemma 4.3). The construction is the Nešetřil–Rödl
+power (Bodirsky, Definition 4.6) with Hales–Jewett. Partite objects stay graphs: the power
+preserves symmetric irreflexive relations.
 
 *Needs:* Mathlib `Combinatorics.Line.exists_mono_in_high_dimension`.
 
 **Checks.**
 
-- For `A` a single vertex the lemma is the pigeonhole principle on copies of `B`.
+- For `n = 1`, `A` a single vertex and `B` an independent set of `m` vertices, an independent set
+  of `r (m − 1) + 1` vertices works, by the pigeonhole principle. For `B` with edges inside its one
+  level the lemma is a vertex-Ramsey statement for induced copies, which already needs the
+  Hales–Jewett argument.
 
 ### 2.4 The Nešetřil–Rödl theorem
 
@@ -419,9 +480,9 @@ clique (Definition 4.8, Lemma 4.9, Theorem 4.7). Two points need explicit statem
   which every linear refinement preserves. Every copy of `A` inside the final transversal copy of
   `B` is transversal.
 
-Partite objects are graphs with a level function: the Nešetřil–Rödl power, free amalgamation and
-linear refinement all preserve symmetric irreflexive relations. A free amalgam of `K_n`-free
-graphs is `K_n`-free, because a clique lies in one factor.
+Free amalgamation and linear refinement, like the power of §2.3, preserve symmetric irreflexive
+relations. A free amalgam of `K_n`-free graphs is `K_n`-free, because a clique lies in one
+factor.
 
 *Needs:* §§2.2–2.3; Mathlib `SimpleGraph.CliqueFree`, `SimpleGraph.Embedding`.
 
@@ -481,7 +542,8 @@ Nguyen Van Thé, Theorem 1). By §2.1, the right side says that the age is Ramse
 
 **Checks.**
 
-- For the pure set `ℕ`, the age is not rigid and `S∞` is not extremely amenable (§4.2).
+- For the pure set `ℕ`, a two-element set has a nontrivial automorphism, so the age is not rigid
+  and, by §2.1 and the theorem, `S∞` is not extremely amenable.
 
 ### 3.2 Minimality and the ordering property
 
@@ -500,25 +562,78 @@ orders on a finite set are the restrictions of the translates `g • (<)` (§0.3
 ### 3.3 The universal minimal flow
 
 Prove: if the ordered age has the embedding Ramsey property and the ordering property holds,
-then `X*` is the universal minimal flow of `autGroup L M` (KPT Theorem 7.5). The automorphism
-group of the expansion is extremely amenable (§3.1). Given a minimal flow `Y`, take a point `y₀`
-fixed by that group; the closure of `{(g • <, g • y₀)}` is the graph of a factor map
-`X* → Y`.
+then `X*` is the universal minimal flow of `autGroup L M` (KPT Theorem 7.5). Write `G` for
+`autGroup L M` and `G*` for the automorphism group of the expansion, the stabilizer of `<`.
 
-*Needs:* §§1.3, 3.1, 3.2.
+- `G*` is extremely amenable (§3.1). Given a minimal flow `Y`, take a point `y₀` fixed by `G*`.
+  Then `g • < ↦ g • y₀` is well defined on the orbit of `<`.
+- It is uniformly continuous. Suppose `g • <` and `h • <` agree on a finite `F`. The map
+  `g⁻¹ x ↦ h⁻¹ x` (`x ∈ F`) is an isomorphism of finite substructures of the expansion, so
+  ultrahomogeneity of the expansion gives `u ∈ G*` with `u g⁻¹ x = h⁻¹ x` on `F`. Then
+  `v = h u g⁻¹` lies in the pointwise stabilizer `G_(F)` and `h • y₀ = v • (g • y₀)`. By joint
+  continuity and compactness of `Y`, every entourage of `Y` contains all pairs `(v • y, y)` with
+  `v` in some neighbourhood of `1`, and by §0.1 that neighbourhood contains some `G_(F)`.
+- So the map extends continuously to `X*`. The extension is equivariant, and its image is closed,
+  invariant and nonempty, hence all of `Y` by minimality. With §3.2, `X*` is minimal.
+
+*Needs:* §§0.1, 1.3, 3.1, 3.2.
 
 **Checks.**
 
-- For `(ℚ, <)` as an expansion of itself (`L = Language.order`), `X*` is the single point `<`,
-  matching §§1.4 and 4.1.
+- For `(ℚ, <)` as an expansion of itself (`L = Language.order`), `X*` is the single point `<`.
+  This matches §1.4: the group is then the group of the expansion, extremely amenable by §§2.2
+  and 3.1.
+
+### 3.4 Transfer to the applications
+
+Prove the bridges that carry §§2.2–2.5 and 3.3 to the groups of Layer 4.
+
+- *Transport along bijections.* A bijection `e : M ≃ N` conjugates `Equiv.Perm M` onto
+  `Equiv.Perm N` as topological groups, carries `autGroup L M` onto `autGroup L N` for the
+  transported structure, and induces an equivariant homeomorphism `BinRel M ≃ₜ BinRel N` mapping
+  `linearOrders M` onto `linearOrders N`. Universal minimal flows are preserved by isomorphisms of
+  topological groups together with equivariant homeomorphisms of flows. So a universal minimal
+  flow computed on a Fraïssé limit with its own order moves to `ℕ`.
+- *Languages.* For relational `L`, an `L.sum Language.order`-structure is an `L`-structure and an
+  order structure on one carrier, and its embeddings are the maps that are embeddings of both
+  reducts (Mathlib `LHom.sumInl`, `LHom.sumInr`, `LHom.reduct`). For `L = Language.empty` the
+  reduct along `LHom.sumInr` matches the ordered age of an ordered pure set with the finite linear
+  orders, embeddings included, so §2.2 gives its embedding Ramsey property.
+- *Ordered graphs.* For `L = Language.graph`, the finite structures in the ordered age of an
+  ordered graph correspond to finite simple graphs on finite linear orders, and their embeddings
+  to `OrdEmb` (the graph reduct through RandomGraphs §0.1). So §2.4 gives the embedding Ramsey
+  property of the ordered ages of the ordered random graph and the ordered Henson graphs, which
+  are all finite ordered graphs and all finite ordered `K_n`-free graphs (§0.4).
+- *All orders are admissible.* If the ordered age of `M` is `K ∗ LO` for the age `K` of `M`, then
+  every linear order of a finite `F ⊆ M` is the restriction of a translate `g • (<)`: realize the
+  ordered substructure in the expansion and extend the resulting partial isomorphism of `M` to an
+  automorphism by ultrahomogeneity of `M`. So `X* = linearOrders M` by §0.3.
+- *The ordering property inside `M`.* Suppose the ordered age is `K ∗ LO`, `K` is closed under
+  disjoint unions, and the finite form of §2.5 holds: for every `A ∈ K` and every order `≺` of `A`
+  there is `B_≺ ∈ K` such that every order of `B_≺` admits an increasing embedding of `(A, ≺)`.
+  Then the ordering property of §3.2 holds. For finite `A ⊆ M`, embed the disjoint union of the
+  `B_≺` over the orders of `A` into `M` as `B`. For translates `g • <` and `h • <`, an increasing
+  embedding of `(A, g • <)` into `(B, h • <)` is a partial isomorphism of `M`, and extends to an
+  automorphism by ultrahomogeneity.
+
+*Needs:* §§0.1, 0.3, 0.4, 2.2, 2.4, 2.5, 3.2; Mathlib `LHom.sumInl`, `LHom.sumInr`,
+`LHom.reduct`, `Subgroup.topEquiv`; RandomGraphs §0.1.
+
+**Checks.**
+
+- For the pure set, every finite set `A` serves as its own `B`: any two linear orders of `A` are
+  matched by a bijection of `A`, which extends to a permutation.
+- `(ℕ, <)` is not an ultrahomogeneous expansion of the pure set `ℕ`: the partial isomorphism
+  `0 ↦ 1` does not extend to an order automorphism. So the expansion used for `S∞` is `(ℚ, <)`,
+  transported to `ℕ`.
 
 ### Examples
 
-- `(ℚ, <)` as a structure (§3.1) and as an expansion of the pure set (§§3.2–3.3).
+- `(ℚ, <)` as a structure (§3.1) and as an expansion of the pure set (§§3.2–3.4).
 
 ### Dependencies
 
-Layers 0–2.
+Layers 0–2; RandomGraphs §0.1.
 
 ## Layer 4: applications
 
@@ -541,18 +656,22 @@ Prove that `Aut(ℚ, <)` is extremely amenable, on a type synonym of `ℚ` with 
 Prove:
 
 - the universal minimal flow of `S∞ = Equiv.Perm ℕ` is `linearOrders ℕ` (Glasner–Weiss; KPT
-  Theorem 8.1(iii)), from §§2.2, 3.3 and the trivial ordering property;
+  Theorem 8.1(iii)). Apply §3.3 to the pure set `ℚ` with the expansion `(ℚ, <)`: its ordered age
+  is Ramsey by §§2.2 and 3.4, and the ordering property and `X* = linearOrders ℚ` come from §3.4.
+  Transport to `ℕ` along a bijection `ℚ ≃ ℕ`, with `autGroup Language.empty ℕ = ⊤` (§0.1);
 - `S∞` is not extremely amenable;
-- the *uniform measure* on `linearOrders ℕ`, the image of the product of uniform measures under
-  `u ↦ (i ≺ j ↔ u_i < u_j)`, gives each order of `n` points mass `1/n!` and is invariant under
-  every subgroup of `S∞` (Angel–Kechris–Lyons, Proposition 9.3);
+- the *uniform measure* on `linearOrders ℕ` gives each order of `n` points mass `1/n!` and is
+  invariant under every subgroup of `S∞` (Angel–Kechris–Lyons, Proposition 9.3). It is the image
+  of the product of uniform measures on `[0, 1]^ℕ` under `u ↦ ≺_u`, where `i ≺_u j` iff
+  `u_i < u_j`, or `u_i = u_j` and `i < j`. Each `≺_u` is a linear order, each coordinate
+  `u ↦ (i ≺_u j)` is measurable, and ties have measure zero;
 - `linearOrders ℕ` is uniquely ergodic for `S∞` (Angel–Kechris–Lyons, §10). The cylinders of
   complete orders of initial segments `{0, …, n − 1}`, together with `∅`, form a π-system
   generating the Borel σ-algebra, and `Sym({0, …, n − 1})` acts transitively on the orders of the
   segment;
 - `S∞` is amenable and uniquely ergodic (§1.5).
 
-*Needs:* §§0.3, 1.5, 2.2, 3.3; Mathlib `MeasureTheory.Measure.infinitePi`,
+*Needs:* §§0.1, 0.3, 1.5, 2.2, 3.3, 3.4; Mathlib `MeasureTheory.Measure.infinitePi`,
 `MeasureTheory.Measure.infinitePi_map_piCongrLeft`, `MeasureTheory.ext_of_generate_finite`.
 
 **Checks.**
@@ -564,13 +683,14 @@ Prove:
 
 Let `R` be Tau Ceti's `radoGraph`. Prove:
 
-- the universal minimal flow of `Aut(R)` is `linearOrders ℕ` (KPT Theorem 8.1(i)), from §§2.4,
-  2.5 and 3.3 with the ordered random graph of §0.4 transported to `ℕ`;
+- the universal minimal flow of `Aut(R)` is `linearOrders ℕ` (KPT Theorem 8.1(i)). Apply §3.3 to
+  the ordered random graph of §0.4: its ordered age is Ramsey by §§2.4 and 3.4, and the ordering
+  property and `X* = linearOrders` come from §§2.5 and 3.4. Transport to `ℕ` along an isomorphism
+  of its reduct with `R` (§3.4);
 - `Aut(R)` is amenable (§§1.5, 4.2) and not extremely amenable.
 
-*Needs:* §§0.4, 2.4, 2.5, 3.3, 4.2; Tau Ceti `TauCeti.radoGraph`,
-`TauCeti.hasExtensionProperty_radoGraph`; RandomGraphs Layer 4 for the identification of the Rado
-graph as a Fraïssé limit.
+*Needs:* §§0.4, 2.4, 2.5, 3.3, 3.4, 4.2; Tau Ceti `TauCeti.radoGraph`,
+`TauCeti.hasExtensionProperty_radoGraph`; RandomGraphs §4.2 `isFraisseLimit_radoGraph`.
 
 **Checks.**
 
@@ -578,22 +698,20 @@ graph as a Fraïssé limit.
 
 ### 4.4 The Henson graphs
 
-For `n ≥ 3`, the Henson graph `H_n` is the Fraïssé limit of the finite `K_n`-free graphs,
-characterized on `ℕ` by being `K_n`-free with the extension property for `K_{n−1}`-free finite
-sets. Prove:
+For `n ≥ 3` and a Henson graph `H_n` on `ℕ` (§0.4), prove:
 
-- finite `K_n`-free graphs form a Fraïssé class, and `H_n` exists and is unique;
-- the universal minimal flow of `Aut(H_n)` is `linearOrders ℕ` (KPT Theorem 8.1(ii));
+- the universal minimal flow of `Aut(H_n)` is `linearOrders ℕ` (KPT Theorem 8.1(ii)), by §3.3
+  applied to the ordered Henson graph of §0.4, with §§2.4, 2.5 and 3.4 as for the Rado graph;
 - `Aut(H_n)` is amenable and not extremely amenable.
 
-*Needs:* §§0.4, 2.4, 2.5, 3.3, 4.2; RandomGraphs §2.2 `exists_isFraisseLimit_of_isFraisse`.
+*Needs:* §§0.4, 2.4, 2.5, 3.3, 3.4, 4.2.
 
 **Checks.**
 
-- `H_3` is triangle-free and every finite triangle-free graph embeds in it as an induced
-  subgraph.
+- `Aut(H_3)` and `Aut(R)` are different closed subgroups of `S∞` acting on the same flow
+  `linearOrders ℕ`, and the uniform measure of §4.2 is invariant under both.
 
-### 4.5 Separating the notions
+### 4.5 The integers
 
 Prove that the discrete group `ℤ` is amenable but not uniquely ergodic.
 
@@ -609,26 +727,19 @@ Prove that the discrete group `ℤ` is amenable but not uniquely ergodic.
 - The natural extension (§1.6) is a minimal `ℤ`-flow, and the two measures lift to distinct
   invariant measures.
 
-With the other applications this separates the notions:
-
-| Group | Extremely amenable | Uniquely ergodic | Amenable |
-| --- | --- | --- | --- |
-| `Aut(ℚ, <)` | yes (§4.1) | yes | yes |
-| `S∞`, `Aut(R)` | no | yes (§§4.2, 4.6) | yes |
-| `ℤ` | no | no | yes (Tau Ceti) |
-| `F₂` | no | no | no (AmenableGroups §3.5) |
-
-*Needs:* §§1.5, 1.6; Tau Ceti `TauCeti.Amenable.multiplicative_int`; AmenableGroups §3.5.
+*Needs:* §§1.5, 1.6; Tau Ceti `TauCeti.Amenable.multiplicative_int`.
 
 **Checks.**
 
-- The rotation of the circle by an irrational angle is minimal and uniquely ergodic, so the
-  failure of unique ergodicity for `ℤ` needs a non-equicontinuous flow such as Oxtoby's.
+- The rotation of the circle by an irrational angle `α` is minimal but no witness: an invariant
+  measure `μ` satisfies `μ̂(k) = e^(2πikα) μ̂(k)`, so `μ̂(k) = 0` for `k ≠ 0` and `μ` is Lebesgue
+  measure.
 
 ### 4.6 Unique ergodicity of the Rado graph's automorphism group
 
 Prove that `linearOrders ℕ` is uniquely ergodic for `Aut(R)`, hence that `Aut(R)` is uniquely
-ergodic (Angel–Kechris–Lyons, Theorem 1.1 for graphs).
+ergodic (Angel–Kechris–Lyons, Theorem 1.4; Theorem 1.1 is the uniqueness of consistent random
+orderings of finite graphs, used below).
 
 - *Counting* (AKL Theorem 2.2 with `r = 2`). For a finite graph `H` on `k` vertices and `ε > 0`,
   there is a finite graph `G` with an induced embedding of `H` such that for all linear orders
@@ -661,20 +772,30 @@ Mathlib `Measure.infinitePi` for `G(n, 1/2)`.
 
 ### Examples
 
-- `Aut(ℚ, <)`, `S∞`, `Aut(R)`, `Aut(H_3)`, `ℤ`, `F₂`.
+The applications separate extreme amenability, unique ergodicity and amenability:
+
+| Group | Extremely amenable | Uniquely ergodic | Amenable |
+| --- | --- | --- | --- |
+| `Aut(ℚ, <)` | yes (§4.1) | yes (§1.5) | yes (§1.5) |
+| `S∞`, `Aut(R)` | no | yes (§§4.2, 4.6) | yes |
+| `ℤ` | no | no (§4.5) | yes (Tau Ceti) |
+| `F₂` | no | no | no (Tau Ceti `TauCeti.not_amenable_freeGroup`) |
+
+`Aut(H_3)` is amenable and not extremely amenable (§4.4).
 
 ### Dependencies
 
-Layers 0–3; RandomGraphs; AmenableGroups; Tau Ceti `radoGraph`, `Amenable.multiplicative_int` and
-McDiarmid's inequality.
+Layers 0–3; RandomGraphs §4.2; AmenableGroups §§9.4, 9.6; Tau Ceti `radoGraph`,
+`Amenable.multiplicative_int`, `not_amenable_freeGroup` and McDiarmid's inequality.
 
 ## Scope and ownership
 
 This roadmap owns:
 
-- automorphism groups of countable structures as closed subgroups of `Equiv.Perm`, the logic
-  action on binary relations, spaces of linear orders and orbit closures;
-- order expansions and reasonable classes;
+- automorphism groups of countable structures as subgroups of `Equiv.Perm`, binary relations as
+  configurations of the order language, spaces of linear orders and orbit closures;
+- order expansions and reasonable classes, finite `K_n`-free graphs and the Henson graphs;
+- the transfer lemmas of §3.4;
 - flows, extreme amenability, universal minimal flows, their existence and uniqueness, and
   inverse limits of flows;
 - the greatest ambit, and unique ergodicity of flows and of groups;
@@ -687,10 +808,12 @@ This roadmap owns:
 Other roadmaps and libraries own:
 
 - general Fraïssé existence and the identification of the Rado graph (RandomGraphs);
-- amenability of topological groups, Day's theorem, invariant measures on compact spaces and the
-  non-amenability of `F₂` (AmenableGroups);
-- the logic action on spaces of countable structures (CountableStructureSpaces §1.2), with which
-  §0.3 agrees for binary relations;
+- amenability of topological groups, Day's theorem and invariant measures on compact spaces
+  (AmenableGroups); the non-amenability of `F₂` is in Tau Ceti;
+- the logic action on spaces of countable structures, stabilizers as automorphism groups and their
+  closedness (CountableStructureSpaces §1.2, on Tau Ceti's relational configurations). §0.1
+  consumes the closedness, and §0.3 compares `BinRel` with the configurations of the order
+  language;
 - Ramsey numbers and Hales–Jewett numbers (RamseyNumbers, ArithmeticRamseyTheory).
 
 The following are outside this roadmap:
@@ -712,51 +835,86 @@ The following are outside this roadmap:
 
 ### From Mathlib
 
+- `FirstOrder.Language.Equiv`, `FirstOrder.Language.Embedding`,
+  `FirstOrder.Language.Substructure.closure`, `Subgroup.topEquiv`, for §§0.1–0.2, 2.1.
+- `continuous_pi`, `map_mem_closure`, `nhds_pi`, `Filter.mem_pi'`, for §§0.3, 1.3.
 - `FirstOrder.Language.IsFraisse`, `IsUltrahomogeneous`, `IsFraisseLimit`,
   `IsFraisseLimit.nonempty_equiv`, `age`, `Language.sum`, `Language.order`,
-  `Language.orderStructure`, `Language.order.OrderedStructure`,
-  `isFraisseLimit_of_countable_nonempty_dlo`, `isFraisse_finite_linear_order`, for §§0.4, 2.2,
-  4.1.
-- `MulAction.IsMinimal`, `isMinimal_iff_isClosed_smul_invariant`, for §§1.1, 1.3.
-- `IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed`, `nhds_pi`,
-  `Filter.mem_pi'`, `Continuous.homeoOfEquivCompactToT2`, `Cardinal.mk_le_of_injective`,
-  `Cardinal.mk_le_of_surjective`, for §1.3.
-- `WeakDual.CharacterSpace`, `WeakDual.CharacterSpace.homeoEval`, for §1.4.
+  `Language.orderStructure`, `Language.order.OrderedStructure`, `Language.Theory.simpleGraph`,
+  `Language.simpleGraphOfStructure`, `isFraisseLimit_of_countable_nonempty_dlo`,
+  `isFraisse_finite_linear_order`, for §§0.4, 2.2, 4.1.
+- `LHom.sumInl`, `LHom.sumInr`, `LHom.reduct`, for §3.4.
+- `MulAction.IsMinimal`, `isMinimal_iff_isClosed_smul_invariant`, `zorn_superset`, for §§1.1,
+  1.3.
+- `IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed`,
+  `Continuous.homeoOfEquivCompactToT2`, `Cardinal.mk_le_of_injective`,
+  `Cardinal.mk_le_of_surjective`, `Cardinal.ord`, `WellFounded.fix`, for §1.3.
+- `WeakDual.characterSpace`, `WeakDual.CharacterSpace.homeoEval`, for §§1.4–1.5.
 - `ProbabilityMeasure`, `MeasureTheory.Measure.Regular`, `SMulInvariantMeasure`,
-  `RealRMK.rieszMeasure`, `ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints`,
-  for §§1.5–1.6.
+  `MeasureTheory.Measure.map`, `RealRMK.rieszMeasure`,
+  `ContinuousMap.subalgebra_topologicalClosure_eq_top_of_separatesPoints`, for §§1.5–1.6.
 - `zpowersHom`, `MulAction.compHom`, `continuous_prod_of_discrete_left`, for §1.6.
 - `Combinatorics.Line.exists_mono_in_high_dimension`, for §2.3.
-- `SimpleGraph.CliqueFree`, `SimpleGraph.Embedding`, `SimpleGraph.sum`, for §§2.4–2.5.
-- `MeasureTheory.Measure.infinitePi`, `MeasureTheory.Measure.infinitePi_map_piCongrLeft`, for
-  §§4.2, 4.6.
+- `SimpleGraph.CliqueFree`, `SimpleGraph.Embedding`, `SimpleGraph.sum`, `Lex`, `OrderDual`, for
+  §§2.4–2.5.
+- `MeasureTheory.Measure.infinitePi`, `MeasureTheory.Measure.infinitePi_map_piCongrLeft`,
+  `MeasureTheory.ext_of_generate_finite`, for §§4.2, 4.6.
 
 ### From Tau Ceti
 
 - `Equiv.Perm.instTopologicalSpace`, `Equiv.Perm.instIsTopologicalGroup`,
   `Equiv.Perm.instPolishSpace`, `Equiv.Perm.hasBasis_nhds_one_fixingSubgroup`,
   `Equiv.Perm.isOpen_fixingSubgroup` (`Topology/Algebra/Group/Perm.lean`).
+- `TauCeti.RelationalConfiguration`, `TauCeti.RelationalConfiguration.ofStructure`,
+  `TauCeti.RelationalConfiguration.eval_perm_smul`
+  (`ModelTheory/RelationalConfiguration/Basic.lean`),
+  `TauCeti.RelationalConfiguration.instContinuousSMulPerm`,
+  `TauCeti.RelationalConfiguration.continuous_iff`,
+  `TauCeti.RelationalConfiguration.continuous_eval`
+  (`ModelTheory/RelationalConfiguration/Topology.lean`).
 - `TauCeti.HypergraphRamseyProp`, `TauCeti.exists_hypergraphRamseyProp`
   (`Combinatorics/Ramsey/Hypergraph.lean`).
 - `SimpleGraph.HasExtensionProperty`, `TauCeti.radoGraph`, `TauCeti.hasExtensionProperty_radoGraph`
   (`Combinatorics/SimpleGraph/ExtensionProperty.lean`).
 - `TauCeti.Amenable` (`GroupTheory/Amenable/Basic.lean`), `TauCeti.Amenable.multiplicative_int`
-  (`GroupTheory/Amenable/Int.lean`), `TauCeti.UCB` (`Topology/Algebra/Group/UCB/Basic.lean`).
+  (`GroupTheory/Amenable/Int.lean`), `TauCeti.not_amenable_freeGroup`
+  (`GroupTheory/Amenable/FreeGroup.lean`), `TauCeti.UCB`
+  (`Topology/Algebra/Group/UCB/Basic.lean`).
 - `ProbabilityTheory.iIndepFun.measureReal_abs_sub_integral_ge_le_of_bounded_differences`
   (`Probability/McDiarmid/Independent.lean`).
+
+### From RandomGraphs
+
+- §0.1: the transport between induced embeddings of simple graphs and embeddings of
+  graph-language structures, for §3.4.
+- §2.2: `exists_isFraisseLimit_of_isFraisse`, for §0.4.
+- §4.2: `isFraisseLimit_radoGraph`, identifying Tau Ceti's `radoGraph` with the Fraïssé limit of
+  the finite graphs, for §§0.4 and 4.3.
+
+### From AmenableGroups
+
+- §9.4: Day's fixed point theorem (`exists_forall_smul_eq_of_amenable`), for §1.5.
+- §9.6: invariant regular probability measures for amenable groups
+  (`exists_regular_smulInvariantMeasure_of_amenable`), for §1.5.
+
+### From CountableStructureSpaces
+
+- §1.2: stabilizers under the logic action are automorphism groups (`mem_stabilizer_iff`) and are
+  closed subgroups, for §0.1.
 
 ## References
 
 | Targets | Source and locator |
 | --- | --- |
 | §0.3 orbit closures | KPT, Proposition 7.1 |
-| §0.4 order expansions | KPT, Definition 5.1, Propositions 5.2–5.3 |
+| §0.4 order expansions | KPT, Definition 5.1, Propositions 5.2–5.3, §6 |
+| §0.4 Henson graphs | Henson 1971 |
 | §1.2 fixed points | KPT, Lemma 4.1, Proposition 4.2 |
 | §1.3 uniqueness | Gutman–Li, Theorem 1 |
 | §1.4 existence | KPT, Theorems 1.1–1.3 |
 | §1.5 measures on `M(G)` | Angel–Kechris–Lyons (AKL), Proposition 8.1 |
 | §2.1 rigid form, compactness | Nguyen Van Thé, Theorem 1, Proposition 3; Bodirsky, Theorem 2.13 |
-| §2.3 partite lemma | Bodirsky, Lemma 4.3, Definition 4.6 |
+| §2.3 partite lemma | Bodirsky, Definition 4.2, Lemma 4.3, Definition 4.6 |
 | §2.4 partite construction | Bodirsky, Theorems 4.1, 4.7, Definition 4.8, Lemma 4.9 |
 | §2.5 ordering property | KPT, §8; Nešetřil 1995 |
 | §3.1 extreme amenability | KPT, Theorems 4.5, 4.7, 4.8; Nguyen Van Thé, Theorem 1 |
@@ -765,7 +923,7 @@ The following are outside this roadmap:
 | §§4.2–4.4 applications | KPT, Theorem 8.1; Glasner–Weiss 2002; AKL, Proposition 9.3, §10 |
 | §4.5 Oxtoby's subshift | Deka–Jackson–Kwietniak–Mance 2022, §9, Theorem 35, Fact 36 |
 | §4.5, original sources | Oxtoby 1952, §10; Downarowicz 2005, Example 10.3 (through DJKM) |
-| §4.6 Rado graph | Angel–Kechris–Lyons, Theorem 1.1, Lemma 2.1, Theorem 2.2, §9 |
+| §4.6 Rado graph | Angel–Kechris–Lyons, Theorems 1.1, 1.4, Lemma 2.1, Theorem 2.2, §9 |
 
 - A. S. Kechris, V. G. Pestov and S. Todorčević, "Fraïssé limits, Ramsey theory, and topological
   dynamics of automorphism groups", *Geometric and Functional Analysis* 15 (2005), 106–189;
@@ -788,6 +946,8 @@ The following are outside this roadmap:
   AMS* 350 (1998), 4149–4165.
 - E. Glasner and B. Weiss, "Minimal actions of the group `S(ℤ)` of permutations of the integers",
   *Geometric and Functional Analysis* 12 (2002), 964–988.
+- C. W. Henson, "A family of countable homogeneous graphs", *Pacific Journal of Mathematics* 38
+  (1971), 69–83.
 - J. Nešetřil, "Ramsey theory", in *Handbook of Combinatorics*, Elsevier, 1995, 1331–1403.
 - J. Nešetřil and V. Rödl, "Partitions of finite relational and set systems", *Journal of
   Combinatorial Theory, Series A* 22 (1977), 289–312.
