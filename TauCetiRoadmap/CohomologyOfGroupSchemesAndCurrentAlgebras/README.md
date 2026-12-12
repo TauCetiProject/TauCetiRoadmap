@@ -96,7 +96,7 @@ the cohomology of arc groups over fields of odd characteristic, is excluded (Sco
    Hochschild complex `Cⁿ(G, M) = M ⊗ O(G)^{⊗n}`, coefficient first, Hopf factors bracketed to
    the left, cofaces in the order `ρ_M, Δ₁, …, Δₙ, (− ⊗ 1)`, differential the alternating sum in
    that order. Tau Ceti has this complex later than its pinned revision (Convention 10), as
-   `TauCeti.Comodule.Cohomology.cochainComplex k O(G) M` with cohomology
+   `TauCeti.Comodule.hochschildComplex k O(G) M` with cohomology
    `TauCeti.Comodule.Cohomology.cohomology`. Layer 1.1 identifies it with the right derived
    functors of `M ↦ M^G` on `ComoduleCat k O(G)`; every statement here may use either model, and
    identifications are always through that comparison.
@@ -340,7 +340,7 @@ Let `B = A^{co A/I}` (`TauCeti.HopfIdeal.coinvariants`), a Hopf subalgebra by
 type:
 
 - `A` is faithfully flat over every Hopf subalgebra (Takeuchi 1972, Theorem 3.1). In characteristic
-  zero this is Tau Ceti's `TauCeti.CommHopfAlgCat.faithfullyFlat_of_injective_of_charZero`. In
+  zero this is Tau Ceti's `CommHopfAlgCat.Hom.faithfullyFlat_of_injective`. In
   general, combine Tau Ceti's reduction to finite type,
   `TauCeti.CommHopfAlgCat.faithfullyFlat_of_forall_finiteType`, with the finite-type theorem of
   ReductiveGroups Layer 3 (Milne, Theorem 3.31, which its monomorphism item proves for nonreduced
@@ -358,7 +358,7 @@ type:
   through it.
 
 *Needs:* Tau Ceti `faithfullyFlat_of_forall_finiteType`,
-`faithfullyFlat_of_injective_of_charZero`, `HopfIdeal.coinvariants`, `kernelHopfIdeal`;
+`CommHopfAlgCat.Hom.faithfullyFlat_of_injective`, `HopfIdeal.coinvariants`, `kernelHopfIdeal`;
 ReductiveGroups Layer 3 (Takeuchi correspondence and faithful flatness in finite type, quotients);
 1.1.
 
@@ -1231,8 +1231,9 @@ colimit over `N` (5.3).
 
 ### From Tau Ceti (later than the pinned revision)
 
-- `TauCeti.Comodule.Cohomology.cochainComplex`, `cohomology`, `cohomologyZeroIso`,
-  `cochainsMap`, `cochainComplexFunctor`, `cohomologyFunctor`, `δ`, `δ_zero_apply`
+- `TauCeti.Comodule.hochschildComplex` (`Algebra/Coalgebra/Comodule/Hochschild/Complex`);
+  `TauCeti.Comodule.Cohomology.cohomology`, `cohomologyZeroIso`, `cochainsMap`,
+  `cochainComplexFunctor`, `cohomologyFunctor`, `δ`, `δ_zero_apply`
   (`Algebra/Coalgebra/Comodule/Cohomology/Basic`, `LongExactSequence`); `signedContractLast`,
   `homotopyEquivFixed`, `TauCeti.Coalgebra.IsLinearlyReductive.isZero_cohomology_succ`
   (`Cohomology/Averaging`); `TauCeti.reductiveCommHopfAlgProperty.isZero_cohomology_succ`
@@ -1249,7 +1250,8 @@ colimit over `N` (5.3).
   (`Algebra/AlgebraicGroup/LoopGroup/Jet`); `DirectLimit.instHopfAlgebra`
   (`Algebra/HopfAlgebra/DirectLimit`).
 - `TauCeti.CommHopfAlgCat.faithfullyFlat_of_forall_finiteType`,
-  `faithfullyFlat_of_injective_of_charZero` (`Algebra/AlgebraicGroup/CommHopfAlgCat/Injective`).
+  `CommHopfAlgCat.Hom.faithfullyFlat_of_injective`
+  (`Algebra/AlgebraicGroup/CommHopfAlgCat/Injective`).
 
 ### From ReductiveGroups
 

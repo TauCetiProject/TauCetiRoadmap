@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.InternalEnergy.Basic
 import TauCeti.Probability.Distributions.Gaussian.Density
-import TauCeti.Probability.Moments.Covariance
+import TauCeti.Probability.Moments.Covariance.Basic
 
 /-!
 # Differential entropy and the entropy power inequality: target signatures

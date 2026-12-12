@@ -5,7 +5,7 @@ public import TauCeti.Probability.Distributions.Gaussian.Conditional.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Density
 public import TauCeti.Probability.Distributions.Gaussian.Affine
 public import TauCeti.Probability.Distributions.Gaussian.ChiSquared
-public import TauCeti.Probability.Moments.Covariance
+public import TauCeti.Probability.Moments.Covariance.Basic
 public import TauCeti.Analysis.Matrix.PosSemidef.Block
 public import TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
 

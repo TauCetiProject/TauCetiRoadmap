@@ -2003,9 +2003,9 @@ every residue field of `B` they are étale, finite and surjective over `Ell/B`
 (`hasProperty_etale_…`, `hasProperty_isFinite_…`, `hasProperty_surjective_…`; Loeffler,
 Proposition 3.8.2, states relative representability and étaleness of these two problems over
 `Ell/ℤ[1/N]`, and finiteness and surjectivity are the pinned theorems). `GL₂(ℤ/Nℤ)` acts on the right on `gammaNaive B N` in
-the ordinary source action `φ↦φ∘g` (`gammaNaiveAction`), freely over nonempty bases
+the adjugate action `φ↦φ∘adj(g)ᵗ` (`gammaNaiveAction`), freely over nonempty bases
 (`eq_one_of_gammaNaiveAction_hom_app_eq_self`). Its named full-to-point map retains
-φ(e₁). The matrix-labelled action required by Convention 5 is a target here:
+φ(e₂). The matrix-labelled action required by Convention 5 is a target here:
 define `φ·g=φ∘ρ(g)` with `ρ(g)=adj(g)ᵗ`, and the full-to-point map by φ(e₂).
 Prove their coordinate, composition, base-change and stabilizer laws, including
 `(P,Q)ᵗ·g=(dP−bQ,−cP+aQ)ᵗ` and invariance of the retained Q under `a=1,c=0`.
@@ -2368,7 +2368,7 @@ Three of the four are Tau Ceti's (supplier contracts), over `Ell/B` for every ba
 - the `[Γ(N)]`-structures `gamma B N`: the homomorphisms `φ : (ℤ/Nℤ)² →* E(S)` which are
   Drinfeld bases of `E[N]`, `∑_a [φ a] = E[N]` as closed subschemes (`IsDrinfeldBasis`; KM §3.1
   in the divisor form of its `(ℤ/Nℤ)²`-generators), with the right `GL₂(ℤ/Nℤ)`-action
-  `gammaAction` (source action `φ↦φ∘g`) and the triviality of `[Γ(1)]` (`gammaLevelOneIso`); KM's phrasing, that the
+  `gammaAction` (adjugate action `φ↦φ∘adj(g)ᵗ`) and the triviality of `[Γ(1)]` (`gammaLevelOneIso`); KM's phrasing, that the
   `N²` sections `φ a` form a full set of sections of `E[N]`, is the comparison KM 1.10.1 of
   Layer 4.1;
 - the `[Γ₁(N)]`-structures `gammaOne B N`: the sections of exact order `N` of Layer 4.1 (KM §3.2), with
@@ -3081,8 +3081,8 @@ Drinfeld-rigidity theorem.
 *Needs:* §§2.5, 3.2–3.3, 4.2–4.3, 5.1a–5.2, 6.1; the Convention-5
 matrix action and Q-projection of §3.2; Tau Ceti naiveLevelAction,
 naiveLevelMap, zmodProdMulAutEquiv, gammaOneToGammaZero and isRigid_gammaOneNaive.
-The first-vector projection and untwisted matrix action at the pin are source
-APIs, not the second-vector target used in these quotient formulas.
+The pinned full-to-point projection and matrix action are the second-vector projection
+and the adjugate action used in these quotient formulas.
 
 **Checks.**
 
@@ -4077,7 +4077,7 @@ KM 7.6.1:
   mapping injectively to `GL₂(ℤ/pⁿℤ)` and acting through Convention 5, and for
   every Katz–Mazur quotient on `gammaRelRepData`. The compiled prototype
   `regular_quotient_gamma_primePow` in `Suggested.lean` states the source-coordinate
-  version using the ordinary pinned action; transport its regularity conclusion
+  version using the ordinary action `φ↦φ∘g`, the pinned `gammaAction` composed with ρ; transport its regularity conclusion
   through Convention 5's source dictionary to obtain the required version: the
   quotient is finite flat of constant positive rank and regular of dimension two, and the
   projection is finite flat of degree `|H|`;
@@ -4092,7 +4092,7 @@ KM 7.6.1:
 
 - The canonical action of Convention 5 sends `(P,Q)ᵗ` to `(dP−bQ,−cP+aQ)ᵗ`.
   Thus `[[1,b],[0,d]]` gives `(dP−bQ,Q)` and fixes Q, with `a=1,c=0`.
-  For the source action `gammaAction`, the same semi-Borel fixes the first vector;
+  For the source action `φ↦φ∘g` (`gammaAction` composed with ρ), the same semi-Borel fixes the first vector;
   its translated regularity statement follows from Convention 5's source dictionary.
 - `H = 1` gives `[Γ(pⁿ)]` and the full semi-Borel gives `[Γ₁(pⁿ)]` (Layer 6.2, item 3, over `ℤ` by
   Layer 9.5), both regular by Layer 8.8; the degree `|H| = pⁿ φ(pⁿ)` of the projection agrees with
@@ -5411,8 +5411,8 @@ The following are consumed as they stand.
   `ModuliProblem.homLevel` of file `HomLevel.lean`), and `ModuliProblem.IsRigid.of_hom` (file
   `ModularCurve/ModuliProblem.lean`): the naive problems `[Γ₁(N)]` and `[Γ(N)]` over `Ell/B` for
   every base `B`, as fibrewise-injective homomorphisms from `ℤ/Nℤ` and from `(ℤ/Nℤ)²`; the right
-  source action `φ↦φ∘g` of `GL₂(ℤ/Nℤ)` on the latter, free over
-  nonempty bases, and the source forgetful map retaining φ(e₁). Convention 5's
+  action `φ↦φ∘adj(g)ᵗ` of `GL₂(ℤ/Nℤ)` on the latter, free over
+  nonempty bases, and the forgetful map retaining φ(e₂). Convention 5's
   action uses precomposition with ρ(g) and its projection retains φ(e₂); their
   coordinate and equivariance laws are the targets of §3.2. The library also supplies rigidity of the naive `A`-structures
   whenever `A` has elements `a`, `b` with `a² ≠ 1`, `b ≠ 1`, `b ≠ a^{±1}`, hence of `[Γ(N)]` for
@@ -5428,7 +5428,7 @@ The following are consumed as they stand.
   `hasProperty_isFinite_gammaOneRelRepData` (file `Gamma/One.lean`), `gammaZero` and
   `gammaOneToGammaZero` (file `Gamma/Zero.lean`): the Drinfeld problems `[Γ(N)]` (Drinfeld
   bases), `[Γ₁(N)]` (points of exact order `N`) and `[Γ₀(N)]` (cyclic subgroups of order `N`)
-  over `Ell/B` for every base, the source action `φ↦φ∘g` on the first, the triviality of `[Γ(1)]` and
+  over `Ell/B` for every base, the action `φ↦φ∘adj(g)ᵗ` on the first, the triviality of `[Γ(1)]` and
   `[Γ₁(1)]`, the morphism `(E, P) ↦ (E, ⟨P⟩)`, and KM 3.6.0 for the first two: relative
   representability by the closed Drinfeld-basis locus of `E[N] ×_S E[N]` and by the exact-order
   scheme, finite over the base, with no invertibility hypothesis on `N`. Layers 4.2 and 4.4 consume

@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.Algebra.BigOperators.Finset.PartialSum
 public import TauCeti.Analysis.Convex.Majorization
 public import TauCeti.Analysis.Convex.PermutationOrbit
-public import TauCeti.Analysis.InnerProductSpace.CourantFischer
+public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 public import TauCeti.Analysis.InnerProductSpace.KyFan
 public import TauCeti.Analysis.InnerProductSpace.SchurHorn
 public import TauCeti.Analysis.InnerProductSpace.FanDominance

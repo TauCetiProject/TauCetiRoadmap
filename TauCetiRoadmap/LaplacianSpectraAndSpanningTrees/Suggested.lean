@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.InnerProductSpace.CourantFischer
+public import TauCeti.Analysis.InnerProductSpace.CourantFischer.Basic
 public import TauCeti.Analysis.InnerProductSpace.KyFan
 public import TauCeti.Combinatorics.Graph.Serre.Cycle.Basic
 public import TauCeti.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity

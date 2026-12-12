@@ -8,7 +8,7 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Degree
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Basic
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Relative.Basic
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Affine
-public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel
+public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel.Basic
 public import TauCeti.AlgebraicGeometry.GroupScheme.KilledByRank
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Isogeny
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Torsion.Etale.Locus
@@ -1110,14 +1110,15 @@ theorem firstMainTheorem_gammaOne (N : ℕ) [NeZero N] :
 
 /-- Source-coordinate version of KM 7.6.1 for `[Γ(pⁿ)]` (README Layer 8.9).
 A finite group H acts on the pinned `ModuliProblem.gamma` through an injective φ and the
-ordinary precomposition action `ModuliProblem.gammaAction`. Its image is contained in the
+ordinary precomposition action `ψ ↦ ψ ∘ g` on `[Γ(pⁿ)]`-structures `ψ : (ℤ/pⁿℤ)² →* E(S)`,
+obtained from the library's `ModuliProblem.gammaAction` by the adjugate transpose
+(an involution in size two). The image of φ is contained in the
 semi-Borel `{[[1,b],[0,d]]}` fixing the first source basis vector, or is a product subgroup
 of the diagonal Cartan. Every specified Katz–Mazur quotient is finite flat of constant
 positive rank and regular of dimension two; its projection is finite flat of degree |H|.
 The column-frame target in the README uses precomposition by ρ(g)=adj(g)ᵗ and retains
 its second generator. The README's source-coordinate dictionary transports this regularity
-statement to that action. This compiled prototype uses the pinned
-first-vector action and projection. -/
+statement to that action, which is the library's `ModuliProblem.gammaAction`. -/
 theorem regular_quotient_gamma_primePow (p : ℕ) [Fact p.Prime] (n : ℕ) [NeZero (p ^ n)]
     {P' : ModuliProblem (Spec intRing.{u})} {H : Type u} [Group H] [Finite H]
     (φ : H →* (GL (Fin 2) (ZMod (p ^ n)))ᵐᵒᵖ) (_hφ : Function.Injective φ)
@@ -1127,7 +1128,8 @@ theorem regular_quotient_gamma_primePow (p : ℕ) [Fact p.Prime] (n : ℕ) [NeZe
           (φ h).unop 1 1 = (φ h₂).unop 1 1))
     (Q : KatzMazurQuotientData (ModuliProblem.gamma (Spec intRing.{u}) (p ^ n)) P' H)
     (_hrel : Q.relRep = ModuliProblem.gammaRelRepData (Spec intRing.{u}) (p ^ n))
-    (_hact : Q.act = (ModuliProblem.gammaAction (Spec intRing.{u}) (p ^ n)).comp φ) :
+    (_hact : Q.act = (ModuliProblem.gammaAction (Spec intRing.{u}) (p ^ n)).comp
+      ((MonoidHom.op Matrix.GeneralLinearGroup.adjugateTranspose).comp φ)) :
     Q.relRep'.HasProperty @IsFinite ∧ Q.relRep'.HasProperty @Flat ∧
       Q.relRep'.HasProperty @LocallyOfFinitePresentation ∧
         (∃ m : ℕ, 0 < m ∧ ∀ X, (Q.relRep'.rep X).hom.finrank = fun _ ↦ m) ∧
