@@ -37,7 +37,7 @@ the principal part as a hyperbolic polynomial of the library (§3.1); forward so
 Seidenberg's growth lemma (§4.1); hyperbolicity from a logarithmic bound on the roots (§4.2);
 Kreiss' symmetrizer theorem (§5.1); the Cauchy problem for symmetrizable systems in `Hˢ` and its
 energy estimate (§§6.2, 6.4); Gårding's inequality for matrix symbols (§8.1); the
-Colombini–De Giorgi–Spagnolo growth bounds (§11.2) and the Colombini–Spagnolo coefficient
+Gevrey growth bounds for Hölder coefficients (§11.2) and the Colombini–Spagnolo coefficient
 (§11.3); Kato's evolution family (§12.2) and Duhamel's formula (§12.3).
 
 Partial forms. These declarations state part of their section; the rest of the section is stated
@@ -56,7 +56,7 @@ in the README only.
   continuous in time; the backward estimate, integrable sources, the regularity in
   `C^k([0, T], H^{s−k})` and smoothness.
 - §8.1: `garding_inequality` is the case `m = 0`, `δ = c/2`.
-- §11.2: `cdgs_degenerate` and `cdgs_strict` are the growth bounds in one space dimension; Gevrey
+- §11.2: `cjs_degenerate` and `cdgs_strict` are the growth bounds in one space dimension; Gevrey
   well-posedness and the coefficients `a^{jk}(t)` in several dimensions.
 - §11.3: `colombini_spagnolo` is the coefficient; the failure of `C^∞` well-posedness it implies.
 - §12.2: `kato_evolutionFamily` is the existence part, with the growth bound on `[0, T]` and the
@@ -127,7 +127,7 @@ theorem cauchyKovalevskaya_unique
     (A : Fin n → ℝ × (Fin n → ℝ) × (Fin N → ℝ) → (Fin N → ℝ) →L[ℝ] (Fin N → ℝ))
     (b : ℝ × (Fin n → ℝ) × (Fin N → ℝ) → Fin N → ℝ) (u₀ : (Fin n → ℝ) → Fin N → ℝ)
     (x₀ : Fin n → ℝ) (hA : ∀ j, AnalyticAt ℝ (A j) (0, x₀, u₀ x₀))
-    (hb : AnalyticAt ℝ b (0, x₀, u₀ x₀)) (hu₀ : AnalyticAt ℝ u₀ x₀) {ε : ℝ}
+    (hb : AnalyticAt ℝ b (0, x₀, u₀ x₀)) {ε : ℝ}
     {u v : ℝ × (Fin n → ℝ) → Fin N → ℝ}
     (hu : AnalyticOnNhd ℝ u (ball (0, x₀) ε)) (hv : AnalyticOnNhd ℝ v (ball (0, x₀) ε))
     (hu₀' : ∀ x ∈ ball x₀ ε, u (0, x) = u₀ x) (hv₀' : ∀ x ∈ ball x₀ ε, v (0, x) = u₀ x)
@@ -368,10 +368,10 @@ end Layer8
 
 section Layer11
 
-/-- **§11.2, Colombini–De Giorgi–Spagnolo, degenerate case.** For `a ≥ 0` Hölder of order
+/-- **§11.2, Colombini–Jannelli–Spagnolo, degenerate case.** For `a ≥ 0` Hölder of order
 `α ∈ (0, 1]` on `[0, T]`, the solutions of `v″ + a(t)ξ²v = 0` grow at most like
 `exp(C|ξ|^{1/(1+α/2)})`. -/
-theorem cdgs_degenerate {a : ℝ → ℝ} {T α K : ℝ} (hα : 0 < α) (hα1 : α ≤ 1)
+theorem cjs_degenerate {a : ℝ → ℝ} {T α K : ℝ} (hα : 0 < α) (hα1 : α ≤ 1)
     (ha0 : ∀ t ∈ Icc 0 T, 0 ≤ a t)
     (hHolder : ∀ t ∈ Icc 0 T, ∀ r ∈ Icc 0 T, |a t - a r| ≤ K * |t - r| ^ α) :
     ∃ C : ℝ, ∀ ξ : ℝ, ∀ v w : ℝ → ℂ,

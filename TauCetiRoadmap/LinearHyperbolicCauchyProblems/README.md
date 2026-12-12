@@ -17,9 +17,9 @@ fail in several space dimensions. With variable coefficients the roadmap proves 
 `Hˢ` at every real order `s` for symmetrizable systems, second-order equations, strictly hyperbolic
 systems and strictly hyperbolic equations of higher order. Its tools are Friedrichs' commutator
 lemma at real order and Gårding's inequality for matrix symbols. For multiple characteristics it
-gives the Levi conditions, and the Gevrey theory of Colombini, De Giorgi and Spagnolo with the
-smooth degenerate coefficient for which `C^∞` well-posedness fails. It ends with Kato's evolution
-families and linear geometric optics up to the first caustic.
+gives the Levi conditions, and the Gevrey theory of weakly hyperbolic equations with Hölder
+coefficients, with the smooth degenerate coefficient for which `C^∞` well-posedness fails. It ends
+with Kato's evolution families and linear geometric optics up to the first caustic.
 
 It builds on [SymmetricHyperbolicSystems](../SymmetricHyperbolicSystems/README.md), whose energy
 identity, finite propagation speed and classical solutions for smooth data are the starting point of
@@ -49,8 +49,9 @@ The main sources are John (1982), Folland (1995), Friedrichs (1944), Hörmander'
 Partial Differential Operators* I and II, Gårding (1951), Nirenberg (1972), Nishida (1977), Lax
 (1957), Mizohata (1961), Kreiss (1962), Brenner (1966), Rauch (1986), Benzoni-Gavage and Serre
 (2007), Rauch (2012), Taylor (2011), Leray (1953), Chazarain (1974), Flaschka and Strang (1971),
-Colombini, De Giorgi and Spagnolo (1979), Colombini and Spagnolo (1982), Kato (1970, 1973), Pazy
-(1983) and Evans (2010). They are cited by chapter or article.
+Colombini, De Giorgi and Spagnolo (1979), Colombini and Spagnolo (1982), Colombini, Jannelli and
+Spagnolo (1983), Kato (1970, 1973), Pazy (1983) and Evans (2010). They are cited by chapter or
+article.
 
 ## Conventions
 
@@ -704,7 +705,7 @@ real eigenvalues. Prove (Kreiss 1962; Benzoni-Gavage and Serre, Chapter 1):
 - **Weak hyperbolicity loses derivatives.** A weakly hyperbolic system with `B = 0` satisfies
   `‖e^{iA(ξ)}‖ ≤ C(1 + |ξ|)^{N−1}`, so it is well-posed from `H^{s+N−1}` to `Hˢ` for every real `s`.
   If some `A(ξ₀)` has a Jordan block of size `r ≥ 2`, there is a `B` for which Petrowsky's condition
-  of §4.3 fails, so that the Cauchy problem with this `B` is not `C^∞` well-posed.
+  of §4.3 fails, and with it statement (c) of §4.3: no `H^{s′}` norm of the data bounds `‖u(t)‖_s`.
 
 Route for the last statement: the bound is §4.3's Schur estimate with `α = 0`. For the
 counterexample, take a Jordan chain `e₁, …, e_r` of `iA(ξ₀)` at `iλ` and let `B` map `e₁` to `e_r`
@@ -806,8 +807,15 @@ ComplexKahlerGeometry §5.4. Let `J_ε u = φ_ε ⋆ u` be the Friedrichs mollif
 CompressibleEulerEquations §4.4, the Fourier multiplier `φ̂(εD)`. That section's Friedrichs lemma
 on `ℝⁿ`, applied through `V ≅ ℝ^{2N}` (an orthonormal basis) to the real matrix of `a` and the real
 vector `u`, gives
-`‖[J_ε, a∂ⱼ]u‖₀ ≤ C‖u‖₀` for every `ε > 0` and `[J_ε, a∂ⱼ]u → 0` in `L²` as `ε → 0`. Prove
-(Benzoni-Gavage and Serre, Chapter 2; Taylor II, Chapter 7), for `a ∈ C_b^∞(ℝⁿ, V →L[ℂ] V)`:
+`‖[J_ε, a∂ⱼ]u‖₀ ≤ C‖u‖₀` for every `ε > 0` and `[J_ε, a∂ⱼ]u → 0` in `L²` as `ε → 0`. Tau Ceti
+has the case of a scalar Schwartz coefficient `ψ` on `Hˢ` at every real order: for `J_ε = θ(εD)`
+with `θ` a Schwartz function such as `φ̂`, `[J_ε, ψ]` maps `Hˢ` to `H^{s+1}` uniformly for
+`|ε| ≤ 1`, and so does `[J_ε, ψ∂^m]` from `Hˢ` to `H^{s−|m|+1}`
+(`TemperedDistribution.exists_besselPotential_smulLeftCLM_fourierMultiplierCLM_sub_eq_and_norm_le`
+and its `iteratedLineDerivOp` form), and for `θ(0) = 1` the `J_ε` are bounded on `Hˢ` uniformly in
+`ε` and tend strongly to the identity
+(`TemperedDistribution.exists_besselPotential_fourierMultiplierCLM_eq_and_norm_le_and_tendsto`).
+Prove (Benzoni-Gavage and Serre, Chapter 2; Taylor II, Chapter 7), for `a ∈ C_b^∞(ℝⁿ, V →L[ℂ] V)`:
 
 - **Commutators with `Λ^s`.** For every real `s`, `‖[Λ^s, a]u‖₀ ≤ C‖u‖_{s−1}` and
   `‖[Λ^s, a∂ⱼ]u‖₀ ≤ C‖u‖_s`.
@@ -823,7 +831,7 @@ symbols `εξ ∂φ̂(εξ)` form a bounded family of order `0`, so the commutat
 bounded family of order `0`; the limit holds on `H^{s+1}`, which is dense.
 
 *Needs:* PseudodifferentialOperators §2.1, §4.1, §5.1; CompressibleEulerEquations §4.4; Tau Ceti
-`Symbol.quantizeUniformBesselPotentialSpace`.
+`Symbol.quantizeUniformBesselPotentialSpace` and the `Hˢ` Friedrichs lemma above.
 
 **Checks.**
 
@@ -1211,22 +1219,24 @@ PseudodifferentialOperators §4.1, near `ξ₀` where the other roots stay away 
 model, `−D_t² + iaD_x` has `B₀ = iaD_x` of order `1 > m − r = 0`, while `−D_t² + ibD_t` has
 `B₁ = ib` of order `0`.
 
-*Needs:* PseudodifferentialOperators §4.1.
+*Needs:* PseudodifferentialOperators §4.1; §4.2 (the first Check only).
 
 **Checks.**
 
 - For the model, the Fourier transform in `x` gives `v″ + iaξv = 0`, whose solutions are `e^{μt}`
-  with `μ² = −iaξ` and `|Re μ| = (|aξ|/2)^{1/2}`. Petrowsky's condition of §4.3 fails, so the Cauchy
-  problem is not `C^∞` well-posed.
+  with `μ² = −iaξ` and `|Re μ| = (|aξ|/2)^{1/2}`. The logarithmic bound of §4.2 fails (§4.2's first
+  Check for `a = 1`; scale `x` for other `a`), so by Gårding's theorem (§4.2) the Cauchy problem is
+  not `C^∞` well-posed.
 - `(∂ₜ − ∂ₓ)² + b∂ₓ` becomes `∂ₜ² + b∂_y` in the coordinates `(t, y = x + t)`, the model, so it
   violates the Levi condition unless `b = 0`.
 
 ### 10.2 Sufficiency
 
 Prove (Chazarain 1974): if `P` satisfies the Levi condition at every `λ_k`, the Cauchy problem is
-`C^∞` well-posed. More precisely, there is `ℓ ≥ 0` such that for every real `s`, data
-`u_j ∈ H^{s+m−1−j}` and `f` continuous into `Hˢ` there is exactly one solution with `D_t^ju`
-continuous into `H^{s+m−1−j−ℓ}`, `j < m`, bounded by the data.
+`C^∞` well-posed. More precisely, in a global form on `ℝⁿ` whose statement and route below are this
+roadmap's own, there is `ℓ ≥ 0` such that for every real `s`, data `u_j ∈ H^{s+m−1−j}` and `f`
+continuous into `Hˢ` there is exactly one solution with `D_t^ju` continuous into `H^{s+m−1−j−ℓ}`,
+`j < m`, bounded by the data.
 
 Route: the roots are separated, so the symbol calculus block-diagonalizes §9.1's first-order system
 modulo smoothing operators, one block of size `r_k` for each root. In each block the Levi condition
@@ -1289,19 +1299,20 @@ Route: the factorial bounds by Leibniz's rule and Cauchy's estimates; the cutoff
 formula; the Fourier bound by integrating by parts `N` times and optimizing over `N`, and conversely
 by `|ξ^αf̂| ≤ ‖∂^αf‖_{L¹}` read backward with Stirling's formula.
 
-*Needs:* Mathlib `expNegInvGlue`, `iteratedDeriv` and `Real.Gamma`.
+*Needs:* §10.1 (the Check only); Mathlib `expNegInvGlue`, `iteratedDeriv` and `Real.Gamma`.
 
 **Checks.**
 
 - §10.1's model `∂ₜ² + a∂ₓ`: `κ = 1/2`, so it is well-posed in `G^s` for `s < 2` and ill-posed for
   `s > 2`.
 
-### 11.2 The Colombini–De Giorgi–Spagnolo theorems
+### 11.2 Gevrey well-posedness for Hölder coefficients
 
 Consider `∂ₜ²u − a(t)∂ₓ²u = 0` on `[0, T] × ℝ`, whose Fourier transform in `x` is
-`v″ + a(t)ξ²v = 0`. Prove (Colombini, De Giorgi and Spagnolo 1979):
+`v″ + a(t)ξ²v = 0`. Prove (Colombini, Jannelli and Spagnolo 1983, in the degenerate cases;
+Colombini, De Giorgi and Spagnolo 1979, in the strictly hyperbolic cases):
 
-- **Degenerate case** (`cdgs_degenerate`). If `a ≥ 0` is Hölder of order `α ∈ (0, 1]`, then
+- **Degenerate case** (`cjs_degenerate`). If `a ≥ 0` is Hölder of order `α ∈ (0, 1]`, then
   `|v(t)| + |v′(t)| ≤ C(1 + |ξ|)e^{C|ξ|^{1/(1+α/2)}}(|v(0)| + |v′(0)|)`, and the Cauchy problem is
   well-posed in `G^s` for `s < 1 + α/2`.
 - **Strictly hyperbolic case** (`cdgs_strict`). If `a ≥ λ > 0` is Hölder of order `α ∈ (0, 1)`, the
@@ -1317,12 +1328,13 @@ Route: approximate energies. In the degenerate case put `a_ε = a ∗ ρ_ε + ε
 `a_ε = a ∗ ρ_ε ≥ λ`, `E′ ≤ C(ε^α|ξ| + ε^{α−1})E`, and `ε = |ξ|^{−1}`. §11.1 turns the bounds into
 Gevrey well-posedness.
 
-*Needs:* §11.1; Mathlib's Grönwall inequality and convolution `MeasureTheory.convolution`.
+*Needs:* §11.1; §7.2 (the second Check only); Mathlib's Grönwall inequality and convolution
+`MeasureTheory.convolution`.
 
 **Checks.**
 
 - As `α → 0` both exponents tend to `1`: growth `e^{C|ξ|}`, analytic well-posedness, which holds for
-  every bounded `a ≥ 0`.
+  every bounded `a ≥ 0` (Colombini, De Giorgi and Spagnolo 1979).
 - `a ≥ λ > 0` Lipschitz (`α = 1`): the energy `|v′|² + aξ²|v|²` with `ε = 0` gives
   `E′ ≤ (‖a′‖_∞/λ)E`, a bound independent of `ξ`, which is the one-dimensional case of §7.2.
 
@@ -1338,7 +1350,7 @@ the solution at `ξ = ξ_k` grows by a factor that beats every power of `ξ_k`. 
 `a` is chosen to make `a` smooth, with `a` and all its derivatives tending to `0` at the
 accumulation point.
 
-*Needs:* §11.2.
+*Needs:* §11.2; §7.1 (the first Check only).
 
 **Checks.**
 
@@ -1348,7 +1360,7 @@ accumulation point.
 
 ### Dependencies
 
-Mathlib's `expNegInvGlue`, convolution and Grönwall inequality.
+Mathlib's `expNegInvGlue`, convolution and Grönwall inequality. Checks only: §§7.1–7.2 and §10.1.
 
 ## Layer 12: evolution families
 
@@ -1612,14 +1624,15 @@ This roadmap owns:
 - the `Hˢ` theory of symmetrizable systems at every real order, with Friedrichs' commutator lemma at
   real order, duality and weak = strong (Layer 6); the energy identity, finite speed and classical
   solutions for smooth data are SymmetricHyperbolicSystems Layers 2 and 7, Friedrichs' lemma in
-  `L²` is CompressibleEulerEquations §4.4, and multiplication by `C_b^∞` matrices on `Hˢ` is
-  ComplexKahlerGeometry §5.4's, through PseudodifferentialOperators §5.1;
+  `L²` is CompressibleEulerEquations §4.4 and on `Hˢ` for scalar Schwartz coefficients Tau Ceti's,
+  and multiplication by `C_b^∞` matrices on `Hˢ` is ComplexKahlerGeometry §5.4's, through
+  PseudodifferentialOperators §5.1;
 - second-order equations with variable coefficients on `ℝⁿ` (Layer 7);
 - Gårding's inequality for matrix symbols with positive definite Hermitian part, symbolic
   symmetrizers, and strictly hyperbolic systems and equations of every order (Layers 8 and 9); the
   symbol calculus is PseudodifferentialOperators';
 - Levi conditions for characteristics of constant multiplicity (Layer 10);
-- Gevrey classes, the Colombini–De Giorgi–Spagnolo theorems and the Colombini–Spagnolo example
+- Gevrey classes, Gevrey well-posedness for Hölder coefficients and the Colombini–Spagnolo example
   (Layer 11);
 - stable families, Kato's theorem, and Duhamel's formula with uniqueness for evolution families with
   a backward derivative (Layer 12);
@@ -1728,6 +1741,10 @@ At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json
   inequality in integral form, used in §6.2.
 - `TauCeti.Symbol.besselPotential` (`Analysis/Pseudodifferential/Symbol/Frequency/Basic.lean`): the
   symbol `⟨ξ/2π⟩^s`, named in the Conventions to tell it apart from `Λ^s`.
+- `TemperedDistribution.exists_besselPotential_smulLeftCLM_fourierMultiplierCLM_sub_eq_and_norm_le`
+  and `TemperedDistribution.exists_besselPotential_fourierMultiplierCLM_eq_and_norm_le_and_tendsto`
+  (`Analysis/Sobolev/BesselPotential/Friedrichs.lean`): Friedrichs' lemma on `Hˢ` at every real
+  order for scalar Schwartz coefficients, the case of §6.1 that the library has, used in §6.1.
 - `TauCeti.Semigroups.StronglyContinuousSemigroup` (`Analysis/Semigroups/Basic.lean`),
   `TauCeti.Semigroups.StronglyContinuousSemigroup.HasGrowthBound`
   (`Analysis/Semigroups/GrowthBound.lean`) and
@@ -1793,6 +1810,9 @@ At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json
   Fourier* 24 (1974).
 - F. Colombini, E. De Giorgi and S. Spagnolo, Sur les équations hyperboliques avec des coefficients
   qui ne dépendent que du temps, *Ann. Scuola Norm. Sup. Pisa Cl. Sci.* (4) 6 (1979).
+- F. Colombini, E. Jannelli and S. Spagnolo, Well-posedness in the Gevrey classes of the Cauchy
+  problem for a non-strictly hyperbolic equation with coefficients depending on time, *Ann. Scuola
+  Norm. Sup. Pisa Cl. Sci.* (4) 10 (1983).
 - F. Colombini and S. Spagnolo, An example of a weakly hyperbolic Cauchy problem not well posed in
   `C^∞`, *Acta Math.* 148 (1982).
 - L. C. Evans, *Partial Differential Equations*, 2nd ed., American Mathematical Society, 2010.
