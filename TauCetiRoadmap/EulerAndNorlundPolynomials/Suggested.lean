@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.RingTheory.PowerSeries.Log
+import TauCeti.RingTheory.PowerSeries.Binomial
 
 /-!
 # Euler and Nörlund polynomials: suggested statements
@@ -33,9 +33,8 @@ the owned definitions (monicity, derivative, translation, reflection, alternatin
 Sheffer property, the facts on the powers of the two series, the special orders, the difference
 equations in the order).
 
-Nine statements are proved here, without `sorry`; they are API of the owned definitions and
-sanity checks of them, not targets: the two lemmas `bernoulliFun_ratCast` and
-`bernoulli_eval_inv_two` at the head of Layer 3, short compositions of Mathlib lemmas; and seven
+Seven statements are proved here, without `sorry`; they are API of the owned definitions and
+sanity checks of them, targets whose proofs are given, to be moved as they stand: the seven
 statements that unfold the definitions of the polynomials of order `a`,
 `higherOrderBernoulli_generating_function`, `higherOrderBernoulli_one`,
 `higherOrderBernoulli_zero`, `derivative_higherOrderBernoulli`,
@@ -55,8 +54,8 @@ negative argument); the
 factorization of `E₅` (1.5, a polynomial identity); the recurrences of the Euler numbers (2.1,
 coefficient forms of `eulerPowerSeries_mul_exp_add_exp_neg`); the second forms through Bernoulli
 polynomials (3.1, `euler_eq_bernoulli` with Raabe's formula at `m = 2`, Mathlib's
-`bernoulliFun_mul` transferred by `bernoulliFun_ratCast` and `Polynomial.eq_of_infinite_eval_eq`,
-and `Polynomial.bernoulli_def`); the
+`bernoulliFun_mul` transferred by Tau Ceti's `TauCeti.bernoulliFun_ratCast` and
+`Polynomial.eq_of_infinite_eval_eq`, and `Polynomial.bernoulli_def`); the
 vanishing of `E_{2n}(0)`, the Genocchi and tangent numbers and the odd-index value
 `B_{2n+1}(1/4)` (3.2, one-step corollaries of `euler_eval_zero` and `bernoulli_eval_inv_four`);
 `B_{2n}` through the Euler numbers (3.3, `euler_eq_sum_eulerNumber` at `0` with
@@ -67,19 +66,30 @@ numbers of order `2` (6.2, `higherOrderEuler_generating_function` at `x = 1`).
 Conventions (README, Conventions). Bernoulli numbers and polynomials are Mathlib's, with
 `B₁ = -1/2`. The Euler polynomials `Polynomial.euler n : ℚ[X]` are defined here by the recurrence
 of DLMF 24.5.2; the signed Euler numbers are `eulerNumber n : ℤ`. Formal powers `F ^ a` of a series
-with constant coefficient `1` are `PowerSeries.powOf F a = exp (a log F)`. Stirling numbers are
-Mathlib's `Nat.stirlingFirst` (unsigned) and `Nat.stirlingSecond`. Identities of generating
-functions are stated in product form, without division.
+with constant coefficient `1` are Tau Ceti's `PowerSeries.binomialPow F a`, with the exponent `a`
+in the coefficient ring `K`, which carries a `BinomialRing` structure (every commutative
+`ℚ`-algebra has one, Mathlib's instance for a `ℚ≥0`-module through Tau Ceti's
+`TauCeti.moduleNNRat`); over a `ℚ`-algebra this power is `exp (a log F)`
+(`PowerSeries.subst_exp_smul_logOf`). Stirling numbers are Mathlib's
+`Nat.stirlingFirst` (unsigned) and `Nat.stirlingSecond`. Identities of generating functions are
+stated in product form, without division.
+
+Mathlib and Tau Ceti declarations that the README names and that no statement of this file uses
+are pinned by a `#check` at the end of the layer that names them when their module is imported;
+the Tau Ceti declarations of modules that no statement uses are named in the docstrings of the
+statements whose routes use them: `TauCeti.bernoulliFun_ratCast`
+(`TauCeti/NumberTheory/ZetaValues.lean`), `TauCeti.bernoulli_eval_inv_two`
+(`TauCeti/NumberTheory/Bernoulli/Polynomials.lean`), and
+`TauCeti.pow_eq_sum_stirlingSecond_mul_descPochhammer_eval` and
+`TauCeti.fwdDiff_descPochhammer_succ_eval` (`TauCeti/RingTheory/Polynomial/Pochhammer.lean`).
 
 The definitions of other roadmaps that the statements need are local copies, each in a section
 labelled with its owner and section: the zigzag and signed Euler numbers of
-ClassicalArithmeticCompletion §2.4 (written from its prose definition), `IsOrthogonalityMeasure`,
-`pairing`, `IsOrthogonal` and `IsSheffer` of SpecialFunctionsOrthogonalPolynomialsGeneral §§2.1,
-2.3 and 10.3 (verbatim), and the formal power `powOf` of FormalLagrangeInversion §1.1 (verbatim).
-The definitions owned here have real bodies and do not depend on `sorry`. Section numbers in
-docstrings are those of the README. Each layer ends with a `#check` of the supplier declarations
-that the README names in that layer and that no statement of this file uses. In Tau Ceti the
-definitions and theorems live in the namespace `TauCeti`; here they live in
+ClassicalArithmeticCompletion §2.4 (written from its prose definition), and
+`IsOrthogonalityMeasure`, `pairing`, `IsOrthogonal` and `IsSheffer` of
+SpecialFunctionsOrthogonalPolynomialsGeneral §§2.1, 2.3 and 10.3 (verbatim). The definitions owned
+here have real bodies and do not depend on `sorry`. Section numbers in docstrings are those of the
+README. In Tau Ceti the definitions and theorems live in the namespace `TauCeti`; here they live in
 `TauCetiRoadmap.EulerAndNorlundPolynomials`.
 -/
 
@@ -144,27 +154,6 @@ def IsSheffer {R : Type*} [CommRing R] [Algebra ℚ R] (p : ℕ → R[X]) (f u :
         (PowerSeries.exp R[X]).subst (PowerSeries.C (X : R[X]) * PowerSeries.map Polynomial.C u)
 
 end SpecialFunctionsOrthogonalPolynomialsGeneral
-
-/-! ## Local copy: FormalLagrangeInversion §1.1 -/
-
-namespace PowerSeries
-
-open _root_.PowerSeries
-
-section Powers
-
-variable {A : Type*} [CommRing A] [Algebra ℚ A]
-
-/-- Verbatim copy of FormalLagrangeInversion §1.1: the formal power `f ^ a = exp (a log f)` of a
-series `f` with constant coefficient `1`, for an exponent `a` in the coefficient ring. For
-`constantCoeff f ≠ 1` it is the substitution of a series whose constant coefficient need not
-vanish, a junk value that no theorem uses. -/
-def powOf (f : A⟦X⟧) (a : A) : A⟦X⟧ :=
-  (exp A).subst (a • logOf f)
-
-end Powers
-
-end PowerSeries
 
 /-! ## Layer 1: Euler polynomials -/
 
@@ -310,24 +299,6 @@ theorem sum_choose_mul_eulerNumber_mul_eulerNumber (n : ℕ) :
 
 /-! ## Layer 3: Euler and Bernoulli polynomials -/
 
-/-- Layer 3 API (proved, not a target): Mathlib's real Bernoulli function at a rational point is the
-rational value of the Bernoulli polynomial. -/
-theorem bernoulliFun_ratCast (k : ℕ) (x : ℚ) :
-    bernoulliFun k (x : ℝ) = (((_root_.Polynomial.bernoulli k).eval x : ℚ) : ℝ) := by
-  rw [bernoulliFun, _root_.Polynomial.eval_map]
-  exact _root_.Polynomial.eval₂_at_apply (algebraMap ℚ ℝ) x
-
-/-- Layer 3 API (proved, not a target): `Bₙ(1/2) = (2/2ⁿ - 1) Bₙ` over `ℚ`, Mathlib's
-`bernoulliFun_eval_half` transferred by `bernoulliFun_ratCast`. -/
-theorem bernoulli_eval_inv_two (k : ℕ) :
-    (_root_.Polynomial.bernoulli k).eval 2⁻¹ = (2 / (2 : ℚ) ^ k - 1) * bernoulli k := by
-  have h := bernoulliFun_eval_half k
-  rw [show (2⁻¹ : ℝ) = ((2⁻¹ : ℚ) : ℝ) by push_cast; rfl, bernoulliFun_ratCast] at h
-  apply Rat.cast_injective (α := ℝ)
-  rw [h]
-  push_cast
-  ring
-
 /-! ### 3.1 Euler polynomials as differences of Bernoulli polynomials -/
 
 /-- 3.1 `Eₙ(x) = 2^{n+1}/(n+1) (B_{n+1}((x+1)/2) - B_{n+1}(x/2))` (DLMF 24.4.23 with `n + 1` in
@@ -351,13 +322,15 @@ theorem euler_comp_mul_of_even (n : ℕ) {m : ℕ} (hm : Even m) (hm0 : m ≠ 0)
 
 /-! ### 3.2 Values at `0` and at `1/4` -/
 
-/-- 3.2 `Eₙ(0) = -2 (2^{n+1} - 1) B_{n+1}/(n+1)`, with `B₁ = -1/2` (DLMF 24.4.26). -/
+/-- 3.2 `Eₙ(0) = -2 (2^{n+1} - 1) B_{n+1}/(n+1)`, with `B₁ = -1/2` (DLMF 24.4.26). Route:
+`euler_eq_bernoulli` at `0` with Tau Ceti's midpoint value `TauCeti.bernoulli_eval_inv_two`. -/
 theorem euler_eval_zero (n : ℕ) :
     (euler n).eval 0 = -2 * (2 ^ (n + 1) - 1) / (n + 1) * bernoulli (n + 1) := by
   sorry
 
 /-- 3.2 `B_n(1/4) = -((2ⁿ - 2) B_n + n E_{n-1})/4ⁿ` (DLMF 24.4.31 for `n ≥ 1`; at `n = 0` both
-sides are `1`). -/
+sides are `1`). Route: Mathlib's Raabe formula `bernoulliFun_mul` at `m = 2`, transferred to `ℚ` by
+Tau Ceti's `TauCeti.bernoulliFun_ratCast`, with `euler_eq_bernoulli` at `1/2`. -/
 theorem bernoulli_eval_inv_four (n : ℕ) :
     (_root_.Polynomial.bernoulli n).eval 4⁻¹ =
       -((2 ^ n - 2) * bernoulli n + n * eulerNumber (n - 1)) / 4 ^ n := by
@@ -443,19 +416,19 @@ theorem isEquivalent_eulerNumber_two_mul :
 
 section HigherOrder
 
-variable (K : Type*) [CommRing K] [Algebra ℚ K]
+variable (K : Type*) [CommRing K] [Algebra ℚ K] [BinomialRing K]
 
 /-- 5.1 `X F^{-1} = eᵗ - 1`, that is `F^{-1} = (eᵗ - 1)/t`. -/
-theorem X_mul_powOf_bernoulliPowerSeries_neg_one :
-    PowerSeries.X * PowerSeries.powOf (bernoulliPowerSeries K) (-1) =
+theorem X_mul_binomialPow_bernoulliPowerSeries_neg_one :
+    PowerSeries.X * PowerSeries.binomialPow (bernoulliPowerSeries K) (-1 : K) =
       PowerSeries.exp K - 1 := by
   sorry
 
 /-- 5.1 `F(-t)^a = e^{at} F(t)^a`. -/
-theorem rescale_neg_one_powOf_bernoulliPowerSeries (a : K) :
-    PowerSeries.rescale (-1) (PowerSeries.powOf (bernoulliPowerSeries K) a) =
+theorem rescale_neg_one_binomialPow_bernoulliPowerSeries (a : K) :
+    PowerSeries.rescale (-1) (PowerSeries.binomialPow (bernoulliPowerSeries K) a) =
       PowerSeries.rescale a (PowerSeries.exp K) *
-        PowerSeries.powOf (bernoulliPowerSeries K) a := by
+        PowerSeries.binomialPow (bernoulliPowerSeries K) a := by
   sorry
 
 /-! ### 5.2 The Bernoulli polynomials of order `a` -/
@@ -464,17 +437,17 @@ theorem rescale_neg_one_powOf_bernoulliPowerSeries (a : K) :
 `B_n^{(a)}(x) = ∑_k (n choose k) B_k^{(a)} x^{n-k}` with `B_k^{(a)} = k! [t^k] F^a`. -/
 def higherOrderBernoulli (a : K) (n : ℕ) : Polynomial K :=
   ∑ k ∈ range (n + 1), _root_.Polynomial.C (((n.choose k * k ! : ℕ) : K) *
-    PowerSeries.coeff k (PowerSeries.powOf (bernoulliPowerSeries K) a)) *
+    PowerSeries.coeff k (PowerSeries.binomialPow (bernoulliPowerSeries K) a)) *
       _root_.Polynomial.X ^ (n - k)
 
 variable {K}
 
-/-- 5.2 (proved, not a target: the definition multiplied out)
+/-- 5.2 (proof given: the definition multiplied out)
 `(t/(eᵗ - 1))^a e^{xt} = ∑ B_n^{(a)}(x) tⁿ/n!` (Roman, §4.2.2, p. 94; DLMF 24.16.1 for integer
 order). -/
 theorem higherOrderBernoulli_generating_function (a x : K) :
     PowerSeries.mk (fun n => algebraMap ℚ K (1 / n !) * (higherOrderBernoulli K a n).eval x) =
-      PowerSeries.powOf (bernoulliPowerSeries K) a *
+      PowerSeries.binomialPow (bernoulliPowerSeries K) a *
         PowerSeries.rescale x (PowerSeries.exp K) := by
   ext n
   rw [PowerSeries.coeff_mk, PowerSeries.coeff_mul, higherOrderBernoulli,
@@ -495,13 +468,12 @@ theorem higherOrderBernoulli_generating_function (a x : K) :
   rw [← h]
   ring
 
-/-- 5.2 (proved, not a target) `B_n^{(1)}(x) = B_n(x)`, from `F¹ = F`, which is Tau Ceti's
-`PowerSeries.subst_exp_logOf`. -/
+/-- 5.2 (proof given) `B_n^{(1)}(x) = B_n(x)`, from `F¹ = F`, which is Tau Ceti's
+`PowerSeries.binomialPow_one`. -/
 theorem higherOrderBernoulli_one (n : ℕ) :
     higherOrderBernoulli K 1 n = (_root_.Polynomial.bernoulli n).map (algebraMap ℚ K) := by
-  have h : PowerSeries.powOf (bernoulliPowerSeries K) 1 = bernoulliPowerSeries K := by
-    simpa [PowerSeries.powOf] using
-      PowerSeries.subst_exp_logOf (f := bernoulliPowerSeries K) (by simp [bernoulliPowerSeries])
+  have h : PowerSeries.binomialPow (bernoulliPowerSeries K) (1 : K) = bernoulliPowerSeries K :=
+    PowerSeries.binomialPow_one (by simp [bernoulliPowerSeries])
   rw [higherOrderBernoulli, h, _root_.Polynomial.bernoulli, _root_.Polynomial.map_sum]
   refine Finset.sum_congr rfl fun k _ => ?_
   rw [_root_.Polynomial.map_monomial, ← _root_.Polynomial.C_mul_X_pow_eq_monomial]
@@ -511,14 +483,13 @@ theorem higherOrderBernoulli_one (n : ℕ) :
   push_cast
   field_simp
 
-/-- 5.2 (proved, not a target) `B_n^{(0)}(x) = xⁿ`. -/
+/-- 5.2 (proof given) `B_n^{(0)}(x) = xⁿ`, from Tau Ceti's `PowerSeries.binomialPow_zero`. -/
 theorem higherOrderBernoulli_zero (n : ℕ) :
     higherOrderBernoulli K 0 n = _root_.Polynomial.X ^ n := by
   rw [higherOrderBernoulli, Finset.sum_eq_single 0] <;>
-    simp +contextual [PowerSeries.powOf, PowerSeries.subst_zero_eq_C_constantCoeff,
-      PowerSeries.coeff_one]
+    simp +contextual [PowerSeries.binomialPow_zero, PowerSeries.coeff_one]
 
-/-- 5.2 (proved, not a target: termwise from the definition) `(B_n^{(a)})' = n B_{n-1}^{(a)}`
+/-- 5.2 (proof given: termwise from the definition) `(B_n^{(a)})' = n B_{n-1}^{(a)}`
 (Roman, §4.2.2, (4.2.4), p. 94). -/
 theorem derivative_higherOrderBernoulli (a : K) (n : ℕ) :
     _root_.Polynomial.derivative (higherOrderBernoulli K a n) =
@@ -593,7 +564,8 @@ theorem higherOrderBernoulli_natCast_succ_self (n : ℕ) :
 def norlundPolynomial (n : ℕ) : Polynomial ℚ :=
   (n ! : Polynomial ℚ) *
     PowerSeries.coeff n
-      (PowerSeries.powOf (bernoulliPowerSeries (Polynomial ℚ)) _root_.Polynomial.X)
+      (PowerSeries.binomialPow (bernoulliPowerSeries (Polynomial ℚ))
+        (_root_.Polynomial.X : Polynomial ℚ))
 
 /-- 5.3 `B_n^{(a)}(0)` is the Nörlund polynomial evaluated at the order `a`. -/
 theorem aeval_norlundPolynomial (a : K) (n : ℕ) :
@@ -632,9 +604,14 @@ theorem harmonic_eq_higherOrderBernoulli {n : ℕ} (hn : n ≠ 0) :
 #check @PowerSeries.exp_mul_exp_eq_exp_add
 #check @descPochhammer_succ_right
 #check @descPochhammer_succ_left
-#check @PowerSeries.map_exp
-#check @PowerSeries.map_log
-#check @PowerSeries.map_subst
+#check @PowerSeries.subst_exp_smul_logOf
+#check @PowerSeries.binomialPow_add
+#check @PowerSeries.binomialPow_neg_mul
+#check @PowerSeries.binomialPow_neg_natCast
+#check @PowerSeries.binomialPow_mul
+#check @PowerSeries.mul_derivative_binomialPow
+#check @PowerSeries.rescale_binomialPow
+#check @PowerSeries.map_binomialPow
 
 /-! ## Layer 6: Euler polynomials of order `a` -/
 
@@ -651,15 +628,15 @@ theorem eulerZeroPowerSeries_mul_exp_add_one :
   sorry
 
 /-- 6.1 `G^{-1} = (eᵗ + 1)/2`, in the form `2 G^{-1} = eᵗ + 1`. -/
-theorem two_mul_powOf_eulerZeroPowerSeries_neg_one :
-    2 * PowerSeries.powOf (eulerZeroPowerSeries K) (-1) = PowerSeries.exp K + 1 := by
+theorem two_mul_binomialPow_eulerZeroPowerSeries_neg_one :
+    2 * PowerSeries.binomialPow (eulerZeroPowerSeries K) (-1 : K) = PowerSeries.exp K + 1 := by
   sorry
 
 /-- 6.1 `G(-t)^a = e^{at} G(t)^a`. -/
-theorem rescale_neg_one_powOf_eulerZeroPowerSeries (a : K) :
-    PowerSeries.rescale (-1) (PowerSeries.powOf (eulerZeroPowerSeries K) a) =
+theorem rescale_neg_one_binomialPow_eulerZeroPowerSeries (a : K) :
+    PowerSeries.rescale (-1) (PowerSeries.binomialPow (eulerZeroPowerSeries K) a) =
       PowerSeries.rescale a (PowerSeries.exp K) *
-        PowerSeries.powOf (eulerZeroPowerSeries K) a := by
+        PowerSeries.binomialPow (eulerZeroPowerSeries K) a := by
   sorry
 
 /-! ### 6.2 The Euler polynomials of order `a` -/
@@ -669,15 +646,15 @@ variable (K) in
 `E_n^{(a)}(x) = ∑_k (n choose k) E_k^{(a)}(0) x^{n-k}` with `E_k^{(a)}(0) = k! [t^k] G^a`. -/
 def higherOrderEuler (a : K) (n : ℕ) : Polynomial K :=
   ∑ k ∈ range (n + 1), _root_.Polynomial.C (((n.choose k * k ! : ℕ) : K) *
-    PowerSeries.coeff k (PowerSeries.powOf (eulerZeroPowerSeries K) a)) *
+    PowerSeries.coeff k (PowerSeries.binomialPow (eulerZeroPowerSeries K) a)) *
       _root_.Polynomial.X ^ (n - k)
 
-/-- 6.2 (proved, not a target: the definition multiplied out)
+/-- 6.2 (proof given: the definition multiplied out)
 `(2/(eᵗ + 1))^a e^{xt} = ∑ E_n^{(a)}(x) tⁿ/n!` (Roman, §4.2.3, p. 102; DLMF 24.16.2 for integer
 order). -/
 theorem higherOrderEuler_generating_function (a x : K) :
     PowerSeries.mk (fun n => algebraMap ℚ K (1 / n !) * (higherOrderEuler K a n).eval x) =
-      PowerSeries.powOf (eulerZeroPowerSeries K) a *
+      PowerSeries.binomialPow (eulerZeroPowerSeries K) a *
         PowerSeries.rescale x (PowerSeries.exp K) := by
   ext n
   rw [PowerSeries.coeff_mk, PowerSeries.coeff_mul, higherOrderEuler,
@@ -703,12 +680,11 @@ theorem higherOrderEuler_one (n : ℕ) :
     higherOrderEuler K 1 n = (euler n).map (algebraMap ℚ K) := by
   sorry
 
-/-- 6.2 (proved, not a target) `E_n^{(0)}(x) = xⁿ`. -/
+/-- 6.2 (proof given) `E_n^{(0)}(x) = xⁿ`, from Tau Ceti's `PowerSeries.binomialPow_zero`. -/
 theorem higherOrderEuler_zero (n : ℕ) :
     higherOrderEuler K 0 n = _root_.Polynomial.X ^ n := by
   rw [higherOrderEuler, Finset.sum_eq_single 0] <;>
-    simp +contextual [PowerSeries.powOf, PowerSeries.subst_zero_eq_C_constantCoeff,
-      PowerSeries.coeff_one]
+    simp +contextual [PowerSeries.binomialPow_zero, PowerSeries.coeff_one]
 
 /-- 6.2 `E_n^{(-1)}(x) = (xⁿ + (x + 1)ⁿ)/2`, in the form `2 E_n^{(-1)} = xⁿ + (x + 1)ⁿ`. -/
 theorem two_mul_higherOrderEuler_neg_one (n : ℕ) :
@@ -716,7 +692,7 @@ theorem two_mul_higherOrderEuler_neg_one (n : ℕ) :
       _root_.Polynomial.X ^ n + (_root_.Polynomial.X + 1) ^ n := by
   sorry
 
-/-- 6.2 (proved, not a target: termwise from the definition) `(E_n^{(a)})' = n E_{n-1}^{(a)}`
+/-- 6.2 (proof given: termwise from the definition) `(E_n^{(a)})' = n E_{n-1}^{(a)}`
 (Roman, §4.2.3, p. 103). -/
 theorem derivative_higherOrderEuler (a : K) (n : ℕ) :
     _root_.Polynomial.derivative (higherOrderEuler K a n) =
@@ -771,7 +747,9 @@ end HigherOrder
 /-! ## Layer 7: Bernoulli numbers and Stirling numbers -/
 
 /-- 7.1 `Bₙ = ∑_k (-1)^k k!/(k+1) S(n, k)`, with `B₁ = -1/2` (DLMF 24.15.6; Comtet, Chapter 5,
-Exercise 4). -/
+Exercise 4). Route: the umbral functional `L(xⁿ) = Bₙ` applied to Tau Ceti's
+`TauCeti.pow_eq_sum_stirlingSecond_mul_descPochhammer_eval` in the ring `ℚ[X]` at `X`, with the
+falling-factorial difference `TauCeti.fwdDiff_descPochhammer_succ_eval`. -/
 theorem bernoulli_eq_sum_stirlingSecond (n : ℕ) :
     bernoulli n = ∑ k ∈ range (n + 1),
       (-1) ^ k * (k ! : ℚ) / (k + 1) * Nat.stirlingSecond n k := by
@@ -792,7 +770,6 @@ theorem sum_stirlingFirst_mul_bernoulli (n : ℕ) :
   sorry
 
 #check @sum_bernoulli
-#check @Nat.pow_eq_sum_stirlingSecond_mul_descFactorial
 #check @ascPochhammer_succ_left
 #check @Polynomial.fwdDiff_iter_eq_zero_of_degree_lt
 #check @fwdDiff_iter_eq_sum_shift
