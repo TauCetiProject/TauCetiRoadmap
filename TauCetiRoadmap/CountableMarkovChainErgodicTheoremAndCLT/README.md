@@ -48,7 +48,9 @@ the central limit theorem from every initial law and the autocovariance formula 
   state). These are the conventions of Tau Ceti's Markov chain files.
 - **Path laws.** `P_ν = markovChainLaw ν κ` is Tau Ceti's law of the chain on `ℕ → S` started from
   a probability `ν`, with coordinates `X_k(w) = w k`, and `P_y = P_{δ_y}`, with expectation `E_y`.
-  `(P h)(y) = ∫ h ∂(κ y)`.
+  `(P h)(y) = ∫ h ∂(κ y)`. For a nonnegative quantity `Z`, `E⁺_y Z = ∫⁻ Z dP_y` is the lower
+  (Lebesgue) integral, with values in `[0, ∞]`; the routes use it wherever finiteness is still to
+  be shown, and it equals `E_y Z` once it is finite. The same holds for `∫⁻ h ∂(κ y)`.
 - **Times.** `H_x = hittingAfter (fun n w => w n) {x} 0` is the first entrance time (it is `0` on
   paths started at `x`) and `T_x⁺ = hittingAfter (fun n w => w n) {x} 1` is the first return
   time, both with values in `WithTop ℕ`. The chain is recurrent at `x`
@@ -61,8 +63,8 @@ the central limit theorem from every initial law and the autocovariance formula 
   `σ²_x(f) = regenerativeVariance κ π f x = π{x} · E_x (cycleSum x f̄)²`, a real number.
 - **The moment hypothesis.** `(M_x)` is `MemLp (cycleSum x |f̄|) 2 P_x`, that is
   `E_x (Σ_{k<T_x⁺} |f̄(X_k)|)² < ∞`. It forces `f` to be `π`-integrable: otherwise `E_π f` is the
-  junk value `0`, and `(M_x)` bounds `E_x Σ_{k<T_x⁺} |f(X_k)|`, which is `∫ |f| dπ / π{x}` by the
-  cycle formula of 1.1, so `∫ |f| dπ` would be finite. For the same reason `f` is square
+  junk value `0`, and `(M_x)` bounds `E⁺_x Σ_{k<T_x⁺} |f(X_k)|`, which is `∫⁻ |f| dπ / π{x}` by
+  the cycle formula of 1.1, so `∫⁻ |f| dπ` would be finite. For the same reason `f` is square
   integrable for `π`.
 - **Junk values.** Real division by `0` is `0`, Bochner integrals of non-integrable functions are
   `0`, and in `ℝ≥0∞` the product `⊤ · 0` is `0`. Each statement carries the hypotheses that keep
@@ -97,16 +99,22 @@ Route.
   `0 < μ{x} < ∞`: if `μ{x} = ∞`, then `μ{y} ≥ μ{x} P^m(x, {y}) = ∞` for every `y`, where
   `P^m(x, {y}) > 0` by irreducibility, so the only `μ`-integrable function is `0`, against
   `∫ g dμ ≠ 0`; if `μ{x} = 0`, then `μ = 0 · λ_x = 0`, against the same hypothesis.
-- *The cycle formula.* By Tau Ceti's integral formula for `λ_x`, for `h ≥ 0`,
-  `E_x Σ_{k<T_x⁺} h(X_k) = ∫ h dλ_x = ∫ h dμ / μ{x}`, and the same holds for `μ`-integrable real
-  `h` by splitting `h = h⁺ − h⁻`.
+- *The cycle formula.* By Tau Ceti's integral formula for `λ_x`, for `h ≥ 0`, in `[0, ∞]`,
+  `E⁺_x Σ_{k<T_x⁺} h(X_k) = ∫⁻ h dλ_x = ∫⁻ h dμ / μ{x}`; for `μ`-integrable real `h` both sides
+  are finite for `|h|`, and splitting `h = h⁺ − h⁻` gives
+  `E_x Σ_{k<T_x⁺} h(X_k) = ∫ h dμ / μ{x}` with an integrable cycle sum.
 - *Excursions.* Under `P_x` the excursions between successive visits to `x` are independent and
   identically distributed (Tau Ceti), so the excursion sums `F_j` of `h` and `G_j` of `|h|` are
   i.i.d. with `E F_0 = ∫ h dμ / μ{x}` and `E G_0 < ∞`. By the strong law,
   `(1/N) Σ_{j<N} F_j → ∫ h dμ / μ{x}` and `(1/N) Σ_{j<N} G_j` converges, so `G_N/N → 0`.
-- *Assembling.* Under `P_ν`, `Σ_{k<n} h(X_k)` is the finite sum before `H_x`, plus the sum of
-  `F_j` over the `N_n − 1` excursions completed after `H_x` by time `n`, plus a part of the next
-  excursion of absolute value at most its `G_j`. Dividing by `N_n → ∞` gives
+- *Assembling.* Under `P_ν`, let `τ_0 = H_x < τ_1 < ⋯` be the visits to `x`, so that `N_n` is
+  the number of `τ_j < n`, and let the `j`-th excursion run over the times `τ_j ≤ k < τ_{j+1}`.
+  Then `Σ_{k<n} h(X_k)` is the sum over `k < min(H_x, n)`; plus, when `N_n ≥ 1`, the sum of the
+  `F_j` over the `N_n − 1` excursions with `τ_{j+1} < n`, that is, ending strictly before `n`;
+  plus the sum over `τ_{N_n−1} ≤ k < n`, a part of excursion `N_n − 1` (all of it when
+  `τ_{N_n} = n`) of absolute value at most `G_{N_n−1}`. For the path `x, y, x` and `n = 2`,
+  `N_2 = 1`, no excursion ends before time `2`, and the last part is the whole excursion
+  `x, y`. The first sum is eventually constant, and dividing by `N_n → ∞` gives
   `(1/N_n) Σ_{k<n} h(X_k) → ∫ h dμ / μ{x}` almost surely. Apply this to `f` and to `g`: since
   `∫ g dμ ≠ 0`, the denominators are nonzero for large `n`, and the ratio tends to
   `∫ f dμ / ∫ g dμ`.
@@ -172,8 +180,9 @@ every state has positive mass, and 1.1 applied to the real function `f` gives th
 - Irreducibility is needed: for the identity kernel on two states, the uniform law is invariant,
   and the averages of the indicator of the first state are `1` or `0` according to the starting
   state, not `1/2`.
-- A periodic chain: the exchange of two states, with `f` the indicator of the first, has averages
-  tending to `1/2`, although the law at time `n` does not converge.
+- A periodic chain: the exchange of two states started at the first state, with `f` the indicator
+  of the first, has averages tending to `1/2`, although the law at time `n`, the point mass at the
+  first state for even `n` and at the second for odd `n`, does not converge.
 
 ### Examples
 
@@ -183,8 +192,9 @@ counting measure.
 
 ### Dependencies
 
-Layer 1 uses Tau Ceti's path law, strong Markov property, recurrence, visits, excursions, cycle
-occupation measure and positive recurrence, and Mathlib's strong law and monotone convergence.
+§1.2 uses §1.1. Layer 1 uses Tau Ceti's path law, strong Markov property, recurrence, visits,
+excursions, cycle occupation measure and positive recurrence, and Mathlib's strong law and
+monotone convergence.
 
 ## Layer 2: the Poisson equation and the regenerative variance
 
@@ -201,13 +211,16 @@ Define `poissonSolution κ π f x = ĝ_x`, `ĝ_x(y) = E_y Σ_{k<H_x} f̄(X_k)`. 
 - `ĝ_x(y) − ∫ ĝ_x ∂(κ y) = f̄(y)`.
 
 Note `ĝ_x(x) = 0`. Route. By the cycle formula of 1.1 with `μ = π`,
-`E_x Σ_{k<T_x⁺} |f̄(X_k)| = ∫ |f̄| dπ / π{x} < ∞` and `E_x Σ_{k<T_x⁺} f̄(X_k) = 0`. Let
-`G(y) = E_y Σ_{k<H_x} |f̄(X_k)|`. For `y ≠ x`, `P_x(H_y < T_x⁺) > 0` (route of 1.1), and the strong
-Markov property at `H_y` on that event gives `E_x Σ_{k<T_x⁺} |f̄(X_k)| ≥ P_x(H_y < T_x⁺) · G(y)`,
-so `G(y) < ∞`; `G(x) = 0`. This is the first item. For the other two, condition on the first step
-(Markov property at time `1`). If `y ≠ x`, then `H_x = 1 + H_x ∘ shift` on `{X_0 = y}`, so
-`G(y) = |f̄(y)| + ∫ G ∂(κ y)` and `ĝ_x(y) = f̄(y) + ∫ ĝ_x ∂(κ y)`. If `y = x`, then
-`T_x⁺ = 1 + H_x ∘ shift`, so `∫ G ∂(κ x) ≤ E_x Σ_{k<T_x⁺} |f̄(X_k)| < ∞` and
+`E⁺_x Σ_{k<T_x⁺} |f̄(X_k)| = ∫⁻ |f̄| dπ / π{x} < ∞` and `E_x Σ_{k<T_x⁺} f̄(X_k) = 0`. Let
+`G(y) = E⁺_y Σ_{k<H_x} |f̄(X_k)|`, a lower integral with values in `[0, ∞]`. For `y ≠ x`,
+`P_x(H_y < T_x⁺) > 0` (route of 1.1), and the strong Markov property at `H_y` on that event gives
+`E⁺_x Σ_{k<T_x⁺} |f̄(X_k)| ≥ P_x(H_y < T_x⁺) · G(y)` in `[0, ∞]`, so `G(y) < ∞`; `G(x) = 0`. A
+finite lower integral of the absolute value makes the measurable entrance sum `P_y`-integrable:
+this is the first item. For the other two, condition on the first step (Markov property at time
+`1`). If `y ≠ x`, then `H_x = 1 + H_x ∘ shift` on `{X_0 = y}`, so `G(y) = |f̄(y)| + ∫⁻ G ∂(κ y)`
+in `[0, ∞]`, hence `∫⁻ G ∂(κ y) < ∞`; as `|ĝ_x| ≤ G`, `ĝ_x` is integrable for `κ y` and
+`ĝ_x(y) = f̄(y) + ∫ ĝ_x ∂(κ y)`. If `y = x`, then `T_x⁺ = 1 + H_x ∘ shift`, so
+`∫⁻ G ∂(κ x) ≤ E⁺_x Σ_{k<T_x⁺} |f̄(X_k)| < ∞` and
 `∫ ĝ_x ∂(κ x) = E_x Σ_{k<T_x⁺} f̄(X_k) − f̄(x) = −f̄(x)`, while `ĝ_x(x) = 0`. (Proved here.)
 
 *Needs:* 1.1 (the cycle formula and `P_x(H_y < T_x⁺) > 0`, in its route); Tau Ceti
@@ -271,9 +284,9 @@ by `X_0, …, X_k`, the state `X_k` is not `x` and `Σ_{k≤j<T} a_j` is the ent
 after time `k`; by the Markov property its conditional expectation is `ĝ_x(X_k)`. For `k = 0`,
 `Σ_{0<j<T} a_j` has conditional expectation `(P ĝ_x)(x) = ĝ_x(x) − f̄(x)` by 2.1. Hence
 `E_x (Σ_{k<T} a_k)² = E_x Σ_{k<T} (2 f̄ ĝ_x − f̄²)(X_k)`, the same conditioning applied to `|a_k|`
-showing `E_x Σ_{k<T} |f̄ ĝ_x|(X_k) ≤ E_x W²`. The cycle formula of 1.1 turns the right side into
-`(2 ∫ f̄ ĝ_x dπ − ∫ f̄² dπ)/π{x}`, which is the first equality. The second holds pointwise: by 2.1,
-`P ĝ_x = ĝ_x − f̄`, so `ĝ_x² − (P ĝ_x)² = f̄ (2 ĝ_x − f̄)`. (Proved here.)
+showing `E⁺_x Σ_{k<T} |f̄ ĝ_x|(X_k) ≤ E_x W² < ∞`. The cycle formula of 1.1 turns the right side
+of that equality into `(2 ∫ f̄ ĝ_x dπ − ∫ f̄² dπ)/π{x}`, which is the first equality. The second
+holds pointwise: by 2.1, `P ĝ_x = ĝ_x − f̄`, so `ĝ_x² − (P ĝ_x)² = f̄ (2 ĝ_x − f̄)`. (Proved here.)
 
 *Needs:* 1.1 (the cycle formula, in its route), 2.1; Tau Ceti
 `MeasureTheory.Measure.condExp_shift_iterate_markovChainLaw`.
@@ -316,7 +329,8 @@ positive probability is made before `T` with positive probability (at time `0` i
 
 *Needs:* 1.1 (route), 2.1, 2.3; Tau Ceti
 `MeasureTheory.Measure.condExp_shift_iterate_markovChainLaw`,
-`TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton`.
+`TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton`,
+`ProbabilityTheory.Kernel.Invariant.apply_singleton_pos`.
 
 **Checks.**
 
@@ -339,9 +353,9 @@ The two-state chain, with `ĝ` and `σ² = 42/125`; the success-run chain on `�
 
 ### Dependencies
 
-Layer 2 uses Layer 1 (its route: the cycle formula, reachability before the return), Tau Ceti's
-Markov and strong Markov properties, positive recurrence and visits, and Mathlib's martingale
-convergence theorem.
+§§2.1, 2.3 and 2.4 use §1.1 (its route: the cycle formula, reachability before the return); §2.3
+uses §2.1, and §2.4 uses §§2.1 and 2.3. Layer 2 uses Tau Ceti's Markov and strong Markov
+properties, positive recurrence and visits, and Mathlib's martingale convergence theorem.
 
 ## Layer 3: the central limit theorem
 
@@ -363,9 +377,12 @@ follow the first entrance `H_x`. By the strong Markov property at `H_x` (route o
 independence of excursions, they are i.i.d. with the laws of `Σ_{k<T_x⁺} f̄(X_k)` and `W` under
 `P_x`, so `E V_0 = 0` (cycle formula), `E V_0² = σ²_x(f)/π{x}` and `E W_0² < ∞`. Let
 `N_n = #{k < n : X_k = x}`; `N_n/n → π{x}` almost surely by Tau Ceti's occupation frequencies
-of an irreducible chain with an invariant probability. Then
-`S_n − n E_π f = A_n + Σ_{j < N_n − 1} V_j + R_n`, where `A_n`, the sum before `H_x`, is eventually
-constant, and `|R_n| ≤ max_{j<n} W_j`.
+of an irreducible chain with an invariant probability. As in the route of 1.1,
+`S_n − n E_π f = A_n + Σ_{j < N_n − 1} V_j + R_n` when `N_n ≥ 1`, where `A_n`, the sum of `f̄`
+over `k < min(H_x, n)`, is eventually constant, the `V_j` with `j < N_n − 1` are the excursions
+ending strictly before `n`, and `R_n`, the sum of `f̄` over the last visit to `x` before `n` and
+the times after it, is a part of excursion `N_n − 1`, possibly all of it, so that
+`|R_n| ≤ W_{N_n−1} ≤ max_{j<n} W_j`.
 
 - With `m_n = ⌊n π{x}⌋`, Mathlib's central limit theorem for the `V_j`, along `m_n → ∞`, and
   `m_n/n → π{x}` give `n^{-1/2} Σ_{j<m_n} V_j → N(0, σ²_x(f))` in law (if `σ²_x(f) = 0` the
@@ -384,7 +401,7 @@ constant, and `|R_n| ≤ max_{j<n} W_j`.
 
 Slutsky's lemma (Mathlib) assembles the three. (Proved here.)
 
-*Needs:* 1.1 (route); Tau Ceti
+*Needs:* 1.1 (route), 2.3; Tau Ceti
 `ProbabilityTheory.Kernel.Invariant.ae_tendsto_visitCount_div_markovChainLaw`,
 `TauCeti.Probability.iIndepFun_excursionProcess`,
 `TauCeti.Probability.map_excursionProcess_eq_excursionLaw`,
@@ -429,7 +446,8 @@ hence `L = 0`, `⟨f̄, ĝ_x⟩_π = γ_0 + s`, and the first form of 2.3 gives
 `σ²_x(f) = 2(γ_0 + s) − γ_0`. (Proved here.)
 
 *Needs:* 2.1, 2.2, 2.3; Tau Ceti `MeasureTheory.Measure.markovChainLaw_map_eval`,
-`MeasureTheory.Measure.condExp_shift_iterate_markovChainLaw`; Mathlib
+`MeasureTheory.Measure.condExp_shift_iterate_markovChainLaw`,
+`ProbabilityTheory.Kernel.Invariant.apply_singleton_pos`; Mathlib
 `ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection`.
 
 **Checks.**
@@ -455,9 +473,9 @@ closed form; the success-run chain on `ℕ`, with `σ² = p(1 − p)`.
 
 ### Dependencies
 
-Layer 3 uses Layers 1 and 2, Tau Ceti's occupation frequencies, strong Markov property and
-excursions, and Mathlib's central limit theorem, Slutsky lemma, maximal inequality and mean
-ergodic theorem.
+§3.1 uses §1.1 (its route) and §2.3; §3.2 uses §§2.1–2.3. Layer 3 uses Tau Ceti's occupation
+frequencies, strong Markov property and excursions, and Mathlib's central limit theorem, Slutsky
+lemma, maximal inequality and mean ergodic theorem.
 
 ## Downstream consumers
 
