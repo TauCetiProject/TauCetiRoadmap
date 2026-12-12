@@ -11,7 +11,7 @@ Adiprasito–Huh–Katz (AHK) theorems, including nonrealizable matroids.
 | --- | --- |
 | Matroids, flats, restriction/contraction, simplification and ranks | Mathlib Matroid API; MatroidOptimization §3.1 |
 | Submodular set functions and Lovász extension | MatroidOptimization §§4.1–4.4 |
-| Characteristic polynomial and broken-circuit counts | TuttePolynomialAndArrangements §§1.1, 1.5, 2.1–2.2 |
+| Tutte and characteristic polynomials, independent-set and broken-circuit counts | TuttePolynomialAndArrangements §§1.1, 1.5, 2.1–2.2 |
 | Integral Chow ring, order-filter rings, pullback/Gysin maps, flip decomposition and Poincaré duality | MatroidZetaFunctions §2.2 |
 | Maximal-flag normalization and order-filter degree maps | This roadmap §3.1, constructed before the Hodge forms |
 | Full-filter flag cones | MatroidZetaFunctions §1.1; quotient-lattice comparison and unimodularity are proved in §1.1 below |
