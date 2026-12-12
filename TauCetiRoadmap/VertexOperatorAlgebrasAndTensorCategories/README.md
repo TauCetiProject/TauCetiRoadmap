@@ -34,6 +34,11 @@ logarithmic products; Layers 8–9 prove analytic transport and braided coherenc
 Layer 10 constructs Huang's modular tensor category. Independent branches use
 their stated suppliers rather than waiting for the entire development.
 
+**Authorship and sources.** Jin-Cheng Guu (@jcguu95) selected the scope,
+continuing the sol 6.1-assisted roadmap project. Codex assisted drafting
+and source review. The mathematics comes from the cited public papers and
+textbooks; the Lean_VOA repositories below provide implementation material.
+
 ## Conventions
 
 - The main VOA theory is over ℂ. Generic field, Fock and PBW suppliers retain their own
@@ -80,41 +85,35 @@ native translation covariance. Supply extensionality and zero/negative-degree AP
 their forgetful maps and basic grading/translation/vacuum theory. State the precise
 specialization at each subsequent theorem.
 
-0.2a Prove the exact comparison with the maintained graded/CFT source structures
-on the canonical formal VA carrier of 0.1. Preserve the vacuum, every integer
-state product, translation, conformal vector, central charge and each actual
-grading submodule. The field dictionary is `mode(Y(u)) n = coeff(−n−1)(Y(u))`;
-prove compatibility with the canonical Laurent/field representation and the
-full all-state Jacobi identity, rather than comparing only homogeneous states.
-Construct mutually inverse structure maps where the hypotheses coincide and
-prove their compatibility with forgetful maps.
+0.2a On the canonical formal VA carrier of 0.1, prove the equivalence between
+conformal VOA data and an integer-graded conformal vertex algebra with finite-
+dimensional actual grading pieces, scalar L(0) action, all mode-degree laws
+and one uniform integer lower bound. Preserve the vacuum, every integer
+state product, translation, conformal vector, central charge and grading
+submodules. The CFT specialization adds V_n=0 for n<0 and V_0=ℂ1;
+nonzero vacuum is a separate hypothesis wherever needed.
 
-The source `GradedVertexOperatorAlgebra` has finite-dimensional integer pieces
-and a uniform integer lower bound. Its `VertexOperatorAlgebra` additionally
-has V_n=0 for n<0 and V_0=ℂ1; nonzero vacuum remains separate when required.
-Use the latter only for the CFT specialization. The source `NearVOA` has no
-finite-piece or uniform-lower-bound fields; recovering 0.1 from it requires
-both as explicit additional hypotheses. The source `VertexAlgebra` includes
-translation covariance but still retains integer grading and finite pieces.
-A bare `PreVertexAlgebra` lacks that covariance and cannot replace the
-canonical full vertex-algebra input. Its locality/creation data require the
-actual covariance/Jacobi comparison. Complex-weight super structures retain
-parity and their own lower-bound hypotheses and are not substitutions for
-this roadmap's integer-graded conformal VOA.
+Prove the field dictionary `mode(Y(u)) n=coeff(−n−1)(Y(u))`, its compatibility
+with the canonical Laurent/field representation and the full all-state Jacobi
+identity. The mutually inverse structure maps commute with the forgetful maps.
+A conformal field datum lacking finite pieces or a uniform lower bound needs
+both as explicit additional hypotheses; locality/creation data without
+translation covariance additionally need the full covariance/Jacobi comparison.
+Integer grading and finite pieces do not alone supply conformal data. Super
+or complex-weight analogues retain their own parity and grading hypotheses.
 
 *Needs:* 0.1–0.2; AffineLieAlgebras' canonical all-state formal VA and
-translation contracts; exact linear/field/grade comparison. These are
-comparison targets on existing carriers, not a second foundational library.
+translation contracts; exact linear/field/grade comparison.
 
 0.3 Supply actual grading for canonical Heisenberg/Fock and affine vacuum
 constructions, including zero spaces and degenerate forms. Conformal/Sugawara
 extensions state their noncritical-level, nonzero-level or nondegeneracy hypotheses;
 all-level grading does not assert an all-level conformal extension.
 
-0.3a Compare the maintained affine vacuum with the canonical A6.2 vacuum
-on the actual cyclic induced-module carrier. The source uses the κ-central
-extension with its central generator acting by k; the canonical kκ-extension
-has its central generator acting by 1. Construct mutually inverse maps
+0.3a Compare the cyclic affine induced vacuum for the κ-central extension
+with central generator acting by k and the canonical A6.2 vacuum for the
+kκ-extension with central generator acting by 1, on their actual induced
+module carriers. Construct mutually inverse maps
 preserving the vacuum and every loop mode, with common central term
 m k κ(x,y) δ_(m+n,0). Use the induced-module universal properties and PBW,
 not division by k or an invertible central-generator rescaling. Extend
@@ -122,12 +121,12 @@ polynomial loop actions to completed positive loops by smoothness, proving
 that each action on a fixed state is a finite sum and respects brackets.
 Preserve the internal grading, finite pieces, negative-degree vanishing and
 vacuum line. Compare all state fields and translation using A6.1's
-uniqueness wherever the source supplies a full reconstruction. The source
-Assembly route assumes k+h≠0; its conditional field map is not an all-level
-supplier. The canonical all-level reconstruction stays with A6.1–A6.2. Keep
+uniqueness wherever the source supplies a full reconstruction. The canonical all-level reconstruction stays with A6.1–A6.2; its
+comparison with a divided conformal field construction is restricted to
+k+h≠0. Keep
 k=0 and the zero Lie algebra in the underlying vacuum/grading comparison.
 
-For the conformal source branch, retain its finite-dimensional complex Lie
+For the conformal branch, fix a finite-dimensional complex Lie
 algebra, invariant form, finite basis with dual family, and explicit adjoint
 Casimir identity Σ_a [x_a,[x^a,x]]=2h x. Nondegeneracy alone does not supply
 that identity or identify h with a normalized dual Coxeter number. Under
@@ -152,25 +151,25 @@ polynomial oscillator model. For finite-dimensional complex H, a chosen
 basis b and any symmetric B, identify Sym(⊕_(n>0) H t^(−n)) with the polynomial
 ring on variables X(i,a), i≥0, deg X(i,a)=i+1, preserving the vacuum and each
 graded piece. Transport creation and contraction through the actual Gram
-matrix of B. The maintained HeisenbergN family has B=kδ, not an arbitrary
-partially degenerate form; identify its oscillators only under the explicit
-basis/form equality B(x,y)=kΣ_a b(x)_a b(y)_a. Prove all-mode and all-state
+matrix of B. The normalized scalar-Gram oscillator model has B=kδ; identify it
+with the general Fock carrier only under the explicit basis/form equality
+B(x,y)=kΣ_a b(x)_a b(y)_a, preserving partially degenerate forms elsewhere. Prove all-mode and all-state
 field comparison, and compare canonical translation with the polynomial
 derivation T(X(i,a))=(i+1)X(i+1,a), using current covariance and reconstruction
 uniqueness. This carrier/grading/translation comparison does not divide by k
 and includes k=0 and rank zero. General characteristic-zero and arbitrary
 symmetric-form constructions, including degenerate forms, remain A7.1's.
 
-For B=kδ and k≠0, identify the same conformal vector
+For B=kδ and k≠0, construct and identify the same conformal vector
 ω=(1/(2k))Σ_a h_a(−1)^2 1, central charge dim H, every Virasoro mode, L(0)
 and L(−1)=T. Over ℂ prove existence of a form-orthonormal basis for every
 nondegenerate B to reach the k=1 model, and prove compatibility with form
-isometries. The one-dimensional source requires an explicit
+isometries. The one-dimensional polynomial model uses an explicit
 ℕ×Fin 1≃ℕ reindexing. For H=0 the Fock space is ℂ with vacuum 1, not the
 zero vertex algebra; its conformal comparison is separate. For dim H>0,
 k=0 the divided candidate is zero and fails L(0) on a nonzero degree-one
-state. Retain the nonzero-k argument of the full maintained VOA constructor;
-current-only translation or all-level grading cannot replace it.
+state. The full conformal VOA structure requires this nonzero-k argument;
+current-only translation or all-level grading does not supply it.
 
 *Needs:* 0.2a–0.3; AffineLieAlgebras A6.1 and A7.1; canonical symmetric
 algebras, polynomial algebras, derivations, finite-dimensional form theory
@@ -180,12 +179,13 @@ are proof provenance; their source-to-canonical comparisons remain targets.
 
 0.3c Give the even positive-definite lattice example on the canonical
 IntegralLattices carrier. Use that roadmap's 0A–0B and 1A rationalization /
-restriction isometries to compare the source abstract finite free ℤ-module
+restriction isometries to compare the abstract finite free ℤ-module
 with its full embedded rational lattice. Preserve the integral bilinear form,
 evenness, positive definiteness and rank; the conformal charge shift is the
 half-norm B(α,α)/2, not the full norm. Build the same state carrier
 Fock(H)⊗ℂ ℂ_ε[L], H=L⊗ℂ, as a linear space with the actual cocycle-twisted
-charge operators; identify it with the source FockN(rank L)⊗ℂ(L→₀ℂ).
+charge operators; identify it with the polynomial rank-L Fock model tensored with the
+finitely supported complex charge functions on L.
 The untwisted group-algebra ring instance is not its twisted multiplication.
 Use a real Gram frame C with CᵀC=G, then complexification, to identify charge
 oscillators and their full commutator
@@ -196,17 +196,17 @@ construct the charge cochain t with
 and the corresponding oscillator/charge-state map; equality of the two
 chosen cocycles is not assumed.
 
-Transport charge-field locality, all-state reconstruction, translation,
+Prove charge-field locality, all-state reconstruction, translation,
 ω, every Virasoro mode and central charge rank L to the same canonical
 carrier. For degree n prove the actual direct-sum decomposition over charges
 α with B(α,α)/2≤n, whose α-summand is the oscillator piece of degree
 n−B(α,α)/2. Use IntegralLattices' 2A bounded-norm finiteness, after its exact
 rationalization comparison, for finite pieces and the vacuum line; the
-source LatticeFinite route is proof provenance, not a new lattice-finiteness
-owner or an additional finiteness assumption. Include rank zero, the empty
-Gram frame and the trivial vacuum algebra. Use the closed A₁ constructor
-only as a specialization: its locality gate is discharged, while the general
-source constructor requires evenness and positive definiteness. No rationality,
+bounded-norm theorem retains its supplier; it is not an additional
+finitemodule assumption. Include rank zero, the empty
+Gram frame and the trivial vacuum algebra. Include the A₁ lattice as a specialization of the actual locality
+construction; the general construction retains evenness and positive
+definiteness. No rationality,
 module classification or genus-one modularity follows from this carrier
 comparison alone.
 
@@ -217,8 +217,8 @@ are owned here. Maintained Lattices, LatticeCocycle, LatticeOrthoFrame,
 LatticeGenModule, LatticeGenWordFields, LatticeGenGrading and LatticeGenInstance
 at the recorded pin are proof provenance, not a second canonical lattice
 carrier. Generic lattice classification and packing theory remain with their
-existing owners; canonical transport and transitive native qualification
-are still required.
+existing owners. Prove the canonical field, grading and scalar-extension
+comparisons on these lattice constructions.
 
 0.3d On the exact graded linear carriers of 0.3a–0.3c, identify every
 vacuum graded dimension, not only a finite prefix. Let Π(X) be the native
@@ -253,71 +253,28 @@ QSeriesPartitionsAndMockModularForms §§1.4 and 3.5; ThetaSeries §§2.4 and
 finite tensor-product dimension laws. The generic q-series, shell and
 PBW theorems retain their owners; this item identifies actual VOA pieces.
 
-0.3e Compare the maintained explicit Moonshine extension with the canonical
-VA/VOA dictionary of0.2a. Fix the actual Vnat plus/twisted-plus carrier,
-vacNat, Tnat, omegaNat and the genuine block field Ynat(wbarL).
-Use the same Leech-lattice fixed-point and twisted-plus spaces as the
-source construction; the ordinary lattice carrier of0.3c alone does not
-identify this direct-sum extension. Supply their exact linear maps,
-involution eigenspaces, mode actions and grading comparisons on the
-chosen canonical carriers. Preserve the genuine adjoint block and its
-nonzero lowest-weight vacuum pairing; a square-zero replacement is not
-a comparison of these fields.
+0.3e For the canonical positive-definite even Leech lattice Λ of rank 24, consume 0.3c's lattice vertex algebra V_Λ. Construct the chosen lift θ of lattice negation, its fixed-point vertex algebra U=(V_Λ)^+, the chosen θ-twisted module T and the specified lifted-involution plus eigenspace T^+. Give their actual linear inclusions, projections, involution eigenspaces, state actions and weight decompositions. The plus choice and its weight normalization are part of this construction; the ordinary lattice carrier alone does not identify the twisted sector.
 
-Transport a selected witness of TopPairs.lean's actual moonshine theorem
-through0.2a, preserving EVERY state/mode, vacuum, translation, conformal
-state and actual weight pieces. Identify the selected constructed witness's
-grading with gradingNat before transporting submodules and dimensions;
-the final existential signature alone does not identify those submodules.
-Prove c=24, the zero weight-one piece,
-weight-two dimension196884, and the source's all-index identity
-`(dim V_n:ℂ)=coeff_n JShift` for every natural n. Match the exact simplicity
-predicate and ideal correspondence before transporting IsSimple. The
-source's topPairs_one discharges the explicit triality TopPairs premise
-of MainTopPairs; an earlier reconstruction theorem still requiring
-twisted-twisted locality and spanning is not this final producer.
-Canonical carrier/field/grading maps remain actual construction targets.
+On the canonical complex direct sum W=U⊕T^+, construct all integer state modes of the field
 
-Keep the series normalization explicit: JShift is the unprefactored
-ordinary graded-dimension series qJ, where J=j−744. The source defines
-JShift=jShift−744X and jShift=E4Series³·deltaOverQUnit⁻¹, where the
-formal unit deltaOverQUnit has constant coefficient1 and its underlying
-series satisfies X·deltaOverQ=deltaSeries. Use maintained CharacterDelta's
-qExpansion_E₄ and qExpansion_discriminant to compare these series with the
-SAME normalized native E₄ and Δ. The native JInputs supplier gives complete
-HasSum of C=qExpansion 1(q·j) to q·j for every τ in the upper half-plane,
-and the formal identity C·qExpansion 1(Δ)=X·(qExpansion 1(E₄))³.
-Transport the exact series/namespace carriers into this identity, cancel X
-coefficientwise, and use the actual deltaOverQUnit inverse to prove C=jShift.
-Then subtract the finite-support744X series to obtain complete HasSum of
-JShift to q·(j−744). This is a required cross-source adapter, not an
-already verified maintained theorem or a finite-prefix inference.
+`Y_W((u,t),z)(v,s)=(Y_U(u,z)v+B(t,z)s, A(t,z)v+Y_T(u,z)s)`.
 
-To compare the SAME actual vacuum trace, consume5.1's coefficient and
-evaluator dictionary with c=24, h=0, α=h−c/24=−1 and
-χ(−1+n)=coeff_n JShift for every natural n. Retain the factor
-exp(-2πi cτ/24)=q⁻¹ and prove qEvalAt χ (−1) τ=j(τ)−744 using the
-complete HasSum and nonzero q. A total tsum definition supplies no convergence
-by itself; all-index graded dimensions alone supply neither this analytic
-sum nor the arbitrary-insertion trace theorem. The coefficient/carrier,
-unit-inverse and actual-trace adapters remain implementation obligations.
-Source: [JInputs.lean](https://github.com/TauCetiProject/TauCeti/blob/e0c9948c9a026d0ec4127fb1b9869c43aac2c83c/TauCeti/Analysis/Complex/ModularForms/LevelOne/JInputs.lean#L321)
-321–346 at the selected native pin e0c9948c, and maintained pin72b's
-Moonshine/CharacterDelta.lean50–100. Full native qualification remains UNRUN.
-The source object is an example with the source CFT-type hypotheses;
-it does not restrict the general VA/VOA scope above. Its automorphism
-comparison with the Monster, module classification and genus-one or
-geometric consequences remain distinct endpoints.
+Here Y_T is the actual U-module field on T^+, A is the specified skew intertwiner T^+×U→T^+, and B is the genuine adjoint intertwiner T^+×T^+→U. Construct these intertwiners with their complete mode, pairing and normalization laws; retain the nonzero lowest-weight vacuum pairing in B. A square-zero substitution B=0 is a different extension. Set the vacuum to (1_U,0), conformal state to (ω_U,0), and translation to `L_U(−1)⊕L_T(−1)`. Prove full all-state truncation, vacuum/creation, translation, locality/Jacobi and conformal laws, not only generator or top-vector identities. Obtain the canonical CFT-type conformal vertex algebra on this same carrier with central charge 24.
 
-*Needs:*0.2a,0.3c and the exact fixed-point/twisted-carrier and genuine
-block-field comparisons specified here;5.1 only for the analytic trace
-consumer. Source: maintained pin72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1,
-TopPairs.lean's moonshine/topPairs_one with MainTopPairs and TopPairsCore;
-VnatCarrier/Fields/Axioms for the actual structures, and maintained
-JFunction.lean140,158 with Character.lean59,63 for the exact series.
-The maintained MoonshineModule file is a pointer, not a theorem supplier.
-Direct source statements/bodies supply provenance; canonical transport
-and full native qualification remain separate implementation obligations.
+Construct its actual internal integer grading as `W_n=U_n⊕(T^+)_[n]`, prove this is the selected constructed vertex algebra's grading, and identify the L(0) pieces. Equality of finranks alone does not identify these submodules. Prove negative pieces vanish, W_0=ℂ1, W_1=0, `dim W_2=196884`, and finite-dimensionality of every W_n. Prove simplicity using the actual mode-stable ideal correspondence and the genuine normalized adjoint-block pairing; it is not irreducibility of a low-weight representation or a finite geometric certificate. Any use of a construction with twisted-twisted locality or spanning as input retains those hypotheses until they are separately supplied.
+
+Use the canonical normalized formal series E₄(X), Δ(X), and the unit D(X) defined by `Δ(X)=X D(X)` with D(0)=1. Set `C(X)=E₄(X)^3 D(X)⁻¹` and `S(X)=C(X)−744X`. Prove on the chosen actual grading
+
+`(dimℂ W_n:ℂ)=coeff_n S` for every natural n.
+
+The series S is the ordinary unprefactored graded-dimension series q(j−744), not j−744 or qj. Identify the exact lattice/twisted-sector formal coefficients and the actual selected grading before claiming this all-index identity.
+
+For the analytic consumer only, use the same normalized analytic E₄, Δ and j on the upper half-plane and the exact formal coefficient dictionary. Consume the native complete HasSum of the q·j expansion and its formal identity `C_native·qExpansion(Δ)=X·qExpansion(E₄)^3`. Transport the formal series, cancel X coefficientwise and use D's actual unit inverse to prove `C_native=C`; then subtract 744X to prove complete HasSum of S at q=exp(2πiτ) to q(j(τ)−744). Formal identities or finite prefixes alone are not this HasSum.
+
+Finally use 5.1's actual self-module trace and evaluator dictionary: h=0, c=24, α=h−c/24=−1 and `χ(−1+n)=coeff_n S` for every natural n, with all other unsupported labels treated by that dictionary. Prove the same vacuum trace has complete HasSum and equals j(τ)−744 by multiplication by the nonzero q⁻¹. This does not give arbitrary-insertion traces, strong rationality, module classification, genus-one sewing or an identification of the automorphism group with the Monster. It is a concrete example within the general VA/VOA scope, whose other hypotheses remain unchanged.
+
+*Needs:* 0.2a, 0.3c, the actual fixed/twisted-plus carrier and four-block intertwiners, their full locality/Jacobi and selected grading/ideal proofs; normalized formal/native E₄, Δ, j suppliers; 5.1 only for the analytic trace consumer. No dependency runs from the trace evaluator or geometry back to construction.
+
 
 ## Layer 1: modules, categories and contragredients
 
@@ -345,68 +302,22 @@ quotients, preserving finite pieces and the existing lower bound. Do not add C�
 semisimplicity to this formal closure theory. Any local-finiteness supplier for a
 general weak/admissible module states its own hypotheses.
 
-1.2a On each matched VOA of 0.2a, construct the source-to-canonical weak-module
-and all-mode-morphism comparison, preserving identities, composition and
-underlying linear maps. Restrict it to admissible, ordinary and generalized
-categories only after matching the particular grading/weight and truncation
-hypotheses. Prove that actual L(0)-eigenspaces, maximal generalized eigenspaces,
-finite-dimensionality and each stated support/lower-bound condition are
-preserved. A chosen generalized grading must be proved equal to the maximal
-generalized eigenspaces before applying the canonical generalized category.
-A source global lower bound does not supply equivalence with every object
-having only per-coset lower truncation.
+1.2a Let f:V≃W be a complex-linear isomorphism of canonical conformal vertex algebras preserving the vacuum, translation, every integer state product, conformal vector and each specified grading submodule. Pull back a weak W-module by `Y_(f*M)(v,z)=Y_M(f(v),z)`, retaining the same underlying vector space. Construct the inverse pullback along f⁻¹ and prove an equivalence of the actual weak-module categories whose map on morphisms is the same all-mode-preserving linear map. Prove identities, composition and the two inverse structure formulas. The integer mode/field dictionary is `Y_M(v,z)=Σ_(n∈ℤ)v_(n)^M z^(−n−1)`; mode-linear and formal-field presentations must have inverse maps preserving truncation, vacuum and full all-state module Jacobi, not only homogeneous-state formulas.
 
-Transport stable submodules, generated submodules and quotient actions using
-the exact mode intertwining. Compare finite homogeneous lowest-weight
-families and their generation predicates separately from irreducibility or
-complete reducibility. For the matched finite-piece categories, prove that
-1.3's restricted dual commutes with this comparison, including its pairing,
-opposite-coordinate action and restricted double-dual map. This comparison
-supplies neither finite generation of every module nor tensor rigidity.
+The conformal-vector hypothesis makes the transported L(0) exactly the original operator. Prove preservation of its actual eigenspaces and maximal generalized eigenspaces. Restrict the equivalence to admissible modules only with their specified ℕ-level decompositions and level-preserving maps, and to ordinary or generalized modules only with the same stated finite-piece, support and lower-truncation conditions. Do not replace maximal generalized eigenspaces by arbitrary chosen summands, or a global real-part bound by mere per-coset truncation. Prove finite-support projection naturality for the matched decompositions.
 
-*Needs:* 0.2a and 1.1–1.3; canonical submodule, quotient and restricted-dual
-maps. Formal module comparisons precede the finite C₂ and tensor-product
-branches and do not depend on their eventual existence theorems.
+Transport stable, generated and quotient submodules by the identity on underlying linear subspaces and the displayed all-mode equation. For any finite homogeneous lowest-weight generating family, prove preservation of its weights and generation predicate without deriving irreducibility, finite generation of arbitrary modules or complete reducibility. For the matched finite-piece classes prove compatibility with 1.3's restricted dual, its pairing/opposite-coordinate action and restricted double-dual map. This is formal transport, not tensor rigidity.
 
-1.2b Make the matched ordinary-module comparison of 1.2a commute with
-actual submodules, quotient actions and exact sequences. First prove that
-an all-mode map commutes with the conformal L(0) operator and hence preserves
-each actual eigenspace. Compare the maintained `OrdVModule.Hom`, whose
-weight preservation is an explicit field, with the canonical all-mode Hom;
-prove identity/composition and underlying-linear-map formulas in both directions.
-Prove naturality of the finite-support weight projections, not just equality
-of the dimensions of their images.
+*Needs:* 0.1–0.2, 1.1–1.3 and canonical VA isomorphisms, submodules, quotients and restricted duals. It precedes finite C₂ theory and tensor-product existence.
 
-For a mode-stable P≤M, compare the restricted weak action on its subtype.
-Polynomial isolation of the finitely many L(0) eigenvalues in each vector's
-support proves P is homogeneous. Compare ordinary weight intersections
-`P_α=P∩M_α` and quotient weight images `(M/P)_α=q(M_α)`, proving internality,
-finite-dimensionality and preservation of the actual support/lower bounds.
-Do not infer grading from a distributive submodule lattice. Compare every
-quotient mode on representatives by `Y_(M/P)(u)_n(qx)=q(Y_M(u)_n x)`;
-finite Jacobi support justifies pushing the identity through q.
-Construct the natural module equivalences for the transported subtype and
-quotient, with inclusion/projection squares and the quotient universal property.
+1.2b For an ordinary canonical V-module M, prove that every all-mode map commutes with L(0), hence preserves actual eigenspaces M_α. Give inverse descriptions of its morphisms as all-mode linear maps and as such maps with the redundant actual-weight preservation property; prove identity/composition and the underlying linear formulas. This does not make all-mode maps preserve an arbitrary admissible level grading.
 
-Compare stable kernels, images and generated submodules and prove
-`0→P→M→M/P→0` is actually short exact. More generally, compare pointwise
-range=kernel, injectivity and surjectivity with the canonical exact-sequence
-interfaces. Weight-projection naturality gives exactness at every α and the
-finite-dimensional rank identity there. These statements use no rationality,
-C₂, module induction or tensor existence. A source lower bound on all real
-parts is retained; the general per-coset and generalized-weight closure of 1.2
-has its separate suppliers and comparison. The source quotient declarations
-in ZhuVermaAnArchVModQuot/Graded are formal module constructions; their
-file location adds no mathematical dependence on Zhu's correspondence.
+For every mode-stable submodule P≤M, prove homogeneity by polynomial isolation of the finitely many L(0) eigenvalues in each vector's support. Construct the restricted weak action on P and the quotient action on M/P with
+`Y_(M/P)(v)_n(qx)=q(Y_M(v)_n x)` for all states v, modes n and representatives x. Truncation and finite Jacobi support justify the quotient identities. Prove the internal decompositions `P_α=P∩M_α` and `(M/P)_α=q(M_α)`, finite pieces, and inheritance of each actual support/lower-bound condition. A distributive submodule lattice is not a homogeneity proof.
 
-1.2c Compare restriction along a matched conformal sub-VOA with the
-canonical restriction functor. Prove the all-state inclusion formula,
-identity/composition and the corresponding module-map/submodule squares.
-For ordinary restriction, require the same conformal vector so the actual
-L(0), weights, finite pieces and existing lower bound are unchanged.
-Restriction along a different conformal structure requires its own weight
-comparison. Restriction constructs no new module from arbitrary local fields
-and proves no exactness of a particular complex.
+Prove inclusion/projection squares, the quotient universal property against every weak target, and the naturality of weight projections. Construct stable kernels, images and generated submodules; prove `0→P→M→M/P→0` is short exact on the underlying vector spaces and in the canonical ordinary category. For an arbitrary sequence of ordinary all-mode maps identify exactness with actual range=kernel and prove exactness at each weight, including the finite-dimensional rank identity. No rationality, C₂, induction or tensor existence is used. Generalized/per-coset closure remains the separate target of 1.2.
+
+1.2c For a morphism i:U→V of canonical vertex algebras, define restriction of every weak V-module by `Y_(Res_i M)(u,z)=Y_M(i(u),z)`. Prove vacuum, translation, truncation and all-state Jacobi; construct the identity-on-linear-map restriction functor and its identity/composition comparisons. Prove compatibility with stable submodules, quotients, inclusions/projections and their universal-map squares. For ordinary restriction require i to preserve the conformal vector: then L(0), actual weight subspaces, finite pieces and existing support/lower bounds are unchanged. A different conformal vector needs a separate weight comparison. This constructs restriction of an existing weak action, not a new module from arbitrary local fields or exactness of a chosen complex.
 
 1.3 Construct the restricted dual M′=⊕_α(M_[α])* and its contragredient action,
 transpose maps and natural restricted double-dual isomorphism. Prove the full
@@ -486,30 +397,19 @@ vacuum-coefficient equivalence with actual all-mode Hom. Local log-degree
 bounds use finite generalized pieces, not a uniform exponent on the whole module.
 Ordinary intertwiners embed as log-degree-zero operators; prove this comparison.
 
-1.6a Compare the maintained full FHL `IntertwiningOperator` with the canonical
-ordinary intertwiner space under the actual field/module dictionary of
-0.2a and 1.2a. Preserve the coefficient convention
-`Y_n(a,b) z^(-n-1)` for every complex n, per-input/per-coset integer-translate
-truncation, the L(−1) derivative and the complete coefficient Jacobi identity.
-Prove finite support of the Jacobi sums before transporting their equality.
-For homogeneous inputs of weights α,β, identify the output weight
-α+β−n−1. A single exponent coset or a uniform real-part cutoff is not an
-extra defining axiom; derive any such restriction under its own hypotheses.
+1.6a On the canonical conformal vertex algebra V of 0.1 and ordinary modules A,B,C of 1.2, construct the linear space I(A,B;C) of full FHL intertwining operators. Its coefficients are complex-bilinear maps Y_n(a,b), n∈ℂ, with convention Y_n(a,b) z^(-n-1). Require per-input/per-exponent-coset integer-translate truncation, the L(−1) derivative equation and the complete all-state coefficient Jacobi identity. Prove finite support of each Jacobi sum from the applicable module and intertwiner truncation, before using finite-sum transport. For homogeneous inputs of weights α,β, derive that Y_n(a,b) has weight α+β−n−1. A single exponent coset or a uniform real-part cutoff is not an added defining axiom.
 
-Prove the comparison is linear and natural under all-mode maps in both
-input variables and the output. In the matched ordinary category, its
-formula is `Y_n(a,b) ↦ e_C(Y_n(e_A⁻¹a,e_B⁻¹b))` for actual module
-isomorphisms e_A,e_B,e_C. Identity and composition commute with this
-transport. Compare the vacuum-mode map `Y ↦ Y_(-1)(1,−)` with the
-canonical linear equivalence `I(V,A;B) ≃ Hom_V(A,B)`, whose inverse is
-postcomposition of the module field. Retain the integer-mode embedding
-and zero nonintegral modes of that field. A commutator-only operator record
-does not supply the full FHL comparison. Finrank becomes a numerical fusion
-multiplicity only after finite-dimensionality of the actual space is proved.
-This formal interface uses no tensor-product existence or analytic convergence.
+For a canonical conformal vertex algebra isomorphism f:V≃W and actual all-mode module isomorphisms e_A,e_B,e_C intertwining the pulled-back actions, prove a linear equivalence of these intertwiner spaces. Its coefficient formula is
 
-1.6b Compare the maintained full logarithmic operators with the canonical
-space of 1.6 on matched generalized modules. For every complex mode n and
+`Y_n(a,b) ↦ e_C(Y_n(e_A⁻¹a,e_B⁻¹b))`.
+
+Prove preservation of every Jacobi coefficient, derivative and truncation, together with identity and composition. Define precomposition by all-mode maps in both inputs and postcomposition in the output, and prove three-variable naturality. These constructions use the full field and every state, rather than a commutator-only condition.
+
+Prove the canonical vacuum-coefficient linear equivalence `I(V,A;B) ≃ Hom_V(A,B)`, taking Y to `Y_(-1)(1,−)`. Its inverse sends an all-mode map g to `g∘Y_A`; embed the integer module modes in the complex-indexed family by setting every nonintegral mode to zero. Prove the vacuum modes other than −1 vanish, the image is an all-mode map, and both inverse laws. Retain zero modules and zero morphisms. Numerical fusion multiplicity requires separate finite-dimensionality of the actual intertwiner space. This formal theorem does not require a tensor product or analytic convergence. The complete logarithmic extension and ordinary log-zero comparison remain 1.6 and 1.6b, with local generalized-weight bounds rather than a global Jordan exponent.
+
+1.6b Prove the natural equivalence between the full logarithmic field
+operators of 1.6 and their complex-mode/log-degree coefficient families on
+the same generalized modules. For every complex mode n and
 natural log degree k preserve `Y_(n,k)(x,y) z^(-n-1)(log z)^k`, linearity,
 per-input/exponent finite log polynomials, integer-translate truncation
 uniform in k, the coupled derivative equation and complete Jacobi identity.
@@ -527,7 +427,7 @@ under the matched ordinary hypotheses; log-zero injectivity alone is not
 an existence theorem for an arbitrary proposed zeroth-mode family.
 The conformal specialization derives the sl(2) brackets from full Jacobi;
 the general Möbius variant retains them as separate defining conditions.
-Source: HLZ II Definition3.10 and Remarks3.11–3.14, with trivial auxiliary
+Source: HLZ II Definition3.10 and Remarks 3.11–3.13 and Definition 3.14, with trivial auxiliary
 grading here. General strong-grading compatibility remains part of 9.1.
 
 1.7 For z≠0 and a specified logarithm branch, construct weight completions,
@@ -545,8 +445,8 @@ vector has finite weight support; the completion is not the module's direct
 sum. Construct the completion map induced by each actual all-mode module
 map and prove projection, pairing, identity and composition formulas.
 
-For a chosen ℓ with exp(ℓ)=z≠0, compare the actual maintained evaluation
-with the canonical completed map. On homogeneous x∈A_[a], y∈B_[b], its c
+For a chosen ℓ with exp(ℓ)=z≠0, construct the canonical completed
+evaluation map from the logarithmic coefficient family. On homogeneous x∈A_[a], y∈B_[b], its c
 component is exactly
 
 `exp(ℓ(c−a−b)) Σ_(k<K) ℓ^k Y_(a+b−c−1,k)(x,y)`.
@@ -566,52 +466,23 @@ the point to exp(ℓ+s). Prove naturality in both inputs and output on the
 completed carriers. This algebraic scaling identity does not establish
 path-homotopy parallel transport, convergence, associativity or coherence.
 
-1.7b Compare the actual P(1) algebraic-dual compatibility construction with
-1.7's canonical tensor dual, using its actual opposite-coordinate twist.
-Keep stability, lower truncation and full compatibility as distinct
-conditions. Transport its all-state field, vacuum and complete Jacobi to
-the genuine compatible weak module, and compare the actual inclusion.
-The maintained finite L(1) tower uses CFT nonnegative state weights; the
-general bounded-below integer-graded endpoint retains its independent
-opposite-coordinate truncation proof. A compatible weak module has not
-thereby acquired finite generalized pieces, local grading restriction or
-the maximal finitely generated property of 7.2.
+1.7b For canonical generalized modules A,B,R, construct the algebraic tensor dual `(A⊗ℂB)*` with the P(1) opposite-coordinate field of 1.7. Specify stability, lower truncation and full P(1) compatibility separately. On each stable compatible subspace, prove the all-state vacuum and complete Jacobi identities and the actual weak-module inclusion into the algebraic dual. Do not infer local grading restriction, finite generalized pieces or maximal finite generation from weak compatibility alone. The nonnegative CFT state grading gives a finite L(1) opposite-state tower; the general bounded-below integer-graded case retains its own truncation proof.
 
-For a genuine compatible all-mode map `ψ : R → (A⊗ℂB)*`, compare the
-homogeneous paired zeroth modes F_n into the actual restricted dual R′.
-On the matched generalized modules, reconstruct every logarithmic mode
-by `Y_(n,k) = (k!)⁻¹ D_n^k(F_n)`, where
+For an all-mode map `ψ:R→(A⊗ℂB)*` satisfying the full compatibility and truncation conditions, use the actual weight projections and restricted-dual pairing of 1.3 to define zeroth modes F_n with target R′. For homogeneous x∈A_[a], y∈B_[b], the value belongs to R′_[a+b−n−1] and pairs with r∈R_[a+b−n−1] as ψ(r)(x⊗y). Extend by finite input weight decompositions. Define the defect
 
 `D_n(F)=L(0)F−F(L(0)·,·)−F(·,L(0)·)+(n+1)F`.
 
-Prove equality with the actual nilpotent defect on the specified weight
-blocks. Derive finite log degree and uniform-in-k truncation from the
-finite pieces and stated lower bounds; derive full Jacobi and the coupled
-base derivative `F_n(L(−1)x,y)=−n F_(n−1)(x,y)+D_(n−1)(F_(n−1))(x,y)`
-from compatibility. Compare the maintained `compatibleLogModes` and its
-full `IsLogIntertwining` theorem, not an assumed existence-of-lift record.
-Its source lower-bound proof uses a global real-part bound; extending it
-to the canonical per-coset category requires the corresponding proof.
+Prove this equals the nilpotent Jordan defect on the specified actual generalized-weight blocks. Reconstruct every complex-mode and natural-log coefficient by
 
-Prove the forward paired map from every actual logarithmic intertwiner
-has the complete compatibility and truncation conditions. Use the actual
-restricted-dual transpose and double-dual module isomorphism of 1.3a to
-identify the target, prove both evaluation/reconstruction inverse laws
-and their linearity and three-variable naturality. Then transport the
-full correspondence to every chosen branch ℓ and point z=exp(ℓ), proving
-the canonical P(z)-map conditions in both directions. Retain the complete
-HLZ III Definition4.2, equations(4.15)/(4.18), Proposition4.8 and Remark4.11
-with trivial auxiliary grading here. The correspondence precedes tensor
-existence; Proposition4.17 additionally requires an actual universal
-P(z)-tensor product. No injectivity, weak compatibility or finite list of
-source modules substitutes for that universal property or Layer7 closure.
+`Y_(n,k)=(k!)⁻¹ D_n^k(F_n)`.
 
-## Layer 2: Zhu algebras
+Use finite-dimensional actual generalized pieces, the local Jordan bounds and the stated lower truncation hypotheses to prove finite log polynomials for each input/exponent and integer-translate truncation uniform in k. A global real-part lower bound may prove a specialization, but the general per-coset endpoint retains its independent truncation argument. Full compatibility must yield the complete Jacobi family and the coupled base derivative
 
-**Needs:** The applicable grading, translation and Jacobi suppliers in 0.1–0.2,
-and canonical quotient/algebra APIs. Top-space actions additionally use 1.1.
-Category linearity, contragredients and Fock examples are not prerequisites of the
-product and quotient laws.
+`F_n(L(−1)x,y)=−n F_(n−1)(x,y)+D_(n−1)(F_(n−1))(x,y)`.
+
+From these equations prove the full logarithmic intertwiner axioms, not merely existence of proposed zeroth modes or a chosen lift. Conversely, pair every full logarithmic intertwiner with the actual restricted dual to obtain a stable, truncated, fully compatible all-mode map. Using the contragredient transpose and actual double-dual module isomorphism, prove both inverse laws, linearity and naturality in all three variables. Keep the finite-piece and supported-dual hypotheses needed for that double-dual identification; arbitrary algebraic-dual elements are not automatically restricted-dual vectors.
+
+Transport the correspondence to every z≠0 and chosen logarithm ℓ with exp(ℓ)=z by 1.7a's completed evaluation and exact branch formula. Prove the P(z) Jacobi and conformal bracket conditions in both directions, retaining the full HLZ III Definition 4.2, equations (4.15)/(4.18), Proposition 4.8 and Remark 4.11 with trivial auxiliary grading here. The target quantifies over every module satisfying these conditions. It precedes tensor existence: Proposition 4.17 additionally uses an actual universal P(z)-tensor product, and no finite collection of targets replaces that property or Layer 7 closure.
 
 2.1 For homogeneous u, define
 u*v=Res_z((1+z)^wt(u)Y(u,z)v/z) and
@@ -626,61 +497,42 @@ u∘1=(L(−1)+L(0))u. In the circle residue, the only surviving terms are
 u_(−2)1+wt(u)u_(−1)1. An exponent wt(u)−1 or denominator z in the
 circle product fails this check.
 
-2.1a Under the matched maintained CFT field/grading dictionary of 0.2a,
-compare its product with the canonical residue product on each homogeneous
-input and then by the actual internal decomposition. Prove the exact identity
-`(L(−1)u+L(0)u)*v = u∘v` for homogeneous u, with the circle denominator z².
-Use translation covariance and the binomial coefficient identity, retaining
-all finite-support terms. Prove both inclusions between the maintained
-derivative-product span and the canonical circle-product span; arbitrary
-inhomogeneous generators use finite linear decomposition. Only after this
-equality construct the quotient linear equivalence with projection formula
-`[u] ↦ [e(u)]`, natural under the matched VOA isomorphisms e.
-The source `k.toNat+1` cutoff is justified by nonnegative CFT weights.
-For the general integer-graded endpoint, retain 2.1's truncation-based negative
-weight residues and prove their own generator identity and span comparison;
-the CFT specialization does not discharge that extension.
+2.1a On a canonical integer-graded conformal vertex algebra V, let * and ∘ be precisely the residue products of 2.1. Define the derivative-product subspace
+
+`O_D(V)=span{((L(−1)+L(0))u)*v : u,v∈V}`.
+
+For every homogeneous u of integer weight w, prove the exact vector identity
+
+`((L(−1)+L(0))u)*v = u∘v`.
+
+Use translation covariance, formal residue integration by parts and the binomial identity with circle denominator z². For negative w the binomial series is infinite, but lower truncation leaves finitely many contributing modes for each u,v; prove that finiteness rather than substituting a nonnegative cutoff. For nonnegative CFT weights, prove agreement with the finite sum `Σ_(i=0)^w binom(w,i) u_(i−2)v`. Extend to arbitrary generators by the actual finite homogeneous decomposition and prove both inclusions `O_D(V)=O(V)`.
+
+For any canonical conformal vertex algebra isomorphism e preserving the integer grading, vacuum, translation and all products, prove it transports both residue products and both spans. Descend to the quotient linear equivalence `A(V)≃A(W)` with formula `[u]↦[e(u)]`, commuting with the quotient projections and with identity and composition. Do not assume ring laws before 2.2. The CFT finite-cutoff specialization does not replace the general negative-weight residue and span proofs. Keep the higher products and O_n relations of 2.4 as separate full targets; this equality concerns O_0 only.
 
 2.2 Prove the necessary O(V) relations, two-sided ideal laws, associativity,
 vacuum unit and central conformal class. Construct the actual ring/ℂ-algebra
 structures, not a record assuming ideal or associator laws.
 
-2.2a Upgrade the quotient comparison of 2.1a to an actual complex-algebra
-equivalence, commuting with the quotient map, product, vacuum unit, scalar
-map and conformal class. For the matched maintained CFT case, compare the
-actual `zhuRingData_holds` proof and `instRingA`/`instAlgebraA`, rather than
-only consuming a `ZhuRingData` record. Its right-ideal and associator cores
-use homogeneous nonnegative degrees; the reduction of negative source
-degrees uses positivity. Qualify their finite residue/commutator/iterate
-suppliers and compare every descended product on representatives.
-No source positivity assumption is added to the general 2.2 theorem, whose
-negative-weight ideal and associator arguments remain independent obligations.
-Neither induction, module classification nor a tensor product is required
-for this algebra comparison.
+2.2a On the canonical quotient `A(V)=V/O(V)` of 2.1, prove the left and right ideal laws for *, associativity modulo O(V), vacuum unit and central conformal class. Construct its actual complex-algebra structure from those proofs, with representative product `[u][v]=[u*v]` and scalar map `c↦[c1]`; a record assuming the ideal or associator laws is not that construction.
+
+For any canonical conformal vertex algebra isomorphism e preserving the applicable grading, upgrade 2.1a's quotient linear equivalence to a complex-algebra equivalence. Prove its representative formula `[u]↦[e(u)]` preserves product, unit, scalar map and conformal class, and commutes with quotient projection, identity and composition. Qualify the finite residue, commutator and iterate steps used in every descended product and associator.
+
+Treat homogeneous nonnegative state degrees as a CFT specialization of the general theorem. A proof which removes negative homogeneous source degrees by positivity does not establish the general negative-weight ideal and associator laws; retain those arguments independently. This construction uses neither module induction or classification nor a tensor product. Do not substitute O_0 ideal laws for the full O_n, *_n and level maps of 2.4.
 
 2.3 Define Ω_n(M) by annihilation under homogeneous u_(m) whenever m≥wt(u)+n,
 n∈ℕ. Give Ω_0 the action o(u)=u_(wt(u)−1), prove A(V)-module laws, annihilation
 and morphism functoriality. Compare ordinary lowest eigenspaces and admissible
 level-zero spaces with their exact hypotheses, keeping zero spaces/modules.
 
-2.3a Compare the maintained ordinary bottom action with the canonical
-zero-mode action through 1.2a and 2.2a. Retain the exact source support
-condition: every nonzero weight space is at h+n for n∈ℕ. For a matched
-source module N and canonical module M, construct the actual linear
-equivalence `e_h : N_h ≃ M_h`. Prove `M_h ⊆ Ω_0(M)` by the all-mode
-weight-shift/lowering argument, and identify the action on that subspace:
-`e_h([u]·x) = [e_V(u)]·e_h(x)` with `o(u)=u_(wt(u)−1)`.
-Verify zero-mode preservation, annihilation of O(V), multiplicativity,
-vacuum identity and naturality under actual module maps. Compare the
-descended `actA`/`moduleMh` and their complex scalar tower after the
-quotient/algebra comparison. Preserve zero modules and zero bottom spaces.
+2.3a For a canonical ordinary V-module M with actual L(0)-eigenspace decomposition and a specified h∈ℂ such that `M_[a]≠0 ⇒ a=h+n` for some n∈ℕ, prove that the actual eigenspace M_[h] lies in Ω_0(M) by the all-mode weight shift and lowering argument. The support premise allows zero M and zero M_[h]. On this subspace define zero modes by `o(u)=u_(wt(u)−1)` for homogeneous u and extend using finite state decomposition.
 
-This is an action comparison on the specified bottom space. The source
-single h+ℕ support convention does not prove `Ω_0(M)=M_h`: additional
-primitive vectors or reducible summands may contribute at higher weights.
-Any equality, admissible level-zero comparison, general multi-coset action,
-or module reconstruction needs its stated additional theorem. The general
-Ω_0 action remains 2.3; higher Zhu levels remain 2.4 and lifting remains Layer 3.
+Prove zero modes preserve M_[h], annihilate O(V), satisfy `o(u*v)=o(u)o(v)` and take the vacuum to the identity. Descend to a genuine complex A(V)-module on M_[h], including the scalar tower. For a canonical conformal vertex algebra isomorphism e_V and an all-mode module isomorphism e_M preserving the specified conformal action, restrict it to the actual bottom isomorphism e_h and prove
+
+`e_h([u]·x)=[e_V(u)]·e_h(x)`.
+
+Prove the corresponding naturality for arbitrary all-mode maps between modules with the same specified bottom eigenvalue; comparison of different support origins must be separately stated. Zero modules, zero bottom spaces and zero maps are retained.
+
+This is an action theorem on a specified actual bottom eigenspace. The support condition alone does not prove `Ω_0(M)=M_[h]`: higher-weight primitive vectors or reducible summands may contribute. Equality, admissible level-zero comparison and general multi-coset actions require their own stated hypotheses and proofs. In particular an all-mode map need not preserve an arbitrary chosen admissible grading. The general Ω_0 action remains 2.3; the full Ω_n action, its stable Ω_(n−1) and quotient action with Ω_(−1)=0 remain 2.4. Layer 3 continues to require the universal induction property for every admissible or weak target in its specified class, exact bottom relations, kernel and inverse laws; a bottom action theorem does not establish reconstruction or that universal property.
 
 2.4 For the general integer-graded conformal VOAs of 0.1, construct DLM
 higher Zhu algebras A_n(V).
@@ -711,69 +563,17 @@ restriction comparison with AffineLieAlgebras A8.1, whose mode/enveloping
 functor is stated for nonnegatively graded V. Ungraded weak-module
 representations do not already supply these interfaces.
 
-3.0a Compare the maintained mode-Lie derivative quotient, its parabolic action
-and relative induction with 3.0's canonical mode/enveloping carriers. Identify
-the actual map `u ↦ [1⊗u]` and prove its injectivity from the canonical relative
-PBW supplier. Compare the source `voaPBWBottomInjective` and the left inverse
-`voaPBWBottomProjection` with that map, retaining the same input module.
-A carried `BottomProjection` parameter is not discharged merely because
-the proof term has no extra axioms. Compare the full graded decomposition
-and bottom identification after the VOA Jacobi-defect quotient, not just
-before it. The source Lie-generator balancing presentation must be proved
-equal to the full enveloping-algebra balancing by word induction before
-identifying it with the canonical relative tensor quotient.
+3.0a On 3.0's canonical mode-derivative quotient `g(V)`, retain generator `[v⊗t^m]` of degree `wt(v)−m−1` and the relations forced by translation, the full mode commutator and vacuum. For every weak V-module construct its representation sending this generator to v_(m). Prove derivative/bracket well-definedness from translation, truncation and all-state Jacobi, the full module-iterate identity, and naturality on all-mode maps; no admissible or ordinary grading is assumed.
 
-For the CFT specialization, compare the Dong–Jiang presentation
-`M(U)(n)=A_(n,0)(V)⊗_(A(V))U` and its actual all-mode action with the same
-canonical induced object. Give both canonical structure maps, their bottom
-formulas, inverse laws and naturality. Qualify its bimodule ideal, balancing,
-associativity and Jacobi suppliers separately. The source `IndBar` imposes
-Jacobi defects on every induced vector; weak module-hood alone does not
-prove equality with a bottom-generated defect quotient, admissible grading
-or bottom survival. Prove these comparisons before using that quotient
-for existence or correspondence. The following all-weak-target comparison
-retains these obligations. No induction is required by the earlier formal
-quotient-module interface of 1.2b.
+For a specified parabolic Lie subalgebra P and a P-module U, construct relative induction `I(U)=U(g(V))⊗_(U(P))U` with its actual map `ι_U(u)=[1⊗u]`. Prove agreement between Lie-generator balancing and full enveloping balancing by word induction. Establish the relative PBW bottom injection and a left inverse when the matching PBW hypotheses supply it; a chosen bottom projection is an input until its existence is proved. Then form the quotient by all VOA module-Jacobi defects on every induced vector, prove invariance/well-defined all-mode action, and identify the bottom and internal grading only after proving defect disjointness/bottom survival and the matching grading conditions. Weak-modulehood alone is not bottom survival or admissible grading.
 
-**All-weak-target and free-parabolic source comparison.** At maintained
-pin 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1, compare
-Modules/Modules/ProjCoverWeakRep and ProjCoverFreeParabolic with this SAME
-mode/enveloping and Jacobi-defect carrier. `weakRep_actMode`, `weakRep_gen`
-and `weakRep_moduleIterate` supply the actual all-state/mode dictionary
-and module-iterate law for every source weak module, without an admissible
-or ordinary grading premise. Transport the derivative/bracket quotient,
-actual mode maps, and identity/composition on weak-module morphisms;
-prove naturality from all-mode preservation and Lie generation.
+For every weak target W and specified P-linear map φ:U→W, assuming its exact vacuum, iterate and generator-intertwining conditions, construct the unique all-mode map `φ̄` from the Jacobi-defect quotient to W with `φ̄(ι_U(u))=φ(u)` for every u∈U. Prove balancing, defect vanishing, all-state/all-mode intertwining, uniqueness by actual induction generation, and naturality in U and W. Agreement only at one vector does not mean agreement on every bottom.
 
-For fixed n, the source FreeParabolic is U(P_n) modulo the left ideal
-of deep-parabolic generators and the vacuum generator minus1.
-`mul_mem_freeIdeal` proves its two-sidedness by UEA word induction;
-`freeParabolicRep` is the actual quotient action. Compare those relations,
-[1] and the source omegaN annihilator with the canonical parabolic
-presentation and 2.4's actual Ω_n predicate. `exists_freeParabolic_lift`
-and `indBarHom` then supply a forward all-mode map to every weak target
-and specified Ω_n-vector, using its actual weakRep/ModuleIterate.
-Transport its induced-bottom formula through the SAME Jacobi-defect
-quotient. The dependency Zhu/Modules/ZhuVermaAnArchDLM3Admissible's
-`indBarLift_unique` supplies uniqueness for a FIXED parabolic map, the
-bottom formula for every u∈U, ModuleIterate and full VHat intertwining.
-Transport those premises before using it; agreement only at [1] additionally
-requires free-parabolic generation and map agreement on every bottom.
-Selected source bodies provide material; all canonical comparisons and
-complete transitive native qualification remain unverified.
+In the CFT specialization identify this induced construction with the canonical Dong–Jiang object `M(U)(n)=A_(n,0)(V)⊗_(A(V))U`: supply both structure maps, bottom formulas, inverse laws and naturality. Bimodule ideals, associativity, balancing, defect quotient and bottom survival are separate suppliers. An every-vector Jacobi-defect quotient is not identified with a bottom-generated defect quotient without proving equality. This comparison does not change the earlier formal quotient-module target 1.2b.
 
-The displayed `exists_universal_omegaN_vector` theorem constructs a weak
-module G and v∈G, and for every weak target A and w∈Ω_n(A) provides
-an actual homomorphism φ:G→A with φ(v)=w. Its stated conclusion does
-not include v∈Ω_n(G) or uniqueness of φ. A representing bijection
-additionally needs those properties, the exact evaluation range and
-generation/uniqueness proof; existence alone is not that bijection.
-This free parabolic generator is not 3.4a's prescribed A_n-module E:
-retain its specific A_n-action, balancing, bottom maps and naturality
-when comparing M_n(E). Neither filename supplies 4.3b's finite-length
-category object, projectivity against every epimorphism or essential
-surjection. Those actual Huang covers remain prerequisites of 7.2a.
-No new cover assumption, induction owner or weaker endpoint is introduced.
+For n≥0 take the specified P_n of the higher mode/parabolic construction and its deep ideal `D_n=⊕_(p>n)g(V)_(−p)`. In U(P_n) form the left ideal generated by D_n and the vacuum generator `1_(−1)−1`, and the quotient `F_n`; prove the ideal is two-sided using the deep Lie-ideal and central-vacuum properties. Give F_n its left parabolic action and cyclic vector `[1]`. For every weak target W and `w∈Ω_n(W)` of 2.4 construct the P_n-map `F_n→W` sending `[1]` to w, proving all the stated annihilator/vacuum relations and uniqueness from cyclic generation. Map this through the same induced Jacobi-defect quotient to obtain a weak module G_n and vector v_n with a forward all-mode map G_n→W sending v_n to w. Prove its bottom formula and naturality for every weak target, not only admissible or ordinary targets.
+
+Keep the additional representing assertion explicit: to conclude `Hom_V(G_n,W)≃Ω_n(W)` prove `v_n∈Ω_n(G_n)`, exact evaluation range and uniqueness from the full generated bottom. Existence of a forward map alone does not prove this bijection. The free vector is not a prescribed A_n-module E; 3.4a retains its A_n action, balancing and weight/bottom hypotheses. Neither construction gives a finite-length projective object or an essential epimorphism in 4.3b. Those covers remain independent prerequisites of 7.2a.
 
 3.1 Construct universal admissible induction from A(V)-modules and its canonical
 irreducible quotient for simple input. Prove the bottom-space and universal
@@ -811,46 +611,20 @@ Zero input is handled directly, without a nonzero-bottom conclusion.
 actual generated submodules. Prove uniqueness of the irreducible module from its
 bottom before using existence of every abstract simple input.
 
-3.2a Compare actual generated submodules, universal-map kernels and the
-maximal bottom-trivial quotient with the canonical construction of L(U).
-State the submodule class used in the sum defining J and prove bottom
-disjointness of that sum; a supremum of arbitrary ungraded subspaces is
-not a substitute. For an irreducible target generated by its bottom,
-prove the induced map is surjective, identify its kernel with J, and
-construct an actual all-mode quotient isomorphism, with the bottom formula.
-Compare the source `AModBottomEmbedding.universalMap` and
-`universalLinEquiv` in their matched ordinary case, retaining the bottom
-injection/PBW supplier. Prove simplicity of every nonzero irreducible
-bottom in the stated correspondence class; a source proof additionally
-assuming semisimplicity of A(V) does not discharge the general theorem.
-Bottom isomorphisms determine irreducible modules only after this
-recovery theorem. They need not identify arbitrary induced modules with
-their irreducible quotients.
+3.2a For the canonical admissible induced module M(U), generated by its identified level-zero A(V)-module U, let J(U) be the sum of all graded mode-stable submodules whose level-zero intersection is zero. Prove that the sum is mode-stable and graded, that its intersection with level zero is zero, and that it is maximal in that specified class. Do not replace the class by arbitrary ungraded subspaces. Define `L(U)=M(U)/J(U)` and prove its actual bottom formula and quotient universal properties.
+
+For a nonzero simple A(V)-module U, prove L(U) is irreducible in the precise admissible/weak correspondence class and retains U as normalized bottom. For every irreducible admissible target W generated by its normalized nonzero bottom and an A(V)-isomorphism `U≃W(0)`, construct the induced map, prove surjectivity, identify its kernel with J(U), and produce the actual all-mode quotient isomorphism L(U)≃W and bottom formula. State grade preservation of the induced map or prove it from the matching grading/weight hypotheses; all-mode preservation by itself does not preserve an arbitrary level grading. Ordinary matched realizations retain the actual bottom injection/PBW, scalar L(0) and finite-weight hypotheses.
+
+Prove simplicity of the bottom of every nonzero irreducible target in this correspondence class without adding semisimplicity of A(V). Both directions require the generation/kernel recovery theorem. An isomorphism of bottoms does not identify arbitrary induced modules with their irreducible quotients.
 
 3.3 Prove induction for arbitrary A(V)-modules and the full correspondence
 between simple A(V)-modules and irreducible admissible V-modules, with the
 normalized nonzero bottom. Its C₂-cofinite ordinary specialization is constructed in
 4.2a after the spanning and finite-piece suppliers.
 
-3.3a Use the actual existence, simplicity and recovery suppliers to prove
-the correspondence with all abstract simple A(V)-modules, on canonical
-isomorphism classes. Every simple input must have an irreducible admissible
-realization, every irreducible target must have a simple bottom, and the
-two maps must satisfy both inverse laws. An image-defined set of bottoms
-does not prove the first assertion. Compare the maintained
-`forwardMapIrr`/`zhuBijective` only after proving its codomain agrees with
-the intended simple-module class and transporting all carried suppliers.
+3.3a Construct the zero-inclusive induction functor for all A(V)-modules, with M(0)=0, then restrict the irreducible realization to nonzero simple A(V)-modules. On canonical isomorphism classes prove the bijection between all such simple inputs and irreducible admissible V-modules with normalized nonzero bottom: every simple input has an actual realization, every target has simple bottom, and the two maps satisfy both inverse laws through 3.2a's recovery isomorphism. Normalize the lowest nonzero admissible level at zero; do not omit any irreducible admissible target because its initial chosen grading was shifted. An image-defined subset of realized bottoms is not the set of all abstract simple A(V)-modules.
 
-For the maintained ordinary specialization, `djIrrRealization` retains
-actual bottom injection, scalar L(0) grading and finite-weight suppliers.
-The source `pFiniteWeights` transports finite pieces from an already
-realized irreducible ordinary target; it does not provide finite pieces
-for every new abstract simple input. Supply those independently for the
-C₂ specialization of 4.2a. General admissible induction and correspondence
-remain 3.1–3.3; they do not acquire an ordinary finiteness assumption.
-Do not consume a total `InducedAssignment` into nonzero realized bottoms:
-its zero input makes that specification impossible. Use the zero-inclusive
-induction functor and the correctly scoped simple-input realization.
+The ordinary C₂-cofinite specialization additionally supplies scalar L(0), actual eigenspace decomposition, finite pieces and lower truncation for every newly constructed simple-input realization, through 4.1/4.2a. Transporting finite pieces from an already realized ordinary target does not prove them for every abstract simple input. Retain the PBW/bottom injection and all carried weight hypotheses. The general admissible correspondence does not acquire ordinary finiteness or semisimplicity assumptions. No induction functor into only nonzero realized bundles can include the zero input.
 
 3.4 Construct higher induction L_n, its canonical quotients and natural maps.
 State each restriction of the higher correspondence explicitly: simple
@@ -884,7 +658,7 @@ in 4.3b, prove the precise unit/bottom embedding, generalized grading,
 finite-length and weight comparisons before invoking projectivity.
 Do not assert nonzero bottom or a level-isomorphism for every abstract
 input without the matching hypotheses. Source: Huang, 0712.4109v1,
-Theorem3.5/Remark3.6, Propositions3.7/3.17/3.21 and Theorem3.22;
+Theorem3.5/Remark3.6, Propositions 3.7/3.21 and Corollary 3.17 and Theorem3.22;
 M_n there denotes the VOA quotient called barred M_n in DLM.
 **Needs:** 2.4's actual Ω_n action and 3.0's higher parabolic/PBW
 induction; finite-length specialization additionally uses 4.1.
@@ -1004,24 +778,24 @@ generation and no-extra-relations providers before specializing it.
 
 4.0e Construct the full Li associated-graded module and its natural quotient comparisons.
 
-For every complex formal vertex algebraV and actual weak moduleM, construct gr_E(M)=⊕_{p≥0}E_p(M)/E_{p+1}(M) over the existing gr_E(V), using4.0c's all-state decreasing Li filtration. Prove the associative-module action [u]·[m]=[u_(−1)m] at degree r+s and the nonnegative vertex-Lie modes [u]_(n)[m]=[u_(n)m] at degree r+s−n. Negative graded pieces are zero. Establish representative independence using BOTH Li mode bounds, unit/associativity, eventual truncation, the state-translation derivative law, the vertex-Lie commutator and the compatibility with associative multiplication. Use Li Definition2.3's vertex-Poisson module convention. M needs no additional translation operator; a module-side sesquilinearity/derivation axiom requiring such an operator is a separate strengthened structure, not supplied by arbitrary weak modules. State any extra modern Poisson-vertex module convention and prove its comparison separately.
+For every complex formal vertex algebra V and actual weak module M, construct gr_E(M)=⊕_(p≥0)E_p(M)/E_(p+1)(M) over the existing gr_E(V), using 4.0c's all-state decreasing Li filtration. Prove the associative-module action [u]·[m]=[u_(−1)m] at degree r+s and the nonnegative vertex-Lie modes [u]_(n)[m]=[u_(n)m] at degree r+s−n. Negative graded pieces are zero. Establish representative independence using both Li mode bounds, unit/associativity, eventual truncation, the state-translation derivative law, the vertex-Lie commutator and the compatibility with associative multiplication. Use Li Definition2.3's vertex-Poisson module convention. M needs no additional translation operator; a module-side sesquilinearity/derivation axiom requiring such an operator is a separate strengthened structure, not supplied by arbitrary weak modules. State any extra modern Poisson-vertex module convention and prove its comparison separately.
 
 Identify the degree-zero associative R_V-module with Q_M=M/C₂(M), using E₁(M)=C₂(M). Descend the zero-mode Lie action on Q_M and prove its Poisson-module Leibniz/compatibility identities. Compare both actual quotient actions with gr_E(M)'s degree-zero action. Do not assert C₂(M) stable under every VOA mode. Positive nonnegative products at Li degree zero vanish in the associated graded; this does not say the original higher VOA modes vanish.
 
-Every actual module morphism preservesE_p by its all-state mode formula; construct the graded morphism, identity/composition and naturality of the quotient/module actions. For an invariantK≤M and q:M→M/K, prove E_p(M/K)=q(E_p(M)) for allp by lifting each finite negative-mode word. GiveK the induced filtration F_pK=K∩E_p(M). Prove the graded sequence0→gr_F(K)→gr_E(M)→gr_E(M/K)→0 exact degreewise, and natural for the actual inclusion/projection and all graded module modes. IntrinsicE_p(K)⊆F_pK, but equality is an additional strictness theorem; do not claim0→gr_E(K)→gr_E(M) always exact. Construct the comparison gr_E(K)→gr_F(K), retaining its possible kernel. A module isomorphism preserves intrinsic Li filtration in both directions.
+Every actual module morphism preserves E_p by its all-state mode formula; construct the graded morphism, identity/composition and naturality of the quotient/module actions. For an invariant K≤M and q:M→M/K, prove E_p(M/K)=q(E_p(M)) for all p by lifting each finite negative-mode word. Give K the induced filtration F_pK=K∩E_p(M). Prove the graded sequence 0→gr_F(K)→gr_E(M)→gr_E(M/K)→0 exact degreewise, and natural for the actual inclusion/projection and all graded module modes. Intrinsic E_p(K)⊆F_pK, but equality is an additional strictness theorem; do not claim 0→gr_E(K)→gr_E(M) always exact. Construct the comparison gr_E(K)→gr_F(K), retaining its possible kernel. A module isomorphism preserves intrinsic Li filtration in both directions.
 
-Check the strictness boundary on the commutative differential-algebra VA of R=ℂ[x] with D=x·d/dx, its multiplication module M=R and the invariant submodule K=xR. Here the actual fields are Y_M(a,z)m=(exp(zD)a)m. The negative-two action is D(a)m, so E₁(M)=xR while intrinsicE₁(K)=x²R and K∩E₁(M)=xR. Thus degree-zero gr_E(K)=xR/x²R is nonzero, but its inclusion-induced map to gr_E(M)_0=R/xR is zero. This explicitly rules out a general injectivity claim for the intrinsic associated-graded map. No module-side translation or conformal structure is used.
+Check the strictness boundary on the commutative differential-algebra VA of R=ℂ[x] with D=x·d/dx, its multiplication module M=R and the invariant submodule K=xR. Here the actual fields are Y_M(a,z)m=(exp(zD)a)m. The negative-two action is D(a)m, so E₁(M)=xR while intrinsic E₁(K)=x²R and K∩E₁(M)=xR. Thus degree-zero gr_E(K)=xR/x²R is nonzero, but its inclusion-induced map to gr_E(M)_0=R/xR is zero. This explicitly rules out a general injectivity claim for the intrinsic associated-graded map. No module-side translation or conformal structure is used.
 
-Needs:1.1–1.2's all-state subquotient/morphism structures and4.0c's actual quotient mode bounds. No conformal weights, C₂-cofiniteness, finite pieces, semisimplicity, tensor objects or independent translation onM. Generic vertex-Poisson APIs retain canonical ownership; this target owns the VA/module comparison. Source:Li Definitions2.2–2.3, Proposition2.13, Corollary3.6. The filtration-exactness comparison is a formal quotient deduction, not a separate exactness theorem attributed toLi.
+Needs: 1.1–1.2's all-state subquotient/morphism structures and 4.0c's actual quotient mode bounds. No conformal weights, C₂-cofiniteness, finite pieces, semisimplicity, tensor objects or independent translation on M. Generic vertex-Poisson APIs retain canonical ownership; this target owns the VA/module comparison. Source: Li Definitions2.2–2.3, Proposition2.13, Corollary3.6. The filtration-exactness comparison is a formal quotient deduction, not a separate exactness theorem attributed to Li.
 
 
 4.0f Prove degree-zero generation and the uniform all-C_n cofiniteness consequence.
 
-For the same arbitraryV,M, prove gr_E(M) is generated as an associative gr_E(V)-module by Q_M in degree zero. For p≥1 use E_p(M)=span{u_(−2−i)m : 0≤i≤p−1,m∈E_{p−1−i}(M)} and the exact quotient identity [u_(−2−i)m]=∂^(i+1)[u]/(i+1)!·[m]. Induction yields the natural graded surjection gr_E(V)⊗_{R_V}Q_M→gr_E(M), with [a]⊗[m]↦[a]·[m]. The balanced tensor product has its actualR_V action andQ_M has degreezero. Prove balancing, naturality and surjectivity; retain its kernel and do not claim freeness or a vertex-Poisson module structure on this tensor presentation without a separate construction. Source:Li Lemma4.2 and equation4.7.
+For the same arbitrary V, M, prove gr_E(M) is generated as an associative gr_E(V)-module by Q_M in degree zero. For p≥1 use E_p(M)=span{u_(−2−i)m : 0≤i≤p−1,m∈E_{p−1−i}(M)} and the exact quotient identity [u_(−2−i)m]=∂^(i+1)[u]/(i+1)!·[m]. Induction yields the natural graded surjection gr_E(V)⊗_(R_V)Q_M→gr_E(M), with [a]⊗[m]↦[a]·[m]. The balanced tensor product has its actual R_V action and Q_M has degree zero. Prove balancing, naturality and surjectivity; retain its kernel and do not claim freeness or a vertex-Poisson module structure on this tensor presentation without a separate construction. Source: Li Lemma4.2 and equation4.7.
 
-Under the TWO hypotheses dimℂ(V/C₂(V))<∞ and dimℂ(M/C₂(M))<∞, derive finite-dimensional Li graded pieces and finite-dimensional M/E_p(M) for everyp. For n≥2 set b_n=1+(n−2)·2^(n−2), and prove the safe positive bound E_(b_n)(M)⊆C_n(M), hence the inclusion for everyp≥b_n by decreasingness. Retain C_n(M)⊆E_(n−1)(M), and treatn=2 usingE₁(M)=C₂(M). Use Li Lemma2.9 to replace positive Li pieces by nonempty words with everyexcessk_i≥1. For these words either somek_i≥n−1 or, since allk_i≤n−2 and their sum exceeds(n−2)·2^(n−2), there are at least2^(n−2) positive-excess factors; applyLi Proposition3.4 and its stability/reordering lemmas. Li v1 equation3.12 prints a threshold0 atn=2; do not inferE₀(M)=M⊆C₂(M) from that unqualified endpoint. Its proof uses a nonempty positive-excess word, which covers positive Li degree. The safe positive threshold and separateE₁ comparison retain the all-n conclusion without that false zero-degree claim. Thus dimℂ(M/C_n(M))<∞ for everyn≥2. State C_n(M)=span{u_(−n)m} with allu∈V,m∈M. Provide the analogous adjoint result forV. These are Li Propositions4.4–4.5, valid for arbitrary VA/weak modules under their stated cofiniteness assumptions. A hypothesis onV alone does not supply module C₂-cofiniteness. Use4.1 only to derive the independent module cofiniteness input in its selected VOA finite-theory application, and retain general all-state/zero-conformal-weight representatives.
+Under the two hypotheses dimℂ(V/C₂(V))<∞ and dimℂ(M/C₂(M))<∞, derive finite-dimensional Li graded pieces and finite-dimensional M/E_p(M) for every p. For n≥2 set b_n=1+(n−2)·2^(n−2), and prove the safe positive bound E_(b_n)(M)⊆C_n(M), hence the inclusion for every p≥b_n by decreasingness. Retain C_n(M)⊆E_(n−1)(M), and treat n=2 using E₁(M)=C₂(M). Use Li Lemma2.9 to replace positive Li pieces by nonempty words with every excess k_i≥1. For these words either some k_i≥n−1 or, since all k_i≤n−2 and their sum exceeds(n−2)·2^(n−2), there are at least 2^(n−2) positive-excess factors; apply Li Proposition3.4 and its stability/reordering lemmas. Li v1 equation3.12 prints a threshold 0 at n=2; do not infer E₀(M)=M⊆C₂(M) from that unqualified endpoint. Its proof uses a nonempty positive-excess word, which covers positive Li degree. The safe positive threshold and separate E₁ comparison retain the all-n conclusion without that false zero-degree claim. Thus dimℂ(M/C_n(M))<∞ for every n≥2. State C_n(M)=span{u_(−n)m} with all u∈V,m∈M. Provide the analogous adjoint result for V. These are Li Propositions4.4–4.5, valid for arbitrary VA/weak modules under their stated cofiniteness assumptions. A hypothesis on V alone does not supply module C₂-cofiniteness. Use 4.1 only to derive the independent module cofiniteness input in its selected VOA finite-theory application, and retain general all-state/zero-conformal-weight representatives.
 
-Acceptance: full graded-module actions/morphism naturality, intrinsic-versus-induced filtration comparison and exact quotient sequence, natural degreezero-generated surjection, and all-n cofiniteness with exact filtration indices. The adjoint/weak-module generic routes precede the conformal/Huang and tensor branches. Existing arc-to-Li/classical-freeness targets remain separate; no claimed injectivity/freeness or global module translation is introduced.
+Acceptance: full graded-module actions/morphism naturality, intrinsic-versus-induced filtration comparison and exact quotient sequence, natural degree zero-generated surjection, and all-n cofiniteness with exact filtration indices. The adjoint/weak-module generic routes precede the conformal/Huang and tensor branches. Existing arc-to-Li/classical-freeness targets remain separate; no claimed injectivity/freeness or global module translation is introduced.
 
 
 4.1 For a C₂-cofinite nonnegatively graded VOA, prove finite Zhu dimension,
@@ -1081,42 +855,11 @@ compatible-Hom bounds from the actual compatible inclusion of 1.7. Supply dual
 finite generation/enough-injectives when required; do not assume finiteness
 of the future tensor object.
 
-4.3a Transport the actual logarithmic fusion-finiteness theorem to the
-canonical space of 1.6b. On a matched source CFT-type C₂-cofinite VOA,
-for each of three grading-restricted generalized modules require finite
-generation of its actual underlying weak action and conclude
-`FiniteDimensional ℂ LogIntertwining_V(A,B;C)` for the full operator
-space, with every complex mode and log degree. Compare the source
-`logFusionFiniteFact_of_c2Cofinite` and its finite-length weak-module
-corollary in LogTensorFinLength through the all-mode/log natural linear
-equivalence. An old named-target comment is not the status of the later
-producer. Prove the exact agreement of the graded structures attached to
-finite-length weak modules with their canonical maximal generalized
-weights. The finiteness theorem does not replace the graded-structure
-or finite-generation theorem.
+4.3a For a canonical CFT-type C₂-cofinite VOA V, and three grading-restricted generalized V-modules A,B,C whose actual underlying weak actions are finitely generated, prove finite dimension of the full space `LogIntertwining_V(A,B;C)` of 1.6b, with all complex modes and every logarithmic power. A chosen grading must agree with actual maximal generalized L(0)-eigenspaces; finite-length weak modules enter this statement only after supplying that grading, lower truncation, finite pieces and finite generation. These are independent suppliers, not consequences of the desired fusion-finiteness conclusion.
 
-Also compare the independent finite-data statement: outside finite input
-weight sets F₁,F₂ the actual input pieces lie in their C₂ parts; for some
-C∈ℝ every stable output submodule with all projections below C zero is
-zero; a finite F₃ contains all nonzero output weights with real part below
-C. The source evalMap restricts a full operator to weight triples and
-log degrees, at mode α₁+α₂−α₃−1. Transport its injective map into the
-finite product of bilinear weight-piece maps, retaining the proved
-log-degree cutoffs. Its eq_zero_of_base derives all-mode vanishing from
-these actual finite restrictions and the stable-image argument; finite
-restrictions alone are not injective without those suppliers.
+Also prove the finite-data criterion on canonical carriers. Require finite input weight sets F₁,F₂ such that outside them the actual input weight spaces lie in their C₂ parts; a real threshold b such that any stable output submodule with all projections at real weights below b zero is zero; and a finite F₃ containing all nonzero output weights with real part below b. For each triple (α₁,α₂,α₃) derive the needed uniform logarithmic-degree cutoff from the actual generalized-weight nilpotence/truncation inputs. Restriction of an operator at mode `α₁+α₂−α₃−1` and those log degrees defines a linear evaluation map into the finite product of bilinear maps `A_[α₁]×B_[α₂]→C_[α₃]`. Prove its injectivity by C₂ reduction, full logarithmic Jacobi/derivative identities and the stable-image argument: vanishing of the finite restrictions forces every mode/log coefficient to vanish. Finite restrictions alone do not give injectivity without these hypotheses.
 
-Use 4.1 to derive those finite-generation/length premises for the chosen
-canonical category; retain its independent general nonnegative proof,
-since the source VOA/CFT and global real-part-bound restrictions are
-stronger. For a finitely generated contragredient target, compare the
-actual restricted dual before applying the same theorem. Feed the
-P(z)-map finiteness through 1.7's full reconstruction equivalence, not
-through mere injectivity of the log-zero part. No tensor object, analytic
-convergence or semisimplicity is a premise of this finite-space theorem.
-**Needs:** 0.2a, 1.2a–1.3a, 1.6b–1.7, 4.1 and 4.3's finite evaluation
-suppliers. Source: Huang, 0712.4109v1, Proposition 4.4, with its category
-hypotheses derived from Proposition 4.1 and retained explicitly.
+Use 4.1 to derive the finite-generation/length premises for the selected canonical category. Retain its independent general nonnegative-grading proof; the CFT/global-real-bound specialization above does not replace that broader branch. When the target is a finitely generated restricted contragredient, first identify its actual restricted dual. Transfer finiteness to P(z)-maps through 1.7's full all-log reconstruction equivalence, not merely the log-zero part. No future tensor object, analytic convergence or semisimplicity is assumed. *Needs:* 0.1–0.2, 1.2–1.3, 1.6b–1.7, 4.1 and 4.3's finite evaluation suppliers. Source: Huang 0712.4109v1 Proposition4.4, with category hypotheses explicitly retained and derived through Proposition 4.1.
 
 4.3b Construct actual projective covers for the simple modules needed in
 7.2's logarithmic category. For each simple L, construct an object P_L
@@ -1151,17 +894,17 @@ Source: Huang, 0712.4109v1, Theorems 3.22–3.23 and Proposition 4.1.
 
 4.3c Establish the actual finite abelian category and its finite algebra comparison.
 
-For the category C of grading-restricted generalized modules with actual all-mode morphisms, prove essential smallness, ℂ-linearity and the abelian axioms using actual kernels, cokernels, finite biproducts and image/coimage comparisons of1.1–1.2. Every such construction must remain in C with maximal generalized weights and the stated support/lower bounds. An additive carrier or a collection of finite-length modules alone is not an abelian-category instance.
+For the category C of grading-restricted generalized modules with actual all-mode morphisms, prove essential smallness, ℂ-linearity and the abelian axioms using actual kernels, cokernels, finite biproducts and image/coimage comparisons of 1.1–1.2. Every such construction must remain in C with maximal generalized weights and the stated support/lower bounds. An additive carrier or a collection of finite-length modules alone is not an abelian-category instance.
 
-Under Huang0712.4109v1 Theorem3.24's hypotheses — state C₁-cofiniteness, a positive integerN bounding the absolute differences of real lowest weights of irreducibles, and finite-dimensional A_N(V) — derive finite length, finitely many simple isomorphism classes, finite-dimensional actual Hom spaces and enough projectives. Do not import Section4's additional R-grading/module C₁ condition into3.24. For the positive-energy C₂ specialization derive the required hypotheses by Proposition4.1. Preserve4.1's independent general nonnegative endpoint and its category comparison.
+Under Huang 0712.4109v1 Theorem3.24's hypotheses — state C₁-cofiniteness, a positive integer N bounding the absolute differences of real lowest weights of irreducibles, and finite-dimensional A_N(V) — derive finite length, finitely many simple isomorphism classes, finite-dimensional actual Hom spaces and enough projectives. Do not import Section 4's additional R-grading/module C₁ condition into 3.24. For the positive-energy C₂ specialization derive the required hypotheses by Proposition 4.1. Preserve 4.1's independent general nonnegative endpoint and its category comparison.
 
-For Hom finiteness, decompose a finite generating family into finitely many actual homogeneous components, using invariance of the mode-generated submodule under L(0) and polynomial generalized-weight projection. Evaluation on those chosen generators embeds Hom_C(M,N) linearly into the finite product of N_[α] at the generator weights. Prove injectivity using all-mode preservation and generation, and finite-dimensionality using the actual target weight pieces. The alternative primary proof uses quasi-finite-dimensional restrictions below a real boundR; retain that hypothesis when using that proof. Do not assume every Hom is finite merely because each weight piece is finite.
+For Hom finiteness, decompose a finite generating family into finitely many actual homogeneous components, using invariance of the mode-generated submodule under L(0) and polynomial generalized-weight projection. Evaluation on those chosen generators embeds Hom_C(M,N) linearly into the finite product of N_[α] at the generator weights. Prove injectivity using all-mode preservation and generation, and finite-dimensionality using the actual target weight pieces. The alternative primary proof uses quasi-finite-dimensional restrictions below a real bound R; retain that hypothesis when using that proof. Do not assume every Hom is finite merely because each weight piece is finite.
 
-Use4.3b's simple projective covers and finite-length induction to construct an epimorphism from a finite direct sum of these covers to every object. For an extension0→K→M→L→0 with L simple, lift the coverP_L→L through M→L, combine it with a previously constructed projective epimorphism onto K, and prove the combined map surjects ontoM. Then P=⊕_i P_i is a projective generator; prove epimorphisms from finite direct sums of P and faithfulness of Hom(P,-), not just nonvanishing on simple objects. The source family is finite and chosen up to actual module isomorphism; no single-copy epimorphism P→M is asserted for everyM.
+Use 4.3b's simple projective covers and finite-length induction to construct an epimorphism from a finite direct sum of these covers to every object. For an extension0→K→M→L→0 with L simple, lift the cover P_L→L through M→L, combine it with a previously constructed projective epimorphism onto K, and prove the combined map surjects ontoM. Then P=⊕_i P_i is a projective generator; prove epimorphisms from finite direct sums of P and faithfulness of Hom(P,-), not just nonvanishing on simple objects. The source family is finite and chosen up to actual module isomorphism; no single-copy epimorphism P→M is asserted for everyM.
 
-Consume the generic finite-algebra comparison of FiniteTensorAndExactModuleCategories0.1, already on roadmap main, without redefining its progenerator equivalence. This target owns its actual VOA specialization, ℂ-linearity, finite-dimensional algebra E=End_C(P), and the comparison of finite-length objects, all-mode morphisms, projectives and essential epimorphisms. Hom(P,M) is a right E-module by precomposition, f·a=f∘a; identify multiplication/composition conventions and the opposite algebra before using a left-module implementation. The finite algebra model is a consequence of the finite abelian structure, not a prerequisite used to circularly prove the VOA projective covers.
+Consume the generic finite-algebra comparison of FiniteTensorAndExactModuleCategories §0.1, without redefining its progenerator equivalence. This target owns its actual VOA specialization, ℂ-linearity, finite-dimensional algebra E=End_C(P), and the comparison of finite-length objects, all-mode morphisms, projectives and essential epimorphisms. Hom(P,M) is a right E-module by precomposition, f·a=f∘a; identify multiplication/composition conventions and the opposite algebra before using a left-module implementation. The finite algebra model is a consequence of the finite abelian structure, not a prerequisite used to circularly prove the VOA projective covers.
 
-Needs:1.1–1.2's actual abelian/weight closure,4.1's length/types,4.3b's covers, finite biproducts/linear Hom; FiniteTensorAndExactModuleCategories0.1 only for the final generic finite-algebra equivalence. No tensor object, semisimplicity, simple vacuum, rigidity or analytic convergence is used. Acceptance: actual category instances, finite generator-evaluation injection, finite-sum projective epimorphisms, finite algebra and natural equivalence on the same module/morphism carriers. Source:Huang0712.4109v1 Theorem3.24; finite algebra supplier EGNO§1.8/DSPS Proposition1.4 as qualified by its canonical owner.
+Needs: 1.1–1.2's actual abelian/weight closure,4.1's length/types,4.3b's covers, finite biproducts/linear Hom; FiniteTensorAndExactModuleCategories0.1 only for the final generic finite-algebra equivalence. No tensor object, semisimplicity, simple vacuum, rigidity or analytic convergence is used. Acceptance: actual category instances, finite generator-evaluation injection, finite-sum projective epimorphisms, finite algebra and natural equivalence on the same module/morphism carriers. Source:Huang 0712.4109v1 Theorem3.24; finite algebra supplier EGNO§1.8/DSPS Proposition1.4 as qualified by its canonical owner.
 
 
 ## Layer 5: genus-one Zhu theory
@@ -1190,16 +933,10 @@ one-point block F satisfies, on the upper half-plane,
 
 θ_Δ^(s)(F(a,τ))+Σ_(i<s)p_i(τ)θ_Δ^(i)(F(a,τ))=0.
 
-Choose s and all p_i after a and before F. Compare the actual functions,
-relation quotient and weighted differential operators with maintained
-Characters/Modularity/AKMLDE.lean (`MonicMLDEOn`) and
-AKMLDEUnconditional.lean
-(`IsSqPrimary.exists_monicMLDEOn_all_analyticBlocks_of_etingofFinite_uncond`).
-The latter supplies its structural grading, vacuum-weight and Serre-closure
-inputs for the source CFT VOA; prove their canonical transport rather than
-adding them as unexplained target assumptions. The fixed-primary and
-finite-dimensional HP₀ hypotheses remain. The source conclusion is not an
-arbitrary-state primary conversion theorem.
+Choose s and all p_i after a and before F. Prove the structural grading,
+vacuum-weight and Serre-closure statements on the canonical CFT VOA and
+its relation quotient. The fixed-primary and finite-dimensional HP₀
+hypotheses remain; this is not arbitrary-state primary conversion.
 
 5.1b For a quasi-lisse CFT-type VOA, use 4.0b and the ordinary-module trace
 identity/convergence suppliers to place each actual trace with insertion a
@@ -1320,8 +1057,27 @@ it does not supply the strict mode bounds used for C_m-cofiniteness or higher
 Zhu finite-dimensionality in Layer 4.
 
 
-**Irreducible C₂-cofinite source refinement.** On the same-universe ordinary
-carrier M, fix `N:OrdVModule W M`, C₂-cofiniteness and `N.IsIrreducible`. Reuse
+**Canonical irreducible C₂-cofinite refinement.** For an actual ordinary
+irreducible module over a C₂-cofinite VOA, construct a realized lowest
+weight h and natural-shift support on that same module, then a finite
+negative-mode generating seed family. Establish these claims through the
+actual module/weight/action comparison before applying the source proofs;
+C₂-cofiniteness alone is not a substitute for this comparison.
+
+For the same canonical module with its realized h, assume a finite seed
+family B generates by the specified negative-mode words and its nonzero
+weight components have degrees h+β, β∈ℕ. Prove there is a finite
+homogeneous family bot_j at h+β_j generating by those same words.
+Use the actual internal direct-sum decomposition, project every seed to
+its finitely many weight pieces and omit zeros. Prove generation of the
+new family before applying the all-index dimension/growth theorem;
+preserve carrier, module action, conformal weight and gauge α=h−c/24.
+The finite family need not be linearly independent. This is the canonical
+homogenization and growth adapter; its source expression is recorded below.
+
+**Proof provenance for this refinement.** On the same-universe source
+ordinary carrier M, fix `N:OrdVModule W M`, C₂-cofiniteness and
+`N.IsIrreducible`. Reuse
 the maintained `IrrModule` bundle and `IrrModule.toIrrLWModule`:
 the underlying carrier, ordinary structure and irreducibility witness are
 unchanged, with `toIrrLWModule_isMod` proved by rfl in the source. Use that
@@ -1337,7 +1093,7 @@ same actual module, without a scalar or module-equivalence change.
 a finite seed set B with `LWGenerated` on that same carrier. This is an
 existing finite-absorption theorem; its existence construction is not owned
 again by this roadmap. B is not supplied as a homogeneous family, so the
-remaining canonical adapter must prove
+source expression for the canonical homogeneous adapter above is
 
 `B.Finite ∧ LWGenerated N.toWeakModule B ∧ HasConformalWeight N h
  → ∃ finite homogeneous bot_j∈N.weight(h+β_j), β_j∈ℕ,
@@ -1387,7 +1143,7 @@ Characters/Modularity/GrowthBound.lean's `PBWSpanningData`,
 ConvergenceBridge.lean's `qSummable_gradedDim`, and BuhlSpanningC2.lean's
 separate adjoint and finite-bottom module results. Compare their exact
 hypotheses rather than transporting their names or file-level status labels.
-The source proofs and canonical transport have separate verification gates.
+The source proof hypotheses and canonical carrier/trace transport are separate required comparisons.
 
 5.1f Build a separate C₂ formal-block-system route for arbitrary-insertion
 coefficient growth, starting with the matched CFT-type source specialization.
@@ -1457,30 +1213,25 @@ an actual analytic transformation only after the complete convergence and
 trace comparison. For T the weight automorphy factor is 1; the general
 weight-k slash law remains separate.
 
-If a full representation is supplied with this diagonal T value, compare its
-actual group homomorphism and chosen basis with the VVMF carrier. A source
-homomorphism to square matrices has unit images because the domain is a
-group; supply the exact lift to GL and coefficient/basis transport. The source
-ModularData structure carries its S matrix and full representation; its T
-proof does not construct them or prove the actual S transformation. Full
-trace-span stability, independence and S covariance remain with 5.3, and
-are not inferred from S/T algebraic relations or the translation subgroup.
+If a full representation is independently supplied with this diagonal T
+value, compare its actual group homomorphism and chosen basis with the
+VVMF carrier. A multiplicative unital map from a group to square matrices
+has unit images; prove the exact GL lift and coefficient/basis maps.
+The T law alone neither constructs S nor proves the actual S transformation.
+Full trace-span stability, independence and S covariance remain with 5.3,
+and are not inferred from S/T relations or the translation subgroup.
 **Needs:** 5.1e/5.1f's complete evaluations, exact exponent/support maps,
 complex exponential periodicity, finite sums and representation-unit
-transport. Source proof material: ZhuTheorem.lean's formal T results and
-ModularData fields, and ConvergenceBridge.lean's `qEvalAt_translate` and
-`zhu_modularity_T_pow_analytic`. No common evaluator start is imposed on
-all modules, and no independent full modularity proof is claimed.
-
+transport. 
 5.1h Transport the complete analytic evaluator and formal-block equations on
 one fixed actual module at a time. Set α=h−c/24 and let S(v) be the canonical
 linear formal one-point trace. Supply its α+ℕ coefficient support and the
 all-insertion coefficient-norm bounds from 5.1f. With c_(v,n)=S(v)(α+n), prove
-that the complete HasSum evaluation is the same function as 5.1g's F(v,τ),
-and as the source qEvalAt/qEvalC under ℍ→ℂ. Use α for each module separately.
-The source anEval is a zero extension outside Im(z)>0; prove its equality
-on this open set and its local eventual equality before transporting any
-derivative. No equality or holomorphy across the real boundary is needed.
+that the complete HasSum evaluation is the same function as 5.1g's F(v,τ).
+Use α for each module separately. Define its zero extension to ℂ outside
+Im(z)>0 and prove local eventual equality with the upper-half-plane
+function before comparing derivatives. No holomorphy across the real
+boundary is required.
 
 For every positive half-plane cutoff δ and each v, bound the unprefactored
 terms by C(s·r)^n, where r=exp(−2πδ), 1<s and s·r<1. Retain the polynomial
@@ -1498,9 +1249,10 @@ tsum alone is insufficient. For repeated derivatives retain the actual
 polynomial-in-(α+n) coefficient and a proved normal majorant.
 
 Transport the exact lower support and normally summable convolution maps:
-With E_f(z)=Σ_(j≥0)f(j)q(z)^j, prove
-Eval_α(qConv f (S(v)),z)=E_f(z)·Eval_α(S(v),z). At coefficient n use the
-finite sum over 0≤j≤n; terms below the supported progression vanish. Prove the
+With E_f(z)=Σ_(j≥0)f(j)q(z)^j, define the supported convolution by
+`(qConv f S(v))(α+n)=Σ_(0≤j≤n) f(j)c_(v,n−j)`, zero off α+ℕ.
+Prove Eval_α(qConv f (S(v)),z)=E_f(z)·Eval_α(S(v),z).
+Terms below the supported progression vanish. Prove the
 all-index convolution equality and its absolute-summability hypotheses,
 including the exact Eisenstein normalization. Evaluation of finite sums and
 linear combinations uses their summability proofs. For mode-index finsums,
@@ -1518,13 +1270,6 @@ not replace the general zero-weight or logarithmic/pseudo-trace branches.
 **Needs:** 5.1's actual formal trace relations, 5.1f's all-insertion norms,
 5.1g's exact exponent/evaluation and the existing analytic carrier; normal
 series differentiation, lower-support convolution and proved mode cutoffs.
-Source proof material: QEvalHolomorphic.lean's hasDerivAt_qEvalC,
-differentiableOn_qEvalC and qEvalC_coe; QEvalConv.lean's
-qConv_apply_of_support/qEvalC_qConv; AnalyticBlock.lean's
-anEval_eventuallyEq/anEval_deriv and isAnalyticBlock_of_isFormalBlock;
-RhoS.lean's traceBlock_coe and BlockSpanning.lean's traceFun. Carrier and
-normalization comparisons, full source closure and destination acceptance
-proofs remain explicit obligations.
 
 5.1i For the matched self-modules of 0.3a–0.3d, give complete HasSum
 identities for the actual vacuum traces and their analytic functions.
@@ -1607,11 +1352,11 @@ or replace abstract-simple coverage by an image-defined family.
 
 Choose canonical representatives M_i and prove each has its actual lowest
 conformal weight h_i. Prove this family covers every irreducible ordinary
-module and compare its class/weight maps with 3.3a and 4.1. The source
-C₂ ordinary realization uses genuine strict-decrease spanning; the non-strict
-ordered growth package of 5.1e does not supply it. Match the canonical
-relative-PBW bottom map and projection on the regular Zhu module with the
-source induction quotient, rather than carrying an unexplained projection.
+module and compare its class/weight maps with 3.3a and 4.1. The ordinary
+realization needs genuine strict-decrease spanning; the non-strict ordered
+growth package of 5.1e does not supply it. Prove the relative-PBW bottom
+map and projection on the regular Zhu module through 3.0a's canonical
+induction quotient rather than assuming an unexplained projection.
 
 Construct the actual square-weight one-point traces F_i(v,τ), with their
 own α_i=h_i−c/24 and complete evaluations from 5.1f. Prove all-state trace
@@ -1647,20 +1392,10 @@ specific complete-reducibility-to-Zhu-semisimplicity comparison in 4.2b before
 using a rationality corollary; semisimplicity of A_0 is not asserted to prove
 all higher-Zhu semisimplicity or tensor rigidity.
 
-Source proof material: `VOA.zhuModularity_canonical_of_C2Cofinite_semisimple`
-in ZhuModularityCanonical.lean pins both the canonical family and its weights.
-McRaeO1FinitePhi.lean supplies finite Φ without a semisimple-Zhu premise;
-GNProp8Closure.lean supplies strict spanning and the explicit-projection
-pinned theorem; GNProp8PBW.lean supplies the regular-bottom projection via
-the relative-induction field of `VOA.pbw`. SqSlashBridge.lean supplies actual
-S-slash membership, not the whole trace-spanning proof by itself. The
-unpinned existential in ZhuModularityC2.lean is not a substitute for this
-conclusion. Primary context: Miyamoto, math/0209101v2, §1, pp. 1–2.
-These source proof terms and their full native closure have a separate gate
-from the canonical carrier/trace/representation transport.
 
-5.3b Transport the source-correct square-mode and slash interfaces, retaining
-the matched nonnegative/CFT specialization and the actual mode convention.
+5.3b Construct the all-state square-mode and globally linear slash
+interfaces on the canonical VOA, retaining the nonnegative/CFT
+specialization and the actual mode convention.
 First extend the ordinary-homogeneous square-coordinate modes linearly over
 the finite ordinary-weight decomposition of the first input. Prove equality
 with the canonical all-state square mode; no single chosen ordinary weight
@@ -1673,14 +1408,14 @@ For all square-homogeneous a∈V_[K], v∈V_[n] and every integer j, obtain
 when transferring the source proof. The earlier two-mode predicate with a
 simultaneously ordinary- and square-homogeneous first input is a consequence,
 not the full all-input statement. It does not suffice to extend slash to
-arbitrary states. The source SqModeWeight.lean supplies this stronger theorem;
-its earlier conditional graded-block interface does not show its absence.
+arbitrary states. Prove the full all-input commutator and mode-degree law
+before the mixed-state slash construction.
 
 Construct the internal direct sum of natural square-weight eigenspaces,
 including its actual finite-support decomposition maps and inverse laws.
 Prove natural-weight spanning using the lower-bounded filtration and
 L[0] triangularity; pairwise eigenspace independence alone is insufficient.
-Transport the source positivity hypotheses explicitly. Preserve the separate
+Retain the nonnegative-square-weight hypothesis explicitly. Preserve the separate
 general integer-graded branch if natural-weight spanning is unavailable.
 For each globally linear analytic block F define
 
@@ -1705,17 +1440,9 @@ separate separation/spanning arguments.
 **Needs:** 0.2a's conformal/grading and all-state field comparisons, 5.1's
 square-coordinate coefficients and 5.1h's exact analytic blocks; direct-sum
 maps, mode coefficient collapse, finite tails and Möbius/Serre covariance.
-Source proof material: SqModeLinear.lean's sqMode_of_mem_grading;
-SqModeWeight.lean's Lsq_zero_sqMode_comm/sqMode_mem_sqWeightSpace;
-SqWeightNat.lean's sqWeightSpace_nat_spans_top; SqGradedBlock.lean's
-sqWeightSpaceNat_isInternal/sqBlockSlash_of_mem and presentation maps;
-SqGradedBlockSlash.lean's IsSqGradedBlock.sqBlockSlash;
-SqSlashBridge.lean's sqRestrict_sqBlockSlash_eq_blockSlash and
-sqRestrict_blockSlash_mem_analyticBlocks. Full carrier comparisons and source
-native closure remain separate proof gates.
 
-5.3c Transport the repeated-eigenvalue trace-spanning and representation
-assembly on the actual complete family fixed in 5.3a. A family-size equality
+5.3c Prove repeated-eigenvalue trace independence, spanning and
+representation assembly on the actual complete family fixed in 5.3a. A family-size equality
 alone does not establish coverage; retain its class bijection and actual h_i.
 Within each common T-eigenvalue fibre prove h_j−h_i∈ℤ. Rebase a nonzero finite
 trace combination to the least integer offset, with proved lower-support
@@ -1765,15 +1492,6 @@ condition; each further comparison keeps its own explicit hypotheses.
 analytic trace and shifts; 5.3b's internal decomposition and slash membership;
 simple-module trace separation, symmetric-quotient dimension, relation-module
 finite generation and interior analytic uniqueness.
-Source proof material: FibreIndependence.lean's
-fibreIndependent_of_bottomSeparation, CharIndependenceAMod.lean's
-exists_vector_trace_separating, ZhuBlockCount.lean's
-finiteDimensional_and_finrank_analyticBlocks_le_card_Φ, SqAmbientRank.lean's
-rank_map_sqRestrict_analyticBlocks_le, SlashAmbientObstruction.lean's
-slashSpannedAtS_of_sqRank_le, TraceSpanningS.lean's traceSpanning_of_S and
-BlockSpanning.lean's rho_unique/rhoOf_mul/modularRepOf. ZhuModularityFibre
-and the canonical pinned leaf compose these interfaces; their source native
-closure and canonical comparison proofs remain separate gates.
 
 5.3d Compare each actual trace-vector with the existing integral-weight
 VVMF carriers, after 5.3a–5.3c have fixed the complete family and representation.
@@ -1794,8 +1512,9 @@ Subgroup restriction retains the actual full-group supplier or an explicit
 transported-cusp proof; it never evaluates a subgroup representation at an
 outside element. Growth does not itself assert boundedness or cuspidality.
 
-Let U_v be the span of all values F_v(τ). Prove U_v is ρ-stable and
-ρ(−I)|_(U_v)=(-1)^k id. Do not infer the scalar central equation on the whole
+Let U_v be the span of all values of the actual trace function F_v(τ).
+Apply VectorValuedModularFunctions §1.2 to its proved transformation law
+to obtain ρ-stability and ρ(−I)|_(U_v)=(-1)^k id. Do not infer the scalar central equation on the whole
 ambient module-index space from this one fixed-v trace. Choose exact finite
 coordinates on U_v, including the zero-dimensional case, and transport the
 representation, functions, inclusion and coefficients. Keep the original
@@ -1850,63 +1569,44 @@ with QSeriesPartitionsAndMockModularForms §§8.1/8.4a and ModularFormsPartII
 another roadmap's acceptance file or claims that its targets are proved.
 
 
-5.3e Prove finite-coefficient equality for the same actual trace-vector functions
-transported in 5.3d. Fix one common stable carrier, integral weight k,
-representation ρ, basis and gauge for F and G; compare genuine analytic
-functions and their complete Laurent coefficients. Labels or keys taken
-in independently reduced value-span coordinates are not directly comparable.
-This is an equality consumer, not construction or completeness of trace data.
+5.3e Apply VectorValuedModularFunctions §§4.1–4.2 to the same actual
+trace-vector functions of 5.3a–5.3d. Fix one common stable carrier, integral
+weight k, representation, basis and gauge for F and G. Supply the trace-
+specific comparison maps proving component holomorphy, covariance and
+all-cusp growth on that carrier. Independently establish N≥1 with the
+representation trivial on Γ(N), using 10.3c only after its projective-to-
+linear/scalar comparisons. Finite image, finite T-order or rational weights
+alone do not supply that hypothesis.
 
-Independently supply N≥1 with ρ trivial on Γ(N). The categorical branch of
-10.3c may provide this only after its projective-to-linear/scalar comparisons;
-finite image, finite T-order or rational weights alone do not. Restrict each
-component to the native scalar weight-k weak-form carrier on the same Γ(N).
-Supply a nonnegative integer pole bound p_c for F-G at every cusp in its
-actual strict-width coordinate q_(w_c). Choose m≥0 with m w_c≥p_c at every
-cusp and K=k+12m≥0. Using Δ's all-cusp order w_c and nonvanishing on the
-upper half-plane, identify H_j=Δ^m(F_j-G_j) as actual native holomorphic
-modular forms of weight K. An infinity-only bound or formal principal-part
-cutoff does not establish these all-cusp hypotheses.
+In the supplier's strict cusp coordinates verify each actual pole bound
+p_c, choose its clearing exponent m with m w_c≥p_c and K=k+12m≥0, and
+identify the exact coefficient maps for Δ^m(F-G). Apply its theorem with
+I=[SL₂(ℤ):Γ(N)], actual strict width w∞=N and B=(K I).toNat/12.
+Then equality of all complete component Laurent coefficients on
+`-m w∞ ≤ ℓ ≤ (B:ℤ)-(m:ℤ)w∞` implies equality of the actual trace functions.
+The generic all-cusp clearing, Sturm bound and finite-convolution sufficiency
+are supplied there; this unit proves that the trace functions satisfy those
+hypotheses and have those same coefficients. Keep both integer endpoints,
+including a negative upper endpoint, and zeros below the lower endpoint.
 
-Set I=[SL₂(ℤ):Γ(N)], take the native strict width w∞=N, and put
-B=(K I).toNat/12. Prove equality when every coefficient of every H_j
-through degree B in q_(w∞) is zero. Consume
-ModularForm.sturm_bound_finiteIndex_SL2Z on that exact scalar carrier;
-its hypothesis is B<order of the q-expansion, obtained from the B+1
-vanishing coefficients. Divide by the nonzero Δ^m to recover the same
-actual F=G. The known period N alone does not identify a smaller strict
-width; use CongruenceSubgroup.strictWidthInfty_Gamma.
+For original module labels the conversion `ℓ=N(α_j+n)` requires the
+independently kernel-qualified ambient diagonal trace representation.
+Prove its actual coefficient map and zero off-support positions. If only
+a common value-subspace kernel is known, first choose its actual T-eigenbasis
+and transport the complete coefficients by 5.3d; do not infer an ambient
+kernel. Apply the supplier's period-change rule `ℓ=t(n+r_j)` where needed,
+with its exact M^t=1 and integer shift conclusions. Repeated eigenvalues,
+integer-separated lifts and basis changes retain the same-function maps.
 
-Give the direct finite test on F-G by exact Laurent convolution:
-compare scalar coefficients for all integers
-`-m w∞ ≤ ℓ ≤ (B:ℤ)-(m:ℤ)w∞`.
-Pole clearing supplies zero coefficients below the lower endpoint, and
-Δ^m's leading order m w∞ makes these coefficients sufficient for H_j
-through B. Keep both endpoints in ℤ, even when the upper endpoint is
-negative. For original positive width w with w∞=t w, prove the actual
-monodromy identity M^t=1 and integer shift t r_j∈ℤ, then transport
-`ℓ=t(n+r_j)` and the supported congruence classes; fill the other positions
-with zeros. For the original module-label shifts α_j, the direct width-one formula
-ℓ=N(α_j+n), n≥0, requires the independently kernel-qualified ambient
-diagonal trace representation. If only a common value-subspace kernel is
-supplied, first transport to its actual T-eigenbasis and prove the coefficient
-maps; do not infer the ambient kernel. Derive real/integer exponent conditions
-from the exact chosen kernel identity, not a chosen rational replacement
-for complex α_j. Prove zero coefficients off the transported support.
-Basis changes, repeated eigenvalues and integer-separated lifts use
-5.3d's same-function coefficient maps.
-
-Acceptance requires the scalar weak-form comparison, all-cusp pole clearing,
-strict-width/Laurent conversion and finite test on the original complete
-traces. It gives no all-index integrality or positivity, prescribed-principal-
-part existence, new VOA realization, or identification of module classes
-from equal vacuum characters. The bounded unitary weight-zero uniqueness
-branch and general dictionary of 5.3d remain separate.
-**Needs:** 5.3d's actual holomorphy/covariance/growth/gauge maps;
-VectorValuedModularFunctions §§4.1–4.2's independently qualified native
-WeakForm/discriminant/Sturm/Laurent interfaces; exact subgroup/kernel,
-all-cusp pole and coefficient hypotheses. No reverse dependency from the
-general trace dictionary to categorical congruence is introduced.
+This gives finite equality of the complete traces, not module-class
+identification, all-index integrality/nonnegativity, prescribed-principal-
+part existence or VOA realization. The bounded unitary weight-zero branch
+and general dictionary of 5.3d remain separate.
+**Needs:** 5.3a–5.3d's actual evaluations/covariance/growth/coefficients;
+VectorValuedModularFunctions §§4.1–4.2 and `compare_via_scalar_sturm`;
+independent trace representation kernel, all-cusp bounds and exact
+module-label/strict-width conversion. No reverse dependency into the
+general trace dictionary is introduced.
 
 5.4 Build the nonsemisimple rational-weight supplier used in 5.5. For a
 one-point block, construct its lowest q/log coefficient as a symmetric linear
@@ -1984,8 +1684,8 @@ for each weight. LogarithmicPseudoTraceRecursion derives formal block
 identities from its recursion data, including an input a[-1] identity.
 Transport these algebraic producers through the coefficient/corner and
 same-module comparisons above; the inspected files do not discharge the
-uniform block bound, actual analytic spanning or rationality. This is a
-qualification of these selected entries, not a repository-wide absence claim.
+uniform block bound, actual analytic spanning or rationality. The uniform block bound, actual analytic spanning and rationality are
+separate targets on the canonical pseudo-trace family.
 **Needs:** 2.4's higher-Zhu quotients; 3.4's actual higher induction; 4.1's
 C₂ finite family; 5.1's formal Ward identities and analytic block evaluation;
 finite projective/symmetric-functional and nilpotent pseudo-trace interfaces.
@@ -2008,35 +1708,27 @@ For a nonempty factor family obtain a global lower bound from `min_i h_i`;
 an empty filtration gives M=0. Arbitrary finite-Zhu polynomial roots do not
 replace the realized factors or prove this all-weight statement.
 
-For the same M and actual grading, compare canonical `L(0)−L(0)_s` with
-maintained `LogVModule.L0nil`. At 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1,
-`VOA.LogTensor.Contra.L0nil_isNilpotent_of_finGen` in LogTensorUniformNil
-already proves a single
-power vanishes on the whole module. Its proof takes finitely many generators,
-bounds their local nilpotence exponents by a maximum, and proves the kernel
-of that power is stable under every actual mode. Finite generation then
-makes this kernel the whole module. Consume this producer after the matched
-finite-generation comparison; it does not require C₂ or real weights.
-Prove the all-state finite exponential/log-degree transport with this same
-nilpotent operator and choose a positive exponent also for the zero module.
+For the same M and actual generalized grading, set N=L(0)−L(0)_s.
+Prove N commutes with every actual mode. If M is finitely generated under
+those modes, choose finitely many generators, bound their local nilpotence
+exponents by a common positive exponent, and prove ker(N^r) is mode-stable.
+Generation gives N^r=0 on the whole original module. This algebraic theorem
+needs neither C₂-cofiniteness nor real weights. Prove the resulting all-state
+finite exponential and logarithmic-degree formulas with this same N, taking
+r≥1 also for the zero module.
 
-`VOA.LogTensor.LogFin.finGen_of_isNoetherian` in LogTensorFinLength supplies
-finite generation over
-the actual mode algebra; finite length supplies Noetherianity.
-`logOfFiniteLength` uses C₂ to construct the generalized grading. Compare
-its underlying weak module and modes with the original M before applying
-the uniform-bound theorem; a newly constructed LogVModule with an unmatched
-weak action is not a supplier for M. Layer 4 must still prove the finite
-length of every canonical category object rather than add it as a premise.
-This source route is an existing algebraic producer, not a new assertion of
-independent native closure validation.
+Prove finite length implies Noetherianity and finite generation over the
+actual mode algebra. When C₂ theory is used to construct a generalized
+grading, identify the original weak action and all modes before applying
+this theorem. Layer 4 still owns finite length for every category object;
+an unrelated newly constructed graded module does not supply that result.
 
-The selected `AndersonMooreInput` in AndersonMoore.lean has Nat coefficients,
-nonzero leading coefficients, actual convergent HasSum expansions and
-ordinary S-closed functions; AndersonMooreMain supplies its theorem.
-Match its strongly rational/PBW branch on the actual ordinary family.
-It does not discharge Miyamoto Corollary 5.10's adapted ℂ[τ]-coefficient
-argument for the nonsemisimple branch. Preserve that obligation in 5.4.
+For a separate ordinary-family arithmetic route, retain natural-number
+coefficients, nonzero leading coefficients, actual convergent HasSum
+expansions and S-closure on the same ordinary functions, together with the
+strong-rationality/PBW hypotheses of that route. It does not discharge
+Miyamoto Corollary 5.10's adapted ℂ[τ]-coefficient argument for the
+nonsemisimple branch; preserve that obligation in 5.4.
 **Needs:** 1.2/1.3's all-mode and generalized-weight comparisons; 1.4's
 Jordan/exponential interfaces; 4.1/4.2a's actual category and simple factors;
 5.4's genuine arithmetic. **Feeds:** 7.3 and 8.2's real-weight/uniform-Jordan
@@ -2062,8 +1754,8 @@ universal property and its intertwiner comparison. Construct existence from
 the finite fusion spaces and split decomposition of 6.1 and Layer 4;
 Proposition 4.17 alone assumes existence and does not supply it.
 
-6.2a Transport the maintained ordinary fusion construction only after the
-actual ordinary-category and natural intertwiner comparisons of 1.2a and 1.6a.
+6.2a Construct the ordinary fusion representing object on the canonical
+ordinary category using 1.2a and 1.6a's all-mode naturality.
 For fixed A,B, let R_i be a finite pairwise nonisomorphic family of simple
 ordinary modules, and prove finite-dimensionality of every `I(A,B;R_i)`.
 Choose finite bases b_(i,s). Construct the finite coordinate module
@@ -2078,9 +1770,9 @@ simple modules with equal lowest weights remain separate. Schur and the
 chosen bases give channel uniqueness; the split identity gives existence
 and uniqueness for N. These are module decomposition inputs, not an
 assumed tensor-product field. Derive them and the finite bases from the
-Layer 4 hypotheses for the headline endpoint. The source `StronglyRational`
-predicate and any PBW-dependent finiteness corollary require separate
-qualification; naming them does not discharge those canonical inputs.
+Layer 4 hypotheses for the headline endpoint. A different complete-
+reducibility predicate or PBW-dependent finiteness route needs its exact
+comparison with those canonical hypotheses.
 
 For every target prove the natural linear equivalence
 `Hom_V(T,N) ≃ I(A,B;N)`, with map `f ↦ f∘Y` on every complex mode.
@@ -2096,8 +1788,8 @@ remain the later Layer 8–9 targets.
 comparisons of representative/basis choices. Algebraic fusion existence does
 not assert analytic associativity.
 
-6.3a Transport the actual fusion bifunctor through the matched ordinary-module
-comparison. First fix a representing product P_(A,B) for every pair, as in
+6.3a Construct the canonical fusion bifunctor and its invariance under
+ordinary-module equivalences. First fix a representing product P_(A,B) for every pair, as in
 6.2–6.2a. Define f⊠g as the unique factor of Y_(A′,B′) precomposed by the
 actual all-mode maps f:A→A′ and g:B→B′. Prove, for every complex mode n,
 
@@ -2112,8 +1804,9 @@ These algebraic constructions consume the chosen actual products; their
 functor laws do not add a strong-rationality assumption. The existence
 supplier for all products retains its own Layer 4 premises.
 
-Make the module comparison of 1.2a into an actual complex-linear equivalence
-E:C_source→C_matched, with quasi-inverse Q and unit/counit preserving the
+For canonical ordinary categories C and C′, let E:C→C′ be the complex-
+linear module equivalence induced by the VA isomorphism of 1.2a, with
+quasi-inverse Q and unit/counit preserving the
 underlying all-state module maps. Define the transported product at A,B by
 E(P_(Q(A),Q(B))); transport its universal intertwiner using the inverse
 counit maps on A,B and 1.6a's natural all-mode intertwiner comparison.
@@ -2131,7 +1824,7 @@ universal mode to obtain a natural isomorphism of bifunctors, with
 `η_(A′,B′) ∘ (f⊠_P g) = (f⊠_P′ g) ∘ η_(A,B)`.
 Prove identity and composition of these choice comparisons by the same
 mode extensionality, including zero products and repeated simple labels.
-For the vacuum, compare E(V_source) with V_canonical and transport the
+For the vacuum, compare E(V) with V′ and transport the
 natural left unitor furnished by the actual module field. Preserve the
 right-unit/skew comparison with its actual phase as in 9.2a; the right
 unitor itself is algebraic, before the triangle and analytic coherence. Changing a basis,
@@ -2223,9 +1916,9 @@ in a tensor record.
 
 Fix z≠0 and the same branch and universal maps of1.7/7.2. For a morphism f:A→B in the selected abelian category, let q:B→C be its actual cokernel. Prove
 A⊠_z X→B⊠_z X→C⊠_z X→0
-is right exact, and prove the corresponding sequence withX in the first variable. Construct the tensor maps by the same universal intertwining operators and prove identity/composition, ℂ-linearity and naturality in the fixed input and target. Derive finite biproduct preservation from the same full-operator decomposition.
+is right exact, and prove the corresponding sequence with X in the first variable. Construct the tensor maps by the same universal intertwining operators and prove identity/composition, ℂ-linearity and naturality in the fixed input and target. Derive finite biproduct preservation from the same full-operator decomposition.
 
-For every targetN, prove that precomposition withq identifies LogIntertwining_V(C,X;N) with the kernel of precomposition withf on LogIntertwining_V(B,X;N). An operator vanishing on f(A) factors uniquely through the actual quotient C=B/im(f). Descend every coefficient, every log power, all-state Jacobi, derivative, truncation and maximal generalized-weight conditions; check independence of quotient representatives. Transfer the exact sequence of operator spaces through1.7's full branch-matched P(z) correspondence and7.2's all-target representing bijection. Yoneda/cokernel uniqueness then identifies C⊠_z X with the actual cokernel of f⊠_z id_X, including the comparison of quotient projections. Repeat in the other input; do not use braiding to replace that proof before coherence exists.
+For every target N, prove that precomposition withq identifies LogIntertwining_V(C,X;N) with the kernel of precomposition withf on LogIntertwining_V(B,X;N). An operator vanishing on f(A) factors uniquely through the actual quotient C=B/im(f). Descend every coefficient, every log power, all-state Jacobi, derivative, truncation and maximal generalized-weight conditions; check independence of quotient representatives. Transfer the exact sequence of operator spaces through 1.7's full branch-matched P(z) correspondence and7.2's all-target representing bijection. Yoneda/cokernel uniqueness then identifies C⊠_z X with the actual cokernel of f⊠_z id_X, including the comparison of quotient projections. Repeat in the other input; do not use braiding to replace that proof before coherence exists.
 
 Keep the selected category's subquotient closure and7.2's actual representability as prerequisites. No numerical fusion formula, finite-dimensional log-zero restriction, analytic continuation, rigidity or flatness supplies this descent. The target proves right exactness only; preservation of kernels, tensoring projectives and rigid exactness require their separate later hypotheses/proofs. Theorem3.24 establishes finite abelian structure and does not assert this tensor theorem. This is an owned formal quotient/universal-property deduction from1.1–1.2,1.6–1.7 and7.2, not an additional source theorem attributed to Huang.
 
@@ -2260,8 +1953,8 @@ For the ordinary specialization, Huang, math/0206206v3, Theorems
 convergence route; math/0303049v4, Theorem 7.2 supplies the headline
 hypothesis bridge, including real weights.
 
-8.2a Transport the maintained ordinary four-point representability bridge
-using 6.3a's same products and maps. For X,Y,Z,T in the matched category,
+8.2a Construct the ordinary four-point representability comparison on
+6.3a's canonical products and maps. For X,Y,Z,T in that actual category,
 let I=I(P_(X,Y),Z;T) and J=I(X,P_(Y,Z);T). Define their complete scalar
 evaluations on homogeneous x,y,z and a functional supported on the actual
 T-weight δ, at z₂=1, z₁=1+u, 0<u<1. Use one intermediate-weight index w:
@@ -2285,12 +1978,11 @@ sums. Prove faithfulness by coefficient uniqueness on the complete analytic
 functions, finite intermediate-channel decomposition and universal-mode
 spanning; then reassemble to every reducible external module. Retain each
 input to the coefficient uniqueness and finite-presentation arguments.
-The maintained TensorCatReducible and TensorCatFaithful provide
-ordinary_fourPoint_convergence_range_pbw and ordinaryFourPointInput_pbw,
-with genuine proof bodies for this PBW-relative StronglyRational branch.
-Compare their exact strong-rational, finite-Φ, PBW and all-weight support
-suppliers to Layer 4 and this section's analytic inputs. The earlier
-channelwise TensorCatTransport result alone is not that full comparison.
+For the strongly rational PBW-relative specialization, retain the finite-Φ,
+PBW and all-weight support hypotheses and compare them with Layer 4's
+actual category/presentation and this section's analytic inputs. All three
+complete analytic assertions still refer to these same canonical products;
+a channelwise comparison alone does not supply that full comparison.
 
 Under these proved inputs, form the linear comparison `R_T=ev_prod⁻¹ ev_iter`
 on their common range. Prove output naturality by pulling back supported
@@ -2302,6 +1994,12 @@ input naturality and its exact evaluation comparison before transporting it
 to the canonical module category. Reassembly and every naturality law must
 use the same analytic evaluation and the same choice of products.
 
+Proof provenance: maintained TensorCatReducible and TensorCatFaithful
+provide ordinary_fourPoint_convergence_range_pbw and
+ordinaryFourPointInput_pbw on their strongly rational PBW-relative source
+branch. Reuse those proof bodies through the actual category/product and
+all-weight comparisons above; source predicate names are not the canonical
+target objects. TensorCatTransport's earlier channelwise result is weaker.
 Source: TensorCatEvaluation's FourPointTest and evaluation maps;
 TensorCatNatural's ordinaryFourPointCompare_spec/output/inputs and
 NaturalReassociation.associator_naturality; TensorCatReassociation's
@@ -2314,62 +2012,30 @@ Layer 9's separate statements and analytic suppliers.
 finite split presentations, and 8.1–8.2's coefficient/convergence/uniqueness
 inputs. The general logarithmic endpoint of Layers 7–9 is unchanged.
 
-8.2b Transport the maintained logarithmic analytic producers on the same
-actual coefficients, supplementing 8.2a's ordinary branch. At source pin
-72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1, LogHuangODEConvergence proves
-`summable_log_product_twoVar` and `summable_log_iterate_twoVar` for five
-actual LogVModules, C₂ and finite generation of their underlying weak modules.
-For fixed complex a,b and log degrees k,l, the product terms are
-`f(Y₁_(a+n,k)(x,Y₂_(b−n,l)(y,z))) z₁^(−a−n−1) z₂^(−b+n−1)
-(log z₁)^k (log z₂)^l`, n≥0, and their norms are summable when
-`0<|z₂|<|z₁|`. The iterate theorem retains the corresponding actual Y₃/Y₄
-terms for `0<|z₀|<|z₂|`. Compare complex powers, mode indices and the fixed
-log convention with the canonical completed evaluations of 1.7; identify
-z₀=z₁−z₂ with compatible branches in the product/iterate overlap.
+8.2b Work on a canonical conformal V with C₂-cofiniteness and five grading-restricted generalized modules M₁,…,M₅ whose underlying weak modules are finitely generated. Use actual maximal generalized-weight spaces, the full logarithmic operators of 1.6 and supported-dual/completion dictionaries of 1.3/1.7; do not add CFT type or L(0)-semisimplicity. For the product take I₁ of type (M₁,M₅;M₄) and I₂ of type (M₂,M₃;M₅), actual input vectors x,y,z and a linear test f on M₄. For every complex a,b and natural log degrees k,l, prove absolute summability over n∈ℕ of the actual terms
 
-LogAssocConvergence's `summable_log_product_integerCoset` extends the product
-sum to every integer translate of any selected coset and fixed k,l. Its
-actual truncation shifts the coset base and proves the shifted negative tail
-vanishes; it does not assume the original vectors homogeneous or supported
-in one coset. Match this shift and the original all-state modes. To obtain
-whole-block absolute convergence, prove a finite decomposition into relevant
-weight cosets and log degrees, with bounds uniform over the intermediate
-pieces occurring in that block. Reassemble the same scalar matrix coefficient
-and identify its HasSum with the canonical product/iterate. Per-input finite
-log degree or a convergence theorem for each separate coset alone does not
-justify a sum over all cosets/log degrees or interchange infinite sums.
+`f(I₁_(a+n,k)(x,I₂_(b−n,l)(y,z))) z₁^(−a−n−1) z₂^(−b+n−1) (log z₁)^k(log z₂)^l`
 
-LogHuangODEIterPointAnalytic proves `subexp_of_summable_unitDisc`,
-`analytic_collision_equation` and `collision_frobenius_expansion` for the
-same `Ev κ σ H`. The inputs are a subexponential coefficient series H and
-a polynomial monic collision relation with coefficients in `ratRing 0`.
-The conclusion expresses that same evaluated function, on `overlapDomain`,
-as a finite convergent log-Frobenius family. Prove the actual coset coefficient
-series is this H, its collision relation has the required coefficients,
-and its exponential coordinate/branch agrees with the original analytic
-matrix coefficient. A separately chosen ODE solution or a formal Frobenius
-series is not this equality. This local producer alone does not prove
-product/iterate range equality, global continuation or associativity.
+on `0<|z₂|<|z₁|`, with a fixed compatible branch convention. For the iterate take I₃ of type (M₅,M₃;M₄) and I₄ of type (M₁,M₂;M₅), retaining the actual terms
 
-Retain HLZ VII Theorems 11.6/11.8 and Remark 11.7's full scope in 8.2.
-The coefficient system belongs to the same actual multipoint series over
-`ℂ[z_i^±1,(z_i−z_j)^−1]`. Its regular-singular comparison must give the
-required form of solution expansions. Theorem 11.8's uniform log-power bound
-uses finite generation of the coefficient image of T/J; prove the bound for
-the specified family rather than replace it with unrelated per-state ODEs.
-Prove absolute convergence for arbitrary positive numbers of intertwiners,
-including the triple instance needed by HLZ VIII Assumption 12.2. Compare
-actual generalized-weight projections and justify double-sum rearrangements.
-Product/iterate equality, category expansion/realization and collision/branch
-continuation remain distinct obligations; the inspected two-intertwiner
-producers are not the full triple/five-point theorem.
-**Needs:** 1.3's matched restricted duals and actual generalized weights;
-1.6/1.7's full logarithmic operators/evaluations; 4.1 and 5.5a's finite
-category/weight/Jordan suppliers; 7.2/7.3's same products and finite generation;
-8.1's coefficient, ODE and analytic APIs. **Feeds:** 8.3 and Layer 9.
-Retain the general nonnegative C₂ endpoint and qualify the selected source
-objects; do not add semisimplicity or CFT type, or claim independent native
-validation from the presence of these source proof bodies.
+`f(I₃_(a+n,k)(I₄_(b−n,l)(x,y),z)) z₂^(−a−n−1) z₀^(−b+n−1) (log z₂)^k(log z₀)^l`
+
+on `0<|z₀|<|z₂|`. Their domains and mode/output roles are distinct. In the common configuration prove `z₀=z₁−z₂` and the precise compatible branch comparison rather than silently changing logarithms.
+
+Extend the product summability to every integer translate of a selected exponent coset. Use the actual inner-operator truncation to shift its base, prove the shifted negative tail vanishes and reindex back to the original all-state coefficients. Do not require the original vectors homogeneous or supported in one coset. For a whole completed weight block, prove the needed finite decomposition into relevant cosets/log degrees and bounds uniform in the intermediate pieces that occur there. Prove the full joint norm sums and justified rearrangements before identifying HasSum with the canonical completed product or iterate. Individual-coset convergence or per-input finite log degree alone does not justify an unrestricted sum over cosets/log degrees.
+
+For the local collision comparison, define the scalar coefficient series H(X)=Σ h_n X^n from precisely these actual modes on a specified block. Give the collision chart, its analytic change of variable, nonzero scalar prefactor and chosen logarithms explicitly. On the stated overlap domain prove that the original summed matrix coefficient equals the evaluation of H with that change of variable and prefactor. These data must be computed from the original coordinates and operators; do not choose an unrelated function or guess the ratio, exponential or collision coordinate.
+
+Prove H has subexponential coefficient growth, for example from absolute summability at every point of its unit disk. Derive the actual monic differential relation for this H from the common multipoint coefficient system. Define its series differential operator by the explicit chart/prefactor conjugation of differentiation, and prove the conjugation formula on H and its iterates. Specify the rational coefficient expansions and their poles/regular-singular orders at the collision. After substituting the same chart, prove the evaluated matrix coefficient satisfies the resulting analytic ODE. A monic formal relation assumed for a generic series is a conditional analytic supplier, not a proof that the VOA coefficient series has that relation.
+
+Under the resulting regular-singular hypotheses, construct a finite convergent logarithmic Frobenius expansion of that same function on the specified branch/overlap, with actual exponents, finite log powers and holomorphic coefficient series. Prove equality of the analytic function, not merely a formal expansion or existence of another ODE solution. When using a supplier which evaluates rational coefficients at exp(t), prove the exact identification with the original collision chart and every prefactor; its exponential variable does not by itself identify the VOA collision coordinate. The zero series and order-zero relation are retained (an order-zero relation forces H=0, and may be presented as a first-order zero equation).
+
+Retain HLZ VII Theorems 11.6/11.8 and Remark 11.7 in their full stated classes. The C₁-cofinite/quasi-finite-dimensional branch requires those actual module properties or a proved implication from the selected C₂/finiteness branch. Its differential system is on the same actual multipoint coefficients over `ℂ[z_i^±1,(z_i−z_j)^−1]`, and regular singularity must yield the prescribed solution expansion form. The uniform log-power bound for a specified family requires finite generation of the coefficient image of T/J. Do not replace it by independent per-state ODEs or a pole bound alone.
+
+Prove the full absolute convergence and multivalued continuation for arbitrary positive numbers of intertwiners, including the triple instance required by HLZ VIII Assumption 12.2. Compare actual generalized-weight projections and justify both double-sum orders. Product/iterate common-range equality, category expansion/realization, analytic continuation, parallel transport and associativity remain their separate obligations; a local two-intertwiner or collision equation does not prove triple/five-point sewing or coherence.
+
+*Needs:* 1.3, 1.6–1.7, 4.1/5.5a's actual finite-weight/Jordan suppliers, 7.2–7.3's same products and finite generation, and 8.1's coefficient/ODE/regular-singular analytic APIs. **Feeds:** 8.3 and Layer 9. Preserve the general nonnegative C₂ endpoint and the full logarithmic category, rather than replacing them with a finite list of source modules or ordinary semisimple examples.
+
 
 8.3 Construct products for every z≠0, parallel transport, homotopy
 invariance and natural associativity/swap isomorphisms.
@@ -2478,10 +2144,10 @@ naturality, pentagon, triangle and both hexagons, giving an additive braided
 monoidal category; when C is also abelian, give its braided tensor category.
 Source: HLZ VIII Theorem 12.15.
 
-9.2a Transport the ordinary associator and unitors through the actual
-categorical comparisons of 6.3a and 8.2a, with explicit coherence suppliers.
+9.2a Construct the canonical ordinary associator and unitors on the
+representing products of 6.3a and 8.2a, and prove their coherence.
 Fix the same representing products and the associator obtained from the
-complete four-point range comparison. Use the source's upper-half-plane
+complete four-point range comparison. Fix the upper-half-plane
 skew phase `c_n=exp(−πi(n+1))` and its inverse phase. In modes the skew is
 `c_n Σ_(j≥0) ((−1)^j/j!) L(−1)^j Y_(n+j)` with the input vectors exchanged;
 truncation makes this sum finite. Prove all-state naturality and preservation
@@ -2542,25 +2208,12 @@ chosen vacuum associator satisfying the triangle must first be proved equal
 to the global analytic associator. No arbitrary vacuum-module vector or
 independent inner mode is required by this reduced test.
 
-Compare the source triple/fourfold mode-spanning maps, five-point evaluations,
-unitors and the actual associator with the canonical ones using 6.3a's
-all-mode natural product comparisons. Transport naturality, pentagon and
-triangle as equalities of these same module maps; then instantiate the
-canonical monoidal structure. The source monoidalCategoryOfModes consumes
-those equalities, and monoidalCategoryOfStronglyRationalSewing still consumes
-FivePointSewingInput and VacuumCreationCompatibility even though its
-four-point PBW-relative input is supplied. Qualify any later producer of
-those remaining inputs before using it; no source-wide absence is inferred
-from these assembly files. The braiding, both hexagons and logarithmic HLZ
-construction retain 9.2–9.3's full independent targets and suppliers.
+Prove the full naturality, pentagon and triangle as equalities of the same
+canonical module maps and instantiate the monoidal structure. The braiding,
+both hexagons and the general logarithmic HLZ construction remain the
+independent targets of 9.2–9.3. A conditional monoidal assembly does not
+supply five-point sewing or vacuum creation compatibility.
 
-Sources: maintained TensorCatSkewUnit/BraidingSkewJacobi for full skew and
-right-unit naturality; TensorCatVacuum for creation and triangle reduction;
-TensorCatFivePoint/Sewing for the common chart, five edges, norm-fiber/Fubini
-criterion and conditional sewing assembly; TensorCatCoherence for nested
-mode spanning and monoidal packaging. These source-to-canonical interfaces
-refine the ordinary specialization of HLZ VIII §12, not its general
-logarithmic hypotheses or an arbitrary associator family.
 **Needs:** 1.3a's matched supported duals; 1.6a's full skew comparison;
 6.3a's actual bifunctor/category equivalence; 8.2a's normalized associator;
 8.2/9.1's exact triple analytic suppliers and coefficient uniqueness.
@@ -2628,26 +2281,18 @@ coordinate factors. Derive both continued-iterate identities, then the
 analytic identities and both hexagons. Local overlap equalities alone do
 not close this cycle.
 
-The maintained BraidRibbonBraiding supplies the actual algebraic maps,
-naturality, inverse, monodromy and unit comparison. BraidRibbonHexagon
-supplies analytic/forward equivalence and reverse-from-inverse; its earlier
-conditional assembly is superseded in the PBW-relative ordinary branch by
-HexagonCloseResidual's productHalfPlaneContinuation_pbw, hexagonInput_pbw
-and braidedCategory_stronglyRational_pbw. Their proof bodies use finite
-external/weight-class reassembly, the Huang ODE and the chart continuation,
-followed by HexagonCloseTranslate/Glue/Final. Compare these suppliers and
-all their source hypotheses to the canonical objects before importing the
-result. PentagonCloseMain likewise assembles named later five-point
-summability, faithfulness, edge and vacuum suppliers for the same source
-associator; 9.2a's conditional records are not a source-wide missingness claim.
-Preserve the source PBW theorem as a separately qualified canonical supplier;
-no transitive native certification or canonical proof is asserted here.
+For the PBW-relative strongly rational specialization, prove the exact
+canonical PBW comparison and all finite external/weight-class reassembly,
+product ODE and chart-gluing hypotheses used above. Reuse its supplied
+monoidal structure; its braiding must satisfy both hexagons for that same
+associator. The specialization does not remove the general logarithmic
+construction or original Huang hypotheses.
 Transport the same monoidal structure, braiding and hexagon equalities
 through the actual equivalence and all-mode product comparisons. This yields
 the ordinary braided structure; rigidity, pivotal monoidality, ribbon,
 nondegeneracy and the full logarithmic construction remain 9.3–10's targets.
 **Needs:** 1.3a, 1.6a, 6.2a, 6.3a, 8.2a, 9.2a; full Huang product-ODE and
-Frobenius suppliers in 8.2/9.1; source PBW comparison; canonical monoidal
+Frobenius suppliers in 8.2/9.1; canonical PBW comparison; canonical monoidal
 and braided APIs. Sources: FHL skew symmetry; Huang convergence/extension;
 HLZ VIII §12; the pinned maintained files named above.
 
@@ -2657,25 +2302,25 @@ braided tensor category. Preserve the complex-weight definition. A conditional
 assembly taking tensor existence or convergence as input does not discharge
 this endpoint. Compare CFT and general nonnegative constructions.
 
-9.3a Transport the existing logarithmic five-point joint sums to the
-same canonical completed coefficients used in 9.3. First restrict to the
-matched source VOA/CFT carrier identified in 0.2a, with C₂-cofiniteness,
+9.3a Prove the logarithmic five-point joint-sum and analytic comparisons
+on 9.3's same canonical completed coefficients. For the CFT-type
+specialization, fix the actual canonical VOA with C₂-cofiniteness,
 seven actual grading-restricted generalized modules, finite generation of
 each underlying weak module, three specified logarithmic intertwining
 operators, four homogeneous inputs with their actual complex weights,
 and a scalar linear test on the output. For fixed a,b,c∈ℂ and k,l,j∈ℕ,
-retain the actual modes (a+m,b−m+n,c−n), m,n∈ℕ. The maintained Product,
-Pair and Mid convergence suppliers already prove joint norm summability
-of C_mn·t^m·u^n and both iterated-sum orders for their respective actual
-coefficients. Product requires ‖t‖<1 and ‖u‖<1; Pair and Mid require
+retain the actual modes (a+m,b−m+n,c−n), m,n∈ℕ. Prove joint norm summability of C_mn·t^m·u^n and both iterated-sum
+orders for the actual product, pair and middle bracketings, consuming the
+qualified source proofs only after identifying these canonical coefficients. Product requires ‖t‖<1 and ‖u‖<1; Pair and Mid require
 ‖t‖+‖t‖‖u‖<1 and ‖u‖<1. Do not replace the latter by the product polydisc.
 
-They also supply joint absolute convergence of the complete logarithmic
-polynomial Σ_(k,l,j) e₁^k e₂^l e₃^j C_mn(k,l,j). The sum is finite by
+Prove joint absolute convergence of the complete logarithmic polynomial
+Σ_(k,l,j) e₁^k e₂^l e₃^j C_mn(k,l,j) on those same coefficients. The sum is finite by
 common module-level log cutoffs from finite generation, uniform in m,n;
 it is not a log-free truncation or a collection of statewise bounds.
-Consume these producers and their full-log Fubini consequence rather
-than asking again for joint summability of the same fixed coefficient.
+Transport the qualified full-log Fubini proof through the exact coefficient
+identities; this consumes an existing proof rather than re-proving its
+source statement on a renamed source record.
 
 Prove the transport identity to the canonical three-intertwiner scalar
 block on a specified noncollision chart: identify the actual operators,
@@ -2698,16 +2343,21 @@ continue the same analytic matrix coefficient. Then discharge the
 five-tree comparisons, naturality and pentagon for 9.3's actual tensor
 choices; separate convergence of three series does not prove equality,
 and the ordinary finite-presentation route of 9.2a does not discharge
-the generic logarithmic construction. For 9.3's general nonnegative VOA
-endpoint, separately prove the source-carrier weakening or construct the
-same suppliers on the canonical carrier; the selected source structure
-already includes CFT-type assumptions even without an extra hCFT argument.
+the generic logarithmic construction. For 9.3's general nonnegative VOA endpoint, separately prove the same
+analytic results without imposing this specialization's CFT-type
+hypotheses. If consuming the selected source proof, its actual source
+structure includes CFT type even without a separate hCFT argument, so an
+explicit source-to-canonical comparison and hypothesis weakening are needed.
 Closure, the real-weight bridge,
 global continuation and both hexagons remain the original independent
 obligations.
 **Needs:** 0.2a, 1.3a, 1.6a–1.7, 4.1, 5.5a, 7.2–7.3, 8.2b and 8.3a;
-canonical completed scalar evaluation and the existing joint/full-log
-suppliers qualified below. Source: HLZ VII Theorems 11.6/11.8 and
+canonical completed scalar evaluation and the qualified joint/full-log
+proof suppliers. Proof provenance: maintained Product, Pair and Mid give
+the source joint norm sums and log-polynomial Fubini under the stated
+CFT-type/category and finite-generation hypotheses. Their coefficient and
+branch comparisons are the canonical targets above.
+Source: HLZ VII Theorems 11.6/11.8 and
 HLZ VIII Assumption 12.2; the latter's triple-convergence input must be
 derived for the chosen category, not silently assumed in 9.3.
 
@@ -2739,8 +2389,9 @@ fusing coefficient F_a used to normalize e_a=F_a⁻¹·hat_e_a is nonzero.
 Source: Huang, *Vertex operator algebras and the Verlinde conjecture*,
 Proposition 5.1, Theorem 5.2, Corollary 5.4 and Theorem 5.5.
 
-10.0c Make the maintained-to-canonical genus-one comparison explicit before
-using 10.0b to normalize duality. Retain the ordinary headline hypotheses;
+10.0c Prove the geometric-insertion, product/iterate and vacuum-channel
+identities for the canonical genus-one blocks before using 10.0b to
+normalize duality. Retain the ordinary headline hypotheses;
 the complete irredundant family, the specified vacuum identification,
 actual fusion-product choice and the same associator of 9.2a–9.2b. This
 roadmap owns the comparison; it consumes the actual analytic suppliers of
@@ -2757,21 +2408,20 @@ roadmap owns the comparison; it consumes the actual analytic suppliers of
 - Product/iterate transport: produce the product Euler system with one
   polynomial kernel family common to the finite channels, its degree bound
   `deg P_fgp≤c·p+d`, actual product summability, iterate weighted-sup bounds
-  and the real-segment associativity identity. Only then consume the
-  maintained `transport_system` theorem to obtain the formal Laurent system
-  for every traced level n. The theorem assumes these analytic identities;
-  it supplies neither their trace realization nor genus-one modularity.
+  and the real-segment associativity identity. Use these analytic identities to derive the formal Laurent system for
+  every traced level n. Identify its actual trace coefficients; existence
+  of an abstract transport theorem is not a genus-one modularity proof.
   Prove the row coefficients are those of 10.0a's same analytic block;
   a matching recurrence for a separately chosen series is insufficient.
 - Vacuum-channel transport: compute the actual B-cycle continuation of the
   two-intertwiner block and its S transformation on the same branch-normalized
   block space. Identify its transfer coefficients with the actual
-  fusion-summand morphisms. Retain the nonzero scalar and every quantified
-  transfer choice in the maintained `VacuumChannelTransportInput`, rather
-  than replacing it by a numerical S-matrix identity alone. For every
+  fusion-summand morphisms. Retain the nonzero scalar and every quantified actual fusion-channel
+  transfer choice, rather than replacing its continuation identity by a
+  numerical S-matrix relation alone. For every
   specified transfer choice and its actual transfer scalars β, produce Ω
   with Ω_0≠0 and `Σ_y S_xy·B_yz=Ω_x·S_xz`, where B is that choice's
-  transfer matrix. To consume `vacuumChannelTransport_of_functions`, build
+  transfer matrix. For this continuation identity, construct
   the actual block space, its S-stable non-vacuum remainder R, independence
   of the vacuum-channel blocks modulo R, and `T_B S=S T_A` on those blocks.
   Prove the A/B continuation identities modulo R and retain the common
@@ -2782,63 +2432,28 @@ roadmap owns the comparison; it consumes the actual analytic suppliers of
   the zigzag scalar times the actual fusion matrix; they allow that scalar
   to vanish before the independent genus-one argument is supplied.
 
-Compare the later actual producers before treating these source inputs as
-unproved. GenusOneG1fSubstitution's `sandwich` proves
-`C_N(Y_n(w,x))=bracketModes_n(C_P(w),C_Q(x))` for every insertion among
-lowest-weight modules. Its `normalizedIntertwinerSubstitution_holds` equates
-the independently constructed complex-power bracket modes with the
-transported modes. The formal coefficient sums have finite support by
-truncation; the proof uses square-energy grading and the strict lower-level
-filtration, including modes whose output weight is outside the level coset.
-Transport these equalities and the normalized variable back to the canonical
-all-state intertwiner. This formal producer does not alone identify the
-evaluated genus-one analytic blocks.
 
-For the source Nice branch, track the following actual producer chain:
-
-| Genus-one input | Maintained producer to compare |
-| --- | --- |
-| Vacuum S covariance | GenusOneG1eSharp/GenusOneG1eVacuum: sharp bracket expansion from substitution and the convergent Laurent expansion |
-| Reversed-pair conjugation | GenusOneG1fSkew: nonzero vacuum-pairing proportionality, exact skew phase and vanishing traces of L[-1] images |
-| Non-vacuum channel S stability | GenusOneG1eStability: the same sharp bracket input |
-| Channel independence | GenusOneG1fSeparation: universal coefficient spanning, square-weight extraction, skew/braiding comparison and Zhu all-insertion trace independence |
-
-GenusOneG1dAssembly combines these inputs by continuation across a period
-cell, with the same transfer choices and nonzero normalization. The later
-HuangRigidG1 supplies all four input proofs, actual
-`vacuumChannelTransportInput_holds` and `zigzagNonzeroInput_holds`.
-Its source result is not merely the earlier conditional headline. Preserve
-Nice=StronglyRational∧PseudoUnitary, the actual exhaustive Zhu family,
-specified vacuum, PBW and analytic supplier premises in this comparison.
-In particular the skew producer uses a contragredient-vacuum isomorphism;
-do not omit that premise when transporting its one-dimensional pairing
-argument. Prove the original Huang route under 10.0a/10.0b's hypotheses
-separately, and retain its full multi-intertwiner analytic endpoint. Selected
-source producer bodies do not certify their complete native closure or the
-canonical transported proofs.
-
-
-For the maintained Nice producer, record the scalar normalization in the
-actual assembly, rather than identifying its raw A-cycle eigenvalue with the
-final transfer eigenvalue. With the same `F`, `H : OrdinaryFourPointInput F`,
-family `D`, labels a,b, vacuum label v₀, transfer choice c and specified
-transfer scalars β, `vacuumChannelTransport_of_inputs` constructs an A-cycle
-scalar Ω_A with Ω_A(v₀)≠0 and a reversed-pair conjugation scalar μ≠0. Its
-output is
+For the canonical strongly rational and pseudo-unitary specialization, keep the actual four-point block family,
+its analytic continuation data, the exhaustive module family, labels a,b,
+vacuum v₀, actual transfer choice c and its scalars β. Prove that the
+A-cycle scalar Ω_A has Ω_A(v₀)≠0 and the reversed-pair conjugation scalar
+μ is nonzero; identify the final transfer eigenvalue by
 
 `Ω_final(x)=exp(2πi·h_b)·Ω_A(x)/μ`,
 
-and satisfies `Σ_y S_xy·B_yz=Ω_final(x)·S_xz` for every x,z. Compare
-`IsTransferScalar F H c β`, the chosen retraction/section and the actual
-A/B-cycle functions with the canonical block space. Retain the phase,
+and satisfies `Σ_y S_xy·B_yz=Ω_final(x)·S_xz` for every x,z. Identify β with the coefficients of the actual fusion-summand maps,
+using their chosen retraction/section and the same A/B-cycle functions
+on the canonical block space. Retain the phase,
 nonzero denominator and common normalization through the transfer-matrix
 and zigzag comparisons; do not equate Ω_A, Ω_final or a separately
 normalized abstract eigenvalue without proving the intervening scalar
-identity. The theorem retains Nice, ZhuModularityAnalytic, irredundancy,
-completeness and the specified vacuum-module equivalence. Its four named
-inputs are discharged by HuangRigidG1, while `H` and the source-to-canonical
-analytic, fusion-choice and associator comparisons remain explicit
-suppliers. This adds no premise of already-established rigidity or Verlinde.
+identity. This specialization requires strong rationality and pseudo-unitarity, the
+PBW-dependent Zhu family, its actual analytic all-insertion modularity,
+irredundancy, completeness and the specified vacuum-module equivalence.
+The analytic four-point data, actual fusion choice and associator must
+agree throughout. Prove the original Huang route under 10.0a/10.0b's
+hypotheses separately. Neither route assumes already-established rigidity
+or Verlinde.
 
 The maintained conditional implication from vacuum-channel transport to
 fusion eigenvalues, and its equivalence with fusion eigenvalues plus
@@ -2848,7 +2463,7 @@ blocks/continuation → vacuum-channel transport → nonzero zigzag and fusion
 eigenvalues → normalized duality. Do not use 10.1's later rigidity or an
 assumed Verlinde formula to discharge this route's prerequisite.
 
-**Acceptance:** State the actual coordinate and trace equalities, all
+State the actual coordinate and trace equalities, all
 summability/degree hypotheses and the full vacuum-channel quantifiers;
 prove the source-to-canonical comparisons for the same blocks, module
 family, fusion choice and associator. Preserve the separate one-point
@@ -2861,8 +2476,8 @@ left/right dualities and naturality, with contragredients as the specified duals
 Use the nonzero fusing coefficients proved in 10.0b to normalize the
 evaluation maps. Source: Huang, math/0502533v2, §3 and Theorem 3.8.
 
-10.1a Compare the maintained actual pairings and rigid structure with 10.1,
-retaining the monoidal structure and associator of 9.2a–9.2b. For a complete,
+10.1a Construct the actual canonical right and left dual pairings under
+10.1's hypotheses, with the monoidal structure and associator of 9.2a–9.2b. For a complete,
 irredundant family of actual irreducible modules with a specified vacuum
 isomorphism, choose a label a and an actual isomorphism `M_a≅M_b'`.
 Construct nonzero `ε:M_a⊠M_b→V` and `η:V→M_b⊠M_a` from the vacuum
@@ -2898,29 +2513,18 @@ through the same braiding, then prove the analogous comparison and both
 left snakes. Transport these exact pairings through 6.3a's actual monoidal
 equivalence to obtain canonical right/left rigid structures.
 
-HuangRigidAbstract proves snake_eval, scalar normalization and the explicit
-finite-biproduct pairing; HuangRigidG1 supplies named genus-one channel
-inputs and zigzagNonzeroInput_holds; HuangRigidOrdinary constructs the
-family pairings, rightRigid_ordinary and structural-model transport.
-RigidOrdinary uses the later proved braiding to construct two-sided rigidity.
-This source branch assumes Nice=StronglyRational∧PseudoUnitary and uses
-its PBW-dependent Zhu family and analytic modularity supplier. Compare every
-premise before using it; it does not discharge 10.1 at the original Huang
-hypotheses by omitting the extra condition. Retain the original general
-10.0–10.1 targets and use their nonzero-fusing proof to supply any required
-pairing step outside this specialization. An earlier named genus-one input
-or assembly record does not establish that its later producer is absent.
+
 **Needs:** 1.3a contragredient/all-state morphism comparisons; 6.2a/6.3a;
-9.2a/9.2b; 10.0a/10.0b; finite biproduct and Schur APIs; separately qualified
-source PBW, Zhu family and genus-one supplier chains.
+9.2a/9.2b; 10.0a/10.0b; finite biproduct and Schur APIs; the actual PBW, exhaustive Zhu-family and genus-one hypotheses
+when the canonical strongly rational and pseudo-unitary specialization is used.
 
 10.2 Construct the canonical twist, balance, pivotal/ribbon coherence and
 categorical dimension comparisons. Prove monoidality of the pivotal structure;
 double-dual naturality alone does not supply it.
 
 10.2a Construct the twist and double-dual comparisons on those actual rigid
-objects. The source BraidRibbonTwist uses the internal weight decomposition
-to define `θ_X|X_α=exp(2πiα) id`, with inverse scalar exp(−2πiα).
+objects in the canonical ordinary-module category. Use the internal weight
+decomposition to define `θ_X|X_α=exp(2πiα) id`, with inverse scalar exp(−2πiα).
 Prove every integer-weight mode commutes with this periodic diagonal map
 and prove naturality on all module morphisms. On each homogeneous
 universal coefficient, compare its output weight `α+β−n−1` and 9.2b's
@@ -2938,9 +2542,8 @@ Construct `p_X:X≅X**` by uniqueness of the right dual and prove
 Prove transpose injectivity, all-morphism naturality and uniqueness of this
 family under that evaluation identity. Compare to the canonical Drinfeld
 and twist isomorphisms with the same direction and braiding convention.
-HuangRigidPivotal proves these actual evaluation/naturality/uniqueness
-statements. Its PivotalStructure does not impose tensor monoidality:
-construct the canonical anti-monoidal dual comparison and resulting
+The natural evaluation-defined family must also have tensor monoidality:
+compare the canonical anti-monoidal dual comparison and resulting
 `γ_(X,Y):X**⊠Y**≅(X⊠Y)**`, prove
 `p_(X⊠Y)=(p_X⊠p_Y) ≫ γ_(X,Y)` and the corresponding unit identity,
 using balancing and coherence of these same duality maps. Dimension
@@ -2954,82 +2557,66 @@ finite presentation with `Σ_j i_j p_j=id_X` then gives
 `θ_(X*)=(θ_X)*` for every object. Compare any choice of right dual to the
 contragredient pairing by uniqueness, including the counit of the actual
 equivalence; prove the result for arbitrary chosen right duals, not only a
-preferred object name. HuangRigidTwistDual provides the same-scalar,
-finite-split and model transport route under its stated Nice hypotheses.
+preferred object name. For the finite-split specialization use the canonical
+strongly rational and pseudounitary hypotheses, and retain every actual
+weight-space, splitting and comparison premise of that branch.
 
 Build the canonical ribbon structure only after the tensor/unit pivotal
 coherence and dual compatibility hold. Transport the same evaluation,
 coevaluation, twist and pivotal maps; prove equality of the categorical
-traces and dimensions under that comparison. The source modelPivotal and
-its uniqueness theorem in HuangRigidAssembly provide an actual candidate,
-not a certificate of the stronger canonical monoidality field. Source
-RibbonStructure and the full canonical ribbon API must be compared field
-by field; retain 10.2's original hypotheses outside the Nice specialization.
+traces and dimensions under that comparison. Apply 10.2b's native
+balanced-to-pivotal and ribbon-to-spherical producers after proving the
+actual VOA twist/duality comparisons; do not duplicate those generic
+constructions. Compare all canonical ribbon fields, including tensor/unit
+coherence, and retain 10.2's original Huang hypotheses outside the
+strongly rational/pseudounitary specialization.
+
+**Proof provenance:** BraidRibbonTwist supplies the internal-weight twist
+candidate; HuangRigidPivotal supplies its evaluation-defined naturality and
+uniqueness. Its source PivotalStructure does not impose tensor monoidality.
+HuangRigidTwistDual supplies the same-scalar, finite-split and model transport
+route under its source Nice=StronglyRational∧PseudoUnitary hypotheses.
+The source modelPivotal and HuangRigidAssembly uniqueness supply a candidate
+for the canonical comparison, not the stronger monoidality field. Match the
+source RibbonStructure field by field with the actual canonical ribbon API.
+These source names identify proof material, not extra target carriers.
 **Needs:** 9.2b actual braiding; 10.1/10.1a exact pairings; canonical
 anti-monoidal dual and double-dual coherence; finite-split/all-weight APIs.
 
-10.2b Transport the full ribbon-to-pivotal producer, including its tensor,
-unit and sphericality fields. Work in a braided right-rigid category with
-chosen exact pairings. Take an actual natural twist θ with the balancing
-identity of 10.2a and θ_1=id; require θ_(X*)=(θ_X)* for sphericality and the
-ribbon conclusion. These are morphism equalities on all objects, not only
-numerical identities on simple labels. The abstract construction does not
-require a positive-dimension or VOA hypothesis. Applying it to ordinary
-VOA modules still requires the actual rigidity, braiding, twist and
-comparisons of 9.2b–10.2a under their stated hypotheses.
+10.2b Apply the native balanced-to-pivotal and ribbon-to-spherical producers to
+the canonical category of ordinary VOA modules from 9.2b–10.1a. Prove that
+10.2a's actual natural twist is a `BalancedCategory` structure with its
+balancing and unit identities, and prove its right-dual compatibility as
+`TauCeti.RibbonCategory`. Under the existing rigid structure, use
+`TauCeti.pivotalOfBalanced` and
+`TauCeti.sphericalCategory_pivotalOfBalanced` directly. The generic tensor,
+unit and sphericality construction is supplied by these declarations.
 
-For the nested right dual Y*⊠X* of X⊠Y construct
-`δ_(X,Y):Y*⊠X*≅(X⊠Y)*` by uniqueness of the exact pairing, and
-`δ_1:1≅1*` by the same construction. Prove their evaluation identities
-against the nested evaluation and unit unitor. Evaluation detects a map
-into a right dual; use it to prove uniqueness and the corresponding
-coevaluation identities, rather than assuming separate arbitrary dual
-comparison maps. Compare these with the canonical anti-monoidal dual
-functor and prove its associativity and unit coherence.
+Prove that the induced pivotal component is the same `p_X` constructed in
+10.2a, using its exact evaluation identity and the native formula
+`TauCeti.pivotalOfBalanced_pivotalIsoApp_hom`, namely `p_X=θ_X ≫ u_X`.
+Compare chosen contragredient pairings with the native right duals by their
+uniqueness. Compare the canonical anti-monoidal dual maps `δ_(X,Y)` and
+`δ_1` with the evaluation-defined maps, retaining the inverse-monodromy
+braiding convention. The native tensor/unit equations give, after these
+comparisons,
+`p_(X⊠Y)=(p_X⊠p_Y) ≫ δ_(Y*,X*) ≫ (δ_(X,Y)^(-1))*` and
+`p_1=δ_1 ≫ (δ_1^(-1))*`.
 
-Let u_X:X→X** be the Drinfeld morphism in the same inverse-braiding
-convention. Prove its transpose is `c_(X,X*) ≫ ε_X`; hence 10.2a's unique
-p_X is `θ_X ≫ u_X`. Keep the direction of composition explicit. The braided
-evaluation of X⊠Y against Y*⊠X* contains inverse monodromy on the dual
-strands. Prove the cap-sliding and braided evaluation identities with
-that factor, then prove that precomposing with c_(X,Y) ≫ c_(Y,X) cancels
-it. A symmetric-braiding simplification would lose this required factor.
+Transport both native pivotal traces, unit endomorphism scalars and closed
+diagrams through the actual braided monoidal equivalence of 6.3a/10.3a.
+State finite-biproduct, complex-linearity and unit-scalar premises wherever
+numerical trace consumers need them. The comparison retains the original
+Huang endpoint without adding positive-weight or PseudoUnitary hypotheses.
+It supplies no nondegeneracy, S normalization, Bantay formula or finite
+exponent theorem by itself.
 
-Apply transpose injectivity to the balanced twist and this corrected
-evaluation identity to prove the full tensor equation
-`p_(X⊠Y)=(p_X⊠p_Y) ≫ δ_(Y*,X*) ≫ (δ_(X,Y)^(-1))*`,
-and prove `p_1=δ_1 ≫ (δ_1^(-1))*` from θ_1=id and the unit evaluation.
-Identify these maps with 10.2a's canonical double-dual tensor/unit
-comparisons. Construct a strong pivotal structure with exactly these
-fields. Natural double-dual maps or numerical dimension multiplicativity
-alone do not supply this construction.
-
-From naturality, balancing, θ_1=id and dual compatibility, prove the
-inverse-monodromy evaluation identity and the formula for coevaluation
-of the twisted swapped pairing. They identify the left and right pivotal
-traces of every endomorphism. Thus the resulting structure is spherical;
-construct its ribbon structure with the same θ and the identity p=θu.
-Transport both traces, the unit endomorphism scalar and closed diagrams
-through the actual braided monoidal equivalence of 6.3a/10.3a. Qualify
-finite biproducts, complex-linearity and unit-scalar identification wherever
-those downstream numerical trace consumers require them.
-
-The maintained ZhuRepRibbonPivotal has actual proof bodies
-ribbonDualTensor_eval, ribbonDualUnit_eval, drinfeld_evaluation,
-monodromy_braiding_tensorDualEvaluation, twistPiv_monoidal, twistPiv_unit,
-ribbonPivotal_spherical and ribbonOfTwist. NgSchauenburgDualCoherence
-supplies dual-map uniqueness and coevaluation transport. These provide
-the stronger source construction after HuangRigidPivotal's weaker
-naturality/uniqueness record; that earlier record's missing field does not
-mean the later producer is absent. Compare every field with the canonical
-API and retain the original Huang endpoint beyond the source Nice branch.
-This construction supplies no nondegeneracy, S normalization, Bantay
-formula or finite exponent theorem by itself. Source closure and canonical
-proof transport remain separate verification obligations.
-**Needs:** 9.2b; 10.1a/10.2a; exact right-dual uniqueness and canonical
-anti-monoidal dual coherence; 6.3a's actual braided monoidal equivalence;
-10.3a/10.3b's same-pairing trace and orientation comparisons. Generic
-pivotal/ribbon API ownership remains with the canonical tensor supplier.
+**Needs:** 9.2b, 10.1a/10.2a (actual rigid pairings and VOA twist),
+6.3a (braided monoidal equivalence), 10.3a/10.3b (trace/orientation
+comparisons); native `TauCeti.pivotalOfBalanced` in
+`TauCeti/CategoryTheory/Monoidal/Pivotal/OfBalanced.lean` and
+`TauCeti.sphericalCategory_pivotalOfBalanced` in
+`TauCeti/CategoryTheory/Monoidal/Pivotal/Ribbon/Basic.lean`.
 
 10.3 Construct the categorical Hopf-link matrix H using the duality and
 ribbon structures of 10.1–10.2. Specify the contragredient labels and
@@ -3044,10 +2631,9 @@ Theorems 4.5–4.6.
 Do not add positive nonvacuum conformal weights or a
 PseudoUnitary premise absent from Huang's stated theorem.
 
-10.3a Compare the maintained structural realization and numerical residual
-with the full theorem of 10.3. RepPackagingFrame constructs a small braided
-model equivalent to actual ordinary modules, preserving tensor maps,
-unit, braiding and the conformal twist. Fix the actual simple-label
+10.3a Construct a small braided model equivalent to the actual ordinary-
+module category, preserving tensor maps, unit, braiding and conformal twist,
+and prove its complete numerical comparison with 10.3. Fix the actual simple-label
 isomorphisms, the contragredient permutation and that same equivalence.
 With the canonical ribbon structure of 10.2a, compute the closed
 double-braiding diagram using the specified evaluation and coevaluation;
@@ -3056,37 +2642,31 @@ Identify it with the normalized analytic S from 10.0–10.3 in one explicit
 orientation, including all conjugation/dual-label conversions. Prove the
 full matrix equality and S_00≠0; then derive determinant nonvanishing.
 
-The source RepPackagingAssembly's SMatchInput permits for each entry
-`S_ab=S_00·S̃_ab` or `S_ab=S_00·conj(S̃_ab)`; its quantifiers do not select
-one common orientation for the entire matrix. This weaker consumer field
-must be supplied by the coherent full comparison, not used to infer that
-comparison or nondegeneracy. Its QDimMatchInput and QDimTensorInput concern
-one fixed pivotal structure and its actual labelled objects; prove both
-from the canonical trace calculation, not from unrelated numerical data.
-HuangRigidAssembly reduces the residual to HuangModularityInput for the
-unique twist-pivotal candidate, uniformly over choices of right duals.
-That equivalence and huangRepInput_of_modularity consume the numerical
-modularity theorem; they do not prove it. Qualify any later producer before
-using it, without inferring source-wide absence from these assembly files.
-Do not assume a positive modular-data record to prove existence of that
-same record, or silently import Nice/PseudoUnitary into the general Huang
-endpoint. Preserve 10.3's precise analytic/categorical normalization and
-its original hypotheses throughout.
+A pointwise disjunction `S_ab=S_00 S̃_ab` or
+`S_ab=S_00 conj(S̃_ab)` does not choose one common orientation for the
+whole matrix. Prove the coherent comparison before deriving nondegeneracy.
+For the same labelled objects and one fixed pivotal structure, prove
+qdim(X_a)=d_a and qdim(X_a⊠X_b)=d_a d_b from the actual trace calculations.
+An equivalence between a residual condition and numerical modularity is a
+consumer of that theorem, not its proof. Keep choices of right duals
+explicit and compare them by their unique pairing maps. The original
+Huang hypotheses remain; do not assume the sought modular structure or
+add PseudoUnitary to obtain it.
 **Needs:** 10.0a/10.0b, 10.1a, 10.2a; same-label structural comparison;
 canonical ribbon traces and finite matrix APIs. Sources: the maintained
 HuangRigid/RepPackaging files above and 10.3's cited Huang theorem.
 
-10.3b Supply and transport the maintained dimension/symmetry producers,
-not only the residual equivalences of 10.3a. Fix the same complete actual
+10.3b Prove the canonical quantum-dimension, fusion and S-symmetry
+comparisons on 10.3a's same actual category and analytic family. Fix the
+same complete actual
 simple family, vacuum label 0, normalized analytic representation and
 contragredient involution σ. Prove `σ²=id`, `σ(0)=0`,
 `N_(b,y)^0=δ_(y,σ(b))` and `S²=C_σ` from the pinned all-insertion
 modularity and actual vacuum fusion channels. Prove `S_(0,σ(b))=S_(0,b)`
 and hence the same normalized vacuum-row dimension `d_(σ(b))=d_b`.
-The source HuangModularityZhu transports a Zhu family with the same modules
-and conformal weights and identifies its repS with D.S. Compare that
-all-insertion pinning with 5.3a; equality of ordinary characters alone does
-not identify a matrix when those characters have linear relations.
+Use 5.3a's all-insertion trace identity on those same modules and
+conformal weights to identify S with ρ(S). Equality of ordinary characters
+alone does not identify a matrix when those characters have linear relations.
 
 For the pair X=M_b, Y=M_(σ(b)), retain 10.1a's nonzero ε,η and its exact
 zig-zag scalar s≠0. Construct a vacuum retraction π with `η ≫ π=id_V`.
@@ -3107,13 +2687,10 @@ For the same B-cycle transfer matrix B prove its vacuum row identity
 Identify `B_(y,z)=s N_(b,y)^z` using those very ε,η and the same evaluation
 associator, not independently normalized transfer data. Since h_0=0,
 the z=0 identity, vacuum fusion and S_00≠0 give `μ s d_b=t_b`.
-Thus the actual twist-pivotal dimension above equals d_b, uniformly for
-any choice of right duals. HuangModularityG1 proves the explicit vacuum
-row and conjugation formula; HuangModularityQDim combines them with the
-same-pairing trace and proves qdim_eq_d and huangQDimInput_holds.
-HuangModularityDim supplies the arbitrary-pairing and unit-scalar transport.
-Qualify every finite-insertion, analytic, family and source PBW input
-before identifying these source formulas with 10.0–10.2a's canonical ones.
+Thus the actual twist-pivotal dimension equals d_b, uniformly for any
+choice of right duals. Construct the arbitrary-pairing and unit-scalar maps
+and prove every vacuum-row, finite-insertion and analytic identity on
+10.0–10.2a's same canonical family and normalized pairings.
 
 Supply S symmetry without assuming the desired categorical S comparison.
 Use the complex-linear rigid adjunction
@@ -3124,9 +2701,8 @@ For the finite matrices prove that common fusion eigenvectors, the vacuum
 unit row, equality of vacuum row/column, this duality and `S²=C_σ` imply
 `S_ab=S_ba`. Use the actual inverse `S⁻¹=S C_σ` and evaluate the left/right
 eigenvector identities at the vacuum; include the complete label set.
-HuangModularitySymm supplies tensorRightHomLinearEquiv, fus_dual,
-symm_of_eigen_dual and S_symm. These use the already established rigidity
-and analytic fusion eigenvectors, not the numerical modularity conclusion.
+These symmetry arguments use already established rigidity and analytic
+fusion eigenvectors, not the numerical modularity conclusion.
 
 Compare categorical fusion multiplicities with dimensions of the same
 VOA intertwiner spaces, using the all-mode universal products, the actual
@@ -3136,8 +2712,7 @@ biproduct additivity, then
 `qdim(X_a⊠X_b)=Σ_c N_(a,b)^c qdim(X_c)=d_a d_b`
 from the analytic vacuum eigenvector. Separately retain 10.2a's pivotal
 tensor/unit monoidality; this finite numerical equality does not replace it.
-HuangModularityTrace proves these exact trace/decomposition identities and
-categorical balancing
+Prove the exact trace/decomposition identities and categorical balancing
 `S̃_ab t_a t_b=Σ_c N_(a,b)^c t_c qdim(X_c)`.
 The analytic balancing identity is
 `S_00 Σ_c N_(a,b)^c t_c⁻¹ d_c=t_a⁻¹ t_b⁻¹ S_ab`.
@@ -3148,22 +2723,21 @@ Use the proved real conformal weights so `conj(t_a)=t_a⁻¹` and the proved
 real dimensions qdim(X_c)=d_c. Compare the two balancing identities to
 obtain the coherent full equality
 `S_ab=S_00 conj(S̃_ab)` in the source orientation, for every a,b.
-This is a single common orientation, stronger than the pointwise
-SMatchInput disjunction. Compare its closed diagram with 10.3's H_ab
+This is a single common orientation for the whole matrix, rather than
+independent pointwise choices. Compare its closed diagram with 10.3's H_ab
 and prove the exact orientation/dual-label conversion before asserting
 that canonical normalized matrix equality.
 
-HuangModularityAssembly supplies fusionN_eq, the dimension-to-tensor
-comparison and the common conjugate-branch proof; the later QDim/Symm
-producers discharge its dimension/symmetry residuals in the source
-Nice/IsModularData branch. The later huangModularityInput_holds and
-huangRepInput_holds are real source assembly theorems, not remaining
-abstract inputs in that branch. They still require source hypothesis,
-label, trace and stronger canonical pivotal/ribbon comparisons. Retain
-10.0–10.3's original Huang hypotheses outside Nice and the full logarithmic
-endpoint. Keep the exact supplied-data and hypothesis contract throughout;
-no source-native closure or canonical proof is certified by this roadmap
-description.
+Prove the full fusion-multiplicity, dimension-to-tensor and common-
+orientation comparisons on these canonical objects. Retain 10.0–10.3's
+original Huang hypotheses and the separate full logarithmic endpoint.
+Any stronger source specialization must retain its additional hypotheses
+when used as implementation material.
+**Proof provenance:** the maintained dimension/symmetry producers and
+SMatchInput residual equivalences are material for these same canonical
+identities. Match their all-insertion family, pairings, phases, normalization
+and real-weight hypotheses; a residual record does not prove the target.
+
 **Needs:** 5.3a/5.3d pinning and T normalization; 5.5 real-weight suppliers;
 10.0a/10.0b analytic fusion/genus-one identities; 10.1a exact pairings;
 10.2a full canonical twist/pivotal comparison; 10.3a same-label diagrams;
@@ -3177,8 +2751,8 @@ presentation, Hom finiteness and the linear isomorphism
 `unitScalar:ℂ≃End(1)` with `unitScalar(z)=z id_1`; prove its inverse agrees
 with the scalar used in 10.3b's trace. Identify the strong right trace with
 the earlier same-pairing trace, not an unrelated pivotal dimension.
-The source ZhuRepModel supplies modelSphericalFusion and both scalar/trace
-comparisons in its stated Nice/actual-module-data branch.
+Prove both unit-scalar and same-pairing trace comparisons on this
+actual model before numerical modular calculations.
 
 Fix the actual contragredient involution σ. From the fusion eigenvectors,
 S symmetry, S²=C_σ, the modular group relation and conjugated balancing,
@@ -3196,19 +2770,18 @@ needed in this comparison. Prove categorical determinant nonvanishing
 using S²=C_σ, C_σ²=I and S_00≠0. Construct the modular structure with
 10.2b's same twist/pivotal compatibility and these exact diagrams.
 
-For any Zhu datum on those same actual modules and conformal weights,
-prove its all-insertion trace identity and pin its representation as in
+For any representation datum on those same actual modules and conformal
+weights, prove its all-insertion trace identity and identify its
+representation as in
 5.3a. After one explicit label equivalence obtain
 `ρ(S)_ab=S_00 H^NS_ab`,
 `ρ(T)_aa=T_0 θ_a`, and `ρ(T)_ab=0` for a≠b,
 where T_0=exp(−2πic/24) and θ_a=exp(2πih_a).
 Keep S_00 and T_0 as nonzero scalars; θ and the character T remain distinct.
-ZhuRepSConj and ZhuRepModel have actual proof bodies for the charge-star,
-dual-label and full categorical comparison; ZhuRepInput's zhu_rep_model
-and zhuModularRepresentationInput_holds supply the representation witness.
-Compare their canonical small model and every all-insertion premise; the
-source assumes actual exhaustive module data, not arbitrary numerical
-modular data. It does not construct a VOA from proposed matrices.
+Construct the charge-star, dual-label and full categorical comparison
+on the small model with the exhaustive actual module data. Prove every
+all-insertion premise and the representation witness. This does not
+construct a VOA from proposed numerical matrices.
 
 Only then consume independently proved categorical projective congruence,
 linear lifting and Galois-twist theorems on exactly this modular structure.
@@ -3218,9 +2791,9 @@ central scalar before claiming a congruence kernel or finite image.
 For a finite T level and an invertible residue, retain the signed-permutation
 row/column laws and the scaled square-Galois twist law, including its scalar
 β, until the independent congruence/scalar-elimination argument proves the
-stronger Galois word. ZhuRepGalois proves this conditional VOA transport;
-its NSGaloisTwistAll is a named unproved categorical contract. Do not infer
-it, projective congruence or lifting from the proved VOA model alone.
+stronger Galois word. State the conditional VOA transport of those categorical Galois laws
+on the actual representation. The VOA model alone supplies neither
+projective congruence, the linear lift nor the categorical Galois theorem.
 These generic theorems remain with their canonical categorical/arithmetic
 owners; this roadmap owns the actual VOA comparisons and consumers.
 5.3e's congruence-dependent finite-equality branch may use the resulting
@@ -3233,9 +2806,9 @@ under their stated (V1) simple self-dual CFT type and (V2) rational/C₂-cofinit
 hypotheses. The journal's normalized-S comparison retains a ± sign and its
 central-charge comparison is modulo 4; the early arXiv text's stronger
 wording and different numbering do not upgrade these conclusions.
-Preserve 10.0–10.3's original Huang scope and qualify the source Nice
-specialization separately. Full source closure and canonical proof
-transport remain unverified.
+Preserve 10.0–10.3's original Huang scope and prove the comparison with
+the canonical strongly rational/pseudounitary specialization under all
+of its stated source-comparison hypotheses.
 **Needs:** 5.3a/5.3d's actual trace pinning; 10.1a; 10.2b; 10.3a/10.3b;
 canonical finite semisimple/strong ribbon APIs; independent categorical
 projective congruence, exact linear lifting and Galois-twist suppliers only
@@ -3289,7 +2862,11 @@ Module.Finite, Noetherian/Artinian/finite-length modules and canonical monoidal,
 braided and rigid structures. [PivotalSpherical](../PivotalSpherical/README.md)
 supplies generic pivotal/ribbon machinery, not VOA duality or analytic coherence.
 Layer 10 supplies actual VOA evaluation/twist/balance and their component
-comparisons. A weaker source pivotal record does not replace monoidality.
+comparisons. Use native `TauCeti.pivotalOfBalanced` and its component formula
+from `TauCeti/CategoryTheory/Monoidal/Pivotal/OfBalanced.lean`, and
+`TauCeti.sphericalCategory_pivotalOfBalanced` from
+`TauCeti/CategoryTheory/Monoidal/Pivotal/Ribbon/Basic.lean`; generic
+monoidality and sphericality retain these suppliers.
 
 ### From analytic and modular-form libraries
 
@@ -3300,6 +2877,84 @@ power-series/analytic functions and differentiation. Layers 5 and 8 build the
 missing VOA coefficient ODE, convergence, regular-singular, block and
 pseudo-trace connections explicitly. Neither a formal connection nor an MLDE
 supplies the whole analytic tensor theorem.
+
+### From IntegralLattices
+
+[IntegralLattices](../IntegralLattices/README.md), native contracts 0A–0B,
+1A and 2A, supplies the actual integral form, evenness/half-norm conventions,
+`restrictFullIsometry`, rationalization/`ofIntegralForm` and positive-
+definite bounded-norm finiteness. Use these carriers and isometries for
+0.3c; positive definiteness, rather than mere nondegeneracy, justifies
+finite charge shells. Lattice vertex fields remain this roadmap's targets.
+
+### From QSeriesPartitionsAndMockModularForms
+
+[QSeriesPartitionsAndMockModularForms](../QSeriesPartitionsAndMockModularForms/README.md)
+§§1.4,1.6,3.5 supplies formal Euler products, locally uniform finite-prefix
+limits and the ordinary partition series for 0.3d. Its §§8.1,8.4a supplies
+the actual automorphic spaces, weight-only cusp slash and monodromy/Laurent
+expansions used by 5.3d. Subgroup cusp slashes do not evaluate a representation
+outside its domain. Use Mathlib `ModularForm.eta` and its nonvanishing and
+expansion facts directly; the actual VOA graded-dimension and trace-series
+comparisons remain here.
+
+### From ThetaSeries
+
+[ThetaSeries](../ThetaSeries/README.md) §§2.4,2.7 supplies the rational/real
+lattice dictionary and finite shell coefficients; §§3.1,3.3 supplies actual
+theta convergence and q-expansion identification. Use the half-norm/even-
+lattice indexing to prove 0.3d's charge-series identity and the subsequent
+actual character comparison. Generic shell and theta constructions retain
+their supplier, including positive-definite and dual-coset hypotheses.
+
+### From JetSchemesAndArcSpaces
+
+[JetSchemesAndArcSpaces](../JetSchemesAndArcSpaces/README.md) §§0.2,1.1–1.5,2.4
+supplies Hasse–Schmidt derivations, jet/arc algebras, their universal maps,
+truncations, weight grading and canonical arc derivation. Use those actual
+objects in 4.0d's Li associated-graded surjection and its differential-
+algebra comparison. This requires no smoothness or classical-freeness
+assumption; proving the map is an isomorphism remains a separate target.
+
+### From FiniteTensorAndExactModuleCategories
+
+[FiniteTensorAndExactModuleCategories](../FiniteTensorAndExactModuleCategories/README.md)
+§0.1 supplies the finite algebra-model comparison through an actual
+projective generator, its Hom functor, linear unit/counit and opposite-
+algebra convention. Apply it only after the VOA category has the stated
+finite-linear and enough-projective hypotheses, supplied by 4.1/7.2.
+Neither C₂ terminology alone nor an arbitrary epimorphism gives a
+projective cover. The generic finite-category model retains its owner.
+
+### From VectorValuedModularFunctions
+
+[VectorValuedModularFunctions](../VectorValuedModularFunctions/README.md)
+§§1.1–1.4,2.1 supplies integral-weight carriers, value-span central parity,
+Hermitian transport and actual cusp coefficients. §§4.1–4.2 supplies
+independent-kernel, all-cusp discriminant clearing and finite equality
+through `compare_via_scalar_sturm`. For 5.3d–5.3e prove the actual trace
+hypotheses, coefficient maps and module-label conversion. Use native
+`ModularForm.sturm_bound_finiteIndex_SL2Z`, the strict-width theorem and
+Laurent convolution through that supplier; do not reconstruct their proof.
+
+### From ModularCovariantDifferentialEquations
+
+[ModularCovariantDifferentialEquations](../ModularCovariantDifferentialEquations/README.md)
+§§1.1–1.3 supplies the Serre operator's intertwiner/cusp/shifted-coefficient
+maps; §3.6 supplies weak frames under compatible-central and unit-modulus
+T hypotheses. Verify those hypotheses separately for the actual trace
+representation. Complex trace exponents by themselves do not give unit-
+modulus eigenvalues. These generic operators/frames retain their supplier.
+
+### Native scalar eta and level-one inputs
+
+Use Mathlib `ModularForm.eta` on the upper half-plane. For 0.3e use
+`TauCeti.ModularForm.hasSum_qExpansion_qParam_mul_j` and
+`TauCeti.ModularForm.qExpansion_qParam_mul_j_mul_qExpansion_discriminant`
+from `TauCeti/Analysis/Complex/ModularForms/LevelOne/JInputs.lean`.
+Those identify the actual complete q·j series and its discriminant product;
+the VOA coefficients, shifted vacuum trace and same-function maps remain
+this roadmap's obligations.
 
 ### Within this roadmap
 
@@ -3333,11 +2988,15 @@ supplies the whole analytic tensor theorem.
 
 ### Secondary provenance
 
-[Popov/Rastelli's Lean_VOA at faedf8eb9e3fe275d3ac09e645aac694e496e965](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)
-is proof material, not the specification. Preserve its authorship and Apache
-2.0 terms when adapting code, and follow the repository's source coordination
-guidance. Use canonical destination carriers and prove every reindexing or
-specialization comparison.
+The original [Fedor-Popov/Lean_VOA](https://github.com/Fedor-Popov/Lean_VOA/tree/faedf8eb9e3fe275d3ac09e645aac694e496e965)
+and its [jcguu95/Lean_VOA fork](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1)
+are proof material for the canonical mathematical targets. Original-source
+pointers below refer to faedf8eb9e3fe275d3ac09e645aac694e496e965; maintained
+VOA/Maintained pointers refer to the fork at
+72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1. Preserve Popov/Rastelli's authorship
+and Apache-2.0 terms when adapting code, and follow source coordination.
+These repositories are not extra required libraries. Prove all carrier,
+reindexing and specialization maps on the canonical destination objects.
 
 - Core VOA and Weak/Admissible/Ordinary/Log modules inform Layers 0–1.
   The source CFT carrier and global module lower bound do not replace general
@@ -3362,7 +3021,7 @@ specialization comparison.
 The maintained [jcguu95/Lean_VOA source](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained)
 at `72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1` provides the following
 proof material for this roadmap. Preserve Popov/Rastelli's original provenance
-and Apache2.0 terms. Source definitions and proved theorem hypotheses must be
+and Apache 2.0 terms. Source definitions and proved theorem hypotheses must be
 compared to the canonical targets; the source directory layout does not add
 mathematical dependencies between layers or a third required library.
 
@@ -3377,6 +3036,237 @@ mathematical dependencies between layers or a third required library.
 | TensorCategories | 6–10: actual representing products, analytic transport, associativity and hexagons, then duality and ribbon structure |
 | Characters | 5 and 10: exact trace coefficients and q^(h−c/24), complete convergence, modular laws and categorical S/T comparisons |
 | Examples | 0.3 and the worked examples: specialize the canonical structures with each level, form and grading hypothesis; examples do not supply the generic construction |
+
+For 0.2a, the maintained Foundations names GradedVertexOperatorAlgebra,
+VertexOperatorAlgebra, NearVOA, VertexAlgebra and PreVertexAlgebra indicate
+proof material for the respective finite-piece/lower-bound/CFT/covariance
+comparisons; the targets are the canonical structures described in 0.1–0.2a.
+For 10.2b, ZhuRepRibbonPivotal and NgSchauenburgDualCoherence provide source
+proof material for pairing/coherence comparisons; the native generic producers
+retain pivotal tensor/unit and sphericality ownership.
+
+For 0.3a, the maintained affine Assembly/Sugawara branch has k+h≠0;
+its proof material does not supply the all-level canonical reconstruction.
+For 0.3b, HeisenbergN describes the scalar-Gram model B=kδ; the general
+Fock theorem retains arbitrary symmetric forms. For 0.3c, LatticeFinite
+and the general/A₁ constructors provide proof material for the bounded
+charge and field-locality comparisons, with their respective hypotheses.
+
+#### Module comparison proof material
+
+The maintained fork jcguu95/Lean_VOA at immutable 72b113f is proof material related to the original Fedor-Popov repository, not an imported dependency or alternate target carrier. Keep exact names in the maintained-source subsection or source appendix only:
+
+- For 1.2a–c: external weak/OrdVModule morphisms, actual subtype/quotient and restriction implementations provide candidate proofs under their own grading/truncation bounds. A global real bound and a chosen generalized grading cannot replace per-coset/maximal-weight hypotheses. ZhuVermaAnArchVModQuot/Graded are formal quotient constructions; their path does not make Zhu correspondence a premise.
+- For 3.0a: voaPBWBottomInjective/voaPBWBottomProjection, BottomProjection, IndBar and Dong–Jiang comparison files suggest implementations. Their PBW parameter, all-vector versus bottom-generated defect ideals and bottom survival must be matched to the canonical statements. ProjCoverWeakRep weakRep_actMode/weakRep_gen/weakRep_moduleIterate use every weak target. ProjCoverFreeParabolic defines the actual free parabolic quotient; exists_freeParabolic_lift and indBarHom give a forward map. ZhuVermaAnArchDLM3Admissible indBarLift_unique supplies uniqueness for a fixed parabolic map with every-bottom formula and full VHat intertwining. The displayed exists_universal_omegaN_vector does not itself assert v∈Ω_n(G) or unique evaluation map. These source facts are not projective-cover hypotheses.
+- For 3.2a/3.3a: AModBottomEmbedding.universalMap/universalLinEquiv, forwardMapIrr/zhuBijective, djIrrRealization and pFiniteWeights are candidate recovery/ordinary packaging proofs. Their codomain and carried bottom/PBW/weight premises need the canonical theorem; they do not supply all simple-input finite pieces or zero-inclusive nonzero bundles by their names.
+- For 4.3a: logFusionFiniteFact_of_c2Cofinite, LogTensorFinLength, evalMap and eq_zero_of_base are candidate proofs of the CFT/generalized finite-data specialization. Keep actual all-complex-mode/log-degree and stable-image hypotheses; earlier named-target comments do not decide later body content. Prove the canonical finite-data and source/canonical carrier comparisons before using these suppliers.
+
+These notes preserve source pointers and hypotheses without making external records part of the mathematical specification. The canonical source/carrier comparisons and their full transitive hypotheses remain required.
+
+
+#### Analytic and fusion implementation pointers
+
+For 5.1a, choose s and all p_i after a and before F. Compare the actual functions,
+relation quotient and weighted differential operators with maintained
+Characters/Modularity/AKMLDE.lean (`MonicMLDEOn`) and
+AKMLDEUnconditional.lean
+(`IsSqPrimary.exists_monicMLDEOn_all_analyticBlocks_of_etingofFinite_uncond`).
+The latter supplies its structural grading, vacuum-weight and Serre-closure
+inputs for the source CFT VOA; prove their canonical transport rather than
+adding them as unexplained target assumptions. The fixed-primary and
+finite-dimensional HP₀ hypotheses remain. The source conclusion is not an
+arbitrary-state primary conversion theorem.
+
+For 5.1g, if a full representation is supplied with this diagonal T value, compare its
+actual group homomorphism and chosen basis with the VVMF carrier. A source
+homomorphism to square matrices has unit images because the domain is a
+group; supply the exact lift to GL and coefficient/basis transport. The source
+ModularData structure carries its S matrix and full representation; its T
+proof does not construct them or prove the actual S transformation. Full
+trace-span stability, independence and S covariance remain with 5.3, and
+are not inferred from S/T algebraic relations or the translation subgroup.
+
+For 5.1h, compare the complete HasSum evaluation with the same function F(v,τ) of 5.1g,
+and with the source qEvalAt/qEvalC under ℍ→ℂ. Use α for each module separately.
+The source anEval is a zero extension outside Im(z)>0; prove its equality
+on this open set and its local eventual equality before transporting any
+derivative. No equality or holomorphy across the real boundary is needed.
+
+For 5.3a, compare the actual realized ordinary module and its class/weight maps with 3.3a and 4.1. The source
+C₂ ordinary realization uses genuine strict-decrease spanning; the non-strict
+ordered growth package of 5.1e does not supply it. Match the canonical
+relative-PBW bottom map and projection on the regular Zhu module with the
+source induction quotient, rather than carrying an unexplained projection.
+
+For 5.3b, compare the source SqModeWeight.lean all-state square-mode weight
+identity with the canonical state/action maps. Retain arbitrary states; a
+conditional graded-block interface alone does not provide that comparison.
+
+For 5.5a uniform nilpotence, for the same M and actual grading, compare canonical `L(0)−L(0)_s` with
+maintained `LogVModule.L0nil`. At 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1,
+`VOA.LogTensor.Contra.L0nil_isNilpotent_of_finGen` in LogTensorUniformNil
+already proves a single
+power vanishes on the whole module. Its proof takes finitely many generators,
+bounds their local nilpotence exponents by a maximum, and proves the kernel
+of that power is stable under every actual mode. Finite generation then
+makes this kernel the whole module. Consume this producer after the matched
+finite-generation comparison; it does not require C₂ or real weights.
+Prove the all-state finite exponential/log-degree transport with this same
+nilpotent operator and choose a positive exponent also for the zero module.
+
+`VOA.LogTensor.LogFin.finGen_of_isNoetherian` in LogTensorFinLength supplies
+finite generation over
+the actual mode algebra; finite length supplies Noetherianity.
+`logOfFiniteLength` uses C₂ to construct the generalized grading. Compare
+its underlying weak module and modes with the original M before applying
+the uniform-bound theorem; a newly constructed LogVModule with an unmatched
+weak action is not a supplier for M. Layer 4 must still prove the finite
+length of every canonical category object rather than add it as a premise.
+This source route is an existing algebraic producer, not a new assertion of
+independent native closure validation.
+
+For 5.5a ordinary arithmetic, the selected `AndersonMooreInput` in AndersonMoore.lean has Nat coefficients,
+nonzero leading coefficients, actual convergent HasSum expansions and
+ordinary S-closed functions; AndersonMooreMain supplies its theorem.
+Match its strongly rational/PBW branch on the actual ordinary family.
+It does not discharge Miyamoto Corollary 5.10's adapted ℂ[τ]-coefficient
+argument for the nonsemisimple branch. Preserve that obligation in 5.4.
+
+For 6.2a existence, retain the Layer 4 hypotheses. Compare the source
+`StronglyRational` predicate with those canonical conditions and prove
+the PBW-dependent finiteness implication when that branch is used.
+
+For 5.1g, Source proof material: ZhuTheorem.lean's formal T results and
+ModularData fields, and ConvergenceBridge.lean's `qEvalAt_translate` and
+`zhu_modularity_T_pow_analytic`. No common evaluator start is imposed on
+all modules, and no independent full modularity proof is claimed.
+
+
+For 5.1h, Source proof material: QEvalHolomorphic.lean's hasDerivAt_qEvalC,
+differentiableOn_qEvalC and qEvalC_coe; QEvalConv.lean's
+qConv_apply_of_support/qEvalC_qConv; AnalyticBlock.lean's
+anEval_eventuallyEq/anEval_deriv and isAnalyticBlock_of_isFormalBlock;
+RhoS.lean's traceBlock_coe and BlockSpanning.lean's traceFun. Carrier and
+normalization comparisons, full source closure and destination acceptance
+proofs remain explicit obligations.
+
+
+For 5.3a, Source proof material: `VOA.zhuModularity_canonical_of_C2Cofinite_semisimple`
+in ZhuModularityCanonical.lean pins both the canonical family and its weights.
+McRaeO1FinitePhi.lean supplies finite Φ without a semisimple-Zhu premise;
+GNProp8Closure.lean supplies strict spanning and the explicit-projection
+pinned theorem; GNProp8PBW.lean supplies the regular-bottom projection via
+the relative-induction field of `VOA.pbw`. SqSlashBridge.lean supplies actual
+S-slash membership, not the whole trace-spanning proof by itself. The
+unpinned existential in ZhuModularityC2.lean is not a substitute for this
+conclusion. Primary context: Miyamoto, math/0209101v2, §1, pp. 1–2.
+Compare the full hypotheses of these source proof terms with the canonical
+carrier/trace/representation transport before using them.
+
+
+For 5.3b, Source proof material: SqModeLinear.lean's sqMode_of_mem_grading;
+SqModeWeight.lean's Lsq_zero_sqMode_comm/sqMode_mem_sqWeightSpace;
+SqWeightNat.lean's sqWeightSpace_nat_spans_top; SqGradedBlock.lean's
+sqWeightSpaceNat_isInternal/sqBlockSlash_of_mem and presentation maps;
+SqGradedBlockSlash.lean's IsSqGradedBlock.sqBlockSlash;
+SqSlashBridge.lean's sqRestrict_sqBlockSlash_eq_blockSlash and
+sqRestrict_blockSlash_mem_analyticBlocks. Full carrier comparisons and all imported source hypotheses remain separate
+requirements.
+
+
+For 5.3c, Source proof material: FibreIndependence.lean's
+fibreIndependent_of_bottomSeparation, CharIndependenceAMod.lean's
+exists_vector_trace_separating, ZhuBlockCount.lean's
+finiteDimensional_and_finrank_analyticBlocks_le_card_Φ, SqAmbientRank.lean's
+rank_map_sqRestrict_analyticBlocks_le, SlashAmbientObstruction.lean's
+slashSpannedAtS_of_sqRank_le, TraceSpanningS.lean's traceSpanning_of_S and
+BlockSpanning.lean's rho_unique/rhoOf_mul/modularRepOf. ZhuModularityFibre
+and the canonical pinned leaf compose these interfaces; their complete imported-source hypotheses and canonical comparisons remain
+separate requirements.
+
+
+#### Modular realization implementation pointers
+
+For 10.3a, compare the maintained structural realization and numerical residual
+with the full theorem of 10.3. RepPackagingFrame constructs a small braided
+model equivalent to actual ordinary modules, preserving tensor maps,
+unit, braiding and the conformal twist.
+
+For 10.3a residual, The source RepPackagingAssembly's SMatchInput permits for each entry
+`S_ab=S_00·S̃_ab` or `S_ab=S_00·conj(S̃_ab)`; its quantifiers do not select
+one common orientation for the entire matrix. This weaker consumer field
+must be supplied by the coherent full comparison, not used to infer that
+comparison or nondegeneracy. Its QDimMatchInput and QDimTensorInput concern
+one fixed pivotal structure and its actual labelled objects; prove both
+from the canonical trace calculation, not from unrelated numerical data.
+HuangRigidAssembly reduces the residual to HuangModularityInput for the
+unique twist-pivotal candidate, uniformly over choices of right duals.
+That equivalence and huangRepInput_of_modularity consume the numerical
+modularity theorem; they do not prove it. Qualify any later producer before
+using it, without inferring source-wide absence from these assembly files.
+Do not assume a positive modular-data record to prove existence of that
+same record, or silently import Nice/PseudoUnitary into the general Huang
+endpoint. Preserve 10.3's precise analytic/categorical normalization and
+its original hypotheses throughout.
+
+For 10.3b pinning, The source HuangModularityZhu transports a Zhu family with the same modules
+and conformal weights and identifies its repS with D.S. Compare that
+all-insertion pinning with 5.3a; equality of ordinary characters alone does
+not identify a matrix when those characters have linear relations.
+
+For 10.3b dimension, the actual twist-pivotal dimension above equals d_b, uniformly for
+any choice of right duals. HuangModularityG1 proves the explicit vacuum
+row and conjugation formula; HuangModularityQDim combines them with the
+same-pairing trace and proves qdim_eq_d and huangQDimInput_holds.
+HuangModularityDim supplies the arbitrary-pairing and unit-scalar transport.
+Qualify every finite-insertion, analytic, family and source PBW input
+before identifying these source formulas with 10.0–10.2a's canonical ones.
+
+For 10.3b symmetry, HuangModularitySymm supplies tensorRightHomLinearEquiv, fus_dual,
+symm_of_eigen_dual and S_symm. These use the already established rigidity
+and analytic fusion eigenvectors, not the numerical modularity conclusion.
+
+For 10.3b, compare HuangModularityTrace's trace/decomposition and categorical
+balancing identities with the complete same-pivotal-trace identities stated in
+10.3b, retaining its labelled family, normalization and duality conventions.
+
+For 10.3b assembly, HuangModularityAssembly supplies fusionN_eq, the dimension-to-tensor
+comparison and the common conjugate-branch proof; the later QDim/Symm
+producers discharge its dimension/symmetry residuals in the source
+Nice/IsModularData branch. The huangModularityInput_holds and huangRepInput_holds source assembly
+theorems require the full source hypothesis,
+label, trace and stronger canonical pivotal/ribbon comparisons. Retain
+10.0–10.3's original Huang hypotheses outside Nice and the full logarithmic
+endpoint. Keep the exact supplied-data and hypothesis contract throughout;
+supply the complete imported-source hypotheses and canonical comparisons.
+
+For 10.3c model, the source ZhuRepModel supplies modelSphericalFusion and both scalar/trace
+comparisons in its stated Nice/actual-module-data branch.
+
+For 10.3c, compare each Zhu datum on those same actual modules and conformal
+weights with the all-insertion trace identity and representation pinning of
+5.3a and 5.3d.
+
+For 10.3c representation, ZhuRepSConj and ZhuRepModel have actual proof bodies for the charge-star,
+dual-label and full categorical comparison; ZhuRepInput's zhu_rep_model
+and zhuModularRepresentationInput_holds supply the representation witness.
+Compare their canonical small model and every all-insertion premise; the
+source assumes actual exhaustive module data, not arbitrary numerical
+modular data. It does not construct a VOA from proposed matrices.
+
+For 10.3c Galois, ZhuRepGalois proves this conditional VOA transport;
+its NSGaloisTwistAll is a named unproved categorical contract. Do not infer
+it, projective congruence or lifting from the proved VOA model alone.
+
+#### Intertwiner and Zhu implementation pointers
+
+For 1.6a, the maintained 72b113f source Intertwining/Huang/Intertwining.lean gives complex modes, per-coset truncation and the full coefficient Jacobi family; FusionUnit.lean supplies pre/postcomposition and the vacuum-mode map. Its injectivity theorem is not by itself the complete canonical vacuum equivalence; prove the inverse using the actual module field. Source declaration names and body information are proof material, not external types required by the target.
+
+For 1.7b, LogTensorPzCompatibleLift.lean uses the genuine contragredient and actual generalized-weight blocks. Its baseModes_isJacobi, baseModes_derivative_modeDefect and compatibleLogModes_isLogIntertwining assemble the full lift; LogTensorPzForwardCompatible.lean supplies forward truncation and full compatibility. Retain each source grading/lower-bound premise when adapting it. No assumed lift record replaces those proofs, and source bodies do not establish canonical per-coset or all-branch inverse laws automatically.
+
+For 2.1a–2.3a, ZhuAlgebra/ZhuModule/ZhuRingResidue/ZhuRightIdeal/ZhuAssociator/ZhuRingInstance and ZeroModeMult are proof material at the maintained pin. The homogeneous derivative/circle identity zhuMul_L_base explicitly uses a natural weight. zhuRingData_holds assembles actual right-ideal and associator cores before instRingA/instAlgebraA; O_le_ker_rhoLW and rhoLW_zhuMul require the specified lowest-weight support condition, and moduleMh carries that condition explicitly. These source premises are not added to the more general canonical Zhu theorems, and source names actA/moduleMh/OrdVModule need not occur in those theorem statements.
+
+
 
 For 1.6b and 1.7a–b, the maintained TensorCategories/Modules sources are
 LogTensorIntertwining/Structure/Graded, LogTensorPzEvaluation/Reconstruction,
@@ -3486,8 +3376,8 @@ Modules/Modules/ZeroModeMult.lean, at the same maintained pin.
 `zhuRingData_holds` assembles actual ideal/associator proofs;
 `O_le_ker_rhoLW`, `rhoLW_zhuMul`, `actA` and `moduleMh` supply the
 specified bottom action. Their CFT positivity and h+ℕ conditions remain
-explicit. Selected source bodies and assembly were checked; the complete
-transitive native closure and canonical comparisons are still unverified.
+explicit. Prove that these maps and identities give the canonical Zhu quotient
+and bottom action under the stated conditions.
 
 For 1.2b–1.2c and 5.1d, read Modules/Modules/WeakModule.lean,
 OrdSubmodule.lean, OrdinaryExact.lean, ModuleRestrict.lean and
@@ -3498,9 +3388,8 @@ ZhuVermaAnArchL0Semisimple.lean. Compare `quotient_action_mk`,
 `quotient_weight`, `component_mem_of_invariant`, `weightProj_naturality`
 and the actual short-exact weight identities. Reuse 1.3a's contragredient
 providers for 1.3b. Source CFT/global-bound conditions and canonical
-ordinary/generalized distinctions remain explicit. Exact source bodies
-and finite-support assembly provide comparison material; native transport
-and analytic trace proofs remain unfinished.
+ordinary/generalized distinctions remain explicit. The finite-support assembly supplies comparison material; prove the
+canonical module transport and actual analytic trace identities.
 
 For 6.3a and 8.2a, the maintained TensorCatOrdinary/Bifunctor/Unit provide
 actual ordinary categorical maps, separately linear tensor maps, choice
@@ -3543,8 +3432,8 @@ Their source statements do not discharge the canonical analytic producer
 or the transitive native qualification required by this roadmap. Also
 compare the later GenusOneG1fSubstitution, GenusOneG1fSkew,
 GenusOneG1fSeparation, GenusOneG1eSharp, GenusOneG1dAssembly and
-TensorCategories/Huang/HuangRigidG1 producers: earlier residual input
-definitions do not describe the completion state of these later files.
+TensorCategories/Huang/HuangRigidG1 producers, and compare their theorem bodies and complete hypotheses rather
+than relying on residual-input definitions alone.
 
 For 9.3a, read TensorCategories/Huang/LogAssocFivePointProductConvergence,
 LogAssocFivePointPairConvergence and LogAssocFivePointMidConvergence at
@@ -3558,13 +3447,13 @@ arbitrary output linear test and arbitrary logarithm parameters; compare
 them with the canonical restricted-dual tests and physical branches.
 They do not themselves identify all cosets or the five canonical analytic
 continuations. This roadmap owns those transports; no new VOA carrier
-or joint-growth proof is introduced. Exact selected bodies were read;
-transitive native qualification and canonical transports remain unverified.
+or joint-growth proof is introduced. Prove the canonical coset, branch and actual-function transports.
 
 For 4.3a, read TensorCategories/Modules/LogTensorFinMain and
 LogTensorFinLength at72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1. The
-later logFusionFiniteFact_of_c2Cofinite is a theorem body, although
-LogTensorTargets still labels its named proposition open. The proof
+logFusionFiniteFact_of_c2Cofinite theorem body supplies the following source
+hypotheses; a named LogTensorTargets proposition alone does not supply them.
+The proof
 consumes finite input C₂-exception sets, the actual output no-high-stable-
 submodule bound and finite low output weights. finiteDimensional_of_data
 uses evalMap at α₁+α₂−α₃−1 and finite weight/log products; eq_zero_of_base
@@ -3573,16 +3462,119 @@ suppliers, not merely formal series or selected log-zero coefficients.
 FiniteLength supplies a corollary for finite-length weak actions through
 its constructed maximal-generalized grading and finite generation.
 The source CFT carrier and global real-part lower bounds remain explicit;
-canonical equivalences and source transitive native qualification are
-unfinished. Neither selected finiteness theorem constructs the maximal
+prove the canonical equivalences with these hypotheses. Neither selected
+finiteness theorem constructs the maximal
 compatible object or projective covers of 7.2a.
+
+### Moonshine and logarithmic analytic construction provenance
+
+For 0.3e, maintained 72b VnatCarrier.lean defines the finite sum of the fixed lattice sector and the twisted plus sector, the vacuum/conformal vectors and the product grading. VnatAxioms.lean's mode_YN gives precisely the four blocks used above, with the genuine adjoint map. TopPairs.lean's topPairs_one supplies its triality premise to MainTopPairs; the final theorem gives a selected constructed object, while a separate grading identity is required when identifying its pieces with the product grading. Earlier VnatGenuine reconstruction retains locality/spanning inputs. These source declarations are proof material for the canonical construction, not library object names in its specification. Character/JFunction/CharacterDelta supply formal series material. Use the pinned native named JInputs HasSum/product statements rather than an old source line range.
+
+For 8.2b, the cached maintained LogHuangODEConvergence.lean proves the specified two-variable product/iterate norm summability for the five modules and underlying finite generation. LogAssocConvergence.lean shifts the selected integer coset by the inner truncation bound. LogHuangODEIterPointAnalytic.lean proves subexponential growth from unit-disk summability and derives an analytic equation and finite Frobenius expansion for its same specified series evaluator from an input monic relation. Its coefficients are evaluated at exp(t). These bodies do not by themselves identify that evaluator with the original multipoint matrix coefficient or establish whole-block reassembly. The direct imported definition of that evaluator, its differential operator and collision domain is not present in the three cached leaf files; exact chart/prefactor qualification remains a source/implementation obligation, not a claimed absent theorem elsewhere.
+
+
+### Canonical rigidity construction provenance
+
+HuangRigidAbstract proves snake_eval, scalar normalization and the explicit
+finite-biproduct pairing; HuangRigidG1 supplies named genus-one channel
+inputs and zigzagNonzeroInput_holds; HuangRigidOrdinary constructs the
+family pairings, rightRigid_ordinary and structural-model transport.
+RigidOrdinary uses the later proved braiding to construct two-sided rigidity.
+This source branch assumes Nice=StronglyRational∧PseudoUnitary and uses
+its PBW-dependent Zhu family and analytic modularity supplier. Compare every
+premise before using it; it does not discharge 10.1 at the original Huang
+hypotheses by omitting the extra condition. Retain the original general
+10.0–10.1 targets and use their nonzero-fusing proof to supply any required
+pairing step outside this specialization. Use the named genus-one theorem
+body and its complete hypotheses, rather than an assembly record alone.
+
+### Genus-one construction provenance
+
+Compare the following actual producer bodies and their full premises with
+the canonical genus-one inputs. GenusOneG1fSubstitution's `sandwich` proves
+`C_N(Y_n(w,x))=bracketModes_n(C_P(w),C_Q(x))` for every insertion among
+lowest-weight modules. Its `normalizedIntertwinerSubstitution_holds` equates
+the independently constructed complex-power bracket modes with the
+transported modes. The formal coefficient sums have finite support by
+truncation; the proof uses square-energy grading and the strict lower-level
+filtration, including modes whose output weight is outside the level coset.
+Transport these equalities and the normalized variable back to the canonical
+all-state intertwiner. This formal producer does not alone identify the
+evaluated genus-one analytic blocks.
+
+For the source Nice branch, track the following actual producer chain:
+
+| Genus-one input | Maintained producer to compare |
+| --- | --- |
+| Vacuum S covariance | GenusOneG1eSharp/GenusOneG1eVacuum: sharp bracket expansion from substitution and the convergent Laurent expansion |
+| Reversed-pair conjugation | GenusOneG1fSkew: nonzero vacuum-pairing proportionality, exact skew phase and vanishing traces of L[-1] images |
+| Non-vacuum channel S stability | GenusOneG1eStability: the same sharp bracket input |
+| Channel independence | GenusOneG1fSeparation: universal coefficient spanning, square-weight extraction, skew/braiding comparison and Zhu all-insertion trace independence |
+
+GenusOneG1dAssembly combines these inputs by continuation across a period
+cell, with the same transfer choices and nonzero normalization. HuangRigidG1 supplies all four input proofs, actual
+`vacuumChannelTransportInput_holds` and `zigzagNonzeroInput_holds`.
+Use its actual theorem body and all of its premises. Preserve
+Nice=StronglyRational∧PseudoUnitary, the actual exhaustive Zhu family,
+specified vacuum, PBW and analytic supplier premises in this comparison.
+In particular the skew producer uses a contragredient-vacuum isomorphism;
+do not omit that premise when transporting its one-dimensional pairing
+argument. Prove the original Huang route under 10.0a/10.0b's hypotheses
+separately, and retain its full multi-intertwiner analytic endpoint. Selected
+source producer bodies do not certify their complete native closure or the
+canonical transported proofs.
+
+The maintained transport and vacuum-channel functions use OrdinaryFourPointInput,
+VacuumChannelTransportInput and IsTransferScalar with their actual analytic
+conditions. Compare those records with the same canonical four-point
+blocks and fusion maps; their names are not additional canonical carriers.
+
+### Ordinary pentagon and triangle provenance
+
+Compare the source triple/fourfold mode-spanning maps, five-point evaluations,
+unitors and the actual associator with the canonical ones using 6.3a's
+all-mode natural product comparisons. Transport naturality, pentagon and
+triangle as equalities of these same module maps; then instantiate the
+canonical monoidal structure. The source monoidalCategoryOfModes consumes
+those equalities. monoidalCategoryOfStronglyRationalSewing requires
+FivePointSewingInput and VacuumCreationCompatibility in addition to its
+four-point PBW-relative input. Supply the full canonical comparisons and
+proof hypotheses for both additional inputs; the assembly files alone do
+not provide them. The braiding, both hexagons and logarithmic HLZ
+construction retain 9.2–9.3's full independent targets and suppliers.
+
+Sources: maintained TensorCatSkewUnit/BraidingSkewJacobi for full skew and
+right-unit naturality; TensorCatVacuum for creation and triangle reduction;
+TensorCatFivePoint/Sewing for the common chart, five edges, norm-fiber/Fubini
+criterion and conditional sewing assembly; TensorCatCoherence for nested
+mode spanning and monoidal packaging. These source-to-canonical interfaces
+refine the ordinary specialization of HLZ VIII §12, not its general
+logarithmic hypotheses or an arbitrary associator family.
+
+
+### Ordinary hexagon and continuation provenance
+
+The maintained BraidRibbonBraiding supplies the actual algebraic maps,
+naturality, inverse, monodromy and unit comparison. BraidRibbonHexagon
+supplies analytic/forward equivalence and reverse-from-inverse; its earlier
+conditional assembly is superseded in the PBW-relative ordinary branch by
+HexagonCloseResidual's productHalfPlaneContinuation_pbw, hexagonInput_pbw
+and braidedCategory_stronglyRational_pbw. Their proof bodies use finite
+external/weight-class reassembly, the Huang ODE and the chart continuation,
+followed by HexagonCloseTranslate/Glue/Final. Compare these suppliers and
+all their source hypotheses to the canonical objects before importing the
+result. PentagonCloseMain likewise assembles named later five-point
+summability, faithfulness, edge and vacuum suppliers for the same source
+associator; 9.2a's conditional records are not a source-wide missingness claim.
+Preserve the source PBW theorem as a separately qualified canonical supplier;
+no transitive native certification or canonical proof is asserted here.
 
 ## References
 
 - Huang, *Cofiniteness conditions, projective covers and the logarithmic
   tensor product theory*, [0712.4109v1](https://arxiv.org/abs/0712.4109v1),
   Proposition3.8/Corollary3.9 (quasi-finite dimensionality), Theorem3.23
-  (projective covers), Proposition4.1 (positive-energy C₂ specialization),
+  (projective covers), Proposition 4.1 (positive-energy C₂ specialization),
   Proposition4.4 (fusion finiteness), Theorem4.5/Corollary4.6
   (compatible-object/tensor closure), and Propositions4.7–4.9/
   Theorems4.10–4.11 (remaining logarithmic category suppliers).
