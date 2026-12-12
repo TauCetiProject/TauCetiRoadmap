@@ -133,7 +133,7 @@ theorem stripPoissonKernel_pos {u : ℝ} (hu : u ∈ Set.Ioo 0 1) (t : ℝ) :
 theorem integral_stripPoissonKernel {u : ℝ} (hu : u ∈ Set.Ioo 0 1) :
     (∫ t : ℝ, stripPoissonKernel u t) = 1 - u := by sorry
 
-theorem memLp_stripPoissonKernel {u : ℝ} (hu : u ∈ Set.Ioo 0 1) {r : ℝ≥0∞} (hr : 1 ≤ r) :
+theorem memLp_stripPoissonKernel {u : ℝ} (hu : u ∈ Set.Ioo 0 1) {r : ENNReal} (hr : 1 ≤ r) :
     MeasureTheory.MemLp (stripPoissonKernel u) r MeasureTheory.volume := by sorry
 
 /-- Poisson representation for bounded Banach-valued holomorphic functions on the strip. -/
@@ -166,7 +166,7 @@ theorem norm_le_stripPoisson_lp {X₀ X₁ V : Type*}
     {C : TauCeti.CompatibleCouple ℂ X₀ X₁ V} {θ : ℝ} {F : ℂ → C.SumSpace}
     {g₀ : BoundedContinuousFunction ℝ X₀} {g₁ : BoundedContinuousFunction ℝ X₁}
     (hθ : θ ∈ Set.Ioo 0 1) (hF : C.IsBoundedStripFunction F (g₀, g₁))
-    {q₀ q₁ r₀ r₁ : ℝ≥0∞} (h₀ : q₀.HolderConjugate r₀) (h₁ : q₁.HolderConjugate r₁)
+    {q₀ q₁ r₀ r₁ : ENNReal} (h₀ : q₀.HolderConjugate r₀) (h₁ : q₁.HolderConjugate r₁)
     (hg₀ : MeasureTheory.MemLp (fun t => g₀ t) q₀ MeasureTheory.volume)
     (hg₁ : MeasureTheory.MemLp (fun t => g₁ t) q₁ MeasureTheory.volume) :
     ∃ x : C.ComplexMethodSpace θ, TauCeti.CompatibleCouple.ComplexMethodSpace.toSum x = F θ ∧

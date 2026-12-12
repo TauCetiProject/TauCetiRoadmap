@@ -2,12 +2,14 @@
 Copyright (c) 2026 Emiel Lorist. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
-import TauCeti.Analysis.Fourier.FourierType.Basic
-import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
-import TauCeti.Analysis.Normed.Interpolation.RealMethod.Basic
-import TauCeti.Analysis.Normed.Module.Complexification
-import TauCeti.Analysis.Sobolev.GraphStep.Basic
+module
+
+public import Mathlib
+public import TauCeti.Analysis.Fourier.FourierType.Basic
+public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
+public import TauCeti.Analysis.Normed.Interpolation.RealMethod.Basic
+public import TauCeti.Analysis.Normed.Module.Complexification
+public import TauCeti.Analysis.Sobolev.GraphStep.Basic
 
 /-!
 # Operators on Bochner spaces: suggested target signatures
@@ -17,6 +19,8 @@ Proofs marked `sorry` are roadmap targets. The README gives the Bochner interpol
 the second mean norms, the RNP difference-quotient and curve criteria, and fractional Sobolev
 interpolation using Tau Ceti's interpolation spaces, `HasRNP` and `MemW1pLoc`.
 -/
+
+@[expose] public section
 
 noncomputable section
 
