@@ -1,6 +1,6 @@
 # Roadmap: automorphic L-functions and local factors
 
-**Summary.** An automorphic representation of `GLₙ` over a number field has an L-function, an Euler product with one local factor at each place. This roadmap constructs these local factors and the completed L-functions, for the standard L-function of `GLₙ` and for Rankin–Selberg L-functions of pairs. It uses integral representations: at a finite place the local factor is the common denominator of a family of local zeta integrals. Its local statements are made for every local field F: ℝ, ℂ, and the finite extensions of `ℚₚ` and of `𝔽_p((t))`.
+**Summary.** An automorphic representation of `GLₙ` over a number field has an L-function, an Euler product with one local factor at each place. This roadmap constructs these local factors and the completed L-functions, for the standard L-function of `GLₙ` and for Rankin–Selberg L-functions of pairs. It uses integral representations: at a finite place the local factor is the common denominator of a family of local zeta integrals. Its local statements are made for every local field F: ℝ, ℂ, and the finite extensions of `ℚₚ` and of `𝔽_p((t))`, except the statements on generalized Steinberg representations and their Rankin–Selberg factors and on the regularity of tempered factors, which rest on the classification of generic representations by segments and are made in characteristic zero, as are the statements on the invariant Whittaker pairing and its Fourier identity.
 
 Rank one is Tate's theory, recast through distributions. For a quasi-character χ of `F^×`, the distributions on Schwartz–Bruhat functions that transform by χ under scaling form a one-dimensional space. From this uniqueness the roadmap deduces that Tate's zeta integral `Z(f,χ,s)=∫f(x)χ(x)|x|^s d^×x` continues meromorphically and satisfies `Z(f̂,χ⁻¹,1−s)=γ(s,χ,ψ)Z(f,χ,s)`, with the same γ for every test function f. For a nontrivial additive character ψ and its self-dual measure, γ is `ε(s,χ,ψ)L(1−s,χ⁻¹)/L(s,χ)`.
 
@@ -34,7 +34,7 @@ Lean names in this README are relative to the roadmap namespace `TauCetiRoadmap.
 
 ## Conventions
 
-Throughout the number-field part, K is a number field, whose completions are `ℝ, ℂ` and finite extensions of `ℚₚ`. The function-field part explicitly changes to `K=𝔽_q(X)`, for X smooth, projective and geometrically connected. The local statements of AL.0–AL.3 are made for every local field F: `ℝ`, `ℂ`, or a nonarchimedean local field of either characteristic, that is, a finite extension of `ℚₚ` or of `𝔽_p((t))`. A supplier stated only at completions of number fields is cited for those completions, and each local target names its input in positive characteristic. Write `O, P, ϖ` and q for a nonarchimedean local field's valuation ring, maximal ideal, uniformizer and residue cardinality. Use `|ϖ|=q⁻¹` and `|z|_ℂ=z z̄`. All analytic functions are complex-valued; comparison with `ℓ`-adic factors specifies an embedding of the algebraic coefficient field.
+Throughout the number-field part, K is a number field, whose completions are `ℝ, ℂ` and finite extensions of `ℚₚ`. The function-field part explicitly changes to `K=𝔽_q(X)`, for X smooth, projective and geometrically connected. The local statements of AL.0–AL.3 are made for every local field F: `ℝ`, `ℂ`, or a nonarchimedean local field of either characteristic, that is, a finite extension of `ℚₚ` or of `𝔽_p((t))`. The exceptions are Block factors and positivity of the self-pair factor (AL.3.3.9) and Regularity of tempered local factors on the right half-plane (AL.3.3.11), stated in characteristic zero, where SmoothRepresentationsOfLocalGroups §SR.5.2 (*modular-generic-segments*) classifies generic representations by segments, and The invariant Whittaker pairing and its Fourier identity (AL.3.1.4), stated in characteristic zero, the setting of its source. A supplier stated only at completions of number fields is cited for those completions, and each local target names its input in positive characteristic. Write `O, P, ϖ` and q for a nonarchimedean local field's valuation ring, maximal ideal, uniformizer and residue cardinality. Use `|ϖ|=q⁻¹` and `|z|_ℂ=z z̄`. All analytic functions are complex-valued; comparison with `ℓ`-adic factors specifies an embedding of the algebraic coefficient field.
 
 There are two Fourier conventions, connected by an explicit comparison. Mathlib's `VectorFourier.fourierIntegral` uses `ψ(−B(x,y))`. The transform `F⁺` of AnalyticNumberTheoryPartII §5.3g uses `ψ(B(x,y))`; therefore `F⁺f(y)=F⁻f(−y)`. The negative-sign formula for `f(x−a)` has phase `ψ(−B(a,y))`; multiplying f by `ψ(B(x,y₀))` shifts its negative-sign transform by `y−y₀`.
 
@@ -273,7 +273,7 @@ Work under the following hypotheses. Use the pairing data above. V has a measura
 
 ### AL.0.3 Scalar action and distributions on local Schwartz–Bruhat spaces
 
-*Needs:* §AL.0.3.1 (*The local Schwartz–Bruhat space `S(F)`, its `F^×`-action and tempered distributions*), §AL.0.3.6 (*Tempered distributions supported at a point*) and §AL.0.3.7 (*Domination for Schwartz parameter integrals*).
+*Needs:* §AL.0.3.1 (*The local Schwartz–Bruhat space `S(F)`, its `F^×`-action and tempered distributions*), §AL.0.3.6 (*Tempered distributions supported at a point*), §AL.0.3.7 (*Domination for Schwartz parameter integrals*), §AL.0.3.8 (*Partial Fourier transforms in positive characteristic*) and §AL.0.3.9 (*`S(F)` as a convolution module over `S(F^×)`*).
 
 #### AL.0.3.1 The local Schwartz–Bruhat space `S(F)`, its `F^×`-action and tempered distributions
 
@@ -334,6 +334,55 @@ Work under the following hypotheses. Use native `SchwartzMap` on finite-dimensio
 
 *Needs:* Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`; Mathlib `mellin_differentiableAt_of_isBigO_rpow`; The local Schwartz–Bruhat space S(F), its `F^×`-action and tempered distributions (AL.0.3.1).
 
+#### AL.0.3.8 Partial Fourier transforms in positive characteristic
+
+Let F be a nonarchimedean local field of positive characteristic, ψ a nontrivial continuous additive character of F with conductor `ν=ν(ψ)`, and V a finite-dimensional F-vector space with a nondegenerate F-bilinear pairing `B:V×V→F`, with τ, the dual lattices `L^∨`, the self-dual Haar measure `dv_(ψ,B)` and the positive transform `f̂(y)=∫_V f(x)ψ(B(x,y))dv_(ψ,B)(x)` of The local Schwartz–Bruhat space S(F), its `F^×`-action and tempered distributions (AL.0.3.1). At completions of number fields the same statements for every nontrivial character, written `ψ_v(a·)` and reduced to the pairing `aB`, together with their partial transforms, are AnalyticNumberTheoryPartII §5.3g's; with this target they cover every nonarchimedean local field, every nontrivial continuous additive character, in particular the residue characters of Curve additive analysis (AL.0.6.1), and every nondegenerate pairing.
+
+Suppose `V=V₁⊕V₂` with `B(V₁,V₂)=B(V₂,V₁)=0`, and let `B_i` be the restriction of B to `V_i×V_i`. Prove that each `B_i` is nondegenerate, that τ preserves each `V_i` and restricts to the automorphism `τ_i` of `B_i`, that for lattices `L_i⊂V_i` the dual of `L₁⊕L₂` is `L₁^∨⊕L₂^∨`, and hence that `dv_(ψ,B)` is the product of `dv_(ψ,B₁)` and `dv_(ψ,B₂)`. Prove that `f₁⊗f₂↦((x₁,x₂)↦f₁(x₁)f₂(x₂))` is a linear isomorphism `S(V₁)⊗S(V₂)→S(V)`, since every lattice of V contains one of the form `L₁⊕L₂`. Define the partial transform along `V₁` by `(F₁f)(y₁,x₂)=∫_(V₁)f(x₁,x₂)ψ(B₁(x₁,y₁))dv_(ψ,B₁)(x₁)`, and `F₂` symmetrically. Prove that `F₁` is a linear bijection of `S(V)` with `F₁(f₁⊗f₂)=f̂₁⊗f₂`, that `F₁F₂=F₂F₁` is the full transform `f↦f̂` for B, and that `F₁F₁f(x₁,x₂)=f(−τ₁x₁,x₂)`. The identity `ψ(B(x,y))=ψ(B₁(x₁,y₁))ψ(B₂(x₂,y₂))`, which uses both vanishing conditions, and Fubini for the product measure give the composition law. A finer orthogonal decomposition `V=V₁⊕⋯⊕V_r` has pairwise commuting partial transforms whose composite is the full transform.
+
+Work under the following hypotheses. F nonarchimedean of positive characteristic, with O, P, ϖ and q as in Conventions; ψ nontrivial and continuous, not necessarily of conductor zero and not necessarily a residue character; the positive kernel `ψ(B(x,y))`, converted to Mathlib's negative kernel by `F⁺f(y)=F⁻f(−y)` as in Conventions. Both vanishing conditions `B(V₁,V₂)=0` and `B(V₂,V₁)=0` are assumed; for symmetric or alternating B they are equivalent. No condition on the residue characteristic is needed, 2 included.
+
+Require the following API.
+
+- Nondegeneracy of `B_i`, the restriction `τ_i`, the dual of `L₁⊕L₂` and the product formula for `dv_(ψ,B)`.
+- `S(V₁)⊗S(V₂)≅S(V)`; `F₁(f₁⊗f₂)=f̂₁⊗f₂`; `F₁F₂=F₂F₁=F_B`; `F₁F₁f(x₁,x₂)=f(−τ₁x₁,x₂)`.
+- Commuting partial transforms for a finer orthogonal decomposition, composing to `F_B`.
+
+**Checks.**
+
+- Over `𝔽₃((t))` with `ψ(x)=ψ₀(res(x dt))` as in AL.0.3.1, so `ν=0`, `V=F²`, B the dot product, `V₁=Fe₁`, `V₂=Fe₂` and `f=1_P⊗1_O`: the dual of P is `P^(−1)` and `vol(P)=3^(−1)`, so `F₁f=3^(−1)1_(P^(−1))⊗1_O`, and `F₂F₁f=3^(−1)1_(P^(−1))⊗1_O=f̂` because `F₂1_O=1_O`. Applying `F₁` twice gives `3^(−1)·vol(P^(−1))1_P⊗1_O=1_P⊗1_O`, as `1_P` is even.
+- With `ψ(t·)` instead, `ν=1` and each coordinate line has `vol(O)=3^(−1/2)`, so `F₁(1_O⊗1_O)=3^(−1/2)1_(P^(−1))⊗1_O` and `F₂F₁(1_O⊗1_O)=3^(−1)1_(P^(−1))⊗1_(P^(−1))`, the full transform of `1_(O²)` with `vol(O²)=3^(−1)`; a character of nonzero conductor is covered.
+- For the symmetric hyperbolic form `B(x,y)=x₁y₂+x₂y₁` on `F²`, the lines `Fe₁` and `Fe₂` are isotropic: B restricts to zero on each, so this decomposition is not B-orthogonal and defines no partial transform; orthogonality cannot be dropped.
+- For `V=F⁴` with B the orthogonal sum of two copies of the alternating form `x₁y₂−x₂y₁`, `τ=−1` and `τ_i=−1`, so `F₁F₁f=f` and `F_BF_Bf=f`, whereas the dot product gives `f(−x)`.
+
+*Needs:* The local Schwartz–Bruhat space S(F), its `F^×`-action and tempered distributions (AL.0.3.1); Fourier transform of a coset indicator (AL.0.1.8); SmoothRepresentationsOfLocalGroups §SR.1.1 (locally constant compactly supported functions and their invariance under a compact open subgroup); Mathlib `MeasureTheory.Measure.prod`; Mathlib `MeasureTheory.integral_prod`.
+
+#### AL.0.3.9 `S(F)` as a convolution module over `S(F^×)`
+
+Let F be nonarchimedean and `H=S(F^×)=C_c^∞(F^×)` with convolution for the multiplicative Haar measure `d^×a` giving `O^×` volume 1. The action `r(a)f(x)=f(xa)` of AL.0.3.1 is smooth, so `α∗f=∫_(F^×)α(a)r(a)f d^×a` makes `S(F)` a nondegenerate H-module by SmoothRepresentationsOfLocalGroups SR.1.3 (*hecke-module-equivalence*); in particular the multiplication `H⊗_H S(F)→S(F)` is bijective (*locally-unital-algebra*), that is, `S(F)` is a firm H-module. View `S(F^×)` inside `S(F)` by extension by zero. Let `e₀f(x)=∫_(O^×)f(xu)d^×u` be the projection onto `O^×`-invariants; it commutes with every `r(a)`. For `O^×`-invariant `h∈S(F^×)` put `Θ₀h(x)=Σ_(n≥0)h(xϖ^(−n))` for `x≠0` and `Θ₀h(0)=Σ_(n∈ℤ)h(ϖ^n)`; both sums are finite, `Θ₀h` is constant near 0 and has compact support, so `Θ₀h∈S(F)`, and `Θ₀` does not depend on the choice of ϖ. Define `Θ(g)=(g−e₀g)+Θ₀(e₀g)`.
+
+Prove that `Θ:S(F^×)→S(F)` is an isomorphism of H-modules, equivalently of smooth `F^×`-representations, with `Θ(1_(O^×))=1_O` and `Θ(1_(ϖ^kO^×))=1_(P^k)`. On `O^×`-invariants its inverse is the difference operator `f↦f−r(ϖ^(−1))f`, which sends `1_(P^k)` to `1_(ϖ^kO^×)`. For a nontrivial character μ of `O^×`, every μ-eigenfunction in `S(F)` vanishes near 0, because `f(0)=μ(u)f(0)` for every unit u, so the μ-isotypic parts of `S(F)` and `S(F^×)` are the same space and Θ is the identity there. The map `β↦β^∨`, `β^∨(x)=β(x^(−1))`, carries the action `α∗β=∫α(a)r(a)β d^×a` on `S(F^×)` to the convolution product `∫α(y)β^∨(y^(−1)x)d^×y` of SR.1.1. Consequently `S(F)` is isomorphic to the regular module H, the unit for the tensor product over H, and is invertible for that tensor product. Every H-isomorphism `S(F^×)→S(F)` is `Θ∘z` for an H-module automorphism z of `S(F^×)`; none is distinguished by the module structure, and Θ is the unique one that is the identity on the nontrivial `O^×`-types and sends `1_(O^×)` to `1_O`, the `O^×`-invariant parts being free of rank one over `ℂ[F^×/O^×]` on these generators.
+
+Products, coordinate changes and twists. For `T=(F^×)^r` and `a+b=r`, the translation representation of T on `S(F^a×(F^×)^b)` is isomorphic to the regular representation on `S(T)`, by the tensor product of a copies of Θ with the identity, using the isomorphism `S(X)⊗S(Y)→S(X×Y)` for products X and Y of copies of F and `F^×`: by SmoothRepresentationsOfLocalGroups §SR.1.1 (*locally-constant-compact-support*) every function in `S(X×Y)` is a finite combination of indicators of compact open subsets, and every compact open subset of `X×Y` is a finite disjoint union of products `U×V` of compact open subsets, with indicator `1_U⊗1_V`; the map is injective because a sum `Σf_i⊗g_i` with linearly independent `g_i` vanishes as a function only if every `f_i` is zero. If `α:T→T′` is an isomorphism of topological groups onto another such torus and `M` a smooth representation of `T′` isomorphic to `S(T′)`, the pullback `t↦M(α(t))` is isomorphic to `S(T)`, since `f↦f∘α` intertwines the pulled-back regular representation of `T′` with the regular representation of T; and for a smooth character χ of T, the twist `t↦χ(t)ρ(t)` of a representation ρ isomorphic to `S(T)` is again isomorphic to `S(T)`, since `f↦fχ` intertwines it with the regular representation. In particular, for `T=F^××F^×`, the representation of T on `S(F×F^×)` given by `((a,d)·f)(λ,y)=|a/d|f(d^(−1)λ,ady)` is the twist by `|a/d|` of the pullback, along the isomorphism `(a,d)↦(d^(−1),ad)` with inverse `(u,v)↦(uv,u^(−1))`, of the translation representation, and is therefore isomorphic to `S(T)`.
+
+Work under the following hypotheses. F nonarchimedean of either characteristic; H-modules are the nondegenerate modules of SR.1.3; isomorphisms are not required to respect any extra structure such as the point 0 or a choice of Haar measure beyond the fixed `d^×a`.
+
+Require the following API.
+
+- The firm H-module `S(F)`.
+- Θ, its inverse, `Θ(1_(O^×))=1_O` and its identity action on the nontrivial `O^×`-types.
+- Invertibility of `S(F)` for the tensor product over H.
+- The isomorphism classes of products, pullbacks along isomorphisms of tori and twists by smooth characters.
+
+**Checks.**
+
+- `Θ(1_(O^×))=1_O` and `Θ(1_(ϖ²O^×))=1_(P²)`; the difference operator sends `1_O` back to `1_(O^×)`.
+- The difference operator is injective on all of `S(F)` but is not an isomorphism onto `S(F^×)`: for a nontrivial character μ of `O^×` and `g` equal to μ on `O^×` and 0 elsewhere, a solution of `f−r(ϖ^(−1))f=g` is `Σ_(n≥0)r(ϖ^(−n))g`, equal to μ of the unit part on `O∖{0}` and to 0 outside O, plus a function invariant under `r(ϖ)`, so it is either not locally constant at 0 or not compactly supported. Θ is the identity on that type.
+- `S(F)` and `S(F^×)` differ as spaces of functions only on the `O^×`-invariant part, where the constant function near 0 in `1_O` has no counterpart in `S(F^×)`; the two modules are nevertheless isomorphic.
+- In the torus example, `f=1_O⊗1_(O^×)` is fixed by `(a,d)` with `a,d∈O^×`, while `(ϖ,1)` sends it to `q^(−1)1_O⊗1_(ϖ^(−1)O^×)`: the weight `|ϖ|=q^(−1)` and the coordinate `ady` both enter.
+
+*Needs:* The local Schwartz–Bruhat space S(F), its `F^×`-action and tempered distributions (AL.0.3.1); SmoothRepresentationsOfLocalGroups §SR.1.1 (*locally-constant-compact-support* and *convolution-algebra*); SmoothRepresentationsOfLocalGroups §SR.1.3 (*locally-unital-algebra* and *hecke-module-equivalence*).
+
 ### AL.0.5 Bessel transforms
 
 Throughout, `K_ν(c)` is AnalyticNumberTheoryPartI §2.1a's K-Bessel kernel for complex order and positive real argument.
@@ -385,7 +434,7 @@ For `ℤ/4ℤ` with counting measure, the native negative transform of the indic
 
 ### Dependencies
 
-Mathlib character, Fourier, measure, Schwartz and distribution APIs; AnalyticNumberTheoryPartI §2.1a; AnalyticNumberTheoryPartII §5.3g; SmoothRepresentationsOfLocalGroups SR.1.1; for Curve additive analysis (AL.0.6.1), AlgebraicCurves layers 0, 4, 5, 9 and 12, ArithmeticGaloisDuality §R02.3.2, AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 and SchemeAndStackFoundations layer 3.
+Mathlib character, Fourier, measure, Schwartz and distribution APIs; AnalyticNumberTheoryPartI §2.1a; AnalyticNumberTheoryPartII §5.3g; SmoothRepresentationsOfLocalGroups SR.1.1 and SR.1.3; for Curve additive analysis (AL.0.6.1), AlgebraicCurves layers 0, 4, 5, 9 and 12, ArithmeticGaloisDuality §R02.3.2, AdelicAlgebraicGroups §§0.1–0.4 and 2.2–2.3 and SchemeAndStackFoundations layer 3.
 
 ## Representation prerequisites
 
@@ -1174,6 +1223,23 @@ Work under the following hypotheses. K is a number field, `n≥1`, and π is uni
 
 *Needs:* The Godement–Jacquet functional equation (AL.2.1.5); **AnalyticNumberTheoryPartII**, §5.3h, vector-space Poisson summation and compact-uniform periodisation; **AnalyticNumberTheoryPartI**, §2.3a, for `n=1`; **ArithmeticLocallySymmetricSpaces**, ALS.F.6, *Automorphic forms, constant terms and cusp forms* (unitary central character and rapid decay); **AdelicAlgebraicGroups**, §2.3, Rational quotients; Tau Ceti's **ArithmeticDirichletSeries**, layer 3 (local factors and Euler products).
 
+#### AL.2.4.2 Absolute convergence of global `GL₂` matrix integrals over a function field
+
+Let `K=𝔽_q(X)` as in Conventions, `𝔸` its completion-valued adeles of Curve additive analysis (AL.0.6.1), `G=GL₂(𝔸)` with the product Haar measure dg giving every `GL₂(O_v)` volume 1, `Γ=GL₂(K)`, and dh the right-invariant quotient measure on `Γ\G` obtained from dg and counting measure on Γ. Let `S(M₂(𝔸))` be the restricted tensor product of the spaces `S(M₂(K_v))` with respect to the vectors `1_(M₂(O_v))`. For every bounded measurable `c:G→ℂ` and every `Φ∈S(M₂(𝔸))`, the integral `Z(s,c,Φ)=∫_G c(g)Φ(g)|det g|^(s+1/2)dg` converges absolutely and locally uniformly on `Re(s)>3/2` and is holomorphic there. In particular, for `φ,φ′∈C_c^∞(Γ\G)` and `h^(−T)` the inverse transpose of h, the function `c(g)=∫_(Γ\G)φ′(h^(−T))φ(hg)dh` is well defined, because `(γh)^(−T)=γ^(−T)h^(−T)` with `γ^(−T)∈Γ`, so `h↦φ′(h^(−T))` is left Γ-invariant; it satisfies `|c(g)|≤‖φ′‖_∞‖φ‖_(L¹(Γ\G))` by right invariance of dh and is locally constant, so `Z(s,c,Φ)` converges absolutely on `Re(s)>3/2`. The same bound holds for `c⁺(g)=∫_(Γ\G)|φ′(h^(−T))||φ(hg)|dh`, which is also locally constant, so the iterated integral `∫_G(∫_(Γ\G)|φ′(h^(−T))φ(hg)|dh)|Φ(g)||det g|^(Re(s)+1/2)dg` is finite on `Re(s)>3/2`.
+
+Put `t=Re(s)+1/2`. Since Φ is a finite sum of pure tensors `⊗_vΦ_v` with `Φ_v=1_(M₂(O_v))` outside a finite set S of places, and `|Φ_v|≤C_v1_(ϖ_v^(−k_v)M₂(O_v))` for `v∈S`, it suffices to bound `∫_G∏_v1_(ϖ_v^(−k_v)M₂(O_v))(g_v)|det g|^t dg`. Here `k_v=0` for `v∉S`. For a finite set `S′⊇S` of places the integrand is 1 on `GL₂(O_v)` for `v∉S′`, so its integral over the open subgroup `∏_(v∈S′)GL₂(K_v)×∏_(v∉S′)GL₂(O_v)` is the product of the local integrals over `v∈S′`, by the integral of a factorizable function in AdelicAlgebraicGroups §0.3. These subgroups increase to G, so by monotone convergence the integral over G is the supremum of these finite products, which is the product of all the local integrals, every factor outside S being at least 1. The substitution `g_v↦ϖ_v^(−k_v)g_v` multiplies the local integral by `q_v^(2k_vt)`, and the local integral of `1_(M₂(O_v))|det g_v|^t` is `(1−q_v^(−t))^(−1)(1−q_v^(1−t))^(−1)` for real `t>1`: this is the trivial-representation value in the Checks of Convergence of the matrix zeta integral (AL.2.1.3), with `t=s+1/2`, and it counts the sublattices of `O_v²` of index `q_v^k`, of which there are `1+q_v+⋯+q_v^k`. The product over all v converges when `Σ_vq_v^(1−t)` does, that is for `t>2`: a place of degree d is an effective divisor of degree d, a divisor class of degree `d≥0` containing an effective divisor `D₀` contains `(q^(ℓ(D₀))−1)/(q−1)` of them with `ℓ(D₀)≤d+1`, and there are at most h such classes, h the finite class number, so there are at most `h·q^(d+1)/(q−1)` effective divisors of degree d and `Σ_vq_v^(−u)` converges for `u>1`. Local uniformity follows from the same majorant on compact subsets of `Re(s)>3/2`, and holomorphy from differentiation under the integral as in AL.2.1.3.
+
+Work under the following hypotheses. K is the function field of a smooth projective geometrically connected curve over `𝔽_q`, and every global function field is of this form over its exact constant field. All places are nonarchimedean, so `S(M₂(𝔸))` contains no archimedean Schwartz factor. The bound uses only that c is bounded and measurable; no cuspidality, central character or invariance of c is needed.
+
+**Checks.**
+
+- For `c=1` and `Φ=⊗_v1_(M₂(O_v))` the integral is `ζ_K(s+1/2)ζ_K(s−1/2)` with `ζ_K(u)=∏_v(1−q_v^(−u))^(−1)`; for `X=ℙ¹`, `ζ_K(u)=((1−q^(−u))(1−q^(1−u)))^(−1)`, and the product contains `(1−q^(3/2−s))^(−1)`, which tends to infinity as `s→3/2` from the right. So `3/2` cannot be lowered for general bounded c.
+- One local integral converges on `Re(s)>1/2` (AL.2.1.3), but the product over infinitely many places needs `Re(s)>3/2`; the global half-plane is not the local one.
+- At a place of degree 2 the local factor is `(1−q^(−2t))^(−1)(1−q^(2−2t))^(−1)`, with `q_v=q²`; using q in place of `q_v` at every place would give every place the same factor `(1−q^(−t))^(−1)(1−q^(1−t))^(−1)>1`, and the product over the infinitely many places would diverge for every real `t>1`.
+- For `φ′=0` the function c vanishes and `Z=0`. If φ is right-invariant under an open compact subgroup U of G, then `c(gu)=c(g)` for `u∈U`, so c is locally constant and measurable.
+
+*Needs:* The Godement–Jacquet zeta integral (AL.2.1.2); Convergence of the matrix zeta integral (AL.2.1.3); Curve additive analysis (AL.0.6.1), for the adeles, the integral product Haar measure and the idele/divisor/Picard comparison; Restricted tensor realizations (AL.R.3), for the quotient `Γ\G` and its measure; AdelicAlgebraicGroups §§0.1–0.4 (restricted Haar products and their finite-factor Fubini comparison); AdelicAlgebraicGroups §§2.2–2.3 (invariant quotient measures and rational quotients); AlgebraicCurves §3.3 (Riemann–Roch spaces and `ℓ(D)≤deg D⁺+1`); ArithmeticGaloisDuality §R02.3.2 (the compact degree-zero class group, hence the finite class number).
+
 ### AL.2.6 Maass standard functions
 
 #### AL.2.6.1 The normalized Maass standard L-function
@@ -1222,7 +1288,7 @@ At rank one the matrix integral is the Tate integral; at rank two its determinan
 
 ### Dependencies
 
-AL.0–AL.1; AnalyticNumberTheoryPartI §§2.1a and 2.3a; AnalyticNumberTheoryPartII §5.3h; SmoothRepresentationsOfLocalGroups SR.3–SR.5; the archimedean representation/parameter and restricted tensor prerequisites here and ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; AdelicAlgebraicGroups §2.3; IntegralHeckeAndGaloisDeterminants §3a.1; completed ArithmeticDirichletSeries layers 3 and 8.
+AL.0–AL.1; AnalyticNumberTheoryPartI §§2.1a and 2.3a; AnalyticNumberTheoryPartII §5.3h; SmoothRepresentationsOfLocalGroups SR.3–SR.5; the archimedean representation/parameter and restricted tensor prerequisites here and ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; AdelicAlgebraicGroups §2.3; AlgebraicCurves §3.3; IntegralHeckeAndGaloisDeterminants §3a.1; completed ArithmeticDirichletSeries layers 3 and 8.
 
 ## Layer AL.3: Rankin–Selberg theory and function-field factors
 
@@ -1280,6 +1346,28 @@ Work under the following hypotheses. Use fixed compact-picture Fréchet carrier;
 (Source: Jacquet, §3, Lemma 3.12 and Proposition 3.2, pp.19–20.)
 
 *Needs:* The Whittaker realization (AL.3.1.2); Archimedean Whittaker comparisons (AL.R.1).
+
+#### AL.3.1.4 The invariant Whittaker pairing and its Fourier identity
+
+Let `F` be a local field of characteristic zero, `k≥1`, `ψ` a nontrivial unitary character of `F`, and `π` a generic irreducible unitary representation of `GL_k(F)` with Whittaker model for `ψ_N` (AL.3.1.2). Give `F` the self-dual measure for `ψ`, `N_{k−1}` the product of these measures, `GL_{k−1}(F)` the unnormalized differential measure `|det g|^{−(k−1)}∏dg_{ij}`, and `N_{k−1}\GL_{k−1}(F)` the quotient measure. Define `ϑ(W,W′)=∫_{N_{k−1}\GL_{k−1}(F)}W(diag(g,1))conj(W′(diag(g,1)))dg`; for `k=1` it is `W(1)conj(W′(1))`.
+
+Work under the following hypotheses. `π` is unitary and generic for the first two statements and tempered for the third; `N°=[N_k,N_k]`, `N_ab=N_k/N°` with the quotient of the self-dual measures, and `ψ_t(u)=ψ_N(tut⁻¹)` for `t` in the diagonal torus `A_k`.
+
+Require the following API.
+
+- The integral defining `ϑ` converges absolutely, and `ϑ` is a positive definite `GL_k(F)`-invariant Hermitian form on the Whittaker model.
+- For nonarchimedean `F`, unramified `π`, `ψ` of conductor `O_F` and the spherical `W` with `W(1)=1`, `ϑ(W,W)=vol(GL_k(O_F))L(1,π×π^∨)`, the volume taken for the unnormalized differential measure on `GL_k(F)`.
+- For tempered `π`, `F_{W,W′}(u)=∫_{N°}ϑ(π(vu)W,W′)dv` converges absolutely and lies in `L²(N_ab)`, its Fourier transform is smooth on the open set of regular characters, and `F̂_{W,W′}(ψ_t)=δ_{B_k}(t)⁻¹W(t)conj(W′(t))` for `t∈A_k`.
+
+**Checks.**
+
+- For `k=1` and an unramified unitary character, `vol(O_F^×)L(1,χ×χ⁻¹)=(1−q⁻¹)(1−q⁻¹)⁻¹=1=ϑ(W,W)`.
+- For `k=2` and unramified `π` with Satake parameters `α,β`, `W(diag(ϖ^m,1))=q^{−m/2}Σ_{i+j=m}α^iβ^j` for `m≥0` and the Cauchy identity give `ϑ(W,W)=(1−q⁻¹)(1−q⁻²)L(1,π×π^∨)=vol(GL₂(O_F))L(1,π×π^∨)`. Normalizing `GL₁(O_F)` to volume one instead gives `(1−q⁻²)L(1,π×π^∨)`, so the measure convention is part of the statement.
+- For `k=1`, `N_k` is trivial, `N_ab` is a point and the Fourier identity reads `ϑ(W,W′)=W(1)conj(W′(1))`.
+
+(Source: W. Zhang, *Automorphic period and the central value of Rankin–Selberg L-function*, equation (3.2) and the unramified value following it, pp.13–14; Lemma 4.9, pp.30–31.)
+
+*Needs:* Local Whittaker uniqueness (AL.3.1.1); The Whittaker realization (AL.3.1.2); The Rankin–Selberg local L-factor (AL.3.2.3); Generic finite-place newforms (AL.3.3.5); The unramified Rankin–Selberg test (AL.3.3.6); Archimedean Whittaker comparisons (AL.R.1).
 
 ### AL.3.2 Unequal-rank and equal-rank integrals
 
@@ -1354,7 +1442,7 @@ The theorems `AL3.rankinSelbergLocal` (unequal ranks) and `AL3.rankinSelbergLoca
 
 ### AL.3.3 Induction, functional equations and test realization
 
-*Needs:* §AL.3.3.1 (*Nonarchimedean factors under normalized induction*), §AL.3.3.2 (*The local Rankin–Selberg functional equation*), §AL.3.3.3 (*Archimedean realization of holomorphic multiples*), §AL.3.3.5 (*Generic finite-place newforms*), §AL.3.3.6 (*The unramified Rankin–Selberg test*), §AL.3.3.7 (*A ramified Godement–Jacquet test vector*) and §AL.3.3.8 (*The Jacquet–Shalika Satake bound*).
+*Needs:* §AL.3.3.1 (*Nonarchimedean factors under normalized induction*), §AL.3.3.2 (*The local Rankin–Selberg functional equation*), §AL.3.3.3 (*Archimedean realization of holomorphic multiples*), §AL.3.3.5 (*Generic finite-place newforms*), §AL.3.3.6 (*The unramified Rankin–Selberg test*), §AL.3.3.7 (*A ramified Godement–Jacquet test vector*), §AL.3.3.8 (*The Jacquet–Shalika Satake bound*), §AL.3.3.9 (*Block factors and positivity of the self-pair factor*), §AL.3.3.10 (*Unramified twists, principal-series multiplicativity and conductor-one twists*) and §AL.3.3.11 (*Regularity of tempered local factors on the right half-plane*).
 
 #### AL.3.3.1 Nonarchimedean factors under normalized induction
 
@@ -1428,6 +1516,82 @@ Work under the following hypotheses. Genericity is imported from the cuspidal re
 
 *Needs:* The unramified Rankin–Selberg test (AL.3.3.6); Local convergence and continuity (AL.3.2.2); **ArithmeticLocallySymmetricSpaces**, ALS.F.6, *Automorphic forms, constant terms and cusp forms*.
 
+#### AL.3.3.9 Block factors and positivity of the self-pair factor
+
+Let F be nonarchimedean of characteristic zero and `T=q^(−s)`. Write `St(a,ρ)` for the generalized Steinberg representation `L([−(a−1)/2,(a−1)/2]_ρ)` of SmoothRepresentationsOfLocalGroups §SR.5.2 (*segment-representations*), for `a≥1` and a unitary irreducible supercuspidal ρ of `GL_d(F)`, and `St(a,ρ)ν^x` for its twist by `|det|^x`, `x∈ℂ`, a representation of `GL_(ad)(F)`. For such ρ let `e(ρ)` be the number of unramified characters χ of `F^×` with `ρ⊗(χ∘det)≅ρ`; comparing central characters gives `χ^d=1`, so `e(ρ)` divides d.
+
+Bernstein's classification. An irreducible smooth representation of `GL_r(F)`, `r≥1`, is essentially square-integrable, that is, square-integrable modulo the centre after a twist by `χ∘det` for some quasi-character χ of `F^×`, if and only if it is isomorphic to some `St(a,ρ)ν^x` with `ad=r`. It is square-integrable exactly when moreover `Re x=0`, since `St(a,ρ)` has the unitary central character `ω_ρ^a` and the central character of `St(a,ρ)ν^x` has absolute value `|z|^(r·Re x)` (Zelevinsky, *Induced representations of reductive p-adic groups II*, §9.3, Theorem (I. N. Bernstein), p.198). That each `St(a,ρ)ν^x` is essentially square-integrable follows from Casselman's criterion (SmoothRepresentationsOfLocalGroups §SR.3.3, *casselman-criterion*), tested on its Jacquet module along the standard parabolic subgroup of type `(d,…,d)` (Zelevinsky, 9.1 and 9.3); the converse is Bernstein's theorem, which Zelevinsky states without proof. It is proved by Jacquet modules in Tadić, *Remark on representation theory of general linear groups over a non-archimedean local division algebra*, arXiv:1601.07602v1, Corollary 6.1 and Proposition 6.2, read with the division algebra F, for which the note's reducibility step `ν_ρ` is ν, since for real t the product `ρ×ν^tρ` is reducible exactly when `t=±1` (Zelevinsky, 1.11, p.175). Route: if the cuspidal support of a square-integrable π split into two parts whose members have irreducible products, π would embed into the two products in both orders, and Casselman's criterion would make two exponent sums positive that add to zero; so the support is a segment, and a lexicographically least exponent of the minimal Jacquet module of π, with the same criterion, gives `π≅L(Δ)` for one segment Δ.
+
+(i) Supercuspidal pairs. `L(s,ρ×ρ^∨)=(1−T^(e(ρ)))^(−1)`. If `ρ′` is a unitary irreducible supercuspidal representation that is not isomorphic to `ρ⊗(χ∘det)` for any unramified χ, then `L(s,ρ×ρ′^∨)=1`.
+
+(ii) Steinberg pairs. `L(s,St(a,ρ)ν^x×St(a′,ρ′)ν^(x′))=∏_(h=1)^(min(a,a′))L(s+x+x′+(a+a′)/2−h,ρ×ρ′)`.
+
+(iii) Self-pairs. Let σ be an irreducible generic unitary representation of `GL_m(F)`, `m≥1`, and write it as an irreducible normalized induction `σ≅St(a₁,ρ₁)ν^(x₁)×⋯×St(a_k,ρ_k)ν^(x_k)`, the form to which Nonarchimedean factors under normalized induction (AL.3.3.1) applies by Bernstein's classification, with blocks unique up to order (SmoothRepresentationsOfLocalGroups §SR.5.2, *modular-generic-segments*, with complex coefficients). Group the blocks into unramified twist classes; in a class fix one unitary ρ, write its blocks as `St(a_j,ρ)ν^(x_j)` by absorbing the unramified unitary twist into `x_j`, which is then determined modulo `2πi/(e(ρ)log q)`, and put `e=e(ρ)` and `z_j=q^(−a_j/2−x_j)`. Unitarity gives `σ̄≅σ^∨`; comparing the blocks of `σ̄` and `σ^∨`, with `ρ̄≅ρ^∨`, shows that in each class the multiset of pairs `(a_j, x_j mod 2πi/(e log q))` is stable under `x↦−x̄`. Then
+`L(s,σ×σ^∨)=∏_(classes)∏_(j,k)∏_(h=1)^(min(a_j,a_k))(1−(q^(−(x_j−x_k+(a_j+a_k)/2−h))T)^e)^(−1)`,
+and the formal logarithm of `L(s,σ×σ^∨)` in T is the sum over classes of
+`Σ_(c≥1)(T^(ec)/c)·Σ_(h≥1)q^(ech)|Σ_(j:a_j≥h)z_j^(ec)|²`;
+the inner h-sum is finite. Hence the formal logarithm has nonnegative real coefficients and zero constant term, and `L(s,σ×σ^∨)`, its exponential, is a power series in T with constant coefficient 1 and nonnegative real coefficients. Within one class the coefficient of `T^r` vanishes unless e divides r.
+
+The product formula follows from (ii) and AL.3.3.1, since `σ^∨≅St(a₁,ρ₁^∨)ν^(−x₁)×⋯` and the pairs from different classes contribute 1 by (i). Expanding `−log(1−y^e)=Σ_cy^(ec)/c` gives the summand `q^(ech)z_j^(ec)w_k^(ec)T^(ec)/c` with `w_k=q^(−a_k/2+x_k)`, and the stability of the multiset under `x↦−x̄` gives `Σ_(k:a_k≥h)w_k^(ec)=conj(Σ_(k:a_k≥h)z_k^(ec))`.
+
+Work under the following hypotheses. The factors are the canonical Rankin–Selberg factors of The Rankin–Selberg local L-factor (AL.3.2.3), ramified σ included. Unitarity is used only through `σ̄≅σ^∨` and the uniqueness of the blocks; genericity is used to write σ as an irreducible induction of essentially square-integrable blocks.
+
+**Checks.**
+
+- A ramified unitary character χ of `F^×` paired with `χ^(−1)` is one block with `a=1`, `e=1`, `x=0`: the factor is `(1−T)^(−1)`, with coefficients 1,1,1 in degrees 0,1,2. Discarding ramified factors would give 1,0,0.
+- A supercuspidal ρ with `e(ρ)=2` gives `(1−T²)^(−1)`: coefficients 1,0,1 in degrees 0,1,2 and logarithmic coefficients 0,1 in degrees 1,2, so strict positivity in every degree is false.
+- For the Steinberg representation of `GL₂(F)` (one block, `a=2`, ρ trivial, `e=1`, `x=0`) the factor is `((1−T)(1−q^(−1)T))^(−1)`; its linear coefficient `1+q^(−1)` equals the displayed sum, whose `h=1` and `h=2` terms are `q·q^(−2)=q^(−1)` and `q²·q^(−2)=1`.
+- For an unramified unitary principal series with Satake roots `α_i` (blocks `a=1`, ρ trivial, `q^(−x_i)=α_i`), `z_i=q^(−1/2)α_i` and the degree-c logarithmic coefficient is `|Σ_iα_i^c|²/c`, the unramified formula of Continuation and the Rankin–Selberg pole criterion (AL.3.6.1).
+- Without unitarity the conclusion fails: for the irreducible generic but nonunitary unramified principal series of `GL₂(F)` with Satake roots i and 2 (ratio `i/2≠q^(±1)`), the ratios `α_iα_j^(−1)` are `1,1,i/2,−2i`, so the linear logarithmic coefficient is `2+i/2−2i`, which is not real.
+
+(Source: Rudnick–Sarnak, *Zeros of principal L-functions and random matrix theory*, Appendix §5.2, (5.4)–(5.14), Lemma 5.1.)
+
+*Needs:* Nonarchimedean factors under normalized induction (AL.3.3.1); The Rankin–Selberg local L-factor (AL.3.2.3); The local Rankin–Selberg integrals (AL.3.2.1), for the norm-twist shift; Local quasi-characters, unramified characters and the conductor exponent (AL.1.1.1); SmoothRepresentationsOfLocalGroups §SR.5.2 (*segment-representations* and *modular-generic-segments*); SmoothRepresentationsOfLocalGroups §SR.3.3 (*square-integrable-tempered* and *casselman-criterion*); SmoothRepresentationsOfLocalGroups SR.2–SR.3 (normalized induction, Jacquet modules and Frobenius reciprocity, contragredients and supercuspidal representations).
+
+#### AL.3.3.10 Unramified twists, principal-series multiplicativity and conductor-one twists
+
+Let F be nonarchimedean, `T=q^(−s)` and ψ a nontrivial additive character.
+
+(i) Unramified twists. For irreducible admissible generic π, π′ of `GL_n(F)`, `GL_m(F)`, `n,m≥1`, ramified or not, write `L(s,π×π′)=P(T)^(−1)` (The Rankin–Selberg local L-factor, AL.3.2.3) and `ε(s,π×π′,ψ)=ε₀·T^f` with `ε₀∈ℂ^×` and `f∈ℤ` (The local Rankin–Selberg functional equation, AL.3.3.2). For every unramified character η of `F^×`, `L(s,π×(π′⊗η))=P(η(ϖ)T)^(−1)` and `ε(s,π×(π′⊗η),ψ)=η(ϖ)^f·ε₀·T^f`, and the same holds for `(π⊗η)×π′`. When ψ has conductor zero, f is by definition the conductor exponent `a(π×π′)` of the pair. Proof: `η=|·|^t` with `η(ϖ)=q^(−t)` (AL.1.1.1); the local integrals of both sides of the functional equation shift s to `s+t` (AL.3.2.1), so `L(s,π×(π′⊗η))=L(s+t,π×π′)` and `ε(s,π×(π′⊗η),ψ)=ε(s+t,π×π′,ψ)=q^(−ft)ε₀T^f`; the sign `ω_(π′⊗η)(−1)^(n−1)` of AL.3.3.2 is unchanged because `η(−1)=1`.
+
+(ii) Principal-series multiplicativity. If `π=χ₁×⋯×χ_n` and `π′=χ′₁×⋯×χ′_m` are irreducible normalized inductions of quasi-characters of `F^×`, unitary or not, then `L(s,π×π′)=∏_(i,j)L(s,χ_iχ′_j)` and `ε(s,π×π′,ψ)=∏_(i,j)ε(s,χ_iχ′_j,ψ)`, with the rank-one factors of The local ε- and γ-factors (AL.1.3.1). The L-identity is AL.3.3.1. The ε-identity follows from the multiplicativity `γ(s,π×π′,ψ)=∏_(i,j)γ(s,χ_iχ′_j,ψ)` of the gamma factor of AL.3.3.2 for these induced representations, which is part of this target, together with the L-identities for `(π,π′)` and for `(π^∨,π′^∨)`, the irreducible inductions of the inverse quasi-characters.
+
+(iii) Conductor-one twists. Let ψ have conductor zero, `π=μ₁×⋯×μ_n` and `π′=μ′₁×⋯×μ′_m` irreducible unramified principal series, and χ a character of `F^×` with conductor exponent `c(χ)=1`. Then `L(s,π×(π′⊗χ))=1` and
+`ε(s,π×(π′⊗χ),ψ)=ω_π(ϖ)^m·ω_(π′)(ϖ)^n·(χ(ϖ)𝔤(χ,ψ))^(nm)·q^(nm(1/2−s))`,
+with 𝔤 the Gauss sum of The local Gauss sum 𝔤(ω, ψ) (AL.1.3.4). The pair `(π⊗χ)×π′` has the same rank-one constituents `μ_iχμ′_j` and the same factors. For `π′=π^∨` this is `(χ(ϖ)𝔤(χ,ψ))^(n²)q^(n²(1/2−s))`, independent of the Satake parameters. Proof: by (ii), each `μ_iμ′_jχ` is ramified of conductor exponent 1, so `L(s,μ_iμ′_jχ)=1` (AL.1.2.3) and `ε(s,μ_iμ′_jχ,ψ)=(μ_iμ′_jχ)(ϖ)q^(1/2−s)𝔤(χ,ψ)` by Explicit local ε-factors (AL.1.3.5)(ii) at `ν=0`, `c=1`, since `𝔤(μχ,ψ)=𝔤(χ,ψ)` for unramified μ; the product of the `μ_i(ϖ)μ′_j(ϖ)` is `ω_π(ϖ)^mω_(π′)(ϖ)^n`.
+
+(iv) Dirichlet characters. Let q be a prime, `F=ℚ_q`, `ψ_q` the q-component of AnalyticNumberTheoryPartII §5.3g's standard character, which has conductor zero, χ an even primitive Dirichlet character of conductor q, and `χ_q` the q-component of the idele-class character of `ℚ` whose component at each prime `p≠q` is unramified with `χ_p(p)=χ(p)` and whose archimedean component is trivial. Evaluating that character on the principal ideles q and `a>0` prime to q gives `χ_q(q)=1` and `χ_q(a)=χ(a)^(−1)`, so `χ_q(q)𝔤(χ_q,ψ_q)=q^(−1/2)Σ_(a mod q)χ(a)ψ_q(a/q)=q^(−1/2)τ(χ)`, where `τ(χ)=Σ_(a mod q)χ(a)e^(2πia/q)`; evenness makes the sum independent of the sign of the exponent in `ψ_q`. Hence, for an irreducible unramified generic representation `π_q` of `GL_m(ℚ_q)`, `L(s,(π_q⊗χ_q)×π_q^∨)=1` and `ε(s,(π_q⊗χ_q)×π_q^∨,ψ_q)=τ(χ)^(m²)q^(−m²s)`.
+
+Work under the following hypotheses. In (i) η is unramified but π and π′ are arbitrary irreducible admissible generic representations; in (iii) and (iv) π and π′ are unramified and ψ has conductor zero. The Gauss sum in (iv) is the positive sum `τ(χ)`.
+
+**Checks.**
+
+- At `m=2` with Satake roots a and b, the four rank-one terms in (iv) carry the multipliers `1, a/b, b/a, 1`, whose product is 1; the exponent of `τ(χ)` and of q is 4, not 2.
+- At `m=1`, (iv) gives `τ(χ)q^(−s)`, of absolute value `√q·q^(−1/2)=1` at `s=1/2`; at `m=2` the absolute value at `s=1/2` is `q²·q^(−2)=1`.
+- At a ramified place with factor `(1−T)^(−1)` and `f=2`, the unramified η with `η(ϖ)=−1` gives `(1+T)^(−1)` and epsilon multiplier `(−1)²=1`; the linear coefficient changes from 1 to −1.
+- For an odd χ the sum `Σ_aχ(a)e^(−2πia/q)` is `−τ(χ)`, so the sign of the additive character then matters; (iv) is stated for even χ only.
+
+(Source: Luo–Rudnick–Sarnak, *On Selberg's eigenvalue conjecture*, Lemma 2.1, pp.392–394; for the multiplicativity of γ in (ii), which that proof quotes, Jacquet–Piatetski-Shapiro–Shalika, *Rankin–Selberg convolutions*, Theorem 3.1, stated for induction from a maximal parabolic subgroup in either variable in Cogdell, Fields lectures, Lecture 6 §5, Proposition 6.6 and the remark after it, printed p.50, and iterated.)
+
+*Needs:* The local Rankin–Selberg integrals (AL.3.2.1); The Rankin–Selberg local L-factor (AL.3.2.3); Nonarchimedean factors under normalized induction (AL.3.3.1); The local Rankin–Selberg functional equation (AL.3.3.2); Local quasi-characters, unramified characters and the conductor exponent (AL.1.1.1); Ramified local theory: z(s, ω) is entire and L(s, ω) = 1 (AL.1.2.3); The local ε- and γ-factors ε(s, ω, ψ) and γ(s, ω, ψ) (AL.1.3.1); The local Gauss sum 𝔤(ω, ψ) (AL.1.3.4); Explicit local `ε`-factors (AL.1.3.5); AnalyticNumberTheoryPartII §5.3g (the standard additive character); SmoothRepresentationsOfLocalGroups SR.2 (normalized induction).
+
+#### AL.3.3.11 Regularity of tempered local factors on the right half-plane
+
+Let F be a local field of characteristic zero and π, π′ irreducible tempered representations of `GL_n(F)`, `GL_m(F)`, `n,m≥1`; they are generic. Then `L(s,π)` and `L(s,π×π′)` are holomorphic and nowhere zero on `Re(s)>0`. At a finite place each is `P(q^(−s))^(−1)` with `P(0)=1`, so it has no zero at all, and all its poles lie on `Re(s)≤0`. At `ℝ` and `ℂ` each is a finite product of factors `Γ_ℝ(s+μ)` and `Γ_ℂ(s+μ′)` with `Re μ, Re μ′≥0`, so it has no zero and all its poles lie on `Re(s)≤0`. In particular, for a unitary character η of `F^×` and real `s₀>0`, `L(s,η)` is holomorphic and nonzero at `s₀`. For a quadratic étale algebra E over F, the factors over E are those over the field E, or, when `E=F×F`, the products of the factors over the two copies of F, so the same statements hold over E.
+
+At a finite place a tempered π is an irreducible normalized induction of square-integrable blocks `St(a,ρ)ν^(it)` with ρ unitary supercuspidal and t real: π is a direct summand of the normalized induction of a square-integrable representation of a Levi subgroup (SmoothRepresentationsOfLocalGroups §SR.3.3, *harish-chandra-tempered-support*), the square-integrable representations of the groups `GL_d(F)` are the `St(a,ρ)ν^(it)` (Bernstein's classification in AL.3.3.9), and a product of such blocks is irreducible and generic because their segments are pairwise unlinked (SmoothRepresentationsOfLocalGroups §SR.5.2, *modular-generic-segments*, with complex coefficients). By AL.3.3.1 and Block factors and positivity of the self-pair factor (AL.3.3.9)(ii), every pole of `L(s,π×π′)` is a pole of some `L(s+i(t+t′)+(a+a′)/2−h,ρ×ρ′)` with `1≤h≤min(a,a′)`; by AL.3.3.9(i) such a supercuspidal factor is 1 or `(1−(ζT)^e)^(−1)` with `|ζ|=1`, whose poles lie on the line of real part 0, so the poles of the pair factor lie on `Re(s)=h−(a+a′)/2≤−|a−a′|/2≤0`. The standard factor is the case of π′ the trivial character of `GL₁(F)` (AL.3.2.3). At `ℝ` and `ℂ` the Langlands parameter of a tempered representation has constituents `sgn^a|·|^(it)`, `I_w|·|^(it)` and `(z/|z|)^κ|·|_ℂ^(it)` with t real (Archimedean GLₙ parameters, AL.R.2), tensor products of such constituents are again sums of such constituents, and Canonical archimedean factors (AL.1.4.2) gives shifts `it+a`, `it+w/2` and `it+|κ|/2`, of real part at least 0. The gamma function has no zeros.
+
+Work under the following hypotheses. Temperedness of both inputs is required; unitarity alone is not enough. The statement concerns the individual factors; no quotient of factors is asserted regular.
+
+**Checks.**
+
+- For the Steinberg representation St of `GL₂(F)`, `L(s,St)=(1−q^(−1/2)q^(−s))^(−1)` has its poles on `Re(s)=−1/2`, and `L(s,St×St)=((1−q^(−s))(1−q^(−1−s)))^(−1)` has poles on `Re(s)=0` and `Re(s)=−1`; the poles on `Re(s)=0` show that the open half-plane cannot be replaced by `Re(s)≥0`.
+- The complementary series `ν^β×ν^(−β)` of `GL₂(F)`, `0<β<1/2`, is unitary and generic but not tempered; `L(s,π×π^∨)` contains `(1−q^(2β−s))^(−1)`, with a pole at `s=2β>0`.
+- At `ℝ` the trivial character gives `Γ_ℝ(s)`, with its pole at 0 on the boundary; `I₁`, the parameter of `D₂`, gives `Γ_ℂ(s+1/2)`, regular on `Re(s)>−1/2`.
+- For a quadratic character η and an integer `k≥1`, `L(k,η)` is `(1−η(ϖ)q^(−k))^(−1)` or 1 at a finite place, `Γ_ℝ(k)` or `Γ_ℝ(k+1)` at `ℝ`, and `Γ_ℂ(k)` at `ℂ`, where η is trivial; it is finite and nonzero in every case.
+
+*Needs:* Nonarchimedean factors under normalized induction (AL.3.3.1); Block factors and positivity of the self-pair factor (AL.3.3.9); The Rankin–Selberg local L-factor (AL.3.2.3); The standard local L-factor (AL.2.1.4); Canonical archimedean factors (AL.1.4.2); Archimedean GLₙ parameters (AL.R.2); SmoothRepresentationsOfLocalGroups §SR.3.3 (*square-integrable-tempered*, *harish-chandra-tempered-support*); SmoothRepresentationsOfLocalGroups §SR.5.2 (*segment-representations* and *modular-generic-segments*); AutomorphicFormsOnReductiveGroups §2.6 (tempered and generic unitary blocks at `ℝ` and `ℂ`).
+
 ### AL.3.4 Fourier reconstruction and ordinary multiplicity one
 
 #### AL.3.4.1 The `GL(n)` cuspidal Fourier expansion
@@ -1488,6 +1652,23 @@ Require the following API.
 (Source: Cogdell, Fields lectures, Lecture 4 §3, Theorem 4.2 and proof, printed pp.33–34 (PDF pp.37–38).)
 
 *Needs:* The GL(n) cuspidal Fourier expansion (AL.3.4.1); Global Whittaker factorization (AL.3.4.2); **ArithmeticLocallySymmetricSpaces**, ALS.F.6, *Automorphic forms, constant terms and cusp forms* (cuspidal spectrum).
+
+#### AL.3.4.4 Ordinary multiplicity one over a function field
+
+Let `K=𝔽_q(X)` as in Conventions, `n≥1`, ω a character of `K^×\𝔸_K^×`, and `A₀(ω)` the space of smooth cuspidal functions on `GL_n(K)\GL_n(𝔸_K)` with central character ω constructed in Restricted tensor realizations (AL.R.3). For every irreducible admissible smooth representation π of `GL_n(𝔸_K)`, `dim Hom_(GL_n(𝔸_K))(π,A₀(ω))≤1`. If π embeds in `A₀(ω)`, any two nonzero equivariant embeddings differ by a nonzero scalar and have the same image. This is the function-field form of Ordinary global multiplicity one for `GL(n)` (AL.3.4.3); at `n=2` it is multiplicity one for each fixed smooth central character in the smooth complex `GL₂` cusp space.
+
+For `n=1`, `A₀(ω)=ℂω` and the assertion is immediate. For `n≥2` and an embedding i, put `ℓ_i(v)=W_(i(v))(1)`, with `W_φ` the Whittaker coefficient of The GL(n) cuspidal Fourier expansion (AL.3.4.1) over `N_n(K)\N_n(𝔸_K)`, of quotient volume 1. Then `W_(i(v))(g)=ℓ_i(π(g)v)`, so `ℓ_i` is a `ψ_N`-Whittaker functional on π, and it is nonzero because `φ↦W_φ` is injective on cusp forms by the function-field reconstruction of AL.3.4.1. After a real determinant twist making ω unitary, the invariant pairing of AL.R.3 makes `i(π)` an irreducible cuspidal summand, so π has the restricted tensor factorization of AL.R.3, and Local Whittaker uniqueness (AL.3.1.1) at every place gives a space of `ψ_N`-Whittaker functionals on π of dimension at most one, as in Global Whittaker factorization (AL.3.4.2). The map `i↦ℓ_i` is linear and injective: if `ℓ_(i′)=cℓ_i` then `W_(i′(v))=cW_(i(v))` for every v, hence `i′=ci`. Changing the quotient measures of AL.R.3 rescales `φ↦W_φ` by a positive constant and does not affect the statement.
+
+Work under the following hypotheses. K is a global function field; every place is nonarchimedean, so no archimedean globalization enters. ω is a fixed character, not necessarily unitary. The representation π is the same global representation in both embeddings; agreement at almost all places is the separate strong multiplicity one of Function-field local factors, multiplicity one and converse theorem (AL.3.10.3).
+
+**Checks.**
+
+- For `n=1`, `Hom(χ,A₀(ω))` is one-dimensional when `χ=ω` and zero otherwise.
+- For `c≠0`, the embeddings i and `c·i` have the same image.
+- The multiplicity is one even when the fixed vectors of the image under a compact open subgroup form a space of dimension greater than one, as for oldforms.
+- For `n=2` the character `ω₀∘det` has nonzero constant terms and does not embed in `A₀(ω₀²)`; its multiplicity there is 0, consistent with the bound.
+
+*Needs:* The GL(n) cuspidal Fourier expansion (AL.3.4.1), its function-field reconstruction; Global Whittaker factorization (AL.3.4.2); Local Whittaker uniqueness (AL.3.1.1); Restricted tensor realizations (AL.R.3), its function-field cusp space, invariant pairing and restricted tensor factorization; Curve additive analysis (AL.0.6.1).
 
 ### AL.3.5 Mirabolic Eisenstein series and unfolding
 
@@ -1580,6 +1761,25 @@ Work under the following hypotheses. S contains ramified and archimedean places;
 
 *Needs:* Continuation and the Rankin–Selberg pole criterion (AL.3.6.1); The global Rankin–Selberg functional equation (AL.3.6.2); The Jacquet–Shalika Satake bound (AL.3.3.8).
 
+#### AL.3.6.4 Nonnegative coefficients and positive residue of the finite self-pair function
+
+Let K be a number field, `n≥1` and π a unitary cuspidal representation of `GL_n(𝔸_K)`. Write its finite self-pair function, with every finite place included, as `L_f(s,π×π^∨)=∏_(v finite)L(s,π_v×π_v^∨)=Σ_(k≥1)b(k)k^(−s)`, grouping ideals by norm. Then `b(1)=1` and `b(k)≥0` for every k; the logarithm `log L_f(s,π×π^∨)` is a Dirichlet series with nonnegative coefficients; the series converges absolutely on `Re(s)>1`, with `L_f(σ,π×π^∨)≥1` for real `σ>1`; and `L_f(s,π×π^∨)` has a simple pole at `s=1` with positive residue.
+
+Each `π_v` is irreducible and unitary, and generic by Global Whittaker factorization (AL.3.4.2), so Block factors and positivity of the self-pair factor (AL.3.3.9) makes each local factor a power series in `q_v^(−s)` with constant coefficient 1, nonnegative coefficients and nonnegative logarithmic coefficients. Outside a finite set of places the factors are unramified and their product converges absolutely on `Re(s)>1` (Continuation and the Rankin–Selberg pole criterion, AL.3.6.1); each of the finitely many others is the reciprocal of a polynomial with no zero on `Re(s)≥1` (Rankin–Selberg nonvanishing on the boundary, AL.3.6.3), so its series of nonnegative terms converges absolutely there. Products and exponentials of such series keep these properties, which gives `b(1)=1`, `b≥0` and `L_f(σ)≥b(1)=1`. The completed `Λ(s,π×π^∨)` has a simple pole at `s=1` (AL.3.6.1). The archimedean factor is finite and nonzero at `s=1`: the archimedean components are unitary generic, so their blocks are tempered or complementary pairs with exponents of real part in `(−1/2,1/2)` (AutomorphicFormsOnReductiveGroups §2.6), every gamma shift of the pair factor (Canonical archimedean factors, AL.1.4.2) has real part greater than −1, and the gamma function has no zeros. Hence `L_f` has a simple pole at 1 with a nonzero residue r, and `r=lim_(σ→1⁺)(σ−1)L_f(σ)≥0`, so `r>0`.
+
+Work under the following hypotheses. Every finite place is included, ramified ones as well; deleting a ramified factor can make coefficients vanish but never negative. The pair is the self-pair `π×π^∨`; for other pairs the coefficients need not be real.
+
+**Checks.**
+
+- For the trivial character of `GL₁(𝔸_ℚ)`, `L_f=ζ`, `b(k)=1` and the residue is 1.
+- For a unitary Dirichlet character χ of conductor 4, viewed on `GL₁(𝔸_ℚ)`, the local factor at 2 of `χ×χ^(−1)` is `(1−2^(−s))^(−1)`, so `L_f(s,χ×χ^(−1))=ζ(s)`; deleting the factor at 2 would give `b(2)=0`.
+- Positivity needs the self-pair: for the trivial character paired with that χ, the coefficient at 3 is `χ(3)=−1`, and `L(s,χ)` has no pole at 1.
+- For a cuspidal π of `GL₂(𝔸_ℚ)` whose component at p is the Steinberg representation, the factor at p is `((1−p^(−s))(1−p^(−1−s)))^(−1)`, so `b(p)=1+p^(−1)`.
+
+(Source: Rudnick–Sarnak, *Zeros of principal L-functions and random matrix theory*, Appendix §5.2, Lemma 5.1 and the subsequent nonnegativity deduction.)
+
+*Needs:* Block factors and positivity of the self-pair factor (AL.3.3.9); Continuation and the Rankin–Selberg pole criterion (AL.3.6.1); Rankin–Selberg nonvanishing on the boundary (AL.3.6.3); Global Whittaker factorization (AL.3.4.2); Canonical archimedean factors (AL.1.4.2); AutomorphicFormsOnReductiveGroups §2.6 (the generic unitary dual at `ℝ` and `ℂ`).
+
 ### AL.3.7 Strong multiplicity one
 
 #### AL.3.7.1 The analytic proof of strong multiplicity one
@@ -1645,6 +1845,23 @@ Work under the following hypotheses. The product uses spherical value 1 almost e
 (Source: Leslie, Proposition 8.3 and Corollary 8.4 pp.59–60.)
 
 *Needs:* The normalized adjacent-rank period (AL.3.8.1); Global Rankin–Selberg unfolding (AL.3.5.3); Continuation and the Rankin–Selberg pole criterion (AL.3.6.1); **ArithmeticLocallySymmetricSpaces**, ALS.F.6, *Automorphic forms, constant terms and cusp forms* (unitary central character and rapid decay).
+
+#### AL.3.8.3 Differential and quotient Haar measures for adjacent-rank periods
+
+Let K be a local field, `n≥1`, ψ a nontrivial additive character of K and dx its self-dual measure. On `GL_n(K)` put the differential measure `dg^d=|det g|^(−n)∏_(i,j)dx_ij`, on `N_n(K)` the root-coordinate measure `du=∏_(i<j)dx_ij`, and let `dḡ^d` be the quotient measure on `N_n\GL_n` with `dg^d=du·dḡ^d`. At finite K let `dg^AL` be the Haar measure with `vol(GL_n(O))=1` and `dḡ^AL` its quotient by the same du; put `κ=vol_dx(O)=q^(−ν(ψ)/2)` and `c_n=κ^(n²)∏_(j=1)^n(1−q^(−j))`. Then `dg^d=c_n dg^AL` and `dḡ^d=c_n dḡ^AL`. For generic irreducible `π_(n+1)` and `π_n` with opposite Whittaker models, the adjacent-rank integral `λ(s,W)` of The normalized adjacent-rank period (AL.3.8.1), computed with `dḡ^d`, is `c_n` times the same integral computed with `dḡ^AL`, and the same holds for `λ(s,W)/L(s+1/2,π_n×π_(n+1))` and for `λ♮`. More generally, replacing dg by `a·dg` and du by `b·du`, with `a,b>0`, replaces dḡ by `(a/b)dḡ` and λ by `(a/b)λ`. When `ν(ψ)=0`, so `κ=1`, and both inputs are unramified with spherical `W°` of value 1 at the identity, `λ^d(s,W°)=vol_(dg^d)(GL_n(O))·L(s+1/2,π_(n+1)×π_n)` with `vol_(dg^d)(GL_n(O))=∏_(j=1)^n(1−q^(−j))`: the normalized spherical value `λ♮(W°)=1` of AL.3.8.1 becomes `∏_(j=1)^n(1−q^(−j))` in the differential measure. The measure `ζ_K(1)dg^d`, with `ζ_K(1)=(1−q^(−1))^(−1)`, multiplies all these integrals by `ζ_K(1)`. At `ℝ` and `ℂ` the integrals of The local Rankin–Selberg integrals (AL.3.2.1) and of AL.3.8.1 are taken with `dg^d` and du, so `c_n=1` there. Central Rankin–Selberg period factorization (AL.3.8.2) takes the measures of Leslie §8, which give `GL_n(K)` the measure of the gauge form `det^(−n)∧_(i,j)dx_ij` multiplied by `∏_(j=1)^nL(j,1_(K^×))` and give `N_n` the measure of its coordinate form (Leslie, §1.5.4, pp.11–12): at finite K with `ν(ψ)=0` this is `dg^AL`, while at `ℝ`, where Leslie's additive measure is the self-dual dx, it is `Γ_ℝ(1)⋯Γ_ℝ(n)·dg^d`, which differs from `dg^d` for `n≥2` because `Γ_ℝ(2)=π^(−1)`. So in the product of AL.3.8.2 each archimedean local functional is a positive constant multiple of the functional of AL.3.8.1 taken with `dg^d`.
+
+The measure `dg^d` is `κ^(n²)` times the measure `|ω|` of the invariant gauge form `ω=det^(−n)∧_(i,j)dx_ij` computed with the additive measure of volume 1 on O, and Weil's volume formula (AdelicAlgebraicGroups §2.4) gives `|ω|(GL_n(O))=#GL_n(𝔽_q)q^(−n²)=∏_(j=1)^n(1−q^(−j))`, since `#GL_n(𝔽_q)=∏_(j=0)^(n−1)(q^n−q^j)`. Uniqueness of Haar measure gives `dg^d=c_n dg^AL`; the quotient identities follow from `dg=du·dḡ` (AdelicAlgebraicGroups §2.2), and λ is linear in the quotient measure. For `ν(ψ)=0` the measure du gives `N_n(O)` volume 1, so `dḡ^AL` gives the image of `GL_n(O)` volume 1, the normalization in which The unramified Rankin–Selberg test (AL.3.3.6) gives `λ^AL(s,W°)=Ψ₀(s+1/2,W°,W′°)=L(s+1/2,π_(n+1)×π_n)`.
+
+Work under the following hypotheses. K is any local field; the same self-dual dx is used on every root coordinate in both conventions, and only the Haar measure on `GL_n(K)` changes. Ramified characters ψ enter only through κ, and the formulas hold for every q, including `q=2`.
+
+**Checks.**
+
+- For `n=1`, `q=2` and `ν(ψ)=0`, `dg₁^d=dx/|x|` gives `O^×` volume `1/2`, so the normalized spherical value 1 becomes `1/2`; identifying the two Haar measures would fail.
+- For `n=2` and `q=2` the volume is `(1−1/2)(1−1/4)=3/8`, which is `#GL₂(𝔽₂)/2⁴=6/16`; keeping only the rank-one factor gives the wrong spherical value.
+- Doubling the measure on `GL_n` with du fixed doubles λ; doubling only du halves λ. Both factors are positive, so neither change affects the nonvanishing of the normalized functional.
+- For `ν(ψ)=1`, `κ=q^(−1/2)` and `c₁=q^(−1/2)(1−q^(−1))`; at `q=3` this is `2·3^(−3/2)`.
+
+*Needs:* The normalized adjacent-rank period (AL.3.8.1); The local Rankin–Selberg integrals (AL.3.2.1); The unramified Rankin–Selberg test (AL.3.3.6); The local Schwartz–Bruhat space S(F), its `F^×`-action and tempered distributions (AL.0.3.1), for `vol_dx(O)=q^(−ν/2)` in positive characteristic; AnalyticNumberTheoryPartII §5.3g, for the same volume at completions of number fields; AdelicAlgebraicGroups §2.4 (Weil's volume formula for integral points); AdelicAlgebraicGroups §2.2 (invariant quotient measures).
 
 ### AL.3.9 GLₙ converse theorems
 
@@ -1717,6 +1934,27 @@ Work under the following hypotheses. F is a number field; `Π` is an irreducible
 (Source: Cogdell, converse theorems, §2; §3 Theorem 3.3, pp.5–6,9.)
 
 *Needs:* The Whittaker realization (AL.3.1.2); The local Rankin–Selberg functional equation (AL.3.3.2); The GL(n) cuspidal Fourier expansion (AL.3.4.1); Niceness with specified root number and conductor (AL.3.9.3); Hecke, eigensystem and Rankin–Selberg data (AL.3.9.4).
+
+#### AL.3.9.7 The Rankin–Selberg analytic card
+
+Let K be a number field and π, τ unitary cuspidal representations of `GL_n(𝔸_K)`, `GL_m(𝔸_K)` with `τ≇π^∨⊗|det|^(it)` for every real t, so that the pair is outside the pole case of Continuation and the Rankin–Selberg pole criterion (AL.3.6.1). Construct the record `TauCeti.LFunctions.AnalyticLFunctionData` of LFunctions Layer 0, in its analytic normalization, which reflects `s↦1−s`, with the following data: coefficients `a(k)`, `k≥1`, the Dirichlet coefficients of the finite Euler product `∏_(v finite)L(s,π_v×τ_v)` over all finite places, ideals grouped by norm, and zeroth coefficient 0; conductor `N=|D_K|^(nm)Norm𝔣(π×τ)`, the positive integer of the Rankin–Selberg datum of Hecke, eigensystem and Rankin–Selberg data (AL.3.9.4); real and complex gamma shifts μ and ν with `∏_(v|∞)L(s,π_v×τ_v)=∏Γ_ℝ(s+μ)∏Γ_ℂ(s+ν)` (Canonical archimedean factors, AL.1.4.2); root number `W=ε(1/2,π×τ)`, the product over all places of the local pair epsilon constants at 1/2 for a nontrivial character of `𝔸_K/K`; completed function `Λ(s)=N^(s/2)∏_vL(s,π_v×τ_v)` over all places; and empty polar divisor. Its dual record is the record of `(π^∨,τ^∨)`, with coefficients `conj(a(k))`, conjugate gamma shifts, root number `conj(W)` and completed function `s↦conj(Λ(conj(s)))`, since `π^∨≅π̄` and `τ^∨≅τ̄`.
+
+Prove that the record satisfies `TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement`, `TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation` with empty polar divisor and `TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation` against its dual, with `|W|=1`; the average-coefficient-growth predicate of LFunctions §0.1; and *IsFiniteOrder* of ZerosOfLFunctions §0.3, its entire completion being Λ itself, of order at most 1.
+
+At an unramified place v with Satake matrices `A_v`, `B_v`, the logarithmic coefficients `tr(A_v^j)tr(B_v^j)/j` are bounded in absolute value by `(|tr A_v^j|²+|tr B_v^j|²)/(2j)`, the coefficients of the self-pair logarithms, whose sums converge absolutely on `Re(s)>1` (AL.3.6.1); the finitely many other finite factors are reciprocals of polynomials without zeros on `Re(s)≥1` (Rankin–Selberg nonvanishing on the boundary, AL.3.6.3). Hence `Σ_k|a(k)|k^(−σ)<∞` for every `σ>1`, which gives Dirichlet agreement on `Re(s)>1` and `Σ_(k≤x)|a(k)|≤x^σΣ_k|a(k)|k^(−σ)=O(x^(1+ε))`. The global Rankin–Selberg functional equation (AL.3.6.2), in the pinned form of AL.3.9.4, gives `Λ(s,π×τ)=ε(s,π×τ)Λ(1−s,π^∨×τ^∨)` for the completed function `Λ(s,π×τ)=∏_vL(s,π_v×τ_v)` of AL.3.6.1, with `ε(s,π×τ)=W·N^(1/2−s)`: for the standard trace character each finite local epsilon factor is a constant times `q_v^(−f_vs)`, where `f_v` is the conductor exponent of `π_v×τ_v` plus nm times the exponent of the different, and the archimedean ones are constants. Multiplying by `N^(s/2)` gives `Λ(s)=W·Λ^dual(1−s)`, and applying this equation twice gives `W·conj(W)=1`, since Λ is not identically zero. Λ is entire (AL.3.6.1) and bounded on every vertical strip of finite width (AL.3.9.4); on `Re(s)≥2` it is bounded by `N^(Re(s)/2)·Σ_k|a(k)|k^(−2)·|γ(s)|`, with `|γ(s)|≤exp(C|s|log(2+|s|))` by Stirling's formula (ZerosOfLFunctions §1.2), and on `Re(s)≤−1` the functional equation gives the same bound for the dual; so Λ has order at most 1.
+
+Prime twists of a self-pair. Let `K=ℚ`, `m≥1`, π unitary cuspidal on `GL_m(𝔸_ℚ)`, and χ an even primitive Dirichlet character of prime conductor `q>2` at which π is unramified, and take `π^∨⊗χ` as the second representation; the pair `π×(π^∨⊗χ)` has the same local factors as `(π⊗χ)×π^∨`. It is outside the pole case, because `π_q^∨⊗χ_q` is ramified while `π_q^∨⊗|det|^(it)` is unramified. Write `L_f(s,π×π^∨)=Σ_kb(k)k^(−s)` and `ε(s,π×π^∨)=τ_π f^(−s)`, with f the conductor of `π×π^∨` and `τ_π∈ℂ^×`. By Unramified twists, principal-series multiplicativity and conductor-one twists (AL.3.3.10), (i) at every prime `p≠q` and (iv) at q, the record of `(π,π^∨⊗χ)` has coefficients `b(k)χ(k)`, conductor `fq^(m²)`, the gamma shifts of `π×π^∨`, since the archimedean component of χ is trivial, and unit root number `τ_πχ(f)τ(χ)^(m²)(fq^(m²))^(−1/2)`, where `τ(χ)=Σ_(a mod q)χ(a)e^(2πia/q)`. Here `ε(s,π_q×π_q^∨,ψ_q)=1` because the pair is unramified and `ψ_q` has conductor zero, and the factor `∏_(p≠q)χ(p)^(a_p)` is `χ(f)`. In this case `|b(k)χ(k)|≤b(k)` with `b≥0` (Nonnegative coefficients and positive residue of the finite self-pair function, AL.3.6.4), so the average coefficient bound also follows from `Σ_(k≤x)b(k)≤x^σL_f(σ,π×π^∨)` for `σ>1`.
+
+Work under the following hypotheses. The coefficients include every finite place, ramified ones as well, and the completion includes every archimedean factor; no finite Euler factor is removed or normalized away. The construction excludes the pole case `τ≅π^∨⊗|det|^(it)`, where Λ has poles at `−it` and `1−it` and the polar divisor is not empty.
+
+**Checks.**
+
+- For `n=m=1`, `K=ℚ`, π trivial and τ an even primitive Dirichlet character χ of conductor q, the record has coefficients `χ(k)`, conductor q, one real gamma shift 0, completion `q^(s/2)Γ_ℝ(s)L(s,χ)` and root number `τ(χ)q^(−1/2)`, of absolute value 1.
+- For `m=2` in the prime-twist case the degree is 4 and the conductor is `fq⁴`, not `fq²`; the root number has absolute value `|τ_π|f^(−1/2)·q²·q^(−2)=1`, since `|τ_π|=f^(1/2)` by the same argument for the self-pair.
+- For `τ=π^∨` the completed function has simple poles at 0 and 1, so the empty polar divisor would be false; this pair is excluded.
+- Replacing the additive character by its translate by `c∈K^×` changes the local epsilon factors but not their product, so W does not change.
+
+*Needs:* Hecke, eigensystem and Rankin–Selberg data (AL.3.9.4); Continuation and the Rankin–Selberg pole criterion (AL.3.6.1); The global Rankin–Selberg functional equation (AL.3.6.2); Rankin–Selberg nonvanishing on the boundary (AL.3.6.3); Nonnegative coefficients and positive residue of the finite self-pair function (AL.3.6.4); Unramified twists, principal-series multiplicativity and conductor-one twists (AL.3.3.10); Canonical archimedean factors (AL.1.4.2); Tau Ceti `TauCeti.LFunctions.AnalyticLFunctionData`, `TauCeti.LFunctions.AnalyticLFunctionData.dual`, `TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement`, `TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation`, `TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation`; LFunctions §0.1 (average coefficient growth); ZerosOfLFunctions §§0.2–0.3 (entire completion and finite order); ZerosOfLFunctions §1.2 (Stirling on the sector).
 
 ### AL.3.10 Curve arithmetic and the unramified pure realization
 
@@ -2074,7 +2312,7 @@ For `GL₂×GL₁` the exponent is `s−1/2`; in equal rank one the product-char
 
 ### Dependencies
 
-AL.0–AL.2; Mathlib `Matrix.charpolyRev` and `Matrix.kronecker` for the function-field local determinants; SmoothRepresentationsOfLocalGroups SR.2–SR.5; the representation prerequisites here and ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; AdelicAlgebraicGroups §§2.2–2.3; ArithmeticLocallySymmetricSpaces ALS.5b; AlgebraicCurves layers 0, 4, 5, 9 and 12; JacobianChallenge A and D–F; SchemeAndStackFoundations layers 0–3; AlgebraicVectorBundles L0B and L2B; AlgebraicModuliForArithmeticGeometry layers 1–5; SchemeAndStackFoundations §0.29 (scheme Frobenius); EtaleCohomologyFoundations §§F.0–F.6 and F.10.1–F.10.5; EtaleCohomologyFoundations §0.11 (smooth trace and curve duality), with §§0.9–0.10 for cycle classes and smooth-boundary purity; DeligneWeightsAndPurity DWP.0–DWP.1 and DWP.5–DWP.7, with §§0.17, 1.7, 1.10, 6.4, 7.15 and 10.1–10.3 for the weight-facing acceptance suite; EtaleCohomologyFoundations §§F.5–F.7 for that suite's duality, cycle classes and projective-space cohomology.
+AL.0–AL.2; Mathlib `Matrix.charpolyRev` and `Matrix.kronecker` for the function-field local determinants; SmoothRepresentationsOfLocalGroups SR.2–SR.5; the representation prerequisites here and ArithmeticLocallySymmetricSpaces ALS.F.6–F.7; AdelicAlgebraicGroups §§2.2–2.4; LFunctions §0.1 and ZerosOfLFunctions §§0.2–0.3 and 1.2 for the Rankin–Selberg analytic card; ArithmeticLocallySymmetricSpaces ALS.5b; AlgebraicCurves layers 0, 4, 5, 9 and 12; JacobianChallenge A and D–F; SchemeAndStackFoundations layers 0–3; AlgebraicVectorBundles L0B and L2B; AlgebraicModuliForArithmeticGeometry layers 1–5; SchemeAndStackFoundations §0.29 (scheme Frobenius); EtaleCohomologyFoundations §§F.0–F.6 and F.10.1–F.10.5; EtaleCohomologyFoundations §0.11 (smooth trace and curve duality), with §§0.9–0.10 for cycle classes and smooth-boundary purity; DeligneWeightsAndPurity DWP.0–DWP.1 and DWP.5–DWP.7, with §§0.17, 1.7, 1.10, 6.4, 7.15 and 10.1–10.3 for the weight-facing acceptance suite; EtaleCohomologyFoundations §§F.5–F.7 for that suite's duality, cycle classes and projective-space cohomology.
 
 ## Layer AL.4: Parameters and local determinant comparisons
 
@@ -2303,7 +2541,7 @@ AL.1–AL.4; the generic finite-place newform target; Tau Ceti's modular coeffic
 
 ## Downstream consumers
 
-AutomorphicSpectralTheory, GL2AutomorphicRepresentationsAndTransfer, DirichletPadicLFunctions and EndoscopicTransferAndUnitaryTraceComparison consume The global standard L-function (AL.2.4.1); their rank-one Hecke continuation is AnalyticNumberTheoryPartI §2.3a. AutomorphicSpectralTheory and GL2AutomorphicRepresentationsAndTransfer also use AL.1's Rank-one local zeta integral and functional equation (AL.1.3.2). AutomorphicSpectralTheory §§2.3a, 3.6a–3.6d, 4.14a, 4.15a–4.15e and 7.1–7.2 use the scalar factors here for normalized-intertwiner bounds, growth and superpositivity, residual factors and transfer applications. Its §1.15c Eisenstein construction identifies its conductor-balanced Hecke function with AnalyticNumberTheoryPartI §2.3a's continuation by agreement on `Re(s)>1`; its §3.6a intertwining construction proves bounds for the same completed Rankin–Selberg function used by AL.3. The canonical scalar endpoints belong here; the Eisenstein and intertwining constructions and their comparison with these endpoints belong to AutomorphicSpectralTheory. GlobalShtukasAndFunctionFieldLanglands takes the two-leg shtukas of AL.3.10.8 and the curve correspondence of AL.3.10; MaassForms takes the Maass standard functions of AL.2.6 and the adjoint value of AL.3.16; ClassicalArithmeticCompletion takes AL.1's local epsilon factors, and the standard character and self-dual measures through the identifiers mapped in Scope and ownership.
+AutomorphicSpectralTheory, GL2AutomorphicRepresentationsAndTransfer, DirichletPadicLFunctions and EndoscopicTransferAndUnitaryTraceComparison consume The global standard L-function (AL.2.4.1); their rank-one Hecke continuation is AnalyticNumberTheoryPartI §2.3a. AutomorphicSpectralTheory and GL2AutomorphicRepresentationsAndTransfer also use AL.1's Rank-one local zeta integral and functional equation (AL.1.3.2). AutomorphicSpectralTheory §§2.3a, 3.6a–3.6d, 4.14a, 4.15a–4.15e and 7.1–7.2 use the scalar factors here for normalized-intertwiner bounds, growth and superpositivity, residual factors and transfer applications. Its §1.15c Eisenstein construction identifies its conductor-balanced Hecke function with AnalyticNumberTheoryPartI §2.3a's continuation by agreement on `Re(s)>1`; its §3.6a intertwining construction proves bounds for the same completed Rankin–Selberg function used by AL.3. The canonical scalar endpoints belong here; the Eisenstein and intertwining constructions and their comparison with these endpoints belong to AutomorphicSpectralTheory. GlobalShtukasAndFunctionFieldLanglands takes the two-leg shtukas of AL.3.10.8 and the curve correspondence of AL.3.10; MaassForms takes the Maass standard functions of AL.2.6 and the adjoint value of AL.3.16; ClassicalArithmeticCompletion takes AL.1's local epsilon factors, and the standard character and self-dual measures through the identifiers mapped in Scope and ownership. CongruenceSpectralGap takes the self-pair block factors and positivity of AL.3.3.9 and AL.3.6.4, the twist laws of AL.3.3.10 and the Rankin–Selberg analytic card of AL.3.9.7; ExoticMonoidalStructuresAndAbstractAutomorphicity takes the partial Fourier transforms and the convolution module `S(F)` of AL.0.3.8–AL.0.3.9, the function-field matrix-integral convergence of AL.2.4.2 and the function-field multiplicity one of AL.3.4.4; GanGrossPrasadUnitaryGroups takes the tempered regularity of AL.3.3.11 and the Haar comparison of AL.3.8.3. GanGrossPrasadUnitaryGroups consumes The invariant Whittaker pairing and its Fourier identity (AL.3.1.4) in its §§5.1a and 5.3.
 
 ## Scope and ownership
 
@@ -2435,6 +2673,9 @@ and the Schwartz-distribution measure comparison is an AL.1 target.
   AL.2.2.1 identifies with `U₁`.
   AL.0 proves the distribution extensions with those measures; the local and adelic
   Schwartz/Fourier/Poisson foundations are AnalyticNumberTheoryPartII §§5.3g–5.3h.
+  Section 2.4 supplies gauge forms and Weil's volume formula for integral points, which
+  gives the differential volume of `GL_n(O)` in Differential and quotient Haar measures
+  for adjacent-rank periods (AL.3.8.3).
 - **ClassFieldTheory**, layer 7, owns the character conductor exponent, consumed as
   Tau Ceti's `TauCeti.ClassFieldTheory.characterConductorExp` and
   `TauCeti.ClassFieldTheory.unitFiltration_characterConductorExp_le_ker`
@@ -2451,6 +2692,19 @@ and the Schwartz-distribution measure comparison is an AL.1 target.
   functional equations of Hecke L-functions of unitary idele-class characters, and
   §2.1a the K-Bessel kernel. AL.2 supplies continuation and functional equations in every
   rank; at `n=1` they specialize to AnalyticNumberTheoryPartI §2.3a.
+- **LFunctions**, §0.1, supplies the average-coefficient-growth predicate on Tau Ceti's
+  `TauCeti.LFunctions.AnalyticLFunctionData`; the record, its dual
+  `TauCeti.LFunctions.AnalyticLFunctionData.dual` and the predicates
+  `TauCeti.LFunctions.AnalyticLFunctionData.HasDirichletAgreement`,
+  `TauCeti.LFunctions.AnalyticLFunctionData.HasMeromorphicContinuation` and
+  `TauCeti.LFunctions.AnalyticLFunctionData.HasFunctionalEquation` are Tau Ceti's.
+  **ZerosOfLFunctions**, §§0.2–0.3, supplies the entire completion of a record and the
+  finite-order predicate, and §1.2 Stirling's formula on a sector. The Rankin–Selberg
+  analytic card (AL.3.9.7) constructs the pair record and proves these predicates for it.
+- **AlgebraicCurves**, §3.3, supplies Riemann–Roch spaces and the bound
+  `ℓ(D)≤deg D⁺+1` under exact constants, which bounds the number of effective divisors
+  of each degree in Absolute convergence of global `GL₂` matrix integrals over a function
+  field (AL.2.4.2).
 - **SmoothRepresentationsOfLocalGroups**, SR.1.1 supplies finite-place compactly
   supported locally constant functions; SR.2–SR.3 supplies normalized induction and
   irreducible admissible inputs; SR.4 supplies spherical Satake classes. SR.2.3
@@ -2463,6 +2717,14 @@ and the Schwartz-distribution measure comparison is an AL.1 target.
   generic newform interface (AL.3.3.5), with rank-two
   newvectors supplied by GL₂ newvectors (AL.2.2)
   and the higher-rank construction here.
+  SR.1.3 *locally-unital-algebra* and *hecke-module-equivalence* identify smooth
+  representations with nondegenerate Hecke modules, used for `S(F)` as a convolution
+  module (AL.0.3.9). SR.3.3 supplies square-integrability, Casselman's criterion and
+  Harish–Chandra tempered support. SR.5.2 *segment-representations* supplies the
+  generalized Steinberg representations `L(Δ)`, and *modular-generic-segments* the
+  classification of irreducible generic representations, for F a finite extension of
+  `ℚ_p` and complex coefficients, as irreducible products of `L(Δ_i)` over pairwise
+  unlinked segments, unique up to order; AL.3.3.9 and AL.3.3.11 use both.
 - **ReductiveGroupsPartII**, RG2.5.1–RG2.5.2, supplies the dual group and L-group.
   The unramified L-group Euler factor (AL.4.1.1) forms the Frobenius
   coset `Ĝ ⋊ Frob_v` of an unramified group from that L-group.
@@ -2594,6 +2856,8 @@ The mathematical hypotheses above define the scope of each target. `Suggested.le
 
 - [Weil representation and Arithmetic Fundamental Lemma](https://archive.ymsc.tsinghua.edu.cn/pacm_download/21/12000-annals.2021.193.3.5.pdf), Wei Zhang. Annals 193 (2021), 863–978; published PDF.
 
+- Wei Zhang, *Automorphic period and the central value of Rankin–Selberg L-function*, [arXiv:1208.6280v4](https://arxiv.org/abs/1208.6280v4) (2014); arXiv v4 pagination.
+
 - [Laurent Lafforgue, *Chtoucas de Drinfeld et correspondance de Langlands*](https://www.laurentlafforgue.org/math/fulltext.pdf), Inventiones Mathematicae 147 (2002), 1–241. The unramified pure realization uses the explicit no-level geometry, the essential-cohomology comparison and Theorems VI.9–VI.10; the curve determinant and epsilon conventions are Theorems VI.1, VI.2, VI.6 and VI.8.
 
 - [Brian Conrad, *Geometric global class field theory*](https://math.stanford.edu/~conrad/249BW09Page/handouts/geomcft.pdf), Math 249B handout, pp.1–4. The zero-modulus finite-cover classification is Theorem 3.2; Pic¹ retains curves without a rational point.
@@ -2615,5 +2879,15 @@ The mathematical hypotheses above define the scope of each target. `Suggested.le
 - Jean-Pierre Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer, 1979. Ch. IV §2 and Ch. XV §2.
 
 - Stephen S. Shatz, *The decomposition and specialization of algebraic families of vector bundles*, Compositio Mathematica 35 (1977), 163–187. §§1–5, pp.165–184.
+
+- Hervé Jacquet, Ilya I. Piatetski-Shapiro and Joseph A. Shalika, *Rankin–Selberg convolutions*, American Journal of Mathematics 105 (1983), 367–464, [doi:10.2307/2374264](https://doi.org/10.2307/2374264). Theorem 3.1.
+
+- Wenzhi Luo, Zeev Rudnick and Peter Sarnak, *On Selberg's eigenvalue conjecture*, Geometric and Functional Analysis 5 (1995), 387–401, [doi:10.1007/BF01895672](https://doi.org/10.1007/BF01895672). Lemma 2.1, pp.392–394.
+
+- Zeev Rudnick and Peter Sarnak, *Zeros of principal L-functions and random matrix theory*, Duke Mathematical Journal 81 (1996), 269–322, [doi:10.1215/S0012-7094-96-08115-6](https://doi.org/10.1215/S0012-7094-96-08115-6). Appendix §5.2, (5.4)–(5.14), Lemma 5.1 and the subsequent nonnegativity deduction.
+
+- Marko Tadić, *Remark on representation theory of general linear groups over a non-archimedean local division algebra*, Rad HAZU, Matematičke znanosti 19 (2015), 27–53; [arXiv:1601.07602v1](https://arxiv.org/abs/1601.07602v1), whose numbering the locators follow. Corollary 6.1 and Proposition 6.2.
+
+- A. V. Zelevinsky, *Induced representations of reductive p-adic groups II. On irreducible representations of GL(n)*, Annales scientifiques de l'École Normale Supérieure (4) 13 (1980), 165–210, [Numdam](https://www.numdam.org/item/ASENS_1980_4_13_2_165_0.pdf). 1.11, p.175; 9.1, p.197, and §9.3, Theorem (I. N. Bernstein), p.198.
 
 Locators refer to the editions listed. Physical thesis pages and preprint page numbers are distinguished from published pagination.

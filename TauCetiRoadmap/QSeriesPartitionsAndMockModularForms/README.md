@@ -772,7 +772,7 @@ The public laws are:
 
 For the proof, apply the supplied transformation law to γ₁ at γ₂τ, to γ₂ at τ and to γ₁γ₂ at τ, and cancel η(τ)≠0. The root ratio squares to 1 by the cocycle of cτ+d and is continuous on the connected half-plane, since for c≠0 the principal root of cτ+d is continuous there (cτ+d is non-real on ℍ) and for c=0 it is the constant √(±1); so the ratio is constant. The root-preserving cover comparison identifies this ratio with the cover multiplication, which gives the lifted character law.
 
-*Needs:* TauCetiRoadmap.ModularForms §0.2; Mathlib `ModularForm.eta_ne_zero`, `ModularForm.eta_comp_eq_csqrt_I_inv`, `ModularForm.discriminant_T_invariant`; `gap:classical-metaplectic-model`.
+*Needs:* TauCetiRoadmap.ModularForms §0.2; Mathlib `ModularForm.eta_ne_zero`, `ModularForm.eta_comp_eq_csqrt_I_inv`, `ModularForm.discriminant_T_invariant`; TauCetiRoadmap.MetaplecticAutomorphicForms §2.8a.
 
 **Checks.**
 
@@ -932,7 +932,7 @@ The two half-integer terms of ϑ are i·exp(πiτ/4)(exp(πiz)−exp(−πiz)). 
 
 ### Dependencies
 
-Mathlib `jacobiTheta₂`; Mathlib `hasSum_jacobiTheta₂_term`; Mathlib `jacobiTheta₂_functional_equation`; TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic §4.3; Mathlib `ModularForm.eta_ne_zero`; `gap:classical-metaplectic-model`; TauCetiRoadmap.ThetaSeries Layer 1; TauCetiRoadmap.ContourIntegration Layer 3; TauCetiRoadmap.ContourIntegration Layers 2–3; Tau Ceti `TauCeti.Real.erf`, `TauCeti.Real.erfc`; TauCetiRoadmap.ModularForms §0.2; Mathlib `ModularForm.eta_comp_eq_csqrt_I_inv`, `ModularForm.discriminant_T_invariant`; §3.3.
+Mathlib `jacobiTheta₂`; Mathlib `hasSum_jacobiTheta₂_term`; Mathlib `jacobiTheta₂_functional_equation`; TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic §4.3; Mathlib `ModularForm.eta_ne_zero`; TauCetiRoadmap.MetaplecticAutomorphicForms §2.8a; TauCetiRoadmap.ThetaSeries Layer 1; TauCetiRoadmap.ContourIntegration Layer 3; TauCetiRoadmap.ContourIntegration Layers 2–3; Tau Ceti `TauCeti.Real.erf`, `TauCeti.Real.erfc`; TauCetiRoadmap.ModularForms §0.2; Mathlib `ModularForm.eta_comp_eq_csqrt_I_inv`, `ModularForm.discriminant_T_invariant`; §3.3.
 
 ## Layer 6: unary theta periods and torsion specialization
 
@@ -951,7 +951,7 @@ The public laws are:
 
 For the proof, reindex and use the Gaussian Poisson transform for S. Polynomial Gaussian majorants justify derivatives and cusp decay. Differentiate β termwise to obtain ∂barτ and the xi normalization of §5.3; the period is the Gaussian substitution from Theorem 1.16.
 
-*Needs:* §5.1; §5.3; `gap:classical-metaplectic-model`; TauCetiRoadmap.ThetaSeries Layer 1.
+*Needs:* §5.1; §5.3; TauCetiRoadmap.MetaplecticAutomorphicForms §2.8a; TauCetiRoadmap.ThetaSeries Layer 1.
 
 **Checks.**
 
@@ -992,7 +992,7 @@ The public laws are:
 
 For the proof, apply the modular law with u′,v′ given by right multiplication of characteristics by g, followed by the joint elliptic law. Expand the exponent; its τ derivative is zero using adγ−bc=1. The orbit is finite because all denominators divide a fixed integer; its principal congruence kernel has finite index. Use the shifted period formula and Gaussian estimates at each cusp. Normal convergence permits removable limits only after the Laurent principal parts cancel.
 
-*Needs:* §5.3; §5.7; §6.1; §6.2; `gap:classical-metaplectic-model`.
+*Needs:* §5.3; §5.7; §6.1; §6.2; TauCetiRoadmap.MetaplecticAutomorphicForms §2.8a.
 
 **Checks.**
 
@@ -1006,7 +1006,7 @@ g₀,₀=0 by ν↦−ν, whereas g₁/₆,₀ begins (1/6)exp(πiτ/36). The op
 
 ### Dependencies
 
-§5.1; §5.3; `gap:classical-metaplectic-model`; TauCetiRoadmap.ThetaSeries Layer 1; §5.4; §5.5; TauCetiRoadmap.ContourIntegration Layers 2–3; §5.7.
+§5.1; §5.3; TauCetiRoadmap.MetaplecticAutomorphicForms §2.8a; TauCetiRoadmap.ThetaSeries Layer 1; §5.4; §5.5; TauCetiRoadmap.ContourIntegration Layers 2–3; §5.7.
 
 ## Layer 7: signature-(r−1,1) error-function theta series
 
@@ -1139,7 +1139,7 @@ The public laws are:
 
 For the proof, use the imported cover and native representations; define subspaces by the explicit equations. Compare the integral scalar slash with the native weight-k slash, and the scalar multiplier γ↦χ(d_γ) on the inverse image of Γ₀(N) with Tau Ceti’s character spaces through `mem_modFormCharSpace_iff_nebentypus` and `mem_cuspFormCharSpace_iff_nebentypus`. For a holomorphic cusp slash f, choose w and A as in §8.4a and use the ordinary Laurent expansion of the periodic holomorphic function exp(−2πiAτ/w)f(τ). Jordan blocks produce polynomial τ-factors. Finite principal parts allow finitely many negative real exponents; holomorphic cusp data have none and are bounded at real exponent zero, while cusp data tend to zero. This local Laurent construction needs no harmonic-space theorem. Section 8.4a constructs the harmonic splitting on these carriers.
 
-*Needs:* `gap:classical-metaplectic-model`; Mathlib `ModularForm`, `CuspForm`, `ModularForm.slash_apply`; Tau Ceti `modFormCharSpace`, `cuspFormCharSpace`, `mem_modFormCharSpace_iff_nebentypus`, `mem_cuspFormCharSpace_iff_nebentypus`; TauCetiRoadmap.MetaplecticAutomorphicForms §§4.7, 7.1, 7.49.
+*Needs:* TauCetiRoadmap.MetaplecticAutomorphicForms §2.8a; Mathlib `ModularForm`, `CuspForm`, `ModularForm.slash_apply`; Tau Ceti `modFormCharSpace`, `cuspFormCharSpace`, `mem_modFormCharSpace_iff_nebentypus`, `mem_cuspFormCharSpace_iff_nebentypus`; TauCetiRoadmap.MetaplecticAutomorphicForms §§4.7, 7.1, 7.49.
 
 **Checks.**
 
@@ -1323,7 +1323,7 @@ For the explicit differential expression, ξ_k(y^(1−k))=1−k and Δ_k(y^(1−
 
 ### Dependencies
 
-`gap:classical-metaplectic-model`; Mathlib `ModularForm`, `CuspForm`, `ModularForm.slash_apply`; Tau Ceti `modFormCharSpace`, `cuspFormCharSpace`, `mem_modFormCharSpace_iff_nebentypus`, `mem_cuspFormCharSpace_iff_nebentypus`; TauCetiRoadmap.MetaplecticAutomorphicForms §§4.7, 7.1, 7.49; §8.4a; TauCetiRoadmap.MetaplecticAutomorphicForms §7.49; `gap:analytic-elliptic-regularity`; TauCetiRoadmap.AutomorphicSpectralTheory §1.16; §5.3; TauCetiRoadmap.ContourIntegration Layer 3; TauCetiRoadmap.MetaplecticAutomorphicForms §4.7; TauCetiRoadmap.IntegralLattices §§0G, 1G–1H; TauCetiRoadmap.ModularForms Layer 10B; TauCetiRoadmap.ComplexKahlerGeometry K2, K5b.1; TauCetiRoadmap.ModularForms §10E; §8.2; §8.3; §8.4; Tau Ceti `TauCeti.lowerIncompleteGamma`, `TauCeti.lowerIncompleteGamma_eq_integral`, `TauCeti.hasDerivAt_lowerIncompleteGamma`, `TauCeti.tendsto_lowerIncompleteGamma_atTop`; Mathlib `Real.Gamma_eq_integral`, `Real.GammaIntegral_convergent`.
+TauCetiRoadmap.MetaplecticAutomorphicForms §2.8a; Mathlib `ModularForm`, `CuspForm`, `ModularForm.slash_apply`; Tau Ceti `modFormCharSpace`, `cuspFormCharSpace`, `mem_modFormCharSpace_iff_nebentypus`, `mem_cuspFormCharSpace_iff_nebentypus`; TauCetiRoadmap.MetaplecticAutomorphicForms §§4.7, 7.1, 7.49; §8.4a; TauCetiRoadmap.MetaplecticAutomorphicForms §7.49; `gap:analytic-elliptic-regularity`; TauCetiRoadmap.AutomorphicSpectralTheory §1.16; §5.3; TauCetiRoadmap.ContourIntegration Layer 3; TauCetiRoadmap.MetaplecticAutomorphicForms §4.7; TauCetiRoadmap.IntegralLattices §§0G, 1G–1H; TauCetiRoadmap.ModularForms Layer 10B; TauCetiRoadmap.ComplexKahlerGeometry K2, K5b.1; TauCetiRoadmap.ModularForms §10E; §8.2; §8.3; §8.4; Tau Ceti `TauCeti.lowerIncompleteGamma`, `TauCeti.lowerIncompleteGamma_eq_integral`, `TauCeti.hasDerivAt_lowerIncompleteGamma`, `TauCeti.tendsto_lowerIncompleteGamma_atTop`; Mathlib `Real.Gamma_eq_integral`, `Real.GammaIntegral_convergent`.
 
 ## Layer 9: completed kernels and meromorphic Jacobi coefficients
 
@@ -1736,7 +1736,7 @@ IntegralLattices Layer 1G–1H retains finite quadratic modules and Gauss invari
 
 PadicMeasuresIwasawaAlgebras §2.9 owns power-series Cartier extraction over commutative rings, including integral coefficients and its residue-range pullout law. ClassicalArithmeticCompletion §2.10 owns the separate field-valued Laurent-series comparison; §4.7 adds the semiring extension and comparison adapters, and §4.8a the integral eta-module estimates. Mathlib supplies η, its nonvanishing, the principal-root inversion law η(−1/τ)=(√i)⁻¹√τ·η(τ) and Δ=η²⁴ as the weight-12 level-one cusp form. ModularForms §0.2 owns eta’s SL₂(ℤ) transformation: the translation and principal-root inversion laws and, at every γ∈SL₂(ℤ), the constant ε(γ), independent of τ, with ε(γ)²⁴=1 and η(γτ)=ε(γ)√(cτ+d)η(τ), its T, S and −I values, and its Dedekind-sum and Kronecker-symbol closed forms for c>0. Section 5.2 adds only the eta multiplier ν_eta=ε in this notation, the multiplier-system cocycle with its root ratio and the lifted character on the square-root cover; it states neither closed form of ν_eta. Tau Ceti’s `modFormCharSpace` supplies the integral-weight character spaces that §8.1 compares with its scalar-multiplier spaces. Tau Ceti’s real `erf` and `erfc` API supplies the real kernel laws through the normalization in §5.3; the complex entire extension and sharper Gaussian-tail bounds are the kept variant. AutomorphicSpectralTheory §1.16 owns the weight-k Laplacian Δ_k, its integral-weight slash covariance `weight_laplacian_slash` and its Powers law for every complex exponent, including the constant and quadratic zero-mode tests. Section 8.2 adds the raising/lowering and xi factorizations and their half-integral-weight covariance, using that operator rather than a second Laplacian development. StandardDistributions Layer 2 owns the real incomplete-gamma theory supplied by Tau Ceti; §8.4 adds its Fourier-kernel comparison, contour extension and ODE basis.
 
-The two general upstream extensions are contracts for Part II of their respective owners: the classical pair model for the metaplectic cover; and analytic elliptic regularity. Their exact extension contracts appear below. ModularForms §10E supplies vector-bundle Serre vanishing on compact Riemann surfaces; ComplexKahlerGeometry K2 and K5b.1 supply the vector-bundle Dolbeault comparison and Serre duality that it builds on. AutomorphicFormsOnReductiveGroups §4.5 retains square-integrable weight-zero Maass cusp eigenforms and their Bessel/Hecke theory; the exponential-growth harmonic spaces here have different growth and shadow conditions. The dissection, eta-module, general parabolic Fourier and unilateral-to-Hecke theorems are targets of this roadmap. The ten fifth-order functions, the three seventh-order functions, and the third-order functions treated by the references are included; no universal completion criterion for arbitrary q-hypergeometric series is asserted.
+MetaplecticAutomorphicForms §2.8a supplies the classical pair model for the metaplectic cover. One general upstream extension is a contract for Part II of its owner: analytic elliptic regularity. Its exact extension contract appears below. ModularForms §10E supplies vector-bundle Serre vanishing on compact Riemann surfaces; ComplexKahlerGeometry K2 and K5b.1 supply the vector-bundle Dolbeault comparison and Serre duality that it builds on. AutomorphicFormsOnReductiveGroups §4.5 retains square-integrable weight-zero Maass cusp eigenforms and their Bessel/Hecke theory; the exponential-growth harmonic spaces here have different growth and shadow conditions. The dissection, eta-module, general parabolic Fourier and unilateral-to-Hecke theorems are targets of this roadmap. The ten fifth-order functions, the three seventh-order functions, and the third-order functions treated by the references are included; no universal completion criterion for arbitrary q-hypergeometric series is asserted.
 
 ## Exact supplier contracts
 
@@ -1805,11 +1805,9 @@ Layer 1, Layer 2, Layer 3: Full-lattice Poisson summation with Fourier phase exp
 
 ### From TauCetiRoadmap.MetaplecticAutomorphicForms
 
-§§2.4b–2.6, §4.7, §6.18, §6.20, §7.1, §7.49: Actual metaplectic double cover and generator relations; finite Weil operators and their conjugation convention; holomorphic Jacobi carriers and theta decomposition; unitary theta multiplier and classical/unitary comparison. The square-root model comparison has the precise extension contract below.
+§§2.4b–2.6, §4.7, §6.18, §6.20, §7.1, §7.49: Actual metaplectic double cover and generator relations; finite Weil operators and their conjugation convention; holomorphic Jacobi carriers and theta decomposition; unitary theta multiplier and classical/unitary comparison.
 
-What MetaplecticAutomorphicForms must provide (gap:classical-metaplectic-model): Provide a root-preserving equivalence to the classical square-root cover and its integral lifts.
-
-Compare the imported real rank-one cover with pairs (g,φ), where g∈SL₂(ℝ), φ:ℍ→ℂ is holomorphic and φ(τ)²=cτ+d, product (g₁g₂,(φ₁∘g₂)φ₂), and identify the integral preimage, chosen S,T lifts, the principal-root cocycle and positive-T Weil convention. MetaplecticAutomorphicForms §§2.4b–2.6 build the cover and generators, but do not state this classical pair-model equivalence. This is the Part II extension at §§2.4b–2.6, classical rank-one comparison. The base theory stops at the interface described above.
+§2.8a: the root-preserving equivalence of the imported real rank-one cover with the classical square-root cover of pairs (g,φ), where g∈SL₂(ℝ), φ:ℍ→ℂ is holomorphic and φ(τ)²=cτ+d, with product (g₁g₂,(φ₁∘g₂)φ₂); the integral preimage, the chosen S,T lifts, the principal-root cocycle and the positive-T Weil convention.
 
 ### From TauCetiRoadmap.ModularForms
 

@@ -14,7 +14,7 @@ Globally, F is instead the function field of a smooth proper geometrically conne
 
 An abstractly automorphic representation is an I-module in that category. Forgetting the module structure is fully faithful, with image closed under subobjects, quotients and the transpose dual, and under arbitrary limits and colimits; closure under extensions is not asserted. Realization matches the irreducible abstractly automorphic representations bijectively with the irreducible classically automorphic ones: smooth irreducible subquotients of smooth functions on Γ\G. The category of I-modules splits, as a symmetric monoidal category, into components indexed by cuspidal automorphic representations up to unramified norm twists, and by automorphic torus characters up to independent norm twists and the Weyl action.
 
-SmoothRepresentationsOfLocalGroups provides the Whittaker functors and the Bernstein centre, and is asked for the balanced tensor products defining ⊛. MetaplecticAutomorphicForms provides the Weil representation. AutomorphicLFunctionsAndLocalFactors provides Fourier analysis, Poisson summation and zeta integrals. FunctionFieldArithmetic provides the arithmetic of the curve and the quotient Γ\G. GL2AutomorphicRepresentationsAndTransfer provides the local classification in characteristic zero, and is asked to extend it to odd positive characteristic and to supply Kirillov models for every generic representation.
+SmoothRepresentationsOfLocalGroups provides the Whittaker functors and the Bernstein centre, and is asked for the balanced tensor products defining ⊛. MetaplecticAutomorphicForms provides the Weil representation. AutomorphicLFunctionsAndLocalFactors provides Fourier analysis, Poisson summation and zeta integrals. FunctionFieldArithmetic provides the arithmetic of the curve and the quotient Γ\G. GL2AutomorphicRepresentationsAndTransfer provides the local classification, in odd positive characteristic as well as in characteristic zero, and Kirillov models for every generic representation.
 
 Layers 0 to 5 build the kernel and the product, in that order; Layer 6 adds normalized parabolic induction. Layers 7 to 10 pass to the adeles, construct I and its modules, and decompose them. Layers 11 and 12 branch from Layer 8: a spherical convolution attached to a square root of the curve's canonical bundle, and a comparison of Godement–Jacquet and Jacquet–Langlands zeta integrals.
 
@@ -132,23 +132,24 @@ The required interface has the following properties.
 - Applying middle w twice agrees with middle −I, including the Fourier reflection and determinant scaling. The two |y|² factors cancel the scaled self-dual volume and leave m ↦ −m; omitting them leaves |y|⁻⁴.
 - Transposing m interchanges the two outer actions without introducing an inverse in y. For E₀₁ the transpose is E₁₀ and the determinant coordinate keeps its indicated product, excluding a hidden reciprocal.
 
-*Needs:* §0.3; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its equal-characteristic contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts.
+*Needs:* §0.3; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its AL.0.3.8, Partial Fourier transforms in positive characteristic, and AnalyticNumberTheoryPartII §5.3g in characteristic zero; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts.
 
 ### 0.5 Threefold Bernstein balance
 
-Every element of the Bernstein centre of SmoothRepℂ(G) acts identically through each of the three G actions on Y. The resulting equality also holds after applying smooth balanced tensor products.
+The transpose g ↦ gᵀ fixes the Bernstein centre of SmoothRepℂ(G): on the centre of each level Hecke algebra H(G,Kₙ), Kₙ = 1 + πⁿM₂(O) with n ≥ 1, it acts by f ↦ f(·ᵀ), and the induced automorphism of the centre is the identity. Every element of the Bernstein centre of SmoothRepℂ(G) acts identically through each of the three G actions on Y. The resulting equality also holds after applying smooth balanced tensor products.
 
-(Dor23, Lemma 2.17 and Remark 2.18, pp. 14–15 (Dor23 line 748).)
+(Dor23, Lemma 2.17 and Remark 2.18, pp. 14–15 (Dor23 line 748); JL70, Theorem 2.18(i).)
 
-A proof route is as follows. Realize central operators as conjugation-invariant distributions with transpose invariance (supplied by SmoothRepresentationsOfLocalGroups SR.3). Pair S(M₂(F)) with S(G), use density of the invertible locus to compare the two outer actions, then conjugate by S₃.
+A proof route is as follows. Realize central operators as compatible central elements of the level Hecke algebras, that is as conjugation-invariant distributions (SmoothRepresentationsOfLocalGroups §SR.1.3, bernstein-centre-corners). The transpose of such an element acts on an irreducible V by the scalar of the element on the contragredient of V∘θ, θ(g) = g⁻ᵀ. Since g⁻ᵀ = (det g)⁻¹wgw⁻¹ with w = [[0,1],[−1,0]], V∘θ ≅ (ω_V⁻¹∘det) ⊗ V, which is the contragredient of V (JL70 Theorem 2.18(i) for infinite-dimensional V, directly for characters χ∘det); a central element is determined by its scalars on irreducibles (§SR.3.2, bernstein-centre-blocks). Pair S(M₂(F)) with S(G), use density of the invertible locus to compare the two outer actions, then conjugate by S₃.
 
 **Checks.**
 
 - For z = 1 the three actions are idY; for z = 0 they are zero.
 - For an idempotent e_c, applying it through any two factors gives e_c² = e_c.
 - A pairing between distinct blocks is zero after balancing; equal central scalars alone without transpose invariance do not establish the three-action theorem.
+- Inversion g ↦ g⁻¹ does not fix the centre. Let z be the element of the unramified principal-series block centre acting on each normalized induction I(χ₁,χ₂) with χ₁, χ₂ unramified by χ₁(π) + χ₂(π). For χ₁(π) = 2 and χ₂(π) = 1, z acts by 3; after inversion it acts by 1/2 + 1 = 3/2, its value on the contragredient I(χ₁⁻¹,χ₂⁻¹); after transpose it acts by 3, since the contragredient of I(χ₁,χ₂)∘θ ≅ I(χ₂⁻¹,χ₁⁻¹) is I(χ₂,χ₁).
 
-*Needs:* §0.4; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts.
+*Needs:* §0.4; SmoothRepresentationsOfLocalGroups §SR.1.3, bernstein-centre-corners, and §SR.3.2, bernstein-centre-blocks, with its transpose-distribution contract in Exact supplier contracts.
 
 ### Examples
 
@@ -156,7 +157,7 @@ For m = E₀₁ and n = E₁₀, B(m,n) = −1 and B(m,m) = 0. With g₁ = diag(
 
 ### Dependencies
 
-Mathlib `Matrix.det_fin_two`; Mathlib `Matrix.trace`; MetaplecticAutomorphicForms §§0.15–0.18, 1.1, 1.3–1.4; MetaplecticAutomorphicForms §§2.4b–2.7; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its equal-characteristic contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts. The within-layer dependencies are the Needs lines above.
+Mathlib `Matrix.det_fin_two`; Mathlib `Matrix.trace`; MetaplecticAutomorphicForms §§0.15–0.18, 1.1, 1.3–1.4; MetaplecticAutomorphicForms §§2.4b–2.7; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its AL.0.3.8, Partial Fourier transforms in positive characteristic, and AnalyticNumberTheoryPartII §5.3g in characteristic zero; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts. The within-layer dependencies are the Needs lines above.
 
 ## Layer 1: Kirillov spectral identification of the kernel
 
@@ -184,7 +185,7 @@ The required interface has the following properties.
 - On the inflated trivial mirabolic line, Φ⁻ = 0 because 1−θ(u) is a nonzero complex unit for some u. On Φ⁺(ℂ), Φ⁻ returns ℂ, so Φ⁺Φ⁻ is zero on the trivial orbit and the identity on the nontrivial character orbit.
 - A middle Fourier transform can acquire values at m=0; Y° must not be packaged with a full restricted middle G action. A Fourier transform of a small open compact ball around I₂ may have value at m = 0, detecting the failure of middle-G stability.
 
-*Needs:* §0.4; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its equal-characteristic contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.5.1, mirabolic-derivatives and derivative-exactness.
+*Needs:* §0.4; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its AL.0.3.8, Partial Fourier transforms in positive characteristic, and AnalyticNumberTheoryPartII §5.3g in characteristic zero; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.5.1, mirabolic-derivatives and derivative-exactness.
 
 ### 1.2 Singular orbit comparison
 
@@ -200,7 +201,7 @@ A proof route is as follows. Separate the rank-zero and rank-one strata. The zer
 - The same identity action on Tor¹ gives E²₀,₁ = 0 after tensoring with Ṽ; this is a functorial calculation, not a flatness claim.
 - For V = 1G the hypothesis fails and the zero stratum has nonzero balanced quotient; omitting the hypothesis loses that term.
 
-*Needs:* §1.1; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.0d.1 and the smooth-Tor contract in Exact supplier contracts; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts.
+*Needs:* §1.1; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.0d.1 and the smooth-Tor contract in Exact supplier contracts; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8, R16.2.14 and R16.2.15.
 
 ### 1.3 Open spectral integral
 
@@ -222,7 +223,7 @@ The required interface has the following properties.
 - Changing a representative by an outer balanced relation leaves μ unchanged. For a translated compact indicator the change of variable restores exactly the same value and Haar factor.
 - A direct sum V₁⊕V₂ must not be given the same irreducible-isomorphism theorem. For a character line ℂχ, EndG(ℂχ) = ℂ has dimension one; two identical copies have EndG(ℂχ⊕ℂχ) = M₂(ℂ) of dimension four, hence four coefficient copies instead of one.
 
-*Needs:* §1.1; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.0.1–SR.0.4; SmoothRepresentationsOfLocalGroups §SR.3a.1, admissibility-of-irreducibles (countable Schur).
+*Needs:* §1.1; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8, R16.2.14 and R16.2.15; SmoothRepresentationsOfLocalGroups §§SR.0.1–SR.0.4; SmoothRepresentationsOfLocalGroups §SR.3a.1, admissibility-of-irreducibles (countable Schur).
 
 ### 1.4 Kirillov spectral extension
 
@@ -236,10 +237,10 @@ A proof route is as follows. Use Y° generation for uniqueness. Compare its quot
 
 - For a supercuspidal, Jac(V) = 0 and the full target equals compact Kirillov functions.
 - A principal series has a nonzero torus boundary, so compact support alone is too small.
-- Over F = 𝔽₃((t)), the two excluded inducing-character ratios |·| and |·|⁻¹ take the values |t| = 1/3 and |t|⁻¹ = 3 at t. Normalized I(|·|¹ᐟ²,|·|⁻¹ᐟ²) has Steinberg subobject and trivial quotient, with Whittaker dimensions 1 and 0; swapping the characters reverses the subobject and quotient. The ratio 1 is neither excluded value, so I(1,1) is irreducible and generic. These cases use the classification extension and the supplied segment orientations separately.
+- Over F = 𝔽₃((t)), the two excluded inducing-character ratios |·| and |·|⁻¹ take the values |t| = 1/3 and |t|⁻¹ = 3 at t. Normalized I(|·|¹ᐟ²,|·|⁻¹ᐟ²) has Steinberg subobject and trivial quotient, with Whittaker dimensions 1 and 0; swapping the characters reverses the subobject and quotient. The ratio 1 is neither excluded value, so I(1,1) is irreducible and generic. These cases use GL2AutomorphicRepresentationsAndTransfer §R16.2.14 and the supplied segment orientations separately.
 - Replacing the middle action by a free action agreeing only on zero functions fails the open-part rigidification for a coefficient integral equal to one.
 
-*Needs:* §1.3; §1.2; §0.5; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations.
+*Needs:* §1.3; §1.2; §0.5; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8, R16.2.14 and R16.2.15; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations.
 
 ### Examples
 
@@ -247,7 +248,7 @@ For supercuspidal V, Jac(V) = 0 and the singular contraction vanishes. For gener
 
 ### Dependencies
 
-§0.4; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its equal-characteristic contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.5.1, mirabolic-derivatives and derivative-exactness; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.0d.1 and the smooth-Tor contract in Exact supplier contracts; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.0.1–SR.0.4; SmoothRepresentationsOfLocalGroups §SR.3a.1, admissibility-of-irreducibles (countable Schur); §0.5; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations. The within-layer dependencies are the Needs lines above.
+§0.4; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its AL.0.3.8, Partial Fourier transforms in positive characteristic, and AnalyticNumberTheoryPartII §5.3g in characteristic zero; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.5.1, mirabolic-derivatives and derivative-exactness; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.0d.1 and the smooth-Tor contract in Exact supplier contracts; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8, R16.2.14 and R16.2.15; SmoothRepresentationsOfLocalGroups §§SR.0.1–SR.0.4; SmoothRepresentationsOfLocalGroups §SR.3a.1, admissibility-of-irreducibles (countable Schur); §0.5; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations. The within-layer dependencies are the Needs lines above.
 
 ## Layer 2: Exotic product and Whittaker unit
 
@@ -495,11 +496,11 @@ Work in L. The spherical generator retains every smooth determinant twist, inclu
 
 ### 4.1 Spherical generator
 
-Set K=GL₂(O) and E=c-IndK^G S(O×), where K acts on S(O×) through determinant and translation. Equivalently E=c-IndSL₂(O)^G 1. Define Modsph(G) as the full colimit closure of E, and Zsph as the direct sum of Bernstein centres of blocks containing a one-dimensional representation.
+Set K=GL₂(O) and E=c-IndK^G S(O×), where K acts on S(O×) through determinant and translation. Equivalently E=c-IndSL₂(O)^G 1. Define Modsph(G) as the full colimit closure of E, and Zsph as the direct sum of Bernstein centres of blocks containing a one-dimensional representation. Prove that E is projective, that its component Ec in a Bernstein block c is finitely generated, hence compact, and nonzero exactly when c contains a one-dimensional representation, and that the action of Zsph is an isomorphism Zsph → underlineEndG(E) = ⊕c EndG(Ec).
 
-(Dor23, Definition 3.36 and Remarks 3.37–3.41, pp. 30–31 (Dor23 line 1501).)
+(Dor23, Definition 3.36 and Remarks 3.37–3.41, pp. 30–31 (Dor23 line 1501); the proof of Theorem 3.42 after Remark 3.43, p. 31.)
 
-A proof route is as follows. Use compact induction in stages and the determinant quotient K/SL₂(O)=O×. Form the full colimit-generated subcategory and select the indicated blocks; do not replace the generator by c-IndK^G1.
+A proof route is as follows. Use compact induction in stages and the determinant quotient K/SL₂(O)=O×. Form the full colimit-generated subcategory and select the indicated blocks; do not replace the generator by c-IndK^G1. E is projective because compact induction from the open compact K is left adjoint to the exact restriction and every smooth K-module over ℂ is projective. E = ⊕χ c-IndK^G(χ∘det) over the characters χ of O×; for an extension χ̃ of χ to F×, twisting by χ̃∘det carries c-IndK^G 1, generated by one vector and lying in the unramified principal-series block, to the χ-summand and that block to the block of χ̃∘det, so each such block holds exactly one summand. On c-IndK^G 1 the block centre acts through the Satake isomorphism onto the spherical Hecke algebra: both are the S₂-invariant Laurent polynomials in X₁, X₂, matched by their scalars on the unramified principal series.
 
 The required interface has the following properties.
 
@@ -515,7 +516,7 @@ The required interface has the following properties.
 - A ramified χ∘det has no K-fixed vector, so the K-spherical definition would be too small. Choose u ∈ O× with χ(u) ≠ 1; diag(u,1) rules out a K-fixed vector.
 - Finite-support underlineHomG(E,V) is V^SL₂(O), whereas full HomG(E,V) uses the roughening; replacing it by V^K loses ramified determinant vectors. The determinant direction is smoothened with the block support, not erased by averaging over all K.
 
-*Needs:* SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts.
+*Needs:* SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.0.3, invariants-exact, and §SR.4.1, satake-isomorphism.
 
 ### 4.2 Spherical counit and comultiplication
 
@@ -538,15 +539,15 @@ The required interface has the following properties.
 - For a ramified character, replacing δπ⁻ν by δ1 without transporting the lattice fails the unit normalization. The conductor lattice is π⁻νO, and the determinant mass must transform with it.
 - Over a positive-characteristic local field, ker e need not equal π⁻νO, and must not replace the conductor lattice. For F = 𝔽₃((t)) and the coefficient-of-t⁻¹ character, e(t⁻²) = 1 although t⁻² ∉ O.
 
-*Needs:* §4.1; §2.4; §0.4; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its equal-characteristic contract in Exact supplier contracts.
+*Needs:* §4.1; §2.4; §0.4; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its AL.0.3.8, Partial Fourier transforms in positive characteristic, and AnalyticNumberTheoryPartII §5.3g in characteristic zero.
 
 ### 4.3 Spherical centre equivalence
 
-The maps ε and Δ satisfy both counit equations, and Δ is an isomorphism. Using the supplied projectivity, blockwise compactness and identification underlineEnd(E) = Zsph, prove the following equivalence. The functor N↦N⊗Zsph E is fully faithful with image Modsph(G) and preserves tensor products and symmetry. Its domain unit Zsph maps to E, so the comparison is not a unit-preserving functor to the ambient category with unit Iunit.
+The maps ε and Δ satisfy both counit equations, and Δ is an isomorphism. Using the projectivity, blockwise compactness and identification underlineEnd(E) = Zsph of §4.1, prove the following equivalence. The functor N↦N⊗Zsph E is fully faithful with image Modsph(G) and preserves tensor products and symmetry. Its domain unit Zsph maps to E, so the comparison is not a unit-preserving functor to the ambient category with unit Iunit.
 
 (Dor23, Claim 3.49, pp. 33–34; Theorem 3.42 and Remark 3.43, p. 31 (Dor23 line 1538).)
 
-A proof route is as follows. Use the supplied compact-projective and twisted-spherical-centre computations. Apply Φ⁻ to Δ and use ε to split it. Work blockwise and exclude a nontrivial idempotent retract of E. For the cokernel, use split degeneracy and the absence of a degenerate subrepresentation in the relevant kernel. Use enriched tensor-Hom and colimit presentations to identify the image and product comparison.
+A proof route is as follows. Use the compact-projective and endomorphism computations of §4.1. Apply Φ⁻ to Δ and use ε to split it. Work blockwise and exclude a nontrivial idempotent retract of E. For the cokernel, use split degeneracy and the absence of a degenerate subrepresentation in the relevant kernel. Use enriched tensor-Hom and colimit presentations to identify the image and product comparison.
 
 **Checks.**
 
@@ -554,7 +555,7 @@ A proof route is as follows. Use the supplied compact-projective and twisted-sph
 - The unit Zsph maps to E, whereas the ambient unit is Iunit; claiming an ambient unit-preserving functor identifies distinct objects.
 - A ramified determinant character lies in the image but has K-fixed space zero, detecting replacement of SL₂(O) by K.
 
-*Needs:* §4.2; §3.2; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.4.1 and its twisted-spherical-centre contract in Exact supplier contracts.
+*Needs:* §4.2; §3.2; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; §4.1.
 
 ### Examples
 
@@ -562,7 +563,7 @@ Choose a ramified χ:F× → ℂ×. Then χ∘det has an SL₂(O)-fixed vector a
 
 ### Dependencies
 
-SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; §2.4; §0.4; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its equal-characteristic contract in Exact supplier contracts; §3.2; SmoothRepresentationsOfLocalGroups §SR.4.1 and its twisted-spherical-centre contract in Exact supplier contracts. The within-layer dependencies are the Needs lines above.
+SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; §2.4; §0.4; AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its AL.0.3.8, Partial Fourier transforms in positive characteristic, and AnalyticNumberTheoryPartII §5.3g in characteristic zero; §3.2; SmoothRepresentationsOfLocalGroups §SR.0.3, invariants-exact, and §SR.4.1, satake-isomorphism. The within-layer dependencies are the Needs lines above.
 
 ## Layer 5: Exotic symmetric monoidal structure, trace and algebras
 
@@ -611,7 +612,7 @@ A proof route is as follows. Combine the two fully faithful component functors a
 - The mixed product (Z,0)⊗(0,Zsph) is (0,Zsph), matching Iunit⊛E = E.
 - A mixed map E → Iunit such as ε is absent from the product category; faithfulness therefore must not be promoted to fullness.
 
-*Needs:* §3.5; §4.3; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations.
+*Needs:* §3.5; §4.3; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8, R16.2.14 and R16.2.15; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations.
 
 ### 5.3 Exotic symmetric monoidal structure
 
@@ -668,7 +669,7 @@ The required interface has the following properties.
 - For Steinberg the conclusion holds although Steinberg is not degeneracy-free. Its nonzero Whittaker line supplies the unit quotient despite Ext¹(St,1G) ≠ 0.
 - For a determinant character there is no nonzero map Iunit→V, so this construction cannot be applied. The Whittaker quotient is zero, so a putative nonzero unit quotient would contradict exactness.
 
-*Needs:* §5.3; §2.5; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; Mathlib `CategoryTheory.CommMon`; §1.4.
+*Needs:* §5.3; §2.5; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8, R16.2.14 and R16.2.15; Mathlib `CategoryTheory.CommMon`; §1.4.
 
 ### 5.6 Spherical algebra of invariants
 
@@ -700,7 +701,7 @@ On a complex line, θ(x⊗y) = cxy has the two triple products c²xyz, and resca
 
 ### Dependencies
 
-Mathlib `CategoryTheory.Category`; Mathlib `CategoryTheory.Iso`; Mathlib `CategoryTheory.Functor` and product categories for the bifunctor formulation; §3.5; §4.3; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations; §3.4; §2.3; §2.5; EnhancedDerivedSheaves §E5:presentability.2 and its ordinary linear tensor contract in Exact supplier contracts; Mathlib `CategoryTheory.CommMon`; §1.4; §4.2; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts. The within-layer dependencies are the Needs lines above.
+Mathlib `CategoryTheory.Category`; Mathlib `CategoryTheory.Iso`; Mathlib `CategoryTheory.Functor` and product categories for the bifunctor formulation; §3.5; §4.3; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8, R16.2.14 and R16.2.15; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations; §3.4; §2.3; §2.5; EnhancedDerivedSheaves §E5:presentability.2 and its ordinary linear tensor contract in Exact supplier contracts; Mathlib `CategoryTheory.CommMon`; §1.4; §4.2; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts. The within-layer dependencies are the Needs lines above.
 
 ## Layer 6: Normalization-aware parabolic induction and intertwining
 
@@ -712,7 +713,7 @@ For local F as in L, T=F××F×, let Lnorm=S(F × F×), with first coordinate ad
 
 (Dor21, Definitions B.2.8 and B.3.1, pp. 18, 20; Proposition B.5.4 and proof, pp. 25–28 (Dor21 line 742; Dor21 line 832); Dor20Z, Appendix A, Claim A.3 and proof, p. 26 (Dor20Z line 1060).)
 
-A proof route is as follows. Use pullback and extension by zero to define the displayed smooth T action and η; compact support in T makes the extension vanish near λ=0. Prove η injective and T-equivariant for this action on 1T: both ((a,d)·ηf)(λ,y) and η((a,d)·f)(λ,y) equal |λ²y|⁻¹f(aλy,dλ⁻¹). Import invertibility of Lnorm as a firm convolution module from AutomorphicLFunctionsAndLocalFactors AL.1; no trivialization is declared canonical.
+A proof route is as follows. Use pullback and extension by zero to define the displayed smooth T action and η; compact support in T makes the extension vanish near λ=0. Prove η injective and T-equivariant for this action on 1T: both ((a,d)·ηf)(λ,y) and η((a,d)·f)(λ,y) equal |λ²y|⁻¹f(aλy,dλ⁻¹). Import invertibility of Lnorm as a firm convolution module from AutomorphicLFunctionsAndLocalFactors AL.0.3.9, which identifies this weighted action of T on S(F × F×) with the regular representation on S(T); no trivialization is declared canonical.
 
 The required interface has the following properties.
 
@@ -727,7 +728,7 @@ The required interface has the following properties.
 - The Weyl twist squared is identity because |a/d|·|d/a|=1. At (π,1) and then (1,π), the weights q⁻¹ and q multiply to one.
 - Replacing η by unweighted extension from (λ,y) misses the |λ²y|⁻¹ normalization and fails T-equivariance. Choose f with f(π,1) = 1. At (a,d) = (π,1), (λ,y) = (1,1), weighted equivariance gives |π|·|π|⁻¹f(π,1) = q⁻¹·q = 1 on one path and ((π,1)·f)(1,1) = f(π,1) = 1 on the other; unweighted extension gives q⁻¹ against 1. Under the inverse translation action f(a⁻¹x,d⁻¹y) on 1T the second path is f(π⁻¹,1) instead, which is 0 for f the indicator of a small neighbourhood of (π,1), so η would not be equivariant.
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its equal-characteristic contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; AutomorphicLFunctionsAndLocalFactors AL.1 and its normalization-module contract in Exact supplier contracts.
+*Needs:* AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its AL.0.3.8, Partial Fourier transforms in positive characteristic, and AnalyticNumberTheoryPartII §5.3g in characteristic zero; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; AutomorphicLFunctionsAndLocalFactors AL.0.3.9, S(F) as a convolution module over S(F×).
 
 ### 6.2 Normalized induction and restriction
 
@@ -816,7 +817,7 @@ At λ = 0, ηf is zero, while a Schwartz function supported near (0,1) need not 
 
 ### Dependencies
 
-AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its equal-characteristic contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; AutomorphicLFunctionsAndLocalFactors AL.1 and its normalization-module contract in Exact supplier contracts; §5.3; §0.4; §2.5. The within-layer dependencies are the Needs lines above.
+AutomorphicLFunctionsAndLocalFactors AL.0.1 and AL.0.3.1, compact-open Fourier identities and local Schwartz–Bruhat spaces, with its AL.0.3.8, Partial Fourier transforms in positive characteristic, and AnalyticNumberTheoryPartII §5.3g in characteristic zero; SmoothRepresentationsOfLocalGroups §§SR.1.1–SR.1.3 and its firm-enrichment contract in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; AutomorphicLFunctionsAndLocalFactors AL.0.3.9, S(F) as a convolution module over S(F×); §5.3; §0.4; §2.5. The within-layer dependencies are the Needs lines above.
 
 ## Layer 7: Adelic exotic product and automorphic function spaces
 
@@ -1208,7 +1209,7 @@ The required interface has the following properties.
 - Let trivT be the one-dimensional trivial automorphic torus representation, distinct from the convolution tensor unit IT. The quotient of iaut(trivT) by its unique trivial irreducible subobject has raut=0 while belonging to the Eisenstein side (Dor21, Warning A.1.19, p. 9; Dor21 line 324). The displayed object has restriction zero and cuspidal projection zero; a kernel-only definition of the cuspidal component fails.
 - The argument must work for curves without a rational point; a place of degree one cannot be a general input. Places of degrees 2 and 3 produce a degree-one idele as their difference without producing a rational point.
 
-*Needs:* §10.1; §8.6; FunctionFieldArithmetic §§6.3–6.4 with their central-lattice and fixed-central-degree conventions; AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, Restricted tensor realizations, and AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, with gap:function-field-cuspidal-multiplicity-one in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; §10.2; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis.
+*Needs:* §10.1; §8.6; FunctionFieldArithmetic §§6.3–6.4 with their central-lattice and fixed-central-degree conventions; AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, Restricted tensor realizations, and AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, with AL.3.4.4, Ordinary multiplicity one over a function field; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; §10.2; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis.
 
 ### 10.4 Automorphic component decomposition
 
@@ -1240,7 +1241,7 @@ A proof route is as follows. For Eisenstein components import automorphicity of 
 - For a local Steinberg unit quotient, a Steinberg algebra module is a sum of Steinberg copies; a determinant character in the same Bernstein block is not such a module.
 - An automorphic determinant constituent of an induced torus character is included, although its nontrivial Whittaker quotient is zero.
 
-*Needs:* §10.4; §5.5; §9.2; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; FunctionFieldArithmetic §§6.3 and 7.7; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations.
+*Needs:* §10.4; §5.5; §9.2; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8, R16.2.14 and R16.2.15; FunctionFieldArithmetic §§6.3 and 7.7; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations.
 
 ### 10.6 Finite-length automorphic restriction
 
@@ -1264,7 +1265,7 @@ For an idele ratio of degree −m, choose z of degree N so that N, N−m and 2N�
 
 ### Dependencies
 
-§9.4; §6.5; §9.2; AutomorphicFormsOnReductiveGroups §3.4, Restricted tensor products and finite corners; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; §6.1; FunctionFieldArithmetic §5.8; FunctionFieldArithmetic §§4.8–4.10; §8.6; FunctionFieldArithmetic §§6.3–6.4 with their central-lattice and fixed-central-degree conventions; AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, Restricted tensor realizations, and AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, with gap:function-field-cuspidal-multiplicity-one in Exact supplier contracts; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; §5.5; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with gap:odd-equal-characteristic-gl2-classification and gap:all-generic-kirillov in Exact supplier contracts; FunctionFieldArithmetic §§6.3 and 7.7; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations. The within-layer dependencies are the Needs lines above.
+§9.4; §6.5; §9.2; AutomorphicFormsOnReductiveGroups §3.4, Restricted tensor products and finite corners; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; SmoothRepresentationsOfLocalGroups §§SR.2.1–SR.2.3 and its smooth-balanced-tensor contract in Exact supplier contracts; §6.1; FunctionFieldArithmetic §5.8; FunctionFieldArithmetic §§4.8–4.10; §8.6; FunctionFieldArithmetic §§6.3–6.4 with their central-lattice and fixed-central-degree conventions; AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, Restricted tensor realizations, and AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, with AL.3.4.4, Ordinary multiplicity one over a function field; SmoothRepresentationsOfLocalGroups §SR.3.2 and its transpose-distribution contract in Exact supplier contracts; §5.5; GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8, R16.2.14 and R16.2.15; FunctionFieldArithmetic §§6.3 and 7.7; SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations. The within-layer dependencies are the Needs lines above.
 
 ## Layer 11: Theta characteristics and spherical convolution
 
@@ -1393,7 +1394,7 @@ For φ,φ′∈S and Ψ(m,y)=Φ(m)f(y)∈YA, put φ′′=m(φ′⊗Ψ⊗φ)∈S
 
 (Dor23, §4.1, pp. 38–39; Remark 4.11, p. 44 (Dor23 line 1915; Dor23 line 2181).)
 
-A proof route is as follows. Use the compact-data global zeta contract only for absolute convergence of the Godement–Jacquet double integral. In this section construct the Whittaker coefficient of the theta product, unfold its rational sum by compact-support exhaustion, and bound the unfolded absolute integral by the absolute-value Godement–Jacquet double integral times ∫A× |f(y)|·|y|ᴿᵉ⁽ˢ⁾⁺¹ᐟ² d×y. This gives convergence of the theta side on the same half-plane and justifies Fubini there. Apply the local comparison, tracking transpose, Whittaker sign and both determinant exponents. Continue only where both sides have defined continuations.
+A proof route is as follows. Use AutomorphicLFunctionsAndLocalFactors AL.2.4.2 only for absolute convergence of the Godement–Jacquet double integral. In this section construct the Whittaker coefficient of the theta product, unfold its rational sum by compact-support exhaustion, and bound the unfolded absolute integral by the absolute-value Godement–Jacquet double integral times ∫A× |f(y)|·|y|ᴿᵉ⁽ˢ⁾⁺¹ᐟ² d×y. This gives convergence of the theta side on the same half-plane and justifies Fubini there. Apply the local comparison, tracking transpose, Whittaker sign and both determinant exponents. Continue only where both sides have defined continuations.
 
 **Checks.**
 
@@ -1402,7 +1403,7 @@ A proof route is as follows. Use the compact-data global zeta contract only for 
 - For a rational scalar idele a, |a| = 1; replacing A× by F×\A× in the displayed Mellin factor changes the specified integral.
 - At one local uniformizer shell, combining the Kirillov power s−1/2 with its extra y factor gives s+1/2; all but finitely many unit-shell factors have weight one.
 
-*Needs:* §12.1; §8.2; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; AutomorphicLFunctionsAndLocalFactors AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, and its compact-data zeta contract in Exact supplier contracts; FunctionFieldArithmetic §6.1.
+*Needs:* §12.1; §8.2; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; AutomorphicLFunctionsAndLocalFactors AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, and AL.2.4.2, Absolute convergence of global GL₂ matrix integrals over a function field; FunctionFieldArithmetic §6.1.
 
 ### Examples
 
@@ -1410,7 +1411,7 @@ On a uniformizer shell the Kirillov power s−1/2 combined with its extra y fact
 
 ### Dependencies
 
-§1.4; AutomorphicLFunctionsAndLocalFactors AL.2, Godement–Jacquet standard functions; AutomorphicLFunctionsAndLocalFactors AL.3.1–AL.3.2 for the Whittaker realization and the local Rankin–Selberg integrals; §8.2; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; AutomorphicLFunctionsAndLocalFactors AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, and its compact-data zeta contract in Exact supplier contracts; FunctionFieldArithmetic §6.1. The within-layer dependencies are the Needs lines above.
+§1.4; AutomorphicLFunctionsAndLocalFactors AL.2, Godement–Jacquet standard functions; AutomorphicLFunctionsAndLocalFactors AL.3.1–AL.3.2 for the Whittaker realization and the local Rankin–Selberg integrals; §8.2; FunctionFieldArithmetic §§0.1–0.3, 2.1–2.3, and AutomorphicLFunctionsAndLocalFactors AL.0.6.1, Curve additive analysis; AutomorphicLFunctionsAndLocalFactors AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, and AL.2.4.2, Absolute convergence of global GL₂ matrix integrals over a function field; FunctionFieldArithmetic §6.1. The within-layer dependencies are the Needs lines above.
 
 ## Downstream consumers
 
@@ -1424,9 +1425,9 @@ The matrix and Fourier examples in Layers 0–1 determine the triality normaliza
 
 This roadmap owns the GL₂-specific triality representation, spectral rigidification, exotic product, Whittaker-unit centre calculation, associator, categorical trace, theta multiplication, automorphic ideal I, its module category, spin spherical coalgebra and convolution, and the normalization-aware induction and component comparisons. The scalar metaplectic extension is imported; the rigidified lift of the specific triple GL₂ action is owned here. The matrix determinant pairing is a particular quadratic polarization, rather than a new theory of bilinear forms. The unit-free idempotent theorem is owned here because the categorical and monoidal roadmaps state neither its defect-intertwining hypotheses nor its conclusion. The smooth Eilenberg–Watts coevaluation and triangle identities of §5.4, the spherical counit transports of §11.2, and the spin-section and inverse-transpose transport computations of §11.4 are targets of this roadmap.
 
-General smooth representations, their abelian and derived categories, compact induction, Jacquet and Whittaker functors, locally unital Hecke modules, averaging, Bernstein decomposition and the centre belong to SmoothRepresentationsOfLocalGroups §§SR.0.1–SR.0.4, SR.0d.1–SR.0d.2, SR.1.1–SR.1.3, SR.2.1–SR.2.3 and SR.3.2. Jacquet subrepresentation and countable Schur belong to its §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles. The unnormalized mirabolic functors and their exact adjunction sequence belong to its §SR.5.1, mirabolic-derivatives and derivative-exactness; the two segment orientations belong to its §SR.5.2, segment-representations. Their constructions are not targets here. Section 3.2 only specializes the supplied module theory to the Bernstein direct sum and distinguishes full from finite-support Hom. The compact-projective and endomorphism calculation for compact induction from SL₂(O) is supplied there under the exact extension below; §4.3 owns the exotic coalgebra equivalence that uses it. Ordinary K-spherical Satake, owned by its §SR.4.1, does not identify this larger generator. The determinant/trace identities and abstract coinvariant, symmetric-category, algebra-object and module-object carriers are consumed from the pinned Mathlib declarations in Exact supplier contracts. The native smooth discrete dictionary and type-D₄ triality are separate from the analytic triality kernel constructed here.
+General smooth representations, their abelian and derived categories, compact induction, Jacquet and Whittaker functors, locally unital Hecke modules, averaging, Bernstein decomposition and the centre belong to SmoothRepresentationsOfLocalGroups §§SR.0.1–SR.0.4, SR.0d.1–SR.0d.2, SR.1.1–SR.1.3, SR.2.1–SR.2.3 and SR.3.2. Jacquet subrepresentation and countable Schur belong to its §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles. The unnormalized mirabolic functors and their exact adjunction sequence belong to its §SR.5.1, mirabolic-derivatives and derivative-exactness; the two segment orientations belong to its §SR.5.2, segment-representations. Their constructions are not targets here; the invariance of the centre of GL₂(F) under transpose is this roadmap's §0.5, from its §§SR.1.3 and SR.3.2. Section 3.2 only specializes the supplied module theory to the Bernstein direct sum and distinguishes full from finite-support Hom. The compact-projective and endomorphism calculation for compact induction from SL₂(O) is this roadmap's §4.1; §4.3 owns the exotic coalgebra equivalence that uses it. Ordinary K-spherical Satake, owned by its §SR.4.1, does not by itself identify this larger generator; §4.1 applies it on each determinant-character block. The determinant/trace identities and abstract coinvariant, symmetric-category, algebra-object and module-object carriers are consumed from the pinned Mathlib declarations in Exact supplier contracts. The native smooth discrete dictionary and type-D₄ triality are separate from the analytic triality kernel constructed here.
 
-MetaplecticAutomorphicForms §§0.15–0.18, 1.1–1.4, 2.4b–2.7, 4.1, 4.1a and 4.2–4.4 own the local oscillator representation, generator relations, scalar extension, function-field vector-space Poisson adapter and rational symplectic splitting. This roadmap's §§7.1 and 8.1 own the restricted tensor triality kernel and its rational theta invariance. Fourier analysis and scalar zeta theory belong to AutomorphicLFunctionsAndLocalFactors AL.0–AL.3. Its AL.0.6.1, Curve additive analysis, owns the completion-valued adeles, residue characters and Poisson summation; FunctionFieldArithmetic §§0.1–0.4, 2.1–2.3, 4.8–4.10, 5.8, 6.1–6.4, 6.8–6.9 and 7.7 own arithmetic degrees, rational theta characteristics, divisor lattices, ray classes, degree-sensitive Chebotarev, adelic groups, central-lattice automorphic modules, constant terms, cusp finiteness, the inclusion of SL₂(A) in the subgroup generated by U(A) and GL₂(F), the determinant pushforward and the automorphicity of the constituents of parabolic inductions from automorphic torus characters. Section 7.2 forms compact and unrestricted smooth functions on the quotient Γ\G of FunctionFieldArithmetic §6.1 using SmoothRepresentationsOfLocalGroups §SR.1.1, then compares the transpose dual. Local classification and generic models belong to GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8 with the separate odd equal-characteristic classification and all-generic Kirillov extensions in Exact supplier contracts; function-field cuspidal factorization belongs to AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, Restricted tensor realizations, and cuspidal multiplicity one to its AL.3 with the extension below.
+MetaplecticAutomorphicForms §§0.15–0.18, 1.1–1.4, 2.4b–2.7, 4.1, 4.1a and 4.2–4.4 own the local oscillator representation, generator relations, scalar extension, function-field vector-space Poisson adapter and rational symplectic splitting. This roadmap's §§7.1 and 8.1 own the restricted tensor triality kernel and its rational theta invariance. Fourier analysis and scalar zeta theory belong to AutomorphicLFunctionsAndLocalFactors AL.0–AL.3. Its AL.0.6.1, Curve additive analysis, owns the completion-valued adeles, residue characters and Poisson summation; FunctionFieldArithmetic §§0.1–0.4, 2.1–2.3, 4.8–4.10, 5.8, 6.1–6.4, 6.8–6.9 and 7.7 own arithmetic degrees, rational theta characteristics, divisor lattices, ray classes, degree-sensitive Chebotarev, adelic groups, central-lattice automorphic modules, constant terms, cusp finiteness, the inclusion of SL₂(A) in the subgroup generated by U(A) and GL₂(F), the determinant pushforward and the automorphicity of the constituents of parabolic inductions from automorphic torus characters. Section 7.2 forms compact and unrestricted smooth functions on the quotient Γ\G of FunctionFieldArithmetic §6.1 using SmoothRepresentationsOfLocalGroups §SR.1.1, then compares the transpose dual. Local classification and generic models belong to GL2AutomorphicRepresentationsAndTransfer §§R16.2.1, R16.2.8, R16.2.14 and R16.2.15; function-field cuspidal factorization belongs to AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, Restricted tensor realizations, and cuspidal multiplicity one to its AL.3.4.4, Ordinary multiplicity one over a function field.
 
 Invertible sheaves, their tensor products and the sheaf of differentials of the curve are pinned Tau Ceti declarations, listed in Exact supplier contracts. Completed/RestrictedProducts, Scope and ownership and Layers 1–2, owns coordinate maps, finite change of reference, reindexing (Layer 1) and the away-S decomposition (Layer 2) of topological restricted products; AutomorphicFormsOnReductiveGroups §3.4, Restricted tensor products and finite corners, owns the algebraic restricted tensor product of complex vector spaces with nonzero reference vectors, its finite-stage maps, functoriality for reference-preserving families and reference rescaling. Neither generic construction is rebuilt; the triality action on the restricted tensor and its coherence maps are constructed in §7.1. EnhancedDerivedSheaves §E5:presentability.2 owns presentable categorical tensors and their universal properties; the ordinary complex-linear extension below supplies the abelian version used in §5.4. Mathlib supplies matrix determinant and trace, algebraic coinvariants, native functors/isomorphisms, symmetric categories, commutative monoid objects and module objects.
 
@@ -1452,21 +1453,21 @@ What SmoothRepresentationsOfLocalGroups must provide (gap:smooth-tor-residual-ac
 
 What SmoothRepresentationsOfLocalGroups must provide (gap:firm-centre-enrichment): Supply the closed tensor–Hom structure for firm modules over commutative locally unital algebras, roughening/smoothing and finite-Bernstein-support enrichment with its tensor–Hom adjunction.
 
-What SmoothRepresentationsOfLocalGroups must provide (gap:transpose-central-distributions): Supply the invariant-distribution realization of the complex GL₂ Bernstein centre and invariance under matrix transpose over every nonarchimedean field of characteristic different from two.
+The transpose-distribution contract: consume §SR.1.3, bernstein-centre-corners, for the realization of the complex Bernstein centre by compatible central elements of the level Hecke algebras, that is by invariant distributions, and §SR.3.2, bernstein-centre-blocks, for its scalars on irreducibles. Their invariance under matrix transpose for GL₂(F) is stated in §0.5 above.
 
-What SmoothRepresentationsOfLocalGroups must provide (gap:twisted-spherical-centre): Supply projectivity and blockwise compactness of compact induction from SL₂(O), and identify its finite-support endomorphism algebra with the direct sum of the centres of determinant-character Bernstein blocks.
+Consume §SR.0.3, invariants-exact, §SR.2.1 and §SR.4.1, satake-isomorphism, with §SR.3.2, for the projectivity, blockwise compactness and endomorphism algebra of compact induction from SL₂(O) stated in §4.1 above.
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
 Consume AL.0.1, Annihilators and compact-open Fourier identities, and AL.0.3.1, The local Schwartz–Bruhat space S(F), its F×-action and tempered distributions, for the compact-open Fourier model and self-dual inversion; AL.2, Godement–Jacquet standard functions, for local integrals, convergence and continuation; AL.3.1–AL.3.2, Whittaker realizations and Rankin–Selberg integrals, for the local Jacquet–Langlands integral, which is their case n = 2, m = 1, with its convergence and continuation; AL.3.10.3, Function-field local factors, multiplicity one and converse theorem, for the function-field local factors and their conversion to the variable z = q⁻ˢ. Representation prerequisites, Restricted tensor realizations, supplies the function-field cuspidal restricted tensor factorization. AL.0.6.1, Curve additive analysis, supplies completion-valued adeles, residue characters, quotient measures, product formula and scalar Poisson summation, with finite-dimensional Poisson supplied by the metaplectic adapter. Use the negative kernel e(−xy); on the cyclic group of order three its normalized transform sends δ₁ to 3⁻¹ᐟ²(1,ζ⁻¹,ζ⁻²), and its square is δ₂. The zeta exponents are s+1/2 on det and s−1/2 on the Kirillov variable.
 
-What AutomorphicLFunctionsAndLocalFactors must provide (gap:equal-characteristic-fourier): Supply finite-dimensional Fourier transforms for perfect pairings and their partial-transform compatibilities over every nonarchimedean local field of characteristic different from two and every nontrivial continuous additive character, extending the scalar residue-character normalization of AL.3, Curve additive analysis.
+Consume AL.0.3.8, Partial Fourier transforms in positive characteristic, with AL.0.3.1 in positive characteristic, and AnalyticNumberTheoryPartII §5.3g in characteristic zero, for finite-dimensional Fourier transforms for perfect pairings and their partial-transform compatibilities over every nonarchimedean local field of characteristic different from two and every nontrivial continuous additive character, extending the scalar residue-character normalization of AL.0.6.1, Curve additive analysis.
 
-What AutomorphicLFunctionsAndLocalFactors must provide (gap:normalization-module-freeness): Supply the invertible firm convolution module S(F) over S(F×), with a noncanonical generator sending the unit-indicator on O× to that on O, and its torus-coordinate pullbacks and character twists.
+Consume AL.0.3.9, S(F) as a convolution module over S(F×), for the invertible firm convolution module S(F) over S(F×), with a noncanonical generator sending the unit-indicator on O× to that on O, and its torus-coordinate pullbacks and character twists.
 
-What AutomorphicLFunctionsAndLocalFactors must provide (gap:compact-data-global-zeta): For each φ, φ′ ∈ C_c^∞(Γ\GL₂(A)) and Φ ∈ S(M₂(A)), supply a right half-plane of absolute convergence for the double Godement–Jacquet integral ∫GL₂(A) c(g)Φ(g)|det g|ˢ⁺¹ᐟ² d×g, where c(g)=∫Γ\GL₂(A) φ′(h⁻ᵀ)φ(hg)dh and Γ=GL₂(F) over a global function field.
+Consume AL.2.4.2, Absolute convergence of global GL₂ matrix integrals over a function field, for a right half-plane of absolute convergence of the double Godement–Jacquet integral ∫GL₂(A) c(g)Φ(g)|det g|ˢ⁺¹ᐟ² d×g, for each φ, φ′ ∈ C_c^∞(Γ\GL₂(A)) and Φ ∈ S(M₂(A)), where c(g)=∫Γ\GL₂(A) φ′(h⁻ᵀ)φ(hg)dh and Γ=GL₂(F) over a global function field.
 
-What AutomorphicLFunctionsAndLocalFactors must provide (gap:function-field-cuspidal-multiplicity-one): Supply ordinary cuspidal multiplicity one for each fixed smooth central character in the smooth complex GL₂ cusp space over a global function field, with the quotient measures of Representation prerequisites, Restricted tensor realizations.
+Consume AL.3.4.4, Ordinary multiplicity one over a function field, for ordinary cuspidal multiplicity one for each fixed smooth central character in the smooth complex GL₂ cusp space over a global function field, with the quotient measures of Representation prerequisites, Restricted tensor realizations.
 
 ### From TauCetiRoadmap.MetaplecticAutomorphicForms
 
@@ -1486,11 +1487,11 @@ Consume §0.4 for existence of a rational theta characteristic on a smooth prope
 
 ### From TauCetiRoadmap.GL2AutomorphicRepresentationsAndTransfer
 
-Consume §§R16.2.1 and R16.2.8 for the explicit classification and supercuspidal Kirillov comparison over characteristic-zero local fields, with the two separate extensions below. The classification uses normalized induction I(χ₁,χ₂), with upper-Borel covariance δB¹ᐟ²χ₁χ₂ and right translation; put χ₁χ₂⁻¹ in that order and write ν = |·|F. This normalization is separate from the unnormalized functors in the conventions. SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations, supply the existing subrepresentation, admissibility and segment-orientation inputs, rather than an unconditional classification at this scope. A supercuspidal has compact Kirillov functions and zero Jacquet boundary; a principal series has boundary and must not be assigned the same compact carrier. The trivial determinant character has zero nontrivial Whittaker quotient; Steinberg has Whittaker dimension one. These distinguish the extension contracts from a classification only by central character.
+Consume §§R16.2.1 and R16.2.8 for the explicit classification and supercuspidal Kirillov comparison over characteristic-zero local fields, with §§R16.2.14 and R16.2.15 below. The classification uses normalized induction I(χ₁,χ₂), with upper-Borel covariance δB¹ᐟ²χ₁χ₂ and right translation; put χ₁χ₂⁻¹ in that order and write ν = |·|F. This normalization is separate from the unnormalized functors in the conventions. SmoothRepresentationsOfLocalGroups §SR.3a.1, jacquet-subrepresentation and admissibility-of-irreducibles, and §SR.5.2, segment-representations, supply the existing subrepresentation, admissibility and segment-orientation inputs, rather than an unconditional classification at this scope. A supercuspidal has compact Kirillov functions and zero Jacquet boundary; a principal series has boundary and must not be assigned the same compact carrier. The trivial determinant character has zero nontrivial Whittaker quotient; Steinberg has Whittaker dimension one. These distinguish the statements of §§R16.2.14 and R16.2.15 used here from a classification only by central character.
 
-What GL2AutomorphicRepresentationsAndTransfer must provide (gap:odd-equal-characteristic-gl2-classification): Extend §R16.2.1 to every nonarchimedean local field F of positive odd characteristic with ν = |·|F, complex coefficients and smooth quasicharacters χ₁,χ₂: normalized I(χ₁,χ₂) is irreducible exactly when χ₁χ₂⁻¹ ∉ {ν,ν⁻¹}, and every irreducible smooth GL₂(F)-representation is a determinant character, an irreducible principal series, an essentially Steinberg representation or a supercuspidal representation, the last three classes being generic and the first nongeneric, using the existing SmoothRepresentationsOfLocalGroups §SR.3a.1 and §SR.5.2 inputs.
+Consume §R16.2.14, Explicit classification over every nonarchimedean local field, for the extension of §R16.2.1 to every nonarchimedean local field F of positive odd characteristic with ν = |·|F, complex coefficients and smooth quasicharacters χ₁,χ₂: normalized I(χ₁,χ₂) is irreducible exactly when χ₁χ₂⁻¹ ∉ {ν,ν⁻¹}, and every irreducible smooth GL₂(F)-representation is a determinant character, an irreducible principal series, an essentially Steinberg representation or a supercuspidal representation, the last three classes being generic and the first nongeneric, using the existing SmoothRepresentationsOfLocalGroups §SR.3a.1 and §SR.5.2 inputs.
 
-What GL2AutomorphicRepresentationsAndTransfer must provide (gap:all-generic-kirillov): Supply the full uniformly smooth Kirillov realization and Jacquet boundary for every generic complex irreducible GL₂ representation over any nonarchimedean field of characteristic different from two.
+Consume §R16.2.15, Kirillov realizations of all generic representations, for the full uniformly smooth Kirillov realization and Jacquet boundary of every generic complex irreducible GL₂ representation over any nonarchimedean field of characteristic different from two.
 
 ### From TauCetiRoadmap.AutomorphicFormsOnReductiveGroups
 
@@ -1514,4 +1515,5 @@ All statements are written in this roadmap's own words. Page numbers are the pri
 - **Dor21.** Gal Dor, [Global Parabolic Induction and Abstract Automorphicity](https://arxiv.org/abs/2102.11820v1), arXiv:2102.11820v1 (2021), §§B.2–B.7 and C.2–C.5. Induction has direction from torus modules to group modules. Degree-generating ideles and the four-term convolution argument give the degree-uniform component proof in §§10.2–10.4.
 - **GH11.** Shamgar Gurevich and Ronny Hadani, [The categorical Weil representation](https://arxiv.org/abs/1108.0351v1), arXiv:1108.0351v1 (2011), Theorem 3.1.2, pp. 10–11, and Appendix A, p. 15 (GH11 line 481; GH11 line 705). Both defect-intertwining equations and invertibility are retained.
 - **Arm67.** J. V. Armitage, [On a theorem of Hecke in number fields and function fields](https://doi.org/10.1007/BF01425516), Inventiones mathematicae 2 (1967), pp. 238–246. Cited by Dor23 Remark A.2, p. 50, for existence of a rational theta characteristic; the text is uncertified and cited by locator alone.
-- **Dor20Z.** Gal Dor, [Modules of Zeta Integrals for GL(1)](https://arxiv.org/abs/2012.03068v1), arXiv:2012.03068v1 (2020), Appendix A, Theorem A.1 and Claims A.2–A.3, pp. 25–26 (Dor20Z line 1054; Dor20Z line 1060). Only the nonarchimedean local module-freeness result is consumed here; its torus pullback is the exact normalization-module contract.
+- **Dor20Z.** Gal Dor, [Modules of Zeta Integrals for GL(1)](https://arxiv.org/abs/2012.03068v1), arXiv:2012.03068v1 (2020), Appendix A, Theorem A.1 and Claims A.2–A.3, pp. 25–26 (Dor20Z line 1054; Dor20Z line 1060). Only the nonarchimedean local module-freeness result is consumed here; its torus pullback is stated in AutomorphicLFunctionsAndLocalFactors AL.0.3.9.
+- **JL70.** Hervé Jacquet and Robert P. Langlands, [Automorphic forms on GL(2)](https://publications.ias.edu/sites/default/files/jl-ps.pdf), Lecture Notes in Mathematics 114 (1970), Theorem 2.18(i), read in the retypeset text of the Institute for Advanced Study archive of Langlands's work, whose pagination differs from the printed volume; the theorem number is the same. Used in §0.5 for the contragredient of an infinite-dimensional irreducible representation of GL₂(F).

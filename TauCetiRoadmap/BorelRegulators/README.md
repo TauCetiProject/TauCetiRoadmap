@@ -274,7 +274,7 @@ The interface requires the following facts.
 - At degree a=1, D=F gives SL₁(F)={1}, of dimension 0; it is not absolutely almost simple and is excluded from gap:inner-type-a-structure. Degrees 2 and 3 give geometric groups SL₂ and SL₃ of dimensions 3 and 8.
 - The norm-one torus of ℚ(i)/ℚ has dimension 1 and geometric character lattice ℤ, whereas the degree-two central division input has norm-one group dimension 3 and character lattice 0. The torus is excluded from this theorem.
 
-*Needs:* §3.3; AdelicAlgebraicGroups §2.4 (gauge independence and τ(Res)=τ), §2.5 and §3.4; gap:inner-type-a-structure; EndoscopicTransferAndUnitaryTraceComparison §6.2.
+*Needs:* §3.3; AdelicAlgebraicGroups §2.4 (gauge independence and τ(Res)=τ), §2.5 and §3.4; ClassicalArithmeticCompletion §§7.26,7.44 (simple connectedness); gap:inner-type-a-structure; EndoscopicTransferAndUnitaryTraceComparison §6.2.
 
 ### 3.5 Every finite factor and the Euler product
 
@@ -294,10 +294,10 @@ The interface requires the following facts.
 - At q=2, #SL₃(𝔽₂)/2⁸=168/256=21/32=(3/4)(7/8).
 - If an exceptional q=2 SL₂ level has gauge mass b, its correction is 4b/3. Deleting this place loses the factor 4b/3.
 - At the split place v=2, ω=2ω_std gives mass (1/2)(3/4)=3/8. Its correction is (3/8)/(3/4)=1/2, so v belongs to S even though the form is integral.
-- An index-three subgroup of SL₂(ℤ₂) with ω=2ω_std has mass (3/8)/3=1/8. Zero ω would instead give 0, so nonvanishing is essential to the positive-rational mass contract.
+- An index-three subgroup of SL₂(ℤ₂) with ω=2ω_std has mass (3/8)/3=1/8. Zero ω would instead give 0, so nonvanishing is essential to the positive rational mass of AdelicAlgebraicGroups §2.8.
 - At q=1 the putative factor 1−q^(−2) is 0 and its totalized inverse is 0; residue fields here have q≥2, so this value is excluded.
 
-*Needs:* §3.3; AdelicAlgebraicGroups §§1.2,2.4; LFunctions Layer 3; gap:adelic-rational-masses.
+*Needs:* §3.3; AdelicAlgebraicGroups §§1.2,2.4,2.8; LFunctions Layer 3.
 
 ### 3.6 The arithmetic quotient and the exact adelic identity
 
@@ -318,7 +318,7 @@ The interface requires the following facts.
 - For D=M₂(ℚ), SL₂(ℝ)/SL₂(ℤ) has finite volume but is noncompact; this algebra is not division. Division is essential for compactness.
 - For F=ℚ(√5), a=2 the unscaled product volume is 5^(3/2) times Borel’s volume; dropping that factor changes a rational multiple of ζ_F(2) to a different normalization.
 
-*Needs:* §3.3; §3.4; §3.5; AdelicAlgebraicGroups §§2.2–2.4,3.4,4.2; gap:inner-type-a-structure.
+*Needs:* §3.3; §3.4; §3.5; AdelicAlgebraicGroups §§2.2–2.4,3.4,4.2; ClassicalArithmeticCompletion §§7.26,7.44 (simple connectedness); gap:inner-type-a-structure.
 
 ### Examples
 
@@ -326,7 +326,7 @@ Two finite invariants 1/a and -1/a give an algebra of degree a split at infinity
 
 ### Dependencies
 
-ClassFieldTheory Layers 5 and 10; SemisimpleAlgebras Layer 6 and gap:splitting-degree-index; ArithmeticGaloisDuality R02.4.5b–R02.4.7; AdelicAlgebraicGroups §§1.4,2.2–2.5,3.4,4.2; LFunctions Layer 3. EndoscopicTransferAndUnitaryTraceComparison §6.2 supplies the numerical norm-one theorem independently of regulator values.
+ClassFieldTheory Layers 5 and 10; SemisimpleAlgebras Layer 6 and gap:splitting-degree-index; ArithmeticGaloisDuality R02.4.5b–R02.4.7; AdelicAlgebraicGroups §§1.4,2.2–2.5,2.8,3.4,4.2; ClassicalArithmeticCompletion §§7.26,7.44; LFunctions Layer 3. EndoscopicTransferAndUnitaryTraceComparison §6.2 supplies the numerical norm-one theorem independently of regulator values.
 
 ## Layer 4: Invariant forms and primitive periods
 
@@ -790,9 +790,9 @@ ALS.F.5, ALS.0.4–ALS.0.9 and ALS.5b.1 supply relative CE cochains, actual symm
 
 §1.4, §§2.2–2.5, §3.4 and §4.2 supply scalar restriction, quotient integration, gauges and Tamagawa normalization, SL₁(D), anisotropic compactness and simply connected strong approximation.
 
-What AdelicAlgebraicGroups must provide (gap:inner-type-a-structure): For every number field F and finite-dimensional central division F-algebra D of degree a≥2, prove that the existing AdelicAlgebraicGroups §3.4 group SL₁(D) is absolutely almost simple and simply connected. AdelicAlgebraicGroups §3.4 explicitly constructs SL₁(D), its semisimplicity and quotient compactness. Strong approximation in §4.2 additionally needs absolute almost simplicity and simple connectedness. Supply these properties by base change to SL_a for every central division algebra of degree a≥2; no new group carrier is needed. Required location: §3.4 norm-one construction, structure extension.
+What AdelicAlgebraicGroups must provide (gap:inner-type-a-structure): For every number field F and finite-dimensional central division F-algebra D of degree a≥2, prove that the existing AdelicAlgebraicGroups §3.4 group SL₁(D) is absolutely almost simple and simply connected. AdelicAlgebraicGroups §3.4 explicitly constructs SL₁(D), its semisimplicity and quotient compactness. Strong approximation in §4.2 additionally needs absolute almost simplicity and simple connectedness. Supply these properties by base change to SL_a for every central division algebra of degree a≥2; no new group carrier is needed. Required location: §3.4 norm-one construction, structure extension. ClassicalArithmeticCompletion §7.44 states that SL₁(C) is connected, semisimple and simply connected for a central simple algebra C of degree greater than one, and ClassicalArithmeticCompletion §7.26 that SL₁(D) is the carrier of AdelicAlgebraicGroups §3.4 and becomes SL_a over a splitting field; this contract is for the rest: that SL₁(D) is absolutely almost simple, which no roadmap states.
 
-What AdelicAlgebraicGroups must provide (gap:adelic-rational-masses): For every nonarchimedean local field K of characteristic zero, smooth affine K-group H, nonzero K-rational invariant top form ω on H and compact open subgroup U⊂H(K), prove |ω|(U)∈ℚ_>0, where the gauge measure uses the additive coordinate measure on K giving O_K mass 1. Extend AdelicAlgebraicGroups §2.4’s smooth integral-model masses (with the gauge a generator of invariant top forms) and gauge scaling to rationality of every compact-open mass for every rational invariant form at an arbitrary finite place. Require the extension for smooth affine algebraic groups over nonarchimedean characteristic-zero local fields with finite residue field, using the fixed coordinate Haar normalization. Include finite-index comparison and compatibility with a single global rational gauge; a hyperspecial-only theorem cannot discharge the ramified factors. Required location: Part II, rational gauge masses extending §2.4.
+§2.8 supplies, for every nonarchimedean local field K of characteristic zero, smooth affine K-group H, nonzero K-rational invariant top form ω on H and compact open subgroup U⊂H(K), |ω|(U)∈ℚ_>0, where the gauge measure uses the additive coordinate measure on K giving O_K mass 1. It extends AdelicAlgebraicGroups §2.4’s smooth integral-model masses (with the gauge a generator of invariant top forms) and gauge scaling to rationality of every compact-open mass for every rational invariant form at an arbitrary finite place, for smooth affine algebraic groups over nonarchimedean characteristic-zero local fields with finite residue field, using the fixed coordinate Haar normalization. It includes finite-index comparison and compatibility with a single global rational gauge, and covers every compact open subgroup, not only hyperspecial ones, so the ramified factors are included.
 
 ### From TauCetiRoadmap.EndoscopicTransferAndUnitaryTraceComparison
 

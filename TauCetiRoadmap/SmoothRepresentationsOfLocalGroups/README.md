@@ -4541,6 +4541,63 @@ The Langlands representations L(Δ) and L(m) are the quotient-convention represe
 
 Checks: the Langlands segment representation agrees with Z on cuspidal singletons, gives the generic derivative line, and separates longer segments from Z. Three tests fix the empty, single, and unordered conventions for Langlands multisegments. Three tests of the involution check fixed cuspidals, the square of the involution, and a changed longer segment.
 
+### SR.5.4 Unitary principal series of GL_k
+
+**Unitary principal series of GL_k** (*unitary-principal-series-gl*). Let F be a finite
+extension of ℚ_p, k ≥ 1, B = TU the upper triangular Borel subgroup of GL_k(F), and
+χ = χ₁ ⊗ ⋯ ⊗ χ_k a unitary character of T(F). Prove that the normalised induction π = i_B χ,
+with the invariant inner product `⟨f₁, f₂⟩ = ∫_K f₁(k) conj(f₂(k)) dk` for a maximal compact K,
+is irreducible, unitary, tempered and generic. Prove that its ordinary U-coinvariants π_U have
+dimension k!, and that T acts on their semisimplification by the characters `δ_B^{1/2}·wχ`,
+w ∈ S_k, since the normalised Jacquet module `r_B(π) = δ_B^{−1/2} ⊗ π_U` has the characters wχ
+of *principal-series-jacquet*; when the χ_i are pairwise distinct, the action is semisimple, a
+direct sum of k! distinct characters. Prove that for every nondegenerate character ψ of U(F) the
+Whittaker coinvariants `π_{U,ψ}` are one-dimensional. Dually, dim Hom_U(π, 1) = k! and
+dim Hom_U(π, ψ) = 1. Irreducibility and genericity are the case of k one-term segments in
+*modular-generic-segments* over ℂ: two one-term segments with unitary labels are never linked,
+because ν is not unitary. The Whittaker line is the top derivative of the product, the tensor
+product of the top derivatives of the characters ([BZ77] Corollary 2.13(c), p. 449, for the
+Jacquet filtration; [EH] Proposition 3.1.6, p. 15, for the top derivative of an induction).
+*Needs:* *principal-series-jacquet*, *whittaker-functionals*, *casselman-criterion*,
+*modular-generic-segments*, *mirabolic-derivatives*, *twisted-coinvariants*, *first-adjointness*;
+ReductiveGroupsPartII RG2.4.
+
+**Checks.**
+
+- For k = 1, π = χ₁, π_U is the line χ₁ and the Whittaker coinvariants are π itself.
+- For k = 2 and χ₁ = χ₂, π_U is a nonsplit self-extension of `δ_B^{1/2}χ`: by first adjointness
+  and irreducibility Hom_T(r_B π, χ) = Hom_G(π, i_B χ) is a line, which a direct sum of two
+  copies of χ would make two-dimensional. Distinctness cannot be dropped from the splitting.
+- The nonunitary χ = `ν^{1/2} ⊗ ν^{−1/2}` has χ₁ = νχ₂, and i_B χ is reducible, with the trivial
+  character and the Steinberg representation as constituents.
+
+### SR.5.5 Restriction of cuspidal representations of GL_n to the mirabolic subgroup
+
+**Mirabolic restriction of cuspidal representations** (*cuspidal-mirabolic-restriction*). Let F be
+a nonarchimedean local field of characteristic zero, n ≥ 1, P_n ⊂ GL_n(F) the mirabolic subgroup of
+*mirabolic-derivatives*, U_n the upper unitriangular subgroup and ψ a nondegenerate character of U_n.
+Prove that for every irreducible cuspidal complex representation τ of GL_n(F) the restriction
+`τ|_{P_n}` is isomorphic to the unnormalised compact induction `c-Ind_{U_n}^{P_n} ψ`, which is
+`(Φ⁺)^{n−1} Ψ⁺(ℂ)` for the unnormalised functors of *mirabolic-derivatives*; in particular τ is
+generic and its ψ-Whittaker functionals form a line. Route: the derivatives `τ^{(r)}`, 0 < r < n,
+are twisted coinvariants of Jacquet modules for proper parabolic subgroups, so they vanish for
+cuspidal τ; the filtration of *derivative-exactness* then leaves only the Schwartz submodule
+`J(τ) ≅ (Φ⁺)^{n−1} Ψ⁺(τ^{(n)})` of *schwartz-submodule*, so the top derivative `τ^{(n)}` is
+nonzero and is the highest nonzero derivative of τ. By *highest-derivative-adapter* it is
+irreducible; it is a representation of the trivial group GL_0(F), on which the normalised and
+unnormalised derivatives agree, so it is a line. This is the theorem of
+Gelfand and Kazhdan quoted in [GGP09] §15, pp. 62–63. *Needs:* *mirabolic-derivatives*,
+*derivative-exactness*, *schwartz-submodule*, *twisted-coinvariants*, *cuspidal-representations*,
+*highest-derivative-adapter*.
+
+**Checks.**
+
+- For n = 1, P_1 is trivial, `c-Ind_{U_1}^{P_1} ψ` is ℂ and τ is a character.
+- For n = 2, with P_2 the matrices `(a, x; 0, 1)`, `c-Ind_{U_2}^{P_2} ψ` is the Kirillov space
+  C_c^∞(F^×) with `(a, x; 0, 1)` acting by `φ ↦ (t ↦ ψ(tx)φ(ta))`.
+- For an irreducible principal series of GL_2(F), the first derivative is two-dimensional and
+  C_c^∞(F^×) has codimension two in the Kirillov model: cuspidality cannot be dropped.
+
 ### Examples
 
 The checks follow GL_1, where the top derivative is the coefficient module and J(V) = V, through
@@ -4560,7 +4617,7 @@ finiteness of Hecke corners over it) and SR.4 (*spherical-parameter*); from Redu
 RG2.2.4 (the lattice chains that define the hereditary orders of the types); ClassFieldTheory
 layer 9 for the Weil groups, embeddings and degree maps used throughout SR.5.2;
 RepresentationTheory/InductionRestriction layers 0 and 2 on main for the restriction,
-finite-index induction and finite-dimensionality used by *wd-parameter-operations*.
+finite-index induction and finite-dimensionality used by *wd-parameter-operations*. ReductiveGroupsPartII RG2.4 gives the Iwasawa decomposition and integration formula behind the invariant inner product of *unitary-principal-series-gl*.
 
 ## Layer SR.6: finite-wild parameters, center images and stability
 
@@ -4912,7 +4969,7 @@ and Klingen computations for GSp_4 with their Galois applications, for the GL_2 
 and for the minimal-lift line of integral families consume the spherical products, the spin
 polynomial and co-Whittaker families of SR.4–SR.5, and the
 families of Galois representations of the modularity-lifting roadmaps are matched against the
-integral local families of SR.5.
+integral local families of SR.5. GanGrossPrasadUnitaryGroups consumes SR.5.4 (unitary principal series of GL_k) in its §3.10 and SR.5.5 (mirabolic restriction of cuspidal representations) in its §2.4.
 
 | Supplier target | Consumer | Conventions |
 |---|---|---|
@@ -5416,3 +5473,4 @@ Locators use the printed page numbers of the following editions.
 - [DHKM2] J.-F. Dat, D. Helm, R. Kurinczuk and G. Moss, *Moduli of Langlands parameters*, [arXiv:2009.06708v3](https://arxiv.org/pdf/2009.06708v3).
 
 - [Kramer] L. Kramer, *Locally Compact Groups and Lie Groups*, Chapter 1, version of 19 May 2020, Lemma 1.41, Proposition 1.43 and Theorem 1.44, pp. 17–19, [author copy](https://www.uni-muenster.de/AGKramer/content/ch1.pdf).
+- [GGP09] W. T. Gan, B. H. Gross and D. Prasad, *Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups*, [arXiv:0909.2999v1](https://arxiv.org/abs/0909.2999v1) (2009); page numbers are those of arXiv v1.

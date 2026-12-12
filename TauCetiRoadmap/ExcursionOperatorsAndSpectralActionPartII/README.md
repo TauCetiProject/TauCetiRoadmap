@@ -30,7 +30,7 @@ Write H(G) for the locally constant compactly supported complex functions on G(E
 
 Distribution evaluation z(f) is scalar; z∗f is a test function. Fix usual convolution by `(z*f)(x) = z(g -> f(g^(-1)*x))`. Put `f^vee(g) = f(g^(-1))` and `z^vee(f) = z(f^vee)`. Then `(z*f)(1) = z(f^vee)` and `delta_1(z*f^vee) = z(f)`. The reductive local group is unimodular. For central distributions, `(y*z)(f) = y(z^vee*f)`, and character action is `(z*Theta)(f) = Theta(z*f)`; in prose use z·Θ for this dual action. On an irreducible π, z_π is its scalar. These conventions specify the inversion in the distributional proofs (H26, Lemma 2.3, p. 6; H26 line 283).
 
-Write D(G) for finite complex linear combinations of irreducible finite-length Harish-Chandra characters, D_temp(G) for the tempered span, and D_ell(G) for Arthur's elliptic tempered summand. D_ind(G) denotes the span of proper parabolic inductions in D(G); its intersection with D_temp(G) is the induced summand of the tempered decomposition. Prefix S means the stable subspace. I(G) is H(G) modulo the common kernel of regular orbital integrals; I(G)_cusp consists of classes with every proper-Levi normalized constant term zero, equivalently, by gap:kazhdan-cuspidal-decomposition, with vanishing orbital integrals at every non-elliptic regular semisimple element. The ordinary Arthur summands are centrally invariant; their stable refinements and duality are part of the harmonic-analysis contract (H26, §2.1, pp. 4–6; H26 line 181, line 223 and line 255).
+Write D(G) for finite complex linear combinations of irreducible finite-length Harish-Chandra characters, D_temp(G) for the tempered span, and D_ell(G) for Arthur's elliptic tempered summand. D_ind(G) denotes the span of proper parabolic inductions in D(G); its intersection with D_temp(G) is the induced summand of the tempered decomposition. Prefix S means the stable subspace. I(G) is H(G) modulo the common kernel of regular orbital integrals (EndoscopicTransferAndUnitaryTraceComparison §2.20); I(G)_cusp consists of classes with every proper-Levi normalized constant term zero, equivalently, by EndoscopicTransferAndUnitaryTraceComparison §2.21, with vanishing orbital integrals at every non-elliptic regular semisimple element. The ordinary Arthur summands are centrally invariant; their stable refinements and duality are part of the harmonic-analysis contract (H26, §2.1, pp. 4–6).
 
 U(G) is the common kernel on H(G) of the strongly regular stable orbital integrals SO_γ of EndoscopicTransferAndUnitaryTraceComparison §2.4, and a central distribution is stable if it vanishes on U(G) (H26 line 39 and line 286). Section 2.4's interface calls a distribution stable if it lies in the closed span of the SO_γ, without naming a topology; for the weak-* closure, pointwise convergence on H(G), that closed span is exactly the annihilator of U(G), by the bipolar theorem for the pairing of H(G) with its algebraic dual. This roadmap uses the annihilator condition. U(G) consists of functions whose stable orbital integrals vanish on every strongly regular semisimple stable class. An elliptic element means a strongly regular semisimple element with elliptic maximal-torus centralizer. R_g is the finite nonempty set of rational conjugacy classes in its stable class, and D_G(g) is the Weyl discriminant. Characters are evaluated only on their regular locus. A discriminant-weighted factor is extended by zero outside that locus only for the integration estimates (H26, Lemma 2.6 and §2.3; H26 line 368 and line 497).
 
@@ -130,10 +130,10 @@ The construction has the following API.
 
 - Every central distribution of a torus is very stable since U(T)=0: every operator sends 0 to 0. Requiring a nonzero unstable test function would incorrectly exclude this case.
 - Both zero convolution and identity convolution preserve U(G), with 0∗u=0 and δ₁∗u=u. Requiring the operator to be nonzero or to annihilate U would discard one of these two cases.
-- For G=GL_n, n≥1, each strongly regular stable class is a single rational class, so U(G) is the null space of ordinary orbital integrals and Z_vst(G)=Z(G). Indeed Θ_π(z∗f)=z_πΘ_π(f)=0 for null f and every irreducible π; Kazhdan density makes z∗f null (gap:kazhdan-cuspidal-decomposition; H26 line 188). This tests the actual centre beyond the torus case.
+- For G=GL_n, n≥1, each strongly regular stable class is a single rational class, so U(G) is the null space of ordinary orbital integrals and Z_vst(G)=Z(G). Indeed Θ_π(z∗f)=z_πΘ_π(f)=0 for null f and every irreducible π; Kazhdan density makes z∗f null (EndoscopicTransferAndUnitaryTraceComparison §2.20; H26, §2.1, p. 4). This tests the actual centre beyond the torus case.
 - On ℂ² with U=span{(1,-1)}, diagonal convolution diag(a,b) preserves U exactly when a=b; diag(1,0) fails, despite sending zero to U.
 
-*Needs:* SmoothRepresentationsOfLocalGroups §§SR.0.4, SR.3.1–SR.3.3; EndoscopicTransferAndUnitaryTraceComparison §2.1; EndoscopicTransferAndUnitaryTraceComparison §2.4; EndoscopicTransferAndUnitaryTraceComparison §2.11; Mathlib `Subalgebra`; gap:bernstein-distribution-realization; gap:kazhdan-cuspidal-decomposition.
+*Needs:* SmoothRepresentationsOfLocalGroups §§SR.0.4, SR.3.1–SR.3.3; EndoscopicTransferAndUnitaryTraceComparison §2.1; EndoscopicTransferAndUnitaryTraceComparison §2.4; EndoscopicTransferAndUnitaryTraceComparison §2.11; Mathlib `Subalgebra`; gap:bernstein-distribution-realization; EndoscopicTransferAndUnitaryTraceComparison §2.20.
 
 ### 0.3 Relations between the two stable centers
 
@@ -146,7 +146,7 @@ For z very stable and f unstable, inversion gives another unstable function f^ve
 - For a torus and t²≠1, take f(t)=1 and f(t⁻¹)=0. Then SO_t(f^vee)=0=SO_(t⁻¹)(f) and SO_(t⁻¹)(f^vee)=1=SO_t(f); omitting inversion gives the wrong value in each test.
 - For G a torus and z=δ₁, convolution by z fixes a stable distribution y: (y∗δ₁)(f)=y(f). On the two-coordinate diagonal model with a=b=2 and stable functional (3,3), the product is (6,6); unequal diagonal entries would give unequal coordinates.
 
-*Needs:* §0.1; §0.2; EndoscopicTransferAndUnitaryTraceComparison §2.1; EndoscopicTransferAndUnitaryTraceComparison §2.4; EndoscopicTransferAndUnitaryTraceComparison §2.11; gap:stable-orbital-inversion-duality; gap:bernstein-distribution-realization; gap:unstable-tempered-separation.
+*Needs:* §0.1; §0.2; EndoscopicTransferAndUnitaryTraceComparison §2.1; EndoscopicTransferAndUnitaryTraceComparison §2.4; EndoscopicTransferAndUnitaryTraceComparison §2.11; EndoscopicTransferAndUnitaryTraceComparison §2.19; gap:bernstein-distribution-realization; gap:unstable-tempered-separation.
 
 ### 0.4 Character criterion for very stability
 
@@ -178,7 +178,7 @@ The annihilator model on ℂ² is U=span{(1,−1)}. Its dual annihilator is span
 
 ### Dependencies
 
-AutomorphicGaloisRepresentationsPartII AG2.6, “Bundle strata, lisse categories and the geometric Hecke action” and “The parameter stack and geometric spectral action”; HeckeStacksAndLocalShtukas §HS1.2, §HS3.10 and §§HS4.1–HS4.2; gap:general-parabolic-excursion-comparison; LanglandsParameterStacks §§1.2, 3.6 and 3.9; SmoothRepresentationsOfLocalGroups §SR.3a.1; BunGAndNewtonStrata §§1.13, 1.18–1.19; GeometricSatakeAndFusion GS4; gap:normalized-bernstein-levi; SmoothRepresentationsOfLocalGroups §§SR.0.4, SR.1.1 and SR.3.2; EndoscopicTransferAndUnitaryTraceComparison §§2.1, 2.4 and 2.11; gap:bernstein-distribution-realization; gap:unstable-tempered-separation; gap:stable-orbital-inversion-duality; Mathlib submodules and subalgebras.
+AutomorphicGaloisRepresentationsPartII AG2.6, “Bundle strata, lisse categories and the geometric Hecke action” and “The parameter stack and geometric spectral action”; HeckeStacksAndLocalShtukas §HS1.2, §HS3.10 and §§HS4.1–HS4.2; gap:general-parabolic-excursion-comparison; LanglandsParameterStacks §§1.2, 3.6 and 3.9; SmoothRepresentationsOfLocalGroups §SR.3a.1; BunGAndNewtonStrata §§1.13, 1.18–1.19; GeometricSatakeAndFusion GS4; gap:normalized-bernstein-levi; SmoothRepresentationsOfLocalGroups §§SR.0.4, SR.1.1 and SR.3.2; EndoscopicTransferAndUnitaryTraceComparison §§2.1, 2.4 and 2.11; gap:bernstein-distribution-realization; gap:unstable-tempered-separation; EndoscopicTransferAndUnitaryTraceComparison §§2.19–2.20; Mathlib submodules and subalgebras.
 
 ## Layer 1: Hecke operators on character spaces
 
@@ -203,7 +203,7 @@ The construction has the following API.
 - For any input complex A and integer n, the Euler character of F_μ(A[n]) is (−1)^n times that of F_μ(A): a unit class shifted once has value −1 and shifted twice +1. Ignoring negative degrees or signs fails this computation.
 - For A direct-sum B, its output Euler character is the sum of the two outputs: two unit outputs give 1+1=2, even with cohomology in several degrees. Taking only degree-zero cohomology would not respect Euler additivity.
 
-*Needs:* SmoothRepresentationsOfLocalGroups §§SR.0.4 and SR.0d.2; HeckeStacksAndLocalShtukas §HS1.2; HeckeStacksAndLocalShtukas §HS1.3; HeckeStacksAndLocalShtukas §§HS1.5–HS1.7; HeckeStacksAndLocalShtukas §HS3.10; HeckeStacksAndLocalShtukas §HS3.8; BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.23; GeometricSatakeAndFusion GS4, “Integral identification, normalization and functoriality”; ReductiveGroupsPartII §RG2.5; Tau Ceti `TauCeti.ExactK0`; Tau Ceti `TauCeti.ExactK0.lift`; Tau Ceti `TauCeti.AbelianK0.homologyEulerChar`; gap:bernstein-distribution-realization; gap:all-weight-shriek-trace; gap:irreducible-character-independence.
+*Needs:* SmoothRepresentationsOfLocalGroups §§SR.0.4 and SR.0d.2; HeckeStacksAndLocalShtukas §HS1.2; HeckeStacksAndLocalShtukas §HS1.3; HeckeStacksAndLocalShtukas §§HS1.5–HS1.7; HeckeStacksAndLocalShtukas §HS3.10; HeckeStacksAndLocalShtukas §HS3.8; BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.23; GeometricSatakeAndFusion GS4, “Integral identification, normalization and functoriality”; ReductiveGroupsPartII §RG2.5; Tau Ceti `TauCeti.ExactK0`; Tau Ceti `TauCeti.ExactK0.lift`; Tau Ceti `TauCeti.AbelianK0.homologyEulerChar`; gap:bernstein-distribution-realization; gap:all-weight-shriek-trace; gap:irreducible-character-independence; SmoothRepresentationsOfLocalGroups §SR.3a.1.
 
 ### 1.2 Hecke and excursion commutation on characters
 
@@ -283,7 +283,7 @@ A complex with cohomology dimensions 2 in degree 0 and 1 in degree 1 has Euler v
 
 ### Dependencies
 
-Layer 0 for the character conditions; HeckeStacksAndLocalShtukas HS1 and §§HS3.8, HS3.10; BunGAndNewtonStrata §§0.6, 1.13, 1.18–1.19 and 1.23; GeometricSatakeAndFusion GS4; gap:all-weight-shriek-trace; §0.0; BunGAndNewtonStrata §§1.46 and 1.48; gap:bernstein-distribution-realization; gap:arthur-stable-decompositions; gap:irreducible-character-independence; the exact K₀ and Euler-sum declarations.
+Layer 0 for the character conditions; HeckeStacksAndLocalShtukas HS1 and §§HS3.8, HS3.10; BunGAndNewtonStrata §§0.6, 1.13, 1.18–1.19 and 1.23; GeometricSatakeAndFusion GS4; gap:all-weight-shriek-trace; §0.0; BunGAndNewtonStrata §§1.46 and 1.48; gap:bernstein-distribution-realization; gap:arthur-stable-decompositions; gap:irreducible-character-independence; SmoothRepresentationsOfLocalGroups §SR.3a.1; the exact K₀ and Euler-sum declarations.
 
 ## Layer 2: quantitative stable averaging
 
@@ -367,13 +367,13 @@ First prove the root-lattice form `weightPushforward_sum_abs_sub_uniform_le`: fo
 
 For §2.4(b), transport that estimate through R_g≃H_g and finitely many rational torus types: there exists C_G≥0 such that for every strongly regular elliptic g and m≥1, sum_(g′ in R_g) |C_m(g,g′)-1/|R_g|| ≤ C_G/m. If N=0 then H_g and R_g are singletons and the left side is zero. (H26, Lemma 2.6 proof, pp. 8–9; H26 line 393; FU25, Proposition 3.3.1 and proof of Theorem 4.3.1, pp. 21 and 26–27, FU25 line 823 and line 1085.)
 
-For N=0 the kernel is the trivial group and the error is zero. For N≥1, Fu identifies H_g as a finite quotient of the dual root lattice; a nontrivial character is nontrivial on some positive dual root. Evaluate the product formula: the corresponding geometric-series factor has absolute value at most 2/|1−χ(α)|, whose denominator is nonzero, while the other N−1 factors are at most 4m+1 in absolute value. Divide by (4m+1)^N. Apply finite abelian Fourier inversion and orthogonality (Mathlib `AddChar.complexBasis` and `AddChar.wInner_cWeight_eq_boole`) to bound the error for every h in H_g. The elliptic-torus representative contract/HKW Lemma 3.1.1 supplies finitely many rational maximal-torus conjugacy types. Take the maximum of the finitely many constants and cardinalities. The bound applies for every positive m; any finitely many initial estimates can be absorbed into the same constant.
+For N=0 the kernel is the trivial group and the error is zero. For N≥1, Fu identifies H_g as a finite quotient of the dual root lattice; a nontrivial character is nontrivial on some positive dual root. Evaluate the product formula: the corresponding geometric-series factor has absolute value at most 2/|1−χ(α)|, whose denominator is nonzero, while the other N−1 factors are at most 4m+1 in absolute value. Divide by (4m+1)^N. Apply finite abelian Fourier inversion and orthogonality (Mathlib `AddChar.complexBasis` and `AddChar.wInner_cWeight_eq_boole`) to bound the error for every h in H_g. EndoscopicTransferAndUnitaryTraceComparison §2.18/HKW Lemma 3.1.1 supplies finitely many rational maximal-torus conjugacy types. Take the maximum of the finitely many constants and cardinalities. The bound applies for every positive m; any finitely many initial estimates can be absorbed into the same constant.
 
 **Checks.**
 
 - In the type-A₁ root-lattice quotient ℤ/2 the ℓ¹ error is 1/(4m+1): at m=1 and 2 it is 1/5 and 1/9. C=1/4 works in (a), since 1/(4m+1)≤1/(4m). For A=0, the normalized mass is 1 and the error is 0; if there are no roots, a surjection forces A=0 and a highest-weight-generated module has dimension 1. At m=0 for A=ℤ/2 the masses are (1,0) and the error is 1, whereas Lean's total C/0 is 0; this is why m≥1 is essential. A nonsurjective map from Q=ℤα to ℤ/2 with φ(α)=0 has masses (1,0), error 1 for every m, and violates every fixed C/m estimate. For a torus the error is 0 for every m, including the extension m=0; an estimate containing 1/m is asserted only for m≥1.
 
-*Needs:* For (a), Tau Ceti `TauCeti.formalCharacter`, `TauCeti.IsHighestWeightVector`, `TauCeti.twoWeylVector` and `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`, Mathlib `AddChar.complexBasis` and `AddChar.wInner_cWeight_eq_boole`; for (b), §2.3; gap:basic-invariant-comparison; BunGAndNewtonStrata §§1.46 and 1.48; §2.2; EndoscopicTransferAndUnitaryTraceComparison §1.3; EndoscopicTransferAndUnitaryTraceComparison §1.14; gap:elliptic-torus-representatives.
+*Needs:* For (a), Tau Ceti `TauCeti.formalCharacter`, `TauCeti.IsHighestWeightVector`, `TauCeti.twoWeylVector` and `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`, Mathlib `AddChar.complexBasis` and `AddChar.wInner_cWeight_eq_boole`; for (b), §2.3; gap:basic-invariant-comparison; BunGAndNewtonStrata §§1.46 and 1.48; §2.2; EndoscopicTransferAndUnitaryTraceComparison §1.3; EndoscopicTransferAndUnitaryTraceComparison §1.14; EndoscopicTransferAndUnitaryTraceComparison §2.18.
 
 ### 2.5 Discriminant-weighted character averaging
 
@@ -394,7 +394,7 @@ For dual type A₁ and m=1, the five weights −2α,−α,0,α,2α project to th
 
 ### Dependencies
 
-Layer 1 character operators; BunGAndNewtonStrata §§1.11, 1.36 and gap:basic-invariant-comparison; BunGAndNewtonStrata §§1.46 and 1.48; EndoscopicTransferAndUnitaryTraceComparison §§1.3, 1.14 and 2.16; gap:elliptic-torus-representatives; gap:all-weight-shriek-trace; the dual group/Satake and pinned Lie Weyl inputs; Mathlib finite Fourier theory.
+Layer 1 character operators; BunGAndNewtonStrata §§1.11, 1.36 and gap:basic-invariant-comparison; BunGAndNewtonStrata §§1.46 and 1.48; EndoscopicTransferAndUnitaryTraceComparison §§1.3, 1.14 and 2.16; EndoscopicTransferAndUnitaryTraceComparison §2.18; gap:all-weight-shriek-trace; the dual group/Satake and pinned Lie Weyl inputs; Mathlib finite Fourier theory.
 
 ## Layer 3: stability of the Fargues–Scholze centre
 
@@ -402,19 +402,19 @@ Layer 1 character operators; BunGAndNewtonStrata §§1.11, 1.36 and gap:basic-in
 
 Choose finitely many representatives T of rational elliptic maximal-torus conjugacy classes and compact subsets C_T of T(E). There is a compact U in G(E) containing all C_T such that every strongly regular elliptic stable class meeting U has representatives of every rational conjugacy class in U. (H26, §2.3, pp. 10–11, compact-U step; H26 line 505; HKW22, Lemma 3.1.1 and proof, p. 13, HKW22 line 577.)
 
-The elliptic-torus representative contract supplies finitely many torus types. EndoscopicTransferAndUnitaryTraceComparison §1.14(a)–(b) parametrizes the G(E)-classes of E-embeddings Ad(x)|_T with x∈G(Ē) and x⁻¹σ(x)∈T, the embeddings stably conjugate to the inclusion, by the finite set D(T,G;E). For each T choose one representative for each of those embedding classes, including the inclusion. Take the union of their images of C_T. This finite union is compact. A strongly regular element in one image has that embedded torus as centralizer; every rational conjugacy class in its stable class is represented by another chosen embedding of the same original element.
+EndoscopicTransferAndUnitaryTraceComparison §2.18 supplies finitely many torus types. EndoscopicTransferAndUnitaryTraceComparison §1.14(a)–(b) parametrizes the G(E)-classes of E-embeddings Ad(x)|_T with x∈G(Ē) and x⁻¹σ(x)∈T, the embeddings stably conjugate to the inclusion, by the finite set D(T,G;E). For each T choose one representative for each of those embedding classes, including the inclusion. Take the union of their images of C_T. This finite union is compact. A strongly regular element in one image has that embedded torus as centralizer; every rational conjugacy class in its stable class is represented by another chosen embedding of the same original element.
 
 **Checks.**
 
 - For a torus choose C_T={1}; U={1} is compact and its single rational class is represented. Empty C_T give U=∅, with no elliptic class meeting it. For SL₂, conjugating [[0,−1],[1,0]] by diag(ϖ^n,ϖ^(−n)) produces off-diagonal valuations 2n and −2n; the resulting orbit is unbounded, so a compact set of representatives cannot be replaced by its full conjugacy saturation.
 
-*Needs:* EndoscopicTransferAndUnitaryTraceComparison §1.3; EndoscopicTransferAndUnitaryTraceComparison §1.14; gap:elliptic-torus-representatives.
+*Needs:* EndoscopicTransferAndUnitaryTraceComparison §1.3; EndoscopicTransferAndUnitaryTraceComparison §1.14; EndoscopicTransferAndUnitaryTraceComparison §2.18.
 
 ### 3.2 Averaging against cuspidal test functions
 
 For Ξ in D_temp(G) let P_st(Ξ) in SD_temp(G) be its stable projection from the EndoscopicTransferAndUnitaryTraceComparison contracts. For every cuspidal f in I(G)_cusp, (d_m^(-1)T_(μ_m)(Ξ)-P_st(Ξ))(f) tends to zero as m tends to infinity. More precisely, there exists C_(Ξ,f)≥0, depending only on Ξ and f, such that its absolute value is at most C_(Ξ,f)/m for every m≥1. (H26, §2.3, pp. 10–11; H26 line 497.)
 
-EndoscopicTransferAndUnitaryTraceComparison §2.16(c) gives the Weyl integration formula as a finite sum over representatives of all conjugacy classes of maximal tori; for cuspidal f the terms of the non-elliptic tori vanish by the orbital-integral characterization of cuspidality in gap:kazhdan-cuspidal-decomposition, leaving a finite sum of integrals over elliptic tori. Its §2.1 normalized-orbital-integral theorem gives bounded |D|^(1/2)O_t(f), after the finite measure factor in the supplier contract; gap:bounded-elliptic-orbital-integrals supplies only the compact orbital-support closures C_T. Gap:stable-tempered-projection supplies P_st(Ξ)(g)=Av(Ξ)(g) for elliptic g. Choose compact U using compact stable representatives; character averaging bounds the other factor |D|^(1/2)(d_m^(-1)T(Ξ)-P_st Ξ) by C/m on all C_T. Extend that weighted factor by zero outside the strongly regular locus, and apply `MeasureTheory.norm_integral_le_of_norm_le_const` on each compact C_T. Sum the finitely many Weyl coefficients.
+EndoscopicTransferAndUnitaryTraceComparison §2.16(c) gives the Weyl integration formula as a finite sum over representatives of all conjugacy classes of maximal tori; for cuspidal f the terms of the non-elliptic tori vanish by the orbital-integral characterization of cuspidality in EndoscopicTransferAndUnitaryTraceComparison §2.21, leaving a finite sum of integrals over elliptic tori. Its §2.1 normalized-orbital-integral theorem gives bounded |D|^(1/2)O_t(f), after the finite measure factor in the supplier contract; EndoscopicTransferAndUnitaryTraceComparison §2.22 supplies only the compact orbital-support closures C_T. Gap:stable-tempered-projection supplies P_st(Ξ)(g)=Av(Ξ)(g) for elliptic g. Choose compact U using compact stable representatives; character averaging bounds the other factor |D|^(1/2)(d_m^(-1)T(Ξ)-P_st Ξ) by C/m on all C_T. Extend that weighted factor by zero outside the strongly regular locus, and apply `MeasureTheory.norm_integral_le_of_norm_le_const` on each compact C_T. Sum the finitely many Weyl coefficients.
 
 **Checks.**
 
@@ -422,7 +422,7 @@ EndoscopicTransferAndUnitaryTraceComparison §2.16(c) gives the Weyl integration
 - On a single compact torus piece of measure 2 with orbital factor bounded by 3 and weighted character error bounded by 5/m, the integral norm is at most 30/m. For f=0 both the integral and constant are 0. Keeping only one half-discriminant would not give the bounded product used in this estimate.
 - For GL₂ and f=1_K with K=GL₂(𝒪_E), the split-torus term of the Weyl integration formula is nonzero, since O_(diag(a,b))(1_K)=1 for units a,b with |a−b|=1; f is not cuspidal, its constant term along the split torus being 1 on T(𝒪_E), so the estimate is not asserted for it. For a matrix coefficient of a supercuspidal representation the split term vanishes and only the elliptic tori remain.
 
-*Needs:* §2.5; §3.1; §2.1; SmoothRepresentationsOfLocalGroups §SR.2.2; gap:normalized-bernstein-levi; EndoscopicTransferAndUnitaryTraceComparison §2.1; EndoscopicTransferAndUnitaryTraceComparison §2.4; EndoscopicTransferAndUnitaryTraceComparison §2.11; Mathlib `MeasureTheory.norm_integral_le_of_norm_le_const`; gap:kazhdan-cuspidal-decomposition; gap:arthur-stable-decompositions; gap:stable-tempered-projection; gap:bounded-elliptic-orbital-integrals; EndoscopicTransferAndUnitaryTraceComparison §2.16.
+*Needs:* §2.5; §3.1; §2.1; SmoothRepresentationsOfLocalGroups §SR.2.2; gap:normalized-bernstein-levi; EndoscopicTransferAndUnitaryTraceComparison §2.1; EndoscopicTransferAndUnitaryTraceComparison §2.4; EndoscopicTransferAndUnitaryTraceComparison §2.11; Mathlib `MeasureTheory.norm_integral_le_of_norm_le_const`; EndoscopicTransferAndUnitaryTraceComparison §2.20; EndoscopicTransferAndUnitaryTraceComparison §2.21; gap:arthur-stable-decompositions; gap:stable-tempered-projection; EndoscopicTransferAndUnitaryTraceComparison §2.22; EndoscopicTransferAndUnitaryTraceComparison §2.16.
 
 ### 3.3 Very stability of the Fargues–Scholze center
 
@@ -442,7 +442,7 @@ For f=0 the cuspidal integral and its limit are both 0. On one compact piece of 
 
 ### Dependencies
 
-Layers 0–2; EndoscopicTransferAndUnitaryTraceComparison §§2.1 and 2.16; gap:arthur-stable-decompositions; gap:kazhdan-cuspidal-decomposition; gap:stable-tempered-projection; gap:bounded-elliptic-orbital-integrals; gap:unstable-tempered-separation; gap:elliptic-torus-representatives; gap:normalized-bernstein-levi; §0.0; Mathlib finite-measure integral bounds.
+Layers 0–2; EndoscopicTransferAndUnitaryTraceComparison §§2.1, 2.16, 2.20 and 2.21; gap:arthur-stable-decompositions; gap:kazhdan-cuspidal-decomposition; gap:stable-tempered-projection; EndoscopicTransferAndUnitaryTraceComparison §2.22; gap:unstable-tempered-separation; EndoscopicTransferAndUnitaryTraceComparison §2.18; gap:normalized-bernstein-levi; §0.0; Mathlib finite-measure integral bounds.
 
 ## Layer 4: atomic characters and L-packets
 
@@ -468,7 +468,7 @@ The construction has the following API.
 - In the coefficient-space fixture SD=span{(1,2,0),(1,1,1)} in ℂ³, (1,1,1) is not support minimal because (1,2,0) has smaller support, although none of its nonempty proper 0/1 partial sums is in SD.
 - In the line submodule span{(1,2)} of ℂ², every nonzero vector is support minimal; this checks the exact Finsupp/Submodule criterion used on the finite-support carrier.
 
-*Needs:* SmoothRepresentationsOfLocalGroups §§SR.0.4, SR.3.1–SR.3.3; EndoscopicTransferAndUnitaryTraceComparison §2.1; EndoscopicTransferAndUnitaryTraceComparison §2.4; EndoscopicTransferAndUnitaryTraceComparison §2.11; Mathlib `Finsupp`; Mathlib `Finsupp.mem_support_iff`; Mathlib `Submodule`; gap:irreducible-character-independence.
+*Needs:* SmoothRepresentationsOfLocalGroups §§SR.0.4, SR.3.1–SR.3.3; EndoscopicTransferAndUnitaryTraceComparison §2.1; EndoscopicTransferAndUnitaryTraceComparison §2.4; EndoscopicTransferAndUnitaryTraceComparison §2.11; Mathlib `Finsupp`; Mathlib `Finsupp.mem_support_iff`; Mathlib `Submodule`; gap:irreducible-character-independence; SmoothRepresentationsOfLocalGroups §SR.3a.1.
 
 ### 4.2 Scalar rigidity on an atomic stable support
 
@@ -502,7 +502,7 @@ In the stable line span{(1,2)}, diag(3,3) acts by 3. diag(3,5) would give (3,10)
 
 ### Dependencies
 
-Layer 0 and the stability theorem of Layer 3; §0.0; gap:irreducible-character-independence; AutomorphicGaloisRepresentationsPartII AG2.6, “The parameter stack and geometric spectral action”; LanglandsParameterStacks §§3.6 and 3.9.
+Layer 0 and the stability theorem of Layer 3; §0.0; gap:irreducible-character-independence; SmoothRepresentationsOfLocalGroups §SR.3a.1; AutomorphicGaloisRepresentationsPartII AG2.6, “The parameter stack and geometric spectral action”; LanglandsParameterStacks §§3.6 and 3.9.
 
 ## Layer 5: centres of extended pure inner forms
 
@@ -517,7 +517,7 @@ Prove the contrapositive by semisimple-rank induction. If z=Ψ_G(a) is nonzero, 
 - For G=D×, the quaternionic inner form of G*=GL₂ with κ(b)=1, there is no proper E-rational parabolic Levi: the only M is G, with M*=GL₂ and b_M=b. The diagonal torus of GL₂ is the M* of no Levi of D×; it is irrelevant in §6.1.
 - For b=1 both kernels are the same ideal. In the elliptic detection step, scalar action value 3, dimension 2 and sign −1 give −6≠0, forcing the quasi-split operator to be nonzero. The zero spectral element maps to 0 on both forms.
 
-*Needs:* §0.5; §3.3; §1.5; §1.6; gap:normalized-bernstein-levi; BunGAndNewtonStrata §§1.13, 1.18–1.19; BunGAndNewtonStrata §1.11; BunGAndNewtonStrata §1.23; BunGAndNewtonStrata §1.49; EndoscopicTransferAndUnitaryTraceComparison §1.3; EndoscopicTransferAndUnitaryTraceComparison §1.6; EndoscopicTransferAndUnitaryTraceComparison §1.14; gap:elliptic-torus-representatives; SmoothRepresentationsOfLocalGroups §SR.2.2; gap:arthur-stable-decompositions; gap:all-weight-shriek-trace; §0.0.
+*Needs:* §0.5; §3.3; §1.5; §1.6; gap:normalized-bernstein-levi; BunGAndNewtonStrata §§1.13, 1.18–1.19; BunGAndNewtonStrata §1.11; BunGAndNewtonStrata §1.23; BunGAndNewtonStrata §1.49; EndoscopicTransferAndUnitaryTraceComparison §1.3; EndoscopicTransferAndUnitaryTraceComparison §1.6; EndoscopicTransferAndUnitaryTraceComparison §1.14; EndoscopicTransferAndUnitaryTraceComparison §2.18; SmoothRepresentationsOfLocalGroups §SR.2.2; gap:arthur-stable-decompositions; gap:all-weight-shriek-trace; §0.0.
 
 ### 5.2 The surjective map between FS centers
 
@@ -562,7 +562,7 @@ For A=ℂ[X], the identity map to A and evaluation at zero have kernels 0 and (X
 
 ### Dependencies
 
-Layers 0, 1 and 3; gap:arthur-stable-decompositions; §0.0; gap:normalized-bernstein-levi; BunGAndNewtonStrata §1.49; gap:elliptic-torus-representatives; Mathlib image algebras and quotient equivalences.
+Layers 0, 1 and 3; gap:arthur-stable-decompositions; §0.0; gap:normalized-bernstein-levi; BunGAndNewtonStrata §1.49; EndoscopicTransferAndUnitaryTraceComparison §2.18; Mathlib image algebras and quotient equivalences.
 
 ## Layer 6: stable transfer compatibility
 
@@ -606,7 +606,7 @@ The spectral image is a supply of very stable distributions without a classifica
 
 The geometric Hecke functor is AutomorphicGaloisRepresentationsPartII AG2.6's `HeckeFunctor` (“Bundle strata, lisse categories and the geometric Hecke action”), extended to solid coefficients, arbitrary legs and bounds by HeckeStacksAndLocalShtukas HS1 and HS4. The finite wild bound of each compact lisse object, the geometric spectral centre action on D_lis(Bun_G), its Hecke commutation, its stratum restrictions Ψ_G^b and its neutral restriction Ψ_G come from AutomorphicGaloisRepresentationsPartII AG2.6, “The parameter stack and geometric spectral action”, and so does the semisimple parameter of a Schur-irreducible object. This roadmap imports that action and proves no second construction of it; the universal spectral action of FS24 Chapter X is used by no target here. IgusaVarietiesAndTorsionConcentration §3.0i restricts the same action to its Igusa coefficient categories, and its §7.9a proves normalized Levi compatibility of the parameter only for GL_n, its inner forms and their products; neither is consumed. LanglandsParameterStacks §§1.2, 3.6 and 3.9 supply the spectral algebra and semisimple reconstruction. Section 0.0 owns only two comparisons for every connected reductive G: restriction to a basic stratum equals the intrinsic map of G_b, and normalized spectral Levi compatibility. The remaining targets are the stable and very stable central conditions, their character criteria, decategorified character operators, quantitative averaging, the stability argument and its atomic and inner-form consequences.
 
-SmoothRepresentationsOfLocalGroups §§SR.0.4, SR.1.1, SR.2.2 and SR.3.1–SR.3.3 own the smooth category, convolution, normalized induction, finite length, Bernstein decomposition and centre. EndoscopicTransferAndUnitaryTraceComparison §§1.3, 1.13–1.16, 2.1, 2.4, 2.11, 2.16 and 4.7 own stable conjugacy, signs, orbital measures, matching, local character theory, Weyl integration and smooth transfer. The stable harmonic analysis beyond those sections (character independence, Kazhdan density and the cuspidal splitting, Arthur's elliptic decompositions, the unstable-function criterion, the stable projection, compact elliptic orbital supports, finiteness of torus classes, inversion of stable orbital integrals and inner-form character transfer) is requested from EndoscopicTransferAndUnitaryTraceComparison; the all-weight shriek trace theorem and the general parabolic excursion comparison from HeckeStacksAndLocalShtukas; the distribution realization and Levi restriction of the Bernstein centre from SmoothRepresentationsOfLocalGroups; and the invariant comparison from BunGAndNewtonStrata. These are the exact supplier contracts below; no layer here proves them. BunGAndNewtonStrata §§1.46 and 1.48 state the weight fibres, and its §1.49 the basic Levi lifts.
+SmoothRepresentationsOfLocalGroups §§SR.0.4, SR.1.1, SR.2.2, SR.3.1–SR.3.3 and SR.3a.1 own the smooth category, convolution, normalized induction, finite length, Bernstein decomposition and centre, and admissibility of irreducible representations. EndoscopicTransferAndUnitaryTraceComparison §§1.3, 1.13–1.16, 2.1, 2.4, 2.11, 2.16, 2.18–2.22 and 4.7 own stable conjugacy, signs, orbital measures, matching, local character theory, Weyl integration, compact elliptic orbital supports (§2.22), finiteness of torus classes (§2.18), inversion of stable orbital integrals (§2.19), Kazhdan's density theorem with the invariant quotient and the orbital-integral criterion for cuspidal classes (§§2.20–2.21), and smooth transfer. The stable harmonic analysis beyond those sections (character independence, the tempered-character kernel and the cuspidal splitting, Arthur's elliptic decompositions, the unstable-function criterion, the stable projection and inner-form character transfer) is requested from EndoscopicTransferAndUnitaryTraceComparison; the all-weight shriek trace theorem and the general parabolic excursion comparison from HeckeStacksAndLocalShtukas; the distribution realization and Levi restriction of the Bernstein centre from SmoothRepresentationsOfLocalGroups; and the invariant comparison from BunGAndNewtonStrata. These requests are the gap contracts below; no layer here proves them. BunGAndNewtonStrata §§1.46 and 1.48 state the weight fibres, and its §1.49 the basic Levi lifts.
 
 BunGAndNewtonStrata §§0.6, 1.11, 1.13, 1.18–1.19, 1.23 and 1.36 own the Kottwitz set B(G), basic classes, inner forms, acceptable pairs and the integral torus Kottwitz description; the coefficient field and Frobenius of its G-isocrystals are those of VectorBundlesAndIsocrystals Layer 0. GeometricSatakeAndFusion GS4, “Integral identification, normalization and functoriality”, and ReductiveGroupsPartII §RG2.5 own the dual-group and Satake dictionary; GeometricSatakeAndFusion GS4, “Frobenius traces and classical spherical Satake”, §§4.26 and 4.29, owns the normalized spherical trace function and its classical Satake comparison. RepresentationTheory/LieHighestWeight Layer 6 owns the general Weyl formulas. ReductiveGroups Layer 10 supplies the rational algebraic representations, their integral torus characters including central weights, and the Weyl character formula; §2.2 specializes that formula.
 
@@ -678,7 +678,7 @@ Section 2.16 states only nonvanishing of each Θ_π, which does not give indepen
 - Two distributions with values (1,1) and (2,2) on these two tests are each nonzero but dependent; the contract excludes this for distinct irreducibles.
 - For a single irreducible π, independence is Θ_π≠0, which follows from π(f)≠0 for some f∈H(G).
 
-What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:kazhdan-cuspidal-decomposition): For every connected reductive G/E, identify the common kernels of irreducible characters, tempered characters, regular orbital integrals and conjugation commutators, split I(G) as cuspidal classes plus the annihilator of D_ell(G), and prove that a class f∈I(G) is cuspidal, every proper-Levi normalized constant term f_M being zero, if and only if its orbital integrals vanish at every non-elliptic regular semisimple element (H26, §2.1, pp. 4–5; H26 line 181, line 209 and line 240).
+What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:kazhdan-cuspidal-decomposition): For every connected reductive G/E, identify the common kernels of irreducible characters, tempered characters, regular orbital integrals and conjugation commutators, split I(G) as cuspidal classes plus the annihilator of D_ell(G), and prove that a class f∈I(G) is cuspidal, every proper-Levi normalized constant term f_M being zero, if and only if its orbital integrals vanish at every non-elliptic regular semisimple element (H26, §2.1, pp. 4–5). EndoscopicTransferAndUnitaryTraceComparison §§2.20 and 2.21 state the common kernel of irreducible characters, regular semisimple orbital integrals and commutators, with the quotient I(G) (§2.20), and the criterion that a class is cuspidal exactly when its non-elliptic regular orbital integrals vanish (§2.21); this contract is for the rest: the tempered-character kernel and the splitting of I(G) into cuspidal classes and the annihilator of D_ell(G).
 
 **Checks.**
 
@@ -690,15 +690,15 @@ What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:unstable-temp
 
 What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:stable-tempered-projection): For every connected reductive G/E, provide a projection P_st:D_temp(G)→SD_temp(G) whose elliptic restriction is finite arithmetic averaging over rational classes in each stable class (H26, §2.1 and Lemma 2.6, pp. 6 and 10–11; H26 line 262 and line 501).
 
-What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:bounded-elliptic-orbital-integrals): For every f∈H(G) and elliptic maximal E-torus T, prove that the closure in T(E) of {t∈T(E)∩G(E)_ell : O_t(f)≠0} is compact (H26, §2.3, p. 10; H26 line 486).
+Consume EndoscopicTransferAndUnitaryTraceComparison §2.22: for every f∈H(G) and elliptic maximal E-torus T, the closure in T(E) of {t∈T(E)∩G(E)_ell : O_t(f)≠0} is compact (H26, §2.3, p. 10).
 
 What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:stable-inner-character-transfer): For each extended pure inner form G of quasi-split G*, provide stable tempered character transfer with elliptic value e(G)Θ(g*), its elliptic isomorphism, compatibility with induction from relevant Levis, vanishing on irrelevant Levi summands, and Θ(f*)=Trans_G(Θ)(f) for Θ∈SD_temp(G*) and f*, f with matching stable orbital integrals for the factor e(G) (H26, §2.4, pp. 12–13; H26 line 586, line 594, line 597 and line 632).
 
-What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:elliptic-torus-representatives): For every connected reductive G over E/ℚ_p finite, provide finiteness of the set of G(E)-conjugacy classes of maximal E-tori of G (HKW22, Lemma 3.1.1 and proof, p. 13; HKW22 line 577).
+Consume EndoscopicTransferAndUnitaryTraceComparison §2.18: for every connected reductive G over E/ℚ_p finite, the set of G(E)-conjugacy classes of maximal E-tori of G is finite (HKW22, Lemma 3.1.1 and proof, p. 13).
 
-What EndoscopicTransferAndUnitaryTraceComparison must provide (gap:stable-orbital-inversion-duality): For every connected reductive G/E and strongly regular γ, prove SO_γ(f^vee)=SO_(γ⁻¹)(f), so f↦f^vee preserves U(G), with the same centralizer measure for γ and γ⁻¹ (deduced by inverting the integrand in HKW22, §3.4, p. 19, HKW22 line 891, and summing the stable classes of H26, §1.1, p. 1, H26 line 39).
+Consume EndoscopicTransferAndUnitaryTraceComparison §2.19: for every connected reductive G/E and strongly regular γ, SO_γ(f^vee)=SO_(γ⁻¹)(f), so f↦f^vee preserves U(G), with the same centralizer measure for γ and γ⁻¹ (deduced by inverting the integrand in HKW22, §3.4, p. 19, and summing the stable classes of H26, §1.1, p. 1).
 
-Finiteness in gap:elliptic-torus-representatives is the finite representative input of HKW22 Lemma 3.1.1 and its proof, p. 13 (HKW22 line 577). It makes no compactness claim about an entire rational conjugacy orbit. The stable-inner-character-transfer contract fixes e(G) as in H26, p. 12, footnote 4 (H26 line 597).
+Finiteness in EndoscopicTransferAndUnitaryTraceComparison §2.18 is the finite representative input of HKW22 Lemma 3.1.1 and its proof, p. 13. It makes no compactness claim about an entire rational conjugacy orbit. The stable-inner-character-transfer contract fixes e(G) as in H26, p. 12, footnote 4.
 
 ### From TauCetiRoadmap.BunGAndNewtonStrata
 

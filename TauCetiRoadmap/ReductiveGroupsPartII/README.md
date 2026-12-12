@@ -5055,6 +5055,40 @@ proof of Lemma 5, p. 3, citing [Rapoport]; [Pappas–Rapoport], §5.a, p. 20; [B
 - `KottwitzMap.torsionFree_models_agree` — the two integral-point subgroups agree for torsion-free
   coinvariants.
 
+### RG2.3.10 stable lattices for full fixers
+
+**Stable lattices for full fixers.** (*fixer-stable-lattices*) Let `K` be a `ModelField` with
+valuation ring `O`, `G` a connected reductive `K`-group, `x` a point of its enlarged building
+`B(G,K)` with full fixer scheme `𝒢_x` (*bruhat-tits-group-scheme*), and `ρ : G → GL(V)` a
+finite-dimensional algebraic representation. Then `V` contains an `O`-lattice `Λ` for which `ρ`
+extends to a morphism of `O`-group schemes `𝒢_x → GL(Λ)`. By *extension-principle* this holds
+exactly when `Λ ⊗_O O^sh` is stable under `𝒢_x(O^sh)`. For `K = E` a nonarchimedean local field it
+holds exactly when `Λ ⊗_O O_L` is stable under `𝒢_x(O_L)`, `L = Ĕ`: apply *extension-principle*
+over the strictly henselian `O_L` and descend along the faithfully flat `O → O_L`. No tameness,
+minuscule or closed-immersion hypothesis is made, and none is concluded: `ρ` may have a kernel, and
+the extension need not be a closed immersion. Route: `ρ` makes `V` a comodule over
+`O(G) = K ⊗_O O(𝒢_x)`, which contains `O(𝒢_x)` because `O(𝒢_x)` is flat over `O`. Choose a lattice
+`Λ₀ ⊂ V` and `N ≥ 0` with `ρ(Λ₀) ⊂ ϖ^{−N}Λ₀ ⊗_O O(𝒢_x)`, and let `Λ` be the set of `v ∈ V` with
+`ρ(v) ∈ ϖ^{−N}Λ₀ ⊗_O O(𝒢_x)`. Then `Λ₀ ⊂ Λ ⊂ ϖ^{−N}Λ₀`, the second inclusion by the counit, so `Λ`
+is a lattice. `Λ` is the kernel of the `O`-linear map `V → (V ⊗_K O(G))/(ϖ^{−N}Λ₀ ⊗_O O(𝒢_x))`
+induced by `ρ`; tensoring with the flat `O(𝒢_x)` keeps this kernel, and coassociativity then gives
+`ρ(Λ) ⊂ Λ ⊗_O O(𝒢_x)`. So `Λ` is an `O(𝒢_x)`-subcomodule of `V`, which the comodule/action
+dictionary over `O` (ReductiveGroups §1.1) turns into a morphism `𝒢_x → GL(Λ)` extending `ρ`.
+[Kisin–Zhou], §4.3.5, arXiv v2 p. 40, obtain such a lattice over `ℚ_p`, self-dual after replacing
+the Hodge embedding, from Landvogt's `G(ℚ_p^{ur})`- and Galois-equivariant embedding of buildings
+attached to a Hodge embedding, which is faithful; this roadmap does not state that Galois
+equivariance, and the route above does not use it. *Needs:*
+*bruhat-tits-group-scheme*; *extension-principle*; *smooth-affine-model*; ReductiveGroups §1.1.
+
+**Checks.**
+
+- For `G=G_m`, `V=K` with weight `1` and `x` any point of `B(G_m,K)=ℝ`, each of which has fixer
+  `O^×`, `𝒢_x=G_{m,O}` and `Λ=O` works; the lattice `ϖO` works as well, so `Λ` is not unique.
+- For `G=GL₂`, `ρ` the standard representation and `x` the midpoint of the edge joining the vertices
+  of `O²` and `O⊕ϖO`, `𝒢_x` is the Iwahori group scheme with `O`-points `[[a,b],[ϖc,d]]`; the
+  lattices `O²` and `O⊕ϖO` are stable, while `ϖO⊕O` is not: `[[1,1],[0,1]]` maps `(0,1)` to
+  `(1,1)`. So which lattices are stable depends on `x`.
+
 ### Examples
 
 The checks of this layer run on `GL_n` at its standard vertex and at the barycentre of its standard
@@ -5155,6 +5189,7 @@ LocalFieldsRamification layer 3; Mathlib `AlgebraicGeometry.Scheme`,
 `TauCeti.unitFiltration`, `TauCeti.IsProP`, `TauCeti.HopfIdeal`,
 `TauCeti.GeneralLinear.pointsMulEquiv`, `TauCeti.GeneralLinear.genericMatrix`,
 `Derivation.adRepresentation` and `Derivation.coe_bracket`.
+ReductiveGroups §1.1 for the comodule/action dictionary over `O` used by *fixer-stable-lattices*.
 
 ## Layer RG2.4: decompositions and double cosets
 
@@ -6937,6 +6972,8 @@ hyperspecial vertices and tame realizations of RG2.3, and the admissible sets of
 roadmaps on types for tame groups (Adler–Roche forms, tameness of tori), z-embeddings and central
 pushouts `G ×_Z T`, affine Grassmannians and local models cite RG2.2–RG2.5 for the building, the
 Moy–Prasad filtrations, the Iwahori–Weyl combinatorics and the L-group.
+ShimuraVarietiesPartII §5.4 uses RG2.3.10 (*fixer-stable-lattices*) for a lattice to which a Hodge
+embedding over `ℚ_p` extends from the full fixer scheme of a very special point.
 
 ## Scope and ownership
 
@@ -7202,6 +7239,9 @@ consumes these objects; RG2.1.2 states from the coordinate Hopf algebra the maxi
 relative roots, root subgroups, coroots, centralizer, normalizer and absolute root datum that it
 uses, without their structure theory; no parabolic is defined, and the dual group of RG2.5 is
 layer 9's Chevalley–Demazure construction applied to the flipped based root datum.
+ReductiveGroups §1.1 supplies the comodule/action dictionary over a commutative ring with flat
+coordinate Hopf algebra, which RG2.3.10 (*fixer-stable-lattices*) applies over `O` to turn an
+`O(𝒢_x)`-subcomodule lattice `Λ` into a morphism `𝒢_x → GL(Λ)`.
 
 ### From TauCetiRoadmap.LocalFieldsRamification
 
