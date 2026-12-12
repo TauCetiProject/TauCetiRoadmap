@@ -150,6 +150,9 @@ both cases the mean of `U 0` is `B s`.
 - A die thrown `10` times, winning by stopping on the last six: `p ≡ 1/6`, the odds are `1/5`, the
   threshold is trial `5` (the last five throws) and the value is `5 · (1/6)(5/6)^4 = 3125/7776`.
 - `n = 1`: the threshold is `0` and the value is `p 0`, since stopping at the only trial is forced.
+- The optimal stopping time need not be unique: for `n = 2` and `p = (1, 1/2)` the threshold is
+  `1` and the rule wins with probability `1/2`, and stopping at trial `0` also wins with
+  probability `1/2` (when trial `1` fails).
 - `n ≥ 1` is needed: for `n = 0` no stopping time satisfies `τ < 0`, and the set has no element.
 
 *Needs:* 1.1; OptimalStopping 1.4 (`isGreatest_integral_stoppedValue`); Mathlib `StronglyAdapted`,
@@ -167,7 +170,7 @@ is greater than `e^{−1}` (Allaart and Islas, Theorem 2.2 and Lemma 2.3, for `p
 
 Route. The hypothesis says that `0` belongs to the set defining the threshold, so `n ≥ 1`, the
 threshold `s` is the largest element of that set (a nonempty set of numbers below `n`), and with
-`A`, `B` as in 1.2, `A s ≤ B s` and `A m > B m` for `s < m ≤ n` (for `m = n`, `A n = 1 > 0 = B n`). No `p j` with `j > s` equals `1`, since otherwise `A j = 0 ≤ B j`.
+`A m = ∏ (1 − p j)` and `B m = oneSuccessProb p m n` over `j ∈ [m, n)`, `A s ≤ B s` and `A m > B m` for `s < m ≤ n` (for `m = n`, `A n = 1 > 0 = B n`). No `p j` with `j > s` equals `1`, since otherwise `A j = 0 ≤ B j`.
 Write `r j = p j/(1 − p j)` for `j > s`. (i) If `p s = 1`, the value is `B s = A (s + 1)`, the odds
 over `(s, n)` sum to less than `1` (this is `A (s + 1) > B (s + 1)` divided by `A (s + 1) > 0`),
 and the arithmetic–geometric mean inequality (`Real.geom_mean_le_arith_mean_weighted`) gives
@@ -393,18 +396,16 @@ two-point laws (their Lemmas 3.2–3.6). If `n = 0`, take `τ = 0`. Let `n ≥ 1
 `+∞`, and tends to `+∞` at the left end of `T` (some `F i` tends to `0` there). By the
 intermediate value theorem (`intermediate_value_Icc'`) there is `z* ∈ T` with `φ z* = 1`.
 (c) Let `τ = hittingBtwn X (Set.Ioi z*) 0 n`, the first `i ≤ n` with `X i > z*`, or `n`; it is a
-stopping time of the natural filtration (`Adapted.isStoppingTime_hittingBtwn`). It wins on the
-disjoint events `W₀ = {X 0 > z*} ∩ {X j ≤ X 0 for 1 ≤ j ≤ n}` (it stops at `0`) and
-`W₁ = {X 0 ≤ z*} ∩ {exactly one j ∈ [1, n] has X j > z*}` (it stops at that `j`, which then
-exceeds every other observation).
-(d) For `y ≥ z*` the numbers `r i = (1 − F i y)/F i y` sum to at most `φ z* = 1`, and by the
-arithmetic–geometric mean inequality (`Real.geom_mean_le_arith_mean_weighted`)
-`∏_{i=1}^{n} F i y = ∏ (1 + r i)⁻¹ ≥ (1 + 1/n)^{−n} = (n/(n+1))^n`.
-(e) By independence (`iIndepFun.indepFun_finset`, `indepFun_iff_map_prod_eq_prod_map_map`,
-`Measure.prod_apply`), `μ W₀` is the integral over `{y > z*}` of `∏_{i≥1} F i y` against the law of
-`X 0`, at least `(n/(n+1))^n μ {X 0 > z*}` by (d). By `iIndepFun.meas_iInter`, `μ W₁` is
-`μ {X 0 ≤ z*}` times `Σ_{j} (1 − F j z*) ∏_{i ≠ j} F i z* = φ z* ∏ F i z* = ∏ F i z*`, at least
-`(n/(n+1))^n μ {X 0 ≤ z*}` by (d). The sum is at least `(n/(n+1))^n`.
+stopping time of the natural filtration (`Adapted.isStoppingTime_hittingBtwn`). It wins whenever
+exactly one of `X 0, …, X n` exceeds `z*`: if that one is `X j`, the rule stops at `j`, and
+`X j > z* ≥ X i` for every `i ≠ j`.
+(d) Write `A = ∏_{i=1}^{n} F i z*`. By `iIndepFun.meas_iInter`, among `X 1, …, X n` no observation
+exceeds `z*` with probability `A`, and exactly one does with probability
+`Σ_{j} (1 − F j z*) ∏_{i ≠ j} F i z* = φ z* · A = A`. So the event of (c) has probability
+`(1 − F 0 z*) A + F 0 z* A = A`, by independence of `X 0` from the others.
+(e) The numbers `r i = (1 − F i z*)/F i z*`, `1 ≤ i ≤ n`, are nonnegative and sum to `φ z* = 1`,
+so the arithmetic–geometric mean inequality (`Real.geom_mean_le_arith_mean_weighted`) gives
+`A = ∏ (1 + r i)⁻¹ ≥ (1 + 1/n)^{−n} = (n/(n+1))^n`.
 
 **Checks.**
 - `n = 0`: the bound is `1`, and `τ = 0` always wins.
@@ -414,8 +415,7 @@ arithmetic–geometric mean inequality (`Real.geom_mean_le_arith_mean_weighted`)
   laws on intervals, the win probability of the rule of the route, computed by quadrature, is at
   least the bound (the smallest margin found is `0` up to rounding errors of order `10⁻¹⁴`).
 
-*Needs:* Mathlib `Filtration.natural`, `iIndepFun`, `iIndepFun.indepFun_finset`,
-`iIndepFun.meas_iInter`, `indepFun_iff_map_prod_eq_prod_map_map`, `Measure.prod_apply`,
+*Needs:* Mathlib `Filtration.natural`, `iIndepFun`, `iIndepFun.meas_iInter`,
 `tendsto_measure_Iic_atTop`, `tendsto_measure_iInter_atTop`, `tendsto_measure_iUnion_atTop`,
 `intermediate_value_Icc'`, `hittingBtwn`, `Adapted.isStoppingTime_hittingBtwn`,
 `Real.geom_mean_le_arith_mean_weighted`, `Finset.sup'`.
@@ -464,8 +464,7 @@ probability `1/2`.
 ### Dependencies
 
 Layer 1 (1.2, in 3.2). Mathlib `Filtration.natural`, `Filtration.stronglyAdapted_natural`,
-`iIndepFun`, `iIndepFun.indepFun_finset`, `iIndepFun.meas_iInter`,
-`indepFun_iff_map_prod_eq_prod_map_map`, `Measure.prod_apply`, `tendsto_measure_Iic_atTop`,
+`iIndepFun`, `iIndepFun.indepFun_finset`, `iIndepFun.meas_iInter`, `tendsto_measure_Iic_atTop`,
 `tendsto_measure_iInter_atTop`, `tendsto_measure_iUnion_atTop`, `intermediate_value_Icc'`,
 `hittingBtwn`, `Adapted.isStoppingTime_hittingBtwn`, `Real.geom_mean_le_arith_mean_weighted`,
 `Finset.sup'`, `Measure.map`, `Measure.restrict`, `volume`.

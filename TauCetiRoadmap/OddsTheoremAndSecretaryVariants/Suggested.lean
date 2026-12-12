@@ -59,14 +59,18 @@ theorem integral_lastSuccessReward_hittingBtwn {μ : Measure Ω} [IsProbabilityM
 /-- 1.2. The odds theorem: for a filtration `𝓕` to which the trials are adapted and whose
 `i`-th σ-algebra is independent of trial `i + 1` (for `i + 1 < n`), among all stopping times of
 `𝓕` that stop before `n` the largest probability of stopping on the last success is
-`oneSuccessProb p (oddsThreshold p n) n`. -/
+`oneSuccessProb p (oddsThreshold p n) n`, and the rule that stops on the first success from
+trial `oddsThreshold p n` on attains it. -/
 theorem odds_isGreatest {μ : Measure Ω} [IsProbabilityMeasure μ] {n : ℕ} {𝓕 : Filtration ℕ m0}
     {I : ℕ → Ω → ℝ} {p : ℕ → ℝ} (hI : StronglyAdapted 𝓕 I)
     (hfut : ∀ i, i + 1 < n → Indep (MeasurableSpace.comap (I (i + 1)) inferInstance) (𝓕 i) μ)
     (hp : ∀ i < n, μ.real {ω | I i ω = 1} = p i) (hn : 1 ≤ n) :
     IsGreatest {x | ∃ τ : Ω → WithTop ℕ, IsStoppingTime 𝓕 τ ∧
       (∀ ω, τ ω < n) ∧ μ[stoppedValue (lastSuccessReward n I) τ] = x}
-      (oneSuccessProb p (oddsThreshold p n) n) := by
+      (oneSuccessProb p (oddsThreshold p n) n) ∧
+      μ[stoppedValue (lastSuccessReward n I)
+        (fun ω => ((hittingBtwn I {1} (oddsThreshold p n) (n - 1) ω : ℕ) : WithTop ℕ))] =
+        oneSuccessProb p (oddsThreshold p n) n := by
   sorry
 
 /-- 1.3. If `0 ≤ p i ≤ 1` for `i < n` and the probability of no success among the trials
