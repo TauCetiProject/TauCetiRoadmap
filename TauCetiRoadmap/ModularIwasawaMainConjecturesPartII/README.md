@@ -1,10 +1,10 @@
 # Roadmap: main conjectures for modular forms and their families, part II — CM forms at every prime
 
-**Summary.** ModularIwasawaMainConjectures formulates Kato's cyclotomic main conjecture for a modular form (its §§0.6–0.7) and proves it in the ordinary, signed and family ranges where the automorphic reverse bounds apply. It stops before the forms with complex multiplication, where the residual image is dihedral and those bounds do not apply, and before the prime 2. This Part II proves the rational form of Kato's main conjecture for every CM newform of weight `k ≥ 2` at every prime `p`, including `p = 2` and `p = 3` (Burungale–Tian, Theorem 2.6). The route goes through the imaginary quadratic CM field `K`. Over the two-variable ray tower `K(p^∞f)` it builds the tower Iwasawa cohomology, the norm limits `h¹` of `p`-units and `h²` of class groups, the elliptic-unit module and its cotorsion, and the elliptic-unit Euler system, on Kato's CM theta functions, elliptic units, CM realizations and reciprocity law for elliptic units as NonordinaryCMSpecialValues states them for every prime. With these it proves Johnson-Leung and Kings' main conjecture for every finite-order character at every prime and Rubin's two-variable main conjecture with its all-prime classical form. At a split prime it proves the Katz-measure form, its anticyclotomic `θ`-components and the functional-equation comparison of their μ- and λ-invariants used by Castella–Grossi–Lee–Skinner. It then proves the rational equivariant main conjecture over `ℤ_p[[Gal(K(p^∞f)/K)]] ⊗ ℚ`, with the Euler factors at the primes of `f` prime to `p` that its printed form omits. It identifies the elliptic-unit generator in the CM Iwasawa cohomology of KatoEulerSystems §4.4, and finally descends the equivariant equality to the cyclotomic tower over `ℚ` through Kato's comparison of elliptic units with Beilinson–Kato elements. The descent proves an equality, not just Kato's one-sided inequality.
+**Summary.** ModularIwasawaMainConjectures formulates Kato's cyclotomic main conjecture for a modular form (its §§0.6–0.7) and proves it in the ordinary, signed and family ranges where the automorphic reverse bounds apply. It stops before the forms with complex multiplication, where the residual image is dihedral and those bounds do not apply, and before the prime 2. This Part II proves the rational form of Kato's main conjecture for every CM newform of weight `k ≥ 2` at every prime `p`, including `p = 2` and `p = 3` (Burungale–Tian, Theorem 2.6). The route goes through the imaginary quadratic CM field `K`. Over the two-variable ray tower `K(p^∞f)` it builds the tower Iwasawa cohomology, the norm limits `h¹` of `p`-units and `h²` of class groups, the elliptic-unit module and its cotorsion, and the elliptic-unit Euler system, on Kato's CM theta functions, elliptic units, CM realizations and reciprocity law for elliptic units as NonordinaryCMSpecialValues states them for every prime. With these it proves Johnson-Leung and Kings' main conjecture for every finite-order character at every prime and Rubin's two-variable main conjecture with its all-prime classical form. At a split prime it proves the Katz-measure form, its anticyclotomic `θ`-components and the functional-equation comparison of their μ- and λ-invariants used by Castella–Grossi–Lee–Skinner. It then proves the rational equivariant main conjecture over `ℤ_p[[Gal(K(p^∞f)/K)]] ⊗ ℚ`, with the Euler factors at the primes of `f` prime to `p` that its printed form omits. It identifies the elliptic-unit generator in CM cyclotomic Iwasawa cohomology (§7.8), and finally descends the equivariant equality to the cyclotomic tower over `ℚ` through Kato's comparison of elliptic units with Beilinson–Kato elements. The descent proves an equality, not just Kato's one-sided inequality.
 
 ## How to read the build
 
-Layer 0 fixes the CM ray group, its Iwasawa algebra, the regular/singular dichotomy and `ξ`. Layer 1 builds the tower cohomology and the modules `h¹`, `h²`, and proves their comparisons and module structure, keeping the Euler terms at primes of `f` prime to `p`. Layer 2 builds the elliptic units of every modulus and the module `z` on the theta functions, elliptic units and zeta element of NonordinaryCMSpecialValues, fixes the squared norm in Kronecker's limit formula and proves cotorsion. Layer 3 supplies auxiliary ideals for Kato's period formula, whose realizations and reciprocity law are NonordinaryCMSpecialValues §§2.4–2.6. Layer 4 proves the integral character-wise main conjecture of Johnson-Leung and Kings at every prime, and Rubin's theorem. Layer 5 treats split primes through Coleman maps and Katz's measure; it is used by no later layer. Layer 6 assembles the regular-prime lengths into the rational equivariant main conjecture. Layer 7 fixes the normalization of the supplied CM induction, identifies the elliptic-unit generator in the supplied rank-one cohomology and descends from the ray tower to the cyclotomic tower over `ℚ`. Layer 8 proves that elliptic units become Beilinson–Kato elements and deduces Kato's equality. Layers 7–8 use Layers 2–4 and 6, not Layer 5.
+Layer 0 fixes the CM ray group, its Iwasawa algebra, the regular/singular dichotomy and `ξ`. Layer 1 builds the tower cohomology and the modules `h¹`, `h²`, and proves their comparisons and module structure, keeping the Euler terms at primes of `f` prime to `p`. Layer 2 builds the elliptic units of every modulus and the module `z` on the theta functions, elliptic units and zeta element of NonordinaryCMSpecialValues, fixes the squared norm in Kronecker's limit formula and proves cotorsion. Layer 3 supplies auxiliary ideals for Kato's period formula, whose realizations and reciprocity law are NonordinaryCMSpecialValues §§2.4–2.6. Layer 4 proves the integral character-wise main conjecture of Johnson-Leung and Kings at every prime, and Rubin's theorem. Layer 5 treats split primes through Coleman maps and Katz's measure; it is used by no later layer. Layer 6 assembles the regular-prime lengths into the rational equivariant main conjecture. Layer 7 fixes the normalization of the supplied CM induction, establishes the cyclotomic module structure and identifies the elliptic-unit generator and descends from the ray tower to the cyclotomic tower over `ℚ`. Layer 8 proves that elliptic units become Beilinson–Kato elements and deduces Kato's equality. Layers 7–8 use Layers 2–4 and 6, not Layer 5.
 
 ## Conventions
 
@@ -159,7 +159,7 @@ D^{k−1} dlog(cθ_E) = (c² E^{(k)}(τ, z) − c^k E^{(k)}(τ, cz)) · (dt/t)^{
 log|cθ_E| = c² E^{(0)}(τ, z) − E^{(0)}(τ, cz)
 ```
 
-Transport them to the lattice of a CM pair by a homothety; the factor `(dt/t)^{⊗k}` scales by the `k`-th power of the scalar. *Needs:* AutomorphicPadicLFunctionsPartII §§3.3–3.4; PadicFamilies §4.0.1.
+Transport them to the lattice of a CM pair by a homothety; the factor `(dt/t)^{⊗k}` scales by the `k`-th power of the scalar. *Needs:* AutomorphicPadicLFunctionsPartII §§3.3–3.4; KatoEulerSystems §0.0.
 
 **Checks.**
 
@@ -218,7 +218,7 @@ For `K = ℚ(i)`, `p = 2`, `f = (1)`, `R = ℤ_2[[ℤ_2²]]` is a domain, and §
 
 ### Dependencies
 
-Layer 1; Layer 0; NonordinaryCMSpecialValues §§2.1–2.3; AutomorphicPadicLFunctionsPartII §§3.3–3.4; PadicFamilies §4.0.1; ClassFieldTheory Layer 13; GlobalNumberFields Layer 9; AnalyticNumberTheoryPartI §2.3a; LFunctions Layer 7; Mathlib `NumberField.Units.regulator_ne_zero`, `NumberField.Units.logEmbedding_eq_zero_iff`, `cyclotomicCharacter`.
+Layer 1; Layer 0; NonordinaryCMSpecialValues §§2.1–2.3; AutomorphicPadicLFunctionsPartII §§3.3–3.4; KatoEulerSystems §0.0; ClassFieldTheory Layer 13; GlobalNumberFields Layer 9; AnalyticNumberTheoryPartI §2.3a; LFunctions Layer 7; Mathlib `NumberField.Units.regulator_ne_zero`, `NumberField.Units.logEmbedding_eq_zero_iff`, `cyclotomicCharacter`.
 
 ## Layer 3: admissible auxiliary ideals for Kato's period formula
 
@@ -651,15 +651,30 @@ The route filters `M` with pieces in `C` or isomorphic to `A/𝔮`, `𝔮` of he
 
 ### 7.8 Elliptic units generate CM Iwasawa cohomology at height zero
 
-Let f be a CM newform attached to ψ of conductor f_ψ and type (1−k,0), L = K(ψ(K̂×)), λ ∣ p, T ⊂ V_(L_λ)(ψ) a stable lattice and T̃ its induction with the normalization of §7.2. Put Λ = O_λ[[G_∞]]. In the contained case use G′_∞ and H^q(T) of §7.6 before inducing to G_∞. Use the torsion and torsion-free rank-one results of KatoEulerSystems §4.4. Define Z(ψ,T) as the Λ-submodule in rational H¹(T̃)[1/p] generated by the image under §7.3 of z_(p∞f_ψ) ⊗ T(−1). The generator is rational; no assertion of integral membership at singular primes is implicit. Put w = z_(p∞f_ψ) ⊗ γ ⊗ (ζ_(p^n))_n^(⊗(−1)) for nonzero γ ∈ V_L(ψ).
+Let f be a CM newform attached to ψ of conductor f_ψ and type (1−k,0), L = K(ψ(K̂×)), λ ∣ p, T ⊂ V_(L_λ)(ψ) a stable lattice and T̃ its induction with the normalization of §7.2. Put Λ = O_λ[[G_∞]]. In the contained case use G′_∞ and H^q(T) of §7.6 before inducing to G_∞. Define Z(ψ,T) as the Λ-submodule in rational H¹(T̃)[1/p] generated by the image under §7.3 of z_(p∞f_ψ) ⊗ T(−1). The generator is rational; no assertion of integral membership at singular primes is implicit. Put w = z_(p∞f_ψ) ⊗ γ ⊗ (ζ_(p^n))_n^(⊗(−1)) for nonzero γ ∈ V_L(ψ).
 
-Prove that at every height-zero prime 𝔭 of Λ, with inverse image q in O_λ[[G_(p∞f_ψ)]], A = O_λ[[G_(p∞f_ψ)]]_q is a DVR, w generates the free rank-one ray-tower H¹_q and H²_q = 0. Prove also Z(ψ,T)_𝔭 = H¹(T̃)_𝔭, so the quotient of rational H¹ by Z(ψ,T)[1/p] is torsion. These are the identified-generator statements of Kato §15.15, p. 265, strengthened by the rational equivariant equality; they are distinct from the supplied unmarked module structure (Burungale–Tian, Theorem 2.3, p. 4).
+Prove that at every height-zero prime 𝔭 of Λ, with inverse image q in O_λ[[G_(p∞f_ψ)]], A = O_λ[[G_(p∞f_ψ)]]_q is a DVR, w generates the free rank-one ray-tower H¹_q and H²_q = 0. Prove also Z(ψ,T)_𝔭 = H¹(T̃)_𝔭, so the quotient of rational H¹ by Z(ψ,T)[1/p] is torsion. Also prove that rational cyclotomic `H²(T̃)` is torsion and that
+rational cyclotomic `H¹(T̃)` is free of rank one on each character
+component. These are the identified-generator statements of Kato §15.15, p. 265, strengthened by the rational equivariant equality.
 
-A route uses §7.5 or §7.6 to obtain the DVR. If w lies in its maximal ideal, finite-order characters through the cyclotomic quotient make its dual exponential zero except at finitely many zeros of the remaining nonzero power series. NonordinaryCMSpecialValues §2.6 and KatoEulerSystems §4.2 give infinitely many nonzero values on each component, a contradiction. The Hecke identity needed is
+Use §7.5 or §7.6 to obtain the DVR and §7.4 for freeness of ray-tower `H¹_q`. If `w` belongs to the maximal ideal times `H¹_q`, its image on the cyclotomic quotient is zero at all finite-order characters outside the finite zero set of the denominators used in this localization. NonordinaryCMSpecialValues §2.6 and KatoEulerSystems §4.2 give infinitely many nonzero values on each component, a contradiction. The Hecke identity needed is
 
     L_(pf_ψ)(ψ̄, χ₀ ∘ N_(K/ℚ), k−1) = L_({p})(f*, χ₀, k−1).
 
-At a split rational prime only the primes of K dividing f_ψ are omitted; an unramified conjugate prime still contributes on both sides. It is false to discard the whole rational Euler factor merely because one prime above it divides the conductor. Finally §6.1 and §1.4, twisted by §7.4, give length H²_q ≤ length(H¹_q/Aw) = 0. Descent gives the asserted generator in cyclotomic cohomology. *Needs:* §§7.1–7.6, 6.1, 2.4, 1.4, 0.2; NonordinaryCMSpecialValues §2.6; KatoEulerSystems §§4.2, 4.4; SelmerIwasawaCohomology §3.1.
+At a split rational prime only the primes of K dividing f_ψ are omitted; an unramified conjugate prime still contributes on both sides. It is false to discard the whole rational Euler factor merely because one prime above it divides the conductor. The nonzero reduction of `w` modulo the descent parameter makes it
+a basis of `H¹_q`. Applying §6.1 at `q` with the comparisons of
+§§1.3–1.4 and the twist of §7.4 gives
+`length H²_q ≤ length(H¹_q/Aw) = 0`. The two exact comparisons in §7.5
+(or §7.6 in the contained case) now show that cyclotomic `H²` vanishes
+at height zero and that the image of `w` generates cyclotomic `H¹`
+there. Thus `H²(T̃)[1/p]` is torsion. Apply the CM branch of
+KatoEulerSystems §4.4 to this degree-two vanishing to obtain the
+torsion-free rank-one structure in degree one on each rational
+cyclotomic component. Both conclusions include `p = 2` and precede
+the comparison with the modular zeta morphism.
+
+*Needs:* §§1.3–1.4, 2.4, 6.1, 7.1–7.6; NonordinaryCMSpecialValues §2.6;
+KatoEulerSystems §§4.2, 4.4.
 
 - Z(ψ,T) changes by the same scalar as T and commutes with coefficient extension.
 - The generator at a height-zero prime is determined by the nonzero vector γ, not by an unspecified choice of a rank-one basis.
@@ -667,14 +682,14 @@ At a split rational prime only the primes of K dividing f_ψ are omitted; an unr
 
 **Checks.**
 
-- The zero submodule has rank 0, whereas H¹ has rank 1. The supplied rank statement alone does not identify Z, and the assertion Z_𝔭 = H¹_𝔭 excludes this model.
+- The zero submodule has rank 0, whereas H¹ has rank 1. Rank one alone does not identify Z, and the assertion Z_𝔭 = H¹_𝔭 excludes this model.
 - For 32.2.a.a at p = 2, G′_∞ = 1+4ℤ₂ and Λ′ = ℤ₂[i][[T]] is a domain. The retained primitive generator assertion uses §7.6; it is not a second module-structure theorem.
 - For y² = x³ − 25x the rational point (25/4,75/8) lies on the curve and the trivial central twist can have zero value. The proof uses ramified twists with nonzero value, not universal nonvanishing of the trivial twist.
 - If a split prime is 𝔩𝔩̄ with ψ ramified only at 𝔩, its Hecke factor is (1 − ψ̄(𝔩̄)χ₀(ℓ)ℓ^(−s))⁻¹. Both sides of the identity retain it; deleting it gives 1 instead of that nontrivial factor.
 
 ### 7.9 Kato's lattice inequality for CM forms
 
-Let `λ ∣ p` be a finite place of `L`, `𝔭` a height-one prime of `O_λ[[G_∞]]`, and assume either `p ∉ 𝔭`, or `p ∤ #μ(H)` and `p ∤ #Δ` (Rubin's condition (b)). For a stable lattice `T ⊂ V_{L_λ}(ψ)`, prove first that the image of z_(p∞f) ⊗ T(−1) belongs to H¹(T̃)_𝔭 under the stated condition, and let Z(ψ,T)_𝔭 be its O_λ[[G_∞]]_𝔭-span there. At a regular prime this agrees with §7.8's rationally generated submodule. This integrality is part of Kato's lattice comparison, not a definition by saturation. Prove that `length H²(T̃)_𝔭 ≤ length (H¹(T̃)_𝔭/Z(ψ, T)_𝔭)` (Kato, Proposition 15.17 and proof, p. 265). This is the CM case of the inequality of Kato's Theorem 12.5(3) in the form `Z(ψ, T)`, which §8.4 identifies rationally with `Z(f)`; it differs from the non-CM rational Euler-system bound of PadicFamilies §4.0.3 in two ways: it is stated for the elliptic-unit lattice `Z(ψ, T)`, and it holds at primes containing `p` under condition (b). The route applies §7.7 to `M₁ = H²_{p∞f}(T)_q` and `M₂ = H¹_{p∞f}(T)_q/A·(z_{p∞f} ⊗ T(−1))` over `A = O_λ[[G_{p∞f}]]_q`, with `a` the generator of §7.5(1): both vanish at the height-one prime `aA` of `A`, which lies over the height-zero prime of `O_λ[[G_∞]]` under `𝔭`, by §7.8, and their lengths at the other height-one primes of A are compared by Rubin's lattice bound on the elliptic units under condition (b), and at regular primes by §§4.4–4.6; §§7.5–7.6 then descend. The length input is Lemma 14.15, pp. 243–244. *Needs:* §§7.3–7.8, 4.4.
+Let `λ ∣ p` be a finite place of `L`, `𝔭` a height-one prime of `O_λ[[G_∞]]`, and assume either `p ∉ 𝔭`, or `p ∤ #μ(H)` and `p ∤ #Δ` (Rubin's condition (b)). For a stable lattice `T ⊂ V_{L_λ}(ψ)`, prove first that the image of z_(p∞f) ⊗ T(−1) belongs to H¹(T̃)_𝔭 under the stated condition, and let Z(ψ,T)_𝔭 be its O_λ[[G_∞]]_𝔭-span there. At a regular prime this agrees with §7.8's rationally generated submodule. This integrality is part of Kato's lattice comparison, not a definition by saturation. Prove that `length H²(T̃)_𝔭 ≤ length (H¹(T̃)_𝔭/Z(ψ, T)_𝔭)` (Kato, Proposition 15.17 and proof, p. 265). This is the CM case of the inequality of Kato's Theorem 12.5(3) in the form `Z(ψ, T)`, which §8.4 identifies rationally with `Z(f)`; it differs from the non-CM rational Euler-system bound of KatoEulerSystems §7.2 in two ways: it is stated for the elliptic-unit lattice `Z(ψ, T)`, and it holds at primes containing `p` under condition (b). The route applies §7.7 to `M₁ = H²_{p∞f}(T)_q` and `M₂ = H¹_{p∞f}(T)_q/A·(z_{p∞f} ⊗ T(−1))` over `A = O_λ[[G_{p∞f}]]_q`, with `a` the generator of §7.5(1): both vanish at the height-one prime `aA` of `A`, which lies over the height-zero prime of `O_λ[[G_∞]]` under `𝔭`, by §7.8, and their lengths at the other height-one primes of A are compared by Rubin's lattice bound on the elliptic units under condition (b), and at regular primes by §§4.4–4.6; §§7.5–7.6 then descend. The length input is Lemma 14.15, pp. 243–244. *Needs:* §§7.3–7.8, 4.4.
 
 ### Examples
 
@@ -682,7 +697,7 @@ For `f = 32.2.a.a` and `p = 2`, `K = ℚ(i) ⊂ ℚ(μ_{2^∞})` and §7.6 appli
 
 ### Dependencies
 
-Layers 0–2, 4 and 6; NonordinaryCMSpecialValues §§2.4, 2.6; KatoEulerSystems §4.4; AutomorphicGaloisRepresentations §3.15; ModularForms Layers 5, 7, 9; GlobalNumberFields Layers 9–10; ComplexMultiplicationAndExplicitReciprocity §4.2; AutomorphicGaloisRepresentations §§1.5, 7.3; AutomorphicGaloisRepresentationsPartII AG2.0; AnalyticNumberTheoryPartI §2.3a; PadicHodgeRegulators §1.4; KatoEulerSystems §4.2; SelmerIwasawaCohomology §§3.1–3.3; PadicMeasuresIwasawaAlgebras §4.1; Mathlib `IsCyclotomicExtension`, `Module.length`, `IsLocalization.AtPrime`, `Ideal.height`.
+Layers 0–2, 4 and 6; NonordinaryCMSpecialValues §§2.4, 2.6; AutomorphicGaloisRepresentations §3.15; ModularForms Layers 5, 7, 9; GlobalNumberFields Layers 9–10; ComplexMultiplicationAndExplicitReciprocity §4.2; AutomorphicGaloisRepresentations §§1.5, 7.3; AutomorphicGaloisRepresentationsPartII AG2.0; AnalyticNumberTheoryPartI §2.3a; PadicHodgeRegulators §1.4; KatoEulerSystems §§4.2, 4.4; SelmerIwasawaCohomology §§3.1–3.3; PadicMeasuresIwasawaAlgebras §4.1; Mathlib `IsCyclotomicExtension`, `Module.length`, `IsLocalization.AtPrime`, `Ideal.height`.
 
 ## Layer 8: Kato's main conjecture for CM newforms at every prime
 
@@ -712,7 +727,7 @@ Let `ψ` have conductor `f`, `T ⊂ V_{L_λ}(ψ)` a stable lattice and `A = O_λ
 
 ### 8.4 Elliptic units become Beilinson–Kato elements
 
-Let `f` be a CM newform attached to `ψ`, with coefficients enlarged to `L ⊃ F`, and `γ ∈ V_L(ψ)` with image `γ′`. Prove that §7.3 sends `z_{p∞f} ⊗ γ ⊗ (ζ_{p^n})_n^{⊗(−1)}` to `z_{γ′}(f)`, the value at `γ′` of Kato's zeta morphism of KatoEulerSystems §5.1, extended `L`-linearly. Consequently the `Λ_ℚ`-span of the images of `z_{p∞f} ⊗ V_L(ψ)(−1)` is `Z(f) ⊗ L` (Kato, 15.16 and (15.16.1), p. 265; Burungale–Tian, proof of Theorem 2.6, BT lines 215–216). The route goes through `H¹(V(f))`, torsion-free of rank one over each component of `Λ_ℚ`, hence free of rank one over it (KatoEulerSystems §4.4), which contains both elements. Their dual-exponential images agree at every finite level and character, by §8.2 and KatoEulerSystems §5.3: both equal `L_{{p}}(f*, χ, k − 1)(γ′)^±`, since (15.11.1) and §8.1 were fixed compatibly. At the infinitely many characters with nonzero value (KatoEulerSystems §4.2), the dual exponential is injective on the specialized rank-one line. The difference therefore specializes to zero on a dense set and vanishes in the free rank-one module. *Needs:* §§8.2, 8.1, 7.8, 7.3, 7.2, 2.4; KatoEulerSystems §§4.2, 5.1, 5.3.
+Let `f` be a CM newform attached to `ψ`, with coefficients enlarged to `L ⊃ F`, and `γ ∈ V_L(ψ)` with image `γ′`. Prove that §7.3 sends `z_{p∞f} ⊗ γ ⊗ (ζ_{p^n})_n^{⊗(−1)}` to `z_{γ′}(f)`, the value at `γ′` of Kato's zeta morphism of KatoEulerSystems §5.1, extended `L`-linearly. Consequently the `Λ_ℚ`-span of the images of `z_{p∞f} ⊗ V_L(ψ)(−1)` is `Z(f) ⊗ L` (Kato, 15.16 and (15.16.1), p. 265; Burungale–Tian, proof of Theorem 2.6, BT lines 215–216). The route goes through `H¹(V(f))`, torsion-free of rank one over each component of `Λ_ℚ`, hence free of rank one over it (§7.8), which contains both elements. Use this module structure to construct the CM instance of KatoEulerSystems §5.1. Their dual-exponential images agree at every finite level and character, by §8.2 and KatoEulerSystems §5.3: both equal `L_{{p}}(f*, χ, k − 1)(γ′)^±`, since (15.11.1) and §8.1 were fixed compatibly. At the infinitely many characters with nonzero value (KatoEulerSystems §4.2), the dual exponential is injective on the specialized rank-one line. The difference therefore specializes to zero on a dense set and vanishes in the free rank-one module. *Needs:* §§8.2, 8.1, 7.8, 7.3, 7.2, 2.4; KatoEulerSystems §§4.2, 5.1, 5.3.
 
 **Checks.**
 
@@ -754,7 +769,7 @@ This is the rational form `KMC_ℚ` of ModularIwasawaMainConjectures §0.7 for C
 2. By §8.4, `Z(f) ⊗ L` is `Z(ψ, T) ⊗ ℚ` for any lattice `T`.
 3. At each height-one `𝔭 ∌ p`, §8.3 supplies the hypothesis of §8.5, which gives equal lengths, using §7.5 or §7.6 according to whether `K ⊄` or `K ⊂ ℚ(μ_{p^∞})`.
 
-Both modules are torsion: H²(V) by KatoEulerSystems §4.4, and `H¹(V)/Z(f)` because `Z(f) ⊗ L = Z(ψ, T) ⊗ ℚ` (§8.4) and `Z(ψ, T)` generates `H¹(T̃)` at every height-zero prime (§7.8); so equal lengths at every height-one prime of `Λ_ℚ` give equal ideals. *Needs:* §§8.3–8.5, 7.1, 7.2, 7.5, 7.6, 7.8; KatoEulerSystems §§4.4, 5.1; ModularIwasawaMainConjectures §§0.1, 0.6, 0.7; PadicMeasuresIwasawaAlgebras §4.6.
+Both modules are torsion: H²(V) by §7.8, and `H¹(V)/Z(f)` because `Z(f) ⊗ L = Z(ψ, T) ⊗ ℚ` (§8.4) and `Z(ψ, T)` generates `H¹(T̃)` at every height-zero prime (§7.8); so equal lengths at every height-one prime of `Λ_ℚ` give equal ideals. *Needs:* §§8.3–8.5, 7.1, 7.2, 7.5, 7.6, 7.8; KatoEulerSystems §5.1; ModularIwasawaMainConjectures §§0.1, 0.6, 0.7; PadicMeasuresIwasawaAlgebras §4.6.
 
 **Checks.**
 
@@ -781,13 +796,38 @@ For even k, the central specialization at the kernel of `σ_c ↦ c^{−k/2}` is
 - For `k = 2` the character is `σ_c ↦ c⁻¹`. Its kernel is a height-one prime of `Λ` with quotient `O_λ`, of characteristic zero, so it does not contain `p`. For odd `p` its restriction to `Δ = μ_{p−1}` is `ω⁻¹`, so it lies on the `ω⁻¹`-component.
 - At k = 3 a character h on the full cyclotomic group must satisfy h(−1)² = 1, whereas the proposed square (−1)^(−3) is −1. The half-weight central specialization is excluded, while §8.6 still covers weight 3.
 
+### 8.7a CM finiteness and ordinary Selmer consequences
+
+For CM newforms at every coefficient prime, supply the degree-two
+vanishing from §7.8 and transfer the rational bound of §7.9 by the
+canonical span comparison of §8.4. Apply the conditional CM branches
+of KatoEulerSystems §§7.2 and 7.9. This gives Bloch–Kato Selmer
+finiteness over finite abelian extensions at noncentral critical twists
+and at central character components with nonzero critical value
+(Kato Theorem 14.2 and §§15.15–15.17). Apply the same inputs to the
+finite-order twists that occur in §7.9, including those for CM modular
+abelian factors. At weight two this gives Corollary 14.3 for the CM
+factors and the CM case of finite generation over every fixed
+cyclotomic tower of Theorem 14.4, using Rohrlich nonvanishing and the
+torsion and rank argument of KatoEulerSystems §7.9.
+
+For a good ordinary CM newform, the same canonical bound supplies
+the CM input of KatoEulerSystems §7.3a. Apply its ordinary regulator
+and local-condition comparison to obtain torsion of the ordinary
+Selmer dual and the rational height-one bound in the fixed good-period
+normalization (Kato Theorem 17.4 and §17.13). This includes the CM case
+of ModularIwasawaMainConjectures §0.3(2).
+
+*Needs:* §§7.8–7.9, 8.4; KatoEulerSystems §§7.2, 7.3a, 7.9;
+ModularIwasawaMainConjectures §0.3 for the ordinary Selmer convention.
+
 ### Examples
 
 For the congruent-number curve `y² = x³ − x` (32.2.a.a), `p = 2`, `f = (1 + i)^3`: every prime of `f` lies above 2, so Layer 6 has no Euler terms, `Δ` is trivial (§0.1) and Layer 7 uses the contained case. For 27.2.a.a at `p = 3`, `f = (3)` lies above 3, and again there are no Euler terms.
 
 ### Dependencies
 
-Layers 0–4, 6 and 7; NonordinaryCMSpecialValues §§2.4, 2.6; KatoEulerSystems §§4.2, 4.4, 5.1, 5.3; ModularIwasawaMainConjectures §§0.1, 0.6, 0.7; SelmerIwasawaCohomology §§3.7, 3.15; PadicMeasuresIwasawaAlgebras §4.6.
+Layers 0–4, 6 and 7; NonordinaryCMSpecialValues §§2.4, 2.6; KatoEulerSystems §§4.2, 5.1, 5.3, 7.2, 7.3a, 7.9; ModularIwasawaMainConjectures §§0.1, 0.3, 0.6, 0.7; SelmerIwasawaCohomology §§3.7, 3.15; PadicMeasuresIwasawaAlgebras §4.6.
 
 ## Downstream consumers
 
@@ -816,9 +856,9 @@ This roadmap owns the Iwasawa theory of elliptic units over imaginary quadratic 
 It leaves the following to their owners, by section:
 
 - The formulation of Kato's main conjecture, the modular Iwasawa datum and Kato's Iwasawa cohomology `H^i(T)` over `ℤ[ζ_{p^n}, 1/p]` are ModularIwasawaMainConjectures §§0.1, 0.6 and 0.7. The endpoint here is the rational form `KMC_ℚ` of §0.7 for CM forms; it is not a second definition.
-- Kato's zeta morphism `γ ↦ z_γ(f)` and the zeta submodule `Z(f)` are KatoEulerSystems §5.1, their critical interpolation is KatoEulerSystems §5.3, and the nonvanishing of twisted critical values (Jacquet–Shalika on the edge, Rohrlich's finiteness at the centre) is KatoEulerSystems §4.2. The rational and integral module structure of Kato's Theorem 12.4 for CM forms is KatoEulerSystems §4.4, and the rational Euler-system inequality is KatoEulerSystems §7.2 and PadicFamilies §4.0.3. Section 7.8 here identifies the elliptic-unit generator at height zero, which is stronger than the unmarked rank-one assertion and supplies the generator needed for equality descent. Section 7.9 keeps Kato's lattice inequality, whose additional conclusion at primes containing p under Rubin's condition (b) is distinct from the rational bound. The CM predicate and unnormalized Galois induction are AutomorphicGaloisRepresentations §3.15; §§7.1–7.2 here give the explicit weight dictionary and Kato's de Rham normalization.
+- Kato's zeta morphism `γ ↦ z_γ(f)` and the zeta submodule `Z(f)` are KatoEulerSystems §5.1, their critical interpolation is KatoEulerSystems §5.3, and the nonvanishing of twisted critical values (Jacquet–Shalika on the edge, Rohrlich's finiteness at the centre) is KatoEulerSystems §4.2. Section 7.8 proves the rational CM module structure and identifies its elliptic-unit generator at height zero. The comparison in §8.4 transfers the bound of §7.9 to the canonical modular zeta span via KatoEulerSystems §7.2. The integral module-structure consequences of KatoEulerSystems §4.4 use the degree-two input from §7.8 and the residual hypotheses stated there. Section 7.9 keeps Kato's lattice inequality, whose additional conclusion at primes containing p under Rubin's condition (b) is distinct from the rational bound. The CM predicate and unnormalized Galois induction are AutomorphicGaloisRepresentations §3.15; §§7.1–7.2 here give the explicit weight dictionary and Kato's de Rham normalization.
 - Kato's CM theta function `aθ_E` (uniqueness, the specialization `(c)θ_E = cθ_E`, the norm law along `O_K`-linear isogenies whose kernel meets `E[a]` trivially, and (15.4.3)–(15.4.4)), canonical CM pairs with their Artin action, the standard elliptic units `a z_f = aθ_E(α)⁻¹` with Kronecker's limit formula, the zeta element `z_{p∞f}` with its smoothing, integrality and finite-layer Kronecker formula, Kato's realizations `V_L(ψ)`, `V_{L_λ}(ψ)`, `S(ψ)` and `per_ψ` in the cohomological convention, the height-one explicit reciprocity law in the form Kato applies, and Kato's reciprocity law for elliptic units (Kato, Proposition 15.9) are NonordinaryCMSpecialValues §§2.1–2.6, stated there for every imaginary quadratic `K`, every prime `p` (2 and 3 included) and every `r ≥ 1`. Layers 2–3 here add the units `a ζ_m` of general modulus with their Euler norm relation, the module `z`, the ideal `J`, the level-change formula, cotorsion and the admissible auxiliary ideals.
-- The normalized theta unit `cθ` attached to an integer `c` prime to 6 and its distribution and isogeny laws are PadicFamilies §4.0.1.
+- The normalized theta unit `cθ` attached to an integer `c` prime to 6 and its distribution and isogeny laws are KatoEulerSystems §0.0.
 - The generalized Eisenstein–Kronecker series and their meromorphic continuation are AutomorphicPadicLFunctionsPartII §§3.3–3.4. Katz's two-variable `p`-adic measure on `Gal(K(p^∞f)/K)` at an ordinary prime is AutomorphicPadicLFunctionsPartII §8.5. The functional equation of Katz's measure is stated here (§5.5) because no supplier states it.
 - Iwasawa algebras of `ℤ_p^d × Δ`, twists `Tw_κ`, Iwasawa cohomology for a profinite group, Shapiro, descent and control are SelmerIwasawaCohomology §§3.0–3.3 and 3.7. The S-unit Kummer identification is SelmerIwasawaCohomology §0.9. The étale and Galois comparison in Kato's `j_*` convention is SelmerIwasawaCohomology §3.15. The local cofreeness at `p` for the CGLS characters is SelmerIwasawaCohomology §3.17.
 - Characteristic ideals, pseudo-null modules and determinants are PadicMeasuresIwasawaAlgebras §§4.1, 4.6 and 5.1.
@@ -828,7 +868,7 @@ It leaves the following to their owners, by section:
 - The elliptic units `a ζ_m` of every modulus with their Euler-system norm relations, and the module `z`, are §§2.2 and 2.4 here. EllipticCurvePeriodsAndModularParametrizations takes, in its one-variable `𝔩`-adic tower over ring class fields, norm limits of closures of elliptic units given as norms of CM values of modular units in ray class fields; those units are built from the same modular units as the units of §2.2 and are not cited here, and nothing of that roadmap is restated.
 - The inert anticyclotomic main conjecture of Burungale–Kobayashi–Ota (their Theorems 6.1–6.2), with Rubin's signed `p`-adic L-function, the signed Selmer groups and their control, is InertAnticyclotomicCMMainConjecture. Nothing here is consumed from it, and nothing of it is restated here.
 
-The former numbering CZ.4 is now Layer 6 (rational-equivariant-main-conjecture is §6.2); CZ.5 is now Layer 7 (cm-contained-descent is §7.6, and cm-h2-torsion is supplied by KatoEulerSystems §4.4, with the identified-generator strengthening in §7.8); CZ.6 is now Layer 8 (cm-kato-main-conjecture is §8.6 and cm-kato-normalization-dictionary is §8.7).
+The former numbering CZ.4 is now Layer 6 (rational-equivariant-main-conjecture is §6.2); CZ.5 is now Layer 7 (cm-contained-descent is §7.6, and cm-h2-torsion and the identified-generator statement are in §7.8); CZ.6 is now Layer 8 (cm-kato-main-conjecture is §8.6 and cm-kato-normalization-dictionary is §8.7).
 
 The vanishing of the μ-invariant of anticyclotomic Katz `p`-adic L-functions (Hida), which Castella–Grossi–Lee–Skinner combine with §§5.4–5.5, is not a theorem of this roadmap; §5.4 asserts the characteristic-ideal and λ statements only, and §5.5 proves that μ vanishes on a branch `θ` exactly when it vanishes on the dual branch `θ⁻¹ω`, with equal λ-invariants when it does. The Kato equality at a prime containing `p`, the integral equivariant (`Ω`-) form of the imaginary quadratic main conjecture at singular primes, and the integral refinement of Theorem 2.6 (Burungale–Tian, Remark 2.7) are not theorems of this roadmap. The first two need Johnson-Leung and Kings' μ-hypothesis (their Conjecture 5.5), known only for split `p ∤ 6`. The rational statements here make no claim about them.
 
@@ -905,13 +945,9 @@ Layer 1 (integral norm, trace and Coleman interpolation over `O[[T]]`, `p = 2` i
 
 §2.1 (Kato's CM theta function `aθ_E` for `a` prime to 6: uniqueness, `(c)θ_E = cθ_E`, the norm law along `O_K`-linear isogenies whose kernel meets `E[a]` trivially, and (15.4.3)–(15.4.4)); §2.2 (canonical CM pairs of modulus `f`, their base change and Artin action; the standard elliptic units `a z_f = aθ_E(α)⁻¹` for `a` prime to `6f`, their unit property and norm compatibility in the `p`-tower; Kronecker's limit formula); §2.3 (the zeta element `z_{p∞f} ∈ H¹_{p∞f}(ℤ_p(1)) ⊗ Q(Λ)`, its independence of `a`, the integrality of `(N(a) − σ_a)·z_{p∞f}` and the finite-layer Kronecker formula (15.6.5)); §2.4 (the realizations `V_L(ψ)`, `V_{L_λ}(ψ)`, `S(ψ)`, `per_ψ` and the de Rham comparison, in the cohomological convention, for type `(−r, 0)` and every `r ≥ 1`); §2.5 (the height-one explicit reciprocity law in the form Kato applies); §2.6 (Kato's Proposition 15.9 and the smoothed period formula (15.9.1)–(15.9.2)). All of these are stated for every prime `p`. The supplier uses ordinary absolute values and an explicit factor 2; here `log(uū) = 2 log|u|_ordinary`, so its formulas and generators are unchanged.
 
-### From PadicFamilies
-
-§4.0.1 supplies the normalized theta unit `cθ` (divisor `c²[0] − [c]⁎[0]`, distribution law, isogeny norm, Tate expansion). §4.0.3 supplies the rational cyclotomic Euler-system inequality for eigenforms, including CM forms; §7.9 records the stronger lattice variant under condition (b).
-
 ### From KatoEulerSystems
 
-§4.2 (nonvanishing of twisted critical values: for every sign and every character component of `G_∞`, infinitely many finite-order characters `χ` of `p`-power conductor with `L_{{p}}(f*, χ, k − 1) ≠ 0`, through Jacquet–Shalika for `k ≥ 3` and Rohrlich for `k = 2`), §5.1 (the rational zeta morphism `γ ↦ z_γ(f)`, its conjugation law `z_{ιγ} = −σ_{−1}z_γ`, and `Z(f)` as the `Λ_ℚ`-span of its values) and §5.3 (critical interpolation `Σ_σ χ(σ) per_f(ω_{γ,r,n}^σ)^± = (2πi)^{k−r−1}L_{{p}}(f*, χ, r)γ^±`). Its §4.4 supplies the CM module structure, including dyadic torsion-freeness and rational rank one, before the identification of the elliptic-unit generator in §7.8. Its §7.2 supplies the rational cohomological upper bound; §7.9 adds the integral condition-(b) variant.
+§4.2 (nonvanishing of twisted critical values: for every sign and every character component of `G_∞`, infinitely many finite-order characters `χ` of `p`-power conductor with `L_{{p}}(f*, χ, k − 1) ≠ 0`, through Jacquet–Shalika for `k ≥ 3` and Rohrlich for `k = 2`), §5.1 (the rational zeta morphism `γ ↦ z_γ(f)`, its conjugation law `z_{ιγ} = −σ_{−1}z_γ`, and `Z(f)` as the `Λ_ℚ`-span of its values) and §5.3 (critical interpolation `Σ_σ χ(σ) per_f(ω_{γ,r,n}^σ)^± = (2πi)^{k−r−1}L_{{p}}(f*, χ, r)γ^±`). Its §4.4 deduces CM rank one and torsion-freeness from the degree-two vanishing established in §7.8 here. Its §7.2 transfers the rational elliptic-unit bound under the span comparison of §8.4 here; §7.9 here also gives the integral condition-(b) variant. Its §§7.3a and 7.9 give the conditional applications used in §8.7a here.
 
 ### From PeriodsAndSpecialValues
 
