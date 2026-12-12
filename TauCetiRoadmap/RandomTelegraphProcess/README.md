@@ -120,12 +120,19 @@ dominates their partial sums. On that event `N_t = m` exactly when `S_m ≤ t < 
    `e^(−ρ_m (t − S_m + r)) = e^(−ρ_m (t − S_m)) e^(−ρ_m r)`. So on `E_m` the restarted sequence
    is an alternating sequence of independent exponential holding times beginning with rate `ρ_m`,
    independent of the holding times before `m`.
-2. *Transition matrices.* For `i ∈ Fin 2` let `P(u)_ij` be the probability that the process
-   built from independent holding times with rates alternating from that of state `i`, started
-   in `i`, is in `j` at time `u ≥ 0`. By step 1, summed over `m`, the state at times `t + u_l`
-   is the state at `t` moved by the process of the restarted sequence, which is independent of
-   the states at times `≤ t`. Induction on `n` gives the product formula with `P` in place of
-   `exp(·Q)`, and the case `n = 1`, `t₀ = s`, `t₁ = s + u` gives `P(s + u) = P(s) P(u)`.
+2. *Transition matrices.* Write `Y_t` for the state at time `t`. For `i ∈ Fin 2` let `P(u)_ij`
+   be the probability that the process built from independent holding times with rates
+   alternating from that of state `i` (`a` for `0`, `b` for `1`), started in `i`, is in `j` at
+   time `u ≥ 0`. Let `C` be an event fixing the states at finitely many times `≤ t`. On `E_m`
+   the states at times `≤ t` are functions of `(T 0, …, T (m − 1))`, `Y_t = m mod 2`, and
+   `Y_(t+u)` is `Y_t` moved by the parity of the count of the restarted sequence at time `u`;
+   that sequence begins with the rate of the state `m mod 2`. So for `m` of parity `i` step 1
+   gives `P(C, E_m, Y_(t+u) = j) = P(C, E_m) P(u)_ij`, and summing over the `m` of parity `i`
+   only gives `P(C, Y_t = i, Y_(t+u) = j) = P(C, Y_t = i) P(u)_ij`. Induction on `n`, with
+   `t = t_(n−1)`, `u = t_n − t_(n−1)` and `C` the event at the times `t₀, …, t_(n−2)`, gives the
+   product formula with `P` in place of `exp(·Q)`. The same argument for the process started in
+   `1`, with rates `b, a, b, …`, gives `P(Y_s = i, Y_(s+u) = j) = P(s)_ki P(u)_ij` from either
+   starting state `k`; summing over `i` gives `P(s + u) = P(s) P(u)`.
 3. *Identification.* `P(0) = 1` because `T 0 > 0` almost surely; each `P(u)` is a stochastic
    matrix; and `P(u)_ii ≥ P(T 0 > u) = e^(−ρ u) → 1` as `u → 0`, so `P` is continuous at `0`
    within `[0, ∞)`. ContinuousTimeMarkovChains 2.2 (`existsUnique_isQMatrix_of_semigroup`) gives
@@ -146,7 +153,7 @@ dominates their partial sums. On that event `N_t = m` exactly when `S_m ≤ t < 
   side is `0` (the state at time `0` is `0` almost surely) and the right side is
   `((1 + e^(−2))/2)((1 − e²)/2) ≠ 0`.
 
-*Needs:* ContinuousTimeMarkovChains 2.2; Tau Ceti
+*Needs:* 1.1; ContinuousTimeMarkovChains 2.2; Tau Ceti
 `TauCeti.Probability.ae_tendsto_arrival_atTop_of_expMeasure`,
 `TauCeti.Probability.renewalCountNat_eq_iff`, `TauCeti.Probability.measurable_renewalCountNat`;
 Mathlib `ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`, `hasDerivAt_exp_smul_const`.
@@ -156,10 +163,11 @@ Mathlib `ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`, `hasDerivAt
 Define `telegraphVelocity c σ T t ω = c σ(ω) (−1)^(N_t(ω))` and
 `telegraphPosition c σ T t ω = ∫₀ᵗ telegraphVelocity c σ T s ω ds` (an interval integral).
 
-API: the map `(s, ω) ↦ V_s(ω)` is measurable on `ℝ × Ω`, because `{(s, ω) : N_s(ω) = n}` is the
-set where `S_n(ω) ≤ s < S_(n+1)(ω)` on the measurable set of nonexplosive `ω`, together with
-all explosive `ω` when `n = 0` (Tau Ceti `TauCeti.Probability.measurable_arrival`); so `ω ↦ X_t(ω)` is measurable, `X_0 = 0`,
-`|X_t − X_s| ≤ |c| |t − s|`, and `|X_t| ≤ |c| t` for `t ≥ 0`.
+API: the map `(s, ω) ↦ V_s(ω)` is measurable on `ℝ × Ω`. The count at `s` is evaluated at
+`s⁺ = max(s, 0)`, so `{(s, ω) : N_s(ω) = n}` is the set where `S_n(ω) ≤ s⁺ < S_(n+1)(ω)` on the
+measurable set of nonexplosive `ω`, together with all explosive `ω` when `n = 0`
+(`TauCeti.Probability.measurable_arrival`), and `s ↦ s⁺` is measurable. So `ω ↦ X_t(ω)` is
+measurable, `X_0 = 0`, `|X_t − X_s| ≤ |c| |t − s|`, and `|X_t| ≤ |c| t` for `t ≥ 0`.
 
 Prove `integral_telegraphPosition`: for independent holding times of rate `a` and an initial
 sign `σ = ±1` independent of them, for every real `c` and every `t ≥ 0`,
@@ -198,13 +206,16 @@ and `c > 0` the atoms and the mass `1 − e^(−at)` of the open interval are Ko
 and (2.2), p. 4, whose (2.5) gives the density of `ν` through modified Bessel functions; the
 statement for every initial law and every `c ≠ 0` is proved here.
 
-Route. Work on the almost sure event where `S_m → ∞` (2.1, first paragraph of the route). Put
-`ν = law(X_t; N_t ≥ 1)`, the image of `P` restricted to `{N_t ≥ 1}`.
+Route. Work on the almost sure event where every holding time is strictly positive
+(`TauCeti.Probability.ae_pos_of_hasLaw_expMeasure`) and `S_m → ∞`
+(`TauCeti.Probability.ae_tendsto_arrival_atTop_of_expMeasure`). Put `ν = law(X_t; N_t ≥ 1)`, the
+image of `P` restricted to `{N_t ≥ 1}`.
 1. *Atoms.* On `{N_t = 0}`, `V = cσ` on `[0, t]` and `X_t = cσt`. By independence of `σ` and the
    holding times, `P(σ = ±1, N_t = 0) = P(σ = ±1) e^(−at)`
    (`TauCeti.Probability.measureReal_renewalCountNat_eq_of_expMeasure` with `n = 0`).
 2. *Support.* On `{N_t ≥ 1}`, `T 0 ≤ t`, and `T 0 = t` has probability `0`. If `T 0 < t` the
-   velocity takes both values on sets of positive length in `[0, t]`, so `|X_t| < |c|t`.
+   velocity is `cσ` on `[0, T 0)` and `−cσ` on `[T 0, min(T 0 + T 1, t))`, two intervals of
+   positive length because `T 0 > 0` and `T 1 > 0`; so `|X_t| < |c|t`.
 3. *Absolute continuity.* Fix `n ≥ 1`. On `{N_t = n}`,
    `X_t = cσ (Σ_(k<n) (−1)^k T k + (−1)^n (t − S_n))`. Choose `j = 0` if `n` is odd and `j = 1`
    if `n` is even; then `j < n` and the coefficient of `T j` in `X_t` is
@@ -221,9 +232,9 @@ Route. Work on the almost sure event where `S_m → ∞` (2.1, first paragraph o
 - On `{N_t = 1}` with `σ = 1`, `X_t = c(2 T 0 − t)` and the law of `X_t` there has density
   `a e^(−at)/(2|c|)` on `(−|c|t, |c|t)`, from `P(T 0 ∈ dv, T 1 > t − v) = a e^(−at) dv`.
 
-*Needs:* 2.1 (almost sure nonexplosion, from its route's first paragraph, which rests on
-`TauCeti.Probability.ae_tendsto_arrival_atTop_of_expMeasure`); 2.2 (definitions and API); Tau
-Ceti `TauCeti.Probability.measureReal_renewalCountNat_eq_of_expMeasure`,
+*Needs:* 2.2; Tau Ceti `TauCeti.Probability.ae_pos_of_hasLaw_expMeasure`,
+`TauCeti.Probability.ae_tendsto_arrival_atTop_of_expMeasure`,
+`TauCeti.Probability.measureReal_renewalCountNat_eq_of_expMeasure`,
 `TauCeti.Probability.renewalCountNat_eq_iff`; Mathlib
 `ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`, `MeasureTheory.integral_integral_swap`.
 
@@ -252,9 +263,9 @@ of `T` after the first are `T 0` plus those of `T'`, so on the nonexplosive even
 for `s < T 0` and `N_s(T) = 1 + N_(s − T 0)(T')` for `s ≥ T 0`. Hence on `{T 0 ≤ t}`
 `X^c_t(T) = c T 0 + X^(−c)_(t − T 0)(T')` (split the interval integral at `T 0` with
 `intervalIntegral.integral_add_adjacent_intervals`), and on `{T 0 > t}` `X^c_t = ct`. The law
-of `T` on `ℕ → ℝ≥0` is the product of copies of `expMeasure a`
-(`ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`), so `T 0` is independent of `T'`
-and `T'` has the law of `T`. Integrating over `T 0` with
+of the real sequence `fun ω n ↦ (T n ω : ℝ)` on `ℕ → ℝ` is the product of copies of
+`expMeasure a` (`ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`), so `T 0` is
+independent of `T'` and `T'` has the law of `T`. Integrating over `T 0` with
 density `a e^(−as)` on `[0, t]` (Fubini) gives the second term; `{T 0 > t}` has probability
 `e^(−at)` and gives the first.
 
@@ -266,7 +277,7 @@ density `a e^(−as)` on `[0, t]` (Fubini) gives the second term; `{T 0 > t}` ha
   `{N_t = 1}` the law of `X_t` has density `a e^(−at)/2` on `(−t, t)` (2.3), so `f(X_t)` is not
   integrable and the left side is `0`, while the right side is at least `e^(−at)/t > 0`.
 
-*Needs:* 2.2 (definitions and API); Tau Ceti `TauCeti.Probability.arrival_add`,
+*Needs:* 2.2; Tau Ceti `TauCeti.Probability.arrival_add`,
 `TauCeti.Probability.renewalCountNat_eq_iff`,
 `TauCeti.Probability.ae_tendsto_arrival_atTop_of_expMeasure`; Mathlib
 `ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`,
@@ -299,7 +310,7 @@ o(s − t)`.
   triples of 3.1.
 - `f(y) = y`: `∂_t E X^c_t = c e^(−2at)` and `c + a(E X^(−c)_t − E X^c_t) = c e^(−2at)` (2.2).
 
-*Needs:* 3.1; 2.2 (API); Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
+*Needs:* 3.1; 2.2; Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
 `intervalIntegral.integral_hasDerivWithinAt_right`, `IsCompact.exists_bound_of_continuousOn`.
 
 ### 3.3 Kac's theorem: the telegraph equation
@@ -319,9 +330,15 @@ Route.
 1. *First derivative.* Off the switching times `s ↦ f(x + X_s)` has derivative
    `V_s f′(x + X_s)`, and it is Lipschitz on `[0, t + 1]`, so
    `f(x + X_s) − f(x + X_t) = ∫_t^s V_r f′(x + X_r) dr` pathwise. Take expectations and use
-   Fubini. As `r → r₀`, `V_r → V_(r₀)` except when some arrival equals `r₀`, an event of
-   probability `0` because the arrivals have densities; dominated convergence makes `v(·, x)`
-   continuous, and the fundamental theorem of calculus gives the first claim.
+   Fubini. Work on the almost sure event where every holding time is strictly positive
+   (`TauCeti.Probability.ae_pos_of_hasLaw_expMeasure`) and the arrivals tend to infinity
+   (`TauCeti.Probability.ae_tendsto_arrival_atTop_of_expMeasure`). There `V_r = V_0` for
+   `0 ≤ r < T 0`, which gives the limit from the right at `r₀ = 0`; and for `r₀ > 0`,
+   `V_r → V_(r₀)` as `r → r₀` unless `S_m = r₀` for some `m ≥ 1`. For `m ≥ 1`, `S_m` has the
+   gamma law of shape `m` and rate `a` (`TauCeti.Probability.hasLaw_arrival_gammaMeasure`), a
+   measure with a density, so `P(S_m = r₀) = 0` (`S_0 = 0` is excluded). Dominated convergence
+   makes `v(·, x)` continuous within `[0, ∞)`, and the fundamental theorem of calculus gives the
+   first claim.
 2. *Mixture.* `X_t(ω)` is the position with speed `cσ(ω)` and initial sign `1`; by independence
    of `σ` and the holding times, `E F(σ, T) = p E F(1, T) + (1 − p) E F(−1, T)` with
    `p = P(σ = 1)`. So `u = p u_c + (1 − p) u_(−c)` and, by step 1 and 3.2 (derivatives within
@@ -342,7 +359,9 @@ Route.
 - `f(y) = y²`: `u = x² + 2xc E[σ](1 − e^(−2at))/(2a) + E X_t²` and
   `v = 2xc E[σ] e^(−2at) + c²(1 − e^(−2at))/a`; then `u_t = v` and `v_t = 2c² − 2a v`.
 
-*Needs:* 3.2; 2.2 (API); Mathlib `MeasureTheory.integral_integral_swap`,
+*Needs:* 3.2; 2.2; Tau Ceti `TauCeti.Probability.ae_pos_of_hasLaw_expMeasure`,
+`TauCeti.Probability.ae_tendsto_arrival_atTop_of_expMeasure`,
+`TauCeti.Probability.hasLaw_arrival_gammaMeasure`; Mathlib `MeasureTheory.integral_integral_swap`,
 `hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
 `intervalIntegral.integral_hasDerivWithinAt_right`.
 
@@ -384,29 +403,34 @@ Route. By Lévy's continuity theorem (`MeasureTheory.TendstoInDistribution.of_te
 with measurability from 2.2) and `ProbabilityTheory.charFun_gaussianReal`, it suffices that
 `φ_m(ξ) → e^(−stξ²/2)` for each `ξ`. Since `c_m²/a_m² → 0`, for large `m` the root
 `r_m = (a_m² − c_m²ξ²)^(1/2)` is real and positive, `r_m/a_m → 1`, and
-`r_m − a_m = −c_m²ξ²/(r_m + a_m) → −sξ²/2`. In 3.4,
+`r_m − a_m = −c_m²ξ²/(r_m + a_m) → −sξ²/2`. At `t = 0` the position is `0` and the limit
+law, the centred Gaussian law of variance `0`, is `δ_0`; so let `t > 0`. In 3.4,
 `e^(−a_m t) cosh(r_m t)` and `e^(−a_m t) a_m sinh(r_m t)/r_m` each tend to `e^(−stξ²/2)/2`,
-and the remaining term is at most `(|c_m|/r_m) |ξ| e^((r_m − a_m)t)`, which tends to `0` because
+because `e^(−(r_m + a_m)t) → 0`; and the remaining term is at most
+`(|c_m|/r_m) |ξ| e^((r_m − a_m)t)`, which tends to `0` because
 `|c_m|/a_m = (c_m²/a_m)^(1/2) a_m^(−1/2) → 0`.
 
 **Checks.**
-- With `a_m = m`, `c_m = (sm)^(1/2)` the characteristic function tends to `e^(−stξ²/2)` for every
-  value of `E[σ]`.
-- `a_m → ∞` is needed: `a_m = 1`, `c_m = 1` has `c_m²/a_m → 1`, but by 2.3 the law of `X_1` has
-  atoms at `±1` for every `m`.
+- With `a_m = m + 1`, `c_m = (s(m + 1))^(1/2)` the characteristic function tends to
+  `e^(−stξ²/2)` for every value of `E[σ]`.
+- `a_m → ∞` is needed: `a_m = 1`, `c_m = 1` has `c_m²/a_m → 1`, but by 2.3 the law of `X_1` gives
+  the closed set `{−1, 1}` mass `e^(−1)` for every `m` and every law of the sign, so by the
+  portmanteau theorem a limit law would give it mass at least `e^(−1)`, while the Gaussian law of
+  variance `1` gives it mass `0`.
 
-*Needs:* 3.4; 2.2 (API); Mathlib `MeasureTheory.TendstoInDistribution.of_tendsto_charFun`,
+*Needs:* 3.4; 2.2; Mathlib `MeasureTheory.TendstoInDistribution.of_tendsto_charFun`,
 `ProbabilityTheory.charFun_gaussianReal`.
 
 ### Examples
 
-`f = cos(ξ·)` with the symmetric start; `f(y) = y²` with `σ = 1`; the scaling `a_m = m`,
-`c_m = m^(1/2)`, with limit the standard Gaussian law of variance `t`.
+`f = cos(ξ·)` with the symmetric start; `f(y) = y²` with `σ = 1`; the scaling `a_m = m + 1`,
+`c_m = (m + 1)^(1/2)`, with limit the centred Gaussian law of variance `t`.
 
 ### Dependencies
 
-Layer 2; Mathlib's dominated differentiation, the fundamental theorem of calculus, uniqueness
-for ordinary differential equations, characteristic functions and Lévy's continuity theorem.
+Layer 2; Tau Ceti's exponential renewals (3.3); Mathlib's dominated differentiation, the
+fundamental theorem of calculus, uniqueness for ordinary differential equations, characteristic
+functions and Lévy's continuity theorem.
 
 ## Scope and ownership
 
@@ -481,10 +505,15 @@ telegraph processes in several dimensions.
 - `TauCeti.Probability.arrival`, `TauCeti.Probability.arrival_add`,
   `TauCeti.Probability.measurable_arrival` (`TauCeti/Probability/Renewal/Basic.lean`).
 - `TauCeti.Probability.ae_tendsto_arrival_atTop_of_expMeasure`,
-  `TauCeti.Probability.measureReal_renewalCountNat_eq_of_expMeasure`
-  (`TauCeti/Probability/Renewal/Exponential.lean`): for measurable independent increments with
-  law `expMeasure r`, the arrivals tend to infinity almost surely and the count at time `t` is
-  `n` with probability `e^(−rt)(rt)^n/n!`.
+  `TauCeti.Probability.measureReal_renewalCountNat_eq_of_expMeasure`,
+  `TauCeti.Probability.hasLaw_arrival_gammaMeasure`
+  (`TauCeti/Probability/Renewal/Exponential/Basic.lean`): for independent increments with law
+  `expMeasure r`, the arrivals tend to infinity almost surely, the count at time `t` is `n` with
+  probability `e^(−rt)(rt)^n/n!`, and for `n ≠ 0` the `n`-th arrival has the law
+  `ProbabilityTheory.gammaMeasure n r`.
+- `TauCeti.Probability.ae_pos_of_hasLaw_expMeasure`
+  (`TauCeti/Probability/Distributions/Exponential/Basic.lean`): a random variable with law
+  `expMeasure r` is almost surely positive.
 
 ### From TauCetiRoadmap.ContinuousTimeMarkovChains
 
