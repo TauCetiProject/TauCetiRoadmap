@@ -7,13 +7,15 @@ import Mathlib
 `README.md`. The statements here suggest Lean forms for particular milestones; discharging
 all of them finishes neither a layer nor the roadmap.
 
-The stated results are the abelian heart theorem (§2.1), the finite-length splitting lemma
-underlying the perverse weight filtration (§5.4), and the similitude signs and graded
+The stated results are the finite-length splitting lemma
+underlying the perverse weight filtration (§5.4) and the similitude signs and graded
 Frobenius reciprocity of §§8.1–8.2. The latter include generalized-eigenspace
 multiplicities, reciprocal polynomials, the middle-degree signs and the global determinant
 relation, without semisimplicity. The self-injectivity and finite-module biduality of §0.1
-are proved in the pinned Tau Ceti (`Module.Injective.quotient_self`,
-`Module.IsReflexive.of_injective_of_finite`) and are not restated here.
+and the abelian heart theorem of §2.1 are proved in the pinned Tau Ceti
+(`Module.Injective.quotient_self`, `Module.IsReflexive.of_injective_of_finite`,
+`CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`) and are not
+restated here.
 
 The geometric headlines require objects absent at the pins: bounded constructible étale
 coefficient categories and their six operations for Verdier/Poincaré duality and flat
@@ -40,14 +42,6 @@ open CategoryTheory Limits Pretriangulated Triangulated
 universe u v
 
 namespace TauCetiRoadmap.EtaleDualityAndPerverseSheaves
-
-/-- The heart of a t-structure on a triangulated category admits an abelian structure.
-No boundedness or nondegeneracy of the t-structure is assumed. -/
-theorem heart_abelian {C : Type*} [Category C] [Preadditive C] [HasZeroObject C]
-    [HasShift C ℤ] [∀ n : ℤ, (shiftFunctor C n).Additive]
-    [Pretriangulated C] [IsTriangulated C] (t : TStructure C) :
-    Nonempty (Abelian t.heart.FullSubcategory) := by
-  sorry
 
 section SplittingLemma
 variable {C : Type u} [Category.{v} C] [Abelian C]

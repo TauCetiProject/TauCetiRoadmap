@@ -18,7 +18,7 @@ Layer 0 holds the duality theorem, Layers 5 to 8 the other results above. Layer 
 
 Layer 0 extends finite-level duality and traces, and Layer 1 builds the higher cycle theory. Layer 2 supplies abstract hearts and the detailed perverse calculus. Layer 3 treats normalized ramified coefficients and comparison maps before Layer 4 applies them to stronger Lefschetz and blow-up statements. Layer 5 adds perverse weights and decomposition, using the imported Weil II theory. Layers 6 and 7 construct trace classes and identify local terms by contraction or normal cones; §7.6 computes Lefschetz numbers of finite-order automorphisms on compactly supported cohomology. Layer 8 isolates the linear algebra exported to functional equations. In each subsection, the named API records the intended interface, and the Checks distinguish the definition from plausible incorrect alternatives. `Suggested.lean` records only signatures expressible using the pinned carriers; the geometric and enhanced constructions remain targets of this README.
 
-`Suggested.lean` states the theorems on abelian hearts, finite-length splitting, signs of similitudes and graded Frobenius reciprocity expressible using the pinned carriers.
+`Suggested.lean` states the theorems on finite-length splitting, signs of similitudes and graded Frobenius reciprocity expressible using the pinned carriers.
 
 ## Conventions
 
@@ -1269,7 +1269,9 @@ Work with the following additional hypotheses. `C` pretriangulated with the octa
 (no boundedness or nondegeneracy is needed). The abelian structure is the one supplied by Mathlib's
 AbelianSubcategory criterion; the theorem is that its two hypotheses hold for the heart.
 
-Name the resulting statement heartAbelianSubcategory; `heart_abelian` in `Suggested.lean` states existence of the abelian structure.
+Name the resulting statement heartAbelianSubcategory.
+
+*In Tau Ceti:* `CategoryTheory.Triangulated.TStructure.heartAbelian`, `CategoryTheory.Triangulated.TStructure.instAbelianHeartFullSubcategory`; (i) `CategoryTheory.Triangulated.TStructure.eq_zero_of_hom_ιHeart_obj_shift_neg`; (ii) `CategoryTheory.Triangulated.TStructure.shortExact_iff_exists_distTriang`, `CategoryTheory.Triangulated.TStructure.mor₃_eq_of_distTriang`; (iii) `CategoryTheory.Triangulated.TStructure.instIsTriangulatedClosed₂Heart_tauCeti`; (iv) `CategoryTheory.Triangulated.TStructure.nonempty_ιHeart_obj_cokernel_iso`, `CategoryTheory.Triangulated.TStructure.nonempty_shift_ιHeart_obj_kernel_iso`.
 
 A proof proceeds as follows.
 
@@ -7861,7 +7863,7 @@ The named suppliers below are the existing TauCetiRoadmap documents, with versio
 
 ### From Mathlib and Tau Ceti
 
-Use Mathlib at `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and Tau Ceti at `2fd255d997f47c0b5d834ee416c7015d55444ce5`. `CategoryTheory.Triangulated.TStructure` supplies the predicates `le`, `ge`, `heart`, `bounded`, the `Heart` inclusion class, and the functors `truncLE` and `truncGE`. `TStructure.heart` is the intersection of the two degree-zero object properties. Mathlib's [t-exactness classes](https://github.com/leanprover-community/mathlib4/blob/1b1ccf4b088b32fa3f23f2de1127433254a81e1e/Mathlib/CategoryTheory/Triangulated/TStructure/TExact.lean) `CategoryTheory.Functor.RightTExact`, `LeftTExact` and `TExact` supply preservation in every degree, with `RightTExact.mk` and `LeftTExact.mk` as degree-zero constructors; their functors carry `CommShift ℤ` and `IsTriangulated`. `Triangulated.AbelianSubcategory.abelian` supplies the admissible-subcategory criterion used to prove the heart theorem in Layer 2. `DerivedCategory.TStructure.t` and `DerivedCategory.homologyFunctor` supply the ordinary derived-category comparison. Ordinary category theory supplies adjunctions, images, kernels, full subcategories and finite biproducts.
+Use Mathlib at `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52` and Tau Ceti at `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. `CategoryTheory.Triangulated.TStructure` supplies the predicates `le`, `ge`, `heart`, `bounded`, the `Heart` inclusion class, and the functors `truncLE` and `truncGE`. `TStructure.heart` is the intersection of the two degree-zero object properties. Mathlib's [t-exactness classes](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/CategoryTheory/Triangulated/TStructure/TExact.lean) `CategoryTheory.Functor.RightTExact`, `LeftTExact` and `TExact` supply preservation in every degree, with `RightTExact.mk` and `LeftTExact.mk` as degree-zero constructors; their functors carry `CommShift ℤ` and `IsTriangulated`. `Triangulated.AbelianSubcategory.abelian` supplies the admissible-subcategory criterion used to prove the heart theorem in Layer 2. `DerivedCategory.TStructure.t` and `DerivedCategory.homologyFunctor` supply the ordinary derived-category comparison. Ordinary category theory supplies adjunctions, images, kernels, full subcategories and finite biproducts.
 
 Scheme morphisms, fibre products, ideal sheaves and locally finite algebraic cycles use the native Mathlib carriers. `AlgebraicGeometry.AlgebraicCycle` alone does not provide Chow groups or a cycle class. Likewise `Scheme.ellAdicSheaf` is an underived sheaf construction, rather than the normalized constructible category used here. Module duals, perfect bilinear pairings, kernels and ranges, determinants, characteristic polynomials and generalized eigenspaces are the linear-algebra inputs. The existing transpose/inverse characteristic-polynomial identities and dual-map determinant are used in Layer 8. Section 7.6 uses `linearIndepOn_isGroupLikeElem` (group-like elements of a torsion-free coalgebra over a domain are linearly independent) and `Module.Flat.torsion_eq_bot` (a flat module has no torsion).
 
