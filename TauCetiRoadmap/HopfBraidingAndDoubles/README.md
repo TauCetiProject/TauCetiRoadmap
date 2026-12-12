@@ -252,7 +252,8 @@ G, including the trivial group. Use the specified standard presentation
 `S(e(x,g))=e(g⁻¹x⁻¹g,g⁻¹)`.
 
 Write `d_x=e(x,1)` and `t_g=Σ_x e(x,g)`. Compare this actual Hopf algebra
-with §3.1's EGNO presentation, whose function factor is `Fun(G,k)^cop`:
+with §3.1's EGNO presentation, whose function factor is `Fun(G,k)^cop`
+and whose basis is `e_E(x,g)=δ_x·g` in `H ⊗ H*cop`:
 prove the Hopf isomorphism `J(e_E(x,g))=e(x⁻¹,g)`. Inversion is equivariant
 for conjugation and reverses the function coproduct. With
 `R=Σ_x d_x⊗t_x`, prove
@@ -261,8 +262,8 @@ for conjugation and reverses the function coproduct. With
 
 Thus the centre-inversion comparison, rather than an unchanged R-matrix,
 identifies the standard left-left Yetter–Drinfeld braiding
-`v_x⊗w↦x·w⊗v_x`. Source: [EGNO] Proposition8.3.8 and Example8.3.9,
-printedp199; the basis and inverse comparisons here are derived targets.
+`v_x⊗w↦x·w⊗v_x`. Source: [EGNO] Proposition 8.3.8 and Example 8.3.9,
+printed p. 199; the basis and inverse comparisons here are derived targets.
 
 Use the actual dual basis `e*(a,b)` for the finite linear dual. Establish
 the following two tensor expansions and Drinfeld-map identities with the
@@ -281,17 +282,19 @@ The calculation uses no division by |G| and no semisimplicity hypothesis.
 
 For the same R, identify `u=Σ_x d_x t_(x⁻¹)`, `v=u` and
 `v⁻¹=Σ_x d_x t_x`; verify centrality, `S(u)=u` and the ribbon coproduct,
-not merely `S²=id`. The pivot is1 and the twist acts by x on an x-graded
+not merely `S²=id`. The pivot is 1 and the twist acts by x on an x-graded
 vector. For `R_rev`, identify `u_rev=v_rev=u⁻¹`, with reversed twist u.
 Compare these choices through J and §3.1's centre inversion. No fusion
 conclusion is made when char(k) divides |G|, and this group-double example
 does not assert ribbon existence for every finite Hopf double.
 
-**Acceptance:** Construct the actual factor/basis/dual-basis maps, the Hopf
+Construct the actual factor/basis/dual-basis maps, the Hopf
 comparison J, both Q expansions and both inverse permutations; prove the
 same-carrier R, braiding, pivot and twist comparisons. Reuse §0.2's finite
-dual and §1–3's existing dictionaries. These are implementation targets;
-no new native proof qualification is claimed by the explicit formulas.
+dual and §1–3's existing dictionaries.
+*Needs:* §0.2 for the finite dual, §3.1 for the double/centre dictionary,
+HopfologicalAlgebra Layers 1–3 and QuantumGroups §8.5 for Hopf-module
+carriers, tensor products and duals.
 
 ## Finite-group simples and exact CGR modular matrices
 
@@ -306,17 +309,41 @@ y=g⁻¹xg and c=t_x⁻¹g t_y∈C_G(a). Prove the unital algebra isomorphism
 with basis map `e(x,g)↦E_(x,y)⊗c` and inverse
 `E_(x,y)⊗c↦e(x,t_x c t_y⁻¹)`. Check both inverses, identities and
 multiplication: the nonzero product has y=x′ and centralizer coordinate cc′.
-Generic group algebra and matrix Morita results retain their suppliers.
+For each nonempty conjugacy class K_a, consume Mathlib's actual
+`ModuleCat.matrixEquivalence`, with functor `ModuleCat.toMatrixModCat`,
+inverse `MatrixModCat.toModuleCat` and its proved unit/counit. Its linear
+Morita refinement is `moritaEquivalenceMatrix`, also summarized by
+NoncommutativeFlatness §0.10. Prove the restriction to finite-dimensional
+k-modules for `Mat_(K_a)(k[C_G(a)])` and identify the supplied diagonal
+idempotent/column maps with this double's particular block coordinates.
+The generic matrix equivalence is reused; its identification with the
+induced graded simple modules is the target here.
 
 Now take k=ℂ. Maschke and the complete irreducible centralizer-module
 decompositions give every simple as
 `V_(a,ρ)=ℂ[G]⊗_(ℂ[C_G(a)])W_ρ`, graded by `|g⊗w|=gag⁻¹` with left G action.
 Prove the balanced relations preserve this grading and the D_std action is
-projection to x after h for e(x,h). Compare this SAME module with the block
+projection to x after h for e(x,h). Compare this same module with the block
 Morita construction. All finite modules are semisimple, the vacuum is
 (1,trivial), `dim V_(a,ρ)=|K_a|dimρ`, and `Σ_i(dim V_i)²=|G|²`.
 Transport representatives and characters by explicit conjugation maps.
-Completeness is a theorem about these module equivalences.
+Completeness is a theorem about these module equivalences. For every finite
+centralizer C over ℂ, prove here that its irreducible characters form a basis
+of the complex class functions on C, and hence `|Irr(C)|=|ConjClasses(C)|`.
+Use Maschke, Schur orthogonality and the regular-module decomposition;
+orthogonality alone proves independence, not spanning.
+*Needs:* Mathlib `MonoidAlgebra`, `IsSemisimpleModule k[G] V` in
+`RepresentationTheory/Maschke.lean`, `Representation.ind` in
+`RepresentationTheory/Induced.lean`, and `FDRep.char_orthonormal` in
+`RepresentationTheory/Character.lean`; NoncommutativeFlatness §0.10 for
+matrix Morita and FiniteTensorAndExactModuleCategories §0.1 for the
+finite-linear restriction of progenerator equivalences. The particular
+matrix equivalence and character-count comparison are targets here.
+Mathlib's induced carrier is the diagonal coinvariant construction, with
+H-action `[h⊗w]↦[hg⁻¹⊗w]`. Prove the exact comparison with the left tensor
+model used here by `[h⊗w]↦h⁻¹⊗w`: its diagonal relation maps to the balanced
+relation, and its action maps to left multiplication by g. This inversion
+adapter is needed before identifying the graded simple modules.
 
 ### CGR S/T and the finite function carrier
 
@@ -327,8 +354,8 @@ For i=(a,χ), j=(b,ψ), set
 
 `T_ij=[i=j]χ(a)/χ(1)`.
 
-These are [CGR] equations2.12 and2.14, with TWO conjugates on S and positive
-χ(a) on T. Prove the equivalent commuting-conjugacy-pair sum2.13 and all
+These are [CGR] equations (2.12) and (2.14), with two conjugates on S and positive
+χ(a) on T. Prove the equivalent commuting-conjugacy-pair sum (2.13) and all
 transport independence. The positive first row has `S_0i=dim V_i/|G|` and
 `S_00=1/|G|`; T_00=1 is fixed. No additional third-root scalar is included.
 
@@ -336,13 +363,13 @@ Let Comm(G) be the commuting pairs and H the simultaneous-conjugation-
 invariant complex functions on this finite set. Define
 `F_(a,χ)(x,y)=[x∈K_a]χ(t_x⁻¹y t_x)`. Identify V_i[x] with W_ρ by
 w↦t_x⊗w; for xy=yx, y acts there by ρ(t_x⁻¹y t_x). Prove
-`F_i(x,y)=Tr(y|V_i[x])` on the SAME induced module, with zero fibers
+`F_i(x,y)=Tr(y|V_i[x])` on the same induced module, with zero fibers
 outside K_a. All subsequent S/T and monodromy comparisons use this
 actual graded-character identity. Centralizer character orthogonality
 gives an orthonormal basis for `(1/|G|)Σ_Comm F·conjK`, F,K∈H; fiber restriction
 proves completeness. Orbit-indicator functions give a second basis.
 
-The actual operators `σF(x,y)=F(y,x⁻¹)` and `τF(x,y)=F(x,xy)` have EXACTLY
+The actual operators `σF(x,y)=F(y,x⁻¹)` and `τF(x,y)=F(x,xy)` have exactly
 the displayed S and T in the character basis. Prove their coefficient
 identities, S symmetry by reindexing g↦g⁻¹, and unitarity from the pair
 permutations. For `A=[[r,s],[t,u]]∈SL₂(ℤ)`, use
@@ -350,7 +377,7 @@ permutations. For `A=[[r,s],[t,u]]∈SL₂(ℤ)`, use
 conjugation equivariance. Pullback is the specified linear representation.
 Thus `S⁴=1`, `(ST)³=S²`, and S² is `(a,χ)↦(a⁻¹,χ*)` followed by the
 representative transport. F_i are finite-set functions; analytic character
-realization is a separate theorem. Source: [CGR] printed19, equation3.17.
+realization is a separate theorem. Source: [CGR] printed p. 19, equation (3.17).
 
 For m=exp(G)≥1, all matrix entries lie in ℚ(ζ_m), with conjugation
 ζ_m↦ζ_m⁻¹. Prove the representation factors through SL₂(ℤ/mℤ), since
@@ -358,22 +385,25 @@ p_A depends only on residues of its entries. Prove ord(T)=m: Schur gives
 T^m=1, while T^n=1 on all labels implies a^n=1 using each centralizer's
 faithful regular module and complete irreducible decomposition. Include
 trivial G and m=1. The fixed-group rank is `Σ_a|Irr(C_G(a))|`.
-Exact finite linear/cyclotomic certificates consume these SAME matrices
-and basis maps; complete character tables need their completeness proof.
 The field assertion concerns entries, independently of representation
-carrier descent. Sources: [CGR] Proposition1(b), printed10; its untwisted
-congruence statement in conclusion printed35 and the finite pair model.
+carrier descent. Sources: [CGR] Proposition 1(b), printed p. 10; its untwisted
+congruence statement in conclusion, printed p. 35 and the finite pair model.
+*Needs:* the preceding actual centralizer-induced modules, character basis
+and character-count comparison; Mathlib `FDRep.char_orthonormal`, finite
+function spaces, matrix change of basis and integer powers of commuting
+group elements. The cyclotomic-entry and exact-exponent comparisons are
+proved on these same modules and pair functions.
 
 ### Same-carrier trace, twist and fusion comparison
 
-Use the existing R, pivot1 and twist x on grade x. For the actual
+Use the existing R, pivot 1 and twist x on grade x. For the actual
 monodromy `M_ij=c_(j,i)c_(i,j)`, only commuting grade pairs contribute to
 its trace; the action on `V_i[x]⊗V_j[y]` is y on the first factor and x on
 the second. Prove
 
 `S_CGR(i,j)=Tr(M_ij⁻¹)/|G|=conj(Tr(M_ij))/|G|`,
 
-and identify T_CGR with the scalar of the SAME twist. Inverse monodromy
+and identify T_CGR with the scalar of the same twist. Inverse monodromy
 on its fixed grade pairs uses y⁻¹ and x⁻¹. This requires actual graded
 trace and centralizer-character transport, not equality of dimensions.
 The positive normalized double trace is generally different from CGR S:
@@ -387,21 +417,26 @@ For the same tensor product put
 `X_c=⊕_(xy=c)V_i[x]⊗V_j[y]`, a C_G(c)-module. Prove the simple tensor
 multiplicity is `dim Hom_(C_G(c))(W_ρ,X_c)∈ℕ`. Identify it with the CGR
 Verlinde sum using finite character orthogonality or the generic categorical
-Verlinde theorem AFTER the exact S conjugation/normalization adapter.
+Verlinde theorem after the exact S conjugation/normalization adapter.
 Matrix S/T relations alone do not prove this nonnegativity. Source: [CGR]
-equation2.15 and its cited multiplicity interpretation; generic fusion
-and Verlinde constructions retain their existing owners.
+equation (2.15) and its cited multiplicity interpretation; generic fusion
+and Verlinde constructions are supplied by BraidedFusionAndModularData
+§§1.1, 2.1–2.2, with their modular-category hypotheses. Apply them only
+after the displayed inverse-monodromy comparison.
 
-**Acceptance and order:** existing double basis and matrix/group-algebra
+The dependency order is: existing double basis and matrix/group-algebra
 suppliers → actual complete simple modules → complete finite function
 basis → S/T, exponent and trace comparison → fusion/Verlinde comparison.
 The generic equivariantization stabilizer theorem stays with
-TensorGroupActionsAndEquivariantization1.2; this block construction does
-not depend back on its downstream Hopf-action section. The scope is the
-finite-group double example. These are explicit native implementation
-and connecting-proof targets; native remains UNRUN.
+TensorGroupActionsAndEquivariantization §1.2. The scope is the finite-group
+double example.
+*Needs:* the preceding induced modules and finite function basis, §1's
+R/ribbon dictionary and §3's double/centre comparison;
+BraidedFusionAndModularData §§1.1, 2.1–2.2 for categorical fusion/Verlinde;
+TensorGroupActionsAndEquivariantization §1.2 only for its generic stabilizer
+comparison. None of those generic statements is reconstructed here.
 
-### Effective rank bound and complete finite-group enumeration
+### Effective rank bound and finiteness of the finite-group family
 
 For this untwisted finite-group family put
 `r(G)=Σ_[a]|Irr(C_G(a))|` and `k(G)=|ConjClasses(G)|`.
@@ -418,45 +453,40 @@ is `Σ_i 1/d_i=1`. For `P_j=∏_(i<j)d_i` and
 Include k=1/trivial G; r≥1 excludes R=0. This coarse directly derived
 bound proves finiteness, without asserting a feasible exhaustive runtime.
 
-Enumerate multiplication and inverse tables on Fin n, with identity0,
-for every `1≤n≤B_R`. Prove finite associativity, two-sided unit and
-inverse checks construct an actual group; conversely every finite G
-with r(G)≤R transports to an accepted table by a bijection sending1 to0.
-The exact rank filter consumes complete centralizer irreducibles, or
-centralizer conjugacy-class counts with the proved character-count
-adapter. Both directions of this filter and bounded-domain coverage are
-required. Construct the SAME induced modules and CGR matrices above
-from each accepted table; a separately supplied matrix does not suffice.
+For every integer R≥1, prove that the isomorphism classes of finite groups
+G satisfying `r(G)≤R` form a finite set. More precisely, there is a finite
+family of pairwise nonisomorphic finite groups, each of order at most B_R,
+such that every such G is isomorphic to exactly one member. Finiteness
+follows from the order bound and finiteness of group structures on a fixed
+finite set. The theorem includes the trivial group and does not assert a
+practical enumeration algorithm.
 
-Group-isomorphism deduplication must transport centralizers, irreducible
-characters and labels, preserving both S and T. Prove the quotient still
-covers every group in the declared family. Different groups can have
-coincident modular data: no converse from matrix equality to group
-isomorphism is assumed. A further matrix-data quotient needs its own
-relabeling witnesses and coverage theorem; keeping all group representatives
-is also valid. Reducible representations and repeated eigenvalues do not
-replace the complete simple-label rank.
+For every group isomorphism `f:G≃*H`, construct its bijection on conjugacy
+classes and the induced centralizer isomorphisms; transport irreducible
+characters by pullback. Prove that the resulting label bijection preserves
+r and both displayed CGR S and T matrices. Equal modular matrices do not
+in general imply isomorphic groups. The rank uses all simple labels,
+including those with coincident twist eigenvalues.
 
-[CGR] printed12–14 equation2.25 and Theorem2 give a sharper public
-small-rank result: precisely33 finite groups have at most50 primaries.
-Its proof uses the low-class-number group tables in [CGR, reference35];
-the ≤50 case reduces to k(G)≤9, and the discussion permits ≤77 primaries
-from the class-number<13 tables. A formal replay must supply the actual
-33 groups, their complete centralizers and ranks, the class-number reduction
-and the external-table completeness proof. The statement that S determines
-G in that list remains restricted to r≤50. Source citation is not a
-native certification of the table or of either completeness theorem.
+[CGR] Theorem 2, printed pp. 12–14 with equation (2.25), states that there
+are exactly 33 isomorphism classes with at most 50 primaries; the list is
+specified there, and the discussion following the theorem asserts that
+S distinguishes the groups in that list. State the corresponding restricted
+classification and S-distinguishing theorems, using that explicit list.
+Their proof requires the low-class-number reduction and completeness
+results cited in [CGR, reference 35]; the coarse order bound alone does not
+prove the 33-item classification. In the printed list, the dihedral group
+of order 18 has 44 primaries, by `(m²+7)/2` at m=9, and `Z₂×S₃` has 32,
+by `r(Z₂)r(S₃)=4·8`; the source prints 43 and 44 respectively.
 
-**Acceptance and ownership:** class equation → effective order bound →
-bounded-table coverage and exact rank filter → SAME complete labels and
-matrices → optional isomorphism/data quotients. Reuse generic finite-group,
-conjugacy/character and exact cyclotomic checker suppliers; this roadmap
-owns only the finite-double adapters. External enumeration can propose
-compressed certificates, but the payload must be represented in Lean and
-accepted through a kernel-checked soundness theorem. Full-domain coverage
-requires its separate proof; no automatic external-file reading or native
-computation is assumed. These targets remain UNRUN and do not classify
-arbitrary modular data or provide analytic character realization.
+*Needs:* Mathlib `sum_conjClasses_card_eq_card` in
+`GroupTheory/ClassEquation.lean`, conjugacy classes and the
+orbit–centralizer cardinality formula; the preceding complete centralizer
+character basis and character-count comparison; finite-type group-structure
+and isomorphism transport. The order-bound derivation, finite-family theorem
+and same-label S/T transport belong here. The restricted CGR classification
+requires its stated additional group-classification inputs. These results
+concern untwisted finite-group doubles.
 
 ## Scope and ownership
 
@@ -524,6 +554,29 @@ the R-form and coquasitriangular/braided reconstruction dictionary;
 §1.3 here adds only the finite-dual and left/right-coaction adapters.
 This supplier does not depend on Layer 3 here.
 
+### Finite-group double supplier refinements
+
+Mathlib's `GroupTheory/ClassEquation.lean` supplies
+`sum_conjClasses_card_eq_card`; the orbit–centralizer formula gives the
+reciprocal-centralizer class equation used in the rank bound.
+`RepresentationTheory/Maschke.lean` supplies semisimplicity when the group
+order is nonzero in k; `RepresentationTheory/Character.lean` supplies
+`FDRep.char_orthonormal` under its algebraically closed, nonmodular
+hypotheses; `RepresentationTheory/Induced.lean` supplies `Representation.ind`.
+The left graded induction comparison, character spanning/count and
+particular matrix-module equivalences remain finite-double targets here.
+
+NoncommutativeFlatness §0.10 supplies `IsMoritaEquivalent.matrix` and
+ordinary Morita comparisons. Mathlib `RingTheory/Morita/Matrix.lean`
+already proves `ModuleCat.matrixEquivalence` and `moritaEquivalenceMatrix`,
+including their diagonal-idempotent/column maps and unit/counit. FiniteTensorAndExactModuleCategories §0.1
+supplies finite-linear progenerator refinements; the selected full diagonal
+idempotent and column-module maps are specified above.
+BraidedFusionAndModularData §§1.1, 2.1–2.2 supply categorical fusion and
+Verlinde under their hypotheses. TensorGroupActionsAndEquivariantization
+§1.2 supplies the generic stabilizer-cocycle classification; the explicit
+double-block construction does not rely on an additional Hopf-action section.
+
 ## References
 
 - [EGNO] P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik, *Tensor Categories*,
@@ -539,8 +592,8 @@ This supplier does not depend on Layer 3 here.
 
 - [CGR] A. Coste, T. Gannon and P. Ruelle, *Finite Group Modular Data*,
   [hep-th/0001158v2](https://arxiv.org/abs/hep-th/0001158v2),
-  18 February 2000, §2.2 printed7–10 (equations2.12–2.19),
-  printed12–14 (equation2.25, Theorem2 and its group-table dependencies),
-  printed19 (equation3.17 and the finite pair model), and conclusion
-  printed35 for the untwisted congruence statement. The explicit block,
+  18 February 2000, §2.2 printed pp. 7–10 (equations (2.12)–(2.19)),
+  printed pp. 12–14 (equation (2.25), Theorem 2 and its group-table dependencies),
+  printed p. 19 (equation (3.17) and the finite pair model), and conclusion
+  printed p. 35 for the untwisted congruence statement. The explicit block,
   basis, trace and conductor comparisons above are derived targets.
