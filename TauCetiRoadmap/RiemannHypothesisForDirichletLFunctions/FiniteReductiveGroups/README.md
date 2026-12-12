@@ -1555,7 +1555,7 @@ For `G = GL_n` over a prime field `𝔽_p`: every irreducible character of `GL_n
 product `σ_1 × ⋯ × σ_r` of cuspidal characters, and two such products whose lists are not permutations of each other are
 orthogonal (both stated in 1.2); a product of pairwise distinct cuspidal characters has norm one (4.7 (c)). So the
 Harish-Chandra series of the products of cuspidal characters partition the irreducible characters of `GL_n(𝔽_p)`. Over
-every finite field `𝔽_q`, every irreducible character of `GL_n(𝔽_q)` has exactly one label (5.7).
+every finite field `𝔽_q`, every irreducible character of `GL_n(𝔽_q)` has exactly one label (5.2).
 
 The general statement, for every `G^F` — pairs `(T, θ)`, `(T′, θ′)` are **geometrically conjugate** if some `g ∈ G` with
 `gTg⁻¹ = T′` satisfies `θ′∘N_{F^m/F}∘ad(g) = θ∘N_{F^m/F}` on `T^{F^m}` for some `m` with `g ∈ G^{F^m}`, `N_{F^m/F}` the norm
@@ -1570,7 +1570,7 @@ two cuspidal pairs are conjugate exactly when their lists are permutations of ea
 to permutation, and each cuspidal character in it is a `σ_θ` with the Frobenius orbit of `θ` unique
 (DeligneLusztigTheory §§2.7, 2.4).
 
-*Needs:* 1.2, 4.7 (c), 5.7; ReductiveGroups §7h.2; DeligneLusztigTheory §§2.4, 2.7.
+*Needs:* 1.2, 4.7 (c), 5.2 (the definition of the label); ReductiveGroups §7h.2; DeligneLusztigTheory §§2.4, 2.7.
 
 ### 4.9 Cuspidality
 
@@ -1696,9 +1696,9 @@ For `GL₂`, `R_{T₁}^G(1) = 1 + St` and `R_{T_s}^G(1) = 1 − St`, of degree `
 
 ### Dependencies
 
-Layers 0–3, with 5.1 and 5.7. From Layer 5, 4.4, 4.5, 4.7 and 4.9 use the wider form of 5.1 (the Coxeter torus
+Layers 0–3, with 5.1 and 5.2. From Layer 5, 4.4, 4.5, 4.7 and 4.9 use the wider form of 5.1 (the Coxeter torus
 `T_{(n)}`, its normaliser and the absence of a proper rational Levi subgroup containing it), whose route uses nothing of
-Layer 4, and 4.8 uses the definition of a label (5.2), which rests through 5.2 on 4.2–4.4, 4.7 and 4.9 and not on 4.8; so
+Layer 4, and 4.8 uses the definition of a label (5.2), which rests on 4.2–4.4, 4.7 and 4.9 and not on 4.8; so
 item by item the dependencies between the two layers are acyclic. ReductiveGroups Layers 7, 7a, 7b, 7c, 7d, 7C and 9E, with §7a.3 (4.1) and §§7h.2, 7i.2, 7i.3 (4.8, 4.11); DeligneLusztigTheory Layer 1 (4.1–4.11) and §§2.2, 2.4, 2.5, 2.7–2.9 (4.4, 4.5, 4.7–4.11); RepresentationTheory/CharacterTheory Layer 3; EtaleCohomologyFoundations §F.2.5a and EtaleDualityAndPerverseSheaves §7.6 (4.1, 4.2).
 
 ## Layer 5: Green's theory of `GL_n(𝔽_q)`
@@ -2714,7 +2714,7 @@ Layers 1 and 5; ReductiveGroups §§7h.1, 7h.2 and DeligneLusztigTheory §2.9 (6
   Gelfand–Graev multiplicity one (2.1, 2.2), derivatives (2.4), the Gelfand–Graev kernel bound (2.5), degenerate
   Gelfand–Graev representations and the Harish-Chandra restriction of `Γ_n` (2.6), the Bessel-type decomposition and
   inequality at the level of the type primes (2.7), the multiplicities of the level in Harish-Chandra induced cuspidal
-  representations (2.8), the cuspidal characters and their values (5.2), Green's parametrisation (5.5), labels (5.2),
+  representations (2.8), the cuspidal characters and their values (5.2), Green's parametrisation (5.5), labels and their idempotents (5.2, 5.7),
   weights, degenerate Gelfand–Graev multiplicities and Bessel-type shares (5.8), depth-zero supercuspidal representations
   and their parametrisation (6.1, 6.2), labels of depth-zero representations (6.3), representations of depth zero up
   to twist (6.4) and the local type statement (6.5); the tame labelled form of the Conventions.
