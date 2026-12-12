@@ -1244,7 +1244,7 @@ It leaves to other roadmaps:
   ComplexKahlerGeometry;
 - lattices in locally compact groups (discrete subgroups with a fundamental domain of finite Haar
   measure), arithmetic subgroups, and arithmetic lattices in a real Lie group with their
-  independence of choices: AdelicAlgebraicGroups (AA.2.2–AA.2.3 and §3.4, "Arithmetic lattices in
+  independence of choices: AdelicAlgebraicGroups (§§2.2–2.3 and §3.4, "Arithmetic lattices in
   a real Lie group"); §5.6 states its covolume results for an arbitrary discrete subgroup;
 - the restricted root system of a group carrying LieGroups Layer 9's `IwasawaData` (its root
   space decomposition, the reflections realized in `N_K(𝔞)`, the root chambers and the carrying of

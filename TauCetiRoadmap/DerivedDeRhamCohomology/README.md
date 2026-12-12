@@ -537,8 +537,10 @@ compatible reductions, does not suffice.
 
 [StacksMA], §15.99, Lemmas 15.99.1–15.99.4; Tags 0CQF, 09AV, 0CQG, 09AW, pp.287–288.
 
-*Needs:* DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The
-Milnor sequence for towers of complexes*; DerivedModuleAlgebra §1.2 Derived ideal completeness;
+*Needs:* DerivedModuleAlgebra §1.1 Derived limits of towers; Tau Ceti's module towers / *The
+Milnor sequence for towers of complexes* (`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`); DerivedModuleAlgebra §1.2 Derived ideal completeness;
 DerivedModuleAlgebra §0.2 Derived tensor products on module derived categories; DerivedModuleAlgebra
 §1.E.1 `perfectInverseSystemEffectivity` (perfect-system owner and compatible reductions);
 [StacksMA] Lemmas 15.99.1–15.99.4 for nilpotent lifting, derived completeness and the
@@ -610,7 +612,10 @@ Classical separatedness alone does not imply this completeness.
 pp.233–234.
 
 *Needs:* Layer 1: Filtered derived categories; DerivedModuleAlgebra §1.1 Derived limits of towers;
-DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of complexes*.
+Tau Ceti's module towers / *The Milnor sequence for towers of complexes*
+(`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`).
 
 Lean: `DerivedDeRham.filteredCompletion`.
 
@@ -784,8 +789,10 @@ inverse limit.
 
 [BMS19], Lemma 3.3 and proof, pp.217–218.
 
-*Needs:* DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The
-Milnor sequence for towers of complexes*; Mathlib `DerivedCategory` t-structures.
+*Needs:* DerivedModuleAlgebra §1.1 Derived limits of towers; Tau Ceti's module towers / *The
+Milnor sequence for towers of complexes* (`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`); Mathlib `DerivedCategory` t-structures.
 
 Lean: `DerivedDeRham.weakPostnikovTowers`.
 
@@ -806,7 +813,10 @@ vanishing lim¹*.
 
 *Needs:* DerivedModuleAlgebra §1.3 The derived completion reflector; Layer 1: Completion of a
 filtered object; Layer 1: Completed filtered tensor products; DerivedModuleAlgebra §1.1 Derived
-limits of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of complexes*.
+limits of towers; Tau Ceti's module towers / *The Milnor sequence for towers of complexes*
+(`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`).
 
 Lean: `DerivedDeRham.completionExchanges`.
 
@@ -3467,8 +3477,10 @@ p-completion are different operations.
 
 *Needs:* §2.22 (*De Rham cohomology from polynomial resolutions*); §2.24 (*Hodge graded pieces of
 derived de Rham*); §1.15 (*Completion of a filtered object*); §1.17 (*Completed filtered tensor
-products*); DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The
-Milnor sequence for towers of complexes*; DGAInfinity Layer 1 (strict DG models and morphisms).
+products*); DerivedModuleAlgebra §1.1 Derived limits of towers; Tau Ceti's module towers / *The
+Milnor sequence for towers of complexes* (`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`); DGAInfinity Layer 1 (strict DG models and morphisms).
 
 Prove the following named laws.
 
@@ -3507,7 +3519,10 @@ E.4, p.233.
 *Needs:* §2.22 (*De Rham cohomology from polynomial resolutions*); DerivedModuleAlgebra §1.3 The
 derived completion reflector; DerivedModuleAlgebra §1.5 When ordinary quotient towers compute
 completion; §1.17 (*Completed filtered tensor products*); DerivedModuleAlgebra §1.1 Derived limits
-of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of complexes*.
+of towers; Tau Ceti's module towers / *The Milnor sequence for towers of complexes*
+(`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`).
 
 Prove the following named laws.
 
@@ -3864,8 +3879,10 @@ totalization and convergence hypotheses.
 
 *Needs:* §3.2 (*The conjugate filtration*); §3.5 (*Derived Cartier graded pieces*); §1.14 (*Filtered
 derived categories*); §1.22 (*Valid exchanges of completion and derived operations*);
-DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor
-sequence for towers of complexes*; DerivedModuleAlgebra §0.7 Degree zero and the naive cotangent
+DerivedModuleAlgebra §1.1 Derived limits of towers; Tau Ceti's module towers / *The Milnor
+sequence for towers of complexes* (`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`); DerivedModuleAlgebra §0.7 Degree zero and the naive cotangent
 complex.
 
 Lean: `DerivedDeRham.conjugateSpectralSequence`.
@@ -4325,8 +4342,10 @@ sense of the Conventions, not as a strict commutative dg algebra.
 
 *Needs:* §5.3 (*Compatible-root quasisyntomic covers*); §5.4 (*Refinement and Čech stability of QRSP
 covers*); §1.14 (*Filtered derived categories*); §1.15 (*Completion of a filtered object*);
-DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor
-sequence for towers of complexes*.
+DerivedModuleAlgebra §1.1 Derived limits of towers; Tau Ceti's module towers / *The Milnor
+sequence for towers of complexes* (`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`).
 
 **Checks.**
 
@@ -4391,8 +4410,10 @@ that uncompleted derived de Rham commutes with every unbounded totalization.
 *Needs:* §5.6 (*Descent of raw and completed cotangent powers*); §2.24 (*Hodge graded pieces of
 derived de Rham*); §2.25 (*Hodge-completed derived de Rham*); §2.26 (*p-completed derived de Rham*);
 §1.15 (*Completion of a filtered object*); §1.22 (*Valid exchanges of completion and derived
-operations*); DerivedModuleAlgebra §1.1 Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The
-Milnor sequence for towers of complexes*; DerivedModuleAlgebra §1.9 Complete faithful-flat module
+operations*); DerivedModuleAlgebra §1.1 Derived limits of towers; Tau Ceti's module towers / *The
+Milnor sequence for towers of complexes* (`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`); DerivedModuleAlgebra §1.9 Complete faithful-flat module
 descent.
 
 Lean: `DerivedDeRham.filteredDeRhamDescent` collects the three laws
@@ -4463,8 +4484,10 @@ filtered colimits of cotangent complexes; DerivedModuleAlgebra §0.2 Derived ten
 module derived categories; §3.13 (*Smooth ordinary and completed de Rham comparisons*); Mathlib
 `AlgebraicGeometry.Scheme`, `SheafOfModules` and its Grothendieck abelian instance;
 SchemeAndStackFoundations §2.18, §4.7; DerivedModuleAlgebra §1.1 Derived limits of towers; §1.14
-(*Filtered derived categories*); §1.15 (*Completion of a filtered object*); DerivedModuleAlgebra
-§1.T.1 / *The Milnor sequence for towers of complexes*; EnhancedDerivedSheaves §§0.1–0.3
+(*Filtered derived categories*); §1.15 (*Completion of a filtered object*); Tau Ceti's module towers
+/ *The Milnor sequence for towers of complexes* (`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`); EnhancedDerivedSheaves §§0.1–0.3
 `ClassicalDerived.enhancedCategory`, `ClassicalDerived.replacements`, `ClassicalDerived.tensorHom`,
 `ClassicalDerived.inverseLimits`; EnhancedDerivedSheaves §E1.4 `enhancedPullback`,
 `enhancedPushforward`.
@@ -4709,8 +4732,10 @@ pp.78–79, 83–84.
 *Needs:* Layer 5: The derived de Rham description of A_cris; Layer 2: Hodge-completed derived de
 Rham; Layer 1: Valid exchanges of completion and derived operations; Layer 1: Completion of a
 filtered object; Mathlib `BDeRhamPlus`, `BDeRham`, `fontaineThetaInvertP`; DerivedModuleAlgebra §1.1
-Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of
-complexes*; §PD.7 `Crystalline.fontaineEnvelope_periodPDEnvelope`; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1
+Derived limits of towers; Tau Ceti's module towers / *The Milnor sequence for towers of
+complexes* (`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`); §PD.7 `Crystalline.fontaineEnvelope_periodPDEnvelope`; PadicPeriodRings §§3.1–3.3, 4.1–4.3, 5.1
 (`periodPDEnvelope`, `generalBasePeriodRings`, including the ordinary period map).
 
 Lean: `DerivedDeRham.rationalHodgePeriodComparison`.
@@ -4880,8 +4905,10 @@ Proposition 8.12, p.273.
 
 *Needs:* §PD.6 here; §PD.7 `Crystalline.fontaineEnvelope_ofPerfectPresentation`; DerivedModuleAlgebra
 §0.K.1 (Koszul complexes); DerivedModuleAlgebra §1.1
-Derived limits of towers; DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of
-complexes*; Mathlib `WittVector`, `WittVector.teichmuller`.
+Derived limits of towers; Tau Ceti's module towers / *The Milnor sequence for towers of
+complexes* (`TauCeti.ComplexTower.limOneToHomology_injective`,
+`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ComplexTower.homologyToLim_surjective`); Mathlib `WittVector`, `WittVector.teichmuller`.
 
 Lean: `DerivedDeRham.acrysTeichmullerTorsionFree`.
 

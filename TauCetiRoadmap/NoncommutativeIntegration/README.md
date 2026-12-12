@@ -258,7 +258,7 @@ rearrangement formula `τ(|x|^p)=∫₀^∞ μ_s(x)^p ds`. The variant with `g(s
 followed by the limit r↑p (Fack–Kosaki, proof of Theorem 4.9(iii)) is the Haagerup-space
 argument of §3.3, where `∫₀^∞ μ_s(x)^p ds` diverges. Pointwise `μ_(s+t)` bounds alone do not
 give these constants.
-*Needs:* §1.1; VonNeumannAlgebras V2 (the amplification tensor product); OperatorTheory/Majorization
+*Needs:* §1.1; VonNeumannAlgebras Layer 2 (the amplification tensor product); OperatorTheory/Majorization
 MAJ-A28 and MAJ-A31 for the matrix Check; Fack–Kosaki, §4.
 
 **Checks.**
@@ -660,7 +660,7 @@ corners: `Lp(eMe)=eLp(M)e` for a projection e∈M (Hiai, Remark 11.31). Prove th
 right supports of every finite-p element are σ-finite projections, and the identity
 `Lp(M)=⋃_e eLp(M)e` over σ-finite projections e, with compatible embeddings and norms of the
 corners.
-*Needs:* §3.1–§3.3; VonNeumannAlgebras V4.Core, V5 and Layer 11 (standard form); Hiai, §11.2.
+*Needs:* §3.1–§3.3; VonNeumannAlgebras V4.Core, Layer 5 and Layer 11 (standard form); Hiai, §11.2.
 
 **Checks.**
 - Duality at p=1: `L¹(M)*=M` by `tr_H(hx)=ω(x)` for h=h_ω, which is the predual pairing of §3.2;
@@ -802,7 +802,7 @@ with density of simple tensors, the norm formula `‖f‖^p=∫‖f(ω)‖_p^p d
 conditional expectations in the Ω variable and with finite sign averages. Prove the
 finite-matrix version `Lp(M_n(M))=Lp(M_n(ℂ)⊗̄M)` and the row and column versions used in
 Layer 6.
-*Needs:* §3.4, §3.5, §4.3; VonNeumannAlgebras V2 and Layer 11 (tensor-product weights); Mathlib
+*Needs:* §3.4, §3.5, §4.3; VonNeumannAlgebras Layer 2 and Layer 11 (tensor-product weights); Mathlib
 `MeasureTheory.Lp`; Pisier–Xu, *Non-Commutative Lp-Spaces*, §3.
 
 **Checks.**
@@ -839,7 +839,7 @@ restricts to σ^φ on M, fixes each `λ(g)`, and that `σ^φ̂_g=Ad λ(g)` for g
 0≤θ<2π, so f(1)=0, put `a_n=2^n b_n` and `φ_n(x)=φ̂(e^(−a_n)x)`. Prove that b_n lies in the
 centre of the centralizer of φ̂, derive `σ^(φ_n)_t=Ad(e^(−ita_n))∘σ^φ̂_t` and its period
 `2^(−n)`, and set `R_n=R_(φ_n)`, the centralizer (Haagerup–Junge–Xu, Lemma 2.4(i)).
-*Needs:* VonNeumannAlgebras V8 (discrete crossed products and the canonical expectation) and
+*Needs:* VonNeumannAlgebras Layer 8 (discrete crossed products and the canonical expectation) and
 Layer 11 (modular groups, Connes cocycles); Haagerup–Junge–Xu, §2.
 
 **Checks.**
@@ -911,7 +911,7 @@ the p_i-corner inclusions `Lp(p_iRp_i)=p_iLp(R)p_i` of §3.4 before claiming the
 1-complementation, and prove that the embeddings and finite-corner approximations agree on
 overlaps. The index set need not be a sequence; finite does not mean finite-dimensional, and
 nothing here asserts hyperfiniteness.
-*Needs:* §3.4, §5.3; VonNeumannAlgebras V5; Haagerup–Junge–Xu, Remark 2.8.
+*Needs:* §3.4, §5.3; VonNeumannAlgebras Layer 5; Haagerup–Junge–Xu, Remark 2.8.
 
 **Checks.**
 - M=ℓ∞(I) for uncountable I: the σ-finite corners are `ℓ∞(J)` for countable J⊆I, directed by
@@ -997,7 +997,7 @@ the same norm `(∑‖a_k‖₂²)^(1/2)`. In `Suggested.lean`, on `CStarMatrix 
 `matrixLpGauge p x` is `tr(|x|^p)^(1/p)` with the unnormalized trace, `columnSquare a` and
 `rowSquare a` are the two square functions, and `rowColumnSumGauge p a` is the sum norm
 `inf_(a=b+c)(C_p(b)+R_p(c))`.
-*Needs:* §1.5, §2.5, §3.4, §4.3, §4.4; VonNeumannAlgebras V2; CStarAlgebras C3 and C5;
+*Needs:* §1.5, §2.5, §3.4, §4.3, §4.4; VonNeumannAlgebras Layer 2; CStarAlgebras C3 and C5;
 Mathlib `CStarMatrix`, `CFC.sqrt`, `CFC.nnrpow`, `Matrix.trace`; Pisier–Xu 1997, §1.
 
 **Checks.**
@@ -1298,7 +1298,7 @@ and 6.12). Apply the finite-tracial estimates of §7.3 on each R_m and pass to t
 and Burkholder–Gundy hold for the state-preserving nontracial filtration with the same constants
 (Haagerup–Junge–Xu, Theorem 6.8); the contractions preserve the martingale decompositions in
 the low-p sum norm.
-*Needs:* §5.1–§5.3, §7.3, §8.1; VonNeumannAlgebras V8; Haagerup–Junge–Xu, §6.
+*Needs:* §5.1–§5.3, §7.3, §8.1; VonNeumannAlgebras Layer 8; Haagerup–Junge–Xu, §6.
 
 **Checks.**
 - Commutation witness on a covariant generator: `Ê_n(xλ(g))=E_n(x)λ(g)` and

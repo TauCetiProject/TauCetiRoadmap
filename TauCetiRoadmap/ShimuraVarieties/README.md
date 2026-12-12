@@ -114,7 +114,7 @@ This uses [Local datum foundations, §P.3](#p3-hodge-filtrations-and-reflex-fiel
 
 ### P.4 Levels and basic examples
 
-**Target.** `TauCeti.Shimura.level_foundations`. Construct the compact-open level interface on the actual finite adelic group supplied by AA.1, with intersections, conjugation and rational component stabilizers. Adopt AdelicAlgebraicGroups §4.3's `Neat.IsNeatLevel` and `Neat.exists_isNeatLevel_le`, including their faithful algebraic representation hypothesis. For the effective domain image of a rationally neat arithmetic subgroup, prove trivial point stabilizers using compactness and neatness; retain the ineffective kernel separately. Construct the `GL₂`, genus-`g` Siegel `(g≥1)`, strict singleton torus and terminal genus-zero examples, with their `S`-maps, domain and reflex-field comparisons. Construct the CM torus from the types of §5.1 when that layer is used; no CM theorem is an input to Layers 0–3. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), Proposition 3.5, §§5–6 and Example 12.4(b), pp.34,57–70,112.)
+**Target.** `TauCeti.Shimura.level_foundations`. Construct the compact-open level interface on the actual finite adelic group supplied by AdelicAlgebraicGroups Layer 1, with intersections, conjugation and rational component stabilizers. Adopt AdelicAlgebraicGroups §4.3's `Neat.IsNeatLevel` and `Neat.exists_isNeatLevel_le`, including their faithful algebraic representation hypothesis. For the effective domain image of a rationally neat arithmetic subgroup, prove trivial point stabilizers using compactness and neatness; retain the ineffective kernel separately. Construct the `GL₂`, genus-`g` Siegel `(g≥1)`, strict singleton torus and terminal genus-zero examples, with their `S`-maps, domain and reflex-field comparisons. Construct the CM torus from the types of §5.1 when that layer is used; no CM theorem is an input to Layers 0–3. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), Proposition 3.5, §§5–6 and Example 12.4(b), pp.34,57–70,112.)
 
 **Elliptic datum and level representation.** At i use
 `h_i(a+bi)=[[a,b],[-b,a]]`, and the usual GL₂ action on H±. Its genus-one
@@ -189,7 +189,7 @@ compact-open congruence levels and components), ModularCurvesPartII §3.8
 
 Prove `TauCeti.Shimura.stabilizer_arithmetic` as follows. For a pure datum `(G,X)`, component `X⁺`, compact open `K` and `a∈G(𝔸_f), Γ_a=G(ℚ)_+∩aKa⁻¹` is an arithmetic subgroup of `G(ℚ)`, of finite index in `G(ℚ)∩aKa⁻¹`. Its image in the effective real automorphism group of `X⁺` is arithmetic and discrete. `G(ℚ)_+` means the inverse image of `G^ad(R)^+`, with compact adjoint factors removed only in the effective image.
 
-Import AA §3.4, arithmetic subgroups attached to a level (the carrier `Reduction.levelArithmetic` and the commensurability of `Γ_{x,U}` and `Γ_{x′,U′}`), for arbitrary compact-open levels and adelic representatives. Identify one integral-model level with the faithful `GL_n(ℤ)` definition of arithmeticity; require that comparison and the algebraic-image/effective-kernel specialization from AA.3. The retained conclusion concerns the component stabilizer and its effective domain image.
+Import AdelicAlgebraicGroups §3.4, arithmetic subgroups attached to a level (the carrier `Reduction.levelArithmetic` and the commensurability of `Γ_{x,U}` and `Γ_{x′,U′}`), for arbitrary compact-open levels and adelic representatives. Identify one integral-model level with the faithful `GL_n(ℤ)` definition of arithmeticity; require that comparison and the algebraic-image/effective-kernel specialization from AdelicAlgebraicGroups Layer 3. The retained conclusion concerns the component stabilizer and its effective domain image.
 
 Passing to the finite-index component stabilizer preserves arithmeticity. The algebraic image theorem (Milne 3.2) and removal of the compact ineffective factor give a discrete arithmetic domain image.
 
@@ -223,11 +223,11 @@ This uses [0.1 Arithmetic component stabilizers](#01-arithmetic-component-stabil
 
 ### 0.3 Shimura specialization of cofinal neat levels
 
-Prove `TauCeti.Shimura.neat_sublevels` as follows. Specialize AdelicAlgebraicGroups §4.3 / `Neat.exists_isNeatLevel_le` to the rational group of a pure Shimura datum: every compact open `K` contains a normal open `K₀` of finite index that is neat in the §P.4 rational-conjugate sense. Apply the same supplier inside every prescribed compact open sublevel for cofinality. The retained result identifies AA.4 rational-conjugate neatness with the §P.4 convention on the Shimura tower.
+Prove `TauCeti.Shimura.neat_sublevels` as follows. Specialize AdelicAlgebraicGroups §4.3 / `Neat.exists_isNeatLevel_le` to the rational group of a pure Shimura datum: every compact open `K` contains a normal open `K₀` of finite index that is neat in the §P.4 rational-conjugate sense. Apply the same supplier inside every prescribed compact open sublevel for cofinality. The retained result identifies AdelicAlgebraicGroups Layer 4 rational-conjugate neatness with the §P.4 convention on the Shimura tower.
 
 Import AdelicAlgebraicGroups §4.3 / `Neat.exists_isNeatLevel_le`, including its normality and finite-index conclusions; do not repeat its faithful-representation congruence proof.
 
-Use the AA.4 and §P.4 neat-level predicates: both require rational points in every adelic conjugate to be neat. Representation independence identifies their conventions.
+Use the §P.4 and AdelicAlgebraicGroups Layer 4 neat-level predicates: both require rational points in every adelic conjugate to be neat. Representation independence identifies their conventions.
 
 Apply the supplier to each prescribed compact open sublevel. Neatness is stable under subgroups, so these sublevels form a cofinal system for the tower.
 
@@ -261,7 +261,7 @@ This uses [0.1 Arithmetic component stabilizers](#01-arithmetic-component-stabil
 
 Prove `TauCeti.Shimura.component_decomposition` as follows. For every compact open `K`, `G(ℚ)_+ ∖ G(𝔸_f)/K` is finite, and choice of representatives a induces `⨿_a Γ_a ∖ X⁺ ≅ G(ℚ) ∖ (X×G(𝔸_f)/K)`, first as topological spaces and then as complex analytic spaces. Changing `a=qbk` transports the component by `q`, so the decomposition is independent of representatives up to the specified analytic isomorphisms.
 
-Finite index of `G(ℚ)_+` in `G(ℚ)` refines AA.3 class finiteness to the plus double cosets.
+Finite index of `G(ℚ)_+` in `G(ℚ)` refines AdelicAlgebraicGroups Layer 3 class finiteness to the plus double cosets.
 
 Milne 5.11–5.13 identify representatives and stabilizers by the diagonal rational action.
 
@@ -284,7 +284,7 @@ Specialize AdelicAlgebraicGroups §4.5, “Class sets of groups with simply conn
 
 Use SVI 5.18–5.20 and AdelicAlgebraicGroups §4.1, “Hasse kernel and injectivity”, to identify that image with `T(ℚ)∩ν(Z(G)(R))`. Finite-place torsors vanish by AdelicAlgebraicGroups §4.1, “Local `H¹` vanishing”.
 
-Import AA §4.5 abelianization-integral-lifts and finite-adelic abelianization: smooth reductive models outside finitely many primes, connected-kernel residue-field surjectivity by Lang and integral lifting by Hensel. Restricted products then give adelic surjectivity. Prove the positive rational image identity and local openness specialization here from SVI 5.18–5.21 and these imported torsor and integral-lift targets.
+Import AdelicAlgebraicGroups §4.5 abelianization-integral-lifts and finite-adelic abelianization: smooth reductive models outside finitely many primes, connected-kernel residue-field surjectivity by Lang and integral lifting by Hensel. Restricted products then give adelic surjectivity. Prove the positive rational image identity and local openness specialization here from SVI 5.18–5.21 and these imported torsor and integral-lift targets.
 
 Apply strong approximation to `G^der`, with noncompactness on each `ℚ`-simple real factor supplied by `SV3`, to make the fibres single connected arithmetic quotients. Local openness gives compact open `ν(K)`.
 
@@ -355,7 +355,7 @@ This uses [1.1 Finite-level analytic Shimura points](#11-finite-level-analytic-s
 
 Prove `TauCeti.Shimura.holomorphic_level_maps` as follows. For `K′⊂K, Sh_{K′}^an→Sh_K^an` is finite and holomorphic. If `K` is neat it is locally biholomorphic; after algebraization in Layer 3 it is finite étale. For `K′` normal in `K`, the effective image `H` of `K/K′` in `Aut(Sh_{K′}^an)` acts over `Sh_K^an` and its orbit quotient is `Sh_K^an`. `H` is a subgroup of the automorphisms over the base; it need not be the full deck group on a disconnected cover. A full deck-group formula requires the separate connected regular-cover hypotheses. For nonnormal `K′` no such group formula is asserted.
 
-The AA.4 finite topological level map is used within its precise real-stabilizer hypotheses, with the effective-kernel specialization proved here for general data.
+The AdelicAlgebraicGroups Layer 4 finite topological level map is used within its precise real-stabilizer hypotheses, with the effective-kernel specialization proved here for general data.
 
 Lift through component quotient charts to prove holomorphicity and local biholomorphicity at neat target.
 
@@ -393,16 +393,16 @@ This uses [1.2 Complex analytic structure of the tower](#12-complex-analytic-str
 
 Prove `TauCeti.Shimura.holomorphic_hecke` as follows. For `K_g=K∩gKg⁻¹`, the Hecke span is `Sh_K^an←Sh_{K_g}^an→Sh_K^an` with arrows `[x,a]↦[x,a]` and `[x,a]↦[x,ag]`. Both are finite holomorphic, and locally biholomorphic at neat `K`. Replacing `g` by `k₁gk₂` gives an isomorphic span. At every level the composite has the actual analytic fibre product as apex, with its full structure sheaf.
 
-Use the AA.4 topological span, then holomorphicity of its two factors.
+Use the AdelicAlgebraicGroups Layer 4 topological span, then holomorphicity of its two factors.
 
 State the geometric comparison componentwise over a connected common target `B=Γ∖X⁺`. Transport the two source components to `Aᵢ=Γᵢ∖X⁺`, where `Γ` is the effective arithmetic image acting faithfully on `X⁺` and `Γ₁,Γ₂⊂Γ` are finite-index effective images. For `P=A₁×_B A₂`, the natural finite map
 
 `⨿_{γ ∈ Γ₁∖Γ/Γ₂} (Γ₁∩γΓ₂γ⁻¹)∖X⁺ → P`,
 `[x] ↦ ([x], [γ⁻¹x])`
 
-identifies its source with the normalization of `P_red`. If `Γ` acts freely on `X⁺`, this map is an isomorphism onto `P` itself; neat common target level is sufficient. Apply this formula to each pair of source components over each target component. Double cosets are taken in the effective images: raw adelic indices can overcount when a central kernel acts trivially. The separate AA.4 assertion that a particular pullback is a single intersection-level space retains both the neat-target hypothesis and `U′L=U`.
+identifies its source with the normalization of `P_red`. If `Γ` acts freely on `X⁺`, this map is an isomorphism onto `P` itself; neat common target level is sufficient. Apply this formula to each pair of source components over each target component. Double cosets are taken in the effective images: raw adelic indices can overcount when a central kernel acts trivially. The separate AdelicAlgebraicGroups Layer 4 assertion that a particular pullback is a single intersection-level space retains both the neat-target hypothesis and `U′L=U`.
 
-The generic combinatorics come from AA.4. This roadmap proves the analytic comparison using the local finite quotient charts of §1.2. They make the displayed map finite and surjective; over the dense open locus of trivial effective stabilizers it is an isomorphism. The source is normal by finite invariants, so it normalizes `P_red` componentwise. Under the free-target hypothesis the quotient maps are local biholomorphisms everywhere and the same local charts give the literal fibre-product decomposition. Layer 3 and §8.4 transport this distinction to complex algebraizations and canonical models. Normalization does not retain nilpotents or identify branches that meet in `P`.
+The generic combinatorics come from AdelicAlgebraicGroups Layer 4. This roadmap proves the analytic comparison using the local finite quotient charts of §1.2. They make the displayed map finite and surjective; over the dense open locus of trivial effective stabilizers it is an isomorphism. The source is normal by finite invariants, so it normalizes `P_red` componentwise. Under the free-target hypothesis the quotient maps are local biholomorphisms everywhere and the same local charts give the literal fibre-product decomposition. Layer 3 and §8.4 transport this distinction to complex algebraizations and canonical models. Normalization does not retain nilpotents or identify branches that meet in `P`.
 
 **Checks.**
 
@@ -497,7 +497,7 @@ This uses [Local datum foundations, §P.2](#p2-hermitian-components); [Local dat
 
 Prove `TauCeti.Shimura.satake_compactness` as follows. Equip `D*` with the rational Satake topology constructed by transporting the natural closures of arithmetic fundamental sets and their rational translates (BB §§4.8–4.9). It is independent of the chosen reduction fundamental set, restricts to the usual topology on every Hermitian stratum and makes rational domain automorphisms continuous. For `x` in a rational stratum `F`, good neighborhoods `U` form a basis: `U` is `Γ_x`-invariant, `γU∩U` is empty for `γ∉Γ_x`, and a rational stratum `F′` meets `U` precisely when `F` lies in its natural `closure`. For arithmetic `Γ` the quotient `Γ∖D*` is compact Hausdorff with open dense `Γ∖D` and finitely many arithmetic boundary strata; `closure` is given by the rational incidence relation.
 
-Construct the topology from closures of finitely many rationally translated Siegel domains, using AA.3 finite-cover and finite-overlap reduction. BB §4.9 proves independence, rational invariance and orbit separation.
+Construct the topology from closures of finitely many rationally translated Siegel domains, using AdelicAlgebraicGroups Layer 3 finite-cover and finite-overlap reduction. BB §4.9 proves independence, rational invariance and orbit separation.
 
 Shrink at each boundary point to obtain the isotropy and incidence conditions of BB §§4.9(iv), 4.10. These good neighborhoods supply the local boundary-extension predicate without an analytic compactification assumption.
 
@@ -552,7 +552,7 @@ This uses [2.1 Rational boundary components and incidence](#21-rational-boundary
 
 Prove `TauCeti.Shimura.poincare_eisenstein` as follows. For the analytic automorphy factor above, sufficiently divisible positive weights admit Poincaré–Eisenstein sections with convergent series, prescribed boundary restrictions and enough sections to separate points of `Γ∖D*` and local analytic germs. State and prove the convergence, boundary extension and separation results before using a projective embedding.
 
-Form sufficiently high-weight Poincaré–Eisenstein series in adapted realizations. AA.3 reduction and BB §§6–7 provide the normal majorants on truncated Siegel neighborhoods; the exact majorant inequalities and normal convergence must be proved.
+Form sufficiently high-weight Poincaré–Eisenstein series in adapted realizations. AdelicAlgebraicGroups Layer 3 reduction and BB §§6–7 provide the normal majorants on truncated Siegel neighborhoods; the exact majorant inequalities and normal convergence must be proved.
 
 BB §8.6 gives integral boundary extension and surjection to the boundary Poincaré-series space for the induced factor, with vanishing on the specified other strata. BB §§8.7–8.8 give admissible boundary Taylor interpolation and point separation; §8.9 extends this to products and finite-index groups.
 
@@ -1415,7 +1415,7 @@ Earlier constructions used here are 0.5 Finite analytic component decomposition;
 **Target.** `TauCeti.Shimura.siegel_moduli_uniformization`. Construct the complex analytic uniformization and universal-family comparison of these charts with the Siegel double quotient of Layers 1–3. Use the Riemann bilinear relations and AbelianSchemesAndArithmeticModuli `A5`, comparing homology, integral lattices, polarizations and finite-adelic levels. Give pullback, morphism and level-change laws. For g=1 use §P.4's fixed representation, Hodge map, period map and polarization:
 E(e₁,e₂)=1 and ψ=−E. This constructs their genus-one moduli realization. In an integral principal-level chart,
 right precomposition by `ρ(u)` on the level is exactly `F↦adj(u)F` on its column
-of torsion sections. Identify this rational Siegel moduli functor with the full ordered-basis elliptic functor of ModularCurves §5B; compare AA.5.2’s adelic/analytic components with the independently supplied ModularCurvesPartII §§1.2–1.5 and §3.14 algebraic-curve uniformization, preserving the ordered basis and pairing value. This identification is constructed here; §§5.11–5.13 and 8.9 verify canonical reciprocity, and §§8.11–8.13 verify the determinant and adjugate right-action laws. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), §6, especially Proposition 6.3, pp.70–71, and Theorem 6.11, p.74; [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md), §§1.2–1.5,3.14.)
+of torsion sections. Identify this rational Siegel moduli functor with the full ordered-basis elliptic functor of ModularCurves §5B; compare AdelicAlgebraicGroups §5.2’s adelic/analytic components with the independently supplied ModularCurvesPartII §§1.2–1.5 and §3.14 algebraic-curve uniformization, preserving the ordered basis and pairing value. This identification is constructed here; §§5.11–5.13 and 8.9 verify canonical reciprocity, and §§8.11–8.13 verify the determinant and adjugate right-action laws. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), §6, especially Proposition 6.3, pp.70–71, and Theorem 6.11, p.74; [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md), §§1.2–1.5,3.14.)
 
 *Needs:* §§P.4, 1.1–1.4, 2.7, 3.3 and 3.4a (the Siegel datum and its double quotient, level maps and
 translations, its algebraization at neat level and its coarse finite quotients);
@@ -2763,7 +2763,7 @@ Throughout this result, `N≥3`; full `H±` datum and principal adelic level; no
 
 Use §§8.9 and 4.12 to descend the complex moduli identification to a `ℚ`-isomorphism.
 
-Use the existing AA.5 principal-level component calculation and ModularCurvesPartII §3.14 comparison to identify its complex effect with the double-quotient formula. The specified representation of §P.4 realizes its full-level marking as
+Use the existing AdelicAlgebraicGroups Layer 5 principal-level component calculation and ModularCurvesPartII §3.14 comparison to identify its complex effect with the double-quotient formula. The specified representation of §P.4 realizes its full-level marking as
 `(P,Q)ᵗ=(τ/N,1/N)ᵗ`, of pairing `ζ_N`. Its projections give the standard point
 and multiplicative markings on E_τ with the same parameter and differential.
 
@@ -2785,7 +2785,7 @@ Prove `GL2Modular.det_eq_weil_pairing` as follows. Let `ν = det: GL₂ → G_m,
 
 Throughout this result, `N≥3`; choose the analytic reference basis so that its pairing is the reference primitive root calibrated by ModularCurvesPartII §§1.2–1.5; use the Layer 4 normalization of the Artin map and reflex norm.
 
-Section 8.7 (`G^der = SL₂` is simply connected) gives the `ℚ`-morphism to the canonical model of `Sh_{det K(N)}(G_m,{±1})`; §8.6 identifies that set with `(ℤ/N)^×` (Milne p.63) and its Galois action `(64)` with the cyclotomic character (Milne p.125), so the model is `μ_N^prim`. AA.5 supplies the determinant-indexed components.
+Section 8.7 (`G^der = SL₂` is simply connected) gives the `ℚ`-morphism to the canonical model of `Sh_{det K(N)}(G_m,{±1})`; §8.6 identifies that set with `(ℤ/N)^×` (Milne p.63) and its Galois action `(64)` with the cyclotomic character (Milne p.125), so the model is `μ_N^prim`. AdelicAlgebraicGroups Layer 5 supplies the determinant-indexed components.
 
 For a level `η`, Milne 6.3 sends the moduli object to `[ah, a∘η]`; the determinant records the multiplier of the alternating pairing. ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 and §5.0 identify that multiplier with the exponent of `e_N(P,Q)` relative to the calibrated reference root.
 

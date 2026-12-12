@@ -1634,7 +1634,7 @@ canonical trace `τ=HaarIntegral∘E` using D2's expectation.
 
 *Needs:* 7.4 for the rotation algebra; OperatorAlgebraDynamics D1.CentralTwists and
 D2.CentralTwists for the twisted group C*-algebra, its projective unitaries, trace, gauge action,
-universal property and full=reduced theorem; VonNeumannAlgebras V11; Tau Ceti `TauCeti.IsFactorSet`
+universal property and full=reduced theorem; VonNeumannAlgebras Layer 11; Tau Ceti `TauCeti.IsFactorSet`
 and `TauCeti.Amenable.of_commGroup`; Mathlib `PontryaginDual` and `MeasureTheory.Measure.haar`.
 
 Let L be a discrete abelian group, written additively; no countability, finite generation or
