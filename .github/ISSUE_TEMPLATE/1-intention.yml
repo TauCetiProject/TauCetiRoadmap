@@ -612,6 +612,7 @@ body:
         - LovaszThetaFunction
         - LowRankRandomizedAndTensorApproximation
         - LubinTateFormalModulesAndQuasiCanonicalLifts
+        - LumpabilityAndKemenyConstant
         - LyapunovStabilityOfODEs
         - MCMCAsymptoticVariance
         - MaassForms
