@@ -618,7 +618,7 @@ Layer 5. or4nge19/MCMC defines a block Gibbs kernel on a product `α × β` in
 
 ### From Tau Ceti
 
-- `TauCeti/MeasureTheory/Measure/TotalVariation.lean`: `MeasureTheory.etvDist_eq_two_mul_iSup_sub`
+- `TauCeti/MeasureTheory/Measure/TotalVariation/Basic.lean`: `MeasureTheory.etvDist_eq_two_mul_iSup_sub`
   (for finite measures of equal total mass, `etvDist μ ν = 2 · ⨆_A (μ A − ν A)`). Used in 4.2,
   step 2.
 - `TauCeti/InformationTheory/KullbackLeibler/Finite.lean`:

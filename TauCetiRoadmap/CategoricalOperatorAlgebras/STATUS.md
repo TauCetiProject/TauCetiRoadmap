@@ -1,35 +1,56 @@
-<!--tauceti-status:v1 {"roadmap":"CategoricalOperatorAlgebras","to_sha":"b2350004c40546f72a9ed4f47921b94b9517174e","ts":"2026-11-19T18:22:01+11:00"}-->
+<!--tauceti-status:v1 {"roadmap":"CategoricalOperatorAlgebras","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2","ts":"2026-12-06T15:09:54Z"}-->
 # Status: CategoricalOperatorAlgebras
 
-This file documents the status of the CategoricalOperatorAlgebras roadmap up until `b235000` (2026-11-19T18:22:01+11:00). There may have been subsequent updates.
+This file documents the status of the CategoricalOperatorAlgebras roadmap up until `742227b` (2026-12-06T15:09:54Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The C*-category interface at the base of CA1a is in place, with Hilbert spaces as its first example. The rest of CA1a is open: linking algebras, finite completions, Hilbert C*-module examples and W*-categories. Nothing has landed yet for CA1b or for CA2–CA10.
+**At a glance.** The C* half of CA1a is nearly complete. It has the C*-category interface, Hom-space analysis, orthogonal sums, unitary splittings with the dagger Karoubi completion, and Hilbert spaces and Hilbert C*-modules as examples. Linking algebras and everything on W*-categories are still open. CA2a has its first dagger-monoidal interfaces. CA1b, CA2b and CA3–CA10 have not begun.
 
 ### Named results
 
-- **Endomorphism algebras are C*-algebras.** In any C*-category, [End X is a unital C*-algebra](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Basic.html#CategoryTheory.End.instCStarAlgebra). Its star is the dagger, its multiplication is in operator order, and its positive cone is [exactly the composites f†f](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Basic.html#CategoryTheory.End.nonneg_iff).
-- **Automatic contractivity of dagger functors.** A complex linear dagger functor between C*-categories [does not increase norms](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Functor.html#CategoryTheory.Functor.norm_map_le) and is [isometric when faithful](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Functor.html#CategoryTheory.Functor.norm_map).
-- **Hilbert spaces form a C*-category.** With operator norms and adjoints, [complex Hilbert spaces satisfy the C*-category axioms](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Category.html#TauCeti.HilbertCat.instCStarCategoryComplex). Positivity of f†f comes from the operator square root, and [unitary arrows are exactly the linear isometric equivalences](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Category.html#TauCeti.HilbertCat.unitaryEquivLinearIsometryEquiv).
+- **Endomorphism algebras are C*-algebras.** In any C*-category, [End X is a unital C*-algebra](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Basic.html#CategoryTheory.End.instCStarAlgebra) with the dagger as its star. Its positive cone is [exactly the composites f†f](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Basic.html#CategoryTheory.End.nonneg_iff).
+- **Automatic contractivity of dagger functors.** A complex linear dagger functor between C*-categories [does not increase norms](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Functor.html#CategoryTheory.Functor.norm_map_le), and it is [isometric when faithful](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Functor.html#CategoryTheory.Functor.norm_map).
+- **Idempotent completeness is unitary splitting.** Every idempotent is [similar to its range projection](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Idempotent.html#TauCeti.CStarCategory.exists_iso_inv_comp_idempotentRangeProjection_comp_hom_eq). It follows that [a C*-category is idempotent complete exactly when every self-adjoint idempotent splits through an isometry](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Idempotent.html#TauCeti.CStarCategory.isIdempotentComplete_iff).
+- **Orthogonal sums are biproducts.** A finite biproduct can be [orthogonalized](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Biproduct.html#CategoryTheory.Limits.Bicone.orthogonalize) by a positive square root. Hence [a C*-category has finite orthogonal sums exactly when it has finite biproducts](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Biproduct.html#TauCeti.CStarCategory.hasFiniteOrthogonalBiproducts_iff).
+- **Hilbert C*-modules form a C*-category.** With adjointable operators, operator norms and adjoints, [Hilbert C*-modules satisfy the C*-category axioms](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Module/Category.html#TauCeti.HilbertModuleCat.instCStarCategory). This extends the earlier [Hilbert-space example](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Category.html#TauCeti.HilbertCat.instCStarCategoryComplex).
 
 ### Notable definitions and infrastructure
 
-- **[C*-categories](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Basic.html#TauCeti.CStarCategory).** These sit on Mathlib's native `Preadditive` and `Linear ℂ` carriers and take the Hom norms as parameters, as Mathlib's `CStarModule` does. Concrete categories can therefore keep their own normed structures. Each later layer that speaks of C*-categories builds on this class.
-- **[Dagger categories](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Dagger/Basic.html#TauCeti.DaggerCategory)** with additive and conjugate-linear compatibility, [unitary arrows](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Dagger/Basic.html#TauCeti.IsUnitary), and dagger-preserving functors. This is the algebraic vocabulary for unitary natural transformations: a natural transformation with unitary components [becomes a natural isomorphism with the pointwise dagger as inverse](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Dagger/Functor.html#CategoryTheory.NatTrans.unitaryIso).
-- **[A category of Hilbert spaces](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Category.html#TauCeti.HilbertCat)** with continuous linear maps, whose dagger is the adjoint. Several of the roadmap's CA1a checks are computed in this category.
+- **[C*-categories](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Basic.html#TauCeti.CStarCategory)** on Mathlib's native `Preadditive` and `Linear ℂ` carriers, with the Hom norms taken as parameters. Each Hom space X ⟶ Y is also [a right Hilbert module over End X](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/HilbertModule.html#TauCeti.CStarCategory.instCStarModule), so Hilbert-module tools apply to morphisms directly.
+- **The [dagger Karoubi envelope](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Dagger/Karoubi.html#TauCeti.DaggerKaroubi)** keeps only the self-adjoint idempotents. For a C*-category it is [again a C*-category](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Karoubi.html#TauCeti.DaggerKaroubi.instCStarCategory) and is [equivalent to `Karoubi`](https://taucetiproject.org/docs/TauCeti/Analysis/CStarAlgebra/Category/Karoubi.html#TauCeti.CStarCategory.daggerKaroubiEquivalence). Dagger functors [extend to it](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Dagger/Karoubi.html#TauCeti.DaggerKaroubi.lift) [uniquely up to unitary isomorphism](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Dagger/Karoubi.html#TauCeti.DaggerKaroubi.liftUnique). This is the splitting half of the finite unitary Cauchy completion.
+- **[Dagger monoidal categories](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Dagger/Monoidal.html#TauCeti.DaggerMonoidalCategory)** have unitary associators and unitors. They come with a category of [dagger tensor functors](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Dagger/Monoidal.html#TauCeti.DaggerTensorFunctor) whose [unitary arrows are the unitary monoidal natural isomorphisms](https://taucetiproject.org/docs/TauCeti/CategoryTheory/Dagger/Monoidal.html#TauCeti.DaggerTensorFunctor.isUnitary_iff_isUnitary_app). This is the vocabulary in which CA2a's duality theorem is stated.
 
 ### Roadmap coverage
 
-CA1a is partial. Done: the dagger and C*-category axioms, the C*-algebra structure on End X, identities of nonzero objects having norm one, contractivity and isometry of dagger functors, and the Hilbert-space example. That example covers all complex Hilbert spaces, so it includes the finite-dimensional ones the roadmap asks for. Not done: Cauchy–Schwarz and polarization for Hom spaces, closed kernels, finite linking algebras, orthogonal sums and the unitary Karoubi completion with its universal property, the C*-category of Hilbert C*-modules with its compact-operator ideal, W*-categories and their preduals, and W*-Cauchy completion. CA1b (analytic bicategories and correspondences) and CA2–CA10 are untouched.
+**CA1a is partial.** Done:
+- the dagger and C*-axioms and End X as a C*-algebra;
+- norms of identities and zero objects;
+- Cauchy–Schwarz and polarization;
+- closed kernels, and contractivity and isometry of dagger functors;
+- finite orthogonal sums and their comparison with biproducts;
+- similarity of idempotents to range projections;
+- unitary splittings, and the dagger Karoubi completion with its universal property;
+- finite-dimensional and general Hilbert spaces;
+- Hilbert C*-modules as a C*-category, with the zero module as zero object.
+
+Not done:
+- finite linking algebras;
+- a completion that adjoins orthogonal sums;
+- for Hilbert C*-modules, direct sums as orthogonal sums and the compact operators as a closed ideal;
+- all of the W* theory.
+
+**CA2a is partial.** It has dagger monoidal structure, unitary monoidal functors and their natural isomorphisms. It does not yet have the tensor norm laws, conjugate equations, standard solutions, unitary dual functors, pseudounitarity or the grading groupoid.
+
+**Untouched:** CA1b, CA2b and CA3–CA10.
 
 ## The frontier
 
-- **Hilbert C*-modules as a C*-category.** This needs right Hilbert B-modules with adjointable maps, the zero module, direct sums as orthogonal sums, and K_B(E,F) as a closed ideal. It depends on HilbertModules H1–H2.
-- **Finite linking algebras.** This needs linking algebras for lists of objects with matrix positivity, and the Hom norm and positivity recovered from two-object corners. The CA1a W* criterion is stated in terms of these.
-- **Finite unitary Cauchy completion.** This needs orthogonal sums and unitary splittings of self-adjoint idempotents. Then it needs the comparison with Mathlib's biproducts and `Karoubi`, where an idempotent is first conjugated to a self-adjoint projection. Last comes the universal property for linear dagger functors.
-- **W*-categories.** This needs dual Hom spaces with weak-* continuous composition and dagger, the finite-linking-algebra criterion, preduals and normal functors. It depends on VonNeumannAlgebras V4 and on linking algebras.
-- **Analytic bicategories (CA1b).** This needs C*- and W*-structure on native bicategories and the correspondence bicategories. It depends on HilbertModules H3's interior tensor product and on Subfactors Layer 1.
+- **Finishing the Hilbert C*-module example.** Show that Hilbert-module direct sums are the finite orthogonal sums. Show that the compact operators K_B(E,F) form a closed two-sided ideal. Identify the linking algebra L_B(E⊕B). This draws on HilbertModules H2–H3.
+- **Finite linking algebras.** Build linking algebras for lists of objects with matrix positivity, and recover the Hom norm and positivity from two-object corners. The CA1a W* criterion is stated through these.
+- **Finite unitary Cauchy completion.** The splitting half exists. What remains is the additive part that adjoins orthogonal sums, and the combined universal property for linear dagger functors.
+- **Unitary duality (CA2a).** Next come the tensor norm laws, solutions of the conjugate equations with standard and balanced choices, and unitary dual functors. Penneys' bijection between pseudounitary pivotal structures and unitary dual functors sits beyond these.
+- **W*-categories.** These need dual Hom spaces with weak-* continuous composition and dagger, preduals, normal functors and W*-Cauchy completion. They depend on VonNeumannAlgebras V4 and on linking algebras.

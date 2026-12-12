@@ -24,10 +24,10 @@ permissions:
 jobs:
   announce:
     # Same full SHA as progress-merge-report.yml uses; bump both together.
-    uses: TauCetiProject/TauCetiProgress/.github/workflows/announce.yml@ed95e5657fd1f781e717aedc7ef9e210e7c1b411
+    uses: TauCetiProject/TauCetiProgress/.github/workflows/announce.yml@f662e92aa4fb86eaf15dc51a7e9c0f47095ea516
     with:
       runs_on: '"ubuntu-latest"'
-      progress_ref: ed95e5657fd1f781e717aedc7ef9e210e7c1b411
+      progress_ref: f662e92aa4fb86eaf15dc51a7e9c0f47095ea516
       channel: Tau Ceti
       topic: Progress logs
     secrets:

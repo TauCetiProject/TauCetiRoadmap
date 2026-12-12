@@ -28,7 +28,7 @@ Layers 0–3 construct arithmetic components, the complex tower, its minimal com
 
 All algebraic groups are connected reductive over `ℚ`. A pure datum `D=(G,X)` satisfies the `SV1`–`SV3` axioms of §P.1; `X` is its actual class of homomorphisms from the Deligne torus, with its supplied complex structure. Fix an embedding `E(D)↪ℂ`, a component `X⁺`, and a compact open `K⊂G(𝔸_f)`. Write `G(ℚ)₊` for the inverse image of `Gᵃᵈ(ℝ)⁺`. The component stabilizer `Γₐ=G(ℚ)₊∩aKa⁻¹` may contain central units acting trivially. Freeness, proper discontinuity and covering degrees refer to its effective image on `X⁺`. Compact ineffective adjoint factors are removed only in that image.
 
-The point relation is `[x,a]=[qx,qa k]`, with `q∈G(ℚ), k∈K`. Right translation sends `[x,a]` to `[x,ag]` at level `g⁻¹Kg`; applying `g` and then `h` gives `gh`. For example, with `u=[[1,1],[0,1]]` and `v=[[1,0],[1,1]], uv=[[2,1],[1,1]]` while `vu=[[1,1],[1,2]]`. These matrices distinguish the order. The Hecke apex is `K∩gKg⁻¹`; for `g=diag(p,1)` at maximal `GL₂` level, its mod-`p` reduction is lower triangular and fixes the line `𝔽_p e₂`. Its index is `p+1`, including 3 at `p=2`.
+The point relation is `[x,a]=[qx,qa k]`, with `q∈G(ℚ), k∈K`. Right translation sends `[x,a]` to `[x,ag]` at level `g⁻¹Kg`; applying `g` and then `h` gives `gh`. For example, with `u=[[1,1],[0,1]]` and `v=[[1,0],[1,1]], uv=[[2,1],[1,1]]` while `vu=[[1,1],[1,2]]`. These matrices distinguish the order. The Hecke apex is `K∩gKg⁻¹`; for `g=diag(p,1)` at maximal `GL₂` level, its mod-`p` reduction is lower triangular and fixes the line `𝔽_p e₂` in the tautological representation; in the level representation ρ of §P.4 it fixes `𝔽_p e₁`, the subgroup `⟨P⟩`. Its index is `p+1`, including 3 at `p=2`.
 
 Reciprocity `rec_F` has arithmetic Frobenius normalization. Define `art_F(s)=rec_F(s)⁻¹` in its abelian target. Thus an unramified uniformizer maps to inverse arithmetic Frobenius. For a finite unit `u` in the cyclotomic example, `χ_cyc(rec_ℚ(u))=u⁻¹` and `χ_cyc(art_ℚ(u))=u`. Every reflex norm is a product of conjugate cocharacters. On a split `G_m` with cocharacter `t↦tⁿ` it sends `s` to `sⁿ`: `n=0` gives `1, n=−1` gives `s⁻¹`. Full-idelic formulas retain the real component; finite-idelic formulas alone are insufficient for determinant component reciprocity.
 
@@ -38,7 +38,16 @@ Canonical automorphic degree `n` means a tensor power of top differentials with 
 
 The connected datum for a semisimple group is a `Gᵃᵈ(ℝ)⁺`-class of `S→Gᵃᵈ_ℝ` satisfying the connected Shimura conditions `(C1)`–`(C3)` (Milne 1983, Appendix, pp.262–263); this is the standing connected adjoint `S`-map convention of Layers 6–7. It need not lift to the simply connected group. For `SL₂` the fundamental `PGL₂` cocharacter is not an integral `SL₂` cocharacter. Connected canonical objects retain their congruence completion and adelic/Galois extension, not just their complex pro-variety. Identity conjugation is trivial; complex conjugation reverses the upper-half-plane marking even when the group twist remains split.
 
-Full elliptic level uses a row `(P,Q)`. Right multiplication by `[[a,b],[c,d]]` gives `(aP+cQ,bP+dQ)`, with pairing raised to `det`. Thus `[[1,1],[0,1]]` sends `(P,Q)` to `(P,P+Q)`, and `[[0,1],[−1,0]]` sends it to `(−Q,P)`. Full fine level requires `N≥3`, fine `Γ₁` requires `N≥4`, and `Γ₀` is coarse at every positive `N`. Our `K₁` fixes the first column `e₁`. AdelicAlgebraicGroups §5.2 fixes the second row covector instead; only their `SL₂` intersections agree. These full compact opens are not related by basis-swap conjugation.
+Full elliptic level uses a column `F=(P,Q)ᵗ`, standardly `(τ/N,1/N)ᵗ` with pairing `ζ_N`.
+Classical left multiplication gives `(aP+bQ,cP+dQ)ᵗ`; finite-adelic right translation
+acts by `F·g=adj(g)F=det(g)g⁻¹F=(dP−bQ,−cP+aQ)ᵗ`. Adjugation reverses products
+and has determinant `det(g)`, so this is a right action with the required pairing law.
+On SL₂ it is inversion; on GL₂ the determinant factor is essential.
+The point projection retains Q, the cyclic projection retains ⟨Q⟩, and the multiplicative projection inverts
+`⟨Q⟩→μ_N`, `R↦e_N(P,R)`, with `α(e_N(P,Q))=Q`.
+Full fine level requires `N≥3`, fine `Γ₁` requires `N≥4`, and `Γ₀` is coarse at every positive `N`. Use the conventional `K₁(N)` for matrices with `c≡0,d≡1`, fixing the second row covector modulo `N`, in agreement with AdelicAlgebraicGroups §5.2 and Casselman newvector theory. Write `K₁^{pt}(N)` for the point stabilizer `a≡1,c≡0`, fixing the first column `e₁` modulo `N`. Section P.4 defines both subgroups. Their `SL₂` intersections agree. They are conjugate
+by `g_N=[[0,−1],[N,0]]`, with `g_N⁻¹K₁^{pt}(N)g_N=K₁(N)`; §8.14 identifies
+this right translation with the quotient-isogeny map W_N. Under the specified moduli and complex comparisons, the classical point-marked curve `Y₁(N)` retaining Q corresponds to `K₁^{pt}(N)`, not to conventional `K₁(N)`; the latter corresponds to `Y_μ(N)`. Section 8.14 states both identifications.
 
 For `GL₂` the determinant component datum uses `Y=ℝˣ/ℝ_{>0}={±1}`. At principal `N`-level it has `φ(N)` geometric points and model `μ_N^prim`. Replacing `Y` by one point gives the strict torus datum, with `(ℤ/N)ˣ/{±1}` and the maximal-real cyclotomic model. At `N=3` these sets have two and one points respectively; at `N=1,2` the sign quotient has one point and the formula `φ(N)/2` is inapplicable. All isomorphisms and uniqueness statements retain the specified complex comparison. A normal compactification with the same open is not thereby the specified minimal compactification.
 
@@ -107,11 +116,52 @@ This uses [Local datum foundations, §P.3](#p3-hodge-filtrations-and-reflex-fiel
 
 **Target.** `TauCeti.Shimura.level_foundations`. Construct the compact-open level interface on the actual finite adelic group supplied by AA.1, with intersections, conjugation and rational component stabilizers. Adopt AdelicAlgebraicGroups §4.3's `Neat.IsNeatLevel` and `Neat.exists_isNeatLevel_le`, including their faithful algebraic representation hypothesis. For the effective domain image of a rationally neat arithmetic subgroup, prove trivial point stabilizers using compactness and neatness; retain the ineffective kernel separately. Construct the `GL₂`, genus-`g` Siegel `(g≥1)`, strict singleton torus and terminal genus-zero examples, with their `S`-maps, domain and reflex-field comparisons. Construct the CM torus from the types of §5.1 when that layer is used; no CM theorem is an input to Layers 0–3. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), Proposition 3.5, §§5–6 and Example 12.4(b), pp.34,57–70,112.)
 
+**Elliptic datum and level representation.** At i use
+`h_i(a+bi)=[[a,b],[-b,a]]`, and the usual GL₂ action on H±. Its genus-one
+symplectic realization is `ρ(A)=det(A)A⁻ᵗ`, with period map `ℓ_τ(x,y)=xτ+y`.
+These are the g=1 specialization of AbelianSchemesAndArithmeticModuli A5.8's
+period and lattice representation, extended from SL₂ to GL₂ by det(A).
+The positive-polarization Riemann form has E(e₁,e₂)=1. The Siegel datum form
+is ψ=−E, so ψ(e₁,e₂)=−1, as in §5.0 and PELModuli M5.1; E=−ψ is PELModuli M0.11.
+Thus `ℓ_i(ρ(h_i(z))v)=zℓ_i(v)`. Sections 5.0 and 8.13 construct the moduli
+and adelic lattice comparisons using this representation. The standard full
+frame is `(τ/N,1/N)ᵗ`, with the actions of Conventions.
+
+**Elliptic subgroups.** For every positive N, use the integral inclusion
+GL₂(ℤ̂)↪GL₂(𝔸_f) and reduction modulo N. Write K(N) for the reduction kernel
+and K₀(N) for {c≡0}. Define
+
+```text
+K₁^{pt}(N) = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : a ≡ 1, c ≡ 0 (mod N) },
+K₁(N)     = { [[a,b],[c,d]] ∈ GL₂(ℤ̂) : c ≡ 0, d ≡ 1 (mod N) }.
+```
+
+Use AdelicAlgebraicGroups §5.2's number-field-congruence-levels subgroup for K₁(N)
+over ℚ, and prove the displayed inverse-image description. The finite stabilizers
+are ModularCurvesPartII §3.8's levelGamma1 and levelGamma1Mu, respectively;
+their inverse images are its point and multiplicative open levels. In the
+tautological representation `K₁^{pt}` fixes e₁ and K₁ fixes e₂ᵗ. Under ρ these
+are the stabilizers of e₂ and e₁ᵗ; K₀ preserves the level line e₂, hence ⟨Q⟩.
+Prove compact openness, `K(N)≤K₁^{pt}(N)`, `K₁(N)≤K₀(N)`, and for N∣M the
+inclusions `K₁^{pt}(M)≤K₁^{pt}(N)` and `K₁(M)≤K₁(N)`. Both inverse images in
+SL₂(ℤ) equal the discrete Γ₁(N). Prove `det K₁^{pt}(N)=det K₁(N)=ℤ̂×`,
+with witnesses diag(1,u) and diag(u,1). AdelicAlgebraicGroups §5.2's component
+formula then gives connected curves with coordinate τ↦[τ,1] on Γ₁(N)\ℍ.
+For `g_N=[[0,−1],[N,0]]`, prove `g_N⁻¹K₁^{pt}(N)g_N=K₁(N)`.
+
 **Checks.**
 
-- `GL₂` principal level `N≥3` is rationally neat; `N=2` retains `−I`.
-- An infinite ineffective central kernel is removed before the effective freeness assertion.
-- The terminal genus-zero datum has one point and reflex field `ℚ`.
+- ρ(T)=[[1,0],[-1,1]] for T=[[1,1],[0,1]], and
+  ℓ_(τ+1)(ρ(T)(x,y))=x(τ+1)+(y−x)=ℓ_τ(x,y). Using T instead of ρ(T) fails.
+- GL₂ principal level N≥3 is rationally neat; N=2 retains −I.
+- At N=1 both groups are GL₂(ℤ̂). Modulo 5, diag(1,2) belongs only to
+  `K₁^{pt}`, and diag(2,1) only to K₁; g₅⁻¹diag(1,2)g₅=diag(2,1).
+- An infinite ineffective central kernel is removed before effective freeness.
+- The terminal genus-zero datum has one point and reflex field ℚ.
+
+This uses AdelicAlgebraicGroups AA.1 and §5.2 (integral inclusion, reduction,
+compact-open congruence levels and components), ModularCurvesPartII §3.8
+(finite stabilizers), and AbelianSchemesAndArithmeticModuli A5.8 (period lattice).
 
 ### P.5 Real approximation and maximal tori
 
@@ -827,7 +877,7 @@ Normality is preserved by finite invariants; characterize normalization componen
 
 ([J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), Remark 3.13(a), p.39; neat tower p.58; general finite quotient from §3.4a.)
 
-This uses [3.4 Algebraic maps of Shimura data](#34-algebraic-maps-of-shimura-data); [3.4a Quasi-projective finite quotients](#34a-quasi-projective-finite-quotients); [1.3 Holomorphic finite level maps](#13-holomorphic-finite-level-maps); [3.3 Unique algebraization at neat level](#33-unique-algebraization-at-neat-level); [Local datum foundations, §P.6](#p6-finite-analytic-quotients-and-bundle-descent); [ModularCurves, layer 0 scheme theoretic prerequisites](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#layer-0-scheme-theoretic-prerequisites); [SchemeAndStackFoundations, §1.17, finite group quotients, on projective sources; local §3.4a on quasi-projective sources](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients-and-artins-bootstrap); [SchemeAndStackFoundations, §§1.17–1.23, quotients and stacks](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients-and-artins-bootstrap); [ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification), with the exact supplier contracts above.
+This uses [3.4 Algebraic maps of Shimura data](#34-algebraic-maps-of-shimura-data); [3.4a Quasi-projective finite quotients](#34a-quasi-projective-finite-quotients); [1.3 Holomorphic finite level maps](#13-holomorphic-finite-level-maps); [3.3 Unique algebraization at neat level](#33-unique-algebraization-at-neat-level); [Local datum foundations, §P.6](#p6-finite-analytic-quotients-and-bundle-descent); [ModularCurves, layer 0 scheme theoretic prerequisites](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#layer-0-scheme-theoretic-prerequisites); [SchemeAndStackFoundations, §1.17, finite group quotients, on projective sources; local §3.4a on quasi-projective sources](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients); [SchemeAndStackFoundations, §§1.17–1.23, quotients and stacks](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients); [ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification), with the exact supplier contracts above.
 
 ### 3.5a The o-minimal structure R_an,exp
 
@@ -1001,13 +1051,45 @@ Apply the separating section system of Baily–Borel 10.11 as formulated in Pink
 
 This uses [3.9 Codimension-one boundary and auxiliary data](#39-codimension-one-boundary-and-auxiliary-data); [2.3 Analytic automorphic graded ring](#23-analytic-automorphic-graded-ring); [2.7 Baily–Borel algebraization](#27-bailyborel-algebraization); [2.8 Koecher principle and boundary codimension](#28-koecher-principle-and-boundary-codimension); [ComplexComparisonPartII, Layer C2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c2-projective-and-proper-consequences-of-coherent-gaga); [2.4 Automorphic sections separating strata](#24-automorphic-sections-separating-strata), with the exact supplier contracts above.
 
+### 3.17 Analytic cell decomposition of R_an,exp
+
+**Target.** `TauCeti.Shimura.ran_exp_analytic_cell_decomposition`. Work with the o-minimal structure `R_an,exp` of §3.5a on `ℝ` and the cells of §3.4c, in its coordinates. Define the analytic cells of `ℝⁿ` by the induction of §3.4c, requiring every defining function to be real analytic: `ℝ⁰` is an analytic cell; if `D⊆ℝⁿ` is an analytic cell, which is a real analytic submanifold of `ℝⁿ` by (1) below, then the graph `{x : Fin.tail x∈D, x 0=f(Fin.tail x)}` of an `R_an,exp`-definable function `f` on `D` whose restriction to `D` is real analytic is an analytic cell of the same dimension, and so is the band `{x : Fin.tail x∈D, l(Fin.tail x)<x 0<u(Fin.tail x)}`, of dimension one more, where each of `l, u` is such a function or absent and `l<u` on `D` when both are present. An analytic cell decomposition is a cell decomposition in the sense of §3.4c all of whose cells are analytic cells. Prove:
+
+1. an analytic cell of dimension `d` in `ℝⁿ` is a connected real analytic submanifold of `ℝⁿ` of dimension `d`;
+2. for finitely many `R_an,exp`-definable subsets `A₁,…,A_k` of `ℝⁿ` there is an analytic cell decomposition of `ℝⁿ` partitioning each `A_i`.
+
+Statement (1) follows by the induction that defines the cells: the graph of a real analytic function on a real analytic submanifold `D` is a real analytic submanifold, carried homeomorphically onto `D` by `Fin.tail`, and a band is an open subset of the real analytic submanifold `{x : Fin.tail x∈D}`, homeomorphic to `D×(0,1)` through the continuous bounds; so an analytic cell of dimension `d` is homeomorphic to `(0,1)^d`, hence connected. Statement (2) is the analytic cell decomposition theorem for `R_an,exp` of van den Dries and Miller (Israel J. Math. 85 (1994)), as cited in their *Geometric categories and o-minimal structures*; it is not derived in this section. ([van den Dries–Miller, Geometric categories and o-minimal structures](https://people.math.osu.edu/miller.1987/newg.pdf), §4.2, p.12, citing [van den Dries–Miller, On the real exponential field with restricted analytic functions](https://doi.org/10.1007/BF02758635).)
+
+*Needs:* §3.4c (*Monotonicity and cell decomposition*); §3.5a (*The o-minimal structure R_an,exp*).
+
+**Checks.**
+
+- The graph of `exp` over the band `ℝ⊆ℝ¹` is an analytic cell of dimension one, a connected real analytic curve in `ℝ²`.
+- The graph of `x↦x|x|` over `ℝ` is a cell of §3.4c and a `C¹` submanifold of `ℝ²`, but not a real analytic submanifold near the origin: its tangent line there is the axis of the base coordinate, so near the origin it would be the graph of an analytic function of that coordinate equal to `x|x|`, whose second derivative jumps from `−2` to `2` at `0`. An analytic cell decomposition partitioning this graph therefore has `{0}` as a cell of the induced decomposition of `ℝ`.
+- For `|x|` the base cells `(−∞,0)`, `{0}`, `(0,∞)` carry the analytic defining functions `−x`, `0`, `x`; a single cell over `ℝ` is impossible, since `|x|` is not analytic at `0`.
+- In `ℝ⁰` the only cell decomposition is `{ℝ⁰}`, and it is analytic.
+
+### 3.20 Definable Remmert–Stein closure
+
+**Target.** `TauCeti.Shimura.definable_remmert_stein`. Fix an o-minimal expansion of `R_an`, and let `S` be a smooth complex algebraic variety, definability of subsets of `S^an` being understood as in §3.5d. Let `E⊆S^an` be a closed complex analytic subset, of any dimension and not required to be definable, and `A⊆S^an∖E` a closed complex analytic subset of `S^an∖E` that is definable. Prove that the closure of `A` in `S^an` is a closed complex analytic subset of `S^an`. It is definable, as the closure of a definable set (§3.4b). This is the closure theorem given by the local definable-analytic dimension and extension arguments of §3.5d; the statement rests on Peterzil–Starchenko's Theorem 4.4 and is not derived in this section. ([Peterzil–Starchenko, Complex analytic geometry and analytic-geometric categories](https://doi.org/10.1515/crelle.2009.002), Theorem 4.4.)
+
+*Needs:* §3.4b (*O-minimal structures and definable maps*); §3.5d (*Definable Chow*).
+
+**Checks.**
+
+- For `S=𝔸¹`, `E={0}` and `A=ℂ∖{0}`, the closure is `ℂ`.
+- Definability of `A` cannot be dropped. In `S=𝔸²` with coordinates `(z,w)`, let `E={z=0}` and `A` the graph of `w=exp(1/z)` over `z≠0`, closed and analytic in `S^an∖E`. Its closure is `A∪E`, and the intersection of `A∪E` with the line `{w=1}` is the point `(0,1)` together with the points `(1/(2πik),1)`, `k≠0`, which accumulate at it; an analytic subset of that line is discrete or the whole line, so the closure is not analytic at `(0,1)`. Correspondingly `A` is not definable: its intersection with `{w=1}` would be an infinite discrete definable set.
+- Definability of `E` is not needed. In `S=𝔸²` with coordinates `(z,w)`, let `E={z=0}∪{(n,5) : n∈ℤ}`, closed and analytic in `S^an`; its intersection with the line `{w=5}` is the infinite discrete set `{(n,5) : n∈ℤ}`, so `E` is not definable. The set `A={(z,0) : z≠0}`, the intersection of the line `{w=0}` with `S^an∖E`, is definable and closed and analytic in `S^an∖E`, and its closure is the line `{w=0}`, which is analytic.
+- Closedness of `A` in `S^an∖E` cannot be dropped: for `S=𝔸¹` and `E=∅` the open unit disc is definable and analytic in itself, and its closure, the closed disc, is not an analytic subset of `ℂ`.
+- For `E=S^an` the only permitted `A` is `∅`, whose closure is `∅`.
+
 ### Examples
 
 The smooth source `ℂ` and the coarse torsion target `Y(1)=𝔸¹` admit the nonalgebraic holomorphic map `exp`; this rules out extending Borel algebraicity to every torsion quotient. A constant map into a neat quotient is algebraic. In the independent definable argument, `q=exp(2πiz)` requires the real exponential together with restricted analytic sine/cosine; semialgebraic or `R_an` structure alone does not suffice.
 
 ### Dependencies
 
-The external inputs are Tau Ceti's semialgebraic sets, cylindrical algebraic decompositions and `TauCeti.semialgebraicDim`; [AdelicAlgebraicGroups, §3.7, containment of subgroup Siegel sets](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#37-subgroup-containment-and-orbit-maps); [AdelicAlgebraicGroups, §3.6, real Siegel sets](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#36-cusps-for-one-fixed-maximal-compact); [AlgebraicModuliForArithmeticGeometry, §§9.4–9.5, resolution and SNC compactification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#95-snc-compactification-and-cartier-separation); [ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification); [ComplexComparisonPartII, Layer C2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c2-projective-and-proper-consequences-of-coherent-gaga); [ComplexComparisonPartII, Layer C4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c4-analytic-images-chow-algebraization-and-morphism-comparison); [SchemeAndStackFoundations, §§1.17–1.23, quotients and stacks](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients-and-artins-bootstrap); [SchemeAndStackFoundations, §1.17, finite group quotients, on projective sources; local §3.4a on quasi-projective sources](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients-and-artins-bootstrap); [Local datum foundations, §P.3](#p3-hodge-filtrations-and-reflex-fields); [Local datum foundations, §P.1](#p1-pure-data-and-special-pairs); [Local datum foundations, §P.6](#p6-finite-analytic-quotients-and-bundle-descent); [ModularCurves, layer 0 scheme theoretic prerequisites](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#layer-0-scheme-theoretic-prerequisites); [ReductiveGroups, layer 7 structure theory](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroups/README.md#layer-7-structure-theory).
+The external inputs are Tau Ceti's semialgebraic sets, cylindrical algebraic decompositions and `TauCeti.semialgebraicDim`; [AdelicAlgebraicGroups, §3.7, containment of subgroup Siegel sets](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#37-subgroup-containment-and-orbit-maps); [AdelicAlgebraicGroups, §3.6, real Siegel sets](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#36-cusps-for-one-fixed-maximal-compact); [AlgebraicModuliForArithmeticGeometry, §§9.4–9.5, resolution and SNC compactification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#95-snc-compactification-and-cartier-separation); [ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification); [ComplexComparisonPartII, Layer C2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c2-projective-and-proper-consequences-of-coherent-gaga); [ComplexComparisonPartII, Layer C4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c4-analytic-images-chow-algebraization-and-morphism-comparison); [SchemeAndStackFoundations, §§1.17–1.23, quotients and stacks](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients); [SchemeAndStackFoundations, §1.17, finite group quotients, on projective sources; local §3.4a on quasi-projective sources](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients); [Local datum foundations, §P.3](#p3-hodge-filtrations-and-reflex-fields); [Local datum foundations, §P.1](#p1-pure-data-and-special-pairs); [Local datum foundations, §P.6](#p6-finite-analytic-quotients-and-bundle-descent); [ModularCurves, layer 0 scheme theoretic prerequisites](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#layer-0-scheme-theoretic-prerequisites); [ReductiveGroups, layer 7 structure theory](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroups/README.md#layer-7-structure-theory).
 
 Earlier constructions used here are 0.4 Proper effective arithmetic action; 1.3 Holomorphic finite level maps; 1.6 Holomorphic maps of data; 2.1 Rational boundary components and incidence; 2.3 Analytic automorphic graded ring; 2.4 Automorphic sections separating strata; 2.7 Baily–Borel algebraization; 2.8 Koecher principle and boundary codimension; 2.9 `Level` maps on minimal compactifications.
 
@@ -1322,28 +1404,45 @@ Earlier constructions used here are 0.5 Finite analytic component decomposition;
 
 **Target.** `TauCeti.Shimura.rational_siegel_moduli`. Construct the rational polarized moduli input used here, using AbelianSchemesAndArithmeticModuli `A0`–`A6` and SchemeAndStackFoundations' representability and quotient machinery. For `g≥1`, a rational symplectic space `(V,ψ)` of dimension `2g`, an integral symplectic lattice and compact open `K⊂GSp(V,ψ)(𝔸_f)`, specify the moduli functor of polarized abelian schemes up to quasi-isogeny, with positive rational polarization ray and a `K`-orbit of symplectic finite-adelic realization isomorphisms. Include its equivalent integral moduli charts with fixed polarization type and sufficiently small integral level. Construct the smooth quasi-projective `ℚ`-scheme at fine/neat levels, its universal abelian family on fine integral charts, changes of lattice and level, and coarse finite quotients at other levels by §3.4a. A coarse level carries no universal abelian family assertion. These rational Siegel contracts concern the characteristic-zero moduli problem and its complex families. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), §6 and Theorem 8.17 in the symplectic case, pp.66–70,88–91.)
 
+
+
 **Checks.**
 
 - Principal full level `N≥3` gives a fine integral chart with its universal polarized abelian scheme.
 - At full level 2 the automorphism `−1` survives; only coarse moduli is asserted.
 - Changing the integral lattice within the rational symplectic space retains the quasi-isogeny equivalence and its actual level orbit.
 
-**Target.** `TauCeti.Shimura.siegel_moduli_uniformization`. Construct the complex analytic uniformization and universal-family comparison of these charts with the Siegel double quotient of Layers 1–3. Use the Riemann bilinear relations and AbelianSchemesAndArithmeticModuli `A5`, comparing homology, integral lattices, polarizations and finite-adelic levels. Give pullback, morphism and level-change laws. For `g=1` identify this rational Siegel moduli functor with the full ordered-basis elliptic functor of ModularCurves §5B; compare AA.5.2’s adelic/analytic components with the independently supplied ModularCurvesPartII §§1.2–1.5 and §3.14 algebraic-curve uniformization, preserving the ordered basis and pairing value. This identification is constructed here; §§5.11–5.13 and 8.9 verify canonical reciprocity, and §§8.11–8.13 verify the determinant and row-action laws. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), §6, especially Proposition 6.3, pp.70–71, and Theorem 6.11, p.74; [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md), §§1.2–1.5,3.14.)
+**Target.** `TauCeti.Shimura.siegel_moduli_uniformization`. Construct the complex analytic uniformization and universal-family comparison of these charts with the Siegel double quotient of Layers 1–3. Use the Riemann bilinear relations and AbelianSchemesAndArithmeticModuli `A5`, comparing homology, integral lattices, polarizations and finite-adelic levels. Give pullback, morphism and level-change laws. For g=1 use §P.4's fixed representation, Hodge map, period map and polarization:
+E(e₁,e₂)=1 and ψ=−E. This constructs their genus-one moduli realization. In an integral principal-level chart,
+right precomposition by `ρ(u)` on the level is exactly `F↦adj(u)F` on its column
+of torsion sections. Identify this rational Siegel moduli functor with the full ordered-basis elliptic functor of ModularCurves §5B; compare AA.5.2’s adelic/analytic components with the independently supplied ModularCurvesPartII §§1.2–1.5 and §3.14 algebraic-curve uniformization, preserving the ordered basis and pairing value. This identification is constructed here; §§5.11–5.13 and 8.9 verify canonical reciprocity, and §§8.11–8.13 verify the determinant and adjugate right-action laws. ([Milne, SVI](https://jmilne.org/math/xnotes/svi.pdf), §6, especially Proposition 6.3, pp.70–71, and Theorem 6.11, p.74; [ModularCurvesPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md), §§1.2–1.5,3.14.)
 
 *Needs:* §§P.4, 1.1–1.4, 2.7, 3.3 and 3.4a (the Siegel datum and its double quotient, level maps and
 translations, its algebraization at neat level and its coarse finite quotients);
 AbelianSchemesAndArithmeticModuli Layers A0, A1, A2, A3, A4, A5 and A6 (abelian schemes, rigidity,
 duality and polarizations, isogenies and level structures, Tate realizations, complex uniformization and
-the Riemann bilinear relations, Hom and quasi-isogenies); SchemeAndStackFoundations §§1.17 and 1.23
-(quotients and representability, fine and coarse moduli spaces); ModularCurves §5.2 (full ordered bases
+the Riemann bilinear relations, Hom and quasi-isogenies); SchemeAndStackFoundations §§1.14a, 1.17 and 1.23
+(representability, quotients, fine and coarse moduli spaces); ModularCurves §5.2 (full ordered bases
 and fixed pairing); AdelicAlgebraicGroups §5.2 (`GL₂` over `ℚ` and principal levels); ModularCurvesPartII
 §§1.2–1.5 and 3.14 (elliptic uniformization, the analytic Weil pairing, open modular uniformization).
 
 **Checks.**
 
 - At genus one all elliptic curves carry the canonical principal polarization, including the universal full-level family.
-- The determinant of a row-basis change raises the Weil pairing to that determinant; a basis swap inverts it.
+- Both classical left multiplication and adelic right adjugation raise the Weil pairing to the matrix determinant; exchanging P and Q inverts it.
 - The genus-zero terminal datum and `Spec ℚ` are constructed directly, without a nonempty full-CM algebra.
+
+**Canonical-polarization pairing contract.** Consume
+AbelianSchemesAndArithmeticModuli A3.5–A3.7's exact identity
+`e_n^A(P,λ_E^can(Q))=e_n^E(P,Q)`, with `λ_E^can=φ_{O(0)}` the positive
+principal polarization and `e_n^E` the existing equation-normalized elliptic pairing.
+Its Tate realization is
+A4.1's pairing. At the standard frame `(τ/n,1/n)ᵗ` its value is ζ_n.
+
+The genus-one Siegel chart identifies the family, full column frame and
+multiplier with Y_full(n). It is the genus-one Siegel-chart map in the equality of comparisons of
+PELModuli M5.3a.
+
 
 ### 5.1 CM types, reflex fields and reflex norms
 
@@ -2525,7 +2624,8 @@ Expose the following operations and laws.
 - In Type take apex and endpoints `ℕ`, first leg `n↦2n` and second leg `n↦n+1`. Using `TypeCat.ofHom` for the two functions, at `n=3` the native span evaluates the ordered legs to 6 and 4 respectively. These ordered evaluations distinguish the legs.
 - For two endomorphisms `p1,p2` of a supplied apex with `p1` distinct from `p2`, the first-leg evaluation is not `p2`. A construction that swaps the two legs fails this test.
 - After `Over.pullback(b)`, evaluation at the first WalkingSpan arrow is `Over.pullback(b).map(p1)`.
-- For `GL₂, K = GL₂(ℤ̂)` and `g` equal to `diag(p,1)` at a prime `p` and the identity elsewhere, `J = K ∩ gKg⁻¹` is the preimage of the lower-triangular subgroup `mod p`, which stabilizes the line spanned by `e₂`; its index in `K` is `p+1 = |P¹(𝔽_p)|`, and both legs of the Hecke span have degree `p+1` over the coarse `j`-line, the classical `T_p`.
+- For `GL₂, K = GL₂(ℤ̂)` and `g` equal to `diag(p,1)` at a prime `p` and the identity elsewhere, `J = K ∩ gKg⁻¹` is the preimage of the lower-triangular subgroup `mod p`, which stabilizes the tautological line spanned by `e₂`
+  (the `e₁` line in the ρ realization); its index in `K` is `p+1 = |P¹(𝔽_p)|`, and both legs of the Hecke span have degree `p+1` over the coarse `j`-line, the classical `T_p`.
 - The transpose-`T₂/T₂` composite over `ℂ` is the nodal fibre product of §1.5, whose off-diagonal component has two normalization points above `(0,0)`. Field extension of the actual canonical composite retains this node.
 - Under an effective-free common target, `P` is normal and the normalization comparison is an isomorphism. At coarse level the same conclusion is excluded by the preceding `T₂` check.
 - `J` is `K` intersect `gKg⁻¹`, not `K` intersect `g⁻¹Kg`.
@@ -2640,7 +2740,7 @@ Prove `GL2Modular.full_level_is_canonical` as follows. For `N≥3`, the `ℚ`-sc
 
 Throughout this result, `N≥3`; `GL₂` datum is the standard homology-weight minus one datum of §P.4. The fine generic-fibre full-level moduli scheme and analytic comparison are the suppliers' actual constructions.
 
-Identify `GL₂=GSp2` and an elliptic curve with its canonical principal polarization. Prove the genus-one comparison of §5.0 Siegel moduli with ModularCurves's `Y_full(N)`, retaining the determinant/Weil-pairing convention. Section 5.0 and ModularCurvesPartII §§1.2–1.5 compare homology, Tate modules and the ordered level basis with the Layer 3 complex variety.
+Use §5.0’s genus-one symplectic realization `ρ(A)=det(A)A⁻ᵗ` and identify an elliptic curve with its canonical principal polarization. Prove the genus-one comparison of §5.0 Siegel moduli with ModularCurves's `Y_full(N)`, retaining the determinant/Weil-pairing convention. Section 5.0 and ModularCurvesPartII §§1.2–1.5 compare homology, Tate modules and the ordered level basis with the Layer 3 complex variety.
 
 Apply §§5.11–5.13 to verify the normalized CM action on the represented elliptic special pairs and their Tate levels.
 
@@ -2653,7 +2753,7 @@ Apply Layer 4 Artin-convention conversion, including the field of definition of 
 
 ([J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), 6.3, pp.70–71; 6.11, p.74; 14.12, p.125.)
 
-This uses [Local datum foundations, §P.4](#p4-levels-and-basic-examples); [Local datum foundations, §P.3](#p3-hodge-filtrations-and-reflex-fields); [4.4 Canonical-model condition](#44-canonical-model-condition); [4.1 Milne geometric Artin conversion](#41-milne-geometric-artin-conversion); [5.10 Main theorem of complex multiplication](#510-main-theorem-of-complex-multiplication); [5.11 Polarization and level in CM reciprocity](#511-polarization-and-level-in-cm-reciprocity); [5.12 Siegel special points are full CM](#512-siegel-special-points-are-full-cm); [5.13 The Siegel canonical model](#513-the-siegel-canonical-model); [5.0 Rational polarized Siegel moduli](#50-rational-polarized-siegel-moduli); [ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing), with the exact supplier contracts above.
+This uses [Local datum foundations, §P.4](#p4-levels-and-basic-examples); [Local datum foundations, §P.3](#p3-hodge-filtrations-and-reflex-fields); [4.4 Canonical-model condition](#44-canonical-model-condition); [4.1 Milne geometric Artin conversion](#41-milne-geometric-artin-conversion); [5.10 Main theorem of complex multiplication](#510-main-theorem-of-complex-multiplication); [5.11 Polarization and level in CM reciprocity](#511-polarization-and-level-in-cm-reciprocity); [5.12 Siegel special points are full CM](#512-siegel-special-points-are-full-cm); [5.13 The Siegel canonical model](#513-the-siegel-canonical-model); [5.0 Rational polarized Siegel moduli](#50-rational-polarized-siegel-moduli); [ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurves, §5.2 full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#52-full-ordered-bases-and-fixed-pairing), with the exact supplier contracts above.
 
 ### 8.10 Full-level modular curve comparison over Q
 
@@ -2663,7 +2763,9 @@ Throughout this result, `N≥3`; full `H±` datum and principal adelic level; no
 
 Use §§8.9 and 4.12 to descend the complex moduli identification to a `ℚ`-isomorphism.
 
-Use the existing AA.5 principal-level component calculation and ModularCurvesPartII §3.14 comparison to identify its complex effect with the double-quotient formula.
+Use the existing AA.5 principal-level component calculation and ModularCurvesPartII §3.14 comparison to identify its complex effect with the double-quotient formula. The specified representation of §P.4 realizes its full-level marking as
+`(P,Q)ᵗ=(τ/N,1/N)ᵗ`, of pairing `ζ_N`. Its projections give the standard point
+and multiplicative markings on E_τ with the same parameter and differential.
 
 Verify compatibility with the universal elliptic family/level interpretation through §5.0.
 
@@ -2675,7 +2777,7 @@ Verify compatibility with the universal elliptic family/level interpretation thr
 
 ([J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), 6.3, pp.70–71; 6.11, p.74; 13.7(a), p.119; [Richard Pink, Arithmetical Compactification of Mixed Shimura Varieties](https://people.math.ethz.ch/~pink/ftp/phd/PinkDissertation.pdf), 10.9, p.175; 12.9, p.200 (author-typeset version); [Tau Ceti Project, Adelic algebraic groups roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md), 52-`gl₂`-over-`ℚ`-and-principal-levels.)
 
-This uses [8.9 Canonical reciprocity for full elliptic level](#89-canonical-reciprocity-for-full-elliptic-level); [4.12 Uniqueness of canonical models](#412-uniqueness-of-canonical-models); [8.8 Abelian-type tower from Layer 6](#88-abelian-type-tower-from-layer-6); [AdelicAlgebraicGroups, §5.2, GL₂ over ℚ and principal levels](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing), with the exact supplier contracts above.
+This uses [8.9 Canonical reciprocity for full elliptic level](#89-canonical-reciprocity-for-full-elliptic-level); [4.12 Uniqueness of canonical models](#412-uniqueness-of-canonical-models); [8.8 Abelian-type tower from Layer 6](#88-abelian-type-tower-from-layer-6); [AdelicAlgebraicGroups, §5.2, GL₂ over ℚ and principal levels](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurves, §5.2 full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#52-full-ordered-bases-and-fixed-pairing), with the exact supplier contracts above.
 
 ### 8.11 Determinant is the Weil-pairing morphism
 
@@ -2698,7 +2800,7 @@ Both are `ℚ`-morphisms `Y_full(N)_Q → μ_N^prim` agreeing on complex points;
 
 ([J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), §13, The Galois action on the connected components, `(64)`, p.119; §14, Siegel proof, p.125; [J. S. Milne, Modular Functions and Modular Forms](https://www.jmilne.org/math/CourseNotes/MF.pdf), Lemma 8.7, p.100, read with the fixed reference root `ζ_ref` of ModularCurvesPartII §§1.2–1.5; [J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), §5, Zero-dimensional Shimura varieties, `GL₂` example, p.63; [Tau Ceti Project, Adelic algebraic groups roadmap](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md), 52-`gl₂`-over-`ℚ`-and-principal-levels.)
 
-This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.7 Galois action on connected components](#87-galois-action-on-connected-components); [8.6 Zero-dimensional Shimura varieties and their canonical models](#86-zero-dimensional-shimura-varieties-and-their-canonical-models); [4.1 Milne geometric Artin conversion](#41-milne-geometric-artin-conversion); [AdelicAlgebraicGroups, §5.2, GL₂ over ℚ and principal levels](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels); [ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [8.9 Full-level modular model is canonical](#89-canonical-reciprocity-for-full-elliptic-level); [ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing); [AlgebraicModuliForArithmeticGeometry, §3.5, polarized descent, with local §4.9b field descent](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#35-geometric-comparisons-and-polarized-descent), with the exact supplier contracts above.
+This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.7 Galois action on connected components](#87-galois-action-on-connected-components); [8.6 Zero-dimensional Shimura varieties and their canonical models](#86-zero-dimensional-shimura-varieties-and-their-canonical-models); [4.1 Milne geometric Artin conversion](#41-milne-geometric-artin-conversion); [AdelicAlgebraicGroups, §5.2, GL₂ over ℚ and principal levels](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels); [ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [8.9 Full-level modular model is canonical](#89-canonical-reciprocity-for-full-elliptic-level); [ModularCurves, §5.2 full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#52-full-ordered-bases-and-fixed-pairing); [AlgebraicModuliForArithmeticGeometry, §3.5, polarized descent, with local §4.9b field descent](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#35-geometric-comparisons-and-polarized-descent), with the exact supplier contracts above.
 
 ### 8.12 Fixed-pairing fibre over a primitive root
 
@@ -2708,7 +2810,7 @@ Throughout this result, the fibre is formed after cyclotomic base change; its sc
 
 Use §8.11 and the functoriality of fibre products to restrict `GL2Modular.full_level_iso`.
 
-Apply ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 fixed-pairing uniformization with the calibrated basis: if `ζ=ζ_ref^u`, replace the first standard torsion generator by `u` times it.
+Apply ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 fixed-pairing uniformization with the calibrated basis: if `ζ=ζ_ref^u`, use right `diag(u,1)`, which multiplies Q by u and leaves P fixed.
 
 Import ModularCurvesPartII §4.10 open connectedness and smooth-curve irreducibility. This has no compactification prerequisite.
 
@@ -2719,72 +2821,179 @@ Import ModularCurvesPartII §4.10 open connectedness and smooth-curve irreducibi
 
 ([J. S. Milne, Modular Functions and Modular Forms](https://www.jmilne.org/math/CourseNotes/MF.pdf), 8.7–8.8, p.100; [J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), 5.17, pp.59–61; connected components in section 13, p.119.)
 
-This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.11 Determinant is the Weil-pairing morphism](#811-determinant-is-the-weil-pairing-morphism); [ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §4.10, geometric connectedness of a fixed-pairing curve](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#410-geometric-connectedness-of-a-fixed-pairing-curve); [ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification); [ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing); `CategoryTheory.Over.pullback`, with the exact supplier contracts above.
+This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.11 Determinant is the Weil-pairing morphism](#811-determinant-is-the-weil-pairing-morphism); [ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §4.10, geometric connectedness of a fixed-pairing curve](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#410-geometric-connectedness-of-a-fixed-pairing-curve); [ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification); [ModularCurves, §5.2 full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#52-full-ordered-bases-and-fixed-pairing); `CategoryTheory.Over.pullback`, with the exact supplier contracts above.
 
-### 8.13 Row-basis and adelic right actions
+### 8.13 Column frames and adelic right actions
 
-Prove `GL2Modular.row_basis_right_translation` as follows. For `N≥3` and `u` in `GL₂(ℤ̂)` with reduction `[[a,b],[c,d]]`, right translation `[x,A]→[x,A u]` corresponds under `GL2Modular.full_level_iso` to `(P,Q)→(aP+cQ,bP+dQ)`. The Weil pairing changes by exponent `det(u mod N)`, so this map sends `Y(N,ζ)` to `Y(N,ζ^{det u})`. General finite-adelic `g` is compared through the two isogeny legs at the intersection level, not by pretending `g` has an integral reduction.
+Prove `GL2Modular.frame_right_translation`. For `N≥3` and `u∈GL₂(ℤ̂)` reducing to
+`[[a,b],[c,d]]`, right translation `[τ,A]↦[τ,Au]` corresponds under
+`GL2Modular.full_level_iso` to
 
-Throughout this result, the source `K(N)` is normalized by `GL₂(ℤ̂)`; full-level bases use the ModularCurves row convention.
+```text
+(P,Q)ᵗ·u = adj(u)(P,Q)ᵗ = (dP−bQ,−cP+aQ)ᵗ.
+```
 
-Write the level as `η:V(𝔸_f)→V_f(E)`. Milne 6.3 identifies it with `[ah,a η]`. Replacing `η` by `η` composed with `u` changes `a η` to `(a η)u`.
+The pairing changes by `det(u mod N)`, taking `Y(N,ζ)` to `Y(N,ζ^{det u})`.
+Prove composition with `adj(uv)=adj(v)adj(u)`. This is the actual tower right
+translation. Inverse-only GL₂ multiplication would give pairing exponent det(u)⁻¹,
+rather than det(u).
 
-Evaluate precomposition on the two standard column generators: columns of `u` give `aP+cQ` and `bP+dQ`. Thus the ordered basis is a row with right multiplication.
+Use the level representation of §§P.4 and 5.0. Explicitly, for rational `γ∈GL₂(ℚ)` between the corresponding components of H±, `ℓ_(γτ)(ρ(γ)v)=det(γ)ℓ_τ(v)/(cτ+d)`.
+For a finite adelic A put `L_A=ℚ²∩ρ(A)ℤ̂²` and use the elliptic curve
+`ℂ/ℓ_τ(L_A)`. The level is the completion identification supplied by `ρ(A)`;
+its level-N sections are the images of its two standard generators in `L_A/NL_A`, interpreted in `(1/N)L_A/L_A`.
+Prove invariance under `[τ,A]∼[γτ,γA]` with the displayed fibre scalar.
+At A=1 this is exactly `F_τ=(τ/N,1/N)ᵗ`. Right integral u preserves the lattice
+and changes its generator column by `ρ(u)ᵗ=adj(u)`, proving the required action
+on every integral chart. The same representation and lattice formula supply the comparison for all A.
+This is the genus-one specialization of the Siegel moduli construction and its
+precomposition law (Milne, Proposition 6.3), with the representation specified in §5.0.
 
-Use ModularCurves Weil-pairing bilinearity for the determinant exponent. For nonintegral `g` use ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3 isogeny/Hecke comparison and the actual intersection-level span.
+For classical left `γ∈SL₂(ℤ)`, multiplication `γF_τ` is carried to `F_(γτ)` by
+`z↦z/(cτ+d)`. For adelic right γ, the period is `γ⁻¹τ` and the fibre multiplier
+is `(a−cτ)⁻¹`. The point, multiplicative and cyclic forgetful maps retain the
+original elliptic family, parameter and differential.
+
+For nonintegral g compare the two genuine isogeny legs at the intersection level,
+using ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3. A nonintegral matrix has
+no reduction modulo N; no direct finite-frame action is asserted for it.
 
 **Checks.**
 
-- For `u=[[1,1],[0,1]]` the basis goes to `(P,P+Q)`, not `(P+Q,Q)`.
-- For `u=[[0,1],[-1,0]]` the basis goes to `(-Q,P)`; determinant is one and pairing stays fixed.
-- For `diag(v,1)`, pairing is raised to `v` and the component changes unless `v=1 mod N`.
+- For T=[[1,1],[0,1]], right T gives `(P−Q,Q)ᵗ`, period `τ−1`; classical left T gives `(P+Q,Q)ᵗ`, period `τ+1`.
+- Right `[[0,1],[-1,0]]` gives `(-Q,P)ᵗ` and preserves the pairing.
+- Right `diag(v,1)` gives `(P,vQ)ᵗ`, pairing `ζ^v`, and leaves the multiplicative marking fixed.
+- Right `[[1,b],[0,d]]` fixes Q; right `[[a,b],[0,1]]` fixes the multiplicative marking.
+- At A=1 the standard cusp has `q=exp(2πiτ)`, canonical `μ_N⊂Tate(q)` and
+  `dt/t=2πi dz`; the forgetful differential multiplier is one.
 
-([J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), 6.3, pp.70–71; [Tau Ceti contributors, Tau Ceti roadmap: Modular curves](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md), Conventions, item 5: Full level and actions.)
+([Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf),
+Proposition 6.3, pp.70–71; ModularCurves Convention 5 and ModularCurvesPartII §§3.13–3.14.)
 
-This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.11 Determinant is the Weil-pairing morphism](#811-determinant-is-the-weil-pairing-morphism); [8.2 Right translation laws on the algebraic tower](#82-right-translation-laws-on-the-algebraic-tower); [8.4 Algebraic Hecke correspondence](#84-algebraic-hecke-correspondence); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing), with the exact supplier contracts above.
+This uses [§P.4](#p4-levels-and-basic-examples) and [§5.0](#50-rational-polarized-siegel-moduli); [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.11 Determinant is the Weil-pairing morphism](#811-determinant-is-the-weil-pairing-morphism); [8.2 Right translation laws on the algebraic tower](#82-right-translation-laws-on-the-algebraic-tower); [8.4 Algebraic Hecke correspondence](#84-algebraic-hecke-correspondence); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurves, §5.2 full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#52-full-ordered-bases-and-fixed-pairing), with the exact supplier contracts above.
 
 ### 8.14 Gamma-one modular curve comparison
 
-Prove `GL2Modular.gamma1_iso` as follows. For `N≥4`, the canonical `ℚ`-scheme at `K₁(N)={u in GL₂(ℤ̂):u e₁=e₁ mod N}` is `ℚ`-isomorphic to the fine curve `Y₁(N)_Q` representing `(E,P)` with `P` of exact order `N`. The comparison is induced by the full-level forgetful map and preserves its specified point and its complex `Γ₁(N)` uniformization.
+Prove `GL2Modular.gamma1_iso` as follows. For `N≥4`, the canonical `ℚ`-scheme at the point stabilizer `K₁^{pt}(N)` of §P.4 is `ℚ`-isomorphic to the fine curve `Y₁(N)_ℚ` representing `(E,R)` with `R` of exact order `N`. The comparison is induced by the full-level forgetful map and preserves its specified point and its complex `Γ₁(N)` uniformization.
 
-Throughout this result, `N≥4`; `K₁` fixes `e₁` (first column), so the row convention retains `P`.
+Thus `Y₁(N)` here is the point-marked curve attached to `K₁^{pt}(N)`, not to the
+conventional subgroup `K₁(N)` with `d≡1`. Its standard complex parametrization remains
+`τ ↦ (ℂ/(ℤ+τℤ),1/N)`.
 
-Choose a full principal level `M` divisible by `N` with `M≥3` and pass to the finite quotient of its level problem by the stabilizer of the chosen `N`-point.
+Prove `GL2Modular.mu_iso` as well. For `N≥4`, construct the `ℚ`-isomorphism
 
-Use §8.3 and the ModularCurves and ModularCurvesPartII §3.14 fine quotient comparison to descend `GL2Modular.full_level_iso`. Exact moduli representability at `N≥4` eliminates automorphisms.
+```text
+Sh_{K₁(N)}(GL₂,H±) ≅ Y_μ(N)_ℚ,
+```
 
-Use ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3 and ModularCurvesPartII §§8.3–8.5 to match forgetful and diamond morphisms over `ℚ`.
+where `K₁(N)` is the subgroup of §P.4 and the target is the fine moduli scheme of
+ModularCurves §5.1a, representing embeddings `α : μ_N ↪ E[N]`. The comparison preserves
+the universal elliptic curve and its multiplicative marking. It is induced by the same
+full-level comparison as `gamma1_iso`, using the multiplicative stabilizer quotient.
+Require compatibility with the specified complex uniformization: in the supplied
+`Γ₁(N)\ℍ` coordinate, its moduli map is
+
+```text
+τ ↦ (E_τ, α_τ),     E_τ = ℂ/(ℤ+τℤ),     α_τ(exp(2πi/N)) = 1/N.
+```
+
+Descend the full-level analytic uniformization and its family from §8.10 along
+the effective free stabilizer quotient, using §§8.3 and P.6 and ModularCurvesPartII
+§3.14. This constructs the isomorphism onto the analytification of Y_μ(N),
+including its local families. ModularForms §10D supplies the explicit map on
+complex points and its differential du, not a general analytification theorem.
+Prove that this descended map agrees with that specified map and differential.
+The diagram from this analytic quotient to the analytification of the canonical model
+and then through `mu_iso` agrees with this `μ_N`-marked uniformization, including the
+local families, rather than merely identifying the underlying complex curves. Use the
+specified complex-point map of ModularForms §10D and the standard full frame
+`(τ/N,1/N)ᵗ` of ModularCurvesPartII §3.14. Its point and multiplicative projections
+retain the same elliptic curve, parameter τ and differential.
+
+For g_N=[[0,−1],[N,0]], right translation R_g_N is a ℚ-isomorphism
+from `Sh_(K₁^{pt}(N))` to `Sh_(K₁(N))`, and prove the marked-family identity
+
+```text
+mu_iso ∘ R_g_N = W_N ∘ gamma1_iso.
+```
+
+Its base map on τ↦[τ,1] is w_Nτ=−1/(Nτ). On the standard frame, the lattice
+at [τ,g_N] is Nℤτ+ℤ; the isogeny from E_τ is u↦Nu, with kernel ⟨Q⟩.
+The comparison to E_(w_Nτ) is u↦−u/(Nτ), so their composite is u↦−u/τ.
+Consequently the quotient marking satisfies α(ζ_N)=−φ(P), exactly as in
+ModularCurves §5.1a, and differential pullback is −τ⁻¹du.
+This is an isogeny comparison between the two levels, separate from the
+same-family forgetful maps. After cyclotomic base change the latter identification
+v_ζ:(E,α)↦(E,α(ζ)) commutes with u_μ,u₁ and preserves du; its marked-family
+map is conjugated to ⟨a⟩₁∘v_ζ by ζ↦ζ^a, so it is not the rational comparison
+above. This descent issue, rather than a failure of the complex diagram, is
+why v_ζ cannot replace mu_iso over ℚ. On the underlying curves the exceptional
+levels N=4,6 can lose the sign distinction; the marked families retain it.
+
+Throughout these results N≥4. The tautological stabilizers and their ρ-realizations
+are those of §P.4: point level fixes the level vector e₂, and multiplicative level
+fixes e₁ᵗ; the corresponding entry conditions are a=1,c=0 and c=0,d=1. Both targets are fine schemes over `ℚ`; their algebraic moduli data are
+supplied by ModularCurves §§5.1–5.1a, not reconstructed here.
+
+Choose a full principal level M divisible by N with M≥3. ModularCurves
+§§6.1–6.2 supply the finite quotient moduli: the point quotient retains Q,
+and its eighth quotient identification gives the multiplicative structure
+α(e_N(P,Q))=Q. Use these quotient identifications. ModularCurvesPartII §§3.8–3.9 and 5.17 identify
+it with Y_H for H=K₁(N) and supply the level reduction from M to N.
+Together with §§8.3 and 8.10, their fine analytic quotient comparison proves
+both isomorphisms. Use the point and multiplicative versions of
+ModularCurvesPartII §§7.1a, 7.3–7.4, 8.3–8.5 and 9.1–9.3 to match the
+level, forgetful, diamond and isogeny maps, as specified in §8.21.
 
 **Checks.**
 
 - At `N=4` a point of exact order four excludes the residual minus-one automorphism.
 - At `N=1,2` the comparison cannot be labelled a fine universal elliptic scheme.
-- AdelicAlgebraicGroups §5.2 uses `c≡0,d≡1`, the stabilizer of the second row covector. Here `a≡1,c≡0` fixes the first column vector. The two intersections with `SL₂` agree as `Γ₁(N)`, so import the identity-component uniformization. For the full adelic moduli dictionary retain this roadmap’s first-column level; basis-swap conjugation does not identify these compact opens.
+- AdelicAlgebraicGroups §5.2's `K₁(N)` is exactly our `K₁(N)`, with `c≡0,d≡1`.
+  It is not `K₁^{pt}(N)`. Both have discrete subgroup `Γ₁(N)`, but their universal markings
+  and corresponding algebraic moduli problems are different.
+- For a full frame with `e_N(P,Q)=ζ`, the multiplicative quotient has `α(ζ)=Q`.
+  Right `[[a,b],[0,1]]` gives `(P−bQ,aQ)ᵗ`, pairing `ζ^a`, and the same α.
+  Right `[[1,b],[0,d]]` instead fixes Q and gives the point stabilizer.
+- Right diag(a,1) induces ⟨a⟩₁ on the point quotient; right diag(1,d)
+  induces ⟨d⁻¹⟩_μ on the multiplicative quotient. Hence replacing g_N by
+  g_N diag(1,u) gives ⟨u⁻¹⟩_μ∘W_N in the identity above.
+- For N=5, τ=i, the quotient marking ζ₅↦−i/5 goes to 1/5 under u↦iu;
+  its differential multiplier is i. An opposite pairing sign gives −i instead.
+- At the standard complex cusp, `α_τ` is the canonical `μ_N` inside `Tate(q)` under
+  `t=exp(2πiu)`; W_N instead has base map τ↦−1/(Nτ).
 
-([Tau Ceti contributors, Tau Ceti roadmap: Modular curves](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md), Layer 5A: Tate normal form and `Y₁(N)` for `N≥4`; [J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), 5.29 and 13.7, pp.65,119.)
+([Tau Ceti contributors, Tau Ceti roadmap: Modular curves](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md), §5.1: Tate normal form and `Y₁(N)` for `N≥4`; [J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), 5.29 and 13.7, pp.65,119.)
 
-This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.3 Finite level maps and effective deck groups](#83-finite-level-maps-and-effective-deck-groups); [8.13 Row-basis and adelic right actions](#813-row-basis-and-adelic-right-actions); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4); [AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization), with the exact supplier contracts above.
+This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.3 Finite level maps and effective deck groups](#83-finite-level-maps-and-effective-deck-groups); [8.13 Column frames and adelic right actions](#813-column-frames-and-adelic-right-actions); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurves, §5.1 Tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#51-tate-normal-form-and-y₁n-for-n4); [AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization), with the exact supplier contracts above.
+
+The multiplicative comparison uses ModularCurves §§2.5, 5.1a, 5.2 and 6.1–6.2
+for pairing, representability and finite quotients; ModularCurvesPartII §§3.8–3.9,
+3.14 and 5.17 for the common level quotient and its analytic family; and
+ModularForms §10D for its explicit complex-point and differential normalization.
 
 ### 8.15 Gamma-zero coarse modular curve comparison
 
-Prove `GL2Modular.gamma0_coarse_iso` as follows. For `N>0`, the canonical `ℚ`-scheme at `K₀(N)={u in GL₂(ℤ̂):u preserves the line (ℤ/N)e₁}` is `ℚ`-isomorphic to the coarse curve `Y₀(N)_Q` for elliptic curves with a cyclic order-`N` subgroup. At `N=1` this is the `j`-line. The assertion is an isomorphism of coarse schemes, not fine representability or a bijection with rational isomorphism classes over every field.
+Prove `GL2Modular.gamma0_coarse_iso` as follows. For `N>0`, the canonical `ℚ`-scheme at `K₀(N)={[[a,b],[c,d]] in GL₂(ℤ̂):c≡0 (mod N)}` is `ℚ`-isomorphic to the coarse curve `Y₀(N)_Q` for elliptic curves with a cyclic order-`N` subgroup. At `N=1` this is the `j`-line. The assertion is an isomorphism of coarse schemes, not fine representability or a bijection with rational isomorphism classes over every field.
 
 Work on the characteristic-zero generic fibre with positive `N`. The cyclic-subgroup problem and its coarse space are the actual ModularCurves constructions.
 
 Choose full `M`-level with `N` dividing `M` and `M≥3`; use the subgroup stabilizer and its finite coarse quotient.
 
-Compare this quotient with the canonical finite-level quotient from §8.3, via §8.10 and the first-column convention.
+Compare this quotient with the canonical finite-level quotient from §8.3, via §8.10 and the cyclic projection F↦⟨Q⟩.
 
 Use ModularCurves `9E` and ModularCurvesPartII §3.14 and ModularCurvesPartII §§8.3–8.5 to identify the coarse scheme and its analytic quotient.
 
 **Checks.**
 
 - For `N=1` the `j`-line has elliptic objects with automorphisms; it is not a fine scheme with a universal elliptic curve.
+- Right upper triangular labels preserve ⟨Q⟩; right [[a,0],[c,d]] gives
+  (dP,−cP+aQ)ᵗ and preserves ⟨P⟩ instead.
 - For `N=6` use the general coarse construction, not the prime diamond-quotient theorem of ModularCurves Layer 10.
 
 ([J. S. Milne, Modular Functions and Modular Forms](https://www.jmilne.org/math/CourseNotes/MF.pdf), 8.6, p.100; [Tau Ceti contributors, Tau Ceti roadmap: Modular curves](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md), Layer 9E: the coarse `j`-line and `Y₀(N)`.)
 
-This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.3 Finite level maps and effective deck groups](#83-finite-level-maps-and-effective-deck-groups); [8.13 Row-basis and adelic right actions](#813-row-basis-and-adelic-right-actions); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurves, 9e the coarse j line and y₀n](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9e-the-coarse-j-line-and-y₀n); [AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization); [ModularCurves, 9d coarse moduli schemes and finite quotients](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9d-coarse-moduli-schemes-and-finite-quotients), with the exact supplier contracts above.
+This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.3 Finite level maps and effective deck groups](#83-finite-level-maps-and-effective-deck-groups); [8.13 Column frames and adelic right actions](#813-column-frames-and-adelic-right-actions); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurves, 9e the coarse j line and y₀n](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9e-the-coarse-j-line-and-y₀n); [AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization); [ModularCurves, 9d coarse moduli schemes and finite quotients](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9d-coarse-moduli-schemes-and-finite-quotients), with the exact supplier contracts above.
 
 ### 8.16 Minimal compactification of the full modular curve
 
@@ -2888,6 +3097,12 @@ This uses [8.18 Reflex-field descent of the minimal compactification](#818-refle
 
 Prove `GL2Modular.cusp_tate_comparison` as follows. The `GL₂` minimal/modular compact comparison identifies the cusp subschemes, their residue fields and their formal neighborhoods with the generalized-elliptic/Tate charts of ModularCurvesPartII §§6.1–6.2 and 4.8 and ModularCurvesPartII §§8.3–8.5 and ModularCurvesPartII §§4.1–4.8, 5.11 and 6.3. At a chosen complex cusp of width `w`, the local analytic coordinate is `q_c=exp(2 π i z/w)`, with `q=exp(2 π i z)=q_c^w` after a chosen cusp representative. `Over` the supplier's cusp residue field, the completed local ring of the normal curve is `k(c)[[q_c]]`, using its chosen Tate parameter; changes of cusp representative introduce the specified roots of unity.
 
+At K₁(N), the infinity cusp has the canonical μ_N⊂Tate(q), width one and parameter
+q=exp(2πiτ), with differential dt/t=2πi du. Its cusp field is ℚ. At `K₁^{pt}(N)`
+the marked Tate point ζ_N needs the cyclotomic field, modulo the effective sign
+stabilizer on the coarse cusp. These statements include the multiplicative level
+in the compact comparison, with its stated coarse ranges at small N.
+
 Throughout this result, `N≥3` for full fine open level; other levels use their stated coarse curve and cusp stabilizers. Choose a cusp label, uniformizer and field embedding; no universal `ℚ`-rationality assertion.
 
 Compare the scheme boundary by extension of the open isomorphism and ModularCurvesPartII §§4.1–4.8, 5.11 and 6.3 boundary identification.
@@ -2907,7 +3122,13 @@ This uses [8.16 Minimal compactification of the full modular curve](#816-minimal
 
 ### 8.21 Compatibility of modular and canonical correspondences
 
-Prove `GL2Modular.tower_compatibility` as follows. The `ℚ`-isomorphisms for full, `Γ₁` and `Γ₀` levels commute with all admissible level maps and the ordered Hecke isogeny correspondences, with the Weil-pairing component transport dictated by §8.13. Their compact extensions commute with the extended finite legs and the cusp/Tate charts. On coefficient sheaves, differential pullback and pull-push normalizations are precisely those of ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3.
+Prove `GL2Modular.tower_compatibility` as follows. The `ℚ`-isomorphisms for full, point `K₁^{pt}`, multiplicative `K₁` and cyclic `K₀` levels commute with all admissible level maps and the ordered Hecke isogeny correspondences, with the Weil-pairing component transport dictated by §8.13. Their compact extensions commute with the extended finite legs and the cusp/Tate charts. On coefficient sheaves, differential pullback and pull-push normalizations are precisely those of ModularCurvesPartII §§7.1a, 7.3–7.4 and 9.1–9.3.
+
+This includes Sh_(K(M))→Sh_(K₁(N))→Sh_(K₀(N)) for N∣M, whose second
+moduli map is (E,α)↦(E,α(μ_N)), and the point analogue; the inclusions
+`K₁(M)≤K₁(N)`, `K₁^{pt}(M)≤K₁^{pt}(N)`; both diamond actions; and the Hecke
+isogeny spans at these levels. The algebraic and analytic μ-level inputs are the
+multiplicative versions of the cited ModularCurves and ModularCurvesPartII targets.
 
 Throughout this result, only the stated fine/coarse ranges and supplier's actual Hecke isogeny moduli are used; integral bad-prime models are not inferred.
 
@@ -2919,13 +3140,17 @@ Identify cusp formal maps using §8.20 and ModularCurvesPartII §§4.1–4.8, 5.
 
 **Checks.**
 
-- For an integral unipotent at principal level the first generator stays `P` and the second becomes `P+Q`.
+- For an integral unipotent at principal level right T gives `(P−Q,Q)ᵗ`, while classical left T gives `(P+Q,Q)ᵗ`.
+- Right diag(a,1) is ⟨a⟩₁ on Y₁; right diag(1,d) is ⟨d⁻¹⟩_μ on Y_μ.
+  At N=7, d=2 the latter is ⟨4⟩_μ, distinct from ⟨2⟩_μ.
+- The square mu_iso∘R_g_N=W_N∘gamma1_iso commutes on universal curves
+  and differential lines, with multiplier −τ⁻¹, not just on coarse points.
 - For a nonintegral adelic prime isogeny, compare both legs rather than a putative automorphism of `Y_full(N)`.
 - For prime `N≥5` diamonds with `H ≤ (ℤ/N)^×/{±1}`, verify the ModularCurves Layer 10 quotient range; use ModularCurvesPartII §§5.2, 5.15–5.16 and 5.19 for full/composite compact levels.
 
 ([J. S. Milne, Introduction to Shimura varieties](https://jmilne.org/math/xnotes/svi.pdf), 5.29, pp.65–66; 6.3, pp.70–71; 13.6–13.8, pp.118–119; [Richard Pink, Arithmetical Compactification of Mixed Shimura Varieties](https://people.math.ethz.ch/~pink/ftp/phd/PinkDissertation.pdf), 12.3(b), p.197.)
 
-This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.11 Determinant is the Weil-pairing morphism](#811-determinant-is-the-weil-pairing-morphism); [8.12 Fixed-pairing fibre over a primitive root](#812-fixed-pairing-fibre-over-a-primitive-root); [8.13 Row-basis and adelic right actions](#813-row-basis-and-adelic-right-actions); [8.14 Gamma-one modular curve comparison](#814-gamma-one-modular-curve-comparison); [8.15 Gamma-zero coarse modular curve comparison](#815-gamma-zero-coarse-modular-curve-comparison); [8.4 Algebraic Hecke correspondence](#84-algebraic-hecke-correspondence); [8.19 Functoriality on minimal compactifications](#819-functoriality-on-minimal-compactifications); [8.20 Modular cusp loci and Tate parameters](#820-modular-cusp-loci-and-tate-parameters); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurvesPartII, §§4.1–4.8, 5.11 and 6.3, formal cusps and cusp fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#63-cusp-fields-and-pairing-components); [AlgebraicModuliForArithmeticGeometry, §3.5, polarized descent, with local §4.9b field descent](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#35-geometric-comparisons-and-polarized-descent), with the exact supplier contracts above.
+This uses [8.10 Full-level modular curve comparison over Q](#810-full-level-modular-curve-comparison-over-q); [8.11 Determinant is the Weil-pairing morphism](#811-determinant-is-the-weil-pairing-morphism); [8.12 Fixed-pairing fibre over a primitive root](#812-fixed-pairing-fibre-over-a-primitive-root); [8.13 Column frames and adelic right actions](#813-column-frames-and-adelic-right-actions); [8.14 Gamma-one modular curve comparison](#814-gamma-one-modular-curve-comparison); [8.15 Gamma-zero coarse modular curve comparison](#815-gamma-zero-coarse-modular-curve-comparison); [8.4 Algebraic Hecke correspondence](#84-algebraic-hecke-correspondence); [8.19 Functoriality on minimal compactifications](#819-functoriality-on-minimal-compactifications); [8.20 Modular cusp loci and Tate parameters](#820-modular-cusp-loci-and-tate-parameters); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurvesPartII, §§4.1–4.8, 5.11 and 6.3, formal cusps and cusp fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#63-cusp-fields-and-pairing-components); [AlgebraicModuliForArithmeticGeometry, §3.5, polarized descent, with local §4.9b field descent](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#35-geometric-comparisons-and-polarized-descent), with the exact supplier contracts above.
 
 ### 8.22 General-data canonical tower
 
@@ -2970,19 +3195,44 @@ Supply only this arithmetic minimal/open interface to those two downstream consu
 
 This uses [7.14 Canonical models for every pure datum](#714-canonical-models-for-every-pure-datum); [8.22 General-data canonical tower](#822-general-data-canonical-tower); [8.17 Arithmetic codimension-one partial compactification](#817-arithmetic-codimension-one-partial-compactification); [8.18 Reflex-field descent of the minimal compactification](#818-reflex-field-descent-of-the-minimal-compactification); [8.19 Functoriality on minimal compactifications](#819-functoriality-on-minimal-compactifications), with the exact supplier contracts above.
 
+### 8.24 Prime-to-level symplectic monodromy of fixed-pairing Siegel charts
+
+Prove `SiegelModuli.prime_to_level_monodromy` as follows. Let `g≥1`, `N≥3`, `ℓ` a prime not dividing `N`, `ψ` the standard alternating form on `ℤ^{2g}` with Gram matrix `[[0,I_g],[−I_g,0]]`, and `K(N)=ker(GSp_{2g}(ℤ̂)→GSp_{2g}(ℤ/N))`. Let `M_N` be the fine integral chart of §5.0 for the lattice `(ℤ^{2g},ψ)`, principal polarization type and level `K(N)`: the smooth quasi-projective `ℚ`-scheme carrying the universal family `(A,λ,η)`, where `A` is an abelian scheme of relative dimension `g`, `λ` a principal polarization and `η:(ℤ/N)^{2g}→A[N]` an isomorphism with `e_{λ,N}(ηx,ηy)=w^{ψ(x,y)}` for a section `w` of `μ_N^prim`, `e_{λ,N}` being the polarized Weil pairing. Write `w_N:M_N→μ_N^prim` for this pairing value. For a primitive `N`-th root of unity `ζ`, let `Y_N^ζ` be the fibre of `w_N` over `ζ`, an open and closed subscheme of `M_N⊗_ℚℚ(ζ)`. For a primitive `ℓ`-th root of unity `ζ′`, let `P_ℓ^{ζ′}→Y_N^ζ⊗_{ℚ(ζ)}ℚ(ζ,ζ′)` be the scheme of symplectic level-`ℓ` structures on the universal family: the isomorphisms `η_ℓ:(ℤ/ℓ)^{2g}→A[ℓ]` with `e_{λ,ℓ}(η_ℓx,η_ℓy)=ζ′^{ψ(x,y)}`, on which `Sp_{2g}(𝔽_ℓ)` acts on the right by `η_ℓ↦η_ℓ∘γ`. Prove:
+
+- `Y_N^ζ` is nonempty and geometrically connected over `ℚ(ζ)`; at `g=1` it is the curve `Y(N,ζ)` of §8.12, of ordered bases of `E[N]` with Weil pairing `ζ`.
+- `P_ℓ^{ζ′}` is a finite étale `Sp_{2g}(𝔽_ℓ)`-torsor over `Y_N^ζ⊗_{ℚ(ζ)}ℚ(ζ,ζ′)` and is geometrically connected over `ℚ(ζ,ζ′)`. After every field extension of `ℚ(ζ,ζ′)` it is therefore a connected Galois cover with group `Sp_{2g}(𝔽_ℓ)`.
+- The pullback of `A` to `P_ℓ^{ζ′}` carries the tautological symplectic level-`ℓ` structure. For `N∣N′` with `ℓ∤N′` and a primitive `N′`-th root of unity `ξ`, the level-change map `M_{N′}→M_N` of §5.0, which sends `η′` to `x↦η′((N′/N)x̃)` for any lift `x̃` of `x`, carries `Y_{N′}^ξ` into `Y_N^{ξ^{N′/N}}⊗ℚ(ξ)`, and `P_ℓ^{ζ′}` over `Y_{N′}^ξ` is the pullback of `P_ℓ^{ζ′}` over `Y_N^{ξ^{N′/N}}`, compatibly with the universal families and the `Sp_{2g}(𝔽_ℓ)`-actions. The formation of `Y_N^ζ` and `P_ℓ^{ζ′}` commutes with every field extension.
+
+Complex points. By §5.0, `M_N(ℂ)^an` is the double quotient `Sh_{K(N)}` of the Siegel datum `(GSp_{2g},S^±)`, and the universal family is the quotient of the lattice family over the Siegel upper half-space `ℍ_g`. As `Sp_{2g}` is simply connected and `ν(K(N))=ℤ̂^×∩(1+Nℤ̂)`, the element `a_u=diag(I_g,uI_g)` having multiplier `u`, §0.6 gives `π₀(Sh_{K(N)})≅ℚ_{>0}∖𝔸_f^×/ν(K(N))≅(ℤ/N)^×`, a set of `φ(N)` elements. The `a_u`, `u∈ℤ̂^×`, represent all classes and normalize `K(N)`, so by §0.5 every component is `Γ(N)∖ℍ_g` with `Γ(N)=G(ℚ)_+∩K(N)=ker(Sp_{2g}(ℤ)→Sp_{2g}(ℤ/N))`, since the multiplier of an element of `G(ℚ)_+∩GSp_{2g}(ℤ̂)` lies in `ℚ_{>0}∩ℤ̂^×={1}`. Over that component the fibre homology of the family is `ℤ^{2g}`, on which `Γ(N)` acts through `Sp_{2g}(ℤ)`.
+
+First assertion. Precomposing `η` with `diag(I_g,uI_g)`, `u∈(ℤ/N)^×`, multiplies `ψ` by `u` and replaces `w_N` by `w_N^u`, so, `M_N` being nonempty, all `φ(N)` fibres of `w_N⊗ℂ` are nonempty. Each fibre is open and closed, hence a nonempty union of connected components of `M_N⊗ℂ`, of which there are `φ(N)` by the count above and ComplexComparisonPartII §C4.5. So each fibre is one component, and `Y_N^ζ⊗ℂ` is connected; since `ℚ̄⊂ℂ`, `Y_N^ζ` is connected over an algebraic closure of `ℚ(ζ)`, that is, geometrically connected.
+
+Second assertion. `A[ℓ]` is finite étale and `e_{λ,ℓ}` is perfect and alternating because `λ` is principal (AbelianSchemesAndArithmeticModuli §A3.7), so `P_ℓ^{ζ′}` is a finite étale `Sp_{2g}(𝔽_ℓ)`-torsor. Over `ℂ` its analytification is the quotient by `Γ(N)` of `ℍ_g×F`, where `F` is the set of level-`ℓ` structures of pairing `ζ′` on `H₁/ℓH₁=(ℤ/ℓ)^{2g}`, so its connected components correspond to the `Γ(N)`-orbits on `F`. The image `Γ̄` of `Γ(N)` in `GL_{2g}(𝔽_ℓ)` preserves `e_{λ,ℓ}`, so it lies in `Sp(e_{λ,ℓ})`, a group of order `|Sp_{2g}(𝔽_ℓ)|` acting simply transitively on `F`. Strong approximation for `Sp_{2g}`, simply connected with `Sp_{2g}(ℝ)` noncompact (AdelicAlgebraicGroups §4.2), makes `Γ(N)` dense in the open subgroup `Sp_{2g}(ℤ̂)∩K(N)`, whose image in `Sp_{2g}(𝔽_ℓ)` is that of `Sp_{2g}(ℤ_ℓ)` because `ℓ∤N`; smoothness of `Sp_{2g}` over `ℤ` (Tau Ceti's `TauCeti.Symplectic.instSmoothCoordinateHopfAlgebra`) lifts every point of `Sp_{2g}(𝔽_ℓ)` through the thickenings `ℤ/ℓ^{k+1}→ℤ/ℓ^k` to `Sp_{2g}(ℤ_ℓ)`. Hence `Γ̄` has order `|Sp_{2g}(𝔽_ℓ)|`, so `Γ̄=Sp(e_{λ,ℓ})` acts transitively on `F`, `P_ℓ^{ζ′}⊗ℂ` is connected by ComplexComparisonPartII §C4.5, and `P_ℓ^{ζ′}` is geometrically connected as before.
+
+Third assertion. The transition compatibility of Weil pairings (AbelianSchemesAndArithmeticModuli §A3.5) gives `e_{λ,N}(η′((N′/N)x̃),η′((N′/N)ỹ))=e_{λ,N′}(η′(x̃),η′(ỹ))^{N′/N}=(ξ^{N′/N})^{ψ(x,y)}`. The scheme `P_ℓ^{ζ′}` is formed from the universal family, which pulls back to the universal family along the level change of §5.0; fibres and schemes of level structures commute with base change.
+
+*Needs:* §§0.5, 0.6 and 5.0 (component decomposition, abelianized components, the Siegel charts with their complex uniformization, universal families and level changes); §8.12 (the fixed-pairing curve `Y(N,ζ)`); AdelicAlgebraicGroups §4.2 (strong approximation for semisimple groups); Tau Ceti `TauCeti.Symplectic.instSmoothCoordinateHopfAlgebra` (smoothness of `Sp_{2g}` over `ℤ`); AbelianSchemesAndArithmeticModuli §§A3.5 and A3.7 (Weil pairings, their transition compatibility, polarized Weil pairings); ComplexComparisonPartII §C4.5 (connected components under analytification).
+
+**Checks.**
+
+- At `g=1`, `Y_N^ζ` is `Y(N,ζ)` and `P_ℓ^{ζ′}⊗ℂ` is `Γ(Nℓ)∖ℍ→Γ(N)∖ℍ`, with group `SL₂(𝔽_ℓ)=Sp₂(𝔽_ℓ)`: the stabilizer in `Γ(N)` of a level-`ℓ` structure is `Γ(N)∩Γ(ℓ)=Γ(Nℓ)`. For `N=3`, `ℓ=2` the degree is `|SL₂(𝔽₂)|=6`.
+- At `g=2`, `N=3`, `ℓ=2`, `ζ′=−1` lies in `ℚ`, so `P_2^{−1}` is defined over `ℚ(ζ)` itself, of degree `|Sp₄(𝔽₂)|=2⁴·(2²−1)·(2⁴−1)=720` over `Y_3^ζ`.
+- Fixing `ζ′` is needed: the scheme of level-`ℓ` structures with arbitrary primitive pairing value is a `GSp_{2g}(𝔽_ℓ)`-torsor over `Y_N^ζ⊗ℚ(ζ,ζ′)` whose geometric components are the `ℓ−1` schemes `P_ℓ^{ζ′}`; at `ℓ=3` it has two, and at `ℓ=2` it is `P_2^{−1}` itself.
+- `ℓ∤N` is needed: if `ℓ∣N`, the map `x↦η((N/ℓ)x̃)` trivializes `A[ℓ]` over `Y_N^ζ`, so the analogous scheme of level-`ℓ` structures is the disjoint union of `|Sp_{2g}(𝔽_ℓ)|` copies of `Y_N^ζ⊗ℚ(ζ,ζ′)`, not connected.
+
 ### Examples
 
 At full `N=3` the `j`-map has degree `|GL₂(𝔽₃)|/2=24` and two geometric pairing components; its maximal-level target is not neat and it ramifies at elliptic points. For maximal level and `g=diag(p,1)`, both `T_p` legs have degree `p+1`. Full `N=6` compactification uses generalized elliptic curves rather than prime-only diamond quotients. At the infinity cusp of full `N`-level, `q_c=exp(2πiz/N)` and `q=q_c^N`. Minimal extensions can ramify at cusps even when the open maps are étale.
 
 ### Dependencies
 
-The external inputs are [AdelicAlgebraicGroups, §5.2, GL₂ over ℚ and principal levels](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels); [AlgebraicModuliForArithmeticGeometry, §3.5, polarized descent, with local §4.9b field descent](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#35-geometric-comparisons-and-polarized-descent); [AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization); [ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification); [ComplexComparisonPartII, Layer C4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c4-analytic-images-chow-algebraization-and-morphism-comparison); [ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §§6.1–6.2 and 4.8, compact comparison and cusp parameters](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#61-compact-analyticalgebraic-modular-comparison); [ModularCurvesPartII, §4.10, geometric connectedness of a fixed-pairing curve](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#410-geometric-connectedness-of-a-fixed-pairing-curve); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurvesPartII, §§5.2, 5.15–5.16 and 5.19, coarse compactifications](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#52-integral-coarse-modular-curves); [ModularCurvesPartII, §§4.1–4.8, 5.11 and 6.3, formal cusps and cusp fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#63-cusp-fields-and-pairing-components); [5.0 Rational polarized Siegel moduli](#50-rational-polarized-siegel-moduli); [8.9 Full-level modular model is canonical](#89-canonical-reciprocity-for-full-elliptic-level); [8.9 Full-level modular model is canonical](#89-canonical-reciprocity-for-full-elliptic-level); [Local datum foundations, §P.3](#p3-hodge-filtrations-and-reflex-fields); [Local datum foundations, §P.1](#p1-pure-data-and-special-pairs); [Local datum foundations, §P.4](#p4-levels-and-basic-examples); `AlgebraicGeometry.IsFinite`; `AlgebraicGeometry.IsOpenImmersion`; `AlgebraicGeometry.IsProper`; `AlgebraicGeometry.Scheme`; `CategoryTheory.Functor`; `CategoryTheory.Limits.span`; `CategoryTheory.Limits.spanCompIso`; `CategoryTheory.Over`; `CategoryTheory.Over.pullback`; `CategoryTheory.Over.pullbackComp`; `CategoryTheory.Over.pullbackId`; [ModularCurves, 0d finite étale schemes and galois actions](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#0d-finite-étale-schemes-and-galois-actions); [ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4); [ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing); [ModularCurves, 9d coarse moduli schemes and finite quotients](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9d-coarse-moduli-schemes-and-finite-quotients); [ModularCurves, 9e the coarse j line and y₀n](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9e-the-coarse-j-line-and-y₀n).
+The external inputs are [AdelicAlgebraicGroups, §5.2, GL₂ over ℚ and principal levels](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels); [AlgebraicModuliForArithmeticGeometry, §3.5, polarized descent, with local §4.9b field descent](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#35-geometric-comparisons-and-polarized-descent); [AlgebraicModuliForArithmeticGeometry, §5.4, closures and normalization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#54-closures-and-normalization); [ComplexComparisonPartII, §C−1.1, analytic spaces and analytification](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#c-11-analytic-local-models-and-scheme-analytification) and [ComplexComparisonPartII, Layer C0, coherent analytic modules](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c0-coherent-analytic-modules-and-coherent-analytification); [ComplexComparisonPartII, Layer C4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md#layer-c4-analytic-images-chow-algebraization-and-morphism-comparison); [ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison); [ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level); [ModularCurvesPartII, §§6.1–6.2 and 4.8, compact comparison and cusp parameters](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#61-compact-analyticalgebraic-modular-comparison); [ModularCurvesPartII, §4.10, geometric connectedness of a fixed-pairing curve](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#410-geometric-connectedness-of-a-fixed-pairing-curve); [ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125); [ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent); [ModularCurvesPartII, §§5.2, 5.15–5.16 and 5.19, coarse compactifications](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#52-integral-coarse-modular-curves); [ModularCurvesPartII, §§4.1–4.8, 5.11 and 6.3, formal cusps and cusp fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#63-cusp-fields-and-pairing-components); [5.0 Rational polarized Siegel moduli](#50-rational-polarized-siegel-moduli); [8.9 Full-level modular model is canonical](#89-canonical-reciprocity-for-full-elliptic-level); [8.9 Full-level modular model is canonical](#89-canonical-reciprocity-for-full-elliptic-level); [Local datum foundations, §P.3](#p3-hodge-filtrations-and-reflex-fields); [Local datum foundations, §P.1](#p1-pure-data-and-special-pairs); [Local datum foundations, §P.4](#p4-levels-and-basic-examples); `AlgebraicGeometry.IsFinite`; `AlgebraicGeometry.IsOpenImmersion`; `AlgebraicGeometry.IsProper`; `AlgebraicGeometry.Scheme`; `CategoryTheory.Functor`; `CategoryTheory.Limits.span`; `CategoryTheory.Limits.spanCompIso`; `CategoryTheory.Over`; `CategoryTheory.Over.pullback`; `CategoryTheory.Over.pullbackComp`; `CategoryTheory.Over.pullbackId`; [ModularCurves, 0d finite étale schemes and galois actions](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#0d-finite-étale-schemes-and-galois-actions); [ModularCurves, §5.1 Tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#51-tate-normal-form-and-y₁n-for-n4); [ModularCurves, §5.2 full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#52-full-ordered-bases-and-fixed-pairing); [ModularCurves, 9d coarse moduli schemes and finite quotients](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9d-coarse-moduli-schemes-and-finite-quotients); [ModularCurves, 9e the coarse j line and y₀n](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9e-the-coarse-j-line-and-y₀n); [AdelicAlgebraicGroups, §4.2, strong approximation](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#42-strong-approximation-and-arithmetic-closures); [AbelianSchemesAndArithmeticModuli, §A3.5, Weil pairings](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#a35-dual-isogenies-cartier-dual-kernels-and-weil-pairings) and [§A3.7, polarized Weil pairings](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AbelianSchemesAndArithmeticModuli/README.md#a37-polarized-weil-pairings); Tau Ceti `TauCeti.Symplectic.instSmoothCoordinateHopfAlgebra`.
 
 Earlier constructions used here are 0.5 Finite analytic component decomposition; 0.6 Abelianized component formula; 1.3 Holomorphic finite level maps; 1.4 Holomorphic right translations; 1.5 Holomorphic Hecke correspondences; 1.7 Compact-open level category; 2.1 Rational boundary components and incidence; 2.7 Baily–Borel algebraization; 2.8 Koecher principle and boundary codimension; 2.9 `Level` maps on minimal compactifications; 3.10 Logarithmic canonical section embedding; 3.4 Algebraic maps of Shimura data; 3.5 Algebraic finite quotients and normalization; 3.8 Complex minimal compactification functoriality; 3.9 Codimension-one boundary and auxiliary data; 4.1 Milne geometric Artin conversion; 4.10 Disjoint special reflex fields; 4.11 Hecke translation over the reflex field; 4.12 Uniqueness of canonical models; 4.2 Reflex norm of a special torus; 4.3 Finite-level reciprocity and idele independence; 4.4 Canonical-model condition; 4.5 Finite étale torus canonical models; 4.8 Density of Hecke translates; 4.9 Reflex norm under a torus morphism; 5.11 Polarization and level in CM reciprocity; 5.12 Siegel special points are full CM; 5.13 The Siegel canonical model; 5.10 Main theorem of complex multiplication; 6.7 Canonical models of abelian type; 7.14 Canonical models for every pure datum.
 
 ## Downstream consumers
 
-HilbertModularVarietiesAndShimuraCurves specializes the canonical towers, datum functoriality, finite level maps and modular-curve comparisons of Layer 8. PerfectoidShimuraVarieties uses the component and stabilizer results of Layer 0, the analytic points and translations of Layer 1, the Baily–Borel compactification and the towers of Layer 8; HodgeTateAndCanonicalSubgroups uses the general-data minimal compactification. CompletedCohomologyPartII uses the canonical towers and Hecke correspondences of Layer 8, and HeegnerPointEulerSystems the CM theory of Layer 5. ShimuraCompactifications consumes the canonical open, complex minimal boundary, arithmetic minimal model and extended finite legs to build toroidal models; it supplies no prerequisite to this construction. AutomorphicBundles uses the actual canonical tower for its descent. SatoTateGroups §9.10 uses the open subgroup `Γ_E^𝐆` and its `ℓ`-independence from §7.0i.1, Deligne's inclusion of the connected `ℓ`-adic monodromy group of an abelian variety in its Mumford–Tate group; the Mumford–Tate instance of the finite tensor stabilizers of AutomorphicBundles §1.1 is the finite family of untwisted Hodge tensors of §7.0i.1. ShimuraData §§1.2–1.4 use the Mumford–Tate group of a rational Hodge structure from §P.3a, with its connectedness and its reductivity in the polarizable case; §7.0i.1 is its weight-one instance for an abelian variety. Arithmetic intersection and cohomology developments use normal projective minimal models, component fields and cusp comparisons. ComplexMultiplicationAndExplicitReciprocity uses the CM types, reflex fields and reflex norms of Section 5.1, the main theorem and the polarization formula; its explicit reciprocity applications do not feed back into Layer 5.
+HilbertModularVarietiesAndShimuraCurves specializes the canonical towers, datum functoriality, finite level maps and modular-curve comparisons of Layer 8. PerfectoidShimuraVarieties uses the component and stabilizer results of Layer 0, the analytic points and translations of Layer 1, the Baily–Borel compactification and the towers of Layer 8; HodgeTateAndCanonicalSubgroups uses the general-data minimal compactification. CompletedCohomologyPartII uses the canonical towers and Hecke correspondences of Layer 8, and HeegnerPointEulerSystems the CM theory of Layer 5. ShimuraCompactifications consumes the canonical open, complex minimal boundary, arithmetic minimal model and extended finite legs to build toroidal models; it supplies no prerequisite to this construction. AutomorphicBundles uses the actual canonical tower for its descent. SatoTateGroups §9.10 uses the open subgroup `Γ_E^𝐆` and its `ℓ`-independence from §7.0i.1, Deligne's inclusion of the connected `ℓ`-adic monodromy group of an abelian variety in its Mumford–Tate group; the Mumford–Tate instance of the finite tensor stabilizers of AutomorphicBundles §1.1 is the finite family of untwisted Hodge tensors of §7.0i.1. ShimuraData §§1.2–1.4 use the Mumford–Tate group of a rational Hodge structure from §P.3a, with its connectedness and its reductivity in the polarizable case; §7.0i.1 is its weight-one instance for an abelian variety. Arithmetic intersection and cohomology developments use normal projective minimal models, component fields and cusp comparisons. ComplexMultiplicationAndExplicitReciprocity uses the CM types, reflex fields and reflex norms of Section 5.1, the main theorem and the polarization formula; its explicit reciprocity applications do not feed back into Layer 5. AbelianSurfacesModularity §4.8 uses the prime-to-level symplectic monodromy of §8.24 at genus two, level three and `ℓ=2`. LogicAndDefinabilityInNumberTheory uses the analytic cell decomposition of §3.17 in its §§6.3 and 6.10 and the definable Remmert–Stein closure of §3.20 in its §6.8.
 
 ## Scope and ownership
 
@@ -2994,7 +3244,9 @@ Structural reductive groups, root subgroups and Weil restriction belong to Reduc
 
 Rational polarized Siegel moduli and their analytic families are constructed in §5.0 before canonical existence. The genus-one comparisons and normalized CM action are proved in §§5.11–5.13 and 8.9–8.13. AbelianSchemesAndArithmeticModuli supplies duals, torsion, realizations and the analytic weight-one equivalence; this roadmap owns its algebraization and CM arithmetic application. NeronModelsAndSemistableAbelianVarieties supplies semistable inertia and Néron–Ogg–Shafarevich. This roadmap also owns the CM types, reflex fields and reflex norms of Section 5.1. Section P.3a owns the Mumford–Tate group of a finite-dimensional rational Hodge structure, its connectedness, its scalars in nonzero pure weight and its reductivity in the polarizable case, as the single construction that later roadmaps consume. Section 7.0i.1 specializes it to an abelian variety over a number field and owns the description of that group as the fixer of finitely many untwisted rational Hodge tensors, the open subgroup of the Galois group over which the `ℓ`-adic representation lands in the Mumford–Tate group, independent of `ℓ`, the Mumford–Tate-valued `ℓ`-adic representation and its Frobenius classes in the conjugation quotient; ArithmeticGaloisRepresentations supplies the conjugation quotient and the Frobenius lifts.
 
-ModularCurves owns full ordered-basis, fixed-pairing, fine `Γ₁` and coarse `Γ₀` moduli. ModularCurvesPartII owns their analytic comparison and generalized-elliptic compactifications. ClassFieldTheory owns arithmetic reciprocity and the cyclic Hasse norm theorem. Completed/RestrictedProducts and the Tau Ceti restricted-product library supply adelic carriers; no second restricted-product construction is needed here. Manifold gluing is also imported from Tau Ceti. General analytic spaces with nilpotents use ComplexComparisonPartII §C−1.1; invariant finite analytic quotients and holomorphic bundle descent are constructed in §P.6.
+ModularCurves owns full ordered-basis, fixed-pairing, fine point Y₁ and
+multiplicative Y_μ moduli, their universal differential lines and quotient-isogeny
+comparison, and coarse cyclic moduli. ModularCurvesPartII owns their analytic comparison and generalized-elliptic compactifications. ClassFieldTheory owns arithmetic reciprocity and the cyclic Hasse norm theorem. Completed/RestrictedProducts and the Tau Ceti restricted-product library supply adelic carriers; no second restricted-product construction is needed here. Manifold gluing is also imported from Tau Ceti. General analytic spaces with nilpotents use ComplexComparisonPartII §C−1.1; invariant finite analytic quotients and holomorphic bundle descent are constructed in §P.6.
 
 Arithmetic toroidal compactifications, integral and bad-prime models, automorphic bundles, intersection cohomology, and étale cohomology of Shimura varieties are downstream. ShimuraCompactifications supplies no input here: only the independent complex cusp-chart theorem used in the definable argument is required above. Arithmetic minimal descent uses intrinsic logarithmic top differentials and generalized-elliptic curves. The compactification statements use actual auxiliary canonical models; §8.16a constructs the broader finite-domain pure models needed in Pink’s reduction.
 
@@ -3023,6 +3275,8 @@ Tau Ceti's `TauCeti.Topology.Algebra.RestrictedProduct.Basic` supplies `TauCeti.
 `TauCeti.Geometry.Hodge.Orthogonal` supplies `TauCeti.Hodge.exists_isCompl_of_isPolarizable`: if a pure Hodge structure `TauCeti.Hodge.HodgeStructure` of weight `n` has a finite-dimensional rational space and is `TauCeti.Hodge.IsPolarizable`, every `TauCeti.Hodge.RationalHodgeSubstructure` has a complementary rational Hodge substructure, orthogonal to it for some polarization, namely `TauCeti.Hodge.RationalHodgeSubstructure.orthogonal`. These carriers are a Hodge filtration of one weight on the complexification of a lattice, with an integral polarizing form; they carry no algebraic group and no Deligne-torus action. Section P.3a applies them to each weight summand of a rational Hodge structure, through the dictionary of §P.3 and a chosen lattice. `TauCeti.Algebra.HopfAlgebra.HopfIdeal.Basic` supplies `TauCeti.HopfIdeal` with arbitrary suprema, and `TauCeti.HopfIdeal.sSup_toIdeal` identifies the ideal of a supremum with the supremum of the ideals; §P.3a uses it for the largest Hopf ideal killed by a Hodge homomorphism.
 
 `TauCeti.AlgebraicGeometry.Quotient.Affine` supplies `TauCeti.AffineInvariantQuotient.quotient` and `.projection`, the spectrum of the fixed subring and its affine-target universal property. `TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Affine` supplies `.isFinite_projection_of_finiteType`, `.isQuotientMap_projection` and `.projection_eq_iff_exists_smul`. For a finite group acting on a commutative algebra of finite type over an invariant base, the projection is finite, integral and surjective; its point fibres are precisely the group orbits. This imports the affine invariant construction. Invariant affine covers, scheme gluing, descended ampleness and the free-action torsor comparison use the roadmap contracts below.
+
+`TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth` supplies `TauCeti.Symplectic.instSmoothCoordinateHopfAlgebra`: the coordinate algebra of the standard symplectic group `Sp_{2m}`, the pinned `TauCeti.Symplectic.groupScheme`, is smooth over every commutative ring. Section 8.24 applies it over `ℤ`: formal smoothness lifts a point of `Sp_{2g}(𝔽_ℓ)` successively through the square-zero thickenings `ℤ/ℓ^{k+1}→ℤ/ℓ^k`, `k≥1`, and the compatible lifts form a point of `Sp_{2g}(ℤ_ℓ)`.
 
 ### Analytic category and common arithmetic extensions
 
@@ -3072,7 +3326,7 @@ The following contracts specify mathematical inputs, within the scope of their n
 
 **[NeronModelsAndSemistableAbelianVarieties, §5.1, Néron–Ogg–Shafarevich](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/NeronModelsAndSemistableAbelianVarieties/README.md#51-néronoggshafarevich).** Import the Néron–Ogg–Shafarevich equivalence over a henselian discrete valuation ring and at a finite place of a number field: good reduction exactly when the inertia group acts trivially on `T_ℓ(A)`, for `ℓ` different from the residue characteristic, together with §3.10, potential semistable reduction, and §3.7, the unipotent inertia action on a semistable `T_ℓ(A)`. Section 5.6 uses the direction from trivial inertia to good reduction, and §7.0i.1 the direction from good reduction to an unramified `ρ_ℓ`.
 
-**[SchemeAndStackFoundations, §§1.17–1.23, quotients and stacks](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients-and-artins-bootstrap).** Import §1.17, `finiteGroupQuotient_projective`, only for finite actions on projective schemes over a Noetherian base, with its invariant sheaf, ample-power and flat-base-change laws. The characteristic-zero normal quasi-projective quotient and descended ample power are constructed in §3.4a here from the pinned affine invariants.
+**[SchemeAndStackFoundations, §§1.17–1.23, quotients and stacks](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md#117-categorical-and-geometric-quotients).** Import §1.17, `finiteGroupQuotient_projective`, only for finite actions on projective schemes over a Noetherian base, with its invariant sheaf, ample-power and flat-base-change laws. The characteristic-zero normal quasi-projective quotient and descended ample power are constructed in §3.4a here from the pinned affine invariants.
 
 **[AlgebraicModuliForArithmeticGeometry, §2.1, Hom and Isom schemes](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AlgebraicModuliForArithmeticGeometry/README.md#21-hilbert-families-and-graph-parameters).** Import `homAndIsomSchemes` only for its projective flat source and quasi-projective target. The cocharacter incidence of §4.9a is constructed here by splitting the family of tori and selecting a finite Weyl/Galois orbit; `G_m` is not a projective source.
 
@@ -3080,15 +3334,16 @@ The following contracts specify mathematical inputs, within the scope of their n
 
 **[InverseGaloisAndArithmeticFundamentalGroups, §§IG.2.4 and IG.2.7, Hilbert specialization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/InverseGaloisAndArithmeticFundamentalGroups/README.md#ig27-weak-approximation-local-conditions-and-norm-pullbacks).** Use Hilbert subsets defined by integral finite étale covers and Hilbert specialization with local conditions over `ℚ`. For the incidence `W → V` retain the constant field `E(D)`: its geometric irreducibility is over `E(D)`, so `W×_{E(D)}L` remains integral for each finite `L/E(D)`. Connected specialization of that cover at `v∈V(Q)` in the prescribed real open gives linear disjointness over `E(D)`. No geometric irreducibility of `W/Q` is required.
 
-**[ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison).** Uniformisation `E(ℂ) ≅ ℂ/Λ` with `H₁(E,ℤ) = Λ`, compatible with Tate modules and full level-`N` bases, and the analytic formula for the scheme-theoretic Weil pairing; in particular the reference root `ζ_ref = e_N(τ/N, 1/N)` on `ℂ/(ℤ τ + ℤ), Im τ > 0`, is independent of `τ` (this calibration fixes the root convention of Layer 8).
+**[ModularCurvesPartII, §§1.2–1.5, lattice uniformization and the analytic Weil pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#15-the-analytic-weil-pairing-comparison).** Uniformisation `E(ℂ) ≅ ℂ/Λ` with `H₁(E,ℤ) = Λ`, compatible with Tate modules and full level-`N` bases, and the analytic formula for the scheme-theoretic Weil pairing; in particular the reference root `ζ_ref = e_N(τ/N, 1/N)` of the standard full frame on `ℂ/(ℤ τ + ℤ), Im τ > 0`, is independent of `τ` (this calibration fixes the root convention of Layer 8).
 
-**[ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level).** Analytic uniformization of the full ordered level `N ≥ 3`, fixed-pairing, `Γ₁ (N ≥ 4)` and coarse `Γ₀` (every `N > 0`) curves as isomorphisms, with the ordered-basis determinant identified with the chosen root of unity. Import [AdelicAlgebraicGroups §5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels) separately for its adelic/analytic component calculation. Their comparison is constructed here in §§5.0 and 8.9–8.13, including the genus-one moduli identification, full-level components and determinant/Weil-pairing laws.
+**[ModularCurvesPartII, §3.14, open modular uniformization](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#314-open-modular-uniformization-with-the-specified-level).** Analytic uniformization of the full ordered level `N ≥ 3`, fixed-pairing, point `Γ₁ (N ≥ 4)`, multiplicative `Y_μ(N)` with its canonical
+Tate marking and dt/t, and coarse `Γ₀` (every `N > 0`) curves as isomorphisms, with the ordered-basis determinant identified with the chosen root of unity. Import [AdelicAlgebraicGroups §5.2](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/AdelicAlgebraicGroups/README.md#52-gl₂-over-ℚ-and-principal-levels) separately for its adelic/analytic component calculation. Their comparison is constructed here in §§5.0 and 8.9–8.13, including the genus-one moduli identification, full-level components and determinant/Weil-pairing laws.
 
 **[ModularCurvesPartII, §§6.1–6.2 and 4.8, compact comparison and cusp parameters](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#61-compact-analyticalgebraic-modular-comparison).** Cusp labels, effective stabilizers and widths, analytic parameter `exp(2 π i z/w)` and its transformation under level maps.
 
 **[ModularCurvesPartII, §4.10, geometric connectedness of a fixed-pairing curve](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#410-geometric-connectedness-of-a-fixed-pairing-curve).** Open fixed-pairing fibre geometrically connected and irreducible, deduced from `Γ(N)` quotient without importing arithmetic compactification.
 
-**[ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125).** The basic isogeny correspondences on the modular curves (both legs as moduli maps), their description on the upper half-plane, and the pullback and trace normalization of the Hecke action on differentials. Layer 8 supplies the adelic dictionary for nonintegral `g` through its row-basis comparison; ModularCurvesPartII supplies the geometric isogeny legs and their action on differentials.
+**[ModularCurvesPartII, §§7.1a, 7.3–7.4 and 9.1–9.3, differentials and isogeny correspondences](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#71a-kodairaspencer-normalization-r125).** The basic isogeny correspondences on the modular curves (both legs as moduli maps), their description on the upper half-plane, and the pullback and trace normalization of the Hecke action on differentials. Layer 8 supplies the adelic dictionary for nonintegral `g` through its column-frame and adjugate-action comparison; ModularCurvesPartII supplies the geometric isogeny legs and their action on differentials.
 
 **[ModularCurvesPartII, §§8.3–8.5, component fields, conjugation and level compatibility](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#83-component-fields-and-symplectic-descent).** Compatibility of the analytic–algebraic comparison with level changes, diamond operators and complex conjugation; fields of definition of the components and of the canonical cusp. Residue fields of all cusps come from ModularCurvesPartII §§4.1–4.8, 5.11 and 6.3.
 
@@ -3096,9 +3351,21 @@ The following contracts specify mathematical inputs, within the scope of their n
 
 **[ModularCurvesPartII, §§4.1–4.8, 5.11 and 6.3, formal cusps and cusp fields](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurvesPartII/README.md#63-cusp-fields-and-pairing-components).** Normal proper generalized-elliptic compactification, boundary subscheme and formal Tate charts over actual cusp residue fields, compatible with the full/coarse open and all finite legs.
 
-**[ModularCurves, 5b full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5b-full-ordered-bases-and-fixed-pairing).** Existing full ordered-basis scheme for `N ≥ 3` and its row-action/Weil-pairing convention; fixed-pairing model after cyclotomic base change. ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 supply the analytic comparison.
+**[ModularCurves, §5.2 full ordered bases and fixed pairing](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#52-full-ordered-bases-and-fixed-pairing).** Full ordered-basis scheme for `N ≥ 3` and its classical left and adjugate right actions and Weil-pairing convention; fixed-pairing model after cyclotomic base change. ModularCurvesPartII §§1.2–1.5 and ModularCurvesPartII §3.14 supply the analytic comparison.
 
-**[ModularCurves, 5a tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#5a-tate-normal-form-and-y₁n-for-n4).** Existing fine `Γ₁` moduli scheme for `N ≥ 4` with a point of exact order; the `K₁` stabilizer dictionary uses the first row-basis generator.
+**[ModularCurves, §5.1 Tate normal form and y₁n for n4](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#51-tate-normal-form-and-y₁n-for-n4).** Fine point-marked moduli scheme for `N ≥ 4` with a point of exact order; the `K₁^{pt}` stabilizer dictionary retains the second column-frame generator Q; conventional
+`K₁` instead gives `Y_μ(N)` under the specified comparison.
+
+**[ModularCurves, §5.1a, multiplicative level and Y_μ(N)](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#51a-multiplicative-level-and-y_μn).**
+For `N≥4`, the fine `μ_N`-embedding scheme over `ℤ[1/N]`, its universal elliptic curve
+and marking, and the quotient-isogeny comparison with point-marked `Y₁(N)`; §8.14 consumes
+its base change to ℚ. ModularCurves §6.2 supplies the multiplicative frame quotient.
+ModularCurvesPartII §3.14 supplies the analytification and family comparison.
+
+**ModularForms §10D.** Supplies the explicit complex-point maps u₁,u_μ and the
+normalization α_τ(exp(2πi/N))=1/N, dt/t=2πi du. Section 8.14 matches these with
+its descended analytic-family isomorphisms; no analytification theorem or general
+family comparison is imported from ModularForms.
 
 **[ModularCurves, 9e the coarse j line and y₀n](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ModularCurves/README.md#9e-the-coarse-j-line-and-y₀n).** Existing characteristic-zero coarse `Γ₀` cyclic-subgroup moduli: `Y_0(1)` is the coarse `j`-line and, for `N ≥ 3, Y_full(N)/B` by the coarse Borel-quotient formula. No universal elliptic family is claimed.
 
@@ -3152,3 +3419,4 @@ Page numbers below are those of the specified editions. The numbered claims abov
 - `B`. Klingler, `E`. Ullmo, A. Yafaev, [The hyperbolic Ax-Lindemann-Weierstrass conjecture](https://www.numdam.org/item/10.1007/s10240-015-0078-9.pdf), Publications mathematiques de `l`’IHES `123 (2016)`, pp.333–360.
 - Tau Ceti Project, [Reductive groups, Part II: local structure and integral Satake theory](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroupsPartII/README.md).
 - Pierre Deligne, [Variétés de Shimura: interprétation modulaire, et techniques de construction de modèles canoniques](https://www.math.ias.edu/sites/default/files/34_VarietesdeShimura.pdf), Proceedings of Symposia in Pure Mathematics 33, part `2 (1979)`, pp.247–289; primary IAS scan.
+- Lou van den Dries and Chris Miller, [*Geometric categories and o-minimal structures*](https://people.math.osu.edu/miller.1987/newg.pdf), Duke Mathematical Journal 84 (1996), pp.497–540; section and page numbers are those of the authors' revised version of 2001, linked here.
