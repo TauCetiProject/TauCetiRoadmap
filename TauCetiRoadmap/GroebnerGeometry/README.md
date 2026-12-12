@@ -367,6 +367,40 @@ with extension, and the standard monomials of `I` and of its extension agree; an
 ideal of the extension of `I` is the extension of `weightInitialIdeal w I`. *Needs:* §§1.5, 1.9;
 Tau Ceti `TauCeti/RingTheory/MvPolynomial/Groebner/Map.lean`.
 
+### 1.11 Executable division by a supplied Gröbner basis
+
+Over a field with decidable coefficient equality, present a polynomial by a list of pairs
+`(a, c)` with `a : Fin n → ℕ`, sorted in strictly descending order for a supplied
+executable comparison agreeing with the monomial order, and with `c ≠ 0`. Interpret
+the list in `MvPolynomial (Fin n) K` by summing the monomials. Implement the subtraction
+of a monomial multiple by shifting the exponents and scaling the coefficients, then
+merging the sorted lists and dropping zero coefficients. Prove that this operation
+preserves the representation invariant and gives the corresponding polynomial.
+
+Take a list `G` of such nonzero monic polynomials. At each division step inspect the greatest
+monomial `x^a` with nonzero coefficient in the pending dividend. If some `g ∈ G` has leading
+exponent `b ≤ a` componentwise, subtract the corresponding multiple of the first such
+`g`. Otherwise move that term to the remainder. Show termination by the strict decrease
+of the greatest pending exponent in the monomial order, treating the zero pending dividend
+as the terminal case.
+
+Prove that the result satisfies `MonomialOrder.IsRemainder` for the set underlying `G`.
+Keep the accumulated division representation in the correctness invariant so it gives the
+degree bound as well as equality and the support condition. If `G` is a Gröbner basis of
+`I`, prove that the result equals `IsGroebnerBasis.normalForm`. In particular the reductions
+of `1`, of any product of standard monomials, and of any input polynomial give its
+coordinates in `IsGroebnerBasis.basisQuotient` by reading coefficients of standard monomials.
+
+*Needs:* §§1.1–1.2; Mathlib `MonomialOrder`, `MvPolynomial` and finite-support arithmetic;
+Tau Ceti `MonomialOrder.IsGroebnerBasis.isRemainder_iff_eq_normalForm` and
+`MonomialOrder.IsGroebnerBasis.basisQuotient_repr_mk`.
+
+**Checks.**
+
+- In lexicographic order `x > y`, dividing `x³ + y` by `[x² − y, y² − 1]` yields `xy + y`.
+  The pending leading term `xy` has no divisor and is moved to the remainder.
+- Division by `[1]` gives zero, and division by the empty list returns the dividend.
+
 ### Examples
 
 The reduced basis `{x − y, y² − 1}` of §1.4; the standard monomials of `(x² − y)` for two orders
