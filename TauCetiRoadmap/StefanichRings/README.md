@@ -35,9 +35,9 @@ linear categories, which the last layer identifies with the ones here.
 
 A guide to the layers below: Layer 0 makes the definitions, with κ-presented algebras and base change; Layer 1
 proves the laws of the initial ring, limits, Gestalten of anima and shifting, with lemmas on presentable
-2-categories; Layers 2, 3 and 4 define the five classes and add lowering along sections, rigidity and the coalgebras
-of suave maps; Layer 5 lowers the level of affineness and computes the Gestalten of anima; Layer 6 holds the bridges
-to the two-level classes of AnalyticStacks and to descendable algebras.
+2-categories and on local systems over connected anima; Layers 2, 3 and 4 define the five classes and add lowering
+along sections, rigidity and the coalgebras of suave maps; Layer 5 lowers the level of affineness and computes the
+Gestalten of anima; Layer 6 holds the bridges to the two-level classes of AnalyticStacks and to descendable algebras.
 
 ## Conventions
 
@@ -162,7 +162,7 @@ PresentableNCategories §§3.4, 5.1 (the structure maps); RationalAnalyticPrisma
 
 **Checks.**
 
-- For commutative rings `R → S`, A = Gest(D(R)) and B = Gest(D(S)): `f^*_0 = − ⊗_R S`, its right adjoint is
+- For commutative rings `R → S`, A = O(Gest(D(R))) and B = O(Gest(D(S))): `f^*_0 = − ⊗_R S`, its right adjoint is
   restriction, and `(B/A)_0 = S ∈ CAlg(D(R))`; reading `(B/A)_0` as `f_{0,*}` of the unit gives S, not R, which
   pins the direction of the index shift.
 - For the identity, `(A/A)_n` is the unit of `A_{n+1}` for every n ≥ 0.
@@ -193,10 +193,10 @@ PresentableNCategories §§1.4, 3.3, 3.4, 4.1, 5.3 (with its Checks: the initial
 
 **Checks.**
 
-- For A = Gest(D(R)) and n = 1 the embedding sends a commutative R-algebra S to Gest(D(S)), and `S ↦ (B/A)_0` is
+- For A = O(Gest(D(R))) and n = 1 the embedding sends a commutative R-algebra S to O(Gest(D(S))), and `S ↦ (B/A)_0` is
   the identity on such B.
 - The embedding is not essentially surjective: for C = `Fun(Δ[1], D(R))` with the pointwise tensor product,
-  B = Gest(C) has `(B/A)_0 = End_C(1) = R` (the limit over Δ[1] of the constant diagram R), so the image of
+  B = O(Gest(C)) has `(B/A)_0 = End_C(1) = R` (the limit over Δ[1] of the constant diagram R), so the image of
   `(B/A)_0` is A itself, while `B_1 = C ≠ D(R)`.
 
 ### 0.4 κ-presented algebras
@@ -234,9 +234,9 @@ dualizable and not in general at m = n (§4.3, below).
 
 **Checks.**
 
-- Pushouts are not computed levelwise. Over A = Gest(D(k)), Gest(D(k[x])) ⊗_A Gest(D(k[y])) = Gest(D(k[x, y])),
-  whose 0-th term is the multiplicative monoid of `k[x, y]`. The pushout of the 0-th terms in commutative monoids
-  in anima has `π_0` the monoid of products `p(x)q(y)`, and the comparison map misses `x + y`.
+- Pushouts are not computed levelwise. For A = O(Gest(D(k))), O(Gest(D(k[x]))) ⊗_A O(Gest(D(k[y]))) is
+  O(Gest(D(k[x, y]))), whose 0-th term is the multiplicative monoid of `k[x, y]`. The pushout of the 0-th terms in
+  commutative monoids in anima has `π_0` the monoid of products `p(x)q(y)`, and the comparison map misses `x + y`.
 
 ### Examples
 
@@ -295,9 +295,9 @@ in `StRing_{A/}` are computed in `StRing`, and `(lim_i B_i/A)_n = lim_i (B_i/A)_
 
 - The empty limit is the terminal ring `(∗, 0, 0, …)`, with 0 the zero ∞-category (PresentableNCategories §5.3,
   Checks); its Gestalt ∅ is the initial Gestalt (Gest §8.2, p. 66).
-- For κ uncountable, over A = Gest(D(k)) the limit of the A-algebras `Gest(D(k[t]/t^j))`, j ≥ 1, has first term
+- For κ uncountable, over A = O(Gest(D(k))) the limit of the A-algebras `O(Gest(D(k[t]/t^j)))`, j ≥ 1, has first term
   `lim_j D(k[t]/t^j)` along extension of scalars and relative algebra `(B/A)_0 = lim_j k[t]/t^j = k[[t]]`; the
-  first term is not `D(k[[t]])`, as the module `k((t))` maps to zero in every `D(k[t]/t^j)`. This Gestalt, the
+  first term is not `D(k[[t]])`, as the module `k((t))` maps to zero in every `D(k[t]/t^j)`. Its Gestalt, the
   formal completion of the affine line at the origin, is used in the Checks of §§2.2 and 3.2.
 
 ### 1.3 Gestalten of κ-small anima
@@ -387,7 +387,7 @@ categories.
 
 **Checks.**
 
-- For A = Gest(V) with `V ∈ CAlg(1Pr)` and n = 1, `A_2 = Mod_V(1Pr)` and the functor is the identity.
+- For A = O(Gest(V)) with `V ∈ CAlg(1Pr)` and n = 1, `A_2 = Mod_V(1Pr)` and the functor is the identity.
 
 ### 1.6 Shifting
 
@@ -409,9 +409,9 @@ PresentableNCategories §§3.4, 5.1, 7.1–7.2; RationalAnalyticPrismatization �
 
 **Checks.**
 
-- For `C ∈ CAlg(1Pr)`, σ Gest(C) = Gest(`Mod_C(1Pr)`) with `Mod_C(1Pr) ∈ CAlg(2Pr) = CAlg(1Pr)_{1Pr/}`; for C = Ani this
-  is `σ𝟙 = Gest(1Pr)`. Gest(C) is 1-affine over 𝟙 (§2.1, below) and its shift is 0-affine over `σ𝟙`, with relative
-  algebra `(Gest(C)/𝟙)_1 = C`, as the second bullet predicts.
+- For `C ∈ CAlg(1Pr)`, σ O(Gest(C)) = O(Gest(`Mod_C(1Pr)`)) with `Mod_C(1Pr) ∈ CAlg(2Pr) = CAlg(1Pr)_{1Pr/}`; for
+  C = Ani this is `σ𝟙 = O(Gest(1Pr))`. O(Gest(C)) is 1-affine over 𝟙 (§2.1, below) and its shift is 0-affine over
+  `σ𝟙`, with relative algebra `(O(Gest(C))/𝟙)_1 = C`, as the second bullet predicts.
 
 ### 1.7 Adjoints and κ-small limits and colimits in presentable 2-categories
 
@@ -441,6 +441,53 @@ the underlying ∞-category of C and adjoints taken in `h₂^κ C`. Prove:
   `D(k[x_1, x_2, …])` (PresentableNCategories §4.1, Checks), `F^R` is restriction and `F^R F = − ⊗_k k[x_1, x_2, …]`,
   the colimit of the `− ⊗_k k[x_1, …, x_i]`.
 
+### 1.8 Local systems on connected anima
+
+Let κ be uncountable, V a commutative algebra of `1Pr`, K a connected κ-small anima with a point `e : ∗ → K`, and
+`p : K → ∗`. Restriction along e and p has left adjoints `e_!`, `p_!` and right adjoints `e_*`, `p_*` on `Fun(K, V)`,
+given by the pointwise formulas over comma ∞-categories, which over an anima are homotopy fibres:
+`(e_!M)_x = colim_{Path(e, x)} M` and `(e_*M)_x = lim_{Path(x, e)} M`, each path anima being equivalent to the loop
+anima `ΩK` of K at e. Write `ε : e_!1 → p^*1` for the map adjoint to the identity of `1 = e^*p^*1`. Prove:
+
+- (i) `e^*` is conservative, `e_!M ≅ e_!1 ⊗ p^*M` for M in V, and every object of `Fun(K, V)` is a geometric
+  realization of objects `e_!M`.
+- (ii) If ε has a section, then `p_* = lim_K` is a retract of `e^*`, compatibly with their V-linear structures, so
+  `p_* : Fun(K, V) → V` preserves colimits and κ-compact objects and is V-linear.
+- (iii) If the fold map `colim_{ΩK} 1 → 1` is an equivalence of V, then ε is an equivalence, pullback
+  `p^* : V → Fun(K, V)` is an equivalence, and the fold map `colim_K 1 → 1` is an equivalence.
+- (iv) Let R be a commutative ring, V = `D(R)` and G a finite group whose order is invertible in R. For K = B(G),
+  `e_!R` is the regular representation `R[G]`, ε is its augmentation, and `1 ↦ |G|⁻¹ Σ_{g ∈ G} g` is a section of ε;
+  the fold map `colim_{B(G)} R → R` is an equivalence, so the reduced R-homology of B(G) vanishes. If G and R are
+  nonzero, `R[G]` is not in the essential image of `p^*`, as every g ≠ 1 moves the basis element 1, so pullback
+  `D(R) → Fun(B(G), D(R))` is not an equivalence. If G is moreover abelian, then for every j ≥ 1 the fold map
+  `colim_{B^j(G)} R → R` is an equivalence, and for every j ≥ 2 pullback `D(R) → Fun(B^j(G), D(R))` is an
+  equivalence.
+
+*Proof route.* (i): a map of local systems over a connected anima is an equivalence when it is one at e, the
+transition maps being equivalences; `e^*` preserves colimits and is conservative, so it is monadic and the bar
+resolution presents every object as a geometric realization of objects `e_!M`; the projection formula holds on
+fibres, the tensor product of V preserving colimits in each variable. (ii): by (i), `e^*F` and `p_*F` are the
+V-valued mapping objects out of `e_!1` and `p^*1`, so a section of ε exhibits the second as a natural V-linear
+retract of the first; a retract inherits preservation of colimits and of κ-compact objects and V-linearity, and
+`e^*` preserves κ-compact objects because `e_*` is computed by limits over the κ-small anima `ΩK`, which commute with
+κ-filtered colimits in V. (iii): the fibre of ε at x is the fold map over `Path(e, x) ≃ ΩK`; if ε is an equivalence,
+`Map(p^*M, p^*N) ≃ Map(e_!M, p^*N) ≃ Map(M, N)`, so `p^*` is fully faithful, and its essential image is closed
+under colimits and contains every `e_!M ≅ p^*M`, hence is everything by (i); then `p_!` is inverse to `p^*`, and
+`colim_K 1 = p_!p^*1 ≅ 1`. (iv): with s the section, `ε ∘ s` is the identity, and `p_!(s ∘ ε)` is the identity of
+`p_!e_!R = R`, the coinvariants of `R[G]` being R through the augmentation and `s(ε(g)) = |G|⁻¹ Σ_{h ∈ G} h` having
+augmentation 1; so `p_!ε` is an equivalence, and the fold map, its left inverse, is one too. The case j ≥ 2 follows
+from (iii) by induction on j, as `ΩB^{j+1}(G) ≃ B^j(G)`.
+
+*Needs:* PresentableNCategories §§0.1, 1.3; GeneralizedCohomology §2.11 (the pointwise formulas for Kan extensions);
+EnhancedDerivedSheaves §E5:abstract.5 (*barrBeckLurie*), §E5:presentability.6 (*kappaFiltered_limit_interchange*);
+for (iv), EnhancedDerivedSheaves §E1.3 (*enhancedDerived*), §E5:abstract.4 (*derivedTensor_symmetricMonoidal*).
+
+**Checks.**
+
+- The invertibility of `|G|` is needed in (iv): for R = 𝔽_2 and G = ℤ/2 the invariants of `𝔽_2[ℤ/2]` are spanned by
+  `1 + g`, of augmentation 0, so ε has no section, and `colim_{B(ℤ/2)} 𝔽_2` has homology `𝔽_2` in every degree
+  n ≥ 0, so the fold map is not an equivalence.
+
 ### Examples
 
 - The formal completion of the affine line at the origin over Gest(D(k)) is the colimit of the Gestalten of the
@@ -452,8 +499,9 @@ the underlying ∞-category of C and adjoints taken in `h₂^κ C`. Prove:
 
 §0.1 (for §§1.1, 1.2 and 1.5, which need no other section of Layer 0) and §§0.2–0.3 (for §1.6); the definitions
 of §§2.1, 3.1, 3.3, 4.2 and 4.4, which use only Layer 0 and one another (for the second bullet of §1.6);
-PresentableNCategories §§0.2, 1.3–1.5, 2.2, 3.3–3.5, 4.1, 5.1–5.3, 6.2–6.3, 7.1–7.4; EnhancedDerivedSheaves
-§E5:presentability.2; RationalAnalyticPrismatization §0.1; Mathlib `CategoryTheory.Pseudofunctor.mapAdjunction`.
+PresentableNCategories §§0.1–0.2, 1.3–1.5, 2.2, 3.3–3.5, 4.1, 5.1–5.3, 6.2–6.3, 7.1–7.4; EnhancedDerivedSheaves
+§§E1.3, E5:abstract.4–5, E5:presentability.2, E5:presentability.6; GeneralizedCohomology §2.11 (for §1.8);
+RationalAnalyticPrismatization §0.1; Mathlib `CategoryTheory.Pseudofunctor.mapAdjunction`.
 
 ## Layer 2: n-affine maps
 
@@ -980,28 +1028,22 @@ X = Gest(D(R)). Prove (Gest §8.5, pp. 66–67):
 For (a), the iterated diagonals are maps of constant Gestalten (§5.3 (b)) whose homotopy fibres are the `B^j(G)`,
 0 ≤ j ≤ n + 1; the next diagonal, that of a map with discrete fibres, is a monomorphism of anima, with fibres empty
 or a point, and the later ones are equivalences, with fibres a point. §5.3 (d) applies to each: over `B^0(G) = G` the
-limit is a finite product; over `B(G)` it is group cohomology, exact because `|G|` is invertible in R; for j ≥ 2
-pullback `D(R) → Fun(B^j(G), D(R))` is an equivalence, the R-chains of `B^{j−1}(G)` being R; over the empty anima
-`Fun(∅, D(R))` is the zero ∞-category, whose object goes to the zero object; over a point the limit is the
-identity. Two facts about `D(R)` used here are proved here: for a finite group G whose order is invertible in R,
-the homotopy invariants `Fun(B(G), D(R)) → D(R)` preserve colimits and κ-compact objects and are `D(R)`-linear,
-because the trivial module R is the summand of `R[G]` cut out by the idempotent `e = |G|⁻¹ Σ_{g ∈ G} g`, so that the
-invariants of a local system, a module over `R[G]`, are the retract cut out by e of its underlying object, naturally,
-and passing to the underlying object has these three properties, `R[G]` being finite free over R; and for j ≥ 2
-pullback `D(R) → Fun(B^j(G), D(R))` is an equivalence, local systems on the connected anima `B^j(G)` being modules
-over the R-chains of its loop anima `B^{j−1}(G)`, which are R because the reduced R-homology of `B^{j−1}(G)` vanishes
-when `|G|` is invertible in R.
+limit is a finite product; over `B(G)` it is group cohomology, a retract of the underlying object through the section
+`|G|⁻¹ Σ_{g ∈ G} g` of the augmentation of `R[G]` (§1.8 (ii), (iv)); for j ≥ 2 pullback `D(R) → Fun(B^j(G), D(R))` is
+an equivalence, the reduced R-homology of `B^{j−1}(G)` vanishing (§1.8 (iii)–(iv)); over the empty anima
+`Fun(∅, D(R))` is the zero ∞-category, whose object goes to the zero object; over a point the limit is the identity.
 
 For (b), argue by induction on n. At n = 0, the relative algebra of `B(G)_X` is `R^{hG} = R`, so a 0-affine `B(G)_X`
-would be X, while `Fun(B(G), D(R)) ≠ D(R)`. For n ≥ 1, if `B^{n+1}(G)_X` were n-affine over X, its diagonal, which is
-0-prim by (a), would be (n − 1)-affine by §5.2, and so would its base change along a point, the map `B^n(G)_X → X`
-(§5.3 (b)), against the case n − 1. For (c), the inclusion of the summand `B^{N+1}(G)` is the base change of the
-inclusion of a point into `ℕ_X`, which is 1-affine (§5.4, §2.2 (iii)); so if the disjoint union were n-affine over X,
-every summand would be `max(n, 1)`-affine, against (b) for N = `max(n, 1)`. Over the initial ring, X itself is
-1-affine (§2.1, Checks), and left cancellation (§2.2 (iii)) reduces to the case over X.
+would be X, while pullback `D(R) → Fun(B(G), D(R))` is not an equivalence (§1.8 (iv)). For n ≥ 1, if `B^{n+1}(G)_X`
+were n-affine over X, its diagonal, which is 0-prim by (a), would be (n − 1)-affine by §5.2, and so would its base
+change along a point, the map `B^n(G)_X → X` (§5.3 (b)), against the case n − 1. For (c), the inclusion of the
+summand `B^{N+1}(G)` is the base change of the inclusion of a point into `ℕ_X`, which is 1-affine (§5.4, §2.2 (iii));
+so if the disjoint union were n-affine over X, every summand would be `max(n, 1)`-affine, against (b) for
+N = `max(n, 1)`. Over the initial ring, X itself is 1-affine (§2.1, Checks), and left cancellation (§2.2 (iii))
+reduces to the case over X.
 
-*Needs:* §§1.3, 2.1–2.2, 3.1, 3.3, 5.2–5.4; PresentableNCategories §3.1 (Checks) and Layer 0 (Examples) (`D(R)` is a
-commutative algebra of `1Pr`); EnhancedDerivedSheaves §E1.3 (*enhancedDerived*), §E5:abstract.4
+*Needs:* §§1.3, 1.8, 2.1–2.2, 3.1, 3.3, 5.2–5.4; PresentableNCategories §3.1 (Checks) and Layer 0 (Examples)
+(`D(R)` is a commutative algebra of `1Pr`); EnhancedDerivedSheaves §E1.3 (*enhancedDerived*), §E5:abstract.4
 (*derivedTensor_symmetricMonoidal*).
 
 **Checks.**
@@ -1081,9 +1123,7 @@ Definition 3.18), the notion of Gest Corollaries 8.15–8.16 (p. 75). Prove:
 - (a) if f is 0-prim and descendable and `g : A → C` is a map with `C_1` stable, the base change `C → B ⊗_A C` is
   descendable, its relative algebra being `g^*_0 (B/A)_0` (§3.2 (iii)) and `g^*_0` exact and symmetric monoidal;
 - (b) for composable `f : A → B` and `g : B → C`, if g ∘ f is descendable then so is f; if f is 0-affine and f and g are
-  descendable, then g ∘ f is descendable, `B_1 = Mod_{(B/A)_0}(A_1)` being stable;
-- (c) for A = Gest(V) with V stable and B 0-affine with relative algebra S, f is descendable if and only if `1 → S` is
-  descendable in V.
+  descendable, then g ∘ f is descendable, `B_1 = Mod_{(B/A)_0}(A_1)` being stable.
 
 *Needs:* §§0.2, 2.2, 3.2; EnhancedDerivedSheaves §E5:descent (*IsDescendable*, *moduleDescent*).
 
@@ -1123,11 +1163,12 @@ states it for `(B/A)_1`; and the relative algebras of filtered colimits of n-pri
 (§3.2 (ii)), where the notes and that section print `CAlg(A_m)`. It owns outright: the naturality and transitivity of
 relative algebras (§0.2); κ-presented algebras (§0.4); base change and its comparison maps (§§0.5, 4.3); the relative
 algebras of limits and the effect of shifting on the five classes (§§1.2, 1.6); Gestalten of κ-small anima (§1.3);
-full faithfulness on dualizable objects for Stefanich rings (§1.5); the affine truncation (§2.1); iterated diagonals
-as cotensors with spheres (§3.3); lowering the level of affineness along a section (§3.5); the comparison of rigidity
-with *IsRigid* (§3.6); the coalgebras of suave maps and their duals (§4.2); limits of n-suave algebras (§4.5); linear
-adjoints preserving dualizable objects (§4.6); 1-affineness, diagonals, and the affineness of Gestalten of anima, sets
-and classifying anima (Layer 5); and the two bridges of Layer 6.
+full faithfulness on dualizable objects for Stefanich rings (§1.5); local systems on connected anima and the
+vanishing of the reduced R-homology of `B^j(G)` when `|G|` is invertible in R (§1.8); the affine truncation (§2.1);
+iterated diagonals as cotensors with spheres (§3.3); lowering the level of affineness along a section (§3.5); the
+comparison of rigidity with *IsRigid* (§3.6); the coalgebras of suave maps and their duals (§4.2); limits of n-suave
+algebras (§4.5); linear adjoints preserving dualizable objects (§4.6); 1-affineness, diagonals, and the affineness of
+Gestalten of anima, sets and classifying anima (Layer 5); and the two bridges of Layer 6.
 
 Sections stated here at the generality of another roadmap. §§1.4, 1.7 and 4.1 state facts about presentable
 2-categories and symmetric monoidal presentable n-categories, at the generality of PresentableNCategories, which does
@@ -1197,6 +1238,9 @@ Coincidences and deferrals:
     classes here goes through transmutation (Gest Remark 9.6), outside this roadmap.
   - EnhancedDerivedSheaves §E5:presentability.4, rigid presentable stable ∞-categories, compared with §3.6 in the
     stable case.
+  - AlgebraicTopology §§8.8c–8.8d, Eilenberg–MacLane spaces and the integral homology of `K(A, n)` modulo a Serre
+    class, for topological spaces. §1.8 (iv) proves the vanishing of the reduced R-homology of `B^j(G)` for anima,
+    from the norm element and induction on j, and needs no comparison of anima with topological spaces.
   - ChromaticHomotopyTheory §4.2 constructs the Hopkins–Lurie norm maps `q_! → q_*` of local systems in an ∞-category
     along π-finite maps of spaces and proves the higher semiadditivity of chromatic categories. §1.4 above is a
     statement about objects of `2Pr` and all κ-small anima, π-finite or not, whose content is the adjunction in
@@ -1224,7 +1268,8 @@ Coincidences and deferrals:
 
 ### From TauCetiRoadmap.PresentableNCategories
 
-- Layer 0 (Examples: compactly generated ∞-categories such as `D(R)` are objects of every `Pr^L_κ`), §0.2 (`Pr^L_κ`,
+- Layer 0 (Examples: compactly generated ∞-categories such as `D(R)` are objects of every `Pr^L_κ`), §0.1 (κ-compact
+  objects are closed under retracts, and every object is a κ-filtered colimit of κ-compact ones), §0.2 (`Pr^L_κ`,
   κ-good functors, `Map_{Pr^L_κ}(Ani, C) ≃ (C^κ)^≃`), §1.3 (limits in `Pr^L_κ`, preserved by passage to κ-compact
   objects, κ-small ones computed in `Cat∞` for uncountable κ), §1.4 (colimits in `Pr^L_κ` as limits along right
   adjoints), §1.5 (κ-semiadditivity of `Pr^L_κ`), §2.1 (`Fun(Δ[1], Ani)` κ-compact in `Pr^L_κ`), §2.2
@@ -1248,7 +1293,7 @@ Coincidences and deferrals:
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
 
 - §E1.3 (*enhancedDerived*) and §E5:abstract.4 (*derivedTensor_symmetricMonoidal*): the derived ∞-category `D(R)` of a
-  commutative ring with its symmetric monoidal structure (Conventions, §5.5).
+  commutative ring with its symmetric monoidal structure (Conventions, §§1.8, 5.5).
 - §E5:abstract.2 (*commutativeAlgebras*, *moduleObjects*, *extensionScalars*): commutative algebras and modules.
 - §E5:abstract.6 (*oppositeSymmetricMonoidal*, *commutativeCoalgebras*, *oplaxLeftAdjoint*, *internalDualLax*): for
   symmetric monoidal ∞-categories C and D, the opposite `Cᵒᵖ` is symmetric monoidal with the tensor product of C on
@@ -1259,9 +1304,12 @@ Coincidences and deferrals:
   coalgebras of C (HA Corollary 7.3.2.7, p. 1292); and if C is closed, `X ↦ [X, 1]` is a lax symmetric monoidal functor
   `Cᵒᵖ → C`, strong on dualizable objects, carrying commutative coalgebras to commutative algebras (HA Remark 5.2.2.25,
   p. 830; Remarks 5.2.5.8 and 5.2.5.10, pp. 860–861). Used in the Conventions and §§4.2, 4.3 and 4.5.
+- §E5:abstract.5 (*barrBeckLurie*): monadicity of a conservative colimit-preserving right adjoint, for §1.8 (i).
 - §E5:presentability.2 (*PrL*, *presentable_limit*): presentable ∞-categories and their limits.
 - §E5:presentability.4 (*IsRigid*, *IsDualizablePresentable*): rigid and dualizable presentable stable ∞-categories,
   compared in §3.6.
+- §E5:presentability.6 (*kappaFiltered_limit_interchange*): κ-filtered colimits commute with κ-small limits of
+  anima, for §1.8 (ii).
 - §E5:descent (*IsDescendable*, *moduleDescent*): descendable algebras in a presentable stable symmetric monoidal
   ∞-category and the permanence of descendability under composition, intermediate algebras and exact symmetric
   monoidal functors; the Examples `ℤ → ℤ/p` (not descendable) and finite Zariski covers.
@@ -1269,7 +1317,7 @@ Coincidences and deferrals:
 ### From TauCetiRoadmap.GeneralizedCohomology
 
 - §2.11: relative adjunctions over a simplicial base, so that the right adjoint of a symmetric monoidal functor is lax
-  symmetric monoidal (§§0.2, 4.6).
+  symmetric monoidal (§§0.2, 4.6), and the pointwise formulas for left and right Kan extensions (§1.8).
 
 ### From TauCetiRoadmap.AnalyticStacks
 
