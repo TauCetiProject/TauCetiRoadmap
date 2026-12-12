@@ -6576,7 +6576,7 @@ as explained in C5.1); the two names denote the same target.
   the Cartier dual of the pullback along `Spec R′ ⟶ Spec R` is the pullback of the Cartier dual).
   These are affine statements; their globalization to an arbitrary base scheme is ModularCurves
   §0B's construction, and to an algebraic-space base it is part of C3.2d.5.
-- Levi forms, used by C5.4a and C7.2: `TauCeti.leviForm` in `TauCeti.Analysis.Complex.LeviForm` (the Levi form of a real
+- Levi forms, used by C5.4a and C7.2: `TauCeti.leviForm` in `TauCeti.Analysis.Complex.LeviForm.Basic` (the Levi form of a real
   function on a complex normed space, the sesquilinear form built from its second real derivative) and
   `TauCeti.manifoldLeviForm` with `TauCeti.IsManifoldStrictlyPlurisubharmonicAt` in
   `TauCeti.Geometry.Manifold.Complex.LeviForm` (the Levi form in the preferred chart of a complex manifold, chart
