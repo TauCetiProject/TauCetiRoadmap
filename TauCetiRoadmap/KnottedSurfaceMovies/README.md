@@ -87,16 +87,18 @@ in its movie and Roseman forms, with gluing and the specializations.
    KhovanovHomology's Conventions: at a regular slice, `(u, v)` is a positive basis of `T Σ` when
    `v` is a positive tangent vector of the slice and `dt(u) > 0`. Two tangle cobordisms are
    *equivalent* when a diffeotopy of `W` fixing a neighbourhood of `∂W` carries one onto the
-   other, preserving orientations in the oriented setting (SurfacesInFourManifolds §5.1,
-   equivalence rel boundary). Since the germ along `∂W` is fixed,
+   other, preserving orientations in the oriented setting. For `∂M = ∅` and oriented `Σ` this is
+   SurfacesInFourManifolds §5.1's equivalence rel boundary; in general (`W` with corners, `Σ`
+   unoriented) it is this roadmap's own relation, built in §1.2. Since the germ along `∂W` is fixed,
    so are the boundary tangles, their normal framings in `Σ` and the framing of `∂Σ` induced by
    the product structure.
 5. **Thickened surfaces.** `F` is a compact oriented smooth surface (GeometricTopology §1.7),
    possibly with boundary, with a fixed collar `c_F : ∂F × [0, 1) → F`. In `M = F × I` the second
    factor is the *depth*, `E ⊂ ∂F × (0, 1)` has pairwise distinct projections to `∂F`, and the
    collar of `M` used near `∂F × I`, away from the corners `∂F × {0, 1}`, is `c_F × id`. For
-   `∂F ≠ ∅` these corners are smoothed in a neighbourhood disjoint from `E` and its collar, as §4.5
-   does for `D² × I ≅ B³`, so that Layers 1 and 2 apply to a 3-manifold with boundary; no tangle or
+   `∂F ≠ ∅` these corners are rounded (TangentialBordism §2.1, corner rounding of a product) in a
+   neighbourhood disjoint from `E` and its collar, as §4.5 does for `D² × I ≅ B³`, so that Layers 1
+   and 2 apply to a 3-manifold with boundary; no tangle or
    cobordism meets the boundary there, so neither the smoothing nor the collar there enters. The
    *projection* `p : F × I → F` forgets the depth, and at a crossing the strand with larger depth
    is over, as in KhovanovHomology §8.1 for `ℝ² × ℝ`.
@@ -156,7 +158,19 @@ structure of Convention 3; for `∂M = ∅` it is SurfacesInFourManifolds §1.1'
 interval, and for `∂M ≠ ∅` it is the cornered triad of CerfTheory §1.3 with the product collar of
 the vertical face. Construct the carrier of Convention 4: tangle cobordisms, with their orientations
 in the oriented setting, boundary identifications with `T₀`, `E × [0, 1]` and `T₁`, and product
-germs. Prove:
+germs.
+
+SurfacesInFourManifolds §§1.2 and 5.1–5.2 are stated for manifolds over half-space models,
+without corners, and §5.1's equivalence rel boundary for oriented submanifolds; its scope excludes
+surfaces with tangle boundary in pieces with corners. So for `∂M = ∅` and oriented `Σ` they apply
+as stated, and otherwise the following are this roadmap's own targets: neat embeddings of `Σ` in
+the cornered `W` (meeting `∂W` exactly in `∂Σ`, and equal to the product germs of Convention 4
+near the faces and corners), equivalence rel boundary without orientations, and isotopy extension
+rel a neighbourhood of `∂W`. Route: every isotopy rel boundary of tangle cobordisms is constant on
+a neighbourhood of `∂W`, corners included, so its moving part is a compact subset of the interior
+of `W`; the routes of SurfacesInFourManifolds §§5.1–5.2, which work on that interior, apply
+unchanged away from the fixed boundary germ, as §2.3 does for §7.1, and dropping orientations
+only drops the orientation clause of §5.1. Prove:
 
 - **Category.** Stacking in the `[0, 1]` factor (rescale to `[0, 1/2]` and `[1/2, 1]` and glue
   along the common slice, CerfTheory §1.3, stacking) is well defined on equivalence classes,
@@ -187,7 +201,13 @@ germs. Prove:
 Let `M = M₁ ∪_S M₂` be glued along compact subsurfaces `S₁ ⊂ ∂M₁`, `S₂ ⊂ ∂M₂` by an
 orientation-reversing diffeomorphism `φ : S₁ → S₂` that matches `E₁ ∩ S₁` with `E₂ ∩ S₂` (reversing
 signs, in the oriented setting), with collars glued by GeometricTopology §1.3, and with `E` the
-remaining boundary points. Construct the gluing of tangles and of tangle cobordisms (along the
+remaining boundary points; `E_i` is disjoint from `∂S_i`. When `S_i` is not a union of components
+of `∂M_i`, the face gluing has corners along `∂S` (GeometricTopology §1.3, face gluing), which
+Convention 1 does not admit: round them by TangentialBordism §2.1's corner rounding, in a collar
+of the corner disjoint from `E` and its collar. That section makes the rounding independent of
+choices up to a diffeomorphism fixed away from the corner collar, which therefore fixes every
+tangle and cobordism rel `E`, so the constructions below do not depend on it. Construct the gluing
+of tangles and of tangle cobordisms (along the
 vertical faces `S_i × [0, 1]`, by CerfTheory §1.3, side by side), prove that it is well defined on
 equivalence classes and compatible with stacking (the interchange law), and that it sends traces to
 traces. Construct, for an embedding `ι : M ↪ M'` of a codimension-zero submanifold whose complement
@@ -195,7 +215,7 @@ carries a tangle `T'` rel `E' ⊔ E`, the *insertion functor* `Cob(M, E) → Cob
 `T' × [0, 1]`.
 
 *Needs:* §§1.1–1.2; GeometricTopology §1.3 (gluing along the boundary, face gluing); CerfTheory
-§1.3.
+§1.3; TangentialBordism §2.1 (corner rounding).
 
 ## Layer 2: Morse movies in `M × [0, 1]`
 
@@ -515,7 +535,10 @@ theorem, restated as Graham, *Grid movies*, Theorem 1.7).
 ### 4.4 Gluing and planar insertion
 
 Let `F = F₁ ∪ F₂` be glued along arcs or circles of their boundaries (GeometricTopology §1.3), with
-boundary data matching on the glued parts. Prove that the gluing of §1.3, applied to
+boundary data matching on the glued parts. Gluing along an arc creates corners at its two ends
+(the Check of GeometricTopology §1.3); round them by TangentialBordism §2.1 in a collar of the
+corner disjoint from `p(E)` and its collar, so that `F` satisfies Convention 5, and the result is
+independent of the rounding as in §1.3. Prove that the gluing of §1.3, applied to
 `F_i × I`, sends diagram movies on `F₁` and `F₂` to a diagram movie on `F`, that every movie
 relation on either factor is a movie relation on `F`, and that gluing commutes with realization.
 Two consequences are used downstream.
@@ -523,26 +546,31 @@ Two consequences are used downstream.
 - *Canopolis of tangle cobordisms.* For discs, planar arc diagrams (a disc with holes, carrying a
   crossingless tangle) act on tangle diagrams in discs and on diagram movies, and the categories
   of tangle cobordisms in `D² × I × [0, 1]` with boundary data `B ⊂ ∂D² × {1/2}` form a canopolis
-  over the planar algebra of tangle diagrams: planar insertion and stacking commute. This is
+  in the sense of Foams §7.1 over the planar algebra of tangle diagrams, with signed boundary
+  points in the oriented setting and unsigned ones in the unoriented setting, as Foams Layer 7
+  does for its oriented and unoriented Bar-Natan instances: planar insertion and stacking
+  commute. This is
   Bar-Natan's canopolis `Cob⁴` of four-dimensional cobordisms between tangle diagrams modulo
   isotopy (Bar-Natan, *Khovanov's homology for tangles and cobordisms*, §8.2).
 - *Closures.* Gluing a disc with boundary data `E` into an annulus along an arc (and, more
   generally, into any `F`) gives functors from tangle cobordisms in a ball to cobordisms in
   `F × I × [0, 1]`; for the annulus this is the annular closure.
 
-*Needs:* §§1.3, 4.1–4.2; GeometricTopology §1.3.
+*Needs:* §§1.3, 4.1–4.2; GeometricTopology §1.3; TangentialBordism §2.1 (corner rounding);
+Foams §7.1 (canopolis structures).
 
 ### 4.5 Specializations
 
 Prove the following identifications of categories, each compatible with movies and their
 relations.
 
-- *Links in `ℝ³`.* In the oriented setting, for `F` a closed disc of radius `R` in `ℝ²` and
-  `E = ∅`, inclusion identifies the category of oriented cobordisms in `Cob(F × I, ∅)` with the
-  oriented link cobordisms in `ℝ³ × [0, 1]` (KhovanovHomology §7.3) supported over
-  that disc, and every link cobordism in `ℝ³ × [0, 1]` and every isotopy between two of them is
-  supported over some such disc (compactness, and radial shrinking fixing a disc containing the
-  boundary links). Under this identification §4.2 is KhovanovHomology §7.5, with the same movies
+- *Links in `ℝ³`.* In the oriented setting, for `F` a closed disc of radius `R` in `ℝ²`, `J` a
+  compact interval and `E = ∅`, inclusion, after the affine rescaling `J ≅ I` of the depth,
+  identifies the category of oriented cobordisms in `Cob(F × I, ∅)` with the oriented link
+  cobordisms in `ℝ³ × [0, 1]` (KhovanovHomology §7.3) contained in `int(F × J) × [0, 1]`, and
+  every link cobordism in `ℝ³ × [0, 1]` and every isotopy between two of them is contained in
+  `int(F × J) × [0, 1]` for some such disc and interval (compactness, of the surfaces of the
+  isotopy together). Under this identification §4.2 is KhovanovHomology §7.5, with the same movies
   and relations.
 - *Tangles in a ball.* For `F = D²`, `Cob(D² × I, E)` is the category of tangle cobordisms in
   `B³ × [0, 1]` up to isotopy rel boundary: a corner smoothing `D² × I ≅ B³`, fixed near `E`,
@@ -551,7 +579,7 @@ relations.
   movie moves of Types I–III) and by Ehrig–Tubbenhauer–Wedrich (§4.1, Definitions 4.1–4.2 and
   Proposition 4.3).
 - *Links in thickened surfaces.* In the oriented setting, for `E = ∅`, §4.2 is the movie theorem
-  for oriented for link cobordisms in
+  for oriented link cobordisms in
   `F × [0, 1]²` (Queffelec–Wedrich, *Khovanov homology and categorification of skein modules*,
   Definition 4.1 and Lemma 4.2), with the planar-isotopy relations made explicit.
 
@@ -595,12 +623,13 @@ relations.
 
 This roadmap owns, in both the unoriented setting (with non-orientable surfaces) and the oriented
 one: tangles in compact oriented 3-manifolds rel boundary points, their spaces and
-paths (§1.1); tangle cobordisms in cornered products `M × [0, 1]`, their category, traces, gluing
-and insertion (§§1.2–1.3); Morse events, Morse movies, their presentation and completeness
-theorems and the Euler count relative to the boundary (Layer 2); diagrams on compact oriented
-surfaces rel boundary points and the relative Reidemeister theorem in `F × I` (Layer 3); and the
-relative movie theorem in `(F × I) × [0, 1]` in its movie and Roseman forms, its gluing and its
-specializations (Layer 4).
+paths (§1.1); tangle cobordisms in cornered products `M × [0, 1]`, with their neat embeddings,
+equivalence rel boundary in the unoriented setting and isotopy extension rel boundary for
+`∂M ≠ ∅`, their category, traces, gluing and insertion (§§1.2–1.3); Morse events, Morse movies,
+their presentation and completeness theorems and the Euler count relative to the boundary
+(Layer 2); diagrams on compact oriented surfaces rel boundary points and the relative
+Reidemeister theorem in `F × I` (Layer 3); and the relative movie theorem in `(F × I) × [0, 1]`
+in its movie and Roseman forms, its gluing and its specializations (Layer 4).
 
 Owned elsewhere and consumed: the local two-parameter analysis of movies in `ℝ³ × [0, 1]`, the
 numbered list of movie moves with its dictionaries, the relative general-position floor and the
@@ -609,7 +638,8 @@ cornered triads (CerfTheory Layers 1–2); neat surfaces, isotopy rel boundary a
 products `Y × [0, 1]` (SurfacesInFourManifolds Layers 1 and 5 and the Morse-position statement
 and Euler count of §7.1); generic one-parameter families of
 diagrams with coupons (DiagrammaticCoherence §1.3); collars, gluing, compact surfaces,
-diffeomorphism groups and isotopy extension (GeometricTopology Layers 1 and 3).
+diffeomorphism groups and isotopy extension (GeometricTopology Layers 1 and 3); corner rounding
+(TangentialBordism §2.1); the canopolis structure (Foams §7.1).
 
 Outside this roadmap: link homology and its functoriality (KhovanovHomology,
 GlNLinkHomologyFunctoriality, AnnularKhovanovHomology); surfaces in 4-manifolds that are not
@@ -655,7 +685,9 @@ The SurfacesInFourManifolds roadmap: Convention 5 (interval-first product orient
 (products with an
 interval), §1.2 (neat embeddings), §1.3 (compatible collars), §5.1 (isotopy and ambient isotopy rel
 boundary), §5.2 (isotopy extension) and §7.1 (the dimension-free Morse-position statement for
-compact neat submanifolds of `Y × [0, 1]`, and its Euler count). Used in Layers 1–2.
+compact neat submanifolds of `Y × [0, 1]`, and its Euler count). Used in Layers 1–2. §§1.2 and
+5.1–5.2 are used as stated for `∂M = ∅` and oriented cobordisms; the cornered and unoriented cases
+are this roadmap's own (§1.2).
 
 ### From TauCetiRoadmap.GeometricTopology
 
@@ -663,6 +695,16 @@ compact neat submanifolds of `Y × [0, 1]`, and its Euler count). Used in Layers
 boundary) with §1.3.1 (Morse functions on manifolds with boundary, elementary handle steps), §1.5
 (tubular neighbourhoods), §1.7 (compact smooth surfaces), §3.1 (the topology of `Diff(M)`) and §3.3
 (isotopy extension). Used throughout.
+
+### From TauCetiRoadmap.TangentialBordism
+
+[TangentialBordism](../TangentialBordism/README.md) §2.1 (corner rounding of products and of
+gluings along part of a boundary, independent of choices up to a diffeomorphism fixed away from a
+collar of the corner). Used in Convention 5, §§1.3 and 4.4.
+
+### From TauCetiRoadmap.Foams
+
+[Foams](../Foams/README.md) §7.1 (canopolis structures). Used in §4.4.
 
 ### From TauCetiRoadmap.DiagrammaticCoherence
 
