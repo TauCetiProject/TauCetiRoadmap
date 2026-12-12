@@ -3396,7 +3396,7 @@ VIII.2.6, Rieffel–van Daele, §5, and Hiai, Remark 13.18, are the sources.
 Construct tensor-product n.s.f. weights on spatial von Neumann tensors
 from the algebraic tensor product of their full left Hilbert algebras,
 its left-Hilbert-algebra completion and full closure, then the
-canonical weight just constructed. Do not assume the algebraic tensor
+canonical weight of §11.1 on its left von Neumann algebra. Do not assume the algebraic tensor
 product already full. Prove the finite-weight positive-simple-tensor
 formula and its extension by monotone approximation.
 Prove faithful semifiniteness, associativity, restriction and scalar-rescaling
@@ -3408,8 +3408,8 @@ trace on B(H); use 0·∞=0 in the extended-positive evaluation formula.
 
 ### 11.3 The standard form
 
-Construct the standard form for every von Neumann algebra from this GNS
-representation: a Hilbert space H, conjugation J and natural cone
+Construct the standard form for every von Neumann algebra from the weight GNS
+representation of §11.1: a Hilbert space H, conjugation J and natural cone
 `P=closure {Δ_φ^(1/4)Λ_φ(x) : x∈m_φ⁺}`. Prove these vectors lie
 in the required fractional-power domain and identify this cone with
 the closure of ξJξ for ξ in the Tomita algebra. Prove P is complex self-dual in V10’s pairing convention,
@@ -3439,8 +3439,8 @@ IX.1.13–IX.1.18, and Hiai, §3 (Theorems 3.12–3.13), are the sources.
 
 Define the extended positive cone of N using additive homogeneous lower-semicontinuous
 functions on N_*⁺, and operator-valued weights M⁺→N̂⁺ by additivity, positive homogeneity,
-normality and `T(n*xn)=n*T(x)n`. Develop faithful/semifinite domains, composition with
-scalar weights and the canonical dual operator-valued weight for a crossed product.
+normality and `T(n*xn)=n*T(x)n`. Develop faithful/semifinite domains and composition with
+scalar weights.
 Compare general-weight modular theory with V10 and V6's tracial weights.
 Build relative modular operators and Connes's spatial derivative.
 For a normal semifinite weight φ on M and an n.s.f. weight Ψ on M′,
@@ -3697,7 +3697,8 @@ and amplification returning from the corner. Prove the general
 finite-coordinate extraction and regrouping step of Araki–Woods Lemma7.5;
 binary absorption alone does not suffice for arbitrary matrix products.
 Deduce absorption of R_λ when λ and its powers are in r_∞(M,Ω).
-*Needs:* §11.6's cocycles and `Out(M)`, §V10.ModularTheory, Layer 2's incomplete tensor product and
+*Needs:* §11.6's cocycles and `Out(M)`, §11.7 (Kadison–Sakai and the semifiniteness criterion, for
+`0∉S(M)` implying semifinite), §V10.ModularTheory, Layer 2's incomplete tensor product and
 Layer 8's product automorphisms, §V4.Normality; Connes 1973, §3 (the invariants S and T) and §3.6.1,
 Araki–Woods, Definition 3.2, Lemmas 5.4 and 7.5 and Theorem 7.6, are the sources.
 
@@ -3901,7 +3902,9 @@ trace and dual action, and the flow of weights
 on its center. Fix dual characters `χ_s(t)=exp(i s t)` and dual action `θ_s(u_t)=exp(i s t)u_t`,
 so the core trace scales by `Tr∘θ_s=exp(s)Tr`. Fix its normalization by
 `h_φ^(it)=u_t` and `φ̂(x)=Tr(h_φ x)` on the weight domain.
-Normalize the dual operator-valued weight by
+Construct the canonical dual operator-valued weight from a crossed product of §11.13 onto its
+copy of M (for an abelian group, the integral of the dual action over the dual group: Hiai,
+Theorem 10.13). Normalize the dual operator-valued weight by
 `T(x)=∫_ℝ θ_s(x) ds`, with ordinary Lebesgue ds on the dual
 parameter and dual pairing exp(ist); use dt/(2π) on the original
 parameter for the compatible Fourier inversion convention. Prove
@@ -3925,8 +3928,8 @@ whose core is zero. Define flows on standard measure algebras, conjugacy
 modulo null sets, ergodicity, transitivity and nonsingularity.
 *Needs:* §11.13's crossed products and dual actions, §11.6 (Connes cocycles), §11.7's
 density/cocycle theorem, §11.4's operator-valued weights, §11.9 (the Connes spectrum), Layer 6's
-semifinite traces, §V4.0.Decomposition's measurable selection; Connes–Takesaki 1977 and Takesaki
-II, Chapter XII, §1, are the sources.
+semifinite traces, §V4.0.Decomposition's measurable selection; Connes–Takesaki 1977, Takesaki
+II, Chapter XII, §1, and Haagerup 1979, Theorems 1.2–1.3, are the sources.
 
 **Checks.**
 
@@ -3966,7 +3969,9 @@ prove the converse for nonsingular transformations by measurable
 marker partitions and finite orbit intervals. Include finite orbit
 components and aperiodic components separately. FactorRigidity, Layer 7 (§7.1),
 consumes this relation API and owns its p.m.p. cost theory.
-*Needs:* §11.14's flows, §V4.0.Decomposition's measurable selection.
+*Needs:* §11.14's flows, §V4.0.Decomposition's measurable selection; Connes–Feldman–Weiss,
+Definition 1 and the facts recalled after it, is the source for hyperfinite relations and their
+single-transformation presentation.
 
 **Checks.**
 
@@ -3982,8 +3987,9 @@ consumes this relation API and owns its p.m.p. cost theory.
   `d(T,T_n)=2^(−n)→0`, as `[R]=closure(⋃ₙ[R_n])` requires.
 - The orbit relation of the Bernoulli shift of F₂ on `{0,1}^(F₂)` is not hyperfinite: its regular
   algebra `L∞(X)⋊F₂` contains `L(F₂)` with a trace-preserving conditional expectation, while V13
-  shows that a hyperfinite relation has an injective regular algebra, that injectivity passes to
-  expected subalgebras, and that `L(F₂)` is not injective.
+  (a later layer that builds on this section, used here by this Check alone) shows that a
+  hyperfinite relation has an injective regular algebra, that injectivity passes to expected
+  subalgebras, and that `L(F₂)` is not injective.
 
 ### 11.16 Flow realization and the discrete decomposition
 
@@ -3994,8 +4000,8 @@ a III₀ factor. Construct a measurable cross-section with positive
 return time, its suspension and modulus cocycle; supply the nonsingular
 odometer/skew-product construction realizing the prescribed flow and
 verify its associated-flow calculation. Prove the discrete decomposition of III_λ
-factors by first constructing a faithful n.s.f. periodic weight of
-infinite multiplicity with factorial centralizer and
+factors by first constructing a faithful n.s.f. periodic weight whose
+centralizer is a properly infinite factor, with
 `σ_(T₀)=id`, `T₀=−2π/logλ`. The circle flow gives an inner
 modular period T₀. Start with a faithful n.s.f. weight ψ of infinite
 total value, write `σ_(T₀)^ψ=Ad(b)` with b∈Z(M_ψ), choose bounded
@@ -4011,8 +4017,8 @@ as a II∞ crossed product by a trace-scaling ℤ action, and specify equivalenc
 `w_(n+m)=w_n(ηα_nη⁻¹)(w_m)`; prove this gives isomorphic crossed products.
 *Needs:* §11.14's continuous core and flow of weights, §11.15's measured equivalence relations,
 §11.13's crossed products, §11.6 (Connes cocycles), §11.7's weight perturbations, §11.9's ratio sets,
-Layer 6's semifinite traces, §V4.0.Decomposition's measurable selection; Connes–Takesaki 1977 and
-Haagerup 1979, Theorems 1.2–1.3, are the sources.
+Layer 6's semifinite traces, §V4.0.Decomposition's measurable selection; Connes–Takesaki 1977 is
+the source.
 
 ### 11.17 Dominant weights and integrability
 
@@ -4035,7 +4041,8 @@ Include the weight-comparison/support and integrability theory of
 Takesaki II XII.4.4,4.18–4.21: construct the center-valued support
 in the balanced-weight algebra, its order/comparison theorem, and
 identify integrability with continuity of its translated support.
-*Needs:* §11.14's continuous decomposition and §11.13 (Takesaki duality), Layer 5's properly
+*Needs:* §11.14's continuous decomposition and §11.13 (Takesaki duality), §11.2 (tensor-product
+weights, for `ψ⊗Tr` and tensor-weight absorption), Layer 5's properly
 infinite stabilization, §V4.0.Decomposition's measurable selection; Takesaki II, XII.4.4 and
 4.18–4.21, and Connes–Takesaki 1977.
 
@@ -5616,7 +5623,8 @@ application of V8), GlobalNumberFields Layer 4 (finite adeles), and OptimalTrans
   3.12–3.13 (standard form), §5, Theorem 6.5, pp. 55–56 (Tomiyama), Theorem 6.6 (Takesaki's expectation theorem), Theorem 7.6
   (Connes cocycles), §8, Proposition 9.3, p. 83, and Theorem 9.4, p. 84 (the weights φ_h and their
   cocycles), Theorem 9.7, p. 87 (Pedersen–Takesaki, faithful weights), Theorem 10.7 (Takesaki
-  duality), §12 and §13 (relative modular operators and spatial derivatives).
+  duality), Theorem 10.13 (the dual operator-valued weight), §12 and §13 (relative modular
+  operators and spatial derivatives).
 - William Arveson, *Subalgebras of C*-algebras*, Acta Math. 123 (1969), 141–224, Theorem 1.2.3,
   for the completely positive extension theorem of 13.1.
 - Jun Tomiyama, *On the projection of norm one in W*-algebras*, Proc. Japan Acad. 33 (1957),
@@ -5677,8 +5685,9 @@ application of V8), GlobalNumberFields Layer 4 (finite adeles), and OptimalTrans
   and Lemma 4.4 give the form and expected-subfactor application used here.
 - Connes–Feldman–Weiss, [*Amenable equivalence relations are generated
   by a single transformation*](https://archives.ihes.fr/document/M_80_31.pdf),
-  Definitions 5–6, Proposition 7, Lemmas 8–9 and Theorem 10, for
-  invariant means, the regular-algebra projection and finite-subrelation
+  Definition 1 and the facts recalled after it, for hyperfinite relations and their
+  single-transformation presentation (V11); Definitions 5–6, Proposition 7, Lemmas 8–9 and
+  Theorem 10, for invariant means, the regular-algebra projection and finite-subrelation
   cover. V11 separately develops the hyperfinite/single-transformation
   comparison used in the headline.
 - Connes, [*Periodic automorphisms of the hyperfinite factor of type II₁*](https://alainconnes.org/wp-content/uploads/szego.pdf),
