@@ -2344,7 +2344,7 @@ First prove that the predual representation β_g(ω)=ω∘α_(g⁻¹) is norm-co
 
 Let A_c={x∈M : g↦α_g(x) is norm continuous}. Prove it is an invariant unital C*-subalgebra. For f∈C_c(G), define x_f by the adjoint of the bounded predual integral, equivalently ω(x_f)=∫f(g)ω(α_g(x))dμ(g) for every ω∈M_*. Prove ‖x_f‖≤‖f‖₁‖x‖ and ‖α_h(x_f)−x_f‖≤‖L_h f−f‖₁‖x‖, where L_h f(r)=f(h⁻¹r). The chosen normalized kernels shrinking to the identity give x_(u_U)→x ultraweakly, so A_c is ultraweakly dense in M. This same bridge supplies the following compact-action predual-continuity and smoothing claims; for compact G its normalized Haar average is the predual-adjoint average already specified there.
 
-Construct K=L²(G,μ;H) and its unitary identification with L²(G,μ)⊗̂H without a separability assumption. On actual almost-everywhere classes define (π_α(x)f)(r)=α_(r⁻¹)(x)f(r) and (λ_s f)(r)=f(s⁻¹r). Prove representative independence, linearity and the bound ‖π_α(x)f‖₂≤‖x‖‖f‖₂. Consume Tau Ceti's native [`ContinuousOn.aestronglyMeasurable_of_measure_ne_top` and `AEFinStronglyMeasurable.aestronglyMeasurable_smul`](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/MeasureTheory/Function/StronglyMeasurable/InnerRegular.lean#L73-L111). Use their actual `InnerRegularCompactLTTop`, Borel/R1 source and pseudo-metrizable target hypotheses on finite-measure restrictions; do not impose global sigma-finiteness or duplicate these native measurability proofs. After orbit norm continuity has been established, reuse [`ContRepresentation.integratedOperatorL1` and its vector formula](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Continuous/Integrated/Basic.lean#L140-L197) wherever their scalar-weight representation hypotheses apply, transporting multiplicative/additive notation. Its definition allows a noncommutative `AddGroup`; do not import its separate convolution theorem's `AddCommGroup`, `SFinite` and `SecondCountableTopologyEither` restrictions into that definition. Own the combined L²-vector/predual-coefficient measurability and normal-extension adapter using these primitives: every Bochner L² vector is supported, modulo a Haar-null set, on a countable union of compact sets. Obtain this from its finite-measure level sets {‖f‖≥1/n} and Radon inner approximation, with compact exhaustions up to null sets; this is a localization for that vector, not a claim that G is sigma-compact or its Haar measure sigma-finite. On these compact carriers the continuous H-valued orbit images of the countably many values approximating f are separable. Combine their strong measurability with simple-vector approximation to prove strong measurability of r↦α_(r⁻¹)(x)f(r). Use finite-carrier localization for each pair of vectors when required; no equality between a product sigma-algebra and an uncountable product's full Borel sigma-algebra is assumed.
+Construct K=L²(G,μ;H) and its unitary identification with L²(G,μ)⊗̂H without a separability assumption. On actual almost-everywhere classes define (π_α(x)f)(r)=α_(r⁻¹)(x)f(r) and (λ_s f)(r)=f(s⁻¹r). Prove representative independence, linearity and the bound ‖π_α(x)f‖₂≤‖x‖‖f‖₂. Consume Tau Ceti's native [`ContinuousOn.aestronglyMeasurable_of_sigmaFinite` and `AEFinStronglyMeasurable.aestronglyMeasurable_smul`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/MeasureTheory/Function/StronglyMeasurable/InnerRegular.lean#L82-L129). Use their actual `InnerRegularCompactLTTop`, Borel/R1 source and pseudo-metrizable target hypotheses on σ-finite restrictions (finite-measure ones included); do not impose global sigma-finiteness or duplicate these native measurability proofs. After orbit norm continuity has been established, reuse [`ContRepresentation.integratedOperatorL1` and its vector formula](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Continuous/Integrated/Basic.lean#L140-L197) wherever their scalar-weight representation hypotheses apply, transporting multiplicative/additive notation. Its definition allows a noncommutative `AddGroup`; do not import its separate convolution theorem's `AddCommGroup`, `SFinite` and `SecondCountableTopologyEither` restrictions into that definition. Own the combined L²-vector/predual-coefficient measurability and normal-extension adapter using these primitives: every Bochner L² vector is supported, modulo a Haar-null set, on a countable union of compact sets. Obtain this from its finite-measure level sets {‖f‖≥1/n} and Radon inner approximation, with compact exhaustions up to null sets; this is a localization for that vector, not a claim that G is sigma-compact or its Haar measure sigma-finite. On these compact carriers the continuous H-valued orbit images of the countably many values approximating f are separable. Combine their strong measurability with simple-vector approximation to prove strong measurability of r↦α_(r⁻¹)(x)f(r). Use finite-carrier localization for each pair of vectors when required; no equality between a product sigma-algebra and an uncountable product's full Borel sigma-algebra is assumed.
 
 Prove π_α is a unital star homomorphism and is faithful. For x≠0 choose ξ with xξ≠0; continuity gives a neighbourhood of the identity on which ‖α_(r⁻¹)(x)ξ‖ is bounded below. Choose a compact subset of this neighbourhood with positive finite Haar measure, and test on 1_C ξ. Prove normality by an actual predual map: with the conjugate-first inner product set ω_(ξ,η)(y)=⟨ξ,yη⟩, form ρ_(f,h)(r)=β_r(ω_(f(r),h(r))). Establish strong measurability in M_* using the norm-continuous predual action, the continuous bilinear/sesquilinear vector-functional map and the compact-carrier localization; prove ‖ρ_(f,h)(r)‖≤‖f(r)‖‖h(r)‖ and hence L¹ integrability by Cauchy–Schwarz. Its Bochner integral is the normal functional x↦⟨f,π_α(x)h⟩. V4's concrete predual and normality criteria then give ultraweak continuity of π_α and a von Neumann image. Do not interchange an arbitrary increasing net with a scalar Haar integral as a replacement for this predual construction.
 
@@ -3404,7 +3404,9 @@ laws, the GNS tensor-product identification, and
 `σ_t^(φ⊗ψ)=σ_t^φ⊗σ_t^ψ`, with the corresponding modular-operator
 and conjugation formulas. Include finite matrix traces and the semifinite
 trace on B(H); use 0·∞=0 in the extended-positive evaluation formula.
-*Needs:* §11.1 (its full left Hilbert algebras), Layer 2's spatial tensor product, Layer 6's traces.
+*Needs:* §11.1 (its full left Hilbert algebras), Layer 2's spatial tensor product, Layer 6's traces;
+Kustermans–Vaes, Introduction, p. 2 (the tensor product of n.s.f. weights is n.s.f., with GNS
+construction on `H_φ⊗H_ψ`), and Hiai, §12.1, p. 121 (`σ_t^(ψ⊗Tr)=σ_t^ψ⊗id` on `M⊗M₂`), are the sources.
 
 ### 11.3 The standard form
 
@@ -3863,7 +3865,8 @@ duality.
 §V8.RegularL2; BanachAlgebras A7.CharactersAndUniqueness; Tau Ceti
 `ContRepresentation.exists_pontryaginMeasureTransform_eq_inner` and
 `MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform_eq_of_innerRegular`;
-Mathlib `PontryaginDual` and Haar measure; AmenableGroups Layer 7.
+Mathlib `PontryaginDual` and Haar measure; AmenableGroups Layer 7; Rudin, *Fourier Analysis on
+Groups*, §§1.5–1.7, is the source for inversion, Plancherel and duality.
 
 **Checks.**
 
@@ -5313,7 +5316,7 @@ complete real inner product space, not assumed symmetric
 (`Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean`).
 
 **From Tau Ceti.** The Stone theorem in `TauCeti.Analysis.Semigroups.Group.Stone.Unbounded`;
-the measurability lemmas `ContinuousOn.aestronglyMeasurable_of_measure_ne_top` and
+the measurability lemmas `ContinuousOn.aestronglyMeasurable_of_sigmaFinite` and
 `AEFinStronglyMeasurable.aestronglyMeasurable_smul`
 (`TauCeti/MeasureTheory/Function/StronglyMeasurable/InnerRegular.lean`);
 `ContRepresentation.integratedOperatorL1`
@@ -5624,7 +5627,11 @@ application of V8), GlobalNumberFields Layer 4 (finite adeles), and OptimalTrans
   (Connes cocycles), §8, Proposition 9.3, p. 83, and Theorem 9.4, p. 84 (the weights φ_h and their
   cocycles), Theorem 9.7, p. 87 (Pedersen–Takesaki, faithful weights), Theorem 10.7 (Takesaki
   duality), Theorem 10.13 (the dual operator-valued weight), §12 and §13 (relative modular
-  operators and spatial derivatives).
+  operators and spatial derivatives), with p. 121 for the modular group of `ψ⊗Tr` on `M⊗M₂` (11.2).
+- Johan Kustermans and Stefaan Vaes, [*Locally compact quantum groups in the von Neumann
+  algebraic setting*](https://arxiv.org/abs/math/0005219), Math. Scand. 92 (2003), 68–92: the
+  conventions on weights in the Introduction, p. 2 of arXiv v1, for the tensor product of n.s.f.
+  weights and its GNS construction (11.2).
 - William Arveson, *Subalgebras of C*-algebras*, Acta Math. 123 (1969), 141–224, Theorem 1.2.3,
   for the completely positive extension theorem of 13.1.
 - Jun Tomiyama, *On the projection of norm one in W*-algebras*, Proc. Japan Acad. 33 (1957),
