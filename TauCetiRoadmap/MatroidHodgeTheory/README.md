@@ -9,9 +9,9 @@ Adiprasito–Huh–Katz (AHK) theorems, including nonrealizable matroids.
 
 | Input | Owner consumed |
 | --- | --- |
-| Matroids, flats, restriction/contraction, simplification and ranks | Mathlib Matroid API; MatroidOptimization |
+| Matroids, flats, restriction/contraction, simplification and ranks | Mathlib Matroid API; MatroidOptimization §3.1 |
 | Submodular set functions and Lovász extension | MatroidOptimization §§4.1–4.4 |
-| Characteristic polynomial and broken-circuit counts | TuttePolynomialAndArrangements §§2.1–2.2 |
+| Characteristic polynomial and broken-circuit counts | TuttePolynomialAndArrangements §§1.1, 1.5, 2.1–2.2 |
 | Integral Chow ring, order-filter rings, pullback/Gysin maps, flip decomposition and Poincaré duality | MatroidZetaFunctions §2.2 |
 | Maximal-flag normalization and order-filter degree maps | This roadmap §3.1, constructed before the Hodge forms |
 | Full-filter flag cones | MatroidZetaFunctions §1.1; quotient-lattice comparison and unimodularity are proved in §1.1 below |
@@ -351,8 +351,8 @@ log-concavity; no binomially normalized Mason inequality is asserted.
 
 **Exact matroid and coefficient bridge.** Adjoin a fresh element p and
 construct the free coextension `N=(M*+p)*` on `E⊔{p}`. Use the
-supplied dual and rank-function characterization, or compare an existing
-free-extension carrier if it has the required laws. Prove the specific
+supplied dual and MatroidOptimization §3.1’s rank-function characterization
+to construct this matroid directly. Prove the specific
 rank construction and identities, for every X⊆E:
 
 `rk_N(X)=min(|X|,rk_M(X)+1)`,
@@ -403,15 +403,18 @@ not replacements for the universal construction and coefficient proof.
 Mathlib finite matroid dual/rank and basis carriers;
 TuttePolynomialAndArrangements §§1.1,1.5,2.1. The particular free-coextension
 rank and coefficient adapters are owned here; no backedge to the Hodge
-induction is introduced. Source: [AHK] Theorem9.9(3) and its proof,
-printed p.60, citing Brylawski and Lenz. The rank/Whitney cancellation
-above is the explicit proof route to formalize here, not a completed
-native result attributed to a retrieved Lenz theorem body. Lenz,
-*The f-vector of a representable-matroid complex is log-concave*,
-Advances in Applied Mathematics51(2013),543–545,
-DOI10.1016/j.aam.2013.07.001, is bibliographically identified;
-its full text has not been qualified in this submission. Existing Suggested.lean is unchanged;
-these new constructions and proofs remain unimplemented and UNRUN.
+induction is introduced. Source: [AHK] Theorem 9.9(3) and its proof, printed p. 60,
+which cites Thomas Brylawski, *The broken-circuit complex*, Transactions
+of the American Mathematical Society 234 (1977), no. 2, 417–433,
+and Matthias Lenz, *The f-vector of a representable-matroid complex is
+log-concave*, Advances in Applied Mathematics 51 (2013), 543–545,
+DOI 10.1016/j.aam.2013.07.001. These are references given by AHK;
+the direct rank/Whitney route above supplies the specified comparison.
+Native targets: `indepCount` and `indepCount_log_concave`. The count uses
+all finite ambient subsets satisfying the native M.Indep predicate, which
+already forces containment in M.E; no ambient element outside the actual
+ground set contributes. The free-coextension construction and coefficient
+comparison are the preceding proof targets.
 
 ## Checks and native signatures
 
@@ -434,7 +437,8 @@ monomial-degree subspaces as interfaces to MatroidZetaFunctions §2.2,
 and Whitney's `charPoly` definition as an interface to
 TuttePolynomialAndArrangements §2.1. It states `hard_lefschetz`,
 `hodge_riemann`, `reduced_charPoly_coeff_eq_intersection`,
-`intersection_log_concave` and `charPoly_log_concave`.
+`intersection_log_concave`, `charPoly_log_concave` and
+`indepCount_log_concave`; `indepCount` supplies the independent-set count.
 `alpha_beta_independent` is a sanity check of the defining linear
 relations. Order-filter induction, specialized star-ring construction
 and the analytic signature adapters are the remaining construction targets.
