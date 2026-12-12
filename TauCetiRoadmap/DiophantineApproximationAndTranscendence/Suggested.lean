@@ -39,6 +39,7 @@ import TauCeti.RingTheory.MvPolynomial.SeparateVariable
 import TauCeti.RingTheory.MvPolynomial.WeightedIndex
 import TauCeti.RingTheory.Polynomial.HasseWronskian
 import TauCeti.RingTheory.PowerSeries.DFinite.Basic
+import TauCeti.NumberTheory.Height.Adelic.Basic
 import TauCeti.NumberTheory.NumberField.Global.Adeles.Extension
 import TauCeti.NumberTheory.NumberField.Global.Ideles.Norm.Basic
 
@@ -56,9 +57,10 @@ them directly. The target signatures of the SubspaceTheorem and HeightsAndUnits 
 some of them from this file under the names of this roadmap; those names are abbreviations of the
 Tau Ceti definitions, not second definitions.
 
-The adelic heights `H_A` of vectors and of subspaces of README §2.5a, for an adelic matrix `A` over
-a number field `K`, are written out below over every finite extension of `K` (`adelicHeight`,
-`adelicSubspaceHeight`). The two theorems about them, their value at `A = 1` on `K`-subspaces and
+The adelic height `H_A` of vectors of README §2.5a, for an adelic matrix `A` over a number field
+`K` and over every finite extension of `K`, is Tau Ceti's `Matrix.adelicHeight`, abbreviated
+`adelicHeight` below; the adelic height of subspaces is written out through it
+(`adelicSubspaceHeight`). The two theorems about them, their value at `A = 1` on `K`-subspaces and
 their value `|det A|_𝔸` on the whole space, are not headline theorems: they are sanity checks that
 these two definitions are the heights of README §2.5a.
 
@@ -292,16 +294,12 @@ the height `H_A` of README §2.5 written out over `L`: the product over the infi
 `L` of the Euclidean norm of `A_{v(w)} x`, with exponent `mult(w)/[L:ℚ]`, and over the finite
 places of `L` of the max norm of `A_{v(w)} x` for the ideal-normalised absolute value, with
 exponent `1/[L:ℚ]`. The component `A_{v(w)}` acts on `L_w` through `K_{v(w)} ⊂ L_w`, the image of
-`A` under the extension map `𝔸_K → 𝔸_L`. For `A = 1` and `L = K` this is `TauCeti.height2`. -/
-noncomputable def adelicHeight {K L ι ι' : Type*} [Field K] [NumberField K] [Field L]
+`A` under the extension map `𝔸_K → 𝔸_L`. For `A = 1` and `L = K` this is `TauCeti.height2`.
+This name abbreviates Tau Ceti's `Matrix.adelicHeight`. -/
+abbrev adelicHeight {K L ι ι' : Type*} [Field K] [NumberField K] [Field L]
     [NumberField L] [Algebra K L] [Fintype ι] [Fintype ι']
     (A : Matrix ι' ι (AdeleRing (𝓞 K) K)) (x : ι → L) : ℝ :=
-  (∏ w : InfinitePlace L,
-      (∑ i, ‖∑ j, (adeleExtension (𝓞 K) K (𝓞 L) L (A i j)).1 w * (x j : w.Completion)‖ ^ 2) ^
-        ((w.mult : ℝ) / (2 * finrank ℚ L))) *
-    ∏ᶠ v : HeightOneSpectrum (𝓞 L),
-      (⨆ i, ‖∑ j, (adeleExtension (𝓞 K) K (𝓞 L) L (A i j)).2 v *
-        algebraMap L (v.adicCompletion L) (x j)‖) ^ ((1 : ℝ) / finrank ℚ L)
+  Matrix.adelicHeight A x
 
 /-- The **adelic subspace height** of a subspace `U ⊆ L^ι` for an adelic matrix `A` over `K`
 (README §2.5a): the adelic height, for the matrix `Λ^p A` of the `p × p` minors of `A` acting on
