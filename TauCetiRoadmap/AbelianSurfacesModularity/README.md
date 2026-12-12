@@ -717,7 +717,7 @@ The 2D, 4D and 8A cases pass through products of elliptic curves, which are not 
 
 Let ρ̄ : G_ℚ → GSp₄(𝔽₃) be continuous with multiplier ε̄⁻¹. Assume that ρ̄ is unramified at 2 with projective Frobenius class (§1.2) outside {4C, 12C}, and that the restriction of ρ̄^∨ to G_ℚ₃ is ordinary and has a finite flat model. Then there is a smooth genus-two curve X over ℚ with a ℚ-rational Weierstrass point whose Jacobian B satisfies ρ̄_(B,3) ≅ ρ̄ and End(B_ℚ̄) = ℤ and has mod-2 image ρ̄_(B,2)(G_ℚ) equal to S₅(b), with complex conjugation acting as a double transposition. Moreover B is 2-distinguished with semistable ordinary, possibly good, reduction at 2, and has good ordinary reduction at 3, where it can be chosen 3-distinguished. (BCGP25 Lemma 9.4.2(2) and proof, §9.4, pp. 204–205; BCGP25 Remarks 9.4.3 and 9.4.4, p. 206.)
 
-Apply InverseGaloisAndArithmeticFundamentalGroups IG.2.7 to the smooth rational marked Torelli locus, with local opens at 2,3 and infinity. Avoid the finitely many proper-subgroup covers of degrees [S₅(b):G]>1; their geometric integrality comes from §4.8. Choose a real quintic with one real root, so complex conjugation swaps two pairs and fixes two branch points. The local-three seed is §4.13 and the endomorphism adapter gives geometric End=ℤ.
+Apply InverseGaloisAndArithmeticFundamentalGroups IG.2.7 to the smooth rational marked Torelli locus, with local opens at 2,3 and infinity. Avoid the finitely many proper-subgroup covers of degrees [S₅(b):G]>1; their geometric integrality comes from §4.8. Choose a real quintic with one real root, so complex conjugation swaps two pairs and fixes two branch points. The local-three seed is §4.13, and §2.7 gives geometric End=ℤ because the mod-2 image S₅(b) contains A₅(b).
 
 **Checks.**
 
@@ -727,7 +727,7 @@ Apply InverseGaloisAndArithmeticFundamentalGroups IG.2.7 to the smooth rational 
 
 Section 6.2 applies §3.2 to this B. (BCGP25 Lemma 9.4.2(2) and proof, §9.4, pp. 204–205; BCGP25 Remarks 9.4.3 and 9.4.4, p. 206.)
 
-*Needs:* InverseGaloisAndArithmeticFundamentalGroups IG.2.5 and IG.2.7; §5.1; §4.8; §4.13; §2.1; §2.2; §1.2; NeronModelsAndSemistableAbelianVarieties §§6.11–6.13 and 6.15; FaltingsFinitenessAndIsogenyTheorems R28.4; §0.2.
+*Needs:* InverseGaloisAndArithmeticFundamentalGroups IG.2.5 and IG.2.7; §5.1; §4.8; §4.13; §2.1; §2.2; §2.7; §1.2; NeronModelsAndSemistableAbelianVarieties §§6.11–6.13 and 6.15; FaltingsFinitenessAndIsogenyTheorems R28.4; §0.2.
 
 ### 5.3 Infinitely many curves with given mod-3 representation and good ordinary reduction at 3
 
@@ -934,9 +934,9 @@ The statement carriers and proof inputs are the section-specific Needs lists abo
 
 ### 8.1 Modular genus-two equations have positive lower density
 
-Count smooth genus-two equations X : y² + h(x)y = f(x), h, f ∈ ℤ[x], deg h ≤ 3 and deg f ≤ 6, in expanding coefficient boxes. The local conditions (1) smooth genus-two reduction of the given model at 2, (2) good ordinary reduction at 3, (3) mod-3 Frobenius at 2 not projectively 4C or 12C (its polynomial is not x⁴ ± x³ + 2x² ∓ x + 1, with opposite signs), and (4) distinct roots of Q₃, have density ((768 − 144)/2¹¹)·((864 − 10)/3⁷) = 5551/46656. The same local density holds for any counting jointly equidistributed modulo 6. In coefficient boxes, additionally remove the thin exceptional set where the mod-3 image is not GSp₄(𝔽₃), using generic full mod-3 monodromy and Hilbert irreducibility. Surjectivity then gives geometric End = ℤ by the separate endomorphism theorem of §6.3. Thus §6.3, and hence §6.2, applies on a subset of lower density at least 5551/46656 in these boxes. (BCGP25 §10.1, pp. 209–210, line 9714.)
+Count smooth genus-two equations X : y² + h(x)y = f(x), h, f ∈ ℤ[x], deg h ≤ 3 and deg f ≤ 6, in expanding coefficient boxes. The local conditions (1) smooth genus-two reduction of the given model at 2, (2) good ordinary reduction at 3, (3) mod-3 Frobenius at 2 not projectively 4C or 12C (its polynomial is not x⁴ ± x³ + 2x² ∓ x + 1, with opposite signs), and (4) distinct roots of Q₃, have density ((768 − 144)/2¹¹)·((864 − 10)/3⁷) = 5551/46656. The same local density holds for any counting jointly equidistributed modulo 6. In coefficient boxes, additionally remove the thin exceptional set where the mod-3 image is not GSp₄(𝔽₃), using generic full mod-3 monodromy and Hilbert irreducibility. Surjectivity then gives geometric End = ℤ by §1.6. Thus §6.3, and hence §6.2, applies on a subset of lower density at least 5551/46656 in these boxes. (BCGP25 §10.1, pp. 209–210, line 9714.)
 
-Use the equation counts at 2 and 3 and joint equidistribution modulo 6. Over ℚ̄ the smooth coefficient family restricts, on h = 0 with f monic separable of degree 5, to the monic quintic family, whose geometric mod-3 monodromy is Sp₄(𝔽₃) (ArithmeticStatisticsPartVIII, Finite level monodromy of the polynomial family, at g = 2, ℓ = 3, m = 1). The Weil pairing bounds the geometric image of the whole family by Sp₄(𝔽₃), so it is Sp₄(𝔽₃); over ℚ its multiplier, the mod-3 cyclotomic character, is onto 𝔽₃ˣ, so the arithmetic image is GSp₄(𝔽₃), and Hilbert irreducibility makes the proper-image locus thin. Its integral-box count is density zero. The residual endomorphism adapter then supplies geometric End=ℤ without identifying the whole extra-endomorphism locus with a thin set.
+Use the equation counts at 2 and 3 and joint equidistribution modulo 6. Over ℚ̄ the smooth coefficient family restricts, on h = 0 with f monic separable of degree 5, to the monic quintic family, whose geometric mod-3 monodromy is Sp₄(𝔽₃) (ArithmeticStatisticsPartVIII, Finite level monodromy of the polynomial family, at g = 2, ℓ = 3, m = 1). The Weil pairing bounds the geometric image of the whole family by Sp₄(𝔽₃), so it is Sp₄(𝔽₃); over ℚ its multiplier, the mod-3 cyclotomic character, is onto 𝔽₃ˣ, so the arithmetic image is GSp₄(𝔽₃), and Hilbert irreducibility makes the proper-image locus thin. Its integral-box count is density zero. Section 1.6 then supplies geometric End=ℤ without identifying the whole extra-endomorphism locus with a thin set.
 
 **Checks.**
 
@@ -944,7 +944,7 @@ Use the equation counts at 2 and 3 and joint equidistribution modulo 6. Over ℚ
 - The conditional allowed proportion at 2 is 624/768=13/16, not 624/2048; the latter includes nonsmooth equations in its denominator.
 - There are 11 integral coefficients; the thin exceptional bound H^(11−1/2)log H divided by the box count of order H¹¹ tends to 0. Separate local marginals without joint mod-6 equidistribution would not justify multiplication.
 
-*Needs:* HyperellipticCurves §0.3; §4.4; §4.11; RelativeJacobiansAndIntegralCurveModels §§0.1–0.3, 2.2 and 2.4; NeronModelsAndSemistableAbelianVarieties §5.1 for unramified descent; §6.2; InverseGaloisAndArithmeticFundamentalGroups IG.2.5; InverseGaloisAndArithmeticFundamentalGroups IG.2.4–IG.2.6; §6.3; AbelianSchemesAndArithmeticModuli A3.7 and A4.9–A4.14; ArithmeticStatisticsPartVIII, Finite level monodromy of the polynomial family.
+*Needs:* HyperellipticCurves §0.3; §4.4; §4.11; RelativeJacobiansAndIntegralCurveModels §§0.1–0.3, 2.2 and 2.4; NeronModelsAndSemistableAbelianVarieties §5.1 for unramified descent; §6.2; InverseGaloisAndArithmeticFundamentalGroups IG.2.5; InverseGaloisAndArithmeticFundamentalGroups IG.2.4–IG.2.6; §6.3; §1.6; AbelianSchemesAndArithmeticModuli A3.7 and A4.9–A4.14; ArithmeticStatisticsPartVIII, Finite level monodromy of the polynomial family.
 
 ### Examples
 
