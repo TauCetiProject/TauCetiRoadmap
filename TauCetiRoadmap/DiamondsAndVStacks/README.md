@@ -56,15 +56,15 @@ theorems.
 ## How to read the build
 
 `Suggested.lean` carries the targets that can be stated against the pinned Mathlib and Tau Ceti:
-the spectral topology and submersions of D0 with the cutoff cardinals and the flasque constant
-sheaf, the split open covers, split-cover cohomology and w-local spaces of D1, the Berkovich
+Hochster realization and the spectral submersions of D0, split-cover cohomology in D1, the Berkovich
 spectrum and the component formula of D5, and seminormality, subintegrality and the existence of
 seminormalizations for rings (D6.9). The perfectoid statements of D1–D3 (affinoidness of totally
 disconnected spaces, automatic flatness, the v-topology on PerfectoidSpaces' `Perfd p` with
 v-descent, the degree-zero comparison and affinoid acyclicity of `O` on the `κ`-small v-site, and
 v-descent of continuous maps) need perfectoid spaces, which are PerfectoidSpaces targets absent at
 the pins, and are README targets. Each subsection ends with a `Lean:` line that names the declarations carrying it, or states that the subsection is
-specified in the README only (no Lean declaration). Every other declaration name of this roadmap in
+specified in the README only (no Lean declaration), or with an *In Tau Ceti:* line naming the
+pinned Tau Ceti declarations that prove it. Every other declaration name of this roadmap in
 the text — the suggested definitions and lemmas, and the carriers `Geometry.*`, `Perf.*`, `Perfd.*`,
 `PreAdic.*`, `Rigid.*`, `Stack.*`, `Topos.*`, `Pro.*`, `Cofiltered.*`, `ClopenSheaves.*`,
 `DisconnectedTopology.*` and the like — is a suggested name for a target specified in the README
@@ -273,9 +273,9 @@ quasicompact open, a condition that passes to complements. The named comparisons
 - `s0_5_inverse_sierpinski_closed_point` — The closed singleton of the Sierpiński space becomes open
   in the inverse topology.
 
-Lean: `inverseTopology`, `spectralSpace_inverseTopology`, `Spectral.inverseTopology_inverse`,
-`Spectral.inverseTopology_constructible` and `Spectral.inverseTopology_map`. The Checks are
-specified in prose.
+*In Tau Ceti:* `TauCeti.inverseTopology`, `TauCeti.spectralSpace_inverseTopology`,
+`TauCeti.specializes_inverseTopology_iff`, `TauCeti.inverseTopology_inverseTopology`,
+`TauCeti.constructibleTopology_inverseTopology` and `TauCeti.isSpectralMap_inverseTopology_iff`.
 
 ### D0.6 The profinite space of connected components
 
@@ -318,8 +318,8 @@ stability under generalization as hypotheses.
 - `definition_spectralComponentClopens_2` — The empty clopen pulls back to the empty set.
 - `definition_spectralComponentClopens_3` — On discrete Bool the singleton component false pulls back to {false}, excluding transposition of the two components.
 
-Lean: `t2Space_connectedComponents`. The rest of this subsection is specified in the README only (no
-Lean declaration).
+*In Tau Ceti:* `ConnectedComponents.t2Space_of_prespectralSpace`, `ConnectedComponents.clopensEquiv`
+and `PrespectralSpace.connectedComponent_eq_iInter_isClopen`.
 
 ### D0.8 Quotients by pro-constructible equivalence relations
 
@@ -370,7 +370,7 @@ AdicSpacesPartII R0.19.2 and AdicSpacesPartII R0.19.4; Mathlib `GeneralizingMap`
   of AdicSpacesPartII R0.0 with `Prod.fst : ℕ × ℕ → ℕ` distinguishes the local and the global spectral-map
   conditions.
 
-Lean: none; this subsection is specified in the README only (no Lean declaration).
+*In Tau Ceti:* `TauCeti.t0Space_quotient` and `TauCeti.exists_isOpen_preimage_image_quotientMk_subset_sInter`.
 
 ### D0.9 Spectral and locally spectral quotients
 
@@ -407,8 +407,9 @@ space ([ECD] §2, Rem. 2.8, p. 12). *Needs:* D0.8 and AdicSpacesPartII R0.19.1; 
   compact preimage would have compact, hence closed, image. The only compact opens of `Y` are `∅`
   and `Y`, so they cannot form a basis.
 
-Lean: `spectralSpace_quotient`. The rest of this subsection is specified in the README only (no Lean
-declaration).
+*In Tau Ceti:* `TauCeti.spectralSpace_quotient`, `TauCeti.spectralSpace_quotient_of_isOpenMap`,
+`TauCeti.isLocallySpectralSpace_quotient_of_isOpenMap`, `TauCeti.quasiSeparatedSpace_quotient_of_isOpenMap`
+and `TauCeti.isLocallySpectralMap_quotientMk_of_isOpenMap`.
 
 ### D0.11 Spectral submersions
 
@@ -453,6 +454,9 @@ R0.19.1; Mathlib `IsSpectralMap`, `Topology.IsQuotientMap`.
 - `definition_IsSpectralSubmersion_3` — The identity from the discrete two-point space to the
   two-point chain is not a spectral submersion.
 
+*In Tau Ceti:* `TauCeti.IsSpectralSubmersion`, `TauCeti.IsSpectralSubmersion.comp` and
+`TauCeti.isSpectralSubmersion_iff_isClopen_constructibleTopology`.
+
 Lean: `IsSpectralSubmersion`, `IsSpectralSubmersion.iff_constructible` and
 `IsSpectralSubmersion.comp`. The Checks are specified in prose.
 
@@ -483,6 +487,8 @@ AdicSpacesPartII R0.19.6.
 - `s0_12_quotient_not_preserved` (non-example) — the system of [Arc] Rem. 2.18 consists of ordinary
   quotient maps whose limit is a spectral submersion but not a quotient map, so the conclusion
   cannot be strengthened to `Topology.IsQuotientMap`.
+
+*In Tau Ceti:* `TopCat.isSpectralSubmersion_limMap`.
 
 Lean: `isSpectralSubmersion_limMap`, on small cofiltered diagrams in Mathlib's `TopCat`, with
 spectral transition maps.
@@ -703,7 +709,7 @@ universal Hausdorff quotient, not this criterion). *Needs:* Mathlib
   points (the dense-orbit computation of D5.16), so not Hausdorff: closedness of the relation cannot
   be dropped.
 
-Lean: `t2Space_quotient_of_isClosed`; the Check `s0_16_closed_relation_needed` is specified in prose.
+*In Tau Ceti:* `Setoid.t2Space_quotient_of_isClosed`; the Check `s0_16_closed_relation_needed` is specified in prose.
 The remaining constructions are specified in the README only.
 
 ### D0.18 Filtered colimits and cohomology on algebraic topoi
@@ -890,8 +896,8 @@ zero, for every space. Both use Mathlib's constant sheaf and assume its sheafifi
 - `s0_20_zero_group` (degenerate case) — for `A = 0` the sheaf is the zero sheaf on every space and the
   statement is trivially true, so the non-examples use `A ≠ 0`.
 
-Lean: `isFlasque_constantSheaf`. The rest of this subsection is specified in the README only (no
-Lean declaration).
+*In Tau Ceti:* `TauCeti.Topology.isFlasque_constantSheaf` and `TauCeti.Topology.constantSheafSectionsIso`.
+The rest of this subsection is specified in the README only (no Lean declaration).
 
 ### D0.21 Cohomology of limits of coherent topoi
 
@@ -1173,7 +1179,7 @@ stays below `κ` ([ECD] §4, discussion after Lem. 4.1, pp. 19–20). *Needs:* M
 - `definition_IsCutoffCardinal_2` — Zero is not a cutoff.
 - `definition_IsCutoffCardinal_3` — The uncountable strong limit beth-omega fails the cofinality clause; this excludes the strong-limit-only alternative.
 
-Lean: `IsCutoffCardinal` and `exists_isCutoffCardinal_gt`.
+*In Tau Ceti:* `Cardinal.IsCutoff` and `Cardinal.exists_isCutoff_gt`.
 The remaining Checks and constructions are specified in the README only.
 
 ### D0.24 Cardinality of a completion
@@ -1605,7 +1611,7 @@ The same `coverSplits` is tested on `Geometry.Spaces p c` with its actual open a
 
 - `finite_disjoint_union` — Discrete ℕ has split open covers but is not compact; splitting alone does not imply the qcqs condition.
 
-Lean: `OpenCoversSplit`. Total disconnectedness of a pre-adic space (quasicompact,
+*In Tau Ceti:* `TauCeti.OpenCoversSplit`. Total disconnectedness of a pre-adic space (quasicompact,
 quasiseparated, with split open covers), the Checks and the remaining constructions are specified
 in the README only.
 
@@ -1645,7 +1651,8 @@ this specifies exactness without adding a preservation-of-coproducts assertion.
   abelian sheaf category is trivial, so all six conditions hold.
 
 Lean: `splitCoverCharacterisation` states all six conditions on Mathlib's sheaf and cohomology
-carriers, with sheafification and Ext hypotheses; `openCoversSplit_iff` states (i) ⇔ (ii).
+carriers, with sheafification and Ext hypotheses.
+*In Tau Ceti:* `TauCeti.openCoversSplit_iff` proves (i) ⇔ (ii).
 
 ### D1.3 Connected components and affinoidness
 
@@ -1969,7 +1976,7 @@ requires only `IsWStrictlyLocalPerfectoid p X` and concludes geometric strict to
 disconnectedness. The completed residue fields already belong to the charts of `X`
 ([ECD] Definition 7.17 and Proposition 7.16, p. 36).
 
-Lean: `IsWLocalSpace` and `IsWLocalSpace.isHomeomorph_connectedComponentsMk`. The Checks and
+*In Tau Ceti:* `TauCeti.IsWLocalSpace` and `TauCeti.IsWLocalSpace.isHomeomorph_connectedComponentsMk`. The Checks and
 remaining constructions are specified in the README only.
 
 ### D1.8 The w-localization functor
@@ -10015,7 +10022,7 @@ in `Mathlib/CategoryTheory/Limits/Cones.lean` supply the affinoid-open cocone of
 `TauCeti.IsProConstructible` with `TauCeti.IsProConstructible.spectralSpace`, `.preimage`,
 `.isCompact`, `.isSpectralMap_subtypeVal`, `.mem_of_isGenericPoint`, `.prod` and `.pi`,
 `TauCeti.isSpectralMap_eval`, `TauCeti.IsSpectralMap.continuous_constructibleTopology`,
-`TauCeti.spectralSpace_of_isClopen_generateFrom`,
+`TauCeti.spectralSpace_of_isClopen_generateFrom`, `TauCeti.OpenCoversSplit`,
 `TauCeti.ValuationSpectrum.spectralSpace_spa_of_pairOfDefinition`,
 `TauCeti.ValuationSpectrum.isProConstructible_val_preimage_spa`,
 `TauCeti.ValuationSpectrum.IsAnalyticPoint.exists_coarsenByUnits_mem_spaAnalytic`,
