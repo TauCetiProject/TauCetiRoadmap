@@ -1007,7 +1007,7 @@ neither establishes §3.2's perfectness or complete reconstruction.
 `TauCeti/NumberTheory/ModularForms/LevelOne/ValenceFormula.lean`;
 `TauCeti.ModularForm.exists_aeval_j_eq` in LevelOne/WeaklyHolomorphic.lean;
 `Derivative.normalizedDerivOfComplex_E₄` in
-`Mathlib/NumberTheory/ModularForms/LevelOne/RamanujanFormula.lean` and
+`Mathlib/NumberTheory/ModularForms/RamanujanFormula.lean` and
 `ModularForm.normalizedDerivOfComplex_discriminant` in
 `Mathlib/NumberTheory/ModularForms/Discriminant.lean`.
 The two local consumers are analytic quotient extension, including transport
