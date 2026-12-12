@@ -8,7 +8,9 @@ boundary element methods:
   weak conormal derivative;
 - the fundamental solution, single- and double-layer potentials on twice continuously
   differentiable boundaries in the plane and in space, the compactness of weakly singular surface
-  kernels and the jump relations of the potentials and of their normal derivatives;
+  kernels, the jump relations of the potentials and of their normal derivatives with their uniform
+  forms, Green's representation of harmonic functions, the Hölder continuity of the single layer,
+  the hypersingular operator and Calderón's identity;
 - the second-kind integral equations of potential theory: the bijectivity of one half minus the
   double-layer operator and of its adjoint, the nullspaces of one half plus these operators and
   the natural charge, and the solution of the interior Dirichlet and Neumann problems;
@@ -26,9 +28,10 @@ equations, whose Fredholm theorems in dual systems are applied to the boundary o
 whose Céa lemma gives the single-layer Galerkin bound; and
 [GeometricMeasureTheory](../GeometricMeasureTheory/README.md), whose outer normal and divergence
 theorem on Lipschitz domains give Green's formula for the conormal derivative. The roadmap is a
-multi-source synthesis of Sauter–Schwab, Kress and Ern–Guermond (see [References](#references)).
-Headlines that restate a source result cite a theorem, definition, section or equation number with
-its printed page; corollaries and adaptations carry a proof route.
+multi-source synthesis of Sauter–Schwab, Kress, Colton–Kress and Ern–Guermond (see
+[References](#references)). Headlines that restate a source result cite a theorem, definition,
+section or equation number with its printed page, except 2.5 and 2.6, which cite chapters;
+corollaries and adaptations carry a proof route.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry a
 Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -50,7 +53,8 @@ GeometricMeasureTheory, whose divergence theorem gives Green's formula for the c
 derivative.
 
 Layers 2 and 3 are classical potential theory on twice continuously differentiable boundaries in
-the plane and in space, with continuous densities. Layer 2 proves the jump relations; Layer 3
+the plane and in space, with continuous densities. Layer 2 proves the jump relations, Green's
+representation and the Hölder theory of the potentials with Calderón's identity; Layer 3
 turns the boundary value problems into second-kind equations on the continuous functions of the
 boundary and solves them with the Fredholm theory of SecondKindIntegralEquations.
 
@@ -325,6 +329,118 @@ Definition 3.9), defines the same space through charts. The dual of order −s i
 - Negative control: with Kress's normalisation the boundary value of Gauss's integral would be −1;
   the halved operators are the convention here.
 
+### 2.5 Green's representation, uniform jump relations and the surface estimate
+
+Throughout this section and the next, Ω is a bounded domain of class C² (2.1) in the plane or in
+space, d is the dimension of its boundary (1 in the plane, 2 in space) as in 2.3, h decreases to 0,
+and a limit along the normal is uniform when it is uniform in the boundary point x.
+
+- **The surface estimate** (`lintegral_rpow_le_of_isC2Domain`): for 0 < α ≤ d there is C such
+  that, for every point x of the ambient space and every r > 0, the integral of |x − y|^(α − d)
+  over the boundary points y with |x − y| < r is at most C r^α. Proof route: for x on the
+  boundary, the charts of 2.1 bound the measure of the boundary points within distance t of x by
+  a multiple of t^d, and the layer-cake formula gives the bound. For x off the boundary with a
+  nearest boundary point x′, every boundary point y has |x − y| ≥ |x′ − y|/2, and the points with
+  |x − y| < r have |x′ − y| < 2r.
+- **Green's representation** (`eq_singleLayerPotential_sub_doubleLayerPotential`): let u be
+  harmonic in Ω and continuous on its closure, and let ⟨ν(x), ∇u(x − hν(x))⟩ converge uniformly to
+  a continuous function g on the boundary. Then u = S g − D u in Ω, and S g − D u = 0 outside the
+  closure of Ω, where D takes the boundary values of u as its density. Kress, Chapter 6, states it
+  for functions continuously differentiable up to the boundary. Proof route: for small h the
+  parallel set of the points of Ω at distance more than h from the boundary has the boundary
+  {x − hν(x)}, a C¹ surface with normal ν(x) at x − hν(x), since ν is C¹ on a C² boundary (2.1),
+  and the normal estimates of 2.1 make x ↦ x − hν(x) injective for small h. On the parallel set
+  minus a small ball about the evaluation point, Green's second identity for u and the
+  fundamental solution follows from the divergence theorem of GeometricMeasureTheory §6.2, and the
+  integral over the small sphere tends to the value of u (2.2). Transport the integrals to the
+  boundary by x ↦ x − hν(x), whose surface Jacobian tends to 1 uniformly, and let h → 0 with the
+  uniform convergence of u and of its normal derivative. Outside the closure there is no singular
+  point.
+- **Uniform jump relations** (`tendstoUniformly_doubleLayerPotential`,
+  `tendstoUniformly_normalDerivative_singleLayerPotential`,
+  `tendstoUniformly_normalDerivative_doubleLayerPotential_sub`): for a continuous density the three
+  limits of 2.4 along the normal are uniform. The restriction of the double-layer potential to Ω
+  extends continuously to the closure of Ω, and its restriction to the complement of the closure
+  extends continuously to the closure of that complement. Proof route: Kress's proofs of the three
+  relations (Chapter 6) bound the error at x ± hν(x) by the constants of the normal estimates of
+  2.1, the modulus of continuity of the density and the surface estimate, all uniform on the
+  boundary. Every point of Ω near the boundary is y − hν(y) for a unique nearest boundary point y,
+  so the uniform limits along the normals and the continuity of K φ give the extensions.
+
+*Needs:* 2.1, 2.2, 2.3, 2.4; GeometricMeasureTheory §6.2.
+
+**Checks.**
+
+- The unit sphere, Y_n a spherical harmonic of degree n: S Y_n is r^n Y_n/(2n + 1) inside and
+  r^(−n−1) Y_n/(2n + 1) outside, and D Y_n is −(n + 1) r^n Y_n/(2n + 1) inside and
+  n r^(−n−1) Y_n/(2n + 1) outside; the jumps are −Y_n and Y_n, as 2.4 requires. For u = x₁ =
+  r Y_1, g = Y_1, and S g − D u is r Y_1/3 + 2r Y_1/3 = x₁ inside and
+  r^(−2) Y_1/3 − r^(−2) Y_1/3 = 0 outside.
+- The surface estimate on the unit sphere with x on the sphere and α = 1: the boundary points
+  within distance t of x form a cap of area πt² for t ≤ 2, so the integral of |x − y|^(−1) over
+  them is 2πr for r ≤ 2.
+- Negative control: harmonicity cannot be dropped. For u = |x|² on the unit ball in space, g = 2,
+  and since S 1 = 1 and D 1 = −1 inside, S g − D u = 3 at the centre, while u = 0 there.
+
+### 2.6 Hölder continuity, the hypersingular operator and Calderón's identity
+
+A function on the boundary is α-Hölder if it is α-Hölder for the distance of the ambient space,
+and of class C^{1,α} (`IsC1HolderOn`) if it is the restriction of a continuously differentiable
+function on the ambient space whose derivative is α-Hölder on the boundary. Fix 0 < α < 1.
+
+- **The single layer** (`exists_holderWith_singleLayerPotential`,
+  `isC1Holder_singleLayerPotential`): for a continuous density the single-layer potential on the
+  boundary is α-Hölder; for an α-Hölder density it is of class C^{1,α}. Colton–Kress, Chapter 2,
+  and Kress, Chapter 7. Proof route: split the boundary integral at x and x′ into the points
+  within distance 2|x − x′| of x, bounded by the surface estimate of 2.5, and the rest, bounded by
+  the mean value theorem for the kernel. For the derivative, write the gradient of the kernel
+  against φ(y) − φ(x) plus φ(x) times the gradient of S 1 along the boundary, which is α-Hölder
+  (Colton–Kress, Chapter 2), and apply the same splitting to the weakly singular kernel that
+  results.
+- **The hypersingular operator**
+  (`tendstoUniformly_normalDerivative_doubleLayerPotential_of_isC1HolderOn`): for a density φ of
+  class C^{1,α}, ⟨ν(x), ∇Dφ(x ∓ hν(x))⟩ converges uniformly from both sides to one limit T φ(x),
+  and T φ is α-Hölder. Proof route: at a boundary point x write
+  φ(y) = φ(x) + ℓ(y) + ρ(y), where ℓ(y) = ⟨∇Φ̃(x), y − x⟩ for a C^{1,α} extension Φ̃ of φ, so that
+  |ρ(y)| ≤ C|y − x|^(1+α) uniformly in x. For |x − y| < δ integrate ∇Φ̃ − ∇Φ̃(x) along a C¹
+  curve in the boundary from x to y of length at most L|x − y|, which the charts of 2.1 provide;
+  for |x − y| ≥ δ, ρ is bounded, so |ρ(y)| ≤ C ≤ Cδ^(−1−α)|x − y|^(1+α).
+  - The constant: D 1 is Gauss's integral of 2.4, locally constant off the boundary.
+  - The linear part: ℓ is harmonic on the whole space, so 2.5 gives D ℓ = S(∂_ν ℓ) − ℓ in Ω and
+    D ℓ = S(∂_ν ℓ) outside the closure. By 2.5's uniform jump of the normal derivative of the
+    single layer, both one-sided normal derivatives tend to K′(∂_ν ℓ)(x) − ∂_ν ℓ(x)/2. The
+    densities ∂_ν ℓ are combinations of the components of ν with coefficients bounded in x.
+  - The remainder: the gradient of the double-layer kernel at z is O(|z − y|^(−d−1)), and
+    |z − y| ≥ c|x − y| for z = x ∓ hν(x) by the normal estimates of 2.1. Against ρ the integrand
+    is O(|x − y|^(α − d)), integrable by the surface estimate, and dominated convergence gives
+    the limit at each x. It is uniform in x: by the surface estimate the boundary points within a
+    small distance of x contribute uniformly little, and on the rest the integrand converges
+    uniformly.
+
+  The Hölder bound on T φ is Colton–Kress, Chapter 2.
+- **Calderón's identity** (`normalDerivative_doubleLayerPotential_singleLayerPotential`): for an
+  α-Hölder density χ, T S χ = K′K′χ − χ/4, where S χ on the boundary is of class C^{1,α} by the
+  first item. Proof route: u = S χ is harmonic in Ω and continuous on its closure, and by 2.5 its
+  normal derivative from inside converges uniformly to K′χ + χ/2. Green's representation (2.5)
+  gives S χ = S(K′χ + χ/2) − D(S χ) in Ω. The normal derivative from inside, by 2.5's uniform jump
+  of the single layer, gives K′χ + χ/2 = (K′ + 1/2)(K′χ + χ/2) − T S χ, which is the identity.
+
+*Needs:* 2.1, 2.2, 2.3, 2.4, 2.5.
+
+**Checks.**
+
+- The unit sphere, Y_n of degree n: S Y_n = Y_n/(2n + 1) and K′Y_n = −Y_n/(2(2n + 1)) on the
+  sphere, and by 2.5's formulas T Y_n = −n(n + 1) Y_n/(2n + 1). Then
+  T S Y_n = −n(n + 1) Y_n/(2n + 1)², and K′K′Y_n − Y_n/4 = (1 − (2n + 1)²) Y_n/(4(2n + 1)²) is
+  the same.
+- The unit circle, cos nθ with n ≥ 1: S cos nθ = cos nθ/(2n), K′ cos nθ = 0 and
+  T cos nθ = −(n/2) cos nθ, so both sides of Calderón's identity are −cos nθ/4.
+- Negative control: Hölder continuity of the derivative cannot be dropped. On the unit circle
+  φ = Σ_(n≥2) cos(nθ)/(n² log n) is continuously differentiable, because the series of
+  derivatives −Σ sin(nθ)/(n log n) has decreasing coefficients b_n with n b_n → 0 and so converges
+  uniformly. But the normal derivatives of D φ from inside, −(1/2) Σ r^(n−1) cos(nθ)/(n log n) at
+  radius r, tend to −∞ at θ = 0 as r → 1, since Σ 1/(n log n) diverges.
+
 ## Layer 3: the integral equations of potential theory
 
 The boundary is connected throughout this layer, as in Kress, §6.2, p. 83.
@@ -544,6 +660,11 @@ a ball containing the closed domain.
   space and its dual (1.2) and the ellipticity of 5.1.
 - Collocation and Nyström methods for the second-kind equations of Layer 3 consume the compactness
   of 2.4 and the bijectivity of 3.2.
+- [TimeHarmonicScattering](../TimeHarmonicScattering/README.md) consumes the definitions of the
+  Conventions and of 2.1, 2.2, 2.6 and 4.1, which it copies; 1.4 and 2.1 for Green's formulas,
+  uniqueness and Maxwell's equations; 2.2 for the Laplace kernel; 2.1–2.6 for the Helmholtz layer
+  potentials, the interior eigenvalues and the Burton–Miller equation; 3.2 for the regularizer in
+  the plane; and 4.1 for the exterior region of a Lipschitz obstacle.
 
 ## Scope and ownership
 
@@ -556,7 +677,9 @@ Owned here:
 - the pointwise outer unit normal and its agreement with the measure-theoretic normal;
 - the fundamental solution of the Laplace operator in the plane and in space as a function on
   Tau Ceti's ambient space, the layer potentials and the boundary operators, weakly singular
-  integral operators on surfaces, and the jump relations;
+  integral operators on surfaces, the jump relations and their uniform forms, Green's
+  representation by layer potentials, the Hölder continuity of the single layer, the
+  hypersingular operator and Calderón's identity;
 - the second-kind boundary integral equations of potential theory and the interior Dirichlet and
   Neumann problems through them;
 - the mapping properties of the potentials on Lipschitz boundaries in space for orders within one
@@ -599,6 +722,7 @@ and abstract Galerkin bounds are consumed.
 - `InnerProductSpace.HarmonicOnNhd`, gradients of real functions on inner product spaces,
   `Submodule.starProjection`, `Metric.infDist`, the Euclidean Hausdorff measure, the eigenvalue
   alternative and the theory of compact operators.
+- `TendstoUniformly`, `HolderWith`, `HolderOnWith` and the lower Lebesgue integral (2.5, 2.6).
 
 ### From Tau Ceti
 
@@ -633,7 +757,7 @@ and abstract Galerkin bounds are consumed.
 - §6.2: on a bounded Lipschitz domain almost every boundary point is in the reduced boundary, the
   outer normal in a chart is (−1, ∇γ)/√(1 + |∇γ|²) almost everywhere, and the divergence theorem
   holds for compactly supported continuously differentiable fields against the surface measure;
-  on a C¹ domain the normal is the continuous classical normal (1.4, 2.1).
+  on a C¹ domain the normal is the continuous classical normal (1.4, 2.1, 2.5).
 
 ### From SecondKindIntegralEquations
 
@@ -686,5 +810,7 @@ harmonic functions, and no fractional Sobolev spaces on surfaces or layer potent
   Mathematics 39, Springer, 2011. Cited as Sauter–Schwab.
 - R. Kress, *Linear Integral Equations*, 3rd ed., Applied Mathematical Sciences 82, Springer,
   2014. Cited as Kress.
+- D. Colton and R. Kress, *Integral Equation Methods in Scattering Theory*, Wiley, 1983; reprinted
+  as SIAM Classics in Applied Mathematics 72, 2013. Cited as Colton–Kress.
 - A. Ern and J.-L. Guermond, *Finite Elements I: Approximation and Interpolation*, Texts in
   Applied Mathematics 72, Springer, 2021. Cited as Ern–Guermond I.
