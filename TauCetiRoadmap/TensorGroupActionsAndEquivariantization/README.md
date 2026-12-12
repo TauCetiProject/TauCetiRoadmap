@@ -152,7 +152,7 @@ and its `TauCeti.BalancedCategory` / `TauCeti.RibbonCategory` carriers.
 
 ### 0.4 Equivariantization of local modules
 
-Let the finite group G act on C by coherent braided strong monoidal
+With C and A as in §0.3 (so over ℂ), let the finite group G act on C by coherent braided strong monoidal
 functors, and let `a_g:T_g(A)→A` be an equivariant algebra structure.
 Construct the induced action on right A-modules: on T_g(X) the action is
 `T_g(ρ_X) J_g(X,A) (id⊗a_g⁻¹)`, where J_g is the tensorator.
