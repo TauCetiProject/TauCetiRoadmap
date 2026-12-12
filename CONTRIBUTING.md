@@ -161,6 +161,16 @@ roadmap to any of them by hand does nothing except conflict with every other ope
 so leave them alone; if you want to check what the generated list will look like, run
 `python3 .github/scripts/check_roadmap_areas.py --fix` locally and then discard the result.
 
+**Section tags move with their sections.** A heading or bold label may end in an anchor such as
+`<a id="7k2qxb"></a>`: the permanent tag of that section, which stays with it whatever its number or
+title. Do not delete or alter a tag. When a section moves, into another README too, its anchor moves
+with it; renumbering or retitling a section leaves its anchor as it is. When you delete a section's
+content, add its tag to `.github/scripts/retired_section_tags.txt`. To tag the new sections of your
+roadmap, run `python3 .github/scripts/section_tags.py assign TauCetiRoadmap/YourRoadmap`, naming
+only your own roadmap's folder. `section_tags.py check` runs in CI;
+[`.github/scripts/README.md`](.github/scripts/README.md#section_tagspy) gives the rules for
+splitting and merging sections and what the check fails on.
+
 **A new roadmap's directory holds a `metadata.toml` naming its arXiv topic**, as described under
 [Filing a roadmap](README.md#filing-a-roadmap). The `build` check fails without one; run
 `python3 .github/scripts/check_roadmap_topics.py` to see the error, and the list of classes,
