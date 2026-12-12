@@ -2757,7 +2757,10 @@ By §6.4 (2) there are bases of `D_cris(V)` and of `B_rig,F^+⊗N(V)` with trans
 `Diag((t/π)^{r_j})·M`, `M` invertible; `Γ_F` fixes `D_cris(V)` and `(t/π)^r/γ((t/π)^r)` takes the
 value `χ(γ)^{−r}` at `ζ_{p^s} − 1` for `γ ∈ Γ_s`, which gives the characteristic polynomial; the
 action is semisimple because `θ∘φ^{−s}` embeds the quotient, `Γ_F`-equivariantly, in `(C⊗V)^{H_F}`,
-and `V` is Hodge–Tate. Sources: Berger-Wach-2004 Propositions III.2.1 and III.2.2.
+and `C⊗V ≅ ⊕_j C(−r_j)`: `V` is de Rham (PadicPeriodRings §7.3), so `grⁱD_dR(V)`, of total
+dimension `m`, embeds in `(C(i)⊗V)^{G_F}` (§3.3), and Tate's `H⁰` (§1.9) makes the sum over `i` of
+the `C`-spans of these invariants in `C⊗V` direct. Sources: Berger-Wach-2004 Propositions III.2.1
+and III.2.2.
 *Needs:* §6.4; §6.0 (`N(V) ⊆ D^+(V)`); PadicPeriodRings §§1.1–1.9 (Tate–Sen) and 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 **Checks.**
