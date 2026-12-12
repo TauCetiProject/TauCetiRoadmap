@@ -157,14 +157,16 @@ theorem tendstoInDistribution_markovChainLaw [Kernel.IsIrreducible Measure.count
 /-- 3.2. **The autocovariance series.** Under the hypotheses of 3.1, suppose moreover that the
 first-entrance solution `ĝ_x` is square integrable for `π` and that the covariances
 `γ_k = 𝔼_π[(f (X 0) − E_π f)(f (X k) − E_π f)]` of the stationary chain have a convergent series
-`∑_{k ≥ 1} γ_k = s`. Then `σ²_x(f) = γ_0 + 2 s`. Aperiodicity is not assumed. -/
+`∑_{k ≥ 1} γ_k = s`: its partial sums tend to `s`, absolute convergence is not assumed. Then
+`σ²_x(f) = γ_0 + 2 s`. Aperiodicity is not assumed. -/
 theorem regenerativeVariance_eq_add_two_mul [Kernel.IsIrreducible Measure.count κ]
     (π : Measure S) [IsProbabilityMeasure π] (hπ : κ.Invariant π) {f : S → ℝ} (x : S)
     (hf : MemLp (cycleSum x (fun z => |f z - ∫ u, f u ∂π|)) 2
       (markovChainLaw (Measure.dirac x) κ))
     (hg : MemLp (poissonSolution κ π f x) 2 π) {s : ℝ}
-    (hs : HasSum (fun k : ℕ => ∫ w, (f (w 0) - ∫ u, f u ∂π) * (f (w (k + 1)) - ∫ u, f u ∂π)
-      ∂(markovChainLaw π κ)) s) :
+    (hs : Tendsto (fun n : ℕ => ∑ k ∈ range n,
+      ∫ w, (f (w 0) - ∫ u, f u ∂π) * (f (w (k + 1)) - ∫ u, f u ∂π) ∂(markovChainLaw π κ))
+      atTop (𝓝 s)) :
     regenerativeVariance κ π f x = ∫ y, (f y - ∫ u, f u ∂π) ^ 2 ∂π + 2 * s := by
   sorry
 

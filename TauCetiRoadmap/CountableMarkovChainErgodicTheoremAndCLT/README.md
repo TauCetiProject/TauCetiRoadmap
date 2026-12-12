@@ -371,9 +371,14 @@ constant, and `|R_n| ≤ max_{j<n} W_j`.
   `m_n/n → π{x}` give `n^{-1/2} Σ_{j<m_n} V_j → N(0, σ²_x(f))` in law (if `σ²_x(f) = 0` the
   `V_j` vanish almost surely).
 - `n^{-1/2} |Σ_{j<N_n−1} V_j − Σ_{j<m_n} V_j| → 0` in probability: outside the event
-  `{|N_n − 1 − m_n| > εn}`, whose probability tends to `0`, the difference is at most the largest
-  partial sum of at most `εn` consecutive `V_j` from index `m_n`, and Kolmogorov's maximal
-  inequality bounds the probability that this exceeds `δ√n` by `εn E V_0²/(δ²n)`.
+  `{|N_n − 1 − m_n| > εn}`, whose probability tends to `0`, the difference is, up to sign, the
+  sum of at most `εn` consecutive `V_j` on one side of index `m_n`: those with
+  `m_n ≤ j < N_n − 1` when `N_n − 1 ≥ m_n`, those with `0 ≤ j < m_n` and `j ≥ N_n − 1` otherwise.
+  So its absolute value is at most the larger of two maxima: of the absolute partial sums of
+  at most `εn` terms of `V_{m_n}, V_{m_n+1}, …`, and of `V_{m_n−1}, V_{m_n−2}, …` read downwards.
+  Each sequence is i.i.d. and centred, and Kolmogorov's maximal inequality, applied to each,
+  bounds the probability that the difference exceeds `δ√n` by `2εn E V_0²/(δ²n) = 2ε E V_0²/δ²`,
+  and `ε > 0` is arbitrary.
 - `n^{-1/2} max_{j<n} W_j → 0` in probability, since
   `P(max_{j<n} W_j > δ√n) ≤ n P(W_0 > δ√n) ≤ δ⁻² E[W_0²; W_0 > δ√n] → 0`; and `A_n/√n → 0`.
 
@@ -405,11 +410,13 @@ Mathlib `ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub`,
 
 Prove `regenerativeVariance_eq_add_two_mul`: suppose moreover that `ĝ_x` is square integrable for
 `π`, and that the autocovariances of the stationary chain,
-`γ_k = E_π[f̄(X_0) f̄(X_k)]`, have a convergent series `Σ_{k≥1} γ_k = s`. Then
+`γ_k = E_π[f̄(X_0) f̄(X_k)]`, have a convergent series `Σ_{k≥1} γ_k = s`: the partial sums
+`Σ_{1≤k≤n} γ_k` tend to `s`. Then
 
     σ²_x(f) = γ_0 + 2 s,   γ_0 = ∫ f̄² dπ.
 
-Aperiodicity is not assumed; it is the convergence of the series that is assumed.
+Aperiodicity is not assumed; it is the convergence of the series that is assumed, not its absolute
+convergence.
 
 Route. Jensen's inequality and invariance give `∫ (P h)² dπ ≤ ∫ h² dπ`, so `P` is a contraction
 of `L²(π)`, and `γ_k = ⟨f̄, P^k f̄⟩_π` by the Markov property. By 2.1, `f̄ = ĝ_x − P ĝ_x`, so
@@ -579,7 +586,7 @@ aperiodicity). Nothing here is taken from these developments.
 - `TauCeti.Probability.markovChainLaw` (`Probability/Process/MarkovChain.lean`): the path law of
   the chain from an initial measure, by Ionescu-Tulcea.
 - `TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton` (same file): the finite path
-  masses, for an s-finite initial measure.
+  masses, for every initial measure.
 - `MeasureTheory.Measure.markovChainLaw_map_eval` (same file): the law at time `n` is
   `(κ ^ n) ∘ₘ ν`.
 - `MeasureTheory.Measure.condExp_shift_iterate_markovChainLaw`
@@ -629,7 +636,7 @@ aperiodicity). Nothing here is taken from these developments.
   is stationary), Theorem 5.5.9 (p. 304, uniqueness of the stationary measure of an irreducible
   recurrent chain up to constant multiples), Exercises 5.6.5 and 5.6.6 (p. 316, the strong law and
   the central limit theorem for additive functionals by excursions), Exercise 5.6.7 (p. 317, ratio
-  limits for occupation counts), Exercise 3.4.6 (the random index central limit theorem).
+  limits for occupation counts), Exercise 3.4.6 (p. 148, the random index central limit theorem).
 - G. L. Jones, *On the Markov chain central limit theorem*, Probability Surveys 1 (2004), 299–320,
   arXiv:math/0409112: the general-state-space conditions (Theorem 1, Theorem 4), outside the scope
   here.
