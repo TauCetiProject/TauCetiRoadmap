@@ -51,7 +51,8 @@ operators `−Δ + V` with bounded real potentials on `ℝ^d` (§4.4).
 Three clauses of the README Summary are not statable at the pins, and nothing is stated in their
 place. The form-domain clause of §3.6 (`H¹₀(X) = H¹(X)`, with `Δ_X` the operator of the energy
 form `‖du‖²` on `H¹(X)`) needs the Sobolev space `H¹` of a Riemannian manifold, built on the
-distributional differential of ComplexKahlerGeometry K5a, and the form domain of a nonnegative
+distributional differential of ComplexKahlerGeometry K5a.DistributionalAction, and the form domain
+of a nonnegative
 self-adjoint operator (UnboundedOperators UO-D06); the pins have neither. The form-domain
 clause of §4.2 (the form domain of `H₀` is `H¹(ℝ^d)`) needs the same form domain. The
 identification of §3.8 of `Δ_X` on a compact manifold with RiemannianGeometry R5c's closed

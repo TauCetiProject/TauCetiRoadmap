@@ -503,7 +503,7 @@ PadicPeriodRings, §§3.1–3.3, 5.1–5.6. The integral constructions of AI.0 d
 
 **Comparison with rational period rings**. Extend the common integral `A_inf` and `A_crys` maps to the rational rings supplied by PadicPeriodRings §§3.1–3.3, 5.1–5.6. Identify `B_dR⁺` with completion of `A_inf[1/p]` at `ker(θ[1/p])`, `B_dR=B_dR⁺[1/ξ]`, and the compatible `A_crys→B_dR⁺` and `B_crys` maps. Establish the Frobenius-twisted scalar-extension identities, not a second set of unrelated period constants.
 
-Standing hypotheses (C). On `C=K̄^∧`, use PadicPeriodRings §§3.1–3.3 (including its finite-`K/ℚ_p` identification) and §§4.1–4.3, 5.1–5.6 for arbitrary perfect residue field. For general `C`, the following argument supplies the same contract without an arithmetic fixed-field assertion.
+Standing hypotheses (C). On `C=K̄^∧`, use PadicPeriodRings §§3.1–3.3 (with §2.1's identification of `C_K` with Mathlib's `PadicComplex` when a valued embedding `K→ℂ_p` is given) and §§4.1–4.3, 5.1–5.6 for arbitrary perfect residue field. For general `C`, the following argument supplies the same contract without an arithmetic fixed-field assertion.
 
 Starting with the primitive nonzerodivisor `ξ` and `A_inf/ξ=O_C`, localize at `p` and complete at `ξ` on Mathlib's existing carrier. Its quotient by `ξ` is `C`. Regularity of `ξ` persists in the completion, by the exact inverse systems of its finite quotients. A nonzero element has a finite `ξ-order` by separatedness; after dividing by that power its residue is nonzero in `C`, and a geometric-series inverse lifts the inverse residue. Hence the completion is a complete DVR with uniformizer `ξ`. Its finite quotients have the complete p-adic Tate topologies of `(A_inf/ξ^n)[1/p]`, and the inverse-limit topology is the same contract as PadicPeriodRings, not the `ξ`-adic topology with discrete `C` quotients. PadicPeriodRings §§4.1–4.3's principal PD presentation supplies the compatible `A_cris` map: on each finite `ξ-quotient` the divided generators `ξ^j/j!` vanish for `j≥n`, so the finite remaining coefficients give a continuous map from the p-completed envelope. The compatible quotient maps give `A_cris→B_dR⁺`; the separated PD presentation identifies it with the usual injection. Galois actions are used only when an action on `C` has been specified and then extend through these functorial constructions. This extends the primitive-kernel proof of PadicPeriodRings to all of (C), as in BMS1 Definition 3.22 and SW20 Definition 12.4.3 (including its Cartier-divisor proof, p.105).
 
@@ -944,7 +944,7 @@ Lift a representative with differential divisible by I. The vanishing `β` condi
 
 `K` in the enhanced unbounded derived category; Cartier ideal I.
 
-Apply Beilinson truncation to the explicit I-power filtration. Identify the local divided-differential model and compute its graded pieces. Use the symmetric monoidal filtered enhancement for the lax product coherence. (BMS2 (arXiv), Proposition 5.8; Remark 5.9; Corollary 5.10; printed pp.32–33). *Needs:* DerivedDeRhamCohomology, §1.18 (*The Beilinson t-structure*); DerivedDeRhamCohomology, §1.19 (*The Beilinson heart is the category of complexes*); *Reduction to the Bockstein complex* (§AI.1.4); *Derived décalage* (§AI.1.2).
+Apply Beilinson truncation to the explicit I-power filtration. Identify the local divided-differential model and compute its graded pieces. Use the symmetric monoidal filtered enhancement for the lax product coherence. (BMS2 (arXiv), Proposition 5.8; Remark 5.9; Corollary 5.10; printed pp.32–33). *Needs:* *Beilinson t-structure on a ringed topos* (§AI.1.9); DerivedDeRhamCohomology, §1.18 (*The Beilinson t-structure*); DerivedDeRhamCohomology, §1.19 (*The Beilinson heart is the category of complexes*); *Reduction to the Bockstein complex* (§AI.1.4); *Derived décalage* (§AI.1.2).
 
 ### AI.1.5 Completion
 
@@ -1190,6 +1190,39 @@ The formulas `E_p(C)^n={x:dx∈pC^(n+1)}` and `δ(x)=dx/p` are the CR.4 definiti
 - The mod-`p` Bockstein of `[ℤ →ᵖ ℤ]` is the identity, whereas that of `[ℤ →ᵖ² ℤ]` is zero, and both specializations use CR.4's Bockstein map.
 - On `ℤ_p[0]`, the completion comparison is the inherited identity comparison; it is compatible with the enhanced localization.
 
+### AI.1.8 Flat base change of filtered décalage
+
+**Flat base change of filtered décalage**. Let `g:(T′,O′)→(T,O)` be a flat morphism of ringed topoi, `I⊂O` as in (T), `I′=g^*I`, and `K` an object of the enhanced derived category of `O`. Then `I′` is an invertible ideal of `O′` as in (T), and the natural map `g^*τ_B^{≤0}(I^•⊗K)→τ_B^{≤0}(I′^•⊗g^*K)` of filtered objects is an equivalence: every step of the décalage filtration of *Filtered décalage as Beilinson truncation* (§AI.1.4) pulls back to the corresponding step for `g^*K`, and on underlying objects the equivalence is `g^*Lη_I K≃Lη_{I′}(g^*K)` of *Base-change criterion for décalage* (§AI.1.6). These equivalences are natural in `K`, are the identity for `g=id`, are compatible with the identification `(g∘h)^*≃h^*g^*` for a second flat morphism `h`, and are compatible with the lax symmetric monoidal structures and units of `τ_B^{≤0}` and `g^*`. If `(T,O)` and `(T′,O′)` are the topoi of rings `A→B` and `B` is a finite projective `A`-module, then for every finitely generated ideal `J⊂A` and every `M∈D(A)`, `B⊗^L_A M^∧_J≃(B⊗^L_A M)^∧_{JB}`, so these equivalences pass to derived `J`-adic completions of `K`, of the filtration steps and of `Lη_I K`.
+
+Standing hypotheses (T); `g` flat, so that `g^*` is exact on module sheaves. On filtered objects of `D(O)` the Beilinson t-structure is that of *Beilinson t-structure on a ringed topos* (§AI.1.9), which extends DerivedDeRhamCohomology §1.18 from a ring to `(T,O)`. Flatness alone does not give the completion clause (last Check); finite projectivity does.
+
+Because `g^*` is exact it preserves the standard t-structure, hence both halves of the Beilinson t-structure, which are defined by bounds on the graded pieces and on the filtration steps; so it commutes with `τ_B^{≤0}`. It carries `I^i⊗K` to `I′^i⊗g^*K` and commutes with the colimit over `i→−∞`, which gives the underlying objects. The comparison map is the mate of `g^*` applied to the counit of `τ_B^{≤0}`, so naturality, the identity, the composition law and monoidality follow from the adjunction and from `g^*` being symmetric monoidal. A finite projective `B` is a direct summand of some `A^n`, and derived completion commutes with finite direct sums.
+
+*Needs:* *Filtered décalage as Beilinson truncation* (§AI.1.4); *Base-change criterion for décalage* (§AI.1.6); *Lax symmetric monoidal structure* (§AI.1.3); *Beilinson t-structure on a ringed topos* (§AI.1.9); DerivedDeRhamCohomology, §1.18 (*The Beilinson t-structure*); DerivedDeRhamCohomology, §1.19 (*The Beilinson heart is the category of complexes*); EnhancedDerivedSheaves, E1 (*Derived sheaf tensor*; *Enhanced pullback and pushforward of ringed topoi*); EnhancedDerivedSheaves, E4 (*Derived complete sheaves*).
+
+**Checks.**
+
+- For `g=id` the comparison is the identity on every filtration step.
+- For `K=A` in degree zero and `I=(f)` with `f` regular, the décalage filtration of `Lη_f A=A` is `f^iA` for `i≥0` and `A` for `i≤0`; for flat `A→B` it pulls back to `f^iB` and `B`.
+- For `A=ℤ`, `B=ℤ[x]`, `I=(p)` and `K=ℤ/p²`, both sides are `𝔽_p[x]` in degree zero, since `Lη_p(ℤ/p²)=ℤ/p`.
+- For `A=ℤ[t]`, `B=ℚ[t]` (flat, not finite) and `J=(t)`, `B⊗_A ℤ[[t]]=ℤ[[t]]⊗ℚ` is not `ℚ[[t]]`: the series `Σ_n t^n/n!` has no common denominator. Flatness alone does not give the completion clause.
+
+### AI.1.9 The Beilinson t-structure on filtered objects of a ringed topos
+
+**Beilinson t-structure on a ringed topos**. Let `(T,O)` be a ringed topos with `O` commutative, `D(O)` its enhanced derived category, and `DF(T,O)=Fun(ℤᵒᵖ,D(O))` the stable ∞-category of filtered objects `F^(i+1)→F^i`, with `gr^iF=cofib(F^(i+1)→F^i)` and underlying object `colim_{i→−∞}F^i`. The full subcategories `DF^(≤0)_B={F : gr^iF∈D^(≤i)(O) for all i}` and `DF^(≥0)_B={F : F^i∈D^(≥i)(O) for all i}` form a t-structure on `DF(T,O)`, the Beilinson t-structure, whose connective cover satisfies `gr^iτ_B^{≤0}F≃τ^{≤i}gr^iF` naturally in `F`. With the Day convolution `(F⊗G)^n=colim_{i+j≥n}F^i⊗^L G^j` of the derived tensor product, `gr^n(F⊗G)≃⊕_{i+j=n}gr^iF⊗^L gr^jG`, the unit (`O` in the weights `i≤0`, zero above) lies in `DF^(≤0)_B`, and `DF^(≤0)_B` is closed under `⊗`, so `τ_B^{≤0}` is lax symmetric monoidal. For the punctual topos with ring `A` the two conditions are those of DerivedDeRhamCohomology §1.18 on `DF(A)`.
+
+Standing hypotheses: `(T,O)` is a ringed topos with `O` commutative; no ideal is fixed. Grading is cohomological and filtrations are decreasing, as in DerivedDeRhamCohomology §1.14.
+
+For a ring this is (BMS2 (arXiv), Definition 5.3 and Theorem 5.4(1)–(2) with its proof, printed pp.29–30; Lemma 5.2(5), printed p.28). That proof uses only properties of the derived category that `D(O)` shares: it is presentable and stable, each `D^(≤i)(O)` is closed under colimits and extensions, and `⊗^L` preserves colimits in each variable and carries `D^(≤i)×D^(≤j)` into `D^(≤i+j)`. So `DF^(≤0)_B` is a presentable full subcategory closed under colimits and extensions, and the right adjoint of its inclusion is the connective cover. Evaluation at `i` has as left adjoint the functor placing an object in the weights `≤i`; mapping out of these objects shows that the cofibre of the connective cover lies in `DF^(≥1)_B`. Each `gr^i` is t-exact for the standard t-structure shifted by `i`, which gives the graded formula. The graded formula for `⊗` and the right t-exactness of `⊗^L` give the closure under `⊗`, and the right adjoint of a symmetric monoidal full inclusion is lax symmetric monoidal.
+
+*Needs:* EnhancedDerivedSheaves, §0.1 (*Enhanced module sheaves*: the standard t-structure and presentability); EnhancedDerivedSheaves, §E1.3 (*The enhanced derived category*); EnhancedDerivedSheaves, E1 (*Derived sheaf tensor*); EnhancedDerivedSheaves, §E5:abstract.4 (*The symmetric monoidal derived tensor product*); DerivedDeRhamCohomology, §1.14 (*Filtered derived categories*); DerivedDeRhamCohomology, §1.18 (*The Beilinson t-structure*).
+
+**Checks.**
+
+- For `O≠0` the unit lies in the heart: `gr⁰=O` is in `D^(≤0)` and each step `O` lies in `D^(≥i)` for `i≤0`. `O` in the weights `≤1` is connective but not in the heart, since its step `F¹=O` is not in `D^(≥1)`; `O[−1]` in the weights `≤1` is in the heart, and its tensor square is `O[−2]` in the weights `≤2`, again in the heart: weights and cohomological degrees both add.
+- A constant filtration `F^i=M` has every `gr^iF=0`, so it lies in `DF^(≤0)_B` and is its own connective cover; it lies in `DF^(≥0)_B` only for `M=0`, since `M∈D^(≥i)` for every `i` forces `M=0`. Testing the coconnective half on graded pieces instead of steps would put every constant filtration in the heart.
+- For `I≠O` as in (T), the `I`-adic filtration `F^i=I^i` of `O` has `gr^iF=I^i/I^(i+1)` in degree `0`, which lies in `D^(≤i)` exactly for `i≥0`. Its connective cover has steps `I^max(i,0)`; the cofibre has steps `I^i/O` in degree `0` for `i<0` and zero for `i≥0`, so it lies in `DF^(≥1)_B`. The underlying object `O` is `Lη_I O`.
+
 ### Examples
 
 For `R = ℤ` and `f = p`: `Lη_p(ℤ/p) = 0` while `Lη_p(ℤ/p²) = ℤ/p`, so `Lη_p` is not exact. For
@@ -1199,7 +1232,7 @@ for `f = 1` and the cocycles for `f = 0`.
 
 ### Dependencies
 
-Earlier layers: AI.0, AI.0:integral. Other roadmaps: ArithmeticGaloisDuality §D7.3, ClassicalAdicEtaleCohomology §1.3, CrystallineCohomology CR.4, DerivedModuleAlgebra §§1.1–1.9, DerivedDeRhamCohomology §§1.14–1.22, EnhancedDerivedSheaves E1, EnhancedDerivedSheaves E2, EnhancedDerivedSheaves E4, DerivedModuleAlgebra, §0.K.1, PerfectoidSpaces P0. Tau Ceti: `TauCeti.RingTheory.FittingIdeal.Basic`, `TauCeti.RingTheory.FittingIdeal.BaseChange`. Mathlib: `CochainComplex`, `CochainComplex.of`, `CochainComplex.ofHom`, `DerivedCategory`, `DerivedCategory.Q`, `ExteriorAlgebra`, `Finsupp`, `HomologicalComplex.d_comp_d`, `Module.Invertible`, `ModuleCat`, `PowerSeries`, `PowerSeries.coeff`, `ValuationRing`, `continuousCohomology`.
+Earlier layers: AI.0, AI.0:integral. Other roadmaps: ArithmeticGaloisDuality §D7.3, ClassicalAdicEtaleCohomology §1.3, CrystallineCohomology CR.4, DerivedModuleAlgebra §§1.1–1.9, DerivedDeRhamCohomology §§1.14–1.22, EnhancedDerivedSheaves E1, EnhancedDerivedSheaves E2, EnhancedDerivedSheaves E4, DerivedModuleAlgebra, §0.K.1, PerfectoidSpaces P0. Tau Ceti: `TauCeti.RingTheory.FittingIdeal.Basic`, `TauCeti.RingTheory.FittingIdeal.BaseChange`. Mathlib: `CochainComplex`, `CochainComplex.of`, `CochainComplex.ofHom`, `DerivedCategory`, `DerivedCategory.Q`, `ExteriorAlgebra`, `Finsupp`, `HomologicalComplex.d_comp_d`, `Module.Invertible`, `ModuleCat`, `PowerSeries`, `PowerSeries.coeff`, `ValuationRing`, `continuousCohomology`. §AI.1.9 also uses EnhancedDerivedSheaves §0.1 and §E5:abstract.4.
 
 ## Layer AI.2: Breuil–Kisin–Fargues modules, lattices and modifications
 
@@ -1900,6 +1933,22 @@ Define `Sq^0` through the extended power construction of `E∞`-algebras and che
 
 Use the `E∞-structures` of EnhancedDerivedSheaves, E5 and *The operation Sq^0 on E∞-𝔽_2-algebras* (§AI.3.3). Use the map to group cochains and the Frobenius-semilinearity of `Sq^0` to detect the nonzero image. (BMS1 (arXiv v3), Remark 7.8, printed pp.58–59, with `E1=Lη_(q−1)E2`). *Needs:* *Framed q-de Rham model* (§AI.3.3); *Lax symmetric monoidal structure* (§AI.1.3); EnhancedDerivedSheaves, E5; *The operation Sq^0 on E∞-𝔽_2-algebras* (§AI.3.3); EnhancedDerivedSheaves, E5:abstract (*Operadic algebras*).
 
+### AI.3.4 Local almost finiteness of restriction images
+
+**Almost finite restriction images on toric charts**. Let `V` be a smooth affinoid adic space of dimension `n` over `Spa(C,O_C)` with an étale map `V→𝕋ⁿ=Spa(C⟨T_1^{±1},…,T_n^{±1}⟩,O_C⟨T_1^{±1},…,T_n^{±1}⟩)` that is a composite of rational embeddings and finite étale maps, let `L` be an `𝔽_p`-local system on `V_ét`, and let `U⊂V` be a rational subset strictly contained in `V`: for every rank-one point `Spa(K,O_K)→U` and every open bounded valuation subring `K⁺⊂K` containing the image of `O_C`, the composite `Spa(K,O_K)→V` extends to a morphism `Spa(K,K⁺)→V` over `Spa(C,O_C)`. Then for every `i≥0` the image of the restriction map `H^i(V_ét,L⊗O⁺_V/p)→H^i(U_ét,L⊗O⁺_U/p)` is an almost finitely generated `O_C`-module, almost referring to the maximal ideal `𝔪` of `O_C`.
+
+Standing hypotheses (C). Strict containment is the valuative condition above; it is not the condition `U≠V`, and `U=V` fails it for the closed unit disc (Checks). HodgeTateAndCanonicalSubgroups §7.1 states a logarithmic analogue over sharp fs toric charts and comes later in the order of roadmaps; the case of the trivial log structure stated here is owned by this section.
+
+This is (Sch13, Lemma 5.6(ii)), with the valuative strict containment of (SCH18, Lemma 3.5, p. 12); it is not derived in this section.
+
+*Needs:* PerfectoidSpaces, P3, P6 (almost purity and affinoid perfectoid acyclicity); AdicEtaleGeometry, A1 (corrected site and toric covers); ClassicalAdicEtaleCohomology, §1.3 (étale–pro-étale comparison and Čech descent); *Continuous cochains and Koszul complexes* (§AI.1.7); PerfectoidSpaces, P0 (almost finitely generated and presented modules); AdicSpacesPartIII, R3.6 (relative compactness and completely continuous restriction).
+
+**Checks.**
+
+- For `U=∅` the image is zero in every degree.
+- For `n=0`, `U=V=Spa(C,O_C)` and `L=𝔽_p`, every point extends, `H^0=O_C/p` is finitely generated and the higher groups vanish.
+- The closed unit disc `V=Spa(C⟨T⟩,O_C⟨T⟩)` has the coordinate `1+pT`, a rational embedding onto `{|S−1|≤|p|}⊂𝕋¹`. The disc `U={|T|≤|p|}` is strictly contained in `V`, since `T` lands in `K°°⊂K⁺`. For `U=V` the condition fails at the Gauss point: the preimage `K⁺` of a valuation ring of the residue field `k(T̄)` that contains `k` and has `T̄⁻¹` in its maximal ideal contains `O_C` but not `T`.
+
 ### Examples
 
 For `𝔛 = Spf O_C`, `AΩ_𝔛 = A_inf` in degree `0`; for the torus `O_C⟨T^{±1}⟩` the local model is the
@@ -1907,7 +1956,7 @@ For `𝔛 = Spf O_C`, `AΩ_𝔛 = A_inf` in degree `0`; for the torus `O_C⟨T^{
 
 ### Dependencies
 
-Earlier layers: AI.0, AI.1. Other roadmaps: AdicEtaleGeometry A1, AdicSpacesPartIII R2, EnhancedDerivedSheaves E1, EnhancedDerivedSheaves E2, EnhancedDerivedSheaves E4, EnhancedDerivedSheaves E5, EnhancedDerivedSheaves E5:abstract, PerfectoidSpaces P3, PerfectoidSpaces P6, PerfectoidSpaces P7.16. Mathlib: `PreTilt`, `WittVector`.
+Earlier layers: AI.0, AI.1. Other roadmaps: AdicEtaleGeometry A1, AdicSpacesPartIII R2, EnhancedDerivedSheaves E1, EnhancedDerivedSheaves E2, EnhancedDerivedSheaves E4, EnhancedDerivedSheaves E5, EnhancedDerivedSheaves E5:abstract, PerfectoidSpaces P3, PerfectoidSpaces P6, PerfectoidSpaces P7.16. Mathlib: `PreTilt`, `WittVector`. §AI.3.4 also uses ClassicalAdicEtaleCohomology §1.3, PerfectoidSpaces P0 and AdicSpacesPartIII R3.6.
 
 ## Layer AI.4: Local specializations of `AΩ`
 
@@ -3960,7 +4009,10 @@ for a proper smooth formal scheme each torsion summand `ℤ_p/p^a` of `H^i(RΓ_�
   maps of AI.4–AI.5, the torsion and lattice statements of AI.5 and AI.6, and the lattice recovery
   of AI.2, for the rational and integral comparison theorems of proper smooth rigid spaces.
 - **HabiroCohomologyFoundations**: the décalage functor and its Koszul computations (AI.1) and the
-  `q`-de Rham model (AI.3).
+  `q`-de Rham model (AI.3). Its §4.26 uses the flat base change of filtered décalage (§AI.1.8) for
+  finite-projective scalar extension of its twisted q-Hodge filtrations.
+- **ScholzeFunctorAndModpCohomologyOfTheLubinTateTower**: its §1.3 uses the almost finite
+  restriction images on toric charts (§AI.3.4).
 - **RefinedTraceMethods**: the perfectoid coefficients of AI.0, décalage (AI.1) and the absolute
   trace computations of AI.7.
 - **HeckeStacksAndLocalShtukas**: Fargues' classification (AI.2).
@@ -3993,7 +4045,9 @@ for a proper smooth formal scheme each torsion summand `ℤ_p/p^a` of `H^i(RΓ_�
   extension `η_I` to an invertible ideal sheaf of a ringed topos and the derived functor `Lη_I`,
   with its cohomology `H^i(Lη_I K) ≅ (H^i(K)/H^i(K)[I]) ⊗ I^{⊗i}`, filtered colimits,
   truncations, lax symmetric monoidal structure, Bockstein description, completion,
-  composition, base change and its value on Koszul complexes of commuting operators.
+  composition, base change and its value on Koszul complexes of commuting operators; and the
+  Beilinson t-structure on filtered objects of `D(O)` for a ringed topos, which DerivedDeRhamCohomology
+  §1.18 states for a ring.
 - *Modules (AI.2).* The structure theorem for finitely presented `A_inf`-modules that are free
   after inverting `p`; Breuil–Kisin–Fargues modules; lattice pairs `(T, Ξ)` with `T` a finite
   free `ℤ_p`-module and `Ξ` a `B_dR⁺`-lattice; the étale realization, full faithfulness and
@@ -4221,7 +4275,8 @@ unimplemented carrier is already available for a Lean declaration.
   Berthelot generic fibres, specialization, étale-site comparisons, admissible blow-ups,
   flattening, saturated finite submodules and the Raynaud–Gruson projective-module input.
   Sections R3.1–R3.2, R3.5 and R3.7 supply associated coherent sheaves, affinoid acyclicity,
-  Kiehl gluing and proper coherent GAGA.
+  Kiehl gluing and proper coherent GAGA. R3.6 supplies relative compactness of affinoid
+  subdomains and the completely continuous restriction to them (§AI.3.4).
 - **PerfectoidSpaces**, P0.2 and P0.5–P0.15: the basic almost setup of a nondiscrete
   valuation ring, almost modules, algebras and their operations. P1.17–P1.18 supply
   Fontaine's map for a perfectoid pair and its primitive nonzerodivisor kernel;
@@ -4244,7 +4299,8 @@ unimplemented carrier is already available for a Lean declaration.
   reconstruction and equivalences detected modulo the ideal. E4.3 supplies
   `derivedComplete_iff_cohomology` and `derivedCompleteModules_weakSerre`, so completeness
   is detected in every integer cohomological degree and preserved by kernels and
-  cokernels of maps of complete modules. E5:abstract supplies operadic algebras;
+  cokernels of maps of complete modules. E5:abstract supplies operadic algebras, and its
+  E5:abstract.4 the symmetric monoidal derived tensor product behind the Day convolution of §AI.1.9;
   E5:presentability.2 supplies `spectra` and the
   stable symmetric monoidal structure; E5:spectra-comparison supplies `eilenbergMacLane`
   and `moduleSpectra_equiv_derived`; its `symmetricSpectra_equiv_spectra` transports the
@@ -4320,9 +4376,10 @@ unimplemented carrier is already available for a Lean declaration.
 - **DGAInfinity**, Layer 8: normalized Hochschild chains of strictly unital DG algebras
   with their bar differential and normalization comparison. AI.7 transports the
   cohomological grading to the homological/internal grading of the Bökstedt page.
-- **PadicPeriodRings**, §§1.1–1.9, 3.1–3.3: the finite-`ℚ_p` completion, period DVR, Fontaine map,
-  uniformizer, topologies, continuous actions and Tate–Sen calculations. Section 2's
-  `PadicFieldCompletion`, `tateSen_H0` and `tateSen_character` apply to every complete
+- **PadicPeriodRings**, §§1.1–1.9, 3.1–3.3: the completion `C_K`, period DVR, Fontaine map,
+  uniformizer, topologies, continuous actions and Tate–Sen calculations; §2.1 compares `C_K`
+  with Mathlib's `PadicComplex`. Section 1.1's `PadicFieldCompletion` and Section 2.8's
+  `tateSen_H0` and `tateSen_character` apply to every complete
   discretely valued characteristic-zero `K` with perfect residue field of characteristic
   `p`, with `C` the completed algebraic closure. They give `C^{G_K} = K` and
   `C(η)^{G_K} = 0` for continuous `η : G_K → ℤ_p^×` with infinite inertia image;
@@ -4377,3 +4434,4 @@ unimplemented carrier is already available for a Lean declaration.
 - **NN16**: Jan Nekovář and Wiesława Nizioł, *Syntomic cohomology and p-adic regulators for varieties over p-adic fields*, Algebra Number Theory 10 (2016), no. 8, 1695–1790.
 - **Ogu18**: Arthur Ogus, *Lectures on logarithmic algebraic geometry*, Cambridge Studies in Advanced Mathematics 178, Cambridge University Press (2018).
 - **Sch68**: Michael Schlessinger, *Functors of Artin rings*, Trans. Amer. Math. Soc. 130 (1968), 208–222.
+- **SCH18**: Peter Scholze, *On the p-adic cohomology of the Lubin–Tate tower*, with an appendix by Michael Rapoport, Ann. Sci. ENS 51 (2018), 811–863; cited from [arXiv:1506.04022v1](https://arxiv.org/abs/1506.04022v1), whose page numbers are used.

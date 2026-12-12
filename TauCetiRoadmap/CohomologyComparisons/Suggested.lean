@@ -23,8 +23,8 @@ available coefficient rings or ordinary derived categories:
   de Rham cohomology and the nearby-cycle sheaf. The semistable, algebraic Beilinson and
   proper rigid C_st comparisons (§§4.3–4.12), including log-prismatic agreement (§4.6),
   require log-crystalline, prismatic and Hyodo–Kato realizations and semistable periods.
-* Trace, cycle, Gysin and higher Chern compatibility (§§6.4–6.8) require the geometric
-  class and trace maps in these cohomology theories.
+* Trace, cycle, Gysin and higher Chern compatibility (§§6.4–6.8, 6.16) require the
+  geometric class and trace maps in these cohomology theories.
 * The shared canonical-subgroup theorem and perfectoid modular tower (§6.2) require
   abelian schemes with Hasse invariants and finite flat subgroup geometry. Pan's graded,
   almost-integral and finite-period comparisons (§§6.11–6.15) require that tower, its
