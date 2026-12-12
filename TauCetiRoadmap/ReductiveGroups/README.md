@@ -103,7 +103,7 @@ again, for closed subgroups, and is a consumer of Layer 6A.
 
 Generic fpqc descent of quasi-coherent modules and sheaves belongs to
 SchemeAndStackFoundations §1.1; its §§1.5, 1.13–1.15 supply quotient sheaves,
-group spaces and torsors. ModularCurves §0E supplies effective affine descent; the Weil
+group spaces and torsors. ModularCurves §0.5 supplies effective affine descent; the Weil
 restriction of the multiplicative group is Tau Ceti's (supplier contracts). This roadmap owns the comparisons
 with Hopf/points carriers and group-specific representability statements, not those
 foundations. Layers 3 and 4 own, over a field, four results. The first is the criterion that a
@@ -117,7 +117,7 @@ multiplicative type, and the morphism classification over perfect fields are pin
 (supplier contracts). So is the classification of groups split by a given finite Galois
 extension. Layer 9D owns the relative forms of these results over an arbitrary affine base
 `S = Spec R`, groups of multiplicative type there included. Cartier duality of finite locally
-free commutative group schemes belongs to ModularCurves §0B and is distinct from the character
+free commutative group schemes belongs to ModularCurves §0.2 and is distinct from the character
 duality of diagonalizable groups. The generic isometry subgroup is
 `LinearMap.isometryGroup`;
 Layer 9A specializes it to the ADE lattice and constructs the new lift action.
@@ -1355,7 +1355,7 @@ Citations of this roadmap in its earlier layer numbering map as follows (old →
   pinned fullness and essential-image theorems require. *Needs:* the pinned affine dictionary.
 - **Base change and descent.** Consume Tau Ceti's finite-type Hopf-category and base-change
   functors, including compatibility of points under base change. Keep geometric notions
-  after extension to `k̄`. Consume SchemeAndStackFoundations §1.1 and §§1.13–1.15, ModularCurves §0E,
+  after extension to `k̄`. Consume SchemeAndStackFoundations §1.1 and §§1.13–1.15, ModularCurves §0.5,
   and the native fppf quotient sheaf (Milne, §5j, Definition 5.65 and Proposition 5.68,
   p. 116, for flat sheaves and sheafification). Construct the Hopf/points descent adapters
   and prove the group-specific representability theorems of Layer 3. *Needs:* Tau Ceti's
@@ -5681,7 +5681,7 @@ ModularCurves §0.5.
 
 Construct the smooth scheme of maximal tori and the smooth projective scheme of Borels,
 with their functor-of-points descriptions, pullback equations and étale-local sections;
-the Borel scheme carries the relatively ample determinant line bundle of the Lie algebra of
+the Borel scheme carries the relatively ample dual of the determinant line bundle of the Lie algebra of
 its universal Borel subgroup. Construct root subgroup and relative root-space
 decompositions after an étale splitting cover, and descend the character/cocharacter
 perfect pairing and root datum as étale locally constant sheaves. Prove the split root
@@ -6984,9 +6984,7 @@ LevelOneAutomorphicFormsForClassicalGroups (`Sp₂ₙ` and the special orthogona
 regular quadratic lattices over `ℤ`, with their `ℤ_p`-points, from §§9B.5–9B.6); and
 TwistedAutomorphicDescents (`SO(V)` of a nondegenerate quadratic space, from §9B.6).
 ArithmeticGaloisRepresentations §7.3 (*SimilitudeGroup.GSp*, the similitude group of
-`−Matrix.J`, from §9B.5), QuadraticFormsOverABase §§1.1–1.3, 2.1–2.2 and 3.1–3.3 (the
-half-discriminant, the unit criteria for nondegeneracy and the orthogonal group scheme of a form
-on `Rⁿ`, as in §9B.6),
+`−Matrix.J`, from §9B.5),
 OrthogonalTamagawaAndLatticeMass §§0.1–0.1a (`O`, `SO` and `Spin` over a field of characteristic
 not two, and `O(q)` over a perfect field of characteristic two) and ClassicalGroupsPartII CG.0.2
 and CG.0.4 (the isogeny `𝔾_m × Sp₂g → GSp₂g` and the diagonal torus of `GSp₂g` over a field of
