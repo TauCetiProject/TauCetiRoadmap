@@ -282,13 +282,28 @@ Keep the series normalization explicit: JShift is the unprefactored
 ordinary graded-dimension series qJ, where J=j−744. The source defines
 JShift=jShift−744X and jShift=E4Series³·deltaOverQUnit⁻¹, where the
 formal unit deltaOverQUnit has constant coefficient1 and its underlying
-series satisfies X·deltaOverQ=deltaSeries. Preserve these
-scalar-series and unit comparisons. To compare the same vacuum trace
-with the actual normalized function j−744, consume5.1's complete HasSum
-and analytic evaluator and independently supply the formal-to-actual
-identification of this scalar series. Retain exp(-2πi cτ/24) with c=24
-and nonzero q, and prove the resulting function equality. A formal all-index identity alone
-is not an analytic sum or the arbitrary-insertion trace theorem.
+series satisfies X·deltaOverQ=deltaSeries. Use maintained CharacterDelta's
+qExpansion_E₄ and qExpansion_discriminant to compare these series with the
+SAME normalized native E₄ and Δ. The native JInputs supplier gives complete
+HasSum of C=qExpansion 1(q·j) to q·j for every τ in the upper half-plane,
+and the formal identity C·qExpansion 1(Δ)=X·(qExpansion 1(E₄))³.
+Transport the exact series/namespace carriers into this identity, cancel X
+coefficientwise, and use the actual deltaOverQUnit inverse to prove C=jShift.
+Then subtract the finite-support744X series to obtain complete HasSum of
+JShift to q·(j−744). This is a required cross-source adapter, not an
+already verified maintained theorem or a finite-prefix inference.
+
+To compare the SAME actual vacuum trace, consume5.1's coefficient and
+evaluator dictionary with c=24, h=0, α=h−c/24=−1 and
+χ(−1+n)=coeff_n JShift for every natural n. Retain the factor
+exp(-2πi cτ/24)=q⁻¹ and prove qEvalAt χ (−1) τ=j(τ)−744 using the
+complete HasSum and nonzero q. A total tsum definition supplies no convergence
+by itself; all-index graded dimensions alone supply neither this analytic
+sum nor the arbitrary-insertion trace theorem. The coefficient/carrier,
+unit-inverse and actual-trace adapters remain implementation obligations.
+Source: [JInputs.lean](https://github.com/TauCetiProject/TauCeti/blob/e0c9948c9a026d0ec4127fb1b9869c43aac2c83c/TauCeti/Analysis/Complex/ModularForms/LevelOne/JInputs.lean#L321)
+321–346 at the selected native pin e0c9948c, and maintained pin72b's
+Moonshine/CharacterDelta.lean50–100. Full native qualification remains UNRUN.
 The source object is an example with the source CFT-type hypotheses;
 it does not restrict the general VA/VOA scope above. Its automorphism
 comparison with the Monster, module classification and genus-one or
