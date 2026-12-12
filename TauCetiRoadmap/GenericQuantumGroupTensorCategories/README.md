@@ -103,7 +103,16 @@ by the specialized integral algebra comparison, not a field map `ℚ(v)→k`.
 *Needs:* 0.1, QuantumGroupsAtRootsOfUnity §§1.2, 1.7, 3.1–3.3,
 QuantumEnvelopingAlgebras §2.3 and KacMoodyPartII §§1.2–1.3.
 These supplier statements, rather than a second highest-weight theory,
-are the source of the transport target.
+are the source of the transport target. Sources: Jantzen
+§5.5, equation (6), printed p. 73, for the split endomorphism argument,
+and Theorem 5.10, p. 76, for the dominant highest-weight classification
+in his type-1 model; §5.1, p. 70, recalls the chapter assumption
+char(k)≠2. Theorems 5.15 and 5.17, pp. 81–83, prove the
+Weyl character and semisimplicity statements under characteristic zero
+and transcendental q. The remarks on pp. 82 and 85 refer the general
+non-root-of-unity case to further inputs; they are not proofs of that
+extension here. In particular, q=2, positive characteristic and the
+full reductive/torus root datum retain the stated supplier contracts.
 
 ## Layer 1: operator and pivotal comparisons
 
@@ -131,7 +140,19 @@ QuantumEnvelopingAlgebras §§1.4–1.5. Convention comparison:
 HopfBraidingAndDoubles §§1.1–1.3. Source for the coefficient-level dictionary: [EGNO]
 Definition 8.3.19 and §5.4. General R existence and normalization remain
 the quantum-group supplier's statements; rank-one Exercise 8.3.23
-is only an example, not their proof.
+is only an example, not their proof. Jantzen §7.2, pp. 130–131,
+proves local finiteness and invertibility of the quasi-R operator;
+Theorem 7.3 and Theorem 7.8, pp. 131 and 135, give the module
+intertwiner and hexagons, and §7.9, p. 136, makes the fractional-power
+choice explicit. His Theorem 7.3 allows any f on pairs of weights satisfying
+f(λ+ν,μ)=q^(−(ν,μ))f(λ,μ) and
+f(λ,μ+ν)=q^(−(λ,ν))f(λ,μ), for ν in the root lattice.
+With the specified fractional powers of §7.9, one admissible choice is
+f=b⁻¹. His intertwiner is Θ composed with this diagonal f and the flip. It must be compared through the
+supplier's coproduct and inverse/flip dictionary, rather than identified
+term by term with DΘ. Chapter 7 begins on p. 129 with characteristic
+zero and transcendental q; the extension to every q of infinite order
+via §§6.26 and 8.30 is consumed through QuantumGroupsAtRootsOfUnity §2.1.
 
 ### 1.2 Dual, ribbon and trace comparisons
 
@@ -195,7 +216,14 @@ NonsymmetricTannakaReconstruction §§1.1 and 3.2 for reconstruction.
 [EGNO] Theorem 5.4.1 and §1.10 supply the algebraically closed
 reconstruction background, not the arbitrary-field density argument.
 These locators do not themselves prove a new highest-weight theorem for
-all lattices; that input remains with the named quantum-group suppliers.
+all lattices; that input remains with the named quantum-group suppliers. Jantzen Lemma 7.10,
+equations (1)–(2), and §7.11, pp. 136–138, give the convolution
+product, coefficient subalgebra and directly factored coalgebra and
+antipode formulas. His k_q[G] is indexed by the type-1 modules of the
+simply connected semisimple model, with Chapter 7's stated hypotheses.
+These formulas support the coefficient construction; the arbitrary-field,
+full-lattice direct-sum injectivity and comodule equivalence remain the
+split-density and reconstruction targets specified here.
 
 ### 2.2 The comodule equivalence and coquasitriangular form
 
@@ -312,10 +340,15 @@ to infinite-dimensional `U_q`; no restricted-dual supplier is presumed.
 ## References
 
 - J. C. Jantzen, *Lectures on Quantum Groups*, AMS, 1996,
-  Chapters 5 (generic finite modules), 7 (quantum functions and R-matrices),
-  8/8A (PBW), with this division described in Introduction pp. 2–3.
-  These topics are consumed through the quantum-group supplier contracts;
-  the arbitrary-field reconstruction uses NonsymmetricTannakaReconstruction
+  §5.5 equation (6), Theorem 5.10, Theorems 5.15 and 5.17,
+  printed pp. 73, 76 and 81–83; §7.2, Theorems 7.3 and 7.8,
+  §7.9, Lemma 7.10 and §7.11, pp. 130–138.
+  The printed characteristic-zero/transcendental-q assumptions and the
+  type-1 simply connected semisimple model are retained when citing these
+  results. Remarks referring to the general-q extension do not replace
+  the named quantum-group suppliers. Chapters 8/8A (PBW) are consumed
+  through the quantum-group suppliers.
+  The arbitrary-field reconstruction uses NonsymmetricTannakaReconstruction
   §§1.1 and 3.2 and the split-density proof in Layer 2.
 - G. Lusztig, *Introduction to Quantum Groups*, Birkhäuser, 1993,
   Chapter 4 and §24.1.6, as consumed by the quantum-group suppliers;
