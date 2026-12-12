@@ -48,7 +48,9 @@ containing the point and closed under S and the inverses of its elements. When t
 finite, the inverses may be dropped. Layer 0 also proves that membership in G is decided by sifting
 along a base through representatives of the basic orbits. Layer 1 defines the ten models from their
 ATLAS files and proves their orders; the planned route is the order formula, but any proof is
-acceptable. Layer 2 builds the surjections. It uses the models of Layer 1 but not their orders,
+acceptable. It also shows that the stabilizer of a point in the model of M24 has order 10200960 and
+that the number of points each of its elements fixes is determined by the element's order. Layer 2
+builds the surjections. It uses the models of Layer 1 but not their orders,
 except in its corollaries on the size of the presented group.
 
 ## Conventions
@@ -233,16 +235,19 @@ API of each carrier, inherited from `Subgroup.closure` rather than proved again:
 - The carrier acts on `Fin n` through `Equiv.Perm (Fin n)`, so the orbit, stabilizer and
   `fixingSubgroup` API of Layer 0 applies to it directly.
 
+*In Tau Ceti:* `TauCeti.Sporadic.M11`, `TauCeti.Sporadic.M12`, `TauCeti.Sporadic.M22`, `TauCeti.Sporadic.M23`, `TauCeti.Sporadic.M24`, `TauCeti.Sporadic.J1`, `TauCeti.Sporadic.J2`, `TauCeti.Sporadic.HS`, `TauCeti.Sporadic.McL`, `TauCeti.Sporadic.Co3`, each the closure of the same two permutations as the carrier of the same name here.
+
 ### 1.2 Orders
 
-Prove `card_M11`, `card_M12`, `card_M22`, `card_M23`, `card_M24`, `card_J1`, `card_J2`, `card_HS`,
-`card_McL` and `card_Co3`: `Nat.card <Name> = N` with `N` from the table. The route is Layer 0.1
+Prove `Nat.card <Name> = N` for each name of the table, with `N` from its row. The route is Layer 0.1
 applied to the base `0, 1, 2, …` of the table: each basic orbit is the least set closed under
 Schreier generators of the previous pointwise stabilizer (Layer 0.2), and the last pointwise
 stabilizer is trivial. Any other base, or any other proof (for instance a kernel-checked
 stabilizer-chain certificate, as in [Hex][hex], or the per-group arguments of [FiniteSimpleGroups][fsg]),
 is acceptable; the statement prescribes no route. Proofs elaborate within Lean's default
 resource limits. *Needs:* Layer 0.1, Layer 0.2, Mathlib `Subgroup.closure_mul_image_eq`.
+
+*In Tau Ceti:* `TauCeti.Sporadic.card_M11`, `TauCeti.Sporadic.card_M12`, `TauCeti.Sporadic.card_M22`, `TauCeti.Sporadic.card_M23`, `TauCeti.Sporadic.card_M24`, `TauCeti.Sporadic.card_J1`, `TauCeti.Sporadic.card_J2`, `TauCeti.Sporadic.card_HS`, `TauCeti.Sporadic.card_McL`, `TauCeti.Sporadic.card_Co3`.
 
 **Checks.** Each check is computed on the generators of the named file with the conventions above.
 
@@ -319,6 +324,101 @@ resource limits. *Needs:* Layer 0.1, Layer 0.2, Mathlib `Subgroup.closure_mul_im
     points, with point stabilizer McL:2 of order `495766656000 / 276 = 1796256000`, twice the
     order of `McL`.
 
+### 1.3 The stabilizer of a letter in `M24` and its fixed letters
+
+For a letter `x : Fin 24`, `MulAction.stabilizer M24 x` is the stabilizer of `x` in the carrier
+`M24` of 1.1. It acts faithfully on the 24 letters through `Equiv.Perm (Fin 24)`, and on the 23
+letters other than `x`; for `g` in it, `Nat.card (MulAction.fixedBy (Fin 24) g)` is the number
+of letters that `g` fixes. Prove, for every `x`:
+
+- `card_stabilizer_M24`:
+  `Nat.card (MulAction.stabilizer M24 x) = 10200960 = 2⁷ · 3² · 5 · 7 · 11 · 23`;
+- `card_fixedBy_stabilizer_M24`: every `g` in `MulAction.stabilizer M24 x` has `orderOf g` in
+  `{1, 2, 3, 4, 5, 6, 7, 8, 11, 14, 15, 23}` and fixes exactly the number of letters that the
+  table below assigns to its order.
+
+| order of `g` | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 11 | 14 | 15 | 23 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| letters fixed by `g` | 24 | 8 | 6 | 4 | 4 | 2 | 3 | 2 | 2 | 1 | 1 | 1 |
+
+The stabilizer is not compared here with the 23-point carrier `M23` of 1.1; its consumer does not
+need that comparison. The route has four steps, each a target.
+
+1. **Order.** The carrier `M24` of 1.1 is Tau Ceti's `TauCeti.Sporadic.M24`: both are the closure
+   of the same two permutations (`TauCeti.Sporadic.M24_def`).
+   `M24` is transitive on the letters (Tau Ceti `TauCeti.Sporadic.M24.isPretransitive`),
+   so the stabilizer has index 24 (`MulAction.index_stabilizer_of_transitive`), and
+   `Subgroup.card_mul_index` with 1.2 gives `244823040 / 24 = 10200960`.
+2. **Conjugation.** For `h : Equiv.Perm (Fin 24)`, the letters fixed by `h * g * h⁻¹` are the
+   images under `h` of those fixed by `g` (`MulAction.smul_fixedBy`), and `h * g * h⁻¹` has the
+   cycle type, hence the order, of `g` (`Equiv.Perm.cycleType_conj`, `Equiv.Perm.lcm_cycleType`).
+   For `h ∈ M24` with `h 0 = x`, the stabilizer of `x` is `h` times the stabilizer of `0` times
+   `h⁻¹`, so the statement for `x = 0` gives it for every `x`; and within one stabilizer the order
+   and the number of fixed letters are constant on conjugacy classes.
+3. **Elements of prime-power order.** Exhibit subgroups `P₂, P₃, P₅, P₇, P₁₁, P₂₃` of
+   `MulAction.stabilizer M24 0` of orders `128, 9, 5, 7, 11, 23`, the full prime-power parts of
+   `10200960`, and prove by inspecting their elements: every element of `P₂` has order 1, 2, 4
+   or 8 and fixes 24, 8, 4 or 2 letters respectively; the eight elements of `P₃` other than `1`
+   have order 3 and fix 6 letters; the elements other than `1` of `P₅`, `P₇`, `P₁₁`, `P₂₃` fix 4,
+   3, 2, 1 letters respectively. Each `P_p` is a Sylow `p`-subgroup (`Sylow.ofCard`). An element
+   whose order is a power of `p` generates a `p`-subgroup (`IsPGroup.iff_orderOf`), which lies in
+   a Sylow `p`-subgroup (`IsPGroup.exists_le_sylow`) conjugate in the stabilizer to `P_p`
+   (`Sylow.isPretransitive_of_finite`). By step 2, every element of prime-power order has the
+   order and the number of fixed letters of an element of some `P_p`: it obeys the table, and
+   no element has order 16, 9, 25, 49, 121 or 529. How the `P_p` are found is not part of the
+   target; `P₂₃` may be taken to be generated by `a * b` (Checks).
+4. **Mixed orders.** For `g` of order `n` and `d ∣ n`, let `m_d` be the number of letters `y`
+   with `Function.minimalPeriod g y = d`, the letters lying in `g`-cycles of length `d`. Each
+   `m_d` is a multiple of `d`, the `m_d` sum to 24, and the letters fixed by `g ^ k` are those
+   whose period divides `k` (`Function.isPeriodicPt_iff_minimalPeriod_dvd`). Write `f(r)` for the
+   table's value at `r`, known from step 3 when `r` is a prime power. If `n = p q` for primes
+   `p ≠ q`, then `g ^ q` has order `p` and `g ^ p` has order `q`, so `m_1 + m_q = f(p)` and
+   `m_1 + m_p = f(q)`; hence `m_1 ≤ min (f(p), f(q))`, `m_1 ≡ f(p) (mod q)` and
+   `m_1 ≡ f(q) (mod p)`. For `{p, q} = {2, 3}`, `{2, 7}`, `{3, 5}` this leaves only `m_1 = 2`,
+   `1`, `1`, the table's values at 6, 14 and 15. For the other twelve pairs of primes dividing
+   `10200960` it leaves nothing, so no element has order 10, 21, 22, 33, 35, 46, 55, 69, 77, 115,
+   161 or 253. An element of order 12 would have `m_1 + m_2 = f(6) = 2`, its square having
+   order 6, and `m_1 + m_3 = f(4) = 4`, its cube having order 4; so `m_1 = 1` and `m_2 = 1`,
+   which is not even. An element of order 28 would have `m_1 + m_2 = f(14) = 1` and
+   `m_1 + m_7 = f(4) = 4`, so `m_7 = 3`, not a multiple of 7. Every prime dividing an element's
+   order divides `10200960`, and `g ^ (n / r)` has order `r` for every `r ∣ n`; so the prime-power
+   parts of an order are among 2, 4, 8, 3, 5, 7, 11, 23 (step 3), its primes are at most one prime
+   or one of the pairs `{2, 3}`, `{2, 7}`, `{3, 5}`, and its 2-part is at most 2 when 3 or 7
+   divides it (no order 12 or 28). Every order is therefore one of the twelve of the table, and
+   the table holds.
+
+*Needs:* §1.1, §1.2; Tau Ceti `TauCeti.Sporadic.M24_def`, `TauCeti.Sporadic.M24.isPretransitive`;
+Mathlib `MulAction.stabilizer`, `MulAction.fixedBy`, `MulAction.index_stabilizer_of_transitive`,
+`Subgroup.card_mul_index`, `MulAction.smul_fixedBy`, `Equiv.Perm.cycleType_conj`,
+`Equiv.Perm.lcm_cycleType`, `Sylow.ofCard`, `IsPGroup.iff_orderOf`, `IsPGroup.exists_le_sylow`,
+`Sylow.isPretransitive_of_finite`, `Function.minimalPeriod`,
+`Function.isPeriodicPt_iff_minimalPeriod_dvd`.
+
+**Checks.** Words in `a` and `b` are Mathlib products of the generators of the `M24` files.
+
+- `a * b` has order 23 and fixes the letter `0` and no other: it lies in the stabilizer of `0`,
+  with the one fixed letter of the table, and generates a Sylow 23-subgroup of that stabilizer.
+- `b` has order 3 and fixes exactly the six letters `6, 7, 10, 11, 19, 21`, so it lies in the
+  stabilizer of each of them, with the table's value 6.
+- `g = a * b * a * b * a * b * a * b⁻¹` has order 8 and fixes exactly `20, 22`; `g ^ 2` has
+  order 4 and fixes `9, 19, 20, 22`; `g ^ 4` is an involution fixing
+  `2, 4, 9, 13, 19, 20, 21, 22`. One element of the stabilizer of `20` realizes the table at 8, 4
+  and 2.
+- `h = a * b * a * b * a * b * a * b⁻¹ * a * b⁻¹` has order 14 and fixes only `7`; `h ^ 2` has
+  order 7 and fixes `4, 7, 12`, and `h ^ 7` has order 2 and fixes eight letters. In step 4 this
+  is `m_1 = 1`, `m_2 = 2`, `m_7 = 7`, `m_14 = 14`, with `m_1 + m_2 = 3 = f(7)` and
+  `m_1 + m_7 = 8 = f(2)`.
+- The stabilizer hypothesis cannot be dropped: `a` is an involution of `M24` fixing no letter,
+  while `g ^ 4` above is an involution fixing eight, so in `M24` the number of fixed letters is
+  not a function of the order.
+- Every Sylow 2-subgroup of a letter stabilizer has 35 involutions, 76 elements of order 4 and
+  16 of order 8, so `1 + 35 + 76 + 16 = 128`.
+- The numbers of elements of the stabilizer of `0` of orders 1, 2, 3, 4, 5, 6, 7, 8, 11, 14, 15,
+  23 are 1, 3795, 56672, 318780, 680064, 850080, 1457280, 1275120, 1854720, 1457280, 1360128,
+  887040, with sum `10200960`. Weighted by the table they give `20401920 = 2 · 10200960`, as
+  Burnside's count requires of a group with two orbits on the letters, `{0}` and the other 23
+  (the basic orbit 23 of the table of 1.1).
+
 ### Examples
 
 - `M24`: the order `244823040 = 2¹⁰ · 3³ · 5 · 7 · 11 · 23` from seven basic orbits.
@@ -366,21 +466,23 @@ closure of the `τᵢ`.
 
 ### 2.2 The surjections
 
-Prove `exists_surjective_M11`, `exists_surjective_M12`, `exists_surjective_M22`,
-`exists_surjective_M23`, `exists_surjective_M24`, `exists_surjective_J1`, `exists_surjective_J2`,
-`exists_surjective_HS`, `exists_surjective_McL` and `exists_surjective_Co3`: there is a surjective
-hom from `TauCeti.SporadicName.<Name>.Group` onto the carrier `<Name>`. The route is
+Prove, for each name of Layer 1, that there is a surjective hom from
+`TauCeti.SporadicName.<Name>.Group` onto the carrier `<Name>`. The route is
 `PresentedGroup.toGroup` applied to the assignment of 2.1, its hypothesis discharged through
 `TauCeti.GroupPresentation.mem_relatorSet_iff`; its range is the closure of the `τᵢ` by
-`PresentedGroup.toGroup.of` and `PresentedGroup.closure_range_of`, hence the carrier; corestrict
+`PresentedGroup.toGroup.of` and `PresentedGroup.closure_range_of`, carried through the hom by
+`MonoidHom.range_eq_map` and `MonoidHom.map_closure`, hence the carrier; corestrict
 to the carrier. *Needs:* 2.1, Mathlib `PresentedGroup.toGroup`, `PresentedGroup.toGroup.of`,
-`PresentedGroup.closure_range_of`, Tau Ceti `TauCeti.GroupPresentation.mem_relatorSet_iff`.
+`PresentedGroup.closure_range_of`, `MonoidHom.range_eq_map`, `MonoidHom.map_closure`, Tau Ceti
+`TauCeti.GroupPresentation.mem_relatorSet_iff`.
 
 From a surjection and the Layer 1 order, derive that `TauCeti.SporadicName.<Name>.Group` is
 nontrivial and that `0 < Nat.card (TauCeti.SporadicName.<Name>.Group)` implies
 `N ≤ Nat.card (TauCeti.SporadicName.<Name>.Group)`. The positivity hypothesis is needed because a
 surjection gives no finiteness: with Mathlib's junk value an infinite presented group has
 `Nat.card` equal to `0`.
+
+*In Tau Ceti:* `TauCeti.Sporadic.exists_surjective_M11`, `TauCeti.Sporadic.exists_surjective_M12`, `TauCeti.Sporadic.exists_surjective_M22`, `TauCeti.Sporadic.exists_surjective_M23`, `TauCeti.Sporadic.exists_surjective_M24`, `TauCeti.Sporadic.exists_surjective_J1`, `TauCeti.Sporadic.exists_surjective_J2`, `TauCeti.Sporadic.exists_surjective_HS`, `TauCeti.Sporadic.exists_surjective_McL`, `TauCeti.Sporadic.exists_surjective_Co3`; for the corollaries, a `Nontrivial` instance on each presented group and `TauCeti.Sporadic.le_natCard_group_M11`, `TauCeti.Sporadic.le_natCard_group_M12`, `TauCeti.Sporadic.le_natCard_group_M22`, `TauCeti.Sporadic.le_natCard_group_M23`, `TauCeti.Sporadic.le_natCard_group_M24`, `TauCeti.Sporadic.le_natCard_group_J1`, `TauCeti.Sporadic.le_natCard_group_J2`, `TauCeti.Sporadic.le_natCard_group_HS`, `TauCeti.Sporadic.le_natCard_group_McL`, `TauCeti.Sporadic.le_natCard_group_Co3`.
 
 **Checks.**
 
@@ -405,7 +507,7 @@ Layer 1 (the carriers, and their orders for the corollaries). Tau Ceti
 `TauCeti.SporadicName.presentation`, `TauCeti.SporadicName.Group`,
 `TauCeti.GroupPresentation.mem_relatorSet_iff`, `TauCeti.Relator.toFreeGroup` (CFSGStatement
 S0–S1). Mathlib `FreeGroup.lift`, `PresentedGroup.toGroup`, `PresentedGroup.toGroup.of`,
-`PresentedGroup.closure_range_of`.
+`PresentedGroup.closure_range_of`, `MonoidHom.range_eq_map`, `MonoidHom.map_closure`.
 
 ## Downstream consumers
 
@@ -419,6 +521,11 @@ other sporadic groups: the permutation models of `He`, `Suz`, `Co2` and `Fi22` i
 its P2 the finite models (permutation, matrix and lattice) and the recognition of the remaining
 twelve names.
 
+[K3SurfacesAndSymplecticBoundedness](../K3SurfacesAndSymplecticBoundedness/README.md), §§6.10 and
+6.11, consumes 1.3: the stabilizer of a letter in `M24`, of order 10200960, as the group `M₂₃`
+acting on the 24 letters, and the number of letters fixed by each of its elements as a function
+of the element's order.
+
 ## Scope and ownership
 
 - **Owned here.** The stabilizer-chain order formula, the orbit description of a generated
@@ -427,6 +534,8 @@ twelve names.
   images of its named ATLAS files, with their orders (Layer 1, O1); for each of them, explicit
   images of the presentation generators, the relator equations, the generation equality and the
   surjection from `TauCeti.SporadicName.<Name>.Group` (Layer 2, O2).
+  The stabilizer of a letter in `M24`, with its order and the number of letters fixed by each of
+  its elements as a function of the element's order (Layer 1, 1.3).
 - **The orbit description is owned here in its abstract form** (0.2: an arbitrary type, closure
   under the generators and their inverses, and the inverses dropped when the type is finite).
   [CertifiedPermutationComputation](../CertifiedPermutationComputation/README.md), §2.2, states
