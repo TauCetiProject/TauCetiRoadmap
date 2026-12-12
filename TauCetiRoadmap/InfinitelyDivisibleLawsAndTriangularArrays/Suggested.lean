@@ -488,8 +488,9 @@ theorem tendsto_tail_div_truncSecondMoment {μ : Measure ℝ} [IsProbabilityMeas
 /-! ### 6.4 Karamata's Tauberian theorem -/
 
 /-- The mass function `U x = μ [0, x]` of a measure `μ` on `ℝ≥0`; it is `0` for `x < 0`. It is
-real-valued, and finite when the exponential kernel is `μ`-integrable at some positive
-parameter. -/
+real-valued: an infinite mass `μ [0, x]` gives the junk value `0`. When the exponential kernel is
+`μ`-integrable at some positive parameter, every `μ [0, x]` is finite, and `U` is nondecreasing
+and right-continuous; every statement below carries that integrability hypothesis. -/
 def massFunction (μ : Measure ℝ≥0) (x : ℝ) : ℝ := μ.real {p : ℝ≥0 | (p : ℝ) ≤ x}
 
 /-- 6.4 **Integration by parts.** If the exponential kernel at `t > 0` is `μ`-integrable, then
