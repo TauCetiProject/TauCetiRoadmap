@@ -1,4 +1,6 @@
 import Mathlib
+import TauCeti.RingTheory.WittVector.Big.Frobenius
+import TauCeti.RingTheory.WittVector.Big.PowerSeries
 
 /-!
 # Arithmetic Λ-rings and q-Witt vectors: target signatures
@@ -32,9 +34,10 @@ The headline results, in README order, are:
 The pinned Tau Ceti proves the ghost-image criterion (`TauCeti.BigWitt.ghost_image`),
 the big Witt construction (`TauCeti.BigWittVector`) and the finite power-series
 comparison for unital rings (`TauCeti.BigWitt.truncatedPowerSeriesEquiv`), so they are
-not restated here. The inverse-limit power-series comparison and étale Frobenius base
-change are README targets on that carrier and are not stated here. The other
-headlines, apart from the theorem stated below, are not statable at the pins. The
+not restated here. The inverse-limit power-series comparison, for unital rings as is
+the finite one, and étale Frobenius base change are stated below on that carrier. The
+other headlines, apart from these and the framed coordinate automorphisms stated below,
+are not statable at the pins. The
 arithmetic results need the big Witt comonad
 and its Λ-coalgebra carrier; the integral equivalence additionally needs the
 supplied special λ-ring carrier. The prismatic specialization and iteration need
@@ -53,7 +56,53 @@ additionally needs the δ-presentation and PD de Rham algebra carriers. These co
 targets, with no substitute statements here.
 -/
 
+universe u
+
 namespace TauCetiRoadmap.QWittVectors
+
+namespace BigWitt
+
+open TauCeti TauCeti.BigWitt
+open scoped PowerSeries Polynomial
+
+/-! ## Layer 1: Big Witt rings and arithmetic fracture -/
+
+/-- The additive group of big Witt vectors on all positive integers is isomorphic to the
+multiplicative group of power series with constant coefficient one, by an isomorphism whose
+reduction modulo `X ^ (N + 1)` is, for every `N`, the finite comparison
+`truncatedPowerSeriesEquiv` of the restriction to `{1, …, N}`. A series is determined by these
+reductions, so the isomorphism sends `(a_d)` to `∏_{d ≥ 1} (1 - a_d X ^ d)⁻¹`
+(Hesselholt, Proposition 1.14). -/
+theorem exists_powerSeriesEquiv (R : Type*) [CommRing R] :
+    ∃ γ : BigWittVector ⊤ R ≃+
+        Additive (Units.map (PowerSeries.constantCoeff (R := R) : R⟦X⟧ →* R)).ker,
+      ∀ (N : ℕ) (x : BigWittVector ⊤ R),
+        PowerSeries.jet R (N + 1) ((γ x).toMul.val : R⟦X⟧) =
+          ((truncatedPowerSeriesEquiv R N (BigWittVector.restrict le_top x)).toMul.val :
+            AdjoinRoot (Polynomial.X ^ (N + 1) : R[X])) := by
+  sorry
+
+/-- For an étale ring map `f : R → R'` and a finite truncation set `S`, the induced map
+`W_S(R) → W_S(R')` is étale (Hesselholt, Theorem 1.25). -/
+theorem etale_map {R R' : Type*} [CommRing R] [CommRing R'] {f : R →+* R'} (hf : f.Etale)
+    {S : TruncationSet} (hS : (S : Set ℕ).Finite) :
+    (BigWittVector.map (S := S) f).Etale := by
+  sorry
+
+/-- For an étale ring map `f : R → R'`, a finite truncation set `S` and `n > 0`, the square of
+`W_S(f)`, `W_{S/n}(f)` and the two Frobenius maps `F_n` is a pushout of commutative rings, that
+is, `W_S(R') ⊗_{W_S(R), F_n} W_{S/n}(R) ≅ W_{S/n}(R')` by the map induced by `F_n` and
+`W_{S/n}(f)` (Hesselholt, Theorem 1.25). The square lives in `CommRingCat`, so `R` and `R'` share
+a universe. -/
+theorem isPushout_frobenius_map {R R' : Type u} [CommRing R] [CommRing R'] {f : R →+* R'}
+    (hf : f.Etale) {S : TruncationSet} (hS : (S : Set ℕ).Finite) {n : ℕ} (hn : 0 < n) :
+    CategoryTheory.IsPushout (CommRingCat.ofHom (BigWittVector.map (S := S) f))
+      (CommRingCat.ofHom (BigWittVector.frobenius (S := S) (R := R) n))
+      (CommRingCat.ofHom (BigWittVector.frobenius (S := S) (R := R') n))
+      (CommRingCat.ofHom (BigWittVector.map (S := S / n) f)) := by
+  sorry
+
+end BigWitt
 
 namespace QWitt
 

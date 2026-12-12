@@ -16,11 +16,11 @@ Within Tau Ceti, the roadmap compares its big Witt rings with Mathlib's p-typica
 
 Layers 1 and 2 build big Witt rings, arithmetic Λ-rings and their perfection. Layers 3 to 5 construct the absolute and relative q-Witt rings, with their étale base change and completions. Layer 6 shows that for R étale over a perfectly covered A and a prime p, the p-completion of R has a unique continuous Frobenius lift extending ψ_p on A, and that its linearization is an equivalence. Layers 7 and 8 develop the differential graded algebras and the framed calculus, and Layers 9 and 10 carry out the prime-power induction behind the smooth theorems.
 
-[Suggested.lean](Suggested.lean) states one of these theorems in Lean, the unique framed coordinate automorphisms; the pinned Tau Ceti proves the ghost-image criterion. Its docstring lists the other headline theorems.
+[Suggested.lean](Suggested.lean) states one of these theorems in Lean, the unique framed coordinate automorphisms, together with the infinite power-series comparison and the étale base change of big Witt rings; the pinned Tau Ceti proves the ghost-image criterion. Its docstring lists the other headline theorems.
 
 ## How to read the build
 
-Read Layers 1–2 for the integral and arithmetic input and arithmetic fracture detection, Layers 3–4 for the initial absolute and relative systems, Layer 5 for étale and completion comparisons, Layer 6 for the q-fixed overlap used by cyclotomic consumers, and Layers 7–8 for positive-degree and framed calculus. Layer 9 gives the algebraic support of the simultaneous smooth torsion induction and exports the functorial smooth E∞ de Rham comparison for all positive indices. Layer 10 exports smooth integer torsion-freeness and degreewise completion. Every target states its context and source, followed by its public laws, proof route and discriminating checks. Two general DG-algebra results on DGAInfinity's carriers, used by §§7.2 and 9.3, are stated with its supplier contract below; local support results are cited by section.
+Read Layers 1–2 for the integral and arithmetic input and arithmetic fracture detection, Layers 3–4 for the initial absolute and relative systems, Layer 5 for étale and completion comparisons, Layer 6 for the q-fixed overlap used by cyclotomic consumers, and Layers 7–8 for positive-degree and framed calculus. Layer 9 gives the algebraic support of the simultaneous smooth torsion induction and exports the functorial smooth E∞ de Rham comparison for all positive indices. Layer 10 exports smooth integer torsion-freeness and degreewise completion. Every target states its context and source, followed by its public laws, proof route and discriminating checks. Two general DG-algebra results on DGAInfinity's carriers are stated as §§7.1a and 9.2a, for §§7.2 and 9.3; local support results are cited by section.
 
 ## Conventions
 
@@ -141,6 +141,8 @@ For every commutative unital ring R and integer N≥0, put S_N={d>0 | d≤N} and
 
 Taking restriction limits gives the group isomorphism `gamma_infty : (W_{positive integers}(R), +) ~= U_infty(R)`, where U_∞(R) is the supplied multiplicative group `𝕎(R)` of series in R[[t]] with constant coefficient 1 and `gamma_infty((a_d)) = prod_{d>=1}(1-a_d*t^d)^(-1)`. The product means that each coefficient stabilizes in its finite partial products; a factor of index d changes no coefficient of degree less than d. Its reduction to U_N(R) is γ_N of the restriction to S_N. For nonunital R, define U_N(R) as the kernel of U_N(ℤ⋉R)→U_N(ℤ), and similarly U_∞(R); these consist of constant-one truncated or formal series in the unitization with every positive coefficient in R. The comparisons follow by applying the unitization kernel of §1.3. (Hesselholt v3 Proposition 1.14 and proof, pp. 14–15, hesselholt lines 583–628; §1.3.)
 
+For unital R, `BigWitt.exists_powerSeriesEquiv` states γ_∞ through its reductions: an additive isomorphism from `W_{positive integers}(R)` onto the constant-one units of R[[t]] whose reduction modulo t^(N+1) is, for every N≥0, `TauCeti.BigWitt.truncatedPowerSeriesEquiv` of the restriction to S_N. A series is determined by these reductions, so this condition fixes γ_∞.
+
 - For every coefficient ring map f:R→R′, applying f to the coefficients of γ_N(x) gives `gamma_N(W_{S_N}(f)(x))`; the same identity holds for γ_∞. Identity and composite coefficient maps respect these comparisons.
 
 - For 0≤M≤N, let `rho_{N,M} : U_N(R) -> U_M(R)` be reduction modulo t^(M+1). Then `rho_{N,M}(gamma_N(x)) = gamma_M(x|_{S_M})`; these maps compose and commute with coefficient maps.
@@ -192,6 +194,8 @@ For prime p and a ≥ 0, coordinate reindexing d=p^i gives W_Div(p^a)(R) ≃+* T
 For an étale map R → R′, a finite truncation set S and n > 0, W_S(R) → W_S(R′) is étale and `W_S(R') tensor_{W_S(R),F_n} W_{S/n}(R) ~= W_{S/n}(R')`. For coprime positive a,b there is a natural W_Div(ab)(R) ≅ W_Div(a)(W_Div(b)(R)). R and R′ are commutative unital rings; S is finite in the étale assertion. (hesselholt line 811, Theorem 1.25, lines 811–827; borger Corollary 5.4, borger line 1323; Theorem 9.2 and Corollary 9.4, borger lines 1995 and 2095; wagner Remark 2.49, wagner lines 1657–1675; printed hesselholt v3 p. 19; borger v6 p. 26).
 
 - The tensor comparison is induced by F_n and the coefficient map, natural in étale squares.
+
+`BigWitt.etale_map` states the étale assertion, and `BigWitt.isPushout_frobenius_map` states the tensor comparison as the pushout square of commutative rings formed by W_S(f), `W_{S/n}(f)` and the two maps F_n.
 
 *Construction and proof.* Use prime-set decomposition and the finite p-typical étale lifting argument, reducing the Frobenius square modulo p by relative Frobenius for étale algebras. Iterate and use finite divisor induction as in Hesselholt 1.25.
 
@@ -873,6 +877,18 @@ For A a Λ-ring and R/A define a q-V system of nonnegative differential graded A
 - Over 𝔽₂ a graded commutative algebra with a degree-one element u satisfying u²≠0 is excluded by strict alternation.
 - For A=R=ℤ and m=1, take P=ℤ[u] with |u|=2 and zero differential. The quotient by (u²) retains u≠0 and has u²=0; it satisfies both multiplication conditions. In `Omega*_{Z[T]/Z}`, the graded ideal (T) is not differential because dT is outside it, so quotienting only by (T) cannot induce a differential.
 
+### 7.1a Differential-ideal quotients of associative DGAs
+
+For an associative cochain B-DGA P over a commutative ring B and a homogeneous two-sided ideal J with d(J)⊆J, construct P/J as an associative B-DGA and its projection P→P/J, and prove it initial among B-DGA maps out of P killing J. For any homogeneous relations construct their least homogeneous two-sided differential ideal, the two-sided ideal generated by the relations and their differentials. This general DG-algebra result belongs at the end of DGAInfinity Layer 1, which does not state it; DG-category quotients are a different construction. (Wagner v5 Proposition 3.12 and Definition 3.13, pp. 40–41.)
+
+- The quotient differential takes [x] to [dx], and its square and DG Leibniz rule descend.
+- A homogeneous set maps to zero under a DGA map iff its differential ideal does; factorizations through the quotient are unique and compose.
+- Graded commutativity and strict odd alternation descend whenever P has them, including in characteristic two.
+
+*Construction and proof.* The general associative statement uses the intersection of homogeneous two-sided differential ideals and degreewise quotient modules; the cited application is the q-Witt differential ideal of §7.2.
+
+*Needs:* DGAInfinity Layer 1.
+
 ### 7.2 The initial q-Witt differential system
 
 For every A,R as in 7.1 construct the initial q-V system `Q_m Omega*_{R/A}`. Degree zero is canonically Q_m(R/A), and `Q_1 Omega*_{R/A} ~= Omega*_{R/A}`. The natural de Rham DGA map `Omega*_{Q_m(R/A)/A[q]} -> Q_m Omega*` is surjective. At level m the defining differential ideal is generated by all lifted positive-degree relations (k≥1) `sumV(w_j)dV(x_{j1})...dV(x_{jk})` whenever ∑w_j `dx_{j1}...dx_{jk}=0` at a proper divisor, and the V-Teichmüller relations of 7.1. A any Λ-ring; R any A-algebra; m>0; strict odd alternation including at 2. (wagner line 1956, Proposition 3.12, Definition 3.13 and Remark 3.14, lines 1956–2010; printed wagner v5 pp. 40–41).
@@ -887,7 +903,7 @@ For every A,R as in 7.1 construct the initial q-V system `Q_m Omega*_{R/A}`. Deg
 
 *Construction and proof.* Induct on m through its proper divisors and quotient the supplied de Rham algebra by the stated differential ideal. All generators have positive degree, preserving degree zero. Lifting polynomial differential expressions proves existence of V and initiality.
 
-*Needs:* Layer 7.1; differential-ideal quotients of associative DGAs, stated under From TauCetiRoadmap.DGAInfinity below.
+*Needs:* Layer 7.1; Layer 7.1a.
 
 **Checks.**
 
@@ -1000,7 +1016,7 @@ Frobenius is a graded algebra map. Its differential relation has a factor n, vis
 
 ### Dependencies
 
-Layer 4.3; DGAInfinity Layer 0; DGAInfinity Layer 1; DerivedDeRhamCohomology §§2.1–2.21; Layer 7.1; differential-ideal quotients of associative DGAs (From TauCetiRoadmap.DGAInfinity below); Layer 7.2; Layer 3.4; Layer 7.3; Layer 5.4; DerivedModuleAlgebra §1.3; HabiroCyclotomicCompletions §§4.1, 5.2; Layer 7.4; Layer 1.8; Layer 7.5; Layer 4.4; Layer 7.6; Layer 5.1; CrystallineCohomology §CR.4.6.
+Layer 4.3; DGAInfinity Layer 0; DGAInfinity Layer 1; DerivedDeRhamCohomology §§2.1–2.21; Layer 7.1; Layer 7.1a; Layer 7.2; Layer 3.4; Layer 7.3; Layer 5.4; DerivedModuleAlgebra §1.3; HabiroCyclotomicCompletions §§4.1, 5.2; Layer 7.4; Layer 1.8; Layer 7.5; Layer 4.4; Layer 7.6; Layer 5.1; CrystallineCohomology §CR.4.6.
 
 ## Layer 8: Complete framed difference calculus
 
@@ -1154,6 +1170,18 @@ Let S_α=ℤ_p[[h]]/(q^(p^α)−1), q=1+h. For 0≤e≤α, let `K_{alpha,e}` be 
 - For e=α the differential is zero, H⁰=H¹=S_α, including α=0.
 - At p=2, α=0, S_0=ℤ₂[[h]]/(h). `Tor_1^{Z_2[[h]]}(S_0,S_0)=S_0`, whereas `S_0 tensor_{S_0} S_0=S_0` has no negative cohomology. Even degree-zero terms acquire an extra degree if derived tensor is taken over the ambient series ring.
 
+### 9.2a Regular-parameter multiplicative Bocksteins
+
+For an associative cochain B-DGA P over a commutative ring B and a scalar f∈B acting injectively on every term, construct on H*(P/f) the Bockstein β_f[x]=[y] when dx=fy: the connecting map of 0→P/f→P/f²→P/f→0 whose first map is multiplication by f, which is AInfCohomology §AI.1.4's additive Bockstein, its line twists trivialized by f, when fB is an invertible ideal. Prove lift independence, square zero, the signed derivation law β_f(xy)=β_f(x)y+(−1)^|x|xβ_f(y), and naturality under B-DGA maps with the same regular parameter. For g,f acting injectively on every term and f=ag, let F:H*(P/f)→H*(P/g) be reduction and V:H*(P/g)→H*(P/f) multiplication by a; prove Fβ_fV=β_g. F is a graded algebra map and V a graded additive map. This general DG-algebra result belongs at the end of DGAInfinity Layer 1, which does not state it. (Wagner v5 §4.16, p. 61; §4.23, p. 64.)
+
+- The source and target of β_f in degree i are H^i(P/f) and H^(i+1)(P/f).
+- Reduction and parameter multiplication compose along chains of divisibilities, compatibly with the displayed Bockstein law.
+- If P is graded commutative and strictly odd alternating, these properties pass to its cohomology and β_f gives its degree-one DGA differential.
+
+*Construction and proof.* The general associative product law follows by lifting cycles and dividing the DG Leibniz identity by the termwise regular scalar; the framed application of §9.3 does not impose commutativity on this extension.
+
+*Needs:* DGAInfinity Layer 1; AInfCohomology §AI.1.4.
+
 ### 9.3 Framed Bocksteins
 
 For a perfectly covered Λ-ring A and étale framing with finitely many coordinates □ of R/A, put f_m=q^m−1 and E_m=H*(H□/f_m). Since f_m is injective in every term of H□, specialize the generic DGA Bockstein to β_m:E_m^i→E_m^(i+1), with β_m([x])=[d_H(x)/f_m]. It is independent of the cycle lift, squares to zero and is a degree-one derivation. For d|m the reduction F and multiplication `V=[m/d]_{q^d}` satisfy Fβ_mV=β_d. A perfectly covered; R has a specified étale framing with finitely many coordinates; m,d>0 and d divides m. (wagner line 3026, §4.16 and §4.23, lines 3026–3032 and 3178–3194; printed wagner v5 pp. 61, 64).
@@ -1164,9 +1192,9 @@ For a perfectly covered Λ-ring A and étale framing with finitely many coordina
 
 - At m=1, β_1(T_i)=dT_i, fixing the plus connecting-map sign.
 
-*Construction and proof.* Perfect coverage makes R integer torsion-free; the first h-coefficient of f_m is m, so f_m acts injectively on R[[h]] and all finite free differential terms. Apply the regular-parameter multiplicative Bockstein stated under From TauCetiRoadmap.DGAInfinity below to H□ and f_m. Its cycle-lift equation fixes the sign, and its change-of-parameter identity for f_d dividing f_m gives Fβ_mV=β_d. This specializes the generic theorem rather than constructing a second DGA Bockstein theory.
+*Construction and proof.* Perfect coverage makes R integer torsion-free; the first h-coefficient of f_m is m, so f_m acts injectively on R[[h]] and all finite free differential terms. Apply the regular-parameter multiplicative Bockstein of §9.2a to H□ and f_m. Its cycle-lift equation fixes the sign, and its change-of-parameter identity for f_d dividing f_m gives Fβ_mV=β_d. This specializes the generic theorem rather than constructing a second DGA Bockstein theory.
 
-*Needs:* Layer 8.3; DGAInfinity Layer 1; EnhancedDerivedSheaves §0.3; regular-parameter multiplicative Bocksteins, stated under From TauCetiRoadmap.DGAInfinity below.
+*Needs:* Layer 8.3; DGAInfinity Layer 1; EnhancedDerivedSheaves §0.3; Layer 9.2a.
 
 **Checks.**
 
@@ -1300,7 +1328,7 @@ Local framed cohomology is used only as an algebraic tool. Filtered q-Hodge desc
 
 ### Dependencies
 
-Layer 8.4; SchemeAndStackFoundations §0.29; DerivedModuleAlgebra §1.7; Layer 9.1; HabiroCyclotomicCompletions §§4.1, 5.2; Layer 8.3; Layer 8.2a; DGAInfinity Layer 1; EnhancedDerivedSheaves §0.3; regular-parameter multiplicative Bocksteins (From TauCetiRoadmap.DGAInfinity below); Layer 1.8; Layer 9.2; Layer 9.3; Layer 9.4; Layer 5.4; Layer 7.7; DerivedModuleAlgebra §1.10; Layer 9.5; Layer 9.5a; PrismaticCohomologyPartII §3.16; DerivedDeRhamCohomology §§2.1–2.21, 3.4–3.6; CrystallineCohomology §CR.4.6; Layer 9.6; Layer 9.6a; Layer 3.7; Layer 4.6; CrystallineCohomology §CR.2.2; PrismaticCohomology §§0.6, 0.68–0.69; DerivedDeRhamCohomology §§PD.5–PD.6; EnhancedDerivedSheaves §E5:abstract; DerivedModuleAlgebra §0.2. PrismaticCohomology §§0.77, 1.20; PrismaticCohomologyPartII §§5.0, 5.2, 5.13–5.15, 5.18–5.20; AInfCohomology §§AI.1.1–AI.1.6; DerivedModuleAlgebra §§1.3, 1.8–1.9.
+Layer 8.4; SchemeAndStackFoundations §0.29; DerivedModuleAlgebra §1.7; Layer 9.1; HabiroCyclotomicCompletions §§4.1, 5.2; Layer 8.3; Layer 8.2a; DGAInfinity Layer 1; EnhancedDerivedSheaves §0.3; Layer 9.2a; Layer 1.8; Layer 9.2; Layer 9.3; Layer 9.4; Layer 5.4; Layer 7.7; DerivedModuleAlgebra §1.10; Layer 9.5; Layer 9.5a; PrismaticCohomologyPartII §3.16; DerivedDeRhamCohomology §§2.1–2.21, 3.4–3.6; CrystallineCohomology §CR.4.6; Layer 9.6; Layer 9.6a; Layer 3.7; Layer 4.6; CrystallineCohomology §CR.2.2; PrismaticCohomology §§0.6, 0.68–0.69; DerivedDeRhamCohomology §§PD.5–PD.6; EnhancedDerivedSheaves §E5:abstract; DerivedModuleAlgebra §0.2. PrismaticCohomology §§0.77, 1.20; PrismaticCohomologyPartII §§5.0, 5.2, 5.13–5.15, 5.18–5.20; AInfCohomology §§AI.1.1–AI.1.6; DerivedModuleAlgebra §§1.3, 1.8–1.9.
 
 ## Layer 10: Smooth q-Witt torsion and completion exports
 
@@ -1366,7 +1394,7 @@ The p-typical carriers and operations, including ghosts, Teichmüller maps, Frob
 
 BordismFormalGroups §F6.5 owns the all-prime arithmetic square for spectra and its consequence for detection by rationalization and prime completions. EnhancedDerivedSheaves Layer E5:spectra-comparison transports it to ℤ-module complexes. Section 1.8 keeps the distinct finite-prime square with localization at a specified positive integer N and its coefficient-algebra compatibility.
 
-HabiroCyclotomicCompletions owns integral cyclotomic ideal and completion theory. HabiroRings and HabiroCohomologyFoundations own Habiro rings, gluing, q-Hodge filtrations and descent; RefinedTraceMethods owns refined traces. Intrinsic q-crystalline cohomology and its geometric comparison belong to PrismaticCohomologyPartII §§5.13, 5.18–5.20. Layer 9 constructs framed algebraic cohomology and exports the functorial smooth algebraic de Rham comparison of §9.7. Geometric q-crystalline cohomology remains with PrismaticCohomologyPartII. Filtered-colimit and reflexive-coequalizer preservation are owned once, by §4.5; §5.4 adds only finite-type and Noetherian conclusions. The unbounded cochain-completion interface is DerivedModuleAlgebra §1.10; the regular-parameter multiplicative Bockstein and the differential-ideal quotient of associative DGAs belong at the end of DGAInfinity Layer 1, which does not state them, so this roadmap states both, with its DGAInfinity supplier contract below. The arbitrary-base finite framed skew product is §8.2a here, obtained from the twisted Koszul product of AInfCohomology §AI.1.7 by a coordinate rescaling; its intrinsic q-crystalline comparison stays with PrismaticCohomologyPartII §5.18 under that section’s stronger hypotheses. The continuous group-cohomology Bocksteins `TauCeti.explicitBockstein1` and `TauCeti.integralBockstein` are already in the pinned library, in `TauCeti/RepresentationTheory/Homological/ContCohomology/Bockstein/Basic.lean` and `Integral.lean`; they do not provide the regular-parameter DGA theorem. Section 9.3 is its framed specialization, with a different carrier and parameter. Section 9.6 is the simultaneous induction milestone; §9.7 exports Wagner Proposition 4.2 for every smooth A-algebra, prime and positive index.
+HabiroCyclotomicCompletions owns integral cyclotomic ideal and completion theory. HabiroRings and HabiroCohomologyFoundations own Habiro rings, gluing, q-Hodge filtrations and descent; RefinedTraceMethods owns refined traces. Intrinsic q-crystalline cohomology and its geometric comparison belong to PrismaticCohomologyPartII §§5.13, 5.18–5.20. Layer 9 constructs framed algebraic cohomology and exports the functorial smooth algebraic de Rham comparison of §9.7. Geometric q-crystalline cohomology remains with PrismaticCohomologyPartII. Filtered-colimit and reflexive-coequalizer preservation are owned once, by §4.5; §5.4 adds only finite-type and Noetherian conclusions. The unbounded cochain-completion interface is DerivedModuleAlgebra §1.10; the regular-parameter multiplicative Bockstein and the differential-ideal quotient of associative DGAs belong at the end of DGAInfinity Layer 1, which does not state them, so this roadmap states both, as §§9.2a and 7.1a above. The arbitrary-base finite framed skew product is §8.2a here, obtained from the twisted Koszul product of AInfCohomology §AI.1.7 by a coordinate rescaling; its intrinsic q-crystalline comparison stays with PrismaticCohomologyPartII §5.18 under that section’s stronger hypotheses. The continuous group-cohomology Bocksteins `TauCeti.explicitBockstein1` and `TauCeti.integralBockstein` are already in the pinned library, in `TauCeti/RepresentationTheory/Homological/ContCohomology/Bockstein/Basic.lean` and `Integral.lean`; they do not provide the regular-parameter DGA theorem. Section 9.3 is its framed specialization, with a different carrier and parameter. Section 9.6 is the simultaneous induction milestone; §9.7 exports Wagner Proposition 4.2 for every smooth A-algebra, prime and positive index.
 
 ## Exact supplier contracts
 
@@ -1383,9 +1411,11 @@ The dependency pin is Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`.
 
 - `Polynomial.cyclotomic_zero` and `Polynomial.cyclotomic_one` in `Mathlib/RingTheory/Polynomial/Cyclotomic/Basic.lean` give Φ_0=1 and Φ_1=q−1. `Polynomial.cyclotomic_mul_prime_eq_pow_of_not_dvd`, `Polynomial.cyclotomic_mul_prime_dvd_eq_pow`, `Polynomial.cyclotomic_expand_eq_cyclotomic_mul` and `Polynomial.cyclotomic_expand_eq_cyclotomic` in `Mathlib/RingTheory/Polynomial/Cyclotomic/Expand.lean` supply the characteristic-p powers and integral prime-expansion identities. The first pair requires a prime p and characteristic p; the second pair works over any commutative ring. The p-divisibility hypothesis selects the appropriate identity. At d=1 the first identity gives Φ_2=q−1 over 𝔽₂ and Φ_3=(q−1)² over 𝔽₃, the polynomial boundary cases in §6.2.
 
+- `RingHom.Etale` in `Mathlib/RingTheory/RingHom/Etale.lean` is the étale predicate on ring maps; `CategoryTheory.IsPushout` in `Mathlib/CategoryTheory/Limits/Shapes/Pullback/IsPullback/Defs.lean`, applied to `CommRingCat.ofHom` in `Mathlib/Algebra/Category/Ring/Basic.lean`, is a pushout square of commutative rings in one universe. `Suggested.lean` states §1.6 with them.
+
 ### From Tau Ceti
 
-The dependency pin is `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. The p-typical comparison respects `WittVector.isAdicComplete_span_p_teichmuller` in `TauCeti/RingTheory/WittVector/Complete.lean`: R is characteristic p and perfect, and is complete at (ϖ). `TauCeti.WittVector.continuous_frobenius` and `TauCeti.WittVector.continuous_frobeniusEquiv_symm` in `TauCeti/RingTheory/WittVector/Frobenius/Basic.lean` require an adic topology at (p,[ϖ]); the inverse also needs perfectness. They supply compatibility with the existing p-typical topology, not the relative coefficient map of Layer 6. No endpoint depends on strengthening these declarations. `TauCeti.kaehlerBasisOfFormallyEtale` and `TauCeti.kaehlerBasisOfFormallyEtale_apply` in `TauCeti/RingTheory/Kaehler/FormallyEtale.lean` transport an S-basis of Ω[S/A] to a T-basis of Ω[T/A] for a commutative scalar tower A→S→T with T formally étale over S. For S=A[T₁,…,T_r], this supplies the coordinate differential basis used in §§8.3 and 9.1. Section 1.10 uses, for a commutative ring R, truncation sets T ⊆ S and n > 0: the restriction ring map `TauCeti.BigWittVector.restrict` : W_S(R) → W_T(R) in `TauCeti/RingTheory/WittVector/Big/Basic.lean`; the Frobenius ring map `TauCeti.BigWittVector.frobenius` : W_S(R) → W_(S/n)(R) and its commutation with restriction, `TauCeti.BigWittVector.frobenius_restrict`, in `TauCeti/RingTheory/WittVector/Big/Frobenius.lean`; the additive Verschiebung `TauCeti.BigWittVector.verschiebung` : W_(S/n)(R) → W_S(R) and its commutation with restriction, `TauCeti.BigWittVector.restrict_verschiebung`, in `TauCeti/RingTheory/WittVector/Big/Verschiebung.lean`. For a prime p it uses the ring isomorphisms `TauCeti.BigWittVector.wittVectorEquiv` of W on the truncation set of powers of p with `WittVector p R` and `TauCeti.BigWittVector.truncatedWittVectorEquiv` of W_Div(p^a)(R) with `TruncatedWittVector p (a+1) R` for a ≥ 0, in `TauCeti/RingTheory/WittVector/Big/PTypical.lean`.
+The dependency pin is `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. The p-typical comparison respects `WittVector.isAdicComplete_span_p_teichmuller` in `TauCeti/RingTheory/WittVector/Complete.lean`: R is characteristic p and perfect, and is complete at (ϖ). `TauCeti.WittVector.continuous_frobenius` and `TauCeti.WittVector.continuous_frobeniusEquiv_symm` in `TauCeti/RingTheory/WittVector/Frobenius/Basic.lean` require an adic topology at (p,[ϖ]); the inverse also needs perfectness. They supply compatibility with the existing p-typical topology, not the relative coefficient map of Layer 6. No endpoint depends on strengthening these declarations. `TauCeti.kaehlerBasisOfFormallyEtale` and `TauCeti.kaehlerBasisOfFormallyEtale_apply` in `TauCeti/RingTheory/Kaehler/FormallyEtale.lean` transport an S-basis of Ω[S/A] to a T-basis of Ω[T/A] for a commutative scalar tower A→S→T with T formally étale over S. For S=A[T₁,…,T_r], this supplies the coordinate differential basis used in §§8.3 and 9.1. Section 1.10 uses, for a commutative ring R, truncation sets T ⊆ S and n > 0: the restriction ring map `TauCeti.BigWittVector.restrict` : W_S(R) → W_T(R) in `TauCeti/RingTheory/WittVector/Big/Basic.lean`; the Frobenius ring map `TauCeti.BigWittVector.frobenius` : W_S(R) → W_(S/n)(R) and its commutation with restriction, `TauCeti.BigWittVector.frobenius_restrict`, in `TauCeti/RingTheory/WittVector/Big/Frobenius.lean`; the additive Verschiebung `TauCeti.BigWittVector.verschiebung` : W_(S/n)(R) → W_S(R) and its commutation with restriction, `TauCeti.BigWittVector.restrict_verschiebung`, in `TauCeti/RingTheory/WittVector/Big/Verschiebung.lean`. For a prime p it uses the ring isomorphisms `TauCeti.BigWittVector.wittVectorEquiv` of W on the truncation set of powers of p with `WittVector p R` and `TauCeti.BigWittVector.truncatedWittVectorEquiv` of W_Div(p^a)(R) with `TruncatedWittVector p (a+1) R` for a ≥ 0, in `TauCeti/RingTheory/WittVector/Big/PTypical.lean`. `Suggested.lean` states §§1.4a and 1.6 on `TauCeti.BigWittVector` with `TauCeti.BigWittVector.map`, `TauCeti.BigWittVector.frobenius` and `TauCeti.BigWittVector.restrict`, on `TauCeti.BigWitt.truncatedPowerSeriesEquiv` in `TauCeti/RingTheory/WittVector/Big/PowerSeries.lean`, and on `PowerSeries.jet` in `TauCeti/RingTheory/PowerSeries/Jet.lean`, which sends a power series to its class modulo X^N.
 
 ### From TauCetiRoadmap.DerivedModuleAlgebra
 
@@ -1399,23 +1429,7 @@ Import §1.10 for unbounded cochain completion, read over ℤ[q] with its parame
 
 ### From TauCetiRoadmap.DGAInfinity
 
-Import Layer 0, Layer 1. Signed graded modules, Koszul braiding, associative nonunital, unital and augmented DG algebras, maps, opposites, tensors, cycles, boundaries and cohomology multiplication. The multiplication conditions of §7.1 specialize these carriers. The two statements below, on these carriers, are this roadmap's own targets, used by §9.3 and §7.2. Both are general DG-algebra results that belong at the end of DGAInfinity Layer 1, which does not state them; DG-category quotients are a different construction.
-
-**Regular-parameter multiplicative Bocksteins.** Stated in this roadmap; its place is at the end of DGAInfinity Layer 1. For an associative cochain B-DGA P over a commutative ring B and a scalar f∈B acting injectively on every term, construct on H*(P/f) the Bockstein β_f[x]=[y] when dx=fy: the connecting map of 0→P/f→P/f²→P/f→0 whose first map is multiplication by f, which is AInfCohomology §AI.1.4's additive Bockstein, its line twists trivialized by f, when fB is an invertible ideal. Prove lift independence, square zero, the signed derivation law β_f(xy)=β_f(x)y+(−1)^|x|xβ_f(y), and naturality under B-DGA maps with the same regular parameter. For g,f acting injectively on every term and f=ag, let F:H*(P/f)→H*(P/g) be reduction and V:H*(P/g)→H*(P/f) multiplication by a; prove Fβ_fV=β_g. F is a graded algebra map and V a graded additive map. (Wagner v5 §4.16, p. 61; §4.23, p. 64.) *Needs:* DGAInfinity Layer 1; AInfCohomology §AI.1.4.
-
-- The source and target of β_f in degree i are H^i(P/f) and H^(i+1)(P/f).
-- Reduction and parameter multiplication compose along chains of divisibilities, compatibly with the displayed Bockstein law.
-- If P is graded commutative and strictly odd alternating, these properties pass to its cohomology and β_f gives its degree-one DGA differential.
-
-The general associative product law follows by lifting cycles and dividing the DG Leibniz identity by the termwise regular scalar; the cited framed application does not impose commutativity on this extension.
-
-**Differential-ideal quotients of associative DGAs.** Stated in this roadmap; its place is at the end of DGAInfinity Layer 1. For an associative cochain B-DGA P over a commutative ring B and a homogeneous two-sided ideal J with d(J)⊆J, construct P/J as an associative B-DGA and its projection P→P/J, and prove it initial among B-DGA maps out of P killing J. For any homogeneous relations construct their least homogeneous two-sided differential ideal, the two-sided ideal generated by the relations and their differentials. (Wagner v5 Proposition 3.12 and Definition 3.13, pp. 40–41.) *Needs:* DGAInfinity Layer 1.
-
-- The quotient differential takes [x] to [dx], and its square and DG Leibniz rule descend.
-- A homogeneous set maps to zero under a DGA map iff its differential ideal does; factorizations through the quotient are unique and compose.
-- Graded commutativity and strict odd alternation descend whenever P has them, including in characteristic two.
-
-The general associative statement uses the intersection of homogeneous two-sided differential ideals and degreewise quotient modules; the cited application is the q-Witt differential ideal.
+Import Layer 0, Layer 1. Signed graded modules, Koszul braiding, associative nonunital, unital and augmented DG algebras, maps, opposites, tensors, cycles, boundaries and cohomology multiplication. The multiplication conditions of §7.1 specialize these carriers. Sections 7.1a and 9.2a above state, on these carriers, the differential-ideal quotient and the regular-parameter multiplicative Bockstein of associative DGAs, used by §§7.2 and 9.3; both are general DG-algebra results that belong at the end of DGAInfinity Layer 1, which does not state them.
 
 ### From TauCetiRoadmap.AInfCohomology
 
