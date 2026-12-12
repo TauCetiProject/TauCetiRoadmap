@@ -628,7 +628,7 @@ Consume the implemented two-factor representation theorems:
 Over ℂ, they give simplicity, existence and uniqueness up to equivalence
 of the finite-dimensional irreducible factors of an actual product
 representation. Existence requires an algebraically closed field and a
-finite-dimensional input; simplicity requires the first factor finite-dimensional.
+finite-dimensional input; simplicity requires an algebraically closed field and the first factor finite-dimensional.
 The equivalence criterion itself requires neither finite groups nor algebraic
 closedness. Do not reprove these by a norm-one or character-count route.
 The conjugacy-class product equivalence is `ConjClasses.prodEquiv` in
@@ -783,9 +783,13 @@ the displayed source formulas alone are not Lean suppliers.
 
 For G_λ, count the entire family of exact-level models at exponents
 μ≤λ inflated along actual surjective reduction maps, including the
-trivial exponent0 model. Prove preservation of irreducibility and
-equivalence under inflation, and that different exact levels cannot be
-equivalent. Then compare the cumulative distinct family count with
+trivial exponent0 model. Consume
+`MonoidHom.isIrreducible_comp_surjective_iff` for preservation/reflection
+of irreducibility and
+`Representation.IntertwiningMap.resLinearEquivOfSurjective` for the
+same-carrier intertwining equivalence under inflation. Prove the
+remaining exact-level consumer: models of different exact levels cannot
+be equivalent. Then compare the cumulative distinct family count with
 Satz5. To interpret class-count differences as numbers of all irreducibles,
 consume the existing irreducible-character basis and complete-family
 suppliers named below, together with the explicit-model comparison.
@@ -846,19 +850,36 @@ the regular-module, central-element or character-spanning proofs here.
 The remaining consumer identifies the chosen SL₂ models with these
 native representations/classes and proves the exact-level partition.
 
-For an actual surjective reduction r:G_λ→G_μ, preimages show that
-linear maps intertwine ρ∘r and σ∘r iff they intertwine ρ and σ.
-The same preimage argument identifies invariant-subspace lattices;
-inflation is fully faithful and preserves and reflects irreducibility on
-the same complex carriers. Kernel containment ker(r)⊆ker(ρ_λ) gives
-a unique same-carrier descended representation, defined by preimages
-and proved independent of their choice. Conjugation by an intertwining
-linear equivalence preserves this factorization predicate.
+For an actual surjective reduction r:G_λ→G_μ, consume
+`Representation.IntertwiningMap.resLinearEquivOfSurjective` and
+`resLinearEquivOfSurjective_apply` from
+`TauCeti/RepresentationTheory/Intertwining.lean`: these identify
+intertwiners of ρ,σ with those of ρ∘r,σ∘r on the same linear maps,
+over a commutative semiring. Consume
+`MonoidHom.resSubrepresentationOrderIso` from
+`TauCeti/RepresentationTheory/Subrepresentation.lean`, with its range
+hypothesis supplied by surjectivity; it identifies invariant-subspace
+lattices and keeps the underlying submodule. Over the field ℂ,
+`MonoidHom.isIrreducible_comp_surjective_iff` preserves and reflects
+irreducibility. The semisimplicity counterpart is
+`MonoidHom.isSemisimpleRepresentation_comp_surjective_iff` in
+`TauCeti/RepresentationTheory/Subrepresentation/Semisimple.lean`.
+
+For ker(r)⊆ker(ρ_λ), supply the corresponding trivial-kernel-action
+instance and consume `Representation.ofSurjective` from
+`TauCeti/RepresentationTheory/Quotient.lean`, with
+`ofSurjective_apply` and `ofSurjective_comp`. These give the descended
+representation on the same carrier and recover ρ_λ by composition;
+uniqueness follows from the application identity and surjectivity.
+The remaining target here proves that conjugation by an intertwining
+linear equivalence preserves this factorization predicate. The least
+factorization exponent, exact-level partition and cross-level
+inequivalence below are consumer targets, not supplied by these APIs.
 
 With compatible reductions and separately defined trivial G₀, each
 irreducible of G_λ has a unique least factorization exponent μ≤λ.
 Prove the disjoint isomorphism-class partition into all exact-μ irreducibles
-inflated to G_λ. Consequently the independent generic count theorem
+inflated to G_λ. Consequently the generic count theorem named above
 makes k_λ−k_(λ−1) the exact-level count. For a specified finite model
 family, prove exact exponents and pairwise inequivalence independently;
 only then use all μ≤λ inflated models and their cumulative count to
@@ -1158,12 +1179,22 @@ finiteness is owned by SubspaceTheorem §8.2.
 Mathlib supplies cyclotomic fields and finite matrices. SubspaceTheorem §8.2
 states nondegenerate affine unit-equation finiteness, with its proof obligation
 retained.
-At the current PR dependency pin
-`f98bd9c3c208db35fc8f57a4d28b8c152fb83008`, TauCeti already supplies
-the named generic CharacterTable completeness, external-tensor and
-SL₂ CRT/reduction theorems in §3.3.2. Consume these rather than duplicate
+The pinned Tau Ceti supplies the named generic CharacterTable
+completeness, external-tensor, SL₂ CRT/reduction and surjective
+inflation/descent theorems of §3.3.2. Consume these rather than duplicate
 their proofs; the explicit model/same-carrier, finite-product iteration,
 kernel/exact-level and raw classification adapters retain their ownership.
+MetaplecticAutomorphicForms §4.7 owns the quadratic-phase and Fourier
+operators on ℂ[D] for an even lattice's discriminant module, as an
+Mp₂(ℤ) representation obtained from its adelic construction. Its ω_L
+has T-phase exp(−2πiq), while the conjugate ρ_L has exp(2πiq);
+the Fourier operator also retains the specified Weil phase. This
+roadmap owns the finite-group SL₂(ℤ/p^λ) presentation on the selected
+quadratic modules, Nobs's linearity criterion and exact-level statements;
+the metaplectic construction supplies neither finite-level factorization
+nor that criterion. A comparison on a discriminant module requires the
+same quadratic/bilinear normalization and an explicit T-phase sign
+adapter; it is not inferred from the two operator names.
 This roadmap owns
 numerical admissibility, raw equivalence, linear lifts and numerical
 classification reductions under their stated hypotheses. BraidedFusionAndModularData
