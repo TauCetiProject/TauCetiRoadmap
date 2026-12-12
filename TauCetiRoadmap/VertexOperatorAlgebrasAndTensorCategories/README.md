@@ -291,6 +291,18 @@ lower-truncated generalized modules are modules, and convergence/extension
 inputs for intertwiner products and iterates. The four-block formula alone
 does not give an unconditional VOA extension.
 
+
+The associativity source denoted [H2] in Huang is q-alg/9505019,
+Theorems 16.2–16.3 (manuscript pp.43–51), under rationality, real-graded
+irreducibles, the finitely generated lower-truncated generalized-module
+condition, and convergence and extension for products or iterates.
+The Virasoro source [H3] is q-alg/9505020, Theorem 3.5, Proposition 3.7
+and Theorem 3.8 (manuscript pp.17–19). Selected reproduced OCR proof
+text was read, not a newly verified PDF/journal-page dictionary. H3 §7
+pp.31–32 presents only the m=2 finite-generation proof; the full §6
+convergence chain, 48-factor comparison and external FHL/FLM inputs
+remain separate obligations. These locators refine the existing inputs.
+
 The full twisted module has ground weight 3/2, and the chosen lift of θ
 multiplies a vector with k oscillators by (−1)^(k+1). Hence T⁺ is integrally
 graded with lowest weight 2. The full four-sector A/B fields use the branch
@@ -412,6 +424,74 @@ identities, weight/log-degree laws, pre/postcomposition, and the linear
 vacuum-coefficient equivalence with actual all-mode Hom. Local log-degree
 bounds use finite generalized pieces, not a uniform exponent on the whole module.
 Ordinary intertwiners embed as log-degree-zero operators; prove this comparison.
+
+
+**Exact branch and restricted-dual transformations.** Refine 1.6 on its
+actual ordinary/generalized modules and full coefficient families; these
+are formal transformations, not tensor-product or convergence assertions.
+For a specified complex ζ, substitute xᵃ by exp(aζ)xᵃ and log x by
+log x+ζ in Y(w₁,exp(ζ)x)w₂. This depends on ζ, not merely exp(ζ).
+For r∈ℤ put ζ_r=(2r+1)πi and construct
+
+`Ω_r(Y)(w₂,x)w₁=exp(xL₃(−1))Y(w₁,exp(ζ_r)x)w₂`.
+
+Prove Ω_r gives a linear equivalence I(W₁,W₂;W₃)≃I(W₂,W₁;W₃)
+with inverse Ω_(−r−1), preserving full Jacobi, derivative, and the
+Möbius bracket/auxiliary grading when applicable. In the ordinary
+mode convention of 1.6a its coefficient at m is
+
+`Σ_(j≥0) (L₃(−1)^j/j!) exp(−(m+j+1)ζ_r)Y_(m+j)(w₁,w₂)`.
+
+Prove this sum is finite from per-input integer-translate truncation;
+L₃(−1) need not be locally nilpotent. In the logarithmic case also
+transport the finite binomial log shift, using truncation uniform in
+log degree. Prove the general double-skew law
+Ω_sΩ_r(Y)=Y(·,exp(2πi(r+s+1))x), retaining that specified branch;
+it is not generally the identity. Ordinary log-zero does not imply
+integral exponents.
+
+For the strongly graded, grading-compatible setting of 1.3 and 1.6,
+with finite generalized-weight pieces and the stated weight lower
+truncation (trivial auxiliary grading in the ordinary specialization),
+construct A_r(Y):I(W₁,W₂;W₃)→I(W₁,W₃′;W₂′) through the actual
+restricted-dual pairing:
+
+`⟨A_r(Y)(w₁,x)w₃′,w₂⟩=⟨w₃′,Y(exp(xL₁(1))exp(ζ_r L₁(0))x^(−2L₁(0))w₁,x⁻¹)w₂⟩`.
+
+At x⁻¹ substitute log x by −log x. Prove each coefficient belongs
+to the restricted dual and has a finite log polynomial, independently
+of the evaluation vector w₂, using the finite weight piece and lower
+truncation. Preserve full Jacobi, derivative, Möbius brackets and
+grading compatibility. With 1.3's actual bidual isomorphisms, prove
+A_(−r−1)A_r=Id and A_sA_r(Y)(w₁,x)=
+Y(exp(2πi(r+s+1)L₁(0))w₁,x); the latter retains generalized
+Jordan parts. These transformations require no C₂-cofiniteness,
+rationality or already constructed braided tensor category.
+
+For 0.3e, regard its actual U-module field Y_T as I(U,T⁺;T⁺).
+Identify the skew block with Ω₀(Y_T). To identify the adjoint block,
+supply actual all-mode isomorphisms ι_T:T⁺≃(T⁺)′ and
+ι_U:U≃U′ from the specified nondegenerate bilinear pairings,
+with evaluation conventions ι_T(s)(v)=⟨v,s⟩_T and
+ι_U(v)(u)=⟨u,v⟩_U. Prove B=ι_U⁻¹ A_(−1)(Ω₀(Y_T))(·,x)ι_T
+by transporting the L(−1)/L(1) adjoint relation and the exact branch.
+The resulting pairing is the one in Huang p.10: pair
+Y_T(u,−x⁻¹)exp(xL(1))(−x²)^(−L(0))t against
+exp(x⁻¹L(1))s. The last exponential acts on the second input s.
+Retain the full twisted-sector branch before the integer-graded
+T⁺ restriction. This conditional comparison neither supplies the
+pairing/module isomorphisms nor proves a nonzero chosen normalization,
+four-block locality/Jacobi, simplicity or an analytic trace identity.
+
+*Source/Needs:* HLZ II, 1012.4196v2 (11 May 2012), equations
+(3.76)–(3.88), Propositions 3.44 and 3.46 and Remarks 3.45/3.47,
+printed/PDF pp.27–37. The complete selected proofs were read in the
+existing pinned text; no new PDF download or whole-paper proof audit
+is claimed. The source explicitly supplies the logarithmic extensions
+of the FHL ordinary transformations. Reuse 1.3/1.3a–b restricted
+duals, 1.6a–b full fields/coefficients, and the formal exponential,
+branch and finite-support dictionaries; 0.3e owns its actual A/B
+normalization consumer. These connecting/native proofs remain targets.
 
 1.6a On the canonical conformal vertex algebra V of 0.1 and ordinary modules A,B,C of 1.2, construct the linear space I(A,B;C) of full FHL intertwining operators. Its coefficients are complex-bilinear maps Y_n(a,b), n∈ℂ, with convention Y_n(a,b) z^(-n-1). Require per-input/per-exponent-coset integer-translate truncation, the L(−1) derivative equation and the complete all-state coefficient Jacobi identity. Prove finite support of each Jacobi sum from the applicable module and intertwiner truncation, before using finite-sum transport. For homogeneous inputs of weights α,β, derive that Y_n(a,b) has weight α+β−n−1. A single exponent coset or a uniform real-part cutoff is not an added defining axiom.
 
