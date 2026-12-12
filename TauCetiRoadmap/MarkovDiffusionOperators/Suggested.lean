@@ -2,6 +2,8 @@ module
 
 import Mathlib
 import TauCeti.Analysis.Calculus.Morse.Linearization
+import TauCeti.Analysis.Convex.LogConcave
+import TauCeti.Probability.Concentration.Poincare.LogSobolev
 import TauCeti.Probability.Quantile
 
 /-!
@@ -18,7 +20,9 @@ Stated here:
 * Layer 4: the iterated carré du champ, its integrated identity, the curvature-dimension condition
   `CD(ρ, n)` on the test algebra and its integrated form;
 * Layer 9: the Poincaré and logarithmic Sobolev inequalities with constant `1/ρ` of a Gibbs measure
-  with `∇²V ≥ ρ > 0`, on compactly supported smooth functions;
+  with `∇²V ≥ ρ > 0`, on compactly supported smooth functions (§9.1); the reduction of Tau Ceti's
+  `LogSobolevInequality` to compactly supported smooth functions, and the two inequalities with
+  constant `1/ρ` for a probability measure `h · N(0, ρ⁻¹ I)` with `h` log-concave (§9.2);
 * Layer 10: the Bobkov inequality of a triple implies its logarithmic Sobolev inequality, and the
   Bobkov inequality and the Gaussian isoperimetric inequalities of uniformly convex Gibbs measures;
 * Layer 11: the Brascamp–Lieb inequality for Gibbs measures with positive-definite Hessian, and
@@ -229,6 +233,37 @@ theorem gibbs_logSobolev (V : EuclideanSpace ℝ (Fin d) → ℝ) (hV : ContDiff
     ∫ x, f x ^ 2 * Real.log (f x ^ 2) ∂gibbsMeasure V -
         (∫ x, f x ^ 2 ∂gibbsMeasure V) * Real.log (∫ x, f x ^ 2 ∂gibbsMeasure V) ≤
       2 * (1 / ρ) * ∫ x, ‖fderiv ℝ f x‖ ^ 2 ∂gibbsMeasure V := by
+  sorry
+
+/-- §9.2: for a probability measure, Tau Ceti's logarithmic Sobolev inequality follows from its
+restriction to compactly supported smooth functions, the analogue of
+`MeasureTheory.Measure.poincareInequality_iff_forall_hasCompactSupport`. -/
+theorem logSobolevInequality_iff_forall_hasCompactSupport
+    {μ : Measure (EuclideanSpace ℝ (Fin d))} [IsProbabilityMeasure μ] {C : ℝ} :
+    μ.LogSobolevInequality C ↔
+      ∀ f : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ (⊤ : ℕ∞) f → HasCompactSupport f →
+        μ.entropy (fun x => f x ^ 2) ≤ 2 * C * ∫ x, ‖fderiv ℝ f x‖ ^ 2 ∂μ := by
+  sorry
+
+/-- §9.2: the Poincaré inequality with constant `1/ρ` for a probability measure `h · γ_ρ`, where
+`γ_ρ = N(0, ρ⁻¹ I)` is the image of `stdGaussian` under `x ↦ ρ^{-1/2} x` and `h` is log-concave,
+possibly vanishing or singular. -/
+theorem logConcave_mul_gaussian_poincare {ρ : ℝ} (hρ : 0 < ρ)
+    {h : EuclideanSpace ℝ (Fin d) → ℝ≥0∞} (hm : Measurable h) (hh : TauCeti.LogConcave h)
+    (hP : IsProbabilityMeasure
+      (((ProbabilityTheory.stdGaussian _).map fun x => (√ρ)⁻¹ • x).withDensity h)) :
+    (((ProbabilityTheory.stdGaussian _).map fun x => (√ρ)⁻¹ • x).withDensity h).PoincareInequality
+      (1 / ρ) := by
+  sorry
+
+/-- §9.2: the logarithmic Sobolev inequality with constant `1/ρ` for a probability measure
+`h · γ_ρ`, `h` log-concave, as in `logConcave_mul_gaussian_poincare`. -/
+theorem logConcave_mul_gaussian_logSobolev {ρ : ℝ} (hρ : 0 < ρ)
+    {h : EuclideanSpace ℝ (Fin d) → ℝ≥0∞} (hm : Measurable h) (hh : TauCeti.LogConcave h)
+    (hP : IsProbabilityMeasure
+      (((ProbabilityTheory.stdGaussian _).map fun x => (√ρ)⁻¹ • x).withDensity h)) :
+    (((ProbabilityTheory.stdGaussian _).map fun x => (√ρ)⁻¹ • x).withDensity h).LogSobolevInequality
+      (1 / ρ) := by
   sorry
 
 /-- Functional Bobkov inequality for a uniformly convex Gibbs measure (BGL Cor. 8.5.4 on the
