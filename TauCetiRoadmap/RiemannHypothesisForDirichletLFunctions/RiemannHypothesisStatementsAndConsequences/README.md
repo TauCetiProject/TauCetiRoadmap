@@ -1615,7 +1615,7 @@ dictionary); LFunctions Layer 0 `EqOffZero`, `ofSeries`, with Tau Ceti
 `TauCeti.LFunctions.PrimitiveRayClassCharacter.of_induced` (the primitive source does not depend
 on the presentation); LFunctions Layer 8 (the comparison cards); GlobalNumberFields, in the namespace
 `TauCeti.GlobalNumberFields`:
-`ratModulus`, `ratFiniteModulus`, `ratDirichletEquiv`, `ratDirichletEquiv_absNorm`,
+`ratModulus`, `Modulus.spanNat`, `ratDirichletEquiv`, `ratDirichletEquiv_absNorm`,
 `ratDirichletEquiv_induced`, `ratModulus_dvd_ratModulus_iff`,
 `RayClassCharacter.conductor_finitePart_eq_span`,
 `RayClassCharacter.conductor_infinitePart_eq_empty_iff_even`; Mathlib
@@ -1626,7 +1626,7 @@ on the presentation); LFunctions Layer 8 (the comparison cards); GlobalNumberFie
 
 - The image of `χ₋₄` under *toPrimitiveRayClassCharacter* has conductor `ratModulus 4`, the real
   place included, and its card is the comparison card of the `χ₄` Check of LFunctions Layer 8; that
-  of the even quadratic character modulo `5` has conductor `ratFiniteModulus 5`, without it. A map
+  of the even quadratic character modulo `5` has conductor `Modulus.spanNat ℚ 5`, without it. A map
   that kept the modulus `(5)·∞` of `ratDirichletEquiv` would record a real place and the gamma shift
   of an odd character.
 - For the quartic character modulo `5` with `χ(2) = i`, the ideal `(2)` has value `i`; a map through
@@ -1646,7 +1646,7 @@ on the presentation); LFunctions Layer 8 (the comparison cards); GlobalNumberFie
 ### Examples
 
 - The image of `χ₋₄` has conductor `ratModulus 4`, the real place included, and that of the even
-  quadratic character modulo `5` has conductor `ratFiniteModulus 5`, without it (11.1).
+  quadratic character modulo `5` has conductor `Modulus.spanNat ℚ 5`, without it (11.1).
 - At conductor one, `completedRiemannZeta 1 = (γ − log 4π)/2 ≈ −0.9769`, while the completed
   function of the card of the trivial character of `ℚ`, a normal form with a pole at `1`, is `0`
   there; the comparison at conductor one is the normalized one (11.1).
@@ -1655,7 +1655,7 @@ on the presentation); LFunctions Layer 8 (the comparison cards); GlobalNumberFie
 
 Layer 10 (10.3); AnalyticNumberTheoryPartI §0.30; LFunctions Layers 0, 3, 4, 5 and 8;
 GlobalNumberFields (`ratModulus`,
-`ratFiniteModulus`, `ratDirichletEquiv` and its lemmas); Tau Ceti
+`Modulus.spanNat`, `ratDirichletEquiv` and its lemmas); Tau Ceti
 `TauCeti.LFunctions.PrimitiveRayClassCharacter.of_induced`; Mathlib `toMeromorphicNFOn`,
 `completedRiemannZeta_one`.
 
@@ -1882,7 +1882,7 @@ coefficients `TauCeti.normCoeff` (8.4a, 8.4b). §§5.2, 6.1–6.2 and 10.1–10.
 ### From TauCetiRoadmap.GlobalNumberFields
 
 `RayClassCharacter.induced` and `RayClassCharacter.conductor_dvd_iff`
-(8.8a); `TauCeti.GlobalNumberFields.ratModulus`, `TauCeti.GlobalNumberFields.ratFiniteModulus`,
+(8.8a); `TauCeti.GlobalNumberFields.ratModulus`, `TauCeti.GlobalNumberFields.Modulus.spanNat`,
 `TauCeti.GlobalNumberFields.ratModulus_dvd_ratModulus_iff`,
 `TauCeti.GlobalNumberFields.ratDirichletEquiv`,
 `TauCeti.GlobalNumberFields.ratDirichletEquiv_absNorm`,
