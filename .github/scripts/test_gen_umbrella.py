@@ -216,6 +216,102 @@ A layer without sections.
     return family
 
 
+def followed_family(route_needs: str = "Mathlib groups", other_needs: str = "Alpha §1.2") -> dict:
+    """A root family whose two roadmaps end with a layer titled `COMPARISON`: FamRoute's Layer 2 (line 13),
+    whose 2.1 needs the route's 1.1, FamOther's §3.1 and Zeta §1.1 (line 17), 2.2 needs 2.1 (line 21), 2.3
+    needs Gamma §3.2, and 2.4 has no *Needs:* line, the layer's Dependencies subsection citing Beta A5.3;
+    FamOther's Layer 3 (line 9), whose 3.1 needs Gamma §2.1 and 3.2 Gamma §3.3. `route_needs` ends the
+    *Needs:* line of the route's 1.2 (line 11), `other_needs` is that of FamOther.1.1 (line 7)."""
+    route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.2.
+
+### 1.2 Uses the base
+
+*Needs:* 1.1; {route_needs}.
+
+## Layer 2: {COMPARISON}
+
+### 2.1 The standard objects
+
+*Needs:* 1.1; FamOther §3.1; Zeta §1.1.
+
+### 2.2 Built on them
+
+*Needs:* 2.1.
+
+### 2.3 Needed by nothing of the route
+
+*Needs:* Gamma §3.2.
+
+### 2.4 Without a line of needs
+
+The comparison map, stated in one piece.
+
+### Dependencies
+
+Beta A5.3.
+"""
+    other = f"""# Roadmap: other
+
+## Layer 1: the other route
+
+### 1.1 Cites the route
+
+*Needs:* {other_needs}.
+
+## Layer 3: {COMPARISON}
+
+### 3.1 The other standard objects
+
+*Needs:* Gamma §2.1.
+
+### 3.2 Needed by nothing
+
+*Needs:* Gamma §3.3.
+"""
+    return {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n- [Other](FamOther/README.md)\n",
+            "Fam/FamRoute": route, "Fam/FamOther": other,
+            "Zeta": "# Roadmap: zeta\n\n### 1.1 Needed only by a comparison\n", **SUPPLIERS}
+
+
+def route_family(route: str, **more) -> dict:
+    """A root family of the one roadmap FamRoute, whose README is `route`, with the suppliers Alpha, Beta and
+    Gamma, each of the one section 1.1; `more` adds or replaces READMEs."""
+    return {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n", "Fam/FamRoute": route,
+            **{name: f"# Roadmap: {name.lower()}\n\n### 1.1 {name} base\n" for name in ("Alpha", "Beta", "Gamma")},
+            **more}
+
+
+def gap_route(under_one: str, under_two: str) -> str:
+    """A route whose Layer 1 (line 3) holds 1.1, which needs §2.1, and whose excluded Layers 2 (line 9) and 3 hold
+    2.1 and 3.1; `under_one` and `under_two` stand right under the headings of Layers 1 and 2."""
+    return f"""# Roadmap: route
+
+## Layer 1: the route
+{under_one}
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §2.1.
+
+## Layer 2: {COMPARISON}
+{under_two}
+### 2.1 First
+
+*Needs:* Alpha §1.1.
+
+## Layer 3: {COMPARISON}
+
+### 3.1 Third
+
+*Needs:* Beta §1.1.
+"""
+
+
 def lettered_family(local: str, other: str) -> dict:
     """A root family whose roadmap FamRoute has the lettered layers A, PD and ALS.F and the numeric
     layer 8 titled `COMPARISON`, between them the lettered layers B and C of the route, and last the
@@ -415,7 +511,9 @@ def form_cue_pairs() -> list[dict]:
     return pairs
 
 
-ERROR_LINE = re.compile(r"^error: umbrellas/GRH\.toml: \S+: (\S+) needs .*, in FamRoute Layer (\S+) \(", re.M)
+# a line of `--stats` for a need of a unit of an excluded layer of FamRoute, which the goal follows: (the unit
+# that needs, the layer)
+FOLLOWED_LINE = re.compile(r"^    followed: \S+: (\S+) needs .*, in FamRoute Layer (\S+) \(", re.M)
 
 
 # --- statements composed from parts, read against what they mean ------------------------------------
@@ -506,7 +604,8 @@ def compose_layers(kind: str, ident: str) -> list[tuple[str, bool]]:
 
 def compose_meaning(home: str, members: list, cue: str) -> tuple[set, set]:
     """What the statement means: the sections it needs, as (roadmap, id), and the excluded layers of
-    FamRoute it names; under a cue, which governs the whole statement, nothing. A gloss names nothing,
+    FamRoute it names, whose sections it needs as well (a need of an excluded layer is followed, a
+    lettered one's too); under a cue, which governs the whole statement, nothing. A gloss names nothing,
     except one that opens with an id right after a name (`Layer 3 of Alpha (§3.1, the gloss)`), the
     citation `Name (§§1.9, 2.49)` of that roadmap."""
     needs, excluded = set(), set()
@@ -523,6 +622,7 @@ def compose_meaning(home: str, members: list, cue: str) -> tuple[set, set]:
         for layer, unit in named:
             if roadmap == "FamRoute" and layer in RANGE_EXCLUDED:
                 excluded.add(layer)
+                needs.add((roadmap, f"{layer}.1"))
             elif unit:
                 needs.add((roadmap, f"{layer}.1"))
     return needs, excluded
@@ -739,8 +839,8 @@ NET_REPORT = re.compile(r"Fam/(\w+)/README\.md:(\d+): names FamRoute (?:Layer ([
 
 
 def compose_read(root: pathlib.Path, cases: list[dict], generator: types.ModuleType) -> dict:
-    """What the generator, in process, reads for each case of the tree: citer -> (needs, excluded layers it
-    reports, excluded layers the net reports, excluded layers set aside by a cue)."""
+    """What the generator, in process, reads for each case of the tree: citer -> (needs, excluded layers whose
+    needs it follows, excluded layers the net reports, excluded layers set aside by a cue)."""
     tree = generator.Tree(root)
     path = root / "umbrellas" / "GRH.toml"
     goal = generator.Goal(tree, path, generator.load_config(path))
@@ -848,7 +948,8 @@ def _route_with(body: str) -> str:
 # Sentences that name a unit outside the goal in a form the reader did not read, labelled by the class of
 # form they were found in (F1, F2, F5–F13, F16, F20), over `adversarial_family`:
 # (finding, where, the *Needs:* text or a family, the excluded layer of FamRoute it names). "local" is
-# FamRoute's B.2, "other" FamOther's 1.1. Each must exit 1 naming that layer, through the reader or the net.
+# FamRoute's B.2, "other" FamOther's 1.1. Each must name that layer: the reader as a need it follows, which
+# `--stats` lists, or the net as an error.
 BYPASS_FINDINGS = [
     *[("F1", "local", s, "8") for s in ("the resolvent (1-T) of Layer 8.", "the two-dimensional case (2-D), Layer 8.",
                                         "the explicit formula (§9.1, GRH) and Layer 8.")],
@@ -927,7 +1028,7 @@ NET_UNREAD_BOUNDS = collections.defaultdict(lambda: (0, 0), {
     "plural list continued in a parenthesis": (22, 0), "unnamed member after a distractor": (17, 313),
     "citation continued in a parenthesis": (8, 0), "parenthesis in a parenthesis": (2, 0)})
 # Sentences over `adversarial_family`, read in process: (where, the *Needs:* text, the excluded layer of FamRoute
-# the reader or the net must report, or None for none). Each occurrence counts on its own: one the reader reads
+# the reader must follow or the net report, or None for none). Each occurrence counts on its own: one the reader reads
 # (or sets aside) does not stand for another it does not (`find_unread`); the net reads the text as it shows
 # (emphasis, code font and links left out, signs in any case); a label that opens its line opens a statement.
 NET_OCCURRENCES = [
@@ -979,12 +1080,12 @@ BYPASS_UNREPORTED = {
 }
 
 
-def excluded_error(citer: str, ref: str, layer: str) -> str:
-    """The error for a need of `ref` on the *Needs:* line of the unit `citer` of `lettered_family`,
-    `ref` lying in FamRoute's layer `layer`."""
+def followed_need(citer: str, ref: str, layer: str) -> str:
+    """The line of `--stats` for a need of `ref` on the *Needs:* line of the unit `citer` of `lettered_family`,
+    `ref` lying in FamRoute's layer `layer`, which the goal follows."""
     where = "FamRoute/README.md:19: FamRoute.B.2" if citer == "local" else "FamOther/README.md:7: FamOther.1.1"
-    return (f"{where} needs FamRoute {ref}{' (*Needs:*)' if citer == 'local' else ''}, in FamRoute Layer {layer} "
-            f"({COMPARISON}), which `exclude_layers` sets outside the goal")
+    return (f"    followed: TauCetiRoadmap/Fam/{where} needs FamRoute {ref}"
+            f"{' (*Needs:*)' if citer == 'local' else ''}, in FamRoute Layer {layer} ({COMPARISON})\n")
 
 
 class GenUmbrellaTest(unittest.TestCase):
@@ -1957,15 +2058,33 @@ A table of the layer's internal needs.
         text = (root / "umbrellas" / "GRH.toml").read_text(encoding="utf-8")
         umbrella = tomllib.loads(text)
         assert umbrella["exclude_layers"] == [COMPARISON], umbrella       # written by hand, kept
-        # the header names the invocation that keeps to the items, and says that `--roadmap-only`
-        # alone still takes the excluded layers of the root
+        # the header says what `--roadmap-only` alone does, names the target list alone, which keeps new
+        # authoring to the items, and with the umbrella, and says what the umbrella adds; it says that
+        # `--roadmap-only` alone still takes the excluded layers of the root, and that finishing the list
+        # establishes the goal but need not complete every roadmap of the members
+        assert "With `--roadmap-only GRH` alone the worker authors in a member it draws, preferring the targets of " \
+               "its `sections`." in comment_text(text), text
+        assert "#   tauceti work --roadmap-targets umbrellas/GRH-targets.md" in text.splitlines(), text
         assert INVOCATION in text.splitlines(), text
+        assert "The target list alone keeps new authoring to its items: a round takes an open item of the list " \
+               "whose needs are done, and when the list offers none, it authors nothing:" in comment_text(text), text
+        assert "Adding `--roadmap-only GRH` takes the items only from the members that exist as roadmap areas, " \
+               "scopes the maintenance of open pull requests to the members, as `--roadmap-only` does to an area, " \
+               "and names the umbrella and its description in the agent's prompt:" in comment_text(text), text
+        assert "Finishing the target list establishes the goal. It need not complete every roadmap of the members: " \
+               "a unit of a member that the goal does not need, such as one of a layer that `exclude_layers` sets " \
+               "outside the goal, is no item of the list." in comment_text(text), text
+        assert "A layer under TauCetiRoadmap/Fam/ whose heading's title is one of `exclude_layers` is outside the " \
+               "goal with every unit in it that the goal does not need, and what those need is not followed; a unit " \
+               "of such a layer that a unit of the goal needs is in the goal, with what it needs." \
+               in comment_text(text), text
         assert "with `--roadmap-only` alone all of it is in scope, the layers that `exclude_layers` sets " \
-               "outside the goal included, though their units are no items of the target list." \
+               "outside the goal included, though of their units only those the goal needs are items of the " \
+               "target list." \
                in comment_text(text), text
         code, output = self.run_script("--stats", root=root)
-        assert "layers outside the goal (exclude_layers): 3 in 1 roadmaps, standing for 4 items; needs of them " \
-               "from the goal, not followed (errors): 0" in output, output
+        assert "layers outside the goal (exclude_layers): 3 in 1 roadmaps, standing for 4 items, of which 0 are in " \
+               "the goal because the goal needs them; needs of them from the goal, followed: 0" in output, output
 
     def test_what_an_excluded_layer_needs_is_not_followed(self) -> None:
         root = self.excluding_tree("unfollowed")
@@ -1983,30 +2102,947 @@ A table of the layer's internal needs.
         for slug in ("Alpha.1.2", "Gamma.1.1", "Gamma.2.1"):
             assert slug in items, (slug, sorted(items))
 
-    def test_a_need_of_an_excluded_unit_is_reported(self) -> None:
+    def test_a_need_of_an_excluded_unit_is_followed(self) -> None:
+        # a need of a unit of an excluded layer, by its id or by the layer, is followed: the unit is an item
+        # of the goal, what it needs is followed (Zeta, Gamma §3.2, Delta, and §3.1 of its own layer), `--fix`
+        # and the check pass, and `--stats` lists each such need; Layer 5, which nothing needs, stays outside
         root = self.excluding_tree("needs-excluded", route_needs="3.1",
                                    other="FamRoute §3.2; FamRoute Layer 4; Alpha §1.2")
         code, output = self.run_script("--fix", root=root)
-        # the files are written all the same, without those needs, and `--fix` fails, so that the daily
-        # sync, which stops at a failing command, commits nothing
-        assert code == 1 and "error: the files are written without 3 need(s)" in output, output
+        assert code == 0 and "error" not in output, output
         items = self.items_of(root)
-        assert items["FamRoute.1.2"]["needs"] == ["FamRoute.1.1"], items["FamRoute.1.2"]
-        assert items["FamOther.1.1"]["needs"] == ["Alpha.1.2"], items["FamOther.1.1"]
-        assert not [s for s in items if s.startswith(("FamRoute.3", "FamRoute.4", "Zeta."))], sorted(items)
+        assert items["FamRoute.1.2"]["needs"] == ["FamRoute.1.1", "FamRoute.3.1"], items["FamRoute.1.2"]
+        assert items["FamOther.1.1"]["needs"] == ["Alpha.1.2", "FamRoute.3.2", "FamRoute.4.1"], items["FamOther.1.1"]
+        assert items["FamRoute.3.1"]["needs"] == ["Alpha.Layer5", "Zeta.1.1", "FamRoute.1.1"], items["FamRoute.3.1"]
+        assert items["FamRoute.3.2"]["needs"] == ["Gamma.3.2", "FamRoute.3.1"], items["FamRoute.3.2"]
+        assert items["FamRoute.3.2"]["serves"] == "FamOther", items["FamRoute.3.2"]
+        assert items["FamRoute.4.1"]["needs"] == ["Delta.1.1"], items["FamRoute.4.1"]
+        assert "FamRoute.Layer5" not in items, sorted(items)
+        umbrella = tomllib.loads((root / "umbrellas" / "GRH.toml").read_text(encoding="utf-8"))
+        assert "Zeta" in [a["name"] for a in umbrella["area"]], umbrella["area"]
         expected = [
-            "FamRoute/README.md:13: FamRoute.1.2 needs FamRoute §3.1 (*Needs:*), in FamRoute Layer 3 "
-            f"({COMPARISON}), which `exclude_layers` sets outside the goal",
-            "FamOther/README.md:5: FamOther.1.1 needs FamRoute §3.2, in FamRoute Layer 3",
-            f"FamOther/README.md:5: FamOther.1.1 needs FamRoute Layer 4, in FamRoute Layer 4 ({COMPARISON})",
+            f"FamRoute/README.md:13: FamRoute.1.2 needs FamRoute §3.1 (*Needs:*), in FamRoute Layer 3 ({COMPARISON})\n",
+            f"FamOther/README.md:5: FamOther.1.1 needs FamRoute §3.2, in FamRoute Layer 3 ({COMPARISON})\n",
+            f"FamOther/README.md:5: FamOther.1.1 needs FamRoute Layer 4, in FamRoute Layer 4 ({COMPARISON})\n",
+            f"FamRoute/README.md:29: FamRoute.3.2 needs FamRoute §3.1 (*Needs:*), in FamRoute Layer 3 ({COMPARISON})\n",
         ]
-        for line in expected:
-            assert line in output, (line, output)
-        code, output = self.run_script(root=root)              # the check fails, though in sync
-        assert code == 1 and "out of sync" not in output, output
-        assert "sets outside the goal:" in output and all(line in output for line in expected), output
+        code, output = self.run_script(root=root)
+        assert code == 0 and "Umbrellas in sync" in output, output
+        assert not any(line.strip() in output for line in expected), output
         code, output = self.run_script("--stats", root=root)
-        assert "needs of them from the goal, not followed (errors): 3" in output, output
+        assert "standing for 4 items, of which 3 are in the goal because the goal needs them; needs of them from " \
+               "the goal, followed: 4\n" in output, output
+        for line in expected:
+            assert "    followed: TauCetiRoadmap/Fam/" + line in output, (line, output)
+        # an excluded layer without sections, named, is an item of the goal that needs what its lines name
+        root = self.excluding_tree("needs-excluded-layer", other="FamRoute Layer 5")
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        items = self.items_of(root)
+        assert items["FamOther.1.1"]["needs"] == ["FamRoute.Layer5"], items["FamOther.1.1"]
+        assert items["FamRoute.Layer5"]["needs"] == ["Gamma.3.3"], items["FamRoute.Layer5"]
+
+    def followed_tree(self, name: str, umbrella: str = EXCLUDING, **needs) -> pathlib.Path:
+        root = self.root / name
+        self.tree(root, followed_family(**needs), umbrella)
+        return root
+
+    def test_a_needed_unit_of_an_excluded_layer_is_an_item_of_the_goal(self) -> None:
+        # FamOther.1.1 needs FamRoute §2.3: 2.3 is an item of the goal, in the root's area, serving FamOther,
+        # with what it needs (Gamma §3.2), and `--fix` and the check pass; the other units of both comparison
+        # layers, which nothing needs, stay outside, and so does what only they need
+        root = self.followed_tree("followed", other_needs="Alpha §1.2; FamRoute §2.3")
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        items = self.items_of(root)
+        assert items["FamOther.1.1"]["needs"] == ["Alpha.1.2", "FamRoute.2.3"], items["FamOther.1.1"]
+        assert (items["FamRoute.2.3"]["area"], items["FamRoute.2.3"]["serves"], items["FamRoute.2.3"]["needs"]) == \
+            ("Fam", "FamOther", ["Gamma.3.2"]), items["FamRoute.2.3"]
+        assert "Gamma.3.2" in items, sorted(items)
+        outside = ("FamRoute.2.1", "FamRoute.2.2", "FamRoute.2.4", "FamOther.3.1", "FamOther.3.2", "Zeta.1.1",
+                   "Gamma.2.1", "Gamma.3.3", "Beta.A5.3")
+        assert not [s for s in outside if s in items], sorted(items)
+        umbrella = tomllib.loads((root / "umbrellas" / "GRH.toml").read_text(encoding="utf-8"))
+        assert [a["name"] for a in umbrella["area"]] == ["Fam", "Alpha", "Gamma"], umbrella["area"]
+        code, output = self.run_script(root=root)
+        assert code == 0 and "Umbrellas in sync" in output, output
+
+    def test_a_followed_unit_brings_in_what_it_needs(self) -> None:
+        # the route's 1.2 needs §2.1, which needs FamOther's §3.1, a unit of another excluded layer, and Zeta
+        # §1.1: all three join the goal, and so does what §3.1 needs (Gamma §2.1); 2.2, 2.3, 2.4 and 3.2,
+        # which nothing needs, stay outside, with what only they need
+        root = self.followed_tree("chain", route_needs="§2.1")
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        items = self.items_of(root)
+        assert items["FamRoute.1.2"]["needs"] == ["FamRoute.1.1", "FamRoute.2.1"], items["FamRoute.1.2"]
+        assert items["FamRoute.2.1"]["needs"] == ["Zeta.1.1", "FamOther.3.1", "FamRoute.1.1"], items["FamRoute.2.1"]
+        assert (items["FamOther.3.1"]["serves"], items["FamOther.3.1"]["needs"]) == ("FamRoute", ["Gamma.2.1"]), \
+            items["FamOther.3.1"]
+        assert "Zeta.1.1" in items and "Gamma.2.1" in items, sorted(items)
+        outside = ("FamRoute.2.2", "FamRoute.2.3", "FamRoute.2.4", "FamOther.3.2", "Gamma.3.2", "Gamma.3.3",
+                   "Beta.A5.3")
+        assert not [s for s in outside if s in items], sorted(items)
+        umbrella = tomllib.loads((root / "umbrellas" / "GRH.toml").read_text(encoding="utf-8"))
+        assert [a["name"] for a in umbrella["area"]] == ["Fam", "Alpha", "Gamma", "Zeta"], umbrella["area"]
+        code, output = self.run_script(root=root)
+        assert code == 0 and "Umbrellas in sync" in output, output
+
+    def test_stats_lists_each_need_that_is_followed(self) -> None:
+        # under the line on the layers outside the goal, which counts their items in the goal because the goal
+        # needs them, one line per need: the place, the unit that needs, the reference, the layer and its title;
+        # information, not an error, and the net is quiet
+        root = self.followed_tree("chain-stats", route_needs="§2.1")
+        self.run_script("--fix", root=root)
+        code, stats = self.run_script("--stats", root=root)
+        assert code == 0, stats
+        block = (f"  layers outside the goal (exclude_layers): 2 in 2 roadmaps, standing for 6 items, of which 2 are "
+                 f"in the goal because the goal needs them; needs of them from the goal, followed: 2\n"
+                 f"    TauCetiRoadmap/Fam/FamOther/README.md:9: Layer 3: {COMPARISON}\n"
+                 f"    TauCetiRoadmap/Fam/FamRoute/README.md:13: Layer 2: {COMPARISON}\n"
+                 f"    followed: TauCetiRoadmap/Fam/FamRoute/README.md:11: FamRoute.1.2 needs FamRoute §2.1 "
+                 f"(*Needs:*), in FamRoute Layer 2 ({COMPARISON})\n"
+                 f"    followed: TauCetiRoadmap/Fam/FamRoute/README.md:17: FamRoute.2.1 needs FamOther §3.1, in "
+                 f"FamOther Layer 3 ({COMPARISON})\n"
+                 f"  names of units of layers that `exclude_layers` names in a statement of dependency, in a form "
+                 f"that is not read (errors): 0\n")
+        assert block in stats and "error:" not in stats, stats
+        # with nothing followed, the line counts none and no line follows the layers
+        root = self.followed_tree("unfollowed-stats")
+        self.run_script("--fix", root=root)
+        code, stats = self.run_script("--stats", root=root)
+        assert "standing for 6 items, of which 0 are in the goal because the goal needs them; needs of them from the " \
+               "goal, followed: 0\n" in stats and "followed: Tau" not in stats, stats
+
+    def test_a_followed_unit_without_a_needs_line_takes_its_layers_dependencies(self) -> None:
+        # §2.4 has no *Needs:* line: followed, it needs what the Dependencies subsection of its layer cites (Beta
+        # A5.3), as any section does, and as it does when the layer is in the goal, under an umbrella without the key
+        for umbrella in (EXCLUDING, UMBRELLA):
+            root = self.followed_tree(f"no-needs-line{len(umbrella)}", umbrella, other_needs="FamRoute §2.4")
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output, output
+            items = self.items_of(root)
+            assert items["FamOther.1.1"]["needs"] == ["FamRoute.2.4"], (umbrella, items["FamOther.1.1"])
+            assert items["FamRoute.2.4"]["needs"] == ["Beta.A5.3"], (umbrella, items["FamRoute.2.4"])
+            assert items["Beta.A5.3"]["area"] == "Group", (umbrella, items["Beta.A5.3"])
+
+    def test_a_lettered_excluded_layer_named_as_a_whole_brings_in_each_of_its_units(self) -> None:
+        # Layer A, excluded, holds A.1 and A.2: `Layer A`, in its roadmap and after `FamRoute` in another, is a need
+        # of both, as `§A.1 and §A.2` is, with the same files; A.2's need of Layer A, the layer it is in, is
+        # ignored, its need of A.1 is followed; `--stats` lists the three needs
+        written = []
+        for i, (local, other) in enumerate((("Layer A", "FamRoute Layer A"), ("§A.1; §A.2", "FamRoute §A.1 and §A.2"))):
+            family = lettered_family(local, other)
+            family["Fam/FamRoute"] = family["Fam/FamRoute"].replace(
+                "## Layer B: the route", "### A.2 A second standard object\n\n*Needs:* A.1; Layer A.\n\n"
+                                         "## Layer B: the route")
+            root = self.root / f"lettered-whole{i}"
+            self.tree(root, family, EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output, (local, output)
+            items = self.items_of(root)
+            both = ["FamRoute.A.1", "FamRoute.A.2"]
+            assert items["FamRoute.B.2"]["needs"] == items["FamOther.1.1"]["needs"] == both, (local, items)
+            assert items["FamRoute.A.2"]["needs"] == ["FamRoute.A.1"], (local, items)
+            assert items["FamRoute.A.1"]["needs"] == ["Zeta.1.1"], (local, items)
+            code, stats = self.run_script("--stats", root=root)
+            assert "of which 2 are in the goal because the goal needs them" in stats, (local, stats)
+            assert "1 of a unit on the layer it is in, ignored" in stats, (local, stats)
+            if i == 0:
+                assert sorted(FOLLOWED_LINE.findall(stats)) == [("FamOther.1.1", "A"), ("FamRoute.A.2", "A"),
+                                                                ("FamRoute.B.2", "A")], stats
+                assert "FamRoute.B.2 needs FamRoute Layer A (*Needs:*), in FamRoute Layer A" in stats, stats
+            written.append(self.files_of(root))
+        assert written[0] == written[1]
+
+    def test_a_cue_sets_a_need_of_an_excluded_unit_aside(self) -> None:
+        # a negation or a consumer cue sets a reference to a unit of an excluded layer aside as it does any
+        # reference: nothing joins, and the files are those of the tree without the references
+        root = self.followed_tree("cued", route_needs="no §2.1 input",
+                                  other_needs="Alpha §1.2; FamRoute §2.3 consumes it")
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        code, stats = self.run_script("--stats", root=root)
+        assert "of which 0 are in the goal because the goal needs them; needs of them from the goal, followed: 0\n" \
+               in stats, stats
+        assert "references set aside, creating no need: 1 by a negation, 1 by a consumer cue" in stats, stats
+        plain = self.followed_tree("uncued")
+        self.run_script("--fix", root=plain)
+        assert self.files_of(root) == self.files_of(plain)
+
+    def test_the_net_warns_on_the_statements_of_a_followed_unit(self) -> None:
+        # the net still fails on a unit of an excluded layer that a statement outside every excluded layer names in
+        # a form the reader does not read: `--fix` (which writes the files, without the need) and the check exit 1.
+        # In the statement of a unit that joins the goal (2.2, which the route's 1.2 needs), which lies inside an
+        # excluded layer, the same finding is a warning: `--stats` lists it, the check and `--fix` print one line,
+        # and both exit 0; the same statement of a unit outside the goal is not looked at
+        root = self.followed_tree("unread", other_needs="Alpha §1.2; the objects of FamRoute's §2.3")
+        code, output = self.run_script("--fix", root=root)
+        assert code == 1 and "FamOther/README.md:7: names FamRoute §2.3, a unit of a layer that `exclude_layers` " \
+                             "names, in a form that is not read" in output, output
+        assert "FamRoute.2.3" not in self.items_of(root), sorted(self.items_of(root))
+        code, output = self.run_script(root=root)
+        assert code == 1 and "in a form the generator does not read" in output and "out of sync" not in output, output
+        for route_needs, warned in (("§2.2", True), ("Mathlib groups", False)):
+            family = followed_family(route_needs=route_needs)
+            family["Fam/FamRoute"] = family["Fam/FamRoute"].replace(
+                "*Needs:* 2.1.\n", "*Needs:* 2.1; the objects of FamOther's §3.2.\n")
+            root = self.root / f"unread-inside{warned}"
+            self.tree(root, family, EXCLUDING)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output, (route_needs, output)
+            assert ("warning: 1 name(s) of a unit of a layer that `exclude_layers` names" in output) == warned, output
+            code, check = self.run_script(root=root)
+            assert code == 0 and "Umbrellas in sync" in check and ("warning: 1 name(s)" in check) == warned, check
+            _code, stats = self.run_script("--stats", root=root)
+            line = "    warning: umbrellas/GRH.toml: TauCetiRoadmap/Fam/FamRoute/README.md:21: names FamOther §3.2, " \
+                   "a unit"
+            assert (line in stats) == warned and ("(warnings): 1\n" in stats) == warned, stats
+            assert "in a form that is not read (errors): 0" in stats, stats
+            if warned:
+                assert self.items_of(root)["FamRoute.2.2"]["needs"] == ["FamRoute.2.1"], self.items_of(root)
+
+    def minimal(self, name: str, route: str, umbrella: str = EXCLUDING, **more) -> tuple[int, str, dict, str]:
+        """`--fix`, then `--stats`, on a tree of `route_family`: the exit status and the output of `--fix`, the
+        items, the output of `--stats`."""
+        root = self.root / name
+        self.tree(root, route_family(route, **more), umbrella)
+        code, output = self.run_script("--fix", root=root)
+        _code, stats = self.run_script("--stats", root=root)
+        return code, output, self.items_of(root), stats
+
+    def other_family(self) -> dict:
+        """FamOther, whose excluded Layer 8 holds 8.1, needing Zeta §1.1, linked after FamRoute (for `minimal`)."""
+        return {"Fam": "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n- [Other](FamOther/README.md)\n",
+                "Fam/FamOther": f"# Roadmap: other\n\n## Layer 1: other route\n\n### 1.1 Other base\n\n*Needs:* "
+                                f"Alpha §1.1.\n\n## Layer 8: {COMPARISON}\n\n### 8.1 Other comparison\n\n"
+                                f"*Needs:* Zeta §1.1.\n",
+                "Zeta": "# Roadmap: zeta\n\n### 1.1 Zeta base\n"}
+
+    def test_a_statement_inside_an_excluded_layer_that_no_unit_of_the_goal_reads_is_not_looked_at(self) -> None:
+        # the Dependencies subsection of the excluded Layer 2 cites FamOther §8.1 in a plain form; 2.1, in the goal,
+        # has a line of its own and does not read it, and 2.2, which would, is outside the goal: nothing is said, and
+        # nothing fails. With 2.2 in the goal as well, it reads the citation, which is followed
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §2.1.
+
+## Layer 2: {COMPARISON}
+
+### Dependencies
+
+Beta §1.1; FamOther §8.1.
+
+### 2.1 With a line of its own
+
+*Needs:* Alpha §1.1.
+
+### 2.2 Without a line, needed by nothing
+
+The comparison map.
+"""
+        for name, text in (("one", route), ("both", route.replace("; §2.1.", "; §2.1; §2.2."))):
+            code, output, items, stats = self.minimal(f"deps-unread-{name}", text, **self.other_family())
+            assert code == 0 and "error" not in output and "warning" not in output + stats, (name, output, stats)
+            code, check = self.run_script(root=self.root / f"deps-unread-{name}")
+            assert code == 0 and "Umbrellas in sync" in check, (name, check)
+            if name == "both":
+                assert items["FamRoute.2.2"]["needs"] == ["Beta.1.1", "FamOther.8.1"], items
+
+    def test_an_unread_name_in_what_a_followed_unit_reads_inside_is_a_warning(self) -> None:
+        # the followed 2.1 has no *Needs:* line and reads the Dependencies subsection under 2.2, a unit outside the
+        # goal, where FamOther's §8.1 is named in a form the reader does not read: a warning, never an error; so
+        # is the followed 8.1's unread name of the lettered layer that holds it, a need the reader would ignore (a
+        # known limit: a warning may be imprecise)
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §2.1.
+
+## Layer 2: {COMPARISON}
+
+### 2.1 Followed, without a line of needs
+
+The comparison map.
+
+### 2.2 Not in the goal
+
+*Needs:* Alpha §1.1.
+
+#### Dependencies
+
+Beta §1.1 and the objects of FamOther's §8.1.
+"""
+        holding = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §8.1.
+
+## Layer 8: {COMPARISON}
+
+### Layer A: a part
+
+#### 8.1 Inside the part
+
+*Needs:* Alpha §1.1; the conventions of FamRoute's Layer A.
+
+#### 8.2 A sibling
+
+*Needs:* Beta §1.1.
+"""
+        for name, text, warned in (("under-a-sibling", route, "README.md:21: names FamOther §8.1"),
+                                   ("own-lettered-layer", holding, "README.md:15: names FamRoute Layer A")):
+            code, output, items, stats = self.minimal(f"warning-{name}", text, **self.other_family())
+            assert code == 0 and "error:" not in output, (name, output)
+            assert "warning: 1 name(s) of a unit of a layer that `exclude_layers` names, in a statement inside " \
+                   "such a layer that a unit of the goal reads, in a form that is not read; `--stats` lists them" \
+                   in output, output
+            assert "the same inside such layers, in a statement that a unit of the goal reads (warnings): 1\n" \
+                   in stats and f"    warning: umbrellas/GRH.toml: TauCetiRoadmap/Fam/FamRoute/{warned}" in stats, \
+                (name, stats)
+            assert "in a form that is not read (errors): 0" in stats, (name, stats)
+            code, check = self.run_script(root=self.root / f"warning-{name}")
+            assert code == 0 and "warning: 1 name(s)" in check and "Umbrellas in sync" in check, (name, check)
+        assert items["FamRoute.8.1"]["needs"] == ["Alpha.1.1"], items
+
+    def test_a_lettered_layer_without_units_never_stops_the_generator(self) -> None:
+        # a lettered excluded layer whose text holds no unit, needed as a whole: first in its README, or with an id
+        # in its heading's parenthesis, or cited by that id as well. The need is listed as followed and brings
+        # nothing in; a citation of the parenthesis' id resolves to the heading, as any citation does, and makes
+        # that unit an item (`FamRoute.CMP.1`); every mode runs
+        first = f"""# Roadmap: route
+
+## Layer A: {COMPARISON}
+
+The comparison, stated in one piece.
+
+*Needs:* Beta §1.1.
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; Layer A.
+"""
+
+        def alias(second: str) -> str:
+            return f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; Layer A.
+
+### 1.2 Second
+
+*Needs:* {second}.
+
+## Layer 8: {COMPARISON}
+
+### Layer A: one piece (CMP.1)
+
+The comparison, stated in one piece.
+
+*Needs:* Beta §1.1.
+
+### 8.1 A section
+
+*Needs:* Alpha §1.1.
+"""
+        for name, text in (("first", first), ("alias", alias("1.1")), ("cited", alias("§CMP.1"))):
+            code, output, items, stats = self.minimal(f"lettered-no-units-{name}", text)
+            assert code == 0 and "error" not in output and "would be named" not in output + stats, (name, output, stats)
+            code, check = self.run_script(root=self.root / f"lettered-no-units-{name}")
+            assert code == 0 and "Umbrellas in sync" in check, (name, check)
+            assert items["FamRoute.1.1"]["needs"] == ["Alpha.1.1"], (name, items)
+            assert not [s for s in items if s.startswith("FamRoute.Layer")], (name, sorted(items))
+            assert "FamRoute.1.1 needs FamRoute Layer A (*Needs:*), in FamRoute Layer " in stats, (name, stats)
+            if name == "cited":
+                assert items["FamRoute.1.2"]["needs"] == ["FamRoute.CMP.1"], items
+                assert items["FamRoute.CMP.1"]["needs"] == ["Beta.1.1"], items
+            else:
+                assert "Beta.1.1" not in items, (name, sorted(items))
+
+    def test_nested_excluded_layers_fail_nothing(self) -> None:
+        # the outer layer's subsection names a unit of the inner layer, whose 8a.1 alone is in the goal; and a
+        # layer nested in the excluded Layer 8, none of whose sections is in the goal, names §9.1 under its heading:
+        # no unit of the goal reads either, and nothing fails
+        outer = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §8a.1.
+
+## Layer 8: {COMPARISON}
+
+### Dependencies
+
+§8.1 feeds §8a.1.
+
+### 8.1 Outer section
+
+*Needs:* Alpha §1.1.
+
+### Layer 8a: Second title
+
+#### 8a.1 Inner section
+
+*Needs:* Beta §1.1.
+"""
+        sublayer = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §8.1.
+
+## Layer 8: {COMPARISON}
+
+### 8.1 Followed
+
+*Needs:* Alpha §1.1.
+
+### Layer 8a: a sub-layer
+
+*Needs:* §9.1.
+
+#### 8a.1 Not in the goal
+
+*Needs:* Beta §1.1.
+
+## Layer 9: {COMPARISON}
+
+### 9.1 Elsewhere
+
+*Needs:* Gamma §1.1.
+"""
+        two = UMBRELLA + f'exclude_layers = ["{COMPARISON}", "Second title"]\n'
+        for name, text, umbrella, item in (("outer", outer, two, "FamRoute.8a.1"), ("sub-layer", sublayer, EXCLUDING,
+                                                                                   "FamRoute.8.1")):
+            code, output, items, stats = self.minimal(f"nested-{name}", text, umbrella)
+            assert code == 0 and "error" not in output and item in items, (name, output, sorted(items))
+            code, check = self.run_script(root=self.root / f"nested-{name}")
+            assert code == 0 and "Umbrellas in sync" in check, (name, check)
+
+    def test_what_a_followed_unit_reads_of_a_statement_that_starts_outside_is_looked_at(self) -> None:
+        # the Dependencies subsection of Layer 1, of the goal, holds the excluded lettered Layer A, whose A.1 is in
+        # the goal: A.1 inherits the subsection and reads its lines inside Layer A, so the unread `FamOther's §8.1`
+        # there is a warning (exit 0); written `FamOther §8.1` it is read and followed; with no unit of Layer A in
+        # the goal (1.2 reads the subsection and its lines outside Layer A), nothing in Layer A is looked at
+        def route(needs: str, ref: str, more: str = "") -> str:
+            return f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* {needs}
+{more}
+### Dependencies
+
+Beta §1.1.
+
+#### Layer A: {COMPARISON}
+
+##### A.1 Comparison
+
+Gamma §1.1; {ref}.
+"""
+        cases = [("unread", route("Alpha §1.1; §A.1.", "the objects of FamOther's §8.1"), ["Beta.1.1", "Gamma.1.1"]),
+                 ("read", route("Alpha §1.1; §A.1.", "FamOther §8.1"), ["Beta.1.1", "Gamma.1.1", "FamOther.8.1"]),
+                 ("unrelated", route("Alpha §1.1.", "the objects of FamOther's §8.1",
+                                     "\n### 1.2 Without a line of needs\n\nThe base, again.\n"), None)]
+        for name, text, needs in cases:
+            code, output, items, stats = self.minimal(f"inherited-{name}", text, **self.other_family())
+            assert code == 0 and "error" not in output, (name, output)
+            code, check = self.run_script(root=self.root / f"inherited-{name}")
+            assert code == 0 and "Umbrellas in sync" in check, (name, check)
+            if needs is not None:
+                assert items["FamRoute.A.1"]["needs"] == needs, (name, items)
+            else:
+                assert "FamRoute.A.1" not in items and items["FamRoute.1.2"]["needs"] == ["Beta.1.1"], (name, items)
+            if name == "unread":
+                assert "FamOther.8.1" not in items, sorted(items)
+                assert "warning: 1 name(s) of a unit of a layer" in output and "warning: 1 name(s)" in check, \
+                    (output, check)
+                assert "(warnings): 1\n    warning: umbrellas/GRH.toml: TauCetiRoadmap/Fam/FamRoute/README.md:17: " \
+                       "names FamOther §8.1, a unit of a layer that `exclude_layers` names" in stats, stats
+            else:
+                assert "warning" not in output + check + stats, (name, output, check, stats)
+
+    def test_a_followed_sections_own_layer_fails_nothing(self) -> None:
+        # §2.1, followed, has no *Needs:* line: it takes Beta §1.1 from its layer's Dependencies subsection, which
+        # lies inside the excluded layer, and is held by the clause that names §2.2 and §2.1 apart; that clause
+        # gives it §3.1 of another excluded layer, followed. The reader reads every name there (the layer, the
+        # sections the clause is about, §3.1), so the net finds nothing, and nothing fails; nor with Layer 2 a
+        # layer of the goal
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §2.1.
+
+## Layer 2: {COMPARISON}
+
+### Dependencies
+
+Layer 2 builds on Beta §1.1; §2.2 builds on §2.1.
+
+### 2.1 Without a line of needs
+
+The comparison map.
+
+### 2.2 A sibling
+
+*Needs:* Alpha §1.1.
+
+## Layer 3: {COMPARISON}
+
+### 3.1 Third
+"""
+        for umbrella in (EXCLUDING, UMBRELLA):
+            code, output, items, _stats = self.minimal(f"own-layer{len(umbrella)}", route, umbrella)
+            assert code == 0 and "error" not in output, (umbrella, output)
+            assert items["FamRoute.2.1"]["needs"] == ["Beta.1.1"], items
+            assert items["FamRoute.2.1"]["mark"] == "~" and "held: Dependencies line 13 names sections of the layer " \
+                "in more than one place" in items["FamRoute.2.1"]["clauses"], items["FamRoute.2.1"]
+        other = route.replace("builds on §2.1.", "builds on §2.1 and §3.1.")
+        code, output, items, stats = self.minimal("own-layer-other", other)
+        assert code == 0 and "error" not in output and "warning" not in output, output
+        assert items["FamRoute.2.1"]["needs"] == ["Beta.1.1", "FamRoute.3.1"], items["FamRoute.2.1"]
+        assert "followed: TauCetiRoadmap/Fam/FamRoute/README.md:11: FamRoute.2.1 needs FamRoute §3.1 (Dependencies)" in stats, stats
+        code, output, _items, _stats = self.minimal("own-layer-goal", other.replace(f"## Layer 2: {COMPARISON}",
+                                                                                     "## Layer 2: the route, again"))
+        assert code == 0 and "error" not in output, output
+
+    def test_the_stats_line_counts_its_items_alike(self) -> None:
+        # 2.1.1 and 2.1.2, paragraphs labelled by their ids, are units because they are cited: followed, they count
+        # among the items the layer stands for as well, so that `of which` is a part of the whole
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §2.1.1; §2.1.2.
+
+## Layer 2: {COMPARISON}
+
+### 2.1 The standard objects
+
+2.1.1. Prove the first comparison.
+
+2.1.2. Prove the second comparison.
+"""
+        code, output, items, stats = self.minimal("labelled", route)
+        assert code == 0 and items["FamRoute.1.1"]["needs"] == ["Alpha.1.1", "FamRoute.2.1.1", "FamRoute.2.1.2"], items
+        assert "standing for 3 items, of which 2 are in the goal because the goal needs them; needs of them from the " \
+               "goal, followed: 2\n" in stats, stats
+
+    def test_a_lettered_layer_of_a_bold_label_ends_at_the_next_layer_label(self) -> None:
+        # `Layer A`, a bold label in the excluded Layer 8, holds 8.1 and not 8.2, which stands under the next layer
+        # label: a need of it is a need of 8.1 alone, as a need of `Layer 3` is in the numeric twin
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; Layer A.
+
+## Layer 8: {COMPARISON}
+
+**Layer A: first part.** The first part.
+
+- **8.1** First.
+
+**Layer B: second part.** The second part.
+
+- **8.2** Second. *Needs:* Beta §1.1.
+"""
+        twin = route.replace("Layer A", "Layer 3").replace("Layer B", "Layer 4")
+        for name, text in (("lettered", route), ("numeric", twin)):
+            code, output, items, _stats = self.minimal(f"bold-{name}", text)
+            assert code == 0 and items["FamRoute.1.1"]["needs"] == ["Alpha.1.1", "FamRoute.8.1"], (name, items)
+            assert "Beta.1.1" not in items and "FamRoute.8.2" not in items, (name, sorted(items))
+
+    def test_a_nested_excluded_layer_in_what_a_followed_unit_reads_fails_nothing(self) -> None:
+        # the excluded Layer 3 stands inside the Dependencies subsection that the followed 2.1 reads: what the net
+        # finds there is at most a warning, as nothing fails inside an excluded layer; with Layer 2 a layer of the
+        # goal, the net skips Layer 3 as before
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §2.1.
+
+## Layer 2: {COMPARISON}
+
+### 2.1 Without a line of needs
+
+The comparison map.
+
+### Dependencies
+
+Beta §1.1.
+
+#### Layer 3: {COMPARISON}
+
+##### 3.1 Nested
+
+*Needs:* Alpha §1.1.
+"""
+        control = route.replace(f"## Layer 2: {COMPARISON}", "## Layer 2: plain")
+        for name, text in (("excluded", route), ("goal", control)):
+            code, output, items, _stats = self.minimal(f"nested-dependencies-{name}", text)
+            assert code == 0 and "error" not in output, (name, output)
+            assert items["FamRoute.2.1"]["needs"] == ["Beta.1.1"] and "FamRoute.3.1" not in items, (name, items)
+
+    def test_a_followed_unit_of_a_lettered_layer_reads_as_one_of_the_goal(self) -> None:
+        # a lettered layer is no unit: a section of one without a *Needs:* line takes nothing from the lettered
+        # layer's Dependencies subsection, excluded or of the goal alike, and the net asks nothing of the layer's
+        # units there; nested in a numeric layer, the section takes that layer's Dependencies subsections, its own
+        # lettered layer's included, alike
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §A.1.
+
+## Layer A: {COMPARISON}
+
+### Dependencies
+
+Beta §1.1 and the objects of §A.2.
+
+### A.1 Without a line of needs
+
+The comparison map.
+
+### A.2 A sibling
+
+*Needs:* Alpha §1.1.
+"""
+        framed = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §A.1.
+
+## Layer 5: the frame
+
+### Dependencies
+
+Gamma §1.1.
+
+### 5.1 The frame's own
+
+*Needs:* Alpha §1.1.
+
+### Layer A: {COMPARISON}
+
+#### Dependencies
+
+Beta §1.1.
+
+#### A.1 Without a line of needs
+
+The comparison map.
+"""
+        for umbrella in (EXCLUDING, UMBRELLA):
+            code, output, items, _stats = self.minimal(f"lettered-deps{len(umbrella)}", route, umbrella)
+            assert code == 0 and "error" not in output, (umbrella, output)
+            assert items["FamRoute.A.1"]["needs"] == [] and "Beta.1.1" not in items, (umbrella, items)
+            code, output, items, _stats = self.minimal(f"lettered-framed{len(umbrella)}", framed, umbrella)
+            assert code == 0 and "error" not in output, (umbrella, output)
+            assert items["FamRoute.A.1"]["needs"] == ["Beta.1.1", "Gamma.1.1"], (umbrella, items)
+
+    def test_an_excluded_layer_without_sections_that_the_goal_needs(self) -> None:
+        # numeric: an item of the goal (`FamRoute.Layer7`), which needs what its own lines name, its own
+        # Dependencies subsection's ids of its roadmap included; `--stats` counts it among the items of the
+        # excluded layers and among those in the goal. Lettered: no unit carries its id, so the need is listed as
+        # followed and brings nothing in
+        for ident in ("7", "A"):
+            route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; Layer {ident}.
+
+### 1.2 Second
+
+*Needs:* Alpha §1.1.
+
+## Layer {ident}: {COMPARISON}
+
+The comparison, stated in one piece.
+
+*Needs:* Beta §1.1.
+
+### Dependencies
+
+§1.2.
+"""
+            code, output, items, stats = self.minimal(f"layer-item-{ident}", route)
+            assert code == 0 and "error" not in output, (ident, output)
+            if ident == "7":
+                assert items["FamRoute.1.1"]["needs"] == ["Alpha.1.1", "FamRoute.Layer7"], items
+                assert items["FamRoute.Layer7"]["needs"] == ["Beta.1.1", "FamRoute.1.2"], items
+                assert "standing for 1 items, of which 1 are in the goal because the goal needs them; needs of them " \
+                       "from the goal, followed: 1\n" in stats, stats
+            else:
+                assert items["FamRoute.1.1"]["needs"] == ["Alpha.1.1"] and "Beta.1.1" not in items, items
+                assert not [s for s in items if s.startswith("FamRoute.Layer")], sorted(items)
+                assert "standing for 0 items, of which 0 are in the goal because the goal needs them; needs of them " \
+                       "from the goal, followed: 1\n" in stats, stats
+            code, output = self.run_script(root=self.root / f"layer-item-{ident}")
+            assert code == 0 and "Umbrellas in sync" in output, (ident, output)
+
+    def test_a_need_read_by_a_unit_outside_the_goal_is_not_followed(self) -> None:
+        # Alpha's 1.2, which the goal does not need, needs FamRoute §2.1: the reader reads it, so the net is quiet,
+        # and nothing is followed
+        route = f"# Roadmap: route\n\n## Layer 1: the route\n\n### 1.1 Base\n\n*Needs:* Alpha §1.1.\n\n" \
+                f"## Layer 2: {COMPARISON}\n\n### 2.1 The standard objects\n\n*Needs:* 1.1.\n"
+        alpha = "# Roadmap: alpha\n\n### 1.1 Base\n\n### 1.2 Needed by nothing\n\n*Needs:* FamRoute §2.1.\n"
+        code, output, items, stats = self.minimal("read-outside", route, Alpha=alpha)
+        assert code == 0 and "error" not in output and "FamRoute.2.1" not in items, (output, items)
+        assert "of which 0 are in the goal because the goal needs them; needs of them from the goal, followed: 0\n" \
+               in stats and "in a form that is not read (errors): 0" in stats, stats
+
+    def test_the_messages_name_a_unit_of_an_excluded_layer_as_such(self) -> None:
+        # §2.1 is in the goal (1.1 needs it), and 1.2 names it in a form that is not read: the messages call it a
+        # unit of a layer that `exclude_layers` names, never a unit outside the goal
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §2.1.
+
+### 1.2 Second
+
+*Needs:* 1.1; the objects of FamRoute's §2.1.
+
+## Layer 2: {COMPARISON}
+
+### 2.1 The standard objects
+
+*Needs:* Alpha §1.1.
+"""
+        code, output, items, stats = self.minimal("messages", route)
+        assert code == 1 and "FamRoute.2.1" in items, (output, items)
+        assert "README.md:11: names FamRoute §2.1, a unit of a layer that `exclude_layers` names, in a form that is " \
+               "not read" in output and "error: 1 statement(s) of dependency name a unit of a layer that " \
+               "`exclude_layers` names in a form that is not read" in output, output
+        assert "names of units of layers that `exclude_layers` names in a statement of dependency, in a form that is " \
+               "not read (errors): 1" in stats, stats
+        code, check = self.run_script(root=self.root / "messages")
+        assert code == 1 and "names a unit of a layer that an umbrella's `exclude_layers` names, in a form the " \
+                             "generator does not read" in check, check
+        # the advice records a real need in a form that is read, says that taking the title out of
+        # `exclude_layers` does not record it, and has a need stated in error corrected
+        assert "in a form that is not read: if the need is real, write `§2.1` on a *Needs:* line of the unit that " \
+               "needs it; if it is stated in error, correct it" in output, output
+        assert "A real need is recorded by naming the unit in a form that is read (`Layer 8`, `§8.1`, " \
+               "`FamRoute §8.1` on the *Needs:* line of the unit that needs it); it is then followed like any other " \
+               "need. Taking a title out of `exclude_layers` does not record the need, and it lifts only that " \
+               "title's exclusion in the root's roadmaps: a layer of that title inside another layer that " \
+               "`exclude_layers` still names stays excluded. A need stated in error is corrected instead: reword the " \
+               "sentence so that it names no such unit." in check, check
+        rest = stats.replace("layers outside the goal (exclude_layers)", "")
+        assert "outside the goal" not in output + check + rest, (output, check, stats)
+
+    def test_taking_a_title_out_of_exclude_layers_lifts_only_that_titles_exclusion(self) -> None:
+        # as the advice above says: Layer 3 lies in Layer 2, both titles excluded; taking out the inner title
+        # alone leaves 3.1 excluded by the outer layer, and taking out both brings it into the goal
+        route = """# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+## Layer 2: Outer
+
+### 2.1 Outer target
+
+### Layer 3: Inner
+
+#### 3.1 Inner target
+"""
+        for name, titles, inner in (("lift-none", '"Outer", "Inner"', False), ("lift-inner", '"Outer"', False),
+                                    ("lift-both", "", True)):
+            code, output, items, _stats = self.minimal(name, route, UMBRELLA + f"exclude_layers = [{titles}]\n")
+            assert code == 0 and ("FamRoute.3.1" in items) == inner, (titles, output, sorted(items))
+
+    def test_a_needs_line_under_a_layers_heading_is_no_units(self) -> None:
+        # a *Needs:* line right under the heading of a layer that has sections is no unit's, and so is a subsection
+        # headed `Dependencies and conventions`: under Layer 1, of the goal, the net reports §3.1 there, written in
+        # a form that is read or not; under the excluded Layer 2, whose 2.1 is in the goal, no unit of the goal
+        # reads them, and the net looks at nothing there
+        for statement in ("*Needs:* the objects of FamRoute's §3.1.", "*Needs:* §3.1.",
+                          "### Dependencies and conventions\n\nBeta §1.1 and §3.1."):
+            at = 5 + (2 if statement.startswith("#") else 0)
+            code, output, items, _stats = self.minimal(f"under-heading-goal{len(statement)}",
+                                                       gap_route(f"\n{statement}\n", ""))
+            assert code == 1 and f"README.md:{at}: names FamRoute §3.1, a unit of a layer" in output, \
+                (statement, output)
+            assert "FamRoute.2.1" in items and "FamRoute.3.1" not in items, (statement, sorted(items))
+            code, output, items, stats = self.minimal(f"under-heading-excluded{len(statement)}",
+                                                      gap_route("", f"\n{statement}\n"))
+            assert code == 0 and "error" not in output and "warning" not in output + stats, (statement, output, stats)
+            assert "FamRoute.2.1" in items and "FamRoute.3.1" not in items, (statement, sorted(items))
+
+    def test_the_followed_line_names_the_innermost_excluded_layer(self) -> None:
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §8a.1.
+
+## Layer 8: {COMPARISON}
+
+### Layer 8a: Second title
+
+#### 8a.1 Nested
+
+*Needs:* Alpha §1.1.
+"""
+        code, output, items, stats = self.minimal("innermost", route, UMBRELLA + f'exclude_layers = ["{COMPARISON}", '
+                                                                      '"Second title"]\n')
+        assert code == 0 and "FamRoute.8a.1" in items, (output, items)
+        assert "    followed: TauCetiRoadmap/Fam/FamRoute/README.md:7: FamRoute.1.1 needs FamRoute §8a.1 " \
+               "(*Needs:*), in FamRoute Layer 8a (Second title)\n" in stats, stats
+
+    def test_the_followed_lines_are_sorted(self) -> None:
+        # by file, line and reference, whatever order the closure meets them in (FamRoute's needs first here)
+        root = self.followed_tree("sorted", route_needs="§2.1", other_needs="Alpha §1.2; FamRoute §2.3")
+        self.run_script("--fix", root=root)
+        _code, stats = self.run_script("--stats", root=root)
+        followed = [line.split(": ", 2)[1] for line in stats.splitlines() if line.startswith("    followed: ")]
+        assert followed == ["TauCetiRoadmap/Fam/FamOther/README.md:7", "TauCetiRoadmap/Fam/FamRoute/README.md:11",
+                            "TauCetiRoadmap/Fam/FamRoute/README.md:17"], stats
+
+    def test_a_followed_unit_reads_only_the_excluded_layers_that_hold_it(self) -> None:
+        # 8.1, followed, has no *Needs:* line: it takes the citations of the Dependencies subsection of Layer 8,
+        # not of the one in the excluded Layer 8b nested in it, which does not hold 8.1 (and which the net skips)
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; §8.1.
+
+## Layer 8: {COMPARISON}
+
+### 8.1 Without a line of needs
+
+The comparison map.
+
+### Dependencies
+
+Beta §1.1.
+
+### Layer 8b: {COMPARISON}
+
+#### 8b.1 Nested
+
+*Needs:* Alpha §1.1.
+
+#### Dependencies
+
+Gamma §1.1.
+"""
+        code, output, items, _stats = self.minimal("nested-excluded", route)
+        assert code == 0 and "error" not in output, output
+        assert items["FamRoute.8.1"]["needs"] == ["Beta.1.1"] and "Gamma.1.1" not in items, items
+
+    def test_a_need_of_a_lettered_layer_reaches_into_its_nested_layers(self) -> None:
+        # `Layer A` holds A.1 and the layer 3, which has sections: a need of it is a need of A.1, 3.1 and 3.2, from
+        # FamRoute as from FamOther, whose 1.1 stands at a line that falls inside Layer A's in FamRoute's README
+        route = f"""# Roadmap: route
+
+## Layer 1: the route
+
+### 1.1 Base
+
+*Needs:* Alpha §1.1; Layer A.
+
+## Layer A: {COMPARISON}
+
+### A.1 First
+
+### Layer 3: a part
+
+#### 3.1 Third
+
+#### 3.2 Fourth
+"""
+        other = "# Roadmap: other\n" + "\nA line.\n" * 4 + "\n### 1.1 Cites\n\n*Needs:* FamRoute Layer A.\n"
+        index = "# Roadmap: f\n\n- [Route](FamRoute/README.md)\n- [Other](FamOther/README.md)\n"
+        code, output, items, _stats = self.minimal("lettered-nested", route, **{"Fam": index, "Fam/FamOther": other})
+        assert code == 0 and "error" not in output, output
+        needed = ["FamRoute.A.1", "FamRoute.3.1", "FamRoute.3.2"]
+        assert items["FamRoute.1.1"]["needs"] == ["Alpha.1.1"] + needed and items["FamOther.1.1"]["needs"] == needed, \
+            items
+        assert "FamRoute.Layer3" not in items, sorted(items)
+
+    def test_a_cue_sets_aside_a_reference_of_a_followed_unit(self) -> None:
+        # 2.2, followed, needs 2.1 and, under a negation, Gamma §3.3: Gamma §3.3 stays outside the goal
+        family = followed_family(route_needs="§2.2")
+        family["Fam/FamRoute"] = family["Fam/FamRoute"].replace("*Needs:* 2.1.\n",
+                                                                "*Needs:* 2.1; no Gamma §3.3 input.\n")
+        root = self.root / "followed-cue"
+        self.tree(root, family, EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        items = self.items_of(root)
+        assert items["FamRoute.2.2"]["needs"] == ["FamRoute.2.1"] and "Gamma.3.3" not in items, items
+        _code, stats = self.run_script("--stats", root=root)
+        assert "references set aside, creating no need: 1 by a negation, 0 by a consumer cue" in stats, stats
+
+    def test_a_cycle_through_a_followed_unit_is_broken(self) -> None:
+        # the route's 1.2 needs 2.2, which needs 1.2: the cycle is broken by the fixed order, as among units of the
+        # goal, and the dropped need is recorded; 2.2 stays an item
+        family = followed_family(route_needs="§2.2")
+        family["Fam/FamRoute"] = family["Fam/FamRoute"].replace("*Needs:* 2.1.\n", "*Needs:* 2.1; 1.2.\n")
+        root = self.root / "followed-cycle"
+        self.tree(root, family, EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        items = self.items_of(root)
+        assert items["FamRoute.2.2"]["needs"] == ["FamRoute.1.2", "FamRoute.2.1"], items
+        text = (root / "umbrellas" / "GRH-targets.md").read_text(encoding="utf-8")
+        assert "> Dropped to break a cycle: `FamRoute.1.2` needs `FamRoute.2.2`." in text, text
+        code, output = self.run_script(root=root)
+        assert code == 0 and "Umbrellas in sync" in output, output
 
     def test_an_umbrella_without_the_key_is_unchanged(self) -> None:
         # without the key the comparison layers are in the goal, with all they need
@@ -2021,6 +3057,8 @@ A table of the layer's internal needs.
         assert "exclude_layers" not in text, text
         assert INVOCATION in text.splitlines(), text
         assert "The root's area has no `sections`: all of it is in scope." in comment_text(text), text
+        assert "It need not complete every roadmap of the members: a unit of a member that the goal does not need " \
+               "is no item of the list." in comment_text(text), text
         code, output = self.run_script("--stats", root=root)
         assert "exclude_layers" not in output, output
         # a key that names no layer of the tree changes no item
@@ -2171,6 +3209,17 @@ Gamma §2.1.
         code, output = self.run_script("--stats", root=self.root / "sole-child")
         assert "items: 3 (2 sections, 1 layers without sections)" in output, output
         assert "layers outside the goal (exclude_layers): 1 in 1 roadmaps, standing for 1 items" in output, output
+        # a need of the child's §2.1 brings it into the goal, an item of its own, which needs Zeta §1.1 (its need
+        # of Layer 1, which holds it, is ignored, and with a *Needs:* line it takes no Dependencies subsection);
+        # the layer stays an item that needs what its own lines name: a need of it does not reach into the child
+        root = self.root / "sole-needed"
+        client = "# Roadmap: client\n\n### 1.1 Needs the route\n\n*Needs:* FamRoute Layer 1; FamRoute §2.1.\n"
+        self.tree(root, {**family, "Fam/FamRoute": route + child, "Fam/FamClient": client}, EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and "error" not in output, output
+        needs = {slug: item["needs"] for slug, item in self.items_of(root).items()}
+        assert needs == {**chain, "FamClient.1.1": ["FamRoute.Layer1", "FamRoute.2.1"], "FamRoute.2.1": ["Zeta.1.1"],
+                         "Zeta.1.1": []}, needs
 
     def test_a_lettered_layer_is_excluded_by_its_title(self) -> None:
         # `Layer A`, `Layer PD` and `Layer ALS.F` carry no digit; `Layer notes` carries no id
@@ -2214,37 +3263,42 @@ Gamma §2.1.
         assert "layers outside the goal (exclude_layers): 3 in 1 roadmaps, standing for 3 items" in output, output
         for no, ident in ((3, "A"), (15, "PD"), (19, "ALS.F")):
             assert f"FamRoute/README.md:{no}: Layer {ident}: {COMPARISON}\n" in output, (ident, output)
-        # a need of a unit of a lettered layer names that layer
+        # a need of a unit of a lettered layer is followed, and `--stats` names that layer
         needing = self.root / "lettered-needed"
         other = "# Roadmap: other\n\n### 1.1 Cites\n\n*Needs:* FamRoute §PD.1.\n"
         self.tree(needing, {**family, "Fam/FamOther": other}, EXCLUDING)
+        code, output = self.run_script("--fix", root=needing)
+        assert code == 0 and "error" not in output, output
+        assert self.items_of(needing)["FamOther.1.1"]["needs"] == ["FamRoute.PD.1"], self.items_of(needing)
         code, output = self.run_script(root=needing)
-        assert code == 1 and "FamOther.1.1 needs FamRoute §PD.1, in FamRoute Layer PD " \
-                             f"({COMPARISON}), which `exclude_layers` sets outside the goal" in output, output
+        assert code == 0 and "Umbrellas in sync" in output, output
+        code, output = self.run_script("--stats", root=needing)
+        assert "    followed: TauCetiRoadmap/Fam/FamOther/README.md:5: FamOther.1.1 needs FamRoute §PD.1, in " \
+               f"FamRoute Layer PD ({COMPARISON})\n" in output, output
 
     def files_of(self, root: pathlib.Path) -> list[bytes]:
         return [(root / "umbrellas" / name).read_bytes() for name in ("GRH.toml", "GRH-targets.md")]
 
-    def test_a_reference_to_an_excluded_lettered_layer_is_reported(self) -> None:
-        # `Layer A` in the roadmap and `FamRoute Layer A` in another, each the whole *Needs:* line, fail as
-        # the control `§A.1` does: an error naming the layer at the dependency line, `--fix` and the check
-        # exit 1, and the files are written without the need; the running text that names Layer A in both
-        # roadmaps is no error
+    def test_a_reference_to_an_excluded_lettered_layer_is_followed(self) -> None:
+        # `Layer A` in the roadmap and `FamRoute Layer A` in another, each the whole *Needs:* line, are followed
+        # as the control `§A.1` is: A.1, the one unit of Layer A, is an item both need, with what it needs,
+        # `--fix` and the check exit 0, the files are those of the control, and `--stats` lists each need at the
+        # dependency line; the running text that names Layer A in both roadmaps creates no need
         written = {}
         for i, ref in enumerate(("§A.1", "Layer A")):
             root = self.root / f"lettered-ref{i}"
             self.tree(root, lettered_family(ref, f"FamRoute {ref}"), EXCLUDING)
-            expected = [excluded_error("local", ref, "A"), excluded_error("other", ref, "A")]
+            expected = [followed_need("local", ref, "A"), followed_need("other", ref, "A")]
             code, output = self.run_script("--fix", root=root)
-            assert code == 1 and "error: the files are written without 2 need(s)" in output, (ref, output)
-            assert all(line in output for line in expected), (ref, output)
+            assert code == 0 and "error" not in output, (ref, output)
             items = self.items_of(root)
-            assert items["FamRoute.B.2"]["needs"] == [] and items["FamOther.1.1"]["needs"] == [], (ref, items)
+            assert items["FamRoute.B.2"]["needs"] == items["FamOther.1.1"]["needs"] == ["FamRoute.A.1"], (ref, items)
+            assert items["FamRoute.A.1"]["needs"] == ["Zeta.1.1"], (ref, items["FamRoute.A.1"])
             code, output = self.run_script(root=root)
-            assert code == 1 and "out of sync" not in output, (ref, output)
-            assert all(line in output for line in expected), (ref, output)
+            assert code == 0 and "Umbrellas in sync" in output, (ref, output)
             code, output = self.run_script("--stats", root=root)
-            assert "needs of them from the goal, not followed (errors): 2" in output, (ref, output)
+            assert "needs of them from the goal, followed: 2\n" in output, (ref, output)
+            assert all(line in output for line in expected), (ref, output)
             written[ref] = self.files_of(root)
         assert written["Layer A"] == written["§A.1"]
         # a reference to a lettered layer that is not excluded (Layer C), or that names no layer of its
@@ -2262,14 +3316,15 @@ Gamma §2.1.
                 items = self.items_of(root)
                 assert items["FamRoute.B.2"]["needs"] == ["FamRoute.B.1"], (needs, items["FamRoute.B.2"])
                 assert items["FamOther.1.1"]["needs"] == ["Alpha.1.2"], (needs, items["FamOther.1.1"])
+                assert umbrella == UMBRELLA or "FamRoute.A.1" not in items, (needs, sorted(items))
                 runs.append((self.files_of(root), self.run_script("--stats", root=root)))
             assert runs[0] == runs[1], (umbrella, runs)
 
     def test_a_lettered_layer_reference_is_read_in_its_forms(self) -> None:
-        # (B.2's *Needs:* line, FamOther.1.1's, the layers named in errors for each): a parenthesised title,
-        # a full stop or a `;` after the id, ids of several letters and with a dot, lists, also past a
-        # parenthetical, and ranges (Layers B–ALS.F are B, C, PD and ALS.F, in the order of the headings),
-        # the roadmap's name in bold; a reference to the numeric Layer 8 is an error as well
+        # (B.2's *Needs:* line, FamOther.1.1's, the excluded layers each needs, whose one section it needs and
+        # `--stats` lists): a parenthesised title, a full stop or a `;` after the id, ids of several letters and
+        # with a dot, lists, also past a parenthetical, and ranges (Layers B–ALS.F are B, C, PD and ALS.F, in the
+        # order of the headings), the roadmap's name in bold; a reference to the numeric Layer 8 as well
         cases = [
             (f"Layer A ({COMPARISON})", f"FamRoute Layer A ({COMPARISON})", ["A"], ["A"]),
             ("Layer A; B.1", "FamRoute Layer A; Alpha §1.2", ["A"], ["A"]),
@@ -2284,12 +3339,16 @@ Gamma §2.1.
             root = self.root / f"lettered-form{i}"
             self.tree(root, lettered_family(local, other), EXCLUDING)
             code, output = self.run_script("--fix", root=root)
+            assert code == 0 and "error" not in output, (local, other, output)
+            items = self.items_of(root)
+            code, output = self.run_script("--stats", root=root)
             n = len(local_layers) + len(other_layers)
-            assert code == 1 and f"error: the files are written without {n} need(s)" in output, (local, other, output)
+            assert f"needs of them from the goal, followed: {n}\n" in output, (local, other, output)
             for citer, layers in (("local", local_layers), ("other", other_layers)):
+                needs = items["FamRoute.B.2" if citer == "local" else "FamOther.1.1"]["needs"]
                 for layer in layers:
-                    line = excluded_error(citer, f"Layer {layer}", layer)
-                    assert line in output, (line, output)
+                    line = followed_need(citer, f"Layer {layer}", layer)
+                    assert line in output and f"FamRoute.{layer}.1" in needs, (line, needs, output)
 
     def test_cues_set_a_lettered_layer_reference_aside_as_they_do_a_section_reference(self) -> None:
         # a negation or a consumer cue sets `Layer A` aside where it sets `§A.1` aside: no error, the same
@@ -2320,10 +3379,11 @@ Gamma §2.1.
                 assert f"{rule}: TauCetiRoadmap/Fam/{rel}/README.md:{line}: REF (cue:" in runs[1][1], (template, runs)
 
     def run_pairs(self, prefix: str, jobs: list[tuple[str, str, tuple[str, str]]]) -> dict:
-        """Run `--fix`, in parallel, for each (key, family, (FamRoute citer's line, FamOther.1.1's line))
-        on a tree of that family (`lettered`: `lettered_family`, citer B.2; `range`: `range_family`,
-        citer 0.1): key -> the exit status, the (unit, excluded layer) of each error, sorted, the needs
-        of the two citers, the written files and the output."""
+        """Run `--fix`, then `--stats`, in parallel, for each (key, family, (FamRoute citer's line,
+        FamOther.1.1's line)) on a tree of that family (`lettered`: `lettered_family`, citer B.2; `range`:
+        `range_family`, citer 0.1): key -> the exit status of `--fix`, the (unit, excluded layer) of each
+        need `--stats` lists as followed, sorted, the needs of the two citers, the written files and the
+        output of `--fix` with those lines of `--stats`."""
         families = {"lettered": (lettered_family, "FamRoute.B.2"), "range": (range_family, "FamRoute.0.1")}
 
         def run(job):
@@ -2332,8 +3392,10 @@ Gamma §2.1.
             root = self.root / f"{prefix}-{key}"
             self.tree(root, make(*lines), EXCLUDING)
             code, output = self.run_script("--fix", root=root)
+            _code, stats = self.run_script("--stats", root=root)
+            followed = "".join(line + "\n" for line in stats.splitlines() if line.startswith("    followed: "))
             items = self.items_of(root)
-            return {"code": code, "errors": sorted(ERROR_LINE.findall(output)), "output": output,
+            return {"code": code, "followed": sorted(FOLLOWED_LINE.findall(stats)), "output": output + followed,
                     "needs": (items[citer]["needs"], items["FamOther.1.1"]["needs"]), "files": self.files_of(root)}
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, os.cpu_count() or 4)) as pool:
@@ -2341,9 +3403,9 @@ Gamma §2.1.
 
     def test_every_cell_of_a_layer_list_or_range_reads_as_its_controls(self) -> None:
         # each cell of `layer_grid` against each of its controls: the same exit status, the same excluded
-        # layers reported for the same units, the same needs of the citing units, the same files (a list
+        # layers followed for the same units, the same needs of the citing units, the same files (a list
         # also the same output, `§A.1` and `§8.1` written `Layer A` and `Layer 8`); with no cue exactly the
-        # excluded layers of the cell are errors, under a cue nothing is and the citers need nothing
+        # excluded layers of the cell are followed, under a cue none is and the citers need nothing
         cells = layer_grid()
         jobs = [(f"{n}-{k}", cell["family"], lines) for n, cell in enumerate(cells)
                 for k, lines in (("form", cell["form"]), *cell["controls"].items())]
@@ -2354,24 +3416,26 @@ Gamma §2.1.
                 form = results[f"{n}-form"]
                 for k in cell["controls"]:
                     control = results[f"{n}-{k}"]
-                    for part in ("code", "errors", "needs", "files"):
+                    for part in ("code", "followed", "needs", "files"):
                         assert form[part] == control[part], (cell["name"], k, part, form[part], control[part])
                     if cell["family"] == "lettered":
                         expected = control["output"].replace("§A.1", "Layer A").replace("§8.1", "Layer 8")
                         assert form["output"] == expected, (cell["name"], form["output"], control["output"])
-                layers = sorted(layer for _unit, layer in form["errors"])
+                layers = sorted(layer for _unit, layer in form["followed"])
+                citing = form["needs"][0 if cell["citer"] == "local" else 1]
                 if cell["cue"] == "no cue":
-                    assert form["code"] == 1 and layers == sorted(cell["excluded"]), (cell["name"], form["errors"])
+                    assert form["code"] == 0 and layers == sorted(cell["excluded"]), (cell["name"], form["followed"])
+                    assert all(f"FamRoute.{k}.1" in citing for k in cell["excluded"]), (cell["name"], form["needs"])
                 else:
-                    assert form["code"] == 0 and not layers, (cell["name"], form["errors"])
+                    assert form["code"] == 0 and not layers, (cell["name"], form["followed"])
                     if cell["family"] == "range":
-                        citing = form["needs"][0 if cell["citer"] == "local" else 1]
                         assert citing == [], (cell["name"], form["needs"])
 
     def test_every_form_reads_as_its_control_under_every_cue(self) -> None:
         # each pair of `form_cue_pairs` against its control: the same exit status, the same excluded
-        # layers reported for the same units, the same needs and files; with no cue every form names
-        # the excluded Layer 8 (or the layers of the lettered range), under a cue on all of it nothing
+        # layers followed for the same units, the same needs and files; with no cue every form names
+        # the excluded Layer 8 (or the layers of the lettered range), which is followed, under a cue on
+        # all of it nothing
         pairs = form_cue_pairs()
         results = self.run_pairs("pair", [(f"{n}-{k}", "lettered", p[k]) for n, p in enumerate(pairs)
                                           for k in ("form", "control")])
@@ -2379,23 +3443,23 @@ Gamma §2.1.
         for n, pair in enumerate(pairs):
             with self.subTest(pair["name"]):
                 form, control = results[f"{n}-form"], results[f"{n}-control"]
-                for part in ("code", "errors", "needs", "files"):
+                for part in ("code", "followed", "needs", "files"):
                     assert form[part] == control[part], (pair["name"], part, form[part], control[part])
                 if pair["cue"] == "no cue":
-                    assert form["code"] == 1 and form["errors"], (pair["name"], form["errors"])
+                    assert form["code"] == 0 and form["followed"], (pair["name"], form["followed"])
                 elif ";" not in pair["form"][0] + pair["form"][1]:
-                    assert form["code"] == 0 and not form["errors"], (pair["name"], form["errors"])
+                    assert form["code"] == 0 and not form["followed"], (pair["name"], form["followed"])
 
     def test_composed_statements_read_as_they_mean(self) -> None:
         # every statement of `compose_cases`, all in one tree, read in process: the citer's needs and the
-        # excluded layers it is reported for are what the statement means, and the net reports no layer the
+        # excluded layers whose needs it follows are what the statement means, and the net reports no layer the
         # statement does not name. With the statements `COMPOSE_UNREAD` keeps out: an excluded layer of FamRoute
-        # a statement names (`compose_named`) is reported, by the reader or by the net, or set aside by a cue
-        # the reader reads; where not (the reader reads it as another roadmap's unit, a name before the list
+        # a statement names (`compose_named`) is followed by the reader, reported by the net, or set aside by a
+        # cue the reader reads; where not (the reader reads it as another roadmap's unit, a name before the list
         # governs it, or it is no mention: `NET_UNREAD_BOUNDS`), or where the net reports a layer the
         # structure gives to another roadmap (an id whose roadmap the reader leaves open), no more often than
         # counted there. A few dozen, one tree each, through the script as CI runs it: the exit status, the
-        # report and the needs alike
+        # needs `--stats` lists as followed, the net's report and the needs alike
         cases, kept_out, unread = compose_cases()
         assert len(cases) > 10000 and set(kept_out) <= set(COMPOSE_UNREAD), (len(cases), kept_out)
         generator, read, everything = load_generator(), {}, cases + unread
@@ -2443,20 +3507,22 @@ Gamma §2.1.
             one = self.root / f"composed-{n}"
             compose_tree(one, [case])
             code, output = self.run_script("--fix", root=one)
+            _code, stats = self.run_script("--stats", root=one)
             needs = {tuple(slug.split(".", 1)) for slug in self.items_of(one)[case["citer"]]["needs"]}
             net = {(m.group(3) or m.group(4)).split(".")[0] for m in NET_REPORT.finditer(output)}
-            return case, code, needs, {layer for _unit, layer in ERROR_LINE.findall(output)}, net
+            return case, code, needs, {layer for _unit, layer in FOLLOWED_LINE.findall(stats)}, net
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, os.cpu_count() or 4)) as pool:
             for case, code, needs, layers, net in pool.map(run, enumerate(sample)):
                 meant_needs, meant_excluded = case["meaning"]
-                assert (code, needs, layers, net) == (int(bool(meant_excluded or net)), meant_needs, meant_excluded,
+                assert (code, needs, layers, net) == (int(bool(net)), meant_needs, meant_excluded,
                                                       read[case["citer"]][2]), \
                     (case["home"], case["text"], code, needs, layers, net)
 
     def test_every_unread_form_of_the_review_is_reported(self) -> None:
         # each sentence of `BYPASS_FINDINGS` names an excluded unit in a form the reader once read not at all:
-        # the reader reports it, or the net does; each in `BYPASS_UNREPORTED` neither, for the reason given
+        # the reader follows it as a need (`--stats` lists it), or the net reports it; each in `BYPASS_UNREPORTED`
+        # neither, for the reason given
         generator, unreported = load_generator(), []
 
         def reported(n, finding, where, what, layer):
@@ -2508,28 +3574,30 @@ Gamma §2.1.
                  ("local", "the projector (1-P) and §3.2.", ["FamRoute.3.2"], []),
                  ("local", "Layer 9 or 3.1–3.3.", ["FamRoute.3.1", "FamRoute.3.2", "FamRoute.3.3", "FamRoute.9.1"], []),
                  ("local", "Layer 1 or 3.1–9.1.", ["FamRoute.1.1", "FamRoute.1.10", "FamRoute.3.1", "FamRoute.3.2",
-                                                   "FamRoute.3.3", "FamRoute.9.1"], ["8"]),
+                                                   "FamRoute.3.3", "FamRoute.8.1", "FamRoute.8.2", "FamRoute.9.1"],
+                  ["8"]),
                  ("other", "FamRoute Layer 9 – A priori bounds.", ["FamRoute.9.1"], []),
                  ("local", "Layer 9 PD duality.", ["FamRoute.9.1"], []),
                  ("other", "FamRoute Layers 3 and 9, PD spaces.",
                   ["FamRoute.3.1", "FamRoute.3.2", "FamRoute.3.3", "FamRoute.9.1"], []),
                  ("local", "the base (Layer 9, A) and Layer 3.", ["FamRoute.3.1", "FamRoute.3.2", "FamRoute.3.3"], []),
                  ("local", "§9.1 (1 or 8).", ["FamRoute.9.1"], []),
-                 ("other", "FamRoute Layers B and A supply the base.", [], ["A"])]
+                 ("other", "FamRoute Layers B and A supply the base.", ["FamRoute.A.1"], ["A"])]
         for n, (where, sentence, needs, layers) in enumerate(cases):
             root = self.root / f"review{n}"
             route = three.replace("*Needs:* B.1.\n", f"*Needs:* {sentence}\n", 1) if where == "local" else three
             family = adversarial_family(**{"Fam/FamRoute": route}, **({} if where == "local" else {"other": sentence}))
             self.tree(root, family, EXCLUDING)
             code, output = self.run_script("--fix", root=root)
+            _code, stats = self.run_script("--stats", root=root)
             citer = "FamRoute.B.2" if where == "local" else "FamOther.1.1"
             got = (code, sorted(self.items_of(root)[citer]["needs"]),
-                   sorted({k for _u, k in ERROR_LINE.findall(output)}))
-            assert got == (int(bool(layers)), needs, layers), (sentence, got, output)
+                   sorted({k for _u, k in FOLLOWED_LINE.findall(stats)}))
+            assert got == (0, needs, layers), (sentence, got, output, stats)
         root = self.root / "superscript"
         self.tree(root, adversarial_family("§8.1²3."), EXCLUDING)
         code, output = self.run_script("--fix", root=root)
-        assert "Traceback" not in output and "names FamRoute §8.1, which" in output, output
+        assert "Traceback" not in output and "names FamRoute §8.1, a unit of a layer" in output, output
 
     def test_the_net_reports_nothing_the_reader_accounts_for(self) -> None:
         # no report where no unit outside the goal is named, or where the reader reads the name: another
@@ -2563,8 +3631,8 @@ Gamma §2.1.
             assert "in a form that is not read (errors): 0" in stats, (name, stats)
 
     def test_the_net_reads_each_occurrence_as_the_text_shows_it(self) -> None:
-        # each sentence of `NET_OCCURRENCES`: the excluded layer it names reported by the reader or the net, or
-        # no report at all; as CI runs it, for a few: the exit status and the report
+        # each sentence of `NET_OCCURRENCES`: the excluded layer it names followed by the reader or reported by the
+        # net, or neither; as CI runs it, for a few: the exit status and the net's report
         generator, wrong = load_generator(), []
         for n, (where, sentence, layer) in enumerate(NET_OCCURRENCES):
             root = self.root / f"occurrence{n}"
@@ -2633,9 +3701,79 @@ Gamma §2.1.
         root = self.root / "fence-excluding"
         self.tree(root, deps(cases[0][1]), EXCLUDING)
         code, output = self.run_script("--fix", root=root)
-        assert code == 1 and "FamOther.1.1 needs FamRoute §8.1" in output, output
+        assert code == 0 and self.items_of(root)["FamOther.1.1"]["needs"] == ["Alpha.1.2", "FamRoute.8.1"], output
         code, output = self.run_script(root=root)
-        assert code == 1 and "FamOther.1.1 needs FamRoute §8.1" in output, output
+        assert code == 0 and "Umbrellas in sync" in output, output
+        code, output = self.run_script("--stats", root=root)
+        assert "followed: TauCetiRoadmap/Fam/FamOther/README.md:16: FamOther.1.1 needs FamRoute §8.1, in FamRoute " \
+               f"Layer 8 ({COMPARISON})\n" in output and "needs of them from the goal, followed: 1\n" in output, output
+
+    def test_headings_pair_fences_as_the_reader_does(self) -> None:
+        # the heading scanner and the reader take the blocks of a README from its own lines: a block of four backticks
+        # holding a line of three ends at the next line of four, so the *Needs:* paragraph and the heading after it
+        # are live; backticks do not close a tilde fence, nor does a shorter fence or one with text after it close a
+        # fence, and a longer one does; three backticks with a backtick after them open nothing, nor does a fence at
+        # four spaces; an empty block hides nothing; an unclosed one runs to the end; a heading in a block defines no
+        # unit and a *Needs:* line in one needs nothing; a fence closes before a CRLF line break; a roadmap's name
+        # in code font after backticks, the README's own name in words on a line of a block, or a name in words
+        # whose line break the reader moves, changes no block of the reader. Each line with text is a row of
+        # `definitions` exactly when the reader's text keeps it
+        def other(body, eol="\n"):
+            readme = "# Roadmap: other\n\n### 1.1 Cites the route\n\n" + body
+            return adversarial_family(**{"Fam/FamOther": readme.replace("\n", eol)})
+        fixture = "````markdown\n```\n````\n\n*Needs:* FamRoute §8.1."
+        alpha, after = "*Needs:* Alpha §1.2.\n\n", "\n\n### 1.3 After the block\n\n*Needs:* FamRoute §9.1.\n"
+        live = {"FamOther.1.1": ["FamRoute.8.1"], "FamOther.1.3": ["FamRoute.9.1"]}
+        behind = {"FamOther.1.1": ["Alpha.1.2"], "FamOther.1.3": ["FamRoute.9.1"]}
+        cases = [("four backticks holding three", other(fixture + after), live),
+                 ("a tilde fence holding backticks", other(alpha + "~~~\n```\n### 1.2 Inside\n~~~" + after), behind),
+                 ("a shorter closing fence", other(alpha + "````\n```\n### 1.2 Inside\n````" + after), behind),
+                 ("a longer closing fence", other(alpha + "```\n### 1.2 Inside\n`````" + after), behind),
+                 ("a closing fence with text after it", other(alpha + "```\n``` text\n### 1.2 Inside\n```" + after),
+                  behind),
+                 ("a backtick after three", other(alpha + "```x``` is code." + after), behind),
+                 ("a fence at four spaces", other(alpha + "    ```\n### 1.2 Not in a block\n    ```" + after),
+                  {**behind, "FamOther.1.2": []}),
+                 ("an empty block", other(alpha + "```\n```" + after), behind),
+                 ("a heading and a *Needs:* line in a block",
+                  other(alpha + "```markdown\n### 1.2 An example\n\n*Needs:* FamRoute §8.1.\n```" + after), behind),
+                 ("an unclosed block", other(alpha + "```" + after), {"FamOther.1.1": ["Alpha.1.2"]}),
+                 ("CRLF line breaks", other(alpha + "```\nexample\n```" + after, "\r\n"), behind),
+                 ("a name in code font after backticks", other("``` `Alpha`\n\n*Needs:* FamRoute §8.1." + after), live),
+                 ("the README's own name in words in a block",
+                  other("~~~\n~~~ Fam-Other\n§1.1 is an example\n~~~\n\n*Needs:* FamRoute §8.1." + after), live),
+                 ("a name in words across a line break",
+                  other("*Needs:* Fam\nRoute §8.1.\n\n```\nexample\n```" + after), live)]
+        generator = load_generator()
+        for n, (name, family, units) in enumerate(cases):
+            root = self.root / f"heading-fence{n}"
+            self.tree(root, family, UMBRELLA)
+            code, output = self.run_script("--fix", root=root)
+            assert code == 0, (name, output)
+            got = {slug: sorted(item["needs"]) for slug, item in self.items_of(root).items()
+                   if slug.startswith("FamOther.")}
+            assert got == units, (name, got)
+            tree = generator.Tree(root)
+            rm = tree.roadmaps["FamOther"]
+            tree.refs(rm)
+            rows, plain = {no for no, *_ in rm.readme.rows}, rm.plain.split("\n")
+            assert all((no in rows) == bool(plain[no - 1].strip()) for no, line in enumerate(rm.readme.lines, 1)
+                       if line.strip()), name
+        # with the supplier excluded the live need is followed, and a name of its layer that the reader does not read
+        # fails the check
+        root = self.root / "heading-fence-excluding"
+        self.tree(root, other(fixture + after), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 0 and self.items_of(root)["FamOther.1.1"]["needs"] == ["FamRoute.8.1"], output
+        code, output = self.run_script("--stats", root=root)
+        assert "followed: TauCetiRoadmap/Fam/FamOther/README.md:9: FamOther.1.1 needs FamRoute §8.1, in FamRoute " \
+               f"Layer 8 ({COMPARISON})\n" in output, output
+        root = self.root / "heading-fence-unread"
+        self.tree(root, other("````markdown\n```\n````\n\n*Needs:* FamRoute's Layer 8.\n"), EXCLUDING)
+        code, output = self.run_script("--fix", root=root)
+        assert code == 1 and "TauCetiRoadmap/Fam/FamOther/README.md:9: names FamRoute Layer 8," in output, output
+        code, output = self.run_script(root=root)
+        assert code == 1 and "in a form the generator does not read" in output, output
 
     def test_a_title_that_matches_no_heading_is_named(self) -> None:
         # an `exclude_layers` title that no layer heading has excludes nothing and is no error; `--stats` names it
@@ -2650,7 +3788,7 @@ Gamma §2.1.
 
     def test_a_parenthesised_list_reads_as_the_list(self) -> None:
         # a parenthesis of ids joined by `or`, `, or` or `, and` is read as the list it holds: `(Layers 8 or 9)` on
-        # B.2's line is the error on Layer 8 and the need of 9.1 that `Layers 8 or 9` is, and under a negation
+        # B.2's line is the need of 8.1, followed, and of 9.1 that `Layers 8 or 9` is, and under a negation
         # nothing
         for i, refs in enumerate(("Layers 8 or 9", "§8.1 or §9.1", "Layer 8, or Layer 9", "§8.1, and §9.1")):
             runs = []
@@ -2658,8 +3796,9 @@ Gamma §2.1.
                 root = self.root / f"paren-list{i}{j}"
                 self.tree(root, lettered_family(line, "Alpha §1.2"), EXCLUDING)
                 code, output = self.run_script("--fix", root=root)
-                runs.append((code, ERROR_LINE.findall(output), self.items_of(root)["FamRoute.B.2"]["needs"]))
-            assert runs[0] == runs[1] == (1, [("FamRoute.B.2", "8")], ["FamRoute.9.1"]), (refs, runs)
+                _code, stats = self.run_script("--stats", root=root)
+                runs.append((code, FOLLOWED_LINE.findall(stats), self.items_of(root)["FamRoute.B.2"]["needs"]))
+            assert runs[0] == runs[1] == (0, [("FamRoute.B.2", "8")], ["FamRoute.8.1", "FamRoute.9.1"]), (refs, runs)
             assert runs[2] == runs[3] == (0, [], []), (refs, runs)
 
     def test_an_id_before_of_name_is_that_roadmaps(self) -> None:
@@ -2676,33 +3815,40 @@ Gamma §2.1.
             assert code == 0 and "error" not in output, (line, output)
             needs = self.items_of(root)["FamOther.1.1"]["needs"]
             assert needs == ["Alpha.8.1", "FamRoute.9.1"], (line, needs)
-        # `of Layer 8` names no roadmap: `§8.1 of Layer 8` goes on with FamRoute's list (an excluded layer)
+        # `of Layer 8` names no roadmap: `§8.1 of Layer 8` goes on with FamRoute's list (an excluded layer, followed);
+        # the net reports `Layer 8` itself, which the reader does not read
         root = self.root / "of-layer"
         self.tree(root, {**lettered_family("B.1", "FamRoute §9.1 and §8.1 of Layer 8"), "Alpha": alpha}, EXCLUDING)
         code, output = self.run_script("--fix", root=root)
-        assert code == 1 and excluded_error("other", "§8.1", "8") in output, output
+        assert code == 1 and self.items_of(root)["FamOther.1.1"]["needs"] == ["FamRoute.8.1", "FamRoute.9.1"], output
+        assert "README.md:7: names FamRoute Layer 8, a unit of a layer" in output, output
+        assert "names FamRoute §8.1" not in output, output
+        code, output = self.run_script("--stats", root=root)
+        assert followed_need("other", "§8.1", "8") in output, output
 
     def test_of_and_a_word_that_names_no_roadmap_keeps_the_citation(self) -> None:
         # `of` and a capitalised word that names no roadmap leave a citation whole: `FamRoute §8.1 of Fermat’s last
-        # theorem` names the excluded §8.1, `Alpha §1.2 of Fermat’s last theorem` needs Alpha.1.2. `of Alpha`, in
-        # every form the reverse reader takes (`of_name`: plain, possessive, before a comma or a full stop, in code
-        # font, with the package prefix, in bold, after `the roadmap`), gives §8.1 to Alpha once; `of Alphabet` and
-        # `of Alph` name no roadmap, and §8.1 stays FamRoute's
+        # theorem` names the excluded §8.1, followed, `Alpha §1.2 of Fermat’s last theorem` needs Alpha.1.2. `of
+        # Alpha`, in every form the reverse reader takes (`of_name`: plain, possessive, before a comma or a full stop,
+        # in code font, with the package prefix, in bold, after `the roadmap`), gives §8.1 to Alpha once; `of
+        # Alphabet` and `of Alph` name no roadmap, and §8.1 stays FamRoute's
         alpha = SUPPLIERS["Alpha"] + "\n## Layer 8: eight\n\n### 8.1 Alpha's eight\n"
-        cases = [("the proof in FamRoute §8.1 of Fermat’s last theorem", 1, []),
-                 ("the proof in Alpha §1.2 of Fermat’s last theorem", 0, ["Alpha.1.2"])]
-        cases += [(f"FamRoute §9.1 or §8.1 of {name}", 0, ["Alpha.8.1", "FamRoute.9.1"])
+        cases = [("the proof in FamRoute §8.1 of Fermat’s last theorem", True, ["FamRoute.8.1"]),
+                 ("the proof in Alpha §1.2 of Fermat’s last theorem", False, ["Alpha.1.2"])]
+        cases += [(f"FamRoute §9.1 or §8.1 of {name}", False, ["Alpha.8.1", "FamRoute.9.1"])
                   for name in ("Alpha", "Alpha’s eight", "Alpha, as stated", "`Alpha`", "TauCetiRoadmap.Alpha",
                                "**Alpha**", "the roadmap Alpha")]
-        cases += [(f"FamRoute §9.1 or §8.1 of {word}", 1, ["FamRoute.9.1"]) for word in ("Alphabet soup", "Alph")]
+        cases += [(f"FamRoute §9.1 or §8.1 of {word}", True, ["FamRoute.8.1", "FamRoute.9.1"])
+                  for word in ("Alphabet soup", "Alph")]
 
         def run(n_case):
-            n, (line, code, needs) = n_case
+            n, (line, followed, needs) = n_case
             root = self.root / f"of-word{n}"
             self.tree(root, {**lettered_family("B.1", line), "Alpha": alpha}, EXCLUDING)
             got, output = self.run_script("--fix", root=root)
-            return line, (got, ERROR_LINE.findall(output), self.items_of(root)["FamOther.1.1"]["needs"]), \
-                (code, [("FamOther.1.1", "8")] if code else [], needs)
+            _code, stats = self.run_script("--stats", root=root)
+            return line, (got, FOLLOWED_LINE.findall(stats), self.items_of(root)["FamOther.1.1"]["needs"]), \
+                (0, [("FamOther.1.1", "8")] if followed else [], needs)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, os.cpu_count() or 4)) as pool:
             for line, got, expected in pool.map(run, enumerate(cases)):
@@ -2710,22 +3856,25 @@ Gamma §2.1.
 
     def test_of_and_a_word_that_names_no_roadmap_keeps_an_own_id(self) -> None:
         # on a section of the root family, `§8.1 of Fermat’s last theorem` is the roadmap's own §8.1, in an excluded
-        # layer: the error, exit 1; `§9.1 of …` is a need; so for `Layer 8 of …` and `Layer 9 of …`; `§8.1 of Alpha`
-        # is Alpha's (`of_name`), no error
+        # layer: a need, followed, which `--stats` lists; `§9.1 of …` is a need; so for `Layer 8 of …` and `Layer 9
+        # of …`; `§8.1 of Alpha` is Alpha's (`of_name`), and nothing is followed
         alpha = SUPPLIERS["Alpha"] + "\n## Layer 8: eight\n\n### 8.1 Alpha's eight\n"
-        cases = [("the proof in §8.1 of Fermat’s last theorem", 1, [], "§8.1"),
-                 ("the proof in §9.1 of Fermat’s last theorem", 0, ["FamRoute.9.1"], None),
-                 ("the proof in Layer 8 of Fermat’s last theorem", 1, [], "Layer 8"),
-                 ("the proof in Layer 9 of Fermat’s last theorem", 0, ["FamRoute.9.1"], None),
-                 ("the proof in §8.1 of Alpha", 0, ["Alpha.8.1"], None)]
-        for i, (line, code, needs, error) in enumerate(cases):
+        cases = [("the proof in §8.1 of Fermat’s last theorem", ["FamRoute.8.1"], "§8.1"),
+                 ("the proof in §9.1 of Fermat’s last theorem", ["FamRoute.9.1"], None),
+                 ("the proof in Layer 8 of Fermat’s last theorem", ["FamRoute.8.1"], "Layer 8"),
+                 ("the proof in Layer 9 of Fermat’s last theorem", ["FamRoute.9.1"], None),
+                 ("the proof in §8.1 of Alpha", ["Alpha.8.1"], None)]
+        for i, (line, needs, followed) in enumerate(cases):
             root = self.root / f"own-of-word{i}"
             self.tree(root, {**lettered_family(line, "Alpha §1.2"), "Alpha": alpha}, EXCLUDING)
             got, output = self.run_script("--fix", root=root)
-            assert got == code and (error is None or excluded_error("local", error, "8") in output), (line, output)
+            assert got == 0 and "error" not in output, (line, output)
             assert self.items_of(root)["FamRoute.B.2"]["needs"] == needs, (line, self.items_of(root)["FamRoute.B.2"])
             got, output = self.run_script(root=root)
-            assert got == code, (line, output)
+            assert got == 0, (line, output)
+            got, stats = self.run_script("--stats", root=root)
+            assert (followed_need("local", followed, "8") in stats) if followed else "    followed: " not in stats, \
+                (line, stats)
 
     def test_a_quoted_heading_wrapped_over_a_line_ends_at_its_quote(self) -> None:
         # a cue after a quoted heading reaches it when the heading wraps onto the next line of its paragraph
@@ -2738,12 +3887,14 @@ Gamma §2.1.
 
     def test_a_cue_governs_a_local_range_whole(self) -> None:
         # a cue on a range of the roadmap's own layers governs it whole, both ends and the layers between:
-        # `no Layers C–9 input` in B.2 is no error and no need, as the range spelled out in B.2 and the
-        # range after `FamRoute` in FamOther are; so `used by`, a negation after it, and a numeric range
+        # `no Layers C–9 input` in B.2 is no need, of an excluded layer or another, as the range spelled out in
+        # B.2 and the range after `FamRoute` in FamOther are; so `used by`, a negation after it, and a numeric
+        # range. Without the cue, the excluded layers inside the range are followed
         bare = self.root / "range-uncued"
         self.tree(bare, lettered_family("Layers C–9", "Alpha §1.2"), EXCLUDING)
         code, output = self.run_script("--fix", root=bare)
-        assert code == 1 and self.items_of(bare)["FamRoute.B.2"]["needs"] == ["FamRoute.9.1"], output
+        assert code == 0 and self.items_of(bare)["FamRoute.B.2"]["needs"] == [
+            "FamRoute.PD.1", "FamRoute.ALS.F.1", "FamRoute.8.1", "FamRoute.9.1"], output
         sentences = ("no Layers C–9 input", "used by Layers C–9", "Layers C–9 are not needed", "no Layers 8–9 input")
         for i, sentence in enumerate(sentences):
             spelled_out = sentence.replace("C–9", "C, PD, ALS.F, 8 and 9").replace("8–9", "8 and 9")
@@ -2757,22 +3908,27 @@ Gamma §2.1.
                 assert code == 0 and "error" not in output, (local, other, output)
                 needs = self.items_of(root)[citer]["needs"]
                 assert needs == [], (local, other, needs)
+                joined = [s for s in self.items_of(root) if s.startswith(("FamRoute.PD", "FamRoute.ALS", "FamRoute.8"))]
+                assert not joined, (local, other, joined)
                 code, output = self.run_script(root=root)
                 assert code == 0 and "Umbrellas in sync" in output, (local, other, output)
 
     def test_a_mixed_layer_list_keeps_its_qualifier(self) -> None:
-        # `FamRoute Layers B and 8` names FamRoute Layer B, of the goal, and FamRoute Layer 8, excluded: the
-        # failure, the report and the files of the two written apart
+        # `FamRoute Layers B and 8` names FamRoute Layer B, of the goal, which needs nothing, and FamRoute Layer 8,
+        # excluded, which is followed: the needs, the report of `--stats` and the files of the two written apart
         runs = []
         for i, other in enumerate(("FamRoute Layers B and 8", "FamRoute Layer B; FamRoute Layer 8")):
             root = self.root / f"mixed-list{i}"
             self.tree(root, lettered_family("B.1", other), EXCLUDING)
             code, output = self.run_script("--fix", root=root)
-            assert code == 1 and excluded_error("other", "Layer 8", "8") in output, (other, output)
-            assert self.items_of(root)["FamOther.1.1"]["needs"] == [], (other, self.items_of(root))
+            assert code == 0 and "error" not in output, (other, output)
+            assert self.items_of(root)["FamOther.1.1"]["needs"] == ["FamRoute.8.1"], (other, self.items_of(root))
             check_code, check_output = self.run_script(root=root)
-            assert check_code == 1 and excluded_error("other", "Layer 8", "8") in check_output, (other, check_output)
-            runs.append((code, output, self.files_of(root)))
+            assert check_code == 0 and "Umbrellas in sync" in check_output, (other, check_output)
+            _code, stats = self.run_script("--stats", root=root)
+            assert followed_need("other", "Layer 8", "8") in stats, (other, stats)
+            followed = [line for line in stats.splitlines() if line.startswith("    followed: ")]
+            runs.append((code, output, followed, self.files_of(root)))
         assert runs[0] == runs[1], runs
 
     def test_a_negation_governs_a_list_that_holds_a_lettered_layer(self) -> None:
@@ -2796,16 +3952,19 @@ Gamma §2.1.
     def test_a_layer_range_with_a_lettered_end_runs_in_readme_order(self) -> None:
         # lettered ids have no order but the README's: `Layers C–9` is C, PD, ALS.F, 8 and 9, the layer
         # headings of one level from one end to the other, so the excluded PD, ALS.F and 8 inside it are
-        # errors and 9 is a need; `Layers 9–C`, whose ends come the other way, is its two ends, reported as
-        # a numeric range that cannot be listed is
+        # needs, followed, and so is 9; `Layers 9–C`, whose ends come the other way, is its two ends, reported
+        # as a numeric range that cannot be listed is
         root = self.root / "range-mixed"
         self.tree(root, lettered_family("Layers C–9", "FamRoute Layers C–9"), EXCLUDING)
         code, output = self.run_script("--fix", root=root)
-        assert code == 1 and "error: the files are written without 6 need(s)" in output, output
+        assert code == 0 and "error" not in output, output
+        code, stats = self.run_script("--stats", root=root)
+        assert "needs of them from the goal, followed: 6\n" in stats, stats
         for citer, layer in itertools.product(("local", "other"), ("PD", "ALS.F", "8")):
-            assert excluded_error(citer, f"Layer {layer}", layer) in output, (citer, layer, output)
+            assert followed_need(citer, f"Layer {layer}", layer) in stats, (citer, layer, stats)
         items = self.items_of(root)
-        assert items["FamRoute.B.2"]["needs"] == items["FamOther.1.1"]["needs"] == ["FamRoute.9.1"], items
+        assert items["FamRoute.B.2"]["needs"] == items["FamOther.1.1"]["needs"] == [
+            "FamRoute.PD.1", "FamRoute.ALS.F.1", "FamRoute.8.1", "FamRoute.9.1"], items
         root = self.root / "range-reversed"
         self.tree(root, lettered_family("Layers 9–C", "FamRoute Layers 9–C"), EXCLUDING)
         code, output = self.run_script("--fix", root=root)
@@ -2852,6 +4011,7 @@ Gamma §2.1.
         end = next(i for i in range(start, len(lines)) if lines[i].startswith("- name:"))
         step = lines[start:end]
         assert "set -euo pipefail" in step, step
+        assert not [line for line in step if "without that need" in line], step    # the comments state the rule
 
         def first(test) -> int:
             return next(i for i, line in enumerate(step) if test(line))

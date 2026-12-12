@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import TauCeti.Analysis.Calculus.Morse.Index
 
 /-!
 # Harmonic analysis for dispersive equations: target signatures
@@ -23,10 +24,17 @@ segments and for Hölder continuous functions (§4.1–§4.2); the restriction t
 measures with ball growth and Fourier decay, and the Stein–Tomas theorem for the sphere
 (§6.2–§6.3);
 local smoothing for the Schrödinger group (§7.1); the sharp Kato smoothing identity and the
-Kenig–Ponce–Vega maximal estimate for the Airy group (§8.3–§8.4); and the bilinear refinement of
-the Strichartz estimate (§9.1). The fractional derivatives of non-Schwartz functions that the
-chain rules need are expressed through the `L²` Fourier transform (`IsRieszDerivOf`). No
-headline theorem of the README is left unstated.
+Kenig–Ponce–Vega maximal estimate for the Airy group (§8.3–§8.4); the bilinear refinement of the
+Strichartz estimate (§9.1); stationary phase at a nondegenerate critical point (§10.2); the
+Fourier decay of graph pieces of hypersurfaces with nonvanishing Gaussian curvature and with at
+least `k` nonvanishing principal curvatures (§10.3); and the Stein–Tomas theorem for such pieces
+(§10.4). The fractional derivatives of non-Schwartz functions that the chain rules need are
+expressed through the `L²` Fourier transform (`IsRieszDerivOf`). No headline theorem of the README
+is left unstated. Layer 10's supporting results, which are not headlines, stay in the README: the
+Gaussian formula and its expansion (§10.1), the full expansion and the uniform version of §10.2,
+the curvature identities of §10.3, through which the invertibility and the rank of the Hessian of
+`g` below mean nonvanishing Gaussian curvature and the number of nonvanishing principal
+curvatures, and the asymptotics of §10.3(c).
 -/
 
 @[expose] public section
@@ -243,5 +251,83 @@ theorem exists_lintegral_lintegral_mul_rieszSchrodinger_le [Nontrivial E] :
           C * ENNReal.ofReal (M ^ ((finrank ℝ E : ℝ) - 1) / N) * eLpNorm f 2 volume ^ 2 *
             eLpNorm g 2 volume ^ 2 := by
   sorry
+
+/-! ## Layer 10: stationary phase and curved hypersurfaces -/
+
+/-- The determinant of the Hessian `D²φ(x)` of `φ : E → ℝ` at `x`, the determinant of its matrix
+in Mathlib's orthonormal basis `stdOrthonormalBasis ℝ E`; a change of orthonormal basis has
+determinant `±1`, so it is the same in every orthonormal basis (Conventions, §10.2). -/
+def hessianDet (φ : E → ℝ) (x : E) : ℝ :=
+  (Matrix.of fun i j ↦ fderiv ℝ (fderiv ℝ φ) x (stdOrthonormalBasis ℝ E i)
+    (stdOrthonormalBasis ℝ E j)).det
+
+/-- **Stationary phase at a nondegenerate critical point** (§10.2): let `φ` be real and smooth, `a`
+smooth with compact support, and `x₀` a nondegenerate critical point of `φ`, the only critical
+point of `φ` in the support of `a`. With `d = dim E` and `H = D²φ(x₀)` of Morse index `ind`, for
+`t ≥ 1`,
+`|∫ e^{itφ} a − e^{itφ(x₀)} (2π/t)^{d/2} |det H|^{-1/2} e^{iπ(d − 2 ind)/4} a(x₀)|` is at most
+`C t^{-d/2-1}`. -/
+theorem exists_norm_integral_cexp_mul_sub_le {φ : E → ℝ} {a : E → ℂ} {x₀ : E}
+    (hφ : ContDiff ℝ ∞ φ) (ha : ContDiff ℝ ∞ a) (hac : HasCompactSupport a)
+    (hx₀ : TauCeti.IsNondegenerateCriticalPoint φ x₀)
+    (hcrit : ∀ x ∈ tsupport a, fderiv ℝ φ x = 0 → x = x₀) :
+    ∃ C : ℝ, ∀ t : ℝ, 1 ≤ t →
+      ‖(∫ x, Complex.exp (((t * φ x : ℝ) : ℂ) * Complex.I) * a x) -
+          Complex.exp (((t * φ x₀ : ℝ) : ℂ) * Complex.I) *
+            (((2 * π / t) ^ ((finrank ℝ E : ℝ) / 2) * |hessianDet φ x₀| ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
+            Complex.exp (((π / 4 * ((finrank ℝ E : ℝ) - 2 * (TauCeti.morseIndex φ x₀ : ℝ)) : ℝ) :
+              ℂ) * Complex.I) * a x₀‖ ≤
+        C * t ^ (-((finrank ℝ E : ℝ) / 2 + 1)) := by
+  sorry
+
+section GraphPieces
+
+variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
+  [MeasurableSpace F] [BorelSpace F]
+
+/-- **Fourier decay of a curved hypersurface** (§10.3(a)): let `y ↦ L y + g(y) e` be a graph piece
+of a hypersurface (`L` a linear isometry from `F`, of dimension `d − 1`, into `E`, of dimension
+`d`, and `e` a unit normal to its range), and `ψ` smooth with compact support on `F`. If the
+Hessian of `g` is invertible on the support of `ψ`, which is nonvanishing Gaussian curvature there,
+then
+`|∫ e^{-2πi⟪L y + g(y) e, ξ⟫} ψ(y) dy| ≤ C (1 + |ξ|)^{-(d-1)/2}`. -/
+theorem exists_norm_integral_graph_le (L : F →ₗᵢ[ℝ] E) {e : E} (he : ‖e‖ = 1)
+    (hLe : ∀ y, ⟪L y, e⟫_ℝ = 0) (hdim : finrank ℝ F + 1 = finrank ℝ E) {g : F → ℝ}
+    (hg : ContDiff ℝ ∞ g) {ψ : F → ℂ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
+    (hH : ∀ y ∈ tsupport ψ, (fderiv ℝ (fderiv ℝ g) y).IsInvertible) :
+    ∃ C : ℝ, ∀ ξ : E,
+      ‖∫ y, Complex.exp (((-(2 * π * ⟪L y + g y • e, ξ⟫_ℝ) : ℝ) : ℂ) * Complex.I) * ψ y‖ ≤
+        C * (1 + ‖ξ‖) ^ (-((finrank ℝ F : ℝ) / 2)) := by
+  sorry
+
+/-- **Littman's decay for at least `k` nonvanishing principal curvatures** (§10.3(b)): for a
+graph piece as in `exists_norm_integral_graph_le`, if the Hessian of `g` has rank at least `k` on
+the support of `ψ`, then `|∫ e^{-2πi⟪L y + g(y) e, ξ⟫} ψ(y) dy| ≤ C (1 + |ξ|)^{-k/2}`. -/
+theorem exists_norm_integral_graph_le_of_le_finrank_range (L : F →ₗᵢ[ℝ] E) {e : E}
+    (he : ‖e‖ = 1) (hLe : ∀ y, ⟪L y, e⟫_ℝ = 0) (hdim : finrank ℝ F + 1 = finrank ℝ E)
+    {g : F → ℝ} (hg : ContDiff ℝ ∞ g) {ψ : F → ℂ} (hψ : ContDiff ℝ ∞ ψ)
+    (hψc : HasCompactSupport ψ) {k : ℕ}
+    (hk : ∀ y ∈ tsupport ψ,
+      k ≤ finrank ℝ (LinearMap.range (fderiv ℝ (fderiv ℝ g) y : F →ₗ[ℝ] F →L[ℝ] ℝ))) :
+    ∃ C : ℝ, ∀ ξ : E,
+      ‖∫ y, Complex.exp (((-(2 * π * ⟪L y + g y • e, ξ⟫_ℝ) : ℝ) : ℂ) * Complex.I) * ψ y‖ ≤
+        C * (1 + ‖ξ‖) ^ (-((k : ℝ) / 2)) := by
+  sorry
+
+/-- **The Stein–Tomas theorem for curved hypersurfaces** (§10.4): for `d ≥ 2`, a graph piece
+`y ↦ L y + g(y) e` as in `exists_norm_integral_graph_le`, a compact `W ⊆ F` on which the Hessian
+of `g` is invertible, and `1 ≤ p ≤ 2(d + 1)/(d + 3)`,
+`(∫_W |𝓕 f (L y + g(y) e)|² dy)^{1/2} ≤ C ‖f‖_p` for Schwartz `f`. -/
+theorem exists_lintegral_graph_norm_fourier_sq_le (hd : 2 ≤ finrank ℝ E) (L : F →ₗᵢ[ℝ] E)
+    {e : E} (he : ‖e‖ = 1) (hLe : ∀ y, ⟪L y, e⟫_ℝ = 0) (hdim : finrank ℝ F + 1 = finrank ℝ E)
+    {g : F → ℝ} (hg : ContDiff ℝ ∞ g) {W : Set F} (hW : IsCompact W)
+    (hH : ∀ y ∈ W, (fderiv ℝ (fderiv ℝ g) y).IsInvertible) {p : ℝ≥0∞} (hp₁ : 1 ≤ p)
+    (hp : p ≤ ENNReal.ofReal (2 * (finrank ℝ E + 1) / (finrank ℝ E + 3))) :
+    ∃ C : ℝ≥0, ∀ f : 𝓢(E, ℂ),
+      (∫⁻ y in W, ‖𝓕 (f : E → ℂ) (L y + g y • e)‖ₑ ^ 2) ^ (1 / 2 : ℝ) ≤
+        C * eLpNorm f p volume := by
+  sorry
+
+end GraphPieces
 
 end TauCetiRoadmap.DispersiveHarmonicAnalysis

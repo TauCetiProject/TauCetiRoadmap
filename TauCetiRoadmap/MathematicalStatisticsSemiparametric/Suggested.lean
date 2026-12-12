@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Probability.Quantile
-public import TauCeti.Probability.Moments.SampleMean
+public import TauCeti.Probability.Moments.Sample.Mean
 public import TauCeti.Probability.Moments.Mixture
 
 /-!

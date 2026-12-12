@@ -1393,7 +1393,7 @@ one-click rotation acts on matchings, and the negligible ideal of the
 closure pairing is divided out. Identify its even restriction with
 Subfactors 6.1's shaded TL planar algebra example, `P_(n,±)=P[2n]`, the
 shading-switch isomorphism being the identity on matchings; positivity
-and the restriction to permitted moduli come from Subfactors 3.2
+and the restriction to permitted moduli come from Subfactors 3.2–3.3
 and 6.1. Prove the strand is
 symmetrically self-dual, so TL(δ) is an unshaded factor planar algebra
 in the sense above with `P[n]=Hom(1,x^⊗n)` in its rectangular category.
@@ -1514,7 +1514,7 @@ examples with their corner/K-theory data.
   index is `2·1`. A count of basis elements gives 2 in both cases.
 
 *Needs:* CA1b, CA2a, CA2b, CA7; HilbertModules H3; Subfactors 2.1–2.5,
-3.2, 6.1–6.4, 7.1–7.2, 8.1–8.2;
+3.2–3.3, 6.1–6.4, 7.1–7.2, 8.1–8.2;
 FreeProbability F2, F4; OperatorKTheory K1–K2.
 
 ### Examples
@@ -1526,7 +1526,7 @@ of `ℂ²` onto ℂ.
 
 ### Dependencies
 
-CA1b, CA2a, CA2b and CA7; HilbertModules H3; Subfactors 2.1–2.5, 3.2,
+CA1b, CA2a, CA2b and CA7; HilbertModules H3; Subfactors 2.1–2.5, 3.2–3.3,
 6.1–6.4, 7.1–7.2 and 8.1–8.2; FreeProbability F2 and F4; OperatorKTheory
 K1–K2.
 
@@ -2431,7 +2431,7 @@ The positive Temperley–Lieb quotients and their C*-inductive limit are
 Subfactors 3.3. The unitary Temperley–Lieb category is
 TemperleyLiebOperatorAlgebras Layer 3, which consumes CA1a (3.2–3.3) and
 CA2a (3.3); this roadmap builds the unshaded positive TL factor planar
-algebra it needs in CA8 directly from Subfactors 3.2 and 6.1.
+algebra it needs in CA8 directly from Subfactors 3.2–3.3 and 6.1.
 Hilbert C*-modules, their adjointable and module compact operators,
 interior tensor products, imprimitivity bimodules, linking algebras and
 the Rieffel correspondence are HilbertModules H1–H3; CA1a and CA1b
@@ -2530,7 +2530,7 @@ structure to the actions, modules and bimodules, and CA6 uses that twist.
     a base point as characters `TauCeti.universalGradingGroup C →* kˣ`, for a finite
     semisimple abelian k-linear rigid category with simple unit over an
     algebraically closed field k;
-  - `TauCeti.CategoryTheory.Monoidal.Pivotal.FrobeniusSchur`:
+  - `TauCeti.CategoryTheory.Monoidal.Pivotal.FrobeniusSchur.Basic`:
     `TauCeti.frobeniusSchurIndicator k V n`, for a positive integer n the
     trace of Ng–Schauenburg's rotation operator on `𝟙_ C ⟶ V^⊗n` in a
     k-linear pivotal category, the indicator `ν_n(V)` whenever that space

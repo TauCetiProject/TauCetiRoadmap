@@ -765,7 +765,7 @@ over a quasi-separated algebraic space `U` of finite type over `k`, the flat pul
 lines 1986–1990, in its Situation 2.1 with `B = S = Spec k` and `δ = 0`, as in 2.3, so that the
 induced `δ_{U/B}` is the dimension of the closure of a point; read through 2.3, under which
 3.1's `p^*` is the flat pullback of its Definition 10.1, lines 484–494); `s^*` is its inverse. On
-schemes it is SchemeAndStackFoundations §5.2's `chow_affine_bundle`. Route, carried out on `A_*`
+schemes it is SchemeAndStackFoundations §5.13's `chow_affine_bundle`. Route, carried out on `A_*`
 through 2.3 as in the proof of stacks-chow-spaces Lemma 27.3 (lines 1991–2007): surjectivity by
 Noetherian induction with the localisation sequence of 3.3, from a dense open subscheme of `U`
 (stacks-chow-spaces Remark 7.2, lines 314–315), over which it is `chow_affine_bundle` (its Lemma
@@ -779,9 +779,9 @@ on such spaces are steps of this statement: the first reduces by étale localisa
 open subscheme, to SchemeAndStackFoundations §5.4's projective bundle theorem. *Needs:* for homotopy
 invariance, 2.2; 2.3 (its statements on algebraic spaces, through which the statement is read from
 stacks-chow-spaces Lemma 27.3, and on schemes, through which SchemeAndStackFoundations §§5.2–5.4
-apply); 3.1; 3.2 (the pushforward along closed immersions in the first Chern class,
+and 5.13 apply); 3.1; 3.2 (the pushforward along closed immersions in the first Chern class,
 stacks-chow-spaces Definition 18.1, and in the localisation sequence, and along `ℙ(N ⊕ O_U) → U` in the
-projective-bundle formula, its Lemma 27.1, lines 1907–1911); 3.3; SchemeAndStackFoundations §§5.2–5.4.
+projective-bundle formula, its Lemma 27.1, lines 1907–1911); 3.3; SchemeAndStackFoundations §§5.2–5.4, 5.13.
 
 Define *refinedGysin* `f^! : Z_i(Y) → A_{i−c}(X)` by `f^![T] := (U → X)_*(ℱ · T)`
 (vistoli1989 (3.10), p. 638, lines 1081–1100). Prove, integrally, that `f^!` passes to rational
@@ -811,7 +811,7 @@ cone of that proof, p. 640, lines 1151–1154, and the scheme Gysin maps of the 
 
 - Homotopy invariance: for a vector bundle `p : N → U` of constant rank `c` over a quasi-separated
   algebraic space `U` of finite type over `k`, `p^* : A_j(U) → A_{j+c}(N)` is an isomorphism for every
-  `j`, integrally, with inverse `s^*`; on schemes it is SchemeAndStackFoundations §5.2's
+  `j`, integrally, with inverse `s^*`; on schemes it is SchemeAndStackFoundations §5.13's
   `chow_affine_bundle` under 2.3.
 - For a morphism `q : Y′ → Y` of such algebraic spaces and the induced `p : X′ → X`, `f^! q_* = p_* f^!`
   for `q` proper and `f^! q^* = p^* f^!` for `q` flat (vistoli1989 Theorem 3.12, p. 639, lines 1110–1117, and
@@ -861,7 +861,7 @@ cone of that proof, p. 640, lines 1151–1154, and the scheme Gysin maps of the 
 
 ### Dependencies
 
-Layers 1–2; SchemeAndStackFoundations §§1.20, 5.2–5.5;
+Layers 1–2; SchemeAndStackFoundations §§1.20, 5.2–5.5, 5.13;
 VirtualFundamentalClass §1.5; Mathlib
 `AlgebraicGeometry.AlgebraicCycle.map`. Within the layer, 3.1 and 3.2 precede 3.3; 3.4 and 3.5 use
 3.1–3.3; within 3.5, homotopy invariance on algebraic spaces precedes the Gysin maps and needs neither
@@ -974,7 +974,7 @@ Let `ℳ` be a stack and `π : E → ℳ` a vector bundle of constant rank `r` w
 `s`. Prove that `π^* : A_i(ℳ)_ℚ → A_{i+r}(E)_ℚ` is an isomorphism with inverse `s^!` of 4.2. Route:
 `s^!π^* = id` by the vector-bundle case of vistoli1989 Lemma 5.5 (p. 654, lines 1673–1684); surjectivity from a
 proper cover `X → ℳ`, the proper cover `E_X := E ×_ℳ X → E`, Lemma 3.8, homotopy invariance on schemes
-(SchemeAndStackFoundations §5.2 `chow_affine_bundle`) and push–pull (4.1). For a vector bundle `E` on
+(SchemeAndStackFoundations §5.13 `chow_affine_bundle`) and push–pull (4.1). For a vector bundle `E` on
 `ℳ`, define *stackChernClass* `c_i(E)`, acting on `A_*(𝒢′)_ℚ` for every morphism `𝒢′ → ℳ` from a stack,
 by the Chern classes of SchemeAndStackFoundations §5.4 on proper coverings of the integral
 substacks of `𝒢′`, as in 4.2 (vistoli1989 pp. 614 and 651–652, lines 96–99 and 1570–1602; fulton1998 Chapter 3). Prove that
@@ -984,7 +984,7 @@ pushforward (projection formula), flat representable pullback and the Gysin maps
 self-intersection formula `s^! s_* α = c_r(E) ∩ α` for `α ∈ A_*(ℳ)_ℚ` (fulton1998 Corollary 6.3;
 SchemeAndStackFoundations `gysin_self_intersection` through a proper cover). This extends
 VirtualFundamentalClass §2.3 from separated stacks to all stacks of Convention 1. *Needs:* 1.1, 3.1,
-4.1–4.2; SchemeAndStackFoundations §§5.2, 5.4–5.5.
+4.1–4.2; SchemeAndStackFoundations §§5.2, 5.4–5.5, 5.13.
 
 **API.**
 
@@ -1029,7 +1029,7 @@ pushforward. *Needs:* 2.3, Layer 3, 4.1–4.3; VirtualFundamentalClass §§2.1�
 
 ### Dependencies
 
-Layers 1–3; SchemeAndStackFoundations §§5.2, 5.4–5.5; VirtualFundamentalClass §§1.5, 2.1–2.5.
+Layers 1–3; SchemeAndStackFoundations §§5.2, 5.4–5.5, 5.13; VirtualFundamentalClass §§1.5, 2.1–2.5.
 Within the layer, 4.1 → 4.2 → 4.3 → 4.4.
 
 ## Layer 5: intersection rings, moduli spaces, quotients and points
@@ -1622,7 +1622,7 @@ those of 2.1–2.2. Prove:
   components, so that no reducedness of `Y` is used and its multiplicities enter `β`; on a smooth
   ambient kresch1999b Theorem 3.1 is a statement about `β` (p. 10, lines 334–336 name the rational
   equivalence of this proof). VirtualFundamentalClass §2.5's rational equivalence is Vistoli's
-  (behrend-fantechi1997 Propositions 3.3–3.4), which vistoli1989 Lemmas 3.16 and 4.6 (p. 641, lines 1172–1174
+  (behrend-fantechi1997 Propositions 3.3–3.4), which vistoli1989 Lemmas 3.16 and 4.6 (pp. 641 and 648, lines 1172–1174
   and 1451–1470) build on a reduced equidimensional scheme by normalising a blow-up; there it has the
   same boundary as `β`, and no statement here uses that the two agree in `W_*`;
 - `β(Y′, X)` commutes with smooth base change `Y_1 → Y` (kresch1999b Proposition 2.1, p. 6, lines 205–207, and
@@ -2517,8 +2517,8 @@ The pin has no algebraic stacks, no Chow groups of stacks and no cotangent compl
   Noetherian base, `Hom_S(X, Y)` for projective `X`, `Y` flat over `S` is an open subscheme of a
   Hilbert scheme of `X ×_S Y`, with its universal family), used in 9.1 for the scheme of morphisms
   from a fixed curve.
-- §§5.1–5.6: Chow groups of schemes locally of finite type over `k`, proper pushforward, flat
-  pullback, `localization_exact`, `chow_affine_bundle`, the first Chern class, projective bundles
+- §§5.1–5.6 and 5.13: Chow groups of schemes locally of finite type over `k`, proper pushforward, flat
+  pullback, `localization_exact`, `chow_affine_bundle` (§5.13), the first Chern class, projective bundles
   and Chern classes with the splitting principle, normal cones, `deformationToNormalCone`, refined
   Gysin maps of regular immersions that need not be closed with `excess_intersection` and
   `gysin_self_intersection`, exterior products, and the intersection product on smooth schemes
