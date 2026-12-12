@@ -565,11 +565,11 @@ renormalization estimates (Bai 1999, Theorem 2.4; AGZ Theorem 2.1.21 is the i.i.
 of one infinite array, almost surely the empirical spectral measures converge weakly to
 `semicircleReal 0 1` (Bai 1999, Theorem 2.1). The real part of the mean is removed by the rank bound
 of §1.2. The imaginary part `ic S/√n`, where `S` has `+1` above the diagonal and `-1` below it, has
-full rank and eigenvalues `c cot((2k-1)π/2n)/√n`; the fewer than `4|c| n^{3/4}` of them that exceed
-`n^{-1/4}` in absolute value are removed by the rank bound, and the rest by the Lévy-distance form
-of Hoffman–Wielandt (Bai 1999, proof of Theorem 2.1, with Lemmas 2.2–2.3). The diagonal is removed
-by truncation at `ε√n`, the rank bound for the few large entries and the operator-norm bound for the
-rest. The centred case with a diagonal of finite second moment is T Theorem 2.4.2. No fourth moment
+eigenvalues `c cot((2k-1)π/2n)/√n` (including a zero eigenvalue when `n` is odd); at most
+`4|c| n^{3/4}` of them exceed `n^{-1/4}` in absolute value. Remove these by the rank bound and
+control the rest by the Lévy-distance form of Hoffman–Wielandt (Bai 1999, proof of Theorem 2.1,
+with Lemmas 2.2–2.3). Remove the diagonal by truncation at `ε√n`, the rank bound for the few large
+entries and the operator-norm bound for the rest. The centred case with a diagonal of finite second moment is T Theorem 2.4.2. No fourth moment
 is required for the global law. Provide the resolvent proof's self-consistency estimate, fluctuation
 bound, stability and uniqueness argument in the upper half-plane, and the identification with §3.3.
 *Needs:* §§4.1–4.2, 1.2, 3.2, 3.3.
@@ -956,10 +956,11 @@ measurable, so for bounded Borel `B₁, …, B_m` the joint count law, the law o
 `P(N(B) = 0)`. Define the `k`-point correlation function relative to a reference measure `μ` by
 the factorial-moment identity
 `E ∏ⱼ N(Bⱼ)(N(Bⱼ)-1)⋯(N(Bⱼ)-kⱼ+1) = ∫_{B₁^{k₁}×⋯×B_m^{k_m}} ρ_k dμ^k` for pairwise disjoint
-`Bⱼ` and `k = ∑ kⱼ` (AGZ Definition 4.2.3 and Lemma 4.2.5(b)). Prove that when the counts have
-exponential moments the correlation functions determine the joint count law, since the
-generating function `E ∏ⱼ zⱼ^{N(Bⱼ)} = ∑_k ∏ⱼ (zⱼ-1)^{kⱼ}/kⱼ! · E ∏ⱼ N(Bⱼ)(N(Bⱼ)-1)⋯(N(Bⱼ)-kⱼ+1)`
-is then entire. Under `x ↦ c(x-a)`, `c > 0`, the counts
+`Bⱼ` and `k = ∑ kⱼ` (AGZ Definition 4.2.3 and Lemma 4.2.5(b)). When `E exp(η ∑ⱼ N(Bⱼ)) < ∞` for
+some `η > 0`, prove that the correlation functions determine the joint count law. The expansion
+of the generating function `E ∏ⱼ zⱼ^{N(Bⱼ)} = ∑_k ∏ⱼ (zⱼ-1)^{kⱼ}/kⱼ! · E ∏ⱼ N(Bⱼ)(N(Bⱼ)-1)⋯(N(Bⱼ)-kⱼ+1)`
+holds near `z = (1, …, 1)` and determines the generating function on the unit polydisc by analytic
+uniqueness. Under `x ↦ c(x-a)`, `c > 0`, the counts
 become `N'(B) = N(a + c⁻¹B)` and the correlation functions relative to Lebesgue measure become
 `ρ'_k(y) = c^(-k) ρ_k(a+y₁/c, …, a+y_k/c)`. Convergence of point processes in this roadmap means
 convergence of joint count laws on bounded Borel sets whose boundaries are Lebesgue-null, and of
@@ -1016,8 +1017,10 @@ Lemmas 1–2 and (1.14)) and AGZ §4.2.2, are outside this definition.
 
 For an accepted kernel `K` and pairwise disjoint relatively compact Borel `B₁, …, B_m`, a joint
 count law of `K` on `(B₁, …, B_m)` is a probability measure `P` on `ℕ^m` whose generating function
-is the Fredholm determinant: `∑_{k ∈ ℕ^m} P{k} ∏ⱼ zⱼ^{kⱼ} = det(I - ∑ⱼ (1-zⱼ) 1_{Bⱼ} K 1_{Bⱼ})`
-for `z ∈ ℂ^m` with every `|zⱼ| ≤ 1`. Prove that it is unique when it exists, since a probability
+is the Fredholm determinant `∑_{k ∈ ℕ^m} P{k} ∏ⱼ zⱼ^{kⱼ} = det(I + K_W M_g)`
+for `z ∈ ℂ^m` with every `|zⱼ| ≤ 1`. Here `W = ⋃ⱼ Bⱼ`, `K_W` is the restriction to `L²(W)`, and
+`M_g` multiplies by `g = ∑ⱼ (zⱼ-1) 1_{Bⱼ}`; the determinant retains the cross-window blocks of
+`K_W` (Soshnikov 2000, Theorem 2, (1.28)). Prove that it is unique when it exists, since a probability
 measure on `ℕ^m` is determined by its generating function on the closed unit polydisc, that its
 factorial moments are `∫_{B₁^{k₁}×⋯×B_m^{k_m}} det[K(xᵢ,xⱼ)] dμ^k` (so `det[K(xᵢ,xⱼ)]` are its
 correlation functions in the sense of §8.1), and that its void probability is
@@ -1057,6 +1060,9 @@ Part C; Tau Ceti `Matrix.det_gram_le_prod_norm_sq`.
   matrices and zero integral operator, yet `∫_{[0,1]} K(x,x) dx = 1`; its `det[K(xᵢ,xⱼ)]` are the
   correlation functions of the unit-rate Poisson process, whose void probability on `[0,1]` is
   `e^{-1} ≠ det(I-0) = 1`. Continuity of the kernel excludes it.
+- `K = φ⊗φ` with `‖φ‖ = 1`, with half the mass of `|φ|²` on each of two disjoint bounded windows:
+  exactly one point lies in their union, and the joint generating function is `(z₁+z₂)/2`.
+  Keeping only the two diagonal blocks would instead give `(1+z₁)(1+z₂)/4`.
 - `K = λ φ⊗φ` with `‖φ‖ = 1`: for `0 ≤ λ ≤ 1` the count law on `B` is Bernoulli(`λ∫_B φ²`),
   with `P(N(B)=0) = 1 - λ∫_B φ² = det(I-K_B)`; for `λ > 1` the contraction bound fails and
   `det(I-K) = 1-λ < 0` is the value at `z = 0` of no generating function.
