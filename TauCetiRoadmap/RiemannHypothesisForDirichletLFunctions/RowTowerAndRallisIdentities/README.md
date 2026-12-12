@@ -656,7 +656,7 @@ is linear algebra.
 *Needs:* ThetaChainsOnDefiniteUnitaryGroups §2.2, ThetaChainsOnDefiniteUnitaryGroups §2.3, ThetaChainsOnDefiniteUnitaryGroups §2.3c, ThetaChainsOnDefiniteUnitaryGroups §2.4, ThetaChainsOnDefiniteUnitaryGroups §2.7, ThetaChainsOnDefiniteUnitaryGroups §2.8, ThetaChainsOnDefiniteUnitaryGroups §2.9, ThetaChainsOnDefiniteUnitaryGroups §2.9a, 5.1, 5.2a; AutomorphicSpectralTheory 4.5, 4.10 and DiscreteSeriesCoefficientsAndAutomorphicMetrics §9.1; AutomorphicFormsOnReductiveGroups
 §2.4 (discrete series); DiscreteSeriesCoefficientsAndAutomorphicMetrics §2.4a (d) (integrability of the lowest-`K`-type
 coefficients of gapped discrete series); BaseChangeAndGaloisRepresentationsForUnitaryGroups §13.8a (joint cuspidality);
-FiniteReductiveGroups §§1.2, 1.3, 1.4, 2.2, 2.7, 5.7, 6.3. *Sources:* (Harish-Chandra; Godement; Wallach) for `ℋ^♮`.
+FiniteReductiveGroups §§1.2, 1.3, 1.4, 2.2, 2.7, 5.2, 5.7, 6.3. *Sources:* (Harish-Chandra; Godement; Wallach) for `ℋ^♮`.
 (i): follows from [FormalProof],
 `Development/AbelianVarietyTheory/Proofs/FlagMeasures/ExistsOrthonormalCuspidalIsometricIntertwinersStatement.lean`
 (`GlobalTheory.T.exists_orthonormal_cuspidal_isometric_intertwiners`),
