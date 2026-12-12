@@ -343,7 +343,7 @@ codimension `> n − i`, the mixed space `X ×^G U` is a quasi-projective scheme
 Define `A^G_i(X) = A_{i + l − g}(X ×^G U)` and prove that it does not depend on `(V, U)`
 (Edidin–Graham 1998, Definition-Proposition 1, by Bogomolov's double fibration; for `X` a point,
 Totaro 1999, Theorem 1.1 and Definition 1.2). Prove that such `(V, U)` exist for every `i`
-(Edidin–Graham 1998, Lemma 12). *Needs:* 1.1; SchemeAndStackFoundations §§5.1, 5.2; Mathlib
+(Edidin–Graham 1998, Lemma 12). *Needs:* 1.1; SchemeAndStackFoundations §§5.1, 5.2, 5.13; Mathlib
 `CommHopfAlgCat`.
 
 **Checks.**
@@ -367,10 +367,10 @@ homotopy invariance for equivariant vector bundles and for equivariant affine bu
 equivariant torsors `E → X` under an equivariant vector bundle `V` (Edidin–Graham 1998, §§2.3–2.6:
 Proposition 1 for proper pushforward and flat and lci pullback, Definition-Proposition 2 and the
 remark after it for Chern classes and the product on smooth `X`, Proposition 3 for the localisation
-sequence), all deduced from SchemeAndStackFoundations §§5.2–5.6 applied to the mixed spaces of 2.1,
+sequence), all deduced from SchemeAndStackFoundations §§5.2–5.6 and 5.13 applied to the mixed spaces of 2.1,
 which inherit Convention 5 (invariant closed and open subschemes, and equivariant vector bundles,
 of a quasi-projective `X` with a linearised ample sheaf are again of that kind). Homotopy
-invariance for vector bundles is `chow_affine_bundle` of SchemeAndStackFoundations §5.2, which
+invariance for vector bundles is `chow_affine_bundle` of SchemeAndStackFoundations §5.13, which
 covers total spaces of locally free sheaves only. For a torsor `E` under `V`, let
 `0 → V → Ṽ → O → 0` be the extension it defines, so that `E` is the preimage of `1` in `Ṽ` and
 `E = ℙ(Ṽ) ∖ ℙ(V)` in the projective bundles of lines; the localisation sequence (§5.2) for
@@ -380,7 +380,7 @@ extension `Ṽ` descends with `E`. This is the argument of Fulton 1998, Theorem 
 projective completion `ℙ(V ⊕ 1)`, run on a nonsplit extension. Prove invariance under change of
 presentation: if `[X/G] ≅ [Y/H]` with `X` and `Y` smooth, then `A^*_G(X) ≅ A^*_H(Y)` as graded
 rings, graded by codimension, by the double fibration of Edidin–Graham 1998, Proposition 9.
-*Needs:* 2.1; 1.4; SchemeAndStackFoundations §§5.2–5.6.
+*Needs:* 2.1; 1.4; SchemeAndStackFoundations §§5.2–5.6, 5.13.
 
 **Checks.**
 
@@ -442,7 +442,7 @@ With 1.4, `Pic [X/G] ≅ A¹_G(X)`. *Needs:* 1.1, 1.4; 2.1, 2.2; SchemeAndStackF
 
 ### Dependencies
 
-Layer 1 (1.1, 1.4); SchemeAndStackFoundations §§3.4, 5.1–5.6; Mathlib `CommHopfAlgCat`. Within the
+Layer 1 (1.1, 1.4); SchemeAndStackFoundations §§3.4, 5.1–5.6, 5.13; Mathlib `CommHopfAlgCat`. Within the
 layer, 2.1 → 2.2 → 2.3 and 2.2 → 2.4.
 
 ## Layer 3: computations
@@ -570,7 +570,7 @@ Boundaries with the shared owners:
 | Material | Owner | Boundary |
 | --- | --- | --- |
 | Graded algebras, their affine charts and localisation comparisons | AlgebraicVectorBundles L2A; StableReduction's relative Proj consumes it | Layer 0 uses Mathlib's `GradedAlgebra` and `HomogeneousLocalization` and that roadmap's affine graded-ring interface; it defines no graded quasi-coherent carrier. Its own addition is the `ℤ`-grading of `A_f` in all degrees, negative ones included (0.3), which the nonnegatively graded interface does not supply after inversion; 0.3 proves the comparison with that interface on the nonnegative part. |
-| Group spaces and their actions, quotient stacks, torsors, quasi-coherent modules on stacks, Picard groups of schemes, Chow groups of schemes and their operations, equivariant modules for a discrete group, moduli stacks of pointed curves | SchemeAndStackFoundations §§1.13, 1.15, 1.21, 1.22, 2.23, 3.4, 4.15, 5.1–5.6 | Layer 1 constructs the equivariant theory on those objects: linearised sheaves are descent data for `X → [X/G]` through `QCoh.presentationEquiv`, `Pic [X/G]` is the group of isomorphism classes of invertible objects of `Stacks.QCoh [X/G]`, and for a finite constant group the linearised sheaves are the invertible objects of `EquivariantModules`. No second quotient-stack, line-bundle or Chow carrier is introduced. |
+| Group spaces and their actions, quotient stacks, torsors, quasi-coherent modules on stacks, Picard groups of schemes, Chow groups of schemes and their operations, equivariant modules for a discrete group, moduli stacks of pointed curves | SchemeAndStackFoundations §§1.13, 1.15, 1.21, 1.22, 2.23, 3.4, 4.15, 5.1–5.6, 5.13 | Layer 1 constructs the equivariant theory on those objects: linearised sheaves are descent data for `X → [X/G]` through `QCoh.presentationEquiv`, `Pic [X/G]` is the group of isomorphism classes of invertible objects of `Stacks.QCoh [X/G]`, and for a finite constant group the linearised sheaves are the invertible objects of `EquivariantModules`. No second quotient-stack, line-bundle or Chow carrier is introduced. |
 | `G`-linearised invertible sheaves on flag varieties | SchubertGeometry S3 (`G/B⁻`, `G/P⁻`) | SchubertGeometry S3 builds the `G/B⁻` case itself, with its root-theoretic statements (dominance, ampleness, Schubert divisors); 1.4 restricted to `G/B⁻` agrees with it. Layer 1 is the producer for an arbitrary scheme with an action: the groupoid with its equivariant isomorphisms and scalar automorphisms, tensor, dual, pullback, base change, the forgetful map to `LineBundleClass`, associated lines `G ×^H χ` and the fibre equivalence on `G/H` (1.4), and the comparison of two linearisations of one line by a character (1.3). |
 
 Out of scope: equivariant cohomology of topological spaces, equivariant K-theory, Chow groups of
@@ -616,7 +616,7 @@ actions `Action G X` (1.1); §1.15, torsors and `Gm S` (1.4); §1.21, `actionQuo
 (1.1, 2.4); §4.15, `StableCurves.Mbar` with its open substack `Mbar.smooth` of smooth curves, for
 `M_{1,1}` and `M_{0,n}` (3.2–3.4); §5.1, `ChowGroup κ X k`, and §§5.2–5.6, proper pushforward,
 flat pullback, the localisation sequence, the first Chern class `Chow.c1`, projective bundles and
-Chern classes, Gysin maps and intersection products (Layer 2).
+Chern classes, Gysin maps and intersection products (Layer 2); §5.13, `chow_affine_bundle` (2.1, 2.2).
 
 ## References
 
