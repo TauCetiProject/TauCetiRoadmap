@@ -292,10 +292,16 @@ these hypotheses for the actual quantum data. Prove here that the
 chosen phase τ+/Δ and κ have finite order, and establish the actual
 lift's congruence-kernel containment with a proved level and its
 finite-quotient representation, using Dong–Lin–Ng Theorem II(i), printed
-p.2124. Discharge that the actual nondegenerate quantum category is a
-modular category over ℂ and that (sMat,κT), with the matched source
-generator and normalization conventions, is its modular representation.
-The theorem then gives n=ord(κT), N∣n∣12N with N=ord(T); its part(ii)
+p. 2124 in the published version. Discharge that the actual nondegenerate
+quantum category is modular over ℂ; construct its category with reversed
+braiding and inverse twist, preserving the spherical trace and dimensions.
+The source's §1.3, printed p. 2128, defines s̃_ij with a dual on i and
+t̃=diag(θ). Prove for the reversed category that s̃=S, t̃=T and p⁺=τ−
+in this roadmap's conventions. Thus (sMat,κT) is a modular representation
+of THAT reversed category, with the scalar lift matched explicitly;
+κ³=τ+/Δ=Δ/τ− gives the required normalization. Apply Theorem II to this
+representation, not to an unmatched projective lift of the original category.
+The theorem then gives n=ord(κT), N∣n∣12N with N=ord(T); its part (ii)
 gives the cyclotomic field. Finite order of κ and τ+/Δ follows by comparing
 κT with T. Finite level and cyclotomic rationality are conclusions of
 this theorem, not additional hypotheses. These quantum-specialization targets are not
@@ -345,8 +351,11 @@ as hypotheses. The quantum root/phase realization and scalar-extension
 comparison are owned here, while C_K retains its quantum-root owner. Source for
 the modular-representation Galois laws: Dong–Lin–Ng, Theorem II(ii)–(iv);
 its actual modular-category and modular-representation hypotheses are
-discharged here. Finite level and cyclotomic rationality are conclusions
-of parts(i)–(ii); source normalization and the chosen matrix realization
+discharged for the reversed category and the SAME (sMat,κT) lift above.
+Transport the signed-permutation and Galois laws through this source
+normalization comparison; its simple labels and twist-order N are unchanged.
+Finite level and cyclotomic rationality are conclusions of parts (i)–(ii);
+source normalization and the chosen matrix realization
 still require comparison and do not follow from a Weyl sum.
 
 For C_quot use the proved K_quot-model and a specified field embedding
@@ -461,6 +470,8 @@ general quantum-category, centre or modularization comparisons.
   https://doi.org/10.1007/s002080050011. The numbered quotient argument
   used here is the [DGNO] proposition above.
 - Dong, Lin and Ng, *Congruence property in conformal field theory*,
-  Algebra & Number Theory 9 (2015), Theorem II(ii)–(iv),
-  https://doi.org/10.2140/ant.2015.9.2121; consumed with its exact
-  finite-level and modular-representation hypotheses.
+  Algebra & Number Theory 9 (2015), Theorem II(i)–(iv), printed p. 2124,
+  and §1.3, printed p. 2128, in the published version,
+  https://doi.org/10.2140/ant.2015.9.2121; consumed with its
+  modular-category and modular-representation hypotheses, after the
+  reversed-braiding/inverse-twist normalization comparison above.
