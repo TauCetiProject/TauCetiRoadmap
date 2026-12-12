@@ -297,12 +297,35 @@ Theorems 16.2–16.3 (manuscript pp.43–51), under rationality, real-graded
 irreducibles, the finitely generated lower-truncated generalized-module
 condition, and convergence and extension for products or iterates.
 The Virasoro source [H3] is q-alg/9505020, Theorem 3.5, Proposition 3.7
-and Theorem 3.8 (manuscript pp.17–19). Selected reproduced OCR proof
-text was read, not a newly verified PDF/journal-page dictionary. H3 §7
-pp.31–32 presents only the m=2 finite-generation proof; the full §6
-convergence chain, 48-factor comparison and external FHL/FLM inputs
-remain separate obligations. These locators refine the existing inputs.
+and Theorem 3.8 (manuscript pp.17–19). Its §6 and §7 reproduced OCR proof
+text has been read; this is not a verified PDF/journal-page dictionary
+or qualification of all cited external proofs.
 
+For the §6 convergence supplier, retain the minimal-model singular-vector
+and BPZ inputs, regular-singular continuation, and the all-state weight
+induction. At the passage from (6.12) to (6.13), supply the actual
+minimal-model collision-channel log-free theorem or a complete proof that
+the collision logarithmic coefficients vanish. Regular singularity and
+absence of logarithms at the original channel alone do not supply it:
+log(1−w) is analytic near w=0 but has a logarithmic singularity at w=1.
+No general regular-singular-to-log-free adapter is asserted here.
+
+Lemma 6.1 and the displayed m=2 reductions must be transported through
+the actual finite tensor-factor module and intertwiner dictionaries.
+The tensor-product Hom-space comparison gives finite sums of factor
+intertwiners; using one pure tensor requires the separately justified
+minimal-model fusion multiplicity at most one. For finite sums, prove
+absolute convergence term by term and combine the finite analytic
+extensions on the same branches; add factor weights and extension
+exponents, and retain a common lower bound from the finitely many terms.
+Then establish the finite-factor induction for the specified 48-factor
+frame, including its conformal-vector and restricted-dual comparisons.
+Section 7 displays the m=2 finite-generation argument; its
+FHL 4.7.4 decomposition and Dong–Mason/Li spanning inputs, the finite
+fixed-weight count and the general finite-factor induction remain explicit
+suppliers. These source steps do not prove all-state Jacobi, simplicity,
+or the actual four-sector frame comparison. External FHL/FLM inputs
+remain unqualified where their full proofs have not been read.
 The full twisted module has ground weight 3/2, and the chosen lift of θ
 multiplies a vector with k oscillators by (−1)^(k+1). Hence T⁺ is integrally
 graded with lowest weight 2. The full four-sector A/B fields use the branch
