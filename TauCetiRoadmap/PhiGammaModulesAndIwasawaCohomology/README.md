@@ -310,7 +310,7 @@ Retain the derived coefficient triangles and their ordinary reduction comparison
 under this specialization. Sources: NoncommutativeAndEquivariantIwasawa §F.3; Nekovář, *Selmer complexes*,
 §§3.7, 4.1.1–4.1.3 and 4.2.1–4.2.9; Stacks Tag 07KY for the Milnor sequence. *Needs:*
 NoncommutativeAndEquivariantIwasawa §F.3; ProfiniteCohomology Layers 0–12; PerfectoidTowers P9.0;
-DerivedModuleAlgebra §§1.T.1,1.1,S.1; native localization; PadicMeasuresIwasawaAlgebras §5.2.
+DerivedModuleAlgebra §§1.1, S.1 and Tau Ceti's module towers; native localization; PadicMeasuresIwasawaAlgebras §5.2.
 
 For a profinite `G`, a closed normal subgroup `H`, quotient `Q=G/H` and a finite discrete continuous
 `G`-module `F`, the finite-coefficient Hochschild–Serre roof denotes the specialization of
@@ -322,7 +322,7 @@ finite-index transfer, cup maps, edge maps and five-term sequence; nothing is re
 coefficient condition concerns `F`, not the generally infinite groups of cochains.
 Sources: NoncommutativeAndEquivariantIwasawa §F.3; NSW, Chapter II §4, Theorem 2.4.1, p.111.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.3 cochains, coherent Hochschild–Serre and duality;
-PerfectoidTowers P9.0; DerivedModuleAlgebra §§1.T.1 and 1.1.
+PerfectoidTowers P9.0; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers.
 
 For an open normal subgroup `H` with finite quotient `Q`, construct the compact finite-descent map `RΓ(G,T) ≃ RΓ(Q,RΓ(H,T))` as the finite-quotient application of this derived Hochschild–Serre roof to the imported
 cochains, using it modulo `ϖ^m`. Keep the coherent `Q` action before passing to the limit; the result is
@@ -334,7 +334,7 @@ finite-index transfer for compact finite descent. Sources: NSW, Chapter II §4, 
 Nekovář, *Selmer complexes*, §§4.1.1–4.1.3; the cochain-limit contracts above. The Banach period version is the
 separate target of §3.6; compact descent does not assert exactness of Banach invariants.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.3 cochains, coherent Hochschild–Serre and duality;
-PerfectoidTowers P9.0; DerivedModuleAlgebra §§1.T.1 and 1.1.
+PerfectoidTowers P9.0; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers.
 
 For finite `K/ℚ_p`, use NoncommutativeAndEquivariantIwasawa §F.3's arithmeticLocalDuality on finite
 `O_E`-lattices and finite-dimensional E-representations, including its evaluation pairing, invariant and Euler
@@ -397,7 +397,7 @@ Use the field core and construct §§1.0–1.0c before the relative and equivari
 coefficients throughout; the later uniform finiteness argument does not assume such a filtration for affinoid
 families.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.3 cochains, coherent Hochschild–Serre and duality;
-PerfectoidTowers P9.0; DerivedModuleAlgebra §§1.T.1 and 1.1.
+PerfectoidTowers P9.0; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers.
 
 ### 1.0 Cyclotomic norm fields and field realization
 
@@ -532,7 +532,7 @@ For `e>0`, construct the finite étale degree-e map `X_(R,ed)→X_(R,d)` and its
 quotienting by `φ^d`; pullback corresponds to iterating the module's Frobenius e times. Sources: KL-I
 Definition 6.3.1, Theorems 6.3.12 and 8.7.7, Definition 8.7.11, manuscript pp.138,141–142,178–179.
 *Needs:* §1.0b extended period rings; AdicSpaces Layer 6 curve; AdicSpacesPartII §§R0.3 and R0.5;
-AlgebraicVectorBundles §§L0A–L2B.
+AlgebraicVectorBundles Layers 1–4.
 
 The chosen untilt gives a Cartier divisor `Z_(R,d)` on `X_(R,d)` by its theta section. Construct the
 patching rings `B_(e,R,d)=Γ(X_(R,d)∖Z_(R,d),O)`, `B_(dR,R,d)^+` from the completion along `Z_(R,d)`, and
@@ -548,7 +548,7 @@ the classical B-pair specialization specializes to `d=1` and the ordinary `(B_e,
 assertions are §1.6. For finite `E` include coefficient extension and field restriction/trace. Sources: KL-I
 Theorem 8.9.6 and Definitions 9.3.9, 9.3.11, manuscript pp.188,197.
 *Needs:* §1.0b extended period rings; AdicSpaces Layer 6 curve; AdicSpacesPartII §§R0.3 and R0.5;
-AlgebraicVectorBundles §§L0A–L2B.
+AlgebraicVectorBundles Layers 1–4.
 
 Construct the period-sheaf cohomology roof for (R,d,A) identifying the `φ^d−1` cohomology of the period-module
 realization with its native derived bundle cohomology and the difference-map complex of
@@ -648,7 +648,7 @@ including finite products and finite coefficient-field extensions (KPX Definitio
 pp.6–7).
 *Needs:* §1.1 relative annuli; RigidAnalyticGeometry §§1.1–1.4 affinoid products and §§6.1–6.3 coherent
 sheaves; AdicSpacesPartIII §R3.4 dense restrictions, dense Banach inverse-system exactness and Theorems A–B;
-PadicFunctionalAnalysis §§1.3–1.4 finite Banach-module topologies; DerivedModuleAlgebra §§1.T.1 and 1.1
+PadicFunctionalAnalysis §§1.3–1.4 finite Banach-module topologies; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers
 for derived inverse limits.
 
 Define uniform finite generation, respectively uniform finite presentation, by the existence of one
@@ -2070,7 +2070,7 @@ model `g(m⊗λ)=gm⊗[ḡ]⁻¹λ`; `id⊗ι` identifies the opposite conventio
 This is the specialization interface for SelmerIwasawaCohomology §§3.1–3.2. The analytic Banach coefficient
 extension uses the strict completed cochain comparisons of §3.6 and the weight exhaustion of §2.8; it is not
 obtained by declaring all affinoid Banach spaces compact.
-*Needs:* §0.6 arithmetic cochains; DerivedModuleAlgebra §§1.T.1 and 1.1 inverse limits; ProfiniteCohomology
+*Needs:* §0.6 arithmetic cochains; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers (inverse limits); ProfiniteCohomology
 Shapiro; §3.6 strict completed cochain comparison; §2.8 weight discs.
 
 **API.**

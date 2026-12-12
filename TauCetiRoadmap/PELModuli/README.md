@@ -585,7 +585,7 @@ and Hilbert 90 for `G_m`, `TauCeti.hilbert90`). *Needs:* M0.7, M0.8;
 TauCetiRoadmap.AdelicAlgebraicGroups §4.1 (coordinate/geometric torsor comparison, local triviality and the real Hasse
 principle for semisimple simply connected groups); the continuous Hilbert-90 library supplier;
 TauCetiRoadmap.ClassFieldTheory Layer 13; TauCetiRoadmap.ReductiveGroups Layer 6;
-TauCetiRoadmap.ModularCurves §0E; SchemeAndStackFoundations §§1.15 and 2.3;
+TauCetiRoadmap.ModularCurves §0.5; SchemeAndStackFoundations §§1.15 and 2.3;
 ShimuraVarieties §P.5 `TauCeti.Shimura.real_approximation_tori`.
 
 **Checks.**
@@ -2070,7 +2070,7 @@ maps (AlgebraicModuliForArithmeticGeometry §8.3, `FramedDeformation`, `familyVe
 For a larger geometric residue field, first make the specified coefficient base change and choose
 a `k`-rational lift on the base-changed chart; its completion is not identified with the original stalk.
 *Needs:* M1.7, M2.1; AbelianSchemesAndArithmeticModuli A4.7; AlgebraicModuliForArithmeticGeometry
-Layer 8; SchemeAndStackFoundations §§4.2, 4.4 and 4.6 (`ArtinLocalAlg`, Schlessinger's theorem, deformations of smooth schemes and line bundles); TauCetiRoadmap.ModularCurves §7D.
+Layer 8; SchemeAndStackFoundations §§4.2, 4.4 and 4.6 (`ArtinLocalAlg`, Schlessinger's theorem, deformations of smooth schemes and line bundles); TauCetiRoadmap.ModularCurves §7.4.
 
 **Checks.**
 
@@ -3715,7 +3715,7 @@ with flat base change. In general apply `keel_mori` directly to the finite
 inertia stack of M2.8 and M2.4; existence of a neat prime-to-`□` cover is
 not needed. For the all-prime Siegel problem use the compatible presentations
 after localizing at `3` and `4` from M6.3. *Needs:* M6.2, M6.3, M6.4; SchemeAndStackFoundations §1.23 (`keel_mori`, `IsCoarseModuliSpace`);
-AlgebraicModuliForArithmeticGeometry Layer 5; TauCetiRoadmap.ModularCurves §9E.
+AlgebraicModuliForArithmeticGeometry Layer 5; TauCetiRoadmap.ModularCurves §6.5.
 
 **Checks.**
 

@@ -909,7 +909,7 @@ If `K` has cohomological (respectively Tor) amplitude `[a,b]`, the tensor has th
 corresponding amplitude bound `[a+c,b+d]`. Construct cospecialization with coherent
 specialization and path composition. (SGA 4 XV–XVI; Stacks §§59.93–59.94,
 Definition 59.93.1, tag 0GJP.) *Needs:* F.1, properBaseChange, smoothBaseChange;
-geometric points and strict henselizations from SchemeAndStackFoundations and ModularCurves Layer 4D.
+geometric points and strict henselizations from SchemeAndStackFoundations and ModularCurves Layer 0.9.
 
 **Checks.**
 
@@ -1242,7 +1242,7 @@ limit of the `ℓ`-power parts of the normalized characters `θ_{L,can}` of Stac
 
 (Stacks Project, Section 15.114, Lemma 09EE, Definition 0BU4, Lemma 0BU5, Lemma 0BU7, Remark 0BU8.)
 *Needs:* Mathlib `HenselianLocalRing`, `IsDiscreteValuationRing`, `ValuationSubring.inertiaSubgroup`;
-Tau Ceti `TauCeti.genericFiber`, `TauCeti.specialFiber`; F.0 and F.2–F.3; for the local-field comparison, pinned `TauCeti.inertiaTameCharacter`, `TauCeti.inertiaPadicTameCharacter`, `TauCeti.coe_proj_inertiaTameCharacter_apply` and henselian prime-to-residue roots-of-unity lifting.
+Tau Ceti `TauCeti.genericFiber`, `TauCeti.specialFiber`; F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 and F.2.1–F.2.7, F.3.0, F.3; for the local-field comparison, pinned `TauCeti.inertiaTameCharacter`, `TauCeti.inertiaPadicTameCharacter`, `TauCeti.coe_proj_inertiaTameCharacter_apply` and henselian prime-to-residue roots-of-unity lifting.
 
 **Checks.**
 
@@ -1279,7 +1279,7 @@ and an irreducible element of `R` stays irreducible in it (ModularCurves Layer 4
 `TauCeti.StrictHenselization.maximalIdeal_eq_map`, Stacks 04GP). This section adds only the
 packaging as a trait with its separable closure of the fraction field. *Needs:* Mathlib
 `IsDiscreteValuationRing`, `HenselianLocalRing`, `IsSepClosure`, `SeparableClosure`; §F.0.1
-geometric points; Tau Ceti's strict henselization (supplier table); ModularCurves Layer 4D.
+geometric points; Tau Ceti's strict henselization (supplier table); ModularCurves Layer 0.9.
 
 **Checks.**
 
@@ -1479,7 +1479,7 @@ canonical derived-continuity maps for the relevant functors are equivalences. Ke
 and `lim¹` terms, reductions, proper/`Rf!` comparison, cup/group/coefficient coherence.
 Do not apply the torsion `D⁺` lower-shriek construction directly to a discrete `ℤ_ℓ` sheaf.
 (Bhatt–Scholze §§5–6; Illusie 1994 §4.4.) *Needs:* normalizedAdicSystems;
-F.2–F.3 finite-level operations and finiteness; EnhancedDerivedSheaves §0.3.
+F.2.1–F.2.7, F.3.0, F.3 finite-level operations and finiteness; EnhancedDerivedSheaves §0.3.
 
 **Checks.**
 
@@ -1537,7 +1537,7 @@ and proper/smooth/`Rf!` exchange, cup/Künneth and group/Galois compatibility on
 domains. (Bhatt–Scholze §§5–6, especially §6.8; Mathlib Sites/ElladicCohomology.lean.)
 *Needs:* normalizedAdicSystems, classicalAdicRealization;
 SchemeAndStackFoundations §2.17 (repleteness, w-contractible covers, left completeness);
-F.2 exchanges and EnhancedDerivedSheaves §0.3.
+F.2.1–F.2.7 exchanges and EnhancedDerivedSheaves §0.3.
 
 **Checks.**
 
@@ -1658,7 +1658,7 @@ Include finite `E/ℚ_ℓ` by scalar extension, using `O_E` lattices, and bounde
 `ℚ̄_ℓ` objects defined over finite `E`.
 (Bhatt–Scholze Definition 6.8.3, Proposition 6.8.4(4)–(6), Lemma 6.8.13,
 Proposition 6.8.14 and Lemma 7.4.10; flat scalar extension.) *Needs:* normalizedAdicSystems
-through adicFiniteness; §F.0.2 finiteEtaleGaloisCategory; F.2 Künneth;
+through adicFiniteness; §F.0.2 finiteEtaleGaloisCategory; F.2.1–F.2.7 Künneth;
 §F.4.0 (Tau Ceti `Subgroup.isCompact_closure_iff_exists_stable_lattice` and
 `TauCeti.GaloisLattice.IntegralModel.nonempty`); Mathlib finite-dimensional trace/determinant.
 
@@ -1723,7 +1723,7 @@ completeness under the respective F.2–F.3 hypotheses and verified uniform boun
 `X_(k^sep) = lim X_(k′)` over the finite separable extensions `k′/k`, for continuity of the action
 on finite-level cohomology of a qcqs `X`; Bhatt–Scholze §§5–6 for passing the operations through
 realization.)
-*Needs:* normalizedAdicSystems through rationalAdicRealization; F.2–F.3 finite-level
+*Needs:* normalizedAdicSystems through rationalAdicRealization; F.2.1–F.2.7, F.3.0, F.3 finite-level
 operations; §F.0.4 universalHomeomorphismEtaleEquivalence and §F.10.2 finite-level Frobenius bridge.
 
 **Checks.**
@@ -1883,7 +1883,7 @@ in trait-duality applications: construct the trait dualizing complex by its dime
 then finite-type exceptional pullback and local biduality. Retain finite-Tor hypotheses; this
 construction supplies absolute-purity applications. Adic duality is the realization of F.4.
 (SGA 4 XVIII §3; SGA 4½ [Th. finitude] §4; ILO XVII §§0–2.)
-*Needs:* F.1–F.4, including §F.3a; §§0.7–0.11 (support localization,
+*Needs:* F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, including §F.3a; §§0.7–0.11 (support localization,
 finite trace, smooth trace and curve duality on their stated torsion domains);
 SchemeAndStackFoundations §0.21. Higher-dimensional duality and trait dualizing complexes are built here.
 
@@ -1935,7 +1935,7 @@ coefficient ring. Consumers of formal trace and correspondence arguments use its
 More on Étale Cohomology, Lemmas 63.9.1–63.9.4, tags 0F7I, 0F7J, 0F7K and 0F7L, for `Rf_!`, its
 composition and associativity isomorphisms and its base change; Lemma 63.10.7, tag 0GL5, for the
 projection formula; Lemmas 63.11.1 and 63.11.7, tags 0G2C and 0GLE, for `f^!` and its exchange with `Rg_*`;
-SGA 4, Exposé XVII, §5, for the formalism.) *Needs:* §§0.7–0.8, F.2, F.4 and this section.
+SGA 4, Exposé XVII, §5, for the formalism.) *Needs:* §§0.7–0.8, F.2.1–F.2.7, F.4.0–F.4.6 and this section.
 
 **Checks.**
 
@@ -1968,7 +1968,7 @@ regular immersion followed by a smooth morphism (ILO XVI, Definitions 2.5.1–2.
 Theorem 2.5.5); no regularity is assumed. Its being an isomorphism for a closed immersion of
 regular schemes is the absolute-purity theorem of LefschetzPencilsAndVanishingCycles §0.10.
 (SGA 4 XVIII 3.2; SGA 5 VII; ILO XVI §§1–2.)
-*Needs:* F.2, F.4–F.5; §§0.9–0.11; SchemeAndStackFoundations §§5.1–5.5 (Chow groups and their pushforward, Chern classes, normal bundles).
+*Needs:* F.2.1–F.2.7, F.4.0–F.4.6, F.5; §§0.9–0.11; SchemeAndStackFoundations §§5.1–5.5 (Chow groups and their pushforward, Chern classes, normal bundles).
 
 **Checks.**
 
@@ -1998,7 +1998,7 @@ over a field `k` that is not algebraically closed it holds with the geometric co
 `RΓ(X_k̄, ℚ_ℓ)` on the right; with the arithmetic cohomology `RΓ(X_et, ℚ_ℓ)` it holds when `k`
 is separably closed (§F.0.4) and can fail otherwise, as the last two Checks show. (SGA 5 III, VII, cycle-class and Lefschetz
 formalism; F.6 projection/self-intersection formulas.) *Needs:* §F.2.6 etaleKunneth;
-F.4 adicFiniteness and rationalAdicRealization; F.5–F.6 duality and diagonal Gysin;
+F.4.0–F.4.6 adicFiniteness and rationalAdicRealization; F.5–F.6 duality and diagonal Gysin;
 §0.9 / cycleClasses; SchemeAndStackFoundations §5.4 Chern classes; GrothendieckEulerForms Layers 2
 and 5 (triangulated `K₀` and Euler characteristics of bounded complexes).
 
@@ -2035,7 +2035,7 @@ F.4 for realization. The formula is valid over arbitrary `k`; geometric speciali
 `X_k̄` and `Z_k̄`. Prove separately VanishingCycles.etaleWeakLefschetz for a smooth ample
 hyperplane section of a smooth projective variety: isomorphism below the middle degree and
 injection at the middle, on the same coefficient domain. (SGA 5 VII; SGA 4 XIV §3; SGA 7 XVIII §§2–5.)
-*Needs:* F.3–F.4, F.6; §0.9; SchemeAndStackFoundations §§0.3, 5.4 (`relativeProj`, `projectiveBundle`, `projectiveBundle_dual_convention`);
+*Needs:* F.3.0, F.3, F.4.0–F.4.6, F.6; §0.9; SchemeAndStackFoundations §§0.3, 5.4 (`relativeProj`, `projectiveBundle`, `projectiveBundle_dual_convention`);
 StableReduction Layer 4 (Rees-algebra blow-ups).
 
 **Checks.**
@@ -2188,7 +2188,7 @@ amplitude and a bounded finite-projective `R`-representative. This is perfectnes
 total complex, without projectivity of its cohomology modules. No invertibility of `|G|`
 is assumed. (Stacks §64.13, Proposition 64.13.1, tag 03TV, proof with right coefficient
 modules; §64.16, Steps 4–7, tag 03UF.) *Needs:* §F.0.2 finite étale torsors;
-F.1 enhanced module sheaves and coherent actions; F.2 compact-support construction;
+F.1 enhanced module sheaves and coherent actions; F.2.1–F.2.7 compact-support construction;
 F.3 geometric finiteness and cohomological dimension; EnhancedDerivedSheaves §§0.1–0.4; §§0.7–0.8 (enhancement and arbitrary-ring torsion lower shriek).
 The noncommutative projection and Tor argument on this torsor domain are targets here.
 

@@ -196,8 +196,8 @@ The signature and expression API includes:
   source and target the unit and value 2; an empty diagram has value 1.
 
 *Needs:* Mathlib structural objects and monoidal functors;
-TemperleyLieb Layer 2's monoidal presentation; PivotalSpherical Layers 0–1
-and 10 for the dual/pivotal/ribbon extensions. The tensor-signature scope is
+TemperleyLieb Layer 2's monoidal presentation; PivotalSpherical Layer 10
+and Tau Ceti's duals and pivotal structures for the dual/pivotal/ribbon extensions. The tensor-signature scope is
 Joyal–Street I, Theorems 1.2 and 3.7; the extra duality signatures are the
 extension specified in the last paragraph of Downstream consumers (Selinger
 §§4.1–4.7).
@@ -301,8 +301,8 @@ The interpretation and comparison API includes:
   conditions fail, whereas they both hold for identity between equal choices.
 
 *Needs:* §§0.1–0.2; Mathlib `ExactPairing` and braided strong functors;
-PivotalSpherical Layers 0–1 for chosen dual and pivotal functor comparisons
-and Layer 10's central equivalence with its fixed curl formula.
+Tau Ceti's duals and pivotal structures for chosen dual and pivotal functor comparisons
+and PivotalSpherical Layer 10's central equivalence with its fixed curl formula.
 
 ### Examples
 
@@ -973,7 +973,7 @@ The pivotal diagram and closure API includes:
   Full-turn naturality has scalar 2ω on both sides, whereas replacing its
   label by the unrelated coupon 3·id would give 3ω.
 
-*Needs:* Layers 0, 1 and 4; PivotalSpherical Layers 0–2 for pivotal
+*Needs:* Layers 0, 1 and 4; Tau Ceti's duals and pivotal structures and PivotalSpherical Layer 2 for pivotal
 structures, redundant dual compatibility and traces, and Layer 7 for the
 finite-dimensional representation example. Freyd–Yetter Theorem 4.4
 supplies the category-generated case; arbitrary port counts are an

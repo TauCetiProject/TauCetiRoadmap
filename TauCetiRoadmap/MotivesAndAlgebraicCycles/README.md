@@ -600,7 +600,7 @@ The dual-number examples isolate the categorical hypotheses in Jannsen's theorem
 
 ### Dependencies
 
-Layers 0–2 and finite-dimensional algebra, with PivotalSpherical Layers 1–3 and 7 supplying generic trace, dimension and finite semisimplicity. Section 3.2 supplies the additional endomorphism-algebra criterion. The unconditional semisimplicity theorem uses no standard conjecture. The grading, signed symmetry and radical-lifting refinements explicitly assume algebraic Künneth components. Abstract neutral and relative reconstruction is in Layer 6 and can be proved independently of the geometric layers.
+Layers 0–2 and finite-dimensional algebra, with Tau Ceti's pivotal structures and PivotalSpherical Layers 2–3 and 7 supplying generic trace, dimension and finite semisimplicity. Section 3.2 supplies the additional endomorphism-algebra criterion. The unconditional semisimplicity theorem uses no standard conjecture. The grading, signed symmetry and radical-lifting refinements explicitly assume algebraic Künneth components. Abstract neutral and relative reconstruction is in Layer 6 and can be proved independently of the geometric layers.
 
 ## Layer 4: transfer foundations, geometric motives, and compact support
 

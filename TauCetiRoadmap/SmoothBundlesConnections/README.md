@@ -994,7 +994,7 @@ construction; no complex structure on the base is needed.
 - The Liouville measure of `dx∧dy` on `ℝ²` is Lebesgue measure, and that of `2dx∧dy` is twice it;
   the orientation is irrelevant for the measure though not for the top-form integral.
 
-*Needs:* DifferentialGeometry 5.5, 12.4; Tau Ceti `riemannianVolume`.
+*Needs:* DifferentialGeometry 5.5a, 12.4; Tau Ceti `riemannianVolume`.
 
 ### B2.5 Frame bundles, reductions and the adjoint bundle
 

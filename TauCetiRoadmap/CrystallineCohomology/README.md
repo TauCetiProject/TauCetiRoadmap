@@ -2385,7 +2385,7 @@ Tags 0FPK, 0FPL, 0FPM; [StacksCoh] §20.25, Tag 01FP.
 
 *Needs:* §CR.2.1 (*Enhanced crystalline direct image and global sections*); DerivedDeRhamCohomology
 §5.8 (*Base-linear ringed-site realization*), §5.8.1 (*Raw lci sheaves and realization*),
-§§1.14–1.15; DerivedModuleAlgebra §§0.2, 1.1, 1.T.1;
+§§1.14–1.15; DerivedModuleAlgebra §§0.2 and 1.1; Tau Ceti's module towers;
 EnhancedDerivedSheaves §§0.1–0.3, E1.4 (`ClassicalDerived.enhancedCategory`,
 `ClassicalDerived.replacements`, `ClassicalDerived.tensorHom`, `ClassicalDerived.inverseLimits`,
 `enhancedPullback`, `enhancedPushforward`); SchemeAndStackFoundations §2.18.
@@ -2470,7 +2470,7 @@ reduction of arbitrary rings to `π₀` is not allowed.
 exchanges of completion and derived operations*); DerivedDeRhamCohomology §2.26 (*p-completed
 derived de Rham*); DerivedDeRhamCohomology §2.23 (*Derived base change and Künneth*); §CR.DDR.5.9
 (*The lci crystalline comparison theorem*); DerivedModuleAlgebra §1.1 (*Derived limits of towers*);
-DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of complexes*.
+Tau Ceti's module towers / *The Milnor sequence for towers of complexes*.
 
 **Checks.**
 
@@ -10145,7 +10145,7 @@ crystalline comparison map*); §CR.DDR.6.11 (*Integral log smooth Cartier-type c
 transitivity*); §CR.DDR.6.8 (*Log de Rham base change and Künneth*); §CR.DDR.4.3 (*Regular quotients
 and classical PD envelopes*); §CR.DDR.5.9 (*The lci crystalline comparison theorem*); §CR.DDR.5.10
 (*p-adic crystalline comparison by derived limits*); §CR.5.2–§CR.5.4; DerivedModuleAlgebra §1.1
-(*Derived limits of towers*); DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of
+(*Derived limits of towers*); Tau Ceti's module towers / *The Milnor sequence for towers of
 complexes*.
 
 **Checks.**
@@ -10286,7 +10286,7 @@ décalage*); DerivedDeRhamCohomology §5.6 (*Descent of raw and completed cotang
 DerivedDeRhamCohomology §5.7 (*Descent of Hodge quotients and completion*); DerivedDeRhamCohomology
 §5.17 (*Descent of p-completed uncompleted de Rham*); DerivedDeRhamCohomology §1.22 (*Valid
 exchanges of completion and derived operations*); DerivedModuleAlgebra §1.1 (*Derived limits of
-towers*); DerivedModuleAlgebra §1.T.1 / *The Milnor sequence for towers of complexes*.
+towers*); Tau Ceti's module towers / *The Milnor sequence for towers of complexes*.
 
 **Checks.**
 

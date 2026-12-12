@@ -598,7 +598,7 @@ The general fibral criterion used by [Descent on Witt resolution fibres](#023-de
 - The trivial line on every fibre descends to the unit line, with endomorphisms descending as well as objects.
 - The map `Spec k ⊔ Spec k→Spec k` has disconnected fibres and pullback is not full: independent scalars on the two components need not be equal.
 
-*Needs:* [Finite and formal Witt-bundle descent](#022-finite-and-formal-witt-bundle-descent); SchemeAndStackFoundations §§0.24–0.26, 2.6, 4.9; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §§E1.8, E2.8.
+*Needs:* [Finite and formal Witt-bundle descent](#022-finite-and-formal-witt-bundle-descent); SchemeAndStackFoundations §§0.24–0.26, 2.6, 4.9; AlgebraicVectorBundles Layers 1–3; EnhancedDerivedSheaves §§E1.8, E2.8.
 
 ### 0.24 Geometric determinant line
 
@@ -623,7 +623,7 @@ Provide the following API.
 
 ([BS](#source-bs), 6.11 and 8.8, pp. 25, 33–34.)
 
-*Needs:* [Descent on Witt resolution fibres](#023-descent-on-witt-resolution-fibres); [Witt Demazure filtration space](#020-witt-demazure-filtration-space); AlgebraicVectorBundles, L0A–L0C; SchemeAndStackFoundations §3.4; AlgebraicVectorBundles §L0C.
+*Needs:* [Descent on Witt resolution fibres](#023-descent-on-witt-resolution-fibres); [Witt Demazure filtration space](#020-witt-demazure-filtration-space); AlgebraicVectorBundles, Layers 1–3; SchemeAndStackFoundations §3.4; AlgebraicVectorBundles Layer 3.
 
 ### Positivity, projectivity and integral families
 
@@ -657,7 +657,7 @@ For a nef line `L₀` on a projective scheme in characteristic `p`, define its c
 - For a constant map from a projective curve, the trivial line has the entire curve as exceptional locus. Strict positivity excludes that contraction in the Witt-bound application.
 - On the Demazure resolution a curve contracted to the lower-type boundary has degree zero for the pulled-back determinant, even though the descended line is positive on every nonconstant curve of the bound. Ampleness of this pullback is not asserted.
 
-*Needs:* SchemeAndStackFoundations §§0.24–0.26, 3.3, 3.4, 4.9, 5.3–5.4; AlgebraicVectorBundles §L0C; [Determinant line](#024-geometric-determinant-line).
+*Needs:* SchemeAndStackFoundations §§0.24–0.26, 3.3, 3.4, 4.9, 5.3–5.4; AlgebraicVectorBundles Layer 3; [Determinant line](#024-geometric-determinant-line).
 
 ### 0.27 Projectivity of the Witt Grassmannian
 
@@ -703,7 +703,7 @@ Use the loop quotient construction and successive minimal-parahoric quotients to
 
 ([PR](#source-pr), Theorem 1.4, p. 9; §§8.b–8.c, especially Proposition 8.8, pp. 37–39; [SW](#source-sw), §§20.3–20.5, pp. 185–190; [Zhu](#source-zhu), §1.4.1, pp. 425–426, for ramified restriction of scalars.)
 
-*Needs:* [Beilinson–Drinfeld Grassmannian](#03-beilinsondrinfeld-grassmannian); [Witt lattice functor](#016-witt-lattice-functor); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; RelativeFarguesFontaine §§3.1–3.9; ReductiveGroupsPartII RG2.3; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§0.24–0.26, 1.5–1.6, 1.13–1.17; AlgebraicVectorBundles §L0C.
+*Needs:* [Beilinson–Drinfeld Grassmannian](#03-beilinsondrinfeld-grassmannian); [Witt lattice functor](#016-witt-lattice-functor); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; RelativeFarguesFontaine §§3.1–3.9; ReductiveGroupsPartII RG2.3; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§0.24–0.26, 1.5–1.6, 1.13–1.17; AlgebraicVectorBundles Layer 3.
 
 ### 0.30 Integral bounded Grassmannian families
 
@@ -832,7 +832,7 @@ Provide the following API.
 
 ([BS](#source-bs), 10.1 and discussion through 10.4, pp. 37–39.)
 
-*Needs:* [Determinant line](#024-geometric-determinant-line); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; AlgebraicVectorBundles §L0C.
+*Needs:* [Determinant line](#024-geometric-determinant-line); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; AlgebraicVectorBundles Layer 3.
 
 ### 0.36 Sections of the Witt determinant line
 
@@ -2162,7 +2162,7 @@ Prove that the stable idempotent completion of the exact category of finite-proj
 - For a split torus the comparison preserves the character grading, shifts, cones and retracts, so weight `m` is not identified with weight `−m`.
 - For `Ĝ=PGL₂` and `ℓ=2`, the base-change and extension statement still applies; no invertibility of `|π₁(Ĝ)_tors|` is assumed.
 
-*Needs:* ReductiveGroups §10B and LanglandsParameterStacks §4.1; ReductiveGroups Layer 9; ReductiveGroupsPartII §RG2.5; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §§E1.8, E5:abstract.1–E5:abstract.4, E5:presentability.1; SchemeAndStackFoundations §2.18.
+*Needs:* ReductiveGroups §10B and LanglandsParameterStacks §4.1; ReductiveGroups Layer 9; ReductiveGroupsPartII §RG2.5; AlgebraicVectorBundles Layers 1–3; EnhancedDerivedSheaves §§E1.8, E5:abstract.1–E5:abstract.4, E5:presentability.1; SchemeAndStackFoundations §2.18.
 
 ### 4.25 Perfect-complex Satake extension
 

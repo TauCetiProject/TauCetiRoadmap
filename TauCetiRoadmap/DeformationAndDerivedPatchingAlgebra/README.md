@@ -62,7 +62,7 @@ The direct-sum/Rees comparison is a graded `A/I`-algebra equivalence from the su
 - For `A=k[[x]]`, `I=(x)`, the class of `x^n` in degree `n` is nonzero and the product of the degree-one class with itself is the degree-two class of `x²`.
 - For `I=A`, every quotient piece and the entire associated graded ring are zero. Replacing the denominator `I^(n+1)` by `I^n` would incorrectly kill the preceding DVR example as well.
 
-*Needs:* GroebnerGeometry G4's ordinary associated-graded carrier and class/map API; the native Rees algebra, its supplied grading, homogeneous quotient grading and polynomial coefficients.
+*Needs:* GroebnerGeometry Layer 4's ordinary associated-graded carrier and class/map API; the native Rees algebra, its supplied grading, homogeneous quotient grading and polynomial coefficients.
 
 ### 1.2 Degree-one generation and change of coefficients
 
@@ -77,7 +77,7 @@ For a ring map `f:A→B`, use `J=I.map f` and transport the supplied graded map 
 - The injective map `k[[x]]→k[[t]]`, `x↦t²`, with target ideal `(t)`, kills the first initial class. The image-ideal construction instead uses `(t²)`, making the distinction between a chosen larger target ideal and `I.map f` explicit.
 - Even for the image ideal, injectivity can fail: in `A=k[[t²,t³]]⊂B=k[[t]]` with `I=t²A` and `J=t²B`, `t⁵∈I` has nonzero class modulo `I²=t⁴A`, while its image lies in `J²=t⁴B`. This tests the contraction criterion with exactly the specified target ideal.
 
-*Needs:* §1.1 and GroebnerGeometry G4's generator, functoriality and coefficient-change maps; ideal-power transport and homogeneous quotient maps.
+*Needs:* §1.1 and GroebnerGeometry Layer 4's generator, functoriality and coefficient-change maps; ideal-power transport and homogeneous quotient maps.
 
 ### 1.3 Ordinary graded modules and their coordinates
 
@@ -140,7 +140,7 @@ Expose identity, composition, extensionality, the forgetful full faithfulness an
 - For `k=𝔽_(p²)`, the Frobenius automorphism of `k` fails `q_B∘f=q_A` for the object `k`, although it is an isomorphism of local rings.
 - `k[X]_(X)` is local Noetherian with the right residue, but fails completeness; an inverse system with unbounded cotangent dimension cannot be admitted merely because every level is Artinian.
 
-*Needs:* the coefficient objects from `SchemeAndStackFoundations` SF.4 and `ModularCurves` §7D; native local ring and adic predicates.
+*Needs:* the coefficient objects from `SchemeAndStackFoundations` Layer 4 and `ModularCurves` §7.4; native local ring and adic predicates.
 
 ### 1.7 Small extensions and fibre products
 
@@ -267,7 +267,7 @@ For faithfulness state the sufficient assumptions explicitly: `S` faithfully fla
 - If `I=R`, the completion is zero. Flatness survives but faithfulness fails for a nonzero base.
 - For `R=O` and a polynomial algebra `S` of arbitrarily many variables, the flat-completion conclusion still applies although no Noetherian hypothesis on `S` is available.
 
-*Needs:* §1.5, native Artin–Rees, finite presentations, the supplied native Mittag–Leffler exactness and cofinal comparison from `DerivedModuleAlgebra` §1.T.
+*Needs:* §1.5, native Artin–Rees, finite presentations, the supplied native Mittag–Leffler exactness and cofinal comparison from Tau Ceti's module towers.
 
 ### 1.14 Quotients, finite algebras and cofinal completions
 
@@ -839,7 +839,7 @@ The DVR computes every shift in local duality and separates intrinsic from ambie
 
 ### Dependencies
 
-Layer 1; the depth, CM, Serre and excellence contracts of SchemeAndStackFoundations; PadicLocalLanglandsForGL2Qp §0.5's Hilbert–Samuel polynomial and multiplicity; ModularCurves §4D; the supplied native Koszul and module tensor/Hom/completion interfaces; native projective resolutions, Ext, local cohomology and finite length; Tau Ceti injective envelopes, Artin–Rees and the pinned regular-local results.
+Layer 1; the depth, CM, Serre and excellence contracts of SchemeAndStackFoundations; PadicLocalLanglandsForGL2Qp §0.5's Hilbert–Samuel polynomial and multiplicity; ModularCurves §0.9; the supplied native Koszul and module tensor/Hom/completion interfaces; native projective resolutions, Ext, local cohomology and finite length; Tau Ceti injective envelopes, Artin–Rees and the pinned regular-local results.
 
 ## Layer 4: Finiteness, integral points and completed local coordinates
 
@@ -1307,7 +1307,7 @@ Finally, a strict surjection of finite good filtered modules, or of finite grade
 
 ### Dependencies
 
-Layers 1, 3–5; native module support, annihilators, ideal radicals and localization; PadicLocalLanglandsForGL2Qp §0.5's module cycles, specialization and multiplicity; SchemeAndStackFoundations SF.5 cycles; AlgebraicVectorBundles determinants. The general topology of connectedness is consumed, while the connectedness-dimension theorem is the explicit new ring input. No blowup or Macaulayfication target is duplicated from Part II.
+Layers 1, 3–5; native module support, annihilators, ideal radicals and localization; PadicLocalLanglandsForGL2Qp §0.5's module cycles, specialization and multiplicity; SchemeAndStackFoundations Layer 5 cycles; AlgebraicVectorBundles determinants. The general topology of connectedness is consumed, while the connectedness-dimension theorem is the explicit new ring input. No blowup or Macaulayfication target is duplicated from Part II.
 
 ## Layer 7: Finite complexes, signed duality and coefficient towers
 
