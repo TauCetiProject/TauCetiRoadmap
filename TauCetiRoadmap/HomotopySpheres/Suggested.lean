@@ -261,28 +261,28 @@ def OddWallFormation.IsTrivial {q : ℕ} (F : OddWallFormation q) : Prop :=
       IsCompl F.secondLagrangian.carrier L.carrier
 
 /-- The isometry, sum and hyperbolic-plane relations of the even surgery group. -/
-def evenWallRelations (q : ℕ) : Set (FreeAbelianGroup (EvenWallForm q)) :=
+def evenWallRelations (q : ℕ) : Set (FreeAddCommGroup (EvenWallForm q)) :=
   {r | (∃ F G : EvenWallForm q, Nonempty (F.Isometry G) ∧
-      r = FreeAbelianGroup.of F - FreeAbelianGroup.of G) ∨
+      r = FreeAddCommGroup.of F - FreeAddCommGroup.of G) ∨
     (∃ F G K : EvenWallForm q, Nonempty (F.SumIsometry G K) ∧
-      r = FreeAbelianGroup.of K - (FreeAbelianGroup.of F + FreeAbelianGroup.of G)) ∨
-    (∃ F : EvenWallForm q, F.IsHyperbolicPlane ∧ r = FreeAbelianGroup.of F)}
+      r = FreeAddCommGroup.of K - (FreeAddCommGroup.of F + FreeAddCommGroup.of G)) ∨
+    (∃ F : EvenWallForm q, F.IsHyperbolicPlane ∧ r = FreeAddCommGroup.of F)}
 
 /-- The isometry, sum and elementary formation relations of the odd surgery group. -/
-def oddWallRelations (q : ℕ) : Set (FreeAbelianGroup (OddWallFormation q)) :=
+def oddWallRelations (q : ℕ) : Set (FreeAddCommGroup (OddWallFormation q)) :=
   {r | (∃ F G : OddWallFormation q, Nonempty (F.Isometry G) ∧
-      r = FreeAbelianGroup.of F - FreeAbelianGroup.of G) ∨
+      r = FreeAddCommGroup.of F - FreeAddCommGroup.of G) ∨
     (∃ F G K : OddWallFormation q, Nonempty (F.SumIsometry G K) ∧
-      r = FreeAbelianGroup.of K - (FreeAbelianGroup.of F + FreeAbelianGroup.of G)) ∨
-    (∃ F : OddWallFormation q, F.IsTrivial ∧ r = FreeAbelianGroup.of F)}
+      r = FreeAddCommGroup.of K - (FreeAddCommGroup.of F + FreeAddCommGroup.of G)) ∨
+    (∃ F : OddWallFormation q, F.IsTrivial ∧ r = FreeAddCommGroup.of F)}
 
 /-- The additive presentation of the even Wall group in dimension `2*q`. -/
 abbrev EvenWallGroup (q : ℕ) :=
-  FreeAbelianGroup (EvenWallForm q) ⧸ AddSubgroup.closure (evenWallRelations q)
+  FreeAddCommGroup (EvenWallForm q) ⧸ AddSubgroup.closure (evenWallRelations q)
 
 /-- The additive presentation of the odd Wall group in dimension `2*q+1`. -/
 abbrev OddWallGroup (q : ℕ) :=
-  FreeAbelianGroup (OddWallFormation q) ⧸ AddSubgroup.closure (oddWallRelations q)
+  FreeAddCommGroup (OddWallFormation q) ⧸ AddSubgroup.closure (oddWallRelations q)
 
 /-- Signature divided by eight computes the group in dimensions divisible by four. -/
 theorem nonempty_evenWallGroup_two_mul_addEquiv_int (k : ℕ) :
