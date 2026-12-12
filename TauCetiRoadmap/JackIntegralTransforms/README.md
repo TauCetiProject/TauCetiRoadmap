@@ -278,12 +278,187 @@ convergence. The analytic kernel and operator action on coordinate powers
 are the required carriers for this headline. Kadell needs P_λ; Laplace
 needs both P_λ and E_k.
 
+### 2.3 Injectivity and inversion of the same Dunkl–Laplace transform
+
+Retain n≥1, k>0, the actual full kernel E_k and §1.2's transform L_k.
+These are type-A Laplace targets; they do not assert Hankel inversion.
+
+**Weighted Dunkl L¹ inversion target.** On all n real coordinates define
+`ω_k(x)=∏_(i<j)|x_i−x_j|^(2k)`, `γ=k n(n−1)/2` and
+`c_k=∫_Rⁿ exp(−||x||²/2)ω_k(x)dx=(2π)^(n/2)d_n(k)>0`.
+For `F∈L¹(Rⁿ,ω_k dx)`, define the actual full-kernel transform
+
+`F̂(y)=c_k⁻¹∫_Rⁿ F(x)E_k(−iy,x)ω_k(x)dx`.
+
+Prove `|E_k(iy,x)|≤1` using §1.2's positive intertwining measure,
+absolute existence and bounded continuity of F̂. If additionally
+`F̂∈L¹(Rⁿ,ω_k dy)`, prove
+
+`F(x)=c_k⁻¹∫_Rⁿ F̂(y)E_k(iy,x)ω_k(y)dy`
+
+for ω_k dx-almost every x. The inverse integral gives a continuous
+representative by dominated convergence; equality with an already continuous
+F is pointwise because ω_k dx has full support. Arbitrary L¹ representatives
+have only the almost-everywhere conclusion. In particular F̂=0 gives
+injectivity, since the zero transform satisfies the extra L¹ premise.
+Rösler 2020 §2, p. 5, recalls this theorem; Rösler's survey Definition 2.38
+and Theorem 2.41(3), pp. 15–16, state it and attribute its proof to Dunkl
+and de Jeu. The target is owned here, with the following explicit proof route.
+
+For t>0, prove the Gaussian reproduction identity for
+`Γ_k(t,x,z)=c_k⁻¹(2t)^(−γ−n/2)exp(−(||x||²+||z||²)/(4t))`
+`·E_k(x/√(2t),z/√(2t))`, namely
+
+`Γ_k(t,x,z)=c_k⁻²∫_Rⁿ exp(−t||y||²)E_k(ix,y)E_k(−iz,y)ω_k(y)dy`.
+
+Establish positivity, mass one, weighted L¹ boundedness and the approximate
+identity `H_tF→F` in weighted L¹ as t↓0, where
+`H_tF(x)=∫Γ_k(t,x,z)F(z)ω_k(z)dz`. With the kernel bound and absolute
+Fubini, obtain
+`H_tF(x)=c_k⁻¹∫exp(−t||y||²)F̂(y)E_k(iy,x)ω_k(y)dy`.
+If F̂ is L¹, dominated convergence makes this converge uniformly to the
+inverse integral; weighted L¹ convergence and a subsequence identify that
+same F almost everywhere. Derive the reproduction and mass-one inputs directly from survey
+Proposition 2.37(2), printed pp. 14–15: apply the proved Macdonald-type
+pairing identity at ia and −ib, then scale x=√(2t)y. For the moments use
+Proposition 2.37(1) with linear and quadratic polynomials to prove
+`∫z Γ_k(t,x,z)ω_k(z)dz=x` and
+`∫||z−x||² Γ_k(t,x,z)ω_k(z)dz=2t(n+2γ)`.
+For every δ>0 this gives the uniform concentration bound
+`∫_(||z−x||≥δ)Γ_k(t,x,z)ω_k(z)dz≤2t(n+2γ)/δ²`.
+Positivity, kernel symmetry and mass one give weighted L¹ contractivity.
+Prove the approximate identity first for compactly supported continuous
+functions using uniform continuity, finite weighted measure on compact
+sets and that concentration bound; use symmetry to bound the contribution
+outside the enlarged support. Extend by density and contractivity to
+weighted L¹. These are full proof targets, not an appeal to inversion.
+Survey Definition 4.12 and Lemma 4.13, pp. 27–28, state the heat-kernel
+facts, but the latter’s translation route uses inversion; the independent
+inputs here are Proposition 2.37 and the stated moment/density arguments.
+Theorem 4.15 cannot be used to prove its own prerequisite.
+Alternatively follow the original de Jeu/Dunkl inversion proof. Ordinary
+Fourier inversion alone does not supply either type-A route.
+
+**Same-function vertical-line consumer.** Use scalar s∈R as the constant vector s·1. For f locally integrable
+with respect to ω_k dx, require
+`∫_(0,∞)^n |f(x)| exp(−sΣx_i) ω_k(x)dx<∞`.
+Its zero-extension times `exp(−sΣx_i)` lies in L¹(Rⁿ,ω_k dx).
+The central-coordinate kernel identity identifies its Dunkl Fourier
+transform with `L_k f(s·1+iy)/c_k`, where
+`c_k=∫_Rⁿ exp(−||x||²/2)ω_k(x)dx=(2π)^(n/2)d_n(k)`.
+
+Prove vertical-line injectivity: if `L_k f(s·1+iy)=0` for every real y,
+then f=0 almost everywhere with respect to ω_k dx. If additionally
+`y↦L_k f(s·1+iy)` lies in L¹(Rⁿ,ω_k dy), prove the zero-extension
+has a continuous representative whose positive-orthant value is
+
+`f₀(x)=exp(sΣx_i)/c_k² · ∫_Rⁿ L_k f(s·1+iy)E_k(iy,x)ω_k(y)dy`.
+
+Prove absolute convergence, the central-shift/normalization comparison
+and equality with the original function almost everywhere. Preserve
+pointwise equality only for continuous representatives. This consumes the weighted Dunkl L¹ inversion target above on the same
+zero-extension, with the factor c_k⁻¹ from each transform. The normalization
+agrees with Rösler 2020 Theorem 3.6 and Corollary 3.7, printed p. 10.
+With the averaged kernel J_k, arbitrary f is replaced by its S_n
+average; injectivity on all nonsymmetric f is not asserted for J_k.
+
+**Pointwise Post–Widder inversion.** Let f be measurable and bounded
+on the positive orthant, and continuous at a specified ξ with every
+ξ_i>0. For positive integers ν define `z_ν=ν/ξ` coordinatewise,
+`μ_ν=ν+μ₀+1`, and `C_ν(ξ)=Δ(z_ν)^μ_ν/Γ_n(k;μ_ν·1)`.
+Here Δ is the coordinate product, and its power is positive-real.
+Prove the exact limit
+
+`f(ξ)=lim_(ν→∞) (−1)^(nν) C_ν(ξ) ((Δ(D))^ν L_k f)(z_ν)`.
+
+Use `Δ(D)=D₁⋯D_n` on the actual holomorphic transform, with §1.1's
+commuting operators and removable divided differences. Positive ν
+avoids evaluation at the boundary z=0. The ξ_i need not be distinct;
+retain the coincident-coordinate extension rather than discarding those
+points. This is Brennecken–Rösler v2 Theorem7.1, printed pp.25–27.
+
+For an explicit finite-moment proof route on these same carriers,
+construct the probability measures on Rⁿ supported in the orthant,
+
+`dm_ν(x)=C_ν(ξ) E_k(−z_ν,x)Δ(x)^ν ω_k(x)dx`.
+
+Use §1.2a to prove total mass one. First add the nonsymmetric adapter
+of §2.2, Brennecken–Rösler Theorem3.5(1): the same full-kernel integral
+with E_η in place of P_λ equals
+`Γ_n(k;η⁺+μ·1)E_η(1/z)Δ(z)^(−μ)`.
+Its proof uses the explicit nonsymmetric operator identity
+`E_η(D)Δ(x)^(−μ)=(−1)^|η|[μ]_(η⁺)^k E_η(1/x)Δ(x)^(−μ)`
+on the S_n-invariant domain where every x_i≠0, with logarithm branches
+compatible with coordinate permutations (in particular, a single branch
+on each sign component of Δ(x)), from Brennecken–Rösler Theorem 3.3(1).
+The identity is linear in Δ^(−μ), so an S_n-invariant locally constant
+branch multiplier preserves it. Prove the corresponding holomorphic
+extension on each compatible complex logarithm domain used by the adapter.
+The Laplace adapter retains §2.2's
+`k>0`, `Re μ>μ₀` and `Re z_i>0` for every i. Polynomial differentiation
+of the same scalar transform and
+`Γ_n(k;μ·1)[μ]_(η⁺)^k=Γ_n(k;η⁺+μ·1)` give the displayed identity.
+It does not follow merely by reversing symmetrization. Then prove
+
+`∫ E_η(x)dm_ν(x)=[μ_ν]_(η⁺)^k/ν^|η| · E_η(ξ)`.
+
+The multiplier is the finite product
+`∏_(j=1)^n ∏_(a=0)^(η⁺_j−1)(1+(1+k(n−j)+a)/ν)`.
+Prove its limit is one for every fixed η. Establish that the real
+monic E_η of degrees at most two give the triangular basis of real
+polynomials of those degrees on §1.1b's actual carrier. The exact
+moments then yield `∫||x−ξ||²dm_ν→0`. Chebyshev's inequality gives
+concentration in every ξ-neighbourhood; splitting the bounded integral
+into that neighbourhood and its complement proves `∫f dm_ν→f(ξ)`.
+Finally `p(−D)L_k f=L_k(pf)` with p=Δ^ν supplies the displayed
+Post–Widder operator and sign. Prove all absolute-integrability and
+same-function identities, not just convergence of separately selected
+moments. This is a direct proof route for the same theorem; the source
+proves it differently, as described below.
+
+The source paper instead uses its full nonsymmetric kernel series and
+Dunkl Lévy continuity (Lemma7.2, citing Rösler–Voit1998). If that route
+is selected, prove those inputs and choose the fixed integer majorant
+index strictly greater than `max_i ξ_i||z||_∞`; a boundary equality
+can destroy exponential decay. Keep the multiplier as the exact Gamma
+ratio and the scaled finite product above. The alternative Lévy theorem
+requires its own complete source proof.
+
+**Acceptance:** prove the weighted Dunkl L¹ transform and inversion target
+above, including its reproduction/approximate-identity inputs or a complete
+primary proof; then weighted vertical-line injectivity and its stated
+Fourier-inversion consumer, then the full bounded-function pointwise
+Post–Widder theorem with all kernel, operator, Gamma and moment
+comparisons. For n=1 this specializes to the classical Post–Widder
+formula with Γ(ν+1); compare
+`TauCeti.integral_gammaMeasure_eq_smul_iteratedDeriv` in
+`TauCeti/Analysis/LaplaceTransform/PostWidder.lean` at a=ν/ξ>0 and k=ν.
+Retain its eventual `HasLaplace f z (F z)` near a, complex normed-space and
+scalar/cast premises. This native one-variable integral identity does not
+prove the full type-A pointwise theorem.
+*Needs:* §§1.1–1.2a,2.2 and its specified nonsymmetric adapter;
+the weighted Dunkl L¹ inversion target and its exact Gaussian reproduction,
+weighted approximate identity, full-support and continuity inputs;
+SpecialFunctionsGamma §10.3 (Mehta's integral at c=k), finite
+real-polynomial bases and measure concentration. Generic scalar integrals remain with SpecialFunctionsGamma.
+The type-A Dunkl Fourier and specialized probability comparisons are
+owned here, downstream of the Jack/kernel and inserted-integral inputs.
+They introduce no reverse edge into the earlier transform identities.
+
 ## Checks
 
 D₁x₁=1+k(n−1), D₁x₂=−k. At n=2,
 C_(2)+C_(1,1)=(m_(2)+2k/(1+k)m_(1,1))+2/(1+k)e₂=p₁².
 At z=s·1, s>0, λ=0, the Laplace formula is the supplied
 Laguerre–Selberg integral; d_n(k)=∏Γ(1+jk)/Γ(1+k) is essential.
+
+## Normalization control
+
+At n=1 and k=0 prove `c_k=√(2π)`,
+`Γ_k(t,x,z)=(4πt)^(−1/2)exp(−(x−z)²/(4t))`, and
+`c_k⁻²=1/(2π)` for the composed inversion constant. The transform itself
+uses c_k⁻¹; the normalization of c_k uses exp(−||x||²/2).
+The centered second moment is 2t, as required by the general moment target.
 
 ## Scope, references and credits
 
@@ -308,9 +483,10 @@ Fourier-type Dunkl transform on all real coordinates, and Examples 3.5(3)
 connects nonsymmetric Jack polynomials to generalized Hermite systems.
 That Fourier-type transform is distinct from the positive-orthant
 Dunkl–Laplace transform in §2.2 here. Its Theorem 2.41
-(inversion/Plancherel) is stated without proof and refers to primary sources;
-those statements are supplementary context, not additional targets or
-proof inputs. The survey does not discuss Jack's original integral (5)
+is stated without proof and refers to primary sources. Definition 2.38
+and Theorem 2.41(3) give §2.3's weighted L¹ inversion statement, whose
+proof is required there. Parts (1) and (2), the Schwartz homeomorphism and
+Plancherel statements, remain supplementary context unless separately targeted. The survey does not discuss Jack's original integral (5)
 or its normalization.
 
 
@@ -342,13 +518,18 @@ targets require substantive kernel and integrability development.
   Definition 6.1, Proposition 6.7, pp. 350–352.
 - M. Rösler, *Dunkl operators: theory and applications*,
   [arXiv:math/0210366v1](https://arxiv.org/abs/math/0210366v1) (2002),
-  §§2.3, 2.6 and Examples 3.5(3), pp. 7–9, 15–16, 20–21; supplementary
-  survey context only; its Theorem 2.41 is stated there without proof.
+  §§2.3, 2.6 and Examples 3.5(3), pp. 7–9, 15–16, 20–21;
+  Proposition 2.37, pp. 14–15, proves the Macdonald-type pairing and
+  reproduction formulas used for the independent heat-kernel route.
+  Definition 2.38/Theorem 2.41(3) state weighted L¹ inversion without proof;
+  Definition 4.12/Lemma 4.13, pp. 27–28, state heat-kernel inputs.
+  Theorem 4.15 uses inversion and is not its independent proof.
 - M. Rösler, *Positivity of Dunkl's intertwining operator*, Duke Math. J. 98
   (1999), 445–463, Theorems 1.1–1.2, Proposition 5.1, Corollary 5.3.
 - M. Rösler, *Riesz distributions and the Laplace transform in the Dunkl
   setting of type A*, J. Funct. Anal. 278 (2020), 108506; author's revised
-  January 3, 2020 version, Lemmas 3.1, 3.3, 5.1 and Theorem 5.2,
+  January 3, 2020 version, §2 p. 5, Lemmas 3.1, 3.3, 5.1, Theorem 5.2,
+  Theorem 3.6 and Corollary 3.7 p. 10,
   [public author PDF](https://math.uni-paderborn.de/fileadmin-eim/mathematik/AG_Harmonische_Analysis/Publications_Roesler/Dunkl_Riesz_revised_mod.pdf).
 - P. J. Forrester and S. O. Warnaar, *The importance of the Selberg integral*,
   Bull. Amer. Math. Soc. 45 (2008), 489–534,
@@ -364,6 +545,13 @@ targets require substantive kernel and integrability development.
   as [arXiv:1309.4568v1](https://arxiv.org/abs/1309.4568v1), Conjecture (C).
 - D. Brennecken and M. Rösler, *Dunkl-Laplace transform and Macdonald's
   hypergeometric series*, [arXiv:2202.12164v2](https://arxiv.org/abs/2202.12164v2),
-  Theorems 3.3 and 3.5, Lemmas 6.1–6.2.
+  Theorems 3.3 and 3.5, Lemmas 6.1–6.2, Theorem 7.1 and Lemma 7.2.
+- M. de Jeu, *The Dunkl transform*, Invent. Math. 113 (1993), 147–162,
+  alternative proof of Dunkl inversion; its full argument must be read
+  before using this alternative in place of the independent Gaussian route.
+- M. Rösler and M. Voit, *Markov processes related with Dunkl operators*,
+  Adv. Appl. Math. 21 (1998), 575–643, alternative Lévy-continuity proof
+  provenance cited by Brennecken–Rösler Lemma 7.2; prove the primary
+  theorem’s complete hypotheses before using that alternative route.
 
 Authorship: Jin-Cheng Guu, sol 6.1, and the cited textbooks and mathematical sources.

@@ -5,7 +5,9 @@ The native signatures use multivariate polynomials, fraction fields and linear
 maps for cancellation, commutation and equivariance of type-A Dunkl operators.
 Kadell's integral cannot yet be stated natively because the Jack polynomial
 carrier P_λ is absent at the pinned libraries. The Jack–Laplace identity also
-lacks the analytic kernel E_k and weighted-transform carriers. The README
+lacks the analytic kernel E_k and weighted-transform carriers. The weighted
+Dunkl L¹ inversion, vertical-line inversion and pointwise Post–Widder targets
+likewise require those analytic kernel/measure/transform carriers. The README
 states those constructions and their proof inputs, including the Jack basis
 supplied as a roadmap target by MacdonaldPolynomials, not as compiled code.
 `sorry` declarations are unproved roadmap targets. -/
