@@ -246,8 +246,12 @@ an equivariant homeomorphism.
   copies of `M`, mapped onto the previous stage by `f ∘ ϕ` with `f` from universality; limit
   stages are inverse limits.
   - Realize every stage as a closed invariant subset of the single space `T → M`. Coordinate `s`
-    records the stage-`s` point when `s` is the bottom or a successor, and a fixed point otherwise
-    and beyond the stage.
+    records the stage-`s` point when `s` is the bottom or a successor. Every other coordinate (a
+    limit below the stage, or any coordinate beyond it) copies the bottom coordinate. This
+    condition is closed and invariant under the coordinatewise action, and the restriction to
+    `r` resets the coordinates above `r` to the bottom coordinate.
+  - A fixed filler point would not do: the subset it defines is not invariant unless the filler is
+    fixed by `G`, and a nontrivial minimal flow has no fixed point.
   - The successor maps then form one family `T → M → (T → M)`, defined by well-founded recursion
     with a guarded choice of the factor map given by universality. No recursion on types is
     needed.
@@ -593,7 +597,8 @@ sets. Prove:
 
 Prove that the discrete group `ℤ` is amenable but not uniquely ergodic.
 
-- *Oxtoby's subshift* (Oxtoby, §10; Downarowicz, Example 10.3). Fix integers `s_j ≥ 2` with
+- *Oxtoby's subshift*, in the account of Deka, Jackson, Kwietniak and Mance (§9, Theorem 35 and
+  Fact 36), which credits Oxtoby (§10) and Downarowicz (Example 10.3). Fix integers `s_j ≥ 2` with
   `∑ 1/s_j < 1`. Build words over `{0, 1, x}` by `W₀ = x` and, at stage `n`, one filled copy of
   `W_{n−1}` (holes filled with `0` at odd `n`, with `1` at even `n`) followed by `s_n − 1` copies
   of `W_{n−1}`. The limit of the alternately filled words is a Toeplitz sequence in `{0,1}^ℕ`.
@@ -758,7 +763,8 @@ The following are outside this roadmap:
 | §§3.2–3.3 minimal flows | KPT, Theorems 7.4–7.5; Nguyen Van Thé, Theorem 4 |
 | §4.1 Pestov | KPT, Theorem 6.5; Pestov 1998 |
 | §§4.2–4.4 applications | KPT, Theorem 8.1; Glasner–Weiss 2002; AKL, Proposition 9.3, §10 |
-| §4.5 Oxtoby's subshift | Oxtoby 1952, §10; Downarowicz 2005, Example 10.3 |
+| §4.5 Oxtoby's subshift | Deka–Jackson–Kwietniak–Mance 2022, §9, Theorem 35, Fact 36 |
+| §4.5, original sources | Oxtoby 1952, §10; Downarowicz 2005, Example 10.3 (through DJKM) |
 | §4.6 Rado graph | Angel–Kechris–Lyons, Theorem 1.1, Lemma 2.1, Theorem 2.2, §9 |
 
 - A. S. Kechris, V. G. Pestov and S. Todorčević, "Fraïssé limits, Ramsey theory, and topological
@@ -772,6 +778,9 @@ The following are outside this roadmap:
   *Proceedings of the AMS* 141 (2013), 265–267; arXiv 1103.2647.
 - O. Angel, A. S. Kechris and R. Lyons, "Random orderings and unique ergodicity of automorphism
   groups", *Journal of the EMS* 16 (2014), 2059–2095; arXiv 1208.2389.
+- K. Deka, S. Jackson, D. Kwietniak and B. Mance, "Borel complexity of sets of points with
+  prescribed Birkhoff averages in Polish dynamical systems with a specification property", arXiv
+  2210.08937 (2022), §9. The account of Oxtoby's subshift followed in §4.5.
 - J. C. Oxtoby, "Ergodic sets", *Bulletin of the AMS* 58 (1952), 116–136.
 - T. Downarowicz, "Survey of odometers and Toeplitz flows", in *Algebraic and Topological
   Dynamics*, Contemporary Mathematics 385, AMS, 2005, 7–37.
