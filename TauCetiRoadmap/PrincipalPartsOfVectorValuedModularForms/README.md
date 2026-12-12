@@ -967,6 +967,41 @@ principal-part/residue argument. It must establish this scalar vanishing
 before the vector obstruction proof; using vector obstruction itself would
 be circular.
 
+**Independent scalar j-derivative route.** Alternatively prove the same scalar
+weight-two prerequisite before any vector obstruction or dual fundamental matrix.
+Use the native unshifted invariant `j=E₄³/Δ` and
+`D=(2πi)⁻¹ d/dτ`; set `ω=E₄²E₆/Δ`. For an actual scalar weak form f
+of weight two, elliptic covariance forces a zero of order at least one at i
+and at least two at ρ. Native JInputs' simple E₆/E₄ zero orders,
+nonvanishing Δ and scalar valence show that ω has exactly these zero orders
+and no other upper-half-plane zeros. Construct the analytic extension h of
+f/ω across those zeros; total pointwise division's value at a zero is not
+that extension. Prove h is holomorphic, exactly invariant and meromorphic
+at the actual cusp, then consume
+`TauCeti.ModularForm.exists_aeval_j_eq` from
+`TauCeti/NumberTheory/ModularForms/LevelOne/WeaklyHolomorphic.lean`,
+specialized to ℂ, to obtain the actual identity h=P(j) for a polynomial P.
+The coefficient-in-range premise is automatic over ℂ; the analytic and
+transformation premises still require proof.
+
+Derive `Dj=−ω` from the normalized Ramanujan/discriminant identities.
+Choose a polynomial Q over ℂ with Q′=P, and prove `f=−D(Q(j))`
+on the whole upper half-plane, including the removable elliptic points.
+Supply the actual meromorphic Laurent derivative adapter
+`a_(Dg)(n)=n·a_g(n)` for every integer n and period-one g, with exact
+q-coordinate chain rule and pole-cleared or punctured-disk differentiation.
+At n=0 this proves the scalar vanishing; differentiating an unrelated formal
+series does not. The route has no vector index, bijective-exponent or
+vector-duality premise. It retains the original residue route as an alternative.
+Both routes feed the same actual scalar-product/finite-pairing comparison above;
+neither establishes §3.2's perfectness or complete reconstruction.
+
+*Needs for this alternative:* native JInputs' actual j and elliptic zero-order
+suppliers; LevelOne/WeaklyHolomorphic's actual polynomial-in-j theorem;
+scalar valence for E₄/E₆; local analytic quotient extension; normalized derivative
+and all-integer Laurent coefficient adapters. These are scalar consumers of the
+existing ModularForms foundation, not a second automorphic carrier.
+
 **Checks.** The pairing uses p(n) with b(-n), including n=0. A Hermitian pairing
 would be antilinear and does not give this obstruction. General -λ-holomorphic
 Y need not be a cusp form or even bounded at the cusp in actual exponents.
