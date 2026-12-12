@@ -278,6 +278,101 @@ convergence. The analytic kernel and operator action on coordinate powers
 are the required carriers for this headline. Kadell needs P_λ; Laplace
 needs both P_λ and E_k.
 
+### 2.3 Injectivity and inversion of the same Dunkl–Laplace transform
+
+Retain n≥1, k>0, the actual full kernel E_k and §1.2's transform L_k.
+These are type-A Laplace targets; they do not assert Hankel inversion.
+Use scalar s∈R as the constant vector s·1. For f locally integrable
+with respect to ω_k dx, require
+`∫_(0,∞)^n |f(x)| exp(−sΣx_i) ω_k(x)dx<∞`.
+Its zero-extension times `exp(−sΣx_i)` lies in L¹(Rⁿ,ω_k dx).
+The central-coordinate kernel identity identifies its Dunkl Fourier
+transform with `L_k f(s·1+iy)/c_k`, where
+`c_k=∫_Rⁿ exp(−||x||²/2)ω_k(x)dx=(2π)^(n/2)d_n(k)`.
+
+Prove vertical-line injectivity: if `L_k f(s·1+iy)=0` for every real y,
+then f=0 almost everywhere with respect to ω_k dx. If additionally
+`y↦L_k f(s·1+iy)` lies in L¹(Rⁿ,ω_k dy), prove the zero-extension
+has a continuous representative whose positive-orthant value is
+
+`f₀(x)=exp(sΣx_i)/c_k² · ∫_Rⁿ L_k f(s·1+iy)E_k(iy,x)ω_k(y)dy`.
+
+Prove absolute convergence, the central-shift/normalization comparison
+and equality with the original function almost everywhere. Preserve
+pointwise equality only for continuous representatives. This consumes
+an actual type-A Dunkl L¹ Fourier-inversion theorem, whose construction
+or qualified supplier must be supplied here; ordinary Fourier inversion
+is insufficient. The normalization agrees with Rösler 2020, Theorem3.6
+and Corollary3.7, printed p.10. The cited de Jeu primary transform
+input has not been independently qualified in this submission.
+With the averaged kernel J_k, arbitrary f is replaced by its S_n
+average; injectivity on all nonsymmetric f is not asserted for J_k.
+
+**Pointwise Post–Widder inversion.** Let f be measurable and bounded
+on the positive orthant, and continuous at a specified ξ with every
+ξ_i>0. For positive integers ν define `z_ν=ν/ξ` coordinatewise,
+`μ_ν=ν+μ₀+1`, and `C_ν(ξ)=Δ(z_ν)^μ_ν/Γ_n(k;μ_ν·1)`.
+Here Δ is the coordinate product, and its power is positive-real.
+Prove the exact limit
+
+`f(ξ)=lim_(ν→∞) (−1)^(nν) C_ν(ξ) ((Δ(D))^ν L_k f)(z_ν)`.
+
+Use `Δ(D)=D₁⋯D_n` on the actual holomorphic transform, with §1.1's
+commuting operators and removable divided differences. Positive ν
+avoids evaluation at the boundary z=0. The ξ_i need not be distinct;
+retain the coincident-coordinate extension rather than discarding those
+points. This is Brennecken–Rösler v2 Theorem7.1, printed pp.25–27.
+
+For an explicit finite-moment proof route on these same carriers,
+construct the probability measures on Rⁿ supported in the orthant,
+
+`dm_ν(x)=C_ν(ξ) E_k(−z_ν,x)Δ(x)^ν ω_k(x)dx`.
+
+Use §1.2a to prove total mass one. First add the nonsymmetric adapter
+of §2.2, Brennecken–Rösler Theorem3.5(1): the same full-kernel integral
+with E_η in place of P_λ equals
+`Γ_n(k;η⁺+μ·1)E_η(1/z)Δ(z)^(−μ)`.
+Its proof consumes §1.1b's nonsymmetric operator identity and §1.2a;
+it does not follow merely by reversing symmetrization. Then prove
+
+`∫ E_η(x)dm_ν(x)=[μ_ν]_(η⁺)^k/ν^|η| · E_η(ξ)`.
+
+The multiplier is the finite product
+`∏_(j=1)^n ∏_(a=0)^(η⁺_j−1)(1+(1+k(n−j)+a)/ν)`.
+Prove its limit is one for every fixed η. Establish that the real
+monic E_η of degrees at most two give the triangular basis of real
+polynomials of those degrees on §1.1b's actual carrier. The exact
+moments then yield `∫||x−ξ||²dm_ν→0`. Chebyshev's inequality gives
+concentration in every ξ-neighbourhood; splitting the bounded integral
+into that neighbourhood and its complement proves `∫f dm_ν→f(ξ)`.
+Finally `p(−D)L_k f=L_k(pf)` with p=Δ^ν supplies the displayed
+Post–Widder operator and sign. Prove all absolute-integrability and
+same-function identities, not just convergence of separately selected
+moments. This is a proposed direct proof of the same theorem, not a
+claim that the source paper used this finite-moment route.
+
+The source paper instead uses its full nonsymmetric kernel series and
+Dunkl Lévy continuity (Lemma7.2, citing Rösler–Voit1998). If that route
+is selected, qualify those inputs and choose the fixed integer majorant
+index strictly greater than `max_i ξ_i||z||_∞`; a boundary equality
+can destroy exponential decay. Keep the multiplier as the exact Gamma
+ratio and the scaled finite product above. No uninspected Lévy theorem
+is marked proved by the source comparison.
+
+**Acceptance:** prove weighted vertical-line injectivity and its stated
+Fourier-inversion consumer, then the full bounded-function pointwise
+Post–Widder theorem with all kernel, operator, Gamma and moment
+comparisons. For n=1 this specializes to the classical Post–Widder
+formula with Γ(ν+1); that check does not prove the general statement.
+*Needs:* §§1.1–1.2a,2.2 and its specified nonsymmetric adapter;
+existing Gamma/Mehta products, finite real-polynomial bases and measure
+concentration. Generic scalar integrals remain with SpecialFunctionsGamma.
+The type-A Dunkl Fourier and specialized probability comparisons are
+owned here, downstream of the Jack/kernel and inserted-integral inputs.
+They introduce no reverse edge into the earlier transform identities.
+Suggested.lean remains unchanged; all added native maps and proofs
+remain unimplemented and UNRUN.
+
 ## Checks
 
 D₁x₁=1+k(n−1), D₁x₂=−k. At n=2,
