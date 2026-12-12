@@ -1165,7 +1165,7 @@ For `a ∈ A`, `ξa ∈ A` exactly when `(1 − ξ)a ∈ A`, and then `a = ξa +
 
 See [Hida](#hida), §0, p. 232, and §3, (3.11a)–(3.11b) with the remark before (3.12), p. 254.
 
-This uses §1.7; Mathlib `IsIdempotentElem`; Mathlib `Module.length`; Mathlib `Module.annihilator`; Mathlib `Submodule.torsionBySet`.
+This uses §1.7; Mathlib `IsIdempotentElem`; Mathlib `Module.length`; Mathlib `Module.annihilator`; Mathlib `Submodule.torsionBySet`; Tau Ceti `Subalgebra.supportedIdeal`, `Subalgebra.relCongruenceSubmodule` and `Subalgebra.eq_top_of_separatesPoints` for the split case.
 
 ### 1.8 The congruence ideal of an augmentation
 
