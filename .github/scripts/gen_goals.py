@@ -756,7 +756,9 @@ def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
     unit of an archived roadmap the closure of that roadmap, or else the closure of the one root that a
     goal's `sections` would name it by (`Closure.section`), when that root's own slug is `key`: an item of
     a numbered list or a bold label that no section cites is in neither of the first two, and a goal
-    that names it as a root publishes it. A key that names no item, or several, is a `GoalError`."""
+    that names it as a root publishes it. The root is looked for under every id of the README that is
+    written as `key`, since a slug need not be the id it was made from. A key that names no item, or
+    several, is a `GoalError`."""
     rid, _dot, rest = key.partition(".")
     rms = [rm for rm, i in tree.id_of.items() if i == rid]
     if len(rms) != 1 or not rest:
@@ -777,16 +779,26 @@ def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
         if key in by_slug:
             return graph, by_slug[key]
         seen.append(graph)
-    try:
-        rooted = Closure(tree, [(rm, [rest])])
-    except GoalError:
-        rooted = None
-    if rooted is not None:
-        # only the root itself, under its own slug: an alias names it by another key, and a layer that has
-        # sections stands for them
-        named = [u for u in rooted.root_units if rooted.slug[u] == key]
-        if named:
-            return rooted, named[0]
+    # The ids a root may name the item by: the key's own, and every id of the README that is written as the
+    # key (`gen_umbrella.make_slug` writes `A1:foo` as `A1-foo` and `Aα1` as `A1`). Only the root itself
+    # counts, under its own slug: an alias names it by another key, and a layer that has sections stands
+    # for them.
+    idents = [rest] + sorted(f"Layer {i}" if kind == "layer" else i for kind, i in rm.cited_ids()
+                             if gu.make_slug(rid, kind, i) == key)
+    named: dict[int, tuple[Closure, Unit]] = {}
+    for ident in dict.fromkeys(idents):
+        try:
+            rooted = Closure(tree, [(rm, [ident])])
+        except GoalError:
+            continue
+        for u in rooted.root_units:
+            if rooted.slug[u] == key:
+                named.setdefault(u.line, (rooted, u))
+    if len(named) > 1:
+        raise GoalError(f"{key} is ambiguous: it names "
+                        + " and ".join(f"{rm.rel}/README.md:{line}" for line in sorted(named)))
+    if named:
+        return next(iter(named.values()))
     alias = sorted({s for g in seen for u, s in g.slug.items()
                     if u.roadmap is rm and any(gu.make_slug(rid, "section", a) == key for a in g.aliases[u])})
     if alias:

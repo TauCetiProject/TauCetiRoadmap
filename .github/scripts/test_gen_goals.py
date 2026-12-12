@@ -1698,6 +1698,33 @@ public theorem same (n : Nat) : n = n := rfl
             with self.assertRaises(gg.GoalError) as cm:
                 gg.find_item(tree, key)
             self.assertEqual(str(cm.exception), message)
+        # a key is a slug, which need not be the id it was made from (`A1:foo` is written `A1-foo`, `Aα1`
+        # `A1`): the root is found by the id of the README that is written as the key, and a key that two
+        # such ids are written as names no item
+        def labels(*ids: str) -> str:
+            return "# Roadmap: alpha\n\n### 1.2 Labels\n\n" + "".join(
+                f"**{i}. Bound {n}.** It holds.\n\n" for n, i in enumerate(ids)) + "## Layer 2: later\n\n### 2.1 Last\n"
+        slugged = self.tree("material-slug", {"Colon": labels("A1:foo"), "Greek": labels("Aα1"),
+                                              "Both": labels("A1", "Aα1"), "Hyphen": labels("A1-foo", "A1:foo")},
+                            goals={"Colon": goal(("Colon", ["A1:foo"]), assignable=True),
+                                   "Greek": goal(("Greek", ["Aα1"]), assignable=True)})
+        stree = gg.GoalTree(slugged)
+        for stem, key in (("Colon", "Colon.A1-foo"), ("Greek", "Greek.A1")):
+            rows = self.items(self.generate(slugged, stem))
+            self.assertEqual(list(rows), [key])
+            graph, u = gg.find_item(stree, key)
+            data = gg.section_material(stree, graph, u, None)
+            self.assertEqual((data["key"], data["line"], data["fp_shown"]), (key, 5, rows[key]["fp"]))
+            self.assertEqual(fp_from_material(data), data["fp"])
+        for key, message in (("Both.A1", "Both.A1 is ambiguous: it names TauCetiRoadmap/Both/README.md:5 and "
+                                         "TauCetiRoadmap/Both/README.md:7"),
+                             ("Hyphen.A1-foo", "Hyphen.A1-foo is ambiguous: it names TauCetiRoadmap/Hyphen/README.md:5 "
+                                               "and TauCetiRoadmap/Hyphen/README.md:7"),
+                             ("Colon.A1foo", "Colon.A1foo: TauCetiRoadmap/Colon/README.md defines no section or layer "
+                                             "'A1foo'")):
+            with self.assertRaises(gg.GoalError) as cm:
+                gg.find_item(stree, key)
+            self.assertEqual(str(cm.exception), message)
         # the command, at a commit and in the working tree
         row = self.items(self.generate(root, "Numbered"))["Alpha.1.1.2"]["fp"]
         git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
