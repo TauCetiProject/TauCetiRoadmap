@@ -61,7 +61,7 @@ Layer 4 the sampling theorem.
   `T → ∞`. For random variables with `E = L²(P)` the squared norm is an expectation, so this is
   the expected periodogram of the sources.
 - The normalised cardinal sine is `Real.sinc (π x)`, which vanishes at the nonzero integers;
-  Mathlib's `Real.sinc x` is `sin x / x`.
+  Mathlib's `Real.sinc x` is `sin x / x` for `x ≠ 0`, and `Real.sinc 0 = 1`.
 - Junk value: `spectralMeasure X` is the zero measure when `τ ↦ C(−τ)` is not continuous and
   positive definite; every theorem below assumes mean-square continuity, which excludes that case.
 
@@ -86,11 +86,14 @@ and `F` is positive definite in the sense of `TauCeti.IsPositiveDefiniteSub`. Si
 `μ = spectralMeasure X`; conversely `TauCeti.integral_fourierAtom_bochnerMeasure` gives the
 representation for the Bochner measure.
 
+*Needs:* Tau Ceti `TauCeti.eq_bochnerMeasure`, `TauCeti.integral_fourierAtom_bochnerMeasure`,
+`TauCeti.IsPositiveDefiniteSub`, `TauCeti.fourierAtom_apply`.
+
 **Checks.**
 
 - The tone `X t = exp(2πiνt) z` has `C(τ) = ‖z‖² exp(2πiντ)`, so its spectral measure is
   `‖z‖² δ_ν`. The Bochner measure of `C` itself, without the time reversal, is `‖z‖² δ_(−ν)`: the
-  two definitions differ on every tone with `ν ≠ 0`.
+  two definitions differ on every tone with `ν ≠ 0` and `z ≠ 0`.
 - The random-phase cosine `X t = (cos 2πνt, sin 2πνt)` in `ℂ²` is stationary with
   `C(τ) = cos 2πντ`, and its spectral measure is `½ δ_ν + ½ δ_(−ν)`. It has no density, and `C`
   is not integrable. In `L²(P)` the same autocovariance comes from `A cos 2πνt + B sin 2πνt` with
@@ -98,9 +101,6 @@ representation for the Bochner measure.
 - Mean-square continuity is needed. In `ℓ²(ℝ)` the family `X t = δ_t` of orthonormal vectors is
   stationary with `C = 1` at `0` and `0` elsewhere. That `C` is not continuous, so
   `spectralMeasure X = 0`, and the representation fails at `τ = 0`.
-
-*Needs:* Tau Ceti `TauCeti.eq_bochnerMeasure`, `TauCeti.integral_fourierAtom_bochnerMeasure`,
-`TauCeti.IsPositiveDefiniteSub`, `TauCeti.fourierAtom_apply`.
 
 ### 1.1 The spectral isometry
 
@@ -124,6 +124,10 @@ complete (`IsUniformInducing.isComplete_range`, `L²(μ)` being complete), hence
 contains the closed span; conversely it is the image of the closure of a dense span, which lies in
 the closure of the image.
 
+*Needs:* 1.0; Tau Ceti `TauCeti.Measure.ext_of_forall_integral_fourierAtom_eq`; Mathlib
+`MeasureTheory.L2.inner_def`, `LinearMap.extendOfIsometry`, `IsUniformInducing.isComplete_range`,
+`Isometry.isUniformInducing`, `Submodule.topologicalClosure_eq_top_iff`.
+
 **Checks.**
 
 - Completeness is needed. Take `μ` the standard Gaussian law, `E` the linear span of the `e_t` in
@@ -133,10 +137,6 @@ the closure of the image.
   continuous, since `μ` charges both sides of `0`. So no such `U` exists.
 - For a finite measure `μ`, `X t = e_t` in `L²(μ)` is stationary and continuous with spectral
   measure `μ` (1.0), and `U` is the identity.
-
-*Needs:* 1.0; Tau Ceti `TauCeti.Measure.ext_of_forall_integral_fourierAtom_eq`; Mathlib
-`MeasureTheory.L2.inner_def`, `LinearMap.extendOfIsometry`, `IsUniformInducing.isComplete_range`,
-`Isometry.isUniformInducing`, `Submodule.topologicalClosure_eq_top_iff`.
 
 ### Examples
 
@@ -156,10 +156,17 @@ A computation used in this layer: for `E` complete, `X` stationary and continuou
 and `a(η) = ∫₀ᵀ exp(2πi(η − ξ)t) dt`, the integral `integral_inner` and Fubini's theorem on
 `[0, T]² × ℝ` (a bounded integrand and a finite measure) give
 `‖X̂_T(ξ)‖² = ∫₀ᵀ ∫₀ᵀ exp(2πiξ(s − t)) C(t − s) ds dt = ∫ |a(η)|² dμ(η)`. Since
-`|a(η)|² = sin²(πT(η − ξ)) / (π(η − ξ))²` (and `T²` at `η = ξ`),
-`periodogram X T ξ = ∫ F_T(η − ξ) dμ(η)` with the Fejér kernel `F_T(x) = sin²(πTx) / (π²Tx²)`.
-`F_T` is nonnegative and even, `∫ F_T = 1` (Plancherel's identity for the indicator of `[0, T]`,
-since `F_T(x) = T⁻¹ |∫₀ᵀ exp(2πixt) dt|²`), and `∫_(|x| > δ) F_T ≤ 2 / (π²Tδ)`.
+`|a(η)|² = T² Real.sinc(πT(η − ξ))²`, `periodogram X T ξ = ∫ F_T(η − ξ) dμ(η)` with the Fejér
+kernel `F_T(x) = T Real.sinc(πTx)²`, which is `T` at `x = 0`. This kernel is Tau Ceti's
+`TauCeti.HigherPoleTauberian.squaredSinc` with bandwidth `πT`, which is `(πT/π) Real.sinc(πTx)²`.
+So `F_T` is nonnegative and even, `∫ F_T = 1` (`TauCeti.HigherPoleTauberian.squaredSinc_mass`),
+and `∫_(|x| ≥ δ) F_T ≤ 2 / (π²Tδ)` for `δ > 0`
+(`TauCeti.HigherPoleTauberian.integral_squaredSinc_tail_le`).
+
+*Needs:* 1.0; Tau Ceti `TauCeti.HigherPoleTauberian.squaredSinc`,
+`TauCeti.HigherPoleTauberian.squaredSinc_mass`,
+`TauCeti.HigherPoleTauberian.integral_squaredSinc_tail_le`; Mathlib `integral_inner`,
+`MeasureTheory.integral_prod`, `Real.sinc`.
 
 **Checks.**
 
@@ -180,13 +187,13 @@ every `η`: given `ε`, choose `δ` with `|g(ξ) − g(η)| < ε` for `|ξ − �
 `|g_T(η) − g(η)| ≤ ε + 2 sup|g| · 2 / (π²Tδ)`. Dominated convergence against the finite measure `μ`
 (`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`) concludes.
 
+*Needs:* 1.0; 2.0; Mathlib `integral_inner`, `MeasureTheory.integral_prod`,
+`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
+
 **Checks.**
 
 - Completeness is needed: in the incomplete space of the first Check of 1.1 every integral in `E`
   is `0`, so the left side is `0`, while `∫ 1 dμ = 1`.
-
-*Needs:* 1.0; 2.0; Mathlib `integral_inner`, `MeasureTheory.integral_prod`,
-`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
 
 ### 2.2 The Wiener–Khinchin theorem for integrable autocovariances
 
@@ -207,17 +214,17 @@ of 2.0: the set of `s ∈ [0, T]` with `s + τ ∈ [0, T]` has length `(T − |�
 `periodogram X T ξ = ∫ (1 − |τ|/T)⁺ C(τ) exp(−2πiξτ) dτ`. The integrand is dominated by `|C|` and
 converges pointwise to `C(τ) exp(−2πiξτ)`, so the limit is `𝓕C(ξ)`.
 
+*Needs:* 1.0; 2.0; Tau Ceti `TauCeti.integral_fourierAtom_withDensity_re_fourierInv`,
+`TauCeti.integrable_fourier_of_posSemidef`, `TauCeti.isPositiveDefiniteSub_iff_posSemidef`,
+`TauCeti.eq_bochnerMeasure`; Mathlib `Real.fourierInv_eq_fourier_comp_neg`,
+`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
+
 **Checks.**
 
 - Mean-square continuity is needed. Let `Y` be continuous and stationary with integrable `C_Y`
   and `Y ≠ 0`, and `W t` an orthonormal family indexed by `ℝ` orthogonal to every `Y t`. Then
   `X = Y + W` is stationary, its autocovariance `C_Y + 1_(τ = 0)` is integrable with Fourier
   transform `𝓕C_Y`, but `X` is not continuous, so `spectralMeasure X = 0`, not `𝓕C_Y` Lebesgue.
-
-*Needs:* 1.0; 2.0; Tau Ceti `TauCeti.integral_fourierAtom_withDensity_re_fourierInv`,
-`TauCeti.integrable_fourier_of_posSemidef`, `TauCeti.isPositiveDefiniteSub_iff_posSemidef`,
-`TauCeti.eq_bochnerMeasure`; Mathlib `Real.fourierInv_eq_fourier_comp_neg`,
-`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
 
 ### 2.3 Atoms and time averages
 
@@ -236,8 +243,14 @@ Route. Let `k_T(x) = T⁻¹ ∫₀ᵀ exp(2πixt) dt`, so `|k_T| ≤ 1`, `k_T(0)
 `⟪A_S, A_T⟫ = ∫ conj(k_S(η − ν)) k_T(η − ν) dμ(η)`, so
 `‖A_S − A_T‖² = ∫ |k_S − k_T|²(η − ν) dμ(η)`, which tends to `0` as `S, T → ∞` by dominated
 convergence. The averages are Cauchy along `atTop` and converge in the complete space `E`, and
-`‖Z‖² = lim ∫ |k_T(η − ν)|² dμ(η) = μ{ν}`. Likewise
-`T⁻¹ ∫₀ᵀ exp(−2πiνt) C(t) dt = ⟪X 0, A_T⟫ = ∫ k_T(η − ν) dμ(η) → μ{ν}`.
+`‖Z‖² = lim ∫ |k_T(η − ν)|² dμ(η) = μ{ν}`. For the second statement let `ρ` be the image of `μ`
+under `ξ ↦ 2πξ`. By 1.0, `C(t) = ∫ exp(2πitξ) dμ(ξ) = MeasureTheory.charFun ρ t`, and
+`ρ{2πν} = μ{ν}`, the map being injective. So the averages of `exp(−2πiνt) C(t)` are those of
+`exp(−i(2πν)t) charFun ρ t`, which tend to `ρ{2πν}` by `TauCeti.tendsto_average_cexp_mul_charFun`.
+
+*Needs:* 1.0; 2.0; Tau Ceti `TauCeti.tendsto_average_cexp_mul_charFun`; Mathlib
+`integral_inner`, `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`,
+`MeasureTheory.charFun_apply_real`, `MeasureTheory.integral_map`, `MeasureTheory.Measure.map_apply`.
 
 **Checks.**
 
@@ -249,16 +262,14 @@ convergence. The averages are Cauchy along `atTop` and converge in the complete 
   `z ≠ 0` and `W` as in the Check of 2.2, the averages of `exp(−2πiνt) C(t)` tend to `‖z‖²` while
   `spectralMeasure X = 0`.
 
-*Needs:* 1.0; 2.0; Mathlib `integral_inner`,
-`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
-
 **Wiener's theorem on the atoms.** For `X` second-order stationary and continuous at `0`,
 `T⁻¹ ∫₀ᵀ |C(τ)|² dτ → ∑_ξ μ{ξ}²` as `T → ∞`, the sum running over the countably many atoms; in
 particular `μ` has no atoms exactly when these Cesàro means tend to `0` (Lindgren, Theorem 4:7,
 (4.20), p. 94, for a step function). This is not restated: `C(τ) = MeasureTheory.charFun ρ τ` for the
 image `ρ` of `μ` under `ξ ↦ 2πξ`, whose atoms are those of `μ` moved to `2πξ` with the same masses,
-so it is MathematicalBilliards §12.4 (`tendsto_average_norm_charFun_sq`) applied to `ρ`. On the random-phase cosine,
-`T⁻¹ ∫₀ᵀ cos²(2πντ) dτ → ½ = (½)² + (½)²`.
+so it is Tau Ceti's `TauCeti.tendsto_average_norm_charFun_sq`, the theorem of
+MathematicalBilliards §12.4, applied to `ρ`. On the random-phase cosine with `ν ≠ 0`,
+`T⁻¹ ∫₀ᵀ cos²(2πντ) dτ → ½ = (½)² + (½)²`; at `ν = 0` the two atoms coincide and the limit is `1`.
 
 ### Examples
 
@@ -293,13 +304,13 @@ using `∫ h(v) exp(−2πivξ) dv = 𝓕h(ξ)`. So `Y` is stationary, and
 continuous), so it is `spectralMeasure Y` by 1.0. The cross term is the same computation with one
 integral.
 
+*Needs:* 1.0; Mathlib `integral_inner`, `MeasureTheory.integral_prod`,
+`integral_withDensity_eq_integral_smul`, `Real.fourier_eq'`.
+
 **Checks.**
 
 - The moving average `h = 1_[0,1]` has `|𝓕h(ξ)|² = Real.sinc(πξ)²`, which is `4/π²` at `ξ = ½`; on
   the tone `exp(2πiνt) z` the output is `𝓕h(ν) exp(2πiνt) z`.
-
-*Needs:* 1.0; Mathlib `integral_inner`, `MeasureTheory.integral_prod`,
-`integral_withDensity_eq_integral_smul`, `Real.fourier_eq'`.
 
 ### 3.2 Mean-square differentiability
 
@@ -316,16 +327,17 @@ satisfy `‖D_h − D_k‖² = ∫ |q_h − q_k|² dμ`; since `|q_h| ≤ 2π|ξ
 convergence with the bound `16π²ξ²` makes `D_h` Cauchy as `h → 0`, and its limit in the complete
 space `E` is the derivative (`hasDerivAt_iff_tendsto_slope`).
 
+*Needs:* 1.0; Mathlib `MeasureTheory.lintegral_liminf_le`, `hasDerivAt_iff_tendsto_slope`,
+`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
+
 **Checks.**
 
-- The Lorentzian family of Layer 2 has `∫ ξ² dμ = ∞`, so it is not differentiable.
+- The Lorentzian family of Layer 2 with `σ ≠ 0` has `∫ ξ² dμ = ∞`, so it is not differentiable.
+  At `σ = 0` it is the zero family, which is differentiable.
 - The autocovariance `exp(−πτ²)` has spectral density `exp(−πξ²)`, and
   `4π² ∫ ξ² exp(−πξ²) dξ = 2π = −C''(0)`.
 - Completeness is needed: with `μ` Gaussian, `E` the span of the `e_t` and `X t = e_t`, the second
   moment is finite but `ξ ↦ ξ e_t(ξ)` is no finite exponential sum, so `X` has no derivative in `E`.
-
-*Needs:* 1.0; Mathlib `MeasureTheory.lintegral_liminf_le`, `hasDerivAt_iff_tendsto_slope`,
-`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
 
 ### 3.3 The derivative process
 
@@ -371,29 +383,30 @@ circle of length `2`, and `c_k = ½ ∫₋₁¹ φ(θ) exp(−iπkθ) dθ` (dire
 `S_N φ → φ` pointwise on `(−1, 1)` with a bound uniform in `N` and `θ`: dominated convergence
 against the finite measure `μ` then concludes. Write `φ = ψ + i sin(πx) σ` with `σ(θ) = θ`. Then
 `ψ(1) = ψ(−1) = cos(πx)`, so `ψ` is continuous on the circle (`AddCircle.liftIoc_continuous`,
-`fourierCoeff_liftIoc_eq`) and `C¹` on `[−1, 1]`; integration by parts
-(`fourierCoeffOn_of_hasDerivAt`) gives its coefficients as those of `ψ'` divided by `iπk`,
-which are summable by Parseval (`hasSum_sq_fourierCoeffOn`) and Cauchy–Schwarz, so its Fourier
-series converges uniformly (`hasSum_fourier_series_of_summable`). The partial sums of `σ` are
-`(2/π) s_N(πθ + π)` with `s_N(u) = −∑_(k ≤ N) sin(ku)/k`. Abel summation, with
-`|∑_(a ≤ k ≤ b) sin(ku)| ≤ 1/sin(u/2)` and `sin(u/2) ≥ u/π` on `(0, π]`, bounds
+`AddCircle.fourierCoeff_liftIoc_eq`) and `C¹` on `[−1, 1]`; integration by parts
+(`AddCircle.fourierCoeffOn_of_hasDerivAt`) gives its coefficients as those of `ψ'` divided by
+`iπk`, which are summable by Parseval (`AddCircle.hasSum_sq_fourierCoeffOn`) and Cauchy–Schwarz,
+so its Fourier series converges uniformly (`AddCircle.hasSum_fourier_series_of_summable`). The
+partial sums of `σ` are `(2/π) s_N(πθ + π)` with `s_N(u) = −∑_(k ≤ N) sin(ku)/k`. Abel
+summation, with `|∑_(a ≤ k ≤ b) sin(ku)| ≤ 1/sin(u/2)` and `sin(u/2) ≥ u/π` on `(0, π]`, bounds
 `|∑_(k ≤ N) sin(ku)/k|` by `1 + 2π` for all `N` and `u` (split the sum at `k ≈ 1/u`; oddness and
 `2π`-periodicity give the other `u`). For pointwise convergence, integrating the alternating
 Dirichlet kernel gives, for `|u| < π`,
 `∑_(k ≤ N) (−1)^(k+1) sin(ku)/k = u/2 + (−1)^(N+1) ∫₀ᵘ cos((N + ½)s) / (2 cos(s/2)) ds`, and the
 integral tends to `0` by the Riemann–Lebesgue lemma (`Real.zero_at_infty_fourier`), the function
-`1_[0,u](s) / cos(s/2)` being integrable; at `u = πθ` the partial sums of `σ` tend to `θ`.
+`1_[0,u](s) / cos(s/2)` being integrable; at `u = πθ` the partial sums of `σ` tend to `θ`. The
+bound and the pointwise limit of the sawtooth series are proved here.
+
+*Needs:* 1.0; Mathlib `Real.sinc`, `AddCircle.liftIoc_continuous`,
+`AddCircle.fourierCoeff_liftIoc_eq`, `AddCircle.fourierCoeffOn_of_hasDerivAt`,
+`AddCircle.hasSum_sq_fourierCoeffOn`, `AddCircle.hasSum_fourier_series_of_summable`,
+`Real.zero_at_infty_fourier`, `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
 
 **Checks.**
 
-- Mass on the edge of the band breaks it. For `X t = exp(2πiWt) z` (so `μ = ‖z‖² δ_W`) the
-  samples are `X(k/2W) = (−1)^k z`; at `t = 1/(4W)` the partial sums are `2/((2N + 1)π) · z`,
-  which tend to `0`, while `X t = i z`.
-
-*Needs:* 1.0; Mathlib `Real.sinc`, `AddCircle.liftIoc_continuous`, `fourierCoeff_liftIoc_eq`,
-`fourierCoeffOn_of_hasDerivAt`, `hasSum_sq_fourierCoeffOn`, `hasSum_fourier_series_of_summable`, `Real.zero_at_infty_fourier`,
-`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`. The bound and the pointwise limit
-of the sawtooth series are proved here.
+- Mass on the edge of the band breaks it. For `X t = exp(2πiWt) z` with `z ≠ 0` (so
+  `μ = ‖z‖² δ_W`) the samples are `X(k/2W) = (−1)^k z`; at `t = 1/(4W)` the partial sums are
+  `2/((2N + 1)π) · z`, which tend to `0`, while `X t = i z`.
 
 ### Examples
 
@@ -423,11 +436,11 @@ Already in the library or stated elsewhere, and not restated:
   unitary representations, with `spectralMeasureReal U f` representing `⟪f, U_t f⟫` as
   `∫ exp(2πitξ)`; for `X t = U_t f`, 1.0 identifies `spectralMeasure X` with that measure. Its §2.2
   owns Wiener's lemma for measures on the circle.
-- MathematicalBilliards, §12.4, owns Wiener's lemma for finite measures on `ℝ`
-  (`tendsto_average_norm_charFun_sq`), which gives Wiener's theorem on the atoms of `μ` after the
-  substitution `ξ ↦ 2πξ` (Layer 2); its §12.4.1 owns the convergence of twisted averages of a
-  strongly continuous unitary group and their atomic mass (`exists_tendsto_twistedAverage`), the
-  group case of the first statement of 2.3.
+- Wiener's lemma for finite measures on `ℝ`, the theorem of MathematicalBilliards §12.4, is Tau
+  Ceti's `TauCeti.tendsto_average_norm_charFun_sq`; it gives Wiener's theorem on the atoms of `μ`
+  after the substitution `ξ ↦ 2πξ` (2.3). MathematicalBilliards §12.4.1 owns the convergence of
+  twisted averages of a strongly continuous unitary group and their atomic mass
+  (`exists_tendsto_twistedAverage`), the group case of the first statement of 2.3.
 - SamplingAndDiscreteFourierAnalysis, Layer 6, owns the sampling theorem for band-limited
   functions; 4.1 is a statement about processes and its route does not use it.
 
@@ -464,18 +477,23 @@ Gaussian processes, sample paths, spectral estimation from one path, vector proc
 - `Real.fourier_eq'` and `Real.fourierInv_eq_fourier_comp_neg`
   (`Mathlib/Analysis/Fourier/FourierTransform.lean`): the integral form of `𝓕` and
   `𝓕⁻ f = 𝓕 (f ∘ neg)`.
-- `Real.sinc` (`Mathlib/Analysis/SpecialFunctions/Trigonometric/Sinc.lean`): `sin x / x`.
+- `Real.sinc` (`Mathlib/Analysis/SpecialFunctions/Trigonometric/Sinc.lean`): `sin x / x` for
+  `x ≠ 0`, and `Real.sinc 0 = 1`.
 - `AddCircle.liftIoc_continuous` (`Mathlib/Topology/Instances/AddCircle/Defs.lean`) and
-  `fourierCoeff_liftIoc_eq`: a continuous function with equal endpoint values lifts to a continuous
-  function on the circle, with the same Fourier coefficients as on the interval.
-- `fourierCoeffOn_of_hasDerivAt`, `hasSum_sq_fourierCoeffOn` and
-  `hasSum_fourier_series_of_summable` (`Mathlib/Analysis/Fourier/AddCircle.lean`): Fourier
+  `AddCircle.fourierCoeff_liftIoc_eq` (`Mathlib/Analysis/Fourier/AddCircle.lean`): a continuous
+  function with equal endpoint values lifts to a continuous function on the circle, with the same
+  Fourier coefficients as on the interval.
+- `AddCircle.fourierCoeffOn_of_hasDerivAt`, `AddCircle.hasSum_sq_fourierCoeffOn` and
+  `AddCircle.hasSum_fourier_series_of_summable` (`Mathlib/Analysis/Fourier/AddCircle.lean`): Fourier
   coefficients on an interval after integration by parts, Parseval's identity on an interval, and
   uniform convergence of a Fourier series with summable coefficients.
 - `Real.zero_at_infty_fourier` (`Mathlib/Analysis/Fourier/RiemannLebesgueLemma.lean`): the
   Riemann–Lebesgue lemma on `ℝ`.
 - `MeasureTheory.charFun` (`Mathlib/MeasureTheory/Measure/CharacteristicFunction/Basic.lean`):
-  `charFun ρ t = ∫ exp(itx) dρ(x)` on `ℝ`; used to read MathematicalBilliards §12.4.
+  `charFun ρ t = ∫ exp(itx) dρ(x)` on `ℝ` (`MeasureTheory.charFun_apply_real`); used in 2.3.
+- `MeasureTheory.integral_map` (`Mathlib/MeasureTheory/Integral/Bochner/Basic.lean`) and
+  `MeasureTheory.Measure.map_apply` (`Mathlib/MeasureTheory/Measure/Map.lean`): integrals and
+  masses of sets against an image measure.
 
 ### From Tau Ceti
 
@@ -499,6 +517,15 @@ Gaussian processes, sample paths, spectral estimation from one path, vector proc
 - `TauCeti.Measure.ext_of_forall_integral_fourierAtom_eq`
   (`TauCeti/Analysis/Bochner/Fourier/Convention.lean`): two finite measures with the same Fourier
   atom integrals are equal.
+- `TauCeti.HigherPoleTauberian.squaredSinc`, `TauCeti.HigherPoleTauberian.squaredSinc_mass` and
+  `TauCeti.HigherPoleTauberian.integral_squaredSinc_tail_le`
+  (`TauCeti/NumberTheory/LSeries/HigherPole/SquaredSinc.lean`): the kernel
+  `squaredSinc ℓ v = (ℓ/π) Real.sinc(ℓv)²`, of integral `1` for `ℓ > 0`, whose integral over
+  `{v | a ≤ |v|}` is at most `2/(πℓa)` for `ℓ ≥ 0` and `a > 0`; used in 2.0 with `ℓ = πT`.
+- `TauCeti.tendsto_average_cexp_mul_charFun` and `TauCeti.tendsto_average_norm_charFun_sq`
+  (`TauCeti/MeasureTheory/Measure/CharacteristicFunction/Wiener.lean`): for a finite measure `ρ`
+  on `ℝ` and real `a`, `T⁻¹ ∫₀ᵀ exp(−iat) charFun ρ t dt → ρ{a}`, and
+  `T⁻¹ ∫₀ᵀ |charFun ρ t|² dt → ∑_ξ ρ{ξ}²`; used in 2.3.
 - `TauCeti.fourier_exp_neg_mul_abs` (`TauCeti/Analysis/Fourier/ExpNegAbs.lean`): for `a > 0`,
   `𝓕(exp(−a|x|))(ξ) = 2a / (a² + (2πξ)²)`; used in the Examples of Layer 2.
 
