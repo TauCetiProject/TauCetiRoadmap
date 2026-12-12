@@ -452,6 +452,95 @@ translation scope and its special global RH/Levelt obligations remain in
 roadmap's own argument and is not attributed to Knopp–Mason as a stated
 principal-part theorem.
 
+
+### 1.2f General-complex-T weak meromorphic-frame supplier
+
+本分支補足一般 complex semisimple T 的另一個初始 frame 來源。
+目標是 actual weak Θ、`det Θ` 不恆零，以及 retained diagonal-T gauge
+在 cusp 的 meromorphy；它供應 §1.2d 的 scalar-J normalization，
+不要求在整個 ℍ 處處可逆。原 §§1.2a–c 的特殊 strong RH、
+no-apparent-pole 與中心可逆 local frame 目標全部保留。
+
+**來源與版本。** Röhrl，*Das Riemann-Hilbertsche Problem der Theorie
+ der linearen Differentialgleichungen*，Math. Ann. 133 (1957), 1–25，
+DOI `10.1007/BF01343983`。已讀 Luisa Meinke 的23頁 UCSB 英譯，
+其封面明示 subject to correction；§§1–4 的相關 statement／proof
+route 與 Theorem I（PDF17／printed16）已讀。Theorem I 給任意
+rank 的 meromorphic matrix B、`det B≢0`、指定 punctures 的 points
+of certainty，以及 source `α*B=µ(α)B`。這裡 nonsingular 是 det
+不恆零，不是 pointwise inverse；source Fuchsian type 也不等於
+本 roadmap 的 simple-pole Fuchsian system。
+
+官方同卷 p.472 的 Druckfehlerberichtigung，DOI
+`10.1007/BF01343759`，已從原 German 一頁 scan 全文／視讀。
+它更正原 p.5 line20 的 meromorphic vector η 為 meromorphic
+matrix B、line25 的 η 為 B，並將 line30 的 every element of the
+solution space 改為 an integral matrix。使用整個 matrix 的共同
+logarithmic gauge 與 meromorphic extension；不能逐 row 任選不同
+vector gauges 就宣稱得到同一 matrix 與其 inverse 的界。原文1–25
+尚未取得，英譯中的公式／gluing 文字仍須與原文核對。
+
+**Weak-frame 來源契約與接合 targets。** 在 P¹、D={0,1,∞}、
+retained fibre／based loops 的指定 µ 下，消費或證明下列 weak
+supplier：B 在 cover 上 meromorphic，det 不恆零，左 monodromy
+為 µ；每個指定 puncture 有同一 matrix logarithmic gauge，其
+single-valued matrix 在中心 meromorphically extend。需明證 source
+的 deck／乘法慣例與所選 logarithm／µ 的識別。來源 B 以 rows
+構成、滿足 right differential system，已是左 monodromy 形式；
+`B⁻¹` 的 continuation 是 `B⁻¹µ⁻¹`，不能套用 §1.2b 的 column
+frame→inverse-left formula。可直接用 B，另證 constant fibre
+conjugation、normalized modular pullback 與 exact weight twist。
+
+共同 log-gauged matrix H 及 `H⁻¹=adj(H)/det H` 都 meromorphic
+至中心。固定有界角度 lift 上 matrix powers 至多冪次乘有限 log
+增長，因此 B 與其 inverse 有一致 sector moderate bounds。
+其在指定 puncture 附近沒有額外 pole／det-zero accumulation；
+monodromy-invariant 的 projected pole set 在 compact complement
+局部離散，故額外 apparent poles 只有有限個。必須證明此
+compactness／projection argument，不給 rank-only 數量或階数界。
+額外點附近的 meromorphic frame 給 identity monodromy；這不表示
+其 differential matrix 的 pole 是 simple，或同一 frame 可去奇點。
+
+若 local left monodromy 半單，用 P_c diagonalize µ_c，對 `P_c B`
+的每個 row 消去相應 scalar eigenmonodromy。共同 sector bounds
+與 §1.2b 的 finite-angle/removability argument 給 row 的有限
+Laurent。這個 weak route 不需 Fuchsian residue argument：中心
+leading matrix 可退化，inverse 只需有限 pole 的 meromorphy。
+一般 nonsemisimple/log 分支仍為另外的 target。
+
+用 normalized `z=J/1728` pullback。finite elliptic orders 3、2 與
+upstairs ramification 使 local branches 單值，moderate growth 給
+有限 elliptic poles。對有限 apparent pole values 以及 0、1 選
+非零 scalar polynomial P(z)，取足夠 zero orders，同時清除全部
+ℍ 上的 elliptic／apparent orbits，而非只清一個代表。乘上
+`Δ^(k/12)` 後，證明 exact weight-k／ρ transformation law、全 ℍ
+holomorphy 與 strip-uniform finite exponential cusp growth。exact Δ
+branch／multiplier、µ→ρ 與 fixed-loop adapters 消費 §1.2c 已擁有的
+幾何／scalar targets；此處不依賴其 special-RH realization。
+
+在 retained diagonal-T basis 用實際 translation law 使
+`C=q^(-r)Θ` 週期一；§1.1 的 main growth/Laurent suppliers 給
+cusp meromorphy。`det Θ` 不恆零，holomorphic identity 與 meromorphic
+matrix inverse 給足夠小 cusp puncture 的 C inverse。此時 §1.2d
+的 row pole shifts／scalar-J triangular matching 才給 initial-surjective
+η。整數 shifts 是實際 frame 所選，不承諾任意 prescribed exponent。
+
+*Needs:* weak meromorphic-frame／共同 certainty supplier；finite-pole
+projection／compactness；FuchsianOrbifolds 的 normalized J、elliptic
+charts 與 cusp coordinate；已擁有的 exact Δ／representation-twist
+adapter；§1.1 的實際 gauge、main growth/Laurent 與 matrix inverse。
+本分支只供 Θ，再交 §1.2d 的 algebraic matching；供應者不消費
+本 roadmap 的 initial surjectivity、index、chosen bijectivity 或
+vector C[J]-freeness，故不形成循環依賴。
+
+**驗收界線。** 翻譯 Theorems1–4 的 bundle／Runge／kernel／gluing
+proof route 已讀，但其 Behnke–Stein、Cartan、Nakano／Kodaira–Spencer
+及原文比對入口尚未完整核實。以上是明列 inputs 的人類接合路線，
+weak supplier 與 native adapters 均仍待證；不是已完成的 source
+proof chain。全 rank／一般 complex T、原 strong RH／index／kernel／
+duality、獨立極點界與分類完備性 targets 保持。
+
+
 ### Existing logarithmic supplier and remaining special global step
 
 ComplexComparisonPartII §C5.6 specifies `CanonicalLogExtension` for every finite-rank
@@ -1749,7 +1838,7 @@ planned files, not existing modules:
 | Proposed module | Targets | Direct predecessors |
 | --- | --- | --- |
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
-| `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization; §1.2e's alternative initial surjectivity for unit-circle T | `Basic`, specialized analytic existence/elliptic pole clearing; the alternative uses ModularCovariantDifferentialEquations §3.6 and scalar-J/gauge adapters instead of the special RH frame |
+| `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization; §1.2e's unit-circle alternative and §1.2f's general-complex-T weak Θ supplier | `Basic`, specialized analytic existence/elliptic pole clearing; the alternative uses ModularCovariantDifferentialEquations §3.6 and scalar-J/gauge adapters instead of the special RH frame; §1.2f uses the weak meromorphic/certainty supplier, finite all-orbit scalar clearing and actual gauge/cusp adapters |
 | `IndexBasic.lean` | finite kernel/cokernel, §2.1b's exact one-entry gauge sequence and §2.1c's terminating chosen-exponent construction | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian); actual scalar-J closure and Laurent coefficient separation |
 | `BoundedFiniteIndex.lean` | §4.6 internal normal finite-index kernel, fixed-m actual Sturm key and scalar realization | `Basic`, exact kernel/index/strict-width and actual gauge/pole adapters, existing scalar weak-form/discriminant/Sturm suppliers; no `IndexBasic` |
 | `BoundedCongruence.lean` | §§4.4–4.5 fixed-m Sturm/gauge keys, exact basis/cutoff transport, finite scalar covariance and actual realization, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm/normality and full SL₂ generation suppliers; no `IndexBasic` |
@@ -1781,6 +1870,15 @@ The optional §1.2e branch has the one-way edge
 The frame supplier does not consume this roadmap's initial surjectivity,
 bijective exponent, index formula or reconstruction. The original general
 RH branch remains available independently, including outside unit-circle T.
+
+
+The optional §1.2f branch has the one-way edges
+`Röhrl weak meromorphic-frame/certainty supplier → Existence weak Θ`
+and `Existence weak Θ → §1.2d scalar-J normalization`.
+The exact scalar/elliptic/cusp adapters are shared existing targets, not
+consumers of the special strong-RH realization. Neither the weak supplier
+nor those adapters use this roadmap's surjectivity, index or free basis.
+The strong-RH/no-apparent-pole target stays independently owned by §1.2a.
 
 The recurrence branch follows the established free-basis/actual-column
 interfaces. Neither `IndexBasic` nor `IndexFormula` uses a formally fitted
@@ -1943,6 +2041,14 @@ does not prove those wider principal-part results.
   V. I. Arnol’d and Yu. S. Il’yashenko, *Ordinary differential equations*,
   VINITI, 1985. That proof dependency remains unread. The arbitrary-three-point
   Theorem 2 on p. 3 is rank-three only and is not the all-rank input here.
+- Röhrl 1957 原文 DOI [10.1007/BF01343983](https://doi.org/10.1007/BF01343983)，
+  Math. Ann.133,1–25；可讀 UCSB Luisa Meinke 英譯的 §§1–4／Theorem I
+  給 §1.2f 的 weak-frame source route，原25頁 German 全文尚未取得。
+  同卷 p.472 [官方 Druckfehlerberichtigung](https://doi.org/10.1007/BF01343759)
+  的原一頁 scan 已全文／視讀：p.5 lines20/25 的 matrix-B 更正與
+  line30 integral-matrix 更正須用於共同 certainty gauge。
+  翻譯錯誤及外部 Runge／kernel／bundle／gluing inputs 仍待核實；
+  §1.2f 是 conditional derived adapter，不聲稱 source/native proof 完成。
 - Röhrl [30], Bolibruch [7], Kimura [16] and Levelt [20], as cited in
   Gannon pp. 9–10, retain their external analytic existence/local-normal-form
   proof obligations. The available UCSB Röhrl text is a translation marked
