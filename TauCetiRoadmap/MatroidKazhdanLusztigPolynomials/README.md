@@ -3,9 +3,11 @@
 Construct the integer Kazhdan–Lusztig polynomial of a finite loopless
 matroid from its lattice of flats and characteristic polynomials. Prove
 existence, uniqueness, direct-sum and interval comparisons, then give
-coefficient recurrences and formal generating functions for uniform and
-braid matroids. These are the combinatorial results of Elias–Proudfoot–
-Wakefield (EPW), §2. The polynomial of a braid matroid is its matroid
+the inverse matroid K–L family, coefficient recurrences and formal
+generating functions for uniform and braid matroids. Elias–Proudfoot–
+Wakefield (EPW), §2 supplies P and the recurrences and generating
+functions. BHMPW, printed p.5 and Remark 1.16, supplies the inverse-family
+comparison. The polynomial of a braid matroid is its matroid
 invariant; it does not identify the Coxeter K–L polynomials of the
 symmetric group.
 
@@ -42,7 +44,7 @@ it is not substitution of an inverse into the ordinary polynomial ring.
 Use coefficient inequalities `2i<d` for the strict half-degree bound.
 
 This roadmap owns the matroid K–L polynomial, its interval-minor
-comparison and the stated combinatorial recurrences. Generic incidence,
+comparison, inverse family and the stated combinatorial recurrences. Generic incidence,
 characteristic-polynomial and matroid constructions retain their owners.
 KazhdanLusztigCombinatorics retains the Coxeter R/K–L families and Hecke
 algebra comparisons. MatroidHodgeTheory retains its Chow-ring Hodge
@@ -106,6 +108,54 @@ At rank zero the linear coefficient is zero. Use the same interval
 counts to derive higher coefficients recursively; each accepted formula
 must retain its index/rank range. These are integer coefficient statements.
 Source: EPW Propositions 2.11–2.12, printed pp.8–9.
+
+### 2.3 The inverse matroid K–L family
+
+On the same finite ranked flat lattice set
+`f(F,G)=P_((M|G)/F)` for F≤G, with diagonal 1. Let `B=f−δ` in the
+integer polynomial incidence algebra. For every interval [F,G], prove
+`B^{*m}(F,G)=0` when `m>rkG−rkF`, since each contributing chain has m
+strict rank-increasing edges. Construct `J=f⁻¹=Σ_m(−1)^m B^{*m}` by
+finite intervalwise telescoping, and prove both convolution inverses.
+Generic incidence inversion retains its supplier.
+
+Define `Q(F,G)=(−1)^(rkG−rkF)J(F,G)` and `Q_M=Q(∅,E)`. For F<G prove
+
+`Q(F,G)=Σ_(F=F₀<⋯<Fₘ=G)(−1)^(rkG−rkF+m) ∏ᵢ P_((M|Fᵢ)/Fᵢ₋₁)`.
+
+The rank sign is multiplicative, so both signed convolution identities
+characterize Q. Prove integer coefficients, ranked-interval invariance,
+and the strict coefficient bound `2n≥rkG−rkF ⇒ [t^n]Q(F,G)=0` for F<G.
+For each strict chain the product has `2n≤rkG−rkF−m`; handle zero products
+and cancellations coefficientwise. At equal endpoints Q=1.
+
+With `κ(F,G)=χ_((M|G)/F)`, prove reversal is a convolution automorphism
+on the degree-bounded incidence algebra. From `bar f=κ*f` and
+`bar κ*κ=δ`, use inverse uniqueness to obtain `bar J=J*bar κ` and
+`bar Q=Q*ε(bar κ)`, where ε is the multiplicative rank sign. This gives
+
+`(−t)^d Q_M(t⁻¹)=Σ_F (−1)^rkF Q_(M|F)(t) t^(d−rkF) χ_(M/F)(t⁻¹)`.
+
+Each t⁻¹ expression means polynomial reversal or its Laurent image.
+Prove this rank-zero/strict-half-degree/reciprocity characterization is
+unique by rank induction on proper-flat restrictions. It identifies the
+same inverse family as BHMPW's Remark1.16 and its displayed definition,
+without importing a separate unspecified computation or positivity premise.
+
+At t=0 prove `Q(F,G)(0)=(−1)^(rkG−rkF)μ(F,G)`. Matroid flat lattices
+need not be Eulerian, so this constant need not be 1: `U_(2,3)` has
+`P=1`, `Q=2`; `U_(3,4)` has `P=1+2t`, `Q=3+2t`. Rota's sign theorem
+supplies nonnegativity of the constant term. Prove direct-sum
+multiplicativity from the product flat lattice and incidence inverse;
+Boolean and rank-zero matroids have Q=1. These do not assert all
+coefficients are nonnegative. Such positivity uses additional IH/Rouquier
+input, while Coxeter inverse K–L has its own Bruhat/Eulerian supplier.
+
+*Needs:* §1.2's actual interval EPW family, §2.1's product lattice and
+integer incidence/Möbius suppliers; no IH-positivity backedge.
+*Sources:* BHMPW arXiv:2010.06088v2, printed p.5 and Remark1.16 pp.12–13.
+Finite inversion, coefficient bounds and the reciprocity adapter are
+explicit derived targets. GX20's original proof is not newly qualified.
 
 ## Layer 3: uniform and braid matroids
 
