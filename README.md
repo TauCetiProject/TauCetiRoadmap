@@ -1103,10 +1103,12 @@ Each roadmap directory may carry two files that are **written by machine, not by
 - `STATUS.md` — a snapshot of where that roadmap stands, rewritten whole on each update and headed
   by the Tau Ceti commit it describes. It is updated asynchronously from the work it reports, so it
   is never authoritative about the current tip.
-- `PROGRESS.md` — an append-only log, one section per window of merged pull requests. Each new
-  section is normally announced in the **Tau Ceti > Progress logs** Zulip topic with links to both
-  the full log and current `STATUS.md`; announcing is a separate step from merging, so it can fail
-  without holding the report back.
+- `PROGRESS.md` — an append-only log, one section per window of merged pull requests. Once a
+  roadmap's unannounced sections come to 20 pull requests and a week has passed since its last
+  summary, the next section ends with a short summary of all of them, which is posted to the
+  **Tau Ceti progress reports** Zulip channel under the topic its arXiv class names, with links to
+  both the full log and current `STATUS.md`. Announcing is a separate step from merging, so it can
+  fail without holding the report back.
 
 Both are produced by [TauCetiProgress](https://github.com/TauCetiProject/TauCetiProgress). A pull
 request carrying them can merge without human review, but only when an automated gate accepts it;
