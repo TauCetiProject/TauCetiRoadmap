@@ -374,7 +374,7 @@ determinant (when the left kernel of the pairing of 3.24 (4c) may have dimension
 presentation of 3.22 (2) over the group ring of the characters ramified at the auxiliary places, and the bound
 `n_Q ≤ 2rR + e`; nearest published results: Bertolini and Darmon (1994), Theorems 3.18 and 3.21, over the group ring of a
 group of order `p`: the null space of the first derived pairing consists of the classes that lift to second order, which
-gives the order of vanishing of the determinant, and Kurihara (2014), a square relation matrix of the Selmer module built
+gives the order of vanishing of the determinant, and Kurihara (2014), §9, a square relation matrix of the Selmer module built
 from Chebotarev primes. The form for `e = 0` with unpaired first-half places is this roadmap's own formulation.
 
 *Method of the formal proof:* the presentation is restricted to a line whose direction depends on a Laurent variable `σ`
@@ -1081,7 +1081,7 @@ traces and Tate's decomposition, Tate's cohomology of `ℂ_p(j)`, `B_dR^+`).
 
 *Origin:* particular to this proof: an explicit power `p^c` of `p`, the same for every stable lattice and depending only
 on the distinct Hodge–Tate weights at one embedding `τ`, on `M₀ + h₀` and on the level `s`, that kills `H⁰(K, V/T)` when `0`
-is not a weight at `τ`, and its form over abelian bases (2); nearest published results: Tate (1967), `H⁰(K, ℂ_p(j)) = 0`
+is not a weight at `τ`, and its form over abelian bases (2); nearest published results: Tate (1967), §3.3, Theorem 2, `H⁰(K, ℂ_p(j)) = 0`
 for `j ≠ 0`, without an exponent, and Ozeki (2023), Theorem 2.3, an explicit bound of this kind for characters, by another
 method. The form of (2) for one embedding `τ`, with the exponent `c` of (1), is this roadmap's own formulation.
 
@@ -1729,7 +1729,7 @@ construction for `K₀ ⊆ K ⊆ K₀(μ_{p^n})` for some `n`; for unramified `K
 the `q`-de Rham prism with the Wach module; here the same construction, with the pointwise statements (H)_s, (E)_s and
 (Sen)_s. For (1)–(3), particular to this proof: lifting of finite classes with a loss linear in `Hs` over `K₀(μ_{p^s})`,
 over its subfields and the abelian bases, and a finer statement over tamely ramified bases; nearest published result:
-Min (2026), Theorem 1.1 with Theorem 1.10, congruences of first syntomic cohomology groups. The descent (2) for a finite `K/K′` that is not Galois and
+Min (2026), Theorem 1.1 (for `K ≠ ℚ_p` conditional on a conjecture of Bhatt and Lurie) with Theorem 1.10, congruences of first syntomic cohomology groups. The descent (2) for a finite `K/K′` that is not Galois and
 the form of (3) for an `E` containing only the images of the embeddings of `K` are this roadmap's own formulation.
 
 *Method of the formal proof:* the argument of 4.10c is run at level `s` with the variables `X = φ^{s−1}(π)` and
@@ -2259,11 +2259,11 @@ Layers 10 and 14: every conjugacy class of a finite Galois quotient of `G_F` is 
 - **Mazur–Rubin 2005** — B. Mazur and K. Rubin, *Organizing the arithmetic of elliptic curves*, Advances in Mathematics 198 (2005), 504–546: a square skew-Hermitian matrix over an Iwasawa algebra presenting the Selmer modules of the layers (3.22 (2)).
 - **Nekovář 2006** — J. Nekovář, *Selmer complexes*, Astérisque 310 (2006): §6.1 and Theorem 7.8.6, Selmer complexes and their Euler–Poincaré characteristic, on which the construction of Mazur–Rubin 2005 builds (3.22 (2)).
 - **Bertolini–Darmon 1994** — M. Bertolini and H. Darmon, *Derived heights and generalized Mazur–Tate regulators*, Duke Mathematical Journal 76 (1994): Lemma 2.21, with Definition 2.22 and Lemma 2.23, Chebotarev choices of auxiliary primes (3.24); Theorems 3.18 and 3.21, with Lemma 3.19 and Proposition 3.9, the order of vanishing of a determinant over the group ring of a group of order `p` through derived pairings (3.25).
-- **Kurihara 2014** — M. Kurihara, *Refined Iwasawa theory for p-adic representations and the structure of Selmer groups*, Münster Journal of Mathematics 7 (2014): a square relation matrix of the Selmer module built from Chebotarev primes (3.25).
+- **Kurihara 2014** — M. Kurihara, *Refined Iwasawa theory for p-adic representations and the structure of Selmer groups*, Münster Journal of Mathematics 7 (2014): §9, a square relation matrix of the Selmer module built from Chebotarev primes (3.25).
 - **Cherbonnier–Colmez 1999** — F. Cherbonnier and P. Colmez, *Théorie d'Iwasawa des représentations p-adiques d'un corps local*, Journal of the American Mathematical Society 12 (1999), 241–268: Théorème IV.2.1, dual exponentials of de Rham classes over the cyclotomic levels (4.9c).
 - **Iovita–Marmora 2015** — A. Iovita and A. Marmora, *On the continuity of the finite Bloch–Kato cohomology*, Rendiconti del Seminario Matematico della Università di Padova 134 (2015), 239–271: Theorem 4.1.6 and Corollary 4.1.12, finite classes preserved without loss for small weights and small ramification (4.9c).
 - **Benois–Nguyen Quang Do 2002** — D. Benois and T. Nguyen Quang Do, *Les nombres de Tamagawa locaux et la conjecture de Bloch et Kato pour les motifs ℚ(m) sur un corps abélien*, Annales scientifiques de l'École normale supérieure 35 (2002), 641–672: Théorème 2.1, the local Tamagawa numbers of the motives `ℚ(m)` over an abelian field (4.9c).
-- **Tate 1967** — J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (Driebergen, 1966), Springer (1967), 158–183: `H⁰(K, ℂ_p(j)) = 0` for `j ≠ 0` (4.9d).
+- **Tate 1967** — J. Tate, *p-divisible groups*, Proceedings of a Conference on Local Fields (Driebergen, 1966), Springer (1967), 158–183: §3.3, Theorem 2, `H⁰(K, ℂ_p(j)) = 0` for `j ≠ 0` (4.9d).
 - **Ozeki 2023** — Y. Ozeki, *Explicit bounds on torsion of CM abelian varieties over p-adic fields with values in Lubin–Tate extensions*, arXiv:2303.13725 (2023): Theorem 2.3, an explicit bound for characters (4.9d).
 - **Gee–Liu–Savitt 2014** — T. Gee, T. Liu and D. Savitt, *The Buzzard–Diamond–Jarvis conjecture for unitary groups*, Journal of the American Mathematical Society 27 (2014): Lemma 9.3, admissible classes of extensions of two characters are the finite ones (4.10a).
 - **Gee–Liu–Savitt 2015** — T. Gee, T. Liu and D. Savitt, *The weight part of Serre's conjecture for GL(2)*, Forum of Mathematics, Pi 3 (2015): the proof of Theorem 5.4.1 (numbered as in arXiv:1309.0527v2), the same comparison for extensions of two characters (4.10a).
@@ -2273,7 +2273,7 @@ Layers 10 and 14: every conjugacy class of a finite Galois quotient of `G_F` is 
 - **Pham 2023** — D. Pham, *Prismatic F-crystals and E-crystalline Galois representations*, arXiv:2306.13205 (2023): §4.5, Definition 4.17 and Proposition 4.18, the value of a prismatic `F`-crystal on the cyclotomic prism of finite level, identified with the module of Kisin–Ren 2009 (4.10e (0)).
 - **Kisin–Ren 2009** — Kisin and Ren, *Galois representations and Lubin–Tate groups*, Documenta Mathematica 14 (2009): Theorem 0.1 and §2.2, which, read for the multiplicative group, classify these lattices for `K₀ ⊆ K ⊆ K₀(μ_{p^n})` for some `n`, `K₀` the maximal unramified subfield of `K` (4.10e (0)).
 - **Abhinandan 2024b** — Abhinandan, arXiv:2405.18245 (2024): Theorem 1.2 (Theorem 5.5 in the body), for unramified `K`, the value of a prismatic `F`-crystal on the `q`-de Rham prism as the Wach module (4.10e (0)).
-- **Min 2026** — Y. Min, *Congruences of first syntomic cohomology groups*, arXiv:2605.09987 (2026): Theorem 1.1, with Theorem 1.10 (4.10e).
+- **Min 2026** — Y. Min, *Congruences of first syntomic cohomology groups*, arXiv:2605.09987 (2026): Theorem 1.1 (for `K ≠ ℚ_p` conditional on a conjecture of Bhatt and Lurie), with Theorem 1.10 (4.10e).
 - **Caraiani–Emerton–Gee–Savitt 2022** — A. Caraiani, M. Emerton, T. Gee and D. Savitt, *Components of moduli stacks of two-dimensional Galois representations*, arXiv:2207.05237 (2022): §3.1, extensions of Breuil–Kisin modules with tame descent data (4.10f).
 - **Fontaine–Laffaille 1982** — Jean-Marc Fontaine and Guy Laffaille, *Construction de représentations p-adiques*, Annales scientifiques de l’École normale supérieure 15 (1982), 547–608: Théorèmes 3.3 and 6.1, the range of weights in which the lifting exponent is `0` (4.10g).
 - [FormalProof] Levent Alpöge, the Lean formalization of the Riemann hypothesis and of the Riemann hypothesis for Dirichlet L-functions announced in [Announcement]; source with a public verification setup: <https://github.com/leanprover-community/riemann-hypothesis>, which carries the submitted Lean source unmodified, with a Comparator setup (the code is also distributed as an archive in fourteen parts, footnote 1 of [Announcement]). The files and declarations of [FormalProof] named in this README are those of the first commit of that repository, the source as published, with the file paths relative to its directory `src/`: <https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005/src>. It is the source of the presentation of Selmer functors over group rings with a universal cocycle, the residual determinant bounds, the determinant bound under a congruence `T ≡ T ⊗ χ_cyc^t` (a dual class by counting and the determinant after adding a place), and twist selection (3.22–3.26); of the bound for the classes cut out by a character and the killing exponent for invariants modulo a lattice, with their forms over abelian bases (4.9c, 4.9d); of the local theorem beyond the Fontaine–Laffaille range (4.10a); of the lifting theorems with loss along surjections of crystalline lattices (4.10c–4.10f) and, for the lattices at a finite level of the cyclotomic tower (their construction is that of Pham 2023), of the statements on them that 4.10e (0) records as statements of [FormalProof]: (U)_s, (H)_s, (E)_s, the exactness clauses of (S)_s, and the converse half and the clause on poles of (Herr)_s; and of the pushouts of finite classes under a lifting exponent (4.10g).
