@@ -1484,7 +1484,7 @@ its restriction over each chart `Spec R[I/a]`, and
 `J𝒪` the sections `J·R[I/a]` on that chart; Mathlib
 `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop` and
 `AlgebraicGeometry.Scheme.IdealSheafData.comap` for `J𝒪`, and
-`AlgebraicGeometry.Scheme.OpenCover.glueMorphisms`.
+`AlgebraicGeometry.Scheme.Cover.glueMorphisms`.
 
 **Checks.**
 
@@ -2185,7 +2185,7 @@ is introduced.
 
 ## Exact supplier contracts
 
-### From Mathlib (pinned at `1b1ccf4b088b32fa3f23f2de1127433254a81e1e`)
+### From Mathlib (pinned at `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`)
 
 - Local cohomology: `localCohomology (J : Ideal R) (i : ℕ) : ModuleCat R ⥤ ModuleCat R`, and
   `localCohomology.isoOfSameRadical` (ideals with the same radical give isomorphic functors over a
@@ -2211,7 +2211,7 @@ is introduced.
 - Geometry: `AlgebraicGeometry.Proj`, `AlgebraicGeometry.projIsoSpec`,
   `AlgebraicGeometry.Scheme.Modules` with `Scheme.Modules.pullback` and `Scheme.Modules.presheaf`,
   `AlgebraicGeometry.tilde` and `tilde.map`, `PrimeSpectrum.zeroLocus`;
-  `AlgebraicGeometry.Scheme.OpenCover.glueMorphisms` in `Mathlib.AlgebraicGeometry.Gluing`;
+  `AlgebraicGeometry.Scheme.Cover.glueMorphisms` in `Mathlib.AlgebraicGeometry.Gluing`;
   `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop` in `Mathlib.AlgebraicGeometry.IdealSheaf.Basic`
   (the ideal sheaf of an ideal of global sections) and
   `AlgebraicGeometry.Scheme.IdealSheafData.comap` in `Mathlib.AlgebraicGeometry.IdealSheaf.Functorial`
@@ -2227,7 +2227,7 @@ is introduced.
   `Ext^n(κ, M) ≠ 0`, equal to `⊤` on the zero module (`IsLocalRing.depth_eq_top_of_subsingleton`).
 - Injectivity: `CategoryTheory.Injective` in `ModuleCat R`.
 
-### From Tau Ceti (pinned at `2fd255d997f47c0b5d834ee416c7015d55444ce5`)
+### From Tau Ceti (pinned at `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`)
 
 The chart rings, the Rees grading, the chart immersions and the Cohen–Macaulay predicate are
 supplied by the following individual modules; the scheme `Proj (reesAlgebra.grade I)` is an
@@ -2272,7 +2272,7 @@ existing carrier.
   `AlgebraicGeometry.Scheme.IdealSheafData.ideal_comap_ofIdealTop_map_ΓSpecIso_inv`: for a
   morphism `X → Spec R` and an ideal `J` of `R`, the pulled-back ideal sheaf `J𝒪_X` has sections
   `J·Γ(X, U)` on every affine open `U` of `X`.
-  `TauCeti.AlgebraicGeometry.Blowup.ExceptionalDivisor` supplies
+  `TauCeti.AlgebraicGeometry.Blowup.EffectiveCartier` supplies
   `AlgebraicGeometry.Scheme.IdealSheafData.isEffectiveCartier_comap_blowupToBase` without a
   finite-type hypothesis. K3.4 uses this exceptional divisor; K3.5 uses the blow-up of the
   non-affine scheme `Bl_I(Spec R)` along `J𝒪` and its charts.
