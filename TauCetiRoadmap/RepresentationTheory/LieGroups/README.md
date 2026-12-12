@@ -491,7 +491,7 @@ finite-dimensional real Lie groups is smooth, so "Lie group homomorphism" may be
 
 Construct the smooth identification of `SU(2) = Matrix.specialUnitaryGroup (Fin 2) ℂ` with the unit
 sphere `S³ ⊂ ℂ²` given by the first column `(a, b)`, with inverse `(a, b) ↦ [[a, −b̄], [b, ā]]`,
-together with the determinant, unitarity and inverse laws, and prove `simplyConnectedSpace_SU2`:
+together with the determinant, unitarity and inverse laws, and prove that
 `SU(2)`, with its subspace topology from the matrices, is simply connected. Simple connectedness of
 `S³` is Tau Ceti's `TauCeti.simplyConnectedSpace_sphere` (spheres in a real normed space of rank
 greater than two); the unit quaternions give a second route
@@ -502,6 +502,8 @@ torus or Weyl structure.
 (Hall, Chs. 2–5, where `SU(2)` and `SO(3)` are the running example.)
 *Needs:* §§2.2–2.3 for the smooth structure; Mathlib `Matrix.specialUnitaryGroup`, `Metric.sphere`,
 `SimplyConnectedSpace`; Tau Ceti `TauCeti.simplyConnectedSpace_sphere`.
+
+*In Tau Ceti:* `Matrix.instSimplyConnectedSpaceSpecialUnitaryGroupFinTwoComplex`.
 
 **Checks.**
 - `[[a, −b̄], [b, ā]]` has determinant `|a|² + |b|²` and is unitary exactly when `|a|² + |b|² = 1`;
@@ -966,6 +968,108 @@ remark after Thm. 4.3).
 - `G = Circle`, `G̃ = ℝ`, `ker p = 2πℤ`: the homomorphism `x ↦ cx` of Lie algebras descends to
   `Circle → Circle` exactly for integer `c`, as in §4.3.
 
+### 5.6 The fundamental group and double cover of the real symplectic group
+
+For `r ≥ 1` write `Sp_{2r}(ℝ)` for `TauCeti.GLSymplectic (Fin r) ℝ`, the preimage of
+`Matrix.symplecticGroup (Fin r) ℝ` in the units, a path-connected Lie group (§2.3; Tau Ceti
+`TauCeti.instPathConnectedSpaceGLSymplectic`), `U(r) = Matrix.unitaryGroup (Fin r) ℂ` with its
+realification `TauCeti.GLSymplectic.ofUnitary : U(r) → Sp_{2r}(ℝ)`, and `δ(c) = diag(c, 1, …, 1)`
+for `c` in the unit circle `S¹`. Prove, in this order:
+
+1. `simplyConnectedSpace_specialUnitaryGroup`: `SU(r) = Matrix.specialUnitaryGroup (Fin r) ℂ` is
+   simply connected. By induction: `SU(1)` is a point; for `r ≥ 1`, `SU(1 + r)` is path connected
+   (Tau Ceti `Matrix.specialUnitaryGroup.instPathConnectedSpace`), the first-column map `A ↦ A e₀`
+   is a Serre fibration onto the unit sphere `S^(2r+1)` of `ℂ^(1+r)` whose fibre over `e₀` is
+   `SU(r)`, embedded as `B ↦ diag(1, B)` (Tau Ceti
+   `TauCeti.specialUnitarySphereMap_mem_serreFibrations`,
+   `TauCeti.specialUnitarySphereFiberHomeomorph`), and `S^(2r+1)` is simply connected (Tau Ceti
+   `TauCeti.simplyConnectedSpace_sphere_euclideanSpace_complex`); exactness of the homotopy
+   sequence at `π₁(SU(1 + r))` (Tau Ceti `TauCeti.TopCat.mem_range_homotopyGroupMap_fiberι_iff`)
+   makes every loop at `1` homotopic to a loop in the fibre, which is null-homotopic there by the
+   induction hypothesis.
+2. `fundamentalGroup_unitaryGroup`: sending a loop `u` at `1` in `U(r)` to the degree of the circle
+   loop `t ↦ det u(t)` (Tau Ceti `Circle.degree`) is a group isomorphism `π₁(U(r), 1) ≅ ℤ`. The maps
+   `u ↦ (u δ(det u)⁻¹, det u)` and `(v, c) ↦ v δ(c)` are inverse homeomorphisms
+   `U(r) ≅ SU(r) × S¹` fixing the base points, `π₁` of a product is the product of the `π₁`s
+   (Mathlib `FundamentalGroupoidFunctor.prodIso`), `π₁(SU(r), 1)` is trivial by item 1, and the
+   degree is an isomorphism `π₁(S¹, 1) ≅ ℤ` (Tau Ceti `Circle.fundamentalGroupMulEquiv`,
+   `Circle.fundamentalGroupMulEquiv_fromPath`, `Circle.degree_trans`).
+3. `maslovIndex_fundamentalGroup`: the Maslov index of loops (Tau Ceti
+   `TauCeti.GLSymplectic.maslovIndex`) induces a group isomorphism `π₁(Sp_{2r}(ℝ), 1) ≅ ℤ`. It is
+   constant on homotopy classes and additive under concatenation (Tau Ceti
+   `TauCeti.GLSymplectic.maslovIndex_eq_of_homotopic`, `TauCeti.GLSymplectic.maslovIndex_trans`). On
+   realified unitary loops it is the degree of the complex determinant (Tau Ceti
+   `TauCeti.GLSymplectic.maslovIndex_map_ofUnitary`), so the realification of
+   `t ↦ δ(exp(2πit))` has index `1` (Tau Ceti `Circle.degree_expLoop`) and the map is onto. If a
+   loop `γ` at `1` has index `0`, then `(s, t) ↦ polarDeformation(γ(t), s)` stays in `Sp_{2r}(ℝ)`
+   (Tau Ceti `TauCeti.GLSymplectic.polarDeformation_mem`), is continuous (Tau Ceti
+   `TauCeti.GLSymplectic.polarHomotopy`), and keeps the base point `1` fixed (Tau Ceti
+   `Matrix.GeneralLinearGroup.polarDeformation_toUnits`), so `γ` is homotopic to the loop of its
+   orthogonal polar factors, which has the same index (Tau Ceti
+   `TauCeti.GLSymplectic.maslovIndex_map_polarUnitary`) and is the realification of a loop `u` in
+   `U(r)`, the orthogonal symplectic matrices being the realified unitary ones (Tau Ceti
+   `Matrix.unitaryGroupEquivSymplecticInfOrthogonal`); then the degree of `det u` is `0`, `u` is
+   null-homotopic by item 2, and so is `γ`.
+4. `universalCover_symplecticGroup`: let `p : G̃ → Sp_{2r}(ℝ)` be the universal covering
+   homomorphism of §5.1. Its kernel is central and discrete and is identified with
+   `π₁(Sp_{2r}(ℝ), 1)` (Tau Ceti `TauCeti.UniversalCover.kerProjHomEquivFundamentalGroup`), hence
+   with `ℤ` by item 3; let `z ∈ ker p` correspond to `1`, the class of the realification of
+   `t ↦ δ(exp(2πit))`. Then `G̃₂ = G̃/⟨z²⟩` is a connected Hausdorff topological group, and the map
+   `G̃₂ → Sp_{2r}(ℝ)` induced by `p` is a continuous surjective homomorphism and a covering map with
+   kernel `{1, [z]}` of order two: it is the quotient of `G̃₂` by this central subgroup of order
+   two, followed by the identification `G̃/ker p ≅ Sp_{2r}(ℝ)` given by the open map `p` (Mathlib
+   `Topology.IsQuotientMap.isQuotientCoveringMap_of_isDiscrete_ker_monoidHom`,
+   `IsQuotientCoveringMap.isCoveringMap`).
+5. `symplecticDoubleCover_unique`: let `E` be a connected topological group and
+   `q : E → Sp_{2r}(ℝ)` a continuous surjective homomorphism that is a covering map with kernel
+   `{1, ε}` of order two. Then there is exactly one isomorphism of topological groups `G̃₂ ≃ E`
+   over `Sp_{2r}(ℝ)`, and it sends `[z]` to `ε`. As `G̃` is simply connected and locally path
+   connected, `p` lifts through `q` to a unique continuous `f : G̃ → E` with `f(1) = 1` and
+   `q ∘ f = p` (Mathlib `IsCoveringMap.existsUnique_continuousMap_lifts`); for fixed `x`, the maps
+   `y ↦ f(xy)` and `y ↦ f(x) f(y)` lift the same map and agree at `y = 1`, so `f` is a homomorphism.
+   It is a local homeomorphism, as `p` and `q` are, hence open, and its image is an open subgroup of
+   the connected `E`; so `f` is onto and induces `G̃/ker f ≃ E`. Moreover `ker f ≤ ker p` and `f`
+   maps `ker p` onto `ker q`, so `ker f` has index two in `ker p ≅ ℤ`, whence `ker f = ⟨z²⟩` and
+   `f(z) = ε`. Two such isomorphisms differ by an automorphism `φ` of `E` over `Sp_{2r}(ℝ)`, and
+   `x ↦ φ(x) x⁻¹` is continuous with values in the discrete `ker q`, hence constant, equal to `1`.
+   The hypothesis that `E` is connected holds whenever `q` has no continuous homomorphic section:
+   `q` is a local homeomorphism, so the identity component `E⁰` is an open subgroup, `q(E⁰)` is an
+   open subgroup of the connected `Sp_{2r}(ℝ)`, hence all of it, and `E = E⁰ · {1, ε}`; if `ε ∉ E⁰`,
+   the restriction of `q` to `E⁰` is a continuous open bijective homomorphism whose inverse is such
+   a section; so `ε ∈ E⁰` and `E = E⁰`.
+
+*Needs:* §2.3, §5.1; Tau Ceti `TauCeti.GLSymplectic`, `TauCeti.instPathConnectedSpaceGLSymplectic`,
+`TauCeti.GLSymplectic.ofUnitary`, `Matrix.specialUnitaryGroup.instPathConnectedSpace`,
+`TauCeti.specialUnitarySphereMap_mem_serreFibrations`,
+`TauCeti.specialUnitarySphereFiberHomeomorph`,
+`TauCeti.simplyConnectedSpace_sphere_euclideanSpace_complex`,
+`TauCeti.TopCat.mem_range_homotopyGroupMap_fiberι_iff`, `Circle.degree`, `Circle.degree_trans`,
+`Circle.degree_expLoop`, `Circle.fundamentalGroupMulEquiv`,
+`Circle.fundamentalGroupMulEquiv_fromPath`, `TauCeti.GLSymplectic.maslovIndex`,
+`TauCeti.GLSymplectic.maslovIndex_eq_of_homotopic`, `TauCeti.GLSymplectic.maslovIndex_trans`,
+`TauCeti.GLSymplectic.maslovIndex_map_ofUnitary`,
+`TauCeti.GLSymplectic.maslovIndex_map_polarUnitary`, `TauCeti.GLSymplectic.polarDeformation_mem`,
+`TauCeti.GLSymplectic.polarHomotopy`, `Matrix.unitaryGroupEquivSymplecticInfOrthogonal`,
+`Matrix.GeneralLinearGroup.polarDeformation`, `Matrix.GeneralLinearGroup.polarDeformation_toUnits`,
+`TauCeti.UniversalCover.kerProjHomEquivFundamentalGroup`; Mathlib
+`FundamentalGroupoidFunctor.prodIso`,
+`Topology.IsQuotientMap.isQuotientCoveringMap_of_isDiscrete_ker_monoidHom`,
+`IsQuotientCoveringMap.isCoveringMap`, `IsCoveringMap.existsUnique_continuousMap_lifts`.
+
+**Checks.**
+- `r = 1`: `Sp_2(ℝ) = SL₂(ℝ)` and the realified `U(1)` is `SO(2)`; the generator of item 3 is a
+  loop of rotations through one full turn. In the notation of this layer's Examples, where
+  `Z(U) ≅ ℤ` and `SL₂(ℝ) = U/2ℤ`, `ker p = 2ℤ`, `⟨z²⟩ = 4ℤ` and `G̃₂` is the double cover `U/4ℤ`.
+- The scalar loop `t ↦ exp(2πit) · 1` of `U(r)` has determinant `exp(2πirt)`, of degree `r`, and
+  its realification has Maslov index `r` (Tau Ceti
+  `TauCeti.GLSymplectic.maslovIndex_scalarRotationLoop`): for `r ≥ 2` it is `r` times the
+  generator, not a generator.
+- Both hypotheses of item 5 are needed: `Sp_{2r}(ℝ) × {±1}` with the first projection is a covering
+  group with kernel of order two that is not connected, and `G̃/⟨z⁴⟩` is connected with kernel of
+  order four; neither is isomorphic to `G̃₂`.
+- `r = 0`: `Sp_0(ℝ)` is the trivial group, with trivial fundamental group, so items 2–5 need
+  `r ≥ 1`; `SU(0)` is a point.
+
 ### Examples
 
 - Connected integrations of `𝔰𝔩₂(ℝ)` with centre `Z(U) ≅ ℤ`: `PSL₂(ℝ) = U/Z(U)`, `SL₂(ℝ) = U/2ℤ` and the
@@ -1333,6 +1437,51 @@ For `SU(2)` this recovers CompactGroups §E.4 (Tau Ceti `TauCeti.SU2.weyl_integr
 - The `L¹` extension on `SU(2)`: `f = 1/sin²θ` off the two central elements, `f = 0` there, is in
   `L¹(G)` with `∫_G f = ½ · (1/2π)∫₀^{2π} 4 dθ = 2`, while its unweighted restriction to `T` is not
   integrable and `f · D = 4` is.
+
+### 6.10 The bracket constant and the longest roots
+
+Let `G` be compact connected with maximal torus `T`, and let `B` be an `ad`-invariant
+positive-definite inner product on `𝔤`, with norm `|·|`. Every `Ad(g)` is a `B`-isometric Lie
+algebra automorphism, since `lieExp` is onto (§6.3) and `Ad(lieExp X) = exp(ad X)` (§1.3) with
+`ad X` skew for `B`; so `B` is `Ad(G)`-invariant, §5A.1's average started at `⟨·,·⟩₀ = B` returns
+`B`, and the roots, real root planes `𝔤_α`, dual vectors `α♯` and coroots `α∨ = 2α♯/‖α‖²` of §6.5
+are taken for `B`. Here `‖α‖` is the norm of the root `α ∈ 𝔱*` in the inner product dual to
+`B|𝔱`, so that `α(α♯) = ‖α‖² = |α♯|²`. Write `γ₀(𝔤, B) = max {|[X, Y]| : |X| ≤ 1, |Y| ≤ 1}` for the
+bracket constant, Tau Ceti `QuadraticMap.lieBracketNorm` of the quadratic form `X ↦ B(X, X)`. Prove:
+
+- `lieBracketNorm_eq_max_norm_root`: if `𝔤` is not commutative, `γ₀(𝔤, B) = max_α ‖α‖`, the
+  maximum over the roots of §6.5.
+- `lieBracketNorm_rankOne_of_longest`: for a root `α` of maximal norm, the compact `𝔰𝔲(2)`
+  subalgebra `𝔰_α = ℝα∨ ⊕ 𝔤_α` of §6.6, with the restriction of `B`, has
+  `γ₀(𝔰_α, B|𝔰_α) = ‖α‖ = γ₀(𝔤, B)`.
+
+Route. If there is no root, `𝔤 = 𝔱` by §6.5's identification of the zero weight space with `𝔱_ℂ`,
+so for noncommutative `𝔤` the maximum is over a nonempty finite set. For `H ∈ 𝔱`, `ad H` is skew
+for `B`, kills `𝔱` and preserves each real root plane, and `(ad H)² = −α(H)²` on `𝔤_α`, as `ad H`
+acts by `±iα(H)` on the two complex root spaces (`dχ_α = iα`). Take `H` with the numbers `α(H)²`,
+one for each pair `±α`, nonzero and pairwise distinct (the finitely many polynomials `α²` and
+`α² − β² = (α − β)(α + β)`, `β ≠ ±α`, are nonzero on `𝔱`): the summands of
+`𝔤 = 𝔱 ⊕ ⨁_(±α) 𝔤_α` then lie in distinct eigenspaces of the `B`-self-adjoint `(ad H)²`, so this
+decomposition is `B`-orthogonal. For every `H ∈ 𝔱` and `Z ∈ 𝔤_α`,
+`|[H, Z]|² = −B((ad H)²Z, Z) = α(H)² |Z|²`. Upper bound: given `X` and `Y`, choose `g` with
+`Ad(g)X = H ∈ 𝔱` (§6.7) and write
+`Ad(g)Y = Z₀ + Σ Z_α`; then `|[X, Y]|² = |[H, Ad(g)Y]|² = Σ α(H)² |Z_α|² ≤ max_α ‖α‖² |X|² |Y|²`.
+Lower bound and attainment: for a root `α`, `H = α♯/‖α‖` and a unit `Z ∈ 𝔤_α` have `|H| = 1` and
+`|[H, Z]| = α(H) = ‖α‖`, and both lie in `𝔰_α`, as `α∨` is a multiple of `α♯`. Since
+`γ₀(𝔰_α, B|𝔰_α) ≤ γ₀(𝔤, B)`, both equalities follow for `α` of maximal norm.
+*Needs:* §1.3, §5A.1, §6.3, §§6.5–6.7; Tau Ceti `QuadraticMap.lieBracketNorm`.
+
+**Checks.**
+- `SU(2)` with `B(X, Y) = −tr(XY)`: on `𝔱 = {diag(iθ, −iθ)}`, `B = 2θθ′` and `α = 2θ`, so
+  `α♯ = α∨ = diag(i, −i)`, `‖α‖² = α(α♯) = 2` and `γ₀ = √2`. For `X = diag(i, −i)` and
+  `Y = [[0, 1], [−1, 0]]`, one has `|X|² = |Y|² = 2` and `|[X, Y]|² = 8`, so the unit vectors
+  `X/√2` and `Y/√2` attain the maximum; here `𝔰_α = 𝔰𝔲(2)`.
+- Replacing `B` by `cB`, `c > 0`, divides `α♯` by `c` and `‖α‖²` by `c`, matching
+  `γ₀(𝔤, cB) = c^(−1/2) γ₀(𝔤, B)` (Tau Ceti `QuadraticMap.lieBracketNorm_smul`).
+- Longest roots are needed: for `SO(5)` (type `B₂`) every `ad`-invariant `B` is a multiple of the
+  Killing form, and the roots `±e₁ ± e₂` and `±e₁`, `±e₂` have `‖α‖²` in ratio `2 : 1`; for a short
+  root and a unit vector `Z ∈ 𝔤_α`, the pair `α♯/‖α‖`, `Z` reaches only `‖α‖ = γ₀(𝔤, B)/√2`.
+- A torus has no roots and `γ₀ = 0`: the first statement excludes commutative `𝔤`.
 
 ### Examples
 
@@ -2214,16 +2363,22 @@ and 9), YangMillsConnectionsAndCaloricGauge (Layers 1, 5A and 6), Characteristic
 and 7), GeometricQuantization (Layers 6, 7 and 8), GeneralizedCohomology (Layer 2), CompactGroups
 (Layer 6) and ReductiveGroups (§§7.9, 7.11 and 7.12) cite it as well.
 
+SymplecticReidemeisterTorsionModSquares §8.1 uses the symplectic covering kernel and double cover of
+§5.6, and YangMillsConnectionsAndCaloricGauge §7.7 the bracket constant of the longest roots of
+§6.10.
+
 ## Scope and ownership
 
 This roadmap owns the targets of the layers above: the derivative of the exponential map (§1.4); the
 Lie algebra of an arbitrary subgroup (§2.1), the transport of the matrix groups to Mathlib's names and
 the simple connectedness of `SU(2)` (§§2.3–2.4); the Baker–Campbell–Hausdorff series (§3.3); the
 integration theorems (§§4.1–4.4, 5.1, 5.5); centres, adjoint groups and connected integrations (§5.2); the
-nilpotent BCH groups (§5.3); central characters (§5.4); the compact invariant metric (§5A.1); the
+nilpotent BCH groups (§5.3); central characters (§5.4); the fundamental group and double cover of
+the real symplectic group (§5.6); the compact invariant metric (§5A.1); the
 equivalence of tori with their exponential lattices and the maximal-torus theorems, the compact
 root system, the rank-one representatives, the Weyl group comparison and the Weyl integration
-formula (§§6.1, 6.3–6.9); all of Layers 7, 8 and 9. Of the lower analytic dictionary of §7.9 it
+formula (§§6.1, 6.3–6.9); the bracket constant and the longest roots (§6.10); all of Layers 7, 8
+and 9. Of the lower analytic dictionary of §7.9 it
 owns the reductive part: the central torus, the derived subgroup and the central multiplication.
 The character duality of ConvexityToric T1 is the case of §6.1's lattice equivalence with target
 `Circle`, whose exponential on `Lie(Circle) ≅ ℝ` has kernel `2πℤ`; its 2π normalization and its

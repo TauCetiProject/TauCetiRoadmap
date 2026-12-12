@@ -26,15 +26,22 @@ skew-Hermitian matrices (Tau Ceti's
 The other headlines need at least one of the following.
 
 * (a) The critical gauge class `G^{2,d/2}_loc` (matrix-valued maps of local class `W^{2,d/2}` with
-  values in `G` almost everywhere) and the gauge action `O·A = Ad(O)A − (∂O)O⁻¹` on it. The
-  vector-valued classes of order two are requested of PDE (gap `vector-valued-wkp`); the
-  order-two class at the pins, `TauCeti.Wkp`, is scalar.
-* (b) A general structure group: the triple `(N, G, ⟨·,·⟩)` of §1.1, with the norm of forms, the
-  characteristic number, the self-dual projection, the weak Yang–Mills equation and the structure
-  constant `γ₀`, all formed with the prescribed `Ad(G)`-invariant inner product. The pins have
-  closed subgroups of `GL_N(ℂ)` and their Lie algebras (`TauCeti.Lie.lieSubalgebraOfSubgroup`), but
-  a general-`G` statement here would rebuild Layer 1 and §7.1 as definitions. An `SU(2)` case of
-  a general-`G` headline is a Check, not a substitute.
+  values in `G` almost everywhere) and the gauge action `O·A = Ad(O)A − (∂O)O⁻¹` on it. The pins
+  have the vector-valued classes of every order (`TauCeti.MemWkp`), not this class or its action;
+  every headline that needs (a) also needs (b).
+* (b) A general structure group: the triple `(N, G, ⟨·,·⟩)` of §1.1, with the energy, the
+  characteristic number and the weak Yang–Mills equation of a rough connection, all formed with
+  the prescribed `Ad(G)`-invariant inner product. The pins have the triple
+  (`TauCeti.CompactMatrixStructureGroup`), the smooth gauge identities of §1.3
+  (`TauCeti.gaugeAction`, `TauCeti.connectionCurvature_gaugeAction`,
+  `TauCeti.connectionCurvature_bianchi`), the pointwise pairing, self-dual projection and density
+  `⋆⟨F ∧ F⟩` of `𝔤`-valued two-forms (`LinearMap.BilinForm.vectorFormInner`,
+  `Orientation.vectorFormSelfDualPart`, `LinearMap.BilinForm.wedgeDensity`), and `γ₀`
+  (`QuadraticMap.lieBracketNorm` of the quadratic form `X ↦ ⟨X, X⟩`). They lack the curvature of
+  a rough `𝔤`-valued potential as a field of `𝔤`-valued two-forms, on which those pointwise
+  quantities would be integrated (the inner product is a form on `𝔤` only, while the curvature of
+  a `W^{1,2}_loc` potential is formed in the matrices), and the weak Yang–Mills equation of §7.1.
+  An `SU(2)` case of a general-`G` headline is a Check, not a substitute.
 * (c) The topological class `Top(d, G)`: gauges at infinity of class (a), modulo homotopy and the
   two-sided action of constants.
 * (d) The realised homogeneous spaces `Ḣ^σ` and `Ẇ^{σ,p}`, the Besov spaces `ℓ¹L²` and `ℓ²L¹Ḣ^σ`, and

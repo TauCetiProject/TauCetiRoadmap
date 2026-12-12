@@ -43,7 +43,7 @@ d ≥ 1.
 
 Tau Ceti already has dominant weights, signed Gelfand–Tsetlin patterns and
 Schur polynomials. It also has the rational Weyl modules and the Kostant
-partition function. SchurWeyl is asked for skew and Littlewood–Richardson
+partition function. SchurWeyl provides skew and Littlewood–Richardson
 tableaux and the Littlewood–Richardson rule; none is built here. The
 identification of the rational Weyl modules with the irreducible
 representations of highest weight belongs to ClassicalGroups, which also
@@ -692,7 +692,7 @@ first/last entries. *Needs:* §1.1, §1.2; Tau Ceti `TauCeti.GTPattern`,
 
 Build the explicit hive-to-LR equivalence onto the Littlewood–Richardson
 tableaux of shape γ/λ and content μ that SchurWeyl provides
-(gap:skew-lr-tableaux). In the product chart write `a_(i,j)` for the number of zero-indexed letter i−1 in
+(SchurWeyl §7.2). In the product chart write `a_(i,j)` for the number of zero-indexed letter i−1 in
 skew row j−1. Its forward map is
 `h(i,j) = Σ_(r≤j) λ_r + Σ_(k≤i) Σ_(k≤r≤j) a_(k,r)`. For i < j the inverse takes
 the mixed difference `a_(i,j) = h(i,j) − h(i−1,j) − h(i,j−1) + h(i−1,j−1)`; on
@@ -705,7 +705,7 @@ signed weights use explicit affine determinant shifts making all three
 product weights polynomial; prove the answer is independent of shifts and
 compatible with the native shape carrier. This is a bijection of **objects**,
 not just equality of cardinalities (Knutson–Tao I, Appendix 2; Buch, Theorem
-3.18 for the tableau side). *Needs:* §1.1; SchurWeyl gap:skew-lr-tableaux;
+3.18 for the tableau side). *Needs:* §1.1; SchurWeyl §§7.1–7.2;
 Tau Ceti `TauCeti.DominantWeight.shift`,
 `TauCeti.DominantWeight.detShiftShape`.
 
@@ -731,21 +731,21 @@ Tau Ceti `TauCeti.DominantWeight.shift`,
 ### 2.3 Tensor multiplicities, invariants and the type-A Steinberg adapter
 
 Consume the Littlewood–Richardson rule SchurWeyl provides
-(gap:skew-lr-tableaux) and ClassicalGroups Layer 4's identification of Schur
+(SchurWeyl §7.2) and ClassicalGroups Layer 4's identification of Schur
 structure constants with tensor multiplicities to prove the invariant
 dimension and tensor-multiplicity hive formulas: for polynomial λ, μ the
 product of Schur polynomials in n variables expands with hive counts as
-coefficients (`schur_mul_eq_finsum_hiveCount`); on the native rational Weyl
+coefficients; on the native rational Weyl
 modules `TauCeti.rationalWeylFDRep ℂ n ·`, the dimension of the intertwiner
-space from `Vγ` to `Vλ ⊗ Vμ` is the hive count of (λ,μ,γ*)
-(`finrank_hom_eq_hiveCount`), and the count of the cyclic triple (λ,μ,ν) is
+space from `Vγ` to `Vλ ⊗ Vμ` is the hive count of (λ,μ,γ*),
+and the count of the cyclic triple (λ,μ,ν) is
 the dimension of the invariants `dim (Vλ⊗Vμ⊗Vν)^GLₙ`, the intertwiner space
-from the unit object (`finrank_invariants_eq_hiveCount`); the Hom-space
+from the unit object; the Hom-space
 dimensions are multiplicities by ReductiveGroups Layer 6's complete
 reducibility and Schur's lemma on the simple objects
 `TauCeti.simple_rationalWeylFDRep` (Knutson–Tao–Woodward, *A positive proof*,
 Theorem 1; Knutson–Tao I, Theorem 4 with Appendix 2). Prove affine determinant-shift
-covariance, cyclic/dual symmetry, symmetry in the two inputs (`hiveCount_comm`),
+covariance, cyclic/dual symmetry, symmetry in the two inputs,
 and coefficient change/stable finite-alphabet compatibility. In the handout's
 own cyclic convention (λ,μ,ν), the hive count is the product coefficient
 `c^π_(λ,ν)` with output weight `π = μ*`, and the Gelfand–Tsetlin fibre has top
@@ -770,37 +770,40 @@ positive-root sum ζ this dropping is exact whenever every adjacent λ gap is at
 least the sum of its nonnegative simple-root coordinates: each positive-root
 coefficient is bounded by this height, so the unused inequalities hold
 automatically. State the finite ζ-weight-fibre equivalence with that
-threshold, not a limit of all fibres simultaneously. Consume RootSystems'
-type-A realization and ClassicalGroups Layer 3's weight dictionary. Map
+threshold, not a limit of all fibres simultaneously. For GLₙ with n ≥ 2
+state the type-A root model here: the root pairing of type `A (n−1)` on the
+sum-zero hyperplane of ℚⁿ with the dot pairing, roots and coroots `e_i − e_j`
+for i ≠ j, and base the simple roots `e_k − e_(k+1)`; its Weyl group is Sₙ
+by RootSystems §3.2. Using ClassicalGroups Layer 3's weight dictionary, map
 ζ ∈ ℤⁿ with sum 0 into that root model by
 `ζ = Σ_(k<n) (Σ_(i≤k) ζ_i)(e_k − e_(k+1))`; prove injectivity, positive-root
-indexing `(i,j) ↦ e_i − e_j` and base/pairing compatibility. For GLₙ with
-n ≥ 2 use RootSystems' `A (n−1)` in the sum-zero hyperplane of ℚⁿ: its `A r`
-convention uses ℚ^(r+1). Compare this map with native
+indexing `(i,j) ↦ e_i − e_j` and base/pairing compatibility. Compare this map with native
 `TauCeti.kostantPartition P b` and `TauCeti.kostantMultiplicity` using this
 specified RootPairing/Base, through the native
 `TauCeti.formalCharacter_coeff_eq_kostantMultiplicity`; the n = 1 empty-root
 partition is handled separately. The source's negative weight is the
-re-centered weight. *Needs:* §2.2, §1.2; SchurWeyl gap:skew-lr-tableaux;
+re-centered weight. *Needs:* §2.2, §1.2; SchurWeyl §7.2;
 ClassicalGroups Layers 3–4; ReductiveGroups Layer 6;
-RootSystems Layer 5; Tau Ceti `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`,
+RootSystems §3.2; Tau Ceti `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`,
 `TauCeti.formalCharacter_coeff_eq_kostantMultiplicity`,
 `TauCeti.kostantPartition`, `TauCeti.kostantMultiplicity`,
 `TauCeti.rationalWeylFDRep`, `TauCeti.simple_rationalWeylFDRep`.
 
-- `schur_mul_eq_finsum_hiveCount`: for polynomial dominant weights λ, μ of
+- For polynomial dominant weights λ, μ of
   GLₙ, `s_λ s_μ = Σᶠ_γ hiveCount(λ,μ,γ*) s_γ` in n variables, the sum over all
   dominant weights γ of GLₙ having finite support.
-- `finrank_hom_eq_hiveCount`: for all dominant weights λ, μ, γ of GLₙ, the
+- For all dominant weights λ, μ, γ of GLₙ, the
   complex dimension of the space of morphisms
   `rationalWeylFDRep ℂ n γ ⟶ rationalWeylFDRep ℂ n λ ⊗ rationalWeylFDRep ℂ n μ`
   in `FDRep ℂ (GL (Fin n) ℂ)` is `hiveCount(λ,μ,γ*)`.
-- `finrank_invariants_eq_hiveCount`: for all dominant weights λ, μ, ν of GLₙ,
+- For all dominant weights λ, μ, ν of GLₙ,
   the complex dimension of the morphisms from the unit object to
   `rationalWeylFDRep ℂ n λ ⊗ rationalWeylFDRep ℂ n μ ⊗ rationalWeylFDRep ℂ n ν`
   is the hive count of the cyclic triple (λ,μ,ν).
-- `hiveCount_comm`: hive counts are symmetric in the two inputs.
+- Hive counts are symmetric in the two inputs.
 - A determinant shift of one input shifts the output by the same amount.
+
+*In Tau Ceti:* the five statements above are `TauCeti.Hive.schur_mul_eq_finsum_hiveCount` (over every commutative semiring), `TauCeti.Hive.finrank_hom_eq_hiveCount`, `TauCeti.Hive.finrank_invariants_eq_hiveCount`, `TauCeti.Hive.hiveCount_comm` and `TauCeti.Hive.hiveCount_productBoundary_shift`, on the library's `TauCeti.Hive.hiveCount` and `TauCeti.Hive.productBoundary`.
 
 **Checks.**
 
@@ -837,7 +840,7 @@ by the LR/transpose comparison, using the Schur involution of SchurWeyl
 Layer 7. Summed parallelogram inequalities give the unique top hive at
 γ = λ+μ (Knutson–Tao–Woodward, *A positive proof*, §4, Proposition 4).
 *Needs:* §2.2; Tau Ceti `TauCeti.hsymm_mul_diagramSchurPoly`;
-SchurWeyl Layer 7 and gap:skew-lr-tableaux.
+SchurWeyl Layer 7.
 
 **Checks.**
 
@@ -928,7 +931,7 @@ specified parameter region. No chamber-polynomiality for arbitrary root
 systems, arbitrary Gelfand–Tsetlin/hive polytopes or every vector list follows
 from this specialization. *Needs:* §1.5, §2.3; Tau Ceti
 `TauCeti.kostantPartition`, `TauCeti.IsKostantPartition`, `TauCeti.posRoots`;
-Mathlib `Matrix.IsTotallyUnimodular`; RootSystems Layer 5.
+Mathlib `Matrix.IsTotallyUnimodular`; RootSystems §3.2.
 
 - `intervalMatrix_totallyUnimodular`: every square minor of the interval
   matrix is 0 or ±1.
@@ -955,9 +958,8 @@ Mathlib `Matrix.IsTotallyUnimodular`; RootSystems Layer 5.
 ### 2.7 Hive counts and the diagonal overgroup restrictions
 
 Let G = GLₙ(ℂ), P = G×G, Δ = {(g,g)}, `H_sc = {(cg,g) : g ∈ G, c ∈ ℂˣ}` and
-`H_det = {(g,h) : det g = det h}`, as in the two ClassicalGroups gaps
-(gap:diagonal-overgroups, gap:diagonal-overgroup-restrictions). Compare the
-restrictions of the external irreducible `V_λ⊠V_μ` supplied by the second gap
+`H_det = {(g,h) : det g = det h}`, as in ClassicalGroups Layer 6A. Compare the
+restrictions of the external irreducible `V_λ⊠V_μ` supplied there
 with the tensor product counted in §§2.2–2.3, including all determinant
 shifts: its restriction to Δ ≅ G is `V_λ⊗V_μ` with multiplicities
 `c^γ_(λ,μ)` = `hiveCount (productBoundary λ μ γ)`; for n ≥ 1 the restriction to
@@ -966,8 +968,7 @@ character of the first factor, the hive counts again the multiplicities; and
 the restriction to H_det is irreducible, so no hive count enters. Neither
 intermediate group supplies a partial tensor-factorization: this target
 transports the hive counts along the supplied isomorphisms and nothing more.
-*Needs:* §2.3; ClassicalGroups gap:diagonal-overgroups and
-gap:diagonal-overgroup-restrictions.
+*Needs:* §2.3; ClassicalGroups Layer 6A.
 
 **Checks.**
 
@@ -976,9 +977,9 @@ gap:diagonal-overgroup-restrictions.
 - n = 1: every restriction is a character, H_sc = P and H_det = Δ, so the
   comparison reduces to P and Δ.
 - The positive reals `{(rI,I) : r > 0}·Δ` form a closed connected real
-  subgroup between Δ and P that is not complex: the gap's classification needs
-  the complex hypothesis, and no restriction statement is made here for real
-  subgroups.
+  subgroup between Δ and P that is not complex: the classification of
+  ClassicalGroups Layer 6A needs the complex hypothesis, and no restriction
+  statement is made here for real subgroups.
 
 ### Examples
 
@@ -994,9 +995,9 @@ Tau Ceti `TauCeti.GTPattern`, `TauCeti.DominantWeight`,
 `TauCeti.kostantPartition`, `TauCeti.kostantMultiplicity`,
 `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`,
 `TauCeti.formalCharacter_coeff_eq_kostantMultiplicity`, `TauCeti.SplitK0`;
-Mathlib `Matrix.IsTotallyUnimodular`; ClassicalGroups Layers 3–6 and its two
-declared gaps; RootSystems Layer 5; ReductiveGroups Layers 1 and 6;
-GrothendieckEulerForms Layers 1–2; SchurWeyl Layer 7 and gap:skew-lr-tableaux.
+Mathlib `Matrix.IsTotallyUnimodular`; ClassicalGroups Layers 3–6 and 6A;
+RootSystems §3.2; ReductiveGroups Layers 1 and 6;
+GrothendieckEulerForms Layers 1–2; SchurWeyl Layer 7.
 
 ## Layer 3: octahedron recurrence and the excavation bijection
 
@@ -1539,7 +1540,7 @@ CharacteristicClasses C2–C3.
 ### 6.5 The quotient of the stable ring
 
 Build the surjective graded map from the stable ring Λ_ℤ that SchurWeyl
-provides (gap:stable-symmetric-ring) to this ring, sending sλ
+provides (SchurWeyl §7.5) to this ring, sending sλ
 to σλ inside the rectangle and to 0 otherwise. Prove the kernel is the
 span/ideal of outside-rectangle Schur functions, specialization
 compatibility, multiplication and LR coefficients. Degrees double under this
@@ -1547,7 +1548,7 @@ map. Identify σλ with the determinant of `c_(λ_i−i+j)(Q)`, retaining
 vanishing terms and the k = 0 case. Thus the Grassmannian multiplication
 constants are the supplied LR constants restricted to rectangle outputs
 (Buch, §3; Fulton, *Young Tableaux*, §§9–10). *Needs:* §6.4; SchurWeyl
-gap:stable-symmetric-ring.
+§§7.5, 7.10.
 
 **Checks.**
 
@@ -1645,7 +1646,7 @@ honeycombs of §4.1 for γ = (2,0) and (1,1).
 ### Dependencies
 
 Layers 2 (§2.3), 4 (§4.2) and 5 (§§5.1, 5.4); SchurWeyl
-gap:stable-symmetric-ring; TopologicalKTheory T1 (with its quotient-rank
+§§7.5, 7.10; TopologicalKTheory T1 (with its quotient-rank
 comparison) and T1.5; LieGroups Layer 8;
 AlgebraicTopology Stages 4–6; CharacteristicClasses C2–C3;
 ComplexKahlerGeometry K7; DifferentialGeometry 10.2; Buch §§1–3; Fulton,
@@ -1737,7 +1738,7 @@ ClassicalGroups Layer 3.
   torus is the segment from (1,0) to (0,1), whose first coordinate ranges
   over the unit interval, matching the Fubini–Study area 1, and every point
   of the orbit has spectrum (1,0); the generator convention iH in place of
-  −2πiH would scale the image by 2π and flip it.
+  −2πiH would scale the image by 1/(2π) and flip it.
 - λ = (0,0): the orbit is a point with moment value 0; λ = (c,c): the orbit is
   a point with moment value the scalar matrix cI, supplied by the central
   character although the projective action is trivial.
@@ -1930,14 +1931,17 @@ SchubertGeometry S4.1.
 ### 8.2 Tableau and Gelfand–Tsetlin crystals and the Schützenberger involution
 
 Equip native `TauCeti.BoundedSSYT n λ` and the skew tableau carrier SchurWeyl
-provides (gap:skew-lr-tableaux) with signature operators. Own coplacticity (slides commute with these
+provides (SchurWeyl §7.1) with signature operators. Own coplacticity (slides commute with these
 operators), the semistandard Schützenberger involution ξ_λ : B_λ → B_λ with
 weight **reversal** w₀wt, e_i ↔ f_(n−i) in one-indexed notation, and
 involutivity. Pin the Bender–Knuth composition `s₁(s₂s₁)⋯(s_(n−1)⋯s₁)` and
-prove its equality with evacuation/rectification. This is distinct from the
+prove its equality with the semistandard evacuation of SchurWeyl §7.2 on
+entries below n (rotation by 180°, complement i ↦ n−1−i, rectification).
+This is distinct from the
 dual representation weight −w₀wt; signed determinant shifts add the same
 constant on both sides. Build its straight/skew comparisons; SchurWeyl's
-standard-tableau evacuation (gap:standard-evacuation) is a comparison, not the
+standard-tableau evacuation (SchurWeyl §7.2), which is the semistandard one
+on content (1ⁿ) (SchurWeyl §7.11), is a comparison, not the
 definition of the semistandard operation. Prove preservation, string-length formulas, endpoint
 content/weight identities, highest tableau, connectivity and that raising
 terminates. Consume native `SemistandardYoungTableau.benderKnuth`,
@@ -1950,7 +1954,7 @@ satisfying braid. Include determinant-shift crystals by the native normalized
 polynomial part, adding the constant weight without introducing infinite
 tableaux. Use the Japanese-signature tableau operators transported through
 §8.1's factor-reversal equivalence (Henriques–Kamnitzer §5). *Needs:* §8.1;
-SchurWeyl gap:skew-lr-tableaux, gap:standard-evacuation; Tau Ceti `TauCeti.BoundedSSYT`, `SemistandardYoungTableau.benderKnuth`,
+SchurWeyl §§7.1–7.2, 7.11; Tau Ceti `TauCeti.BoundedSSYT`, `SemistandardYoungTableau.benderKnuth`,
 `benderKnuth_involutive`, `content_benderKnuth`, `TauCeti.gtPatternEquivSSYT`;
 ClassicalGroups Layer 6.
 
@@ -2172,8 +2176,8 @@ tensor products of §8.5.
 
 ### Dependencies
 
-Layer 2 (§§2.1–2.3); SchurWeyl gap:skew-lr-tableaux and
-gap:standard-evacuation; SchubertGeometry S4.1–5; RootSystems Layer 3; Mathlib `CoxeterSystem`; Tau Ceti `TauCeti.BoundedSSYT`,
+Layer 2 (§§2.1–2.3); SchurWeyl §§7.1–7.2, 7.11;
+SchubertGeometry S4.1–5; RootSystems Layer 3; Mathlib `CoxeterSystem`; Tau Ceti `TauCeti.BoundedSSYT`,
 `SemistandardYoungTableau.benderKnuth`, `TauCeti.gtPatternEquivSSYT`;
 ClassicalGroups Layer 6; Henriques–Kamnitzer §5; Littelmann §§1–7.
 
@@ -2211,7 +2215,7 @@ transverse family (Henriques–Kamnitzer §4). *Needs:* §3.1, §3.2, §1.1.
 ### 9.2 Slides, the Schützenberger commutor and coherence
 
 Prove recurrence slices equal the successive jeu-de-taquin slides of SchurWeyl
-(gap:skew-lr-tableaux) and
+§7.1 and
 recording/rectification data (Henriques–Kamnitzer §7, Lemmas 7.10–7.14), with
 Layer 8's coplacticity, and prove the quarter-octahedron map equals the
 semistandard Schützenberger crystal commutor (Henriques–Kamnitzer, Theorem
@@ -2223,7 +2227,7 @@ assumed. Give Henriques–Kamnitzer §6's rank-3 Yang–Baxter counterexample:
 this commutor does not satisfy the symmetric-monoidal hexagon or braid law.
 The basic Layer 3 excavation/ring theorem remains independent of this
 coherent comparison. *Needs:* §9.1, §8.5, §8.2, §3.2; SchurWeyl
-gap:skew-lr-tableaux.
+§7.1.
 
 **Checks.**
 
@@ -2265,7 +2269,7 @@ example for the failure of Yang–Baxter.
 
 ### Dependencies
 
-Layers 1 (§1.1), 3 and 8 (§§8.2, 8.5); SchurWeyl gap:skew-lr-tableaux;
+Layers 1 (§1.1), 3 and 8 (§§8.2, 8.5); SchurWeyl §7.1;
 Henriques–Kamnitzer §§4–7.
 
 ## Downstream consumers
@@ -2283,9 +2287,6 @@ Henriques–Kamnitzer §§4–7.
   cite Layer 6's transverse Grassmannian point counts, puzzle rule and
   Plücker-model comparisons (the subspace/quotient-rank comparison they also
   use is TopologicalKTheory T1's).
-- The ClassicalGroups layer that fills gap:diagonal-overgroups and
-  gap:diagonal-overgroup-restrictions consumes §2.3's hive counts for its
-  tensor multiplicities; §2.7 here transports those counts along its maps.
 - KacMoody names Layer 8 as the owner of the concrete type-A tableau,
   reading-word, signature and adjoint examples; its symmetrizable extensions
   do not build a second finite tableau theory.
@@ -2381,12 +2382,14 @@ It does not own, and does not restate:
 
 - partitions, dominance, standard tableaux, finite-alphabet Schur polynomials,
   Jacobi–Trudi, the finite Frobenius characteristic and RSK, which
-  SchurWeyl Layers 0 and 7 own; skew semistandard tableaux, jeu de taquin,
-  Knuth equivalence, Littlewood–Richardson tableaux, the tableau-product
-  bijection, vertical Pieri, standard-tableau evacuation and the stable graded
-  ring of symmetric functions with its Schur basis, which SchurWeyl must
-  provide (three declared gaps under supplier contracts); nothing of that
-  tableau layer is built here;
+  SchurWeyl Layers 0 and 7 own; skew semistandard tableaux, jeu de taquin and
+  Knuth equivalence (SchurWeyl §7.1), Littlewood–Richardson tableaux, the
+  tableau-product bijection and vertical Pieri (SchurWeyl §7.2),
+  standard-tableau evacuation (SchurWeyl §§7.2, 7.11) and the stable graded
+  ring of symmetric functions with its Schur basis (SchurWeyl §7.5) and
+  Littlewood–Richardson rule (SchurWeyl §7.10), which SchurWeyl provides
+  (exact statements under supplier contracts); nothing of that tableau layer
+  is built here;
 - native dominant weights, signed Gelfand–Tsetlin patterns,
   `TauCeti.gtPatternEquivSSYT`, the rational Weyl modules
   `TauCeti.rationalWeylFDRep` and their characters, which are Tau Ceti
@@ -2405,8 +2408,8 @@ It does not own, and does not restate:
   restates (see Downstream consumers); no return edge into S4.1–5 is added;
 - the classification of the closed connected complex Lie subgroups of
   GLₙ(ℂ)×GLₙ(ℂ) containing the diagonal and the restriction of external
-  tensor products to them, which ClassicalGroups must provide (two declared
-  gaps under supplier contracts); §2.7 keeps only the comparison of those
+  tensor products to them, which ClassicalGroups Layer 6A owns (exact
+  statements under supplier contracts); §2.7 keeps only the comparison of those
   restrictions with hive counts;
 - full flags, full-flag Bruhat cells and Borel–Weil (LieGroups Layer 8), the
   finite rank-k subspace Grassmannian with its topology, charts, tautological
@@ -2432,8 +2435,8 @@ It does not own, and does not restate:
   distribution carriers (ComplexKahlerGeometry K5a), semigroup/lattice
   comparisons (GroebnerGeometry G2) and the generic Grothendieck groups
   (GrothendieckEulerForms Layers 1–2, Tau Ceti `TauCeti.SplitK0`);
-- the Coxeter combinatorics of the symmetric group and the type-A root
-  realization (RootSystems Layers 3 and 5).
+- the Coxeter combinatorics of the symmetric group and the type-A Weyl
+  group (RootSystems Layer 3).
 
 Out of scope altogether: the general semisimple PRV theorem, equivariant,
 quantum and K-theoretic puzzle rules, quantum-group crystal bases and
@@ -2511,6 +2514,10 @@ the README carries every target, API and Check.
   (`Young/Schensted.lean`), `SemistandardYoungTableau.benderKnuth`,
   `benderKnuth_involutive`, `content_benderKnuth` (`Young/BenderKnuth.lean`):
   bounded tableaux, row insertion and the Bender–Knuth involutions.
+- `TauCeti.isEmpty_lrTableau_of_card_ne`
+  (`TauCeti/Combinatorics/Young/LittlewoodRichardson/Basic.lean`): no
+  Littlewood–Richardson tableau of shape outer/inner and content μ unless
+  |outer| = |inner|+|μ|.
 - `TauCeti.diagramSchurPoly` (the tableau sum, `RingTheory/MvPolynomial/Symmetric/Schur/Basic.lean`),
   `TauCeti.hsymm_mul_diagramSchurPoly` (horizontal Pieri, `Schur/Pieri.lean`),
   `TauCeti.schurPolyBasis` (`Schur/Basis.lean`) and
@@ -2540,12 +2547,9 @@ the README carries every target, API and Check.
 
 Layer 0 (partitions, dominance, standard tableaux) and Layer 7
 (finite-alphabet Schur polynomials, Jacobi–Trudi, the finite Frobenius
-characteristic and RSK). Its Layer 7 stops at finitely many variables and its
-Layer 0 has no evacuation; the skew, Littlewood–Richardson, evacuation and
-stable-ring layer that §§2.2–2.4, §6.5, §8.2 and §9.2 consume is asked of it
-as the three gaps below, and no part of it is built here.
+characteristic and RSK).
 
-What SchurWeyl must provide (gap:skew-lr-tableaux): for diagrams
+§§7.1–7.2: for diagrams
 inner ≤ outer, semistandard skew tableaux of shape outer/inner with weakly
 increasing rows and strictly increasing columns, their bounded versions with
 entries below d, standard skew tableaux, and content counted as native
@@ -2556,35 +2560,41 @@ below moves, the one below when equal) preserving semistandardness and
 content, rectification and its independence of the order of slides, and Knuth
 equivalence characterized by equality of insertion tableaux under
 `TauCeti.rowInsert`; the skew Schur polynomial as the tableau sum, equal to
-`TauCeti.diagramSchurPoly` on straight shapes; Littlewood–Richardson tableaux
-of shape outer/inner and content ν, defined by the zero-indexed ballot
+`TauCeti.diagramSchurPoly` on straight shapes (all §7.1); Littlewood–Richardson
+tableaux of shape outer/inner and content ν, defined by the zero-indexed ballot
 condition on the reading word (rows top to bottom, each right to left: every
 prefix has at least as many letters k as letters k+1), their finiteness and
 count `c^κ_(μ,ν)`, the tableau-product bijection between pairs of straight
 bounded tableaux of shapes μ, ν and pairs (straight bounded tableau of shape
 κ, Littlewood–Richardson tableau of shape κ/μ and content ν) with weights
 adding, and the rule `s_μ s_ν = Σ_κ c^κ_(μ,ν) s_κ` in every finite alphabet
-over every commutative semiring, with `c^κ_(μ,ν) = 0` unless μ ≤ κ and
-|κ| = |μ|+|ν|, the symmetry `c^κ_(μ,ν) = c^κ_(ν,μ)` and the vertical Pieri
-specialization for ν = (1^r), r = 0 included (the horizontal one, ν = (r), is
-the native `TauCeti.hsymm_mul_diagramSchurPoly` read through the Schur basis
-`TauCeti.schurPolyBasis`, and is not asked for).
+over every commutative semiring, with `c^κ_(μ,ν) = 0` unless μ ≤ κ, the
+symmetry `c^κ_(μ,ν) = c^κ_(ν,μ)` and the vertical Pieri specialization for
+ν = (1^r), r = 0 included (all §7.2; the horizontal one, ν = (r), is the native
+`TauCeti.hsymm_mul_diagramSchurPoly` read through the Schur basis
+`TauCeti.schurPolyBasis`). That there is no Littlewood–Richardson tableau of
+shape κ/μ and content ν, so `c^κ_(μ,ν) = 0`, unless |κ| = |μ|+|ν| is Tau Ceti
+`TauCeti.isEmpty_lrTableau_of_card_ne`.
 
-What SchurWeyl must provide (gap:standard-evacuation): Schützenberger
+§§7.2, 7.11: Schützenberger
 evacuation on standard tableaux of a straight shape (remove the entry 0,
 rectify, record the vacated cell with the largest remaining label), an
-involution preserving shape, corresponding under RSK to reversing and
-complementing the word.
+involution preserving shape (§7.2), corresponding under RSK to reversing and
+complementing the word (§7.11); and, for tableaux with entries below d, the
+semistandard evacuation (rotation by 180° inside the bounding rectangle,
+complement i ↦ d−1−i, rectification), a shape-preserving involution reversing
+the content (§7.2), which on standard tableaux with n cells, read with entries
+below n, is the standard evacuation (§7.11).
 
-What SchurWeyl must provide (gap:stable-symmetric-ring): for a commutative
+§§7.5, 7.10: for a commutative
 ring R, the graded ring Λ_R whose degree-n part is the R-module of compatible
 families `(f_d)_(d∈ℕ)`, `f_d ∈ TauCeti.symmetricHomogeneousSubmodule (Fin d) R n`
 with `f_d = aeval (Fin.snoc X 0) f_(d+1)`, with its R-algebra specialization
 maps to every finite alphabet, the isomorphism of its degree-n part with the
 degree-n symmetric polynomials in d ≥ n variables, the Schur basis `s_λ`
 (λ ⊢ n) of each degree-n part built from `TauCeti.schurPolyBasis`, the stable
-elementary and complete families, and the Littlewood–Richardson rule in Λ_R
-with the coefficients `c^κ_(μ,ν)` above.
+elementary and complete families (all §7.5), and the Littlewood–Richardson
+rule in Λ_R with the coefficients `c^κ_(μ,ν)` above (§7.10).
 
 ### From TauCetiRoadmap.ClassicalGroups
 
@@ -2595,22 +2605,25 @@ identification of Littlewood–Richardson structure constants with tensor
 multiplicities (Layer 4), the slₙ Cartan bridge of Layer 3, and the
 Gelfand–Tsetlin branching basis (Layer 6).
 
-What ClassicalGroups must provide (gap:diagonal-overgroups): for n ≥ 2 the
+Layer 6A: for n ≥ 2 the
 closed connected complex Lie subgroups of GLₙ(ℂ)×GLₙ(ℂ) containing the
 diagonal Δ are exactly Δ, the scalar-diagonal subgroup H_sc, the
-determinant-equality subgroup H_det and the whole group, with H ↦ goursatFst H
-an order isomorphism onto the normal subgroups of GLₙ(ℂ).
+determinant-equality subgroup H_det and the whole group; and, for all
+subgroups H containing Δ, H ↦ goursatFst H is an order isomorphism onto the
+normal subgroups of GLₙ(ℂ) (stated there as the two inverse Goursat maps and
+the comparison of inclusions).
 
-What ClassicalGroups must provide (gap:diagonal-overgroup-restrictions): the
+Layer 6A, “Restriction and characters”: the
 external tensor product `V_λ⊠V_μ` restricted to Δ is `V_λ⊗V_μ`, restricted to
-H_sc ≅ GLₙ(ℂ)×ℂˣ is `V_λ⊗V_μ` twisted by the character c ↦ c^|λ| of the second
-factor, and restricted to H_det is irreducible, with the Hom-space
-multiplicities transported along these isomorphisms.
+H_sc ≅ GLₙ(ℂ)×ℂˣ (n ≥ 1) is `V_λ⊗V_μ` twisted by the character c ↦ c^|λ|
+of the second factor, and restricted to H_det is irreducible, with the
+Hom-space multiplicities transported along these isomorphisms.
 
 ### From TauCetiRoadmap.RootSystems
 
-Layer 3 (Coxeter order and exchange for the symmetric group) and Layer 5 (the
-`A r` realization in the sum-zero hyperplane of ℚ^(r+1)).
+Layer 3 (Coxeter order and exchange for the symmetric group), with §3.2: the
+Weyl group of a base of Cartan type A is the symmetric group, acting on the
+roots eᵢ − eⱼ. The sum-zero model of type `A (n−1)` is stated in §2.3 above.
 
 ### From TauCetiRoadmap.SchubertGeometry
 
@@ -2747,8 +2760,8 @@ the source of record for it.
   Littlewood–Richardson-positive triples.
 - Fulton, W., *Young Tableaux*, London Math. Soc. Student Texts 35,
   Cambridge University Press, 1997: Chapters 1–3 and §5.1–5.3 for the
-  tableau and Littlewood–Richardson theory asked of SchurWeyl, Appendix A for
-  evacuation,
+  tableau and Littlewood–Richardson theory of SchurWeyl §§7.1–7.2, Appendix A
+  for evacuation,
   §§9–10 for the finite Grassmannian cell/cycle, incidence and integral
   Schubert ring proofs. Cited by locator; the book is not available online.
 - Littelmann, P., *Paths and root operators in representation theory*, Ann.
