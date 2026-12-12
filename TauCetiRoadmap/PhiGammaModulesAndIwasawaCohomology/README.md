@@ -652,8 +652,9 @@ the global sections and recover each stage by scalar extension. The annular crit
 rings in their norm-field coordinates; the disc and annular cases apply to the Γ coordinates of §2.8,
 including finite products and finite coefficient-field extensions (KPX Definition 2.1.3 and Lemma 2.1.4,
 pp.6–7).
-*Needs:* §1.1 relative annuli; RigidAnalyticGeometry §§1.1–1.4 affinoid products and §§6.1–6.3 coherent
-sheaves; AdicSpacesPartIII §R3.4 dense restrictions, dense Banach inverse-system exactness and Theorems A–B;
+*Needs:* §1.1 relative annuli; RigidAnalyticGeometry §§1.1–1.4 affinoid products and §§6.1–6.3 G-topologies,
+sheaves and rigid spaces; AdicSpacesPartIII §§R3.2–R3.4 coherent sheaves, dense restrictions, dense Banach
+inverse-system exactness and Theorems A–B;
 PadicFunctionalAnalysis §§1.3–1.4 finite Banach-module topologies; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers
 (`TauCeti.ModuleTower`, `TauCeti.ModuleTower.derivedLimit`) for derived inverse limits.
 
@@ -3384,8 +3385,9 @@ and the residue-field fiber-rank criterion. The fiber-rank theorem is not a flat
 original module. These are the native Λ and Fitting-ideal carriers used here; `Suggested.lean` uses only
 Mathlib interfaces available at these pins.
 
-Use Tau Ceti `Module.Dual.traceCompEquiv` and `Module.Dual.traceCompEquiv_apply` in
-`TauCeti/RingTheory/Trace/Dual.lean` for the F-linear equivalence
+Use Tau Ceti `LinearMap.dualTransferEquiv` and `LinearMap.dualTransferEquiv_apply` in
+`TauCeti/LinearAlgebra/Dual/Transfer.lean`, at the trace `Algebra.trace F E`, whose multiplication pairing
+is perfect by `Algebra.isPerfPair_mul_compr₂_trace` in `TauCeti/RingTheory/Trace/Dual.lean`, for the F-linear equivalence
 `Hom_E(V,E) ≃ Hom_F(V,F)`, sending f to `Tr_(E/F)∘f`. Its hypotheses are a finite separable field
 extension E/F, an E-vector space V and compatible F-scalars (`IsScalarTower F E V`); V need not be
 finite-dimensional. The evaluation formula is `f,v ↦ Tr_(E/F)(f(v))`. Section 3.4a uses this coefficient
