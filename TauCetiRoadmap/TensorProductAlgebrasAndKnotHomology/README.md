@@ -37,8 +37,9 @@ The headline theorems are these.
 - *Comparisons.* For `𝔤 = sl₂` and the label `ω` the homology is Khovanov homology up to regrading;
   for `sl_n` and fundamental labels it is the colored `gl(n)` foam homology; small tensor product
   algebras for `sl₂` are Morita equivalent to Koszul duals of arc algebras; for symmetric Cartan
-  matrices in characteristic `0`, indecomposable projectives give Lusztig's canonical basis and
-  simples the dual canonical basis.
+  matrices in characteristic `0`, with Webster's parameters (and with any parameters in finite
+  simply-laced type), indecomposable projectives give the canonical basis and simples the dual
+  canonical basis, which are Lusztig's when `𝔤` is finite-dimensional or `ℓ = 1`.
 
 The KLRAlgebras roadmap supplies the KLR relations, the cyclotomic quotients `R^Λ` and the
 categorification `K₀(R^Λ) ≅ V_𝒜(Λ)`, which are the case `ℓ = 1`. The TwoKacMoodyAlgebras roadmap
@@ -62,7 +63,7 @@ the canonical bases.
 
 1. **Cartan datum and index set.** The Cartan datum is that of KLRAlgebras, Conventions: a
    symmetrizable generalized Cartan matrix `a : I × I → ℤ`, row convention `aᵢⱼ = ⟨αⱼ, hᵢ⟩`,
-   with symmetrizer `dᵢ` (`TauCetiRoadmap.KLRAlgebras.SymmetrizedCartanMatrix`), and `I` a type with
+   with symmetrizer `dᵢ` (Tau Ceti `TauCeti.SymmetrizableDatum`), and `I` a type with
    decidable equality, not assumed finite. As in KLRAlgebras, statements involving the quantum
    group are proved for finite `I` and passed to arbitrary `I` through the finite subsets of `I`
    (KLRAlgebras, Conventions and §6.1); the algebras `T̃^λ(ν)`, `T^λ(ν)` only involve the colours in
@@ -73,9 +74,10 @@ the canonical bases.
    Conventions. A sequence `λ = (λ₁, …, λ_ℓ)` of dominant weights has `|λ| = λ₁ + ⋯ + λ_ℓ`. Black
    content is `ν ∈ Q⁺ = I →₀ ℕ`, of height `n`; the piece `T^λ(ν)` has weight `|λ| − ν`. Webster
    indexes the same piece as `T^λ_α` with `α = |λ| − ν`.
-3. **Parameters.** KLR parameters are those of KLRAlgebras §1.1 (`KLRParameters`, the polynomials
-   `Qᵢⱼ`), over the base ring. Definitions and the basis theorem hold for all parameters; every
-   statement that uses the grading assumes homogeneous parameters (`KLRParameters.IsHomogeneous`).
+3. **Parameters.** KLR parameters are those of KLRAlgebras §1.1 (Tau Ceti `TauCeti.KLR.Parameters`,
+   the polynomials `Qᵢⱼ` being `TauCeti.KLR.Parameters.Q`), over the base ring. Definitions and the
+   basis theorem hold for all parameters; every statement that uses the grading assumes homogeneous
+   parameters (`TauCeti.KLR.Parameters.IsHomogeneous`).
 4. **Coefficients.** Layer 1 is over an arbitrary commutative ring `k`. From Layer 2 on, the base is
    a field `𝕜` of arbitrary characteristic, not assumed algebraically closed (Webster works over an
    arbitrary field throughout). Layer 9 states its own fields, and Layer 10 is in characteristic `0`.
@@ -235,8 +237,10 @@ bases*, Prop. 1.10), and define the *dual canonical basis* as the basis dual to 
   to form a basis (Layer 10); it is the image under `η` of Webster's orthodox structure
   (*Canonical bases*, Def. 7.2, Lemma 1.6(1)).
 
-*Needs:* 0.1, 0.2; KacMoodyPartII §5.2 (the bar involution of `U` and of the integral forms),
-Layer 5 (global bases); QuantumGroupsAtRootsOfUnity §§2.1, 6.2.
+*Needs:* 0.1, 0.2; KacMoodyPartII §3.2 (the crystals `B(λ_r)`, whose elements the string
+parametrizations of the stringy structure encode), §5.2 (the bar involution of `U` and of the
+integral forms), Layer 5 (global bases); QuantumGroupsAtRootsOfUnity §§2.1, 6.2; Layer 3 (the
+map `η`) and Layer 10 (the basis statement for the `p(w_c)`), forward references.
 
 ## Layer 1: the algebras
 
@@ -280,8 +284,9 @@ relation. The signs above are fixed by the polynomial representation of 1.3: sam
 colour crossings act by `−∂`, as in KLRAlgebras Layer 2, and a black strand crossing a red strand
 from left to right multiplies by `y^{λ_r(i)}`.
 
-*Needs:* KLRAlgebras §1.1 (relations, `braidDefect`, `evalComm`), §1.3; Mathlib `RingQuot`,
-`FreeAlgebra`.
+*Needs:* KLRAlgebras §1.1 (relations; Tau Ceti `TauCeti.KLR.QuiverHeckeAlgebra.Rel`, whose braid
+defect is `MvPolynomial.firstDividedDifference` (Tau Ceti) and whose polynomial relations are evaluated by
+`TauCeti.orderedProdEval`), §1.3; Mathlib `RingQuot`, `FreeAlgebra`.
 
 **Checks.**
 
@@ -348,7 +353,9 @@ from left to right multiplies by `y^{λ_r(i)}`.
 - Finite-dimensionality of `T^λ(ν)` over a field, for homogeneous parameters, is stated and proved
   in 4.2, after Webster's Lemma 5.25.
 
-*Needs:* 1.1–1.3; KLRAlgebras §6.2 (`CyclotomicKLRAlgebra`).
+*Needs:* 1.1–1.3; KLRAlgebras §6.2 (Tau Ceti `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra`, the
+quotient `R^Λ_n` on `n` strands of a finite colour set, of which `R^Λ(ν)` is the corner at the block
+idempotent of `ν`, on the colours of `supp ν`).
 
 **Checks.**
 
@@ -567,14 +574,15 @@ unbounded below), and its class would not lie in `ℤ((q))`.
   the convention of 2.2) such that (1) `ℂ ⊗_ℤ K⁰(𝒞) ≅ V(λ)` as `𝔤`-modules, (2) the highest weight
   subcategory `𝒞_λ` has a fixed equivalence with `Vect_𝕜`, sending `𝕜` to an object `V`, and (3) `y`
   acts nilpotently on each `Fᵢ`. Then `𝒞` is strongly equivariantly equivalent to the category of
-  finite-dimensional `R^λ`-modules, by `⊕_k F^kV ⊗_{R^λ} −` and `⊕_k Hom(F^kV, −)`. Route
-  (Losev–Webster's proof): the category of projectives of `𝒞` is preserved by the `Eᵢ`, `Fᵢ`;
-  Rouquier's structure theorem (TwoKacMoodyAlgebras §4.2; Rouquier, *2-Kac–Moody algebras*,
-  Cor. 5.7) makes it a base change of the universal 2-representation `L(λ)`, which is the category
-  of projectives over the deformed cyclotomic quotient `B(λ)` (TwoKacMoodyAlgebras §4.2; Rouquier,
-  *Quiver Hecke algebras*, Thm. 4.25), and the base change kills the deformation parameters,
-  giving projective `R^λ`-modules; the equivalence of additive categories of projectives induces
-  the equivalence of abelian categories.
+  finite-dimensional `R^λ`-modules, by `⊕_k F^kV ⊗_{R^λ} −` and `⊕_k Hom(F^kV, −)`. Route, after
+  Losev–Webster: Rouquier's universal 2-representation `L(λ)` is realized by projective modules
+  over the deformed cyclotomic quotient `B(λ)` (TwoKacMoodyAlgebras §4.2; Rouquier, *Quiver Hecke
+  algebras*, Thm. 4.25). The functors `Eᵢ`, `Fᵢ` send projectives to projectives, so the projective
+  objects of `𝒞` form a 2-representation, and by Rouquier's structure theorem (TwoKacMoodyAlgebras
+  §4.2; Rouquier, *2-Kac–Moody algebras*, Cor. 5.7) it is obtained from `L(λ)` by a base change,
+  one sending the deformation parameters to `0`. Hence the projectives of `𝒞` are equivalent to the
+  projective `R^λ`-modules, and this equivalence of additive categories induces the equivalence
+  of abelian categories.
 - *Tensor product categorification* of `V(λ₁) ⊗ ⋯ ⊗ V(λ_ℓ)` over an infinite field `𝕜`
   (Losev–Webster §3.2): an abelian artinian `𝕜`-linear category whose blocks are module categories
   of finite-dimensional algebras, with a Rouquier 2-representation by exact functors in which `y` is
@@ -758,9 +766,9 @@ the sequences of labels at its boundary, and to the word the composite `Φ(T)`.
 ### 9.1 Khovanov homology
 
 For `𝔤 = sl₂`, labels `ω` and a field `𝕜`, `Φ(L)` agrees with Khovanov homology of KhovanovHomology
-§3.4 over `𝕜`, up to regrading: Bar-Natan's internal grading agrees with Webster's, and Bar-Natan's
-homological grading is the sum of Webster's internal and homological gradings (Webster, *Tensor
-product algebras, Grassmannians and Khovanov homology*, Thm. 1.1). Route (*ibid.* §4): the functors
+§3.4 over `𝕜`, up to the regrading `(i, j) ↦ (i + j, j)` from Webster's bidegree (homological `i`,
+internal `j`) to Bar-Natan's (homological, internal) (Webster, *Tensor product algebras,
+Grassmannians and Khovanov homology*, Thm. 1.1). Route (*ibid.* §4): the functors
 `𝕂ᵢ`, `𝔼ᵢ` define a strict 2-representation of Bar-Natan's 2-category on `D^b(T^{ω^ℓ}-gmod)`
 (*ibid.* Thm. 4.9, Chatav; Mackaay–Webster, Prop. 4.21), sending the crossing complex to `𝔹ᵢ`
 (*ibid.* Thm. 4.10), with Bar-Natan's 2-category from Foams §4.2 and the formal tangle complexes of
@@ -948,11 +956,16 @@ on them is welcome, and a roadmap specifying one of them cites this one for the 
 - `TauCeti.LaurentK0` and `TauCeti.gradedFiniteProjectiveModulesExactStructure` (the graded split
   Grothendieck group, Layer 3), `TauCeti.gradedFiniteModulesExactStructure` (`G₀`, Layer 4.4).
 - `TauCeti.permCoxeterSystem` (reduced words of permutations, Layer 1.3).
+- `TauCeti.SymmetrizableDatum` (the Cartan datum, Conventions 1), `TauCeti.KLR.Parameters`,
+  `TauCeti.KLR.Parameters.Q`, `TauCeti.KLR.Parameters.IsHomogeneous` and
+  `TauCeti.KLR.Parameters.restrict` (Conventions 3 and 1.4), `MvPolynomial.firstDividedDifference` and
+  `TauCeti.orderedProdEval` (the braid defect and the evaluation of the relations, 1.1),
+  `TauCeti.KLR.QuiverHeckeAlgebra` with its relations `TauCeti.KLR.QuiverHeckeAlgebra.Rel` (1.1), and
+  `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra` with `IsIdempotentElem.Corner` and its Tau Ceti algebra
+  structure (`R^Λ(ν)`, 1.4).
 
 ### From TauCetiRoadmap.KLRAlgebras
 
-`SymmetrizedCartanMatrix`, `KLRParameters`, `KLRParameters.Q`, `KLRParameters.IsHomogeneous`,
-`braidDefect`, `evalComm`, `height`, `CyclotomicKLRAlgebra`, of which `Suggested.lean` keeps local copies.
 §1.1 (the relations and the universal parameter ring `k_C`), §1.2 (the grading and the anti-involution
 `ω`), §1.3 (rescaling and the sign comparison with Khovanov–Lauda), Layer 2 (the polynomial
 representation and its faithfulness), Layer 3 (induction and restriction), §4.2 (simple modules and
