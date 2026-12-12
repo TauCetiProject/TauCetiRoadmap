@@ -47,15 +47,18 @@ Hoeffding's identity and the independence criterion; it is independent of Layers
   orthant `{y | ∀ i, y i ≤ x i}`. For a probability measure `ν` on `ι → ℝ` the joint distribution
   function is `H(x) = ν.real (Iic x)`, the `i`-th margin is `ν.map (fun y ↦ y i)` and
   `F_i = cdf (ν.map (fun y ↦ y i))`, Mathlib's distribution function.
-- **Copulas.** `IsCopula C` says that every margin of the measure `C` on `ι → ℝ` is
-  `volume.restrict (Icc 0 1)`. For `d ≥ 1` such a `C` is a probability measure carried by the
-  cube `Icc 0 1` (each margin is, and the complement of the cube lies in the union of the slabs
-  `{u | u i ∉ Icc 0 1}`), and `u ↦ C.real (Iic u)` on the cube is a copula in the function sense
+- **Copulas.** `IsCopula C` says that the measure `C` on `ι → ℝ` is a probability measure and
+  that every margin of `C` is `volume.restrict (Icc 0 1)`. For `d ≥ 1` the first condition follows
+  from the second; for `d = 0` the margin condition is empty and the first makes the Dirac measure
+  at the unique point the only copula. A copula is carried by the cube `Icc 0 1` (the complement of
+  the cube lies in the union of the slabs `{u | u i ∉ Icc 0 1}`, each of mass `0` by the uniform
+  margin), and `u ↦ C.real (Iic u)` on the cube is a copula in the function sense
   of Embrechts–Lindskog–McNeil (Def 2.4, p. 3): it vanishes when some `u i = 0` (the slab
   `{u i ≤ 0}` has mass `0`), it equals `u i` when every other coordinate is `1`, and the signed sum
-  over the vertices of a box is the `C`-mass of the half-open box. For `d = 0` the margin condition
-  is empty and every measure on the one-point space is a copula; there Sklar's identity forces
-  total mass `1`. The measure form is used because every statement below is about laws.
+  over the vertices of a box is the `C`-mass of the half-open box. The measure form is used because
+  every statement below is about laws. Every law that a route below shows to be a copula is the
+  image of a probability measure under a measurable map, hence a probability measure, and the
+  route checks its margins.
 - `IsCopulaOf C ν` is Sklar's identity: `IsCopula C` and
   `ν.real (Iic x) = C.real (Iic fun i ↦ F_i (x i))` for every `x`.
 - **Quantiles.** `μ.quantile` is Tau Ceti's lower quantile `t ↦ inf {x | t ≤ cdf μ x}`, used
@@ -130,17 +133,17 @@ point with coordinates `1/2` at two of the indices and `1` elsewhere has
 `frechetLower = max (1 + (d − 2) − (d − 1)) 0 = 0`, so `C(E_a ∩ E_b) = C(E_a ∩ E_c) = C(E_b ∩ E_c)
 = 0`. Then `C(E_a ∪ E_b ∪ E_c) = 3/2 > 1`, a contradiction.
 
+*Needs:* Mathlib `MeasureTheory.Ioo_ae_eq_Icc`, `MeasureTheory.Measure.restrict_congr_set`.
+
 **Checks.** The `W`-volume of `[1/2, 1]^d` (the signed sum over its vertices) is `1 − d/2`, which is
 `1/2, 0, −1/2, −1, −3/2, −2` for `d = 1, …, 6`; for `d = 2` every box of the grid `{k/4}²` has
 nonnegative `W`-volume.
-
-*Needs:* Mathlib `MeasureTheory.Ioo_ae_eq_Icc`, `MeasureTheory.Measure.restrict_congr_set`.
 
 ### 1.3 Pointwise sharpness of the lower bound
 
 **Target** (`exists_isCopula_real_Iic_eq_frechetLower`). For every `u ∈ Icc 0 1` there is a
 copula `C` with `C.real (Iic u) = frechetLower u`, in every dimension (Embrechts–Lindskog–McNeil,
-Thm 2.4, p. 5, for `d ≥ 3`; for `d ≤ 2` it follows from 1.2).
+Thm 2.4, p. 5, for `d ≥ 3`; the route below covers every `d`).
 
 *Proof route* (proved here). Enumerate `ι` as `i₁, …, i_d`, put `a_k = 1 − u_{i_k} ∈ [0, 1]` and
 `c_k = a_1 + ⋯ + a_{k−1}`. Let `V` be uniform on `(0, 1)` and `U_{i_k} = fract (V − c_k + u_{i_k})`,
@@ -155,10 +158,10 @@ arc `(c_k, c_k + a_k)` of the circle `ℝ/ℤ`. These arcs are consecutive, so t
 `C.real (Iic u) = 1 − min (∑ a_k) 1 = max (∑ u_i − (d − 1)) 0`. For `d = 0` the construction is
 the Dirac measure.
 
+*Needs:* Mathlib `Int.fract`.
+
 **Checks.** For `d = 1, …, 4` and all `u` with coordinates in `{0, 1/5, 1/2, 2/3, 1}`, the
 construction gives `C(u) = W(u)` and `P(U_i ≤ t) = t` at `t = 1/7, 1/2, 5/6`.
-
-*Needs:* Mathlib `Int.fract`.
 
 ### Examples
 
@@ -197,13 +200,13 @@ uniform on `[0, 1]` and `IsCopula C` holds.
 `{∀ i, U_i ≤ F_i(x_i)}` and `{∀ i, y_i ≤ x_i}` differ by a null set, and
 `C.real (Iic F(x)) = ν.real (Iic x)`.
 
-**Checks.** For the laws `ν₂` and `ν₃` of the Examples and every `x` in
-`{−1, 0, 1/2, 1, 3/2, 2, 3}^d`,
-the law of `U` satisfies Sklar's identity, and `P(U_i ≤ t) = t` at `t = 1/9, 1/3, 1/2, 7/8`.
-
 *Needs:* Mathlib `ProbabilityTheory.cdf_eq_real`, `MeasureTheory.Measure.ext_of_Iic`;
 Tau Ceti `MeasureTheory.Measure.leftLim_cdf`, `MeasureTheory.Measure.le_cdf_quantile`,
 `MeasureTheory.Measure.measureReal_Iio_quantile_le`, `MeasureTheory.Measure.lt_quantile_iff`.
+
+**Checks.** For the laws `ν₂` and `ν₃` of the Examples and every `x` in
+`{−1, 0, 1/2, 1, 3/2, 2, 3}^d`,
+the law of `U` satisfies Sklar's identity, and `P(U_i ≤ t) = t` at `t = 1/9, 1/3, 1/2, 7/8`.
 
 ### 2.2 The converse
 
@@ -211,11 +214,11 @@ Tau Ceti `MeasureTheory.Measure.leftLim_cdf`, `MeasureTheory.Measure.le_cdf_quan
 image `ν` of `C` under `u ↦ ((μ i).quantile (u i))ᵢ` has margins `μ i`, and `IsCopulaOf C ν`
 (Embrechts–Lindskog–McNeil, Thm 2.2, p. 4, last sentence; Oertel, Cor 2.20, p. 14).
 
-*Proof route.* The `i`-th margin of `ν` is the image of `volume.restrict (Icc 0 1)` under
-`(μ i).quantile`, which equals the image of `volume.restrict (Ioo 0 1)` (the endpoints are null),
-that is `μ i` by inverse transform sampling. `C`-almost every `u` has every `u i ∈ (0, 1)`, since
-each margin gives `{0, 1}` mass zero, and there
-`(μ i).quantile (u i) ≤ x i ↔ u i ≤ cdf (μ i) (x i)`.
+*Proof route.* `ν` is a probability measure, as the image of the probability measure `C`. The
+`i`-th margin of `ν` is the image of `volume.restrict (Icc 0 1)` under `(μ i).quantile`, which
+equals the image of `volume.restrict (Ioo 0 1)` (the endpoints are null), that is `μ i` by inverse
+transform sampling. `C`-almost every `u` has every `u i ∈ (0, 1)`, since each margin gives
+`{0, 1}` mass zero, and there `(μ i).quantile (u i) ≤ x i ↔ u i ≤ cdf (μ i) (x i)`.
 So `ν.real (Iic x) = C.real (Iic fun i ↦ cdf (μ i) (x i))`, and `cdf (μ i)` is the distribution
 function of the `i`-th margin of `ν`.
 
@@ -241,13 +244,13 @@ orthants `Iic u` are equal: orthants are closed under intersection (`Iic u ∩ I
 are products of the rays `Iic`, which generate the Borel sets of `ℝ`, and cover the space by the
 increasing sequence `Iic (fun _ ↦ n)`.
 
-**Checks.** Continuity cannot be dropped: for `ν` the Dirac measure at `(0, 0)` both margins take
-only the values `0` and `1`, every copula satisfies Sklar's identity, and the comonotone and
-independence copulas differ at `(1/2, 1/2)` (`1/2` against `1/4`).
-
 *Needs:* Tau Ceti `MeasureTheory.Measure.cdf_map_eq_volume_restrict`; Mathlib
 `ProbabilityTheory.measure_cdf`, `StieltjesFunction.measure_singleton`, `generateFrom_eq_pi`,
 `borel_eq_generateFrom_Iic`, `MeasureTheory.ext_of_generate_finite`.
+
+**Checks.** Continuity cannot be dropped: for `ν` the Dirac measure at `(0, 0)` both margins take
+only the values `0` and `1`, every copula satisfies Sklar's identity, and the comonotone and
+independence copulas differ at `(1/2, 1/2)` (`1/2` against `1/4`).
 
 ### 2.4 Invariance under nondecreasing maps
 
@@ -265,11 +268,11 @@ By the Lipschitz bound, `|ν(∏ D_i) − ν(Iic x^n)| ≤ ∑ ν_i(D_i ∆ Iic 
 `|C(F(x^n)) − C((ν_i(D_i))ᵢ)| ≤ ∑ |F_i(x_i^n) − ν_i(D_i)| → 0`. Sklar's identity for `ν` equates
 the two middle terms, so `ν(∏ D_i) = C.real (Iic (ν_i(D_i))ᵢ)`.
 
-**Checks.** With `T₁ = 0` below `1` and `5` from `1` on, `T₂ = min(·, 1)` and `T₃ ≡ 3`, the
-copula of 2.1 for `ν₂` and `ν₃` satisfies Sklar's identity for the image laws at every grid point.
-
 *Needs:* Mathlib `Monotone.measurable`,
 `MeasureTheory.measure_biUnion_finset_le`.
+
+**Checks.** With `T₁ = 0` below `1` and `5` from `1` on, `T₂ = min(·, 1)` and `T₃ ≡ 3`, the
+copula of 2.1 for `ν₂` and `ν₃` satisfies Sklar's identity for the image laws at every grid point.
 
 ### 2.5 Comonotonicity
 
@@ -289,12 +292,12 @@ nested: if `p ∈ S ∩ A_i \ A_j` and `q ∈ S ∩ A_j \ A_i`, then `p ≤ q` g
 `ν Sᶜ = 0`, `ν(Iic x) = ν(A_j) = F_j(x_j)`. By the upper bound of 1.1 this is `min_i F_i(x_i)`.
 Measurability of `S` is not needed for this step (`measure_inter_conull`).
 
+*Needs:* §1.1, §2.3; Tau Ceti
+`MeasureTheory.Measure.monotoneOn_quantile`; Mathlib `MeasureTheory.measure_inter_conull`.
+
 **Checks.** The law `(1/3)δ_(0,0) + (1/6)δ_(0,1) + (1/2)δ_(2,1)` is carried by a chain and has
 `H = min(F₁, F₂)` on the grid; `ν₂` is not comonotone (`H(0, 0) = 1/4` against
 `min(F₁(0), F₂(0)) = 3/8`).
-
-*Needs:* 1.1, 2.3 (the orthant uniqueness step); Tau Ceti
-`MeasureTheory.Measure.monotoneOn_quantile`; Mathlib `MeasureTheory.measure_inter_conull`.
 
 ### Examples
 
@@ -332,19 +335,20 @@ expectation is at most `E|XY| + 2 E|X| E|Y| + E|XY| < ∞`. By Fubini on `(Ω ×
 `(s, t) ↦ E g(s, t)` is integrable, and `E g = 2 (H − F G)` because the cross terms factor by
 independence of the copies. On the other side `E[(X − X')(Y − Y')] = 2 (E[XY] − E X · E Y)`.
 
+*Needs:* Mathlib `MeasureTheory.integral_prod`, `MeasureTheory.integrable_prod_iff`,
+`ProbabilityTheory.covariance`, `MeasureTheory.measure_congr`.
+
 **Checks.**
 
 - Exact discrete cases: for `ν₂` both sides are `1/4`; for `(1/2)δ_(0,1) + (1/3)δ_(3,−2) +
   (1/6)δ_(1,1)` both are `−11/6`.
 - `XY` integrable is needed: for `X = Y` integrable with `E X² = ∞` the integrand
-  `min(F(x), F(y)) − F(x)F(y)` is nonnegative and its integral is `Var X = ∞` (the same computation
-  with Tonelli), so it is not integrable.
+  `min(F(x), F(y)) − F(x)F(y)` is nonnegative and its integral is `E(X − E X)² = ∞` (the same
+  computation with Tonelli), so it is not integrable. This is the variance with values in
+  `[0, ∞]`; the real-valued variance sends the infinite value to `0` and is not meant here.
 - `X` integrable is needed: for `Z ≥ 1` with `E Z = ∞`, `X = Z` and `Y = −1/Z`, `XY = −1` and `Y`
   are integrable; the pair is comonotone, so `g ≥ 0` pointwise, and Tonelli gives the integral
   `(1/2) E[(Z − Z')(1/Z' − 1/Z)] = E Z · E(1/Z) − 1 = ∞`. Swapping the roles shows the same for `Y`.
-
-*Needs:* Mathlib `MeasureTheory.integral_prod`, `MeasureTheory.integrable_prod_iff`,
-`ProbabilityTheory.covariance`, `MeasureTheory.measure_congr`.
 
 ### 3.2 Uncorrelated quadrant-dependent variables are independent
 
@@ -353,14 +357,18 @@ independence of the copies. On the other side `E[(X − X')(Y − Y')] = 2 (E[XY
 
 *Proof route* (proved here). As in 3.1, replace `X` and `Y` by measurable versions: this changes
 neither the hypotheses nor `H`, `F`, `G`, and independence passes back along almost everywhere
-equality (`ProbabilityTheory.IndepFun.congr`). By 3.1, `H − FG` is integrable, nonnegative by PQD, with integral `0`,
-so it vanishes Lebesgue-almost everywhere on the plane. Fix `(x, y)`. Each square
-`(x, x + 1/n) × (y, y + 1/n)` has positive measure, so it contains a point `(x_n, y_n)` with
-`H(x_n, y_n) = F(x_n) G(y_n)`. As `n → ∞`, `H(x_n, y_n) → H(x, y)` by continuity from above of
-`P` along the decreasing events `{X ≤ x_n, Y ≤ y_n}`, and `F(x_n) → F(x)`, `G(y_n) → G(y)` by
-right continuity. So `H = FG` everywhere. The joint law of `(X, Y)` and the product of its
-marginal laws are finite measures on `ℝ × ℝ` that agree on the rectangles `Iic x ×ˢ Iic y`, a
-π-system generating the Borel sets, so they are equal, which is independence.
+equality (`ProbabilityTheory.IndepFun.congr`). By 3.1, `H − FG` is integrable, nonnegative by
+PQD, with integral `0`, so it vanishes Lebesgue-almost everywhere on the plane. Suppose
+`H(x, y) > F(x) G(y)` at some `(x, y)`. `F` and `G` are right continuous (continuity from above of
+`P` along decreasing events), so some `δ > 0` has `F(x + δ) G(y + δ) < H(x, y)`. For `(x', y')` in
+the square `(x, x + δ) × (y, y + δ)`, monotonicity and nonnegativity give
+`F(x') G(y') ≤ F(x + δ) G(y + δ) < H(x, y) ≤ H(x', y')`, so `H − FG` is positive on a set of
+positive measure, a contradiction. So `H = FG` everywhere. The joint law of `(X, Y)` and the
+product of its marginal laws are finite measures on `ℝ × ℝ` that agree on the rectangles
+`Iic x ×ˢ Iic y`, a π-system generating the Borel sets, so they are equal, which is independence.
+
+*Needs:* §3.1; Mathlib `ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map`,
+`ProbabilityTheory.IndepFun.congr`, `MeasureTheory.ext_of_generate_finite`.
 
 **Checks.**
 
@@ -372,9 +380,6 @@ marginal laws are finite measures on `ℝ × ℝ` that agree on the rectangles `
   is not independent of itself.
 - `X` integrable is needed: `X = Z`, `Y = −1/Z` as in 3.1 are comonotone, hence PQD; the
   covariance integrand `Z (Y − E Y)` is not integrable, so `cov = 0`; they are dependent.
-
-*Needs:* 3.1; Mathlib `ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map`,
-`ProbabilityTheory.IndepFun.congr`, `MeasureTheory.ext_of_generate_finite`.
 
 ### Examples
 
@@ -409,6 +414,31 @@ gives `Iic a ×ˢ Ioi b` mass at least `cdf μ a − cdf ν b`) and its attainme
 `MeasureTheory.Measure.quantileCoupling_Iic_prod_Ioi`. Those two are the bivariate upper bound of
 1.1 and its attainment in complementary form; 1.1 is the `d`-coordinate statement, with the lower
 bound. Mathlib's covariance and independence are used as defined.
+
+**Prior formalization.** The Lean 4 library formal-mathfin (R. Coelho,
+https://github.com/formal-applied-math/formal-mathfin, Apache-2.0; read at commit `0c39b1efd`)
+proves, without `sorry`, in `MathFin/Probability/Dependence/`:
+
+- `Copula.lean`: `MathFin.IsCopula`, a probability measure on `ι → ℝ` with margins uniform on
+  `(0, 1)`; the Fréchet–Hoeffding bounds for a copula (`measureReal_Iic_le` and
+  `sum_sub_le_measureReal_Iic` in the namespace of that structure); their attainment by the
+  comonotone and (for two coordinates) countermonotone copulas, with uniform margins; and the
+  failure of the lower bound to be a copula for `d ≥ 3`
+  (`MathFin.not_exists_isCopula_frechetLower`).
+- `Sklar.lean`: Sklar's existence theorem for arbitrary margins with a vector of independent
+  uniforms (`MathFin.exists_isCopula_measureReal_le_eq`), the converse identity
+  (`MathFin.measureReal_quantile_le_eq`), uniqueness for continuous margins
+  (`MathFin.eq_copulaOf_of_measureReal_le`), and invariance under strictly increasing maps
+  (`MathFin.copulaOf_comp_strictMono`).
+- `HoeffdingCovariance.lean`: Hoeffding's identity and the integrability of its integrand for
+  square-integrable `X`, `Y` (`MathFin.covariance_eq_integral_cdf`,
+  `MathFin.integrable_cdf_sub_mul`).
+
+It is not a dependency of Tau Ceti, so these are stated here. Not there: attainment of the bounds
+for arbitrary margins (1.1), the pointwise sharpness 1.3, Sklar's existence theorem with one
+uniform variable, invariance under nondecreasing maps (2.4), the comonotonicity equivalence
+(2.5), Hoeffding's identity under integrability of `X`, `Y`, `XY` (3.1), and the independence
+criterion (3.2).
 
 Not treated here: the function-level characterisation of copulas as grounded `d`-increasing
 functions with uniform margins (one direction is stated in Conventions as a remark on the

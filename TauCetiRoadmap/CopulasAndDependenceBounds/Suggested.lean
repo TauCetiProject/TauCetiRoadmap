@@ -12,8 +12,8 @@ A random vector is a probability measure `ν` on `ι → ℝ` for a finite index
 product σ-algebra and the coordinatewise order, so that `Set.Iic x` is the lower orthant
 `{y | ∀ i, y i ≤ x i}` and `ν.real (Set.Iic x)` is the joint distribution function. The `i`-th
 margin is the image law `ν.map (fun y ↦ y i)` and its distribution function is Mathlib's
-`ProbabilityTheory.cdf`. A copula is a law on `ι → ℝ` whose margins are all the uniform law on
-`[0, 1]`; its distribution function is `C.real (Set.Iic u)`. Quantile functions are Tau Ceti's
+`ProbabilityTheory.cdf`. A copula is a probability measure on `ι → ℝ` whose margins are all the
+uniform law on `[0, 1]`; its distribution function is `C.real (Set.Iic u)`. Quantile functions are Tau Ceti's
 `MeasureTheory.Measure.quantile`.
 -/
 
@@ -27,11 +27,11 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ## Conventions -/
 
-/-- Conventions. A copula: a law on `ι → ℝ` every margin of which is the uniform law on
-`[0, 1]`. For nonempty `ι` such a measure is automatically a probability measure; for empty `ι`
-the condition is empty. -/
+/-- Conventions. A copula: a probability measure on `ι → ℝ` every margin of which is the
+uniform law on `[0, 1]`. For nonempty `ι` the first condition follows from the second; for empty
+`ι` it makes the Dirac measure at the unique point the only copula. -/
 def IsCopula (C : Measure (ι → ℝ)) : Prop :=
-  ∀ i, C.map (fun u ↦ u i) = volume.restrict (Icc (0 : ℝ) 1)
+  IsProbabilityMeasure C ∧ ∀ i, C.map (fun u ↦ u i) = volume.restrict (Icc (0 : ℝ) 1)
 
 /-- Conventions. `C` is a copula of the law `ν` (Sklar's identity): `C` is a copula and the joint
 distribution function of `ν` at `x` is the distribution function of `C` at the vector of
