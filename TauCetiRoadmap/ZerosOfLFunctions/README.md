@@ -2497,7 +2497,7 @@ the `ζ` instance it is Mathlib's `RiemannHypothesis`: a point of positive divis
 `completedRiemannZeta` is a nontrivial zero of `riemannZeta`; the trivial zeros have divisor `0`;
 and `0` and `1` have divisor `−1`.
 
-*Needs:* §4.1; Mathlib `RiemannHypothesis`.
+*Needs:* §4.2; L-functions Layers 3 and 5 for the two families; Mathlib `RiemannHypothesis`.
 
 **Checks.**
 
@@ -2525,8 +2525,9 @@ and `0` and `1` have divisor `−1`.
 
 ### Dependencies
 
-Each section states its needs; the layer as a whole uses §4.1, §0.2 for *entireCompletion*, and
-§7.2 for the bridge (§9.4 only). Mathlib `RiemannHypothesis` (§9.3).
+Each section states its needs; the layer as a whole uses §4.1, §4.2 for the divisor of a record
+(§9.3 only), §0.2 for *entireCompletion*, and §7.2 for the bridge (§9.4 only). L-functions Layers 3
+and 5 for the two families and Mathlib `RiemannHypothesis` (§9.3).
 
 ## Downstream consumers
 
