@@ -10,17 +10,19 @@ theorem extends this to systems: `m` independent Kostlan polynomials in `m` vari
 `d₁, …, dₘ` have on average exactly `(d₁ ⋯ dₘ)^{1/2}` common real zeros, the square root of the
 Bézout number.
 
-Most of these rest on one formula, due to Edelman and Kostlan: if the coefficient vector of
-`a₀ φ₀ + ⋯ + aₙ φₙ` is centred Gaussian with covariance `S`, the zeros of this random function
-have intensity `π⁻¹ (q(v, v) q(v', v') − q(v, v')²)^{1/2} / q(v, v)`, where `v = (φ₀, …, φₙ)`
-and `q` is the quadratic form of `S`. When `S` is positive definite, this is `1/π` times the
-speed of the curve `v/|v|` on the unit sphere of the inner product `q`. For systems with
-independent,
-identically distributed coefficient rows the intensity is a multiple of the volume density of
-the pulled-back Fubini–Study metric. The roadmap proves these two formulas, then derives
-Kac's formula, its logarithmic asymptotics, Kostlan's `√n`, the Shub–Smale count, the constant
-density of random trigonometric sums, and the zero densities of Gaussian power series with
-independent coefficients, on the disc of convergence and for random entire functions.
+Most of these rest on one formula, due to Edelman and Kostlan. Let the coefficient vector of
+`a₀ φ₀ + ⋯ + aₙ φₙ` be centred Gaussian with covariance `S`, let `q` be the quadratic form of `S`,
+let the `φᵢ` be of class `C²` on an open set `U`, and put `v = (φ₀, …, φₙ)`. If the Gram expression
+`q(v, v) q(v′, v′) − q(v, v′)²` is positive on `U`, the zeros in `U` of this random function have
+intensity `π⁻¹ (q(v, v) q(v′, v′) − q(v, v′)²)^{1/2} / q(v, v)`. When `S` is positive definite, this
+is `1/π` times the speed of the curve `v/|v|` on the unit sphere of the inner product `q`. For
+systems with independent coefficient rows, each with covariance `S`, the functions again `C²` on
+`U`, `q(v, v) > 0` and the pulled-back Fubini–Study metric positive definite on `U`, the intensity
+of the common zeros in `U` is a multiple of the volume density of that metric. The roadmap proves
+these two formulas, then derives Kac's formula, its logarithmic asymptotics, Kostlan's `√n`, the
+Shub–Smale count, the constant density of random trigonometric sums, and the zero densities of
+Gaussian power series with independent coefficients, on the disc of convergence and for random
+entire functions.
 
 The roadmap is the first consumer of the Gaussian Kac–Rice formula of
 GaussianFieldsSupremaAndExcursions, which supplies the expected number of points at a given level
@@ -137,6 +139,9 @@ cover `U`, each of finite measure since the intensity is continuous on it; Mathl
 - One function `φ₀ = 1` (`ι` a singleton, `S = 1`): `zeroGram = 0` everywhere, so the theorem
   does not apply, and indeed a nonzero constant has no zeros while the zero constant, of
   probability `0`, has uncountably many.
+- One function `φ₀(t) = t` (`S = 1`): `zeroGram = t² · 1 − t² = 0` everywhere, so the theorem
+  does not apply, and the formula would be false: `a₀ t` vanishes at `0` for every `a₀`, so the
+  mean count in `B = {0}` is `1`, while `zeroIntensity` is `0` and integrates to `0` over `B`.
 - The random cosine `a₀ cos t + a₁ sin t` with `S = 1`: `q(v, v) = 1`, `q(v, w) = 0`,
   `q(w, w) = 1`, so the intensity is `1/π` and `[0, 2π)` carries `2` zeros on average, which is
   exact: `R cos(t − θ)` has two zeros in every period.
@@ -158,9 +163,10 @@ cover `U`, each of finite measure since the intensity is continuous on it; Mathl
   `G = fubiniStudyPullback S φ t` be positive definite at every `t ∈ U`. Then for every Borel
   `B ⊆ U` the mean number of common zeros in `B` of the `m` functions
   `t ↦ ∑ k, A i k φ k t` is `∫_B π^{−(m+1)/2} Γ((m+1)/2) (det G)^{1/2}` (Edelman–Kostlan,
-  Theorem 7.1, p. 27, proved there by integral geometry).
+  Theorem 7.1, p. 27, proved there by integral geometry). The definition of `G` uses the
+  coordinate derivative `coordDeriv` of GaussianFieldsSupremaAndExcursions §6.3.
 
-*Needs:* GaussianFieldsSupremaAndExcursions §5.4.
+*Needs:* GaussianFieldsSupremaAndExcursions §§5.4, 6.3.
 
 Route. For `m = 0` the space is a point of volume `1` and both sides equal `1` if the point is in
 `B` and `0` otherwise, since `π^{−1/2} Γ(1/2) = 1` (Mathlib's `Real.Gamma_one_half_eq`). For
@@ -203,9 +209,10 @@ Kostlan and Shub–Smale are Layers 2 and 3.
 
 ### Dependencies
 
-GaussianFieldsSupremaAndExcursions §5.4; Mathlib's `multivariateGaussian`, `HasGaussianLaw`,
-`IndepFun`, smooth cutoffs and `Measure.ext_of_generateFrom_of_iUnion`; Tau Ceti's Gaussian
-regression residual and Wishart determinant moments.
+§1.1 uses GaussianFieldsSupremaAndExcursions §5.4, and §1.2 uses GaussianFieldsSupremaAndExcursions
+§§5.4, 6.3. Both use Mathlib's `multivariateGaussian`, `HasGaussianLaw`, `IndepFun`, smooth cutoffs
+and `Measure.ext_of_generateFrom_of_iUnion`, and Tau Ceti's Gaussian regression residual; §1.2 also
+uses Tau Ceti's Wishart determinant moments.
 
 ## Layer 2: Kac polynomials
 
@@ -228,19 +235,21 @@ and `0`) and then `w = 0`, while the second entry of `w` is `1`. The identity
 `zeroGram/q(v, v)² = 1/(1 − t²)² − (n + 1)² t^{2n}/(1 − t^{2n+2})²` for
 `t ≠ ±1` is an identity of rational functions: `q(v, v) = (1 − t^{2n+2})/(1 − t²)`, and the
 right side is `∂²/∂x∂y log q(v(x), v(y))` at `x = y = t` (Edelman–Kostlan, (3), p. 7). This gives
-the first conjunct, the points `±1` being null. The intensity satisfies `ρ(−t) = ρ(t)` and
-`ρ(1/t) = t² ρ(t)`, so the substitutions `t ↦ −t` and `t ↦ 1/t` carry `(0, 1)` onto the other
-three intervals with equal integrals; `{−1, 0, 1}` is null, which gives the second and third
-conjuncts. The integral over `[0, 1]` is finite because `ρ` extends continuously to `t = 1`, where
-`π² ρ(t)² → n (n + 2)/12`.
+the first conjunct, the points `±1` being null. The intensity satisfies `ρ(−t) = ρ(t)` and, for
+`t ≠ 0`, `ρ(1/t) = t² ρ(t)`, so the substitutions `t ↦ −t` and `t ↦ 1/t` carry `(0, 1)` onto
+the other three intervals with equal integrals; `{−1, 0, 1}` is null, which gives the second
+and third conjuncts. The integral over `[0, 1]` is finite because `ρ` extends continuously to
+`t = 1`, where `π² ρ(t)² → n (n + 2)/12`.
 
 **Checks.**
 
-- `n = 1`: `kacIntensity 1 t = 1/(π (1 + t²))`, the random line of 1.1, and the mean is `1`.
+- `n = 1`: `kacIntensity 1 t = 1/(π (1 + t²))` for `t ≠ ±1`, the random line of 1.1, and the
+  mean is `1`; at `t = ±1` both denominators vanish and `kacIntensity 1 t = 0`, a null set.
 - `n = 2, 3, 5`: means `1.2970235741…`, `1.4927597074…`, `1.7595972118…`, each split into four
   equal quarters (recomputed by quadrature on the four intervals).
 - The identity of the route, recomputed symbolically from the definitions for `n = 1, …, 6`,
-  together with the symmetries `ρ(−t) = ρ(t)` and `ρ(1/t) = t² ρ(t)`.
+  together with the symmetries `ρ(−t) = ρ(t)` and, for `t ≠ 0`, `ρ(1/t) = t² ρ(t)`; at `t = 0`
+  the second fails for `n ≥ 1`, since `ρ(1/0) = ρ(0) = 1/π`.
 
 ### 2.2 The logarithmic asymptotics
 
@@ -474,18 +483,26 @@ moments `∑_{k ≥ N} c k t^{2k} → 0`, which gives the covariance.
 
 *Needs:* §§5.1–5.2; GaussianFieldsSupremaAndExcursions §5.4.
 
-Route. As in 1.1, with the supplier's formula on closed intervals `T ⊂ (−1, 1)` and then on Borel
-sets, for the field `f t = χ(t) F(t)`, where `F` is the sum of 5.2 on the measurable event
-`∑ |a k| rⱼᵏ < ∞` for all `j` of its route, of probability `1`, and `0` off it, and `χ` a smooth
-cutoff supported in `(−r, r)` with `r < 1` and equal to
-`1` near `T`. `F` is analytic on `(−1, 1)` with the termwise derivative (Mathlib's
-`HasFPowerSeriesOnBall`), so the paths of `f` are `C¹`. The pair `(F, F′)` is a Gaussian process:
-the partial sums of both series are jointly Gaussian and converge almost surely, and 5.1 applies
-to the process indexed by two copies of `(−1, 1)`. The covariance kernel is `K(s, t) = 1/(1 − s t)`;
-with `q = K(t, t) = 1/(1 − t²)` the Gram expression `∂ₛ∂ₜK · K − (∂ₛK)²` at `s = t` is
-`1/(1 − t²)⁴ > 0`, which gives the nondegeneracy, the regression and the intensity
-`1/(π (1 − t²))` exactly as in 1.1. The interval formula is the integral of `1/(π (1 − t²))`,
-`(2π)⁻¹ log((1 + t)/(1 − t))` between `x` and `y`.
+Route. The coefficients are only almost everywhere measurable, and the event on which the series
+converges need not be measurable for them. So first replace every `a k` by a measurable version
+`a' k` (`AEMeasurable.mk`, as in 1.1). The `a' k` have the same laws and are again independent, and
+since there are countably many `k`, almost surely `a' k ω = a k ω` for all `k` at once
+(`MeasureTheory.ae_all_iff`); so the zero sets agree almost surely and the mean counts are equal.
+Fix radii `rⱼ ↑ 1`. The event `E` that `∑ |a' k| rⱼᵏ < ∞` for every `j` is measurable: it is a
+countable intersection of the sets where an `ℝ≥0∞`-valued series of measurable functions is finite
+(`Measurable.tsum`). It has probability `1` by 5.2 applied to the `a' k`, since a power
+series that converges on `(−1, 1)` converges absolutely at each `rⱼ`. Let `F` be the sum of
+`∑ a' k tᵏ` on `E` and `0` off `E`; it agrees almost surely with the series of the `a k` at every
+`|t| < 1` at once. Then argue as in 1.1, with the supplier's formula on closed intervals
+`T ⊂ (−1, 1)` and then on Borel sets, for the field `f t = χ(t) F(t)`, with `χ` a smooth cutoff
+supported in `(−r, r)` with `r < 1` and equal to `1` near `T`. `F` is analytic on `(−1, 1)` with the
+termwise derivative (Mathlib's `HasFPowerSeriesOnBall`), so the paths of `f` are `C¹`. The pair
+`(F, F′)` is a Gaussian process: the partial sums of both series are jointly Gaussian and converge
+almost surely, and 5.1 applies to the process indexed by two copies of `(−1, 1)`. The covariance
+kernel is `K(s, t) = 1/(1 − s t)`; with `q = K(t, t) = 1/(1 − t²)` the Gram expression
+`∂ₛ∂ₜK · K − (∂ₛK)²` at `s = t` is `1/(1 − t²)⁴ > 0`, which gives the nondegeneracy, the regression
+and the intensity `1/(π (1 − t²))` exactly as in 1.1. The interval formula is the integral of
+`1/(π (1 − t²))`, `(2π)⁻¹ log((1 + t)/(1 − t))` between `x` and `y`.
 
 **Checks.**
 
@@ -501,7 +518,9 @@ with `q = K(t, t) = 1/(1 − t²)` the Gram expression `∂ₛ∂ₜK · K − (
 
 *Needs:* §§5.1–5.2; GaussianFieldsSupremaAndExcursions §5.4.
 
-Route. As in 5.3, with `R = ∞`, kernel `K(s, t) = e^{s t}`, `q = e^{t²}` and Gram expression
+Route. As in 5.3: measurable versions `a' k` of the coefficients first, the measurable event `E`
+of absolute convergence at radii `rⱼ ↑ ∞`, of probability `1` by 5.2, and `F` the sum on `E`
+extended by `0` off it; then `R = ∞`, kernel `K(s, t) = e^{s t}`, `q = e^{t²}` and Gram expression
 `e^{2t²}`, so the intensity is the constant `1/π`; the cutoff is supported in a bounded interval
 around `T`.
 
@@ -590,7 +609,9 @@ closure 5.1 or the power-series statements 5.2–5.4.
   `MeasureTheory.TendstoInDistribution.tendsto_charFun`,
   `MeasureTheory.isTightMeasureSet_of_tendsto_charFun`, `aemeasurable_of_tendsto_metrizable_ae'`:
   5.1.
-- `exists_contDiff_support_eq_eq_one_iff` (cutoffs), `AEMeasurable.mk`,
+- `AEMeasurable.mk`, `MeasureTheory.ae_all_iff` and `Measurable.tsum`: measurable
+  versions of the coefficients in 1.1, 5.3 and 5.4.
+- `exists_contDiff_support_eq_eq_one_iff` (cutoffs),
   `PiLp.volume_preserving_toLp`, `MeasureTheory.volume_preserving_funUnique`,
   `MeasureTheory.lintegral_tsum`, `Nat.multinomial`,
   `MeasureTheory.Measure.ext_of_generateFrom_of_iUnion`, `MeasureTheory.setLIntegral_const`,
