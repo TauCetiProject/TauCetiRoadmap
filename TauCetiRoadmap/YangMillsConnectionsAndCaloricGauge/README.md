@@ -198,6 +198,8 @@ inner product on `𝔤` (OhTataru-YMHF line 92–102; OhTataru-TopClass line 121
 `TauCeti.Lie.nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed`; LieGroups
 Layers 1, 5A.
 
+*In Tau Ceti:* `TauCeti.CompactMatrixStructureGroup` (the triple, for a finite index type in place of `Fin N`, with `𝔤` the Lie algebra `ClosedSubgroup.matrixLieAlgebra` of the Conventions); `ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace`, `ClosedSubgroup.matrixTangentSpace_eq_map_mulRight` (the first bullet); `TauCeti.CompactMatrixStructureGroup.innerForm_matrixAdjointRepresentation`, `TauCeti.CompactMatrixStructureGroup.innerForm_lie_left`, `TauCeti.CompactMatrixStructureGroup.Ad` (the second); `TauCeti.CompactMatrixStructureGroup.ofTraceForm` (the third); `TauCeti.CompactMatrixStructureGroup.restrict`, `TauCeti.CompactMatrixStructureGroup.blockProd` (the fourth).
+
 ### 1.2 The nearest-point retraction onto `G`
 
 `G` is a compact embedded submanifold of the real inner product space of `N × N` complex matrices
@@ -268,6 +270,8 @@ The last Leibniz rule corrects OhTataru-TopClass Lemma 3.4(3), line 1130, which 
   SmoothBundlesConnections B4.2.
 
 *Needs:* SmoothBundlesConnections B3.1, B4.1, B4.2; 1.1.
+
+*In Tau Ceti:* `TauCeti.gaugeAction`, `TauCeti.connectionCurvature`, `TauCeti.connectionCovariantDerivative`, `TauCeti.rightMaurerCartan` (pointwise, for one-forms with values in a normed algebra); `TauCeti.gaugeAction_mem_matrixLieAlgebra`, `TauCeti.gaugeAction_one`, `TauCeti.gaugeAction_gaugeAction` (the first bullet); `TauCeti.connectionCurvature_gaugeAction`, `TauCeti.connectionCovariantDerivative_gaugeAction` (the second); `TauCeti.connectionCovariantDerivative_sub_connectionCovariantDerivative_swap`, `TauCeti.connectionCurvature_bianchi` (the third); `TauCeti.rightMaurerCartan_mul`, `TauCeti.rightMaurerCartan_ringInverse`, `TauCeti.fderiv_mul_mul_ringInverse_apply` (the fourth).
 
 ### 1.4 Invariant forms, transgression and Cartan forms
 
