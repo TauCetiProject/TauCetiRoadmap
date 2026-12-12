@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"CompletedCohomologyPartII","to_sha":"e84b508324fd0391cea732ce74fb4c3d597edc83","ts":"2026-12-09T12:27:14Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer F","remaining":"integral and Schikhof duality, compact tensors and continuous derived functors, relative transfer, locally analytic vectors, leading-rank estimates","state":"untouched"},{"id":"Layer 0","remaining":"reductive specialization and SR.0 link in 0.1; coherent support tower, tame coherence, non-neat model, test towers, Betti and trace comparisons","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"eefa12bbea27c2295f5ab7ccef365f60356d5a2760e4daa789fefbe902b3e166","roadmap":"CompletedCohomologyPartII","to_sha":"e84b508324fd0391cea732ce74fb4c3d597edc83"}-->
+# Status: CompletedCohomologyPartII
+
+This file documents the status of the CompletedCohomologyPartII roadmap up until `e84b508` (2026-12-09T12:27:14Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The generic part of the level index (§0.1) is now essentially in place for abstract topological groups. It includes the cofinality criterion and the open-uniform pro-p normal basis. Layer 0 is still partial: §0.1 has not been specialized to the reductive group, and §§0.2–0.7 are untouched. No other layer has begun, and none of the headline theorems (the finite free Iwasawa model, finiteness and torsion, Hochschild–Serre descent, the completed Hecke algebra) has started.
+
+### Named results
+
+- **The cofinality criterion for levels**: in a locally profinite group, a monotone codirected family of compact open subgroups is initial among all compact open subgroups exactly when it is a neighbourhood basis of the identity ([`TauCeti.CompactOpenSubgroup.initial_functor_iff`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/CompactOpenSubgroup.html#TauCeti.CompactOpenSubgroup.initial_functor_iff)).
+- **Levels below K₀ suffice**: the compact open subgroups inside a fixed K₀ form an initial subcategory, so a tower over K₀ computes the same colimit as the full level index ([`TauCeti.CompactOpenSubgroup.initial_functor_coe_Iic`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/CompactOpenSubgroup.html#TauCeti.CompactOpenSubgroup.initial_functor_coe_Iic)).
+- **The uniform normal basis below a p-adic analytic level**: a compact open K₀ that is a compact p-adic analytic group of dimension d contains a descending neighbourhood basis of uniform compact open subgroups U_r. Each U_r is normalized by K₀ and has index [K₀ : U_r] = [K₀ : U_0]·p^{dr}, which is the pro-p basis that the finite deck quotients K₀/U_r of Layer 4 need ([`TauCeti.CompactOpenSubgroup.exists_hasAntitoneBasis_isUniform_conj_smul_eq`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/PAdicAnalytic/CompactOpenSubgroup.html#TauCeti.CompactOpenSubgroup.exists_hasAntitoneBasis_isUniform_conj_smul_eq)).
+- **Finality of the lower p-series levels**: for a pro-p, topologically finitely generated compact open U, the levels of its lower p-series are initial among all compact open subgroups ([`TauCeti.CompactOpenSubgroup.initial_functor_pLowerCentralSeries`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ProP/CompactOpenSubgroup.html#TauCeti.CompactOpenSubgroup.initial_functor_pLowerCentralSeries)). For uniform U these levels are the power subgroups U^{p^k}, of index p^{dk} ([`TauCeti.CompactOpenSubgroup.toSubgroup_pLowerCentralSeries_eq_map_closedPowerSubgroup`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ProP/CompactOpenSubgroup.html#TauCeti.CompactOpenSubgroup.toSubgroup_pLowerCentralSeries_eq_map_closedPowerSubgroup)).
+
+### Notable definitions and infrastructure
+
+- **Compact open subgroups as levels**: these form a meet-semilattice under intersection, with an additive version. Every colimit over p-levels is indexed by this poset ([`TauCeti.CompactOpenSubgroup`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/CompactOpenSubgroup.html#TauCeti.CompactOpenSubgroup)). The supplied material does not say whether it is the compact-open carrier of SmoothRepresentationsOfLocalGroups SR.0.
+- **Transport of levels by automorphisms**: continuous automorphisms act on levels by taking images. This gives conjugation reindexing with its composition law, separate from the refinement arrows, as §0.1 requires ([`TauCeti.ContinuousAut.instMulActionCompactOpenSubgroup`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/ContinuousAut/CompactOpenSubgroup.html#TauCeti.ContinuousAut.instMulActionCompactOpenSubgroup)).
+- **Lower p-series levels**: the lower p-series of a compact open U, viewed as a descending sequence of compact open subgroups of the ambient group. Each level is normalized by everything that normalizes U, which lets the uniform basis be chosen normal in K₀ ([`TauCeti.CompactOpenSubgroup.pLowerCentralSeries`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Group/Profinite/ProP/CompactOpenSubgroup.html#TauCeti.CompactOpenSubgroup.pLowerCentralSeries)).
+
+### Roadmap coverage
+
+Layer 0 is partial, and everything so far is in §0.1. Several §0.1 items hold for general topological groups: common refinement by intersection, transport by conjugation with its composition law, finality of a normal basis, and the normal pro-p basis taken from an open uniform subgroup. Two §0.1 items have not landed: the specialization to the local points of the reductive group, and the forgetful link to the SR.0 carrier. The supplied material does not say how the p = 2 powerful convention is built into uniformity. §§0.2–0.7 are untouched: the coherent support diagram, tame coherence, the non-neat model, the test towers, and the Betti and trace comparisons. Layer F and Layers 1–8 are untouched.
+
+## The frontier
+
+- **The arithmetic level index (§0.1)**: instantiate the index at the compact opens of ∏_{v∣p} G(F_v). Conjugation must remain a reindexing transport, and same-lattice actions must be restricted to H_int. The forgetful map to the SR.0 carrier is also still missing.
+- **The coherent arithmetic tower (§0.2)**: assemble the ordinary, compact-support and boundary complexes into one diagram with pullback, reduction and the support triangle. This needs the finite-level models of ArithmeticLocallySymmetricSpaces.
+- **Fixed-exponent colimits (§1.1)**: finality along a uniform normal basis is now available for computing these colimits, but the cohomology of an actual tower still waits on §0.2.
+- **Layer F foundations**: integral compact–discrete and Schikhof duality (F.1) and relative transfer on finite CW pairs (F.3) use no arithmetic tower, so they could proceed in parallel. They need PadicLocalLanglandsForGL2Qp §§0.1 and 0.3 and AlgebraicTopology §5.3.
+- **Finite deck quotients for Layer 4**: the uniform basis U_r yields the finite groups K₀/U_r. The finite free chain model over O[[K₀]] (4.1–4.4) still needs an actual regular tower of a finite CW pair with faithful deck action.

@@ -136,14 +136,14 @@ theorem thetaSeries_slash_of_mem_Gamma0 {E : Type*} [NormedAddCommGroup E]
 
 /-- **The theta series as a modular form with character** (Layer 7.4). For an even full lattice
 `L` of rank `2k` and level `N`, `Θ_L` is the underlying function of a modular form of weight `k`
-on `Γ₁(N)` lying in the nebentypus space `M_k(Γ₁(N), χ_L)`, Tau Ceti's `modFormCharSpace` at the
+on `Γ₁(N)` lying in the nebentypus space `M_k(Γ₁(N), χ_L)`, Tau Ceti's `TauCeti.modFormCharSpace` at the
 unit-homomorphism face of `χ_L` (Ebeling, Chapter 3; Miyake, §4.9). -/
 theorem exists_modularForm_coe_eq_thetaSeries {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {L : Submodule ℤ E} [DiscreteTopology L]
     [IsZLattice ℝ L] (hL : ZLattice.IsEven L) {k : ℕ} (hk : finrank ℝ E = 2 * k) :
     ∃ F : ModularForm
         ((CongruenceSubgroup.Gamma1 (level L)).map (Matrix.SpecialLinearGroup.mapGL ℝ)) k,
-      ⇑F = thetaSeries L ∧ F ∈ modFormCharSpace (k : ℤ) (nebentypus hL hk).toUnitHom :=
+      ⇑F = thetaSeries L ∧ F ∈ TauCeti.modFormCharSpace (k : ℤ) (nebentypus hL hk).toUnitHom :=
   sorry
 
 /-- **The coset theta series on `Γ(N)`** (Layer 7.5). For an even full lattice `L` of rank `2k`

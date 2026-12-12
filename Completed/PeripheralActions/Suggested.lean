@@ -1,7 +1,7 @@
 import Mathlib
 import Completed.ProfiniteArithmetic.Suggested
 import TauCeti.Topology.Algebra.Group.Profinite.Free.ProP
-import TauCeti.Topology.Algebra.Group.Generation
+import TauCeti.Topology.Algebra.Group.Generation.Basic
 import TauCetiRoadmap.BelyiMaps.Suggested
 import TauCeti.NumberTheory.Padics.PrincipalUnits
 
@@ -252,7 +252,7 @@ theorem isClosed_peripheralGraph (hF : TauCeti.IsProP p F) (e : F ≃ₜ* TauCet
       (continuous_const.prodMk (Units.continuous_val.comp continuous_snd))
   have heval : Continuous fun q : ContinuousAut F × ℤ_[p]ˣ => q.1 (peripheralTuple (basis p e) i) :=
     (TauCeti.ContinuousAut.continuous_eval hfg).comp (continuous_fst.prodMk continuous_const)
-  exact (TauCeti.isClosed_isConj_pair F).preimage (hpow.prodMk heval)
+  exact (TauCeti.isClosed_isConj_prod (G := F)).preimage (hpow.prodMk heval)
 
 /-- **Layer 3.2.** The peripheral automorphisms form a closed subgroup for the congruence
 topology of ProfiniteArithmetic: the projection of the closed graph along the compact factor

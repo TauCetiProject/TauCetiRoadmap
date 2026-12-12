@@ -44,8 +44,8 @@ Kummer function, the Gamma residues and Barnes kernel bounds that the Mellin–B
 representations need, and the Gamma product formula DLMF 5.8.3.
 
 Suggested home: `TauCeti/Analysis/SpecialFunctions/ParabolicCylinder/`, beside Tau Ceti's
-`TauCeti/Analysis/SpecialFunctions/Erf.lean` and `TauCeti/Analysis/SpecialFunctions/Hermite/`.
-Layer 1 extends Tau Ceti's `TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean`,
+`TauCeti/Analysis/SpecialFunctions/Erf/Basic.lean` and `TauCeti/Analysis/SpecialFunctions/Hermite/`.
+Layer 1 extends Tau Ceti's `TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean`,
 and the Gamma targets of 6.6 belong in `TauCeti/Analysis/SpecialFunctions/Gamma/`.
 
 ## How to read the build
@@ -1349,9 +1349,9 @@ the residues of Gamma and of the Barnes kernels with this API; it defines no new
 ### From Tau Ceti
 
 - **Regularized hypergeometric series.** Tau Ceti's
-  [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean)
+  [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean)
   supplies the `HasSum` statement whenever `a.card ≤ b.card`, including the singleton case of 1.1.
-- **Gamma.** `TauCeti/Analysis/SpecialFunctions/Gamma.lean` provides `Real.continuous_inv_Gamma`,
+- **Gamma.** `TauCeti/Analysis/SpecialFunctions/Gamma/Basic.lean` provides `Real.continuous_inv_Gamma`,
   `Real.exists_abs_inv_Gamma_le` and `Real.Gamma_nat_add_half_eq_factorial`, for the series and
   special-value arguments.
 - **Hermite.** `Polynomial.derivative_hermite`, `Polynomial.hermite_add_two` and
@@ -1360,7 +1360,7 @@ the residues of Gamma and of the Barnes kernels with this API; it defines no new
   (`TauCeti/Analysis/SpecialFunctions/Hermite/`). Layer 5 relates them to `D_n` and changes nothing
   in them.
 - **Real error function.** `TauCeti.Real.erf`, `TauCeti.Real.erfc`, with derivatives, parity and
-  monotonicity (`TauCeti/Analysis/SpecialFunctions/Erf.lean`), consumed in Layer 5 and in 8.3. The
+  monotonicity (`TauCeti/Analysis/SpecialFunctions/Erf/Basic.lean`), consumed in Layer 5 and in 8.3. The
   complex error function is not built here: DLMF 12.7.5 is proved for real argument, and the
   complex form is stated through the repeated integral `Hh_n` of 5.3, which needs no error
   function.

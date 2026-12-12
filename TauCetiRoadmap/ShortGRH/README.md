@@ -34,6 +34,11 @@ Mathlib's `RiemannHypothesis`. The further forms and consequences that
 GeneralizedRiemannHypothesisFromWindowBounds draws from them stay there. Where a section of
 RiemannHypothesisForDirichletLFunctions or of a general roadmap of the library states a result that
 this route uses, the roadmaps of this family cite that section rather than state the result again.
+Where a roadmap has its own statement and proof of a result that a standard theorem also gives,
+because that theorem rests on a hypothesis that the family does not assume, because the
+identification of its objects with those of the route is made only in a layer titled *Comparison
+with the standard theory*, or because citing it would remove no step of the proof, a paragraph
+headed **In standard terms** names the standard theorem, without making it a prerequisite.
 Among the differences of set-up: the analytic reduction asks for an upper bound for one weighted
 sum over primes at all large values of its length, where the reduction of
 RiemannHypothesisForDirichletLFunctions asks for bounds on windows `[Y, Y^λ]`; and the bound is read
@@ -131,22 +136,23 @@ summed over all infinite places, appears in both bounds and cancels. Here
 
 The source forms are algebraic modular forms on the unitary group of a definite Hermitian space
 `X₀` of rank `k`, of large weight at the `a`-places. A Poincaré series carries them to forms on
-`U(Y₀)`, and the idempotent, after a translate by an element of `Ḡ`, to target forms. An iterated
-seesaw identity shows that the chain `Θ_ϑ` applied to the Poincaré series of a ramified source form
+`U(Y₀)`, and the idempotent, after a translate by an element of `Ḡ`, to target forms. The chain
+identity says that the chain `Θ_ϑ` applied to the image of a ramified source form under the
+Poincaré map (the orthogonal projection of a Poincaré series to the forms of principal level)
 is a nonzero constant, the same for all twists, times a composite lift: a finite combination of
 chains of `m` theta lifts between definite spaces `X₀, …, X_m`, restricted to a definite subspace
 `Y_m` of `X_m`. Through the theta kernels these chains are written with derivatives at the origin of
 theta functions of lattices with complex multiplication by `K`, whose sizes are bounded through
 `s_∞`. At a prime `p` that does not split in `K`, the composite lift is divisible, on a sublattice
-of integral source forms of controlled colength, by `p` to an exponent, the gain, less a controlled
-loss. The gain times `2 log p` is `m` times the part at `p` (the terms `n = p^e`) of
-`Σ_{τ ∈ Φ_a} s_fin(a, τ) + k·Σ_σ s_fin(κ(σ), σ)`: each lift contributes the prime sums at order `a`
-at the `a`-places and, `k` times, at order `κ(σ)` at every place `σ`. Multiplying by the inverse of
-the guaranteed divisibility, a rational number, keeps the forms integral and makes them shorter.
-Each lift is charged `s_∞(a)` for its derivative of order `a`, which exceeds the expected value
-`s_main` by about `a·log(κ̄·M·rd_E/2π)`: the constant `γ − Re (L′/L)(1, χ_K)` in `Ω` cancels against
-`c₁`, and the level `N`, a prime, is chosen so that `a·log N` compensates the excesses of the `m`
-lifts.
+of the integral source forms whose elementary divisors have controlled total valuation, by `p` to an
+exponent, the gain, less a controlled loss. The gain times `2 log p` is `m` times the part at `p`
+(the terms `n = p^e`) of `Σ_{τ ∈ Φ_a} s_fin(a, τ) + k·Σ_σ s_fin(κ(σ), σ)`: each lift contributes
+the prime sums at order `a` at the `a`-places and, `k` times, at order `κ(σ)` at every place `σ`.
+Multiplying by the inverse of the guaranteed divisibility, a rational number, keeps the forms
+integral and makes them shorter. Each lift is charged `s_∞(a)` for its derivative of order `a`,
+which exceeds the expected value `s_main` by about `a·log(κ̄·M·rd_E/2π)`: the constant
+`γ − Re (L′/L)(1, χ_K)` in `Ω` cancels against `c₁`, and the level `N`, a prime, is chosen so that
+`a·log N` compensates the excesses of the `m` lifts.
 
 Theorem A says that the source is spanned by integral forms whose normalised images have lifts of
 squared norm at most `exp(main − m·rem + f·a·(log b)⁴)` for every translate by an element of `Ḡ`
@@ -194,19 +200,26 @@ the zeros, from the functional equation, then places the zeros in the critical s
 
 ## Origin and method of each statement
 
-Every section of a roadmap of the family that states something to prove carries two labels under
-its heading and, after its statement, a `*Needs:*` line and a pointer to `[ShortProof]`.
+Every section of a roadmap of the family that states something to prove carries two labels under its
+heading and, after its statement, a `*Needs:*` line and a pointer to `[ShortProof]`; a section of a
+comparison layer (below) has a pointer only where `[ShortProof]` proves one of its statements.
 
-- `*Origin:*` says where the statement comes from, in one of five forms: `published:`, with the
+- `*Origin:*` says where the statement comes from, in one of these forms: `published:`, with the
   source; `adapted from` a published result, with the source or, where none is given, the published
   theory in words, and with what is changed; `particular to this proof:`, for a statement that
   `[ShortProof]` introduces; `this roadmap's own formulation:`, for a statement that is neither
-  published nor a statement of `[ShortProof]`; and `definitions and conventions`.
+  published nor a statement of `[ShortProof]`; `definitions and conventions`; and `a consequence of`
+  a theorem of another roadmap or of the literature, which it names, for a statement derived from
+  that theorem. Where the statements of a section have different origins, a form may be given for
+  some of them, after their letters (`(a) is a consequence of …`). In a comparison layer (below)
+  the `*Origin:*` may instead describe in words the comparison that the section states, after
+  `comparison of`, `comparison with` or `particular to this roadmap:`, or with no label.
 - `*Method of the formal proof:*` says in a few sentences how `[ShortProof]` proves the statement:
   the ideas of its route, not its Lean.
 - `*Needs:*` names the sections that the statement rests on: bare ids for sections of the same
   roadmap, `<Roadmap> §k.n` for a section of another roadmap of this family, of
-  RiemannHypothesisForDirichletLFunctions or of another area. An entry
+  RiemannHypothesisForDirichletLFunctions or of another area, and `Mathlib` or `Tau Ceti` followed
+  by the name of a declaration for a result of one of those libraries. An entry
   `ShortGRH background (<form>; [ShortProof] <file> (<declarations>))` names a published result
   that `[ShortProof]` proves among its background results (its folder `src/Lib`) and that no roadmap
   section states yet in the form used. The words before the semicolon give the form that the route
@@ -217,6 +230,42 @@ its heading and, after its statement, a `*Needs:*` line and a pointer to `[Short
 - The pointer, `[ShortProof], <file> (<declarations>)`, names where `[ShortProof]` proves the
   statement. A statement may be more general than the one `[ShortProof]` proves; it then says in a
   closing sentence which case `[ShortProof]` proves.
+
+A `*Proof route:*` paragraph after the method line derives a statement from earlier sections and
+from theorems of other roadmaps when the statement is a consequence of such a theorem; that
+derivation is the proof the roadmap asks for, and the method line records how `[ShortProof]` proves
+the statement. A section outside the comparison layer (below) may also state results that
+`[ShortProof]` does not prove, among them identifications of objects of the route with standard ones
+in the layers that introduce the objects (ThetaFunctionsAndUnitsOfCMLattices §1.4 (g),
+IntegralRepresentationsOfGeneralLinearGroups §2.1 (f)); its `*Origin:*` gives their form (after
+their letters, unless it is the form of the whole section), a `*Proof route:*` after the method line
+proves them, and the pointer names where `[ShortProof]` proves the other statements of the section.
+A paragraph headed **In standard terms** after a statement gives its result on the standard objects
+of the literature, or names a standard theorem that implies it; it creates no dependency. Every
+roadmap of the family except DeterminantsOfThetaLiftChains and PairsOfFramesAtOnePlace ends with a
+layer titled *Comparison with the standard theory*, which relates the objects of the route to the
+standard ones and states results of the roadmap on the standard objects. Its sections that state
+something carry `*Origin:*`, in place of the method line a paragraph that gives the proof
+(`*Proof route:*`; `*Route:*` or `*Method:*` in some roadmaps), and `*Needs:*`; a section has a
+pointer only where `[ShortProof]` proves one of its statements (SecondMomentsOfPoincareSeries §6.4).
+Where a roadmap makes a comparison in its earlier layers, or takes it from another roadmap, the
+section of this layer on that comparison may be an index
+(OneSidedPrimeSumBoundsAndAdmissibleData §7.3, CompositeThetaLiftsAndShortForms §6.1,
+AdelicUnitaryGroupsAndAlgebraicModularForms §§8.1, 8.4, SecondMomentsOfPoincareSeries §6.1,
+AbelianSchemesWithThetaStructuresAndTheirCohomology §10.5,
+IntegralRepresentationsOfGeneralLinearGroups §§7.1, 7.9): it states nothing of its own and gives no
+proof, but lists the statements, of earlier sections or of other roadmaps, and the paragraphs
+**In standard terms** that make the comparison. Such a section may carry an `*Origin:*` that
+describes the comparison, a `*Needs:*` line that names the statements it lists and a
+`*Proof route:*` that only names them. CompositeThetaLiftsAndShortForms §6.1 also restates,
+before its list, three statements that make its comparison, as (a), (b) and a reading on lengths,
+each with the section that proves it. The umbrella of the family leaves these layers out, except
+for a section that a section of an earlier layer needs, with what it needs in turn.
+CrystallineRepresentationsAndKisinModules identifies its objects with the standard ones in the
+sections that study them, and its comparison layer gathers these identifications under the numbers
+by which other roadmaps cite them; its §3.1 (a), which
+AbelianSchemesWithThetaStructuresAndTheirCohomology §9.7 needs, identifies the criterion for
+crystalline representations that the route uses with the standard one.
 
 ## A route, not a source of code
 
@@ -263,10 +312,10 @@ divisibility of derivatives of theta functions, the upper bound, the spanning th
 lower bound.
 
 - [**One-sided prime sum bounds and admissible data**](OneSidedPrimeSumBoundsAndAdmissibleData/README.md):
-  the one-sided criterion for a zero-free half-plane; colengths, heights and twisted lattices; the
-  admissible data (fields, places, sizes, level and twists) and their existence; the prime sums;
-  the statements of Theorems A and B (Theorem C is stated with its proof in
-  DeterminantsOfThetaLiftChains §6.3); the main inequality, the one-sided bound and the passage
+  the one-sided criterion for a zero-free half-plane; bounds for quotients of modules, heights and
+  twisted lattices; the admissible data (fields, places, sizes, level and twists) and their
+  existence; the prime sums; the statements of Theorems A and B (Theorem C is stated with its proof
+  in DeterminantsOfThetaLiftChains §6.3); the main inequality, the one-sided bound and the passage
   from it to the end theorems.
 - [**Divisibility of derivatives of theta functions of CM lattices**](DivisibilityOfThetaDerivatives/README.md):
   the field `E` and its characters; the formal group and the exponential factor of the theta
@@ -274,7 +323,7 @@ lower bound.
   which counts primes; the integral vacuum vector; and the sharpness of the bound.
 - [**Theta lift chains and the seesaw identity**](ThetaLiftChainsAndTheSeesawIdentity/README.md):
   the first half of the upper bound: theta kernels between definite spaces; the main objects of
-  the argument, source forms, target forms and chains of theta lifts; and the seesaw identity.
+  the argument, source forms, target forms and chains of theta lifts; and the chain identity.
 - [**Composite theta lifts and short forms**](CompositeThetaLiftsAndShortForms/README.md):
   the second half of the upper bound, Theorem A: elementary divisors of a Hecke operator, the
   divisibility of the composite lift at each prime, its size, and the short source forms.
@@ -318,18 +367,20 @@ library and from other roadmaps.
   form used.
 - [**Zero-free regions and primes in short windows**](ZeroFreeRegionsAndPrimesInShortWindows/README.md):
   the analytic number theory used: growth and zero-free region with a bound for the logarithmic
-  derivative, a Tauberian theorem with a rate, primes in a progression in a window uniformly in the
-  modulus, zero symmetry for all characters, the theta series of a character, zero density for
+  derivative and a Tauberian theorem with a rate (the route by which `[ShortProof]` proves the
+  prime number theorem for the remainders `R_q`), primes in a progression in a window uniformly in
+  the modulus, zero symmetry for all characters, the theta series of a character, zero density for
   quadratic twists and a prime twist without zeros in a box.
 - [**Theta functions and units of CM lattices**](ThetaFunctionsAndUnitsOfCMLattices/README.md):
-  complex multiplication as used: CM lattices and their classes, the sigma and theta functions of a
-  CM lattice, the Galois action on their Taylor coefficients, the formal group and its Lubin–Tate
-  property at every prime, duplication formulas, the Kronecker limit formula and the Chowla–Selberg
-  class mean, integrality and unit properties.
-- [**Roadmap: idelic reciprocity, cocycle counts and cyclotomic class groups**](IdelicReciprocityCountsAndCyclotomicClassGroups/README.md):
+  complex multiplication as used: CM lattices and their classes, the reduced theta function and the
+  theta function of a CM lattice, the Galois action on their Taylor coefficients, the formal group
+  and its Lubin–Tate property at every prime, duplication formulas, the Kronecker limit formula and
+  the Chowla–Selberg class mean, integrality and unit properties.
+- [**Roadmap: idelic reciprocity, Selmer groups at split primes and cyclotomic class groups**](IdelicReciprocityCountsAndCyclotomicClassGroups/README.md):
   what the route needs beyond the class field theory already in the library: the link between
-  places of a fixed algebraic closure and completions, the cocycle counts replacing duality and the
-  Greenberg–Wiles formula, Grunwald-type existence with the extra unit clause, Hecke characters and
+  places of a fixed algebraic closure and completions, Selmer groups with local conditions at split
+  primes, with their orders from the formula of Greenberg and Wiles and a vanishing criterion for
+  dual Selmer groups, Grunwald-type existence with the extra unit clause, Hecke characters and
   non-vanishing of their L-functions on the real line, ℓ-adic avatars and splitting characters of
   CM fields; and the cyclotomic inputs (Voronoi-type congruences, Kolyvagin-type bounds for class
   groups).
@@ -343,10 +394,10 @@ library and from other roadmaps.
   orbital integrals, the Flensted-Jensen-type functions, the local theta correspondence at real
   places in the form used.
 - [**Integral representations of general linear groups**](IntegralRepresentationsOfGeneralLinearGroups/README.md):
-  polynomial representations of GL(n) over rings (minor-product bases, Gram matrices over the
-  integers, duals, hook-number denominators), and GL(n) over finite and local fields (Iwahori-level
-  statements, Green's characters, Shintani descent in the form used, Hecke algebras over valuation
-  rings).
+  Weyl and dual Weyl modules of GL(n) over rings in the polynomial model (bases of products of
+  minors, Gram matrices over the integers, duals, hook-number denominators), and GL(n) over finite
+  and local fields (Iwahori-level statements, Green's characters, Shintani descent in the form used,
+  Satake's formula on exponents, chains of roots of the Hecke polynomial of a spherical vector).
 - [**Roadmap: Galois representations of unitary eigenforms**](GaloisRepresentationsOfUnitaryEigenforms/README.md):
   Galois representations attached to eigenforms on definite unitary groups as the route constructs
   and uses them: base change between unitary groups, attachment through characteristic polynomials
@@ -359,9 +410,10 @@ library and from other roadmaps.
 - [**p-adic comparison for the cohomology of functors on test rings**](PadicComparisonForFunctorCohomology/README.md):
   the p-adic comparison statements that the route proves for its own cohomology in place of the
   primitive, crystalline and Hodge–Tate comparison theorems.
-- [**Crystalline representations and Kisin modules**](CrystallineRepresentationsAndKisinModules/README.md):
-  the p-adic Hodge theory used: crystalline representations defined through B_max, period rings as
-  used, Kisin modules over Kummer charts and frames, the limit theorem for crystalline
+- [**Crystalline representations and Breuil–Kisin modules over Kummer charts**](CrystallineRepresentationsAndKisinModules/README.md):
+  the p-adic Hodge theory used: the crystalline predicate of PadicPeriodRings and its B_max
+  criterion, Mathlib's de Rham rings and the maximal period rings supplied by PadicPeriodRings,
+  Breuil–Kisin modules over Kummer charts and frames, the limit theorem for crystalline
   representations, Bloch–Kato-type local conditions, Hodge–Tate cocharacters.
 - [**Abelian schemes with theta structures and their cohomology**](AbelianSchemesWithThetaStructuresAndTheirCohomology/README.md):
   moduli of abelian varieties as used: abelian schemes and isogenies, line bundles and theta

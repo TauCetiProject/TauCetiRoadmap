@@ -2711,8 +2711,6 @@ lattice, bounded-norm theorem, reduction theory or successive-minimum interface.
 
 ### From TauCetiRoadmap.HeightsRationalPointsAndObstructions
 
-What HeightsRationalPointsAndObstructions must provide (gap:local-two-quotient):
-
 - §1.17 `card_quotient_two_padic`, with its real analogue: `#(A(F)/2A(F)) = |2|_F^(−g)·#A(F)[2]` for an abelian
   variety of dimension `g` over a finite extension `F` of `ℚ_p`, and `#A(ℝ)[2]/2^g` over `ℝ`.
   The nonarchimedean formula follows from Mattuck, Theorem 7, p.114: choose an open
