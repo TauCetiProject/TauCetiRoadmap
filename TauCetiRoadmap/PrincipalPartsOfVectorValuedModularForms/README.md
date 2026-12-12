@@ -633,6 +633,53 @@ basis in §2.2 then permits the elliptic determinant/local calculation of
 TrΛ=c(ρ,k); gauge-change indices finish the displayed formula. Do not use
 that formula to obtain the bijective exponent needed by its own calculation.
 
+**Independent coherent-bundle provider for finite kernel/cokernel.** 另一條
+條件式路線只供本節的有限維部分，不取代上述 injectivity／initial
+surjectivity／chosen-exponent construction。固定同一 actual W、retained
+basis／complex exponents λ 及 degree-zero-inclusive P_λ。額外建立
+X=P¹_ℂ 上 locally free coherent bundle E=E_(k,λ+1)，使 elliptic
+charts 恰好表達 actual ℍ holomorphy／weight-k／ρ law，在指定 cusp
+q-coordinate 的 λ-gauge 中，E 的 regular sections 恰好有 degrees≥1。
+需證 central compatibility、weight line、elliptic invariant descent、
+每 row 指定 integer lift 的 lattice modification，以及 same actual
+section／coefficient 的雙向字典。裸 CanonicalLogExtension 不供這個
+字典；GAGA 亦不把任何較大的 formal carrier 變成 actual W。
+
+對每個 N≥0 給相容的 complex-linear identification
+`H⁰(X,E((N+1)∞)) ≃ W_N`，其中 W_N 是 W 中全部 λ-gauge
+coefficients 在 n<−N 消失的 actual forms；給 coherent quotient
+`Q_N=E((N+1)∞)/E` 的 global sections 與同一 PP_N 的精確識別。
+PP_N 保留 degrees −N,…,0；N=0 仍有 d 個 constant-gauge
+coefficients。Finite coherent sequence 的 cohomology 片段為
+`0→H⁰(E)→H⁰(E((N+1)∞))→PP_N→H¹(E)`，中間 map 必須正是
+P_λ 的 restriction，不能只比 dimensions。Connecting maps δ_N
+與 N-inclusions 相容；每個 principal vector 有 finite support，
+遂定義 δ:PP→H¹(E)。Finite-N exactness 與每個 actual F 的
+complete Laurent lower cutoff 給 `ker δ=range P_λ`。因此
+`ker P_λ≃H⁰(E)`、`PP/range P_λ≃image δ ↪ H¹(E)`；獨立
+finite coherent H⁰/H¹ supplier 即給兩者有限維。
+
+Kernel bundle 是 λ+1 而非 λ，因 P_λ=0 消去所有 n≤0；
+不同 rows 的 arbitrary integer lifts 不是一個 scalar twist。只用
+finite-N sequences，不把 E(*∞) 冒稱 coherent，也不預設
+filtered-colimit cohomology 或 H¹(E(*∞))=0。δ 不自動 onto H¹(E)，
+故此路線不給指定 P_λ 的滿射、explicit index、chosen bijectivity、
+vector ℂ[J] basis 或 dual obstruction theorem；原 targets 與其
+proof ordering 完整保留。
+
+*Needs for this alternative:* 原 §1.1 actual carrier／gauge／完整 Laurent
+與 zero-vanishing/order adapters；FuchsianOrbifolds 的 normalized
+quotient／elliptic／cusp chart、既有 exact weight／central targets；
+ComplexComparisonPartII C5.6 的 log extension 及 C1.9 projective
+GAGA／cohomology comparison，加上獨立 finite proper coherent
+H⁰/H¹ theorem、actual prescribed-lattice／section／finite-jet 字典。
+這些幾何 exporter 仍是待供應的 roadmap 契約，非已證 native。
+其 DAG 是 geometric bundle／lattice／finite cohomology → exact
+finite section/PP sequence → finite ker/coker；不反用本 roadmap 的
+initial surjectivity、index 或 free basis。條件式人類 argument 明列
+於此，沒有新的 primary-source theorem 或 native proof 完成宣稱。
+
+
 *Needs:* §§1.1–1.2; finite-dimensional linear algebra; §2.1a's explicit high-cusp-decay injectivity,
 ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and
 Wronskian), and the source's elliptic local exponent calculation. The existence/local calculation obligations remain here.
