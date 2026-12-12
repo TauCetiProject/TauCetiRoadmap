@@ -1232,7 +1232,7 @@ domain, so `T ↦ Θ(1 ⊗ T)` is a u.c.p. projection of `B(H)` onto `π(A)'`; h
 `π(A)''` are injective (VonNeumannAlgebras V13a, V13b). Nonunital algebras are treated through the
 unitization. *Needs:* CStarAlgebras C4.1 (multiplicative domain), C5.1–C5.2, C6.1;
 VonNeumannAlgebras Layer 1, §V13a (Arveson, projection definition of injectivity), §V13b.SpatialNorm
-(inclusion functoriality), §V13b (commutant theorem).
+(inclusion functoriality), VonNeumannAlgebras §V13b (commutant theorem).
 
 API:
 
@@ -1694,8 +1694,8 @@ subgroup), with the direction from amenability in VonNeumannAlgebras V13b. Deduc
 `C*_r(F₂)` has no amenable trace (`TauCeti.not_amenable_freeGroup`) and admits no faithful
 amenable trace. *Needs:* §1.4, §3.3, §4.4, §5.2–§5.3; OperatorAlgebraDynamics D2 (reduced
 norm, expectation, nuclearity), D2.FreeGroups (canonical trace); VonNeumannAlgebras Layer 8 (`L(Γ)`
-and its canonical trace), §V8.RegularL2 (`C*_r(Γ)`, for the comparison); Tau Ceti `TauCeti.Amenable`,
-`TauCeti.Amenable.of_lpTop`, `TauCeti.not_amenable_freeGroup`,
+and its canonical trace), VonNeumannAlgebras §V8.RegularL2 (`C*_r(Γ)`, for the comparison); Tau Ceti
+`TauCeti.Amenable`, `TauCeti.Amenable.of_lpTop`, `TauCeti.not_amenable_freeGroup`,
 `TauCeti.CStarAction.CovariantRepresentation.regular` (the comparison); Mathlib `lp`, `lp.single`,
 `MeasureTheory.Measure.count`, `StarSubalgebra.isClosed_topologicalClosure`,
 `Subtype.starOrderedRing`, `FreeGroup`.
