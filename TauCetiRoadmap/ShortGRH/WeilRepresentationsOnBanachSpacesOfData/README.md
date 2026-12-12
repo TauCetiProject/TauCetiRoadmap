@@ -32,8 +32,8 @@ vectors of finite moments into the finite part are images of Schwartz–Bruhat f
 data the theta kernels and theta lifts of the route are standard ones (10.7, 10.9). The route works on the space of
 data: there the unitary group acts continuously with operator norms bounded by powers of the norm of the group
 element, the theta functional is a continuous linear form, and the moderate growth of theta kernels follows from these
-two facts alone; some of its steps use vectors of this space that are not shown to be images of Schwartz–Bruhat
-functions (Bochner integrals of a vector against a discrete-series coefficient).
+two facts alone; some of its steps use vectors of this space that are defined as limits in its norm (Bochner
+integrals of a vector against a discrete-series coefficient).
 
 The headline theorems are these.
 
@@ -57,7 +57,7 @@ gaps, the product of joint harmonics is an *edge*: with any finite datum it defi
 functions of the discrete-series type of one parameter to those of the type of the other, whose Petersson adjoint maps
 the second type back to the first; neither multiplicity one nor Howe duality is used.
 
-(5) *Seesaw, unfolding and periods* (7.4, 8.8, 8.9, 8.10). Proportionality of weighted sums of periods passes from
+(5) *Periods and unfolding* (7.4, 8.8, 8.9, 8.10). Proportionality of weighted sums of periods passes from
 lifts to transposed lifts; one step of the unfolding of a Bessel or Fourier–Jacobi period of a theta lift; Fourier
 coefficients of theta lifts along the centre of a unipotent radical as integrals over stabilisers; vanishing of all
 descents of a form forces the vanishing of its periods over complementary unitary groups.
@@ -82,7 +82,7 @@ uses one moment of the real datum only, and a datum with one finite moment need 
 function. (4) The lift by the product of joint harmonics with a datum of the finite part is a multiple of modulus one
 of a global theta lift of the conjugate form, and (4) states that it carries forms of the discrete-series type of one
 parameter to forms of the type of the other (10.9); it does not identify the automorphic representations in the lift,
-nor show that the lift is not zero. (5) The seesaw of 7.4 is a proportionality, with an undetermined constant, between
+nor show that the lift is not zero. (5) The proportionality of periods holds, with an undetermined constant, between
 periods for two families of kernels related by the matching condition of 7.4 (c); it is not the seesaw identity
 (MetaplecticAutomorphicForms §6.15), which is an equality for one kernel restricted to the two dual pairs of a seesaw,
 and neither statement is derived from the other here. (6) Read through Satake parameters (9.3, *In standard terms*),
@@ -94,8 +94,8 @@ its Weil operators. Layer 2 is the Fock model at the real places. Layer 3 builds
 CM field with Weil data, its theta functionals, its vacuum projections and the tame local Gauss sum. Layer 4 reads
 vectors as theta functions. Layer 5 is the mixed model along Witt decompositions and the invariance of the theta
 functional under rational points. Layer 6 is the Weil representation of a unitary dual pair and the laws of its theta
-kernels. Layer 7 is theta lifts between forms: joint harmonics, edges, arrows, the seesaw for periods and the lift
-between definite groups by jets. Layer 8 is graded spaces, Bessel groups, constant terms, unfolding and periods.
+kernels. Layer 7 is theta lifts between forms: joint harmonics, edges, arrows, the proportionality of periods and the
+lift between definite groups by jets. Layer 8 is graded spaces, Bessel groups, constant terms, unfolding and periods.
 Layer 9 is Hecke operators at split places and their transfer through theta lifts. Layer 10 compares the objects of the
 route with the standard theory: the Schrödinger and Fock models, Schwartz vectors, the theta distribution, the Weil
 representation of a unitary pair for its splitting characters, the mixed model and global theta lifts.
@@ -103,9 +103,11 @@ representation of a unitary pair for its splitting characters, the mixed model a
 ## Conventions and notation
 
 - *Labels.* Under each section heading, `*Origin:*` says where its statement comes from and `*Method of the formal
-  proof:*` how [ShortProof] proves it. [ShortProof] is the shorter formal proof of the family `ShortGRH`; the line
-  "[ShortProof], `path` (`declarations`)" at the end of a section names the file (under `src/`) and the declarations
-  where it proves the statement. The names of [ShortProof] occur only on that line.
+  proof:*` how [ShortProof] proves it. A statement that is a consequence of a theorem of another roadmap also has a
+  `*Proof route:*`, which derives it from that theorem (the comparisons of Layer 10 carry a `*Route:*`). [ShortProof]
+  is the shorter formal proof of the family `ShortGRH`; the line "[ShortProof], `path` (`declarations`)" at the end of
+  a section names the file (under `src/`) and the declarations where it proves the statement. The names of
+  [ShortProof] occur only on that line and in the sentences that say what [ShortProof] calls an object.
 - *The field.* `E` is a CM field with maximal totally real subfield `E⁺`, complex conjugation `y ↦ ȳ`, and a CM type
   `Φ`: for each infinite place `w` an embedding `τ_w : E → ℂ`. Its adele ring is `𝔸 = ℂ^Φ × 𝔸_f` (`E` is totally
   complex); `Ô ⊂ 𝔸_f` is the ring of integral finite adeles; conjugation acts on `𝔸` and on the finite places
@@ -521,6 +523,12 @@ Splitting characters exist under a condition on the roots of unity of `E`, and e
 `υ(ϖ_w) = −1` of Weil data (IdelicReciprocityCountsAndCyclotomicClassGroups §7.2 (a), (b)). No section of this
 roadmap uses either fact.
 
+**In standard terms.** A splitting character in the sense of the first item restricts to the quadratic character
+`η_{E/E⁺}` of `E/E⁺` on `𝔸_{E⁺}^×` (IdelicReciprocityCountsAndCyclotomicClassGroups §7.2 (b)): it is a splitting
+character for spaces of odd dimension in the sense of MetaplecticAutomorphicForms §3.3 at every place, unramified at
+every finite place and equal to `z ↦ z/|z|` at the places of `Φ`. Conversely, a unitary character of `𝔸^×/E^×` with
+these properties satisfies the two conditions of the first item, because `η_{E/E⁺}` is trivial on norms.
+
 *Needs:* AdelicUnitaryGroupsAndAlgebraicModularForms §2.1 (adeles, standard character, 5040 condition).
 
 [ShortProof], `Lib/Weil/Construction/WeilData` (`New.SplittingChar`, `New.WeilData`, `New.WeilData.scaleIdele`,
@@ -626,7 +634,18 @@ Let `E` carry Weil data and `V = (J, x)` be a hermitian space of signature `s` o
 The letter `𝒮` here names the space of data; in the literature `𝒮` or `S` names the Schwartz–Bruhat space of a
 Lagrangian, which 10.2 embeds in `𝒮(V)` as a dense subspace, proper when `n` is nonempty. The space `𝒮(V)` is a Banach
 space (1.2), its vectors are not assumed smooth or rapidly decreasing, and the later layers use vectors of it that are
-not shown to be images of Schwartz–Bruhat functions; the proofs of Layers 1–9 do not use the comparison of Layer 10.
+defined as limits in its norm (7.2); the proofs of Layers 1–9 do not use the comparison of Layer 10.
+The proof of 7.2 uses the norm of the space of data and not the Schwartz topology. It moves the lift through the vector
+`∫ e_λ(x)·ω_∞(x, 1)Φ dx`, an integral over the real points of the group against the discrete-series kernel `e_λ`. The
+integral converges in the Fock space, which is complete (1.2 (a)), because `‖ω_∞(x, 1)‖` is at most a multiple of one
+power `‖x‖^a` (2.4 (b)) and `e_λ(x)·‖x‖^a` is integrable; the lift passes through it because theta kernels are bounded
+by the norm of the datum (6.4 (a), (b)). The Schwartz–Bruhat space is a dense proper subspace of `𝒮(V)` (10.2 (a),
+(e)), hence not complete for this norm. In its own topology, which the moments `M_N` define at the real places
+(10.4 (a)), absolute convergence of the integral asks that `e_λ(x)·M_N(ω_∞(x, 1)Φ)` be integrable for every `N`; the
+bound of 2.3 (a) for this moment is a multiple of `‖x‖^{a+N}`, while `e_λ(x)·‖x‖^C` is integrable for `C` up to a
+bound fixed by the gap of `λ` (HolomorphicDiscreteSeriesOfUnitaryGroups §5.4 (c)). Clauses 3 and 4 of 7.2 are,
+moreover, conditions on every `f ∈ 𝒮(V)` and every theta kernel on `𝒮(V)` whose real points act on real insertions
+through `ω_∞`, not only on the data of the finite part.
 
 **In standard terms.** For a rational Lagrangian decomposition `𝒳 ⊕ 𝒴` of the symplectic `E⁺`-space `W_V` underlying
 `V` (10.1 (d)), the vacuum vector `φ_vac` of the Schrödinger model gives the map `ℐ_𝒳` of 10.2, under which
@@ -805,16 +824,33 @@ block-diagonal elements by 2.1 (d) and 3.2 (b).
 
 ### 3.9 The tame local Gauss sum
 
-*Origin:* adapted from Tate (1950), §2.5, the local Gauss sum of a character of a local field, with Lamprecht (1953)
-for primitive characters of finite rings and Kondo (1963) for the analogue on `GL_n` over finite fields: here over a
-finite product of non-archimedean local fields, for the modulus of the Gauss sum only, obtained from the Gauss sum of
-a character of the determinant over a finite ring.
+*Origin:* a consequence of the local Gauss sum of a ramified character of a local field (Tate (1950), §2.5), as
+AutomorphicLFunctionsAndLocalFactors §AL.1.3.4 states it, applied factor by factor: here over a finite product of
+non-archimedean local fields, for characters of conductor exponent one and for the modulus of the Gauss sum only.
+[ShortProof] obtains it from the Gauss sum of a character of the determinant over a finite ring, with Lamprecht
+(1953) for primitive characters of finite rings and Kondo (1963) for the analogue on `GL_n` over finite fields.
 
 *Method of the formal proof:* the integral over `O` is a finite sum over `R = O/ϖO` against the primitive additive
 character `ψ_R(x mod ϖ) = ψ(ϖ⁻¹x)` of `R`, that is, a Gauss sum `Σ_{u∈R} η(u)ψ_R(yu)` of `η` over the finite ring `R`.
 For primitive `η` and `ψ_R` this Gauss sum is `Γ·η⁻¹(y)` with `|Γ|² = #R` (the twisting rule and Fourier inversion on
 `R`: the case `n = 1` of the Gauss sum of a character of the determinant over `n × n` matrices over a finite ring), which
 gives the value at units, the vanishing at non-units and the modulus of the constant.
+
+*Proof route:* write `F = Π_i F_i`, so that `O = Π_i O_i`, `ϖ = (ϖ_i)` with `ϖ_i` a uniformiser of `F_i`,
+`R = Π_i k_i` with `k_i = O_i/ϖ_iO_i` of order `q_i`, and `dx` is the product of the Haar measures `dx_i` with
+`vol(O_i) = 1`. A character of `F` or of `F^×` is the product of its restrictions `ψ_i`, `χ_i` to the factors.
+Testing `{t : ψ(tO) = 1} = O` on `t` supported on one factor shows that every `ψ_i` is trivial on `O_i` and not on
+`ϖ_i⁻¹O_i`: its conductor exponent in AutomorphicLFunctionsAndLocalFactors §AL.1.3.4 is `ν = 0`. Then `1_{O_i}` is
+its own transform for `dx_i`, so `dx_i` is the self-dual measure of `ψ_i`. Likewise `η = Π_i η_i` with `η_i` a
+character of `k_i^×` extended by `0`, and testing primitivity on `a` supported on one factor shows that every `η_i` is
+nontrivial: `χ_i` is ramified of conductor exponent `c = 1`. §AL.1.3.4 is stated for every nontrivial additive
+character of conductor exponent `ν`, not only for the standard character of `F_i`. Let `ω_i` be the unitary character
+of `F_i^×` equal to `χ_i` on `O_i^×` (where `χ_i` has finite order) with `ω_i(ϖ_i) = 1`. The transform of
+`ω_i⁻¹1_{O_i^×}` in §AL.1.3.4, with `ν = 0` and `c = 1`, reads
+`∫_{O_i^×} ω_i⁻¹(x)·ψ_i(tx) dx_i = 𝔤(ω_i, ψ_i)·q_i^{−1/2}·ω_i(ϖ_it)` if `ϖ_it ∈ O_i^×`, and `= 0` otherwise,
+with `|𝔤(ω_i, ψ_i)| = 1`. The integrand of the statement is the product of these integrands (Fubini), and the
+statement involves `χ` only on `O^×`, where it is `Π_i ω_i`. So the statement holds with
+`γ = Π_i 𝔤(ω_i, ψ_i)·q_i^{−1/2}`, and `|γ|² = Π_i q_i^{−1} = 1/#R`.
 
 Let `F` be a finite product of non-archimedean local fields, `O` its ring of integers, `ϖ ∈ O` a product of
 uniformisers, `R = O/ϖO`, and `dx` the Haar measure with `vol(O) = 1`. Let `χ` be a character of `F^×` whose inverse
@@ -830,7 +866,7 @@ scalar Gauss sums of primitive Dirichlet characters modulo `N` and over finite f
 (`DirichletCharacter.IsPrimitive.norm_gaussSum`, Mathlib's `gaussSum_mulShift_of_isPrimitive`); missing are the local
 integral form and the finite rings `O/ϖO` in general.
 
-*Needs:* none.
+*Needs:* AutomorphicLFunctionsAndLocalFactors §AL.1.3.4 (the local Gauss sum and the transform of `ω⁻¹1_{O^×}`).
 
 [ShortProof], `Lib/Weil/TameGaussSum` (`New.TameLocalChar.norm_eq_one`, `New.TameLocalChar.isLocallyConstant_invOnUnits`,
 `New.Exchange.exists_local_gauss_sum`, `New.invOnUnits_mul`), `Lib/General/Analysis/FiniteFourier`
@@ -1660,8 +1696,9 @@ real insertions factor by 1.4 (a); named data read through `π` factor in the ad
 frame variable is evaluated by orthogonality of characters on `O`.
 
 Let `D` be adapted at the point `1` to `t`; let `c_D ≠ 0` be the constant of 5.5 (d) at `g = 1`, and `μ_D` the real
-mixed model of the adapted frame at the infinite places. Let `F` be a semilocal field (3.9), `A` a conjugation-free set
-of places and `π : 𝔸_f → F` a ring homomorphism *reading `A`*: `π(x) ∈ O` if and only if `e_Ax ∈ Ô`, and `π` is continuous
+mixed model of the adapted frame at the infinite places. Let `F` be a semilocal field, that is, a finite product of
+non-archimedean local fields, with `O` its ring of integers as in 3.9; let `A` be a conjugation-free set of places
+and `π : 𝔸_f → F` a ring homomorphism *reading `A`*: `π(x) ∈ O` if and only if `e_Ax ∈ Ô`, and `π` is continuous
 with a continuous additive section `σ` with `σ(π(x)) = e_Ax`. For a Fock vector `v` and a Schwartz–Bruhat function `Φ`
 on matrices over `F`, the *local datum* is `v ⊗ ((Φ ∘ π)·vac)`. An *integral frame* over `F` consists of matrices
 `K, I, L` and `K^∨, I^∨, L^∨` with `P = (K | I | L)` and `Q = (K^∨; I^∨; L^∨)` integral and `PQ = QP = 1`; its *standard
@@ -1866,8 +1903,8 @@ A *form of type `e`* on `G_s` is a bounded automorphic function `y` with `y ∗ 
 §§4.1 (d), 6.1 (a)).
 This layer proves that a product of joint harmonics is an *edge*: with every finite datum it lifts forms of one type
 to forms of the other, in both directions; the Petersson products of lifts by other polynomial vectors are multiples
-of those by the edge; lifts and descents are adjoint; proportionality of periods passes through a seesaw; and between
-definite groups the lift is a class sum whose kernel is the matrix of jets of a theta function.
+of those by the edge; lifts and descents are adjoint; proportionality of periods passes from lifts to transposed
+lifts; and between definite groups the lift is a class sum whose kernel is the matrix of jets of a theta function.
 
 ### 7.1 Products of minors are jointly highest vectors
 
@@ -1997,11 +2034,12 @@ theta kernel.
 `New.IsArrow.coe_formLift`, `New.IsArrow.formRep_formLift`, `New.IsArrow.formRep_formLift_of_eq_smul`,
 `New.IsArrow.integral_mul_formLift_swap`, `New.IsArrow.inner_formLift_adjoint`)
 
-### 7.4 Edge families and the seesaw for periods
+### 7.4 Edge families and the proportionality of periods
 
-*Origin:* adapted from Kudla (1984), the seesaw identity of global theta lifts (SeesawForThetaChains §6.3): here in a
-weak form made for the families of the route, in which the two kernels need not be equal and are compared only through
-the matching condition (ii) of (c).
+*Origin:* adapted from Kudla (1984), the seesaw identity of global theta lifts (MetaplecticAutomorphicForms §6.15; for
+totally definite spaces and an orthogonal sum with a line, SeesawForThetaChains §6.3): here in a weak form made for the
+families of the route, in which the two kernels need not be equal and are compared only through the matching condition
+(ii) of (c).
 
 *Method of the formal proof:* by Fubini (6.4 (d)) a period of a transposed lift is a period of a lift against the
 other kernel; the hypothesis replaces that kernel by the first one for matched polynomials, the real convolution of
@@ -2021,7 +2059,8 @@ edge from `k(d)` to `k′(d)` for the weights `γ`, `γ′`. Write `L_{i,Ψ}` fo
 - (b) For every polynomial `Q` there is `α`, independent of `i`, `S`, `T`, `𝔪`, `Ψ` and `y`, with
   `L(v_Q ⊗ Ψ̃·vac)y = (L_{i,Ψ}y) ∗ α`; and there is `κ` with
   `⟨z, conj L(v_Q ⊗ Ψ̃·vac)(conj y)⟩ = κ·⟨L^t_{i,Ψ}z, y⟩` for forms `y`, `z` of types `k(¬d)`, `k′(¬d)`.
-- (c) *Seesaw.* Let `S`, `T`, `S′`, `T′` be hermitian spaces, edge families for `S → T` (polynomial `Φ`) and for
+- (c) *Proportionality of periods.* Let `S`, `T`, `S′`, `T′` be hermitian spaces, edge families for `S → T`
+  (polynomial `Φ`) and for
   `T′ → S′` (polynomial `Φ′`), and for `o` in a set `J` and `i` in finite sets `W_o`: forms `y_{o,i}` of type `k(d)` on
   `S`, forms `f_{o,i}` of type `k′(¬d′)` on `S′`, moderate weights `N_{o,i}` from `S` to `T′`, functions `Ψ′_{o,i}` modulo
   `𝔪_o`, numbers `u_{o,i}`, `c_o`, and a real point `r` of `T′`. Suppose that the polynomials `p` that are *matched*
@@ -2032,7 +2071,8 @@ edge from `k(d)` to `k′(d)` for the weights `γ`, `γ′`. Write `L_{i,Ψ}` fo
   `Σ_{i∈W_o} u_{o,i}·⟨y_{o,i}, L^t_{T′→S′}(Ψ′_{o,i})f_{o,i}⟩_{N_{o,i}, r} = β·c_o` for every `o`.
 
 **In standard terms.** Through 10.4 (b) and 10.7 (e), the kernels `θ^{S,T}[Ψ, Q]` of (c) are multiples of modulus one
-of standard theta kernels and the lifts are global theta lifts. Here *seesaw* names the proportionality (c). In the
+of standard theta kernels and the lifts are global theta lifts. [ShortProof] calls (c) the seesaw of periods
+(`New.Exchange.seesaw_periods`). In the
 literature the seesaw identity (Kudla (1984); MetaplecticAutomorphicForms §6.15) is an equality: for one theta kernel
 of a seesaw pair, restricted to its two dual pairs, the pairing of the lift of a form with a second form equals the
 pairing of the first form with the lift of the second. (c) compares two families of kernels that need not be
@@ -2120,7 +2160,7 @@ integrals); HolomorphicDiscreteSeriesOfUnitaryGroups §8.2 (the block rule).
 
 ## Layer 8: Graded spaces, periods and constant terms
 
-The seesaw of the upper bound unfolds periods over Bessel and Fourier–Jacobi groups. A *graded space* is a hermitian
+The upper bound unfolds periods over Bessel and Fourier–Jacobi groups. A *graded space* is a hermitian
 space `X ⊕ (string)` with `X` orthonormal and a string of `s` vectors with antidiagonal Gram matrix; its Bessel group is
 the semidirect product of the unipotent group of the flag of grades with `U(X)`. This layer gives the lattices of
 finite points of graded spaces, the integrals over the Bessel group, the constant terms of data along maps of positive
@@ -2304,7 +2344,7 @@ with `u − 1` of degree `≥ 2` and `w(u − 1)` of degree `≥ 1` (from the gr
   whenever `D(p) ≤ max(grade(k), −1)`, and, for all `p`, `q` with `D(p) + grade(q) ≤ 0`, `w_{p,rev(k)} = 0` or `v_q = 0`
   (`rev` the reversal of the string, fixing `X` and exchanging `e_i` and `e_{s−1−i}`; `w† = J⁻¹w*J′`).
 
-*Needs:* 8.1; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient integrals, cocompact subgroups).
+*Needs:* 8.1; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient measures, cocompact subgroups).
 
 [ShortProof], `Lib/Weil/Periods/BesselIntegral` (`New.Grading.isCocompact_ratBessel`, `New.Grading.besselMeasure`,
 `New.Grading.isFiniteMeasure_besselMeasure`, `New.Grading.isMulRightInvariant_haar_besselGroup`,
@@ -2377,7 +2417,7 @@ matrix agrees with an explicit matrix on the columns of positive weight.
 `New.Grading.constTerm_mul`, `New.Grading.IsEquivariant.unipotent_mul_constTerm`, `New.Grading.constTermAtStringMap_rat_mul`,
 `New.Grading.continuous_unfoldStep`, `New.Grading.unfoldStep_rat_mul`, `New.Grading.isEquivariant_unfoldStep`)
 
-### 8.8 One step of the seesaw unfolding
+### 8.8 One step of the unfolding over a Bessel group
 
 *Origin:* adapted from Wang (2025), Theorem 4.5, and Furusawa and Morimoto (2025), §3, the unfolding of a unipotent
 period of a global theta lift (SeesawForThetaChains §6.2a): here one step of it, as the identities (a) and (b) below,
@@ -2401,7 +2441,7 @@ Let `Y` grade `V` by `(X, s, N)`, `Y′` grade `V′` by `(X′, s − 1, N)`, `
 SeesawForThetaChains §6.2a states an unfolding along the unipotent radical of a full isotropic flag against functions
 with two transformation conditions; the route needs the form above.
 
-*Needs:* 6.4, 8.1, 8.5–8.7; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient integrals).
+*Needs:* 6.4, 8.1, 8.5–8.7; AdelicUnitaryGroupsAndAlgebraicModularForms §1.1 (quotient measures).
 
 [ShortProof], `Lib/Weil/Periods/Unfolding` (`New.Grading.ratSubst`, `New.Grading.classTerm`,
 `New.Grading.integral_tsum_classTerm_eq_zero`, `New.Grading.tsum_integral_eq_of_not_survives`,
@@ -2431,7 +2471,7 @@ terms at `g` against `y` (6.12).
   on `Stab(x)(E)\G_V` and the coefficient at `ȷ·x*J_Vx` equals `∫_{Stab(x)(E)\G_V} θ_x(f; g, h)y(h) dh`.
 
 *Needs:* 5.1, 6.9, 6.12; HermitianFormsAndLattices §1.1 (b) (Witt extension); AdelicUnitaryGroupsAndAlgebraicModularForms
-§1.1 (quotient integrals).
+§1.1 (quotient measures).
 
 [ShortProof], `Lib/Weil/Periods/DescentVanishing` (`New.Space.ratStabilizer`, `New.Space.Splitting.centreCoeff_integral_eq_tsum`,
 `New.Space.Splitting.centreCoeff_eq_integral_ratStabilizer`, `New.Space.Splitting.centreCoeff_eq_integral_stabilizer`)
@@ -2611,6 +2651,31 @@ are the `ς_j⁻¹`, and read on `S^*` they are the `ς_j` again. So §3.21a (ii
 for the lift, read through `ι_w`: the contragredient and the passage from `S` to `S^*` cancel, and (c) has no inverse.
 9.3 obtains the relation for forms with a Hecke polynomial, from the operator identity (a), without irreducibility or
 multiplicity one.
+
+The operator identity (a) agrees with the split case of the unramified correspondence, ThetaKernelsForUnitaryDualPairs
+§3.21a (ii), (iii), and can be derived from it. By 5.4 (a) and 6.3 (a) with `A = {w}`, `f = Ψ₀·f` for the indicator
+`Ψ₀` of the matrices whose component at `w` is integral, and `ι_w(u)`, `ι_w(u′)` (`u ∈ GL_n(E_w)`, `u′ ∈ GL_m(E_w)`)
+act on `Ψ·f`, for `Ψ` Schwartz–Bruhat above `{w}`, through
+`Ψ ↦ a_n(det u′)·b_m(det u)⁻¹·|det u|^{m/2}·|det u′|^{−n/2}·Ψ(u′⁻¹xu)` on `S(M_{m×n}(E_w))`, the characters taken at
+the idele equal to the determinant at `w` and to `1` elsewhere; by 9.1 (b) and 9.2 (a) the Hecke operators of the two
+sides act on `Ψ₀·f` through this action, `T_{w̄,j}` by the inverse cosets at `w`. The transpose `φ(y) = Ψ(ᵗy)`
+carries this action at `(g, h) = (ᵗu⁻¹, u′)` to the action of the split case of §3.21a (its *Route*) for `V` of
+dimension `n` and `W` of dimension `d = m`, with `χ_V`, `χ_W` the components at `w` of `a_n`, `b_m` (unramified, and
+components of splitting characters because `a_n(x̄) = a_n(x)⁻¹` and `b_m(x̄) = b_m(x)⁻¹`), and carries `Ψ₀` to
+`φ₀ = 1_{M_{n×m}(O_w)}`. In that action the scalar is the two characters times a positive factor, a product of powers
+of the absolute values of the two determinants (ThetaKernelsForUnitaryDualPairs §4.4a, *Split places*), and the
+representation is unitary on `L²(M_{n×m}(E_w))`; these two facts fix the factor as `|det g|^{−m/2}·|det h|^{−n/2}`,
+which is the factor above (unitarity alone would allow a twist by a unitary power of `|det|`). Let `t_{r,j}` be the
+double coset `D_j` of `GL_r(E_w)`, acting on fixed vectors as the sum over its left cosets, and
+`𝒫_r(X) = Σ_j (−X)^j q^{j(j−1)/2}t_{r,j}`. By SmoothRepresentationsOfLocalGroups §SR.4.3,
+`Sat(𝒫_r(X))(z) = ∏_{i≤r}(1 − q^{(r−1)/2}z_iX)`, and `Sat(T^∨)(z) = Sat(T)(z⁻¹)`, since `t_{r,j}^∨` is the scalar coset
+of `ϖ_w⁻¹` times `t_{r,r−j}`. By §3.21a (ii), (iii), with `c = a_n(ϖ_w)/b_m(ϖ_w)` and the segment
+`(a_n(ϖ_w)q^{(k−1)/2−i})_{0≤i<k}`, the Satake transform of `ξ(𝒫_m(X))^∨` is
+`∏_{i≤n}(1 − q^{(m−1)/2}cz_iX)·∏_{0≤i<k}(1 − a_n(ϖ_w)q^{n/2+k−1−i}X) = Sat(𝒫_n(q^{k/2}cX))(z)·(αX; q)_k`, so
+`ω(1, 𝒫_m(X))φ₀ = (αX; q)_k·ω(𝒫_n(q^{k/2}cX), 1)φ₀`; replacing `X` by `X/α`, the exponents match those of (a)
+exactly, as `q^{k/2}c/α = q^k/β`. The prerequisites of §3.21a include MetaplecticAutomorphicForms §3.18, which that
+roadmap states conditionally on EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.3; (a) is proved here without
+them.
 
 *Needs:* 3.7, 5.4, 6.1–6.4, 7.3, 9.1, 9.2; ArithmeticStatisticsPartIV §3.2 (subspace count, `q`-binomial theorem).
 
@@ -3108,6 +3173,8 @@ duality of `ℤ`-lattices under projection and intersection (8.2), local determi
 - Witt's extension theorem for hermitian spaces over a field: HermitianFormsAndLattices §1.1 (b) (used in 8.9).
 - The identity `Σ_{U≤W} (−X)^{dim U}q^{dim U(dim U−1)/2} = ∏_{l<dim W}(1 − q^lX)` over the subspaces of a finite vector
   space, from the count of subspaces and Cauchy's `q`-binomial theorem: ArithmeticStatisticsPartIV §3.2 (used in 9.3).
+- The local Gauss sum of a ramified character of a non-archimedean local field and the transform of `ω⁻¹1_{O^×}`:
+  AutomorphicLFunctionsAndLocalFactors §AL.1.3.4 (used in 3.9).
 - From the other background roadmaps of this family, cited in the sections that use them:
   AdelicUnitaryGroupsAndAlgebraicModularForms §§1.1, 1.4, 2.1, 3.1–3.5, 3.9, 4.2, 4.4, 5.1, 5.4, 6.1 (adeles, hermitian
   spaces and their groups, heights and reduction, automorphic and algebraic forms);

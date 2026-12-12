@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Probability.StochasticOrder
+public import TauCeti.Probability.StochasticOrder.Basic
 public import TauCeti.Probability.Hazard
 public import TauCeti.Probability.Quantile.Map
 public import TauCeti.Analysis.Convex.LogConcave
@@ -23,7 +23,7 @@ not stated here.
 The conventions of the README are used throughout. Laws are probability measures on `ℝ` unless a
 statement says otherwise. The usual stochastic order `μ ≤st ν` is not a definition: it is written
 `∀ x, cdf ν x ≤ cdf μ x`, as in StandardDistributions §7.13 and Tau Ceti's
-`TauCeti/Probability/StochasticOrder.lean`. The other orders compare survival functions
+`TauCeti/Probability/StochasticOrder/Basic.lean`. The other orders compare survival functions
 `μ.real (Ioi x)`, distribution functions `μ.real (Iic x)`, masses of ordered pairs of sets,
 stop-loss integrals `∫ max (x - t) 0`, and lower quantiles `MeasureTheory.Measure.quantile`;
 orders that need a first moment carry `Integrable id` in their definition. The implementation
