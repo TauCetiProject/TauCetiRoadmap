@@ -1502,64 +1502,71 @@ finite-index kernel/image and strict-width dictionaries, exact discriminant
 clearing and existing actual gauge coefficients. Existing general Sturm and
 scalar carriers are consumed rather than reconstructed.
 
-### 4.6a Finite-image weight-zero comparison from strict physical polar data
+### 4.6a Finite-image weight-zero comparison from strict actual-exponent polar data
 
 Fix a finite-dimensional complex representation ρ with finite image, and
 weight-zero actual functions F,G in the same fixed translation basis and
 exponent/width convention. Work on the even effective carrier ρ(−I)=I, or
 supply the exact transport to it. Require holomorphy on ℍ, full-group
-covariance and actual meromorphy at the cusps. Suppose every negative
-physical-frequency coefficient of F and G agrees. This is the complete
-strict polar part, not the integer gauge-label band n≤0 of P_λ.
+covariance and actual meromorphy at the cusps. Suppose every coefficient
+with negative actual exponent agrees. Here the physical frequency is this
+same actual exponent n+λ_j (divided by the fixed positive cusp width); its
+sign defines the complete strict polar part, not the gauge-label band n≤0
+of P_λ.
 
-Prove that F−G is a constant vector v in the invariant subspace V^ρ.
-Conversely each such invariant constant has empty strict physical polar
-part. Thus the kernel of this strict physical polar map, in this particular
-weight-zero finite-image branch, is exactly V^ρ. This is distinct from the
-inclusive chosen-gauge kernel in §§1.1, 2.1 and does not prove surjectivity.
+Consume VectorValuedModularFunctions §1.3 for the invariant positive-definite
+Hermitian form from finite image, and specialize its §§3.1–3.2 to the full
+modular group. Its one cusp class and the full covariance law carry the
+pole-free difference at infinity to every cusp. The exact actual-exponent
+Laurent dictionary identifies absence of negative exponents with the
+supplier's all-cusp boundedness hypothesis. The resulting comparison gives
+F−G=v with v∈V^ρ. Conversely every invariant constant has empty strict
+polar part, so this strict polar map's kernel is V^ρ in the present branch.
+The invariant-constant theorem retains its existing owner; the new work
+here is this actual-function/strict-polar/gauge dictionary and its consumers.
+
 An independently fixed constant normalization or an injective evaluation on
-V^ρ then gives equality of the actual functions. Without it, all positive
-physical-frequency coefficients still agree, while the constant may differ.
-A nonzero-frequency coefficient of a constant is zero; prove this in the
-actual Laurent dictionary, without identifying physical zero with gauge
-label zero. Repeated T eigenvalues and invariant summands are retained.
+V^ρ gives equality of the actual functions. Without it, all positive-actual-
+exponent coefficients still agree, while the constant may differ. Prove
+that a constant has zero coefficients at nonzero actual exponents; physical
+zero need not be gauge label zero. Repeated T eigenvalues and invariant
+summands are retained. This does not replace §§1.1,2.1's inclusive chosen-
+gauge kernel, prove surjectivity, or change the general-weight targets.
 
-Use H=kerρ, finite index by the exact image/quotient equivalence of §4.6.
-Each coordinate of F−G is H-invariant. Supply the actual elliptic descent
-and cusp charts on the compactified connected finite-index quotient.
-Every cusp is γ∞ for a full-group γ; full covariance carries the pole-free
-behavior at infinity to that cusp by the fixed matrix ρ(γ). Complete
-convergent Laurent expansions and their extension criterion prove
-holomorphic extension there. Each descended coordinate is a holomorphic
-scalar function on a compact connected Riemann surface, hence constant by
-the maximum principle. Full covariance puts the resulting vector in V^ρ.
-This uses no congruence-kernel inference and no positive-weight Sturm key.
-The compactification, scalar descent, extension and maximum-principle
-adapters are required suppliers, not consequences of formal polar equality.
-If available geometric suppliers cover only a congruence subgroup, mark
-that restricted branch and retain the arbitrary finite-index obligation.
+As an alternative to the invariant-Hermitian supplier, retain §4.6's
+H=kerρ of finite index and descend each coordinate of F−G. Use
+FuchsianOrbifolds §1.5 for elliptic descent without a freeness assumption,
+§3.5 for the bounded cusp extension, §§4.1–4.3 for the compact connected
+quotient and its complex atlas, and §5.4 for extension to the compactification.
+FuchsianOrbifolds §6.1 supplies the cofinite effective level-one group.
+After the actual effective-image and finite-index dictionary, its subgroup
+is cofinite by `Subgroup.isCofinite_iff_isCofinite_and_finiteIndex`; this branch is not
+restricted to congruence subgroups. The descended holomorphic coordinates
+are constant by `MDifferentiable.exists_eq_const_of_compactSpace` in
+Mathlib/Geometry/Manifold/Complex.lean, and full covariance gives v∈V^ρ.
+This is an alternative comparison route, not another owner of the same
+invariant-constant theorem. All actual quotient, Laurent and function maps
+must be matched before consuming the geometric and scalar suppliers.
 
 For comparison with an independently constructed Rademacher combination R,
 first prove R is an actual holomorphic weight-zero modular function for the
-same ρ, meromorphic at the cusps and with the same strict physical polar
-data. Only then apply the comparison to identify every positive-frequency
-coefficient with that of F. Equality of the complete functions additionally
-requires the invariant constant comparison. A Rademacher automorphic
-integral with a nonzero shadow fails the modular-function hypothesis;
-existence of F alone does not prove the obstruction pairing or shadow
-vanishing. Whalen arXiv:1406.0571v2 Theorem 1's automorphic-integral
-construction is subject to this qualification. The dual obstruction and
-existence targets of Layers 1–3 remain independent, as do effective zeta
-constants, all-index arithmetic, enumeration and realization predicates.
+same ρ, meromorphic at the cusps and with the same strict polar data. Only
+then apply the preceding specialization to identify every positive-actual-
+exponent coefficient with that of F. Complete function equality additionally
+requires the invariant constant normalization. An automorphic integral with
+a nonzero shadow fails the modular-function hypothesis; existence of F alone
+does not prove the obstruction pairing or shadow vanishing. Whalen
+arXiv:1406.0571v2 Definition3 and Theorem1 are subject to this qualification.
+Dual obstructions, existence, effective zeta bounds, all-index arithmetic,
+enumeration and realization predicates remain independent.
 
-*Needs:* §§1.1, 4.6's exact finite-index kernel and actual coefficient/gauge
-transport; FuchsianOrbifolds' finite-index elliptic/cusp descent and
-compactified quotient contracts, the scalar compact connected maximum
-principle, and the complete actual Laurent pole-removal criterion. Existing
-geometric suppliers retain their constructions; this roadmap owns the
-same-function/strict-polar/invariant-constant comparison. No new native
-headline or proof owner is introduced, and native implementation remains
-unproved. General weight, nonfinite-image and complex-gauge targets remain.
+*Needs:* VectorValuedModularFunctions §§1.3,3.1–3.2; §§1.1,4.6's exact
+finite-index kernel and actual coefficient/gauge transport. The alternative
+route consumes FuchsianOrbifolds §§1.5,3.5,4.1–4.3,5.4,6.1 and the named
+cofiniteness/compact constancy suppliers. These owners retain their general
+constructions and invariant-constant theorem. This roadmap owns the strict
+actual-exponent versus inclusive-gauge dictionary and the stated same-function
+Rademacher comparison under its explicit modularity and normalization inputs.
 
 ## Dependency DAG and implementation files
 
@@ -1575,6 +1582,7 @@ planned files, not existing modules:
 | `IndexBasic.lean` | finite kernel/cokernel, §2.1b's exact one-entry gauge sequence and §2.1c's terminating chosen-exponent construction | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian); actual scalar-J closure and Laurent coefficient separation |
 | `BoundedFiniteIndex.lean` | §4.6 internal normal finite-index kernel, fixed-m actual Sturm key and scalar realization | `Basic`, exact kernel/index/strict-width and actual gauge/pole adapters, existing scalar weak-form/discriminant/Sturm suppliers; no `IndexBasic` |
 | `BoundedCongruence.lean` | §§4.4–4.5 fixed-m Sturm/gauge keys, exact basis/cutoff transport, finite scalar covariance and actual realization, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm/normality and full SL₂ generation suppliers; no `IndexBasic` |
+| `StrictPolarComparison.lean` | §4.6a strict actual-exponent/gauge dictionary and Rademacher comparison | `Basic`, VectorValuedModularFunctions §§1.3,3.1–3.2; alternative finite-index descent uses `BoundedFiniteIndex` and the named geometric/scalar suppliers |
 | `BoundedPrincipalParts.lean` | finite principal support, bounded preimage/image/kernel sequence and actual parameterization | `IndexBasic` finite kernel or the `BoundedCongruence`/`BoundedFiniteIndex` specialized kernel, `Basic`, finite-dimensional submodule algebra |
 | `AugmentedCoordinates.lean` | finite positive-coefficient kernel separation and injective augmented coordinates | `BoundedPrincipalParts`, `Basic`, actual coefficient separation and kernel duality |
 | `IndexFormula.lean` | explicit c and trace/index formula | `IndexBasic`, `Reconstruction` basic free-basis theorem, elliptic multiplicity computation |
@@ -1644,7 +1652,9 @@ bundle results or a general xi-surjectivity theorem.
 §§7.7–7.8 owns continuation spaces and minimal scalar
 operators; none is reconstructed here. [VectorValuedModularFunctions §3.2](../VectorValuedModularFunctions/README.md)
 owns all-cusp polar-plus-zero uniqueness for unitary weight-zero forms using
-a local maximum argument; that statement is not duplicated or used here.
+a local maximum argument. Section4.6a consumes its §§1.3,3.1–3.2 in the
+full-group finite-image specialization; only the strict actual-exponent/gauge
+dictionary and the stated Rademacher consumer are new here.
 Its congruence-kernel coefficient comparison remains independent. Section 4.6
 here uses an internal finite-index kernel for functions and representations
 whose domain is still the full modular group. Actual automorphy on general
@@ -1721,6 +1731,11 @@ does not prove those wider principal-part results.
 
 ## References and source qualification
 
+- Daniel Whalen, *Vector-valued Rademacher sums and automorphic integrals*,
+  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2), Definition3 and
+  Theorem1. The automorphic-integral/shadow conclusion is not by itself an
+  ordinary modular-function theorem; §4.6a requires the exact modularity,
+  polar-data and invariant-constant inputs separately.
 - Knopp–Mason, *Logarithmic vector-valued modular forms*,
   [arXiv:0910.3976v1](https://arxiv.org/abs/0910.3976v1), §3.4,
   Theorems 3.11 and 3.13. The high-weight existence theorem assumes
