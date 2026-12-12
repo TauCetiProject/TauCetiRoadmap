@@ -66,6 +66,7 @@ adjunction, derived completeness and the completion reflector, simplicial-algebr
 complete flatness; §§1.E.0–1.E.1 perfect
 complexes, finite models and effectivity; §§1.M.1–1.M.2 Matlis duality. Each target's *Needs* line names the earlier sections and library
 inputs that its statement and route use.
+In Layer 3, §§1.11–1.14 give limits of flat adic systems over a weakly proregular ideal, descent of derived complete modules along cosimplicial algebras that are faithfully flat modulo the ideal and of completely flat ones along cosimplicial algebras that descend the Koszul complexes, and local cohomology through dual Koszul complexes.
 
 ## Conventions
 
@@ -2410,6 +2411,239 @@ Tau Ceti `TauCeti.ComplexTower` (Milnor sequences).
 - For `ℤ_p → ℤ_p × ℤ_p`, the Čech complex splits and recovers every derived p-complete `M`.
 - For `ℤ_p → F_p`, faithful ordinary reduction modulo p does not suffice: the nonzero `Tor₁^ℤ_p(F_p,F_p)` violates complete flatness.
 
+### 1.11 Inverse limits of flat systems over a weakly proregular ideal
+
+Let `C` be a commutative ring and `J = (b₁, …, b_s) ⊂ C`, where the sequence `b` is weakly
+proregular: for every `n ≥ 1` there is `m ≥ n` such that for every `i ≥ 1` the map
+`H^(−i)(K_C(b₁^m, …, b_s^m)) → H^(−i)(K_C(b₁^n, …, b_s^n))` induced by the transition maps of §1.4
+is zero. For every `n ≥ 1` let `M_n` be a flat `C/J^n`-module, and let `C`-linear maps
+`M_(n+1) → M_n` induce isomorphisms `M_(n+1) ⊗_(C/J^(n+1)) C/J^n ≅ M_n`. Put `M′ = lim_n M_n`.
+Indexed from `M₁`, such a tower is an adic system in the sense of Tau Ceti's
+`TauCeti.ModuleTower.IsAdicSystem`, whose `TauCeti.ModuleTower.IsAdicSystem.limQuotientEquiv` gives
+the first clause below when `M₁` is finite and `C` is `J`-adically precomplete; neither is assumed
+here. Prove the following.
+
+- For every `n ≥ 1` the projection `M′ → M_n` induces an isomorphism `M′/J^nM′ ≅ M_n`, and `M′`
+  is `J`-adically complete: `M′ → lim_n M′/J^nM′` is bijective.
+- `Tor_i^C(N, M′) = 0` for every `i ≥ 1` and every `J`-power-torsion `C`-module `N`, that is, every
+  element of `N` is killed by a power of `J`. Thus `M′` is `J`-completely flat in the sense of §1.7.
+- Completion preserves this property. If a `C`-module `M` has `Tor_i^C(N, M) = 0` for every `i ≥ 1`
+  and every `J`-power-torsion `N`, then its `J`-adic completion `M̂ = lim_n M/J^nM` has the same
+  property. That `M̂` is `J`-adically complete with `M̂/J^nM̂ ≅ M/J^nM` for every `n ≥ 1` is
+  Mathlib's `AdicCompletion.isAdicComplete` and `AdicCompletion.pow_smul_top_eq_ker_eval`, with
+  `AdicCompletion.eval_surjective`, for every module and every finitely generated ideal.
+
+Flatness of `M′` over `C` is not part of the conclusion. The first two clauses rest on [Y18] and
+are not derived here. The third follows from them: for a `C/J^n`-module `N`, the vanishing of
+`Tor_i^C(C/J^n, M)` for `i ≥ 1` gives `C/J^n ⊗^L_C M ≅ M/J^nM`, so
+`Tor_i^(C/J^n)(N, M/J^nM) ≅ Tor_i^C(N, M) = 0` for `i ≥ 1`; hence the reductions `M/J^nM` form a
+system as above, whose limit is `M̂`.
+
+[Y18], Theorems 1.8, 4.3 and 5.9, pp.5–6, 14, 16–17.
+
+*Needs:* §0.K.1 (Koszul complex of a finite sequence); §1.4 (The derived Koszul completion tower);
+§1.7 (Complete flatness and complete faithful flatness); §0.2 (Derived tensor products on module
+derived categories); Mathlib `CategoryTheory.Tor`, `Module.Flat`, `IsAdicComplete`,
+`AdicCompletion`, `AdicCompletion.isAdicComplete`, `AdicCompletion.pow_smul_top_eq_ker_eval`,
+`AdicCompletion.eval_surjective`; Tau Ceti `TauCeti.ModuleTower.IsAdicSystem`,
+`TauCeti.ModuleTower.IsAdicSystem.limQuotientEquiv`.
+
+**Checks.**
+
+- For a prime `p`, `C = ℤ`, `J = (p)` and `M_n = ℤ/p^n`, the limit is `ℤ_p`, with `ℤ_p/p^n = ℤ/p^n`;
+  it is torsion-free, so `Tor_i^ℤ(N, ℤ_p) = 0` for every `i ≥ 1` and every `N`.
+- Flatness of every `M_n` is needed: `M_n = ℤ/p` over `ℤ/p^n`, with identity transitions, satisfies
+  `M_(n+1) ⊗ ℤ/p^n ≅ M_n`, but `ℤ/p` is not flat over `ℤ/p^n` for `n ≥ 2`, and the limit `ℤ/p` has
+  `Tor₁^ℤ(ℤ/p, ℤ/p) = ℤ/p ≠ 0`.
+- For the empty sequence, `J = 0` and `C/J^n = C`, the transitions are isomorphisms and `M′ ≅ M₁`;
+  every module is `J`-power torsion, and the second clause is the flatness of `M₁`. For the sequence
+  `(1)`, `J = C` and every `M_n` is zero.
+- A nonzerodivisor `b` is weakly proregular, since `H^(−1)(K(b^n)) = 0`. For `C = ℤ_p ⋉ ℚ_p/ℤ_p` of
+  §1.5 and `b = p`, `H^(−1)(K(p^n))` is the `p^n`-torsion `(ℚ_p/ℤ_p)[p^n] ≅ ℤ/p^n` of the
+  square-zero summand, and the transition `H^(−1)(K(p^(n+1))) → H^(−1)(K(p^n))` is multiplication
+  by `p`, which is surjective onto a nonzero group; so `(p)` is not weakly proregular there.
+
+### 1.12 Complete module descent along adically faithfully flat hypercovers
+
+Let `A` be a commutative ring, `f = (f₁, …, f_r)` a finite sequence in `A` and `I = (f)`. Let
+`A → B•` be an augmented cosimplicial commutative `A`-algebra whose terms `B^j` are ordinary rings,
+such that
+
+- every `B^j` is `I`-completely flat over `A` (§1.7): `B^j ⊗^L_A A/I` is the flat `A/I`-module
+  `B^j/IB^j` in degree zero;
+- `A/I → B•/IB•` is a faithfully flat hypercover: for every `m ≥ 0` the map `L_m → B^m/IB^m`
+  induced by the cofaces is faithfully flat, where `L_m` is the colimit, in commutative
+  `A/I`-algebras, of the `B^k/IB^k` over the injective maps `[k] → [m]` with `k < m`; thus
+  `L₀ = A/I` and `L₁ = B⁰/IB⁰ ⊗_(A/I) B⁰/IB⁰`.
+
+For `M ∈ D(A)` form the cosimplicial complex `(M ⊗^L_A B•)^∧_I` on a K-flat model `P` of `M`: its
+`j`-th term is the homotopy limit of §1.1 over `n` of `P ⊗_A B^j ⊗_A K_A(f₁^n, …, f_r^n)` along the
+transitions of §1.4, a complex whose image in `D(A)` is the derived limit, which is the derived
+`I`-completion of `M ⊗^L_A B^j`. Prove that for every
+derived `I`-complete `M ∈ D(A)` with `H^q(M) = 0` for all sufficiently large `q`, in particular
+every connective one, the augmentation `M → Tot((M ⊗^L_A B•)^∧_I)` is an isomorphism, where `Tot`
+is the product totalization. In particular:
+
+- for an `A/I`-module `N`, the augmented complex
+  `0 → N → N ⊗_(A/I) B⁰/IB⁰ → N ⊗_(A/I) B¹/IB¹ → ⋯`, with alternating sums of the cofaces as
+  differentials, is exact;
+- if `A` is derived `I`-complete, `A → Tot(Λ_I B•)` is an isomorphism, `Λ_I B^j` being the derived
+  `I`-completion of the `A`-module `B^j`.
+
+Objects of `D(A)` unbounded above are not covered. The statement rests on [CS24] and is not derived
+here.
+
+[CS24], square-zero step of the proof of Theorem 5.7.2, p.80.
+
+*Needs:* §0.2 (Derived tensor products on module derived categories); §1.1 (Derived limits of
+towers); §1.2 (Derived ideal completeness); §1.3 (The derived completion reflector); §1.4 (The
+derived Koszul completion tower); §1.7 (Complete flatness and complete faithful flatness); Mathlib
+`CategoryTheory.CosimplicialObject.Augmented`, `CommAlgCat`, `Module.FaithfullyFlat`; Tau Ceti
+`CochainComplex.IsKFlat`, `CochainComplex.exists_quasiIso_isKFlat_moduleCat`,
+`TauCeti.ModuleTower.homotopyLimitFunctor`, `TauCeti.ModuleTower.derivedLimitFactors`.
+
+**Checks.**
+
+- For the constant augmented object `B^j = A`, with identity cofaces, every `L_m → B^m/IB^m` is an
+  isomorphism, and the totalization of the constant object `M` is `M`.
+- Faithfulness modulo `I` is needed: over `A = ℤ_p` with `I = (p)`, the constant object `B^j = ℚ_p`
+  satisfies the first condition, as `ℚ_p ⊗^L ℤ/p = 0`, but `L₀ = ℤ/p → B⁰/pB⁰ = 0` is flat and not
+  faithfully flat; every completed term vanishes, and the totalization `0` is not `ℤ_p`.
+- Complete flatness of the terms is needed: over `A = ℤ_p` with `I = (p)`, the constant object
+  `B^j = ℤ/p` satisfies the second condition, but `ℤ/p ⊗^L_(ℤ_p) ℤ/p` has `H^(−1) = ℤ/p`; for
+  `M = ℤ_p` the totalization is `ℤ/p`, not `ℤ_p`.
+
+### 1.13 Descent of completely flat complete modules
+
+Let `A` be a commutative ring, `f = (f₁, …, f_r)` a finite sequence in `A` and `I = (f)`, and let
+`A → B•` be an augmented cosimplicial commutative `A`-algebra whose terms `B^j` are ordinary rings,
+such that for every `n ≥ 1` the augmentation induces a quasi-isomorphism
+`K_A(f₁^n, …, f_r^n) → Tot(B• ⊗_A K_A(f₁^n, …, f_r^n))`. This holds when `A → Tot(B•)` is itself
+a quasi-isomorphism, since each `K_A(f₁^n, …, f_r^n)` is a bounded complex of finite free modules.
+No flatness of the `B^j` over `A` is assumed. Prove that for every
+derived `I`-complete, `I`-completely flat `M ∈ D(A)` (§1.7) the augmentation
+`M → Tot((M ⊗^L_A B•)^∧_I)` is an isomorphism, where the cosimplicial complex is formed on a K-flat
+model of `M` and completed termwise by the homotopy limits (§1.1) of its Koszul towers (§1.4), and `Tot` is
+the product totalization. Consequently, if `M` is moreover connective and every
+`(M ⊗^L_A B^j)^∧_I` is discrete, then `M` is discrete: the product totalization of a cosimplicial
+module has no cohomology in negative degrees.
+
+One route. By §1.3 and §1.4, `M ≅ Rlim_n(M ⊗^L_A K_A(f₁^n, …, f_r^n))`. Fix `n` and put
+`X• = B• ⊗_A K_A(f₁^n, …, f_r^n)`. Its terms lie in cohomological degrees `[−r, 0]`, and their
+cohomology is killed by `f₁^n, …, f_r^n` (§0.K.1). By the characterization of §1.7 through
+`I`-power-torsion modules and induction on the number of nonzero cohomology modules, `M ⊗^L_A −`
+takes a bounded complex with `I`-power-torsion cohomology in degrees `[a, c]` to one with
+cohomology in `[a, c]`. So the normalized terms of `M ⊗^L_A X•` lie in `[−r, 0]`, and the fibre of
+`Tot(X•)` over its partial totalization `Tot_(≤m)(X•)`, which has `I`-power-torsion cohomology in
+degrees `≥ m + 1 − r`, keeps cohomology in those degrees after `M ⊗^L_A −` (write it as the
+filtered colimit of its truncations). Hence in each degree both `M ⊗^L_A Tot(X•)` and
+`Tot(M ⊗^L_A X•)` agree with `Tot_(≤m)(M ⊗^L_A X•)` for `m` large, and the hypothesis gives
+`M ⊗^L_A K_A(f₁^n, …, f_r^n) ≅ Tot(M ⊗^L_A X•)`. The homotopy limit over `n` commutes with `Tot`.
+
+[CS24], proof of Lemma 5.7.1, p.78.
+
+*Needs:* §0.K.1 (Koszul complex of a finite sequence); §0.2 (Derived tensor products on module
+derived categories); §1.1 (Derived limits of towers); §1.2 (Derived ideal completeness); §1.3 (The
+derived completion reflector); §1.4 (The derived Koszul completion tower); §1.7 (Complete flatness
+and complete faithful flatness); Mathlib `CategoryTheory.CosimplicialObject.Augmented`; Tau Ceti
+`CochainComplex.IsKFlat`, `CochainComplex.exists_quasiIso_isKFlat_moduleCat`,
+`TauCeti.ModuleTower.homotopyLimitFunctor`, `TauCeti.ModuleTower.derivedLimitFactors`.
+
+**Checks.**
+
+- For the sequence `(1)`, `I = A`, every Koszul complex is acyclic, so the hypothesis holds for
+  every `B•`, and the only derived `A`-complete object is `0`.
+- For the empty sequence, `I = 0`: completion is the identity, `I`-complete flatness says that `M`
+  is a flat module in degree zero, and the hypothesis is `A ≅ Tot(B•)`. The conclusion
+  `M ≅ Tot(M ⊗_A B•)` then also follows by writing `M` as a filtered colimit of finite free modules,
+  since the cochain complex of a cosimplicial module commutes with filtered colimits.
+- The `B^j` need not be flat: the Čech nerve of `A → A × A/I`, formed with ordinary tensor
+  products, is split by the projection `A × A/I → A`, so its augmented cochain complex is
+  contractible, also after `⊗_A K_A(f₁^n, …, f_r^n)`, and the hypothesis holds.
+
+### 1.14 Local cohomology and dual Koszul complexes
+
+Let `T` be a commutative ring, `b = (b₁, …, b_s)` a finite sequence in `T` and `I = (b)`. Let
+`C_b = ⊗_i [T → T[1/b_i]]` be the complex `C_I` of §1.3 for this sequence: in degree `p` it is
+`⊕_(|S| = p) T[1/b_S]` with `b_S = ∏_(i∈S) b_i`, the extended alternating Čech complex
+`T → ⊕_i T[1/b_i] → ⊕_(i<j) T[1/b_ib_j] → ⋯ → T[1/b₁⋯b_s]`, and let `C_b → T` be the projection
+onto its degree-zero term. For a `T`-module `M`, `C_b ⊗_T M` is Tau Ceti's extended Čech complex of
+localizations of `M` for the family `b`, with localized modules in place of the `M ⊗_T T[1/b_S]`:
+its term of degree `p ≥ 1` is `TauCeti.cechLocalizationTerm` at index `p − 1`, its first map
+`TauCeti.cechLocalizationAugmentation` and its later maps `TauCeti.cechLocalizationDifferential`;
+`M = T` gives `C_b`. For `n ≥ 1` write `K_T(b^n) = K_T(b₁^n, …, b_s^n)`, reindexed
+cohomologically, with the transitions `K_T(b^(n+1)) → K_T(b^n)` of §1.4. Prove the following. No
+hypothesis on `b`, such as weak proregularity (§1.11), is made.
+
+- **Dual Koszul complexes.** The `T`-duals `Hom_T(K_T(b^n), T)`, in degrees `[0, s]`, form with the
+  dual transitions a direct system whose termwise colimit is isomorphic to `C_b`, compatibly with
+  the projections to `T` in degree zero. For `s = 1` the dual is `[T → T]`, multiplication by
+  `b^n`; the transitions are the identity in degree zero and multiplication by `b` in degree one,
+  and the colimit is `[T → T[1/b]]`.
+- **Koszul formula.** For every complex `P` of `T`-modules, the termwise colimit of the Hom
+  complexes `Hom_T(K_T(b^n), P)` is isomorphic to `C_b ⊗_T P`, naturally in `P` and compatibly with
+  the maps to `P`. Since `K_T(b^n)` is a bounded complex of finite free modules, `C_b` is a bounded
+  complex of flat modules and filtered colimits of modules are exact, this gives
+  `C_b ⊗^L_T N ≅ colim_n RHom_T(K_T(b^n), N)` for every `N ∈ D(T)`.
+- **Local cohomology.** `C_b ⊗^L_T N` has `I`-power-torsion cohomology, and for every `L ∈ D(T)`
+  whose cohomology modules are `I`-power torsion, composition with `C_b ⊗^L_T N → N` is a bijection
+  `Hom_(D(T))(L, C_b ⊗^L_T N) ≅ Hom_(D(T))(L, N)`. Thus `N ↦ C_b ⊗^L_T N` is the right adjoint
+  `RΓ_(V(b))` of the inclusion of the complexes with `I`-power-torsion cohomology, the local
+  cohomology supported on `V(b)`; for another finite sequence `c` in `T` with `√(c) = √(b)` there is
+  a unique isomorphism `C_b ⊗^L_T N ≅ C_c ⊗^L_T N` over `N`. The Koszul formula uses the Koszul
+  complexes, not the quotients `T/I^n` through which Mathlib's `localCohomology` is defined.
+- **Base change.** For a ring map `T → T′` and the image `b′` of `b` in `T′`, `C_b ⊗_T T′ = C_(b′)`;
+  hence `(C_b ⊗^L_T N) ⊗^L_T T′ ≅ C_(b′) ⊗^L_(T′) (N ⊗^L_T T′)` for `N ∈ D(T)`, and
+  `C_b ⊗^L_T N′ ≅ C_(b′) ⊗^L_(T′) N′` in `D(T)` for `N′ ∈ D(T′)`. These isomorphisms match the
+  Koszul formulas over `T` and over `T′` through
+  `RHom_T(K_T(b^n), N) ⊗^L_T T′ ≅ RHom_(T′)(K_(T′)(b′^n), N ⊗^L_T T′)`.
+- **Perfect coefficients.** For a bounded complex `E` of finitely generated projective `T`-modules,
+  `C_b ⊗^L_T (E ⊗^L_T N) ≅ E ⊗^L_T (C_b ⊗^L_T N)` and
+  `RHom_T(K_T(b^n), E ⊗^L_T N) ≅ E ⊗^L_T RHom_T(K_T(b^n), N)`, compatibly with the Koszul formula.
+
+One route. The duals are `⊗_i Hom_T(K_T(b_i^n), T)` by the concatenation isomorphism of §0.K.1,
+and filtered colimits commute with tensor products, which reduces the first clause to `s = 1`.
+Every `C_b ⊗_T T[1/b_i]` is contractible, its `i`-th factor becoming an isomorphism, so the
+cohomology of `C_b ⊗^L_T N` vanishes after inverting any `b_i`, which makes it `I`-power torsion.
+The cone of `C_b ⊗^L_T N → N` is a finite iterated extension of shifts of complexes
+`N ⊗_T T[1/b_S]` with `S` nonempty, each in the image of `D(T[1/b_i]) → D(T)` for some `i ∈ S`.
+For such `X` and for `L` with `I`-power-torsion cohomology,
+`Hom_(D(T))(L, X) ≅ Hom_(D(T[1/b_i]))(L ⊗^L_T T[1/b_i], X) = 0` by the extension–restriction
+adjunction of §0.2, since `L ⊗^L_T T[1/b_i]` is acyclic. The remaining clauses are termwise
+identities of complexes.
+
+[StacksDual], Lemma 47.9.1; Tag 0A6R. [CS24], proof of Theorem 5.7.2, p.81, writes this local
+cohomology as a colimit of `RHom` out of the quotients by the powers of the ideal; the Koszul
+formula takes the place of that step and holds without weak proregularity.
+
+*Needs:* §0.K.1 (Koszul complex of a finite sequence); §0.2 (Derived tensor products on module
+derived categories); §1.1.1 (Unbounded module derived Hom); §1.3 (The derived completion
+reflector); §1.4 (The derived Koszul completion tower); Mathlib `Localization.Away`,
+`DerivedCategory`; Tau Ceti `TauCeti.cechLocalizationTerm`, `TauCeti.cechLocalizationAugmentation`,
+`TauCeti.cechLocalizationDifferential` (the complex `C_b ⊗_T M`),
+`TauCeti.injective_cechLocalizationAugmentation`,
+`TauCeti.exact_cechLocalizationAugmentation_differential` and
+`TauCeti.cechComplexLocalization_exact` (its exactness when the family generates the unit ideal, as
+the image of `b` does in `T[1/b_i]`).
+
+**Checks.**
+
+- For `s = 1` and `b = 0` over a nonzero ring, `C_0 = [T → 0]` is `T` in degree zero, so
+  `C_0 ⊗^L_T N = N`. The duals `[T → T]` have zero differential, their transitions are the identity
+  in degree zero and zero in degree one, and their colimit is `T`; a single stage would give
+  `T ⊕ T[−1]`.
+- For `b = (1)`, `C_1 = [T → T]` is the identity, hence acyclic, and so is every dual Koszul
+  complex; the only complexes with `(1)`-power-torsion cohomology are acyclic.
+- For a prime `p`, `T = ℤ`, `b = p` and `N = ℤ`, `C_p ⊗ ℤ = [ℤ → ℤ[1/p]]` has `H⁰ = 0` and
+  `H¹ = ℤ[1/p]/ℤ`, while `RHom(K(p^n), ℤ) = [ℤ → ℤ]`, multiplication by `p^n`, has `H¹ = ℤ/p^n`
+  with transitions multiplication by `p`; sending the class of `x` to `x/p^n` identifies the
+  colimit with `ℤ[1/p]/ℤ`.
+- Base change along `ℤ → ℤ/p` with `b = p` gives `b′ = 0` and `C_0 ⊗ ℤ/p = ℤ/p` in degree zero. On
+  the other side `C_p ⊗ ℤ ≅ (ℤ[1/p]/ℤ)[−1]`, and `(ℤ[1/p]/ℤ) ⊗^L_ℤ ℤ/p` is
+  `(ℤ[1/p]/ℤ)[p] = ℤ/p` in degree `−1`, the quotient of the divisible group by `p` being zero;
+  after the shift both sides are `ℤ/p` in degree zero. Tensoring only the cohomology module
+  `ℤ[1/p]/ℤ` with `ℤ/p`, underived, would give zero.
+
 ### Examples
 
 For a prime `p`, the multiplication-by-`p` tower has `H⁰(Rlim) = 0` and `H¹(Rlim) = ℤ_p/ℤ`. For
@@ -2779,6 +3013,9 @@ point-site identification and the affine/Spec comparison use the scope contracts
 cochains, determinants, crystalline sites and period rings use these general module constructions.
 CohomologyOfGroups uses the double-complex spectral sequence of §S.1 and the homological edge
 morphisms and five-term sequence of §0.26.
+FlatCohomologyOfHenselianAndCompleteRings §3.1 uses the limits of flat systems of §1.11 and the
+descent of §1.13, and its §3.2 the hypercover descent of §1.12 and the local cohomology complexes
+of §1.14.
 
 ## Scope and ownership
 
@@ -2950,6 +3187,10 @@ the author corrections [IllusieI] and [IllusieII].
 - **StacksMA**: The Stacks Project Authors, *More on Algebra* (Chapter 15).
 - **StacksSimp**: The Stacks Project Authors, *Simplicial Methods* (Chapter 14).
 - **StacksSites**: The Stacks Project Authors, *Cohomology on Sites* (Chapter 21).
+- **CS24**: Kęstutis Česnavičius and Peter Scholze, *Purity for flat cohomology*.
+  arXiv:1912.10932v3, 26 April 2023; preprint pagination.
+- **Y18**: Amnon Yekutieli, *Flatness and completion revisited*. arXiv:1606.01832v3, 6 September
+  2017; numbering differs from published 2018 paper.
 
 [AffineCrystalline]: https://github.com/daddeziomath/affine-crystalline
 [BL22]: https://arxiv.org/pdf/2201.06120v1
@@ -2977,3 +3218,5 @@ the author corrections [IllusieI] and [IllusieII].
 [StacksMA]: https://stacks.math.columbia.edu/download/more-algebra.pdf
 [StacksSimp]: https://stacks.math.columbia.edu/download/simplicial.pdf
 [StacksSites]: https://stacks.math.columbia.edu/download/sites-cohomology.pdf
+[CS24]: https://arxiv.org/pdf/1912.10932v3
+[Y18]: https://arxiv.org/pdf/1606.01832v3
