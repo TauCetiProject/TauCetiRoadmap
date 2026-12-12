@@ -22,13 +22,20 @@ jobs:
       pull-requests: write
     # Run the released action directly so this small job shares the protected
     # control slot with labels and progress reports.
+    # Comments on pull requests are skipped because the pinned action ignores them.
     if: >-
       github.event_name != 'issue_comment'
-      || github.event.comment.performed_via_github_app.id != fromJSON(vars.CLAIM_BOT_APP_ID)
+      || (!github.event.issue.pull_request
+          && github.event.comment.performed_via_github_app.id != fromJSON(vars.CLAIM_BOT_APP_ID))
     runs-on: ubuntu-latest
+    # claim-on-open writes the claim without re-reading it, so nothing else may write an issue's
+    # card meanwhile: not a comment on the issue, nor an event on a PR that closes it (and possibly
+    # others). So every run but the sweep shares one group. `queue: max` keeps every waiting run;
+    # by default a newly queued run cancels the one already pending.
     concurrency:
-      group: ${{ github.event_name == 'issue_comment' && format('intentions-issue-{0}', github.event.issue.number) || (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'intentions-sweep' || format('intentions-item-{0}', github.event.issue.number || github.event.pull_request.number) }}
+      group: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'intentions-sweep' || 'intentions-writes' }}
       cancel-in-progress: false
+      queue: max
     steps:
       - name: Mint project token
         id: token
@@ -46,3 +53,6 @@ jobs:
           default-ttl: "30d"
           max-ttl: "90d"
           auto-add-labels: "intention"
+          claim-on-open: true
+          # The label of a field in .github/ISSUE_TEMPLATE/1-intention.yml; rename both together.
+          claim-expiry-field: "Claim expiry"

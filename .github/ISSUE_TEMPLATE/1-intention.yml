@@ -1,5 +1,5 @@
 name: Intention (claim part of a roadmap)
-description: Register that you intend to work on a subset of a roadmap, then claim it on the board so others avoid it.
+description: Register and claim a subset of a roadmap you intend to work on, so others avoid it.
 title: "[Intention]: "
 labels: ["intention"]
 body:
@@ -9,9 +9,11 @@ body:
         Use this to stake out a slice of a roadmap (one or more targets), so other
         contributors and worker agents don't duplicate it.
 
-        After opening this issue, **comment `claim`** on it to take it on the Tau Ceti board
-        (optionally with a duration, e.g. `claim 3 weeks`). It will auto-release when the claim
-        expires. Keep the scope as specific as you reasonably can.
+        Opening this issue claims it for you on the Tau Ceti board until the **Claim expiry**
+        below, and the claim auto-releases when it expires. Wait for the bot's confirmation; if
+        none appears, comment `claim`, or `claim <the same date or duration>` if you chose a
+        custom expiry. Afterwards, comment `claim` to renew (e.g. `claim 3 weeks`) or `disclaim`
+        to release it. Keep the scope as specific as you reasonably can.
   - type: dropdown
     id: area
     attributes:
@@ -1101,6 +1103,16 @@ body:
         - BCR semigroup–Bochner (existence + uniqueness)
     validations:
       required: true
+  - type: input
+    id: expiry
+    attributes:
+      label: Claim expiry
+      description: >
+        A date such as `2026-03-01` or a duration such as `12 weeks`, at most 90 days away.
+        Leave it blank for 30 days.
+      placeholder: 12 weeks
+    validations:
+      required: false
   - type: textarea
     id: notes
     attributes:
