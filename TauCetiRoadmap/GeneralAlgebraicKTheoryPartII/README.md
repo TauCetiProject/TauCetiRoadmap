@@ -1042,7 +1042,7 @@ The interface includes:
 - One suspension is needed. In J₂S²=S²∪e⁴ the square of the degree-two cohomology generator is twice a generator (the divided powers of §4.30b), so J₂S² is not S²∨S⁴, whose cup square vanishes; cup products vanish on a suspension, and ΣJ₂S²≃S³∨S⁵.
 - Let W be the Moore space S²∪₂e³, with H̃_*(W;ℤ)=ℤ/2 in degree 2. Only the summand r=2 contributes in degree 5, and H̃₅(J(W);ℤ)≅H̃₅(W∧W;ℤ)≅Tor₁^ℤ(ℤ/2,ℤ/2)=ℤ/2, while the tensor algebra on H̃_*(W;ℤ) is zero in degree 5: integrally the answer is the smash-power sum, H̃_*(W;ℤ) not being flat. Over 𝔽₂, H̃_*(W;𝔽₂) has classes in degrees 2 and 3, and both the tensor algebra and H̃₅(W∧W;𝔽₂) have rank two in degree 5.
 
-*Needs:* §4.30b (The James reduced product); GeneralizedCohomology Layer 2 (spectra, derived smash and the stable category), including §G2.5 (suspension spectra of spaces); AlgebraicTopology Stage 4 (CW pairs, homotopy extension and cofibrations, the reduced suspension of item 4), Stage 5 item 1 (Künneth) and Stage 8 item 5 (homological Whitehead theorem).
+*Needs:* §4.30b (The James reduced product); GeneralizedCohomology Layer 2 (spectra, derived smash and the stable category), including GeneralizedCohomology §G2.5 (suspension spectra of spaces); AlgebraicTopology Stage 4 (CW pairs, homotopy extension and cofibrations, the reduced suspension of item 4), Stage 5 item 1 (Künneth) and Stage 8 item 5 (homological Whitehead theorem).
 
 ### 4.31 Hopkins–Mahowald Thom theorem
 

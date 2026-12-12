@@ -499,7 +499,7 @@ using finite presentation and limit descent. This precedes the compatible étale
 
 ([Temkin–Tyomkin, v3](https://math.huji.ac.il/~temkin/papers/Ferrands_Pushouts.pdf), Lemma 5.1.2,
 p. 14.) *Needs:* SchemeAndStackFoundations Layer 1 algebraic spaces and étale descent; SchemeAndStackFoundations §0.9
-finite-presentation limit descent and §0.14 finite-algebra decomposition; ModularCurves Layer 0.9
+finite-presentation limit descent and SchemeAndStackFoundations §0.14 finite-algebra decomposition; ModularCurves Layer 0.9
 strict henselization, whose filtered-colimit construction from étale algebras with a chosen geometric
 point is [Stacks, Lemma 10.155.2, tag 04GP](https://stacks.math.columbia.edu/tag/04GP).
 

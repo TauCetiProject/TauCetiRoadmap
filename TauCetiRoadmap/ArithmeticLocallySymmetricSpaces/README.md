@@ -743,7 +743,7 @@ LocallySymmetric.cohomologicalRepresentation.twist_cAlgebraic — (iv).
 
 *Needs:* ALS.F.5; ALS.F.6;
 RepresentationTheory/LieHighestWeight,
-Layers 5, 7 and 9, and Tau Ceti's highest-weight classification (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`). Within this target the compatible-module conventions and the finite-fibre
+Layers 5 (duality), 7 and 9, and Tau Ceti's highest-weight classification (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`) and complete reducibility (`TauCeti.exists_isCompl_of_isKilling`). Within this target the compatible-module conventions and the finite-fibre
 theorem precede the fixed-weight finiteness conclusion. Algebraic coefficients and Wigner's lemma
 precede the specialized cuspidal degree and twisting results (iii)–(iv), whose proofs are targets
 of this section with the cited sources.
@@ -3269,8 +3269,9 @@ after [Kos61])
 *Needs:* ALS.F.5 (absolute cochains and base change);
 ALS.F.7 (algebraic weights);
 RepresentationTheory/LieHighestWeight,
-Layers 5, 7 and 9 (complete reducibility, the Casimir element and Weyl group
-combinatorics), and Tau Ceti's highest weights (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`).
+Layers 7 and 9 (Weyl group combinatorics), and Tau Ceti's highest weights, complete reducibility
+and Casimir element (`TauCeti.existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`,
+`TauCeti.exists_isCompl_of_isKilling`, `TauCeti.casimirElement`).
 
 **Checks.**
 

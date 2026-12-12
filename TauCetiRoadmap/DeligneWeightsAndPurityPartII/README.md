@@ -306,7 +306,7 @@ Smooth proper base change identifies generic geometric cohomology with that of t
 
 - A Tate elliptic curve has no good model and its H¹ has N ≠ 0; the theorem does not apply, while WMC still holds (classical curve case, and Theorem 9.6 for plane cubics).
 
-*Needs:* §§0.4, 0.8; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6; DeligneWeightsAndPurity §7.15.
+*Needs:* §§0.4, 0.8; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6; DeligneWeightsAndPurity §7.15.
 
 ### Examples
 
@@ -330,7 +330,7 @@ Take the lisse sheaf `R^i` `f_*ℚ̄_ℓ`. Smooth proper base change identifies 
 
 - Points of good reduction (f extends to a proper smooth morphism over x, as in §0.10) give N = 0 and purity of weight i, matching §0.10. Properness is needed: deleting the node of the fibre at λ = 0 of the Legendre family above leaves a smooth, nonproper extension over x with the same generic fibre, whose H¹ still has N ≠ 0.
 
-*Needs:* Layer 0; DeligneWeightsAndPurity §§0.6, 0.19, 5.11, 7.15; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6; AdicEtaleGeometry §A1.0.5 (henselization/completion).
+*Needs:* Layer 0; DeligneWeightsAndPurity §§0.6, 0.19, 5.11, 7.15; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6; AdicEtaleGeometry §A1.0.5 (henselization/completion).
 
 ### 1.2 Weight–monodromy for proper smooth varieties over global function fields at every place
 
