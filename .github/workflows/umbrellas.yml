@@ -14,6 +14,8 @@ on:
       - "umbrellas/**"
       - ".github/scripts/gen_umbrella.py"
       - ".github/scripts/test_gen_umbrella.py"
+      - ".github/scripts/section_fingerprints.py"
+      - ".github/scripts/roadmap_ids.py"
       - ".github/workflows/sync-main.yml"
       - ".github/workflows/umbrellas.yml"
 

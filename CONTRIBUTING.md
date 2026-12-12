@@ -166,6 +166,14 @@ so leave them alone; if you want to check what the generated list will look like
 `python3 .github/scripts/check_roadmap_topics.py` to see the error, and the list of classes,
 before you push.
 
+**A change to an existing section's fingerprint is classified in the same pull request** (a numbered
+item or labelled paragraph inside a section has a fingerprint of its own, and is classified beside it), as
+`editorial` or `strengthened`, as described under [Changing a section](README.md#changing-a-section).
+Run `python3 .github/scripts/check_fingerprint_changes.py --base main` for the entries to add, save
+them in a new file `goals/fingerprint-changes/NAME.toml` (the check suggests a name), and choose each
+entry's kind; the goals workflow fails while one is missing or unchosen. Reviewers check that each `editorial` entry really leaves
+what must be proved unchanged.
+
 ## The review workflow: labels
 
 Two labels track whose turn it is. Keeping them accurate is the single most useful thing you

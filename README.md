@@ -1349,6 +1349,33 @@ reviewers, can act on it without guessing.
 
   The `build` check fails when two roadmaps share an id.
 
+### Changing a section
+
+- **Say what kind of change it is.** Each section has a fingerprint, a hash of the text that defines
+  what it requires: its own text, the roadmap's opening material and conventions, its layer's
+  introduction and Dependencies, and the `Suggested.lean` signatures it names. A pull request that
+  changes the fingerprint of an existing section records which of two kinds the change is, in a
+  file of its own under
+  [`goals/fingerprint-changes/`](goals/README.md#changes-to-what-a-section-requires):
+  - **editorial**: what must be proved is unchanged, as when a citation is renumbered
+    (`[Serre, §3.2]` becomes `[Serre, §3.4]`), a statement is reworded, or a typo is fixed.
+    Completion recorded against the earlier text carries forward.
+  - **strengthened**: the section now requires more, or lost a result it rested on, as when it gains
+    a required statement, drops a hypothesis from a statement, or loses a section it cited.
+    The section is open for its new text, and what depends on it waits for evidence of that text.
+
+  A work item inside a section that a goal can assign on its own, such as item 1 of the numbered
+  list under §1.1 (`1.1.1`) or a paragraph labelled `2.2.3.`, has a fingerprint of its own, and its
+  text is also its section's: an edit to it changes both, and each needs an entry.
+
+  Run `python3 .github/scripts/check_fingerprint_changes.py --base main`: it lists the sections
+  whose fingerprint the change alters, prints the entries to add, one per section or one for a
+  whole roadmap, as for an edit of its conventions, and suggests a file name. Save them as
+  `goals/fingerprint-changes/NAME.toml`, with a short name no other file has, and replace each
+  entry's `kind = "editorial or strengthened"` with your choice: the check refuses that placeholder.
+  The goals workflow fails while a changed section is unclassified. A new section needs no entry, and
+  a file is never edited once it has landed.
+
 ## How changes are made
 
 Anyone can open a pull request against a roadmap. It merges automatically once it has an
