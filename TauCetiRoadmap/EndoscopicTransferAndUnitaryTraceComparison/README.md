@@ -2065,13 +2065,75 @@ Apply §4.10a at each `v∉S`; its all-prime theorem supplies every unramified p
 
 *Needs:* §4.10a; §4.9; §2.7; `TauCetiRoadmap.Chebotarev` Layer 10 (Dirichlet-density Chebotarev).
 
+### 4.12 Quasi-character transfer and Whittaker-normalized geometric transfer for unitary groups
+
+Let `F` be a local field of characteristic zero, `E/F` a quadratic field extension and `U(V)` a unitary group of a nondegenerate Hermitian space over `E`, an inner form of its quasi-split form `U*`. For every elliptic endoscopic datum of `U(V)` (and for the twisted datum of `Res_{E/F}GL_N` with its stable base-change datum), take the transfer factors normalized by the Whittaker datum of `U*` fixed by a nontrivial additive character and by the pure inner twist. Prove: (1) stable orbital integrals and their transfer extend from test functions to quasi-characters, so that a stable quasi-character on the endoscopic group transfers to a quasi-character on `U(V)` with matching values at matching regular semisimple elements; (2) the germ expansions of a quasi-character near a semisimple element and their regular-nilpotent coefficients are compatible with this transfer and with parabolic induction; (3) the geometric transfer constants are the Whittaker-normalized ones for every inner form, with the sign `e(U(V))`. No classification of Langlands packets is used: the statements concern orbital integrals and quasi-characters only.
+
+*Hypotheses.* `F` of characteristic zero, archimedean or not; `E/F` a field; every Hermitian space of every rank.
+
+([R. Beuzart-Plessis — Endoscopie et conjecture locale raffinée de Gan-Gross-Prasad pour les groupes unitaires](https://arxiv.org/abs/1212.0951v2), Sections 7.2, 7.7 and 8.3.)
+
+**Checks.**
+
+- For `U(1)`, the only elliptic datum is principal, the transfer factor is `1` and a quasi-character is a smooth function on `E¹`; transfer is the identity.
+- For `U(2)` over a nonarchimedean `F`, the quasi-split form has `F`-rank `1` and the anisotropic form rank `0`, so `e(U(V)) = (−1)^{1−0} = −1` on the anisotropic form: a transfer to the inner form without this sign would give the wrong stable distribution.
+
+*Needs:* §§2.1, 2.4, 2.9 and 2.11 for orbital integrals, transfer factors and their normalization; §4.7 for smooth transfer; §4.9 for stable base change.
+
+### 4.13 The Jacquet–Rallis fundamental lemma
+
+Fix a local field `F`, a quadratic étale `E/F` with quadratic character `η` (trivial for `E = F × F`) and `n ≥ 1`. Put `G′ = Res_{E/F}(GL_n × GL_{n+1})` with the subgroups `H₁ = Res_{E/F}GL_n`, embedded diagonally, and `H₂ = GL_n × GL_{n+1}`, the latter with the character `η(det g_n)^{n+1} η(det g_{n+1})^n`; for each nondegenerate Hermitian space `h` of rank `n` put `U_h = U(h) × U(h ⊕ ⟨1⟩)` with the diagonal subgroup `H_h = U(h)`. Regular semisimple double cosets `H₁\G′/H₂` and `H_h\U_h/H_h` match by their invariants; the relative orbital integrals use self-dual additive measures for `ψ_E(x) = ψ_F(Tr_{E/F}(τx))` with `ψ_F` nontrivial and `τ ∈ E^×` of trace zero, quotient measures by disintegration, and the transfer factor `Ω` of the cited source, so that `f′` and the family `(f_h)_h` *match* when `Ω(γ)O_γ(f′) = O_δ(f_h)` for matching regular semisimple `γ` and `δ`, and `O_γ(f′) = 0` when `γ` matches no `δ`.
+
+Let `F` be nonarchimedean of characteristic zero and `E/F` unramified (any residue characteristic, `p = 2` included). Prove that the characteristic function of `G′(O_F)` matches the family that is the characteristic function of `U_{h₀}(O_F)` on the split form `h₀` with a self-dual lattice and `0` on the other form, with the measures above, translated explicitly from the volume-one measures of the source; and that for `E = F × F` the unit test and every spherical Hecke function have the elementary transfer by convolution along `GL_n × GL_{n+1}`.
+
+*Hypotheses.* `F` nonarchimedean of characteristic zero; `E/F` unramified or split; every `n ≥ 1`.
+
+([R. Beuzart-Plessis — A new proof of Jacquet-Rallis's fundamental lemma](https://arxiv.org/abs/1901.02653v3), Theorem 1 and the group comparison, p. 3.)
+
+**Checks.**
+
+- For `n = 1` and `E/F` unramified, `H_h\U_h/H_h` is described by `U(1)`-conjugacy on `U(h ⊕ ⟨1⟩)` and the statement reduces to an identity of explicit orbital integrals on `GL₂(O_F)`; at `p = 2` no division by `2` occurs, since the trace `O_E → O_F` is surjective.
+- Since every regular semisimple `γ` matches elements of exactly one form, the zero member on the non-split form says that `O_γ` of the unit test vanishes at every `γ` matching that form; a nonzero member there would contradict this vanishing.
+
+*Needs:* §4.6 for the group fundamental lemma method; §4.10a for spherical transfer in every residue characteristic; AdelicAlgebraicGroups §2.2 for quotient measures.
+
+### 4.15 Jacquet–Rallis smooth transfer at finite places
+
+In the setting of §4.13, let `F` be nonarchimedean of characteristic zero and `E/F` any quadratic étale algebra, ramified or not, with `p = 2` included. Prove that every `f′ ∈ C_c^∞(G′(F))` has a matching family `(f_h)_h`, one compactly supported smooth function on each `U_h(F)`, and that every family, in particular one supported on a single prescribed form, has a matching `f′`. For `E = F × F` the matching is the elementary convolution transfer of §4.13.
+
+*Hypotheses.* `F` nonarchimedean of characteristic zero; `E/F` quadratic étale; every `n ≥ 1`.
+
+([R. Beuzart-Plessis — Plancherel formula for GL_n(F)\GL_n(E) and applications to the Ichino–Ikeda and formal degree conjectures for unitary groups](https://arxiv.org/abs/1812.00047v2), §§5.1–5.3 and Theorem 5.3.1(i), p. 84.)
+
+**Checks.**
+
+- For `E = F × F` there is one Hermitian form in each rank, and a test on `G′ = GL_n(F)² × GL_{n+1}(F)²` transfers to `U_h = GL_n(F) × GL_{n+1}(F)` by integrating one factor against the other; the family has one member.
+- A family supported on the non-split form transfers to an `f′` whose orbital integrals vanish at every `γ` matching the split form: the two directions of matching are needed separately.
+
+*Needs:* §4.13; §4.7 for the descent and Fourier-transform method of smooth transfer.
+
+### 4.16 Jacquet–Rallis transfer at archimedean places
+
+In the setting of §4.13, let `F = ℝ` or `ℂ` and `E/F` quadratic étale. Prove that there are dense subspaces of the Schwartz space of `G′(F)` and of the finite direct sum over `h` of the Schwartz spaces of `U_h(F)`, each in its Fréchet topology, whose members have matching transfers in the other space, with the transfer factor and quotient measures of §4.13; that relative orbital integrals are continuous on these Schwartz spaces; and that a family in the dense unitary subspace supported on one form has a transfer whose other components are zero. Transfer for every archimedean Schwartz test is not asserted.
+
+*Hypotheses.* `F` archimedean; `E/F` quadratic étale; every `n ≥ 1`.
+
+([R. Beuzart-Plessis — Plancherel formula for GL_n(F)\GL_n(E) and applications to the Ichino–Ikeda and formal degree conjectures for unitary groups](https://arxiv.org/abs/1812.00047v2), Theorem 5.3.1(ii), p. 84; [R. Beuzart-Plessis, P.-H. Chaudouard and M. Zydor — The global Gan-Gross-Prasad conjecture for unitary groups: the endoscopic case](https://arxiv.org/abs/2007.05601v1), §10.3.4, p. 91.)
+
+**Checks.**
+
+- For `F = ℂ` the algebra `E = ℂ × ℂ` is split and the statement is the archimedean case of the elementary convolution transfer of §4.13, with dense subspace the whole Schwartz space.
+- A continuous identity of relative characters that holds on the dense subspaces extends to the whole Schwartz spaces; an identity that is not continuous would not, which is why continuity of the orbital integrals is part of the statement.
+
+*Needs:* §4.13; AutomorphicSpectralTheory §§2.26–2.27 for the archimedean Harish-Chandra Schwartz spaces.
+
 ### Examples
 
 For `GL₁`, the endoscopic datum is principal and the Lie transfer identity is the equality of the same integral characteristic function, with relative discriminant 1. For a regular matching pair in higher rank the ordinary identity has the factor `q^((val D_G-val D_H)/2)`. Multiplying each orbital integral by its own square-root discriminant removes that relative factor. These are equivalent normalizations, whereas omitting the factor in the ordinary identity is false. The all-prime group theorem uses §4.10a; the equal-characteristic Lie statements retain their characteristic hypotheses.
 
 ### Dependencies
 
-§3.9; §3.5; §2.4; §2.1; §1.14; §3.17; §3.15; §3.16; §3.3; §3.18; §3.4; §2.9; §1.4; `TauCetiRoadmap.AlgebraicCurves` Layer 5 (consequences of Riemann–Roch, and local components); `TauCetiRoadmap.AlgebraicCurves` Layer 4 (repartitions, Weil differentials, and Riemann–Roch); §2.12; §1.8; §2.6; §2.11; `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.3.6 (Moy–Prasad filtrations); §2.5; §2.7; `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.3.3 (Bruhat–Tits and parahoric group schemes); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.4.1 (The Satake transform and isomorphism); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.1.1 (Functions, measures and convolution); §2.13; §2.14; `TauCetiRoadmap.Chebotarev` Layer 10 (Dirichlet-density Chebotarev); §1.13; §1.6; §2.3; `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.3.3 (Tempered representations and the conditional Langlands classification); §2.16 (characters and Weyl integration); §1.16; §2.8; §1.7.
+§3.9; §3.5; §2.4; §2.1; §1.14; §3.17; §3.15; §3.16; §3.3; §3.18; §3.4; §2.9; §1.4; `TauCetiRoadmap.AlgebraicCurves` Layer 5 (consequences of Riemann–Roch, and local components); `TauCetiRoadmap.AlgebraicCurves` Layer 4 (repartitions, Weil differentials, and Riemann–Roch); §2.12; §1.8; §2.6; §2.11; `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.3.6 (Moy–Prasad filtrations); §2.5; §2.7; `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.3.3 (Bruhat–Tits and parahoric group schemes); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.4.1 (The Satake transform and isomorphism); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.1.1 (Functions, measures and convolution); §2.13; §2.14; `TauCetiRoadmap.Chebotarev` Layer 10 (Dirichlet-density Chebotarev); §1.13; §1.6; §2.3; `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.3.3 (Tempered representations and the conditional Langlands classification); §2.16 (characters and Weyl integration); §1.16; §2.8; §1.7. §§4.12–4.16 also use `TauCetiRoadmap.AdelicAlgebraicGroups` §2.2 (quotient measures) and `TauCetiRoadmap.AutomorphicSpectralTheory` §§2.26–2.27 (Harish-Chandra Schwartz spaces).
 
 ## Layer 5: number-field discrete general linear input and normalization
 
@@ -2767,13 +2829,28 @@ Let `H` be the closed image of `C_{K⁺}` in `C_K` and `U` the compact image of 
 
 *Needs:* §6.3; `TauCetiRoadmap.LocallyCompactAbelianGroups` §1.4 (Extension of characters and the dual of a subgroup); `TauCetiRoadmap.GlobalNumberFields` Layer 8 (idele classes and norms) and Layer 9 (Hecke characters); `TauCetiRoadmap.ClassFieldTheory` Layer 7 (the absolute local Artin map, its normalizations, and conductors); `TauCetiRoadmap.ClassFieldTheory` Layer 11 (the global class formation and global Artin reciprocity).
 
+### 6.31 The geometric side of the global Jacquet–Rallis comparison
+
+Let `E/F` be a quadratic extension of number fields and `n ≥ 1`, with the groups `G′`, `H₁`, `H₂` and `U_h`, `H_h` of §4.13 over `F`, `h` running over the nondegenerate Hermitian spaces of rank `n` over `E`. For an adelic Schwartz test `f′` on `G′(𝔸)` and a family `(f_h)_h` that match at every place (§§4.13, 4.15 and 4.16), with unit tests at the inert places outside a finite set `S` and spherical tests at the split places outside `S`, consider the kernels of `f′` and `f_h` integrated over `[H₁] × [H₂]` (with the character of §4.13) and over `[H_h] × [H_h]`. Prove that after Zydor's truncation along the parabolic subgroups of `H₁`, `H₂` and `H_h` the truncated integrals are polynomial-exponential in the truncation parameter, that their constant terms define distributions `I(f′)` and `J_h(f_h)` whose geometric expansions over regular semisimple and singular classes converge absolutely and are continuous in the Schwartz topology, and that `I(f′) = Σ_h J_h(f_h)` with the Tamagawa measures and the partial convergence factors of the cited source. This is an identity of geometric distributions before any spectral isolation.
+
+*Hypotheses.* `E/F` a quadratic extension of number fields; matching adelic Schwartz tests with the unramified conditions outside `S`.
+
+([R. Beuzart-Plessis, P.-H. Chaudouard and M. Zydor — The global Gan-Gross-Prasad conjecture for unitary groups: the endoscopic case](https://arxiv.org/abs/2007.05601v1), §§2.3.2–2.3.3 and §10.1.6 with Proposition 10.1.6.1 and its proof, pp. 88–89.)
+
+**Checks.**
+
+- The sum over `h` is finite: `f_h` is zero unless `h_v` is the form with a self-dual lattice at every inert `v ∉ S` (the zero member of §4.13 on the other form), and a Hermitian space over `E` is determined by its localizations, which leaves finitely many `h`.
+- Matching tests at an inert place outside `S` that are not the unit test fall outside the statement: the fundamental lemma of §4.13 is only for the unit, so the unramified hypothesis cannot be relaxed to arbitrary spherical tests at inert places.
+
+*Needs:* §§4.13, 4.15 and 4.16 for matching; AdelicAlgebraicGroups Layer 2 for Tamagawa and quotient measures; AutomorphicSpectralTheory Layer 3 for Arthur truncation.
+
 ### Examples
 
 With `τ(G)=τ(H)=2` and an endoscopic outer-automorphism group of order two, the endoscopic coefficient is `1/2`. At a full twisted Levi with two nonzero blocks, the anti-invariant determinant factor is `1/4`; it is a different coefficient and must not replace `1/2`. For the inverse-conjugate-transpose involution, (gh)`^(−t)=g^(−t)h^(−t)`; using conjugate transpose without inversion reverses the factors. Changing an order-two intertwiner by `−1` changes its twisted trace, which is why the global normalized extension is part of the spectral statement.
 
 ### Dependencies
 
-§9.1 (raw compact-unitary geometric prefix); `TauCetiRoadmap.AutomorphicSpectralTheory` §7.0b (unitary induction classification); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.2.2 (Jacquet functors and parabolic induction); `TauCetiRoadmap.AutomorphicSpectralTheory` §§0.48–0.49 (real reductive representations and globalizations); `TauCetiRoadmap.AdelicAlgebraicGroups` §2.4 (Gauge forms and Tamagawa normalization); `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.1.5 (arithmetic invariants: `π₁, z`-extensions and the Kottwitz homomorphism); `TauCetiRoadmap.GlobalNumberFields` Layer 8 (idele classes and norms) and Layer 9 (Hecke characters); `TauCetiRoadmap.LocallyCompactAbelianGroups` §1.4 (Extension of characters and the dual of a subgroup); `TauCetiRoadmap.ClassFieldTheory` Layer 11 (the global class formation and global Artin reciprocity); `TauCetiRoadmap.GlobalNumberFields` Layer 10 (archimedean characters, infinity types, and cyclotomic arithmetic); §2.16; §1.16; `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.5.1 (the dual group and its Galois action); §1.11; §1.8; `TauCetiRoadmap.ReductiveGroupsPartII` §§RG2.5.1–RG2.5.2 (the dual group, its Galois action and the `L`-group); §2.4; §1.4; §2.10; `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.4.1 (The Satake transform and isomorphism); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.4.2 (Spherical parameters); §4.9; §2.11; §2.15; §2.14; `TauCetiRoadmap.AutomorphicSpectralTheory` §6.19 Real Euler–Poincaré test functions; `TauCetiRoadmap.ReductiveGroups` Layer 7 (structure theory); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.3.3 (Tempered representations and the conditional Langlands classification); `TauCetiRoadmap.AutomorphicSpectralTheory` §6.16 Invariant trace formula; `TauCetiRoadmap.AutomorphicSpectralTheory` §6.15 (Invariantization by Levi recursion); §4.7; §1.15; §2.7; §1.13; §2.6; `TauCetiRoadmap.AutomorphicSpectralTheory` §6.10 Weighted orbital integrals; §2.1; §4.11; `TauCetiRoadmap.AutomorphicSpectralTheory` §6.6 (Coarse trace formula); `TauCetiRoadmap.AutomorphicSpectralTheory` §6.12 Fine geometric expansion; `TauCetiRoadmap.AutomorphicSpectralTheory` §6.13 Fine spectral expansion; `TauCetiRoadmap.AutomorphicSpectralTheory` §4 (Automorphic spectral completeness); `TauCetiRoadmap.AutomorphicSpectralTheory` §4.14a (**Number-field GLₙ residual blocks**); `TauCetiRoadmap.AutomorphicSpectralTheory` §6.17 (Trace formula for compact quotients); `TauCetiRoadmap.PELModuli` §M0.7 (The similitude group); `TauCetiRoadmap.PELModuli` §M5.5 (Unitary PEL data with prescribed signatures); §4.10; `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.3 — Rankin–Selberg theory and function-field factors; §4.8; Mathlib `MeasureTheory.Measure.IsHaarMeasure`.
+§9.1 (raw compact-unitary geometric prefix); `TauCetiRoadmap.AutomorphicSpectralTheory` §7.0b (unitary induction classification); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.2.2 (Jacquet functors and parabolic induction); `TauCetiRoadmap.AutomorphicSpectralTheory` §§0.48–0.49 (real reductive representations and globalizations); `TauCetiRoadmap.AdelicAlgebraicGroups` §2.4 (Gauge forms and Tamagawa normalization); `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.1.5 (arithmetic invariants: `π₁, z`-extensions and the Kottwitz homomorphism); `TauCetiRoadmap.GlobalNumberFields` Layer 8 (idele classes and norms) and Layer 9 (Hecke characters); `TauCetiRoadmap.LocallyCompactAbelianGroups` §1.4 (Extension of characters and the dual of a subgroup); `TauCetiRoadmap.ClassFieldTheory` Layer 11 (the global class formation and global Artin reciprocity); `TauCetiRoadmap.GlobalNumberFields` Layer 10 (archimedean characters, infinity types, and cyclotomic arithmetic); §2.16; §1.16; `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.5.1 (the dual group and its Galois action); §1.11; §1.8; `TauCetiRoadmap.ReductiveGroupsPartII` §§RG2.5.1–RG2.5.2 (the dual group, its Galois action and the `L`-group); §2.4; §1.4; §2.10; `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.4.1 (The Satake transform and isomorphism); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.4.2 (Spherical parameters); §4.9; §2.11; §2.15; §2.14; `TauCetiRoadmap.AutomorphicSpectralTheory` §6.19 Real Euler–Poincaré test functions; `TauCetiRoadmap.ReductiveGroups` Layer 7 (structure theory); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.3.3 (Tempered representations and the conditional Langlands classification); `TauCetiRoadmap.AutomorphicSpectralTheory` §6.16 Invariant trace formula; `TauCetiRoadmap.AutomorphicSpectralTheory` §6.15 (Invariantization by Levi recursion); §4.7; §1.15; §2.7; §1.13; §2.6; `TauCetiRoadmap.AutomorphicSpectralTheory` §6.10 Weighted orbital integrals; §2.1; §4.11; `TauCetiRoadmap.AutomorphicSpectralTheory` §6.6 (Coarse trace formula); `TauCetiRoadmap.AutomorphicSpectralTheory` §6.12 Fine geometric expansion; `TauCetiRoadmap.AutomorphicSpectralTheory` §6.13 Fine spectral expansion; `TauCetiRoadmap.AutomorphicSpectralTheory` §4 (Automorphic spectral completeness); `TauCetiRoadmap.AutomorphicSpectralTheory` §4.14a (**Number-field GLₙ residual blocks**); `TauCetiRoadmap.AutomorphicSpectralTheory` §6.17 (Trace formula for compact quotients); `TauCetiRoadmap.PELModuli` §M0.7 (The similitude group); `TauCetiRoadmap.PELModuli` §M5.5 (Unitary PEL data with prescribed signatures); §4.10; `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.3 — Rankin–Selberg theory and function-field factors; §4.8; Mathlib `MeasureTheory.Measure.IsHaarMeasure`. §6.31 also uses `TauCetiRoadmap.AdelicAlgebraicGroups` Layer 2 (Tamagawa and quotient measures) and `TauCetiRoadmap.AutomorphicSpectralTheory` Layer 3 (Arthur truncation).
 
 ## Layer 7: algebraic isocrystals and rational Igusa geometry
 
@@ -4585,13 +4662,58 @@ Use KMSW §1.7.1 pp. 88–89 for the generic pure-inner multiplicity statement a
 
 *Needs:* §6.25; §6.18; §4.10; §11.3.
 
+### 11.5 The enhanced tempered local correspondence for pure inner forms of unitary groups
+
+Let `F` be a local field of characteristic zero, `E/F` a quadratic field extension, `n ≥ 1`, and fix a Whittaker datum `𝔴` of the quasi-split unitary group of rank `n`. With the local classification of §11.0d and the packets of §11.2, prove that the irreducible tempered representations of the unitary groups `U(V)`, `V` running over the isometry classes of nondegenerate Hermitian spaces of rank `n`, correspond bijectively to the pairs `(φ, η)` in which `φ` is a bounded conjugate-self-dual representation `M_φ` of the Weil–Deligne group of `E` of dimension `n` and sign `(−1)^{n−1}`, up to isomorphism, and `η` is a character of the component group `S_φ = ⊕_i (ℤ/2)a_i`, the sum over the distinct irreducible summands `M_i` of `M_φ` of that sign; the space `V` is determined by `η(z_φ)`, where `z_φ = Σ_i (dim M_i)a_i`, through the discriminant of `V`. Prove the following properties: (a) `η = 1` exactly for the `𝔴`-generic member on the quasi-split form; (b) central characters, contragredients and determinant twists `π ⊗ (χ ∘ det)` correspond to the operations on `M_φ` (restriction to the centre, `M_φ^∨` with the same `η`, and `M_φ ⊗ χ_E` for the base change `χ_E` of a character `χ` of `E¹`); (c) tempered parabolic induction corresponds to direct sums of parameters, with `S_φ` of the inducing data mapping to `S_φ`; (d) replacing `𝔴` by its conjugate under `a ∈ F^×` multiplies `η` by `a_i ↦ ω_{E/F}(a)^{dim M_i}`; (e) the ordinary and twisted endoscopic character identities hold with the Whittaker-normalized transfer factors of §4.12; (f) at `F = ℝ` the labels `(φ, η)` agree with the enhancement labels of the real tempered representations of `U(p, q)` fixed by a complementary reference form. For `E = F × F` the group is `GL_n(F)` and the correspondence is the singleton correspondence of §10.
+
+*Hypotheses.* `F` of characteristic zero, archimedean or not, `p = 2` included; every rank and every pure inner form.
+
+([T. Kaletha, A. Mínguez, S. W. Shin and P.-J. White — Endoscopic classification of representations: inner forms of unitary groups](https://arxiv.org/abs/1409.3731v1), Sections 0.4.4 and 1.2.4; [R. Beuzart-Plessis — Endoscopie et conjecture locale raffinée de Gan-Gross-Prasad pour les groupes unitaires](https://arxiv.org/abs/1212.0951v2), Section 7.2; [W. T. Gan, B. H. Gross and D. Prasad — Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups](https://arxiv.org/abs/0909.2999v1), §12, p. 44; [H. Xue — Bessel models for real unitary groups: the tempered case](https://par.nsf.gov/servlets/purl/10476094), Sections 2.1–2.3.)
+
+**Checks.**
+
+- For `n = 1`, `U(V) = E¹` for both forms `V = ⟨1⟩` and `⟨δ⟩`; a character `χ` of `E¹` has the conjugate-orthogonal parameter `z ↦ χ(z/c(z))` of `E^×`, trivial on `F^×`, `S_φ = ℤ/2`, and the two values of `η` select the two forms, each with one representation.
+- For `U(2)` and `M_φ = μ₁ ⊕ μ₂` with distinct conjugate-symplectic `μ_i`, `S_φ = (ℤ/2)²`, `z_φ = a₁ + a₂`, and the four characters give two representations on each form; with `μ₁ = μ₂`, `S_φ = ℤ/2` and `z_φ = 2a₁ = 0`, so both characters lie on the quasi-split form, which carries two members, and the other form carries none.
+
+*Needs:* §§11.0d, 11.2 and 11.3 for the local classification and the packets with inner-twist pairings; §4.12 for the Whittaker-normalized transfer; §10 for general linear groups; AutomorphicLFunctionsAndLocalFactors AL.4 for Weil–Deligne operations.
+
+### 11.6 Generic global classification of unitary groups over every quadratic extension
+
+Let `E/F` be a quadratic extension of number fields, with no CM hypothesis, and `U(V)` the unitary group of a nondegenerate Hermitian space of rank `N` over `E`. With the global classification of §11.0e, prove the statement of §11.4 for every such `E/F` and every `V`: a generic global parameter `ψ = ⊞_i Π_i` (distinct unitary cuspidal conjugate-self-dual constituents `Π_i` of `GL_{N_i}(𝔸_E)` with `Σ N_i = N`, each with Asai pole sign `(−1)^{N−1}` in the sense that `L(s, Π_i, As^{(−1)^{N−1}})` has a pole at `s = 1`) is determined by the isobaric sum, the constituents are unique up to order, and the `ψ`-part of the discrete spectrum of `U(V)` is the multiplicity-one sum of the global packet members whose product of local characters, through the local correspondences of §11.5, is trivial on the global component group `S_ψ = (ℤ/2)^r`, `r` the number of constituents. Prove strong base change: every cuspidal `σ` of `U(V)` in the `ψ`-part has a base change `BC(σ) = ψ` whose local components are the local base changes of the `σ_v` at every place; and prove that this agrees with weak base change, defined by the Satake parameters at the places of `F` split in `E` outside a finite set.
+
+*Hypotheses.* `E/F` any quadratic extension of number fields; `U(V)` any pure inner form; generic parameters only.
+
+([T. Kaletha, A. Mínguez, S. W. Shin and P.-J. White — Endoscopic classification of representations: inner forms of unitary groups](https://arxiv.org/abs/1409.3731v1), Theorem* 1.7.1 and Section 0.4.4.)
+
+**Checks.**
+
+- For `N = 1`, `U(V) = E¹`, the parameter is one conjugate-orthogonal Hecke character, `S_ψ = ℤ/2`, and the multiplicity formula is the statement that every automorphic character of `E¹(𝔸)` occurs once.
+- For two constituents of the same dimension with opposite Asai pole signs, the sum is not a parameter of `U(V)`: the sign condition on every constituent is part of the definition.
+
+*Needs:* §§11.0e and 11.4 for the global classification; §11.5 for the local correspondences; AutomorphicLFunctionsAndLocalFactors AL.3 for Asai and Rankin–Selberg poles and strong multiplicity one.
+
+### 11.15 Local comparison of Jacquet–Rallis relative characters
+
+In the setting of §4.13, let `F` be any local field of characteristic zero. For an irreducible tempered representation `σ` of `U_h(F)` that is `H_h`-distinguished, with base change `Π = BC(σ)` to `G′(F)`, let `J_σ` be the relative character of `σ` built from the `H_h`-invariant matrix-coefficient integrals and `I_Π` the relative character of `Π` built from the `H₁`-period and the `(H₂, η)`-period on its Whittaker model, with the Whittaker and norm pairings of the cited source. Prove that `I_Π(f′) = κ_{h,ψ} J_σ(f_h)` for every matching pair `f′`, `(f_h)_h` of Schwartz tests, with `κ_{h,ψ}` an explicit nonzero constant depending on the additive character, the form `h` and the measures; that for a global rational `ψ`, a global trace-zero `τ` and Tamagawa-compatible local measures `∏_v κ_{h_v,ψ_v} = 1`, split places included; and that the comparison rests on the two local Jacquet–Rallis trace formulas, expressing `∫O(δ, f₁)conj(O(δ, f₂))dδ` on `U_h` and `∫O(γ, f′₁)conj(O(γ, f′₂))dγ` on `G′` as Plancherel integrals of products of relative characters, with Plancherel density on distinguished tempered representations `|γ*(0, σ, Ad, ψ′)|/|S_σ|`. No global period identity is assumed.
+
+*Hypotheses.* `F` of characteristic zero; `E/F` quadratic étale; `σ` irreducible tempered and `H_h`-distinguished.
+
+([R. Beuzart-Plessis — Plancherel formula for GL_n(F)\GL_n(E) and applications to the Ichino–Ikeda and formal degree conjectures for unitary groups](https://arxiv.org/abs/1812.00047v2), §5.6, equation (5.6.3) and Proposition 5.6.1, pp. 90–92; Theorems 5.5.1 and 5.5.3 and Remark 5.5.2, p. 89; [R. Beuzart-Plessis, P.-H. Chaudouard and M. Zydor — The global Gan-Gross-Prasad conjecture for unitary groups: the endoscopic case](https://arxiv.org/abs/2007.05601v1), §§10.3.3 and 10.3.5, p. 92.)
+
+**Checks.**
+
+- Scaling the measure on `H_h` by `2` doubles `J_σ` and leaves `I_Π` unchanged, so `κ_{h,ψ}` halves: the constant is attached to the measures, not to `σ` alone.
+- For a non-distinguished `σ`, `J_σ = 0`; the identity is asserted only for distinguished `σ`, and `κ_{h,ψ} ≠ 0` is part of the statement.
+
+*Needs:* §§4.13, 4.15 and 4.16; §11.5 for the tempered packets and local base change; AutomorphicSpectralTheory §2.27 for the Plancherel formula; AutomorphicLFunctionsAndLocalFactors AL.3 for Whittaker models and Rankin–Selberg periods.
+
 ### Examples
 
 At a split quadratic algebra a relevant bounded packet is a singleton on the actual `GL_m(D)`; the quaternion `D×` singleton of the Steinberg parameter is its trivial representation. Ordinary pure inner forms at split places give split `GL_N`, as in §11.4. Extended packets use normalized positive-exponent induction on the relevant inner Levi and retain the induced module. At a real nonsplit place the component-character bijection belongs to the specified union of inner forms; forcing it on each single inner form fails the relevance test. A generic global parameter can have a non-tempered localization, requiring positive-exponent local induction even though its global Arthur `SL₂` is trivial. A symplectic cuspidal `GL₄` parameter belongs to the `GSp₄` alternative; the orthogonal alternative goes to the specified quasi-split GSpin₄ form.
 
 ### Dependencies
 
-`TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.3 — Rankin–Selberg theory and function-field factors; §1.8; §2.7; §4.10; §10.30; §10.31; `TauCetiRoadmap.AutomorphicSpectralTheory` §§0.48–0.49 (real reductive representations and globalizations); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.2.2 (Jacquet functors and parabolic induction); §6.25; §6.18.
+`TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.3 — Rankin–Selberg theory and function-field factors; §1.8; §2.7; §4.10; §10.30; §10.31; `TauCetiRoadmap.AutomorphicSpectralTheory` §§0.48–0.49 (real reductive representations and globalizations); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.2.2 (Jacquet functors and parabolic induction); §6.25; §6.18. §§11.5, 11.6 and 11.15 also use §§4.12–4.16 and §10, `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.4 (Weil–Deligne operations) and `TauCetiRoadmap.AutomorphicSpectralTheory` §2.27 (Plancherel formula).
 
 ## Layer 12: local towers and their cohomology
 
@@ -5615,6 +5737,8 @@ Rational Igusa clients consume the geometry of Layer 7, the signed stable formul
 
 CountingBundlesAndHallAlgebrasOfCurves consumes the canonical Higgs sheaf stack and its locally free open of §3.20. ExcursionOperatorsAndSpectralActionPartII consumes the orbital and character statements of §§2.18–2.22. IgusaVarietiesAndTorsionConcentrationPartII consumes the minimally ramified CM characters of §6.30. ScholzeFunctorAndModpCohomologyOfTheLubinTateTower consumes the descended Lubin–Tate quotients of §12.23.
 
+GanGrossPrasadUnitaryGroups consumes §4.12 in its §3.6, §§4.13, 4.15 and 4.16 and the local comparison of §11.15 in its §§6.3a–6.5, the geometric comparison of §6.31 in its §6.4, the enhanced local correspondence of §11.5 in its Layers 3–5, and the generic global classification of §11.6 in its Layers 4–7.
+
 ## Scope and ownership
 
 The local harmonic theory concerns characteristic-zero local fields; the equal-characteristic geometric argument concerns reductive groups over a finite-field curve and its Laurent-series completions. This roadmap owns the arithmetic stable-class invariants, endoscopic data and factors, orbital matching, Hitchin-specific geometry and support arguments, fundamental-lemma reductions, stable elliptic coefficients, the unitary twisted comparison, algebraic isocrystals with additional structure, and the geometry and counting of rational Igusa correspondences. It also owns the trace-defined GL parameter and its identification with the supplied classical correspondence, its segment-to-monodromy adapter, the classical inner-form character comparison, the local-tower realization, pure automorphic packet comparisons, and the rational signed trace export.
@@ -5863,3 +5987,9 @@ All packet, pairing and multiplicity assertions in §§11.2–11.4 and their con
 - H. Jacquet and J. Shalika, *Exterior square L-functions*, in *Automorphic forms, Shimura varieties, and L-functions II* (Perspectives in Math. 11, 1990), 143–226; §8, Theorem 1, as recorded in Kim's Proposition 3.9; cited by locator.
 - K. Hiraga and H. Saito, *On L-packets for inner forms of SL_n*, Mem. Amer. Math. Soc. 215 (2012), no. 1013; Theorem 4.14, as recorded in Gee–Taïbi's Theorem 5.1.2; cited by locator.
 - [David Hansen — Excursion operators and the stable Bernstein center](https://doi.org/10.1017/fmp.2026.10028). Forum of Mathematics, Pi 14 (2026), e10, pp. 1–14.
+- [W. T. Gan, B. H. Gross and D. Prasad — Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups](https://arxiv.org/abs/0909.2999v1). arXiv:0909.2999v1 (2009); §12, p. 44.
+- [R. Beuzart-Plessis — Endoscopie et conjecture locale raffinée de Gan-Gross-Prasad pour les groupes unitaires](https://arxiv.org/abs/1212.0951v2). arXiv:1212.0951v2 (2012); Sections 7.2, 7.7 and 8.3.
+- [R. Beuzart-Plessis — A new proof of Jacquet-Rallis's fundamental lemma](https://arxiv.org/abs/1901.02653v3). arXiv:1901.02653v3; Theorem 1 and the group comparison, p. 3.
+- [R. Beuzart-Plessis — Plancherel formula for GL_n(F)\GL_n(E) and applications to the Ichino–Ikeda and formal degree conjectures for unitary groups](https://arxiv.org/abs/1812.00047v2). arXiv:1812.00047v2; §§5.1–5.6, pp. 84–92.
+- [R. Beuzart-Plessis, P.-H. Chaudouard and M. Zydor — The global Gan-Gross-Prasad conjecture for unitary groups: the endoscopic case](https://arxiv.org/abs/2007.05601v1). arXiv:2007.05601v1 (2020); §§2.3.2–2.3.3 and §§10.1.6–10.3.5, pp. 88–92.
+- [H. Xue — Bessel models for real unitary groups: the tempered case](https://par.nsf.gov/servlets/purl/10476094). 2023; Sections 2.1–2.3.

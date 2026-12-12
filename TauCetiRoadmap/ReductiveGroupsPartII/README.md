@@ -1115,6 +1115,59 @@ Tau Ceti `TauCeti.MultiplicativeGroup.pointsMulEquiv`.
 - `characterGroup_norm` — on real points the character `(1, 1)` is the norm.
 - `characterGroup_weight` — the character `(p, q)` takes the value `r^{−(p+q)}` on `w(r)`.
 
+### RG2.0a.4 Hermitian forms over quadratic étale algebras and unitary group schemes
+
+**Hermitian modules over a quadratic étale algebra.** (*etale-hermitian-modules*) Let `k` be a
+field of characteristic `≠ 2`, `E` a quadratic étale `k`-algebra with its nontrivial
+`k`-involution `c` (a separable quadratic field extension, or `k × k` with `c(x, y) = (y, x)`),
+`ε ∈ {±1}`, and `M` a finitely generated projective `E`-module of constant rank `n ≥ 0` with a
+nondegenerate `ε`-Hermitian form `h`: `c`-semilinear in the first variable, `E`-linear in the
+second, `h(y, x) = ε·c(h(x, y))`, and `M → Hom_E(M, E)^c` bijective. Prove: (1) for every
+submodule `N` on which `h` is nondegenerate, `M = N ⊕ N^⊥`; (2) every totally isotropic direct
+summand `X` has a totally isotropic direct summand `X'` with `h : X' × X → E` perfect, so that
+`X ⊕ X'` has a hyperbolic basis `e_i, f_i` (`h(e_i, f_j) = δ_ij`, `h(e_i, e_j) = h(f_i, f_j) = 0`)
+and `M = (X ⊕ X') ⊕ (X ⊕ X')^⊥`; (3) Witt's theorem: an isometry between two direct summands of
+`M` extends to an isometry of `M`, and `h₁ ⊕ h ≅ h₂ ⊕ h` implies `h₁ ≅ h₂`; (4) for `E = k × k`,
+`M = M₀ ⊕ M₀'` with `M₀ = (1,0)M`, `h` identifies `M₀'` with the `k`-dual of `M₀`, and the
+isometries of `M` are the pairs `(g, (g⁻¹)^∨)` with `g ∈ GL(M₀)`; in this case (1)–(3) are
+statements of linear algebra over `k` about `M₀` and its dual ([GGP] §2, pp. 5–7).
+*Needs:* Mathlib `LinearMap.Nondegenerate`; ReductiveGroups layer 0.
+*Lean:* none (README-only).
+
+**The unitary group scheme of a Hermitian module.** (*unitary-group-scheme*) In the setting of
+*etale-hermitian-modules*, let `U(h)` be the functor on commutative `k`-algebras `R` whose
+`R`-points are the `E ⊗_k R`-linear automorphisms `g` of `M ⊗_k R` with `h_R(gx, gy) = h_R(x, y)`.
+Prove that `U(h)` is represented by a closed `k`-subgroup scheme of `Res_{E/k} GL(M)`, smooth,
+connected and reductive of dimension `n²` (the trivial group for `n = 0`); that for `E = k × k`
+the projection `g ↦ g|_{M₀}` of (4) is an isomorphism `U(h) ≅ GL(M₀)`; that for a field extension
+`k'/k` the scalar extension `h ⊗_k k'` is a nondegenerate `ε`-Hermitian module over the quadratic
+étale `k'`-algebra `E ⊗_k k'` with `U(h)_{k'} = U(h ⊗_k k')`; and that when `E` is a field with
+`c` as its star operation and `h(x, y) = Σ c(x_i) y_i` on `M = E^n`, `U(h)(k)` is Mathlib's
+`Matrix.unitaryGroup (Fin n) E`, including `n = 0`. For a local field `k` of characteristic zero,
+the Hermitian modules of rank `n` (fixed `ε`) correspond bijectively to `H¹(k, U(h))`, so their
+unitary groups are exactly the pure inner forms of `U(h)`; for `E = k × k` there is one class in
+each rank ([GGP] §2, pp. 5–7).
+*Needs:* *etale-hermitian-modules*; *weil-restriction-group-scheme*;
+*weil-restriction-descent-of-properties*; *weil-restriction-separable-splitting*; ReductiveGroups
+layers 0, 3 and 7; Mathlib `Matrix.unitaryGroup`.
+*Lean:* none (README-only).
+
+**Checks.**
+
+- For `n = 1`, `E` a field and `h(x, y) = a·c(x)y` with `a ∈ k^×`, `U(h)(k)` is the norm-one group
+  `{z ∈ E^× : z c(z) = 1}` of *norm-torus*; for `E = k × k` it is `{(t, t⁻¹)} ≅ k^×`: the split
+  case is `GL_1`, not the anisotropic torus.
+- For `n = 0` the unitary group is the trivial group, of dimension `0 = n²`, and the
+  identity-Gram-matrix comparison holds for the empty matrix.
+- In the hyperbolic plane, `h(e + f, e + f) = 1 + ε`. For `ε = 1` the line `E(e + f)` is
+  nondegenerate with complement `E(e − f)` and `h(e − f, e − f) = −2`; for `ε = −1` the vector
+  `e + f` is isotropic and `h(e + af, e + af) = a − c(a)`, a unit for `a = (1, 0)` when
+  `E = k × k` and for every `a ∉ k` when `E` is a field: (1) needs the nondegeneracy hypothesis on
+  `N`, not merely `N ≠ 0`.
+- Over `k = ℝ`, `E = ℂ`, the forms of signature `(2, 0)` and `(1, 1)` are not isometric (the first
+  has no isotropic vector), while their unitary groups `U(2)` and `U(1, 1)` are inner forms of each
+  other: the classification is by the form, not by the group up to inner twisting.
+
 ### Examples
 
 The worked examples are the affine line `Res_{k'/k}(k'[t]) ≃ MvPolynomial (Fin d) k`, the
@@ -1127,7 +1180,7 @@ and its non-surjectivity on real points, and the Deligne torus with `Nm ∘ d` t
 ### Dependencies
 
 RG2.0 for the point topology and `Ĕ`; ModularCurves layer 0F; ReductiveGroups layers 0, 4, 6 and 7;
-Mathlib and Tau Ceti as listed in the supplier contracts.
+Mathlib and Tau Ceti as listed in the supplier contracts. RG2.0a.4 also uses ReductiveGroups layer 3 and cites [GGP].
 
 ## Layer RG2.1: relative roots and valued root data
 
@@ -6977,6 +7030,7 @@ pushouts `G ×_Z T`, affine Grassmannians and local models cite RG2.2–RG2.5 fo
 Moy–Prasad filtrations, the Iwahori–Weyl combinatorics and the L-group.
 ShimuraVarietiesPartII §5.4 uses RG2.3.10 (*fixer-stable-lattices*) for a lattice to which a Hodge
 embedding over `ℚ_p` extends from the full fixer scheme of a very special point.
+GanGrossPrasadUnitaryGroups §§1.1, 1.3 and 3.4 use RG2.0a.4 (*etale-hermitian-modules*, *unitary-group-scheme*), and SmoothRepresentationsOfLocalGroups §SR.3.5 uses it for unitary groups.
 
 ## Scope and ownership
 
@@ -7334,6 +7388,9 @@ prove these inputs in the validity range of the ordinary and graph-twisted finit
   arXiv:1810.04198v2. https://arxiv.org/abs/1810.04198
 - [Fintzen MP] Jessica Fintzen, *On the Moy–Prasad filtration*, J. Eur. Math. Soc. 23 (2021),
   4009–4063; arXiv:1511.00726v4. https://arxiv.org/abs/1511.00726
+- [GGP] Wee Teck Gan, Benedict H. Gross, Dipendra Prasad, *Symplectic local root numbers, central
+  critical L-values, and restriction problems in the representation theory of classical groups*,
+  arXiv:0909.2999v1 (2009), §2, pp. 5–7. https://arxiv.org/abs/0909.2999v1
 - [Garrett] Paul Garrett, *Buildings and Classical Groups*, Chapman & Hall (1997).
 - [Geck–Iancu] Meinolf Geck, Lacrimioara Iancu, *Coxeter groups and automorphisms*,
   arXiv:1412.5428v1 (2014). https://arxiv.org/abs/1412.5428

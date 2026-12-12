@@ -307,6 +307,21 @@ A proof route is as follows. Use Taylor polynomials for compact-open density and
 
 - The estimates use extended seminorms; an arbitrary entire function need not have a finite right-hand side.
 
+### 0.11 Pullback of sharp symbols along Weyl-compatible linear maps
+
+Restriction of sharp archimedean symbols along a linear map of Cartan duals that sends Weyl orbits into Weyl orbits, and composition with a linear section of such a map.
+
+Let `(h₁, W₁)` and `(h₂, W₂)` be the complexified Cartan duals with Weyl groups of two real forms as in §0.4, and `ι : h₁* → h₂*` an injective complex-linear map, compatible with the real structures and lattice strips, that sends every `W₁`-orbit into a `W₂`-orbit. Prove that pulling back along `ι` sends the sharp symbols of §0.7, and their Weyl-invariant sharp seeds, on `h₂*` to sharp symbols and Weyl-invariant sharp seeds on `h₁*`, with seminorm estimates uniform in the strip parameters; and that for a linear section `κ` of `ι` on its image, composition with `κ` sends sharp symbols on `h₁*` to functions on the image of `ι` with the same estimates. The same statements hold for the moderate symbols of §0.5. (BPLZZ §4.3, proof of Lemma 4.12, p. 37.)
+
+A proof route is as follows. A linear map changes the strip seminorms of §§0.5 and 0.7 by constants depending on its norm, because `‖Re ι(α)‖` and `‖ι(α)‖` are bounded above and below by multiples of `‖Re α‖` and `‖α‖` for injective `ι`; the Weyl condition makes the pullback of an invariant function invariant.
+
+**Checks.**
+
+- For the diagonal embedding `h* → h* × h*`, `λ ↦ (λ, λ)`, with `W₂ = W × W`, the pullback of `μ₁ ⊗ μ₂` is `μ₁μ₂`, a product of sharp symbols, hence sharp.
+- Injectivity is needed: the zero map pulls every symbol back to a constant, but the lower bound `‖ι(α)‖ ≥ c‖α‖` of the route fails and composition with a section is not defined.
+
+*Needs:* §§0.4, 0.5 and 0.7.
+
 ### Examples
 
 For Λ=ℤ, p=1 and q(z)=z², the pullback zero set is {z:z²∈ℤ}; an entire canonical product followed by vertical damping realizes it exactly. On the rank-one compact-torus lattice, exp(z²)sin(πz)/(πz), with the removable value 1 at 0, is nonzero at 0 and zero at every other integer. Its imaginary-axis magnitude is exp(−t²)sinh(π|t|)/(π|t|), which decays faster than every power. The divided difference of z²+z under z↦−z is 2.
@@ -1532,6 +1547,19 @@ A proof route is as follows. Obtain the refined decomposition by splitting the d
 
 - When refined and coarse data coincide, their permitted range sums agree; the refinement does not create extra components.
 
+### 5.8 Isolation of one cuspidal-support component of a product of general linear groups
+
+For `G = ∏_i Res_{F_i/F} GL_{n_i}` over a number field `F` and an irreducible admissible π that is a constituent of the normalized induction of a cuspidal representation σ of a Levi subgroup M, with unitary automorphic central character, there is a normalized multiplier preserving π(f) whose range on the central-character `L²` space lies in the single cuspidal-support component of §2.15a attached to `(M, σ)`, for every fixed-`K` Schwartz `f`. In particular this holds for `Res_{E/F}(GL_n × GL_{n+1})`. (BPLZZ Theorem 1.3, pp. 2–3.)
+
+A proof route is as follows. A Levi subgroup, a cuspidal datum and a `T`-character of the product are tuples of those of the factors, and occurrence of a `T`-character in a cuspidal datum of the product is occurrence factor by factor; isobaric strong multiplicity one (AutomorphicLFunctionsAndLocalFactors AL.3.7.2) applied to each factor shows that the occurrence set is the single equivalence class of `(M, σ)`, and §5.3 then gives the multiplier, as in §5.6.
+
+**Checks.**
+
+- For one factor the statement is §5.6.
+- For `GL₁ × GL₁` over `ℚ` the cuspidal data are pairs of Hecke characters and the component is the line of `χ₁ ⊗ χ₂`; two pairs that differ by a nontrivial unramified twist `|·|^{it}` in one factor have different `T`-characters, so the occurrence set is a single class.
+
+*Needs:* §§5.3, 5.6 and 2.15a; AutomorphicLFunctionsAndLocalFactors AL.3.7.2, Strong multiplicity one for isobaric sums.
+
 ### Examples
 
 For a full-group unwanted datum with the same infinitesimal character, choose a spherical h whose values at the datum and target are 2 and 3. A sharp seed normalized to 1 at the target times h−2 has values 0 and 1. If an archimedean selector has value 2 and this mixed selector has value 3 at the target, their product has value 6 and division by 6 gives value 1. The nonzero value is established before division. The multiplier may still take other values within a surviving continuous block.
@@ -1542,7 +1570,7 @@ Layer 4 and the earlier symbol and Schwartz-action layers; AutomorphicSpectralTh
 
 ## Downstream consumers
 
-Relative period comparisons, such as GanGrossPrasadUnitaryGroups §§6.2a–6.4, use the T-multipliers of §4.3, the isolation theorems of §§5.3 and 5.6, relative-character convergence (§3.1), cuspidal-support projections (§§3.3–3.4) and the Schwartz kernels with their spectral expansion (§§3.8–3.10). The theorem that base-change-compatible multipliers preserve matching and smooth transfer (BPLZZ §4.2, Proposition 4.8) is GanGrossPrasadUnitaryGroups §6.3a, which uses the scalar multiplier action of §4.3 and the symbol pullback of §0.5. Automorphic applications can use the non-CAP endpoint without an auxiliary supercuspidal local factor; a prescribed representation need not already occur in the automorphic spectrum.
+Relative period comparisons, such as GanGrossPrasadUnitaryGroups §§6.2a–6.4, use the T-multipliers of §4.3, the isolation theorems of §§5.3 and 5.6, relative-character convergence (§3.1), cuspidal-support projections (§§3.3–3.4) and the Schwartz kernels with their spectral expansion (§§3.8–3.10). The theorem that base-change-compatible multipliers preserve matching and smooth transfer (BPLZZ §4.2, Proposition 4.8) is GanGrossPrasadUnitaryGroups §6.3a, which uses the scalar multiplier action of §4.3 and the symbol pullback of §0.5. Automorphic applications can use the non-CAP endpoint without an auxiliary supercuspidal local factor; a prescribed representation need not already occur in the automorphic spectrum. GanGrossPrasadUnitaryGroups §6.3a also uses the sharp-symbol pullback of §0.11, and its §6.4 the isolation of one cuspidal-support component of a product of general linear groups of §5.8.
 
 ## Worked examples
 

@@ -1160,13 +1160,43 @@ Characteristic-zero nonarchimedean `F`; split `PGO₆` is the six-dimensional me
 - `St` is generic, so 3.41 gives it a nonzero lift to split `PGSO₈`; the vanishing concerns the smaller member `PGO₆` of the split tower only.
 - A nonzero lift to split `PGSO₈` gives one to `PGO₈` by Frobenius reciprocity, so by 3.42 `St` has zero lift to `PGO_{5,1}`.
 
+### 3.46 Mixed-model overlap estimates for real unitary dual pairs
+
+Let `V` be a Hermitian and `V′` a skew-Hermitian space over `ℂ/ℝ`, of dimensions `n` and `n′`, with the oscillator representation of the dual pair `U(V) × U(V′)` for `ψ(x) = exp(−2πix)` and the unitary splittings of 3.3 fixed by characters `χ_V`, `χ_{V′}` of `ℂ^×` with `χ_V|ℝ^× = sgn^{n′}` and `χ_{V′}|ℝ^× = sgn^{n}`; a Hermitian `V′` is treated through the skew-Hermitian space `−iV′`. Realize the oscillator on a mixed model attached to a maximal isotropic subspace of `V′` (or of `V`), whose underlying space is the Schwartz space of a real vector space with Euclidean coordinates. Prove that the action of `U(V) × U(V′)` on this nuclear Schwartz space is continuous and equals the action of 3.3 transported by the partial Fourier transform of 2.3; and that there is one continuous Schwartz seminorm `p` such that, for every positive diagonal dilation `λ = (λ_j)` of the mixed Euclidean coordinates and all `Φ, Φ′`, the absolute overlap `∫|Φ(x)| |Φ′(λx)| dx` is at most `∏_j min(1, λ_j^{−1}) p(Φ)p(Φ′)`. Deduce that the integrals over `U(V)` of the oscillator matrix coefficients against tempered matrix coefficients, in equal rank and in adjacent rank, converge absolutely and are continuous in the vectors.
+
+Real `V`, `V′` of any signatures; equal or adjacent ranks for the convergence statement.
+
+*Proof input.* The overlap estimate is the one-variable bound `∫|φ(x)||φ′(λx)|dx ≤ min(1, λ^{−1})‖φ‖_{L^∞(1+x²)}‖φ′‖_{L^1}` applied coordinatewise, with `p` a product of such norms; the matrix coefficients of the mixed model are such overlaps after the Iwasawa decomposition of the Siegel parabolic.
+
+(Xue23, §3.1, Lemmas 3.1–3.4, pp. 1003–1009.) *Needs:* 0.18, 2.3, 3.3, 3.3b.
+
+**Checks.**
+
+- For `λ_j = 1` the bound is the Cauchy–Schwarz-type estimate `∫|Φ||Φ′| ≤ p(Φ)p(Φ′)`; for `λ_j → ∞` it decays like `λ_j^{−1}`, the Jacobian of the dilation, and no faster bound holds for `Φ = Φ′` a Gaussian.
+- For `n′ = 0` the oscillator is the trivial representation of `U(V)` on `ℂ` and the estimate holds with the empty product.
+
+### 3.47 Real tempered theta lifts and the signature of the target
+
+Let `V` be a Hermitian space of dimension `n` over `ℂ/ℝ` and `σ` an irreducible tempered representation of `U(V)` with local parameter `φ = ⊕_i φ_i` and character `η` of its component group, with generators `a_i`, as in EndoscopicTransferAndUnitaryTraceComparison §11.5. For skew-Hermitian `V′` of dimension `n′ = n` or `n + 1` and the splittings of 3.46, prove: (1) *equal rank.* Exactly one signature of `V′` gives a nonzero small theta lift `θ(σ)` (3.5), whose parameter is `φ ⊗ χ_V^{−1}χ_{V′}` and whose character is `η′(a_i) = ε(φ_i ⊗ χ_V^{−1}, conj(ψ_ℂ))η(a_i)`. (2) *Adjacent rank.* For `n′ = n + 1` the parameter of `θ(σ)` is `(φ ⊗ χ_V^{−1}χ_{V′}) ⊕ χ_{V′}`; if `χ_V` occurs in `φ` there is exactly one target signature and `η′ = η` on the same component group; if not, there are exactly two, and `η′` restricts to `η` with value `(∏_i η(a_i))(−1)^{n(n+1)/2 − q′}` on the new generator. (3) *The signature.* Remove the pairs of summands of `φ` not of the required conjugate-self-dual sign by tempered induction, each contributing `(t, t)` to the signature; order the remaining characters of the required sign, with multiplicity, by decreasing exponent `e_1, e_2, …`; then `p′ = t + #{i : η′(e_i) = (−1)^{i−1}}` and `q′ = n′ − p′`, and every other signature gives zero. (4) *Converse.* A tempered representation of a rank `n + 1` group whose parameter contains a character of the required sign is, after a determinant twist, a nonzero small lift from rank `n`. These statements concern the small lift, not the irreducibility of the big theta module.
+
+Real unitary groups of every signature; `σ` irreducible tempered.
+
+*Proof input.* Induction on `n` through the tempered induction compatibility of 3.6 and the discrete-series lifts of 3.35, with the epsilon factors of AutomorphicLFunctionsAndLocalFactors AL.1.3.
+
+(Xue23, §3.2, equations (3.11)–(3.15) and Lemma 3.5, pp. 1010–1013.) *Needs:* 3.4, 3.5, 3.6, 3.35, 3.46; EndoscopicTransferAndUnitaryTraceComparison §11.5; AutomorphicLFunctionsAndLocalFactors AL.1.3.
+
+**Checks.**
+
+- For `n = 0`, `φ = 0` does not contain `χ_V`, and both one-dimensional `V′` give a nonzero lift (the oscillator of `U(0) × U(V′)` is one-dimensional), as (2) predicts; the new generator then has `η′ = (−1)^{q′}`, and (3) gives `p′ = 1` exactly when `η′ = 1`, that is for `(p′, q′) = (1, 0)`, consistently.
+- Exchanging `η′(e_i)` with `−η′(e_i)` for one `i` changes `p′` by `±1`: the signature depends on the character, not only on the discriminant of `V′`.
+
 ### Examples
 
 A zero tensor factor enlarges the dual-pair kernel, so both factors are nonzero in its scalar-kernel theorem. A tower with every space zero has first occurrence ∞; a nonzero rank-zero member has first occurrence 0. Dimension and Witt rank remain different quantities.
 
 ### Dependencies
 
-Within this roadmap: Layers 0–2. From other roadmaps: RepresentationTheory/ClassicalGroups Layer 0; GeometryOfNumbersAndQuadraticArithmetic §2.9; QuadraticFormInvariants §6C; AutomorphicLFunctionsAndLocalFactors AL.0–AL.1 (local Fourier inversion, change of additive character, local epsilon factors and Gauss sums); SmoothRepresentationsOfLocalGroups §§SR.0.2, SR.2.1–SR.2.3, SR.3.1, SR.3.3, SR.4.1–SR.4.4; AutomorphicFormsOnReductiveGroups §§2.1, 2.4, 2.7, 5.4, 6.8; AdelicAlgebraicGroups §§1.1, 1.5; GL2AutomorphicRepresentationsAndTransfer R17.1.1; EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.3.
+Within this roadmap: Layers 0–2. From other roadmaps: RepresentationTheory/ClassicalGroups Layer 0; GeometryOfNumbersAndQuadraticArithmetic §2.9; QuadraticFormInvariants §6C; AutomorphicLFunctionsAndLocalFactors AL.0–AL.1 (local Fourier inversion, change of additive character, local epsilon factors and Gauss sums); SmoothRepresentationsOfLocalGroups §§SR.0.2, SR.2.1–SR.2.3, SR.3.1, SR.3.3, SR.4.1–SR.4.4; AutomorphicFormsOnReductiveGroups §§2.1, 2.4, 2.7, 5.4, 6.8; AdelicAlgebraicGroups §§1.1, 1.5; GL2AutomorphicRepresentationsAndTransfer R17.1.1; EndoscopicTransferAndUnitaryTraceComparison §§11.2–11.3. Sections 3.46–3.47 also use EndoscopicTransferAndUnitaryTraceComparison §11.5 and AutomorphicLFunctionsAndLocalFactors AL.1.3.
 
 ## Layer 4: Adelic metaplectic covers and finite Weil representations
 
@@ -3487,6 +3517,8 @@ Within this roadmap: Layers 2, 4, 6 and 7. From other roadmaps: AutomorphicForms
 
 GrossZagierAndArithmeticHeights consumes the analytic toric and Waldspurger interfaces (6.22) and the coherent and incoherent sections with the arithmetic theta normalizations (6.7–6.9). RankOneConverse §4.1 consumes 8.85–8.87 and owns the final quadratic-twist nonvanishing argument. ModularityAndLanglandsExtensions consumes the local theta correspondence of Layer 3 for its theta-based local Langlands constructions, and a local Langlands parametrization it constructs for `Sp₆` instantiates the hypothesis of 3.41. QSeriesPartitionsAndMockModularForms uses the classical multiplier and Fourier conventions of Layer 7 and the classical square-root model of 2.8a. A function-field roadmap that constructs factorization gerbes, metaplectic geometric Satake and global excursion operators instantiates 4.8. HodgeClassesForJacquetLanglands uses the unitary stable range of 3.45. LocalLanglandsCorrespondenceForG2 uses the `PGSp₆` similitude lifts of 3.41–3.42 with the twist rule 3.45a and the Steinberg vanishing 3.45b, which takes as a hypothesis a local Langlands parametrization of the tempered representations of `Sp₆`.
 
+GanGrossPrasadUnitaryGroups §3.8 consumes the real mixed-model overlap estimates of 3.46 and the real tempered theta lifts with their target signatures of 3.47.
+
 ## Scope and ownership
 
 This roadmap owns the oscillator side of the theory: bilinear Heisenberg extensions and Schrödinger models, the oscillator normalizer and the metaplectic double cover of `Sp(W)` over every local field, the Weil index, Leray invariant and Rao cocycle, the operator formulas, dual pairs with their splittings and local theta modules, the adelic cover and global Weil representation, theta kernels, genuine automorphic forms and theta lifts on covering groups, the Siegel–Weil, doubling and Rallis comparisons, half-integral-weight Maass forms with their plus space and Shimura lift, and the genus-two Jacobi analysis of Bump–Friedberg–Hoffstein. It uses smooth representation categories, induction and Jacquet functors from SmoothRepresentationsOfLocalGroups; local and vector-space Schwartz–Bruhat analysis and number-field Poisson summation from AutomorphicLFunctionsAndLocalFactors AL.0, with the scalar number-field adelic theory from ArithmeticGaloisRepresentations §2.7, *Global inputs*, and function-field completion-valued adeles and scalar Poisson summation from AutomorphicLFunctionsAndLocalFactors AL.3, *Curve additive analysis*; adelic, quotient and Tamagawa measures from AdelicAlgebraicGroups; growth, constant terms and real representations from AutomorphicFormsOnReductiveGroups; and Eisenstein, intertwining and special-function analysis for linear groups from AutomorphicSpectralTheory. The arithmetic Waldspurger identities belong to GrossZagierAndArithmeticHeights and the final quadratic-twist nonvanishing argument to RankOneConverse §4.1; both consume this roadmap.
@@ -3538,6 +3570,7 @@ The analytic and representation-theoretic supplier contracts are:
 | AutomorphicLFunctionsAndLocalFactors | §AL.0.3.1 local Schwartz–Bruhat spaces, the `F^×`-action and tempered distributions over every local field, with lattice duality, self-dual measures and Fourier inversion in positive characteristic; §AL.0.5 *Bessel transforms*, identities of the K-Bessel kernel; §AL.0.6.1 *Curve additive analysis* (completion-valued function-field adeles, residue characters, self-dual measures and scalar Poisson summation); AL.1 Tate theory, archimedean and epsilon factors, ramified local theory; AL.2 Godement–Jacquet factors, `GL₂` newvectors and test vectors; AL.3 Rankin–Selberg factors; 4.1a supplies the function-field vector-space adapter |
 | AutomorphicSpectralTheory | §§0.6–0.7 spectral theorem; §0.25 Bessel J and I; §§0.26–0.28 Whittaker `M` and `W`; §1.16 Kloosterman sums and the weight-k Laplacian; §§1.1–1.3, 1.12–1.13 normalized induction and convergent Eisenstein series; §§1.20–1.21 weight-two Poincaré one-forms; §§2.1–2.6, 2.17, 2.19 intertwining operators, continuation, residues and the resolvent; §4.17a genus characters and real-quadratic surfaces |
 | EndoscopicTransferAndUnitaryTraceComparison | §§11.2–11.3 tempered and extended local unitary packets with their pairings, conditional on its classification inputs |
+| EndoscopicTransferAndUnitaryTraceComparison | §11.5 the enhanced tempered local correspondence for pure inner forms of unitary groups, whose labels 3.47 uses for real unitary groups. |
 | GL2AutomorphicRepresentationsAndTransfer | R16.0.1 finite-place local Langlands for `GL₂`; R17.1.1 quaternionic local Jacquet–Langlands; R17.4.13a the number-field rank-one circle cover, Weil action, splittings, theta and genuine Eisenstein definitions; R17.4.13 the adjoint lift |
 | GeometryOfNumbersAndQuadraticArithmetic | §2.9 signed Hermitian spaces over fields, their adjoint and trace transfer; the split étale carrier is constructed in 3.2a; §3.4 lattice theta series (boundary); §4.3, in the paragraphs *Half-integral cusp forms and the ternary specialization* and *Half-integral coefficient estimate*, the theta multiplier on `Γ₀(4)`, nonvanishing of `θ` and `halfIntegralKloosterman` |
 | SmoothRepresentationsOfLocalGroups | §SR.0.2 the smooth category; §§SR.2.1–SR.2.3 smooth and compact induction, Jacquet functors, the geometric lemma and Whittaker functionals; §SR.3a.1 Schur's lemma (node *admissibility-of-irreducibles*); §§SR.3.1, SR.3.3 finite length on reductive rational-point groups, cuspidal support and the Langlands classification; §§SR.4.1–SR.4.4 Satake transforms and spherical parameters; §SR.5.2, the paragraph defining the radical as the intersection of maximal proper invariant submodules and the cosocle as its quotient, supplies these generic definitions |
@@ -3547,6 +3580,8 @@ Every use keeps the local field, representation category, normalization and conv
 ## References
 
 Page numbers refer to the linked version. “PDF” denotes a physical page and “printed” denotes the number on the page. In the BFH scan, the first physical page is a cover sheet; the printed article begins at page 543.
+
+**Xue23.** Hang Xue, [Bessel models for real unitary groups: the tempered case](https://par.nsf.gov/servlets/purl/10476094), 2023; §3.1, Lemmas 3.1–3.4, pp. 1003–1009, and §3.2, equations (3.11)–(3.15) and Lemma 3.5, pp. 1010–1013.
 
 **Kudla96.** Stephen S. Kudla, [Notes on the local theta correspondence](https://www.math.toronto.edu/skudla/castle.pdf). Unpublished author notes; introduction dated July 6, 1996; 110-page author copy.
 

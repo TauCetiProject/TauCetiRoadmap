@@ -2634,6 +2634,47 @@ G × G acts on End(σ) by (a,b)·T = ρ(a)Tρ(b⁻¹), as specified explicitly, 
 
 Checks: (1, 1) acts as the identity; on rank-one operators the inverse sits in the right factor; on a character the action is χ(a)/χ(b). End(σ)^∞ is zero for σ = 0; it is the whole endomorphism space for a trivial module, even an infinite one; it includes every operator formed from a vector and a smooth covector.
 
+### SR.3.5 Auxiliary cuspidal data for classical groups
+
+**Cuspidal data of a general linear factor avoiding finitely many blocks**
+(*auxiliary-cuspidal-avoidance*). Let F be a nonarchimedean local field of characteristic zero,
+E/F a quadratic étale algebra or E = F, and G(W′) the unitary, symplectic or special orthogonal
+group of a nondegenerate ε-Hermitian E-module W′ (ReductiveGroupsPartII RG2.0a.4 for the
+unitary case). Let Y ⊂ W′ be a totally isotropic direct summand of rank k ≥ 1, so that
+W′ = Y ⊕ W ⊕ Y^∨ and the stabilizer P = P(Y) has Levi M ≅ GL_E(Y) × G(W). Prove: (1) GL_E(Y)
+(for split E, each of its two factors) has infinitely many inertial classes of irreducible
+cuspidal representations: the twists τ ⊗ (χ ∘ det) of one of them by characters χ of E^× fall
+into infinitely many classes, because only finitely many χ have τ ⊗ (χ ∘ det) ≅ τ ⊗ ψ with ψ
+unramified. (2) For finitely many irreducible representations π₁, …, π_m of groups G(V_j), the
+inertial classes [τ] of irreducible cuspidal τ of GL_k(E) for which some π_j lies in a Bernstein
+component [GL_E(Y′) × G(V′), τ ⊠ μ] (Y′ ⊂ V_j totally isotropic of rank k, μ irreducible) form a
+finite set: they are the classes of the rank-k general linear factors of the cuspidal supports of
+the π_j and of their conjugate duals c(·)^∨. (3) For an irreducible π_W of G(W), the unnormalized
+induction I(τ, π_W) = Ind_P^{G(W′)}(τ ⊠ π_W) is irreducible for ψ in a Zariski-open subset of the
+unramified twists ψτ, and τ can be chosen outside the finite set of (2) with I(τ, π_W)
+irreducible ([GGP09] Theorem 15.1, Corollary 15.2 and its proof, pp. 60–63). *Needs:*
+*cuspidal-support*, *bernstein-components*, *unramified-characters*, *generic-irreducibility*,
+*finite-length*; ReductiveGroupsPartII RG2.0a.4.
+
+The route of (1) and (2) is the finiteness of cuspidal support: the Weyl group of the Levi of a
+cuspidal datum of G(V_j) permutes its general linear blocks and replaces a block ρ by c(ρ)^∨, so
+an equality of inertial classes [GL_E(Y′) × L′, τ ⊠ ρ′] = [L_j, ρ_j] forces [τ] to be one of the
+finitely many block classes of ρ_j or their conjugate duals. In (3), irreducibility is an open
+condition on the twists, as in the first step of the proof of *generic-irreducibility* ([Ber92]
+Ch. IV §1.2, Theorem 27, p. 86); the existence of an irreducible member with the exclusion of
+(2) is the choice made in the proof of [GGP09] Corollary 15.2, p. 63. No supercuspidality of π_W
+or of the π_j is assumed, and every residue characteristic, split E and k = 1 are included.
+
+**Checks.**
+
+- For k = 1 and E a field, GL_E(Y) = E^× and (1) is the statement that the characters of O_E^×
+  are infinite in number, while the unramified twists of one character form a single class.
+- For W = 0 and G(W′) = U(Y ⊕ Y^∨), the Levi is GL_E(Y) alone, and (2) excludes the classes [τ]
+  and [c(τ)^∨] of the cuspidal supports given: replacing a block by its conjugate dual is a Weyl
+  conjugation, so excluding [τ] alone would leave a forbidden block.
+- For split E the group GL_E(Y) is GL_k(F) × GL_k(F) and a cuspidal τ is a pair; (2) is then a
+  statement about two blocks of a general linear group, with no conjugate duality.
+
 ### Examples
 
 GL_2(ℚ_p) again: the trivial and Steinberg representations share the cuspidal support
@@ -2647,7 +2688,7 @@ characters are trivial.
 ### Dependencies
 
 SR.0–SR.2 and SR.3a; the Λ-linear centre of SR.1 for the comparison of the Bernstein centre on the
-generators ℂ[G/K]; ReductiveGroups layer 7; ReductiveGroupsPartII RG2.0, RG2.1, RG2.3 and RG2.4.
+generators ℂ[G/K]; ReductiveGroups layer 7; ReductiveGroupsPartII RG2.0, RG2.1, RG2.3 and RG2.4. SR.3.5 also uses ReductiveGroupsPartII RG2.0a.4.
 
 ## Layer SR.2a: second adjointness in characteristic zero
 
@@ -3287,6 +3328,46 @@ this distinguishes the characteristic-function basis from its negative. For k = 
 ramified rank-three unitary group: K is special, not hyperspecial. Replacing B by its
 index-two connected Iwahori requires a separate algebra comparison.
 
+### SR.4.6 Spherical matrix coefficients and Whittaker vectors in every residue characteristic
+
+**Spherical functions of unramified groups** (*spherical-matrix-coefficients*). Let K be a finite
+extension of ℚ_p for any p, including p = 2, G an unramified connected reductive group over K
+(split, or quasi-split split over an unramified extension, unitary groups of unramified E/K
+included) with a hyperspecial K₀ = G(O_K) given by a reductive integral model, Haar measure with
+vol(K₀) = 1, and π an irreducible unramified representation of G(K) with Satake parameter t
+(*spherical-parameter*). Prove that the spherical matrix coefficient Γ_t(g) = ⟨π(g)v°, ṽ°⟩, for
+K₀-fixed v°, ṽ° with ⟨v°, ṽ°⟩ = 1, is given on the Cartan double cosets K₀ϖ^λK₀ (λ dominant) by
+Macdonald's formula, a sum over the relative Weyl group that is a rational function of q and
+the Satake variables, regular at every regular t; that the volume of K₀ϖ^λK₀ is the index
+[K₀ : K₀ ∩ ϖ^λK₀ϖ^{−λ}], a polynomial in q given by the root data; and that for coincident or
+otherwise singular Satake parameters Γ_t is the limit of the formula along regular t. For the
+unitary group of an unramified quadratic E/K, the base change of π to GL(E) has the Satake
+parameter of the standard base-change embedding of dual groups, compatibly with normalized
+induction from the Borel subgroup ([Harris] §2.2, pp. 7–23).
+
+**Spherical Whittaker vectors of general linear groups** (*spherical-whittaker-vector*). For
+GL_k(K), any p, a character ψ of K of conductor O_K and an irreducible generic unramified π,
+prove that the ψ-Whittaker model of π contains exactly one GL_k(O_K)-fixed W° with W°(1) = 1, and
+that its value at ϖ^λ vanishes unless λ is dominant ([Zhang14] equations (3.3) and (3.26),
+pp. 14 and 19). *Needs:* *satake-isomorphism*, *spherical-parameter*, *gln-generators*,
+*hall-littlewood*, *macdonald-formula*; ReductiveGroupsPartII RG2.3 and RG2.4.
+
+The route of both statements is the Iwasawa decomposition G(K) = B(K)K₀ of RG2.4: the spherical
+vector of the unramified principal series is the function whose restriction to K₀ is constant,
+and the integral over K₀ of its translates gives Macdonald's sum over the Weyl group. The
+computation uses only the root data, the residue cardinality q and the Haar measure, never the
+invertibility of 2, so it holds for every p; Harris's unitary formulas are the case of the
+quasi-split unitary groups.
+
+**Checks.**
+
+- For G = GL_1 the formula gives Γ_t(ϖ^m) = t^m and the double coset volume 1.
+- For GL_2, λ = (1, 0), the volume of K₀ diag(ϖ, 1)K₀ is q + 1, equal to 3 at q = 2: the dyadic
+  case is not excluded by any factor 1/2.
+- At the Satake parameter of the trivial representation of GL_2, Γ_t ≡ 1; the formula there is
+  the limit along regular t of the Weyl-group sum, whose individual terms have poles at singular
+  t that cancel in the sum.
+
 ### Examples
 
 The checks compute `S([K diag(ϖ, 1) K]) = q^{1/2}(X₁ + X₂)` for GL_2, the identity transform for a
@@ -3301,7 +3382,7 @@ scaling behaviour.
 SR.1 (the spherical Hecke algebra and its comparison with the double-coset ring) and SR.2
 (parabolic induction and the modulus); SR.0d for the derived Satake statement; ModularForms
 layer 2; ReductiveGroups layers 3 and 7; ReductiveGroupsPartII RG2.1, RG2.4 and RG2.5;
-ClassFieldTheory layer 9; ProfiniteCohomology layer 10 for the finite-group cohomology comparison.
+ClassFieldTheory layer 9; ProfiniteCohomology layer 10 for the finite-group cohomology comparison. SR.4.6 also uses ReductiveGroupsPartII RG2.3.
 
 ## Layer SR.5: integral local families for GL_n
 
@@ -4969,7 +5050,7 @@ and Klingen computations for GSp_4 with their Galois applications, for the GL_2 
 and for the minimal-lift line of integral families consume the spherical products, the spin
 polynomial and co-Whittaker families of SR.4–SR.5, and the
 families of Galois representations of the modularity-lifting roadmaps are matched against the
-integral local families of SR.5. GanGrossPrasadUnitaryGroups consumes SR.5.4 (unitary principal series of GL_k) in its §3.10 and SR.5.5 (mirabolic restriction of cuspidal representations) in its §2.4.
+integral local families of SR.5. GanGrossPrasadUnitaryGroups consumes SR.5.4 (unitary principal series of GL_k) in its §3.10 and SR.5.5 (mirabolic restriction of cuspidal representations) in its §2.4. It also consumes SR.3.5 (auxiliary cuspidal data for classical groups) in its §2.4 and SR.4.6 (spherical matrix coefficients and Whittaker vectors) in its §5.3.
 
 | Supplier target | Consumer | Conventions |
 |---|---|---|
@@ -5474,3 +5555,5 @@ Locators use the printed page numbers of the following editions.
 
 - [Kramer] L. Kramer, *Locally Compact Groups and Lie Groups*, Chapter 1, version of 19 May 2020, Lemma 1.41, Proposition 1.43 and Theorem 1.44, pp. 17–19, [author copy](https://www.uni-muenster.de/AGKramer/content/ch1.pdf).
 - [GGP09] W. T. Gan, B. H. Gross and D. Prasad, *Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups*, [arXiv:0909.2999v1](https://arxiv.org/abs/0909.2999v1) (2009); page numbers are those of arXiv v1.
+- [Harris] R. N. Harris, *The refined Gross–Prasad conjecture for unitary groups*, [arXiv:1201.0518v2](https://arxiv.org/abs/1201.0518v2) (2012); page numbers are those of arXiv v2.
+- [Zhang14] W. Zhang, *Automorphic period and the central value of Rankin–Selberg L-function*, J. Amer. Math. Soc. 27 (2014), 541–612, [arXiv:1208.6280v4](https://arxiv.org/abs/1208.6280v4); page numbers are those of arXiv v4.
