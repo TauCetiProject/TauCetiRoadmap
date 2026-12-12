@@ -31,15 +31,17 @@ objective does not decrease. With standard bit mutation of rate `1/n`:
   and flips bit `i`. With rate `1/n` and `n ≥ 2` it lies between `(n² + n)/2` and
   `((e − 1)n² + n)/2`.
 
-The roadmap rests on Mathlib's conditional expectations, stopping times and hitting times, on
-Tau Ceti's path law of a Markov chain and its Markov property (the library that grew out of
-MarkovChainsAndRenewal), and on HittingAndCoverTimes, whose mean hitting time it copies and
-whose characterisation of mean hitting times by linear equations gives the exact value for
-random local search.
+The roadmap rests on Mathlib's conditional expectations, stopping times and hitting times, and
+on Tau Ceti's Markov-chain library: the path law of a chain and its Markov property (the path
+law is set up in MarkovChainsAndRenewal), and the mean hitting time of a set with its
+characterisation by first-step equations (the subject of HittingAndCoverTimes), which gives the
+exact value for random local search.
 
 Below, Layer 1 proves the drift theorems for adapted processes; Layer 2 the drift bound and
 fitness levels for Markov chains; Layer 3 defines the mutation chains and treats OneMax and
-lower bounds for every objective; Layer 4 treats LeadingOnes. Layers 3 and 4 use Layer 2.
+lower bounds for every objective; Layer 4 treats LeadingOnes. No later layer uses Layer 1. Of
+the applications only the OneMax upper bound uses Layer 2 (the fitness-level method); Layer 4
+uses the chains defined in Layer 3.
 
 ## Conventions
 
@@ -60,10 +62,11 @@ lower bounds for every objective; Layer 4 treats LeadingOnes. Layers 3 and 4 use
 - **Conditional on the start.** Each conclusion of Layer 1 is stated on every event `A ∈ ℱ 0`
   (`E[τ; A]` is `∫⁻ ω in A, τ ω`), which is the source's bound on `E[τ | X 0]` in integrated
   form; `A = Ω` gives the unconditional bound.
-- **Markov chains.** `S` is a measurable space with measurable singletons, `κ` a Markov kernel
+- **Markov chains.** `S` is a measurable space, `κ` a Markov kernel
   on `S`, and the chain with initial law `ν` has Tau Ceti's path law `markovChainLaw ν κ` on
-  `ℕ → S`. `meanHittingTime κ ν A` is the mean of the first time `n ≥ 0` at which the
-  coordinate process is in `A`; it is copied verbatim from HittingAndCoverTimes 1.1.
+  `ℕ → S`. Tau Ceti's `ProbabilityTheory.Kernel.meanHittingTime κ ν A` is the mean, in `ℝ≥0∞`,
+  of the first time `n ≥ 0` at which the coordinate process is in `A` (`⊤` on paths that never
+  enter `A`).
 - **Bit strings.** The search space is `Fin n → Bool` with `true` for a one; it is finite, and
   every set of strings is measurable. `n = 0` is allowed: then there is one string and every
   hitting time of it is `0`.
@@ -105,6 +108,9 @@ conditional expectation, and on `A ∩ {τ ≤ t}` the stopped process does not 
 `δ ∫_A (t ∧ τ) ≤ ∫_A X 0 − ∫_A X (t ∧ τ) ≤ ∫_A X 0`, since `X (t ∧ τ) ≥ 0`. Each `X (t ∧ τ)` is
 a finite sum of the integrable `X s` on `{t ∧ τ = s}`. Let `t → ∞` by monotone convergence.
 
+*Needs:* Mathlib `IsStoppingTime`, `MeasureTheory.setIntegral_condExp`,
+`MeasureTheory.stoppedProcess`, `MeasureTheory.lintegral_iSup`.
+
 **Checks.**
 
 - Nonnegativity is needed (Kötzing–Krejca, Example 6, p. 8): for `n = 3`, let `X 0 = 1` and let
@@ -118,9 +124,6 @@ a finite sum of the integrable `X s` on `{t ∧ τ = s}`. Let `t → ∞` by mon
   `1/10`. For every `t`, `P(X t = 2) = 11/20` and `E[X t − X (t+1) | X t = 2] = 18/11 ≥ 1`, while
   `E[X 0] = 11/10` and the first time `X = 0` is infinite with probability `1/10`. The
   hypothesis of 1.1 fails on the constant path, whose drift before `τ` is `0`.
-
-*Needs:* Mathlib `IsStoppingTime`, `MeasureTheory.setIntegral_condExp`,
-`MeasureTheory.stoppedProcess`, `MeasureTheory.lintegral_iSup`.
 
 ### 1.2 Additive drift: the lower bound
 
@@ -139,6 +142,9 @@ dominated by `|X 0| + Σ_{s<τ} |X (s+1) − X s|`, whose integral over `A` is a
 `∫_A |X 0| + c ∫_A τ < ∞` (apply the step bound on `A ∩ {s < τ} ∈ ℱ s` and sum over `s`).
 Dominated and monotone convergence give `∫_A X τ + δ ∫_A τ ≥ ∫_A X 0`, and `X τ ≤ 0`.
 
+*Needs:* Mathlib `MeasureTheory.setIntegral_condExp`, `MeasureTheory.stoppedProcess`,
+`MeasureTheory.tendsto_integral_of_dominated_convergence`, `MeasureTheory.lintegral_iSup`.
+
 **Checks.**
 
 - The step bound is needed (Kötzing–Krejca, Example 8, p. 9): with `δ = 1/2`, `X 0 = 2` and
@@ -148,9 +154,6 @@ Dominated and monotone convergence give `∫_A X τ + δ ∫_A τ ≥ ∫_A X 0`
   right side `0`.
 - Exactness: for a deterministic process decreasing by exactly `δ`, from `X 0 = kδ`, both 1.1 and
   1.2 give `E[τ] = k` for the first time `X ≤ 0`.
-
-*Needs:* Mathlib `MeasureTheory.setIntegral_condExp`, `MeasureTheory.stoppedProcess`,
-`MeasureTheory.tendsto_integral_of_dominated_convergence`, `MeasureTheory.lintegral_iSup`.
 
 ### 1.3 Variable drift
 
@@ -179,6 +182,10 @@ process `g ∘ X` is adapted, integrable and nonnegative up to `T`, and 1.1 with
 stopping time `T` (Mathlib `Adapted.isStoppingTime_hittingAfter`) gives the bound, since
 `g (X 0) = xmin / h xmin + ∫_{xmin}^{X 0} 1/h` almost surely.
 
+*Needs:* §1.1; Mathlib `Adapted.isStoppingTime_hittingAfter`,
+`MeasureTheory.condExp_mul_of_stronglyMeasurable_left`, `AntitoneOn.intervalIntegrable`,
+`intervalIntegral`.
+
 **Checks.**
 
 - `X 0 ≥ xmin` is needed: with `xmin = 1`, `D = [1, ∞)`, `h = 1` on `D` and `h = 1/4` on
@@ -189,10 +196,6 @@ stopping time `T` (Mathlib `Adapted.isStoppingTime_hittingAfter`) gives the boun
   `2` with probability `1/2` and go to `0` otherwise. The drift at `2` is `1`; with `h = 4` on
   `[1, 2)` and `h 2 = 1` the bound is `1/4 + 1/4 = 1/2`, but `E[T] = 2`. Every monotone `h` with
   `h 2 ≤ 1` has `h ≤ 1` on `[1, 2]`, and the bound is then at least `2`.
-
-*Needs:* 1.1; Mathlib `Adapted.isStoppingTime_hittingAfter`,
-`MeasureTheory.condExp_mul_of_stronglyMeasurable_left`, `AntitoneOn.intervalIntegrable`,
-`intervalIntegral`.
 
 ### 1.4 Multiplicative drift
 
@@ -205,6 +208,8 @@ Corollary 11, p. 11, proof in Appendix A.5, p. 17).
 Route: 1.3 with `D = [xmin, ∞)` and `h x = δ x`, which is monotone and positive on `D`; then
 `xmin / h xmin = 1/δ` and `∫_{xmin}^{X 0} 1/(δ z) dz = log (X 0 / xmin)/δ`.
 
+*Needs:* §1.3.
+
 **Checks.**
 
 - Nonnegativity is needed: with `xmin = 1`, `δ = 1`, `X 0 = 1`, let `X` stay with probability
@@ -212,8 +217,6 @@ Route: 1.3 with `D = [xmin, ∞)` and `h x = δ x`, which is monotone and positi
   `(1 + log 1)/1 = 1`, but `E[T] = 2`.
 - `δ > 0` is needed: the constant process `X = 1` with `xmin = 1/2` satisfies the hypothesis with
   `δ = 0`, never goes below `xmin`, and `ofReal (… / 0) = 0`.
-
-*Needs:* 1.3.
 
 ### 1.5 Multiplicative drift: the upper tail
 
@@ -236,6 +239,8 @@ the first step because `X (t+1) ≥ 0` on `{t+1 ≤ T}`. Since `∫_A Z t ≥ 0`
 when `1 − δ < 0` the step gives `∫_A Z (t+1) ≤ 0`. Finally `X t ≥ xmin` on `{t < T}`, so
 `xmin · μ (A ∩ {t < T}) ≤ ∫_A Z t`.
 
+*Needs:* Mathlib `MeasureTheory.setIntegral_condExp`, `Real.add_one_le_exp`.
+
 **Checks.**
 
 - As an inequality of real numbers, the form `(1 − δ)^t` in place of `exp (−δ t)` is false for
@@ -246,14 +251,18 @@ when `1 − δ < 0` the step gives `∫_A Z (t+1) ≤ 0`. Finally `X t ≥ xmin`
 - `xmin > 0` is needed: with `xmin = 0` the right side is `ofReal (… / 0) = 0`, while a process
   that is constant at `1` has `T = ⊤`, drift `0`, and satisfies the hypotheses with `δ = 0`.
 
-*Needs:* Mathlib `MeasureTheory.setIntegral_condExp`, `Real.add_one_le_exp`.
-
 ### Examples
 
 - The coupon collector as a process: the number of missing coupons decreases by one with
   probability `k/n` when `k ≥ 1` are missing; 1.4 with `xmin = 1` and `δ = 1/n` gives
   `E[T] ≤ n (1 + log k)` from `k` missing coupons (Lengler, Example 4, pp. 13–14, gives the same
   bound with `k = n`).
+- OneMax under standard bit mutation as a process: for `n ≥ 1`, rate `1/n` and
+  `q = (1 − 1/n)^(n−1)/n`, the number of zeros `X t` of the elitist chain of Layer 3 never
+  increases, and from `j` zeros a step that flips exactly one zero and no other bit has
+  probability `jq`, so the expected decrease is at least `q X t`. Then 1.5 with `xmin = 1` and
+  `δ = q` gives `P(T > t) ≤ k e^(−qt)` from a string with `k` zeros, `T` the time the all-ones
+  string is reached.
 
 ### Dependencies
 
@@ -263,29 +272,31 @@ when `1 − δ < 0` the step gives `∫_A Z (t+1) ≤ 0`. Finally `X t ≥ xmin`
 
 ### 2.1 The drift bound for Markov chains
 
-`meanHittingTime κ ν A` is copied verbatim from HittingAndCoverTimes 1.1:
+The mean hitting time is Tau Ceti's `ProbabilityTheory.Kernel.meanHittingTime κ ν A`,
 `∫⁻ ω, ENat.toENNReal (hittingAfter (fun n ω => ω n) A 0 ω) ∂markovChainLaw ν κ`.
 
 Prove `meanHittingTime_le_of_drift`: let `ν` be a probability measure, `A` a measurable set,
 `g : S → ℝ≥0∞` measurable and `δ > 0`, and suppose `∫⁻ y, g y ∂κ x + ofReal δ ≤ g x` for every
-`x ∉ A`. Then `meanHittingTime κ ν A ≤ (∫⁻ x, g x ∂ν) / ofReal δ`. This is the Markov-chain form
+`x ∉ A`. Then `κ.meanHittingTime ν A ≤ (∫⁻ x, g x ∂ν) / ofReal δ`. This is the Markov-chain form
 of the additive drift theorem, which Kötzing–Krejca (pp. 1–2) trace to He and Yao and to Hajek;
 the statement here is on a general measurable state space, with an extended-valued potential
 and no integrability condition. (Proved here.)
 
-Route: let `T` be the hitting time of `A` by the coordinate process. The event `{t < T}` is
-`{ω 0 ∉ A, …, ω t ∉ A}`, a preimage under the prefix map `ω ↦ (ω 0, …, ω t)`, so it lies in
-`Filtration.piLE t` (Tau Ceti `piLE_eq_comap_prefix`). The Markov property in prefix form (Tau
-Ceti `markovChainLaw_map_prefix_succ_eq_compProd`: the law of the prefix and the next state is
-the prefix law composed with `κ` at the last coordinate) and `Measure.lintegral_compProd` give,
-for every event `B` of the prefix up to `t`,
-`∫⁻_B g (ω (t+1)) = ∫⁻_B (∫⁻ g dκ (ω t))`. With `B = {t < T}`, on which `ω t ∉ A`,
-`∫⁻_{t+1<T} g (ω (t+1)) + ofReal δ · P(t < T) ≤ ∫⁻_{t<T} g (ω t)`. Summing from `0` to `t`,
-`ofReal δ · Σ_{s ≤ t} P(s < T) ≤ ∫⁻ g (ω 0) = ∫⁻ g dν` (Tau Ceti `markovChainLaw_map_eval_zero`),
-and `E[T] = Σ_s P(s < T)` by monotone convergence. On a countable state space the bound also
-follows from HittingAndCoverTimes 1.2
-(`TauCetiRoadmap.HittingAndCoverTimes.isLeast_meanHittingTime`): the iterates from `0` of the
-first-step map stay below `g/δ`, and their supremum is a solution of the first-step equations.
+Route: put `h = g / ofReal δ`, a measurable function with values in `ℝ≥0∞`. Since
+`0 < ofReal δ < ⊤`, dividing the hypothesis by `ofReal δ` (division is multiplication by the
+finite constant `(ofReal δ)⁻¹`, which distributes over the sum and passes through the integral by
+`MeasureTheory.lintegral_mul_const'`) gives `1 + ∫⁻ y, h y ∂κ x ≤ h x` for every `x ∉ A`. Tau
+Ceti `ProbabilityTheory.Kernel.meanHittingTime_dirac_le` (every supersolution of the first-step
+equations off a measurable `A` dominates the mean hitting times from fixed states) gives
+`κ.meanHittingTime (dirac x) A ≤ h x` for every `x`, and averaging over `ν`
+(`ProbabilityTheory.Kernel.meanHittingTime_eq_lintegral`) gives
+`κ.meanHittingTime ν A ≤ ∫⁻ h dν = (∫⁻ g dν) / ofReal δ`, again by
+`MeasureTheory.lintegral_mul_const'`.
+
+*Needs:* Tau Ceti `ProbabilityTheory.Kernel.meanHittingTime`,
+`ProbabilityTheory.Kernel.meanHittingTime_dirac_le`,
+`ProbabilityTheory.Kernel.meanHittingTime_eq_lintegral`; Mathlib
+`MeasureTheory.lintegral_mul_const'`.
 
 **Checks.**
 
@@ -295,16 +306,12 @@ first-step map stay below `g/δ`, and their supremum is a solution of the first-
 - `δ > 0` is needed: `g = 0` and `δ = 0` satisfy the hypothesis, and the right side is
   `0 / 0 = 0` in `ℝ≥0∞`, while every start outside `A` has mean hitting time at least `1`.
 
-*Needs:* HittingAndCoverTimes 1.1 (`meanHittingTime`, copied); Tau Ceti
-`markovChainLaw_map_prefix_succ_eq_compProd`, `markovChainLaw_map_eval_zero`,
-`piLE_eq_comap_prefix`; Mathlib `Measure.lintegral_compProd`, `MeasureTheory.lintegral_iSup`.
-
 ### 2.2 The fitness-level method
 
 Prove `meanHittingTime_le_of_fitnessLevels`: let `f : S → ℕ` be measurable, `m ∈ ℕ` and
 `p : ℕ → ℝ≥0∞`. Suppose that for every `x` with `f x < m`, `κ x {y | f y < f x} = 0` (no step
 to a lower level) and `p (f x) ≤ κ x {y | f x < f y}`. Then for every probability measure `ν`,
-`meanHittingTime κ ν {y | m ≤ f y} ≤ ∫⁻ x, Σ_{f x ≤ i < m} (p i)⁻¹ ∂ν`.
+`κ.meanHittingTime ν {y | m ≤ f y} ≤ ∫⁻ x, Σ_{f x ≤ i < m} (p i)⁻¹ ∂ν`.
 
 Source: Doerr, "Probabilistic tools", Theorem 1.8.6 and the remark after its proof, which gives
 the expectation form `E[T] ≤ Σ_i 1/p_i` (the domination version is proved there via
@@ -316,6 +323,8 @@ with `f x = i < m` the chain stays on level `i`, where `g = g x`, or moves up, w
 `g ≤ g x − (p i)⁻¹`; with `r = κ x {f > i} ≥ p i`,
 `∫⁻ g dκ x ≤ g x − r (p i)⁻¹ ≤ g x − 1`.
 
+*Needs:* §2.1.
+
 **Checks.**
 
 - Random local search on OneMax (3.5) meets the bound with equality.
@@ -325,8 +334,6 @@ with `f x = i < m` the chain stays on level `i`, where `g = g x`, or moves up, w
   and `1` move to `2` or to `0` with probability `1/2` each. Then `p 0 = 1`, `p 1 = 1/2`, the
   bound from `0` is `3`, but the mean time from `0` is `4`.
 
-*Needs:* 2.1.
-
 ### Examples
 
 - A chain on `ℕ` that moves from `k ≥ 1` to `k − 1` with probability `1/2` and to `k + 1`
@@ -335,8 +342,7 @@ with `f x = i < m` the chain stays on level `i`, where `g = g x`, or moves up, w
 
 ### Dependencies
 
-2.1 uses HittingAndCoverTimes 1.1 and Tau Ceti's Markov property. 2.2 uses 2.1. Layer 2 does not
-use Layer 1.
+2.1 uses Tau Ceti's mean hitting times. 2.2 uses 2.1. Layer 2 does not use Layer 1.
 
 ## Layer 3: elitist mutation chains; OneMax and lower bounds
 
@@ -348,6 +354,9 @@ Define `oneMax`, `leadingOnes`, `offspring x m` (the coordinatewise exclusive or
 `Kernel.ofFunOfCountable`, a Markov kernel for every probability law `M`), `bitFlipMask n p`
 (the product `Measure.pi` of `bernoulliMeasure true false p`) and `rlsMask n` (the image of the
 uniform law on `Fin n` under `i ↦ (j ↦ decide (j = i))`), both probability measures.
+
+*Needs:* Mathlib `ProbabilityTheory.Kernel.ofFunOfCountable`, `MeasureTheory.Measure.pi`,
+`ProbabilityTheory.bernoulliMeasure`, `ProbabilityTheory.uniformOn`.
 
 **Checks.**
 
@@ -364,7 +373,8 @@ uniform law on `Fin n` under `i ↦ (j ↦ decide (j = i))`), both probability m
 ### 3.2 OneMax: the upper bound
 
 Prove `meanHittingTime_oneMax_le`: for rate `1/n` and every `x` with `k` zeros,
-`meanHittingTime (elitistKernel oneMax (bitFlipMask n p)) (dirac x) {fun _ => true}` is at most
+`Kernel.meanHittingTime (elitistKernel oneMax (bitFlipMask n p)) (dirac x) {fun _ => true}` is
+at most
 `ofReal (n H_k / (1 − 1/n)^(n−1))`, and at most `ofReal (e n (1 + log n))`.
 
 Source: Doerr, "Probabilistic tools", Lemma 1.10.36(a), which states `E[T] ≤ e n H_n` from a
@@ -378,6 +388,8 @@ at least when exactly one of those zeros is flipped and no other bit. The sum is
 `1 + 1/(n−1) ≤ e^(1/(n−1))` (`Real.add_one_le_exp`) for `n ≥ 2`; for `n ≤ 1` both sides are
 direct.
 
+*Needs:* §§2.2, 3.1; Mathlib `harmonic`, `harmonic_le_one_add_log`, `Real.add_one_le_exp`.
+
 **Checks.**
 
 - Exact means for `n ≤ 6` at every start satisfy the first bound, with equality at every start
@@ -385,8 +397,6 @@ direct.
 - `n = 2`: from `00` the mean is `4` (bound `6`), from `01` it is `4` (bound `4`), and from a
   uniform start `3`. `n = 3`: from `000` the mean is `189/22` (bound `99/8`), from a uniform
   start `1161/176`.
-
-*Needs:* 2.2; Mathlib `harmonic`, `harmonic_le_one_add_log`, `Real.add_one_le_exp`.
 
 ### 3.3 The lower tail
 
@@ -410,6 +420,10 @@ cases it differs from `x⋆` at every position of `D x` that the mask `m` leaves
 expectation of the right side is `(p + (1 − p) a t)^|D x| = a (t+1) ^ |D x|`. Averaging over the
 uniform start, `2^(−n) Σ_x a t ^ |D x| = ((1 + a t)/2)^n = (1 − (1 − p)^t/2)^n`.
 
+*Needs:* §3.1; Tau Ceti `MeasureTheory.Measure.markovChainLaw_map_shift_iterate`,
+`MeasureTheory.Measure.markovChainLaw_eq_comp`; Mathlib `MeasureTheory.Measure.pi`,
+`ProbabilityTheory.bernoulliMeasure`.
+
 **Checks.**
 
 - For `1 ≤ n ≤ 3`, every target point, `t ≤ 10`, rates `1/n, 1/3, 1/2, 1` and the objectives OneMax,
@@ -420,9 +434,6 @@ uniform start, `2^(−n) Σ_x a t ^ |D x| = ((1 + a t)/2)^n = (1 − (1 − p)^t
   is attained for every `t`: `P(T ≤ t) = 1 − 2^(−(t+1))`.
 - The exponential form `exp(−n^ε)` at time `(1 − ε)(n − 1) log(n/2)` fails at `ε = 1`: the time
   is `0`, and `P(T ≤ 0) = 2^(−n) > e^(−n)` for every `n ≥ 1`.
-
-*Needs:* 3.1; Tau Ceti `Measure.markovChainLaw_map_shift_iterate`, `Measure.markovChainLaw_eq_comp`;
-Mathlib `Measure.pi`, `bernoulliMeasure`.
 
 ### 3.4 The lower bound in expectation
 
@@ -437,36 +448,39 @@ Route: for `n ≤ 2` the right side is `0` (`log 1 = 0`, and `log 0 = 0` at `n =
 `P(T ≤ s) ≤ (1 − 1/n)^n ≤ e^(−1)` (`Real.one_sub_div_pow_le_exp_neg`). Hence
 `E[T] = Σ_s P(T > s) ≥ (⌊L⌋ + 1)(1 − e^(−1)) ≥ (1 − e^(−1)) L`.
 
+*Needs:* §3.3; Tau Ceti `ProbabilityTheory.Kernel.meanHittingTime`; Mathlib
+`Real.one_sub_div_pow_le_exp_neg`, `Real.add_one_le_exp`.
+
 **Checks.**
 
 - For OneMax and `n = 3` the bound is `(1 − 1/e) · 2 log (3/2) < 1`, because
   `log (3/2) < 1/2` (that is, `e > 9/4`), and the exact mean from a uniform start is
   `1161/176 ≥ 1`.
 
-*Needs:* 3.3; Mathlib `Real.one_sub_div_pow_le_exp_neg`, `Real.add_one_le_exp`.
-
 ### 3.5 Random local search on OneMax
 
-Prove `meanHittingTime_rls_oneMax`: for `n ≥ 1` and `x` with `k` zeros,
-`meanHittingTime (elitistKernel oneMax (rlsMask n)) (dirac x) {fun _ => true} = ofReal (n H_k)`.
+Prove `meanHittingTime_rls_oneMax`: for `n ≥ 1` and `x` with `k` zeros, the mean hitting time
+of the all-ones string by `elitistKernel oneMax (rlsMask n)` from `dirac x` is `ofReal (n H_k)`.
 
 Source: Doerr, "Probabilistic tools", Theorem 1.9.1, proof printed (sum of geometric waiting
 times), for the coupon collector from no coupon (`k = n`), and the remark before it that random
 local search on OneMax is the coupon collector started with the coupons already present; the
-form for every start is proved here. Route: HittingAndCoverTimes 1.3
-(`TauCetiRoadmap.HittingAndCoverTimes.meanHittingTime_ne_top_and_eq_iff`, for a finite state
-space from which the target is
-reachable): the function `h x = n H_k` vanishes at the all-ones string and satisfies
+form for every start is proved here. Route: Tau Ceti
+`ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff` (on a finite state space from every
+state of which some power of the kernel charges the target, the mean hitting times are finite and
+form the unique real solution of the first-step equations): the function `h x = n H_k`
+vanishes at the all-ones string and satisfies
 `h x = 1 + Σ_y κ(x, y) h y` elsewhere, because a flip of one of the `k` zeros (probability
 `k/n`) is accepted and leaves `k − 1` zeros, a flip of a one is rejected, and
 `1 + k H_(k−1) + (n − k) H_k = n H_k`. Every string reaches the all-ones string in `k` steps.
+
+*Needs:* §3.1; Tau Ceti `ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`; Mathlib
+`harmonic`.
 
 **Checks.**
 
 - `n = 1, …, 6` from all zeros: `1, 3, 11/2, 25/3, 137/12, 147/10`, equal to `n H_n`; for
   `n ≤ 6` the exact means equal `n H_k` at every start.
-
-*Needs:* 3.1; HittingAndCoverTimes 1.3; Mathlib `harmonic`.
 
 ### Examples
 
@@ -475,8 +489,9 @@ reachable): the function `h x = n H_k` vanishes at the all-ones string and satis
 
 ### Dependencies
 
-3.2 uses 2.2. 3.3 uses 3.1 and Tau Ceti's Markov property. 3.4 uses 3.3. 3.5 uses
-HittingAndCoverTimes 1.3.
+3.1 uses Mathlib only. 3.2 uses 2.2 and 3.1. 3.3 uses 3.1 and Tau Ceti's Markov property. 3.4
+uses 3.3 and Tau Ceti's mean hitting times. 3.5 uses 3.1 and Tau Ceti's linear system for mean
+hitting times.
 
 ## Layer 4: LeadingOnes
 
@@ -488,21 +503,33 @@ start, the mean time of `elitistKernel leadingOnes M` to reach the all-ones stri
 (Doerr, "Better runtime guarantees via stochastic domination", Theorem 3, p. 9, proof printed
 pp. 9–10). In the theorem `q_i` is the probability of a strict improvement from a string of
 LeadingOnes value `i`. For a mutation that adds a mask whose law does not depend on the current
-string, this probability is the mask probability above, and the proof needs this
-form: at each time the bits after position `i + 1` of the current string are uniform and
-independent of the past, because the current string is the uniform start plus masks that were
-drawn independently of those bits.
+string, this probability is the mask probability above. The proof needs a restart property:
+started at value `i` with the bits after position `i` uniform, the bits after the improved
+prefix are again uniform given what the run has revealed, namely the prefix up to its first
+zero and the masks drawn up to the first improvement. They need not be independent of the
+whole history of the string (Check below).
 
 Route (the source's): let `T_i` be the time from a string of value exactly `i` whose bits after
 position `i` are uniform, and `T'_i` the time from a string of value at least `i`, its bits from
-position `i` on uniform. The time spent at value `i` is geometric with parameter `q_i`; when the
-improvement comes, the bits after position `i + 1` are still uniform, so `T_i = Geom(q_i) +
-T'_(i+1)` and `T'_i = X_i T_i + (1 − X_i) T'_(i+1)` for a fair bit `X_i` independent of the
-rest. Hence `E T'_0 = Σ_i ½ (q_i)⁻¹`, with `(q_i)⁻¹ = ⊤` when `q_i = 0`: value `i` is then
-reached with positive probability (at least `2^(−(i+1))`, from the start) and never left. In
-Lean the mean is `meanHittingTime`, and the independence statements are statements about the
-law of the path under `markovChainLaw`, proved from the product formula for finite paths (Tau
-Ceti `markovChainLaw_map_prefix_apply_singleton`).
+position `i` on uniform. Start at value `i` with `q_i > 0` and a uniform suffix after position
+`i`, and condition on the masks drawn up to the first strict improvement. While the value is
+`i`, whether a mask is accepted and whether it improves depend only on its bits up to position
+`i` and on the prefix up to position `i`, which are known; so the waiting time is geometric with
+parameter `q_i` and the accepted masks are determined. The suffix after position `i` at the
+improvement is the initial suffix plus (modulo 2) the accepted masks restricted to it, and adding
+a fixed string preserves the uniform law, even for correlated mask bits. Hence the bits from
+position `i + 1` on are uniform given the prefix, the waiting time and the masks, so
+`T_i = Geom(q_i) + T'_(i+1)` and `T'_i = X_i T_i + (1 − X_i) T'_(i+1)` for a fair bit `X_i`
+independent of the rest. Hence `E T'_0 = Σ_i ½ (q_i)⁻¹`, with `(q_i)⁻¹ = ⊤` when `q_i = 0`:
+value `i` is then reached with positive probability (at least `2^(−(i+1))`, from the start)
+and never left. In Lean the mean is `ProbabilityTheory.Kernel.meanHittingTime`, and the
+conditional uniformity statements are statements about the law of the path under
+`markovChainLaw`, proved from the product formula for finite paths (Tau Ceti
+`TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton`).
+
+*Needs:* §3.1; Tau Ceti `ProbabilityTheory.Kernel.meanHittingTime`,
+`TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton`,
+`MeasureTheory.Measure.markovChainLaw_map_shift_iterate`.
 
 **Checks.**
 
@@ -514,9 +541,11 @@ Ceti `markovChainLaw_map_prefix_apply_singleton`).
 - Random local search (`q_i = 1/n`) gives `n²/2` (`2, 9/2, 8` for `n = 2, 3, 4`).
 - For `p = 1` and `n = 2`, `q_1 = 0`: from `10` the offspring is `01`, which is rejected, so the
   mean is `⊤`.
-
-*Needs:* 3.1; Tau Ceti `markovChainLaw_map_prefix_apply_singleton`,
-`Measure.markovChainLaw_map_shift_iterate`.
+- The suffix is uniform given the revealed information but not given the whole history: for
+  `n = 3`, rate `1/3` and a uniform start, given that the value is `0` at times `0` and `1`, the
+  last bit at time `1` is one with probability `1/2`; given in addition that the start was `000`,
+  every mask is accepted and the first mask bit was `0`, so that bit is the third mask bit, one
+  with probability `1/3`.
 
 ### 4.2 Standard bit mutation
 
@@ -527,6 +556,8 @@ guarantees", the bullet on the (1 + 1) EA after Corollary 4, pp. 11–12, which 
 Doerr and Neumann; p. 8 credits the exact mean to them and to Sudholt). Route: 4.1 with
 `q_i = (1 − p)^i p` and the geometric sum.
 
+*Needs:* §4.1.
+
 **Checks.**
 
 - For `n ≤ 6` and `p = 1/3, 1/2, 2/3` the exact means equal the formula; for `n = 1` it gives
@@ -535,15 +566,15 @@ Doerr and Neumann; p. 8 credits the exact mean to them and to Sudholt). Route: 4
 - At `p = 1` the formula is excluded: Lean's `0⁻¹ = 0` would make it `0`, while the mean is `⊤`
   for `n ≥ 2` (Check of 4.1).
 
-*Needs:* 4.1.
-
 ### 4.3 Rate `1/n`
 
 Prove `meanHittingTime_leadingOnes_bounds`: for `n ≥ 2` and rate `1/n`, from a uniform start,
-`ofReal ((n² + n)/2) ≤ meanHittingTime … ≤ ofReal (((e − 1) n² + n)/2)`. (Proved here from 4.2;
-Doerr, pp. 11–12, gives only the asymptotic form `½ (e − 1 − o(1)) n²` at `p = 1/n`.) Route: at
-`p = 1/n` the formula of 4.2 is `(n²/2) (u − (n − 1)/n)` with `u = (1 + 1/(n − 1))^(n−1)`, and
-`2 ≤ u ≤ e` by Bernoulli's inequality and `Real.add_one_le_exp`.
+`ofReal ((n² + n)/2) ≤ Kernel.meanHittingTime … ≤ ofReal (((e − 1) n² + n)/2)`. (Proved here
+from 4.2; Doerr, pp. 11–12, gives only the asymptotic form `½ (e − 1 − o(1)) n²` at `p = 1/n`.)
+Route: at `p = 1/n` the formula of 4.2 is `(n²/2) (u − (n − 1)/n)` with
+`u = (1 + 1/(n − 1))^(n−1)`, and `2 ≤ u ≤ e` by Bernoulli's inequality and `Real.add_one_le_exp`.
+
+*Needs:* §4.2; Mathlib `Real.add_one_le_exp`, `one_add_mul_le_pow`.
 
 **Checks.**
 
@@ -552,17 +583,19 @@ Doerr, pp. 11–12, gives only the asymptotic form `½ (e − 1 − o(1)) n²` a
 - `n ≥ 2` is needed: for `n = 1` the rate is `1`, the mean is `1/2`, and the lower bound would be
   `1`.
 
-*Needs:* 4.2; Mathlib `Real.add_one_le_exp`, `one_add_mul_le_pow`.
-
 ### Examples
 
-- The optimal static rate for LeadingOnes is not `1/n`; Doerr (p. 8) reports that `p = 1.59/n`
-  improves the time by about 16%, citing Böttcher, Doerr and Neumann. The formula of 4.2 is
-  what such comparisons evaluate.
+- The rate `1/n` is not the best static rate for LeadingOnes: Doerr (p. 12, crediting Böttcher,
+  Doerr and Neumann) gives `p ≈ 1.59/n` as the asymptotically best static rate. At rate `c/n`
+  the formula of 4.2 is `(e^c − 1) n²/(2c²) + O(n)`; the leading coefficient falls from
+  `0.85914…` at `c = 1` to `0.77207…` at `c = 1.59`, an asymptotic saving of about 10.13%. For
+  small `n` the comparison can go the other way: at `n = 2` the mean rises from `3` to
+  `24100/6519`.
 
 ### Dependencies
 
-4.1 uses 3.1 and Tau Ceti's Markov property. 4.2 uses 4.1. 4.3 uses 4.2.
+4.1 uses 3.1, Tau Ceti's mean hitting times and Tau Ceti's Markov property. 4.2 uses 4.1. 4.3
+uses 4.2.
 
 ## Scope and ownership
 
@@ -574,12 +607,15 @@ LeadingOnes, and the hitting-time results of Layers 3 and 4.
 Left to other roadmaps and to the libraries:
 
 - the path law of a Markov chain, its finite-dimensional laws and its Markov property are Tau
-  Ceti library, grown from MarkovChainsAndRenewal (Layer 0, items 1–2, and Layer 1, items 1–2);
-  this roadmap uses the declarations and restates none;
+  Ceti library, used in MarkovChainsAndRenewal (the path law in its Conventions, the path-valued
+  Markov property in §1.2); this roadmap uses the declarations and restates none;
 - the mean hitting time of a set and its characterisation as the least, or for finite chains the
-  unique, solution of the first-step equations are HittingAndCoverTimes (1.1–1.3): the
-  definition is copied verbatim, and 1.3 is cited in 3.5; 2.1 is a drift bound, not a
-  characterisation;
+  unique, solution of the first-step equations are HittingAndCoverTimes (1.1–1.3), proved in Tau
+  Ceti (`ProbabilityTheory.Kernel.meanHittingTime`,
+  `ProbabilityTheory.Kernel.isLeast_meanHittingTime`,
+  `ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`): this roadmap states its means
+  with the library's definition, 2.1 cites the supersolution bound, and 3.5 the linear system;
+  2.1 is a drift bound, not a characterisation;
 - Mathlib supplies conditional expectation, filtrations, stopping and hitting times, harmonic
   numbers and their logarithmic bounds; optional stopping is used only through the defining
   property of the conditional expectation;
@@ -589,6 +625,17 @@ Left to other roadmaps and to the libraries:
   connected network on `n` vertices of the conductance of `e` times the effective resistance
   between its endpoints is `n − 1`) is unrelated to the drift theorems
   here.
+
+Prior formalization: two Lean libraries under the Apache 2.0 licence contain theorems matching
+statements of Layers 3 and 4, each in its own model of the chain. The ECRuntime library
+(`github.com/UAI-VUT-Brno/Runtime-analysis-of-evolutionary-computation-algorithms`, file
+`ECRuntime/LeadingOnesOccupationTotalClosure.lean`,
+`ECRuntime.leadingOnesUniformFirstHittingTimeExpectation_eq_finiteSum`) gives the exact
+LeadingOnes mean from a uniform start under standard bit mutation with `0 < p < 1`, the
+statement of 4.2. Its extract in lean-pool (`github.com/LeanPool/lean-pool`, file
+`LeanPool/ECRuntime/OneMaxRLSExact.lean`, `ECRuntime.oneMaxRLS_runtimeSup_eq_harmonic`) gives the
+exact mean `n H_k` of random local search on OneMax from every start, the statement of 3.5.
+Neither is a dependency of Tau Ceti, so both statements are made here.
 
 Not treated here: lower bounds under variable or multiplicative drift, negative drift and
 concentration of hitting times beyond 1.5; the bound `e n log n − O(n)` for OneMax; runtimes on
@@ -630,38 +677,36 @@ and no-free-lunch theorems for optimization or for learning.
 ### From Tau Ceti
 
 - `TauCeti.Probability.markovChainLaw` (`TauCeti/Probability/Process/MarkovChain.lean`), with
-  `TauCeti.Probability.markovChainLaw_map_eval_zero` (the chain starts from `ν`),
-  `TauCeti.Probability.markovChainLaw_map_prefix_succ_eq_compProd` (for s-finite `ν`, the joint
-  law of `(X 0, …, X n)` and `X (n+1)` is the prefix law composed with `κ` at the last state),
   `TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton` (measurable singletons: the
   mass of a finite path is the initial weight times the product of transition weights) and
   `MeasureTheory.Measure.markovChainLaw_eq_comp` (the path law is the path-law kernel integrated
   against `ν`).
 - `MeasureTheory.Measure.markovChainLaw_map_shift_iterate` (for finite `ν`, the path seen from
   time `n` is the chain started from `(κ ^ n) ∘ₘ ν`)
-  (`TauCeti/Probability/MarkovChain/MarkovProperty.lean`); in the same file,
-  `MeasureTheory.Measure.condExp_shift_iterate_markovChainLaw` is the conditional-expectation
-  form of the Markov property, an alternative for 2.1 when `g` is bounded.
-- `MeasureTheory.Filtration.piLE_eq_comap_prefix`
-  (`TauCeti/Probability/Process/PathLaw/Filtration.lean`:
-  `piLE n` is generated by the prefix of length `n + 1`).
+  (`TauCeti/Probability/MarkovChain/MarkovProperty.lean`).
+- `ProbabilityTheory.Kernel.meanHittingTime` (for a Markov kernel `κ`, an initial measure `ν` and
+  a set `A`: the lower integral of the first entrance time of `A`, counting time zero, against
+  `markovChainLaw ν κ`), `ProbabilityTheory.Kernel.meanHittingTime_dirac_le` (measurable `A`:
+  every `h : S → ℝ≥0∞` with `1 + ∫⁻ y, h y ∂κ x ≤ h x` for all `x ∉ A` bounds every
+  `κ.meanHittingTime (dirac x) A`) and `ProbabilityTheory.Kernel.meanHittingTime_eq_lintegral`
+  (measurable `A`: the mean from `ν` is `∫⁻ x, κ.meanHittingTime (dirac x) A ∂ν`)
+  (`TauCeti/Probability/MarkovChain/MeanHittingTime/Basic.lean`).
+- `ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff` (finite state space, some power of
+  `κ` charging `A` from every state: the means from fixed states are finite and, read in `ℝ`,
+  form the unique real solution of the first-step equations)
+  (`TauCeti/Probability/MarkovChain/MeanHittingTime/LinearSystem.lean`).
 
 ### From TauCetiRoadmap.MarkovChainsAndRenewal
 
-- Layer 0, item 2 (marginals, uniqueness from the prefix recursion, the path-law kernel) and
-  Layer 1, item 2 (the path-valued Markov property): consumed through the Tau Ceti declarations
-  listed above, which realise them.
+- Conventions 1 (the path law `markovChainLaw ν κ` of a chain and the path-law kernel) and §1.2
+  (the path-valued Markov property): consumed only through the Tau Ceti declarations listed
+  above.
 
 ### From TauCetiRoadmap.HittingAndCoverTimes
 
-- 1.1 `meanHittingTime` (copied verbatim, with its `variable` line).
-- 1.2 `TauCetiRoadmap.HittingAndCoverTimes.isLeast_meanHittingTime` (countable state space: the
-  mean hitting time is the least
-  solution in `ℝ≥0∞` of the first-step equations), as the alternative route of 2.1.
-- 1.3 `TauCetiRoadmap.HittingAndCoverTimes.meanHittingTime_ne_top_and_eq_iff` (finite state
-  space, target reachable from every state:
-  the mean hitting times are finite and form the unique real solution of the first-step
-  equations), in 3.5.
+- §§1.1–1.3 (the mean hitting time, the least solution of the first-step equations, the real
+  linear system): consumed only through the Tau Ceti declarations listed above, which prove
+  them.
 
 ## References
 

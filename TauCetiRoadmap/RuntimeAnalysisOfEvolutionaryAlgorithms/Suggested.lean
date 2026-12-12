@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Probability.Process.MarkovChain
+import TauCeti.Probability.MarkovChain.MeanHittingTime.Basic
 
 /-!
 # Runtime analysis of evolutionary algorithms: target signatures
@@ -16,10 +16,11 @@ stopping time takes values in `ℕ∞`, and every mean is a lower integral in `�
 infinite with positive probability has infinite mean. Each conclusion is stated on every event
 of `ℱ 0`, which is the source's bound conditional on the start.
 
-Layers 2 to 4 are about Markov chains: Tau Ceti's path law `markovChainLaw` of a kernel, and the
-mean hitting time of a set (copied verbatim from HittingAndCoverTimes 1.1). The chains of Layers 3
-and 4 live on `Fin n → Bool`; one step draws a mask from a fixed law, forms the exclusive or of
-the current point with the mask, and moves there when the objective does not decrease.
+Layers 2 to 4 are about Markov chains: Tau Ceti's path law `markovChainLaw` of a kernel, and
+Tau Ceti's mean hitting time `ProbabilityTheory.Kernel.meanHittingTime` of a set. The chains of
+Layers 3 and 4 live on `Fin n → Bool`; one step draws a mask from a fixed law, forms the
+exclusive or of the current point with the mask, and moves there when the objective does not
+decrease.
 -/
 
 noncomputable section
@@ -116,13 +117,7 @@ end Drift
 
 section MeanHittingTime
 
-variable {S : Type*} [MeasurableSpace S] [MeasurableSingletonClass S]
-
-/-- 2.1 (copied verbatim from HittingAndCoverTimes 1.1) The mean hitting time `E_ν τ_A` of a set
-`A` by the chain with initial law `ν`, where `τ_A` is the first time `n ≥ 0` with `X_n ∈ A` and
-`⊤` if there is none. -/
-def meanHittingTime (κ : Kernel S S) [IsMarkovKernel κ] (ν : Measure S) (A : Set S) : ℝ≥0∞ :=
-  ∫⁻ ω, ENat.toENNReal (hittingAfter (fun n (ω : ℕ → S) => ω n) A 0 ω) ∂markovChainLaw ν κ
+variable {S : Type*} [MeasurableSpace S]
 
 /-- 2.1 **Drift bound for Markov chains.** If a measurable `g : S → ℝ≥0∞` satisfies
 `∫ g dκ(x) + δ ≤ g x` off a measurable set `A`, with `δ > 0`, then the mean hitting time of `A`
@@ -131,7 +126,7 @@ theorem meanHittingTime_le_of_drift (κ : Kernel S S) [IsMarkovKernel κ] (ν : 
     [IsProbabilityMeasure ν] {A : Set S} (hA : MeasurableSet A) {g : S → ℝ≥0∞}
     (hg : Measurable g) {δ : ℝ} (hδ : 0 < δ)
     (hdrift : ∀ x ∉ A, ∫⁻ y, g y ∂κ x + ENNReal.ofReal δ ≤ g x) :
-    meanHittingTime κ ν A ≤ (∫⁻ x, g x ∂ν) / ENNReal.ofReal δ := by
+    Kernel.meanHittingTime κ ν A ≤ (∫⁻ x, g x ∂ν) / ENNReal.ofReal δ := by
   sorry
 
 /-- 2.2 **The fitness-level method.** Let `f : S → ℕ` be measurable and `m ∈ ℕ`. If from every
@@ -142,7 +137,7 @@ theorem meanHittingTime_le_of_fitnessLevels (κ : Kernel S S) [IsMarkovKernel κ
     [IsProbabilityMeasure ν] {f : S → ℕ} (hf : Measurable f) (m : ℕ) (p : ℕ → ℝ≥0∞)
     (hlow : ∀ x, f x < m → κ x {y | f y < f x} = 0)
     (hup : ∀ x, f x < m → p (f x) ≤ κ x {y | f x < f y}) :
-    meanHittingTime κ ν {y | m ≤ f y} ≤ ∫⁻ x, ∑ i ∈ Finset.Ico (f x) m, (p i)⁻¹ ∂ν := by
+    Kernel.meanHittingTime κ ν {y | m ≤ f y} ≤ ∫⁻ x, ∑ i ∈ Finset.Ico (f x) m, (p i)⁻¹ ∂ν := by
   sorry
 
 end MeanHittingTime
@@ -205,10 +200,10 @@ the all-ones string from a string with `k` zeros is at most `n H_k (1 − 1/n)^(
 most `e n (1 + log n)`. -/
 theorem meanHittingTime_oneMax_le (p : unitInterval) (hp : (p : ℝ) = 1 / n)
     (x : Fin n → Bool) :
-    meanHittingTime (elitistKernel oneMax (bitFlipMask n p)) (Measure.dirac x)
+    Kernel.meanHittingTime (elitistKernel oneMax (bitFlipMask n p)) (Measure.dirac x)
         {fun _ => true} ≤
       ENNReal.ofReal (n * (harmonic (n - oneMax x) : ℝ) / (1 - 1 / (n : ℝ)) ^ (n - 1)) ∧
-    meanHittingTime (elitistKernel oneMax (bitFlipMask n p)) (Measure.dirac x)
+    Kernel.meanHittingTime (elitistKernel oneMax (bitFlipMask n p)) (Measure.dirac x)
         {fun _ => true} ≤
       ENNReal.ofReal (Real.exp 1 * n * (1 + Real.log n)) := by
   sorry
@@ -230,14 +225,15 @@ rate `1/n` and a uniform start, the mean time to reach `x⋆` is at least
 theorem meanHittingTime_ge_of_bitFlip {β : Type*} [LinearOrder β] (f : (Fin n → Bool) → β)
     (xstar : Fin n → Bool) (p : unitInterval) (hp : (p : ℝ) = 1 / n) :
     ENNReal.ofReal ((1 - Real.exp (-1)) * ((n : ℝ) - 1) * Real.log (n / 2)) ≤
-      meanHittingTime (elitistKernel f (bitFlipMask n p))
+      Kernel.meanHittingTime (elitistKernel f (bitFlipMask n p))
         (uniformOn (Set.univ : Set (Fin n → Bool))) {xstar} := by
   sorry
 
 /-- 3.5 **Random local search on OneMax.** From a string with `k` zeros, the mean time to reach
 the all-ones string is exactly `n H_k`. -/
 theorem meanHittingTime_rls_oneMax [NeZero n] (x : Fin n → Bool) :
-    meanHittingTime (elitistKernel oneMax (rlsMask n)) (Measure.dirac x) {fun _ => true} =
+    Kernel.meanHittingTime (elitistKernel oneMax (rlsMask n)) (Measure.dirac x)
+        {fun _ => true} =
       ENNReal.ofReal (n * (harmonic (n - oneMax x) : ℝ)) := by
   sorry
 
@@ -248,7 +244,7 @@ the mean time to reach the all-ones string is `½ ∑_{i<n} 1 / q_i`, where `q_i
 probability that the mask is false at every position `j < i` and true at `i` (and `1/0 = ⊤`)
 (Doerr, Thm. 3). -/
 theorem meanHittingTime_leadingOnes (M : Measure (Fin n → Bool)) [IsProbabilityMeasure M] :
-    meanHittingTime (elitistKernel leadingOnes M)
+    Kernel.meanHittingTime (elitistKernel leadingOnes M)
         (uniformOn (Set.univ : Set (Fin n → Bool))) {fun _ => true} =
       2⁻¹ * ∑ i : Fin n, (M {m | (∀ j < i, m j = false) ∧ m i = true})⁻¹ := by
   sorry
@@ -257,7 +253,7 @@ theorem meanHittingTime_leadingOnes (M : Measure (Fin n → Bool)) [IsProbabilit
 mean time to reach the all-ones string is `((1 − p)^(1−n) − (1 − p)) / (2 p²)`. -/
 theorem meanHittingTime_leadingOnes_bitFlip (p : unitInterval) (hp0 : 0 < (p : ℝ))
     (hp1 : (p : ℝ) < 1) :
-    meanHittingTime (elitistKernel leadingOnes (bitFlipMask n p))
+    Kernel.meanHittingTime (elitistKernel leadingOnes (bitFlipMask n p))
         (uniformOn (Set.univ : Set (Fin n → Bool))) {fun _ => true} =
       ENNReal.ofReal (((1 - (p : ℝ)) ^ (1 - (n : ℤ)) - (1 - (p : ℝ))) / (2 * (p : ℝ) ^ 2)) := by
   sorry
@@ -267,9 +263,9 @@ between `(n² + n)/2` and `((e − 1) n² + n)/2`. -/
 theorem meanHittingTime_leadingOnes_bounds (hn : 2 ≤ n) (p : unitInterval)
     (hp : (p : ℝ) = 1 / n) :
     ENNReal.ofReal (((n : ℝ) ^ 2 + n) / 2) ≤
-        meanHittingTime (elitistKernel leadingOnes (bitFlipMask n p))
+        Kernel.meanHittingTime (elitistKernel leadingOnes (bitFlipMask n p))
           (uniformOn (Set.univ : Set (Fin n → Bool))) {fun _ => true} ∧
-      meanHittingTime (elitistKernel leadingOnes (bitFlipMask n p))
+      Kernel.meanHittingTime (elitistKernel leadingOnes (bitFlipMask n p))
           (uniformOn (Set.univ : Set (Fin n → Bool))) {fun _ => true} ≤
         ENNReal.ofReal (((Real.exp 1 - 1) * (n : ℝ) ^ 2 + n) / 2) := by
   sorry
