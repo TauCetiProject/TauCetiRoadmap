@@ -1104,7 +1104,9 @@ Completion means:
   constant `L`, of §6.4 for the measure `∑_j δ_{λ_j}`; the first rests on that case for the level
   sums `∑_{μ_j ≥ e^{-x}} μ_j`, together with a comparison of level sums and partial sums that uses
   the monotonicity of the singular values. Their statements stay there, and this roadmap owns the
-  general theorem for measures on `[0, ∞)`.
+  general theorem for measures on `[0, ∞)`. The pinned Tau Ceti has the bridge of N4 for
+  nonincreasing sequences (`TauCeti/Analysis/SpecificLimits/LogarithmicTauberian.lean`), proved
+  directly; §6.4 does not use it.
 - Complex and Cesàro Tauberian theorems belong elsewhere: Wiener–Ikehara to
   [ArithmeticDirichletSeries](../../Completed/ArithmeticDirichletSeries/README.md), Delange's
   theorem for poles of higher order at an abscissa `a > 0` to
@@ -1214,8 +1216,9 @@ Completion means:
 - At the later CKMA commit f2c08ab, `CKMA/Analysis/Asymptotics/Expansions/RegularVariation.lean`
   proves Karamata's Tauberian theorem with no `sorry` for measures on `ℝ` carried by `[0, ∞)`,
   in the case `c = 1` and without measurability of `L`. Its proof takes a different route from
-  §6.4, Karamata's polynomial method, and needs a one-sided polynomial approximation of an
-  indicator function that the pinned libraries do not state; it is prior art for the headline.
+  §6.4, Karamata's polynomial method, which rests on one-sided polynomial approximations of an
+  indicator function (in the pinned Tau Ceti,
+  `TauCeti/Analysis/Polynomial/OneSidedApproximation.lean`); it is prior art for the headline.
 
 ## References
 
