@@ -238,7 +238,7 @@ with negation and coordinate conjugation. The λ=2 old carrier is the trivial
 one-dimensional level1 plus space; its minus space is0, not a level-p model.
 Define the new sign carrier as `V_λ^ε∩(image E)^⊥`.
 
-Use NWW equation(3.1)'s actual source generator representatives, with
+Use NWW equation(3.2)'s actual source generator representatives, with
 `Γ_λ=Σ_(x mod p^λ)e(r x²/p^λ)` and s Fourier coefficient Γ_λ/p^λ.
 Exact finite-character orthogonality gives Γ_λ=pΓ_(λ−2), including Γ_0=1,
 and |Γ_λ|²=p^λ. Prove s_λ E=E s_(λ−2) and t_λ E=E t_(λ−2)
@@ -619,30 +619,40 @@ nor replaces §3.3.5's fusion bound and effective-enumeration obligations.
 
 
 **CRT tensor factors and the same-carrier local-level bound.**
-Make the finite-product irreducible supplier independent of a prior
-product-group classification. For each finite factor G_j, take the
-complete finite irreducible representative family supplied by the generic
-regular-module route. Inflate along actual product projections and form
-external tensor products. Character multiplication and finite-product sum
-factorization make their bilinear character pairings the identity matrix.
-Use the complex characteristic-zero FDRep.simple_iff_char_is_norm_one
-criterion, with its unnormalized sum equal to |∏G_j|, to prove simplicity;
-own the FDRep/Representation bridge. Prove the product conjugacy-class
-bijection. The resulting family count equals #ConjClasses(∏G_j), so the
-existing count-to-coverage theorem supplies all product irreducibles.
-No product irreducible classification is an input to that argument.
+Consume the implemented two-factor representation theorems:
+`Representation.isIrreducible_externalTensor` in
+`TauCeti/RepresentationTheory/Tensor/External.lean`, and
+`Representation.exists_isIrreducible_nonempty_equiv_externalTensor` with
+`Representation.nonempty_equiv_externalTensor_iff` in
+`TauCeti/RepresentationTheory/Irreducible/ExternalTensor.lean`.
+Over ℂ, they give simplicity, existence and uniqueness up to equivalence
+of the finite-dimensional irreducible factors of an actual product
+representation. Existence requires an algebraically closed field and a
+finite-dimensional input; simplicity requires the first factor finite-dimensional.
+The equivalence criterion itself requires neither finite groups nor algebraic
+closedness. Do not reprove these by a norm-one or character-count route.
+The conjugacy-class product equivalence is `ConjClasses.prodEquiv` in
+`TauCeti/Algebra/Group/Conj/Prod.lean`; the character-pairing product law
+is `TauCeti.ClassFunction.characterPairing_externalProduct`.
+This roadmap owns iteration over the finite set of prime factors, including
+the empty and singleton products, and the explicit intertwiners between
+these native representations and the chosen model carriers.
 
 Start the global bound with an actual finite-level factorization of the
 chosen linear representation, not just finite image or finite T-order.
-Use ZMod.chineseRemainder for coprime moduli, and
-SpecialLinearGroup.mapEquiv/prodEquiv/piEquiv for the existing ring
-and product-group equivalences. Compose the specified prime-power CRT
-and prove projection/reduction compatibility; transport the representation
-to the actual product and use finite Maschke decomposition and tensor
-intertwiners. Each nonzero local tensor
-factor has dimension at most that of its constituent, hence at most the
-original rank. Only then apply the complete-family local degree bounds;
-retain the independent model-completeness and source degree hypotheses.
+For N≠0, `Matrix.SpecialLinearGroup.zmodEquivPi` and
+`Matrix.SpecialLinearGroup.zmodEquivPi_apply` in
+`TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/ZMod/Basic.lean` supply
+the specified prime-power CRT and identify every component with reduction.
+Use them at matrix index `Fin 2`; the prime-power group equivalence and
+its projection formula are existing proofs, not targets to rebuild.
+Transport the actual representation through this equivalence, use finite
+Maschke decomposition and iterate the two-factor tensor theorems. Prove
+the resulting same-carrier decomposition and dimension comparison with
+the chosen models. Each nonzero local tensor factor has dimension at
+most that of its constituent, hence at most the original rank. Only then
+apply the complete-family local degree bounds; retain the independent
+model-completeness and source degree hypotheses.
 
 For a local group element g, all other coordinates are identity. Nonzero
 remaining tensor-carrier vectors and a functional taking value1 prove
@@ -655,10 +665,15 @@ cannot cancel. Treat zero carriers, empty decompositions and exponent0
 separately; the latter is trivial level1, outside the positive-exponent
 tables. The constructed local descents and actual CRT transport give a
 factorization at N′=∏p p^(ν_p), with N′ dividing C=321253732800.
-An arbitrary original inflated level N need not divide C. These carrier, character, specified CRT composition/compatibility,
-kernel, maximum and descent proofs remain native targets;
+An arbitrary original inflated level N need not divide C. These same-carrier/model comparisons, finite-product iteration,
+dimension, kernel, maximum and descent proofs remain native targets;
 compatible symmetric bases, projective-to-linear lifts and the full raw
 numerical classification remain separate.
+
+*Needs:* the named native external-tensor, conjugacy-class product and
+character-pairing suppliers; `Matrix.SpecialLinearGroup.zmodEquivPi` and
+`Matrix.SpecialLinearGroup.zmodEquivPi_apply`; finite Maschke decomposition
+and the complete local-model degree bounds.
 
 For the binary factors, construct the source quadratic-module dictionary
 of PartI Sätze3–4 (printed474–475), independently of representation
@@ -728,22 +743,33 @@ identifications remain native targets. These interfaces support §2.1's
 selected models where applicable and the separate complete-family premise;
 they do not replace the raw numerical classification obligations.
 
-An independent count-to-coverage target makes the complete-family premise
-explicit. For a finite group G, let (V_i) indexed by finite I be actual
-irreducible finite-dimensional complex representations, pairwise
-inequivalent. If |I| equals the number of conjugacy classes of G, prove
-that every actual irreducible representation of G is equivalent to some
-V_i. Descend characters to ConjClasses G; their bilinear pairing
-`B(f,h)=|G|⁻¹ Σ_g f([g])h([g⁻¹])` is the identity matrix by character
-orthogonality, so they are independent. The count equality makes them a
-basis of the finite quotient-function space. A missing irreducible W
-would be orthogonal to every basis member; expanding its character would
-give B(χ_W,χ_W)=0, contradicting irreducible self-orthogonality1.
-This proof does not assume a preexisting classification of all irreducibles.
-Own the quotient descent, function-space dimension/basis and pairing
-adapters. Mathlib Representation.char_conj/char_orthonormal and the FDRep
-versions supply the actual character identities under their finite-group,
-algebraically closed field and invertible-cardinality hypotheses.
+**Existing count-to-coverage supplier and explicit-model consumer.**
+For a finite group G and an actual finite family of pairwise inequivalent
+irreducible complex representations (V_i), the hypothesis
+`|I|=#ConjClasses(G)` invokes the implemented
+`TauCeti.ClassFunction.exists_nonempty_equiv`: every actual irreducible
+representation is equivalent to a family member. In
+`TauCeti/RepresentationTheory/CharacterTable/Completeness.lean`,
+`TauCeti.ClassFunction.basisOfIrreducibleCharacters` already supplies the
+character basis; quotient descent, class-function dimension and its pairing
+argument are not new targets here. These statements require a finite group,
+an algebraically closed field and invertible group cardinality, all satisfied
+over ℂ. At the FDRep isomorphism-class level, the alternative
+`TauCeti.SimpleFDRepClasses.bijective_of_injective_of_card_conjClasses_le`
+in `TauCeti/RepresentationTheory/CharacterTable/SimpleModuleCount.lean`
+consumes an injection and `#ConjClasses(G)≤|I|` under semisimplicity of
+the group algebra; it does not require algebraic closedness.
+
+This roadmap owns the actual explicit-model family, its finite parameter
+quotient, independently proved irreducibility and pairwise inequivalence,
+the cumulative count, and the Representation/FDRep carrier comparison
+needed to apply the existing supplier. Character theory does not establish
+those model hypotheses automatically and does not prove raw modular-data
+admissibility.
+
+*Needs:* §2.1 and the selected-model/exact-level constructions of §3.3.2;
+the named CharacterTable completeness and simple-class suppliers, with
+their stated hypotheses; the native Representation/FDRep comparison.
 
 The independent count source is A. Nobs, *Die irreduziblen Darstellungen
 der Gruppen SL₂(ℤₚ), insbesondere SL₂(ℤ₂). I*, Comment. Math. Helv.51
@@ -761,11 +787,10 @@ trivial exponent0 model. Prove preservation of irreducibility and
 equivalence under inflation, and that different exact levels cannot be
 equivalent. Then compare the cumulative distinct family count with
 Satz5. To interpret class-count differences as numbers of all irreducibles,
-also supply the independent finite-group theorem equating irreducible
-isomorphism-class and conjugacy-class counts. Prove that generic supplier
-without the model classification under construction; alternatively use
-the differences only as numerical consistency checks for an independently
-counted model family. Under these group/representation adapters, consecutive differences
+consume the existing irreducible-character basis and complete-family
+suppliers named below, together with the explicit-model comparison.
+The generic finite-group count theorem is not a new proof target; the
+finite-ring class counts and model-family counts remain owned here. Under these group/representation adapters, consecutive differences
 give exact-level counts p+3 at exponent1 and `p^λ+3p^(λ−1)` at λ≥2
 for odd p; for p=2 they give2,7,20 at exponents1,2,3 and
 `23·2^(λ−3)` at λ≥4. In particular3/10 are cumulative small-level
@@ -805,32 +830,21 @@ Weil construction or by conductor finiteness.
 
 
 
-**Independent irreducible-count supplier and exact-level partition.**
-To prove the generic irreducible/conjugacy-class count theorem used above,
-start with the finite-dimensional actual left regular module ℂ[G].
-Maschke and finite semisimple decomposition give finitely many distinct
-simple constituents V_i. Every irreducible V is a quotient of ℂ[G]:
-choose a nonzero v and use a↦a·v, whose image is a nonzero invariant
-subspace. Some simple constituent maps nontrivially to V and hence
-isomorphically. This proves a finite complete representative set without
-assuming the SL₂ model classification. It also proves finite-dimensionality
-of any irreducible V considered here.
-
-Their characters are independent by the existing bilinear orthogonality.
-For a class function f orthogonal to all χ_i, form the actual central
-group-algebra element z_f=Σ_g f([g⁻¹])g. Centrality makes its action
-on V_i an intertwining endomorphism, hence a scalar by complex Schur theory.
-Its trace is |G|B(f,χ_i)=0; nonzero finite-dimensional V_i implies the
-scalar is zero. Thus z_f acts as zero on every regular constituent and
-on the regular module; applying left multiplication to1 gives z_f=0,
-and coefficient extraction gives f=0. Prove the class-function pairing
-nondegenerate, using inverse-class delta functions and nonzero class
-weights. Finite-dimensional duality then turns vanishing orthogonal
-complement into spanning. The characters form a basis, proving
-`#Irr(G)=#ConjClasses(G)`. Own the finite decomposition, central element,
-trace, coefficient, duality and isomorphism-class cardinality adapters;
-Mathlib's actual regular-module equivalence, Schur endomorphism and
-character identities supply only their stated portions.
+**Existing irreducible-count suppliers and exact-level partition.**
+`TauCeti.ClassFunction.exists_basis_ofCharacter` supplies an actual
+irreducible family indexed by `ConjClasses G` whose characters form a
+basis. `TauCeti.ClassFunction.basisOfIrreducibleCharacters` supplies the
+basis of any pairwise inequivalent family of the same cardinality, and
+`TauCeti.ClassFunction.exists_equiv_nonempty_equiv` identifies two such
+families by an index equivalence and representation intertwiners. All
+three are implemented in
+`TauCeti/RepresentationTheory/CharacterTable/Completeness.lean` under
+the finite-group, algebraically closed field and invertible-cardinality
+hypotheses. Together with the earlier count-to-coverage theorem they
+supply the generic `#Irr(G)=#ConjClasses(G)` step over ℂ. Do not rebuild
+the regular-module, central-element or character-spanning proofs here.
+The remaining consumer identifies the chosen SL₂ models with these
+native representations/classes and proves the exact-level partition.
 
 For an actual surjective reduction r:G_λ→G_μ, preimages show that
 linear maps intertwine ρ∘r and σ∘r iff they intertwine ρ and σ.
@@ -855,6 +869,10 @@ selected-carrier maps and the native class-count/model-count proofs remain
 explicit. These interfaces do not prove numerical modular-data membership
 or the specified raw-list equivalence.
 
+*Needs:* the existing CharacterTable completeness suppliers and
+finite Maschke theory; the named surjective SL₂ reduction suppliers below;
+actual model carriers and the separately proved finite-ring counts.
+
 **Finite SL₂ generation, reduction and actual linear Weil construction.**
 Nobs, Part I, pp.466–470, Sätze1–2, supplies the finite-ring
 presentation and the operator criterion for G_λ=SL₂(ℤ/p^λℤ), λ≥1.
@@ -871,18 +889,19 @@ for g=[[a,b],[c,d]] with ad−bc=1. If c is a unit, then
 if a is a unit, then g=l(ca⁻¹)h(a)u(ba⁻¹), where
 l(t)=w u(−t)w⁻¹. The identity
 u(a)l(−a⁻¹)u(a)=h(a)w reduces these words to u(b) and w.
-Prove the local-unit lemma and these actual matrix identities before using
-generation. For μ≤λ with μ≥1, the ring reduction ℤ/p^λℤ→ℤ/p^μℤ
-induces an actual group homomorphism. Lift each target u(b) by a residue
-representative and lift w by its constant entries; generation then gives
-group-map surjectivity. This argument does not assume that every
-surjective ring homomorphism induces a surjective SL₂ map, and avoids
-assuming that an arbitrary lift of a target unit is a source unit.
-Likewise, integer representatives lift u(b) by T^k and w by S⁻¹, proving
-SL₂(ℤ)→G_λ surjective. Mathlib's ZMod.castHom, castHom_surjective,
-castHom_comp and SpecialLinearGroup.map/map_comp_map provide the ring
-and group maps; the field-only SL2.transvection_induction is not a
-prime-power local-ring generation supplier.
+Prove the local-unit lemma and these actual matrix identities if this
+generation route is used for Nobs's presentation or the Weil construction.
+It is not needed to reprove reduction surjectivity: for μ≤λ, μ≥1,
+`Matrix.SpecialLinearGroup.map_zmod_castHom_surjective` directly supplies
+surjectivity of G_λ→G_μ from the divisor `p^μ∣p^λ`.
+`Matrix.SpecialLinearGroup.map_intCast_zmod_surjective` in
+`TauCeti/LinearAlgebra/Matrix/SpecialLinearGroup/Basic.lean` supplies
+SL₂(ℤ)→G_λ. Both hold for every finite matrix index; neither requires
+a local-ring generation proof from this roadmap. The reduction maps and
+their compositions use `ZMod.castHom`, `ZMod.castHom_comp`,
+`Matrix.SpecialLinearGroup.map` and
+`Matrix.SpecialLinearGroup.map_comp_map`. The field-only
+`SL2.transvection_induction` is not a prime-power presentation supplier.
 
 For the actual finite quadratic module, require the bounded target
 Q(M)⊆p^(−λ)ℤ/ℤ. It makes phases independent of integer lifts of ring
@@ -911,6 +930,13 @@ adjacent-kernel statement. Native presentation, local-ring generation,
 finite sums, all operator relations, selected invariance and exact-level
 comparisons remain explicit obligations. None assumes model completeness
 or the final numerical classification.
+
+*Needs:* the implemented `Matrix.SpecialLinearGroup.zmodEquivPi`,
+`Matrix.SpecialLinearGroup.zmodEquivPi_apply`,
+`Matrix.SpecialLinearGroup.map_zmod_castHom_surjective` and
+`Matrix.SpecialLinearGroup.map_intCast_zmod_surjective`; Nobs Part I
+Sätze1–2 for the remaining presentation and operator targets; finite
+quadratic-module, Fourier/character-sum and actual selected-carrier inputs.
 
 #### 3.3.3 Finite raw fibres of bounded fusion keys
 
@@ -1132,12 +1158,25 @@ finiteness is owned by SubspaceTheorem §8.2.
 Mathlib supplies cyclotomic fields and finite matrices. SubspaceTheorem §8.2
 states nondegenerate affine unit-equation finiteness, with its proof obligation
 retained.
+At the current PR dependency pin
+`f98bd9c3c208db35fc8f57a4d28b8c152fb83008`, TauCeti already supplies
+the named generic CharacterTable completeness, external-tensor and
+SL₂ CRT/reduction theorems in §3.3.2. Consume these rather than duplicate
+their proofs; the explicit model/same-carrier, finite-product iteration,
+kernel/exact-level and raw classification adapters retain their ownership.
 This roadmap owns
 numerical admissibility, raw equivalence, linear lifts and numerical
 classification reductions under their stated hypotheses. BraidedFusionAndModularData
 supplies the specific trace/Verlinde/Gauss/projective interfaces in one direction;
 generic categorical theorems retain their existing owners.
 
+- A. Nobs, *Die irreduziblen Darstellungen der Gruppen
+  SL₂(ℤₚ), insbesondere SL₂(ℤ₂). I*, Comment. Math. Helv. 51
+  (1976), 465–489; Sätze1–2 (pp.466–470), Sätze3–4
+  (pp.474–475), §3/Lemma3 (pp.480–481) and §4/Satz5 (p.488).
+  These source locators specify the finite-ring/model targets; the generic
+  CharacterTable, external-tensor, CRT and reduction proofs are existing
+  TauCeti suppliers.
 - A. Nobs and J. Wolfart, *Die irreduziblen Darstellungen der Gruppen
   SL₂(ℤₚ), insbesondere SL₂(ℤ₂). II*, Comment. Math. Helv. 51(4)
   (1976), 491–526, as cited in Ng–Wang–Wilson reference [22].
