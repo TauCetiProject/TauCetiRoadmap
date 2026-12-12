@@ -135,7 +135,7 @@ and closed-point dévissage prove [Th. finitude] 4.1, p. 250. This is the base i
 Use [SGA4half] [Dualité] 1.1–1.4, pp. 155–157; [SGA4half] [Th. finitude] 4.1, p. 250.
 
 *Needs:* §0.1; EtaleCohomologyFoundations §F.5; EnhancedDerivedSheaves §0.4; EtaleCohomologyFoundations
-§§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site
+§§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves §§0.1–0.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.5, F.6 and the scheme-site
 contract above; `IsRegularLocalRing`.
 
 **Checks.**
@@ -461,7 +461,7 @@ first proof via 1.6.5.1).
 Use [Milne-LEC] Theorem 14.7, p. 93; [Milne-LEC] Example 14.8, p. 93; [SGA4-XVIII] Lemme 1.6.6, p. 545.
 
 *Needs:* EtaleCohomologyFoundations §0.9; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EnhancedDerivedSheaves
-§§0.1–0.3; AbelianSchemesAndArithmeticModuli §A3.7 (*Polarized Weil pairings*); JacobianChallenge Layer D; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
+§§0.1–0.3; AbelianSchemesAndArithmeticModuli §A3.7 (*Polarized Weil pairings*); JacobianChallenge Layer D; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above.
 
 **Checks.**
 
@@ -2077,7 +2077,7 @@ The adjunctions on perverse sheaves follow from BBD 1.3.17 (iii) applied to `(Rf
 
 Use [BBD-1982] 4.2.2–4.2.4, p.108.
 
-*Needs:* SchemeAndStackFoundations §0.7; §2.4; §2.2; §2.5; EtaleCohomologyFoundations §§F.2.1–F.2.7;
+*Needs:* SchemeAndStackFoundations §0.7; §2.4; §2.2; §2.5; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0;
 EnhancedDerivedSheaves §0.4.
 
 **Checks.**
@@ -2542,7 +2542,7 @@ Reduce to `(X_{k^perf})_red` by topological invariance (§2.4), so every irreduc
 
 Simplicity of `L[dim V]` on smooth irreducible `V` for irreducible `L`: a perverse subobject is `M[dim V]` on a dense
 open for a lisse subsheaf `M`; irreducibility persists on dense opens because `π₁(U) → π₁(V)` is surjective for `V`
-normal irreducible (Stacks Tag 0BQI, required from EtaleCohomologyFoundations §§F.0–F.6); then the
+normal irreducible (Stacks Tag 0BQI, required from InverseGaloisAndArithmeticFundamentalGroups §IG.5.7); then the
 no-sub/quotient characterisation of `j_!*` (BBD 4.3.3, citing 1.4.25: the no-boundary-subquotient criterion of
 §2.3).
 
@@ -2565,7 +2565,7 @@ Use [BBD-1982] Théorème 4.3.1, Lemmes 4.3.2–4.3.3, 4.3.4, pp.112–113; [BBD
 
 *Needs:* §2.8; §2.3; §2.4; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.8; ramified coefficient refinement in §3.1
 here; `CategoryTheory.Simple`; `CategoryTheory.IsArtinianObject`; `CategoryTheory.IsNoetherianObject`;
-EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; §2.7.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; InverseGaloisAndArithmeticFundamentalGroups §IG.5.7 (*Finite-cover criteria for full monodromy image*); §2.7.
 
 **Checks.**
 
@@ -6641,7 +6641,7 @@ contributions. This proves Proposition 1.5.10 without choosing a splitting of th
 
 Use [Varshavsky-LV-2007] 1.5.9 and Proposition 1.5.10, p. 16; §5.1–5.3, pp. 39–44 (arXiv v2).
 
-*Needs:* §6.3; §6.2; §0.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7; EnhancedDerivedSheaves §§0.1–0.3.
+*Needs:* §6.3; §6.2; §0.2; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7, F.2.1–F.2.7; EnhancedDerivedSheaves §§0.1–0.3.
 
 **Checks.**
 
@@ -6716,7 +6716,7 @@ proved with cohomological morphisms in §4 (4.3.4).
 Use [Varshavsky-LV-2007] 1.3.1–1.3.4 and Proposition 1.3.5, pp. 10–12; 4.3.4, p. 35 (arXiv v2).
 
 *Needs:* LefschetzPencilsAndVanishingCycles §§0.5–0.8 and the specialization contract of §6.4; §6.3; §6.2;
-EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; §3.1.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; §3.1.
 
 **Checks.**
 
@@ -7121,7 +7121,7 @@ not change the element.
 Use [Varshavsky-LocalTerms-2023] Proposition 2.5, p. 989, and its proof in §7, pp. 1000–1004.
 
 *Needs:* §6.3; §6.4; LefschetzPencilsAndVanishingCycles §§0.5–0.8 and the specialization contract of §6.4;
-EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; §0.2.
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.5, F.6 and the scheme-site contract above; §0.2.
 
 **Checks.**
 

@@ -439,7 +439,7 @@ integral models and the full rational constructible category.
 *Needs:* *Integral, isogeny and rational `ℤ_p`-local systems*;
 Supplied by EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 / `VanishingCycles.finiteEtaleGaloisCategory`;
 Supplied by EtaleCohomologyFoundations §§F.4.0–F.4.6 / `VanishingCycles.normalizedAdicSystems`.
-The rational category is supplied by its §F.4 / `VanishingCycles.rationalAdicRealization`.
+The rational category is supplied by EtaleCohomologyFoundations §F.4.5 / `VanishingCycles.rationalAdicRealization`.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 The adic inputs require invertible `ℓ`, coherent derived reductions and uniform cohomological/Tor
@@ -1930,7 +1930,7 @@ infinitude and finite avoidance for this integral cover. Source:
 [Masser–Zannier](https://annals.math.princeton.edu/wp-content/uploads/annals-v191-n2-p07-s.pdf),
 Proof of Lemma 5.1, published p.659 (specialization through a finite Frattini quotient).
 *Needs:* *Hilbert subsets and Hilbertian fields*, *Hilbert irreducibility over number fields*;
-Layer IG.0 *Finite Galois algebras and torsors*; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2
+Layer IG.0 *Finite Galois algebras and torsors*; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A2
 (finite-cover classification and rational-point sections); ArithmeticGaloisRepresentations
 §6.4a, *Frattini detection of full profinite image*.
 

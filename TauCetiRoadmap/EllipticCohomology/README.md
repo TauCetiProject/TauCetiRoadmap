@@ -435,8 +435,8 @@ without a global trivialization use the graded line powers, and glue after
 trivializing ω. Include multiplicative K-theory at the Tate boundary.
 
 *Needs:* E1's formal-group/Hodge descent and height strata;
-BordismFormalGroups Layer 5's exact-functor theorem and Layer 6's height-bound
-localization (Goerss §3.2).
+BordismFormalGroups Layer 5's exact-functor theorem and
+BordismFormalGroups Layer 6's height-bound localization (Goerss §3.2).
 
 **Checks.**
 - With trivialized ω the coefficient groups in degrees −2,0,2 are
@@ -496,9 +496,9 @@ construction targets precede the elliptic gluing.
    fields/groups by the specified scalar extension and descent;
    do not assert that unchanged cooperation formula for every perfect
    field. State each residue-field/Galois action explicitly.
-*Needs:* BordismFormalGroups Layer 5's Lubin–Tate deformation and Layer 6's
-   K(h)-localization; E1's perfect-field descent; E2.3's obstruction
-   machinery for the realization proof (Goerss Theorem 3.6).
+*Needs:* BordismFormalGroups Layer 5's Lubin–Tate deformation and
+   BordismFormalGroups Layer 6's K(h)-localization; E1's perfect-field descent;
+   E2.3's obstruction machinery for the realization proof (Goerss Theorem 3.6).
 
    **Checks.**
    - At h=1, k=𝔽_p, π₀ is ℤ_p; at h=2 it is ℤ_p[[u₁]]. Giving both
@@ -524,9 +524,9 @@ construction targets precede the elliptic gluing.
    Prove its homotopy-coherent functoriality on the elliptic deformation
    maps, including changes of coordinate and differential.
 *Needs:* GeneralizedCohomology Layer 2's commutative spectra and cell models;
-   BordismFormalGroups Layer 4's projective resolutions/cooperations and Layer 6's
-   completed local categories; E2.1's continuous modules (DFHH Chapters
-   7–8, especially the universal-deformation realization).
+   BordismFormalGroups Layer 4's projective resolutions/cooperations and
+   BordismFormalGroups Layer 6's completed local categories; E2.1's continuous
+   modules (DFHH Chapters 7–8, especially the universal-deformation realization).
 
    **Checks.**
    - For a finite projective homology module A⊕A, the Hom comparison
@@ -980,10 +980,11 @@ localization and comparison constructions are targets here, using E1/E2's
 homotopy-sheaf machinery and F4's MU comodules; no synthetic category is
 assumed as a native supplier.
 
-*Needs:* GeneralizedCohomology Layer 2's enriched spectra and §G3.8's derived
-limits; BordismFormalGroups Layer 4's finite MU-projectives, comodules and
-resolutions; E1/E2's sheaf and localization constructions (Pstrągowski
-§§4–5; CDvN §§2–3; synthetic-descent Definitions 1.9–1.10).
+*Needs:* GeneralizedCohomology Layer 2's enriched spectra and
+GeneralizedCohomology §G3.8's derived limits; BordismFormalGroups Layer 4's
+finite MU-projectives, comodules and resolutions; E1/E2's sheaf and
+localization constructions (Pstrągowski §§4–5; CDvN §§2–3; synthetic-descent
+Definitions 1.9–1.10).
 
 The synthetic constructions have the following API:
 - Finite-sum descent sends the empty object to the terminal spectrum and

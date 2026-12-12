@@ -140,7 +140,7 @@ The API:
 
 Source: [YZ](#references), §3.1, Definitions 3.1–3.2 and (3.1)–(3.4), pp. 17–19 (arXiv v2).
 
-*Needs:* [§0.1 *Bundles on the global curve*](#01-bundles-on-the-global-curve); SchemeAndStackFoundations Layer 1 (§§1.1, 1.15–1.16 descent, torsors and contracted products; §§1.18–1.21 algebraic and Deligne–Mumford stacks, inertia and quotient stacks); AlgebraicVectorBundles Layers 1–4.
+*Needs:* [§0.1 *Bundles on the global curve*](#01-bundles-on-the-global-curve); SchemeAndStackFoundations Layer 1 (§§1.1, 1.15–1.16 descent, torsors and contracted products; §§1.18–1.21 algebraic and Deligne–Mumford stacks, inertia and quotient stacks); AlgebraicVectorBundles Layers 1–2.
 
 ### 0.5 Slopes and Harder–Narasimhan data
 
@@ -966,7 +966,7 @@ The API:
 
 Source: [Sp](#references), §4.1, Remark 4.3(b), p. 622, and §5.2, Definition 5.9, Proposition 5.10 and Remark 5.11(a), pp. 651–653 (the ordinary rank-n chain via the matrix-order equivalence); [YZ](#references), §3.2.3–§3.2.4, Lemma 3.7, pp. 22–23 (arXiv v2).
 
-*Needs:* [§0.4 *Iwahori flags and fractional twists*](#04-iwahori-flags-and-fractional-twists); [§2.4 *Fractional-infinity shtukas*](#24-fractional-infinity-shtukas); AlgebraicVectorBundles Layers 1–4; SchemeAndStackFoundations §§1.1 and 1.15–1.16 (descent).
+*Needs:* [§0.4 *Iwahori flags and fractional twists*](#04-iwahori-flags-and-fractional-twists); [§2.4 *Fractional-infinity shtukas*](#24-fractional-infinity-shtukas); AlgebraicVectorBundles Layers 1–3; SchemeAndStackFoundations §§1.1 and 1.15–1.16 (descent).
 
 ### 2.8 PGL₂ horocycles
 

@@ -688,7 +688,7 @@ preimages in `Y(K)` and infinitely many parameters t give infinitely many j-inva
 ([FLHS15](#references), Lemma 6.1 and its proof, p.10, FLHS15 line 421 and lines 430–452.)
 
 *Needs:* EllipticCurveModularityImaginaryQuadratic §0.2 `fixed_pairing_twist` and
-`fixed_pairing_twist_rational`; ModularCurves Layers 3 and 5.2 (level structures and the
+`fixed_pairing_twist_rational`; ModularCurves Layers 0.8, 3.2, 4.1–4.3 and 5.2 (level structures and the
 Chinese-remainder splitting of full level 15); ModularCurvesPartII §4.10
 `fixedPairingGeometricConnectedness`; InverseGaloisAndArithmeticFundamentalGroups IG.2.4, IG.2.6
 and IG.2.7; ArithmeticGaloisRepresentations §6.2; for the statement, Mathlib

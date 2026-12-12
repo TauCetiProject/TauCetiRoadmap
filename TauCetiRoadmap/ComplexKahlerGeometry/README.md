@@ -541,7 +541,8 @@ connectedness hypothesis. Do not assert global constancy for disconnected manifo
 `MDifferentiable.exists_eq_const_of_compactSpace` and `MDifferentiable.isLocallyConstant`;
 Tau Ceti's Čech refinement maps, their homotopies, the cover colimit, its long exact coefficient
 sequence and its vanishing by refinement named above;
-SmoothBundlesConnections Layer 6's scalar good-cover comparison and §B6.1's acyclicity of soft sheaves
+SmoothBundlesConnections Layer 6's scalar good-cover comparison and
+SmoothBundlesConnections §B6.1's acyclicity of soft sheaves
 with its module form; 4.1's `𝒪(E)` and ∂̄_E for the bundle-valued comparison; K7.1's `Projectivization ℂ (Fin 2 → ℂ)` for the acceptance check.
 
 ### Examples

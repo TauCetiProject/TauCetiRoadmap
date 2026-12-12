@@ -1311,9 +1311,10 @@ separate outputs, so a consumer chooses its branch.
 Prove that the lower groups at a chosen place, the valuation normalization, the residue maps and
 the trace-dual different survive completion at arbitrary residue fields, inferring no new
 classical formula. Herbrand functions, the upper numbering and Hasse–Arf are used from
-LocalFieldsRamification Layer 2 only for completions with finite residue field, and Hasse–Arf
-only for abelian Galois extensions; the general complete-DVR constructions and fierce
-computations stay here.
+LocalFieldsRamification Layer 2 and its *Exact supplier contracts* (Tau Ceti's Herbrand functions
+and upper numbering) only for completions with finite residue field, and Hasse–Arf only for
+abelian Galois extensions; the general complete-DVR constructions and fierce computations stay
+here.
 *Needs:* §§5.7, 8.6–8.8; LocalFieldsRamification Layer 2 (Hasse–Arf; the Herbrand functions and the upper numbering are
 Tau Ceti's, under that roadmap's *Exact supplier contracts*).
 
@@ -1398,8 +1399,9 @@ prime-to-`e` test from replacing the trace-dual different.
 ### Dependencies
 
 Layers 0–7; §12B.0 for the smooth-model branch and the genus-drop route; LocalFieldsRamification
-Layer 2 for completions with finite residue field; Tau Ceti's constant-extension, ramification-group
-and genus-bound theorems named above.
+Layer 2 and its *Exact supplier contracts* (Tau Ceti's Herbrand functions and upper numbering) for
+completions with finite residue field; Tau Ceti's constant-extension, ramification-group and
+genus-bound theorems named above.
 
 ## Layer 9: Kähler differentials, residues, and the comparison
 
@@ -2535,7 +2537,7 @@ surfaces over `ℂ`, which needs a GAGA development; zeta functions.
 | Tau Ceti at the pin: `TauCeti/FieldTheory/FunctionField/`, `TauCeti/FieldTheory/Separable/`, `TauCeti/AlgebraicGeometry/Curves/`, `TauCeti/AlgebraicGeometry/WeilDivisor/` | the carriers `TauCeti.IsFunctionField`, `TauCeti.Place`, `TauCeti.Divisor`, `TauCeti.genus`, `TauCeti.constantCompositum`, the two-chart model and the scheme Weil divisors, and the theorems cited by name at each layer | the targets each layer states beyond the cited names are this roadmap's |
 | [JacobianChallenge](../JacobianChallenge/README.md) Layers A–B and E–F | the sheaf `𝒪_X(D)`, coherent cohomology over `k`, `χ`-form Riemann–Roch and Serre duality (12E); abelian varieties, the Jacobian and the Abel–Jacobi map with its Albanese property (§11.4) | 12E is a comparison contract, not a second proof; the relative theory (cohomology and base change, Layer C) is no part of this roadmap |
 | [FormalLaurentPuiseux](../FormalLaurentPuiseux/README.md) L1–L3 | coordinate substitutions, continuous Laurent derivations and the residue transformation in every characteristic | transported through the completion charts of §9.2 at places with finite separable residue extension |
-| [LocalFieldsRamification](../../Completed/LocalFieldsRamification/README.md) Layer 2 | Herbrand functions, the upper numbering and Hasse–Arf for complete discretely valued fields with finite residue field | used only for completions with finite residue field (§8.9); Hasse–Arf also needs an abelian Galois extension |
+| [LocalFieldsRamification](../../Completed/LocalFieldsRamification/README.md) Layer 2 and *Exact supplier contracts* (*Herbrand functions and upper numbering*) | Herbrand functions, the upper numbering and Hasse–Arf for complete discretely valued fields with finite residue field | used only for completions with finite residue field (§8.9); Hasse–Arf also needs an abelian Galois extension |
 | [SchemeAndStackFoundations](../SchemeAndStackFoundations/README.md) §4.13 | the normalization of a curve over `k` in its function field, finite, birational and regular | used for curve normalizations in §12G |
 
 ### From Mathlib
@@ -2667,9 +2669,9 @@ transports them along its completion isomorphisms.
 
 ### From TauCetiRoadmap.LocalFieldsRamification
 
-Layer 2: Hasse–Arf, with Tau Ceti's Herbrand functions and upper numbering that the roadmap lists
-under its *Exact supplier contracts*, for finite abelian Galois
-extensions of complete discretely valued fields with finite residue field. §8.9 uses them for
+LocalFieldsRamification Layer 2: Hasse–Arf, with Tau Ceti's Herbrand functions and upper numbering
+that the roadmap lists under its *Exact supplier contracts*, for finite abelian Galois extensions
+of complete discretely valued fields with finite residue field. §8.9 uses them for
 completions of function fields at places with finite residue field only.
 
 ### From TauCetiRoadmap.SchemeAndStackFoundations

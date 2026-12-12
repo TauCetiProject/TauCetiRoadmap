@@ -700,7 +700,7 @@ Prove it by twisting and the Lang–Weil estimate. Let X be a smooth geometrical
 
 The sources are [Poonen, rational points][poonen-qpoints], Theorem 7.7.1 (Lang–Weil) and its proof, pp. 222–223; [BHKT][bhkt-published], proof of Proposition 9.2, published p. 78, where the result is applied with two coprime degrees.
 
-*Needs:* SchemeAndStackFoundations §5.11 (`weil_bound`), applied to smooth proper models of the finitely many geometric curve components, with bounded boundary error; SchemeAndStackFoundations §§1.15–1.16 (finite étale Galois covers and twists of torsors); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 (finite covers, monodromy and the arithmetic fundamental-group sequence).
+*Needs:* SchemeAndStackFoundations §5.11 (`weil_bound`), applied to smooth proper models of the finitely many geometric curve components, with bounded boundary error; SchemeAndStackFoundations §§1.15–1.16 (finite étale Galois covers and twists of torsors); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A2 (finite covers, monodromy and the arithmetic fundamental-group sequence).
 
 ### 2.12 Generating Frobenius primes
 
@@ -810,7 +810,7 @@ The API returns the chosen field and point, the local F_v-algebra isomorphisms, 
 
 The sources are [Bianchi potential automorphy][bianchi], Proposition 4.5.1 and proof, pp. 48–49; [BLGGT v4][blggt-2014-v4], Proposition 3.1.1 and proof, p.41 (the preliminary soluble field and normal-closure/local-conjugacy comparison).
 
-*Needs:* §2.17 (three kinds of local conditions); §2.16 (soluble prescribed-completion extensions); AbelianSchemesAndArithmeticModuli Layer A6; InverseGaloisAndArithmeticFundamentalGroups IG.2.5, “The Lang–Weil estimate”, including its bounded-family argument; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 (finite covers, monodromy, the arithmetic sequence and path-dependent point sections); §2.11 (Chebotarev density for global function fields) (the twisting count); Chebotarev Layer 10; AbelianSchemesAndArithmeticModuli §§A6.30–A6.31; `ReductiveGroupsPartII` RG2.0a.2 (`weil-restriction-smoothness-and-immersions`, `weil-restriction-points-topology`); AlgebraicModuliForArithmeticGeometry §3.4 (relative Hom and Weil restriction, including base change).
+*Needs:* §2.17 (three kinds of local conditions); §2.16 (soluble prescribed-completion extensions); AbelianSchemesAndArithmeticModuli Layer A6; InverseGaloisAndArithmeticFundamentalGroups IG.2.5, “The Lang–Weil estimate”, including its bounded-family argument; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A2 (finite covers, monodromy, the arithmetic sequence and path-dependent point sections); §2.11 (Chebotarev density for global function fields) (the twisting count); Chebotarev Layer 10; AbelianSchemesAndArithmeticModuli §§A6.30–A6.31; `ReductiveGroupsPartII` RG2.0a.2 (`weil-restriction-smoothness-and-immersions`, `weil-restriction-points-topology`); AlgebraicModuliForArithmeticGeometry §3.4 (relative Hom and Weil restriction, including base change).
 
 ### 2.21 The function-field isomorphism torsor
 
@@ -825,7 +825,7 @@ Let X,Y be smooth geometrically connected curves over `F_q, K=F_q(X), F=F_q(Y), 
 
 The sources are [BHKT][bhkt-published], Lemma 9.1 and diagram (9.1), published pp. 76–77; [Beuzart-Plessis–Harris–Thorne][bhkt-correction], p. 28, Isom-scheme paragraph.
 
-*Needs:* SchemeAndStackFoundations §§1.15–1.16 (finite étale torsors and Isom schemes); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2 (finite covers, geometric monodromy and the arithmetic sequence).
+*Needs:* SchemeAndStackFoundations §§1.15–1.16 (finite étale torsors and Isom schemes); EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A2 (finite covers, geometric monodromy and the arithmetic sequence).
 
 ### 2.22 Function-field points with fixed constants
 
