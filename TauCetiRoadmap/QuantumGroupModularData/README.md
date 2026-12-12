@@ -293,12 +293,14 @@ chosen phase τ+/Δ and κ have finite order, and establish the actual
 lift's congruence-kernel containment with a proved level and its
 finite-quotient representation, using Dong–Lin–Ng Theorem II(i), printed
 p. 2124 in the published version. Discharge that the actual nondegenerate
-quantum category is modular over ℂ; construct its category with reversed
-braiding and inverse twist, preserving the spherical trace and dimensions.
+quantum category is modular over ℂ; equip it with Mathlib’s
+`CategoryTheory.reverseBraiding` (the `revBraided` of
+BraidedFusionAndModularData §0.2). Prove that the inverse twist is a ribbon
+structure for it with the same pivotal structure, spherical trace and dimensions.
 The source's §1.3, printed p. 2128, defines s̃_ij with a dual on i and
 t̃=diag(θ). Prove for the reversed category that s̃=S, t̃=T and p⁺=τ−
 in this roadmap's conventions. Thus (sMat,κT) is a modular representation
-of THAT reversed category, with the scalar lift matched explicitly;
+of that reversed category, with the scalar lift matched explicitly;
 κ³=τ+/Δ=Δ/τ− gives the required normalization. Apply Theorem II to this
 representation, not to an unmatched projective lift of the original category.
 The theorem then gives n=ord(κT), N∣n∣12N with N=ord(T); its part (ii)
@@ -351,7 +353,7 @@ as hypotheses. The quantum root/phase realization and scalar-extension
 comparison are owned here, while C_K retains its quantum-root owner. Source for
 the modular-representation Galois laws: Dong–Lin–Ng, Theorem II(ii)–(iv);
 its actual modular-category and modular-representation hypotheses are
-discharged for the reversed category and the SAME (sMat,κT) lift above.
+discharged for the reversed category and the same (sMat,κT) lift above.
 Transport the signed-permutation and Galois laws through this source
 normalization comparison; its simple labels and twist-order N are unchanged.
 Finite level and cyclotomic rationality are conclusions of parts (i)–(ii);
@@ -365,7 +367,7 @@ local modules and resolved simple labels before comparing the quotient
 matrices; fixed-point resolution remains part of the comparison.
 
 *Needs:* §§1.2, 2.2 and 3.3; QuantumGroupsAtRootsOfUnity §§2.2–2.3 and 9.1–9.5;
-BraidedFusionAndModularData §§3.1–3.2; ModularRepresentationCertificates
+BraidedFusionAndModularData §§0.2 and 3.1–3.2; ModularRepresentationCertificates
 §§1.3 and 4.2; ModularDataClassificationCertificates §2.1. These last
 two suppliers consume the arithmetic witnesses proved or explicitly
 assumed above; they do not supply the missing quantum hypotheses.
