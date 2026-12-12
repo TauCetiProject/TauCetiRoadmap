@@ -975,14 +975,13 @@ A proof proceeds as follows.
 2. (b): apply (a) to `a K_p-stable` lattice `W₀`. Dualise the compact-support coefficient comparison with `W₀*`, obtaining the closed `K_p`-coinvariants of completed homology as the O-dual of the `K_p`-invariants of completed compact-support cohomology. After inverting p, §2.1 identifies those invariants with `H¹_c(K^pK_p,𝒱_{W*})`; Poincaré duality gives `H¹(K^pK_p,𝒱_W)(1)`. This is Nakamura Lemma 2.10, pp. 29–30. No vanishing of finite-level Borel–Moore `H₂` is used.
 3. (c): tensor with τ and use Hochschild–Serre for the finite quotient through which `GL_2(ℤ_p)` acts on τ (NAK Lemma 2.11).
 
-For the literal lattice used by KatoEulerSystems §2.3, compare the
-integral coefficient map with the moment obtained there by pairing with
-the frame section and tracing. At each exponent the coefficient
-comparison untwists on a sufficiently deep level and its descent map
-is the trace with those coefficients. The projection formula and
-compatibility with reduction give equality of the integral maps. This
-comparison uses KatoEulerSystems §2.3 only for the independently
-constructed finite-level moment.
+For a stable coefficient lattice, compare the integral coefficient map
+with the degree-one descent edge map of CompletedCohomologyPartII §6.3
+on the relative Borel–Moore model of §4.2, followed by modular-curve
+duality. At each exponent the coefficient lattice untwists on a
+sufficiently deep level and the descent map is trace with coefficients.
+The projection formula and compatibility with reduction give equality of
+the maps. KatoEulerSystems §2.3 uses this same trace description.
 
 **Checks.**
 
@@ -991,8 +990,7 @@ constructed finite-level moment.
 - For W trivial and `K_p = GL_2(ℤ_p)`, (b) gives O-coinvariants of `H̃^{BM}_1(K^p) ⊗ E ≅ H^1(Y(GL_2(ℤ_p)K^p), E)(1)`.
 - With `W = Sym^{k−2}(ℤ_p^2)^*`, (b) gives the map `Sym^{k−2}(ℤ_p^2)^* ⊗_{ℤ_p[[K_m]]} H̃^{BM}_1(K^p(N_0))(1) → H^1(Y(N), V^*_k)(2)` used for Kato’s zeta elements (NAK §2.3); it is an isomorphism only after inverting p.
 
-*Needs:* §1.1; §1.3; CompletedCohomologyPartII §3.3 (completed homology and borel moore); CompletedCohomologyPartII §3.7 (duality between completed homology and completed cohomology); CompletedCohomologyPartII §6.3 (homological hyper-Tor descent); ModularCurvesPartII §14.11 (parabolic duality); ModularCurvesPartII §14.1 (relative coefficient system). KatoEulerSystems §2.3 is used
-for the comparison of integral moment maps.
+*Needs:* §1.1; §1.3; CompletedCohomologyPartII §3.3 (completed homology and borel moore); CompletedCohomologyPartII §3.7 (duality between completed homology and completed cohomology); CompletedCohomologyPartII §§4.2 and 6.3 (relative chain model and homological hyper-Tor descent); ModularCurvesPartII §14.11 (parabolic duality); ModularCurvesPartII §14.1 (relative coefficient system).
 
 NAK, Lemma 2.4, p. 22; Lemmas 2.9–2.11, pp. 28–30: Completed Borel–Moore homology is the dual of compactly supported completed cohomology; its completed tensor product with a compact `O[[GL_2(ℤ_p)]]`-module is homology with coefficients; with an algebraic representation W over E it recovers `H^1(K^pK_p, 𝒱_W)(1)`, and with `τ ⊗ W` by Hochschild–Serre.
 
@@ -1813,9 +1811,7 @@ by §2.6:
 Here W_(Σ₀)=π_(Σ₀)^m is §4.1’s source co-Whittaker family. These are
 Nakamura’s Corollary 2.5 and Corollary 2.7 with the same hypotheses as
 (1)–(2). Applying κ* on all GL₂ factors gives the canonical statements
-above. The source export gives the completed-homology factorization
-for the full-level classes of KatoEulerSystems §2.3 and the source
-comparison used in AutomorphicCongruences.
+above. AutomorphicCongruences uses this source comparison.
 
 Nakamura’s hypotheses (a)–(c), resp. (a)′–(b)′–(c); `End(ρ̄_p) = k` makes `Def(π̄_p)` representable and `Π_{p,Σ}^m` the pullback of the universal deformation. The duals are continuous T-linear duals; the coadmissible module is `Π_{Σ_0}^m` and its smooth co-Whittaker dual factor is `W_{Σ_0}^m`, as in §4.1 and Nakamura Appendix B.2.4.
 

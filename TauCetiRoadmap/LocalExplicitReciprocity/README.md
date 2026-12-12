@@ -47,7 +47,8 @@ shift in each degree. Show independence of the p-basis lifts used to prove
 exactness. Compare the horizontal periods with PadicPeriodRings §3.1
 in the perfect-residue case.
 
-*Needs:* DerivedDeRhamCohomology §0.23; PadicPeriodRings §§3.1–3.3.
+*Needs:* CrystallineCohomology §§CR.1.1–CR.1.3;
+DerivedDeRhamCohomology §0.23; PadicPeriodRings §§3.1–3.3.
 Source: Kato 1999 §§2.1.1–2.1.12 and Kato 2004 §§10.1–10.5.
 
 **Checks.**
@@ -107,14 +108,19 @@ Dieudonné maps induced by Tate-module vectors for `G` and its
 Cartier dual, and compare their composite with the cyclotomic
 pairing. Prove that `V_pG` is de Rham with
 `D_dR(V_pG) ≅ K ⊗_(O_K) D(G)`, where `D(G)` is the covariant
-Dieudonné evaluation, and compare the connections. Identify the
+Dieudonné evaluation. Obtain it by evaluating the contravariant
+crystal of `G^D` over `O_K/p^n` on the identity thickening for
+each `n` and taking the compatible inverse limit. Construct its
+continuous connection from the crystalline connection and compare
+it with the period connection. Identify the
 Hodge exact sequence with
 `0 → coLie(G^D)_K → D_dR(V_pG) → Lie(G)_K → 0`,
 where the first term is `Fil⁰` and the second graded piece is
 in degree `−1` (§2.4).
 
-*Needs:* §LER.1.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory
-§§R07.1.8–R07.1.9, R07.1.12–R07.1.14; PadicHodgeRegulators §1.4.
+*Needs:* §LER.1.1; AbelianSchemesAndArithmeticModuli §A4.CR.7.2;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.7–R07.1.9,
+R07.1.12–R07.1.14, R07.2.20; PadicHodgeRegulators §1.4.
 Sources: Kato 1999 §§2.2–2.4 and Kato 2004 §§10.2–10.5.
 
 **Check.** For perfect residue field and trivial coefficients, the dual
@@ -148,13 +154,14 @@ classes in the written order. Prove the Steinberg relation and compatibility
 with the Milnor transfer for finite extensions and Galois
 corestriction. Use the rational-function residue construction of
 the Bass–Tate transfer and the corresponding compatibility of
-Galois residues with cup products and corestriction. For a finite
+Galois residues with cup products and corestriction (Gille–Szamuely,
+first edition, Proposition 7.5.5). For a finite
 étale algebra sum the transfers into each target factor.
 
 Cup the symbol, in order, with the degree-zero frame monomial
 `∏_i (e^*_{i,n})^(s_i)` and then
 `e^*_{1,n} ∧ ⋯ ∧ e^*_{h,n}`. Use the symmetric power over
-`Λ` and the `Λ`-linear determinant of `T^*`. Corestrict to
+`Λ` and the determinant of the `Λ`-linear dual `T^* = Hom_Λ(T, Λ)`. Corestrict to
 `Y_m` with these coefficients and pass to the inverse system
 under reduction modulo `p^n`, using norm compatibility and the
 projection formula. With `V = T[1/p]` and
@@ -182,7 +189,7 @@ Prove that the resulting map to
 where the tensor is equivalently over `F` after extending scalars
 on the period quotient,
 is an isomorphism for `j ≥ r + 1` as in
-§§4.2.5–4.2.7 and 4.4.5. Invert it to define the regulator and
+§§4.2.5–4.2.7 and 4.4.5 for the coefficient field `F`. Invert it to define the regulator and
 verify norm and trace compatibility on the actual frame tower.
 
 *Needs:* §LER.1.2; SelmerIwasawaCohomology §§0.8–0.11;
@@ -191,11 +198,16 @@ Source: Kato 1999 §§3.1–3.2, 4.1–4.2 and 4.4.
 
 ### LER.2.2 Kato's generalized explicit reciprocity law
 
-For the triple of §LER.2.1 take units `θ_{i,n} ∈ O(G)×` with
+Write `O(G) = lim_n O(G[p^n])` and let `N_p` be the norm along
+multiplication by `p` on `G`. For the triple of §LER.2.1 take units `θ_{i,n} ∈ O(G)×` with
 `N_p θ_{i,n+1} = θ_{i,n}`. The ordered symbols
-`u_n = {θ_{1,n}(e_{1,n}), …, θ_{h,n}(e_{h,n})}` are norm compatible.
-For `m ≥ 1` and a basis `ω` of `coLie(G)`, compute the signed
-formula for `λ_m^s`. Theorem 4.3.1 prints
+`u_n = {θ_{1,n}(e_{1,n}), …, θ_{h,n}(e_{h,n})}` are to be proved norm compatible.
+For `m ≥ 1` and a basis `ω` of `coLie(G)`, prove the displayed
+formula with an overall sign `ε ∈ {1, −1}` determined by the
+comparison maps and written order of §LER.2.1. Derive this sign
+from those maps, with `ε = +1` in relative height one. Compare
+the derived sign with the two source conventions described below.
+Theorem 4.3.1 prints
 
 ```text
 λ_m^s((u_n)_n)
@@ -211,7 +223,9 @@ with the finite base change so the resulting identity descends.
 
 1. For a flat intermediate algebra `A → O_K` with a relative p-basis
    modulo `p` as in §5.1.1, construct the map from closed degree-`q`
-   relative forms on `A` modulo `p^n` to `H^q(K,J_n^[q])` by the PD
+   relative forms on `A` modulo `p^n` to `H^q(K,J_n^[q])`, where
+   `J_n^[q]` is the degree-`q` divided-power ideal of the kernel
+   of the period algebra’s map to `O_(K̄)/p^n`. Use the PD
    resolution of `J_n^[q]` (§§5.1.6–5.1.9). After passage to the
    associated graded, show that the ordered Kummer symbol of units
    equals the image of their wedge of logarithmic derivatives times
@@ -266,14 +280,21 @@ and torsion sections attached to the CM pair.
 
 PadicPeriodRings owns the perfect-residue-field period rings.
 This roadmap develops the finite-p-basis extension and the local
-regulator for the torsion-frame tower. The global modular comparison
+regulator for the torsion-frame tower. The elementary ordered cup-product
+symbol of §LER.2.1 agrees with the diagonal symbol in the norm–residue
+comparison of KTheoryFiniteLocalFields §3.0a. Its construction and transfer
+compatibility here use the residue argument in §LER.2.1. The global modular comparison
 and the CM period and ideal normalizations are in the consumer
 roadmaps.
 
 ## References
 
+- Philippe Gille and Tamás Szamuely, *Central Simple Algebras and
+  Galois Cohomology*, first edition, Cambridge University Press, 2006,
+  Proposition 7.5.5, p. 211 (Milnor norms and Galois corestriction).
+
 - Kazuya Kato, *Generalized explicit reciprocity laws*, Adv. Stud. Contemp.
   Math. (Pusan) 1 (1999), 57–126. Section and equation numbers follow the
-  paginated manuscript of the article (Theorem 4.3.1 on manuscript p. 23).
+  manuscript numbering.
 - Kazuya Kato, [*p-adic Hodge theory and values of zeta functions of modular forms*](https://www.numdam.org/item/AST_2004__295__117_0/),
   Astérisque 295 (2004), 117–290.
