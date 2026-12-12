@@ -34,7 +34,8 @@ Layer 9's resolution comparisons, Kawamata–Viehweg vanishing and Kollár–Mat
 the supplied resolution/SNC interfaces, logarithmic complexes, nef and big divisors and intersection
 theory. The Ein–Lazarsfeld global division theorem (§9.12) needs the multiplier ideals of an ideal
 and nef and big divisors. The pins have Mathlib's `ℚ`-valued algebraic cycles and Tau Ceti's Weil
-and Cartier divisors, but none of these. These headlines have no substitute statements here.
+and Cartier divisors and nef line-bundle classes (`TauCeti.AlgebraicGeometry.LineBundleClass.IsNef`),
+but neither big divisors nor multiplier ideals. These headlines have no substitute statements here.
 -/
 
 namespace TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
