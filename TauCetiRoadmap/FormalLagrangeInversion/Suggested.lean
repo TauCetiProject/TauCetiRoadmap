@@ -3,8 +3,8 @@ import TauCeti.RingTheory.LaurentSeries.Derivative
 import TauCeti.RingTheory.LaurentSeries.Substitution.Basic
 import TauCeti.RingTheory.MvPowerSeries.Primitive.Basic
 import TauCeti.RingTheory.PowerSeries.Hensel
-import TauCeti.RingTheory.PowerSeries.Log
-import TauCeti.RingTheory.PowerSeries.SubstInv
+import TauCeti.RingTheory.PowerSeries.Log.Basic
+import TauCeti.RingTheory.PowerSeries.Subst.Inv
 
 /-!
 # Formal Lagrange inversion: suggested statements
