@@ -410,19 +410,16 @@ differentiability or continuity of `q` is assumed. Prove:
 Moreover, if `q` is real-valued, then `Q(z̄) = conj Q(z)` for `Re z > c`, by conjugation under the
 integral.
 
-This extends Tau Ceti's `TauCeti.differentiableOn_integral_mul_cexp_neg_mul` from bounded
-measurable kernels on `Re z > 0` to every kernel `q` as above. Route: induction on `k`,
-differentiating under the integral sign (`hasDerivAt_integral_of_dominated_loc_of_deriv_le`) on
-the disc of radius `r = (Re z₀ − c)/2` about `z₀`; on it
-`|t^{k+1} e^{−zt} q(t)| ≤ C_k e^{−(c + r/2)t} |q(t)|`, which is integrable, and
-`d/dz (t^k e^{−zt}) = −t^{k+1} e^{−zt}`. The case `k = 0` is the holomorphy. Mathlib proves the
-case `q ≥ 0` in the same way: with `X t = −t` and `μ` the measure of density `q` on `(0, ∞)`, the
-hypothesis puts `(c, ∞)` in `ProbabilityTheory.integrableExpSet X μ`,
-`ProbabilityTheory.complexMGF X μ = Q` on `Re z > c`, and
-`ProbabilityTheory.differentiableOn_complexMGF`, `ProbabilityTheory.iteratedDeriv_complexMGF` and
-`ProbabilityTheory.integrable_pow_mul_cexp_of_re_mem_interior_integrableExpSet` give both claims.
-A complex `q` is `q₁ − q₂ + i(q₃ − q₄)` with `0 ≤ q_j ≤ |q|` (the positive and negative parts of
-`Re q` and `Im q`), so 4.1a also follows from them by linearity.
+Tau Ceti proves 4.1a in `TauCeti/Analysis/LaplaceTransform/Basic.lean`, the holomorphy and the
+derivatives for kernels with values in any complex normed space. The hypothesis at `σ = Re z` and
+`TauCeti.HasLaplace.integrableOn_of_re_le` give `TauCeti.HasLaplace q z (Q z)` for every `z` with
+`Re z > c`. From this, `TauCeti.differentiableOn_of_hasLaplace_re_gt` gives the holomorphy,
+`TauCeti.hasLaplace_neg_pow_smul_iteratedDeriv` the integrability of `(−t)^k e^{−zt} q(t)` with
+integral `Q^{(k)}(z)`, and `TauCeti.integral_laplace_conj` the conjugation. Mathlib has the case
+`q ≥ 0`: it is the holomorphy of `ProbabilityTheory.complexMGF X μ`, with its derivatives, for
+`X t = −t` and `μ` the measure of density `q` on `(0, ∞)`.
+
+*In Tau Ceti:* `TauCeti.HasLaplace.integrableOn_of_re_le`, `TauCeti.differentiableOn_of_hasLaplace_re_gt`, `TauCeti.hasLaplace_neg_pow_smul_iteratedDeriv`, `TauCeti.integral_laplace_conj`.
 
 **Checks.**
 
@@ -431,11 +428,6 @@ A complex `q` is `q₁ − q₂ + i(q₃ − q₄)` with `0 ≤ q_j ≤ |q|` (th
   fail for every odd `k`.
 - `q(t) = e^{it}`, `c = 0`: `Q(z) = 1/(z − i)`, and `Q(z̄) = 1/(z̄ − i)` differs from
   `conj Q(z) = 1/(z̄ + i)`: the symmetry needs `q` real-valued.
-
-*Needs:* Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`; for the reduction to `q ≥ 0`,
-Mathlib `ProbabilityTheory.differentiableOn_complexMGF`,
-`ProbabilityTheory.iteratedDeriv_complexMGF` and
-`ProbabilityTheory.integrable_pow_mul_cexp_of_re_mem_interior_integrableExpSet`.
 
 ### 4.2 Watson's lemma in a sector
 
@@ -528,10 +520,8 @@ for `j ≤ m`, then `q(t) = f(t) + o(t^{−m} e^{ct})`.
 ### Dependencies
 
 Layers 1 and 3; Mathlib `Complex.Gamma`, the identity theorem, the Riemann–Lebesgue lemma
-`tendsto_integral_exp_inner_smul_cocompact`, the unbounded-rectangle Cauchy theorems, and
-differentiation under the integral sign `hasDerivAt_integral_of_dominated_loc_of_deriv_le` or the
-holomorphy of `ProbabilityTheory.complexMGF` (for 4.1a); Tau Ceti's
-`TauCeti/Analysis/LaplaceTransform/Truncated.lean` (the bounded case that 4.1a extends).
+`tendsto_integral_exp_inner_smul_cocompact`, and the unbounded-rectangle Cauchy theorems; Tau
+Ceti's `TauCeti/Analysis/LaplaceTransform/Basic.lean` (which proves 4.1a, used by 4.4).
 
 ## Layer 5: Laplace's method and saddle points
 
@@ -1649,9 +1639,18 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   truncated transform `z ↦ ∫ t in a..b, f t * cexp (-z * t)` is entire for interval-integrable
   `f`), `TauCeti.integrableOn_mul_cexp_neg_mul` (integrability on `[0, ∞)` for bounded measurable
   `f` and `0 < Re z`) and `TauCeti.differentiableOn_integral_mul_cexp_neg_mul` (holomorphy of the
-  transform on `0 < Re z` for bounded measurable `f`). They cover bounded kernels; 4.1a proves the
-  holomorphy for kernels `q` with `e^{−σt} q(t)` integrable for every `σ > c`, of which
-  `TauCeti.differentiableOn_integral_mul_cexp_neg_mul` is the case of bounded `q` and `c = 0`.
+  transform on `0 < Re z` for bounded measurable `f`). They cover bounded kernels:
+  `TauCeti.differentiableOn_integral_mul_cexp_neg_mul` is the case of bounded `q` and `c = 0` of
+  4.1a, which `TauCeti/Analysis/LaplaceTransform/Basic.lean` proves for every kernel `q`.
+- `TauCeti/Analysis/LaplaceTransform/Basic.lean` defines `TauCeti.HasLaplace f s z`, for
+  `f : ℝ → E` with `E` a complex normed space (with its default measure: `t ↦ cexp (-s * t) • f t`
+  is integrable on `(0, ∞)` with integral `z`), and proves 4.1a:
+  `TauCeti.HasLaplace.integrableOn_of_re_le` (convergence at `s₀` gives integrability for
+  `Re s ≥ Re s₀`), `TauCeti.differentiableOn_of_hasLaplace_re_gt` (a function equal to the
+  transform on `Re s > a` is holomorphic there), `TauCeti.hasLaplace_neg_pow_smul_iteratedDeriv`
+  (if `F` is the transform near `s`, that of `t ↦ (−t)^n • f t` converges at `s` and equals
+  `F^{(n)}(s)`) and `TauCeti.integral_laplace_conj` (conjugating kernel and parameter conjugates
+  the integral).
 - `TauCeti/Analysis/ODE/` treats real and Banach-space equations (Carathéodory solutions, Dyson
   series, Wronskians of `f″ = q f` with `TauCeti.wronskian_eq_of_hasDerivAt`, the
   stable-manifold theorem, the local Frobenius integrability theorem
