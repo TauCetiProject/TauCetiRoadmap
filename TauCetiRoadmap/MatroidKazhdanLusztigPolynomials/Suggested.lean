@@ -1,5 +1,6 @@
 import Mathlib.Combinatorics.Matroid.Minor.Contract
 import Mathlib.Combinatorics.Matroid.Loop
+import Mathlib.Combinatorics.Matroid.Rank.ENat
 import Mathlib.Algebra.Polynomial.Reverse
 
 /-!
