@@ -490,6 +490,15 @@ recorded for it, and `--fix` and `--stats` name it.
   excluded units that are not read (errors, and inside excluded layers
   warnings), `exclude_layers` titles that match no heading, the size of each
   file.
+- `--validate` writes nothing and compares no file with what the generator
+  makes: it names, and exits non-zero on, each error that the check fails on
+  besides such a difference, a statement outside every excluded layer that names
+  a unit of an excluded layer in a form that is not read, and what stops the
+  generator (an umbrella file that does not parse, two roadmaps of one name, two
+  items of one slug). With `--base DIR` it names what stops the generator and,
+  of the other errors, only those that the tree at DIR, read by the same
+  generator, does not have (below); it exits 2 when DIR holds no
+  `TauCetiRoadmap/`.
 
 The [`sync-main`](../workflows/sync-main.yml) workflow runs `--fix` on `main`
 on every run, then the check on what it wrote, and puts the result in whatever
@@ -505,8 +514,41 @@ so the umbrellas may lag the roadmaps by up to a day. The
 `umbrellas/` or the generator, at the pull request's head commit: it runs
 `test_gen_umbrella.py`, which runs the generator on throwaway trees, and then the
 check, against the roadmaps of that same commit. A pull request that only changes
-roadmaps is not checked; the sync picks the change up. If the check fails,
+roadmaps is not checked there; the sync picks the change up. If the check fails,
 run `--fix` on the branch and commit the result.
+
+The [`umbrella-lint`](../workflows/umbrella-lint.yml) workflow checks pull
+requests that change a roadmap's README, active or completed: it runs
+`--validate --base` on GitHub's merge of the pull request into its base, against
+that base, so it fails on an error that the pull request would bring to `main`,
+where it would fail the umbrellas' step of the sync, and not on one that the
+base already has. The check is advisory: `main` does not require it, so a pull
+request it fails can still merge, and the sync then fails on the error. It is
+there so that the author and the reviewers see the error before the sync on
+`main` does. Whether to require it is for the repository's maintainers to
+decide.
+
+An error is the base's when its umbrella, its roadmap, the unit whose text holds
+the statement (the innermost section or layer around it; a heading without an id
+is none, and a statement before the first unit has none) and the unit it names
+are the same there, so a line added above it does not make it new; where a
+statement is added that repeats such an error in the same unit, each place is
+named, since which one is new cannot be told. Renumbering the unit that holds
+the statement or the unit it names, putting the statement in another unit (a
+heading with an id above it does), or renaming its roadmap or its umbrella file
+makes an error of the base new. A statement added in a change that removes
+another of the same key passes, since the count of that key does not grow. What
+stops the generator is named whatever the base holds, since nothing after it is
+read. The base is read only when the merge has an error; when the generator
+stops on the base, the two cannot be compared, and each error of the merge is
+named after a line that says so. Like the check, `--validate` is a lint over
+the forms of dependency that the reader and the net read, not a proof that the
+goal does not depend on the excluded layers: a dependency in a form they miss
+passes it, and a statement they report wrongly fails it (the lists above). A
+need of a unit of an excluded layer that the reader reads is followed, as in the
+check, and is no error; it does not report warnings, ids that resolve in no
+README, dependencies dropped for cycles, or a slug that is no longer an item,
+none of which fails the sync.
 
 To add an umbrella, write `umbrellas/NAME.toml` with a one-line `description`
 and the `root` directory (optionally a `goal`, the statement the target list

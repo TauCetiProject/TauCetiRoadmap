@@ -1,0 +1,57 @@
+name: Umbrella lint
+
+# A pull request that changes a roadmap's README, active or completed, can bring in an error that
+# the umbrellas' check fails on whatever the generated files hold: a statement of dependency,
+# outside the layers that an umbrella's `exclude_layers` names, that names a unit of one in a form
+# the generator does not read, or something that stops the generator. umbrellas.yml does not run
+# on such a pull request, since the generated files lag the roadmaps until sync-main regenerates
+# them on main, so the error would first fail sync-main's umbrella step, which then lands no
+# umbrella file. This runs the generator's `--validate`, which compares no generated file, and
+# fails on an error that the base does not have and on what stops the generator
+# (.github/scripts/README.md says exactly when). It is a lint over the forms of dependency the
+# generator reads, not a proof that the goal does not depend on the excluded layers. It writes
+# nothing: the token only reads, and nothing is committed or pushed.
+#
+# The check is advisory: main does not require it, so a pull request it fails can still merge,
+# and the sync then fails on the error. It is there so that the author and the reviewers see the
+# error before the sync on main does. Whether to require it is for the maintainers to decide.
+
+on:
+  pull_request:
+    # The READMEs the generator reads: those under TauCetiRoadmap/ and Completed/, at any depth,
+    # except the one directly in each.
+    paths:
+      - "TauCetiRoadmap/**/README.md"
+      - "!TauCetiRoadmap/README.md"
+      - "Completed/**/README.md"
+      - "!Completed/README.md"
+      - ".github/workflows/umbrella-lint.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    # One run per pull request, as in auto-merge.yml and ci.yml: a push makes the previous run's
+    # result irrelevant, and without this every push in a burst holds a GitHub-hosted runner of
+    # its own. A run reads the roadmaps once or twice, a minute or two; the limit is well above it.
+    concurrency:
+      group: umbrella-lint-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      # GitHub's merge of the pull request into its base and, with depth 2, its first parent, the
+      # base, as in ci.yml: an error that the merge has and the base does not is one the pull
+      # request brings in, and one that the base already has does not fail it unless it stops the
+      # generator. Nothing after the fetch needs the token.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check the statements of dependency against the umbrellas
+        run: |
+          set -euo pipefail
+          git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
+          python3 .github/scripts/gen_umbrella.py --validate --base "$RUNNER_TEMP/base"

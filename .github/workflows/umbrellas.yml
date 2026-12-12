@@ -7,6 +7,8 @@ name: Umbrellas
 # edit of a generated file, or a change of the generator without its output, is
 # caught before it merges. Pull requests that only change roadmaps are not
 # checked here: sync-main brings the umbrellas on main up to date within a day.
+# umbrella-lint.yml checks those that change a README for what else the check
+# fails on, with the generated files left out.
 
 on:
   pull_request:
