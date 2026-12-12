@@ -63,6 +63,31 @@ defines is no such reference: it is satisfied. Text that names no roadmap and no
 author, a book or the library material a section uses, is not read as a reference at all.
 Membership is computed on the stated dependencies.
 
+Each item carries `fp:`, the first 12 hex digits of its section's fingerprint, and the file names
+the rule in a line `<!-- fingerprint-rule: 1 -->`. A section id says which section; the fingerprint
+says what it asks for. Rule 1 is a SHA-256 over, in order and separated, the rule number; the
+roadmap's opening material (its README before the first layer heading); the introduction of the
+section's layer (its text before its first section or nested layer) and the layer's Dependencies
+subsection; the section's own text, heading included, without the units nested in it; and the
+signatures of the declarations of the roadmap's `Suggested.lean` that the section names in code font,
+by full name or a tail of it at least as long as the name the declaration writes. A declaration's
+signature is its text up to `:=` (or `where`, or its first `|`), all of it for a structure, class or
+inductive type, so that its fields and constructors count, after the commands in scope before it that
+open a namespace or section or change what a statement means (`variable`, `universe`, `open`,
+notation and the like); a proof is outside it. For a
+layer that is itself an item, its own text takes the section's place and the layer around it gives
+the introduction. Only line endings and white space at the end of a line or a part are ignored, so
+editing one section changes its fingerprint alone and editing a roadmap's conventions changes all of
+its. A later rule gets a new number; a fingerprint is compared only with one of the same rule.
+
+`python3 .github/scripts/gen_goals.py --changed BASE`, `BASE` a commit, reads the roadmaps at `BASE`
+from the local repository and lists, for each roadmap whose files differ: the ids whose fingerprint
+changed, with the part that changed (opening material, layer introduction or Dependencies, own text,
+Lean signatures) and the title if it changed; the ids removed; and the ids reassigned, whose title
+changed beyond editing: fewer than half the words of the shorter title, lower-cased and leaving out
+short words such as "the" and "of", kept in order in the other. It is meant for
+reading on a pull request that edits READMEs; it always exits zero.
+
 `goals/cycle-exceptions.toml`, written by hand and reviewed, lists the dependencies set aside to
 order the work, each an `[[edge]]` with the `unit` and the unit it `needs`, by slug. The same edge is
 set aside in every goal that contains it; the item it names stays in the goal, and the items file
@@ -77,7 +102,13 @@ the place of each dependency, as JSON; the goals workflow uploads it as an artif
 
 The items file carries no target-list marker, so a worker does not take work from it yet. An
 item's mark and any clause the generator does not write (`partial: #17`) are kept by slug when the
-file is regenerated.
+file is regenerated, and are one state per section: what any list records for a section, a goal's
+items file or an umbrella's target list, is carried into every list that contains it. Two lists
+that record different state for one section fail the check; change such a record in every list
+that has it. A worker key, an item's area heading and slug, names one section across the lists, and
+a section has one key in all of them: the check fails on a slug that names two different sections
+under one area heading in two lists, and on a section that two lists name differently. Every list,
+an umbrella's included, starts a slug with the roadmap's id, which archival keeps.
 
 ## An example
 
@@ -96,6 +127,7 @@ follows the roadmap's README, so today's may differ):
 
 ```markdown
 # RestrictedPowerSeriesPrinciples: items
+<!-- fingerprint-rule: 1 -->
 
 Goal: Analytic substitution and the identity and maximum principles for restricted power series,
 with everything they rest on.
@@ -107,19 +139,19 @@ publishes what the goal contains and in what order its items depend on each othe
 …
 
 ## RestrictedPowerSeries
-- [ ] `RestrictedPowerSeries.0.1` — §0.1 Native restricted-series algebra (needs: none)
-- [ ] `RestrictedPowerSeries.0.2` — §0.2 Maps of coefficients (needs: RestrictedPowerSeries.0.1)
+- [ ] `RestrictedPowerSeries.0.1` — §0.1 Native restricted-series algebra (fp: a6c7601b12f6; needs: none)
+- [ ] `RestrictedPowerSeries.0.2` — §0.2 Maps of coefficients (fp: 19ca12bcf320; needs: RestrictedPowerSeries.0.1)
 …
-- [ ] `RestrictedPowerSeries.2.2` — §2.2 Analytic substitution and translation (needs: RestrictedPowerSeries.0.1, RestrictedPowerSeries.0.2, RestrictedPowerSeries.0.3, RestrictedPowerSeries.1.1, RestrictedPowerSeries.1.2, RestrictedPowerSeries.1.3)
-- [ ] `RestrictedPowerSeries.2.4` — §2.4 Identity and maximum principles (needs: RestrictedPowerSeries.2.1, RestrictedPowerSeries.3.3)
-- [ ] `RestrictedPowerSeries.3.3` — §3.3 Integral structure at unit radii (needs: RestrictedPowerSeries.0.2, RestrictedPowerSeries.2.1)
+- [ ] `RestrictedPowerSeries.2.2` — §2.2 Analytic substitution and translation (fp: 302be7b1582b; needs: RestrictedPowerSeries.0.1, RestrictedPowerSeries.0.2, RestrictedPowerSeries.0.3, RestrictedPowerSeries.1.1, RestrictedPowerSeries.1.2, RestrictedPowerSeries.1.3)
+- [ ] `RestrictedPowerSeries.2.4` — §2.4 Identity and maximum principles (fp: 0fbe31c9bfa8; needs: RestrictedPowerSeries.2.1, RestrictedPowerSeries.3.3)
+- [ ] `RestrictedPowerSeries.3.3` — §3.3 Integral structure at unit radii (fp: e2d8f99beda8; needs: RestrictedPowerSeries.0.2, RestrictedPowerSeries.2.1)
 ```
 
 An item the README does not settle is held. In a goal that contains §3.2 of `ModularCurves`, whose
 *Needs:* line offers a choice of route, it reads
 
 ```markdown
-- [~] `ModularCurves.3.2` — §3.2 Naive level structures (held: route choice ModularCurves §0.8 or ModularCurves Layer 4; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
+- [~] `ModularCurves.3.2` — §3.2 Naive level structures (held: route choice ModularCurves §0.8 or ModularCurves Layer 4; fp: 2dc3f6f72f94; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
 ```
 
 and `goals/DIAGNOSTICS.md` lists it under "Held items", where the README states the choice:
