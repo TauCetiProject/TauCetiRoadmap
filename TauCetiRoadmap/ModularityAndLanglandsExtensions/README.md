@@ -1241,6 +1241,25 @@ Proof route: [§2.50](#250-residual-potential-ordinary-automorphy-over-cm-fields
 
 *Needs:* [C-LOCAL-DEFORMATION] (the exact lifting targets of Layer 2); PAI 5, §5.23 (ordinary automorphy lifting); §2.50.
 
+### 2.53 Crystalline lifts with prescribed determinant (Böckle–Iyengar–Paškūnas, Proposition 2.7)
+
+For every prime p, including `p=2`, finite `K/ℚ_p`, finite `E/ℚ_p` with integers O and residue field k, `n≥1`, continuous `ρ̄:G_K→GL_n(k)` and crystalline character `ψ:G_K→O^×` whose reduction is `det ρ̄`: there are a finite extension `E′/E`, with integers `O′` and residue field `k′`, containing the image of every embedding `τ:K↪ℚ̄_p`, and a continuous `ρ:G_K→GL_n(O′)` with reduction `ρ̄⊗_k k′`, such that `ρ[1/p]` is crystalline, `det ρ=ψ`, and at every τ the n labelled Hodge–Tate weights of ρ are pairwise distinct. No residual irreducibility, Fontaine–Laffaille interval or ramification bound on K is assumed. The statement asserts neither potential diagonalizability of ρ (§2.1) nor membership in a prescribed component of the crystalline lifting ring.
+
+This is Böckle–Iyengar–Paškūnas's Proposition 2.7. Its absolutely irreducible case is their Proposition 2.6. The general case is proved by induction on the Jordan–Hölder length of ρ̄: after a finite extension of E, a sub and an absolutely irreducible quotient of ρ̄ are lifted by induction with crystalline determinants whose product is ψ, the two lifts are twisted by powers of `ε^{p−1}`, which is trivial modulo the maximal ideal, chosen so that the product of the two determinants stays ψ (a sub of dimension `d₁` by `ε^{(p−1)d₂N}` and a quotient of dimension `d₂` by `ε^{−(p−1)d₁N}`), with N large enough that their weights satisfy the hypothesis of the lifting theorem for extensions below, that theorem lifts ρ̄, and a twist by an unramified character trivial modulo the maximal ideal restores the determinant ψ. The target rests on these sources and on that theorem.
+
+The lifting theorem for extensions is also a target of this section (Emerton–Gee, Theorem 6.3.2). Let E contain the image of every τ. Let `ρ̄₁:G_K→GL_{d₁}(k)` have a crystalline lift `ρ₁:G_K→GL_{d₁}(O)` of regular labelled Hodge–Tate weights λ, and let `ᾱ:G_K→GL_a(k)` be absolutely irreducible with a crystalline lift `α:G_K→GL_a(O)` of labelled weights μ such that, at every τ, each weight of μ is at least one more than each weight of λ, and at some τ at least two more. Then every extension `0→ρ̄₁→ρ̄₂→ᾱ→0` of `k[G_K]`-modules lifts, after a finite extension `E′/E`, to an extension `0→ρ₁′→ρ₂→α→0` of `O′[G_K]`-modules in which `ρ₁′` is a crystalline lift of `ρ̄₁` of weights λ lying on the same irreducible component as ρ₁ of the crystalline lifting ring of `ρ̄₁` of that Hodge type; `ρ₂[1/p]` is then crystalline. Emerton–Gee prove it on that lifting ring. The weight hypothesis confines `Ext²_{G_K}(α,−)` of the universal lift to the special fibre, and the locus where its fibre dimension is at least r has codimension at least r+1 (their Theorem 6.1.1). That bound comes from the dimension theory of their moduli stacks of étale (φ,Γ)-modules, and its dimension count is the one for a regular Hodge type, which is why λ is regular. Those stacks and that bound are part of this target.
+
+**Checks.**
+
+- For `n=1`, `ρ̄=det ρ̄` and `ρ=ψ` is the lift; regularity is vacuous.
+- For `K=ℚ_p`, `ρ̄=1⊕ω̄⁻¹` with `ω̄` the mod p cyclotomic character, and `ψ=ε⁻¹`, the lift `1⊕ε⁻¹` is crystalline with weights `{0,1}` (`HT(ε)=−1`), regular, of determinant `ε⁻¹`.
+- At each τ the weights of ρ sum to the weight of ψ at τ, since `D_dR(det ρ)=∧ⁿD_dR(ρ)` with its filtration. For `n=2` and weight 0 at τ, `{0,0}` is excluded and `{1,−1}` is allowed; for every integer w a pair of distinct integers with sum w exists, so regularity never conflicts with the prescribed determinant.
+- In the lifting theorem for extensions the order of the weights cannot be reversed. Take `p≥5`, `K=ℚ_p`, `ρ̄₁=ρ₁=1`, `ᾱ=ω̄²` and `α=ε²`, so that the weight −2 of α lies below the weight 0 of `ρ₁`. A non-split extension of ᾱ by 1 exists, since `H¹(G_{ℚ_p},ω̄⁻²)` has dimension `1+h⁰(ω̄⁻²)+h⁰(ω̄³)=1`. A crystalline lift of 1 of weight 0 is an unramified `χ≡1`, and `H¹_f(G_{ℚ_p},χε⁻²)=0` because `H⁰=0` and `D_dR/Fil⁰=0` in weight +2. So no lift of that extension has crystalline `ρ₂`.
+
+([Böckle–Iyengar–Paškūnas](#reference-bipd-2022), Propositions 2.6–2.7, pp. 6–7, Proposition 2.7 on p. 7; [Emerton–Gee](#reference-emerton-gee-2023), Theorem 6.1.1, p. 160, Lemma 6.3.1 and Theorem 6.3.2, p. 165, and the proof of Theorem 6.3.2, pp. 165–167.)
+
+*Needs:* PadicHodgeTheory §§3.3–3.6; LocalGaloisDeformationRings §3.4 (crystalline lifting rings of a fixed Hodge type, for the lifting theorem for extensions).
+
 ### Examples
 
 For a finite collection of polarized systems the extension in simultaneous potential automorphy must be common to all members and disjoint from the one prescribed avoidance field. Separate extensions with no disjointness control cannot be substituted. In the elliptic seed `H_{E,ℓ}` has determinant `ε_ℓ⁻¹`; `Sym²` H has determinant `ε_ℓ⁻³` and Hodge numbers {0,1,2}. Qian’s determinant twists and the Dwork realization must be compared in this same convention.
@@ -1291,7 +1310,7 @@ Global lifts retain each theorem’s rational splitting/convergence/cuspidality.
 
 ### 3.2 Co-tempered Arthur packets and local intertwining comparisons
 
-The weighted fundamental lemma, the weighted orbital distributions and their local and global stabilization are EndoscopicTransferAndUnitaryTraceComparison §§11.0a–11.0c; ordinary transfer is ET §§4.7, 4.10, 5.2 and 6.18 with AutomorphicSpectralTheory AS.6. This section owns the co-tempered packets and local intertwining relations of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, which those sections do not state.
+The weighted orbital distributions are EndoscopicTransferAndUnitaryTraceComparison §2.17; the weighted fundamental lemma and the local and global stabilization of the distributions are its §§11.0a–11.0c; ordinary transfer is ET §§4.7, 4.10, 5.2 and 6.18 with AutomorphicSpectralTheory AS.6. This section owns the co-tempered packets and local intertwining relations of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, which those sections do not state.
 
 AGIKMS1.10.5: quasi-split odd SO,Sp,even orthogonal (outer conventions retained),U over nonarchimedean char-zero F. Assume1.10.4: endoscopic identities/LIR for tempered G-parameters and all strictly smaller standard dimensions. Co-tempered `ψ` gives a multiplicity-free Arthur packets satisfying two character identities. For co-tempered Levi `ψ_M=ψ_t⊕`⋯`⊕ψ_1⊕ψ_0` with irreducible conjugate-self-dual GL summands,and each irreducible induced `π`,
 `⟨ũ,π̃_M⟩R_P(w_u,π̃_M,ψ_M)|_π=⟨s_u,π⟩_ψ id`.
@@ -1323,7 +1342,7 @@ LIR route: maximal parabolics,opposite signs,multiplicity-one non-tempered Jacqu
 
 ([AGIKMS], Thms. 1.8.1 p.27 and 1.9.1 p.28; Lemma 1.10.2, Hypothesis 1.10.4 and Thm. 1.10.5, pp.31–33; operator comparisons §§2–3, pp.33–78; sign Cor. 4.4.5, p.91, and Cor. 4.5.3, p.97; packet and LIR proofs §§5–7, pp.97–137; Appendix A.2/A.4, pp.139–145.)
 
-*Needs:* EndoscopicTransferAndUnitaryTraceComparison §§11.0a–11.0c (weighted fundamental lemma and stabilization), §§11.0d and 11.0g (tempered packets and their intertwining relations) and §§4.7, 4.10, 5.2, 6.18; AutomorphicSpectralTheory AS.6; SR, normalized induction and Jacquet modules. The additional inner-form/archimedean comparisons needed by a particular classification must accompany that classification; this local theorem supplies neither by itself.
+*Needs:* EndoscopicTransferAndUnitaryTraceComparison §2.17 (weighted orbital distributions), §§11.0a–11.0c (weighted fundamental lemma and stabilization), §§11.0d and 11.0g (tempered packets and their intertwining relations) and §§4.7, 4.10, 5.2, 6.18; AutomorphicSpectralTheory AS.6; SR, normalized induction and Jacquet modules. The additional inner-form/archimedean comparisons needed by a particular classification must accompany that classification; this local theorem supplies neither by itself.
 
 ### 3.3 Twisted square factors on the unitary boundary
 
@@ -1945,6 +1964,22 @@ For `c=−3`, `w=6−a−b`, giving CG Remark 5.12’s `τ=(0,−(b−2),−(a�
 
 *Needs:* [AutomorphicLFunctionsAndLocalFactors, Representation prerequisites: archimedean GL_n parameters](../AutomorphicLFunctionsAndLocalFactors/README.md); [§3.29]; AF §§2.1–2.7 and 6.1–6.5 (discrete series).
 
+### 3.33 Root numbers of self-dual cuspidal pairs of the same type (Arthur, Theorem 1.5.3(b))
+
+For a number field F and unitary self-dual cuspidal `π` on `GL_N(𝔸_F)` and `π′` on `GL_{N′}(𝔸_F)`, `N,N′≥1`, of the same type in the sense of §3.4 (both symplectic or both orthogonal), the global Rankin–Selberg root number is `ε(1/2,π×π′)=1`. Here `ε(s,π×π′)` is the factor in `Λ(s,π×π′)=ε(s,π×π′)Λ(1−s,π∨×π′∨)` of AutomorphicLFunctionsAndLocalFactors §AL.3.6.2, independent of the global additive character, with centre `s=1/2`. Pairs of opposite type are excluded: their root number can be `−1`.
+
+This is part (b) of Arthur's Theorem 1.5.3, proved in Arthur's book together with the global classification stated in ET §11.0h. The target rests on that source and is not derived here from the statements of ET §11.0h.
+
+**Checks.**
+
+- The cuspidal `π` of `PGL₂(𝔸_ℚ)` of the level-one eigenform of weight 18 is symplectic (§3.4) and the trivial character of `GL₁` is orthogonal; `ε(1/2,π×1)=ε(1/2,π)=(−1)^{18/2}=−1`. Same type cannot be weakened to self-duality.
+- For the trivial character of `GL₁` over `ℚ(√5)` paired with itself, §AL.3.6.2 gives `ε(s)=5^(1/2−s)`: equal to 1 at `s=1/2`, not identically 1.
+- For a primitive quadratic Dirichlet character `χ` (orthogonal) and the trivial character, `ε(1/2,χ×1)` is the root number of `χ`, which is 1 by Gauss's evaluation of the quadratic Gauss sum.
+
+([Arthur], §1.5, Thm. 1.5.3(b), pp. 47–48 (2011 manuscript).)
+
+*Needs:* §3.4; ET §11.0h; AutomorphicLFunctionsAndLocalFactors §AL.3.6.2; [Trace inputs].
+
 ### Examples
 
 For `G=SO₃` the dual is `Sp₂`. The block `1⊠ν₂` has the required symplectic parity and trivial component group. Two one-dimensional quadratic blocks with `b=1` have orthogonal parity and are excluded. For dual `SO₃` a single odd-dimensional block has determinant-one sign kernel {0}; imposing only the central quotient would leave a spurious `ℤ/2`. With two odd blocks, the kernel is the diagonal {(0,0),(1,1)}. With no blocks it is the trivial full group.
@@ -1976,7 +2011,7 @@ For CM F,RAC unitary-type `π` and enormous `r_{π,ι}(G_{F(ζ_{p^∞})})`,one h
 
 ([NT Selmer](#reference-nt-selmer), Thms. A–B, p.2; Def. 2.23 and Lemma 2.25, pp.20–21; Thm. 4.28 p.39 and applications §5, pp.39–43.)
 
-*Needs:* ArithmeticGaloisRepresentations §7.10, characteristic-zero enormity, eigenprojections and absolute irreducibility; GGD, polarized deformations and pseudocharacters; DeformationAndDerivedPatchingAlgebra Layers 7–9, patching modules; ArithmeticGaloisDuality R02.5 and D8, Bloch–Kato Selmer conditions.
+*Needs:* ArithmeticGaloisRepresentations §7.10, characteristic-zero enormity, eigenprojections and absolute irreducibility; GlobalGaloisDeformations §§8.1–8.4, polarized deformations; LocalGaloisDeformationRings §F.2.11, pseudocharacters; DeformationAndDerivedPatchingAlgebra §5.8, characteristic-zero patching of modules; ArithmeticGaloisDuality R02.5 and ArithmeticGaloisDuality §D8.1, Selmer dimensions and adjoint coefficients; SelmerIwasawaCohomology §4.9, Bloch–Kato local conditions.
 
 ### 4.2 Ordinary lifting with several residual constituents
 
@@ -2343,7 +2378,7 @@ Proof route: `SU₂` irreducibles are `Sym^m`, `m≥0`, and the Weyl measure is 
 
 ([Kedlaya], §§24.4–24.5, Conjecture 24.4 and Thms. 24.5–24.6, printed pp. 134–135.)
 
-*Needs:* [§2.18]; [§2.39]; [§4.14]; PAI §2.3, soluble descent; PMCS §1.16, Brauer decomposition and partial L-functions of virtual classes; AL.2; AL.3; RepresentationTheory.CompactGroups, Layers 5–6 and §§E.2–E.4 (`SU(2)` irreducibles and Weyl integration).
+*Needs:* [§2.18]; [§2.39]; [§4.14]; PAI §2.3, soluble descent; PMCS §1.16, Brauer decomposition and partial L-functions of virtual classes; AL.2; AL.3; RepresentationTheory.CompactGroups, Layers 5–6 and §§E.2–E.5 (`SU(2)` irreducibles, Weyl integration and the classification of the irreducibles).
 
 ### 4.38 The Ramanujan conjecture in parallel weight over imaginary CM fields (BCGNT Theorem A = Theorem 7.1.1)
 
@@ -2690,7 +2725,9 @@ For `ℓ∤|π₁(Ĝ)_tor|`, use the supplier's integral perfect-generation comp
 
 ([Fargues–Scholze], Thms. VIII.1.3 and VIII.5.1 with proofs, pp.278–281 and 293–315; Prop. VIII.2.1–Cor. VIII.2.3 pp.281–282, Defs. VIII.2.6/VIII.2.8 and Thms. VIII.2.7/VIII.2.9 pp.283–284, Prop. VIII.2.11 pp.284–285; §I.10 pp.37–38 for the conjectural support convention.)
 
-*Needs:* AutomorphicGaloisRepresentationsPartII AG2.6, **The parameter stack and geometric spectral action**, `parameterStack` and its torsor/perfect-generation comparisons; LanglandsParameterStacks §§1.5, 1.8–1.11 and 1.16–1.18, derived parameter stacks, cotangent complexes, singularities, the dual nullcone, nilpotent singular support and Hochschild operators, complete-intersection finite generation, the perfectness criterion and smooth descent; SR §§SR.6.1–SR.6.2, the common cocycle carrier; SchemeAndStackFoundations, quotient-stack charts; EnhancedDerivedSheaves E5, stable categories and Ind-completion; ReductiveGroupsPartII RG2.5, dual root data; ClassFieldTheory Layer 9, Weil groups. Own the comparisons between these supplied models and the quasicompact-support category specializations used in §5.9.
+*Needs:* AutomorphicGaloisRepresentationsPartII AG2.6, **The parameter stack and geometric spectral action**, `parameterStack` and its torsor/perfect-generation comparisons; LanglandsParameterStacks §§1.5, 1.8–1.11 and 1.16–1.18, derived parameter stacks, cotangent complexes, singularities, the dual nullcone, nilpotent singular support and Hochschild operators, complete-intersection finite generation, the perfectness criterion and smooth descent; SR §§SR.6.1–SR.6.2, the common cocycle carrier; SchemeAndStackFoundations, quotient-stack charts; EnhancedDerivedSheaves E5, stable categories and Ind-completion; ReductiveGroupsPartII RG2.5, dual root data; ClassFieldTheory Layer 9, Weil groups.
+
+Own the comparisons between these supplied models and the quasicompact-support category specializations used in §5.9.
 
 ### 5.9 The spectral action and canonical Whittaker adjunction
 
@@ -2770,6 +2807,10 @@ Use the exact supplier contracts and the prerequisites cited in this layer’s t
 
 Siegel modularity and abelian-surface modularity consume the classical packet, descent, weight-change and symplectic-pairing comparisons. Automorphic L-function applications consume the common-extension potential-automorphy and all-place symmetric-power results. Rank-two CM arithmetic consumes the purity and Sato–Tate conclusions. Each consumer keeps the field, irreducibility, local-condition and trace formula hypotheses of the theorem it uses.
 
+CompletedCohomologyAndLocalGlobalCompatibilityPartII §5.2 uses §2.53 for a regular crystalline lift with prescribed determinant on each component of the framed generic fibre.
+
+LevelOneAutomorphicFormsForClassicalGroups §1.8 uses §3.33 for the root numbers of self-dual pairs of the same type.
+
 ## Scope and ownership
 
 Own the endpoint implications, normalization comparisons and additional prerequisites below; import the general theories at exactly the supplier scopes.
@@ -2798,7 +2839,7 @@ Section 4.41 owns minimal-K-type probability mass, Marshall's conditional cohomo
 
 Import `Polynomial.reverse`, `Polynomial.eval₂_reverse_mul_pow` at the natural degree with invertible evaluation argument. For commutative rings,`Matrix.charpolyRev = det(1 − X • M.map C)`; `Matrix.reverse_charpoly` gives reversal,`Matrix.eval_charpolyRev` constant1,including singular/empty matrices (`0₂:charpoly=X²,charpolyRev=1`). Import `Matrix.trace`, `Matrix.ProjGenLinGroup`, `Matrix.ProjGenLinGroup.mk`, `Matrix.ProjGenLinGroup.map`,injective `Matrix.ProjectiveSpecialLinearGroup.toPGL`,surjective scalar quotient. Scalar extension induces a map on central quotients. Sign kernels use `AddSubgroup`, `AddMonoidHom.ker`, finite sums and `ZMod 2`. These give no topology/Galois/closure structure. `H_E` is always the cohomological dual of that same imported Tate action/determinant.
 
-Import `WeierstrassCurve.tateModuleGaloisRepresentation`, `WeierstrassCurve.continuous_tateModuleGaloisRepresentation_apply`, `TauCeti.det_tateModuleGaloisRepresentation` (separably closed/characteristic hypotheses) via cohomological duality. §4.34 uses `WeierstrassCurve.GeometricEnd` (the endomorphism ring of the base change to `SeparableClosure F`) and `WeierstrassCurve.HasGeometricCM` (some such endomorphism is not an integer) from `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultiplication`. `HeckeRing.GL2.Newform.satakeParameters`, `satakeParameters_eq_pair_iff`, `satakeAngle`, `satakeParameters_eq_exp_satakeAngle` in `TauCeti.NumberTheory.ModularForms.Newforms.Satake` give rational classical comparisons;the last assumes prime p,trivial local nebentypus/Ramanujan bound. It proves neither that bound nor CM Sato–Tate. §3.1 uses `TauCeti.HeisenbergGroup` from `TauCeti.GroupTheory.SpecificGroups.Heisenberg` and `TauCeti.hermiteFunction`, `TauCeti.hermiteFunction_oscillator` from `TauCeti.Analysis.SpecialFunctions.Hermite.Function.Oscillator`. SR.6 owns integral finite-wild cocycles/`ℓ`-adic extension/excursions; AutomorphicGaloisRepresentationsPartII AG2.6 supplies their parameter stack and geometric spectral action; LanglandsParameterStacks LP1 supplies singular support; §§5.8–5.9 identify its support categories and add the Whittaker adjunction. LocalGaloisGroups/ProfiniteArithmetic own foundations.
+Import `WeierstrassCurve.tateModuleGaloisRepresentation`, `WeierstrassCurve.continuous_tateModuleGaloisRepresentation_apply`, `TauCeti.det_tateModuleGaloisRepresentation` (separably closed/characteristic hypotheses) via cohomological duality. §4.34 uses `WeierstrassCurve.GeometricEnd` (the endomorphism ring of the base change to `SeparableClosure F`) and `WeierstrassCurve.HasGeometricCM` (some such endomorphism is not an integer) from `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.ComplexMultiplication`. `HeckeRing.GL2.Newform.satakeParameters`, `satakeParameters_eq_pair_iff`, `satakeAngle`, `satakeParameters_eq_exp_satakeAngle` in `TauCeti.NumberTheory.ModularForms.Newforms.Satake` give rational classical comparisons;the last assumes prime p,trivial local nebentypus/Ramanujan bound. It proves neither that bound nor CM Sato–Tate. §3.1 uses `TauCeti.HeisenbergGroup` from `TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic` and `TauCeti.hermiteFunction`, `TauCeti.hermiteFunction_oscillator` from `TauCeti.Analysis.SpecialFunctions.Hermite.Function.Oscillator`. SR.6 owns integral finite-wild cocycles/`ℓ`-adic extension/excursions; AutomorphicGaloisRepresentationsPartII AG2.6 supplies their parameter stack and geometric spectral action; LanglandsParameterStacks LP1 supplies singular support; §§5.8–5.9 identify its support categories and add the Whittaker adjunction. LocalGaloisGroups/ProfiniteArithmetic own foundations.
 
 ### From the nonarchimedean analytic roadmaps
 
@@ -2942,7 +2983,7 @@ Use [SmoothRepresentationsOfLocalGroups with the ReductiveGroupsPartII conventio
 
 #### From EndoscopicTransferAndUnitaryTraceComparison, §§6.24, 6.26–6.27
 
-Cyclic prime-degree base change, its descent and its fibres are AutomorphicSpectralTheory §7.1 (on its §§7.0a–7.0c); import from §6.24 their compatibility with the local base-change maps at every place, and weak cyclic automorphic induction with its orbit criterion from §6.26. The [induction comparison](#automorphic-induction-and-its-cuspidality-criterion) specifies the additional all-place requirement. Labesse's unitary base change is consumed with its stated local conditions in the unitary-descent arguments.
+Cyclic prime-degree base change, its descent and its fibres are AutomorphicSpectralTheory §7.1 (on its §§7.0a–7.0c and 7.3); import from §6.24 their compatibility with the local base-change maps at every place, and weak cyclic automorphic induction with its orbit criterion from §6.26. The [induction comparison](#automorphic-induction-and-its-cuspidality-criterion) specifies the additional all-place requirement. Labesse's unitary base change is consumed with its stated local conditions in the unitary-descent arguments.
 
 #### From GL2AutomorphicRepresentationsAndTransfer, Layer R16.3
 
@@ -3009,6 +3050,10 @@ Use §1.15’s completed L-functions with strictness, purity, regularity and rea
 Modularity of every elliptic curve over `ℚ` with full local-factor comparison: the cuspidal `π_E` of `GL₂(𝔸_ℚ)` whose symmetric powers §4.17 compares with `Λ(Sym^nE,s)`.
 
 PMCS §1.22 supplies BLGGT’s extremely regular decomposition. [§2.42] extends it to pure regular polarized systems with one common extension for a finite family; reducible sums remain isobaric.
+
+#### From PadicHodgeTheory, §§3.3–3.6
+
+Crystalline representations with coefficients in a finite extension of `ℚ_p`, their labelled Hodge–Tate weights, the de Rham functor's compatibility with determinants and filtrations, and crystalline characters, as used in §2.53.
 
 #### Comparisons constructed in this roadmap
 
@@ -3424,6 +3469,14 @@ Unless marked journal/published or otherwise, locators use the linked edition be
 ### Reference: wang-icosahedral
 
 - Song Wang. [On the symmetric powers of cusp forms on GL(2) of icosahedral type](https://arxiv.org/pdf/math/0301074v3)., 31 January 2003, 18 pp.; Proposition 1.1 and Corollaries 1.2–1.3, pp.5–8, Proposition 3.1 and Theorem D, pp.12–14.
+
+### Reference: bipd-2022
+
+- Gebhard Böckle, Ashwin Iyengar and Vytautas Paškūnas, [Zariski density of crystalline points](https://arxiv.org/pdf/2206.06944v1), arXiv:2206.06944v1 (2022); published in Proc. Natl. Acad. Sci. USA 120 (2023). Propositions 2.6–2.7, pp. 6–7. Cited in the arXiv numbering and pagination.
+
+### Reference: emerton-gee-2023
+
+- Matthew Emerton and Toby Gee, [Moduli stacks of étale (phi, Gamma)-modules and the existence of crystalline lifts](https://www.math.uchicago.edu/~emerton/pdffiles/moduli.pdf), author copy of Annals of Mathematics Studies 215 (2023). Theorem 6.1.1, p. 160; Lemma 6.3.1 and Theorem 6.3.2, p. 165, with the proof of Theorem 6.3.2, pp. 165–167.
 
 [§2.5]: #25-weight-zero-lifting-on-a-specified-crystalline-component
 [§2.6]: #26-rank-two-potentially-semistable-lifting-over-a-cm-field

@@ -387,7 +387,7 @@ normalization are in Mathlib: `ProbabilityTheory.beta`, `ProbabilityTheory.linte
 (the lower integral of `ofReal (1 / beta α β * x ^ (α - 1) * (1 - x) ^ (β - 1))` over `Ioo 0 1`),
 `ProbabilityTheory.lintegral_betaPDF_eq_one` (for `0 < α`, `0 < β`), `ProbabilityTheory.betaMeasure`
 and `ProbabilityTheory.isProbabilityMeasureBeta`. The interval form is Tau Ceti's
-`TauCeti.integral_rpow_mul_one_sub_rpow` (`TauCeti/Analysis/SpecialFunctions/Beta.lean`): for
+`TauCeti.integral_rpow_mul_one_sub_rpow` (`TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean`): for
 `0 < a`, `0 < b`, `∫ t in 0..1, t ^ (a - 1) * (1 - t) ^ (b - 1) = ProbabilityTheory.beta a b`. The
 symmetry is `ProbabilityTheory.beta_comm` (same file). The statements of §4.1 and §4.3 state their
 constants as `ProbabilityTheory.beta`, and no second abbreviation for the constant is introduced.
@@ -866,7 +866,7 @@ It does not own:
 ### From Tau Ceti
 
 - `TauCeti.integral_rpow_mul_one_sub_rpow` and `ProbabilityTheory.beta_comm`
-  (`TauCeti/Analysis/SpecialFunctions/Beta.lean`): for `0 < a`, `0 < b`,
+  (`TauCeti/Analysis/SpecialFunctions/Beta/Basic.lean`): for `0 < a`, `0 < b`,
   `∫ t in 0..1, t ^ (a - 1) * (1 - t) ^ (b - 1) = ProbabilityTheory.beta a b`, and
   `beta a b = beta b a`. This is the interval form of the real Beta integral.
 - `TauCeti.hilbertBasisOfWeightedMeasure`, `TauCeti.coe_hilbertBasisOfWeightedMeasure`,

@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"PotentialModularityAndCompatibleSystems","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"KW rank-two predicates, induction, polarized families, purity, Artin families, monodromy; needs the shared compatible-system carrier","state":"untouched"},{"id":"Layer 2","remaining":"torsor form of 2.5a, Jacobian and boundary compactness in 2.7, Skolem data, rigidified Picard sheaves, the integral-point theorem over a curve, and 2.9-2.23","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"},{"id":"Layer 12","state":"untouched"},{"id":"Layer 13","state":"untouched"}],"readme_sha":"b5ace4983202579633c00c4cce12db9011dfddd0111a974b0a3fa5a64ffad2f0","roadmap":"PotentialModularityAndCompatibleSystems","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+# Status: PotentialModularityAndCompatibleSystems
+
+This file documents the status of the PotentialModularityAndCompatibleSystems roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Work has begun only in Layer 2, on the approximation inputs to Moret–Bailly's integral-point theorem. Additive strong approximation away from one place is proved over number fields, its module form in both settings, and the compact unit quotient over a function field. The geometric half of Layer 2 has not started: Skolem data, local density, rigidified Picard sheaves and the integral-point theorem over a curve. Layer 1 and Layers 3–13 are also untouched.
+
+### Named results
+
+- **Additive strong approximation away from one place** — for a number field K and any place w, finite or infinite, some element of K lies in prescribed nonempty local opens at finitely many places and is integral at every other finite place except w. This is the number-field statement of §2.5a ([`exists_forall_algebraMap_mem_and_forall_norm_le_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Approximation/Strong.html#TauCeti.GlobalNumberFields.exists_forall_algebraMap_mem_and_forall_norm_le_one)).
+- **Strong approximation for finite modules over S-integers** — a finite module over the S-integers is dense in the product of its scalar extensions to the completions at a set of places avoiding w ([`denseRange_one_tmul_integer_pi`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Approximation/Strong.html#TauCeti.GlobalNumberFields.denseRange_one_tmul_integer_pi)).
+- **Strong approximation for finite modules over a holomorphy ring** — the same density holds for finite modules over a holomorphy ring of a function field, provided some place lies outside both sets of places ([`denseRange_one_tmul_holomorphyRing_pi`](https://taucetiproject.org/docs/TauCeti/FieldTheory/FunctionField/Consequences/StrongApproximation.html#TauCeti.Place.denseRange_one_tmul_holomorphyRing_pi)).
+- **Compactness of the unit quotient** — over a finite constant field, the product of the unit groups of the completions at a finite set T is compact modulo the units of the holomorphy ring 𝒪_S, whenever some place lies in neither S nor T. This is §2.7's compact unit quotient over a geometric base ([`compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion`](https://taucetiproject.org/docs/TauCeti/FieldTheory/FunctionField/HolomorphyRing/CompactUnitQuotient.html#TauCeti.compactSpace_quotient_range_holomorphyRingUnitsToPiCompletion), TauCeti#48565).
+- **The class number kills the unit obstruction** — for a degree-zero divisor D with no support on S, h_F · D is the divisor of a unit of 𝒪_S. This is the finite-index step in the compactness proof ([`exists_units_holomorphyRing_principal_eq_classNumber_smul`](https://taucetiproject.org/docs/TauCeti/FieldTheory/FunctionField/HolomorphyRing/Unit.html#TauCeti.exists_units_holomorphyRing_principal_eq_classNumber_smul)).
+
+### Notable definitions and infrastructure
+
+- **Density under base change** — if R is dense in a product of topological R-algebras, a finite R-module is dense in the product of its scalar extensions ([`DenseRange.pi_one_tmul`](https://taucetiproject.org/docs/TauCeti/Topology/Algebra/Module/DenseBaseChange.html#DenseRange.pi_one_tmul)). This one lemma turns ring-level strong approximation into module-level strong approximation in both settings.
+- **The diagonal unit map** — the homomorphism from the units of 𝒪_S to the product of unit groups of completions over T ([`holomorphyRingUnitsToPiCompletion`](https://taucetiproject.org/docs/TauCeti/FieldTheory/FunctionField/HolomorphyRing/CompactUnitQuotient.html#TauCeti.holomorphyRingUnitsToPiCompletion)). The compactness theorem is stated for this map, and the boundary-algebra quotients of §2.7 will need it too.
+- **Topology on number-field completions** — completions at a general place of a number field are now topological rings ([`instIsTopologicalRingCompletion`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Global/Places/Completion.html#TauCeti.GlobalNumberFields.Place.instIsTopologicalRingCompletion)), so finite and infinite places can be handled together in the density statements.
+
+### Roadmap coverage
+
+Layer 2 is partial. §2.5a is done except for the torsor form under finite projective modules; the module form covers all finite modules, not only projective ones. In §2.7 the compact unit quotient over a geometric base is proved. Not yet done in §2.7: the boundary-algebra unit quotient and the compactness of the generalized Jacobian's local points through the compactified Picard space. §§2.1–2.6, the integral-point theorem over a geometric base (§2.8) and the field-selection refinements (§§2.9–2.23) have not started. Layers 1 and 3–13 are untouched: compatible-system theory, auxiliary moduli, both potential-modularity theorems, ring finiteness, prescribed lifts and the families built from them.
+
+## The frontier
+
+- **Torsor form of §2.5a** — extend the module density to torsors under finite projective modules over a Skolem base. This needs vanishing of the first quasi-coherent cohomology on affine schemes (SchemeAndStackFoundations §2.6).
+- **The rest of §2.7** — the boundary-algebra unit quotient, which applies the proved unit-quotient compactness to the finite normalizations, and compactness of J(F) for a proper regular geometrically integral curve. The second needs a compactified Picard space and its rational-point comparison, built from the Quot functor and dualizing sheaf of SchemeAndStackFoundations §§4.14 and 2.20.
+- **Skolem data and local density (§§2.1–2.2)** — these are blocked on the topology on points of schemes over topological rings (ReductiveGroupsPartII RG2.0.1), which the roadmap's suggested Lean file records as missing.
+- **Rigidified Picard sheaves (§§2.5–2.6)** — the relative fppf sheaf of rigidified line-bundle classes, its degree components and the divisor map φ_d. The roadmap notes that the existing objectwise rigidified classes do not supply these.
+- **Layer 1 compatible systems** — the Khare–Wintenberger rank-two predicates, induction, purity and Artin families. These wait on the shared compatible-system carrier and Weil–Deligne and Hodge data, which the roadmap records as absent.

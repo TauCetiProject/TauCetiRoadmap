@@ -105,7 +105,7 @@ On affine charts `S=Spec R`, write `H(L)` for the supplied `FiniteFlat.points H 
 
 Sources: [FAR10], §9.2, Def. 17, p. 25; [SW13], §5.1, Prop. 5.1.6 and its proof, pp. 49–50; [AIP15], §3.2, the Hodge–Tate map, p. 12.
 
-*Needs:* §0.1; `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeIso`; `TauCeti.Bialgebra.cotangentMap_mul`; `IsGroupLikeElem`; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.24a (points and Galois models); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (p divisible cartier dual); `GroupLike`; `CategoryTheory.Grp`; §0.21.
+*Needs:* §0.1; `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`; `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat.cartierDualBaseChangeIso`; `TauCeti.Bialgebra.cotangentMap_mul`; `IsGroupLikeElem`; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.24a (points and Galois models); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.7 (p divisible cartier dual); `GroupLike`; `CategoryTheory.Grp`; §0.21.
 
 ### 0.3 Functoriality, endomorphisms and polarisations of the Hodge–Tate map
 
@@ -120,7 +120,7 @@ Use `AbelianSchemesAndArithmeticModuli` A3’s Weil-pairing sign; reversing it c
 
 Sources: [FAR10], §9.2, Def. 17, p. 25.
 
-*Needs:* §0.2; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (p divisible cartier dual); `AbelianSchemesAndArithmeticModuli` A3.5; `AbelianSchemesAndArithmeticModuli` A3.7; `AbelianSchemesAndArithmeticModuli` A4.5.
+*Needs:* §0.2; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.7 (p divisible cartier dual); `AbelianSchemesAndArithmeticModuli` A3.5; `AbelianSchemesAndArithmeticModuli` A3.7; `AbelianSchemesAndArithmeticModuli` A4.5.
 
 ### 0.4 The Hodge–Tate map of a p-divisible group and its completed linearisation
 
@@ -146,7 +146,7 @@ Use R07.1.8's Tate module with finite levels `FiniteFlat.points G[p^n] C` from R
 
 Sources: [SW13], §5.1, Prop. 5.1.6 and its proof, pp. 49–50.
 
-*Needs:* §0.2; §0.3; §0.1; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (p divisible tate module); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (p divisible cartier dual); `PadicInt`; `PadicComplex`; `IsAdicComplete`; §0.25; §0.23.
+*Needs:* §0.2; §0.3; §0.1; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.8 (p divisible tate module); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.7 (p divisible cartier dual); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.24a (points and Galois models); `PadicInt`; `PadicComplex`; `IsAdicComplete`; §0.25; §0.23.
 
 ### 0.5 Fargues's bound on the cokernel of the Hodge–Tate map
 
@@ -162,7 +162,7 @@ The finite flat conclusion is stated as `HodgeTate.farguesHodgeTateCokernel_fini
 
 Sources: [FAR10], §9, Thm. 7 and its proof, p. 26 (author copy; `p≠2`); [FAR11], §5.3.2, Thm. 2 and its proof, pp. 24–25, and §5.4, Thm. 3, p. 25, whose proof uses Thm. 1, p. 23, stated for `p≠2`; [SW20], §12.1, Thm. 12.1.1, p. 98 (exactness over C); [CDM12], Thm. 4.13 and Rem. 4.14, pp. 27–28; [PIL20], §14.1, proof of Lem. 14.1.1, p. 92.
 
-*Needs:* §0.2; §0.4; §0.25; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (p divisible group); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (oort tate classification); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.40; §0.22.
+*Needs:* §0.2; §0.4; §0.25; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.5 (p divisible group levels); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.6 (p divisible group); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.34 (oort tate classification); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.40; §0.22.
 
 ### 0.6 Fargues's degree of a finite flat group scheme
 
@@ -186,7 +186,7 @@ Let K be henselian rank one of characteristic zero, `v(p)=1`, and G finite local
 
 Sources: [FAR10], §2, Def. 3, p. 7; §3, Def. 4, p. 9; Introduction, p. 2; [PIL20], §7.4.2, proof of Prop. 7.4.2.1, p. 48.
 
-*Needs:* §0.1; `Valuation`; `ValuationSubring`; `Module.length`; §0.24; §0.26; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (p divisible group).
+*Needs:* §0.1; `Valuation`; `ValuationSubring`; `Module.length`; §0.24; §0.26; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.5 (p divisible group levels); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.6 (p divisible group).
 
 ### 0.7 Additivity, duality and extreme values of the degree
 
@@ -200,7 +200,7 @@ For finite flat commutative p-power groups over `O_K` as in 0.6, prove additivit
 
 Sources: [FAR10], §2, Lem. 1, p. 7; §3, Lem. 4, p. 9; §3, Exemple 2, p. 9.
 
-*Needs:* §0.6; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (p divisible cartier dual); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (p divisible dimension); `AbelianSchemesAndArithmeticModuli` A4; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.40; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.11; §0.26; `AbelianSchemesAndArithmeticModuli` A4.3.
+*Needs:* §0.6; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.7 (p divisible cartier dual); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.14 (p divisible dimension); `AbelianSchemesAndArithmeticModuli` A4.5 (Barsotti–Tate groups); `AbelianSchemesAndArithmeticModuli` A4.5a (truncated Barsotti–Tate groups); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.40; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.11; §0.26; `AbelianSchemesAndArithmeticModuli` A4.3.
 
 ### 0.8 The degree increases along generic isomorphisms
 
@@ -304,7 +304,7 @@ On supplied henselian formal/Raynaud charts, take dimension-g semi-abelian G wit
 
 Sources: [SCH15], §3.3, Prop. 3.3.1 (arXiv v2, III.3.1), p. 54; [PIL20], §12.2.1, p. 74.
 
-*Needs:* §0.2; §0.11; `ShimuraCompactifications` §6.1; `ShimuraCompactifications` §6.14; `ShimuraCompactifications` §6.11; `ShimuraCompactifications` §6.7; `ShimuraCompactifications` §6.4; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (finite part of quasi finite group); `ShimuraCompactifications` Layer 6; §0.23.
+*Needs:* §0.2; §0.11; `ShimuraCompactifications` §6.1; `ShimuraCompactifications` §6.14; `ShimuraCompactifications` §6.11; `ShimuraCompactifications` §6.7; `ShimuraCompactifications` §6.4; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.3 (finite part of quasi finite group); `ShimuraCompactifications` §6.12 (the Tate curve); §0.23.
 
 ### 0.14 The Hasse invariant of a semi-abelian scheme
 
@@ -382,7 +382,7 @@ Let K be a complete discretely valued extension of `ℚ_p`, C the completion of 
 
 Sources: [SCH15], §3.3, Prop. 3.3.1 (arXiv v2, III.3.1), p. 54.
 
-*Needs:* §0.4; §0.3; §0.13; `NeronModelsAndSemistableAbelianVarieties` §3.13; `NeronModelsAndSemistableAbelianVarieties` §3.14; `NeronModelsAndSemistableAbelianVarieties` §3.10; `NeronModelsAndSemistableAbelianVarieties` Layer 3.
+*Needs:* §0.4; §0.3; §0.13; `NeronModelsAndSemistableAbelianVarieties` §3.13; `NeronModelsAndSemistableAbelianVarieties` §3.14; `NeronModelsAndSemistableAbelianVarieties` §3.10.
 
 ### 0.19 The Harder–Narasimhan filtration of a finite flat group scheme
 
@@ -494,7 +494,7 @@ The argument also works over p-adically complete local rings where R07.1’s tru
 
 Sources: [FAR11], §2.2.1, p. 7; [FAR10], §3, Exemple 2, p. 9.
 
-*Needs:* §0.1; §0.21; §0.22; §0.24; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.10; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.11; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.15; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (p divisible group); `IsAdicComplete`.
+*Needs:* §0.1; §0.21; §0.22; §0.24; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.10; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.11; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.15; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.5 (p divisible group levels); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.6 (p divisible group); `IsAdicComplete`.
 
 ### 0.26 The co-Lie complex of a finite locally free group scheme
 
@@ -761,7 +761,7 @@ Let C be a complete algebraically closed extension of `ℚ_p` and G a p-divisibl
 
 Sources: [CDM12], Thm. 4.13, pp. 27–28; [SW13], §4.3, Prop. 4.3.6, p.39.
 
-*Needs:* §0.4; §0.5; §0.3; §0.25; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1 (p divisible tate module); `ClassicalAdicEtaleCohomology` §§1.1–1.4, 8.2, 11.1–11.2 (tate twists); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.
+*Needs:* §0.4; §0.5; §0.3; §0.25; `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.8 (p divisible tate module); `ClassicalAdicEtaleCohomology` §§1.1–1.4, 8.2, 11.1–11.2 (tate twists); `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.7 (p divisible cartier dual).
 
 ### 2.5 The Hodge–Tate sequence of an abelian variety
 
@@ -1541,6 +1541,49 @@ Sources: [PS16], Appendice A, Thm. A.4 (1) and Lem. A.9, pp. 24–26; Corollaire
 
 *Needs:* §0.17; `ShimuraCompactifications` §7.3; `ShimuraCompactifications` §7.16; `ShimuraCompactifications` §7.19; `ShimuraCompactifications` §6.4; `ShimuraCompactifications` §4.1.
 
+### 5.14 The characteristic-p fibre of the ordinary Hilbert Igusa tower
+
+For totally real F of degree g with different `𝔡`, a nonzero ordered invertible integral ideal c, `N≥4` with `(N,Norm(c))=1` and a prime `p∤N`, including `p=2` and p ramified in F, let `X_DP` over `ℤ_(p)` be the Deligne–Pappas model of c-polarized HBAVs with tame `μ_N` level (`HilbertModularVarietiesAndShimuraCurves` H2.2, a scheme by H2.2b), `X^ord⊂X_DP⊗𝔽_p` its ordinary locus, which lies in the Rapoport locus `X_R` (H2.5–H2.6), and A the universal HBAV over `X^ord`. The formal model `𝔛(0)` of 3.1 over `ℤ_p`, the open formal subscheme of the p-adic completion of `X_DP` on which Ha is invertible, reduces modulo p to `X^ord`. On `X^ord`, `A[p^∞]` and `A^∨[p^∞]` have étale and multiplicative rank g, so in the filtration of R07.2.2 the multiplicative part of `A[p^m]` is its connected part `A[p^m]^0`, with étale quotient `A[p^m]^et`; both are `𝒪_F`-stable and finite locally free of rank `p^{mg}`, and étale locally `A[p^m]^0≅𝒪_F⊗μ_{p^m}` as `𝒪_F`-module schemes. Likewise for `A^∨`. Under the Weil pairing `e_{p^m}:A[p^m]×A^∨[p^m]→μ_{p^m}` (A3.5) the annihilator of `A[p^m]^0` is `A^∨[p^m]^0`: a homomorphism from `A^∨[p^m]^0` to the étale Cartier dual of `A[p^m]^0` vanishes on fibres, hence vanishes (R07.1.4 (iii)), and both subgroups have rank `p^{mg}`. So `e_{p^m}` identifies `A^∨[p^m]^et` with the Cartier dual of `A[p^m]^0`, étale locally `Hom_ℤ(𝒪_F,ℤ/p^m)≅𝒪_F/p^m`.
+
+- `Ig_m=Isom_{𝒪_F}(𝒪_F/p^m,A^∨[p^m]^et)` over `X^ord` for `m≥1`, with `u∈(𝒪_F/p^m)^×` acting on the right by `ψ↦ψ∘u`; `Ig_0=X^ord`.
+- `Ig_m→X^ord` is a finite étale right `(𝒪_F/p^m)^×`-torsor of degree `#(𝒪_F/p^m)^×`: étale locally it is the sheaf of `𝒪_F`-linear automorphisms of the constant `𝒪_F/p^m`, which is the constant group `(𝒪_F/p^m)^×`.
+- Relation with 5.1: `H_m` (3.10) reduces to `A[p^m]^0` over `X^ord` (3.7, first Check), so `H_m^∨=A^∨[p^m]/H_m^⊥` reduces to `A^∨[p^m]^et`, and the torsor `Isom_{𝒪_F}(𝒪_F/p^m,H_m^∨)` over `𝔛(0)`, the finite étale formal model of `X_{Ig(p^m)}(0)` in 5.1, reduces modulo p to `Ig_m`, equivariantly.
+- Multiplicative form: for a section ψ of `Ig_m` put `t_ψ(x)(a)=e_{p^m}(ax,ψ(1))` for x in `A[p^m]^0` and `a∈𝒪_F`, well defined because `A^∨[p^m]^0` pairs trivially with `A[p^m]^0`. With the trace identification `𝔡⁻¹⊗μ_{p^m}=Hom_ℤ(𝒪_F,μ_{p^m})`, `ψ↦t_ψ` is an isomorphism `Ig_m≅Isom_{𝒪_F}(A[p^m]^0,𝔡⁻¹⊗μ_{p^m})` carrying `ψ∘u` to `u∘t_ψ`, and `t↦t⁻¹` identifies the latter with `Isom_{𝒪_F}(𝔡⁻¹⊗μ_{p^m},A[p^m]^0)`. A generator of `𝔡⁻¹/p^m𝔡⁻¹` over `𝒪_F/p^m` identifies this with Deligne–Ribet's covering `Isom_{𝒪_F}(𝒪_F⊗μ_{p^m},A[p^m]^0)`; another generator changes the identification by a translation by an element of `(𝒪_F/p^m)^×`.
+- Moduli: let T be an `𝔽_p`-scheme with a morphism `T→X_DP` and pulled-back HBAV `A_T`. An `𝒪_F`-linear closed immersion `β:𝔡⁻¹⊗μ_{p^m}→A_T[p^m]` exists only if T maps into `X^ord`, and β is then an isomorphism onto `A_T[p^m]^0`. At a geometric point the image of β is a multiplicative subgroup of order `p^{mg}`, so it lies in the multiplicative summand of R07.2.1, of order `p^{mf}` with f the p-rank; hence `f=g` and the point is ordinary. The composite of β with `A_T[p^m]→A_T[p^m]^et` vanishes on fibres, hence vanishes (R07.1.4 (iii)), and a closed immersion between finite locally free groups of the same rank is an isomorphism. Thus `Isom_{𝒪_F}(𝔡⁻¹⊗μ_{p^m},A[p^m]^0)` represents, on `𝔽_p`-schemes, c-polarized HBAVs with an `𝒪_F`-linear closed immersion `𝔡⁻¹⊗μ_{Np^m}→A[Np^m]`, whose restriction to `𝔡⁻¹⊗μ_N` is the tame level.
+- Tower and functoriality: `ψ↦ψ′` with `ψ′(x mod p^m)=[p]ψ(x)`, where `[p]:A^∨[p^{m+1}]^et→A^∨[p^m]^et`, defines `Ig_{m+1}→Ig_m`, equivariant for reduction `(𝒪_F/p^{m+1})^×→(𝒪_F/p^m)^×` and a torsor under its kernel; these maps compose. `Ig_m` commutes with base change along `X^ord`, and for `N|N′` with `N′` satisfying the same hypotheses, the forgetful map from level `μ_{N′}` to level `μ_N` pulls `Ig_m` back to `Ig_m`, equivariantly.
+
+*Needs:* §3.1; §3.7; §3.10; §3.12; §5.1; HilbertModularVarietiesAndShimuraCurves §§H2.2, H2.2b, H2.5, H2.6; AbelianSchemesAndArithmeticModuli §A3.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.4, R07.2.1, R07.2.2.
+
+**Checks.**
+
+- For `F=ℚ` and `c=ℤ`, `X_DP` is `Y_μ(N)` over `ℤ_(p)` (H2.2, first Check), `A^∨=A=E`, and `Ig_m` is the Igusa curve `Isom(ℤ/p^m,E[p^m]^et)` of level `p^m` over the ordinary locus, with group `(ℤ/p^m)^×`; for `m=1` it is the special fibre of the classical Igusa curve of 5.1's last Check.
+- For `F=ℚ`, at a supersingular point `E[p]` is connected with connected Cartier dual and contains no `μ_p`, so no point of the moduli functor of level `μ_{Np}` lies over it.
+- `𝒪_F`-linearity is part of the definition: for F real quadratic, p inert and `m=1`, the fibres of `Ig_1` have `p²−1` points, whereas the torsor of all group isomorphisms `(ℤ/p)²≅A^∨[p]^et` has structure group `GL₂(𝔽_p)`, of order `(p²−1)(p²−p)`.
+
+Sources: [DR80], §4, p. 255, the étale local structure of the `p^m`-torsion of an ordinary HBAV in characteristic p; pp. 255–256, the covering of trivialisations of its connected part, with group `(𝒪_F/p^m)^×`.
+
+### 5.15 Monodromy and geometric irreducibility of the characteristic-p Hilbert Igusa tower
+
+In the setting of 5.14, let `𝔽̄_p` be an algebraic closure of `𝔽_p` and z̄ a geometric point of `X^ord⊗𝔽̄_p`. Write `π₁` for the automorphism group of the geometric fibre functor `TauCeti.FiniteEtaleScheme.fiber z̄` on finite étale `X^ord⊗𝔽̄_p`-schemes, the étale fundamental group of the connected scheme `X^ord⊗𝔽̄_p` (`HilbertModularVarietiesAndShimuraCurves` H2.10 (ii)). Prove:
+
+- `π₁` acts on the fibre of `Ig_m` at z̄ commuting with the simply transitive action of the commutative group `(𝒪_F/p^m)^×`, hence through a continuous homomorphism `ρ_m:π₁→(𝒪_F/p^m)^×` with `σ(y)=y·ρ_m(σ)` for every point y of the fibre. The `ρ_m` are compatible with the tower maps of 5.14 and form `ρ:π₁→𝒪_p^×=lim_m(𝒪_F/p^m)^×`, the monodromy of the tower `(Ig_m)_m`, the special fibre of the formal models of 5.1's `X_{Ig(p^∞)}(0)`.
+- Every `ρ_m` is surjective, and so is ρ: the image is the whole unit group, with no determinant or unit condition. Equivalently, `Ig_m⊗𝔽̄_p` is connected, hence irreducible, for every `m≥1`; at level zero `Ig_0⊗𝔽̄_p=X^ord⊗𝔽̄_p` is irreducible by H2.10 (ii), so every level of the tower is geometrically irreducible.
+- In the form of [DR80] (4.6): for every `m≥1`, the `𝔽_p`-scheme of c-polarized HBAVs with an `𝒪_F`-linear closed immersion `𝔡⁻¹⊗μ_{Np^m}→A[Np^m]` (5.14, Moduli) is geometrically irreducible.
+
+These statements include `p=2` and the primes dividing disc(F). Deligne–Ribet state (4.5) and (4.6) for Rapoport's moduli space, with full level `N≥3` or level `𝒪_F⊗μ_N`, a positive isomorphism of the polarization module with a given module and no evaluation condition; the proof route runs the Frobenius-element argument of their proof of (4.5) on `X^ord` itself, which is geometrically irreducible by `HilbertModularVarietiesAndShimuraCurves` H2.10 (ii). The one step of Deligne–Ribet's proof of (4.5) that uses that p is unramified is the indexing of the geometric connected components of their full-level space in characteristic p by the generators of a free rank-one `𝒪_F/N𝒪_F`-module, which they deduce from a compactification that is not proper at the primes dividing disc(F); the route, on the irreducible `X^ord`, does not use it. The rest of their proof, which builds ordinary HBAVs over finite fields with full level N, a given polarization module and a prescribed unit of `(𝒪_F⊗ℤ_p)^×` modulo `p^m`, does not use that p is unramified.
+
+*Proof route.* The action on the fibre at z̄ of the étale fundamental group of `X^ord`, which is geometrically connected over `𝔽_p` (H2.10 (ii)), commutes with `(𝒪_F/p^m)^×` and so is through a character extending `ρ_m`. Its value at the Frobenius element of a point x of `X^ord` over a finite field `𝔽_Q` is, through the multiplicative form of 5.14, the image in `(𝒪_F/p^m)^×` of the unit u of `𝒪_F⊗ℤ_p`, or of `u⁻¹` according to the convention, for which the Frobenius endomorphism of the formal group of `A_x` is `Q·u` ([DR80] p. 256). Let e be the exponent of `(𝒪_F/p^m)^×`. The character kills the e-th power of a lift of the Frobenius of `𝔽_p`, which with `π₁` topologically generates the fundamental group of `X^ord⊗𝔽_{p^e}`, so on that group it has the same image as `ρ_m`; that group contains the Frobenius elements of the points of `X^ord` over the finite fields containing `𝔽_{p^e}`. For every unit u, Deligne–Ribet's construction in the proof of (4.5) (pp. 257–258) gives an ordinary HBAV A over such a field `𝔽_Q`, with `Q≡1 mod N`, a positive isomorphism `λ:P(A)≅c`, a full level-N structure α over `𝔽_Q` and that unit modulo `p^m`. As `𝔽_Q` contains the N-th roots of unity, the immersion `j₀` of H2.10 (iii) is defined over `𝔽_Q`, and `(A, λ⁻¹, α∘j₀)` is a point of `X^ord(𝔽_Q)`: the evaluation is an isomorphism by H2.10 (iii), and ordinarity depends only on A. Hence `ρ_m` is surjective. By `TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace` and `CategoryTheory.FintypeCat.Action.isConnected_iff_transitive`, transported through `TauCeti.FiniteEtaleScheme.monodromyEquivalence`, connectedness of `Ig_m⊗𝔽̄_p` is transitivity of `π₁` on the fibre, that is, surjectivity of `ρ_m`; a connected finite étale cover of `X^ord⊗𝔽̄_p`, which is smooth because `X^ord` is open in `X_R` (H2.5–H2.6), is irreducible. The image of the profinite group `π₁` under ρ is closed and maps onto every `(𝒪_F/p^m)^×`, so ρ is surjective. The moduli form follows from 5.14 (Moduli and multiplicative form) and the second assertion.
+
+*Needs:* §5.14; HilbertModularVarietiesAndShimuraCurves §§H2.2, H2.5, H2.6, H2.10; Tau Ceti `TauCeti.FiniteEtaleScheme.fiber`, `TauCeti.FiniteEtaleScheme.monodromyEquivalence`, `TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace`; Mathlib `CategoryTheory.FintypeCat.Action.isConnected_iff_transitive`.
+
+**Checks.**
+
+- For `F=ℚ` and `c=ℤ`, the ordinary locus of `Y_μ(N)⊗𝔽̄_p` is irreducible and every Igusa curve `Ig_m⊗𝔽̄_p` is irreducible, with monodromy all of `(ℤ/p^m)^×` (the elliptic statement is AlgebraicModularFormsAndSerreWeights §3.5, on the cover of ModularCurvesPartII §11.1); at `p=2`, `Ig_1=X^ord` and `Ig_2⊗𝔽̄_2` is an irreducible double cover.
+- For F real quadratic and `p=𝔭₁𝔭₂` split with `p≥3`, `(𝒪_F/p)^×≅𝔽_p^× × 𝔽_p^×` and `Ig_1` is the fibre product over `X^ord` of the two covers `Isom_{𝒪_F}(𝒪_F/𝔭_i,A^∨[𝔭_i]^et)` of degree `p−1`. Surjectivity of `ρ_1` makes `Ig_1⊗𝔽̄_p` irreducible of degree `(p−1)²`: the image of `ρ_1` is neither the diagonal `𝔽_p^×` nor the kernel of the norm `(𝒪_F/p)^×→𝔽_p^×`.
+- For `F=ℚ(√5)` and `p=2`, which is inert, `(𝒪_F/2)^×=𝔽_4^×` is cyclic of order 3 and `(𝒪_F/4)^×` has order 12, so `Ig_1⊗𝔽̄_2` is an irreducible cyclic cubic cover and `ρ_2` is onto a group of order 12. If 2 splits completely in F, `(𝒪_F/2)^×` is trivial and the statement for `m=1` is empty, while `ρ_2` is onto `(𝒪_F/4)^×≅{±1}^g`. For `F=ℚ(√2)` and `p=2`, which ramifies, `𝒪_F/2=𝔽_2[π]/(π²)` with `π=√2`, so `(𝒪_F/2)^×={1,1+π}` has order 2 and `Ig_1⊗𝔽̄_2` is an irreducible double cover, whereas a cover with group the units of the residue field `𝒪_F/π=𝔽_2` would be trivial; `(𝒪_F/4)^×=(𝒪_F/π⁴)^×` has order `16−8=8`, and `ρ_2` is onto it.
+
+Sources: [DR80], §4, p. 255, the ordinary locus of the moduli space at full level N; pp. 255–256, the covering of trivialisations of the connected part of its `p^m`-torsion; (4.5) Theorem and its proof, pp. 256–258; (4.6) Corollary, p. 258, for the form of the last assertion.
+
 ### Examples
 
 - The modular curve at a rank-one point of Hodge height w, with `m = 1`. The Igusa cover `X_{Ig(p)}(ε) → X(ε)` has degree `p − 1` (5.1); `ω⁺/ω^int ≅ O_C/p^{w/(p−1)}` (5.3) and `I′₁ = p^{1 − pw/(p−1)}` (5.4); the AIP group satisfies `B₁ ⊂ ℤ_p^×(1 + p^x Res 𝔾̂_a)` with `x = 1 − εp/(p−1)`, which is `3/4` for `p = 2, ε = 1/8` and `5/6` for `p = 3, ε = 1/9` (5.8).
@@ -1549,7 +1592,7 @@ Sources: [PS16], Appendice A, Thm. A.4 (1) and Lem. A.9, pp. 24–26; Corollaire
 
 ### Dependencies
 
-Layer 0 §§0.1, 0.2, 0.3, 0.5, 0.11, 0.13, 0.17, 0.22, 0.23 and 0.27; Layer 2 §§2.1, 2.2, 2.3 and 2.13; Layer 3 §§3.1, 3.7 and 3.9–3.12; Layer 4 §§4.1, 4.3 and 4.4. Suppliers: `ShimuraCompactifications` §§4.1, 6.4, 7.3, 7.16 and 7.19; `HilbertModularVarietiesAndShimuraCurves` H4; `AbelianSchemesAndArithmeticModuli` A2.2 and A2.6; AdicSpacesPartIII R2; `AdicEtaleGeometry` A1; `PerfectoidSpaces` P0; Mathlib `AlgebraicGeometry.Scheme.Hom.normalization`, `Module.Invertible`, `SheafOfModules.IsLocallyFree` and `SheafOfModules.Submodule`. Build 5.13 before 5.6 and 5.9 before 5.4: construct 5.3's lattice and local API first, and prove its independence clause only after 5.9.
+Layer 0 §§0.1, 0.2, 0.3, 0.5, 0.11, 0.13, 0.17, 0.22, 0.23 and 0.27; Layer 2 §§2.1, 2.2, 2.3 and 2.13; Layer 3 §§3.1, 3.7 and 3.9–3.12; Layer 4 §§4.1, 4.3 and 4.4. Suppliers: `ShimuraCompactifications` §§4.1, 6.4, 7.3, 7.16 and 7.19; `HilbertModularVarietiesAndShimuraCurves` H4; `AbelianSchemesAndArithmeticModuli` A2.2 and A2.6; AdicSpacesPartIII R2; `AdicEtaleGeometry` A1; `PerfectoidSpaces` P0; Mathlib `AlgebraicGeometry.Scheme.Hom.normalization`, `Module.Invertible`, `SheafOfModules.IsLocallyFree` and `SheafOfModules.Submodule`. Build 5.13 before 5.6 and 5.9 before 5.4: construct 5.3's lattice and local API first, and prove its independence clause only after 5.9. §§5.14–5.15 also use HilbertModularVarietiesAndShimuraCurves §§H2.2, H2.2b, H2.5, H2.6 and H2.10; AbelianSchemesAndArithmeticModuli §A3.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.4, R07.2.1 and R07.2.2; Tau Ceti `TauCeti.FiniteEtaleScheme.fiber`, `TauCeti.FiniteEtaleScheme.monodromyEquivalence` and `TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace`; Mathlib `CategoryTheory.FintypeCat.Action.isConnected_iff_transitive`.
 
 ## Layer 6: Logarithmic adic sites before period sheaves
 
@@ -3034,7 +3077,7 @@ PerfectoidShimuraVarieties (Layers 0–6) consumes the tower, the open Hodge–T
 
 ## Scope and ownership
 
-Layers 0–2 develop the character differential, Fargues degree and co-Lie theory, abelian comparison, and the rational Hodge–Tate flag on the open Shimura limit v-sheaf. Layers 3–5 develop quantitative canonical subgroups, Hilbert period domains, integral lattices, Siegel modified bundles and the AIP torsor comparison. Layers 6–8 construct general log adic Kummer geometry and comparisons, then the finite-level canonical Hodge–Tate filtration and Levi torsor for Hodge-type data.
+Layers 0–2 develop the character differential, Fargues degree and co-Lie theory, abelian comparison, and the rational Hodge–Tate flag on the open Shimura limit v-sheaf. Layers 3–5 develop quantitative canonical subgroups, Hilbert period domains, integral lattices, Siegel modified bundles and the AIP torsor comparison. Layers 6–8 construct general log adic Kummer geometry and comparisons, then the finite-level canonical Hodge–Tate filtration and Levi torsor for Hodge-type data. Layer 5 also states the characteristic-`p` fibre of the ordinary Hilbert Igusa tower with its API (5.14) and its monodromy and geometric irreducibility (5.15), at every prime not dividing the level.
 
 The downstream scope boundary is as follows. Perfectoid representability of Shimura towers, the perfectoid incarnation of `π_HT` and its extension to compactifications are PerfectoidShimuraVarieties Layers 1–3; the toroidal infinite-level Hodge–Tate morphism of Boxer–Pilloni Theorem 4.4.40 is PerfectoidShimuraVarieties §6.3. Coefficient sheaves of overconvergent forms, their comparison (BHW Theorem 7.14) and Hecke operators are OverconvergentAutomorphicForms Layers 5–6. Hasse invariants of BT₁ groups over arbitrary `𝔽_p`-schemes, Fargues's isomorphism LF and the BT₁ Hodge–Tate sequence belong to `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.2. Lifting a subgroup of `G ⊗ R/p` to G modulo `p^{1−ε}` when multiplication by `p^ε` is homotopic to zero on the Lie complex of the quotient ([SCH15], Cor. III.2.2, p. 32) is the step of `CohomologyComparisons` §6.2's construction that uses `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.6.6. The Verschiebung determinant of semi-abelian schemes on degeneration charts belongs to `ShimuraCompactifications` §6.15; Layer 0 names the Hasse section `Ha(G/S)` defined by that determinant, with its API, and proves the ordinary-locus and minimal-compactification statements. `PrismaticCohomologyPartIV` §8.60 supplies the fs log-adic carriers, logification, pullback, integral charts, Kummer maps, site and topology, finite-free local systems, inertia and the exterior higher-direct-image formula. Layer 6 extends these interfaces by the additional chart, sheaf, descent and torsion-stalk constructions above. `CohomologyComparisons` §6.1 constructs the logarithmic period sheaves of modular curves; the general constructions of Layers 6–7 specialize to it (7.15). Outside this roadmap are: Shimura data not of Hodge type in Layers 7–8 (their comparison uses special points, CM motives, Margulis superrigidity and the congruence subgroup property); Hilbert–Siegel models of GSp₄ over a totally real field in 0.17 and 5.5–5.7; the cokernel bound of 0.5 at `p = 2` and the modified bundles of 5.5–5.7 resting on it, since every written proof of the bound assumes `p ≠ 2` ([SCH15], proof of Thm. III.3.18(vi), p. 63; [FAR11], Thm. 1 and Rem. 2, pp. 23–24) and PerfectoidShimuraVarieties §3.9 treats `p = 2` with the weaker bound of [PS16], Rem. 1.10, p. 5; abelian families over C that do not descend to a finite extension of `ℚ_p` (individual abelian varieties over C are treated); and integral tensor frames.
 
@@ -3100,6 +3143,14 @@ Tau Ceti at the same pin further supplies the following, which are used as they 
 
 Tau Ceti also provides `TauCeti.RestrictedProducts.CompactOpenSubgroups` in `TauCeti/Topology/Algebra/RestrictedProduct/Basic.lean`: a chosen family of compact open subgroups, with one subgroup in each factor. Layer 2 uses the poset of all compact open levels of one group and its intersection cones, built from the existing subgroup/topology notions.
 
+Sections 5.14–5.15 use the following declarations as they stand at Mathlib `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52` and Tau Ceti `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`.
+
+- `TauCeti.FiniteEtaleScheme` (abbrev, `TauCeti/AlgebraicGeometry/FiniteEtale/Basic.lean`): Finite étale schemes over a scheme S, with all morphisms over S; the Igusa covers of 5.14–5.15 are objects over the ordinary locus.
+- `TauCeti.FiniteEtaleScheme.fiber` (def, `TauCeti/AlgebraicGeometry/FiniteEtale/Fiber.lean`): Geometric fibre functor at a geometric point; over a connected base it is a fibre functor of the Galois category of finite étale schemes, whose automorphism group is the `π₁` of 5.15.
+- `TauCeti.FiniteEtaleScheme.monodromyEquivalence` (def, `TauCeti/AlgebraicGeometry/FiniteEtale/Galois/Monodromy.lean`): For connected S, finite étale S-schemes are equivalent to finite continuous sets under `Aut(fiber x)`; the monodromy characters `ρ_m` of 5.15 are additional.
+- `TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace` (theorem, `TauCeti/AlgebraicGeometry/FiniteEtale/Galois/Connected.lean`): A finite étale S-scheme is connected in the Galois category iff its underlying scheme is connected.
+- `CategoryTheory.FintypeCat.Action.isConnected_iff_transitive` (theorem, `Mathlib/CategoryTheory/Galois/Examples.lean`): A nonempty finite G-set is connected iff the G-action is transitive.
+
 ### From TauCetiRoadmap roadmaps
 
 - **ModularCurves**, layer 0B: finite flat group schemes and Cartier duality, carrying the finite Hodge–Tate map of 0.2; layer 0G: the shared relative Grassmannian of rank-N locally free quotients of an arbitrary finite locally free module, with affine charts, gluing, universal quotient and arbitrary base change. Its application to a finite group's Hopf algebra gives the ambient parameter space for subgroups. Section 2.7 uses this Grassmannian; the coherent extension and partial flags are `AlgebraicModuliForArithmeticGeometry` §1.3's.
@@ -3111,11 +3162,11 @@ Tau Ceti also provides `TauCeti.RestrictedProducts.CompactOpenSubgroups` in `Tau
 Each item is consumed as the supplier states it; where a statement here needs more, the additional mathematics is a target of this roadmap, cited in parentheses.
 
 - **Finite flat points and Galois models.** Use `FiniteFlatGroupsAndIntegralPadicHodgeTheory` R07.1.24a (points and finite flat models of Galois modules): `FiniteFlat.points H L` is the supplied additive point group of `H : FLF R` over a commutative R-algebra L, with functoriality, scalar extension and agreement with scheme-valued points. For a scalar tower `R→K→L`, its `L ≃ₐ[K] L` action is postcomposition. For a DVR R with characteristic-zero fraction field K, a chosen separable closure L and a finite discrete continuous Galois module M, use the supplied `GaloisModel R L M`, retaining both the integral group H and its equivariant additive points identification with M; coefficient actions use the supplier's coefficient-linear version. Sections 0.2–0.4 and the generic point groups of 3.7–3.12 use this interface. Over general `O_C` use `FiniteFlat.points`; the DVR model interface does not restrict those targets. The use of an integral model with an equivariant points identification follows the Imperial College London FLT project.
-- **`FiniteFlatGroupsAndIntegralPadicHodgeTheory`.** R07.1: p-divisible groups, their Tate modules and Cartier duals, the finite part of a quasi-finite group, the Oort–Tate classification; R07.1.1 (relative Frobenius and Verschiebung of commutative group schemes, `V_G = (F_{G^D})^D` for finite locally free G); R07.1.5 (levels of a p-divisible group); R07.1.10–R07.1.11 (truncated Barsotti–Tate groups and Illusie's co-Lie criterion over bases where p is nilpotent); R07.1.11 and R07.6.6 (the co-Lie complex and its derived dual for all flat, finitely presented commutative groups); R07.1.20a (quotients of p-divisible groups by finite flat subgroups over complete DVRs of mixed characteristic `(0,p)`); R07.1.14–R07.1.15 (dimension, and `dim G + dim G^D = ht G` over complete noetherian local rings); R07.1.40 (Raynaud's embedding of a finite locally free group into an abelian scheme, Zariski locally on any base). R07.2: BT₁ Hasse invariants and the Hasse–Witt duality, with R07.2.21's Frobenius-twist identity `det(ω^{(p)}) = (det ω)^{⊗p}` for a BT₁ over an `𝔽_p`-scheme. Conormal modules of p-divisible groups over `O_C` (0.25), the degree of finitely presented torsion modules over rank-one valuation rings (0.24), finite-flat co-Lie perfectness, determinants and the abelian-isogeny Hodge triangle (0.26), the normalized multiplicative determinant pullback (0.12), general-base quotients by finite flat subgroups of the p-torsion and their truncated levels (0.28), Faltings's integral Hodge–Tate complex (0.5), Fargues's degree, the pointwise HN canonical subgroups and integral Hodge–Tate estimates are this roadmap's; the cyclotomic-base abelian-family weak/strong subgroup package is supplied by `CohomologyComparisons` §6.2.
+- **`FiniteFlatGroupsAndIntegralPadicHodgeTheory`.** R07.1: p-divisible groups, their Tate modules and Cartier duals, the finite part of a quasi-finite group, the Oort–Tate classification; R07.1.1 (relative Frobenius and Verschiebung of commutative group schemes, `V_G = (F_{G^D})^D` for finite locally free G); R07.1.5 (levels of a p-divisible group); R07.1.10–R07.1.11 (truncated Barsotti–Tate groups and Illusie's co-Lie criterion over bases where p is nilpotent); R07.1.11 and R07.6.6 (the co-Lie complex and its derived dual for all flat, finitely presented commutative groups); R07.1.20a (quotients of p-divisible groups by finite flat subgroups over complete DVRs of mixed characteristic `(0,p)`); R07.1.14–R07.1.15 (dimension, and `dim G + dim G^D = ht G` over complete noetherian local rings); R07.1.40 (Raynaud's embedding of a finite locally free group into an abelian scheme, Zariski locally on any base). R07.2: BT₁ Hasse invariants and the Hasse–Witt duality, with R07.2.21's Frobenius-twist identity `det(ω^{(p)}) = (det ω)^{⊗p}` for a BT₁ over an `𝔽_p`-scheme. Conormal modules of p-divisible groups over `O_C` (0.25), the degree of finitely presented torsion modules over rank-one valuation rings (0.24), finite-flat co-Lie perfectness, determinants and the abelian-isogeny Hodge triangle (0.26), the normalized multiplicative determinant pullback (0.12), general-base quotients by finite flat subgroups of the p-torsion and their truncated levels (0.28), Faltings's integral Hodge–Tate complex (0.5), Fargues's degree, the pointwise HN canonical subgroups and integral Hodge–Tate estimates are this roadmap's; the cyclotomic-base abelian-family weak/strong subgroup package is supplied by `CohomologyComparisons` §6.2. R07.1.4 (rigidity of multiplicative groups), R07.2.1 (the canonical decomposition over a perfect field) and R07.2.2 (the multiplicative–connected–étale filtration) give the multiplicative and étale parts of the ordinary `p^m`-torsion in 5.14.
 - **`AbelianSchemesAndArithmeticModuli`.** A2: polarizations and the Poincaré bundle; A3 and A3.5: dual isogenies with Cartier-dual kernels and the Weil pairings `e_n`: `A[n] × A^∨[n] → μ_n`; A3.7: their polarized forms; A4, A4.2–A4.3: the p-divisible group of an abelian scheme, `H¹_dR(A/S)` with its Hodge filtration `0 → ω_A → H¹_dR(A/S) → Lie(A^∨) → 0`, `Lie(A^∨) = R¹π_*O_A`, and Poincaré duality, over an arbitrary base. The Verschiebung of an abelian scheme is 0.27.
 - **`NeronModelsAndSemistableAbelianVarieties`.** Layer 3: semistable reduction after a finite extension, and rigid uniformization with the Raynaud extension and its dual polarized one-motive over a complete discrete valuation ring (0.18).
 - **`ShimuraCompactifications`.** Layer 2 (§§2.6, 2.7 and 2.9): toroidal compactifications, smooth with normal-crossings boundary at neat level for smooth fans, algebraized for projective fans, with canonical models over the reflex field; §4.1: refinement maps of toroidal charts; §6.4: polarized relative degeneration data `[Y → G̃]` over complete normal noetherian bases; §6.15 and §6.18: the Verschiebung of a semi-abelian scheme and its determinant on the Hodge line; §§6.1, 6.2, 6.7, 6.8, 6.11 and 6.14: semi-abelian schemes, constructible character sheaves, the universal degeneration on a cusp chart, extension of homomorphisms, isogeny kernels at the boundary and semi-abelian Tate modules; §§7.3, 7.16 and 7.19: the toroidal and minimal Siegel compactifications at prime-to-p level and the normalized toroidal model at higher p-power level, under their good-prime hypotheses; §§7.13 and 7.17: semiampleness of the Hodge line and the Hodge line on the minimal compactification; §8.46 and §8.48: the Hilbert Hasse ideal at the boundary and the Hilbert near-ordinary model. The pushforward of the structure sheaf modulo `p^k` to the full-level Siegel minimal model is 5.13.
-- **`HilbertModularVarietiesAndShimuraCurves`.** H2: the Hilbert Hasse ideal and the Hasse formal domains; H4: hybrid, geometric and arithmetic full level structures, `Γ₀(p^n)`-level structures and their forgetful maps. The `𝒪_F`-module structure of Hilbert canonical subgroups is 3.12.
+- **`HilbertModularVarietiesAndShimuraCurves`.** H2: the Hilbert Hasse ideal and the Hasse formal domains; H4: hybrid, geometric and arithmetic full level structures, `Γ₀(p^n)`-level structures and their forgetful maps. The `𝒪_F`-module structure of Hilbert canonical subgroups is 3.12. The Deligne–Pappas model at tame `μ_N` level, with its scheme structure, Rapoport locus and ordinary locus (H2.2, H2.2b, H2.5 and H2.6) carries the characteristic-`p` Igusa tower of 5.14–5.15; at every prime not dividing N, H2.10 gives the geometric irreducibility of its ordinary locus and the comparison κ with Deligne–Ribet's full-level moduli space, whose formula `(A, λ, α)↦(A, λ⁻¹, α∘j₀)` carries the ordinary points of that space over a finite field containing the N-th roots of unity to points of the ordinary locus over that field, both used in 5.15.
 - **`PELModuli`.** M0: integral PEL data, the determinant condition and symplectic 𝒪-lattices; M1: level structures.
 - **`ShimuraData`.** §§3.7–3.9: the Hodge parabolic `P(µ⁻¹)` and its descended compact dual. The opposite-type reflex-field adapter for `P(µ)` is 2.14; the two equivariant flag varieties are not silently identified.
 - **`ShimuraVarieties`.** Layer 1: analytic points and right translations; Layer 8: level towers, finite level maps, translation laws, minimal descent and the abelian instance.
@@ -3166,6 +3217,7 @@ Locators refer to the versions named here, identified by SHA-256, and not to the
 - **CON14.** Brian Conrad, [*Reductive group schemes*](https://math.stanford.edu/~conrad/papers/luminysga3smf.pdf). In *Autour des schémas en groupes, vol. I*, Panoramas et Synthèses 42–43 (2014), 93–444; author copy luminysga3smf.pdf, with locators in its own pagination. SHA-256 431c4edde77a3a4ebc93814d6b75782273e95d435981a4e6ad1b0367a8e6d6c4.
 - **OGU18.** Arthur Ogus, [*Lectures on Logarithmic Algebraic Geometry*](https://doi.org/10.1017/9781316941614). Cambridge Studies in Advanced Mathematics 178, Cambridge University Press (2018); locators refer to the published book.
 - **dJvdP96.** A. J. de Jong, M. van der Put, [*Étale cohomology of rigid analytic spaces*](https://doi.org/10.4171/dm/1). Documenta Math. 1 (1996), 1–56; open-access publisher copy. SHA-256 `34a0f015eafeb3f418bca39378206aea0d1935acb2529ccc1d1913136a2217d4`.
+- **DR80.** Pierre Deligne, Kenneth A. Ribet, [*Values of abelian L-functions at negative integers over totally real fields*](https://eudml.org/doc/142740). Inventiones mathematicae 59 (1980), 227–286; locators refer to the published pagination.
 
 BPC25 and BP26 are different papers of Boxer and Pilloni: BPC25 is *Higher Coleman theory* and BP26 is *Higher Hida theory for Siegel modular forms*.
 
@@ -3201,3 +3253,4 @@ Related published versions and model references:
 [CON14]: https://math.stanford.edu/~conrad/papers/luminysga3smf.pdf
 [OGU18]: https://doi.org/10.1017/9781316941614
 [dJvdP96]: https://doi.org/10.4171/dm/1
+[DR80]: https://eudml.org/doc/142740
