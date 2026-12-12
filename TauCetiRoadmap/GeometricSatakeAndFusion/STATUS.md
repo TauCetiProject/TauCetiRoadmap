@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"GeometricSatakeAndFusion","to_sha":"de90b9f049eeed48e9df3e674da3180b10db207b","ts":"2026-12-10T01:28:24Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer GS0","remaining":"all geometry: loop groups, BD Grassmannian, Hecke stack, Witt lattice v-sheaf, perfected Demazure resolution, descent, determinant line, projectivity","state":"partial"},{"id":"Layer GS1","state":"untouched"},{"id":"Layer GS2","state":"untouched"},{"id":"Layer GS3","remaining":"fusion sign bicharacter, clopen even/odd decomposition of the Hecke stack, and all of fusion and finite-set functoriality","state":"partial"},{"id":"Layer GS4","remaining":"everything except 4.12: bounded adjoints, Hopf reconstruction, generic reductivity, rank-one and integral identifications, the Satake equivalence","state":"partial"}],"readme_sha":"a79b73e5655890731e48065722b9553c0d25d4312ba236b4377d4228ff407b62","roadmap":"GeometricSatakeAndFusion","to_sha":"de90b9f049eeed48e9df3e674da3180b10db207b"}-->
+# Status: GeometricSatakeAndFusion
+
+This file documents the status of the GeometricSatakeAndFusion roadmap up until `de90b9f` (2026-12-10T01:28:24Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** GS0 has the algebra beneath the Witt Grassmannian of GL_n, GS3 the root-theoretic half of support parity, and GS4 its standalone flat-module recovery lemma. None of the roadmap's geometric objects exist yet: no loop group, Beilinson–Drinfeld Grassmannian, Hecke stack or Witt Grassmannian as a v-sheaf. GS1 and GS2 have not begun.
+
+### Named results
+
+- **The image of the Demazure resolution at a geometric point** — over a discrete valuation ring, a module of type ν (a product of the cyclic modules R/𝔪^(ν_l)) carries a Demazure filtration of type μ exactly when μ dominates ν, and when ν equals μ the 𝔪-adic filtration is the only one. ([`Ideal.DemazureFiltration.nonempty_iff_dominates`](https://taucetiproject.org/docs/TauCeti/RingTheory/Filtration/Demazure.html#Ideal.DemazureFiltration.nonempty_iff_dominates), [`uniqueOfLinearEquiv`](https://taucetiproject.org/docs/TauCeti/RingTheory/Filtration/Demazure.html#Ideal.DemazureFiltration.uniqueOfLinearEquiv))
+- **Flat-module integral recovery (Fargues–Scholze, Lemma VI.11.3)** — a map of flat modules that is injective modulo π and an isomorphism after inverting π is an isomorphism. More generally, when π is regular on both modules the two tests together characterise bijectivity. ([`LinearMap.bijective_of_injective_lTensor_quotient_of_bijective_lTensor_away_of_flat`](https://taucetiproject.org/docs/TauCeti/RingTheory/Localization/Away/LinearMap.html#LinearMap.bijective_of_injective_lTensor_quotient_of_bijective_lTensor_away_of_flat), [`LinearMap.bijective_iff_injective_lTensor_quotient_and_bijective_lTensor_away`](https://taucetiproject.org/docs/TauCeti/RingTheory/Localization/Away/LinearMap.html#LinearMap.bijective_iff_injective_lTensor_quotient_and_bijective_lTensor_away))
+- **The Gale–Ryser theorem** — a 0-1 matrix with row sums ν and column sums the conjugate of μ exists exactly when the totals agree and ∑ min(k, μ_j) ≤ ∑ min(k, ν_l) for every k. ([`TauCeti.exists_finset_card_eq_card_filter_mem_iff`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/GaleRyser.html#TauCeti.exists_finset_card_eq_card_filter_mem_iff))
+- **Uniqueness of elementary divisors over a DVR** — if two finite products of cyclic modules R/𝔪^(e_i) are isomorphic, their positive exponents agree after reindexing. ([`TauCeti.IsDiscreteValuationRing.exists_equiv_of_linearEquiv_pi_quotient_pow`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/DiscreteValuationRing/ElementaryDivisors.html#TauCeti.IsDiscreteValuationRing.exists_equiv_of_linearEquiv_pi_quotient_pow))
+- **Reduction of the lattice stabilizer** — when ξ lies in the Jacobson radical, the stabilizer of the diagonal lattice μ(ξ)Bⁿ maps onto the block-triangular subgroup of GL_n(B/ξ). This is the GL_n computation behind open-cell smoothness. ([`TauCeti.map_diagonalLatticeStabilizer`](https://taucetiproject.org/docs/TauCeti/RingTheory/AffineGrassmannian/Lattice/Stabilizer.html#TauCeti.map_diagonalLatticeStabilizer))
+
+### Notable definitions and infrastructure
+
+- **Demazure filtrations** ([`Ideal.DemazureFiltration`](https://taucetiproject.org/docs/TauCeti/RingTheory/Filtration/Demazure.html#Ideal.DemazureFiltration)) — a filtration is identified with a Grassmannian point of M/IM together with a filtration of shifted type on the kernel ([`equivSigma`](https://taucetiproject.org/docs/TauCeti/RingTheory/Filtration/Demazure.html#Ideal.DemazureFiltration.equivSigma)). This recursion will build the resolution as a tower of Grassmannian bundles.
+- **Finite projective lattices** ([`TauCeti.ProjectiveLattice`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ProjectiveLattice.html#TauCeti.ProjectiveLattice)) — the general B ⊂ K carrier of the Witt lattice functor, with base change, the GL action and commensurability.
+- **Coweight parity** ([`RootPairing.coweightParity`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/RootSystem/Weyl/Vector/Parity.html#RootPairing.coweightParity)) — ⟨2ρ, μ⟩ mod 2 for any root pairing: Weyl-invariant, zero on coroots and constant along the coroot order. It is the sign ε of the fusion correction.
+
+### Roadmap coverage
+
+**GS0 is partial** and only algebraic. It has the lattice interface of 0.16 and the type and dominance algebra of 0.17, over a DVR rather than in families over W(R); dominance on GL_(n+1) coweights is identified with the coroot order. It also has the determinant-locus algebra of 0.18, the pointwise theory of 0.20, and the GL_n stabilizer and special-fibre filtration computations behind 0.13 and 0.15. Loop spaces, Hecke stacks, Schubert bounds, the perfected Witt resolution, descent, the determinant line and projectivity are all missing. **GS3 is partial** only in the root-theoretic half of support parity (3.3). **GS4 is partial** only in 4.12, the flat-module recovery lemma, which has no geometric prerequisites; the Tannakian reconstruction, reductivity, rank-one and integral identifications and the Satake equivalence itself are untouched. **GS1 and GS2 are untouched.**
+
+## The frontier
+
+- **Witt Demazure filtration space (0.20–0.21)** — the pointwise statements have to become the perfected tower of Grassmannian bundles over W(R)-modules, with image Gr_{≤λ} and an isomorphism over the exact type. This needs the perfected Quot and Grassmann bundles of SchemeAndStackFoundations §4.14.
+- **Witt lattice functor and torsion types (0.16–0.17)** — [`TauCeti.ProjectiveLattice`](https://taucetiproject.org/docs/TauCeti/Algebra/Module/ProjectiveLattice.html#TauCeti.ProjectiveLattice) has to be specialised to W(R)[1/p]ⁿ with locally uniform pole bounds, with closed type ≤ λ loci over a perfect base rather than statements at a DVR point.
+- **Zhu finite-jet presentation (0.18)** — the determinant-locus algebra is in place; the Greenberg realisation V_{N,h}, its perfection and the jet torsor remain. This waits on ReductiveGroupsPartII RG2.3.
+- **Open cells and the minuscule Bialynicki–Birula map (0.13–0.15)** — the GL_n calculations exist, but the positive loop groups and their congruence filtration (0.11–0.12) are missing, as is the tensor filtration for general G.
+- **Satake support parity (3.3)** — the sign bicharacter (−1)^(ef) is a small, self-contained target; the clopen even/odd decomposition of the local Hecke stack needs the Hecke stack from GS0.

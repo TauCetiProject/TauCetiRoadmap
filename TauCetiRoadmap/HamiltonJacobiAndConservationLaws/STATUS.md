@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"HamiltonJacobiAndConservationLaws","to_sha":"e84b508324fd0391cea732ce74fb4c3d597edc83","ts":"2026-12-09T12:27:14Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"semiconcave functions (§1.3); uniformly convex and C² Legendre theory; C¹/strict test-function form of §1.2","state":"partial"},{"id":"Layer 2","remaining":"the characteristic system, noncharacteristic local existence, variable-velocity and inhomogeneous transport, breaking time","state":"partial"},{"id":"Layer 3","remaining":"variational formula, domain of dependence, minimizer description and classical agreement (§3.1–§3.2); all of §3.3 semiconcavity and uniqueness","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"00ad396a7b9d8ab2ff1d0a72f30e2985107f1d262f854a31e741c7a9164a298c","roadmap":"HamiltonJacobiAndConservationLaws","to_sha":"e84b508324fd0391cea732ce74fb4c3d597edc83"}-->
+# Status: HamiltonJacobiAndConservationLaws
+
+This file documents the status of the HamiltonJacobiAndConservationLaws roadmap up until `e84b508` (2026-12-09T12:27:14Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The Hopf–Lax formula of Layer 3 now gives a Lipschitz function that solves the Hamilton–Jacobi equation almost everywhere for Lipschitz data, but semiconcavity and uniqueness (§3.3) have not begun. Layer 1 is partial: the Fréchet differentials are essentially complete, the Legendre transform lacks its uniformly convex and `C²` theory, and semiconcave functions are untouched. Layer 2 has only constant-velocity transport. Viscosity solutions and both conservation-law layers are untouched.
+
+### Named results
+
+- **The Hopf–Lax formula solves the Hamilton–Jacobi equation almost everywhere** — for convex superlinear `H` on a finite-dimensional inner product space, `L = H*` and Lipschitz `g`, the Hopf–Lax value satisfies `∂ₜu + H(∇u) = 0` at almost every point of `t > 0`, by Rademacher's theorem and the equation at points of differentiability (Evans §3.3.2, Theorems 5–6) ([`ae_deriv_hopfLax_legendreTransformToReal_add_eq_zero`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/HopfLax/Equation.html#LipschitzWith.ae_deriv_hopfLax_legendreTransformToReal_add_eq_zero)).
+- **The Hopf–Lax semigroup property** — for Lipschitz data and a convex Lagrangian of enough linear growth, solving to time `s` and then for a further time `t` is solving to time `s + t` ([`hopfLax_hopfLax`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/HopfLax/Lipschitz.html#LipschitzWith.hopfLax_hopfLax)).
+- **Convex duality for the real Legendre transform** — on a complete real inner product space, transforming twice recovers a lower semicontinuous convex function whose conjugate is finite everywhere, Evans's `L* = H` ([`legendreTransformToReal_legendreTransformToReal`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/FenchelMoreau.html#ConvexOn.legendreTransformToReal_legendreTransformToReal)).
+- **The test-function characterization of the superdifferential** — `p ∈ D⁺u(x)` exactly when `u − φ` has a local maximum at `x` for some `φ` with derivative `p` there, the bridge from Fréchet differentials to viscosity solutions ([`mem_frechetSuperdifferential_iff_exists_isLocalMax`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/FrechetSubdifferential.html#TauCeti.mem_frechetSuperdifferential_iff_exists_isLocalMax)).
+- **Uniqueness for constant-velocity transport** — for `C¹` data `u₀`, `u₀(x − tb)` is the unique `C¹` solution of `∂ₜu + ⟪b, ∇u⟫ = 0` on `ℝ × E` ([`existsUnique_constantVelocityTransportSolution`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/Transport/ConstantVelocity.html#TauCeti.existsUnique_constantVelocityTransportSolution)).
+
+### Notable definitions and infrastructure
+
+- **Fréchet super- and subdifferentials** ([`frechetSuperdifferential`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/FrechetSubdifferential.html#TauCeti.frechetSuperdifferential), [`frechetSubdifferential`](https://taucetiproject.org/docs/TauCeti/Analysis/Calculus/FrechetSubdifferential.html#TauCeti.frechetSubdifferential)) — pointwise sets of covectors with no assumption on `u`. They give the differential form of the viscosity predicates of §4.1, and semiconcavity in §1.3 is phrased in terms of the superdifferential.
+- **The real Legendre transform** ([`legendreTransformToReal`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Conjugate.html#TauCeti.legendreTransformToReal)) — the `L = H*` in which the Hopf–Lax equation is now stated. Its linear growth bound ([`mul_norm_sub_le_legendreTransformToReal`](https://taucetiproject.org/docs/TauCeti/Analysis/Convex/Legendre.html#TauCeti.mul_norm_sub_le_legendreTransformToReal)) is what makes Lipschitz data admissible.
+- **Hopf–Lax for data not bounded below** — the existing Hopf–Lax lemmas now assume only that the penalized values are bounded below, and [`bddBelow_range_hopfLax_penalty`](https://taucetiproject.org/docs/TauCeti/Analysis/PDE/HopfLax/Lipschitz.html#LipschitzWith.bddBelow_range_hopfLax_penalty) supplies this for Lipschitz data. This removes the restriction that the README flagged at the head of Layer 3.
+
+### Roadmap coverage
+
+**Layer 1 is partial.** §1.2 is done except for the `C¹`, strict-maximum refinement of the test-function characterization and the one-dimensional Checks `x sin(1/x)` and `√|x|`. §1.1 has Fenchel–Young with its equality case, convex duality, the regularity and attainment results, `C¹` regularity of `L` for strictly convex `H`, and the order, scaling and translation rules. It lacks the uniformly convex estimates, the `C²` Hessian formula, strict convexity of `L` for differentiable `H`, and most Checks. §1.3 is untouched. **Layer 2 is partial**: only the homogeneous constant-velocity case of §2.3 has landed. **Layer 3 is partial.** §3.1 has attainment, the two-sided bounds, Lipschitz bounds in space and time, the semigroup property, monotonicity, contraction and the shift by constants. It lacks the variational formula over curves, translation invariance, the domain of dependence and the Checks. §3.2 has the equation where `u` is differentiable and almost everywhere. It lacks the description of minimizers through `∇H` and agreement with the classical solution of §2.4. §3.3 is untouched. **Layers 4, 5 and 6 are untouched.**
+
+## The frontier
+
+- **The rest of §3.1–§3.2.** The variational formula over `C¹` and Lipschitz curves, the domain-of-dependence radius, translation invariance, the unique minimizer `x − t∇H(∇ₓu)` for `C¹` `H`, and the explicit Checks for `g = ±‖x‖` and affine `g`. Agreement with the classical solution also needs §2.4.
+- **Semiconcave functions (§1.3).** Nothing has landed. The superdifferential and the pinned Alexandrov theorem are available. This now blocks §3.3 as well as the eikonal equation of §4.7.
+- **Semiconcavity and uniqueness for Hopf–Lax (§3.3).** This needs §1.3, and its uniformly convex case also needs the `1/θ` estimates of §1.1, which are still missing.
+- **Viscosity predicates (§4.1).** These can be defined, and their differential form proved, against the Fréchet sets. The equivalence of test classes needs the `C¹` form of the test-function characterization.
+- **Characteristics and transport (§2.1, §2.3, §2.4).** What remains is the characteristic system, the source term and variable velocity in transport, and the breaking-time theorems.
