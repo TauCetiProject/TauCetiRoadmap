@@ -343,8 +343,8 @@ and smoothness hypotheses: the Cauchy–Pompeiu formula `u=(2π)⁻¹∫(w−z)�
 the equation `∂̄_w∫(w−z)⁻¹f(z)dλ(z)=πf(w)`, so that `∂̄ T f=f`
 (`HasCompactSupport.conjWirtingerDeriv_integral_sub_inv_smul_apply_one`), the derivative of the
 transform as the transform of the derivative (`HasCompactSupport.hasFDerivAt_integral_sub_inv_smul`)
-and holomorphy of the transform off any compact set outside which f vanishes
-(`TauCeti.differentiableOn_integral_sub_inv_smul_compl`).
+and holomorphy of the transform off the closed support of f
+(`TauCeti.differentiableOn_cauchyTransform_compl_tsupport`).
 
 *Needs:* Tau Ceti's Dolbeault calculus
 (`TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Basic`) and Cauchy transform
@@ -411,7 +411,7 @@ with s a chart of P times Q, to `g(p,q,·)=χ f(p,q,·)` extended by zero for a 
 independent of all parameters and `k=tsupport χ`: the map `(p,q,z)↦T(χ f(p,q,·))(z)` is jointly
 `C^∞`, every smooth derivative in p commutes with T, `∂̄_(q_j)T(χ f)=T(χ ∂̄_(q_j)f)`,
 `∂̄_z T(χ f)=χ f` by the pinned scalar identity, and `T(χ f)` is holomorphic on `ℂ∖tsupport χ`
-(`TauCeti.differentiableOn_integral_sub_inv_smul_compl`), a region independent of p and q. In
+(`TauCeti.differentiableOn_cauchyTransform_compl_tsupport`), a region independent of p and q. In
 particular `T(χ f)` is holomorphic in Q when f is; for `f(q,z)=q̄` and `χ≠0`, instead,
 `∂̄_q T(χ f)=T(χ)`, which is not identically zero because `∂̄ T(χ)=χ≠0`, so the holomorphic
 input is needed. Apply this to each fixed shell cutoff `χ_j`.
@@ -1156,8 +1156,8 @@ consuming existing covariant-derivative curvature and torsion APIs and translati
 conventions. These include the dual and tensor-connection exercises as specializations of
 B3 rather than new connection objects.
 
-*Needs:* 4.1–4.3; the connected components of the base; SmoothBundlesConnections Layer 3's
-covariant-derivative curvature and torsion.
+*Needs:* 4.1–4.3; the connected components of the base; SmoothBundlesConnections Layers 3–4's
+induced covariant derivatives and their curvature; Mathlib's `CovariantDerivative.torsion`.
 
 **Checks.**
 
