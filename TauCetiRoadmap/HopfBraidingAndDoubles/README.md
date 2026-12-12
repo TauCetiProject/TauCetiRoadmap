@@ -15,6 +15,8 @@ feed QuasiHopfAlgebrasAndTwists and GenericQuantumGroupTensorCategories.
 Layer 0 fixes representation and duality comparisons, Layer 1 develops
 R-matrices and their categorical dictionary, Layer 2 develops ribbon
 structures, and Layer 3 constructs and compares doubles.
+The finite-group example also compares actual simple modules and the
+CGR finite modular matrices over ℂ, with their precise normalization.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
@@ -291,6 +293,114 @@ same-carrier R, braiding, pivot and twist comparisons. Reuse §0.2's finite
 dual and §1–3's existing dictionaries. These are implementation targets;
 no new native proof qualification is claimed by the explicit formulas.
 
+## Finite-group simples and exact CGR modular matrices
+
+### Actual centralizer-induced modules
+
+For the same finite G, first work over any field k. Choose a conjugacy-class
+representative a and t_x with x=t_x a t_x⁻¹ for each x∈K_a. For e(x,g) put
+y=g⁻¹xg and c=t_x⁻¹g t_y∈C_G(a). Prove the unital algebra isomorphism
+
+`D_std(G) ≃ ∏_a Mat_(K_a)(k[C_G(a)])`,
+
+with basis map `e(x,g)↦E_(x,y)⊗c` and inverse
+`E_(x,y)⊗c↦e(x,t_x c t_y⁻¹)`. Check both inverses, identities and
+multiplication: the nonzero product has y=x′ and centralizer coordinate cc′.
+Generic group algebra and matrix Morita results retain their suppliers.
+
+Now take k=ℂ. Maschke and the complete irreducible centralizer-module
+decompositions give every simple as
+`V_(a,ρ)=ℂ[G]⊗_(ℂ[C_G(a)])W_ρ`, graded by `|g⊗w|=gag⁻¹` with left G action.
+Prove the balanced relations preserve this grading and the D_std action is
+projection to x after h for e(x,h). Compare this SAME module with the block
+Morita construction. All finite modules are semisimple, the vacuum is
+(1,trivial), `dim V_(a,ρ)=|K_a|dimρ`, and `Σ_i(dim V_i)²=|G|²`.
+Transport representatives and characters by explicit conjugation maps.
+Completeness is a theorem about these module equivalences.
+
+### CGR S/T and the finite function carrier
+
+For i=(a,χ), j=(b,ψ), set
+`G(a,b)={g: a(gbg⁻¹)=(gbg⁻¹)a}`. With the fixed vacuum normalization prove
+
+`S_ij=Σ_(g∈G(a,b)) conjχ(gbg⁻¹) conjψ(g⁻¹ag) / (|C_G(a)||C_G(b)|)`,
+
+`T_ij=[i=j]χ(a)/χ(1)`.
+
+These are [CGR] equations2.12 and2.14, with TWO conjugates on S and positive
+χ(a) on T. Prove the equivalent commuting-conjugacy-pair sum2.13 and all
+transport independence. The positive first row has `S_0i=dim V_i/|G|` and
+`S_00=1/|G|`; T_00=1 is fixed. No additional third-root scalar is included.
+
+Let Comm(G) be the commuting pairs and H the simultaneous-conjugation-
+invariant complex functions on this finite set. Define
+`F_(a,χ)(x,y)=[x∈K_a]χ(t_x⁻¹y t_x)`. Identify V_i[x] with W_ρ by
+w↦t_x⊗w; for xy=yx, y acts there by ρ(t_x⁻¹y t_x). Prove
+`F_i(x,y)=Tr(y|V_i[x])` on the SAME induced module, with zero fibers
+outside K_a. All subsequent S/T and monodromy comparisons use this
+actual graded-character identity. Centralizer character orthogonality
+gives an orthonormal basis for `(1/|G|)Σ_Comm F·conjK`, F,K∈H; fiber restriction
+proves completeness. Orbit-indicator functions give a second basis.
+
+The actual operators `σF(x,y)=F(y,x⁻¹)` and `τF(x,y)=F(x,xy)` have EXACTLY
+the displayed S and T in the character basis. Prove their coefficient
+identities, S symmetry by reindexing g↦g⁻¹, and unitarity from the pair
+permutations. For `A=[[r,s],[t,u]]∈SL₂(ℤ)`, use
+`p_A(x,y)=(x^r y^t,x^s y^u)` and prove `p_B∘p_A=p_(AB)`, inverse and
+conjugation equivariance. Pullback is the specified linear representation.
+Thus `S⁴=1`, `(ST)³=S²`, and S² is `(a,χ)↦(a⁻¹,χ*)` followed by the
+representative transport. F_i are finite-set functions; analytic character
+realization is a separate theorem. Source: [CGR] printed19, equation3.17.
+
+For m=exp(G)≥1, all matrix entries lie in ℚ(ζ_m), with conjugation
+ζ_m↦ζ_m⁻¹. Prove the representation factors through SL₂(ℤ/mℤ), since
+p_A depends only on residues of its entries. Prove ord(T)=m: Schur gives
+T^m=1, while T^n=1 on all labels implies a^n=1 using each centralizer's
+faithful regular module and complete irreducible decomposition. Include
+trivial G and m=1. The fixed-group rank is `Σ_a|Irr(C_G(a))|`.
+Exact finite linear/cyclotomic certificates consume these SAME matrices
+and basis maps; complete character tables need their completeness proof.
+The field assertion concerns entries, independently of representation
+carrier descent. Sources: [CGR] Proposition1(b), printed10; its untwisted
+congruence statement in conclusion printed35 and the finite pair model.
+
+### Same-carrier trace, twist and fusion comparison
+
+Use the existing R, pivot1 and twist x on grade x. For the actual
+monodromy `M_ij=c_(j,i)c_(i,j)`, only commuting grade pairs contribute to
+its trace; the action on `V_i[x]⊗V_j[y]` is y on the first factor and x on
+the second. Prove
+
+`S_CGR(i,j)=Tr(M_ij⁻¹)/|G|=conj(Tr(M_ij))/|G|`,
+
+and identify T_CGR with the scalar of the SAME twist. Inverse monodromy
+on its fixed grade pairs uses y⁻¹ and x⁻¹. This requires actual graded
+trace and centralizer-character transport, not equality of dimensions.
+The positive normalized double trace is generally different from CGR S:
+for G=C₃, labels i=(1,0), j=(0,1) give ζ₃/3 versus ζ₃⁻¹/3. Reversing R
+also reverses the twist, so it does not preserve the fixed positive T
+without its separate comparison. Keep the existing Hopf map J and R/twist
+conventions intact. The finite C₃ computation is a control of this
+normalization, not a proof of the general statements.
+
+For the same tensor product put
+`X_c=⊕_(xy=c)V_i[x]⊗V_j[y]`, a C_G(c)-module. Prove the simple tensor
+multiplicity is `dim Hom_(C_G(c))(W_ρ,X_c)∈ℕ`. Identify it with the CGR
+Verlinde sum using finite character orthogonality or the generic categorical
+Verlinde theorem AFTER the exact S conjugation/normalization adapter.
+Matrix S/T relations alone do not prove this nonnegativity. Source: [CGR]
+equation2.15 and its cited multiplicity interpretation; generic fusion
+and Verlinde constructions retain their existing owners.
+
+**Acceptance and order:** existing double basis and matrix/group-algebra
+suppliers → actual complete simple modules → complete finite function
+basis → S/T, exponent and trace comparison → fusion/Verlinde comparison.
+The generic equivariantization stabilizer theorem stays with
+TensorGroupActionsAndEquivariantization1.2; this block construction does
+not depend back on its downstream Hopf-action section. The scope is the
+finite-group double example. These are explicit native implementation
+and connecting-proof targets; native remains UNRUN.
+
 ## Scope and ownership
 
 This roadmap owns the R-matrix/ribbon dictionaries, their comparison with
@@ -369,3 +479,10 @@ This supplier does not depend on Layer 3 here.
   XIV.6.2–XIV.6.4. Kassel uses the factor order `(H^op)* ⊗ H`;
   the coordinate model here follows EGNO (7.47) on `H ⊗ H*cop`,
   with the comparison adapters of 3.1.
+
+- [CGR] A. Coste, T. Gannon and P. Ruelle, *Finite Group Modular Data*,
+  [hep-th/0001158v2](https://arxiv.org/abs/hep-th/0001158v2),
+  18 February 2000, §2.2 printed7–10 (equations2.12–2.19),
+  printed19 (equation3.17 and the finite pair model), and conclusion
+  printed35 for the untwisted congruence statement. The explicit block,
+  basis, trace and conductor comparisons above are derived targets.
