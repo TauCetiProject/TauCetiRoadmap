@@ -2503,6 +2503,7 @@ the integer Heisenberg subgroup of the real upper-unitriangular 3×3 group (Lebe
 measure, compact quotient and covolume one), and the finite-covolume nonuniform lattice
 SL₂(ℤ)⊂SL₂(ℝ). Prove the decomposition `L²(G) ≃ ℓ²(Γ) ⊗ L²(D)`, and normality of the
 restricted representations used here. For square-integrable irreducible unitary representations
+of a unimodular locally compact group G, which need not be second-countable,
 construct coefficient maps into L²(G), prove their Schur orthogonality, define formal degree
 d_π relative to Haar measure, and prove the normalized coefficient map is an isometry
 (Goodman–de la Harpe–Jones, *Coxeter Graphs and Towers of Algebras*, §3.3, pp. 142–148).
