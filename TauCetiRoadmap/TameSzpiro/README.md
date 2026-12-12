@@ -198,6 +198,12 @@ Deduce the estimate in the summary from `TauCeti.AbcConjecture` by
 increasing the supplied constant to at least one. Expand $U$ and $P$,
 and derive the bound with $|\Delta|$ on the left as a corollary.
 
+Qualitative $abc$ suffices here. For an explicit constant, [H, §2]
+cites the proposed bound in [O, Theorem A]. A bound on positive triples
+applies to the signed triple in §2.2 by moving terms across the equality
+and taking absolute values. This preserves the radical and makes the
+largest absolute entry the sum of the other two.
+
 *Needs:* §§2.1–2.2, Tau Ceti rational abc, Mathlib real powers and finite products.
 
 *Check:* At $\varepsilon=6$ the input exponent is $1+1/11$ and the
@@ -265,6 +271,9 @@ multiplier lie outside these targets.
   [Lean statement archive](https://alpo.ge/statements_only.tar.gz),
   7 December 2026, `SzpiroConjecture.lean`. The archive contains the
   statement of an effective bound.
+- [O] OpenAI, [*The abc conjecture*](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf),
+  11 December 2026 edition, [released 12 December 2026](https://github.com/openai/math/blob/main/history.md#december-12-2026),
+  Theorem A. The explicit estimate concerns positive coprime triples.
 - [T] J. Tate, *Algorithm for determining the type of a singular fibre in
   an elliptic pencil*, Lecture Notes in Mathematics 476 (1975), 33–52.
 - [S] J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic
