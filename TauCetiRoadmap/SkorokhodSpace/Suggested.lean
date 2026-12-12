@@ -168,17 +168,21 @@ theorem j1EDist_isMetric [MetricSpace E] :
   sorry
 
 /-- 1.2 The half-line J1 topology is metrizable for every metric state space. This target is
-registered as an instance. It supplies compatible metrics for the applications of 2.1 in 2.6
-and `Cadlag.tendsto_map_comp`, and helps give the latter its product Borel structure. -/
-instance metrizableSpace [MetricSpace E] : TopologicalSpace.MetrizableSpace (Cadlag E) := by
+registered as a local instance. It supplies compatible metrics for the applications of 2.1 in
+2.6 and `Cadlag.tendsto_map_comp`, and helps give the latter its product Borel structure. -/
+theorem metrizableSpace [MetricSpace E] : TopologicalSpace.MetrizableSpace (Cadlag E) := by
   sorry
 
+attribute [local instance] metrizableSpace
+
 /-- 1.2 The half-line J1 space is separable for a separable metric state space. This target is
-registered as an instance. Together with metrizability it supplies second countability for the
-product Borel structure used by `Cadlag.tendsto_map_comp`. -/
-instance separableSpace [MetricSpace E] [TopologicalSpace.SeparableSpace E] :
+registered as a local instance. Together with metrizability it supplies second countability for
+the product Borel structure used by `Cadlag.tendsto_map_comp`. -/
+theorem separableSpace [MetricSpace E] [TopologicalSpace.SeparableSpace E] :
     TopologicalSpace.SeparableSpace (Cadlag E) := by
   sorry
+
+attribute [local instance] separableSpace
 
 /-- 1.2 **Completeness of `j1EDist`** for a complete `E` (EK, Theorem 5.6, p. 121): every
 `j1EDist`-Cauchy sequence converges for `j1EDist`. -/
@@ -197,12 +201,14 @@ theorem tendsto_iff_exists_orderIso [MetricSpace E] {ι : Type*} {l : Filter ι}
   sorry
 
 /-- 1.2 **`D([0,∞);E)` is Polish** for a complete separable metric space `E`. This target is
-registered as an instance. It allows `exists_tendsto_ae_of_tendsto` to be applied on the
+registered as a local instance. It allows `exists_tendsto_ae_of_tendsto` to be applied on the
 half-line path space and supplies the Polish structure for the Prokhorov arguments in
 `Cadlag.isTightMeasureSet_iff` and `Cadlag.tendstoInDistribution_of_isTight`. -/
-instance polishSpace [MetricSpace E] [CompleteSpace E] [SecondCountableTopology E] :
+theorem polishSpace [MetricSpace E] [CompleteSpace E] [SecondCountableTopology E] :
     PolishSpace (Cadlag E) := by
   sorry
+
+attribute [local instance] polishSpace
 
 /-- 1.2 A continuous path as a càdlàg path. -/
 def ofContinuous [TopologicalSpace E] (f : C(ℝ≥0, E)) : Cadlag E :=
@@ -238,6 +244,8 @@ theorem tendsto_iff_tendsto_restrictUnit [MetricSpace E] {x : ℕ → Cadlag E} 
   sorry
 
 end Cadlag
+
+attribute [local instance] Cadlag.metrizableSpace Cadlag.separableSpace Cadlag.polishSpace
 
 namespace CadlagUnit
 
@@ -746,6 +754,20 @@ theorem tendstoInDistribution_stepPath_brownian {ρ : Measure ℝ} [IsProbabilit
       (fun (n : ℕ) (ω : ℕ → ℝ) ↦ stepPath n fun j ↦ (Real.sqrt n)⁻¹ * ∑ i ∈ range j, ω i) atTop
       (fun ω : C(ℝ≥0, ℝ) ↦ ofContinuous (Real.sqrt (variance id ρ) • ω))
       (fun _ ↦ Measure.infinitePi fun _ : ℕ ↦ ρ) W := by
+  sorry
+
+/-- 4.3 **I.i.d. rows with converging sums are infinitesimal** (Kallenberg, Lemma 7.3, p. 149):
+under the hypotheses of 4.3, the coordinates of the `n`-th row form an infinitesimal array in the
+sense of InfinitelyDivisibleLawsAndTriangularArrays §5.1. It is the first input of the route of
+4.3, through that roadmap's §5.2. -/
+theorem isInfinitesimalArray_of_tendstoInDistribution_iid {ρ : ℕ → Measure ℝ}
+    [∀ n : ℕ, IsProbabilityMeasure (ρ n)] {k : ℕ → ℕ} (hk : Tendsto k atTop atTop)
+    {ν : Measure ℝ} [IsProbabilityMeasure ν]
+    (hρ : TendstoInDistribution (fun (n : ℕ) (x : Fin (k n) → ℝ) ↦ ∑ i : Fin (k n), x i) atTop id
+      (fun n : ℕ ↦ Measure.pi fun _ : Fin (k n) ↦ ρ n) ν) :
+    InfinitelyDivisibleLawsAndTriangularArrays.IsInfinitesimalArray
+      (fun n : ℕ ↦ Measure.pi fun _ : Fin (k n) ↦ ρ n)
+      (fun (n : ℕ) (i : Fin (k n)) (x : Fin (k n) → ℝ) ↦ x i) := by
   sorry
 
 /-- 4.3 **Tightness of the random walks.** If the sums of `k n → ∞` independent draws from `ρ n`
