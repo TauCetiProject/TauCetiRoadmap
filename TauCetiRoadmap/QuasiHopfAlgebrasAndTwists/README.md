@@ -163,6 +163,65 @@ not a prerequisite of the algebraic 2.2 cocycle criterion.
 *Needs:* 2.1. Source: [EGNO] §5.14; [Kassel] Exercise XV.6.1
 (printed p. 381), with `F=J⁻¹` and its conjugating element `x=Q⁻¹`.
 
+
+**Exact ordinary gauge comparison.** On the existing Hopf and module
+carriers, let `J₁` be a normalized ordinary tensor 2-cocycle, let `t`
+be a unit with `ε(t)=1`, and put `J₂=Δ(t)J₁(t⁻¹⊗t⁻¹)`.
+Prove normalization and the cocycle identity for `J₂`: its two sides
+reduce respectively to
+`Δ²(t)(id⊗Δ)(J₁)(1⊗J₁)(t⁻¹⊗t⁻¹⊗t⁻¹)` and
+`Δ²(t)(Δ⊗id)(J₁)(J₁⊗1)(t⁻¹⊗t⁻¹⊗t⁻¹)`.
+Use this identity and the explicit associator cancellation above to
+obtain `Φᴶ₂=1`; coassociativity alone is insufficient.
+
+Construct the Hopf isomorphism `f:Hᴶ₂→Hᴶ₁`, `f(h)=t⁻¹ht`,
+with inverse `Ad(t)`. Prove its coproduct and counit equations and
+antipode compatibility by uniqueness of the ordinary antipode.
+For an `Hᴶ₁`-module with action `π`, pullback along `f` gives
+`L:Rep(Hᴶ₁)→Rep(Hᴶ₂)` on the same vector spaces, with action
+`π(f(h))` and identity tensor comparison. If
+`Fᵢ:Rep(Hᴶᵢ)→Rep(H)` denotes 2.1's forward equivalence, construct
+`η:F₂L⇒F₁` with component `π(t)` and inverse `π(t⁻¹)`.
+Its source tensorator acts by
+`(f⊗f)(J₂⁻¹)=J₁⁻¹Δ(t⁻¹)(t⊗t)`.
+The component on the source tensor object acts by `Δᴶ₁(t)`, giving
+the exact monoidality equation
+`Δᴶ₁(t)(f⊗f)(J₂⁻¹)=J₁⁻¹(t⊗t)`.
+Prove naturality, unit and inverse diagrams; the forgetful comparison
+retains `π(t)` and is not generally the identity.
+
+For a second gauge unit `u`, the combined parameter is `ut`:
+`J₃=Δ(u)J₂(u⁻¹⊗u⁻¹)=Δ(ut)J₁((ut)⁻¹⊗(ut)⁻¹)`.
+The Hopf maps compose to `Ad((ut)⁻¹)`. The second natural
+component, evaluated on `L(V)`, is `π(t⁻¹ut)`; composing with
+`π(t)` gives `π(ut)`. Prove these composition diagrams and the
+inverse-gauge comparison. Noncommuting grouplikes in `k[S₃]` with
+`J₁=1` provide an order/direction control: all displayed twists may
+be trivial while the inner-module comparisons remain nontrivial.
+These targets require no finite-dimensionality or semisimplicity
+of `H`; they refine 2.1–2.2's existing gauge comparison and do not
+introduce another classification or reconstruction owner.
+
+With an actual original ordinary R-matrix, 3.2's convention gives
+`Rᴶ₂=(t⊗t)Rᴶ₁(t⁻¹⊗t⁻¹)` and `(f⊗f)(Rᴶ₂)=Rᴶ₁`.
+Prove that `L` and `η` respect the specified braidings. If an actual
+ordinary ribbon element `v₁` of `(Hᴶ₁,Rᴶ₁)` is supplied, transport
+it through `f` to `v₂=f⁻¹(v₁)=tv₁t⁻¹=v₁`, using centrality.
+Transport all ribbon axioms and the pivot `g₂=tg₁t⁻¹`. On finite
+modules, with the required bijective-antipode and rigid-category
+suppliers, compare the actual dual maps and the twist `v⁻¹`.
+Where `Fᵢ` have matching ribbon structures, require the corresponding
+ribbon compatibility of `η`, and only then transfer categorical
+traces and link evaluations. No ribbon existence follows merely
+from an R-matrix; no arbitrary quasi-Hopf ribbon definition or raw
+matrix-trace identity without its matched pivot is asserted.
+Source: direct two-twist cancellation on the conventions of 2.1–2.2
+and [Kassel] XV.3.4–XV.3.9, pp.375–376; the ordinary antipode
+formula remains the exercise target specified above. The ordinary
+R/ribbon dictionary is consumed from HopfBraidingAndDoubles.
+All new native maps and coherence diagrams remain unimplemented
+and unverified by Lean; this is their exact acceptance contract.
+
 ### 2.3 Convolution cocycles versus tensor twists
 
 For a Hopf convolution 2-cocycle `σ : H⊗H → k`, consume the
