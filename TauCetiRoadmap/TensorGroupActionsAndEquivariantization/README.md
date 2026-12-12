@@ -15,13 +15,17 @@ central algebras and Morita transport. BraidedFusionAndModularData supplies
 braided fusion categories and centralizers; CohomologyOfGroups and
 InductionRestriction supply the projective stabilizer representations used
 to classify equivariant simple objects. SheafTheoreticSmithTheory §7.3 supplies the underlying category of
-equivariant objects. Layer 0 constructs coherent tensor actions;
+equivariant objects. HopfologicalAlgebra §§2.1, 3.1, QuantumGroups §8.5
+and HopfBraidingAndDoubles §§0.1, 1.1, 2.1–2.2 supply the algebra/module,
+braiding, dual and pivot inputs for §1.1a. Layer 0 constructs coherent tensor actions;
 Layer 1 builds equivariantization and crossed products; Layer 2 constructs
 and inverts de-equivariantization; Layer 3 gives the braided G-crossed
 comparison and its centralizer consequences. Sections 0.3–0.4 add local
 modules and their equivariant compatibility; Layer 4 compares vertex operator
 algebra extensions with local modules, conditional on the vertex-tensor
-suppliers of VertexOperatorAlgebrasAndTensorCategories.
+suppliers. The canonical VOA/module specification is
+VertexOperatorAlgebrasAndTensorCategories. The generic tensor constructions
+are independent of this conditional VOA application.
 
 **Authorship and sources.** **Jin-Cheng Guu (@jcguu95)** selected the scope
 and authorized publication. The original roadmap draft was developed with
@@ -30,10 +34,16 @@ mathematical sources.
 
 ## Conventions
 
-G is a finite group, multiplication is ordered gh. General action and
-abelian-category constructions are over an algebraically closed field k of
-arbitrary characteristic; fusion and inverse-construction results in
-Layers 2–3 use characteristic zero. General finite tensor categories are
+G is a finite group, multiplication is ordered gh. The action constructions
+of §0.1 and the abelian and tensor constructions of §1.1 are over an arbitrary
+field k. Unless a section explicitly specifies a different field, the
+remaining constructions in Layers 0–1, including §§0.2–0.4, 1.2 and 1.3,
+are over an algebraically closed field of arbitrary characteristic. Their
+finite-category and FP-dimension conclusions retain the algebraically
+closed field hypotheses of the named finite-tensor suppliers.
+Full faithfulness of the Rep_k(G) embedding requires End_C(1)=k explicitly;
+fusion and inverse-construction results in Layers 2–3 use an algebraically
+closed field of characteristic zero. General finite tensor categories are
 not assumed semisimple. A coherent action consists of exact k-linear strong
 monoidal autoequivalences T_g, monoidal isomorphisms
 `η_{g,h}`: T_g T_h → `T_{gh}`, and a unit comparison T_e → Id. The tensorator
@@ -142,7 +152,7 @@ and its `TauCeti.BalancedCategory` / `TauCeti.RibbonCategory` carriers.
 
 ### 0.4 Equivariantization of local modules
 
-Let the finite group G act on C by coherent braided strong monoidal
+With C and A as in §0.3 (so over ℂ), let the finite group G act on C by coherent braided strong monoidal
 functors, and let `a_g:T_g(A)→A` be an equivariant algebra structure.
 Construct the induced action on right A-modules: on T_g(X) the action is
 `T_g(ρ_X) J_g(X,A) (id⊗a_g⁻¹)`, where J_g is the tensorator.
@@ -187,7 +197,8 @@ including enough projectives. Prove semisimplicity when C is semisimple
 and |G| is invertible in k by averaging a splitting. For a coherent braided
 action, equip C^G with the underlying braiding of C and prove it is an
 equivariant morphism, with both hexagons inherited through the faithful
-forgetful functor. This ordinary braided-action construction supplies 0.4.
+forgetful functor. This ordinary braided-action construction supplies 0.4;
+1.1a gives its separate Hopf-automorphism specialization.
 
 Give the canonical tensor embedding Rep_k(G) → C^G via V ⊗ 1 and its
 braided lift to Z(C^G). Prove full faithfulness when End_C(1)=k and
@@ -200,6 +211,125 @@ SheafTheoreticSmithTheory §7.3, FiniteTensorAndExactModuleCategories
 and Exercise 6.1.10(ii); [DGNO] Theorem 4.18(iii) and Proposition 4.26
 for the fusion specialization. The general finite proof uses induction
 and its adjoints with the weighted regular element, without averaging.
+
+### 1.1a Hopf automorphism actions and the smash algebra
+
+Let H be a Hopf k-algebra and let φ:G→Aut_Hopf(H) be a specified finite
+group action, preserving every algebra/coalgebra map. This basic specialization
+works over any field, without finite-dimensional H or semisimplicity.
+For an H-module with action π, define T_g on the same vector space by
+`π_g(h)=π(φ_(g^-1)(h))`, and on maps by the same linear map. Prove
+T_g T_l=T_(gl), the unit/action coherence and the strong-monoidal tensor
+comparisons from φ's coproduct/counit laws. An equivariant structure is
+exactly a G-action u with `u_g π(h)=π(φ_g(h))u_g`; derive this orientation
+from the actual H-linearity of u_g:T_g(V)→V, not by a choice of names.
+
+Consume HopfologicalAlgebra §3.1's smash algebra and compatible-
+module dictionary, specialized to the group-algebra action on H. Its
+multiplication is `(h#g)(a#l)=h φ_g(a)#gl`. Add the actual Hopf structure
+on this same algebra:
+
+`Δ(h#g)=sum(h_1#g)⊗(h_2#g)`, `ε(h#g)=ε_H(h)`,
+`S(h#g)=φ_(g^-1)(S_H(h))#g^-1`.
+
+Prove multiplicativity, both antipode identities and the generator embeddings
+from the Hopf-automorphism laws, without dividing by |G|. For example the
+left antipode product is `h_1 S_H(h_2)#e`; the right is
+`φ_(g^-1)(S_H(h_1)h_2)#e`. This equips that supplied algebra with its Hopf maps.
+
+Construct the k-linear tensor equivalence
+`Rep_fd(H#k[G]) ≃ Rep_fd(H)^G` with action
+`(h#g)v=π(h)u_g(v)` and inverse restrictions h#e and 1#g. Prove actual
+inverse functors, morphism/forgetful comparisons and the tensor/unit diagrams.
+The tensor action is `sum π_V(h_1)u_g(v)⊗π_W(h_2)u_g(w)`, exactly the
+equivariant tensor action. Reuse QuantumGroups §8.5/HopfologicalAlgebra
+§2.1's module tensor carriers; compare actual duals when S_H is bijective.
+For finite H, dim(H#k[G])=|G|dimH; finite-category results retain their
+supplier's field/category hypotheses. Semisimplicity for semisimple H uses
+|G| invertible through 1.1's averaging theorem, while the tensor equivalence
+does not. H=k and G=C_p in characteristic p retains the equivalence and
+fails semisimplicity.
+
+For an algebraic R-matrix require `(φ_g⊗φ_g)(R)=R` for every g.
+Its embedding into the smash algebra supplies the braiding τR:
+conjugation by `(1#g)⊗(1#g)` fixes R, and the H-generator relations are
+the existing R identities. Prove the two leg identities and braided tensor
+comparison; no completed R is constructed for infinite H. For a chosen
+ribbon v also require φ_g(v)=v, then compare the actual duals, twist v^-1
+and pivot u v^-1. R invariance alone does not preserve a chosen v.
+Consume HopfBraidingAndDoubles §§0.1, 1.1, 2.1–2.2; no ribbon existence is asserted.
+
+**Checks.** H=k recovers Rep_k(G); G={e} recovers Rep_fd(H).
+The trivial action gives the tensor-product algebra. The inversion action
+of C₂ on k[C₃] gives the semidirect-group algebra k[S₃], with noncommuting
+mixed factors. The general coherent action of 0.1, including nontrivial η,
+is not replaced by this strict Hopf-automorphism specialization; 1.1b
+retains nontrivial coherence for finite normal extensions.
+
+*Needs:* §§0.1/1.1; HopfologicalAlgebra §§2.1, 3.1 for module tensor/dual
+structures, the smash algebra, universal property and compatible modules;
+QuantumGroups §8.5 for its module tensor carriers; HopfBraidingAndDoubles
+§§0.1, 1.1, 2.1–2.2 for quasitriangular structures, duals, the pivot and ribbon
+twist. [EGNO] §4.15 gives the action formalism; the explicit comparison is
+proved here from these suppliers.
+
+### 1.1b Finite normal extensions and nontrivial action coherence
+
+For a finite group E and a specified normal subgroup N, put Q=E/N and
+choose a normalized section s:Q→E, s_e=e. Define
+`φ_q(n)=s_q n s_q^-1`, `c_qr=s_q s_r s_(qr)^-1∈N` and
+`d_qr=s_(qr)^-1 s_q s_r=s_(qr)^-1 c_qr s_(qr)∈N`.
+Prove membership and the group-word identities
+`φ_q φ_r=Ad(c_qr)φ_(qr)` and
+`c_qr c_(qr,t)=φ_q(c_rt)c_(q,rt)`. Neither φ being a homomorphism nor
+c=1 is assumed. N may be nonabelian; use the given E's multiplication.
+Abelian/scalar factor-set or H² APIs of CohomologyOfGroups require their
+own kernel hypotheses and cannot replace these general crossed identities.
+
+On a representation π of N let T_q have the same vector space with
+`π_q(n)=π(s_q^-1 n s_q)`. The comparison
+`η_(q,r),V=π(d_qr):T_q T_r V→T_(qr)V` is N-linear: the source action is
+`π(d_qr^-1)π(s_(qr)^-1 n s_(qr))π(d_qr)`.
+Prove naturality on actual intertwining maps, identity-on-vector tensor
+comparisons and their unit diagrams. For triple q,r,t the two coherence
+composites act by `d_(qr,t)φ_t^-1(d_qr)` and `d_(q,rt)d_rt`; both equal
+`s_(qrt)^-1 s_q s_r s_t`. Retain the pullback in η_(q,r),T_t(V).
+
+An equivariant object is π and invertible maps u_q, u_e=id, with
+`u_q π(n)=π(φ_q(n))u_q` and `u_q u_r=π(c_qr)u_(qr)`.
+The latter follows from `u_(qr)η_(q,r)=π(c_qr)u_(qr)` with this exact
+coherence direction. Construct the actual tensor equivalence
+`Rep_fd(E) ≃ Rep_fd(N)^Q`: restriction sends ρ to π=ρ|N and u_q=ρ(s_q);
+the inverse sends the unique x=n s_q to `ρ(x)=π(n)u_q`.
+The multiplication formula is
+`(n s_q)(m s_r)=n φ_q(m)c_qr s_(qr)`.
+Prove both inverse functors, all intertwining-map comparisons, and the
+natural restriction/forgetful diagrams. Tensor structure uses the same
+π tensor action and u_q^V⊗u_q^W; prove the actual module and unit/coherence
+comparisons, symmetry for the ordinary flip, and the contragredient dual
+comparison. The equivalence over any field uses no semisimplicity;
+Maschke's invertible |E| premise stays at its separate semisimple endpoint.
+
+For s'_q=b_q s_q, b_q∈N and b_e=e, prove
+`φ'_q=Ad(b_q)φ_q`, `c'_qr=b_q φ_q(b_r)c_qr b_(qr)^-1`.
+The tensor natural comparison T'_q→T_q is `π(φ_q^-1(b_q))`, and transports
+`u'_q=π(b_q)u_q`. Prove its η/unit compatibility and the same E-action,
+so section-independence means a specified coherent equivalence, not literal
+equality of raw chosen actions. A homomorphic section recovers 1.1a with
+H=k[N]; N={e} and Q={e} give the expected restriction controls.
+
+**Non-split control.** For N=C₂⊂E=C₄, Q=C₂ and an order-four generator
+a representing the nontrivial quotient class, φ is trivial but c_(q,q)=a².
+Thus η_(q,q)=π(a²) and u_q²=π(a²). Over ℂ the N-character π(a²)=−1
+extends with u_q=±i; replacing coherence by a strict trivial action would
+wrongly impose u_q²=1 on that same restricted object.
+
+*Needs:* 0.1/1.1's full coherent action and existing finite group/representation,
+quotient, tensor and natural-isomorphism APIs. This worked specialization is
+[EGNO] Exercise 4.15.3 (printed p.86), with the exact section formulas proved
+here. It introduces no nonabelian cohomology classifier or generic group-
+extension construction. Stabilizer scalar cocycles remain 1.2, and higher
+fusion-category extensions retain their own owner.
 
 ### 1.2 Simple objects and stabilizer cocycles
 
@@ -297,11 +427,52 @@ For the general embedding, the neutral component is the
 de-equivariantization of the centralizer of Rep(G) in D. Prove the
 G-grading is faithful if D is nondegenerate, and
 D is nondegenerate iff the grading is faithful and (D_G)_e is
-nondegenerate. The faithful-grading hypothesis is essential.
+nondegenerate. The faithful-grading hypothesis is essential. More precisely,
+let H be the support of the G-grading, namely the set of g for which
+(D_G)_g contains a nonzero object. Prove H is a normal subgroup and
+identify D′ ∩ Rep(G) with the inflated subcategory Rep(G/H) inside
+Rep(G). Thus the grading is faithful iff this intersection is Vec;
+this criterion alone does not imply that D is nondegenerate without
+the neutral-component condition above. Supply the subgroup, inflation
+functor and both inclusion comparisons, retaining the marked embedding.
+
+Let E be the image of the marked Rep_k(G) embedding. Under the
+additional full-centre equality E=D′, with k algebraically closed of characteristic zero
+and G finite, prove that D_G is an ordinary nondegenerate braided fusion
+category. Section 2.1 supplies the actual regular algebra A=j(Fun(G,k))
+and right-A-module tensor product; the central case above supplies its
+ordinary braiding. The support/inflation identity gives
+D′∩E=E=Rep_k(G/H). Because this is the marked inflated subcategory of
+Rep_k(G), every G-representation is trivial on H; the faithful regular
+representation forces H={1}. Hence D_G equals its neutral component.
+Proposition 4.56(iii) gives (D_G)_e′ equivalent to Vec_k when D′⊆E,
+so the whole quotient has trivial transparent centre. One may also use
+4.56(i), since E central has E′=D, to identify the neutral component.
+Do not assume D already nondegenerate or impose dimension 1 on its
+transparent simples. A trivial support is not a faithful G-grading when
+G is nontrivial; the earlier faithful-grading criterion concerns D,
+not nondegeneracy of this ordinary quotient. Pivotal, ribbon and
+spherical descent retain their separate structural hypotheses.
+Retain E⊆D′ and the field/group hypotheses, without assuming E=D′.
+Prove conversely that nondegeneracy of D_G implies D′=E, as in
+[DGNO] Corollary 4.31(i).
+This is the ordinary braided quotient; it does not omit the central
+embedding or replace the earlier crossed-grading criterion for D.
+
+Include G={1}, D=Rep_k(S₃) and D=C₀⊠Rep_k(G) with C₀ nondegenerate.
+The Rep(S₃) case has a transparent simple of dimension 2 and quotient
+Vec_k. Retain the full-centre equality: for a proper central embedding
+Rep_k(G)⊂Rep_k(G×K), K nontrivial, the quotient is Rep_k(K), still
+degenerate despite trivial grading support. These are applications of
+the de-equivariantization and regular-algebra constructions of 2.1–2.2,
+together with the regular representation and Deligne product. They do not
+require new suppliers or recognition theorems.
 *Needs:* 2.1–2.2, 3.1 and centralizer/nondegeneracy results of
 BraidedFusionAndModularData §§0.1–0.2, 1.2 over algebraically closed
 characteristic-zero k; [EGNO] Proposition 8.23.8, Theorem 8.24.3;
-[DGNO] Theorem 4.44 and Proposition 4.56(i)–(ii).
+[DGNO] Corollary 4.31(i), Theorem 4.44 and Proposition 4.56(i)–(iv),
+whose proof identifies
+the neutral transparent centre with Vec exactly when D′⊆E.
 
 ## Layer 4: vertex operator algebra extensions and local modules
 
@@ -321,17 +492,148 @@ A-VOA modules with local C-algebra modules. Record the extension map,
 the intertwining-operator/multiplication correspondence and both inverse
 constructions, conditional on these vertex-tensor suppliers.
 
-The pure tensor constructions of 0.3–0.4 are owned here. Formal fields,
+The pure tensor constructions of 0.3–0.4 are owned here. Actual
 intertwining operators, analytic convergence, parallel transport and the
 construction of the vertex tensor category belong to
-VertexOperatorAlgebrasAndTensorCategories §§8–10; they are additional
+VertexOperatorAlgebrasAndTensorCategories §§1.1/1.6, 5.1–5.3 and Layers 8–10.
+They are additional
 inputs to the conditional HKL comparison, not dependencies of the general
 equivariantization theorem. For the stronger complete-reducibility and
 finite-simple endpoint of [HKL] Theorem 3.5 also require A simple as a
 C-algebra, finitely many irreducible V-modules and rigidity of C. Do not
 remove those hypotheses or claim an orbifold rationality theorem from
-this comparison. *Needs:* 0.3–0.4 for the tensor endpoint; the named
-VOA suppliers only for the conditional application.
+this comparison. *Needs:* 0.3–0.4 for the tensor endpoint;
+VertexOperatorAlgebrasAndTensorCategories §§1.1/1.6 and Layers 5/8–10 only
+for the conditional application.
+
+### Canonical VOA correspondence and exact transport targets
+
+Use VertexOperatorAlgebrasAndTensorCategories §1.1's ordinary V-module
+category, §1.6's actual intertwining operators, Layers 8–9's vertex tensor
+structure and Layer 10's duality/ribbon data, with their exact hypotheses.
+For model transport, take as data a small braided tensor category B and a
+specified braided tensor equivalence E:B≃Ord(V), where Ord(V) denotes that
+ordinary V-module category, with its actual tensor/unit
+maps and chosen dual, twist and pivotal comparisons. The target here is
+transport of the algebra/local-module/action constructions along E, not
+existence of an unspecified model. Construction of the actual ordinary
+VOA category and its categorical realizations belongs to the VOA supplier.
+A separate numerical matrix datum does not supply E or those comparisons.
+
+If the required vertex tensor structure is already supplied, HKL 3.2 uses
+its own stated hypotheses above; it does not additionally require the
+stronger hypotheses of a particular Layer 10 construction. The finite-family
+S/T comparison below is optional when that family and ribbon data are
+available, not a prerequisite of the general HKL 3.2 extension theorem.
+
+| Comparison | Exact target | Hypotheses and boundary |
+| --- | --- | --- |
+| Model transport (conditional) | For the specified B and E above, transport algebra multiplication, local modules and coherent actions through E and its dual/twist/pivotal comparisons | E is input; the actual ordinary VOA category and vertex tensor structure come from the VOA supplier. A natural double-dual isomorphism alone is not a monoidal pivotal structure |
+| Analytic/categorical matrices (supplied) | Consume VertexOperatorAlgebrasAndTensorCategories §§10.0b and 10.3's S_ab=S_00 H_ab and S_00≠0, and §10.2's twist | Use that roadmap's full ordinary Huang hypotheses: simple V, no negative weights, V_0=ℂ1, V′≅V, complete reducibility of ℕ-gradable weak modules and C₂-cofiniteness. Retain its contragredient labels/orientation; character T has the separate exp(−2πic/24) scalar |
+| Algebra/intertwining/extension | Identify algebra multiplication with the actual intertwining operator, recover the extension vertex operator and unit, and prove both inverse constructions and functoriality | Exact HKL 3.2 assumptions above and actual analytic convergence/vertex tensor inputs; regular functions or numerical S/T equality do not construct an extension |
+| Extension modules/local modules | Identify the actual extension-module category with the category of local algebra modules through explicit inverse functors | Exact HKL 3.4 data and the handedness/locality conventions of 0.3; no unrestricted extension or arbitrary numerical-datum realization |
+| Equivariant transport | Transport the coherent finite-group algebra action, morphisms, induced module action and fixed-algebra comparison through those same equivalences | Action coherence of 0.1–0.2 and local-module compatibility of 0.4; an objectwise numerical match does not give equivariance |
+
+### Same-extension field, grading and fixed-algebra comparisons
+
+Apply the HKL correspondence to the actual V-module A and its
+specified multiplication m:A⊠A→A and unit i:V→A. Under the exact HKL 3.2
+hypotheses above, construct the corresponding intertwiner Y_A and prove
+`m_z(u⊠_(P(z))v)=Y_A(u,z)v` in the completed evaluation, with
+`m_z=T_γ ≫ m` (first T_γ, then m).
+Specify γ from z to 1 and its logarithm branch; compare with the actual
+P(z) maps of the VOA supplier. Trivial twist yields integral weights, but
+does not replace truncation, finite graded pieces, analytic associativity
+or the all-mode field identity. HKL equations (3.13)–(3.17) use these
+actual intertwiner and analytic suppliers.
+
+Prove i preserves the vacuum and conformal vector, and that the inherited
+Virasoro action gives `c_A=c_V`. For an algebra morphism preserving m and i,
+prove the corresponding extension map intertwines Y_A on every state and
+mode; conversely an extension VOA map fixing V preserves m and i. Prove
+both inverse constructions on morphisms as well as objects. For local
+modules, compare the actual algebra action with the extension-module field
+in the same manner; the all-mode identity and locality are required inputs,
+not conclusions from a numerical object match. The extension/local-module
+correspondence remains owned here, with actual field and P(z) construction
+owned by the VOA supplier.
+
+When that same underlying A is supplied with a finite semisimple
+presentation `A≅⊕_i M_i^(m_i)`, construct its restriction to every actual
+weight α piece and prove `dim A_α=Σ_i m_i dim (M_i)_α`. Under the specified
+Schur hypotheses End(M_i)=ℂ and pairwise non-isomorphism of the simple
+M_i, identify m_i with dim Hom(M_i,A); compare
+dim Hom(A,M_i) by finite-semisimple Hom symmetry before using the opposite
+orientation in a source formula. If a presentation repeats isomorphic simple
+labels, first aggregate their multiplicities by isomorphism class; each
+individual repeated summand is not separately identified with dim Hom(M_i,A).
+Include zero pieces.
+This presentation is an additional input to the graded formula, not an
+extra hypothesis of the general HKL correspondence. With the same c/24
+shift, the formula gives the character sum only after the actual trace
+HasSum/convergence hypotheses are supplied. It concerns this constructed
+extension, not arbitrary proposed coefficient series.
+
+Transport a specified finite-group algebra action through those same
+inverse functors. Let Γ be its actual image in VOA automorphisms; do not
+assume the original action is faithful. Prove normalized averaging over G
+equals normalized averaging over Γ in characteristic zero, using the exact
+unnormalized identity `Σ_g ρ(g)=|ker ρ| Σ_(γ∈Γ) γ`. If the averaging image
+is exactly i(V), identify the fixed
+VOA A^Γ with V as a conformal vertex subalgebra, including its actual
+inclusion and field maps, rather than only a vector-space isomorphism.
+
+For a stronger extension predicate which also requires specified strong
+rationality and positivity conditions on A, compare those conditions only
+under their separately supplied definitions, hypotheses and preservation
+theorems. This roadmap neither states nor derives those extra predicates.
+The finite-group, central-charge, fixed-VOA and all-n multiplicity fields
+are compared on the same constructed extension and actual braided
+equivalence as above. HKL 3.2/3.4 and the regular-algebra calculation do not
+automatically discharge the stronger predicate; HKL 3.5 retains its stated
+additional assumptions. No orbifold-rationality or arbitrary-model
+realization theorem is inferred here.
+
+Prove the exact multiplication/intertwiner and module-field maps, the two
+inverse functors on objects and morphisms, the same-object all-weight
+decomposition, and the faithful-image and normalized-average comparisons.
+The generic tensor/equivariantization constructions of 0.1–0.4 precede these
+conditional VOA applications. Sources: HKL 3.2 proof, (3.13)–(3.17),
+Remark 3.3 and Theorems 3.4–3.5.
+
+**Regular algebra orientation.** For the finite-dimensional
+representation carrier Rep_k(G), use the function algebra A=k^G over a field k with
+pointwise multiplication and unit. Fix the structural left action
+`(L_g f)(x)=f(g⁻¹x)` and the commuting algebra action
+`(R_h f)(x)=f(xh)`. Prove L_g L_h=L_(gh), R_g R_h=R_(gh) and
+L_g R_h=R_h L_g; hence R_h is an algebra automorphism in this actual
+representation category. Constants identify Hom(1,A) with k, giving
+haploidity. The exact sum satisfies
+
+`(Σ_h R_h)f = (Σ_y f(y))·1`,
+
+so it factors through the unit. When |G| is invertible in k, its normalization gives the
+projection onto constants. For the general de-equivariantization setting,
+transport the algebra, group action and these maps through the marked
+central embedding Rep_k(G)→Z(D) and its forgetful functor to D, using
+2.1's ambient category D. A Tannakian equivalence is with the marked
+subcategory, not an assumption D≅Rep_k(G).
+Retain the fully faithful underlying embedding of Layer 2. The inversion
+algebra isomorphism I*f=f∘inv satisfies I* L_g=R_g I* and I* R_g=L_g I*;
+it explicitly compares the opposite regular convention. The structural L
+and algebra R choices above are those of 2.1–2.2, the worked example and
+[DGNO] §§4.1.4/4.2.4. Prove the regular-algebra transport independently
+of the VOA-extension correspondence or orbifold rationality.
+
+The pure local-module and equivariantization targets of §§0.3–0.4 are
+owned here. The VOA comparison retains all the exact HKL hypotheses above;
+stronger simplicity/finite-type/rigidity conclusions retain the additional
+HKL 3.5 inputs. An external assembly which assumes existence of an actual
+ribbon realization with the extension property is only conditional evidence:
+neither existence of a numerical model nor the regular-algebra calculation
+discharges that premise. Exact actual category, algebra, module and action
+transports are mathematical targets on the canonical VOA specification;
+source comparisons are listed in References.
 
 ## Worked examples
 
@@ -394,6 +696,18 @@ Homs from §§1.1–1.2, 3.1 support Layers 0–2. Its §0.5 supplies
 general finite FP dimension. Equivariant module functors are owned here. Its finite
 hypotheses must accompany C^G, and its module comparisons retain handedness.
 
+### From HopfologicalAlgebra, QuantumGroups and HopfBraidingAndDoubles
+
+HopfologicalAlgebra §§2.1, 3.1 supplies module tensor/dual structures and
+the smash algebra with its compatible-module dictionary. QuantumGroups
+§8.5 supplies the corresponding module tensor carriers. HopfBraidingAndDoubles
+§§0.1, 1.1 supplies algebraic R-matrices and their braiding/dual comparisons;
+§§2.1–2.2 supplies the grouplike pivot g=u v⁻¹ and ribbon twist v⁻¹ with
+their exact hypotheses. Section 1.1a here owns the Hopf-automorphism
+specialization, the Hopf structure on that smash algebra and the actual
+equivariant tensor comparison. Bijective antipodes, R/v invariance and
+semisimplicity remain separate assumptions for the conclusions using them.
+
 ### From TensorMoritaAndCentres
 
 Use mixed bimodule products and balanced tensor over A, exact dual
@@ -423,10 +737,10 @@ no categorical global dimension is substituted for FP dimension.
 
 ### From VertexOperatorAlgebrasAndTensorCategories (conditional)
 
-Its VOA/module definitions and Layers 8–10 supply formal fields,
-intertwining operators, convergence, parallel transport and the natural
-vertex tensor structure and twist for Layer 4. This open roadmap is a
-conditional application supplier; the tensor constructions in §§0.1–3.2
+Its §1.1/§1.6 VOA/module and intertwining specifications, §§5.1–5.3
+graded traces and Layers 8–10 analytic/vertex tensor/ribbon targets are the
+canonical inputs for Layer 4 under that roadmap's stated hypotheses.
+The tensor constructions in §§0.1–3.2
 and 0.3–0.4 are independent of it.
 
 ### From ConcreteFusionCategories
@@ -456,6 +770,36 @@ Use existing Representation and group algebra APIs for Rep_k(G).
   correspondence and the ADE classification of sl2 conformal field theories*,
   Adv. Math. 171 (2002), 183–227, arXiv:math/0101219v3:
   Definitions 1.8/1.11, Theorems 1.5/1.10/1.15/1.17/3.3.
+- Canonical VOA specification:
+  [VertexOperatorAlgebrasAndTensorCategories](../VertexOperatorAlgebrasAndTensorCategories/README.md),
+  §1.1/§1.6, §§5.1–5.3 and Layers 8–10. The application consumes its exact
+  mathematical hypotheses, not a foreign library's type aliases.
+- Additional proof source:
+  [jcguu95/Lean_VOA at commit 72b113f](https://github.com/jcguu95/Lean_VOA/tree/72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1/VOA/Maintained),
+  commit 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1.
+  Selected files are TensorCategories/Huang/RepPackagingAssembly.lean,
+  HuangRigidAssembly.lean, ZhuRepModel.lean, and
+  Characters/Huang/TannakianRepG.lean, TannakianAlgebra.lean and
+  TannakianInterface.lean.
+  They provide proof material for structural/ribbon comparisons, matrix
+  normalization, regular functions and the unit-factorization calculation.
+  Their supplied actual module-family, rigidity and dual-pairing hypotheses
+  must be compared with the canonical carriers. At this commit,
+  TannakianRepG's homRightFDRepEquiv and finrank_hom_rightFDRep prove
+  regular-representation Hom comparisons; TannakianAlgebra's
+  regularAlgebra_of_factorized transports the commutative haploid algebra
+  under its Deligne, pseudo-unitary and factorization hypotheses;
+  TannakianInterface's sum_leftTranslHom proves the unnormalized sum's
+  unit factorization, not normalized idempotence. Its iTannakian_of_inputs
+  and the selected MainTannakian consumers take the extension through an
+  hHK input. The HKLExtensionProperty record additionally assumes the
+  source's strong rationality and positivity predicate, finite Γ,
+  central-charge equality, fixed-VOA identification and an all-n graded
+  multiplicity formula. These declarations at the cited commit do not prove that stronger
+  record or the same-extension construction; this is not a source-wide
+  absence claim. No external code is adapted in this roadmap.
+  Adapted code must retain its file-header attribution to Fedor K. Popov
+  and the applicable Apache 2.0 terms.
 - [HKL] Y.-Z. Huang, A. Kirillov Jr. and J. Lepowsky, *Braided tensor
   categories and extensions of vertex operator algebras*, arXiv:1406.3420v1:
   Definition 3.1, Theorems 3.2/3.4/3.5.
