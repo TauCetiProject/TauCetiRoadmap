@@ -1601,6 +1601,64 @@ consequences above use the imported statements and do not derive them from 4.1.
 `ModularCurves` §2E; `EllipticCurves` Layers 4 and 6; the consistency remark alone uses 4.1
 and `EllipticCurveModularity` R29.4–R29.6.
 
+### 4.10 Local cohomology of the critical twists at p
+
+Let f be a normalized newform of weight `k ≥ 2`, p any prime, λ any place of F above p, with no
+admissibility, reduction or parity hypothesis, and `1 ≤ r ≤ k − 1`. Write `V = V_λ(f)(r)`,
+restricted to `G_(ℚ_p)`, and `H¹_f` for the Bloch–Kato condition of `PadicHodgeRegulators` §1.1.
+Prove criticalLocalDimensions:
+
+```text
+H⁰(ℚ_p, V) = 0,   H²(ℚ_p, V) = 0,   dim_E H¹(ℚ_p, V) = 2,   dim_E H¹_f(ℚ_p, V) = 1
+```
+
+(Kato Proposition 14.12, pp. 241–242). As `f*` is again a normalized newform of weight k, the
+same holds for `V_λ(f*)(r)`. This is the local computation quoted in the proof of
+blochKatoSelmer_finite (7.9).
+
+Proof: `V_λ(f)` is the cohomological realization of `AutomorphicGaloisRepresentations` §1.5 (the
+Frobenius polynomials of the Conventions agree), of type `(k, k−2)`. Its Hodge–Tate degrees in
+that roadmap's grading are 0 and `k − 1`; at the coefficient prime its local parameter is pure of
+weight `k − 1` when the monodromy N is zero, and when `N ≠ 0` the monodromy kernel has weight
+`k − 2` (§§4.5, 7.2 there). The twist by r shifts the degrees by `−r` and lowers the weights by
+`2r`, φ being multiplied by `p^(−r)` (`PadicHodgeRegulators` §0.1). A nonzero `G_(ℚ_p)`-invariant
+v of V gives the nonzero invariant `v ⊗ 1` of `V ⊗ ℂ_p`, so 0 is a Hodge–Tate degree of V and
+`r = k − 1`; it also gives `1 ⊗ v ∈ D_st(V)`, fixed by φ and by inertia and killed by N, a
+vector of weight 0 in the monodromy kernel of `D_pst(V)`. At `r = k − 1` the weights there are
+`−(k − 1)` or `−k`, so `H⁰(ℚ_p, V) = 0`. By local duality (`ArithmeticGaloisDuality` §D7.4),
+`H²(ℚ_p, V)` is dual to `H⁰(ℚ_p, Hom_E(V, E)(1))`, and `Hom_E(V, E)(1) ≅ V_λ(f*)(k − r)` by
+`V(f*) ≅ Hom_E(V(f),E)(1−k)`; as `1 ≤ k − r ≤ k − 1`, the first step for `f*` gives `H² = 0`.
+The formulas of `PadicHodgeRegulators` §1.5, applied to V as a `ℚ_p`-representation of
+dimension `2[E:ℚ_p]`, give `dim H¹ = 2[E:ℚ_p]` and `dim H¹_f = dim D_dR(V)/Fil⁰ = [E:ℚ_p]` over
+`ℚ_p`: `Fil⁰D_dR(V) = F^rD_dR(V_λ(f))` is the line `S(f) ⊗_F E` of 3.1 inside the
+two-dimensional `D_dR(V_λ(f))`. All these groups are E-vector spaces.
+
+*Needs:* §3.1; `AutomorphicGaloisRepresentations` §§1.5, 4.5, 7.2; `PadicHodgeRegulators`
+§§0.1, 1.1, 1.5; `ArithmeticGaloisDuality` §D7.4. The Checks below also use 7.2 and 7.9 of
+this roadmap; the statement and its proof do not.
+
+**Checks.**
+
+- At `k = 2`, with f the newform of an elliptic curve E over ℚ, `r = 1` gives `V = V_pE`
+  (`T_pE = T(1)`, 7.9). Its invariants vanish because `E(ℚ_p)` has finite torsion, `H²` vanishes
+  by the Weil pairing `V_pE ≅ Hom(V_pE, ℚ_p)(1)`, and `H¹_f` is the Kummer image of `E(ℚ_p)`
+  (abelianBlochKatoComparison, 7.9), a line because `E(ℚ_p)` has an open subgroup isomorphic to
+  `ℤ_p`; with `dim H¹ = 2` the quotient `H¹/H¹_f` is a line.
+- The range of r cannot be widened. For a curve E with split multiplicative reduction at p,
+  `V_pE` is a nonsplit extension of `ℚ_p` by `ℚ_p(1)`, so `V_λ(f) = V_pE(−1)` contains the trivial
+  representation and `H⁰(ℚ_p, V_λ(f)) ≠ 0` at `r = 0`; dually `H²(ℚ_p, V_λ(f)(2)) ≠ 0` at
+  `r = k = 2`.
+- Hodge–Tate degrees alone do not give the vanishing at `r = k − 1`: for the same curve,
+  `V_pE = V_λ(f)(1)` has Hodge–Tate degree 0 and the trivial representation as a quotient. The
+  monodromy kernel of `D_st(V_pE)` is the line of `ℚ_p(1)`, with `φ = p^(−1)`, of weight `−2 = −k`,
+  and N is nonzero, so no invariant vector exists.
+- At `k = 2` and f not potentially of good reduction at p, the local term of 7.2 is supported at
+  the kernels of `κ^(−2)χ` with χ of finite order, while the specialization at `r = 1` in 7.9 is at
+  the kernel of `κ^(−1)`. These differ for every such χ: equality would give `κ = χ`, of finite
+  order, whereas κ maps `G_∞` onto `ℤ_p^×`. Accordingly `H²(ℚ_p, V_λ(f)(1)) = 0`, although for the
+  split multiplicative curve above the local Iwasawa `H²` of `V_pE` is nonzero, its subspace
+  `ℚ_p(1)` being fixed by `G_(ℚ_p(μ_(p^∞)))`.
+
 ### Examples
 
 A nonzero rational unipotent parameter gives Kato's hypothesis; a nonunit integral
@@ -1621,6 +1679,8 @@ Layer 2; `PadicFamilies` §4.0.3; `AutomorphicGaloisRepresentations` §§1.5–1
 `ArithmeticGaloisDuality` §§R02.1.2, R02.4.2–R02.4.4; `PadicMeasuresIwasawaAlgebras`
 §§4.1–4.3; `ModularCurves` §2E; `EllipticCurves` Layers 4 and 6;
 `NoncommutativeAndEquivariantIwasawa` §4.0; `AdelicImagesAndModularCurves` §4.3.
+Section 4.10 uses §3.1; `AutomorphicGaloisRepresentations` §4.5; `PadicHodgeRegulators`
+§§0.1, 1.1, 1.5; `ArithmeticGaloisDuality` §D7.4.
 
 ## Layer 5: canonical zeta morphisms
 
@@ -2615,8 +2675,8 @@ generates `H¹(V(f))_𝔭`, the local term of 7.2 vanishes at 𝔭 (it can be no
 `k = 2`, and then `r = 1` and 𝔭 is the kernel of `κ^(−1)`, which is not of the form `κ^(−2)χ`),
 and 7.2 gives `H²(V(f))_𝔭 = 0`. Specialization at 𝔭 gives `H²(ℤ[1/p], V(f)(r)) = 0`, so
 `H²(ℤ[1/p],T)` is finite and `H¹(ℤ[1/p],T)` has rank one, its `H⁰` being zero. Locally,
-`H¹(ℚ_p, V(f)(r))` has dimension two, `H¹_f` has dimension one, and `H⁰` and `H²` vanish (Kato
-Proposition 14.12, pp. 241–242, from the local computation in the proof of 12.5(3)); the dual
+`H¹(ℚ_p, V(f)(r))` has dimension two, `H¹_f` has dimension one, and `H⁰` and `H²` vanish (4.10;
+Kato Proposition 14.12, pp. 241–242, from the local computation in the proof of 12.5(3)); the dual
 exponential kills `H¹_f`, so z is nonzero in the one-dimensional quotient. The Poitou–Tate
 sequences with Bloch–Kato conditions at p (`SelmerIwasawaCohomology` §§2.19–2.20 with §4.9; Kato
 (14.9.3)–(14.9.4), pp. 239–240, exact for p odd and exact up to multiplication by 2 for `p = 2`,
@@ -2819,7 +2879,7 @@ conjugate of `L(f,s)` at real s.
 - For `m = 1` the union of the m-power cyclotomic layers is `A(ℚ)`, and the statement is
   Mordell–Weil.
 
-*Needs:* 4.1–4.2, 5.1, 5.3, 7.2–7.3; `PadicFamilies` §4.0.3; `SelmerIwasawaCohomology` §§2.12a,
+*Needs:* 4.1–4.2, 4.10, 5.1, 5.3, 7.2–7.3; `PadicFamilies` §4.0.3; `SelmerIwasawaCohomology` §§2.12a,
 2.19–2.20, 4.9, 4.26; `AutomorphicGaloisRepresentations` §6.1;
 `ModularCurvesPartII` §16.2; `EllipticCurveModularity` R29.4–R29.6 for the elliptic
 specializations; `HeightsRationalPointsAndObstructions` §1.7; `ModularForms` Layers 7 and 9.
@@ -2860,6 +2920,13 @@ nothing from it: the Hida-family classes of `PadicFamilies` §4.5 interpolate th
 classes of its own §4.0, and the general Euler-system theorems leave each application to supply
 its classes. The modular Euler system of 2.1 and the passage from Kato's hypotheses to Rubin's in
 4.3 are this roadmap's application of that theory.
+
+`CMRankZeroConverse` uses in its §§1.2 and 1.4 the local dimensions of 4.10 for f and `f*` at
+the central twist.
+
+`EllipticCurveModularityPartII` §6.0e uses the weight-two labelled classes of 2.0, the admissible
+coefficient places of 4.1, and the reciprocity law of 5.3 at `n = 0`, read through the generator
+values of 5.1, for its class at conductor one.
 
 ## Scope and ownership
 
@@ -2925,13 +2992,14 @@ The two-index classes of §4.0.1 live on the curves `Y(M,N)`. The labelled class
 conductor m, in `H¹(ℤ[ζ_m,1/p], V_(k,ℤ_p)(Y₁(N))(k−r))`, with their newform projections,
 which Kato obtains from the two-index classes by the pushforward of his 8.9–8.11, are not
 stated by §4.0.1 and are target 2.0 here; `EllipticCurveModularityPartII` §6.0e consumes
-their weight-two case through its own supplier contract with `PadicFamilies`.
+their weight-two case from 2.0.
 
 Openness of the p-adic image of a non-CM elliptic curve over a number field at every p,
 including `p = 2, 3`, is `NoncommutativeAndEquivariantIwasawa` §4.0, and the surjectivity of
 that image for all but finitely many p is `AdelicImagesAndModularCurves` §4.3; 4.7 imports
 both over ℚ and proves only their cyclotomic consequences. The
 finiteness of `A_f(ℚ)` for a weight-two newform f with trivial character and `L(f,1) ≠ 0`,
+in every coefficient degree and including CM forms,
 in particular of `E(ℚ)` when `L(E,1) ≠ 0`, is `EllipticCurveModularityPartII` §6.0e; 7.9
 keeps Kato's general theorem, over every finite abelian K, for the χ-parts of Selmer and
 Mordell–Weil groups at every admissible p, for arbitrary nebentypus and every critical
@@ -3191,6 +3259,8 @@ there. At conductors `p^n` with `n ≤ m(Δ)`, in particular at the trivial char
 regulator is supplied and only `𝔐_z` is used; the de Rham regulator itself does not
 extend to all of weight space. Also the containment of the split
 multiplicative Coleman image in the augmentation ideal for odd p (§9.36).
+The twist conventions for `D_dR` and `D_cris` (§0.1), the Bloch–Kato local conditions (§1.1)
+and their dimension formulas over a finite extension of `ℚ_p` (§1.5), used in 4.10.
 
 ### From ModularSymbolsPadicLFunctions
 
@@ -3246,13 +3316,6 @@ the inertia images at ℓ, the finiteness of the isogeny class and Hermite's fin
 it at `K = ℚ`, with the non-CM hypothesis read as: every endomorphism of E over `ℚ̄` is
 multiplication by an integer. It is cited by section: its `Suggested.lean` declares no name for
 this theorem.
-
-### From EllipticCurveModularityPartII
-
-§6.0e, “Unconditional rank zero for modular abelian factors”: for a weight-two newform f with
-trivial character and `L(f,1) ≠ 0`, the group `A_f(ℚ)` is finite, in every coefficient degree
-and including CM forms. It is the owner of that statement; 7.9 cites it and keeps the general
-theorem of which it is the case `K = ℚ`, `χ = 1`.
 
 ### From EllipticCurves
 

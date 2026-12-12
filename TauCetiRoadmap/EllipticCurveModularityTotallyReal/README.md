@@ -1006,8 +1006,8 @@ cuspidal of type `(2,0)` with trivial central character and `ρ_{π_E,ι} ≅ H�
 §4.2 applies.
 
 T is imaginary quadratic and K has only real embeddings, so `T ⊄ K` and `[KT:K] = 2`. By the field
-of definition required of ComplexMultiplicationAndExplicitReciprocity
-(gap:cm-elliptic-endomorphism-field), every geometric endomorphism of E is defined over KT, and an
+of definition stated in ComplexMultiplicationAndExplicitReciprocity §1.4, part 4, every geometric
+endomorphism of E is defined over KT, and an
 element of `G_K` outside `G_{KT}` acts on `End(E_K̄)` through the nontrivial automorphism of T.
 So `T ⊗ ℚ̄_ℓ` acts `G_{KT}`-equivariantly on `H¹`, its two eigenspaces are `G_{KT}`-stable, and
 an element of `G_K` outside `G_{KT}` exchanges them. Over KT every endomorphism of E is defined, so
@@ -1041,8 +1041,8 @@ composite with the transfer, which corresponds to restriction to `𝔸_K^×`; so
 ([LeHung26](#references), §5, p.9, LeHung26 lines 364–366; [OpenAI26](#references), §9.4,
 pp.27–28, OpenAI26 lines 1200–1215.)
 
-*Needs:* ComplexMultiplicationAndExplicitReciprocity Layer 1, the field of definition of CM
-endomorphisms required above (gap:cm-elliptic-endomorphism-field);
+*Needs:* ComplexMultiplicationAndExplicitReciprocity §1.4 (the field of definition of CM
+endomorphisms);
 ComplexMultiplicationAndExplicitReciprocity §4.1 (the Hecke character over KT and the Tate-module
 components); ShimuraVarieties §5.3; EllipticCurves Layer 0.5 (the action of `G_K` on
 `End(E_K̄)`); AbelianSchemesAndArithmeticModuli §§A6.2 and A6.22 (the action of `T ⊗ ℚ̄_ℓ` on the
@@ -1127,8 +1127,8 @@ Steinberg `π_v`. For `y² = x³ − x` over the same K the route is §4.3.
 Layers 1–3; PotentialAutomorphyInfrastructure §2.3; AutomorphicGaloisRepresentations §§3.10–3.14,
 4.4 and 4.7; AutomorphicGaloisRepresentationsPartII AG2.0 and AG2.P;
 GL2AutomorphicRepresentationsAndTransfer R16.2–R16.6 and R17.4.16; ShimuraVarieties §5.3;
-ComplexMultiplicationAndExplicitReciprocity Layer 1 for the field of definition of CM endomorphisms
-(gap:cm-elliptic-endomorphism-field) and §4.1 for the Hecke character of a CM elliptic curve over
+ComplexMultiplicationAndExplicitReciprocity §1.4 for the field of definition of CM endomorphisms
+and §4.1 for the Hecke character of a CM elliptic curve over
 KT; AbelianSchemesAndArithmeticModuli A6;
 NeronModelsAndSemistableAbelianVarieties §§5.6 and 6.10; EllipticCurves Layer 0.5 for the Galois
 action on endomorphisms and Layers 4 and 4.5a for the reduction types.
@@ -1216,11 +1216,12 @@ Galois-equivariant, Weil-pairing-preserving isomorphisms of finite torsion used 
 notion `SymplecticTorsionEquiv` of EllipticCurveModularityImaginaryQuadratic §0.2. The field of
 definition of the geometric endomorphisms of a CM elliptic curve over a field of characteristic
 zero, through their action on the invariant differential, belongs to
-ComplexMultiplicationAndExplicitReciprocity Layer 1; it is not stated here.
+ComplexMultiplicationAndExplicitReciprocity §1.4; it is not stated here.
 EllipticCurveModularityImaginaryQuadratic §8.6 uses the same statement over imaginary quadratic
 fields, and the criterion over a number field K that all endomorphisms are K-rational exactly
-when the CM field lies in K is its specialization. The three sections these roadmaps must add are
-specified under [Exact supplier contracts](#exact-supplier-contracts).
+when the CM field lies in K is its specialization. The two sections that GL2ModularityLifting and
+GL2AutomorphicRepresentationsAndTransfer must add are specified under
+[Exact supplier contracts](#exact-supplier-contracts).
 
 **Outside this roadmap.** CM base fields (EllipticCurveModularityImaginaryQuadratic and its
 Part II), number fields that are neither totally real nor CM, abelian varieties of higher
@@ -1321,9 +1322,7 @@ multiplicative reduction) and Layer 4.5a (Layer 4's local minimal data at every 
 of the integers of a number field, independent of the chosen equation): the reduction types of the
 Conventions and of §4.2, items 5, 7 and 8. Layer 5 (quadratic twists and their Galois action):
 §§1.2 and 1.6. Layer 0.5 (Galois actions on points and isogenies, and descent of morphisms): the
-action of `G_K` on `End(E_K̄)` in §4.3 and in the contract required of
-ComplexMultiplicationAndExplicitReciprocity below, whose route also names Layer 1 (the invariant
-differential and its pullback along isogenies).
+action of `G_K` on `End(E_K̄)` in §4.3.
 
 ### From TauCetiRoadmap.JacobianChallenge
 
@@ -1450,7 +1449,7 @@ field. Used in §1.4.
 
 §5.3 CM abelian varieties with their algebra action. Used in §4.3 for the action of the CM field.
 This section works over ℂ; the field of definition of the CM endomorphisms over a number field is
-the contract required of ComplexMultiplicationAndExplicitReciprocity below.
+taken from ComplexMultiplicationAndExplicitReciprocity §1.4 below.
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 
@@ -1499,33 +1498,15 @@ of degree 2g in `End⁰_k(A)` and every endomorphism defined over k, the algebra
 of k attached to A and the decomposition of `V_ℓ(A) ⊗ ℚ̄_ℓ` into the rank-one realizations of its
 coefficient components. Used in §4.3 for `E ⊗_K KT`, with g = 1.
 
-§1.1 uses, for a curve over ℚ, that the action of the CM order on the Lie algebra, by the same
-scalar as on the invariant differential, is Galois equivariant; no section states the general field
-of definition. Layer 1 of ComplexMultiplicationAndExplicitReciprocity must add, before §1.1, the
-following statement, used in §4.3.
-
-What ComplexMultiplicationAndExplicitReciprocity must provide (gap:cm-elliptic-endomorphism-field):
-let K be a field of characteristic zero with algebraic closure K̄ and `G_K = Gal(K̄/K)`, and let E/K
-be an elliptic curve whose geometric endomorphism ring `End(E_K̄)` is an order in an imaginary
-quadratic field. For a nonzero invariant differential ω of E over K define
-`[·] : End(E_K̄) → K̄` by `α^*ω = [α]ω`. Then `[·]` is an injective ring homomorphism, independent
-of ω, with `[ᵍα] = g([α])` for every `g ∈ G_K`, where `ᵍα = g ∘ α ∘ g⁻¹`. With `T ⊂ K̄` the
-quadratic field generated by its image, an endomorphism α is defined over an intermediate field
-`K ⊆ K′ ⊆ K̄` exactly when `[α] ∈ K′`; in particular the kernel of the action of `G_K` on
-`End(E_K̄)` is `G_{KT}`.
-
-A route: pullback of invariant differentials is additive and reverses composition (EllipticCurves
-Layer 1; Tau Ceti `TauCeti.Isogeny.Hom.pullbackDifferential`,
-`TauCeti.Isogeny.Hom.pullbackDifferential_comp` and
-`TauCeti.Isogeny.Hom.pullbackDifferential_add_invariantDifferential`, in
-`TauCeti/AlgebraicGeometry/EllipticCurve/Isogeny/Hom/Differential.lean`); a nonzero isogeny in
-characteristic zero is separable and so pulls ω back to a nonzero differential; ω is K-rational,
-so conjugating α by g applies g to the scalar `[α]`; and descent of morphisms (EllipticCurves
-Layer 0.5) identifies the endomorphisms defined over `K′` with those fixed by `G_{K′}`
-([OpenAI26](#references), §9.4, p.27, OpenAI26 lines 1200–1202). Since `T/ℚ` is quadratic,
-`Gal(KT/K)` has order at most two, so `g([α]) = g⁻¹([α])` and the formula does not depend on
-whether Galois acts on points through g or through g⁻¹. Characteristic zero is a hypothesis: over
-a finite field the Frobenius endomorphism is nonzero and pulls ω back to zero (§4.3, Checks).
+§1.4, "The differential scalar of a geometric endomorphism": for an elliptic curve E over a field
+K of characteristic zero, with `G_K = Gal(K̄/K)` and a nonzero invariant differential ω of E over
+K, the map `[·] : End(E_K̄) → K̄` given by `α^*ω = [α]ω` is an injective ring homomorphism,
+independent of ω, with `[ᵍα] = g([α])` for every `g ∈ G_K`, where `ᵍα = g ∘ α ∘ g⁻¹`; an
+endomorphism α is defined over an intermediate field `K ⊆ K′ ⊆ K̄` exactly when `[α] ∈ K′`; and
+when `End(E_K̄)` is an order in an imaginary quadratic field, the field `T ⊂ K̄` generated by its
+image is quadratic, every endomorphism is defined over KT, the kernel of the action of `G_K` on
+`End(E_K̄)` is `G_{KT}`, and an element of `G_K` outside `G_{KT}` acts through the nontrivial
+automorphism of T. Used in §4.3 for a geometrically CM curve over a totally real field.
 
 ## References
 
@@ -1542,8 +1523,7 @@ line references use the line-numbered extractions of those versions.
   2026, revision `adc7f1241b42e322a6451854ab7e4b4c146bf78a`. Proposition 5.1, p.12;
   Proposition 5.2 and Lemma 5.3, p.13; Corollary 5.4, p.14; Proposition 8.4, p.23; §9.4,
   pp.27–28 (the field of definition of CM endomorphisms, and the induced and isobaric CM branches).
-  Used through EllipticCurveModularityImaginaryQuadratic, directly in §4.3, and in the contract
-  required of ComplexMultiplicationAndExplicitReciprocity.
+  Used through EllipticCurveModularityImaginaryQuadratic and directly in §4.3.
 - **FLHS15.** Nuno Freitas, Bao V. Le Hung and Samir Siksek, [*Elliptic curves over real quadratic
   fields are modular*](https://arxiv.org/pdf/1310.7088v4), arXiv:1310.7088v4 (Invent. Math. 201 (2015), 159–206). Theorem 1, p.2;
   Theorems 2–3, p.3; §2, pp.5–6; Proposition 4.1 and Lemma 4.2, p.8; Theorem 6 and Corollary 5.1,

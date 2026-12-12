@@ -1260,6 +1260,22 @@ The lifting theorem for extensions is also a target of this section (Emerton–G
 
 *Needs:* PadicHodgeTheory §§3.3–3.6; LocalGaloisDeformationRings §3.4 (crystalline lifting rings of a fixed Hodge type, for the lifting theorem for extensions).
 
+### 2.54 Potentially diagonalizable crystalline lifts (Emerton–Gee, Theorem 6.4.4)
+
+For every prime p, including `p=2`, finite `K/ℚ_p`, finite `E/ℚ_p` with integers O and residue field k, `n≥1` and continuous `ρ̄:G_K→GL_n(k)`: there are a finite extension `E′/E`, with integers `O′` and residue field `k′`, containing the image of every embedding `τ:K↪ℚ̄_p`, and a continuous `ρ:G_K→GL_n(O′)` with reduction `ρ̄⊗_k k′`, such that `ρ[1/p]` is crystalline, at every τ the n labelled Hodge–Tate weights of ρ are pairwise distinct, and ρ is potentially diagonalizable (§2.1). No residual irreducibility, Fontaine–Laffaille interval or ramification bound on K is assumed, and no determinant is prescribed; §2.53 prescribes the determinant but not potential diagonalizability.
+
+This is Emerton–Gee's Theorem 6.4.4(1), the form of their Theorem 1.2.2 used here. The proof is by induction on the Jordan–Hölder length of ρ̄, after a finite extension of E making its Jordan–Hölder factors absolutely irreducible. An absolutely irreducible ρ̄ is induced from a character `ψ̄` of `G_{K_n}`, for `K_n/K` unramified of degree n. A crystalline lift ψ of `ψ̄` whose weights at the n embeddings of `K_n` above each τ are pairwise distinct (PadicHodgeTheory §3.6, then a twist: with q the cardinality of the residue field of `K_n` and integers `m_σ`, the crystalline character that is `u↦∏_σ σ(u)^{(q−1)m_σ}` on units and 1 at a uniformizer has trivial reduction, and twisting by it moves the weight at each σ by `−(q−1)m_σ`) gives the crystalline lift `Ind ψ` with regular weights, which is potentially diagonalizable because its restriction to `G_{K_n}` is a sum of crystalline characters. In general ρ̄ is an extension of an absolutely irreducible `ρ̄₂` by `ρ̄₁`, which have regular potentially diagonalizable lifts `ρ₂` and `ρ₁` by induction. Twisting `ρ₁` by a crystalline character with trivial reduction makes its weights satisfy the hypothesis of the lifting theorem for extensions of §2.53 relative to those of `ρ₂`. That theorem gives a lift `θ₁` of `ρ̄₁` connecting to the twisted `ρ₁` (LocalGaloisDeformationRings §6.8) and a crystalline extension ρ of `ρ₂` by `θ₁` lifting ρ̄, with regular weights since those of `θ₁` and `ρ₂` are regular and disjoint. Then `θ₁` is potentially diagonalizable, the connects relation and twists transporting the component witness (§2.1), and so is ρ: over a finite `K′/K` on which ρ̄ is trivial and both pieces connect to sums of crystalline characters, ρ connects to the direct sum of the two pieces. That a crystalline extension of potentially diagonalizable representations is potentially diagonalizable is part of this target.
+
+**Checks.**
+
+- For `n=1`, a crystalline lift of the character ρ̄ (PadicHodgeTheory §3.6) is diagonalizable, and regularity is vacuous.
+- For `K=ℚ_p`, `ρ̄=1⊕ω̄⁻¹` with `ω̄` the mod p cyclotomic character, the lift `1⊕ε⁻¹` is crystalline with weights `{0,1}` (`HT(ε)=−1`), regular, and diagonalizable as a sum of crystalline characters.
+- In the irreducible case the weights of ψ at the embeddings of `K_n` above τ must differ. For `K=ℚ_p` and `n=2`, weights `(b,b)` at the two embeddings of `ℚ_{p²}` give a character whose reduction on inertia is `ū↦N(ū)^{−b}`, with N the norm from `𝔽_{p²}` to `𝔽_p`; it is invariant under the Frobenius of `ℚ_{p²}/ℚ_p`, so its induction is reducible. A lift of an irreducible ρ̄ by the induction of a crystalline character therefore has distinct weights at the two embeddings, and `Ind ψ` is regular.
+
+([Emerton–Gee](#reference-emerton-gee-2023), Theorem 1.2.2, p. 3, Definition 6.4.2 and Theorem 6.4.4(1) with its proof, pp. 168–169.)
+
+*Needs:* §2.1; §2.53 (the lifting theorem for extensions); PadicHodgeTheory §§3.3–3.6; LocalGaloisDeformationRings §§3.4, 3.10, 6.8 (crystalline lifting rings, their regular generic fibres and the connects relation).
+
 ### Examples
 
 For a finite collection of polarized systems the extension in simultaneous potential automorphy must be common to all members and disjoint from the one prescribed avoidance field. Separate extensions with no disjointness control cannot be substituted. In the elliptic seed `H_{E,ℓ}` has determinant `ε_ℓ⁻¹`; `Sym²` H has determinant `ε_ℓ⁻³` and Hodge numbers {0,1,2}. Qian’s determinant twists and the Dwork realization must be compared in this same convention.
@@ -2807,7 +2823,7 @@ Use the exact supplier contracts and the prerequisites cited in this layer’s t
 
 Siegel modularity and abelian-surface modularity consume the classical packet, descent, weight-change and symplectic-pairing comparisons. Automorphic L-function applications consume the common-extension potential-automorphy and all-place symmetric-power results. Rank-two CM arithmetic consumes the purity and Sato–Tate conclusions. Each consumer keeps the field, irreducibility, local-condition and trace formula hypotheses of the theorem it uses.
 
-CompletedCohomologyAndLocalGlobalCompatibilityPartII §5.2 uses §2.53 for a regular crystalline lift with prescribed determinant on each component of the framed generic fibre.
+CompletedCohomologyAndLocalGlobalCompatibilityPartII §5.2 uses §2.53 for a regular crystalline lift with prescribed determinant on each component of the framed generic fibre. Its §1.2 uses §2.54 for a potentially diagonalizable regular crystalline lift of every residual representation.
 
 LevelOneAutomorphicFormsForClassicalGroups §1.8 uses §3.33 for the root numbers of self-dual pairs of the same type.
 
@@ -3053,7 +3069,11 @@ PMCS §1.22 supplies BLGGT’s extremely regular decomposition. [§2.42] extends
 
 #### From PadicHodgeTheory, §§3.3–3.6
 
-Crystalline representations with coefficients in a finite extension of `ℚ_p`, their labelled Hodge–Tate weights, the de Rham functor's compatibility with determinants and filtrations, and crystalline characters, as used in §2.53.
+Crystalline representations with coefficients in a finite extension of `ℚ_p`, their labelled Hodge–Tate weights, the de Rham functor's compatibility with determinants and filtrations, and crystalline characters, as used in §2.53. Section 2.54 uses the same objects, and crystalline characters with prescribed weights at the embeddings of an unramified extension.
+
+#### From LocalGaloisDeformationRings, §§3.4, 3.10 and 6.8
+
+Crystalline lifting rings of a fixed labelled Hodge type, the regularity of their generic fibres, and the connects relation between their points, as used in §2.54.
 
 #### Comparisons constructed in this roadmap
 

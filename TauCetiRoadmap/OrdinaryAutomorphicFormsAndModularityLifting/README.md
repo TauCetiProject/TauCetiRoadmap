@@ -894,19 +894,37 @@ This is Dasgupta–Kakde–Ventullo's Theorem 4.1, after Hida and Wiles, written
 
 *Needs:* PadicFamilies §§5.10–5.13; ClassFieldTheory Layers 7, 11 and 12.
 
+### 6.16 The Galois representation of a Hilbert Hida eigenfamily at every prime
+
+Let `F` be totally real and `p` any prime, including `2`, and take `E`, `Λ = 𝒪_E⟦T⟧`, `u`, `ν_k`, the totally odd narrow ray class character `χ` of conductor `𝔫𝔣_p`, with `𝔫` prime to `p` and `𝔣_p` supported on the primes above `p`, and the Hida families of PadicFamilies §5.15, under its hypotheses for the reducedness of §5.12 (a proper height-one Eisenstein prime `𝔪`, and the prime-to-`p` part of the conductor of `χ` equal to the tame level `𝔫`). Let `H` be one of the cuspidal eigenfamilies `H_i` of PadicFamilies §5.15, with coefficient field `L_H`, coefficient order `Λ_H`, height-one prime `𝔪_H` and normalized coefficients `c(𝔞, H)`. Let `ε : G_F → Λˣ`, `ε(σ) = (1 + T)^{log_p⟨ε_cyc(σ)⟩/log_p(u)}` with `⟨x⟩ = x/ω(x) ∈ 1 + 2pℤ_p`, so that `ν_k(ε(σ)) = ⟨ε_cyc(σ)⟩^{k−1}`. Then there is a continuous irreducible representation `ρ_H : G_F → GL₂(L_H)`, for the Λ-adic topology on `L_H`, with the two properties of §6.15:
+
+- `ρ_H` is unramified outside `𝔫p`, and for `𝔩 ∤ 𝔫p` the characteristic polynomial of `ρ_H(Frob_𝔩)` is `X² − c(𝔩, H)X + χε(𝔩)`;
+- for every `𝔮 | p`, `ρ_H|G_{F_𝔮} ≅ [[χεη_𝔮⁻¹, ∗], [0, η_𝔮]]` with `η_𝔮 : G_{F_𝔮} → Λ_Hˣ` unramified and `η_𝔮(Frob_𝔮) = c(𝔮, H)`, that is `η_𝔮(rec(ϖ_𝔮⁻¹)) = c(𝔮, H)`. At a prime `𝔮 | 𝔣_p` the sub-character `χεη_𝔮⁻¹` is ramified, through `χ`.
+
+For odd `p` and `𝔣_p = 1` this is §6.15. It is Dasgupta–Kakde–Ventullo's Theorem 4.1, after Hida and Wiles, which they state for every prime `p` and for the families of their §3.1, whose characters may be ramified above `p`. It is stated here as a target resting on that source and is not derived in this section.
+
+**Checks.**
+
+- At `p = 2`, `u = 5` and `ω` takes values in `{±1}`. For `F = ℚ`, `χ = χ₋₇` and `𝔩 = 3`, `⟨3⟩ = −3`, so `ν_2(χε(3)) = (−1)(−3) = 3 = χ₂₈(3)·3`: the determinant at `Frob_3` of a weight-two form with the even character `χ₋₇ω = χ₂₈`. With `ω` trivial at `p = 2` it would be `χ₋₇(3)·3 = −3`, a weight-two determinant with an odd character, which no weight-two form over `ℚ` has.
+- At a prime `𝔮 | 𝔣_p`, `χ(𝔮) = 0` and `c(𝔮, H) ≡ 1` modulo `𝔪_H` (PadicFamilies §5.15), the coefficient at `𝔮` of `E₁(1, χ_S)`. So `η_𝔮 ≡ 1` and the sub-character reduces to `χ|G_{F_𝔮}`, which is ramified at `𝔮`; with the two characters of the shape exchanged, the unramified quotient would reduce to a ramified character.
+
+(Source: [DKV16](https://annals.math.princeton.edu/wp-content/uploads/annals-v188-n3-p03-s.pdf) Theorem 4.1, pp. 857–858; §3.1, (25)–(27), p. 846, for `u` and `ε` at every prime.)
+
+*Needs:* §6.15; PadicFamilies §5.15; ClassFieldTheory Layers 7, 11 and 12.
+
 ### Examples
 
 At `X₀(11), numerator(10/12)=5` gives the Eisenstein congruence `a_ℓ≡1+ℓ mod 5`. Thus `a₅≡1` and `ω` has order 4 on inertia at 5. The irreducible `ρ_{f,5}` satisfies the ordinary lifting hypotheses; the reducible `1⊕ε₅` has the same residual semisimplification but cannot be the representation of a cuspidal newform. The ordinary 5-stabilization lies in a primitive family; at `k≡2 mod 4` its character is trivial. For `k>2` a form new at 5 with trivial character has `a₅²=5^{k−2}`, so it cannot be ordinary: those ordinary specializations are 5-old. The family’s reducible residual system permits integral traces but does not meet the integral GL₂-valued model hypothesis. At `p=3` the odd quadratic character `χ_{−23}` is trivial on `D₃` because `−23≡1 mod 3`, so the distinguishedness hypothesis fails; no existence of a corresponding ordinary characteristic-zero representation is inferred.
 
 ### Dependencies
 
-§6.3; ClassicalSerreModularity:§I.1; PadicFamilies §§0.11,0.13,0.15,4.1,5.8; PadicHodgeTheory §6.4; LocalGaloisDeformationRings §F.2.7; IntegralHeckeAndGaloisDeterminants Layer 1; AutomorphicGaloisRepresentations §§1.5,3.11–3.14,5.1,6.4; GL2AutomorphicRepresentationsAndTransfer §§R17.4.8–R17.4.11; TauCetiRoadmap.ModularForms. §6.15 also uses PadicFamilies §§5.10–5.13 and ClassFieldTheory Layers 7, 11 and 12.
+§6.3; ClassicalSerreModularity:§I.1; PadicFamilies §§0.11,0.13,0.15,4.1,5.8; PadicHodgeTheory §6.4; LocalGaloisDeformationRings §F.2.7; IntegralHeckeAndGaloisDeterminants Layer 1; AutomorphicGaloisRepresentations §§1.5,3.11–3.14,5.1,6.4; GL2AutomorphicRepresentationsAndTransfer §§R17.4.8–R17.4.11; TauCetiRoadmap.ModularForms. §6.15 also uses PadicFamilies §§5.10–5.13 and ClassFieldTheory Layers 7, 11 and 12. §6.16 also uses PadicFamilies §5.15.
 
 ## Downstream consumers
 
 ClassicalSerreModularity §I.1 owns the Skinner–Wiles route and the two classical ordinary lifting theorems with their exact-level export; SmallRamificationAndAbelianVarietyBaseCases §5.0e owns the terminal ordinary and level-one cases. Consumers of those theorems cite those owners. What this roadmap supplies downstream: GL2ModularityLifting and later lifting roadmaps take the conditional Theorem `B` of §5.3 under Hypothesis `H`, the abelian preparation of §5.1a, Washington's distinct-prime class-group bound of §5.9, the conditional full-scope export of §5.8, which requires component support for every complex-place inducing field, the χ₂-good seed of §5.10 and the solvable descent of §4.6a. PotentialModularityAndCompatibleSystems Layer 6 uses §§1.4–1.5 and 2.9–2.10, Layer 8 uses §2.1, Layer 9 uses the Hilbert Hida specialization of §2.11, and its later layers use the numerical criterion of §4.20 and the level-lowering base change of §6.14. General-weight consumers of §2.1 retain the full quotient character and distinguish ordinarity from smooth ordinarity.
 
-§6.15 states, for odd `p` and a tame character `χ`, the eigenfamily representations that IntegralIwasawaTheoryPartII §4.1 needs for every `p` and `χ`.
+§6.15 states, for odd `p` and a tame character `χ`, the eigenfamily representations that IntegralIwasawaTheoryPartII §4.1 needs for every `p` and `χ`. §6.16 states them for every `p` and `χ`.
 
 ## Scope and ownership
 
@@ -995,7 +1013,7 @@ Use §§0a.1–0a.15 for ordinary projectors and their finite/profinite exactnes
 
 Use §§5.9a–5.10 for integral Hilbert expansions and Λ-adic Hilbert forms. The Chai and Wiles Eisenstein targets and the arbitrary-totally-real Hilbert specialization of determinant `ε⁻²ω` are specified in §2.12; the Deligne–Ribet p-adic L-function and the one-character Hilbert Eisenstein series are imported from the Iwasawa roadmaps named above. The EPW new quotient is specified in §6.3 with its finite, reduced, torsion-free and classical-prime étaleness properties; the existing family representation is supplied, and its new-quotient conductor, coinvariant and integral-model refinements belong here. Superscript `⁺` denotes the adjoint Hecke action on the same module, as in §5.5 of PadicFamilies; it never denotes a norm-factor subspace.
 
-Section 6.15 uses §§5.10–5.13 for the Hilbert Hida families at odd `p` and tame character, their localized cuspidal Hecke algebra at the Eisenstein prime, and its eigenfamilies with their coefficient fields, coefficient orders and congruences.
+Section 6.15 uses §§5.10–5.13 for the Hilbert Hida families at odd `p` and tame character, their localized cuspidal Hecke algebra at the Eisenstein prime, and its eigenfamilies with their coefficient fields, coefficient orders and congruences. Section 6.16 uses §5.15 for the same objects at `p = 2` and for characters ramified above `p`.
 
 ### From AutomorphicGaloisRepresentations
 
