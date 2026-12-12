@@ -107,8 +107,11 @@ leave out; [`goals/README.md`](../../goals/README.md) gives the format. The
 script writes `goals/NAME-items.md`, every unit the roots need, read from the
 READMEs as `gen_umbrella.py` reads them (it imports that module), in the item
 format of a target list but without its marker, so the worker does not take
-work from it. Roots resolve through `roadmap_ids.py`; a root in `Completed/`,
-or a section of one that an item cites, gives items marked done. Its module docstring is the specification.
+work from it, unless the goal sets `assignable = true` and nothing refuses it
+(the goal resolves, its cycles are set aside, its exceptions are stated, and its
+keys and recorded state agree with every other list). Roots resolve through
+`roadmap_ids.py`; a root in `Completed/`, or a section of one that an item
+cites, gives items marked done. Its module docstring is the specification.
 
 Goals read three things the umbrellas do not: a list joined by `or` on a
 `*Needs:*` line is a choice of route, which holds the section and creates no
@@ -116,25 +119,102 @@ need; a reference read as a need that resolves to nothing holds the section,
 among them a section an archived roadmap does not define and a roadmap that
 does not exist (a name with the `TauCetiRoadmap.` prefix, or a CamelCase name
 that the README does not use as a source, right before a sign and a number in
-a statement of dependency, or a name an earlier commit given to the reader had);
+a statement of dependency, or, under `--validate BASE`, a name of a roadmap at
+`BASE`);
 and a layer with sections whose own text states needs is an item for that
 text. Their work is ordered on the stated graph less the edges
 `goals/cycle-exceptions.toml` sets aside, one reviewed list for every goal.
 
+A section has one state and one key across the umbrellas' target lists and
+the goals' items files: what one list records for it (`[x]`, `partial: #17`)
+is carried into the others, and an item's area heading and slug name one
+section in all of them, which has that one key in every list.
+
+Each item of an items file carries `fp:`, its section's fingerprint under
+`fingerprint-rule: 1`: a SHA-256 of the section's own text, its roadmap's
+opening material, its layer's introduction and Dependencies subsection, and the
+signatures of the `Suggested.lean` declarations the section names in code font
+(with the `variable`, `open` and other context commands in scope before them,
+and the fields and constructors of a structure, class or inductive type; not
+proofs).
+Editing one section changes its fingerprint only; editing a roadmap's
+conventions changes all of that roadmap's.
+
 - `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
   resolve, a cycle among a goal's items is not set aside, an exception is not
-  a stated dependency, or an items file or `goals/DIAGNOSTICS.md` is stale;
+  a stated dependency, two lists record different state for a section, a
+  worker key names two sections, an assignable goal is refused, or an items
+  file, `goals/DIAGNOSTICS.md` or the state an umbrella's target list carries from the goals is stale;
   `--fix` writes them; `--stats` prints counts; `--graph FILE` writes the
   stated graph of every roadmap as JSON (units, edges with their places,
   holds, edges set aside, the cycles left, unresolved references);
+  `--changed BASE` lists, for the roadmaps whose files differ from the commit
+  `BASE`, the section ids whose fingerprint changed and which part did, the ids
+  removed, and the ids reassigned to a section of another title (fewer than half
+  the shorter title's words kept in order in the other). It reads `BASE` from the local repository
+  and always exits zero: it is for a reviewer to read.
   `--items FILE` prints the items file of a goal file kept anywhere, such as
   the example in `goals/README.md`, and writes nothing.
 
 [`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
-pull requests that touch them and uploads the graph as an artifact, and
-`sync-main.yml` regenerates the goals' files on `main` with the umbrellas. A
-goal of two sections takes about two seconds; `stated_graph`, the dependencies
-of every unit of the checkout, about forty-five.
+pull requests that touch them and uploads the graph as an artifact; on every
+pull request that touches a roadmap it runs `--validate BASE`, which fails on a
+goal the change makes invalid but not on items files it leaves stale, and puts
+`--changed BASE` in the job summary. `sync-main.yml` regenerates the goals'
+files on `main` with the umbrellas. The
+check reads the umbrellas too, about twenty seconds with `GRH`; `stated_graph`, the dependencies
+of every unit of the checkout, about fifty.
+
+## `check_sections.py`
+
+Checks that roadmap READMEs, whether or not a goal contains them, state their
+dependencies in a form goals can be computed from. It reads them with
+`gen_goals.py`'s reader and prints one line per finding, starting with its
+kind:
+
+- `CYCLE: A -> B -> A (path:line; ...)`: sections mutually reachable through
+  stated needs, one shortest cycle per group, with the README line of each
+  edge (the edges `goals/cycle-exceptions.toml` sets aside are not followed);
+- `UNRESOLVED: path:line: <reference>: <why>`: a reference on a `*Needs:*` or
+  `*Prerequisites:*` line, or in Dependencies text, that names no unit;
+- `HELD: path:line: <unit>: <reason>`: a route choice (`A or B` on a `*Needs:*`
+  line), or Dependencies text that names the layer's sections in more than one
+  place;
+- `NO-NEEDS: path:line: <unit>`: a section with no `*Needs:*` or
+  `*Prerequisites:*` line (`*Needs:* none.` counts as one) and no sentence of
+  its layer's Dependencies subsection about it, or a layer without sections
+  that has neither such a line nor a Dependencies subsection;
+- `UNSECTIONED: path:line: <layer>: N characters`: a layer without sections
+  longer than `--layer-limit` (8000 by default), which cannot be cited or
+  scheduled in parts.
+
+CYCLE, UNRESOLVED and HELD are errors and exit 1; NO-NEEDS and UNSECTIONED are
+warnings unless `--strict`. A last line counts the findings by kind.
+
+Before opening a pull request, check the roadmaps it changes, each named by an
+id, a directory name or a path:
+
+    python3 .github/scripts/check_sections.py --roadmap NAME [--roadmap NAME ...]
+    python3 .github/scripts/check_sections.py --all     # every roadmap, about fifty seconds
+
+`--base REV` compares the working tree with the commit `REV` and prints only
+what is new in the READMEs whose text differs: a cycle group with a unit in
+one of them whose units were not all in one group at `REV`, and any other
+finding that `REV` did not have for the same unit and reference or reason,
+line numbers aside. When a changed README loses a unit id that `REV` has (a
+section removed or renumbered), the READMEs that cite its roadmap are read
+too, and their references to the lost id are new, each line ending with the
+README that removed it. A README the change deletes loses all its ids, and
+its roadmap's name is still read where it is cited; one moved to `Completed/`
+(where the archived roadmap has its id) loses only the ids the archived README
+lacks. A README that `REV` does not have is held to everything:
+all its findings are new, and its warnings are errors. With `--roadmap NAME`,
+`--base` compares only the named roadmaps' READMEs: an unchanged one reports
+nothing new, and no other README is read for a lost id. The `sections` job of
+[`goals.yml`](../workflows/goals.yml) runs `--base HEAD^1` on GitHub's merge of
+each pull request that touches a roadmap, fails on a new error, and writes the
+findings to the job summary; it reads only the changed roadmaps and what they
+need, usually a few seconds.
 
 ## `gen_umbrella.py`
 
@@ -231,7 +311,9 @@ Both files are generated from the roadmaps' READMEs:
   layer, with the slug
   `<Roadmap>.<id>` or `<Roadmap>.Layer<k>` (an id may go on with `:word` parts,
   `AI.0:integral.1`, whose colon the slug writes `-`), its `needs:`, and the roadmaps of
-  the goal that need it directly (`serves:`). `needs:` lists every stated
+  the goal that need it directly (`serves:`), and its section fingerprint
+  (`fp:`, under the rule the file's `fingerprint-rule` line names, the same as
+  in a goal's items file). `needs:` lists every stated
   dependency that survives cycle breaking. The slug comes from the item's own
   README alone: the id its heading starts with (other ids of the heading, such
   as `(A1.1)`, are aliases that citations resolve through, shown in brackets in
