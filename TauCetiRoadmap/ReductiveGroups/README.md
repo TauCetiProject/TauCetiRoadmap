@@ -2356,7 +2356,7 @@ targets remain.
   `TauCeti.multiplicativeTypeCommHopfAlgProperty.existsUnique_geometricCharacterMap_eq` assumes
   `k` perfect.
 (*Cartier duality* proper is the duality of **finite locally free** commutative group schemes,
-a related but distinct statement owned by ModularCurves §0B.)
+a related but distinct statement owned by ModularCurves §0.2.)
 
 *Needs:* the pinned diagonalizable
 and multiplicative-type theory and finite Galois descent (supplier contracts); Layer 0's
@@ -5620,7 +5620,7 @@ groups. Here `π₁` is EtaleCohomologyFoundations F.0.2's étale fundamental gr
 comparison extends the equivalence that roadmap proposes as *VanishingCycles.lisseMonodromyEquiv*
 from finite to finitely generated fibres for sheaves trivialized by a finite étale cover. This
 theory supplies the centre of multiplicative type, the scheme of maximal tori, the étale-local
-splitting and the descended character and cocharacter sheaves of §§9D.4–9D.5.
+splitting and the descended character and cocharacter sheaves of §9D.5.
 
 *Needs:* §9D.1; §4.2's classification by Galois modules; EtaleCohomologyFoundations F.0.1
 for étale module sheaves and their stalks; and EtaleCohomologyFoundations §F.0.2 for the étale
@@ -5664,21 +5664,15 @@ those fibers are semisimple. Transport the native relative reductivity predicate
 that comparison. Consume its isomorphism invariance and arbitrary base change at their
 full commutative-ring generality. Define the semisimple fibre predicate and prove its
 isomorphism and base-change invariance; prove products and fpqc descent for both
-predicates with the actual comparison maps. Construct the relative center and derived subgroup, prove
-the derived subgroup semisimple and the center of multiplicative type, identify their
+predicates with the actual comparison maps. Construct the relative center and derived subgroup
+of a reductive `S`-group `G` as fppf subgroup sheaves (the centralizer of `G` and the
+sheafification of `S′ ↦ [G(S′), G(S′)]`), and identify their
 pullbacks along every base map `S′ → S` with the center and derived subgroup of `G_(S′)`,
-compatibly with their inclusion and quotient maps, and state
-smoothness only where it holds; for example the center of SL_p need not be smooth in
-characteristic p. Construct central isogenies and the simply-connected and adjoint
-semisimple forms, their kernels and their base-change compatibilities.
+compatibly with their inclusion and quotient maps.
 
-(Conrad, Reductive Group Schemes, Definition 3.1.1, p. 81, for the fibrewise definition;
-Theorem 3.3.4, p. 98, for the centre of multiplicative type and the reductive quotient;
-Theorem 5.3.1, pp. 160–161, for the derived group; Theorems 3.2.6 and 5.2.11, pp. 94–95 and
-157–158, for the schemes of maximal tori and of Borels;
-Theorems 6.1.16–6.1.17, pp. 196–197, for the relative isogeny and isomorphism theorems.)
+(Conrad, Reductive Group Schemes, Definition 3.1.1, p. 81, for the fibrewise definition.)
 
-*Needs:* §9D.1 for the centre of multiplicative type; Layer 0's dictionaries and
+*Needs:* Layer 0's dictionaries and
 base change; Layers 3 and 4 for the field-level comparisons; Layers 5–7 for the geometric
 radicals and the reductivity predicate over fields; SchemeAndStackFoundations §1.1 for descent;
 ModularCurves §0.5.
@@ -5706,7 +5700,20 @@ not imply these relative theorems. Use Layer 0's actual affine/Hopf dictionaries
 independent Layer 9 split integral models. This relative extension is not a prerequisite
 of Layer 9.
 
-*Needs:* §§9D.2–9D.4; Layer 0's dictionaries; Layers 3 and 4 for the field-level subgroup,
+Prove the derived subgroup semisimple and the center of multiplicative type, and state
+smoothness only where it holds; for example the center of SL_p need not be smooth in
+characteristic p. Construct central isogenies and the simply-connected and adjoint
+semisimple forms, their kernels and their base-change compatibilities.
+
+(Conrad, Reductive Group Schemes, Theorem 3.3.4, p. 98, for the centre of multiplicative type
+and the reductive quotient; Theorem 5.3.1, pp. 160–161, for the derived group; Theorems 3.2.6
+and 5.2.11, pp. 94–95 and 157–158, for the schemes of maximal tori and of Borels;
+Theorems 6.1.16–6.1.17, pp. 196–197, for the relative isogeny and isomorphism theorems.)
+
+*Needs:* §9D.1 for the centre of multiplicative type; §9D.2 for the étale-local splitting of
+groups of multiplicative type; §9D.3 for the isomorphism and existence theorems behind the
+simply connected and adjoint forms; §9D.4's predicates and its centre and derived subgroup;
+Layer 0's dictionaries; Layers 3 and 4 for the field-level subgroup,
 quotient and multiplicative-type comparisons; Layers 5–7 for root-datum extraction on the fibres;
 §§9B and 9B.0–9B.4 for the split integral models; SchemeAndStackFoundations §§1.13–1.16 and
 ModularCurves §0.5 for the fppf sheaf coequalizers and effective affine descent.
@@ -5748,7 +5755,7 @@ For each fixed split reductive model G₀ over S, construct its automorphism she
 inner/outer and pinned-automorphism interfaces, and the actual `Isom(G₀,G)` torsor.
 Prove the equivalence between étale forms of G₀ and torsors under this automorphism sheaf
 by effective affine descent, with inverse functors and the resulting nonabelian H¹
-classification. Use SchemeAndStackFoundations §1.1 and §§1.13–1.16 and ModularCurves §0E
+classification. Use SchemeAndStackFoundations §1.1 and §§1.13–1.16 and ModularCurves §0.5
 for the sheaf, torsor, twisting and effective affine descent operations; prove their
 compatibility with the specified group automorphism and Isom sheaves here. This classifies forms with that specified split type; it asserts
 no chosen global splitting or Borel on every base. Include a nonsplit real torus and
