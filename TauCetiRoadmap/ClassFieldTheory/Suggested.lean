@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.NumberTheory.ClassFieldTheory.ClassFields.RayClassField
 import TauCeti.NumberTheory.ClassFieldTheory.Global.AdmissibleModulus.Basic
 import TauCeti.NumberTheory.ClassFieldTheory.Local.ArtinMap
@@ -54,9 +53,11 @@ The open headline theorems stated below are:
 
 * the cyclotomic normalization at a unit for every finite `ℚ_p`-algebra structure, the form that
   `LocalGaloisGroups` consumes, and finite and absolute unit-filtration reciprocity (Layer 7);
-* the principal ideal theorem in the Hilbert class field, and the global conductor–discriminant
+* the principal ideal theorem in the Hilbert class field; the global conductor–discriminant
   formula, with the discriminant the product and the conductor the lcm of the conductors of the
-  characters (Layer 13).
+  characters; and the conjugation of the Hilbert class field: every automorphism of a number field
+  extends to its Hilbert class field, and the Artin isomorphism carries the action on classes to
+  conjugation (Layer 13).
 
 It also states the structured form of Tau Ceti's local correspondence in characteristic zero: the
 norm-subgroup Galois insertion and its closure operator, the maximal abelian sublayer (Layer 8).
@@ -109,7 +110,7 @@ theorem normResidue_map_unitFiltration
     (unitFiltration K n).map
         ((normResidue K L).toMonoidHom.comp (QuotientGroup.mk' (normGroup K L))) =
       (LocalFieldsRamification.upperRamificationGroup K L
-          ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩).map Abelianization.of :=
+          ⟨n, Nat.cast_mem_ramificationIndexDomain n⟩).map Group.Abelianization.of :=
   sorry
 
 /-- **The absolute upper ramification group of a local field.** For real `v ≥ -1`, an
@@ -210,6 +211,30 @@ theorem abelianConductor_eq_lcm
         w ∈ (abelianConductor K L).infinitePart ↔
           ∃ ψ : (L ≃ₐ[K] L) →* ℂˣ,
             w ∈ (abelianConductor K (IntermediateField.fixedField ψ.ker)).infinitePart :=
+  sorry
+
+/-- **Conjugation of the Hilbert class field** (Sharifi, *Iwasawa Theory*, Proposition 1.3.2):
+for an automorphism `σ` of `K` and any automorphism `τ` of the Hilbert class field of `K`
+restricting to `σ`, the Artin isomorphism carries `σ` on classes to conjugation by `τ`. The case
+of interest is `σ ∈ Gal(K/F)` for a Galois extension `K/F`. -/
+theorem hilbertClassArtinEquiv_conj {K : Type} [Field K] [NumberField K] (σ : K ≃+* K)
+    (τ : hilbertClassField K ≃+* hilbertClassField K)
+    (hτ : ∀ x : K, τ (algebraMap K (hilbertClassField K) x) =
+      algebraMap K (hilbertClassField K) (σ x))
+    (c : ClassGroup (𝓞 K)) :
+    (hilbertClassArtinEquiv K
+        (ClassGroup.mulEquiv (RingOfIntegers.mapRingEquiv σ) c)).toRingEquiv =
+      τ.symm.trans ((hilbertClassArtinEquiv K c).toRingEquiv.trans τ) := by
+  sorry
+
+/-- Every automorphism of a number field `K` extends to the Hilbert class field of `K`; for `K/F`
+Galois this says that the Hilbert class field is Galois over `F` (Sharifi, *Iwasawa Theory*,
+Proposition 1.3.1). The extension is unique only up to the Galois group over `K`. -/
+theorem exists_ringEquiv_hilbertClassField_extends {K : Type} [Field K] [NumberField K]
+    (σ : K ≃+* K) :
+    ∃ τ : hilbertClassField K ≃+* hilbertClassField K,
+      ∀ x : K, τ (algebraMap K (hilbertClassField K) x) =
+        algebraMap K (hilbertClassField K) (σ x) := by
   sorry
 
 end TauCetiRoadmap.ClassFieldTheory

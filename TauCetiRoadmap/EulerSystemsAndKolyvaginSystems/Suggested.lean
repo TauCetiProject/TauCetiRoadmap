@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
-import TauCeti.Topology.Algebra.Group.Generation
+import TauCeti.Topology.Algebra.Group.Generation.Basic
 
 /-!
 # Euler systems, Kolyvagin systems and higher-rank descent: target signatures
