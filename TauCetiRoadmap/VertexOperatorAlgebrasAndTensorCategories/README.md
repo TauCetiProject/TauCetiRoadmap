@@ -253,6 +253,57 @@ QSeriesPartitionsAndMockModularForms §§1.4 and 3.5; ThetaSeries §§2.4 and
 finite tensor-product dimension laws. The generic q-series, shell and
 PBW theorems retain their owners; this item identifies actual VOA pieces.
 
+0.3e Compare the maintained explicit Moonshine extension with the canonical
+VA/VOA dictionary of0.2a. Fix the actual Vnat plus/twisted-plus carrier,
+vacNat, Tnat, omegaNat and the genuine block field Ynat(wbarL).
+Use the same Leech-lattice fixed-point and twisted-plus spaces as the
+source construction; the ordinary lattice carrier of0.3c alone does not
+identify this direct-sum extension. Supply their exact linear maps,
+involution eigenspaces, mode actions and grading comparisons on the
+chosen canonical carriers. Preserve the genuine adjoint block and its
+nonzero lowest-weight vacuum pairing; a square-zero replacement is not
+a comparison of these fields.
+
+Transport a selected witness of TopPairs.lean's actual moonshine theorem
+through0.2a, preserving EVERY state/mode, vacuum, translation, conformal
+state and actual weight pieces. Identify the selected constructed witness's
+grading with gradingNat before transporting submodules and dimensions;
+the final existential signature alone does not identify those submodules.
+Prove c=24, the zero weight-one piece,
+weight-two dimension196884, and the source's all-index identity
+`(dim V_n:ℂ)=coeff_n JShift` for every natural n. Match the exact simplicity
+predicate and ideal correspondence before transporting IsSimple. The
+source's topPairs_one discharges the explicit triality TopPairs premise
+of MainTopPairs; an earlier reconstruction theorem still requiring
+twisted-twisted locality and spanning is not this final producer.
+Canonical carrier/field/grading maps remain actual construction targets.
+
+Keep the series normalization explicit: JShift is the unprefactored
+ordinary graded-dimension series qJ, where J=j−744. The source defines
+JShift=jShift−744X and jShift=E4Series³·deltaOverQUnit⁻¹, where the
+formal unit deltaOverQUnit has constant coefficient1 and its underlying
+series satisfies X·deltaOverQ=deltaSeries. Preserve these
+scalar-series and unit comparisons. To compare the same vacuum trace
+with the actual normalized function j−744, consume5.1's complete HasSum
+and analytic evaluator and independently supply the formal-to-actual
+identification of this scalar series. Retain exp(-2πi cτ/24) with c=24
+and nonzero q, and prove the resulting function equality. A formal all-index identity alone
+is not an analytic sum or the arbitrary-insertion trace theorem.
+The source object is an example with the source CFT-type hypotheses;
+it does not restrict the general VA/VOA scope above. Its automorphism
+comparison with the Monster, module classification and genus-one or
+geometric consequences remain distinct endpoints.
+
+*Needs:*0.2a,0.3c and the exact fixed-point/twisted-carrier and genuine
+block-field comparisons specified here;5.1 only for the analytic trace
+consumer. Source: maintained pin72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1,
+TopPairs.lean's moonshine/topPairs_one with MainTopPairs and TopPairsCore;
+VnatCarrier/Fields/Axioms for the actual structures, and maintained
+JFunction.lean140,158 with Character.lean59,63 for the exact series.
+The maintained MoonshineModule file is a pointer, not a theorem supplier.
+Direct source statements/bodies supply provenance; canonical transport
+and full native qualification remain separate implementation obligations.
+
 ## Layer 1: modules, categories and contragredients
 
 **Needs:** Native weak actions/morphisms/restrictions/quotients use the formal VA
