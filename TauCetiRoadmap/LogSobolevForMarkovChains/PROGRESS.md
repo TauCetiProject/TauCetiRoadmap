@@ -1,0 +1,14 @@
+# Progress log: LogSobolevForMarkovChains
+
+An append-only record of what landed on the LogSobolevForMarkovChains roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"fbc873752e3119a65b3f281a2464d3e43965ed04","prs":[54586],"roadmap":"LogSobolevForMarkovChains","to_sha":"938c60721c6ee6634b29adb1984d9e623ac4fb29"}-->
+## LogSobolevForMarkovChains: 2026-12-06 to 2026-12-06 (`fbc8737` to `938c607`)
+
+The first result for this roadmap is tensorization of the logarithmic Sobolev inequality, stated as inequalities rather than through a constant (TauCeti#54586). The [coordinate kernel](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Product/LogSobolev.html#ProbabilityTheory.Kernel.coordinateKernel) on a product space updates coordinate `i` by its own kernel at rate `w i`. [Under the product law](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Product/LogSobolev.html#ProbabilityTheory.Kernel.forall_mul_entropy_sq_le_dirichletForm_coordinateKernel_iff), the product chain satisfies `a · Ent(f²) ≤ E(f)` for every `f` exactly when each factor, with its rate scaled by `w i`, satisfies the same inequality. The forward half also stands alone as [a lemma](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Product/LogSobolev.html#ProbabilityTheory.Kernel.mul_entropy_sq_le_dirichletForm_coordinateKernel): a common lower bound for the factors is a lower bound for the product.
+
+The supporting work shows that the [Dirichlet form of the coordinate kernel splits](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Product/LogSobolev.html#ProbabilityTheory.Kernel.dirichletForm_coordinateKernel) as a weighted sum of averaged coordinate forms, and that for a function of one coordinate it [reduces to that factor's form times its rate](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/Product/LogSobolev.html#ProbabilityTheory.Kernel.dirichletForm_coordinateKernel_comp_eval). It also proves that the [Dirichlet form is linear in finite nonnegative combinations of kernels](https://taucetiproject.org/docs/TauCeti/Probability/MarkovChain/DirichletForm.html#ProbabilityTheory.Kernel.dirichletForm_of_apply_eq_sum_smul), that the coordinate kernel is Markov when the weights sum to one, and that [entropy is invariant under measure-preserving maps](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Integral/Entropy/Basic.html#MeasureTheory.MeasurePreserving.entropy_comp).
+
+Tensorization is not yet stated through the logarithmic Sobolev constant itself. That version, `α = min_i w_i α_i` when no factor law is a point mass, has not landed, and neither has the matching statement for the spectral gap or the cube example. Nothing has landed yet for the two-point constant, the redrawing chain or Gross's theorem.
