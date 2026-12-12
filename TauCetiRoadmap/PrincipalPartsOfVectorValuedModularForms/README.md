@@ -101,6 +101,32 @@ Laurent coefficients and finite-dimensional coordinate spaces.
 part is zero. `P_λ(0)=0`. A zero coefficient at n=0 must not be dropped from the
 map's convention. Explicit gauge shifts must preserve the actual function.
 
+
+**既有解析供應與實際係數接合。** TauCeti main
+`1bfa714619a14c26388c4b015dc9b5aa33a54288` 的
+`TauCeti/NumberTheory/ModularForms/QExpansion/Growth.lean` 已有
+`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_isBigO_exp`：
+正週期 h、`f ∘ ofComplex` 的 h-periodicity、在 `atImInfty` 最終
+holomorphic，以及同一濾子的全域 exponential Big-O，推出
+`MeromorphicAt (cuspFunction h f) 0`。先將實際 gauged component 的
+水平 strip 增長界，藉週期性移到一個基本 strip，再取得所需的全域
+Big-O；不能直接把未接合的 strip 假設餵給此定理。
+
+同目錄 `Laurent.lean` 的 `hasSum_laurentQExpansion` 在正週期、
+上述 periodicity 與 cusp meromorphy 下，給出足夠高的上半平面上
+完整雙向 Laurent 級數收斂到同一實際函數。其
+`laurentQExpansion_eq_laurentQExpansion_iff` 給完整 Laurent 級數
+相等當且僅當實際函數在 `atImInfty` 最終相等；延伸到整個 ℍ
+還須 holomorphic identity-theorem adapter。這不是有限前綴相等
+定理，也不取代後面的 index／有限維與重建 targets。
+
+因此 generic growth→meromorphy 與完整 Laurent convergence 已有
+供應；本層負責實際 weak carrier 的 gauge holomorphy／periodicity、
+strip→global bound、係數 linearity／shift、以及實際函數的 transport。
+候選 native PR #57336 的私有 gauge lemmas 不當作已可匯入的公開
+API；須由原 owner 匯出適當接口，或以 main 的公開供應完成接合。
+此處為 main source 核對，不宣稱新編譯或候選 native PR 已驗證。
+
 ### 1.2 Actual full-rank columns: four explicit existence targets
 
 Prove existence of η and actual weakly holomorphic columns Φ with
@@ -227,6 +253,55 @@ before identifying P_c, L_c and M_c. These linear-algebra, logarithmic-sum,
 local analytic and loop adapters, together with §1.2d's retained diagonal-T
 normalization, remain proof obligations. This route imposes no unit-circle,
 finite-image, irreducibility, rank-three or nonresonance restriction.
+
+
+**半單分支的直接無 log 論證。** 上述引用路線的 generic (2.6)
+仍有未讀的外部入口；本半單 target 另有下列直接路線，不依賴
+generic logarithmic-sum 定理。先從 §1.2a 的實際 Fuchsian 系統
+取得每個固定 lift、每個有界閉角度區間上的一致 moderate growth。
+若 `B(u)=R/u+B₀(u)`，縮小圓盤使 `‖uB(u)‖≤M`，固定半徑的
+緊 arc 給一致初值界；以反向 radial ODE／Gronwall 得
+`‖f(r,θ)‖≤C(r₀/r)^M`。這個 ODE、arc compactness 與 uniform
+bound 接合仍須 native 證明；不把逐射線估計當作一致 sector 估計。
+Bolibrukh 導論 printed p.2 的 Fuchsian→regular-singular 是來源
+斷言，該頁未給此完整證明；上述直接 argument 明列其所需輸入。
+
+對 Log-positive deck operation δ 的 eigenfunction `δ*f=ξf`，
+選 `exp(2πiλ)=ξ` 且 `0≤Re λ<1`。`g=exp(−λ Log u)f`
+下降為 single-valued holomorphic 函數；λ 可為複數，不加 `|ξ|=1`。
+在長 2π 的閉角度區間取有限 sector cover；
+`|exp(−λ Log u)|=r^(−Re λ) exp(Im λ·θ)` 與一致冪次界給
+某個整數 K 的全穿孔圓盤 bound `‖u^K g‖≤C`。可去奇點與
+Taylor 展開遂給 g 的收斂 Laurent 展開及有限負支撐，因而無 log。
+K 是從實際增長取得的界，不是任意指定的 residue／exponent lift。
+
+同一 ξ 使用同一 λ。在有限維 eigenspace 以 `ord₀(g)` 分層；
+有限基底給下界、解析唯一性給交集零，故 valuation flag 只有有限
+跳躍。提升各層 quotient basis 得 adapted eigenbasis，允許重複
+特徵值及 resonance。令各欄階數為 n_j，得到
+`T_i=U(u)u^L`，`L=diag(n_j+λ_j)`，U 在中心 holomorphic。
+各欄 leading vector 非零尚不足以保證 U(0) 可逆。Fuchsian 方程
+給 `R U(0)=U(0)L`；若 kernel 非零，可取其 L-eigenvector。
+由 λ 的半開 Re strip，相同 n_j+λ_j 只來自同一 ξ、λ 與 n；
+adapted quotient 的 leading-coefficient injection 與 kernel 矛盾。
+故 U(0) 可逆，縮小圓盤後 U⁻¹ holomorphic，完成所需 local frame。
+一般 regular-singular 系統不能跳過這個 Fuchsian 步驟。
+
+native 解析接合可消費 §1.1 的既有 main 供應。選 Y>0，使
+`s=exp(−2πY)<ε`，用 `Log u=2πi(τ+iY)` 將 ℍ 映到局部 cover；
+gauged eigenfunction 成為週期一的 holomorphic 函數，且
+`u=s*q`。必須證明 cover／deck、periodicity、uniform growth 到
+`atImInfty` Big-O，以及 `cuspFunction` 與下降函數 `g(s*q)` 的
+同一物件識別；非零座標伸縮把 main 的 q=0 meromorphy／Laurent
+結果移回 u=0。不能要求這個 generic local solution 具備完整
+modular covariance，或用形式級數代替實際函數。
+
+最後以 `T_i=T C_i` 取得原 inverse frame；based loops、inverse-deck
+方向與 §1.2d 的固定 T basis 正規化仍是獨立 adapters。此路線不
+縮小原任意 rank、一般 complex diagonal-T 範圍；nonsemisimple
+分支與其 generic log 定理維持另外的 targets。以上是明列輸入的
+人類證明路線，native adapters 仍未證，亦不供應 global RH、
+index、duality 或最後的分類完備性定理。
 
 ### 1.2c Modular pullback, exact pole clearing, cusp factorization
 
