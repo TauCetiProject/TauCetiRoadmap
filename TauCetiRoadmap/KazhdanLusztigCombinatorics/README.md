@@ -117,6 +117,69 @@ Sources: Theorem 5.1.4, Proposition 5.1.5 and Theorem 5.1.7, pp. 133–136.
 Native: `Polynomial.reflect`, `intervalConvolution`, `PConditions`,
 `exists_unique_P`, `P_constant`.
 
+### 1.4 Inverse KL polynomials on the same finite Bruhat intervals
+
+On the actual native Bruhat order, view §1.3's family P as an element
+of the locally finite incidence algebra over Z[q], with diagonal one
+and zero off comparable pairs. Put `B=P−δ`. For every u≤v, prove
+`B^{*m}(u,v)=0` whenever `m>d(u,v)`: each nonzero term follows
+m strict steps and length increases at each step. Construct
+`J(u,v)=Σ_(m=0)^d(u,v)(−1)^m B^{*m}(u,v)` and prove both
+`P*J=δ` and `J*P=δ` by finite telescoping on each interval.
+The group W may be infinite; B is locally nilpotent on each interval,
+not asserted globally nilpotent. No infinite analytic sum is involved.
+
+Let `ε(u,v)=(−1)^d(u,v)` for comparable pairs, and set
+`Q_(u,v)=ε(u,v)J(u,v)`. Give Q diagonal one and zero outside
+Bruhat order. Prove uniqueness from the two polynomial identities
+
+`Σ_(u≤x≤v)(−1)^d(u,x)P_(u,x)Q_(x,v)=δ_(u,v)`,
+
+`Σ_(u≤x≤v)Q_(u,x)(−1)^d(x,v)P_(x,v)=δ_(u,v)`.
+
+These use the multiplicative sign `ε(u,x)ε(x,v)=ε(u,v)` and
+its coefficientwise automorphism of the same incidence algebra;
+fix this sign convention before identifying the inverse KL family.
+Derive both endpoint recursions by separating the diagonal term,
+and prove their consistency through these inverse laws.
+
+For u<v, prove the strict-chain formula
+
+`Q_(u,v)=Σ_(u=a₀<⋯<a_m=v)(−1)^(d(u,v)+m)∏_(j=1)^m P_(a_(j−1),a_j)`.
+
+The strict-chain length m counts edges. Do not insert repeated vertices
+or include diagonal factors from B; finite chains are in the actual
+interval of §1.1. This is a different construction from §3.1's nested
+R-polynomial truncation and §2.3's increasing-reflection-path formula.
+
+Specialize q=0 in the inverse identities. Since §1.3 gives P(0)=ζ
+and §1.2 gives the Eulerian Bruhat Möbius function μ(u,v)=ε(u,v),
+prove J(0)=μ and `Q_(u,v)(0)=1` on every comparable pair.
+For each strict chain, §1.3's edge bounds give
+`2 deg(∏P_edges)≤d(u,v)−m<d(u,v)` when the product is nonzero.
+Express this coefficientwise to handle zero products and cancellation:
+all coefficients of Q with `2i≥d(u,v)` vanish for u<v.
+Covers have Q=1; all comparable pairs in S₃ have Q=1 because
+P=ζ there. These checks do not establish general coefficient positivity.
+
+**Acceptance:** construct the same-carrier incidence inverse and both
+convolution laws, derive the finite strict-chain formula, and prove the
+constant coefficient and strict coefficient-support bound. No finite-W
+longest-element duality, affine inversion formula, general positivity,
+cells, representation-theoretic statement or arbitrary combinatorial
+invariance is included in this target.
+
+*Needs:* §§1.1–1.3; Mathlib's generic locally finite incidence algebra
+and Möbius inversion; finite strict chains and integer polynomials.
+The inverse family consumes the existing P/Eulerian constructions and
+introduces no reverse dependency. Source: Björner–Brenti §5.1 for
+P's characterization and §§2.7/5.1 for the existing Eulerian/P inputs;
+the finite incidence/strict-chain inversion above is the explicit
+algebraic derivation to formalize here. No uninspected affine inversion
+paper or numbered inverse-KL theorem is credited with this derivation.
+Suggested.lean remains unchanged; the added native definitions and
+proofs are unimplemented and UNRUN.
+
 ## Layer 2: positive R enumerators
 
 ### 2.1 The tilde-R normalization
