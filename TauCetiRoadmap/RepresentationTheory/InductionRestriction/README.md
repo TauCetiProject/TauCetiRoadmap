@@ -764,6 +764,7 @@ API:
   (equivariance). *Check:* over `ℂ`, the
   two-dimensional simple representation of `S₃` restricts to `A₃` as `λ ⊕ λ²`; a transposition
   swaps the two components, so `T = A₃` and `G ⧸ T` has two elements.
+  *In Tau Ceti:* `Representation.conjSubrepHom`, `Representation.isotypicComponentsMulAction`, `Representation.conjSubmoduleHom_isotypicComponent`, `Representation.isPretransitive_isotypicComponents`, `Representation.stabilizer_conjSubrepIsotypicComponent_one`, `Representation.isotypicComponentsEquivQuotientInertia_smul`.
 
 *Route.* Tau Ceti proves over every field that the isotypic components of `Res_N W` form one orbit
 under `G` (`TauCeti.Representation.exists_isAtom_forall_nonempty_linearEquiv_conjSubrep`), that
@@ -1581,6 +1582,11 @@ consume the following.
   `Representation.mem_inertia_fdRepOf_toRepresentation_iff`,
   `Representation.conjSubrepIsotypicComponent_eq_iff`,
   `Representation.isotypicComponentsEquivQuotientInertia_conjSubrepIsotypicComponent`,
+  `Representation.conjSubrepHom`, `Representation.isotypicComponentsMulAction`,
+  `Representation.conjSubmoduleHom_isotypicComponent`,
+  `Representation.isPretransitive_isotypicComponents`,
+  `Representation.stabilizer_conjSubrepIsotypicComponent_one`,
+  `Representation.isotypicComponentsEquivQuotientInertia_smul`,
   `Representation.exists_forall_finrank_linearMap_eq` and
   `TauCeti.Representation.isSemisimpleRepresentation_comp_subtype` (every field);
   `Subgroup.resFDRep`; `FDRep.clifford_restrict_iso` (algebraically closed),
