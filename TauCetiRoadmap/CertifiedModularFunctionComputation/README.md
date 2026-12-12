@@ -36,11 +36,13 @@ by this §1.1, consuming CertifiedFourierApproximation §1.1. The
 height-1/2, empty-retained-part route of
 PrincipalPartsOfVectorValuedModularForms §2.1d uses the corresponding
 fixed-height origin identity and an all-integer-weight S-law bound.
-Sections1.1–1.3 here allow general y₀ and retained coefficients, with k≥0;
+Sections 1.1–1.3 here allow general y₀ and retained coefficients, with k≥0;
 neither whole vanishing statement is asserted to follow from the other.
-The shared extraction is one generic adapter with its fixed-height
-specialization; no reverse dependency from that direct S-law theorem to
-this roadmap's retained-part contraction is introduced.
+PrincipalPartsOfVectorValuedModularForms §2.1d proves the same period
+translation for its own fixed-height use and does not depend on this
+section. Each route applies CertifiedFourierApproximation §1.1 to its
+actual periodic gauge; neither direct S-law vanishing nor retained-part
+contraction is inferred from the other.
 
 *Needs:* CertifiedFourierApproximation §1.1; compactness and continuity; the stated shifted-expansion supplier.
 
@@ -579,34 +581,36 @@ not another infinite-product or general Taylor-specialization construction.
 #### Native Laurent convergence and the actual-function side
 
 For the actual gauged function `f(τ)=exp(−2πiλτ)F(τ)`, separately
-prove period1 for `f ∘ UpperHalfPlane.ofComplex` and meromorphy of
-`UpperHalfPlane.cuspFunction 1 f` at0. The implemented
+prove period 1 for `f ∘ UpperHalfPlane.ofComplex` and meromorphy of
+`UpperHalfPlane.cuspFunction 1 f` at 0. The declaration
 `TauCeti.UpperHalfPlane.hasSum_laurentQExpansion` in
 `TauCeti/NumberTheory/ModularForms/QExpansion/Laurent.lean` then supplies
 an eventual-atImInfty **complete ℤ-indexed HasSum to that same f**.
 This is the actual-side expansion provider, not a new infinite-product
 construction, a fixed chosen-height bound or a formal candidate's realization.
-If meromorphy is obtained from growth, consume the implemented
-`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_isBigO_exp` with
+If meromorphy is obtained from growth, consume
+`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_isBigO_exp` in
+`TauCeti/NumberTheory/ModularForms/QExpansion/Growth.lean`, with
 its actual periodicity, eventual holomorphy and exponential-growth hypotheses.
 Transport from the chosen native weak-form carrier to this scalar gauge
 remains an explicit adapter; the formal prefix identities do not supply it.
 
 For an actual pole cutoff N∈ℕ with cusp order≥−N, put `H=q^N f`.
-`TauCeti.UpperHalfPlane.analyticAt_cuspFunction_qParam_pow_mul` makes
-its cusp function analytic. The implemented
-`TauCeti.UpperHalfPlane.laurentQExpansion_coeff_natCast_sub` identifies
+`TauCeti.UpperHalfPlane.analyticAt_cuspFunction_qParam_pow_mul` in the
+same `QExpansion/Laurent.lean` makes its cusp function analytic.
+`TauCeti.UpperHalfPlane.laurentQExpansion_coeff_natCast_sub`, also in
+that file, identifies
 `a_n=coeff_(n−N)(laurentQExpansion 1 f)` with `coeff_n(qExpansion 1 H)`.
-Use the existing Laurent vanishing below−N, injective `n↦n−N`
+Use the existing Laurent vanishing below −N, injective `n↦n−N`
 reindexing of complete sums and nonzero-q multiplication to obtain the
 ordinary HasSum `Σ_n a_n q^n=H` sufficiently high. In particular n=N
-retains gauge index0, and n<N retain the negative gauge indices.
+retains gauge index 0, and n<N retain the negative gauge indices.
 General positive lower cutoffs keep their separate vanishing/reindexing
 conditions from the preceding block; this pole-clearing branch does not
 replace them. The analytic Taylor-series supplier can provide smaller
 cusp-disk convergence domains; radius and height witnesses are part of the analytic comparison.
 
-The implemented raw-function
+The raw-function declaration
 `TauCeti.UpperHalfPlane.qExpansion_coeff_unique` in
 `TauCeti/NumberTheory/ModularForms/QExpansion/Basic.lean` consumes an
 analytic cusp function and a complete HasSum **at every τ∈ℍ**. Do not
@@ -616,14 +620,13 @@ it if needed to fit an analytic cusp disk. Write `r=exp(−2πU)>0` and
 `H_U(τ)=H(τ+iU)`. The exact identity `q(τ+iU)=r q(τ)` changes the two
 coefficient sequences to `a_n r^n` and `cast(coeff_n C) r^n`, with full
 HasSum to the same H_U for every τ∈ℍ. Prove the cusp-dilation comparison
-and its analytic extension at0, then invoke the native uniqueness theorem
+and its analytic extension at 0, then invoke the native uniqueness theorem
 twice and cancel nonzero r^n. H_U is a raw function used for coefficient
 comparison; no new modular representation law is asserted for it.
 The existing local `HasFPowerSeriesAt` uniqueness route is an alternative.
 
-At this PR's TauCeti pin `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`,
-these Laurent/Growth/Basic declarations already have proof bodies. Reuse
-those proofs; complete signed-sum reindexing, cusp-dilation, height/radius,
+Reuse the named Laurent, growth and raw q-expansion uniqueness
+declarations above; complete signed-sum reindexing, cusp-dilation, height/radius,
 scalar-cast and chosen-gauge transport are the consumer interfaces here.
 Neither this provider nor a finite-prefix check supplies the formal-side
 HasSum, integer coefficient identification, membership, reconstruction or
@@ -670,7 +673,7 @@ If the colors are summable at a specified `0<ρ<1`, put
 
 Use `(r/ρ)^n≤(r/ρ)^L` and H_ρ≤M_ρ. This is the uniform closed-radius-r
 tail bound for the specified ℤ→ℂ coefficient cast, whose norm is c_n.
-Summability at r alone supplies no largerρ. At r=0 retain c_0=1 and treat
+Summability at r alone supplies no larger ρ. At r=0 retain c_0=1 and treat
 L=0 and L>0 with the usual power convention.
 
 For an explicit sufficient input, supply A≥0,D∈ℕ with `b_m≤A·m^D` for
@@ -700,7 +703,7 @@ Arbitrary formal colors therefore need not have positive analytic radius.
 #### Finite colored products, the same full series and actual HasSum
 
 Use the preceding all-N formal prefix provider and natural coefficients c_n.
-Fix `0<ρ<1` with the color sequence summable atρ, and put
+Fix `0<ρ<1` with the color sequence summable at ρ, and put
 `M_ρ=exp(S_ρ/(1−ρ))`. Its bound `Σc_nρ^n≤M_ρ` gives the actual ordinary
 series value `H(q)=Σ_(n≥0)(c_n:ℂ)q^n` and its complete HasSum for |q|≤ρ.
 H is an ordinary complex function on that proved domain, not a second
@@ -1608,7 +1611,7 @@ with a nonempty finite polar set, `u_j>0`. Supply uniform bounds
 `|K_j(c,n)|≤C_j c^(1−ε_j)` for every admitted n and `c≥2`, where
 `C_j≥0`, `ε_j>0`, and `|K_j(1,n)|≤D_j`, `D_j≥0`.
 These are independent hypotheses. Manschot–Moore, *A Modern Fareytail*,
-arXiv:0712.0573v2, Appendix (A.3)–(A.5), printed pp.41–42, uses this
+arXiv:0712.0573v2, Appendix (A.3)–(A.5), printed pp. 41–42, uses this
 coefficient normalization and explicitly does not establish the required
 nontrivial-multiplier Kloosterman bound at weight zero. Neither a formal
 regularized series nor fixed-n convergence proves the displayed identity
@@ -1875,7 +1878,7 @@ plus strict positivity or decomposition uniqueness wherever requested.
 
 ## Dependency DAG and ownership
 
-`QSeries carrier/expansion + VectorValuedModularFunctions specialization → Layer 1`.
+`QSeriesPartitionsAndMockModularForms §§8.1, 8.4a carrier/expansion + VectorValuedModularFunctions specialization → Layer 1`.
 
 `Layer 1 + SamplingAndDiscreteFourierAnalysis finite identities → Layer 2`.
 
@@ -1927,11 +1930,11 @@ shifted coefficient map; no substitute carrier is defined here.
 
 - J. Manschot and G. W. Moore, *A Modern Fareytail*,
   [arXiv:0712.0573v2](https://arxiv.org/abs/0712.0573v2), Appendix
-  (A.3)–(A.5), pp.41–42; coefficient normalization and its stated
+  (A.3)–(A.5), pp. 41–42; coefficient normalization and its stated
   weight-zero/nontrivial-multiplier Kloosterman limitations.
 - D. Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
-  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2), Definition1,
-  Appendix A Corollary2 and Appendix B; normal finite-image unitary
+  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2), Definition 1,
+  Appendix A Corollary 2 and Appendix B; normal finite-image unitary
   multiplier hypotheses, without effective all-index constants or an
   identification of an arbitrary selected function.
 
@@ -1963,7 +1966,7 @@ shifted coefficient map; no substitute carrier is defined here.
   File stems do not designate theorem namespaces. Source lowest-weight
   packaging and generation predicates require explicit comparison with
   ordinary-module irreducibility; no such comparison is assumed here.
-  Preserve Fedor K. Popov's authorship and Apache2.0 terms when adapting code.
+  Preserve Fedor K. Popov's authorship and Apache 2.0 terms when adapting code.
 - Public textbooks and the named roadmap supplier contracts provide the complex analysis, Fourier identities and finite linear algebra consumed above.
 - Exact entry-enclosure suppliers: Mathlib
   [complex exponential](https://github.com/leanprover-community/mathlib4/blob/9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52/Mathlib/Analysis/Complex/Exponential.lean),
