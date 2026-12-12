@@ -33,6 +33,9 @@ roadmap = "AInfCohomology"        # no sections: the whole roadmap
   goal needs it, and then with what it needs. A root section inside an excluded layer is in the
   goal.
 
+- **`assignable`**, optional, `false` unless set: `true` makes the items file a work list (see
+  "Working from a goal").
+
 A root, a section or an excluded layer that does not resolve fails the check.
 
 A root in a roadmap under `Completed/` resolves. Its sections are items marked done, with an
@@ -55,13 +58,39 @@ form the reader takes as a reference but that resolves to nothing (`Beta §9.9` 
 roadmap's when it is written in CamelCase right before a section or layer sign and a number in a
 statement of dependency (`MissingRoadmap §1.1`), unless the README uses it as a source (a
 bibliography key `[BrionFlags]`, or before `Theorem`, `p.` and the like), whatever its form when it
-has the package prefix there (`TauCetiRoadmap.PDE §1.1`), and in any form when it
-was a roadmap's name at a commit the reader is given, so that deleting a supplier holds what cites
-it. A recorded `[x]` outranks a hold, and a recorded `[~]` is kept and written without a `held:`
-clause, so that only a `[~]` the hold wrote clears with it. A citation of a section an archived roadmap
+has the package prefix there (`TauCetiRoadmap.PDE §1.1`), and, when a pull request is
+validated (below), in any form when it is the name of a roadmap at `BASE`, so that deleting a
+supplier holds what cites it. A recorded `[x]` outranks a hold, and a recorded `[~]` is kept and
+written without a `held:` clause, so that only a `[~]` the hold wrote clears with it. A citation of
+a section an archived roadmap
 defines is no such reference: it is satisfied. Text that names no roadmap and no section, such as an
 author, a book or the library material a section uses, is not read as a reference at all.
 Membership is computed on the stated dependencies.
+
+Each item carries `fp:`, the first 12 hex digits of its section's fingerprint, and the file names
+the rule in a line `<!-- fingerprint-rule: 1 -->`. A section id says which section; the fingerprint
+says what it asks for. Rule 1 is a SHA-256 over, in order and separated, the rule number; the
+roadmap's opening material (its README before the first layer heading); the introduction of the
+section's layer (its text before its first section or nested layer) and the layer's Dependencies
+subsection; the section's own text, heading included, without the units nested in it; and the
+signatures of the declarations of the roadmap's `Suggested.lean` that the section names in code font,
+by full name or a tail of it at least as long as the name the declaration writes. A declaration's
+signature is its text up to `:=` (or `where`, or its first `|`), all of it for a structure, class or
+inductive type, so that its fields and constructors count, after the commands in scope before it that
+open a namespace or section or change what a statement means (`variable`, `universe`, `open`,
+notation and the like); a proof is outside it. For a
+layer that is itself an item, its own text takes the section's place and the layer around it gives
+the introduction. Only line endings and white space at the end of a line or a part are ignored, so
+editing one section changes its fingerprint alone and editing a roadmap's conventions changes all of
+its. A later rule gets a new number; a fingerprint is compared only with one of the same rule.
+
+`python3 .github/scripts/gen_goals.py --changed BASE`, `BASE` a commit, reads the roadmaps at `BASE`
+from the local repository and lists, for each roadmap whose files differ: the ids whose fingerprint
+changed, with the part that changed (opening material, layer introduction or Dependencies, own text,
+Lean signatures) and the title if it changed; the ids removed; and the ids reassigned, whose title
+changed beyond editing: fewer than half the words of the shorter title, lower-cased and leaving out
+short words such as "the" and "of", kept in order in the other. It is meant for
+reading on a pull request that edits READMEs; it always exits zero.
 
 `goals/cycle-exceptions.toml`, written by hand and reviewed, lists the dependencies set aside to
 order the work, each an `[[edge]]` with the `unit` and the unit it `needs`, by slug. The same edge is
@@ -75,9 +104,15 @@ items, references that do not resolve, the edges set aside and the cycles left.
 `python3 .github/scripts/gen_goals.py --graph FILE` writes the stated graph of every roadmap, with
 the place of each dependency, as JSON; the goals workflow uploads it as an artifact.
 
-The items file carries no target-list marker, so a worker does not take work from it yet. An
-item's mark and any clause the generator does not write (`partial: #17`) are kept by slug when the
-file is regenerated.
+Unless the goal is assignable, the items file carries no target-list marker, so a worker does not
+take work from it. An item's mark and any clause the generator does not write (`partial: #17`) are kept by slug when the
+file is regenerated, and are one state per section: what any list records for a section, a goal's
+items file or an umbrella's target list, is carried into every list that contains it. Two lists
+that record different state for one section fail the check; change such a record in every list
+that has it. A worker key, an item's area heading and slug, names one section across the lists, and
+a section has one key in all of them: the check fails on a slug that names two different sections
+under one area heading in two lists, and on a section that two lists name differently. Every list,
+an umbrella's included, starts a slug with the roadmap's id, which archival keeps.
 
 ## An example
 
@@ -85,6 +120,7 @@ This directory holds no goal yet. A goal of two sections of one roadmap, as it w
 
 ```toml
 description = "Analytic substitution and the identity and maximum principles for restricted power series, with everything they rest on."
+assignable = true
 
 [[root]]
 roadmap = "RestrictedPowerSeries"
@@ -96,30 +132,33 @@ follows the roadmap's README, so today's may differ):
 
 ```markdown
 # RestrictedPowerSeriesPrinciples: items
+<!-- tauceti-targets:v1 -->
+<!-- fingerprint-rule: 1 -->
 
 Goal: Analytic substitution and the identity and maximum principles for restricted power series,
 with everything they rest on.
 
 Roots: RestrictedPowerSeries (2.2, 2.4).
 
-This list is not yet a work list: it carries no target-list marker, so a worker refuses it. It
-publishes what the goal contains and in what order its items depend on each other.
+This list is a work list: `tauceti work --goal RestrictedPowerSeriesPrinciples` takes its open items
+whose needs are done. An item of a roadmap under Completed/ is listed under its own heading, which a
+worker skips.
 …
 
 ## RestrictedPowerSeries
-- [ ] `RestrictedPowerSeries.0.1` — §0.1 Native restricted-series algebra (needs: none)
-- [ ] `RestrictedPowerSeries.0.2` — §0.2 Maps of coefficients (needs: RestrictedPowerSeries.0.1)
+- [ ] `RestrictedPowerSeries.0.1` — §0.1 Native restricted-series algebra (fp: a6c7601b12f6; needs: none)
+- [ ] `RestrictedPowerSeries.0.2` — §0.2 Maps of coefficients (fp: 19ca12bcf320; needs: RestrictedPowerSeries.0.1)
 …
-- [ ] `RestrictedPowerSeries.2.2` — §2.2 Analytic substitution and translation (needs: RestrictedPowerSeries.0.1, RestrictedPowerSeries.0.2, RestrictedPowerSeries.0.3, RestrictedPowerSeries.1.1, RestrictedPowerSeries.1.2, RestrictedPowerSeries.1.3)
-- [ ] `RestrictedPowerSeries.2.4` — §2.4 Identity and maximum principles (needs: RestrictedPowerSeries.2.1, RestrictedPowerSeries.3.3)
-- [ ] `RestrictedPowerSeries.3.3` — §3.3 Integral structure at unit radii (needs: RestrictedPowerSeries.0.2, RestrictedPowerSeries.2.1)
+- [ ] `RestrictedPowerSeries.2.2` — §2.2 Analytic substitution and translation (fp: 302be7b1582b; needs: RestrictedPowerSeries.0.1, RestrictedPowerSeries.0.2, RestrictedPowerSeries.0.3, RestrictedPowerSeries.1.1, RestrictedPowerSeries.1.2, RestrictedPowerSeries.1.3)
+- [ ] `RestrictedPowerSeries.2.4` — §2.4 Identity and maximum principles (fp: 0fbe31c9bfa8; needs: RestrictedPowerSeries.2.1, RestrictedPowerSeries.3.3)
+- [ ] `RestrictedPowerSeries.3.3` — §3.3 Integral structure at unit radii (fp: e2d8f99beda8; needs: RestrictedPowerSeries.0.2, RestrictedPowerSeries.2.1)
 ```
 
 An item the README does not settle is held. In a goal that contains §3.2 of `ModularCurves`, whose
 *Needs:* line offers a choice of route, it reads
 
 ```markdown
-- [~] `ModularCurves.3.2` — §3.2 Naive level structures (held: route choice ModularCurves §0.8 or ModularCurves Layer 4; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
+- [~] `ModularCurves.3.2` — §3.2 Naive level structures (held: route choice ModularCurves §0.8 or ModularCurves Layer 4; fp: 2dc3f6f72f94; needs: ModularCurves.0.3, ModularCurves.0.4, ModularCurves.0.7, ModularCurves.2.1)
 ```
 
 and `goals/DIAGNOSTICS.md` lists it under "Held items", where the README states the choice:
@@ -144,4 +183,57 @@ which prints the items file to standard output and writes nothing.
 3. Open a pull request with both files.
 
 `python3 .github/scripts/gen_goals.py` (the check) fails when a goal does not resolve, a cycle among
-its items is not set aside, or a generated file differs from what the READMEs give. The items files are regenerated on `main` once a day.
+its items is not set aside, an exception is not a stated dependency, two lists record different
+state for a section, a worker key names two sections, an assignable goal is refused (below), or a
+generated file differs from what the READMEs give.
+
+## Pull requests that change a roadmap
+
+A pull request that changes a README, a `Suggested.lean` or a `metadata.toml` under `TauCetiRoadmap/`
+or `Completed/`, or moves a roadmap to `Completed/`, is checked by the goals workflow as well
+(`.github/workflows/goals.yml`): `python3 .github/scripts/gen_goals.py --validate BASE`, on the
+pull request merged into `main` with `BASE` the `main` it merges into, fails when the change makes a
+goal invalid where it was not at `BASE`: a root that no longer resolves, a cycle among a goal's items
+that `cycle-exceptions.toml` does not break, a worker key that names two sections or a section under
+two keys, conflicting recorded state, or a reference among a goal's items that newly resolves to
+nothing, a citation of a roadmap the change deletes among them. It does not fail because the generated items files are now stale: the author of a roadmap
+change does not regenerate them. The workflow's summary lists what `--changed BASE` reports, the
+sections whose fingerprint or title the change alters and the ids it removes or reassigns, for the
+reviewers.
+
+The items files on `main` are regenerated by the workflow that writes the umbrellas there
+(`sync-main.yml`), and land with them: at once while the merge queue is empty or stuck, and
+otherwise once the umbrellas were last written a day ago, or earlier with other generated files.
+Until then an items file describes the READMEs as they were: a worker reading it in that window
+reads the earlier needs and fingerprints.
+
+## Working from a goal
+
+A goal becomes a list that workers take items from when its file sets `assignable = true`. Its items
+file then carries the `<!-- tauceti-targets:v1 -->` marker, says in its header that it is a work list,
+and is read by the worker as a target list:
+
+```
+tauceti work --goal NAME
+```
+
+reads `goals/NAME-items.md` from the roadmap checkout of each round and assigns an open item whose
+`needs:` are done; `[~]` items, `held:` ones among them, are not assigned. When no item is eligible
+the worker falls back to ordinary roadmap rounds in the goal's areas unless told to keep to the goal;
+see the worker's documentation for the options. Items of an archived roadmap sit under a
+`## Completed/...` heading, which the worker skips: they are done and nothing in the list needs them.
+
+The check refuses `assignable = true`, names why, and writes the items file without the marker,
+while the goal has any of:
+
+- a cycle among its items that `cycle-exceptions.toml` does not break;
+- an edge in `cycle-exceptions.toml` whose unit is one of its items and which it does not state;
+- a worker key, area heading and slug, that names two sections across the published lists, or a
+  section that two lists give different keys;
+- a section whose state two lists record differently;
+- an excluded layer named where the reader does not read it.
+
+A goal whose root no longer resolves fails the check, and its items file loses the marker it had.
+Because the files on `main` are regenerated even when the check reports a problem, a list never
+carries the marker while one of these holds. Set `assignable` only on a goal whose check passes; the
+list is then something anyone running workers can point them at.
