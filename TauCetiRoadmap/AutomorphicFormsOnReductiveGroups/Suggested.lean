@@ -10,11 +10,12 @@ README §2.1's locally convex compact-finite density is stated for continuous re
 of compact Hausdorff groups on complete Hausdorff locally convex complex spaces with jointly
 continuous action, the finite-orbit-span condition being written out on the native carrier.
 Local convexity is expressed on the underlying real space. The topology-free orbit-span
-predicate, its submodule and the Banach density theorem that this extends are a
-CompactGroups Layer 5 gap and are not restated here.
+predicate, its submodule and the Banach density theorem that this extends are
+CompactGroupsPartII §2.1's (Tau Ceti `Representation.gFiniteSubmodule` and
+`ContRepresentation.dense_gFiniteSubmodule`) and are not restated here.
 
-README §2.2 consumes the reductive centre and Harish-Chandra isomorphisms recorded as a
-LieHighestWeight Layer 9 gap, with Layer 7's raw/dot and translated/ordinary invariant
+README §2.2 consumes the reductive centre and Harish-Chandra isomorphisms of
+LieHighestWeight §9.2, with Layer 7's raw/dot and translated/ordinary invariant
 conventions; they are not restated here.
 
 The following headline theorems are not statable at the pins, because the named carriers
