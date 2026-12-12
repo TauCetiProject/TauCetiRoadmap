@@ -2001,11 +2001,14 @@ of §Layer 7; the canonical height is its own later milestone, consumed by the r
   Kummer/descent connecting map and exact sequence for `[m] : E → E`; and the **local–global
   interface, made explicit**: the finite and infinite places with their completions; embeddings
   `Kˢᵉᵖ → K_vˢᵉᵖ` (equivalently a decomposition-group construction) with independence of the
-  choice up to conjugacy; restriction maps on continuous cohomology; local Kummer maps and
+  choice up to conjugacy; local Kummer maps and
   the local-condition subgroups; unramified local cohomology; the finite set `S` of places
   outside which the conditions are unramified; the global kernel defining `Sel_m`; and an
   explicit finiteness route for `H¹(G_{K,S}, E[m])` — via finite extensions of bounded
-  degree and Hermite–Minkowski. The discreteness of coefficient modules is carried by
+  degree and Hermite–Minkowski. The restriction maps on continuous cohomology are Mathlib's:
+  `ContinuousCohomology.map` along `Field.absoluteGaloisGroup.map` of `K → K_v`, and the joint
+  kernel of such maps over a family of extensions of `K` is `ContinuousCohomology.tateShafarevich`.
+  The discreteness of coefficient modules is carried by
   `TauCeti.ForcedDiscrete` (a type synonym, so no reliance on one topology instance
   "winning" against a pre-existing one). (***Proving*** BSD, which would relate `Ш` and the rank to
   `L(E, s)`, is out of scope — it needs the analytic continuation of `L(E, s)` that Mathlib does
@@ -2013,7 +2016,7 @@ of §Layer 7; the canonical height is its own later milestone, consumed by the r
 
 *Needs:* §1.3; Layers 0.5, 2 and 6; ProfiniteCohomology Layers 2, 3, 4 and 10; ProfiniteCohomology
 §§5.4, 9.4; Tau Ceti `TauCeti.ForcedDiscrete`, `TauCeti.ofDiscreteModule`; Mathlib
-`continuousCohomology`.
+`continuousCohomology`, `ContinuousCohomology.map`, `Field.absoluteGaloisGroup.map`.
 
 #### 7.2 The BSD quotient and Cassels' isogeny-invariance
 
@@ -2550,7 +2553,8 @@ This is the foundation the roadmap builds on; it is consumed, not rebuilt.
   Layer 0's places are built.
 - **Continuous cohomology.** Continuous cohomology of topological groups
   (`continuousCohomology`, in `Mathlib/RepresentationTheory/Homological/ContCohomology/`,
-  R. Hill, A. Yang and E. Xie),
+  R. Hill, A. Yang and E. Xie), and its maps `ContinuousCohomology.map` (restriction to a
+  completion `K_v` along `Field.absoluteGaloisGroup.map`),
   consumed by Layer 7 with the coefficient module forced discrete, as fixed at the head of that
   layer. (Mathlib's Weierstrass
   `℘`-function exists but is not consumed anywhere on this roadmap — complex uniformisation
