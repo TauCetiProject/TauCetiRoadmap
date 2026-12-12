@@ -11,11 +11,17 @@ the classical formulas for it.
 - Integrals against a Poisson random measure: for a Poisson random measure `N` with intensity Λ
   on any measurable space and a measurable real `f`, `f` is almost surely integrable against `N`
   when `∫ min(|f|, 1) dΛ < ∞`, and almost surely not when that integral is infinite; in the first
-  case `E exp(i ∫ f dN) = exp(∫ (e^{i f} − 1) dΛ)`.
-- Campbell's theorem: for `g` integrable against `Leb ⊗ ν`, `X(t)` is integrable with mean
-  `λ ∫ g`; if `g` is also square integrable, `X(t)` is square integrable and
-  `Cov(X(t), X(t + τ)) = λ ∫ g(s, m) g(s + τ, m)`. For a bounded integrable kernel the cumulant
-  generating function of `X(t)` is `θ ↦ λ ∫ (e^{θ g} − 1)`, so the n-th cumulant is `λ ∫ gⁿ`.
+  case `E exp(i ∫ f dN) = exp(∫ (e^{i f} − 1) dΛ)`. For `f` integrable against Λ,
+  `E ∫ f dN = ∫ f dΛ`; for `f, h` integrable and square integrable,
+  `Cov(∫ f dN, ∫ h dN) = ∫ f h dΛ`; for bounded integrable `f` the cumulant generating function
+  of `∫ f dN` is `θ ↦ ∫ (e^{θ f} − 1) dΛ`; and for intensities `λ Λ` with λ → ∞,
+  `(∫ f dN − λ ∫ f dΛ)/√λ` has characteristic functions converging to those of the centred normal
+  law of variance `∫ f² dΛ`. No σ-finiteness of Λ is assumed.
+- Campbell's theorem for shot noise, as instances: for `g` integrable against `Leb ⊗ ν`, `X(t)`
+  is integrable with mean `λ ∫ g`; if `g` is also square integrable, `X(t)` is square integrable
+  and `Cov(X(t), X(t + τ)) = λ ∫ g(s, m) g(s + τ, m)`. For a bounded integrable kernel the
+  cumulant generating function of `X(t)` is `θ ↦ λ ∫ (e^{θ g} − 1)`, so the n-th cumulant is
+  `λ ∫ gⁿ`.
 - For every measurable kernel the process `t ↦ X(t)` is strictly stationary, and as λ → ∞ the
   standardised process `(X(t) − λ ∫ g)/√λ` converges, in the sense of finite-dimensional
   characteristic functions, to the centred Gaussian process with covariance
@@ -25,8 +31,9 @@ The roadmap rests on the Tau Ceti library of Poisson random measures: their defi
 independent Poisson counts, the Campbell formula for random measures, the Laplace functional, the
 mapping theorem and uniqueness of the law, and, for σ-finite intensities, the law that identifies
 the intensity of a Poisson random measure with its parameter. Layer 1 proves the integrability
-dichotomy and the characteristic functional on a general space; Layer 2 proves Campbell's theorem
-and the cumulants for shot noise; Layer 3 stationarity and the Gaussian limit. A worked example
+dichotomy, the characteristic functional, the mean, the covariance, the cumulants and the Gaussian
+limit on a general space; Layer 2 reads off Campbell's theorem and the cumulants for shot noise;
+Layer 3 proves stationarity and the Gaussian limit of the shot-noise process. A worked example
 reads off the stationary law of the infinite-server queue.
 
 ## Conventions
@@ -49,13 +56,17 @@ reads off the stationary law of the infinite-server queue.
    `markedShotNoise g N t = X(t) = ∫ g(t − s, m) N(ds, dm)`.
 4. **Moments.** Covariance is Mathlib's `covariance`, the cumulant generating function is `cgf`
    (the logarithm of `mgf`), and the n-th cumulant is the n-th derivative of `cgf` at zero.
+5. **Proved here.** "(Proved here.)" and "route proved here" mark a statement whose proof is
+   written out in full in its route in this README; they make no claim that a formal proof
+   exists.
 
 ## Layer 1: integrals against a Poisson random measure
 
 ### 1.1 The library's Poisson calculus
 
 This section has no target. It lists the facts about a Poisson random measure `N` with intensity
-Λ that the routes below use, each a library declaration or a short consequence of them.
+Λ that the routes below use, each a library declaration or a short consequence of them. Layer 1
+has no sections numbered 1.2 and 1.3.
 - Campbell's formula: for σ-finite Λ, `E ∫ f dN = ∫ f dΛ` in `[0, ∞]` for measurable `f ≥ 0`.
   The intensity of `N`, the mixture `P.bind N`, equals Λ: `N` has the law `poissonLaw Λ`
   (`TauCeti.Probability.IsPoissonRandomMeasure.hasLaw_poissonLaw`), whose mixture is Λ
@@ -69,6 +80,8 @@ This section has no target. It lists the facts about a Poisson random measure `N
   independent Poisson variables.
 - Images and laws: the image of `N` under a measurable map is a Poisson random measure with the
   image intensity, and two Poisson random measures with one intensity have one law.
+- Restriction: for a measurable `S ⊆ X`, `ω ↦ (N ω)|_S` is a Poisson random measure with intensity
+  `Λ|_S` (`TauCeti.Probability.IsPoissonRandomMeasure.restrict`).
 - Existence: for σ-finite Λ the library builds a Poisson random measure with intensity Λ. On the
   half-line, the arrival times of independent exponential gaps of rate λ form one with intensity
   λ Leb.
@@ -76,7 +89,8 @@ This section has no target. It lists the facts about a Poisson random measure `N
 *Needs:* Tau Ceti `MeasureTheory.Measure.lintegral_intensity`,
 `TauCeti.Probability.IsPoissonRandomMeasure.hasLaw_poissonLaw`,
 `MeasureTheory.Measure.join_poissonLaw`,
-`TauCeti.Probability.IsPoissonRandomMeasure.laplaceFunctional_eq_expNeg`.
+`TauCeti.Probability.IsPoissonRandomMeasure.laplaceFunctional_eq_expNeg`,
+`TauCeti.Probability.IsPoissonRandomMeasure.restrict`.
 
 ### 1.4 Integrability
 
@@ -119,7 +133,7 @@ E exp(i ∫ f dN) = exp(∫ (e^{i f} − 1) dΛ)
 `|e^{ix} − 1| ≤ min(|x|, 2) ≤ 2 min(|x|, 1)`. (Proved here; Last–Penrose, Theorem 3.9, is the
 nonnegative analogue.)
 
-*The finite-window formula*, the lemma behind 1.5, 2.2 and 2.3 (stated in the README only; proved
+*The finite-window formula*, the lemma behind 1.5, 1.7 and 1.8 (stated in the README only; proved
 here). Let `A ⊆ X` be measurable with `Λ(A) < ∞`, let `f` be measurable with `|f| ≤ C` and
 `f = 0` outside `A`, and let `w = i` or `w = θ` with θ real. Then `e^{w ∫ f dN}` is integrable and
 
@@ -164,10 +178,166 @@ sides converge with bound 1 and the exponents on the right converge with the int
 - `f = u 1_B` with `Λ(B) < ∞`: the formula gives `exp(Λ(B)(e^{iu} − 1))`, the characteristic
   function of a Poisson count of mean `Λ(B)` at `u`.
 
+### 1.6 The mean
+
+For a Poisson random measure `N` with intensity Λ on a measurable space `X` and `f : X → ℝ`
+integrable against Λ, the random variable `∫ f dN` is integrable and `E ∫ f dN = ∫ f dΛ`
+(`mean_poissonIntegral`). No σ-finiteness of Λ is needed. Source: Last–Penrose, Proposition 2.7.
+Route (proved here). *Reduction to measurable `f`.* Choose a measurable `f'` equal to `f` outside
+a measurable Λ-null set `Z`. Almost surely `N(Z) = 0`, as `Z` has intensity zero, and then `f` and
+`f'` agree `N ω`-almost everywhere, so `∫ f dN = ∫ f' dN` almost surely; replace `f` by `f'`. For
+measurable `f`, `ω ↦ ∫ f dN` is measurable: it is the integral of a fixed function against the
+kernel `ω ↦ N ω`. *Restriction.* The set `S = {f ≠ 0}` is the union over `k ≥ 1` of the sets
+`{|f| ≥ 1/k}`, each of intensity at most `k ∫ |f| dΛ < ∞`, so `Λ|_S` is σ-finite. The restriction
+`N|_S` is a Poisson random measure with intensity `Λ|_S` (1.1), and every function vanishing
+outside `S` has the same integral against `N ω` and against `(N ω)|_S`, and the same integral
+against Λ and against `Λ|_S`. *Campbell.* Campbell's formula (1.1) for `N|_S` and `|f|` gives
+`E ∫ |f| dN = ∫ |f| dΛ < ∞`. So `f` is almost surely integrable against `N`, and
+`|∫ f dN| ≤ ∫ |f| dN` makes `∫ f dN` integrable. Where `f` is integrable against `N ω`,
+`∫ f dN = ∫ f⁺ dN − ∫ f⁻ dN`, and Campbell's formula for each part gives
+`E ∫ f dN = ∫ f⁺ dΛ − ∫ f⁻ dΛ = ∫ f dΛ`.
+
+*Needs:* Tau Ceti `MeasureTheory.Measure.lintegral_intensity`,
+`TauCeti.Probability.IsPoissonRandomMeasure.hasLaw_poissonLaw`,
+`MeasureTheory.Measure.join_poissonLaw`,
+`TauCeti.Probability.IsPoissonRandomMeasure.restrict`,
+`TauCeti.Probability.IsPoissonRandomMeasure.ae_eq_zero`; Mathlib
+`MeasureTheory.StronglyMeasurable.integral_kernel`,
+`MeasureTheory.integral_eq_lintegral_pos_part_sub_lintegral_neg_part`.
+
+**Checks.**
+- `f = 1_B` with `Λ(B) < ∞`: `E N(B) = Λ(B)`, the mean of a Poisson count of mean `Λ(B)`.
+- An intensity of infinite mass: `X = (0, 1)`, `Λ(dx) = x^{−3/2} dx` and `f(x) = x`. Then
+  `Λ(X) = ∞`, `∫ f dΛ = ∫_0^1 x^{−1/2} dx = 2`, and the sum of the points of `N` has mean 2.
+- Integrability cannot be dropped: for `X = (0, 1)`, Λ Lebesgue measure and `f(x) = 1/x`,
+  `∫ min(|f|, 1) dΛ = 1`, so by 1.4 `f` is almost surely integrable against `N`, but
+  `E ∫ f dN = ∫ f dΛ = ∞` by Campbell's formula: `∫ f dN` is not integrable, and the right side
+  is the Bochner value zero.
+
+### 1.7 The covariance
+
+For a Poisson random measure `N` with intensity Λ on a measurable space `X` and `f, h : X → ℝ`
+integrable and square integrable against Λ, the random variable `∫ f dN` is square integrable and
+
+```text
+Cov(∫ f dN, ∫ h dN) = ∫ f h dΛ
+```
+
+(`covariance_poissonIntegral`). No σ-finiteness of Λ is needed. Source: Last–Penrose,
+Lemma 12.2. Route (own organisation). Reduce to measurable `f` and `h` as in 1.6.
+*Second moment.* For measurable `p ≥ 0` with `∫ p dΛ < ∞`,
+`E(∫ p dN)² = ∫ p² dΛ + (∫ p dΛ)²` in `[0, ∞]`. For `p` bounded by `C` and zero outside a
+measurable `A` with `Λ(A) < ∞`, the finite-window formula of 1.5 with `w = θ` gives
+`E e^{θ ∫ p dN} = exp(∫ (e^{θ p} − 1) dΛ)` for every real θ. Since `0 ≤ ∫ p dN ≤ C N(A)`, for
+`|θ| ≤ 1` the θ-derivatives of order at most two of `e^{θ ∫ p dN}` are bounded by
+`(1 + C N(A))² e^{C N(A)}`, integrable because `N(A)` is Poisson, so two derivatives at `θ = 0`
+may be taken under the expectation; on the right the second derivative at zero is
+`∫ p² dΛ + (∫ p dΛ)²`. For general `p` put `p_k = min(p, k) 1{p ≥ 1/k}` for `k ≥ 1`: it is
+bounded by `k`, zero outside `{p ≥ 1/k}`, of intensity at most `k ∫ p dΛ`, and `p_k ↑ p`; use
+monotone convergence on both sides.
+*Polarisation.* For measurable `p, q ≥ 0` with `∫ p, ∫ q, ∫ p², ∫ q²` finite against Λ, apply the
+second moment to `p + q`, `p` and `q` and subtract:
+`E[∫ p dN · ∫ q dN] = ∫ p q dΛ + ∫ p dΛ · ∫ q dΛ`.
+*Signed functions.* Split `f` and `h` into positive and negative parts. Each part has a finite
+second moment, so `∫ f dN`, almost surely the difference of the integrals of its parts (1.6), is in
+`L²`. Expanding the product into four terms gives
+`E[∫ f dN · ∫ h dN] = ∫ f h dΛ + ∫ f dΛ · ∫ h dΛ`; subtract the product of the means (1.6).
+
+*Needs:* §1.5, §1.6; Mathlib `ProbabilityTheory.covariance`.
+
+**Checks.**
+- `f = 1_A` and `h = 1_B` with `Λ(A), Λ(B) < ∞`: `Cov(N(A), N(B)) = Λ(A ∩ B)`.
+- Marks of infinite total mass: `X = ℝ × (0, 1)`, Λ = `λ Leb ⊗ ν` with λ > 0 and
+  `ν(dm) = m^{−3/2} dm`, which has infinite mass, and `f(s, m) = m 1_{[0,1)}(s)`. Then `∫ f dN` is
+  the sum of the marks of the points in `[0, 1) × (0, 1)`, with mean `λ ∫ m ν(dm) = 2λ` (1.6) and
+  variance `λ ∫ m² ν(dm) = 2λ/3`.
+- Integrability cannot be dropped: for `X = ℝ`, Λ Lebesgue measure and `f = h = 1/(1 + |s|)`,
+  `f` is square integrable with `∫ f² dΛ = 2`, but `∫ min(|f|, 1) dΛ = ∞`, so by 1.4
+  `∫ f dN = 0` almost surely and the covariance is zero.
+
+### 1.8 Cumulants
+
+For a Poisson random measure `N` with intensity Λ on a measurable space `X` and `f : X → ℝ`
+integrable against Λ and bounded (`|f| ≤ C` everywhere), the cumulant generating function of
+`∫ f dN` is
+
+```text
+cgf(θ) = ∫ (e^{θ f} − 1) dΛ,   θ ∈ ℝ,
+```
+
+and its n-th derivative at zero is `∫ fⁿ dΛ` for every `n ≥ 1` (`cgf_poissonIntegral`). No
+σ-finiteness of Λ is needed. (Proved here.) Route. Reduce to measurable `f` as in 1.6, truncating
+the measurable version at `±C` so that it is still bounded by `C`. For `k ≥ 1` put
+`f_k = f 1{|f| ≥ 1/k}`: it is bounded by `C` and vanishes outside `A_k = {|f| ≥ 1/k}`, and
+`Λ(A_k) ≤ k ∫ |f| dΛ < ∞`. The finite-window formula of 1.5 with `w = θ` gives
+`E e^{θ ∫ f_k dN} = exp(∫ (e^{θ f_k} − 1) dΛ)`. As `k → ∞`, `f_k → f` pointwise and the right side
+converges to `exp(∫ (e^{θ f} − 1) dΛ)` by dominated convergence, using
+`|e^{θx} − 1| ≤ |θ| e^{|θ|C} |x|` for `|x| ≤ C`. On the left, `f` is almost surely integrable
+against `N` (1.6), so `∫ f_k dN → ∫ f dN` almost surely; the second moments
+`E e^{2θ ∫ f_k dN} = exp(∫ (e^{2θ f_k} − 1) dΛ) ≤ exp(2|θ| e^{2|θ|C} ∫ |f| dΛ)` are bounded in
+`k`, so the family is uniformly integrable, the limit `e^{θ ∫ f dN}` is integrable by Fatou's
+lemma, and the expectations converge to `E e^{θ ∫ f dN}`
+(`MeasureTheory.tendsto_Lp_finite_of_tendsto_ae` with `p = 1`). Hence `mgf` is the positive
+number `exp(∫ (e^{θ f} − 1) dΛ)` and `cgf` is its exponent. For `n ≥ 1`, the n-th derivative of
+`θ ↦ ∫ (e^{θ f} − 1) dΛ` is `∫ fⁿ e^{θ f} dΛ`, by induction with
+`hasDerivAt_integral_of_dominated_loc_of_deriv_le` and, for `θ'` within 1 of `θ`, the bound
+`|fⁿ e^{θ' f}| ≤ C^{n−1} e^{(|θ|+1)C} |f|`; at zero it is `∫ fⁿ dΛ`.
+
+*Needs:* §1.5, §1.6; Mathlib `ProbabilityTheory.cgf`, `ProbabilityTheory.mgf`,
+`MeasureTheory.tendsto_integral_of_dominated_convergence`,
+`MeasureTheory.tendsto_Lp_finite_of_tendsto_ae`,
+`hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
+
+**Checks.**
+- `f = u 1_B` with `Λ(B) < ∞`: `cgf(θ) = Λ(B)(e^{θu} − 1)`, the cumulant generating function of
+  `u` times a Poisson count of mean `Λ(B)`; the n-th cumulant is `uⁿ Λ(B)`.
+- Integrability cannot be dropped: for `X = ℝ`, Λ Lebesgue measure and the bounded
+  `f = 1/(1 + |s|)`, `∫ f dN = 0` almost surely (1.4), so `cgf` vanishes identically and so do its
+  derivatives, while `∫ f² dΛ = 2`.
+
+### 1.9 The Gaussian limit at high intensity
+
+Let rates `λ_n → ∞` and, for each `n`, a Poisson random measure `N_n` with intensity `λ_n Λ` on a
+measurable space `X`, all on one probability space, and let `f : X → ℝ` be integrable and square
+integrable against Λ. Then
+
+```text
+E exp(i (∫ f dN_n − λ_n ∫ f dΛ)/√λ_n)  →  exp(−½ ∫ f² dΛ)
+```
+
+(`tendsto_cexp_standardized_poissonIntegral`). No σ-finiteness of Λ is needed. (Proved here.)
+Route. Reduce to measurable `f` as in 1.6: a Λ-null set has intensity zero for every `λ_n Λ`.
+Consider `n` with `λ_n > 0` and put `f_n = f/√λ_n`. Then
+`∫ min(|f_n|, 1) d(λ_n Λ) ≤ √λ_n ∫ |f| dΛ < ∞`, so 1.5 gives
+`E exp(i ∫ f_n dN_n) = exp(λ_n ∫ (e^{i f/√λ_n} − 1) dΛ)`; as `∫ f_n dN_n = (∫ f dN_n)/√λ_n`,
+multiplying by `exp(−i √λ_n ∫ f dΛ)` gives
+
+```text
+E exp(i (∫ f dN_n − λ_n ∫ f dΛ)/√λ_n) = exp(λ_n ∫ (e^{i f/√λ_n} − 1 − i f/√λ_n) dΛ).
+```
+
+Pointwise, `λ (e^{iy/√λ} − 1 − iy/√λ) → −y²/2` as `λ → ∞`, and
+`|e^{ix} − 1 − ix| ≤ x²/2` bounds the integrand by `f²/2`, which is integrable; dominated
+convergence gives the limit `exp(−½ ∫ f² dΛ)`.
+
+*Needs:* §1.5; Tau Ceti `TauCeti.Probability.IsPoissonRandomMeasure.ae_eq_zero`; Mathlib
+`MeasureTheory.tendsto_integral_of_dominated_convergence`.
+
+**Checks.**
+- `f = 1_B` with `Λ(B) = 1`: the statement is the normal approximation of a Poisson count of mean
+  `λ_n`, standardised by `√λ_n`, at frequency one; the limit is `e^{−1/2}`.
+- Square integrability cannot be dropped: for `X = (0, 1)`, Λ Lebesgue measure and
+  `f(x) = x^{−1/2}`, the exponent above is `2 ∫_{1/√λ_n}^∞ (e^{iy} − 1 − iy) y^{−3} dy`, whose real
+  part tends to `−∞`, so the left side tends to 0, while `∫ f² dΛ` is the Bochner value zero and
+  the right side is 1.
+- Integrability cannot be dropped: for `X = ℝ`, Λ Lebesgue measure and `f = 1/(1 + |s|)`, every
+  `∫ f dN_n` with `λ_n > 0` is zero almost surely (1.4) and `∫ f dΛ` is the Bochner value zero, so
+  the left side tends to 1, while the right side is `e^{−1}`.
+
 ### Dependencies
 
-1.1 records library facts; 1.4 uses the library's
-Laplace functional; 1.5 uses 1.4.
+1.1 records library facts; 1.4 uses the library's Laplace functional; 1.5 uses 1.4; 1.6 uses the
+library's Campbell formula, law and restriction theorem; 1.7 and 1.8 use 1.5 and 1.6; 1.9 uses 1.5.
 
 ## Layer 2: Campbell's theorem for shot noise
 
@@ -177,24 +347,12 @@ The marked shot noise is `markedShotNoise g N t = ∫ g(t − s, m) N(ds, dm)`. 
 measure `N` with intensity `λ Leb ⊗ ν`, `g` integrable against `Leb ⊗ ν` and every `t`, `X(t)` is
 integrable and `E X(t) = λ ∫ g` (`integral_markedShotNoise`). Source: Last–Penrose,
 equation (15.20) and Example 15.14 (the Poisson driven shot noise), from Proposition 2.7.
-Route. Put `f_t(s, m) = g(t − s, m)`; the map `(s, m) ↦ (t − s, m)` preserves `Leb ⊗ ν`, so `f_t` is
-integrable with the same integral as `g`. Reduction to measurable `g`: choose a measurable `g'`
-equal to `g` outside a measurable `Leb ⊗ ν`-null set `Z`; the preimage of `Z` under
-`(s, m) ↦ (t − s, m)` has intensity zero, so almost surely `N` does not charge it, and `X(t)` is
-almost surely the shot noise of `g'`. For measurable `g`, `ω ↦ X(t)(ω)` is measurable: it is the
-integral of a fixed function against the kernel `ω ↦ N ω`. Campbell's formula (1.1) for `|f_t|`, for
-the σ-finite intensity `λ Leb ⊗ ν`, gives `E ∫ |f_t| dN = λ ∫ |g| < ∞`, so `f_t` is almost surely
-integrable against `N`, and `|X(t)| ≤ ∫ |f_t| dN` is integrable. Where `f_t` is integrable against
-`N ω`, `X(t) = ∫ f_t⁺ dN − ∫ f_t⁻ dN`, and Campbell's formula for each part gives
-`E X(t) = λ ∫ g⁺ − λ ∫ g⁻ = λ ∫ g`.
+Route. Put `f_t(s, m) = g(t − s, m)`, so that `X(t) = ∫ f_t dN`. The map `(s, m) ↦ (t − s, m)`
+preserves `Leb ⊗ ν`, so `f_t` is integrable against `λ Leb ⊗ ν` with integral `λ ∫ g`; 1.6 with
+Λ = `λ Leb ⊗ ν` and `f = f_t` gives the claim.
 
-*Needs:* Tau Ceti `MeasureTheory.Measure.lintegral_intensity`,
-`TauCeti.Probability.IsPoissonRandomMeasure.hasLaw_poissonLaw`,
-`MeasureTheory.Measure.join_poissonLaw`,
-`TauCeti.Probability.IsPoissonRandomMeasure.ae_eq_zero`; Mathlib
-`MeasureTheory.StronglyMeasurable.integral_kernel`,
-`MeasureTheory.integral_eq_lintegral_pos_part_sub_lintegral_neg_part`,
-`MeasureTheory.Measure.measurePreserving_sub_left`.
+*Needs:* §1.6; Mathlib `MeasureTheory.Measure.measurePreserving_sub_left`,
+`MeasureTheory.Measure.map_prod_map`.
 
 **Checks.**
 - Integrability cannot be dropped: for the constant mark and `g(s) = 1/s` on `(0, 1)`, zero
@@ -209,25 +367,13 @@ For `g` integrable and square integrable and all `t, τ`, `X(t)` is square integ
 Cov(X(t), X(t + τ)) = λ ∫ g(s, m) g(s + τ, m) ds ν(dm)
 ```
 
-(`covariance_markedShotNoise`). Source: Last–Penrose, Proposition 15.13 and Lemma 12.2. Route
-(own organisation). Reduce to measurable `g` as in 2.1.
-*Second moment.* For measurable `f ≥ 0` on `ℝ × E`, `E(∫ f dN)² = ∫ f² + (∫ f)²`, with the
-integrals against Λ = `λ Leb ⊗ ν`, in `[0, ∞]`. For `f` bounded by `C` and zero outside
-`A = [−L, L] × E`, of intensity `2λL`, the finite-window formula of 1.5 with `w = θ` gives
-`E e^{θ ∫ f dN} = exp(∫ (e^{θ f} − 1) dΛ)` for every real θ. For `|θ| ≤ 1` the θ-derivatives of
-order at most two of `e^{θ ∫ f dN}` are bounded by `(1 + C N(A))² e^{C N(A)}`, integrable because
-`N(A)` is Poisson, so two derivatives at `θ = 0` may be taken under the expectation; on the right
-the second derivative at zero is `∫ f² dΛ + (∫ f dΛ)²`. For general `f ≥ 0` take
-`f_k = min(f, k) 1_{[−k,k]×E} ↑ f` and use monotone convergence on both sides.
-*Polarisation.* For `f, h ≥ 0` with finite integrals of `f, h, f², h²`, apply the second moment to
-`f + h` and subtract: `E[∫ f dN · ∫ h dN] = ∫ f h + ∫ f · ∫ h`.
-*Signed kernels.* With `f_t(s, m) = g(t − s, m)` and `f_{t+τ}`, split both into positive and
-negative parts. Each part `p` has `E(∫ p dN)² = ∫ p² + (∫ p)²`, finite, so `X(t)`, almost surely
-the difference of the two parts, is in `L²`. Expanding the product into four terms gives
-`E[X(t) X(t + τ)] = λ ∫ f_t f_{t+τ} + λ² ∫ f_t ∫ f_{t+τ}`. Subtract the product of the means (2.1)
-and substitute `r = t − s`.
+(`covariance_markedShotNoise`). Source: Last–Penrose, Proposition 15.13 and Lemma 12.2. Route.
+With `f_t` as in 2.1, the reflection makes `f_t` and `f_{t+τ}` integrable and square integrable
+against `λ Leb ⊗ ν`, and 1.7 with Λ = `λ Leb ⊗ ν` gives the square integrability and
+`Cov(X(t), X(t + τ)) = λ ∫ g(t − s, m) g(t + τ − s, m) ds ν(dm)`; substitute `r = t − s`.
 
-*Needs:* §1.5, §2.1; Mathlib `ProbabilityTheory.covariance`.
+*Needs:* §1.7; Mathlib `MeasureTheory.Measure.measurePreserving_sub_left`,
+`MeasureTheory.Measure.map_prod_map`.
 
 **Checks.**
 - `g = 1_{[0,a)}` (constant mark): `X(t)` counts the points in `(t − a, t]`, a Poisson count; mean
@@ -250,24 +396,12 @@ cgf_{X(t)}(θ) = λ ∫ (e^{θ g} − 1),   θ ∈ ℝ,
 ```
 
 and its n-th derivative at zero is `λ ∫ gⁿ` for every `n ≥ 1` (`cgf_markedShotNoise`).
-(Proved here.) Route. Reduce to measurable `g` as in 2.1 and put `f = f_t`,
-`f_L = f 1_{[−L,L]×E}`; the window `[−L, L] × E` has intensity `2λL`. The finite-window formula
-of 1.5 with `w = θ` gives `E e^{θ ∫ f_L dN} = exp(λ ∫ (e^{θ f_L} − 1))`. As `L → ∞`, the right side
-converges to `exp(λ ∫ (e^{θ g} − 1))` by dominated convergence, using
-`|e^{θx} − 1| ≤ |θ| e^{|θ|C} |x|` for `|x| ≤ C`. On the left, `f` is almost surely integrable
-against `N` (1.4, as `min(|f|, 1) ≤ |f|`), so `∫ f_L dN → ∫ f dN` almost surely; the second
-moments `E e^{2θ ∫ f_L dN} = exp(λ ∫ (e^{2θ f_L} − 1)) ≤ exp(2λ|θ| e^{2|θ|C} ∫ |g|)` are bounded
-in `L`, so the family is uniformly integrable, the limit `e^{θ X(t)}` is integrable by Fatou's
-lemma, and the expectations converge to `E e^{θ X(t)}`
-(`MeasureTheory.tendsto_Lp_finite_of_tendsto_ae` with `p = 1`). Hence `mgf` is the positive
-number `exp(λ ∫ (e^{θ g} − 1))` and `cgf` is its exponent. For `n ≥ 1`, the n-th derivative of
-`θ ↦ λ ∫ (e^{θ g} − 1)` is `λ ∫ gⁿ e^{θ g}`, by induction with
-`hasDerivAt_integral_of_dominated_loc_of_deriv_le` and, for `θ'` within 1 of `θ`, the bound
-`|gⁿ e^{θ' g}| ≤ C^{n−1} e^{(|θ|+1)C} |g|`; at zero it is `λ ∫ gⁿ`.
+Route. With `f_t` as in 2.1, `|f_t| ≤ C`, and the reflection makes `f_t` integrable against
+`λ Leb ⊗ ν` with `∫ (e^{θ f_t} − 1) d(λ Leb ⊗ ν) = λ ∫ (e^{θ g} − 1)` and
+`∫ f_tⁿ d(λ Leb ⊗ ν) = λ ∫ gⁿ`; 1.8 with Λ = `λ Leb ⊗ ν` and `f = f_t` gives both claims.
 
-*Needs:* §1.4, §1.5; Tau Ceti `TauCeti.Probability.IsPoissonRandomMeasure.ae_eq_zero`; Mathlib
-`ProbabilityTheory.cgf`, `ProbabilityTheory.mgf`, `MeasureTheory.tendsto_Lp_finite_of_tendsto_ae`,
-`hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
+*Needs:* §1.8; Mathlib `MeasureTheory.Measure.measurePreserving_sub_left`,
+`MeasureTheory.Measure.map_prod_map`.
 
 **Checks.**
 - `g = 1_{[0,a)}`: `cgf(θ) = λa(e^θ − 1)`, the cumulant generating function of a Poisson count of
@@ -288,8 +422,7 @@ number `exp(λ ∫ (e^{θ g} − 1))` and `cgf` is its exponent. For `n ≥ 1`, 
 
 ### Dependencies
 
-2.1 uses the library's Campbell formula and the law of a Poisson random measure; 2.2 uses 1.5 and
-2.1; 2.3 uses 1.4 and 1.5.
+2.1 uses 1.6; 2.2 uses 1.7; 2.3 uses 1.8.
 
 ## Layer 3: stationarity and the Gaussian limit
 
@@ -324,23 +457,19 @@ E exp(i Σ_j u_j (X_n(t_j) − λ_n c)/√λ_n)  →  exp(−½ Σ_{j,l} u_j u_l
 C(τ) = ∫ g(s, m) g(s + τ, m) ds ν(dm)
 ```
 
-(`tendsto_cexp_standardized_markedShotNoise`). (Proved here.) Route. Reduce to measurable `g` as
-in 2.1 (for each `n` the shot noise changes only on a null set), and consider `n` with `λ_n > 0`.
-Put `F(r, m) = Σ_j u_j g(t_j − r, m)`, integrable and square integrable, with `∫ F = c Σ_j u_j`.
-By 1.4 each `g(t_j − ·, ·)` is almost surely integrable against `N_n`, so
-`Σ_j u_j X_n(t_j) = ∫ F dN_n` almost surely, and 1.5 applied to `F/√λ_n` gives
-
-```text
-E exp(i Σ_j u_j (X_n(t_j) − λ_n c)/√λ_n) = exp(λ_n ∫ (e^{i F/√λ_n} − 1 − i F/√λ_n)).
-```
-
-Pointwise, `λ (e^{iy/√λ} − 1 − iy/√λ) → −y²/2` as `λ → ∞`, and
-`|e^{ix} − 1 − ix| ≤ x²/2` bounds the integrand by `F²/2`, which is integrable; dominated
-convergence gives the limit `exp(−½ ∫ F²)`. Expanding `F²` and substituting `r' = t_j − r` gives
+(`tendsto_cexp_standardized_markedShotNoise`). Route. Choose a measurable `g'` equal to `g`
+outside a measurable `Leb ⊗ ν`-null set `Z`. The preimages of `Z` under the maps
+`(r, m) ↦ (t_j − r, m)` are null, so almost surely no `N_n` charges them, and each `X_n(t_j)` is
+almost surely the shot noise of `g'`; so assume `g` measurable. Put
+`F(r, m) = Σ_j u_j g(t_j − r, m)`, integrable and square integrable against `Leb ⊗ ν` by the
+reflection, with `∫ F = c Σ_j u_j`. By 1.4, as `min(|x|, 1) ≤ |x|`, each `g(t_j − ·, ·)` is almost
+surely integrable against `N_n`, so `Σ_j u_j X_n(t_j) = ∫ F dN_n` almost surely and the left side
+is `E exp(i (∫ F dN_n − λ_n ∫ F)/√λ_n)`. By 1.9 with Λ = `Leb ⊗ ν` and `f = F` it tends to
+`exp(−½ ∫ F²)`. Expanding `F²` and substituting `r' = t_j − r` gives
 `∫ F² = Σ_{j,l} u_j u_l C(t_l − t_j)`.
 
-*Needs:* §1.4, §1.5; Tau Ceti `TauCeti.Probability.IsPoissonRandomMeasure.ae_eq_zero`; Mathlib
-`MeasureTheory.tendsto_integral_of_dominated_convergence`.
+*Needs:* §1.4, §1.9; Tau Ceti `TauCeti.Probability.IsPoissonRandomMeasure.ae_eq_zero`; Mathlib
+`MeasureTheory.Measure.measurePreserving_sub_left`, `MeasureTheory.Measure.map_prod_map`.
 
 **Checks.**
 - `g(s) = e^{−s} 1_{s≥0}`: the limit covariance is `C(τ) = e^{−|τ|}/2`, the stationary
@@ -361,7 +490,7 @@ convergence gives the limit `exp(−½ ∫ F²)`. Expanding `F²` and substituti
 
 ### Dependencies
 
-3.1 uses the library's mapping theorem and uniqueness of laws; 3.2 uses 1.4 and 1.5.
+3.1 uses the library's mapping theorem and uniqueness of laws; 3.2 uses 1.4 and 1.9.
 
 ## Worked examples
 
@@ -390,9 +519,11 @@ intensity of `B_t` is infinite and infinitely many customers are present almost 
 
 ## Scope and ownership
 
-Owned here: the integrability dichotomy and the characteristic functional of a Poisson random
-measure on a general measurable space (Layer 1); shot noise with its mean, covariance and
-cumulants (Layer 2); strict stationarity and the high-density Gaussian limit (Layer 3).
+Owned here: for a Poisson random measure on a general measurable space with any intensity, the
+integrability dichotomy, the characteristic functional, the mean, the covariance, the cumulants
+and the Gaussian limit at high intensity of `∫ f dN` (Layer 1); shot noise with its mean,
+covariance and cumulants (Layer 2); strict stationarity and the high-density Gaussian limit of the
+shot-noise process (Layer 3).
 
 Already in the library: Poisson random measures on a measurable space with their count laws,
 existence for σ-finite intensities, uniqueness of the law, the mapping, restriction, marking and
@@ -409,6 +540,27 @@ InfinitelyDivisibleLawsAndTriangularArrays.
 Not treated here: Palm theory, Cox processes driven by shot noise, shot noise of Poisson processes
 that are not homogeneous in time, spectral densities of shot noise, and departure processes of
 queues.
+
+Prior formalization: the PaperLib library of the google-deepmind/formal-papers repository
+(Apache License 2.0) proves the following for Tau Ceti's Poisson random measures, each for a
+measurable real function. In `PaperLib/Probability/PointProcess/KingmanCharacteristic.lean`:
+ae_integrable_iff, that `f` is almost surely integrable against `N` if and only if
+`min(|f|, 1)` is integrable against Λ (the first half of 1.4, but not the almost sure failure in
+its second half), and charFun_integral_eq, the characteristic functional of 1.5. In
+`PaperLib/Probability/StochasticGeometry/CampbellMecke/Basic.lean`, with no σ-finiteness:
+integrable_integral and integral_integral_eq, the integrability and the mean of 1.6 for
+`f ∈ L¹(Λ)`. In `PaperLib/Probability/StochasticGeometry/CampbellMecke/Covariance.lean`, for
+σ-finite Λ and `f, g, f², g²` integrable against Λ: memLp_two_integral (`∫ f dN ∈ L²`) and
+covariance_integral, the covariance of 1.7. In
+`PaperLib/Probability/StochasticGeometry/MarkedThinning.lean`, for the field
+`S(y) = ∫ h(x, y) N(dx)` with `h(·, y)` measurable: integrable_shotNoise and integral_shotNoise
+(integrability and mean for `h(·, y) ∈ L¹(Λ)`, no σ-finiteness), and, for σ-finite Λ and
+`h(·, y)` with integrable square, memLp_two_shotNoise and covariance_shotNoise (square
+integrability and covariance). It is not a dependency of Tau Ceti, so these are stated here. The
+cumulants of 1.8, the Gaussian limits of 1.9 and 3.2 and the stationarity of the path law in 3.1
+are not stated there; its Malliavin–Stein bound for Kabanov integrals
+(`PaperLib/Probability/PointProcess/ConfigurationShift.lean`) is a quantitative normal
+approximation of another form.
 
 Downstream: Layer 1 is a calculus of real integrals against Poisson random measures for work on
 noise processes and Lévy–Itô constructions; Layer 3 supplies the Gaussian approximation of
@@ -462,6 +614,8 @@ high-density shot noise.
 - `TauCeti.Probability.IsPoissonRandomMeasure`
   (`TauCeti/Probability/PointProcess/Poisson/Basic.lean`, module
   `TauCeti.Probability.PointProcess.Poisson.Basic`). In the same file and namespace:
+  `TauCeti.Probability.IsPoissonRandomMeasure.restrict` (the restriction to a measurable set is a
+  Poisson random measure with the restricted intensity),
   `TauCeti.Probability.IsPoissonRandomMeasure.hasLaw` (the count of a measurable set of finite
   intensity has the Poisson law of its intensity),
   `TauCeti.Probability.IsPoissonRandomMeasure.iIndepFun` (counts of disjoint measurable sets of

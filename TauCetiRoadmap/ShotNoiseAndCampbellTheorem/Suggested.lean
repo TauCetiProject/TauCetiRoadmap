@@ -58,7 +58,47 @@ theorem integral_cexp_integral (h : IsPoissonRandomMeasure P N Λ) {f : X → �
     ∫ ω, cexp (I * ((∫ x, f x ∂(N ω) : ℝ) : ℂ)) ∂P = cexp (∫ x, (cexp (I * f x) - 1) ∂Λ) := by
   sorry
 
+/-- 1.6: the mean. For `f` integrable against `Λ`, the integral `∫ f dN` is integrable and its
+mean is `∫ f dΛ`. -/
+theorem mean_poissonIntegral (h : IsPoissonRandomMeasure P N Λ) {f : X → ℝ}
+    (hf : Integrable f Λ) :
+    Integrable (fun ω => ∫ x, f x ∂(N ω)) P ∧
+      ∫ ω, (∫ x, f x ∂(N ω)) ∂P = ∫ x, f x ∂Λ := by
+  sorry
+
+/-- 1.7: the covariance. For `f` and `h` in `L¹(Λ) ∩ L²(Λ)`, the integral `∫ f dN` is square
+integrable and `Cov (∫ f dN, ∫ h dN) = ∫ f h dΛ`. -/
+theorem covariance_poissonIntegral (hN : IsPoissonRandomMeasure P N Λ) {f h : X → ℝ}
+    (hf₁ : Integrable f Λ) (hf₂ : MemLp f 2 Λ) (hh₁ : Integrable h Λ) (hh₂ : MemLp h 2 Λ) :
+    MemLp (fun ω => ∫ x, f x ∂(N ω)) 2 P ∧
+      covariance (fun ω => ∫ x, f x ∂(N ω)) (fun ω => ∫ x, h x ∂(N ω)) P =
+        ∫ x, f x * h x ∂Λ := by
+  sorry
+
+/-- 1.8: cumulants. For a bounded `f` integrable against `Λ`, the cumulant generating function of
+`∫ f dN` is `θ ↦ ∫ (exp (θ f) - 1) dΛ` and, for `n ≥ 1`, its `n`-th derivative at zero is
+`∫ f ^ n dΛ`. -/
+theorem cgf_poissonIntegral (h : IsPoissonRandomMeasure P N Λ) {f : X → ℝ}
+    (hf : Integrable f Λ) (hb : ∃ C, ∀ x, |f x| ≤ C) :
+    (∀ θ : ℝ, cgf (fun ω => ∫ x, f x ∂(N ω)) P θ = ∫ x, (Real.exp (θ * f x) - 1) ∂Λ) ∧
+      ∀ n : ℕ, 1 ≤ n → iteratedDeriv n (cgf (fun ω => ∫ x, f x ∂(N ω)) P) 0 =
+        ∫ x, f x ^ n ∂Λ := by
+  sorry
+
 end General
+
+/-- 1.9: the Gaussian limit at high intensity. Let `Ns n` be Poisson random measures with
+intensities `rates n • Λ`, the rates tending to infinity. For `f` in `L¹(Λ) ∩ L²(Λ)`, the
+characteristic function at one of `(∫ f dN_n - rates n * ∫ f dΛ) / √(rates n)` tends to
+`exp (-½ ∫ f ^ 2 dΛ)`. -/
+theorem tendsto_cexp_standardized_poissonIntegral {P : Measure Ω} {Λ : Measure X}
+    {rates : ℕ → ℝ≥0} (hrates : Tendsto (fun n => (rates n : ℝ)) atTop atTop)
+    {Ns : ℕ → Ω → Measure X} (h : ∀ n, IsPoissonRandomMeasure P (Ns n) ((rates n : ℝ≥0∞) • Λ))
+    {f : X → ℝ} (hf₁ : Integrable f Λ) (hf₂ : MemLp f 2 Λ) :
+    Tendsto (fun n => ∫ ω, cexp (I * (((∫ x, f x ∂(Ns n ω) - rates n * ∫ x, f x ∂Λ) /
+        Real.sqrt (rates n) : ℝ) : ℂ)) ∂P) atTop
+      (𝓝 (cexp (-(1 / 2 : ℂ) * ((∫ x, f x ^ 2 ∂Λ : ℝ) : ℂ)))) := by
+  sorry
 
 /-! ## Layer 2: Campbell's theorem for shot noise -/
 
