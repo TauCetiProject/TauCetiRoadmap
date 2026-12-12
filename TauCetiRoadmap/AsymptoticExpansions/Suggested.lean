@@ -7,7 +7,11 @@ public import TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation
 public import TauCeti.Analysis.Calculus.Morse.Index
 public import TauCeti.Analysis.Calculus.Morse.LocalNormalForm
 public import TauCeti.Analysis.Contour.Residue.Basic
-public import TauCeti.Probability.Moments.LaplaceDeterminacy
+public import TauCeti.Analysis.Asymptotics.LaplaceMethod.Multivariate
+public import TauCeti.Analysis.Fourier.NonstationaryPhase.Parametric
+public import TauCeti.Analysis.LaplaceTransform.Basic
+public import TauCeti.Analysis.LaplaceTransform.Dini
+public import TauCeti.Probability.Moments.LaplaceDeterminacy.Basic
 public import TauCeti.LinearAlgebra.Matrix.Signature
 public import TauCeti.Probability.Distributions.Gaussian.Density
 public import TauCeti.Probability.Distributions.Gaussian.Transforms
@@ -24,8 +28,8 @@ which this file has no carrier for, and the README states it in words. The saddl
 expansion (5.5) is two applications of `hasAsymptoticExpansion_laplace_contour` and is not
 stated separately. Of 4.4a only Lerch's theorem is stated: the convolution theorem is two
 Mathlib lemmas composed, the other rules there are one-step corollaries, and the inversion at
-jumps and the derivative rule rest on AnalyticNumberTheoryPartIII §7.3 and
-ArithmeticDirichletSeriesPartII §0.1a.
+jumps and the derivative rule rest on AnalyticNumberTheoryPartIII §7.3 and on
+ArithmeticDirichletSeriesPartII §0.1a, Tau Ceti's `TauCeti.hasLaplace_deriv_of_primitive`.
 In several variables, the quadratic model of Laplace's method (5.7) is the case `U = ℝ^m`,
 `φ = xᵀHx/2` of 5.9, the Morse lemma in integral form (5.8) is a change of variables in Tau
 Ceti's Morse chart, and the expansion form of 6.4 follows from its remainder estimate; the
@@ -250,6 +254,9 @@ theorem ae_eq_of_integral_exp_mul_eq {f g : ℝ → ℂ} {σ b : ℝ} (hb : 0 < 
 /-! Supplier contracts of 4.4a. -/
 
 #check @TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq
+#check @TauCeti.HasLaplace
+#check @TauCeti.hasLaplace_deriv_of_primitive
+#check @TauCeti.tendsto_truncated_laplaceInv_of_dini
 #check @MeasureTheory.convolution
 #check @MeasureTheory.Integrable.integrable_convolution
 #check @MeasureTheory.integral_convolution
@@ -578,6 +585,14 @@ end SeveralVariables
 #check @TauCeti.isNondegenerateCriticalPoint_iff_separatingLeft
 #check @TauCeti.hessianQuadraticForm
 #check @TauCeti.hessianQuadraticForm_apply
+#check @TauCeti.hessianQuadraticForm_def
+#check @TauCeti.isHermitian_toMatrix_toBilinForm_fderiv_fderiv
+#check @TauCeti.IsNondegenerateCriticalPoint.isUnit_det_toMatrix_toBilinForm_fderiv_fderiv
+#check @TauCeti.IsNondegenerateCriticalPoint.signature_toMatrix_toBilinForm_fderiv_fderiv
+#check @LinearMap.BilinForm.signature_toMatrix
+#check @LinearMap.BilinForm.toMatrix
+#check @ContinuousLinearMap.toBilinForm
+#check @Pi.basisFun
 #check @TauCeti.hessianQuadraticForm_comp
 #check @TauCeti.morseIndex
 #check @TauCeti.morseIndex_def
@@ -597,7 +612,7 @@ end SeveralVariables
 #check @SchwartzMap
 #check @SchwartzMap.integral_fourier_smul_eq
 #check @ContDiffBump
-#check @ContDiffAt.contDiffAt_implicitFunction
+#check @TauCeti.exists_vertical_critical_section_of_contDiffOn
 #check @TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation
 #check @Matrix.signature
 #check @Matrix.signature_def
@@ -611,6 +626,8 @@ end SeveralVariables
 #check @TauCeti.Probability.mgf_inner_multivariateGaussian
 #check @PiLp.volume_preserving_ofLp
 #check @EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp
+#check @TauCeti.laplaceMethod_multivariate
+#check @TauCeti.exists_forall_abs_pow_mul_norm_integral_le
 
 /-! ## Layer 7: coalescing critical points -/
 

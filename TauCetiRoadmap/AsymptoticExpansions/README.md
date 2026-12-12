@@ -528,8 +528,9 @@ and `g` on `(0, ∞)` enter.
   integral `e^{−z t_k}/(z + λ)` at `z`. Then `f − ∑_k (f(t_k+) − f(t_k−)) e_k`, redefined on the
   null set `{t₀, …, t_m}`, is a primitive of `f′ + λ ∑_k (f(t_k+) − f(t_k−)) e_k` on `[0, ∞)`
   with value `f(0+)` at `0`; apply the rule for derivatives of
-  [ArithmeticDirichletSeriesPartII §0.1a][ads2-01a] to it, and the terms in `λ` cancel. The case
-  `m = 0` is that rule (DLMF 1.14.27), consumed and not restated.
+  [ArithmeticDirichletSeriesPartII §0.1a][ads2-01a], Tau Ceti's
+  `TauCeti.hasLaplace_deriv_of_primitive`, to it, and the terms in `λ` cancel. The case `m = 0` is
+  that rule (DLMF 1.14.27), consumed and not restated.
 - **Inversion at jumps**: suppose further that `f` is locally piecewise `C¹` on
   `[0, ∞)`: for every `T > 0` there are `0 = t₀ < t₁ < ⋯ < t_m = T` such that on each
   `(t_{k−1}, t_k)` the function `f` agrees with a function that is `C¹` on `[t_{k−1}, t_k]`. Then
@@ -540,7 +541,8 @@ and `g` on `(0, ∞)` enter.
   `C¹` there; `0` to the left of `0`); apply the pointwise inversion at points of bounded
   variation of [AnalyticNumberTheoryPartIII §7.3][ant3-73], whose limit is the mean of the
   one-sided limits. In the same way, the inversion of 4.4 at points where `q` is differentiable
-  is the one-sided case of the Dini-point form of §7.3: differentiability at `t` bounds the Dini
+  is the one-sided case of the Dini-point form of §7.3, Tau Ceti's
+  `TauCeti.tendsto_truncated_laplaceInv_of_dini`: differentiability at `t` bounds the Dini
   quotient.
 
 *Proof route for Lerch's theorem.* Put `h = f − g`, so that `∫₀^∞ e^{−(σ+nb)t} h(t) dt = 0` for
@@ -587,8 +589,9 @@ integral the product of the two integrals (`MeasureTheory.integral_convolution`)
   `1/2`; a formula with limit `f(1) = 0` fails.
 - Inversion at `t = 0`: for the same `f` the limit at `t = 0` is `f(0+)/2 = 1/2`, not `f(0+) = 1`.
 
-*Needs:* Tau Ceti's `TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq`; Mathlib's
-`MeasureTheory.convolution`, `MeasureTheory.Integrable.integrable_convolution`,
+*Needs:* Tau Ceti's `TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq`,
+`TauCeti.hasLaplace_deriv_of_primitive` and `TauCeti.tendsto_truncated_laplaceInv_of_dini`;
+Mathlib's `MeasureTheory.convolution`, `MeasureTheory.Integrable.integrable_convolution`,
 `MeasureTheory.integral_convolution`, `MeasureTheory.withDensity_eq_iff_of_sigmaFinite`,
 `MeasurableEmbedding.map_injective` and `MeasureTheory.Measure.eqOn_open_of_ae_eq`;
 ArithmeticDirichletSeriesPartII §0.1a and AnalyticNumberTheoryPartIII §7.3 (for the prose
@@ -620,8 +623,9 @@ Layers 1 and 3; Mathlib `Complex.Gamma`, the identity theorem, the Riemann–Leb
 `tendsto_integral_exp_inner_smul_cocompact`, and the unbounded-rectangle Cauchy theorems; Tau
 Ceti's `TauCeti/Analysis/LaplaceTransform/Truncated.lean` (for 4.4).
 
-For 4.4a: Tau Ceti's `TauCeti/Probability/Moments/LaplaceDeterminacy.lean`, Mathlib's convolution
-and density lemmas, ArithmeticDirichletSeriesPartII §0.1a and AnalyticNumberTheoryPartIII §7.3.
+For 4.4a: Tau Ceti's `TauCeti/Probability/Moments/LaplaceDeterminacy/Basic.lean`, Mathlib's
+convolution and density lemmas, ArithmeticDirichletSeriesPartII §0.1a and
+AnalyticNumberTheoryPartIII §7.3.
 
 ## Layer 5: Laplace's method and saddle points
 
@@ -733,12 +737,18 @@ Laplace's method (5.9) and `ζ = i` those of stationary phase (6.4).
 `fderiv ℝ φ x = 0`, then `H = hessianMatrix φ x` is symmetric,
 `TauCeti.hessianQuadraticForm φ x v = vᵀHv` for every `v`,
 `TauCeti.IsNondegenerateCriticalPoint φ x` holds exactly when `det H ≠ 0`, and `Matrix.signature H`
-is `sigPos` of `TauCeti.hessianQuadraticForm φ x` minus `TauCeti.morseIndex φ x`. Route: symmetry of
-second derivatives (`ContDiffAt.isSymmSndFDerivAt`); expansion of `fderiv ℝ (fderiv ℝ φ) x v v` in
-the standard basis; Tau Ceti's `TauCeti.isNondegenerateCriticalPoint_iff_separatingLeft` with
-Mathlib's `LinearMap.BilinForm.nondegenerate_iff_det_ne_zero`; and `TauCeti.morseIndex_def`, by
-which the Morse index is `sigNeg` of the Hessian quadratic form, which is `Matrix.toQuadraticForm'`
-of `H` read through the standard basis.
+is `sigPos` of `TauCeti.hessianQuadraticForm φ x` minus `TauCeti.morseIndex φ x`. Route: `H` is
+`LinearMap.BilinForm.toMatrix b` of `(fderiv ℝ (fderiv ℝ φ) x).toBilinForm` for the standard basis
+`b = Pi.basisFun ℝ (Fin m)`, and Tau Ceti's lemmas on that matrix in any basis give the facts:
+symmetry is `TauCeti.isHermitian_toMatrix_toBilinForm_fderiv_fderiv`; the quadratic form is the
+expansion of `fderiv ℝ (fderiv ℝ φ) x v v` in the basis (`TauCeti.hessianQuadraticForm_apply`);
+nondegeneracy is `TauCeti.isNondegenerateCriticalPoint_iff_separatingLeft` with Mathlib's
+`LinearMap.BilinForm.nondegenerate_iff_det_ne_zero`, and one direction is
+`TauCeti.IsNondegenerateCriticalPoint.isUnit_det_toMatrix_toBilinForm_fderiv_fderiv`; and the
+signature is `LinearMap.BilinForm.signature_toMatrix` with `TauCeti.hessianQuadraticForm_def` and
+`TauCeti.morseIndex_def`. At a nondegenerate critical point the signature is therefore `m`
+minus twice the Morse index
+(`TauCeti.IsNondegenerateCriticalPoint.signature_toMatrix_toBilinForm_fderiv_fderiv`).
 
 **Checks.**
 
@@ -774,8 +784,12 @@ of `H` read through the standard basis.
   (`det H = 2`): the coefficients `j = 0, 1` are `2` and `−5/2`.
 
 *Needs:* Tau Ceti `TauCeti.IsNondegenerateCriticalPoint`, `TauCeti.hessianQuadraticForm`,
-`TauCeti.morseIndex`, `TauCeti.morseIndex_def`,
-`TauCeti.isNondegenerateCriticalPoint_iff_separatingLeft`, `Matrix.signature`,
+`TauCeti.hessianQuadraticForm_apply`, `TauCeti.hessianQuadraticForm_def`, `TauCeti.morseIndex`,
+`TauCeti.morseIndex_def`, `TauCeti.isNondegenerateCriticalPoint_iff_separatingLeft`,
+`TauCeti.isHermitian_toMatrix_toBilinForm_fderiv_fderiv`,
+`TauCeti.IsNondegenerateCriticalPoint.isUnit_det_toMatrix_toBilinForm_fderiv_fderiv`,
+`TauCeti.IsNondegenerateCriticalPoint.signature_toMatrix_toBilinForm_fderiv_fderiv`,
+`LinearMap.BilinForm.signature_toMatrix`, `Matrix.signature`,
 `Matrix.signature_def`, `Matrix.signature_diagonal` and `Matrix.signature_neg`; Mathlib `sigPos`,
 `sigNeg`, `Matrix.toQuadraticForm'`, `ContDiffAt.isSymmSndFDerivAt`,
 `LinearMap.BilinForm.toMatrix'_apply` and `LinearMap.BilinForm.nondegenerate_iff_det_ne_zero`.
@@ -1149,16 +1163,18 @@ neighbourhoods `X ∋ 0` and `Y ∋ 0` and a `C^∞` map `xc : Y → X` with `xc
 
 for `y ∈ Y`, `λ ≥ 1`, every `C^∞` amplitude `u` with support in `K` and every `S` bounding the
 `x`-derivatives of `u` of order at most `2k`, where `σ` is the signature of `∂ₓ²φ(0, 0)`. Hörmander,
-Theorem 7.7.6 (p. 222), for real `φ`. Route: Mathlib's implicit function theorem
-`ContDiffAt.contDiffAt_implicitFunction` with `n = ∞`, applied to `∇ₓφ`, gives a `C^∞` germ `xc` at
-`0`, and at nearby parameters by local uniqueness. Tau Ceti's critical-point continuation
+Theorem 7.7.6 (p. 222), for real `φ`. Route: Tau Ceti's critical section
+`TauCeti.exists_vertical_critical_section_of_contDiffOn` with `n = ∞` (the implicit function
+theorem applied to `∇ₓφ`; `det ∂ₓ²φ(0, 0) ≠ 0` makes the second derivative invertible) gives an
+open `Y ∋ 0` and a map `xc`, `C^∞` on `Y`, with `xc(0) = 0`, `∇ₓφ(xc(y), y) = 0` for `y ∈ Y`, and
+no other critical points of `φ(·, y)` near `(0, 0)`. Tau Ceti's critical-point continuation
 `TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation` (for a `C³`
-family it returns a `C²` branch) gives the rest: the branch is the only critical point near
-`(0, 0)`, the continued point is nondegenerate, and its Morse index is locally constant, so the
-signature `σ` is constant on `Y` (5.6). Hörmander's proof of Theorem 7.7.5 is uniform in `y`,
-because every constant in it depends only on bounds for finitely many derivatives of `φ` and on a
-lower bound for `|det ∂ₓ²φ|`; the constant of weighted integration by parts (6.3) is uniform in the
-phase for this reason.
+family it returns a `C²` branch, which by local uniqueness agrees with `xc` near `0`) gives the
+rest: the continued point is nondegenerate and its Morse index is locally constant, so the
+signature `σ` is constant on `Y`, after shrinking `Y` (5.6). Hörmander's proof of Theorem 7.7.5
+is uniform in `y`, because every constant in it depends only on bounds for finitely many
+derivatives of `φ` and on a lower bound for `|det ∂ₓ²φ|`; the constant of weighted integration by
+parts (6.3) is uniform in the phase for this reason.
 
 **Checks.**
 
@@ -1171,7 +1187,7 @@ phase for this reason.
 - The signature is that at `y = 0` only on a small `Y`: `φ(x, y) = (1 − y) x²/2` has signature
   `1` for `y < 1` and `−1` for `y > 1`, and is degenerate at `y = 1`.
 
-*Needs:* 5.6, 6.3, 6.4; Mathlib `ContDiffAt.contDiffAt_implicitFunction`; Tau Ceti
+*Needs:* 5.6, 6.3, 6.4; Tau Ceti `TauCeti.exists_vertical_critical_section_of_contDiffOn`,
 `TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`,
 `TauCeti.morseIndex` and `Matrix.signature`.
 
@@ -1195,8 +1211,8 @@ variables on intervals.
 
 6.3–6.5: 1.1, 5.6–5.8; non-stationary phase from
 QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i); Tau Ceti `Matrix.signature` and the
-critical-point continuation; Mathlib `SchwartzMap` and its Fourier transform, and the implicit
-function theorem.
+critical-point continuation and critical section; Mathlib `SchwartzMap` and its Fourier
+transform.
 
 ## Layer 7: coalescing critical points
 
@@ -2094,17 +2110,19 @@ consume them (see [Downstream consumers](#downstream-consumers)).
   Layer 6 are improper integrals under DLMF's own hypotheses.
 - The Laplace-transform foundations that 4.4a consumes or borders. The Laplace-transform
   predicate with its value API and the rule for the transform of a derivative of a primitive
-  (DLMF 1.14.27) are ArithmeticDirichletSeriesPartII §§0.1–0.1a; 4.4a derives the rule with jumps
-  from it. Pointwise inversion of two-sided Laplace and Mellin transforms at points of bounded
-  variation and at Dini points, with the windowed error, is AnalyticNumberTheoryPartIII §7.3; 4.4a
-  states only its one-sided form at jumps. Laplace transforms of finite measures on `ℝ≥0`, their
-  uniqueness and the transform of a convolution of measures are Tau Ceti's; 4.4a treats functions,
-  and its Lerch theorem rests on that uniqueness. BorelSummabilityAndResurgence §4.2 states the
-  product formula for Laplace integrals, along a rotated ray, of segment convolutions of
-  holomorphic germs, with the holomorphy and growth of the convolution; its product formula is the
-  convolution theorem of 4.4a for the restrictions to the ray. FractionalCalculusAndMittagLeffler
-  §1.3 states the Laplace rule of the Riemann–Liouville integral, the convolution with
-  `t^{α−1}/Γ(α)`.
+  (DLMF 1.14.27) are ArithmeticDirichletSeriesPartII §§0.1–0.1a, which Tau Ceti implements as
+  `TauCeti.HasLaplace` and `TauCeti.hasLaplace_deriv_of_primitive`; 4.4a derives the rule with
+  jumps from it. Pointwise inversion of two-sided Laplace and Mellin transforms at points of
+  bounded variation and at Dini points, with the windowed error, is AnalyticNumberTheoryPartIII
+  §7.3, whose Dini-point Laplace form is Tau Ceti's `TauCeti.tendsto_truncated_laplaceInv_of_dini`;
+  4.4a states only its one-sided form at jumps. Laplace transforms of finite measures on `ℝ≥0`,
+  their uniqueness and the transform of a convolution of measures are Tau Ceti's; 4.4a treats
+  functions, and its Lerch theorem rests on that uniqueness. BorelSummabilityAndResurgence §4.2
+  states the product formula for Laplace integrals, along a rotated ray, of segment convolutions
+  of holomorphic germs, with the holomorphy and growth of the convolution; its product formula is
+  the convolution theorem of 4.4a for the restrictions to the ray.
+  FractionalCalculusAndMittagLeffler §1.3 states the Laplace rule of the Riemann–Liouville
+  integral, the convolution with `t^{α−1}/Γ(α)`.
 - The Morse lemma and the Hessian index, which Tau Ceti proves (see
   [Exact supplier contracts](#exact-supplier-contracts)), and the material on integrals over `ℝ^m`
   listed in [Excluded material](#excluded-material) under its owners. The integrals over `ℝ^m` of
@@ -2127,8 +2145,13 @@ Neither 6.4 nor RiemannHypothesisForDirichletLFunctions/PositivityOfDirichletSer
 on `ℂ^n`, uniform in `g`, with Banach-valued amplitudes and `2n + 2` derivatives, while 6.4 at
 `k = 1` and `m = 2n` covers those phases (signature `0`) with `2n + 3` derivatives, scalar
 amplitudes, no uniformity in the phase and every real phase of any signature. Likewise the leading
-term of 5.9 and the normalized Laplace limit of §7.1 of that roadmap, which has an integer
-parameter and a global majorant, are independent statements.
+term of 5.9 and the normalized Laplace limit of §7.1 of that roadmap (Tau Ceti's
+`TauCeti.laplaceMethod_multivariate`), which has an integer parameter and a global majorant, are
+independent statements. Tau Ceti's non-stationary phase bounds in
+`TauCeti/Analysis/Fourier/NonstationaryPhase/` (for instance
+`TauCeti.exists_forall_abs_pow_mul_norm_integral_le`) have constants depending on the amplitude;
+6.3 and 6.4 need constants linear in finitely many derivative norms of it, and consume
+QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i) for them.
 
 ## Exact supplier contracts
 
@@ -2150,12 +2173,15 @@ Residues and the residue theorem, in `TauCeti/Analysis/Contour/Residue/`: `TauCe
 is the coefficient of `(z − z₀)⁻¹` of the Laurent expansion. 5.3 and Layer 8 compute these
 residues and add the vertical-line shift with decay hypotheses; they define no new residue notion.
 
-### From [ArithmeticDirichletSeriesPartII §0.1a][ads2-01a]
+### From [ArithmeticDirichletSeriesPartII §0.1a][ads2-01a], implemented in Tau Ceti
 
 - **The transform of a derivative of a primitive**: if `f, f′ : ℝ → ℂ` satisfy
   `f(t) = f(0) + ∫₀ᵗ f′(u) du` for every `t ≥ 0`, and `t ↦ e^{−zt} f(t)` and `t ↦ e^{−zt} f′(t)`
   are integrable on `(0, ∞)`, then `∫₀^∞ e^{−zt} f′(t) dt = z ∫₀^∞ e^{−zt} f(t) dt − f(0)`, for
-  every complex `z`. 4.4a derives from it the rule for derivatives with jumps.
+  every complex `z`. It is `TauCeti.hasLaplace_deriv_of_primitive` in
+  `TauCeti/Analysis/LaplaceTransform/Basic.lean`, stated with the predicate `TauCeti.HasLaplace`
+  (integrability of `t ↦ e^{−zt} f(t)` on `(0, ∞)` and the value of its integral). 4.4a derives
+  from it the rule for derivatives with jumps.
 
 ### From [AnalyticNumberTheoryPartIII §7.3][ant3-73]
 
@@ -2163,7 +2189,9 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   `g : ℝ → ℂ` and real `c` with `u ↦ e^{−cu} g(u)` integrable on `ℝ`, `G(c + iy)` its two-sided
   Laplace integral, and `g` of bounded variation on some `[u₀ − δ, u₀ + δ]` with `δ > 0`,
   `(2π)⁻¹ ∫_{−T}^{T} G(c + iy) e^{(c+iy)u₀} dy → (g(u₀−) + g(u₀+))/2` as `T → ∞`. 4.4a applies
-  it to the zero extension of a locally piecewise `C¹` function.
+  it to the zero extension of a locally piecewise `C¹` function. The Dini-point form of this
+  inversion, with limit `g(u₀)`, is Tau Ceti's `TauCeti.tendsto_truncated_laplaceInv_of_dini`
+  (`TauCeti/Analysis/LaplaceTransform/Dini.lean`); 4.4a cites it for 4.4.
 
 ### From [QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.1, item 1.3][qom-13]
 
@@ -2201,7 +2229,7 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   `TauCeti.IsFrobeniusIntegrableAt`). None of it treats analytic equations in the complex domain.
   The regular singular points of 10.3 are unrelated to that Frobenius theorem, and their names
   avoid the word `frobenius`.
-- `TauCeti/Probability/Moments/LaplaceDeterminacy.lean` has
+- `TauCeti/Probability/Moments/LaplaceDeterminacy/Basic.lean` has
   `TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq`: two finite measures `μ`, `ν` on
   `ℝ≥0` with `∫ e^{−nx} dμ(x) = ∫ e^{−nx} dν(x)` for every `n ∈ ℕ` are equal. 4.4a proves Lerch's
   theorem from it.
@@ -2213,15 +2241,28 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   `TauCeti.morseIndex` with `TauCeti.morseIndex_def` (it is `sigNeg` of the Hessian form); and the
   Morse lemma on a neighbourhood,
   `TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn`: a chart `ψ`, `C^n` in
-  both directions, with `ψ(a) = 0` and `g = g(a) + ½ D²g(a)(ψ, ψ)` on its source. 5.6 and 5.8 use
-  them. 6.5 uses the critical-point continuation
+  both directions, with `ψ(a) = 0` and `g = g(a) + ½ D²g(a)(ψ, ψ)` on its source. For the matrix
+  of the second derivative in a basis (`LinearMap.BilinForm.toMatrix` of
+  `ContinuousLinearMap.toBilinForm`) it proves symmetry
+  (`TauCeti.isHermitian_toMatrix_toBilinForm_fderiv_fderiv`) and, at a nondegenerate critical
+  point, invertibility
+  (`TauCeti.IsNondegenerateCriticalPoint.isUnit_det_toMatrix_toBilinForm_fderiv_fderiv`) and the
+  signature `dim − 2 · index`
+  (`TauCeti.IsNondegenerateCriticalPoint.signature_toMatrix_toBilinForm_fderiv_fderiv`). 5.6 and
+  5.8 use them. 6.5 uses the critical section
+  `TauCeti.exists_vertical_critical_section_of_contDiffOn`: for a `C^{n+1}` family whose slice at
+  `a` has a critical point `c` with invertible second derivative, a `C^n` map `h` on an open
+  `U ∋ a` with `h(a) = c` whose values are critical points of the slices, and near `(a, c)` the
+  only ones. It also uses the critical-point continuation
   `TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`: for a `C³`
   family with a nondegenerate critical point it gives a `C²` branch of critical points, locally the
   only one, nondegenerate, with locally constant Morse index.
 - `TauCeti/LinearAlgebra/Matrix/Signature.lean` defines the signature of a square matrix,
   `Matrix.signature A = sigPos A.toQuadraticForm' − sigNeg A.toQuadraticForm'`
-  (`Matrix.signature_def`), with `Matrix.signature_diagonal`, `Matrix.signature_neg` and
-  `Matrix.signature_add_transpose`. 5.6 and 6.3–6.5 use it for the phase factor `e^{iπ sgn H/4}`.
+  (`Matrix.signature_def`), with `Matrix.signature_diagonal`, `Matrix.signature_neg`,
+  `Matrix.signature_add_transpose` and, for the matrix of a bilinear form in a basis,
+  `LinearMap.BilinForm.signature_toMatrix` (`sigPos − sigNeg` of its quadratic form). 5.6 and
+  6.3–6.5 use it for the phase factor `e^{iπ sgn H/4}`.
 - `TauCeti/Probability/Distributions/Gaussian/` writes the multivariate Gaussian law with positive
   definite covariance as Lebesgue measure with a density,
   `TauCeti.Probability.multivariateGaussian_eq_withDensity` with
@@ -2254,7 +2295,6 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   `EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp` to move integrals between
   `Fin m → ℝ` and `EuclideanSpace ℝ (Fin m)`. Mathlib has no Gaussian integral with a purely
   imaginary quadratic exponent.
-- The implicit function theorem with smoothness, `ContDiffAt.contDiffAt_implicitFunction`.
 - The indices of inertia `sigPos` and `sigNeg` (in the root namespace),
   `Matrix.toQuadraticForm'`, `Matrix.PosDef`, `Matrix.IsHermitian.spectral_theorem`,
   `LinearMap.BilinForm.nondegenerate_iff_det_ne_zero` and `LinearMap.BilinForm.toMatrix'_apply`;
