@@ -255,13 +255,72 @@ Consume HopfBraidingAndDoubles §§0.1,1.1,2.2; no ribbon existence is asserted.
 The trivial action gives the tensor-product algebra. The inversion action
 of C₂ on k[C₃] gives the semidirect-group algebra k[S₃], with noncommuting
 mixed factors. The general coherent action of 0.1, including nontrivial η,
-is not replaced by this strict Hopf-automorphism specialization.
+is not replaced by this strict Hopf-automorphism specialization; 1.1b
+retains nontrivial coherence for finite normal extensions.
 
 *Needs:* 0.1/1.1; HopfologicalAlgebra §3.1 for the generic algebra, universal
 property and compatible modules; the existing Hopf module tensor/dual
 suppliers above. This is a derived specialization of those suppliers and
 [EGNO] §4.15's action formalism, with explicit formulas proved here; it is
 not a claim that a numbered EGNO theorem already states this whole comparison.
+
+### 1.1b Finite normal extensions and nontrivial action coherence
+
+For a finite group E and a specified normal subgroup N, put Q=E/N and
+choose a normalized section s:Q→E, s_e=e. Define
+`φ_q(n)=s_q n s_q^-1`, `c_qr=s_q s_r s_(qr)^-1∈N` and
+`d_qr=s_(qr)^-1 s_q s_r=s_(qr)^-1 c_qr s_(qr)∈N`.
+Prove membership and the group-word identities
+`φ_q φ_r=Ad(c_qr)φ_(qr)` and
+`c_qr c_(qr,t)=φ_q(c_rt)c_(q,rt)`. Neither φ being a homomorphism nor
+c=1 is assumed. N may be nonabelian; use the given E's multiplication.
+Abelian/scalar factor-set or H² APIs of CohomologyOfGroups require their
+own kernel hypotheses and cannot replace these general crossed identities.
+
+On a representation π of N let T_q have the same vector space with
+`π_q(n)=π(s_q^-1 n s_q)`. The comparison
+`η_(q,r),V=π(d_qr):T_q T_r V→T_(qr)V` is N-linear: the source action is
+`π(d_qr^-1)π(s_(qr)^-1 n s_(qr))π(d_qr)`.
+Prove naturality on actual intertwining maps, identity-on-vector tensor
+comparisons and their unit diagrams. For triple q,r,t the two coherence
+composites act by `d_(qr,t)φ_t^-1(d_qr)` and `d_(q,rt)d_rt`; both equal
+`s_(qrt)^-1 s_q s_r s_t`. Retain the pullback in η_(q,r),T_t(V).
+
+An equivariant object is π and invertible maps u_q, u_e=id, with
+`u_q π(n)=π(φ_q(n))u_q` and `u_q u_r=π(c_qr)u_(qr)`.
+The latter follows from `u_(qr)η_(q,r)=π(c_qr)u_(qr)` with this exact
+coherence direction. Construct the actual tensor equivalence
+`Rep_fd(E) ≃ Rep_fd(N)^Q`: restriction sends ρ to π=ρ|N and u_q=ρ(s_q);
+the inverse sends the unique x=n s_q to `ρ(x)=π(n)u_q`.
+The multiplication formula is
+`(n s_q)(m s_r)=n φ_q(m)c_qr s_(qr)`.
+Prove both inverse functors, all intertwining-map comparisons, and the
+natural restriction/forgetful diagrams. Tensor structure uses the same
+π tensor action and u_q^V⊗u_q^W; prove the actual module and unit/coherence
+comparisons, symmetry for the ordinary flip, and the contragredient dual
+comparison. The equivalence over any field uses no semisimplicity;
+Maschke's invertible |E| premise stays at its separate semisimple endpoint.
+
+For s'_q=b_q s_q, b_q∈N and b_e=e, prove
+`φ'_q=Ad(b_q)φ_q`, `c'_qr=b_q φ_q(b_r)c_qr b_(qr)^-1`.
+The tensor natural comparison T'_q→T_q is `π(φ_q^-1(b_q))`, and transports
+`u'_q=π(b_q)u_q`. Prove its η/unit compatibility and the same E-action,
+so section-independence means a specified coherent equivalence, not literal
+equality of raw chosen actions. A homomorphic section recovers 1.1a with
+H=k[N]; N={e} and Q={e} give the expected restriction controls.
+
+**Non-split control.** For N=C₂⊂E=C₄, Q=C₂ and an order-four generator
+a representing the nontrivial quotient class, φ is trivial but c_(q,q)=a².
+Thus η_(q,q)=π(a²) and u_q²=π(a²). Over ℂ the N-character π(a²)=−1
+extends with u_q=±i; replacing coherence by a strict trivial action would
+wrongly impose u_q²=1 on that same restricted object.
+
+*Needs:* 0.1/1.1's full coherent action and existing finite group/representation,
+quotient, tensor and natural-isomorphism APIs. This worked specialization is
+[EGNO] Exercise 4.15.3 (printed p.86), with the exact section formulas proved
+here. It introduces no nonabelian cohomology classifier or generic group-
+extension construction. Stabilizer scalar cocycles remain 1.2, and higher
+fusion-category extensions retain their own owner.
 
 ### 1.2 Simple objects and stabilizer cocycles
 
