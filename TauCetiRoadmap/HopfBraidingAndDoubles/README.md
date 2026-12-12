@@ -239,6 +239,58 @@ Exercise 8.6.4(i) for factorizability; [Kassel] Chapter IX.
 - A cotriangular bicharacter satisfies `R(a,b)R(b,a)=1`, not merely
   `R(a,b)=R(b,a)`.
 
+## Finite-group double: exact basis and convention comparisons
+
+Refine the existing `D(kG)` worked example over any field k and finite group
+G, including the trivial group. Use the specified standard presentation
+`D_std=Fun(G,k)⋊kG` with basis `e(x,g)=δ_x⊗g` and
+
+`e(x,g)e(y,h)=[x=g y g⁻¹]e(x,gh)`,
+`Δe(x,g)=Σ_(ab=x)e(a,g)⊗e(b,g)`,
+`S(e(x,g))=e(g⁻¹x⁻¹g,g⁻¹)`.
+
+Write `d_x=e(x,1)` and `t_g=Σ_x e(x,g)`. Compare this actual Hopf algebra
+with §3.1's EGNO presentation, whose function factor is `Fun(G,k)^cop`:
+prove the Hopf isomorphism `J(e_E(x,g))=e(x⁻¹,g)`. Inversion is equivariant
+for conjugation and reverses the function coproduct. With
+`R=Σ_x d_x⊗t_x`, prove
+
+`(J⊗J)(R_E)=R₂₁⁻¹` and `(J⊗J)((R_E)₂₁⁻¹)=R`.
+
+Thus the centre-inversion comparison, rather than an unchanged R-matrix,
+identifies the standard left-left Yetter–Drinfeld braiding
+`v_x⊗w↦x·w⊗v_x`. Source: [EGNO] Proposition8.3.8 and Example8.3.9,
+printedp199; the basis and inverse comparisons here are derived targets.
+
+Use the actual dual basis `e*(a,b)` for the finite linear dual. Establish
+the following two tensor expansions and Drinfeld-map identities with the
+§3.2 convention `Φ_Q(f)=(id⊗f)(Q)`:
+
+| R-matrix | Monodromy tensor Q | Dual-basis image | Inverse index map |
+| --- | --- | --- | --- |
+| `R` | `Σ_(s,t)e(sts⁻¹,s)⊗e(s,t)` | `e*(a,b)↦e(aba⁻¹,a)` | `(x,g)↦(g,g⁻¹xg)` |
+| `R_rev=R₂₁⁻¹` | `Σ_(t,s)e(t,s⁻¹)⊗e(t⁻¹st,t⁻¹)` | `e*(a,b)↦e(b⁻¹,b⁻¹a⁻¹b)` | `(x,g)↦(x⁻¹g⁻¹x,x⁻¹)` |
+
+Prove each displayed index map and its inverse are mutual inverses, and
+lift them to the specified linear equivalence `D_std*≃ₗ[k]D_std`.
+This gives concrete factorizability in both presentations without equating
+the two Drinfeld maps or assuming a categorical nondegeneracy theorem.
+The calculation uses no division by |G| and no semisimplicity hypothesis.
+
+For the same R, identify `u=Σ_x d_x t_(x⁻¹)`, `v=u` and
+`v⁻¹=Σ_x d_x t_x`; verify centrality, `S(u)=u` and the ribbon coproduct,
+not merely `S²=id`. The pivot is1 and the twist acts by x on an x-graded
+vector. For `R_rev`, identify `u_rev=v_rev=u⁻¹`, with reversed twist u.
+Compare these choices through J and §3.1's centre inversion. No fusion
+conclusion is made when char(k) divides |G|, and this group-double example
+does not assert ribbon existence for every finite Hopf double.
+
+**Acceptance:** Construct the actual factor/basis/dual-basis maps, the Hopf
+comparison J, both Q expansions and both inverse permutations; prove the
+same-carrier R, braiding, pivot and twist comparisons. Reuse §0.2's finite
+dual and §1–3's existing dictionaries. These are implementation targets;
+no new native proof qualification is claimed by the explicit formulas.
+
 ## Scope and ownership
 
 This roadmap owns the R-matrix/ribbon dictionaries, their comparison with
