@@ -452,7 +452,7 @@ into `π′`; the quotient then factors through `I(σ)/P(T)I(σ)`, which has fin
 `k` with §0.6. The hypothesis `F = ℚ_p` enters through this finite-length step; for general `F`,
 CDN23, Remarque 1.18, p. 16, records Emerton's conjecture that nonzero admissible quotients of
 `I(σ)` have finite length. *Needs:* FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15 (the
-operator `T`, freeness, and gap:barthel-livne-finite-codimension); PadicLocalLanglandsForGL2Qp
+operator `T` and freeness) and R07.5.16 (the finite codimension); PadicLocalLanglandsForGL2Qp
 §2.7; §0.6.
 
 **Checks.**
@@ -549,10 +549,10 @@ extension `E` of `π` by `π′` and `z ∈ Z` the endomorphism `ζ(z)⁻¹z −
 `G`-map `π → π′`, additive and locally constant in `z`; this gives an exact sequence
 `0 → Ext¹_{G,ζ}(π, π′) → Ext¹_G(π, π′) → Hom_cont(Z, Hom_G(π, π′))`, whose last term is `0` unless
 `π ≅ π′`, and is `Hom_cont(ℚ_p^×, k′)`, of dimension `2` for odd `p` and `3` for `p = 2`, when
-`π ≅ π′`. `Ext¹_{G,ζ}(π, π′)` is finite-dimensional by gap:fixed-central-character-ext1-finite, and
+`π ≅ π′`. `Ext¹_{G,ζ}(π, π′)` is finite-dimensional by PadicLocalLanglandsForGL2Qp §6.13, and
 it vanishes unless `π′` lies in the block of `π` (PadicLocalLanglandsForGL2Qp §5.1), a finite set
 by the list of blocks of §5.2, which includes the blocks of `p = 2` and `p = 3`. *Needs:* §0.6;
-PadicLocalLanglandsForGL2Qp §§2.7, 5.1 and 5.2 (with gap:fixed-central-character-ext1-finite).
+PadicLocalLanglandsForGL2Qp §§2.7, 5.1, 5.2 and 6.13.
 
 **Checks.**
 
@@ -632,10 +632,10 @@ PadicLocalLanglandsForGL2Qp §§0.3, 2.7 (and its gap); NoncommutativeAndEquivar
 
 ### Dependencies
 
-Layer 0; PadicLocalLanglandsForGL2Qp §§0.3, 2.7, 2.9, 5.1, 5.2 (with
-gap:ext1-finite-length-into-compact-induction and gap:fixed-central-character-ext1-finite);
+Layer 0; PadicLocalLanglandsForGL2Qp §§0.3, 2.7, 2.9, 5.1, 5.2, 6.13 (with
+gap:ext1-finite-length-into-compact-induction);
 FiniteFlatGroupsAndIntegralPadicHodgeTheory
-R07.5.15 (with gap:barthel-livne-finite-codimension); SmoothRepresentationsOfLocalGroups
+R07.5.15, R07.5.16; SmoothRepresentationsOfLocalGroups
 *smooth-dual*, *compact-induction*, *frobenius-reciprocity*, *induction-exactness*;
 NoncommutativeAndEquivariantIwasawa §F.1.
 
@@ -807,10 +807,10 @@ supersingular constituents: an irreducible constituent `π` is admissible and fi
 so over a finite extension `k′` of `k` it splits into absolutely irreducible pieces (§0.6), each of
 which, extended to `k̄`, has scalar endomorphisms and so a central character, and is finitely
 presented, hence not supersingular (PadicLocalLanglandsForGL2Qp §2.9(i)); by
-gap:barthel-livne-ordinary-classification it is a character, a Steinberg twist or a principal
+FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.18 it is a character, a Steinberg twist or a principal
 series, defined over a finite extension of `k′` by §0.6. *Needs:* §§0.1, 0.3, 0.4, 0.6, 1.2, 2.3;
-PadicLocalLanglandsForGL2Qp §§2.7, 2.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15
-(gap:barthel-livne-ordinary-classification).
+PadicLocalLanglandsForGL2Qp §§2.7, 2.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15,
+R07.5.18.
 
 Prove that the ordinary irreducibles and the inductions of finite torus representations lie in
 `𝒞_𝒪(G)`, for every finite `F/ℚ_p`: for smooth characters `χ, χ₁, χ₂ : F^× → k^×`, the
@@ -824,7 +824,7 @@ and 4.1.7, pp. 27–29), and admissibility passes to the subrepresentation `χ�
 quotient of the finitely presented `c-Ind_K^G σ` by the image of the endomorphism
 `ϖ − ζ_σ(ϖ)`, `ζ_σ` the central character of `σ`, hence finitely presented (§§0.3–0.4), and
 `I(σ) ⊗ (χ′∘det) ≅ c-Ind_{KZ}^G(σ ⊗ χ′∘det)` is again of this form. After extension to `k̄`,
-gap:ordinary-irreducible-hecke-presentation writes `V = Ind_B^G(χ₁ ⊗ χ₂)` with `χ₁ ≠ χ₂`, and
+FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.17 writes `V = Ind_B^G(χ₁ ⊗ χ₂)` with `χ₁ ≠ χ₂`, and
 `V = St ⊗ χ∘det`, as the quotient of such an `I(σ) ⊗ (χ′∘det)` by a finitely generated
 subrepresentation, so `V ⊗_k k̄` is finitely presented (§0.4). The weight, the character, the
 surjection and the finitely many generators of its kernel are defined over a finite extension `k′`
@@ -839,7 +839,7 @@ finite-dimensional and split into characters over a finite extension of `k` (`T`
 induction, closure under extensions (§0.4) and the same descent conclude. *Needs:* §§0.1, 0.3,
 0.4, 0.6, 2.1, 2.3; SmoothRepresentationsOfLocalGroups *smooth-induction*, *compact-induction*,
 *induction-exactness*; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15 (`compactInduction`,
-`heckeOperatorT`, gap:ordinary-irreducible-hecke-presentation).
+`heckeOperatorT`) and R07.5.17.
 
 API:
 
@@ -871,7 +871,7 @@ API:
   constants splitting off because the augmentation sends the constant function `1` to
   `q + 1 = 1 ≠ 0` in `k`; the complement `St_q`, of dimension `q`, meets the constants in `0` and so
   maps injectively to the Steinberg quotient, matching the weight of dimension `q` in
-  gap:ordinary-irreducible-hecke-presentation. `I(1)/(T − 1)` has the opposite orientation: the
+  FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.17(ii). `I(1)/(T − 1)` has the opposite orientation: the
   augmentation makes the trivial character its quotient, the Steinberg being its subrepresentation
   (Layer 1, Examples).
 - Finite length over `𝒪`, not finite generation, is the hypothesis on `U`: for `U = 𝒪` with trivial
@@ -899,7 +899,7 @@ API:
   `π` is not admissible. It is supersingular, a quotient of `I(σ)/(T)` for the weights `σ` of its `K`-socle,
   its Hecke eigenvalues being those of supersingular representations (LE19, p. 2); consistently,
   it is none of the characters, Steinberg twists and irreducible principal series of the
-  Barthel–Livné classification (gap:barthel-livne-ordinary-classification), all of which are
+  Barthel–Livné classification (FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.18), all of which are
   admissible, as this section proves for the ordinary irreducibles. Such `π` lies outside `𝒞` by
   failing admissibility; the previous Check does not apply to it.
 
@@ -911,12 +911,12 @@ cokernel of the counit `ι_V : Ind_{B̄}^G Ord_B(V) → V` are finite `𝒪`-mod
 1.31–1.32 and Proposition 1.33, p. 21). Route: after a finite extension of `k`, which `Ord_B` and
 its derived functors commute with (§2.1), the constituents of an object of `𝒞_𝒪(G)` are
 characters, Steinberg twists and principal series (§2.4, through
-gap:barthel-livne-ordinary-classification), on which `R¹Ord_B` vanishes by §2.2; an object with
+FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.18), on which `R¹Ord_B` vanishes by §2.2; an object with
 zero ordinary part has only character constituents, `Ord_B` being nonzero on Steinberg twists and
 principal series (§2.2); apply `Ord_B` to the counit, to its image and to its kernel, which lies in
 `𝒞_𝒪(G)` because `Ind_{B̄}^G Ord_B(V)` does (§2.4, `Ord_B(V)` being of finite length over `𝒪`) and
 `𝒞_𝒪(G)` is closed under subobjects. *Needs:* §§2.1, 2.2, 2.4; FiniteFlatGroupsAndIntegralPadicHodgeTheory
-R07.5.15 (gap:barthel-livne-ordinary-classification, gap:ordinary-irreducible-hecke-presentation).
+R07.5.15, R07.5.17 and R07.5.18.
 
 **Checks.**
 
@@ -1006,8 +1006,8 @@ Layers 0 and 1 (§1.2, used in §2.4); PotentialAutomorphyInfrastructure §3.7;
 CompletedCohomologyAndLocalGlobalCompatibility §0.1 (the `F = ℚ_p` functor of §2.1);
 SmoothRepresentationsOfLocalGroups SR.0d.1 and SR.2.1; Tau Ceti
 `TauCeti.ContCohomology.coindAcyclic`; Mathlib `ContRepresentation.coind`; PadicLocalLanglandsForGL2Qp
-§§0.1, 2.6, 2.7, 2.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15 (with
-gap:barthel-livne-ordinary-classification and gap:ordinary-irreducible-hecke-presentation);
+§§0.1, 2.6, 2.7, 2.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.5.15, R07.5.17,
+R07.5.18;
 CompletedCohomologyPartII F.1.
 
 ## Layer 3: Tame weights and extension coordinates
@@ -2424,7 +2424,7 @@ It leaves to other roadmaps, by section:
   (non-finite-presentation of supersingulars): §2.9; blocks, the Gabriel decomposition and
   projective envelopes: §§5.1, 5.3; the list of blocks, each a finite set of irreducibles: §5.2,
   with the finiteness of `Ext¹` between irreducibles with a fixed central character
-  (gap:fixed-central-character-ext1-finite); the finite-residue fundamental characters and the
+  (§6.13); the finite-residue fundamental characters and the
   coefficient-linear torsion dual `Hom_𝒪(M, L/𝒪)` of a discrete torsion module: §0.3; Schikhof
   duality and admissible Banach representations: §0.1;
 - Serre weights of `GL₂(F)` for every local field, `I(σ) = c-Ind_{KZ}^G σ`, its Hecke algebra
@@ -2433,8 +2433,8 @@ It leaves to other roadmaps, by section:
   every `F` the declarations of PadicLocalLanglandsForGL2Qp §§2.7–2.8 for `F = ℚ_p`; for every
   finite `F/ℚ_p`, the Barthel–Livné classification of the non-supersingular
   irreducibles and the presentation of irreducible principal series and Steinberg twists by Hecke
-  quotients of `I(σ)`: the same section (gap:barthel-livne-ordinary-classification,
-  gap:ordinary-irreducible-hecke-presentation);
+  quotients of `I(σ)`: R07.5.18 and R07.5.17 of the same roadmap; the finite codimension of the
+  `I₁`-invariants of a nonzero subrepresentation of `I(σ)`: R07.5.16;
 - ordinary parts as `N(𝒪)`-invariants with the transfer Hecke action of the positive torus,
   followed by localisation: PotentialAutomorphyInfrastructure §3.7 (`LocalOrdinaryParts`); their
   derived version, `N(𝒪)`-invariants derived in the smooth monoid category and then localised: the
@@ -2682,12 +2682,11 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
 - §4.12: the tame types `σ(τ)` and `σ^cr(τ)` of `GL₂(𝒪_F)`, inflated from the principal series
   `Ind_B(θ₁ ⊗ θ₂)`, the cuspidal `Θ(θ)` or, for scalar types, `st ⊗ (θ ∘ det)` and `θ ∘ det`, with
   the twist rule and the lattice-independent reduction; used in §5.7 here.
-- What PadicLocalLanglandsForGL2Qp must provide (gap:fixed-central-character-ext1-finite): for
-  `G = GL₂(ℚ_p)`, every prime `p`, a finite field `k` of characteristic `p` and absolutely
+- §6.13: for `G = GL₂(ℚ_p)`, every prime `p`, a finite field `k` of characteristic `p` and absolutely
   irreducible smooth `k[G]`-modules `π, π′` with the same central character `ζ`, the space
   `Ext¹_{G,ζ}(π, π′)` in the category of smooth `k[G]`-modules with central character `ζ` is
-  finite-dimensional over `k` (CDN23, proof of Lemme 1.23, p. 18, which calls it classical), in
-  §5.2, where the `Ext¹` computations between irreducibles are cited but no finiteness is stated.
+  finite-dimensional over `k` (CDN23, proof of Lemme 1.23, p. 18, which calls it classical), and
+  zero unless `π` and `π′` lie in one block of §5.1; used in §1.4 here.
 - What PadicLocalLanglandsForGL2Qp must provide (gap:ext1-finite-length-into-compact-induction):
   for `G′ = GL₂(ℚ_p)/p^ℤ`, a smooth finite-length `k[G′]`-representation `π` and a Serre weight
   `σ`, the space `Ext¹_{G′}(π, I(σ))` is finite-dimensional over `k`, for every prime `p`
@@ -2702,25 +2701,24 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
   `F`; at `F = ℚ_p` they are PadicLocalLanglandsForGL2Qp §§2.7–2.8's after extension of scalars
   to `k̄`. A *supersingular* representation of `GL₂(F)` is an irreducible
   quotient of `I(σ)/(T)` for some Serre weight `σ` (CDN23, §1.2.1, p. 11).
-- What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:barthel-livne-finite-codimension):
-  for a Serre weight `σ` of `GL₂(F)` and a nonzero `G`-subrepresentation `π′ ⊆ I(σ)`, the
+- R07.5.16: for every finite `F/ℚ_p`, with `I₁ ⊂ K` the pro-`p` Iwahori subgroup,
+  a Serre weight `σ` of `GL₂(F)` and a nonzero `G`-subrepresentation `π′ ⊆ I(σ)`, the
   `I₁`-invariants `(π′)^{I₁}` have finite codimension in `I(σ)^{I₁}` (BARTHEL-LIVNE94, Proposition
-  18), in R07.5.15.
-- What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:barthel-livne-ordinary-classification):
-  for every finite `F/ℚ_p`, every irreducible smooth `k̄[GL₂(F)]`-module with central character
+  18); used in §1.1 here.
+- R07.5.18: for every finite `F/ℚ_p`, every irreducible smooth `k̄[GL₂(F)]`-module with central character
   that is not supersingular is a character `χ∘det`, a twist `St ⊗ χ∘det` of the Steinberg
   representation or a principal series `Ind_B^G(χ₁ ⊗ χ₂)` with `χ₁ ≠ χ₂`, where `χ, χ₁, χ₂` are
   smooth characters `F^× → k̄^×` (BARTHEL-LIVNE94, Theorems 33–34 and Corollary 36, as cited in
-  HU12, p. 16, and BP12, proof of Corollary 6.9, p. 44; CDN23, §1.2.1, pp. 11–12), in R07.5.15.
-- What FiniteFlatGroupsAndIntegralPadicHodgeTheory must provide (gap:ordinary-irreducible-hecke-presentation):
-  for every finite `F/ℚ_p`, every principal series `Ind_B^G(χ₁ ⊗ χ₂)` with `χ₁ ≠ χ₂` and every
+  HU12, p. 16, and BP12, proof of Corollary 6.9, p. 44; CDN23, §1.2.1, pp. 11–12); used in §§2.4–2.5
+  here.
+- R07.5.17: for every finite `F/ℚ_p`, every principal series `Ind_B^G(χ₁ ⊗ χ₂)` with `χ₁ ≠ χ₂` and every
   twist `St ⊗ χ∘det`, for smooth characters `χ, χ₁, χ₂ : F^× → k̄^×`, is the quotient of
   `I(σ) ⊗ (χ′∘det)` by a finitely generated `G`-subrepresentation, for some Serre weight `σ` and
   some smooth character `χ′ : F^× → k̄^×`: for the principal series the subrepresentation is the
   image of `T − λ` with `λ ≠ 0`, and for the Steinberg twist it is that image (with `σ` of
   dimension `q`) together with one further vector (BARTHEL-LIVNE94, Theorem 30, as used in HU12,
   proof of Théorème 3.27, p. 29; CDN23, §1.2.3, p. 12, and HU12, §5.1, p. 42, record the resulting
-  finite presentation), in R07.5.15.
+  finite presentation); used in §§2.4–2.5 here.
 
 ### From TauCetiRoadmap.PotentialAutomorphyInfrastructure
 
