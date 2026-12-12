@@ -328,17 +328,25 @@ Morita construction. All finite modules are semisimple, the vacuum is
 (1,trivial), `dim V_(a,ρ)=|K_a|dimρ`, and `Σ_i(dim V_i)²=|G|²`.
 Transport representatives and characters by explicit conjugation maps.
 Completeness is a theorem about these module equivalences. For every finite
-centralizer C over ℂ, prove here that its irreducible characters form a basis
-of the complex class functions on C, and hence `|Irr(C)|=|ConjClasses(C)|`.
-Use Maschke, Schur orthogonality and the regular-module decomposition;
-orthogonality alone proves independence, not spanning.
+centralizer C over ℂ, reuse `TauCeti.basisIrreducibleCharacter` and
+`TauCeti.card_irreducibleCharacters` from
+`TauCeti/RepresentationTheory/CharacterTable/Table.lean`. They give a basis
+of its complex class functions and `|Irr(C)|=|ConjClasses(C)|` under
+algebraic closure and invertibility of the group order. The representation-
+level interfaces `TauCeti.ClassFunction.basisOfIrreducibleCharacters` and
+`TauCeti.ClassFunction.le_span_irreducibleCharacters` in
+`CharacterTable/Completeness.lean` supply the chosen-family basis and
+spanning statements. Identify those supplied characters with the characters
+of the particular centralizer modules above; the generic basis and count
+are reused, not reconstructed.
 *Needs:* Mathlib `MonoidAlgebra`, `IsSemisimpleModule k[G] V` in
 `RepresentationTheory/Maschke.lean`, `Representation.ind` in
 `RepresentationTheory/Induced.lean`, and `FDRep.char_orthonormal` in
 `RepresentationTheory/Character.lean`; NoncommutativeFlatness §0.10 for
 matrix Morita and FiniteTensorAndExactModuleCategories §0.1 for the
 finite-linear restriction of progenerator equivalences. The particular
-matrix equivalence and character-count comparison are targets here.
+matrix-module comparison is a target here. The basis and count are supplied
+by the preceding TauCeti CharacterTable declarations, with their hypotheses.
 Mathlib's induced carrier is the diagonal coinvariant construction, with
 H-action `[h⊗w]↦[hg⁻¹⊗w]`. Prove the exact comparison with the left tensor
 model used here by `[h⊗w]↦h⁻¹⊗w`: its diagonal relation maps to the balanced
@@ -388,8 +396,11 @@ trivial G and m=1. The fixed-group rank is `Σ_a|Irr(C_G(a))|`.
 The field assertion concerns entries, independently of representation
 carrier descent. Sources: [CGR] Proposition 1(b), printed p. 10; its untwisted
 congruence statement in conclusion, printed p. 35 and the finite pair model.
-*Needs:* the preceding actual centralizer-induced modules, character basis
-and character-count comparison; Mathlib `FDRep.char_orthonormal`, finite
+*Needs:* the preceding actual centralizer-induced modules; TauCeti
+`basisIrreducibleCharacter`, `card_irreducibleCharacters`,
+`ClassFunction.basisOfIrreducibleCharacters` and
+`ClassFunction.le_span_irreducibleCharacters` from the two CharacterTable
+files specified above; Mathlib `FDRep.char_orthonormal`, finite
 function spaces, matrix change of basis and integer powers of commuting
 group elements. The cyclotomic-entry and exact-exponent comparisons are
 proved on these same modules and pair functions.
@@ -464,8 +475,9 @@ practical enumeration algorithm.
 For every group isomorphism `f:G≃*H`, construct its bijection on conjugacy
 classes and the induced centralizer isomorphisms; transport irreducible
 characters by pullback. Prove that the resulting label bijection preserves
-r and both displayed CGR S and T matrices. Equal modular matrices do not
-in general imply isomorphic groups. The rank uses all simple labels,
+r and both displayed CGR S and T matrices. This transport theorem asserts
+preservation under group isomorphism; it supplies no converse outside the
+restricted classification below. The rank uses all simple labels,
 including those with coincident twist eigenvalues.
 
 [CGR] Theorem 2, printed pp. 12–14 with equation (2.25), states that there
@@ -473,20 +485,58 @@ are exactly 33 isomorphism classes with at most 50 primaries; the list is
 specified there, and the discussion following the theorem asserts that
 S distinguishes the groups in that list. State the corresponding restricted
 classification and S-distinguishing theorems, using that explicit list.
-Their proof requires the low-class-number reduction and completeness
-results cited in [CGR, reference 35]; the coarse order bound alone does not
-prove the 33-item classification. In the printed list, the dihedral group
+Their proof consumes the low-class-number reduction and complete
+centralizer table specified in the following subsection. The coarse order
+bound alone does not prove the 33-item classification. In the printed list, the dihedral group
 of order 18 has 44 primaries, by `(m²+7)/2` at m=9, and `Z₂×S₃` has 32,
 by `r(Z₂)r(S₃)=4·8`; the source prints 43 and 44 respectively.
 
 *Needs:* Mathlib `sum_conjClasses_card_eq_card` in
 `GroupTheory/ClassEquation.lean`, conjugacy classes and the
-orbit–centralizer cardinality formula; the preceding complete centralizer
-character basis and character-count comparison; finite-type group-structure
+orbit–centralizer cardinality formula; the supplied TauCeti
+`basisIrreducibleCharacter` and `card_irreducibleCharacters` with the
+preceding particular centralizer-module comparison; finite-type group-structure
 and isomorphism transport. The order-bound derivation, finite-family theorem
 and same-label S/T transport belong here. The restricted CGR classification
-requires its stated additional group-classification inputs. These results
-concern untwisted finite-group doubles.
+requires the following owned low-class-number classification and reduction
+interfaces. These results concern untwisted finite-group doubles.
+
+### Complete low-class-number input for the restricted CGR list
+
+This subsection owns the missing group-classification interface used above.
+Construct the finite table L₉ of groups with at most nine conjugacy classes,
+using the presentations and identifications in [VL85, VL86], the primary
+sources cited by [CGR, reference 35]. State and prove: each entry is a
+finite group with k≤9, distinct entries are nonisomorphic, and every finite
+G with k(G)≤9 is isomorphic to exactly one entry. For every entry and every
+conjugacy class, provide a representative and a proved isomorphism type
+and order of its centralizer. A table of orders alone does not supply the
+centralizers' own conjugacy-class counts.
+
+Separately prove the reduction `r(G)≤50 ⇒ k(G)≤9` used in [CGR] Theorem 2.
+Spell out its lower bounds on class numbers of groups with nontrivial
+center and the centralizer-order/class-equation argument from printed
+pp. 13–14; every bound used must be proved or supplied by the complete
+L₉ classification, without invoking the desired 33-group conclusion.
+Then apply `card_irreducibleCharacters` to every centralizer, compute
+`r(G)=Σ_[a]k(C_G(a))` for the complete table, and prove that precisely the
+33 explicitly presented groups of [CGR] Theorem 2 satisfy r≤50, with the
+two corrected counts above. Finally prove S distinguishes those 33 groups,
+using the same label/character formulas and allowed simultaneous relabeling.
+This finite-list comparison is separate from general isomorphism transport.
+
+*Needs:* the preceding effective bound and finite-family theorem, group
+presentations, finite conjugacy classes and explicit centralizer
+isomorphisms; TauCeti `card_irreducibleCharacters`; the preceding CGR S/T
+formulas and transport. Dependency order is complete L₉/centralizer table
+and the independent reduction → exact rank filtering → the 33-group
+classification → finite-list S separation. The generic order bound does
+not replace the explicit complete table. [VL85, VL86] have been identified
+bibliographically through [CGR, reference 35]; their primary tables and
+proofs have not yet been independently read or qualified here. Their
+transcription, completeness proof and centralizer identifications are
+explicit unproved source/implementation obligations, not assumed library
+results.
 
 ## Scope and ownership
 
@@ -563,19 +613,26 @@ reciprocal-centralizer class equation used in the rank bound.
 order is nonzero in k; `RepresentationTheory/Character.lean` supplies
 `FDRep.char_orthonormal` under its algebraically closed, nonmodular
 hypotheses; `RepresentationTheory/Induced.lean` supplies `Representation.ind`.
-The left graded induction comparison, character spanning/count and
-particular matrix-module equivalences remain finite-double targets here.
+TauCeti `CharacterTable/Table.lean` supplies `basisIrreducibleCharacter`
+and `card_irreducibleCharacters`; `CharacterTable/Completeness.lean` supplies
+`ClassFunction.basisOfIrreducibleCharacters` and
+`ClassFunction.le_span_irreducibleCharacters`. All apply to finite
+centralizers over ℂ. The left graded induction, character identification
+and particular matrix-module comparisons remain finite-double targets here.
 
-NoncommutativeFlatness §0.10 supplies `IsMoritaEquivalent.matrix` and
-ordinary Morita comparisons. Mathlib `RingTheory/Morita/Matrix.lean`
-already proves `ModuleCat.matrixEquivalence` and `moritaEquivalenceMatrix`,
-including their diagonal-idempotent/column maps and unit/counit. FiniteTensorAndExactModuleCategories §0.1
+Mathlib `RingTheory/Morita/Matrix.lean` supplies
+`IsMoritaEquivalent.matrix`, `ModuleCat.matrixEquivalence` and
+`moritaEquivalenceMatrix`. NoncommutativeFlatness §0.10 supplies its
+ring-level progenerator, full-idempotent-corner and invertible-bimodule
+characterizations of Morita equivalence. The Mathlib matrix equivalences
+already include
+their diagonal-idempotent/column maps and unit/counit.
+FiniteTensorAndExactModuleCategories §0.1
 supplies finite-linear progenerator refinements; the selected full diagonal
 idempotent and column-module maps are specified above.
 BraidedFusionAndModularData §§1.1, 2.1–2.2 supply categorical fusion and
 Verlinde under their hypotheses. TensorGroupActionsAndEquivariantization
-§1.2 supplies the generic stabilizer-cocycle classification; the explicit
-double-block construction does not rely on an additional Hopf-action section.
+§1.2 supplies the generic stabilizer-cocycle classification.
 
 ## References
 
@@ -597,3 +654,12 @@ double-block construction does not rely on an additional Hopf-action section.
   printed p. 19 (equation (3.17) and the finite pair model), and conclusion
   printed p. 35 for the untwisted congruence statement. The explicit block,
   basis, trace and conductor comparisons above are derived targets.
+
+- [VL85] A. Vera López and J. Vera López, *Classification of finite groups
+  according to the number of conjugacy classes*, Israel J. Math. 51
+  (1985), 305–338, [DOI 10.1007/BF02764723](https://doi.org/10.1007/BF02764723).
+- [VL86] A. Vera López and J. Vera López, *Classification of finite groups
+  according to the number of conjugacy classes II*, Israel J. Math. 56
+  (1986), 188–221, [DOI 10.1007/BF02766124](https://doi.org/10.1007/BF02766124).
+  These are [CGR, reference 35]. Specific primary table/theorem locators
+  remain unqualified; no locator is inferred from the bibliographic entry.
