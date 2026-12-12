@@ -1,6 +1,9 @@
 import Mathlib
 import TauCeti.Combinatorics.ElectricalNetwork.Flow
 import TauCeti.Combinatorics.ElectricalNetwork.HitBefore
+import TauCeti.Combinatorics.ElectricalNetwork.RandomWalk
+import TauCeti.Probability.MarkovChain.DirichletForm
+import TauCeti.Probability.MarkovChain.MeanHittingTime.LinearSystem
 import TauCeti.Probability.Process.MarkovChain
 
 /-!
@@ -17,15 +20,18 @@ of Tau Ceti: a reversible Markov chain whose reversible measure is the weight
 energy and the energy of a flow are Tau Ceti's `N.laplacian`, `N.dirichletEnergy` and
 `N.flowEnergy`.
 
-The headlines are the mean hitting time formula `meanHittingTime_equilibriumMeasure`, the
-renewal bound `hitBefore_le_capacity_div`, the hitting bound `meanHittingTime_le_card_div`,
-the two-sided bounds on the mean exit time `le_capacity_mul_meanHittingTime` and
-`capacity_mul_meanHittingTime_le`, and the bounds on the principal Dirichlet eigenvalue
-`dirichletEigenvalue_bounds`.
+The headlines are the variational principles for capacities `isLeast_dirichletEnergy_capacity`
+and `isLeast_flowEnergy_capacity`, the mean hitting time formula
+`meanHittingTime_equilibriumMeasure`, the renewal bound `hitBefore_le_capacity_div`, the hitting
+bound `meanHittingTime_le_card_div`, the two-sided bounds on the mean exit time
+`le_capacity_mul_meanHittingTime` and `capacity_mul_meanHittingTime_le`, the bounds on the
+principal Dirichlet eigenvalue `dirichletEigenvalue_bounds`, and the Poincaré inequality from
+hitting times `sum_weight_mul_sq_le_meanHittingTime_mul` with the bounds on the spectral gap
+`one_le_spectralGap_mul_iSup_meanHittingTime` and `spectralGap_mul_le_dirichletEigenvalue`.
 
-The mean hitting time is a verbatim copy of the definition of HittingAndCoverTimes 1.1, made in
-this namespace because a roadmap's file cannot import another roadmap's module; it is to be
-replaced by that declaration.
+The mean hitting time `E_ν τ_A` is Tau Ceti's `N.walk.meanHittingTime ν A`, and the spectral gap
+and the stationary measure `π(x) = c(x)/c_G` of the walk are Tau Ceti's
+`N.walk.spectralGap N.stationaryMeasure` and `N.stationaryMeasure`.
 -/
 
 noncomputable section
@@ -34,18 +40,6 @@ open MeasureTheory ProbabilityTheory TauCeti.Probability TauCeti Finset
 open scoped ENNReal
 
 namespace TauCetiRoadmap.MetastabilityAndCapacitiesOfMarkovChains
-
-section Copied
-
-variable {S : Type*} [MeasurableSpace S] [MeasurableSingletonClass S]
-
-/-- 3.2 (copied verbatim from HittingAndCoverTimes 1.1, to be replaced by that declaration) The
-mean hitting time `E_ν τ_A` of a set `A` by the chain with initial law `ν`, where `τ_A` is the
-first time `n ≥ 0` with `X_n ∈ A` and `⊤` if there is none. -/
-def meanHittingTime (κ : Kernel S S) [IsMarkovKernel κ] (ν : Measure S) (A : Set S) : ℝ≥0∞ :=
-  ∫⁻ ω, ENat.toENNReal (hittingAfter (fun n (ω : ℕ → S) => ω n) A 0 ω) ∂markovChainLaw ν κ
-
-end Copied
 
 variable {V : Type*} [Fintype V] [DecidableEq V] (N : ElectricalNetwork V)
 
@@ -149,7 +143,7 @@ theorem isLeast_flowEnergy_capacity (hN : N.graph.Connected) {A B : Finset V}
 
 /-- 2.3 The minimizer in Thomson's principle for sets is the current of the equilibrium
 potential divided by the capacity. -/
-theorem eq_current_of_flowEnergy_eq (hN : N.graph.Connected) {A B : Finset V}
+theorem eq_current_of_flowEnergy_eq_one_div_capacity (hN : N.graph.Connected) {A B : Finset V}
     (hAB : Disjoint A B) (hA : A.Nonempty) (hB : B.Nonempty) {θ : V → V → ℝ}
     (hθ : IsUnitFlowBetween N A B θ) (hE : N.flowEnergy θ = 1 / capacity N A B) :
     θ = fun x y => N.cond x y * (N.hitBefore (A : Set V) (B : Set V) x -
@@ -173,12 +167,11 @@ theorem dirichletGreen_apply (hN : N.graph.Connected) {B : Finset V} (hB : B.Non
 
 /-- 3.2 **The mean hitting time formula.** On a connected network, for disjoint nonempty `A`,
 `B`, the walk started from the normalized equilibrium measure `ν_{A,B}` hits `B` in mean time
-`(∑ y, c(y) h_{A,B}(y)) / cap(A, B)`. The route goes through `meanHittingTime_ne_top_and_eq_iff`
-of HittingAndCoverTimes 1.3; for `A = {a}` and `B = {z}` the formula is
+`(∑ y, c(y) h_{A,B}(y)) / cap(A, B)`. For `A = {a}` and `B = {z}` the formula is
 `meanHittingTime_walk_eq_sum` of HittingAndCoverTimes 1.4. -/
 theorem meanHittingTime_equilibriumMeasure (hN : N.graph.Connected) {A B : Finset V}
     (hAB : Disjoint A B) (hA : A.Nonempty) (hB : B.Nonempty) :
-    meanHittingTime N.walk (equilibriumMeasure N A B) (B : Set V) =
+    N.walk.meanHittingTime (equilibriumMeasure N A B) (B : Set V) =
       ENNReal.ofReal ((∑ y, N.weight y * N.hitBefore (A : Set V) (B : Set V) y) /
         capacity N A B) := by
   sorry
@@ -215,7 +208,7 @@ every state `z` outside `M` the walk reaches `M` before returning to `z` with pr
 time of `M` is at most the number of states outside `M` divided by `b`. -/
 theorem meanHittingTime_le_card_div (hN : N.graph.Connected) {M : Finset V} {b : ℝ}
     (hb : 0 < b) (hrec : ∀ z ∉ M, b ≤ escapeProb N {z} M z) (z : V) :
-    meanHittingTime N.walk (Measure.dirac z) (M : Set V) ≤
+    N.walk.meanHittingTime (Measure.dirac z) (M : Set V) ≤
       ENNReal.ofReal ((univ \ M).card / b) := by
   sorry
 
@@ -227,7 +220,8 @@ theorem le_capacity_mul_meanHittingTime (hN : N.graph.Connected) {B U : Finset V
     (hB : B.Nonempty) {x : V} (hxU : x ∈ U) (hUB : Disjoint U B) {δ : ℝ} (hδ : 0 ≤ δ)
     (hU : ∀ y ∈ U, y ≠ x → capacity N {y} B ≤ δ * capacity N {y} {x}) :
     ENNReal.ofReal ((1 - δ) * ∑ y ∈ U, N.weight y) ≤
-      ENNReal.ofReal (capacity N {x} B) * meanHittingTime N.walk (Measure.dirac x) (B : Set V) := by
+      ENNReal.ofReal (capacity N {x} B) *
+        N.walk.meanHittingTime (Measure.dirac x) (B : Set V) := by
   sorry
 
 /-- 4.2 **Upper bound on the mean exit time.** On a connected network, let `B` be nonempty,
@@ -237,7 +231,8 @@ theorem le_capacity_mul_meanHittingTime (hN : N.graph.Connected) {B U : Finset V
 theorem capacity_mul_meanHittingTime_le (hN : N.graph.Connected) {B W : Finset V}
     (hB : B.Nonempty) {x : V} (hxB : x ∉ B) (hxW : x ∉ W) (hWB : Disjoint W B) {δ : ℝ}
     (hW : ∀ y ∈ W, capacity N {y} {x} ≤ δ * capacity N {y} B) :
-    ENNReal.ofReal (capacity N {x} B) * meanHittingTime N.walk (Measure.dirac x) (B : Set V) ≤
+    ENNReal.ofReal (capacity N {x} B) *
+        N.walk.meanHittingTime (Measure.dirac x) (B : Set V) ≤
       ENNReal.ofReal ((∑ y ∈ univ \ (B ∪ W), N.weight y) + δ * ∑ y ∈ W, N.weight y) := by
   sorry
 
@@ -267,7 +262,7 @@ variable [MeasurableSpace V] [MeasurableSingletonClass V]
 theorem dirichletEigenvalue_bounds (hN : N.graph.Connected) {B : Finset V} (hB : B.Nonempty)
     {x : V} (hx : x ∉ B) :
     1 ≤ ENNReal.ofReal (dirichletEigenvalue N B) *
-        ⨆ y, meanHittingTime N.walk (Measure.dirac y) (B : Set V) ∧
+        ⨆ y, N.walk.meanHittingTime (Measure.dirac y) (B : Set V) ∧
       dirichletEigenvalue N B * ∑ y, N.weight y * N.hitBefore {x} (B : Set V) y ^ 2 ≤
         capacity N {x} B := by
   sorry
@@ -279,8 +274,26 @@ theorem sum_weight_mul_sq_le_meanHittingTime_mul (hN : N.graph.Connected) (z : V
     (f : V → ℝ) :
     ENNReal.ofReal (∑ x, N.weight x *
         (f x - (∑ y, N.weight y * f y) / N.totalWeight) ^ 2) ≤
-      (⨆ y, meanHittingTime N.walk (Measure.dirac y) ({z} : Set V)) *
+      (⨆ y, N.walk.meanHittingTime (Measure.dirac y) ({z} : Set V)) *
         ENNReal.ofReal (N.dirichletEnergy f) := by
+  sorry
+
+/-- 4.5 **The spectral gap from hitting times.** On a connected network with at least two
+states, for every state `z`, the spectral gap `γ` of the walk for its stationary measure
+`π(x) = c(x)/c_G` satisfies `1 ≤ γ · max_y E_y τ_z`. -/
+theorem one_le_spectralGap_mul_iSup_meanHittingTime [Nontrivial V] (hN : N.graph.Connected)
+    (z : V) :
+    1 ≤ ENNReal.ofReal (N.walk.spectralGap N.stationaryMeasure) *
+      ⨆ y, N.walk.meanHittingTime (Measure.dirac y) ({z} : Set V) := by
+  sorry
+
+/-- 4.5 **The spectral gap and the principal Dirichlet eigenvalue.** On a connected network, for
+every set `B` other than the whole state space, `γ π(B) ≤ λ_B`, with `γ` the spectral gap of the
+walk for its stationary measure `π`. -/
+theorem spectralGap_mul_le_dirichletEigenvalue (hN : N.graph.Connected) {B : Finset V}
+    (hBc : B ≠ univ) :
+    N.walk.spectralGap N.stationaryMeasure * N.stationaryMeasure.real (B : Set V) ≤
+      dirichletEigenvalue N B := by
   sorry
 
 end Walk

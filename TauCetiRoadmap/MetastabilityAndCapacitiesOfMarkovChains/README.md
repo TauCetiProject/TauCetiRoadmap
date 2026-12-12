@@ -30,15 +30,18 @@ The headline theorems are these, for a connected network.
   controlled by ratios of capacities that the bounds take as hypotheses.
 - *Eigenvalues.* `λ_B max_y E_y τ_B ≥ 1` and `λ_B Σ_y c(y) h_{{x},B}(y)² ≤ cap({x}, B)`, so
   `λ_B E_x τ_B` lies between `E_x τ_B / max_y E_y τ_B` and the ratio of `Σ c h` to `Σ c h²`;
-  and a Poincaré inequality bounds the spectral gap below by `1/max_y E_y τ_z`.
+  and a Poincaré inequality bounds the spectral gap of the walk below by `1/max_y E_y τ_z` when
+  there are at least two states, while `λ_B/π(B)` bounds it above for nonempty `B` other than the
+  whole state space, `π` being the stationary law `c(x)/c_G`.
 
 Tau Ceti's electrical networks supply the network, its walk, the hitting probability
 `P_x(τ_A < τ_B)` with its harmonicity, the Dirichlet problem, the Laplacian, the two energies and
 the point-to-point principles of Dirichlet and Thomson, which are the two-point cases of Layer 2;
-these are the objects of the roadmap ElectricalNetworksAndRandomWalks. HittingAndCoverTimes
-supplies mean hitting times and their linear equations, and its hitting time identity on networks
-is the case `A = {a}`, `B = {z}` of 3.2. MarkovChainMixing supplies the spectral gap that 4.5
-bounds.
+these are the objects of the roadmap ElectricalNetworksAndRandomWalks. Tau Ceti also supplies
+the stationary law of the walk, mean hitting times with their linear equations, which are those
+of the roadmap HittingAndCoverTimes, and the spectral gap of a chain, that of the roadmap
+MarkovChainMixing, which 4.5 bounds. The hitting time identity on networks of
+HittingAndCoverTimes is the case `A = {a}`, `B = {z}` of 3.2.
 
 The capacity as energy, Dirichlet's and Thomson's principles between sets, the Green function and
 the mean hitting time formula restate, in this roadmap's probabilistic shape, results that two
@@ -68,15 +71,17 @@ states the theorem of every numbered section.
   are the definitions of Tau Ceti's electrical networks, listed under the supplier contracts.
   Loops are allowed and count once in the weight. A connected network
   (`N.graph.Connected`) has an irreducible walk, and with two or more vertices every weight is
-  positive. The walk is reversible with respect to the measure with mass `c(x)` at `x`; no
-  statement normalizes it.
+  positive. The walk is reversible with respect to the measure with mass `c(x)` at `x`, which
+  only the statements of 4.5 on the spectral gap normalize: there `π(x) = c(x)/c_G` is Tau Ceti's
+  `TauCeti.ElectricalNetwork.stationaryMeasure`, a probability measure when `c_G > 0`.
 - **Hitting times.** The path law of the walk from `x` is Tau Ceti's
   `markovChainLaw (Measure.dirac x) N.walk`, written `P_x`. On a path, `τ_A` is
   `hittingAfter (fun n ω => ω n) A 0`, the first time `n ≥ 0` in `A`, and `τ_A⁺` is
   `hittingAfter (fun n ω => ω n) A 1`, the first time `n ≥ 1` in `A`; both are `⊤` when there is
   no such time, and `τ_x` stands for `τ_{x}`. Sets of states are finsets, coerced to sets inside
-  hitting times. Mean hitting times are `meanHittingTime` of HittingAndCoverTimes 1.1, copied
-  verbatim, with values in `[0, ∞]`.
+  hitting times. The mean hitting time `E_ν τ_A` is Tau Ceti's
+  `ProbabilityTheory.Kernel.meanHittingTime` of the walk, the lower integral of `τ_A` under the
+  path law with initial measure `ν`, with values in `[0, ∞]`.
 - **Continuous time.** The continuous-time chain that makes the steps of the walk at the times of
   a Poisson process of rate `1` visits the states in the same order as the walk, so it has the
   same hitting probabilities `P_x(τ_A < τ_B)` and the same mean hitting times, each step taking
@@ -114,17 +119,15 @@ for disjoint nonempty `A` and `B` on a connected network.
 Prove `escapeProb_eq_sum`: for `x ∉ B`,
 `escapeProb A B x = Σ_y P(x, y) h_{B,A}(y)`, with `P(x, y) = N.walk x {y}` (proved here).
 
-Route: for a path starting at `x ∉ B`, `τ_B` is one more than `τ_B` of the path shifted by one
-step, and `τ_A⁺` is one more than `τ_A` of the shifted path, the value `⊤` included; so the event
-`τ_B < τ_A⁺` is the shifted event `τ_B < τ_A`, and the Markov property at time `1` (Tau Ceti's
-`MeasureTheory.Measure.markovChainLaw_map_prefix_shift_iterate_eq_compProd` with `n = 1`) gives
-the sum. This is the computation behind Tau Ceti's
-`TauCeti.Probability.markovChainLaw_dirac_hittingAfter_lt_of_notMem`, with the return time in
-place of the entrance time.
+Route: Tau Ceti's `TauCeti.Probability.markovChainLaw_dirac_hittingAfter_one_lt`, applied to the
+sets `B` and `A`, says that from any `x` the probability that after time `1` the walk enters `B`
+before `A` is `Σ_y P(x, y) h_{B,A}(y)`. A path starting at `x ∉ B` enters `B` first at a time
+`≥ 1`, so almost surely `τ_B` equals the first time `n ≥ 1` in `B`, the value `⊤` included, and
+that event is `τ_B < τ_A⁺`.
 
 *Needs:* Mathlib `MeasureTheory.hittingAfter`; Tau Ceti `TauCeti.ElectricalNetwork.walk`,
 `TauCeti.ElectricalNetwork.hitBefore`, `TauCeti.Probability.markovChainLaw`,
-`MeasureTheory.Measure.markovChainLaw_map_prefix_shift_iterate_eq_compProd`.
+`TauCeti.Probability.markovChainLaw_dirac_hittingAfter_one_lt`.
 
 **Checks.**
 - On the triangle with `c(0, 1) = 1`, `c(0, 2) = 2`, `c(1, 2) = 3` and a unit loop at `2`, the
@@ -149,14 +152,15 @@ Prove:
 
 Route: the two potentials sum to the probability that `A ∪ B` is ever entered, as the entrance times
 of disjoint sets never coincide when finite; on a connected network a nonempty set is entered almost
-surely (HittingAndCoverTimes 1.3 gives finite mean hitting times). For the flux, `h_{A,B}(x) = 1`
+surely (Tau Ceti's `ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff` gives finite
+mean hitting times). For the flux, `h_{A,B}(x) = 1`
 (Tau Ceti's boundary value of the hitting probability) and `1 − h_{A,B} = h_{B,A}` on a connected
 network when `A` is nonempty, so the left side is
 `Σ_y c(x, y) h_{B,A}(y) = c(x) Σ_y P(x, y) h_{B,A}(y)`, which is `c(x) · escapeProb A B x` by 1.1;
 at a vertex of weight `0` both sides are `0`.
 
-*Needs:* §1.1; HittingAndCoverTimes §1.3; Tau Ceti
-`TauCeti.ElectricalNetwork.hitBefore_eq_one_of_mem_of_notMem`.
+*Needs:* §1.1; Tau Ceti `TauCeti.ElectricalNetwork.hitBefore_eq_one_of_mem_of_notMem`,
+`ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`.
 
 **Checks.**
 - On the triangle, `h_{{2},{0}} = (0, 3/4, 1)`, the complement of `h_{{0},{2}} = (1, 1/4, 0)`.
@@ -239,7 +243,7 @@ Define `IsUnitFlowBetween A B θ` for `θ : V → V → ℝ`: `θ` is antisymmet
 `1/cap(A, B)` is the least value of the flow energy `½ Σ_x Σ_y θ(x, y)²/c(x, y)` over the unit
 flows from `A` to `B` (L, the reversible Thomson principle after (14.11), Theorem 14.3; proved
 here); and
-`eq_current_of_flowEnergy_eq`: the only minimizer is
+`eq_current_of_flowEnergy_eq_one_div_capacity`: the only minimizer is
 `θ(x, y) = c(x, y) (h_{A,B}(x) − h_{A,B}(y)) / cap(A, B)`.
 
 When `A = {a}`, `B = {z}` with `a ≠ z`, the unit flows are those of Tau Ceti's
@@ -302,13 +306,14 @@ invertible on a connected network with `B` nonempty by the uniqueness in Tau Cet
 problem `TauCeti.ElectricalNetwork.existsUnique_harmonic_extension`, and `cap({x}, B) > 0` by
 2.1. The harmonicity of `u` is `TauCeti.ElectricalNetwork.sum_cond_mul_hitBefore_sub_eq_zero`.
 For the visits bullet, the number of visits to `y` before `τ_B` is at most `τ_B`, whose mean is
-finite by HittingAndCoverTimes 1.3, so its mean `n(x)` is a real number; by the Markov property
-at time `1` it solves the equations `n(x) = [x = y] + Σ_w P(x, w) n(w)` outside `B` with `n = 0`
-on `B`, and multiplied by `c(x)` these say that the restricted Laplacian sends `n` to `c(y)`
-times the indicator of `y`.
+finite by `ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`, so its mean `n(x)` is a
+real number; by the Markov property at time `1` it solves the equations
+`n(x) = [x = y] + Σ_w P(x, w) n(w)` outside `B` with `n = 0` on `B`, and multiplied by `c(x)`
+these say that the restricted Laplacian sends `n` to `c(y)` times the indicator of `y`.
 
-*Needs:* §§1.1, 1.2, 2.1; HittingAndCoverTimes §1.3; Tau Ceti
-`TauCeti.ElectricalNetwork.laplacian`, `TauCeti.ElectricalNetwork.existsUnique_harmonic_extension`,
+*Needs:* §§1.1, 1.2, 2.1; Tau Ceti `ProbabilityTheory.Kernel.meanHittingTime`,
+`ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`, `TauCeti.ElectricalNetwork.laplacian`,
+`TauCeti.ElectricalNetwork.existsUnique_harmonic_extension`,
 `TauCeti.ElectricalNetwork.sum_cond_mul_hitBefore_sub_eq_zero`,
 `TauCeti.ElectricalNetwork.voltage`, `TauCeti.ElectricalNetwork.effResistance`,
 `MeasureTheory.Measure.markovChainLaw_map_prefix_shift_iterate_eq_compProd`; Mathlib
@@ -334,7 +339,8 @@ Prove `meanHittingTime_equilibriumMeasure`: on a connected network, for disjoint
   `meanHittingTime_walk_eq_sum` of HittingAndCoverTimes 1.4, `E_a τ_z = Σ_x c(x) v(x)`.
 - If `A ∪ B` is every state, `E_{ν_{A,B}} τ_B = c(A) / cap(A, B)`.
 
-Route: by HittingAndCoverTimes 1.3, `u(y) = E_y τ_B` is finite, `0` on `B`, and solves
+Route: by Tau Ceti's `ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`,
+`u(y) = E_y τ_B` is finite, `0` on `B`, and solves
 `Σ_w c(y, w) (u y − u w) = c(y)` for `y ∉ B`. By 1.2 and Tau Ceti's harmonicity of hitting
 probabilities, `h = h_{A,B}` is `0` on `B`, harmonic outside `A ∪ B`, and has
 `Σ_w c(y, w) (h y − h w) = c(y) · escapeProb A B y` on `A`. Green's identity for the symmetric
@@ -344,7 +350,9 @@ Laplacian, `Σ_y h(y) (L u)(y) = Σ_y u(y) (L h)(y)` with both sides summed over
 right side is `E_{ν_{A,B}} τ_B` by the mixture form of the path law (Tau Ceti
 `MeasureTheory.Measure.markovChainLaw_eq_comp`), and `h = 0` on `B`.
 
-*Needs:* §§1.1, 1.2, 2.1, 3.1; HittingAndCoverTimes §§1.1, 1.3, 1.4; Tau Ceti
+*Needs:* §§1.1, 1.2, 2.1, 3.1; HittingAndCoverTimes §1.4; Tau Ceti
+`ProbabilityTheory.Kernel.meanHittingTime`,
+`ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`,
 `MeasureTheory.Measure.markovChainLaw_eq_comp`,
 `TauCeti.ElectricalNetwork.sum_cond_mul_hitBefore_sub_eq_zero`; Mathlib
 `MeasureTheory.lintegral_sum_measure`, `MeasureTheory.lintegral_smul_measure`,
@@ -392,9 +400,10 @@ a heavy centre.
 
 ### Dependencies
 
-§§3.1–3.3 use §§1.1 and 2.1, §§3.1–3.2 also §1.2, and §3.2 uses §3.1; §§3.1–3.2 use
-HittingAndCoverTimes §1.3 and §3.2 also its §§1.1 and 1.4; Tau Ceti supplies the Laplacian, the
-Dirichlet problem, `MeasureTheory.Measure.markovChainLaw_eq_comp` and the strong Markov property.
+§§3.1–3.3 use §§1.1 and 2.1, §§3.1–3.2 also §1.2, and §3.2 uses §3.1; §3.2 uses
+HittingAndCoverTimes §1.4; Tau Ceti supplies mean hitting times and their linear system, the
+Laplacian, the Dirichlet problem, `MeasureTheory.Measure.markovChainLaw_eq_comp` and the strong
+Markov property.
 
 ## Layer 4: metastable points, exit times and the principal Dirichlet eigenvalue
 
@@ -417,7 +426,8 @@ points, with `Γ_N` the state space and the hitting time counted from step one. 
 hitting times agree and the bound here is at most a third of that one; for `z ∈ M` the time here
 is `0`, while BEGK's is a return time to `M`, which this statement does not bound.
 
-Route: for `z ∉ M`, by HittingAndCoverTimes 1.3, `u = E_· τ_M` vanishes on `M` and the
+Route: for `z ∉ M`, by `ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`,
+`u = E_· τ_M` vanishes on `M` and the
 restricted Laplacian sends it to the weights outside `M`, so
 `E_z τ_M = Σ_{y ∉ M} g_M(z, y) c(y)`. By the symmetry of `g_M` and 3.1,
 `g_M(z, y) = g_M(y, z) = h_{{y},M}(z) / cap({y}, M)`, and `cap({y}, M) = c(y) P_y(τ_M < τ_y⁺)`.
@@ -425,7 +435,8 @@ So `E_z τ_M = Σ_{y ∉ M} h_{{y},M}(z) / P_y(τ_M < τ_y⁺) ≤ Σ_{y ∉ M} 
 are nonnegative and the left is `0`. If `M` is empty the hypothesis fails at `z`, since
 `P_z(τ_∅ < τ_z⁺) = 0 < b`.
 
-*Needs:* §§1.1, 2.1, 3.1; HittingAndCoverTimes §§1.1, 1.3.
+*Needs:* §§1.1, 2.1, 3.1; Tau Ceti `ProbabilityTheory.Kernel.meanHittingTime`,
+`ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`.
 
 **Checks.**
 - On the two-well network, `M = {0, 4}` is metastable with `b = 20/21` (the least of `40/41`,
@@ -457,7 +468,8 @@ Prove, on a connected network with `B` nonempty and `x ∉ B`:
 Both are stated in `[0, ∞]` and proved here. They are conditional estimates: each takes its
 ratio of capacities `δ` as a hypothesis, and nothing here derives such ratios from
 metastability. They are the two estimates used in the proof of BEGK, Theorem 3.5, there with `U`
-the valley of `x`, `W` the valleys of the deeper points and `δ` a ratio of capacities. The lower
+the valley of `x` and `W` the valleys of the other metastable points; the source bounds the part
+on `W` case by case, in its cases (i)–(iv) before (3.41), rather than by one ratio `δ`. The lower
 bound is `(1 − δ) c(U)` and, for `U` disjoint from `W`, the upper bound is `c(U) + δ c(W)` plus
 the weight of the states outside `U ∪ W ∪ B`. Metastability alone does not make these errors
 `O(ε)` relative to `c(U)`: the error of BEGK, (3.25), carries the factor
@@ -530,12 +542,14 @@ first after BEGK, Lemma 4.2).
 
 Route: the first inequality is BEGK, Lemma 4.2, (4.9): let `f` be an eigenfunction of 4.3 for
 `λ_B`, which may be taken nonnegative by the minimizing property (`D(|f|) ≤ D(f)`), and let
-`u(y) = E_y τ_B`, which satisfies `L u = c` outside `B` (HittingAndCoverTimes 1.3). Then
+`u(y) = E_y τ_B`, which satisfies `L u = c` outside `B`
+(`ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`). Then
 `Σ_x c(x) f(x) = Σ_x f(x) (L u)(x) = Σ_x u(x) (L f)(x) = λ_B Σ_x c(x) u(x) f(x) ≤
 λ_B max u · Σ_x c(x) f(x)`, and `Σ c f > 0`. The second inequality is the Rayleigh quotient of
 `h_{{x},B}`, which vanishes on `B`, with `D(h_{{x},B}) = cap({x}, B)` by 2.1.
 
-*Needs:* §§1.1, 2.1, 3.2, 4.3; HittingAndCoverTimes §§1.1, 1.3.
+*Needs:* §§1.1, 2.1, 3.2, 4.3; Tau Ceti `ProbabilityTheory.Kernel.meanHittingTime`,
+`ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`.
 
 **Checks.**
 - On the triangle with `B = {2}`: `max_y E_y τ_2 = 16/11`, `Σ c h_{{0},{2}}² = 13/4` and
@@ -549,26 +563,57 @@ Prove `sum_weight_mul_sq_le_meanHittingTime_mul`: on a connected network, for ev
 every `f : V → ℝ`, with `m = Σ_x c(x) f(x) / c_G`,
 `Σ_x c(x) (f(x) − m)² ≤ (max_y E_y τ_z) · D(f)` (proved here).
 
-- With `π(x) = c(x)/c_G`, `κ = N.walk` and the definitions of MarkovChainMixing 2.4, whose
-  `dirichletForm κ π f` is `D(f)/c_G` and whose variance is `Σ_x c(x)(f(x) − m)²/c_G`, this says
-  `spectralGap κ π ≥ 1 / max_y E_y τ_z` for every `z`.
-- In the other direction, `spectralGap κ π ≤ λ_B / π(B)` for every nonempty proper `B`: test the
-  eigenfunction `g` of 4.3, which vanishes on `B`, so that `(Σ c g)² ≤ c(V ∖ B) Σ c g²` and its
-  variance is at least `π(B) Σ c g² / c_G`.
+Write `π` for the stationary law `π(x) = c(x)/c_G` and `γ` for the spectral gap of `N.walk` for
+`π`, Tau Ceti's `ProbabilityTheory.Kernel.spectralGap`: the infimum of
+`dirichletForm κ π f / Var_π f` over the `f` with `Var_π f ≠ 0`, and `0` when there is none. On a
+connected network with two or more states, `dirichletForm κ π f = D(f)/c_G` and
+`Var_π f = Σ_x c(x)(f(x) − m)²/c_G`. Prove (proved here):
 
-Route: since the left side is the least of `Σ_x c(x)(f(x) − t)²` over `t`, it is at most
-`Σ_x c(x) g(x)²` with `g = f − f(z)`, which vanishes at `z`. By the definition of `λ_{{z}}` in
-4.3, `λ_{{z}} Σ_x c(x) g(x)² ≤ D(g)`, and `D(g) = D(f)`. By the first inequality of 4.4 with
-`B = {z}`, `λ_{{z}} > 0` and `1/λ_{{z}} ≤ max_y E_y τ_z`. With one state both sides are `0`.
+- `one_le_spectralGap_mul_iSup_meanHittingTime`: on a connected network with at least two states,
+  `1 ≤ γ · max_y E_y τ_z` for every state `z`, that is, `γ ≥ 1 / max_y E_y τ_z`;
+- `spectralGap_mul_le_dirichletEigenvalue`: on a connected network, `γ π(B) ≤ λ_B` for every set
+  `B` other than the whole state space, that is, `γ ≤ λ_B / π(B)` when `B` is also nonempty.
 
-*Needs:* §§4.3, 4.4; HittingAndCoverTimes §1.1; MarkovChainMixing §2.4; Mathlib
-`ProbabilityTheory.variance`.
+Route: since the left side of the Poincaré inequality is the least of `Σ_x c(x)(f(x) − t)²` over
+`t`, it is at most `Σ_x c(x) g(x)²` with `g = f − f(z)`, which vanishes at `z`. By the definition
+of `λ_{{z}}` in 4.3, `λ_{{z}} Σ_x c(x) g(x)² ≤ D(g)`, and `D(g) = D(f)`. By the first inequality
+of 4.4 with `B = {z}`, `λ_{{z}} > 0` and `1/λ_{{z}} ≤ max_y E_y τ_z`. With one state both sides
+are `0`.
+
+For the lower bound on `γ`, every weight is positive, so `T = max_y E_y τ_z` is finite
+(`ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`) and at least `1`, and the indicator
+of `{z}` has nonzero variance. For every `f` with `Var_π f ≠ 0` the Poincaré inequality, divided
+by `c_G`, gives `Var_π f ≤ T · dirichletForm κ π f`, so every quotient is at least `1/T`, and
+`ProbabilityTheory.Kernel.le_spectralGap` gives `γ ≥ 1/T`. For the upper bound, if `B` is empty
+then `π(B) = 0` and `λ_B ≥ 0`, an infimum of energies or the junk value `0`. Otherwise there are
+two or more states and every weight is positive. Let `g` vanish on `B` with `Σ_x c(x) g(x)² = 1`;
+such `g` exist, a multiple of the indicator of a state outside `B`. By Cauchy–Schwarz over the
+states outside `B`, `(Σ_x c(x) g(x))² ≤ c(V ∖ B)`, so
+`c_G Var_π g = 1 − (Σ_x c(x) g(x))²/c_G ≥ π(B) > 0`, and
+`ProbabilityTheory.Kernel.spectralGap_le_dirichletForm_div_variance` gives
+`γ ≤ D(g)/(c_G Var_π g) ≤ D(g)/π(B)`. Taking the infimum over `g` gives `γ π(B) ≤ λ_B`.
+
+*Needs:* §§4.3, 4.4; Tau Ceti `ProbabilityTheory.Kernel.meanHittingTime`,
+`ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff`,
+`TauCeti.ElectricalNetwork.stationaryMeasure`,
+`TauCeti.ElectricalNetwork.stationaryMeasure_singleton`, `ProbabilityTheory.Kernel.dirichletForm`,
+`ProbabilityTheory.Kernel.spectralGap`, `ProbabilityTheory.Kernel.le_spectralGap`,
+`ProbabilityTheory.Kernel.spectralGap_le_dirichletForm_div_variance`, `TauCeti.variance_fintype`;
+Mathlib `ProbabilityTheory.variance`, `le_csInf`.
 
 **Checks.**
 - On the triangle with `z = 2` and `f = (1, 0, 0)`: the left side is `30/13`, `D(f) = 3` and
   `max_y E_y τ_2 = 16/11`, so the bound is `48/11`.
+- On the triangle `γ = (17 − √3)/12`, the least nonzero root of `72 g² − 204 g + 143`: it is at
+  least `11/16 = 1/max_y E_y τ_2`, and with `B = {2}`, `π(B) = 6/13`,
+  `γ π(B) = (17 − √3)/26 ≤ λ_B = 1 − 1/(2√3)`.
 - On the two-well network `max_y E_y τ_4 = E_0 τ_4 = 2541/5`, the spectral gap of the walk lies
   in `[0.0030, 0.0031]`, above `5/2541`, and `λ_{{4}}/π(4)` lies in `[0.0032, 0.0033]`.
+- Two states are needed in the lower bound: with one state `π` is a point mass or `0`, every
+  variance is `0`, `γ` is the junk value `0` and `E_z τ_z = 0`, so the product is `0 < 1`.
+- Connectivity is needed in the upper bound: on three states with `c(0, 1) = 1` and the state `2`
+  isolated, `π = (1/2, 1/2, 0)`, `γ = 2`, and for `B = {0, 1}` no `g` vanishing on `B` has
+  `Σ_x c(x) g(x)² = 1`, so `λ_B` is the junk value `0` while `γ π(B) = 2`.
 
 ### Examples
 
@@ -584,8 +629,8 @@ of an energy landscape.
 
 §§4.1, 4.2 and 4.4 use Layers 1 to 3 (§4.1 through §§1.1, 2.1 and 3.1, §4.2 through §§1.2, 3.2
 and 3.3, §4.4 through §§1.1, 2.1 and 3.2); §4.3 uses only Tau Ceti's Dirichlet energy; §4.4 uses
-§4.3 and §4.5 uses §§4.3–4.4; §§4.1, 4.4 and 4.5 use HittingAndCoverTimes §1.1, §§4.1 and 4.4 its
-§1.3, and the bullets of §4.5 use MarkovChainMixing §2.4.
+§4.3 and §4.5 uses §§4.3–4.4; §§4.1, 4.4 and 4.5 use Tau Ceti's mean hitting times and their
+linear system, and §4.5 its stationary law and spectral gap.
 
 ## Scope and ownership
 
@@ -595,15 +640,21 @@ between sets; capacity as energy, Dirichlet's and Thomson's principles between s
 function of the Dirichlet problem through capacities; the mean hitting time formula from the
 equilibrium measure; the renewal bound; metastable points and the bound on their hitting times;
 the two-sided bounds on mean exit times; the principal Dirichlet eigenvalue with its bounds by
-mean hitting times and capacities; and the Poincaré inequality by hitting times.
+mean hitting times and capacities; and the Poincaré inequality by hitting times with the bounds
+it and `λ_B` give on the spectral gap.
 
 Already in the libraries and therefore not targets: Mathlib's hitting times of processes,
 matrices and their inverses, compactness and variance; Tau Ceti's path law with its Markov and
-strong Markov properties, its mixture form, and its Green function for a chain without killing
-(`TauCeti/Probability/MarkovChain/Visits.lean`), which counts visits and has no boundary set; and
+strong Markov properties, its mixture form, the first-step identity for entering one set before
+another, mean hitting times with their linear system
+(`TauCeti/Probability/MarkovChain/MeanHittingTime/`), the Dirichlet form and the spectral gap of a
+kernel (`TauCeti/Probability/MarkovChain/DirichletForm.lean`), and its Green function for a chain
+without killing (`TauCeti/Probability/MarkovChain/Visits.lean`), which counts visits and has no
+boundary set; and
 Tau Ceti's electrical networks (`TauCeti/Combinatorics/ElectricalNetwork/`): networks, the walk,
 the hitting probability `P_x(τ_A < τ_B)` between sets with its boundary values and harmonicity,
-the Dirichlet problem, the Laplacian, voltages, effective resistance, the two energies, the
+the Dirichlet problem, the stationary law of the walk, the Laplacian, voltages, effective
+resistance, the two energies, the
 energy decomposition for functions harmonic outside a set, Dirichlet's and Thomson's principles
 between two vertices and Rayleigh's law.
 
@@ -616,13 +667,14 @@ Left to other roadmaps:
   2.2 and in a Check of 3.2. Effective resistance between sets is outside its scope and is
   `1/cap` here.
 - HittingAndCoverTimes owns mean hitting times, their first-step equations and the hitting time
-  identity on networks for a single target; its definition is copied verbatim, and 3.2 for
-  `A = {a}`, `B = {z}` is its 1.4. Hitting times of sets in terms of resistance between sets are
-  outside its scope and are 3.2 here.
+  identity on networks for a single target; its mean hitting times and their linear system are
+  those of Tau Ceti used here, and 3.2 for `A = {a}`, `B = {z}` is its 1.4. Hitting times of sets
+  in terms of resistance between sets are outside its scope and are 3.2 here.
 - MarkovChainMixing owns the Dirichlet form, the spectral gap and the Poincaré inequality with the
-  constant `γ`; 4.5 bounds `γ` by hitting times, which that roadmap leaves out, and uses its
-  definitions only in bullets. LogSobolevForMarkovChains and ComparisonOfMarkovChains own other
-  functional inequalities and comparisons of gaps; nothing here compares two chains.
+  constant `γ`; its Dirichlet form and spectral gap are those of Tau Ceti used here, and 4.5
+  bounds `γ` by hitting times and by `λ_B`, which that roadmap leaves out.
+  LogSobolevForMarkovChains and ComparisonOfMarkovChains own other functional inequalities and
+  comparisons of gaps; nothing here compares two chains.
 - MarkovChainsAndRenewal owns first entrance and return times and the qualitative theory;
   ContinuousTimeMarkovChains owns continuous-time chains, used here only in the Conventions.
 - SimulatedAnnealing owns cooling schedules and excludes Hajek's theorem; nothing here varies a
@@ -684,7 +736,7 @@ temperature.
   `MeasureTheory.Measure.comp_eq_sum_of_countable` (a measure composed with a kernel on a
   countable space is the sum of the kernel's rows weighted by the masses of the measure).
 - `Mathlib/Probability/Moments/Variance.lean`: `ProbabilityTheory.variance`.
-- For the copied mean hitting time: `ENat.toENNReal`.
+- `Mathlib/Order/ConditionallyCompleteLattice/Basic.lean`: `le_csInf`.
 
 ### From Tau Ceti
 
@@ -699,15 +751,33 @@ temperature.
   `MeasureTheory.Measure.markovChainLaw_restrict_map_stoppedValue_shift_iterate` (the strong
   Markov property at a stopping time of the natural filtration).
 - `TauCeti/Probability/MarkovChain/HitBefore.lean`:
-  `TauCeti.Probability.markovChainLaw_dirac_hittingAfter_lt_of_notMem` (first-step analysis of
-  `P_x(τ_A < τ_B)` at `x ∉ A ∪ B`), the model for the route of 1.1.
+  `TauCeti.Probability.markovChainLaw_dirac_hittingAfter_one_lt` (from any `x`, the probability
+  that after time `1` the walk enters `A` before `B` is the one-step average of
+  `P_y(τ_A < τ_B)`), used in 1.1.
+- `TauCeti/Probability/MarkovChain/MeanHittingTime/Basic.lean`:
+  `ProbabilityTheory.Kernel.meanHittingTime κ ν A`, the lower integral of the first entrance time
+  `τ_A` under the path law with initial measure `ν`, in `[0, ∞]`; used in the statements of 3.2,
+  4.1, 4.2, 4.4 and 4.5.
+- `TauCeti/Probability/MarkovChain/MeanHittingTime/LinearSystem.lean`:
+  `ProbabilityTheory.Kernel.meanHittingTime_ne_top_and_eq_iff` (on a finite state space, if `A`
+  is reached with positive probability from every state, the mean hitting times of `A` are finite
+  and are the unique real solution of `h = 0` on `A`, `h(x) = 1 + Σ_y P(x, y) h(y)` off `A`).
+  Used in 1.2, 3.1, 3.2, 4.1, 4.4 and 4.5.
+- `TauCeti/Probability/MarkovChain/DirichletForm.lean`: `ProbabilityTheory.Kernel.dirichletForm`,
+  `ProbabilityTheory.Kernel.spectralGap`, `ProbabilityTheory.Kernel.le_spectralGap` (a lower bound
+  of every quotient bounds `γ` below when some `f` has nonzero variance) and
+  `ProbabilityTheory.Kernel.spectralGap_le_dirichletForm_div_variance`; used in 4.5.
+- `TauCeti/Probability/Moments/Variance.lean`: `TauCeti.variance_fintype` (the variance on a
+  finite space as a finite sum), used in 4.5.
 - `TauCeti/Combinatorics/ElectricalNetwork/Basic.lean`: the structure
   `TauCeti.ElectricalNetwork` (a symmetric nonnegative conductance `cond`), and
   `TauCeti.ElectricalNetwork.weight`, `TauCeti.ElectricalNetwork.totalWeight` and
   `TauCeti.ElectricalNetwork.graph` (distinct vertices of positive conductance are adjacent).
 - `TauCeti/Combinatorics/ElectricalNetwork/RandomWalk.lean`: `TauCeti.ElectricalNetwork.walk`,
   the Markov kernel stepping from `x` to `y` with probability `c(x, y)/c(x)` and staying put at a
-  vertex of weight `0`, with its `IsMarkovKernel` instance.
+  vertex of weight `0`, with its `IsMarkovKernel` instance; and
+  `TauCeti.ElectricalNetwork.stationaryMeasure`, the measure with mass `c(x)/c_G` at `x`, with
+  `TauCeti.ElectricalNetwork.stationaryMeasure_singleton`, used in 4.5.
 - `TauCeti/Combinatorics/ElectricalNetwork/DirichletProblem.lean`:
   `TauCeti.ElectricalNetwork.existsUnique_harmonic_extension` (if every vertex reaches `B`,
   boundary values on `B` extend uniquely to a function harmonic outside `B`). Used in 3.1.
@@ -735,15 +805,8 @@ temperature.
 
 ### From TauCetiRoadmap.HittingAndCoverTimes
 
-- `meanHittingTime` (its 1.1): the definition, copied verbatim in 3.2.
-- `meanHittingTime_ne_top_and_eq_iff` (its 1.3): if the target is reachable from every state,
-  the mean hitting times are finite and the unique real solution of the first-step equations.
-  Used in 1.2, 3.1, 3.2, 4.1, 4.4.
-- `meanHittingTime_walk_eq_sum` (its 1.4): the case `B = {z}` of 3.2, cited in a bullet.
-
-### From TauCetiRoadmap.MarkovChainMixing
-
-- `dirichletForm` and `spectralGap` (its 2.4): the definitions, used in the bullets of 4.5.
+- `meanHittingTime_walk_eq_sum` (its 1.4): the case `A = {a}`, `B = {z}` of 3.2, cited in a
+  bullet.
 
 ## References
 
