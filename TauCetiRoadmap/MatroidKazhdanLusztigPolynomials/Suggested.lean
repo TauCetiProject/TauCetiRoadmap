@@ -1,3 +1,4 @@
+import Mathlib.Data.Finite.Sum
 import Mathlib.Combinatorics.Matroid.Minor.Contract
 import Mathlib.Combinatorics.Matroid.Sum
 import Mathlib.Combinatorics.Matroid.Loop
