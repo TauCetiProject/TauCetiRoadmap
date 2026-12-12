@@ -645,10 +645,11 @@ independence of the starting representative.
 #### 3A.4 Freudenthal comparison
 
 *Needs:* 3A.2–3; RiemannianGeometry R3.4's normalized sphere suspension and comparison
-range; AlgebraicTopology Stage 4 item 4's raw sphere suspension.
+range; AlgebraicTopology Stage 4 item 4's raw sphere suspension and Stage 4 item 11's
+ordinary-to-convenient comparisons.
 
 Transport RiemannianGeometry R3 item 4's normalized sphere suspension along the based
-ordinary-to-convenient comparisons of AlgebraicTopology Stage 4 item 8. Prove that the square with this roadmap's
+ordinary-to-convenient comparisons of AlgebraicTopology Stage 4 item 11. Prove that the square with this roadmap's
 suspension homomorphism commutes, retaining the interval-last orientation and degree +1.
 The normalized sphere range therefore applies to the same map
 `π_q(Sⁿ) → π_(q+1)(S^(n+1))` for `n ≥ 2`. It is an isomorphism for
@@ -1462,20 +1463,19 @@ construction on `∂(D^(i+1) × D^r)` in Hatcher, *Vector Bundles and K-Theory*,
 Prove compatibility with block inclusion on `SO`, suspension on sphere maps, basepoint change,
 and composition.  Pass to colimits to define stable `J_n : pi_n(SO) -> pi_n^S`.
 
-#### 4C.3 Change of framing
+#### 4C.3 Stable J and clutching
 
-*Needs:* 4C.2 and 4A.5; Section 5.1 smooth PT comparison.
+*Needs:* 4C.2 and 4A.5.
 
-Identify `J` with the change in Pontryagin--Thom class caused by changing a stable framing by
-an element of `pi_n(SO)`.  Prove compatibility with the `BSO` clutching description.
+Prove compatibility of stable `J` with the `BSO` clutching description.
 
-The stable J API includes additive and stabilization laws, compatibility with clutching,
-and the change-of-framing action proved after the smooth PT comparison in Layer 5.
+The stable J API includes additive and stabilization laws and compatibility with clutching.
+Its change-of-framing action is proved after the smooth PT comparison in Layer 5, in §5.2.
+Defining J by the sphere action precedes that comparison, so it is not circular. The
+seventh-degree numerical calibration belongs to Layer 9A.
 
 **Checks.**
 
-- The bounding framing on `S¹` has class zero. Twisting it by the generator of
-  `π₁(SO)` gives `J₁(1)=η`, the nonzero element of `π₁^S`.
 - StringOrientation S2.3 gives `J₃ : ℤ → ℤ/24` onto with kernel `24ℤ`.
 - The source of `J₆` is zero, so `coker J₆=π₆^S`.
 - The degree-seven Bott generator has e-invariant ±1/240 in Layer 9A, whereas its realified complex counterpart 2b has ±1/120. Halving an equality in ℚ/ℤ is not a unique operation.
@@ -1489,9 +1489,7 @@ generator distinguish the stable table from a zero-table model.
 
 ### Dependencies
 
-*Needs:* Sections 3A and 4A–4B for stable J and Bott; Layer 5 for the framing-action
-comparison only. Defining J by the sphere action precedes that comparison, so it is not
-circular. The seventh-degree numerical calibration belongs to Layer 9A.
+*Needs:* Sections 3A and 4A–4B for stable J and Bott.
 
 ## Layer 5: stable framings and Pontryagin--Thom
 
@@ -1678,9 +1676,22 @@ Its comparison API includes:
 - For two points, Th(ν) is Sᵏ∨Sᵏ; its augmentation folds the two summands and has signed count 2, so replacing the Thom space itself by Sᵏ loses a summand.
 
 *Needs:* Section 5.0, StringOrientation S2.2–S2.3; Section 4A smooth framing comparison;
-Section 4C for the change-of-framing formula; GeometricTopology Layer 1 normal tubes.
+Section 4C's sphere-action J for the change-of-framing formula; GeometricTopology
+Layer 1 normal tubes.
 The classical finite collapse and inverse are Milnor §7, Theorems A–C, pp.43–44;
 the stable coefficient theorem is the named StringOrientation contract.
+
+### 5.2 Change of framing and stable J
+
+*Needs:* 4C.2; 5.1.4 smooth PT comparison and J action.
+
+Identify `J` with the change in Pontryagin--Thom class caused by changing a stable framing by
+an element of `pi_n(SO)`. This is the change-of-framing action of the stable J API of 4C.
+
+**Checks.**
+
+- The bounding framing on `S¹` has class zero. Twisting it by the generator of
+  `π₁(SO)` gives `J₁(1)=η`, the nonzero element of `π₁^S`.
 
 ### Examples
 

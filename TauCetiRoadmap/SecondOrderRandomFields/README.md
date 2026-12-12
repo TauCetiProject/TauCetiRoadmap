@@ -108,8 +108,8 @@ These are fixed for every target. A statement that departs from them is a differ
 - **Euclidean spaces.** `ℝ^d` is `EuclideanSpace ℝ (Fin d)`, and `S^{d−1}` its unit sphere. In
   Layer 7, `S^d` is the unit sphere of `ℝ^{d+1}`, so that the subscript of `Ψ_d` is the dimension
   of the sphere, as in Gneiting (2013); the zonal polynomial of `S^d` is
-  `zonalPolynomial (d + 1) n`, indexed by the ambient dimension as in the roadmap on higher
-  spheres.
+  `zonalPolynomial (d + 1) n`, indexed by the ambient dimension as in
+  SpecialFunctionsHigherSpheres.
 - **Isotropic correlations** are functions `φ : ℝ → ℝ` evaluated at `‖h‖ ≥ 0`. The classes `Φ_d`
   constrain them only on `[0, ∞)`; the families of Layers 3 and 4 are defined with `|t|`, so that
   they are even, but no statement depends on their values at negative arguments.
@@ -429,8 +429,9 @@ Layer 1; Tau Ceti `TauCeti.bochner_charFun`,
 
 - `sphereCharFun d t = Ω_d(t)`, the characteristic function of the uniform law on `S^{d−1}`
   evaluated at `t` times a unit vector: `Ω_d(‖a‖) = ∫ e^{i⟪a, ξ⟫} dσ(ξ)` is the sphere-integral
-  bullet of the motion-group roadmap's §6.1, and `Ω_1 = cos`, `Ω_2 = J₀`, `Ω_3(t) = sin t / t`
-  (Handbook, (2.10), p. 21; Gaetan–Guyon, p. 6; Stein, (26), p. 43). `|Ω_d| ≤ 1`.
+  bullet of SpecialFunctionsMotionGroupsBessel §6.1, and `Ω_1 = cos`, `Ω_2 = J₀`,
+  `Ω_3(t) = sin t / t` (Handbook, (2.10), p. 21; Gaetan–Guyon, p. 6; Stein, (26), p. 43).
+  `|Ω_d| ≤ 1`.
 - `isotropicClass d = Φ_d`: the `φ` continuous on `[0, ∞)` with `φ(0) = 1` and `x ↦ φ(‖x‖)`
   positive definite on `ℝ^d`. `isotropicClassInf = Φ_∞ = ⋂_{d ≥ 1} Φ_d`.
   `IsStrictlyPositiveDefiniteSub F`: the Hermitian form of `F` is positive at distinct points
@@ -453,8 +454,8 @@ Layer 1; Tau Ceti `TauCeti.bochner_charFun`,
   `f(u) = (2^{d−1} π^{d/2} Γ(d/2))⁻¹ ∫₀^∞ Ω_d(ur) r^{d−1} φ(r) dr` at `‖ω‖ = u`, which is the
   source form `(2π)^{−d/2} ∫₀^∞ (ur)^{−(d−2)/2} J_{(d−2)/2}(ur) r^{d−1} φ(r) dr` for `u > 0`
   (Stein, p. 46; Handbook, p. 21; Chilès–Delfiner, (2.23), p. 71). Route: 2.1's density and the
-  Fourier transform of radial functions of the motion-group roadmap's §5.3; the `Ω_d` form has
-  no junk value at `u = 0`.
+  Fourier transform of radial functions of SpecialFunctionsMotionGroupsBessel §5.3; the `Ω_d`
+  form has no junk value at `u = 0`.
 - **Strict nesting** (`isotropicClass_ssubset`): `Φ_{d+1} ⊊ Φ_d` and `Φ_∞ ⊊ Φ_d` (Gneiting
   (2013), p. 1330; Handbook, p. 21). Route: inclusion by restriction to `ℝ^d ⊂ ℝ^{d+1}`;
   strictness by `Ω_d ∈ Φ_d \ Φ_{d+1}`, whose `ℝ^{d+1}`-spectral measure would be the image of the
@@ -582,7 +583,7 @@ Layer 1; Tau Ceti `TauCeti.bochner_charFun`,
 ### Dependencies
 
 Layers 1–2; Tau Ceti `TauCeti.posSemidef_cexp_neg_mul_sq_norm`,
-`TauCeti.hausdorff_bernstein_widder`; the motion-group roadmap, §§5.3 and 6.1;
+`TauCeti.hausdorff_bernstein_widder`; SpecialFunctionsMotionGroupsBessel §§5.3 and 6.1;
 KernelsAndSpectralMethods 8.2.
 
 ## Layer 4: the Matérn family
@@ -817,12 +818,12 @@ Layers 1–3, 5; Tau Ceti `TauCeti.bochner_charFun`, `TauCeti.hausdorff_bernstei
 - **Schoenberg's theorem** (`mem_sphereClass_iff`): for `d ≥ 1`, `ψ ∈ Ψ_d` iff
   `ψ(θ) = ∑ b_{n,d} ω_{d+1,n}(cos θ)` on `[0, π]` with `b_{n,d} ≥ 0` and `∑ b_{n,d} = 1`
   (Gneiting (2013), Theorem 1(a), p. 1332, (13)–(15), p. 1333, after Schoenberg (1942)). Route:
-  the addition theorem of the higher-spheres roadmap (§4.1) makes each `ω_{d+1,n}(⟪x, y⟫)` a
+  the addition theorem of SpecialFunctionsHigherSpheres (§4.1) makes each `ω_{d+1,n}(⟪x, y⟫)` a
   positive semidefinite kernel; conversely the Funk–Hecke formula (§4.3) shows that
   `b_{n,d} = λ_n(ψ ∘ arccos)·dim H_n` is the integral of the kernel against the reproducing kernel
   of `H_n`, hence nonnegative, and `∑ b_{n,d} = ψ(0) = 1` by Abel summation and positivity.
 - **Uniqueness** (`eq_of_hasSum_zonalPolynomial`) of the coefficients, from the orthogonality of
-  the zonal polynomials (the higher-spheres roadmap, §4.2).
+  the zonal polynomials (SpecialFunctionsHigherSpheres, §4.2).
 - **All spheres** (`mem_sphereClassInf_iff`): `ψ ∈ Ψ_∞` iff `ψ(θ) = ∑ b_n (cos θ)^n` with
   `b_n ≥ 0`, `∑ b_n = 1` (Gneiting (2013), Theorem 1(b), p. 1333). Route: `⟪x, y⟫^n` is positive
   semidefinite on every sphere (Schur products of the Gram kernel); conversely the
@@ -914,7 +915,7 @@ Layers 1–3, 5; Tau Ceti `TauCeti.bochner_charFun`, `TauCeti.hausdorff_bernstei
 
 ### Dependencies
 
-Layers 1, 3, 4; the higher-spheres roadmap, §§3.1, 4.1–4.3; LaguerreJacobi §6.2 through it;
+Layers 1, 3, 4; SpecialFunctionsHigherSpheres §§3.1, 4.1–4.3; LaguerreJacobi §6.2 through it;
 Tau Ceti `TauCeti.hausdorff_bernstein_widder`; Mathlib `Polynomial.Chebyshev.T`.
 
 ## Downstream consumers
@@ -1054,8 +1055,8 @@ kernel of AnalyticNumberTheoryPartI on the positive axis, through which these st
 ### From LaguerreJacobi
 
 [LaguerreJacobi](../LaguerreJacobi/README.md) §6.2 owns the Gegenbauer polynomials
-`C_n^{(λ)}`, to which the zonal polynomials of 7.1 are related by the higher-spheres roadmap
-(§3.1). This roadmap uses them only through that relation.
+`C_n^{(λ)}`, to which the zonal polynomials of 7.1 are related by
+SpecialFunctionsHigherSpheres (§3.1). This roadmap uses them only through that relation.
 
 ### From KernelsAndSpectralMethods
 
@@ -1153,8 +1154,9 @@ there.
 
 The design differs in three places: lean-MSSS defines `K_ν` by its own cosh integral, where 4.1
 uses the kernel of AnalyticNumberTheoryPartI; it defines `Ω_d` through `J_{(d−2)/2}` and
-Gegenbauer polynomials by their recurrence, where 3.1 and 7.1 use the zonal functions of the
-motion-group and higher-spheres roadmaps; and its Matérn correlation is not even in `t`.
+Gegenbauer polynomials by their recurrence, where 3.1 and 7.1 use the zonal functions of
+SpecialFunctionsMotionGroupsBessel and SpecialFunctionsHigherSpheres; and its Matérn correlation
+is not even in `t`.
 
 ## References
 
