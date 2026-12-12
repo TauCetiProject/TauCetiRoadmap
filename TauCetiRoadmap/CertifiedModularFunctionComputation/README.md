@@ -31,6 +31,17 @@ finite. Fourier coefficient extraction on the periodic gauge gives
 
 The supremum depends on F and is not an independently computed certificate input. Supply uniform convergence on the integration line and justify coefficient extraction; an L² expansion alone does not supply this assertion.
 
+The general-height centred-period/real-gauge extraction adapter is owned
+by this §1.1, consuming CertifiedFourierApproximation §1.1. The
+height-1/2, empty-retained-part route of
+PrincipalPartsOfVectorValuedModularForms §2.1d uses the corresponding
+fixed-height origin identity and an all-integer-weight S-law bound.
+Sections1.1–1.3 here allow general y₀ and retained coefficients, with k≥0;
+neither whole vanishing statement is asserted to follow from the other.
+The shared extraction is one generic adapter with its fixed-height
+specialization; no reverse dependency from that direct S-law theorem to
+this roadmap's retained-part contraction is introduced.
+
 *Needs:* CertifiedFourierApproximation §1.1; compactness and continuity; the stated shifted-expansion supplier.
 
 ### 1.2 Explicit tail and retained coefficient scaling
@@ -120,7 +131,11 @@ and 𝒬_seed the extra predicate in §4.5. The exponent t of §1.2 differs from
 the matrix bound t_T. N_exp denotes the Taylor-order role of §3.4; retained
 cutoffs and finite-prefix lengths are separately specified. A,B,C in Layer 4
 are formal-series variables local to their subsections, separate from the
-analytic constants and selected matrix block in Layers 1–3.
+analytic constants and selected matrix block in Layers 1–3. In §4.2,
+r₀ and M are a local radius and majorant, not §1.2's S-image height or
+§3.1's minor. In §4.7, Δ is the real exponent shift in t=n−Δ, not
+§4.6's discriminant; p,q are real growth exponents, not the nome q, and
+δ=a−b is the gap between exponential scales, not the tail δ(h).
 
 ### 3.1 A certified finite minor
 
@@ -501,8 +516,8 @@ uniqueness then identifies every c_i(n) with the corresponding cast formal
 coefficient. Formal identities alone do not prove that their realization
 converges, equals the actual F, is automorphic or has the prescribed rho.
 
-The route uses the existing QSeries/Laurent holomorphic expansion and uniqueness
-supplier. A normally convergent series can be compared on a cusp disk/annulus,
+The route uses QSeriesPartitionsAndMockModularForms §§8.1,8.4a and the
+existing native Laurent holomorphic expansion and uniqueness suppliers. A normally convergent series can be compared on a cusp disk/annulus,
 with the fixed exponential gauge stripped on the upper-half-plane cover.
 Finite negative principal parts are tracked separately; a statement about the
 ordinary nonnegative-degree factor does not erase them. No general analytic
@@ -526,7 +541,7 @@ Then prove a_n=c_n for every n, including n=0. A formal coefficient cast
 from ℤ or ℕ is transported through this exact equality, not through rounding.
 No modularity, existence or arithmetic premise is manufactured by the bridge.
 
-An elementary proof avoids introducing another analytic series evaluator.
+An alternative elementary proof avoids introducing another analytic series evaluator.
 Use only τ=i(−log q)/(2π), for real 0<q<R, to obtain the complete difference
 sum zero. Fix 0<r₀<R and the finite M=Σ_k |a_k−c_k|r₀^k.
 Induct on n. Once earlier differences vanish, dividing the full sum by q^n
@@ -560,6 +575,67 @@ that the function has a prescribed representation or that an arbitrary formal
 sequence is realizable. Native sum/gauge/cast compositions remain obligations;
 this is a specialization of existing uniqueness and finite-sum suppliers,
 not another infinite-product or general Taylor-specialization construction.
+
+#### Native Laurent convergence and the actual-function side
+
+For the actual gauged function `f(τ)=exp(−2πiλτ)F(τ)`, separately
+prove period1 for `f ∘ UpperHalfPlane.ofComplex` and meromorphy of
+`UpperHalfPlane.cuspFunction 1 f` at0. The implemented
+`TauCeti.UpperHalfPlane.hasSum_laurentQExpansion` in
+`TauCeti/NumberTheory/ModularForms/QExpansion/Laurent.lean` then supplies
+an eventual-atImInfty **complete ℤ-indexed HasSum to that same f**.
+This is the actual-side expansion provider, not a new infinite-product
+construction, a fixed chosen-height bound or a formal candidate's realization.
+If meromorphy is obtained from growth, consume the implemented
+`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_isBigO_exp` with
+its actual periodicity, eventual holomorphy and exponential-growth hypotheses.
+Transport from the chosen native weak-form carrier to this scalar gauge
+remains an explicit adapter; the formal prefix identities do not supply it.
+
+For an actual pole cutoff N∈ℕ with cusp order≥−N, put `H=q^N f`.
+`TauCeti.UpperHalfPlane.analyticAt_cuspFunction_qParam_pow_mul` makes
+its cusp function analytic. The implemented
+`TauCeti.UpperHalfPlane.laurentQExpansion_coeff_natCast_sub` identifies
+`a_n=coeff_(n−N)(laurentQExpansion 1 f)` with `coeff_n(qExpansion 1 H)`.
+Use the existing Laurent vanishing below−N, injective `n↦n−N`
+reindexing of complete sums and nonzero-q multiplication to obtain the
+ordinary HasSum `Σ_n a_n q^n=H` sufficiently high. In particular n=N
+retains gauge index0, and n<N retain the negative gauge indices.
+General positive lower cutoffs keep their separate vanishing/reindexing
+conditions from the preceding block; this pole-clearing branch does not
+replace them. The analytic Taylor-series supplier can provide smaller
+cusp-disk convergence domains; radius and height witnesses are part of the analytic comparison.
+
+The implemented raw-function
+`TauCeti.UpperHalfPlane.qExpansion_coeff_unique` in
+`TauCeti/NumberTheory/ModularForms/QExpansion/Basic.lean` consumes an
+analytic cusp function and a complete HasSum **at every τ∈ℍ**. Do not
+pass a cusp-only sum to that premise. One local-to-global adapter chooses
+a vertical shift U>0 above both actual and formal sum thresholds, increasing
+it if needed to fit an analytic cusp disk. Write `r=exp(−2πU)>0` and
+`H_U(τ)=H(τ+iU)`. The exact identity `q(τ+iU)=r q(τ)` changes the two
+coefficient sequences to `a_n r^n` and `cast(coeff_n C) r^n`, with full
+HasSum to the same H_U for every τ∈ℍ. Prove the cusp-dilation comparison
+and its analytic extension at0, then invoke the native uniqueness theorem
+twice and cancel nonzero r^n. H_U is a raw function used for coefficient
+comparison; no new modular representation law is asserted for it.
+The existing local `HasFPowerSeriesAt` uniqueness route is an alternative.
+
+At this PR's TauCeti pin `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`,
+these Laurent/Growth/Basic declarations already have proof bodies. Reuse
+those proofs; complete signed-sum reindexing, cusp-dilation, height/radius,
+scalar-cast and chosen-gauge transport are the consumer interfaces here.
+Neither this provider nor a finite-prefix check supplies the formal-side
+HasSum, integer coefficient identification, membership, reconstruction or
+candidate coverage. The caller must independently provide the actual
+product/quotient identity or another qualified formal realization.
+
+*Needs:* §4.2's same-object/full-sum and signed-cutoff conventions; the named
+native Laurent, growth and raw q-expansion uniqueness proofs; complete-sum
+reindexing and scalar multiplication, nonzero complex powers, the actual
+cusp-dilation/analyticity and exponential-gauge adapters. This refines the
+existing coefficient bridge without adding another coefficient extractor
+or a generic uniqueness proof target.
 
 #### Constructive normal-majorants from colored finite prefixes
 
@@ -620,7 +696,6 @@ elementary log/binomial/sum-domination adapters stay here.
 `B=ρ/(1−ρ)^2`; this sufficient bound is not an asymptotic formula.
 For b_m=2^(m²), c_m≥b_m makes c_m r^m fail to tend to zero for every r>0.
 Arbitrary formal colors therefore need not have positive analytic radius.
-All implementation and same-object comparison proofs remain unverified in Lean.
 
 #### Finite colored products, the same full series and actual HasSum
 
@@ -672,11 +747,12 @@ formula is not inferred merely by naming F or its formal coefficients.
 **Acceptance:** Prove the same formal/finite-evaluated coefficient maps,
 finite-set domination/equality, complete sum subtraction and finite-net
 HasProd with the explicit cutoff, then its same-F HasSum comparison.
-Keep QSeries/GeometryOfNumbers' q-product and ClassicalArithmeticCompletion's
-generic specialization ownership; this is the bounded colored comparison
+Keep the q-product ownership of QSeriesPartitionsAndMockModularForms
+§§1.4,3.5 and GeometryOfNumbersAndQuadraticArithmetic §4.3, and the generic
+specialization ownership of ClassicalArithmeticCompletion; this is the bounded colored comparison
 only. The standard b_m=1 partition product is a comparison to its existing
-supplier. Arbitrarily rapid colors can have no positive radius. These native
-implementations and actual-F providers remain unverified in Lean.
+supplier. Arbitrarily rapid colors can have no positive radius. The actual-F
+provider and formal realization remain separate mathematical inputs.
 
 #### Evaluation-start shifts and the required finite correction
 
@@ -723,7 +799,8 @@ At m=0 the correction is empty and the identity is unchanged.
 `HasSum.sum_range_add`, `summable_nat_add_iff` and
 `Summable.sum_add_tsum_nat_add` for complete finite-prefix splitting;
 integer complex-exponential periodicity and multiplication. Exact weight-piece
-and coefficient maps are provided by the canonical VOA supplier. Preserve
+and coefficient maps are provided by VertexOperatorAlgebrasAndTensorCategories
+§§1.1,5.1. Preserve
 all original principal coefficients and constant modes when applying this
 adapter; no principal-part reconstruction, pole bound or arbitrary candidate
 realization follows from changing the evaluation start.
@@ -1512,10 +1589,9 @@ remain separate requirements; this argument provides no integer witness.
 
 *Needs:* the independently proved actual expansion, real grouped main term,
 uniform constants and error bounds; real log/exp/power inequalities, natural
-ceilings and finite residue-class case splits. This is the roadmap's own
-quantitative deduction, not a theorem attributed to Gannon or an analytic
-infinite-product consequence of finite coefficient data. It adds no native
-headline or new coefficient carrier.
+ceilings and finite residue-class case splits. This quantitative deduction is owned here and consumes the independently
+proved actual-function expansion and effective constants stated above.
+Finite coefficient data alone do not supply its infinite-tail hypotheses.
 
 
 #### Effective weight-zero Bessel and denominator-tail branch
@@ -1540,7 +1616,13 @@ for the selected actual function. The dual cusp obstruction and invariant
 constant normalization remain separate inputs; this positive-frequency
 branch does not determine the coefficient at zero.
 
-For `x>0`, prove the correctly normalized Bessel integral and bounds
+Here `I₁(x)` means the existing `Real.besselI 1 x` from
+`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`. Consume
+`Real.hasSum_besselI_natCast` at n=1 for its complete power series and
+`Real.besselI_pos` at ν=1,x>0 for positivity. The existing
+`Real.integral_exp_mul_cos_mul_cos` gives its circle-integral normalization;
+no modified Bessel function or those supplier proofs are redefined here.
+For `x>0`, derive the weighted semicircle integral and remaining bounds
 
 ```
 I₁(x)=(x/π) ∫₋₁¹ exp(xs) sqrt(1−s²) ds,
@@ -1551,10 +1633,13 @@ x≥1 → I₁(x)≥exp(x−1)/(2π sqrt(2x)).
 The upper bound uses the semicircle integral `π/2`. For the lower bound,
 integrate only over `[1−1/x,1−1/(2x)]`: its length is `1/(2x)`,
 `sqrt(1−s²)≥1/sqrt(2x)` and `exp(xs)≥exp(x−1)`.
-The integral normalization follows by the uniformly convergent exponential
-series and the moments
+The weighted integral follows from the native circle integral by symmetry,
+integration by parts and the substitution s=cosθ. An alternative comparison
+uses the existing Bessel power series and the moments
 `∫₋₁¹ s^(2k) sqrt(1−s²) ds=π(2k)!/(2·4^k k!(k+1)!)`.
-The moment calculation and integral/sum interchange are proof obligations.
+The weighted substitution/integration-by-parts, moment calculation and
+integral/sum interchange are consumer targets; the Bessel series and
+positivity are existing suppliers.
 
 For `x_j=4π sqrt(tu_j)`, the complete `c≥2` remainder is absolutely bounded by
 
@@ -1616,11 +1701,14 @@ or next-scale theorem. No all-index integrality conclusion follows.
 
 *Needs:* a qualified same-function expansion, uniform Kloosterman bounds,
 real grouped-main identities and positive lower bounds, actual coefficient
-reality, Bessel integral/moments, infinite-sum comparison, real powers and
+reality; the named `Real.besselI`, `Real.hasSum_besselI_natCast`,
+`Real.besselI_pos` and `Real.integral_exp_mul_cos_mul_cos` suppliers in
+`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`; weighted semicircle
+integral/moments, infinite-sum comparison, real powers and
 ceilings, and full index-class coverage. This quantitative deduction is
 owned here; it is not attributed as a general effective-tail theorem of
 Manschot–Moore. General multipliers and other growth scales retain their
-independent obligations. This adds no native headline or proof implementation.
+independent obligations.
 
 
 #### Weight-zero zeta split with a linear denominator bound
@@ -1656,8 +1744,9 @@ matched through the independently owned actual-function interfaces.
 The normal-multiplier hypotheses and exact width/frequency conventions
 are retained; this is not a general complex-T or nonunitary producer.
 
-Set `R₁(x)=I₁(x)−x/2`. Prove
-`0≤R₁(x)≤x³ exp(x)/16` for `x>0`. In the Bessel integral, the constant
+Set `R₁(x)=Real.besselI 1 x−x/2`. Its nonnegativity follows from the
+native n=1 Bessel series after removing its first term. Prove the remaining
+upper bound `R₁(x)≤x³ exp(x)/16` for `x>0`. In the Bessel integral, the constant
 term gives `x/2` and the linear term integrates to zero. The remainder
 inequality `|exp(xs)−1−xs|≤x²s² exp(x)/2` on `−1≤s≤1`, together with
 the moment `∫₋₁¹ s² sqrt(1−s²) ds=π/8`, gives the displayed bound.
@@ -1702,10 +1791,13 @@ cancelled-main zero or next-scale providers and independent integrality.
 
 *Needs:* the same actual coefficient identity and convergent zeta limits;
 effective all-index Z₀ bounds, exact linear-count constants and phases;
-Bessel remainder/moments, finite-sum splitting and limit transport;
+the same native `Real.besselI`/`Real.hasSum_besselI_natCast`/
+`Real.besselI_pos`/`Real.integral_exp_mul_cos_mul_cos` suppliers; the owned
+Bessel remainder/moment bounds, finite-sum splitting and limit transport;
 the preceding main-term, real-power/ceiling and rational-witness suppliers.
-This quantitative deduction is owned here. It adds no native headline,
-no implicit-constant-to-certificate inference and no new coefficient carrier.
+This quantitative deduction is owned here; implicit asymptotic constants
+do not supply its exact effective witnesses.
+
 ### 4.8 Finite filters and coverage remain one-way
 
 If a genuine actual object has the all-degree predicates above, any tested
@@ -1832,6 +1924,16 @@ headlines require the imported vector-valued modular-function carrier and its
 shifted coefficient map; no substitute carrier is defined here.
 
 ## Sources and provenance
+
+- J. Manschot and G. W. Moore, *A Modern Fareytail*,
+  [arXiv:0712.0573v2](https://arxiv.org/abs/0712.0573v2), Appendix
+  (A.3)–(A.5), pp.41–42; coefficient normalization and its stated
+  weight-zero/nontrivial-multiplier Kloosterman limitations.
+- D. Whalen, *Vector-Valued Rademacher Sums and Automorphic Integrals*,
+  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2), Definition1,
+  Appendix A Corollary2 and Appendix B; normal finite-image unitary
+  multiplier hypotheses, without effective all-index constants or an
+  identification of an arbitrary selected function.
 
 - D. Berghaus, H. Monien and D. Radchenko, *On the computation of modular forms on noncongruence subgroups*, [arXiv:2207.13365](https://arxiv.org/abs/2207.13365), §3.1: Hejhal’s method and its numerical formulation. Fourier collocation is the terminology defined here for the finite transformation-law equations. The paper explicitly warns that choosing truncation from asymptotic estimates at machine precision is non-rigorous; Remark 3.2 calls a second-height check heuristic. The uniform inequalities above are explicit proof targets derived from automorphy and Fourier extraction, not asserted as that paper's certified theorem. Its PSL₂ conventions do not replace the SL₂ representation assumed here.
 - T. Magnusson and M. Raum, *On the Computation of General Vector-valued Modular Forms*, [arXiv:2202.06676](https://arxiv.org/abs/2202.06676): a separate algebraic computation route for weight at least two and congruence-kernel representations. Those hypotheses and that algorithm do not supply this analytic collocation certificate or arbitrary finite-image membership.
