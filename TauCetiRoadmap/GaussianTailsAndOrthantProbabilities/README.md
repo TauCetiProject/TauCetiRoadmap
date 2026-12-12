@@ -20,10 +20,10 @@ density. The Mills ratio is `R = (1 − Φ)/φ` and the hazard rate is its recip
   matrix, the orthant probability is `1/8 + (arcsin ρ₀₁ + arcsin ρ₀₂ + arcsin ρ₁₂)/(4π)`.
   For `n` coordinates with all correlations `1/2`, it is `1/(n + 1)`.
 
-Along the line `k = 0`, the bivariate distribution function is a value of Owen's `T` function,
-`Φ₂(h, 0; ρ) = Φ(h)/2 − T(h, −ρ/√(1 − ρ²))`. Sheppard's formula is the quadrant form of
-Tau Ceti's theorem that a random hyperplane through the origin separates two unit vectors at
-angle `θ` with probability `θ/π`.
+Along the line `k = 0` and for `|ρ| < 1`, the bivariate distribution function is a value of
+Owen's `T` function, `Φ₂(h, 0; ρ) = Φ(h)/2 − T(h, −ρ/√(1 − ρ²))`. Sheppard's formula is the
+quadrant form of Tau Ceti's theorem that a random hyperplane through the origin separates two
+unit vectors at angle `θ` with probability `θ/π`.
 
 The roadmap builds on Mathlib's multivariate Gaussian measures and on Tau Ceti's Gaussian
 library: affine images of Gaussian vectors, continuity of the Gaussian law in its covariance,
@@ -61,6 +61,10 @@ probabilities. The two layers are independent.
 ### 1.0 Definitions
 
 `millsRatio` and `gaussianHazard`, as in the Conventions.
+
+*Needs:* Mathlib `gaussianPDFReal`, `gaussianPDFReal_pos`, `ProbabilityTheory.cdf`; Tau Ceti
+`hasDerivAt_cdf_gaussianReal`,
+`TauCeti.Probability.one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div`.
 
 Two facts are used throughout. Write `Q = 1 − Φ` and `R = millsRatio`. Then `Q′ = −φ` (Tau Ceti
 `hasDerivAt_cdf_gaussianReal`) and `φ′ = −xφ`. The quotient rule gives
@@ -102,7 +106,7 @@ Three comparisons are used:
 `millsRatio_strictAnti_and_strictConvexOn`: `R` is strictly decreasing on `ℝ` and strictly
 convex on `ℝ`.
 
-*Needs:* 1.0 (comparison lemma, (a), (b)); Tau Ceti `hasDerivAt_cdf_gaussianReal`,
+*Needs:* §1.0; Tau Ceti `hasDerivAt_cdf_gaussianReal`,
 `TauCeti.Probability.one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div`; Mathlib
 `gaussianPDFReal_pos`, `strictAnti_of_deriv_neg`, `strictConvexOn_of_deriv2_pos`.
 
@@ -119,10 +123,10 @@ decrease and convexity there.)
 has derivative `λ(x)(λ(x) − x)` at `x`, and `0 < λ(x)(λ(x) − x) < 1`. Moreover
 `x ↦ log(1 − Φ(x))` and `x ↦ log Φ(x)` are strictly concave on `ℝ`.
 
-*Needs:* 1.0 ((a), (c)); 1.1 is not used; Tau Ceti `hasDerivAt_cdf_gaussianReal`,
+*Needs:* §1.0; Tau Ceti `hasDerivAt_cdf_gaussianReal`,
 `TauCeti.Probability.one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div`,
 `cdf_gaussianReal_zero_one_neg`, `cdf_gaussianReal_pos`, `cdf_gaussianReal_lt_one`; Mathlib
-`StrictAntiOn.strictConcaveOn_of_deriv`.
+`gaussianPDFReal_pos`, `StrictAntiOn.strictConcaveOn_of_deriv`.
 
 Route. `λ = φ/Q` and the quotient rule give `λ′ = (−xφQ + φ²)/Q² = λ(λ − x)`. Set `r = R(x)`,
 so `λ(x) = 1/r` with `r > 0`.
@@ -158,16 +162,22 @@ computation.)
 
 ### Dependencies
 
-Mathlib's Gaussian density and distribution function, and Tau Ceti's derivative and reflection
-of `Φ` and its tail bound `1 − Φ(x) < φ(x)/x`. No other layer.
+§§1.1 and 1.2 use §1.0. The layer uses Mathlib's Gaussian density and distribution function,
+and Tau Ceti's derivative and reflection of `Φ` and its tail bound `1 − Φ(x) < φ(x)/x`. It uses
+no other layer.
 
 ## Layer 2: bivariate and trivariate normal probabilities
 
 ### 2.0 Definitions
 
 `corrMatrix2`, `bivariateNormalCdf` and `bivariateNormalPDF`, as in the Conventions.
+The representation below is used in the routes of 2.1 and 2.2.
 
-*Representation* (used in the routes of 2.1 and 2.2). Let `|ρ| < 1` and `s = √(1 − ρ²) > 0`.
+*Needs:* Mathlib `ProbabilityTheory.multivariateGaussian`, `gaussianPDFReal`,
+`ProbabilityTheory.cdf`; Tau Ceti `map_affine_multivariateGaussian`,
+`multivariateGaussian_one_eq_map_pi`.
+
+*Representation.* Let `|ρ| < 1` and `s = √(1 − ρ²) > 0`.
 Let `L = !![1, 0; ρ, s]`. Then `L Lᵀ = corrMatrix2 ρ`, so by Tau Ceti
 `map_affine_multivariateGaussian`, `multivariateGaussian 0 (corrMatrix2 ρ)` is the image of the
 standard Gaussian of `ℝ²` under `(x, z) ↦ (x, ρx + s z)`. By
@@ -181,9 +191,8 @@ standard Gaussian of `ℝ²` under `(x, z) ↦ (x, ρx + s z)`. By
 `bivariateNormalCdf_zero_right_eq_owensT`: for `|ρ| < 1` and real `h`,
 `Φ₂(h, 0; ρ) = Φ(h)/2 − T(h, −ρ/√(1 − ρ²))`.
 
-*Needs:* 2.0 (representation); Tau Ceti `map_affine_multivariateGaussian`,
-`multivariateGaussian_one_eq_map_pi`,
-`integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal`, `Real.owensT`.
+*Needs:* §2.0; Tau Ceti `integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal`,
+`Real.owensT`.
 
 **Checks.**
 
@@ -205,9 +214,8 @@ halving. (Meyer, (3.14), p. 6, in copula form
 `hasDerivAt_bivariateNormalCdf`: for `|ρ| < 1` and real `h`, `k`, the function
 `r ↦ Φ₂(h, k; r)` has derivative `φ₂(h, k; ρ)` at `ρ`, where `φ₂ = bivariateNormalPDF`.
 
-*Needs:* 2.0 (representation); Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
-`gaussianPDFReal`; Tau Ceti `hasDerivAt_cdf_gaussianReal` and the suppliers of 2.1's
-representation.
+*Needs:* §2.0; Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`,
+`gaussianPDFReal`; Tau Ceti `hasDerivAt_cdf_gaussianReal`.
 
 **Checks.**
 
@@ -235,8 +243,9 @@ p. 3, attributes the identity to Plackett.)
 strictly increasing on `[−1, 1]`. Its endpoint values are `Φ₂(h, k; 1) = Φ(min(h, k))` and
 `Φ₂(h, k; −1) = max(Φ(h) + Φ(k) − 1, 0)`.
 
-*Needs:* 2.2; Tau Ceti `continuous_multivariateGaussian`, `map_affine_multivariateGaussian`,
-`multivariateGaussian_one_eq_map_pi`, `cdf_gaussianReal_zero_one_neg`; Mathlib
+*Needs:* §§2.0, 2.2; Tau Ceti `continuous_multivariateGaussian`,
+`map_affine_multivariateGaussian`, `cdf_gaussianReal_zero_one_neg`; Mathlib
+`multivariateGaussian_zero_one`, `measurePreserving_eval_multivariateGaussian`,
 `ProbabilityMeasure.tendsto_measure_of_null_frontier_of_tendsto`, `strictMonoOn_of_deriv_pos`.
 
 **Checks.**
@@ -272,7 +281,7 @@ ordering on p. 3.)
 `multivariateGaussian 0 (corrMatrix2 ρ)` gives `{x₀ > 0, x₁ > 0}` the probability
 `1/4 + arcsin(ρ)/(2π)`.
 
-*Needs:* 2.0 (definitions); Tau Ceti
+*Needs:* §2.0; Tau Ceti
 `TauCeti.Probability.measureReal_stdGaussian_inner_neg_and_inner_nonneg`,
 `map_affine_multivariateGaussian`, `TauCeti.Probability.gaussianReal_zero_Ioi_zero`; Mathlib
 `multivariateGaussian_zero_one`, `measurePreserving_eval_multivariateGaussian`,
@@ -309,8 +318,8 @@ are opposite, and the library formula covers both cases.
 `C : Matrix (Fin 3) (Fin 3) ℝ` with unit diagonal, the orthant `{x₀ > 0, x₁ > 0, x₂ > 0}` has
 probability `1/8 + (arcsin C₀₁ + arcsin C₀₂ + arcsin C₁₂)/(4π)`.
 
-*Needs:* 2.4; Tau Ceti `map_affine_multivariateGaussian`, `IsGaussian.map_neg_eq_self`;
-Mathlib `integral_id_multivariateGaussian`.
+*Needs:* §2.4; Tau Ceti `map_affine_multivariateGaussian`, `IsGaussian.map_neg_eq_self`;
+Mathlib `integral_id_multivariateGaussian`, `measurePreserving_eval_multivariateGaussian`.
 
 **Checks.**
 
@@ -347,8 +356,7 @@ Route.
 positive orthant of `ℝⁿ` the probability `1/(n + 1)`.
 
 *Needs:* Tau Ceti `map_affine_multivariateGaussian`; Mathlib `multivariateGaussian_zero_one`,
-`measurePreserving_eval_multivariateGaussian` (each coordinate of `Z_a − Z_b`, an affine image,
-is a real Gaussian).
+`measurePreserving_eval_multivariateGaussian`.
 
 **Checks.**
 
@@ -363,8 +371,10 @@ Route. Let `Z` be standard Gaussian on `ℝⁿ⁺¹`, with coordinates `Z₀, �
 `{Z₀ > Zᵢ for all i ≥ 1}`, that `Z₀` is the strict maximum. For a permutation matrix `P`,
 `P · 1 · Pᵀ = 1`, so `map_affine_multivariateGaussian` shows that the law of `Z` is invariant
 under permuting coordinates. Hence each `Z_j` is the strict maximum with the same probability.
-These `n + 1` events are disjoint. Their union is the complement of the ties `{Z_a = Z_b}`,
-each null because `Z_a − Z_b ~ N(0, 2)`. So each event has probability `1/(n + 1)`. For
+These `n + 1` events are disjoint. Their union contains the complement of the union of the
+ties `{Z_a = Z_b}`, `a ≠ b` (it can be larger: `(1, 0, 0)` has a strict maximum and a tie). Each
+tie is null because `Z_a − Z_b ~ N(0, 2)`, so the union has probability `1`, and each event has
+probability `1/(n + 1)`. For
 `n = 0`, the event is the whole space and the value is `1`. (Proved here.)
 
 ### Examples
@@ -377,9 +387,10 @@ each null because `Z_a − Z_b ~ N(0, 2)`. So each event has probability `1/(n +
 
 ### Dependencies
 
-Mathlib's multivariate Gaussian measures, portmanteau theorem and differentiation under the
-integral sign. Tau Ceti's affine images, continuity and negation symmetry of Gaussian laws,
-Owen's `T` function and Sheppard's hyperplane formula. No other layer.
+§§2.1, 2.2 and 2.4 use §2.0; §2.3 uses §§2.0 and 2.2; §2.5 uses §2.4. The layer uses Mathlib's
+multivariate Gaussian measures, portmanteau theorem and differentiation under the integral sign,
+and Tau Ceti's affine images, continuity and negation symmetry of Gaussian laws, Owen's `T`
+function and Sheppard's hyperplane formula. It uses no other layer.
 
 ## Scope and ownership
 
@@ -428,6 +439,13 @@ the hazard rate (Gasull and Utzet, Theorem 9, for `x ≥ 0`, with attributions t
 Shenton); Owen's general formula for `Φ₂(h, k; ρ)`; the tetrachoric series; orthant
 probabilities in dimension four and higher with general correlations; multivariate Mills
 ratios.
+
+Prior formalization. The Lean repository formal-mathfin (formal-applied-math, Apache-2.0)
+defines, in `MathFin/Probability/Gaussian/BivariateNormalCDF.lean`, a standard bivariate normal
+distribution function through a Cholesky map on `ℝ × ℝ`, and proves its values at correlation
+`0`, `1` and `−1` (`MathFin.bivariateNormalCDF_zero`, `MathFin.bivariateNormalCDF_one`,
+`MathFin.bivariateNormalCDF_neg_one`). It is not a dependency of Tau Ceti, so the endpoint values
+of 2.3 are stated here, on Mathlib's `multivariateGaussian`.
 
 Layer 1 is for statements about normal tails that need monotonicity or log-concavity on the
 whole line, such as truncated normal moments. Layer 2 supplies exact orthant values for
