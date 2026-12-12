@@ -1350,7 +1350,7 @@ the rational specializations introduce no new notion of quaternion algebra or or
 Citations of the names RamifiedExactlyAt and ramifiedExactlyAt_iff_nonsplit refer to this
 predicate and to the equivalence of the two local division tests.
 
-**Ramification realization.** For a number field F, finite sets `S_f,S_∞` of finite/infinite places are the nonsplit places of a quaternion algebra iff `S_∞` is real and `|S_f|+|S_∞|` is even. Produce a,b∈F× and QuaternionAlgebra F a 0 b: weak approximation makes b a uniformizer at `S_f` and negative at `S_∞`; GlobalQuadraticForms §4.4's `exists_hilbertSymbol_eq_neg_one_iff_pair` prescribes `(a,b)_v=−1` precisely on S. QuadraticFormInvariants Layer 2's splitting criterion gives the local algebras. The product formula proves necessity, including real signs.
+**Ramification realization.** For a number field F, finite sets `S_f,S_∞` of finite/infinite places are the nonsplit places of a quaternion algebra iff `S_∞` is real and `|S_f|+|S_∞|` is even. Produce a,b∈F× and QuaternionAlgebra F a 0 b: weak approximation makes b a uniformizer at `S_f` and negative at `S_∞`; GlobalQuadraticForms §4.4's `TauCeti.NumberField.QuadraticForm.exists_pair_hilbertSymbol_eq_ite` prescribes `(a,b)_v=−1` precisely on S. QuadraticFormInvariants Layer 2's splitting criterion gives the local algebras. The product formula proves necessity, including real signs.
 
 Two quaternion algebras are F-isomorphic iff their splitting predicates agree at every finite and infinite place. Their local Brauer invariants are 0 or 1/2; ClassFieldTheory Layer 10's `eq_zero_of_localInv_eq_zero` kills the difference of their global classes. RepresentationTheory/SemisimpleAlgebras Layer 6's unique division representative and degree then give an algebra isomorphism: a degree-two algebra is M₂(F) or its quaternion division representative. Choose split identifications separately. The statements `existsQuaternionRamification_iff` and `nonempty_quaternionAlgEquiv_of_localSplitting` in `Suggested.lean` express these results, using actual completions and `Nonempty (D_v ≃ₐ[F_v] M₂(F_v))`; no canonical isomorphism exists, so the second concludes `Nonempty`. Citations of the local-global theorem under the name quaternionAlgEquivOfLocalSplitting refer to `nonempty_quaternionAlgEquiv_of_localSplitting`.
 
@@ -3533,6 +3533,12 @@ At Tau Ceti `f98bd9c`, import the following APIs rather than reproducing them.
 - `TauCeti.Algebra.Quaternion.Split`: `TauCeti.QuaternionAlgebra.oneEquivMatrix` identifies
   `QuaternionAlgebra K 1 0 1` with 2×2 matrices. Global realization with prescribed nonsplit
   places and comparison of two quaternion algebras use the contracts below.
+- `TauCeti.NumberTheory.QuadraticForm.Global.SignPrescription`:
+  `TauCeti.NumberField.QuadraticForm.exists_pair_hilbertSymbol_eq_ite` gives, for a number field K,
+  a finite set S of finite places and a finite set T of real places with `#S + #T` even, some
+  a, b ∈ K× whose Hilbert symbol `(a, b)_v` is −1 at the places of S and of T and 1 at every other
+  finite and real place. It is GlobalQuadraticForms §4.4's pair prescription, used by the
+  ramification realization of R17.1 and by R17.3.10–R17.3.11.
 - `TauCeti.RingTheory.DedekindDomain.SInteger.Unit`: `Set.unit_fg` gives finite generation of
   Mathlib's S-unit group `Set.unit S K` for finite S over a Dedekind domain whose ∅-units are
   finitely generated, and the instance `Set.unit_fg_of_units` gives it from `Monoid.FG Rˣ`, which
@@ -3732,7 +3738,7 @@ spaces, the norm-character decomposition and the JL spectrum.
 GlobalNumberFields, Layers 2, 7–10, supplies moduli, ray subgroups, finite ray quotients and
 characters. ClassFieldTheory, Layers 7, 9–11, supplies reciprocity, local Weil groups and the global
 Brauer sequence; R17.5/global-weil-group constructs the global Weil carrier. ClassFieldTheory Layer 10 `eq_zero_of_localInv_eq_zero` is the injectivity needed to compare
-quaternion classes. GlobalQuadraticForms, §4.4 `exists_hilbertSymbol_eq_neg_one_iff_pair`, supplies
+quaternion classes. GlobalQuadraticForms, §4.4 `TauCeti.NumberField.QuadraticForm.exists_pair_hilbertSymbol_eq_ite`, supplies
 prescribed Hilbert signs; QuadraticFormInvariants, Layer 2, supplies quaternion splitting and
 RepresentationTheory/SemisimpleAlgebras, Layer 6, supplies the unique division representative.
 The actual quaternion algebra isomorphism and exchanged-place comparison are R17.1 targets.
