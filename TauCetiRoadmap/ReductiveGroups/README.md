@@ -3329,9 +3329,11 @@ along every simple root is nontrivial; (b) a regular unipotent element lies in e
 unipotent elements exist. *Route.* For `u ∈ U₀` with every simple component nontrivial, on a Bruhat cell `U₀ẇB₀/B₀`
 the coordinates of 7C.5 and the commutator laws above show that `u` fixes a point only for `w = 1`, so `B₀` is the
 only Borel subgroup containing `u`, so `C_G(u) ⊂ N_G(B₀) = B₀`; if a simple component of `u` is trivial, `u` lies in
-infinitely many Borel subgroups (Lemma 3.2). Existence (§4): order the simple roots so that the first ones are mutually
-orthogonal and so are the others, let `x` be the product of the `x_α(1)` in that order and `w` the product of the
-simple reflections in the same order; `x` is conjugate into `B₀ẇB₀` (Lemma 4.5), and for the simply connected cover
+infinitely many Borel subgroups (Lemma 3.2). Existence (§4): order the simple roots as `α_1, …, α_r` so that the
+first ones are mutually orthogonal and so are the others, let `x` be the product of the `x_(α_i)(1)` in that order,
+`π` the permutation with `−w₀(α_i) = α_(π(i))` for the longest element `w₀` of `W`, and `w = s_(π(1)) ⋯ s_(π(r))`,
+`s_i` the reflection in `α_i` (an order of the same kind, as `−w₀` preserves the inner product); a representative of
+`w₀` conjugates `x` into `B₀ẇB₀` (Lemma 4.5), and for the simply connected cover
 the fixed space of an element of that double coset on `𝔤` has dimension at most `dim 𝔷 + rank` (Lemma 4.3, from the
 cycles of `w` on the roots, Lemma 4.1), which gives `dim C_G(x) = dim T₀` (Theorem 4.6). A computation with the
 structure constants alone proves this only when the characteristic divides no coefficient of the highest root
