@@ -162,7 +162,7 @@ For primitive `q≥400000` these give `L(1,χ)≥12/√q`; above `26500000000` t
 
 See [48][R48], Proposition 1.11, p.436, and its proof, pp.491–494; Bennett–Siksek §12, p.387, uses this estimate.
 
-*Needs:* `DirichletCharacter.LFunction`; ImaginaryQuadraticClassNumber H2.2.
+*Needs:* `DirichletCharacter.LFunction`; ImaginaryQuadraticClassNumber §2.2.
 
 ### 0.8 Weighted-prime sum input to the factorial estimate
 

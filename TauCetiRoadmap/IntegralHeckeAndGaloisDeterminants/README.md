@@ -2729,8 +2729,8 @@ computations fix the twist multiplier, reciprocal normalization and geometric Fr
 
 ### Dependencies
 
-Layer IHG.1 supplies matrix semisimplicity, absolute irreducibility and semisimple field
-reconstruction. Layer IHG.3a supplies the Hecke polynomials and geometric Frobenius convention
+Layer 1 supplies matrix semisimplicity, absolute irreducibility and semisimple field
+reconstruction. Layer 3a supplies the Hecke polynomials and geometric Frobenius convention
 for the arithmetic specialization. Mathlib supplies polynomial root scaling, reflection and
 matrix characteristic polynomials and, for §3b.3, which uses no earlier layer, the noetherian
 finiteness of finite modules and their endomorphisms. The geometric owner supplies the existence

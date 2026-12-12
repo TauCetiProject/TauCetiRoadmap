@@ -507,7 +507,7 @@ A proof route is as follows. Use TangentialBordism B2.4 for the orientation map,
 - At Y=point in degrees 1,2,3, both source and target are zero; a constant-labelled circle bounds a disc.
 - At Y=Bℤ and d=1, the identity-labelled circle maps to 1 and cannot be zero; in degree four, Ω₄^SO(point)=ℤ but H₄(point)=0, so the degree bound is necessary.
 
-*Needs:* TangentialBordism B1, B2.1–B2.4, B3.1 and B5.7; AlgebraicTopology Stages 4 and 6; StableHomotopyKTheory §§1.30, 1.32.
+*Needs:* TangentialBordism Layer 2, B2.1–B2.4, B3.1 and B5.7; AlgebraicTopology Stages 4 and 6; StableHomotopyKTheory §§1.30, 1.32.
 
 ### 3.2 Evenness in dimension three
 

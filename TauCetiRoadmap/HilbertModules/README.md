@@ -165,7 +165,7 @@ Prove that the action on a Hilbert A-module is essential: for a contractive appr
 [BanachAlgebras](../BanachAlgebras/README.md) A4, §4.3) and the special factorization
 `x = y⟨y, y⟩`, both used in compact-operator and separation proofs (Raeburn–Williams, Chapter 2).
 *Needs:* §1.1; Mathlib `Filter.IsIncreasingApproximateUnit`, `CStarAlgebra.approximateUnit`;
-CStarAlgebras C1.4; BanachAlgebras A4 (§4.3).
+CStarAlgebras C1.4; BanachAlgebras Layer 4 (§4.3).
 
 ### 1.4 The right self-module and closed right ideals
 
@@ -524,7 +524,7 @@ the state ω̃ of the unitization extending ω, `‖[1] − [e]‖² = ω̃((1 �
 *Needs:* §§3.1–3.2; Tau Ceti `NonUnitalStarAlgHom.IsNondegenerate`, `PositiveLinearMap.gnsVector`;
 Mathlib `PositiveLinearMap.GNS`, `PositiveLinearMap.gnsNonUnitalStarAlgHom`,
 `PositiveLinearMap.gnsStarAlgHom`, `CStarAlgebra.approximateUnit`,
-`PositiveContinuousLinearMap.tendsto_nhds_opNorm`; VonNeumannAlgebras V0 (states and their
+`PositiveContinuousLinearMap.tendsto_nhds_opNorm`; VonNeumannAlgebras Layer 0 (states and their
 extension to the unitization).
 
 **Checks.**
@@ -608,7 +608,7 @@ normality of this representation in the sense of VonNeumannAlgebras V4.Normality
 induced on `E ⊗_M L²(M, τ)` from an arbitrary left action on E is not asserted to be normal), and
 identify the induced intertwiners and the tensor associators. Dimension theory stays with the
 normal modules of V7.StandardAmplifications; Layer 7's localization applies to this model.
-*Needs:* §§3.2, 3.4; VonNeumannAlgebras V0, V4.Normality, V7.StandardAmplifications.
+*Needs:* §§3.2, 3.4; VonNeumannAlgebras Layer 0, §V4.Normality, §V7.StandardAmplifications.
 
 ### Examples
 
@@ -968,7 +968,7 @@ an ideal whose positive elements are precisely those positive a, and build its l
 operations and the local cutoffs needed in the equivalence; it is not assumed that every positive
 element has finite trace.
 *Needs:* §3.7 (CCR); Mathlib `PositiveLinearMap.GNS`; CStarAlgebras C2.2, §2.6;
-VonNeumannAlgebras V0, V4.Core.
+VonNeumannAlgebras Layer 0, §V4.Core.
 
 **Checks.**
 
@@ -1278,7 +1278,7 @@ of nondegenerate representations from the ideal `I_E` to A. Retain the closure o
 submodule; its algebraic image need not be closed.
 *Needs:* §§1.9, 2.3, 3.4–3.5, 7.1; Mathlib `geometric_hahn_banach_point_closed`;
 BanachSpaceTheory B1; CStarAlgebras C2.2 and §2.6 (pure-state separation from closed left ideals);
-VonNeumannAlgebras V0.
+VonNeumannAlgebras Layer 0.
 
 ### 7.3 The local–global principle
 

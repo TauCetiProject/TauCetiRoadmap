@@ -175,7 +175,7 @@ without calling X finite-dimensional.
   `dim ker T₀ − dim ker T = 1 − 0 = dim coker T₀ − dim coker T`.
 
 *Needs:* Mathlib Fredholm package, openness and `Ring.inverse`; Tau Ceti index and adjoint
-API; OperatorKTheory K4.1.
+API; OperatorKTheory §4.1.
 
 ### 1.2 Snake sequences of Fredholm maps (I1.2)
 
@@ -274,7 +274,7 @@ comparison. Layer 2.6 normalizes its essential-norm identity by these facts.
 - The forward shift S on ℓ²(ℕ) has `π(S)*π(S) = π(1)` and `π(S)π(S)* = π(1 − e₀₀) = π(1)`, so
   `π(S)` is unitary, consistent with S Fredholm.
 
-*Needs:* CStarAlgebras C1.6; OperatorKTheory K4.1; OperatorIdeals OI-A25–A30; Mathlib
+*Needs:* CStarAlgebras C1.6; OperatorKTheory §4.1; OperatorIdeals OI-A25–A30; Mathlib
 `CStarRing.norm_one`.
 
 ### 1.5 Unitary logarithms and connectedness of `GL(H)` (I1.5)
@@ -594,7 +594,7 @@ same index. This connector supplements PseudodifferentialOperators' classical ca
 - A compact operator has symbol 0 and essential norm 0; in dimension 0 every operator is compact
   and the sequence is `0 → B(L²) → B(L²) → 0 → 0`.
 
-*Needs:* Layer 1.4; PseudodifferentialOperators P3–P6; HilbertModules H5; CStarAlgebras C1.3 and
+*Needs:* Layer 1.4; PseudodifferentialOperators P3–P6; HilbertModules Layer 5; CStarAlgebras C1.3 and
 C1.6; OperatorIdeals OI-A25–A30.
 
 ### Examples
@@ -937,7 +937,7 @@ outside these hypotheses.
   second slot would break the adjoint relation `⟨iPu, v⟩ = ⟨u, −iP†v⟩`.
 
 *Needs:* Layers 2.6, 4.1–4.3; PseudodifferentialOperators P5 and P7; ComplexKahlerGeometry K5a;
-TopologicalKTheory T6.8; OperatorKTheory K4.1; SmoothBundlesConnections B3–B4 principal and
+TopologicalKTheory T6.8; OperatorKTheory §4.1; SmoothBundlesConnections Layers 3–4 principal and
 associated bundles.
 
 ### Examples
@@ -997,7 +997,7 @@ sphere identity of 5.1 determine the O(1) Bott index (Atiyah–Singer I, §4, ax
 - The equation `(1 − sgn) b = 1 − sgn` alone allows `b = 1 + c(1 + sgn)` for every c; the
   dimension condition is what removes the `1 + sgn` ambiguity.
 
-*Needs:* OperatorTheory/ToeplitzOperators T3; PseudodifferentialOperators P4; Layers 2.5 and 5.1.
+*Needs:* OperatorTheory/ToeplitzOperators Layer 3; PseudodifferentialOperators P4; Layers 2.5 and 5.1.
 
 ### 5.3 The SO(2) and O(n) Bott index (I5.3)
 
@@ -1155,7 +1155,7 @@ SpinGeometry's weight dictionary for the spin covering.
 - `U(n)` on `ℂⁿ`: `e = c_n = x₁⋯x_n` in `ℚ[x₁,…,x_n]^(S_n)`, a non-zero-divisor in the
   polynomial ring.
 
-*Needs:* Layer 6.2; CharacteristicClasses C5 universal rings and torus injection; SpinGeometry G5.
+*Needs:* Layer 6.2; CharacteristicClasses C5 universal rings and torus injection; SpinGeometry Layer 5.
 
 ### 6.4 Integrality (I6.4)
 
@@ -1229,7 +1229,7 @@ series. In dimension 4 verify `sign(M) = ⟨p₁(TM)/3, [M]⟩`.
 - `S²` (dimension `4·0 + 2`): the middle pairing on `H¹ = 0` is alternating and the chiral index
   is 0; on `S⁴`, `σ = 0 = p₁/3`.
 
-*Needs:* Layers 6.1–6.3; SpinGeometry G2; ComplexKahlerGeometry §§5.1, 5.5 and 5.7 (complex Hodge star, de Rham pairing and the real Hodge theorem); CharacteristicClasses C5.
+*Needs:* Layers 6.1–6.3; SpinGeometry Layer 2; ComplexKahlerGeometry §§5.1, 5.5 and 5.7 (complex Hodge star, de Rham pairing and the real Hodge theorem); CharacteristicClasses C5.
 
 ### 7.3 The Dolbeault operator and Hirzebruch–Riemann–Roch (I7.3)
 
@@ -1350,7 +1350,7 @@ Hirzebruch–Riemann–Roch and the genus dictionary.
   = −*dy = dx`.
 
 *Needs:* Layers 2.5, 6.1 and 7.3; ComplexKahlerGeometry K5 and K7; CharacteristicClasses C1.4–C1.6
-and C4; SmoothBundlesConnections B6; GeometricTopology Layer 1 and its contract
+and C4; SmoothBundlesConnections Layer 6; GeometricTopology Layer 1 and its contract
 `gap:smooth-surface-classification`.
 
 ### 7.5 Twisted spin Dirac operators and Rokhlin's theorem (I7.5)
@@ -1383,7 +1383,7 @@ keep the general index formula above, with no parity conclusion from G6.7.
 - K3 with the reversed orientation: `σ = 16`, `ind D⁺ = −2`, `α = −1`.
 - `ℂP²` is not spin (`w₂ ≠ 0`) and has `σ = 1`, not divisible by 16; `S⁴` has `σ = 0 = −16 · 0`.
 
-*Needs:* Layers 6.1–6.4 and 7.2; SpinGeometry G2, G5, G6 and G6.7; CharacteristicClasses C5.
+*Needs:* Layers 6.1–6.4 and 7.2; SpinGeometry Layer 2, Layer 5, Layer 6 and G6.7; CharacteristicClasses C5.
 
 ### 7.6 Vanishing in odd dimensions (I7.6)
 

@@ -342,7 +342,7 @@ reflection of 1.4.
 - At `t = 5`: `𝔓^1_{00} = cosh 5 = 74.2099`, while `𝔓^0_{00} = 𝔓^{−1}_{00} = 1`, and `𝔓^{−0.3}_{00}`
   and `𝔓^{−1/2}_{00}` decrease; `Re τ = 0.2` and `τ = −1.2` grow.
 
-*Needs:* 1.1, 1.3–1.4; SpecialFunctionsGroupModels §§2.1–2.2; NoncompactQuantumSymmetry M4;
+*Needs:* 1.1, 1.3–1.4; SpecialFunctionsGroupModels §§2.1–2.2; NoncompactQuantumSymmetry Layer 7;
 SpecialFunctionsLegendre 4.5.
 
 ### 2.2 The discrete series in the Bergman model

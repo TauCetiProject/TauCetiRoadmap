@@ -3599,7 +3599,7 @@ presentations is false in this normalization and is not a target.
   `Δ = 27 − 17(t + t⁻¹) + (t² + t⁻²) + 5(t³ + t⁻³) − 3(t⁴ + t⁻⁴) + (t⁵ + t⁻⁵)` (by evaluation).
 
 *Needs:* Layers 4.2, 4.4 and 4.5 (realized closures, normalized Alexander and native Jones
-polynomials); TypeAHeckeAlgebras H1–H2; TemperleyLieb Layers 4–5; native reduced Burau
+polynomials); TypeAHeckeAlgebras Layers 1–2; TemperleyLieb Layers 4–5; native reduced Burau
 matrices; Mathlib Hermitian matrices, positive definiteness and finite determinants.
 
 ### 4.5.2 Signed braid Jones support and orientation scope
@@ -4097,7 +4097,7 @@ Kauffman's two-variable F and absolute polynomial Q are constructed in Layer 4.6
   the positive Hopf link in 4.5 (by evaluation).
 
 *Needs:* Layer 4.2 for the diagram-skein construction; Layers 4.4–4.4.5 and 4.5 for the
-Alexander/Jones comparisons after it; TypeAHeckeAlgebras H1, H2 for the trace comparison; Mathlib
+Alexander/Jones comparisons after it; TypeAHeckeAlgebras Layer 1, Layer 2 for the trace comparison; Mathlib
 `LaurentPolynomial.eval₂`, `LaurentPolynomial.eval₂_T`, `LaurentPolynomial.eval₂_C`, `RatFunc`.
 Tau Ceti `TauCeti.KnotTheory.homflySpecialization` with its two injectivity lemmas, and the Jimbo
 representation `TauCeti.KnotTheory.jimbo` with its weighted trace
@@ -4314,7 +4314,7 @@ to 4.10 and 6.3.
 *Needs:* 4.2's finite oriented diagrams and realized local moves, Artin/Alexander/geometric
 Markov prefix and relative isotopy extension; native `BraidWord.toBraid`, `toBraid_surjective`,
 `strandIncl`, `stabilize` and their closure comparisons; Mathlib `Finsupp`, submodule quotients,
-iterated `LaurentPolynomial` and well-founded orders; TypeAHeckeAlgebras H1/H2 for the separate
+iterated `LaurentPolynomial` and well-founded orders; TypeAHeckeAlgebras Layers 1–2 for the separate
 algebraic trace comparison.
 ### 4.6.4 Polynomial unknot-detection propositions
 

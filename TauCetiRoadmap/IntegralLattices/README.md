@@ -280,7 +280,7 @@ cancellation failure, of parity.
 
 ### Dependencies
 
-Layer 0 has no milestones; every row of §*From Tau Ceti* labelled 0A–0G is consumed
+Layer 0 has no milestones; every row of §*From Tau Ceti* labelled for this layer is consumed
 as stated there.
 
 ## Layer 1: finite quadratic forms, the Gauss-sum invariant, and signature mod 8
@@ -761,7 +761,7 @@ the two remaining statements:
 *Needs:* 3D, with T `equivalent_toBilin'_diagonal_two_pow_mul_iff`,
 `equivalent_toBilin'_diagonal_four_mul_five_mul`, the four mixed-type moves of 3D and
 `LinearMap.BilinForm.IsSymm.equivalent_iff_two_dvd_iff_and_isSquare_det_mul_det_and_eight_dvd`;
-0D.
+the native scale and norm ideals (`scaleIdeal`, `normIdeal`).
 
 **Checks.**
 
@@ -1681,7 +1681,7 @@ preserves `L_p`, because `2β(x, v) ∈ 2𝔰(L_p) ⊆ 𝔫(L_p) = β(v, v)ℤ_p
 the norm form `Q = L.norm` of `K_p(L)`: its polar form `2β` is integral on a basis of `L_p`, and its
 hypothesis `‖Q v‖ = 1` asks for `β(v, v)` to be a unit. That hypothesis fails for `⟨3⟩` at `3` and
 for `⟨4⟩` and `U` at `2`, where no vector of `L_p` has unit norm `β(v, v)`, and holds for `⟨1⟩` at
-`2`. *Needs:* 0D; T `localStabilizer_eq_integralOrthogonalSubgroup`,
+`2`. *Needs:* T `scaleIdeal`, `normIdeal`; T `localStabilizer_eq_integralOrthogonalSubgroup`,
 `reflectionOrthogonal_mem_integralOrthogonalSubgroup` for the unit-norm case.
 
 **Checks.**
@@ -2461,7 +2461,7 @@ this milestone. Tau Ceti proves it for every row
 (`RootfulNiemeierType.span_vectorsOfNorm_two_lattice`), which discharges the hypothesis for the
 23 table lattices. The milestone states no completeness theorem in rank 24
 (that the 24 exhaust the genus is OTM §4.2's, from the mass) and no characterization of the Leech
-lattice beyond its rootlessness. *Needs:* the native rows 0F, 0G and 2B, and the native rank-24
+lattice beyond its rootlessness. *Needs:* the native orthogonal sums, root lattices and representation numbers, and the native rank-24
 declarations of §*From Tau Ceti*.
 
 **Checks.**
@@ -2558,7 +2558,7 @@ and 240 roots; `U³ ⊕ E₈(−1)²` is the K3 lattice `Λ_{K3}` of signature `
 | 6B | native (`exists_isEven_isUnimodular_isPosDef_iff`); no prerequisites here |
 | 6C | native (`IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine`, `IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven`); no prerequisites here |
 | 6D | native (`sameGenus_e8PowLattice_checkerboardPlusLattice`, `isEmpty_isometry_e8PowLattice_checkerboardPlusLattice`); no prerequisites here |
-| 6E | T `Isometry.map_span_vectorsOfNorm`, `RootfulNiemeierType.lattice`, `RootfulNiemeierType.components_multiset_injective`, `leechLattice`, `vectorsOfNorm_two_leechLattice`; the native rows 0F, 0G, 2B |
+| 6E | T `Isometry.map_span_vectorsOfNorm`, `RootfulNiemeierType.lattice`, `RootfulNiemeierType.components_multiset_injective`, `leechLattice`, `vectorsOfNorm_two_leechLattice`; the native orthogonal sums, root lattices and representation numbers |
 | 6F | native (`typeE₈IsometryD8Plus`, `mem_checkerboardPlusCarrier_iff`); no prerequisites here |
 | 6G | native (`card_isometry_typeE₈RootLattice`); no prerequisites here |
 | 6H | native (`nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice`, `not_forall_nonempty_isometry_of_orthogonalSum`); no prerequisites here |
@@ -2643,7 +2643,7 @@ and `u, y` is a `⟨1⟩ ⊕ ⟨−1⟩` basis. Every projection, basis map and 
 normal form is an isometry and not an equality of signatures. Neither strong approximation for
 `Spin` nor a positive definite mass is a premise of this proof. Its inputs are 3C, the native
 local classification and Hilbert product formula (`hilbertSymbol_productFormula`), and Global
-Quadratic Forms Layers 0–6 for Hasse–Minkowski (Serre V.2.2 and V.3.3; Milnor–Husemoller,
+Quadratic Forms Layers 4–6, over its Tau Ceti foundations, for Hasse–Minkowski (Serre V.2.2 and V.3.3; Milnor–Husemoller,
 Chapter II).
 
 **Characteristic signature and the general signature-neighbour corollary, after the odd
@@ -3784,7 +3784,7 @@ structure or carrier for it.
 | --- | --- | --- | --- |
 | 3H, 4B, 6A | Global Quadratic Forms | `hasseMinkowski_equivalent`, `equivalent_of_locallyEquivalent` | global equivalence of rational quadratic spaces from local equivalence; the localizations and the local classification at the places are native |
 | 5B | Global Quadratic Forms | §7.3, `exists_globalForm_of_isAdmissible` | a regular rational quadratic form on `ℚⁿ` whose system of local invariants (rank, discriminant, Hasse signs at the finite places, positive index at the real place) is a prescribed admissible system; the local Hasse invariants and the Hilbert product formula that 5B feeds into it are native (§*From Tau Ceti*) |
-| N0 | Restricted Products | Layers 1–3 | the generic restricted products, compact open reference families and rational diagonals are native (§*From Tau Ceti*), and B7 consumes them from there; Restricted Products is cited for its change-of-family and away-`S` statements. ⚠ Quotient measures and Tamagawa normalization are **not** exported by Restricted Products and are not cited here; the generic quotient integration and Tamagawa normalization are AdelicAlgebraicGroups Layer 2 (AA.2.3 rational quotients, AA.2.4 gauge forms and Tamagawa normalization), their orthogonal gauge is OTM §1.2, and they reach the lattice mass only through `OrthogonalTamagawaAndLatticeMass` |
+| N0 | Restricted Products | Layers 1–3 | the generic restricted products, compact open reference families and rational diagonals are native (§*From Tau Ceti*), and B7 consumes them from there; Restricted Products is cited for its change-of-family and away-`S` statements. ⚠ Quotient measures and Tamagawa normalization are **not** exported by Restricted Products and are not cited here; the generic quotient integration and Tamagawa normalization are AdelicAlgebraicGroups Layer 2 (§2.3 rational quotients, §2.4 gauge forms and Tamagawa normalization), their orthogonal gauge is OTM §1.2, and they reach the lattice mass only through `OrthogonalTamagawaAndLatticeMass` |
 | 7E | Differential Geometry | 12.1, 12.4 | pullback metrics, and the bridge from the native `TauCeti.riemannianVolume` to Riemannian densities and their integrals (`integral_riemannianVolume_eq_integralDensity` there); no second Riemannian measure is defined |
 | 4B, 4C | Orthogonal and Spin Groups | 0C (4B); Layers 1 and 2, in particular 1D and the local spinor-norm table 2F (4C) | the bilinear/quadratic dictionary, and the local images `θ_v(SO(V_v))` at the finite and real places (the table of 2F, including `θ_p(SO(V_p)) = ℚ_pˣ/(ℚ_pˣ)²` in rank at least 3) that 4C reads; the groups, the spinor norm with its value on a pair of reflections (which evaluates it on `SO`), the base change to `ℚ_p` and to `ℝ` (`orthogonalGroupBaseChange`, over any algebra), the transvection homomorphism and its Spin lift (the Eichler transvections of 2C, which 4F's description follows), the compact-open families and the finite adelic groups are native (§*From Tau Ceti*). ⚠ `strongApproximation_finiteAdelicSpin` and the orthogonal volume theorem are **not** exports of Orthogonal and Spin Groups and are not cited; its README states that only `OrthogonalTamagawaAndLatticeMass` may export them |
 

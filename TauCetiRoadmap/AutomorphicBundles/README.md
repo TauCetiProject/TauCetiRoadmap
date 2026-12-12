@@ -1709,7 +1709,7 @@ The API:
   induced map of v∘u is the composite of the induced map of v with the induced map of u; all datum,
   level, field and model hypotheses remain fixed.
 
-*Needs:* AlgebraicModularFormsAndSerreWeights R15.1 (*Integral elliptic logarithmic de Rham
+*Needs:* AlgebraicModularFormsAndSerreWeights Layer 1 (*Integral elliptic logarithmic de Rham
 extension*, for the elliptic specialization comparison); 3.6 (`filteredDeRhamCoefficient`); 5.3 (`canonicalExtension`); 5.1
 (`boundaryCoefficientChart`); ComplexComparisonPartII C5.6 (`RegularSingular`,
 `CanonicalLogExtension`).
@@ -2836,7 +2836,7 @@ RepresentationTheory/ClassicalGroups Layers 2–3
 (complexes, cones and derived categories); DerivedDeRhamCohomology §§1.14–1.22
 (filtered derived categories, filtered completion and completed tensors); 0.3 and 3.3 (opposite/dual conventions).
 The relative BGG resolution, its explicit `C₂` weight specialization and filtered comparison
-are the constructions here; nilradical cohomology is supplied by ALS.4.5.
+are the constructions here; nilradical cohomology is supplied by ArithmeticLocallySymmetricSpaces §ALS.4.5.
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -3382,7 +3382,7 @@ The API:
 (strictly compatible fans, toroidal gluing and maps);
 ShimuraData Layer 3; PerfectoidTowers §§P8.14, P8.21
 (Zariski-closed embeddings and inverse limits of compatible closed loci).
-Use §P8.21 for the perfectoid closed-limit construction.
+Use PerfectoidTowers §P8.21 for the perfectoid closed-limit construction.
 The strict fan variant is proved here by refining the cusp lattice
 embeddings until each source cone maps onto a target cone; arbitrary
 compatible fans alone do not give closed toroidal immersions.
@@ -3853,7 +3853,7 @@ separate semilinear law for determinant-negative `GL₂`.
 *Source:* [LanIntro], §4.2.7, pp.49–50; [HarrisBundles], pp.1–2.
 
 *Needs:* 3.2 (`automorphicAnalyticComparison`); 11.9 (`analyticClassicalComparison`);
-AlgebraicModularFormsAndSerreWeights R15.1 (*Geometric modular forms*, *All-weight analytic
+AlgebraicModularFormsAndSerreWeights Layer 1 (*Geometric modular forms*, *All-weight analytic
 comparison*); Mathlib `ModularForm`; Mathlib `CuspForm`; Mathlib `ModularForm.SL_slash_apply`;
 Mathlib `ModularForm.slash_action_eq'_iff`; Mathlib `ModularForm.smul_slash`; Mathlib
 `UpperHalfPlane.denom_ne_zero`; Mathlib `UpperHalfPlane.denom_cocycle`; Mathlib
@@ -4892,8 +4892,8 @@ infinity constant detects cuspidality only in the full modular group case alread
 *Source:* [LanPEL], 7.1.2.1–7.1.2.4, pp.534–535; [LanIntro], §4.2.7, pp.49–50.
 
 *Needs:* 12.2 (`ScalarFourierJacobi.torsorCoefficient`); 12.11
-(`ClassicalHecke.operator`); AlgebraicModularFormsAndSerreWeights R15.1 (*Geometric modular forms*,
-*All-weight analytic comparison*); AlgebraicModularFormsAndSerreWeights R15.2 (*The q-expansion
+(`ClassicalHecke.operator`); AlgebraicModularFormsAndSerreWeights Layer 1 (*Geometric modular forms*,
+*All-weight analytic comparison*); AlgebraicModularFormsAndSerreWeights Layer 2 (*The q-expansion
 principle*, *Integral geometric Hecke operators*, *The equivariant cuspidal sequence*); Mathlib
 `UpperHalfPlane.qExpansion`; Mathlib `ModularForm.qExpansion_injective`; Mathlib
 `ModularForm.isCuspForm_iff_coeffZero_eq_zero`; Tau Ceti `HeckeRing.GL2.heckeRingHomCharSpace`;
@@ -5154,7 +5154,7 @@ character normalization.
 (`VectorFourierJacobi.expansion`); ShimuraCompactifications Layer 4 (§4.1 `ToroidalRefinement`,
 §4.4 `ToroidalRefinement.choice_comparison`, §4.9 `ToroidalRefinement.pushforward_boundaryIdeal`, §4.10 `ToroidalRefinement.cohomology_iso`);
 ShimuraCompactifications Layer 6 (§6.1 `SemiAbelianScheme`, §6.7 `UniversalDegeneration`);
-7.3–7.5 (the actual ramified level/isogeny maps and completed coefficient transport); AlgebraicModularFormsAndSerreWeights R15.2 (*Integral
+7.3–7.5 (the actual ramified level/isogeny maps and completed coefficient transport); AlgebraicModularFormsAndSerreWeights Layer 2 (*Integral
 geometric Hecke operators*); Tau Ceti `HeckeRing.GL2.twistedHeckeSlashSum_diagCosetGamma0_of_prime`.
 *Lean:* none; specified in the README only.
 

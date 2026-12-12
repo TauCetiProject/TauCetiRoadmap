@@ -94,7 +94,7 @@ The defining data and their natural maps have the following API.
 - For the same M and L=tᵐB_dR⁺ the bundle is O(−m); m=1 has negative slope.
 - The zero pair gives the zero bundle and zero sections.
 
-*Needs:* §0.1; VectorBundlesAndIsocrystals VB1, Untilts and completed local rings; the period-lattice-gluing contract.
+*Needs:* §0.1; VectorBundlesAndIsocrystals Layer 2, Untilts and completed local rings; the period-lattice-gluing contract.
 
 ### 0.3 weak admissibility and acyclicity over C
 
@@ -118,7 +118,7 @@ The defining data and their natural maps have the following API.
 - The trivial M with L=t⁻¹B_dR⁺ gives O(1): it is acyclic and is not weakly admissible.
 - The trivial M with L=tB_dR⁺ gives O(−1) and is not acyclic.
 
-*Needs:* §0.2; VectorBundlesAndIsocrystals VB1, Harder–Narasimhan filtration of geometric bundles; PadicHodgeTheory §5.2, the arithmetic sign dictionary.
+*Needs:* §0.2; VectorBundlesAndIsocrystals Layer 2, Harder–Narasimhan filtration of geometric bundles; PadicHodgeTheory §5.2, the arithmetic sign dictionary.
 
 ### 0.4 cohomological criteria for acyclicity
 
@@ -139,7 +139,7 @@ A proof route uses the following steps. Apply classification and H⁰/H¹ of slo
 - For the same M and L=t⁻¹B_dR⁺e the degree is 1−1=0, the pair is weakly admissible and L′=L. For the trivial M (φ(e)=e) with r=1 and L=t⁻¹B_dR⁺e the bundle is O(1), and L′=B_dR⁺e is the admissible choice inside the bounds.
 - When L=M⊗B_dR⁺, untwisting by exp(uN) identifies E(M,L) with the bundle of the underlying isocrystal, whose slopes are the negatives of the Newton slopes. Such a pair is acyclic exactly when every Newton slope is ≤0; under the slope bound [0,r] of the bounded refinement this forces every Newton slope to be 0, and then L′=L. Negative control outside that bound: M=Fⁿʳe with φ(e)=p⁻¹e, N=0 and L=B_dR⁺e has Newton slope −1 and bundle O(1), which is acyclic since H¹(O(1))=0; with φ(e)=pe the bundle is O(−1) and the pair is not acyclic.
 
-*Needs:* §0.3; VectorBundlesAndIsocrystals VB1, Slope-sensitive cohomology of standard bundles; VB2 classification, Geometric classification of vector bundles and Hom and extension calculus for geometric bundles; the bounded-arithmetic-subfiltration contract, for the arithmetic counterpart.
+*Needs:* §0.3; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystals Layer 4 classification, Geometric classification of vector bundles and Hom and extension calculus for geometric bundles; the bounded-arithmetic-subfiltration contract, for the arithmetic counterpart.
 
 ### 0.5 bounded eigenspaces and period kernels
 
@@ -166,7 +166,7 @@ The defining data and their natural maps have the following API.
 - For r=0 and L=t⁻¹B_dR⁺ the upper bound fails, although the pair is acyclic; do not apply the bounded theorem.
 - Take φ(e₀)=e₀, φ(e₁)=pe₁, N(e₀)=0 and N(e₁)=e₀. With φ(u)=pu and N_B=−d/du, e₁+ue₀ belongs to X_st¹(M); e₁−ue₀ has diagonal monodromy 2e₀ and does not. This tests the imported monodromy sign.
 
-*Needs:* §§0.1–0.4; PadicHodgeTheory §§0.4–0.5, positive periods; the period-lattice-gluing contract; VectorBundlesAndIsocrystals VB1, Slope-sensitive cohomology of standard bundles, and VB3, Le Bras equivalence and Euler–Poincaré height formula.
+*Needs:* §§0.1–0.4; PadicHodgeTheory §§0.4–0.5, positive periods; the period-lattice-gluing contract; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles, and VB3, Le Bras equivalence and Euler–Poincaré height formula.
 
 ### 0.6 generation of the de Rham lattice
 
@@ -181,7 +181,7 @@ A proof route uses the following steps. Reduce modulo t by Nakayama. Use the imp
 - A slope-zero trivial rank-one block at r=0 already generates the whole lattice.
 - Negative control for the slope bound: for M=Fⁿʳe with φ(e)=pe (slope 1) and r=0, X_st⁰(M)=(B_cris⁺)^(φ=p⁻¹)e=0, which spans nothing; the hypothesis that the slopes lie in [0,r] cannot be dropped.
 
-*Needs:* §0.5; CrystallineCohomology §CR.4.7, Slope decomposition on the existing isocrystal carrier, applied to M⊗F̂ⁿʳ; VectorBundlesAndIsocrystals VB3, The fundamental untilt sequence and degree-one divisors; PadicHodgeTheory §0.5, polynomial semistable coordinate.
+*Needs:* §0.5; CrystallineCohomology §CR.4.7, Slope decomposition on the existing isocrystal carrier, applied to M⊗F̂ⁿʳ; VectorBundlesAndIsocrystals Layer 5, The fundamental untilt sequence and degree-one divisors; PadicHodgeTheory §0.5, polynomial semistable coordinate.
 
 ### 0.7 period-valued Hom from an eigenspace
 
@@ -212,7 +212,7 @@ A proof route uses the following steps. Apply Hom into B_dR to 0→V_stʳ→X_st
 - Trivial line, r=1, L=B_dR⁺e: the pair is acyclic (bundle O), V_st¹=ker((B_cris⁺)^(φ=p)→C)=Q_p·t, and Hom_VS(Q_p·t,B_dR)=B_dR has rank one, as M∨⊗B_dR does. With L=t⁻¹B_dR⁺e the bounds still hold, the period quotient is zero, V_st¹=(B_cris⁺)^(φ=p) and the rank is again one.
 - Negative control for acyclicity: M=Fⁿʳe with φ(e)=pe, r=1 and L=B_dR⁺e satisfy the bounds but give O(−1). Here φ(xe)=pxe forces φ(x)=x, so X_st¹(M)=Q_p·e, which injects into (M⊗B_dR⁺)/tL=C·e; hence V_st¹=0 and both Hom modules vanish instead of having rank one.
 
-*Needs:* §§0.4–0.5 and 0.7; VectorBundlesAndIsocrystals VB3, Curvature-zero finite-length modules and VS Hom vanishing from torsion period modules, for Hom from the finite-length quotient into B_dR; VectorBundlesAndIsocrystalsPartII §6.6, for natural VS Ext¹ from that finite-length quotient into B_dR.
+*Needs:* §§0.4–0.5 and 0.7; VectorBundlesAndIsocrystals Layer 5, Curvature-zero finite-length modules and VS Hom vanishing from torsion period modules, for Hom from the finite-length quotient into B_dR; VectorBundlesAndIsocrystalsPartII §6.6, for natural VS Ext¹ from that finite-length quotient into B_dR.
 
 ### 0.9 period reconstruction modulo a power of t
 
@@ -227,7 +227,7 @@ A proof route uses the following steps. Choose an admissible L′ between M⊗B_
 - For r=0 the asserted annihilators are 1, so the map is an isomorphism.
 - Trivial line, L=B_dR⁺e, r=1, k=2: V_st¹=Q_p·t, Hom_VS(Q_p·t,B_dR⁺/t²)=B_dR⁺/t² by evaluation at t, and the evaluation map is multiplication by t on B_dR⁺/t². Its kernel tB_dR⁺/t² is killed by t=tʳ and its cokernel B_dR⁺/t=C is killed by t, within the bound t²ʳ; the map is not an isomorphism, so no finite-k isomorphism is asserted.
 
-*Needs:* §§0.4–0.5 and 0.8; the bounded sublattice refinement in §0.4; VectorBundlesAndIsocrystals VB3, Curvature-zero finite-length modules, identifying natural VS maps between finite-length B_dR⁺-modules with B_dR⁺-linear maps, and VS Hom vanishing from torsion period modules.
+*Needs:* §§0.4–0.5 and 0.8; the bounded sublattice refinement in §0.4; VectorBundlesAndIsocrystals Layer 5, Curvature-zero finite-length modules, identifying natural VS maps between finite-length B_dR⁺-modules with B_dR⁺-linear maps, and VS Hom vanishing from torsion period modules.
 
 ### Examples
 
@@ -390,7 +390,7 @@ The defining data and their natural maps have the following API.
 - For a point at i=0,r=1, φ=p⁻¹ and lattice tB_dR⁺ cancel to give O again; twisting only the lattice would give O(−1).
 - A zero HK group with zero lattice gives h⁰=h¹=0; adjoining a constant Q_p summand to the construction would fail.
 
-*Needs:* §§0.2 and 1.1–1.2; §1.4, simultaneous twists; VectorBundlesAndIsocrystals VB3, finite BC realization of coherent cohomology.
+*Needs:* §§0.2 and 1.1–1.2; §1.4, simultaneous twists; VectorBundlesAndIsocrystals Layer 5, finite BC realization of coherent cohomology.
 
 **2.2 Kernel and cokernel descriptions.** For small X and i≤r, h⁰_i(r)≅ker(Xʳⁱ⊕Filʳⁱ→Bⁱ)≅ker(Xʳⁱ→Bⁱ/Filʳⁱ), and h¹_i(r) is the corresponding cokernel. Moreover ker(Hʳⁱ→Xʳⁱ⊕Fʳⁱ)≅h¹ᵢ₋₁(r). These identifications lift to the natural TVS objects, with the difference-map convention of Layer 1.
 
@@ -460,7 +460,7 @@ A proof route uses the following steps. The Pair piece has height zero and qBC h
 
 - Point, r=0: ht(H⁰⁰)=ht(Q_p)=1=dim HK⁰+0+0. Dagger disc, r=1: ht(H¹¹)=ht(O(D)/C)=0=dim HK¹+0+0, although O(D)/C has infinite Q_p-dimension; Q_p-dimension in place of height would put ∞ on the left.
 
-*Needs:* §2.3; §1.2, HK rank comparison; VectorBundlesAndIsocrystals VB3, Euler–Poincaré height formula, and VB1, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystalsPartII §5.1, height as the sum of the outer finite-BC heights and agreement with finite BC.
+*Needs:* §2.3; §1.2, HK rank comparison; VectorBundlesAndIsocrystals Layer 5, Euler–Poincaré height formula, and VB1, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystalsPartII §5.1, height as the sum of the outer finite-BC heights and agreement with finite BC.
 
 **2.6 The degreewise equivalence of comparison criteria.** For a small smooth dagger X/C and r≥0 the following are equivalent: the fundamental square at degree i=r is bicartesian; h¹ᵣ₋₁(r)=h¹_r(r)=0; the two pairs (Hʲ_HK(X),F⁰Hʲ_dR(X/B_dR)) for j=r−1,r are acyclic; the TVS Hʳʳ and H_synʳ⁺¹(X,r) both have curvature ≤0; ht(Hʳʳ)=dim_C Hʳ_dR(X). The degree r+1 term here is syntomic, not Hʳ⁺¹_proét(X,Q_p(r)); it lies outside the comparison range. Negative-degree pairs vanish.
 
@@ -867,7 +867,7 @@ A proof route uses the following steps. Use the constructed functorial qBC filtr
 - Point: Hom_TVS(Q_p,B_st)=B_st=Hom_(Fⁿʳ)(Fⁿʳ,B_st) and Hom_TVS(Q_p,B_dR)=B_dR=Hom_(B_dR⁺)(B_dR⁺,B_dR).
 - Dagger disc in degree one: H=O(D)/C is a torsion Pair with no nonzero natural maps to B_st or B_dR, matching M=0 and B=0, although continuous Q_p-linear maps of its C-points to Q_p⊆B_dR exist by Hahn–Banach.
 
-*Needs:* §2.3; §2.7; §§0.8–0.9; VectorBundlesAndIsocrystalsPartII §§2.7–2.8, with its additional dense finite-torsion presentation contract qbc-pairs; VectorBundlesAndIsocrystals VB3, VS Hom vanishing from torsion period modules, for the finite torsion pieces; the VS/TVS comparison in the VectorBundlesAndIsocrystalsPartII natural-period-hom contract.
+*Needs:* §2.3; §2.7; §§0.8–0.9; VectorBundlesAndIsocrystalsPartII §§2.7–2.8, with its additional dense finite-torsion presentation contract qbc-pairs; VectorBundlesAndIsocrystals Layer 5, VS Hom vanishing from torsion period modules, for the finite torsion pieces; the VS/TVS comparison in the VectorBundlesAndIsocrystalsPartII natural-period-hom contract.
 
 **5.5 Positive crystalline recovery for affinoids.** For a smooth dagger affinoid X/C in degree i, put M=Hⁱ_HK(X), B=Hⁱ_dR(X/B_dR⁺) and r=i. Monodromy untwisting identifies X_st^i(M) with X_cris^i(M). The strengthened affinoid comparison target is Hom_TVS(Hⁱ_proét(X,Q_p(i)),B_cris⁺)≅Hom_TVS(X_cris^i(M),B_cris⁺)=M^∨⊗B_cris⁺. After the stated completed unramified scalar extension and duality it recovers φ on M⊗_(Fⁿʳ)F̂ⁿʳ. Also Filⁱ⁺ᵏB=t^kB for k≥0. The equality with positive crystalline coefficients is an exact target of Remark 9.9(ii), subject to the positive-crystalline-hom contract; the weaker sandwich M^∨⊗B_cris⁺⊆Hom_VS(X_cris^i(M),B_cris⁺)⊆M^∨⊗t⁻ⁱB_cris⁺ alone does not prove that equality. The contract asks that every λ∈M∨⊗t⁻ⁱB_cris⁺ pairing X_cris^i(M)(C) into B_cris⁺ lie in M∨⊗B_cris⁺.
 
@@ -883,7 +883,7 @@ A proof route uses the following steps. Apply eigenspace generation and the weak
 - i=1: t⁻¹ lies in the outer bound t⁻¹B_cris⁺ but not in B_cris⁺, so the sandwich is strict on the right and does not decide the equality.
 - The positivity criterion for the trivial line at r=1: X_cris¹=(B_cris⁺)^(φ=p) contains t and an element x with θ(x)=1. The coefficient λ=t⁻¹ sends t to 1∈B_cris⁺ but x to x/t, which is not in B_dR⁺ since θ(x)≠0; so λ violates the hypothesis of the criterion, consistently with λ∉B_cris⁺. At r=0 the trivial line has X_cris⁰=Q_p and the criterion is the tautology λ∈B_cris⁺.
 
-*Needs:* §5.4; §§0.6–0.8, crystalline untwisting and the bounded Hom sandwich; §1.5, affinoid differential quotient; VectorBundlesAndIsocrystals VB3, VS Hom vanishing from torsion period modules, into B_dR⁺⊇B_cris⁺; the positive-crystalline-hom contract.
+*Needs:* §5.4; §§0.6–0.8, crystalline untwisting and the bounded Hom sandwich; §1.5, affinoid differential quotient; VectorBundlesAndIsocrystals Layer 5, VS Hom vanishing from torsion period modules, into B_dR⁺⊇B_cris⁺; the positive-crystalline-hom contract.
 
 ### 5.6 information and scope of the recovery theorems
 

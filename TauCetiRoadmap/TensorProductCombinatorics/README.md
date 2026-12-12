@@ -363,7 +363,7 @@ nonzero columns are allowed. Without unimodularity, [2] has the parity count
 on the positive ray; do not replace the theorem by an unconditional ordinary
 polynomial statement for every integer matrix. *Needs:* §1.3; Mathlib
 `Matrix.IsTotallyUnimodular`; Tau Ceti `TauCeti.IsConvexPolyhedron`;
-GroebnerGeometry G2.
+GroebnerGeometry Layer 2.
 
 - A pointed column cone has an integral covector positive on every column.
 - Under a positive height every fibre is finite and every real fibre compact.
@@ -1728,7 +1728,7 @@ and H⁰ module L(λ)*, retaining this explicitly computed character. The
 polynomial-coordinate bridge of §7.3 is proved from ClassicalGroups Layer 3's
 highest-weight cyclic span and does not assume all holomorphic sections are
 ambient polynomial restrictions. *Needs:* §6.1, §7.1; LieGroups Layer 8;
-HamiltonianReduction R1, R2; ComplexKahlerGeometry K7; ConvexityToric T3;
+HamiltonianReduction R1, R2; ComplexKahlerGeometry K7; ConvexityToric Layer 3;
 ClassicalGroups Layer 3.
 
 **Checks.**

@@ -293,7 +293,7 @@ For `y²=x³−x`, the residue fields `F₃` and `F₅` give the displayed `H¹`
 
 ### Dependencies
 
-*Needs:* R34.1's numerical portion; DeligneWeightsAndPurity DWP.0–DWP.1; AbelianSchemesAndArithmeticModuli §§A4.1, A4.4, A6.10–A6.11; ArithmeticGaloisRepresentations §§6.1–6.2; NeronModelsAndSemistableAbelianVarieties §5.1; EtaleCohomologyFoundations §§F.2.1–F.2.2, F.4; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T1, IG.0.T3; SchemeAndStackFoundations §3.6; JacobianChallenge Layers D–F; EllipticCurves Layer 3.
+*Needs:* R34.1's numerical portion; DeligneWeightsAndPurity DWP.0–DWP.1; AbelianSchemesAndArithmeticModuli §§A4.1, A4.4, A6.10–A6.11; ArithmeticGaloisRepresentations §§6.1–6.2; NeronModelsAndSemistableAbelianVarieties §5.1; EtaleCohomologyFoundations §§F.2.1–F.2.2, F.4.0–F.4.6; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T1, IG.0.T3; SchemeAndStackFoundations §3.6; JacobianChallenge Layers D–F; EllipticCurves Layer 3.
 
 ## Layer 3: Arithmetic specialization and comparison models (R34.3)
 
@@ -478,7 +478,7 @@ Good reduction has no vanishing-cycle contribution; a split nodal genus-one fibr
 
 ### Dependencies
 
-*Needs:* R34.1; DeligneWeightsAndPurity §§0.12, 4.3; EtaleCohomologyFoundations §§F.2.1, F.3a, F.4, F.5–F.6; LefschetzPencilsAndVanishingCycles §§0.2–2.8, 7a.1–7a.9; ModularCurvesPartII Layer 11; PadicHodgeTheory §§8.1–8.2; AInfCohomology §§AI.6.4–AI.6.6; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; CrystallineCohomology §§CR.3.3–CR.3.4, CR.3:duality.1, CR.5–CR.6; StableReduction Layers 4, 5, 7 and 8; PadicDifferentialEquationsAndRigidCohomology §RD.7.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0, R07.4.27–R07.4.28; EnhancedDerivedSheaves §§0.1–0.4; DerivedModuleAlgebra §1.T.1. The model-specific constructions and coefficient/descent identifications are targets of R34.3.
+*Needs:* R34.1; DeligneWeightsAndPurity §§0.12, 4.3; EtaleCohomologyFoundations §§F.2.1, F.3a, F.4.0–F.4.6, F.5–F.6; LefschetzPencilsAndVanishingCycles §§0.2–2.8, 7a.1–7a.9; ModularCurvesPartII Layer 11; PadicHodgeTheory §§8.1–8.2; AInfCohomology §§AI.6.4–AI.6.6; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4; CrystallineCohomology §§CR.3.3–CR.3.4, CR.3:duality.1, CR.5–CR.6; StableReduction Layers 4, 5, 7 and 8; PadicDifferentialEquationsAndRigidCohomology §RD.7.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.0, R07.4.27–R07.4.28; EnhancedDerivedSheaves §§0.1–0.4; Tau Ceti's module towers. The model-specific constructions and coefficient/descent identifications are targets of R34.3.
 
 ## Layer 4: Descended pencils and original-coefficient monodromy (R34.4)
 
@@ -632,7 +632,7 @@ Weight two gives parabolic weight one and the Jacobian branch; weight twelve giv
 
 ### Dependencies
 
-*Needs:* R34.1–R34.3; DeligneWeightsAndPurity DWP.0, §4.3, DWP.7–DWP.9; EtaleCohomologyFoundations §§F.5–F.7; ModularCurvesPartII §§14.1–14.4a, 14.11, 16.1–16.4; AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2. The classical compactification, Scholl correspondence and Hilbert projector comparisons are R34.5 targets with the detailed contracts in §§3.9, 5.5–5.7.
+*Needs:* R34.1–R34.3; DeligneWeightsAndPurity DWP.0, §4.3, DWP.7–DWP.9; EtaleCohomologyFoundations §§F.5–F.7; ModularCurvesPartII §§14.1–14.4a, 14.11, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §§6.1–6.2. The classical compactification, Scholl correspondence and Hilbert projector comparisons are R34.5 targets with the detailed contracts in §§3.9, 5.5–5.7.
 
 ## Layer 6: Eigenform purity, compatibility and the restricted local export (R34.6)
 
@@ -778,7 +778,7 @@ For `Δ` at 2 the common cohomological polynomial is `X²+24X+2048` and the weig
 
 ### Dependencies
 
-*Needs:* R34.1–R34.5; DeligneWeightsAndPurity DWP.0, DWP.1, DWP.10; AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2; ArithmeticGaloisRepresentations §§2.4–2.6; ClassFieldTheory Layers 11–12; EtaleCohomologyFoundations §§F.5–F.6; PadicDifferentialEquationsAndRigidCohomology §RD.7.7; GL2AutomorphicRepresentationsAndTransfer §§R17.3.1, R17.3.3, R17.3.5–R17.3.8 for global transfer, multiplicities and coefficient models, and §§R16.0.1, R16.3.1–R16.3.4 for local parameters and normalization. The source-qualified Hilbert comparison and its degree/twist normalization are targets here; its crystalline spectral-sequence, correspondence-trace and coefficient-vanishing inputs are targets of R34.3.
+*Needs:* R34.1–R34.5; DeligneWeightsAndPurity DWP.0, DWP.1, DWP.10; AlgebraicModularFormsAndSerreWeights §§6.1–6.2; ArithmeticGaloisRepresentations §§2.4–2.6; ClassFieldTheory Layers 11–12; EtaleCohomologyFoundations §§F.5–F.6; PadicDifferentialEquationsAndRigidCohomology §RD.7.7; GL2AutomorphicRepresentationsAndTransfer §§R17.3.1, R17.3.3, R17.3.5–R17.3.8 for global transfer, multiplicities and coefficient models, and §§R16.0.1, R16.3.1–R16.3.4 for local parameters and normalization. The source-qualified Hilbert comparison and its degree/twist normalization are targets here; its crystalline spectral-sequence, correspondence-trace and coefficient-vanishing inputs are targets of R34.3.
 
 ## Suggested Lean forms
 

@@ -245,7 +245,7 @@ One proof route is as follows. Identify the inertia character with the unit char
 
 The representation is N_p,y[1/p]; the undefined symbol Λ in the printed proposition is not a new lattice.
 
-*Needs:* §1.3 finite étale cm models; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2, “Lubin–Tate character” and “Comparison with local reciprocity”; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4.
+*Needs:* §1.3 finite étale cm models; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2, “Lubin–Tate character” and “Comparison with local reciprocity”; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4.
 
 ### 2.2 CM Breuil–Kisin comparison
 
@@ -319,7 +319,7 @@ One proof route is as follows. Apply the local reciprocity character to the q-fa
 
 The local decomposition includes factors not above q, rather than treating the whole representation as one Lubin–Tate character.
 
-*Needs:* §2.1 local cm representations are crystalline; §2.2 cm breuil–kisin comparison; §2.4 cm bundles and crystals; §2.6 the standard cm quadratic line; LubinTateFormalModulesAndQuasiCanonicalLifts LT.2, “Lubin–Tate character” and “Comparison with local reciprocity”; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4.
+*Needs:* §2.1 local cm representations are crystalline; §2.2 cm breuil–kisin comparison; §2.4 cm bundles and crystals; §2.6 the standard cm quadratic line; LubinTateFormalModulesAndQuasiCanonicalLifts Layer 2, “Lubin–Tate character” and “Comparison with local reciprocity”; FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4.
 
 ### 2.8 Nonsplit CM crystals and supersingularity
 

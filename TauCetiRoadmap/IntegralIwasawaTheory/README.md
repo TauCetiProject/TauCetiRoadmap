@@ -336,7 +336,7 @@ Define `arithmeticCompactSupport` as the mapping fiber of global continuous coch
 - For a complex place, the complete Tate complex is acyclic but the ordinary complex has A in degree zero. For zero coefficients both support models and the comparison cone are zero. Thus complex places also participate in the ordinary-to-Tate comparison.
 - For the dual of `ℤ/p` with trivial action, the coefficient is `μ_p` with its actual Galois action. Replacing it by a second trivially acted-on copy of `ℤ/p` loses the Tate twist.
 
-*Needs:* ClassFieldTheory Layer 5 and Layers 10–13; ProfiniteCohomology Layers 0–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.T.1, 1.1 and 1.1.1 for derived operations and limits.
+*Needs:* ClassFieldTheory Layer 5 and Layers 10–13; ProfiniteCohomology Layers 0–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.1 and 1.1.1 with Tau Ceti's module towers for derived operations and limits.
 
 ### 2.1 Norm limits and extension limits of class groups
 
@@ -1335,7 +1335,7 @@ Construct the normalized full ordinary Eisenstein family on each even nonexcepti
 - A unit analytic constant term gives a zero localized cuspidal Eisenstein quotient, while the full Eisenstein line retains first coefficient 1.
 - Trace goes from the higher modular-curve level to the lower one and commutes with Hecke operators away from Np. Pullback has the opposite direction and cannot replace the trace in the inverse limit.
 
-*Needs:* ModularCurvesPartII §13.4;  ModularCurvesPartII §§5.17, 9.1–9.2, 17.2;  ModularForms Layers 0–8; ModularCurves for its compactified modular curves and finite level maps; EtaleCohomologyFoundations §§F.0–F.4 and 0.11 for adic cohomology, traces and curve duality; PadicMeasuresIwasawaAlgebras §§1 and 4 for the weight algebra; §5.0 for the normalized constant term.
+*Needs:* ModularCurvesPartII §13.4;  ModularCurvesPartII §§5.17, 9.1–9.2, 17.2;  ModularForms Layers 0–8; ModularCurves for its compactified modular curves and finite level maps; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 and 0.11 for adic cohomology, traces and curve duality; PadicMeasuresIwasawaAlgebras §§1 and 4 for the weight algebra; §5.0 for the normalized constant term.
 
 ### 9.1 The rational ordinary Eisenstein quotient
 
@@ -1475,7 +1475,7 @@ For `S_loc=Σ∪P_loc`, where `P_loc` consists of the primes above p outside Σ,
 P_ρ = ∏_{v∈P_loc}(ξ_v(σ_v)−χ(σ_v))
 ```
 
-matches the exceptional Hecke operator U up to explicitly invertible factors. Its API includes Frobenius compatibility at unramified primes, the local ordinary quotient, congruence of determinants, and change of oldform basis. The repeated-root oldform algebra is kept until this comparison; passing to its reduced quotient beforehand can lose the relevant U-operator relation. *Needs:* the finite-weight Hilbert forms of §9.3, the independent classical attachment and ordinary-filtration construction in this subsection, EtaleCohomologyFoundations §§F.0–F.4 for their cohomological carriers, and §9.4 for the final assembly; the base-level representations precede the auxiliary-prime choice in §9.3.
+matches the exceptional Hecke operator U up to explicitly invertible factors. Its API includes Frobenius compatibility at unramified primes, the local ordinary quotient, congruence of determinants, and change of oldform basis. The repeated-root oldform algebra is kept until this comparison; passing to its reduced quotient beforehand can lose the relevant U-operator relation. *Needs:* the finite-weight Hilbert forms of §9.3, the independent classical attachment and ordinary-filtration construction in this subsection, EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 for their cohomological carriers, and §9.4 for the final assembly; the base-level representations precede the auxiliary-prime choice in §9.3.
 
 **Checks.**
 
@@ -1551,7 +1551,7 @@ Construct `arithmeticLocalMappingFiber` for a family of specified maps `U_v→R�
 - Specializing a perfect complex at ω_n can create `H^{j+1}[ω_n]` in degree j. Top-degree module control requires the explicit vanishing used in §11.2.
 - Real dyadic ordinary cochains have nonzero arbitrarily high cohomology. The boundedness conclusion applies to the compact-support model constructed in §10.1, not to every ordinary global complex.
 
-*Needs:* §2.0; ProfiniteCohomology Layers 5–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.T.1, 1.1, 1.1.1 and 1.E.0–1.E.1 for derived limits, perfect inverse systems and finite models; PadicMeasuresIwasawaAlgebras §§1 and 5 for completed coefficients, compact limits and determinant cones.
+*Needs:* §2.0; ProfiniteCohomology Layers 5–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.1, 1.1.1 and 1.E.0–1.E.1 with Tau Ceti's module towers for derived limits, perfect inverse systems and finite models; PadicMeasuresIwasawaAlgebras §§1 and 5 for completed coefficients, compact limits and determinant cones.
 
 ### 10.1 A bounded all-prime compact-support model
 

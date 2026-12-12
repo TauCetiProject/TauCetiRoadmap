@@ -255,7 +255,7 @@ and connections; constructing them globally by partitions of unity has separate 
   as `Γ(∂_x) = 0`; the opposite convention `∇ = D − Γ` would give `e^{s}σ₀`.
 - On the trivial line bundle over `ℝ²` with `Γ = x dy`, the curvature formula gives `R(∂_x, ∂_y) = DΓ(∂_x)(∂_y) − DΓ(∂_y)(∂_x) = 1 − 0 = 1`: a connection with commuting coefficients is still curved, so the derivative terms cannot be dropped.
 
-*Needs:* Mathlib local connections, continuous multilinear maps, Banach ODE; SmoothBundlesConnections B3–B5 and the existing Tau Ceti curvature interfaces.
+*Needs:* Mathlib local connections, continuous multilinear maps, Banach ODE; SmoothBundlesConnections Layers 3–5 and the existing Tau Ceti curvature interfaces.
 
 ### 2.2 Regularity-graded pairings and strong inverses
 
@@ -506,7 +506,7 @@ and the Lorentzian-base/Riemannian-fibre formulas are specializations. Lorentzia
   value `−f″/f` copied without the metric sign would give `−1` for both.
 - The base `((0, ∞), −dt²)`, the fibre `(ℝ, dx²)` and `f(t) = t` give the Milne metric `−dt² + t² dx²`, whose curvature `K = f″/f = 0` (§2.5) shows it is flat.
 
-*Needs:* §2.2, §2.4–§2.5; Tau Ceti's product and warped-product APIs; RiemannianGeometry R1.3.
+*Needs:* §2.2, §2.4–§2.5; Tau Ceti's product and warped-product APIs; RiemannianGeometry §1.3.
 
 ### 2.7 Extensions and inextendibility
 

@@ -462,7 +462,7 @@ Export this compact balanced tensor, compact homology, derived coinvariants and 
 - For `K=ℤ_p` and trivial `O`, the augmentation resolution has differential `γ−1` and gives `H₀=H₁=O`. Taking the ordinary coinvariants of homology before deriving would lose `H₁`.
 - For the compact regular module `O[[K]]`, higher homology is zero and `H₀=O`; closed-subgroup Shapiro for the trivial subgroup gives this comparison.
 
-*Needs:* the pinned completed group algebra and compact-module action; §F.0’s balanced tensor; ProfiniteCohomology Layers 5–8, 10 for the discrete dual; PadicMeasuresIwasawaAlgebras §5.2 for exact compact inverse systems; DerivedModuleAlgebra §§0.2, 1.1.1, 1.T.1.
+*Needs:* the pinned completed group algebra and compact-module action; §F.0’s balanced tensor; ProfiniteCohomology Layers 5–8, 10 for the discrete dual; PadicMeasuresIwasawaAlgebras §5.2 for exact compact inverse systems; DerivedModuleAlgebra §§0.2 and 1.1.1; Tau Ceti's module towers.
 
 ### 0.13 Lazard exterior cohomology of uniform groups
 
@@ -1775,7 +1775,7 @@ The API is arithmeticContinuousCochains, its finite/compact/rational comparisons
 - For `G=ℤ_p²`, `H` the first factor and trivial discrete `A=ℤ`, which is not a filtered union of finite modules: `H¹(G,ℤ)=Hom_cont(G,ℤ)=0` and `H²(G,ℤ)=Hom_cont(G,ℚ/ℤ)=(ℚ_p/ℤ_p)²`. The spectral sequence has `E₂^(2,0)=H²(Q,ℤ)=ℚ_p/ℤ_p`, `E₂^(1,1)=0` and `E₂^(0,2)=H²(H,ℤ)^Q=ℚ_p/ℤ_p`, matching the abutment; a finite-coefficient prefix does not see this module.
 - For `Q=C₂` and trivial `𝔽₂` coefficients, derived quotient invariants have nonzero degree-one cohomology. Ordinary averaging cannot replace them, even when the quotient is finite; open finite-index transfer still retains its restriction/corestriction identities.
 
-*Needs:* IntegralIwasawaTheory §2.0 (shared finite arithmetic duality and compact-support carriers); ProfiniteCohomology Layers 5–12; ClassFieldTheory Layers 5, 10–13; DerivedModuleAlgebra §§0.2, 1.1, 1.1.1, 1.T.1, S.1 (module derived limits, Milnor maps and totalization spectral sequences); §F.2; PadicMeasuresIwasawaAlgebras §5.2.
+*Needs:* IntegralIwasawaTheory §2.0 (shared finite arithmetic duality and compact-support carriers); ProfiniteCohomology Layers 5–12; ClassFieldTheory Layers 5, 10–13; DerivedModuleAlgebra §§0.2, 1.1, 1.1.1, S.1 and Tau Ceti's module towers (module derived limits, Milnor maps and totalization spectral sequences); §F.2; PadicMeasuresIwasawaAlgebras §5.2.
 
 ### F.4 Selmer mapping fibres, Iwasawa cochains and control
 
@@ -1806,7 +1806,7 @@ The API includes the three local-condition maps and their coefficient compatibil
 - For a non-CM cubic field of signature `(1,1)` only the logarithm-matrix criterion applies; the scalar regulator form is not asserted there.
 - Leopoldt’s defect is unchanged by a change of unit basis, and by replacing each local unit group with a finite-index principal-unit subgroup after tensoring with `ℚ_p`. A nontrivial linear relation among the localized fundamental units makes the defect positive and the regulator zero. This distinguishes the proposition from the automatic upper rank bound.
 
-*Needs:* IntegralIwasawaTheory §§2.2, 4.1, 10.0, 10.2 (Leopoldt, its logarithm-matrix and regulator criteria, and the generic local-condition fibre); TauCetiRoadmap.EllipticCurves Layer 7 (discrete Selmer structures, Selmer groups, Kummer maps); §F.3; §§0.3–0.4, 0.11, F.1–F.2; ProfiniteCohomology Layers 5–12; PadicMeasuresIwasawaAlgebras §§1.7, 5.1–5.2; ClassFieldTheory Layers 5, 10–13; DerivedModuleAlgebra §§0.2, 1.1.1, 1.T.1, 1.E.0; SchemeAndStackFoundations (finite étale descent); EtaleCohomologyFoundations (continuous étale coefficients).
+*Needs:* IntegralIwasawaTheory §§2.2, 4.1, 10.0, 10.2 (Leopoldt, its logarithm-matrix and regulator criteria, and the generic local-condition fibre); TauCetiRoadmap.EllipticCurves Layer 7 (discrete Selmer structures, Selmer groups, Kummer maps); §F.3; §§0.3–0.4, 0.11, F.1–F.2; ProfiniteCohomology Layers 5–12; PadicMeasuresIwasawaAlgebras §§1.7, 5.1–5.2; ClassFieldTheory Layers 5, 10–13; DerivedModuleAlgebra §§0.2, 1.1.1, 1.E.0 and Tau Ceti's module towers; SchemeAndStackFoundations (finite étale descent); EtaleCohomologyFoundations (continuous étale coefficients).
 
 ## Layer 4: Equivariant arithmetic complexes
 
@@ -1828,7 +1828,7 @@ The openness conclusions are compatible with change of Tate basis by conjugation
 - An open subgroup such as `1+5M₂(ℤ₅)` has Lie algebra of dimension 4 but reduction modulo 5 of order 1, whereas `#GL₂(𝔽₅)=480`; openness is not surjectivity at a fixed prime.
 - Changing an integral basis by `B` sends `ρ(g)` to `Bρ(g)B⁻¹`, with the same determinant; at rank two `det(diag(a,b))=ab`. Restriction to a finite extension preserves the Lie algebra, since its image has finite index.
 
-*Needs:* §0.13a (closed subgroups and the logarithmic openness criterion); EllipticCurves Layers 1–2 and 4 (geometric endomorphisms, isogenies, torsion, formal groups and Tate modules); ClassFieldTheory Layers 10–13 (reciprocity and local norms); ImaginaryQuadraticClassNumber H3.1 (CM reciprocity); LFunctions Layer 6 (Grössencharacters).
+*Needs:* §0.13a (closed subgroups and the logarithmic openness criterion); EllipticCurves Layers 1–2 and 4 (geometric endomorphisms, isogenies, torsion, formal groups and Tate modules); ClassFieldTheory Layers 10–13 (reciprocity and local norms); ImaginaryQuadraticClassNumber §3.1 (CM reciprocity); LFunctions Layer 6 (Grössencharacters).
 
 ### 4.1 The dual Selmer module over the trivialising extension of `E[p^∞]`
 
@@ -2024,7 +2024,7 @@ Source: Rubin, *The main conjectures of Iwasawa theory for imaginary quadratic f
 - Without Rubin's theorem this says nothing about `X_∞`. The transfer of μ uses the equality of characteristic ideals.
 - In Corollary 5.5 the criterion `μ_{Γ_L}(X(E/L^cyc))=0` concerns the cyclotomic one-variable invariant. Schneps's vanishing is used for the two-variable `G_L`-invariant, through cmTwoVariableMuZero; the two μ-invariants are not interchanged.
 
-*Needs:* §4.2a (noncommMu, noncommPseudoNull); [4.2](#42-the-𝔐_hg-conjecture-and-mazurs-torsion-conjecture-conjectures-5152) (The `𝔐_H(G)` conjecture and Mazur's torsion conjecture (Conjectures 5.1–5.2)); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.2 (topological Nakayama), Layer 3 and §§4.2, 4.6 (measures and characteristic ideals); [1.6](#16-s-torsion-equals-finite-generation-over-λh) (`S`-torsion equals finite generation over `Λ(H)`); for ellipticHCohomology_finite, §0.13a (rational Lie-algebra comparison), §0.11 (cohomological dimension) and §4.0 (local elliptic image theorems); §§F.3–F.4 (Hochschild–Serre and Selmer restriction); for the elliptic units and Rubin's and Schneps's theorems, TauCetiRoadmap ImaginaryQuadraticClassNumber H3.1–H3.2 (finite-level CM reciprocity and Siegel functions), EllipticCurves Layer 7 (CM vocabulary), ClassFieldTheory Layers 10–13, Chebotarev (density for the auxiliary primes), LFunctions (Hecke `L`-functions of Grössencharacters) and IntegralIwasawaTheory §§7.1–7.3 (norm operator, interpolation and Coleman map in the cyclotomic case).
+*Needs:* §4.2a (noncommMu, noncommPseudoNull); [4.2](#42-the-𝔐_hg-conjecture-and-mazurs-torsion-conjecture-conjectures-5152) (The `𝔐_H(G)` conjecture and Mazur's torsion conjecture (Conjectures 5.1–5.2)); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.2 (topological Nakayama), Layer 3 and §§4.2, 4.6 (measures and characteristic ideals); [1.6](#16-s-torsion-equals-finite-generation-over-λh) (`S`-torsion equals finite generation over `Λ(H)`); for ellipticHCohomology_finite, §0.13a (rational Lie-algebra comparison), §0.11 (cohomological dimension) and §4.0 (local elliptic image theorems); §§F.3–F.4 (Hochschild–Serre and Selmer restriction); for the elliptic units and Rubin's and Schneps's theorems, TauCetiRoadmap ImaginaryQuadraticClassNumber §§3.1–3.2 (finite-level CM reciprocity and Siegel functions), EllipticCurves Layer 7 (CM vocabulary), ClassFieldTheory Layers 10–13, Chebotarev (density for the auxiliary primes), LFunctions (Hecke `L`-functions of Grössencharacters) and IntegralIwasawaTheory §§7.1–7.3 (norm operator, interpolation and Coleman map in the cyclotomic case).
 
 ### 4.4 Admissible extensions, `μ = 0` and weak Leopoldt
 

@@ -241,7 +241,7 @@ as smooth subbundles, compared fibrewise with these pointwise type projections, 
 convention N′=N/4, the corresponding evaluation formulas without the factor 1/4.
 
 *Needs:* Tau Ceti's type forms and Nijenhuis tensor (`SmoothAlmostComplexStructure.typeProjection`,
-`SmoothAlmostComplexStructure.nijenhuis`); SmoothBundlesConnections B2's complexification of TM;
+`SmoothAlmostComplexStructure.nijenhuis`); SmoothBundlesConnections Layer 2's complexification of TM;
 DifferentialGeometry's determinant wedge.
 
 ### 1.4 The Newlander–Nirenberg theorem
@@ -541,7 +541,7 @@ connectedness hypothesis. Do not assert global constancy for disconnected manifo
 `MDifferentiable.exists_eq_const_of_compactSpace` and `MDifferentiable.isLocallyConstant`;
 Tau Ceti's Čech refinement maps, their homotopies, the cover colimit, its long exact coefficient
 sequence and its vanishing by refinement named above;
-SmoothBundlesConnections B6's scalar good-cover comparison and B6.1's acyclicity of soft sheaves
+SmoothBundlesConnections Layer 6's scalar good-cover comparison and §B6.1's acyclicity of soft sheaves
 with its module form; 4.1's `𝒪(E)` and ∂̄_E for the bundle-valued comparison; K7.1's `Projectivization ℂ (Fin 2 → ℂ)` for the acceptance check.
 
 ### Examples
@@ -906,7 +906,7 @@ prefix, using K1's manifold inverse/implicit function theorem.
 consumes that prefix for its fixed-model manifold, tangent/derivation, toric,
 group and gauge applications. K4 does not construct algebraic analytification.
 
-*Needs:* ComplexManifolds Milestone 7; SmoothBundlesConnections B2; 3.1's `smoothSheafCommRing`;
+*Needs:* ComplexManifolds Milestone 7; SmoothBundlesConnections Layer 2; 3.1's `smoothSheafCommRing`;
 Mathlib's `SheafOfModules` and `Opens.overPullbackSheafEquivOver`.
 
 **Checks.**
@@ -946,7 +946,7 @@ nonlinear rank-r solvability step rather than assuming scalar ∂̄ solves a mat
 This supplies GeometricQuantization's holomorphic prequantum line dictionary.
 
 *Needs:* 4.1; 1.4's Newlander–Nirenberg theorem and 1.2's holomorphic implicit function theorem;
-SmoothBundlesConnections B3–B4's connections and curvature.
+SmoothBundlesConnections Layers 3–4's connections and curvature.
 
 ### 4.3 Holomorphic connections and local systems
 
@@ -972,7 +972,7 @@ from Mathlib's `FundamentalGroupoid M` to `ModuleCat ℂ` whose value at every
 object has dimension r. Include all connection-preserving fibrewise linear
 maps and natural transformations, not only isomorphisms.
 
-*Needs:* 4.1–4.2; SmoothBundlesConnections B5's parallel transport and holonomy; Mathlib's
+*Needs:* 4.1–4.2; SmoothBundlesConnections Layer 5's parallel transport and holonomy; Mathlib's
 `FundamentalGroupoid` and `ModuleCat`.
 
 ### 4.4 Componentwise finite-rank assembly and bundle-valued forms (K4.ComponentwiseFiniteRankAssembly)
@@ -1032,7 +1032,7 @@ consuming existing covariant-derivative curvature and torsion APIs and translati
 conventions. These include the dual and tensor-connection exercises as specializations of
 B3 rather than new connection objects.
 
-*Needs:* 4.1–4.3; the connected components of the base; SmoothBundlesConnections B3's
+*Needs:* 4.1–4.3; the connected components of the base; SmoothBundlesConnections Layer 3's
 covariant-derivative curvature and torsion.
 
 **Checks.**
@@ -1664,7 +1664,7 @@ real de Rham instantiation on this shared API.
 `TemperedDistribution.MemSobolev`, `fourierMultiplierCLM` and
 `Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'`; PseudodifferentialOperators
 P1.0's operator and symbol core; 5.11's distributional action for agreement on distributions;
-SmoothBundlesConnections B2–B4.
+SmoothBundlesConnections Layers 2–4.
 
 ### 5.5 Complex-coefficient integration and de Rham cohomology (K5a)
 

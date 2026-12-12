@@ -97,7 +97,7 @@ ClassFieldTheory §2.4 and Layer 0 item 4 give the Tate–Nakayama theorem for a
 - For `S = R^1_{E/F} G_m` the norm-one torus of a quadratic `E/F: X_*(S) = ℤ` with the nontrivial element acting by `−1, (X_*(S)_Γ)_tors = ℤ/2` and `H¹(F, S) = F^×/N E^× ≅ ℤ/2` for `F` local nonarchimedean.
 - For `S = R_{E/F} G_m: X_*(S)` is induced, `Ĥ^i` vanishes and `H¹(F, S) = 0` (Shapiro and Hilbert 90).
 
-*Needs:* `TauCetiRoadmap.ClassFieldTheory` §2.4 and Layer 0, item 4 (Tate–Nakayama for a free lattice); `TauCetiRoadmap.ClassFieldTheory` Layer 3 (Tate's theorem for a class formation); `TauCetiRoadmap.ClassFieldTheory` Layer 6 (the local class formation and finite local reciprocity); `TauCetiRoadmap.ClassFieldTheory` Layer 11 (the global class formation and global Artin reciprocity); `TauCetiRoadmap.ClassFieldTheory` Layer 10 (global carriers, the Brauer sequence, and the sum of local invariants); `TauCetiRoadmap.ProfiniteCohomology` Layer 9 (the Galois interface: Hilbert 90 and Kummer theory); `TauCetiRoadmap.ProfiniteCohomology` Layer 12 (the graded cup product in all degrees); `TauCetiRoadmap.ReductiveGroups` Layer 4 (Jordan decomposition, diagonalizable groups, tori); `TauCetiRoadmap.ReductiveGroupsPartII` §§RG2.5.1–RG2.5.2 (the dual group, its Galois action and the `L`-group); `TauCetiRoadmap.ArithmeticGaloisDuality` §R02.4.3 (Poitou–Tate duality).
+*Needs:* `TauCetiRoadmap.ClassFieldTheory` §C.4 and Layer 0, item 4 (Tate–Nakayama for a free lattice); `TauCetiRoadmap.ClassFieldTheory` Layer 3 (Tate's theorem for a class formation); `TauCetiRoadmap.ClassFieldTheory` Layer 6 (the local class formation and finite local reciprocity); `TauCetiRoadmap.ClassFieldTheory` Layer 11 (the global class formation and global Artin reciprocity); `TauCetiRoadmap.ClassFieldTheory` Layer 10 (global carriers, the Brauer sequence, and the sum of local invariants); `TauCetiRoadmap.ProfiniteCohomology` Layer 9 (the Galois interface: Hilbert 90 and Kummer theory); `TauCetiRoadmap.ProfiniteCohomology` Layer 12 (the graded cup product in all degrees); `TauCetiRoadmap.ReductiveGroups` Layer 4 (Jordan decomposition, diagonalizable groups, tori); `TauCetiRoadmap.ReductiveGroupsPartII` §§RG2.5.1–RG2.5.2 (the dual group, its Galois action and the `L`-group); `TauCetiRoadmap.ArithmeticGaloisDuality` §R02.4.3 (Poitou–Tate duality).
 
 ### 1.2a Local torus reciprocity and Weil-character evaluation
 
@@ -382,7 +382,7 @@ The API consists of the integral `z`-extension model, its central kernel, its si
 - A central finite cover `SL₂→PGL₂` alone is not a `z`-extension: its kernel `μ₂` is not an induced torus. Passing only to the generic fibre would miss this distinction at `p=2`.
 - Base change of the `GL₂` extension to `ℤ_p` and then `ℚ_p` agrees with direct base change to `ℚ_p`, including the central `G_m` kernel.
 
-*Needs:* `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.1.5 (field `z`-extensions); §RG2.3.7 (Lang's theorem and lifting); §RG2.4.2 (*kottwitz-quotient*); §RG2.4.5 (*kottwitz-rational-surjectivity*); §1.9.
+*Needs:* `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.1.5 (field `z`-extensions); ReductiveGroupsPartII §RG2.3.7 (Lang's theorem and lifting); ReductiveGroupsPartII §RG2.4.2 (*kottwitz-quotient*); ReductiveGroupsPartII §RG2.4.5 (*kottwitz-rational-surjectivity*); §1.9.
 
 ### 1.13 The Kottwitz sign of an inner form
 
@@ -1681,7 +1681,7 @@ Extend, as separate targets by the same route, to unramified quasi-split `G` wit
 - For a maximal torus `M=T` of a split group every `s` has `M̂′=T̂=M̂`, so the condition `M′≠M` fails and the theorem asserts nothing; the weighted identities for torus Levis carry no endoscopic content.
 - The recursion defining `S^H_{M′}` has finite support, and for `H=M′` (no proper `s′`) gives `S^{M′}_{M′}=J^{M′}_{M′,M′}`, the ordinary stable weighted term of `M′` itself; a definition without the subtracted terms would make the right side of the theorem a plain endoscopic sum, which is not the statement.
 
-*Needs:* §3.18a; §3.18b; §4.1 (point counts as orbital integrals); §4.3; §4.2; §3.3 (twisted quotient for the quasi-split extension); §2.9 (transfer factors on Lie algebras); `TauCetiRoadmap.AutomorphicSpectralTheory` AS.6.10.
+*Needs:* §3.18a; §3.18b; §4.1 (point counts as orbital integrals); §4.3; §4.2; §3.3 (twisted quotient for the quasi-split extension); §2.9 (transfer factors on Lie algebras); `TauCetiRoadmap.AutomorphicSpectralTheory` §6.10.
 
 ### 4.4 The fundamental lemma for unitary Lie algebras (Laumon–Ngô)
 
@@ -1733,7 +1733,7 @@ The route extends §4.5: translate the Levi, the weight and the `(G,M)`-families
 - For a torus `G=T` the forms `J^T_T(z,δ,·)` are evaluations and both statements are trivial.
 - The stable avatars `s^G_{M,F}` are defined over each `F` by the recursion of §4.3b; `(b)` uses that this recursion commutes with the parameter maps `ζ_F` (Lemme 8.6). A definition of the stable avatar that depended on `F` beyond `ζ_F` would break `(b)`.
 
-*Needs:* §4.5; §4.3b; §2.1; §2.6; §2.9; §2.11; `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.3.6 (Moy–Prasad filtrations); `TauCetiRoadmap.AutomorphicSpectralTheory` AS.6.10.
+*Needs:* §4.5; §4.3b; §2.1; §2.6; §2.9; §2.11; `TauCetiRoadmap.ReductiveGroupsPartII` §RG2.3.6 (Moy–Prasad filtrations); `TauCetiRoadmap.AutomorphicSpectralTheory` §6.10.
 
 ### 4.6 The fundamental lemma for groups and for spherical Hecke algebras
 
@@ -1880,7 +1880,7 @@ The spherical transfer interface includes the following facts.
 - At `p=3`, choose the residue norm-one element of order 4 in the unramified quadratic torus. Its lift gives the same values `1_K=1` and `1_{K(3^m)}=0`, and identity transfer gives `1=1` at the unchanged hyperspecial level.
 - For the principal datum of a split torus, Satake transfer is the identity: the unit takes value 1 on `K` and 0 outside K. For arbitrary spherical `f,g`, transfer of `f+g` is the sum of the transfers; neither rescaling the unit nor replacing it by zero preserves its value 1.
 
-*Needs:* §§4.6–4.10 (large-characteristic unit identities and all-test smooth transfer); §§2.14–2.16 (local character and real transfer theory); §§1.4, 1.7 and 2.8 (data, auxiliary extensions and factors); `TauCetiRoadmap.AutomorphicSpectralTheory` AS.6 (invariant and simple trace formulas); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.4.1 (Satake isomorphism).
+*Needs:* §§4.6–4.10 (large-characteristic unit identities and all-test smooth transfer); §§2.14–2.16 (local character and real transfer theory); §§1.4, 1.7 and 2.8 (data, auxiliary extensions and factors); `TauCetiRoadmap.AutomorphicSpectralTheory` Layer 6 (invariant and simple trace formulas); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.4.1 (Satake isomorphism).
 
 ### 4.10b Reduction of the twisted weighted fundamental lemma
 
@@ -2068,7 +2068,7 @@ Apply Clozel 1987 Theorem 1 to the representation of the finite semidirect produ
 
 For the connected reductive groups `G`, their elliptic endoscopic groups `H` and connected reductive centralizers `I` used in this layer and the type-A/C Igusa formulas, let `S` be the simply connected cover of the derived group. Kottwitz’s relative formula is `τ(G)/τ(S)=|π₀(Z(Ĝ)^Γ)|/|ker¹(k,Z(Ĝ))|`. With §1.11 and §6.2 this gives `τ(G)=|π₀(Z(Ĝ)^Γ)|/|ker¹(k,G)|`. For `G_n⃗` with `r` positive blocks and `d=[F⁺:ℚ]`, the component count `|π₀(Z(Ĝ_n⃗)^Γ)|` is `2^r` if `d` is even or every block is even, and `2^(r−1)` otherwise, while `ker¹(ℚ,Z(Ĝ_n⃗))` embeds in a group of order 2 in the first case and of order 1 in the second. Hence `τ(G_n⃗)∈{2^r,2^(r−1)}`: it equals `2^r` when every block is even (`ker¹` trivial) and `2^(r−1)` when `d` is odd and some block is odd. When `d` is even and some block is odd, `|ker¹(ℚ,G_n⃗)|∈{1,2}` is not determined by the cited sources, so the coefficients carry `τ(G_n⃗)` as this ratio rather than as a fixed power of 2. For the base-change group `τ(𝒢_n⃗)=1`. The same ratio must be applied to each inner centralizer with its own `ker¹`; it is not declared trivial merely because it is a centralizer.
 
-*Hypotheses.* Use the Tamagawa measures and split-centre quotient of AA.2. The number-one theorem applies to the simply connected derived cover, not the similitude group. The displayed absolute formula for the inner-form inputs relies on the simply connected semisimple number-one theorem, proved for every simply connected semisimple group in §6.2, including the type-C derived covers and inner centralizers used by the Igusa formulas.
+*Hypotheses.* Use the Tamagawa measures and split-centre quotient of AdelicAlgebraicGroups Layer 2. The number-one theorem applies to the simply connected derived cover, not the similitude group. The displayed absolute formula for the inner-form inputs relies on the simply connected semisimple number-one theorem, proved for every simply connected semisimple group in §6.2, including the type-C derived covers and inner centralizers used by the Igusa formulas.
 
 ([R. E. Kottwitz — Stable trace formula: cuspidal tempered terms](https://math.uchicago.edu/~drinfeld/langlands/Kottwitz.pdf), §5 pp. 625–626; §4.2 (4.2.2) pp. 623–624; [S. W. Shin — A stable trace formula for Igusa varieties](https://math.berkeley.edu/~swshin/StableIgusa.pdf), §1.2, display (1.2), p. 4; [S. W. Shin — Galois representations arising from some compact Shimura varieties](https://math.berkeley.edu/~swshin/StableGal.pdf), §3.1, Lemma 3.1 with (3.3) and Remark 3.2, pp. 13–14.)
 
@@ -2872,7 +2872,7 @@ Apply finite-level algebraic étale cohomology and its six operations. Mantovan 
 - Absolute Frobenius acts invertibly on rational `ℓ`-adic cohomology. This assertion does not replace an integral torsion-concentration theorem.
 - For a nonproper leaf the target is `H_c`, not ordinary `H`; their traces need not agree.
 
-*Needs:* §7.8; §7.9; §2.16; `TauCetiRoadmap.EtaleCohomologyFoundations` §§F.2–F.4 (finite étale pullback/trace and rational compact supports); Mathlib `MeasureTheory.Measure.IsHaarMeasure`; `TauCetiRoadmap.AbelianSchemesAndArithmeticModuli` §A4.1 (The integral Tate module).
+*Needs:* §7.8; §7.9; §2.16; `TauCetiRoadmap.EtaleCohomologyFoundations` §§F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 (finite étale pullback/trace and rational compact supports); Mathlib `MeasureTheory.Measure.IsHaarMeasure`; `TauCetiRoadmap.AbelianSchemesAndArithmeticModuli` §A4.1 (The integral Tate module).
 
 ### 7.10a Cohomological correspondence inputs for Igusa traces
 
@@ -4219,7 +4219,7 @@ For a local field `F` of characteristic 0, a twisted datum `(G̃,ω)`, a Levi sp
 - For a torus with identity twist the only Levi is the torus itself and the only datum is principal, so the identity is `I(f)=I(f)`; at the zero test both sides are 0.
 - At a nonarchimedean place of residue characteristic 2 the identity is asserted for every test `f`, with no spherical restriction and no residue-characteristic bound: the local stabilization, unlike §11.0a, is not an unramified statement.
 
-*Needs:* §2.17 (weighted distributions and their germ expansions); §11.0a (the coefficients of the endoscopic weighted terms); §§1.2–1.15 (globalization invariants and product factors); §§2.14–2.16 and 4.10 (local transfer and characters); `TauCetiRoadmap.AutomorphicSpectralTheory` AS.6.10 and AS.6.15.
+*Needs:* §2.17 (weighted distributions and their germ expansions); §11.0a (the coefficients of the endoscopic weighted terms); §§1.2–1.15 (globalization invariants and product factors); §§2.14–2.16 and 4.10 (local transfer and characters); `TauCetiRoadmap.AutomorphicSpectralTheory` §6.10 and §6.15.
 
 ### 11.0c Global weighted geometric and spectral stabilization
 
@@ -4236,7 +4236,7 @@ Construct weighted spectral transfer by normalized intertwining and meromorphic 
 - If two endoscopic spectral characters map to the same fixed character outside `V`, their contributions with traces 2 and 3 add to 5. Keeping only one preimage gives 2 or 3 and fails the refined identity's indexing.
 - For `G̃=GL₄⋊θ` over `ℚ` and the Levi space of type `GL₂×GL₂`, the place `2` lies in `V_ram` because `2≤5`; the weighted term of this Levi at `2` is part of the local distribution of `f_V` and is stabilized by §11.0b, and §11.0a is not invoked there. A stabilization that applied §11.0a at `2` would use an identity this roadmap does not assert. For `GL₄` over `ℚ`, `ψ(4)=12` (the totient of 12 is 4 and every larger integer has totient above 4) and `dim GL₄=16`, so `N(GL₄)=16` and `V_ram` contains every prime `p≤17`; at a prime `p≥19` where `G̃` is unramified the term is the hyperspecial unit and §11.0a applies.
 
-*Needs:* §11.0a (weighted identities outside `V`); §11.0b (local stabilization inside `V`); §§1.2–1.15 (globalization invariants and product factors); §§2.14–2.16 and 4.10a (local transfer and characters); `TauCetiRoadmap.AutomorphicSpectralTheory` AS.6.6 and AS.6.12–AS.6.16 (trace expansions and invariantization); §§5.1–5.2 (spectral labels and normalization).
+*Needs:* §11.0a (weighted identities outside `V`); §11.0b (local stabilization inside `V`); §§1.2–1.15 (globalization invariants and product factors); §§2.14–2.16 and 4.10a (local transfer and characters); `TauCetiRoadmap.AutomorphicSpectralTheory` §6.6 and §§6.12–6.16 (trace expansions and invariantization); §§5.1–5.2 (spectral labels and normalization).
 
 ### 11.0d Quasi-split unitary local classification
 
@@ -4266,7 +4266,7 @@ This is the global half of the simultaneous induction of §11.0d, using the stab
 - A global parameter with two equal cuspidal constituents is not discrete; it is excluded by the distinct-pairs condition, and the theorem asserts nothing about it.
 - The finite set `V` of §11.0c may be enlarged without changing the discrete spectrum; the multiplicity formula is independent of the choice of `V ⊇ V_ram`.
 
-*Needs:* §11.0d; §§11.0a–11.0c; Layers 5 and 10; `TauCetiRoadmap.AutomorphicSpectralTheory` AS.4 (automorphic spectrum).
+*Needs:* §11.0d; §§11.0a–11.0c; Layers 5 and 10; `TauCetiRoadmap.AutomorphicSpectralTheory` Layer 4 (automorphic spectrum).
 
 ### 11.0f Analytic inputs for the rank-four transfers
 
@@ -4295,7 +4295,7 @@ Restriction input. For `G ⊂ G′` connected reductive over `F` with `G′ = G�
 - At an unramified place with rank-two roots `(a,b)` and `(c,d)` and a rank-one twisting value `z`, the separate `m=1` Rankin–Selberg input has roots `zac,zad,zbc,zbd`, four roots. Three rank-two inputs give eight roots; replacing one by a character changes the carrier.
 - For `Sp₄ ⊂ GSpin₅` with `Z` the centre `GL₁`, the restriction of a discrete representation of `GSpin₅` is a finite direct sum of discrete representations of `Sp₄`; the trivial representation of `Sp₄` restricts from the characters of `GSpin₅`, not only from the trivial one.
 
-*Needs:* `TauCetiRoadmap.AutomorphicSpectralTheory` AS.1.2–AS.1.15a (Eisenstein series, constant terms, intertwining operators and their continuation) and AS.4 (automorphic spectrum); `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.3 (Rankin–Selberg factors and functional equations) and AL.3.9.5–AL.3.9.6 (converse theorems); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.2.2 (normalized induction); Layer 10 (GL local parameters).
+*Needs:* `TauCetiRoadmap.AutomorphicSpectralTheory` §§1.2–1.15a (Eisenstein series, constant terms, intertwining operators and their continuation) and Layer 4 (automorphic spectrum); `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.3 (Rankin–Selberg factors and functional equations) and AL.3.9.5–AL.3.9.6 (converse theorems); `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` §SR.2.2 (normalized induction); Layer 10 (GL local parameters).
 
 ### 11.0g Symplectic and orthogonal local classification
 
@@ -4326,7 +4326,7 @@ The interface retains parameter compatibility in the place ranges just specified
 - For the four-dimensional trivial symplectic representation with multiplier 1, `∧²` has dimension 6 and the invariant symplectic line has dimension 1; the orthogonal quotient has dimension 5. This representation-level check is not a cuspidal global input to §11.1.
 - For split `SO₄`, take a discrete formal parameter `ψ=(τ₁⊠S₁)⊞(τ₂⊠S₁)`, with distinct two-dimensional orthogonal self-dual cuspidal constituents, trivial Arthur `SL₂` factors `S₁`, and `det τ₁·det τ₂=1`. Both summands have orthogonal sign `(+1)(−1)^(1−1)=+1` and even degree, hence `m_ψ=2` (Arthur, TIFR survey, Theorem 2 and the paragraph following it, p. 7). At the representation level the dihedral group of order 10 supplies a control: with a primitive fifth root `ζ`, take `r↦diag(ζ^j,ζ^(−j))`, `s↦[[0,1],[1,0]]` for `j=1,2`. Each preserves the symmetric matrix `[[0,1],[1,0]]`, has sign determinant and is irreducible; their direct sum has determinant 1 and symmetric-form rank 4. This finite-group example tests the parameter operation, not automorphic existence. Two distinct irreducible symplectic summands with trivial Arthur factors instead have invariant symmetric-form dimension 0 and cannot define this `SO₄` parameter. A discrete orthogonal `3+1` parameter with determinant 1 has an odd-degree summand and `m_ψ=1`; for `Sp₄` every `m_ψ` is 1.
 
-*Needs:* §11.0g; §§11.0a–11.0c; §11.0f (analytic inputs and the restriction theorem); Layers 5 and 10; `TauCetiRoadmap.GL2AutomorphicRepresentationsAndTransfer` §R17.4.13 (adjoint lift); `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.3 (Rankin–Selberg factors) and AL.3.9.5–AL.3.9.6 (converse theorems); `TauCetiRoadmap.AutomorphicSpectralTheory` AS.4 and AS.6 (spectrum and invariant trace formula).
+*Needs:* §11.0g; §§11.0a–11.0c; §11.0f (analytic inputs and the restriction theorem); Layers 5 and 10; `TauCetiRoadmap.GL2AutomorphicRepresentationsAndTransfer` §R17.4.13 (adjoint lift); `TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors` AL.3 (Rankin–Selberg factors) and AL.3.9.5–AL.3.9.6 (converse theorems); `TauCetiRoadmap.AutomorphicSpectralTheory` Layer 4 and Layer 6 (spectrum and invariant trace formula).
 
 ### 11.1 Transfer between `GSp_4` and `GL_4` for general-type representations
 
@@ -4454,7 +4454,7 @@ For a finite coefficient field `E/ℚ_p`, let `E₀` be its maximal unramified s
 - Pullback of `S` preserves the marked divisor and the exact sequence; a Frobenius translation carries the mark along and does not silently identify two labelled legs.
 - A trivialized Tate local system identifies the degree-zero kernel with the trivial bundle. A slope-zero assertion without that local-system comparison does not provide the framing.
 
-*Needs:* `TauCetiRoadmap.PadicHodgeTheory` §7.5 (relative periods and unramified chartwise curves); `TauCetiRoadmap.AdicSpaces` Layer 6 (the Fargues–Fontaine curve); `TauCetiRoadmap.PerfectoidSpaces` Layers 1–2 (perfectoid fields and tilting), 5 (finite-stage descent) and 7 (tilde-limits); `TauCetiRoadmap.DiamondsAndVStacks` §6.9 (Seminormal rigid full faithfulness); `TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.2 (Dieudonné theory).
+*Needs:* `TauCetiRoadmap.PadicHodgeTheory` §7.5 (relative periods and unramified chartwise curves); `TauCetiRoadmap.AdicSpaces` Layer 6 (the Fargues–Fontaine curve); `TauCetiRoadmap.PerfectoidSpaces` Layers P1–P2 (perfectoid fields and tilting), P5 (finite-stage descent) and P7 (tilde-limits); `TauCetiRoadmap.DiamondsAndVStacks` §D6.9 (Seminormal rigid full faithfulness); `TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.2 (Dieudonné theory).
 
 ### 12.2 Tower datum and action conventions
 
@@ -4628,7 +4628,7 @@ Use the universal-cover embedding into a perfectoid ambient space. Impose the ra
 - For `E=ℚ_p`, the height-one determinant tower is the cyclotomic tower.
 - For general `E`, it is the height-one Lubin–Tate tower with deck group `O_E×`; cyclotomic norm transport does not identify the towers. For unramified quadratic `E/ℚ_p` the deck group has `p`-adic dimension two, while the cyclotomic deck group has dimension one.
 
-*Needs:* §12.6; `TauCetiRoadmap.PerfectoidSpaces` §§5.1–5.12 (finite-stage descent) and Layer P7 (tilde-limits).
+*Needs:* §12.6; `TauCetiRoadmap.PerfectoidSpaces` §§P5.1–P5.12 (finite-stage descent) and Layer P7 (tilde-limits).
 
 ### 12.9 The basic minuscule modification functor
 
@@ -4654,7 +4654,7 @@ Use the marked Cartier untilt divisor of §12.1. Form the minuscule modification
 - Reducing the universal Tate frame gives the specified congruence-level local system.
 - The Newton sign of `b` and the degree sign of `E_b` are distinguished by the exact sequence; they cannot be copied from the FS `O(−1/n)` orientation.
 
-*Needs:* §12.6; `TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.2 (Dieudonné theory); §12.1; `TauCetiRoadmap.DiamondsAndVStacks` §6.9 (Seminormal rigid full faithfulness).
+*Needs:* §12.6; `TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory` §R07.2 (Dieudonné theory); §12.1; `TauCetiRoadmap.DiamondsAndVStacks` §D6.9 (Seminormal rigid full faithfulness).
 
 ### 12.10 Gross–Hopkins coordinates and infinitesimal operators
 
@@ -4747,7 +4747,7 @@ The formal-to-analytic comparison used at finite level is required with its natu
 - The comparison is an isomorphism of smooth `GL_n(E)×D×` complexes, so it intertwines the Hecke operators of both towers; it commutes with coefficient reduction.
 - A degree-wise comparison only after forgetting `W_E` fails this target.
 
-*Needs:* §10.4; §12.11; §12.12; `TauCetiRoadmap.PerfectoidSpaces` §§5.1–5.12 (finite-stage descent) and Layer P7 (tilde-limits); `TauCetiRoadmap.ClassicalAdicEtaleCohomology` §4 (Formal specialization and semistable nearby cycles).
+*Needs:* §10.4; §12.11; §12.12; `TauCetiRoadmap.PerfectoidSpaces` §§P5.1–P5.12 (finite-stage descent) and Layer P7 (tilde-limits); `TauCetiRoadmap.ClassicalAdicEtaleCohomology` §4 (Formal specialization and semistable nearby cycles).
 
 ### 12.14 Central quotient and tensor sectors
 
@@ -4901,7 +4901,7 @@ Reduce by dévissage to `k=1`. Tilt each `U_s` and use Artin–Schreier plus aff
 - The `i=0` argument is included; higher acyclicity alone does not settle it.
 - The exhaustion must satisfy CDN23 Lemma 3.10, pp. 35–36; a general perfectoid covering is not a substitute.
 
-*Needs:* §12.8; `TauCetiRoadmap.PerfectoidSpaces` §§5.1–5.12 (finite-stage descent) and Layer P7 (tilde-limits); §12.19.
+*Needs:* §12.8; `TauCetiRoadmap.PerfectoidSpaces` §§P5.1–P5.12 (finite-stage descent) and Layer P7 (tilde-limits); §12.19.
 
 ### 12.22 The two basic Hecke orientations
 
@@ -5424,7 +5424,7 @@ Existing theories are consumed with their original carriers. `TauCetiRoadmap.Red
 
 `TauCetiRoadmap.ProfiniteCohomology` Layers 5, 9 and 10 and `ArithmeticGaloisDuality` D7 own continuous abelian cochains, exactness, the Galois interface and duality. `SchemeAndStackFoundations` §1.24 owns the category of crossed modules. Layer 1 adds nonabelian coefficient cohomology and its reductive abelianization; it does not construct a second continuous abelian-cohomology theory. `ClassFieldTheory` Layers 2, 7, 9 and 11 own class formations, abstract Tate–Nakayama, the local Artin map, the local Weil group and global reciprocity. `GL2AutomorphicRepresentationsAndTransfer` §R17.5.0 owns the general global Weil extensions, group, localization and character comparison. The torus pairings above specialize the class-formation input to reductive stable-class invariants; §1.3a fixes the supplied global Weil input for endoscopy.
 
-`TauCetiRoadmap.AdelicAlgebraicGroups` AA.2 owns adelic and Tamagawa measures, quotient integration and continuous central-character extension. `GlobalNumberFields` Layers 9–10 owns algebraic Hecke characters and infinity types. Layer 6 retains only the chosen CM extension character's ramification set and parity adapter needed by the `L`-embeddings; it does not repeat either general character-extension theorem or the classification of complex characters.
+`TauCetiRoadmap.AdelicAlgebraicGroups` Layer 2 owns adelic and Tamagawa measures, quotient integration and continuous central-character extension. `GlobalNumberFields` Layers 9–10 owns algebraic Hecke characters and infinity types. Layer 6 retains only the chosen CM extension character's ramification set and parity adapter needed by the `L`-embeddings; it does not repeat either general character-extension theorem or the classification of complex characters.
 
 `TauCetiRoadmap.SmoothRepresentationsOfLocalGroups` SR.0–SR.5 owns smooth and finite-length categories, normalized induction and Jacquet functors, Bernstein components, the conditional Langlands standard quotient and the Iwahori block. It also supplies SR.5.2’s segment and multisegment classification with both `Z/L` conventions (*segment-representations*), and SR.5.3’s Zelevinsky involution and endpoint-shortening derivative formula (*highest-derivative-adapter*). Those classifications have no duplicate sections or declarations here. Layer 10 uses their essentially square-integrable segment constituent to attach a special Weil–Deligne block. Ladder classification and the full Tadić unitary dual are outside this scope. AutomorphicLFunctionsAndLocalFactors AL.2, **Generic finite-place newforms**, including its **GL₂ newvectors** input, supplies the all-rank generic newvector/conductor theorem. Sections 10.16–10.17 own its application to integral Weil multiplicities and the particular compact-type separator needed for the trace construction. ReductiveGroupsPartII §RG2.3.7 supplies `H¹` of connected smooth reductive integral models and §§RG2.4.2 and RG2.4.5 (*kottwitz-quotient*, *kottwitz-rational-surjectivity*) supply the rational Kottwitz-kernel and surjectivity theorem; these are used without new targets. SR.5.2 (*classical-llc-normalization*) states the classical `GL_n` correspondence rec, the Weil–Deligne functor and the Breuil–Schneider normalization as an input theorem of that roadmap, with local reciprocity sending a uniformizer to arithmetic Frobenius. The classical bijection and its inverse are imported, not new targets here. Write `C_ar(π)` for that inverse and `C_geo(π)=C_ar(π)^∨` for its geometric-reciprocity transport; equivalently `C_ar(π^∨)`, with the classical duality property. Layer 10 constructs a separate trace-defined map, with the new target of identifying it with `C_geo`. No inverse map on the nonabelian Weil group is used: the dual is the algebraic operation `(r^∨,−N^t)`. For an unramified character `χ` with `χ(ϖ)=z, C_ar(χ)(Φ_ar)=z`, while `C_geo(χ)(Φ_geo)=z`; this rank-one witness fixes the transport.
 

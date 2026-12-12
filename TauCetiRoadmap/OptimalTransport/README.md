@@ -1708,7 +1708,7 @@ Theorem 3.2, p. 24, for Aleksandrov's almost-everywhere second differentiability
 p. 24, for the equation and the boundary condition `∇u(X) = Y`; and Step 1 of the proof of
 Theorem 3.3, p. 26, for the area-formula step).
 
-*Needs:* item 5; Layer 5.2; GeometricMeasureTheory G2.
+*Needs:* item 5; Layer 5.2; GeometricMeasureTheory Layer 2.
 
 ### 6.7 Brenier and Aleksandrov solutions
 
@@ -2084,7 +2084,7 @@ uniform laws on `[0,1]` and on `[0,2]`, the Brenier potential is `u(x) = x²`, t
 
 ### Dependencies
 
-Layer 5; GeometricMeasureTheory G2 for the Lipschitz area formula; Tau Ceti's `TauCeti.Wkp`; PDE §1.7 (A7) and §2.4 (B11).
+Layer 5; GeometricMeasureTheory Layer 2 for the Lipschitz area formula; Tau Ceti's `TauCeti.Wkp`; PDE §1.7 (A7) and §2.4 (B11).
 
 ## Layer 7: Riemannian Brenier--McCann transport
 

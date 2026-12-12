@@ -355,7 +355,7 @@ The interface includes the following facts.
 - Passing from the primitive conductor to an induced modulus multiplies by the missing factors (1 − `χ(p)p^{−s});` if one of them vanishes at the point, no normalized quotient is formed.
 - For the character χ mod 5 with χ(2) = i (odd, E = ℚ(i)), geometric Frobenius at 2 acts on A_χ by i and P₂(T) = 1 − iT, the Euler factor of L(χ, s); Deligne's [χ] gives 1 + iT, the factor of L(χ̄, s). Its critical integers are the positive odd and the nonpositive even integers, and c⁺(A_χ(1)) ~ 2πi·τ(χ).
 
-*Needs:* Layer PS.1.4; Layer PS.0.5; DirichletPadicLFunctions L0 (normalized values in a complex embedding); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives and Galois representations) and MC.2 (realizations and comparison); AutomorphicLFunctionsAndLocalFactors AL.1 (local epsilon and gamma factors) and AL.5 (Euler correction and leading term); Mathlib DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, hurwitzZeta_neg_nat, `riemannZeta_neg_nat_eq_bernoulli`.
+*Needs:* Layer PS.1.4; Layer PS.0.5; DirichletPadicLFunctions Layer 0 (normalized values in a complex embedding); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives and Galois representations) and MC.2 (realizations and comparison); AutomorphicLFunctionsAndLocalFactors AL.1 (local epsilon and gamma factors) and AL.5 (Euler correction and leading term); Mathlib DirichletCharacter.IsPrimitive.completedLFunction_one_sub, DirichletCharacter.rootNumber, hurwitzZeta_neg_nat, `riemannZeta_neg_nat_eq_bernoulli`.
 
 ### PS.1.6 The modular period adapter
 
@@ -757,7 +757,7 @@ The interface includes the following facts.
 - Over a DVR, [O --π^a--> O] in degrees 0, 1 is perfect and acyclic after inverting π, and its determinant lattice is π^a·O.
 - The residue field 𝔽₂ over R=ℤ₂[C₂] has infinite projective dimension: R has Krull dimension 1 while its maximal ideal (2,g−1) has cotangent dimension 2, so R is not regular (Stacks, Tag 00OC, regular-local-ring criterion). Its self-Ext¹ has dimension 2, whereas H¹(C₂,𝔽₂) has dimension 1; these are different Ext groups. Thus this finite module is not perfect and has no perfect-complex determinant.
 
-*Needs:* Layers PS.3.1–PS.3.2; ArithmeticGaloisDuality D7 (Tate-modified cochains, finiteness and perfectness); NoncommutativeAndEquivariantIwasawa §F.3 (ordinary-real comparison and determinant correction); SelmerIwasawaCohomology L2 (Selmer groups and complexes, condition-change triangles, lattice-change cones); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1.
+*Needs:* Layers PS.3.1–PS.3.2; ArithmeticGaloisDuality D7 (Tate-modified cochains, finiteness and perfectness); NoncommutativeAndEquivariantIwasawa §F.3 (ordinary-real comparison and determinant correction); SelmerIwasawaCohomology Layer 2 (Selmer groups and complexes, condition-change triangles, lattice-change cones); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1.
 
 ### PS.4.2 The finite lattice correction
 
@@ -787,7 +787,7 @@ The interface includes the following facts.
 - A finite H¹ = O/π contributes +1 to the exponent of the lattice, not −1.
 - A unit differential gives O; a zero differential is excluded, since the complex is then not acyclic after inverting π.
 
-*Needs:* Layer PS.4.1; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1 (rational trivialization and characteristic divisor); ArithmeticGaloisDuality D7 (derived tensor and Tor); SelmerIwasawaCohomology L3 (Selmer determinant).
+*Needs:* Layer PS.4.1; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1 (rational trivialization and characteristic divisor); ArithmeticGaloisDuality D7 (derived tensor and Tor); SelmerIwasawaCohomology Layer 3 (Selmer determinant).
 
 ### PS.4.3 Local Euler and Tamagawa corrections
 
@@ -811,7 +811,7 @@ The interface includes the following facts.
 - For v=ℓ≠p and V=ℚ_p(1), geometric Frobenius has eigenvalue ℓ⁻¹, so RΓ_f is acyclic because 1−ℓ⁻¹≠0. Full local cohomology has dim H¹=dim H²=1 by Kummer theory and local duality; replacing RΓ by this finite complex loses both groups.
 - At v | p, omitting the tangent quotient breaks the Bloch–Kato comparison triangle: for V = ℚ_p(1) over ℚ_p, dim H¹_f = 1 = dim H⁰ + dim t_V with H⁰ = 0 and t_V one-dimensional, whereas the triangle without t_V predicts 0.
 
-*Needs:* Layers PS.4.2 and PS.1.1; SelmerIwasawaCohomology L2 and L4 (Bloch–Kato condition); AutomorphicLFunctionsAndLocalFactors AL.5; TauCetiRoadmap EllipticCurves Layer 4.
+*Needs:* Layers PS.4.2 and PS.1.1; SelmerIwasawaCohomology Layer 2 and Layer 4 (Bloch–Kato condition); AutomorphicLFunctionsAndLocalFactors AL.5; TauCetiRoadmap EllipticCurves Layer 4.
 
 ### PS.4.4 The real dyadic restriction
 
@@ -948,7 +948,7 @@ The interface includes the following facts.
 - For ℚ(0) over ℚ at odd p, deg d RΓ_c,Tate⁻¹ = −1 and deg d(T⁺) = 1; their product, d RΓ_c,ord⁻¹, has degree 0, as required for an arrow from 1. Shifting C_ord gives degree 0 again, whereas the uncorrected inverse has degree −1.
 - The unshifted pair [RΓ_c,ord, ζ] is rejected when ζ has inverse-determinant target; no untyped composition supplies a normalized leading term.
 
-*Needs:* Layers PS.5.2 and PS.3.1; NoncommutativeAndEquivariantIwasawa NE.7 (Fukaya–Kato zeta isomorphism, local epsilon isomorphism, and the shifted determinant comparison).
+*Needs:* Layers PS.5.2 and PS.3.1; NoncommutativeAndEquivariantIwasawa Layer 7 (Fukaya–Kato zeta isomorphism, local epsilon isomorphism, and the shifted determinant comparison).
 
 ### PS.5.4 Transport of proved cases
 
@@ -971,7 +971,7 @@ The interface includes the following facts.
 - An SK₁ ambiguity is not removed by comparing scalar Artin values.
 - The sign character of C₂ is the regular permutation character minus the trivial one, but is not itself a permutation character (its value at the generator is −1, while fixed-point counts are nonnegative); n_ρ = 1 for an integral combination does not characterize permutation characters.
 
-*Needs:* Layers PS.5.3, PS.4.1 and PS.3.3; IntegralIwasawaTheory §11.1 and §11.7 (integral determinant main conjecture); NoncommutativeAndEquivariantIwasawa NE.7 (Tate motive interpolation and its rational version).
+*Needs:* Layers PS.5.3, PS.4.1 and PS.3.3; IntegralIwasawaTheory §11.1 and §11.7 (integral determinant main conjecture); NoncommutativeAndEquivariantIwasawa Layer 7 (Tate motive interpolation and its rational version).
 
 ### Examples
 
@@ -1008,7 +1008,7 @@ The interface includes the following facts.
 - The unit pair ℚ(0) has V_∞^+ ≠ 0 and D_∞⁰ = D_∞, so it fails weight ≤ −3 at i = 0.
 - For E : y² = x³ − 2, P = (3, 5) has 2P with x-coordinate 129/100, which is not integral, so P has infinite order (Nagell–Lutz). For h¹(E)(1), of weight −1, D_∞ has dimension 2 and D_∞⁰ and V_∞^+ are complementary lines, so D_∞/(D_∞⁰ + V_∞^+) = 0, while the Kummer map puts E(ℚ) ⊗ ℚ_p ≠ 0 into H¹_f(ℚ, V_p) (BK Proposition 5.4). No triple exists for this pair.
 
-*Needs:* MotivesAndAlgebraicCycles MC.2 (realization equivalence); the explicit regulator comparisons of the triple; SelmerIwasawaCohomology L2 (Galois Selmer groups) and §§4.7, 4.9 (small-weight comparison and finite condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5 (period sequences and realizations).
+*Needs:* MotivesAndAlgebraicCycles MC.2 (realization equivalence); the explicit regulator comparisons of the triple; SelmerIwasawaCohomology Layer 2 (Galois Selmer groups) and §§4.7, 4.9 (small-weight comparison and finite condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5 (period sequences and realizations).
 
 ### PS.6.2 Bloch–Kato points, the Tamagawa measure and Sha
 
@@ -1051,7 +1051,7 @@ The interface includes the following facts.
 - The global torsion is H⁰(ℚ, T ⊗ ℚ/ℤ) (BK Lemma 5.10); the numerator in the conjecture is the dual torsion H⁰(ℚ, T^* ⊗ ℚ/ℤ(1)), a different group.
 - For V = D = Φ = 0 and T = 0, every point group and Sha are zero, the quotient has total mass 1, and Tam(T) = 1.
 
-*Needs:* Layer PS.6.1; SelmerIwasawaCohomology L2 and L4; Mathlib MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.infinitePi.
+*Needs:* Layer PS.6.1; SelmerIwasawaCohomology Layer 2 and Layer 4; Mathlib MeasureTheory.Measure.haarMeasure, MeasureTheory.Measure.infinitePi.
 
 ### PS.6.3 The elliptic fundamental-line adapter
 
@@ -1132,7 +1132,7 @@ The interface includes the following facts.
 - ⊕_p ℤ/p has finite p-primary parts but is infinite, so primary finiteness does not witness the predicate.
 - Scaling the top form by a nonzero rational a changes the product measure by ∏_v |a|_v = 1.
 
-*Needs:* Layers PS.6.1–PS.6.2 and PS.4.1; SelmerIwasawaCohomology L2 and L4.
+*Needs:* Layers PS.6.1–PS.6.2 and PS.4.1; SelmerIwasawaCohomology Layer 2 and Layer 4.
 
 ### PS.6.6 The Rankin–Selberg Beilinson–Bloch–Kato prediction
 
@@ -1158,7 +1158,7 @@ The interface includes the following facts.
 - For n=2 the even and odd dimensions are (2,3), the tensor has dimension 6 and twist 2; for n=3 they are (4,3), tensor dimension 12 and twist 3. Swapping the labels while retaining the parity-dependent polarizations fails.
 - Extending E to a finite strong field preserves a fixed Selmer dimension after scalar extension; it does not make a prime admissible. The zero tensor representation is outside the relevant cuspidal data.
 
-*Needs:* Layer PS.1.7; SelmerIwasawaCohomology L2 and L4; AutomorphicLFunctionsAndLocalFactors AL.3; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6.
+*Needs:* Layer PS.1.7; SelmerIwasawaCohomology Layer 2 and Layer 4; AutomorphicLFunctionsAndLocalFactors AL.3; AutomorphicGaloisRepresentationsPartII AG2.5–AG2.6.
 
 ### PS.6.7 Transport of a Beilinson–Bloch–Kato witness
 
@@ -1404,7 +1404,7 @@ The interface includes the following facts.
 - The ambient K3 lattice has rank 22 and determinant −1, whereas T₀ has rank 3 and determinant −4. For primitive orthogonal M₂,T₀ in a unimodular lattice, their discriminant groups have the same order 4 and opposite discriminant forms; [H²:M₂⊕T₀]=4. Thus the direct-sum determinant is −16, not −1, and an integral direct-sum claim fails.
 - At a Picard-rank-20 specialization the actual transcendental rank is 2, while the marked M₂-orthogonal local system still has rank 3. The period line can specialize inside the latter, without identifying the two lattices.
 
-*Needs:* Layers PS.8.1 and PS.0.1; K3Surfaces K2 and K3SurfacesAndSymplecticBoundedness §3.1; IntegralLattices Layer 5 milestones 5G–5H and Layer 6 milestone 6A.
+*Needs:* Layers PS.8.1 and PS.0.1; K3Surfaces Layer 2 and K3SurfacesAndSymplecticBoundedness §3.1; IntegralLattices Layer 5 milestones 5G–5H and Layer 6 milestone 6A.
 
 ### PS.8.5 Integral monodromy and period normalization
 
@@ -2049,7 +2049,7 @@ The interface includes the following facts.
 - The deconcatenation of 01 is ∅ ⊗ 01 + 0 ⊗ 1 + 01 ⊗ ∅, with ∅ the empty word (the unit); omitting the two outer cuts breaks the counit law.
 - 0 and 1 are not points of X; the ordinary point-based torsor cannot replace the tangential one.
 
-*Needs:* Layers PS.9.8, PS.9.9, PS.9.2 and PS.9.3; AnabelianGeometryAndNonabelianChabauty NC.2; MotivesAndAlgebraicCycles Layer 6 (tensor isomorphism torsors).
+*Needs:* Layers PS.9.8, PS.9.9, PS.9.2 and PS.9.3; AnabelianGeometryAndNonabelianChabauty Layer 2; MotivesAndAlgebraicCycles Layer 6 (tensor isomorphism torsors).
 
 ### PS.9.11 Brown's motivic multiple zeta values
 

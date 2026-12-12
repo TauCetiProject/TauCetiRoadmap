@@ -954,7 +954,7 @@ of the imaginary quadratic order of discriminant `Δ` (ImaginaryQuadraticClassNu
 cardinality of `reducedForms |Δ|` restricted to primitive forms), and `a₄ = a₅ = a₆ = 0`. For
 `D ∈ {5, 8, 12}`: `D = 5`: `a₂ = a₃ = a₅ = 2`; `D = 8`: `a₂ = a₃ = a₄ = 2`; `D = 12`:
 `a₂ = 3`, `a₃ = 2`, `a₆ = 1`. (Prestel; van der Geer, Chapter I, §5. The worked examples check
-the `D ≡ 1 mod 4` row against 3.4 for every `D < 100`.) *Needs:* 3.4; ImaginaryQuadraticClassNumber H1.3–H1.4.
+the `D ≡ 1 mod 4` row against 3.4 for every `D < 100`.) *Needs:* 3.4; ImaginaryQuadraticClassNumber §§1.3–1.4.
 
 ### 3.7 Rotation factors
 
@@ -1127,7 +1127,7 @@ Cohen–Zagier manipulation of `B_{2,χ_D}` as a sum over representations `D = b
 `D = 5, 8, 12, 13, 17, 21, 24, 28, 29, 33, 37, 40, 41, 44`, by the displayed finite formulas on the finite sum.
 For a fundamental D > 1, the sum is positive and 60 times the sum is integral.
 The native predicate also admits D = 1; its sum is 0, so D > 1 is essential. *Needs:* Mathlib `DirichletCharacter.LFunction`,
-`hurwitzZeta_neg_nat`, `riemannZeta_neg_nat_eq_bernoulli`; ImaginaryQuadraticClassNumber H2.2.
+`hurwitzZeta_neg_nat`, `riemannZeta_neg_nat_eq_bernoulli`; ImaginaryQuadraticClassNumber §2.2.
 
 The Siegel-sum API includes rationality, the denominator bound 60, and strict positivity
 for fundamental D > 1 (Zagier 1976, §3, equation (17), formula for ζ_K(−1)).

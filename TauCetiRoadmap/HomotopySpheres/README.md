@@ -796,7 +796,7 @@ for the EHP range.
 *Needs:* 3A.2 reduced cones; AlgebraicTopology Stage 4 item 8 convenient products, smash
 product and reduced suspension; 3B.1–3B.2 word filtration and its smash-power quotients;
 3B.4 for the loop-space form; AlgebraicTopology cellular homology and Stage 8 item 5 (homological Whitehead);
-GeneralizedCohomology G2 items 4–5 for the stable form.
+GeneralizedCohomology G2.4–G2.5 for the stable form.
 
 Let X and Y be pointed CW complexes whose basepoints are 0-cells, with X×Y the convenient
 product. Prove the product splitting: a based homotopy equivalence
@@ -890,7 +890,7 @@ CW comparison and Whitehead, specifically Stage 4 item 7's realization CW struct
 Stage 4 item 8's convenient products and pointed adjunction;
 CharacteristicClasses C1.2b's actual singular counit and weak equivalence;
 Completed/UniversalCovers; DGFloer Layer 1 item 2's abstract CW-approximation comparison;
-GeneralizedCohomology G2 items 4–5 for the stable form of 3B.6.
+GeneralizedCohomology G2.4–G2.5 for the stable form of 3B.6.
 The literal theorem uses path-connected well-pointed CW input, and the raw upgrade requires CW type.
 
 ### 3C. EHP, Hopf invariants and secondary composition
@@ -1024,7 +1024,7 @@ its vanishing after one suspension by the interchange identity.
 
 #### 3C.5 Hopf invariant one and smooth sphere frames
 
-*Needs:* 3A.2; AlgebraicTopology cup/cross products; TopologicalKTheory T2.5/T3–T4; CharacteristicClasses C6.2–3/C7.3; SpinRepresentations L7.
+*Needs:* 3A.2; AlgebraicTopology cup/cross products; TopologicalKTheory T2.5/T3–T4; CharacteristicClasses C6.2–3/C7.3; SpinRepresentations Layer 7.
 
 **Hopf invariant one and parallelizable standard spheres.** For d≥2 and
 a based continuous f:S^(2d−1)→Sᵈ define the integral Hopf invariant by
@@ -1298,7 +1298,7 @@ with determinant +1. The cyclic column permutation has sign (−1)²=+1. Using
 
 *Needs:* TopologicalKTheory T1.5a–T1.6; Section 3A; DifferentialGeometry smooth bundle
 and collar comparison; CharacteristicClasses C7.3 tangent/hyperplane adapter; AlgebraicTopology
-Stage 4 item 6's projective quotient; GeneralizedCohomology G4.0a–G4.0b and
+Stage 4 item 6's projective quotient; GeneralizedCohomology §4.0 and G4.0b and
 ComplexKahlerGeometry K7.1/RiemannianGeometry R3.3c for the Hopf maps.
 The finite comparisons do not use Bott periodicity.
 
@@ -1422,7 +1422,7 @@ Proposition 1.14, p.25, for the clutching comparison).
 
 #### 4B.9 Clifford comparison
 
-*Needs:* 4B.7; SpinRepresentations L7 real Clifford classes.
+*Needs:* 4B.7; SpinRepresentations Layer 7 real Clifford classes.
 
 Compare the topological Bott maps with the Clifford-module Bott classes supplied by the
 representation-theory roadmap.  This comparison prevents two unrelated periodicity APIs.
@@ -1443,7 +1443,7 @@ loop equivalences and their composites; the full eight-entry table is a conseque
 - At ranks 4 and 8, the degree-three and degree-seven bounds 5≤4 and 9≤8 fail; no stable-table assertion is made at those excluded ranks.
 
 *Needs:* Section 4A's actual finite-to-stable maps; RiemannianGeometry R1–R3;
-MorseTheory M5; the algebraic Clifford comparison from SpinRepresentations L7.
+MorseTheory M5; the algebraic Clifford comparison from SpinRepresentations Layer 7.
 
 ### 4C. Stable `J`
 
@@ -1519,7 +1519,7 @@ Its application API preserves:
 - One point with positive derivative framing has degree +1, whereas reversing that derivative has degree −1.
 - For the Hopf map S³→S², domain reflection changes H from +1 to −1; target reflection gives (−1)²H=+1 and is not the unstable inverse.
 
-*Needs:* TangentialBordism B5.2 and B1 relative transversality; Layer 3A's pointed sphere models;
+*Needs:* TangentialBordism B5.2 and Layer 2 relative transversality; Layer 3A's pointed sphere models;
 TangentialBordism B1.1's point sign σ for the signed count of a framed zero-cycle, and
 AlgebraicTopology Stage 4 item 4's based reference generator of H_n(Sⁿ,{p};ℤ) for the degree of a map of
 spheres. No Bott or stable-stem calculation is used.
@@ -1609,9 +1609,9 @@ part of the cited B3.2(b–c) supplier, not inferred from Atiyah's count alone.
 - The complex projection sends (1,0) to the north pole and (0,1) to the south pole. For its chart sections on w=e^(iθ), the fibre transition is w⁻¹ with winding −1; using w instead reverses the sign before the supplied disc-boundary comparison.
 - The quaternionic fibre inclusion sends 1 to (0,1) and −1 to (0,−1), distinct points over the same line. The ordered basis (1,i,j,k) has orientation +1, whereas (1,i,j,−k) has determinant −1; such a coordinate change requires an explicit sign adapter.
 
-*Needs:* Section 5.0; TopologicalKTheory T1.5a; SpinGeometry G4; TangentialBordism
+*Needs:* Section 5.0; TopologicalKTheory T1.5a; SpinGeometry Layer 4; TangentialBordism
 B1 and B3.2(b–c); AlgebraicTopology relative duality and the fibration LES from DGFloer
-Layer 1 item 2; GeneralizedCohomology G4.0a–G4.0b's quaternionic charts and smooth
+Layer 1 item 2; GeneralizedCohomology §4.0 and G4.0b's quaternionic charts and smooth
 Hopf quotient; ComplexKahlerGeometry K7.1's complex charts and RiemannianGeometry
 R3.3c's based complex Hopf comparison. Honest-rank cancellation applies to the relative pair of dimension at most 3
 and uses connectivity at least 3; it is a separate lifting argument over that pair.
@@ -1640,7 +1640,7 @@ to the tangent-framed model used for almost-framed cycles.
 #### 5.1.3 Comparison of collapse representatives
 
 *Needs:* 5.0; 5.1 items 1–2; the supplied finite normal tubes and augmentation;
-CharacteristicClasses C2.0 and GeneralizedCohomology G4 item 2 for the pointed Thom model
+CharacteristicClasses C2.0 and GeneralizedCohomology G4.2 for the pointed Thom model
 and its suspension and compact-base comparisons.
 
 Compare its collapse on a fixed normal frame φ with the finite collapse of 5.0:
@@ -1701,7 +1701,7 @@ The stable sphere normal frame gives TS²⊕ℝ≅ℝ³, not TS²≅ℝ².
 
 ### Dependencies
 
-*Needs:* TangentialBordism B1, B3.2 and B5.2; StringOrientation S2.2–S2.3;
+*Needs:* TangentialBordism Layer 2, §1.1, §§8.1–8.2 and §5.2; StringOrientation S2.2–S2.3;
 TopologicalKTheory T1.5a; Sections 3A and 4A, and 4C only for the J action. The finite
 and low-dimensional comparisons precede stable Bott and Layer 9's higher-stem computation.
 
@@ -2158,7 +2158,7 @@ prove functoriality under composition, boundary, and products.
 
 #### 7A.2 Surgery kernels
 
-*Needs:* 7A.1; TangentialBordism B1 transversality; AlgebraicTopology finite CW type and duality.
+*Needs:* 7A.1; TangentialBordism Layer 2 transversality; AlgebraicTopology finite CW type and duality.
 
 Decompose a normal map by transversality to cells/handles of the target.  Identify its surgery
 kernels in homotopy and homology and prove they are finitely generated with the duality pairing
@@ -2539,7 +2539,7 @@ used in 9.3 and 9.5; a second computation of the third-stem group is not a targe
 
 *Needs:* 9.1; 3C.4 full 2-local EHP and composition identities; 3A.4 stable-range
 comparison. The all-prime passage additionally uses DGFloer Layer 1 items 2 and 4,
-TangentialBordism B4.1–2/B4.7 and GeneralizedCohomology G5 item 6.
+TangentialBordism B4.1–2/B4.7 and GeneralizedCohomology G5.6.
 
 Prove π₄⁽S⁾=0 and π₅⁽S⁾=0. The native stable-range acceptance statements are
 `sphere_homotopyGroup_fourthStem`, asserting π_(n+4)(Sⁿ,x)=0 for n≥6,
@@ -2808,7 +2808,7 @@ comparison witnesses; this does not follow just from an order bound or a congrue
 
 ### 9A.3 Eells–Kuiper and the quaternionic bundle
 
-*Needs:* 9A.2; IndexTheory I7.2/I7.5; SpinGeometry G4; CharacteristicClasses C6–C7; Layer 1 for smooth recognition.
+*Needs:* 9A.2; IndexTheory I7.2/I7.5; SpinGeometry Layer 4; CharacteristicClasses C6–C7; Layer 1 for smooth recognition.
 
 **Eells–Kuiper and an actual S³-bundle model.** For a smooth homotopy
 seven-sphere the Spin structure is unique. 9A.2 supplies a parallelizable
@@ -2926,7 +2926,7 @@ dimensions 7, 11 and 15 (k=2, 3, 4) are witnessed by the computations above.
 ### Dependencies
 
 *Needs:* TangentialBordism B4.1–2/B4.7 for Adams towers; DGFloer Layer 1 item 4 for
-finite generation; GeneralizedCohomology G5 item 6 for rational vanishing; Sections 3A,
+finite generation; GeneralizedCohomology G5.6 for rational vanishing; Sections 3A,
 4C, 5, 6A–6C, 7C and 8 for the actual stable and filling maps; TopologicalKTheory T7
 and CharacteristicClasses C6–C7 for Bott/characteristic normalization; IndexTheory I7.2
 and I7.5 for signature and untwisted Spin index integrality. The order bound is

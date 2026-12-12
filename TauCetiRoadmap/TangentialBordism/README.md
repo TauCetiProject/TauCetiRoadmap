@@ -543,7 +543,7 @@ Its API includes:
 - On the interval-first cylinder I×[0,1] with orientation (e_t,e_s), the outward-first faces are [0,1] with direction +e_s at t=1 (det(e_t,e_s)=+1) and −e_s at t=0 (det(−e_t,−e_s)=+1), and on the free face +e_t at s=0 (det(−e_s,e_t)=+1) and −e_t at s=1, which is minus the product orientation of I×∂[0,1]=I×([1]−[0]), the sign (−1)^(dim I) of DifferentialGeometry 5.5b's product rule. Reversing the cylinder puts +[0,1] at t=0 and −[0,1] at t=1, the M⊔(−N) convention with M=N=[0,1]; inward-first faces would give the opposite end signs.
 - On ℝ with its increasing orientation, the pin's oriented-chart generator at 0 has reduced connecting-map image [−1]−[1] (the zero-sphere generator [−b₀]−[b₀] with b₀=1), while AlgebraicTopology 6.3's segment [−1,1] has [1]−[−1], so u₁=−1; identifying the two generators without u₁ would reverse the fundamental class of every oriented 1-manifold and give the positive interval the boundary [0]−[1], against the outward-first rule.
 
-*Needs:* Tau Ceti `TauCeti.Manifold.Orientation`, `TauCeti.Manifold.Orientation.neg`, `TauCeti.Manifold.Orientation.pullback`, `TauCeti.Manifold.Orientation.prod`, `TauCeti.boundaryOrientation`, `TauCeti.Manifold.Orientation.interval`, `TauCeti.IsOrientedAtlas.orientation`, `TauCeti.orientable_closedBall`, `TauCeti.localOrientationOfManifoldOrientation` and `TauCeti.reducedSingularHomologySphereIso`; B1.6 corner models; DifferentialGeometry §§2.1–2.2 and 5.5b; AlgebraicTopology 6.3; SpinGeometry G4–G5.0; GeneralizedCohomology G5 bundle diagrams.
+*Needs:* Tau Ceti `TauCeti.Manifold.Orientation`, `TauCeti.Manifold.Orientation.neg`, `TauCeti.Manifold.Orientation.pullback`, `TauCeti.Manifold.Orientation.prod`, `TauCeti.boundaryOrientation`, `TauCeti.Manifold.Orientation.interval`, `TauCeti.IsOrientedAtlas.orientation`, `TauCeti.orientable_closedBall`, `TauCeti.localOrientationOfManifoldOrientation` and `TauCeti.reducedSingularHomologySphereIso`; B1.6 corner models; DifferentialGeometry §§2.1–2.2 and 5.5b; AlgebraicTopology 6.3; SpinGeometry Layer 4–§5.0; GeneralizedCohomology Layer 5 bundle diagrams.
 
 ### 2.3 Quotient and bundle adapters (B1.5)
 
@@ -642,7 +642,7 @@ Its API includes:
 - For ([0,1],{0,1}), the relative interval has boundary [1]−[0], not zero in H₀({0,1}).
 - For X=A every relative class becomes zero; forgetting the free face would leave an incorrect absolute class.
 
-*Needs:* B1.1–B1.2; DifferentialGeometry §5.5b; GeneralizedCohomology G5 structure maps.
+*Needs:* B1.1–B1.2; DifferentialGeometry §5.5b; GeneralizedCohomology Layer 5 structure maps.
 
 ### 2.6 Small representatives (B1.4)
 
@@ -726,7 +726,7 @@ Their API includes:
   giving (1,1,1) in the bounding/nonbounding convention. A meridian bounding
   a Spin disc would give (1,1,0) and would not identify the Lie Spin filling.
 
-*Needs:* B1.5–B1.6; Mathlib `sigPos` and `sigNeg` for the signature of the relative intersection form; AffineMorseLefschetz A0, A5–A6; ComplexKahlerGeometry K7.1; CharacteristicClasses C3; SpinGeometry G4; IndexTheory I7.2.
+*Needs:* B1.5–B1.6; Mathlib `sigPos` and `sigNeg` for the signature of the relative intersection form; AffineMorseLefschetz A0, A5–A6; ComplexKahlerGeometry K7.1; CharacteristicClasses C3; SpinGeometry Layer 4; IndexTheory I7.2.
 
 ### Examples
 
@@ -989,7 +989,7 @@ The transgression, operation-algebra and Adams APIs include:
 The algebraic Borel input is Guillou–Weibel v1, Theorem 6.2, p.18, at ℓ=2;
 the Steenrod algebra computation is Miller, Chapter 1, Theorem 11.2.
 
-*Needs:* B4.1; DGFloer Layer 1 items 2–4; AlgebraicTopology §§8.8c, 8.10 and 8.11b (EM models, universal classes and loop comparison); GeneralizedCohomology G2–G3 HA, towers and completion.
+*Needs:* B4.1; DGFloer Layer 1 items 2–4; AlgebraicTopology §§8.8c, 8.10 and 8.11b (EM models, universal classes and loop comparison); GeneralizedCohomology Layers 2–3 HA, towers and completion.
 
 ### 4.3 Thom and Wu classes (B4.3)
 
@@ -1111,7 +1111,7 @@ The odd-prime and p-simple-system API includes:
 - With τx=ι₂ and y=βx, τy=−βι₂=2βι₂ at p=3; applying β again gives zero on both sides since β²=0.
 - The degree-three generator z has z²=−z², hence z²=0 at p=3; at p=2 this argument yields no vanishing. The transpotence has degree 2·3+2=8.
 
-*Needs:* B4.1–B4.2 coherent diagonals and towers; DGFloer Layer 1 item 2's multiplicative Serre sequence and item 4's loop-fibre identification ΩK(A,n)≃K(A,n−1); AlgebraicTopology §§8.8c, 8.10 and 8.11b (EM models, universal classes, loop comparison and cohomology suspension); GeneralizedCohomology G2–G3; DGAInfinity Layer 0 graded tensors.
+*Needs:* B4.1–B4.2 coherent diagonals and towers; DGFloer Layer 1 item 2's multiplicative Serre sequence and item 4's loop-fibre identification ΩK(A,n)≃K(A,n−1); AlgebraicTopology §§8.8c, 8.10 and 8.11b (EM models, universal classes, loop comparison and cohomology suspension); GeneralizedCohomology Layers 2–3; DGAInfinity Layer 0 graded tensors.
 
 ### Examples
 
@@ -1517,7 +1517,7 @@ Its API includes:
 - The empty manifold gives stable degree 0.
 - The interval boundary gives 1−1=0 after passage to coefficients, with the endpoint signs retained before augmentation.
 
-*Needs:* B5.4; B2.4; StringOrientation S2.3 framed isomorphism; GeneralizedCohomology G5 Thom-to-ordinary orientation and sphere spectrum.
+*Needs:* B5.4; B2.4; StringOrientation S2.3 framed isomorphism; GeneralizedCohomology Layer 5 Thom-to-ordinary orientation and sphere spectrum.
 
 ### 5.6 Umkehr comparison (B5.6)
 
@@ -1595,7 +1595,7 @@ Its API includes:
 - For connective coefficients and total degree 0 only (p,q)=(0,0) contributes.
 - For two target components degree-zero coefficients are two copies of Ω₀, not their sum collapsed to a single copy.
 
-*Needs:* B5.4; AlgebraicTopology Layer 4 CW skeleta; GeneralizedCohomology G3 homotopy-colimit and spectral filtration comparisons.
+*Needs:* B5.4; AlgebraicTopology Layer 4 CW skeleta; GeneralizedCohomology Layer 3 homotopy-colimit and spectral filtration comparisons.
 
 ### Examples
 
@@ -1805,7 +1805,7 @@ Its API includes:
 - CP⁴ has Newton number 5; gcd(5,10)=5, whereas CP² has 3 and generates the degree-four lattice.
 - H_C(1,1) is CP¹: its Chern Newton number is +2, not −2, explaining the m,n≥2 hypothesis.
 
-*Needs:* B4.7–B4.8; B5.4; B1.6; CharacteristicClasses C3; GeneralizedCohomology G3.9 and G5 stable Hurewicz; ComplexKahlerGeometry K7.1; IndexTheory I7.2.
+*Needs:* B4.7–B4.8; B5.4; B1.6; CharacteristicClasses C3; GeneralizedCohomology G3.9 and Layer 5 stable Hurewicz; ComplexKahlerGeometry K7.1; IndexTheory I7.2.
 
 ### 6.6 Wall calculation and integral SO ring (B6.2)
 
@@ -2079,7 +2079,7 @@ Its API includes:
 - The Lie-spin torus has q(a)=q(b)=q(a+b)=1 and Arf 1.
 - S² has H₁=0 and Arf 0; disconnected surfaces use the orthogonal direct sum.
 
-*Needs:* B3.2(a) (GeometricTopology Layer 4.3.1); SpinGeometry G4.3–G4.4 existence and torsor of lifts on Σ, and G6 item 5 circle and torus lifts; AlgebraicTopology Layer 6 H₁ and mod2 duality. No bordism coefficient calculation is used.
+*Needs:* §1.1 (GeometricTopology Layer 4.3.1); SpinGeometry G4.3–G4.4 existence and torsor of lifts on Σ, and G6 item 5 circle and torus lifts; AlgebraicTopology Layer 6 H₁ and mod2 duality. No bordism coefficient calculation is used.
 
 ### 8.2 Spin-surface filling classification (B3.2(c))
 
@@ -2106,7 +2106,7 @@ classification alone is not cited as a proof of this filling theorem.
 - A torus refinement with q(a)=q(b)=0 has a q-zero line and the corresponding handlebody filling.
 - The product Lie-spin torus has Arf 1, so it cannot be the entire Spin boundary; two copies have Arf 0 and admit the surgery construction.
 
-*Needs:* B3.2(a) (GeometricTopology Layer 4.3.1) and B3.2(b); B1–B2; GeometricTopology Layer 1 handles; AlgebraicTopology Layer 6 relative duality.
+*Needs:* §1.1 (GeometricTopology Layer 4.3.1) and §8.1; Layers 2–3; GeometricTopology Layer 1 handles; AlgebraicTopology Layer 6 relative duality.
 
 ### 8.3 Spin three-manifolds (B3.3)
 
@@ -2253,7 +2253,7 @@ early lift criterion does not depend on this bordism application.
 - A countable disjoint union of oriented half-spaces admits the componentwise coordinate frames, each of determinant 1; compactness and connectedness are unnecessary. On the empty manifold the frame and both total-space maps are empty functions.
 - The closed half-space ℍ³ has boundary and is not compact, so it has neither a finite triangulation nor B1.5's compact relative one; the obstruction route runs on its interior ℝ²×(0,∞)≅ℝ³, whose smooth triangulation is infinite and locally finite, and the inclusion of the interior is a homotopy equivalence of contractible spaces. For the solid torus S¹×D², and for S¹×[0,1)×ℝ, the interior and the manifold are both homotopy equivalent to S¹; the closed unit ball D³ is compact, yet its interior's triangulation is infinite.
 
-*Needs:* B2.4; B3.2(c), B3.3–B3.4; B4.3–B4.6; B6.1–B6.2; B1.5–B1.6; GeometricTopology Layers 1.1 and 11.3; Tau Ceti `AbstractSimplicialComplex.realizationCWComplex` and `TauCeti.IsSmoothTriangulation`, and for the nullbordism headlines `TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`, `TauCeti.boundaryOrientation` and `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`; SpinGeometry G4; SpinRepresentations Layer 7; AlgebraicTopology Layer 8; CharacteristicClasses C1.
+*Needs:* B2.4; §8.2, B3.3–B3.4; B4.3–B4.6; B6.1–B6.2; B1.5–B1.6; GeometricTopology Layers 1.1 and 11.3; Tau Ceti `AbstractSimplicialComplex.realizationCWComplex` and `TauCeti.IsSmoothTriangulation`, and for the nullbordism headlines `TauCeti.boundaryChartedSpace`, `TauCeti.isManifold_boundary`, `TauCeti.boundaryOrientation` and `TauCeti.Manifold.Orientation.IsOrientationPreservingAt`; SpinGeometry Layer 4; SpinRepresentations Layer 7; AlgebraicTopology Layer 8; CharacteristicClasses C1.
 
 ### 8.5 Projective boundary constructions (B3.5)
 
@@ -2296,7 +2296,7 @@ The disk-filling API includes:
 - At the chart q=1, the Hopf derivative sends (1,0) to −2k and (0,1) to −2j; its oriented determinant is negative, giving fibre degree −1.
 - At n=2 the horizontal factor contributes −1 and the fibre factor −1, giving total +1=(-1)²; at n=1 the total sign is −1.
 
-*Needs:* B1.5 disc and sphere bundles; GeneralizedCohomology G4 quaternionic projective carriers; CharacteristicClasses C1–C3; DifferentialGeometry §§2.1–2.2 boundary orientations.
+*Needs:* B1.5 disc and sphere bundles; GeneralizedCohomology Layer 4 quaternionic projective carriers; CharacteristicClasses C1–C3; DifferentialGeometry §§2.1–2.2 boundary orientations.
 
 ### Examples
 
@@ -2564,7 +2564,7 @@ the kernel theorem for Cayley-plane bundles is StringOrientation S5's.
 - For HP² the expansion gives p₁=2u, p₂=7u², and (7·7−4)/45=1; an integral half-class is u≠0.
 - CP² has w₂ equal to the nonzero hyperplane class, while RP² has nonzero w₁. Neither reaches the Spin obstruction test on the OP² carrier.
 
-*Needs:* B3.8; StringOrientation S1.5; GeneralizedCohomology G4; CharacteristicClasses C3 and C7.3a; IndexTheory I7.2.
+*Needs:* B3.8; StringOrientation S1.5; GeneralizedCohomology Layer 4; CharacteristicClasses C3 and C7.3a; IndexTheory I7.2.
 
 ### Examples
 
@@ -2759,7 +2759,7 @@ Its API includes:
 - For F=S¹ with its chosen orientation, ∂(I×S¹)=S¹−S¹; the two end coefficients are +1 and −1 and sum to 0.
 - For G trivial, base point and A empty, F=I would give a total space with two boundary points and is excluded. The square I×I has four boundary edges, whereas I×S¹ has only its two end circles; compactness alone would not justify the boundary formula.
 
-*Needs:* B1–B2 and B5.4; CharacteristicClasses C1.3–C1.4; GeneralizedCohomology G5 bundle-diagram collapses and coherent comparison.
+*Needs:* Layers 2–3 and B5.4; CharacteristicClasses C1.3–C1.4; GeneralizedCohomology Layer 5 bundle-diagram collapses and coherent comparison.
 
 ### 10.3 Orientation kernels (B6.5)
 
@@ -3029,7 +3029,7 @@ explained immediately after it. Its route uses that paper’s §§3–4, the ABP
 splitting and Stolz's 2-primary transfer theorem; none of these statements
 asserts an arbitrary-parameter-space kernel equality.
 
-*Needs:* B6.4; B3.0, B3.4; B4.2, B4.7–B4.8 and B6.1–B6.2; GeneralizedCohomology G3.8–G3.9 and G4–G5; TopologicalKTheory T5–T7; RiemannianGeometry R1; IndexTheory I2–I5.
+*Needs:* B6.4; B3.0, B3.4; B4.2, B4.7–B4.8 and B6.1–B6.2; GeneralizedCohomology G3.8–G3.9 and Layers 4–5; TopologicalKTheory T5–T7; RiemannianGeometry R1; IndexTheory I2–I5.
 
 ### Examples
 
