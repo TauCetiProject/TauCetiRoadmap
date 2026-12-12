@@ -14,9 +14,9 @@ the classical formulas for it.
   case `E exp(i ∫ f dN) = exp(∫ (e^{i f} − 1) dΛ)`. For `f` integrable against Λ,
   `E ∫ f dN = ∫ f dΛ`; for `f, h` integrable and square integrable,
   `Cov(∫ f dN, ∫ h dN) = ∫ f h dΛ`; for bounded integrable `f` the cumulant generating function
-  of `∫ f dN` is `θ ↦ ∫ (e^{θ f} − 1) dΛ`; and for intensities `λ Λ` with λ → ∞,
-  `(∫ f dN − λ ∫ f dΛ)/√λ` has characteristic functions converging to those of the centred normal
-  law of variance `∫ f² dΛ`. No σ-finiteness of Λ is assumed.
+  of `∫ f dN` is `θ ↦ ∫ (e^{θ f} − 1) dΛ`; and for `f` integrable and square integrable and
+  intensities `λ Λ` with λ → ∞, `(∫ f dN − λ ∫ f dΛ)/√λ` has characteristic functions converging
+  to those of the centred normal law of variance `∫ f² dΛ`. No σ-finiteness of Λ is assumed.
 - Campbell's theorem for shot noise, as instances: for `g` integrable against `Leb ⊗ ν`, `X(t)`
   is integrable with mean `λ ∫ g`; if `g` is also square integrable, `X(t)` is square integrable
   and `Cov(X(t), X(t + τ)) = λ ∫ g(s, m) g(s + τ, m)`. For a bounded integrable kernel the
@@ -46,8 +46,11 @@ reads off the stationary law of the infinite-server queue.
    infinite. No σ-finiteness of Λ is assumed in Layer 1.
 2. **Integrals.** For `f : X → [0, ∞]` the integral `∫ f dN` is the lower Lebesgue integral. For
    real `f` it is the Bochner integral against `N ω`, which is zero when `f` is not integrable
-   against `N ω`. For a counting measure `Σ_i δ_{x_i}` integrability of `f` is the absolute
-   summability of the family `f(x_i)`, and the integral is its sum.
+   against `N ω`. For a counting measure `Σ_i δ_{x_i}` and a measurable `f`, integrability of `f`
+   is the absolute summability of the family `f(x_i)`, and the integral is its sum. Measurability
+   is needed: on two points `a ≠ b` with the trivial σ-algebra, `f(a) = 0` and `f(b) = 1`, the
+   family is summable with sum 1 against `δ_a + δ_b`, but every measurable function is constant
+   and that measure has no nonempty null set, so `f` is not integrable and its integral is 0.
 3. **The marked model.** In Layers 2–3 and the worked example, `X = ℝ × E` for a measurable space
    `E` of marks, ν is a probability measure on `E`, the rate λ lies in `ℝ≥0`, and the intensity is
    `λ Leb ⊗ ν`. The rate zero is allowed: then `N = 0` almost surely. Every integral over `ℝ × E`
@@ -305,8 +308,9 @@ integrable against Λ. Then
 E exp(i (∫ f dN_n − λ_n ∫ f dΛ)/√λ_n)  →  exp(−½ ∫ f² dΛ)
 ```
 
-(`tendsto_cexp_standardized_poissonIntegral`). No σ-finiteness of Λ is needed. (Proved here.)
-Route. Reduce to measurable `f` as in 1.6: a Λ-null set has intensity zero for every `λ_n Λ`.
+(`tendsto_cexp_standardized_poissonIntegral`). No σ-finiteness of Λ is needed. The statement is
+at frequency one; applied to `u f`, which satisfies the same hypotheses, it gives the limit
+`exp(−½ u² ∫ f² dΛ)` at every real frequency `u`. (Proved here.) Route. Reduce to measurable `f` as in 1.6: a Λ-null set has intensity zero for every `λ_n Λ`.
 Consider `n` with `λ_n > 0` and put `f_n = f/√λ_n`. Then
 `∫ min(|f_n|, 1) d(λ_n Λ) ≤ √λ_n ∫ |f| dΛ < ∞`, so 1.5 gives
 `E exp(i ∫ f_n dN_n) = exp(λ_n ∫ (e^{i f/√λ_n} − 1) dΛ)`; as `∫ f_n dN_n = (∫ f dN_n)/√λ_n`,
@@ -372,7 +376,7 @@ With `f_t` as in 2.1, the reflection makes `f_t` and `f_{t+τ}` integrable and s
 against `λ Leb ⊗ ν`, and 1.7 with Λ = `λ Leb ⊗ ν` gives the square integrability and
 `Cov(X(t), X(t + τ)) = λ ∫ g(t − s, m) g(t + τ − s, m) ds ν(dm)`; substitute `r = t − s`.
 
-*Needs:* §1.7; Mathlib `MeasureTheory.Measure.measurePreserving_sub_left`,
+*Needs:* §1.7, §2.1; Mathlib `MeasureTheory.Measure.measurePreserving_sub_left`,
 `MeasureTheory.Measure.map_prod_map`.
 
 **Checks.**
@@ -400,7 +404,7 @@ Route. With `f_t` as in 2.1, `|f_t| ≤ C`, and the reflection makes `f_t` integ
 `λ Leb ⊗ ν` with `∫ (e^{θ f_t} − 1) d(λ Leb ⊗ ν) = λ ∫ (e^{θ g} − 1)` and
 `∫ f_tⁿ d(λ Leb ⊗ ν) = λ ∫ gⁿ`; 1.8 with Λ = `λ Leb ⊗ ν` and `f = f_t` gives both claims.
 
-*Needs:* §1.8; Mathlib `MeasureTheory.Measure.measurePreserving_sub_left`,
+*Needs:* §1.8, §2.1; Mathlib `MeasureTheory.Measure.measurePreserving_sub_left`,
 `MeasureTheory.Measure.map_prod_map`.
 
 **Checks.**
@@ -422,7 +426,7 @@ Route. With `f_t` as in 2.1, `|f_t| ≤ C`, and the reflection makes `f_t` integ
 
 ### Dependencies
 
-2.1 uses 1.6; 2.2 uses 1.7; 2.3 uses 1.8.
+2.1 defines the shot noise and uses 1.6; 2.2 uses 1.7 and 2.1; 2.3 uses 1.8 and 2.1.
 
 ## Layer 3: stationarity and the Gaussian limit
 
@@ -440,7 +444,7 @@ equivalence. Then `X(t + s)(ω) = ∫ g(t − q_1, q_2) (σ_* N ω)(dq)`, so the
 `σ_*(λ Leb ⊗ ν) = λ Leb ⊗ ν`, Lebesgue measure being translation invariant, so `σ_* N` and `N`
 have one law, and so do `Φ ∘ σ_* N` and `Φ ∘ N`.
 
-*Needs:* Tau Ceti `TauCeti.Probability.IsPoissonRandomMeasure.map`,
+*Needs:* §2.1; Tau Ceti `TauCeti.Probability.IsPoissonRandomMeasure.map`,
 `TauCeti.Probability.IsPoissonRandomMeasure.identDistrib`; Mathlib
 `MeasureTheory.StronglyMeasurable.integral_kernel`, `MeasurableEmbedding.integral_map`,
 `MeasureTheory.Measure.map_prod_map`, `ProbabilityTheory.IdentDistrib.comp`.
@@ -468,7 +472,7 @@ is `E exp(i (∫ F dN_n − λ_n ∫ F)/√λ_n)`. By 1.9 with Λ = `Leb ⊗ ν`
 `exp(−½ ∫ F²)`. Expanding `F²` and substituting `r' = t_j − r` gives
 `∫ F² = Σ_{j,l} u_j u_l C(t_l − t_j)`.
 
-*Needs:* §1.4, §1.9; Tau Ceti `TauCeti.Probability.IsPoissonRandomMeasure.ae_eq_zero`; Mathlib
+*Needs:* §1.4, §1.9, §2.1; Tau Ceti `TauCeti.Probability.IsPoissonRandomMeasure.ae_eq_zero`; Mathlib
 `MeasureTheory.Measure.measurePreserving_sub_left`, `MeasureTheory.Measure.map_prod_map`.
 
 **Checks.**
@@ -490,7 +494,8 @@ is `E exp(i (∫ F dN_n − λ_n ∫ F)/√λ_n)`. By 1.9 with Λ = `Leb ⊗ ν`
 
 ### Dependencies
 
-3.1 uses the library's mapping theorem and uniqueness of laws; 3.2 uses 1.4 and 1.9.
+3.1 uses the definition in 2.1 and the library's mapping theorem and uniqueness of laws; 3.2 uses
+1.4, 1.9 and 2.1.
 
 ## Worked examples
 
@@ -554,11 +559,16 @@ integrable_integral and integral_integral_eq, the integrability and the mean of 
 covariance_integral, the covariance of 1.7. In
 `PaperLib/Probability/StochasticGeometry/MarkedThinning.lean`, for the field
 `S(y) = ∫ h(x, y) N(dx)` with `h(·, y)` measurable: integrable_shotNoise and integral_shotNoise
-(integrability and mean for `h(·, y) ∈ L¹(Λ)`, no σ-finiteness), and, for σ-finite Λ and
-`h(·, y)` with integrable square, memLp_two_shotNoise and covariance_shotNoise (square
-integrability and covariance). It is not a dependency of Tau Ceti, so these are stated here. The
-cumulants of 1.8, the Gaussian limits of 1.9 and 3.2 and the stationarity of the path law in 3.1
-are not stated there; its Malliavin–Stein bound for Kabanov integrals
+(integrability and mean for `h(·, y) ∈ L¹(Λ)`, no σ-finiteness), and, for σ-finite Λ and each
+slice `h(·, y)` used both integrable and of integrable square, memLp_two_shotNoise and
+covariance_shotNoise (square integrability and covariance). It is not a dependency of Tau Ceti,
+so these are stated here. In
+`PaperLib/Probability/Distributions/PoissonGaussianLimit.lean`,
+tendstoInDistribution_pi_gaussianReal_of_pi_poissonMeasure is the Gaussian limit in distribution
+of a vector of independent Poisson variables with means tending to infinity, each standardised by
+its own mean. The cumulants of 1.8, the Gaussian limits of 1.9 and 3.2 for general integrands and
+kernels, and the stationarity of the path law in 3.1 are not stated in the files named in this
+paragraph; the Malliavin–Stein bound for Kabanov integrals
 (`PaperLib/Probability/PointProcess/ConfigurationShift.lean`) is a quantitative normal
 approximation of another form.
 
@@ -636,7 +646,8 @@ high-density shot noise.
   (`TauCeti/Probability/RandomMeasure/LaplaceFunctional.lean`).
 - `MeasureTheory.Measure.lintegral_intensity` and `MeasureTheory.Measure.intensity`
   (`TauCeti/Probability/RandomMeasure/Intensity.lean`): for an almost everywhere measurable
-  random measure and a nonnegative test function, `∫ f d(intensity) = E ∫ f dN`.
+  random measure `N` and a test function `f : X → [0, ∞]` that is almost everywhere measurable
+  against `intensity P N`, `∫ f d(intensity) = E ∫ f dN`.
 - `TauCeti.Probability.mgf_id_map_cast_poissonMeasure`
   (`TauCeti/Probability/Distributions/Poisson/Basic.lean`): the moment generating function of the
   real Poisson law of mean `r` is `t ↦ exp(r(e^{t} − 1))`, finite everywhere.

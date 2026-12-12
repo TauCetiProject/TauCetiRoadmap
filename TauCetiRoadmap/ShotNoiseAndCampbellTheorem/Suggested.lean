@@ -16,8 +16,9 @@ function `f` against a realization is the Bochner integral `∫ x, f x ∂(N ω)
 `f` is not integrable against `N ω`. Layers 2–3 take `X = ℝ × E`, a time and a mark, with the
 intensity `rate • (volume.prod ν)` for a rate `rate : ℝ≥0` and a mark law `ν`, a probability
 measure. The marked shot noise with kernel `g` is
-`markedShotNoise g N t ω = ∫ p, g (t - p.1, p.2) ∂(N ω)`, the sum of `g (t - s, m)` over the
-points `(s, m)` when that sum converges absolutely.
+`markedShotNoise g N t ω = ∫ p, g (t - p.1, p.2) ∂(N ω)`; for measurable `g` and a realization
+that is a sum of point masses, it is the sum of `g (t - s, m)` over the points `(s, m)` when that
+sum converges absolutely.
 
 The library's Campbell formula (`MeasureTheory.Measure.lintegral_intensity`) and the Laplace
 functional of a Poisson random measure
