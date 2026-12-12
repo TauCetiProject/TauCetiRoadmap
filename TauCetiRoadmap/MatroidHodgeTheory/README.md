@@ -331,8 +331,87 @@ Whitney polynomial for every finite matroid and every coefficient index k≥1.
 Sources: AHK Lemmas 9.6–9.7, Proposition 9.8 and Theorem 9.9, pp. 58–60.
 This proves characteristic-coefficient log-concavity. It does not claim
 Mason's stronger ultra-log-concavity of independent-set numbers. Ordinary
-independent-set log-concavity via the separate Brylawski/Lenz construction
-is a possible extension, not an input or target in this roadmap.
+independent-set log-concavity follows through the separate Brylawski/Lenz
+coefficient bridge in §3.3; it is a downstream consequence, not an input
+to the Hodge induction or characteristic-coefficient theorem.
+
+### 3.3 Independent-set numbers and their generating polynomial
+
+For every finite matroid M on its actual ground set E, let r=rk(M) and
+`i_k(M)=#{I⊆E : I is independent, |I|=k}`. Construct
+`I_M(z)=Σ_(k=0)^r i_k(M)z^k` on the supplied finite-subset and
+independence carriers. Retain loops and the empty ground set. Prove
+ordinary log-concavity
+
+`i_(k−1)(M)i_(k+1)(M)≤i_k(M)²` for every k≥1,
+
+with `i_k=0` for k>r. Prove `i_0=1`, positivity for 0≤k≤r by
+subsets of a basis, no internal zeros and unimodality. This is ordinary
+log-concavity; no binomially normalized Mason inequality is asserted.
+
+**Exact matroid and coefficient bridge.** Adjoin a fresh element p and
+construct the free coextension `N=(M*+p)*` on `E⊔{p}`. Use the
+supplied dual and rank-function characterization, or compare an existing
+free-extension carrier if it has the required laws. Prove the specific
+rank construction and identities, for every X⊆E:
+
+`rk_N(X)=min(|X|,rk_M(X)+1)`,
+
+`rk_N(X∪{p})=rk_M(X)+1`.
+
+For a direct construction, verify the boundedness, monotonicity and
+submodularity of the specified rank function before applying
+MatroidOptimization §3.1; the displayed formulas are not an assumed
+opaque matroid witness. Prove `rk(N)=r+1` and that N is loopless,
+even when M has loops. If M is free, its dual has rank zero: the
+free-extension element is then a loop and N is free on `E⊔{p}`.
+Do not exclude this case by a positive-rank or generic-position premise.
+
+Reuse TuttePolynomialAndArrangements §2.1's actual Whitney formula
+for χ_N. Pair the terms indexed by X and X∪{p}. When X is
+dependent their exponents agree and their signs cancel. When X is
+independent their difference is
+`(−1)^|X|(t−1)t^(r−|X|)`. Group the remaining finite terms by
+cardinality to obtain the polynomial identity
+
+`χ_N(t)=(t−1)Σ_(k=0)^r (−1)^k i_k(M)t^(r−k)`.
+
+Cancel the nonzero factor t−1 in Z[t] against the supplied reduced
+characteristic identity. Thus the coefficients of that same actual
+`χ̄_N` are the independent-set counts with alternating signs; its
+top exponent is r because N has rank r+1. Apply §3.2's reduced
+characteristic log-concavity to this loopless N, then handle k≥r
+by the exact zero endpoint convention. No representability is required.
+Loops of M do not make `I_M` zero: applying the loopless Hodge
+statement directly to M would be an invalid shortcut.
+
+Compare the generating polynomial with the existing Tutte rank sum:
+`T_M(x,1)=Σ_(k=0)^r i_k(M)(x−1)^(r−k)` and `I_M(1)=T_M(2,1)`.
+The first formula is a polynomial identity, with the rank deficit retained;
+no negative-power substitution is needed. This comparison consumes the
+existing Tutte construction and independent-set count, rather than
+introducing another Tutte-polynomial owner.
+
+**Acceptance:** construct the actual N and prove every rank identity;
+prove the finite Whitney pairing, reduction and coefficient equality for
+the supplied polynomials; then derive every indexed inequality and the
+generating-polynomial comparisons. U_(r,n) gives `i_k=C(n,k)` for
+0≤k≤r; rank-zero matroids have only `i_0=1`. These are controls,
+not replacements for the universal construction and coefficient proof.
+
+*Needs:* §3.2; MatroidOptimization §3.1's generic rank characterization;
+Mathlib finite matroid dual/rank and basis carriers;
+TuttePolynomialAndArrangements §§1.1,1.5,2.1. The particular free-coextension
+rank and coefficient adapters are owned here; no backedge to the Hodge
+induction is introduced. Source: [AHK] Theorem9.9(3) and its proof,
+printed p.60, citing Brylawski and Lenz. The rank/Whitney cancellation
+above is the explicit proof route to formalize here, not a completed
+native result attributed to a retrieved Lenz theorem body. Lenz,
+*The f-vector of a representable-matroid complex is log-concave*,
+Advances in Applied Mathematics51(2013),543–545,
+DOI10.1016/j.aam.2013.07.001, is bibliographically identified;
+its full text has not been qualified in this submission. Existing Suggested.lean is unchanged;
+these new constructions and proofs remain unimplemented and UNRUN.
 
 ## Checks and native signatures
 
