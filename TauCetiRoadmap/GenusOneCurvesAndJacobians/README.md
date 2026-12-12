@@ -1290,10 +1290,11 @@ For `n ∈ {2, …, 5}` and non-singular `Φ ∈ X_n(K)`:
   `K^sh` ([Fi5m], Theorem 7.7, p. 19).
 
 For the proof of minimisation, a K-point makes `(C_Φ, H)` the pair `(E, [D])` for a K-rational divisor
-D on the minimal model of E; an integral model of level 0 is built for `D = n·O` and `D = (n−1)O + P`
-by the explicit models of §1.4, and the unprojection and projection lemmas of §1.6 move between degrees
-while keeping integrality and the discriminant. The algorithmic proofs reduce the level by explicit
-substitutions determined by the singular locus of the reduction.
+D on the minimal model of E; an integral model of level 0 is built for `D = n·O` by the explicit models
+of §1.4, and every other class of degree n is reached from the model of `(n−1)·O` (n = 3, 4, 5) or of
+`3·O` (n = 2) by one unprojection or projection of §1.6, which keeps integrality and the discriminant.
+The algorithmic proofs reduce the level by explicit substitutions determined by the singular locus of
+the reduction.
 
 *Needs:* §§1.4, 1.6, 7.1; RelativeJacobiansAndIntegralCurveModels Layers 0 and 3 (integral models and
 Néron comparison, for the strict henselization); EllipticCurves Layer 4.
