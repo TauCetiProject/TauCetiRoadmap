@@ -89,17 +89,27 @@ rest of `5` after `3` and `4.5`; `6.3–6.5` last.
    (Mathlib's `Units` topology, the product topology on matrices). `red n := GL.map (zHat.toZMod n)`,
    `Γ(n) := ker (red n)` for `n ≥ 1`, and `SL₂(Ẑ) := ker det`. Finite levels are indexed by
    `ℕ+` as in PA: `ZMod 0 = ℤ` is not a finite quotient.
-2. **The right action on frames and the matrix of a Galois element.** As in MC Convention 5
-   and MC2 §3.8, `g = [[a, b], [c, d]]` acts on an ordered basis (frame) `(P, Q)` of `E[N]` by
-   `(P, Q)·g = (aP + cQ, bP + dQ)`. For `σ ∈ G_K`, `ρ_{E,N}(σ)` is the matrix with
-   `(σP, σQ) = (P, Q)·ρ_{E,N}(σ)`, i.e. the matrix whose columns are the coordinates of `σP`
-   and `σQ` in the frame. This is a homomorphism (the frame action is a right action), it is
-   the convention of Zywina 2015 and Rouse–Sutherland–Zureick-Brown 2022, and changing the
-   frame by `h ∈ GL₂(ℤ/N)` conjugates it to `h⁻¹ ρ h`. A subgroup `H̄ ≤ GL₂(ℤ/N)` acts on
-   `(ℤ/N)²` on the *left* on column vectors wherever the LMFDB speaks of "the left action of
-   `H` on `(ℤ/M)²`" (isogeny orbits, Layer 2.7); this is the same matrix read on coordinates,
-   since `σ(xP + yQ)` has coordinate vector `ρ_{E,N}(σ)·(x, y)ᵗ`, so the frame action on the
-   right and the coordinate action on the left never disagree.
+2. **Tate matrices and modular level frames.** Retain the standard linear Galois
+   representation used by Zywina 2015 and Rouse–Sutherland–Zureick-Brown 2022:
+   in a source Tate basis `(A,B)`, the columns of `R(σ)` are the coordinates of
+   σA and σB, so `σ(A,B)=(A,B)R(σ)`. This source-coordinate formula is ordinary
+   precomposition, not ModularCurves Convention 5's matrix-labelled frame action.
+   Changing that source basis by h gives `h⁻¹Rh`; a subgroup H acts on coordinate
+   columns of `(ℤ/N)²` by ordinary left multiplication, as in the isogeny-orbit
+   calculations of Layer 2.7. These fix the Galois and subgroup coordinates.
+
+   Fix the modular realization at its definition: the associated level frame is
+   the column `F=(-B,A)ᵗ`, dual to (A,B) under R↦e_N(R,·),
+   normalized by e_N(A,B). ModularCurves' chosen action is
+   `F·g=adj(g)F`; direct evaluation gives `σF=adj(R(σ))F=F·R(σ)`.
+   The pairing is unchanged since `e_N(-B,A)=e_N(A,B)`. Thus the same subgroup H
+   labels the imported modular curve and the Galois image, with no change of
+   the source representation or classified subgroup. This fixes the relation
+   between source Tate coordinates and the chosen level representation, whose
+   standard modular frame is `(τ/N,1/N)ᵗ`.
+   On the level frames throughout this roadmap
+   use the column action, second-generator point projection and pairing convention
+   of ModularCurves Convention 5 and ModularCurvesPartII §§3.8–3.9.
 3. **Level.** The level of an open `H ≤ GL₂(Ẑ)` is the least `N ≥ 1` with `Γ(N) ≤ H`;
    equivalently (Layer 0.2) `H` is the full preimage of its image `H̄_N ≤ GL₂(ℤ/N)`. The level
    of `GL₂(Ẑ)` is `1`. The level of an open subgroup of `GL₂(ℤ_ℓ)` is a power of `ℓ`, the
@@ -557,8 +567,9 @@ In `Suggested.lean`: `genus`.
   `(ℓ − 1)/2` cusps, all of width `ℓ`, forming one orbit; `C_s⁺(ℓ)` has one rational cusp and
   one orbit of size `(ℓ − 1)/2`.
 
-*Needs:* 1.1; the action is pure finite group theory. The identification with the geometric
-cusps of `X_H` and their residue fields is Layer 5.1.
+The identification with the geometric cusps of `X_H` and their residue fields is Layer 5.1.
+
+*Needs:* 1.1; the action is pure finite group theory.
 
 `rationalCusps`, `cuspOrbits` and `cuspField` have no declaration in `Suggested.lean`, whose
 `Cusps H` is the `⟨T⟩`-orbit set of 1.1; their definitions above (for `IsFullDet H` only) and
@@ -1059,7 +1070,9 @@ its points over `K̄`, written `E⁄K̄` as in Tau Ceti's `TateModule` files.
   projection, and the Chinese remainder theorem `E[N] ≅ ⊕_{ℓ^k ∥ N} E[ℓ^k]` assembles them.
   The isomorphism is `G_K`-equivariant and natural in `E` (isogenies), and
   `E[N] ≃+ (ℤ/N)²` (EC Layer 2, `torsion_addEquiv_prod`) is recovered from a `ẑ`-basis.
-- **Frames.** A frame of `E[N]` is an ordered `ℤ/N`-basis `(P, Q)`; a frame of `T̂E` is an
+- **Source Tate frames.** A source frame of `E[N]` is an ordered `ℤ/N`-basis `(A,B)`;
+  its associated modular level frame is `(-B,A)ᵗ` as fixed in Convention 2.
+  A source frame of `T̂E` is an
   ordered `ẑ`-basis, and reduces to a compatible family of frames of every `E[N]`;
   `GL₂(Ẑ)` acts simply transitively on frames of `T̂E` on the right (convention 2), and the
   reductions `red N` are compatible with reduction of frames.
@@ -1689,7 +1702,7 @@ arithmetic with Layers 0–4.
   (`G = ±H'`) has `[±G : ±H'] = 1`, so it induces an isomorphism `X_{H'} ≅ X_{±H'}` (the knowl
   `modcurve.modular_cover`).
 
-*Needs:* 1.1–1.5; MC2 §§5.10–5.12, 5.15, 6.1, 6.3, 8.3.
+*Needs:* 1.1–1.5; ModularCurvesPartII §§5.10–5.12, 5.15, 6.1, 6.3, 8.3.
 
 **Checks.**
 
@@ -1702,6 +1715,9 @@ arithmetic with Layers 0–4.
   total degree `240 = index (±Γ(5))` (worked example 10).
 
 ### 5.2 Points of `X_H` and Galois images
+
+Use the source-coordinate and level-frame dictionary of Pinned convention 2.
+
 
 Let `K` be a number field and `IsFullDet H`.
 
@@ -1749,7 +1765,7 @@ Let `K` be a number field and `IsFullDet H`.
   prefix of the **maximal** modular curve `X_{H_E}` (coarse version `X_{±H_E}`) on which `E`
   defines a rational point, the knowls `columns.ec_curvedata.adelic_*` verbatim.
 
-*Needs:* 3.2–3.5, 5.1; MC2 §9.7, §5.16; EC Layer 5 (twists as `H¹(G_K, Aut)`).
+*Needs:* 3.2–3.5, 5.1; ModularCurvesPartII §§9.7, 5.16; EC Layer 5 (twists as `H¹(G_K, Aut)`).
 
 **Checks.**
 
@@ -3085,7 +3101,8 @@ The roadmaps consumed, with the relative links used throughout:
   over `ℚ` as the field `ℚ(j(q), j(q^N))` of `q`-expansions), §9.3 (the Fricke involution),
   §9.6 (Cartan curves), §9.7 (rational points of `X_H` and Galois images), §5.14 (the twisted curves `X(ρ)`), Layer 13 (modular
   Jacobians) and Layer 16 (the quotients `A_f` of §16.2, `dim A_f = [K_f : ℚ]` of §16.3).
-- [ModularCurves](../ModularCurves/README.md) (MC): Convention 5 (the right action on frames),
+- [ModularCurves](../ModularCurves/README.md) (MC): Convention 5 (the adjugate right action on column level frames, with the fixed
+  source Tate-coordinate realization of Convention 2 here),
   Layer 2 (isogenies and the Weil pairing at scheme level), Layer 5A (for `N ≥ 4`, `Y₁(N)` over
   `ℤ[1/N]` is the locus in the base of the universal Tate normal form where `(0, 0)` has exact
   order `N`, and it represents `[Γ₁(N)]`), Layer 8D (`[Γ₀(N)]`), Layers 9–10 (quotients, coarse

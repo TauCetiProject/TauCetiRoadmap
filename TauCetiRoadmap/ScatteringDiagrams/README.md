@@ -2731,7 +2731,7 @@ sections, such as `IsIntegralLattice`, `IsLatticeRational` and `Fan.IsSubdivisio
 
 ### From Tau Ceti
 
-- `TauCeti.Toric.IsIntegralLattice` (`TauCeti/Geometry/Toric/Algebraic/Lattice.lean`): an additive
+- `TauCeti.Toric.IsIntegralLattice` (`TauCeti/Geometry/Toric/Algebraic/Lattice/Basic.lean`): an additive
   map `i : N →+ V` from a finite free `ℤ`-module exhibits the real vector space `V` as `ℝ ⊗_ℤ N`.
   With it, `TauCeti.Toric.IsIntegralLattice.extend` (the real-linear extension of a lattice map,
   unique by `IsIntegralLattice.eq_extend`), `TauCeti.Toric.IsIntegralLattice.realCharacter` (the
@@ -2754,7 +2754,7 @@ sections, such as `IsIntegralLattice`, `IsLatticeRational` and `Fan.IsSubdivisio
 - `PointedCone.FG.finite_face` (`TauCeti/Geometry/Convex/Cone/Face/Finite.lean`): a finitely
   generated pointed cone over an ordered semiring has finitely many faces. Used in §1.1.
 - `TauCeti.IsPrimitive` and `TauCeti.exists_eq_zsmul_isPrimitive`
-  (`TauCeti/Algebra/Module/Primitive.lean`): a vector of a lattice is primitive when some integral
+  (`TauCeti/Algebra/Module/Primitive/Basic.lean`): a vector of a lattice is primitive when some integral
   functional takes the value `1` on it, and every nonzero vector of a free `ℤ`-module is a positive
   multiple of a primitive one. Used in §§0.1 and 3.1.
 - `TauCeti.UniversalEnvelopingAlgebra.instHopfAlgebra`
@@ -2767,7 +2767,7 @@ sections, such as `IsIntegralLattice`, `IsLatticeRational` and `Fan.IsSubdivisio
   symmetric algebra is isomorphic to the associated graded algebra of the PBW filtration. Used in
   §0.4.
 - `TauCeti.UniversalEnvelopingAlgebra.pbwSymmetrization`
-  (`TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Symmetrization.lean`): when `n!` is a unit of `R`,
+  (`TauCeti/Algebra/Lie/UniversalEnveloping/PBW/Symmetrization/Basic.lean`): when `n!` is a unit of `R`,
   the linear map from the `n`-th symmetric power of `L` to `U_R(L)` averaging the ordered products
   of the generators. Used in §0.4.
 - `IsNilpotent.log`, `IsNilpotent.log_exp` and `IsNilpotent.exp_log`
@@ -2778,7 +2778,7 @@ sections, such as `IsIntegralLattice`, `IsLatticeRational` and `Fan.IsSubdivisio
   (`TauCeti/Algebra/Lie/InnerAutomorphism.lean`): the Lie automorphism `exp(ad x)` of an
   `ad`-nilpotent element, which on an associative algebra is conjugation by `exp x`. Used in
   §§0.4 and 0.6.
-- `TauCeti.heisenberg` (`TauCeti/Algebra/Lie/Heisenberg.lean`): the three-dimensional Heisenberg
+- `TauCeti.heisenberg` (`TauCeti/Algebra/Lie/Heisenberg/Basic.lean`): the three-dimensional Heisenberg
   Lie algebra of strictly upper triangular `3 × 3` matrices, spanned by `X = E₀₁`, `Y = E₁₂` and
   `Z = E₀₂` with `[X,Y] = Z` the only nonzero bracket. Used in the Checks of §§0.2–0.4 and 2.3–2.4.
 - `TauCeti.twistedMonoidAlgebra`, `TauCeti.IsFactorSet`, `TauCeti.TwistedMonoidAlgebra.of`,

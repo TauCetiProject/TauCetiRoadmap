@@ -137,9 +137,6 @@ vectors (Humphreys, §5.4, pp.111–113).
 - Sums of positive vectors are positive, and no vector and its negative are both positive.
 - The root orbit is W-stable. Its vectors are nonzero and have B-norm 1, by form
   preservation; neither statement asserts positive definiteness of B.
-- After §1.2, every standard root is positive or negative. A simple reflection
-  permutes the positive roots other than its own simple root: all other
-  coefficients are unchanged, and a root supported only at i must be ±αᵢ by norm 1.
 
 **Checks.**
 
@@ -153,7 +150,7 @@ vectors (Humphreys, §5.4, pp.111–113).
   and all off-diagonal entries 2, a word involving 0 and 1 fixes every αₙ with n≥2.
 
 *Needs:* native geometric action and form preservation; Mathlib finite-support
-coordinate arithmetic. The sign and simple-reflection clauses use §1.2.
+coordinate arithmetic.
 
 ### 1.2 Rank-two positivity and the sign/length theorem
 
@@ -293,12 +290,26 @@ restrict to L. Equality on the real basis then transfers faithfulness
 *Needs:* §1.3 faithfulness; injectivity of ℤ→ℝ; native free-module bases and
 restriction of linear maps preserving a submodule. No Enriques-specific input.
 
+### 1.5 Signs of the standard roots
+
+Every standard root of §1.1 is positive or negative, by §1.2's sign criterion. A
+simple reflection permutes the positive roots other than its own simple root: all
+other coefficients are unchanged, and a root supported only at i must be ±αᵢ by
+norm 1 (Humphreys, §5.4, Theorem, pp.111–113, for the dichotomy; §5.6,
+Proposition (a), for the permutation).
+
+Check: in I₂(5), with φ = (1+√5)/2, the positive roots are α₁, α₂, φα₁+α₂,
+α₁+φα₂ and φα₁+φα₂. Then s₁ swaps α₂ with φα₁+α₂ and α₁+φα₂ with φα₁+φα₂, and
+sends α₁ to −α₁; the root φα₁+φα₂ has norm φ²(2−φ) = 1.
+
+*Needs:* §1.1's positivity and root orbit; §1.2's sign criterion.
+
 ### Examples
 
 The finite noncrystallographic dihedral system with m=5 has
-2cos(π/5)=(1+√5)/2 and satisfies §§1.1–1.3. The integral hypothesis of §1.4 fails
+2cos(π/5)=(1+√5)/2 and satisfies §§1.1–1.3 and §1.5. The integral hypothesis of §1.4 fails
 in this standard basis because its off-diagonal Gram entry is irrational.
-The infinite dihedral system satisfies all four sections, despite its degenerate
+The infinite dihedral system satisfies all five sections, despite its degenerate
 form (Humphreys, §§5.3–5.4).
 
 ### Dependencies
@@ -707,7 +718,7 @@ If one label is 5, the fifth vector excludes a node of degree at least 3:
 such a node, two of its neighbours off the path to the edge with label 5, and
 that path would give the fifth configuration with 4 replaced by 5. A finite
 tree with all degrees at most 2 is a path, by
-`TauCeti.IsTree.nonempty_iso_pathGraph_of_degree_le_two`. The label 5 is not on
+`SimpleGraph.IsTree.nonempty_iso_pathGraph_of_degree_le_two`. The label 5 is not on
 an interior edge, by the sixth vector, and the path has at most four nodes, by
 the seventh. What remains is H3 and H4.
 
@@ -766,7 +777,7 @@ native `TauCeti.isFiniteType_of`, `TauCeti.diagramGraph`,
 `TauCeti.IsFiniteType.existsUnique_dynkinType`, the finite-type theorems for
 the standard Cartan matrices, `TauCeti.DynkinType.coxeterMatrix` with its entry
 and identification lemmas, and
-`TauCeti.IsTree.nonempty_iso_pathGraph_of_degree_le_two`; Mathlib's named
+`SimpleGraph.IsTree.nonempty_iso_pathGraph_of_degree_le_two`; Mathlib's named
 Coxeter matrices, `Real.cos_pi_div_five` and the values of cosine at π/3, π/4
 and π/6.
 
@@ -1417,7 +1428,7 @@ keep their native hypotheses.
   `CoxeterSystem.geometricForm_geometricRepresentation`,
   `CoxeterSystem.orderOf_simple_mul_simple`, and
   `CoxeterSystem.simple_injective` in
-  `TauCeti/GroupTheory/Coxeter/Geometric.lean` supply the form, action, generator
+  `TauCeti/GroupTheory/Coxeter/Geometric/Basic.lean` supply the form, action, generator
   formula, form invariance, exact pairwise orders and distinctness of the
   generators. These require neither nondegeneracy nor finite rank. They do not
   assert faithfulness.
@@ -1492,8 +1503,8 @@ keep their native hypotheses.
   `TauCeti.DynkinType.coxeterMatrix_G2` identify it with Mathlib's named matrix
   in every type except D, where `TauCeti.DynkinType.coxeterMatrix_D_apply`
   gives the entries.
-  `TauCeti.IsTree.nonempty_iso_pathGraph_of_degree_le_two` in
-  `TauCeti/Combinatorics/SimpleGraph/PathGraph.lean` makes a finite tree with
+  `SimpleGraph.IsTree.nonempty_iso_pathGraph_of_degree_le_two` in
+  `TauCeti/Combinatorics/SimpleGraph/PathGraph/Basic.lean` makes a finite tree with
   all degrees at most 2 a path.
 - `RootPairing.existsUnique_nonempty_equiv_rationalRootSystem` and
   `RootPairing.Base.nonempty_equiv_rationalRootSystem_iff` in
