@@ -713,13 +713,20 @@ On the braided category of finite-dimensional type-1 `U`-modules over `ℚ(v^{1/
 (QuantumGroupsAtRootsOfUnity §§2.2–2.3, Layer 3), with the braiding normalized as in Layer 6, define
 the *Snyder–Tingley ribbon structure*: the twist of QuantumGroupsAtRootsOfUnity §2.3 multiplied by
 the monoidal central automorphism acting on each weight space of weight `μ` by
-`(−1)^{⟨2ρ^∨, μ⟩}`. Prove that this is a ribbon structure (the sign is monoidal because `⟨2ρ^∨, αᵢ⟩`
+`(−1)^{⟨2ρ^∨, μ⟩}`. Equivalently, if `φ` is the pivotal structure that `TauCeti.pivotalOfBalanced`
+attaches to the twist of QuantumGroupsAtRootsOfUnity §2.3 and `χ` is that sign automorphism, it is
+the twist that `TauCeti.balancedOfBraidedPivotal` attaches to `χ • φ`
+(`TauCeti.PivotalCategory.instMulAction`), so it is balanced once `χ` is a monoidal automorphism of
+the identity functor, and what remains of the ribbon property is compatibility with duals
+(`TauCeti.RibbonCategory`). Prove that this is a ribbon structure (the sign is monoidal because `⟨2ρ^∨, αᵢ⟩`
 is even, and compatible with duals), that on `V(λ)` it acts by `(−1)^{2ρ^∨(λ)}` times the standard
 twist, and Webster, Prop. 8.8: the invariants of a framed link `L` with components `Lᵢ` labelled
 `λᵢ` for the two ribbon structures differ by `Πᵢ (−1)^{2ρ^∨(λᵢ)(wr(Lᵢ) − 1)}`, where `wr` is the
 framing.
 
-*Needs:* QuantumGroupsAtRootsOfUnity §§2.2–2.3, 3.1–3.2; DiagrammaticCoherence §§7.1, 8.1–8.2.
+*Needs:* QuantumGroupsAtRootsOfUnity §§2.2–2.3, 3.1–3.2; DiagrammaticCoherence §§7.1, 8.1–8.2; Tau Ceti
+`TauCeti.pivotalOfBalanced`, `TauCeti.balancedOfBraidedPivotal`, `TauCeti.PivotalCategory.instMulAction`,
+`TauCeti.RibbonCategory`.
 
 ### 8.2 The functor of a tangle diagram
 
@@ -823,8 +830,10 @@ functors for `λ = (ω₁, …, ω₁)`, where the parabolic is the Borel subalg
 which assumes these labels), and cups and caps match Enright–Shelton functors for fundamental labels
 (Webster, Prop. 9.20), and the
 invariants agree with those of Sussan and Mazorchuk–Stroppel for labels `ω₁`, `ω_{n−1}` (Webster,
-Prop. 9.21). Independently, parabolic category `O` for `gl_N` is a tensor product categorification of
-`⋀^{m₁}ℂ^m ⊗ ⋯ ⊗ ⋀^{m_ℓ}ℂ^m` (Losev–Webster, Def. 3.12 and the paragraph after it), so the equivalence also follows from 5.2.
+Prop. 9.21). Independently, this sum of blocks `O^𝔭_n`, for `𝔭 ⊂ gl_N` the block upper-triangular
+parabolic with blocks of sizes `π₁, …, π_ℓ` (`N = π₁ + ⋯ + π_ℓ`), spanned by the parabolic Verma
+modules whose `ρ`-shifted highest weights (Webster §9) have all entries in `{1, …, n}`, is a tensor
+product categorification of `⋀^{π₁}ℂ^n ⊗ ⋯ ⊗ ⋀^{π_ℓ}ℂ^n` (Losev–Webster, Def. 3.12 and the paragraph after it), so the equivalence also follows from 5.2.
 For `gl_{n|m}`, Brundan–Losev–Webster prove existence and uniqueness of `sl_I`-tensor product
 categorifications of tensor products of exterior powers of the natural module and its dual, with
 unique graded lifts (Brundan–Losev–Webster, Thm. 2.12, Thm. 5.12; Thm. B of the introduction), over
@@ -963,6 +972,9 @@ on them is welcome, and a roadmap specifying one of them cites this one for the 
   `TauCeti.KLR.QuiverHeckeAlgebra` with its relations `TauCeti.KLR.QuiverHeckeAlgebra.Rel` (1.1), and
   `TauCeti.KLR.CyclotomicQuiverHeckeAlgebra` with `IsIdempotentElem.Corner` and its Tau Ceti algebra
   structure (`R^Λ(ν)`, 1.4).
+- `TauCeti.pivotalOfBalanced` and `TauCeti.balancedOfBraidedPivotal` (twists and pivotal structures
+  on a braided rigid category), `TauCeti.PivotalCategory.instMulAction` and `TauCeti.RibbonCategory`
+  (the Snyder–Tingley structure, 8.1).
 
 ### From TauCetiRoadmap.KLRAlgebras
 
