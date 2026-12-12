@@ -787,7 +787,9 @@ trivial exponent0 model. Consume
 `MonoidHom.isIrreducible_comp_surjective_iff` for preservation/reflection
 of irreducibility and
 `Representation.IntertwiningMap.resLinearEquivOfSurjective` for the
-same-carrier intertwining equivalence under inflation. Prove the
+same-carrier intertwining equivalence under inflation, together with
+`Representation.nonempty_equiv_comp_iff_of_surjective` for
+`ρ∘r ≃ σ∘r` if and only if `ρ ≃ σ`. Prove the
 remaining exact-level consumer: models of different exact levels cannot
 be equivalent. Then compare the cumulative distinct family count with
 Satz5. To interpret class-count differences as numbers of all irreducibles,
@@ -855,7 +857,11 @@ For an actual surjective reduction r:G_λ→G_μ, consume
 `resLinearEquivOfSurjective_apply` from
 `TauCeti/RepresentationTheory/Intertwining.lean`: these identify
 intertwiners of ρ,σ with those of ρ∘r,σ∘r on the same linear maps,
-over a commutative semiring. Consume
+over a commutative semiring. The same file supplies
+`Representation.nonempty_equiv_comp_iff_of_surjective`: for surjective r,
+`Nonempty (Equiv (ρ.comp r) (σ.comp r)) ↔ Nonempty (Equiv ρ σ)`.
+Reuse this preservation/reflection of representation equivalence on the
+same underlying linear isomorphisms. Consume
 `MonoidHom.resSubrepresentationOrderIso` from
 `TauCeti/RepresentationTheory/Subrepresentation.lean`, with its range
 hypothesis supplied by surjectivity; it identifies invariant-subspace
