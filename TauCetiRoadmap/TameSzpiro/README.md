@@ -150,7 +150,7 @@ coprime first two entries and sum of the first two equal to the third.
 Its radical and maximum absolute entry are
 
 $$
-R=\operatorname{rad}((A/G)(B/G)(D/G)),\qquad M=H/G.
+R=\mathrm{rad}((A/G)(B/G)(D/G)),\qquad M=H/G.
 $$
 
 At every prime put $a=v_p(A)$, $b=v_p(B)$, $e=v_p(D)$ and
@@ -182,7 +182,7 @@ $R$ by the radical before division would fail the first case.
 
 For $\varepsilon>0$ set $\eta=\varepsilon/(36+5\varepsilon)$. Suppose
 $K\ge1$ bounds the maximum absolute entry of every nonzero coprime
-integer triple $a+b=c$ by $K\operatorname{rad}(|abc|)^{1+\eta}$.
+integer triple $a+b=c$ by $K\mathrm{rad}(|abc|)^{1+\eta}$.
 Prove for every $E/\mathbb Q$ as above
 
 $$
