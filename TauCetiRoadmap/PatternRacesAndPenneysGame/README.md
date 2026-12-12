@@ -12,7 +12,7 @@ starting at each draw.
 
 The headline theorems are these.
 
-- *Li's linear system.* For finitely many patterns `A_1, …, A_n` and a history `h`, the race ends
+- *Li's linear system.* For `n ≥ 1` patterns `A_1, …, A_n` and a history `h`, the race ends
   almost surely, its length has finite mean, the winning probabilities `q_i` sum to one, and for
   every `j` the mean length of the race is `Σ_i q_i c(A_i, A_j) − c(h, A_j)`.
 - *Conway's formulas.* For two patterns `A` and `B`, `c(A, A) − c(A, B)` and `c(B, B) − c(B, A)`
@@ -54,10 +54,11 @@ Layer 4 two patterns, Layer 5 Penney's game.
 - **The race.** `observed h X ω n = h ++ [X 0 ω, …, X (n − 1) ω]` is the word seen after `n`
   draws. For patterns `A : ι → List α`, `raceTime A h X ω : ℕ∞` is the least `n ≥ 1` with some
   `A i <:+ observed h X ω n`, and `⊤` if there is none; a pattern that is a suffix of the history
-  does not end the race at time `0`. `FirstWins A h X i` is the event that `A i` is a suffix after
-  some `n ≥ 1` draws and no pattern is a suffix after any `m` draws with `1 ≤ m < n`; its
-  probability is `q_i`. The mean race length is `(∫⁻ ω, raceTime A h X ω ∂P).toReal`, finite by
-  2.2 under the standing hypotheses.
+  does not end the race at time `0`. For an empty index type no pattern can occur and the race
+  never ends, so from Layer 3 on the family is finite and nonempty. `FirstWins A h X i` is the
+  event that `A i` is a suffix after some `n ≥ 1` draws and no pattern is a suffix after any `m`
+  draws with `1 ≤ m < n`; its probability is `q_i`. The mean race length is
+  `(∫⁻ ω, raceTime A h X ω ∂P).toReal`, finite by 2.2 under the standing hypotheses.
 - **Two patterns.** For two patterns the family is `![A, B] : Fin 2 → List α`; index `0` is `A`
   and index `1` is `B`. We write `AA = c(A, A)`, `AB = c(A, B)`, `BA = c(B, A)`, `BB = c(B, B)`,
   `hA = c(h, A)`, `hB = c(h, B)` and `D = AA + BB − AB − BA`.
@@ -113,11 +114,11 @@ notes of Li's theorem, Lemma 2.4, steps 2–3, written without the martingale la
 `L = |A j|`, `a_k` for the `k`-th letter of `A j` and `π_k = chainPayoff μ ((A j).take k)`, so that
 `π_0 = 1` and `π_k μ.real {a_k} = π_{k−1}` for `1 ≤ k ≤ L`. The functions involved depend on
 finitely many draws and are bounded (`0 ≤ c(w, A j) ≤ π_1 + … + π_L` for every `w`), so every
-expectation below is finite. They are measurable because `ι` is countable: `{τ > m}` is a
-countable intersection of countable unions of events `{A i <:+ o(m')}`, each fixed by finitely
-many events `{X k = a}`. For an uncountable family the event that some pattern ends the race at
-draw `1` can be non-measurable (one-letter patterns indexed by a non-measurable set of letters),
-and Lean's integral of a non-measurable function is `0`.
+expectation below is finite. They are measurable because `ι` is countable: `{τ > m}` is the
+intersection, over the draw times `1 ≤ m' ≤ m` and the indices `i`, of the complements of the
+events `{A i <:+ o(m')}`, and each of these events is fixed by finitely many events `{X k = a}`.
+For an uncountable family the event that some pattern ends the race at draw `1` can be
+non-measurable (one-letter patterns indexed by a non-measurable set of letters).
 
 1. *Telescoping.* `{τ > m}` is the event that no pattern is a suffix of `o(m')` for `1 ≤ m' ≤ m`,
    a function of `X 0, …, X (m − 1)`. Since `o(min(τ, m + 1))` and `o(min(τ, m))` differ only on
@@ -193,7 +194,7 @@ events `E_r` use disjoint blocks of draws, so they are independent, and each has
 
 ### Dependencies
 
-Layer 1 (the definitions); Mathlib's independence and product measures.
+§§2.1–2.2 use the definitions of the Conventions and Mathlib's independence and integration.
 
 ## Layer 3: Li's linear system
 
@@ -416,7 +417,7 @@ Lean: `penney_nontransitive`. (Proved here.) `B = conwayReply A` has length `m` 
 
 ### Dependencies
 
-Layers 1 and 4.
+§5.1 uses the definitions of the Conventions only. §5.2 uses §4.2. §5.3 uses §4.2 and §5.1.
 
 ## Scope and ownership
 
