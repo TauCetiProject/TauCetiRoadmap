@@ -943,10 +943,71 @@ the exact identity C(1−B)=A in ℤ⟦X⟧. For this unit quotient, the recurre
 has only previously established coefficients and nonnegative summands.
 Its initial coefficient is c0=a0. Induction gives natural coefficients at
 every degree. Consume the native formal unit identity and coefficient product
-rule; equality to an actual normally convergent function is §4.2's input.
+rule; §4.2 requires equality to the same actual function. The following
+complete-quotient specialization supplies one sufficient analytic route.
 Strict positivity still needs a witness of a positive summand: for example
 c0>0 and b1>0 force c_n>0 at every n by induction. When A=0 all quotient coefficients are 0, so no unconditional strict-positivity
 assertion is valid.
+
+#### Complete positive-quotient realization and a certified radius
+
+For the SAME A,B,C of part 2, fix 0<ρ<1 and require summability of
+`a_n ρ^n` and `b_n ρ^n`. Define their complete sums Aρ,Bρ only under
+these premises, and require Bρ<1. Then the natural coefficient witnesses
+of C satisfy
+
+`Summable (c_n ρ^n)` and `Hρ=sum_n c_n ρ^n=Aρ/(1−Bρ)`.
+
+Indeed B(0)=0 makes `coeff_n(A B^k)=0` for k>n, so the finite geometric
+identity gives `c_n=sum_(k<=n) coeff_n(A B^k)`. Each fixed k has complete
+sum Aρ Bρ^k by finite Cauchy products. Rearrange the nonnegative double
+sum only with the existing nonnegative-sum theorem, and prove finiteness
+using Bρ<1 before converting to real summability. This is a whole-series
+bound; a termwise estimate or a totalized divergent tsum is insufficient.
+
+For every |q|≤ρ, norm domination supplies the complete sums A(q),B(q),
+H(q), with `|B(q)|≤Bρ<1`. Complete Cauchy multiplication transports the
+formal identity to `H(q)(1−B(q))=A(q)`, hence
+
+`H(q)=A(q)/(1−B(q))`.
+
+For 0≤r<ρ, every |q|≤r has the uniform inclusive-degree-N tail bound
+
+`|H(q)−sum_(n<=N)c_n q^n|≤Hρ (r/ρ)^(N+1)`.
+
+Absolute convergence also holds at |q|=ρ; no geometric rate there follows
+without a larger qualifying radius. The tail bound uses the complete
+nonnegative norm sum and introduces no extra geometric denominator.
+
+To apply this to the existing component F and fixed α, independently
+supply the EXACT actual identity
+`exp(−2πiατ)F(τ)=A(q(τ))/(1−B(q(τ)))`, with the same complete sums
+A,B and q(τ)=exp(2πiτ) on the stated cusp domain. The theorem then gives
+the C-side complete HasSum to that same gauged F; restore α by scalar
+multiplication. If §4.2 requires every radius r<R, supply a qualifying
+ρ with r<ρ<R for every r<R, or one qualifying ρ≥R. One isolated ρ<R
+proves no larger-domain statement. The other complete expansion, signed
+principal-part/exponent transport, ambient modular membership, reconstruction
+and input coverage remain independent obligations. A restricted cusp domain
+needs its explicit restriction or identity-theorem comparison.
+
+**Controls and effective witnesses.** At q=0, H(0)=A(0); B=0 gives H=A.
+A=0 gives the zero series and no strict positivity. With A=1,B=2X the
+formal natural coefficients are 2^n, but the series diverges at ρ=1/2
+and ρ=3/4: Bρ<1 does not follow from formal nonnegativity. The positive
+radius requirement excludes a vacuous q=0-only convergence claim.
+Proved whole-sum bounds Aρ≤Ā and Bρ≤b̄<1 give
+`Hρ≤Ā/(1−b̄)`; rational witnesses and radii give exact rational tail
+bounds. Finite-polynomial A,B are an effective specialization, not a
+restriction of the general theorem. A finite prefix cannot certify those
+whole-sum bounds. Integrality/nonnegativity still come from part 2.
+
+Consume native formal units, finite convolution, nonnegative double sums
+and norm domination. ClassicalArithmeticCompletion §2.31 retains generic
+analytic Taylor/quotient realization; this specialization supplies the
+positive-coefficient quantitative radius and complete norm sum. Section 4.2
+retains the actual carrier, expansion and coefficient-uniqueness suppliers.
+No generic evaluator or recurrence-inference algorithm is added.
 
 #### 3. General divisibility and resonant recurrences
 
