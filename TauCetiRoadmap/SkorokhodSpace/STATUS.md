@@ -1,29 +1,36 @@
-<!--tauceti-status:v1 {"roadmap":"SkorokhodSpace","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4","ts":"2026-12-06T04:36:03Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"finish 1.1 (Cadlag.ofFun, partition lemma, countable jumps); the J1 metric and Polishness (1.2); restrictions, Borel structure, shift/stop/concat (1.3–1.5)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"b71a17bdd3c2b932b1069efa63551c4064a1cad21c21d4f9088f6391012ded22","roadmap":"SkorokhodSpace","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4"}-->
+<!--tauceti-status:v1 {"roadmap":"SkorokhodSpace","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871","ts":"2026-12-06T19:17:05Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the J1 metric and Polishness (1.2); the unit interval and restrictions (1.3); the Borel structure (1.4); shift, stop and concat (1.5)","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"ba249b7c1c16c68de9e3677b7c142a9283390aa98b694a9f19e294eba0e450c5","roadmap":"SkorokhodSpace","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871"}-->
 # Status: SkorokhodSpace
 
-This file documents the status of the SkorokhodSpace roadmap up until `c84fe6f` (2026-12-06T04:36:03Z). There may have been subsequent updates.
+This file documents the status of the SkorokhodSpace roadmap up until `c1b405a` (2026-12-06T19:17:05Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Only the first definitions exist so far. The type of càdlàg paths on `[0,∞)` and their jump sizes are defined, which covers part of item 1.1. The J1 topology, the Borel structure, all of the weak-convergence and tightness theory, the continuity of functionals and every functional limit theorem are still to come.
+**At a glance.** Item 1.1 is done. The carrier `D([0,∞);E)` of càdlàg paths exists, with its jump sizes, the junk-value constructor and the structural lemmas about partitions, jumps and compactness. Nothing else has begun: there is no J1 topology, no Borel structure, no weak-convergence or tightness theory, no continuity of functionals and no functional limit theorem.
+
+### Named results
+
+- **Billingsley's partition lemma** — for every `ε > 0` and horizon `T`, a càdlàg path has a finite partition of `[0,T]` on whose half-open cells any two of its values are less than `ε` apart ([`IsCadlag.exists_partition_dist_lt`](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Jumps.html#IsCadlag.exists_partition_dist_lt)).
+- **Countability of jump times** — a càdlàg path jumps at only countably many times ([`Cadlag.countable_setOf_jumpSize_pos`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag.countable_setOf_jumpSize_pos)). Before any time `T` only finitely many of these jumps exceed a given `ε`, and the values on `[0,T]` have compact closure ([`Cadlag.finite_setOf_jumpSize_gt`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag.finite_setOf_jumpSize_gt)). This is the input that the J1 metric's separation axiom needs.
+- **Bolzano–Weierstrass for càdlàg functions** — along any sequence of times in a compact set, the values have a subsequence converging to a value or to a left limit at some time in the set ([`IsCadlag.tendsto_subseq`](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Jumps.html#IsCadlag.tendsto_subseq)). It follows that the image of a compact set [has compact closure](https://taucetiproject.org/docs/TauCeti/Topology/Order/Cadlag/Jumps.html#IsCadlag.isCompact_closure_image), made up of values and left limits.
 
 ### Notable definitions and infrastructure
 
-- **Càdlàg paths** — [`Cadlag`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag) bundles a map `ℝ≥0 → E` with Mathlib's `IsCadlag`. It is the carrier of `D([0,∞);E)`, and every later layer is stated on it.
-- **Jump size** — [`Cadlag.jumpSize`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag.jumpSize) measures the distance from `x(t-)` to `x(t)`. It [vanishes exactly at continuity points](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag.jumpSize_eq_zero_iff) and always vanishes at time `0`, which is the language that the countability of jump times (1.1) and the largest-jump functional (3.1) will use.
+- **Càdlàg paths** — [`Cadlag`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag) bundles a map `ℝ≥0 → E` with Mathlib's `IsCadlag`. It is the carrier on which every later layer is stated.
+- **Jump size** — [`Cadlag.jumpSize`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag.jumpSize) is the distance from `x(t-)` to `x(t)`. It vanishes exactly at continuity points and always at time `0`. The jump-counting results are stated with it, and the largest-jump functional of 3.1 will use it too.
+- **The junk-value constructor** — [`Cadlag.ofFun`](https://taucetiproject.org/docs/TauCeti/Probability/Process/SkorokhodSpace/Basic.html#TauCeti.Cadlag.ofFun) keeps a càdlàg function and sends any other function to the constant path at its value at `0`. This lets restriction, shift, stopping, concatenation, composition and step paths all be defined as total maps.
 
 ### Roadmap coverage
 
-Layer 1 is partial. Within item 1.1, `Cadlag`, `Cadlag.const` and `Cadlag.jumpSize` are defined, but `Cadlag.ofFun` and the three structural results (compact closure of the range on `[0,T]`, the partition lemma, and finiteness and countability of jumps) are missing. Items 1.2 to 1.5 are untouched. Layers 2, 3 and 4 are untouched, including the Polish structure, Aldous's criterion, Donsker's theorem in `D`, Skorokhod's theorem and the functional martingale central limit theorem.
+Layer 1 is partial. Item 1.1 is done, and the general `IsCadlag` lemmas behind it apply beyond the bundled type. Items 1.2 (the J1 metric on `[0,∞)` and Polishness), 1.3 (the unit interval and restrictions), 1.4 (evaluations and the Borel σ-algebra) and 1.5 (shift, stopping and concatenation) are untouched. Layers 2, 3 and 4 are untouched. That includes the mapping and representation theorems, the modulus `w'`, compactness, tightness, Aldous's criterion, the continuity of the path functionals, Donsker's theorem in `D`, Skorokhod's theorem and the functional martingale central limit theorem.
 
 ## The frontier
 
-- **Finishing item 1.1** — this needs the junk-value constructor `Cadlag.ofFun`, Billingsley's partition lemma (oscillation below `ε` on the cells of a finite partition of `[0,T]`), its corollaries `Cadlag.finite_setOf_jumpSize_gt` and `Cadlag.countable_setOf_jumpSize_pos`, and the compactness of the closure of `x([0,T])`. All of these follow from what is already defined.
-- **The J1 metric on `[0,∞)` (1.2)** — this needs the log-slope, Ethier and Kurtz's `j1EDist` and the proof that it is a metric, which uses the countability of jumps from 1.1. After that come the time-change characterisation of convergence, completeness, separability and Polishness.
-- **The mapping theorem and Skorokhod's representation (2.1, 2.2)** — these are stated for general (pseudo-)metric spaces and do not depend on the path space, so they can be built in parallel with Layer 1.
-- **The unit interval and restrictions (1.3)** — this needs Billingsley's metric on `D([0,1];E)` and the rescaled restriction and extension maps. It depends on OptimalTransport §8.5 for the carrier `D([0,1];E)` and its Polish structure.
-- **Borel structure and path operations (1.4, 1.5)** — this needs the evaluations generating the Borel σ-algebra, and uniqueness of laws from finite-dimensional laws. These come before any tightness or limit theorem. The README's prior-formalization table points to closely matching real-valued or `[0,T]` versions in an external library.
+- **The J1 metric on `[0,∞)` (1.2)** — this needs the log-slope `Cadlag.logSlope`, Ethier and Kurtz's `Cadlag.j1EDist` and the proof that it is a metric. Separation uses the countability of jumps, which is now available. Metrizability, separability, the time-change characterisation of convergence, completeness, Polishness and the closed embedding of continuous paths follow.
+- **The mapping theorem and Skorokhod's representation (2.1, 2.2)** — these are stated for general (pseudo-)metric and Polish spaces and do not involve the path space, so they can be built alongside Layer 1.
+- **Evaluations and the Borel σ-algebra (1.4)** — this needs continuity of evaluation at continuity points, generation of the Borel σ-algebra by evaluations at a dense set of times, and uniqueness of laws from finite-dimensional laws. It waits on 1.2 and 1.3.
+- **The unit interval and restrictions (1.3)** — this needs Billingsley's metric on `D([0,1];E)` and the rescaled restriction and extension maps. It depends on 1.2 and on OptimalTransport §8.5 for the carrier `D([0,1];E)` and its Polish structure.
+- **The modulus `w'` (2.3)** — that `w'(x, δ, T) → 0` follows from the finiteness of large jumps in 1.1. Its semicontinuity and Borel measurability wait on 1.2 and 1.4.

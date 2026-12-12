@@ -9,7 +9,7 @@ import TauCeti.Analysis.Contour.ModelSector.Winding
 import TauCeti.Analysis.Contour.Residue.Basic
 import TauCeti.Analysis.Contour.Residue.Theorem
 import TauCeti.Analysis.Contour.Winding.Number.Basic
-import TauCeti.Analysis.Contour.Winding.Number.Circle
+import TauCeti.Analysis.Contour.Winding.Number.Circle.Basic
 
 /-!
 # Contour integration and the HW generalized residue theorem: target signatures
@@ -102,9 +102,9 @@ index for `z₀ ∉ image γ`, and in general **non-integer** for `z₀` on the 
 noncomputable def windingNumber (γ : ℝ → ℂ) (a b : ℝ) (z₀ : ℂ) : ℂ :=
   TauCeti.Contour.windingNumber γ a b z₀
 
-/-- **Residue** at an isolated singularity: the order-`(−1)` Laurent coefficient of `f` at `z₀`
-(for a simple pole, `lim_{z→z₀}(z − z₀)·f z`), against the `meromorphicOrderAt` / principal-part
-API rather than a parallel order-of-vanishing notion. -/
+/-- **Residue** at an isolated singularity: the order-`(−1)` Laurent coefficient, computed
+by the limit of circle Laurent coefficients. At a simple pole it equals
+`lim_{z→z₀}(z − z₀)·f z`. -/
 noncomputable def residue (f : ℂ → ℂ) (z₀ : ℂ) : ℂ := TauCeti.Contour.residue f z₀
 
 /-- **Cauchy principal value** of a contour integral, existence-and-value form (HW): `HasCauchyPV γ
@@ -245,7 +245,7 @@ theorem argumentPrinciple {f : ℂ → ℂ} {c : ℂ} {R : ℝ} (hR : 0 < R) (S 
     (hsupp : ∀ z ∈ Metric.closedBall c R, meromorphicOrderAt f z ≠ 0 → z ∈ S)
     (hord : ∀ z ∈ S, meromorphicOrderAt f z = (ord z : WithTop ℤ)) :
     circleIntegral (logDeriv f) c R = 2 * (Real.pi : ℂ) * Complex.I * (∑ z ∈ S, (ord z : ℂ)) :=
-  TauCeti.Contour.argumentPrinciple hR S ord hf hS hsupp hord
+  TauCeti.Contour.argumentPrinciple hR.le S ord hf hS hsupp hord
 
 /-- **Classical residue theorem (circle case)** — Layer 2, the case provable from Mathlib's disc
 Cauchy theory: a circle bounding a disc with the poles strictly inside (integer winding number `1`
@@ -273,7 +273,7 @@ theorem homologyCauchyTheorem {f : ℂ → ℂ} {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (hf : DifferentiableOn ℂ f Ω)
     (hnull : IsNullHomologous γ a b Ω) :
     ∫ t in a..b, deriv γ t • f (γ t) = 0 :=
-  TauCeti.Contour.homologyCauchyTheorem hΩ γ a b hγ_pc1 hγ hclosed hf hnull
+  TauCeti.Contour.homologyCauchyTheorem hΩ γ a b (TauCeti.isPiecewiseC1On_iff.mpr hγ_pc1).absolutelyContinuousOnInterval hγ hclosed hf hnull
 
 /-! ## Layer 4: the Hungerbühler–Wasem generalized residue theorem (HW Thm 3.3) -/
 
@@ -306,8 +306,8 @@ theorem hungerbuhlerWasem_residueTheorem {f : ℂ → ℂ} {U : Set ℂ} (hU : I
     (hA : ConditionAprime γ a b f S) (hB : ConditionB γ a b f) :
     HasCauchyPV γ a b f
       (2 * (Real.pi : ℂ) * Complex.I * (∑ s ∈ S, windingNumber γ a b s * residue f s)) :=
-  TauCeti.Contour.hungerbuhlerWasem_residueTheorem hU S γ a b hγ_imm hSU hclosed hγa hγU hf
-    hmero hnull hA hB
+  TauCeti.Contour.hungerbuhlerWasem_residueTheorem hU S γ a b hγ_imm hclosed hγa hγU hf
+    (fun s hs _ ↦ hmero s hs) hnull hA hB
 
 /-- **Half-residue: the winding-`½` on-cycle case of HW Thm 3.3** — the acceptance gate and the
 bridge to the valence formula's `i`, `ρ`. Stated as the genuine `S = {s}` specialisation of
@@ -327,7 +327,7 @@ theorem hasCauchyPV_half_residue {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hA : ConditionAprime γ a b f {s}) (hB : ConditionB γ a b f)
     (hwind : windingNumber γ a b s = 1 / 2) :
     HasCauchyPV γ a b f ((Real.pi : ℂ) * Complex.I * residue f s) :=
-  TauCeti.Contour.hasCauchyPV_half_residue hU γ a b s hγ_imm hsU hclosed hγa hγU
-    hf hmero hnull hA hB hwind
+  TauCeti.Contour.hasCauchyPV_half_residue hU γ a b s hγ_imm hclosed hγa hγU
+    hf (fun _ ↦ hmero) hnull hA hB hwind
 
 end TauCetiRoadmap.ContourIntegration
