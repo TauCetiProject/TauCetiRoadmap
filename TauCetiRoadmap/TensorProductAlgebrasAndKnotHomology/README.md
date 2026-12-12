@@ -37,8 +37,9 @@ The headline theorems are these.
 - *Comparisons.* For `𝔤 = sl₂` and the label `ω` the homology is Khovanov homology up to regrading;
   for `sl_n` and fundamental labels it is the colored `gl(n)` foam homology; small tensor product
   algebras for `sl₂` are Morita equivalent to Koszul duals of arc algebras; for symmetric Cartan
-  matrices in characteristic `0`, indecomposable projectives give Lusztig's canonical basis and
-  simples the dual canonical basis.
+  matrices in characteristic `0`, with the parameters fixed in Layer 10 (any parameters in finite
+  simply-laced type), indecomposable projectives give the canonical basis and simples the dual
+  canonical basis, which are Lusztig's when `𝔤` is finite-dimensional or `ℓ = 1`.
 
 The KLRAlgebras roadmap supplies the KLR relations, the cyclotomic quotients `R^Λ` and the
 categorification `K₀(R^Λ) ≅ V_𝒜(Λ)`, which are the case `ℓ = 1`. The TwoKacMoodyAlgebras roadmap
