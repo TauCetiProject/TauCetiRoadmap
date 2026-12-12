@@ -440,7 +440,7 @@ theorem eq_singleLayerPotential_sub_doubleLayerPotential (hΩ : IsC2Domain Ω)
         doubleLayerPotential (boundaryMeasure Ω) (outerUnitNormal Ω) u x = 0 := by
   sorry
 
-/-- **Uniform jump of the double layer** (README 2.5; Kress, Chapter 6), with the continuous
+/-- **Uniform jump of the double layer** (README 2.5; Kress, Theorem 6.18), with the continuous
 extensions of its restrictions to both closed sides. -/
 theorem tendstoUniformly_doubleLayerPotential (hΩ : IsC2Domain Ω) (hb : Bornology.IsBounded Ω)
     (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2) [CompactSpace (frontier Ω)]
@@ -461,8 +461,8 @@ theorem tendstoUniformly_doubleLayerPotential (hΩ : IsC2Domain Ω) (hb : Bornol
           (closure Ω)ᶜ := by
   sorry
 
-/-- **Uniform jump of the normal derivative of the single layer** (README 2.5; Kress, Chapter 6).
--/
+/-- **Uniform jump of the normal derivative of the single layer** (README 2.5; Kress,
+Theorem 6.19). -/
 theorem tendstoUniformly_normalDerivative_singleLayerPotential (hΩ : IsC2Domain Ω)
     (hb : Bornology.IsBounded Ω) (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2)
     [CompactSpace (frontier Ω)] (φ : C(frontier Ω, ℝ)) :
@@ -479,7 +479,7 @@ theorem tendstoUniformly_normalDerivative_singleLayerPotential (hΩ : IsC2Domain
   sorry
 
 /-- **The normal derivative of the double layer has no jump**, uniformly (README 2.5; Kress,
-Chapter 6). -/
+Theorem 6.20). -/
 theorem tendstoUniformly_normalDerivative_doubleLayerPotential_sub (hΩ : IsC2Domain Ω)
     (hb : Bornology.IsBounded Ω) (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2)
     [CompactSpace (frontier Ω)] (φ : C(frontier Ω, ℝ)) :
@@ -512,9 +512,9 @@ theorem isC1Holder_singleLayerPotential (hΩ : IsC2Domain Ω) (hb : Bornology.Is
     IsC1HolderOn (frontier Ω) α (singleLayerPotential (boundaryMeasure Ω) (extendBoundary φ)) := by
   sorry
 
-/-- **The hypersingular operator `T`** (README 2.6; Colton–Kress, Chapter 2): for a `C^{1,α}`
+/-- **The hypersingular operator `T`** (README 2.6): for a `C^{1,α}`
 density the normal derivatives of `D φ` converge uniformly from both sides to one `α`-Hölder
-limit. -/
+limit. This `T` is minus the hypersingular operator of README 4.2 and 5.1. -/
 theorem tendstoUniformly_normalDerivative_doubleLayerPotential_of_isC1HolderOn (hΩ : IsC2Domain Ω)
     (hb : Bornology.IsBounded Ω) (hdim : finrank ℝ E = 1 ∨ finrank ℝ E = 2)
     [CompactSpace (frontier Ω)] {α : ℝ≥0} (hα : 0 < α) (hα1 : α < 1) {φ : Ambient E → ℝ}

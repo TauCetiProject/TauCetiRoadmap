@@ -23,9 +23,9 @@ Conventions (README, Conventions).
   Conventions and §§2.1, 2.2, 2.6, 4.1.
   `extendBoundary` is BIE's definition with any codomain in place of `ℝ`. `IsKernelOperator` is a
   copy of SecondKindIntegralEquations §1.2.
-- `besselY` and `hankelH1` are copies of SpecialFunctionsBessel's definitions (§1.1); Tau Ceti
-  realises `H⁽¹⁾_ν` as `Complex.hankelH1` from revision `a233799e56c` on. Mathlib's
-  `Complex.besselJ` is `J_ν`.
+- `besselY` and `hankelH1` are copies of SpecialFunctionsBessel's definitions (§1.1); `besselY`
+  is the pinned Tau Ceti's `Complex.besselY`, and `H⁽¹⁾_ν` is not at the pinned revision.
+  Mathlib's `Complex.besselJ` is `J_ν`.
 - A Helmholtz solution on an open set `U` is a `C²` function `u : Ambient E → ℂ` with
   `Δu + k²u = 0` on `U` (`IsHelmholtzOn`). Test functions are real and smooth with compact
   support.
@@ -44,7 +44,7 @@ Stated in the README only, because their carriers are not defined here:
 - 6.1: `sum_mul_norm_sq_component_le` (it needs the projections onto the spaces `H_l`);
 - 7.2: `W^{2,p}_loc` regularity of the volume potential and the bijectivity of `I + k² V(m ·)` on
   `L²(B_ρ)`;
-- 9.1: `isHcurl_iff_memHLambda`, `isHdiv_iff_memHLambda`, `isHcurl0_iff_memHLambda0` (they need
+- 9.1: `isHcurl_iff_memHLambda`, `isHcurl0_iff_memHLambda0` (they need
   SobolevDifferentialForms' spaces `HΛᵏ`);
 - 9.3: `hasSum_vectorSphericalHarmonic` and the formula `M_n^m = −√(n(n + 1)) h⁽¹⁾_n V_n^m` (they
   need the spherical harmonics `Y_n^m` of SpecialFunctionsLegendre);
@@ -75,7 +75,8 @@ namespace TauCetiRoadmap.TimeHarmonicScattering
 abbrev Ambient (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] := WithLp 2 (ℝ × E)
 
 open scoped Classical in
-/-- Copy of SpecialFunctionsBessel §1.1: `Y_ν` (DLMF 10.2.3, 10.2.4). -/
+/-- Copy of SpecialFunctionsBessel §1.1: `Y_ν` (DLMF 10.2.3, 10.2.4), the pinned Tau Ceti's
+`Complex.besselY` (`TauCeti/Analysis/SpecialFunctions/Bessel/Y.lean`). -/
 def besselY (ν z : ℂ) : ℂ :=
   if ∃ n : ℤ, (n : ℂ) = ν then
     (deriv (fun μ => Complex.besselJ μ z) ν +
@@ -1381,7 +1382,10 @@ def HasWeakCurl0 (Ω : Set (Ambient E)) (F G : Ambient E → Fin 3 → ℂ) : Pr
     ∫ x in Ω, dot (F x) (curl b φ x) = ∫ x in Ω, dot (G x) (φ x)
 
 /-- `g` is the weak divergence of `F` on `Ω`: `∫_Ω F·∇φ = −∫_Ω g φ` for every smooth `φ` with
-compact support in `Ω` (README 9.1). -/
+compact support in `Ω` (README 9.1). For open `Ω` and locally integrable `F` and `g` it says that
+the real fields `x ↦ Σ i, (F x i).re • b i` and `x ↦ Σ i, (F x i).im • b i` have the weak
+divergences `x ↦ (g x).re` and `x ↦ (g x).im` of IncompressibleFluids §1.1, Tau Ceti's
+`TauCeti.HasWeakDivergenceOn volume`. -/
 def HasWeakDiv (Ω : Set (Ambient E)) (F : Ambient E → Fin 3 → ℂ) (g : Ambient E → ℂ) : Prop :=
   ∀ φ : Ambient E → ℂ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) φ → HasCompactSupport φ →
     tsupport φ ⊆ Ω →
@@ -1403,7 +1407,8 @@ def IsHcurl0 (Ω : Set (Ambient E)) (F : Ambient E → Fin 3 → ℂ) : Prop :=
   MemLp F 2 (volume.restrict Ω) ∧
     ∃ G, MemLp G 2 (volume.restrict Ω) ∧ HasWeakCurl0 b Ω F G
 
-/-- **`H(div, Ω)`** (README 9.1). -/
+/-- **`H(div, Ω)`** of MixedAndNonconformingFiniteElements §6.1, in the coordinates of `b`
+(README 9.1). -/
 def IsHdiv (Ω : Set (Ambient E)) (F : Ambient E → Fin 3 → ℂ) : Prop :=
   MemLp F 2 (volume.restrict Ω) ∧
     ∃ g, MemLp g 2 (volume.restrict Ω) ∧ HasWeakDiv b Ω F g
@@ -1802,5 +1807,6 @@ end Maxwell
 #check @IsCompactOperator.hasEigenvalue_or_mem_resolventSet
 #check @ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot
 #check @ContinuousLinearMap.finite_dimensional_eigenspace
+#check @IsCoercive.continuousLinearEquivOfBilin
 
 end TauCetiRoadmap.TimeHarmonicScattering

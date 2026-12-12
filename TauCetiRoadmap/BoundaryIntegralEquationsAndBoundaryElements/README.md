@@ -30,8 +30,8 @@ whose Céa lemma gives the single-layer Galerkin bound; and
 theorem on Lipschitz domains give Green's formula for the conormal derivative. The roadmap is a
 multi-source synthesis of Sauter–Schwab, Kress, Colton–Kress and Ern–Guermond (see
 [References](#references)). Headlines that restate a source result cite a theorem, definition,
-section or equation number with its printed page, except 2.5 and 2.6, which cite chapters;
-corollaries and adaptations carry a proof route.
+section or equation number with its printed page; corollaries and adaptations, among them every
+item of 2.5 and 2.6, carry a proof route.
 
 `Suggested.lean` states, against the pinned Mathlib and Tau Ceti, the headlines below that carry a
 Lean name, each with every conclusion the README attaches to it, and the definitions those
@@ -362,12 +362,13 @@ and a limit along the normal is uniform when it is uniform in the boundary point
   limits of 2.4 along the normal are uniform. The restriction of the double-layer potential to Ω
   extends continuously to the closure of Ω, and its restriction to the complement of the closure
   extends continuously to the closure of that complement. Proof route: Kress's proofs of the three
-  relations (Chapter 6) bound the error at x ± hν(x) by the constants of the normal estimates of
-  2.1, the modulus of continuity of the density and the surface estimate, all uniform on the
-  boundary. Every point of Ω near the boundary is y − hν(y) for a unique nearest boundary point y,
-  so the uniform limits along the normals and the continuity of K φ give the extensions.
+  relations (Theorems 6.18–6.20, pp. 89–91) bound the error at x ± hν(x) by the constants of the
+  normal estimates of 2.1, the modulus of continuity of the density and the surface estimate, all
+  uniform on the boundary. Every point of Ω near the boundary is y − hν(y) for a unique nearest
+  boundary point y, so the uniform limits along the normals and the continuity of K φ give the
+  extensions.
 
-*Needs:* 2.1, 2.2, 2.3, 2.4; GeometricMeasureTheory §6.2.
+*Needs:* 2.1, 2.2, 2.3, 2.4 (the surface estimate needs 2.1 alone); GeometricMeasureTheory §6.2.
 
 **Checks.**
 
@@ -385,25 +386,47 @@ and a limit along the normal is uniform when it is uniform in the boundary point
 ### 2.6 Hölder continuity, the hypersingular operator and Calderón's identity
 
 A function on the boundary is α-Hölder if it is α-Hölder for the distance of the ambient space,
-and of class C^{1,α} (`IsC1HolderOn`) if it is the restriction of a continuously differentiable
+and of class `C^{1,α}` (`IsC1HolderOn`) if it is the restriction of a continuously differentiable
 function on the ambient space whose derivative is α-Hölder on the boundary. Fix 0 < α < 1.
 
 - **The single layer** (`exists_holderWith_singleLayerPotential`,
   `isC1Holder_singleLayerPotential`): for a continuous density the single-layer potential on the
-  boundary is α-Hölder; for an α-Hölder density it is of class C^{1,α}. Colton–Kress, Chapter 2,
+  boundary is α-Hölder; for an α-Hölder density it is of class `C^{1,α}`. Colton–Kress, Chapter 2,
   and Kress, Chapter 7. Proof route: split the boundary integral at x and x′ into the points
   within distance 2|x − x′| of x, bounded by the surface estimate of 2.5, and the rest, bounded by
   the mean value theorem for the kernel. For the derivative, write the gradient of the kernel
-  against φ(y) − φ(x) plus φ(x) times the gradient of S 1 along the boundary, which is α-Hölder
-  (Colton–Kress, Chapter 2), and apply the same splitting to the weakly singular kernel that
-  results.
+  against φ(y) − φ(x) plus φ(x) times the gradient of S 1 along the boundary, and apply the same
+  splitting to the weakly singular kernel that results. In the far part this leaves
+  (φ(x′) − φ(x)) times the integral of ∇_xΦ(x′, y) over |x − y| ≥ 2|x − x′|, which is bounded
+  uniformly: in a chart at x′ its tangential part is c_d|t|^(−d−1)t plus O(|t|^(1−d)), whose odd
+  part cancels over annuli as in the Hölder bound for T below, and its normal part is
+  O(|t|^(1−d)) by the normal estimates of 2.1.
+  - K and K′ map continuous densities to α-Hölder functions by the same splitting. For boundary
+    points with |x − y| ≥ 2|x − x′| their kernels change by at most C|x − x′||x − y|^(−d),
+    because the numerators ⟨ν(y), x − y⟩ and ⟨ν(x), x − y⟩ are O(|x − y|²) and change by
+    O(|x − x′||x − y|) when x moves to x′, by the normal estimates of 2.1.
+    Summed over dyadic shells, the far part is at most C|x − x′|(1 + |log|x − x′||), which is at
+    most C|x − x′|^α.
+  - The gradient of S 1 along the boundary is α-Hölder. The tangential derivatives
+    `M_jk = ν_j ∂_k − ν_k ∂_j` have integral 0 over the boundary. For f of class C² near the
+    boundary, times a cut-off equal to 1 near it, this is the divergence theorem of
+    GeometricMeasureTheory §6.2 for the divergence-free field `∂_k f e_j − ∂_j f e_k`; for f of
+    class C¹ near the boundary it follows by approximation. Off the boundary
+    `∂_k S 1(x) = −∫ ∂_(y_k) Φ(x, y) dσ(y)`. Write `∂_(y_k) = Σ_j ν_j M_jk + ν_k ∂_ν(y)` and move
+    `M_jk` onto `ν_j`: `∂_k S 1 = S ψ_k − D ν_k` with the continuous densities
+    `ψ_k = Σ_j M_jk ν_j`. S ψ_k is continuous (2.2), D ν_k has uniform limits along the normals
+    (2.5), and the limits from the two sides differ by ν(x) (2.4). As for the extensions in 2.5,
+    these limits give the derivatives along curves in the boundary, so the gradient of S 1 along
+    the boundary is the tangential part of S ψ − K ν. It is α-Hölder by the first half of this
+    item and the bound for K.
 - **The hypersingular operator**
   (`tendstoUniformly_normalDerivative_doubleLayerPotential_of_isC1HolderOn`): for a density φ of
-  class C^{1,α}, ⟨ν(x), ∇Dφ(x ∓ hν(x))⟩ converges uniformly from both sides to one limit T φ(x),
-  and T φ is α-Hölder. Proof route: at a boundary point x write
-  φ(y) = φ(x) + ℓ(y) + ρ(y), where ℓ(y) = ⟨∇Φ̃(x), y − x⟩ for a C^{1,α} extension Φ̃ of φ, so that
-  |ρ(y)| ≤ C|y − x|^(1+α) uniformly in x. For |x − y| < δ integrate ∇Φ̃ − ∇Φ̃(x) along a C¹
-  curve in the boundary from x to y of length at most L|x − y|, which the charts of 2.1 provide;
+  class `C^{1,α}`, ⟨ν(x), ∇Dφ(x ∓ hν(x))⟩ converges uniformly from both sides to one limit T φ(x),
+  and T φ is α-Hölder. This T is minus the hypersingular operator of 4.2 and 5.1. Proof route: at a
+  boundary point x write φ(y) = φ(x) + ℓ(y) + ρ(y), where ℓ(y) = ⟨∇Φ̃(x), y − x⟩ for a `C^{1,α}`
+  extension Φ̃ of φ, so that |ρ(y)| ≤ C|y − x|^(1+α) uniformly in x. For |x − y| < δ integrate
+  ∇Φ̃ − ∇Φ̃(x) along a C¹ curve in the boundary from x to y of length at most L|x − y|, which the
+  charts of 2.1 provide;
   for |x − y| ≥ δ, ρ is bounded, so |ρ(y)| ≤ C ≤ Cδ^(−1−α)|x − y|^(1+α).
   - The constant: D 1 is Gauss's integral of 2.4, locally constant off the boundary.
   - The linear part: ℓ is harmonic on the whole space, so 2.5 gives D ℓ = S(∂_ν ℓ) − ℓ in Ω and
@@ -417,15 +440,29 @@ function on the ambient space whose derivative is α-Hölder on the boundary. Fi
     small distance of x contribute uniformly little, and on the rest the integrand converges
     uniformly.
 
-  The Hölder bound on T φ is Colton–Kress, Chapter 2.
+  The Hölder bound. By the three parts, at each boundary point z,
+  T φ(z) = Σ_i ∂_iΦ̃(z)(K′ν_i(z) − ν_i(z)/2) + R(z), where R(z) is the integral of
+  H(z, y) = ⟨ν(z), ∇_z ∂_ν(y)Φ(z, y)⟩ against the remainder ρ_z at z. The sum is α-Hölder by the
+  bound for K′ in the first item. For R take boundary points x, x′ with r = |x − x′|. Over
+  |x − y| < 2r both integrands are O(|z − y|^(α − d)), and the surface estimate gives C r^α.
+  Over |x − y| ≥ 2r write H(x, y)ρ_x − H(x′, y)ρ_x′ as (H(x, y) − H(x′, y))ρ_x plus
+  H(x′, y)(ρ_x − ρ_x′).
+  - With ν extended as a C¹ field near the boundary, the mean value theorem gives
+    |H(x, y) − H(x′, y)| ≤ C r|x − y|^(−d−2). Summed over dyadic shells, the first term is at
+    most C r^α.
+  - ρ_x − ρ_x′ is the affine function c + ⟨w, y − x′⟩ with |c| ≤ C r^(1+α) and |w| ≤ C r^α.
+    Against |H(x′, y)| ≤ C|x′ − y|^(−d−1) the constant gives C r^α. In a chart at x′ with
+    tangential coordinate t, H(x′, y) is c_d|t|^(−d−1) plus O(|t|^(1−d)). Against ⟨w, y − x′⟩ the
+    odd part cancels over the annuli |t| > s and the rest is integrable, so the linear part gives
+    at most C|w|; replacing the region by such an annulus changes it by at most C|w|.
 - **Calderón's identity** (`normalDerivative_doubleLayerPotential_singleLayerPotential`): for an
-  α-Hölder density χ, T S χ = K′K′χ − χ/4, where S χ on the boundary is of class C^{1,α} by the
+  α-Hölder density χ, T S χ = K′K′χ − χ/4, where S χ on the boundary is of class `C^{1,α}` by the
   first item. Proof route: u = S χ is harmonic in Ω and continuous on its closure, and by 2.5 its
   normal derivative from inside converges uniformly to K′χ + χ/2. Green's representation (2.5)
   gives S χ = S(K′χ + χ/2) − D(S χ) in Ω. The normal derivative from inside, by 2.5's uniform jump
   of the single layer, gives K′χ + χ/2 = (K′ + 1/2)(K′χ + χ/2) − T S χ, which is the identity.
 
-*Needs:* 2.1, 2.2, 2.3, 2.4, 2.5.
+*Needs:* 2.1, 2.2, 2.3, 2.4, 2.5; GeometricMeasureTheory §6.2.
 
 **Checks.**
 
@@ -433,6 +470,8 @@ function on the ambient space whose derivative is α-Hölder on the boundary. Fi
   sphere, and by 2.5's formulas T Y_n = −n(n + 1) Y_n/(2n + 1). Then
   T S Y_n = −n(n + 1) Y_n/(2n + 1)², and K′K′Y_n − Y_n/4 = (1 − (2n + 1)²) Y_n/(4(2n + 1)²) is
   the same.
+- The gradient of S 1 on the unit sphere: ψ_k = −2ν_k, and S ψ_k − D ν_k is 0 inside and
+  −x_k/r³ outside, the gradient of S 1, which is 1 inside and 1/r outside.
 - The unit circle, cos nθ with n ≥ 1: S cos nθ = cos nθ/(2n), K′ cos nθ = 0 and
   T cos nθ = −(n/2) cos nθ, so both sides of Calderón's identity are −cos nθ/4.
 - Negative control: Hölder continuity of the derivative cannot be dropped. On the unit circle
@@ -757,7 +796,7 @@ and abstract Galerkin bounds are consumed.
 - §6.2: on a bounded Lipschitz domain almost every boundary point is in the reduced boundary, the
   outer normal in a chart is (−1, ∇γ)/√(1 + |∇γ|²) almost everywhere, and the divergence theorem
   holds for compactly supported continuously differentiable fields against the surface measure;
-  on a C¹ domain the normal is the continuous classical normal (1.4, 2.1, 2.5).
+  on a C¹ domain the normal is the continuous classical normal (1.4, 2.1, 2.5, 2.6).
 
 ### From SecondKindIntegralEquations
 

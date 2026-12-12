@@ -12,9 +12,9 @@ The roadmap builds the theory of these problems in every dimension `d ≥ 2` for
 `ℝ³` for electromagnetic waves. Its headline theorems are:
 
 - **Rellich's lemma.** A solution of the Helmholtz equation outside a ball whose mean square on
-  large spheres tends to zero vanishes. As a consequence, the exterior Dirichlet, Neumann and
-  impedance problems with the Sommerfeld radiation condition have at most one solution, and a
-  radiating solution is determined by its far-field pattern.
+  large spheres tends to zero vanishes. As a consequence, for an obstacle the exterior Dirichlet,
+  Neumann and impedance problems with the Sommerfeld radiation condition have at most one
+  solution, and a radiating solution is determined by its far-field pattern.
 - **Expansions at infinity.** Outside a ball, a radiating solution is a convergent series of
   outgoing spherical waves `|x|^(−ν) H⁽¹⁾_(l+ν)(k|x|) p_l(x/|x|)`, where `ν = (d − 2)/2` and the
   `p_l` are spherical harmonics. In `ℝ³` it is moreover a convergent series in powers of `1/|x|`
@@ -56,6 +56,8 @@ The roadmap builds on:
   and addition theorems, and spherical harmonics in every dimension;
 - SobolevDifferentialForms, for traces of differential forms and Picard's compactness theorem,
   read here through vector proxies;
+- IncompressibleFluids and MixedAndNonconformingFiniteElements, for the weak divergence and
+  `H(div)`;
 - PDE, for Lipschitz domains, traces, the maximum principle and elliptic regularity.
 
 Layers 1–3 are the Helmholtz equation in the whole space and outside a ball: fundamental
@@ -140,6 +142,7 @@ operator. Layers 9–11 do the same for Maxwell's equations in `ℝ³`.
   - `sphereSurfaceMeasure` for `σ` (not normalised, unlike SpecialFunctionsHigherSpheres'
     `sphereMeasure`), `farFieldConst` for `γ_d`, and `newtonKernel` for the kernel `Φ_N` of 1.1;
   - `besselY` and `hankelH1` for copies of SpecialFunctionsBessel's `Y_ν` and `H⁽¹⁾_ν`;
+    `besselY` is Tau Ceti's `Complex.besselY`;
   - `IsKernelOperator` for the copy of SecondKindIntegralEquations §1.2, and
     `IsOuterUnitNormalAt`, `surfaceMeasure`, `sphereConst`, `doubleLayerKernel`,
     `singleLayerPotential`, `doubleLayerPotential`, `adjointDoubleLayer` and `IsC1HolderOn` for
@@ -222,10 +225,10 @@ Route. Write `Φ_k(x) = f(|x|)` with `f(r) = c r^(−ν) H⁽¹⁾_ν(kr)` and `
 
 Route.
 
-- **Spheres.** Both sides are rotation-invariant finite measures on `S_R`. By the uniqueness of
-  the invariant probability measure of SpecialFunctionsHigherSpheres §1.2, transported by a linear
-  isometry, they are proportional. The masses agree: the divergence theorem with `F(x) = x` on
-  `B_R` gives `boundaryMeasure B_R (S_R) = d · vol(B_R) / R`, and `σ(S^(d−1)) = d vol(B_1)`.
+- **Spheres.** For `R = 1` this is Tau Ceti's
+  `TauCeti.toSphere_volume_eq_comap_euclideanHausdorffMeasure`: `σ` is the `(d − 1)`-dimensional
+  Euclidean Hausdorff measure of the unit sphere, the frontier of `B_1`. The dilation `x ↦ Rx`
+  maps `S_1` onto `S_R` and multiplies that Hausdorff measure by `R^(d−1)`.
 - **Green's identities.** For small `h > 0` the parallel set `D_h = {x ∈ D : dist(x, ∂D) > h}` is a
   `C¹` domain. Its boundary is the image of `y ↦ y − hν(y)`, a `C¹` map of `∂D` whose Jacobian tends
   to `1` uniformly, and the normal of `∂D_h` at `y − hν(y)` is `ν(y)`. This follows from the normal
@@ -249,8 +252,7 @@ For `d = 3` and `u` of class `C²` near `closure D`, the interior representation
 the Helmholtz–Kirchhoff formula of ScalarDiffractionAndFourierOptics, which assumes a divergence
 theorem on the domain instead of a `C²` boundary.
 
-*Needs:* 1.1; BoundaryIntegralEquationsAndBoundaryElements §§1.4, 2.1; GeometricMeasureTheory §6.2;
-SpecialFunctionsHigherSpheres §1.2.
+*Needs:* 1.1; BoundaryIntegralEquationsAndBoundaryElements §§1.4, 2.1; GeometricMeasureTheory §6.2.
 
 **Checks.**
 
@@ -344,7 +346,7 @@ asymptotics are Bessel's expansion of `H⁽¹⁾_ν` at the leading order, with
 ### Dependencies
 
 SpecialFunctionsBessel §§1.1, 1.7, 2.1, 2.2, 6.1; BoundaryIntegralEquationsAndBoundaryElements
-§§1.4, 2.1, 2.2, 2.3; GeometricMeasureTheory §6.2; SpecialFunctionsHigherSpheres §1.2; PDE §3.4.
+§§1.4, 2.1, 2.2, 2.3; GeometricMeasureTheory §6.2; PDE §3.4.
 
 ## Layer 2: radiating solutions outside a ball
 
@@ -382,7 +384,9 @@ SpecialFunctionsHigherSpheres §2.2.
 - `d = 3`, `p` of degree `n`: `v = (2k/π)^(1/2) h⁽¹⁾_n(k|x|) p(x̂)`. The far field
   `(2/(πk))^(1/2) i^(−n−1) p` divided by `(2k/π)^(1/2)` is `i^(−n−1) p/k`, the far field of
   `h⁽¹⁾_n(k|x|) p(x̂)` in Colton–Kress (2019), §2.4.
-- `d = 2`, `p = (x₁ + i x₂)^l`: `v = H⁽¹⁾_l(kr) e^(ilθ)`.
+- `d = 2`, `p = (x₁ + i x₂)^l`: `v = H⁽¹⁾_l(kr) e^(ilθ)`, and
+  `w_(l,p)(x) = J_l(k|x|) ((x₁ + i x₂)/|x|)^l`, whose equation is Tau Ceti's
+  `TauCeti.laplacian_cylindricalWave` after a linear isometry onto `EuclideanSpace ℝ (Fin 2)`.
 - Negative control: `|x|^(−l−ν) Y_(l+ν)(k|x|) p(x)` solves the equation off `0` but its far field
   does not exist. It is `(H⁽¹⁾ − H⁽²⁾)/(2i)` in the radial factor, a combination of an outgoing
   and an incoming wave.
@@ -605,8 +609,9 @@ impedance condition, `Im ∫ f̄ g = −∫ λ |f|² ≤ 0`.
   with `u = 0` on `∂D`. Then `u` and `∇u` extend continuously to `closure U` near `∂D`. In
   particular `u` has boundary values `0` and a normal derivative in the sense of uniform
   convergence.
-- **Exterior Dirichlet uniqueness** (`eq_zero_of_exterior_dirichlet`): a radiating solution in
-  `(closure D)ᶜ`, continuous on its closure and `0` on `∂D`, is `0`.
+- **Exterior Dirichlet uniqueness** (`eq_zero_of_exterior_dirichlet`): if `D` is moreover an
+  obstacle, so that `(closure D)ᶜ` is connected, a radiating solution in `(closure D)ᶜ`,
+  continuous on its closure and `0` on `∂D`, is `0`.
 
 Route (own).
 
@@ -1011,8 +1016,9 @@ Route.
 2. **Gårding.** Split `z_l = −(l + d − 2)/R + (z_l + (l + d − 2)/R)`. The first part gives a
    nonnegative contribution to `Re a(u, u)`. By the trace bound of 6.1 and the decay of the second
    part, the second part is a compact form on `H¹(U_R)`. With Rellich's theorem on `U_R` (PDE §1.6),
-   `a` is a compact perturbation of a coercive form. Lax–Milgram for the coercive part and the
-   Fredholm alternative for compact operators (Mathlib
+   `a` is a compact perturbation of a coercive form. Lax–Milgram for the coercive part (Mathlib
+   `IsCoercive.continuousLinearEquivOfBilin`, applied to the real part of the form on the
+   underlying real Hilbert space) and the Fredholm alternative for compact operators (Mathlib
    `IsCompactOperator.hasEigenvalue_or_mem_resolventSet`) then reduce existence to uniqueness, as in
    the real case of PDE §§4.1, 4.3.
 3. **Uniqueness.** For zero data, `a(u, u) = 0`, so
@@ -1026,7 +1032,7 @@ Route.
 
 *Needs:* 1.2, 1.4, 2.2, 6.1; PDE §§1.6, 1.8, 4.1, 4.3, 5.1;
 BoundaryIntegralEquationsAndBoundaryElements §4.1; Mathlib
-`IsCompactOperator.hasEigenvalue_or_mem_resolventSet`.
+`IsCompactOperator.hasEigenvalue_or_mem_resolventSet`, `IsCoercive.continuousLinearEquivOfBilin`.
 
 **Checks.**
 
@@ -1040,7 +1046,7 @@ BoundaryIntegralEquationsAndBoundaryElements §4.1; Mathlib
 
 Layers 1–2; PDE §§1.6, 1.8, 4.1, 4.3, 5.1; SpecialFunctionsBessel §§1.4, 1.5, 9.2;
 SpecialFunctionsHigherSpheres §2.2; BoundaryIntegralEquationsAndBoundaryElements §4.1; Mathlib
-`IsCompactOperator.hasEigenvalue_or_mem_resolventSet`.
+`IsCompactOperator.hasEigenvalue_or_mem_resolventSet`, `IsCoercive.continuousLinearEquivOfBilin`.
 
 ## Layer 7: inhomogeneous media
 
@@ -1065,7 +1071,9 @@ Route.
    `t³ ∫ w² |v|² + t ∫ w² |∇v|² ≤ C ∫ w² |Δv|²` for large `t` and every `v ∈ C²` with support in
    a fixed annulus about `x₀`. By mollification it holds for `C¹` functions with bounded
    distributional Laplacian. Colton–Kress (2019), Chapter 8, prove the estimate and the theorem in
-   `ℝ³`; the computation uses only the radial weight and is the same in every dimension.
+   `ℝ³`; the computation uses only the radial weight and is the same in every dimension. The
+   estimate is proved here and not taken from CriticalDispersiveScattering §8.7, whose Carleman
+   estimate for `Δ` uses Le Rousseau and Lebeau's weights.
 2. **Propagation.** Apply the estimate to `χu_j` with a cut-off `χ` and sum over `j`. For large
    `t` the right side absorbs the coupling terms, so `u` vanishes on a larger ball. The set where
    `u` vanishes near each point is open and closed in `G`.
@@ -1281,19 +1289,24 @@ Throughout Layers 9–11, `ℝ³` and its fields are written in the coordinates 
 
 For a field `F` on an open set `Ω`, its **weak curl** (`HasWeakCurl`) is a locally integrable `G`
 with `∫_Ω F·curl φ = ∫_Ω G·φ` for every smooth field `φ` with compact support in `Ω`. Its **weak
-divergence** (`HasWeakDiv`) is a locally integrable `g` with `∫_Ω F·∇φ = −∫_Ω g φ` for every
-smooth `φ` with compact support in `Ω`. `HasWeakCurl0` and `HasWeakDiv0` ask the same identities
-for every smooth `φ` on `ℝ³`.
+divergence** is that of IncompressibleFluids §1.1 (Tau Ceti's `TauCeti.HasWeakDivergenceOn`), a
+locally integrable `g` with `∫_Ω F·∇φ = −∫_Ω g φ` for every smooth `φ` with compact support in
+`Ω`, applied to the real and imaginary parts of `F` and `g`; `HasWeakDiv` is its form in the
+coordinates of `b`. `HasWeakCurl0` and `HasWeakDiv0` ask the same identities for every smooth `φ`
+on `ℝ³`.
 
-- **Spaces** (`IsHcurl`, `IsHdiv`, `IsHcurl0`, `IsHdiv0`): `H(curl, Ω)` and `H(div, Ω)` are the
-  square-integrable fields with square-integrable weak curl or weak divergence.
+- **Spaces** (`IsHcurl`, `IsHcurl0`, `IsHdiv0`): `H(curl, Ω)` is the space of square-integrable
+  fields with square-integrable weak curl. `H(div, Ω)` is the space of
+  MixedAndNonconformingFiniteElements §6.1, applied to real and imaginary parts, and `IsHdiv` is
+  its form in the coordinates of `b`.
   - `F ∈ H₀(curl, Ω)` means `F ∈ H(curl, Ω)` and `∫_Ω (curl F·φ − F·curl φ) = 0` for every smooth
     field `φ` on `ℝ³`, not only the compactly supported ones.
   - `F ∈ H₀(div, Ω)` means `F ∈ H(div, Ω)` and `∫_Ω (div F · φ + F·∇φ) = 0` for every smooth `φ`.
-- **The dictionary** (`isHcurl_iff_memHLambda`, `isHdiv_iff_memHLambda`): `F ∈ H(curl, Ω)` if and
-  only if the `1`-form `F♭` lies in SobolevDifferentialForms' `HΛ¹(Ω)`. Then `d(F♭)` is the
-  `2`-form `⋆(curl F)♭`. `F ∈ H(div, Ω)` if and only if the `2`-form `⋆F♭` lies in `HΛ²(Ω)`, and
-  then `d⋆F♭ = (div F) vol`. Complex fields are read through their real and imaginary parts.
+- **The dictionary** (`isHcurl_iff_memHLambda`): `F ∈ H(curl, Ω)` if and only if the `1`-form
+  `F♭` lies in SobolevDifferentialForms' `HΛ¹(Ω)`. Then `d(F♭)` is the `2`-form `⋆(curl F)♭`. In
+  degree `2` the dictionary is MixedAndNonconformingFiniteElements §6.1: `F ∈ H(div, Ω)` if and
+  only if `⋆F♭ ∈ HΛ²(Ω)`, and then `d⋆F♭ = (div F) vol`. Complex fields are read through their
+  real and imaginary parts.
 - **Zero traces** (`isHcurl0_iff_memHLambda0`): on a bounded Lipschitz domain, `F ∈ H₀(curl, Ω)`
   if and only if `F♭ ∈ HΛ¹₀(Ω)`, and `F ∈ H₀(div, Ω)` if and only if `⋆F♭ ∈ HΛ²₀(Ω)`.
 - **Green's formula** (`integral_curl_dot_sub`): for fields Lipschitz on the closure of a bounded
@@ -1303,9 +1316,9 @@ Route.
 
 - **The dictionary.** In degree `1` it is the definition of `HΛ¹` (SobolevDifferentialForms
   §3.1) with the coordinate formula `d(F♭) = ⋆(curl F)♭` for smooth fields, checked on test forms.
-  In degree `2` it is the weak `d` in degree `n − 1` of SobolevDifferentialForms §3.6,
-  `d⋆F♭ = div F · vol`; in the notation of SobolevDifferentialForms §3.4, `F ∈ H(div, Ω)` if and
-  only if `F♭ ∈ H*Λ¹(Ω)`.
+  In degree `2` it is MixedAndNonconformingFiniteElements §6.1, through the weak `d` in degree
+  `n − 1` of SobolevDifferentialForms §3.6; in the notation of SobolevDifferentialForms §3.4,
+  `F ∈ H(div, Ω)` if and only if `F♭ ∈ H*Λ¹(Ω)`.
 - **Zero traces.** `HΛᵏ₀` is the space of SobolevDifferentialForms §3.2, and
   SobolevDifferentialForms §5.3 characterizes it by the integral identity with forms smooth on a
   neighbourhood of `closure Ω`. In degree `1` the identity reads
@@ -1313,7 +1326,8 @@ Route.
 - **Green's formula.** SobolevDifferentialForms §5.2 with `k = 1`, `u = F♭` and the `1`-form
   `G♭`. Here `F♭ ∧ G♭ = ⋆(F × G)♭` and `(F × G)·ν = (ν × F)·G`.
 
-*Needs:* SobolevDifferentialForms §§3.1, 3.2, 3.4, 3.6, 5.1, 5.2, 5.3.
+*Needs:* SobolevDifferentialForms §§3.1, 3.2, 3.4, 3.6, 5.1, 5.2, 5.3; IncompressibleFluids §1.1;
+MixedAndNonconformingFiniteElements §6.1.
 
 **Checks.**
 
@@ -1471,7 +1485,8 @@ GeometricMeasureTheory §6.2.
 
 Layers 1–3; SobolevDifferentialForms §§3.1, 3.2, 3.4, 3.6, 5.1, 5.2, 5.3; SpecialFunctionsBessel
 §3.1; SpecialFunctionsLegendre §§3.1, 3.2, 3.3; BoundaryIntegralEquationsAndBoundaryElements §§1.4,
-2.1; PDE §5.1; GeometricMeasureTheory §6.2.
+2.1; PDE §5.1; GeometricMeasureTheory §6.2; IncompressibleFluids §1.1;
+MixedAndNonconformingFiniteElements §6.1.
 
 ## Layer 10: the cavity problem and perfect conductors
 
@@ -1780,10 +1795,10 @@ Owned here:
   their variational form on Lipschitz obstacles in every dimension (Layer 6);
 - unique continuation for systems with first-order coupling, the Lippmann–Schwinger equation, the
   far-field operator and the Herglotz wave functions (Layers 7–8);
-- the vector proxies `H(curl)` and `H(div)` of SobolevDifferentialForms' spaces, Maxwell's
-  equations with the Silver–Müller condition, the Stratton–Chu formulas, vector spherical waves,
-  the cavity problem with its eigenvalues, the perfect conductor, inhomogeneous media and the
-  electromagnetic far-field operator (Layers 9–11).
+- the vector proxies `H(curl)`, `H₀(curl)` and `H₀(div)` of SobolevDifferentialForms' spaces,
+  Maxwell's equations with the Silver–Müller condition, the Stratton–Chu formulas, vector
+  spherical waves, the cavity problem with its eigenvalues, the perfect conductor, inhomogeneous
+  media and the electromagnetic far-field operator (Layers 9–11).
 
 The targets belong in `TauCeti/Analysis/PDE/Helmholtz/` for Layers 1–8 and in
 `TauCeti/Analysis/PDE/Maxwell/` for Layers 9–11.
@@ -1802,8 +1817,15 @@ Other roadmaps:
   theorems; **SpecialFunctionsHigherSpheres** owns spherical harmonics in every dimension, and
   **SpecialFunctionsLegendre** owns those on `S²`. Nothing of these is restated here.
 - **SobolevDifferentialForms** owns the spaces of differential forms, their traces, Hilbert
-  complexes and Picard's compactness theorem. Its scope excludes the vector proxies `H(curl)` and
-  `H(div)`; 9.1 is that dictionary.
+  complexes and Picard's compactness theorem. Its scope excludes the vector proxies; 9.1 is that
+  dictionary for `H(curl)` and the zero traces.
+- **IncompressibleFluids** §1.1 owns the weak divergence, and
+  **MixedAndNonconformingFiniteElements** §6.1 owns `H(div)` with its identification with
+  `HΛ^{d−1}`; 9.1 applies them to real and imaginary parts.
+- **CriticalDispersiveScattering** §8.7 proves unique continuation for a real `z ∈ H²(Ω)` with
+  `−Δz = g(z)` and `|g(s)| ≤ C|s|`. 7.1 treats `C¹` systems with first-order coupling and
+  coefficients depending on the point, which that statement does not cover; neither contains the
+  other, and each proves its own Carleman estimate for `Δ`.
 - **PDE** owns Lipschitz domains with their trace and Rellich's compactness theorem, the
   Newtonian potential, the maximum principle, elliptic regularity and the real Fredholm theory of
   elliptic forms. Layer 6 and 10.2 follow its routes for complex forms and do not restate them.
@@ -1819,7 +1841,10 @@ Other roadmaps:
     the distributional equation of 1.1 are not there.
   - For `d = 3`, twice continuously differentiable domains and `u` of class `C²` near
     `closure D`, the interior representation of 1.2 is its §1.2.
-  - Each roadmap proves its own form and consumes nothing from the other.
+  - Each roadmap proves its own form and consumes nothing from the other. The link between the
+    two kernels is `helmholtzKernel_eq_of_finrank_two`: through it and a linear isometry onto
+    `EuclideanSpace ℝ (Fin 3)`, the kernel of 1.1 for `d = 3` is that roadmap's kernel at real
+    `k > 0`.
   - Its half-space radiation, Rayleigh–Sommerfeld diffraction, angular spectrum and Fresnel and
     Fraunhofer approximations are not here. Its list of what it does not treat names exterior
     uniqueness and Rellich's lemma, two-dimensional problems with Hankel functions and vector
@@ -1890,6 +1915,7 @@ are consumed.
 - `Complex.besselJ`, `Complex.besselJ_def` and `Complex.regularizedHGFun` (1.1, 2.1, 2.2).
 - `crossProduct` on `Fin 3 → ℂ` and `Matrix.mulVec` (Layers 9–11); `limUnder` (1.4, 9.2);
   `TendstoUniformly` and `TendstoUniformlyOn` (the conventions, 4.2, 4.3).
+- Lax–Milgram `IsCoercive.continuousLinearEquivOfBilin` (6.2).
 - `IsCompactOperator`, `HolderWith`, `HolderOnWith`, `MeasureTheory.Lp`,
   `ContinuousLinearMap.adjoint` and `unitary` (Layers 4 and 8), and the identity theorem
   `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` (1.2, 3.1).
@@ -1908,8 +1934,16 @@ are consumed.
 - **Fundamental solutions** (`TauCeti/Analysis/PDE/FundamentalSolution/`):
   `TauCeti.newtonianKernel` and `TauCeti.planarNewtonianKernel`, the kernel `Φ_N` of 1.1 after a
   linear isometry (1.1, 7.2).
-- **Hankel functions.** `H⁽¹⁾_ν` (SpecialFunctionsBessel §1.1), which Tau Ceti realises as
-  `Complex.hankelH1` from revision `a233799e56c` on; `Suggested.lean` uses a local copy.
+- **Bessel functions.** `Complex.besselY` (`TauCeti/Analysis/SpecialFunctions/Bessel/Y.lean`),
+  copied as `besselY` (the conventions), and `TauCeti.laplacian_cylindricalWave`
+  (`TauCeti/Analysis/SpecialFunctions/Bessel/CylindricalWave.lean`), the planar regular waves
+  (2.1). `H⁽¹⁾_ν` (SpecialFunctionsBessel §1.1) is not at the pinned revision; `Suggested.lean`
+  uses a local copy.
+- **Spheres.** `TauCeti.toSphere_volume_eq_comap_euclideanHausdorffMeasure`
+  (`TauCeti/Geometry/Euclidean/Volume/Sphere.lean`), `σ` as Hausdorff measure (1.2).
+- **Weak divergence.** `TauCeti.HasWeakDivergenceOn`
+  (`TauCeti/Analysis/Sobolev/WeakDeriv/Divergence/Basic.lean`), the predicate of
+  IncompressibleFluids §1.1 (9.1).
 
 ### From [BoundaryIntegralEquationsAndBoundaryElements](../BoundaryIntegralEquationsAndBoundaryElements/README.md)
 
@@ -1946,7 +1980,6 @@ are consumed.
 
 ### From [SpecialFunctionsHigherSpheres](../SpecialFunctionsHigherSpheres/README.md)
 
-- §1.2: the uniqueness of the rotation-invariant probability measure on the sphere (1.2).
 - §2.2: the spaces `H_l` and the completeness of their orthogonal sum (2.1, 2.2, 3.1, 6.1, 8.1).
 - §3.1: the zonal polynomial and its Gegenbauer form (2.2).
 - §3.2: the derivative of the zonal polynomial (2.2).
@@ -1966,6 +1999,14 @@ are consumed.
 - §§6.1–6.2: Hilbert complexes and the `L²` de Rham complex (10.1).
 - §§7.3–7.4: Picard's compactness theorem, its weighted and dual forms, closed ranges and
   finite-dimensional harmonic spaces (10.1).
+
+### From [IncompressibleFluids](../IncompressibleFluids/README.md)
+
+- §1.1: the weak divergence of a locally integrable field (9.1).
+
+### From [MixedAndNonconformingFiniteElements](../MixedAndNonconformingFiniteElements/README.md)
+
+- §6.1: `H(div)` and its identification with `HΛ^{d−1}` (9.1).
 
 ### From [PDE](../PDE/README.md)
 
