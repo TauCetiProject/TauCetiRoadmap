@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.Computability.Jump.Basic
 public import TauCeti.Computability.Hierarchy.Basic
 public import TauCeti.SetTheory.Descriptive.Tree
+public import TauCeti.ModelTheory.Scott.Rank
 
 /-!
 # Higher recursion theory: target signatures
@@ -16,12 +17,15 @@ Definitions:
 * the positive coding convention for Kleene's `O`: the generators `StarGen` of the c.e. relation
   `StarLT` (`<*`), the relation `Denotes a α` (the notation `a` denotes `α`), `KleeneO` and `LtO`
   (Layer 2; BN.1);
-* lightface `Σ¹₁`, `Π¹₁` and `Δ¹₁` subsets of `ℕ` in Kleene normal form, uniformly by one oracle
-  program (Layer 1);
+* lightface `Σ¹₁`, `Π¹₁` and `Δ¹₁` subsets of `ℕ` in Kleene normal form, with witnesses in Baire
+  space (`baireOracle`) and one oracle program for every witness (Layer 1); `IsSigma11Cantor`, the
+  same form over Cantor space, which collapses to `Π⁰₁`;
 * the valid-notation hierarchy interface: columns `col Z b`, the arithmetical predicate
   `Hierarchy a Z`, and `H a` defined by its existential form (Layer 3.2);
 * tree codes `IsTreeCode`, the coded tree `treeOf e`, and the bounded classes `WFLe α` in Tau
-  Ceti's rank (BN.2).
+  Ceti's rank (BN.2);
+* `omega1CK`, `IsHyp`, computable structures `IsComputableStructure`, and Harrison orders
+  `IsHarrisonOrder` on `OrderedBy R` (Layers 7.5 and 9.4).
 
 Proved here:
 * `starGen_ne_one`, `not_starLT_one`: nothing lies `<*`-below the zero notation `1`;
@@ -29,7 +33,12 @@ Proved here:
 * `KleeneO.of_starGen`, `KleeneO.of_starLT`: predecessors of valid notations are valid;
 * `H_eq_col`, `mem_H_iff_forall`: on valid notations, the existential and universal forms of
   `H a` agree, from existence and uniqueness of the hierarchy;
-* `H_one`: `H 1 = ∅`.
+* `H_one`: `H 1 = ∅`;
+* `exists_computable_notation_bound`, from the node form of the compiler;
+* `omega1CK_mem_orbitStable`, `orbitRank_le_omega1CK`, `internalScottRank_le`: the effective
+  Nadel bound in Tau Ceti's vocabulary, from its tuple form;
+* `IsHarrisonOrder.isComputableStructure`, `exists_orbitRank_eq`, `internalScottRank_eq`: the
+  Harrison order attains the bound, from the fixed-witness lemma and the tuple form.
 
 Admitted, with `sorry`: every other theorem below.
 -/
@@ -177,10 +186,28 @@ theorem Denotes.lt_of_ltO {a b : ℕ} {α β : Ordinal.{0}} (hα : Denotes a α)
 
 open TauCeti.Oracle.Single
 
-/-- Lightface `Σ¹₁` subsets of `ℕ`, in Kleene normal form: a set quantifier over a `Π⁰₁` condition
-given by one oracle program, uniformly in the oracle. -/
+/-- The oracle of a point `x` of Baire space: the total, natural-valued partial function
+`k ↦ x k`. -/
+def baireOracle (x : ℕ → ℕ) : ℕ →. ℕ := fun k => Part.some (x k)
+
+/-- Lightface `Σ¹₁` subsets of `ℕ`, in Kleene normal form: a quantifier over Baire space in front
+of a `Π⁰₁` condition, given by one oracle program for every oracle. The witnesses must range over
+`ℕ → ℕ`: over Cantor space the same form gives only `Π⁰₁` (`isSigma11Cantor_iff`). -/
 def IsSigma11 (p : ℕ → Prop) : Prop :=
+  ∃ c : Code, ∀ n, p n ↔ ∃ x : ℕ → ℕ, ¬ (Code.eval (baireOracle x) c n).Dom
+
+/-- The same normal form with witnesses in Cantor space. This is not `Σ¹₁`; see
+`isSigma11Cantor_iff`. -/
+def IsSigma11Cantor (p : ℕ → Prop) : Prop :=
   ∃ c : Code, ∀ n, p n ↔ ∃ Z : Set ℕ, ¬ (Code.eval Z.oracle c n).Dom
+
+/-- **The compactness obstruction (Layer 1 Check).** Set-valued witnesses give exactly the
+lightface `Π⁰₁` predicates. For fixed `c` and `n`, the set of `Z` on which `Φ_c^Z(n)` halts is
+effectively open in Cantor space, and by effective compactness the condition that it is
+everything is c.e. Conversely, a program that ignores its oracle gives every `Π⁰₁` predicate. -/
+theorem isSigma11Cantor_iff (p : ℕ → Prop) :
+    IsSigma11Cantor p ↔ TauCeti.ArithmeticalHierarchy.IsPi ∅ 1 p := by
+  sorry
 
 /-- Lightface `Π¹₁`: the complement is `Σ¹₁`. -/
 def IsPi11 (p : ℕ → Prop) : Prop := IsSigma11 fun n => ¬ p n
@@ -188,7 +215,9 @@ def IsPi11 (p : ℕ → Prop) : Prop := IsSigma11 fun n => ¬ p n
 /-- Lightface `Δ¹₁`. -/
 def IsDelta11 (p : ℕ → Prop) : Prop := IsSigma11 p ∧ IsPi11 p
 
-/-- Layer 2.1 (Sacks I.2.2(i)): `O` is `Π¹₁`. -/
+/-- Layer 2.1 (Sacks I.2.2(i)): `O` is `Π¹₁`. The witness for `a ∉ O` codes a set closed under
+the clauses of `O` and omitting `a`, with Skolem functions for the convergence conditions; with
+Cantor-space witnesses the statement would say that `O` is c.e. -/
 theorem isPi11_kleeneO : IsPi11 KleeneO := by
   sorry
 
@@ -213,7 +242,18 @@ def Hierarchy (a : ℕ) (Z : Set ℕ) : Prop :=
       (∀ d, b = 3 * 5 ^ d →
         col Z b = {n | StarLT n.unpair.1 b ∧ n.unpair.2 ∈ col Z n.unpair.1})
 
-/-- Layer 3.2: `Hierarchy a Z` is `Π⁰₂` in `Z` (uniformly in `a`; Montalbán Obs. V.13). -/
+/-- Layer 3.2, **uniform form**: one oracle program `c` puts `Hierarchy a Z` in `Π⁰₂` normal form
+for every oracle `Z` and every `a` (Montalbán Obs. V.13). The quantifier order `∃ c ∀ Z` is what
+the `Σ¹₁` and `Π¹₁` definitions of `H` consume (`exists_uniform_delta11_H`): Skolemizing `m ↦ k`
+moves the inner quantifier into the Baire-space witness, and the matrix stays one program. -/
+theorem exists_code_hierarchy :
+    ∃ c : Code, ∀ (Z : Set ℕ) (a : ℕ),
+      Hierarchy a Z ↔ ∀ m, ∃ k, (Code.eval Z.oracle c (Nat.pair a (Nat.pair m k))).Dom := by
+  sorry
+
+/-- Layer 3.2, per-oracle form: `Hierarchy a Z` is `Π⁰₂` in `Z`. This is a corollary of
+`exists_code_hierarchy`, and it is too weak for the normal forms: there the matrix may not depend
+on `Z`. -/
 theorem isPi_hierarchy (Z : Set ℕ) :
     TauCeti.ArithmeticalHierarchy.IsPi Z 2 fun a => Hierarchy a Z := by
   sorry
@@ -265,11 +305,13 @@ theorem H_two_pow {a : ℕ} (ha : KleeneO a) : H (2 ^ a) = (H a).jump := by
   sorry
 
 /-- Layer 3.2: `H a` is `Δ¹₁` uniformly on valid notations: one pair of programs serves every
-`a ∈ O`. -/
+`a ∈ O`. The witness `x` codes a hierarchy `Z` together with a Skolem function for the `Π⁰₂`
+matrix of `exists_code_hierarchy`. The first clause holds for every `a`, by the definition of `H`;
+the second needs existence and uniqueness of the hierarchy. -/
 theorem exists_uniform_delta11_H :
     ∃ c₁ c₂ : Code, ∀ a, KleeneO a → ∀ n,
-      (n ∈ H a ↔ ∃ Z : Set ℕ, ¬ (Code.eval Z.oracle c₁ (Nat.pair a n)).Dom) ∧
-      (n ∉ H a ↔ ∃ Z : Set ℕ, ¬ (Code.eval Z.oracle c₂ (Nat.pair a n)).Dom) := by
+      (n ∈ H a ↔ ∃ x : ℕ → ℕ, ¬ (Code.eval (baireOracle x) c₁ (Nat.pair a n)).Dom) ∧
+      (n ∉ H a ↔ ∃ x : ℕ → ℕ, ¬ (Code.eval (baireOracle x) c₂ (Nat.pair a n)).Dom) := by
   sorry
 
 /-- Layer 3.2: the global relation restricted to valid notations is `Π¹₁`. -/
@@ -325,25 +367,182 @@ theorem bounded_tree_decision :
       Code.eval (H (2 ^ 2 ^ b)).oracle (ofNat Code (g b)) e = (WFLe α).oracle e := by
   sorry
 
+
+/-! ### Uniformity (ii): the padded-sum tree-to-notation compiler (derived target)
+
+No source states the compiler below; it is a derived target, proved in the outline. -/
+
+/-- Layer 2.3 (target): notation addition `+_O`, defined by the recursion theorem through
+`a +_O 1 = a`, `a +_O 2^b = 2^(a +_O b)` and `a +_O 3·5^e = 3·5^{e'}` with
+`φ_{e'}(n) = a +_O φ_e(n)`. On valid notations it adds the denoted ordinals, and adding a nonzero
+notation moves strictly `<*`-up. The second clause is what makes padded partial sums usable as a
+limit notation: `Denotes.lim` asks for a `<*`-increasing sequence. -/
+theorem exists_addO :
+    ∃ add : ℕ → ℕ → ℕ, Computable₂ add ∧ ∀ {a b : ℕ} {α β : Ordinal.{0}},
+      Denotes a α → Denotes b β → Denotes (add a b) (α + β) ∧ (b ≠ 1 → StarLT a (add a b)) := by
+  sorry
+
+open Descriptive.Tree in
+/-- **The padded-sum compiler**, node form (derived target). By the recursion theorem there is a
+total computable `N e s` returning, immediately, the limit code `3·5^{g(e,s)}`, where `g` is the
+s-m-n index of the partial-sum program
+`a₀ = 1`, `a_{i+1} = a_i +_O 2^{N e (s ++ [i])}` if `s ++ [i] ∈ T_e`, else `a_{i+1} = a_i +_O 2`.
+`N` is total even on invalid `e`; only correctness uses that `e` codes a well-founded tree.
+By induction on the well-founded tree, each `N e s` with `s ∈ T_e` is a valid notation and
+bounds the source rank of the subtree at `s` (Tau Ceti's rank is one more). -/
+theorem exists_computable_notation_compiler :
+    ∃ N : ℕ → List ℕ → ℕ, Computable₂ N ∧ ∀ e, IsTreeCode e → IsWellFounded (treeOf e) →
+      ∀ s ∈ treeOf e, ∃ α, Denotes (N e s) α ∧
+        rank (Descriptive.Tree.subAt (treeOf e) s) ≤ Order.succ α := by
+  sorry
+
 open Descriptive.Tree in
 /-- Uniformity (ii), step 3 (uniform Markwald–Spector, one direction): from a code of a
-well-founded tree, compute a notation bounding its rank. No source states this uniform form; the
-sketch is effective transfinite recursion with padded `+_O`-sums. -/
+well-founded tree, compute a notation bounding its rank. The root case of the compiler. -/
 theorem exists_computable_notation_bound :
     ∃ h : ℕ → ℕ, Computable h ∧ ∀ e, IsTreeCode e → IsWellFounded (treeOf e) →
       ∃ α, Denotes (h e) α ∧ rank (treeOf e) ≤ Order.succ α := by
-  sorry
+  obtain ⟨N, hN, hNT⟩ := exists_computable_notation_compiler
+  refine ⟨fun e => N e [], hN.comp Computable.id (Computable.const []), fun e he hwf => ?_⟩
+  have hnil : [] ∈ treeOf e := by
+    simp only [treeOf, he, ↓reduceDIte]
+    exact he.2.1
+  simpa using hNT e he hwf [] hnil
 
-/-- **Uniformity (ii)**: uniformly in a pair of `Σ¹₁` programs for complementary sets, compute a
-valid notation and a reduction to its H-set (Kleene's theorem in uniform form; Moschovakis survey
-3E.1–3E.4 for the route through computable well-orders). -/
+/-- **Uniformity (ii)** (Moschovakis survey, Theorem 3E.1: `Δ¹₁ ⊆ HYP`, uniformly; the survey
+works with its own notation system and with computable well-orderings, Lemmas 3E.2–3E.4):
+uniformly in a pair of `Σ¹₁` programs for complementary sets, compute a valid notation in `O` and
+a reduction to its H-set. The passage to `O` uses `exists_computable_notation_bound`. -/
 theorem uniform_delta11_subset_hyp :
     ∃ u : ℕ → ℕ × ℕ, Computable u ∧ ∀ (c₁ c₂ : Code) (A : Set ℕ),
-      (∀ n, n ∈ A ↔ ∃ Z : Set ℕ, ¬ (Code.eval Z.oracle c₁ n).Dom) →
-      (∀ n, n ∉ A ↔ ∃ Z : Set ℕ, ¬ (Code.eval Z.oracle c₂ n).Dom) →
+      (∀ n, n ∈ A ↔ ∃ x : ℕ → ℕ, ¬ (Code.eval (baireOracle x) c₁ n).Dom) →
+      (∀ n, n ∉ A ↔ ∃ x : ℕ → ℕ, ¬ (Code.eval (baireOracle x) c₂ n).Dom) →
         KleeneO (u (Nat.pair (encode c₁) (encode c₂))).1 ∧ ∀ n,
           Code.eval (H (u (Nat.pair (encode c₁) (encode c₂))).1).oracle
             (ofNat Code (u (Nat.pair (encode c₁) (encode c₂))).2) n = A.oracle n := by
   sorry
+
+/-! ### Layer 9.4: the effective Nadel bound, in Tau Ceti's Scott-rank vocabulary -/
+
+universe u v
+
+open FirstOrder FirstOrder.Language TauCeti
+
+/-- `ω₁ᶜᵏ`: the least ordinal with no notation in `O`. -/
+noncomputable def omega1CK : Ordinal.{0} := sInf {α | ∀ a, ¬ Denotes a α}
+
+/-- Hyperarithmetic predicates: computable from the H-set of some valid notation. -/
+def IsHyp (p : ℕ → Prop) : Prop :=
+  ∃ b, KleeneO b ∧ ∃ c : Code, ∀ m, Code.eval (H b).oracle c m = {m | p m}.oracle m
+
+/-- A computable structure in a finite relational language: the carrier is presented by its
+`Primcodable` instance and every relation is computable. For infinite languages the relations
+would have to be computable uniformly in the symbol. -/
+structure IsComputableStructure (L : FirstOrder.Language.{u, v}) [L.IsRelational] (M : Type)
+    [L.Structure M] [Primcodable M] : Prop where
+  finite : Finite (Σ n, L.Relations n)
+  computable : ∀ n (r : L.Relations n), ComputablePred fun v : Fin n → M => Structure.RelMap r v
+
+variable {L : FirstOrder.Language.{u, v}} [L.IsRelational] {M : Type} [L.Structure M] [Primcodable M]
+
+/-- Layer 9.2: on a computable structure, each level `β < ω₁ᶜᵏ` of Tau Ceti's back-and-forth
+relation is hyperarithmetic (effective transfinite recursion along a notation for `β`; a
+successor level is `Π⁰₂` over the previous one). -/
+theorem IsComputableStructure.isHyp_bfEquiv (hM : IsComputableStructure L M) {β : Ordinal.{0}}
+    (hβ : β < omega1CK) (n : ℕ) :
+    IsHyp fun q => ∃ a b : Fin n → M,
+      q = Nat.pair (encode a) (encode b) ∧ BFEquiv (L := L) β n a b := by
+  sorry
+
+/-- **Effective Nadel bound**, tuple form (Montalbán VI.17–VI.19; Nadel 1974): on a computable
+structure, tuples that agree at every level `β < ω₁ᶜᵏ` of `BFEquiv` are automorphic. The
+statement is insensitive to the level convention, because `ω₁ᶜᵏ` is closed under the ordinal
+arithmetic relating Tau Ceti's one-element levels to Ash–Knight's. -/
+theorem IsComputableStructure.exists_equiv_of_bfEquiv (hM : IsComputableStructure L M) {n : ℕ}
+    (a b : Fin n → M) (h : ∀ β < omega1CK, BFEquiv (L := L) β n a b) :
+    ∃ σ : M ≃[L] M, σ ∘ a = b := by
+  sorry
+
+/-- On a computable structure, `ω₁ᶜᵏ` is an orbit-stable level for every tuple. -/
+theorem IsComputableStructure.omega1CK_mem_orbitStable (hM : IsComputableStructure L M) {n : ℕ}
+    (a : Fin n → M) : omega1CK ∈ orbitStable (L := L) a :=
+  (mem_orbitStable_iff_of_countable a _).mpr fun b hab =>
+    hM.exists_equiv_of_bfEquiv a b fun _ hβ => hab.mono hβ.le
+
+theorem IsComputableStructure.orbitRank_le_omega1CK (hM : IsComputableStructure L M) {n : ℕ}
+    (a : Fin n → M) : orbitRank (L := L) a ≤ omega1CK :=
+  orbitRank_le a (hM.omega1CK_mem_orbitStable a)
+
+/-- Headline 10, upper bound: a computable structure has internal Scott rank at most
+`ω₁ᶜᵏ + 1`. -/
+theorem IsComputableStructure.internalScottRank_le (hM : IsComputableStructure L M) :
+    internalScottRank (L := L) M ≤ omega1CK + 1 := by
+  rw [internalScottRank_le_iff]
+  exact fun _ a => Order.lt_add_one_iff.mpr (hM.orbitRank_le_omega1CK a)
+
+/-! ### Layer 7.5: the Harrison order attains the bound -/
+
+/-- `ℕ` ordered by a relation `R`. -/
+def OrderedBy (_R : ℕ → ℕ → Prop) : Type := ℕ
+
+instance (R : ℕ → ℕ → Prop) : LE (OrderedBy R) := ⟨R⟩
+
+instance (R : ℕ → ℕ → Prop) : Primcodable (OrderedBy R) := inferInstanceAs (Primcodable ℕ)
+
+instance (R : ℕ → ℕ → Prop) : Language.order.Structure (OrderedBy R) :=
+  Language.orderStructure (OrderedBy R)
+
+/-- A Harrison order: a computable order on `ℕ` of type `ω₁ᶜᵏ·(1 + η)`, with blocks indexed by
+`WithBot ℚ`, and no hyperarithmetic descending sequence. -/
+structure IsHarrisonOrder (R : ℕ → ℕ → Prop) : Prop where
+  computable : ComputablePred fun p : ℕ × ℕ => R p.1 p.2
+  orderType : Nonempty (OrderedBy R ≃o Lex (WithBot ℚ × omega1CK.ToType))
+  noHypDescending : ∀ f : ℕ → ℕ, IsHyp (fun m => f m.unpair.1 = m.unpair.2) →
+    ¬ ∀ k, R (f (k + 1)) (f k) ∧ f (k + 1) ≠ f k
+
+/-- Headline 7 (Harrison; Montalbán VI.6, VI.7, VI.11). -/
+theorem exists_isHarrisonOrder : ∃ R, IsHarrisonOrder R := by
+  sorry
+
+theorem IsHarrisonOrder.isComputableStructure {R : ℕ → ℕ → Prop} (hR : IsHarrisonOrder R) :
+    IsComputableStructure Language.order (OrderedBy R) := by
+  refine ⟨Finite.of_surjective (fun _ : Unit => (⟨2, .le⟩ : Σ n, Language.order.Relations n))
+    (by rintro ⟨n, r⟩; cases r; exact ⟨(), rfl⟩), fun n r => ?_⟩
+  cases r
+  obtain ⟨f, hf, hfR⟩ := ComputablePred.computable_iff.mp hR.computable
+  refine ComputablePred.computable_iff.mpr ⟨fun v => f (v 0, v 1), ?_, ?_⟩
+  · exact hf.comp ((Computable.fin_app.comp Computable.id (Computable.const 0)).pair
+      (Computable.fin_app.comp Computable.id (Computable.const 1)))
+  · funext v
+    exact congrFun hfR (v 0, v 1)
+
+/-- **The fixed-witness lower bound** (derived; argument in the outline, Layer 7.5). Take `x` the
+least element of a non-initial block. For each `β < ω₁ᶜᵏ` the set
+`D = {z : BFEquiv β ![x] ![z]}` is hyperarithmetic, contains the least elements of all
+non-initial blocks, and so has no least element if it misses the well-founded part; it would
+then yield a hyperarithmetic descending sequence. So some `y` in the well-founded part has
+`BFEquiv β ![x] ![y]`, and `y` is not automorphic to `x`: the initial segment below `y` is
+well-ordered and the one below `x` is not. -/
+theorem IsHarrisonOrder.exists_fixed_witness {R : ℕ → ℕ → Prop} (hR : IsHarrisonOrder R) :
+    ∃ x : OrderedBy R, ∀ β < omega1CK, ∃ y : OrderedBy R,
+      BFEquiv (L := Language.order) β 1 ![x] ![y] ∧
+        ¬ ∃ σ : OrderedBy R ≃[Language.order] OrderedBy R, σ ∘ ![x] = ![y] := by
+  sorry
+
+/-- The fixed witness has orbit rank exactly `ω₁ᶜᵏ`. -/
+theorem IsHarrisonOrder.exists_orbitRank_eq {R : ℕ → ℕ → Prop} (hR : IsHarrisonOrder R) :
+    ∃ x : OrderedBy R, orbitRank (L := Language.order) ![x] = omega1CK := by
+  obtain ⟨x, hx⟩ := hR.exists_fixed_witness
+  refine ⟨x, le_antisymm (hR.isComputableStructure.orbitRank_le_omega1CK _) ?_⟩
+  by_contra hlt
+  obtain ⟨y, hxy, hne⟩ := hx _ (not_le.mp hlt)
+  exact hne ((bfEquiv_orbitRank_iff_exists_equiv_comp_eq _ _).mp hxy)
+
+/-- Headline 10, attained: the Harrison order has internal Scott rank `ω₁ᶜᵏ + 1`. -/
+theorem IsHarrisonOrder.internalScottRank_eq {R : ℕ → ℕ → Prop} (hR : IsHarrisonOrder R) :
+    internalScottRank (L := Language.order) (OrderedBy R) = omega1CK + 1 := by
+  obtain ⟨x, hx⟩ := hR.exists_orbitRank_eq
+  exact internalScottRank_eq_add_one_of_mem_orbitStable_of_orbitRank_eq
+    (fun _ a => hR.isComputableStructure.omega1CK_mem_orbitStable a) hx
 
 end TauCetiRoadmap.HigherRecursionTheory
