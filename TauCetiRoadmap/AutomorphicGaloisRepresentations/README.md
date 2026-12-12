@@ -1124,7 +1124,7 @@ Theorem 3.3.1 as used there; Blasius §§4.1–4.6 for the `GL₃` construction.
 *Needs:* PELModuli §§M1.7, M1.13, M2.8, M2.9, M4.3 and M5.5 (the moduli problem,
 Hecke action, smooth good models, universal family, canonical generic fibre and
 unitary data with prescribed signatures); EndoscopicTransferAndUnitaryTraceComparison
-§§13.1–13.4; EtaleCohomologyFoundations §§F.4–F.7;
+§§13.1–13.4; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6, F.7;
 AutomorphicGaloisRepresentationsPartII AG2.P, geometric period comparison,
 and AG2.0, algebraic-character avatars;
 GL2AutomorphicRepresentationsAndTransfer §R17.4.13.
@@ -1169,7 +1169,7 @@ intersection-cohomology case as cited in §4.2.)
 
 *Needs:* ShimuraVarieties Layers 1–4 and §§8.18–8.23; PELModuli M0–M4;
 HilbertModularVarietiesAndShimuraCurves §R18.1.7, auxiliary PEL comparison;
-EtaleCohomologyFoundations §§F.4–F.8; LefschetzPencilsAndVanishingCycles
+EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6, F.7, F.8; LefschetzPencilsAndVanishingCycles
 LPV.0–LPV.2; DeligneWeightsAndPurity §§4.3, 7.15;
 ArithmeticGaloisRepresentations §2.6. The tensor identification additionally
 uses §3.10; none of the construction or surface weight theorems uses §4.2.

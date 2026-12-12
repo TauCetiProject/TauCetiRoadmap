@@ -1504,7 +1504,7 @@ representatives, conjugation and multiplication cocycle. Identify `P` with `G_�
 universal property and prove naturality under faithful representations. This compact case uses no
 general theorem of Layer 9.
 (Bump, Parts I–III.)
-*Needs:* §§2.3, 4.1, 5.1, 7.3; CompactGroups §§1.2, 5.2; CotangentLagrangian C2.0; Tau Ceti as named.
+*Needs:* §§2.3, 4.1, 5.1, 7.3; CompactGroups §§1.2, 5.2; CotangentLagrangian §2.0; Tau Ceti as named.
 
 **Checks.**
 - `G = Circle`, `ρ` the identity character on `V = ℂ`: `K = U(1)`, `P = U(1) · exp(i · iℝ) = U(1) · ℝ_{>0} = ℂˣ`,

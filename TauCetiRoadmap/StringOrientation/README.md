@@ -158,7 +158,7 @@ sequence and the vanishing of H³ of these 3-connected stages over ℤ and 𝔽�
   `S⁴∪_2e⁵` tests nothing: its multiplication-by-2 cochain map sits in degrees 4
   and 5, so `H⁴=0`, `H⁵=ℤ/2`, and every stable Spin bundle on it is trivial.
 
-*Needs:* GeneralizedCohomology G5.0 (`stableBSpin_hopfGenerator_cTwo`), G3;
+*Needs:* GeneralizedCohomology G5.0 (`stableBSpin_hopfGenerator_cTwo`), Layer 3;
 CharacteristicClasses (p₁, w₄, c₂ on finite classifying spaces); AlgebraicTopology
 Stage 8.10.
 
@@ -209,7 +209,7 @@ adjunction before realization.
 - `π₃String(n)=0→π₃Spin(n)=ℤ→π₂K(ℤ,2)=ℤ→π₂String(n)=0` is exact with the middle
   map an isomorphism.
 
-*Needs:* S1.1; GeneralizedCohomology G2, G2.10, G5.0, G5.6; DGFloer Layer 1
+*Needs:* S1.1; GeneralizedCohomology Layer 2, §G2.10, §G5.0, §G5.6; DGFloer Layer 1
 item 2 and Layer 11 item 3; AlgebraicTopology Stage 6, Stage 8.3, 8.5, 8.7, 8.10.
 
 ### 1.3 String structures, existence and the torsor (S1.3)
@@ -449,7 +449,7 @@ pairing and the forgetful map to rational Spin bordism.
 - Rational detection fails integrally: the framed S¹ with the Lie framing is
   nonzero in `Ω₁^fr=ℤ/2` but has no rational characteristic numbers.
 
-*Needs:* S1.2, S2.1; GeneralizedCohomology G5 (bundle-diagram interface), G5.3,
+*Needs:* S1.2, S2.1; GeneralizedCohomology Layer 5 (bundle-diagram interface), §G5.3,
 G5.6; DGFloer Layer 1 item 2 (cohomological Serre spectral sequence);
 GeometricTopology §§1.1, 1.3 and 1.5 (collars, gluing and tubular neighbourhoods); CharacteristicClasses C2 (Thom isomorphism).
 
@@ -1045,7 +1045,7 @@ after inverting 2.
 - The odd-primary comparison fails at 2: `π₁MSpin=ℤ/2` while `π₁MSO=0`, so
   `MSpin→MSO` is not an equivalence before inverting 2.
 
-*Needs:* BordismFormalGroups F3–F5; S2.2; CharacteristicClasses C2 (Thom
+*Needs:* BordismFormalGroups Layers 3–5; S2.2; CharacteristicClasses C2 (Thom
 isomorphism); DGFloer Layer 1 item 2 (homology Serre spectral sequence) and
 item 4 (Hurewicz modulo a Serre class); AlgebraicTopology Stage 8.5 (Whitehead).
 

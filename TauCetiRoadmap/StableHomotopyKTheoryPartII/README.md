@@ -860,7 +860,7 @@ One proof route is as follows. Specialize BordismFormalGroups §F6.5 finite-heig
 - Bott periodicity gives the same values in degrees 2 and −2. The negative value prevents treating KU as bounded below.
 - For the bounded-below comparison X=S, T₂(S)=S₂^∧ has π₀=ℤ₂, which is not rational. Thus raw rationality was proved for the height-one localized sphere and its modules, not for all trivial C₂-actions.
 
-*Needs:* GeneralizedCohomology G5.4 and TopologicalKTheory T1–T5 (KU, Bott and splitting); AInfCohomology §AI.7.2 (Spectral Tate diagonal); BordismFormalGroups §F6.5 (finite-action norm, Tate and transfers); BordismFormalGroups §F6.1 and §F6.5 (height-one finite-local Tate descent); GeneralizedCohomology G3.9 (derived completion and its function-spectrum model); BordismFormalGroups §F6.4 (smashing) and §F3 (ku_(2)≃BP⟨1⟩ and E(1) as the v₁-localization of BP⟨1⟩, giving E(1)≃KU_(2)).
+*Needs:* GeneralizedCohomology G5.4 and TopologicalKTheory T1–T5 (KU, Bott and splitting); AInfCohomology §AI.7.2 (Spectral Tate diagonal); BordismFormalGroups §F6.5 (finite-action norm, Tate and transfers); BordismFormalGroups §F6.1 and §F6.5 (height-one finite-local Tate descent); GeneralizedCohomology G3.9 (derived completion and its function-spectrum model); BordismFormalGroups §F6.4 (smashing) and Layer 3 (ku_(2)≃BP⟨1⟩ and E(1) as the v₁-localization of BP⟨1⟩, giving E(1)≃KU_(2)).
 
 
 ### Examples

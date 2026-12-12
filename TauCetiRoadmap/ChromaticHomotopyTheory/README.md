@@ -76,7 +76,7 @@ For homological Bousfield localization, L_(zero spectrum)S=0, L_SS=S and L_HℚS
 
 ### Dependencies
 
-GeneralizedCohomology G2–G3 and G5.1; gap:p-local-finite-duality; BordismFormalGroups F6.1; AlgebraicTopology Stage 4.
+GeneralizedCohomology Layers 2–3 and §G5.1; gap:p-local-finite-duality; BordismFormalGroups F6.1; AlgebraicTopology Stage 4.
 
 ## Layer 1: Oriented coefficient spectra and height
 
@@ -134,7 +134,7 @@ For connective periodic cofiber sequences, at p=2,n=1, the degree 2 v₁ quotien
 
 ### Dependencies
 
-GeneralizedCohomology G4.5/G5.4; BordismFormalGroups F1–F3/F5; ModularCurves §7E.
+GeneralizedCohomology G4.5/G5.4; BordismFormalGroups Layers 1–3 and 5; ModularCurves §§7.1, 7.3.
 
 ## Layer 2: Nilpotence, type and periodicity
 
@@ -218,7 +218,7 @@ The construction has the following API.
 
 - For the reflection mapping torus of S¹, 1−(−1)=2 on H₁(S¹); ker(2:ℤ→ℤ)=0 and coker(2)=ℤ/2, giving H₂=0 and H₁=ℤ⊕ℤ/2. Constant transport instead gives H₂=ℤ and H₁=ℤ².
 
-*Needs:* StableHomotopyKTheory §§7.21–7.23 (filtered spectra, exact couples and their spectral sequence) and §7.24 (strong convergence for exhaustive filtrations bounded below); AlgebraicTopology Stages 4–5 (cellular local systems, cellular approximation and fibration transport); GeneralizedCohomology G2 (smash and colimits) and G2.7 (HR-homology as singular homology, for the comparison at E=HR); DGFloer Layer 1 item 2 (the ordinary Serre spectral sequence, for the comparison at E=HR).
+*Needs:* StableHomotopyKTheory §§7.21–7.23 (filtered spectra, exact couples and their spectral sequence) and §7.24 (strong convergence for exhaustive filtrations bounded below); AlgebraicTopology Stages 4–5 (cellular local systems, cellular approximation and fibration transport); GeneralizedCohomology Layer 2 (smash and colimits) and §G2.7 (HR-homology as singular homology, for the comparison at E=HR); DGFloer Layer 1 item 2 (the ordinary Serre spectral sequence, for the comparison at E=HR).
 
 ### Examples
 
@@ -244,7 +244,7 @@ For the trivial C_p-action on KU_p^∧, identify π₀((KU_p^∧)^tC_p) with ℚ
 
 - At p=2, ((1+z)²−1)/z=2+z, so z=−2 and inverting z gives ℚ₂. At p=3 the equation is z²+3z+3=0, an Eisenstein polynomial, and the result is ℚ₃(ζ₃). Both are nonzero; their positive finite-height localizations are 0.
 
-*Needs:* GeneralAlgebraicKTheoryPartII §4.24 (localized Tate vanishing); GeneralAlgebraicKTheoryPartII §4.20 (height-one class equality); GeneralizedCohomology G5.4 (oriented KU); BordismFormalGroups F3 (Adams splitting of ku_(p) with its Bott action) and F6.5 (E(n)-locality of Landweber-exact theories and the K(n)-localization formula), or RefinedTraceMethods §6.8 (K(1)-localization as p-completed KU-localization); StableHomotopyKTheoryPartII §2.7 (Segal comparison) and §7.2 (uncompleted KU Tate coefficients); the Euler-inversion calculation in this subsection.
+*Needs:* GeneralAlgebraicKTheoryPartII §4.24 (localized Tate vanishing); GeneralAlgebraicKTheoryPartII §4.20 (height-one class equality); GeneralizedCohomology G5.4 (oriented KU); BordismFormalGroups Layer 3 (Adams splitting of ku_(p) with its Bott action) and BordismFormalGroups §F6.5 (E(n)-locality of Landweber-exact theories and the K(n)-localization formula), or RefinedTraceMethods §6.8 (K(1)-localization as p-completed KU-localization); StableHomotopyKTheoryPartII §2.7 (Segal comparison) and §7.2 (uncompleted KU Tate coefficients); the Euler-inversion calculation in this subsection.
 
 ### 4.2 Higher semiadditivity of chromatic local categories
 
@@ -296,7 +296,7 @@ The construction has the following API.
 
 - At n=0 and p=2 the fiber BA₅ of BA₅→* is connected and π-finite, but A₅ is simple of order 60, so its Postnikov tower has no refinement into layers B^kC_ℓ with ℓ prime. In Sp_ℚ the criterion applies directly: ΩBA₅ is a 60-point set, |ΩBA₅|=60 is invertible in ℚ, and Hℚ⊗Σ∞BA₅=0, in agreement with the vanishing of the reduced rational homology of a finite group. At n=1 the same map is excluded, since BA₅ is not 1-connected.
 
-*Needs:* GeneralAlgebraicKTheoryPartII §4.4 (ring acyclicity, for nil-conservativity), §4.14 (fiberwise comparison), §4.22 (localized norms) and §4.24 (telescopic Tate vanishing); EllipticCohomology E2 with gap:all-height-morava-realization; BordismFormalGroups F1/F3/F5 (p-series, regular residue cofibers and Weierstrass preparation), F6.2–F6.3 (nilpotence, type and finite localization), and F6.5 (finite-group norms, coherent local systems, and Kan extensions with their pointwise formula and composition); EnhancedDerivedSheaves E3 (coherent mates); StableHomotopyKTheory §3.18 (Postnikov towers); the Beck–Chevalley lemma, canonical norms, cardinalities, bootstrap, dimension formula and Ravenel–Wilson computation in this subsection.
+*Needs:* GeneralAlgebraicKTheoryPartII §4.4 (ring acyclicity, for nil-conservativity), §4.14 (fiberwise comparison), §4.22 (localized norms) and §4.24 (telescopic Tate vanishing); EllipticCohomology E2 with gap:all-height-morava-realization; BordismFormalGroups Layers 1, 3 and 5 (p-series, regular residue cofibers and Weierstrass preparation), §F6.2–F6.3 (nilpotence, type and finite localization), and §F6.5 (finite-group norms, coherent local systems, and Kan extensions with their pointwise formula and composition); EnhancedDerivedSheaves E3 (coherent mates); StableHomotopyKTheory §3.18 (Postnikov towers); the Beck–Chevalley lemma, canonical norms, cardinalities, bootstrap, dimension formula and Ravenel–Wilson computation in this subsection.
 
 ### 4.3 The sharp connectivity bound in periodic vanishing
 
@@ -387,7 +387,7 @@ This notion of faithful spectral Galois extension is used with the actual base a
 
 - For the trivial S₃-torsor, B=∏_(S₃)A has 6 factors, B⊗_A B has 36 factors and ∏_(S₃)B has 36 factors. Homotopy fixed points recover A and projection to one factor makes base change conservative.
 
-*Needs:* EllipticCohomology E1/E3/E6 (smooth level stacks, Γ(N) sheaves, sections and deck-group descent for all N≥1); ModularCurves §3D (naive level comparison with N inverted), §4C (level-three torsor) and §5B (ordered-basis schemes and their adjugate right action on column frames for N≥3); EllipticCohomology gap:elliptic-spectral-affineness and EnhancedDerivedSheaves gap:spectral-ringed-sites.
+*Needs:* EllipticCohomology E1/E3/E6 (smooth level stacks, Γ(N) sheaves, sections and deck-group descent for all N≥1); ModularCurves §4.3 (naive level comparison with N inverted), §3.5 (level-three torsor) and §5.2 (ordered-basis schemes and their adjugate right action on column frames for N≥3); EllipticCohomology gap:elliptic-spectral-affineness and EnhancedDerivedSheaves gap:spectral-ringed-sites.
 
 ### Examples
 

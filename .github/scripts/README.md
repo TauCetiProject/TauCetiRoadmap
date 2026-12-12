@@ -107,8 +107,11 @@ leave out; [`goals/README.md`](../../goals/README.md) gives the format. The
 script writes `goals/NAME-items.md`, every unit the roots need, read from the
 READMEs as `gen_umbrella.py` reads them (it imports that module), in the item
 format of a target list but without its marker, so the worker does not take
-work from it. Roots resolve through `roadmap_ids.py`; a root in `Completed/`,
-or a section of one that an item cites, gives items marked done. Its module docstring is the specification.
+work from it, unless the goal sets `assignable = true` and nothing refuses it
+(the goal resolves, its cycles are set aside, its exceptions are stated, and its
+keys and recorded state agree with every other list). Roots resolve through
+`roadmap_ids.py`; a root in `Completed/`, or a section of one that an item
+cites, gives items marked done. Its module docstring is the specification.
 
 Goals read three things the umbrellas do not: a list joined by `or` on a
 `*Needs:*` line is a choice of route, which holds the section and creates no
@@ -116,25 +119,55 @@ need; a reference read as a need that resolves to nothing holds the section,
 among them a section an archived roadmap does not define and a roadmap that
 does not exist (a name with the `TauCetiRoadmap.` prefix, or a CamelCase name
 that the README does not use as a source, right before a sign and a number in
-a statement of dependency, or a name an earlier commit given to the reader had);
+a statement of dependency, or, under `--validate BASE`, a name of a roadmap at
+`BASE`);
 and a layer with sections whose own text states needs is an item for that
 text. Their work is ordered on the stated graph less the edges
 `goals/cycle-exceptions.toml` sets aside, one reviewed list for every goal.
 
+A section has one state and one key across the umbrellas' target lists and
+the goals' items files: what one list records for it (`[x]`, `partial: #17`)
+is carried into the others, and an item's area heading and slug name one
+section in all of them, which has that one key in every list.
+
+Each item of an items file carries `fp:`, its section's fingerprint under
+`fingerprint-rule: 1`: a SHA-256 of the section's own text, its roadmap's
+opening material, its layer's introduction and Dependencies subsection, and the
+signatures of the `Suggested.lean` declarations the section names in code font
+(with the `variable`, `open` and other context commands in scope before them,
+and the fields and constructors of a structure, class or inductive type; not
+proofs).
+Editing one section changes its fingerprint only; editing a roadmap's
+conventions changes all of that roadmap's.
+
 - `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
   resolve, a cycle among a goal's items is not set aside, an exception is not
-  a stated dependency, or an items file or `goals/DIAGNOSTICS.md` is stale;
-  `--fix` writes them; `--stats` prints counts; `--graph FILE` writes the
+  a stated dependency, two lists record different state for a section, a
+  worker key names two sections, an assignable goal is refused, or an items
+  file, `goals/DIAGNOSTICS.md` or the state an umbrella's target list carries from the goals is stale;
+  it exits 1 when a file is stale or cannot be generated and 3 when every file
+  is as generated and a goal has a problem;
+  `--fix` writes them, and exits 3 when it wrote every file and found a
+  problem (an assignable goal's list is then written without its marker) and 1
+  when it could not write them all; `--stats` prints counts; `--graph FILE` writes the
   stated graph of every roadmap as JSON (units, edges with their places,
   holds, edges set aside, the cycles left, unresolved references);
+  `--changed BASE` lists, for the roadmaps whose files differ from the commit
+  `BASE`, the section ids whose fingerprint changed and which part did, the ids
+  removed, and the ids reassigned to a section of another title (fewer than half
+  the shorter title's words kept in order in the other). It reads `BASE` from the local repository
+  and always exits zero: it is for a reviewer to read.
   `--items FILE` prints the items file of a goal file kept anywhere, such as
   the example in `goals/README.md`, and writes nothing.
 
 [`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
-pull requests that touch them and uploads the graph as an artifact, and
-`sync-main.yml` regenerates the goals' files on `main` with the umbrellas. A
-goal of two sections takes about two seconds; `stated_graph`, the dependencies
-of every unit of the checkout, about forty-five.
+pull requests that touch them and uploads the graph as an artifact; on every
+pull request that touches a roadmap it runs `--validate BASE`, which fails on a
+goal the change makes invalid but not on items files it leaves stale, and puts
+`--changed BASE` in the job summary. `sync-main.yml` regenerates the goals'
+files on `main` with the umbrellas. The
+check reads the umbrellas too, about twenty seconds with `GRH`; `stated_graph`, the dependencies
+of every unit of the checkout, about fifty.
 
 ## `gen_umbrella.py`
 
@@ -231,7 +264,9 @@ Both files are generated from the roadmaps' READMEs:
   layer, with the slug
   `<Roadmap>.<id>` or `<Roadmap>.Layer<k>` (an id may go on with `:word` parts,
   `AI.0:integral.1`, whose colon the slug writes `-`), its `needs:`, and the roadmaps of
-  the goal that need it directly (`serves:`). `needs:` lists every stated
+  the goal that need it directly (`serves:`), and its section fingerprint
+  (`fp:`, under the rule the file's `fingerprint-rule` line names, the same as
+  in a goal's items file). `needs:` lists every stated
   dependency that survives cycle breaking. The slug comes from the item's own
   README alone: the id its heading starts with (other ids of the heading, such
   as `(A1.1)`, are aliases that citations resolve through, shown in brackets in
@@ -500,7 +535,12 @@ reports land all the same. With nothing else to land, the umbrellas go alone
 while the merge queue is empty, or once they were last written a day ago. They
 do not land after every roadmap merge: a move of `main` outside the merge queue
 makes the queue rebuild every candidate, and roadmaps merge many times a day,
-so the umbrellas may lag the roadmaps by up to a day. The
+so the umbrellas on `main` may lag the roadmaps by a day or more. The
+[`publish-lists`](../workflows/publish-lists.yml) workflow keeps them current on the branch `lists`:
+after every push to `main` it commits there `main`'s tree with the umbrellas and the goals' items
+files regenerated (`publish_lists.sh`), and a file `.lists-source` naming the commit of `main`, once
+both generators have written every file and both checks pass on the result (`gen_goals.py` exiting 3
+is a warning); otherwise the run fails and `lists` keeps its tip. The
 [`umbrellas`](../workflows/umbrellas.yml) workflow checks pull requests that touch
 `umbrellas/` or the generator, at the pull request's head commit: it runs
 `test_gen_umbrella.py`, which runs the generator on throwaway trees, and then the

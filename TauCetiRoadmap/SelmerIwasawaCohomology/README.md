@@ -109,7 +109,7 @@ Prove this as follows. `μ_{p^m}(K)` has at most `p^m` elements `(card_rootsOfUn
 
 This is the finiteness hypothesis of Rubin's Proposition B.2.3 for `i = 1`.
 
-*Needs:* Mathlib `card_rootsOfUnity`; Mathlib `rootsOfUnity`; Mathlib `CategoryTheory.Functor.isMittagLeffler_of_exists_finite_range`; DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*).
+*Needs:* Mathlib `card_rootsOfUnity`; Mathlib `rootsOfUnity`; Mathlib `CategoryTheory.Functor.isMittagLeffler_of_exists_finite_range`; Tau Ceti's module towers (*Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`).
 
 ### 0.8 The p-adic Kummer identification
 
@@ -125,7 +125,7 @@ Prove this as follows. Milnor sequence `0 → lim^1 H⁰(G_K, μ_{p^m}) → H¹(
 
 For `K = ℚ` the identification holds with the completion, and `ℚ^× ⊗ ℤ_p → H¹(G_ℚ, ℤ_p(1))` is not surjective.
 
-*Needs:* §0.6 (The limit Kummer map); §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); §0.5 (Profinite topology on the local Kummer comparison); DerivedModuleAlgebra §1.T.1 (*The Milnor sequence for towers of complexes*); PerfectoidTowers §P9.0 (*Comparison with the canonical carrier for compact coefficients*).
+*Needs:* §0.6 (The limit Kummer map); §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); §0.5 (Profinite topology on the local Kummer comparison); Tau Ceti's module towers (*The Milnor sequence for towers of complexes*, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ComplexTower.homologyToLim_surjective`); PerfectoidTowers §P9.0 (*Comparison with the canonical carrier for compact coefficients*).
 
 ### 0.9 The Kummer identification for S-units
 
@@ -139,7 +139,7 @@ Prove this as follows. The Kummer sequence for `G_{F,S}: 0 → 𝓞_{F,S}^×/p^m
 
 The tower limit is §§3.1 and 4.19; Burungale–Tian §2.2.3 is a downstream Iwasawa étale-cohomology application (§3.15).
 
-*Needs:* §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); HeightsAndUnits §4.2 (S-unit rank); ArithmeticGaloisDuality §R02.3.0c (S-unit rank and cardinality adapter on the pinned `Set.unit_fg`, and Completion of S-units); DerivedModuleAlgebra §1.T.1 (*The Milnor sequence for towers of complexes*); ArithmeticGaloisDuality §R02.3.3 (*The Kummer sequence for S-units*).
+*Needs:* §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); HeightsAndUnits §4.2 (S-unit rank); ArithmeticGaloisDuality §R02.3.0c (S-unit rank and cardinality adapter on the pinned `Set.unit_fg`, and Completion of S-units); Tau Ceti's module towers (*The Milnor sequence for towers of complexes*, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ComplexTower.homologyToLim_surjective`); ArithmeticGaloisDuality §R02.3.3 (*The Kummer sequence for S-units*).
 
 ### 0.10 Which inverse-limit hypotheses hold
 
@@ -153,7 +153,7 @@ Prove this as follows. `H⁰`: use §0.7. `H¹` for the full `G_K`: finite-level
 
 Every interchange of `H²` with an inverse limit cites one of the three cases above.
 
-*Needs:* §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); §0.5 (Profinite topology on the local Kummer comparison); §0.9 (The Kummer identification for S-units); DerivedModuleAlgebra §1.T.1 (*The Milnor sequence for towers of complexes*); Tau Ceti `explicitCoeff1_kummerCoeffPow_kummerMap` (Scope and ownership); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); §0.6 (The limit Kummer map).
+*Needs:* §0.7 (The system `μ_{p^m}(K)` is Mittag-Leffler); §0.5 (Profinite topology on the local Kummer comparison); §0.9 (The Kummer identification for S-units); Tau Ceti's module towers (*The Milnor sequence for towers of complexes*, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ComplexTower.homologyToLim_surjective`); Tau Ceti `explicitCoeff1_kummerCoeffPow_kummerMap` (Scope and ownership); Tau Ceti's module towers (*Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`); §0.6 (The limit Kummer map).
 
 ### 0.11 Cup products and Shapiro under p-adic Kummer
 
@@ -738,7 +738,7 @@ Prove this as follows. Apply §2.19 (iii) with `Σ=Σ_p` and `Σ_0=∅` at each 
 
 The `lim¹` bookkeeping is explicit.
 
-*Needs:* §2.19 (Poitou–Tate for Selmer groups); §2.18 (Selmer groups of `T` and `W` as limits); DerivedModuleAlgebra §1.T.1 (*The six-term sequence of `lim` and `lim¹`*); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); Mathlib `PontryaginDual`.
+*Needs:* §2.19 (Poitou–Tate for Selmer groups); §2.18 (Selmer groups of `T` and `W` as limits); Tau Ceti's module towers (*The six-term sequence of `lim` and `lim¹`*, `TauCeti.ModuleTower.connecting`, `TauCeti.ModuleTower.exact_limMap_connecting`, `TauCeti.ModuleTower.exact_connecting_limOneMap`); Tau Ceti's module towers (*Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`); Mathlib `PontryaginDual`.
 
 ### 2.21 Selmer complex as a mapping fibre
 
@@ -1785,7 +1785,7 @@ The library targets include the following operations and identities:
 
 `H⁰_Iw = 0` is a consequence of `p^∞ |` #`Γ`, not an assumption; torsion of `H²_Iw` is not asserted here (see §3.4).
 
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.4 (`arithmeticIwasawaCochains`, `arithmeticIwasawaCochains.shapiro`); IntegralIwasawaTheory §10.0 (`derivedArithmeticTower`, `compactArithmeticShapiro`); IntegralIwasawaTheory §10.2 (`arithmeticIwasawaComplex`, cyclotomic towers of finite abelian extensions); §2.9 (Compact and rational Galois Selmer groups); DerivedModuleAlgebra §1.T.1 (*Mittag-Leffler towers have vanishing `lim¹`*); ArithmeticGaloisDuality §R02.1.2 (*Tate's inverse-limit theorem*); ArithmeticGaloisDuality §R02.4.4 (*Finiteness of Galois cohomology with restricted ramification*); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); TauCetiRoadmap.ProfiniteCohomology Layer 7; TauCetiRoadmap.ProfiniteCohomology Layer 10.
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.4 (`arithmeticIwasawaCochains`, `arithmeticIwasawaCochains.shapiro`); IntegralIwasawaTheory §10.0 (`derivedArithmeticTower`, `compactArithmeticShapiro`); IntegralIwasawaTheory §10.2 (`arithmeticIwasawaComplex`, cyclotomic towers of finite abelian extensions); §2.9 (Compact and rational Galois Selmer groups); Tau Ceti's module towers (*Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`); ArithmeticGaloisDuality §R02.1.2 (*Tate's inverse-limit theorem*); ArithmeticGaloisDuality §R02.4.4 (*Finiteness of Galois cohomology with restricted ramification*); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); TauCetiRoadmap.ProfiniteCohomology Layer 7; TauCetiRoadmap.ProfiniteCohomology Layer 10.
 
 ### 3.2 Shapiro's lemma for Iwasawa cohomology
 
@@ -2138,7 +2138,7 @@ Prove this as follows. Higher direct images are sheafifications of `V ↦ H^q(V 
   by `p`, so the module colimit is `ℚ_p` via `[a,n] ↦ p^(−n)a`; for `V = ℚ_p` it is also
   `ℚ_p`. These nonzero restriction colimits are distinct from the corestriction limits above.
 
-*Needs:* §2.9 (Compact and rational Galois Selmer groups); §3.1 (Iwasawa cohomology); §3.5 (Universal norms are unramified away from `p`); DerivedModuleAlgebra §1.T.1 (*The Milnor sequence for towers of complexes*; *Mittag-Leffler towers have vanishing `lim¹`*; *The six-term sequence of `lim` and `lim¹`*); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); ArithmeticGaloisDuality §R02.3.1 (*The Galois group `G_{K,S}` of the maximal extension unramified outside `S`*); ArithmeticGaloisDuality §R02.3.3 (*The S-idele classes as a quotient of the idele classes*); ArithmeticGaloisDuality §R02.4.4 (*Finiteness of Galois cohomology with restricted ramification*; *Cohomological dimension of `G_{K,S}`*; *High-degree cohomology of the S-units*); SchemeAndStackFoundations §§1.1, 2.1, 2.2, 2.11, 2.15; TauCetiRoadmap.ClassFieldTheory (global Brauer group); TauCetiRoadmap.LocalFieldsRamification Layer 4; TauCetiRoadmap.ProfiniteCohomology Layer 11; Mathlib `Algebra.IsUnramifiedAt`, `Algebra.FormallyEtale`; NoncommutativeAndEquivariantIwasawa §F.4 (cochain/étale comparison).
+*Needs:* §2.9 (Compact and rational Galois Selmer groups); §3.1 (Iwasawa cohomology); §3.5 (Universal norms are unramified away from `p`); Tau Ceti's module towers (*The Milnor sequence for towers of complexes*, `TauCeti.ComplexTower.limOneToHomology_injective`, `TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`, `TauCeti.ComplexTower.homologyToLim_surjective`; *Mittag-Leffler towers have vanishing `lim¹`*, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`; *The six-term sequence of `lim` and `lim¹`*, `TauCeti.ModuleTower.connecting`, `TauCeti.ModuleTower.exact_limMap_connecting`, `TauCeti.ModuleTower.exact_connecting_limOneMap`); PerfectoidTowers §P9.0 (*Continuous cochains into an inverse limit*); ArithmeticGaloisDuality §R02.3.1 (*The Galois group `G_{K,S}` of the maximal extension unramified outside `S`*); ArithmeticGaloisDuality §R02.3.3 (*The S-idele classes as a quotient of the idele classes*); ArithmeticGaloisDuality §R02.4.4 (*Finiteness of Galois cohomology with restricted ramification*; *Cohomological dimension of `G_{K,S}`*; *High-degree cohomology of the S-units*); SchemeAndStackFoundations §§1.1, 2.1, 2.2, 2.11, 2.15; TauCetiRoadmap.ClassFieldTheory (global Brauer group); TauCetiRoadmap.LocalFieldsRamification Layer 4; TauCetiRoadmap.ProfiniteCohomology Layer 11; Mathlib `Algebra.IsUnramifiedAt`, `Algebra.FormallyEtale`; NoncommutativeAndEquivariantIwasawa §F.4 (cochain/étale comparison).
 
 ### 3.16 Lattice independence, twists and degree-one specialization
 

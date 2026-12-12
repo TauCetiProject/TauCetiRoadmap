@@ -273,7 +273,7 @@ Use `ClassicalAlgebraic.IsUniversallyLocallyAcyclic` and `ClassicalAlgebraic.rel
 
 Construct the extension by descent of the perfect-constructible data and comparison maps to finitely generated `ℤ/n`-subalgebras, decomposition into prime-power coefficient factors, and descent over qcqs scheme charts. Prove independence of these presentations, compatibility with derived scalar extension and agreement with the supplied interface on its domain. Universal strict-local acyclicity is tested within the finite-Tor range; bounded constructibility alone does not imply it is a kernel adjoint. The analytification comparison is the next target.
 
-*Needs:* ClassicalAdicEtaleCohomology §5.6 (`ClassicalAlgebraic.IsUniversallyLocallyAcyclic`, `ClassicalAlgebraic.relativeDuality`), `EtaleCohomologyFoundations F.2 and F.5–F.6`, EnhancedDerivedSheaves §§E1.4 and E2.6.
+*Needs:* ClassicalAdicEtaleCohomology §5.6 (`ClassicalAlgebraic.IsUniversallyLocallyAcyclic`, `ClassicalAlgebraic.relativeDuality`), `EtaleCohomologyFoundations F.2.1–F.2.7 and F.5–F.6`, EnhancedDerivedSheaves §§E1.4 and E2.6.
 
 **Checks.**
 

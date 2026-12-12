@@ -114,7 +114,7 @@ For a finite locally free E/S and a strictly increasing admissible rank list, co
   give incidence value ε≠0. Their reduced points are nested, but the two
   subbundles do not form a flag; testing only geometric points loses the ideal.
 
-*Needs:* ModularCurves §0G; the native `Module.Grassmannian.scheme`,
+*Needs:* ModularCurves §0.7; the native `Module.Grassmannian.scheme`,
 `Module.Grassmannian.schemeHomEquiv` and `Module.Grassmannian.isProper_toSpec`
 over affine bases; the native tensor product with its pullback comparisons
 `Scheme.Modules.isIso_pullback_δ_of_isQuasicoherent` and
@@ -946,7 +946,7 @@ Construct the natural graded map from the homogeneous coordinate algebra of a ch
 
 For type A Grassmannians and flags consume GroebnerGeometry G5's polynomial maximal-minor/flag-minor straightening bases, certified orders and initial algebra. The coordinate minors of a frame over a commutative ring are the native `TauCeti.plucker`, with the change-of-frame law `TauCeti.plucker_sum_smul`. Identify every coordinate minor with the actual determinant universal section and its dual T-weight. Prove the complete homogeneous ideal and geometric Schubert restriction ideal, standard-on-X(w) basis and Schubert-union support criterion. The scheme ideal, section restriction and multigrading are part of this comparison; algebraic pointwise vanishing over a field is not the full relative scheme proof.
 
-*Needs:* GroebnerGeometry G5 polynomial straightening and initial algebra; the native `TauCeti.plucker`; S1.1 and S6.1 for the universal determinant sections and scheme comparison. The standard monomial basis of the Plücker coordinate ring of the Grassmannian, with straightening relations expressing each nonstandard monomial in standard ones, is CFL §1.1, p. 1 (CFL lines 22–32), with the Schubert varieties indexed by the same increasing sequences; that the standard monomials restrict to a basis of the dual of a generalized Demazure module is LLM Theorem 4, p. 299 (LLM line 263), and Theorem 6, p. 301 (line 338) identifies that dual with the sections on the Bott–Samelson variety and on its image, a Schubert variety when the module is a Demazure module (lines 333–335).
+*Needs:* GroebnerGeometry Layer 5 polynomial straightening and initial algebra; the native `TauCeti.plucker`; S1.1 and S6.1 for the universal determinant sections and scheme comparison. The standard monomial basis of the Plücker coordinate ring of the Grassmannian, with straightening relations expressing each nonstandard monomial in standard ones, is CFL §1.1, p. 1 (CFL lines 22–32), with the Schubert varieties indexed by the same increasing sequences; that the standard monomials restrict to a basis of the dual of a generalized Demazure module is LLM Theorem 4, p. 299 (LLM line 263), and Theorem 6, p. 301 (line 338) identifies that dual with the sections on the Bott–Samelson variety and on its image, a Schubert variety when the module is a Demazure module (lines 333–335).
 
 ### 6.3 Minuscule induction (S6.3)
 
@@ -974,7 +974,7 @@ For arbitrary finite root type and dominant λ use S4's geometric path sections 
 
 Give the compatible ideal and multiplication API: for the fixed-Borel Schubert family, basis vectors failing its support test span the vanishing ideal, ideal intersections/sums match its reduced unions/intersections, and restriction maps are coordinate projections in that compatible basis. Mixed standard/opposite intersections keep their actual S5.2 ideal identities; any section basis or surjectivity comparison there requires its own proved restriction/vanishing hypothesis, not this fixed-Borel assertion. For each normal Schubert variety and the full flag, prove projective normality and normal generation in the ample/actual embedding lane using these all-degree maps and integrality, not by defining the section ring to be the coordinate ring. Reduced unions retain their all-degree coordinate/section comparison and normal-generation theorem, but are not asserted normal without an actual normality hypothesis; a reducible union can fail normality along its intersections. For the toric degeneration of the flag coordinate ring consume GroebnerGeometry G5's Rees/SAGBI comparison and identify the initial algebra; an associated graded toric algebra does not make the original flag algebra toric. General path-based degenerations may be unions of toric components and must keep their actual fan/valuation hypotheses.
 
-*Needs:* S5.2, S5.5–5.6; S6.1–6.4; GroebnerGeometry G5 for the Rees/initial-algebra comparison. Normality is asserted only for the normal Schubert components, not their reducible unions. Normal generation on Schubert varieties is Ramanathan1987 Theorem 3.11(i), p. 86 (line 950); with S5.4's normality it gives projective normality, and arithmetic Cohen–Macaulayness in every ample embedding is Theorem 4.2(ii), p. 88 (line 1044).
+*Needs:* S5.2, S5.5–5.6; S6.1–6.4; GroebnerGeometry Layer 5 for the Rees/initial-algebra comparison. Normality is asserted only for the normal Schubert components, not their reducible unions. Normal generation on Schubert varieties is Ramanathan1987 Theorem 3.11(i), p. 86 (line 950); with S5.4's normality it gives projective normality, and arithmetic Cohen–Macaulayness in every ample embedding is Theorem 4.2(ii), p. 88 (line 1044).
 
 ### Examples
 

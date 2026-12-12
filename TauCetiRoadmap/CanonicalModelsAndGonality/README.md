@@ -474,7 +474,7 @@ The API includes:
 - For a smooth plane cubic, `3m=m·3+1−1` and geometric genus one, so arithmetic genus one and delta zero.
 - For the cuspidal cubic `k[s³,s²t,t³]`, degree-`m` dimensions are `3m` and `3m+1` in the ring and its normalization; `p_a=1`, `g=0`, and integer delta is one. The conductor cannot kill this persistent difference.
 
-*Needs:* §§2.1–2.2; GroebnerGeometry G4, eventual Hilbert polynomials and graded sheafification/global-section comparison; SchemeAndStackFoundations §0.20, finite normalization, and §2.6, Serre vanishing; Tau Ceti high-degree Riemann–Roch.
+*Needs:* §§2.1–2.2; GroebnerGeometry Layer 4, eventual Hilbert polynomials and graded sheafification/global-section comparison; SchemeAndStackFoundations §0.20, finite normalization, and §2.6, Serre vanishing; Tau Ceti high-degree Riemann–Roch.
 
 ### 2.4 Base points and very ampleness
 
@@ -589,7 +589,7 @@ The API includes:
 - For a smooth cubic, the normalization is an isomorphism and both genera are one.
 - For the cuspidal cubic, the image has `h¹=1` while its normalization has `h¹=0`; the comparison gives arithmetic genus one without assuming smoothness.
 
-*Needs:* §§2.1–2.3; AlgebraicCurves Layer 12, regular model and line-bundle dictionary; GroebnerGeometry G4, eventual Hilbert polynomials and graded sheafification/global-section comparison; SchemeAndStackFoundations §§0.3, 0.20, 2.6, 3.3, Proj, finite normalization, Serre vanishing and singular Riemann–Roch.
+*Needs:* §§2.1–2.3; AlgebraicCurves Layer 12, regular model and line-bundle dictionary; GroebnerGeometry Layer 4, eventual Hilbert polynomials and graded sheafification/global-section comparison; SchemeAndStackFoundations §§0.3, 0.20, 2.6, 3.3, Proj, finite normalization, Serre vanishing and singular Riemann–Roch.
 
 ### Examples
 
@@ -1720,7 +1720,7 @@ field finite over `κ`), and use 1.7. With 1.8: **for a curve over `ℚ` with go
 for a curve over `ℚ` at a prime of good reduction; the proof above gives it for every `R` and `𝒳`
 as above.)
 
-*Needs:* §§1.2, 1.7–1.8; Tau Ceti `TauCeti.genericFiber`, `TauCeti.specialFiber`; StableReduction Layer 0; ModularCurves §0A.1, §0A.4–0A.5; JacobianChallenge Layer C, upper semicontinuity.
+*Needs:* §§1.2, 1.7–1.8; Tau Ceti `TauCeti.genericFiber`, `TauCeti.specialFiber`; StableReduction Layer 0; ModularCurves §0.1; JacobianChallenge Layer C, upper semicontinuity.
 
 ### 9.4 The LMFDB model dictionary
 

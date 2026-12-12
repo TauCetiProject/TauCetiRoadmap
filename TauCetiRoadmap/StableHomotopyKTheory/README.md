@@ -234,7 +234,7 @@ Prove the filtered-colimit homology comparison for each unital ring R, fixed lef
 
 (Q §1, Prop. 3 and proof, LNM p. 92; W IV Exercise 3.5, p. IV.34.)
 
-*Needs:* §1.13, §1.6, AlgebraicTopology 2.2, M.
+*Needs:* §1.13, §1.6, Tau Ceti's `TopPair.singularHomologyFunctor`, M.
 
 ### 1.18 Path components of a classifying space
 
@@ -355,7 +355,7 @@ Deduce the local-coefficient homology comparison for small C and morphism-invert
 
 (Q §1 'The homology of BC', unnumbered display before formula (1), LNM p. 91; W IV Local coefficients 3.5.1, p. IV.29.)
 
-*Needs:* §1.24, §1.23, §1.3, AlgebraicTopology 4.3, §1.26.
+*Needs:* §1.24, §1.23, §1.3, §1.26, AlgebraicTopology 4.3.
 
 ### 1.28 Classifying spaces of translation categories
 
@@ -614,7 +614,7 @@ Construct the forward-comma comparison map B(F↓d)→hofib(BF,[d]), with projec
 
 (W IV Example 3.2.3, p. IV.26; Q §1, LNM p. 96.)
 
-*Needs:* GeneralizedCohomology G2.10, §1.10, §2.7, §1.8, M.
+*Needs:* §1.10, §2.7, §1.8, GeneralizedCohomology G2.10, M.
 
 ### 2.12 Quasi-fibrations
 
@@ -752,7 +752,7 @@ Prove realization invariance under levelwise weak equivalences: a levelwise weak
 
 (NS Appendix C, Prop. C.3, p. 161; W IV Thm. 3.6.1(i), p. IV.29.)
 
-*Needs:* §2.19, §2.21, §2.18, AlgebraicTopology 4.5, §2.1, §2.22.
+*Needs:* §2.19, §2.21, §2.18, §2.1, §2.22, AlgebraicTopology 4.5.
 
 ### 2.24 Realising levelwise homotopy fibre sequences
 
@@ -760,7 +760,7 @@ Prove the connected realization fiber sequence: a map of proper simplicial space
 
 (Waldhausen 1978, Lemma 5.2, as used in the proof of W V Prop. 1.7, p. V.8; BF Appendix B, connectedness observation following Thm. B.4, p. 121.)
 
-*Needs:* §2.23, §2.12, §2.14, GeneralizedCohomology G2.10, §2.18, §2.15, §2.16.
+*Needs:* §2.23, §2.12, §2.14, §2.18, §2.15, §2.16, GeneralizedCohomology G2.10.
 
 ### 2.25 The π_*-Kan fibre-square theorem
 
@@ -774,7 +774,7 @@ For a square V→X over W→Y of bisimplicial sets, assume every vertical row is
 
 (BF Appendix B, §B.3, criterion B.3.1 and Thm. B.4, pp. 119–121; proof pp. 121–128.)
 
-*Needs:* GeneralizedCohomology G2.10, §2.23, §2.18, AlgebraicTopology 8.2.
+*Needs:* §2.23, §2.18, GeneralizedCohomology G2.10, AlgebraicTopology 8.2.
 
 ### 2.26 Bousfield–Kan homotopy colimit of a diagram of spaces
 
@@ -1167,7 +1167,7 @@ For abelian CW X, construct the Postnikov tower with principal K(πₙX,n) fibre
 
 (H AT §4.3, Thm. 4.69, p. 412.)
 
-*Needs:* §3.14, DGFloer Layer 1 item 4, GeneralizedCohomology G2.10, AlgebraicTopology 8.10, §3.17, §3.18.
+*Needs:* §3.14, §3.17, §3.18, DGFloer Layer 1 item 4, GeneralizedCohomology G2.10, AlgebraicTopology 8.10.
 
 ### 3.21 Obstructions to extending maps through a principal fibration
 
@@ -1193,7 +1193,7 @@ For a connected abelian CW space X and a CW pair (W,V), prove the abelian-target
 
 (H AT §4.3, Cor. 4.73, p. 417.)
 
-*Needs:* §3.21, §3.20, AlgebraicTopology 4.5 and 8.9, §3.18.
+*Needs:* §3.21, §3.20, §3.18, AlgebraicTopology 4.5 and 8.9.
 
 ### 3.23 Homology Whitehead theorem for abelian spaces
 
@@ -1201,7 +1201,7 @@ Prove the abelian-space homology Whitehead theorem: an integral homology isomorp
 
 (H AT §4.3, Prop. 4.74 with proof, p. 418.)
 
-*Needs:* §3.22, §3.14, AlgebraicTopology 4.5 and 8.5, §3.16.
+*Needs:* §3.22, §3.14, §3.16, AlgebraicTopology 4.5 and 8.5.
 
 ### 3.24 Homology isomorphisms between H-spaces are homotopy equivalences
 
@@ -1310,7 +1310,7 @@ For a connected CW fibre sequence F→E→B, plus f:E→E⁺ at perfect normal P
 
 (W IV Def. 1.4 and Lemma 1.6, pp. IV.4–5, together with homotopy-pullback pasting in §2.10. Exercise 1.9, p. IV.15, is the universal-central-extension specialisation of §3.33, not a statement of the general closure theorem.)
 
-*Needs:* §3.25, AlgebraicTopology 5.5, §2.8, §2.10, §3.6, §3.7, §3.26, §2.7, DGFloer Layer 1 item 2 (CW approximation).
+*Needs:* §3.25, §2.8, §2.10, §3.6, §3.7, §3.26, §2.7, AlgebraicTopology 5.5, DGFloer Layer 1 item 2 (CW approximation).
 
 ### 3.33 The plus-construction fibration of a universal central extension
 
@@ -1348,7 +1348,7 @@ For C equal to finitely generated, finite P-primary or P-primary torsion abelian
 
 (H SS 1 'Serre Classes', Theorems 1.7 and 1.8, p. 14; HK III Remark 2.3.20, pp. 48–49.)
 
-*Needs:* §3.14, §3.20, DGFloer Layer 1 item 4, AlgebraicTopology 8.3, §3.34, §3.35.
+*Needs:* §3.14, §3.20, §3.34, §3.35, DGFloer Layer 1 item 4, AlgebraicTopology 8.3.
 
 ### 3.37 Rational homotopy of H-spaces (Cartan–Serre)
 
@@ -1588,7 +1588,7 @@ The comparison of stable groups is the unique group isomorphism carrying each fi
 
 (W III, Lem. 1.3.2 and Whitehead Lem. 1.3.3, p. 4; W IV Exercise 1.11, p. IV.15; Exercise 4.9, p. IV.46.)
 
-*Needs:* AlgebraicKTheory A1, §3.25, §3.28, §1.31, §4.6, §4.13, §3.12, §1.17, §3.15, §3.27, M.
+*Needs:* §3.25, §3.28, §1.31, §4.6, §4.13, §3.12, §1.17, §3.15, §3.27, AlgebraicKTheory A1, M.
 
 ### 4.15 Based free modules and projective complements
 
@@ -1700,7 +1700,7 @@ Construct the permutative strictification, the permutative category of a symmetr
 
 (C §1.2, final paragraph, printed p. 10; J. P. May, E∞ spaces, group completions, and permutative categories, LMS Lecture Note Ser. 11 (1974), §4, for the word strictification; the map invariance follows from the strong monoidal inverse and §1.10.)
 
-*Needs:* §4.3, BordismFormalGroups F6.5 (symmetric coherence), §1.10, M.
+*Needs:* §4.3, §1.10, BordismFormalGroups F6.5 (symmetric coherence), M.
 
 ### 4.24 Segal’s summing-functor construction
 
@@ -1726,7 +1726,7 @@ For small C with zero object and finite sums, define the summing-functor categor
 
 (C §1.2, Def. 1, Prop. 2 with proof, Thm. 3, Examples 4–5, pp. 6–8; BS Appendix §12, Prop. 12.10, Cor. 12.12 and Def. 12.13, p. 58.)
 
-*Needs:* GeneralizedCohomology G2.8, §1.11, M.
+*Needs:* §1.11, GeneralizedCohomology G2.8, M.
 
 ### 4.25 The Segal E∞-monoid N(C) of a symmetric monoidal groupoid
 
@@ -1755,7 +1755,7 @@ For symmetric monoidal groupoid C, define the coherent-subset Γ-space by cohere
 
 (BS Appendix §12, Construction 12.5 and Remark 12.6, pp. 56–57; C §1.2, Def. 1 and Prop. 2, pp. 6–7, for summing functors.)
 
-*Needs:* GeneralizedCohomology G2.8, BordismFormalGroups F6.5, §4.1, §4.24, §1.11, §1.34, §1.33.
+*Needs:* §4.1, §4.24, §1.11, §1.34, §1.33, GeneralizedCohomology G2.8, BordismFormalGroups F6.5.
 
 ### 4.26 Picard groupoids are exactly the grouplike N(C)
 
@@ -1763,7 +1763,7 @@ Prove the very-special/Picard criterion: every object is tensor-invertible iff �
 
 (BS Appendix §12, Prop. 12.15 and the paragraph after it, pp. 58–59.)
 
-*Needs:* §4.25, GeneralizedCohomology G2.8, §1.34.
+*Needs:* §4.25, §1.34, GeneralizedCohomology G2.8.
 
 ### 4.27 Classical Grothendieck–Witt plus spaces
 
@@ -2020,7 +2020,7 @@ For (k−1)-connected X and (l−1)-connected Y, the (k+l−1)-connectivity of X
 
 (S II, Prop. 5.22, p. 264.)
 
-*Needs:* GeneralizedCohomology G2.4 and G3.8, §5.11, §5.10.
+*Needs:* §5.11, §5.10, GeneralizedCohomology G2.4 and G3.8.
 
 ### 5.13 Operads and E∞-algebras in symmetric spectra
 
@@ -2153,7 +2153,7 @@ Use GeneralizedCohomology G2.5’s sequential/symmetric Quillen equivalence, inc
 
 (BS Appendix §12, Def. 12.8 and footnote 29, p. 57; HSS Thm. 4.3.2, p. 42.)
 
-*Needs:* GeneralizedCohomology G2.1–G2.6 and G3.8, §5.10, BordismFormalGroups F6.5.
+*Needs:* §5.10, GeneralizedCohomology G2.1–G2.6 and G3.8, BordismFormalGroups F6.5.
 
 ### 5.19 Picard groupoids are 1-truncated connective spectra
 
@@ -2167,7 +2167,7 @@ For a Picard groupoid C, construct K(C) with zero space BC, π₀=iso-classes, �
 
 (BS Appendix §12, after the proof of Prop. 12.15, p. 59.)
 
-*Needs:* GeneralizedCohomology G2.8, §4.26, §1.34, GeneralizedCohomology G3.8.
+*Needs:* §4.26, §1.34, GeneralizedCohomology G2.8, GeneralizedCohomology G3.8.
 
 ### Examples
 
@@ -2209,7 +2209,7 @@ The weak-equivalence subcategory need not satisfy an extra extension axiom. **AP
 
 (S I, Example 3.50, pp. 55–57; W IV §8.3, the Waldhausen-structure paragraphs before Definition 8.3.1, pp. IV.67–68, and Infinite Loop Structure 8.5.5, p. IV.69; Waldhausen, §§1.1–1.3, pp. 318–330.)
 
-*Needs:* GeneralizedCohomology G2.2, §2.17, §2.18, M. Build the category, exact functors, S-diagrams and K₀ presentation first, then the iterated spectrum and its component presentation.
+*Needs:* §2.17, §2.18, GeneralizedCohomology G2.2, M. Build the category, exact functors, S-diagrams and K₀ presentation first, then the iterated spectrum and its component presentation.
 
 ### 6.2 The iterated S.-construction is a connective Ω-spectrum
 
@@ -2376,7 +2376,7 @@ Form S/p∞ as the telescope of the inclusions, and identify its degree-zero hom
 
 (S II, §9.3, p. 303; W IV 2.9 The ℓ-adic completion, p. IV.22.)
 
-*Needs:* §7.7, GeneralizedCohomology G3.4 and G3.7, §7.4, §5.10, §7.2.
+*Needs:* §7.7, §7.4, §5.10, §7.2, GeneralizedCohomology G3.4 and G3.7.
 
 ### 7.9 Countable abelian towers and comparison with spectral limits
 
@@ -2417,7 +2417,7 @@ Apply Milnor to §7.7's mod-p-power reduction tower, retaining the lim¹ term in
 
 (W IV 2.9 The ℓ-adic completion, p. IV.22.)
 
-*Needs:* §7.9, GeneralizedCohomology G3.9, §7.4, §7.7.
+*Needs:* §7.9, §7.4, §7.7, GeneralizedCohomology G3.9.
 
 ### 7.12 General Moore spectra and their mapping sequence
 
@@ -2431,7 +2431,7 @@ For an abelian group A whose p-primary torsion is killed by some pᴺ, prove the
 
 (S II, Thm. 9.9(iv), (9.10), p. 304.)
 
-*Needs:* GeneralizedCohomology G3.9, §7.8, §7.1.
+*Needs:* §7.8, §7.1, GeneralizedCohomology G3.9.
 
 ### 7.13 Completion for finitely generated homotopy
 
@@ -2453,7 +2453,7 @@ Use GeneralizedCohomology G3.9’s sphere localization S[1/p] and derived comple
 
 (S II, Remark 9.8 and Thm. 9.9, pp. 303–304; W IV 2.9, p. IV.22.)
 
-*Needs:* GeneralizedCohomology G3.9, §7.9, GeneralizedCohomology G3.4 and G3.7, §7.8, GeneralizedCohomology G3.8, §5.10.
+*Needs:* §7.9, §7.8, §5.10, GeneralizedCohomology G3.9, GeneralizedCohomology G3.4 and G3.7, GeneralizedCohomology G3.8.
 
 ### 7.15 Closure properties of complete spectra
 
@@ -2507,7 +2507,7 @@ Use GeneralizedCohomology G5.6’s rational stable-stem vanishing, Sℚ≃Hℚ a
 
 (S II, Thm. 9.6, p. 302; S I, Thm. 1.9, p. 12.)
 
-*Needs:* GeneralizedCohomology G3.9 and G5.6, GeneralizedCohomology G2.7, GeneralizedCohomology G3.8, §5.10, GeneralizedCohomology G2.4.
+*Needs:* §5.10, GeneralizedCohomology G3.9 and G5.6, GeneralizedCohomology G2.7, GeneralizedCohomology G3.8, GeneralizedCohomology G2.4.
 
 ### 7.20 The arithmetic fracture square
 
@@ -2515,7 +2515,7 @@ For every E the arithmetic fracture square, with vertices E, ∏ₚE∧ₚ, Eℚ
 
 (S II, Thm. 9.9(i)–(ii) and the following paragraph, p. 304.)
 
-*Needs:* BordismFormalGroups F6.5, GeneralizedCohomology G2.4, G3.8, G3.9 and G5.6, §7.13, §5.10, §7.8.
+*Needs:* §7.13, §5.10, §7.8, BordismFormalGroups F6.5, GeneralizedCohomology G2.4, G3.8, G3.9 and G5.6.
 
 ### 7.21 Filtered spectra, towers and their associated graded
 
@@ -2624,7 +2624,7 @@ For any spectrum E and CW complex X, use the skeletal coherent filtration of E�
 
 (HA §1.2.2, Def. 1.2.2.9, p. 52.)
 
-*Needs:* §7.23, §7.24, GeneralizedCohomology G2.2 and G2.5, §5.10, §1.32, AlgebraicTopology 4.3, GeneralizedCohomology G3.4 and G3.7.
+*Needs:* §7.23, §7.24, §5.10, §1.32, GeneralizedCohomology G2.2 and G2.5, AlgebraicTopology 4.3, GeneralizedCohomology G3.4 and G3.7.
 
 ### 7.28 Products on mod-ℓ^ν homotopy
 
