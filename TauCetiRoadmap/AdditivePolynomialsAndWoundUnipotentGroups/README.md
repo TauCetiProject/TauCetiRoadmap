@@ -166,7 +166,7 @@ to `p` is invertible modulo `p`. The one-variable statement over power series is
   `0 < i < n`. The greatest common divisor of these integers is `ℓ` when `n = ℓᵉ`, and `1`
   otherwise (Tau Ceti `TauCeti.lazardGcd` with its two computations). Since `R ≠ 0` it is not `1`.
 
-*Needs:* Mathlib `MvPolynomial`, `MvPolynomial.bind₁`, `MvPolynomial.rename`, `Nat.choose`; Tau Ceti `PowerSeries.subst_X_add_X_eq_add_iff`,
+*Needs:* Mathlib `MvPolynomial`, `MvPolynomial.aeval`, `MvPolynomial.rename`, `Nat.choose`; Tau Ceti `PowerSeries.subst_X_add_X_eq_add_iff`,
 `PowerSeries.subst_X_add_X_eq_add_iff_of_natCast_eq_zero`, `TauCeti.lazardGcd`.
 
 **Checks.**
@@ -759,11 +759,8 @@ Prove the following.
   through its filtration by root heights (Mil15, 15.59).
 - Every nontrivial unipotent `k`-group has a nonzero homomorphism to `𝔾_a`. This is the first term
   of its central series with quotients in `𝔾_a` (Mil15, Prop. 15.24; ReductiveGroups Layer 5).
-- A smooth connected subgroup of a group with (S) need not have (S): Rosenlicht's group (5.1)
-  lies in `𝔾_a²`.
 
-*Needs:* 3.4; ReductiveGroups Layers 3 and 5; Tau Ceti `TauCeti.UpperUnitriangular.groupScheme`;
-for the example of the last bullet only, 5.1.
+*Needs:* 3.4; ReductiveGroups Layers 3 and 5; Tau Ceti `TauCeti.UpperUnitriangular.groupScheme`.
 
 **Checks.**
 - `𝔾_m` has no composition series with quotients `𝔾_a`: it is not unipotent.
@@ -852,7 +849,7 @@ The ambient group cannot in general be chosen with the subgroup normal; this is 
 
 *Needs:* 3.4, 3.5, 4.1; ReductiveGroups Layer 5; SchemeAndStackFoundations §0.11 (closed
 subschemes with descent data descend) and §1.24 (Galois descent of affine schemes); density of
-separable points (`gap:separable-points-dense`).
+separable points (Tau Ceti `AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`, over `k_s`).
 
 ### Examples
 
@@ -863,7 +860,7 @@ separable points (`gap:separable-points-dense`).
 
 Layers 1–3; ReductiveGroups Layers 3 and 5; ReductiveGroupsPartII RG2.0a.1–RG2.0a.2;
 SchemeAndStackFoundations §§0.9, 0.11, 0.29, 1.15, 1.24, 2.6, 2.9, 2.10; GroupSchemesOverABase
-§§4.5–4.6; `gap:separable-points-dense`.
+§§4.5–4.6; Tau Ceti density of separable points.
 
 ## Layer 5: Wound commutative groups and forms of `𝔾_a`
 
@@ -883,10 +880,12 @@ Prove the following.
   not have (W) (Con15, Remark 2.3; AnabelianGeometryAndNonabelianChabauty, Layer 2, 'Unipotent
   groups and their homogeneous quotients in characteristic zero', (a)).
 - A group with (S) and (W) is trivial.
+- A smooth connected subgroup of a group with (S) need not have (S): Rosenlicht's group (5.1)
+  lies in `𝔾_a²`.
 
-*Needs:* 4.1, 4.3; ReductiveGroups Layer 3; AnabelianGeometryAndNonabelianChabauty, Layer 2,
+*Needs:* 3.6, 4.1, 4.3; ReductiveGroups Layer 3; AnabelianGeometryAndNonabelianChabauty, Layer 2,
 'Unipotent groups and their homogeneous quotients in characteristic zero', (a); for the Checks
-only, 3.6 and 5.2.
+only, 5.2.
 
 **Checks.**
 - **Rosenlicht's group** (Con15, Examples 1.4 and 2.4; Ros57, p. 46, attribution). For `a ∈ k ∖ kᵖ`,
@@ -947,7 +946,7 @@ finitely many of them already generate (3.7), is Galois-stable, so it descends. 
 group and a direct factor by 3.7.
 
 *Needs:* 3.4, 3.6, 3.7, 5.2; SchemeAndStackFoundations §0.11 and §1.24 (Galois descent of closed
-subschemes and of affine schemes); `gap:generated-subgroup`, `gap:separable-points-dense`.
+subschemes and of affine schemes); `gap:generated-subgroup`, Tau Ceti density of separable points.
 
 **Checks.**
 - For `U = 𝔾_a² × R` with `R` Rosenlicht's group, `V = 𝔾_a²`. The complement `R` is not unique,
@@ -1027,7 +1026,7 @@ Let `E(k, n)` be the set of isomorphism classes of forms `G` with `Θⁿ G ≅ �
   are classified by `H¹(k, μ_(q−1)) = k^×/(k^×)^(q−1)` (Rus70, Cor. 3.1.1, p. 537).
 
 *Needs:* 1.6, 2.1, 5.5; SchemeAndStackFoundations §1.24 (Galois descent), §2.11 (Kummer and Hilbert
-90); `gap:separable-points-dense`.
+90); Tau Ceti density of separable points.
 
 **Checks.**
 - Rosenlicht's group `(F, 1 − aF)`, `a ∉ kᵖ`: in Russell's normal form the only exponent of `F` is
@@ -1070,7 +1069,7 @@ treated.
 
 Layers 1–4; SchemeAndStackFoundations §§0.9, 0.11, 0.29, 1.15, 1.24, 2.6, 2.9, 2.10, 2.11;
 AnabelianGeometryAndNonabelianChabauty, Layer 2 (a); `gap:generated-subgroup`,
-`gap:separable-points-dense`.
+Tau Ceti density of separable points.
 
 ## Layer 6: Structure of smooth unipotent groups
 
@@ -1093,8 +1092,8 @@ Let `G` be a smooth unipotent `k`-group. Prove the following.
 
 *Needs:* ReductiveGroups Layers 3 and 5; Tau Ceti `TauCeti.CommHopfAlgCat.image`, the scheme-theoretic
 centre (`TauCeti/Algebra/AlgebraicGroup/Center/`, with its base change); SchemeAndStackFoundations
-§0.11, §1.24; `gap:separable-points-dense` and `gap:maximal-smooth-subgroup` (non-algebraic separable
-extensions).
+§0.11, §1.24; Tau Ceti density of separable points and `gap:maximal-smooth-subgroup` (non-algebraic
+separable extensions).
 
 **Checks.**
 - For `U` commutative, smooth, connected and killed by `p`, `cckp(U) = U`. For `U_3`,
@@ -1125,7 +1124,7 @@ reduce to `k = k_s`. A central `𝔾_a ⊆ G/cckp(G)` has central, `p`-torsion p
 *Needs:* 5.1, 5.3, 6.1; ReductiveGroups Layer 5 (central series); Tau Ceti derived subgroup and
 its base change (`TauCeti.CommHopfAlgCat.derivedDefiningIdeal`,
 `TauCeti/Algebra/AlgebraicGroup/Derived/FreeBaseChange.lean`); `gap:generated-subgroup` and
-`gap:separable-points-dense`.
+Tau Ceti density of separable points.
 
 **Checks.**
 - `𝔾_m` has (W) and contains no `𝔾_a`, but it is not unipotent, and `𝔾_m(k[x, 1/x]) ≠ 𝔾_m(k)`.
@@ -1161,7 +1160,7 @@ Oes84, V 3.3, p. 59; Mil15, 15.64).
   non-commutative group with (W), such as Gabber's (Layer 6, Examples), is a closed subgroup of a
   group with (S) but never a normal one (Oes84, V 4.2).
 
-*Needs:* 4.2, 4.5, 5.1, 5.3, 6.1, 6.2; ReductiveGroups Layer 3; `gap:separable-points-dense` and
+*Needs:* 4.2, 4.5, 5.1, 5.3, 6.1, 6.2; ReductiveGroups Layer 3; Tau Ceti density of separable points and
 `gap:maximal-smooth-subgroup` (separable compatibility of the series for non-algebraic extensions);
 for the example of the last bullet only, the Examples of this layer.
 
@@ -1207,7 +1206,7 @@ wound `G°/G_split`, so it has (W) by 5.1. For the separable extension, the quot
 
 *Needs:* 3.7, 4.1, 4.2, 5.1, 6.2, 6.3; GroupSchemesOverABase §4.6 (identity component); Tau Ceti
 `TauCeti.CommHopfAlgCat.coinvariants`, `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal`;
-`gap:generated-subgroup`, `gap:separable-points-dense`.
+`gap:generated-subgroup`, Tau Ceti density of separable points.
 
 **Checks.**
 - **No homomorphic section** (Con15, Example 3.8). Let `U ⊂ U_3` be the preimage of Rosenlicht's
@@ -1254,7 +1253,7 @@ Prove the following.
   finite and étale.
 
 *Needs:* 4.2, 5.2, 6.2, 6.3, 6.4; Mathlib `PowerSeries`, `LaurentSeries`, `Localization.Away`, `Polynomial.Separable`,
-`Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`; `gap:separable-points-dense` (points
+`Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`; Tau Ceti density of separable points (points
 of smooth fibres over `k_s`, and dense `k_s`-points of the open sets of the last two bullets).
 
 **Checks.**
@@ -1282,7 +1281,7 @@ connected subgroup with (S). Prove the following.
 
 *Needs:* 6.4; ReductiveGroups Layer 4 (tori), Layer 5 ('Radical descent and quotient comparison'),
 Layer 9D (pseudo-reductive basic theory), 'Native unipotent radical'; SchemeAndStackFoundations
-§1.15; `gap:separable-points-dense`, `gap:radicals-separable`, `gap:generated-subgroup` and
+§1.15; Tau Ceti density of separable points, `gap:radicals-separable`, `gap:generated-subgroup` and
 `gap:maximal-tori-arbitrary-field` (second bullet).
 
 **Checks.**
@@ -1307,7 +1306,7 @@ Layer 9D (pseudo-reductive basic theory), 'Native unipotent radical'; SchemeAndS
 Layers 3–5; ReductiveGroups Layers 3, 4, 5 and 9D, 'Native unipotent radical';
 GroupSchemesOverABase §4.6; SchemeAndStackFoundations §§0.11, 1.15, 1.24; Tau Ceti image, centre,
 derived subgroup, quotients and base change of Hopf ideals; `gap:generated-subgroup`,
-`gap:separable-points-dense`, `gap:maximal-smooth-subgroup`, `gap:radicals-separable`,
+Tau Ceti density of separable points, `gap:maximal-smooth-subgroup`, `gap:radicals-separable`,
 `gap:maximal-tori-arbitrary-field`.
 
 ## Layer 7: Torus actions
@@ -1467,7 +1466,7 @@ in characteristic zero', (a)).
 *Needs:* 5.1, 6.2, 6.3, 6.4, 7.3, 8.1, 8.2; AnabelianGeometryAndNonabelianChabauty, Layer 2,
 'Unipotent groups and their homogeneous quotients in characteristic zero', (a); ReductiveGroups
 Layers 4, 5 and 7;
-`gap:maximal-tori-arbitrary-field` and `gap:separable-points-dense`.
+`gap:maximal-tori-arbitrary-field` and Tau Ceti density of separable points.
 
 **Checks.**
 - **Perfect fields** (Con15, Example 5.5). Over a perfect field `G = T ⋉ U` with `U` split. Then
@@ -1501,7 +1500,7 @@ split part, the largest normal smooth connected subgroup with (S′).
 Layers 4–7; ReductiveGroups Layers 4, 5 and 7; SchemeAndStackFoundations §§1.15, 2.11;
 AnabelianGeometryAndNonabelianChabauty, Layer 2, (a); Mathlib `LaurentPolynomial.instHopfAlgebra`;
 Tau Ceti solvable radical, derived subgroup and base change of normal Hopf ideals;
-`gap:generated-subgroup`, `gap:maximal-tori-arbitrary-field`, `gap:separable-points-dense`.
+`gap:generated-subgroup`, `gap:maximal-tori-arbitrary-field`, Tau Ceti density of separable points.
 
 ## Layer 9: Rational points over local and global function fields
 
@@ -1630,7 +1629,7 @@ Prop. 5.10, Cor. 5.12–5.13, Prop. 5.14).
 - `SymmetricAlgebra`, `SymmetricAlgebra.ι`, `SymmetricAlgebra.lift`, and
   `SymmetricAlgebra.instBialgebra` (`Mathlib/RingTheory/Bialgebra/SymmetricAlgebra.lean`): the
   bialgebra structure in which every generator is primitive.
-- `MvPolynomial.bind₁`, `MvPolynomial.rename`, `Pi.basisFun`, `Module.Basis.constr`, `Matrix`,
+- `MvPolynomial.aeval`, `MvPolynomial.rename`, `Pi.basisFun`, `Module.Basis.constr`, `Matrix`,
   `BialgHom`, `Localization.Away`, `Polynomial.Separable`.
 - `FormalGroup.𝔾ₐ` (`Mathlib/RingTheory/FormalGroup/Basic.lean`).
 - `LaurentPolynomial.instHopfAlgebra` (`Mathlib/RingTheory/HopfAlgebra/MonoidAlgebra.lean`): the
@@ -1709,6 +1708,11 @@ Prop. 5.10, Cor. 5.12–5.13, Prop. 5.14).
   Hopf algebra.
 - `TauCeti.PointTopology.topology` (`TauCeti/Topology/Algebra/PointTopology/Basic.lean`): the
   topology on `A →ₐ[k] R` induced from the product topology on `A → R`, a scoped instance.
+- `AlgebraicGeometry.Scheme.Hom.denseRange_rationalSections`
+  (`TauCeti/AlgebraicGeometry/Morphisms/Smooth/RationalPoint.lean`): the rational points of a smooth
+  scheme over a separably closed field are dense. Applied to `X_(k_s)`, whose projection to a smooth
+  `k`-scheme `X` is surjective, it makes `X(k_s)` dense in `X`, so that a nonempty smooth `k`-scheme
+  has a `k_s`-point.
 
 ### From TauCetiRoadmap.ReductiveGroups
 
@@ -1750,10 +1754,6 @@ base; closed subschemes with descent data), §0.29 (scheme Frobenius), §1.15 (t
 classes), §1.24 (Galois descent of affine schemes), §2.6 (quasi-coherent cohomology), §2.9 (the
 sheaf `𝔾_a`), §2.10 (comparison of topologies, smooth commutative groups), §2.11 (Hilbert 90,
 Kummer and Artin–Schreier sequences).
-
-What SchemeAndStackFoundations must provide (gap:separable-points-dense): for a smooth `k`-scheme
-`X` of finite type, `X(k_s)` is dense in `X`, so that a nonempty smooth `k`-scheme has a
-`k_s`-point (Mil15, 1.9(b), A.44). Section: §0.11.
 
 ### From TauCetiRoadmap.GroupSchemesOverABase
 

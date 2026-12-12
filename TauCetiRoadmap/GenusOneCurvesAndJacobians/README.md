@@ -383,20 +383,88 @@ For n = 2, …, 5 the complete linear system `|n·O|` on a Weierstrass curve giv
 
 Prove the equivariance with Fisher's explicit `γ_n`, and that in characteristic not 2 or 3 every
 model Φ over `K̄` defining a smooth curve of genus one is properly equivalent to
-`π_n(0, 0, 0, A, B)` for unique A, B. Prove the degree-changing comparisons: for a ternary cubic
-with a rational point at `(0 : 1 : 0)` its projection quartic (ArithmeticStatisticsPartII §1.7)
-defines the same curve, with `c₄`, `c₆` multiplied by `2⁴`, `2⁶` (that is, `(I, J) = (c₄, 2c₆)`);
-for a binary quartic h, the double-cover pair `Q^h = (x₁x₃ − x₂², x₄² − h(x₁, x₂, x₃))` with
+`π_n(0, 0, 0, A, B)` for some A, B. The uniqueness of A and B is in §1.5, and the comparisons
+between models of degrees n and n ± 1 are in §1.6.
+
+*Needs:* §§1.1–1.2; Mathlib `WeierstrassCurve.VariableChange`.
+
+([Fi], Proposition 4.7, p. 10, Proposition 4.13 (existence), p. 12, §6, pp. 25–26; [CFS],
+Lemmas 3.11–3.12, pp. 13–14.)
+
+### 1.5 The invariant differential
+
+For a model Φ over a field K whose curve `C_Φ` is smooth of genus one (`(2 : K) ≠ 0` when n = 5),
+`ω_Φ` (convention 8) is a nowhere-vanishing regular differential on `C_Φ` defined over K, spanning
+`H⁰(C_Φ, Ω¹)`. Prove:
+
+- Transformation law: if `Φ' = gΦ` then `γ_g^*ω_Φ = (det g)ω_{Φ'}`.
+- On Weierstrass models, `C_φ ≅ C_{π_n(φ)}` carries `ω_{π_n(φ)}` to `ω_φ`.
+- Base change.
+- Uniqueness of the normal form: in characteristic not 2 or 3, if `π_n(0, 0, 0, A, B)` and
+  `π_n(0, 0, 0, A', B')` over `K̄` define smooth curves of genus one and are properly equivalent,
+  then `(A, B) = (A', B')`. With §1.4, every model over `K̄` defining a smooth curve of genus one
+  is properly equivalent to `π_n(0, 0, 0, A, B)` for unique A, B.
+
+For the proof, the transformation law is multiplicative in g, so it suffices to check generators:
+upper triangular substitutions, the scalars μ (n = 2, 3) and the first factor (n = 4, 5), the
+latter by an isomorphism of minimal free resolutions whose top map is `det A`. For uniqueness, the
+first two items turn a proper equivalence into an isomorphism between the curves of
+`(0, 0, 0, A', B')` and `(0, 0, 0, A, B)` pulling `dx/(2y)` back to `dx/(2y)`, so the two pairs
+have the same geometric invariants (§0.2): `(−48A, −864B) = (−48A', −864B')`.
+
+*Needs:* §§0.2, 1.1, 1.2, 1.4; Mathlib `KaehlerDifferential`; AlgebraicCurves §§9.1–9.3
+(differentials of a function field and their divisors); JacobianChallenge Layer B (genus as
+`h⁰(Ω¹)`).
+
+([Fi], Proposition 5.19, p. 22, Lemmas 5.20–5.22 and the proof of Proposition 4.13, p. 24.)
+
+**Checks.**
+
+- For the Weierstrass cubic `y²z − x³ − Axz² − Bz³`, on `z = 1`, `ω = dx/(2y)`.
+- n = 3, `M = λ·1`: `U∘M = λ³U` and `γ^*ω_U = λ³ω_{U∘M}`; the factor is `det M`, not 1.
+- n = 2: on `C_g`, `ω_{(0,g)} = (y dx − x dy)/(2z)`, which on `y = 1` is `dX/(2z)`, regular at the
+  zeros of z because `2z dz = g'(X, 1)dX`.
+
+### 1.6 Comparisons of model invariants
+
+Prove the degree-changing comparisons: for a ternary cubic with a rational point at `(0 : 1 : 0)`
+its projection quartic (ArithmeticStatisticsPartII §1.7) defines the same curve, with `c₄`, `c₆`
+multiplied by `2⁴`, `2⁶` (that is, `(I, J) = (c₄, 2c₆)`); for a binary quartic h, the
+double-cover pair `Q^h = (x₁x₃ − x₂², x₄² − h(x₁, x₂, x₃))` with
 `h(x₁, x₂, x₃) = ax₁² + bx₁x₂ + cx₂² + dx₂x₃ + ex₃²` defines the image of `C_h` under
 `(x : y : z) ↦ (x² : xy : y² : z)`, with `c₄(Q^h) = I(F_{Q^h}) = 16I(h)`; and adding or removing a
 K-rational point moves between degrees n and n ± 1 for n = 2, …, 5 (unprojection and projection),
 preserving the discriminant.
 
-*Needs:* §§1.1–1.3; ArithmeticStatisticsPartII, projection of a plane cubic from a rational point
-(§1.7); Mathlib `WeierstrassCurve.VariableChange`.
+Over a principal ideal domain O with fraction field K, `SL_m(O)` acts transitively on `ℙ^{m−1}(K)`
+for every m ≥ 2 (ArithmeticStatisticsPartII §1.7 states m = 3), and unprojection and projection
+keep integral models integral: if Φ is a model of degree n with coefficients in O and `Δ(Φ) ≠ 0`,
+and `P ∈ C_Φ(K)`, there are a model Φ' of degree n + 1 (n = 2, 3, 4), respectively n − 1
+(n = 3, 4), with coefficients in O and `Δ(Φ') = Δ(Φ)`, and an isomorphism `C_{Φ'} ≅ C_Φ` over K
+carrying the hyperplane class of `C_{Φ'}` to `H + P`, respectively `H − P`.
 
-([Fi], Proposition 4.7, p. 10, Proposition 4.13, p. 12, §6, pp. 25–26; [CFS], Lemmas 3.11–3.12,
-pp. 13–14, Lemmas 3.14–3.15, pp. 15–16; [Fi5m], Lemma 2.3, p. 4.)
+For a non-singular model Φ over a perfect field K (`(2 : K) ≠ 0` when n = 5):
+
+- The geometric invariants (§0.2) of `(C_Φ, ω_Φ)` are `c₄(Φ)`, `c₆(Φ)`.
+
+For the proof of transitivity, a point of `ℙ^{m−1}(K)` has a representative in `O^m` whose
+coordinates generate the unit ideal; it spans a direct summand of `O^m`, so it is the first column
+of a matrix in `SL_m(O)`. For integrality, transitivity with m = n moves the image of P (in `ℙ¹(K)`
+for n = 2) to a coordinate point by a substitution of determinant 1. A model with coefficients in O
+whose curve passes through a coordinate point has no term that is a power of that coordinate alone
+(for n = 2 after `y ← y + ηx²`, where η lies in O because it is integral over O), so it splits,
+with coefficients in O, into the forms from which unprojection or projection builds the model of
+degree n ± 1. For the proof of the last item, the geometric invariants agree on Weierstrass models,
+and every non-singular model is properly equivalent to one over `K̄` (§1.4), where both sides
+transform with weights 4 and 6.
+
+*Needs:* §§0.2, 1.1–1.5; ArithmeticStatisticsPartII, projection of a plane cubic from a rational point
+(§1.7); Mathlib `WeierstrassCurve.VariableChange`, `IsPrincipalIdealRing`,
+`Matrix.SpecialLinearGroup`.
+
+([CFS], Lemmas 3.9–3.10, p. 13, Lemma 3.13, p. 14, Lemmas 3.14–3.15, pp. 15–16, and the proofs of
+Lemmas 3.9–3.10, pp. 16–17; [Fi5m], Lemmas 2.3–2.4, pp. 4–5, and the proof of Theorem 2.2, p. 5;
+[Fi], Proposition 5.23, p. 24.)
 
 **Checks.**
 
@@ -408,34 +476,6 @@ pp. 13–14, Lemmas 3.14–3.15, pp. 15–16; [Fi5m], Lemma 2.3, p. 4.)
 - For `h = (a, b, c, d, e)`, `F_{Q^h}(λ, μ) = 4λ³μ + 4cλ²μ² + (4bd − 16ae)λμ³ + (4ad² + 4b²e − 16ace)μ⁴`,
   with `I(F_{Q^h}) = 16I(h)`; it has the linear factor μ because the pencil contains the rank-three
   quadric `x₁x₃ − x₂²`.
-
-### 1.5 The invariant differential
-
-For a non-singular model Φ over a field K (`(2 : K) ≠ 0` when n = 5), `ω_Φ` (convention 8) is a
-nowhere-vanishing regular differential on `C_Φ` defined over K, spanning `H⁰(C_Φ, Ω¹)`. Prove:
-
-- Transformation law: if `Φ' = gΦ` then `γ_g^*ω_Φ = (det g)ω_{Φ'}`.
-- On Weierstrass models, `C_φ ≅ C_{π_n(φ)}` carries `ω_{π_n(φ)}` to `ω_φ`.
-- The geometric invariants (§0.2) of `(C_Φ, ω_Φ)` are `c₄(Φ)`, `c₆(Φ)`.
-- Base change.
-
-For the proof, the transformation law is multiplicative in g, so it suffices to check generators:
-upper triangular substitutions, the scalars μ (n = 2, 3) and the first factor (n = 4, 5), the
-latter by an isomorphism of minimal free resolutions whose top map is `det A`. The geometric
-invariants agree on Weierstrass models, and every non-singular model is properly equivalent to one
-over `K̄` (§1.4), where both sides transform with weights 4 and 6.
-
-*Needs:* §§0.2, 1.2, 1.4; Mathlib `KaehlerDifferential`; AlgebraicCurves §§9.1–9.3 (differentials
-of a function field and their divisors); JacobianChallenge Layer B (genus as `h⁰(Ω¹)`).
-
-([Fi], Proposition 5.19, p. 22, Lemmas 5.20–5.21 and Proposition 5.23, p. 24.)
-
-**Checks.**
-
-- For the Weierstrass cubic `y²z − x³ − Axz² − Bz³`, on `z = 1`, `ω = dx/(2y)`.
-- n = 3, `M = λ·1`: `U∘M = λ³U` and `γ^*ω_U = λ³ω_{U∘M}`; the factor is `det M`, not 1.
-- n = 2: on `C_g`, `ω_{(0,g)} = (y dx − x dy)/(2z)`, which on `y = 1` is `dX/(2z)`, regular at the
-  zeros of z because `2z dz = g'(X, 1)dX`.
 
 ## Layer 2: the Jacobian theorem
 
@@ -533,10 +573,10 @@ If `Φ' = gΦ`, then `E_{Φ'} = E⟨(det g)⁴c₄, (det g)⁶c₆⟩` and `γ_g
 `C_{Φ'}` to that of `C_Φ` through `β_{det g}`; in particular `[C_Φ]` depends only on the
 proper-equivalence class of Φ.
 
-For the proof, combine §1.5 (the geometric invariants of `(C_Φ, ω_Φ)` are `c₄(Φ)`, `c₆(Φ)`) with
+For the proof, combine §1.6 (the geometric invariants of `(C_Φ, ω_Φ)` are `c₄(Φ)`, `c₆(Φ)`) with
 §2.3, and use the transformation law of §1.5 with §0.3 for the change of model.
 
-*Needs:* §§1.3, 1.5, 2.3.
+*Needs:* §§1.3, 1.5–1.6, 2.3.
 
 ([Fi], Theorem 4.4(iii), p. 9; [CFS], Theorem 2.8(iii), p. 6; [Fi5m], Theorem 1.1(iii), p. 2.)
 
@@ -601,13 +641,13 @@ The following are the specializations of §§2.4–2.5 used elsewhere; each is a
   (ArithmeticStatisticsPartII `BinaryQuartic.IsSoluble`); and for `λ ∈ K^×`, `C_{λ²g}` is a torsor
   under `E_{λ⁴I,λ⁶J} ≅ E_{I,J}` with the class transported by `β_λ`.
 - **Plane cubics.** `jacobian C_U ≅ E⟨c₄(U), c₆(U)⟩ = E_{c₄(U),2c₆(U)}`; when U has a rational
-  point at `(0 : 1 : 0)` the projection of §1.4 induces `jacobian C_U ≅ jacobian C_{F_U}`, compatible
+  point at `(0 : 1 : 0)` the projection of §1.6 induces `jacobian C_U ≅ jacobian C_{F_U}`, compatible
   with `β_2`.
 - **Quadric intersections.** `jacobian C_Q ≅ E⟨I(F_Q), J(F_Q)/2⟩ = E_{I(F_Q),J(F_Q)}`; for a binary
-  quartic h the embedding `C_h → C_{Q^h}` of §1.4 induces `jacobian C_h ≅ jacobian C_{Q^h}`,
+  quartic h the embedding `C_h → C_{Q^h}` of §1.6 induces `jacobian C_h ≅ jacobian C_{Q^h}`,
   compatible with `β_2`.
 
-*Needs:* §§1.4, 2.4; ArithmeticStatisticsPartII, soluble binary quartic forms (§1.5).
+*Needs:* §§1.6, 2.4; ArithmeticStatisticsPartII, soluble binary quartic forms (§1.5).
 
 ([We]; [Fi], Proposition 2.3, p. 4; [CFS], Theorem 2.8(iii), p. 6.)
 
@@ -1250,12 +1290,13 @@ For `n ∈ {2, …, 5}` and non-singular `Φ ∈ X_n(K)`:
   `K^sh` ([Fi5m], Theorem 7.7, p. 19).
 
 For the proof of minimisation, a K-point makes `(C_Φ, H)` the pair `(E, [D])` for a K-rational divisor
-D on the minimal model of E; an integral model of level 0 is built for `D = n·O` and `D = (n−1)O + P`
-by the explicit models of §1.4, and the unprojection and projection lemmas move between degrees
-while keeping the discriminant. The algorithmic proofs reduce the level by explicit substitutions
-determined by the singular locus of the reduction.
+D on the minimal model of E; an integral model of level 0 is built for `D = n·O` by the explicit models
+of §1.4, and every other class of degree n is reached from the model of `(n−1)·O` (n = 3, 4, 5) or of
+`3·O` (n = 2) by one unprojection or projection of §1.6, which keeps integrality and the discriminant.
+The algorithmic proofs reduce the level by explicit substitutions determined by the singular locus of
+the reduction.
 
-*Needs:* §§1.4, 7.1; RelativeJacobiansAndIntegralCurveModels Layers 0 and 3 (integral models and
+*Needs:* §§1.4, 1.6, 7.1; RelativeJacobiansAndIntegralCurveModels Layers 0 and 3 (integral models and
 Néron comparison, for the strict henselization); EllipticCurves Layer 4.
 
 ([CFS], Theorems 3.4 and 3.5, p. 10, Theorem 3.6, p. 11, Theorem 3.8, p. 12, Theorems 4.2, p. 18,
@@ -1383,8 +1424,9 @@ Not owned here, with owners:
 `WeierstrassCurve.Affine.Point`, `slope`, `addX`, `addY`; `RatFunc`, `RatFunc.num`, `RatFunc.denom`,
 `RatFunc.num_div_denom`, `RatFunc.intDegree`, `RatFunc.finrank_eq_max_natDegree`; `Polynomial.reflect`,
 `Polynomial.natDegree_map_le`, `Polynomial.natDegree_mul_le`, `EuclideanDomain.gcd`, `IsCoprime`;
-`MvPolynomial`, `Ideal.span`, `UniqueFactorizationMonoid`; `Matrix.GeneralLinearGroup`,
-`Matrix.SpecialLinearGroup`, `Matrix.ProjGenLinGroup`, `Matrix.det`, `Matrix.PosDef`;
+`MvPolynomial`, `Ideal.span`, `IsPrincipalIdealRing`, `UniqueFactorizationMonoid`;
+`Matrix.GeneralLinearGroup`, `Matrix.SpecialLinearGroup`, `Matrix.ProjGenLinGroup`, `Matrix.det`,
+`Matrix.PosDef`;
 `KaehlerDifferential`; `Localization.AtPrime`, `IsFractionRing`; `NumberField.classNumber`,
 `NumberField.classNumber_eq_one_iff`.
 
@@ -1419,11 +1461,11 @@ x-degree, row-vector substitution, `27Δ = 4I³ − J²` integrally.
 From §1.5: pgl2 orbits and stabilizers of binary quartic forms, soluble binary quartic forms,
 covariants of a binary quartic, syzygy of binary quartic covariants, cubic invariant of a binary
 quartic, linear factor forms. From §1.6: quartic of a point, cubic invariant of the quartic of a
-point, binary quartic parametrization of e mod 2e. From §1.7: ternary cubic forms and their
-invariants, invariance of ternary cubic invariants, projection of a plane cubic from a rational
-point, binary quartic parametrization of two selmer. From §1.14: genus one stabilizer schemes. From
-"Supporting descent and integral realization": degree-three, four and five descent. The carrier
-`BinaryQuartic.curveIJ` is `E_{I,J}`.
+point, binary quartic parametrization of e mod 2e. From §1.7: primitive vectors extend to special
+linear matrices, ternary cubic forms and their invariants, invariance of ternary cubic invariants,
+projection of a plane cubic from a rational point, binary quartic parametrization of two selmer.
+From §1.14: genus one stabilizer schemes. From "Supporting descent and integral realization":
+degree-three, four and five descent. The carrier `BinaryQuartic.curveIJ` is `E_{I,J}`.
 
 ### From HyperellipticCurves
 

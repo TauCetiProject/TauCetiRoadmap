@@ -233,7 +233,9 @@ categorical theorems and is not supplied by the projective relation alone.
 presentation. This section owns the level, reduction to SL₂(ℤ/n), cyclotomic
 Galois actions and diagonal Galois matrices D_ρ(σ), under LiftConditions.
 The parameterized symmetric-sum lemma needs a finite family of unitary models already in
-symmetric form and the constituent-membership hypothesis. The separate
+symmetric form and the constituent-membership hypothesis.
+
+The separate
 prime-power model/basis and CRT constructions are owned here; §3.2 supplies
 and verifies the finite application tuples before using the lemma.
 Source: Proposition II.4 items 1–13, equations (16)–(17)/(39),

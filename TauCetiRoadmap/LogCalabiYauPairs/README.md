@@ -1251,8 +1251,8 @@ imposes `H¹(𝒪_Y) = 0` directly.
   and not normal crossings: outside the definition.
 
 *Needs:* §2.1, §3.4; SchemeAndStackFoundations §2.20, §5.10 (adjunction);
-NeronModelsAndSemistableAbelianVarietiesPartII §6.1. For item 4, use §§4.0 and 6.4 of the
-same roadmap (common resolution and ruledness), SchemeAndStackFoundations §§2.2,
+NeronModelsAndSemistableAbelianVarietiesPartII §6.1. For item 4, use NeronModelsAndSemistableAbelianVarietiesPartII §§4.0 and 6.4
+(common resolution and ruledness), SchemeAndStackFoundations §§2.2,
 2.5–2.6 and 3.2 (Leray, vanishing, coherent projective-space cohomology and genus-zero curves),
 JacobianChallenge §C.2 (cohomology and base change), AlgebraicCurves §3.5 and §12E
 (the genus of a curve with rational function field), and Mathlib
@@ -1266,7 +1266,7 @@ The contraction of the line through two blown-up points; the list of §6.3 as an
 ### Dependencies
 
 Layers 2 and 3; EllipticKTheory §6.5; SchemeAndStackFoundations §§2.2, 2.5–2.6, 2.20,
-3.2, 4.9, 4.11 and 5.9–5.10; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1 and 6.4;
+3.2, 4.11 and 5.9–5.10; NeronModelsAndSemistableAbelianVarietiesPartII §§4.0, 6.1 and 6.4;
 GroebnerGeometry §6.2; JacobianChallenge §C.2; AlgebraicCurves §3.5 and §12E;
 `RatFunc.Luroth.eq_adjoin_generator` and `RatFunc.Luroth.transcendental_generator`.
 
@@ -3684,37 +3684,12 @@ The headline statements require interfaces beyond those in the pinned libraries.
   with fixed genus-one boundary, its base change and its full restriction. The relative Picard
   presheaf and its sheafification supply the Picard functor used in the restriction.
 
-The lattice conclusions of §8.3 can already be prototyped using `TauCeti.IntegralLattice`. In the signature
-below, `M` is the span of the cycle classes and `s` is the order of the torsion subgroup of
+The lattice conclusions of §8.3 are stated in `Suggested.lean` using `TauCeti.IntegralLattice`, as
+`cycle_classes_independent_and_saturation_index_sq_dvd`. In that signature, `M` is the span of
+the cycle classes and `s` is the order of the torsion subgroup of
 `L/M`. Indeed, every element of the saturation of `M` in `L` is orthogonal to `δ`, since
 `M ⊆ δ^⊥`. Taking the quotient by `ℤδ ⊆ M` identifies this torsion subgroup with the
 saturation of `M̄` modulo `M̄` in `E`.
-
-```lean
-import Mathlib.Algebra.Module.Torsion.Basic
-import Mathlib.Data.ZMod.Basic
-import Mathlib.LinearAlgebra.Quotient.Basic
-import TauCeti.LinearAlgebra.IntegralLattice.Unimodular
-
-open TauCeti
-open scoped BigOperators
-
-namespace TauCetiRoadmap.LogCalabiYauPairs
-
-theorem cycle_classes_independent_and_saturation_index_sq_dvd
-    {V : Type*} [AddCommGroup V] [Module ℚ V]
-    (L : IntegralLattice V) (hL : L.IsUnimodular)
-    (n : ℕ) [NeZero n] (D : ZMod n → L)
-    (hD : ∀ i j, L (D i) (D j) = (-2 : ℚ) * (if i = j then 1 else 0)
-      + (if j = i + 1 then 1 else 0) + (if j = i - 1 then 1 else 0))
-    (hprim : ∀ (k : ℤ) (y : L), (∑ i, D i) = k • y → IsUnit k) :
-    let M := Submodule.span ℤ (Set.range D)
-    let s := Nat.card (Submodule.torsion ℤ (L ⧸ M))
-    LinearIndependent ℤ D ∧ s ^ 2 ∣ n := by
-  sorry
-
-end TauCetiRoadmap.LogCalabiYauPairs
-```
 
 ## Exact supplier contracts
 
@@ -3784,10 +3759,10 @@ end TauCetiRoadmap.LogCalabiYauPairs
 §0.3 (`Proj`, its base change with no flatness or finiteness hypothesis, and the relative
 Proj of a graded quasi-coherent algebra; §7.5); §0.6 (reflexive sheaves and extension across
 codimension two; §1.2, §1.4); §§2.2 and 2.5 (Leray and vanishing above the dimension
-for quasi-coherent cohomology; §5.3); §2.6 (coherent cohomology, relative Serre vanishing); §2.20 (dualising sheaf,
-Serre duality; §7.6, §9.6); §3.2 (`scheme_riemann_hurwitz`; §8.5); §3.4 and §3.7 (Picard
+for quasi-coherent cohomology; §5.3); §2.6 (coherent cohomology, relative Serre vanishing; `projectiveSpace_cohomology`, §5.3); §2.20 (dualising sheaf,
+Serre duality; §7.6, §9.6); §3.2 (`scheme_riemann_hurwitz`, §8.5; `projectiveLine_characterisation`, §5.3); §3.4 and §3.7 (Picard
 groups and stacks); §4.3–§4.6 (deformation
-functors); §4.9 (Stein factorisation, §5.3 and §7.5; the theorem on formal functions, §9.4);
+functors); §4.9 (Stein factorisation, §7.5; the theorem on formal functions, §9.4);
 §4.11 (blow-ups, modifications, strict transforms); §4.13 (regular schemes, Serre's
 criterion, and `bertini_smoothness`, used in §11.3); §4.14 (`hilbert_quot_schemes`: the
 Hilbert scheme of a projective bundle, separated; §10.4); §4.17 (`IsStrictNormalCrossings`,
@@ -3954,8 +3929,7 @@ proper, geometrically integral, regular curve of dimension one and arithmetic ge
 a field that is not smooth exists only in characteristics two and three; §9.1 verifies these
 hypotheses for the generic member of the anticanonical pencil); §6.1 (the Castelnuovo–Zariski criterion over an
 algebraically closed field of any characteristic; its table of models is quoted in a Check
-of §8.2); §6.4 (Enriques' ruledness theorem and the irregularity of a birationally ruled
-surface, used in §5.3, item 4).
+of §8.2); §6.4 (Enriques' ruledness theorem, used in §5.3, item 4).
 
 ### From TauCetiRoadmap.RootSystems
 

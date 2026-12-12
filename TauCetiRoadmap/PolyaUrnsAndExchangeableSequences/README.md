@@ -34,7 +34,7 @@ The roadmap builds on the exchangeability library that the completed Exchangeabi
 into Tau Ceti (exchangeability, conditionally i.i.d. sequences, de Finetti's theorem, the strong
 law for conditionally i.i.d. sequences), on the Dirichlet, Dirichlet–multinomial, categorical,
 Beta and beta-binomial laws of Tau Ceti, on Mathlib's martingale convergence theorems and strong
-law, and on the Dirichlet–multinomial posterior of the open roadmap
+law, and on the Dirichlet–multinomial posterior of the roadmap
 ConjugatePriorsAndPosteriorUpdates. Layer 1 computes the law of the draws, Layer 2 gives the
 predictive rule and the Dirichlet mixture, Layer 3 proves the martingale and limit theorems, and
 Layer 4 specializes to two colours.
@@ -147,6 +147,7 @@ coefficients of the monomial with exponents `k` (`MvPolynomial.coeff_monomial`).
 `Finset.sum_pow_eq_sum_piAntidiag`, `MvPolynomial.coeff_monomial`, `Nat.multinomial_spec`,
 `Real.Gamma_add_one`; Tau Ceti `dirichletMultinomialMeasure`,
 `dirichletMultinomialMeasure_real_singleton`, `isProbabilityMeasure_dirichletMultinomialMeasure`.
+No separate source: derived from 1.1.
 
 **Checks.**
 
@@ -169,7 +170,8 @@ beta-binomial law `BetaBin(n, a true, a false)` of the white count.
 `dirichletMultinomialMeasure n a` under that map, which is the beta-binomial law by Tau Ceti
 `map_sum_dirichletMultinomialMeasure`.
 
-*Needs:* 1.3; Mathlib `Measure.map_map`; Tau Ceti `map_sum_dirichletMultinomialMeasure`.
+*Needs:* 1.3; Mathlib `Measure.map_map`; Tau Ceti `map_sum_dirichletMultinomialMeasure`. No
+separate source: derived from 1.3.
 
 **Checks.**
 
@@ -198,7 +200,8 @@ colours `c` with `f c = j` gives `∑ (a c + k_c(w)) = b j + k_j(f ∘ w)`, so
 `Q(Fin.snoc v j) = Q(v) · (b j + k_j(v))/(A + n)`, which is `polyaWordProb b (Fin.snoc v j)` by the
 induction hypothesis.
 
-*Needs:* Mathlib `measurable_of_finite`, `Fin.prod_univ_castSucc`.
+*Needs:* Mathlib `measurable_of_finite`, `Fin.prod_univ_castSucc`. No separate source: derived
+from the definition of `polyaWordProb`.
 
 **Checks.**
 
@@ -246,6 +249,8 @@ proportion is the constant `(a c + k_c(w))/(A + n)`, and
 
 *Needs:* Mathlib `ae_eq_condExp_of_forall_setIntegral_eq`, `Fin.prod_univ_castSucc`.
 
+Source: Pemantle, §2.1, the construction before Theorem 2.1, pp. 4–5 (two colours).
+
 **Checks.**
 
 - With two or more colours the filtration must exclude the current draw. For the filtration
@@ -273,7 +278,8 @@ characterizes the Pólya urn among measurable processes under a probability meas
 `polyaWordProb a (Fin.snoc w c)` by the induction hypothesis and the last factor of
 `polyaWordProb`.
 
-*Needs:* Mathlib `setIntegral_condExp`, `Fin.prod_univ_castSucc`.
+*Needs:* Mathlib `setIntegral_condExp`, `Fin.prod_univ_castSucc`. No separate source: derived from
+the definitions of `IsPolyaUrn` and `polyaWordProb`.
 
 **Checks.**
 
@@ -318,8 +324,10 @@ hypotheses.
 `ext_of_generate_finite`; Tau Ceti `measurable_infinitePi_const`, `pathLaw`, `categoricalMeasure`,
 `measurable_categoricalMeasure`, `categoricalMeasure_singleton`,
 `StdSimplex.measurable_extendWeights`, `ae_extendWeights_dirichletMeasure`,
-`integral_prod_pow_dirichletMeasure`, `isProbabilityMeasure_dirichletMeasure`. Sources: Pemantle,
-§2.2, Lemma 2.5 and the paragraph after it (two colours); §4.2, "Dirichlet distributions", p. 29
+`integral_prod_pow_dirichletMeasure`, `isProbabilityMeasure_dirichletMeasure`.
+
+Sources: Pemantle,
+§2.2, Lemma 2.5 and the paragraph after it (two colours); §4.2, "Dirichlet distributions", p. 30
 (the multi-colour statement).
 
 **Checks.**
@@ -355,7 +363,7 @@ the law of `Θ` this is `∫ ∏ c, x_c ^ k_c dDir(a)`, which is `polyaWordProb 
 *Needs:* 1.1; Mathlib `Real.Gamma_add_one`; Tau Ceti `ConditionallyIIDWith`,
 `ConditionallyIIDWith.jointLaw_eq_disintegration`, `categoricalMeasure_singleton`,
 `integral_prod_pow_dirichletMeasure`, `isProbabilityMeasure_dirichletMeasure`. Source: Pemantle,
-§4.2, "Dirichlet distributions", p. 29 (the `d`-sided coin with a Dirichlet prior).
+§4.2, "Dirichlet distributions", p. 30 (the `d`-sided coin with a Dirichlet prior).
 
 **Checks.**
 
@@ -375,6 +383,7 @@ the law of `Θ` this is `∫ ∏ c, x_c ^ k_c dDir(a)`, which is `polyaWordProb 
   `U_n (A + n) < ∑_{l ≤ m} (a c_l + S_n^{c_l})`. Then `X n` is a measurable function of
   `U₀, …, U_n`, and given `𝓖 n = σ(U₀, …, U_{n−1})` the variable `U_n` is still uniform, so `X n`
   has colour `c` with conditional probability `(a c + S_n^c)/(A + n)`. 2.2 applies with this `𝓖`.
+  For two colours Pemantle builds the urn in this way (§2.1, before Theorem 2.1, pp. 4–5).
   A simulation of `200000` runs of three draws with `a = (1, 1/2, 5/3)` reproduces every word
   probability within `0.001`.
 
@@ -444,8 +453,10 @@ law of the limit.)
 *Needs:* 2.3; Mathlib `Measurable.limsup`, `measurableSet_exists_tendsto`, `iIndepFun_infinitePi`,
 `strong_law_ae`, `Measure.bind_apply`, `Measure.bind_congr_right`, `Measure.bind_dirac`; Tau Ceti
 `StdSimplex.measurable_extendWeights`, `StdSimplex.extendWeights_weights`,
-`ae_extendWeights_dirichletMeasure`. Sources: Pemantle, §2.1, Theorem 2.1 (two colours) and §4.2,
-"Dirichlet distributions", p. 29 (statement of Blackwell and MacQueen's Theorem 1 for `d`
+`ae_extendWeights_dirichletMeasure`.
+
+Sources: Pemantle, §2.1, Theorem 2.1 (two colours) and §4.2,
+"Dirichlet distributions", p. 30 (statement of Blackwell and MacQueen's Theorem 1 for `d`
 colours); Durrett, §4.3.2.
 
 **Checks.**
@@ -509,7 +520,7 @@ measurable maps, so it is almost everywhere measurable (`aemeasurable_of_tendsto
 
 *Needs:* 3.1; Mathlib `uniformIntegrable_of`, `Martingale.ae_eq_condExp_limitProcess`,
 `Martingale.submartingale`, `Submartingale.ae_tendsto_limitProcess`, `tendsto_nhds_unique`,
-`condExp_congr_ae`, `aemeasurable_of_tendsto_metrizable_ae`.
+`condExp_congr_ae`, `aemeasurable_of_tendsto_metrizable_ae`. No separate source: derived from 3.1.
 
 **Checks.**
 
@@ -526,13 +537,13 @@ parameters `a c + k_c(w)` (`IsPolyaUrn.cond_map_weightVector_eq_dirichletMeasure
 
 (Proved here.) By 3.2 there is a `Θ'` with Dirichlet law and the same limits, so `Θ = Θ'` almost
 surely (limits are unique and a simplex point is determined by its weights,
-`StdSimplex.injective_toFun_comp_weights`) and `μ.map (weightVector ∘ Θ) = Dir(a)`
+`StdSimplex.toFun_comp_weights_injective`) and `μ.map (weightVector ∘ Θ) = Dir(a)`
 (`Measure.map_congr`). By 3.3 and `ConditionallyIIDWith.jointLaw_eq_disintegration` with the index
 map `Fin.val`, evaluated on the product of `{q | (q{c})_c ∈ B}` with `{w}`, for every measurable
 `B ⊆ EuclideanSpace ℝ ι`
 `μ({weightVector Θ ∈ B} ∩ E_w) = ∫_{weightVector Θ ∈ B} ∏ c, Θ_c ^ k_c dμ`, which by the law of
 `Θ` is `∫_B ∏ c, x_c ^ k_c dDir(a)`.
-The open roadmap ConjugatePriorsAndPosteriorUpdates gives in its 1.2
+The roadmap ConjugatePriorsAndPosteriorUpdates gives in its 1.2
 (`posterior_multinomial_dirichletMeasure`) the posterior `(κ†π) k = Dir(a + k)` for the prior
 `π = Dir(a)` and the multinomial kernel `κ x = multinomialMeasure n (q x)`, where `q x` reads `x`
 with the fallback `single c₀`, `c₀ = Classical.arbitrary ι`, as that roadmap states; `κ` is a
@@ -549,13 +560,13 @@ positive factor `n!/∏ k_c!` gives `∫_B ∏ c, x_c ^ k_c dDir(a) = D(a, k) ·
 `μ[|E_w](weightVector Θ ∈ B) = Dir(a + k)(B)` for every measurable `B`.
 
 *Needs:* 1.1, 3.2, 3.3; ConjugatePriorsAndPosteriorUpdates 1.2; Mathlib
-`compProd_posterior_eq_map_swap`, `ProbabilityTheory.cond_apply`, `Measure.map_congr`,
-`StdSimplex.injective_toFun_comp_weights`; Tau Ceti
+`compProd_posterior_eq_map_swap`, `ProbabilityTheory.cond_apply`, `Measure.map_congr`; Tau Ceti
+`StdSimplex.toFun_comp_weights_injective`,
 `ConditionallyIIDWith.jointLaw_eq_disintegration`, `dirichletMultinomialMeasure_eq_bind`,
 `dirichletMultinomialMeasure_real_singleton`, `multinomialMeasure_real_singleton`,
 `measurable_multinomialMeasure`, `isProbabilityMeasure_multinomialMeasure`,
-`ae_extendWeights_dirichletMeasure`. Source: Pemantle, §4.2, p. 28 (two colours, the posterior
-`β(R(n), B(n))`) and p. 29 (`d` colours, the Dirichlet posterior).
+`ae_extendWeights_dirichletMeasure`. Source: Pemantle, §4.2, p. 30 (two colours, the posterior
+`β(R(n), B(n))`; `d` colours, the Dirichlet posterior).
 
 **Checks.**
 
@@ -580,11 +591,12 @@ Layers 1 and 2; ConjugatePriorsAndPosteriorUpdates 1.2. Mathlib: `martingale_nat
 `Martingale.ae_eq_condExp_limitProcess`, `Martingale.submartingale`,
 `Submartingale.ae_tendsto_limitProcess`, `tendsto_nhds_unique`, `condExp_congr_ae`,
 `aemeasurable_of_tendsto_metrizable_ae`, `compProd_posterior_eq_map_swap`,
-`ProbabilityTheory.cond_apply`, `Measure.map_congr`, `StdSimplex.injective_toFun_comp_weights`.
+`ProbabilityTheory.cond_apply`, `Measure.map_congr`.
 Tau Ceti: `conditionallyIID_of_exchangeable`, `ConditionallyIIDWith.tendsto_average_ae`,
 `ConditionallyIIDWith.congr_directing`, `ConditionallyIIDWith.jointLaw_eq_disintegration`,
 `ProbabilityMeasure.ae_eq_of_forall_apply_ae_eq`, `StdSimplex.measurable_extendWeights`,
-`StdSimplex.extendWeights_weights`, `ae_extendWeights_dirichletMeasure`,
+`StdSimplex.extendWeights_weights`, `StdSimplex.toFun_comp_weights_injective`,
+`ae_extendWeights_dirichletMeasure`,
 `categoricalMeasure_singleton`, `measurable_categoricalMeasure`,
 `dirichletMultinomialMeasure_eq_bind`, `dirichletMultinomialMeasure_real_singleton`,
 `multinomialMeasure_real_singleton`, `measurable_multinomialMeasure`,
@@ -687,7 +699,7 @@ Already in the library and used or cited, not restated:
   categorical, multinomial and Dirichlet–multinomial laws with their aggregation laws; the coin-flip
   mixture `coinKernel`; the Beta and beta-binomial laws with their moments.
 
-The conjugate update of a Dirichlet prior by multinomial counts is a target of the open roadmap
+The conjugate update of a Dirichlet prior by multinomial counts is a target of the roadmap
 ConjugatePriorsAndPosteriorUpdates (its 1.2); 3.5 uses it and states the urn form, the posterior
 given the observed draw history, which that roadmap does not treat.
 
@@ -820,8 +832,7 @@ or the posterior 3.5.
   `(κ ∘ₘ μ) ⊗ₘ κ†μ = (μ ⊗ₘ κ).map Prod.swap`. `ProbabilityTheory.cond_apply`
   (`Mathlib/Probability/ConditionalProbability.lean`): for measurable `s`,
   `μ[t|s] = (μ s)⁻¹ * μ (s ∩ t)`.
-- `StdSimplex.weights_apply_le_one`, `StdSimplex.injective_toFun_comp_weights`: simplex weights
-  are at most `1`, and a simplex point is determined by its weights.
+- `StdSimplex.weights_apply_le_one`: simplex weights are at most `1`.
 
 ### From Tau Ceti
 
@@ -845,7 +856,8 @@ or the posterior 3.5.
   (`TauCeti/MeasureTheory/Measure/ProbabilityMeasure/Ext.lean`): a countably generated space.
 - `TauCeti.MeasureTheory.measurable_infinitePi_const`
   (`TauCeti/MeasureTheory/Measure/ProductKernel.lean`).
-- `StdSimplex.extendWeights`, `StdSimplex.extendWeights_weights`
+- `StdSimplex.extendWeights`, `StdSimplex.extendWeights_weights`,
+  `StdSimplex.toFun_comp_weights_injective` (a simplex point is determined by its weights)
   (`TauCeti/Geometry/Convex/ConvexSpace/Defs.lean`) and
   `StdSimplex.measurable_extendWeights`
   (`TauCeti/MeasureTheory/Constructions/BorelSpace/StdSimplex.lean`):
@@ -899,11 +911,11 @@ or the posterior 3.5.
   and Beta limits) and §4.7 (Theorem 4.7.9, de Finetti's theorem; Theorem 4.7.10, the
   `{0, 1}`-valued case).
 - R. Pemantle, *A survey of random processes with reinforcement*, Probability Surveys 4 (2007),
-  1–79, doi:10.1214/07-PS094, arXiv:math/0610076: §2.1, Theorem 2.1, p. 4 (real `a, b > 0`, limit
-  `Beta(a, b)`); §2.2, Lemma 2.5 and equation (2.5), p. 6 (exchangeability and the word
+  1–79, doi:10.1214/07-PS094, arXiv:math/0610076: §2.1, Theorem 2.1, p. 5 (real `a, b > 0`, limit
+  `Beta(a, b)`); §2.2, Lemma 2.5 and equation (2.5), p. 7 (exchangeability and the word
   probability), with the conditional independence given the limit in the paragraph after it;
-  §4.2 "Statistics", pp. 28–29: the posterior `β(R(n), B(n))` (p. 28) and, under "Dirichlet
-  distributions" (p. 29), the Dirichlet limit of a `d`-colour urn after Blackwell and MacQueen's
+  §4.2 "Statistics", pp. 29–30: the posterior `β(R(n), B(n))` (p. 30) and, under "Dirichlet
+  distributions" (p. 30), the Dirichlet limit of a `d`-colour urn after Blackwell and MacQueen's
   Theorem 1 and the Dirichlet posterior after `n` draws.
 - D. Blackwell and J. B. MacQueen, *Ferguson distributions via Pólya urn schemes*, Annals of
   Statistics 1 (1973), 353–355, doi:10.1214/aos/1176342372: the `d`-colour
