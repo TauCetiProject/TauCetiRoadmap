@@ -42,18 +42,19 @@ mixing (by a coupling).
 ## Conventions
 
 - **Configurations and patterns.** Sites form a finite type `ι` with `N = Fintype.card ι`;
-  configurations are `x : ι → Bool` with spins `spin x i` (`−1` when `x i` is true;
-  QuantumOptimization 1.1). Patterns are `ξ : Fin P → ι → Bool`, with `ξ^μ_i = spin (ξ μ) i`.
-  Sequences of systems use `ξ : ∀ N : ℕ, Fin P → Fin N → Bool`, the `N`-th system on `Fin N`;
-  no relation between the pattern matrices of different `N` is assumed.
-- **The law.** `hopfieldLaw ξ β = gibbs (hopfieldEnergy (hebb ξ) 0) (β / N)`, with `gibbs` of
-  SimulatedAnnealing 3.1 and `hopfieldEnergy`, `hebb` of HopfieldNetworks 1.1 and 4.1. The
-  Hebbian weights there carry no factor `1/N` and have zero diagonal, so
-  `hopfieldEnergy (hebb ξ) 0 x = PN/2 − ½ Σ_μ (Σ_i ξ^μ_i σ_i)²`; the constant `PN/2` cancels in
-  `gibbs`, and `hopfieldLaw ξ β {x} ∝ exp(βN‖overlap ξ x‖²/2)`. The partition function
-  `hopfieldPartition ξ β = Σ_x exp(βN‖overlap ξ x‖²/2)` includes the self-couplings: the
-  normaliser of the Gibbs weights `exp(−(β/N) hopfieldEnergy)` is `e^{−βP/2}` times it. When
-  `N = 0`, `β/N = 0` and the law is the point mass on the empty configuration.
+  configurations are `x : ι → Bool` with spins `spin x i` (`−1` when `x i` is true; Tau Ceti's
+  `TauCeti.spin`, the spin of QuantumOptimization 1.1). Patterns are `ξ : Fin P → ι → Bool`,
+  with `ξ^μ_i = spin (ξ μ) i`. Sequences of systems use `ξ : ∀ N : ℕ, Fin P → Fin N → Bool`, the
+  `N`-th system on `Fin N`; no relation between the pattern matrices of different `N` is assumed.
+- **The law.** `hopfieldLaw ξ β = gibbs (hopfieldEnergy (hebb ξ) 0) (β / N)`, with Tau Ceti's
+  `TauCeti.gibbs` (the Gibbs law of SimulatedAnnealing 3.1) and `hopfieldEnergy`, `hebb` of
+  HopfieldNetworks 1.1 and 4.1. The Hebbian weights there carry no factor `1/N` and have zero
+  diagonal, so `hopfieldEnergy (hebb ξ) 0 x = PN/2 − ½ Σ_μ (Σ_i ξ^μ_i σ_i)²`; the constant `PN/2`
+  cancels in `gibbs`, and `hopfieldLaw ξ β {x} ∝ exp(βN‖overlap ξ x‖²/2)`. The partition function
+  `hopfieldPartition ξ β = Σ_x exp(βN‖overlap ξ x‖²/2)` includes the self-couplings: for `N ≥ 1`
+  the normaliser of the Gibbs weights `exp(−(β/N) hopfieldEnergy)` is `e^{−βP/2}` times it. When
+  `N = 0`, `β/N = 0`, both normalisers are `1` (there is one configuration, of energy `0`), and
+  the law is the point mass on the empty configuration.
 - **Overlaps and column types.** `overlap ξ x ∈ EuclideanSpace ℝ (Fin P)` has entries
   `(1/N) Σ_i ξ^μ_i σ_i` (and is `0` when `N = 0`). The column type of site `i` is
   `η = (ξ μ i)_μ : Fin P → Bool`, with spin vector `spinVec η`; `columnFreq ξ η` is its frequency
@@ -66,15 +67,24 @@ mixing (by a coupling).
   `exp(−‖z‖²/2 + Σ_μ z_μ √(β/N) Σ_i ξ^μ_i σ_i)`. This is the model of Barra–Bernacchia–
   Santucci–Contucci after the rescaling `z ↦ √β z` (their hidden variance is `1/β`) and with the
   Hopfield coupling divided by `N`.
-- **Curie–Weiss objects.** `freeEnergy`, `pressure` and `spontaneousMagnetization` are those of
-  CurieWeissModel 1.2: `pressure β 0 = max over m ∈ [−1, 1] of (βm²/2 + binEntropy((1 + m)/2))`,
-  and `m*(β)` is the largest solution in `[0, 1]` of `tanh(βm) = m`.
-- **Large deviations.** `LargeDeviationPrinciple` is RandomMatrices 9.1 and `IsGoodRateFunction`,
-  `legendreRate` are LargeDeviations 1.1 and 4.1, copied verbatim. Laws of overlaps are measures on
-  `EuclideanSpace ℝ (Fin P)` with its Borel σ-algebra; the speed is `N`.
-- **Dynamics.** `glauber`, `tvToStationary` and `mixingTime` are MarkovChainMixing 6.1, 1.2 and
-  1.3: the non-lazy heat-bath dynamics that resamples a uniform site from its conditional law,
-  total variation normalised as `tvDist/2`, and `t_mix(ε)` the least `t` with `d(t) ≤ ε`.
+- **Curie–Weiss objects.** `freeEnergy`, `pressure` and `spontaneousMagnetization` are Tau Ceti's
+  `TauCeti.CurieWeiss.freeEnergy`, `TauCeti.CurieWeiss.pressure` and
+  `TauCeti.CurieWeiss.spontaneousMagnetization`, the objects of CurieWeissModel 1.2:
+  `pressure β 0 = max over m ∈ [−1, 1] of (βm²/2 + binEntropy((1 + m)/2))`, and `m*(β)` is the
+  largest solution in `[0, 1]` of `tanh(βm) = m`.
+- **Large deviations.** Principles are Tau Ceti's `TauCeti.Probability.HasLDP` along `atTop` with
+  inverse speed `N ↦ (N : ℝ≥0)⁻¹` (speed `N`); good rate functions and the Legendre transform are
+  `TauCeti.Probability.IsGoodRateFunction` and `TauCeti.Probability.legendreRate` (LargeDeviations
+  1.1 and 4.1 state the same notions). The principle of RandomMatrices 9.1 at speed `a`, in which
+  LargeDeviations states its theorems, is `TauCeti.Probability.HasLDP` along `atTop` at the
+  inverse speed `n ↦ (a n)⁻¹` whenever every `a n ≥ 0`: the two definitions then have the same
+  lower semicontinuity and the same two bounds. Laws of overlaps are measures on
+  `EuclideanSpace ℝ (Fin P)` with its Borel σ-algebra.
+- **Dynamics.** `π.glauber`, `κ.tvToStationary π` and `κ.mixingTime π` are Tau Ceti's
+  `MeasureTheory.Measure.glauber`, `ProbabilityTheory.Kernel.tvToStationary` and
+  `ProbabilityTheory.Kernel.mixingTime`, the objects of MarkovChainMixing 6.1, 1.2 and 1.3: the
+  non-lazy heat-bath dynamics that resamples a uniform site from its conditional law, total
+  variation normalised as `tvDist/2`, and `t_mix(ε)` the least `t` with `d(t) ≤ ε`.
 
 ## Layer 1: the Gaussian–binary machine
 
@@ -136,7 +146,11 @@ Route.
   `exp(σ √β z)`, so `P(σ = 1 | z) = e^{√β z}/(e^{√β z} + e^{−√β z}) = (1 + tanh(√β z))/2`; with
   the convention of QuantumOptimization this is the value `false`.
 
-*Needs:* Conventions (`hopfieldEnergy`, `hebb`, `gibbs`); Mathlib
+The statement uses `hopfieldEnergy` and `hebb` of HopfieldNetworks, the Gibbs law of
+SimulatedAnnealing and the spins of QuantumOptimization (Conventions).
+
+*Needs:* HopfieldNetworks §§1.1, 4.1; SimulatedAnnealing §3.1; QuantumOptimization §1.1; Tau Ceti
+`TauCeti.spin`, `TauCeti.ising`, `TauCeti.gibbs`; Mathlib
 `MeasureTheory.integral_fintype_prod_eq_prod`, `integral_cexp_quadratic`,
 `ProbabilityTheory.gaussianReal`, `MeasureTheory.Measure.pi`, `MeasureTheory.Measure.compProd`,
 `ProbabilityTheory.Kernel.ofFunOfCountable`, `ProbabilityTheory.Kernel.withDensity`,
@@ -182,7 +196,7 @@ elementary sandwich below replaces Varadhan's lemma.)
 Route.
 
 - Product identity: for `t ∈ ℝ^P`, `Σ_x exp(N⟪t, m_N(x)⟫) = Π_i 2 cosh⟪t, c_i⟫`, where `c_i`
-  is the spin vector of the column type of site `i`; so
+  is the spin vector of the column type of site `i`; so, for `N ≥ 1`,
   `(1/N) log Σ_x exp(βN⟪m, m_N(x)⟫) = log 2 + overlapCumulant ν_N (βm)`.
 - Lower bound: `‖a‖²/2 ≥ ⟪m, a⟫ − ‖m‖²/2`, applied to `a = m_N(x)` and multiplied by `βN ≥ 0`,
   gives `Z_N ≥ e^{−βN‖m‖²/2} Σ_x exp(βN⟪m, m_N(x)⟫)`.
@@ -195,7 +209,7 @@ Route.
   supremum, and every maximiser satisfies the stationarity equation
   `m = Σ_η ν(η) spinVec η tanh(β⟪m, spinVec η⟫)`, hence lies in the cube. So
   `sup_{ℝ^P} Φ_ν = max over the cube of Φ_ν`, and both halves of the sandwich converge to it; for
-  `β = 0` every term is `log 2`.
+  `β = 0` every term with `N ≥ 1` is `log 2`.
 
 **Checks.**
 
@@ -203,8 +217,10 @@ Route.
   `log 2 + log cosh(βm) − βm²/2 ≤ log 2 + β/2`, true since `log cosh u ≤ |u|` and
   `β|m| − βm²/2 ≤ β/2`. The upper bound at `m = 1` reads
   `log 2 + β/2 ≤ 2 log 2 + log cosh β − β/2`, that is `e^β ≤ e^β + e^{−β}`.
-- `β = 0`: every side is `log 2`, the upper bound up to the term `P log(N + 1)/N`.
-- `N ≥ 1` is needed in the lower bound: on no sites `log Z/N = 0` while `Φ(0) = log 2`.
+- `β = 0`, `N ≥ 1`: every side is `log 2`, the upper bound up to the term `P log(N + 1)/N`.
+- `N ≥ 1` is needed in the lower bound: on no sites `Z = 1`, so `log Z/N = 0`, while
+  `Φ_{ν_0}(0) = log 2` (`ν_0 = 0`). The upper bound holds there with `m = 0`, since
+  `Φ_{ν_0}(m) = log 2 − β‖m‖²/2`.
 - `β ≥ 0` is needed in the lower bound and in the limit: at `N = 1`, `P = 1`, `β = −1`,
   `(1/N) log Z = log 2 − 1/2 < log 2 = Φ(0)`. For the limit, at `P = 1` and `β = −1` every
   `Φ_ν(m) ≥ log 2 + m²/2` is unbounded, so `⨆ Φ_ν` is the junk value `0`, while
@@ -219,7 +235,7 @@ Route.
 
 - Prove `pressureFunctional_le_pressure`: let `ν ≥ 0` with `Σ_η ν(η) = 1`, let `λ` satisfy
   `Σ_η ν(η)⟪m, spinVec η⟫² ≤ λ‖m‖²` for all `m` (for instance the largest eigenvalue of the
-  covariance `Σ_η ν(η) spinVec η spinVec ηᵀ`), and `β ≥ 0`. Then
+  uncentred second-moment matrix `Σ_η ν(η) spinVec η spinVec ηᵀ`), and `β ≥ 0`. Then
   `pressureFunctional ν β m ≤ pressure (βλ) 0` for every `m`; and if `0 < β` and `βλ ≤ 1`, then
   `pressureFunctional ν β m < log 2 = pressureFunctional ν β 0` for every `m ≠ 0`.
 - Prove `isMaxOn_pressureFunctional_uniform_iff`: for uniform column types, `P ≥ 1` and `β > 1`,
@@ -234,15 +250,18 @@ deterministic column-type laws.)
 Route.
 
 - One-dimensional duality: for `b ≥ 0`,
-  `log 2 + sup_u (log cosh(bu) − bu²/2) = pressure b 0`, with the same maximisers. At a critical
-  point `tanh(bu) = u`, and for `u = tanh h` one has `binEntropy((1 + u)/2) = log(2 cosh h) − hu`,
-  so `log 2 + log cosh(bu) − bu²/2 = bu²/2 + binEntropy((1 + u)/2)`. Both sides attain their
-  suprema at such points: the left one because it tends to `−∞` for `b > 0` and its derivative
-  is `b(tanh(bu) − u)`, and `pressure b 0 = −min freeEnergy b`, whose minimisers on `[−1, 1]`
-  solve `tanh(bm) = m` by CurieWeissModel 2.1 and 2.2 (`b = 0` is direct). The maximisers are `0`
-  for `b ≤ 1` and `±m*(b)` for `b > 1` by CurieWeissModel 2.1
-  (`TauCetiRoadmap.CurieWeissModel.setOf_tanh_mul_eq_self_of_le_one`)
-  and 2.2 (`TauCetiRoadmap.CurieWeissModel.spontaneousMagnetization_spec`).
+  `log 2 + sup_u (log cosh(bu) − bu²/2) = pressure b 0`, and for `b > 0` the two problems have
+  the same maximisers. At `b = 0` the suprema are both `log 2`, but every `u` maximises the
+  constant left side, while only `m = 0` maximises `binEntropy((1 + m)/2)`. For `b > 0`: at a
+  critical point `tanh(bu) = u`, and for `u = tanh h` one has
+  `binEntropy((1 + u)/2) = log(2 cosh h) − hu`, so
+  `log 2 + log cosh(bu) − bu²/2 = bu²/2 + binEntropy((1 + u)/2)`. Both sides attain their
+  suprema at such points: the left one because it tends to `−∞` and its derivative is
+  `b(tanh(bu) − u)`, and `pressure b 0 = −min freeEnergy b`, whose minimisers on `[−1, 1]` solve
+  `tanh(bm) = m` by CurieWeissModel 2.1 and 2.2. The maximisers are `0` for `0 < b ≤ 1` and
+  `±m*(b)` for `b > 1` by CurieWeissModel 2.1
+  (`TauCeti.CurieWeiss.setOf_tanh_mul_eq_self_of_le_one`) and 2.2
+  (`TauCeti.CurieWeiss.spontaneousMagnetization_spec`).
 - Concavity: for `b ≥ 0`, `g(t) = log cosh(b√t)` is concave and nondecreasing on `[0, ∞)`, and
   strictly concave for `b > 0`, since `g′(t) = b tanh(b√t)/(2√t)` and `tanh y / y` is strictly
   decreasing on `(0, ∞)`.
@@ -250,8 +269,9 @@ Route.
   `overlapCumulant ν (βm) = Σ_η ν(η) g(⟪m, spinVec η⟫²)`, which is at most
   `g(Σ_η ν(η)⟪m, spinVec η⟫²) ≤ g(λ‖m‖²) = log cosh(β√λ ‖m‖)`, and
   `log cosh(β√λ ‖m‖) − β‖m‖²/2` is the one-dimensional function at inverse temperature `βλ`
-  (substitute `w = ‖m‖/√λ`; for `P ≥ 1` the hypothesis at any `m ≠ 0` forces `λ > 0`, and for
-  `P = 0` the space is a point, `Φ_ν = log 2` and `pressure (βλ) 0 ≥ log 2`, its value at `0`).
+  (substitute `w = ‖m‖/√λ`; for `P ≥ 1` the hypothesis at a coordinate vector `m = e_μ`, where
+  `⟪e_μ, spinVec η⟫² = 1` for every `η`, gives `1 ≤ λ`, and for `P = 0` the space is a point,
+  `Φ_ν = log 2` and `pressure (βλ) 0 ≥ log 2`, its value at `0`).
   This gives the bound. For `0 < β`, `βλ ≤ 1` and `m ≠ 0`, `log cosh y < y²/2`
   for `y ≠ 0` gives the strict inequality.
 - Mattis states: for uniform `ν`, `λ = 1`, so `Φ ≤ pressure β 0`, with equality at `±m* e_μ` by
@@ -268,8 +288,9 @@ Route.
   zero exactly on the coordinate axes.
 - A mixed state is strictly worse: at `m = (u, u)`, `Φ(m) = log 2 + ½ log cosh(2βu) − βu²`,
   while the Mattis direction of the same norm gives `log 2 + log cosh(√2 βu) − βu²`; the first is
-  smaller for `u ≠ 0` because `2 cosh 2y − 1 < cosh(2√2 y)` for `y ≠ 0` (Taylor coefficients:
-  `2·4^k < 8^k` for `k ≥ 2`, equal for `k ≤ 1`).
+  smaller when `βu ≠ 0` because `2 cosh 2y − 1 < cosh(2√2 y)` for `y ≠ 0` (Taylor coefficients of
+  `y^{2k}/(2k)!`: the constant terms are `2 − 1 = 1` and `1`, those of `y²` are `8` and `8`, and
+  `2·4^k < 8^k` for `k ≥ 2`). At `βu = 0` the two values agree.
 - `λ` is sharp: for two equal patterns the column types are `(1, 1)` and `(−1, −1)` with any
   weights; then `λ = 2` and `Φ(u, u) = log 2 + log cosh(2βu) − (2β)u²/2`, so
   `sup Φ = pressure (2β) 0`, which exceeds `log 2` for `½ < β ≤ 1`: the high-temperature clause
@@ -282,8 +303,14 @@ Route.
 - `1 ≤ P` is needed in the second theorem: for `P = 0` the space is a point, the maximiser is
   `0`, and there are no Mattis states.
 
-*Needs:* 2.1 (`pressureFunctional`); CurieWeissModel 1.2 (`freeEnergy`, `pressure`,
-`spontaneousMagnetization`), 2.1, 2.2; Mathlib `ConcaveOn.le_map_sum`,
+The statements use `pressureFunctional` of 2.1 and the Curie–Weiss pressure and spontaneous
+magnetisation of CurieWeissModel 1.2; the route uses the mean-field equation of CurieWeissModel 2.1
+and 2.2.
+
+*Needs:* §2.1; CurieWeissModel §§1.2, 2.1, 2.2; Tau Ceti `TauCeti.CurieWeiss.pressure`,
+`TauCeti.CurieWeiss.spontaneousMagnetization`,
+`TauCeti.CurieWeiss.setOf_tanh_mul_eq_self_of_le_one`,
+`TauCeti.CurieWeiss.spontaneousMagnetization_spec`; Mathlib `ConcaveOn.le_map_sum`,
 `StrictConcaveOn.lt_map_sum`, `Real.binEntropy`, `Real.cosh_le_exp_half_sq`,
 `EuclideanSpace.single`.
 
@@ -295,9 +322,10 @@ Route.
   the indicators of each type), and 2.1 and 2.2 give `(1/N) log Z_N → pressure β 0` for every
   `β ≥ 0`: the free energy of the Curie–Weiss model. For `P = 0` the partition function is
   `2^N`, so the limit is `log 2`, which is smaller than `pressure β 0` when `β > 1`.
-- Mean-field equations: the maximisers of `Φ_ν` solve
+- Mean-field equations: for `β > 0` the maximisers of `Φ_ν` solve
   `m = Σ_η ν(η) spinVec η tanh(β⟪m, spinVec η⟫)`, for `P = 1` the Curie–Weiss equation
-  `m = tanh(βm)`.
+  `m = tanh(βm)`. At `β = 0` and `P ≥ 1` every `m` maximises `Φ_ν ≡ log 2` while the right side
+  is `0`, so the equation fails at every `m ≠ 0`.
 
 ### Dependencies
 
@@ -309,10 +337,10 @@ Route.
 
 Define `overlapRate ν β m = Λ_ν*(m) − β‖m‖²/2 + sup_y (β‖y‖²/2 − Λ_ν*(y))`, formed in `EReal`
 and returned to `ℝ≥0∞`, where `Λ_ν* = legendreRate Λ_ν` is the Legendre transform of
-`Λ_ν = overlapCumulant ν`. Prove `largeDeviationPrinciple_overlap`: if
-`columnFreq (ξ N) η → ν(η)` for every `η`, then for every real `β` the laws
-`(hopfieldLaw (ξ N) β).map (overlap (ξ N))` satisfy `LargeDeviationPrinciple` at speed `N` with
-rate `overlapRate ν β`, and the rate is good.
+`Λ_ν = overlapCumulant ν`. Prove `hasLDP_overlap`: if `columnFreq (ξ N) η → ν(η)` for every `η`,
+then for every real `β` the laws `(hopfieldLaw (ξ N) β).map (overlap (ξ N))` satisfy
+`TauCeti.Probability.HasLDP` along `atTop` at inverse speed `1/N` (speed `N`) with rate
+`overlapRate ν β`, and the rate is good.
 
 (Bovier–Gayrard, §3.1, (3.1)–(3.2), p. 18, for fixed `P` with a reference to Varadhan's lemma;
 the instance here, with the explicit cumulant and the truncation, is proved here.)
@@ -325,10 +353,11 @@ Route.
   tends to `Λ_ν(t)` for every `t`.
 - `Λ_ν` is finite, convex, smooth and continuous on `ℝ^P`, so the hypotheses of
   `TauCetiRoadmap.LargeDeviations.gartnerEllis` (LargeDeviations 5.3) hold: `0` is interior to
-  `{Λ_ν < ⊤} = ℝ^P`, `IsEssentiallySmoothSteep Λ_ν` holds with an empty frontier, and `Λ_ν` is
-  lower semicontinuous. So the uniform overlap laws satisfy the principle with the good rate
-  `Λ_ν*`. Since `log cosh u ≤ |u|`, `Λ_ν(t)` is at most the support function
-  `Σ_η ν(η)|⟪t, spinVec η⟫|` of the compact convex set
+  `{Λ_ν < ⊤} = ℝ^P`, `TauCetiRoadmap.LargeDeviations.IsEssentiallySmoothSteep Λ_ν` holds with an
+  empty frontier, and `Λ_ν` is lower semicontinuous. So the uniform overlap laws satisfy the
+  principle of RandomMatrices 9.1 at speed `N` with the rate `Λ_ν*`, which is good by Tau Ceti's
+  `TauCeti.Probability.isGoodRateFunction_legendreRate`. Since `log cosh u ≤ |u|`, `Λ_ν(t)` is at
+  most the support function `Σ_η ν(η)|⟪t, spinVec η⟫|` of the compact convex set
   `Z_ν = {Σ_η ν(η) a_η spinVec η | a_η ∈ [−1, 1]}`, so `Λ_ν*` is `⊤` off `Z_ν` (separate a point
   from `Z_ν` by some `t` and scale it), and `Z_ν` lies in the cube.
 - The overlaps lie in the cube, where `‖m‖² ≤ P`, and so does `Z_ν`. With the bounded
@@ -336,7 +365,8 @@ Route.
   `(uniform overlap law).tilted (N · F)`, because `hopfieldLaw {x} ∝ exp(βN‖m_N(x)‖²/2)`.
 - `TauCetiRoadmap.LargeDeviations.LargeDeviationPrinciple.tilted` (LargeDeviations 2.4) gives
   the principle with rate `Λ_ν* − F + sup(F − Λ_ν*)`. Off `Z_ν` both rates are `⊤`, and on it
-  `F = β‖·‖²/2`, so the rate is `overlapRate ν β`.
+  `F = β‖·‖²/2`, so the rate is `overlapRate ν β`. Since `N ≥ 0`, this principle at speed `N`
+  is `TauCeti.Probability.HasLDP` at inverse speed `(N : ℝ≥0)⁻¹` (Conventions).
 - Goodness: `overlapRate ν β` is lower semicontinuous (it is the rate of a principle) and its
   sublevel sets lie in the compact set `Z_ν`, so they are compact.
 
@@ -348,13 +378,18 @@ Route.
   CurieWeissModel 1.2 at `h = 0`, for every real `β`, and `⊤` for `|m| > 1`.
 - `β = 0`: the rate is `Λ_ν*`, Cramér's rate for a sum of independent symmetric signs with column
   weights `ν`; it vanishes only at `∇Λ_ν(0) = 0`.
-- Truncation: without it `β‖m‖²/2` is not bounded on `ℝ^P`, and the tilting theorem would not
-  apply; on the cube the two functions agree.
+- Truncation: for `β ≠ 0` and `P ≥ 1`, `β‖m‖²/2` is not bounded on `ℝ^P`, and the tilting
+  theorem would not apply to it; on the cube it agrees with `F`.
 
-*Needs:* 2.1 (`overlapCumulant`, the product identity); LargeDeviations 1.1
-(`IsGoodRateFunction`), 2.4 (`LargeDeviationPrinciple.tilted`), 4.1 (`legendreRate`), 5.3
-(`IsEssentiallySmoothSteep`, `gartnerEllis`); RandomMatrices 9.1 (`LargeDeviationPrinciple`);
-Mathlib `MeasureTheory.Measure.tilted`; Tau Ceti `TauCeti.fenchelConjugate`.
+The statement uses the Hopfield law and the overlaps of 1.1 and `overlapCumulant` of 2.1, and the
+route the product identity of 2.1, the good rate functions and Legendre transform of
+LargeDeviations 1.1 and 4.1, the tilting of LargeDeviations 2.4, the Gärtner–Ellis theorem of
+LargeDeviations 5.3 and the principle of RandomMatrices 9.1 in which those two are stated.
+
+*Needs:* §§1.1, 2.1; LargeDeviations §§1.1, 2.4, 4.1, 5.3; RandomMatrices §9.1; Tau Ceti
+`TauCeti.Probability.HasLDP`, `TauCeti.Probability.IsGoodRateFunction`,
+`TauCeti.Probability.legendreRate`, `TauCeti.Probability.isGoodRateFunction_legendreRate`,
+`TauCeti.fenchelConjugate`; Mathlib `MeasureTheory.Measure.tilted`.
 
 ### 3.2 The zeros of the rate and concentration
 
@@ -384,10 +419,11 @@ Route.
   `(βm, m)`; hence `J(m) = −(sup Φ_ν − log 2)`: `m` minimises `J`.
   Conversely, a minimiser `m` of `J` has `Φ_ν(m) − log 2 ≥ −J(m) = sup Φ_ν − log 2` by the
   Fenchel–Young inequality, so it maximises `Φ_ν`.
-- The set `{m | dist(m, argmax Φ_ν) ≥ ε}` is closed and contains no zero of the good rate, so
-  `TauCetiRoadmap.LargeDeviations.LargeDeviationPrinciple.exists_pos_eventually_log_le`
-  (LargeDeviations 1.2) with 3.1 and the first clause gives the exponential bound for the overlap
-  laws, which is the bound on the preimage of that set under `overlap (ξ N)`.
+- The set `{m | dist(m, argmax Φ_ν) < ε}` is open and, by the first clause, contains every zero
+  of the good rate of 3.1, so Tau Ceti's
+  `TauCeti.Probability.HasLDP.exists_eventually_measure_compl_le` gives `c > 0` with overlap-law
+  mass at most `exp(−c/(1/N)) = e^{−cN}` on its complement `{m | dist(m, argmax Φ_ν) ≥ ε}` for
+  all large `N`; that mass is the Hopfield probability of the preimage under `overlap (ξ N)`.
 
 **Checks.**
 
@@ -396,9 +432,12 @@ Route.
 - `P = 1`, `β = 2`: the zeros of `freeEnergy 2 m + pressure 2 0` on `[−1, 1]` are `±m*(2)`
   (CurieWeissModel 2.2), the maximisers of `log 2 + log cosh(2m) − m²` by the duality of 2.2.
 
-*Needs:* 2.1, 2.2 (the duality and the maximisers), 3.1; LargeDeviations 1.2
-(`TauCetiRoadmap.LargeDeviations.LargeDeviationPrinciple.exists_pos_eventually_log_le`); Tau Ceti
-`TauCeti.sub_le_fenchelConjugate`, `TauCeti.fenchelConjugate_le`; Mathlib `Metric.infDist`.
+The statement uses `pressureFunctional` of 2.1 and the principle of 3.1; the remarks after it and
+the second Check use the duality and the maximisers of 2.2.
+
+*Needs:* §§2.1, 2.2, 3.1; Tau Ceti `TauCeti.sub_le_fenchelConjugate`,
+`TauCeti.fenchelConjugate_le`, `TauCeti.Probability.HasLDP.exists_eventually_measure_compl_le`;
+Mathlib `Metric.infDist`.
 
 ### Examples
 
@@ -407,8 +446,8 @@ Route.
 
 ### Dependencies
 
-3.1 uses 1.1, 2.1, LargeDeviations 1.1, 2.4, 4.1, 5.3 and RandomMatrices 9.1; 3.2 uses 2.1, 2.2,
-3.1 and LargeDeviations 1.2.
+3.1 uses 1.1, 2.1, LargeDeviations 1.1, 2.4, 4.1, 5.3 and RandomMatrices 9.1; 3.2 uses 2.1, 2.2
+and 3.1.
 
 ## Layer 4: the Glauber dynamics
 
@@ -416,16 +455,14 @@ Route.
 
 Prove `exp_le_mixingTime_glauber_hopfieldLaw`: if `P ≥ 1`, `columnFreq (ξ N) η → 2^{−P}` for
 every `η` and `β > 1`, there is `r > 0` with `⌈e^{rN}⌉₊ ≤ t_mix(1/4)` for
-`glauber (hopfieldLaw (ξ N) β)`, for all large `N`. (LPW, Theorem 15.4(ii), p. 218, and
+`(hopfieldLaw (ξ N) β).glauber`, for all large `N`. (LPW, Theorem 15.4(ii), p. 218, and
 CurieWeissModel 5.1 for `P = 1`. Proved here for every `P ≥ 1`.)
 
 Route. Let `μ_N` be the Hopfield law and
 `U = {m | m_0 > 0 and m_0 > |m_ν| for all ν ≠ 0}`, an open cone, and `A = {x | m_N(x) ∈ U}`.
 
-- `glauber μ_N` is Markov and `μ_N` is stationary
-  (`TauCetiRoadmap.MarkovChainMixing.isMarkovKernel_glauber`,
-  `TauCetiRoadmap.MarkovChainMixing.isReversible_glauber`, Mathlib
-  `ProbabilityTheory.Kernel.IsReversible.invariant`).
+- `μ_N.glauber` is Markov and `μ_N` is invariant (Tau Ceti
+  `MeasureTheory.Measure.isMarkovKernel_glauber`, `MeasureTheory.Measure.invariant_glauber`).
 - `μ_N(A) ≤ ½`: the global flip `x ↦ !x` preserves `μ_N` (the weight is even in `σ`) and maps `A`
   onto the disjoint set `{m_N ∈ −U}`.
 - `μ_N(A) ≥ e^{−δN}` for every `δ > 0` and large `N`: `U` is an open set containing the Mattis
@@ -438,10 +475,11 @@ Route. Let `μ_N` be the Hopfield law and
   states are not in the closure of `U`, so `K` has positive distance `ε` from the maximisers and 3.2
   gives
   `μ_N(m_N ∈ K) ≤ e^{−cN}` for large `N`.
-- With `δ = c/2`, the bottleneck ratio of `A` is at most `e^{−cN/2}`, and
-  `TauCetiRoadmap.MarkovChainMixing.le_tvToStationary_of_bottleneckRatioOf` (MarkovChainMixing
-  3.1) gives `d(t) ≥ ½ − t e^{−cN/2} > ¼` for `t < e^{cN/2}/4`; take `r < c/2` and use
-  `TauCetiRoadmap.MarkovChainMixing.mixingTime_le_iff`.
+- With `δ = c/2`, the bottleneck ratio of `A` is at most `e^{−cN/2}`, and the bottleneck bound
+  of MarkovChainMixing 3.1, Tau Ceti's
+  `ProbabilityTheory.Kernel.one_sub_mul_bottleneckRatioOf_sub_measureReal_le_tvToStationary`
+  (`1 − tΦ(A) − π(A) ≤ d(t)` for `π(A) > 0`), gives `d(t) ≥ ½ − t e^{−cN/2} > ¼` for
+  `t < e^{cN/2}/4`; take `r < c/2` and use `ProbabilityTheory.Kernel.mixingTime_le_iff`.
 
 **Checks.**
 
@@ -451,12 +489,15 @@ Route. Let `μ_N` be the Hopfield law and
 - The statement is given for uniform column types because the route identifies the maximisers of
   `Φ_ν` only in that case (2.2).
 
-*Needs:* 2.2, 3.1, 3.2; MarkovChainMixing 1.2 (`tvToStationary`), 1.3 (`mixingTime`,
-`TauCetiRoadmap.MarkovChainMixing.mixingTime_le_iff`), 3.1
-(`TauCetiRoadmap.MarkovChainMixing.le_tvToStationary_of_bottleneckRatioOf`), 6.1 (`glauber`,
-`TauCetiRoadmap.MarkovChainMixing.isMarkovKernel_glauber`,
-`TauCetiRoadmap.MarkovChainMixing.isReversible_glauber`); Mathlib
-`ProbabilityTheory.Kernel.IsReversible.invariant`, `Nat.ceil_le`.
+The statement uses the distance to stationarity, the mixing time and the Glauber dynamics of
+MarkovChainMixing 1.2, 1.3 and 6.1, and the route its bottleneck bound 3.1.
+
+*Needs:* §§2.2, 3.1, 3.2; MarkovChainMixing §§1.2, 1.3, 3.1, 6.1; Tau Ceti
+`ProbabilityTheory.Kernel.tvToStationary`, `ProbabilityTheory.Kernel.mixingTime`,
+`ProbabilityTheory.Kernel.mixingTime_le_iff`,
+`ProbabilityTheory.Kernel.one_sub_mul_bottleneckRatioOf_sub_measureReal_le_tvToStationary`,
+`MeasureTheory.Measure.glauber`, `MeasureTheory.Measure.isMarkovKernel_glauber`,
+`MeasureTheory.Measure.invariant_glauber`; Mathlib `Nat.ceil_le`.
 
 ### 4.2 Fast mixing under a Dobrushin-type condition
 
@@ -467,7 +508,7 @@ Prove `glauber_gibbs_ising_fastMixing`: on a nonempty set `ι` of `N` sites,
   `gibbs (ising (−½ J) 0) β` satisfies `d(t) ≤ N (1 − c/N)^t` for every `t` and
   `t_mix(ε) ≤ ⌈N(log N + log(1/ε))/c⌉₊` for every `ε > 0`;
 - the Hebbian case: for `P` patterns and `|β| P < 1`, the same two bounds hold for
-  `glauber (hopfieldLaw ξ β)` with `c = 1 − |β| P`.
+  `(hopfieldLaw ξ β).glauber` with `c = 1 − |β| P`.
 
 (LPW, Theorem 15.1, pp. 215–216, for the Ising model on a graph with `β ≥ 0`, proved there by path
 coupling. Proved here for real couplings and every real `β`; the Gibbs law depends on `J` only
@@ -475,7 +516,7 @@ through `(J + Jᵀ)/2` off the diagonal, which is the matrix in the condition.)
 
 Route.
 
-- Heat-bath formula: with `K = (J + Jᵀ)/2`, `glauber (gibbs (ising (−½ J) 0) β) x` picks a
+- Heat-bath formula: with `K = (J + Jᵀ)/2`, `(gibbs (ising (−½ J) 0) β).glauber x` picks a
   uniform site `v` and sets its spin to `1` with probability
   `(1 + tanh(β Σ_{j≠v} K v j σ_j))/2`: the conditional law of `σ_v` is computed from the Gibbs
   weights, in which the diagonal of `J` is a constant.
@@ -484,11 +525,12 @@ Route.
   probability `|tanh(a + b) − tanh(a − b)|/2 ≤ tanh|b|` with `b = β K v w`, and site `w` agrees
   afterwards; so the expected Hamming distance is at most `1 − c/N`. By the triangle inequality
   along a path of single flips, the expected distance of any pair contracts by `1 − c/N`.
-- `TauCetiRoadmap.MarkovChainMixing.tvToStationary_le_of_isMarkovCoupling` (MarkovChainMixing
-  4.1) with `P(X_t ≠ Y_t) ≤ E dist(X_t, Y_t) ≤ N(1 − c/N)^t` gives the first bound. (Path coupling
-  through `TauCetiRoadmap.MarkovChainMixing.tvToStationary_le_pow_mul_diam`, MarkovChainMixing
-  4.2, also applies, with the Hamming metric on Mathlib's type synonym `Hamming`: plain
-  functions `ι → Bool` carry no metric in Mathlib.)
+- The coupling bound of MarkovChainMixing 4.1, Tau Ceti's
+  `ProbabilityTheory.Kernel.tvToStationary_le_of_isMarkovCoupling` (an invariant probability
+  measure `π`, a Markovian coupling `η` in the sense of `ProbabilityTheory.Kernel.IsMarkovCoupling`
+  and `P(X_t ≠ Y_t) ≤ r` from every pair give `d(t) ≤ r`), with
+  `P(X_t ≠ Y_t) ≤ E dist(X_t, Y_t) ≤ N(1 − c/N)^t` and the invariance
+  `MeasureTheory.Measure.invariant_glauber`, gives the first bound.
 - `N(1 − c/N)^t ≤ N e^{−ct/N} ≤ ε` once `t ≥ N(log N + log(1/ε))/c`.
 - Hebbian case, from the first clause: `hopfieldLaw ξ β` is
   `gibbs (ising (−½ hebb ξ) 0) (β/N)` (as `−0 = 0`), `hebb ξ` is symmetric and its off-diagonal
@@ -510,27 +552,36 @@ Route.
   by the Mattis gauge of Layer 1.
 - `P = 0`: the law is uniform, `c = 1`, and the bound `N(1 − 1/N)^t` is the coupon-collector
   bound of the hypercube walk.
-- `N ≥ 1` is needed: on no sites `glauber` is `(0 : ℝ≥0∞)⁻¹ • 0 = 0`, the zero kernel, so
+- `N ≥ 1` is needed: on no sites the Glauber kernel is `(0 : ℝ≥0∞)⁻¹ • 0 = 0`, the zero kernel, so
   `d(1) = tvDist(0, π)/2 = 1/2` while the bound `N(1 − c/N)^t` is `0`; the condition is vacuous,
   and the Hebbian clause fails in the same way at `β = 0`.
 
-*Needs:* Conventions (`ising`, `gibbs`, `hebb`); MarkovChainMixing 1.2, 1.3, 4.1
-(`TauCetiRoadmap.MarkovChainMixing.IsMarkovCoupling`,
-`TauCetiRoadmap.MarkovChainMixing.tvToStationary_le_of_isMarkovCoupling`), 6.1 (`glauber`,
-`TauCetiRoadmap.MarkovChainMixing.isMarkovKernel_glauber`,
-`TauCetiRoadmap.MarkovChainMixing.isReversible_glauber`); Mathlib `hammingDist`, `Real.tanh`,
-`Nat.ceil_le`.
+The statement uses `hopfieldLaw` of 1.1 and the distance to stationarity, the mixing time and the
+Glauber dynamics of MarkovChainMixing 1.2, 1.3 and 6.1, and the route its coupling bound 4.1.
+
+*Needs:* §1.1; MarkovChainMixing §§1.2, 1.3, 4.1, 6.1; Tau Ceti `TauCeti.ising`, `TauCeti.gibbs`,
+`ProbabilityTheory.Kernel.tvToStationary`, `ProbabilityTheory.Kernel.mixingTime`,
+`ProbabilityTheory.Kernel.mixingTime_le_iff`, `ProbabilityTheory.Kernel.IsMarkovCoupling`,
+`ProbabilityTheory.Kernel.tvToStationary_le_of_isMarkovCoupling`,
+`MeasureTheory.Measure.glauber`, `MeasureTheory.Measure.invariant_glauber`; Mathlib `hammingDist`,
+`Real.tanh`, `Nat.ceil_le`.
 
 ### Examples
 
-- The gap between 4.1 and 4.2: for `P ≥ 1` and uniform patterns mixing is exponentially slow
-  for `β > 1` and fast for `|β| P < 1`; the regime `1/P ≤ β ≤ 1` is not settled by these two
-  theorems.
+- The gap between 4.1 and the Hebbian clause of 4.2: for `P ≥ 1` and uniform patterns mixing is
+  exponentially slow for `β > 1` and fast for `|β| P < 1`; that clause bounds every off-diagonal
+  Hebbian weight by `P` and leaves `1/P ≤ β ≤ 1` open. The first clause of 4.2 can do better. For
+  `P = 2`, group the sites by the product `ξ^1_i ξ^2_i` of their two pattern spins: the
+  off-diagonal weight `ξ^1_i ξ^1_j + ξ^2_i ξ^2_j` has modulus `2` within a class and is `0`
+  across classes. At inverse temperature `β/N`, the sum in the condition at a site of a class of
+  size `k` is `(k − 1) tanh(2|β|/N) ≤ 2|β|(k − 1)/N`. When the column frequencies tend to the
+  uniform law both class proportions tend to `½`, so for every `0 ≤ β < 1` the first clause gives
+  fast mixing for all large `N` with `c = (1 − β)/2`; `β = 1` is not settled.
 
 ### Dependencies
 
-4.1 uses 2.2, 3.1, 3.2 and MarkovChainMixing 1.2, 1.3, 3.1, 6.1, and 4.2 in Checks; 4.2 uses
-MarkovChainMixing 1.2, 1.3, 4.1, 6.1 and, in Checks, GlauberDynamicsOfTheIsingModel 3.1, 3.2.
+4.1 uses 2.2, 3.1, 3.2 and MarkovChainMixing 1.2, 1.3, 3.1, 6.1, and 4.2 in Checks; 4.2 uses 1.1
+and MarkovChainMixing 1.2, 1.3, 4.1, 6.1 and, in Checks, GlauberDynamicsOfTheIsingModel 3.1, 3.2.
 
 ## Scope and ownership
 
@@ -558,14 +609,22 @@ Stated by other roadmaps and used here:
   every real `β`, and recovers them on graphs (Check).
 - MarkovChainMixing owns the Glauber dynamics, mixing times, the bottleneck bound and couplings
   (1.2, 1.3, 3.1, 4.1, 6.1); LargeDeviations owns the Gärtner–Ellis theorem and exponential
-  tilting with their consequences (1.2, 2.4, 5.3), and lists statistical-mechanics applications
-  (the Curie–Weiss model, equivalence of ensembles) beyond its scope; 3.1 is an application of
-  that kind. RandomMatrices 9.1 owns the definition of the large deviation principle;
-  SimulatedAnnealing 3.1 owns `gibbs` and QuantumOptimization 1.1 owns `spin` and `ising`.
+  tilting (2.4, 5.3), and lists statistical-mechanics applications (the Curie–Weiss model,
+  equivalence of ensembles) beyond its scope; 3.1 is an application of that kind.
+  RandomMatrices 9.1 owns the definition of the large deviation principle; SimulatedAnnealing
+  3.1 owns the Gibbs law and QuantumOptimization 1.1 the spins and the Ising energy.
+- Tau Ceti already has the definitions of these roadmaps that the statements use (spins, Ising
+  energy, Gibbs law, Glauber dynamics, distance to stationarity, mixing time, the Curie–Weiss
+  free energy, pressure and spontaneous magnetisation, large deviation principles, good rate
+  functions, the Legendre transform) and the cited mean-field-equation, bottleneck, coupling and
+  exponential-decay results; they are used from there (Exact supplier contracts). The
+  Gärtner–Ellis theorem and exponential tilting are not in Tau Ceti and are cited from
+  LargeDeviations.
 
 Not treated here: an unbounded number of patterns (`P/N → α > 0`), the replica-symmetric
 solution and storage capacity, the fluctuations of the overlaps, random patterns beyond the
-almost-sure frequencies of the Examples of Layer 2, binary hidden units, mean-field
+almost-sure frequencies of the Examples of Layer 2, binary hidden units (Tau Ceti's restricted
+Boltzmann machines, `TauCeti.RestrictedBoltzmannMachine.energy`), mean-field
 approximations of general graphical models, infinite-volume Gibbs measures, and every algorithm,
 program and running time.
 
@@ -641,13 +700,48 @@ files was taken from these repositories.
   points differ and all weights are positive) (`Mathlib/Analysis/Convex/Jensen.lean`);
   `Real.cosh_le_exp_half_sq` (`cosh x ≤ exp(x²/2)`); `Real.tanh`; `Real.binEntropy`;
   `IsCompact.exists_isMaxOn`; `Metric.infDist`; `EuclideanSpace.single`, `WithLp.toLp`.
-- `ProbabilityTheory.Kernel.IsReversible.invariant` (a Markov kernel reversible for `π` leaves
-  `π` invariant) (`Mathlib/Probability/Kernel/Invariance.lean`); `MeasureTheory.tvDist`;
-  `hammingDist` and `Hamming` (`Mathlib/InformationTheory/Hamming.lean`); `Nat.ceil_le`;
+- `MeasureTheory.tvDist`; `hammingDist` (`Mathlib/InformationTheory/Hamming.lean`); `Nat.ceil_le`;
   `ProbabilityTheory.strong_law_ae` (`Mathlib/Probability/StrongLaw.lean`, Examples).
 
 ### From Tau Ceti
 
+- `TauCeti.spin` and `TauCeti.ising`
+  (`TauCeti/Combinatorics/Optimization/QuadraticBinary/Basic.lean`), the objects of
+  QuantumOptimization 1.1; `TauCeti.gibbs` (`TauCeti/Probability/Distributions/Gibbs/Basic.lean`),
+  the Gibbs law `∝ exp(−βU)` of SimulatedAnnealing 3.1 on a finite type.
+- `MeasureTheory.Measure.glauber`, `MeasureTheory.Measure.isMarkovKernel_glauber` (an instance:
+  a nonempty site set and a finite measure) and `MeasureTheory.Measure.invariant_glauber` (the
+  same hypotheses: `π` is invariant) (`TauCeti/Probability/Kernel/Glauber.lean`), the objects of
+  MarkovChainMixing 6.1.
+- `ProbabilityTheory.Kernel.tvToStationary`, `ProbabilityTheory.Kernel.mixingTime` and
+  `ProbabilityTheory.Kernel.mixingTime_le_iff` (finite state space with measurable singletons,
+  Markov kernel: `t_mix(ε) ≤ t ↔ d(t) ≤ ε`) (`TauCeti/Probability/MarkovChain/Mixing.lean`),
+  MarkovChainMixing 1.2 and 1.3;
+  `ProbabilityTheory.Kernel.one_sub_mul_bottleneckRatioOf_sub_measureReal_le_tvToStationary`
+  (finite state space with measurable singletons, Markov kernel, invariant probability measure
+  `π`, `0 < π(A)`: `1 − t Φ(A) − π(A) ≤ d(t)`) (`TauCeti/Probability/MarkovChain/Bottleneck.lean`),
+  MarkovChainMixing 3.1; `ProbabilityTheory.Kernel.IsMarkovCoupling`
+  (`TauCeti/Probability/MarkovChain/Coupling/Basic.lean`) and
+  `ProbabilityTheory.Kernel.tvToStationary_le_of_isMarkovCoupling` (finite state space with
+  measurable singletons, invariant probability measure, a Markovian coupling whose coordinates
+  differ at time `t` with probability at most `r` from every pair: `d(t) ≤ r`)
+  (`TauCeti/Probability/MarkovChain/Coupling/Mixing.lean`), MarkovChainMixing 4.1.
+- `TauCeti.CurieWeiss.freeEnergy`, `TauCeti.CurieWeiss.pressure` and
+  `TauCeti.CurieWeiss.spontaneousMagnetization` (`TauCeti/Probability/CurieWeiss/FreeEnergy.lean`),
+  CurieWeissModel 1.2; `TauCeti.CurieWeiss.setOf_tanh_mul_eq_self_of_le_one` (`β ≤ 1`: the only
+  solution of `tanh(βm) = m` is `0`) and `TauCeti.CurieWeiss.spontaneousMagnetization_spec`
+  (`β > 1`: `0 < m* < 1`, solutions `{−m*, 0, m*}`, minimisers of `freeEnergy β` on `[−1, 1]`
+  exactly `±m*`) (`TauCeti/Probability/CurieWeiss/MeanFieldEquation.lean`), CurieWeissModel 2.1
+  and 2.2.
+- `TauCeti.Probability.HasLDP` and `TauCeti.Probability.IsGoodRateFunction`
+  (`TauCeti/Probability/LargeDeviations/Basic.lean`);
+  `TauCeti.Probability.HasLDP.exists_eventually_measure_compl_le` (a good rate and an open set
+  containing every zero of the rate: some `c > 0` has `μ_i(Uᶜ) ≤ exp(−c/ε_i)` eventually)
+  (`TauCeti/Probability/LargeDeviations/RateFunction.lean`), in the route of 3.2;
+  `TauCeti.Probability.legendreRate` and `TauCeti.Probability.isGoodRateFunction_legendreRate`
+  (finite dimension, `0` interior to `{Λ < ⊤}`: the Legendre transform is a good rate)
+  (`TauCeti/Probability/LargeDeviations/LegendreRate.lean`), the objects of LargeDeviations 1.1
+  and 4.1.
 - `TauCeti.fenchelConjugate` (`TauCeti/Analysis/Convex/Conjugate.lean`), inside `legendreRate`;
   `TauCeti.sub_le_fenchelConjugate` (the Fenchel–Young inequality
   `B x y − f x ≤ fenchelConjugate B f y`) and `TauCeti.fenchelConjugate_le` (a bound on every
@@ -655,29 +749,27 @@ files was taken from these repositories.
 
 ### From TauCetiRoadmap.LargeDeviations
 
-- 1.1 `IsGoodRateFunction` (copied); 1.2
-  `TauCetiRoadmap.LargeDeviations.LargeDeviationPrinciple.exists_pos_eventually_log_le` (a closed
-  set with no zero of a good rate has `a(n)⁻¹ log μₙ(F) ≤ −c` eventually, for some `c > 0`).
 - 2.4 `TauCetiRoadmap.LargeDeviations.LargeDeviationPrinciple.tilted` (probability measures,
   `OpensMeasurableSpace`, `a → ∞`, `F` bounded continuous: the tilted laws satisfy the principle
   with rate `(I − F + sup(F − I)).toENNReal`).
-- 4.1 `legendreRate` (copied); 5.3 `TauCetiRoadmap.LargeDeviations.IsEssentiallySmoothSteep` and
+- 5.3 `TauCetiRoadmap.LargeDeviations.IsEssentiallySmoothSteep` and
   `TauCetiRoadmap.LargeDeviations.gartnerEllis` (finite-dimensional inner product space with
   Borel σ-algebra, probability measures, `a → ∞`, pointwise limit `Λ` of the scaled logarithmic
   moment generating functions, `0` interior to `{Λ < ⊤}`, `Λ` essentially smooth and lower
   semicontinuous: the good rate `legendreRate Λ` and the principle).
+- Both are stated for the principle of RandomMatrices 9.1 (`a n`-speed form), which the
+  Conventions translate to `TauCeti.Probability.HasLDP`; 1.1 and 4.1 state the good rate
+  functions and the Legendre transform that Tau Ceti provides.
 
 ### From TauCetiRoadmap.RandomMatrices
 
-- 9.1 `LargeDeviationPrinciple` (copied).
+- 9.1 the large deviation principle at speed `a`, the form of the LargeDeviations statements
+  above.
 
 ### From TauCetiRoadmap.CurieWeissModel
 
-- 1.2 `freeEnergy`, `pressure`, `spontaneousMagnetization` (copied);
-  2.1 `TauCetiRoadmap.CurieWeissModel.setOf_tanh_mul_eq_self_of_le_one` (`β ≤ 1`: the only solution
-  of `tanh(βm) = m` is `0`, the only minimiser of `freeEnergy β` on `[−1, 1]`); 2.2
-  `TauCetiRoadmap.CurieWeissModel.spontaneousMagnetization_spec` (`β > 1`: `0 < m* < 1`, solutions
-  `{−m*, 0, m*}`, minimisers `{±m*}`); 1.1, 3.1, 4.1, 4.2, 5.1 in Examples and Checks.
+- 1.2, 2.1, 2.2: the objects and results listed under Tau Ceti; 1.1, 3.1, 4.1, 4.2, 5.1 in
+  Examples and Checks.
 
 ### From TauCetiRoadmap.HopfieldNetworks
 
@@ -685,16 +777,8 @@ files was taken from these repositories.
 
 ### From TauCetiRoadmap.MarkovChainMixing
 
-- 1.2 `tvToStationary`, 1.3 `mixingTime` (copied) and
-  `TauCetiRoadmap.MarkovChainMixing.mixingTime_le_iff`; 3.1
-  `TauCetiRoadmap.MarkovChainMixing.le_tvToStationary_of_bottleneckRatioOf` (Markov kernel,
-  stationary probability `π`, `0 < π(A)`: `1 − t Φ(A) − π(A) ≤ d(t)`); 4.1
-  `TauCetiRoadmap.MarkovChainMixing.IsMarkovCoupling` and
-  `TauCetiRoadmap.MarkovChainMixing.tvToStationary_le_of_isMarkovCoupling`; 4.2
-  `TauCetiRoadmap.MarkovChainMixing.tvToStationary_le_pow_mul_diam` (alternative route, requires
-  a `MetricSpace` instance on the state space); 5.3 the hypercube walk (named in Checks); 6.1
-  `glauber` (copied), `TauCetiRoadmap.MarkovChainMixing.isMarkovKernel_glauber` (nonempty site
-  set, probability measure) and `TauCetiRoadmap.MarkovChainMixing.isReversible_glauber`.
+- 1.2, 1.3, 3.1, 4.1, 6.1: the objects and results listed under Tau Ceti; 5.3 the hypercube walk
+  (named in Checks).
 
 ### From TauCetiRoadmap.GlauberDynamicsOfTheIsingModel
 
@@ -704,11 +788,11 @@ files was taken from these repositories.
 
 ### From TauCetiRoadmap.SimulatedAnnealing
 
-- 3.1 `gibbs` (copied).
+- 3.1 the Gibbs law, provided by `TauCeti.gibbs`.
 
 ### From TauCetiRoadmap.QuantumOptimization
 
-- 1.1 `spin` and `ising` (copied).
+- 1.1 the spins and the Ising energy, provided by `TauCeti.spin` and `TauCeti.ising`.
 
 ## References
 
