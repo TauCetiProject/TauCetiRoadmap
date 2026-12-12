@@ -14,11 +14,11 @@ need, `TransitiveSubgroupClass`.
 
 Headline theorems that are not statable at the pins:
 
-* the labelled classification through degree eleven (README 1.3): every transitive subgroup of
+* the labelled classification through degree eleven (README 1.4): every transitive subgroup of
   `Equiv.Perm (Fin n)`, `1 ≤ n ≤ 11`, has exactly one label `j` with
   `TauCeti.TransitiveGroupLabel j`, where `TauCeti.referenceSubgroup n j` is the TransGrp row, and
-  the `6T6` comparison with the row of index 5. The missing carrier is the extended reference
-  family: at the pinned Tau Ceti `TauCeti.numTransitiveGroups n = 0` for `n > 5`, so
+  the `6T6` comparison (README 1.3) with the row of index 5. The missing carrier is the extended
+  reference family: at the pinned Tau Ceti `TauCeti.numTransitiveGroups n = 0` for `n > 5`, so
   `TauCeti.TransitiveGroupIndex n` is empty there;
 * the unique Galois label of a separable irreducible polynomial of degree at most eleven (README
   2.1), for the same reason.

@@ -498,8 +498,7 @@ fibrewise wedge on sections of `Alt^•(E)` for every finite-rank bundle `E`, fr
 `(d_A ω)(a₀,…,a_k) = Σ_i (−1)^i ρ(a_i)(ω(a₀,…,â_i,…,a_k)) + Σ_{i<j} (−1)^{i+j} ω([a_i,a_j], a₀,…,â_i,…,â_j,…,a_k)`,
 the remaining arguments in the second sum in their original order. Prove smoothness, alternation,
 `C∞`-multilinearity, the Leibniz rule and `d_A² = 0` in every degree, then contraction, Lie
-derivative and the Cartan identities. **G1.3b**, after §G1.2: pullback of cochains along a morphism
-is a chain map, functorially, with the induced map on cohomology.
+derivative and the Cartan identities. Pullback of cochains along a morphism of §G1.2 is §G1.7.
 
 Separately construct the all-degree Chevalley–Eilenberg complex of a finite-dimensional real Lie
 algebra `L` with coefficients in a module `V` with `[LieRingModule L V] [LieModule ℝ L V]`:
@@ -536,7 +535,7 @@ claims no generic complex for arbitrary coefficient rings or formal Lie–Rineha
   `dx`; the degree-zero cocycles on a connected open set are still exactly the constants.
 
 *Needs:* §G1.1; DifferentialGeometry 0.1, 0.2; Mathlib `LieModule.Cohomology.oneCochain`,
-`twoCochain`, `d₁₂`, `d₂₃`, `TrivialLieModule`, `TrivialLieModule.equiv`; §G1.3b additionally §G1.2.
+`twoCochain`, `d₁₂`, `d₂₃`, `TrivialLieModule`, `TrivialLieModule.equiv`.
 
 ### G1.4 Tangent, involutive, zero-anchor and transformation algebroids
 
@@ -571,9 +570,8 @@ Layer 3 (`InfinitesimalAction` sign `(⁅Z,Z'⁆)_M = −[Z_M,Z'_M]`).
 Prove that the kernel of the anchor in each fibre is a Lie algebra, with the bracket of extensions
 independent of the extensions chosen. Construct the smooth Lie-algebra-bundle structure on every
 open set where the anchor rank is locally constant, and on the pullback to each embedded
-submanifold on which that rank is constant; along each orbit (§G2.4) use its immersed structure for
-the isotropy bundle and the exact sequence `0 → 𝔤_L → A|_L → TL → 0`. Fibres `A_x` on which the
-anchor does not vanish are not Lie algebras.
+submanifold on which that rank is constant. The isotropy bundle along an orbit is §G2.6. Fibres
+`A_x` on which the anchor does not vanish are not Lie algebras.
 
 **Checks.**
 
@@ -586,7 +584,7 @@ anchor does not vanish are not Lie algebras.
   isotropy at `x ≠ 0` is the one-dimensional rotation algebra about `x` and at `0` it is all of
   `𝔰𝔬(3)`; the rank is constant on `ℝ³ ∖ {0}` and jumps at `0`.
 
-*Needs:* §G1.1, §G0.1 (subbundles); §G2.4 for the orbit case.
+*Needs:* §G1.1, §G0.1 (subbundles).
 
 ### G1.6 Complex Lie algebroids and the involutivity equivalence
 
@@ -619,6 +617,13 @@ ComplexKahlerGeometry's.
 
 *Needs:* §G1.1, §G0.1 (subbundle API); SmoothBundlesConnections B2 (complexification);
 PseudodifferentialOperators P1.0 (complex section modules).
+
+### G1.7 Pullback of algebroid cochains
+
+Prove that pullback of the cochains of §G1.3a along a Lie algebroid morphism of §G1.2 is a chain
+map, functorially, with the induced map on cohomology.
+
+*Needs:* §G1.2, §G1.3a.
 
 ### Examples
 
@@ -788,6 +793,14 @@ Integration over source-simply-connected integrations is §G5.4.
   on `E → M` are global trivialisations of `E` (§G3.2).
 
 *Needs:* §G1.1, §G1.3a, §G2.1; Mathlib `ContMDiffVectorBundle`.
+
+### G2.6 Isotropy bundles along orbits
+
+Along each orbit `L` of §G2.4 use its immersed structure to give the isotropy algebras of §G1.5 a
+smooth Lie-algebra-bundle structure over `L`, and prove the exact sequence
+`0 → 𝔤_L → A|_L → TL → 0`.
+
+*Needs:* §G1.5, §G2.4.
 
 ### Examples
 
@@ -1402,8 +1415,8 @@ makes sense when the isotropy rank changes.
   instead of `SU(2)` would give `2πℤ·ξ`, half the group. At `0` the isotropy is `𝔰𝔬(3)` with
   trivial centre and `N_0 = 0`.
 
-*Needs:* §G5.1, §G5.2, §G1.5, §G2.4; LieGroups Layer 5 (simply connected covers); AlgebraicTopology
-Stage 1.
+*Needs:* §G5.1, §G5.2, §G1.5, §G2.4, §G2.6; LieGroups Layer 5 (simply connected covers);
+AlgebraicTopology Stage 1.
 
 ### G5.4 Lie II, uniqueness and integration of representations
 
@@ -1911,7 +1924,7 @@ construction.
 ## Scope and ownership
 
 The layers are numbered G0–G7 and the targets §Gk.n; other roadmaps cite them by these labels.
-The sub-items §G1.3a/§G1.3b, §G4.2a and §G4.6A/§G4.6B are targets of their own inside §G1.3,
+The sub-items §G1.3a, §G4.2a and §G4.6A/§G4.6B are targets of their own inside §G1.3,
 §G4.2 and §G4.6.
 
 This roadmap owns: the topological groupoid layer (total-arrow and composable-pair topology,
