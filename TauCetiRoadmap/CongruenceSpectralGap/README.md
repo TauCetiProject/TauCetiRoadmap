@@ -630,7 +630,7 @@ The API proves the following facts.
 
 (katz-gkm, Theorem 4.1.1(1)–(2), pp.48–49; katz-gkm line 1892 and line 1902, specialized to all multiplicative characters trivial and all exponents bᵢ=1. These bᵢ are prime to every p, so the rank remains k without any restriction on k.)
 
-*Needs:* §4.2a; the curve Euler–Poincaré and Swan-constancy targets of this subsection; LefschetzPencilsAndVanishingCycles §§0.5–0.8 for nearby cycles, the inertia-equivariant specialization sequence, coefficient change and rational realization; ArithmeticGaloisRepresentations §§3.1 and 3.7; EtaleCohomologyFoundations F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6, F.5, F.6 and F.10.1–F.10.2b; DeligneWeightsAndPurity §§2.13 and 7.12; FourierDeligneTransform §§2.2–2.3 and 2.5 for the additive-character sheaf, consumed above; finite-dimensional complex trace and the triangle inequality.
+*Needs:* §4.2a; the curve Euler–Poincaré and Swan-constancy targets of this subsection; LefschetzPencilsAndVanishingCycles §§0.5–0.8 for nearby cycles, the inertia-equivariant specialization sequence, coefficient change and rational realization; ArithmeticGaloisRepresentations §§3.1 and 3.7; EtaleCohomologyFoundations F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.3a, F.4.0–F.4.6, F.5, F.6 and F.10.1–F.10.2b; DeligneWeightsAndPurity §§2.13 and 7.12; FourierDeligneTransform §§2.2–2.3 and 2.5 for the additive-character sheaf, consumed above; finite-dimensional complex trace and the triangle inequality.
 
 ### 4.3 Gauss-power average
 

@@ -1754,7 +1754,7 @@ not restated. The content of this target is: (a) for every morphism of ringed sp
 on schemes via `Scheme.Modules.isIso_pullback_δ`. (b) If `F` is of finite presentation and `f` is flat, the
 canonical map `f^*ℋom(F, G) → ℋom(f^*F, f^*G)` is an isomorphism (EGA I Ch. 0, 6.7.6, p. 60);
 this and the stalk formula `ℋom(F, G)_x ≅ Hom(F_x, G_x)` for finitely presented `F` are stated by
-AlgebraicVectorBundles layers L0A and L0B (with `ihomStalkEquiv` in Tau Ceti), and are cited
+AlgebraicVectorBundles §2.2 (with `ihomStalkEquiv` in Tau Ceti), and are cited
 there, not restated; the form kept here is the one for the ringed spaces of this layer. (c) On
 `Spec A`, `Hom_A(M, N)~ ≅ ℋom(M~, N~)` when `M` is finitely presented (EGA I Ch. I, 1.3.12
 Corollaire, p. 88); hence on a locally noetherian scheme `ℋom` of coherent modules is coherent
@@ -1763,7 +1763,7 @@ from the affine case). Prove `SheafOfModules.pullbackTensorIso` (`f^*(F ⊗ G) �
 ringed spaces), `AlgebraicGeometry.tildeHomIso` (for `M` finitely presented,
 `Hom_A(M, N)~ ≅ ℋom(M~, N~)`), `SheafOfModules.pullbackInternalHomIso` (for `f` flat and `F` of
 finite presentation, `f^*ℋom(F, G) ≅ ℋom(f^*F, f^*G)`, the form of AlgebraicVectorBundles
-layer L0A on the ringed spaces of this layer) and `SheafOfModules.internalHom_isCoherent` (on a
+§2.2 on the ringed spaces of this layer) and `SheafOfModules.internalHom_isCoherent` (on a
 locally noetherian scheme, `ℋom` of coherent modules is coherent; for formal schemes see
 *coherent-formal-module-properties*). `f^*O_X ⊗ f^*O_X = O_Y`; on `Spec ℤ`,
 `ℋom((ℤ/p)~, O) = 0` while `ℋom(O, (ℤ/p)~) = (ℤ/p)~`, and applying `ℋom(−, O)` to
@@ -2308,7 +2308,9 @@ sheaves, the instance in Tau Ceti `AlgebraicGeometry/Cohomology/Flasque.lean` th
 is Mathlib `CategoryTheory.Sheaf.H` of the Zariski site of `X`. For `X` a point, `H^i = 0` for
 `i > 0` and the statement reduces to `H^0(lim F_k) = lim H^0(F_k)`; on a noetherian formal scheme
 `𝔛` with ideal of definition `𝒥` and a coherent `F`, the system `F_k = F/𝒥^{k+1}F` on the affine
-formal basis satisfies (i)–(iii). *Needs:* DerivedModuleAlgebra §1.1 and Tau Ceti's module towers; SchemeAndStackFoundations §2.5
+formal basis satisfies (i)–(iii). *Needs:* DerivedModuleAlgebra §1.1 and Tau Ceti's module towers
+(`TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne`,
+`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`); SchemeAndStackFoundations §2.5
 (`godementResolution`); Mathlib `CategoryTheory.Sheaf.H`, `TopCat.Presheaf.IsFlasque`,
 `CategoryTheory.Functor.IsMittagLeffler`; Tau Ceti `TauCeti.AlgebraicGeometry.Cohomology.Flasque`
 (the flasque-acyclicity instance).
@@ -2561,7 +2563,8 @@ the section transitions and projections from the limit. Apply it to the reductio
 of each twist above after choosing a common bound for the initial term and graded kernels.
 *Needs:*
 *graded-cohomology-finiteness*; *coherent-as-inverse-system*; *adic-systems-equivalence*;
-*affine-coherent-equivalence*; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers; *proper-formal-morphism*;
+*affine-coherent-equivalence*; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers
+(`TauCeti.ModuleTower`, `TauCeti.ModuleTower.lim`); *proper-formal-morphism*;
 *projective-bundles-ample-serre*; Tau Ceti
 `TauCeti.AlgebraicGeometry.Scheme.Modules.sections_surjective`,
 `TauCeti.AlgebraicGeometry.Scheme.Modules.cohomologyδ`,
@@ -11184,8 +11187,9 @@ coevaluation, the endomorphism,
 the symmetry and evaluation give an endomorphism of the unit `R`. Left and right
 traces agree by the symmetric duality, and evaluation at `1` gives the scalar trace
 (Stacks Tag 02DU, Exercise 111.22.6; Mathlib's evaluation and coevaluation for exact pairings).
-*Needs:* PivotalSpherical Layers 2 and 10 with Tau Ceti's duals, double duals and pivotal structures (generic trace, coherence, cyclicity and
-symmetric pivotal/spherical structures); the pinned symmetric category and finite-projective duals in
+*Needs:* PivotalSpherical Layers 2 and 10 with Tau Ceti's duals, double duals and pivotal structures
+(`TauCeti.doubleRightDualFunctor`, `TauCeti.PivotalCategory`), for generic trace, coherence, cyclicity and
+symmetric pivotal/spherical structures; the pinned symmetric category and finite-projective duals in
 `TauCeti/Algebra/Category/ModuleCat/FiniteProjective/Monoidal.lean` and `Dualizable.lean`;
 `CategoryTheory.ExactPairing.evaluation`, `CategoryTheory.ExactPairing.coevaluation`
 (`Mathlib/CategoryTheory/Monoidal/Rigid/Basic.lean`). The scalar comparison is *projective-trace-realization*.

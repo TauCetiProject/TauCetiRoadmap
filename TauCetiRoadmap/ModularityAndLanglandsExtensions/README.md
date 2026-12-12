@@ -622,7 +622,7 @@ Fix `N>1`,`M=ℚ(ζ_N)`↪coefficients, and smooth `T₀=ℙ¹∖(µ_N∪{∞})`
 
 ([Qian], §3, Lemmas 3.1–3.10, pp.10–21; [Qian, ordinarity], §1, pp.1–2; [Qian's thesis], Lemma 3.0.11, pp.53–55.)
 
-*Needs:* EtaleCohomologyFoundations §§F.2.1–F.2.2, F.4.0–F.4.6 and F.10.1–F.10.5, proper smooth base change and trace formula; PH, proper smooth de Rham comparison; representation-theoretic finite-group projectors over coefficients in which `|H₀|` is invertible.
+*Needs:* EtaleCohomologyFoundations §§F.2.1–F.2.2, F.4.0–F.4.6, F.10.1–F.10.2 and F.10.2b, proper smooth base change, adic realization and Frobenius; InverseGaloisAndArithmeticFundamentalGroups §§IG.0.T2–IG.0.T3, trace formula; PH, proper smooth de Rham comparison; representation-theoretic finite-group projectors over coefficients in which `|H₀|` is invertible.
 
 ### 2.10 Equivariant semistable models and the log-monodromy comparison
 

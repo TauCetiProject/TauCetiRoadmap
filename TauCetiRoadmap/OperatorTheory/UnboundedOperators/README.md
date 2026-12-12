@@ -869,7 +869,7 @@ For closed densely defined operators A and B, construct the closure of the algeb
 
 For analytic independent factor vectors the binomial norm-series estimate bounds the tensor-sum analytic series by the product of the two factor series at a radius below both. Finite elementary-tensor sums retain a common smaller radius. This proves the analytic-vector tensor lemma. Its later arbitrary factor graph-core domain instead uses the existing independent polynomial/power-core adapter with degree1 in each factor and F02's full joint(s+t)-moment closure. No analytic premise on every Coulomb C_c∞ vector is inferred. Transport the resulting core by the stated coordinate unitary. These are adapters on the existing tensor carrier and factor-core theorem.
 
-*Needs:* HilbertModules H6 closed graphs; VonNeumannAlgebras Layer 2 completed Hilbert tensors and §V2.RectangularL2; VonNeumannAlgebras V10.ClosedOperators polar decomposition for the general adjoint identity.
+*Needs:* HilbertModules H6 closed graphs; VonNeumannAlgebras Layer 2 completed Hilbert tensors and VonNeumannAlgebras §V2.RectangularL2; VonNeumannAlgebras V10.ClosedOperators polar decomposition for the general adjoint identity.
 
 **API.**
 

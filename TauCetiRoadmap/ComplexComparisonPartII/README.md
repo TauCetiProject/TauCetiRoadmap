@@ -4313,7 +4313,8 @@ properness API; EtaleCohomologyFoundations §§F.2.1–F.2.7, F.3.0, F.3 /
 `VanishingCycles.etaleCompactSupports`, `VanishingCycles.compactSupportCohomology`,
 `VanishingCycles.compactSupportFiniteness`, `VanishingCycles.etaleKunnethCompactSupport`;
 EtaleCohomologyFoundations §§0.7–0.8 / `ClassicalAlgebraic.supportLocalization`,
-`ClassicalAlgebraic.properSupports` with §F.2's `VanishingCycles.properBaseChange`.
+`ClassicalAlgebraic.properSupports` with EtaleCohomologyFoundations §F.2.1's
+`VanishingCycles.properBaseChange`.
 
 **Checks.**
 
@@ -4470,7 +4471,8 @@ path-dependent transport separate from Frobenius or any identification of unrela
 `VanishingCycles.etaleProetaleAdicComparison`, `VanishingCycles.adicFiniteness`,
 `VanishingCycles.rationalAdicRealization`, `VanishingCycles.adicFunctoriality`;
 EnhancedDerivedSheaves §0.3 / `ClassicalDerived.inverseLimits`,
-`ClassicalDerived.derivedCompletion`; the finite-level operations of §§F.0–F.3.
+`ClassicalDerived.derivedCompletion`; the finite-level operations of
+EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3.
 
 **Checks.**
 

@@ -186,7 +186,7 @@ Let `MO_n` (`n ≥ 2`) be the horizontal sum of `n` four-element Boolean algebra
 - `MO_n` is not the projection lattice of a von Neumann algebra.
 - `MO_2` embeds in `P(M₂(ℂ))` as a sublattice while its full state space does not embed into the normal states.
 
-*Needs:* §1.2, §1.3; VonNeumannAlgebras Layer 2 (projection lattice of `M₂(ℂ)`), Layer 3 (matrix units).
+*Needs:* §1.2, §1.3; VonNeumannAlgebras Layer 2 (projection lattice of `M₂(ℂ)`), VonNeumannAlgebras Layer 3 (matrix units).
 
 **Checks.**
 

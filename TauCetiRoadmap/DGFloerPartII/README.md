@@ -475,13 +475,13 @@ interface the base roadmap takes from AlgebraicTopology Stage 6 item 5, Mathlib
 Let `N` be a closed submanifold of `Sⁿ⁺ᵏ`, `k ≥ 1`, missing a point, with a normal framing
 `φ : ν ≅ N × ℝᵏ`. Compare DGFloer Layer 1 item 5's collapse `Sⁿ⁺ᵏ → Sᵏ`, built from a tube in
 the sphere and the framing, with the Euclidean framed collapse read through the stereographic
-chart at the missing point: GeneralizedCohomology G5 item 2's unframed collapse
+chart at the missing point: GeneralizedCohomology G5.2's unframed collapse
 `(ℝⁿ⁺ᵏ)^+ → Th(ν)`, which collapses the complement of a tube to the base point, followed by the
 Thom map `Th(ν) → (ℝᵏ)^+ = Sᵏ` of the framing, `v ↦ pr₂ φ(v)`; this composite is TangentialBordism
 B5.1's coefficient collapse for the trivial rank-`k` normal structure over a point. For a tube
 contained in the chart the two maps agree on the nose after the chart identification; for
 arbitrary tubes they are based homotopic by the independence theorems of DGFloer Layer 1 item 5
-and GeneralizedCohomology G5 item 2. State the comparison for the chosen framings, and prove its
+and GeneralizedCohomology G5.2. State the comparison for the chosen framings, and prove its
 compatibility with the effect on fundamental classes and, for `n = 0`, with TangentialBordism
 B5.5's signed count of framed points. *Needs:* DGFloer Layer 1 item 5, GeneralizedCohomology
 G5.2, TangentialBordism B5.1 and B5.5, GeometricTopology Layer 1.
