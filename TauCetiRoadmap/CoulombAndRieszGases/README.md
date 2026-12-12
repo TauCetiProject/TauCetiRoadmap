@@ -18,11 +18,12 @@ for radial fields (rotation invariance and scaling of equilibria, the disintegra
 measures, the potentials and energies of the uniform measures on spheres and balls, the equilibria
 of balls, spheres and segments, radial Coulomb equilibria of bounded or unbounded support, Newton's
 theorem, the polyharmonic case `s = d − 2n`, and the bound `μ_V ≤ |S^{d−1}|⁻¹(ΔV)₊` in the Coulomb
-case); the **thermal equilibrium measure** `μ_θ` minimizing `E + θ⁻¹∫ μ log μ`; the **electric
-formulation** of the Coulomb and Riesz energies (Caffarelli–Silvestre extension, fractional
-Laplacian, Fourier form); the **obstacle problem** solved by the potential of `μ_V`, with the
-coincidence set, the optimal `C^{1,1}` regularity and the identification `μ_V = |S^{d−1}|⁻¹ΔV1_ω` in
-the Coulomb case, and the fractional obstacle problem in the Riesz case; the **thermal
+case); the **thermal equilibrium measure** `μ_θ` minimizing the thermal energy `E_θ` (formally
+`E + θ⁻¹∫ μ log μ`); the **electric formulation** of the Coulomb and Riesz energies
+(Caffarelli–Silvestre extension, fractional Laplacian, Fourier form); the **obstacle problem**
+solved by the potential of `μ_V`, with the coincidence set, the optimal `C^{1,1}` regularity and
+the identification `μ_V = |S^{d−1}|⁻¹ΔV1_ω` in the Coulomb case, and the fractional obstacle problem
+in the Riesz case; the **thermal
 approximation** `μ_θ → μ_V` with its boundary layer of width `θ^{−1/2}` and its expansion in powers
 of `θ⁻¹` (Armstrong and Serfaty); the **Γ-convergence** of `N⁻²H_N` to `E`, so that empirical
 measures of minimizers converge to `μ_V`; the **large deviation principle** for the empirical
@@ -104,8 +105,12 @@ special linear statistics, and the functional inequalities of the one-dimensiona
   subsets has finite interaction `∬ g dν dν`; "quasi-everywhere" (q.e.) means outside a polar set.
   For `s < 0` only the empty set is polar. For `s > 0` polar sets are the sets of inner capacity
   zero of RieszPotentialTheory.
-- **Temperature.** `θ = βN^{1−s/d}` ([S, (3.2.4)], p. 64). The thermal energy is
-  `E_θ(μ) = E(μ) + θ⁻¹∫ μ log μ` for `μ` with a density, `+∞` otherwise; `μ_θ` is its minimizer.
+- **Temperature.** `θ = βN^{1−s/d}` ([S, (3.2.4)], p. 64). The thermal energy (`thermalEnergy`) is
+  defined by the Kullback–Leibler form [S, (2.5.3)]:
+  `E_θ(μ) = ½∬(g(x − y) − g₋(x) − g₋(y)) dμ dμ + θ⁻¹KL(μ‖ρ) − θ⁻¹ log ū`, with
+  `ρ = ū⁻¹exp(−θ(V + g₋))`; it is `+∞` unless `μ` has a density. It equals
+  `E(μ) + θ⁻¹∫ μ log μ` when `∫V dμ`, `∫|g₋| dμ` and `∫ μ log μ` are finite; in general that split
+  form can read `+∞ − ∞` ([S, Remark 2.17], p. 50; Check in §1.3). `μ_θ` is its minimizer.
 - **Gibbs measure.** `P_{N,β}` on `(ℝ^d)^N` with density `Z_{N,β}⁻¹ exp(−βN^{−s/d}H_N)` with respect
   to Lebesgue measure ([S, (1.1.5)–(1.1.6)]) (`gasMeasure`). The **empirical measure** is
   `μ̂_N = N⁻¹∑δ_{x_i}`, and `i_N(X_N) = μ̂_N` ([S, (3.1.1)]); `P(ℝ^d)` carries the topology of weak
@@ -113,7 +118,8 @@ special linear statistics, and the functional inequalities of the one-dimensiona
 - **Random-matrix normalization.** RandomMatrices §9.2 and Tau Ceti's `betaGasWeight n β V` use the
   density `exp(−(βn/2)∑V(x_i)) ∏_{i<j}|x_i − x_j|^β` on `ℝⁿ`, which is `exp(−β H_n)` for `d = 1`,
   `s = 0` and the potential `V/2`: **Serfaty's `(β, V)` is RandomMatrices' `(β, 2V)`**, and its
-  energy `E_V = ∫V − ∬log|x − y|` is `2E` with potential `V/2`. The speeds agree: `Nθ = βN²`.
+  energy `E_V = ∫V − ∬log|x − y|` is `2E` with potential `V/2`. Here `Nθ = βN²`;
+  RandomMatrices §9.3 uses speed `n²` and carries the factor `β` in its rate (Check in §2.2).
 - **Large deviations** are Tau Ceti's `TauCeti.Probability.HasLDP l ε μ I` with **inverse** speed
   `ε N = (Nθ)⁻¹` and rate `I : P(ℝ^d) → ℝ≥0∞`; for `l = atTop` it is LargeDeviations'
   `LargeDeviationPrinciple μ a I` with `a = ε⁻¹`, and the lemmas of LargeDeviations §1.2 are used in
@@ -158,6 +164,9 @@ Let `−2 < s < d`. For finite measures `μ, ν`, the mutual interaction is `∬
   154 and 158, on compact sets; [S, Lemma 2.1], p. 30); hence `E` is strictly convex on measures
   of finite energy. Owned here for `−2 < s ≤ 0` in every dimension, on the whole class `P_s`
   (unbounded supports included); the case `s > 0` is RieszPotentialTheory §2.1 rescaled by `s⁻¹`.
+- **Scaling** (`gasPotential_smul`): `h^{cμ} = c h^μ` for a finite measure `μ` and `c ≥ 0`; the
+  integrals of the Conventions are taken against finite measures, the truncation offset weighted by
+  the total mass (`h^0 = 0`).
 - **Annulus means at infinity** (`tendsto_integral_annulus_gasPotential`): for `0 < s < d`, a finite
   measure `μ` and `ν_R` the normalized Lebesgue measure of the annulus `{R < |x| < 2R}`,
   `∫ h^μ dν_R / ∫ g dν_R → μ(ℝ^d)` as `R → ∞` (the averaged form of the decay `h^μ ~ μ(ℝ^d)g` at
@@ -347,7 +356,8 @@ support points tending to infinity gives `V(∞) ≤ c`, and averaging the lower
 `h^{μ_V} ≥ V(∞) − V ≥ (1 + δ)g` almost everywhere far out, contradicting the annulus means.
 Non-existence (after [DOSW], proof of Theorem 2.4 (iii)): for a minimizer `μ`, averaging the lower
 Frostman inequality against `ν_R` gives `c ≤ V(∞)` ([DOSW, Remark 2.3]); the upper one then gives
-`h^μ ≤ V(∞) − V ≤ c₀g = h^{c₀δ₀}` on `supp μ`, where `c₀ < 1` is the constant of the hypothesis; for
+`h^μ ≤ V(∞) − V ≤ c₀g ≤ c₁g = h^{c₁δ₀}` on `supp μ`, where `c₀ < 1` is the constant of the
+hypothesis and `max(c₀, 0) < c₁ < 1` (so that `c₁δ₀` is a positive measure); for
 `d − 2 ≤ s` the domination principle (RieszPotentialTheory §4.2 for `s > d − 2`,
 CapacityAndFinePotentialTheory §5.1 for `s = d − 2`) extends this to all of `ℝ^d`, which contradicts
 the annulus means of §1.1. Symmetries: change of variables, and uniqueness.
@@ -386,8 +396,9 @@ the semicircle on `[−√2, √2]`).
   `C = 0`, although (A2) fails when `γ ≤ κ_s`.
 - **Weak confinement.** `0 < s < d`, `V(x) = v(|x|)` with `v(∞) = 0` and `v(r) = −a r^{−s}` for
   `r ≥ 1` (and `v = −a` on `[0, 1]`): for `|x| ≥ 1`, `s|x|^s(V − V(∞)) = −sa`, so a minimizer exists
-  for `a ≥ 1/s` and has compact support for `a > 1/s`; for `d − 2 ≤ s` and `a < 1/s`,
-  `s(V − V(∞)) ≥ −sa|x|^{−s}` everywhere and there is no minimizer ([DOSW, Corollary 2.6], for the
+  for `a ≥ 1/s` and has compact support for `a > 1/s`; for `d ≥ 2`, `d − 2 ≤ s`,
+  `s(V − V(∞)) ≥ −sa|x|^{−s}` everywhere when `0 ≤ a` (for `|x| < 1` it reads `−sa ≥ −sa|x|^{−s}`,
+  false for `a < 0`), so for `0 ≤ a < 1/s` there is no minimizer ([DOSW, Corollary 2.6], for the
   untruncated field off `0`). For `V ≡ 0` (`a = 0`) mass escapes to infinity.
 - Minimality over `P(ℝ^d)` with `d = 1`, `s = −1`, `V = |x| + log(1 + |x|)` and the measure of the
   item: `E(μ) = ½∬(log(1 + |x|) + log(1 + |y|) + |x| + |y| − |x − y|) dμ dμ`, whose integrand is
@@ -422,7 +433,7 @@ Proposition 2.16, Lemma 2.18 and Proposition 2.19] use only (2.1.1), §1.1 and t
   (A5) holds, `μ_θ` has a density, positive a.e., bounded above and locally bounded below, with
   `h^{μ_θ} ∈ L¹_loc` and `h^{μ_θ} + V + θ⁻¹ log μ_θ = c_θ` a.e. ([S, Proposition 2.19], p. 52).
 
-*Proof route.* Serfaty's: rewrite `E_θ` as (2.5.3), a kernel bounded below plus `θ⁻¹` times the
+*Proof route.* Serfaty's: `E_θ` is (2.5.3), a kernel bounded below plus `θ⁻¹` times the
 relative entropy of `μ` with respect to the probability density `ρ ∝ exp(−θ(V + g₋))`, which is
 lower semicontinuous with compact sublevel sets; Lemma 2.18 uses the Donsker–Varadhan inequality.
 
@@ -436,6 +447,10 @@ and the Donsker–Varadhan inequality `TauCeti.ofReal_integral_sub_log_integral_
   `E_θ`.
 - `V = |x|²/2`, `s = −1`, `d = 1`: the Euler–Lagrange equation differentiated twice is
   `−2μ_θ + 1 + θ⁻¹(log μ_θ)'' = 0`, a Liouville-type equation.
+- The split form is not a definition: `d = 1`, `s = ½`, `θ = 1`,
+  `V = log(e + |x|) + 2 log log(e + |x|)`. Then `g₋ = 0`, `ū = ∫e^{−V} = 2`, and `ρ = e^{−V}/2` is a
+  bounded probability density with `∬ g ρ ρ < ∞`, but `∫Vρ = ∞` and `∫ρ log ρ = −∞`; `E_θ(ρ)` is
+  finite, its relative entropy being `0`.
 
 ### 1.4 The electric formulation
 
@@ -474,7 +489,10 @@ Ostrovskii). The fractional Laplacian and the Fourier form: `𝓕g = C_{d,s}|ξ|
 RieszPotentialTheory §1.2's Fourier transform of the kernel rescaled by `s⁻¹` for `s > 0`; for
 `s ≤ 0` integrate the Gaussian subordination
 `|x|^{−s} = Γ(s/2)⁻¹π^{s/2}∫₀^∞ t^{s/2−1} (e^{−πt|x|²} − 1) dt`, valid for `−2 < s < 0`, against
-neutral measures, and pass to `s → 0`; then Plancherel after Gaussian mollification, as in [S], pp.
+neutral measures; for `s = 0` use §1.1's Frullani formula directly (a limit `s → 0` of the case
+`s < 0` would need positive moments that `P_0` lacks: the density `2/(x log³x)` on `[e, ∞)` has a
+finite log moment and finite `∬|log|x − y||` but no positive moment), or truncate before passing to
+the limit; then Plancherel after Gaussian mollification, as in [S], pp.
 41–42, with RieszPotentialTheory §2.1 for `s > 0`. The electric energy is Green's formula on large
 balls of `ℝ^{d+k}` with the weight `|y|^γ`: for neutral measures of bounded compactly supported
 density `h^μ = O(|x|^{−s−1})` and `∇h^μ = O(|x|^{−s−2})`, and the boundary term is `O(R^{−s−2})`
@@ -737,12 +755,16 @@ identified with its density, and `c_θ` its constant. Prove ([S, Theorem 2.2], p
 `x ∈ ℝ^d`:
 
 - **Tails** (`IsThermalEquilibrium.density_le_exp`): `0 < μ_θ(x) ≤ min(C, Ce^{−θ(V(x) − C)})` for
-  `d ≥ 3`, and `≤ min(C, Ce^{−θ(V(x) − log|x| − C)})` for `d = 2` ([S, (2.5.23)]).
+  `d ≥ 3`, and `≤ min(C, Ce^{−θ(V(x) − log max(1, |x|) − C)})` for `d = 2` ([S, (2.5.23)]; the
+  logarithm only matters in the tail, as in [AS22, (3.9)]: with `log|x|` the bound would tend to `0`
+  at the origin for `V = |x|²/2`, against the lower bound on the droplet).
 - **Lower bound on the droplet** (`IsThermalEquilibrium.density_ge_of_mem_support`): `μ_θ(x) > C⁻¹`
   for `x ∈ Σ` ([S, (2.5.24)]).
 - **Boundary layer** (`IsThermalEquilibrium.density_boundary_layer`): on a `θ`-independent
-  neighbourhood of `Σ`, `exp(−θdist(x, Σ)²/C − C) ≤ μ_θ(x) ≤ exp(−θdist(x, Σ)²/C + C)` ([S,
-  (2.5.25)]).
+  neighbourhood of `Σ`, `exp(−Cθdist(x, Σ)² − C) ≤ μ_θ(x) ≤ exp(−θdist(x, Σ)²/C + C)` ([S,
+  (2.5.25)]), with distinct coefficients of `θdist²`: one coefficient on both sides would force,
+  through `−θ⁻¹log μ_θ` and the potential bound below, `ζ = dist(·, Σ)²/C` near `Σ`, which fails for
+  the circle law (`ζ(x) = t + t²/2 − log(1 + t)` at `|x| = 1 + t`).
 - **Potentials** (`IsThermalEquilibrium.abs_gasPotential_sub_le`):
   `|h^{μ_θ} − c_θ − h^{μ_V} + c| ≤ C/θ` on `ℝ^d`, hence `|c − c_θ| ≤ C/θ`, and
   `|∇h^{μ_V} − ∇h^{μ_θ}| ≤ C/√θ` ([S, (2.5.26)–(2.5.27)]; [AS22, Remark 1.1]).
@@ -752,12 +774,18 @@ identified with its density, and `c_θ` its constant. Prove ([S, Theorem 2.2], p
   `V ∈ C^{2m,γ}` with `m ≥ 2`, `0 < γ ≤ 1`, let `f₀ = |S^{d−1}|⁻¹ΔV` and
   `f_{k+1} = |S^{d−1}|⁻¹ΔV + (θ|S^{d−1}|)⁻¹Δ log f_k`; then `f_k ∈ C^{2(m−k−1),γ}(Σ)`, and for every
   even `n ≤ 2m − 4`, every `0 ≤ γ′ ≤ γ`, every `θ` large enough depending on `m`, and every `x ∈ Σ`,
-  the derivatives of order at most `n` and the `γ′`-Hölder quotient of the derivatives of order `n`
-  of `μ_θ − f_{m−2−n/2}` at `x` are bounded by
+  with `dist(x, ∂Σ) ≥ Kθ^{−1/2}`, where `K ≥ 2` depends only on `V`, `d` and `m`, the derivatives of
+  order at most `n` of `μ_θ − f_{m−2−n/2}` at `x` and the `γ′`-Hölder seminorm of its derivatives
+  of order `n` on `B(x, θ^{−1/2})` are bounded by
   `Cθ^{(n+γ′)/2}exp(−C log²(θdist(x, ∂Σ)²)) + Cθ^{1+n−m+γ′/2}` ([S, (2.5.30)–(2.5.31)]; [AS22,
   Proposition 6.1], whose printed form (2.5.31), (1.29), (6.4) puts this `x`-dependent bound on a
   norm over `Σ`: it is read at `x`, the form in which [AS22, §6] proves it by local Schauder
-  estimates, and gives back the uniform bounds (2.5.33) on `{x ∈ Σ | dist(x, ∂Σ) ≥ θ^{ε−1/2}}`); in
+  estimates, iterating down to the scale `θ^{−1/2}` inside the droplet ([AS22, (6.7)–(6.11)]), and
+  gives back the uniform bounds (2.5.33) on `{x ∈ Σ | dist(x, ∂Σ) ≥ θ^{ε−1/2}}`). The restriction
+  is needed: for `d = 2`, `V = |x|²/2` and `|x| = 1 − 1/θ`, `θdist² = 1/θ` and the bound tends to
+  `0`, while `μ_θ(x) ≤ e^{−a²/16}/π` for some `a > 0` and large `θ` (Newton's formula for the
+  radial `log μ_θ` and the mass `≳ θ^{−1/2}` that the potential bound leaves in
+  `{1 ≤ |x| ≤ 1 + θ^{−1/2}}`); in
   particular `μ_θ = |S^{d−1}|⁻¹ΔV + (θ|S^{d−1}|)⁻¹Δ log(|S^{d−1}|⁻¹ΔV) + O(θ⁻²)` well inside `Σ`
   ([S, (2.5.32)]).
 
@@ -851,7 +879,10 @@ continuity of `V` (which [SZ, Proposition 2.8, Step 2] uses) nor the large devia
 
 ### 2.2 The large deviation principle
 
-Assume `V` real-valued with (A1), (A2) and (A5) for `N` large. Prove:
+Assume `V` real-valued with (A1), (A2), and (A5) at `θ = βN^{1−s/d}` for all large `N` (eventually
+along the sequence, not for every `θ ≥ 1`: for `d = 1`, `s = 0`, `V = 2 log(1 + |x|)`, `β = 2`, the
+integrand of (A5) is comparable to `|x|^{ε−θ}` at infinity, so `ε = ½` works along `θ = 2N` while no
+`ε > 0` works at `θ = 1`). Both principles state that the rate is good. Prove:
 
 - **Low temperature** (`hasLDP_gasMeasure_of_tendsto_top`): if moreover `V` is continuous and
   `θ = βN^{1−s/d} → ∞`, the laws `i_N # P_{N,β}` on `P(ℝ^d)` satisfy a large deviation principle at
@@ -899,11 +930,22 @@ of finite entropy.
 Jensen's inequality against `μ^{⊗N}` for `μ` with a regular density, then, at low temperature,
 approximation of any `μ` of finite energy by such densities with convergence of `E`, which uses the
 continuity of `V` for `∫V dμ_k → ∫V dμ` (as in [SZ, Proposition 2.8, Step 2]); the upper bound from
-the liminf inequality of §2.1; exponential tightness from (A5); the conclusion by the weak principle
-from balls and exponential tightness, and the passage from the unnormalized measures
-`exp(−βN^{−s/d}H_N) dX_N` to `P_{N,β}` by LargeDeviations §1.2's
-`LargeDeviationPrinciple.normalize`, which also gives the limit of `(Nθ)⁻¹ log Z_{N,β}`
-(`LargeDeviationPrinciple.tendsto_log_measure_univ`). The law of large numbers is
+the liminf inequality of §2.1, and at fixed `θ`, for the local bound at an arbitrary centre, by
+tilting the reference `ρ` with bounded continuous functions and optimizing through the variational
+formula of the relative entropy; exponential tightness from (A5) at low temperature, and at fixed
+`θ` from that of the empirical laws of i.i.d. samples of `ρ` (LargeDeviations §6.2,
+`isExponentiallyTight_empiricalLaw`, at speed `N`, hence `Nθ`), transferred to the gas by the
+density bound [S, (3.2.19)] (Serfaty's appeal to Sanov's theorem on the complement of an entropy
+sublevel, [S], p. 70, gives no decay: every empirical measure is singular to `ρ`, so that complement
+has probability one); the conclusion by the weak principle from balls and exponential tightness.
+The rates of LargeDeviations §1.2 are nonnegative, while the unnormalized measures
+`exp(−βN^{−s/d}H_N) dX_N` can have mass `e^{cNθ}`, `c > 0` (for `d = 1`, `s = −1`,
+`V = x²/2 − 1`, `H_N ≤ −N²/2` on the unit cube, so `Z ≥ e^{Nθ/2}` in either regime): with a
+constant `C ≥ −min E` (respectively `−min E_θ`, finite by §§1.2–1.3), the measures
+`e^{−CNθ}exp(−βN^{−s/d}H_N) dX_N` satisfy the principle with the nonnegative rate `E + C`
+(respectively `E_θ + C`); `LargeDeviationPrinciple.normalize` passes from them to `P_{N,β}`, and
+`LargeDeviationPrinciple.tendsto_log_measure_univ` gives `(Nθ)⁻¹ log Z_{N,β} − C → −min E − C`
+(respectively `−min E_θ − C`), from which the shift is undone. The law of large numbers is
 `LargeDeviationPrinciple.ae_tendsto_infEDist_zero` with the unique zero of the rate, and the
 exponential deviations are the upper bound of the principle with `inf_F I > 0` (a good rate function
 attains its infimum on a closed set, and vanishes only at `μ_V`, respectively `μ_θ`).
@@ -928,14 +970,17 @@ identification of the densities, `exp(−βH_N) = ∏_{i<j}|x_i − x_j|^β exp(
 `betaGasPartitionFunction`, `TauCeti.differentialEntropy`,
 `TauCeti.Probability.ExchangeableAt.tvDist_prefixLaw_sampleWithReplacement_le`; LargeDeviations §1.2
 (`LargeDeviationPrinciple.normalize`, `LargeDeviationPrinciple.tendsto_log_measure_univ`,
-`LargeDeviationPrinciple.ae_tendsto_infEDist_zero`) and §§1.4–1.5 (weak principle from balls,
-exponential tightness); Mathlib `ConvexOn.map_integral_le`.
+`LargeDeviationPrinciple.ae_tendsto_infEDist_zero`), §§1.4–1.5 (weak principle from balls,
+exponential tightness) and §6.2 (`isExponentiallyTight_empiricalLaw`); Mathlib
+`ConvexOn.map_integral_le`.
 
 **Checks.**
 
 - `d = 1`, `s = 0`, `β = 1, 2`, Serfaty's `V = x²/4`: the principle is RandomMatrices §9.3's
-  `gaussianEnsemble_spectralMeasure_ldp` for its `V = x²/2`, at speed `βN²` versus its `n²` and rate
-  `β(E − min E)` versus its `(β/2)(E_V − 3/4)`, which agree since `E_V = 2E` (Conventions).
+  `gaussianEnsemble_spectralMeasure_ldp` for its `V = x²/2`: speed `βN²` with rate `E − min E` here,
+  speed `n²` with rate `(β/2)(E_V − 3/4) = β(E − min E)` there, the same principle since `E_V = 2E`
+  and `min E = 3/8` (Conventions); translating the semicircle by `1` costs `¼` in `E`, so the
+  probability of a small neighbourhood of it decays like `e^{−βN²/4}`, `e^{−N²/2}` at `β = 2`.
 - The Ginibre gas: the empirical measure concentrates on `π⁻¹1_{B(0,1)}`, in agreement with
   RandomMatrices §10.3's circular law.
 - Propagation of chaos with `k = 1`: the one-point marginal is `E[μ̂_N]`, and the bound of the
@@ -1003,8 +1048,10 @@ of the Gamma law.
 - `n = 1`: `X ~ N(0, (2γ)⁻¹I_d)` and `γ|X|² ~ Gamma(d/2, 1)`, both by the formulas with `a = 2`.
 - Means: `E∑|x_i|² = 2/β + (N − 1)/2` for the β-Ginibre gas and `E∑x_i² = 2/β + N − 1` for the real
   β-Hermite gas.
-- The hypotheses `a > 0` and `0 < Z < ∞` of the Gamma law are needed (`a = 0` makes the shape
-  infinite; for `V = 0` and `W = 1`, `Z = ∞`).
+- The hypotheses `a > 0` and `0 < Z < ∞` of the Gamma law are needed. For `a = 0` there is no such
+  `P`: the unnormalized density `D` satisfies `D(λx) ≥ D(x)` for `λ > 1` (as `b ≥ 0`), so
+  `Z = λ^{nd}∫D(λy) dy ≥ λ^{nd}Z` forces `Z ∈ {0, ∞}`; the shape only diverges as `a ↓ 0` (in Lean,
+  where `x/0 = 0`, `ha : 0 < a` is what excludes this case). For `V = 0` and `W = 1`, `Z = ∞`.
 
 ### 2.4 Functional inequalities for one-dimensional gases
 
@@ -1070,9 +1117,9 @@ Cauchy–Schwarz bound `|L_n(f)(x) − L_n(f)(y)| ≤ Kn^{−1/2}|x − y|` in t
 
 §2.1 uses §§1.1–1.2 and Tau Ceti's Γ-convergence. §2.2 uses §§1.2–1.3 and 2.1, RandomMatrices §5.4,
 Tau Ceti's large deviation principles, β-gas, differential entropy and finite de Finetti theorem,
-and LargeDeviations §§1.2, 1.4–1.5. §2.3 uses §2.2's definitions and Tau Ceti's Gamma laws. §2.4
-uses §§2.2–2.3, MarkovDiffusionOperators §9.2 and Tau Ceti's Poincaré and logarithmic Sobolev
-inequalities.
+and LargeDeviations §§1.2, 1.4–1.5, 6.2. §2.3 uses §2.2's definitions and Tau Ceti's Gamma laws.
+§2.4 uses §§2.2–2.3, MarkovDiffusionOperators §9.2 and Tau Ceti's Poincaré and logarithmic
+Sobolev inequalities.
 
 ## Downstream consumers
 
@@ -1114,9 +1161,10 @@ gases with their Poincaré and logarithmic Sobolev inequalities.
   energy, uniqueness, Fekete points, Frostman's theorem and the characterization) and those of the
   segment, the circle and the disc. The case `d = 2`, `s = 0`, `V = 0` on `K` and `+∞` off `K` of
   §1.2 is the same problem, with `E = ½I`; the planar segment of §1.2 and the circle and disc of
-  §1.5 are stated here only as Checks agreeing with its §1.4. A consumer of the planar problem
-  without field cites that roadmap; one with a field, in another dimension or for `s ≠ 0` cites
-  this one. Neither roadmap supplies the other.
+  §1.5 are stated here only as Checks agreeing with its §1.4. A consumer of the planar logarithmic
+  problem without field cites that roadmap; one with a field or in another dimension cites this
+  one, and field-free Riesz problems with `s > 0` are RieszPotentialTheory's. Neither roadmap
+  supplies the other.
 - **RandomMatrices** owns the β-ensembles in the matrix normalization (§§9.2–9.4), the Gaussian
   ensembles through their matrix models, the Ginibre eigenvalue density (§5.4) and the circular law,
   and the one-dimensional β-ensemble large deviation principle (§9.3); this roadmap proves the
@@ -1242,6 +1290,8 @@ At the pinned revision:
 - §1.2: `LargeDeviationPrinciple.normalize`, `LargeDeviationPrinciple.tendsto_log_measure_univ`,
   `LargeDeviationPrinciple.ae_tendsto_infEDist_zero` (§2.2).
 - §§1.4–1.5: the weak principle from balls and exponential tightness.
+- §6.2: `isExponentiallyTight_empiricalLaw`, the exponential tightness of i.i.d. empirical laws on a
+  Polish space (§2.2, fixed temperature).
 
 ### From TauCetiRoadmap.CapacityAndFinePotentialTheory
 

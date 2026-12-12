@@ -98,10 +98,12 @@ def kappa (s : ℝ) : ℝ :=
 abbrev field (V : E → ℝ) : E → EReal :=
   fun x => (V x : EReal)
 
-/-- The integral of a kernel bounded below on a probability measure, as the infimum over levels
-`a` of the integrals of the kernel truncated below at `a`. -/
+/-- The integral of a kernel against a finite measure, as the infimum over levels `a` of the
+integrals `∫ max(K, a) dμ = ∫ (K − a)₊ dμ + a μ(X)` of the kernel truncated below at `a`; the offset
+is weighted by the total mass, so that the zero measure gives `0` and `c • μ` gives `c` times the
+integral. -/
 def truncatedIntegral {X : Type*} [MeasurableSpace X] (K : X → EReal) (μ : Measure X) : EReal :=
-  ⨅ a : ℝ, ((∫⁻ p, (K p - a).toENNReal ∂μ : ℝ≥0∞) : EReal) + a
+  ⨅ a : ℝ, ((∫⁻ p, (K p - a).toENNReal ∂μ : ℝ≥0∞) : EReal) + ((a * (μ Set.univ).toReal : ℝ) : EReal)
 
 /-- The potential `h^μ = g ∗ μ`. -/
 def gasPotential (s : ℝ) (μ : Measure E) (x : E) : EReal :=
@@ -111,7 +113,7 @@ def gasPotential (s : ℝ) (μ : Measure E) (x : E) : EReal :=
 def gasInteraction (s : ℝ) (μ : Measure E) : EReal :=
   truncatedIntegral (fun p : E × E => gasKernel s (p.1 - p.2)) (μ.prod μ)
 
-/-- The mutual interaction `∬ g(x − y) dμ(x) dν(y)` of two probability measures. -/
+/-- The mutual interaction `∬ g(x − y) dμ(x) dν(y)` of two finite measures. -/
 def gasMutualInteraction (s : ℝ) (μ ν : Measure E) : EReal :=
   truncatedIntegral (fun p : E × E => gasKernel s (p.1 - p.2)) (μ.prod ν)
 
@@ -219,13 +221,19 @@ theorem gasInteractionDiff_nonneg {s : ℝ} (hs : IsRieszExponent (finrank ℝ E
     0 ≤ gasInteractionDiff s μ ν := by
   sorry
 
-/-- **Annulus means at infinity**: for `0 < s < d` and a probability measure `μ`, the mean of
-`h^μ` over `{R < |x| < 2R}`, divided by that of `g`, tends to `1`. -/
+/-- **Scaling of the potential**: `h^{cμ} = c h^μ` for a finite measure `μ` and `c ≥ 0`. -/
+theorem gasPotential_smul (s : ℝ) (μ : Measure E) [IsFiniteMeasure μ] (c : ℝ≥0) (x : E) :
+    gasPotential s (c • μ) x = ((c : ℝ) : EReal) * gasPotential s μ x := by
+  sorry
+
+/-- **Annulus means at infinity**: for `0 < s < d` and a finite measure `μ`, the mean of `h^μ` over
+`{R < |x| < 2R}`, divided by that of `g`, tends to `μ(ℝ^d)`. -/
 theorem tendsto_integral_annulus_gasPotential {s : ℝ} (hs : 0 < s) (hsd : s < finrank ℝ E)
-    (μ : Measure E) [IsProbabilityMeasure μ] :
+    (μ : Measure E) [IsFiniteMeasure μ] :
     Tendsto (fun R : ℝ =>
         (∫ x in {x : E | R < ‖x‖ ∧ ‖x‖ < 2 * R}, (gasPotential s μ x).toReal) /
-          ∫ x in {x : E | R < ‖x‖ ∧ ‖x‖ < 2 * R}, (gasKernel s x).toReal) atTop (𝓝 1) := by
+          ∫ x in {x : E | R < ‖x‖ ∧ ‖x‖ < 2 * R}, (gasKernel s x).toReal) atTop
+      (𝓝 (μ Set.univ).toReal) := by
   sorry
 
 end Kernel
@@ -431,9 +439,10 @@ def thermalReference (s : ℝ) (V : E → ℝ) (θ : ℝ) : Measure E :=
     ENNReal.ofReal (Real.exp (-θ * (V x + gasKernelNeg s x)) /
       ∫ y, Real.exp (-θ * (V y + gasKernelNeg s y)))
 
-/-- The thermal energy `E_θ(μ) = E(μ) + θ⁻¹∫ μ log μ`, written as in [S, (2.5.3)]: the interaction
-of the kernel `g(x − y) − g₋(x) − g₋(y)`, bounded below, plus `θ⁻¹` times the relative entropy with
-respect to `ρ`, minus `θ⁻¹ log ū`. -/
+/-- The thermal energy, defined as in [S, (2.5.3)]: the interaction of the kernel
+`g(x − y) − g₋(x) − g₋(y)`, bounded below, plus `θ⁻¹` times the relative entropy with respect to
+`ρ`, minus `θ⁻¹ log ū`. It equals `E(μ) + θ⁻¹∫ μ log μ` when `∫ V dμ`, `∫ |g₋| dμ` and `∫ μ log μ`
+are finite; in general that split form can read `+∞ − ∞` ([S, Remark 2.17]). -/
 def thermalEnergy (s : ℝ) (V : E → ℝ) (θ : ℝ) (μ : Measure E) : EReal :=
   truncatedIntegral
       (fun p : E × E =>
@@ -755,8 +764,11 @@ theorem log_gasPartitionFunction_ge {s : ℝ} (hs : IsLeadingExponent (finrank �
 continuous potential. -/
 theorem hasLDP_gasMeasure_of_tendsto_top {s : ℝ} (hs : IsLeadingExponent (finrank ℝ E) s)
     {V : E → ℝ} (hV : IsGasAdmissible s (field V)) (hVc : Continuous V)
-    (hA5 : ∀ θ ≥ 1, ThermalIntegrable' s V θ)
-    (β : ℕ → ℝ) (hβ : Tendsto (fun N : ℕ => gasTheta (E := E) s (β N) N) atTop atTop) :
+    (β : ℕ → ℝ) (hβ : Tendsto (fun N : ℕ => gasTheta (E := E) s (β N) N) atTop atTop)
+    (hA5 : ∀ᶠ N in atTop, ThermalIntegrable' s V (gasTheta (E := E) s (β N) N)) :
+    TauCeti.Probability.IsGoodRateFunction (fun μ : ProbabilityMeasure E =>
+        (gasEnergy s (field V) (μ : Measure E) -
+          ⨅ ν : ProbabilityMeasure E, gasEnergy s (field V) (ν : Measure E)).toENNReal) ∧
     TauCeti.Probability.HasLDP atTop (fun N => gasInverseSpeed (E := E) s (β N) N)
         (fun N => empiricalLaw s V (β N) N)
         (fun μ => (gasEnergy s (field V) (μ : Measure E) -
@@ -771,6 +783,9 @@ theorem hasLDP_gasMeasure_of_fixed {s : ℝ} (hs : IsLeadingExponent (finrank �
     {V : E → ℝ} (hV : IsGasAdmissible s (field V)) {θ : ℝ} (hθ : 0 < θ)
     (hA5 : ThermalIntegrable' s V θ) :
     let β : ℕ → ℝ := fun N : ℕ => θ * (N + 1 : ℝ) ^ (s / finrank ℝ E - 1)
+    TauCeti.Probability.IsGoodRateFunction (fun μ : ProbabilityMeasure E =>
+        (thermalEnergy s V θ (μ : Measure E) -
+          ⨅ ν : ProbabilityMeasure E, thermalEnergy s V θ (ν : Measure E)).toENNReal) ∧
     TauCeti.Probability.HasLDP atTop (fun N => gasInverseSpeed (E := E) s (β N) N)
         (fun N => empiricalLaw s V (β N) N)
         (fun μ => (thermalEnergy s V θ (μ : Measure E) -
@@ -796,8 +811,8 @@ theorem gasMeasure_map_perm (s : ℝ) (V : E → ℝ) (β : ℝ) (N : ℕ) (σ :
 probability measures not containing `μ_V` has probability at most `e^{−cNθ}` for large `N`. -/
 theorem exists_empiricalLaw_le_exp {s : ℝ} (hs : IsLeadingExponent (finrank ℝ E) s)
     {V : E → ℝ} (hV : IsGasAdmissible s (field V)) (hVc : Continuous V)
-    (hA5 : ∀ θ ≥ 1, ThermalIntegrable' s V θ)
     (β : ℕ → ℝ) (hβ : Tendsto (fun N : ℕ => gasTheta (E := E) s (β N) N) atTop atTop)
+    (hA5 : ∀ᶠ N in atTop, ThermalIntegrable' s V (gasTheta (E := E) s (β N) N))
     {μ : ProbabilityMeasure E} (hμ : IsGasEquilibrium s (field V) (μ : Measure E))
     {F : Set (ProbabilityMeasure E)} (hF : IsClosed F) (hμF : μ ∉ F) :
     ∃ c > 0, ∀ᶠ N in atTop, empiricalLaw s V (β N) N F ≤
