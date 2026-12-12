@@ -735,17 +735,17 @@ Consume the Littlewood–Richardson rule SchurWeyl provides
 structure constants with tensor multiplicities to prove the invariant
 dimension and tensor-multiplicity hive formulas: for polynomial λ, μ the
 product of Schur polynomials in n variables expands with hive counts as
-coefficients (`schur_mul_eq_finsum_hiveCount`); on the native rational Weyl
+coefficients; on the native rational Weyl
 modules `TauCeti.rationalWeylFDRep ℂ n ·`, the dimension of the intertwiner
-space from `Vγ` to `Vλ ⊗ Vμ` is the hive count of (λ,μ,γ*)
-(`finrank_hom_eq_hiveCount`), and the count of the cyclic triple (λ,μ,ν) is
+space from `Vγ` to `Vλ ⊗ Vμ` is the hive count of (λ,μ,γ*),
+and the count of the cyclic triple (λ,μ,ν) is
 the dimension of the invariants `dim (Vλ⊗Vμ⊗Vν)^GLₙ`, the intertwiner space
-from the unit object (`finrank_invariants_eq_hiveCount`); the Hom-space
+from the unit object; the Hom-space
 dimensions are multiplicities by ReductiveGroups Layer 6's complete
 reducibility and Schur's lemma on the simple objects
 `TauCeti.simple_rationalWeylFDRep` (Knutson–Tao–Woodward, *A positive proof*,
 Theorem 1; Knutson–Tao I, Theorem 4 with Appendix 2). Prove affine determinant-shift
-covariance, cyclic/dual symmetry, symmetry in the two inputs (`hiveCount_comm`),
+covariance, cyclic/dual symmetry, symmetry in the two inputs,
 and coefficient change/stable finite-alphabet compatibility. In the handout's
 own cyclic convention (λ,μ,ν), the hive count is the product coefficient
 `c^π_(λ,ν)` with output weight `π = μ*`, and the Gelfand–Tsetlin fibre has top
@@ -770,37 +770,40 @@ positive-root sum ζ this dropping is exact whenever every adjacent λ gap is at
 least the sum of its nonnegative simple-root coordinates: each positive-root
 coefficient is bounded by this height, so the unused inequalities hold
 automatically. State the finite ζ-weight-fibre equivalence with that
-threshold, not a limit of all fibres simultaneously. Consume RootSystems'
-type-A realization and ClassicalGroups Layer 3's weight dictionary. Map
+threshold, not a limit of all fibres simultaneously. For GLₙ with n ≥ 2
+state the type-A root model here: the root pairing of type `A (n−1)` on the
+sum-zero hyperplane of ℚⁿ with the dot pairing, roots and coroots `e_i − e_j`
+for i ≠ j, and base the simple roots `e_k − e_(k+1)`; its Weyl group is Sₙ
+by RootSystems §3.2. Using ClassicalGroups Layer 3's weight dictionary, map
 ζ ∈ ℤⁿ with sum 0 into that root model by
 `ζ = Σ_(k<n) (Σ_(i≤k) ζ_i)(e_k − e_(k+1))`; prove injectivity, positive-root
-indexing `(i,j) ↦ e_i − e_j` and base/pairing compatibility. For GLₙ with
-n ≥ 2 use RootSystems' `A (n−1)` in the sum-zero hyperplane of ℚⁿ: its `A r`
-convention uses ℚ^(r+1). Compare this map with native
+indexing `(i,j) ↦ e_i − e_j` and base/pairing compatibility. Compare this map with native
 `TauCeti.kostantPartition P b` and `TauCeti.kostantMultiplicity` using this
 specified RootPairing/Base, through the native
 `TauCeti.formalCharacter_coeff_eq_kostantMultiplicity`; the n = 1 empty-root
 partition is handled separately. The source's negative weight is the
 re-centered weight. *Needs:* §2.2, §1.2; SchurWeyl §7.2;
 ClassicalGroups Layers 3–4; ReductiveGroups Layer 6;
-RootSystems Layer 5; Tau Ceti `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`,
+RootSystems §3.2; Tau Ceti `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`,
 `TauCeti.formalCharacter_coeff_eq_kostantMultiplicity`,
 `TauCeti.kostantPartition`, `TauCeti.kostantMultiplicity`,
 `TauCeti.rationalWeylFDRep`, `TauCeti.simple_rationalWeylFDRep`.
 
-- `schur_mul_eq_finsum_hiveCount`: for polynomial dominant weights λ, μ of
+- For polynomial dominant weights λ, μ of
   GLₙ, `s_λ s_μ = Σᶠ_γ hiveCount(λ,μ,γ*) s_γ` in n variables, the sum over all
   dominant weights γ of GLₙ having finite support.
-- `finrank_hom_eq_hiveCount`: for all dominant weights λ, μ, γ of GLₙ, the
+- For all dominant weights λ, μ, γ of GLₙ, the
   complex dimension of the space of morphisms
   `rationalWeylFDRep ℂ n γ ⟶ rationalWeylFDRep ℂ n λ ⊗ rationalWeylFDRep ℂ n μ`
   in `FDRep ℂ (GL (Fin n) ℂ)` is `hiveCount(λ,μ,γ*)`.
-- `finrank_invariants_eq_hiveCount`: for all dominant weights λ, μ, ν of GLₙ,
+- For all dominant weights λ, μ, ν of GLₙ,
   the complex dimension of the morphisms from the unit object to
   `rationalWeylFDRep ℂ n λ ⊗ rationalWeylFDRep ℂ n μ ⊗ rationalWeylFDRep ℂ n ν`
   is the hive count of the cyclic triple (λ,μ,ν).
-- `hiveCount_comm`: hive counts are symmetric in the two inputs.
+- Hive counts are symmetric in the two inputs.
 - A determinant shift of one input shifts the output by the same amount.
+
+*In Tau Ceti:* the five statements above are `TauCeti.Hive.schur_mul_eq_finsum_hiveCount` (over every commutative semiring), `TauCeti.Hive.finrank_hom_eq_hiveCount`, `TauCeti.Hive.finrank_invariants_eq_hiveCount`, `TauCeti.Hive.hiveCount_comm` and `TauCeti.Hive.hiveCount_productBoundary_shift`, on the library's `TauCeti.Hive.hiveCount` and `TauCeti.Hive.productBoundary`.
 
 **Checks.**
 
@@ -928,7 +931,7 @@ specified parameter region. No chamber-polynomiality for arbitrary root
 systems, arbitrary Gelfand–Tsetlin/hive polytopes or every vector list follows
 from this specialization. *Needs:* §1.5, §2.3; Tau Ceti
 `TauCeti.kostantPartition`, `TauCeti.IsKostantPartition`, `TauCeti.posRoots`;
-Mathlib `Matrix.IsTotallyUnimodular`; RootSystems Layer 5.
+Mathlib `Matrix.IsTotallyUnimodular`; RootSystems §3.2.
 
 - `intervalMatrix_totallyUnimodular`: every square minor of the interval
   matrix is 0 or ±1.
@@ -993,7 +996,7 @@ Tau Ceti `TauCeti.GTPattern`, `TauCeti.DominantWeight`,
 `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator`,
 `TauCeti.formalCharacter_coeff_eq_kostantMultiplicity`, `TauCeti.SplitK0`;
 Mathlib `Matrix.IsTotallyUnimodular`; ClassicalGroups Layers 3–6 and 6A;
-RootSystems Layer 5; ReductiveGroups Layers 1 and 6;
+RootSystems §3.2; ReductiveGroups Layers 1 and 6;
 GrothendieckEulerForms Layers 1–2; SchurWeyl Layer 7.
 
 ## Layer 3: octahedron recurrence and the excavation bijection
@@ -1735,7 +1738,7 @@ ClassicalGroups Layer 3.
   torus is the segment from (1,0) to (0,1), whose first coordinate ranges
   over the unit interval, matching the Fubini–Study area 1, and every point
   of the orbit has spectrum (1,0); the generator convention iH in place of
-  −2πiH would scale the image by 2π and flip it.
+  −2πiH would scale the image by 1/(2π) and flip it.
 - λ = (0,0): the orbit is a point with moment value 0; λ = (c,c): the orbit is
   a point with moment value the scalar matrix cI, supplied by the central
   character although the projective action is trivial.
@@ -2432,8 +2435,8 @@ It does not own, and does not restate:
   distribution carriers (ComplexKahlerGeometry K5a), semigroup/lattice
   comparisons (GroebnerGeometry G2) and the generic Grothendieck groups
   (GrothendieckEulerForms Layers 1–2, Tau Ceti `TauCeti.SplitK0`);
-- the Coxeter combinatorics of the symmetric group and the type-A root
-  realization (RootSystems Layers 3 and 5).
+- the Coxeter combinatorics of the symmetric group and the type-A Weyl
+  group (RootSystems Layer 3).
 
 Out of scope altogether: the general semisimple PRV theorem, equivariant,
 quantum and K-theoretic puzzle rules, quantum-group crystal bases and
@@ -2618,8 +2621,9 @@ Hom-space multiplicities transported along these isomorphisms.
 
 ### From TauCetiRoadmap.RootSystems
 
-Layer 3 (Coxeter order and exchange for the symmetric group) and Layer 5 (the
-`A r` realization in the sum-zero hyperplane of ℚ^(r+1)).
+Layer 3 (Coxeter order and exchange for the symmetric group), with §3.2: the
+Weyl group of a base of Cartan type A is the symmetric group, acting on the
+roots eᵢ − eⱼ. The sum-zero model of type `A (n−1)` is stated in §2.3 above.
 
 ### From TauCetiRoadmap.SchubertGeometry
 
