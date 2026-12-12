@@ -5460,7 +5460,7 @@ For SR.1: the double-coset Hecke ring 𝕋 (⊤) U A of Mathlib/Tau Ceti as `Hec
 `HeckeCosetModule`, Shimura's product `HeckeCosetModule.mul`, `HeckeCosetModule.single_mul_single`,
 `HeckeCosetModule.mul_assoc`, `HeckeCosetModule.instRingHeckeRing` and
 `HeckeCosetModule.structureConstants` (the multiplicities m(D₁, D₂; D) that the comparison
-matches), `HeckeRing.GLn.polynomialRingEquivTwo` (the GL_2 polynomial presentation, reused by the
+matches), `HeckeRing.GLn.polynomialRingEquiv` (the polynomial presentation for every n, reused by the
 GL_n spherical generators), `HeckeCoset.heckeSum` (the sum on invariant linear maps, compared with the right
 vector action through q_v on the left regular representation) and `HeckeCoset.degree_eq_relIndex` (the degree of a double coset).
 

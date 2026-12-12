@@ -33,8 +33,12 @@ extended affine Weyl group with its length and translation data. The Bernstein d
 and its centre formula require cuspidal data and inertial blocks;
 Casselman's criterion and the conditional Langlands classification require the split-centre
 exponents, cones and tempered-support datum. Their signatures are deferred to these
-constructions. The pins have algebraic induction and coinvariants but no smooth parabolic
-induction or Jacquet functors for stating second adjointness (SR.2a and SR.5.2). Classical and
+constructions. The pins have algebraic induction and coinvariants, smooth and compact induction
+from a subgroup, unnormalised smooth induction from the quotient B ⧸ N of a subgroup B by a normal
+subgroup N with Frobenius reciprocity through the N-coinvariants, and the unnormalised Jacquet
+module of a GL_m-representation along the upper unitriangular subgroup, but no normalised parabolic
+induction and no Jacquet functor into smooth representations of a Levi subgroup for stating second
+adjointness (SR.2a and SR.5.2). Classical and
 derived Satake (SR.4) require the rational root, hyperspecial and dual-torus data and the actual
 Satake transform. Integral families (SR.5) require the mirabolic functors, distinguished types,
 integral blocks, universal Whittaker projectives and the normalized local Langlands
