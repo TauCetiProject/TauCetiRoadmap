@@ -591,11 +591,11 @@ def botPair (hxy : x < y) (hadj : ¬ C.Adj x y) : OrdEmb (⊥ : SimpleGraph (Fin
 
 end Pairs
 
-/-- §2.5: the ordering property for `K_n`-free graphs, derived from the Nešetřil–Rödl theorem
-(KPT §8; Nešetřil 1995). Apply `nesetril_rodl` to edges and then to non-edges, colouring an increasing pair by
-whether `r` agrees with the order on it. In the resulting copy of the test graph all edges and all
-non-edges compare alike, and the path forces the two to agree, so `r` agrees with the order on the
-whole copy or reverses it on the whole copy; embed `A` by the first or the reversed block. -/
+/-- §2.5: the ordering property for `K_n`-free graphs, derived from the Nešetřil–Rödl theorem (KPT
+§8; Nešetřil 1995). Apply `nesetril_rodl` to edges and then to non-edges, colouring an increasing
+pair by whether `r` agrees with the order on it. In the resulting copy of the test graph all edges
+and all non-edges compare alike, and the path forces the two to agree, so `r` agrees with the order
+on the whole copy or reverses it on the whole copy; embed `A` by the first or the reversed block. -/
 theorem exists_orderingProperty {n : ℕ} (hn : 3 ≤ n) [Fintype V] (A : SimpleGraph V)
     (hA : A.CliqueFree n) :
     ∃ (U : Type) (_ : Fintype U) (B : SimpleGraph U), B.CliqueFree n ∧
@@ -837,10 +837,11 @@ theorem exists_graph_uniform_ordCount {k : ℕ} (H : SimpleGraph (Fin k)) {ε : 
       ∀ τ σ, |(ordCount H G τ σ : ℝ) / Nat.card (H ↪g G) - 1 / k.factorial| < ε := by
   sorry
 
-/-- §4.6 (Angel–Kechris–Lyons, Theorems 1.1 and 1.4, §9): the universal minimal flow of the automorphism
-group of the Rado graph is uniquely ergodic. An invariant measure is a consistent random ordering
-of the finite subgraphs (AKL §9); averaging over the embeddings of `exists_graph_uniform_ordCount`
-(AKL Lemma 2.1) and the extension property force it to be uniform. -/
+/-- §4.6 (Angel–Kechris–Lyons, Theorems 1.1 and 1.4, §9): the universal minimal flow of the
+automorphism group of the Rado graph is uniquely ergodic. An invariant measure is a consistent
+random ordering of the finite subgraphs (AKL §9); averaging over the embeddings of
+`exists_graph_uniform_ordCount` (AKL Lemma 2.1) and the extension property force it to be uniform.
+-/
 theorem isUniquelyErgodic_rado :
     letI := TauCeti.radoGraph.structure
     letI : MeasurableSpace (linearOrdersFlowOf (autGroup Language.graph ℕ)) := borel _
@@ -965,11 +966,11 @@ theorem exists_lift_natExt [CompactSpace X] [T2Space X] [MeasurableSpace X] [Bor
 
 end NatExt
 
-/-- §4.5 (Deka–Jackson–Kwietniak–Mance, arXiv 2210.08937, §9, Theorem 35 and Fact 36, after
-Oxtoby, *Ergodic sets*, 1952, §10, and Downarowicz, Example 10.3): a minimal surjective self-map of a compact space with two distinct invariant
-measures. It is Oxtoby's one-sided Toeplitz subshift of `{0,1}^ℕ` with the shift, built from a
-sequence `(s_j)` with `∑ 1 / s_j < 1`; its two ergodic measures give the cylinder `{x₀ = 1}`
-different masses. -/
+/-- §4.5 (Deka–Jackson–Kwietniak–Mance, arXiv 2210.08937, §9, Theorem 35 and Fact 36, after Oxtoby,
+*Ergodic sets*, 1952, §10, and Downarowicz, Example 10.3): a minimal surjective self-map of a
+compact space with two distinct invariant measures. It is Oxtoby's one-sided Toeplitz subshift of
+`{0,1}^ℕ` with the shift, built from a sequence `(s_j)` with `∑ 1 / s_j < 1`; its two ergodic
+measures give the cylinder `{x₀ = 1}` different masses. -/
 theorem exists_oxtoby :
     ∃ (X : Type) (_ : TopologicalSpace X) (_ : CompactSpace X) (_ : T2Space X) (_ : Nonempty X)
       (_ : MeasurableSpace X) (_ : BorelSpace X) (T : X → X), Continuous T ∧
