@@ -1582,6 +1582,41 @@ Supplied by `BordismFormalGroups` F6.5, the quotient/Ind sub-lane: the stable qu
 
 *Needs:* *adjointFunctorTheorem*; *operadicAlgebras*; Tau Ceti `SSet.slice`; Mathlib `CategoryTheory.Functor.ReflectsIsomorphisms`.
 
+### E5:abstract.6 Opposite symmetric monoidal structures, oplax left adjoints and internal duals
+
+**The opposite symmetric monoidal structure and commutative coalgebras** (*oppositeSymmetricMonoidal*, *commutativeCoalgebras*). Let C be a symmetric monoidal ∞-category (E5:abstract.1). Prove that the symmetric monoidal structure of C determines one on `Cᵒᵖ`, the opposite structure, well defined up to contractible choice, whose tensor product and unit on objects are those of C: by the supplied straightening over `N(Fin_∗)` (E0.7), C is a commutative monoid `N(Fin_∗) → Cat∞`, and composing it with the involution R of `Cat∞` that takes an ∞-category to its opposite gives the structure on `Cᵒᵖ`; R is an equivalence, so it preserves finite products and the composite is again a commutative monoid (HA Remark 2.4.2.7, p. 294, where R is obtained through geometric realization). Here R is constructed without geometric realization (*oppositeInvolution*). Sending a marked simplicial set to its opposite simplicial set (Mathlib's `SSet.opFunctor`) with the same marked edges is an involution of the ordinary category of marked simplicial sets. It preserves monomorphisms and the weak equivalences of the supplied marked categorical model, the maps f for which `Map^♯(f, Z)` is a homotopy equivalence for every fibrant Z: indeed `Map^♯(Xᵒᵖ, Zᵒᵖ) ≅ Map^♯(X, Z)ᵒᵖ`, the opposite of a fibrant object `C^♮` is the fibrant object `(Cᵒᵖ)^♮`, and the opposite of a homotopy equivalence of Kan complexes is one. Through the supplied localization universal property and the supplied comparison of the localization of marked simplicial sets at these weak equivalences with `Cat∞` (E0.3, E0.5), it induces R, with `R(C) ≃ Cᵒᵖ` on objects, `F ↦ Fᵒᵖ` on the vertices of mapping anima, and `R ∘ R ≃ id`. A symmetric monoidal functor `F : C → D` induces a symmetric monoidal functor `Fᵒᵖ : Cᵒᵖ → Dᵒᵖ`, compatibly with identities and composition. The ∞-category of commutative coalgebras of C is `CAlg(Cᵒᵖ)ᵒᵖ`, with *commutativeAlgebras* taken for this structure, the commutative analogue of the associative coalgebras `Alg(Cᵒᵖ)ᵒᵖ` of HA Remark 5.2.2.19, p. 828.
+
+Provide *oppositeInvolution*, *oppositeSymmetricMonoidal*, *oppositeSymmetricMonoidalFunctor* and *commutativeCoalgebras*.
+
+**Checks.**
+
+- For the cartesian structure on `Spaces`, the opposite structure on `Spacesᵒᵖ` is cocartesian, so the forgetful functor from commutative coalgebras of `Spaces` to `Spaces` is an equivalence, every anima being a coalgebra through its diagonal. For commutative algebras of `Spaces`, the commutative monoids in anima, the forgetful functor to `Spaces` is not an equivalence: the empty anima carries no commutative monoid structure, and a two-point set carries several.
+- The unit of `Cᵒᵖ` is the unit of C, and the opposite of the opposite structure is the structure of C.
+
+**Left adjoints of symmetric monoidal functors** (*oplaxLeftAdjoint*). Let `F : C → D` be a symmetric monoidal functor of symmetric monoidal ∞-categories with a left adjoint L. Then `Fᵒᵖ : Cᵒᵖ → Dᵒᵖ` is symmetric monoidal with right adjoint `Lᵒᵖ`. Prove that `Lᵒᵖ` is the underlying functor of the right adjoint of `Fᵒᵖ` relative to `N(Fin_∗)`, which is a lax symmetric monoidal functor `Dᵒᵖ → Cᵒᵖ` (*laxMonoidalFunctors*; HA Corollary 7.3.2.7, p. 1292). So `L : D → C` is an oplax symmetric monoidal functor: it comes with natural maps `L(x ⊗ y) → L(x) ⊗ L(y)` and `L(1) → 1`, the latter being the counit `L(F(1)) → 1` of the adjunction. Moreover L carries commutative coalgebras of D to commutative coalgebras of C; in particular `L(1)` is a commutative coalgebra of C.
+
+Provide *oplaxLeftAdjoint* and *oplaxLeftAdjoint_coalgebras*.
+
+**Checks.**
+
+- For the identity functor, L is the identity and its structure maps are identities.
+- For the diagonal `D∞(k) → D∞(k) × D∞(k)` of a field k, the left adjoint is the sum, and it takes the unit `(k, k)` to the coalgebra `k ⊕ k` whose counit is the fold `k ⊕ k → k` and whose comultiplication sends each basis vector `e_i` to `e_i ⊗ e_i`.
+
+**Pairings and their duality functors** (*pairingDualityFunctor*, *dualityPairing*). A pairing of ∞-categories C and D is a right fibration `λ : M → C × D`. An object of M over `(X, Y)` is left universal when it is final in the fibre `M ×_C {X}`, and λ is left representable when every object of C is the image of a left universal object. A left representable pairing has a duality functor `D_λ : Cᵒᵖ → D`, with `Map_D(Y, D_λ(X))` naturally equivalent to the fibre of λ over `(X, Y)`: classify λ by a functor `Cᵒᵖ × Dᵒᵖ → Spaces` and factor it through the Yoneda embedding of D (HA Definitions 5.2.1.5 and 5.2.1.8 and Construction 5.2.1.9, p. 807). A pairing of symmetric monoidal ∞-categories is a symmetric monoidal functor `M^⊗ → C^⊗ ×_{N(Fin_∗)} D^⊗` that is a categorical fibration and restricts over ⟨1⟩ to a right fibration `λ : M → C × D`, its underlying pairing (HA Definition 5.2.2.20, p. 829). Prove that if the underlying pairing λ of such a pairing is left representable, then `D_λ` refines to a lax symmetric monoidal functor `Cᵒᵖ → D`, for the structure of *oppositeSymmetricMonoidal* on the source (HA Remark 5.2.2.25, p. 830, for pairings of E_k-monoidal ∞-categories, applied with k = ∞). The route, whose constructions are made here, passes through the pairing of twisted arrows of C relative to λ and its symmetric monoidal refinement (HA Construction 5.2.1.24, p. 819, and Variant 5.2.2.24, p. 829), compares it with the twisted arrow ∞-category `TwArr(C) → C × Cᵒᵖ`, a right fibration (HA Construction 5.2.1.1 and Proposition 5.2.1.3, pp. 804–805), through the localization of HA Remark 5.2.1.28, p. 820, and uses that this localization is compatible with the tensor product. The symmetric monoidal structure that the twisted-arrow pairing gives `Cᵒᵖ` comes from regarding `C ↦ (TwArr(C) → C × Cᵒᵖ)` as a product-preserving functor from `Cat∞` to pairings and taking its second factor `C ↦ Cᵒᵖ`; it is that of *oppositeSymmetricMonoidal*, since this second factor and R are both induced by the opposite functor on simplicial sets (for R, through `(C^♮)ᵒᵖ = (Cᵒᵖ)^♮`). For a symmetric monoidal ∞-category C, prove that its duality pairing, the right fibration `Dual(C) → C × C` whose fibre over `(X, Y)` is `Map_C(X ⊗ Y, 1)`, refines to a pairing of symmetric monoidal ∞-categories (HA Definition 5.2.5.5, p. 860; Construction 5.2.5.27, p. 866, applied with k = ∞ as in the proof of HA Lemma 5.2.5.36, p. 869).
+
+Provide *pairingDualityFunctor* (the duality functor with its lax symmetric monoidal refinement) and *dualityPairing*.
+
+**Internal duals** (*internalDualLax*). Let C be a closed symmetric monoidal ∞-category, with internal Hom `[X, Y]` right adjoint to `− ⊗ X`. The duality pairing of C (*dualityPairing*), whose objects are the triples `(X, Y, X ⊗ Y → 1)`, is left representable: since `Map_C(Y, [X, 1]) ≃ Map_C(X ⊗ Y, 1)`, the evaluation `[X, 1] ⊗ X → 1`, composed with the symmetry, is left universal over X, so the duality functor is `X ↦ [X, 1]`. Prove, by *pairingDualityFunctor* applied to this pairing, that `X ↦ [X, 1]` refines to a lax symmetric monoidal functor `Cᵒᵖ → C`, for the structure of *oppositeSymmetricMonoidal* on the source, whose structure maps `[X, 1] ⊗ [Y, 1] → [X ⊗ Y, 1]` are adjoint to the tensor product of the evaluations and are equivalences when X or Y is dualizable, that is, has a dual with evaluation and coevaluation maps satisfying the triangle identities in the homotopy category of C (HA Remark 5.2.2.25, p. 830, for pairings of E_k-monoidal ∞-categories, applied with k = ∞; HA Remarks 5.2.5.8 and 5.2.5.10, pp. 860–861, for monoidal ∞-categories). So `X ↦ [X, 1]` carries commutative coalgebras of C to commutative algebras of C, the counit of a coalgebra to the unit of its dual.
+
+Provide *internalDualLax* and *internalDualLax_coalgebras*.
+
+**Checks.**
+
+- The coalgebra `k ⊕ k` of the previous Checks has as internal dual in `D∞(k)` the algebra `k × k` with the componentwise product, its unit dual to the fold.
+- The functor is lax and not strong: in `D∞(k)` for a field k, with `X = Y = ⊕_ℕ k`, the structure map `(∏_ℕ k) ⊗_k (∏_ℕ k) → ∏_{ℕ×ℕ} k` is injective with image the matrices of finite rank, and misses the identity matrix.
+
+*Needs:* E5:abstract.1 (*OMonoidalCategory*, *laxMonoidalFunctors*); E5:abstract.2 (*commutativeAlgebras*); E5:abstract.3 (the supplied relative adjunctions and tensor-compatible localization); E0.7 (the supplied general straightening); E0.5 (`Cat∞`, the supplied space-valued straightening and Yoneda theorem); E0.3 (the supplied marked categorical model, localization universal property and Dwyer–Kan localization comparison); E0.2 (the supplied Joyal model, for categorical fibrations); Mathlib `SSet.opFunctor`.
+
 ### Examples
 
 - For a commutative ring `R, D∞(R)` is a symmetric monoidal stable ∞-category with unit `R[0]`; `CAlg(D∞(R))` contains the ordinary commutative R-algebras, and `Mod_A(D∞(R))` for such an A is `D∞(A)`.
@@ -3034,6 +3069,7 @@ All earlier layers.
 - Section E2.9 (Postnikov completeness for replete topoi): `MotivesAndAlgebraicCyclesPartII` (§0.7).
 - Section E5:presentability.5 (pro-completion, its mapping spaces and change of universe): `EtaleHomotopyTypes` (§§6.1–6.3, 6.5 and 6.9).
 - Section E5:presentability.6 (interchange of `κ`-filtered colimits and `κ`-small limits in spaces and spectra): `SolidAnalyticRings` (§4.1).
+- Section E5:abstract.6 (opposite symmetric monoidal structures and commutative coalgebras, oplax left adjoints, internal duals): `StefanichRings` (Conventions, §§4.2, 4.3 and 4.5).
 
 ## Scope and ownership
 
