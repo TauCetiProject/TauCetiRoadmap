@@ -622,6 +622,62 @@ For b_m=2^(m²), c_m≥b_m makes c_m r^m fail to tend to zero for every r>0.
 Arbitrary formal colors therefore need not have positive analytic radius.
 All implementation and same-object comparison proofs remain unverified in Lean.
 
+#### Finite colored products, the same full series and actual HasSum
+
+Use the preceding all-N formal prefix provider and natural coefficients c_n.
+Fix `0<ρ<1` with the color sequence summable atρ, and put
+`M_ρ=exp(S_ρ/(1−ρ))`. Its bound `Σc_nρ^n≤M_ρ` gives the actual ordinary
+series value `H(q)=Σ_(n≥0)(c_n:ℂ)q^n` and its complete HasSum for |q|≤ρ.
+H is an ordinary complex function on that proved domain, not a second
+automorphic carrier or a total-tsum assertion outside convergence.
+
+For every finite set S of **positive** integers, let
+`P_S(q)=Π_(m∈S)(1−q^m)^(-b_m)`. The denominators are nonzero for |q|≤ρ;
+b_m=0 gives1 and the empty product is1. Compare the finite formal inverse
+product with its finite geometric/Cauchy-sum evaluation, retaining its exact
+natural coefficient sequence p_(S,n). ClassicalArithmeticCompletion §2.31
+may supply the same finite quotient specialization with its nonvanishing
+polynomial denominator; the generic Taylor theorem is not reimplemented.
+The native finite geometric/Cauchy-sum APIs give an alternative comparison.
+
+Prove `0≤p_(S,n)≤c_n` for every finite S and every n. A cutoff containing
+S and n compares its colored occupations with the full finite prefix. If
+S contains {1,…,N}, prove `p_(S,n)=c_n` for every n≤N; absent or extra
+factors of weight>N are1 through degree N. Subtract the **complete**
+series evaluations to obtain, for `0≤r<ρ`, uniformly for |q|≤r,
+
+`|H(q)−P_S(q)|≤M_ρ(r/ρ)^(N+1)`.
+
+Every finite superset of the cutoff set has this bound, so prove
+`HasProd(m≥1 ↦ (1−q^m)^(-b_m)) H(q)` in the actual finite-subset atTop
+filter. A sequential limit along ranges alone is insufficient. At |q|=ρ,
+the absolute coefficient tail still proves the finite-net limit, with no
+geometric rate claimed without a larger summable radius. At q=0 all
+products and H are1. N=0 uses the empty cutoff and equality of constants.
+
+For the same actual F, fixed exponentα and h>0 with
+`R=exp(−2πh)<ρ`, independently supply for every Imτ>h
+
+`HasProd(m≥1 ↦ (1−q(τ)^m)^(-b_m)) (exp(−2πiατ)F(τ))`.
+
+The proved HasProd to H(q(τ)) and uniqueness then supply the complete
+`HasSum(n↦(c_n:ℂ)q(τ)^n) (exp(−2πiατ)F(τ))`, with the preceding
+all-radius majorants below R. This produces the formal-C side of the
+same-object coefficient bridge from an independently proved **actual**
+product provider. The other actual expansion/majorants, exact λ/L and
+signed principal-coefficient transport, membership, full representation law,
+reconstruction and input coverage remain independent. An actual product
+formula is not inferred merely by naming F or its formal coefficients.
+
+**Acceptance:** Prove the same formal/finite-evaluated coefficient maps,
+finite-set domination/equality, complete sum subtraction and finite-net
+HasProd with the explicit cutoff, then its same-F HasSum comparison.
+Keep QSeries/GeometryOfNumbers' q-product and ClassicalArithmeticCompletion's
+generic specialization ownership; this is the bounded colored comparison
+only. The standard b_m=1 partition product is a comparison to its existing
+supplier. Arbitrarily rapid colors can have no positive radius. These native
+implementations and actual-F providers remain unverified in Lean.
+
 #### Evaluation-start shifts and the required finite correction
 
 For a coefficient function χ:ℂ→ℂ and α∈ℂ, use the actual evaluation
