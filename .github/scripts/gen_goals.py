@@ -383,10 +383,23 @@ def defined_lines(rm: Roadmap) -> dict[int, tuple]:
     """line -> its definition (`gen_umbrella.Readme.find_definition`) for every line of `rm`'s README that
     some id resolves to: the structural units' and those a citation or a goal's root can reach besides, an
     item of a numbered list (`P.n`), a labelled paragraph, a heading or label that names its id only in a
-    parenthesis, a paragraph naming it before a colon. Every id (`gen_umbrella.is_id`) that the README
-    could define is tried, a lettered one (`**A. First result.**`, which a root or `§A` names) as well as
-    one with a digit, so the result does not depend on what cites it."""
+    parenthesis, a paragraph naming it before a colon. Every id (`section_id`) that the README
+    could define is tried, a lettered one (`**A. First result.**`, which a root or `§A` names) and a
+    lowercase label (`**a. First result.**`) as well as one with a digit, so the result does not depend on
+    what cites it."""
     return {line: ids[0][2] for line, ids in defining_ids(rm).items()}
+
+
+# a lowercase label of a list or a clause: a letter or a roman numeral (`**a. First result.**`, `### (ii) ...`)
+LOWER_LABEL = re.compile(r"[a-z]|[ivx]{1,5}")
+
+
+def section_id(word: str) -> bool:
+    """Whether a word a line could define is tried as a section's id (`defining_ids`): an id
+    (`gen_umbrella.is_id`), or a lowercase label (`LOWER_LABEL`), which a goal's root or `§a` names and
+    publishes as it does `A`. Any other word a heading or label starts with (`Checks`, `the`) resolves to
+    its line too, but it is the line's title, not an id anything cites; a layer's id keeps to `is_id`."""
+    return gu.is_id(word) or LOWER_LABEL.fullmatch(word) is not None
 
 
 def defining_ids(rm: Roadmap) -> dict[int, list[tuple[str, bool, tuple]]]:
@@ -395,8 +408,8 @@ def defining_ids(rm: Roadmap) -> dict[int, list[tuple[str, bool, tuple]]]:
     rd = rm.readme
     idx = rd.index()
     tries = {(c, False) for k in ("hplain", "hkey", "hparen", "bplain", "bkey", "bparen", "para", "lead")
-             for c in idx[k] if gu.is_id(c)}
-    tries |= {(c, True) for k in ("hlayer", "blayer") for c in idx[k] if gu.is_id(c)}
+             for c in idx[k] if section_id(c)}
+    tries |= {(c, True) for k in ("hlayer", "blayer") for c in idx[k] if section_id(c)}
     # `P.n` is looked for among the numbered lines after P's label and before the next line starting `#`
     hashes = [no for no, line in enumerate(rd.lines, 1) if line.startswith("#")]
 

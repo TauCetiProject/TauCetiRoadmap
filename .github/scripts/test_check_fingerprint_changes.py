@@ -349,6 +349,48 @@ class CheckFingerprintChangesTest(unittest.TestCase):
         self.assertIsNotNone(rd.find_definition("1.1.2", False))
         self.assertIn("2 editorial, 0 strengthened, 0 unclassified; 0 problems", output)
 
+    def lowercase(self, text: str, old: str, new: str, parent: str, line: int, roots: tuple[str, ...]) -> None:
+        """`Alpha.a`, which `text` defines and Beta cites, moves with `parent` when `old` becomes `new`, to
+        the fingerprint a goal with each of `roots` publishes, and recording `parent` alone leaves it open."""
+        self.write("Alpha", text)
+        self.write("Beta", "# Roadmap: beta\n\n### 1.1 Base\n\n*Needs:* Alpha §a.\n")
+        self.commit()
+        self.write("Alpha", text.replace(old, new))
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        entries = {re.search(r'key = "([^"]+)"', e).group(1): e for e in self.suggested(output, "section")}
+        self.assertEqual(sorted(entries), sorted(["Alpha.a", parent]))
+        tree = cf.gg.GoalTree(self.root)
+        for root in roots:
+            path = self.root / "goals" / "Goal.toml"
+            path.write_text(f'description = "Goal."\nassignable = true\n\n[[root]]\n{root}\n', encoding="utf-8")
+            closure = cf.gg.GoalFile(tree, path).closure
+            [u] = [u for u in closure.units if closure.slug[u] == "Alpha.a"]
+            self.assertIn(f'to_fp = "{tree.fingerprint(u)[:cf.gg.FP_SHOWN]}"', entries["Alpha.a"])
+            path.unlink()
+        self.record(self.chosen(entries[parent], "strengthened") + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 1, output)
+        self.assertIn(f"UNCLASSIFIED: TauCetiRoadmap/Alpha/README.md:{line}: Alpha.a: ", output)
+        self.record("\n\n".join(self.chosen(e, "strengthened") for e in entries.values()) + "\n")
+        code, output = self.run_check()
+        self.assertEqual(code, 0, output)
+
+    def test_lowercase_item(self) -> None:
+        # a lowercase label is an item a goal publishes, as a root or through a signed citation, as an
+        # uppercase one is
+        self.lowercase("# Roadmap: alpha\n\n### 1.1 Collection\n\n*Needs:* none.\n\n**a. First result.**\n\n"
+                       "Prove first.\n", "Prove first.", "Prove first over any field.", "Alpha.1.1", 7,
+                       ('roadmap = "Alpha"\nsections = ["a"]', 'roadmap = "Beta"'))
+        # a word a label starts with is its title, not an id: it adds no item
+        self.write("Alpha", "# Roadmap: alpha\n\n### 1.1 Collection\n\n**Checks.** One.\n\n**the bound.** Two.\n")
+        self.assertEqual(sorted(cf.gg.assignable_titles(cf.gg.GoalTree(self.root).roadmap("Alpha"))), ["1.1"])
+
+    def test_lowercase_alias(self) -> None:
+        self.lowercase("# Roadmap: alpha\n\n## Layer 1: Bounds\n\n### (a) The bound\n\n*Needs:* none.\n\n"
+                       "Prove the bound over a field.\n", "over a field", "over every commutative ring",
+                       "Alpha.Layer1", 5, ('roadmap = "Beta"',))
+
     def test_lettered_alias(self) -> None:
         aliased = ("# Roadmap: alpha\n\n## Layer 1: Bounds\n\n### (A) The bound\n\n*Needs:* none.\n\n"
                    "Prove the bound over a field.\n")
