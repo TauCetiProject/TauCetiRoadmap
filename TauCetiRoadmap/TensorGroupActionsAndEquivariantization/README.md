@@ -189,7 +189,8 @@ including enough projectives. Prove semisimplicity when C is semisimple
 and |G| is invertible in k by averaging a splitting. For a coherent braided
 action, equip C^G with the underlying braiding of C and prove it is an
 equivariant morphism, with both hexagons inherited through the faithful
-forgetful functor. This ordinary braided-action construction supplies 0.4.
+forgetful functor. This ordinary braided-action construction supplies 0.4;
+1.1a gives its separate Hopf-automorphism specialization.
 
 Give the canonical tensor embedding Rep_k(G) → C^G via V ⊗ 1 and its
 braided lift to Z(C^G). Prove full faithfulness when End_C(1)=k and
@@ -202,6 +203,65 @@ SheafTheoreticSmithTheory §7.3, FiniteTensorAndExactModuleCategories
 and Exercise 6.1.10(ii); [DGNO] Theorem 4.18(iii) and Proposition 4.26
 for the fusion specialization. The general finite proof uses induction
 and its adjoints with the weighted regular element, without averaging.
+
+### 1.1a Hopf automorphism actions and the existing smash algebra
+
+Let H be a Hopf k-algebra and let φ:G→Aut_Hopf(H) be a specified finite
+group action, preserving every algebra/coalgebra map. This basic specialization
+works over any field, without finite-dimensional H or semisimplicity.
+For an H-module with action π, define T_g on the SAME vector space by
+`π_g(h)=π(φ_(g^-1)(h))`, and on maps by the same linear map. Prove
+T_g T_l=T_(gl), the unit/action coherence and the strong-monoidal tensor
+comparisons from φ's coproduct/counit laws. An equivariant structure is
+exactly a G-action u with `u_g π(h)=π(φ_g(h))u_g`; derive this orientation
+from the actual H-linearity of u_g:T_g(V)→V, not by a choice of names.
+
+Consume HopfologicalAlgebra §3.1's EXISTING smash algebra and compatible-
+module dictionary, specialized to the group-algebra action on H. Its
+multiplication is `(h#g)(a#l)=h φ_g(a)#gl`. Add the actual Hopf structure
+on this same algebra:
+
+`Δ(h#g)=sum(h_1#g)⊗(h_2#g)`, `ε(h#g)=ε_H(h)`,
+`S(h#g)=φ_(g^-1)(S_H(h))#g^-1`.
+
+Prove multiplicativity, both antipode identities and the generator embeddings
+from the Hopf-automorphism laws, without dividing by |G|. For example the
+left antipode product is `h_1 S_H(h_2)#e`; the right is
+`φ_(g^-1)(S_H(h_1)h_2)#e`. No second smash-product construction is added.
+
+Construct the k-linear tensor equivalence
+`Rep_fd(H#k[G]) ≃ Rep_fd(H)^G` with action
+`(h#g)v=π(h)u_g(v)` and inverse restrictions h#e and1#g. Prove actual
+inverse functors, morphism/forgetful comparisons and the tensor/unit diagrams.
+The tensor action is `sum π_V(h_1)u_g(v)⊗π_W(h_2)u_g(w)`, exactly the
+equivariant tensor action. Reuse QuantumGroups §8.5/HopfologicalAlgebra
+§2.1's module tensor carriers; compare actual duals when S_H is bijective.
+For finite H, dim(H#k[G])=|G|dimH; finite-category results retain their
+supplier's field/category hypotheses. Semisimplicity for semisimple H uses
+|G| invertible through 1.1's averaging theorem, while the tensor equivalence
+does not. H=k and G=C_p in characteristic p retains the equivalence and
+fails semisimplicity.
+
+For an algebraic R-matrix require `(φ_g⊗φ_g)(R)=R` for every g.
+Its embedding into the smash algebra supplies the SAME braiding τR:
+conjugation by `(1#g)⊗(1#g)` fixes R, and the H-generator relations are
+the existing R identities. Prove the two leg identities and braided tensor
+comparison; no completed R is constructed for infinite H. For a chosen
+ribbon v also require φ_g(v)=v, then compare the actual duals, twist v^-1
+and pivot u v^-1. R invariance alone does not preserve a chosen v.
+Consume HopfBraidingAndDoubles §§0.1,1.1,2.2; no ribbon existence is asserted.
+
+**Controls.** H=k recovers Rep_k(G); G={e} recovers Rep_fd(H).
+The trivial action gives the tensor-product algebra. The inversion action
+of C₂ on k[C₃] gives the semidirect-group algebra k[S₃], with noncommuting
+mixed factors. The general coherent action of 0.1, including nontrivial η,
+is not replaced by this strict Hopf-automorphism specialization.
+
+*Needs:* 0.1/1.1; HopfologicalAlgebra §3.1 for the generic algebra, universal
+property and compatible modules; the existing Hopf module tensor/dual
+suppliers above. This is a derived specialization of those suppliers and
+[EGNO] §4.15's action formalism, with explicit formulas proved here; it is
+not a claim that a numbered EGNO theorem already states this whole comparison.
 
 ### 1.2 Simple objects and stabilizer cocycles
 
