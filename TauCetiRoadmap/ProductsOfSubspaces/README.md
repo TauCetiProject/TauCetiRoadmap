@@ -207,7 +207,7 @@ rationals. The product bounds require no hypothesis on exponentials.
   preprint v1, 12 December 2026. Lemma 4 gives the generating-factor
   estimates over the rationals. The preprint credits GPT-6.3 Astra
   for the main AI contributions to the proof.
-- [L] [Accompanying Lean 4 formalization](https://github.com/ad-he-nx/exponential-grid-lean/blob/c53e32a9f9801ace85fd354685da82b71ca0108e/Solution.lean),
+- [L] [Accompanying Lean 4 formalization](https://github.com/ad-he-nx/exponential-grid-lean/blob/cb256ad1d36c356d9537cbbdd1df0d08bfc012c4/Solution.lean),
   Lean v4.36.0. In the namespace `Grid`, `kneser`, `product` and
   `product_gain` give the rational case. The source serves as a reference
   for an independent implementation.
