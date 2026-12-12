@@ -999,6 +999,7 @@ body:
         - StableHeightProcess
         - StableHomotopyKTheory
         - StableHomotopyKTheoryPartII
+        - StableLevyTrees
         - StableLocalLimitTheorems
         - StablePeriodicCurved
         - StableReduction
