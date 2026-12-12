@@ -1035,6 +1035,55 @@ for the small and accessible models. BordismFormalGroups F6.5 and
 EllipticCohomology consume these targets in their stated shapes; G5.7
 instantiates them on its specified G2 models.
 
+**Quasicategorical statements of InfinityCategoryTheory.** The
+InfinityCategoryTheory family states part of this item in Kerodon's
+models, and the statements of this item that coincide with them cite
+them. Part InfinityCategoryFoundations states: the adjunction
+`Path ⊣ N^hc` (Part InfinityCategoryFoundations §1.0.3, §1.0.5;
+Mathlib's `SimplicialNerve` is `N^hc` of the conjugate simplicial
+category, the same §1.0.3); categorical equivalences of simplicial
+sets (Part InfinityCategoryFoundations §7.3.3), with the agreement of
+their definition with the rigidification definition below
+(Part InfinityCategoryFoundations §12.4.12); the Joyal model structure,
+its fibrations and fibrant objects (Part InfinityCategoryFoundations
+§7.6.1, §7.6.3, §7.6.4); the core of a quasicategory
+(Part InfinityCategoryFoundations §7.2); the covariant and
+contravariant model structures over a base
+(Part InfinityCategoryFoundations §9.1.4, §9.1.5), with the agreement
+of their weak equivalences with the cone definition below
+(Part InfinityCategoryFoundations §9.6.5) and their simplicial
+enrichment (Part InfinityCategoryFoundations §9.7); `Path ⊣ N^hc`
+as a Quillen equivalence with the Dwyer–Kan model structure
+(Part InfinityCategoryFoundations §12.4.10, §12.4.13); the pushout-product
+property of the Joyal structure (Part InfinityCategoryFoundations
+§7.7.2); the invariance of slices under equivalence
+(Part InfinityCategoryFoundations §10.3.10); and the recognition of
+equivalences as the fully faithful and essentially surjective functors
+(Part InfinityCategoryFoundations §12.3.1). Part
+CartesianFibrations states: the identification of the Cartesian edges
+over Δ[0] with the equivalences (Part CartesianFibrations §1.1.3),
+the mapping-space criterion for Cartesian
+edges (Part CartesianFibrations §1.2.1), the fiberwise equivalence
+criterion (Part CartesianFibrations §2.2.3), composition and base
+change (Part CartesianFibrations §1.3.3, §1.3.11), the marked anodyne
+extensions (Part CartesianFibrations §5.2.2 to §5.2.7), the Cartesian
+and coCartesian marked models over every marked base
+(Part CartesianFibrations §5.3.1, §5.3.2), the case S=Δ[0] with its
+comparison to the Joyal model (Part CartesianFibrations §5.5.2), and
+the simplicial enrichment (Part CartesianFibrations §5.4.5). Part
+Straightening classifies essentially small coCartesian fibrations by functors to
+Kerodon's `QC` (Part Straightening §4.3.11), essentially small left fibrations by
+functors to `𝒮` (Part Straightening §4.3.12) and essentially small Cartesian fibrations
+over a simplicial set `B` by functors `Bᵒᵖ → QC`
+(Part Straightening §7.3.3), on isomorphism classes and without marked
+straightening; `QC` is isomorphic to `SSet.catInfty`, the Cat∞ of
+this item, by an isomorphism acting by C ↦ Cᵒᵖ on vertices
+(Part Straightening §3.0.1). Marked straightening as a Quillen
+equivalence and the identification with Fun(S,Cat∞) natural in the
+base are targets of this item. This list records the boundary with
+that family: the routes of this item below do not rest on it, and the
+family is not a supplier of this roadmap.
+
 **Categorical model and functor spaces.** Reuse native
 `EnrichedCat SSet`, `EnrichedFunctor`, `ForgetEnrichment`,
 `CategoryTheory.SimplicialCategory`, `SimplicialThickening`,
@@ -4660,7 +4709,10 @@ equivalences of arbitrary symmetric spectra.
   mapping spaces, joins `SSet.join`, slices `SSet.slice`, Cartesian edges
   `SSet.Edge.IsCartesian`, Cartesian fibrations `SSet.CartesianFibration`, equivalence edges
   `SSet.Edge.IsEquivalence` and the core `SSet.core`. G2.11 owns the model structures,
-  straightening and the theorems about these objects, not the objects.
+  straightening and the theorems about these objects, not the objects; the statements of
+  G2.11 that the InfinityCategoryTheory family also states, in Kerodon's models, are listed in its
+  paragraph on the quasicategorical statements of InfinityCategoryTheory above, which records
+  that boundary.
 - Tau Ceti's quaternionic projective space `TauCeti.QuaternionicProjectiveSpace n`, the quotient
   of the unit sphere of ℍⁿ⁺¹ by right multiplication by the unit quaternions, compact, Hausdorff
   and path connected, with its homogeneous-ratio charts and its smooth real 4n-manifold
@@ -4686,7 +4738,9 @@ equivalences of arbitrary symmetric spectra.
 
 **Owned here and consumed elsewhere.** G2.1's Kan–Quillen model structure and G2.11's enriched,
 quasicategorical, straightening, coherent-diagram, stable and operadic foundations are owned
-here, together with the reduced mapping cone and Puppe sequence of G1.3, the pointed smash of
+here (the statements they share with the InfinityCategoryTheory family are listed, as a
+boundary, in G2.11's paragraph on that family), together with the reduced mapping cone and
+Puppe sequence of G1.3, the pointed smash of
 compactly generated spaces, CW homotopy excision, the topological Freudenthal theorem and the
 stabilized sphere colimit of G2.5, the Hurewicz–Dold theorem `numerableFiberBundle_hurewicz` of
 G2.10, and the complex graded Clifford conventions of G5.5. The roadmaps listed under
