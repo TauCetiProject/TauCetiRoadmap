@@ -32,8 +32,9 @@ effective resistance and the commute time identity; on LaplacianSpectraAndSpanni
 spanning trees and rooted forests and for Kirchhoff's formula expressing effective resistance
 through two-component forests; on CoverTimeBoundsByEffectiveResistance for the voltage at a third
 vertex in terms of three resistances; on MarkovChainsAndRenewal for the uniqueness of the
-invariant law of an irreducible finite chain; and on Tau Ceti's Cauchy–Binet formula,
-Hadamard–Fischer inequality and path laws of Markov chains.
+invariant law of an irreducible finite chain; and on Tau Ceti's electrical networks, spanning
+trees and rooted forests, Cauchy–Binet formula, Hadamard–Fischer inequality and path laws of
+Markov chains.
 
 Layer 1 defines the uniform spanning tree and the transfer-current matrix and proves the algebra
 of the matrix; Layer 2 the forest formula for voltages and Kirchhoff's current theorem; Layer 3
@@ -42,33 +43,36 @@ stationarity of the rooted-tree chain and the Aldous–Broder theorem.
 
 ## Conventions
 
-- **Networks.** `V` is a finite type with decidable equality. A network `N : Network V` has
-  conductances `c(x, y) = N.cond x y`, symmetric and nonnegative, loops `c(x, x) ≥ 0` allowed;
-  parallel edges are merged into one conductance. The weight is `c(x) = N.weight x = Σ_y c(x, y)`,
-  counting a loop once. The graph `N.graph` joins `x ≠ y` when `c(x, y) > 0`, and connectivity is
-  `N.graph.Connected`, which includes nonemptiness of `V`. `N.edgeCond` is the conductance of an
-  unordered pair. These, the walk `N.walk`, the Laplacian, the grounded Laplacian, the voltage
-  `voltage a z` of the unit current from `a` to `z`, grounded at `z`, and the effective resistance
-  `R(a ↔ z) = effResistance a z` are those of ElectricalNetworksAndRandomWalks 1.1 and 2.1,
-  copied verbatim. `voltage a z = 0` when `a = z`, `voltage a z z = 0`, and on a disconnected
-  network every voltage and every resistance is the junk value `0`, Mathlib's inverse of a
-  singular matrix being `0`.
-- **Spanning trees and forests.** These are edge sets: `spanningTrees N.graph` and
-  `rootedForests N.graph R` (the acyclic edge sets in which every vertex is joined to exactly one
-  vertex of `R`) and `forestWeight w F = Π_{e ∈ F} w e` are those of
-  LaplacianSpectraAndSpanningTrees 2.1, copied verbatim, with `w = N.edgeCond`. We write
-  `w(F) = forestWeight N.edgeCond F` and `Z = Σ_T w(T)` over the spanning trees. A forest rooted
-  at a two-element set has exactly two components. Trees contain no loops and no pair of
-  conductance `0`. `Z > 0` exactly on a connected network (LaplacianSpectraAndSpanningTrees 2.1,
-  and every edge of a tree has positive conductance); a disconnected network has no spanning tree.
-- **The uniform spanning tree.** `N.ust` is the measure on `Finset (Sym2 V)` giving each spanning
+- **Networks.** `V` is a finite type with decidable equality. A network
+  `N : TauCeti.ElectricalNetwork V` has conductances `c(x, y) = N.cond x y`, symmetric and
+  nonnegative, loops `c(x, x) ≥ 0` allowed; parallel edges are merged into one conductance. The
+  weight is `c(x) = N.weight x = Σ_y c(x, y)`, counting a loop once. The graph `N.graph` joins
+  `x ≠ y` when `c(x, y) > 0`, and connectivity is `N.graph.Connected`, which includes nonemptiness
+  of `V`. `N.edgeCond` is the conductance of an unordered pair. These, the walk `N.walk`, the
+  Laplacian, the grounded Laplacian, the voltage `N.voltage a z` of the unit current from `a` to
+  `z`, grounded at `z`, and the effective resistance `R(a ↔ z) = N.effResistance a z` are the
+  objects of ElectricalNetworksAndRandomWalks 1.1 and 2.1, as Tau Ceti implements them
+  (`TauCeti/Combinatorics/ElectricalNetwork/`). `N.voltage a z = 0` when `a = z`,
+  `N.voltage a z z = 0`, and on a disconnected network every voltage and every resistance is the
+  junk value `0`, Mathlib's inverse of a singular matrix being `0`.
+- **Spanning trees and forests.** These are edge sets: `N.graph.spanningTrees` and
+  `N.graph.rootedForests R` (the acyclic edge sets in which every vertex is joined to exactly one
+  vertex of `R`) are Tau Ceti's `SimpleGraph.spanningTrees` and `SimpleGraph.rootedForests`, the
+  objects of LaplacianSpectraAndSpanningTrees 2.1; the product weight
+  `forestWeight w F = Π_{e ∈ F} w e` is that of LaplacianSpectraAndSpanningTrees 2.1, copied
+  verbatim, with `w = N.edgeCond`. We write `w(F) = forestWeight N.edgeCond F` and `Z = Σ_T w(T)`
+  over the spanning trees. A forest rooted at a two-element set has exactly two components. Trees
+  contain no loops and no pair of conductance `0`. `Z > 0` exactly on a connected network (Tau
+  Ceti `SimpleGraph.numSpanningTrees_pos_iff`, and every edge of a tree has positive
+  conductance); a disconnected network has no spanning tree.
+- **The uniform spanning tree.** `ust N` is the measure on `Finset (Sym2 V)` giving each spanning
   tree the mass `w(T)/Z`. It is a probability measure on a connected network (the case `k = 0` of
   3.2) and the zero measure on a disconnected one. The σ-algebra on `Finset (Sym2 V)` is
   Mathlib's `Finset.instMeasurableSpace`; it has measurable singletons and the type is finite, so
-  every set is measurable and every function is integrable against `N.ust`. `P` and `E` denote
-  probability and expectation under `N.ust`.
-- **Transfer currents.** `Y(e, f) = transferCurrent e f = c(f) (v_e(f.1) − v_e(f.2))` for
-  ordered pairs `e`, `f`, where `v_e = voltage e.1 e.2`: the current across `f`, from `f.1` to
+  every set is measurable and every function is integrable against `ust N`. `P` and `E` denote
+  probability and expectation under `ust N`.
+- **Transfer currents.** `Y(e, f) = transferCurrent N e f = c(f) (v_e(f.1) − v_e(f.2))` for
+  ordered pairs `e`, `f`, where `v_e = N.voltage e.1 e.2`: the current across `f`, from `f.1` to
   `f.2`, of the unit current from `e.1` to `e.2`. Loops and pairs of conductance `0` are allowed
   as arguments: `Y(e, f) = 0` when `f` is a loop or `c(f) = 0`, and `Y(e, f) = 0` when `e` is a
   loop. Reversing `e` or `f` changes the sign. `Y` is not symmetric: `c(e) Y(e, f) = c(f) Y(f, e)`.
@@ -84,32 +88,35 @@ stationarity of the rooted-tree chain and the Aldous–Broder theorem.
 
 ### 1.1 Definitions
 
-Copy verbatim, from ElectricalNetworksAndRandomWalks 1.1 and 2.1, the structure `Network` with
-`weight`, `graph`, `edgeCond`, `walkPMF`, `walk`, the instance `IsMarkovKernel N.walk`,
-`laplacian`, `groundedLaplacian`, `voltage` and `effResistance`; and, from
-LaplacianSpectraAndSpanningTrees 2.1, `spanningTrees`, `rootedForests` and `forestWeight`.
+The networks, their walk, voltages and effective resistance are those of
+ElectricalNetworksAndRandomWalks 1.1 and 2.1, and the spanning trees and rooted forests those of
+LaplacianSpectraAndSpanningTrees 2.1, all as Tau Ceti implements them (Conventions). Copy
+verbatim, from LaplacianSpectraAndSpanningTrees 2.1, the product weight `forestWeight`.
 
 Define `ust`, the weighted uniform spanning tree, as the sum over the spanning trees `T` of
 `N.graph` of `ENNReal.ofReal (w(T)/Z) • Measure.dirac T`; and `transferCurrent`, the matrix `Y`
 of the Conventions.
 
 Basic API, proved with the definitions: the mass of `{T}` is `w(T)/Z` for a spanning tree and `0`
-otherwise; `∫ f ∂N.ust = Σ_T (w(T)/Z) f(T)` for every `f`; `Y(e, f) = 0` when `f` is a loop or
+otherwise; `∫ f ∂(ust N) = Σ_T (w(T)/Z) f(T)` for every `f`; `Y(e, f) = 0` when `f` is a loop or
 has conductance `0`; reversing `e` or `f` changes the sign of `Y(e, f)`. On every network, for
 all ordered pairs `e`, `f`:
 - `Y(e, e) = c(e) R(e.1 ↔ e.2)`: by the definitions `v_e(e.2) = 0` and `v_e(e.1) = R(e.1 ↔ e.2)`,
   and both sides are `0` when `e.1 = e.2`;
 - *reciprocity of voltages*: `v_{ab}(x) − v_{ab}(y) = v_{xy}(a) − v_{xy}(b)` for all `a, b, x, y`,
-  where `v_{ab} = voltage a b`. CoverTimeBoundsByEffectiveResistance 1.1 (a)
+  where `v_{ab} = N.voltage a b`. CoverTimeBoundsByEffectiveResistance 1.1 (a)
   (`voltage_eq_effResistance`, no hypotheses) turns the left side into
   `(R(x ↔ b) − R(a ↔ x) − R(y ↔ b) + R(a ↔ y))/2` and the right side into
   `(R(a ↔ y) − R(x ↔ a) − R(b ↔ y) + R(x ↔ b))/2`; they agree by the symmetry of `R`
-  (ElectricalNetworksAndRandomWalks 2.5, `effResistance_comm`);
+  (ElectricalNetworksAndRandomWalks 2.5, Tau Ceti `TauCeti.ElectricalNetwork.effResistance_comm`);
 - hence the *reciprocity law* `c(e) Y(e, f) = c(f) Y(f, e)` (LP (2.12), §2.4, p. 35), both sides
   being `c(e) c(f)` times the two sides of the reciprocity of voltages at `(e.1, e.2, f.1, f.2)`.
 
 These are direct consequences of the definitions and of the cited theorems, and are not separate
 targets.
+
+*Needs:* ElectricalNetworksAndRandomWalks §§1.1, 2.1, 2.5; LaplacianSpectraAndSpanningTrees §2.1;
+CoverTimeBoundsByEffectiveResistance §1.1; Tau Ceti `TauCeti.ElectricalNetwork.effResistance_comm`.
 
 **Checks.**
 - Unit triangle on `0, 1, 2`: three trees, each of mass `1/3`; `P(s(0, 1) ∈ T) = 2/3`.
@@ -119,18 +126,11 @@ targets.
 - Parallel edges: the triangle with a doubled edge `01` is the network with `c(0, 1) = 2`; its
   trees `{01, 02}`, `{01, 12}`, `{02, 12}` have masses `2/5`, `2/5`, `1/5`, the images of the
   uniform measure on the five spanning trees of the multigraph.
-- An edge `01` with an isolated vertex `2`: no spanning tree, `N.ust = 0`.
+- An edge `01` with an isolated vertex `2`: no spanning tree, `ust N = 0`.
 - Unit triangle: `Y((0, 1), (0, 1)) = 2/3 = R(0 ↔ 1)`, `Y((0, 1), (1, 2)) = −1/3`,
   `Y((0, 1), (1, 0)) = −2/3`.
 - Weighted triangle above: `Y((0, 1), (1, 2)) = −6/11` and `Y((1, 2), (0, 1)) = −3/11`, so `Y` is
   not symmetric, while `1 · (−6/11) = 2 · (−3/11)` is the reciprocity law.
-- Summing `Y(e, e) = c(e) R(e)` over the edges gives Foster's theorem `Σ_e c(e) R(e) = n − 1` on a
-  connected network (ElectricalNetworksAndRandomWalks 3.3): the trace of a projection of rank
-  `n − 1` (1.2).
-
-*Needs:* ElectricalNetworksAndRandomWalks 1.1, 2.1 (the copied definitions), 2.5
-(`effResistance_comm`); LaplacianSpectraAndSpanningTrees 2.1 (the copied definitions);
-CoverTimeBoundsByEffectiveResistance 1.1 (a) (`voltage_eq_effResistance`).
 
 ### 1.2 The projection identity
 
@@ -142,15 +142,13 @@ pp. 34–35). No connectivity is assumed: on a disconnected network every transf
 and both sides are `0`.
 
 Route.
-1. *Disconnected networks.* Every voltage is `0`, so every `Y(e, f) = 0`, and both sides are `0`.
-   Let `N` be connected.
-2. *The voltage solves the Poisson equation.* Let `a ≠ z`, `L` the Laplacian, `L_z` the grounded
-   Laplacian and `v = voltage a z`. `L_z` is invertible: if `L_z u = 0`, extend `u` by `0` at `z`;
-   then `Σ_{x, y} c(x, y)(u x − u y)² = 2 Σ_x u x (L u) x = 0`, the row of `z` being multiplied by
-   `u z = 0`, so `u` is constant on the connected graph and `u = u z = 0`. Hence, for `x ≠ z`,
-   `(L v)(x) = (L_z L_z⁻¹)(x, a) = [x = a]` (Mathlib `Matrix.mul_nonsing_inv`). The columns of `L`
-   sum to `0` (`L(y, y) = c(y) − c(y, y)` and `c` is symmetric), so `Σ_x (L v)(x) = 0` and
-   `(L v)(z) = −1`: `L v = δ_a − δ_z`.
+1. *Disconnected networks.* Every voltage is `0` (Tau Ceti
+   `TauCeti.ElectricalNetwork.voltage_eq_zero_of_not_connected`), so every `Y(e, f) = 0`, and both
+   sides are `0`. Let `N` be connected.
+2. *The voltage solves the Poisson equation.* With `L` the Laplacian, `L v = δ_a − δ_z` for
+   `v = N.voltage a z` and all `a`, `z` (Tau Ceti
+   `TauCeti.ElectricalNetwork.laplacian_mulVec_voltage`, for a preconnected network; both sides
+   are `0` when `a = z`).
 3. *The identity.* For functions `g`, `h` on `V`,
    `Σ_{x, y} c(x, y)(g x − g y)(h x − h y) = 2 Σ_x g x (L h) x`, by expanding and using the
    symmetry of `c` (loops cancel on both sides). If `f.1 = f.2`, both sides are `0`, since
@@ -159,15 +157,15 @@ Route.
    `½ c(f) Σ_{x, y} c(x, y)(v_e x − v_e y)(v_f x − v_f y) = c(f) Σ_x v_e(x) (L v_f)(x)`, which is
    `c(f)(v_e(f.1) − v_e(f.2)) = Y(e, f)` by step 2. (Proved here.)
 
+*Needs:* §1.1; Tau Ceti `TauCeti.ElectricalNetwork.voltage_eq_zero_of_not_connected`,
+`TauCeti.ElectricalNetwork.laplacian_mulVec_voltage`.
+
 **Checks.**
 - Unit `K₄`: `Y(e, e) = 1/2`, `Y((0, 1), (0, 2)) = 1/4`, `Y((0, 1), (2, 3)) = 0`; the identity at
   `e = f = (0, 1)`: the five edges other than `01` give `4 · (1/4)² = 1/4`, plus `(1/2)² = 1/4`,
   total `1/2`.
 - Unit triangle, `e = (0, 1)`, `f = (1, 2)`: the three edges give
   `(2/3)(−1/3) + (−1/3)(2/3) + (1/3)(1/3) = −1/3 = Y(e, f)`.
-
-*Needs:* 1.1 (the reciprocity of voltages); Mathlib `Matrix.mul_nonsing_inv`,
-`Matrix.nonsing_inv_apply_not_isUnit`.
 
 ### Examples
 
@@ -176,28 +174,28 @@ The unit triangle, `K₄` and the weighted triangle above; a network with a brid
 
 ### Dependencies
 
-ElectricalNetworksAndRandomWalks 1.1, 2.1, 2.5; LaplacianSpectraAndSpanningTrees 2.1;
-CoverTimeBoundsByEffectiveResistance 1.1; Mathlib matrix inverses.
+§1.1 uses ElectricalNetworksAndRandomWalks §§1.1, 2.1, 2.5, LaplacianSpectraAndSpanningTrees §2.1
+and CoverTimeBoundsByEffectiveResistance §1.1; §1.2 uses §1.1 and Tau Ceti's voltages.
 
 ## Layer 2: voltages and currents through trees
 
 ### 2.1 The voltage through two-component forests
 
 Prove `voltage_eq_sum_rootedForests_div`: on every network, for `a ≠ z` and every vertex `x`,
-`voltage a z x = (Σ_{F} w(F)) / Z`, the sum running over the forests `F` rooted at `{a, z}` in
+`N.voltage a z x = (Σ_{F} w(F)) / Z`, the sum running over the forests `F` rooted at `{a, z}` in
 which `x` is joined to `a`. No connectivity is assumed: on a disconnected network both sides are
 `0`. The case `x = a` is Kirchhoff's formula for `R(a ↔ z)` of LaplacianSpectraAndSpanningTrees
 3.1.
 
 Route. Write `F(A | B)` for the total weight of the forests rooted at a two-element set with the
 vertices of `A` in one component and those of `B` in the other.
-1. *Disconnected networks.* The voltage is `0`, and `Z = 0` (no spanning tree,
-   LaplacianSpectraAndSpanningTrees 2.1, `numSpanningTrees_pos_iff`), so the right side is
+1. *Disconnected networks.* The voltage is `0`, and `Z = 0` (no spanning tree, Tau Ceti
+   `SimpleGraph.numSpanningTrees_pos_iff`), so the right side is
    `(·)/0 = 0`. Let `N` be connected, so `Z > 0`.
 2. *`x = z`.* No forest rooted at `{a, z}` joins `z` to `a`; both sides are `0`. *`x = a`.* Every
    forest joins `a` to `a`; the right side is `F(a | z)/Z = R(a ↔ z)` by
    LaplacianSpectraAndSpanningTrees 3.1 (`effResistance_eq_sum_rootedForests_div`, `a ≠ z`),
-   which is `voltage a z a` by definition.
+   which is `N.voltage a z a` by definition.
 3. *`x ∉ {a, z}`.* An acyclic edge set with two components, `a` and `x` in one and `z` in the
    other, is rooted at `{a, z}` and at `{x, z}`; the other two placements are similar. Splitting
    each family of forests by the side of the third vertex, LaplacianSpectraAndSpanningTrees 3.1
@@ -205,6 +203,9 @@ vertices of `A` in one component and those of `B` in the other.
    `R(a ↔ x) Z = F(a, z | x) + F(a | x, z)`, with `F(x | a, z) = F(a, z | x)`. Hence
    `(R(a ↔ z) + R(x ↔ z) − R(a ↔ x)) / 2 = F(a, x | z) / Z`, and the left side is the voltage by
    CoverTimeBoundsByEffectiveResistance 1.1 (a). (Proved here.)
+
+*Needs:* §1.1; LaplacianSpectraAndSpanningTrees §§2.1, 3.1; CoverTimeBoundsByEffectiveResistance
+§1.1; Tau Ceti `SimpleGraph.numSpanningTrees_pos_iff`.
 
 **Checks.**
 - Unit path `0 — 1 — 2`, `a = 0`, `z = 2`: the forests rooted at `{0, 2}` are `{01}` and `{12}`;
@@ -214,9 +215,6 @@ vertices of `A` in one component and those of `B` in the other.
   (weight `2`), so the voltages at `0` and `1` are `3/11` and `1/11`.
 - `a ≠ z` is needed: for `a = z` the forests rooted at `{a}` are the spanning trees, every one
   joins `x` to `a`, and the right side is `1` on a connected network, while the voltage is `0`.
-
-*Needs:* 1.1; LaplacianSpectraAndSpanningTrees 2.1 (`numSpanningTrees_pos_iff`), 3.1
-(`effResistance_eq_sum_rootedForests_div`); CoverTimeBoundsByEffectiveResistance 1.1 (a).
 
 ### 2.2 Kirchhoff's current theorem
 
@@ -235,11 +233,11 @@ connectivity is assumed: on a disconnected network both sides are `0`.
 Route.
 1. *Degenerate cases.* If `a = z` the voltage is `0` and `pathCrossing T a a x y = 0` (its two
    brackets are the same condition). On a disconnected network both sides are `0`
-   (`N.ust = 0`). If `s(x, y)` is not an edge of `N.graph` (`x = y` or `c(x, y) = 0`), the left
+   (`ust N = 0`). If `s(x, y)` is not an edge of `N.graph` (`x = y` or `c(x, y) = 0`), the left
    side is `0` and no spanning tree contains `s(x, y)`. Let `N` be connected, `a ≠ z` and
    `xy` an edge.
 2. By 2.1, `Z (v(x) − v(y)) = Σ_F w(F) ([x ∼ a] − [y ∼ a])` over the forests rooted at `{a, z}`,
-   with `v = voltage a z` and `∼` reachability in `F`. Each vertex is joined to exactly one root,
+   with `v = N.voltage a z` and `∼` reachability in `F`. Each vertex is joined to exactly one root,
    so the bracket is `1` when `x ∼ a` and `y ∼ z`, `−1` when `y ∼ a` and `x ∼ z`, and `0`
    otherwise.
 3. *A bijection.* `F ↦ F ∪ {s(x, y)}` maps the forests rooted at `{a, z}` with `x ∼ a`, `y ∼ z`
@@ -249,7 +247,9 @@ Route.
    one `y`, hence a forest rooted at `{a, z}`. The inverse is `T ↦ T ∖ {s(x, y)}`, and
    `w(F ∪ {s(x, y)}) = c(x, y) w(F)`. The same holds with `x` and `y` exchanged.
 4. Hence `c(x, y) Z (v(x) − v(y)) = Σ_T w(T) pathCrossing T a z x y`; divide by `Z` and read the
-   right side as the integral against `N.ust` (1.1). (Proved here.)
+   right side as the integral against `ust N` (1.1). (Proved here.)
+
+*Needs:* §§1.1, 2.1; LaplacianSpectraAndSpanningTrees §2.1.
 
 **Checks.**
 - Unit 4-cycle `0, 1, 2, 3`, `a = 0`, `z = 2`, `(x, y) = (0, 1)`: the current is `1/2`; of the
@@ -259,8 +259,6 @@ Route.
 - The orientation matters: the unsigned count `[the path uses xy]` gives `1/2` at
   `(x, y) = (1, 0)` on the 4-cycle, while the current there is `−1/2`.
 
-*Needs:* 1.1, 2.1; LaplacianSpectraAndSpanningTrees 2.1.
-
 ### Examples
 
 Paths and trees, where the tree path is deterministic and the current is `±1` on it and `0`
@@ -269,7 +267,8 @@ current from `0` to `3` is `1` across the bridge `23`.
 
 ### Dependencies
 
-1.1, 2.1; LaplacianSpectraAndSpanningTrees 2.1, 3.1; CoverTimeBoundsByEffectiveResistance 1.1.
+§2.1 uses §1.1, LaplacianSpectraAndSpanningTrees §§2.1, 3.1 and CoverTimeBoundsByEffectiveResistance
+§1.1; §2.2 uses §§1.1, 2.1 and LaplacianSpectraAndSpanningTrees §2.1.
 
 ## Layer 3: determinantal formulas
 
@@ -306,6 +305,9 @@ Route. Let `M = A Aᵀ` and `Q = Aᵀ M⁻¹ A`.
    neither side), hence continuous, and they agree on the dense set where no `x_e` vanishes.
    (Proved here.)
 
+*Needs:* Tau Ceti `TauCeti.plucker`, `TauCeti.det_mul_transpose_eq_sum_plucker_mul`,
+`Matrix.det_mul_transpose_eq_sum_plucker_sq`; Mathlib `Matrix.det_one_add_mul_comm`.
+
 **Checks.**
 - `p = 0`: `pl_∅ = 1`, `det M = 1` (empty), `Q = 0`; both sides are `Π_S x_e`.
 - `A = (1 1)`, `E = {1, 2}`: `pl_{1} = pl_{2} = 1`, `det M = 2`, `Q = [[1/2, 1/2], [1/2, 1/2]]`;
@@ -314,9 +316,6 @@ Route. Let `M = A Aᵀ` and `Q = Aᵀ M⁻¹ A`.
   columns `1, 2` are `{1, 2, 3}` and `{1, 2, 4}`, with `pl² = 1` each; `det M = 4`,
   `Q_{S,S} = [[3/4, −1/4], [−1/4, 3/4]]`, and `4 · (9/16 − 1/16) = 2`.
 - Rank-deficient `A = [[1, 1], [1, 1]]`: every `pl = 0`, `det M = 0`; both sides `0`.
-
-*Needs:* Tau Ceti `TauCeti.plucker`, `TauCeti.det_mul_transpose_eq_sum_plucker_mul`,
-`Matrix.det_mul_transpose_eq_sum_plucker_sq`; Mathlib `Matrix.det_one_add_mul_comm`.
 
 ### 3.2 The transfer-current theorem
 
@@ -328,14 +327,14 @@ Prove `integral_prod_add_eq_det_and_ust_real_eq_det`: on a connected network, fo
   unit conductances; LP (4.5), p. 108, for networks).
 
 Loops and pairs of conductance `0` are allowed among the `e i`, and orientations are arbitrary.
-At `k = 0`, (a) says that `N.ust` has total mass `1`. At `k = 1`, (b) with
+At `k = 0`, (a) says that `ust N` has total mass `1`. At `k = 1`, (b) with
 `Y(e, e) = c(e) R(e)` (1.1) is the edge probability `P(s(a, z) ∈ T) = c(a, z) R(a ↔ z)` of
 LaplacianSpectraAndSpanningTrees 3.2. At `k = 2`, with the reciprocity law (1.1),
 `P(e, f ∈ T) = P(e ∈ T) P(f ∈ T) − Y(e, f) Y(f, e)`, and
 `Y(e, f) Y(f, e) = c(e) Y(e, f)²/c(f) ≥ 0` for edges (LP p. 108).
 
 Route.
-1. *One vertex.* The only pairs are loops, `k ≤ 1`, `Y = 0` and `N.ust` is the point mass at the
+1. *One vertex.* The only pairs are loops, `k ≤ 1`, `Y = 0` and `ust N` is the point mass at the
    empty tree; both sides of (a) are `Π t_i`. Let `n ≥ 2`.
 2. *Reduction to edges with fixed orientations.* If `s(e i)` is not an edge of `N.graph`, the
    column `i` of `Y_e` is `0` (1.1), so `det(Y_e + diag t) = t_i det` of the matrix without row
@@ -362,8 +361,8 @@ Route.
    here; `det L_z = Z` is also its rooted-forest theorem at `R = {z}`.
 5. *The projection.* With `G = L_z⁻¹`, `Q = Aᵀ G A` has entries
    `Q(d, d') = √(c(d) c(d')) Δ_d(v_{d'⁻ z} − v_{d'⁺ z})`, where `Δ_d g = g(d⁻) − g(d⁺)` and
-   `voltage a z x = G(x, a)` (extended by `0` at `z`). CoverTimeBoundsByEffectiveResistance 1.1 (a)
-   and the symmetry of `R` give
+   `N.voltage a z x = G(x, a)` (extended by `0` at `z`).
+   CoverTimeBoundsByEffectiveResistance 1.1 (a) and the symmetry of `R` give
    `Δ_d(v_{a z} − v_{b z}) = (R(b ↔ d⁻) − R(a ↔ d⁻) − R(b ↔ d⁺) + R(a ↔ d⁺))/2 = Δ_d v_{a b}`.
    Hence `Q(d, d') = √(c(d) c(d')) Δ_d v_{d'} = √(c(d')/c(d)) Y(d', d)`, so
    `Q_{S, S} = D⁻¹ Y_Sᵀ D` with `D = diag(√c)`, and
@@ -372,6 +371,11 @@ Route.
    `Z⁻¹ Σ_s pl_s(A)² Π_{e ∈ S}([e ∈ s] + t_e)`,
    which is `det(Q_{S, S} + diag t)` by 3.1 and `det(Y_S + diag t)` by step 5.
 7. *(b)* Take `t = 0`; the integrand is the indicator of `{T | ∀ i, s(e i) ∈ T}`. (Proved here.)
+
+*Needs:* §§1.1, 3.1; LaplacianSpectraAndSpanningTrees §2.1; CoverTimeBoundsByEffectiveResistance
+§1.1; ElectricalNetworksAndRandomWalks §2.5; Tau Ceti `SimpleGraph.numSpanningTrees_pos_iff`,
+`TauCeti.ElectricalNetwork.effResistance_comm`, `Matrix.det_mul_transpose_eq_sum_plucker_sq`;
+Mathlib `Matrix.det_succ_column`, `Matrix.det_reindex_self`.
 
 **Checks.**
 - Unit triangle: `P(01, 12 ∈ T) = 1/3 = (2/3)² − (−1/3)²`.
@@ -384,11 +388,10 @@ Route.
   `det [] = 1` on the right.
 - Mixed events (LP Exercise 4.41): at `t = −1` in coordinate `i`, the factor is
   `−[s(e i) ∉ T]`; on the unit triangle, `P(01 ∉ T) = 1 − 2/3 = 1/3`.
-
-*Needs:* 1.1, 3.1; LaplacianSpectraAndSpanningTrees 2.1 (`numSpanningTrees_pos_iff`);
-CoverTimeBoundsByEffectiveResistance 1.1 (a); ElectricalNetworksAndRandomWalks 2.5; Tau Ceti
-`Matrix.det_mul_transpose_eq_sum_plucker_sq`; Mathlib `Matrix.det_succ_column`,
-`Matrix.det_reindex_self`.
+- Foster's theorem (ElectricalNetworksAndRandomWalks 3.3) on a connected network with `n`
+  vertices: by (b) at `k = 1` and `Y(e, e) = c(e) R(e)` (1.1), summing over the edges `e` gives
+  `Σ_e c(e) R(e) = Σ_e P(e ∈ T) = E|T| = n − 1`, every spanning tree having `n − 1` edges. On the
+  weighted triangle of 1.1, `5/11 + 8/11 + 9/11 = 2`.
 
 ### 3.3 Negative correlation of disjoint edge sets
 
@@ -414,15 +417,15 @@ Route.
    Tau Ceti `Matrix.PosSemidef.det_fromBlocks_le` gives `det K_{S₁ ∪ S₂} ≤ det K_{S₁} det K_{S₂}`.
    Conclude with step 3. (Proved here.)
 
+*Needs:* §§1.1, 1.2, 3.2; Mathlib `Matrix.PosSemidef.submatrix`, `Matrix.det_reindex_self`;
+Tau Ceti `Matrix.PosSemidef.det_fromBlocks_le`.
+
 **Checks.**
 - Unit `K₄`: adjacent edges `3/16 ≤ 1/4`; disjoint edges `1/4 = 1/4` (equality, `Y = 0`); the
   triangle `{01, 12}` against `{02}`: `0 ≤ (3/16)(1/2)`.
 - Triangle with a pendant edge `23` (a bridge): `P(23 ∈ T) = 1`, and `P(01, 23 ∈ T) = 2/3 =
   P(01 ∈ T) · 1`.
 - Disjointness is needed: `S₁ = S₂ = {01}` on the unit triangle would claim `2/3 ≤ 4/9`.
-
-*Needs:* 1.1, 1.2, 3.2; Mathlib `Matrix.PosSemidef.submatrix`, `Matrix.det_reindex_self`;
-Tau Ceti `Matrix.PosSemidef.det_fromBlocks_le`.
 
 ### Examples
 
@@ -433,9 +436,10 @@ Complete graphs, cycles and the weighted triangle: on the weighted triangle of 1
 
 ### Dependencies
 
-1.1, 1.2; LaplacianSpectraAndSpanningTrees 2.1; CoverTimeBoundsByEffectiveResistance 1.1;
-ElectricalNetworksAndRandomWalks 2.5; Tau Ceti Plücker coordinates, Cauchy–Binet and the
-Hadamard–Fischer inequality; Mathlib determinants and positive semidefinite matrices.
+§3.1 uses Tau Ceti's Plücker coordinates and Cauchy–Binet formula and Mathlib determinants; §3.2
+uses §§1.1, 3.1, LaplacianSpectraAndSpanningTrees §2.1, CoverTimeBoundsByEffectiveResistance §1.1
+and ElectricalNetworksAndRandomWalks §2.5; §3.3 uses §§1.1, 1.2, 3.2, Tau Ceti's Hadamard–Fischer
+inequality and Mathlib positive semidefinite matrices.
 
 ## Layer 4: the walk and the tree
 
@@ -473,16 +477,18 @@ Route.
    `u ≠ r'` to `r'` ends with an edge `s(r, r')` for exactly one such `r`, and `u ∈ C_r`. The
    total is `w(T') (c(r', r') + Σ_{u ≠ r'} c(r', u)) = c(r') w(T')`. (Proved here.)
 
+*Needs:* §1.1; Mathlib `SimpleGraph.IsTree.existsUnique_path`, `SimpleGraph.IsTree.card_edgeFinset`.
+
 **Checks.**
 - Unit triangle, `r' = 0`, `T' = {01, 02}`: `r = 0` gives `0` (no loop); `r = 1`, `C_1 = {1}`,
   `T = {01, 02}`; `r = 2` likewise; total `2 = c(0) · 1`.
-- Weighted triangle with loops `c(0, 0) = 5`, `c(2, 2) = 1/2`: the loop terms `c(r', r') w(T')`
-  are needed to reach `c(r') w(T')`.
+- Weighted triangle of 1.1 with a loop `c(0, 0) = 5`, `r' = 0`, `T' = {01, 02}`, `w(T') = 3`: the
+  loop contributes `c(0, 0) w(T') = 15`, and `r = 1`, `r = 2` contribute `1 · 3` and `3 · 3`,
+  `12` in all; the total is `27 = 9 · 3 = c(0) w(T')`. Without the loop term the sum would be
+  `12`.
 - Negative control: the weight `w(T)` alone, without `c(r)`, is not stationary on the weighted
   triangle of 1.1: the inflow at `(0, {01, 02})` is `c(1, 0) · 3 / c(1) + c(2, 0) · 3 / c(2)`
   `= 1 + 9/5`, not `3`.
-
-*Needs:* 1.1; Mathlib `SimpleGraph.IsTree.existsUnique_path`, `SimpleGraph.IsTree.card_edgeFinset`.
 
 ### 4.2 The Aldous–Broder theorem
 
@@ -490,12 +496,12 @@ Define `firstEntranceTree ω`: for every vertex `u ≠ ω 0` that the path visit
 `s(u, ω(τ_u − 1))`, where `τ_u` is the first time `n` with `ω n = u` (Mathlib's `Nat.find`).
 
 Prove `map_firstEntranceTree`: on a connected network, for every vertex `x`, the image of the
-path law of the walk started at `x` under `firstEntranceTree` is `N.ust` (LP Corollary 4.9,
+path law of the walk started at `x` under `firstEntranceTree` is `ust N` (LP Corollary 4.9,
 p. 119; due to Aldous 1990 and Broder 1989).
 
 Route. Write `P_x` for the path law from `x`, `π{u} = c(u)/c_G` with `c_G = Σ_u c(u)`, and `P_π`
 for the path law with initial law `π`; `p(u, v) = c(u, v)/c(u)`.
-1. *One vertex.* Every path is constant, the first-entrance tree is `∅`, and `N.ust` is the point
+1. *One vertex.* Every path is constant, the first-entrance tree is `∅`, and `ust N` is the point
    mass at `∅`. Let `n ≥ 2`; connectivity gives `c(u) > 0` for every `u`.
 2. *Measurability.* Let `FET_m(ω)` be the first-entrance tree built from the visits up to time
    `m`; it depends on `ω 0, …, ω m` only, so it is measurable, and `FET_m(ω)` increases to
@@ -554,6 +560,12 @@ for the path law with initial law `π`; `p(u, v) = c(u, v)/c(u)`.
     finite type `Finset (Sym2 V)` and are equal (Mathlib `Measure.ext_of_singleton`).
     (Proved here; LP leaves steps 6–9 to its Exercises 4.11–4.13.)
 
+*Needs:* §§1.1, 4.1; ElectricalNetworksAndRandomWalks §§1.1, 3.2; MarkovChainsAndRenewal §3.2;
+Tau Ceti `markovChainLaw`,
+`markovChainLaw_map_prefix_apply_singleton`, `Measure.markovChainLaw_eq_comp`,
+`markovChainLaw_dirac_ae_apply_zero`; Mathlib `SimpleGraph.isTree_iff_connected_and_card`,
+`Measure.ext_of_singleton`.
+
 **Checks.**
 - Unit triangle from `0`: the walk first moves to `1` or to `2`, with probability `1/2` each.
   From `1`, the third vertex `2` is entered from `1` with probability `2/3` and from `0` with
@@ -563,14 +575,7 @@ for the path law with initial law `π`; `p(u, v) = c(u, v)/c(u)`.
   `6/11` of 1.1.
 - Unit path `0 — 1 — 2` from `1`: the only spanning tree is reached with probability `1`.
 - Connectivity is needed: on an edge with an isolated vertex the image of `P_x` is a probability
-  measure while `N.ust = 0`.
-
-*Needs:* 1.1, 4.1; ElectricalNetworksAndRandomWalks 1.1 (the walk), 3.2
-(`lintegral_hittingAfter_add_lintegral_hittingAfter`); MarkovChainsAndRenewal 3.2
-(`existsUnique_invariant_probability`); Tau Ceti `markovChainLaw`,
-`markovChainLaw_map_prefix_apply_singleton`, `Measure.markovChainLaw_eq_comp`,
-`markovChainLaw_dirac_ae_apply_zero`; Mathlib `SimpleGraph.isTree_iff_connected_and_card`,
-`Measure.ext_of_singleton`.
+  measure while `ust N = 0`.
 
 ### Examples
 
@@ -581,8 +586,9 @@ stay put without changing the tree.
 
 ### Dependencies
 
-1.1, 4.1; ElectricalNetworksAndRandomWalks 1.1, 3.2; MarkovChainsAndRenewal 3.2; Tau Ceti path
-laws of Markov chains; Mathlib trees and measures on countable types.
+§4.1 uses §1.1 and Mathlib trees; §4.2 uses §§1.1, 4.1, ElectricalNetworksAndRandomWalks §§1.1,
+3.2, MarkovChainsAndRenewal §3.2, Tau Ceti path laws of Markov chains and Mathlib measures on
+countable types.
 
 ## Scope and ownership
 
@@ -594,18 +600,21 @@ theorem in its generating and its classical form, negative correlation of disjoi
 rooted-tree chain with the stationarity of the rooted weight, and the Aldous–Broder theorem.
 
 Already in the libraries and therefore not targets: Mathlib's trees, paths in trees, matrix
-inverses, Sylvester's determinant identity and positive semidefinite matrices; Tau Ceti's Plücker
-coordinates, Cauchy–Binet formula, Hadamard–Fischer inequality and path laws of Markov chains.
+inverses, Sylvester's determinant identity and positive semidefinite matrices; Tau Ceti's
+electrical networks with their walk, voltages and effective resistance, spanning trees and rooted
+forests as edge sets, Plücker coordinates, Cauchy–Binet formula, Hadamard–Fischer inequality and
+path laws of Markov chains.
 
 Left to other roadmaps:
 - ElectricalNetworksAndRandomWalks owns networks, their walk, voltages and effective resistance,
   Dirichlet's and Thomson's principles, Rayleigh monotonicity, the resistance metric, the commute
-  time identity and Foster's theorem. Its definitions are copied verbatim in 1.1; its theorems
-  are cited, not restated.
+  time identity and Foster's theorem. Its definitions are used as Tau Ceti implements them; its
+  theorems are cited, not restated.
 - LaplacianSpectraAndSpanningTrees owns spanning trees and rooted forests as edge sets, the
   rooted-forest theorem, Kirchhoff's formula for effective resistance (its 3.1) and the edge
-  probability `c(a, z) R(a ↔ z)` of a weighted random spanning tree (its 3.2). Its definitions
-  are copied verbatim in 1.1; its 2.1 and 3.1 are used in Layers 2 and 3, the minor lemma of its
+  probability `c(a, z) R(a ↔ z)` of a weighted random spanning tree (its 3.2). Its spanning trees
+  and rooted forests are used as Tau Ceti implements them and its product weight is copied
+  verbatim in 1.1; its 2.1 and 3.1 are used in Layers 2 and 3, the minor lemma of its
   2.2 is written out in the route of 3.2, and its 3.2 is the case `k = 1` of 3.2 here, not
   restated. Its scope places there the statements whose proof goes through the incidence matrix
   or the spanning trees or forests of a simple graph. Most statements here are proved in that way
@@ -636,8 +645,6 @@ on matroid bases and negative dependence, and Layer 4 for random constructions o
 
 ### From Mathlib
 
-- `Matrix.mul_nonsing_inv` (`IsUnit A.det → A * A⁻¹ = 1`) and
-  `Matrix.nonsing_inv_apply_not_isUnit` (`¬ IsUnit A.det → A⁻¹ = 0`); used in 1.2.
 - `Matrix.det_one_add_mul_comm`: `det(1 + A B) = det(1 + B A)` for rectangular `A`, `B` over a
   commutative ring; used in 3.1.
 - `Matrix.det_succ_column` (Laplace expansion along a column) and `Matrix.det_reindex_self`; used
@@ -651,6 +658,21 @@ on matroid bases and negative dependence, and Layer 4 for random constructions o
 
 ### From Tau Ceti
 
+- `TauCeti.ElectricalNetwork` with `cond`, `weight`, `graph`, `edgeCond`, in
+  `TauCeti/Combinatorics/ElectricalNetwork/Basic.lean`; `TauCeti.ElectricalNetwork.walk` with its
+  instance `IsMarkovKernel`, in `TauCeti/Combinatorics/ElectricalNetwork/RandomWalk.lean`;
+  `TauCeti.ElectricalNetwork.laplacian`, `groundedLaplacian`, `voltage`, `effResistance`,
+  `voltage_eq_zero_of_not_connected` (on a disconnected network every voltage is `0`) and
+  `laplacian_mulVec_voltage` (on a preconnected network, `L v = δ_a − δ_z` for
+  `v = N.voltage a z`), in `TauCeti/Combinatorics/ElectricalNetwork/EffectiveResistance.lean`;
+  `TauCeti.ElectricalNetwork.effResistance_comm` (no hypotheses), in
+  `TauCeti/Combinatorics/ElectricalNetwork/ResistanceMetric.lean`. These implement the objects of
+  ElectricalNetworksAndRandomWalks 1.1 and 2.1 and its symmetry of 2.5; used throughout, the two
+  voltage lemmas in 1.2, the symmetry in 1.1 and 3.2.
+- `SimpleGraph.spanningTrees`, `SimpleGraph.rootedForests` (for `[Fintype G.edgeSet]`) and
+  `SimpleGraph.numSpanningTrees_pos_iff` (a spanning tree exists iff the graph is connected), in
+  `TauCeti/Combinatorics/SimpleGraph/RootedForest.lean`; these implement the objects of
+  LaplacianSpectraAndSpanningTrees 2.1; used throughout, the existence statement in 2.1 and 3.2.
 - `TauCeti.plucker x s` (the minor of the rows `x : Fin p → ι → R` on the columns of
   `s : Set.powersetCard ι p`, for `[LinearOrder ι]`), `TauCeti.det_mul_transpose_eq_sum_plucker_mul`
   (`det(X Yᵀ) = Σ_s pl_s(x) pl_s(y)`, `[Fintype ι]`) and
@@ -668,25 +690,24 @@ on matroid bases and negative dependence, and Layer 4 for random constructions o
 
 ### From TauCetiRoadmap.ElectricalNetworksAndRandomWalks
 
-- 1.1 and 2.1: `Network`, `weight`, `graph`, `edgeCond`, `walkPMF`, `walk`, the instance
-  `IsMarkovKernel N.walk`, `laplacian`, `groundedLaplacian`, `voltage`, `effResistance`, copied
-  verbatim.
-- 2.5 `effResistance_comm` (no hypotheses); used in 1.1 and 3.2.
+- 1.1 and 2.1: networks, their walk, the Laplacian, the grounded Laplacian, voltages and effective
+  resistance, used as Tau Ceti implements them (From Tau Ceti).
+- 2.5 `effResistance_comm` (no hypotheses), in Tau Ceti as
+  `TauCeti.ElectricalNetwork.effResistance_comm`; used in 1.1 and 3.2.
 - 3.2 `lintegral_hittingAfter_add_lintegral_hittingAfter` (connected:
   `E_a τ_b + E_b τ_a = c_G R(a ↔ b)`); used in 4.2.
 
 ### From TauCetiRoadmap.LaplacianSpectraAndSpanningTrees
 
-- 2.1: `spanningTrees`, `rootedForests`, `forestWeight`, copied verbatim (in its `SimpleGraph`
-  namespace, written `SimpleGraph.spanningTrees N.graph`); `numSpanningTrees_pos_iff` (on a
-  nonempty type, a spanning tree exists iff the graph is connected); used in 2.1 and 3.2.
+- 2.1: `forestWeight`, copied verbatim (in its `SimpleGraph` namespace); spanning trees and
+  rooted forests as edge sets, used as Tau Ceti implements them (From Tau Ceti).
 - 3.1 `effResistance_eq_sum_rootedForests_div` (for `a ≠ z`, no connectivity:
   `R(a ↔ z) = Σ_{F rooted at {a, z}} w(F) / Z`); used in 2.1.
 
 ### From TauCetiRoadmap.CoverTimeBoundsByEffectiveResistance
 
 - 1.1 (a) `voltage_eq_effResistance` (every network, all `a`, `z`, `x`:
-  `voltage a z x = (R(a ↔ z) + R(x ↔ z) − R(a ↔ x))/2`); used in 1.1, 2.1 and 3.2.
+  `N.voltage a z x = (R(a ↔ z) + R(x ↔ z) − R(a ↔ x))/2`); used in 1.1, 2.1 and 3.2.
 
 ### From TauCetiRoadmap.MarkovChainsAndRenewal
 
@@ -707,7 +728,7 @@ on matroid bases and negative dependence, and Layer 4 for random constructions o
   Theorem 6.5, p. 21.
 - [BP] R. Burton and R. Pemantle, *Local characteristics, entropy and limit theorems for
   spanning trees and domino tilings via transfer-impedances*, Ann. Probab. 21 (1993), no. 3;
-  arXiv:math/0404048: Theorem 1.1, p. 3.
+  arXiv:math/0404048v1: Theorem 1.1, p. 3.
 - D. Aldous, *The random walk construction of uniform spanning trees and uniform labelled trees*,
   SIAM J. Discrete Math. 3 (1990), 450–465. A. Broder, *Generating random spanning trees*, 30th
   Annual Symposium on Foundations of Computer Science (1989), 442–447. Attributed through LP.
