@@ -69,7 +69,7 @@ Section numbers group interfaces by subject. Within M0 the dependency order is:
    (M0.27). These primitive constructions use neither signatures nor the PEL reflex field.
 2. Build the Hodge decomposition (M0.11), signatures (M0.13), determinant polynomial and module
    classification (M0.14–M0.15), and PEL reflex field (M0.16). Then compare the generalized-CM-type
-   and PEL signatures/reflex fields in M0.25. The `signatureType` adapter uses only the primitive
+   and PEL signatures/reflex fields in M0.28. The `signatureType` adapter uses only the primitive
    conjugate-pair predicate. Construct `goodBase` (M0.10) after M0.16; its bad-prime integer and
    prime predicates need only the underlying order and lattice.
 3. Build M0.18's linear unitary rank criterion from the split idempotents of M0.27; M1.3 applies
@@ -108,8 +108,9 @@ descent gerbe, the Hodge line and finiteness; it uses M1–M2 and not M3–M5.
 - **Positivity sign.** Write `φ = ⟨·,·⟩` for the Tate-valued form and `ψ = φ/(2π√−1)` for its
   scalar-valued counterpart. The complex structure `J = h(√−1)` makes `ψ(x, Jy)` symmetric and
   positive definite, equivalently `(1/√−1)φ(x, Jy) = 2πψ(x, Jy)` is positive definite.
-  With the standard symplectic basis `e_i, f_i`, `ψ(e_i, f_i) = 1`, the Gram matrix
-  is `−J_std` for Mathlib's `Matrix.J`, and `J e_i = f_i`, `J f_i = −e_i`. Tau Ceti's weight-one Hodge
+  In the Siegel coordinates of M5.1 use `ψ(e_i,f_i)=−d_i` (−1 in principal type), `J e_i=−f_i`,
+  `J f_i=e_i`; in principal type the Gram matrix is Mathlib's Matrix.J and J=−Matrix.J; general type uses the D-block matrix of M5.1.
+  Then `ψ(x,Jx)>0`. These fix the reference form and positive complex structure. Tau Ceti's weight-one Hodge
   carrier tests `Q(Jx, x) > 0`; the PEL test `ψ(x, Jx) > 0` is converted to it with `Q = −ψ`. The
   Riemann-form convention of AbelianSchemesAndArithmeticModuli A5 is `E(Jx, x) > 0`, so its input is
   `E = −ψ` (and `E = −ε(h′)q_g ψ` on the full real orbit, M3.5).
@@ -133,6 +134,15 @@ descent gerbe, the Hodge line and finiteness; it uses M1–M2 and not M3–M5.
   `L ⊗ Ẑ^□ ≅ T^□A` or `V ⊗ 𝔸^{∞,□} ≅ V^□A` together with their multiplier `Ẑ^□(1) ≅ T^□G_m`. Hecke
   operators act on the right by precomposition: translation by `h` and then by `g` sends `α` to
   `α ∘ h ∘ g`, so it is translation by `hg`.
+- **Weil-pairing normalization.** Use the single pairing supplied by
+  AbelianSchemesAndArithmeticModuli A3.5–A3.7. For an elliptic curve and its canonical
+  positive principal polarization require `e_n^λ(P,Q)=e_n^E(P,Q)` exactly, with the
+  same arguments and the implemented equation pairing. The notation `e_n^λ` records
+  a polarization on a general abelian scheme.
+  With the positivity notation above, `E=−ψ` and `φ=2πiψ`, its analytic value is
+  `exp(−φ(x,y)/n)` on lattice classes `x/n,y/n`. Thus the reference finite pairing
+  on L is the reduction of `−φ`, not φ. Keep the usual Tate-twist target and
+  multiplier map and elliptic comparison.
 - **Rational forms and uniformization.** Complex uniformization uses the full similitude group and
   the union over the classes of `ker¹(ℚ, G)`. On the full real orbit `X` of `h` the Riemann form is
   `E = −ε(h′) q_g ψ`: the sign `ε(h′) ∈ {±1}` makes `E(h′(√−1)x, x) > 0` for `x ≠ 0`, and the positive
@@ -392,8 +402,8 @@ These are base-change operations on the existing bilinear-form and endomorphism 
 
 **Checks.**
 
-- `IntegralPELDatum.siegel`: in every genus `g`, `(ℤ, id, ℤ^{2g}, ψ, h)` with Gram matrix `−Matrix.J`
-  and `h(√−1) e_i = f_i`, `h(√−1) f_i = −e_i` is an integral datum with dual index one.
+- `IntegralPELDatum.siegel`: in every genus `g`, `(ℤ, id, ℤ^{2g}, ψ, h)` with Gram matrix Matrix.J
+  and h(√−1)e_i=−f_i, h(√−1)f_i=e_i is an integral datum with dual index one.
 - `IntegralPELDatum.zero`: the zero-lattice datum exists and has dual index one.
 - For `O = ℤ × ℤ` acting on the principal rank-two lattice through the first
   projection, the integral datum exists; its Hodge line has determinant `X₁`,
@@ -1167,17 +1177,15 @@ containing all `τ(F)`). In rank one, every coefficient is at most one, so `Ψ` 
 of a CM type supplied by ShimuraVarieties §5.1;
 its type-reflex field agrees with ShimuraVarieties §5.1 `CMType.reflexField`. The API is
 `GeneralizedCMType.galois_smul` (transport `τ ↦ σ ∘ τ`) and `GeneralizedCMType.galois_reflex`
-(`z ∈ F_Ψ` iff `σ(z) ∈ F_{σΨ}`); `GeneralizedCMType.reflexField_eq_pel` (for a unitary PEL datum over
-`F` with signature coefficients `Ψ`, `F_Ψ` equals the PEL reflex field `F₀`, because
-`Tr(a | V₀) = Σ_τ p_τ τ(a)` and Dedekind independence identifies the stabilizers);
-`GeneralizedCMType.nPhi_sub` (for `N ≥ 1` and a CM type `Φ` containing the fixed embedding `τ_∞`,
+(`z ∈ F_Ψ` iff `σ(z) ∈ F_{σΨ}`); `GeneralizedCMType.nPhi_sub` (for `N ≥ 1` and a CM type `Φ`
+containing the fixed embedding `τ_∞`,
 `NΦ − τ_∞ + τ_∞^c` is a generalized CM type of rank `N`); and
 `GeneralizedCMType.positiveImaginaryCone` (for rank-one `Φ`, the anti-invariant `a`
 with `Im τ(a) > 0` at every `τ` with coefficient one). The primitive type, cone,
 type-reflex field and Galois laws use only ShimuraVarieties §5.1 and the number-field
-inputs; `reflexField_eq_pel` is constructed after signatures and the PEL reflex field.
-*Needs:* ShimuraVarieties §5.1; M0.13 and M0.16 only for `reflexField_eq_pel`; Mathlib
-`NumberField.IsCMField`, `IntermediateField.fixedField`, `NumberField.ComplexEmbedding.conjugate`.
+inputs; the comparison with the PEL reflex field is M0.28.
+*Needs:* ShimuraVarieties §5.1; Mathlib `NumberField.IsCMField`, `IntermediateField.fixedField`,
+`NumberField.ComplexEmbedding.conjugate`.
 
 **Checks.**
 
@@ -1260,6 +1268,14 @@ fields, Frobenius).
   `psiField Ψ = ℚ₁₇` while `tauField τ₁ = K₂`. The factor `O_{K₂}` in
   `O_F ⊗ ℤ₁₇ ≅ ℤ₁₇ × ℤ₁₇ × O_{K₂}` has no two labelled scalar eigensummands over
   `ℤ₁₇` or `𝔽₁₇`. Choosing coefficient embedding `τ_∞ = τ₁` instead gives `psiField Ψ = K₂`.
+
+### M0.28 Generalized CM types and the PEL reflex field
+
+Prove `GeneralizedCMType.reflexField_eq_pel`: for a unitary PEL datum over a CM field `F` with
+signature coefficients `Ψ` (M0.13), the type-reflex field `F_Ψ` of M0.25 equals the PEL reflex
+field `F₀` of M0.16, because `Tr(a | V₀) = Σ_τ p_τ τ(a)` and Dedekind independence identifies the
+stabilizers.
+*Needs:* M0.13, M0.16, M0.25.
 
 ### Examples
 
@@ -1356,7 +1372,7 @@ every test scheme, with pullback. The API is `PELTriple.rosati`; `PELTriple.detC
 determinant condition is `rank Lie = g`); and `PELTriple.toAbelianVariety` (over `Spec k`, `A` is a Tau
 Ceti `AbelianVariety k` with `i : O → AbelianVariety.End A`). Over `ℂ` a triple gives the polarized
 Hodge structure `H₁(A, ℚ)` with `B`-action and `V^{−1,0} ≅ Lie A ≅ V₀` (Kottwitz, §8). *Needs:* M0.5,
-M0.18, M1.1; AbelianSchemesAndArithmeticModuli A1, A2, A4 (Lie algebra); Tau Ceti `AbelianVariety`,
+M0.18, M1.1; AbelianSchemesAndArithmeticModuli A1, §§A2.2, A2.5 and A4.3 (dual, polarizations, Lie algebra and Hodge sequence); Tau Ceti `AbelianVariety`,
 `AbelianVariety.End`.
 
 **Checks.**
@@ -1418,12 +1434,27 @@ Define `symplecticIsomSheaf` as a pro-object in finite étale `S`-schemes for a 
 `(A, λ, i)` over a connected locally noetherian `S₀`-scheme `S`. Index by positive integers `n`
 prime to `□`, ordered by divisibility. Its term `I_n` is the open-and-closed finite étale subscheme
 of `Isom((L/nL)_S, A[n]) × Isom(((ℤ/n)(1))_S, μ_n)` cut out by `O`-linearity and
-`e_n^λ(α_n x, α_n y) = ν_n(⟨x,y⟩ mod n)`, with reduction maps for `m | n`.
+`e_n^λ(α_n x,α_n y)=ν_n(−⟨x,y⟩ mod n)`, with reduction maps for `m | n`.
+Here the minus is the uniform reference-lattice pairing fixed by the analytic
+identity e_n^λ(x/n,y/n)=exp(−φ(x,y)/n) on the normalized component ε=q_g=1,
+with φ=⟨·,·⟩. On the full orbit M3.5 has E=−ε(h′)q_gψ, so A5.6a gives
+exp(−ε(h′)q_gφ(x,y)/n); the level multiplier retains that scalar. The finite
+reference sign is the same on the group-scheme levels and their inverse system.
+AbelianSchemesAndArithmeticModuli A5.6a proves the polarized analytic formula;
+no analytic uniformization is a prerequisite for defining the level problem.
 The source is the pro-constant coefficient system `((L/nL)_S, ((ℤ/n)(1))_S)`;
 the target Tate systems are `(A[n])_n` and `(μ_n)_n`. The pairing comes from
 AbelianSchemesAndArithmeticModuli A4.1 `AbelianTate.dualPairing`, composed with `T(λ)`;
 its finite terms are A3.7's polarized Weil pairings. The roots of unity are Tau Ceti
-`RootsOfUnityGroup.groupScheme` (Lan, Definition 1.3.6.1, pp. 132–134, and Definition 1.3.7.4,
+`RootsOfUnityGroup.groupScheme`. Lan’s λ-Weil pairing is the fibre-evaluation character β, whereas
+A3.5 defines e_n^A=β⁻¹. The source dictionary is therefore
+e_(n,Lan)^λ=(e_(n,here)^λ)⁻¹, with the same reference form, h and
+similitude character ν. This accounts for the minus in our displayed
+level equation; it does not negate the PEL form or alter positivity.
+See also [Lan, Comparison between analytic and algebraic constructions of toroidal
+compactifications of PEL-type Shimura varieties](https://www.kwlan.org/articles/cpt-ana-alg.pdf),
+§1.1(2)(b) and §2.2, pp.9–10.
+(Lan, Definition 1.3.6.1, pp. 132–134, and Definition 1.3.7.4,
 pp. 141–142; Kottwitz, §5, p. 390).
 
 The geometric-fibre functor sends this pro-object to the profinite set
@@ -1486,15 +1517,15 @@ isomorphism `ν(α_n) : ((ℤ/n)(1))_S ≅ μ_{n,S}` such that at every geometri
 (liftability; Lan, Definition 1.3.6.1, pp. 133–134). The multiplier is part of the datum: the mod-`n`
 pairing alone does not determine it where `L` is not self-dual (for `L = ℓ·L_std` and `n = ℓ` the
 reduced form vanishes), and it is pinned only through liftability. The API is
-`PrincipalLevel.symplectic` (`e^λ_n(α_n x, α_n y) = ν_n(⟨x, y⟩ mod n)`); `PrincipalLevel.liftable`
+`PrincipalLevel.symplectic` (the M1.4 condition `e^λ_n(α_n x,α_n y)=ν_n(−⟨x,y⟩ mod n)`); `PrincipalLevel.liftable`
 (liftability at all geometric points, equivalently at one point per connected component, because the
 lifts form a `π₁`-stable set; Lan, Corollary 1.3.6.7); `PrincipalLevel.ker_polarization` (at each
 geometric point, liftability identifies `ker λ` with `(L^#/L) ⊗ Ẑ^□`; Lan, Remark 1.3.6.2, p. 134; at
 `n = 1` this is fibrewise and gives no global trivialization of `ker λ`); `PrincipalLevel.pullback`;
 `PrincipalLevel.reduce` (to level `m | n`); `PrincipalLevel.act` (the completed group `G(Ẑ^□)` acts
 through its reduction; a finite similitude acts only with a completed lift); and
-`PrincipalLevel.multiplier_data`. *Needs:* M1.2, M1.4; AbelianSchemesAndArithmeticModuli A3 (`A[n]`
-finite étale for invertible `n`); Tau Ceti `RootsOfUnityGroup.groupScheme`.
+`PrincipalLevel.multiplier_data`. *Needs:* M1.2, M1.4; AbelianSchemesAndArithmeticModuli §§A3.2 and A3.7 (`A[n]`
+finite étale for invertible `n`, the polarized Weil pairing); Tau Ceti `RootsOfUnityGroup.groupScheme`.
 
 **Checks.**
 
@@ -1582,7 +1613,7 @@ Mathlib `CategoryTheory.Functor.IsFibered`, `AlgebraicGeometry.Scheme`.
 
 - `moduliProblem_siegel_g1`: for the Siegel datum, `g = 1`, `n ≥ 3`, `M_n(S)` is equivalent to the
   groupoid of elliptic curves over `S` with a basis `(P, Q)` of `E[n]` and `ν_n` with
-  `e_n(P, Q) = ν_n(ζ)` (ModularCurves §3C, §5B).
+  `e_n(P,Q)=ν_n(1)` (ModularCurves §3C, §5B).
 - `moduliProblem_isoClasses_not_sheaf`: for `g = 1` and `H = GL₂(Ẑ^□)`, let `E/ℚ` have
   `j ≠ 0, 1728` and let `d ∈ ℚ^× ∖ ℚ^{×2}`. Then `E` and its quadratic twist `E^d`
   become isomorphic over `ℚ(√d)` (Tau Ceti
@@ -1631,7 +1662,7 @@ objects are `(A, λ, i, η̄)` with `A` an abelian scheme, `λ` a positive quasi
 in the sheafified rational Hom up to locally constant `ℚ_{>0}^×`,
 `i : B → RelativeLocalizedHom ℚ A A` with the Rosati condition, `Lie_{A/S}` satisfying the determinant condition,
 and `η̄` a `π₁`-invariant `K`-orbit of `B ⊗ 𝔸_f`-linear isomorphisms `η : V ⊗ 𝔸_f ≅ V_f(A)` sending
-`⟨·,·⟩` to an `𝔸_f^×`-multiple of the `λ`-Weil pairing; morphisms are quasi-isogenies preserving these
+`−⟨·,·⟩` to an `𝔸_f^×`-multiple of the `λ`-Weil pairing; morphisms are quasi-isogenies preserving these
 data. Full level is allowed at every prime only in characteristic zero. Over `ℂ` its points are Milne's
 quadruples (*Introduction to Shimura varieties*, Theorem 8.17, p. 88) without his condition `(∗∗)`,
 which selects the component attached to `V` itself (M3.4); Kottwitz, §8, p. 398, describes the complex
@@ -1999,7 +2030,7 @@ over a discrete valuation ring homomorphisms extend by the Néron property
 (NeronModelsAndSemistableAbelianVarieties R11.1) and the polarization extends the inverse, giving the
 valuative criterion; proper and quasi-finite is finite. *Needs:* M1.7, M2.1;
 AlgebraicModuliForArithmeticGeometry Layer 2; NeronModelsAndSemistableAbelianVarieties R11.1;
-AbelianSchemesAndArithmeticModuli A2.
+AbelianSchemesAndArithmeticModuli §§A2.5 and A2.6 (polarizations, the graph bundle and its Hilbert polynomial).
 
 **Checks.**
 
@@ -2039,7 +2070,7 @@ maps (AlgebraicModuliForArithmeticGeometry §8.3, `FramedDeformation`, `familyVe
 For a larger geometric residue field, first make the specified coefficient base change and choose
 a `k`-rational lift on the base-changed chart; its completion is not identified with the original stalk.
 *Needs:* M1.7, M2.1; AbelianSchemesAndArithmeticModuli A4.7; AlgebraicModuliForArithmeticGeometry
-Layer 8; SchemeAndStackFoundations Layer 4; TauCetiRoadmap.ModularCurves §7D.
+Layer 8; SchemeAndStackFoundations §§4.2, 4.4 and 4.6 (`ArtinLocalAlg`, Schlessinger's theorem, deformations of smooth schemes and line bundles); TauCetiRoadmap.ModularCurves §7D.
 
 **Checks.**
 
@@ -2145,7 +2176,7 @@ pp. 1018–1023, assembles the criterion; §2.3.3, pp. 265–268, verifies it fo
 problems. Quasi-compactness follows from the bounded polarized Hilbert presentation together with
 the finitely presented order and level conditions (as in §2.3.3); smoothness from M2.6; trivial inertia
 at neat level from M2.3. For arbitrary `H` the Deligne–Mumford conclusion is M6.2. *Needs:* M1.10,
-M1.11, M1.12, M2.3, M2.4, M2.5, M2.6, M2.7; AlgebraicModuliForArithmeticGeometry Layer 7;
+M1.11, M1.12, M2.3, M2.4, M2.5, M2.6, M2.7; AlgebraicModuliForArithmeticGeometry §7.1 (`artin_stack_criterion`, `artin_space_criterion`);
 SchemeAndStackFoundations §0.21 and §§1.4, 1.19 (`AlgebraicSpace`, `IsAlgebraicStack`); Mathlib `Smooth`,
 `IsSeparated`.
 
@@ -2175,7 +2206,7 @@ lives on the stack. The API is `PELModuli.classify_pullback` and `PELModuli.clas
 `PELModuli.universal_lie` (its Lie algebra satisfies the determinant condition);
 `PELModuli.universal_hecke` (Hecke translates pull universal objects back to prime-to-`□` isogenous
 ones); and `PELModuli.universal_siegel` (for the principal genus-one datum and level `n ≥ 3`, the
-universal elliptic curve of ModularCurves §5B). *Needs:* M1.12, M2.8; SchemeAndStackFoundations Layer 1.
+universal elliptic curve of ModularCurves §5B). *Needs:* M1.12, M2.8; SchemeAndStackFoundations §§1.3 and 1.23 (étale atlases, `FineModuliSpace`).
 
 **Checks.**
 
@@ -2210,7 +2241,7 @@ dimension `rank KS_{(A,λ,i)}`, the dimension of the quotient of `V₀^∨ ⊗ (
 with CM type `Φ`, and `[F : ℚ]` for the Hilbert datum. The symmetry and `O`-relations come from lifting
 `λ` and `i(b)` to the first infinitesimal neighbourhood of the diagonal (Lan, Proposition 2.1.3.2 and
 the proof of 2.3.4.2); the ranks from `V₀ = ⊕ W_τ^{p_τ}`. *Needs:* M0.13, M2.6, M2.8;
-SchemeAndStackFoundations Layers 2–3 (cohomology, relative differentials); AbelianSchemesAndArithmeticModuli
+SchemeAndStackFoundations §2.6 (quasi-coherent cohomology), SchemeAndStackFoundations Layer 3 (relative differentials); AbelianSchemesAndArithmeticModuli
 A4.3; Stacks Tag 02GU.
 
 **Checks.**
@@ -2366,7 +2397,7 @@ summands keep the constant 3n-displays (Wedhorn (3.2.5)–(3.2.9), pp. 595–598
 This is a construction of particular liftings, rather than a classification over every
 nilpotent thickening. M2.16 uses these explicit one-parameter liftings; Serre–Tate
 (AbelianSchemesAndArithmeticModuli A4.9) transfers them to abelian schemes. *Needs:*
-M2.6; AbelianSchemesAndArithmeticModuli A4.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.
+M2.6; AbelianSchemesAndArithmeticModuli A4.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.2, R07.2.10, R07.2.11, R07.2.12 and R07.2.20 (étale–multiplicative splitting, Dieudonné classification, Lie algebra and height, standard modules, covariant module).
 
 **Checks.**
 
@@ -2639,7 +2670,7 @@ full group. No rational group obtained by deleting arbitrary compact real
 factors is assumed. This adapter supplies the missing interface between
 the general PEL quotient and ShimuraVarieties Layers 0–3.
 When `G` is connected and SV3 holds, the result is `Sh_K(G,X)`.
-*Needs:* M0.8, M0.12, M2.2; ShimuraVarieties Layers 0–3; the reduction-theory
+*Needs:* M0.8, M0.12, M2.2; ShimuraVarieties Layers 0–2, ShimuraVarieties §3.2 (Borel algebraicity); the reduction-theory
 and group-quotient suppliers named in Scope.
 
 **Checks.**
@@ -2753,7 +2784,7 @@ applied to the marked Hodge variations, with `λ`, `i` and level), and `uniformi
 `Sh_K(G^{(i)}, X)` when SV3 holds and `G` is connected (Kottwitz, §8, p. 400; Milne, Proposition 6.3,
 p. 70, for the Siegel case; Tsimerman, *The André–Oort conjecture for `A_g`*, §6.1, p. 387). *Needs:* M1.10, M2.8, M2.9,
 M2.10, M3.3, M3.4; AbelianSchemesAndArithmeticModuli A5.6; ComplexComparisonPartII §§C−1.1–C−1.3;
-ShimuraVarieties Layers 0–1; SchemeAndStackFoundations Layer 1; Mathlib `UpperHalfPlane`.
+ShimuraVarieties Layers 0–1; SchemeAndStackFoundations §§1.3 and 1.6 (étale atlases and presentations); Mathlib `UpperHalfPlane`.
 
 **Checks.**
 
@@ -2761,13 +2792,7 @@ ShimuraVarieties Layers 0–1; SchemeAndStackFoundations Layer 1; Mathlib `Upper
   the element `k = ((1,0),(3/2,1))` lies in `K` but does not preserve `L`.
   Representatives `1,k` of the same coset give distinct lattices with the raw
   formula. Choosing `L_K = aℤ²` makes the formula invariant.
-- `uniformization_g1`: for `g = 1`, `⊔_{(ℤ/n)^×} Γ(n)\ℍ → Y(n)(ℂ)^an`,
-  `(a,τ) ↦ (ℂ/(ℤ + ℤτ), (1/n, aτ/n))`, with
-  `ζ_n = exp(2πi/n)`, has polarized PEL pairing `e_n^pol = ζ_n^a` and ModularCurves
-  equation pairing `e_n^MC = ζ_n^(−a)` (AbelianSchemesAndArithmeticModuli A3.5–A3.7;
-  ModularCurvesPartII §1.5). The basis `(1/n,τ/n)` has PEL label `a = 1` and lies in
-  `Y(n,ζ_n⁻¹)`. At `n = 3`, `a = 2`, `τ = i`, the equation pairing is
-  `ζ₃^(−2) = ζ₃`, distinct from the PEL pairing `ζ₃²`.
+
 - `periodMap_constant`: a constant polarized PEL family with constant level on a connected analytic
   open has constant `per`; its Hodge filtration is constant in a flat marking.
 - `periodMap_marking`: replacing a marking by `γ` changes both the filtration and the level coset
@@ -2781,7 +2806,7 @@ ShimuraVarieties Layers 0–1; SchemeAndStackFoundations Layer 1; Mathlib `Upper
   period-domain family with action, polarization and level.
 - `uniformization_negative_component`: replacing `J` by `−J` makes `ψ(x, Jx)` negative for all
   `x ≠ 0`; negating `ψ` restores positivity, which is why `ε(h′)` is chosen componentwise.
-- In genus one with `ψ(e,f) = 1`, `Je = f` and `ε = q_g = 1`, the Riemann input
+- In the genus-one Siegel coordinates with `ψ(e,f)=−1`, `Je=−f` and `ε=q_g=1`, the Riemann input
   `E = −ψ` has `E(Je,e) = 1`; the positive-sign choice has `ψ(Je,e) = −1`.
 - For a rank-one imaginary-quadratic CM torus, `G(ℝ) = ℂ^×` has multiplier
   `c(z) = z z̄ = |z|² > 0`. Its conjugacy orbit `X` is a point and `ε` is constantly `+1`;
@@ -2996,7 +3021,7 @@ Hodge-type model (ShimuraVarieties §4.12 `CanonicalModel.unique_iso` and Layer 
 M4.2 additionally transports the polarized levelled families in its simple type-A odd-rank scope;
 the semisimple argument uses the individual reciprocity calculations. The union is compatible with
 level maps and Hecke translations. *Needs:* M0.17, M3.6, M4.1;
-ShimuraVarieties Layer 4, especially §§4.8, 4.10 and 4.12, and §§6.1–6.2.
+ShimuraVarieties §§4.4, 4.8 and 4.10–4.12 (the canonical-model condition, Hecke density, disjoint special reflex fields, Hecke translation over the reflex field, uniqueness), ShimuraVarieties §§6.1–6.2.
 
 **Checks.**
 
@@ -3102,7 +3127,7 @@ and hence on the normalized model (Stacks, Tag 035L, whose finite-component hypo
 because the generic cover is noetherian). Flatness: every irreducible component
 dominates `Spec O_{F₀,v}` because the structure sheaf injects into the pushforward from the generic
 fibre, so the local rings are torsion free over the discrete valuation ring, hence flat (Stacks, Tag
-0539). *Needs:* M4.5; SchemeAndStackFoundations Layer 0; Mathlib `Flat`, `IsFinite`;
+0539). *Needs:* M4.5; SchemeAndStackFoundations §§0.8, 0.20, 0.21 and 0.30 (flatness over Dedekind bases, Nagata normalization, `IsExcellentScheme`, normal schemes); Mathlib `Flat`, `IsFinite`;
 ModularCurvesPartII §11.5 for the genus-one special-fibre Check.
 
 **Checks.**
@@ -3235,12 +3260,28 @@ tested on explicit lattices and where the comparison with the modular curves is 
 
 Define `siegelIntegralDatum g D`: for `g ≥ 0` and positive integers `d₁ | d₂ | ⋯ | d_g`, the datum
 `(ℤ, id, L_D, ⟨·,·⟩_D, h)` with `L_D = ℤ^{2g}` on the basis `e₁, …, e_g, f₁, …, f_g`,
-`⟨e_i, f_j⟩_D = d_i δ_{ij}` (in `ℤ(1)` after the choice of `√−1`), `⟨e_i, e_j⟩ = ⟨f_i, f_j⟩ = 0`, and
-`h(√−1) = J_D` with `J_D = Matrix.J (Fin g) ℝ`, `J_D e_i = f_i`, `J_D f_i = −e_i`, so that
+`⟨e_i,f_j⟩_D=−d_i δ_{ij}` (in `ℤ(1)` after the choice of `√−1`), `⟨e_i, e_j⟩ = ⟨f_i, f_j⟩ = 0`, and
+`h(√−1)=J_D` with `J_D=−Matrix.J (Fin g) ℝ`, `J_D e_i=−f_i`, `J_D f_i=e_i`, so that
 `⟨x, J_D y⟩ = Σ_i d_i (x_{e_i}y_{e_i} + x_{f_i}y_{f_i})` is positive definite for arbitrary positive
-weights. The integral Gram matrix is formed from blocks `0`, `diag(D)`, `−diag(D)`, `0`;
-its principal form is `−Matrix.J`, and its determinant is `(∏ d_i)²`.
+weights. The integral Gram matrix is formed from blocks `0`, `−diag(D)`, `diag(D)`, `0`;
+its principal form is `Matrix.J`, and its determinant is `(∏ d_i)²`.
 Replacing `J` by `−J` makes the associated real form negative definite in positive genus.
+In M1.7, M1.13 and M3.5, matrices acting on L are tautological elements
+of GL(L) in the basis (e,f); a matrix a there gives the lattice aL.
+For genus-one comparisons with ShimuraVarieties’ GL₂ labels, fix the
+realization of the principal Siegel datum’s similitude group by the representation `ρ(g)=ν(g)g⁻ᵗ` on the displayed lattice.
+It preserves the similitude character and is a group isomorphism onto that
+symplectic similitude group; verify its Hodge map at the reference complex structure.
+This is the polarized dual realization, chosen at datum construction. In genus one
+it is `ρ(g)=det(g)g⁻ᵗ`, `h_i(a+bi)=[[a,b],[-b,a]]`, and the period map is
+`ℓ_τ(x,y)=xτ+y`. A level isomorphism is precomposed with `ρ(g)`, so its column
+of images transforms as `ρ(g)ᵗF=ν(g)g⁻¹F`; in genus one this is `adj(g)F`.
+Classical left γ acts by γ on the column frame and by γτ on the period.
+Prove these identities at the datum and level definitions. Abstract group translation and the
+level-precomposition law of M1.4 remain the general conventions.
+For nonprincipal type D retain its actual lattice similitude group and its
+rational comparison; a nonintegral rational coordinate change is not asserted
+to preserve that lattice.
 Genus zero is allowed integrally. `siegelRationalDatum` is its rationalization for `g > 0`. The API is
 `siegelDatum_coordinate` (for `g > 0` the coordinate Hopf algebra of the rationalized datum is that of
 `GSp_{2g}`, independent of `D`); `siegelDatum_reflex` (`ℚ`); `siegelDatum_badPrimes` (at level `n`
@@ -3304,37 +3345,86 @@ SchemeAndStackFoundations §1.23.
 
 ### M5.3 Genus one: comparison with the modular curves
 
-Prove `genusOneComparison`: for `g = 1`, `D = (1)` and `n ≥ 3` there is an isomorphism over `ℤ[1/n]`
-between `A_{1,1,n} = M_{U(n)}` and ModularCurves' full level scheme `Y_full(n)` (§5B), sending
-`(A, λ, α_n, ν_n)` to the elliptic curve `A` with its basis `(P, Q) = (α_n(e₁), α_n(f₁))`.
-Write `e_n^pol` for M1.4's polarized pairing and `e_n^MC` for ModularCurves' equation pairing.
-With `⟨e₁, f₁⟩` the chosen generator of `ℤ(1)`, the normalization is
-`e_n^pol(P, Q) = ν_n(1)` and `e_n^MC(P, Q) = ν_n(1)⁻¹`.
-Indeed the positive elliptic self-duality `ι_E(y) = O([−y] − [0])` is
-`λ_E^MC ∘ [−1]`, where `λ_E^MC(y) = O([y] − [0])`; AbelianSchemesAndArithmeticModuli
-A3.5–A3.7's inversion adapter gives `e_n^MC = (e_n^pol)⁻¹`.
-Over `ℤ[1/n, ζ_n]` the fibre `ν_n(1) = ζ` is therefore `Y(n, ζ⁻¹)` (§5B).
-One-dimensional abelian schemes are elliptic curves
-(AbelianSchemesAndArithmeticModuli A1), each with a unique principal polarization, so `λ` is determined;
-liftability is automatic for the self-dual `L`; the level structures match ModularCurves' `[Γ(n)]`
-(§3C) with the Cartier–Nishi/equation comparison (§2E) and this inversion adapter; universal
-objects correspond by their universal properties, and the `GL₂(ℤ/n)`-actions agree after the transpose
-convention between row and column vectors (ShimuraVarieties §§8.11–8.13 pin it). A basis change
-`u ∈ GL₂(ℤ/n)` raises both pairings to `det u`, so the component dictionary `ζ ↦ ζ⁻¹`
-commutes with this action (Lan, Definition 1.3.6.1,
-p. 133; Milne, Theorem 6.11, p. 74, and the remark on full level `N`, p. 75). *Needs:* M1.5, M5.2;
-AbelianSchemesAndArithmeticModuli A1, A3.5–A3.7; TauCetiRoadmap.ModularCurves §2E, §3C, §5B;
-ModularCurvesPartII §1.5 (Conrad, *Modular curves*, Example 7.15 and Proposition 7.16, p. 17).
+Prove `genusOneComparison`: for `g=1`, `D=(1)` and `n≥3`, construct the
+`ℤ[1/n]`-isomorphism from `A_{1,1,n}=M_{U(n)}` of M1.7 for M5.1's datum to ModularCurves' `Y_full(n)`
+sending `(A,λ,α_n,ν_n)` to A with column frame
+`F=(P,Q)ᵗ=(α_n(e₁),α_n(f₁))ᵗ`. Its pairing is the existing elliptic Weil
+pairing through the canonical positive principal polarization:
+
+```text
+e_n^λ(P,Q)=e_n^E(P,Q)=ν_n(1).
+```
+
+Here `−⟨e₁,f₁⟩=1` in M1.4's reference pairing. Thus the fibre `ν_n(1)=ζ`
+is `Y(n,ζ)` over the cyclotomic base, with the identical root and no inversion.
+Use AbelianSchemesAndArithmeticModuli A3.5–A3.7's literal elliptic compatibility;
+retain the positive λ and the equation pairing.
+One-dimensional abelian schemes are elliptic curves, with their unique principal
+polarization, so λ is determined; liftability is automatic for the self-dual L.
+Universal elliptic curves, differentials and arbitrary base changes agree.
+
+With the genus-one realization fixed in M5.1, require the exact actions
+`F·g=adj(g)F=(dP−bQ,−cP+aQ)ᵗ` and classical left `γF`.
+The standard complex frame is `(τ/n,1/n)ᵗ` on `E_τ`, with pairing ζ_n.
+For every determinant component r it is `(τ/n,r/n)ᵗ`; the component action is
+ModularCurvesPartII §4.5's `D_r g D_(r det g)⁻¹` formula.
+Prove the comparison equivariant for these actions and their determinant
+multipliers.
+
+For n≥4 the point quotient retains Q and has right stabilizer
+`K₁^{pt}(n)={a=1,c=0}`; the multiplicative quotient inverts
+`⟨Q⟩→μ_n`, `R↦e_n^E(P,R)`, and has right stabilizer
+`K₁(n)={c=0,d=1}`. Its marking satisfies `α(e_n^E(P,Q))=Q`.
+Identify these quotients with ModularCurves' `Y₁(n)` and `Y_μ(n)`.
+The cyclic quotient retains `⟨Q⟩`. All preserve E_τ, τ and its differential.
+At infinity the full Tate frame is `(q^(1/n),ζ_n)ᵗ`; the multiplicative quotient
+is the canonical μ_n inclusion, with `dt/t=2πi dz` and the identical q-expansion
+of ModularForms §§8.0 and 10D. These are the same-family forgetful comparisons.
+
+This is the PEL-to-elliptic comparison from M1.7's integral M_(U(n))
+for M5.1's datum. M5.2 compares its ℚ-base change with ShimuraVarieties §5.0;
+the construction here uses M2.8–M2.9, M5.1 and the named elliptic suppliers.
+
+*Needs:* M1.5, M1.7, M2.8–M2.9, M5.1; AbelianSchemesAndArithmeticModuli A1, A3.5–A3.7,
+A4.1 and A5; ModularCurves §§2.4–2.5, 5.1–5.2 and 6.2;
+ModularCurvesPartII §§1.5, 3.13–3.14, 4.5; ModularForms §§8.0 and 10D.
 
 **Checks.**
 
-- `genusOne_complex`: over `ℂ`, `τ ∈ ℍ` maps to `(ℂ/(ℤ + ℤτ), 1/n, τ/n)` with
-  `e_n^pol = ζ_n` and `e_n^MC = ζ_n⁻¹`. For `n = 3`, `τ = i`, `P = 1/3`, `Q = i/3`,
-  `e_3^MC(P, Q) = ζ₃⁻¹ ≠ ζ₃`, so this PEL fibre maps to `Y(3, ζ₃⁻¹)`.
-- `genusOne_sign`: replacing `(P, Q)` by `(Q, P)` inverts both pairings and replaces
-  `ν_n` by `ν_n⁻¹`; the original fibre `ν_n(1) = ζ` maps to `Y(n, ζ⁻¹)` and the swapped
-  fibre maps to `Y(n, ζ)`.
-- `genusOne_universal`: the universal object of M2.9 is the universal elliptic curve over `Y(n)`.
+- At n=3, τ=i, `P=i/3`, `Q=1/3`, both the PEL pairing and the implemented
+  elliptic pairing are ζ₃, and `ν_3(1)=ζ₃`; the fibre is `Y(3,ζ₃)`.
+- Exchanging P and Q inverts the pairing and changes the frame and multiplier.
+- Right `diag(a,1)` gives `(P,aQ)ᵗ`, raises the pairing and multiplier by a,
+  and leaves the multiplicative marking fixed.
+- `genusOne_universal`: universal objects and differential lines agree; the
+  multiplicative Tate expansion is over the original coefficient field.
+
+*Sources:* Lan, Definition 1.3.6.1 (principal levels, with the pairing dictionary
+of M1.4); Milne, Introduction to Shimura varieties,
+Proposition 6.3, pp.70–71 (Siegel moduli and right precomposition);
+Conrad, Polarizations, Remark 2.4 and Example 2.5, p.7 (elliptic positive polarization).
+
+### M5.3a Compatibility of the two genus-one comparisons
+
+Prove equality of the two maps A_(1,1,n)⊗ℚ→Y_full(n)_ℚ:
+M5.3 after ℚ-base change, and M5.2 followed by ShimuraVarieties §5.0’s
+genus-one Siegel-chart comparison. Match the reference pairing, full column
+frame and multiplier.
+
+**Checks.**
+
+- `genusOne_components`: for `g=1`, write `D_r=diag(r,1)` and use the
+  column frame `F_τ=(τ/n,1/n)ᵗ`. The component r is `F_τ·D_r=(τ/n,r/n)ᵗ`,
+  of Weil pairing `ζ_n^r`; its multiplier satisfies `ν_n(1)=ζ_n^r`.
+  Both values are the same element, with `ζ_n=exp(2πi/n)`.
+  The standard component r=1 maps directly to `Y(n,ζ_n)`, with the same τ and
+  differential. Classical left γ has period γτ; adelic right γ has period γ⁻¹τ
+  because the right frame action is adjugation, by the level law above.
+  At n=3, τ=i, require `e_3^λ(i/3,1/3)=e_3^E(i/3,1/3)=ζ₃`.
+
+- On F_τ=(τ/n,1/n)ᵗ, both maps retain that frame and the same primitive-root multiplier.
+
+*Needs:* M5.2, M5.3; ShimuraVarieties §5.0.
 
 ### M5.4 The principal Hilbert datum
 
@@ -3379,7 +3469,10 @@ the displayed trace and complex-structure formulas; positivity is Lan's Conditio
 
 - For `F = ℚ`, `hilbertPairing (1,0) (0,1) = 1`, while reversing the
   arguments gives `−1`; this fixes the alternating sign.
-- `hilbert_rat`: for `F = ℚ` the datum is the principal genus-one Siegel datum.
+- `hilbert_rat`: for `F=ℚ`, the existing `hilbertConventionMap` identifies its
+  displayed positive pair `(J,ψ)` with M5.1's principal Siegel pair `(-J,-ψ)`.
+  Their full Shimura data and multipliers agree under that specified datum isomorphism;
+  the modular forgetful maps use the specified column frame directly.
 - `hilbert_realQuadratic`: for `F = ℚ(√5)`, `𝔡 = (√5)`, the lattice `O_F ⊕ (1/√5)O_F` is self-dual, the
   good primes at level `n` are those not dividing `5n`, and the moduli space has relative dimension `2`
   with reflex field `ℚ`.
@@ -3411,14 +3504,14 @@ nondegeneracy and a nonzero anti-invariant `δ`, and supplies the alternating no
 rational bilinear form with the order action star-adjoint. The API is
 `unitaryDatum_group` (`GU(V)`, Case A); `unitaryDatum_signature` (`(r_τ, s_τ)` at `τ ∈ Φ`, `(s_τ, r_τ)` at
 `τ̄`); `unitaryDatum_reflex_general` (the reflex field is `F_Ψ` for `Ψ = Σ_{τ ∈ Φ}(r_τ τ + s_τ τ̄)`,
-M0.25); `unitaryDatum_reflex` (for imaginary quadratic `K` with embedding `τ`, signature `(r, s)` has
+M0.28); `unitaryDatum_reflex` (for imaginary quadratic `K` with embedding `τ`, signature `(r, s)` has
 reflex field `ℚ` if `r = s` and `τ(K)` otherwise); `unitaryDatum_relDim` (`Σ_{τ ∈ Φ} r_τ s_τ`, M2.10);
 `unitaryDatum_badPrimes` (at full level `m`, bad primes divide `m · Disc(O_K) · [L^# : L]`; `2` may be good);
 `unitaryDatum_ker1` (`ker¹(ℚ, GU(V)) = 1` for `n` even and `≅ ker¹(ℚ, Z)` for `n` odd, M3.2); and
 `unitaryDatum_shimura` (under connectedness and SV3, the pure datum of M0.12 with group `GU(V)`; a definite
 rank-one datum has trivial adjoint group, while a wholly definite datum of rank at least two fails SV3)
 (Bijakowski, §5.1, pp. 33–34; Liu–Tian–Xiao–Zhang–Zhu, Definition 3.3.1, p. 147). *Needs:*
-M0.5, M0.10, M0.13, M0.22, M0.23, M0.25, M2.10, M3.2; Mathlib `NumberField.IsCMField`.
+M0.5, M0.10, M0.13, M0.22, M0.23, M0.25, M0.28, M2.10, M3.2; Mathlib `NumberField.IsCMField`.
 
 **Checks.**
 
@@ -3485,7 +3578,10 @@ M5.1, M5.2, M5.5; Tau Ceti `Matrix.exists_smith_normal_form_of_det_ne_zero`.
 
 ### Dependencies
 
-M0–M4; ShimuraVarieties §P.4; AbelianSchemesAndArithmeticModuli A1; TauCetiRoadmap.ModularCurves §2E, §3C, §5B;
+M0–M4; ShimuraVarieties §§P.4 and 5.0 (the latter for M5.2);
+AbelianSchemesAndArithmeticModuli A1, A3.5–A3.7, A4.1 and A5;
+ModularCurves §§2.4–2.5, 3.2, 4.2, 5.1–5.2 and 6.2;
+ModularCurvesPartII §§1.5, 3.13–3.14 and 4.5; ModularForms §§8.0 and 10D;
 Tau Ceti `Matrix.exists_smith_normal_form_of_det_ne_zero`, `Symplectic.groupScheme`; Mathlib `Matrix.J`,
 `FractionalIdeal.dual`, `NumberField.IsCMField`.
 
@@ -3591,7 +3687,7 @@ torsor, and §4.11, pp. 23–24, the principal case of this presentation (Kottwi
 Lipnowski–Tsimerman, *How large is `A_g(F_q)`?*, §4.1 and Remark 4.2, p. 17, for polarizations over
 finite fields coming from line bundles). The descent uses AlgebraicModuliForArithmeticGeometry Layer 3.
 *Needs:* M1.12, M2.4; AbelianSchemesAndArithmeticModuli A2.4, A2.6, A2.8; AlgebraicModuliForArithmeticGeometry
-Layers 2, 3, 4, 7; SchemeAndStackFoundations Layers 1 and 4.
+Layers 2, 3 and 4, AlgebraicModuliForArithmeticGeometry §7.3 (`rigidification_gm_torsor`); SchemeAndStackFoundations §§1.19, 1.20, 1.21 and 4.14 (Deligne–Mumford stacks, separated and finite-type stacks, quotient stacks, `hilbert_quot_schemes`).
 
 **Checks.**
 
@@ -3618,7 +3714,7 @@ moduli point `x_A ∈ A_g(K)` (Tsimerman, §1, footnote 1, p. 380). Invariants o
 with flat base change. In general apply `keel_mori` directly to the finite
 inertia stack of M2.8 and M2.4; existence of a neat prime-to-`□` cover is
 not needed. For the all-prime Siegel problem use the compatible presentations
-after localizing at `3` and `4` from M6.3. *Needs:* M6.2, M6.3, M6.4; SchemeAndStackFoundations Layer 1;
+after localizing at `3` and `4` from M6.3. *Needs:* M6.2, M6.3, M6.4; SchemeAndStackFoundations §1.23 (`keel_mori`, `IsCoarseModuliSpace`);
 AlgebraicModuliForArithmeticGeometry Layer 5; TauCetiRoadmap.ModularCurves §9E.
 
 **Checks.**
@@ -3687,7 +3783,7 @@ lifts to an object over `k` iff `𝒢_x` is neutral. If objects have no automorp
 point is not by itself a polarized abelian variety over `K`; consumers use objects, or a rigidifying
 level with its field extension (M6.10) (Tsimerman, proof of Lemma 4.1, p. 384; Lipnowski–Tsimerman,
 Definition 4.3, p. 17). *Needs:* M0.9, M1.12, M2.4, M6.2, M6.5; AlgebraicModuliForArithmeticGeometry
-Layer 4; Mathlib `CategoryTheory.PresheafOfGroups.H1`, `WeierstrassCurve.ofJ`, `WeierstrassCurve.ofJ_j`;
+§§4.1–4.3 (gerbes, bands, neutralizations); Mathlib `CategoryTheory.PresheafOfGroups.H1`, `WeierstrassCurve.ofJ`, `WeierstrassCurve.ofJ_j`;
 Tau Ceti `WeierstrassCurve.j_quadraticTwist`, `WeierstrassCurve.not_exists_smul_quadraticTwist_eq`.
 
 **Checks.**
@@ -3819,7 +3915,7 @@ AbelianSchemesAndArithmeticModuli A6.18.
 
 ### M6.12 Explicit nonempty examples
 
-Prove `nonemptyExamples`. (a) For `L_{(1,d)} = ℤ⁴` with `⟨e₁, f₁⟩ = 1`, `⟨e₂, f₂⟩ = d` (an integral datum
+Prove `nonemptyExamples`. (a) For `L_{(1,d)} = ℤ⁴` with `⟨e₁, f₁⟩ = −1`, `⟨e₂, f₂⟩ = −d` (an integral datum
 with `O = ℤ`, M0.5), elliptic curves `E₁, E₂` over `ℚ` and `d ≥ 1`, `(E₁ × E₂, λ_{E₁} × dλ_{E₂})` is a
 polarized abelian surface of type `(1, d)` over `ℚ`, an object of `𝔄_{2,d}` over `ℚ` (not only a coarse
 point); for `n ≥ 3` prime to `d`, after the finite extension `ℚ(E₁[n], E₂[n], ζ_n)` it gives a point of `A_{2,(1,d),n}`. (b) For an
@@ -3858,7 +3954,7 @@ TauCetiRoadmap.ModularCurves §9E; Tau Ceti `WeierstrassCurve.j_quadraticTwist`,
 
 ## Worked examples
 
-- **The modular curves.** The genus-one Siegel datum `(ℤ, id, ℤ², −J, J)` has `G = GL₂`, reflex field
+- **The modular curves.** The genus-one Siegel datum `(ℤ, id, ℤ², J, −J)` has `G = GL₂`, reflex field
   `ℚ`, signature `(1, 1)` and determinant condition `rank Lie = 1`. For `n ≥ 3`, `M_n = A_{1,1,n}` is the
   smooth affine curve `Y_full(n)` over `ℤ[1/n]` (M5.3), its complex points are `φ(n)` copies of
   `Γ(n)\ℍ` (M3.9), its Kodaira–Spencer isomorphism is `ω^{⊗2} ≅ Ω¹` (M2.10), its generic fibre is the
@@ -3990,7 +4086,7 @@ explicit nonempty examples.
   Finite unramified extensions of `ℚ_p` with their integer rings, residue fields and Frobenius; the
   completions of a number field at its places.
 - *TauCetiRoadmap.ModularCurves.* §0E (effective affine descent), §2E (Cartier–Nishi duality and the Weil pairing `e_N` of an
-  elliptic curve), §3C (the four level structures, in particular `[Γ(N)]`), §5B (the full level
+  elliptic curve), §§5.1a and 6.2 (multiplicative moduli and finite quotients), §3C (the four level structures, in particular `[Γ(N)]`), §5B (the full level
   scheme `Y_full(N)` over `ℤ[1/N]` and its fibre `Y(N, ζ)` over `ℤ[1/N, ζ_N]`), §7D (universal
   deformations of elliptic curves over `W(k)[[T]]`), §9E (the coarse `j`-line).
 - *TauCetiRoadmap.ProfiniteArithmetic, Layer 0*, and *RestrictedProducts.* The ring `Ẑ` with its
@@ -4020,7 +4116,8 @@ of `GL(L) × G_m` and these theories are applied to it.
   A2 (the dual abelian scheme and Poincaré bundle, polarizations `Polarization` and their local
   representatives by ample line bundles `A2.6`, ample cohomology and degree `A2.4`, projective
   presentations with very ampleness of `L^n` for `n ≥ 3` in every characteristic `A2.8`); A3
-  (isogenies, `[n]`, torsion, Weil pairings `polarizedWeilPairing` on `A[n]`, full level structures,
+  (isogenies, `[n]`, torsion, Weil pairings `polarizedWeilPairing` on `A[n]`, whose
+  canonical elliptic specialization is exactly the existing equation pairing, full level structures,
   the Rosati involution over a field `A3.9`); A4 (the integral Tate module with
   `AbelianTate.dualPairing`, the universal vector extension, `H¹_dR` with its Hodge filtration
   `A4.3`, Barsotti–Tate groups, `grothendieckMessing` with polarizations and endomorphisms `A4.7`,
@@ -4040,7 +4137,7 @@ of `GL(L) × G_m` and these theories are applied to it.
   `rigidification_gm_torsor`, `sectionRigidifiedPicard`);
   Layer 8 (framed deformation functors `FramedDeformation` and versality
   `familyVersalAt_completion_iff`).
-- *SchemeAndStackFoundations.* §§1.1–1.2 (fpqc/fppf descent), §§1.4–1.11 (algebraic
+- *SchemeAndStackFoundations.* §§1.1–1.2 and 1.14a (fpqc/fppf descent), §§1.4–1.11 (algebraic
   spaces and their étale presentations), §1.18 (`StackInGroupoids`, `Stack.stackification`,
   two-fibre products), §1.19 (`IsAlgebraicStack`, `IsDeligneMumford`), §1.21
   (`Stack.quotient`, quotient stacks), §1.23 (`FineModuliSpace`, `IsCoarseModuliSpace`,
@@ -4085,8 +4182,8 @@ of `GL(L) × G_m` and these theories are applied to it.
   charts `TauCeti.Shimura.rational_siegel_moduli` and their complex uniformization
   `TauCeti.Shimura.siegel_moduli_uniformization`; §5.1 supplies rank-one CM types and their
   reflex fields; §§5.10–5.11 supply `main_cm` and `cm_polarization_level`;
-  §§6.1–6.2 supply `hodge_inheritance` and `hodge_canonical`. §§8.11–8.13 fix the
-  determinant, fixed-pairing and row-basis conventions. These contracts use connected
+  §§6.1–6.2 supply `hodge_inheritance` and `hodge_canonical`. M5.1 fixes the
+  matrix realization and frame convention; M5.2 compares it with §5.0. These contracts use connected
   groups and SV3; M3.3 supplies the adapter for general PEL quotients. The integral
   Hilbert datum, its rational trace embedding and the unitary PEL data are constructed
   here in M5.4–M5.5.
@@ -4129,14 +4226,14 @@ statement has; where the roadmap needs a different generality the target says so
 
 The declarations listed under *Built in Tau Ceti and cited*. Two conventions are imported with them:
 `TauCeti.Symplectic.groupScheme ℤ g` is the isometry group of the form with Gram matrix `Matrix.J`
-over `ℤ` after the standard block-basis reindexing, so the principal PEL Siegel form (Gram matrix `−J`) has the same isometry group, and
+over `ℤ` after the standard block-basis reindexing, so the principal PEL Siegel form (Gram matrix `J`) has the same isometry group, and
 `TauCeti.AlmostComplexStructure.hodgeStructure` is the weight-one structure on the real carrier
 with Weil operator `J`. The homological structure on `V` is supplied by
 AbelianSchemesAndArithmeticModuli A5.2 `RiemannForm.homological` with `E = −ψ`, as in M0.11;
 its cohomological dual lives on `V∨`. The real complex structure of an integral datum uses
 `TauCeti.AlmostComplexStructure` directly, including its `square_neg` law; it
 does not introduce another complex-structure carrier. The Siegel complex-structure
-matrix is Mathlib's `Matrix.J (Fin g) ℝ`, with square identity `Matrix.J_squared`.
+matrix is −Matrix.J (Fin g) ℝ; Matrix.J_squared gives its square −1.
 Double duality of the underlying alternating lattice is the supplied
 `LinearMap.BilinForm.dualSubmodule_dualSubmodule_flip`; no separate PEL
 double-duality theorem is required.
@@ -4176,6 +4273,13 @@ named in *Built in other roadmaps and cited*, with these precise readings:
   levels and finite group quotients.
 - ShimuraVarieties Layers 0–3 are stated for Shimura data with `G` connected. The PEL arithmetic quotients
   for disconnected `G` or when SV3 fails reduce to their connected-component statements by M3.3.
+
+### Convention comparison inputs
+
+ModularCurvesPartII §§1.5, 3.13–3.14 and 4.5 supply the analytic pairing,
+marked-family action formulas, open uniformization and level maps for M5.3.
+ModularForms §§8.0 and 10D supply the arithmetic Hodge rational structure
+and its independent elliptic/Tate pairing and differential calibration.
 
 ## References
 

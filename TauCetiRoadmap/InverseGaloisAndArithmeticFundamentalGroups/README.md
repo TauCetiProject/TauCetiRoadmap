@@ -76,7 +76,8 @@ needs IG.1 and IG.3 and builds Hurwitz spaces with their components and point co
 collects realizations. The layers are given in build order;
 within a layer, definitions precede the theorems that use them. In IG.1 the order is tame quotients and tangential fibres, Frobenius, henselian proper
 covers, proper descent, proper smooth specialization, relative-boundary specialization,
-characteristic-zero base-extension invariance, then IG.1.4. In IG.2.4, finite-extension permanence
+characteristic-zero base-extension invariance, then IG.1.4 and the tame specialization surjection
+of IG.1.5. In IG.2.4, finite-extension permanence
 of Hilbertianity precedes the number-field theorem; IG.2.8 consumes that permanence theorem.
 
 ## Conventions
@@ -342,7 +343,7 @@ Noetherian scheme is integral). Finiteness of the image follows from the open-st
 above. [Schröer](https://arxiv.org/pdf/2004.07025v3), Proposition 5.5, PDF p. 15, is the rank-ten
 application.
 *Needs:* Supplied by EtaleCohomologyFoundations §F.0 /
-`VanishingCycles.finiteEtaleGaloisCategory`; SchemeAndStackFoundations Layer 2.
+`VanishingCycles.finiteEtaleGaloisCategory`; SchemeAndStackFoundations §2.1 (*The small étale site*).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 
@@ -383,7 +384,7 @@ everything. Source: [Kedlaya–Liu,
 *Relative `p`-adic Hodge theory: foundations*](https://arxiv.org/pdf/1301.0792v5), Definition 1.4.1
 and Remarks 1.4.2–1.4.4 and 1.4.12, PDF pp. 20–23. *Needs:* Supplied by
 EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`;
-SchemeAndStackFoundations Layers 1 and 2. This differs from the constructible `ℤ_ℓ`-systems of
+SchemeAndStackFoundations §§1.1, 1.18 and 2.1 (gluing, stackification, the small étale site). This differs from the constructible `ℤ_ℓ`-systems of
 Supplied by EtaleCohomologyFoundations §F.4 / `VanishingCycles.normalizedAdicSystems` in
 that `p` is not assumed invertible and the objects are lisse sheaves
 of modules, not complexes.
@@ -472,7 +473,7 @@ representations of `π₁^ét(X, x̄)` on finite free `ℤ_p`-modules, and betwe
 continuous representations on finite-dimensional `ℚ_p`-vector spaces. The representation carrier
 is `ContinuousRep` of EtaleCohomologyFoundations §F.4.0, and the stable lattice of a representation
 with compact image is its `ContinuousRep.exists_stable_lattice_iff`, with integral models
-`GaloisLattice.IntegralModel` on Mathlib's `Submodule.IsLattice`; no second carrier is built here. For `T ∈ ℤ_p-Loc(X)` and `m ≥ 0`, the lattices between `p^m T` and
+`GaloisLattice.IntegralModel` on Mathlib's `Submodule.IsFullLattice`; no second carrier is built here. For `T ∈ ℤ_p-Loc(X)` and `m ≥ 0`, the lattices between `p^m T` and
 `p^{−m} T` are parametrised by a finite étale `X`-scheme `L_m(T)`; an incidence subscheme of
 `L_m(T) ×_X L_m(T)` records inclusion, and finite sums give a canonical join. Using the join,
 effective descent holds for isogeny local systems along a faithfully flat finite étale ring map, and
@@ -635,9 +636,12 @@ normalisation over finite fields, finite étale covers of proper schemes over a 
 proper descent of finite étale covers, invariance under extension
 of an algebraically closed base field in characteristic zero, and the specialization theorems of
 Grothendieck for proper smooth families and for smooth pairs with a relative normal crossings
-boundary. It ends with the notion of an arithmetic representation of
-a geometric fundamental group and with the fundamental groups of homogeneous spaces with finite
-stabilisers, which Layer IG.4 uses.
+boundary. It then gives the notion of an arithmetic representation of
+a geometric fundamental group and the fundamental groups of homogeneous spaces with finite
+stabilisers, which Layer IG.4 uses, and ends with the tame specialization surjection: for a smooth
+pair with a relative normal crossings boundary, the fundamental group of the complement of the
+boundary in the geometric generic fibre maps onto the tame fundamental group of the complement in
+the geometric special fibre.
 
 Conventions particular to this layer. All schemes are locally Noetherian.
 Supplied by EtaleCohomologyFoundations §F.0 / `VanishingCycles.finiteEtaleGaloisCategory`:
@@ -695,7 +699,7 @@ positive characteristic the free presentation on loops around the punctures desc
 prime-to-`p` quotient, not the full tame group. *Needs:* EtaleCohomologyFoundations §F.0.A1 *Decomposition and inertia groups of a cover*; Supplied by EtaleCohomologyFoundations §F.0 /
 `VanishingCycles.finiteEtaleGaloisCategory`; EtaleCohomologyFoundations §F.3a (henselian traits,
 inertia, wild inertia and the tame character with its Kummer, surjectivity and conjugation
-statements); BelyiMaps Layers 12 and 13.
+statements); BelyiMaps §12.9 (*Peripheral inertia, and the orientation of the comparison*), BelyiMaps Layer 13.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 
@@ -742,7 +746,7 @@ Sources: [SGA 1](https://arxiv.org/pdf/math/0206203v2), Exposé XIII, §§2.1–
 moments*](https://par.nsf.gov/servlets/purl/10152050), Definition 3.12 and Theorem 3.13, pp.
 394–398. *Needs:* EtaleCohomologyFoundations §F.0.A1 *Decomposition and inertia groups of a cover*, *Tame and prime-to-`p` fundamental
 quotients*; Supplied by EtaleCohomologyFoundations §F.0 /
-`VanishingCycles.finiteEtaleGaloisCategory`; BelyiMaps Layers 12 and 13.
+`VanishingCycles.finiteEtaleGaloisCategory`; BelyiMaps §12.9 (the Kummer-tower tame character), BelyiMaps Layer 13.
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 
@@ -778,7 +782,7 @@ Mathlib `FiniteField.frobeniusAlgEquivOfAlgebraic`,
 `FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow`; Tau Ceti
 `TauCeti.maximalUnramifiedGaloisGroupEquivZHat` and, for the factor `q` on local tame inertia,
 `TauCeti.IsArithFrobeniusLift.toTameQuotient_mul_tameInertiaHom_mul_inv`; Supplied by EtaleCohomologyFoundations §F.10.1 /
-`VanishingCycles.frobeniusFixedPoints`; BelyiMaps Layers 12 and 13.
+`VanishingCycles.frobeniusFixedPoints`; BelyiMaps §§12.10 and 12.11 (the `ẑ`-cyclotomic character and the branch-cycle theorem), BelyiMaps Layer 13.
 Over the chosen finite field and closure, arithmetic Frobenius is `x↦x^q` and geometric Frobenius its
 inverse; rational points are the fixed points of their matching powers.
 
@@ -1010,7 +1014,7 @@ boundary*; Supplied by EtaleCohomologyFoundations §F.0 /
 §5.5 / `localIsomorphismResolution` and §6.2 / `sncCompactification` (for smooth quasi-projective
 varieties), consumed through AlgebraicModuliForArithmeticGeometry §§9.4–9.5;
 SchemeAndStackFoundations §0.9 (`finite_presentation_limits`), §0.12 (henselization)
-and Layer 1 (Zariski gluing).
+and §1.1 (Zariski gluing).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 
@@ -1173,6 +1177,49 @@ The quotient calculation retains the shared fibre/deck convention.
 - For `G = SL₂` and `H = {±1}`, `V = PGL₂` and its geometric fundamental group is `C₂`.
 - `𝔾_m` is not semisimple and has geometric fundamental group `ẑ(1)`, so the semisimplicity
   hypothesis cannot be dropped.
+
+### IG.1.5 The tame specialization surjection
+
+**Tame specialization onto the tame group.** Let `R`, its residue characteristic exponent `p`,
+`X → Spec R`, `D = D₁ + ⋯ + D_m` (possibly empty) and `U = X ∖ D` be as in *Tame specialization
+with a relative boundary*, with geometric points `η̄` and `s̄` over the generic and closed points.
+In every relative dimension let `π₁^t(U_{s̄})` be the quotient of `π₁^ét(U_{s̄})` classifying the
+finite étale covers of `U_{s̄}` tamely ramified along `D_{s̄}`: at the generic point of each
+irreducible component of `D_{s̄}`, a discrete valuation of the function field of `X_{s̄}`, every
+point above it in the normalization of `X_{s̄}` in the cover has ramification index prime to `p`
+and separable residue field extension. These covers form a Galois subcategory, closed under
+fibre products, quotients and connected components, so the quotient exists; for a relative curve
+it is the tame group of §IG.1.2. Every such cover extends, uniquely up to unique isomorphism, to
+a finite étale cover of `U` tamely ramified along `D`, and restricting that extension to `U_{η̄}`
+defines the specialization homomorphism `sp^t : π₁^ét(U_{η̄}) → π₁^t(U_{s̄})`, well defined after
+a choice of transport between the two geometric points and up to the resulting inner
+automorphisms. Prove that `sp^t` is continuous and surjective; that its composite with
+`π₁^t(U_{s̄}) → π₁^{(p′)}(U_{s̄})` is the composite of `π₁^ét(U_{η̄}) → π₁^{(p′)}(U_{η̄})` with the
+prime-to-`p` identification of *Tame specialization with a relative boundary*; and that in residue
+characteristic zero (`p = 1`) it is that identification of the full groups. No injectivity is
+asserted when `p > 1`. *Proof sketch.* The extension of tame covers is the tame lifting theorem
+used in *Tame specialization with a relative boundary*; surjectivity amounts to the
+connectedness of the geometric generic fibre of the extension of every connected tame cover of
+`U_{s̄}`; on prime-to-`p` covers the construction is the identification of that unit. Sources:
+[SGA 1](https://arxiv.org/pdf/math/0206203v2), Exposé XIII, Theorem 2.4, pp. 282–285, Corollaries
+2.8 and 2.9, pp. 288–289, and §§2.10–2.12, pp. 289–292 (surjectivity in the proof of Corollary
+2.12, p. 291). *Needs:* *Tame and prime-to-`p`
+fundamental quotients*, *Finite étale covers over a henselian local base*, *Tame specialization
+with a relative boundary*; Supplied by EtaleCohomologyFoundations §F.0 /
+`VanishingCycles.finiteEtaleGaloisCategory`; SchemeAndStackFoundations Layer 3.
+Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
+locally Noetherian schemes or the componentwise groupoid.
+
+**Checks.**
+
+- In residue characteristic zero every finite cover is tame, so `π₁^t(U_{s̄}) = π₁^ét(U_{s̄})` and
+  `sp^t` is the isomorphism of *Tame specialization with a relative boundary*.
+- For an ordinary elliptic curve over the completion of `ℤ_p^{ur}` with `U = X`, the tame group of
+  the special fibre is its full fundamental group, and on maximal pro-`p` quotients `sp^t` is a
+  surjection `ℤ_p² → ℤ_p`, surjective but not injective.
+- The tame group can be larger than the prime-to-`p` quotient: the étale cyclic cover of degree
+  `p` of that ordinary special fibre is tame, lifts, and is detected by `sp^t` although the
+  prime-to-`p` identification does not see it.
 
 ### Examples
 
@@ -1629,7 +1676,7 @@ degrees; [Harpaz–Wittenberg, *Zéro-cycles sur les espaces homogènes*](https:
 §1.1 p.6, for Hilbert subsets at all scheme points. *Needs:* *A polynomial guard for regular
 specialization*; Supplied by EtaleCohomologyFoundations §F.0 /
 `VanishingCycles.finiteEtaleGaloisCategory` (finite étale covers and their fibres);
-SchemeAndStackFoundations Layer 0 (scheme points, residue fields, fibre products).
+Mathlib `AlgebraicGeometry.Scheme.residueField`, `Scheme.fromSpecResidueField`, `CategoryTheory.Limits.pullback` (scheme points, residue fields, fibre products).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 
@@ -1815,7 +1862,7 @@ Serre, *Topics in Galois Theory*,
 §3.3 Proposition 3.3.1, printed p.23, for a Hilbertian field; §3.4 Theorem 3.4.1, p.25, for number
 fields. *Needs:* *Hilbert subsets and Hilbertian fields*, *Hilbert irreducibility over number
 fields* (number-field case), *Thin sets for specialization*, Layer IG.0 *Finite Galois algebras and
-torsors*, EtaleCohomologyFoundations §F.0.A1 *Decomposition and inertia groups of a cover*; SchemeAndStackFoundations Layer 0.
+torsors*, EtaleCohomologyFoundations §F.0.A1 *Decomposition and inertia groups of a cover*; SchemeAndStackFoundations §§0.9 and 0.20 (spreading out, finite normalization).
 
 *Lean:* `IsHilbertian.infinite_full_group` states the polynomial form, including coefficient
 regularity, degree and separability; it also allows a constant subextension.
@@ -2015,7 +2062,7 @@ disconnected over `κ(y)`, which gives the inclusion. Use the explicit torus con
 map and its field embeddings. Source: [Harpaz–Wittenberg, *Zéro-cycles sur les espaces homogènes*](https://arxiv.org/pdf/1802.09605v2),
 §4.2 Theorem 4.2 and Lemmas 4.3–4.4, arXiv v2 pp.16–17, especially the Hilbert pullback step on
 p.17. *Needs:* *Hilbert subsets and Hilbertian fields*; ReductiveGroupsPartII Layer RG2.0a (Weil
-restriction and norm tori), SchemeAndStackFoundations Layer 0.
+restriction and norm tori), SchemeAndStackFoundations §§0.8 and 0.9 (spreading out over a dense open).
 
 **Checks.**
 
@@ -5033,8 +5080,10 @@ explicit hypothesis), the dictionary between rational points of marked Hurwitz s
 extensions of `𝔽_q(t)`, the lifting invariant of components with the Frobenius-fixed component
 formulas of Liu–Wood–Zureick-Brown, and Seguin's component monoid with its bounded cores. It closes
 with the labelled hyperelliptic family of Ellenberg–Venkatesh–Westerland §8.8, field patching over a
-complete discrete valuation ring with the patching of Galois algebras, and Abhyankar's conjecture for
-affine curves through the theorems of Serre, Raynaud and Harbater.
+complete discrete valuation ring with the patching of Galois algebras, Abhyankar's conjecture for
+affine curves through the theorems of Serre, Raynaud and Harbater, and the configuration spaces of
+an arbitrary topological space with the points of the configuration schemes of the affine line over
+every commutative ring.
 
 Conventions particular to this layer. Tuples are raw functions `Fin n → G`: product one, generation
 and membership in a class set `c` are separate conditions, and the exact subgroup `H` generated by a
@@ -6114,7 +6163,7 @@ curves and their Picard groups to identify the branch degree `2g + 2`. The monic
 is that of
 [Ellenberg–Venkatesh–Westerland](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p01-p.pdf),
 §8.8, published pp. 778–779; the trace-zero splitting is the standard derivation for rank-two
-algebras, proved here. *Needs:* SchemeAndStackFoundations Layer 1,
+algebras, proved here. *Needs:* SchemeAndStackFoundations §1.1 (gluing under change of frame),
 SchemeAndStackFoundations Layer 3.
 
 **Checks.**
@@ -6151,7 +6200,7 @@ smoothness and connectedness from `G_m × G_a`. The coordinate group is the one 
 of
 [Ellenberg–Venkatesh–Westerland](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p01-p.pdf),
 §8.8, published pp. 778–779; its description is proved here. *Needs:*
-*Double covers and trace-zero normal forms*; SchemeAndStackFoundations Layer 0.
+*Double covers and trace-zero normal forms*; SchemeAndStackFoundations §0.8 (`rational_point_component`).
 
 **Checks.**
 
@@ -6183,7 +6232,7 @@ and descends the Isom sheaves to the quotient-stack equivalence. The monic famil
 [Ellenberg–Venkatesh–Westerland](https://annals.math.princeton.edu/wp-content/uploads/annals-v183-n3-p01-p.pdf),
 §8.8, published pp. 778–779; the quotient equivalence is proved here. *Needs:*
 *Double covers and trace-zero normal forms*, *The lifted affine coordinate group*,
-*Ordered and unordered configurations*; SchemeAndStackFoundations Layer 1.
+*Ordered and unordered configurations*; SchemeAndStackFoundations §§1.18 and 1.21 (stacks in groupoids, quotient stacks).
 
 **Checks.**
 
@@ -6220,7 +6269,7 @@ irreducibility of connected normal covers, checked on an atlas. These facts are 
 about Jacobians of nodal curves. *Needs:* *The lifted affine coordinate group*,
 *The labelled hyperelliptic quotient family*; Supplied by EtaleCohomologyFoundations §F.0 /
 `VanishingCycles.finiteEtaleGaloisCategory`,
-SchemeAndStackFoundations Layer 1, SchemeAndStackFoundations Layer 4.
+SchemeAndStackFoundations §§1.14 and 1.19–1.21 (stabilizers, Deligne–Mumford stacks and their atlases, quotient stacks), SchemeAndStackFoundations §4.15 (the compact-type locus).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 
@@ -6309,7 +6358,7 @@ is proper over `T`. Source: [Harbater–Hartmann](https://arxiv.org/pdf/0710.139
 p. 13; Theorem 7.1(v), p. 22; §7.2, the induced algebras and Theorem 7.3 with its proof, pp. 24–26
 (there `X̂ = ℙ¹_T`, whose closed fibre is geometrically connected), and Remark 7.4(a), p. 26 (other
 smooth curves). *Needs:* *Field patching for curves over a complete DVR*, Layer IG.0 *Finite Galois
-algebras and torsors*; SchemeAndStackFoundations Layers 1 and 3.
+algebras and torsors*; SchemeAndStackFoundations §1.1 (descent along the completions), SchemeAndStackFoundations Layer 3.
 
 **Checks.**
 
@@ -6382,8 +6431,8 @@ and 3.13 and of the general case, PDF pp. 11–13 (the patching steps that consu
 (normalization and normal base change), and
 Scholie (7.8.3)(v), printed p. 215 (completions of excellent rings). *Needs:*
 *Field patching for curves over a complete DVR*, Layer IG.0 *Finite Galois algebras and torsors*;
-SchemeAndStackFoundations Layers 0, 1 and 3 (excellence, normalization, faithfully flat descent of
-étaleness, curves).
+SchemeAndStackFoundations §§0.20, 0.21 and 1.1 (normalization, excellence, faithfully flat descent of
+étaleness), SchemeAndStackFoundations Layer 3 (curves).
 
 **Checks.**
 
@@ -6422,8 +6471,8 @@ and 3.13, PDF pp. 11–13 (specialization of `t`); [EGA IV₃](https://www.numda
 Théorème (8.8.2) (descent of finitely presented objects to a finitely generated subalgebra) and
 Théorème (9.7.7) (constructibility of geometric connectedness of fibres). *Needs:* Layer IG.0 *Finite
 Galois algebras and torsors*; Supplied by EtaleCohomologyFoundations §F.0 /
-`VanishingCycles.finiteEtaleGaloisCategory`; SchemeAndStackFoundations Layer 0 (limits
-and spreading out).
+`VanishingCycles.finiteEtaleGaloisCategory`; SchemeAndStackFoundations §§0.8 and 0.9 (limits,
+spreading out and constructibility of geometric connectedness).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 
@@ -6478,7 +6527,7 @@ Séminaire Bourbaki exp. 286, n° 1 with Proposition 1 (the Swan module), pp. 13
 [Stacks, Lemma 59.69.3 (03RR)](https://stacks.math.columbia.edu/tag/03RR) (constant coefficients) and
 [Theorem 59.83.11 (03RT)](https://stacks.math.columbia.edu/tag/03RT) (vanishing in degree two).
 *Needs:* ArithmeticGaloisRepresentations Layer 3 (Swan conductors in its conductor setting, whose
-perfect residue field covers the algebraically closed `k`); AlgebraicCurves Layer 8 (*Galois II*:
+perfect residue field covers the algebraically closed `k`); AlgebraicCurves §§8.6, 8.7 and 8.9 (*Galois II*:
 lower ramification groups `G_i(P′∣P)` of places and Hilbert's different formula, with no
 finiteness or perfectness of the residue field, and the completion bridge to the local lower
 groups); Supplied by EtaleCohomologyFoundations §F.0 /
@@ -6555,8 +6604,8 @@ curves). *Needs:* *Euler characteristic of `ℓ`-torsion local systems on affine
 §3.4 (Swan conductors under tame base change, over the perfect residue field `k`);
 ProfiniteCohomology Layers 1, 5 and 10
 (inflation–restriction, corestriction); ProfiniteProPGroups Layer 5 (lifting along embedding
-problems); SchemeAndStackFoundations Layers 2 and 3 (Artin–Schreier and Kummer sequences,
-Hochschild–Serre for Galois coverings, Tsen, Picard groups of curves).
+problems); SchemeAndStackFoundations §§2.11, 2.15 and 2.16 (Artin–Schreier and Kummer sequences,
+Hochschild–Serre for Galois coverings, Tsen), SchemeAndStackFoundations Layer 3 (Picard groups of curves).
 Finite lisse coefficients require no invertibility; based `π₁` and paths use connected nonempty
 locally Noetherian schemes or the componentwise groupoid.
 
@@ -6702,6 +6751,62 @@ prime-power order for the characteristic prime.
 - For a curve of genus `g` minus `r ≥ 1` points, `G/p(G)` needs at most `2g + r − 1` generators.
 - `r ≥ 1` cannot be dropped: `P¹` has no nontrivial connected finite étale cover, although `ℤ/p` is
   quasi-`p`.
+
+### IG.5.9 Configuration carriers over arbitrary spaces and rings
+
+**Configurations in an arbitrary space.** For every topological space `T`, with no separation
+hypothesis, and every `n ≥ 0`, let `PConf_n(T)` be the subspace of `T^n` of injective maps
+`Fin n → T`, let `S_n` act on it on the left by `(σ · x)(i) = x(σ⁻¹(i))`, and let
+`Conf_n(T) = PConf_n(T)/S_n` with the quotient topology. For Hausdorff `T` these are the spaces of
+§IG.5.1 with the same topologies and action. Prove that the action is free and by homeomorphisms;
+that the projection `PConf_n(T) → Conf_n(T)` is continuous and open and identifies exactly the
+`S_n`-orbits; that two ordered configurations are equal iff their coordinates are, and two
+unordered ones iff their tuples differ by a permutation; and embedding functoriality: a
+continuous injective map `f : T → T′` induces the continuous `S_n`-equivariant map
+`PConf_n(f) : x ↦ f ∘ x` and a continuous map `Conf_n(f)` commuting with the projections, with
+identity and composition laws; if `f` is a topological embedding so is `PConf_n(f)`, and if `f`
+is an open embedding so are `PConf_n(f)` and `Conf_n(f)`. The covering theorem of §IG.5.1 keeps
+its Hausdorff hypothesis. *Proof sketch.* The carriers are Mathlib's subtype, product and orbit
+quotient topologies; a quotient map by a group action is open; an open embedding carries
+saturated open sets to saturated open sets. *Needs:* §IG.5.1; Mathlib `MulAction.orbitRel`,
+`Topology.IsEmbedding`, `Topology.IsOpenEmbedding`.
+
+**Checks.**
+
+- `PConf_0(T)` and `Conf_0(T)` are one point for every `T`, including `T = ∅`; `PConf_1(T)` and
+  `Conf_1(T)` are homeomorphic to `T`; for a one-point `T`, `PConf_2(T)` and `Conf_2(T)` are empty.
+- Hausdorffness is needed for the covering theorem only: for the indiscrete two-point space `T`,
+  `PConf_2(T)` is an indiscrete two-point space and `Conf_2(T)` a point; the action is free, but
+  the projection is not a covering map, since its fibre is not discrete.
+- `(σ · (τ · x))(i) = x(τ⁻¹(σ⁻¹(i))) = ((στ) · x)(i)`, so the action is a left action; the
+  formula `x(σ(i))` defines a right action.
+
+**Monic polynomials over every ring.** For every commutative ring `R`, including the zero ring,
+and every `n ≥ 0`, a monic polynomial of formal degree `n` is its coefficient tuple
+`c = (c_0, …, c_{n−1}) ∈ R^n`, standing for `X^n + c_{n−1}X^{n−1} + ⋯ + c_0`; the formal degree is
+carried by the tuple and not read off the polynomial, so the description is natural in `R` and
+remains valid over the zero ring, where `R^n` is one point. Let `disc_n ∈ ℤ[c_0, …, c_{n−1}]` be
+the discriminant (Mathlib `Polynomial.discr`) of the universal monic polynomial of degree `n`
+over `ℤ[c_0, …, c_{n−1}]`, and let `e : R^n → R^n` send `x` to the coefficient tuple of
+`∏_i (X − x_i)`, so `c_{n−k} = (−1)^k e_k(x)`. Then `PConf_n(A¹)(R)` is the set of `x ∈ R^n` with
+`x_i − x_j ∈ Rˣ` for all `i ≠ j`, with the left action `(σ · x)(i) = x(σ⁻¹(i))`;
+`Conf_n(A¹)(R)` is the set of `c ∈ R^n` with `disc_n(c) ∈ Rˣ`; and `e` is `S_n`-invariant,
+natural in `R`, and maps `PConf_n(A¹)(R)` into `Conf_n(A¹)(R)` because
+`disc_n(e(x)) = ∏_(i<j) (x_i − x_j)²` in `ℤ[x_1, …, x_n]`. These are the functors of points of the
+schemes of §IG.5.1, whose torsor and complex comparison theorems are unchanged. *Proof sketch.*
+Evaluate the universal identities over `ℤ[x_1, …, x_n]` along every ring map. *Needs:* §IG.5.1;
+Mathlib `Polynomial.discr`, `MvPolynomial.esymm`.
+
+**Checks.**
+
+- Over `ℤ`, `(0, 2)` is not a point of `PConf_2(A¹)`, and `e(0, 2)` is the tuple of `X² − 2X`, with
+  discriminant `4`, not a unit.
+- Over `𝔽₂`, `X² + X` has discriminant `1` and roots `0, 1` with unit difference, although
+  `2! = 0`.
+- Over the zero ring every element is a unit, so `PConf_n(A¹)` and `Conf_n(A¹)` each have one
+  point for every `n`, the tuple keeping the formal degree `n`; the polynomial itself is `0`, of
+  natural degree `0`, so reading the degree off the polynomial would lose `n`.
+- `disc_0 = disc_1 = 1`: `Conf_0(A¹)(R)` is a point and `Conf_1(A¹)(R) = R` for every `R`.
 
 ### Examples
 
@@ -7166,6 +7271,8 @@ irreducibility (Layer IG.2) is used by arithmetic dynamics (ArithmeticDynamics),
 integral thin-set count of Layer IG.2 by the sieve roadmaps; the finite Hurwitz cohomology and trace
 statements of Layers IG.0 and IG.5 by the roadmap on weights; and the lifting invariants and Hurwitz component counts of Layers
 IG.3–IG.5 by arithmetic statistics (Cohen–Lenstra and nonabelian Cohen–Lenstra heuristics).
+AlgebraicTopologyPartII uses the configuration carriers of §IG.5.9, and
+MappingClassGroupsAndCanonicalRepresentations the tame specialization surjection of §IG.1.5.
 
 ## Existing formalizations outside Tau Ceti
 
@@ -7486,7 +7593,7 @@ carry nonvanishing-denominator hypotheses, which is why Layer IG.2 introduces th
 | Splitting of central extensions by factor sets, and transgression of characters of the kernel of a stem extension | `TauCeti.FactorSet.nonempty_splitting_iff_cohomologyClass_eq_zero` (`TauCeti/GroupTheory/GroupExtension/Cohomology.lean`), `TauCeti.FactorSet.characterTransgression_injective_of_range_inl_le_commutator` (when the kernel lies in the commutator subgroup of the extension, distinct `G`-invariant characters of the kernel with values in a group on which `G` acts trivially have distinct transgression classes, with no finiteness or divisibility hypothesis; `TauCeti/GroupTheory/GroupExtension/Character/Basic.lean`) | IG.3 |
 | Fundamental groups of products and of topological monoids | `TauCeti.FundamentalGroup.prodMulEquiv` (`π₁(X × Y, (x, y)) ≅ π₁(X, x) × π₁(Y, y)`; `TauCeti/AlgebraicTopology/FundamentalGroup/Product.lean`), `FundamentalGroup.cast_map_prod_mul` (the class of the pointwise product of two loops at the unit of a topological monoid is their product in `π₁`; declared in the root namespace `FundamentalGroup`, `TauCeti/AlgebraicTopology/FundamentalGroup/TopologicalMonoid.lean`) | IG.1 |
 | Simply connected semisimple affine group schemes | `TauCeti.simplyConnectedSemisimpleAffineGroupSchemeProperty`, `TauCeti.simplyConnectedSemisimpleAffineGroupSchemeProperty.isIso` (every central isogeny from a semisimple affine group scheme over a field onto a simply connected one is an isomorphism; `TauCeti/AlgebraicGeometry/AffineGroupScheme/SimplyConnected.lean`) | IG.1 |
-| Topological finite generation of open subgroups | `TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup` (an open subgroup of a topologically finitely generated compact group is topologically finitely generated; `TauCeti/Topology/Algebra/Group/Generation.lean`) | IG.2 |
+| Topological finite generation of open subgroups | `TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup` (an open subgroup of a topologically finitely generated compact group is topologically finitely generated; `TauCeti/Topology/Algebra/Group/Generation/Basic.lean`) | IG.2 |
 | Finite embedding problems and their solutions (ProfiniteProPGroups Layer 5) | `TauCeti.FiniteEmbeddingProblem`, `TauCeti.FiniteEmbeddingProblem.IsSolution` | IG.4 |
 | The cohomological obstruction of a finite embedding problem with abelian kernel | `TauCeti.FiniteEmbeddingProblem.obstruction`, `TauCeti.FiniteEmbeddingProblem.exists_isSolution_iff_obstruction_eq_zero` | IG.4 |
 | `Sₙ` as a Galois group over `ℚ` | `TauCeti.exists_monic_int_polynomial_hasFullSymmetricGaloisGroup`, `Polynomial.HasFullSymmetricGaloisGroup`, `Polynomial.HasFullSymmetricGaloisGroup.nonempty_mulEquiv` | IG.6 |

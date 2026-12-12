@@ -6,7 +6,7 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Smooth
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Integral
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Degree
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Basic
-public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Relative
+public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Relative.Basic
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Affine
 public import TauCeti.AlgebraicGeometry.GroupScheme.Kernel
 public import TauCeti.AlgebraicGeometry.GroupScheme.KilledByRank
@@ -42,7 +42,7 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.NaiveLevel
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.Rigidity
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.ExactOrder.Scheme
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.ExactOrder.Comparison
-public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.CyclicSubgroup
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.CyclicSubgroup.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.DrinfeldBasis.Naive
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.TateNormalForm
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Scheme.Geom.LevelThreeNormalForm
@@ -54,7 +54,7 @@ public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.Full
 public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.One
 public import TauCeti.AlgebraicGeometry.ModularCurve.Gamma.Zero
 public import TauCeti.AlgebraicGeometry.ModularCurve.Comparison
-public import TauCeti.AlgebraicGeometry.ModularCurve.YOne
+public import TauCeti.AlgebraicGeometry.ModularCurve.YOne.Basic
 public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.LevelThree
 public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.Double
 public import TauCeti.AlgebraicGeometry.ModularCurve.Rigidifier.FreeAction
@@ -101,11 +101,12 @@ Headline theorems stated here: KM 2.5.1 (pointed morphisms are homomorphisms), K
 representable, affine and rigid implies representable) and its consequence KM 4.7.2 for the naive
 full-level problem (the affine fine curve `Y_full(N)` for `N ≥ 3`, smooth of relative dimension one
 over every base) with the relative dimension one of `Y₁(N)` for `N ≥ 4` (Layer 5.1), KM 5.2.1 (the
-Axiomatic Regularity Theorem) with the ring-theoretic core of KM 5.3.4, the First Main Theorem for
+Axiomatic Regularity Theorem), the First Main Theorem for
 `[Γ(N)]` and for `[Γ₁(N)]` (KM 5.1.1 applied to the pinned problems, with the étaleness of
 `[Γ₁(N)]` where `N` is invertible), the existence of the
 universal formal deformation (Layer 7.4), KM 6.6.1 (`[Γ₀(N)]` is relatively representable, finite
-flat of constant positive rank and regular of dimension two, and étale where `N` is invertible),
+flat of constant rank `N ∏_{p ∣ N} (1 + 1/p)` and regular of dimension two, and étale where `N` is
+invertible),
 KM 7.1.3 (Katz–Mazur quotients), KM 7.5.1 (regularity of quotients), the clause of KM 7.6.1 for
 the quotients of `[Γ(pⁿ)]` by subgroups of the semi-Borel and by product subgroups of the diagonal
 Cartan (Layer 8.9), KM 8.1.1 and 8.1.5 (coarse moduli schemes and their quotients), KM
@@ -131,8 +132,9 @@ Layers 3.2, 3.3 and 4.3), points of exact order, cyclic subgroups and Drinfeld b
 relative representability and finiteness of `[Γ(N)]` and `[Γ₁(N)]` over every base (KM 3.6.0 for
 these two; Layers 4.1, 4.2 and 4.4), `Y₁(N)` for `N ≥ 4` from the universal Tate normal form (Layer
 5.1), the level-three rigidifier (KM 2.2.11) and the simultaneous-problem, double-rigidifier and
-free-action steps of the proof of KM 4.7.0 (Layer 3.5), the high Frobenius twists of the proof of
-KM 5.3.6 (Layer 8.7), the invariant rings of the Legendre and level-three lines (Layer 6.5), and
+free-action steps of the proof of KM 4.7.0 (Layer 3.5), the ring-theoretic core of the rigidity
+engine KM 5.3.4 (`FormalGroup.natCast_eq_zero_of_pow_mem_span`) and the high Frobenius twists of the
+proof of KM 5.3.6 (Layer 8.7), the invariant rings of the Legendre and level-three lines (Layer 6.5), and
 the henselization of a local ring with its comparison map to the strict henselization, the
 dimension and the regularity of the completion of a Noetherian local ring (Layer 0.9), and the
 algebraic reduction of geometric irreducibility: a connected scheme smooth over a field is
@@ -141,6 +143,12 @@ under field extension (Layer 5.3).
 
 Headline theorems not statable at the pins, and what each lacks:
 
+* the multiplicative level problem, its finite étale relative moduli, fine Y_μ(N),
+  universal Hodge line and quotient-isogeny comparison (README §5.1a) require
+  finite-flat μ_N-embeddings and the invariant differential line of §1.3; the balanced
+  orientation is β_C(P̄)(R)=e_N(P,R), with determinant e_N(P,Q);
+
+
 * the balanced `[Γ₁(N)]` problem and its clause of the First Main Theorem (KM 5.1.1 applied to
   it): the Cartier dual of a cyclic subgroup and Drinfeld generators of a finite locally free
   group scheme (Layers 0.8 and 2.5);
@@ -148,7 +156,7 @@ Headline theorems not statable at the pins, and what each lacks:
   the diamond action of `(ℤ/pⁿℤ)ˣ` on `ModuliProblem.gammaOne`, and the balanced problem;
 * the quotient identifications of KM 7.4.2 over `ℤ` (Layer 9.5): the morphisms of Drinfeld
   problems `[Γ(N)] ⟶ [Γ(d)]`, `[Γ(N)] ⟶ [Γ₁(N)]` and `[Γ(N)] ⟶ [Γ₀(N)]`, whose construction is itself a
-  theorem (the first vector of a Drinfeld basis has exact order `N`), the diamond action on
+  theorem (the retained second vector of a Drinfeld basis has exact order `N`), the diamond action on
   `ModuliProblem.gammaOne` for the identification of `[Γ₀(N)]` with the quotient of `[Γ₁(N)]`, of
   which only the projection `gammaOneToGammaZero` is at the pin, and the balanced problem;
 * the cyclicity theorem KM 6.1.1, the finiteness of `[N-Isog]` (KM 6.5.1) and the Axiomatic
@@ -162,7 +170,9 @@ Headline theorems not statable at the pins, and what each lacks:
   affine base, and `𝔾_m` and `μ_N` as fpqc sheaves over any base are at the pin;
 * the determinant map of `Y_full(N)` with its fixed-pairing fibres `Y(N, ζ)` (Layer 5.2) and the
   twisted curve `Y(ρ)` (Layer 5.3): the scheme-theoretic Weil pairing;
-* every statement of Layer 10: the quotient curves `Y_H` and the projective `j`-line.
+* every statement of Layer 10: the diamond action of `(ℤ/Nℤ)ˣ` on `Y₁(N)`, hence the quotient
+  curves `Y_H` with their `j`-maps to the projective `j`-line (the projective line itself is Tau
+  Ceti's `TauCeti.AlgebraicGeometry.projectiveLine`).
 -/
 
 @[expose] public section
@@ -647,7 +657,7 @@ noncomputable def ofCurve {S : Scheme.{u}} (E : EllipticCurveGeom S) :
 /-! ## Layer 5.1: the relative dimension of `Y₁(N)` -/
 
 /-- Layer 5.1, item 6: for `N ≥ 4` invertible on `B`, the fine curve `Y₁(N)`, the base of the
-pinned `EllObj.yOne B N hN`, is smooth of relative dimension one over `B`. The pin proves that
+pinned `EllObj.yOne B N`, is smooth of relative dimension one over `B`. The pin proves that
 it is smooth (`EllObj.smooth_yOne_structureMap`), as a retract of a finite étale cover of the base
 `B × Spec ℤ[a, b, Δ⁻¹]` of the universal Tate normal form, which has relative dimension two; the
 dimension of the fibres of `Y₁(N)` is read off a rigidifier: over `B[1/3]` and over `B[1/2]` the
@@ -657,7 +667,8 @@ surjective over `Y₁(N)` and finite étale over the base of the rigidifier, a r
 `Y₁(N)` with its diamond action. -/
 theorem smoothOfRelativeDimension_one_yOne_structureMap (B : Scheme.{u}) (N : ℕ)
     (hN : ∀ b : B, (N : B.residueField b) ≠ 0) (h4 : 4 ≤ N) :
-    SmoothOfRelativeDimension 1 (EllObj.yOne B N hN).structureMap :=
+    letI : NeZero N := ⟨by omega⟩
+    SmoothOfRelativeDimension 1 (EllObj.yOne B N).structureMap :=
   sorry
 
 /-! ## Layer 5.2: the full ordered-basis scheme `Y_full(N)` -/
@@ -1062,24 +1073,6 @@ theorem axiomaticRegularityOfQuotients {P P' : ModuliProblem (Spec intRing.{u})}
 
 /-! ## Layers 8.6–8.8: the First Main Theorem for `[Γ(N)]` and `[Γ₁(N)]` -/
 
-/-- The ring-theoretic core of the rigidity engine KM 5.3.4 (Layer 8.7): for a one-parameter
-formal group law `G` over an arbitrary ring `R` (commutativity is not used: only the
-degree-`pⁿ` part of `G(X,Y) = X + Y + …` is read), if `X^{pⁿ} = 0` cuts out a
-subgroup scheme — stated universally, `G(X,Y)^{pⁿ}` lies in the ideal `(X^{pⁿ}, Y^{pⁿ})` of
-`R⟦X,Y⟧` — then `p = 0` in `R`. KM's proof isolates the binomial coefficients: comparing
-total-degree-`pⁿ` terms forces `(X+Y)^{pⁿ} = X^{pⁿ} + Y^{pⁿ}`, so `C(pⁿ, i) = 0` in `R` for
-`0 < i < pⁿ`; `i = 1` gives `pⁿ = 0` and `i = p^{n-1}`, whose binomial coefficient is `p`
-times an integer prime to `p`, gives `p = 0`. The full KM 5.3.4 additionally identifies the
-subgroup with `Ker(Fⁿ)`; the scheme-level engine KM 5.3.3 and the rigidity assertions
-Rigid I–III (KM 5.3.2.1–5.3.2.3) are specified in README Layer 8.7. -/
-theorem formalGroup_p_eq_zero_of_pow_mem_span {R : Type u} [CommRing R]
-    (F : FormalGroup R) (p : ℕ) [Fact p.Prime] {n : ℕ} (hn : 1 ≤ n)
-    (h : F.toPowerSeries ^ p ^ n ∈
-      Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) R) ^ p ^ n,
-        MvPowerSeries.X 1 ^ p ^ n}) :
-    (p : R) = 0 :=
-  sorry
-
 /-- The First Main Theorem for `[Γ(N)]` (KM 5.1.1 applied to it, Layers 8.7–8.8): the pinned
 Drinfeld problem `ModuliProblem.gamma`, relatively representable by the Drinfeld-basis scheme
 `gammaRelRepData` and finite over `Ell/ℤ` at the pin, is finite flat of constant positive rank over
@@ -1115,14 +1108,16 @@ theorem firstMainTheorem_gammaOne (N : ℕ) [NeZero N] :
 
 /-! ## Layer 8.9: regular quotients at prime-power level -/
 
-/-- KM 7.6.1 for `[Γ(pⁿ)]` (Layer 8.9): let a finite group `H` act on the pinned problem
-`ModuliProblem.gamma (Spec ℤ) (p ^ n)` through an injective homomorphism `φ` to `GL₂(ℤ/pⁿℤ)` and
-the pinned right action `ModuliProblem.gammaAction`, and let the image of `φ` either lie in the
-semi-Borel subgroup `{[[1,b],[0,d]]}`, the stabiliser of the first basis vector in the row-vector
-convention `(P,Q)g = (aP + cQ, bP + dQ)`, or be a product subgroup `H₁ × H₂` of the diagonal
-matrices. Then every Katz–Mazur quotient of `[Γ(pⁿ)]` by `H`, formed on the Drinfeld-basis data
-`gammaRelRepData`, is finite flat of constant positive rank over `Ell/ℤ` and regular of dimension
-two, and the projection from `[Γ(pⁿ)]` to it is finite flat of degree `|H|`. -/
+/-- Source-coordinate version of KM 7.6.1 for `[Γ(pⁿ)]` (README Layer 8.9).
+A finite group H acts on the pinned `ModuliProblem.gamma` through an injective φ and the
+ordinary precomposition action `ModuliProblem.gammaAction`. Its image is contained in the
+semi-Borel `{[[1,b],[0,d]]}` fixing the first source basis vector, or is a product subgroup
+of the diagonal Cartan. Every specified Katz–Mazur quotient is finite flat of constant
+positive rank and regular of dimension two; its projection is finite flat of degree |H|.
+The column-frame target in the README uses precomposition by ρ(g)=adj(g)ᵗ and retains
+its second generator. The README's source-coordinate dictionary transports this regularity
+statement to that action. This compiled prototype uses the pinned
+first-vector action and projection. -/
 theorem regular_quotient_gamma_primePow (p : ℕ) [Fact p.Prime] (n : ℕ) [NeZero (p ^ n)]
     {P' : ModuliProblem (Spec intRing.{u})} {H : Type u} [Group H] [Finite H]
     (φ : H →* (GL (Fin 2) (ZMod (p ^ n)))ᵐᵒᵖ) (_hφ : Function.Injective φ)
@@ -1146,16 +1141,17 @@ theorem regular_quotient_gamma_primePow (p : ℕ) [Fact p.Prime] (n : ℕ) [NeZe
 
 /-- KM 6.6.1, the fourth clause of the First Main Theorem (Layer 9.4): the pinned problem
 `[Γ₀(N)]` of cyclic subgroups of order `N`, `ModuliProblem.gammaZero`, is relatively representable
-by the cyclicity locus of `[N-Isog]`, finite over `Ell/ℤ`, finite flat of constant positive rank
-(`N ∏_{p ∣ N} (1 + 1/p)`, computed in Layer 9.4) and regular of dimension two, and étale over every
-`E/S` on whose base `N` is invertible. The problem is
+by the cyclicity locus of `[N-Isog]`, finite over `Ell/ℤ`, finite flat of constant rank
+`N ∏_{p ∣ N} (1 + 1/p)` (Layer 9.4; stated with the denominators cleared) and regular of dimension
+two, and étale over every `E/S` on whose base `N` is invertible. The problem is
 Tau Ceti's; its relative-representability data are a conclusion, since the cyclicity locus is
 constructed from the generator scheme of Layer 9.2. -/
 theorem exists_relRepData_gammaZero (N : ℕ) [NeZero N] :
     ∃ D : (ModuliProblem.gammaZero (Spec intRing.{u}) N).RelRepData,
       D.HasProperty @IsFinite ∧ D.HasProperty @Flat ∧
         D.HasProperty @LocallyOfFinitePresentation ∧
-          (∃ n : ℕ, 0 < n ∧ ∀ X, (D.rep X).hom.finrank = fun _ ↦ n) ∧ D.IsRegularOfDim 2 ∧
+          (∃ n : ℕ, n * (∏ p ∈ N.primeFactors, p) = N * (∏ p ∈ N.primeFactors, (p + 1)) ∧
+            ∀ X, (D.rep X).hom.finrank = fun _ ↦ n) ∧ D.IsRegularOfDim 2 ∧
             ∀ X : EllObj (Spec intRing.{u}), IsUnit ((N : ℕ) : Γ(X.base, ⊤)) →
               Etale (D.rep X).hom :=
   sorry

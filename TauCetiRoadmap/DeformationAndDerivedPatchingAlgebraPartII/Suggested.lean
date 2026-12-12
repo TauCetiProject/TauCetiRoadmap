@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.RingTheory.CohenMacaulay.Basic
-import TauCeti.RingTheory.Ideal.AffineBlowup
+import TauCeti.RingTheory.Ideal.AffineBlowup.Basic
 
 /-!
 # Kawasaki's Cohen–Macaulay blowing-ups: headline target signatures
@@ -31,7 +31,7 @@ transform, the product-of-ideals isomorphisms and the global support description
 signatures here. Although the blow-up scheme `Proj (reesAlgebra.grade I)` exists, homogeneous
 module localization, the module blowing-up sheaf and its strict transform are not at the pins: the
 blowing-up is AdicSpacesPartIII's graded-module sheaf at twist zero applied to the Rees module,
-and K3.3–K3.5 specify the constructions and comparisons on that carrier.
+and K3.3–K3.5 and K3.7 specify the constructions and comparisons on that carrier.
 -/
 
 namespace TauCetiRoadmap.DeformationAndDerivedPatchingAlgebraPartII

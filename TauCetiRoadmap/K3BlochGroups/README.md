@@ -209,7 +209,7 @@ The topological input starts with FourManifolds F2's normalized finite-wedge dec
 - wedgeTwoSpheres_pi3: for an arbitrary set I and its CW wedge W=∨ᵢS², prove π₂(W)=⊕ᵢℤ and extend F2's decomposition to identify π₃(W) with the free abelian group on ιᵢη and [ιᵢ,ιⱼ], with one generator for each unordered distinct pair and exactly F2's normalizations. Sphere maps and homotopies have compact image in a finite subwedge, so the preceding compatibility identifies both π₃(W) and its generator group with their filtered colimits over finite subsets of I. Prove that this identification agrees with F2 for finite I and is natural for injections of index sets. H₃(W)=0 follows from its cellular chains (Hatcher, Examples 4.51–4.52, pp.380–381).
 - hopfComposition_add: for any based H-space, [a,b]=0 for a,b∈π₂, because its multiplication extends the wedge map to S²×S² and thus kills the attaching map of the 4-cell. For the pinch S²→S²∨S², the preceding basis calculation gives Hopf components η,η; the mixed cup product in its mapping cone gives Whitehead coefficient +1 with the chosen attaching orientation. Thus (a+b)η=aη+bη+[a,b], proving additivity, including negatives; postcomposition proves naturality. This uses the based units, not strict associativity or commutativity. Hatcher §4.2, Exercise 37, p.392, gives the Whitehead vanishing route.
 - hopfHurewicz_exact: choose W→X onto π₂(X), replace it by its mapping-cylinder inclusion and apply relative Hurewicz to this 2-connected pair. In the relative homotopy/homology diagram π₃(X,W)→H₃(X,W) and π₂(W)→H₂(W) are isomorphisms, and H₃(W)=0. A diagram chase gives surjectivity of π₃(X)→H₃(X) with kernel im π₃(W). The preceding wedge calculation and Whitehead vanishing identify that image with im η_X. This proves exactness for all the stated simply connected CW-type H-spaces without assuming π₂(X) free.
-- sphereUnit_eta_minusOne: the finite-set symmetric monoidal unit gives the sphere-to-K(ℤ) map through Barratt–Priddy; the self-braiding of two singleton summands represents η. Its free-module image is the transposition matrix, whose determinant is −1, hence its K₁(ℤ) class is [−1]. Use StableHomotopyKTheory §§5.19 and 6.3 for these comparisons, then GeneralAlgebraicKTheory §7.4, with §1.8, for the external pairing and the unit square K(A)∧𝕊→K(A)∧K(ℤ)→K(A⊗ℤ). The square identifies composition by stable η on π₂K(A) with right multiplication by [−1]. Stabilization of the based Hopf generator agrees with this action. This is hopf_eq_minusOneProduct, for every associative unital A, including the zero ring. Weibel IV.1 Exercises 1.11–1.12(a),(e), pp.14–15, supply the low-degree application.
+- sphereUnit_eta_minusOne: the finite-set symmetric monoidal unit gives the sphere-to-K(ℤ) map through Barratt–Priddy; the self-braiding of two singleton summands represents η. Its free-module image is the transposition matrix, whose determinant is −1, hence its K₁(ℤ) class is [−1]. Use StableHomotopyKTheory §§5.19 and 6.3 for these comparisons, then GeneralAlgebraicKTheory §7.4, with §7.9, for the external pairing and the unit square K(A)∧𝕊→K(A)∧K(ℤ)→K(A⊗ℤ). The square identifies composition by stable η on π₂K(A) with right multiplication by [−1]. Stabilization of the based Hopf generator agrees with this action. This is hopf_eq_minusOneProduct, for every associative unital A, including the zero ring. Weibel IV.1 Exercises 1.11–1.12(a),(e), pp.14–15, supply the low-degree application.
 
 **Checks.**
 
@@ -229,7 +229,7 @@ In the unnormalised bar complex, d₄[1|1|1|1]=[1|1|1]. This nonzero cycle has z
 
 ### Dependencies
 
-Use GeneralAlgebraicKTheory §§3.2–3.4, 3.12, 3.14 and 7.4 (with §1.8), AlgebraicKTheory A5 with K2SymbolsBrauer Layers 2 and 4, StableHomotopyKTheory Layers 1–3 and §§4.14, 5.19, 6.3 and 7.1, FourManifolds F2, AlgebraicTopology Stage 8 with the Hopf targets of §1.5, and UniversalCovers Stages 2–3. The bar chains, cycles and maps are Mathlib’s. No field stability theorem enters this layer.
+Use GeneralAlgebraicKTheory §§3.2–3.4, 3.12, 3.14 and 7.4 (with §7.9), AlgebraicKTheory A5 with K2SymbolsBrauer Layers 2 and 4, StableHomotopyKTheory Layers 1–3 and §§4.14, 5.19, 6.3 and 7.1, FourManifolds F2, AlgebraicTopology Stage 8 with the Hopf targets of §1.5, and UniversalCovers Stages 2–3. The bar chains, cycles and maps are Mathlib’s. No field stability theorem enters this layer.
 
 
 ## Layer 2: Decomposable and indecomposable K₃
@@ -328,7 +328,7 @@ The source locators for these statements are Weibel, K-book, Proposition VI.4.3.
 - Over Ω=𝔽̄₂ with m=5, the normalized degree-four coefficient generator maps to a nonzero order-five torsion class, and Frobenius acts by 4 modulo 5, not 2.
 - Over Ω=𝔽̄₂ at m=2, both K₄(Ω;ℤ/2) and K₃(Ω)[2] vanish. This does not extend to K₀(Ω;ℤ/2)=ℤ/2.
 
-*Needs:* §2.1; Layer 1; K2SymbolsBrauer §§5.13–5.14 and Layer 9; KTheoryFiniteLocalFields §§3.0, 3.0a, 5.17, 6.5a and 6.10; ArithmeticKTheory §5.2; SchemeKTheoryOperations §3.6.
+*Needs:* §2.1; Layer 1; K2SymbolsBrauer §§5.13–5.14; K2SymbolsBrauer §9.11 (*Higher tame symbols and specialisation maps*); KTheoryFiniteLocalFields §§3.0, 3.0a, 5.17, 6.5a and 6.10; ArithmeticKTheory §5.2; SchemeKTheoryOperations §3.6.
 
 ### 2.3 Real places and the decomposable subgroup
 
@@ -573,7 +573,9 @@ The source locators for these statements are Weibel, K-book, Definition VI.5.1 (
 - Over a field (x, x) and (x, 1) are not admissible pairs; the second would require the symbol of a quotient with zero denominator.
 - Over ℤ the certificate with no pairs and k = 1 at −1 is valid for [−1]; FreeAbelianGroup.map along ℤ→ℚ sends its evaluation to [−1], for which no certificate over ℚ is valid, so map is not asserted for ℤ→ℚ.
 
-*Needs:* the free-symbol presentation of §3.3 and Mathlib finite supports. The quotient characterization and coefficient and CGZ transports are proved in §6.1.
+The quotient characterization and coefficient and CGZ transports are proved in §6.1.
+
+*Needs:* the free-symbol presentation of §3.3 and Mathlib finite supports.
 
 ### 3.4 The pre-Bloch presentation
 
@@ -1121,7 +1123,7 @@ The source locators for these statements are Suslin 1984, §2 definitions, Lemma
 - The distinct vectors e₁ and 2e₁ in Q² are not a degree2 generator. Distinctness alone is insufficient.
 - For n=m=1 over Q, the block (1 0;1 1) sends the degree-one frame (1,0) to (1,1). A trivial action on the lower coordinates fails.
 
-*Needs:* Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.3 Scalar acyclicity and affine stabilizers
 
@@ -1135,7 +1137,7 @@ Here n,m≥1; F infinite; scalar containment in at least one block; M stable.
 
 The source locators for these statements are Suslin 1984, Corollary1.8, p191; Suslin 1984, Theorem1.9 and proof, p191.
 
-*Needs:* Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.4 Top frame coinvariants
 
@@ -1166,7 +1168,7 @@ The source locators for these statements are Suslin 1984, §2.3–2.5, pp192–1
 - Under S₂(F)≅K₂ᴹ(F)⊕Z, ⟨1,1⟩ maps to (0,1), so S₂ is not just K₂ᴹ and this class is nonzero.
 - ⟨a⟩·⟨b⟩=⟨a,b⟩−⟨1,b⟩−⟨a,1⟩+⟨1,1⟩; the Milnor retraction sends it to {a,b}.
 
-*Needs:* §4.2, §4.3; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §4.2, §4.3; Layers 1 and 2; K2SymbolsBrauer §5.4; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.5 Connecting homomorphisms and ordered Milnor symbols
 
@@ -1212,7 +1214,7 @@ The source locators for these statements are Suslin 1984, §2.6 and Lemma2.6.1, 
 - The ordered torus product [a]×[1−a]×[b] has zero class modulo im H₃(GL₂), for a≠0,1 and b≠0.
 - Over R, {-1,-1,-1} maps to a nonzero quotient class of order2. An erroneous multiplication-by-2 normalization would kill it.
 
-*Needs:* §4.2, §4.4; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §4.2, §4.4; Layers 1 and 2; K2SymbolsBrauer §§5.4 and 7.2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.6 Splitting the frame algebra
 
@@ -1222,7 +1224,7 @@ Here F infinite; use the normalized Milnor section θ through δ and the Milnor 
 
 The source locators for these statements are Suslin 1984, 2.7.4, 3.3.1–3.3.5, pp196–198.
 
-*Needs:* §4.4, §4.5; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §4.4, §4.5; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.7 Diagonal and monomial subgroups
 
@@ -1247,7 +1249,7 @@ The source locators for these statements are Weibel, K-book, Before Theorem VI.5
 - For n = 2 and F = F_3, M_2 is a proper subgroup of GL_2(F_3), of order 8 against 48.
 - For n = 1, T_1 = M_1 = GL_1(F) = F^×.
 
-*Needs:* Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.8 Frame degeneration and the Milnor quotient
 
@@ -1267,7 +1269,7 @@ Here F infinite; all homology integral; order of factors fixed.
 
 The source locators for these statements are Suslin 1984, §3.1–3.2 and Theorem3.4(a–d), pp196–198; Suslin 1984, Theorem3.4(d), p198.
 
-*Needs:* HomologicalStabilityOfGeneralLinearGroups §§1.3 and 2.3; §4.2, §4.3, §4.5, §4.6, §4.7; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* HomologicalStabilityOfGeneralLinearGroups §§1.3 and 2.3; §4.2, §4.3, §4.5, §4.6, §4.7; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.10 Projective configuration coinvariants
 
@@ -1277,7 +1279,7 @@ Here F is a field (any field: the computation also holds for F_2, where C_3 = 0 
 
 The source locators for these statements are Weibel, K-book, Lemma VI.5.6 and its proof (PDF p. 498).
 
-*Needs:* §3.2, §3.3, §3.4, §4.0; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §3.2, §3.3, §3.4, §4.0; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.11 The rank-two spectral sequence
 
@@ -1332,7 +1334,7 @@ The additive equivalence rankTwoBoundarySplit alt records this change of splitti
 
 The source locators for these statements are Weibel, K-book, (5.8) and the paragraph after Theorem VI.5.7 (PDF p. 498); Weibel, K-book, Proof of Theorem VI.5.7 (PDF p. 499); Weibel, K-book, Paragraph after Theorem VI.5.7 (PDF p. 498); Weibel, K-book, Lemma VI.5.8.1 (PDF p. 499); Weibel, K-book, Exercise VI.5.2(iii) (PDF p. 508).
 
-*Needs:* §3.1, §3.5, §4.1, §4.3, §4.7, §4.10; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §3.1, §3.2, §3.5, §4.1, §4.3, §4.7, §4.10; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.12 The rank-two Bloch map
 
@@ -1358,7 +1360,7 @@ The source locators for these statements are Weibel, K-book, Paragraph after The
 - For F = ℚ the image is a proper subgroup of P(ℚ): [2] is not in B(ℚ), since its boundary 2 ∧ (−1) is nonzero in ∧̃²(ℚ^×).
 - ψ vanishes on the image of H_3(T_2, ℤ).
 
-*Needs:* §3.5, §4.1, §4.7, §4.10, §4.11; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §3.5, §4.1, §4.7, §4.10, §4.11; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.13 General position, rotations and the cone
 
@@ -1404,7 +1406,7 @@ The source locators for these statements are Weibel, K-book, Example VI.5.9.1 (P
 - D_0 = C^a_1, and d(x, y) = d^a x − N y on D_1 = C^a_2 ⊕ C_1.
 - t_n⁽ⁿ⁺¹⁾ = 1 and ∂_0 t_n = ∂_n on injective tuples; for X = {x, y}, t_1(x, y) = (y, x).
 
-*Needs:* §4.0; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §3.2, §4.0; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.14 The rank-three comparison and coefficient change
 
@@ -1439,7 +1441,7 @@ The source locators for these statements are Weibel, K-book, Before Lemma VI.5.1
 - ψ′ ∘ d^a vanishes on every general-position 6-tuple (p_1, p_2, q, r, s, p_3).
 - ψ′ does not take values in B(F): ψ′([2; x]) = [2] ∉ B(ℚ). Only the induced map on H_3 lands in B(F) (Proposition 5.12).
 
-*Needs:* §3.2, §3.3, §3.4, §3.6, §4.1, §4.7, §4.8, §4.10, §4.12, §4.13; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §3.2, §3.3, §3.4, §3.5, §3.6, §4.1, §4.7, §4.8, §4.10, §4.12, §4.13; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.15 Permutation classes and the monomial sequence
 
@@ -1491,7 +1493,7 @@ The matrix permutationSylowBasis records Γ over ℤ, with entrywise specializat
 
 The source locators for these statements are Weibel, K-book, Exercise VI.5.5 (PDF p. 508); Weibel, K-book, Lemma VI.5.14 (PDF p. 502); Weibel, K-book, Proof of Lemma VI.5.14 (PDF p. 503); Weibel, K-book, Proposition VI.5.13 and its proof (PDF p. 502); Weibel, K-book, Proposition VI.5.15 (PDF p. 503) and its proof (PDF p. 504); Weibel, K-book, Theorem VI.5.16 (PDF p. 504).
 
-*Needs:* §1.5, §2.1, §3.2, §3.3, §3.4, §3.6, §4.7, §4.8, §4.0, §4.12, §4.14; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §1.5, §2.1, §3.2, §3.3, §3.4, §3.5, §3.6, §4.3, §4.7, §4.8, §4.0, §4.12, §4.14; StableHomotopyKTheory §6.3; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.16 Indecomposable monomial homotopy
 
@@ -1523,7 +1525,7 @@ The source locators for these statements are Weibel, K-book, After Theorem VI.5.
 - For F=𝔽₄, the enhanced term is ℤ/3 and π₃^ind(BM⁺)≅ℤ/3⊕ℤ/12 has order 36 and exponent 12; replacing this direct sum by a cyclic group of order 36 fails.
 - For F = ℚ, π_3^ind(BM^+) ≅ ℤ/4 ⊕ ℤ/12.
 
-*Needs:* §1.5’s stable Hopf normalization; §2.1, §4.7, §4.15; StringOrientation S2.3; TangentialBordism §8.3 (B3.3); StableHomotopyKTheory §§7.1 and 7.27; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §1.5’s stable Hopf normalization; §2.1, §3.5, §4.7, §4.15; StringOrientation S2.3; TangentialBordism §8.3 (B3.3); StableHomotopyKTheory §§7.1 and 7.27; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.17 Cyclic Chern classes, doubling and Bocksteins
 
@@ -1535,7 +1537,7 @@ Here Ω algebraically closed; m invertible; finite-level coefficient tensor prod
 
 The source locators for these statements are Weibel, K-book, Lemma VI.5.18 (PDF p. 506); Suslin 1991, Lemma5.7 proof, p236; Weibel, K-book V, Exercise11.5, p89.
 
-*Needs:* §4.7, §4.16; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §4.7, §4.16; KTheoryFiniteLocalFields §1.8; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.18 Detecting ordinary Tor in an algebraic closure
 
@@ -1569,7 +1571,7 @@ The source locators for these statements are Weibel, K-book VI, Definition2.1 p6
 - For the actual power-two endomorphism of C₇, the induced H₃ map multiplies by4, and its detector image is multiplied by4 rather than2. The example does not assume this homology calculation as a hypothesis.
 - For a divisible torsion root group µ, the ordinary tensor product of its underlying additive group with itself is zero. The detector target therefore must be the Tate twist/ordinary Tor, not this tensor product.
 
-*Needs:* §2.1, §2.2, §2.4, §4.16, §4.17; ArithmeticKTheory §5.2; KTheoryFiniteLocalFields §§5.17 and 6.5a; the positive-characteristic torsion target of §2.2; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §2.1, §2.2, §2.4, §4.16, §4.17; ArithmeticKTheory §5.2; KTheoryFiniteLocalFields §§1.8, 5.17 and 6.5a; the positive-characteristic torsion target of §2.2; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.19 Enhanced torsion and its root-group model
 
@@ -1615,7 +1617,7 @@ The source locators for these statements are Weibel, K-book, Proposition VI.5.17
 - For char F ≠ 2 the extension does not split: μ̃(ℚ) = μ_4 is not ℤ/2 ⊕ ℤ/2.
 - For F = ℚ, Tor_1^ℤ(μ(ℚ), μ(ℚ)) ≅ ℤ/2 has order two, while μ̃(ℚ) has order four.
 
-*Needs:* §4.16, §4.17, §4.18; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §3.5, §4.16, §4.17, §4.18; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.20 The natural infinite-field Suslin sequence
 
@@ -1631,7 +1633,7 @@ Since T̃(F) is torsion, tensoring with ℚ gives the natural isomorphism suslin
 
 The source locators for these statements are Weibel, K-book, Theorem VI.5.2 (PDF p. 495); Weibel, K-book, Proof of Theorem VI.5.2 (PDF p. 507); Weibel, K-book, VI.5.16 proof and VI.5.12.1 (PDF pp. 502, 504-505).
 
-*Needs:* §1.2, §2.1, §3.5, §4.8, §4.14, §4.16, §4.18, §4.19; Layers 1–3; the group-homology, spectral-sequence and stable-homotopy contracts.
+*Needs:* §1.2, §2.1, §3.5, §4.8, §4.14, §4.16, §4.18, §4.19; Layers 1 and 2; the group-homology, spectral-sequence and stable-homotopy contracts.
 
 ### 4.21 Rigidity under purely transcendental extension and the rational-curve presentation
 
@@ -1655,7 +1657,7 @@ Here F is a field (every field for the first assertion, infinite or finite of ca
 
 The source locators for these statements are Weibel, K-book VI, Exercise 5.8, chapter p.35; Weibel, K-book V, Theorem 6.7 and Corollary 6.7.1, PDF pp.418–419; Goncharov 1995, §1.9, Proposition 1.22 and its proof, p.225.
 
-*Needs:* §3.2, §3.4, §3.6, §3.12, §4.20; K2SymbolsBrauer §§10.5 and 11.3 and Layer 9; SchemeKTheoryOperations §§3.6, 4.7 and 5.2.
+*Needs:* §3.2, §3.3, §3.4, §3.5, §3.6, §3.12, §4.20; K2SymbolsBrauer §§9.11, 10.5 and 11.3; SchemeKTheoryOperations §§3.6, 4.7 and 5.2.
 
 ### 4.22 The Bloch–Wigner sequences over rings
 
@@ -1962,6 +1964,25 @@ The source locators for these statements are Suslin 1991, §1 Lemma 1.6 and proo
 
 *Needs:* §3.3, §3.4, §3.5, §3.6, §4.19, §4.20, §5.7; `TauCeti.RealClosure.exists_realClosure`; `RingPreordering.exists_linearOrder`; Mathlib first-order semantics; Layers 1–4; the finite-field, arithmetic and interval Rogers contracts.
 
+### 5.9 The r-period as the least periodic degree
+
+Let G be a finite group and r a prime dividing |G| whose Sylow r-subgroup P is cyclic or, for r=2, cyclic or generalised quaternion Q₍₂ˢ₎ with s≥3. The r-period of G is the least integer d≥2 such that H_(d−1)(G,ℤ₍ᵣ₎) is cyclic of order |G|ᵣ. Put dᵣ=2·|N_G(P)/C_G(P)| when P is cyclic, and d₂=4 when P is generalised quaternion. Prove finiteGroup_period_least: for every integer d≥2, H_(d−1)(G,ℤ₍ᵣ₎) is cyclic of order |G|ᵣ exactly when dᵣ divides d. Hence the r-period exists and equals dᵣ, the period of finiteGroup_period_fromSylow in §5.2, and the degrees d≥2 with this property are the positive multiples of dᵣ.
+
+Here G is a finite group, r is a prime dividing |G|, and P is a Sylow r-subgroup of G, cyclic, or generalised quaternion when r=2.
+
+The proof works in cohomology. For d≥2 the groups H_(d−1)(G,ℤ) and H^d(G,ℤ) are finite and dual to each other by finiteGroup_homologyDuality of §5.2; since ℤ₍ᵣ₎ is flat over ℤ, their r-primary parts are H_(d−1)(G,ℤ₍ᵣ₎) and H^d(G,ℤ₍ᵣ₎), which are therefore dual, and a finite abelian group is cyclic of a given order exactly when its dual is. By finiteGroup_stableElements of §5.2, restriction identifies H^d(G,ℤ₍ᵣ₎) with the stable elements of H^d(P,ℤ₍ᵣ₎)=H^d(P,ℤ); in particular it has at most |H^d(P,ℤ)| elements.
+
+- Cyclic P, of order r^m. By duality from cyclicHomology_maps of §4.15, H^d(P,ℤ) is ℤ/r^m for even d≥2 and zero for odd d≥3, and the automorphism x↦x^a of P acts on H^(2j)(P,ℤ) by a^j. The stable elements are the N_G(P)-invariant classes. Indeed, for g∈G the subgroups I=P∩gPg⁻¹ and g⁻¹Ig of the cyclic group P have the same order, so they are equal; by Burnside's fusion theorem for the abelian Sylow subgroup P, conjugation by g agrees on a generator of I, hence on I, with conjugation by some n∈N_G(P), so the stability condition for g is the restriction to I of the condition for n. The normalizer acts through E=N_G(P)/C_G(P)⊆Aut(P)≅(ℤ/r^m)ˣ, whose order e divides [N_G(P):P] and is therefore prime to r. For odd r the group (ℤ/r^m)ˣ is cyclic and E is generated by the class of some a of order e; for r=2 it is a 2-group and e=1. If e divides j, a^j acts trivially on H^(2j)(P,ℤ). If not, a^j≢1 modulo r, because the kernel of (ℤ/r^m)ˣ→(ℤ/r)ˣ is an r-group and a^j has order prime to r; then a^j−1 is a unit and the invariants vanish. So H^d(G,ℤ₍ᵣ₎) is ℤ/r^m when 2e divides d and zero otherwise, and dᵣ=2e.
+- Generalised quaternion P=Q₍₂ˢ₎, r=2. By duality from quaternionPeriodicHomology of §5.2, H^d(P,ℤ) is ℤ/2ˢ for 4|d, (ℤ/2)² for d≡2 mod 4 and zero for odd d≥3, so H^d(G,ℤ₍₂₎) has fewer than 2ˢ=|G|₂ elements unless 4|d. For 4|d, cup product with the (d/4)-th power of the degree-four period class of finiteGroup_period_fromSylow is a bijection from Ĥ⁰(G,ℤ)₍₂₎=ℤ/|G|₂ onto Ĥ^d(G,ℤ)₍₂₎=H^d(G,ℤ₍₂₎).
+
+*Needs:* §5.2 (finiteGroup_stableElements, finiteGroup_homologyDuality, quaternionPeriodicHomology, finiteGroup_period_fromSylow); §4.15 (cyclicHomology_maps); Mathlib `Sylow.conj_eq_normalizer_conj_of_mem`.
+
+**Checks.**
+
+- For S₃ and r=3, P=A₃ and N_G(P)/C_G(P)=S₃/A₃ has order two, so d₃=4: H₁(S₃,ℤ₍₃₎)=0, as the abelianization is ℤ/2, H₃(S₃,ℤ₍₃₎)=ℤ/3, H₅(S₃,ℤ₍₃₎)=0 and H₇(S₃,ℤ₍₃₎)=ℤ/3. Both d=4 and d=8 have the property; the period is the least, 4. For r=2, P=C₂ and d₂=2, with H₁(S₃,ℤ₍₂₎)=ℤ/2.
+- For the group C₇⋊C₃ of order 21, in which C₃ acts on C₇ by x↦x², and r=7: E has order three and d₇=6. As 2 and 4 are not 1 modulo 7 while 2³≡1, the groups H₁ and H₃ have zero 7-primary part and H₅(G,ℤ₍₇₎)=ℤ/7. The period is neither 2 nor 4.
+- For SL₂(𝔽₃), of order 24: at r=2, P=Q₈ and d₂=4, matching H₃(SL₂(𝔽₃),ℤ)=ℤ/24 of §5.2, with 2-primary part ℤ/8, while H₁(SL₂(𝔽₃),ℤ₍₂₎)=0; at r=3, N_G(P)=P×{±1} is abelian, so d₃=2, and indeed H₁(SL₂(𝔽₃),ℤ₍₃₎)=ℤ/3. The period depends on the prime.
+
 ### Examples
 
 At q=5, integral H₃(SL₂) has order 120, its characteristic-localized part has order 24, B has order 3, and the two Bloch-map kernels have orders 40 and 8. At q=4 the corresponding orders are 30,15,5 and kernels 6,3. At q=7,n=3, K₃/n has order three while B/n=0, showing why the root coprimality condition matters. For ℚ, the Rogers values π²/12 and −π²/4 on [2] and [−1] sum to −π²/6, proving exact order six for c.
@@ -2242,6 +2263,8 @@ The supply direction for this interface is K3BlochGroups Layer 3 → ColemanInte
 
 Polylogarithms Layer 2 consumes the normalized K₃-to-Bloch map of Layer 4 for its descended real regulator and its Borel normalization, and its Layer 4 consumes the rational-curve presentation of §4.21 and the specialization lemma of §3.12. PadicHodgeRegulators consumes the Layer 3 carriers (§§3.1, 3.3–3.6); the configuration map, the natural Suslin sequence and its rational isomorphism (§§4.12–4.14, 4.20, 6.6) for its evaluation of the complex regulator on Bloch classes; and the root classes and finite quotients (§§6.3–6.6) for its local K₃ calculation. The weight-two regulator comparisons and their analytic scalars belong to these two consumers; this roadmap supplies them only the algebraic maps that those comparisons evaluate. HabiroNumberFields is an anticipated consumer of the integral maps, finite-field conventions and finite-coefficient comparison; no section-specific contract is asserted for it. EllipticKTheory is an anticipated consumer of the indecomposable quotient (§2.1), the two-torsion kernel bound (§2.2), the rational rank (§2.5) and the Suslin sequence (§4.20). The all-curve Goncharov kernel does not disappear through one of these consumer comparisons.
 
+CohomologyOfGroups §8.4 consumes §5.9: the r-period, the least d≥2 with H_(d−1)(G,ℤ₍ᵣ₎) cyclic of order |G|ᵣ, is the period computed by finiteGroup_period_fromSylow in §5.2.
+
 ## Scope and ownership
 
 This roadmap owns the degree-three comparisons, the Bloch presentations and their exact convention maps, the frame and projective-configuration calculations needed for the Suslin map, and the finite-witness interfaces built on them. It does not construct general algebraic K-theory or the analytic dilogarithm. Every occurrence of K₃ refers to Quillen K-theory supplied below, and every abstract isomorphism with a cyclic group is distinguished from a natural comparison map.
@@ -2278,11 +2301,13 @@ The target signatures use Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and
 
 Use `Rep.trivial`, `groupHomology`, `groupHomology.inhomogeneousChains`, `groupHomology.cycles`, `groupHomology.cyclesMk`, `groupHomology.iCycles`, `groupHomology.toCycles`, `groupHomology.π`, `groupHomology.chainsMap` and `groupHomology.map` from `Mathlib/RepresentationTheory/Homological/GroupHomology/{Basic,LowDegree,Functoriality}.lean`. Use the actual cycles object and homology projection. Degree-n chains are finitely supported functions on `Fin n → G`; the generic differential supplies degree four, beyond the low-degree triple notation. Integral coefficients are `Rep.trivial ℤ G ℤ` in universe zero; for G in universe u transport them to `ULift.{u} ℤ`. Likewise transport localized coefficients to `ULift.{u} (Localization (Submonoid.powers (p : ℤ)))`.
 
-Use `FreeAbelianGroup`, `Finsupp`, `TensorProduct`, `Submodule`, `AddSubgroup`, `QuotientAddGroup`, `⋀[R]^n M`, `exteriorPower.ιMulti`, `Matrix.GeneralLinearGroup`, `Matrix.SpecialLinearGroup`, `Projectivization`, `Basis`, `LinearMap.toMatrix`, `Algebra.norm`, `Localization` and `ZMod` for the algebraic carriers. `Rep.FiniteCyclicGroup.groupHomologyIsoOdd` and `Rep.FiniteCyclicGroup.groupHomologyIsoEven` in `Mathlib/RepresentationTheory/Homological/GroupHomology/FiniteCyclic.lean` supply cyclic homology via the norm complex for actual cyclic representations over a commutative coefficient ring. The map calculations are §4.15's additional targets.
+Use `FreeAddCommGroup`, `Finsupp`, `TensorProduct`, `Submodule`, `AddSubgroup`, `QuotientAddGroup`, `⋀[R]^n M`, `exteriorPower.ιMulti`, `Matrix.GeneralLinearGroup`, `Matrix.SpecialLinearGroup`, `Projectivization`, `Basis`, `LinearMap.toMatrix`, `Algebra.norm`, `Localization` and `ZMod` for the algebraic carriers. `Rep.FiniteCyclicGroup.groupHomologyIsoOdd` and `Rep.FiniteCyclicGroup.groupHomologyIsoEven` in `Mathlib/RepresentationTheory/Homological/GroupHomology/FiniteCyclic.lean` supply cyclic homology via the norm complex for actual cyclic representations over a commutative coefficient ring. The map calculations are §4.15's additional targets.
 
 Use `IsCoveringMap.existsUnique_continuousMap_lifts`, `IsCoveringMap.liftHomotopy` and `HSpace` for the covering multiplication of §1.5. The pinned `HSpace` gives a continuous multiplication, a unit, its value at the pair of units and unit homotopies relative to the unit; associativity and commutativity are not fields of that class. Mathlib's first-order language, formulas, structure semantics and elementary-embedding carriers support the real-closed-field theorem in §5.8.
 
 For §3.12 use `AlgebraicGeometry.Scheme.functionField` and its `IsFractionRing (X.presheaf.stalk x) X.functionField` instance in `Mathlib/AlgebraicGeometry/FunctionField.lean`, under `IsIntegral X`. Use `AlgebraicGeometry.Scheme.residueField`, `Scheme.residue` and `Scheme.descResidueField` in `Mathlib/AlgebraicGeometry/ResidueField.lean` for the stalk residue field, its quotient map and the residue-field map induced by a rational point. The function-field instance needs integrality; the residue-field definition alone does not identify the residue field with the base field.
+
+For §5.9 use `Sylow.conj_eq_normalizer_conj_of_mem` in `Mathlib/GroupTheory/Sylow.lean` at the repository's pin `9a422c5`, Burnside's fusion theorem for a commutative Sylow p-subgroup P: if x and g⁻¹xg both lie in P, then g⁻¹xg=n⁻¹xn for some n in the normalizer of P.
 
 ### From Tau Ceti
 
@@ -2298,7 +2323,7 @@ For §3.12 use `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_smooth` in
 
 ### From TauCetiRoadmap.GeneralAlgebraicKTheory
 
-Sections 3.3–3.4 expose AlgebraicKTheory A1's stable GL(A)⊃E(A), entrywise ring maps and finite-stage colimits through their finite-stage identity aliases, and transport A1's Whitehead theorem to them, for associative unital A. Sections 3.2, 3.12 and 3.14 identify πₙ(BGL(A)⁺) with Kₙ(A) for n≥1. Sections 7.4 and 1.8 supply the external product K₂(A)×K₁(ℤ)→K₃(A⊗ℤ) and its right-unit comparison; commutativity of A is unnecessary. Sections 13.8a–c supply Brauer lifting, the Adams fixed-fibre model and Quillen's finite-field computation, including K₂(𝔽q)=0 and |K₃(𝔽q)|=q²−1, with continuity to algebraic closures of finite fields. Sections 7.4–7.6 supply the internal product of a commutative ring A and the class [u]∈K₁(A) of a unit u, from which §2.1 forms the triple unit products [a]·[b]·[c]∈K₃(A).
+Sections 3.3–3.4 expose AlgebraicKTheory A1's stable GL(A)⊃E(A), entrywise ring maps and finite-stage colimits through their finite-stage identity aliases, and transport A1's Whitehead theorem to them, for associative unital A. Sections 3.2, 3.12 and 3.14 identify πₙ(BGL(A)⁺) with Kₙ(A) for n≥1. Sections 7.4 and 7.9 supply the external product K₂(A)×K₁(ℤ)→K₃(A⊗ℤ) and its right-unit comparison; commutativity of A is unnecessary. Sections 13.8a–c supply Brauer lifting, the Adams fixed-fibre model and Quillen's finite-field computation, including K₂(𝔽q)=0 and |K₃(𝔽q)|=q²−1, with continuity to algebraic closures of finite fields. Sections 7.4–7.6 supply the internal product of a commutative ring A and the class [u]∈K₁(A) of a unit u, from which §2.1 forms the triple unit products [a]·[b]·[c]∈K₃(A).
 
 ### From TauCetiRoadmap.AlgebraicKTheory
 
