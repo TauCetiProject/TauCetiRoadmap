@@ -791,7 +791,7 @@ ComplexComparisonPartII C3.2f.2 `picardZeroCriterion`
 over a non-Noetherian base through noetherian approximation is part of this target. A nonreduced
 affine base and a disconnected base are both covered; nothing here says that an abelian scheme over
 an arbitrary base is projective. *Needs:* A0.3, A1.1; SchemeAndStackFoundations
-§1.17 (`artinBootstrap`), SchemeAndStackFoundations §1.8 (`isAlgebraicSpace_pullback`), SchemeAndStackFoundations
+§1.14a (`artinBootstrap`), SchemeAndStackFoundations §1.8 (`isAlgebraicSpace_pullback`), SchemeAndStackFoundations
 §§1.9 and 1.13 (proper and group algebraic spaces); AlgebraicModuliForArithmeticGeometry §7.6.1 (`relativePicardSheaf`);
 ComplexComparisonPartII C3.2f.2 (`picardZeroCriterion`).
 
@@ -1208,7 +1208,7 @@ AbelianQuotient.kernel_rank (`ker q = H` and `rk q = rk H`). `Suggested.lean` st
 the scheme-theoretic kernel, the rank and the universal property as
 `AbelianScheme.exists_abelianQuotient`. *Needs:* A2.1, A3.1;
 ModularCurves 0E; SchemeAndStackFoundations §§1.5–1.6 (quotient sheaves), SchemeAndStackFoundations §§1.13 and 1.15
-(the induced group law and the `H`-torsor `q`), SchemeAndStackFoundations §1.17 (`artinBootstrap`); AlgebraicModuliForArithmeticGeometry §3.5
+(the induced group law and the `H`-torsor `q`), SchemeAndStackFoundations §1.14a (`artinBootstrap`); AlgebraicModuliForArithmeticGeometry §3.5
 (`ModuliDescent.finiteQuotientComparison`).
 
 **Checks.**
@@ -3995,7 +3995,7 @@ algebra. These targets use no cohomological trace formula. The abelian cohomolog
   (§7.8, `properSpaceCompletionEquivalence`).
 - *SchemeAndStackFoundations.* Layer 1: descent of modules (§1.1), algebraic spaces
   (§§1.3–1.4), quotient sheaves (§§1.5–1.6), fibre products (§1.8,
-  `isAlgebraicSpace_pullback`), torsors (§1.15) and Artin's bootstrap (§1.17,
+  `isAlgebraicSpace_pullback`), torsors (§1.15) and Artin's bootstrap (§1.14a,
   `artinBootstrap`). Layer 2: higher direct images on sites (§2.1) and quasi-coherent
   cohomology (§2.6, `qcoh_higherDirectImages`). Layer 3, §3.8: invariant differentials
   (`invariant_differentials`). Layer 4: thickenings and formal smoothness (§4.1), formal
@@ -4336,7 +4336,7 @@ itself a target here.
 SchemeAndStackFoundations §1.5 supplies the fppf quotient sheaf of any pre-relation
 and its universal property. Its §1.6 algebraic-space quotient theorem requires an
 étale equivalence relation. For non-étale finite flat kernels, A3.3 instead uses
-§1.17 `artinBootstrap`: an fppf sheaf with a cover by an algebraic space is algebraic
+§1.14a `artinBootstrap`: an fppf sheaf with a cover by an algebraic space is algebraic
 when that cover is representable by algebraic spaces, flat, locally of finite
 presentation and fppf locally surjective. The kernel pair `A ×_S H` proves these
 cover properties for `A → A/H`, using ModularCurves 0E's effective descent of finite
