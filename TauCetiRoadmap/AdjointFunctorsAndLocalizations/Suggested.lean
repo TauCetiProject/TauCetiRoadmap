@@ -113,12 +113,12 @@ def HasLeftAdjoint {C D : SSet.{u}} (G : D ⟶ C) : Prop :=
 
 /-- 2.1.2. `LFun(C, D)`: the full subcategory of `Fun(C, D)` on the functors with a right
 adjoint. -/
-def leftAdjointFunctors (C D : SSet.{u}) : ((ihom C).obj D).Subcomplex :=
+abbrev leftAdjointFunctors (C D : SSet.{u}) : ((ihom C).obj D).Subcomplex :=
   ((ihom C).obj D).fullEnhancedSubcategory fun v ↦ HasRightAdjoint (ihomObj₀Equiv C D v)
 
 /-- 2.1.2. `RFun(D, C)`: the full subcategory of `Fun(D, C)` on the functors with a left
 adjoint. -/
-def rightAdjointFunctors (D C : SSet.{u}) : ((ihom D).obj C).Subcomplex :=
+abbrev rightAdjointFunctors (D C : SSet.{u}) : ((ihom D).obj C).Subcomplex :=
   ((ihom D).obj C).fullEnhancedSubcategory fun v ↦ HasLeftAdjoint (ihomObj₀Equiv D C v)
 
 /-- 2.2.1. The `2`-morphism `[α] : f ⟶ g` of the strict bicategory `SSet.QCat.bicategory` given by
@@ -264,8 +264,9 @@ theorem leftAdjointsWithUnit_contractible {C D : SSet.{u}} [C.Quasicategory] [D.
       (Nonempty ((leftAdjointsWithUnit G : SSet.{u}) _⦋0⦌) ↔ HasLeftAdjoint G) := by
   sorry
 
-/-- 6.2.3 (HTT, Prop. 5.2.6.2, on cores). The cores of `LFun(C, D)` and `RFun(D, C)` are homotopy
-equivalent, by a map sending each functor to a right adjoint of it. -/
+/-- 6.2.3 (a consequence on cores of the equivalence `LFun(C, D) ≃ RFun(D, C)ᵒᵖ` of HTT,
+Prop. 5.2.6.2). The cores of `LFun(C, D)` and `RFun(D, C)` are homotopy equivalent, by a map
+sending each functor to a right adjoint of it. -/
 theorem exists_homotopyEquiv_core_leftAdjointFunctors {C D : SSet.{u}} [C.Quasicategory]
     [D.Quasicategory] :
     ∃ (φ : ((leftAdjointFunctors C D : SSet.{u}).core : SSet.{u}) ⟶

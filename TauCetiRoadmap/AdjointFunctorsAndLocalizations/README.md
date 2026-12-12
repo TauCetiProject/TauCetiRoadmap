@@ -967,8 +967,9 @@ forms follow by passing to opposites (§2.1.2) and from §6.2.1 (3).
   isomorphism class whose automorphism group is the group of natural automorphisms of `id_{BG₀}`, the centre
   `Z(G₀) = ℤ/2`; its `π₁` is `ℤ/2 ≠ 0`. The pairs `(G, η)` form a contractible Kan complex by §6.2.2.
 
-**6.2.3.** Prove that the cores of left and right adjoints are homotopy equivalent (HTT, Prop. 5.2.6.2, p. 360, on
-cores; Kerodon, Rem. 6.2.1.19, tag 02F3, on `π₀`). Let `Adj(C, D)` be the full simplicial subset of
+**6.2.3.** Prove that the cores of left and right adjoints are homotopy equivalent (a consequence on cores of the
+equivalence `LFun(C, D) ≃ RFun(D, C)ᵒᵖ` of HTT, Prop. 5.2.6.2, p. 360; on `π₀`, a consequence of the equivalence of
+homotopy categories of Kerodon, Rem. 6.2.1.19, tag 02F3). Let `Adj(C, D)` be the full simplicial subset of
 `(Fun(C, D) × Fun(D, C)) ×_{Fun(C, C)} Fun(C, C)_{id_C/}` (the pullback of the coslice along `(F, G) ↦ G ∘ F`) on the
 triples `(F, G, η)` with `η` a unit. The projections `Adj(C, D)^≃ → LFun(C, D)^≃` and `Adj(C, D)^≃ → RFun(D, C)^≃` are
 trivial Kan fibrations; hence there is a homotopy equivalence `LFun(C, D)^≃ ≃ RFun(D, C)^≃` carrying each functor to a
@@ -1906,7 +1907,14 @@ duality in monoidal ∞-categories; and monoidal localization.
 
 The HTT-based InfinityCategoryTheory family has a roadmap AdjunctionsAndLocalizations on the same subject (adjunctions
 in `SSet.QCat.bicategory`, correspondences, reflective localizations, `C[W⁻¹]`) built on that family's foundations.
-The two are alternative plans of one subject for two foundations; neither supplies the other.
+This roadmap owns the results the two state in common: the agreement of the definitions of adjunction (HTT, Prop.
+5.2.2.8; §5.1.3, §6.1.2), the representability criterion for adjoints (HTT, Prop. 5.2.4.2; §6.1.3), the
+characterization of localization functors (HTT, Prop. 5.2.7.4; §4.2.3, §4.3.3), reflective subcategories as the full
+subcategories with a left adjoint inclusion (HTT, Prop. 5.2.7.8; §4.2.4), reflective localizations as localizations
+(HTT, Prop. 5.2.7.12; §9.1.3) and the theory of the localization at a collection of morphisms beyond Tau Ceti's
+(Layer 8). That roadmap is not a supplier here: it rests on the HTT-based family's own Parts
+InfinityCategoryFoundations, CartesianFibrations and LimitsAndKanExtensions, not on the Parts cited above, and it uses
+Kan extensions, which the index of this roadmap's family plans in Part LimitsAndKanExtensions, after this roadmap.
 
 Neighbouring roadmaps that use the same notions and consume no section here: EnhancedDerivedSheaves §E0.3 and §E3.4
 (relative localization at a set of edges, which it takes from BordismFormalGroups F6.5, and `SSet.QCat.bicategory`
