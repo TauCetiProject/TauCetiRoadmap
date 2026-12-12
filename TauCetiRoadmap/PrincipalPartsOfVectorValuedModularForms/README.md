@@ -971,12 +971,15 @@ be circular.
 weight-two prerequisite before any vector obstruction or dual fundamental matrix.
 Use the native unshifted invariant `j=E₄³/Δ` and
 `D=(2πi)⁻¹ d/dτ`; set `ω=E₄²E₆/Δ`. For an actual scalar weak form f
-of weight two, elliptic covariance forces a zero of order at least one at i
-and at least two at ρ. Native JInputs' simple E₆/E₄ zero orders,
+of weight two, elliptic covariance forces a zero of order at least one at
+every point of the SL₂(ℤ)-orbit of i and at least two at every point of
+the SL₂(ℤ)-orbit of ρ. Native JInputs' simple E₆/E₄ zero orders,
 nonvanishing Δ and scalar valence show that ω has exactly these zero orders
-and no other upper-half-plane zeros. Construct the analytic extension h of
-f/ω across those zeros; total pointwise division's value at a zero is not
-that extension. Prove h is holomorphic, exactly invariant and meromorphic
+at the corresponding orbit points and no zeros outside these two orbits.
+Transport the local orders of f and ω along each orbit using their weight-two
+covariance; the factor `(cτ+d)²` is nonzero on the upper half-plane.
+Construct the analytic extension h of f/ω across every point of both orbits;
+total pointwise division's value at a zero is not that extension. Prove h is holomorphic, exactly invariant and meromorphic
 at the actual cusp, then consume
 `TauCeti.ModularForm.exists_aeval_j_eq` from
 `TauCeti/NumberTheory/ModularForms/LevelOne/WeaklyHolomorphic.lean`,
@@ -996,11 +999,21 @@ vector-duality premise. It retains the original residue route as an alternative.
 Both routes feed the same actual scalar-product/finite-pairing comparison above;
 neither establishes §3.2's perfectness or complete reconstruction.
 
-*Needs for this alternative:* native JInputs' actual j and elliptic zero-order
-suppliers; LevelOne/WeaklyHolomorphic's actual polynomial-in-j theorem;
-scalar valence for E₄/E₆; local analytic quotient extension; normalized derivative
-and all-integer Laurent coefficient adapters. These are scalar consumers of the
-existing ModularForms foundation, not a second automorphic carrier.
+*Needs for this alternative:* native JInputs' actual j and
+`TauCeti.ModularForm.analyticOrderAt_E₄_comp_ofComplex_ρ` /
+`TauCeti.ModularForm.analyticOrderAt_E₆_comp_ofComplex_I` in
+`TauCeti/Analysis/Complex/ModularForms/LevelOne/JInputs.lean`;
+`TauCeti.ModularForm.valence_formula` in
+`TauCeti/NumberTheory/ModularForms/LevelOne/ValenceFormula.lean`;
+`TauCeti.ModularForm.exists_aeval_j_eq` in LevelOne/WeaklyHolomorphic.lean;
+`Derivative.normalizedDerivOfComplex_E₄` in
+`Mathlib/NumberTheory/ModularForms/LevelOne/RamanujanFormula.lean` and
+`ModularForm.normalizedDerivOfComplex_discriminant` in
+`Mathlib/NumberTheory/ModularForms/Discriminant.lean`.
+The two local consumers are analytic quotient extension, including transport
+along both complete elliptic orbits, and the actual all-integer Laurent
+coefficient derivative adapter. These are scalar consumers of the existing
+ModularForms foundation, not a second automorphic carrier.
 
 **Checks.** The pairing uses p(n) with b(-n), including n=0. A Hermitian pairing
 would be antilinear and does not give this obstruction. General -λ-holomorphic
@@ -1591,7 +1604,7 @@ exponent coefficient with that of F. Complete function equality additionally
 requires the invariant constant normalization. An automorphic integral with
 a nonzero shadow fails the modular-function hypothesis; existence of F alone
 does not prove the obstruction pairing or shadow vanishing. Whalen
-arXiv:1406.0571v2 Definition3 and Theorem1 are subject to this qualification.
+arXiv:1406.0571v2 Definition 3 and Theorem 1 are subject to this qualification.
 Dual obstructions, existence, effective zeta bounds, all-index arithmetic,
 enumeration and realization predicates remain independent.
 
@@ -1687,7 +1700,7 @@ bundle results or a general xi-surjectivity theorem.
 §§7.7–7.8 owns continuation spaces and minimal scalar
 operators; none is reconstructed here. [VectorValuedModularFunctions §3.2](../VectorValuedModularFunctions/README.md)
 owns all-cusp polar-plus-zero uniqueness for unitary weight-zero forms using
-a local maximum argument. Section4.6a consumes its §§1.3,3.1–3.2 in the
+a local maximum argument. Section 4.6a consumes its §§1.3,3.1–3.2 in the
 full-group finite-image specialization; only the strict actual-exponent/gauge
 dictionary and the stated Rademacher consumer are new here.
 Its congruence-kernel coefficient comparison remains independent. Section 4.6
@@ -1767,8 +1780,8 @@ does not prove those wider principal-part results.
 ## References and source qualification
 
 - Daniel Whalen, *Vector-valued Rademacher sums and automorphic integrals*,
-  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2), Definition3 and
-  Theorem1. The automorphic-integral/shadow conclusion is not by itself an
+  [arXiv:1406.0571v2](https://arxiv.org/abs/1406.0571v2), Definition 3 and
+  Theorem 1. The automorphic-integral/shadow conclusion is not by itself an
   ordinary modular-function theorem; §4.6a requires the exact modularity,
   polar-data and invariant-constant inputs separately.
 - Knopp–Mason, *Logarithmic vector-valued modular forms*,
