@@ -22,21 +22,20 @@ squared Frobenius norm of the Hessian, and `frobSq a = Σ_{i,j} a_{ij}²` is tha
 the rotated sector `rotatedSector ω = {z ≠ 0 : |arg z| < ω/2}`, where `z^{π/ω}` is Mathlib's
 principal power.
 
-Stated here: smooth convex approximation (§1.1); Kadlec's theorem for the Dirichlet problem
-(§1.3); the Miranda–Talenti estimate and its sharpness (§2.1); Cordes' condition, its algebra, the
-plane and the sharpness field `I + b x̂ ⊗ x̂` (§2.2); the Dirichlet singular function of a sector,
-its integrability and its dual (§3.1); the mixed singular function `Im √z`, and the first
-Neumann and mixed singular functions of a sector with their integrability (§4.1); Hardy's
-inequality for `p = 2` (§5.1); the Dirichlet, mixed and Neumann pencils of a sector (§5.3); the
-algebra of the vertex exponent of the Laplacian (§6.3); the biharmonic functions `r^{λ+1}F(θ)` in an
-angle vanishing with `F′` on the sides (§10.1); and Moffatt's angle (§10.2).
+Stated here: smooth convex approximation (§1.1); Kadlec's theorem for the Dirichlet and Neumann
+problems (§1.3); the Miranda–Talenti estimate and its sharpness (§2.1); Cordes' condition, its
+algebra, the plane, strong solutions and the sharpness field `I + b x̂ ⊗ x̂` (§2.2); the Dirichlet
+singular function of a sector, its integrability and its dual (§3.1); the mixed singular function
+`Im √z`, and the first Neumann and mixed singular functions of a sector with their integrability
+(§4.1); Hardy's inequality for `p = 2` (§5.1); the Dirichlet, mixed and Neumann pencils of a sector
+(§5.3); the algebra of the vertex exponent of the Laplacian (§6.3); the biharmonic functions
+`r^{λ+1}F(θ)` in an angle vanishing with `F′` on the sides (§10.1); and Moffatt's angle (§10.2).
 
 Partial forms. Each README item says so.
-- `kadlec_dirichlet` bounds the `L²` norm of the operator norm of the Hessian, which is at most the
-  Frobenius norm of the README (Conventions and §1.3).
 - `integral_hessian_sq_le_integral_laplacian_sq` is §2.1's estimate for `u` of class `C²` near `Ω̄`
   vanishing on `∂Ω`, and `integral_hessian_sq_eq_of_hasCompactSupport` its sharpness for `C²`
   functions with compact support (§2.1).
+- `cordes_strong_solution` states the existence and uniqueness without the bound (§2.2).
 - `isCordes_one_add_proj_iff` is stated at one unit vector `x̂`, which is the condition at every
   `x ≠ 0`, and `integrableOn_hessian_sq_norm_rpow_iff` is the Hessian part of the membership of
   `|x|^α − 1` in `H²(B_1)` (§2.2).
@@ -66,11 +65,10 @@ Partial forms. Each README item says so.
 Stated in the README only, each for the reason given:
 - §1.1's uniform geometry: it needs the Lipschitz character of the domains `Ω_δ`, and Tau
   Ceti's `Set.IsLipschitzDomainWith` lives on `ℝ × E`, not on `EuclideanSpace ℝ (Fin d)`;
-- §1.2's boundary identities, §1.3's Neumann and variable-coefficient statements, §2.2's strong
-  solutions, and the rest of its counterexample (`|x|^α − 1 ∈ H¹₀(B_1)`, and `log|x|` at
-  `b = d − 2`): they need the second fundamental form of a smooth boundary, the weak Neumann
-  problem, and Sobolev functions on domains with variable coefficients, which this file does not
-  define;
+- §1.2's boundary identities, §1.3's variable-coefficient statement, and the rest of §2.2's
+  counterexample (`|x|^α − 1 ∈ H¹₀(B_1)`, and `log|x|` at `b = d − 2`): they need the second
+  fundamental form of a smooth boundary, the weak form of `−div(A∇u) + cu = f`, and the weak
+  derivatives of these explicit functions, which this file does not define;
 - §3.1's fractional statements and expansion, §4.1's `H²` criterion, §3.2, §4.2, §§6.5–6.6, and
   Layers 8 and 9: they need the spaces `H^s` and `W^{2,p}` on polygons and polyhedra, singular
   expansions and the Fredholm index of operators on them;
@@ -122,16 +120,34 @@ def IsWeakLaplaceDirichlet (Ω : Opens (EuclideanSpace ℝ (Fin d)))
     ⟪W1p.gradient (u : W1p volume Ω 2), W1p.gradient (v : W1p volume Ω 2)⟫_ℝ =
       ⟪f, W1p.value (v : W1p volume Ω 2)⟫_ℝ
 
+/-- The entry `∂_i∂_j u` of the Hessian of `u ∈ H²(Ω)`, read off Tau Ceti's weak gradient. -/
+def hessEntry (Ω : Opens (EuclideanSpace ℝ (Fin d))) (w : Wkp volume Ω 2 2) (i j : Fin d)
+    (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
+  (Wkp.iteratedGradient 1 w x : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d))
+    (EuclideanSpace.single i 1) j
+
 /-- **§1.3, Kadlec's theorem (Dirichlet).** On a bounded convex open set, the weak solution
-of `−Δu = f` lies in `H²(Ω)`, and the `L²` norm of its Hessian is at most `‖f‖`. The Hessian is
-measured in the operator norm (README, Conventions). -/
+of `−Δu = f` lies in `H²(Ω)`, and `∫_Ω |∇²u|² ≤ ‖f‖²` with the Frobenius norm. -/
 theorem kadlec_dirichlet (Ω : Opens (EuclideanSpace ℝ (Fin d)))
     (hΩc : Convex ℝ (Ω : Set (EuclideanSpace ℝ (Fin d))))
     (hΩb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
     (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))))
     (u : W1p0 volume Ω 2) (hu : IsWeakLaplaceDirichlet Ω f u) :
     ∃ w : Wkp volume Ω 2 2, Wkp.firstOrder 1 w = (u : W1p volume Ω 2) ∧
-      ‖Wkp.iteratedGradient 1 w‖ ≤ ‖f‖ := sorry
+      ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))), ∑ i, ∑ j, hessEntry Ω w i j x ^ 2 ≤ ‖f‖ ^ 2 :=
+    sorry
+
+/-- **§1.3, Kadlec's theorem (Neumann).** On a bounded convex open set, every weak solution
+`u ∈ H¹(Ω)` of the Neumann problem `−Δu = f`, tested against every `v ∈ H¹(Ω)`, lies in `H²(Ω)`,
+and `∫_Ω |∇²u|² ≤ ‖f‖²`. -/
+theorem kadlec_neumann (Ω : Opens (EuclideanSpace ℝ (Fin d)))
+    (hΩc : Convex ℝ (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hΩb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))))) (u : W1p volume Ω 2)
+    (hu : ∀ v : W1p volume Ω 2, ⟪W1p.gradient u, W1p.gradient v⟫_ℝ = ⟪f, W1p.value v⟫_ℝ) :
+    ∃ w : Wkp volume Ω 2 2, Wkp.firstOrder 1 w = u ∧
+      ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))), ∑ i, ∑ j, hessEntry Ω w i j x ^ 2 ≤ ‖f‖ ^ 2 :=
+    sorry
 
 /-! ### Layer 2: Miranda–Talenti and Cordes -/
 
@@ -139,6 +155,15 @@ theorem kadlec_dirichlet (Ω : Opens (EuclideanSpace ℝ (Fin d)))
 def hessianSq (u : EuclideanSpace ℝ (Fin d) → ℝ) (x : EuclideanSpace ℝ (Fin d)) : ℝ :=
   ∑ i, ∑ j,
     (iteratedFDeriv ℝ 2 u x ![EuclideanSpace.single i 1, EuclideanSpace.single j 1]) ^ 2
+
+/-- **§2.1, the Miranda–Talenti estimate.** On a bounded convex open set, every
+`u ∈ H²(Ω) ∩ H¹₀(Ω)` has `∫_Ω |∇²u|² ≤ ∫_Ω (Δu)²`, with `Δu = Σ_i ∂_i∂_i u`. -/
+theorem miranda_talenti (Ω : Opens (EuclideanSpace ℝ (Fin d)))
+    (hΩc : Convex ℝ (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hΩb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (u : W1p0 volume Ω 2) (w : Wkp volume Ω 2 2) (hw : Wkp.firstOrder 1 w = (u : W1p volume Ω 2)) :
+    ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))), ∑ i, ∑ j, hessEntry Ω w i j x ^ 2 ≤
+      ∫ x in (Ω : Set (EuclideanSpace ℝ (Fin d))), (∑ i, hessEntry Ω w i i x) ^ 2 := sorry
 
 /-- **§2.1, the Miranda–Talenti estimate** for `u` of class `C²` on a neighbourhood of `Ω̄`
 vanishing on `∂Ω`: `∫_Ω |∇²u|² ≤ ∫_Ω (Δu)²` on a bounded convex open set. -/
@@ -161,12 +186,12 @@ def frobSq (a : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
 def IsCordes (a : Matrix (Fin d) (Fin d) ℝ) (ε : ℝ) : Prop :=
   a ≠ 0 ∧ 0 < ε ∧ ε ≤ 1 ∧ ((d : ℝ) - 1 + ε) * frobSq a ≤ (Matrix.trace a) ^ 2
 
-/-- **§2.2, algebra: the identity.** With `γ = tr a/|a|²`, `|γa − I|² = d − (tr a)²/|a|²`. -/
+/-- **§2.2, sanity check of `frobSq`.** With `γ = tr a/|a|²`, `|γa − I|² = d − (tr a)²/|a|²`. -/
 theorem frobSq_smul_sub_one (a : Matrix (Fin d) (Fin d) ℝ) :
     frobSq ((Matrix.trace a / frobSq a) • a - 1) = (d : ℝ) - Matrix.trace a ^ 2 / frobSq a :=
   sorry
 
-/-- **§2.2, algebra: the bound.** With `γ = tr a/|a|²`, `|γa − I|² ≤ 1 − ε`. -/
+/-- **§2.2, sanity check of `IsCordes`.** With `γ = tr a/|a|²`, `|γa − I|² ≤ 1 − ε`. -/
 theorem frobenius_smul_sub_one_le {a : Matrix (Fin d) (Fin d) ℝ} {ε : ℝ} (h : IsCordes a ε) :
     frobSq ((Matrix.trace a / frobSq a) • a - 1) ≤ 1 - ε := sorry
 
@@ -176,6 +201,21 @@ theorem isCordes_of_two {a : Matrix (Fin 2) (Fin 2) ℝ} (ha : a.IsSymm) {lam La
     (hlam : 0 < lam) (hlow : ∀ ξ : Fin 2 → ℝ, lam * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ a *ᵥ ξ)
     (hup : ∀ ξ : Fin 2 → ℝ, ξ ⬝ᵥ a *ᵥ ξ ≤ Lam * (ξ ⬝ᵥ ξ)) :
     IsCordes a (2 * lam * Lam / (lam ^ 2 + Lam ^ 2)) := sorry
+
+/-- **§2.2, strong solutions.** On a bounded convex open set, let `a` be measurable, bounded and
+symmetric, with `a(x)ξ · ξ ≥ λ|ξ|²` and Cordes' condition with `ε` at every point. For
+`f ∈ L²(Ω)` exactly one `u ∈ H²(Ω) ∩ H¹₀(Ω)` has `a : ∇²u = f` almost everywhere. -/
+theorem cordes_strong_solution (Ω : Opens (EuclideanSpace ℝ (Fin d)))
+    (hΩc : Convex ℝ (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    (hΩb : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin d))))
+    {a : EuclideanSpace ℝ (Fin d) → Matrix (Fin d) (Fin d) ℝ}
+    (ham : ∀ i j, Measurable fun x => a x i j) (hab : ∃ C, ∀ x i j, |a x i j| ≤ C)
+    (has : ∀ x, (a x).IsSymm) {lam ε : ℝ} (hlam : 0 < lam)
+    (hlow : ∀ x, ∀ ξ : Fin d → ℝ, lam * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ a x *ᵥ ξ) (hc : ∀ x, IsCordes (a x) ε)
+    (f : Lp ℝ 2 (volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d))))) :
+    ∃! w : Wkp volume Ω 2 2, (∃ u : W1p0 volume Ω 2, Wkp.firstOrder 1 w = u) ∧
+      ∀ᵐ x ∂(volume.restrict (Ω : Set (EuclideanSpace ℝ (Fin d)))),
+        ∑ i, ∑ j, a x i j * hessEntry Ω w i j x = f x := sorry
 
 /-- **§2.2, sharpness: the threshold.** For `d ≥ 3`, `b > −1` and a unit vector `v`, the matrix
 `I + b v ⊗ v` satisfies Cordes' condition with some `ε` if and only if `b < d/(d − 2)`. -/
@@ -363,18 +403,20 @@ theorem sector_neumann_pencil_iff {ω : ℝ} (hω : 0 < ω) (lam : ℂ) :
 def vertexExponent (d : ℕ) (μ : ℝ) : ℝ :=
   -((d : ℝ) - 2) / 2 + Real.sqrt ((((d : ℝ) - 2) / 2) ^ 2 + μ)
 
-/-- **§6.3.** `λ⁺(μ)` solves `λ(λ + d − 2) = μ`. -/
+/-- **§6.3, sanity check of `vertexExponent`.** `λ⁺(μ)` solves `λ(λ + d − 2) = μ`. -/
 theorem vertexExponent_mul_add (d : ℕ) {μ : ℝ} (hμ : 0 ≤ μ) :
     vertexExponent d μ * (vertexExponent d μ + d - 2) = μ := sorry
 
-/-- **§6.3.** `λ⁺` is strictly increasing in `μ ≥ 0`. -/
+/-- **§6.3, sanity check of `vertexExponent`.** `λ⁺` is strictly increasing in `μ ≥ 0`. -/
 theorem vertexExponent_strictMono (d : ℕ) : StrictMonoOn (vertexExponent d) (Ici 0) := sorry
 
-/-- **§6.3, convex cones.** `λ⁺(μ) ≥ 1` if and only if `μ ≥ d − 1`. -/
+/-- **§6.3, sanity check of `vertexExponent`, convex cones.**
+`λ⁺(μ) ≥ 1` if and only if `μ ≥ d − 1`. -/
 theorem one_le_vertexExponent_iff (d : ℕ) {μ : ℝ} (hμ : 0 ≤ μ) :
     1 ≤ vertexExponent d μ ↔ (d : ℝ) - 1 ≤ μ := sorry
 
-/-- **§6.3, `H²` at a vertex in `ℝ³`.** `λ⁺(μ) > 1/2` if and only if `μ > 3/4`. -/
+/-- **§6.3, sanity check of `vertexExponent`, `H²` at a vertex in `ℝ³`.** `λ⁺(μ) > 1/2` if and
+only if `μ > 3/4`. -/
 theorem half_lt_vertexExponent_three_iff {μ : ℝ} (hμ : 0 ≤ μ) :
     1 / 2 < vertexExponent 3 μ ↔ 3 / 4 < μ := sorry
 

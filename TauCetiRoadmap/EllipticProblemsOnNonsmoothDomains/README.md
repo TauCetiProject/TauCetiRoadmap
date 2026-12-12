@@ -46,8 +46,9 @@ dimension `d ≥ 3`, and Layer 10 the corner singularities of the Lamé and Stok
 The main sources are Grisvard (1985), Kozlov, Maz'ya and Rossmann (1997, 2001), Maz'ya and Rossmann
 (2010), Dauge (1988, 1989), Kondratiev (1967), Kadlec (1964), Talenti (1965), Maugeri, Palagachev
 and Softova (2000), Nirenberg and Walker (1973), McOwen (1979), Lockhart and McOwen (1985), Savaré
-(1998), Kellogg and Osborn (1976), Williams (1952) and Moffatt (1964). The routes cite them by
-chapter, section or topic.
+(1998), Kellogg and Osborn (1976), Williams (1952), Moffatt (1964) and, for `p ≠ 2` in Layers 5
+and 6, Maz'ya and Plamenevskiĭ (1978). The routes cite Kadlec, Kondratiev and Lockhart–McOwen by
+theorem and page, and the others by chapter, section or topic.
 
 ## Conventions
 
@@ -59,8 +60,7 @@ chapter, section or topic.
   `Δ`), so the equations are written `−Δu = f`. `∇²u` is the Hessian, `|∇²u|² = Σ_{i,j} (∂_i∂_j u)²`
   its squared Frobenius norm (`hessianSq` in `Suggested.lean`) and `‖∇²u‖` the `L²` norm of `|∇²u|`.
   For a matrix field `a`, `a : ∇²u = Σ_{i,j} a_{ij}∂_i∂_j u`. Tau Ceti's `Wkp.iteratedGradient 1 u`
-  takes values in `E →L[ℝ] E` with the operator norm, which is at most the Frobenius norm;
-  `Suggested.lean` states Kadlec's bound in that weaker form.
+  takes values in `E →L[ℝ] E`; `hessEntry` in `Suggested.lean` reads off its entries `∂_i∂_j u`.
 - **Function spaces.** `W^{k,p}(Ω)` is Tau Ceti's `Wkp volume Ω p k`, `H^k = W^{k,2}`, and `H¹₀(Ω)`
   is Tau Ceti's `W1p0 volume Ω 2`. For real `s ≥ 0`, `H^s(Ω)` is
   FunctionSpacesOnDomainsAndBoundaries' restriction space, which is its `W^{s,2}(Ω)` on bounded
@@ -75,7 +75,7 @@ chapter, section or topic.
   §4.2's; weak Neumann and mixed solutions, with Dirichlet part `Γ_D` and Neumann part
   `Γ_N = ∂Ω ∖ Γ̄_D`, are PDE §4.5's, where `Γ_D` is the admissible boundary part. A Neumann problem
   has `Γ_D = ∅` and needs `∫_Ω f = 0`. `Suggested.lean` writes the weak Dirichlet problem for `−Δ`
-  as `IsWeakLaplaceDirichlet`.
+  as `IsWeakLaplaceDirichlet`, and the weak Neumann problem inline in `kadlec_neumann`.
 - **Polygons.** A bounded polygon is a bounded connected Lipschitz domain `Ω ⊂ ℝ²` whose boundary is
   a finite union of closed segments. Its corners `S_1, …, S_J` are the points of `∂Ω` near which
   `∂Ω` is not a single segment, together with, for a mixed problem, the points of a segment where
@@ -194,13 +194,14 @@ boundary has `ν` monotone, so `II ≥ 0`.
 
 ### 1.3 Kadlec's theorem
 
-Let `Ω ⊂ ℝ^d` be a nonempty bounded convex open set. Prove (Kadlec 1964; Grisvard, Chapter 3):
+Let `Ω ⊂ ℝ^d` be a nonempty bounded convex open set. Prove (Kadlec 1964, the theorem on p. 386,
+for the Dirichlet problem with Lipschitz coefficients and some constant; Grisvard, Chapter 3, for
+the constant `1` and the Neumann bullet):
 
 - **Dirichlet** (`kadlec_dirichlet`). For `f ∈ L²(Ω)` the weak solution `u ∈ H¹₀(Ω)` of `−Δu = f`
-  lies in `H²(Ω)` and `‖∇²u‖ ≤ ‖f‖_{L²(Ω)}`. `Suggested.lean` states the bound with the operator
-  norm of the Hessian.
+  lies in `H²(Ω)` and `‖∇²u‖ ≤ ‖f‖_{L²(Ω)}`.
 - **Neumann.** For `f ∈ L²(Ω)` with `∫_Ω f = 0`, every weak solution `u ∈ H¹(Ω)` of the Neumann
-  problem `−Δu = f` lies in `H²(Ω)` and `‖∇²u‖ ≤ ‖f‖_{L²(Ω)}`.
+  problem `−Δu = f` lies in `H²(Ω)` and `‖∇²u‖ ≤ ‖f‖_{L²(Ω)}` (`kadlec_neumann`).
 - **Variable coefficients.** Let `A : Ω̄ → ℝ^{d×d}` be Lipschitz with `A(x)ξ · ξ ≥ λ|ξ|²` and
   `|A(x)| ≤ Λ`, `λ > 0`, and `c ∈ L^∞(Ω)` with `c ≥ 0`. For `f ∈ L²(Ω)` the weak solution
   `u ∈ H¹₀(Ω)` of `−div(A∇u) + cu = f` lies in `H²(Ω)` and `‖u‖_{H²(Ω)} ≤ C‖f‖_{L²(Ω)}` with `C`
@@ -257,7 +258,7 @@ functions; Mathlib's gauge, convolution and implicit function theorem.
 Let `Ω ⊂ ℝ^d` be a nonempty bounded convex open set. Prove (Talenti 1965; Grisvard, Chapter 3;
 Maugeri–Palagachev–Softova, on the Miranda–Talenti estimate):
 
-- **Estimate.** For every `u ∈ H²(Ω) ∩ H¹₀(Ω)`, `‖∇²u‖ ≤ ‖Δu‖_{L²(Ω)}`
+- **Estimate** (`miranda_talenti`). For every `u ∈ H²(Ω) ∩ H¹₀(Ω)`, `‖∇²u‖ ≤ ‖Δu‖_{L²(Ω)}`
   (`integral_hessian_sq_le_integral_laplacian_sq` for `u ∈ C²` near `Ω̄` vanishing on `∂Ω`).
 - **Sharpness.** For `u ∈ C_c^∞(ℝ^d)`, `∫|∇²u|² = ∫(Δu)²`
   (`integral_hessian_sq_eq_of_hasCompactSupport`, for `u ∈ C²` with compact support), so the
@@ -290,7 +291,7 @@ when `(tr a)² ≥ (d − 1 + ε)|a|²`, `|a|` the Frobenius norm (`frobSq` for 
   measurable, bounded and symmetric with `a(x)ξ · ξ ≥ λ|ξ|²`, `λ > 0`, satisfying Cordes' condition
   with `ε` almost everywhere. For every `f ∈ L²(Ω)` there is exactly one `u ∈ H²(Ω) ∩ H¹₀(Ω)` with
   `a : ∇²u = f` almost everywhere, and `‖∇²u‖ ≤ ‖f‖/(λ(1 − √(1 − ε)))`. In the plane this holds for
-  every such `a`.
+  every such `a`. `cordes_strong_solution` states the existence and uniqueness.
 - **Sharpness** (`isCordes_one_add_proj_iff` at one unit vector, `laplacian_add_proj_rpow`, and
   `integrableOn_hessian_sq_norm_rpow_iff` for the Hessian of `|x|^α`). Let `d ≥ 3`, `b > −1` and
   `a(x) = I + b x̂ ⊗ x̂`, `x̂ = x/|x|`. Then `a` satisfies Cordes' condition with some `ε ∈ (0, 1]`
@@ -539,7 +540,7 @@ are those in which the transform is an isometry onto a space on a line `Re λ = 
 
 Let `K = K_G`, `l ∈ ℕ`, `1 < p < ∞` and `β ∈ ℝ`, and let `V^l_{p,β}(K)` be the closure of
 `C_c^∞(K̄ ∖ {0})` for the norm of the Conventions. Prove (Kozlov–Maz'ya–Rossmann 1997, on weighted
-spaces in a cone):
+spaces in a cone, for `p = 2`; Maz'ya–Plamenevskiĭ 1978 for `p ≠ 2`):
 
 - **Description.** `V^l_{p,β}(K)` is the space of `u ∈ W^{l,p}_loc(K̄ ∖ {0})` with finite norm.
 - **Dilations.** For `t > 0` and `u_t(x) = u(tx)`, `‖u_t‖_{V^l_{p,β}} = t^{l−β−d/p}‖u‖_{V^l_{p,β}}`.
@@ -682,8 +683,9 @@ Mathlib `Complex.sin_eq_zero_iff` and `Complex.cos_eq_zero_iff`.
 ### 5.4 The model problem in a cone
 
 Let `(L, B)` be as in §5.3, `l ≥ 2m` and `1 < p < ∞`, and let
-`𝒜_β : {u ∈ V^l_{p,β}(K) : Bu = 0} → V^{l−2m}_{p,β}(K)`, `u ↦ Lu`. Prove (Kondratiev 1967;
-Kozlov–Maz'ya–Rossmann 1997):
+`𝒜_β : {u ∈ V^l_{p,β}(K) : Bu = 0} → V^{l−2m}_{p,β}(K)`, `u ↦ Lu`. Prove (Kondratiev 1967,
+Theorem 1.1, pp. 215–216, for `p = 2` when the line carries no eigenvalue; Kozlov–Maz'ya–Rossmann
+1997 for the converse and the asymptotics when `p = 2`; Maz'ya–Plamenevskiĭ 1978 for `p ≠ 2`):
 
 - **Isomorphism.** `𝒜_β` is an isomorphism if and only if no eigenvalue of `𝔄` lies on the line
   `Re λ = l − β − d/p`.
@@ -732,7 +734,9 @@ coefficients on `Ω̄`, satisfying the Lopatinskii–Shapiro condition on `∂Ω
 parts at each `S_j` define a problem of §5.3 in `K_{G_j}` with pencil `𝔄_j`; Douglis–Nirenberg
 systems are included, with the Sobolev index of each component shifted by its weight. For
 `β⃗ = (β_1, …, β_J)` let `V^l_{p,β⃗}(Ω)` carry the weight `r_j^{p(β_j−l+|α|)}` near `S_j`. Prove
-(Kondratiev 1967; Kozlov–Maz'ya–Rossmann 1997):
+(Kondratiev 1967, Theorem 3.1, p. 233, for the Fredholm property when `p = 2` and the lines carry
+no eigenvalue; Kozlov–Maz'ya–Rossmann 1997 for the rest when `p = 2`; Maz'ya–Plamenevskiĭ 1978
+for `p ≠ 2`):
 
 - **Fredholm property.** `𝒜_{β⃗} : {u ∈ V^l_{p,β⃗}(Ω) : Bu = 0} → V^{l−2m}_{p,β⃗}(Ω)` is Fredholm if
   and only if, for every `j`, no eigenvalue of `𝔄_j` lies on the line `Re λ = l − β_j − d/p`.
@@ -756,7 +760,9 @@ PDE §1.6 (Rellich's theorem); Mathlib `ContinuousLinearMap.IsFredholm`.
 
 ### 6.2 Index jumps and asymptotics
 
-In the setting of §6.1, prove (Kozlov–Maz'ya–Rossmann 1997):
+In the setting of §6.1, prove (Kondratiev 1967, Theorem 3.2, p. 234, for the asymptotics when
+`p = 2`; Kozlov–Maz'ya–Rossmann 1997 for the index jumps when `p = 2`; Maz'ya–Plamenevskiĭ 1978
+for `p ≠ 2`; Dauge 1988 for the `H²` line):
 
 - **Index jumps.** If `β⃗` and `β⃗′` differ only in `β_j < β′_j`, and the lines `h = l − β_j − d/p`
   and `h′ = l − β′_j − d/p` carry no eigenvalue of `𝔄_j`, then
@@ -1009,7 +1015,10 @@ Route: compare the weights, `ρ^{−(δ−j)p−d} = r^{p(β_∞−l+j)}` for `|
 
 Let `Ω` be as in §7.1 with `∂Ω` smooth outside the vertices, and `(L, B)` as in §6.1, coinciding
 outside `B_R` with a problem of §5.3 in `K_G`, whose pencil `𝔄_∞` is the pencil at infinity. Prove
-(Nirenberg–Walker 1973; Lockhart–McOwen 1985; Kozlov–Maz'ya–Rossmann 1997):
+(Lockhart–McOwen 1985, Theorems 6.2 and 6.3, p. 434, and Theorem 9.1 with the paragraph after it,
+pp. 441–442, for the first two bullets when `G = S^{d−1}`; Nirenberg–Walker 1973 for operators
+with constant coefficients on `ℝ^d`; for a cross-section with boundary, and for the asymptotics,
+the route below, from §5.4, where Kozlov–Maz'ya–Rossmann 1997 treat the whole cone):
 
 - **Fredholm property.** `𝒜_{β⃗} : {u ∈ V^l_{p,β⃗}(Ω) : Bu = 0} → V^{l−2m}_{p,β⃗}(Ω)` is Fredholm if
   and only if the vertex lines of §6.1 and the line `Re λ = l − β_∞ − d/p` carry no eigenvalue of
@@ -1712,6 +1721,9 @@ At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json
   Scuola Norm. Sup. Pisa Cl. Sci. (4) 12 (1985), 409–447 (Layer 7).
 - A. Maugeri, D. K. Palagachev, L. G. Softova, *Elliptic and Parabolic Equations with Discontinuous
   Coefficients*, Mathematical Research 109, Wiley-VCH, 2000 (§§2.1–2.2).
+- V. G. Maz'ya, B. A. Plamenevskiĭ, *Estimates in L_p and in Hölder classes and the Miranda–Agmon
+  maximum principle for solutions of elliptic boundary value problems in domains with singular
+  points on the boundary*, Math. Nachr. 81 (1978), 25–82 (`p ≠ 2` in Layers 5 and 6).
 - V. Maz'ya, J. Rossmann, *Elliptic Equations in Polyhedral Domains*, Mathematical Surveys and
   Monographs 162, American Mathematical Society, 2010 (Layers 8 and 9).
 - R. C. McOwen, *The behavior of the Laplacian on weighted Sobolev spaces*, Comm. Pure Appl. Math.
