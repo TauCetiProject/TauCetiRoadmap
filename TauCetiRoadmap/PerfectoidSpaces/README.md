@@ -13957,7 +13957,7 @@ affinoid pro-étale `Y = lim Y_i` and `Z = lim Z_j` over `X`,
 Prop. 7.10, p. 33, the structure of the proof; [Berkeley] Lecture 8, Lem. 8.2.4, p. 57, the Hom
 formula). For `X = Spa(C, O_C)` with `C` algebraically closed, `X_ét^aff ≃ FinSet` and the theorem
 reads `Pro(FinSet) ≃ Profinite ≃ X_proét^aff`, `S ↦ X × S`
-(see *affinoid-pro-etale-over-geometric-point*). *Needs:* *pro-object-flattening*; §P6.6 (*affinoid-pro-etale-map*);
+(see *affinoid-pro-etale-over-geometric-point*). *Needs:* §P6.6 (*affinoid-pro-etale-map*);
 *affinoid-etale-size-bound*; *maps-to-etale-factor-through-finite-stage*;
 *canonical-pro-etale-presentation*; §P5.3; AdicSpacesPartII R0.19.9 (the generic Pro carrier and Hom formula);
 Mathlib `CategoryTheory.Ind`, `CategoryTheory.Functor.IsEquivalence`.

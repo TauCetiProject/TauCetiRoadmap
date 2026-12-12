@@ -57,7 +57,7 @@ plan of the first three for the generalized Airy equation `w″ = zⁿ w`. Each 
 check its formulas on special cases.
 
 Suggested home: `TauCeti/Analysis/SpecialFunctions/Airy/`, beside Tau Ceti's
-`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean`, with the triplication formula
+`TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean`, with the triplication formula
 of 7.1 in `TauCeti/Analysis/SpecialFunctions/Gamma/`.
 
 ## Conventions
@@ -1658,14 +1658,14 @@ The following are consumed with the hypotheses and conventions stated there.
 ### From Tau Ceti
 
 - **Regularized hypergeometric series.**
-  [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric.lean)
+  [`Complex.hasSum_regularizedHGFun`](https://github.com/TauCetiProject/TauCeti/blob/main/TauCeti/Analysis/SpecialFunctions/RegularizedHypergeometric/Basic.lean)
   gives the `HasSum` form of `𝐅` and `𝐌`, with absolute convergence, since `a.card ≤ b.card`.
 - **Real incomplete Gamma.** `TauCeti.regularizedGamma s x = γ(s, x)/Γ(s)` for `s > 0`
-  (`TauCeti/Analysis/SpecialFunctions/IncompleteGamma.lean`, owned by StandardDistributions);
+  (`TauCeti/Analysis/SpecialFunctions/IncompleteGamma/Basic.lean`, owned by StandardDistributions);
   the upper function is `Γ(s, x)/Γ(s) = 1 − regularizedGamma s x`. 7.5 uses it for
   9.10.15–9.10.16 with real `p > 0`.
 - **Modified Bessel function.** `Real.besselI`, `Real.besselI_eq_rpow_mul` and
-  `Real.hasSum_besselI` (`TauCeti/Analysis/SpecialFunctions/BesselI.lean`), for the `I` forms of
+  `Real.hasSum_besselI` (`TauCeti/Analysis/SpecialFunctions/Bessel/I.lean`), for the `I` forms of
   1.7 and 9.2.
 - **Wronskians.** `TauCeti.wronskian_eq_of_hasDerivAt` (`TauCeti/Analysis/ODE/Wronskian.lean`),
   for the real Wronskians of Layer 4.

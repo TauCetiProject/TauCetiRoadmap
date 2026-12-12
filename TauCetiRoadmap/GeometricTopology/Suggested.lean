@@ -4,7 +4,7 @@ public import TauCeti.Geometry.Diffeomorphism.Smale
 public import TauCeti.Geometry.Diffeomorphism.Disc
 public import TauCeti.Geometry.Diffeomorphism.Cerf
 public import TauCeti.Geometry.Manifold.Basic
-public import TauCeti.Geometry.Manifold.LocallyFlat.Annulus
+public import TauCeti.Geometry.Manifold.LocallyFlat.Annulus.Basic
 public import TauCeti.Geometry.Manifold.Irreducible
 public import TauCeti.Geometry.Manifold.Haken
 public import TauCeti.Geometry.Manifold.Foliation.EulerClass
@@ -28,6 +28,7 @@ public import TauCeti.LowDimTopology.DehnSurgery.Slope
 public import TauCeti.LowDimTopology.DehnSurgery.Cosmetic
 public import TauCeti.LowDimTopology.PrimeDecomposition
 public import TauCeti.LowDimTopology.Heegaard.RankGenus
+public import TauCeti.LowDimTopology.Handlebody.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Hyperbolic.Weeks
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Basic
 
@@ -46,8 +47,9 @@ sphere theorem and the knot-group theorem (Layer 8.1), the Kneser–Milnor theor
 Waldhausen's theorem (Layer 8.3), Radó's triangulation theorem (Layer 11.2.1) and Moise's
 triangulation theorem (Layer 11.2) are targets of this roadmap. Levine's homology-concordance
 theorem (Layer 6.4) is reduced here to Levine's satellite theorem, whose proof is
-GeometricTopology, Part II's. The proofs of the Smale conjecture and of Cerf's theorem
-(Layer 3.4), the cyclic surgery theorem (Layer 5.4), the Gordon–Luecke theorem in its filling
+GeometricTopology, Part II's. The proofs of Cerf's theorem and of the Smale conjecture
+(Layer 3.4) are CerfTheory's and DiffeomorphismGroupsOfThreeManifolds'. The proofs of the
+cyclic surgery theorem (Layer 5.4), the Gordon–Luecke theorem in its filling
 form (Layer 5.3) and on complements (Layer 8.1), the JSJ theorem (Layer 8.5), and of Thurston's
 Euler class inequality on irreducible manifolds and Yazdi's theorem (Layer 10.3) are
 GeometricTopology, Part II's, which starts from these statements; the closed hyperbolic form of
@@ -61,7 +63,10 @@ theorems the roadmap is built to state; their proofs are owned by the roadmaps n
 README's *Scope and ownership*. Property P, Property R, the theorem of Gabai, Meyerhoff and Milley
 on the Weeks manifold and Li's rank-versus-genus theorem are stated, not proved, by this roadmap
 (Layers 5.3, 7.4 and 9.2). Beside the headlines, the `GL₂(ℤ)`-equivariance of slope values of
-Layer 5.1 is stated as a target of this roadmap.
+Layer 5.1 is stated as a target of this roadmap, and so are the existence of Heegaard
+splittings of every genus at least the Heegaard genus (Layer 9.1), the count of curves and pants
+in a pants decomposition of a closed surface (Layer 9.3, on the boundary surface of the standard
+handlebody) and the existence of meridional pants decompositions of that surface (Layer 9.4).
 
 Not stated here although statable: the smooth Poincaré theorem, for closed simply connected smooth
 `3`-manifolds and on Mathlib's `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3`, which
@@ -96,6 +101,12 @@ Not statable at the pins:
   equivalence with `TauCeti.BraidGroup n` (Layer 4.12) are data; their content at the pin is
   `TauCeti.BraidWord.toBraid_eq_iff_wordEquiv`, `TauCeti.BraidWord.toBraid_append` and
   `TauCeti.BraidWord.toBraid_surjective`;
+* the results of Layers 9.1.1–9.1.3 and 9.4 on compact `3`-manifolds with boundary (the
+  standardness of Heegaard splittings of handlebodies, the Reidemeister–Singer theorem with
+  boundary, the behaviour of pants decompositions under stabilization): the pins have Heegaard
+  splittings only of closed manifolds into two pinned handlebodies, and no compression bodies or
+  stabilization; Hatcher–Thurston's connectivity of the pants graph (Layer 9.3) needs the pants
+  graph, a new definition on isotopy classes of multicurves;
 * Zeeman's conjecture (Layer 11.5) is statable, `TauCeti.ZeemanConjecture`, but open, so it is
   not asserted here; likewise the cosmetic surgery conjecture (Layer 5.3,
   `TauCeti.CosmeticSurgeryConjecture`), and the Akbulut–Kirby conjecture (Layer 5.3,
@@ -388,7 +399,7 @@ theorem waldhausen_theorem (M N : Type u) [TopologicalSpace M] [TopologicalSpace
     (hM : TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold M)
     (hN : TauCeti.IsPossiblyNonorientableClosedHakenThreeManifold N)
     (e : ContinuousMap.HomotopyEquiv M N) :
-    ∃ h : M ≃ₜ N, e.toFun.Homotopic (h : C(M, N)) := by
+    ∃ h : M ≃ₜ N, e.toFun.Homotopic h.toContinuousMap := by
   sorry
 
 /-- The JSJ theorem (Jaco–Shalen, Johannson; Hatcher, Theorem 1.9): every closed orientable
@@ -422,6 +433,54 @@ with finitely generated fundamental group, has Heegaard genus exceeding the rank
 fundamental group by more than `n`; the case `n = 0` refutes Waldhausen's rank-versus-genus
 conjecture. -/
 theorem li_rank_genus_theorem : TauCeti.LiRankGenusTheorem.{u} := by
+  sorry
+
+/-- Stabilization (Layer 9.1; Scharlemann, *Heegaard splittings of compact 3-manifolds*, §3.1):
+a closed connected smooth `3`-manifold with a Heegaard splitting has Heegaard splittings of every
+genus at least its Heegaard genus. Each stabilization raises the genus by one. -/
+theorem exists_heegaardSplitting_genus_eq (M : Type u) [TopologicalSpace M] [T2Space M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M] [IsManifold (𝓡 3) ∞ M] [CompactSpace M]
+    [ConnectedSpace M] [Nonempty (TauCeti.HeegaardSplitting M)] (n : ℕ)
+    (hn : TauCeti.heegaardGenus M ≤ n) :
+    ∃ s : TauCeti.HeegaardSplitting M, s.genus = n := by
+  sorry
+
+/-- Counting (Layer 9.3; Hatcher, *Pants decompositions of surfaces*, introduction): a family of
+pairwise disjoint embedded circles in the closed genus-`g` surface bounding
+`TauCeti.handlebody g`, `g ≥ 2`, whose complement has every connected component homeomorphic to
+the interior of the pair of pants `TauCeti.planarSurface 2`, has `3g − 3` circles, and the
+complement has `2g − 2` components. -/
+theorem card_pantsDecomposition_frontier_handlebody (g : ℕ) (hg : 2 ≤ g) (n : ℕ)
+    (c : Fin n → C(Circle, ℂ × ℝ))
+    (hc : ∀ i, Topology.IsEmbedding (c i) ∧ range (c i) ⊆ frontier (TauCeti.handlebody g))
+    (hdisj : Pairwise (fun i j => Disjoint (range (c i)) (range (c j))))
+    (hpants : ∀ x : ↥(frontier (TauCeti.handlebody g) \ ⋃ i, range (c i)),
+      Nonempty (connectedComponent x ≃ₜ interior (TauCeti.planarSurface 2))) :
+    n = 3 * g - 3 ∧
+      Nat.card (ConnectedComponents
+        ↥(frontier (TauCeti.handlebody g) \ ⋃ i, range (c i))) = 2 * g - 2 := by
+  sorry
+
+/-- Meridional pants decompositions (Layer 9.4): for `g ≥ 2` the boundary surface of the standard
+handlebody `TauCeti.handlebody g` carries `3g − 3` pairwise disjoint embedded circles, each
+bounding an embedded disc in the handlebody whose interior lies in the interior of the
+handlebody, these discs pairwise disjoint, such that the complement of the circles in the
+boundary surface has exactly `2g − 2` connected components, each homeomorphic to the interior of
+the pair of pants `TauCeti.planarSurface 2`. -/
+theorem exists_meridional_pantsDecomposition_frontier_handlebody (g : ℕ) (hg : 2 ≤ g) :
+    ∃ (c : Fin (3 * g - 3) → C(Circle, ℂ × ℝ))
+      (e : Fin (3 * g - 3) → C(closedBall (0 : EuclideanSpace ℝ (Fin 2)) 1, ℂ × ℝ)),
+      (∀ i, Topology.IsEmbedding (c i) ∧ range (c i) ⊆ frontier (TauCeti.handlebody g)) ∧
+      Pairwise (fun i j => Disjoint (range (c i)) (range (c j))) ∧
+      (∀ i, Topology.IsEmbedding (e i) ∧ range (e i) ⊆ TauCeti.handlebody g ∧
+        e i '' {p | ‖(p : EuclideanSpace ℝ (Fin 2))‖ = 1} = range (c i) ∧
+        e i '' {p | ‖(p : EuclideanSpace ℝ (Fin 2))‖ < 1} ⊆
+          interior (TauCeti.handlebody g)) ∧
+      Pairwise (fun i j => Disjoint (range (e i)) (range (e j))) ∧
+      Nat.card (ConnectedComponents
+        ↥(frontier (TauCeti.handlebody g) \ ⋃ i, range (c i))) = 2 * g - 2 ∧
+      ∀ x : ↥(frontier (TauCeti.handlebody g) \ ⋃ i, range (c i)),
+        Nonempty (connectedComponent x ≃ₜ interior (TauCeti.planarSurface 2)) := by
   sorry
 
 /-! ## Layer 10: foliations of 3-manifolds -/

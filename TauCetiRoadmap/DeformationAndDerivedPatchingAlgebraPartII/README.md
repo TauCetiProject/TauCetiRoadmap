@@ -67,7 +67,7 @@ non-Cohen–Macaulay locus; its duality targets (K0.7) are not used later and ca
 is pure module theory over an arbitrary ring. K2 combines them into Kawasaki's conditions on
 prefix-product ideals. K3 first builds the homogeneous module localization of K3.3 and its chart
 comparison for the supplied graded-module sheaf, then K3.2's homogeneous-localization comparison
-and the rest of K3.3. It constructs the blowing-up of a module on
+and K3.7's blowing-up of a module. It constructs that blowing-up on
 charts `R[I/a]` and `M_(a)` glued along the supplied Tau Ceti charts, and bounds the dimension of its
 support. K4 proves the Cohen–Macaulay theorem: a regular-element reduction to a zero-dimensional
 terminal quotient, then an induction on the length of the sequence through two-generator charts,
@@ -114,7 +114,7 @@ in which K2's conditions control the local cohomology of each chart.
   and Cohen–Macaulayness of `Bl_I(M)` chartwise (`IsCMBlowupChartwise I M`: `Module.IsCohenMacaulay`
   at every prime of every chart `R[I/a]`, `a ∈ I`). The chartwise condition agrees with
   `Scheme.Modules.IsCohenMacaulay` of `Bl_I(M)` because the charts of all `a ∈ I` cover the blow-up
-  and the condition is local (Layer K3.3).
+  and the condition is local (Layer K3.7).
 
 ## Layer K0: Annihilator products, secant and CM-secant sequences
 
@@ -1165,12 +1165,12 @@ torsion supported on the exceptional divisor. The layer builds the graded module
 modules and the sheaf, compares the sheaf with the strict transform, records the product-of-ideals
 identities, and bounds the dimension of the support.
 
-### K3.1 The Rees module, its chart modules and the module blowing-up
+### K3.1 The Rees module, its chart modules and homogeneous module localization
 
-This section builds the graded Rees module `⊕ IⁿM`, the chart modules `M_(a) ⊆ M[1/a]`,
-homogeneous module localization on the supplied graded-module sheaf, and the module blowing-up
-`Bl_I(M)` with its chartwise Cohen–Macaulay predicate. It is consumed by K3.4–K3.6, K4.1–K4.3,
-K4.5 and K4.6.
+This section builds the graded Rees module `⊕ IⁿM`, the chart modules `M_(a) ⊆ M[1/a]` and
+homogeneous module localization on the supplied graded-module sheaf. It is consumed by K3.4–K3.7,
+K4.1–K4.3, K4.5 and K4.6; the module blowing-up `Bl_I(M)` with its chartwise Cohen–Macaulay
+predicate is built from it in K3.7.
 
 **The Rees module.** For an ideal `I` of a commutative ring `R` and an `R`-module `M`, the Rees
 module is the `reesAlgebra I`-submodule of the polynomial module `PolynomialModule R M` consisting
@@ -1272,7 +1272,7 @@ Mathlib `LocalizedModule`, `LocalizedModule.mkLinearMap`,
 - For `R = M = k⟦x, y⟧/(xy)`, `I = (x)`, `a = x`: `M⟨x^∞⟩ = (y)`, so `M_(x) ≅ k⟦x⟧`, not `M`.
 - For `M = R`, `M_(a) = R[I/a]`.
 
-**K3.3 The module blowing-up.**
+**K3.3 Homogeneous module localization and the graded-module sheaf.**
 
 **Homogeneous module localization and the graded-module sheaf.** For an ℕ-graded commutative
 ring `S` and a ℤ-graded `S`-module `N = ⊕_{n∈ℤ} N_n`, with `S_i N_j ⊆ N_{(i:ℤ)+j}`, construct the
@@ -1343,90 +1343,6 @@ localization-cech-complex-exact (unit-ideal exactness on each chart).
 - If `S = A[t]` with `t` of degree two, `S(1)` has zero degree-zero localization at `t`,
   so its sheaf is zero. The generic construction does not assert invertibility of every shift.
 
-**Blowing up a module.** For an ideal `I` of a commutative ring `R` and an `R`-module `M`, the
-blowing-up `Bl_I(M)` is the quasi-coherent module on `Bl_I(Spec R) = Proj (reesAlgebra.grade I)`
-defined as the graded-module sheaf at twist zero of the Rees module, that is
-`AlgebraicGeometry.gradedTwist (reesAlgebra.grade I) ℳ 0` for the ℤ-grading `ℳ` of `⊕ IⁿM` with
-`ℳ n = IⁿM tⁿ` for `n ≥ 0` and `0` for `n < 0`: its sections over a standard open `D₊(f)` are the
-degree-zero part of the localization of the Rees module at `f`. On the chart
-`D₊(a t) ≅ Spec R[I/a]` (Tau Ceti `affineBlowupι`), `a ∈ I`, it is `tilde M_(a)`. For `R`
-Noetherian and `M` finite it is coherent. It is an object of
-`(Proj (reesAlgebra.grade I)).Modules`.
-
-*Hypotheses.* `R` commutative, `I` an ideal, `M` an `R`-module; coherence for `R` Noetherian and `M`
-finite. No local hypothesis.
-
-The API:
-
-- Chart isomorphism: for `a ∈ I`, the pullback of `Bl_I(M)` along `affineBlowupι` is isomorphic to
-  `tilde M_(a)` (by the comparison with homogeneous localization).
-- Away from the centre: over `Spec R ∖ V(I)`, where the blow-down is an isomorphism, `Bl_I(M)` is
-  the restriction of `tilde M` (on `D(a) ⊆ D₊(a t)`, `M_(a)[1/a] = M[1/a]`).
-- Functoriality: an `R`-linear `f : M → N` induces `Bl_I(M) → Bl_I(N)` from the induced map of
-  Rees modules; under the chart isomorphisms its pullback to the chart of `a` is `tilde.map` of
-  the induced map of chart modules, which pins the map down on a cover; it respects identities
-  and composition.
-- Zero module: `Bl_I(0) = 0`.
-- Ring as module: `Bl_I(R)` is the structure sheaf of the blow-up.
-- Cohen–Macaulay comparison: for `R` Noetherian and `M` finite, `Bl_I(M)` is Cohen–Macaulay
-  (SchemeAndStackFoundations `Scheme.Modules.IsCohenMacaulay`) iff `IsCMBlowupChartwise I M`, i.e. iff
-  for every `a ∈ I` and every prime `𝔭` of `R[I/a]` the module `(M_(a))_𝔭` over `R[I/a]_𝔭` is
-  Cohen–Macaulay. The charts of all `a ∈ I` cover the blow-up (`iSup_opensRange_affineBlowupι`), the
-  stalk at a point of a chart is the localization of the chart module, and the condition is
-  checked on stalks.
-
-**Checks.**
-
-- For `I=R`, the graded sheaf is `tilde M` on `Proj R[t]=Spec R`.
-- For `R=ℤ`, `I=(2)` and `M=ℤ/2`, the chart sheaf is zero, although the pullback of `tilde M`
-  is nonzero.
-- For `R=M=k⟦x,y⟧/(xy)` and `I=(x)`, it is the sheaf of `k⟦x⟧` on `Spec k⟦x⟧`.
-
-**Chartwise Cohen–Macaulayness.** The predicate `IsCMBlowupChartwise I M` means that at every prime
-of every chart of `a ∈ I`, the localized chart module is Cohen–Macaulay (`Module.IsCohenMacaulay`)
-over the local ring of the chart at that prime. It is a light predicate over the existing chart
-rings and localized modules; its geometric comparison requires `R` Noetherian and `M` finite as
-above. Prove that it holds for zero modules and for the zero ideal (the empty blow-up). For the
-unit ideal and finite modules over Noetherian rings, prove equivalence with Cohen–Macaulayness
-of `M_𝔭` at every
-prime of `R`, together with the sheaf comparison above.
-(Česnavičius, §3.13 and §1.14, pp. 13–14 and 4; the chart cover
-and stalk comparison above.)
-
-**Checks for the predicate.**
-
-- A zero module satisfies the predicate for every ideal, since all localized chart modules are
-  zero. This rejects a definition that requires nonzero stalks everywhere.
-- The zero ideal satisfies it for every module, including a non-Cohen–Macaulay one: its only
-  potential chart is `a = 0`, whose ring is zero and has no prime, and the blow-up is empty.
-  This rejects a definition that tests `M` on the base instead.
-- For the unit ideal it holds for `M = R = k⟦x⟧`, and fails for
-  `M = R = k⟦x, y⟧/(x², xy)` at its maximal ideal. The unit chart is the base, so the predicate
-  cannot merely test regularity of the exceptional chart element.
-- The Cohen–Macaulay ring of K4.6 fails the predicate for its maximal ideal: arbitrary centres
-  do not preserve Cohen–Macaulayness.
-
-*Proof sketch.* The construction is AdicSpacesPartIII's sheaf of a graded module on `Proj` at
-twist zero (Stacks, Constructions, Section 27.8, tag 01M3, Lemmas 27.8.4 and 27.8.7) applied to
-the Rees module; the chart description is
-the comparison with homogeneous localization, compatibly with Tau Ceti's ring isomorphism
-`awayEquivAffineBlowup`. Functoriality, the zero and unit cases follow chart by chart, since a sheaf
-morphism is determined by its pullbacks to an open cover. (Česnavičius, §3.13, pp. 13–14.) *Needs:*
-K3.1, K3.2; the preceding chart, functoriality and exactness targets; AdicSpacesPartIII §F0.9
-(`AlgebraicGeometry.gradedTwist`); Mathlib `AlgebraicGeometry.Proj`,
-`AlgebraicGeometry.Scheme.Modules`,
-`Scheme.Modules.pullback`, `AlgebraicGeometry.tilde`, `tilde.map`; Tau Ceti `reesAlgebra.grade`,
-`affineBlowupι`, `iSup_opensRange_affineBlowupι`; SchemeAndStackFoundations §0.18
-(`Scheme.Modules.IsCohenMacaulay`); TauCetiRoadmap StableReduction Layer 4.
-
-**Checks.**
-
-- For `I = R`, `Bl_R(Spec R) = Proj R[t] = Spec R` and `Bl_R(M) = tilde M`.
-- For a principal ideal `(r)`, `Bl_{(r)}(M)` is the sheaf of `M/M⟨r^∞⟩` on `Bl_{(r)}(Spec R) = Spec R/R⟨r^∞⟩`;
-  it is not `M` when `r` is a zero divisor on `M`.
-- For `R = ℤ`, `I = (2)` and `M = ℤ/2`: `Bl_{(2)}(Spec ℤ) = Spec ℤ` and `Bl_{(2)}(ℤ/2) = 0`, while the
-  pullback of `tilde(ℤ/2)` is not zero.
-
 ### K3.4 The strict transform
 
 **The strict transform of a module along a blowing-up.** For a scheme `X`, a quasi-coherent ideal `𝓘`
@@ -1476,7 +1392,7 @@ exceptional divisor; hence `Bl_I(M)` is the strict transform of `tilde M` along 
 *Proof sketch.* Chartwise, by the tensor-to-chart comparison: the kernel is the `a`-power torsion and
 the exceptional divisor is `V(a)` on the chart; the chart identifications glue because both sides are
 quotients of the same pullback. (Česnavičius, §3.13, p. 14; Stacks, Definition 31.34.1, tag 080D, and
-Lemma 31.34.2, tag 080E.) *Needs:* K3.2, K3.3, the previous target; Tau Ceti `affineBlowupι`.
+Lemma 31.34.2, tag 080E.) *Needs:* K3.2, K3.7, the previous target; Tau Ceti `affineBlowupι`.
 
 **Checks.**
 
@@ -1562,7 +1478,7 @@ surjection defines the closed immersion of the chart of `Bl_{IA}(Spec A)`. Since
 `R[I/a]`, its support is the zero set of its annihilator; a scalar kills `M_(a)` iff it kills the image of
 `M` in `M[1/a]`, iff (by finiteness of `M`) it maps to zero in `A[1/ā]`. Glue along the charts.
 (Česnavičius, proof of Theorem 3.14, p. 14, with Stacks, Lemma 31.34.2, tag 080E.) *Needs:* K3.2,
-K3.3; Mathlib `Module.support`, `PrimeSpectrum.zeroLocus`,
+K3.7; Mathlib `Module.support`, `PrimeSpectrum.zeroLocus`,
 `Module.supportDim_eq_ringKrullDim_quotient_annihilator`; TauCetiRoadmap StableReduction Layer 4.
 
 **Checks.**
@@ -1659,6 +1575,92 @@ TauCetiRoadmap StableReduction Layer 4.
 - For `R=ℤ`, `M=ℤ/2` and `I=(2)`, the blow-up module has empty support of dimension `⊥`,
   strictly below `dim Supp M=0`.
 
+### K3.7 The module blowing-up
+
+**Blowing up a module.** For an ideal `I` of a commutative ring `R` and an `R`-module `M`, the
+blowing-up `Bl_I(M)` is the quasi-coherent module on `Bl_I(Spec R) = Proj (reesAlgebra.grade I)`
+defined as the graded-module sheaf at twist zero of the Rees module, that is
+`AlgebraicGeometry.gradedTwist (reesAlgebra.grade I) ℳ 0` for the ℤ-grading `ℳ` of `⊕ IⁿM` with
+`ℳ n = IⁿM tⁿ` for `n ≥ 0` and `0` for `n < 0`: its sections over a standard open `D₊(f)` are the
+degree-zero part of the localization of the Rees module at `f`. On the chart
+`D₊(a t) ≅ Spec R[I/a]` (Tau Ceti `affineBlowupι`), `a ∈ I`, it is `tilde M_(a)`. For `R`
+Noetherian and `M` finite it is coherent. It is an object of
+`(Proj (reesAlgebra.grade I)).Modules`.
+
+*Hypotheses.* `R` commutative, `I` an ideal, `M` an `R`-module; coherence for `R` Noetherian and `M`
+finite. No local hypothesis.
+
+The API:
+
+- Chart isomorphism: for `a ∈ I`, the pullback of `Bl_I(M)` along `affineBlowupι` is isomorphic to
+  `tilde M_(a)` (by the comparison with homogeneous localization).
+- Away from the centre: over `Spec R ∖ V(I)`, where the blow-down is an isomorphism, `Bl_I(M)` is
+  the restriction of `tilde M` (on `D(a) ⊆ D₊(a t)`, `M_(a)[1/a] = M[1/a]`).
+- Functoriality: an `R`-linear `f : M → N` induces `Bl_I(M) → Bl_I(N)` from the induced map of
+  Rees modules; under the chart isomorphisms its pullback to the chart of `a` is `tilde.map` of
+  the induced map of chart modules, which pins the map down on a cover; it respects identities
+  and composition.
+- Zero module: `Bl_I(0) = 0`.
+- Ring as module: `Bl_I(R)` is the structure sheaf of the blow-up.
+- Cohen–Macaulay comparison: for `R` Noetherian and `M` finite, `Bl_I(M)` is Cohen–Macaulay
+  (SchemeAndStackFoundations `Scheme.Modules.IsCohenMacaulay`) iff `IsCMBlowupChartwise I M`, i.e. iff
+  for every `a ∈ I` and every prime `𝔭` of `R[I/a]` the module `(M_(a))_𝔭` over `R[I/a]_𝔭` is
+  Cohen–Macaulay. The charts of all `a ∈ I` cover the blow-up (`iSup_opensRange_affineBlowupι`), the
+  stalk at a point of a chart is the localization of the chart module, and the condition is
+  checked on stalks.
+
+**Checks.**
+
+- For `I=R`, the graded sheaf is `tilde M` on `Proj R[t]=Spec R`.
+- For `R=ℤ`, `I=(2)` and `M=ℤ/2`, the chart sheaf is zero, although the pullback of `tilde M`
+  is nonzero.
+- For `R=M=k⟦x,y⟧/(xy)` and `I=(x)`, it is the sheaf of `k⟦x⟧` on `Spec k⟦x⟧`.
+
+**Chartwise Cohen–Macaulayness.** The predicate `IsCMBlowupChartwise I M` means that at every prime
+of every chart of `a ∈ I`, the localized chart module is Cohen–Macaulay (`Module.IsCohenMacaulay`)
+over the local ring of the chart at that prime. It is a light predicate over the existing chart
+rings and localized modules; its geometric comparison requires `R` Noetherian and `M` finite as
+above. Prove that it holds for zero modules and for the zero ideal (the empty blow-up). For the
+unit ideal and finite modules over Noetherian rings, prove equivalence with Cohen–Macaulayness
+of `M_𝔭` at every
+prime of `R`, together with the sheaf comparison above.
+(Česnavičius, §3.13 and §1.14, pp. 13–14 and 4; the chart cover
+and stalk comparison above.)
+
+**Checks for the predicate.**
+
+- A zero module satisfies the predicate for every ideal, since all localized chart modules are
+  zero. This rejects a definition that requires nonzero stalks everywhere.
+- The zero ideal satisfies it for every module, including a non-Cohen–Macaulay one: its only
+  potential chart is `a = 0`, whose ring is zero and has no prime, and the blow-up is empty.
+  This rejects a definition that tests `M` on the base instead.
+- For the unit ideal it holds for `M = R = k⟦x⟧`, and fails for
+  `M = R = k⟦x, y⟧/(x², xy)` at its maximal ideal. The unit chart is the base, so the predicate
+  cannot merely test regularity of the exceptional chart element.
+- The Cohen–Macaulay ring of K4.6 fails the predicate for its maximal ideal: arbitrary centres
+  do not preserve Cohen–Macaulayness.
+
+*Proof sketch.* The construction is AdicSpacesPartIII's sheaf of a graded module on `Proj` at
+twist zero (Stacks, Constructions, Section 27.8, tag 01M3, Lemmas 27.8.4 and 27.8.7) applied to
+the Rees module; the chart description is
+the comparison with homogeneous localization, compatibly with Tau Ceti's ring isomorphism
+`awayEquivAffineBlowup`. Functoriality, the zero and unit cases follow chart by chart, since a sheaf
+morphism is determined by its pullbacks to an open cover. (Česnavičius, §3.13, pp. 13–14.) *Needs:*
+K3.1, K3.2; K3.3's chart, functoriality and exactness targets; AdicSpacesPartIII §F0.9
+(`AlgebraicGeometry.gradedTwist`); Mathlib `AlgebraicGeometry.Proj`,
+`AlgebraicGeometry.Scheme.Modules`,
+`Scheme.Modules.pullback`, `AlgebraicGeometry.tilde`, `tilde.map`; Tau Ceti `reesAlgebra.grade`,
+`affineBlowupι`, `iSup_opensRange_affineBlowupι`; SchemeAndStackFoundations §0.18
+(`Scheme.Modules.IsCohenMacaulay`); TauCetiRoadmap StableReduction Layer 4.
+
+**Checks.**
+
+- For `I = R`, `Bl_R(Spec R) = Proj R[t] = Spec R` and `Bl_R(M) = tilde M`.
+- For a principal ideal `(r)`, `Bl_{(r)}(M)` is the sheaf of `M/M⟨r^∞⟩` on `Bl_{(r)}(Spec R) = Spec R/R⟨r^∞⟩`;
+  it is not `M` when `r` is a zero divisor on `M`.
+- For `R = ℤ`, `I = (2)` and `M = ℤ/2`: `Bl_{(2)}(Spec ℤ) = Spec ℤ` and `Bl_{(2)}(ℤ/2) = 0`, while the
+  pullback of `tilde(ℤ/2)` is not zero.
+
 ### Examples
 
 - For `R = ℤ`, `I = (2)`, `M = ℤ/2`: the Rees module is `ℤ/2` in degree `0` only, every chart module
@@ -1710,7 +1712,8 @@ gives regularity of `r'` on `M` and on `M/I_tⁿM`; the snake lemma for multipli
 `0 → I_tⁿM → M → M/I_tⁿM → 0` identifies `I_tⁿM/r'I_tⁿM` with `I_tⁿ(M/r'M)`, including degree zero.
 Apply K3.3's exactness of the graded-module sheaf. Since `r' ∈ 𝔪` vanishes at every closed point of the blow-up, the depth
 at a closed point drops by exactly one. (Česnavičius, proof of Theorem 3.14, pp. 14–15.) *Needs:* K0.3, K2.2–K2.4, K3.1,
-K3.3; Tau Ceti `Module.IsCohenMacaulay.isSMulRegular_of_supportDim_quotSMulTop_lt`; SchemeAndStackFoundations §0.17.
+K3.3, K3.7; Tau Ceti `Module.IsCohenMacaulay.isSMulRegular_of_supportDim_quotSMulTop_lt`;
+SchemeAndStackFoundations §0.17.
 
 **Checks.**
 
@@ -1733,7 +1736,7 @@ and runs the depth induction. K4.5 consumes the resulting depth bound.
 **The first two stages.** For `s = 0`, `I₀ = R` and `Bl_{I₀}(M) = tilde M` on `Spec R`. For `s = 1`,
 `I₁ = (r₁)`, `Bl_{(r₁)}(Spec R) = Spec R/R⟨r₁^∞⟩` and `Bl_{(r₁)}(M)` is the sheaf of `M/M⟨r₁^∞⟩`, on which
 `r₁` is regular, even when `r₁` is a zero divisor on `M`. These are the base cases of the depth
-induction. (Česnavičius, proof of Theorem 3.14, p. 15.) *Needs:* K3.2 (the principal-ideal comparison), K3.3.
+induction. (Česnavičius, proof of Theorem 3.14, p. 15.) *Needs:* K3.2 (the principal-ideal comparison), K3.7.
 
 **Checks.**
 
@@ -1773,7 +1776,7 @@ whose charts this ideal is generated by one `rᵢ`, regular on the chart ring an
 spanned over it, i.e. `M' ⊗ R'[T]/(r_bT − r_a)` modulo `r_b`-power torsion (K3.2,
 the tensor-to-chart comparison). Localize at the closed point. (Česnavičius, proof of Theorem 3.14,
 p. 15; Stacks, Section 10.70, tag 052P, Lemma 10.70.6, and Lemma 31.33.2, tag 0804.) *Needs:* K3.2,
-K3.3, K3.5, K3.6; TauCetiRoadmap StableReduction Layer 4; SchemeAndStackFoundations §0.3.
+K3.5, K3.6, K3.7; TauCetiRoadmap StableReduction Layer 4; SchemeAndStackFoundations §0.3.
 
 **Checks.**
 
@@ -1806,7 +1809,7 @@ sheafifies exactly by K3.3's exactness; at `x'` its right term is the stalk `M'_
 stalk of the left term. Condition (ii)
 (with the empty auxiliary list) says that every element of `(r₁, …, rₛ)` maps `I_{s-1}ⁿM :_M rₛᵐ` into
 `I_{s-1}ⁿM`, so `rᵢ` and `rₛ` kill the left term. Pass to the colimit. (Česnavičius, Claim 3.14.5 and its
-proof, (3.14.12)–(3.14.13), pp. 16–17.) *Needs:* K0.1, K1.1, K2.2–K2.3, K3.1–K3.3.
+proof, (3.14.12)–(3.14.13), pp. 16–17.) *Needs:* K0.1, K1.1, K2.2–K2.3, K3.1–K3.3, K3.7.
 
 **Checks.**
 
@@ -1837,8 +1840,8 @@ cohomology commutes with the filtered colimits, so `H^j_{𝔪'}(H^2_{(rᵢ,rₛ)
 `j' = 1` use the composite-support spectral sequence `H^j_{𝔪'}(H^{j'}_{(rᵢ,rₛ)}(M')) ⇒ H^{j+j'}_{𝔪'}(M')`: its
 abutment vanishes below `s − 1` by `depth M' ≥ s − 1`, rows `0` and `≥ 3` are zero, and row `2` vanishes in
 the range just shown, so no differential can hit row `1` in degrees `j < s − 2`. (Česnavičius, Claim
-3.14.6 and its proof, (3.14.14)–(3.14.16), p. 17.) *Needs:* the annihilation claim; K0.1; K3.2–K3.3;
-SchemeAndStackFoundations §2.7 (depth and local cohomology).
+3.14.6 and its proof, (3.14.14)–(3.14.16), p. 17.) *Needs:* the annihilation claim; K0.1;
+K3.2–K3.3, K3.7; SchemeAndStackFoundations §2.7 (depth and local cohomology).
 
 **Checks.**
 
@@ -1919,7 +1922,7 @@ SchemeAndStackFoundations §2.7.
 **Kawasaki's theorem under weaker hypotheses.** Let `rs = (r₁, …, rₜ)` be secant for `M`, with every initial
 segment satisfying Kawasaki's conditions on `M` and with Cohen–Macaulay terminal quotient
 `M/(r₁, …, rₜ)M`. Then `Bl_{I_t}(M)` is a Cohen–Macaulay module on `Bl_{I_t}(Spec R)`. `Suggested.lean` declares
-`isCMBlowupChartwise_of_kawasakiConditions`, with the conclusion in chart form (K3.3).
+`isCMBlowupChartwise_of_kawasakiConditions`, with the conclusion in chart form (K3.7).
 
 *Proof sketch.* Induct on `dim Supp M/(rs)M`. If it is positive, choose `r'` by K4.1 and pass to `M/r'M`:
 the hypotheses persist, `Bl_{I_t}(M)/r'Bl_{I_t}(M) ≅ Bl_{I_t}(M/r'M)`, and depth and support dimension at a
@@ -1929,7 +1932,7 @@ and `dim Supp Bl_{I_t}(M) ≤ dim Supp M ≤ t` (K3.6); so the stalks at closed 
 point of the blow-up specializes to a closed point (it is proper over the local ring `R`), and
 Cohen–Macaulayness localizes (SchemeAndStackFoundations §0.17, the localization API of
 `Module.IsCohenMacaulay`).
-(Česnavičius, proof of Theorem 3.14, pp. 14–17.) *Needs:* K4.1, K4.4, K3.6, K3.3;
+(Česnavičius, proof of Theorem 3.14, pp. 14–17.) *Needs:* K4.1, K4.4, K3.6, K3.7;
 SchemeAndStackFoundations §0.17.
 
 **Checks.**
@@ -1990,7 +1993,7 @@ monomial and a unit has a nonzero constant term. But `d·c² = a·b³·c`, so `d
 Česnavičius, §3, opening paragraph, p. 9, which cites Herrmann–Ikeda–Orbanz 14.11 for the phenomenon.)
 The example is Huckaba's, as HJLS state; HJLS assert the chart's non-Cohen–Macaulayness,
 and the monomial argument above supplies its proof.
-*Needs:* K3.2, K3.3; SchemeAndStackFoundations §0.17; Tau Ceti `Module.IsCohenMacaulay.isSMulRegular_of_supportDim_quotSMulTop_lt`.
+*Needs:* K3.2, K3.7; SchemeAndStackFoundations §0.17; Tau Ceti `Module.IsCohenMacaulay.isSMulRegular_of_supportDim_quotSMulTop_lt`.
 
 **Checks.**
 
@@ -2030,7 +2033,7 @@ for Rees modules. Macaulayfication is outside this roadmap's scope.
   `Bl_{(r₁)(r₁,r₂)} = Bl_{(r₁, r₂)}` (K3.5).
 - **Image, not tensor product.** For `R = ℤ`, `I = (2)`, `M = ℤ/2`: the Rees module is `ℤ/2` in degree `0`,
   the chart module `M_(2)` is `0`, `Bl_{(2)}(ℤ/2) = 0`, and the pullback of `tilde(ℤ/2)` to
-  `Bl_{(2)}(Spec ℤ) = Spec ℤ` is `tilde(ℤ/2) ≠ 0` (K3.1–K3.4).
+  `Bl_{(2)}(Spec ℤ) = Spec ℤ` is `tilde(ℤ/2) ≠ 0` (K3.1–K3.4, K3.7).
 - **The later index in the torsion characterization.** Over `k⟦t, u⟧`, `M = R/(u) ⊕ R` and the d-sequence
   `[t, u]`: the `tu`-torsion of `M` is `R/(u) ⊕ 0`, equal to the `u`-torsion and not to the `t`-torsion `0`
   (K1.1).
@@ -2183,7 +2186,7 @@ existing carrier.
   `reesAlgebra.gradedMonoid`,
   `reesAlgebra.isInternal_grade`, `reesAlgebra.gradeZeroEquiv`, `reesAlgebra.monomialDegreeOne`
   (the element `a t`, `a ∈ I`);
-- `TauCeti.RingTheory.Ideal.AffineBlowup`: `Ideal.affineBlowup I a S` (the subalgebra `R[I/a]`
+- `TauCeti.RingTheory.Ideal.AffineBlowup.Basic`: `Ideal.affineBlowup I a S` (the subalgebra `R[I/a]`
   of a localization `S` of `R` away from `a`),
   `Ideal.mem_affineBlowup_iff` (for `a ∈ I`, `z ∈ R[I/a]` iff there exist `k ∈ ℕ` and `y ∈ Iᵏ`
   with `algebraMap R S a ^ k * z = algebraMap R S y`),
@@ -2214,7 +2217,7 @@ existing carrier.
   non-affine scheme `Bl_I(Spec R)` along `J𝒪` and its charts.
 
 `Suggested.lean` imports `TauCeti.RingTheory.CohenMacaulay.Basic` and
-`TauCeti.RingTheory.Ideal.AffineBlowup`, and uses `ChartRing I a` as a type synonym for the
+`TauCeti.RingTheory.Ideal.AffineBlowup.Basic`, and uses `ChartRing I a` as a type synonym for the
 carrier of `Ideal.affineBlowup I a (Localization.Away a)`.
 The restricted action `ChartRing.moduleLocalizedModule` on `M[1/a]` is induced by the
 inclusion of this algebra in `R[1/a]`. The grading and geometric chart modules above supply the
@@ -2227,7 +2230,7 @@ README constructions; their carriers are not copied into `Suggested.lean`.
   Rees algebra; its universal property (the pullback of `𝓘` is invertible, and `b` is final with
   this property); properness; `b` is an isomorphism over `X ∖ V(𝓘)`; the exceptional divisor;
   strict transforms of closed subschemes; and the affine chart description over `Spec A`. Used in
-  K3.3, K3.6 and K4.
+  K3.6, K3.7 and K4.
 
 ### From other roadmaps
 
@@ -2242,7 +2245,7 @@ are not imported as Lean carriers.
   the localization theorem `Module.IsCohenMacaulay.localizedModule` and the regular-element
   quotient criterion `Module.isCohenMacaulay_quotSMulTop_iff`. **§0.18** supplies
   `AlgebraicGeometry.Scheme.Modules.IsCohenMacaulay`, checked on the stalks in the support or on
-  affine opens. Used in K0, K3.3 and K4.
+  affine opens. Used in K0, K3.7 and K4.
 - **SchemeAndStackFoundations, §2.7** (cohomology with supports and local cohomology):
   `localCohomology_colimit_ext_comparison` identifies Mathlib's native Ext-colimit functor with
   derived ideal-power torsion over a Noetherian ring; `localCohomology_module_comparison`
@@ -2272,7 +2275,7 @@ are not imported as Lean carriers.
   `AlgebraicGeometry.gradedTwist_restrict`; no finiteness, Noetherian or degree-one hypothesis
   enters the definition. The shift is `M(n)_d = M_{d+n}`, the zero module gives the zero sheaf and
   the regular module at twist zero gives the structure sheaf. K3.3 writes `Ñ` for
-  `gradedTwist G ℳ 0` and uses it in K3.3–K3.6 and K4.
+  `gradedTwist G ℳ 0` and uses it in K3.3–K3.7 and K4.
 - **AdicSpacesPartII, localization-cech-complex-exact**: the algebraic complex with terms
   `cechLocalizationTerm`, augmentation `cechLocalizationAugmentation` and differential
   `cechLocalizationDifferential`. Their construction allows arbitrary generating lists;

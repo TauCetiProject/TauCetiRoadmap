@@ -1,0 +1,12 @@
+# Progress log: SoftmaxCrossEntropyAndAttention
+
+An append-only record of what landed on the SoftmaxCrossEntropyAndAttention roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"997f1d688f3a4443a5cf7d05567a1ec8f504a3c7","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#13412"],"roadmap":"SoftmaxCrossEntropyAndAttention","to_sha":"9f054df51455d7b0a652fe5bf3172a739ebc3668"}-->
+## SoftmaxCrossEntropyAndAttention: 2026-12-07 to 2026-12-07 (`997f1d6` to `9f054df`)
+
+The roadmap's first piece has landed: the [softmax map](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Softmax/Basic.html#TauCeti.softmax) and its Jacobian, which make up targets 1.1 and 1.2. [The softmax Jacobian theorem](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Softmax/Basic.html#TauCeti.hasFDerivAt_softmax) says that the derivative of softmax at `z` is the matrix `diag p − ppᵀ` with `p = softmax z`, that is `∂pᵢ/∂zⱼ = pᵢ(δᵢⱼ − pⱼ)` (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/13412). Its structure comes in three statements. The [kernel](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Softmax/Basic.html#TauCeti.ker_toLin'_softmaxJacobian_softmax) is the line of constant vectors. The [range](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Softmax/Basic.html#TauCeti.mem_range_toLin'_softmaxJacobian_softmax_iff) is the hyperplane of vectors whose coordinates sum to zero. The [rank](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Softmax/Basic.html#TauCeti.rank_softmaxJacobian_softmax) is one less than the dimension. Each is also proved for any probability vector with no zero coordinate. The README's single bundled statement is not there as such, but its three clauses are.
+
+The supporting work covers the basic facts about the map: it is positive, its coordinates sum to one, and it does not change when a constant is added to every score. The existing soft-maximum and soft-minimum files are now connected to it: the [weights of the soft maximum](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Log/SoftMaximum.html#TauCeti.softWeight_eq_softmax) are the softmax of the scaled coordinates. The Lipschitz constant 1/2, the cross-entropy and all of attention have not been started.
