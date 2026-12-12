@@ -24,6 +24,7 @@ and Stanley's textbook.
 | Ranked upper-semimodular flat lattice, interval minors and simplification comparison | §0.1 here, using Mathlib IsFlat/closure |
 | Integer characteristic polynomials and minor identities | TuttePolynomialAndArrangements §§2.1–2.2 |
 | Incidence algebra, integer Möbius function, interval/product invariance and Rota sign | Mathlib incidence algebra; MobiusFunctionsOfLattices §1 and §2.3, after §0.1 establishes its lattice hypotheses |
+| Cycle matroids of finite simple graphs and rank/component identity | TuttePolynomialAndArrangements §4.1; §3.3 here owns the complete-graph flat/partition and characteristic-product comparisons |
 | Set partitions, block multiplicities, binomial and Stirling numbers | Mathlib finite combinatorics and Stanley, EC1 |
 | Polynomial and formal power-series coefficient operations | Mathlib Polynomial, LaurentPolynomial and PowerSeries |
 
@@ -79,6 +80,7 @@ isomorphism and additive rank comparison. A contraction by a flat is
 loopless on its resulting ground set; restrictions of loopless matroids
 remain loopless. Retain empty ground and rank-zero intervals.
 
+Define parallelism on nonloop ground elements here by `e∥f ↔ e∈M.closure {f}`. Prove symmetry and the equivalence-class laws on those nonloops.
 Construct a simplification by removing loops and choosing one representative
 from each nonloop parallel class, then restricting to that ground subset.
 Prove it is simple and its flat lattice is rank-preservingly isomorphic to
@@ -89,7 +91,8 @@ simplification, or state explicitly how loops are handled; the unconstrained
 values of a total P family on looped matroids are not uniqueness targets.
 
 *Needs:* Mathlib `Matroid.IsFlat`, `Matroid.closure`, finite rank, restriction,
-contraction and parallelism; generic finite order/GradeOrder/incidence APIs;
+contraction; the parallel relation and simplification are constructed here;
+generic finite order/GradeOrder/incidence APIs;
 The lattice construction uses the closure/rank APIs independently of
 characteristic polynomials. TuttePolynomialAndArrangements §2.1 supplies
 the Whitney/flat formula only after these comparisons.
@@ -109,6 +112,8 @@ reorder the finite sum over A≤F≤B and apply the Möbius inverse identity
 on [A,B]. The remaining sum is `t^d Σ_A μ(∅,A)=0`. For rank zero,
 the corresponding sum is 1. All ranks and exponents are those of the
 actual interval minors. Source: EPW Lemma 2.1, printed p. 5.
+
+*Needs:* §0.1’s actual interval/minor flat lattice; TuttePolynomialAndArrangements §2.1; integer Möbius left/right cancellation.
 
 ### 1.2 The integer polynomial
 
@@ -139,8 +144,10 @@ The acceptance module defines `charPoly` by the supplied Whitney finite sum
 and `IsKL` by rank-zero normalization, strict half-degree support and the
 same flat restriction/contraction reflection identity. It states
 `exists_isKL` and `isKL_unique`; the latter compares values only at loopless
-M. Prove the Whitney-to-flat characteristic comparison using §0.1 before
-identifying this predicate with the displayed recursion.
+M. Apply TuttePolynomialAndArrangements §2.1’s Whitney-to-flat theorem
+on the actual flat lattice and minor intervals constructed in §0.1 before
+identifying this predicate with the displayed recursion. The characteristic
+comparison retains that supplier; the lattice/minor dictionary is owned here.
 *Needs:* §0.1, §1.1, TuttePolynomialAndArrangements §2.1 and Mathlib
 `Polynomial.reflect`, finite flat sets, restriction/contraction and rank.
 
@@ -154,6 +161,8 @@ Retain rank-zero factors and the empty direct sum. Compute the single-element
 rank-one polynomial directly from 1.2, then deduce `P_M=1` for Boolean
 matroids.
 Source: EPW Proposition 2.7 and Corollary 2.10, printed pp.7–8.
+
+*Needs:* §0.1’s product flat lattice, §1.2’s uniqueness and TuttePolynomialAndArrangements §2.2’s characteristic product; retain empty/rank-zero factors.
 
 ### 2.2 Constant and linear terms
 
@@ -170,6 +179,8 @@ vanish as well. At d=0,1,2 use that zero coefficient directly. All other
 coefficients are determined by §1.2's coefficientwise recursion, with its
 explicit range `2i<d`; no unstated higher-coefficient formula is assumed.
 Source: EPW Propositions 2.11–2.12 and 2.16, printed pp. 8–10.
+
+*Needs:* §1.2’s coefficient recursion and §0.1’s ranked flat-pair counts.
 
 ### 2.3 The inverse matroid K–L family
 
@@ -225,7 +236,10 @@ characterization; its use here is through the stated BHMPW comparison.
 
 ### 3.1 Uniform coefficient recursion
 
-For m≥0 and d≥1 take `U_(d,m+d)` and write its polynomial as P_(m,d).
+For m≥0 and d≥1 define `U_(d,m+d)` on an (m+d)-element ground set,
+with independent sets exactly the subsets of cardinality at most d.
+Construct this matroid and prove its flat, rank and minor comparisons here;
+write its polynomial as P_(m,d).
 Proper flats of rank k<d are k-element sets; their restriction is Boolean
 and their contraction is `U_(d−k,m+d−k)`. Use these actual minors and
 the following uniform characteristic-polynomial target in §1.2:
@@ -257,6 +271,8 @@ is −1. This is the printed source's missing range condition.
 Source: EPW Proposition 2.19 and Corollary 2.20, printed pp.11–12;
 the range-qualified formula is derived from 1.2's uniform-flat recursion.
 
+*Needs:* The uniform carrier/flat/minor constructions here; §§0.1, 1.2 and 2.1; TuttePolynomialAndArrangements §2.1; finite binomial/multinomial identities.
+
 ### 3.2 Uniform generating function
 
 For fixed m≥0 put `Φ_m(t,u)=Σ_(d≥1)P_(m,d)(t)u^d`. In
@@ -273,13 +289,25 @@ no analytic convergence is required. Starting at d=1 avoids introducing
 the looped uniform matroid `U_(0,m)` when m>0.
 Source: EPW Proposition 2.21, printed pp.12–13.
 
+*Needs:* §3.1’s recursion; PowerSeries unit inverses, zero-constant substitution and binomial-series identities.
+
 ### 3.3 Braid matroids and set-partition series
 
-For n≥1 let M_n be the graphic matroid of K_n, of rank n−1, and put
-P_n=P_(M_n). Its flat lattice is the set-partition lattice. For block-size
-partition λ of n, prove the restriction is the direct sum of the M_(λ_i)
-and the contraction simplifies to M_(ℓ(λ)). The block multiplicity m(λ)
-counts actual set partitions of that type. Deduce
+For n≥1 let K_n be the complete simple graph on an n-element vertex set.
+Define M_n as its cycle matroid supplied by TuttePolynomialAndArrangements
+§4.1, with rank n−1, and put P_n=P_(M_n). Construct the order isomorphism
+from its actual flats to set partitions of the vertex set, with
+`rk F=n−numberOfBlocks(F)`. Prove the characteristic-polynomial target
+
+`χ_(M_n)(t)=∏_(1≤j≤n−1)(t−j)`.
+
+Use TuttePolynomialAndArrangements §2.1’s characteristic formula on these
+actual partition flats. For n=1 the edge ground is empty and χ=P=1.
+For block-size partition λ of n, prove the restriction is the direct sum
+of the M_(λ_i) and the contraction simplifies to M_(ℓ(λ)). Prove the
+restriction’s characteristic product
+`∏_i∏_(1≤j<λ_i)(t−j)=∏_(1≤j<λ₁)(t−j)^(λ^T_(j+1))`.
+The block multiplicity m(λ) counts actual set partitions of that type. Deduce
 
 `t^(n−1)P_n(t⁻¹) = Σ_(λ⊢n) m(λ) P_(ℓ(λ))(t)`
 
@@ -308,6 +336,8 @@ These are the actual Whitney/Stirling comparisons used by the recurrence.
 Source: EPW §2.5, Lemma 2.23, Corollary 2.24 and Proposition 2.27,
 printed pp.13–15, with 1.2's simplification invariance proved first.
 
+*Needs:* TuttePolynomialAndArrangements §§4.1 and 2.1; the partition-flat/characteristic-product targets here; §§0.1, 1.2 and 2.1; finite Stirling and Hasse identities.
+
 ## Required identities and dependencies
 
 Prove the actual minor/flat isomorphisms, Möbius
@@ -319,13 +349,18 @@ and contraction followed by simplification. Exact small controls include
 Finite computations are controls, not proofs of the general targets.
 
 The dependency order is the supplied matroid/minor/characteristic and
-incidence interfaces → 1.1 → 1.2 → Layer 2 → Layer 3. The generating
+incidence interfaces → Layer 0 (§0.1) → 1.1 → 1.2 → Layer 2 → Layer 3. The generating
 functions consume the actual recursively constructed polynomials.
 Suggested.lean gives the concrete Whitney characteristic polynomial,
-the loopless IsKL conditions and existence/uniqueness targets. The inverse
-incidence family additionally needs §0.1's ordered locally finite flat
-carrier; braid statements need a graph-to-graphic-matroid comparison for
-K_n. These further interfaces are specified above. The general coefficient-positivity and geometric
+the loopless IsKL and IsInvKL conditions and their existence/uniqueness
+targets (`exists_isKL`, `isKL_unique`, `exists_isInvKL` and
+`isInvKL_unique`), plus `isKL_sum` for the type-sum `M.sum N`, with
+families on all three ambient types. The same-ambient `disjointSum`
+requires an explicit disjoint-ground hypothesis and its transport. The incidence-inverse construction still needs §0.1's
+ordered locally finite flat carrier; the three-condition characterization
+does not assume that order instance. Section 3.3 consumes the cycle
+matroid from TuttePolynomialAndArrangements §4.1 and owns its actual
+partition-flat and characteristic-product comparisons. The general coefficient-positivity and geometric
 interpretation results have their own hypotheses and proof prerequisites;
 they are not consequences of the integer recursion above.
 
