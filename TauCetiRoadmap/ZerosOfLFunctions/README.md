@@ -2461,6 +2461,8 @@ are pairwise disjoint; `∀ z ∈ frontier R ∪ ⋃ frontier B, meromorphicOrde
 
 *Needs:* §4.1; §0.2 for *entireCompletion*.
 
+*In Tau Ceti:* `TauCeti.HasZerosInRects`, `TauCeti.HasZerosInRects.exists_mem_interior`, `TauCeti.HasZerosInRects.of_rectangle_subset`, `TauCeti.HasZerosInRects.of_forall₂_subset`, `TauCeti.not_hasZerosInRects_of_meromorphicOrderAt_ne_zero`.
+
 **Checks.**
 
 - `f z = (z − 1/2 − i)(z − 1/2 + i)` on `R = Icc 0 1 ×ℂ Icc (−2) 2` with two unit rectangles
@@ -2482,6 +2484,8 @@ Define *AllOnCriticalLine* `f U R` as `∀ ρ ∈ R, 0 < divisor f U ρ → ρ.r
 
 *Needs:* §§4.1, 9.1.
 
+*In Tau Ceti:* `TauCeti.LFunctions.AllOnCriticalLine`, `TauCeti.HasZerosInRects.allOnCriticalLine`, `TauCeti.LFunctions.allOnCriticalLine_of_zeroCount_eq_one`.
+
 **Checks.**
 
 - A wide rectangle meeting the critical line can contain an off-line zero, so "each rectangle meets
@@ -2499,6 +2503,8 @@ and `0` and `1` have divisor `−1`.
 
 *Needs:* §4.2; L-functions Layers 3 and 5 for the two families; Mathlib `RiemannHypothesis`.
 
+*In Tau Ceti:* `TauCeti.LFunctions.allOnCriticalLine_completedRiemannZeta_iff`, `TauCeti.LFunctions.riemannZetaData_generalizedRiemannHypothesis_iff`.
+
 **Checks.**
 
 - `meromorphicOrderAt completedRiemannZeta (−2) = 0`, so the trivial zero at `−2` is not counted.
@@ -2511,9 +2517,11 @@ and `0` and `1` have divisor `−1`.
 
 - **Bridge to Layer 7**: a certificate together with the canonical-representative condition of
   7.2 makes `zeroCount f U R` the contour integral of 7.2; the germ-level boundary condition alone
-  does not.
+  suffices as well.
 
 *Needs:* §§7.2, 9.1.
+
+*In Tau Ceti:* `TauCeti.Contour.argumentPrinciple_rectBoundary_zeroCount`.
 
 ### Examples
 
