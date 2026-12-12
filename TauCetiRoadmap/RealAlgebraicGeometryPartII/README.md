@@ -231,7 +231,8 @@ are members of `B`, not of `F`: a member of `F` may have no root of its own on a
 
 *Needs:* §1.3; RealAlgebraicGeometry Layer 7; Tau Ceti
 `Finset.IsSquarefreeBasis.exists_delineation_orderAt_eq_of_mcCallumProjection`,
-`TauCeti.isAnalyticSubmanifold_image_cylinder_sectionSet`,
+`TauCeti.Delineation.isAnalyticSubmanifold_sectionSet` (its coefficient hypothesis from
+`TauCeti.IsAnalyticSubmanifold.analyticOnSubmanifold_coeff_map_eval`),
 `TauCeti.isAnalyticSubmanifold_image_cylinder_sectorSet`.
 
 ### 2.2 Lazard cells
