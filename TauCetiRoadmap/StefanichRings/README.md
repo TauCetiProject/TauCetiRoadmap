@@ -97,7 +97,8 @@ inputs of the cited proof are listed on the *Needs:* line; a proof may take anot
 
 **Sources and locators.** Gest is Scholze's lecture notes *Geometry and higher category theory* (author copy,
 February 2026; printed page equals PDF page). HA is Lurie's *Higher Algebra* (author version of 18 September 2017;
-printed page equals PDF page). RC26a, Mat16, Gai15 and Ste23 are cited by their arXiv numbering (References).
+printed page equals PDF page). HTT is Lurie's *Higher Topos Theory* (author version of 9 April 2017), cited by printed
+page. RC26a, Mat16, Gai15 and Ste23 are cited by their arXiv numbering (References).
 Italic identifiers such as *IsDescendable* name targets of other roadmaps.
 
 **Formal statements.** No headline theorem is statable at the pinned libraries, and
@@ -443,6 +444,16 @@ the underlying ∞-category of C and adjoints taken in `h₂^κ C`. Prove:
 
 ### 1.8 Local systems on connected anima
 
+For a group G, regarded as a discrete grouplike monoid of anima, the classifying anima `B(G)` is its bar construction,
+the geometric realization of the simplicial anima `[m] ↦ G^m`, pointed by `G^0 = ∗`; it is the nerve of G regarded as
+a one-object groupoid (HA Examples 5.2.6.13 and 5.2.6.14, p. 874). An abelian group G is a grouplike E_k-monoid of
+anima for every k ≥ 1; put `B^0(G) = G` and let `B^k(G)`, for k ≥ 1, be its k-fold bar construction, the pointed anima
+with `π_i` trivial for i < k whose k-fold loop anima is G as an E_k-monoid (HA Theorem 5.2.6.10, p. 873), so that
+`B^1(G) = B(G)`. Prove that B(G) is connected and `ΩB(G) ≃ G` as grouplike monoids, so that composition of loops at
+the point of B(G) is the group law of G; that for G abelian and j ≥ 0, `ΩB^{j+1}(G) ≃ B^j(G)` as pointed anima, so that
+`B^j(G)` is connected for j ≥ 1, with `π_j = G` and every other homotopy group trivial; and that for G countable and κ
+uncountable, B(G) and every `B^j(G)` are κ-small.
+
 Let κ be uncountable, V a commutative algebra of `1Pr`, K a connected κ-small anima with a point `e : ∗ → K`, and
 `p : K → ∗`. Restriction along e and p has left adjoints `e_!`, `p_!` and right adjoints `e_*`, `p_*` on `Fun(K, V)`,
 given by the pointwise formulas over comma ∞-categories, which over an anima are homotopy fibres:
@@ -457,22 +468,32 @@ anima `ΩK` of K at e. Write `ε : e_!1 → p^*1` for the map adjoint to the ide
   `p^* : V → Fun(K, V)` is an equivalence, and the fold map `colim_K 1 → 1` is an equivalence.
 - (iv) Let R be a commutative ring, V = `D(R)` and G a finite group whose order is invertible in R. For K = B(G),
   `e_!R` is the regular representation `R[G]`, ε is its augmentation, and `1 ↦ |G|⁻¹ Σ_{g ∈ G} g` is a section of ε;
-  the fold map `colim_{B(G)} R → R` is an equivalence, so the reduced R-homology of B(G) vanishes. If G and R are
-  nonzero, `R[G]` is not in the essential image of `p^*`, as every g ≠ 1 moves the basis element 1, so pullback
-  `D(R) → Fun(B(G), D(R))` is not an equivalence. If G is moreover abelian, then for every j ≥ 1 the fold map
-  `colim_{B^j(G)} R → R` is an equivalence, and for every j ≥ 2 pullback `D(R) → Fun(B^j(G), D(R))` is an
-  equivalence.
+  the fold map `colim_{B(G)} R → R` is an equivalence, so the reduced R-homology of B(G) vanishes. If G is
+  nontrivial and R is nonzero, `R[G]` is not in the essential image of `p^*`, as every g ≠ 1 moves the basis
+  element 1, so pullback `D(R) → Fun(B(G), D(R))` is not an equivalence. If G is moreover abelian, then for every
+  j ≥ 1 the fold map `colim_{B^j(G)} R → R` is an equivalence, and for every j ≥ 2 pullback
+  `D(R) → Fun(B^j(G), D(R))` is an equivalence.
 
-*Proof route.* (i): a map of local systems over a connected anima is an equivalence when it is one at e, the
-transition maps being equivalences; `e^*` preserves colimits and is conservative, so it is monadic and the bar
-resolution presents every object as a geometric realization of objects `e_!M`; the projection formula holds on
-fibres, the tensor product of V preserving colimits in each variable. (ii): by (i), `e^*F` and `p_*F` are the
-V-valued mapping objects out of `e_!1` and `p^*1`, so a section of ε exhibits the second as a natural V-linear
-retract of the first; a retract inherits preservation of colimits and of κ-compact objects and V-linearity, and
-`e^*` preserves κ-compact objects because `e_*` is computed by limits over the κ-small anima `ΩK`, which commute with
-κ-filtered colimits in V. (iii): the fibre of ε at x is the fold map over `Path(e, x) ≃ ΩK`; if ε is an equivalence,
-`Map(p^*M, p^*N) ≃ Map(e_!M, p^*N) ≃ Map(M, N)`, so `p^*` is fully faithful, and its essential image is closed
-under colimits and contains every `e_!M ≅ p^*M`, hence is everything by (i); then `p_!` is inverse to `p^*`, and
+*Proof route.* Classifying anima: the bar construction is an equivalence from grouplike monoids of anima onto the
+pointed connected anima, with inverse Ω (HA Theorem 5.2.6.10 for k = 1, p. 873, with Example 5.2.6.13 and
+Remark 5.2.6.12, p. 874), which gives that B(G) is connected and `ΩB(G) ≃ G`. For G abelian and j ≥ 1, `ΩB^{j+1}(G)`
+has `π_i` trivial for i < j (HA Remark 5.2.6.17, p. 875), and its j-fold loop anima is G with the E_j-structure
+restricted from the `E_{j+1}`-structure, the (j + 1)-fold cobar construction being the 1-fold one followed by the j-fold
+one (proof of HA Theorem 5.2.6.15, p. 875); so HA Theorem 5.2.6.10 identifies it with `B^j(G)`. Taking loops
+repeatedly computes the homotopy groups, which are G or trivial, and an anima all of whose homotopy sets are κ-small
+is equivalent to a κ-small Kan complex when κ is uncountable (HTT Corollary 5.4.1.5, pp. 421–422). (i): a map of local
+systems over a connected anima is an equivalence when it is one at e, the transition maps being equivalences; `e^*`
+preserves colimits and is conservative, so it is monadic and the bar resolution presents every object as a geometric
+realization of objects `e_!M`; the projection formula holds on fibres, the tensor product of V preserving colimits in
+each variable. (ii): by (i), `e^*F` and `p_*F` are the V-valued mapping objects out of `e_!1` and `p^*1`, so a section
+of ε exhibits the second as a natural V-linear retract of the first; a retract inherits preservation of colimits and
+of κ-compact objects and V-linearity, and `e^*` preserves κ-compact objects because `e_*` is computed by limits over
+the κ-small anima `ΩK`, which commute with κ-filtered colimits in V: mapping out of a κ-compact object c of V turns
+both sides into the interchange for the anima `Map(c, −)` (EnhancedDerivedSheaves §E5:presentability.6), and these
+functors detect equivalences, V being generated under colimits by its κ-compact objects (PresentableNCategories §0.1).
+(iii): the fibre of ε at x is the fold map over `Path(e, x) ≃ ΩK`; if ε is an equivalence,
+`Map(p^*M, p^*N) ≃ Map(e_!M, p^*N) ≃ Map(M, N)`, so `p^*` is fully faithful, and its essential image is closed under
+colimits and contains every `e_!M ≅ p^*M`, hence is everything by (i); then `p_!` is inverse to `p^*`, and
 `colim_K 1 = p_!p^*1 ≅ 1`. (iv): with s the section, `ε ∘ s` is the identity, and `p_!(s ∘ ε)` is the identity of
 `p_!e_!R = R`, the coinvariants of `R[G]` being R through the augmentation and `s(ε(g)) = |G|⁻¹ Σ_{h ∈ G} h` having
 augmentation 1; so `p_!ε` is an equivalence, and the fold map, its left inverse, is one too. The case j ≥ 2 follows
@@ -989,7 +1010,7 @@ the base change of 0-suave maps (§4.3 (i)), the duality of §4.2 and §0.3, and
 **Checks.**
 
 - For L = ∅ and M = ∗, `L_X` is the empty Gestalt, 0-étale as in §4.5.
-- Over the initial ring 𝟙 = Gest(Ani), a two-point set is 0-étale and 1-proper but not 0-prim: by (d), the right
+- Over the initial ring 𝟙 = O(Gest(Ani)), a two-point set is 0-étale and 1-proper but not 0-prim: by (d), the right
   adjoint of the diagonal `Ani → Ani × Ani` is the product, which does not preserve colimits. So 0-étale maps need not
   be 0-proper.
 - For φ = id, (a)–(c) give the identity of X.
@@ -1017,8 +1038,8 @@ idempotents (PresentableNCategories §6.3, Checks, for two factors).
 
 ### 5.5 Classifying anima of finite abelian groups
 
-Let G be a nonzero finite abelian group and R a nonzero commutative ring in which `|G|` is invertible, and work over
-X = Gest(D(R)). Prove (Gest §8.5, pp. 66–67):
+Let G be a nonzero finite abelian group, with classifying anima `B^j(G)` (§1.8), and R a nonzero commutative ring in
+which `|G|` is invertible, and work over X = Gest(D(R)). Prove (Gest §8.5, pp. 66–67):
 
 - (a) for every n ≥ 0, `B^{n+1}(G)_X → X` is 0-proper;
 - (b) for every n ≥ 0, `B^{n+1}(G)_X` is not n-affine over X;
@@ -1163,8 +1184,9 @@ states it for `(B/A)_1`; and the relative algebras of filtered colimits of n-pri
 (§3.2 (ii)), where the notes and that section print `CAlg(A_m)`. It owns outright: the naturality and transitivity of
 relative algebras (§0.2); κ-presented algebras (§0.4); base change and its comparison maps (§§0.5, 4.3); the relative
 algebras of limits and the effect of shifting on the five classes (§§1.2, 1.6); Gestalten of κ-small anima (§1.3);
-full faithfulness on dualizable objects for Stefanich rings (§1.5); local systems on connected anima and the
-vanishing of the reduced R-homology of `B^j(G)` when `|G|` is invertible in R (§1.8); the affine truncation (§2.1);
+full faithfulness on dualizable objects for Stefanich rings (§1.5); local systems on connected anima, the classifying
+anima `B(G)` and `B^j(G)` with their loop anima, and the vanishing of the reduced R-homology of `B^j(G)` when `|G|` is
+invertible in R (§1.8); the affine truncation (§2.1);
 iterated diagonals as cotensors with spheres (§3.3); lowering the level of affineness along a section (§3.5); the
 comparison of rigidity with *IsRigid* (§3.6); the coalgebras of suave maps and their duals (§4.2); limits of n-suave
 algebras (§4.5); linear adjoints preserving dualizable objects (§4.6); 1-affineness, diagonals, and the affineness of
@@ -1239,8 +1261,9 @@ Coincidences and deferrals:
   - EnhancedDerivedSheaves §E5:presentability.4, rigid presentable stable ∞-categories, compared with §3.6 in the
     stable case.
   - AlgebraicTopology §§8.8c–8.8d, Eilenberg–MacLane spaces and the integral homology of `K(A, n)` modulo a Serre
-    class, for topological spaces. §1.8 (iv) proves the vanishing of the reduced R-homology of `B^j(G)` for anima,
-    from the norm element and induction on j, and needs no comparison of anima with topological spaces.
+    class, for topological spaces. §1.8 defines `B^j(G)` as an anima by bar constructions, and (iv) there proves the
+    vanishing of its reduced R-homology from the norm element and induction on j; it needs no comparison of anima with
+    topological spaces.
   - ChromaticHomotopyTheory §4.2 constructs the Hopkins–Lurie norm maps `q_! → q_*` of local systems in an ∞-category
     along π-finite maps of spaces and proves the higher semiadditivity of chromatic categories. §1.4 above is a
     statement about objects of `2Pr` and all κ-small anima, π-finite or not, whose content is the adjunction in
@@ -1351,3 +1374,5 @@ Coincidences and deferrals:
   2023.
 - **HA:** J. Lurie, [*Higher Algebra*](https://www.math.ias.edu/~lurie/papers/HA.pdf), author version of 18 September
   2017.
+- **HTT:** J. Lurie, [*Higher Topos Theory*](https://www.math.ias.edu/~lurie/papers/HTT.pdf), author version of 9 April
+  2017; Annals of Mathematics Studies 170 (2009).
