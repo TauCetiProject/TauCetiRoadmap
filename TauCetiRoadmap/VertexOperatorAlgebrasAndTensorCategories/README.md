@@ -665,8 +665,49 @@ associativity and Jacobi suppliers separately. The source `IndBar` imposes
 Jacobi defects on every induced vector; weak module-hood alone does not
 prove equality with a bottom-generated defect quotient, admissible grading
 or bottom survival. Prove these comparisons before using that quotient
-for existence or correspondence. No induction is required by the earlier
-formal quotient-module interface of 1.2b.
+for existence or correspondence. The following all-weak-target comparison
+retains these obligations. No induction is required by the earlier formal
+quotient-module interface of 1.2b.
+
+**All-weak-target and free-parabolic source comparison.** At maintained
+pin 72b113f91d3cf4a9e9ea24ea5ab9a711db2a36a1, compare
+Modules/Modules/ProjCoverWeakRep and ProjCoverFreeParabolic with this SAME
+mode/enveloping and Jacobi-defect carrier. `weakRep_actMode`, `weakRep_gen`
+and `weakRep_moduleIterate` supply the actual all-state/mode dictionary
+and module-iterate law for every source weak module, without an admissible
+or ordinary grading premise. Transport the derivative/bracket quotient,
+actual mode maps, and identity/composition on weak-module morphisms;
+prove naturality from all-mode preservation and Lie generation.
+
+For fixed n, the source FreeParabolic is U(P_n) modulo the left ideal
+of deep-parabolic generators and the vacuum generator minus1.
+`mul_mem_freeIdeal` proves its two-sidedness by UEA word induction;
+`freeParabolicRep` is the actual quotient action. Compare those relations,
+[1] and the source omegaN annihilator with the canonical parabolic
+presentation and 2.4's actual Ω_n predicate. `exists_freeParabolic_lift`
+and `indBarHom` then supply a forward all-mode map to every weak target
+and specified Ω_n-vector, using its actual weakRep/ModuleIterate.
+Transport its induced-bottom formula through the SAME Jacobi-defect
+quotient. The dependency Zhu/Modules/ZhuVermaAnArchDLM3Admissible's
+`indBarLift_unique` supplies uniqueness for a FIXED parabolic map, the
+bottom formula for every u∈U, ModuleIterate and full VHat intertwining.
+Transport those premises before using it; agreement only at [1] additionally
+requires free-parabolic generation and map agreement on every bottom.
+Selected source bodies provide material; all canonical comparisons and
+complete transitive native qualification remain unverified.
+
+The displayed `exists_universal_omegaN_vector` theorem constructs a weak
+module G and v∈G, and for every weak target A and w∈Ω_n(A) provides
+an actual homomorphism φ:G→A with φ(v)=w. Its stated conclusion does
+not include v∈Ω_n(G) or uniqueness of φ. A representing bijection
+additionally needs those properties, the exact evaluation range and
+generation/uniqueness proof; existence alone is not that bijection.
+This free parabolic generator is not 3.4a's prescribed A_n-module E:
+retain its specific A_n-action, balancing, bottom maps and naturality
+when comparing M_n(E). Neither filename supplies 4.3b's finite-length
+category object, projectivity against every epimorphism or essential
+surjection. Those actual Huang covers remain prerequisites of 7.2a.
+No new cover assumption, induction owner or weaker endpoint is introduced.
 
 3.1 Construct universal admissible induction from A(V)-modules and its canonical
 irreducible quotient for simple input. Prove the bottom-space and universal
