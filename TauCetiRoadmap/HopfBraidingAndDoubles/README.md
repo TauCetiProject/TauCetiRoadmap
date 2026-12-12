@@ -401,6 +401,63 @@ not depend back on its downstream Hopf-action section. The scope is the
 finite-group double example. These are explicit native implementation
 and connecting-proof targets; native remains UNRUN.
 
+### Effective rank bound and complete finite-group enumeration
+
+For this untwisted finite-group family put
+`r(G)=Σ_[a]|Irr(C_G(a))|` and `k(G)=|ConjClasses(G)|`.
+For each R≥1 prove the effective bound
+
+`r(G)≤R ⇒ |G|≤B_R:=R^(2^(R−1))`.
+
+Here each centralizer has a trivial irreducible module, so k(G)≤r(G).
+Sort its k centralizer orders as `1≤d₁≤⋯≤d_k=|G|`. The class equation
+is `Σ_i 1/d_i=1`. For `P_j=∏_(i<j)d_i` and
+`q_j=1−Σ_(i<j)1/d_i`, prove P_j q_j is a positive integer and
+`1/P_j≤q_j≤(k−j+1)/d_j`. Thus `d_j≤(k−j+1)P_j`; induction gives
+`d_j≤k^(2^(j−1))`, then monotonicity gives the displayed bound.
+Include k=1/trivial G; r≥1 excludes R=0. This coarse directly derived
+bound proves finiteness, without asserting a feasible exhaustive runtime.
+
+Enumerate multiplication and inverse tables on Fin n, with identity0,
+for every `1≤n≤B_R`. Prove finite associativity, two-sided unit and
+inverse checks construct an actual group; conversely every finite G
+with r(G)≤R transports to an accepted table by a bijection sending1 to0.
+The exact rank filter consumes complete centralizer irreducibles, or
+centralizer conjugacy-class counts with the proved character-count
+adapter. Both directions of this filter and bounded-domain coverage are
+required. Construct the SAME induced modules and CGR matrices above
+from each accepted table; a separately supplied matrix does not suffice.
+
+Group-isomorphism deduplication must transport centralizers, irreducible
+characters and labels, preserving both S and T. Prove the quotient still
+covers every group in the declared family. Different groups can have
+coincident modular data: no converse from matrix equality to group
+isomorphism is assumed. A further matrix-data quotient needs its own
+relabeling witnesses and coverage theorem; keeping all group representatives
+is also valid. Reducible representations and repeated eigenvalues do not
+replace the complete simple-label rank.
+
+[CGR] printed12–14 equation2.25 and Theorem2 give a sharper public
+small-rank result: precisely33 finite groups have at most50 primaries.
+Its proof uses the low-class-number group tables in [CGR, reference35];
+the ≤50 case reduces to k(G)≤9, and the discussion permits ≤77 primaries
+from the class-number<13 tables. A formal replay must supply the actual
+33 groups, their complete centralizers and ranks, the class-number reduction
+and the external-table completeness proof. The statement that S determines
+G in that list remains restricted to r≤50. Source citation is not a
+native certification of the table or of either completeness theorem.
+
+**Acceptance and ownership:** class equation → effective order bound →
+bounded-table coverage and exact rank filter → SAME complete labels and
+matrices → optional isomorphism/data quotients. Reuse generic finite-group,
+conjugacy/character and exact cyclotomic checker suppliers; this roadmap
+owns only the finite-double adapters. External enumeration can propose
+compressed certificates, but the payload must be represented in Lean and
+accepted through a kernel-checked soundness theorem. Full-domain coverage
+requires its separate proof; no automatic external-file reading or native
+computation is assumed. These targets remain UNRUN and do not classify
+arbitrary modular data or provide analytic character realization.
+
 ## Scope and ownership
 
 This roadmap owns the R-matrix/ribbon dictionaries, their comparison with
@@ -483,6 +540,7 @@ This supplier does not depend on Layer 3 here.
 - [CGR] A. Coste, T. Gannon and P. Ruelle, *Finite Group Modular Data*,
   [hep-th/0001158v2](https://arxiv.org/abs/hep-th/0001158v2),
   18 February 2000, §2.2 printed7–10 (equations2.12–2.19),
+  printed12–14 (equation2.25, Theorem2 and its group-table dependencies),
   printed19 (equation3.17 and the finite pair model), and conclusion
   printed35 for the untwisted congruence statement. The explicit block,
   basis, trace and conductor comparisons above are derived targets.
