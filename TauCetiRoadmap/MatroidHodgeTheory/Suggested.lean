@@ -12,7 +12,8 @@ README §3.1 constructs the normalized degree map before all Hodge forms,
 using AHK Proposition 5.8, Definition 5.9, Proposition 5.10 and Definition 6.9. Whitney's characteristic
 polynomial definition repeats TuttePolynomialAndArrangements §2.1 because
 roadmap files cannot import each other's declarations. The coefficient
-comparison and characteristic-coefficient log-concavity are stated below;
+comparison, characteristic-coefficient log-concavity and independent-set
+log-concavity are stated below;
 the full order-filter induction and specialized star-ring construction
 remain README targets.
 Every `sorry` declaration is an unproved specification.
@@ -139,6 +140,17 @@ theorem reduced_charPoly_coeff_eq_intersection (M : Matroid E) (r : ℕ)
 theorem charPoly_log_concave (M : Matroid E) (k : ℕ) (hk : 1 ≤ k) :
     |(charPoly M).coeff (k - 1)| * |(charPoly M).coeff (k + 1)| ≤
       (charPoly M).coeff k ^ 2 := by
+  sorry
+
+/-- Number of independent subsets of cardinality k in the actual native matroid. -/
+def indepCount (M : Matroid E) (k : ℕ) : ℕ := by
+  classical
+  exact ((Finset.univ : Finset E).powerset.filter
+    (fun I : Finset E => M.Indep (I : Set E) ∧ I.card = k)).card
+
+/-- AHK Theorem 9.9(3): ordinary independent-set log-concavity for every finite matroid. -/
+theorem indepCount_log_concave (M : Matroid E) (k : ℕ) (hk : 1 ≤ k) :
+    indepCount M (k - 1) * indepCount M (k + 1) ≤ indepCount M k ^ 2 := by
   sorry
 end
 end TauCetiRoadmap.MatroidHodgeTheory
