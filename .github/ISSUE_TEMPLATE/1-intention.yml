@@ -21,9 +21,11 @@ body:
         - AInfCohomology
         - AbelianSchemesAndArithmeticModuli
         - AbelianSchemesAndArithmeticModuliPartII
+        - AbelianSurfacesModularity
         - AbelianVarietiesOverFiniteFields
         - AbhyankarLemma
         - AdaptiveTimeSteppingForODEs
+        - AdditivePolynomialsAndWoundUnipotentGroups
         - AdelicAlgebraicGroups
         - AdelicImagesAndModularCurves
         - AdicCoefficientsAndComparisons
@@ -34,6 +36,7 @@ body:
         - AdicSpacesPartIV
         - AdicSpacesPartV
         - AdmissiblePairsAndPadicHodgeStructures
+        - AffineHeckePolynomialRepresentations
         - AffineLieAlgebras
         - AffineMorseLefschetz
         - AlgebraicCircuitsAndValiantsClasses
@@ -46,19 +49,27 @@ body:
         - AlgebraicTopology
         - AlgebraicTopologyPartII
         - AlgebraicVectorBundles
+        - AlmostPeriodicityAndBohrSets
         - AmenableGroups
         - AmenableTracesOnCStarAlgebras
+        - AmitsurLevitzki
         - AnabelianGeometryAndNonabelianChabauty
+        - AnalysisOnTheSierpinskiGasket
+        - AnalyticCombinatoricsSingularityAnalysis
         - AnalyticNumberTheoryPartI
         - AnalyticNumberTheoryPartII
         - AnalyticNumberTheoryPartIII
         - AnalyticStableMaps
+        - AnalyticStacks
         - AnalyticToricGeometryPartII
         - AnticyclotomicLocalUnits
+        - ApproximateNashEquilibria
         - ApproximationGuarantees
+        - ApproximationSpaces
         - ArakelovGeometryAndAbelianHeights
         - ArakelovGeometryAndAbelianHeightsPartII
         - ArcTopologyAndDescent
+        - ArcwiseConnectedness
         - ArithmeticDirichletSeriesPartII
         - ArithmeticDynamics
         - ArithmeticDynamicsPartII
@@ -67,8 +78,11 @@ body:
         - ArithmeticGaloisRepresentations
         - ArithmeticInterpolationDeterminants
         - ArithmeticKTheory
+        - ArithmeticKTheoryPartII
         - ArithmeticLocallySymmetricSpaces
         - ArithmeticLocallySymmetricSpacesPartII
+        - ArithmeticRamseyTheory
+        - ArithmeticStatistics
         - ArithmeticStatisticsPartI
         - ArithmeticStatisticsPartII
         - ArithmeticStatisticsPartIII
@@ -92,34 +106,65 @@ body:
         - AutomorphicPadicLFunctionsPartII
         - AutomorphicSpectralTheory
         - AutomorphicSpectralTheoryPartII
+        - AutomorphismsOfFreeGroups
         - AutomorphyLiftingBeyondTaylorWiles
+        - AxKochenErshov
+        - BackwardErrorAnalysisOfMatrixAlgorithms
         - BallQuotientsAndComplexHyperbolicLattices
+        - BallsIntoBinsAndTwoChoices
         - BanachAlgebras
         - BanachSpaceTheory
+        - BanachValuedMartingales
+        - BayesianInverseProblemsAndGaussianPriors
+        - BeilinsonFlach
         - BelyiMaps
         - BernoulliPercolation
+        - BernsteinKushnirenkoRootCounts
+        - BestArmIdentification
         - BianchiModularForms
+        - BienaymeGaltonWatsonTrees
+        - BilinearComplexityAndBorderRank
+        - BinomialToBlackScholes
         - BochnerSpaces
         - BooleanFunctionAnalysis
         - BordismFormalGroups
         - BorelEquivalenceRelations
         - BorelRegulators
+        - BorelSummabilityAndResurgence
+        - BoundaryIntegralEquationsAndBoundaryElements
         - BoundsOnCodes
+        - BraidedFusionAndModularData
+        - BranchingProcessesAndRandomGraphs
+        - BrauerOvalsAndMinimalGersgorinSets
+        - BreuilKisinModules
+        - BridgelandStability
         - BunGAndNewtonStrata
+        - CATZeroSpaces
         - CFSGBasicProperties
         - CFSGStatement
+        - CMRankZeroConverse
         - CStarAlgebras
         - CStarClassification
         - CalibratedGeometry
         - CanonicalModelsAndGonality
+        - CantorSetAndCompactMetricSpaces
+        - CapacityAndFinePotentialTheory
+        - CartesianDoubleCategories
         - CategoricalOperatorAlgebras
+        - CerfTheory
+        - CertifiedFourierApproximation
+        - ChannelCoding
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
+        - CharacteristicPolynomialsAndStarComplements
+        - ChebyshevSeriesAndRationalApproximation
         - ChevalleyGroups
+        - ChromaticHomotopyTheory
         - CircleMethodThreePrimes
         - ClassFieldTheory
         - ClassicalAdicEtaleCohomology
         - ClassicalAdicEtaleCohomologyPartII
+        - ClassicalApproximationSpaces
         - ClassicalArithmeticCompletion
         - ClassicalErgodicTheory
         - ClassicalGroupsPartII
@@ -127,16 +172,25 @@ body:
         - ClassifyingSpaces
         - ClusterAlgebras
         - CoboundaryExpansion
+        - CocliquesColouringsAndTheta
         - CohomologyComparisons
         - CohomologyComparisonsPartII
+        - CohomologyOfGroupSchemesAndCurrentAlgebras
+        - CohomologyOfGroups
         - ColemanIntegration
         - ColemanIntegrationPartII
         - ColemanPowerSeries
+        - CombinatorialDiscrepancy
         - CombinatorialHeegaardFloer
+        - CombinatoricsOfWords
+        - CommunicationComplexity
+        - CommutativityTheoremsForRings
         - CompactOperators
         - CompactQuantumMetricSpaces
+        - ComparisonOfMarkovChains
         - ComparisonSortingAndSelection
         - CompletedCohomologyAndLocalGlobalCompatibility
+        - CompletedCohomologyAndLocalGlobalCompatibilityPartII
         - CompletedCohomologyPartII
         - ComplexComparisonPartII
         - ComplexCurveModuli
@@ -146,41 +200,68 @@ body:
         - ComplexMultiplicationAndExplicitReciprocity
         - ComplexMultiplicationAndExplicitReciprocityPartII
         - ComplexTori
+        - CompressedSensingRecovery
+        - CompressibleEulerEquations
+        - CompressibleEulerEquationsPartII
         - ComputabilityTheory
         - ComputationalNumberTheory
+        - ConcreteFusionCategories
+        - ConditioningAndPerturbation
+        - ConeComplexesAndSubdivisions
+        - ConesOfRankKAndMonotoneFlows
         - ConformalMappingPartII
         - CongruenceSpectralGap
+        - ConjugatePriorsAndPosteriorUpdates
+        - ConnectedLayerFamilies
+        - ConstructiveFieldTheoryPhi4
+        - ConsumerTheoryDuality
         - ContinuousTimeMarkovChains
+        - ContinuumRandomTrees
         - ConvexAnalysisAndDuality
         - ConvexLifting
+        - ConvolutionLayersAdjointsAndSpectra
         - CooperativeGames
         - CountableModelCounting
         - CountableStructureSpaces
         - CountableStructureSpacesPartII
+        - CountingBundlesAndHallAlgebrasOfCurves
+        - CouplingFromThePast
+        - CriticalDispersiveScattering
         - CrystallineCohomology
         - CrystallineCohomologyPartII
         - CrystallineLocalGlobalCompatibilityCM
         - CstConjectureForDaggerVarieties
+        - CurieWeissModel
         - CurvesOverFiniteFields
+        - CyclicCoverDescent
         - CyclotomicClassGroupsAndStickelberger
+        - CyclotomicPolynomialsAndMahlerMeasure
+        - DAHAQuantumInvariants
         - DGAInfinity
         - DGFloer
+        - DGFloerPartII
         - DeRhamCohomologyAndDuality
         - DecisionTreeComplexity
+        - DefectOfValuedFields
         - DeformationAndDerivedPatchingAlgebra
         - DeformationAndDerivedPatchingAlgebraPartII
         - DeligneWeightsAndPurity
         - DeligneWeightsAndPurityPartII
         - DelsarteTheoryOfCodesAndDesigns
         - DenoisingDiffusion
+        - DenseEigenvalueAlgorithms
         - DerivedDeRhamCohomology
         - DerivedModuleAlgebra
+        - DescentSplittingAndPathFollowingMethods
+        - DeterminantalPointProcesses
         - DiagrammaticCoherence
         - DiamondEtaleCohomology
         - DiamondSixOperations
         - DiamondsAndVStacks
         - DiamondsAndVStacksPartII
+        - DifferentialEntropyAndEntropyPower
         - DifferentialGeometry
+        - DiffusionODESamplerGuarantee
         - DiffusionReverseStepKLBound
         - DimerModelsAndLozengeTilings
         - DiophantineApproximationAndTranscendence
@@ -189,7 +270,11 @@ body:
         - DirectSummandsAndBigCohenMacaulay
         - DirectedMatrixTreeAndBEST
         - DirichletPadicLFunctions
+        - DiscreteTimeFinance
+        - DiscriminantAnalysisAndLogisticRegression
+        - DispersiveHarmonicAnalysis
         - DistanceRegularGraphsCodesAndPolygons
+        - DoubleAffineHeckeAlgebras
         - DrinfeldModulesAndTModulesPartII
         - DynamicalDegreesOfRationalMaps
         - DysonBrownianMotion
@@ -198,9 +283,11 @@ body:
         - EffectiveClassNumbers
         - EffectiveDiophantineMethods
         - EigenvalueAndSingularValueInequalities
+        - EigenvalueApproximationAndAdaptiveFiniteElements
         - EigenvalueIterations
         - EisensteinIdealAndRationalTorsion
         - ElectricalNetworksAndRandomWalks
+        - ElementarySubgroupsOfChevalleyGroups
         - EllAdicHomotopyTypesAndWeights
         - EllipticCohomology
         - EllipticCurveModularity
@@ -211,55 +298,89 @@ body:
         - EllipticCurveModularityTotallyReal
         - EllipticCurvePeriodsAndModularParametrizations
         - EllipticCurves
+        - EllipticFunctionsLiouvilleTheory
         - EllipticIntegrals
         - EllipticKTheory
         - EllipticLegendreCharacterInterfaces
+        - EllipticSurfacesAndUniruledness
+        - EllipticSystemsAndElasticity
         - EndoscopicTransferAndUnitaryTraceComparison
         - EndoscopicTransferAndUnitaryTraceComparisonPartII
         - EnhancedDerivedSheaves
         - EnriquesSurfaces
         - EnriquesSurfacesAndIntegralNonexistence
+        - EntropyAndSourceCoding
+        - EntropyMethodAndProductConcentration
         - EquiangularLinesAndTwoGraphs
         - Equidistribution
+        - Equipments
+        - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
         - EquivariantIntersectionTheory
+        - EquivariantLayersAndConvolutionalNetworks
         - ErdosProgressionPowers
         - EtaleCohomologyFoundations
         - EtaleDualityAndPerverseSheaves
         - EtaleDualityAndPerverseSheavesPartII
         - EtaleHomotopyTypes
         - EtaleMassFormula
+        - EuclideanJordanAlgebras
         - EulerSystemsAndKolyvaginSystems
         - EulerSystemsCyclotomicMainConjecture
+        - EulerianPosetsAndCdIndex
         - ExceptionalThetaCorrespondencesForG2
         - ExcursionOperatorsAndSpectralActionPartII
         - ExoticMonoidalStructuresAndAbstractAutomorphicity
+        - ExpanderCodes
+        - ExpanderConstructions
+        - ExpanderGraphs
+        - ExpanderGraphsPartII
         - ExplicitCharacterSumsAndSieves
         - ExplicitMultiplicativeFunctions
         - ExplicitNumberFields
         - ExplicitPrimeCounting
         - ExplicitZetaBounds
         - ExponentialCone
+        - ExponentialFormulaAndLabelledStructures
+        - ExponentialIntegrators
+        - ExponentialSumsAndCircleMethodPartII
         - FactorRigidity
+        - FairDivision
         - FaltingsFinitenessAndIsogenyTheorems
         - FaltingsFinitenessAndIsogenyTheoremsPartII
         - FarguesFontaineDiamonds
+        - FastAndNonequispacedFourierTransforms
         - FieldOfNorms
         - FilteredLocalGaloisGroups
         - FinancialMathematics
         - FiniteAffineBoundTightening
+        - FiniteDifferenceStabilityAndMethodOfLines
         - FiniteFlatGroupsAndIntegralPadicHodgeTheory
         - FiniteFlatGroupsAndIntegralPadicHodgeTheoryPartII
+        - FiniteGelfandPairsAndZonalPolynomials
+        - FiniteGibbsPointProcesses
         - FiniteGroupExtensionSplitting
         - FiniteGroupInvariants
+        - FiniteLinearConstraintCertificates
         - FiniteSamplingDiscrepancy
+        - FiniteTensorAndExactModuleCategories
+        - FiniteTwoTransitiveGroups
+        - FiniteVolumeSchemesAndHyperbolicSystems
+        - FinitenessAndDualityOfGroups
         - FirstOrderOptimization
         - FlagVarieties
+        - FlatCohomologyOfHenselianAndCompleteRings
+        - FloatingPointArithmetic
         - FlowMatching
         - Foams
+        - FoliationCStarAlgebras
+        - Forcing
         - FormalConnectionsOpers
+        - FormalLagrangeInversion
         - FormalLaurentPuiseux
         - FourManifolds
+        - FourierAnalyticAdditiveCombinatorics
         - FourierDeligneTransform
+        - FourierRestrictionSpacesAndKdV
         - FractalGeometry
         - FreeGroupsAndLimitGroups
         - FreeProbability
@@ -268,17 +389,31 @@ body:
         - FukayaTheory
         - FunctionFieldArithmetic
         - FunctionFieldArithmeticPartII
+        - FunctionSpacesOnDomainsAndBoundaries
+        - FunctorOfPoints
+        - FusionExtensionsAndBrauerPicard
         - GL2AutomorphicRepresentationsAndTransfer
         - GL2ModularityLifting
+        - GL2ModularityLiftingPartII
+        - GSp4NonregularModularityLifting
+        - GalerkinMethodsAndLagrangeFiniteElements
         - GaloisActionOnEtaleCohomology
         - GaloisSectionsPadicPeriodMaps
         - GanGrossPrasadUnitaryGroups
         - GaugeQuiltFieldTheory
+        - GaussQuadratureErrorsAndExtrapolation
+        - GaussianComparisonInequalities
+        - GaussianFieldsSupremaAndExcursions
         - GaussianIsoperimetryAndClusters
         - GaussianLinearModels
+        - GaussianMarkovRandomFieldsAndTheSPDELink
         - GeneralAlgebraicKTheory
+        - GeneralAlgebraicKTheoryPartII
+        - GeneralEllipticBoundaryProblems
         - GeneralizedCohomology
         - GenericDoublePointInterpolation
+        - GenericQuantumGroupTensorCategories
+        - GenusOneCurvesAndJacobians
         - GeometricCurrents
         - GeometricFreyMazur
         - GeometricMeasureTheory
@@ -287,83 +422,146 @@ body:
         - GeometricSatakeAndFusion
         - GeometricSatakeAndFusionPartII
         - GeometricTopology
+        - GeometricWaveEquations
         - GeometryOfNumbersAndQuadraticArithmetic
         - GeometryOfNumbersAndQuadraticArithmeticPartII
         - GibbsMeasuresAndTheIsingModel
+        - GibbsSpecificationsGeneralSpinAndPseudolikelihood
+        - GlauberDynamicsOfTheIsingModel
+        - GlaubermanZStar
+        - GlimmEffros
+        - GlobalFields
         - GlobalGaloisDeformations
+        - GlobalGaloisDeformationsPartII
         - GlobalHolomorphicFunctions
         - GlobalQuadraticForms
         - GlobalShtukasAndFunctionFieldLanglands
+        - GlobalShtukasAndFunctionFieldLanglandsPartII
+        - GowersUniformityNorms
         - GraphColouring
         - GraphConnectivityAndFlows
+        - GraphReconstruction
+        - GraphSearchStructure
         - GraphSpectra
         - GraphSymmetryAndCayleyGraphs
         - GraphicalModelsAndConditionalIndependence
+        - GraphsOfSpaces
         - GroebnerGeometry
+        - GromovHausdorffProkhorov
         - GromovWittenTheory
         - GrossZagierAndArithmeticHeights
+        - GrossZagierAndArithmeticHeightsPartII
         - GrothendieckEulerForms
         - GroupActionsOnRiemannSurfaces
         - GroupSchemesOverABase
         - HabiroCohomologyFoundations
+        - HabiroCohomologyFoundationsPartII
         - HabiroCyclotomicCompletions
+        - HabiroNahmSeries
         - HabiroNumberFields
+        - HabiroRings
+        - HadamardProductsAndDFiniteSeries
         - HalfIntegralWeightModularForms
+        - HamiltonJacobiAndConservationLaws
         - HamiltonianCycles
         - HamiltonianFloerOperations
         - HanfNumbers
         - HankelFormsAndRealMomentProblems
+        - HardSphereDynamicsAndKineticLimits
+        - HardyAndRellichInequalitiesInSeveralVariables
+        - HardyHilbertAndCarlemanInequalities
+        - HeatEquationOnTheLineAndWidder
         - HeckeStacksAndLocalShtukas
         - HeckeStacksAndLocalShtukasPartII
         - HeegaardFloer
+        - HeegnerPointEulerSystems
         - HeightsRationalPointsAndObstructions
         - HeightsRationalPointsAndObstructionsPartII
         - HermitianKTheoryOfPoincareCategories
+        - HiddenMarkovIdentifiabilityAndGrowthTransforms
         - HiddenMarkovModels
+        - HigherHidaAndColemanTheory
         - HilbertModularForms
         - HilbertModularSurfaces
         - HilbertModularVarietiesAndShimuraCurves
+        - HilbertModularVarietiesAndShimuraCurvesPartII
         - HilbertModules
+        - HilbertTransformAndLittlewoodPaleyTheory
+        - HittingAndCoverTimes
+        - HochschildHomologyAndHKR
+        - HodgeClassesForJacquetLanglands
         - HodgeTateAndCanonicalSubgroups
+        - HolderMapsBetweenManifolds
         - HomologicalStabilityOfGeneralLinearGroups
         - HomotopySpheres
+        - HopfBraidingAndDoubles
         - HopfologicalAlgebra
+        - HorosphericalHomogeneousSpaces
+        - HyperbolicDynamicsAndThermodynamicFormalism
         - HyperellipticCurves
         - Hyperfunctions
         - HypergeometricMotives
+        - HypergeometricTermsAndCreativeTelescoping
+        - HypergradientsAndBilevelOptimization
         - IgusaVarietiesAndTorsionConcentration
+        - IgusaVarietiesAndTorsionConcentrationPartII
         - IharaZetaFunction
         - ImaginaryQuadraticClassNumber
         - ImplicitAtlases
+        - ImportanceSamplingAndVarianceReduction
         - IncompressibleFluids
         - IndexTheory
         - InductionRestrictionPartII
+        - InertAnticyclotomicCMMainConjecture
         - InfinitaryModelExistence
+        - InfiniteVolumeGibbsPointProcesses
         - InfinitelyDivisibleLawsAndTriangularArrays
+        - InformationTheoreticCryptography
         - InstantonFloerTheory
+        - IntegerPolyhedraAndTotalUnimodularity
+        - IntegrableDispersiveEquations
+        - IntegralClosureOfIdealsAndReductions
+        - IntegralClosureOfIdealsAndReductionsPartII
+        - IntegralGeometryOfConvexBodies
         - IntegralHeckeAndGaloisDeterminants
         - IntegralIwasawaTheory
+        - IntegralIwasawaTheoryPartII
         - IntegralLattices
         - InteriorPointMethods
+        - IntervalArithmeticAndVerifiedEnclosures
         - InverseGaloisAndArithmeticFundamentalGroups
         - InverseGaloisAndArithmeticFundamentalGroupsPartII
+        - IrreducibilityCriteriaAndPrimeDivisors
         - Isoperimetry
         - IterativeMethodsForLinearSystems
+        - JackIntegralTransforms
         - JacobianChallenge
         - JacobianChallengePartII
+        - JetSchemesAndArcSpaces
         - K2SymbolsBrauer
         - K2SymbolsBrauerPartII
         - K3BlochGroups
         - K3Surfaces
         - K3SurfacesAndSymplecticBoundedness
+        - KLRAlgebras
         - KTheoryFiniteLocalFields
         - KTheoryLowDegrees
         - KacMoody
+        - KacMoodyPartII
+        - KakutaniFixedPointAndContinuousGames
         - KalmanFiltering
         - KatoEulerSystems
+        - KazhdanLusztigCombinatorics
+        - KernelSupportVectorMachines
         - KernelsAndSpectralMethods
+        - KestenAmenabilityAndSpectralRadius
+        - KestenStigumAndCriticalBranching
         - KhovanovHomology
         - KleinianGroups
+        - KloostermanMomentsAndPotentialAutomorphy
+        - KloostermanSheavesAndBesselIsocrystals
+        - KrylovMethodsAndOrthogonalPolynomials
+        - KrylovSubspaceMethodsAndOptimalRelaxation
         - LFunctions
         - LaguerreJacobi
         - LangevinAndHamiltonianMonteCarlo
@@ -373,29 +571,63 @@ body:
         - LargeDeviations
         - LatticePackingsAndPerfectForms
         - LawOfTheIteratedLogarithm
+        - LaxEquivalenceAndFiniteDifferenceSchemes
         - LefschetzPencilsAndVanishingCycles
         - LefschetzPencilsAndVanishingCyclesPartII
+        - LevelOneAutomorphicFormsForClassicalGroups
+        - LevyProcesses
+        - LiCoefficientsArithmeticFormula
         - LieGroupoidsPoisson
         - LieGroupsPartII
         - LieHighestWeightPartII
         - LineSystemsAndSwitching
         - LinearAlgebraMethodInCombinatorics
+        - LinearAutoencodersAndPCA
         - LinearFormsInLogarithms
+        - LinearMultistepMethods
+        - LinearQuadraticControl
         - LinearSystemsAndControl
+        - LocalAnabelianGeometry
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
+        - LocalGaloisDeformationRingsPartII
+        - LocalLanglandsCorrespondenceForG2
         - LocalLimitTheorems
         - LocalPurity
+        - LocalUniformization
         - LocalVariationalFieldTheory
         - LocallyAnalyticDistributions
         - LocallyAnalyticDistributionsPartII
+        - LocallyAnalyticRepresentationsOfLocalGroups
+        - LocallyCompactAbelianGroups
+        - LocallyConvexDuality
+        - LogCalabiYauPairs
+        - LogConcaveFunctionalInequalities
+        - LogPluricanonicalForms
+        - LogSobolevForMarkovChains
         - LogicAndDefinabilityInNumberTheory
+        - LogicAndDefinabilityInNumberTheoryPartII
+        - LongitudinalIndexTheory
+        - LorentzianGeometry
+        - LovaszLocalLemma
         - LovaszThetaFunction
+        - LowRankRandomizedAndTensorApproximation
         - LubinTateFormalModulesAndQuasiCanonicalLifts
+        - LumpabilityAndKemenyConstant
+        - LyapunovStabilityOfODEs
+        - MCMCAsymptoticVariance
         - MaassForms
+        - MacaulayHilbertFunctions
+        - MacdonaldPolynomials
+        - MalliavinSteinAndFourthMoment
+        - MappingClassGroupsAndCanonicalRepresentations
+        - MarcinkiewiczSpaces
         - MarkovChainMixing
+        - MarkovChainMonteCarloGuarantees
         - MarkovChainsAndRenewal
         - MarkovDecisionProcesses
+        - MarkovDiffusionOperators
+        - MarkovRandomFieldsAndAutoModels
         - MartingaleCentralLimitTheorem
         - MassFormula
         - MatchingPolynomial
@@ -408,40 +640,76 @@ body:
         - MathematicalStatisticsHigherOrderAndResampling
         - MathematicalStatisticsNonparametric
         - MathematicalStatisticsSemiparametric
+        - MatrixFactorizationsAndSparseElimination
+        - MatrixFunctionsAndMatrixEquations
+        - MatroidHodgeTheory
         - MatroidOptimization
+        - MatroidZetaFunctions
+        - MaxPlusSpectralTheory
         - McKaySkewGroup
+        - MeanWidthAndCauchyFormulas
         - MeansMajorizationAndDiscreteInequalities
         - MetaplecticAutomorphicForms
         - MetaplecticAutomorphicFormsPartII
+        - MinimumCostFlowsAndWeightedBipartiteMatching
+        - MixedAndNonconformingFiniteElements
         - MixedHodgeModulesAndIrregularHodgeTheory
+        - MobiusFunctionsOfLattices
+        - ModalLogicCompleteness
+        - ModelCategoryTheory
+        - ModpRepresentationsOfGL2OverLocalFields
         - ModularCharactersAndBlocksPartII
+        - ModularCovariantDifferentialEquations
         - ModularCurves
         - ModularCurvesPartII
+        - ModularDataClassificationCertificates
         - ModularForms
         - ModularFormsPartII
+        - ModularIwasawaMainConjectures
+        - ModularIwasawaMainConjecturesPartII
+        - ModularRepresentationCertificates
+        - ModularSchurWeyl
         - ModularSymbolsPadicLFunctions
         - ModularityAndLanglandsExtensions
+        - ModularityAndLanglandsExtensionsPartII
+        - MonteCarloMultilevelAndSDESchemes
         - MordellLawrenceVenkatesh
+        - MordellLawrenceVenkateshPartII
         - MorseNovikov
         - MorseTheory
         - MotivesAndAlgebraicCycles
+        - MotivesAndAlgebraicCyclesPartII
         - MotivicEtaleKTheory
+        - MotivicStructuresInModuliOfCurves
         - MultiArmedBandits
+        - MultilevelAndDomainDecompositionMethods
         - MultiquadraticPartII
+        - MultivariateMomentProblemsAndPositivstellensatze
+        - NBodyProblemAndCentralConfigurations
         - NashBlowups
         - NeronModelsAndSemistableAbelianVarieties
         - NeronModelsAndSemistableAbelianVarietiesPartII
         - Neuromanifolds
+        - NevanlinnaPickInterpolation
         - NewtonAndQuasiNewtonMethods
         - NewtonPolygons
+        - NewtonTypeMethodsAndAlgorithmicDifferentiation
+        - NewtonianPotentialAndKelvinTransform
+        - NilpotentLieHeightsAndFiltrations
         - NilpotentOrbits
+        - NonabelianLevelStructures
+        - NonabsoluteIntegration
         - NoncommutativeAndEquivariantIwasawa
         - NoncommutativeFlatness
         - NoncommutativeGeometry
         - NoncommutativeIntegration
         - NoncompactQuantumSymmetry
         - NoncongruenceModularForms
+        - NonintersectingPathsAndLGV
         - NonlinearProgrammingOptimality
+        - NonlinearSchrodingerEquations
+        - NonlinearStabilityOfTimeSteppingSchemes
+        - NonnegativePolynomialsAndSumsOfSquares
         - NonordinaryCMSpecialValues
         - NumberFieldEnumeration
         - OcneanuRigidity
@@ -453,26 +721,43 @@ body:
         - OperatorKTheory
         - OperatorMonotoneFunctionsAndMatrixMeans
         - OperatorTheory
+        - OperatorsOnBochnerSpaces
+        - OptimalControlAndHamiltonJacobi
+        - OptimalStopping
         - OptimalTransport
         - Orbifolds
+        - OrderAndChainPolytopes
         - OrdinaryAutomorphicFormsAndModularityLifting
+        - OrdinaryAutomorphicFormsAndModularityLiftingPartII
+        - OrnsteinUhlenbeckSemigroup
         - OrthogonalTamagawaAndLatticeMass
         - OverconvergentAutomorphicForms
         - PACBayesBounds
         - PCurvature
         - PDE
         - PELModuli
+        - PELModuliPartII
         - PadicDifferentialEquationsAndRigidCohomology
         - PadicDifferentialEquationsAndRigidCohomologyPartII
         - PadicExtensionFamilies
         - PadicFamilies
+        - PadicFamiliesPartII
         - PadicFunctionalAnalysis
+        - PadicHodgeParametersInLocallyAnalyticRepresentations
         - PadicHodgeRegulators
         - PadicHodgeTheory
+        - PadicHodgeTheoryPartII
         - PadicLocalLanglandsForGL2Qp
+        - PadicLocalLanglandsForGL2QpPartII
         - PadicMeasuresIwasawaAlgebras
         - PadicPeriodRings
+        - PadicallyClosedFields
         - PainleveEquations
+        - PaleyGraphsAndCharacterSums
+        - ParabolicAndSpectralGalerkinMethods
+        - ParametricApproximationAndModelReduction
+        - PartitionFunctionAsymptotics
+        - PeckOrdersAndGaussianUnimodality
         - PerfectAndChordalGraphs
         - PerfectoidQuotients
         - PerfectoidQuotientsPartII
@@ -480,26 +765,40 @@ body:
         - PerfectoidSpaces
         - PerfectoidSpacesPartII
         - PerfectoidTowers
+        - PeriodicAveragingForODEs
         - PeriodicNonnegativeMatrices
+        - PeriodicPointsOfHyperbolicToralAutomorphisms
         - PeriodsAndSpecialValues
         - PhiGammaModulesAndIwasawaCohomology
         - PivotalSpherical
+        - PlanarMaps
         - Poincare3D
+        - PoincareBendixson
+        - PointProcessLikelihood
         - PoissonApproximation
         - PolicyGradientMethods
+        - PolyaUrnsAndExchangeableSequences
         - PolylogarithmFunctions
         - Polylogarithms
+        - PolynomialDecompositionAndRittTheory
         - PolynomialGaloisGroupsPartII
         - PolynomialGaloisGroupsPartIII
         - PolynomialInterpolationAndBestApproximation
+        - PolynomialMethodInCombinatorics
+        - PolynomialRemainderSequencesAndResultants
+        - PolynomialsOverFiniteFields
         - PopulationDynamics
+        - PortfolioTheory
+        - PositiveDefiniteSequencesAndToeplitzForms
         - PositiveMass
         - PositiveScalarCurvature
         - PotentialAutomorphyDworkMotivesPartII
         - PotentialAutomorphyInfrastructure
         - PotentialAutomorphyInfrastructurePartII
+        - PotentialGamesAndPriceOfAnarchy
         - PotentialModularityAndCompatibleSystems
         - PresentationsOfMonoidalCategories
+        - PrimitiveGroupSocles
         - PrimitivePrimeDivisors
         - PrismaticCohomology
         - PrismaticCohomologyPartII
@@ -507,46 +806,76 @@ body:
         - PrismaticCohomologyPartIV
         - ProbabilisticAndMetricNumberTheory
         - ProbabilisticAndMetricNumberTheoryPartII
+        - ProetaleCohomologyOfPAdicCurvesAndTowers
         - ProfiniteCohomology
         - ProfiniteCohomologyPartII
+        - ProjectionsSlicesAndKakeya
+        - ProjectiveConfigurationTheorems
         - PropositionalSatisfiability
+        - PruferDomains
         - PseudodifferentialOperators
         - PseudoholomorphicCurveAnalysis
+        - PurityForFlatCohomology
         - PurityOfBranchLocus
+        - QDifferenceIsomonodromy
         - QSeriesPartitionsAndMockModularForms
         - QWittVectors
         - QuadraticCharactersAndReduction
         - QuadraticFormInvariants
         - QuadraticFormInvariantsPartII
+        - QuadraticMajoranaHamiltonians
+        - QuadratureRulesAndPeanoKernels
         - QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups
         - QuantumEnvelopingAlgebras
+        - QuantumErrorCorrection
         - QuantumFoundations
         - QuantumGroups
+        - QuantumGroupsAtRootsOfUnity
         - QuantumOptimization
+        - QuasiHopfAlgebrasAndTwists
+        - QuasiMonteCarloSparseGridsAndTractability
         - QuasiRiemannHypothesis
+        - QuasirandomGraphs
         - QuasiregularMaps
         - QuaternionArithmetic
         - QuaternionicAnalysis
         - QuaternionicModularForms
+        - QueueingModels
+        - QueueingNetworksAndReversibility
         - QuiverRepresentationsPartII
         - RamanujanGraphs
         - RamificationOfCompleteDiscretelyValuedFields
         - RamseyNumbers
+        - RandomClosedSetsAndBooleanModels
         - RandomGraphs
         - RandomMatrices
         - RandomProjectionsAndSketching
+        - RandomTessellations
+        - RandomWalkFluctuationTheory
+        - RandomWalksOnFiniteGroups
         - RandomizedSmoothing
         - Rank24LatticeConstructions
+        - RankOneConverse
+        - RankZeroOneBSDPartII
+        - RationalAnalyticPrismatization
         - RationalHomotopyModels
         - ReLUNetworkExpressivity
         - RealAnalyticGeometry
+        - RealFunctionsDerivativesAndVariation
+        - RealRootCountingAndIsolation
         - RealSemisimpleLieGroups
+        - RealSurfacePeriodIndex
+        - RealVariableHarmonicAnalysis
         - ReductiveGroups
         - ReductiveGroupsPartII
         - ReductiveGroupsPartIII
+        - RefinedTraceMethods
+        - RefinedTraceMethodsPartII
         - ReflectionInvariantTheory
         - RegretMinimizationAndEquilibria
+        - RegularSplittingsAndMMatrices
         - Regularity
+        - RegularizationOfLinearIllPosedProblems
         - RelativeFarguesFontaine
         - RelativeFarguesFontainePartII
         - RelativeJacobiansAndIntegralCurveModels
@@ -554,25 +883,45 @@ body:
         - RenyiDivergenceAndPrivacy
         - RepresentationTheory
         - ResolutionOfSingularitiesCharacteristicZero
+        - RestrictedBoltzmannMachines
         - RestrictedPowerSeries
         - RicciFlow
         - RiemannHypothesisForDirichletLFunctions
         - RiemannianGeometry
         - RiemannianManifoldsWithConvexBoundary
+        - RiffleShufflesAndFiniteFieldPolynomials
         - RigidAnalyticGeometry
+        - RiskMeasures
         - RobustnessCertificates
         - RootSystemsPartII
+        - RotationDiscrepancy
+        - RuinTheory
+        - RungeKuttaOrderTheoryAndBSeries
+        - RungePhenomenonAndLebesgueConstants
         - SNumbers
         - SamplingAndDiscreteFourierAnalysis
+        - SatisfiabilityComplexity
         - SatoTateGroups
+        - SaturationAndQuantifierElimination
+        - ScatteredDataKernelInterpolation
         - ScatteringDiagrams
+        - SchattenClassesAndSchurMultipliers
         - SchemeAndStackFoundations
         - SchemeKTheoryOperations
         - SchemeKTheoryOperationsPartII
+        - ScholzeFunctorAndModpCohomologyOfTheLubinTateTower
+        - SchrodingerOperatorsAndSpectralTypes
         - SchubertGeometry
+        - SchurComplementsAndInertia
         - ScoreBasedDiffusion
+        - SecondKindIntegralEquations
+        - SecondOrderRandomFields
         - SeibergWittenTheory
         - SelmerIwasawaCohomology
+        - SelmerIwasawaCohomologyPartII
+        - SemiRiemannianFoundations
+        - SemilinearWaveEquations
+        - SemiringSchemes
         - SequentCalculusAndCutElimination
         - SeriesOfIndependentRandomVariables
         - SerreModularityByCompatibleSystems
@@ -582,8 +931,14 @@ body:
         - ShimuraCompactifications
         - ShimuraData
         - ShimuraVarieties
+        - ShimuraVarietiesPartII
         - ShortGRH
+        - SidonSetsAndLinearEquations
+        - SiegelModularForms
         - SieveMethodsAndPrimePatterns
+        - SimulatedAnnealing
+        - SingularPerturbationOfODEs
+        - SkorokhodSpace
         - SmallRamificationAndAbelianVarietyBaseCases
         - SmallRamificationAndAbelianVarietyBaseCasesPartII
         - SmoothBundlesConnections
@@ -592,24 +947,34 @@ body:
         - SobolevDifferentialForms
         - SobolevMapsBetweenManifolds
         - SobolevPolynomialApproximation
+        - SoftmaxCrossEntropyAndAttention
         - SolidAnalyticRings
+        - SolitaryWavesAndBlowUp
         - SpanningTreesAndShortestPaths
+        - SpatialLinearPredictionAndLikelihood
+        - SpatialPointProcessFoundations
+        - SpecialFunctionsAffineHeisenbergGroups
         - SpecialFunctionsAiry
         - SpecialFunctionsAppell
         - SpecialFunctionsBessel
         - SpecialFunctionsClebschGordan
         - SpecialFunctionsConfluent
+        - SpecialFunctionsCoulomb
         - SpecialFunctionsEiLiErfIncompleteGamma
         - SpecialFunctionsGamma
         - SpecialFunctionsGeneralizedHypergeometric
         - SpecialFunctionsGroupModels
         - SpecialFunctionsHeun
+        - SpecialFunctionsHigherSpheres
         - SpecialFunctionsHypergeometric
         - SpecialFunctionsJacobiElliptic
+        - SpecialFunctionsLame
         - SpecialFunctionsLegendre
         - SpecialFunctionsMathieu
+        - SpecialFunctionsMotionGroupsBessel
         - SpecialFunctionsOrthogonalPolynomialsGeneral
         - SpecialFunctionsParabolicCylinder
+        - SpecialFunctionsRankOneSymmetricSpaces
         - SpecialFunctionsSU11MatrixElements
         - SpecialFunctionsSU2MatrixElements
         - SpecialFunctionsStruve
@@ -618,26 +983,51 @@ body:
         - SpectralManifolds
         - SpectralSequencesAndConvergence
         - SpectralSequencesAndConvergencePartII
+        - SpectralSparsification
         - SpectralSteepestDescent
+        - SpectrallyPositiveLevyProcesses
+        - SphericalCodesAndKissingNumbers
         - SpinGeometry
+        - SplinesAndMultiresolution
         - SporadicOrders
         - SpringerResolutionAndCharacteristicCycles
+        - StableHeightProcess
         - StableHomotopyKTheory
+        - StableHomotopyKTheoryPartII
+        - StableLocalLimitTheorems
         - StablePeriodicCurved
         - StableReduction
         - StableReductionPartII
+        - StableRegularity
+        - StableSupremumLadder
         - StackPointsAndResidualGerbes
         - StandardDistributions
         - StatisticalLearningTheory
+        - SteinFunctionAlgebras
         - SteinsMethodForNormalApproximation
+        - StiefelPolarRetraction
+        - StiffStabilityDAEsAndGeometricIntegration
+        - StirlingLahAndBellNumbers
+        - StochasticApproximationAveraging
         - StochasticCalculus
+        - StochasticOrders
         - StokesReciprocity
         - StringOrientation
+        - StrongPerfectGraphTheorem
         - StronglyRegularAndMooreGraphs
         - StronglyRegularGraphsAndDesigns
+        - SubadditiveAndMultiplicativeErgodicTheorems
         - Subfactors
         - SubspaceTheorem
         - SuccessiveMinima
+        - SupportVectorMachines
+        - SurfaceGroupCharacterVarieties
+        - SymbolicMethodAndCombinatorialClasses
+        - SymmetricChainDecompositions
+        - SymmetricFunctions
+        - SymmetricGroupBlocks
+        - SymmetricHyperbolicSystems
+        - SymmetricPolynomialsAndBinaryForms
         - SymplecticFieldTheory
         - SymplecticGeometry
         - SymplecticReidemeisterTorsionModSquares
@@ -647,35 +1037,59 @@ body:
         - TeichmullerGeometry
         - TemperleyLieb
         - TemperleyLiebOperatorAlgebras
+        - TensorFibreFunctorsAndReconstruction
+        - TensorGroupActionsAndEquivariantization
+        - TensorMoritaAndCentres
         - TensorProductCombinatorics
         - ThetaSeries
+        - ThresholdFunctionsAndMargins
+        - TimeFrequencyAnalysis
+        - TimeReversalOfMarkovChains
         - TopologicalCombinatorics
         - TopologicalDataAnalysis
         - TopologicalKTheory
+        - TopologicalMirrorSymmetryForHitchinSystems
         - TopologicalSheafCohomology
+        - ToricIdealsAndMarkovBases
+        - ToroidalEmbeddings
+        - ToroidalSemistableReduction
         - TorsionCohomologyInfrastructure
+        - TotalNonnegativityAndBidiagonalFactorization
+        - TraceInequalitiesAndQuantumEntropy
         - TracesOnCStarAlgebras
+        - TriangulineVarietyAndItsLocalModel
         - TropicalAndBerkovichArithmetic
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
         - TypeAHeckeAlgebras
+        - TypeTwoComputability
+        - UMDSpaces
+        - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
         - VStackSheavesAndLisseCategories
         - VStackSheavesAndLisseCategoriesPartII
+        - VariationalAnalysisAndMetricRegularity
         - VariationalMethods
         - Varifolds
         - VectorBundlesAndIsocrystals
         - VectorBundlesAndIsocrystalsPartII
+        - VectorValuedModularFunctions
+        - VertexOperatorAlgebrasAndTensorCategories
         - VirtualFundamentalClass
+        - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion
+        - WellQuasiOrdersAndKruskal
         - WienerChaosAndMalliavinCalculus
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
         - YoungIntegrationAndRoughPaths
+        - ZagierConjecturePolylogarithms
+        - ZeroDimensionalIdeals
         - ZerosOfLFunctions
+        - ZerosOfOrthogonalPolynomials
         - ZigzagPreprojective
     validations:
       required: true
