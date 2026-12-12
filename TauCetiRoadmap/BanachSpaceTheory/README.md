@@ -1996,8 +1996,11 @@ and `ℂ`, with the uniqueness of the extremal Hermitian norm, Chen–Moriwaki, 
 (numbering of arXiv:1903.10798v1). Gaudron 2008 (§2, Définition–Théorème 2.4 and the complex
 case) derives Hermitian norms for a complex space from the ellipsoids of the underlying real
 space, with the constant `√(2n)`.
-*Needs:* John's theorem over `𝕜` and `d(E,ℓ²_n) ≤ √n` of this layer. The existence and uniqueness
-of `‖·‖_J`, which the deduction for `τ` uses, are proved in this item.
+*Needs:* John's theorem over `𝕜` and `d(E,ℓ²_n) ≤ √n` of this layer; for the first clause, Tau Ceti
+`TauCeti.exists_isMaxVolumeEllipsoid` (a maximal-volume `ℂ`-ellipsoid `T : ℓ²_n → E`),
+`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_le_one` (`‖T‖ ≤ 1`) and
+`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_le_sqrt_finrank_mul_norm_apply` (`|y| ≤ √n·‖T y‖`).
+The existence and uniqueness of `‖·‖_J`, which the deduction for `τ` uses, are proved in this item.
 
 **Checks.**
 - `ℓ^∞` on `ℂ^n`: `‖·‖_H = n^(−1/2)·ℓ²`, with `n^(−1/2)|x|_2 ≤ |x|_∞ ≤ |x|_2`.
