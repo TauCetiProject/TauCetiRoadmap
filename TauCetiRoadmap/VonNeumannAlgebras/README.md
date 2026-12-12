@@ -4617,7 +4617,7 @@ group algebras and nonsingular crossed products of injective bases. Establish th
 maps and use it to construct finite-dimensional approximants for ergodic ℤ crossed products.
 Include polynomial-growth groups as amenable examples.
 *Needs:* V13a, V13b.SpatialNorm, Layer 11's standard form (`M′≃Mᵒᵖ`), Layer 4's predual and the weak
-topology `σ(M_*,M)`, Layer 6's L² (Powers–Størmer), Layer 8's crossed products, AmenableGroups Layers 5–7,
+topology `σ(M_*,M)`, Layer 8's crossed products, Layer 6's L² (Powers–Størmer), AmenableGroups Layers 5–7,
 Mathlib's trace norm on `M_n(ℂ)_*`; the sources named at the criterion.
 
 **Checks.**

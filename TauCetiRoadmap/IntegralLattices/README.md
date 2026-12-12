@@ -280,7 +280,7 @@ cancellation failure, of parity.
 
 ### Dependencies
 
-Layer 0 has no milestones; every row of §*From Tau Ceti* labelled for this layer is consumed
+Layer 0 has no milestones; every row of §*From Tau Ceti* labelled 0A–0G is consumed
 as stated there.
 
 ## Layer 1: finite quadratic forms, the Gauss-sum invariant, and signature mod 8
@@ -2461,7 +2461,10 @@ this milestone. Tau Ceti proves it for every row
 (`RootfulNiemeierType.span_vectorsOfNorm_two_lattice`), which discharges the hypothesis for the
 23 table lattices. The milestone states no completeness theorem in rank 24
 (that the 24 exhaust the genus is OTM §4.2's, from the mass) and no characterization of the Leech
-lattice beyond its rootlessness. *Needs:* the native orthogonal sums, root lattices and representation numbers, and the native rank-24
+lattice beyond its rootlessness. *Needs:* the native orthogonal sums, root lattices and
+representation numbers (`orthogonalSum`, `typeARootLattice`, `checkerboardLattice`,
+`typeE₆RootLattice`, `typeE₇RootLattice`, `typeE₈RootLattice`, `vectorsOfNorm`,
+`representationNumber`), and the native rank-24
 declarations of §*From Tau Ceti*.
 
 **Checks.**
@@ -2558,7 +2561,7 @@ and 240 roots; `U³ ⊕ E₈(−1)²` is the K3 lattice `Λ_{K3}` of signature `
 | 6B | native (`exists_isEven_isUnimodular_isPosDef_iff`); no prerequisites here |
 | 6C | native (`IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine`, `IsPosDef.nonempty_isometry_typeE₈RootLattice_of_isEven`); no prerequisites here |
 | 6D | native (`sameGenus_e8PowLattice_checkerboardPlusLattice`, `isEmpty_isometry_e8PowLattice_checkerboardPlusLattice`); no prerequisites here |
-| 6E | T `Isometry.map_span_vectorsOfNorm`, `RootfulNiemeierType.lattice`, `RootfulNiemeierType.components_multiset_injective`, `leechLattice`, `vectorsOfNorm_two_leechLattice`; the native orthogonal sums, root lattices and representation numbers |
+| 6E | T `Isometry.map_span_vectorsOfNorm`, `RootfulNiemeierType.lattice`, `RootfulNiemeierType.components_multiset_injective`, `leechLattice`, `vectorsOfNorm_two_leechLattice`; the native orthogonal sums, root lattices and representation numbers (`orthogonalSum`, `typeARootLattice`, `checkerboardLattice`, `typeE₆RootLattice`, `typeE₇RootLattice`, `typeE₈RootLattice`, `vectorsOfNorm`, `representationNumber`) |
 | 6F | native (`typeE₈IsometryD8Plus`, `mem_checkerboardPlusCarrier_iff`); no prerequisites here |
 | 6G | native (`card_isometry_typeE₈RootLattice`); no prerequisites here |
 | 6H | native (`nonempty_isometry_orthogonalSum_hyperbolicPlane_e8PowLattice`, `not_forall_nonempty_isometry_of_orthogonalSum`); no prerequisites here |
@@ -2643,7 +2646,10 @@ and `u, y` is a `⟨1⟩ ⊕ ⟨−1⟩` basis. Every projection, basis map and 
 normal form is an isometry and not an equality of signatures. Neither strong approximation for
 `Spin` nor a positive definite mass is a premise of this proof. Its inputs are 3C, the native
 local classification and Hilbert product formula (`hilbertSymbol_productFormula`), and Global
-Quadratic Forms Layers 4–6, over its Tau Ceti foundations, for Hasse–Minkowski (Serre V.2.2 and V.3.3; Milnor–Husemoller,
+Quadratic Forms Layers 4–6, over its Tau Ceti foundations (`QuadraticForm.LocallyEquivalent`,
+`QuadraticForm.realPositiveIndex`, `QuadraticForm.finiteHasse`,
+`TauCeti.NumberField.QuadraticForm.GlobalFormInvariants`), for Hasse–Minkowski (Serre V.2.2 and
+V.3.3; Milnor–Husemoller,
 Chapter II).
 
 **Characteristic signature and the general signature-neighbour corollary, after the odd

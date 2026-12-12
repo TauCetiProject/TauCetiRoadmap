@@ -336,7 +336,7 @@ Define `arithmeticCompactSupport` as the mapping fiber of global continuous coch
 - For a complex place, the complete Tate complex is acyclic but the ordinary complex has A in degree zero. For zero coefficients both support models and the comparison cone are zero. Thus complex places also participate in the ordinary-to-Tate comparison.
 - For the dual of `ℤ/p` with trivial action, the coefficient is `μ_p` with its actual Galois action. Replacing it by a second trivially acted-on copy of `ℤ/p` loses the Tate twist.
 
-*Needs:* ClassFieldTheory Layer 5 and Layers 10–13; ProfiniteCohomology Layers 0–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.1 and 1.1.1 with Tau Ceti's module towers for derived operations and limits.
+*Needs:* ClassFieldTheory Layer 5 and Layers 10–13; ProfiniteCohomology Layers 0–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.1 and 1.1.1 with Tau Ceti's module towers (`TauCeti.ModuleTower`, `TauCeti.ComplexTower`) for derived operations and limits.
 
 ### 2.1 Norm limits and extension limits of class groups
 
@@ -1551,7 +1551,7 @@ Construct `arithmeticLocalMappingFiber` for a family of specified maps `U_v→R�
 - Specializing a perfect complex at ω_n can create `H^{j+1}[ω_n]` in degree j. Top-degree module control requires the explicit vanishing used in §11.2.
 - Real dyadic ordinary cochains have nonzero arbitrarily high cohomology. The boundedness conclusion applies to the compact-support model constructed in §10.1, not to every ordinary global complex.
 
-*Needs:* §2.0; ProfiniteCohomology Layers 5–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.1, 1.1.1 and 1.E.0–1.E.1 with Tau Ceti's module towers for derived limits, perfect inverse systems and finite models; PadicMeasuresIwasawaAlgebras §§1 and 5 for completed coefficients, compact limits and determinant cones.
+*Needs:* §2.0; ProfiniteCohomology Layers 5–12; DerivedModuleAlgebra §§0.I.1, 0.2, 1.1, 1.1.1 and 1.E.0–1.E.1 with Tau Ceti's module towers (`TauCeti.ModuleTower`, `TauCeti.ComplexTower`) for derived limits, perfect inverse systems and finite models; PadicMeasuresIwasawaAlgebras §§1 and 5 for completed coefficients, compact limits and determinant cones.
 
 ### 10.1 A bounded all-prime compact-support model
 

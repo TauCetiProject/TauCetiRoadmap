@@ -267,7 +267,7 @@ For faithfulness state the sufficient assumptions explicitly: `S` faithfully fla
 - If `I=R`, the completion is zero. Flatness survives but faithfulness fails for a nonzero base.
 - For `R=O` and a polynomial algebra `S` of arbitrarily many variables, the flat-completion conclusion still applies although no Noetherian hypothesis on `S` is available.
 
-*Needs:* §1.5, native Artin–Rees, finite presentations, the supplied native Mittag–Leffler exactness and cofinal comparison from Tau Ceti's module towers.
+*Needs:* §1.5, native Artin–Rees, finite presentations, the supplied native Mittag–Leffler exactness and cofinal comparison from Tau Ceti's module towers (`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`, `TauCeti.ModuleTower.limSubsequenceEquiv`, `TauCeti.ModuleTower.limOneSubsequenceEquiv`).
 
 ### 1.14 Quotients, finite algebras and cofinal completions
 

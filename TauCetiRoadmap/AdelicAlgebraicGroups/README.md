@@ -5994,7 +5994,8 @@ Kneser–Tits input of RG2.4.4 (§4.2); Tau Ceti `log_unitFiltration_injective` 
 `finite_fiber_orbitRel_map_of_isFiniteRelIndex` and `HeckeCoset.degree_eq_relIndex`
 (§§4.4–4.5); `IdeleClassGroup.isCompact_normOne`, `ideleClassNorm_surjective`,
 `unitsCongruenceSubgroup_finiteIndex`, Mathlib `isPretransitiveGL2R` and FuchsianOrbifolds
-layer 4 (Layer 5). Tau Ceti's `ideleNorm`, `ratFundamentalDomain`, `weakApproximation_denseRange`
+layer 4 (AdelicAlgebraicGroups Layer 5). Tau Ceti's `ideleNorm`, `ratFundamentalDomain`,
+`weakApproximation_denseRange`
 and `FiniteAdeleRing.denseRange_algebraMap` are the idele norm, the fundamental domain
 `[0,1) × ∏ ℤ_p` and the `G_a` cases of approximation used above.
 
@@ -6057,7 +6058,8 @@ ReductiveGroupsPartII RG2.0. RG2.4 then supplies the local adjoint-modulus theor
 parabolic determinant reduction; §2.2 consumes these local results, and §2.4 consumes the
 same RG2.0 charts for gauge measures. SmoothRepresentationsOfLocalGroups SR.2.2 consumes RG2.4
 and supplies the change to coefficient-valued moduli and the square root for normalized induction.
-The local supplier order is RG2.0 charts → RG2.4 local modulus → §2.2 and SR.2.2;
+The local supplier order is RG2.0 charts → RG2.4 local modulus → §2.2 and
+SmoothRepresentationsOfLocalGroups SR.2.2;
 §2.4 gauge measures use RG2.0 charts independently. The roadmap dependency order is
 ReductiveGroupsPartII before AdelicAlgebraicGroups and SmoothRepresentationsOfLocalGroups;
 AA's local modulus comparison has no dependency on SR.

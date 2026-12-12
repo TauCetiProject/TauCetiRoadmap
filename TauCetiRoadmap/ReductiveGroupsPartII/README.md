@@ -1165,7 +1165,8 @@ the vanishing by finite Galois cocycle equations on native Hopf-algebra points: 
 `c_{γδ} = c_γ γ(c_δ)` has the form `b⁻¹γ(b)`. The signature includes the connected
 linear characteristic-zero case and the reductive case in every characteristic.
 `exists_rational_maximalUnramifiedSplitTorus` below depends on this vanishing. *Needs:* RG2.0
-*completed-maximal-unramified-extension*; ReductiveGroups layer 7; LocalFieldsRamification (Tau Ceti's tame ramification, under that roadmap's *Exact supplier contracts*).
+*completed-maximal-unramified-extension*; ReductiveGroups layer 7; LocalFieldsRamification (Tau Ceti's
+tame ramification `TauCeti.IsTamelyRamified`, under that roadmap's *Exact supplier contracts*).
 *Lean:* `Steinberg.h1_vanishes`.
 
 **A rational maximal L-split torus.** (*rational-maximal-unramified-split-torus*) Let `E` be a
@@ -4974,7 +4975,8 @@ display (1.3.8), p. 142 (arXiv v3 p. 19); [Kisin–Pappas–Zhou], §2.1.2, disp
 *Needs:* RG2.2.3 *building-field-extension-embedding*; RG2.2.3 *building-extension-fixed-containment*;
 RG2.2.3 *unramified-descent-of-building*; RG2.2.3 *finite-group-fixed-points-reductive*; RG2.2.3
 *weil-restriction-building*; RG2.1 *steinberg-quasi-split*;
-LocalFieldsRamification (Tau Ceti's tame ramification, under that roadmap's *Exact supplier contracts*); RG2.3.1–RG2.3.3's unramified instances of
+LocalFieldsRamification (Tau Ceti's tame ramification `TauCeti.IsTamelyRamified`, under that roadmap's
+*Exact supplier contracts*); RG2.3.1–RG2.3.3's unramified instances of
 *smooth-affine-model*, *big-cell-criteria*, *neron-finite-type-and-connected-models*,
 *bruhat-tits-group-scheme* and *finite-group-fixed-points-model*. Construct these over the
 strict henselization using quasi-split root coordinates and unramified building descent;
@@ -5149,7 +5151,8 @@ for the Néron models; the index and congruence computation for the norm-one tor
 
 Layers RG2.0, RG2.0a, RG2.1 and RG2.2 of this roadmap (of RG2.2, RG2.3.1–RG2.3.3 and RG2.3.8 use
 RG2.2.1–RG2.2.3 only); ReductiveGroups layers 0, 2, 3, 5, 6 and 7;
-LocalFieldsRamification (tame ramification, Tau Ceti's); Mathlib `AlgebraicGeometry.Scheme`,
+LocalFieldsRamification (tame ramification, Tau Ceti's `TauCeti.IsTamelyRamified`);
+Mathlib `AlgebraicGeometry.Scheme`,
 `Algebra.FormallySmooth.exists_mkₐ_comp_eq_of_isAdicComplete`, `QuotientGroup.comapMk'OrderIso`,
 `Matrix.GeneralLinearGroup.map`, `groupCohomology` and `Submodule.IsFullLattice`; Tau Ceti
 `TauCeti.unitFiltration`, `TauCeti.IsProP`, `TauCeti.HopfIdeal`,
@@ -6558,9 +6561,9 @@ of the closed root-immersion interface, to be reconciled after identifying its c
 with the flipped datum.
 ChevalleyGroups §2.5 / The torus states the semisimple torus-inclusion special case, to be reconciled
 by identifying its numbered weight lattice with `X_*(T)`.
-ChevalleyGroups §2.5 / The torus also states the all-root conjugation equation in that special case,
-to be reconciled by matching its root characters with the flipped roots `α^∨` and its root
-coordinates with ours, with the non-simple sign cancelling in conjugation.
+ChevalleyGroups §2.6 / The pinning equation states the all-root conjugation equation in that
+special case, to be reconciled by matching its root characters with the flipped roots `α^∨` and
+its root coordinates with ours, with the non-simple sign cancelling in conjugation.
 ChevalleyGroups §4.3 / Fibres and Generality states the semisimple smoothness and connected-fibre
 special case, to be reconciled through ReductiveGroups §9B's identification of its construction
 before applying the abstract reductivity conclusions.
@@ -7205,10 +7208,11 @@ layer 9's Chevalley–Demazure construction applied to the flipped based root da
 
 ### From TauCetiRoadmap.LocalFieldsRamification
 
-Layer 0 supplies finite extensions of a local field and the extension of the valuation; layer 2
-the maximal unramified extension with its Frobenius (which RG2.0 completes to `Ĕ`); tame
-ramification is Tau Ceti's, listed under that roadmap's *Exact supplier contracts*, and is used for the tame descent of buildings, quasi-tame groups and the
-tame realization of stabilizers.
+Tau Ceti's declarations listed under that roadmap's *Exact supplier contracts* supply finite
+extensions of a local field and the extension of the valuation (*Finite extensions*), the maximal
+unramified extension with its Frobenius (which RG2.0 completes to `Ĕ`; *Unramified extensions*)
+and tame ramification (`TauCeti.IsTamelyRamified` and *Ramified extensions*), the last used for the
+tame descent of buildings, quasi-tame groups and the tame realization of stabilizers.
 
 ### From TauCetiRoadmap.ModularCurves
 

@@ -234,7 +234,7 @@ Prove the filtered-colimit homology comparison for each unital ring R, fixed lef
 
 (Q §1, Prop. 3 and proof, LNM p. 92; W IV Exercise 3.5, p. IV.34.)
 
-*Needs:* §1.13, §1.6, Tau Ceti's `TopPair.singularHomologyFunctor` (AlgebraicTopology Stage 2 item 2), M.
+*Needs:* §1.13, §1.6, Tau Ceti's `TopPair.singularHomologyFunctor`, M.
 
 ### 1.18 Path components of a classifying space
 
