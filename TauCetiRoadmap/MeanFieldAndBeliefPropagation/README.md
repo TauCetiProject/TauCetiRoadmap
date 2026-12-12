@@ -44,13 +44,14 @@ and Layer 3, which uses Layer 2, the Bethe free entropy.
 - **Carrier.** `V` is a finite type with decidable equality; the variable at `v` takes values in
   a finite type `X v`; configurations are `x : ∀ v, X v`. A law is `p : (∀ v, X v) → ℝ≥0`, and
   `margin p A x` is the total mass of the configurations that agree with `x` on `A`
-  (GraphicalModelsAndConditionalIndependence 1.1, copied). Margins are unnormalised: their total
-  is `Z`.
+  (GraphicalModelsAndConditionalIndependence 1.1, which Tau Ceti implements as
+  `TauCeti.GraphicalModel.margin`). Margins are unnormalised: their total is `Z`.
 - **Measures.** For Layer 1 every `X v` carries a σ-algebra with measurable singletons (so every
   set of configurations is measurable). `lawMeasure p = Σ_x p(x) δ_x`, and for a family `q` of
   probability vectors, `productLaw q` gives `x` the mass `Π_v q v (x v)`. The evidence lower bound
-  is `elbo P Q = ∫ log (dP/dQ) dQ` with the importance weight `isWeight` (EvidenceLowerBound 1.3 and
-  ImportanceSamplingAndVarianceReduction 1.1, both copied). The product of the probability
+  is `elbo P Q = ∫ log (dP/dQ) dQ` (EvidenceLowerBound 1.3, copied), written with the importance
+  weight of ImportanceSamplingAndVarianceReduction 1.1, which Tau Ceti implements as
+  `TauCeti.isWeight`. The product of the probability
   simplices is `productSimplex`, the set of families `q` with `q v a ≥ 0` and `Σ_a q v a = 1`.
 - **Junk values.** Mathlib's `Real.log 0 = 0`. Every statement of Layer 1 assumes `p(x) > 0` for
   every `x`, and every statement of Layer 3 that involves `log` of a potential assumes the
@@ -72,7 +73,8 @@ and Layer 3, which uses Layer 2, the Bethe free entropy.
   statement reads them.
 - **Spins.** For Ising models the variables are `Bool`; `spin x i` is `−1` when `x i` is true and
   `1` otherwise, and `ising J h x = Σ_{i,j} J i j · spin x i · spin x j + Σ_i h i · spin x i`, the
-  couplings summed over ordered pairs, the diagonal included (QuantumOptimization 1.1, copied).
+  couplings summed over ordered pairs, the diagonal included (QuantumOptimization 1.1, which Tau
+  Ceti implements as `TauCeti.spin` and `TauCeti.ising`).
 
 ## Layer 1: naive mean field
 
@@ -104,6 +106,12 @@ exactly when `r = caviCoord p q v` (Blei–Kucukelbir–McAuliffe, eq. (18), p. 
 eq. (19), p. 10, which give the gain up to an additive constant; Wainwright–Jordan, Example 5.2,
 (5.17), p. 135, for the binary pairwise case). (Proved here: the formula at atoms and the exact
 identity.)
+
+*Needs:* EvidenceLowerBound §1.3; ImportanceSamplingAndVarianceReduction §1.1; Tau Ceti
+`TauCeti.isWeight`; Mathlib
+`Measure.haveLebesgueDecomposition_add`, `Measure.mutuallySingular_singularPart`,
+`MeasureTheory.integral_fintype`, `Real.negMulLog_mul`, `Function.update_idem`,
+`Real.log_le_sub_one_of_pos`, `Real.add_one_lt_exp`.
 
 Route:
 
@@ -139,12 +147,6 @@ Route:
   configurations is determined by its total mass, `elbo P Q = log Z` for every `q`, and the gain
   of the first Check would be `0`, not `log 3 − (3/2) log 2`.
 
-*Needs:* GraphicalModelsAndConditionalIndependence (carrier only); EvidenceLowerBound 1.3
-`elbo`; ImportanceSamplingAndVarianceReduction 1.1 `isWeight`; Mathlib
-`Measure.haveLebesgueDecomposition_add`, `Measure.mutuallySingular_singularPart`,
-`MeasureTheory.integral_fintype`, `Real.negMulLog_mul`, `Function.update_idem`,
-`Real.log_le_sub_one_of_pos`, `Real.add_one_lt_exp`.
-
 ### 1.2 Sweeps: monotonicity, fixed points and limit points
 
 Define `caviSweep p l q`, the coordinate updates at the vertices of the list `l`, in order.
@@ -163,6 +165,9 @@ Then
 (Wainwright–Jordan, Example 5.2, p. 136, citing known results on coordinate ascent, and
 Blei–Kucukelbir–McAuliffe, p. 10, state that the iterates converge to a local optimum; that is
 false in general, see the second Check.) (Proved here.)
+
+*Needs:* §1.1; Mathlib `isCompact_univ_pi`, `IsCompact.exists_mapClusterPt`,
+`MapClusterPt.tendsto_subseq`, `Real.continuous_negMulLog`, `Real.log_le_sub_one_of_pos`.
 
 Route:
 
@@ -198,14 +203,14 @@ Route:
   saddle of the bound. At `t = ½` the two differences are `½ + 2 log 2 − (3/2) log 3`, positive
   because `16 e > 27`, and `½ − 2 log 2 + (3/2) log 3 > 0`.
 
-*Needs:* 1.1; Mathlib `isCompact_univ_pi`, `IsCompact.exists_mapClusterPt`,
-`MapClusterPt.tendsto_subseq`, `Real.continuous_negMulLog`, `Real.log_le_sub_one_of_pos`.
-
 ### 1.3 Ising models and the Curie–Weiss limit
 
-Copy `spin` and `ising` (QuantumOptimization 1.1) and `cwEnergy`, `freeEnergy` and `pressure`
-(CurieWeissModel 1.1 and 1.2): `cwEnergy N β h = ising J (fun _ ↦ −h)` with `J i j = −β/(2N)` for
-all ordered pairs, `freeEnergy β m = −β m²/2 − binEntropy ((1 + m)/2)`, and
+Use `spin` and `ising` (QuantumOptimization 1.1; Tau Ceti `TauCeti.spin`, `TauCeti.ising`) and
+`cwEnergy`, `partitionFunction`, `freeEnergy` and `pressure` (CurieWeissModel 1.1 and 1.2; Tau
+Ceti `TauCeti.CurieWeiss.energy`, `TauCeti.CurieWeiss.partitionFunction`,
+`TauCeti.CurieWeiss.freeEnergy`, `TauCeti.CurieWeiss.pressure`):
+`cwEnergy N β h = ising J (fun _ ↦ −h)` with `J i j = −β/(2N)` for all ordered pairs,
+`freeEnergy β m = −β m²/2 − binEntropy ((1 + m)/2)`, and
 `pressure β h = sSup ((fun m ↦ h m − freeEnergy β m) '' [−1, 1])`. For `q : ι → Bool → ℝ` define
 `spinMean q i = q i false − q i true`.
 
@@ -221,6 +226,13 @@ Prove:
   ferromagnetic complete graph, citing Baxter, without proof). (Proved here, for all real `β`
   and `h`.)
 
+*Needs:* §§1.1, 1.2; QuantumOptimization §1.1; CurieWeissModel §§1.1, 1.2, 3.1; Tau Ceti
+`TauCeti.spin`, `TauCeti.ising`, `TauCeti.CurieWeiss.energy`,
+`TauCeti.CurieWeiss.partitionFunction`, `TauCeti.CurieWeiss.freeEnergy`,
+`TauCeti.CurieWeiss.pressure`; Mathlib `Real.tanh_eq`,
+`Real.binEntropy`, `Real.binEntropy_continuous`, `IsCompact.exists_isMaxOn`, `le_csSup`,
+`csSup_le`, `tendsto_of_tendsto_of_tendsto_of_le_of_le'`.
+
 Route for the equations: `log p = −ising J h`. Fixing `x i = b` and averaging the other spins
 under `q`, the only term of `−ising` that depends on `b` is
 `−spin(b) · (h i + Σ_{j ≠ i} (J i j + J j i) m_j)` with `m_j = spinMean q j`, since
@@ -234,13 +246,16 @@ Route for the limit, with `g(m) = h m − freeEnergy β m`:
   law and `l` a list of all vertices), where
   `Z_N = Σ_x exp(−cwEnergy N β h x)` is CurieWeissModel's `partitionFunction N β h`, and
   `(1/N) log Z_N → pressure β h` (CurieWeissModel 3.1, `tendsto_log_partitionFunction_div`).
-- Lower bound: for the product law of `N` spins of mean `m ∈ [−1, 1]`, `E[M²] = N²m² + N(1 − m²)`
-  with `M = Σ_i spin x i`, so the formula of 1.1 gives `elbo = N g(m) + β(1 − m²)/2` (the same
-  value is computed, for the Gibbs functional `E_q[−H] + Ent(q)`, in a Check of CurieWeissModel
-  3.1, which is not a target there; the computation is the two lines above). Taking
-  `m` with `g(m) = pressure β h` (`g` is continuous by `Real.binEntropy_continuous`, so
-  `IsCompact.exists_isMaxOn` applies and the supremum of the image is attained), the supremum
-  over product laws is at least `N pressure β h − |β|/2`.
+- Lower bound: for `N ≥ 1` and the product law of `N` spins of mean `m ∈ [−1, 1]`,
+  `E[M²] = N²m² + N(1 − m²)` with `M = Σ_i spin x i`, so the formula of 1.1 gives
+  `elbo = N g(m) + β(1 − m²)/2` (the same value is computed, for the Gibbs functional
+  `E_q[−H] + Ent(q)`, in a Check of CurieWeissModel 3.1, which is not a target there; the
+  computation is the two lines above). The identity needs `N ≥ 1`: at `N = 0` there is one
+  configuration, the coupling `−β/(2N)` is `0` in Lean, and the bound is `0`, while the right
+  side is `β/2` at `m = 0`. Taking `m` with `g(m) = pressure β h` (`g` is continuous by
+  `Real.binEntropy_continuous`, so `IsCompact.exists_isMaxOn` applies and the supremum of the
+  image is attained), the supremum over product laws is at least `N pressure β h − |β|/2` for
+  every `N ≥ 1`, which is all the limit uses.
 - The supremum is finite by the upper bound (`le_csSup`, `csSup_le`), and the two bounds squeeze
   (`tendsto_of_tendsto_of_tendsto_of_le_of_le'`).
 
@@ -257,12 +272,6 @@ Route for the limit, with `g(m) = h m − freeEnergy β m`:
 - At `β = 0` the bound is attained exactly: the Curie–Weiss law is the product law of spin mean
   `tanh h`, and `elbo = N log(2 cosh h) = log Z_N = N pressure 0 h`.
 
-*Needs:* 1.1, 1.2 (the bound at `k = 0`); QuantumOptimization 1.1 `spin`, `ising`;
-CurieWeissModel 1.1 `cwEnergy`, `partitionFunction`, 1.2 `freeEnergy`, `pressure`, 3.1
-`TauCetiRoadmap.CurieWeissModel.tendsto_log_partitionFunction_div`; Mathlib `Real.tanh_eq`,
-`Real.binEntropy`, `Real.binEntropy_continuous`, `IsCompact.exists_isMaxOn`, `le_csSup`,
-`csSup_le`, `tendsto_of_tendsto_of_tendsto_of_le_of_le'`.
-
 ### Examples
 
 - The two-spin model of the second Check of 1.2 (`p = exp(2 σ₁ σ₂)`, a ferromagnetic coupling)
@@ -274,17 +283,22 @@ CurieWeissModel 1.1 `cwEnergy`, `partitionFunction`, 1.2 `freeEnergy`, `pressure
 
 ### Dependencies
 
-1.1 uses EvidenceLowerBound 1.3 and ImportanceSamplingAndVarianceReduction 1.1 (definitions);
-1.2 uses 1.1; 1.3 uses 1.1, 1.2, QuantumOptimization 1.1 and CurieWeissModel 1.1, 1.2 and 3.1.
+§1.1 uses EvidenceLowerBound §1.3 and ImportanceSamplingAndVarianceReduction §1.1 (definitions);
+§1.2 uses §1.1; §1.3 uses §§1.1, 1.2, QuantumOptimization §1.1 and CurieWeissModel §§1.1, 1.2,
+3.1.
 
 ## Layer 2: trees
 
 ### 2.1 The tree factorisation of a Markov law
 
-Copy `CondIndep`, `Separates` and `IsGlobalMarkov` (GraphicalModelsAndConditionalIndependence
-1.1, 2.1, 2.2). Prove `margin_mul_prod_pow_eq_prod`: let `G` be a forest, `p` a law with
-`Σ_x p x = 1` that is globally Markov for `G`, and write `p_v = margin p {v}`,
-`p_e = margin p e.toFinset`. Then for every configuration `x`,
+Use conditional independence, separation and the global Markov property of
+GraphicalModelsAndConditionalIndependence 1.1, 2.1 and 2.2. Tau Ceti implements the last as
+`SimpleGraph.IsGlobalMarkov`, which does not require the three sets to be disjoint;
+`SimpleGraph.isGlobalMarkov_iff_forall_disjoint` shows that it is the property for pairwise
+disjoint sets of GraphicalModelsAndConditionalIndependence 2.2. Prove
+`margin_mul_prod_pow_eq_prod`: let `G` be a forest, `p` a law with `Σ_x p x = 1` that is
+globally Markov for `G`, and write `p_v = margin p {v}`, `p_e = margin p e.toFinset`. Then for
+every configuration `x`,
 
     p(x) · Π_v p_v(x)^(deg v − 1) = Π_{e ∈ E} p_e(x) · Π_{v : deg v = 0} p_v(x),
 
@@ -292,9 +306,16 @@ with natural-number exponents (`deg v − 1` is `0` at isolated vertices, which 
 instead) (Mézard–Montanari, Theorem 14.2, p. 298, proof by induction on the factors, for tree
 factor graphs; Wainwright–Jordan, (4.8), p. 79, with the convention `0/0 = 0`). (Proved here:
 the division-free form for globally Markov laws on forests.) By
-GraphicalModelsAndConditionalIndependence 2.3 (`Factorizes.isGlobalMarkov`) it applies to every
-law that factorizes according to `G`, in particular to every pairwise law of 2.2 normalised to
-mass `1`.
+GraphicalModelsAndConditionalIndependence 2.3 (Tau Ceti `SimpleGraph.Factorizes.isGlobalMarkov`)
+it applies to every law that factorizes according to `G`, in particular to every pairwise law of
+2.2 normalised to mass `1`.
+
+*Needs:* GraphicalModelsAndConditionalIndependence §§1.1, 2.1–2.3; Tau Ceti
+`TauCeti.GraphicalModel.margin`, `SimpleGraph.IsGlobalMarkov`,
+`SimpleGraph.isGlobalMarkov_iff_forall_disjoint`, `SimpleGraph.Factorizes.isGlobalMarkov`; Mathlib
+`SimpleGraph.IsAcyclic`, `SimpleGraph.IsAcyclic.subsingleton_path`, `SimpleGraph.Walk.bypass`,
+`SimpleGraph.Walk.support_bypass_subset_support`, `SimpleGraph.degree`, `SimpleGraph.edgeFinset`,
+`Sym2.toFinset`.
 
 Route (leaf stripping inside a component): call a set `W` of vertices a subtree if `G` restricted
 to `W` is connected. For a subtree `W` and a vertex `v ∈ W` with exactly one neighbour `u` in
@@ -326,12 +347,6 @@ components independent, and the identities of the components multiply.
   configuration.
 - One vertex: the identity is `p(x) = p_v(x)`.
 
-*Needs:* GraphicalModelsAndConditionalIndependence 1.1 `margin`, `CondIndep`, 2.1 `Separates`,
-2.2 `IsGlobalMarkov` (definitions), 2.3 `Factorizes.isGlobalMarkov` (remark only); Mathlib
-`SimpleGraph.IsAcyclic`, `SimpleGraph.IsAcyclic.subsingleton_path`, `SimpleGraph.Walk.bypass`,
-`SimpleGraph.Walk.support_bypass_subset_support`, `SimpleGraph.degree`, `SimpleGraph.edgeFinset`,
-`Sym2.toFinset`.
-
 ### 2.2 Belief propagation is exact on trees
 
 Define `edgePot` and `pairwiseLaw` (Conventions);
@@ -356,6 +371,10 @@ and `p = pairwiseLaw G ψ φ`:
 `t` larger than the factor-graph diameter, proof sketched pp. 295–296; Wainwright–Jordan, §2.5.1,
 (2.8)–(2.9), pp. 27–28, without proof.) (Proved here: the pairwise form, unnormalised messages
 and the count `t ≥ G.diam`.)
+
+*Needs:* §2.1; Mathlib `SimpleGraph.IsTree`, `SimpleGraph.neighborFinset`,
+`SimpleGraph.diam`, `SimpleGraph.dist_le_diam`, `SimpleGraph.connected_iff_ediam_ne_top`,
+`SimpleGraph.IsAcyclic.subsingleton_path`.
 
 Route: for adjacent `u`, `v` let `T(u → v)` be the vertex set of the component of `u` after the
 edge `uv` is removed, and `h(u → v) = 1 + max_{w ∈ T(u → v)} dist(u, w)`. By induction on
@@ -387,10 +406,6 @@ from `t` and `m₀`.
 - A chain is a tree, and on a chain the messages towards one end are the forward variables of a
   hidden Markov model; that specialisation is not restated (Scope and ownership).
 
-*Needs:* 2.1 (`margin`); Mathlib `SimpleGraph.IsTree`, `SimpleGraph.neighborFinset`,
-`SimpleGraph.diam`, `SimpleGraph.dist_le_diam`, `SimpleGraph.connected_iff_ediam_ne_top`,
-`SimpleGraph.IsAcyclic.subsingleton_path`.
-
 ### Examples
 
 - The path example of 2.2: the messages are `(4, 5)` from each end to the middle vertex and
@@ -398,8 +413,7 @@ from `t` and `m₀`.
 
 ### Dependencies
 
-2.1 uses GraphicalModelsAndConditionalIndependence 1.1, 2.1, 2.2 (definitions) and 2.3 for the
-remark; 2.2 uses the margins of 2.1.
+§2.1 uses GraphicalModelsAndConditionalIndependence §§1.1, 2.1–2.3; §2.2 uses §2.1.
 
 ## Layer 3: the Bethe free entropy
 
@@ -414,6 +428,9 @@ Prove `exists_margin_eq_of_isLocallyConsistent`: on a tree `G`, for every locall
 `(τ, σ)` there is a law `p` with `Σ_x p x = 1`, `margin p {v} x = τ v (x v)` and, for adjacent `u`,
 `v`, `margin p {u, v} x = σ u v (x u) (x v)` (Wainwright–Jordan, Proposition 4.1, pp. 78–79, proof
 by the factorisation (4.8) with `0/0 = 0`, its leaf-stripping step sketched). (Proved here.)
+
+*Needs:* §2.1; Mathlib `SimpleGraph.IsTree`,
+`SimpleGraph.IsTree.exists_ne_and_degree_eq_one`.
 
 Route: for one vertex take `p = τ v`. Otherwise every vertex has degree at least `1`, and put
 `p(x) = Π_{uv ∈ E} σ u v (x u) (x v) / Π_v τ v (x v)^(deg v − 1)` when every `τ v (x v) > 0`, and
@@ -432,9 +449,6 @@ stripping every other leaf until only that vertex or edge remains.
   `P(x₁ ≠ x₂) = P(x₂ ≠ x₃) = 1/10`, hence `P(x₁ ≠ x₃) ≤ 1/5`, while `σ₁₃` gives `9/10`.
 - Zeros are allowed: on the edge `12` with `τ 1 = (1, 0)`, `τ 2 = (½, ½)` and
   `σ 1 2 = [[½, ½], [0, 0]]`, the law is `σ 1 2` itself.
-
-*Needs:* 2.1 (`margin`); Mathlib `SimpleGraph.IsTree`,
-`SimpleGraph.IsTree.exists_ne_and_degree_eq_one`.
 
 ### 3.2 The Bethe variational principle on trees
 
@@ -458,6 +472,10 @@ Theorem 4.2(b), p. 84, proof in Appendix B.4, pp. 273–274, through conjugate d
 Mézard–Montanari, Theorem 14.3, p. 299, for the value at the true margins). (Proved here, by the
 route below.)
 
+*Needs:* §§2.1, 2.2, 3.1; GraphicalModelsAndConditionalIndependence §2.3; Tau Ceti
+`SimpleGraph.Factorizes.isGlobalMarkov`; Mathlib `Real.negMulLog`, `Real.log_le_sub_one_of_pos`,
+`Real.add_one_lt_exp`.
+
 Route: let `p_τ` be the law given by the explicit formula in the route of 3.1 (`τ_v` itself on
 one vertex). The statement of 3.1 only gives some law with margins `τ` and `σ`, which need not
 have this form, so the leaf-stripping computation of that route is repeated here for `p_τ`: it has
@@ -471,7 +489,8 @@ sum is a relative entropy of probability vectors (`p > 0`), `≥ 0` with equalit
 `p_τ = p/Z` (`Real.log_le_sub_one_of_pos`, `Real.add_one_lt_exp`). Equality therefore gives the
 margins of `p/Z`. Conversely, at the normalised margins of `p` apply the same computation to the
 law `p/Z` itself: it is positive, it factorizes according to `G` and so is globally Markov
-(GraphicalModelsAndConditionalIndependence 2.3, `Factorizes.isGlobalMarkov`), and 2.1 gives
+(GraphicalModelsAndConditionalIndependence 2.3, Tau Ceti `SimpleGraph.Factorizes.isGlobalMarkov`),
+and 2.1 gives
 `log (p(x)/Z) = Σ_{uv ∈ E} log (p_uv(x)/Z) − Σ_v (deg v − 1) log (p_v(x)/Z)` with
 `p_v = margin p {v}` and `p_uv = margin p {u, v}`; so the Bethe free entropy at its margins is
 `E_{p/Z} log p + H(p/Z) = log Z`.
@@ -487,10 +506,13 @@ law `p/Z` itself: it is positive, it factorizes according to `G` and so is globa
   `negMulLog 1 + 1 · log 0 = 0 = log Z` (Mathlib's `log 0 = 0`), although `τ` is not the margin
   `(1, 0)`.
 - The path example of 2.2: at the normalised margins the Bethe free entropy is `log 66`.
-
-*Needs:* 2.1, 2.2 (`pairwiseLaw`, `edgePot`), 3.1; GraphicalModelsAndConditionalIndependence 2.3
-`Factorizes.isGlobalMarkov`; Mathlib `Real.negMulLog`, `Real.log_le_sub_one_of_pos`,
-`Real.add_one_lt_exp`.
+- Product tables, on every finite graph with `ψ` positive and `φ` positive on adjacent pairs: for
+  `q ∈ productSimplex`, the tables `τ_v = q v` and `σ_uv(a, b) = q u a · q v b` are locally
+  consistent, and the Bethe free entropy there is `Σ_x Q{x} log p(x) + Σ_x negMulLog (Q{x})` with
+  `Q{x} = Π_v q v (x v)`, the formula of 1.1 for the evidence lower bound of the product law. Each
+  edge contributes the entropy `H(q_u) + H(q_v)`, so the entropies add up to
+  `Σ_v deg v · H(q_v) − Σ_v (deg v − 1) H(q_v) = Σ_v H(q_v)`, the entropy of `Q`, and the energy
+  terms add up to `Σ_x Q{x} log p(x)`.
 
 ### 3.3 Fixed points of belief propagation and stationary points
 
@@ -520,6 +542,9 @@ pp. 309–310, which divides by `|∂i| − 1`; Wainwright–Jordan, Theorem 4.2
 pp. 85–86, the first direction.) (Proved here: the pairwise form at every degree, isolated
 vertices and vertices of degree one included.)
 
+*Needs:* §§2.2, 3.1, 3.2; Mathlib `HasDerivAt`, `HasDerivAt.sum`, `Real.hasDerivAt_negMulLog`,
+`LinearMap.range_dualMap_eq_dualAnnihilator_ker`.
+
 Route, first direction: the beliefs are positive, and so are their totals because every `X v`
 is nonempty, so the normalised beliefs are positive and sum to `1`. Writing `b_uv` for the edge
 belief, `Σ_b b_uv(a, b) = ψ u a Π_{w ∈ N(u) \ {v}} m w u a · bpStep m v u a = c_vu b_u(a)`, and the
@@ -540,16 +565,22 @@ Route, second direction: the tangent directions are the kernel of the linear map
 `Σ_a δτ v a`, the antisymmetric parts `δσ v u b a − δσ u v a b` and the defects
 `Σ_b δσ u v a b − δτ u a`. The derivative is a linear functional vanishing on that kernel, so it
 factors through the map (Mathlib `LinearMap.range_dualMap_eq_dualAnnihilator_ker`): there are
-multipliers `λ_v` and `λ_uv(a)` (Wainwright–Jordan, (4.17)–(4.21)). Stationarity in `σ_uv` gives
+multipliers `λ_v` and `λ_uv(b)`, the latter for the constraint `Σ_a σ_uv(a, b) = τ_v(b)`
+(Wainwright–Jordan, (4.17)–(4.21)). Stationarity in `σ_uv` gives
 `σ_uv(a, b) ∝ edgePot(a, b) exp(−λ_vu(a) − λ_uv(b))`, and in `τ_v`,
-`(deg v − 1) log τ_v(b) = const − log ψ_v(b) − Σ_{u ∈ N(v)} λ_uv(b)`. Define the messages `m u v`
-into `v` by solving, for each `v` and `b`, the linear system
-`Σ_{w ∈ N(v) \ {u}} log m w v b = −λ_uv(b) − log ψ_v(b)` for `u ∈ N(v)`: for `deg v ≥ 2` it has the
-unique solution with `Σ_w log m w v b = (deg v − 1)⁻¹ Σ_u (−λ_uv(b) − log ψ_v(b))`; for `deg v = 1`
-the equation says only that `λ_uv + log ψ_v` is constant, which is the stationarity in `τ_v`, and
-the message into `v` is defined as `bpStep m u v`. Then `σ_uv` and `τ_v` are the normalised beliefs
-of `m`, and the marginalisation constraint `Σ_a σ_uv(a, b) = τ_v(b)`, divided by the positive
-common factor, says `bpStep m u v ∝ m u v`. Isolated vertices have no messages and `τ_v ∝ ψ_v`.
+`(deg v − 1) log τ_v(b) = c_v − log ψ_v(b) − Σ_{u ∈ N(v)} λ_uv(b)` with `c_v` independent of `b`;
+at a vertex of degree one this says that `λ_uv + log ψ_v` is constant, not that it vanishes.
+Define, for adjacent `u`, `v`, the positive message `m u v b = τ_v(b) exp(λ_uv(b))`; no division
+by `deg v − 1` occurs. Then `Σ_{u ∈ N(v)} log m u v b = deg v · log τ_v(b) + Σ_u λ_uv(b)`, which
+by the stationarity in `τ_v` is `log τ_v(b) − log ψ_v(b) + c_v`: so
+`ψ_v Π_{u ∈ N(v)} m u v ∝ τ_v` at every degree, and `τ_v ∝ ψ_v` at isolated vertices. Leaving out
+`u`, the cavity weight `ψ_v(b) Π_{w ∈ N(v) \ {u}} m w v b` is proportional to
+`τ_v(b) / m u v b = exp(−λ_uv(b))`. Hence the edge belief of `m` on `uv` is proportional to
+`edgePot(a, b) exp(−λ_vu(a) − λ_uv(b))`, that is to `σ_uv`, and the belief at `v` to `τ_v`; both
+are positive with total `1`, so they are the normalised beliefs of `m`. Finally, summed over `a`,
+the edge belief on `uv` is `bpStep m u v b` times the cavity weight at `v`, and the belief at `v`
+is `m u v b` times the same weight; the constraint `Σ_a σ_uv(a, b) = τ_v(b)`, divided by that
+positive weight, says `bpStep m u v = c • m u v`, with `c > 0` the ratio of the two totals.
 
 **Checks.**
 
@@ -566,13 +597,11 @@ common factor, says `bpStep m u v ∝ m u v`. Isolated vertices have no messages
 - Nonempty state spaces are needed for the first direction: for one vertex with `X v` empty and
   no edges, every `m` is a fixed point (there are no edges) and the potentials are vacuously
   positive, but no `τ` is locally consistent, since `Σ_a τ v a` is the empty sum `0`, not `1`.
-- On a tree the only interior stationary point is the normalised margins: by the second
-  direction it comes from a fixed point `m`, the iterates of `m` are positive multiples of `m`
-  along edges, and by 2.2 their normalised beliefs are the normalised margins.
-
-*Needs:* 2.2 (`bpStep`, `belief`, `edgeBelief`, `edgePot`), 3.1 (`IsLocallyConsistent`), 3.2
-(`betheFreeEntropy`); Mathlib `HasDerivAt`, `HasDerivAt.sum`, `Real.hasDerivAt_negMulLog`,
-`LinearMap.range_dualMap_eq_dualAnnihilator_ker`.
+- On a tree, at every interior stationary point `(τ, σ)` the tables `τ v` and the tables `σ u v`
+  of adjacent `u`, `v` are the normalised margins; the tables `σ u v` of non-adjacent pairs are
+  unconstrained (on one vertex with one state and unit potentials every value of `σ v v` works).
+  By the second direction the point comes from a fixed point `m`, the iterates of `m` are positive
+  multiples of `m` along edges, and by 2.2 their normalised beliefs are the normalised margins.
 
 ### Examples
 
@@ -581,8 +610,8 @@ common factor, says `bpStep m u v ∝ m u v`. Isolated vertices have no messages
 
 ### Dependencies
 
-3.1 uses the margins of 2.1; 3.2 uses 2.1, 2.2 and 3.1 and GraphicalModelsAndConditionalIndependence
-2.3; 3.3 uses the definitions of 2.2, 3.1 and 3.2.
+§3.1 uses §2.1; §3.2 uses §§2.1, 2.2, 3.1 and GraphicalModelsAndConditionalIndependence §2.3;
+§3.3 uses §§2.2, 3.1, 3.2.
 
 ## Scope and ownership
 
@@ -604,10 +633,10 @@ Already in the libraries or stated by other roadmaps, and used above or left alo
   `TauCeti.klDiv_tilted_neg_add_ofReal_neg_log`; the one-vertex Check of 3.2 is its finite case,
   and the routes use the finite Gibbs inequality directly.
 - GraphicalModelsAndConditionalIndependence treats margins, conditional independence, the Markov
-  properties, factorisation and the Hammersley–Clifford theorem; its definitions are copied in
-  2.1 and its 2.3 is used in 2.1 and 3.2. It places junction trees and message passing outside its
-  scope; this roadmap treats message passing on trees and the tree factorisation, not junction
-  trees of general graphs.
+  properties, factorisation and the Hammersley–Clifford theorem; its definitions and its 2.3 are
+  used in 2.1 and 3.2 through their implementations in Tau Ceti. It places junction trees and
+  message passing outside its scope; this roadmap treats message passing on trees and the tree
+  factorisation, not junction trees of general graphs.
 - CurieWeissModel treats the Curie–Weiss law, its pressure, the mean-field equation `tanh(β m) = m`
   and the limit of the free energy; 1.3 uses its 3.1 and restates none of its theorems.
 - HiddenMarkovModels treats the forward and backward recursions of a hidden Markov model; on a
@@ -623,9 +652,8 @@ Already in the libraries or stated by other roadmaps, and used above or left alo
   learning (empirical risk, Rademacher complexity, VC dimension, stability, kernel methods), names
   in its section "Beyond this roadmap", under graphical models and variational inference, belief
   propagation and the Bethe free energy, exact inference on trees and junction trees, and the
-  variational representation of the cumulant function as topics for a roadmap on graphical models
-  (pull request [#2515](https://github.com/TauCetiProject/TauCetiRoadmap/pull/2515)). This
-  roadmap treats naive mean field, belief propagation on trees and the Bethe free entropy on
+  variational representation of the cumulant function as topics for a roadmap on graphical models.
+  This roadmap treats naive mean field, belief propagation on trees and the Bethe free entropy on
   finite graphs; junction trees of general graphs and the conjugate duality of the cumulant
   function are not treated here. Nothing of that roadmap is used or restated, and this roadmap
   does not depend on it.
@@ -668,19 +696,37 @@ bounds; Gaussian and continuous models; and every algorithm, schedule and runnin
   the range of the dual map is the annihilator of the kernel)
   (`Mathlib/LinearAlgebra/Dual/Lemmas.lean`).
 
+### From Tau Ceti
+
+- `TauCeti.GraphicalModel.margin` (`Probability/GraphicalModel/CondIndep.lean`): the mass of the
+  configurations that agree with `x` on `A`, with the carrier `[Fintype V] [DecidableEq V]`,
+  `[∀ v, Fintype (X v)]`, `[∀ v, DecidableEq (X v)]`; it is
+  GraphicalModelsAndConditionalIndependence 1.1's `margin`.
+- `SimpleGraph.IsGlobalMarkov` and `SimpleGraph.isGlobalMarkov_iff_forall_disjoint`
+  (`Probability/GraphicalModel/UndirectedMarkov.lean`): `A ⊥ B | S` whenever `S` separates `A`
+  from `B` (`SimpleGraph.IsVertexSetSeparator`, every walk from `A` to `B` meets `S`), and the
+  equivalence with the same condition for pairwise disjoint `A`, `B`, `S`.
+- `SimpleGraph.Factorizes.isGlobalMarkov` (`Probability/GraphicalModel/Factorization.lean`): a law
+  that is a product, over the complete sets of `G`, of functions of their coordinates is globally
+  Markov for `G`, for every law (no positivity). Used in 3.2 and in the remark of 2.1.
+- `TauCeti.isWeight p q x = (p.rnDeriv q x).toReal`
+  (`Probability/ImportanceSampling/Basic.lean`), inside `elbo`.
+- `TauCeti.spin` (`−1` on `true`, `1` on `false`) and `TauCeti.ising` (couplings summed over
+  ordered pairs, plus fields) (`Combinatorics/Optimization/QuadraticBinary/Basic.lean`).
+- `TauCeti.CurieWeiss.energy` and `TauCeti.CurieWeiss.partitionFunction`
+  (`Probability/CurieWeiss/Law.lean`), `TauCeti.CurieWeiss.freeEnergy` and
+  `TauCeti.CurieWeiss.pressure` (`Probability/CurieWeiss/FreeEnergy.lean`): CurieWeissModel 1.1's
+  `cwEnergy` and `partitionFunction` and 1.2's `freeEnergy` and `pressure`, with the same bodies.
+
 ### From TauCetiRoadmap.GraphicalModelsAndConditionalIndependence
 
-- 1.1 `margin`, `CondIndep`; 2.1 `Separates`; 2.2 `IsGlobalMarkov` (copied verbatim, with its
-  carrier `{V} [Fintype V] [DecidableEq V] {X : V → Type*}` with `[∀ v, Fintype (X v)]` and
-  `[∀ v, DecidableEq (X v)]`).
-- 2.3 `TauCetiRoadmap.GraphicalModelsAndConditionalIndependence.Factorizes.isGlobalMarkov`: a law
-  that factorizes according to `G` (a product over the complete sets of functions of their
-  coordinates) is globally Markov for `G`, for every law (no positivity). Used in 3.2 and in the
-  remark of 2.1.
+- 1.1 `margin` and `CondIndep`, 2.1 `Separates`, 2.2 `IsGlobalMarkov`, used through their Tau
+  Ceti implementations above.
+- 2.3 `Factorizes.isGlobalMarkov`, used through `SimpleGraph.Factorizes.isGlobalMarkov`.
 
 ### From TauCetiRoadmap.ImportanceSamplingAndVarianceReduction
 
-- 1.1 `isWeight p q x = (p.rnDeriv q x).toReal` (copied verbatim), inside `elbo`.
+- 1.1 `isWeight`, used through `TauCeti.isWeight`, inside `elbo`.
 
 ### From TauCetiRoadmap.EvidenceLowerBound
 
@@ -690,13 +736,12 @@ bounds; Gaussian and continuous models; and every algorithm, schedule and runnin
 
 ### From TauCetiRoadmap.QuantumOptimization
 
-- 1.1 `spin` (`−1` on `true`, `1` on `false`) and `ising` (couplings summed over ordered pairs,
-  plus fields) (copied verbatim).
+- 1.1 `spin` and `ising`, used through `TauCeti.spin` and `TauCeti.ising`.
 
 ### From TauCetiRoadmap.CurieWeissModel
 
-- 1.1 `cwEnergy` (copied verbatim) and `partitionFunction N β h = Σ_x exp(−cwEnergy N β h x)`;
-  1.2 `freeEnergy`, `pressure` (copied verbatim).
+- 1.1 `cwEnergy` and `partitionFunction N β h = Σ_x exp(−cwEnergy N β h x)`; 1.2 `freeEnergy`,
+  `pressure`; used through their Tau Ceti implementations above.
 - 3.1 `TauCetiRoadmap.CurieWeissModel.tendsto_log_partitionFunction_div`: for all real `β`, `h`,
   `log (partitionFunction N β h) / N → pressure β h`. Used in 1.3.
 

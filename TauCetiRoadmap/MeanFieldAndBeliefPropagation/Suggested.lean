@@ -1,19 +1,26 @@
 import Mathlib
+import TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic
+import TauCeti.Probability.CurieWeiss.FreeEnergy
+import TauCeti.Probability.CurieWeiss.Law
+import TauCeti.Probability.GraphicalModel.UndirectedMarkov
+import TauCeti.Probability.ImportanceSampling.Basic
 
 /-!
 # Mean field and belief propagation: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-headline theorems against the pinned Mathlib, each with `sorry`, together with the definitions
+headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the definitions
 they need; every definition has a real body. Every headline theorem of the README is statable at
 the pins and is stated here. The README's remaining API lists and Checks are not restated.
 
-Several definitions are verbatim copies, because a roadmap's Lean file cannot import another
-roadmap's module: `margin`, `CondIndep`, `Separates` and `IsGlobalMarkov` from
-GraphicalModelsAndConditionalIndependence 1.1, 2.1 and 2.2; `isWeight` from
-ImportanceSamplingAndVarianceReduction 1.1; `elbo` from EvidenceLowerBound 1.3; `spin` and
-`ising` from QuantumOptimization 1.1; `cwEnergy`, `freeEnergy` and `pressure` from
-CurieWeissModel 1.1 and 1.2.
+The definitions of other roadmaps that Tau Ceti implements are used from Tau Ceti: the margin
+`TauCeti.GraphicalModel.margin` and the global Markov property `SimpleGraph.IsGlobalMarkov`
+(GraphicalModelsAndConditionalIndependence 1.1 and 2.2), the importance weight
+`TauCeti.isWeight` (ImportanceSamplingAndVarianceReduction 1.1), the Ising energy `TauCeti.ising`
+(QuantumOptimization 1.1), and the Curie–Weiss energy `TauCeti.CurieWeiss.energy` and pressure
+`TauCeti.CurieWeiss.pressure` (`cwEnergy` and `pressure` of CurieWeissModel 1.1 and 1.2). One
+definition is a verbatim copy, because a roadmap's Lean file cannot import another roadmap's
+module: `elbo` from EvidenceLowerBound 1.3.
 
 Variables are indexed by a finite type `V`; the variable at `v` takes values in a finite type
 `X v`, and a configuration is an element of `∀ v, X v`. A law is a function
@@ -29,62 +36,20 @@ noncomputable section
 
 open Finset MeasureTheory ProbabilityTheory Filter Topology
 open scoped NNReal ENNReal
+open TauCeti (isWeight ising)
+open TauCeti.GraphicalModel (margin)
 
 namespace TauCetiRoadmap.MeanFieldAndBeliefPropagation
 
-/-! ## Definitions copied verbatim from GraphicalModelsAndConditionalIndependence -/
-
-section CopiedFromGraphicalModels
-
-variable {V : Type*} [Fintype V] [DecidableEq V] {X : V → Type*} [∀ v, Fintype (X v)]
-  [∀ v, DecidableEq (X v)]
-
-/-- 1.1 (copied verbatim from GraphicalModelsAndConditionalIndependence 1.1): the margin of `p`
-on the set `A` at the configuration `x`: the total mass of the configurations that agree with
-`x` on `A`. On `A = ∅` it is the total mass of `p`. -/
-def margin (p : (∀ v, X v) → ℝ≥0) (A : Finset V) (x : ∀ v, X v) : ℝ≥0 :=
-  ∑ y ∈ univ.filter (fun y => ∀ v ∈ A, y v = x v), p y
-
-/-- 2.1 (copied verbatim from GraphicalModelsAndConditionalIndependence 1.1): the variables in
-`A` and in `B` are conditionally independent given those in `S` under `p`. -/
-def CondIndep (p : (∀ v, X v) → ℝ≥0) (A B S : Finset V) : Prop :=
-  ∀ x, margin p S x * margin p (A ∪ B ∪ S) x = margin p (A ∪ S) x * margin p (B ∪ S) x
-
-/-- 2.1 (copied verbatim from GraphicalModelsAndConditionalIndependence 2.1): `S` separates `A`
-from `B` in `G`: every walk from a vertex of `A` to a vertex of `B` visits a vertex of `S`. -/
-def Separates (G : SimpleGraph V) (S A B : Finset V) : Prop :=
-  ∀ a ∈ A, ∀ b ∈ B, ∀ w : G.Walk a b, ∃ v ∈ w.support, v ∈ S
-
-/-- 2.1 (copied verbatim from GraphicalModelsAndConditionalIndependence 2.2): the global Markov
-property: for pairwise disjoint `A`, `B`, `S` with `S` separating `A` from `B`, the variables in
-`A` and in `B` are conditionally independent given those in `S`. -/
-def IsGlobalMarkov (G : SimpleGraph V) (p : (∀ v, X v) → ℝ≥0) : Prop :=
-  ∀ A B S : Finset V, Disjoint A B → Disjoint A S → Disjoint B S → Separates G S A B →
-    CondIndep p A B S
-
-end CopiedFromGraphicalModels
-
-/-! ## Definitions copied verbatim from ImportanceSamplingAndVarianceReduction and
-EvidenceLowerBound -/
-
-section CopiedImportanceSampling
-
-variable {α Ω Ω' : Type*} {mα : MeasurableSpace α} {mΩ : MeasurableSpace Ω}
-  {mΩ' : MeasurableSpace Ω'}
-
-/-- 1.1 (copied verbatim from ImportanceSamplingAndVarianceReduction 1.1): the importance weight
-(likelihood ratio) `dp/dq`, as a real function. -/
-def isWeight (p q : Measure α) (x : α) : ℝ :=
-  (p.rnDeriv q x).toReal
-
-end CopiedImportanceSampling
+/-! ## The definition copied verbatim from EvidenceLowerBound -/
 
 section CopiedElbo
 
 variable {Z : Type*} {mZ : MeasurableSpace Z}
 
-/-- 1.1 (copied verbatim from EvidenceLowerBound 1.3): the evidence lower bound
-`∫ log (dp/dr) dr` of a probability measure `r` on the latent space, for the joint measure `p`. -/
+/-- 1.1 (copied verbatim from EvidenceLowerBound 1.3, which owns it; this copy is to be replaced
+by that declaration): the evidence lower bound `∫ log (dp/dr) dr` of a probability measure `r` on
+the latent space, for the joint measure `p`. -/
 def elbo (p r : Measure Z) : ℝ :=
   ∫ z, Real.log (isWeight p r z) ∂r
 
@@ -170,37 +135,6 @@ end Measures
 
 end MeanField
 
-section CopiedFromQuantumOptimization
-
-variable {ι : Type*} [Fintype ι]
-
-/-- 1.3 (copied verbatim from QuantumOptimization 1.1): the spin of variable `i` in the
-configuration `x`: `−1` if `x i` is true and `1` otherwise. -/
-def spin (x : ι → Bool) (i : ι) : ℝ := if x i then -1 else 1
-
-/-- 1.3 (copied verbatim from QuantumOptimization 1.1): the Ising energy with couplings `J`,
-summed over all ordered pairs, and fields `h`. -/
-def ising (J : Matrix ι ι ℝ) (h : ι → ℝ) (x : ι → Bool) : ℝ :=
-  ∑ i, ∑ j, J i j * spin x i * spin x j + ∑ i, h i * spin x i
-
-end CopiedFromQuantumOptimization
-
-/-- 1.3 (copied verbatim from CurieWeissModel 1.1): the Curie–Weiss energy of `N` spins at
-inverse temperature `β` in the field `h`, `H(x) = −(β / (2N)) M(x)² − h M(x)` with
-`M(x) = Σ_i spin x i`. -/
-def cwEnergy (N : ℕ) (β h : ℝ) : (Fin N → Bool) → ℝ :=
-  ising (Matrix.of fun _ _ ↦ -(β / (2 * N))) fun _ ↦ -h
-
-/-- 1.3 (copied verbatim from CurieWeissModel 1.2): the mean-field free energy
-`f_β(m) = −β m² / 2 − s(m)`, where `s(m) = binEntropy ((1 + m) / 2)`. -/
-def freeEnergy (β m : ℝ) : ℝ :=
-  -(β * m ^ 2 / 2) - Real.binEntropy ((1 + m) / 2)
-
-/-- 1.3 (copied verbatim from CurieWeissModel 1.2): the variational pressure
-`ψ(β, h) = max_{m ∈ [−1, 1]} (h m − f_β(m))`. -/
-def pressure (β h : ℝ) : ℝ :=
-  sSup ((fun m ↦ h * m - freeEnergy β m) '' Set.Icc (-1) 1)
-
 section Ising
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
@@ -225,8 +159,9 @@ end Ising
 bound over product laws, divided by `N`, tends to the pressure, for all real `β` and `h`. -/
 theorem tendsto_sSup_elbo_productLaw_cwEnergy_div (β h : ℝ) :
     Tendsto (fun N : ℕ => sSup ((fun q => elbo
-        (lawMeasure fun x => (Real.exp (-cwEnergy N β h x)).toNNReal) (productLaw q)) ''
-          productSimplex (X := fun _ : Fin N => Bool)) / N) atTop (𝓝 (pressure β h)) := by
+        (lawMeasure fun x => (Real.exp (-TauCeti.CurieWeiss.energy N β h x)).toNNReal)
+          (productLaw q)) '' productSimplex (X := fun _ : Fin N => Bool)) / N) atTop
+      (𝓝 (TauCeti.CurieWeiss.pressure β h)) := by
   sorry
 
 /-! ## Layer 2: trees -/
@@ -242,7 +177,7 @@ total mass `1` that is globally Markov for `G` satisfies
 where `p_v` and `p_uv` are the margins on `{v}` and on `{u, v}`; the exponent `deg v − 1` is the
 natural-number difference, `0` at isolated vertices, which appear on the right instead. -/
 theorem margin_mul_prod_pow_eq_prod {G : SimpleGraph V} [DecidableRel G.Adj] (hG : G.IsAcyclic)
-    {p : (∀ v, X v) → ℝ≥0} (hp : ∑ x, p x = 1) (hM : IsGlobalMarkov G p) (x : ∀ v, X v) :
+    {p : (∀ v, X v) → ℝ≥0} (hp : ∑ x, p x = 1) (hM : G.IsGlobalMarkov p) (x : ∀ v, X v) :
     p x * ∏ v, margin p {v} x ^ (G.degree v - 1) =
       (∏ e ∈ G.edgeFinset, margin p e.toFinset x) *
         ∏ v ∈ univ.filter (fun v => G.degree v = 0), margin p {v} x := by
