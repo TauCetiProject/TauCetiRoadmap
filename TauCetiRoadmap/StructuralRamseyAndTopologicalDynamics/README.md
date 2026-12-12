@@ -366,13 +366,13 @@ uniquely ergodic. The converse is the case `Y = M`.
 
 ### 1.6 Natural extensions
 
-For a continuous surjection `T : X → X` of a compact Hausdorff space, define the natural extension
-`NatExt T := {x : ℕ → X | ∀ n, T (x (n + 1)) = x n}`. The shift
+For a continuous surjection `T : X → X` of a nonempty compact Hausdorff space, define the natural
+extension `NatExt T := {x : ℕ → X | ∀ n, T (x (n + 1)) = x n}`. The shift
 `(x₀, x₁, …) ↦ (T x₀, x₀, x₁, …)` is a permutation with inverse `(x₀, x₁, …) ↦ (x₁, x₂, …)`, and
 `ℤ` acts by its powers. Prove:
 
-- `NatExt T` is a `ℤ`-flow: closed in `X^ℕ`, nonempty because `T` is onto, with both shifts
-  continuous;
+- `NatExt T` is a `ℤ`-flow: closed in `X^ℕ`, nonempty because `X` is nonempty and `T` is onto,
+  with both shifts continuous;
 - if every forward orbit of `T` is dense, `NatExt T` is minimal;
 - every `T`-invariant regular Borel probability measure `μ` lifts to an invariant measure on
   `NatExt T` whose image at coordinate `0` is `μ`.
@@ -446,8 +446,10 @@ is the finite Ramsey theorem for `|A|`-subsets.
 
 A *partite graph with `n` levels* is a finite graph with a linear quasi-order whose equivalence
 classes, the *levels*, number exactly `n` (Bodirsky, Definition 4.2). It is *transversal* when
-every level is a single vertex. Copies are graph embeddings that preserve the quasi-order, so they
-map the levels in order into the levels.
+every level is a single vertex. Copies are graph embeddings `f` that preserve and reflect the
+quasi-order, `x ≼_A y ↔ f x ≼_B f y`. Between objects with the same number of levels, such a copy
+carries each level into the corresponding level; preservation alone would let distinct levels
+collapse into one.
 
 For a transversal `A` and an arbitrary `B`, both with `n` levels, and `r` colours, construct `C`
 with `n` levels such that every `r`-colouring of the copies of `A` in `C` is constant on the
@@ -908,7 +910,7 @@ The following are outside this roadmap:
 | --- | --- |
 | §0.3 orbit closures | KPT, Proposition 7.1 |
 | §0.4 order expansions | KPT, Definition 5.1, Propositions 5.2–5.3, §6 |
-| §0.4 Henson graphs | Henson 1971 |
+| §0.4 Henson graphs | Henson 1971, §2, condition (Aₚ), Lemmas 2.1–2.2, Theorem 2.3 |
 | §1.2 fixed points | KPT, Lemma 4.1, Proposition 4.2 |
 | §1.3 uniqueness | Gutman–Li, Theorem 1 |
 | §1.4 existence | KPT, Theorems 1.1–1.3 |
