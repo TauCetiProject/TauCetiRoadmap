@@ -815,7 +815,7 @@ orthogonality. The factor 1/d! is legitimate over ℂ, including d=0 with
 This route does not assume a representation/tableau dimension comparison.
 
 *Needs:* Layer 2's native Schur image;
-`TauCeti.char_weylFDRepOfShape_diagramOf_diagonal_eq_sum_spechtChar`;
+`TauCeti.char_weylFDRepOfShape_ofPartition_diagonal_eq_sum_spechtChar`;
 SchurWeyl Layer 7 Frobenius characteristic and its finite-alphabet specialization;
 the native shape-partition dictionary. The rational Weyl reading additionally
 uses Layer 3's Schur/highest-weight isomorphism.
@@ -1909,7 +1909,7 @@ the tableau equivalence and pattern-count dimension identity. The symmetric-grou
 and double-centralizer suppliers are owned by SchurWeyl; the invariant Schur-functor
 image is owned here in Layer 2 and consumed by SchurWeyl Layer 8. §2.1 consumes directly the
 commutation `TauCeti.commute_permTensorAction_tensorPowerRep`
-(`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower.lean`) and the centralizer equalities
+(`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower/Basic.lean`) and the centralizer equalities
 `TauCeti.centralizer_range_tensorPowerRep_eq_range_permTensorActionAlgHom` and
 `TauCeti.centralizer_range_permTensorAction_eq_range_tensorPowerRep_asAlgebraHom`
 (`TauCeti/RepresentationTheory/Symmetric/TensorAction/GeneralLinear.lean`).
@@ -1926,7 +1926,7 @@ The acceptance theorems use these carriers directly. In particular,
 `TauCeti/RepresentationTheory/ClassicalGroups/Weight/Decomposition.lean:233`
 supplies the internal weight decomposition, and
 `TauCeti.char_tensorPowerRep` in
-`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower.lean:198`
+`TauCeti/RepresentationTheory/ClassicalGroups/TensorPower/Basic.lean:239`
 supplies the tensor character identity. Also consume `TauCeti.char_extPowerRep_diagonal` from
 `TauCeti/RepresentationTheory/ClassicalGroups/ExteriorPower.lean:138`,
 `TauCeti.GTPattern.card_topRow_eq_weylDimension` from
@@ -1935,13 +1935,9 @@ and `TauCeti.weylModuleOfShape_eq_bot_iff` from
 `TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/Basic.lean:472`.
 The structural tensor-square splitting is `TauCeti.tensorSquareRepEquiv`
 (`TauCeti/RepresentationTheory/ClassicalGroups/Decomposition.lean:49`).
-For characters consume the one-row and one-column identities
-`TauCeti.char_weylFDRepOfShape_diagonal_of_colLen_le_one` and
-`TauCeti.char_weylFDRepOfShape_diagonal_of_rowLen_le_one`
-(`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/Character.lean:93,132`).
-The general input is the unevaluated Frobenius sum
-`TauCeti.char_weylFDRepOfShape_diagramOf_diagonal_eq_sum_spechtChar`
-(`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/SchurWeyl.lean:162`).
+For characters the input is the unevaluated Frobenius sum
+`TauCeti.char_weylFDRepOfShape_ofPartition_diagonal_eq_sum_spechtChar`
+(`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/SchurWeyl.lean:167`).
 Combine it with SchurWeyl Layer 7's Frobenius characteristic to prove the full
 Schur-character comparison in §4.2. The determinant-twist identity
 `TauCeti.char_rationalWeylFDRep`
