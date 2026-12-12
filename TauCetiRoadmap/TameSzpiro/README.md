@@ -221,8 +221,12 @@ includes $1728|\Delta|$. The two-term height in the existing implication
 lies between $H/2$ and $H$ by the signed identity.
 
 The effective Szpiro statement in [AA] uses `KodairaSymbol.componentCount`.
-The local comparison here uses Tau Ceti's algorithmic reduction symbols
-and keeps the class products separate.
+The reduction in [CH] uses local conductor bounds to pass from the
+rational $abc$ statement in [AA] to its modified Szpiro bound. For
+semistable equations, [SA] bounds the common factor by showing that it
+divides $1728$. In §2.1 the additive primes can also divide the common
+factor. The products $U$ and $P$ keep track of their contributions to
+the gcd and the primitive radical separately.
 
 Geometric fibre classification, Artin conductors, a proof of $abc$,
 necessity of the weights, endpoint obstructions and optimization of the
@@ -271,9 +275,16 @@ multiplier lie outside these targets.
   [Lean statement archive](https://alpo.ge/statements_only.tar.gz),
   7 December 2026, `SzpiroConjecture.lean`. The archive contains the
   statement of an effective bound.
+- [CH] Chris Hart and contributors, [*Tate’s Algorithm and the Rational abc ⇒ Szpiro Reduction*](https://github.com/cghart/alpoge-statements-audit/blob/806f5356a815ddc7129f8642623032f2be81c4a2/Reductions/Curves/TateAlgorithm.lean#L2036-L2069),
+  9 December 2026. See also the [local conductor bounds](https://github.com/cghart/alpoge-statements-audit/blob/806f5356a815ddc7129f8642623032f2be81c4a2/Reductions/Curves/TateAlgorithm.lean#L1217-L1250).
+- [SA] `wwwourstudio/SzpiroABC`, [*abc ⇒ modified Szpiro (Oesterlé)*](https://github.com/wwwourstudio/SzpiroABC/blob/58bda512222ea2409bec9866139fcc3c58958d2b/SzpiroABC/AbcToModSzpiro.lean#L197-L258),
+  9 December 2026. See `common_dvd_1728` and `abc_implies_modifiedSzpiro`.
 - [O] OpenAI, [*The abc conjecture*](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf),
   11 December 2026 edition, [released 12 December 2026](https://github.com/openai/math/blob/main/history.md#december-12-2026),
-  Theorem A. The explicit estimate concerns positive coprime triples.
+  Theorem A. The Lean sources give the
+  [qualitative inequality](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Main.lean#L46-L48)
+  and an [explicit multiplicative bound](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/ABC/Effective/Main.lean#L56-L59)
+  for positive triples.
 - [T] J. Tate, *Algorithm for determining the type of a singular fibre in
   an elliptic pencil*, Lecture Notes in Mathematics 476 (1975), 33–52.
 - [S] J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic
