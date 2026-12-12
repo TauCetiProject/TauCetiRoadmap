@@ -31,8 +31,8 @@ with values in `[-1, 1]` (independent fair signs, say). Then some row has
 `|∑ⱼ Aᵢⱼ Xⱼ| ≥ √(4n log r)` with probability at most `2/r`.
 
 The roadmap rests on Mathlib's moment generating functions, exponential Markov inequalities and
-Hoeffding's inequality, on Tau Ceti's laws of sampling with and without replacement, and on the
-binary relative entropy of MathematicalStatisticsNonparametric. It sits beside
+Hoeffding's lemma, and on Tau Ceti's laws of sampling with and without replacement, its
+two-sided tail for linear forms and its binary relative entropy. It sits beside
 EntropyMethodAndProductConcentration (Bennett and Bernstein), RandomMatrices (Hanson–Wright) and
 LargeDeviations (Cramér's theorem). Consumers call the tail bounds of Layers 2 and 3 through the
 predicates of the Conventions, whatever the source of the moment bound.
@@ -65,9 +65,9 @@ with its complete route.
 - **Rate functions.** Mathlib's `klFun x = x log x + 1 - x`. For `δ ≥ 0`,
   `klFun (1 + δ) = (1 + δ) log(1 + δ) - δ`, so `exp(-m klFun(1 + δ)) = (e^δ/(1 + δ)^(1+δ))^m`; for
   `0 ≤ δ ≤ 1`, `klFun (1 - δ) = (1 - δ) log(1 - δ) + δ`, and `klFun 0 = 1` by `0 · log 0 = 0`.
-- **Binary relative entropy.** `klBin a b = a log(a/b) + (1 - a) log((1 - a)/(1 - b))`, copied
-  verbatim from MathematicalStatisticsNonparametric 1.3. For `a ∈ [0, 1]` and `b ∈ (0, 1)` it is the
-  relative entropy of the Bernoulli laws; at `b ∈ {0, 1}` it takes the value given by `log 0 = 0`
+- **Binary relative entropy.** `klBin a b = a log(a/b) + (1 - a) log((1 - a)/(1 - b))` is Tau
+  Ceti's `TauCeti.klBin`. For `a ∈ [0, 1]` and `b ∈ (0, 1)` it is the relative entropy of the
+  Bernoulli laws; at `b ∈ {0, 1}` it takes the value given by `log 0 = 0`
   (for instance `klBin 1 0 = 0`), and the theorems of Layer 4 are true there as stated.
 - **Sampling.** A population is `x : κ → ℝ` with `κ` finite; a sample is indexed by a finite `ι`.
   Sampling without (with) replacement is Tau Ceti's `sampleWithoutReplacement`
@@ -305,7 +305,7 @@ becomes `∑ E(1 - Xᵢ) ≤ n(1 - p)`, the event `∑ Xᵢ ≤ qn` is `∑ (1 -
 `klBin (1 - q) (1 - p) = klBin q p` by the definition.
 
 *Needs:* 1.1; Mathlib `measure_ge_le_exp_mul_mgf`, `Real.geom_mean_le_arith_mean_weighted`;
-`klBin` (MathematicalStatisticsNonparametric 1.3, copied).
+Tau Ceti `TauCeti.klBin`.
 
 **Checks.**
 
@@ -327,7 +327,8 @@ variables and `rᵢ = p`. The `[0, 1]`-valued case with unequal `rᵢ`: proved h
 in the case `p = 0`, the hypothesis at `T = {i}` gives `E Xᵢ ≤ 0`, so again the event is null for
 `q > 0`.
 
-*Needs:* 1.2; Mathlib `measure_ge_le_exp_mul_mgf`, `Real.geom_mean_le_arith_mean_weighted`.
+*Needs:* 1.2; Mathlib `measure_ge_le_exp_mul_mgf`, `Real.geom_mean_le_arith_mean_weighted`;
+Tau Ceti `TauCeti.klBin`.
 
 **Checks.**
 
@@ -446,23 +447,21 @@ coordinates are independent (`iIndepFun_pi`), each with a law on `[0, 1]` with m
 `|Aᵢⱼ| ≤ 1`, with `n ≥ 1`, and let `Xⱼ` be independent with values in `[-1, 1]` and mean `0`.
 Then `P(some row i has |∑ⱼ Aᵢⱼ Xⱼ| ≥ √(4n log r)) ≤ 2/r`.
 
-Source: Mitzenmacher–Upfal, Chapter 4 (set balancing), with proof in Upfal's slides 28–34,
-for a `{0, 1}` matrix with `r = n` and fair signs. Rectangular matrices with entries in
-`[-1, 1]` and centred `[-1, 1]` variables: proved here.
+Source: Mitzenmacher–Upfal, 2nd ed., §4.4, Theorem 4.11, p. 76, for a rectangular zero-one
+matrix and fair signs; Upfal's slides 25–34 present it with proof for a square zero-one matrix.
+Real entries in `[-1, 1]` and centred `[-1, 1]` variables: proved here.
 
 **Route.** If `r = 0` the event is empty and the bound is `2/0 = 0`. If `r = 1` the bound is
 `2 ≥ 1`. Let `r ≥ 2`, so the threshold `a = √(4n log r)` is positive. By Hoeffding's lemma
-(`hasSubgaussianMGF_of_mem_Icc`) each `Xⱼ` is sub-Gaussian with variance proxy `1`, so `Aᵢⱼ Xⱼ` has
-proxy `Aᵢⱼ²` (`HasSubgaussianMGF.const_mul`), and the terms of a row are independent
-(`iIndepFun.comp`). Let `vᵢ = ∑ⱼ Aᵢⱼ² ≤ n`. If `vᵢ = 0` the row sum is `0` and the row's event is
-empty. Otherwise Hoeffding's inequality (`HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun`) for
-the row and for its negative (`HasSubgaussianMGF.neg`) gives
+(`hasSubgaussianMGF_of_mem_Icc`) each `Xⱼ`, being centred with values in `[-1, 1]`, is
+sub-Gaussian with variance proxy `1`. Let `vᵢ = ∑ⱼ Aᵢⱼ² ≤ n`. If `vᵢ = 0` the row sum is `0` and
+the row's event is empty. Otherwise the two-sided tail of a linear form in independent
+coordinates (`iIndepFun.measureReal_abs_sum_mul_ge_le_of_iIndepFun_const`, proxy `1`) gives
 `P(|∑ⱼ Aᵢⱼ Xⱼ| ≥ a) ≤ 2 exp(-a²/(2vᵢ)) ≤ 2 exp(-a²/(2n)) = 2 exp(-2 log r) = 2/r²`. The union over
 the `r` rows (`measureReal_biUnion_finset_le`) gives `2/r`.
 
-*Needs:* Mathlib `hasSubgaussianMGF_of_mem_Icc`, `HasSubgaussianMGF.const_mul`,
-`HasSubgaussianMGF.neg`, `HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun`, `iIndepFun.comp`,
-`measureReal_biUnion_finset_le`.
+*Needs:* Mathlib `hasSubgaussianMGF_of_mem_Icc`, `measureReal_biUnion_finset_le`; Tau Ceti
+`iIndepFun.measureReal_abs_sum_mul_ge_le_of_iIndepFun_const`.
 
 **Checks.**
 
@@ -478,7 +477,7 @@ the `r` rows (`measureReal_biUnion_finset_le`) gives `2/r`.
 
 ### Dependencies
 
-6.1: Mathlib only.
+6.1: Mathlib and Tau Ceti only.
 
 ## Scope and ownership
 
@@ -488,26 +487,26 @@ the `r` rows (`measureReal_biUnion_finset_le`) gives `2/r`.
   the resulting bounds without replacement; set balancing.
 - **Owned elsewhere and not restated.** Hoeffding's inequality for sub-Gaussian sums is Mathlib's
   `HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun`. Bernstein's inequality for bounded
-  summands is in the pinned Tau Ceti (`iIndepFun.measureReal_sum_ge_le_of_ae_le`).
-  EntropyMethodAndProductConcentration (Layer 1, 1.2) owns Bennett's inequality, which for
+  summands is in the pinned Tau Ceti (`iIndepFun.measureReal_sum_ge_le_of_ae_le`), and so is
+  Bennett's inequality (`iIndepFun.measureReal_sum_sub_ge_le_bennett`).
+  EntropyMethodAndProductConcentration (Layer 1, 1.2) states Bennett's inequality, which for
   `[0, 1]`-valued summands with `b = 1` and `v` the mean sum gives the exact form of 2.1 for
   independent sums; 2.1 is stated here for any variable with the upper Poisson moment bound, which
   also covers 1.2 and 5.2. RandomMatrices (Layer 2, 2.3) owns the Hanson–Wright inequality for
   quadratic forms in independent sub-Gaussian variables, and RandomProjectionsAndSketching
   (Layer 3, 3.1) owns Hutchinson's trace estimator; neither is restated. LargeDeviations owns
   Cramér's theorem and the Chernoff bound for sample means of one law. The binary relative entropy
-  is MathematicalStatisticsNonparametric's (1.3), copied verbatim.
-- **Tau Ceti main.** Tau Ceti's current main, beyond the pin, proves Bennett's inequality
-  (`TauCeti/Probability/Moments/Bennett.lean`), the Hanson–Wright inequality with constant
-  `1/3200` (`TauCeti/Probability/Moments/HansonWright.lean`), the binomial case of 2.2
-  (`binomial_real_Ici_le_half_pow`, `TauCeti/Probability/Distributions/Binomial/Chernoff.lean`)
-  and defines `TauCeti.klBin` with the same formula as the copied `klBin`.
+  is Tau Ceti's `TauCeti.klBin`.
+- **Also in the pinned Tau Ceti.** The Hanson–Wright inequality with constant `1/3200`
+  (`TauCeti/Probability/Moments/HansonWright.lean`) and the binomial case of 2.2
+  (`TauCeti.Probability.binomial_real_Ici_le_half_pow`,
+  `TauCeti/Probability/Distributions/Binomial/Chernoff.lean`).
 - **Not treated.** The transfer of matrix moment generating functions to sampling without
   replacement, which Gross and Nesme obtain from 5.1 through the convexity of `c ↦ tr exp(λc)` on
   Hermitian matrices, is not treated; matrix Chernoff bounds are left to RandomMatrices. Negative
   association in the sense of Joag-Dev and Proschan implies the condition of 1.2 for
   `[0, 1]`-valued variables; the notion itself is not defined here.
-- **Open roadmaps.** The open roadmap CombinatorialDiscrepancy (1.2) bounds the discrepancy of a
+- **Discrepancy.** CombinatorialDiscrepancy (1.2) bounds the discrepancy of a
   real matrix by `√(2s log 2m)` through Hoeffding's inequality for fair signs and the union bound,
   an existence statement. 6.1 here is the probability statement for centred `[-1, 1]` variables
   with the threshold `√(4n log r)`; neither statement is the other.
@@ -554,10 +553,9 @@ the `r` rows (`measureReal_biUnion_finset_le`) gives `2/r`.
   `bb24ffb`, `Overfull.Hypergeometric.chernoff_upper` and `chernoff_lower`, the `δ²/3` tails of a
   uniform fixed-size subset for `δ ≤ 1`).
 - **Relation to PaperLib.** PaperLib's `binaryKLDiv` and `bennettRate` play the roles of `klBin`
-  and `klFun (1 + ·)` here. `klBin` is the definition MathematicalStatisticsNonparametric already
-  owns on main, and Tau Ceti's current main defines `TauCeti.klBin` by the same formula; `klFun` is
-  Mathlib's. PaperLib's tails are stated for independent sums and its Hoeffding comparison for
-  index maps of `Fin N`; here the tails are stated once for the predicates of the Conventions and
+  and `klFun (1 + ·)` here. `klBin` is Tau Ceti's `TauCeti.klBin`; `klFun` is Mathlib's.
+  PaperLib's tails are stated for independent sums and its Hoeffding comparison for index maps of
+  `Fin N`; here the tails are stated once for the predicates of the Conventions and
   the comparison on Tau Ceti's sampling laws, so that 1.2 and 5.2 feed the same tail bounds. 4.1
   here also covers `p ∈ {0, 1}`.
 
@@ -570,12 +568,10 @@ the `r` rows (`measureReal_biUnion_finset_le`) gives `2/r`.
 - `ProbabilityTheory.measure_le_le_exp_mul_mgf`: the same for `t ≤ 0` and `{X ≤ ε}`.
 - `ProbabilityTheory.iIndepFun.mgf_sum₀`: for independent almost everywhere measurable `Xᵢ`, the
   moment generating function of a finite sum is the product.
-- `ProbabilityTheory.iIndepFun.precomp`, `ProbabilityTheory.iIndepFun.comp`,
+- `ProbabilityTheory.iIndepFun.precomp`,
   `ProbabilityTheory.iIndepFun.isProbabilityMeasure`, `ProbabilityTheory.iIndepFun_pi`.
 - `ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc` (Hoeffding's lemma: for values in `[a, b]`
-  the centred variable has proxy `((b - a)/2)²`), `HasSubgaussianMGF.const_mul`,
-  `HasSubgaussianMGF.neg`, `HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun`
-  (`Probability/Moments/SubGaussian.lean`).
+  the centred variable has proxy `((b - a)/2)²`) (`Probability/Moments/SubGaussian.lean`).
 - `InformationTheory.klFun`, `InformationTheory.klFun_nonneg`
   (`InformationTheory/KullbackLeibler/KLFun.lean`).
 - `Finset.prod_one_add`, `Real.add_one_le_exp`, `Real.le_log_one_add_of_nonneg`,
@@ -594,10 +590,11 @@ the `r` rows (`measureReal_biUnion_finset_le`) gives `2/r`.
   (`TauCeti/Probability/PopulationSampling/Finite.lean`);
   `TauCeti.Probability.samplePopulation_apply`
   (`TauCeti/Probability/PopulationSampling/Basic.lean`).
-
-### From TauCetiRoadmap.MathematicalStatisticsNonparametric
-
-- `klBin` (1.3), copied verbatim into this roadmap's namespace.
+- `TauCeti.klBin` (`TauCeti/InformationTheory/KullbackLeibler/Bernoulli.lean`).
+- `ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_ge_le_of_iIndepFun_const`
+  (`TauCeti/Probability/Concentration/SubgaussianTail.lean`): for independent `Xⱼ`, each
+  sub-Gaussian with proxy `c`, real coefficients `aⱼ` over a finite index type and `t ≥ 0`,
+  `μ.real {t ≤ |∑ⱼ aⱼ Xⱼ|} ≤ 2 exp(-t²/(2c ∑ⱼ aⱼ²))`.
 
 ## References
 

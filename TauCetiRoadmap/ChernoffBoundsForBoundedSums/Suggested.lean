@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.InformationTheory.KullbackLeibler.Bernoulli
 import TauCeti.Probability.PopulationSampling.Finite
 
 /-!
@@ -16,8 +17,8 @@ sampling without and with replacement, and the set-balancing bound.
 `μ.real`-measure at most `η`. Random variables are real functions on a measurable space `Ω`
 with a measure `μ`; independence is Mathlib's `iIndepFun`, which forces `μ` to be a probability
 measure. The Poisson moment predicates carry the integrability of the exponential moments, so the
-tail bounds need no separate measurability hypothesis. The binary relative entropy `klBin` is
-copied verbatim from MathematicalStatisticsNonparametric 1.3.
+tail bounds need no separate measurability hypothesis. The binary relative entropy is Tau Ceti's
+`TauCeti.klBin`.
 -/
 
 noncomputable section
@@ -41,12 +42,6 @@ def HasPoissonUpperMGF (S : Ω → ℝ) (m : ℝ) (μ : Measure Ω) : Prop :=
 def HasPoissonLowerMGF (S : Ω → ℝ) (m : ℝ) (μ : Measure Ω) : Prop :=
   ∀ t : ℝ, t ≤ 0 →
     Integrable (fun ω ↦ Real.exp (t * S ω)) μ ∧ mgf S μ t ≤ Real.exp (m * (Real.exp t - 1))
-
-/-- Conventions. The binary relative entropy
-`klBin a b = a log (a / b) + (1 - a) log ((1 - a) / (1 - b))`, copied verbatim from
-MathematicalStatisticsNonparametric 1.3. -/
-def klBin (a b : ℝ) : ℝ :=
-  a * Real.log (a / b) + (1 - a) * Real.log ((1 - a) / (1 - b))
 
 /-! ## Layer 1: moment generating functions of bounded sums -/
 
@@ -83,9 +78,9 @@ theorem mgf_sum_le_prod_of_cylinder {ι : Type*} {μ : Measure Ω} [IsProbabilit
 /-! ## Layer 2: upper tails -/
 
 /-- 2.1 Multiplicative Chernoff bound, upper tail. If `S` has the upper Poisson moment bound
-with parameter `m` and `δ ≥ 0`, then `P(S ≥ (1 + δ) m)` is at most `exp (-m · klFun (1 + δ))`,
-that is `(e^δ / (1 + δ)^(1 + δ))^m`, at most `exp (-δ² m / (2 + δ))`, and, for `δ ≤ 1`, at most
-`exp (-δ² m / 3)`. -/
+with parameter `m` and `δ ≥ 0`, then `P(S ≥ (1 + δ) m)` is at most each of
+`exp (-m · klFun (1 + δ))`, that is `(e^δ / (1 + δ)^(1 + δ))^m`, and `exp (-δ² m / (2 + δ))`, and,
+for `δ ≤ 1`, at most `exp (-δ² m / 3)`. -/
 theorem measureReal_ge_le_of_hasPoissonUpperMGF {μ : Measure Ω} {S : Ω → ℝ} {m δ : ℝ}
     (h : HasPoissonUpperMGF S m μ) (hδ : 0 ≤ δ) :
     μ.real {ω | (1 + δ) * m ≤ S ω} ≤ Real.exp (-(m * klFun (1 + δ))) ∧
@@ -126,7 +121,7 @@ theorem measureReal_sum_ge_le_exp_klBin {ι : Type*} {μ : Measure Ω} {X : ι �
     (h_indep : iIndepFun X μ) {s : Finset ι} (hX : ∀ i ∈ s, AEMeasurable (X i) μ)
     (h01 : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ∈ Set.Icc (0 : ℝ) 1) {p q : ℝ} (hp : 0 ≤ p) (hpq : p ≤ q)
     (hq : q ≤ 1) (hmean : ∑ i ∈ s, ∫ ω, X i ω ∂μ ≤ s.card * p) :
-    μ.real {ω | q * s.card ≤ ∑ i ∈ s, X i ω} ≤ Real.exp (-(s.card * klBin q p)) := by
+    μ.real {ω | q * s.card ≤ ∑ i ∈ s, X i ω} ≤ Real.exp (-(s.card * TauCeti.klBin q p)) := by
   sorry
 
 /-- 4.1 Hoeffding's relative-entropy bound, lower tail. For independent `Xᵢ`, `i ∈ s`, with
@@ -136,7 +131,7 @@ theorem measureReal_sum_le_le_exp_klBin {ι : Type*} {μ : Measure Ω} {X : ι �
     (h_indep : iIndepFun X μ) {s : Finset ι} (hX : ∀ i ∈ s, AEMeasurable (X i) μ)
     (h01 : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ∈ Set.Icc (0 : ℝ) 1) {p q : ℝ} (hq : 0 ≤ q) (hqp : q ≤ p)
     (hp : p ≤ 1) (hmean : s.card * p ≤ ∑ i ∈ s, ∫ ω, X i ω ∂μ) :
-    μ.real {ω | ∑ i ∈ s, X i ω ≤ q * s.card} ≤ Real.exp (-(s.card * klBin q p)) := by
+    μ.real {ω | ∑ i ∈ s, X i ω ≤ q * s.card} ≤ Real.exp (-(s.card * TauCeti.klBin q p)) := by
   sorry
 
 /-- 4.2 The relative-entropy bound under the Panconesi–Srinivasan condition. Let `μ` be a
@@ -148,7 +143,7 @@ theorem measureReal_sum_ge_le_exp_klBin_of_cylinder {ι : Type*} {μ : Measure �
     (hX : ∀ i ∈ s, AEMeasurable (X i) μ) (h01 : ∀ i ∈ s, ∀ᵐ ω ∂μ, X i ω ∈ Set.Icc (0 : ℝ) 1)
     (hcyl : ∀ T ⊆ s, ∫ ω, ∏ i ∈ T, X i ω ∂μ ≤ ∏ i ∈ T, r i) {p q : ℝ} (hp : 0 ≤ p)
     (hpq : p ≤ q) (hq : q ≤ 1) (hr : ∑ i ∈ s, r i ≤ s.card * p) :
-    μ.real {ω | q * s.card ≤ ∑ i ∈ s, X i ω} ≤ Real.exp (-(s.card * klBin q p)) := by
+    μ.real {ω | q * s.card ≤ ∑ i ∈ s, X i ω} ≤ Real.exp (-(s.card * TauCeti.klBin q p)) := by
   sorry
 
 /-! ## Layer 5: sampling without replacement -/
