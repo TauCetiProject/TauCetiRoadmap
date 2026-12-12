@@ -96,8 +96,9 @@ for coherent systems; proved here.)
 
 **Checks.**
 
-- For the series system `W = {univ}` the identity is `P(min_i x_i > t) = ∏ S_i(t)`, and for the
-  parallel system it is `P(max_i x_i > t) = 1 − ∏ (1 − S_i(t))`.
+- For nonempty `ι`, where the real minimum and maximum of the `x_i` exist, the series system
+  `W = {univ}` gives `P(min_i x_i > t) = ∏ S_i(t)`, and the parallel system gives
+  `P(max_i x_i > t) = 1 − ∏ (1 − S_i(t))`.
 - The family is arbitrary here: for `W = ∅` both sides are `0`, and for `W` the family of all
   sets both sides are `1`.
 
@@ -135,7 +136,7 @@ lies in `(0, 1)`.
 - For the series system on two components, `h(1_0, p) − h(0_0, p) = p_1`, positive exactly when
   `p_1 > 0`.
 
-*Needs:* nothing beyond the definitions.
+*Needs:* §1.1.
 
 ### 1.3 The Esary–Proschan bounds
 
@@ -184,7 +185,7 @@ lies in `(0, 1)`.
   so both bounds are `0`; when `∅ ∈ W` there are no minimal cuts and the only minimal path is
   `∅`, so both bounds are `1`.
 
-*Needs:* 1.1; ImportanceSamplingAndVarianceReduction 4.1; Mathlib
+*Needs:* §1.1; ImportanceSamplingAndVarianceReduction §4.1; Mathlib
 `ProbabilityTheory.covariance_eq_sub`, `MeasureTheory.Measure.pi_pi`.
 
 ### 1.4 The power inequality
@@ -219,7 +220,7 @@ derivative of `s ↦ (1 + s)^α − s^α` is `α((1 + s)^(α−1) − s^(α−1)
 - For the parallel system of two components at `p = (1/4, 1/4)`, `α = 1/2`:
   `h(p)^α = √7/4 ≈ 0.661 ≤ h(p^α) = 3/4`.
 
-*Needs:* 1.2 (pivotal decomposition and `0 ≤ B ≤ A ≤ 1`).
+*Needs:* §1.2.
 
 ### 1.5 The product inequality
 
@@ -242,7 +243,7 @@ since all factors other than `B − A ≤ 0` and `B' − A' ≤ 0` are nonnegati
 - Closure upwards is needed: for `W = {∅}` on one component and `p = q = 1/2`,
   `h(pq) = 3/4 > h(p) h(q) = 1/4`.
 
-*Needs:* 1.2 (pivotal decomposition).
+*Needs:* §1.2.
 
 ### 1.6 The S-shape
 
@@ -300,11 +301,12 @@ call `h` S-shaped when the crossing is interior; see the last Check for when it 
   `1 − h(p) = h_dual(1 − p) < 1 − p` for `1 − 1/|dual W| < p < 1`, and `p₀ < 1`. The 2-out-of-3
   system and the bridge are of this kind; an exact check over the coherent systems on two to four
   components confirms the two bounds on `p₀` for the 61 systems of this kind.
-- An exact computation over all coherent systems with at most four components (the families
-  closed upwards number 2, 3, 6, 20 and 168 for `n = 0, …, 4`) finds at most one root of
-  `h(p) = p` in `(0, 1)` and the sign pattern above.
+- An exact computation over the 125 coherent systems with two to four components (among the
+  families closed upwards, which number 6, 20 and 168 for `n = 2, 3, 4`) finds at most one root
+  of `h(p) = p` in `(0, 1)` and the sign pattern above: `p₀ = 0` for 32 of them, `p₀ = 1` for 32
+  and `0 < p₀ < 1` for 61.
 
-*Needs:* 1.2, 1.4; Mathlib `Polynomial.eq_of_infinite_eval_eq`, `Finset.prod_add`,
+*Needs:* §§1.2, 1.4; Mathlib `Polynomial.eq_of_infinite_eval_eq`, `Finset.prod_add`,
 `Real.rpow_le_rpow`.
 
 ### Examples
@@ -314,11 +316,14 @@ non-monotone family `{∅}` as the negative control of 1.4 and 1.5.
 
 ### Dependencies
 
-ImportanceSamplingAndVarianceReduction 4.1 (1.3); Mathlib. No other layer.
+§1.3 uses ImportanceSamplingAndVarianceReduction §4.1; the other sections use only Layer 1 and
+Mathlib.
 
 ## Layer 2: ageing classes
 
 ### 2.1 IFR through conditional survival
+
+**Definition:** `IsIFR`, as in the conventions.
 
 **Theorem** (`isIFR_iff`). For a finite measure `μ` on `ℝ`, `IsIFR μ` holds exactly when
 `μ (Iio 0) = 0` and, for all `x ≤ y` and `h ≥ 0`,
@@ -357,10 +362,12 @@ nonincreasing in `x`, stated without division. (Proved here.)
   weights `1/3`, `2/3` (combination `0`) the product `S(−1)^(1/3) S(1/2)^(2/3) = 2^(−2/3) ≈ 0.630`
   exceeds `S(0) = 1/2`.
 
-*Needs:* `TauCeti.LogConcave`; Mathlib `MeasureTheory.tendsto_measure_iUnion_atTop`,
+*Needs:* Tau Ceti `TauCeti.LogConcave`; Mathlib `MeasureTheory.tendsto_measure_iUnion_atTop`,
 `ENNReal.tendsto_toReal`, `Real.continuousAt_const_rpow`.
 
 ### 2.2 IFR ⇒ IFRA ⇒ NBU ⇒ NBUE
+
+**Definitions:** `IsIFRA`, `IsNBU`, `IsNBUE`, as in the conventions.
 
 **Theorems.** For a probability measure `μ` on `ℝ`:
 
@@ -371,10 +378,11 @@ nonincreasing in `x`, stated without division. (Proved here.)
 **Route.** (Proved here; Enger proves the first implication for laws with a hazard rate.)
 
 - IFR ⇒ IFRA. First, `S(0) ∈ {0, 1}`: if `S(0) > 0`, the sets `Ioi (1/(k + 1))` increase to
-  `Ioi 0`, so continuity from below gives `t' > 0` with `S(t') > 0`; for `δ > 0`, `0` is the combination of `−δ` and `t'` with weights
-  `t'/(t' + δ)` and `δ/(t' + δ)`, and `S(−δ) = 1`, so `S(0) ≥ S(t')^(δ/(t' + δ)) → 1`. If
-  `S(0) = 0` then `S(t) = 0` for `t ≥ 0` and the IFRA inequality reads `0 ≤ S(αt)`. If `S(0) = 1`,
-  log-concavity at `t` and `0` with weights `α` and `1 − α` gives `S(αt) ≥ S(t)^α`.
+  `Ioi 0`, so continuity from below gives `t' > 0` with `S(t') > 0`; for `δ > 0`, `0` is the
+  combination of `−δ` and `t'` with weights `t'/(t' + δ)` and `δ/(t' + δ)`, and `S(−δ) = 1`, so
+  `S(0) ≥ S(t')^(δ/(t' + δ)) → 1`. If `S(0) = 0` then `S(t) = 0` for `t ≥ 0` and the IFRA
+  inequality reads `0 ≤ S(αt)`. If `S(0) = 1`, log-concavity at `t` and `0` with weights `α` and
+  `1 − α` gives `S(αt) ≥ S(t)^α`.
 - IFRA ⇒ NBU. At `t = 0`, `S(0)^α ≤ S(0)` for all `α ∈ (0, 1]` forces `S(0) ∈ {0, 1}`, which
   settles the case `s = 0` or `t = 0`. For `s, t > 0` and `S(s + t) > 0`, IFRA at `s + t` with
   `α = s/(s + t)` and with `α = t/(s + t)` gives `S(s) ≥ S(s + t)^(s/(s+t))` and
@@ -387,11 +395,11 @@ nonincreasing in `x`, stated without division. (Proved here.)
 
 **Checks.**
 
-- The parallel system of 3.3 is IFRA (3.1) and not IFR: the first implication is strict.
 - The atom at `0` in IFRA: the law `(1/2) δ_0 + (1/2) δ_1` is not IFRA, since at `t = 1/2`,
   `α = 1/2`, `S(t)^α = 1/√2 > S(αt) = 1/2`.
 
-*Needs:* `TauCeti.LogConcave`; Mathlib `MeasureTheory.tendsto_measure_iUnion_atTop`,
+*Needs:* §2.1; Tau Ceti `TauCeti.LogConcave`; Mathlib
+`MeasureTheory.tendsto_measure_iUnion_atTop`,
 `MeasureTheory.Integrable.integral_eq_integral_meas_lt`, `Real.rpow_add`.
 
 ### 2.3 Convolution
@@ -411,14 +419,15 @@ log-concavity. `(μ ∗ ν)(Iio 0) = 0` because both laws live on `[0, ∞)`.
 
 **Checks.**
 
-- Two exponential laws of rate `1` give `Gamma(2, 1)` with `S(t) = (1 + t) e^(−t)`, IFR. DFR is not
-  closed under convolution: this `S` is not log-convex, since `S(1) = 2/e ≈ 0.7358` exceeds
-  `√(S(0) S(2)) = √3/e ≈ 0.6372`.
+- Two exponential laws of rate `1` give `Gamma(2, 1)` with `S(t) = (1 + t) e^(−t)` for `t ≥ 0`,
+  IFR.
 
-*Needs:* 2.1; StochasticOrders 3.1, 3.4; Mathlib `MeasureTheory.Measure.conv_dirac`,
+*Needs:* §2.1; StochasticOrders §§3.1, 3.4; Mathlib `MeasureTheory.Measure.conv_dirac`,
 `MeasureTheory.Measure.conv_assoc`, `MeasureTheory.Measure.conv_comm`.
 
 ### 2.4 Mixtures
+
+**Definition:** `IsDFR`, as in the conventions.
 
 **Theorem** (`isDFR_bind`). For a probability measure `ρ` on a measurable space and a Markov kernel
 `κ` into `ℝ` with `κ a` DFR for `ρ`-almost every `a`, the mixture `κ ∘ₘ ρ` is DFR. (Proved here.)
@@ -436,6 +445,9 @@ trivial.
 - The equal mixture of exponential laws of rates `1` and `2` has `S(t) = (e^(−t) + e^(−2t))/2`; it
   is DFR, and it is not IFR: `S(2) S(0) − S(1)² = e^(−2)(1 − e^(−1))²/4 > 0`, which violates the
   inequality of 2.1 at `x = 0`, `y = 1`, `h = 1`.
+- DFR is not closed under convolution: the exponential law of rate `1` is DFR, and the
+  convolution of two copies, `Gamma(2, 1)` with `S(t) = (1 + t) e^(−t)` for `t ≥ 0`, is not, since
+  `S(1) = 2/e ≈ 0.7358` exceeds `√(S(0) S(2)) = √3/e ≈ 0.6372`.
 
 *Needs:* Mathlib `MeasureTheory.Measure.bind_apply`, `ProbabilityTheory.Kernel.measurable_coe`,
 `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`.
@@ -447,7 +459,8 @@ IFR) (2.1, 2.3, 2.4).
 
 ### Dependencies
 
-StochasticOrders 3.1, 3.4 (2.3); `TauCeti.LogConcave`; Mathlib. Layer 1 is not used.
+§2.3 uses StochasticOrders §§3.1, 3.4; the sections use Tau Ceti `TauCeti.LogConcave` and Mathlib.
+Layer 1 is not used.
 
 ## Layer 3: closure under the formation of systems
 
@@ -470,7 +483,7 @@ for monotone systems.)
    `S_i(αt) ≥ S_i(t)^α`, so by 1.2 and 1.4
    `S_sys(αt) = h(S_i(αt)) ≥ h(S_i(t)^α) ≥ h(S_i(t))^α = S_sys(t)^α`.
 
-*Needs:* 1.1, 1.2, 1.4; Mathlib `Measurable.iSup`, `Measurable.iInf`,
+*Needs:* §§1.1, 1.2, 1.4, 2.2; Mathlib `Measurable.iSup`, `Measurable.iInf`,
 `MeasureTheory.Measure.map_apply`.
 
 ### 3.2 NBU closure
@@ -481,13 +494,14 @@ measures, the law of the system lifetime under `Measure.pi ν` is NBU. (Proved h
 **Route.** Steps 1 and 2 of 3.1, then for `s, t ≥ 0`, by NBU of the components, 1.2 and 1.5:
 `S_sys(s + t) = h(S_i(s + t)) ≤ h(S_i(s) S_i(t)) ≤ h(S_i(s)) h(S_i(t)) = S_sys(s) S_sys(t)`.
 
-*Needs:* 1.1, 1.2, 1.5; Mathlib `MeasureTheory.Measure.map_apply`.
+*Needs:* §§1.1, 1.2, 1.5, 2.2; Mathlib `MeasureTheory.Measure.map_apply`.
 
 ### 3.3 IFR is not closed under systems
 
 **Theorem** (`isIFRA_and_not_isIFR_parallel_exp`). For the parallel system of two independent
 components with exponential laws of rates `1` and `2`, the system lifetime is IFRA and not IFR.
-(Enger, the example before Definition 1.)
+(Enger, the example before Definition 1.) It shows that the first implication of 2.2 is
+strict.
 
 **Route.** IFRA by 3.1, since exponential laws are IFRA by 2.2: for `r > 0` the survival function
 of `expMeasure r` is `x ↦ exp (−r max x 0)`, the exponential of a concave function, hence IFR.
@@ -505,7 +519,7 @@ which violates the inequality of 2.1 at `x = 2`, `y = 3`, `h = 1`.
 - The hazard rate `(e^(2t) + 2e^t − 3)/(e^(2t) + e^t − 1)` increases on `[0, log(2 + √5)]` and
   decreases after (Enger); `log(2 + √5) ≈ 1.4436`.
 
-*Needs:* 2.1, 2.2, 3.1; `ProbabilityTheory.expMeasure`,
+*Needs:* §§1.1, 2.1, 2.2, 3.1; Mathlib `ProbabilityTheory.expMeasure`; Tau Ceti
 `TauCeti.Probability.measureReal_Ioi_expMeasure`.
 
 ### Examples
@@ -515,7 +529,8 @@ from that of products of log-concave functions (Scope).
 
 ### Dependencies
 
-Layers 1 and 2; Mathlib; Tau Ceti `TauCeti.Probability.measureReal_Ioi_expMeasure`.
+§§3.1–3.3 use Layers 1 and 2 and Mathlib; §3.3 uses Tau Ceti
+`TauCeti.Probability.measureReal_Ioi_expMeasure`.
 
 ## Scope and ownership
 
@@ -536,11 +551,11 @@ ImportanceSamplingAndVarianceReduction 4.1, Harris's inequality for product meas
 
 **Not treated.** The derivative form `p(1 − p) h′(p) ≥ h(1 − h)` of the Moore–Shannon inequality;
 the characterisation of IFRA as the smallest class containing the exponential laws that is closed
-under monotone systems and limits; strictness witnesses for NBU ⇒ NBUE and IFRA ⇒ NBU; closure of IFRA and NBU under convolution;
-multistate systems; dependent components; component importance measures beyond 1.2. Series
-systems need no separate target: the survival function of a minimum of independent lifetimes is
-the product of the survival functions, and Tau Ceti's `TauCeti.LogConcave.mul` keeps
-log-concavity under products.
+under monotone systems and limits; strictness witnesses for NBU ⇒ NBUE and IFRA ⇒ NBU; closure of
+IFRA and NBU under convolution; multistate systems; dependent components; component importance
+measures beyond 1.2. Series systems need no separate target: the survival function of a minimum of
+independent lifetimes is the product of the survival functions, and Tau Ceti's
+`TauCeti.LogConcave.mul` keeps log-concavity under products.
 
 **Prior formalization.** google-deepmind/formal-papers (PaperLib, commit `91adefe64`, Apache-2.0)
 proves, without `sorry`, the elementary theory of ageing classes on `Measure ℝ` in
@@ -644,5 +659,7 @@ with `μ.real (Ioi t)` for the survival function where PaperLib has its own `sur
   University of the Witwatersrand, 2013, http://hdl.handle.net/10539/13430:
   §2.2–2.4, §2.9, §2.10.2 Corollary 2, §3.2 Lemmas 2–5 and Theorem 7, Example 9.
 - J. Brown, L. Mol, *The shape of node reliability*, arXiv:1703.10573v1, §1, p. 2.
+- J. D. Esary, F. Proschan, *Coherent structures of non-identical components*, Technometrics 5
+  (1963) 191–209, https://doi.org/10.1080/00401706.1963.10490075 (as cited by Mteza, §3.2).
 - Z. W. Birnbaum, J. D. Esary, S. C. Saunders, *Multi-component systems and structures and their
   reliability*, Technometrics 3 (1961) 55–77 (as cited by Brown–Mol).
