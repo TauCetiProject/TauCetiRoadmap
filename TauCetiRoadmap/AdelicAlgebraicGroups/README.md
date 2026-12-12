@@ -1044,7 +1044,7 @@ mixed monomial is killed by `pε`; this is a direct binomial calculation.
 In this subsection `F` is a number field, `G = Spec H` an affine algebraic group over `F` with `H`
 finitely generated, `V` a finite-dimensional `F`-vector space of dimension `n` and
 `ρ : G → GL(V)` a closed immersion (a faithful algebraic representation). An `𝒪_F`-lattice in `V`
-is a finitely generated `𝒪_F`-submodule spanning `V` (Mathlib `Submodule.IsLattice`); at a finite
+is a finitely generated `𝒪_F`-submodule spanning `V` (Mathlib `Submodule.IsFullLattice`); at a finite
 place `v`, an `𝒪_v`-lattice in `V_v = V ⊗_F F_v` is a finitely generated `𝒪_v`-submodule spanning
 `V_v`, and `L_v` is the closure of an `𝒪_F`-lattice `L` in `V_v`. For an `𝒪_v`-lattice `M_v` put
 `Stab_G(M_v) = {g ∈ G(F_v) : ρ(g)M_v = M_v}`; for a family `M = (M_v)_v` of `𝒪_v`-lattices, one at
@@ -1077,7 +1077,7 @@ every finite place, put `Stab_G(M) = {g ∈ G(𝔸_{F,f}) : ρ(g_v)M_v = M_v for
   equal to `L_v` when `U_v ⊆ Stab_G(L_v)`; then `U ⊆ ∏_v U_v ⊆ Stab_G(M)`.
   *Needs:* §1.2; §1.3 (*Functoriality of adelic points*); §1.4 (*The general linear
   group*); §1.5 (*Compact open subgroups and product levels*); Tau Ceti
-  `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`; Mathlib `Submodule.IsLattice`.
+  `TauCeti.PointTopology.isClosedEmbedding_comap_of_surjective`; Mathlib `Submodule.IsFullLattice`.
   *Lean:* none; specified in the README only.
 
   **Checks.**
@@ -1321,7 +1321,7 @@ over `ℚ` has closed image of infinite index that is not open. `Res_{ℚ(i)/ℚ
 Layer 0; Tau Ceti's Hopf-algebra points, point topology, concrete-group comparisons, Weil
 restriction and adelic base change; ReductiveGroupsPartII, RG2.1 and RG2.4;
 GlobalNumberFields, layers 4, 5, 6 and 8; RepresentationTheory/LieGroups, layers 2 and 9;
-ReductiveGroups, layers 1 and 7; Mathlib's lattices in vector spaces (`Submodule.IsLattice`),
+ReductiveGroups, layers 1 and 7; Mathlib's lattices in vector spaces (`Submodule.IsFullLattice`),
 for §1.5a. §1.6 also uses ReductiveGroupsPartII §RG2.3.1 for
 hyperspecial subgroups, and Tau Ceti's adelic points at one finite place, single-index maps of
 restricted products, matrices at one finite place, hyperspecial subgroups and Hecke cosets along
@@ -6761,7 +6761,7 @@ Double cosets, actions and quotients: `DoubleCoset.Quotient`, `DoubleCoset.eq`,
 `CongruenceSubgroup.Gamma1`, `Subgroup.IsArithmetic`, `Subgroup.IsArithmetic.conj`,
 `Subgroup.IsArithmetic.properlyDiscontinuous`, `Subgroup.IsArithmetic.discreteTopology`.
 
-Lattices, implicit functions and group cohomology: `Submodule.IsLattice` (§1.5a),
+Lattices, implicit functions and group cohomology: `Submodule.IsFullLattice` (§1.5a),
 `ImplicitFunctionData.implicitFunction` and `MeasureTheory.Measure.addHaarMeasure` (§2.6),
 `groupCohomology`, `groupCohomology.coindIso` and `groupCohomology.H1ofAutOnUnitsUnique`
 (§4.1a).
