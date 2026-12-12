@@ -204,10 +204,11 @@ signs, in the oriented setting), with collars glued by GeometricTopology §1.3, 
 remaining boundary points; `E_i` is disjoint from `∂S_i`. When `S_i` is not a union of components
 of `∂M_i`, the face gluing has corners along `∂S` (GeometricTopology §1.3, face gluing), which
 Convention 1 does not admit: round them by TangentialBordism §2.1's corner rounding, in a collar
-of the corner disjoint from `E` and its collar. That section makes the rounding independent of
-choices up to a diffeomorphism fixed away from the corner collar, which therefore fixes every
-tangle and cobordism rel `E`, so the constructions below do not depend on it. Construct the gluing
-of tangles and of tangle cobordisms (along the
+of the corner that lies in the image of the collar `c_M` of the rounded `M` (chosen to contain it)
+and is disjoint from `E` and its collar. That section makes the rounding independent of
+choices up to a diffeomorphism fixed away from the corner collar, which therefore, by Conventions
+2 and 4, fixes every tangle and cobordism rel `E`, so the constructions below do not depend on it.
+Construct the gluing of tangles and of tangle cobordisms (along the
 vertical faces `S_i × [0, 1]`, by CerfTheory §1.3, side by side), prove that it is well defined on
 equivalence classes and compatible with stacking (the interchange law), and that it sends traces to
 traces. Construct, for an embedding `ι : M ↪ M'` of a codimension-zero submanifold whose complement
