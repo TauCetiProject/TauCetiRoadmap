@@ -313,9 +313,9 @@ def planePoint (r φ : ℝ) : EuclideanSpace ℝ (Fin 2) :=
   WithLp.toLp 2 ![r * Real.cos φ, r * Real.sin φ]
 
 /-- README 0.1. The unit vector `e(ψ) = (cos ψ, sin ψ)` at a point `ψ` of the circle
-`ℝ/2πℤ`, through Mathlib's character `fourier 1 ψ = e^{iψ}`. -/
+`ℝ/2πℤ`, through Mathlib's character `AddCircle.fourier 1 ψ = e^{iψ}`. -/
 def unitVec (ψ : 𝕋) : EuclideanSpace ℝ (Fin 2) :=
-  WithLp.toLp 2 ![(fourier 1 ψ : ℂ).re, (fourier 1 ψ : ℂ).im]
+  WithLp.toLp 2 ![(AddCircle.fourier 1 ψ : ℂ).re, (AddCircle.fourier 1 ψ : ℂ).im]
 
 /-- README 0.1. The angle of a rotation of the plane, modulo `2π`. -/
 def rotAngle (k : SOn 2) : 𝕋 := (Complex.arg ((k.1 0 0 : ℂ) + (k.1 1 0 : ℂ) * I) : 𝕋)
@@ -442,7 +442,7 @@ theorem IsCircleRealization.nonempty_intertwiner_iff {R R' : ℂ} (hR : R ≠ 0)
 /-- README 1.2. **Bessel's integral on the circle**: the `n`-th Fourier coefficient of the plane
 wave is `iⁿ e^{inφ} Jₙ(R r)`. -/
 theorem integral_exp_inner_fourier (R : ℂ) (r φ : ℝ) (n : ℤ) :
-    ∫ ψ, Complex.exp (I * R * (⟪planePoint r φ, unitVec ψ⟫_ℝ : ℝ)) * fourier n ψ
+    ∫ ψ, Complex.exp (I * R * (⟪planePoint r φ, unitVec ψ⟫_ℝ : ℝ)) * AddCircle.fourier n ψ
         ∂haarAddCircle =
       I ^ n * Complex.exp (n * φ * I) * besselJ n (R * r) := by
   sorry
@@ -452,7 +452,7 @@ theorem integral_exp_inner_fourier (R : ℂ) (r φ : ℝ) (n : ℤ) :
 theorem IsCircleRealization.matrixElement_polar {R : ℂ}
     {U : ContRepresentation ℂ (MotionGroup 2) (Lp ℂ 2 (haarAddCircle (T := 2 * π)))}
     (hU : IsCircleRealization R U) (m n : ℤ) (r φ α : ℝ) :
-    matrixElement U fourierBasis m n (polar r φ α) =
+    matrixElement U AddCircle.fourierBasis m n (polar r φ α) =
       I ^ (n - m) * Complex.exp ((n - m : ℤ) * φ * I) * Complex.exp (-(n * α * I)) *
         besselJ (n - m : ℤ) (R * r) := by
   sorry
@@ -461,8 +461,8 @@ theorem IsCircleRealization.matrixElement_polar {R : ℂ}
 theorem IsCircleRealization.apply_rotation_fourierLp {R : ℂ}
     {U : ContRepresentation ℂ (MotionGroup 2) (Lp ℂ 2 (haarAddCircle (T := 2 * π)))}
     (hU : IsCircleRealization R U) (α : ℝ) (n : ℤ) :
-    U ⟨0, rotation α⟩ (fourierLp 2 n) =
-      Complex.exp (-(n * α * I)) • fourierLp 2 n := by
+    U ⟨0, rotation α⟩ (AddCircle.fourierLp 2 n) =
+      Complex.exp (-(n * α * I)) • AddCircle.fourierLp 2 n := by
   sorry
 
 /-- README 1.2. **Sign change of `R`**: for realizations of `T_R` and `T_{-R}`,
@@ -471,8 +471,8 @@ theorem IsCircleRealization.matrixElement_neg {R : ℂ}
     {U U' : ContRepresentation ℂ (MotionGroup 2) (Lp ℂ 2 (haarAddCircle (T := 2 * π)))}
     (hU : IsCircleRealization R U) (hU' : IsCircleRealization (-R) U') (m n : ℤ)
     (g : MotionGroup 2) :
-    matrixElement U' fourierBasis m n g =
-      (-1 : ℂ) ^ (m - n) * matrixElement U fourierBasis m n g := by
+    matrixElement U' AddCircle.fourierBasis m n g =
+      (-1 : ℂ) ^ (m - n) * matrixElement U AddCircle.fourierBasis m n g := by
   sorry
 
 /-! ### 1.3 Infinitesimal operators -/
@@ -480,9 +480,9 @@ theorem IsCircleRealization.matrixElement_neg {R : ℂ}
 /-- README 1.3. **Ladder operators**: along the translation direction `e(β)`,
 `d/dt T_R(t e(β)) eₙ |₀ = (iR/2)(e^{-iβ} e_{n+1} + e^{iβ} e_{n-1})`. -/
 theorem hasDerivAt_circleAction_fourier (R : ℂ) (β : ℝ) (n : ℤ) (ψ : 𝕋) :
-    HasDerivAt (fun t : ℝ => circleAction R ⟨planePoint t β, 1⟩ (fourier n) ψ)
-      (I * R / 2 * (Complex.exp (-(β * I)) * fourier (n + 1) ψ +
-        Complex.exp (β * I) * fourier (n - 1) ψ)) 0 := by
+    HasDerivAt (fun t : ℝ => circleAction R ⟨planePoint t β, 1⟩ (AddCircle.fourier n) ψ)
+      (I * R / 2 * (Complex.exp (-(β * I)) * AddCircle.fourier (n + 1) ψ +
+        Complex.exp (β * I) * AddCircle.fourier (n - 1) ψ)) 0 := by
   sorry
 
 /-- README 1.3. **Casimir value `-R²`**: the second derivatives along the two coordinate
@@ -498,9 +498,9 @@ theorem circleAction_casimir (R : ℂ) (f : 𝕋 → ℂ) (ψ : 𝕋) :
 theorem IsCircleRealization.hasDerivAt_matrixElement_mul_translation {R : ℂ}
     {U : ContRepresentation ℂ (MotionGroup 2) (Lp ℂ 2 (haarAddCircle (T := 2 * π)))}
     (hU : IsCircleRealization R U) (m n : ℤ) (g : MotionGroup 2) :
-    HasDerivAt (fun t : ℝ => matrixElement U fourierBasis m n (g * ⟨planePoint t 0, 1⟩))
-      (I * R / 2 * (matrixElement U fourierBasis m (n + 1) g +
-        matrixElement U fourierBasis m (n - 1) g)) 0 := by
+    HasDerivAt (fun t : ℝ => matrixElement U AddCircle.fourierBasis m n (g * ⟨planePoint t 0, 1⟩))
+      (I * R / 2 * (matrixElement U AddCircle.fourierBasis m (n + 1) g +
+        matrixElement U AddCircle.fourierBasis m (n - 1) g)) 0 := by
   sorry
 
 /-! ## Layer 2: identities from the group law -/
@@ -747,7 +747,7 @@ Mathlib's normalization): `𝓕(φ(|x|) e^{inα})(ρ e(ψ)) = 2π (-i)ⁿ e^{in�
 theorem fourier_angularMode (n : ℤ) (φ : ℝ → ℂ)
     (hφ : IntegrableOn (fun r => φ r * r) (Ioi 0)) (ρ : ℝ) (hρ : 0 < ρ) (ψ : 𝕋) :
     𝓕 (fun x : EuclideanSpace ℝ (Fin 2) => φ ‖x‖ * (toComplex x / ‖x‖) ^ n) (ρ • unitVec ψ) =
-      2 * π * (-I) ^ n * fourier n ψ * hankelTransform n φ (2 * π * ρ) := by
+      2 * π * (-I) ^ n * AddCircle.fourier n ψ * hankelTransform n φ (2 * π * ρ) := by
   sorry
 
 open scoped ContDiff in
@@ -876,7 +876,7 @@ realization of `T_R`, `D_{00}(g) = J₀(R|a|) = Ω₂(R, |a|)`. -/
 theorem IsCircleRealization.matrixElement_zero_zero {R : ℂ}
     {U : ContRepresentation ℂ (MotionGroup 2) (Lp ℂ 2 (haarAddCircle (T := 2 * π)))}
     (hU : IsCircleRealization R U) (g : MotionGroup 2) :
-    matrixElement U fourierBasis 0 0 g = motionSphericalFunction 2 R g := by
+    matrixElement U AddCircle.fourierBasis 0 0 g = motionSphericalFunction 2 R g := by
   sorry
 
 /-- README 6.3. **Plane-wave expansion in `ℝ³`** with the spherical harmonics of
