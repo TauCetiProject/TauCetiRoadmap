@@ -17,8 +17,8 @@ probability of that walk. Its main results are the following.
   real `u`, `P(Wₙ > u)` is
   nondecreasing in `n` and tends to the ruin probability `P(Sₙ > u for some n ≥ 0)` of the walk
   from capital `u`. For measurable, independent, identically distributed increments of negative
-  mean the same limit holds for every measurable initial waiting time `W₀ ≥ 0`, with any dependence on the
-  increments.
+  mean the same limit holds for every measurable initial waiting time `W₀ ≥ 0`, with any
+  dependence on the increments.
 - *The stationary law.* For measurable, independent, identically distributed increments of
   negative mean the
   transition kernel of the recursion has exactly one invariant probability measure, and its tail
@@ -28,11 +28,12 @@ probability of that walk. Its main results are the following.
   times of rate `λ` and `0 < λ < μ`, the stationary waiting time has an atom `1 − λ/μ` at `0` and
   the tail `(λ/μ) exp (−(μ − λ) u)` for `u ≥ 0`.
 
-It builds on RuinTheory, whose ruin probability is the limit in the duality and whose net-profit
-dichotomy, Lundberg inequality and exponential-claims formula become, through the duality,
-statements about waiting times; on Tau Ceti's exchangeable sequences; and on Mathlib's strong law,
-independence, Markov kernels and the exponential law. It sits beside QueueingModels, which treats
-finite birth–death queues, and RandomWalkFluctuationTheory, which treats the simple random walk.
+It builds on Tau Ceti's ruin probability, which is the limit in the duality, and its Lundberg
+inequality; on RuinTheory, whose net-profit dichotomy and exponential-claims formula become,
+through the duality, statements about waiting times; on Tau Ceti's exchangeable sequences; and on
+Mathlib's strong law, independence, Markov kernels and the exponential law. It sits beside
+QueueingModels, which treats finite birth–death queues, and RandomWalkFluctuationTheory, which
+treats the simple random walk.
 
 Layer 1 below studies the recursion on real sequences, with no probability. Layer 2 proves the
 equality in law with the running maximum, the duality and the forgetting of the initial waiting
@@ -55,8 +56,8 @@ stationary law. Layer 4 computes the M/M/1 stationary law.
   statement takes a real supremum of a family that may be unbounded.
 - **Ruin.** Ruin from capital `u ∈ ℝ` is the event `∃ n, u < Sₙ` with `n ≥ 0` ranging over all
   times: the horizon is infinite, the inequality strict, and for `u < 0` the time `n = 0` gives
-  ruin. Its probability is RuinTheory's `ruinProb P ξ u`, copied in 2.2, a value in `ℝ≥0∞`; it is
-  `P(M > u)`, not `P(M ≥ u)`. Waiting-time events are strict in the same way: `{u < Wₙ}`.
+  ruin. Its probability is Tau Ceti's `TauCeti.Probability.ruinProb P ξ u`, a value in `ℝ≥0∞`; it
+  is `P(M > u)`, not `P(M ≥ u)`. Waiting-time events are strict in the same way: `{u < Wₙ}`.
 - **Exchangeability and independence.** Exchangeability is Tau Ceti's `ExchangeableAt P ξ n` (the
   law of `(ξ 0, …, ξ (n − 1))` is invariant under every permutation of `Fin n`) and
   `Exchangeable P ξ` (this at every `n`). Independent, identically distributed increments are
@@ -65,9 +66,11 @@ stationary law. Layer 4 computes the M/M/1 stationary law.
   `Exchangeable.of_iIndepFun_identDistrib` makes such a sequence exchangeable.
 - **Means.** `∫ ω, ξ 0 ω ∂P` is a Bochner integral, `0` for a non-integrable increment, so a
   strict sign of the mean contains integrability. The zero-mean case is outside this roadmap.
-- **The kernel and invariance.** For a measure `m` on `ℝ`, `lindleyKernel m` is the Markov kernel
-  that sends `x` to the law of `max (x + Y) 0` with `Y` of law `m`. A measure `ν` is invariant
-  when `ν.bind (lindleyKernel m) = ν`, Mathlib's `Kernel.Invariant`.
+- **The kernel and invariance.** For a probability measure `m` on `ℝ`, `lindleyKernel m` is the
+  Markov kernel that sends `x` to the law of `max (x + Y) 0` with `Y` of law `m`. The definition
+  in 3.1 accepts any measure; for `m = 0` it is the zero kernel, which has no invariant
+  probability measure. Every statement below applies it to a probability measure. A measure `ν`
+  is invariant when `ν.bind (lindleyKernel m) = ν`, Mathlib's `Kernel.Invariant`.
 - **Exponential laws.** `expMeasure r` is Mathlib's exponential law of rate `r` and mean `1/r`; for
   `r ≤ 0` it is the zero measure.
 
@@ -82,6 +85,8 @@ Example 5.8.3, p. 323).
 - `lindley w ξ n ≥ 0` for `n ≥ 1`, and for `n = 0` when `w ≥ 0`.
 - `lindley w ξ n` is nondecreasing in `w` and `lindley w ξ n ≥ w + Sₙ`, both by induction on `n`.
 
+*Needs:* Mathlib `Finset.sum_range_succ`.
+
 ### 1.2 Lindley's pathwise identity
 
 Prove `lindley_eq_max_sup'`: for `w ≥ 0`, a real sequence `ξ` and every `n`,
@@ -91,6 +96,9 @@ the empty sum at `k = n` being `0`. The second term is `lindley 0 ξ n`, so equi
 `Sₙ − min_{k ≤ n} Sₖ`. Reindexing `i = n − 1 − j` turns it into the running maximum of the reversed
 increments: `max_{0 ≤ m ≤ n} ∑ j ∈ range m, ξ (n − 1 − j)` (Durrett, Exercise 5.8.6 (i)–(ii),
 p. 330, for `w = 0`; proved here for every `w ≥ 0`).
+
+*Needs:* 1.1; Mathlib `Finset.sum_Ico_succ_top`, `Finset.sup'`, `Finset.sum_Ico_eq_sum_range`,
+`Finset.sum_range_reflect`.
 
 Route. Write `Tₙ` for the maximum over `k ≤ n` of `∑ i ∈ Ico k n, ξ i`. For `k ≤ n` the sum over
 `Ico k (n + 1)` is the sum over `Ico k n` plus `ξ n`, and the term `k = n + 1` is `0`, so
@@ -109,9 +117,6 @@ The reflected form is `Finset.sum_Ico_eq_sum_range` and `Finset.sum_range_reflec
 - The identity uses the sums ending at time `n`, not the walk itself: for `ξ = (1, −1)` the
   waiting time at time `2` is `0` while `max (S₀, S₁, S₂) = 1`. The two agree only in law (2.1).
 
-*Needs:* 1.1; Mathlib `Finset.sum_Ico_succ_top`, `Finset.sup'`, `Finset.sum_Ico_eq_sum_range`,
-`Finset.sum_range_reflect`. (Proved here.)
-
 ### 1.3 The discrete Skorokhod problem
 
 Prove `lindley_solves_skorokhod_and_unique`: let `w ≥ 0`, let `ξ` be a real sequence and put
@@ -120,6 +125,8 @@ Prove `lindley_solves_skorokhod_and_unique`: let `w ≥ 0`, let `ξ` be a real s
 `lₙ < lₙ₊₁` then `lindley w ξ (n + 1) = 0`; (b) if `z, l : ℕ → ℝ` satisfy `zₙ = xₙ + lₙ`,
 `zₙ ≥ 0`, `l₀ = 0`, `l` nondecreasing, and `lₙ < lₙ₊₁` only when `zₙ₊₁ = 0`, then
 `z = lindley w ξ`. By 1.2 the regulator is `lₙ = max 0 (max_{k ≤ n} (−xₖ))`. (Proved here.)
+
+*Needs:* 1.1; 1.2.
 
 Route. (a) Nonnegativity is the `max` with `0`, and `w ≥ 0` at `n = 0`. With
 `y = lindley w ξ n + ξ n`, `lₙ₊₁ − lₙ = max y 0 − y = max (−y) 0 ≥ 0`, which is positive only when
@@ -134,8 +141,6 @@ If `zₙ = lindley w ξ n`, put `y = zₙ + ξ n` and `Δ = lₙ₊₁ − lₙ 
 - `l₀ = 0` is needed: for `ξ = 0`, `w = 0`, `zₙ = lₙ = 1` meets every other condition.
 - For `ξ = (1, −2, 2)` and `w = 0` the walk is `0, 1, −1, 1`, the recursion `0, 1, 0, 2`, and the
   regulator `0, 0, 1, 1`: it moves once, at time `2`, where the recursion is `0`.
-
-*Needs:* 1.1; 1.2 (for the formula for the regulator only). (Proved here.)
 
 ### Examples
 
@@ -161,6 +166,9 @@ increments, with no moment hypothesis (Durrett, Exercise 5.8.6 (i)–(ii), p. 33
 increments; Kevei, §11.2, p. 74, uses the reversal of an i.i.d. vector; proved here for an
 exchangeable vector).
 
+*Needs:* 1.2; Tau Ceti `TauCeti.Probability.ExchangeableAt`, `TauCeti.Probability.blockLaw`,
+`TauCeti.Probability.prefixLaw`; Mathlib `Fin.revPerm`, `ProbabilityTheory.IdentDistrib.comp`.
+
 Route. Let `V ω = (ξ 0 ω, …, ξ (n − 1) ω)` and `R ω = (ξ (n − 1) ω, …, ξ 0 ω)`, maps into
 `Fin n → ℝ`. `ExchangeableAt P ξ n` applied to the reversal `Fin.revPerm` says that `R` and `V`
 have the same law (Tau Ceti `blockLaw`, `prefixLaw`); both are measurable, so they are identically
@@ -177,19 +185,20 @@ maximum of the walk, and by 1.2 with `w = 0` in its reflected form `g ∘ R = W�
   `max (S₀, S₁, S₂) = 1`.
 - For `n = 0` both sides are `0`.
 
-*Needs:* 1.2; Tau Ceti `TauCeti.Probability.ExchangeableAt`, `TauCeti.Probability.blockLaw`,
-`TauCeti.Probability.prefixLaw`; Mathlib `Fin.revPerm`, `ProbabilityTheory.IdentDistrib.comp`.
-
 ### 2.2 Queue–ruin duality
 
-Copy `ruinProb` verbatim from RuinTheory 1.1:
-`ruinProb P Y u = P {ω | ∃ n, u < ∑ i ∈ range n, Y i ω}`.
+The ruin probability is Tau Ceti's
+`TauCeti.Probability.ruinProb P Y u = P {ω | ∃ n, u < ∑ i ∈ range n, Y i ω}`.
 
 Prove `measure_lt_lindley_tendsto_ruinProb`: if every `ξ i` is measurable and `Exchangeable P ξ`,
 then for every real `u`: (a) `P {u < Wₙ} = P {∃ k ≤ n, u < Sₖ}`, the ruin probability by time `n`;
 (b) `n ↦ P {u < Wₙ}` is nondecreasing; (c) `P {u < Wₙ} → ruinProb P ξ u` as `n → ∞` (Durrett,
 Exercise 5.8.6 (iii), p. 330, convergence in law of `Wₙ` to `M`; Kevei, §11.1, p. 72, identifies
 the ruin probability with `P(M > u)`; proved here).
+
+*Needs:* 2.1; Tau Ceti `TauCeti.Probability.ruinProb`; Mathlib
+`ProbabilityTheory.IdentDistrib.measure_mem_eq`, `Finset.lt_sup'_iff`,
+`MeasureTheory.tendsto_measure_iUnion_atTop`.
 
 Route. (a) By 2.1 and Mathlib `IdentDistrib.measure_mem_eq` on the measurable set `Ioi u`, then
 `Finset.lt_sup'_iff`. (b) The events `{∃ k ≤ n, u < Sₖ}` increase with `n`. (c) Their union is
@@ -200,11 +209,10 @@ Route. (a) By 2.1 and Mathlib `IdentDistrib.measure_mem_eq` on the measurable se
   `ruinProb P ξ 0 = 1/2`; for `u < 0` both sides of (a) are `1`.
 - Strict against weak: for `ξ = 0`, `P(Wₙ ≥ 0) = 1` for every `n`, while `ruinProb P ξ 0 = 0`.
   The strict waiting-time event matches the strict ruin event.
-- For `ξ ≥ 0` almost surely, `Wₙ = Sₙ = max_{k ≤ n} Sₖ`, and (a) is an equality of events.
-
-*Needs:* 2.1; RuinTheory 1.1 (`ruinProb`, copied); Mathlib
-`ProbabilityTheory.IdentDistrib.measure_mem_eq`, `Finset.lt_sup'_iff`,
-`MeasureTheory.tendsto_measure_iUnion_atTop`.
+- For `ξ i ω ≥ 0` at every `ω` and every `i`, `Wₙ = Sₙ = max_{k ≤ n} Sₖ` at every point, and (a)
+  is an equality of events. Nonnegativity almost surely gives it only up to a null set: with all
+  mass on the zero path and a null path with increments `1, −1, 0, 0, …`, the null path lies in
+  `{∃ k ≤ 2, 0 < Sₖ}` and not in `{0 < W₂}`.
 
 ### 2.3 Forgetting the initial waiting time
 
@@ -212,6 +220,13 @@ Prove `tendsto_measure_lt_lindley_of_integral_neg`: let the increments be measur
 independent and identically distributed with `∫ ξ 0 dP < 0`, and let `W₀ : Ω → ℝ` be measurable
 with `W₀ ≥ 0` almost surely, with any dependence on the increments. Then for every real `u`,
 `P {ω | u < lindley (W₀ ω) (fun i ↦ ξ i ω) n} → ruinProb P ξ u`. (Proved here.)
+
+*Needs:* 1.2; 2.2; Tau Ceti `TauCeti.Probability.Exchangeable.of_iIndepFun_identDistrib`;
+Mathlib `ProbabilityTheory.iIndepFun.isProbabilityMeasure`,
+`MeasureTheory.Integrable.of_integral_ne_zero`, `ProbabilityTheory.iIndepFun.indepFun`,
+`ProbabilityTheory.strong_law_ae`, `MeasureTheory.measure_mono_ae`,
+`MeasureTheory.measure_union_le`,
+`MeasureTheory.tendsto_measure_of_ae_tendsto_indicator_of_isFiniteMeasure`.
 
 Route. `P` is a probability measure (Mathlib `iIndepFun.isProbabilityMeasure`), and the
 increments are exchangeable (Tau Ceti `Exchangeable.of_iIndepFun_identDistrib`). Put
@@ -232,13 +247,6 @@ hence `W₀ + Sₙ → −∞` almost surely and almost every point lies in only
 - A hypothesis on the mean is needed: for `ξ = 0` and `W₀ = 1`, `Wₙ(1) = 1` for every `n`, so
   `P {0 < Wₙ(1)} = 1`, while `ruinProb P ξ 0 = 0`. Positive mean is treated in 3.4.
 
-*Needs:* 1.2; 2.2; Tau Ceti `TauCeti.Probability.Exchangeable.of_iIndepFun_identDistrib`;
-Mathlib `ProbabilityTheory.iIndepFun.isProbabilityMeasure`,
-`MeasureTheory.Integrable.of_integral_ne_zero`, `ProbabilityTheory.iIndepFun.indepFun`,
-`ProbabilityTheory.strong_law_ae`, `MeasureTheory.measure_mono_ae`,
-`MeasureTheory.measure_union_le`,
-`MeasureTheory.tendsto_measure_of_ae_tendsto_indicator_of_isFiniteMeasure`.
-
 ### Examples
 
 The `±1` walk with up-probability `p < 1/2`, where `P(Wₙ > u)` increases to
@@ -247,9 +255,9 @@ probabilities `1/2, 1/3, 1/6`, where `P(W₈ > 0) = 860033/1679616` lies below t
 
 ### Dependencies
 
-Layer 1; RuinTheory 1.1 (`ruinProb`); Tau Ceti `ExchangeableAt`, `Exchangeable`,
-`Exchangeable.of_iIndepFun_identDistrib`, `blockLaw`, `prefixLaw`; Mathlib `IdentDistrib`,
-`Fin.revPerm`, `strong_law_ae`, `tendsto_measure_iUnion_atTop`,
+§§2.1 and 2.3 use §1.2; the Examples cite RuinTheory §1.1 (Checks). Tau Ceti `ExchangeableAt`,
+`Exchangeable`, `Exchangeable.of_iIndepFun_identDistrib`, `blockLaw`, `prefixLaw`, `ruinProb`;
+Mathlib `IdentDistrib`, `Fin.revPerm`, `strong_law_ae`, `tendsto_measure_iUnion_atTop`,
 `tendsto_measure_of_ae_tendsto_indicator_of_isFiniteMeasure`.
 
 ## Layer 3: the stationary law
@@ -268,6 +276,14 @@ Define `lindleyKernel (m : Measure ℝ) : Kernel ℝ ℝ` as the image of
   `ν.prod m` under `fun p ↦ max (p.1 + p.2) 0` (Mathlib `Measure.bind_apply`, `Measure.prod_apply`
   and the first bullet, evaluated on measurable sets). Call this identity (★).
 
+*Needs:* Mathlib `ProbabilityTheory.Kernel.deterministic`, `ProbabilityTheory.Kernel.const`,
+`ProbabilityTheory.Kernel.prod`, `ProbabilityTheory.Kernel.map`,
+`ProbabilityTheory.Kernel.Invariant`, `ProbabilityTheory.Kernel.map_apply`,
+`ProbabilityTheory.Kernel.prod_apply`, `ProbabilityTheory.Kernel.deterministic_apply`,
+`ProbabilityTheory.Kernel.const_apply`, `MeasureTheory.Measure.dirac_prod`,
+`MeasureTheory.Measure.map_map`, `MeasureTheory.Measure.bind_apply`,
+`MeasureTheory.Measure.prod_apply`.
+
 **Checks.**
 - For `m` the law of the `±1` step with up-probability `p = 1/3`, the geometric law
   `π {k} = (1/2)^(k + 1)` on `ℕ` is invariant: `π {0} = q (π {0} + π {1})` and
@@ -275,16 +291,17 @@ Define `lindleyKernel (m : Measure ℝ) : Kernel ℝ ℝ` as the image of
 - The reflection matters: the translation kernel `x ↦ law of x + Y` has no invariant probability
   measure for `Y = −1`, while `lindleyKernel (dirac (−1))` has `dirac 0`.
 
-*Needs:* Mathlib `ProbabilityTheory.Kernel.deterministic`, `ProbabilityTheory.Kernel.const`,
-`ProbabilityTheory.Kernel.prod`, `ProbabilityTheory.Kernel.map`,
-`ProbabilityTheory.Kernel.Invariant`, the lemmas named in the bullets.
-
 ### 3.2 Started from an invariant law, the waiting time keeps it
 
 Prove `hasLaw_lindley_of_invariant`: let the increments be measurable, independent and identically
 distributed, let `ν` be invariant for `lindleyKernel (P.map (ξ 0))`, and let `W₀` have law `ν`
 (Mathlib `HasLaw W₀ ν P`) and be independent of the whole sequence `fun ω i ↦ ξ i ω`. Then
 `Wₙ(W₀)` has law `ν` for every `n`. (Proved here.)
+
+*Needs:* 1.1; 3.1; Mathlib `ProbabilityTheory.HasLaw`,
+`ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map`,
+`ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`,
+`MeasureTheory.Measure.infinitePi`, `ProbabilityTheory.iIndepFun_infinitePi`.
 
 Route. `P` is a probability measure, so `ν` is one. By Mathlib
 `indepFun_iff_map_prod_eq_prod_map_map` the pair `(W₀, ξ)` has law `ν ⊗ L`, where `L` is the law
@@ -298,14 +315,11 @@ invariance.
 
 **Checks.**
 - Independence of `W₀` is needed: for the `±1` walk with up-probability `1/3` and
-  `ν {k} = (1/2)^(k + 1)`, take `W₀` of law `ν` with `ξ 0 = −1` exactly when `W₀ ≥ 1`. Such a pair
-  exists: `P(W₀ ≥ 1) = 1/2 ≤ 2/3 = P(ξ 0 = −1)`. Then `W₁ = W₀ − 1` on `{W₀ ≥ 1}`, so
+  `ν {k} = (1/2)^(k + 1)`, take `W₀` of law `ν`, let `ξ 0 = −1` whenever `W₀ ≥ 1`, and, given
+  `W₀ = 0`, let `ξ 0 = −1` with conditional probability `1/3`; draw `ξ 1, ξ 2, …` independent of
+  `(W₀, ξ 0)` and of each other with the law of `ξ 0`. Then `P(ξ 0 = −1) = 1/2 + (1/2)(1/3) = 2/3`,
+  so the increments are independent and identically distributed with the right law, and
   `P(W₁ = 0) = P(W₀ = 1) + P(W₀ = 0, ξ 0 = −1) = 1/4 + 1/6 = 5/12`, while `ν {0} = 1/2`.
-
-*Needs:* 3.1 (identity (★)); Mathlib `ProbabilityTheory.HasLaw`,
-`ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map`,
-`ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`,
-`MeasureTheory.Measure.infinitePi`, `ProbabilityTheory.iIndepFun_infinitePi`.
 
 ### 3.3 The stationary law for negative drift
 
@@ -315,6 +329,14 @@ for `lindleyKernel (P.map (ξ 0))`, with `π (Ioi u) = ruinProb P ξ u` for ever
 invariant probability measure equals `π` (Adan–Resing, §7.5, equation (7.11), p. 69, for the
 limiting form of the recursion; Durrett, §5.8.4, p. 327, for the existence of a stationary
 distribution when the mean is negative; uniqueness and the tail are proved here).
+
+*Needs:* 1.2; 2.3; 3.1; 3.2; Tau Ceti `TauCeti.Probability.ruinProb`; Mathlib `Measurable.iSup`,
+`lt_ciSup_iff`, `MeasureTheory.measure_congr`, `ProbabilityTheory.indep_iSup_of_disjoint`,
+`ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`, `ProbabilityTheory.strong_law_ae`,
+`MeasureTheory.Measure.map_fst_prod`, `MeasureTheory.Measure.map_snd_prod`,
+`MeasureTheory.Measure.map_map`, `MeasureTheory.Measure.map_prod_map`,
+`ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map`,
+`MeasureTheory.prob_compl_eq_one_sub`, `MeasureTheory.Measure.ext_of_Iic`.
 
 Route. Existence. As in 2.3, `Sₙ → −∞` on a set `G` of full measure. Let
 `Mω = ⨆ n, Sₙ ω` in `ℝ`, measurable by Mathlib `Measurable.iSup`; on `G` the family is bounded
@@ -330,11 +352,11 @@ law `π` and `(M′, ξ 0)` has law `π ⊗ m`. Hence `π` is the image of `π.p
 Uniqueness. Let `ν` be an invariant probability measure. On `Ω′ = ℝ × Ω` with `P′ = ν.prod P` put
 `W₀′ (x, ω) = x` and `ξ′ i (x, ω) = ξ i ω`. Since `P′.map Prod.snd = P` (Mathlib
 `Measure.map_snd_prod`), `Measure.map_map` gives
-`P′.map (fun p i ↦ ξ′ i p) = P.map (fun ω i ↦ ξ i ω)` and `P′.map (ξ′ i) = P.map (ξ i)`; so the `ξ′ i` are measurable and identically distributed with
-the law and the mean of `ξ i`, and they are independent by
-`iIndepFun_iff_map_fun_eq_infinitePi_map` applied in both directions (`P′` is a probability
-measure); `ruinProb P′ ξ′ u = ruinProb P ξ u`, and under the product measure
-`W₀′` has law `ν` (`Measure.map_fst_prod`) and is independent of `ξ′` (the law of
+`P′.map (fun p i ↦ ξ′ i p) = P.map (fun ω i ↦ ξ i ω)` and `P′.map (ξ′ i) = P.map (ξ i)`; so
+the `ξ′ i` are measurable and identically distributed with the law and the mean of `ξ i`,
+and they are independent by `iIndepFun_iff_map_fun_eq_infinitePi_map` applied in both
+directions (`P′` is a probability measure); `ruinProb P′ ξ′ u = ruinProb P ξ u`, and under the
+product measure `W₀′` has law `ν` (`Measure.map_fst_prod`) and is independent of `ξ′` (the law of
 `(W₀′, ξ′)` is `ν.prod (P.map (fun ω i ↦ ξ i ω))` by `Measure.map_prod_map`, then
 `indepFun_iff_map_prod_eq_prod_map_map`). By 3.2 every `Wₙ(W₀′)`
 has law `ν`, so `P′ {u < Wₙ(W₀′)} = ν (Ioi u)` for every `n`. By 3.1, `W₀′ ≥ 0` almost surely, so
@@ -356,14 +378,6 @@ so `ν (Iic u) = π (Iic u)` (Mathlib `prob_compl_eq_one_sub`) and `ν = π` (Ma
   to `π (Ioi (k − 1))`.
 - For `ξ = −1`, `π = dirac 0`.
 
-*Needs:* 1.2; 2.3; 3.1; 3.2; RuinTheory 1.1 (`ruinProb`, copied); Mathlib `Measurable.iSup`,
-`lt_ciSup_iff`, `MeasureTheory.measure_congr`, `ProbabilityTheory.indep_iSup_of_disjoint`,
-`ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`, `ProbabilityTheory.strong_law_ae`,
-`MeasureTheory.Measure.map_fst_prod`, `MeasureTheory.Measure.map_snd_prod`,
-`MeasureTheory.Measure.map_map`, `MeasureTheory.Measure.map_prod_map`,
-`ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map`,
-`MeasureTheory.prob_compl_eq_one_sub`, `MeasureTheory.Measure.ext_of_Iic`.
-
 ### 3.4 Positive drift
 
 Prove `not_exists_invariant_lindleyKernel_of_integral_pos`: for measurable, independent,
@@ -371,6 +385,14 @@ identically distributed increments with `0 < ∫ ξ 0 dP`, (a) `lindleyKernel (P
 invariant probability measure, and (b) for every `W₀ : Ω → ℝ` with `W₀ ≥ 0` almost surely and
 every real `u`, `P {u < Wₙ(W₀)} → 1` (Durrett, Exercise 5.8.5, p. 330, states transience for
 positive mean; proved here).
+
+*Needs:* 1.2; 2.2; 3.1; 3.2; RuinTheory §1.3 (`TauCetiRoadmap.RuinTheory.ruinProb_eq_one`); Mathlib
+`MeasureTheory.measure_mono_ae`,
+`MeasureTheory.prob_le_one`, `MeasureTheory.tendsto_measure_iInter_atTop`,
+`MeasureTheory.Measure.map_fst_prod`, `MeasureTheory.Measure.map_snd_prod`,
+`MeasureTheory.Measure.map_map`, `MeasureTheory.Measure.map_prod_map`,
+`ProbabilityTheory.indepFun_iff_map_prod_eq_prod_map_map`,
+`ProbabilityTheory.iIndepFun_iff_map_fun_eq_infinitePi_map`.
 
 Route. (b) Where `W₀ ≥ 0`, 1.2 gives `Wₙ(W₀) ≥ Wₙ`, so `P {u < Wₙ} ≤ P {u < Wₙ(W₀)} ≤ 1`
 (`measure_mono_ae`, `prob_le_one`); by 2.2 and RuinTheory 1.3
@@ -388,10 +410,6 @@ the uniqueness part of 3.3 (with 3.1 and 3.2) on `Ω′ = ℝ × Ω` would give
   probability measure `ν` would be carried by `[0, ∞)` (3.1), and invariance would give
   `ν [0, 1) = ν [−1, 0) = 0` and `ν [k + 1, k + 2) = ν [k, k + 1)` for `k ≥ 0`, so `ν = 0`.
 
-*Needs:* 1.2; 2.2; 3.1; 3.2; RuinTheory 1.3 (`TauCetiRoadmap.RuinTheory.ruinProb_eq_one`); Mathlib
-`MeasureTheory.measure_mono_ae`, `MeasureTheory.prob_le_one`,
-`MeasureTheory.tendsto_measure_iInter_atTop`, and the inputs of the uniqueness part of 3.3.
-
 ### Examples
 
 - *Atom at zero.* Under the hypotheses of 3.3, `π {0} = 1 − ruinProb P ξ 0`, because `π` is carried
@@ -400,16 +418,17 @@ the uniqueness part of 3.3 (with 3.1 and 3.2) on `Ω′ = ℝ × Ω` would give
 - *Exponential tail.* If moreover `R ≥ 0`, `exp (R ξ 0)` is integrable and `E[exp (R ξ 0)] ≤ 1`,
   then `π (Ioi u) ≤ exp (−R u)` and, for the queue started empty, `P(Wₙ > u) ≤ exp (−R u)` for
   every `n` and every real `u`:
-  by 2.2 and 3.3, both are at most `ruinProb P ξ u`, which is at most
-  `P {∃ n, u ≤ Sₙ} ≤ exp (−R u)` by RuinTheory 3.1 (`measure_exists_le_sum_le_exp`).
+  by 2.2 and 3.3, both are at most `ruinProb P ξ u`, which is at most `exp (−R u)` by Tau Ceti's
+  Lundberg inequality `TauCeti.Probability.ruinProb_le_exp`.
 
 ### Dependencies
 
-Layers 1 and 2; RuinTheory 1.1 (`ruinProb`), 1.3 (`TauCetiRoadmap.RuinTheory.ruinProb_eq_one`, and
-`TauCetiRoadmap.RuinTheory.ruinProb_lt_one_and_tendsto_zero` in Examples), 3.1
-(`measure_exists_le_sum_le_exp`, in Examples); Mathlib kernels (`Kernel.deterministic`,
-`Kernel.const`, `Kernel.prod`, `Kernel.map`, `Kernel.Invariant`), `Measure.infinitePi`,
-`iIndepFun_iff_map_fun_eq_infinitePi_map`, `indep_iSup_of_disjoint`, `Measure.ext_of_Iic`.
+§3.2 uses §1.1; §§3.3 and 3.4 use §1.2; §3.3 uses §2.3; §3.4 uses §2.2 and RuinTheory §1.3
+(`TauCetiRoadmap.RuinTheory.ruinProb_eq_one`), and the Examples use RuinTheory §1.3
+(`TauCetiRoadmap.RuinTheory.ruinProb_lt_one_and_tendsto_zero`). Tau Ceti `ruinProb`,
+`ruinProb_le_exp`; Mathlib kernels (`Kernel.deterministic`, `Kernel.const`, `Kernel.prod`,
+`Kernel.map`, `Kernel.Invariant`), `Measure.infinitePi`, `iIndepFun_iff_map_fun_eq_infinitePi_map`,
+`indep_iSup_of_disjoint`, `Measure.ext_of_Iic`.
 
 ## Layer 4: the M/M/1 queue
 
@@ -424,6 +443,14 @@ the coefficients taken in `ℝ≥0∞` through `ENNReal.ofReal`. This law has an
 and `ν (Ioi u) = ρ exp (−(μ − λ) u)` for `u ≥ 0` (Adan–Resing, Example 7.4.1, p. 68; Durrett,
 Example 5.8.14, p. 328, for the law of `M` with exponential service; the route here is through
 RuinTheory 4.2).
+
+*Needs:* 3.3; RuinTheory 4.2
+(`TauCetiRoadmap.RuinTheory.ruinProb_eq_of_exponential_claims_and_waiting_times`); Mathlib
+`ProbabilityTheory.expMeasure`, `ProbabilityTheory.isProbabilityMeasure_expMeasure`,
+`MeasureTheory.Measure.infinitePi`, `ProbabilityTheory.iIndepFun_infinitePi`,
+`MeasureTheory.Measure.dirac_apply'`, `MeasureTheory.Measure.ext_of_Iic`; Tau Ceti
+`TauCeti.Probability.measure_Ioi_expMeasure`, `TauCeti.Probability.integral_id_expMeasure`,
+`TauCeti.Probability.integrable_pow_expMeasure`.
 
 Route. Take `Ω = ℕ → ℝ × ℝ` with `P = Measure.infinitePi` of copies of
 `(expMeasure μ).prod (expMeasure λ)` (both factors are probability measures, Mathlib
@@ -450,18 +477,10 @@ and `ν` is invariant if and only if `ν = π = ν₀`.
   so it is not invariant.
 - `0 < λ` is needed: for `λ = 0`, `expMeasure 0` is the zero measure, so `m = 0`, `lindleyKernel m`
   is the zero kernel and no probability measure is invariant, while the right side is `dirac 0`.
-- `λ < μ` is the stability condition. For `λ ≥ μ` the right side is the zero measure
+- `λ < μ` is the stability condition. For `λ ≥ μ > 0` the right side is the zero measure
   (`ENNReal.ofReal (1 − ρ) = 0`, and `expMeasure (μ − λ)` has a nonpositive rate, so it is the zero
   measure), not a probability measure; for `λ > μ` the mean `1/μ − 1/λ` is positive and 3.4
   shows that no probability measure is invariant.
-
-*Needs:* 3.3; RuinTheory 4.2
-(`TauCetiRoadmap.RuinTheory.ruinProb_eq_of_exponential_claims_and_waiting_times`); Mathlib
-`ProbabilityTheory.expMeasure`, `ProbabilityTheory.isProbabilityMeasure_expMeasure`,
-`MeasureTheory.Measure.infinitePi`, `ProbabilityTheory.iIndepFun_infinitePi`,
-`MeasureTheory.Measure.dirac_apply'`, `MeasureTheory.Measure.ext_of_Iic`; Tau Ceti
-`TauCeti.Probability.measure_Ioi_expMeasure`, `TauCeti.Probability.integral_id_expMeasure`,
-`TauCeti.Probability.integrable_pow_expMeasure`.
 
 ### Examples
 
@@ -473,8 +492,9 @@ equilibrium is `0` with probability `1/2`.
 
 ### Dependencies
 
-Layer 3; RuinTheory 4.2; Mathlib `expMeasure`, `Measure.infinitePi`, `iIndepFun_infinitePi`;
-Tau Ceti exponential law (`TauCeti/Probability/Distributions/Exponential/Basic.lean`).
+§4.1 uses §3.3 and RuinTheory §4.2. Mathlib `expMeasure`, `Measure.infinitePi`,
+`iIndepFun_infinitePi`; Tau Ceti exponential law
+(`TauCeti/Probability/Distributions/Exponential/Basic.lean`).
 
 ## Scope and ownership
 
@@ -494,14 +514,15 @@ closed form.
 Already in the libraries and therefore not targets: Mathlib's strong law, independence and
 product measures, Markov kernels and their invariant measures, hitting of levels through
 `Finset.sup'`, and the exponential law; Tau Ceti's exchangeable sequences, the exchangeability of
-an i.i.d. sequence, and the tail, mean and moments of the exponential law.
+an i.i.d. sequence, the tail, mean and moments of the exponential law, the ruin probability and
+Lundberg's inequality.
 
 Left to other roadmaps and stated differently here:
 
-- RuinTheory (1.1) owns the ruin probability, copied verbatim in 2.2, with its net-profit
-  dichotomy (1.3), Lundberg's inequality (3.1) and the exponential-claims formulas (4.1, 4.2).
-  This roadmap restates none of them; it uses 1.3, 3.1 and 4.2 through the duality, and its own
-  targets are statements about waiting times and the recursion, which RuinTheory does not treat.
+- RuinTheory owns the net-profit dichotomy (1.3) and the exponential-claims formulas (4.1, 4.2)
+  for the ruin probability, which Tau Ceti defines. This roadmap restates none of them; it uses
+  1.3 and 4.2 through the duality, and its own targets are statements about waiting times and the
+  recursion, which RuinTheory does not treat.
 - RandomWalkFluctuationTheory owns the reflection principle and the law of the maximum of the
   simple random walk; it leaves Sparre Andersen's theorem and Spitzer's identity outside its scope.
   Nothing here is about the simple walk in particular, and this roadmap does not depend on that
@@ -577,6 +598,13 @@ general state-space Markov chains beyond this kernel.
 - `TauCeti/Probability/Exchangeability/IID.lean`:
   `TauCeti.Probability.Exchangeable.of_iIndepFun_identDistrib` (independent, identically
   distributed sequences are exchangeable; no measurability hypothesis).
+- `TauCeti/Probability/Ruin/Basic.lean`: `TauCeti.Probability.ruinProb`
+  (`ruinProb P Y u = P {ω | ∃ n, u < ∑ i ∈ Finset.range n, Y i ω}`: strict ruin, infinite
+  horizon, times `n ≥ 0`; no measurability or independence in the definition).
+- `TauCeti/Probability/Ruin/Lundberg.lean`: `TauCeti.Probability.ruinProb_le_exp` (Lundberg:
+  measurable, independent, identically distributed increments, `R ≥ 0`, `exp (R Y 0)` integrable
+  and `mgf (Y 0) P R ≤ 1`: `ruinProb P Y u ≤ exp (−R u)` for every real `u`), used in the
+  Examples of Layer 3.
 - `TauCeti/Probability/Distributions/Exponential/Basic.lean`:
   `TauCeti.Probability.measure_Ioi_expMeasure` (for a positive rate `r`, the tail at `x` is
   `exp (−r x)` for `x ≥ 0` and `1` otherwise), `TauCeti.Probability.integral_id_expMeasure` (mean
@@ -584,15 +612,14 @@ general state-space Markov chains beyond this kernel.
 
 ### From TauCetiRoadmap.RuinTheory
 
-- 1.1 `ruinProb P Y u = P {ω | ∃ n, u < ∑ i ∈ Finset.range n, Y i ω}`, copied verbatim in 2.2:
-  strict ruin, infinite horizon, times `n ≥ 0`.
+RuinTheory states these on its own `ruinProb` (1.1), which is Tau Ceti's
+`TauCeti.Probability.ruinProb` by definition, so they apply to the ruin probability here as
+stated.
+
 - 1.3 `TauCetiRoadmap.RuinTheory.ruinProb_eq_one` (measurable, independent, identically distributed
   increments with `0 < ∫ Y 0`: `ruinProb P Y u = 1` for every `u`), used in 3.4;
   `TauCetiRoadmap.RuinTheory.ruinProb_lt_one_and_tendsto_zero` (same, with `∫ Y 0 < 0`:
   `ruinProb P Y u < 1` for `u ≥ 0` and `ruinProb P Y u → 0`), used in the Examples of Layer 3.
-- 3.1 `measure_exists_le_sum_le_exp` (Lundberg: for `R ≥ 0` with `exp (R Y 0)` integrable and
-  `mgf (Y 0) P R ≤ 1`, `P {∃ n, u ≤ Sₙ} ≤ exp (−R u)` for every `u`), used in the Examples of
-  Layer 3.
 - 4.2 `TauCetiRoadmap.RuinTheory.ruinProb_eq_of_exponential_claims_and_waiting_times` (pairs
   `(Z i, T i)` measurable, independent, identically distributed, `Z 0` independent of `T 0`, laws
   `expMeasure δ` and `expMeasure lam`, `lam < c δ`: `ruinProb` of `Z i − c T i` at `u ≥ 0` is

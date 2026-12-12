@@ -1,13 +1,14 @@
 import Mathlib
 import TauCeti.Probability.Exchangeability.Basic
+import TauCeti.Probability.Ruin.Basic
 
 /-!
 # Lindley recursion and queue–ruin duality: target signatures
 
 The roadmap is `README.md` in this folder; this file is not the roadmap. It states the roadmap's
 headline theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-three definitions they need, all with real bodies: the Lindley recursion, the ruin probability,
-copied verbatim from RuinTheory 1.1, and the transition kernel of the recursion.
+two definitions they need, both with real bodies: the Lindley recursion and the transition kernel
+of the recursion. The ruin probability is Tau Ceti's `TauCeti.Probability.ruinProb`.
 
 The increments `ξ 0, ξ 1, …` are real numbers in Layer 1 and real random variables on a measurable
 space `Ω` with a measure `P` in Layers 2 and 3; in the queueing reading `ξ n` is the service time of
@@ -64,19 +65,6 @@ theorem lindley_solves_skorokhod_and_unique {w : ℝ} (hw : 0 ≤ w) (ξ : ℕ �
 
 /-! ## Layer 2: waiting times and the maximum of the walk -/
 
-section RuinProb
-
-variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
-
-/-- 2.2. The ruin probability (copied verbatim from RuinTheory 1.1) from initial
-capital `u` of the walk with increments `Y`: the probability that some partial sum
-`∑ i ∈ Finset.range n, Y i`, `n ≥ 0`, is strictly larger than `u`. For `u < 0` the time `n = 0`
-already gives ruin. -/
-noncomputable def ruinProb (P : Measure Ω) (Y : ℕ → Ω → ℝ) (u : ℝ) : ℝ≥0∞ :=
-  P {ω | ∃ n, u < ∑ i ∈ range n, Y i ω}
-
-end RuinProb
-
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-- 2.1. **The waiting time has the law of the running maximum.** If the increments are
@@ -100,7 +88,7 @@ theorem measure_lt_lindley_tendsto_ruinProb (ξ : ℕ → Ω → ℝ) (hξ : ∀
         P {ω | ∃ k ≤ n, u < ∑ i ∈ range k, ξ i ω}) ∧
       Monotone (fun n ↦ P {ω | u < lindley 0 (fun i ↦ ξ i ω) n}) ∧
       Tendsto (fun n ↦ P {ω | u < lindley 0 (fun i ↦ ξ i ω) n}) atTop
-        (𝓝 (ruinProb P ξ u)) := by
+        (𝓝 (TauCeti.Probability.ruinProb P ξ u)) := by
   sorry
 
 /-- 2.3. **Forgetting the initial waiting time.** For measurable, independent, identically
@@ -113,14 +101,15 @@ theorem tendsto_measure_lt_lindley_of_integral_neg (ξ : ℕ → Ω → ℝ)
     (hid : ∀ i, IdentDistrib (ξ i) (ξ 0) P P) (hneg : ∫ ω, ξ 0 ω ∂P < 0)
     (W₀ : Ω → ℝ) (hW₀ : Measurable W₀) (hW₀nn : 0 ≤ᵐ[P] W₀) (u : ℝ) :
     Tendsto (fun n ↦ P {ω | u < lindley (W₀ ω) (fun i ↦ ξ i ω) n}) atTop
-      (𝓝 (ruinProb P ξ u)) := by
+      (𝓝 (TauCeti.Probability.ruinProb P ξ u)) := by
   sorry
 
 /-! ## Layer 3: the stationary law -/
 
 /-- 3.1. The transition kernel of the Lindley recursion with increment law `m`: from
 `x` it moves to `max (x + y) 0` with `y` drawn from `m`. For an s-finite `m`, its value at `x`
-is the image of `m` under `y ↦ max (x + y) 0`. -/
+is the image of `m` under `y ↦ max (x + y) 0`; it is a Markov kernel when `m` is a probability
+measure, and the zero kernel when `m = 0`. -/
 noncomputable def lindleyKernel (m : Measure ℝ) : Kernel ℝ ℝ :=
   (Kernel.deterministic id measurable_id ×ₖ Kernel.const ℝ m).map fun p ↦ max (p.1 + p.2) 0
 
@@ -143,7 +132,7 @@ theorem invariant_lindleyKernel_of_integral_neg (ξ : ℕ → Ω → ℝ) (hξ :
     (hindep : iIndepFun ξ P) (hid : ∀ i, IdentDistrib (ξ i) (ξ 0) P P)
     (hneg : ∫ ω, ξ 0 ω ∂P < 0) :
     ∃ π : Measure ℝ, IsProbabilityMeasure π ∧ (lindleyKernel (P.map (ξ 0))).Invariant π ∧
-      (∀ u, π (Set.Ioi u) = ruinProb P ξ u) ∧
+      (∀ u, π (Set.Ioi u) = TauCeti.Probability.ruinProb P ξ u) ∧
       ∀ ν : Measure ℝ, IsProbabilityMeasure ν → (lindleyKernel (P.map (ξ 0))).Invariant ν →
         ν = π := by
   sorry
