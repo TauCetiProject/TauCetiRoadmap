@@ -5259,7 +5259,7 @@ supplies the character representation over any commutative semiring. In the root
 `Representation`, the declarations `charTwist`, `charTwist_apply_apply`, `charTwist_one`,
 `charTwist_charTwist`, `charTwist_trivial`, `tprodEquivCharTwist`,
 `subrepresentationCharTwistOrderIso` and `isIrreducible_charTwist_iff` in
-`TauCeti/RepresentationTheory/CharacterTwist.lean` supply the algebraic twist and its API.
+`TauCeti/RepresentationTheory/Character/Twist.lean` supply the algebraic twist and its API.
 The roadmap applies `Representation.charTwist χ ρ` directly, with the character first, and defines no alias for it.
 SR.0 adds the open-kernel criterion and smooth functor. The unramified action, parabolic
 normalization, Bernstein families and derivative twists all use this same supplier action. `TauCeti.IsCrossedHom` in

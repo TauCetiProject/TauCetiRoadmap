@@ -186,6 +186,8 @@ PH3.2 in their own right, so no target waits for the library:
   Hölder spaces `C^{k,α}`. Lane A states these in prose without Lean names. Higher-order
   extension, change of variables and local compactness on planar domains and half-discs are PH1
   targets.
+  For PH5.2's boundary charts: §4.2 (D17), the Dirichlet problem with boundary data for a
+  bounded coercive form, and §5.1 (E20), the global `Hᵏ` estimates on smooth bounded domains.
 - [CharacteristicClasses](../CharacteristicClasses/README.md) C2.3 (the diagonal trace
   comparison with the alternating Betti sum) and C3.0 (`c₁` of a line defined as the Euler class
   `e`, `c₁(E) = c₁(det E)`, the signed zero count, and the tensor and Whitney formulas evaluated
@@ -1006,6 +1008,48 @@ equation exist with `D^k u_{φ(m)} → D^k v` locally uniformly on `Ω` for ever
 is smooth on `Ω` by PH5.1, so `du_m` is its classical derivative; the gradient bound gives the
 `W^{1,p}` bound on compact subsets that the uniform estimate above needs.
 
+**Charts for varying `j_m`.** The fixed-`j` estimates of PH3.3 and PH3.4 reach
+`(j_m, J_m, ν_m)` through charts in which `j_m = i` that converge as `m → ∞`. McDuff–Salamon's
+proof of Theorem B.4.2 (p. 572) assumes such charts without comment; prove that they exist.
+Every point of `Σ` has a neighbourhood `V` such that for all large `m` there are isothermal
+charts `φ_m` for `j_m` on `V`, interior or bordered as the point is, converging in `C^∞` to an
+isothermal chart `φ` for `j`.
+
+- *Interior.* Run PH2.4's Beltrami construction on the Beltrami coefficients `μ_m → μ` of
+  `j_m`, with one cutoff scale `ε` for all large `m`. The real-linear normalization depends
+  continuously on `μ_m(0)`, and the fixed point of `h = μ_{m,ε}(1 + Bh)` depends continuously
+  on `μ_{m,ε}` because the contraction constant is uniform, so `φ_m → φ` in `C^{ℓ+1,α}` for
+  each `ℓ`. The charts built at levels `1` and `ℓ` differ by holomorphic maps that converge in
+  `C¹`, hence in `C^∞` on compact subsets, so `φ_m → φ` in `C^∞`. Wendl's Corollary 2.110
+  (pp. 80–81) states this case for the inverse maps, holomorphic embeddings of the unit disc
+  into `(Σ, j_m)`.
+- *Boundary.* Take a bordered isothermal chart for `j` onto a half-disc, so that `j = i` and
+  `j_m → i` in `C^∞` there, and fix a smooth bounded simply connected domain `Ω` whose closure
+  lies in that half-disc and whose boundary contains `[−r, r]`. Let `v_m` solve
+  `d(dv_m ∘ j_m) = 0` on `Ω` with `v_m = t` on `∂Ω`. This is a divergence-form equation
+  `div(A_m ∇v_m) = 0` with `A_m` symmetric positive definite and `A_m → 1` in `C^∞(Ω̄)`, so
+  PDE §4.2 gives `v_m`. PDE §5.1's global `Hᵏ` estimates give `v_m → t` in every `Hᵏ(Ω)`, with
+  constants uniform in `m`: `v_m − t ∈ H¹₀(Ω)` tends to `0` in `H¹` by §4.2's a priori bound
+  and solves `Δ(v_m − t) = −div((A_m − 1)(∇t + ∇(v_m − t)))`, so the estimate for `Δ` applies
+  and absorbs the term in `∇(v_m − t)` for large `m`, since `A_m → 1` in `C^∞(Ω̄)`. PDE §1.4's
+  embeddings then give `v_m → t` in `C^∞(Ω̄)`. So `v_m = 0` on `[−r, r]` and `∂_t v_m ≠ 0`
+  near `0` for large `m`. The form `dv_m ∘ j_m` is closed and `Ω` is simply connected, so it
+  has a primitive `w_m` with `w_m(0) = 0`, and `w_m → s`. The map `φ_m = w_m + i v_m`
+  satisfies `dφ_m ∘ j_m = i dφ_m`, sends `[−r, r]` into `ℝ` and converges to the identity in
+  `C^∞(Ω̄)`. To apply the inverse function theorem at the boundary point `0`, fix `ρ ≤ r` with
+  `D⁺_ρ ⊆ Ω̄` and let `ψ_m` be the identity plus the extension of `φ_m − id` from `D⁺_ρ` to
+  `D_ρ` by PH1.1's reflection of order `2`. Then `ψ_m` is `C¹` and tends to the identity in
+  `C¹(D_ρ)`, and it sends points with `t > 0`, `t = 0` and `t < 0` to points whose imaginary
+  part has the same sign, since `v_m = 0` on `[−r, r]` and `∂_t v_m → 1`. By the inverse
+  function theorem with uniform constants on the open disc `D_ρ`, for all large `m` the map
+  `ψ_m` is a homeomorphism onto an open set containing a fixed smaller disc, so its restriction
+  `φ_m` to `D⁺_ρ` is a bordered isothermal chart for `j_m` onto a relatively open subset of
+  `ℍ̄` containing a fixed smaller half-disc.
+- *Pulling back.* `u_m ∘ φ_m⁻¹` satisfies the weak equation for `i`, `J_m(φ_m⁻¹(z), ·)` and
+  the pushforward of `ν_m`, which converge in `C^ℓ` on compact subsets. The `Lᵖ` bounds on
+  `du_m` and the conclusions transfer through `φ_m` with constants uniform in `m`, so the
+  fixed-`j` estimates hold uniformly along `j_m → j`.
+
 **Checks.**
 
 - Closedness of `ι(L)` is used: for `L = (0, 1) ⊆ ℝ ⊆ ℂ` the constant maps
@@ -1026,7 +1070,9 @@ is smooth on `Ω` by PH5.1, so `du_m` is its classical derivative; the gradient 
   but not in `C^{ℓ+1}`, and the conclusion asserts `C^ℓ` convergence of the solutions, not
   `C^{ℓ+1}`; the `W^{ℓ+1,p}` bound depends on the `C^ℓ` norms of the data only.
 
-*Needs:* PH1.3; PH3.3's uniformity clause and PH3.4; PH5.1; Mathlib's Arzelà–Ascoli.
+*Needs:* PH1.3; PH2.4; PH3.3's uniformity clause and PH3.4; PH5.1; PH1.1's reflection, PDE
+§1.4, §4.2 and §5.1 and Mathlib's inverse function theorem for the boundary charts; Mathlib's
+Arzelà–Ascoli.
 
 ### Examples
 
@@ -1038,8 +1084,8 @@ is smooth on `Ω` by PH5.1, so `du_m` is its classical derivative; the gradient 
 
 ### Dependencies
 
-PH1.2 and PH1.3; PH2.3; PH3.3 and PH3.4; PH4.1 and PH4.2; Mathlib's Arzelà–Ascoli. Nothing
-from PH6 or PH7.
+PH1.1–PH1.3; PH2.3 and PH2.4; PH3.3 and PH3.4; PH4.1 and PH4.2; PDE §1.4, §4.2 and
+§5.1; Mathlib's inverse function theorem and Arzelà–Ascoli. Nothing from PH6 or PH7.
 
 ## Layer 6: real Cauchy–Riemann operators on bundles over compact surfaces (PH6)
 
@@ -1416,7 +1462,8 @@ Riemann–Roch from HeegaardFloer F1.2 and F1.5 reach these targets through it.
   1011.1690v2 (open access): Theorem 2.62 (Calderón–Zygmund, PH3.1), Theorem 2.73 (weak
   regularity of `∂̄`, PH3.2), Theorem 2.78 (the similarity principle with an `L^∞` zeroth-order
   term, the case `J = i` of PH3.5), Theorem 2.89 (interior bootstrapping `W^{m+1,p}` for `C^m`
-  structures, PH5.1), Theorem 3.22 (closed Riemann–Roch, PH7.2).
+  structures, PH5.1), Corollary 2.110 (pp. 80–81, the interior charts for varying `j_m`,
+  PH5.2), Theorem 3.22 (closed Riemann–Roch, PH7.2).
 - D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
   Colloquium Publications 52, 2012, cited by locator (not openly available). Printed page
   numbers:
