@@ -12,8 +12,8 @@ The roadmap is README.md; this file is not the roadmap. It states the roadmap's
 headline theorems against the pinned APIs: the positive-cone decomposition in the
 Enriques numerical lattice, the dyadic representative comparison, and the two native
 discriminant groups. The pins are
-Mathlib 1b1ccf4b088b32fa3f23f2de1127433254a81e1e and
-Tau Ceti 2fd255d997f47c0b5d834ee416c7015d55444ce5.
+Mathlib 9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52 and
+Tau Ceti f98bd9c3c208db35fc8f57a4d28b8c152fb83008.
 
 The numerical-lattice isometry of an Enriques surface is not statable at these pins:
 the geometric Enriques predicate and numerical surface Picard quotient are missing.

@@ -1712,6 +1712,54 @@ API:
   `0` not being adjacent to itself): the nonzero class is not inflated from `Γ`, so a statement for
   all regular `σ` at `f = 1` would be false.
 
+### 5.7 Reductions of generic tame types
+
+Let `s ∈ S₂^J` and `ν ∈ (ℤ²)^J`, with `r`, `f′`, `σ′_0` and `a_j` as in §3.4, and put
+`e = Σ_{j=0}^{f′−1} p^j a_j ∈ ℤ²`, so that `τ(s, ν)` is the sum of `ω_{f′}^{e_1}` and `ω_{f′}^{e_2}`.
+Assume `L` contains the `(p^{2f} − 1)`-st roots of unity and write `[·]` for the Teichmüller lift of
+a character of `k_F^×` or `k_{F′}^×`. When the two characters are distinct, let `R_s(ν)` be the
+irreducible `L[Γ]`-module `Ind_{B(k_F)}^Γ([σ_0^{e_1}] ⊗ [σ_0^{e_2}])` if `r = 1`, and the cuspidal
+`Θ([σ′_0^{e_1}])` of PadicLocalLanglandsForGL2Qp §4.12 if `r = 2`. By PadicLocalLanglandsForGL2Qp
+§4.12, applied with the geometric Artin maps of the Conventions, the inflation of `R_s(ν)` to
+`GL₂(𝒪_F)` is `σ(τ̃(s, ν)) = σ^cr(τ̃(s, ν))` for the tame type `τ̃(s, ν)` whose characters are the
+Teichmüller lifts of those of `τ(s, ν)`; it is the Deligne–Lusztig representation that LLHL19
+attaches to `(s, ν)` (LLHL19, Corollary 2.3.5, p. 15).
+
+Prove: for `(s, μ), (w, ν) ∈ S₂^J × (ℤ²)^J` with `ν_j = (1 + n_j, −n_j)`, `n_j ∈ ℤ` (that is, `ν − η`
+in the root lattice), and `μ − sw^{−1}ν − η` 1-deep, the two characters of `τ(sw^{−1}, μ − sw^{−1}ν)`
+are distinct, and the reduction modulo `ϖ_L` of `R_{sw^{−1}}(μ − sw^{−1}ν)`, semisimplified and
+independent of the lattice by §5.4, has exactly the `2^f` pairwise distinct Jordan–Hölder
+constituents `F(t_{μ−η}(sw^{−1}(ω − ν̄)))`, `ω ∈ Σ` (BHHMS23, Proposition 2.4.3 and its proof,
+p. 16), each with multiplicity one (BHHMS23, last paragraph of the proof of Lemma 4.1.2, p. 27).
+Here `ν̄ = (1 + 2n_j)_j` is the image of `ν` in `ℤ^J`, `S₂^J` acts on `ℤ^J` by signs, and
+`Λ_W^{μ−η}` and `t_{μ−η}` are given by the formulas of §3.2 for every base point, regular or not
+(BHHMS23, §2.4, pp. 15–16): `μ − η` need not be regular, and the 1-deep hypothesis puts each
+`sw^{−1}(ω − ν̄)` in `Λ_W^{μ−η}`. Route: the 1-deep hypothesis makes the type generic, hence
+regular; for `r = 1` the reduction is the finite principal series of §5.3, and in general the
+formula is the reduction of generic Deligne–Lusztig representations (DL21, Proposition 2.15,
+p. 14), which the proof of BHHMS23 quotes; the translation map of DL21 is the `η`-shift of the one
+of §3.2.
+*Needs:* §§3.1–3.4, 5.3, 5.4; PadicLocalLanglandsForGL2Qp §4.12.
+
+API:
+
+- `R_s(ν)` depends only on the isomorphism class of `τ(s, ν)`, as `Ind(θ₁ ⊗ θ₂) ≅ Ind(θ₂ ⊗ θ₁)` and
+  `Θ(θ) ≅ Θ(θ^{q})`.
+- Adding `(b_j, b_j)` to every `ν_j` twists `τ(s, ν)` by `ω_f^{Σ_j b_j p^j}` and `R_s(ν)` by
+  `[σ_0^{Σ_j b_j p^j}] ∘ det`.
+
+**Checks.**
+
+- `f = 1`, `p = 17`, `s = w = 1`, `ν = η`, `μ = (6, 0)`: `μ − ν − η = (4, 0)` is 1-deep,
+  `R_1((5, 0)) = Ind_B([σ_0^5] ⊗ 1)`, and the formula gives `t_{(5,0)}(−1) = (0, −11)` and
+  `t_{(5,0)}(0) = (5, 0)`, that is `Sym^{11} ⊗ det^5` and `Sym^5`, of dimensions adding to
+  `18 = p + 1`; the first is the constituent named in §3.2's first Check.
+- `f = 1`, `p = 17`, `s ≠ 1`, `w = 1`, `ν = η`, `μ = (6, 1)`: `μ − sν = (6, 0)`, `r = 2`, `e = (6, 102)`,
+  `R_s((6, 0)) = Θ([σ′_0^6])`, and the formula gives `F(5, 1) = Sym^4 ⊗ det` and
+  `F(0, −10) = Sym^{10} ⊗ det^6`, of dimensions adding to `16 = p − 1 = dim Θ`.
+- With the arithmetic Artin normalization the first example would be `Ind_B([σ_0^{−5}] ⊗ 1)`, whose
+  constituents `Sym^{11}` and `Sym^5 ⊗ det^{11}` are not those above.
+
 ### Examples
 
 - `f = 1`, `p = 17`, `σ = Sym^5`: `Inj_Γ σ` has distinct constituents `Sym^5`, `Sym^9 ⊗ det^6` and
@@ -1726,6 +1774,8 @@ RepresentationTheory/QuiverRepresentations §3.1; RepresentationTheory/ArtinAlge
 projective covers, their multiplicity formula, injective envelopes, socles and completed group
 algebras; Tau Ceti projective lifting and its uniqueness; SmoothRepresentationsOfLocalGroups SR.0.3
 and SR.2.1; NoncommutativeAndEquivariantIwasawa §0.13.
+
+§5.7 uses PadicLocalLanglandsForGL2Qp §4.12.
 
 ## Layer 6: Diamond boxes and multiplicity-preserving enlargements
 
@@ -2257,6 +2307,7 @@ Layers 0 (§0.6), 5 and 8.
 - LocalGaloisDeformationRingsPartII: the weight coordinates, the extension-graph map and the tame
   weight set of §§3.1–3.4, for the Serre-weight side of local deformation rings of `GL₂` over
   unramified `F`.
+  Its §0.5 uses §5.7 for the reductions of its tame types.
 - ProetaleCohomologyOfPAdicCurvesAndTowers: the finite-presentation calculus and coherence of
   Layer 0 (§§0.3–0.5, 0.7), the category `𝒞` (§2.4) and, for `F ≠ ℚ_p`, the induced approximation
   of admissible Banach lattices (§2.6).
@@ -2628,6 +2679,9 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
   nonzero `Ext¹`, and finite block support of finite-length objects; §5.2: the list of blocks, each
   a finite set of irreducibles, for every `p` including `p = 2, 3`, over `𝔽̄_p` and, by Galois
   orbits, over finite fields (both used by §1.4); §5.3: projective envelopes.
+- §4.12: the tame types `σ(τ)` and `σ^cr(τ)` of `GL₂(𝒪_F)`, inflated from the principal series
+  `Ind_B(θ₁ ⊗ θ₂)`, the cuspidal `Θ(θ)` or, for scalar types, `st ⊗ (θ ∘ det)` and `θ ∘ det`, with
+  the twist rule and the lattice-independent reduction; used in §5.7 here.
 - What PadicLocalLanglandsForGL2Qp must provide (gap:fixed-central-character-ext1-finite): for
   `G = GL₂(ℚ_p)`, every prime `p`, a finite field `k` of characteristic `p` and absolutely
   irreducible smooth `k[G]`-modules `π, π′` with the same central character `ζ`, the space
@@ -2804,3 +2858,7 @@ of Layer 7 is an upper bound under explicit multiplicity hypotheses.
   local field*, Duke Math. J. 75 (1994), 261–292; Proposition 18, Theorem 30, Theorems 33–34 and
   Corollary 36, numbered as HU12 (pp. 16, 29) and BP12 (pp. 43–44) cite them; the classification
   is recorded in CDN23, §1.2.1.
+- **LLHL19** — Daniel Le, Bao V. Le Hung, Brandon Levin, *Weight elimination in Serre-type
+  conjectures*, Duke Math. J. 168 (2019), 2433–2506; locators use arXiv:1610.04819v4.
+- **DL21** — Andrea Dotto, Daniel Le, *Diagrams in the mod p cohomology of Shimura curves*, Compos.
+  Math. 157 (2021), 1653–1723; locators use arXiv:1909.12219v2.

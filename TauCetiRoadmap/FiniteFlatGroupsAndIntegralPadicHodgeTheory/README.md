@@ -5063,6 +5063,128 @@ R07.1.34; §R07.4.20 for the representation adapter.
   conclusion with residual quotient compatibility.
 
 
+### R07.3.20 Objects of weight zero have unramified realization
+
+Prove `flWeightZeroUnramified`. Let `M ∈ MF_tor^{[0,0]}`, of arbitrary finite length, and `n ≥ 1`
+with `pⁿM = 0`. Then the inertia subgroup `I_K = Gal(K̄/K^ur)` acts trivially on `U_S(M)`. More
+precisely, let `k̄ = 𝒪_{K^ur}/p ⊆ 𝒪_K̄/p` be the residue field of `K̄`; since `k̄` is perfect,
+`a ↦ (a^{p^{−m}})_{m≥0}` embeds it in `R`, which gives `G_K`-equivariant inclusions
+`W(k̄) ⊂ W(R) ⊆ S`, compatible with `Φ` (which is `σ` on `W(k̄)`) and fixed pointwise by `I_K`, and
+`W_n(k̄) → S/pⁿS` is injective. Every `f ∈ U_S(M) = Hom(M, S/pⁿS)` takes its values in `W_n(k̄)`,
+so `U_S(M)` is the group of `W(k)`-linear `f : M → W_n(k̄)` with `f(φ⁰(m)) = σ(f(m))`, and `G_K`
+acts on it through `Gal(k̄/k)`.
+
+The setting is the Fontaine–Laffaille setting of §R07.3.4, with `k` any perfect field. An object
+of `MF_tor^{[0,0]}` is a finite-length `W(k)`-module with `Fil⁰M = M`, `Fil¹M = 0` and a bijective
+`σ`-semilinear `φ⁰`; for `i < 0`, `φ^i = p^{−i}φ⁰`.
+
+*Proof sketch.* A `W(k)`-linear map `f : M → S/pⁿS` respects the filtrations, as `Fil¹M = 0`, and
+commutes with every `φ^i` exactly when `f ∘ φ⁰ = Φ ∘ f`, because `φ^i = p^{−i}φ⁰` for `i < 0` on
+both sides; so `U_S(M)` is the group of such `f` (§R07.3.7). Injectivity of `W_n(k̄) → S/pⁿS`:
+an element of `W(k̄)[1/p]` has Teichmüller expansion `Σ p^m[u_m]` with every nonzero `u_m ∈ k̄` of
+valuation `0` in `R`, so if it lies in `S` the condition `v_R(u_{−m}) ≥ mp` of §R07.3.6 forces
+`u_{−m} = 0` for `m > 0`; hence `W(k̄) ∩ pⁿS = pⁿW(k̄)`. Let `N = Hom_{W(k)}(M, W_n(k̄))`; writing
+`M` as a sum of cyclic modules `W_a(k)`, `a ≤ n`, with `Hom(W_a(k), W_n(k̄)) ≅ W_a(k̄)`, `N` has
+`W(k̄)`-length `length_{W(k)} M`, and `F(f) = σ ∘ f ∘ (φ⁰)^{−1}` is a bijective `σ`-semilinear
+endomorphism of `N`. By Lang's theorem (§R07.2.7 (iii)), `N ≅ W(k̄) ⊗_{ℤ_p} N^{F=1}`, so the
+`ℤ_p`-length of `N^{F=1}` is `length_{W(k)} M`. Through `W_n(k̄) ⊂ S/pⁿS`, `N^{F=1}` is a subgroup
+of `U_S(M)`, which has the same length (§R07.3.10); so they are equal. `I_K` fixes `K^ur`, hence
+`k̄`, `W(k̄)` and every element of `N^{F=1}`.
+
+*Needs:* §R07.3.4; §R07.3.6; §R07.3.7; §R07.3.10; §R07.2.7; Mathlib `WittVector`; Tau Ceti
+`TauCeti.FilteredFrobeniusModule.concentrated`.
+
+**Checks.**
+
+- `M = W(k)/pⁿ` with `φ⁰ = σ`: `U_S(M) = W_n(k̄)^{σ=1} = W_n(F_p) = ℤ/pⁿ` with trivial action,
+  as in the Checks of §§R07.3.7 and R07.3.10.
+- `k = F_p`, `M = F_p e` with `φ⁰(e) = ae`, `a ∈ F_p^×`: the solutions are `f(e) = x` with
+  `x^p = ax`, an `F_p`-line in `k̄`, on which arithmetic Frobenius acts by `x ↦ x^p = ax`. This is
+  an unramified character, nontrivial when `a ≠ 1`: the action of `G_K` itself need not be trivial.
+- Weight zero is needed: for `k` algebraically closed and `p` odd, the weight-one simple object
+  `M(1; 1)` has `U_S(M(1; 1)) = ω` (§R07.3.9), and `ω` restricts to `θ_{p−1}` on tame inertia,
+  which is surjective onto `F_p^×` (§R07.1.26).
+
+### R07.3.21 Rank-one objects of a single weight: inertia acts by `χ_p^i` modulo `pⁿ`
+
+Prove `flRankOneInertiaCharacter`. Let `n ≥ 1`, `0 ≤ i ≤ p − 2` and `M ∈ MF_tor^{[i,i]}` free of
+rank one over `W_n(k)`: `M = W_n(k)e` with `Fil^iM = M`, `Fil^{i+1}M = 0` and `φ^i(e) = λe`, where
+`λ ∈ W_n(k)^×` because `φ^i(M) + pM = M`. Then `U_S(M)` is free of rank one over `ℤ/pⁿ`, and `G_K`
+acts on it by `χ_p^iη` modulo `pⁿ`, where `χ_p` is the `p`-adic cyclotomic character and
+`η : G_K → ℤ_p^×` is a character trivial on `I_K`. In particular `I_K` acts by `χ_p^i` modulo `pⁿ`.
+
+The setting is the Fontaine–Laffaille setting of §R07.3.4, with `k` any perfect field. Hodge–Tate
+weights follow *Conventions* (`HT(χ_p) = +1`).
+
+*Proof sketch.* Lift `λ` to `λ̃ ∈ W(k)^×` and let `D = K₀ẽ` with `Φ(ẽ) = p^iλ̃ẽ`, `Fil^iD = D`
+and `Fil^{i+1}D = 0`. The lattice `M̃ = W(k)ẽ` has `p^{−i}Φ(M̃) = M̃`, so it is strongly divisible
+and `D` is weakly admissible (§R07.3.13), and `M̃/pⁿM̃ = M`. So `V = U_{S_K}(D)` is crystalline
+(§R07.3.16), `T = U_S(M̃)` is a `G_K`-stable lattice in it, free of rank one (§R07.3.14), and
+`T/pⁿT = U_S(M)` (§R07.3.17). By §R07.3.16 the translated realization does not depend on the
+translation: with translation `0` it is `U_{S_K}(D)`, and with translation `i` it is
+`U_{S_K}(D⟨i⟩)(i)`, where `D⟨i⟩ = K₀ẽ` has `Φ = λ̃σ` and its jump in degree `0`. So `V ≅ V₀(i)`
+with `V₀ = U_{S_K}(D⟨i⟩)`. The lattice `T₀ = U_S(W(k)ẽ)` of `V₀` is the limit of the `U_S` of the
+reductions `W(k)ẽ/p^m`, which lie in `MF_tor^{[0,0]}`, so `I_K` acts trivially on `T₀` and on
+`V₀` (§R07.3.20). As `V` is one-dimensional, `G_K` acts on `V`, on `T` and on `T/pⁿT` by one
+character, `χ_p^i` times the unramified character of `V₀`.
+
+*Needs:* §R07.3.13; §R07.3.14; §R07.3.16; §R07.3.17; §R07.3.20; Tau Ceti
+`TauCeti.FilteredFrobeniusModule.concentrated`.
+
+**Checks.**
+
+- `i = 0` is the rank-one case of §R07.3.20.
+- `n = 1` and `k` algebraically closed: `M` is the simple object `M(1; i)` and `χ_p^i` modulo `p`
+  is `ω^i` on inertia, as in §R07.3.9.
+- `p = 2`: the range `0 ≤ i ≤ p − 2` allows only `i = 0`.
+- The unramified factor `η` occurs: for `k = F_p`, `i = 0`, `n = 1` and `λ = a ≠ 1` it is the
+  nontrivial character of the second Check of §R07.3.20.
+
+### R07.3.22 Mod-`p` extensions with a subobject of lower weight split
+
+Prove `flOrientedModPSplitting`. Let `0 ≤ j < i ≤ r ≤ p − 2`, let `U` be a finite `G_K`-module
+with `pU = 0` that is isomorphic to `U_S(M)` for some `M ∈ MF_tor^{[0,r]}`, and let
+`0 → U′ → U → U″ → 0` be an exact sequence of `G_K`-modules with `U′` and `U″` of dimension one
+over `F_p`, inertia acting on `U′` by `ω^j` and on `U″` by `ω^i` (`ω` the mod-`p` cyclotomic
+character). Then the sequence splits. In particular every exact sequence
+`0 → F_p(j) → U → F_p(i) → 0` with such a `U` splits, where `F_p(a)` is `F_p` with `G_K` acting by
+`ω^a`. On the module side: `pM = 0`, `U′ = U_S(M/N)` for a unique subobject `N ⊆ M`, and
+`M = N ⊕ φ^j(M)` in `MF_tor`.
+
+The setting is the Fontaine–Laffaille setting of §R07.3.4, with `k` any perfect field.
+
+*Proof sketch.* `M` has the invariant factors of `U` (§R07.3.10), so `pM = 0` and `dim_k M = 2`.
+By §R07.3.12, `U′ = U_S(M/N)` for a unique subobject `N ⊆ M`, and `U″ ≅ U_S(N)` by exactness
+(§R07.3.10); `N` and `M/N` are lines, each with a single filtration jump, `a` and `b`, in `[0, r]`
+(§R07.3.5). By §R07.3.21 with `n = 1`, inertia acts on `U_S(N)` by `ω^a` and on `U_S(M/N)` by
+`ω^b`; as `ω` restricts to `θ_{p−1}` on tame inertia, of order `p − 1` (§R07.1.26), and all
+exponents lie in `[0, p − 2]`, `a = i` and `b = j`. Strictness (§R07.3.5) gives
+`Fil^{j+1}M ⊆ N` (the image of `Fil^{j+1}M` in `M/N` is `0`) and `N = Fil^iN ⊆ Fil^iM`; as
+`j + 1 ≤ i`, `Fil^aM = N` for `j < a ≤ i`, `Fil^aM = M` for `a ≤ j` and `Fil^aM = 0` for `a > i`.
+Since `pM = 0` and `φ^a = pφ^{a+1}` on `Fil^{a+1}M`, the maps `φ^a` vanish for `a < j` and for
+`j < a < i`, and `φ^j` vanishes on `N`. So `M = φ^j(M) + φ^i(N)` with `φ^i(N) ⊆ N`, and both
+summands are lines: `L = φ^j(M)` is a complement of `N`. With `Fil^aL = L ∩ Fil^aM`, `L` is a
+subobject in `MF_tor^{[j,j]}`, `φ^j(L) = φ^j(M) = L`, and `Fil^aM = Fil^aL ⊕ Fil^aN` for every `a`,
+so `M = N ⊕ L` in `MF_tor`. Applying `U_S` to the projection `M → N` along `L` splits the sequence.
+
+*Needs:* §R07.3.4; §R07.3.5; §R07.3.10; §R07.3.12; §R07.3.21; §R07.1.26; Tau Ceti
+`TauCeti.FilteredFrobeniusModule.prod`.
+
+**Checks.**
+
+- `p = 2`: no pair `j < i` lies in `[0, p − 2] = [0, 0]`. For `p = 3` only `(j, i) = (0, 1)`
+  occurs.
+- The orientation is needed: over `ℚ_p` with `p` odd, the extension of `ℤ/p` by `μ_p` attached
+  to the unit `1 + p` is finite flat (§R07.5.6, Checks), so its Galois module, a nonsplit extension
+  of `F_p` by `F_p(1)` (`1 + p` is not a `p`-th power in `ℚ_p`), is `U_S` of an object of
+  `MF_tor^{[0,1]}` (§R07.3.18), with `[0, 1] ⊆ [0, p − 2]`: subobject of weight `1`, quotient of
+  weight `0`.
+- `j < i` cannot be weakened to `j ≤ i`: for `k = F_p`, the object `F_p²` with `Fil⁰ = F_p²`,
+  `Fil¹ = 0`, `φ⁰(e₁) = e₁` and `φ⁰(e₂) = e₁ + e₂` lies in `MF_tor^{[0,0]}`. By §R07.3.20 its
+  realization is the set of `(x, y) = (f(e₁), f(e₂)) ∈ k̄²` with `x^p = x` and `y^p = x + y`, on
+  which arithmetic Frobenius acts by `(x, y) ↦ (x, x + y)`: a nonsplit unramified extension of
+  `F_p` by `F_p`.
+
 ### Examples
 
 - For `0 ≤ j ≤ p − 1`, the unit object of weight `j` (`W(k)/p` with its jump in degree `j` and `φ^j = σ`) gives the
@@ -5080,7 +5202,7 @@ rational crystalline predicates); §R07.3.3a (general filtered Frobenius carrier
 PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 (`B_st`, `D_st`); TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2
 (filtered `(φ, N)`-modules, weak admissibility and the semistable equivalence); CrystallineCohomology
 §CR.4.7 (slope decomposition on the isocrystal carrier); Mathlib
-`WittVector`, `PreTilt`, `WittVector.fontaineTheta`, `Module.length`.
+`WittVector`, `PreTilt`, `WittVector.fontaineTheta`, `Module.length`. §R07.3.22 also uses §R07.1.26.
 
 ## Layer R07.4: Breuil–Kisin modules
 
@@ -5726,7 +5848,7 @@ sequences `(a_rE_r)_r` with `a_{r+1}E_{r+1} ≡ p a_r E_r mod E_r²`. The same l
 quotients `E_r𝔖/E_rφ(E_{r−1})𝔖`. In that description
 `(a_1E_1, a_2E_2, …) ↦ (0, φ(a_1)E_2, φ(a_2)E_3, …)` defines `Eφ_{𝔖{1}} : 𝔖{1} → 𝔖{1}`.
 Linearising and inverting `E` gives the Frobenius
-`φ_{𝔖{1}} : (𝔖 ⊗_{φ,𝔖} 𝔖{1})[1/E] ≅ 𝔖{1}[1/E]`; in a basis it is `x ↦ c_E Eφ(x)` for a unit
+`φ_{𝔖{1}} : (𝔖 ⊗_{φ,𝔖} 𝔖{1})[1/E] ≅ 𝔖{1}[1/E]`; in a basis it is `x ↦ c_E E^{−1}φ(x)` for a unit
 `c_E ∈ 𝔖^×` depending on `E`. Thus `𝔖{1}` is a rank-one Breuil–Kisin module. It is
 `⊗`-invertible: `𝔖{−1}` is its `𝔖`-dual with the inverse Frobenius, and
 `M{n} = M ⊗ 𝔖{1}^{⊗n}` for every `n ∈ ℤ`.
@@ -5739,10 +5861,13 @@ injective with cokernel supported at `s` (BMS, Proposition 4.3, proof). Functori
 on all terms. `M_tor` is killed by a power of `p`: for a nonzero Fitting ideal `I`, base change of
 Fitting ideals along `φ_M` gives `(𝔖/I)[1/E] = (𝔖/φ*I)[1/E]`. By the Iwasawa classification,
 `A = (𝔖/I)[1/p]` is a finite product of `K₀[u]/(f_i^{n_i})` with `f_i` distinguished, so its set `Z`
-of `C`-points is a finite subset of the open unit disc. The displayed equality says that `Z` and
-`Z′ = {x : x^p ∈ Z}` agree off the roots of `E`. If `x ∈ Z` has maximal absolute value and
-`|x| ≥ |π|`, a `p`-th root `y` of `x` lies in `Z′` off the roots of `E`, hence in `Z`, with `|y| > |x|`;
-so every point of `Z` has `|x| < |π|`, and then `x^{p^m} ∈ Z` for all `m`, forcing `x = 0`. Hence
+of `C`-points is a finite subset of the open unit disc. Since `φ(f)(u) = f^σ(u^p)`, with `σ` acting on
+the coefficients, the displayed equality says that `Z` and `Z′ = {x : x^p ∈ Z^σ}` agree off the roots
+of `E`, where `Z^σ`, the zero set of `I^σ = {f^σ : f ∈ I}`, is the image of `Z` under an automorphism
+of `C` extending `σ`, which preserves absolute values. If `x ∈ Z` has maximal absolute value and
+`|x| ≥ |π|`, a `p`-th root `y` of a point of `Z^σ` of absolute value `|x|` lies in `Z′` off the roots
+of `E`, hence in `Z`, with `|y| > |x|`; so every point of `Z` has `|x| < |π|`, and then `Z` contains a
+point of absolute value `|x|^{p^m}` for every `m`, forcing `x = 0`. Hence
 `Z ⊆ {0}` and `A ≅ K₀[u]/(u^d)`. The case `Z = {0}` is excluded by length: the displayed equality
 gives `K₀[u]/(u^d) ≅ K₀[u]/(u^{pd})`, so `d = pd` and `d = 0`. Thus `A = 0` and a power of `p` lies in
 `I`. For the twist: the divided transitions and the rank-one limit are BMS Example 4.2; the
@@ -7099,6 +7224,143 @@ in (1.2.7), since `D_cris` and `V_cris` commute with `⊗_A N` (1.3.5). (Kisin 2
 - `A = E` a finite extension of `ℚ_p: E`-linear crystalline representations
   correspond to weakly admissible modules free over `E ⊗_{ℚ_p} K₀` with `E`-projective graded pieces.
 
+### R07.4.41 The Frobenius of the Breuil–Kisin twist in a basis
+
+Prove `bkTwistFrobeniusBasis`. The Frobenius of the Breuil–Kisin twist `𝔖{1}` of §R07.4.15 has a
+simple pole along `E`. Precisely, the linearisation of the integral map `Eφ_{𝔖{1}}` of §R07.4.15 is
+an isomorphism `𝔖 ⊗_{φ,𝔖} 𝔖{1} ≅ 𝔖{1}`, so the linearised Frobenius is an isomorphism
+`𝔖 ⊗_{φ,𝔖} 𝔖{1} ≅ E^{−1}𝔖{1}` inside `𝔖{1}[1/E]`. For every basis `e` of `𝔖{1}` there is a unique
+`c_E ∈ 𝔖^×` with `Eφ_{𝔖{1}}(e) = c_Ee`, and then `φ_{𝔖{1}}(xe) = c_EE^{−1}φ(x)e` for `x ∈ 𝔖`;
+replacing `e` by `be` with `b ∈ 𝔖^×` replaces `c_E` by `φ(b)b^{−1}c_E`. For `n ∈ ℤ`, `𝔖{n}` has the
+basis `e^{⊗n}` (for `n < 0` the dual basis of `e^{⊗(−n)}`, with the inverse transpose Frobenius),
+and `φ(e^{⊗n}) = c_E^nE^{−n}e^{⊗n}`. In particular `𝔖{−1}` is a Kisin module of `E`-height `≤ 1`
+and not `≤ 0` (§R07.4.2).
+
+The setting is the Kummer frame of §R07.4.1. The pair `(𝔖, E𝔖)` is the Breuil–Kisin prism, Tau
+Ceti's `TauCeti.Prism.breuilKisin`, which is transversal (`TauCeti.Prism.isTransversal_breuilKisin`),
+and `E_r𝔖 = E·φ(E)⋯φ^{r−1}(E)𝔖` is its ideal `I_r` (`TauCeti.Prismatic.BKTwist.Ir`).
+PrismaticCohomologyPartII §3.8 owns the Breuil–Kisin twist of a general transversal prism and its
+Frobenius; this target identifies `𝔖{1}` with that twist for `(𝔖, E𝔖)` and reads off the Frobenius
+in a basis.
+
+*Proof sketch.* Both modules are `lim_r E_r𝔖/E_r²𝔖` along the canonical inclusions divided by `p`
+(§R07.4.15; PrismaticCohomologyPartII §3.8). Both Frobenii are the same: that of
+PrismaticCohomologyPartII §3.8 is induced by `φ*I_r = I^{−1}I_{r+1}` and sends the class of `aE_r`
+at level `r` to the class of `φ(a)φ(E_r) = E^{−1}φ(a)E_{r+1}` at level `r + 1`, while `Eφ_{𝔖{1}}`
+sends it to the class of `φ(a)E_{r+1}` (§R07.4.15, second description of the limit). By
+PrismaticCohomologyPartII §3.8 the linearisation induces isomorphisms
+`φ*𝔖{1}/φ*I_r ≅ E^{−1}𝔖{1}/φ*I_r` for all `r ≥ 1`; at `r = 1`, in the basis `e`, this says that
+`c_E` is a unit modulo `φ(E)`. As `φ(E) ≡ u^{pe}` modulo `p` lies in the maximal ideal `(p, u)` of
+the local ring `𝔖`, `c_E ∈ 𝔖^×`, and the linearisation, a map of free rank-one modules sending a
+basis to a unit multiple of a basis, is an isomorphism. `c_E` is unique because `𝔖` is a domain,
+and `Eφ_{𝔖{1}}(be) = φ(b)c_Ee = φ(b)b^{−1}c_E·be`. The formula for `𝔖{n}` follows from the tensor
+and dual structures of §R07.4.15, and the cokernel of the linearised Frobenius of `𝔖{−1}`,
+`φ(e^∨) = c_E^{−1}Ee^∨`, is `𝔖/E`.
+
+*Needs:* §R07.4.15; §R07.4.2; PrismaticCohomologyPartII §3.8; Tau Ceti
+`TauCeti.Prism.breuilKisin`; Tau Ceti `TauCeti.Prism.isTransversal_breuilKisin`; Tau Ceti
+`TauCeti.Prismatic.BKTwist.Ir`.
+
+**Checks.**
+
+- `K = ℚ_p`, `π = p`, `E = u − p`: `φ_{𝔖{1}}(e) = c_E(u − p)^{−1}e`, and `𝔖{1} ⊗ 𝔖{−1} = 𝔖`
+  has Frobenius `c_E(u − p)^{−1}·c_E^{−1}(u − p) = 1` on `e ⊗ e^∨`, the unit object.
+- Base change along `ι₁` (§R07.4.16, Checks): `𝔖{1} ⊗_{𝔖,ι₁} A_inf = μ^{−1}(ℤ_p(1) ⊗ A_inf)`,
+  and for a generator `γ` of `ℤ_p(1)` Frobenius sends `μ^{−1} ⊗ γ` to
+  `φ(μ)^{−1} ⊗ γ = ξ̃^{−1}(μ^{−1} ⊗ γ)`, where `μ = [ε] − 1` for `ε = (1, ζ_p, ζ_{p²}, …)` and
+  `ξ̃ = φ(μ)/μ = 1 + [ε] + ⋯ + [ε]^{p−1}`. This lies in
+  `ker θ̃`, as `θ̃(ξ̃) = 1 + ζ_p + ⋯ + ζ_p^{p−1} = 0`, and `ι₁(E)` generates `ker θ̃` (§R07.4.16): the
+  pole lies along the image of `E`. A Frobenius `x ↦ c_EEφ(x)` would instead give a zero there.
+- `n = 0`: `𝔖{0} = (𝔖, φ)` with `c_E⁰ = 1`, the unit object of §R07.4.2.
+
+### R07.4.42 Equal invariants under `G_K` and `G_{K∞}` without cyclotomic constituents
+
+Prove `kummerRestrictionInvariants`. Let `K/ℚ_p` be finite and unramified, in the Kummer frame of
+§R07.4.1 with `π = −p` (so `E(u) = u + p`, `π_0 = −p`, `π_{n+1}^p = π_n` and
+`K_∞ = ⋃_n K(π_n)`). Let `𝔽` be a finite field of characteristic `p`, `ω` the mod-`p`
+cyclotomic character, with values in `F_p^× ⊆ 𝔽^×`, and `W` a finite-dimensional `𝔽`-vector space
+with a continuous `𝔽`-linear action of `G_K`. Assume that there is an unramified extension `K′/K`
+of degree prime to `p` such that `W` has a `G_{K′}`-stable complete flag of `𝔽`-subspaces none of
+whose one-dimensional graded pieces is `𝔽` with `G_{K′}` acting by `ω`; equivalently, `W|_{G_{K′}}`
+is upper triangular and `H⁰(G_{K′}, (W|_{G_{K′}})^{ss} ⊗ ω^{−1}) = 0`. Then
+`H⁰(G_K, W) = H⁰(G_{K∞}, W)`: the inclusion `W^{G_K} ⊆ W^{G_{K∞}}` is an equality. Consequently,
+for finite-dimensional continuous representations `W₁, W₂` such that `Hom_𝔽(W₁, W₂)`, with
+`(gf)(w) = g·f(g^{−1}w)`, satisfies the hypothesis, restriction
+`Hom_{G_K}(W₁, W₂) → Hom_{G_{K∞}}(W₁, W₂)` is bijective.
+
+For odd `p` the statement is Le–Le Hung–Levin–Morra 2023, Lemma 7.2.10(1), p. 107; it rests on
+that source and is not derived here. For `p = 2` it is derived below.
+
+*Proof sketch* (`p = 2`). Here `ω = 1`, so every graded piece of the flag over `K′` is a
+nontrivial character `ψ : G_{K′} → 𝔽^×`, of odd order. Its kernel field has odd degree `> 1` over
+`K′`, while every finite subextension of `K′_∞ = ⋃_n K′(π_n)` has `2`-power degree over `K′`, since
+`X^{2ⁿ} + 2` is Eisenstein over the unramified `K′`; so `ψ` is nontrivial on `G_{K′_∞}`. Induction
+along the flag gives `W^{G_{K′_∞}} = 0`, and `W^{G_K} ⊆ W^{G_{K∞}} ⊆ W^{G_{K′_∞}}`.
+
+*Needs:* §R07.4.1.
+
+**Checks.**
+
+- `p > 2` and `W = 𝔽` with trivial action: `ω|_{G_K}` is nontrivial (on tame inertia it is
+  `θ_{p−1}`, surjective onto `F_p^×`, §R07.1.26), so the hypothesis holds with `K′ = K`, and both
+  sides are `𝔽`.
+- The hypothesis on `ω` is needed: for `p > 2` let `W = 𝔽 ⊗_{F_p} X`, with `X` the extension of
+  `F_p` by `F_p(1) = μ_p` whose Kummer class is that of `−p` in `K^×/K^{×p}`
+  (TauCetiRoadmap.ProfiniteCohomology Layer 9). The class is nonzero, `−p` having valuation `1`, and
+  `ω ≠ 1`, so `W^{G_K} = 0`; the class vanishes on `G_{K∞}` because `π_1 ∈ K_∞` is a `p`-th root of
+  `−p`, so `W^{G_{K∞}} ≠ 0`.
+- Restriction is injective for every `W`; only its surjectivity uses the hypothesis.
+
+### R07.4.43 Finite flat torsion representations are quotients of crystalline lattices
+
+Prove `finiteFlatQuotientOfCrystallineLattice`. Let `K` be as in §R07.4.1, `n ≥ 1`, and `𝒢` a
+finite flat commutative group scheme over `𝒪_K` killed by `pⁿ`. Let
+`M = Hom(𝒢(K̄), ℚ_p/ℤ_p)` be the Pontryagin dual of its Galois module, with `(gf)(x) = f(g^{−1}x)`.
+
+- (i) There are a `p`-divisible group `H` over `𝒪_K` and a closed immersion of group schemes
+  `𝒢 ↪ H[pⁿ]`; one may take `H = 𝒜[p^∞]` for a projective abelian scheme `𝒜` over `𝒪_K` containing
+  `𝒢` as a closed subgroup.
+- (ii) For every such `H`, `L = Hom_{ℤ_p}(T_pH, ℤ_p)`, with the contragredient action, is a
+  `G_K`-stable lattice in `V_p(H)^∨`, which is crystalline with Hodge–Tate weights in `{−1, 0}`, and
+  restriction along `𝒢(K̄) ⊆ H[pⁿ](K̄) = T_pH/pⁿT_pH` gives a `G_K`-equivariant surjection
+  `L ↠ L/pⁿL = Hom(H[pⁿ](K̄), ℚ_p/ℤ_p) ↠ M`.
+- (iii) Composing with a `G_K`-equivariant surjection `M ↠ M″`, for instance the change of
+  coefficients `M ↠ M ⊗_A A′` when a finite ring `A` acts on `M` commuting with `G_K` and `A′` is a
+  quotient of `A`, gives `L ↠ M″`. More generally, let `L′` be any finite free `ℤ_p`-module with
+  continuous `G_K`-action, let `L′ ↠ M′` be a `G_K`-equivariant surjection, and let `m ≥ 0`. The
+  induced maps `L ⊗_{ℤ_p} L′ ↠ M ⊗_{ℤ_p} M′` and `Sym^m_{ℤ_p} L ↠ Sym^m_{ℤ_p} M` are
+  `G_K`-equivariant surjections. Their sources are `G_K`-stable lattices in
+  `V_p(H)^∨ ⊗_{ℚ_p} (L′ ⊗_{ℤ_p} ℚ_p)` and `Sym^m_{ℚ_p}(V_p(H)^∨)`, respectively. Taking `M′ = L′`
+  and the identity map gives compatibility with tensoring by any fixed Galois-stable lattice. These
+  maps commute with further coefficient quotients.
+
+In the convention `HT(χ_cyc) = −1` the weights in (ii) are `{0, 1}`. The quotient in (ii) is the
+dual `M`, not `𝒢(K̄)` itself.
+
+*Proof sketch.* (i) By §R07.1.40 over the local scheme `Spec 𝒪_K`, where an open set containing
+the closed point is everything, `𝒢` is a closed subgroup of a projective abelian scheme `𝒜`; being
+killed by `pⁿ` it lies in `𝒜[pⁿ]`, the `n`-th level of `H = 𝒜[p^∞]` (AbelianSchemesAndArithmeticModuli
+§A4.5 `BarsottiTate.ofAbelian`). (ii) `H[pⁿ](K̄) = T_pH/pⁿT_pH` (§§R07.1.5, R07.1.8) and `T_pH` is
+free, so `L/pⁿL = Hom(T_pH, ℤ/pⁿ) = Hom(H[pⁿ](K̄), ℚ_p/ℤ_p)`; restriction to the subgroup
+`𝒢(K̄)` is onto because `ℚ_p/ℤ_p` is an injective abelian group. `V_p(H)^∨ = L ⊗ ℚ_p` is
+crystalline by §R07.4.19, whose comparison is stated for `V_p(H)^∨`, and its Hodge–Tate weights are
+the negatives of those of `V_p(H)`, which lie in `{0, 1}` (*Conventions*). (iii) Tensor products and
+symmetric powers preserve surjections, and `L ⊗ L′` and `Sym^m L` are free `ℤ_p`-modules.
+(Newton–Thorne 2021, Lemma 2.2, p. 7 of arXiv:2009.07180v2, uses this argument with Raynaud's
+embedding.)
+
+*Needs:* §R07.1.40; §R07.1.5; §R07.1.8; §R07.4.19; AbelianSchemesAndArithmeticModuli §A4.5
+`BarsottiTate.ofAbelian`.
+
+**Checks.**
+
+- `𝒢 = μ_{pⁿ} × ℤ/pⁿ` and `H = μ_{p^∞} × ℚ_p/ℤ_p`: `L = ℤ_p(−1) ⊕ ℤ_p`, of weights `{−1, 0}`, and
+  `M = ℤ/pⁿ(−1) ⊕ ℤ/pⁿ = L/pⁿL`, whereas `𝒢(K̄) = ℤ/pⁿ(1) ⊕ ℤ/pⁿ` is a quotient of
+  `T_pH = ℤ_p(1) ⊕ ℤ_p`, of weights `{0, 1}`.
+- `𝒢 = 0`: `M = 0`, and `H = 0`, `L = 0` qualify.
+- `𝒢 = μ_p` over `ℤ_p`: `H = μ_{p^∞}` already serves, with `L = ℤ_p(−1) ↠ ℤ/p(−1) = M`; the
+  elliptic embedding in the Checks of §R07.1.40 gives another `H`.
+
 ### Examples
 
 - The unit Kisin module `(𝔖, φ)` has `E`-height `0` and corresponds to the trivial representation
@@ -7121,7 +7383,8 @@ scalar algebra); DerivedDeRhamCohomology §§PD.1–PD.7 and 0.20 (PD envelopes 
 morphisms); DerivedModuleAlgebra §0.4 (cotangent complexes); Tau Ceti
 `TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension`; Mathlib
 `PowerSeries`, `Polynomial.IsEisensteinAt`, `AdicCompletion`, `WittVector`, `PreTilt`,
-`WittVector.fontaineTheta`.
+`WittVector.fontaineTheta`. §R07.4.43 also uses §§R07.1.5, R07.1.8, R07.1.40 and
+AbelianSchemesAndArithmeticModuli §A4.5. §R07.4.41 also uses PrismaticCohomologyPartII §3.8.
 
 ## Layer R07.5: Local residual types
 
@@ -7915,6 +8178,104 @@ TauCetiRoadmap.SmoothRepresentationsOfLocalGroups Layer SR.2 (compact induction)
   irreducible.
 
 
+### R07.5.16 Pro-`p` Iwahori invariants of the subrepresentations of `I(σ)`
+
+Prove `compactInduction_iwahoriInvariants_finiteCodim`. Let `F/ℚ_p` be finite, with `O_F`, `ϖ`,
+`k_F`, `G`, `K`, `Z`, the Serre weights `σ` and `I(σ) = c-Ind_{KZ}^G σ` as in §R07.5.15, over
+`F̄_p`, and let `I₁ = TauCeti.iwahoriOne (Fin 2) O_F ⊂ K`, the subgroup of matrices whose reduction
+modulo `ϖ` is upper triangular unipotent. For every Serre weight `σ` and every nonzero `G`-stable
+subspace `π′ ⊆ I(σ)`, the subspace `(π′)^{I₁}` of `I(σ)^{I₁}` has finite codimension.
+
+The statement is Barthel–Livné 1994, Proposition 18; it rests on that source and is not derived
+here. As `I(σ)^{I₁}` is infinite-dimensional (Checks), the finiteness is not automatic.
+
+*Needs:* §R07.5.15; Tau Ceti `TauCeti.iwahoriOne`.
+
+**Checks.**
+
+- `π′ = I(σ)`: codimension `0`.
+- `π′ ≠ 0` is needed, since `I(σ)^{I₁}` is infinite-dimensional: the `I₁`-invariant functions
+  supported on `KZ` are the `g ↦ σ(g)v` with `v ∈ σ^{I₁}`, and `σ^{I₁} ≠ 0` because `I₁` acts on `σ`
+  through the unipotent upper triangular subgroup of `GL₂(k_F)`, a `p`-group. For such an `f ≠ 0`
+  the `Tᵐf`, `m ≥ 0`, are `I₁`-invariant and linearly independent, `I(σ)` being free over `F̄_p[T]`
+  (§R07.5.15).
+- `π′ = T·I(σ)` is a nonzero subrepresentation, `T` being injective on the free `F̄_p[T]`-module
+  `I(σ)`, so its `I₁`-invariants have finite codimension in `I(σ)^{I₁}`.
+
+### R07.5.17 Principal series and Steinberg twists as Hecke quotients of compact inductions
+
+Prove `principalSeries_steinberg_heckePresentation`. Let `F/ℚ_p` be finite, with the notation of
+§R07.5.15, `q = #k_F` and coefficients `F̄_p`, and let `B ⊂ G` be the upper triangular Borel
+subgroup. For smooth characters `χ₁, χ₂ : F^× → F̄_p^×`, `χ₁ ⊗ χ₂` is the character
+`(a b; 0 d) ↦ χ₁(a)χ₂(d)` of `B`, and `Ind_B^G(χ₁ ⊗ χ₂)` is its unnormalised smooth induction,
+using Tau Ceti's `TauCeti.SmoothRep.indFunctor` with right translation, as in
+SmoothRepresentationsOfLocalGroups §SR.2.1. Use the `GL₂(F)` specialization with `J = ∅` of
+`TauCeti.TitsSystem.generalizedSteinberg` for `St`. Under the identification `f ↦ (gB ↦ f(g⁻¹))`,
+`TauCeti.TitsSystem.steinbergRelations_compl_singleton` identifies its relation subspace with the
+constants, so `St = Ind_B^G(1 ⊗ 1)/F̄_p`. For a smooth character `χ : F^× → F̄_p^×`, `χ∘det` is
+the corresponding character of `G`. Then:
+
+- (i) for `χ₁ ≠ χ₂` there are a Serre weight `σ`, `λ ∈ F̄_p^×` and a smooth character `χ′` with
+  `Ind_B^G(χ₁ ⊗ χ₂) ≅ (I(σ)/(T − λ)I(σ)) ⊗ (χ′∘det)`;
+- (ii) for every `χ` there are a Serre weight `σ` of dimension `q`, `λ ∈ F̄_p^×` and a smooth
+  character `χ′` such that `(I(σ)/(T − λ)I(σ)) ⊗ (χ′∘det)` has a one-dimensional `G`-stable
+  subspace with quotient isomorphic to `St ⊗ (χ∘det)`.
+
+Consequently each of these representations is the quotient of `I(σ) ⊗ (χ′∘det)` by a finitely
+generated `G`-subrepresentation: the image of `T − λ` in case (i), and that image together with
+the line spanned by one further vector in case (ii). The image of `T − λ` is generated by the image
+of the finite-dimensional space of functions supported on `KZ`, which generates `I(σ)`. This
+generation statement is the specialization of Tau Ceti's
+`Representation.compactInduction_eq_sum_translate_compactInductionOfSmooth`.
+
+The statement is Barthel–Livné 1994, Theorem 30; it rests on that source and is not derived here.
+
+*Needs:* §R07.5.15; SmoothRepresentationsOfLocalGroups §SR.2.1; Tau Ceti
+`TauCeti.SmoothRep.indFunctor`; Tau Ceti `TauCeti.TitsSystem.generalizedSteinberg`; Tau Ceti
+`TauCeti.TitsSystem.steinbergRelations_compl_singleton`; Tau Ceti
+`Representation.compactInduction_eq_sum_translate_compactInductionOfSmooth`.
+
+**Checks.**
+
+- For `F = ℚ_p` these are the principal series and Steinberg twists of PadicLocalLanglandsForGL2Qp
+  §2.6, and (i)–(ii) are the identifications of its §2.7 through `Π(r, λ, χ)`; there the weight of
+  dimension `q = p` is `Sym^{p−1}`, whose exceptional sequence
+  `0 → η∘det → Π(p − 1, λ, χ) → St ⊗ (η∘det) → 0` has the character as subrepresentation.
+- The weight of dimension `q` is what (ii) needs: for `σ` trivial and `λ = 1`, `I(σ)/(T − 1)` has
+  the Steinberg representation as subrepresentation and the trivial character as quotient
+  (§R07.5.15, Checks), the opposite orientation.
+- The trivial weight does not reach `St` through `Ind_B^G(1 ⊗ 1)` either:
+  `Hom_G(I(1), Ind_B^G(1 ⊗ 1)) = Ind_B^G(1 ⊗ 1)^{KZ}` (§R07.5.15, Checks) is the line of constant
+  functions, since `G = BK` and `Z` acts trivially.
+
+### R07.5.18 Barthel–Livné: the irreducible representations that are not supersingular
+
+Prove `nonSupersingular_classification`. Let `F/ℚ_p` be finite, with the notation of §§R07.5.15 and
+R07.5.17. An irreducible smooth `F̄_p`-representation `π` of `G` has a central character if `Z` acts
+on it by scalars, and it is supersingular if it is a quotient of `I(σ)/T·I(σ)` for some Serre
+weight `σ`. Every irreducible smooth `F̄_p`-representation of `G` with a central character that is
+not supersingular is isomorphic to `χ∘det`, to `St ⊗ (χ∘det)` or to `Ind_B^G(χ₁ ⊗ χ₂)` with
+`χ₁ ≠ χ₂`, for smooth characters `χ, χ₁, χ₂ : F^× → F̄_p^×`.
+
+The statement is Barthel–Livné 1994, Theorems 33–34 and Corollary 36; it rests on that source and
+is not derived here. For `F = ℚ_p` the supersingular representations are the irreducible
+`I(σ)/T·I(σ)` of §R07.5.15; for `F ≠ ℚ_p` the quotients `I(σ)/T·I(σ)` are not irreducible and the
+supersingular representations are not classified (PadicLocalLanglandsForGL2Qp §2.9), and this
+target says nothing about them.
+
+*Needs:* §R07.5.15; §R07.5.17.
+
+**Checks.**
+
+- `F = ℚ_p`: the list agrees with PadicLocalLanglandsForGL2Qp §2.7, whose absolutely irreducible
+  representations are characters, Steinberg twists, irreducible principal series and the
+  supersingular `Π(r, 0, χ)`.
+- `Ind_B^G(χ ⊗ χ)` is not in the list: it contains the line of `χ∘det` (the functions
+  `g ↦ cχ(det g)`, since `(χ ⊗ χ)(b) = χ(det b)` on `B`) and is infinite-dimensional, `B\G` being the
+  infinite profinite space `ℙ¹(F)`, so it is not irreducible.
+- Every representation in the list has a central character: `Z` acts on `Ind_B^G(χ₁ ⊗ χ₂)` by
+  `χ₁χ₂`, on `St ⊗ (χ∘det)` by `χ²` and on `χ∘det` by `χ²`.
+
 ### Examples
 
 - For `E/ℚ_p` with good supersingular reduction and `p` odd, `E[p]|_{I} ≅ ω₂ ⊕ ω₂^p` (level-two
@@ -8524,6 +8885,94 @@ for good reduction at `p > 2`, by Fontaine's bound against the root discriminant
 - For `A = Spec ℚ`, every torsion representation is trivial,
   its local splitting field is `ℚ_p`, and both cyclotomic restrictions have trivial image.
 
+### R07.6.11 `(P_m)` for every `m > c` bounds the upper break by `c`
+
+Prove `upperBreak_le_of_approximateEmbeddings`. Let `K` and the notation be as in §§R07.6.2–R07.6.3,
+`L/K` finite Galois, and `c ≥ 1` a real number with `(p − 1)c ∈ ℤ`. If `(P_m)` holds for every
+real `m > c`, then `u_{L/K} ≤ c`.
+
+The setting is Fontaine's ramification notation of §R07.6.2. Write `e = e_{L/K}` and `G_j`
+(`j ≥ 0`) for Serre's lower ramification groups, `G_j = G_((j+1)/e)`, with Serre's lower index
+`i_G(g) = e·i_{L/K}(g)`. This is the integrality step of the proof sketch of §R07.6.4 (c), at a
+general `c`; §R07.6.3 (ii) alone gives only `u_{L/K} ≤ c + 1/e`.
+
+*Proof sketch.* By §R07.6.3 (ii), `u_{L/K} < m + 1/e` for every `m > c`, so `u_{L/K} ≤ c + 1/e`.
+If `L/K` is unramified, `u_{L/K} = 0` (§R07.6.2, Checks). If `e > 1` and `p ∤ e`, then `G_1 = 1`
+and `#G_0 = e` (RamificationOfCompleteDiscretelyValuedFields §3a.1), so `i_{L/K}(g) = 1/e` for
+`g ∈ G_0`, `g ≠ 1`, and `i_{L/K}(g) = 0` for `g ∉ G_0`; hence
+`u_{L/K} = φ_{L/K}(1/e) = #G_0·(1/e) = 1 ≤ c`. If `p | e`, let `N = e·i_{L/K}`, the largest
+`i_G(g)` with `g ≠ 1`, an integer. Since `G_j = {g : i_G(g) ≥ j + 1}`,
+`e·u_{L/K} = Σ_g min(N, i_G(g)) = Σ_{0≤j≤N−1} #G_j`. Every term is divisible by `p`: `#G_0 = e`,
+and for `1 ≤ j ≤ N − 1` the group `G_j` is a subgroup of the `p`-group `G_1`
+(RamificationOfCompleteDiscretelyValuedFields §3a.1) containing an element `g ≠ 1` with
+`i_G(g) = N`. So `e(p − 1)u_{L/K}` and `e(p − 1)c = e·(p − 1)c` are multiples of `p`, and the
+first exceeds the second by at most `p − 1`; hence `u_{L/K} ≤ c`.
+
+*Needs:* §R07.6.3; §R07.6.2; RamificationOfCompleteDiscretelyValuedFields §3a.1.
+
+**Checks.**
+
+- `ℚ₂(√2)/ℚ₂`: `σ(√2) − √2 = −2√2` has valuation `3` in `L`, so `i_G(σ) = 3`, `G_0 = G_1 = G_2`
+  has order `2`, `G_3 = 1`, and `2u = 2 + 2 + 2`, `u = 3`. With `c = 3` the conclusion is an
+  equality, and §R07.6.3 (i) gives `(P_m)` for every `m > 3`.
+- `ℚ₃(ζ₉)/ℚ₃`: `e = 6`, `N = 3` and the lower groups up to `G_2` have orders `6, 3, 3`, so
+  `6u = 12` and `u = 2`, as in the Checks of §R07.6.3 (`i_{L/K} = 1/2`, `u_{L/K} = 2`).
+- `L = K`: `u_{L/K} = 0 ≤ c`; a nontrivial tamely ramified `L/K` has `u_{L/K} = 1 ≤ c`, the case
+  `p ∤ e` of the proof.
+- For `c = 1 + r/(p − 1)` with an integer `r ≥ 0`, `(p − 1)c = p − 1 + r` is an integer; at
+  `p = 3`, `r = 1` this is `c = 3/2`.
+
+### R07.6.12 A direct factor `α_{pⁿ}` obstructs lifting to `W₂(k)`
+
+Prove `alphaFactor_not_liftable_W2`. Let `k` be a perfect field of characteristic `p`, `n ≥ 1`,
+and `α_{pⁿ} = W_1^n = ker(Fⁿ : 𝔾_a → 𝔾_a) = Spec k[x]/(x^{pⁿ})`, with `x` primitive (§R07.2.4).
+Let `G` be a finite group scheme over `k` with homomorphisms `ι : α_{pⁿ} → G` and
+`ρ : G → α_{pⁿ}` such that `ρ ∘ ι = id`. Then there is no finite flat group scheme `𝒢` over
+`W₂(k)` with an isomorphism of `k`-group schemes `𝒢 ⊗_{W₂(k)} k ≅ G`. In particular:
+
+- (a) `α_{pⁿ}` has no finite flat lift to `W₂(k)`;
+- (b) a finite commutative local `k`-group `L`, with multiplicative part `L_lr` and
+  `L/L_lr ≅ L_ll` (§R07.2.1), such that `L_ll` has `α_{pⁿ}` as a direct summand, has no finite flat
+  lift to `W₂(k)`; for `p = 2` this includes `L = α₂`.
+
+Commutativity of `G` and of the lift is not used.
+
+*Proof sketch.* Suppose `𝒢` exists, with Hopf algebra `A`, free of finite rank over `W₂(k)`, and
+`A/pA = C` the Hopf algebra of `G`. Then `x_G = ρ^*(x) ∈ C` is primitive with `x_G^{pⁿ} = 0`; let
+`x̃ ∈ A` lift it. Then `Δx̃ = x̃ ⊗ 1 + 1 ⊗ x̃ + pD` and `x̃^{pⁿ} = pa` for some `D ∈ A ⊗ A` and
+`a ∈ A`. As `p² = 0` and `n ≥ 1`, `(x̃ ⊗ 1 + 1 ⊗ x̃ + pD)^{pⁿ} = (x̃ ⊗ 1 + 1 ⊗ x̃)^{pⁿ}`; among the
+binomial coefficients `C(pⁿ, s)`, `0 < s < pⁿ`, only those with `s = jp^{n−1}`, `0 < j < p`, are
+not divisible by `p²`, and they are `p·c_j` with `c_j` prime to `p`, since
+`v_p C(pⁿ, s) = n − v_p(s)`. Indeed, `s C(pⁿ, s) = pⁿ C(pⁿ − 1, s − 1)`, and
+`C(pⁿ − 1, s − 1) ≡ (−1)^{s−1} mod p`: the coefficient congruence follows from
+`(1 + T)^{pⁿ−1} = Σ_{t=0}^{pⁿ−1} (−T)^t` in `F_p[T]`. Comparing with `Δ(x̃^{pⁿ}) = pΔ(a)` gives
+`p(Δa − a ⊗ 1 − 1 ⊗ a − Σ_j c_j x̃^{jp^{n−1}} ⊗ x̃^{(p−j)p^{n−1}}) = 0`. `A ⊗ A` is free over
+`W₂(k)`, whose `p`-torsion is `pW₂(k)` because `k` is perfect, so the bracket lies in `p(A ⊗ A)`.
+Reducing modulo `p` and applying the Hopf algebra map `ι^* : C → k[x]/(x^{pⁿ})`, which sends `x_G`
+to `x`, gives `Δ(b) − b ⊗ 1 − 1 ⊗ b = Σ_j c̄_j x^{jp^{n−1}} ⊗ x^{(p−j)p^{n−1}}` with `b = ι^*(ā)` a
+polynomial in `x` of degree `< pⁿ`. The left side is a combination of the basis vectors `x^s ⊗ x^t`
+with `s + t < pⁿ`, the right side a nonzero combination of basis vectors with `s + t = pⁿ` and
+`s, t < pⁿ`: a contradiction. For (b), `L = L_lr ⊕ L_ll` over the perfect field `k` (§R07.2.1, `L`
+being local), so a summand `α_{pⁿ}` of `L_ll` is a direct factor of `L`. (Schröer 2021, Proposition
+4.2, pp. 15–16, for local `L` over a perfect field.)
+
+*Needs:* §R07.2.4; §R07.2.1; Mathlib `TruncatedWittVector`.
+
+**Checks.**
+
+- `n = 1`: by Oort–Tate (§R07.1.34) over the `Λ`-algebra `W₂(k)`, a lift of `α_p` would be some
+  `G_{a,b}` with `ab = w_p` and `ā = b̄ = 0` (`α_p` and its dual both have the pair `(0, 0)`), so
+  `ab ∈ p²W₂(k) = 0`, whereas `w_p` is `p` times a unit and is nonzero in `W₂(k)`.
+- The base matters: over `k[ε]/(ε²)`, another square-zero thickening of `k`, the constant group
+  `α_{pⁿ} × Spec k[ε]/(ε²)` is a lift. There `p = 0`; the proof uses `p ≠ 0` and that the
+  `p`-torsion of the base is `p` times the base.
+- A direct factor, not a subquotient, is needed: for a supersingular elliptic curve `E` over
+  `k = F̄_p`, `E[p]` is local–local of order `p²` (§R07.2.1, Checks) and lifts to
+  `W₂(k)` as the `p`-torsion of a lift of a Weierstrass equation (§R07.6.1), but it has no factor
+  `α_p`: the complement would be a local–local group of order `p`, hence `α_p`, and `α_p × α_p` is
+  killed by Frobenius, whereas `ker(F_E)` has order `p`.
+- `μ_{pⁿ}` and `ℤ/pⁿ` lift to `W(k)`; neither has a factor `α_{pⁿ}`.
+
 ### Examples
 
 - For `E/ℚ` with good reduction at `p`, `E[p]` is the generic fibre of the finite flat group `ℰ[p]`
@@ -8600,6 +9049,21 @@ Mathlib `differentIdeal`, `IsKrasner.krasner`,
 - **CohomologyComparisons** uses the Fontaine–Laffaille lattice correspondence and full faithfulness
   (§§R07.3.15–R07.3.17), the all-weight Kisin functor and its lattice comparisons (R07.4), and
   Illusie's obstruction class (§R07.6.6).
+- **BreuilKisinModules** uses the simple pole along `E` of the Frobenius of `𝔖{1}` (§R07.4.41) for
+  the zero and pole orders of its §1.2.
+- **EnriquesSurfacesAndIntegralNonexistence** uses the non-lifting to `W₂(k)` of finite groups with
+  a direct factor `α_{pⁿ}` (§R07.6.12), at `L = α₂`, in its §8.2.
+- **LocalGaloisDeformationRingsPartII** uses the equality of `G_K`- and `G_{K∞}`-invariants
+  without cyclotomic constituents (§R07.4.42) in its §3.8.
+- **ModpRepresentationsOfGL2OverLocalFields** uses the finite codimension of pro-`p` Iwahori
+  invariants (§R07.5.16) in its §1.1, the Hecke presentations of principal series and Steinberg
+  twists (§R07.5.17) in its §§2.4–2.5, and the Barthel–Livné classification (§R07.5.18) in its
+  §§2.4–2.5.
+- **ModularityAndLanglandsExtensionsPartII** uses the quotients of crystalline lattices onto finite
+  flat torsion representations (§R07.4.43) in its §§9.2 and 12.2.
+- **SmallRamificationAndAbelianVarietyBaseCasesPartII** uses the weight-zero, rank-one and
+  splitting statements of Fontaine–Laffaille theory (§§R07.3.20–R07.3.22) in its §§2.3, 2.5 and 2.6,
+  and the bound of §R07.6.11 in its §1.7.
 
 ## Provenance: existing Lean work
 
@@ -8908,6 +9372,20 @@ laws) with `FormalGroup.IsComm`.
   over `B`), with its form for finite, locally finitely presented morphisms of schemes over a base
   in `AlgebraicGeometry/Morphisms/Flat/Fiber.lean`. This is the finite case of EGA IV₃ 11.3.10;
   §R07.1.11 applies it to the coordinate algebras of the affine carrier.
+- **Smooth representations of `GL₂(F)`, at the repository's pin `f98bd9c`.** `TauCeti.iwahoriOne`
+  (the subgroup of `GL_m(R)`, for a local ring `R`, of the matrices that are upper unitriangular
+  modulo the maximal ideal;
+  `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Basic`), at `m = Fin 2`
+  and `R = O_F` the pro-`p` Iwahori subgroup of §R07.5.16. `TauCeti.SmoothRep.indFunctor`
+  (unnormalised smooth induction, with `G` acting by right translation;
+  `TauCeti.RepresentationTheory.Smooth.Induction`), `TauCeti.TitsSystem.generalizedSteinberg` and
+  `TauCeti.TitsSystem.steinbergRelations_compl_singleton` (the generalized Steinberg quotient of the
+  locally constant functions on `G ⧸ P_J`, whose relations are the constant functions when exactly
+  one simple reflection is missing from `J`;
+  `TauCeti.RepresentationTheory.Smooth.GeneralizedSteinberg`), and
+  `Representation.compactInduction_eq_sum_translate_compactInductionOfSmooth` (a compactly induced
+  vector is a finite sum of translates of vectors supported on the open inducing subgroup;
+  `TauCeti.RepresentationTheory.Smooth.CompactInduction`), used in §R07.5.17.
 
 ### From TauCetiRoadmap.ModularCurves, LocalFieldsRamification, EllipticCurves, ProfiniteCohomology and ClassFieldTheory
 
@@ -9080,6 +9558,10 @@ laws) with `FormalGroup.IsComm`.
   finite étale/Galois-set dictionary and transport of group objects),
   **ArithmeticGaloisRepresentations** Layer 6 and **SmoothRepresentationsOfLocalGroups**
   Layer SR.2 (smooth and compact induction for `GL₂(F)`), as listed under *Scope and ownership*.
+- **PrismaticCohomologyPartII.** §3.8 supplies the Breuil–Kisin twist `A{1} = lim_r I_r/I_r²` of a
+  transversal prism `(A, I)`, along the transitions divided by `p`, with its projections and the
+  Frobenius characterized through `φ*I_r = I^{−1}I_{r+1}`; §R07.4.41 applies it to the
+  Breuil–Kisin prism `(𝔖, E𝔖)`.
 
 ### Scheme Frobenius contract
 
@@ -9269,3 +9751,22 @@ height-one realization, including all groups at `p = 2`, is §R07.4.20.
   <https://www.math.ucla.edu/~sharifi/iwasawa.pdf>
 - **Česnavičius 2019.** Kęstutis Česnavičius, *Purity for the Brauer group*, Duke Math. J. 168
   (2019). <https://arxiv.org/abs/1711.06456>
+- **Barthel–Livné 1994.** L. Barthel, R. Livné, *Irreducible modular representations of GL₂ of a
+  local field*, Duke Math. J. 75 (1994), 261–292; Theorem 30, Theorems 33–34 and Corollary 36,
+  numbered as Yongquan Hu, *Diagrammes canoniques et représentations modulo p de GL₂(F)*, J. Inst.
+  Math. Jussieu 11 (2012) (pp. 16, 29–30 of arXiv:0904.3991v3), and Breuil–Paškūnas, *Towards a
+  modulo p Langlands correspondence for GL₂*, Mem. Amer. Math. Soc. 216 (2012), no. 1016
+  (pp. 43–44 of the author copy), cite them, and Proposition 18 as Vytautas Paškūnas, *The image of
+  Colmez's Montreal functor*, Publ. Math. IHÉS 118 (2013), 1–191 (proof of Proposition 5.16, p. 57
+  of arXiv:1005.2008v3), cites it. Colmez–Dospinescu–Nizioł 2023 cites the same statement as
+  Proposition 18 (proof of Proposition 1.17, p. 20) under the key of Barthel–Livné's J. Number
+  Theory 55 (1995) paper, to which it also gives Proposition 8 and Theorem 19, numbers that
+  Breuil–Paškūnas (pp. 39–40) give to the Duke paper. The classification is recorded in
+  Colmez–Dospinescu–Nizioł 2023, §1.2.1.
+- **Le–Le Hung–Levin–Morra 2023 (LLHLM23).** Daniel Le, Bao V. Le Hung, Brandon Levin, Stefano
+  Morra, *Local models for Galois deformation rings and applications*, Invent. Math. 231 (2023),
+  1277–1488; arXiv:2007.05398v2, whose printed pages are cited.
+- **Schröer 2021.** Stefan Schröer, *The Deligne–Illusie theorem and exceptional Enriques
+  surfaces*, author manuscript, 4 January 2021, 34 PDF pages; published in Eur. J. Math. 7 (2021),
+  489–525. Locators use the manuscript page numbers.
+  <https://www.math.uni-duesseldorf.de/~schroeer/publications_pdf/DeligneIllusie_2021.pdf>
