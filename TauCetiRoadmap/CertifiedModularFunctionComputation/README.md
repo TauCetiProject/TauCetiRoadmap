@@ -561,6 +561,67 @@ sequence is realizable. Native sum/gauge/cast compositions remain obligations;
 this is a specialization of existing uniqueness and finite-sum suppliers,
 not another infinite-product or general Taylor-specialization construction.
 
+#### Constructive normal-majorants from colored finite prefixes
+
+This specialization supplies the formal-C majorants required above; it does
+not replace either complete HasSum identity to the same actual F. Let
+C∈ℤ⟦X⟧ and b_m∈ℕ for m≥1 satisfy §4.3's inverse-prefix identity for
+**every N and every n≤N**. Consume its all-n natural witnesses c_n,
+including c_0=1, and the exact first N+1 coefficient identification with
+`Π_(m=1..N)(1−X^m)^(-b_m)`. No m=0 factor is introduced.
+
+For each fixed real `0≤r<1`, prove
+
+`Summable(m≥1 ↦ b_m r^m) ⇔ Summable(n≥0 ↦ c_n r^n)`.
+
+Under this summability premise define `S_r=Σ_(m≥1)b_m r^m` and
+`H_r=Σ_(n≥0)c_n r^n`, and prove
+
+`1+S_r≤H_r≤exp(S_r/(1−r))`.
+
+The one-part contributions give c_m≥b_m. Conversely, the exact finite
+prefix sum is at most the positive finite product evaluated at r. The bound
+`−log(1−u)≤u/(1−u)`, with r^m≤r, bounds its logarithm by
+`Σ_(m=1..N)b_m r^m/(1−r)≤S_r/(1−r)`. Bounded nonnegative partial sums
+give summability and the bound. At r=0, S_0=0 and H_0=c_0=1.
+This uses finite geometric products and constructs no analytic infinite-product
+carrier or equality with a preassigned function.
+
+If the colors are summable at a specified `0<ρ<1`, put
+`M_ρ=exp(S_ρ/(1−ρ))`. For `0≤r<ρ` and every L∈ℕ prove
+
+`Σ_(n≥L)c_n r^n≤M_ρ(r/ρ)^L`.
+
+Use `(r/ρ)^n≤(r/ρ)^L` and H_ρ≤M_ρ. This is the uniform closed-radius-r
+tail bound for the specified ℤ→ℂ coefficient cast, whose norm is c_n.
+Summability at r alone supplies no largerρ. At r=0 retain c_0=1 and treat
+L=0 and L>0 with the usual power convention.
+
+For an explicit sufficient input, supply A≥0,D∈ℕ with `b_m≤A·m^D` for
+every m≥1. For `0≤ρ<1` put
+
+`B(ρ)=A·D!·ρ/(1−ρ)^(D+2)`, `M(ρ)=exp(B(ρ))`.
+
+Use `m^D≤D!·binom(m+D−1,D)` for m≥1 (D=0 gives1) and the existing
+geometric/binomial-series identity to prove color summability and
+`S_ρ≤A D!ρ/(1−ρ)^(D+1)`. Hence H_ρ≤M(ρ), c_nρ^n≤M(ρ), and the tail
+above is at most `M(ρ)(r/ρ)^L`. The cusp radius `R=exp(−2πh)<1` admits
+r<ρ<1 for every r<R. Polynomial growth is sufficient, not a restriction
+on the general fixed-radius criterion or a claim about every candidate.
+
+These results supply only the formal series' majorants. Actual expansion
+majorants, both same-F HasSum identities, membership, reconstruction and
+full input coverage remain separate. Finite same-grid seed sums use the
+sum of their proved individual majorants, retaining exact multiplicities and
+gauge transport. Basic finite coefficient counting stays with §4.3;
+elementary log/binomial/sum-domination adapters stay here.
+
+**Controls:** b_m=0 gives C=1. For b_m=1 choose A=1,D=0 and
+`B=ρ/(1−ρ)^2`; this sufficient bound is not an asymptotic formula.
+For b_m=2^(m²), c_m≥b_m makes c_m r^m fail to tend to zero for every r>0.
+Arbitrary formal colors therefore need not have positive analytic radius.
+All implementation and same-object comparison proofs remain unverified in Lean.
+
 #### Evaluation-start shifts and the required finite correction
 
 For a coefficient function χ:ℂ→ℂ and α∈ℂ, use the actual evaluation
