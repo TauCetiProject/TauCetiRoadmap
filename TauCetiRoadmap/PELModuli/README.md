@@ -69,7 +69,7 @@ Section numbers group interfaces by subject. Within M0 the dependency order is:
    (M0.27). These primitive constructions use neither signatures nor the PEL reflex field.
 2. Build the Hodge decomposition (M0.11), signatures (M0.13), determinant polynomial and module
    classification (M0.14–M0.15), and PEL reflex field (M0.16). Then compare the generalized-CM-type
-   and PEL signatures/reflex fields in M0.25. The `signatureType` adapter uses only the primitive
+   and PEL signatures/reflex fields in M0.28. The `signatureType` adapter uses only the primitive
    conjugate-pair predicate. Construct `goodBase` (M0.10) after M0.16; its bad-prime integer and
    prime predicates need only the underlying order and lattice.
 3. Build M0.18's linear unitary rank criterion from the split idempotents of M0.27; M1.3 applies
@@ -1177,17 +1177,15 @@ containing all `τ(F)`). In rank one, every coefficient is at most one, so `Ψ` 
 of a CM type supplied by ShimuraVarieties §5.1;
 its type-reflex field agrees with ShimuraVarieties §5.1 `CMType.reflexField`. The API is
 `GeneralizedCMType.galois_smul` (transport `τ ↦ σ ∘ τ`) and `GeneralizedCMType.galois_reflex`
-(`z ∈ F_Ψ` iff `σ(z) ∈ F_{σΨ}`); `GeneralizedCMType.reflexField_eq_pel` (for a unitary PEL datum over
-`F` with signature coefficients `Ψ`, `F_Ψ` equals the PEL reflex field `F₀`, because
-`Tr(a | V₀) = Σ_τ p_τ τ(a)` and Dedekind independence identifies the stabilizers);
-`GeneralizedCMType.nPhi_sub` (for `N ≥ 1` and a CM type `Φ` containing the fixed embedding `τ_∞`,
+(`z ∈ F_Ψ` iff `σ(z) ∈ F_{σΨ}`); `GeneralizedCMType.nPhi_sub` (for `N ≥ 1` and a CM type `Φ`
+containing the fixed embedding `τ_∞`,
 `NΦ − τ_∞ + τ_∞^c` is a generalized CM type of rank `N`); and
 `GeneralizedCMType.positiveImaginaryCone` (for rank-one `Φ`, the anti-invariant `a`
 with `Im τ(a) > 0` at every `τ` with coefficient one). The primitive type, cone,
 type-reflex field and Galois laws use only ShimuraVarieties §5.1 and the number-field
-inputs; `reflexField_eq_pel` is constructed after signatures and the PEL reflex field.
-*Needs:* ShimuraVarieties §5.1; M0.13 and M0.16 only for `reflexField_eq_pel`; Mathlib
-`NumberField.IsCMField`, `IntermediateField.fixedField`, `NumberField.ComplexEmbedding.conjugate`.
+inputs; the comparison with the PEL reflex field is M0.28.
+*Needs:* ShimuraVarieties §5.1; Mathlib `NumberField.IsCMField`, `IntermediateField.fixedField`,
+`NumberField.ComplexEmbedding.conjugate`.
 
 **Checks.**
 
@@ -1270,6 +1268,14 @@ fields, Frobenius).
   `psiField Ψ = ℚ₁₇` while `tauField τ₁ = K₂`. The factor `O_{K₂}` in
   `O_F ⊗ ℤ₁₇ ≅ ℤ₁₇ × ℤ₁₇ × O_{K₂}` has no two labelled scalar eigensummands over
   `ℤ₁₇` or `𝔽₁₇`. Choosing coefficient embedding `τ_∞ = τ₁` instead gives `psiField Ψ = K₂`.
+
+### M0.28 Generalized CM types and the PEL reflex field
+
+Prove `GeneralizedCMType.reflexField_eq_pel`: for a unitary PEL datum over a CM field `F` with
+signature coefficients `Ψ` (M0.13), the type-reflex field `F_Ψ` of M0.25 equals the PEL reflex
+field `F₀` of M0.16, because `Tr(a | V₀) = Σ_τ p_τ τ(a)` and Dedekind independence identifies the
+stabilizers.
+*Needs:* M0.13, M0.16, M0.25.
 
 ### Examples
 
@@ -3498,14 +3504,14 @@ nondegeneracy and a nonzero anti-invariant `δ`, and supplies the alternating no
 rational bilinear form with the order action star-adjoint. The API is
 `unitaryDatum_group` (`GU(V)`, Case A); `unitaryDatum_signature` (`(r_τ, s_τ)` at `τ ∈ Φ`, `(s_τ, r_τ)` at
 `τ̄`); `unitaryDatum_reflex_general` (the reflex field is `F_Ψ` for `Ψ = Σ_{τ ∈ Φ}(r_τ τ + s_τ τ̄)`,
-M0.25); `unitaryDatum_reflex` (for imaginary quadratic `K` with embedding `τ`, signature `(r, s)` has
+M0.28); `unitaryDatum_reflex` (for imaginary quadratic `K` with embedding `τ`, signature `(r, s)` has
 reflex field `ℚ` if `r = s` and `τ(K)` otherwise); `unitaryDatum_relDim` (`Σ_{τ ∈ Φ} r_τ s_τ`, M2.10);
 `unitaryDatum_badPrimes` (at full level `m`, bad primes divide `m · Disc(O_K) · [L^# : L]`; `2` may be good);
 `unitaryDatum_ker1` (`ker¹(ℚ, GU(V)) = 1` for `n` even and `≅ ker¹(ℚ, Z)` for `n` odd, M3.2); and
 `unitaryDatum_shimura` (under connectedness and SV3, the pure datum of M0.12 with group `GU(V)`; a definite
 rank-one datum has trivial adjoint group, while a wholly definite datum of rank at least two fails SV3)
 (Bijakowski, §5.1, pp. 33–34; Liu–Tian–Xiao–Zhang–Zhu, Definition 3.3.1, p. 147). *Needs:*
-M0.5, M0.10, M0.13, M0.22, M0.23, M0.25, M2.10, M3.2; Mathlib `NumberField.IsCMField`.
+M0.5, M0.10, M0.13, M0.22, M0.23, M0.25, M0.28, M2.10, M3.2; Mathlib `NumberField.IsCMField`.
 
 **Checks.**
 
@@ -4131,7 +4137,7 @@ of `GL(L) × G_m` and these theories are applied to it.
   `rigidification_gm_torsor`, `sectionRigidifiedPicard`);
   Layer 8 (framed deformation functors `FramedDeformation` and versality
   `familyVersalAt_completion_iff`).
-- *SchemeAndStackFoundations.* §§1.1–1.2 (fpqc/fppf descent), §§1.4–1.11 (algebraic
+- *SchemeAndStackFoundations.* §§1.1–1.2 and 1.14a (fpqc/fppf descent), §§1.4–1.11 (algebraic
   spaces and their étale presentations), §1.18 (`StackInGroupoids`, `Stack.stackification`,
   two-fibre products), §1.19 (`IsAlgebraicStack`, `IsDeligneMumford`), §1.21
   (`Stack.quotient`, quotient stacks), §1.23 (`FineModuliSpace`, `IsCoarseModuliSpace`,

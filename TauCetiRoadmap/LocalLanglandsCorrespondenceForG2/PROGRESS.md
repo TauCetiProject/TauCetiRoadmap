@@ -1,0 +1,12 @@
+# Progress log: LocalLanglandsCorrespondenceForG2
+
+An append-only record of what landed on the LocalLanglandsCorrespondenceForG2 roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"76e8c737644ab8e4ae7b5b4bbe9a4aab30e2bad3","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#13317"],"roadmap":"LocalLanglandsCorrespondenceForG2","to_sha":"faebe01bee4552a699d4676eca129a782bc73317"}-->
+## LocalLanglandsCorrespondenceForG2: 2026-12-07 to 2026-12-07 (`76e8c73` to `faebe01`)
+
+The first work on this roadmap reduces Griess's conjugacy theorem for G₂ from the eight-dimensional octonion representation to the seven-dimensional one. The theorem itself is not proved yet. For a homomorphism ρ from a group into the octonion automorphism group, the octonion representation [splits](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Representation.html#TauCeti.Octonion.octonionRepEquivProd) as the trivial line plus the [representation v ∘ ρ on the imaginary octonions](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Representation.html#TauCeti.Octonion.imaginaryRep). As a result, it is [semisimple exactly when v ∘ ρ is](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Representation.html#TauCeti.Octonion.isSemisimpleRepresentation_octonionRep_iff), and two of them are [equivalent exactly when their imaginary parts are](https://taucetiproject.org/docs/TauCeti/Algebra/Octonion/Representation.html#TauCeti.Octonion.nonempty_octonionRep_equiv_iff) (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/13317). These results hold over any field in which 2 ≠ 0, not only over ℂ. This is the second API item of §0.0, and with it the hypotheses of the Lean statement of Griess's theorem become the textbook ones on v ∘ ρ.
+
+Two general facts about representations made this possible. A product representation is [semisimple exactly when both factors are](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Semisimple.html#Representation.isSemisimpleRepresentation_prod_iff), and a common summand of finite length [cancels](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Intertwining/Cancellation.html#Representation.nonempty_prod_equiv_prod_iff): τ ⊕ ρ ≅ τ ⊕ σ exactly when ρ ≅ σ. This is the Krull–Schmidt-style step the roadmap asks for.

@@ -248,7 +248,7 @@ The exponent-one comparison is the right-unit map, not an arbitrarily chosen sca
 
 ([AGV08](https://arxiv.org/pdf/math/0603151v2) line 2404 — Appendix B.1–B.2, pp. 52–54, root triples and trivial-bundle quotient calculation)
 
-*Needs:* AlgebraicVectorBundles L0A–L0B; `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductCongrLeft`; `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialRightIso`; SchemeAndStackFoundations §§3.3–3.7.
+*Needs:* AlgebraicVectorBundles L0A–L0B; AlgebraicVectorBundles §1.3; `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorProductCongrLeft`; `TauCeti.AlgebraicGeometry.InvertibleSheaf.tensorTrivialRightIso`; SchemeAndStackFoundations §§3.3–3.7.
 
 ### 1.9 Inverse of a unit-chart root
 
@@ -736,7 +736,7 @@ At n=0 the result is 1 even for t=0. At positive n zero gives zero. Over ℤ/4 t
 
 ([AGV08](https://arxiv.org/pdf/math/0603151v2) line 2404 — Appendix B.1–B.2, pp. 52–54, root triples and trivial-bundle quotient calculation)
 
-*Needs:* AlgebraicVectorBundles L0A; §1.8 (canonical coordinates for powers of the trivial line); `TauCeti.SheafOfModules.freePUnitIsoUnit`; SchemeAndStackFoundations §§3.3–3.7; §1.16 (isomorphism transport of section powers).
+*Needs:* AlgebraicVectorBundles L0A; AlgebraicVectorBundles §1.3; §1.8 (canonical coordinates for powers of the trivial line); `TauCeti.SheafOfModules.freePUnitIsoUnit`; SchemeAndStackFoundations §§3.3–3.7; §1.16 (isomorphism transport of section powers).
 
 ### 1.32 The unit coefficient of a root identification
 
@@ -1423,7 +1423,7 @@ The construction has the following API.
 - The unit-label formula and w↦e_b^(-1) mul(w) e_a are mutually inverse Hom maps.
 - The frame isomorphisms give unit and counit, preserving t and φ and satisfying the triangles.
 
-A proof route uses the following steps. Reuse line coordinates and unit-scalar automorphism equivalence; Generic tensor of sections from AlgebraicVectorBundles L0A and section/unit comparisons are imported through AlgebraicVectorBundles L0A–L0B and gap:invertible-section-coordinates.
+A proof route uses the following steps. Reuse line coordinates and unit-scalar automorphism equivalence; Generic tensor of sections from AlgebraicVectorBundles L0A and section/unit comparisons are imported through AlgebraicVectorBundles L0A–L0B and AlgebraicVectorBundles §1.3.
 The law of §1.31 (section powers in coordinates) turns the root equation into u*y^n=f. Its proof is induction: zero has coordinate 1 and successor uses the imported pure-tensor coordinate multiplication, then c_(n+1).
 The underlying root-arrow scalar law gives both arrow equations. In the reverse direction, the section equation verifies h(t_a)=t_b and the coefficient equation verifies φ_b∘h^n=φ_a on the basis of O^n. Checking only a section does not verify the power-identification square.
 Every automorphism of the trivial module is multiplication by a unique unit, so the two Hom maps are inverse and preserve labels, identities, composition and inverses.
@@ -1440,7 +1440,7 @@ Full faithfulness is a bijection of labelled arrows, including at y=0. No n-th r
 
 ([AGV08](https://arxiv.org/pdf/math/0603151v2) line 2404 — Appendix B.1–B.2, printed pp. 52–54)
 
-*Needs:* §1.43 (root objects with chosen line frames); §1.32 (the unit coefficient of a root identification); §1.44 (the root equation in coordinates); §1.45 (scalar equations for arrows of root objects); §1.31 (section powers in coordinates); §1.16 (isomorphism transport of section powers); §1.11 (the groupoid of framed root coordinates); SchemeAndStackFoundations §§3.3–3.7; `AlgebraicGeometry.Scheme.ΓSpecIso`; `TauCeti.SheafOfModules.freePUnitIsoUnit`.
+*Needs:* §1.43 (root objects with chosen line frames); §1.32 (the unit coefficient of a root identification); §1.44 (the root equation in coordinates); §1.45 (scalar equations for arrows of root objects); §1.31 (section powers in coordinates); §1.16 (isomorphism transport of section powers); §1.11 (the groupoid of framed root coordinates); AlgebraicVectorBundles §1.3; SchemeAndStackFoundations §§3.3–3.7; `AlgebraicGeometry.Scheme.ΓSpecIso`; `TauCeti.SheafOfModules.freePUnitIsoUnit`.
 
 ### 1.65 Weighted comparison determinant
 
@@ -7420,7 +7420,7 @@ The construction has the following API.
 
 A proof route uses the following steps. Use the ordinary curve/divisor dictionary and local freeness to obtain the generic and completed local frames; root fibres are one-dimensional over their residue fields.
 Forgetting a compatible root frame and its root line over a fixed ordinary frame has contractible fibre: the framed residue line with square identification is uniquely isomorphic to the standard one.
-The requested completed-lattice dictionary proves that local transition coefficients are integral units away from a finite divisor; use the reciprocal of the source proof’s printed transition ratio, by §6.3’s adelic comparison.
+AlgebraicCurves §12F's completed-lattice dictionary, which identifies rationally framed line bundles with lattice families equal to O_x at all but finitely many x, proves that local transition coefficients are integral units away from a finite divisor; use the reciprocal of the source proof’s printed transition ratio, by §6.3’s adelic comparison.
 Frame-preserving arrows and tensor coherence use §4.5; a line map fixed on the generic fibre is determined everywhere on the integral curve.
 
 **Checks.**
@@ -7473,7 +7473,7 @@ The coefficient functor F_R(X)→Discrete(I), A↦(τ_η∘τ_x^(-1))_x, is an e
 
 k is a finite field of odd characteristic; X/k is a smooth projective geometrically connected curve, F=k(X), and R is a reduced finite closed subscheme, possibly empty. Places are all closed points of X, including the points outside an affine chart. F_x is the normalized completed valuation field, O_x its valuation ring, and κ_x its residue field. The curve/place and residue identifications use the named suppliers. I=∏′_x F_x× relative to O_x×; U=∏_x O_x×; H=O_(√R)× is the modified-unit group. Write p:H→I for its homomorphism. Set E(a)=Σ_x ord_x(a_x)[x], with ord_x(π_x)=1. All groupoids retain labelled morphisms. A right arrow h:a→b means b=a p(h); a double arrow (f,h):a→b means b=diag(f) a p(h). Local root-unit coordinates satisfy ū_x=v_x².
 
-A proof route uses the following steps. Use finite support of E(a) and the ordinary divisor sheaf O_X(−E(a)); its completed-lattice identification is the precise AlgebraicCurves Layer 12 (divisors and line bundles) supplier request.
+A proof route uses the following steps. Use finite support of E(a) and the ordinary divisor sheaf O_X(−E(a)); by AlgebraicCurves §12F (i)–(ii) its completed lattice at each x is a_xO_x.
 The local element a_x is a basis of this completed rank-one lattice. Its residue basis defines ι_x for the trivial root line, giving a fully framed object with coefficient a.
 For an arbitrary framed line, its generic embedding identifies every completed lattice with a_xO_x. The ordinary dictionary identifies the algebraic line with O_X(−E(a)); the frame diagram uniquely identifies the residue-root data.
 A framed arrow exists exactly when the coefficients agree and is then unique. Multiplication, identity and inversion of bases give the monoidal comparison and frame-change equivariance.
@@ -7482,7 +7482,7 @@ The coefficient π_x maps to O_X(−x), and π_x^(-1) maps to O_X(x). The constr
 
 ([YZ19](https://math.mit.edu/~zyun/GZW_ramified_published.pdf) line 7248 — Lemma A.5 proof, p. 518; §6.2.3, p. 498 Lemma A.5 uses the fully framed idele comparison.)
 
-*Needs:* gap:completed-lattice-root-dictionary; §6.5 (the fully framed root Picard groupoid); FunctionFieldArithmetic §§2–4; SchemeAndStackFoundations §§3.3–3.7; AlgebraicCurves Layer 12.
+*Needs:* AlgebraicCurves §12F; §6.5 (the fully framed root Picard groupoid); FunctionFieldArithmetic §§2–4; SchemeAndStackFoundations §§3.3–3.7; AlgebraicCurves Layer 12.
 
 **6.8 The signed right quotient represents generically framed root lines.**
 The right-action groupoid Div^√R(X)=I//H is symmetrically monoidally equivalent to G_R(X). The functor sends a to (L(a),K_R(a),ι(a),τ_η). A labelled arrow h=(u,v):a→b=a p(h) acts by the identity on the rational line and by v_x^(-1) on the standard root lines. Under this equivalence E:I//H→Discrete(Div(X)) is the negative of the divisor of the rational section sent to 1 by τ_η; the line is O_X(−E). The induced functor Q to the double-action presentation sends a to a and h to (1,h). The geometric square with G_R(X)→Pic_X^√R(k) commutes up to a specified monoidal natural isomorphism.
@@ -9104,7 +9104,7 @@ Let η be the quadratic idele character associated with the given double cover, 
 Throughout this subsection, k is finite of characteristic p≠2; X/k is smooth, projective and geometrically connected; R⊂X is a reduced finite divisor, possibly empty; ρ=deg R, and g is the curve genus. Coefficients are ℚ̄_ℓ with ℓ≠p; geometric Frobenius is used. ν:X′→X is finite flat of degree two, X′ smooth projective geometrically connected, R its reduced branch divisor, R′≃R. H is the image of O_(√R)^× in the idele group I_F and Q=I_F/(F^×·H), as in §10.13.
 
 A proof route uses the following steps. Import the finite global Artin norm quotient, which supplies principal triviality. The quadratic representation takes its values in the two signs.
-At unramified places integral units act trivially. At a tame ramified place the determinant chart shows that the residue of the norm of a unit is a square. Conversely a square-residue unit is a square in the complete local field by Hensel with 2 invertible, hence is the norm of its invariant square root. A unit norm can only come from a unit in this totally ramified degree-two extension. The local norm quotient from FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 therefore gives exactly the residue quadratic character. Request the completion/Hensel/residue adapter there.
+At unramified places integral units act trivially. At a tame ramified place the determinant chart shows that the residue of the norm of a unit is a square. Conversely a square-residue unit is a square in the complete local field by Hensel with 2 invertible, hence is the norm of its invariant square root. A unit norm can only come from a unit in this totally ramified degree-two extension. The local norm quotient from FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 therefore gives exactly the residue quadratic character. ClassicalArithmeticCompletion §1.14 at n=2 states this identification.
 Multiply the local values in the finite quotient; only finitely many are nontrivial. Invert the arithmetic uniformizer action to get geometric Frobenius. On the two geometric points above an unramified x this action is the identity in the split case and exchanges the points in the inert case, hence acts on their anti-invariant line by +1 and −1 respectively. This argument does not assume the quadratic-input conclusion of §10.17 that η kills H.
 
 No isomorphism between the uncompleted idele class group and the absolute Galois group is asserted. The same sign formula holds for ℓ=2, since ℚ̄_2 has characteristic 0.
@@ -9117,7 +9117,7 @@ No isomorphism between the uncompleted idele class group and the absolute Galois
 
 ([YZ19](https://math.mit.edu/~zyun/GZW_ramified_published.pdf) line 7896 — A.3.4, p. 525, first paragraph and proof of Proposition A.12)
 
-*Needs:* gap:quadratic-root-residue-character; FunctionFieldArithmetic §0.1; FunctionFieldArithmetic §§2–4; §6.1 (modified local units at ramified places); §10.9 (ramified determinant and residue square).
+*Needs:* ClassicalArithmeticCompletion §1.14; FunctionFieldArithmetic §0.1; FunctionFieldArithmetic §§2–4; §6.1 (modified local units at ramified places); §10.9 (ramified determinant and residue square).
 
 ### 10.15 Étale-local surjectivity of the root norm on units
 
@@ -9441,7 +9441,7 @@ For t²=a, multiplication by c+dt has matrix ((c,ad),(d,c)), determinant c²−a
 
 ### Dependencies
 
-Layers 4, 6, 7 and 9; SchemeAndStackFoundations §3.5 for line norms; FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 and 4.8–4.10 for finite Artin/norm quotients and ray characters; approximation.
+Layers 4, 6, 7 and 9; SchemeAndStackFoundations §3.5 for line norms; FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 and 4.8–4.10 for finite Artin/norm quotients and ray characters; ClassicalArithmeticCompletion §1.14 for the quadratic norm-residue symbol; approximation.
 
 ## Downstream consumers
 
@@ -9507,9 +9507,9 @@ Consume §4.3's `neutralizationEquivalence` and `rootGerbe`, §4.4's `GerbeLimit
 
 ### From TauCetiRoadmap.AlgebraicVectorBundles
 
-Consume L0A's tensor sections, tensor-unit comparisons and strong symmetric monoidal pullback; L0B's finite locally free rank-one comparison; L0C's symmetric and exterior powers. The coordinate adapter must send the tensor of two trivial-line sections z,w to zw and the unit section to 1. Exponents 0,1,2 give O, M and M⊗M under the specified unit comparisons; positive powers of the zero section are zero.
+Consume L0A's tensor sections, tensor-unit comparisons and strong symmetric monoidal pullback; L0B's finite locally free rank-one comparison; L0C's symmetric and exterior powers. §1.3's coordinates send the tensor of two trivial-line sections z,w to zw and the unit section to 1. Exponents 0,1,2 give O, M and M⊗M under the specified unit comparisons; positive powers of the zero section are zero.
 
-What AlgebraicVectorBundles must provide (gap:invertible-section-coordinates): Identify its coherent tensor-section, free-unit and pullback maps with invertible-sheaf coordinates, so that tensor sections evaluate to multiplication and the unit evaluates to one.
+Consume §1.3's identification of the coherent tensor-section, free-unit and pullback maps with invertible-sheaf coordinates, so that tensor sections evaluate to multiplication and the unit evaluates to one.
 
 What AlgebraicVectorBundles must provide (gap:invertible-sheaf-universe-lifts): Make coherent universe enlargement on the essential image compatible with invertible sheaves, their sections, tensor product and pullback.
 
@@ -9523,13 +9523,15 @@ Consume AlgebraicCurves Layer 12's closed-point/place, valuation/local-ring, div
 
 Residue root frames are constructed in §6.5.
 
-What AlgebraicCurves must provide (gap:completed-lattice-root-dictionary): Compare completed local lattices with rationally framed line bundles, preserving weighted degrees and the sign π_x⁻¹↦O_X(x).
+Consume AlgebraicCurves §12F's comparison of completed local lattices with rationally framed line bundles, preserving weighted degrees and the sign π_x⁻¹↦O_X(x).
 
 ### From TauCetiRoadmap.FunctionFieldArithmetic
 
 Consume §2.1's completed adelic lattices and §§0.1, 4.1–4.2 and 4.5’s local Artin and norm-quotient comparisons, and §§4.5–4.10's ray characters, rigidified Picard objects and finite ray covers. This extension uses their modified-unit image and arithmetic reciprocity: by FunctionFieldArithmetic §0.1, π_x maps to arithmetic Frobenius and π_x⁻¹ maps to geometric Frobenius, without assuming a unit inclusion or a rational point of degree one. FunctionFieldArithmetic §4.8 uses b↦O(E(b)), while this roadmap uses a↦O(−E(a)); the comparison sends a to b=a⁻¹ and inverts its local rigidification. For a local unit 2 over 𝔽₅, b=3 and its inverse rigidification is 2. A divisor idele π_x⁻¹ here corresponds to b=π_x there, and both give O(x).
 
-What FunctionFieldArithmetic must provide (gap:quadratic-root-residue-character): For a ramified quadratic extension of local function fields in odd characteristic, identify its local Artin unit character with the quadratic character of the residue field.
+### From TauCetiRoadmap.ClassicalArithmeticCompletion
+
+Consume §1.14 at n=2 for the local Artin unit character of a ramified quadratic extension F(√b) of local function fields in odd characteristic, with v(b) odd: the Artin symbol of a unit u acts on √b by (u,b)_(F,2), which the tame formula identifies with the quadratic character of the residue of u. At a branch place the extension has this form with b=a, the local equation of the reduced branch divisor in the chart t²=a of §10.9.
 
 ### From TauCetiRoadmap.EtaleCohomologyFoundations
 

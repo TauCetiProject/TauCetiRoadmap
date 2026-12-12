@@ -1,0 +1,14 @@
+# Progress log: ExponentialFormulaAndLabelledStructures
+
+An append-only record of what landed on the ExponentialFormulaAndLabelledStructures roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"d0ffe42c8faf9975b2a716527a1984d2c5a897b4","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#13809"],"roadmap":"ExponentialFormulaAndLabelledStructures","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+## ExponentialFormulaAndLabelledStructures: 2026-12-08 to 2026-12-08 (`d0ffe42` to `d5573ad`)
+
+The roadmap's first result has landed: **the exponential formula** (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/13809). For block weights `c` with `c(0) = 0` in a `ℚ`-algebra, [`egf_blockProductSum`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/ExponentialFormula.html#TauCeti.egf_blockProductSum) says the exponential generating function of the [block-product sums](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/ExponentialFormula.html#TauCeti.blockProductSum) over set partitions is `exp` of the generating function of the weights. Its refinement by number of blocks, [`factorial_mul_coeff_egf_pow`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/ExponentialFormula.html#TauCeti.factorial_mul_coeff_egf_pow), says that `k!` times the sum over partitions into exactly `k` blocks is `n!` times the coefficient of `Xⁿ` in `C^k`.
+
+The proof follows the roadmap's route through ordered partitions. Here those are encoded as surjections: [partitions with labelled blocks correspond to surjections](https://taucetiproject.org/docs/TauCeti/Order/Partition/Surjection.html#Finpartition.labelledEquivSurjective) onto the label set, and summing over labellings [gives the `k!` factor](https://taucetiproject.org/docs/TauCeti/Order/Partition/Surjection.html#Finpartition.factorial_mul_sum_prod_parts_eq_sum_prod_fiber). Products of exponential generating functions are [read off as sums over all maps](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/ExponentialFormula.html#TauCeti.factorial_mul_coeff_prod_egf) `Fin n → ι`. The work also gives [`egf`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/ExponentialFormula.html#TauCeti.egf) a small API, covering linearity, injectivity, coefficient extraction and differentiation.
+
+The derivative form of 1.2, Wilf's recurrence `n·h(n) = ∑ (n choose k)·k·c(k)·h(n − k)`, has not landed. Only a lemma saying that differentiating an exponential generating function shifts the sequence is in place. Nothing from the set-partition, permutation or graph layers has landed yet.

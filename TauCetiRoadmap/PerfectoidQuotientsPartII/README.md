@@ -1649,8 +1649,9 @@ DeformationAndDerivedPatchingAlgebra §1.10; DerivedDeRhamCohomology §1.10; Tau
   (Q5.2, Q5.4), the tilting of valuation rings and of their localizations (Q6.3–Q6.7), the ind-fppf
   ring maps (Q7.1, Q7.3) and the unramified residue towers (Q10.1 with PerfectoidSpaces
   P7.16a–P7.17).
-- SchemeAndStackFoundationsPartII (flat cohomology and the pro-fppf site of Česnavičius–Scholze
-  §4.1.1) uses the ind-fppf and ind-syntomic ring maps of Q7.1–Q7.3.
+- FlatCohomologyOfHenselianAndCompleteRings (flat cohomology of henselian and complete rings,
+  Česnavičius–Scholze §§5.6–5.7) uses the ind-fppf ring maps and their stability (Q7.1–Q7.3) and
+  the compatible-root cover of the Q9.6 proof route.
 - EtaleDualityAndPerverseSheavesPartII uses the tilting identities (Q5.1–Q5.3), the transfer of
   completeness (Q6.2) and the tilting of valuation rings (Q6.3–Q6.7) for its algebraic tilting of
   étale cohomology of henselian perfectoid pairs (its §§8.1–8.5; Česnavičius–Scholze
@@ -1737,9 +1738,10 @@ Frobenius lift. For a residue field that is not `F`-finite no cover inside `(R�
 here or by a supplier: Q10.2 gives a faithfully flat perfectoid cover of `R` with no map to
 `(R⁺)^∧`, and Q10.5 takes a cover together with such a map as hypotheses.
 
-**Not owned here.** Purity for flat cohomology (Česnavičius–Scholze §§3–6), the pro-fppf site
-(§4.1.1) and the algebraic tilting of étale cohomology (Theorem 2.2.7, EtaleDualityAndPerverseSheavesPartII
-§8.5) are consumers of this roadmap and are listed under "Downstream consumers". Arc covers and
+**Not owned here.** Purity for flat cohomology (Česnavičius–Scholze §§3–6), the continuity formula
+and adically faithfully flat descent for flat cohomology (§§5.6–5.7) and the algebraic tilting of
+étale cohomology (Theorem 2.2.7, EtaleDualityAndPerverseSheavesPartII §8.5) are consumers of this
+roadmap and are listed under "Downstream consumers". Arc covers and
 the tilting of complete arc covers (Česnavičius–Scholze Lemma 2.2.2) belong to
 ArcTopologyAndDescent §12.6, which does not use this roadmap. Bhatt's cover of a `p`-torsion-free
 regular local ring by an integral perfectoid `K°`-algebra, `K = ℚ_p(p^{1/p^∞})^∧`, almost faithfully
@@ -1793,7 +1795,7 @@ At the Mathlib revision pinned by the repository's `lake-manifest.json`.
 
 At the Tau Ceti revision pinned by the repository's `lake-manifest.json`.
 
-- `TauCeti.Perfectoid.IsIntegralPerfectoid p A` (`TauCeti/RingTheory/Perfectoid/Integral.lean`):
+- `TauCeti.Perfectoid.IsIntegralPerfectoid p A` (`TauCeti/RingTheory/Perfectoid/Integral/Basic.lean`):
   some `π` with `π^p | p` makes `A` `π`-adically complete and separated, Frobenius on `A/p` is
   surjective, and the kernel of `WittVector.fontaineTheta` is principal for every proof that `p` is
   a nonunit and `A` is `p`-adically complete. Its API: the instance `isAdicComplete_span_natCast`
@@ -1854,7 +1856,7 @@ At the Tau Ceti revision pinned by the repository's `lake-manifest.json`.
   (`TauCeti/AlgebraicGeometry/AdicSpace/Cont/OfIdeal.lean`, Wedhorn Theorem 7.10) and
   `TauCeti.Huber.isIntegral_of_forall_continuous_valuation_le_one` (Wedhorn Proposition 7.18 (1)).
 - `Ideal.affineBlowup`, `Ideal.mem_affineBlowup_iff`, `Ideal.isRegular_algebraMap_affineBlowup`,
-  `Ideal.affineBlowupLift` (`TauCeti/RingTheory/Ideal/AffineBlowup.lean`): the subalgebra
+  `Ideal.affineBlowupLift` (`TauCeti/RingTheory/Ideal/AffineBlowup/Basic.lean`): the subalgebra
   `A[I/a] ⊆ A[1/a]`, its elements `y/a^k` with `y ∈ I^k`, regularity of `a` on it and its universal
   property. The presentation by a regular sequence is Q7.5 here.
 - `TauCeti.IsRegularLocalRing.flat_frobenius` and `TauCeti.IsRegularRing.flat_frobenius`
