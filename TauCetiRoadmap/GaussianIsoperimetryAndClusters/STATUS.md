@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"GaussianIsoperimetryAndClusters","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4","ts":"2026-12-06T04:36:03Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"bounded Lipschitz domains; one-dimensional versions of the reduced-boundary, convex-set, Gauss–Green and translation-derivative statements","state":"partial"},{"id":"Layer 3","remaining":"the one-dimensional case of the interface decomposition and of the interface quadratic form","state":"partial"},{"id":"Layer 4","remaining":"smoothness, image and derivative of the measure map; simplicial-cluster transfer; model profile, its boundary and differential identities; the easy inequality","state":"partial"},{"id":"Layer 5","remaining":"the interval structure of §5.1 and the one-dimensional theorem with equality (§5.3)","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"}],"readme_sha":"1f9b90a51f78aad600c3885b47d67095937f9daa35a4ea925f8ee2ab3c4759ca","roadmap":"GaussianIsoperimetryAndClusters","to_sha":"c84fe6f2cfb75293a286f59ab843813772f665d4"}-->
+# Status: GaussianIsoperimetryAndClusters
+
+This file documents the status of the GaussianIsoperimetryAndClusters roadmap up until `c84fe6f` (2026-12-06T04:36:03Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 1, the one-dimensional Gaussian toolkit, is done. Weighted perimeter (Layer 2) and clusters (Layer 3) are complete in dimension at least 2, and minimizing clusters exist. The model simplicial cluster (Layer 4) and isoperimetry on the line (Layer 5) are partly built. Symmetrisation, the isoperimetric theorem, its functional forms and Ehrhard's inequality (Layers 6–9) have not begun.
+
+### Named results
+
+- **Existence of minimizing clusters** — for a C¹ weight of finite mass, in dimension at least one, every vector of cell measures summing to the total mass is attained by a cluster whose total perimeter equals the isoperimetric profile ([`exists_cluster_perimeter_eq_isoperimetricProfile`](https://taucetiproject.org/docs/TauCeti/Analysis/BoundedVariation/Weighted/Cluster/Existence.html#TauCeti.exists_cluster_perimeter_eq_isoperimetricProfile)).
+- **The interface decomposition** — in dimension at least 2, a cluster's total perimeter is the sum of the weighted areas of the interfaces between pairs of cells. Merging two cells lowers the perimeter by exactly their interface ([`perimeter_eq_sum_interfaceArea`](https://taucetiproject.org/docs/TauCeti/Analysis/BoundedVariation/Weighted/Cluster/Interface/Basic.html#TauCeti.Cluster.perimeter_eq_sum_interfaceArea)).
+- **Positive definiteness of the interface form** — when every cell has positive measure, the quadratic form Σ A_ij (a_i − a_j)² is positive definite on the sum-zero hyperplane, because the interface graph is connected ([`inner_interfaceOperator_self_pos`](https://taucetiproject.org/docs/TauCeti/Analysis/BoundedVariation/Weighted/Cluster/Interface/Operator.html#TauCeti.Cluster.inner_interfaceOperator_self_pos)).
+- **The weighted Gauss–Green formula** — the integral of the weighted divergence over a set of locally finite perimeter equals the flux through its reduced boundary ([`integral_weightedDivergence_eq_integral_reducedBoundary`](https://taucetiproject.org/docs/TauCeti/Analysis/BoundedVariation/Weighted/GaussGreen.html#TauCeti.integral_weightedDivergence_eq_integral_reducedBoundary)).
+- **Gaussian perimeter on the line** — every set on the line has Gaussian perimeter Σ φ(t), summed over its essential boundary points. It is the starting point for Layer 5 ([`gaussianPerimeter_eq_tsum_essentialBoundary`](https://taucetiproject.org/docs/TauCeti/Analysis/BoundedVariation/OneDimensional/Weighted.html#TauCeti.Real.gaussianPerimeter_eq_tsum_essentialBoundary)).
+
+### Notable definitions and infrastructure
+
+- **The Gaussian isoperimetric function** [`gaussianIsoperimetricProfile`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/IsoperimetricProfile.html#TauCeti.Probability.gaussianIsoperimetricProfile), I = φ ∘ Φ⁻¹, is proved strictly concave and satisfies I″ = −1/I.
+- **The isoperimetric profile of clusters** [`isoperimetricProfile`](https://taucetiproject.org/docs/TauCeti/Analysis/BoundedVariation/Weighted/Cluster/Profile.html#TauCeti.isoperimetricProfile) is finite, symmetric under permuting cells and zero exactly at the vertices. It does not change when empty cells are added. For two cells it is the infimum of the perimeters of single sets.
+- **The model cluster and its measure map** [`modelCluster`](https://taucetiproject.org/docs/TauCeti/Analysis/BoundedVariation/Weighted/Cluster/Gaussian/Model/Basic.html#TauCeti.modelCluster) and [`modelMeasureMap`](https://taucetiproject.org/docs/TauCeti/Analysis/BoundedVariation/Weighted/Cluster/Gaussian/Model/MeasureMap.html#TauCeti.modelMeasureMap) live on the sum-zero hyperplane. The measure map is injective, with positive coordinates summing to 1. Strict Voronoi cells of equidistant centres are pulled back from translated model cells, which is the link to simplicial clusters.
+
+### Roadmap coverage
+
+Layer 1 is done. Layer 2 is done except for two gaps: bounded Lipschitz domains, and the one-dimensional versions of the reduced-boundary, convex-set, Gauss–Green and translation statements, which assume dimension at least 2. On the line, the perimeter formula is available in its essential-boundary form. Layer 3 is done in dimension at least 2. Clusters, profiles and existence hold in every positive dimension, but the interface decomposition and the interface quadratic form are not yet proved on the line. Layer 4 is partial. The model cells, faces, conormals and positive interface areas are in place, and so is the perimeter for q ≥ 3. The measure map is injective and Voronoi cells are related to model cells. Still missing: the measure map's smoothness, image and derivative; the transfer of measures and perimeters to simplicial clusters; and all of §4.4–4.7. Layer 5 is partial: the interval-shifting lemmas (§5.2) and the perimeter formula of §5.1 are proved, but the interval structure of §5.1 and the theorem of §5.3 are not. Layers 6–9 are untouched.
+
+## The frontier
+
+- **Gaussian isoperimetry on the line** — §5.3, P_γ(U) ≥ I(γ(U)) with equality only for half-lines. The perimeter formula, the shifting lemmas and the calculus of I are ready. What remains is the reduction to finite unions of intervals and the induction on boundary points.
+- **The measure map as a diffeomorphism** — §4.3. It remains to show that Ψ is smooth, that its image is the open simplex and that its derivative is −L_{A^m}/√2. Invertibility should follow from results already proved: the model areas are positive, and so is the interface operator.
+- **The model profile and the easy inequality** — §4.4–4.7. These need the measure map's image from §4.3, and also the statement that simplicial clusters have the measures and perimeter of their model. The latter should come from the cylinder and isometry results already in Layer 2.
+- **Closing Layer 2** — the perimeter of bounded Lipschitz domains depends on GeometricMeasureTheory G6. The dimension-one versions of the boundary formulas would remove the n ≥ 2 hypotheses throughout Layers 2 and 3.
+- **Ehrhard symmetrisation** — Layer 6 has not started. It needs slicing along lines from the Isoperimetry roadmap, and the main theorem of Layer 7 depends on it.

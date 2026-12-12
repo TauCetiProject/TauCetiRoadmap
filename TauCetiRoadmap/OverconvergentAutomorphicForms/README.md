@@ -422,7 +422,7 @@ Define unitary coefficient eigenvariety as the relative tame-Hecke spectral alge
 - For classical refined unitary point, an algebraic vector tensored with a smooth refined vector has the stated locally algebraic weight and refinement. The zero vector supplies no eigensystem, even though it is locally algebraic.
 - An actual global unramified smooth twist of a classical refined unitary point changes the character on a uniformizer while retaining its algebraic exponents, in the arithmetic space with the resulting level and coefficients. At fixed weight and fixed finite level there are only finitely many classical refinements, whereas local unramified twists vary through Eˣ; those twists cannot all belong to the fixed classical space. A locally analytic weight with a nonintegral infinitesimal exponent is not classical by the definition.
 
-*Needs:* §0.6; the displayed finite-level automorphic function spaces and their completed integral lattice; CompletedCohomologyPartII Layers 1–3 for completion and actions; PadicFamilies §§2a.1–2a.14 and 2a.17 for slope charts, coherent Hecke spectra and the global component-image theorem under its relatively factorial cover hypothesis; the local regularity, weight-cover verification, quantitative classicality and semisimplicity targets in this subsection.
+*Needs:* §0.6; the displayed finite-level automorphic function spaces and their completed integral lattice; CompletedCohomologyPartII Layer 1 for torsion colimits and smooth and tame Hecke actions; CompletedCohomologyPartII §§2.1, 2.6 and 2.10 for completion, continuous actions and the unitary Banach completion; PadicFamilies §§2a.1–2a.14 and 2a.17 for slope charts, coherent Hecke spectra and the global component-image theorem under its relatively factorial cover hypothesis; the local regularity, weight-cover verification, quantitative classicality and semisimplicity targets in this subsection.
 
 ### Examples
 
@@ -606,7 +606,7 @@ The basic theory of these definitions has the following interfaces.
 
 - For rational weight pullback, prove specialization to the pulled-back character, identity and composition, and commutation with level and radius maps.
 - For integral weight pullback, prove the analogous comparison only under the stated flat formal and completion hypotheses or the actual AIP integral chart theorem.
-- For rational and integral fixed-radius form modules, prove sectionwise radius, level and weight maps, integral inclusion, and identity and composition. Arithmetic variants use the independently defined presentations of Layer 4.
+- For rational and integral fixed-radius form modules, prove sectionwise radius, level and weight maps, integral inclusion, and identity and composition. The arithmetic variants, on the independently defined presentations of Layer 4, are §4.5's.
 
 **Checks.**
 
@@ -614,7 +614,7 @@ The basic theory of these definitions has the following interfaces.
 - At the trivial weight it gives the structure sheaf of the new base. A character and its inverse specialize to different coefficient actions at a denominator 2.
 - The integral weight pullback along a flat compatible formal chart preserves a unit frame. Reduction modulo p is not flat over ℤₚ and cannot be substituted into this assertion without a separate integral comparison.
 
-For an actual polarization component c and admitted finite or infinite level, define the fixed-radius Hilbert form module at (κ,n,ε,c) as H⁰ of the specified coefficient sheaf on that domain times U, and integral fixed-radius Hilbert form module using the integral lattice. Define the arithmetic versions only after the independent arithmetic presentations of Layer 4. Their APIs are restrict radius for fixed-radius Hilbert form module, level change, weight pullback and integral inclusion. These are section modules; projective Banach assertions are later cuspidal theorems with substantially stronger hypotheses. Source: BHW Definition 6.8, p.1758, and §9.1, pp.1780–1781.
+For an actual polarization component c and admitted finite or infinite level, define the fixed-radius Hilbert form module at (κ,n,ε,c) as H⁰ of the specified coefficient sheaf on that domain times U, and integral fixed-radius Hilbert form module using the integral lattice. Their APIs are restrict radius for fixed-radius Hilbert form module, level change, weight pullback and integral inclusion. These are section modules; projective Banach assertions are later cuspidal theorems with substantially stronger hypotheses. Source: BHW Definition 6.8, p.1758, and §9.1, pp.1780–1781.
 
 **Checks.**
 
@@ -628,9 +628,8 @@ For an actual polarization component c and admitted finite or infinite level, de
 - The integral weight pullback of the trivial weight on a torsor with integral function descent gives the new base's O⁺; multiplying a rational frame by p changes the lattice and cannot be an integral unit trivialization.
 - The integral fixed-radius Hilbert form module for the trivial weight on an affinoid is its actual bounded-function ring; a function with norm greater than 1 is a rational section outside this lattice.
 - The integral fixed-radius Hilbert form module is closed under admitted radius restriction and contains zero; an equality after rational inclusion is already an equality in the lattice in the torsion-free setting. For a nontrivial character, a nonzero constant on the cover need not be a section.
-- The arithmetic fixed-radius versions remember polarization transport: a pure determinant element acts by κ(d)⁻¹w(d), rather than just κ(d)⁻¹. At w=t=x,F=ℚ,d=2 the former is 1 and the latter 1/2.
 
-*Needs:* §§2.2 and 3.1; AdicSpacesPartIV R5.7 for product coefficient functions; the stated formal flatness and completion hypotheses for integral weight maps. The arithmetic variants are constructed after Layer 4’s independent presentations.
+*Needs:* §§2.2 and 3.1; AdicSpacesPartIV R5.7 for product coefficient functions; the stated formal flatness and completion hypotheses for integral weight maps.
 
 ### 3.3 The positive-radius colimit
 
@@ -798,7 +797,17 @@ The basic theory of these definitions has the following interfaces.
 - For F=ℚ, the narrow class group is trivial and one component suffices. For a field with several narrow classes, dropping every but one component does not give the direct-sum quotient.
 - Two choices of representatives of the same class are identified by the supplied positive principal transport. A residual stabilizer must give the identity; an arbitrary unspecified scalar cannot be introduced as a choice isomorphism.
 
-*Needs:* §§4.1–4.3; Tau Ceti narrow class group finiteness and prime-to-p representatives; the supplied positive principal polarization transports.
+*Needs:* §§4.1–4.3 and 4.5 (arithmetic section modules); Tau Ceti narrow class group finiteness and prime-to-p representatives; the supplied positive principal polarization transports.
+
+### 4.5 Arithmetic fixed-radius form modules
+
+Define the arithmetic versions of the fixed-radius Hilbert form modules of §3.2 and of their integral versions, using the independent arithmetic presentations of §4.1, with the same APIs: radius restriction, level change, weight pullback and integral inclusion. Source: BHW Definition 6.8, p.1758, and §9.1, pp.1780–1781.
+
+**Checks.**
+
+- The arithmetic fixed-radius versions remember polarization transport: a pure determinant element acts by κ(d)⁻¹w(d), rather than just κ(d)⁻¹. At w=t=x,F=ℚ,d=2 the former is 1 and the latter 1/2.
+
+*Needs:* §3.2 (fixed-radius section modules and their APIs); §4.1 (the arithmetic coefficient equalizers).
 
 ### Examples
 
@@ -1250,7 +1259,7 @@ The basic theory of these definitions has the following interfaces.
 - On the modular toroidal cusp of §7.5 at κ=1, the toroidal extension of res_(∞,ε) sends q_1 to q_1 and its p-th power is the image q in V_(∞,1)^tor. For a finite transition, both routes send q_n to q_(n+1)^p; a map into the fixed tame equalizer would fail the first equality.
 - For a two-sheet split finite correspondence, trace of (1,1) is 2, and restricting before or after tracing gives 2. If the normalization divides by 2 at p=2, the rational normalized value is 1; that division is not multiplication by an integral unit. This distinguishes geometric restriction from normalized trace and tests the torsion diagram before rational normalization.
 
-*Needs:* §§3.2–3.3 and 7.1–7.3; §§4.1–4.3 for arithmetic transport; §§5.1–5.4 and 1.3 for the independent ordinary AIP comparison; §§6.3–6.5 for correspondence and expansion compatibility.
+*Needs:* §§3.2–3.3 and 7.1–7.3; §§4.1–4.3 and 4.5 for arithmetic transport; §§5.1–5.4 and 1.3 for the independent ordinary AIP comparison; §§6.3–6.5 for correspondence and expansion compatibility.
 
 ### 7.5 Toroidal extension and ordinary minimal coefficients
 

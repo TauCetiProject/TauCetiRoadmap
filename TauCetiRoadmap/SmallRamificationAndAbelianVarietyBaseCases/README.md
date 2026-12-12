@@ -10,8 +10,10 @@ geometric base cases. Finally, a realisation theorem for weight-two representati
 geometric results back to residual representations and supplies a precise table of terminal weights.
 
 The endpoint is a collection of independent base cases, rather than the full induction proving
-Serre's conjecture. The consumers are `ClassicalSerreModularity:R26.1`, `R26.5` and `R33.4`. In
-particular, the argument below never assumes the level-one modularity theorem it will help prove.
+Serre's conjecture. In particular, the argument below never assumes the level-one modularity
+theorem it will help prove. The base cases are used by Layers S3 and S4 of
+SerreModularityByCompatibleSystems; the discriminant bounds, the lifting and compatible-system
+inputs and the `GL₂`-type data have further users, listed under Downstream consumers below.
 Layer 5 specifies the minimal lifting, compatible-family, ordinary and potential-modularity
 statements needed by the terminal arguments, together with the shared raw compatible-system data
 and their representation operations. Finite flat group schemes, local reciprocity,
@@ -145,7 +147,7 @@ owner of the general result and the part used here.
 | `TauCetiRoadmap.NumberFieldArithmetic`, Layer 5 | Localisation of the different, completions and decomposition degrees |
 | `Tau Ceti NumberFieldArithmetic, Layer 6` | Compatibility of local ramification with global inertia |
 | `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.1.2, R07.1.7, R07.1.20, R07.1.23, R07.1.34–R07.1.39 | Étale Galois modules, Cartier duality, flat closure, simplicity, Oort–Tate order-p classification, Katz–Mazur extensions and gluing of Hom and Ext |
-| `ModularCurves`, Layers 0B–0C | Finite locally free closed subgroups, representable fppf quotients and exactness, used in the finite-flat filtrations |
+| `ModularCurves`, §§0.2, 0.3 and 0.10 | Finite locally free closed subgroups, representable fppf quotients and exactness, used in the finite-flat filtrations |
 | `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §R07.G5, `admissible-global-ext-vanishing` / `admissibleConnectedEtaleFiltration` | All-prime global Ext vanishing and the admissible connected–étale filtration over `ℤ`; §3.3 specializes at `ℓ = 2` after §3.2 establishes admissibility |
 | `FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.6.5` | Fontaine's strict different bound for a finite flat group scheme killed by p |
 | `AbelianSchemesAndArithmeticModuli A2` | Polarizations and isogenies to the dual abelian variety |
@@ -212,7 +214,9 @@ The normalized rational quantity in §1.1 is a specialization of these invariant
 Mathlib's `Representation.IsIrreducible`, composed with `Matrix.GeneralLinearGroup.toLin` on the
 natural module, supplies irreducibility. For `IsAbsolutelyIrreducible`, first extend the matrices
 through the native coefficient map to the algebraic closure, then apply this representation
-predicate.
+predicate. ArithmeticGaloisRepresentations §1.7 defines the same notion for a representation on a module,
+`ContinuousRep.IsAbsolutelyIrreducible`, in Burnside's form, with its equivalence with irreducibility
+over the algebraic closure.
 
 The group-scheme base-change functor is a functor on the existing finite locally free category. The
 exactness and point-action compatibilities needed by this roadmap are part of
@@ -937,6 +941,14 @@ Schoof, §7, pp. 858–859, gives the equation, the surjective `S₃`
 action on `J₀(11)[2]` and its simplicity; Mathlib’s Weierstrass invariants give the displayed
 computations.
 
+*Needs:* ArithmeticGaloisRepresentations §§1.1–1.7 for continuous representations, scalar extension,
+restriction, finite images and absolute irreducibility; ArithmeticGaloisRepresentations §§2.1–2.3
+for inertia, unramifiedness, tameness and the kernel-field Galois correspondence;
+ArithmeticGaloisRepresentations §§4.1–4.4 for oddness and images; ClassFieldTheory Layer 13 for the
+small abelian fields; Mathlib `ContinuousMonoidHom`, `Representation.IsIrreducible`,
+`IntermediateField.fixedField`, `IntermediateField.adjoin`, cyclotomic extensions and Weierstrass
+invariants.
+
 ### 2.1 Level-one residual representations
 
 Define `IsLevelOneResidual p ρ̄` for a continuous homomorphism `ρ̄:G_ℚ → GL₂(F)`, with F finite of characteristic p. Its three conditions are absolute
@@ -1034,6 +1046,15 @@ kernel field. The trivial character fixes a twist, a pair of twists multiplies t
 twisting multiplies the determinant by the square of the character. Those checks pin the direction
 and the power in the determinant formula.
 
+*Needs:* §2.0 for the residual carrier, its predicates and the curve `X₀(11)`;
+ArithmeticGaloisRepresentations §§1.1, 1.2, 1.4 and 1.7 for continuous representations, coefficient
+extension and twists, finite images and absolute irreducibility; ArithmeticGaloisRepresentations
+§§2.1–2.3 for inertia, Frobenius and the cyclotomic character; ArithmeticGaloisRepresentations
+§§4.1–4.4 for oddness and images; ClassFieldTheory Layer 13 for the small abelian fields; Mathlib
+`Field.absoluteGaloisGroup`, `ContinuousMonoidHom`, `Matrix.GeneralLinearGroup`,
+`Representation.IsIrreducible`, `DiscreteTopology`, `modularCyclotomicCharacter`,
+`WeierstrassCurve.Affine.Point.map`, `AddSubgroup.torsionBy` and `Matrix.GeneralLinearGroup.toLin'`.
+
 ### 2.2 Determinant and the tame case
 
 The determinant target asserts that a characteristic-two representation unramified outside two has
@@ -1119,8 +1140,8 @@ the oddness and kernel-field API, the tame and subgroup targets, the three-adic 
 totally complex thresholds. See Dieulefait–Pacetti, Theorem 1.1, §1.1, p. 3, and Khare, §1.1, p. 2.
 
 The combined target states that for p in `{2,3}`, `IsLevelOneResidual p ρ̄` is impossible. The algebraic-closure version follows by
-finite coefficient descent, with discrete target topology. This is the form consumed by R26.1 and by
-the 3-adic terminal step of R33.4. Khare, §8, pp. 29–30, also explains why the discriminant strategy
+finite coefficient descent, with discrete target topology. This is the form consumed by
+the 3-adic terminal step of SerreModularityByCompatibleSystems S4. Khare, §8, pp. 29–30, also explains why the discriminant strategy
 does not simply extend to all characteristics. The Ramanujan representation in characteristic eleven
 is a concrete reminder that a level-one nonexistence theorem cannot be asserted for every p.
 
@@ -1840,6 +1861,10 @@ dihedral-failure criterion used in §5.6. General
 restriction and image theory is supplied by ArithmeticGaloisRepresentations §§1.7, 4.6–4.7. Source:
 Snowden, §3.1, p. 6; Khare, Lemma 5.1, pp. 20–21.
 
+*Needs:* §2.0 for residual representations and `cyclotomicSubfield`; ArithmeticGaloisRepresentations
+§§1.2 and 1.7 for coefficient extension and absolute irreducibility; ArithmeticGaloisRepresentations
+§§4.6–4.7 for dihedral images, restriction and large image.
+
 **Checks.**
 
 - A reducible diagonal representation fails the condition.
@@ -2092,6 +2117,19 @@ and proof, pp. 15–18, and the proofs of Theorem 4.3, pp. 19–21; version of r
 244–245, and proof of Theorem 5.4, pp. 247–248. The terminal case at five also retains the
 crystalline or weight-two Steinberg member selected in Dieulefait–Pacetti, §2, Paso 6, p. 14.
 
+*Needs:* §§2.1 and 5.0a for level-one residual representations and condition (A1); §5.7 for the
+residual weight and ordinarity alternatives; AlgebraicModularFormsAndSerreWeights §§4.1–4.5 for the
+Serre weight; AlgebraicModularFormsAndSerreWeights §6.2 for the classical attachments that carry
+modularity between members; ArithmeticGaloisRepresentations §§1.1, 1.2, 1.5, 1.6, 1.7, 1.9 and 1.10
+for continuous representations, their operations, coefficient fields, lattices, semisimplicity,
+reduction and Teichmüller lifts; ArithmeticGaloisRepresentations §§2.2–2.4 and 2.6 for Frobenius
+polynomials, ramification, the cyclotomic character and Weil–Deligne parameters with monodromy;
+ArithmeticGaloisRepresentations §4.1 for oddness; ArithmeticGaloisRepresentations §§5.1 and 5.3 for
+recognition by Frobenius polynomials; ArithmeticGaloisRepresentations §6.1 for the elliptic Tate
+system; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P5, R07.P5a, R07.P7.1 and R07.3.0 for the
+de Rham, crystalline, semistable and labelled-weight predicates; GL2AutomorphicRepresentationsAndTransfer
+§§R17.6.17–R17.6.19 for the transfer comparisons.
+
 #### 5.0e Ordinary modularity and exact level
 
 Apply LocalGaloisDeformationRings §0.3 / `RankTwoOrdinaryEndpoints` and §§5.4–5.5 to the
@@ -2123,6 +2161,15 @@ AlgebraicModularFormsAndSerreWeights §R15.5A.2. Include the latter, at the resi
 this target. Sources: Khare–Wintenberger, proof of Theorem 5.4, pp. 247–248, and the ordinary
 argument of Dieulefait–Pacetti, §2, Paso 6, p. 14. This makes level one a theorem with local
 hypotheses, rather than a consequence of modularity alone.
+
+*Needs:* LocalGaloisDeformationRings §§0.3, 5.4 and 5.5 for the ordinary and endpoint local
+alternatives; AlgebraicModularFormsAndSerreWeights §§4.1–4.5 for the residual inertia characters and
+the weight normalization; AlgebraicModularFormsAndSerreWeights §6.2 for the classical attachments;
+GL2AutomorphicRepresentationsAndTransfer §R17.6.4 for the conductor away from p;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P5, R07.P7.1 and R07.3.0 for the crystalline and
+semistable predicates and labelled weights; ArithmeticGaloisRepresentations §§1.7 and 1.9 for
+irreducibility and residual semisimplification; ArithmeticGaloisRepresentations §§2.2 and 2.3 for
+ramification and inertia characters; ArithmeticGaloisRepresentations §4.1 for oddness.
 
 ### 5.1 Abelian varieties of GL₂-type
 
@@ -2185,6 +2232,15 @@ The supplied `traceDegreeSubfield` theorem gives equal multiplicities of the K-e
 freeness of rank `2 dim A / [K:ℚ] = 2`; its hypotheses include a unital K-action. Isogeny transport
 uses the invertibility of an isogeny in the rational endomorphism category, whose underlying notion
 is `TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`.
+
+*Needs:* §5.0c for the correspondence action on the modular Jacobian `J₀(23)`; ModularCurves Layer 10
+and JacobianChallenge §§E.1–E.7 for that curve and its Jacobian; Tau Ceti
+`TauCeti.AlgebraicGeometry.AbelianVariety`, its `dim` and `End`, and
+`TauCeti.AlgebraicGeometry.AbelianVariety.IsIsogeny`; AbelianSchemesAndArithmeticModuli §§A6.1, A6.8
+and A6.10–A6.12 for quasi-inverses of isogenies, the rational endomorphism algebra, its Tate action
+and `traceDegreeSubfield`; ArithmeticGaloisRepresentations §§1.1 and 1.2 for continuous
+representations, coefficient extension and restriction; ArithmeticGaloisRepresentations §6.4 /
+`TateModule.lambdaTateModule`.
 
 **Checks.**
 
@@ -2418,6 +2474,13 @@ Dieulefait–Pacetti, Paso 6, p. 14, for the 3-adic cases, and Khare–Wintenber
 Theorem 4.3, pp. 20–21 of the arXiv version, for the three `p+1` cases. This argument is independent
 of residual irreducible modularity.
 
+*Needs:* §5.0e for the Skinner–Wiles statement and the exact level; §2.1 for the mod-p cyclotomic
+character and `1 ⊕ ω_p`; AlgebraicModularFormsAndSerreWeights §4.12 for the Fontaine–Laffaille
+residual characters; Mathlib `NumberField.abs_discr_gt_two` and
+`NumberField.not_dvd_discr_iff_isUnramifiedIn` for the absence of everywhere-unramified characters,
+and `CuspForm.rank_eq_zero_of_weight_lt_twelve`, `ModularForm.dimension_level_one` and
+`ModularForm.rank_eq_one_add_rank_cuspForm` for the cusp-form dimensions.
+
 ### 5.8 Excluding weight two
 
 The weight-two exclusion asserts that, in every characteristic p, there is no level-one residual
@@ -2479,7 +2542,7 @@ eleven without this exception. The version of record, Annals of Mathematics 169 
 p. 247, explicitly restricts its weight-fourteen conclusion to `p ≠ 11`. The theorem here uses that
 published restriction and the complete local case split. Its dependencies are
 AlgebraicModularFormsAndSerreWeights R15.4 and the weight-two exclusion, not a weight-ten induction
-from R26.
+through Khare's level-one argument.
 
 ### 5.11 The small-weight theorem
 
@@ -2540,7 +2603,7 @@ families, in addition to recognition within a family by common Frobenius polynom
 - A reducible residual representation fails (A1), and belongs to the ordinary modularity interface
   rather than this target.
 
-Paso 6 is the terminal application used by `ClassicalSerreModularity:R33.4`. Start with an
+Paso 6 is the terminal application used by `SerreModularityByCompatibleSystems:S4`. Start with an
 almost strictly compatible system with empty ramification set whose original 5-adic member is
 continuous, odd, finitely ramified and de Rham at five with weights `{0,w−1}`, `w ≥ 2`. Require a
 stable lattice with residual (A1), equivalently the non-bad-dihedral condition here together with
@@ -2553,7 +2616,12 @@ with its own de Rham and residual hypotheses. Its modularity then propagates wit
 family by their common Frobenius polynomials. If the weight is six, the minimal weight-two Steinberg lift would realise a positive-dimensional semistable
 abelian variety good away from five, contradicting Schoof.
 
-The target states these two branches with the original member’s hypotheses above. Its inputs are
+The target states these two branches with the original member’s hypotheses above. By §5.11 these
+hypotheses are never met: the residual representation of the original 5-adic member is odd,
+absolutely irreducible and unramified outside five, hence of level one in characteristic five, and
+`not_isLevelOneResidual_of_mem_two_three_five_seven` excludes it; that corollary rests on §§5.7–5.9
+and not on this section. The target keeps the conditional form of Dieulefait–Pacetti's Paso 6, in
+which SerreModularityByCompatibleSystems S4 uses it. Its inputs are
 §5.0d, the modularity transfer at five, Tate–Serre, the ordinary terminal theorem,
 the `p+1` exclusion at five and the dihedral classification, which makes (A1) automatic at five. The level-one hypothesis is used to eliminate the bad-dihedral branch; it is not
 a replacement for this check in systems with nonempty ramification set. Dieulefait–Pacetti, §2, Paso
@@ -2594,15 +2662,15 @@ index or declaration name carries no mathematical proof.
 
 | Row | Hypotheses and conclusion | Supplier | Consumer and local check |
 | --- | --- | --- | --- |
-| Tate | Finite characteristic-two coefficients, continuous absolutely irreducible residual representation, unramified outside two: impossible; all weights | `tate_no_levelOne_char_two` | R26.1 and the characteristic-two base case; determinant oddness is automatic |
-| Serre | Finite characteristic-three coefficients, odd absolutely irreducible residual representation, unramified outside three: impossible; all weights | `serre_no_levelOne_char_three` | R26.1 and R33.4's 3-adic member; check oddness and ramification |
-| Fontaine | Abelian variety over `ℚ`, good reduction at every prime: dimension zero | `dim_eq_zero_of_goodReduction_everywhere` at `K = ℚ` | R26.5 through weight two; verify good reduction at p as well as away from p |
-| Schoof | Abelian variety over `ℚ`, semistable at `ℓ` and good away from `ℓ ∈ {2,3,5,7,13}`: dimension zero | §4.9 | R26.5 at weights `p+1`, and R33.4 at `ℓ = 5`; check semistability and the exact prime set |
-| Weight two | Level-one absolutely irreducible residual representation of weight two, any p: impossible | §5.8 | R26.5; check actual Serre weight, minimal crystallinity and (A1) |
-| Selected `p+1` | Level-one residual representation, p in `{5,7,13}`, weight `p+1`: impossible | §5.9 | R26.5; check the Steinberg weight-two lift and reduction type |
-| Ordinary terminal members | Irreducible odd crystalline p-adic member of weight k, unramified outside p, with reducible reduction, at (3,2), (3,4), (5,6), (7,8), (13,14): impossible | §5.7 | R33.4 and R26.5; check ordinarity, p-distinguishedness and level-one local–global compatibility |
-| Small weights | Level-one residual representation with actual weight between two and eight, or weight fourteen with `p ≠ 11`: impossible | §5.11 | R26.5; retain the actual-weight convention and the exception at eleven |
-| Paso 6 | Almost strictly compatible system with empty ramification set; original 5-adic member continuous, odd, finitely ramified, de Rham of weights `{0,w−1}`, `w ≥ 2`, with stable lattice and residual (A1): residual weights two and four give modularity of the original system; weight six is impossible | §5.12 | R33.4; check the original member’s lifting hypotheses, minimal lift, compatibility and the modularity transfer at five |
+| Tate | Finite characteristic-two coefficients, continuous absolutely irreducible residual representation, unramified outside two: impossible; all weights | `tate_no_levelOne_char_two` | The characteristic-two base case; determinant oddness is automatic |
+| Serre | Finite characteristic-three coefficients, odd absolutely irreducible residual representation, unramified outside three: impossible; all weights | `serre_no_levelOne_char_three` | S4's 3-adic member; check oddness and ramification |
+| Fontaine | Abelian variety over `ℚ`, good reduction at every prime: dimension zero | `dim_eq_zero_of_goodReduction_everywhere` at `K = ℚ` | Verify good reduction at p as well as away from p |
+| Schoof | Abelian variety over `ℚ`, semistable at `ℓ` and good away from `ℓ ∈ {2,3,5,7,13}`: dimension zero | §4.9 | S4 at `ℓ = 5`; check semistability and the exact prime set |
+| Weight two | Level-one absolutely irreducible residual representation of weight two, any p: impossible | §5.8 | Check actual Serre weight, minimal crystallinity and (A1) |
+| Selected `p+1` | Level-one residual representation, p in `{5,7,13}`, weight `p+1`: impossible | §5.9 | S4 at `p = 5`; check the Steinberg weight-two lift and reduction type |
+| Ordinary terminal members | Irreducible odd crystalline p-adic member of weight k, unramified outside p, with reducible reduction, at (3,2), (3,4), (5,6), (7,8), (13,14): impossible | §5.7 | S4; check ordinarity, p-distinguishedness and level-one local–global compatibility |
+| Small weights | Level-one residual representation with actual weight between two and eight, or weight fourteen with `p ≠ 11`: impossible | §5.11 | Retain the actual-weight convention and the exception at eleven |
+| Paso 6 | Almost strictly compatible system with empty ramification set; original 5-adic member continuous, odd, finitely ramified, de Rham of weights `{0,w−1}`, `w ≥ 2`, with stable lattice and residual (A1): residual weights two and four give modularity of the original system; weight six is impossible; by §5.11 no such system exists | §5.12 | S4; check the original member’s lifting hypotheses, minimal lift, compatibility and the modularity transfer at five |
 
 **Checks.**
 
@@ -2620,7 +2688,7 @@ There are three additional branches whose theorems have other owners. A solvable
 Langlands–Tunnell in `GL2AutomorphicRepresentationsAndTransfer:R17.5`, and in characteristic two by
 Rohrlich–Tunnell in `R17.6`. The reducible-reduction cases needed here are precisely those of §5.7.
 Failure of (A1) away from level one belongs to `ClassicalSerreModularity:R27.1` and
-`ClassicalSerreModularity:R33.2`. The arithmetic dihedral classification here addresses level one
+`SerreModularityByCompatibleSystems:S2`. The arithmetic dihedral classification here addresses level one
 only. These branches remain supplier applications and are not additional nonexistence claims in the
 table.
 
@@ -2641,12 +2709,18 @@ at weights twelve and fourteen in characteristic eleven.
 
 ### Dependencies
 
-Layers 2–5. ClassicalSerreModularity consumes the table; it is not a prerequisite.
+Layers 2–5. SerreModularityByCompatibleSystems consumes the table; it is not a prerequisite.
 
 ## Downstream consumers
 
-ClassicalSerreModularity R26.1 and R26.5 use the residual and geometric base cases; R33.4 uses the
-terminal compatible-system arguments. The table records the actual weight, coefficient, ramification
+SerreModularityByCompatibleSystems uses the base cases. Its Layer S3 uses the level-one dihedral
+exception of §5.6. Its Layer S4 uses Layers 2 and 4 and §§5.3–5.4, 5.6–5.7, 5.9 and 5.12: the
+characteristic-three residual base case, Schoof's theorem, Snowden's realisation, the `p+1`
+exclusion at five and the terminal compatible-system arguments.
+SmallRamificationAndAbelianVarietyBaseCasesPartII uses the normalised local differents of §1.1,
+Poitou's lower bound of §1.7 and the degree table of §1.9. AutomorphicGaloisRepresentationsPartII
+uses the raw compatible-system data of §5.0d, and ClassicalSerreModularity uses §§5.0b–5.0e and
+5.1–5.4. The table records the actual weight, coefficient, ramification
 and image hypotheses needed at each transition. Its exceptional characteristic-eleven rows are not
 exclusions.
 

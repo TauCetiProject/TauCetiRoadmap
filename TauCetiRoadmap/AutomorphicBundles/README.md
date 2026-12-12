@@ -190,7 +190,7 @@ The API:
 
 *Needs:* ShimuraData §§4.2–4.3, 4.9 (type and centre hypotheses, shared central subtorus,
 quotient morphism and kernel);
-TauCetiRoadmap.ReductiveGroups Layers 1, 3–4, 6 (representations, quotients, character lattices
+TauCetiRoadmap.ReductiveGroups Layers 1, 3, 4 and 6 (representations, quotients, character lattices
 of tori, centre and central isogenies).
 *Lean:* none; specified in the README only.
 
@@ -225,8 +225,8 @@ SchemeAndStackFoundations §1.23, with characteristic-zero averaging.
 *Source:* [Milne90], III §8, pp.63–64.
 
 *Needs:* 0.1 (`centralSplitQuotient`); AlgebraicModuliForArithmeticGeometry §5.3
-`ArithmeticModuli.tame_finite_flat_descent` (finite-algebra descent); SchemeAndStackFoundations Layer 1
-(§1.23).
+`ArithmeticModuli.tame_finite_flat_descent` (finite-algebra descent); SchemeAndStackFoundations §1.23
+(tame stacks and their local quotient presentations).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -313,7 +313,9 @@ The API:
 - `associatedCoefficient_baseChange`: formation commutes with base change along `S′ → S`.
 - `associatedCoefficient_rank`: `P ×^G V` is locally free of rank `rk V`.
 
-*Needs:* SchemeAndStackFoundations Layer 1 (§1.15 (`Groups.IsTorsor`), §1.1);
+*Needs:* SchemeAndStackFoundations §§1.1, 1.15 and 1.16 (fpqc descent, `Groups.IsTorsor`, contracted
+products); AlgebraicVectorBundles Layers 2, 3 and 4 (the labels L0B–L2: finite locally free sheaves,
+polynomial operations, linear schemes);
 AlgebraicModuliForArithmeticGeometry §3.1 (`spaceFpqcQuasicoherentDescent`); Tau Ceti
 `TauCeti.CommHopfAlgCat.isPullback_fppfQuotientTorsor`.
 *Lean:* none; specified in the README only.
@@ -606,10 +608,10 @@ propagation are supplied by §7.0i.
 p.21; Proposition 6.1, pp.41–42; [CS], §2.3 Lemma 2.3.2, pp.668–669.
 
 *Needs:* 1.1 (`finiteTensorStabilizer`); ShimuraVarieties §7.0i
-(`TauCeti.Shimura.abelian_absolute_hodge`, including its family form), Layer 5
+(`TauCeti.Shimura.abelian_absolute_hodge`, including its family form); ShimuraVarieties §5.0
 (the chosen Hodge-type universal family); PELModuli M1.7 (the moduli problem `M_H` and its universal family), M5.2 (the Siegel moduli `A_{g,D,n}`);
-AbelianSchemesAndArithmeticModuli A4 (`AbelianH1dR` with its Hodge sequence and Gauss–Manin
-connection, `AbelianTate`, `exteriorCohomology`).
+AbelianSchemesAndArithmeticModuli §§A4.1, A4.3 and A4.4 (`AbelianTate`, `AbelianH1dR` with its Hodge
+sequence and Gauss–Manin connection, `exteriorCohomology`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -642,10 +644,11 @@ The API:
   Gal(Ebar/E), hence descend to E.
 
 *Needs:* 1.1 (`finiteTensorStabilizer`); 1.2 (`absoluteHodgePropagation`);
-AbelianSchemesAndArithmeticModuli A4 (`AbelianH1dR` with its Hodge sequence and Gauss–Manin
-connection, `AbelianTate`, `exteriorCohomology`); PELModuli M1.7 (fine-level universal abelian
-families); ShimuraVarieties Layer 5 (canonical Siegel and PEL models and their universal families);
-ShimuraVarieties Layer 8 (the canonical finite étale tower and Hecke spans over the reflex field).
+AbelianSchemesAndArithmeticModuli §§A4.1, A4.3 and A4.4 (`AbelianTate`, `AbelianH1dR` with its Hodge
+sequence and Gauss–Manin connection, `exteriorCohomology`); PELModuli M1.7 (fine-level universal abelian
+families); ShimuraVarieties §§5.0 and 5.13 (the rational Siegel moduli with their universal families, and
+the Siegel canonical model); ShimuraVarieties §§8.1–8.4 and 8.8 (the canonical finite étale tower and
+Hecke spans over the reflex field, in the abelian-type lane).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -731,8 +734,10 @@ good prime is additional model-specific work, not an all-prime consequence.
 *Source:* [Milne90], III §3, p.58; Theorem 4.3, pp.59–60; Example 4.4(a), p.60; [AG], §3.5,
 Proposition 3.5.1 and proof, pp.421–422.
 
-*Needs:* 1.4 (`tensorFrameTorsor`); 1.5 (`filtrationReduction`); ShimuraVarieties Layer 4 (special
-points and reciprocity).
+*Needs:* 1.4 (`tensorFrameTorsor`); 1.5 (`filtrationReduction`); ShimuraVarieties §§4.1–4.4, 4.7 and
+4.11 (special points and reciprocity: the Artin convention, reflex norms, finite-level reciprocity, the
+canonical-model condition, existence and density of special points, Hecke translation over the reflex
+field).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -776,8 +781,9 @@ preferred frame, a numerical period or a trivialization of the period torsor.
 
 *Source:* [Milne90], III Theorem 4.1, p.59; Example 4.2(b), p.59; Remark 4.5, p.60.
 
-*Needs:* 1.6 (`hodgeCanonicalPrincipalBundle`); ShimuraVarieties Layer 4 (special points and
-reciprocity).
+*Needs:* 1.6 (`hodgeCanonicalPrincipalBundle`); ShimuraVarieties §§4.1–4.4 (special points and
+reciprocity: the Artin convention, reflex norms, finite-level reciprocity, the canonical-model
+condition).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -824,8 +830,8 @@ identity and composition laws. Trace on coherent sections is a separate Layer 12
 *Source:* [Milne90], III Proposition 2.1(a), p.55; Proposition 3.2, p.58; Remark 4.5(i–ii), p.60.
 
 *Needs:* 1.9 (`abelianCanonicalPrincipalBundle`); ShimuraVarieties Layer 1 (the analytic tower, level
-maps and Hecke translations); ShimuraVarieties Layer 8 (the canonical finite étale tower and Hecke spans
-over the reflex field).
+maps and Hecke translations); ShimuraVarieties §§8.1–8.4 and 8.8 (the canonical finite étale tower and
+Hecke spans over the reflex field, in the abelian-type lane).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -892,9 +898,9 @@ pp.15–17.
 
 *Needs:* 0.4, 0.6–0.7, 1.1, 1.4–1.6 (tensor frames and the elliptic case);
 ShimuraVarieties Layers 1–2 (arithmetic towers, algebraic datum maps and Baily–Borel boundary);
-ShimuraData Layer 3 (homogeneous variation and compact dual);
+ShimuraData §§3.1, 3.7 and 3.8 (variations, the Hodge-filtration parabolic and the compact dual);
 ComplexComparisonPartII C0, C2 (coherent analytification and projective GAGA);
-AbelianSchemesAndArithmeticModuli A4 (elliptic Gauss–Manin connection).
+AbelianSchemesAndArithmeticModuli §A4.3 (elliptic Gauss–Manin connection).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -921,8 +927,9 @@ controls principal automorphisms.
 *Source:* [Milne88], Theorem 3.10 and Corollary 3.11, pp.18–20.
 
 *Needs:* 2.1 (`generalComplexStandardPrincipalBundle`);
-1.9 (`abelianCanonicalPrincipalBundle`); ShimuraVarieties Layer 7 (conjugation of connected
-Shimura data); 2.4 (`generalConnectedReduction`).
+1.9 (`abelianCanonicalPrincipalBundle`); ShimuraVarieties §§7.5, 7.8, 7.9 and 7.10 (conjugation of
+connected Shimura data: the marked conjugated datum, the marked comparison, its completed symmetry and
+its independence of the marked point); 2.4 (`generalConnectedReduction`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -943,8 +950,8 @@ restriction on principal automorphisms. Use the corrected order-two injection in
 *Source:* [Milne88], §9 Lemmas 9.3–9.4, pp.33–34.
 
 *Needs:* 2.1 (`generalComplexStandardPrincipalBundle`);
-ShimuraData §§3.8–3.9 (compact dual); ShimuraVarieties Layer 7 (conjugation of connected Shimura
-data).
+ShimuraData §§3.8–3.9 (compact dual); ShimuraVarieties §§7.5 and 7.8 (conjugation of connected
+Shimura data: the marked conjugated datum and the marked comparison).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -983,7 +990,9 @@ Do not invoke the stronger rational-point assertion in §8.1, which its footnote
 
 *Needs:* 2.1 (`generalComplexStandardPrincipalBundle`);
 2.3 (`adjointJetRealization`); 1.9 (`abelianCanonicalPrincipalBundle`);
-ShimuraVarieties Layer 7 (conjugation of connected Shimura data).
+ShimuraVarieties §§7.1–7.3, 7.5 and 7.8 (conjugation of connected Shimura data: the simple simply
+connected reduction, the auxiliary totally real splitting, the type-`A₁` subdata, the marked conjugated
+datum and the marked comparison).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -1007,9 +1016,9 @@ carrier for this construction.
 
 *Needs:* 2.1 (`generalComplexStandardPrincipalBundle`);
 2.2 (`connectedPrincipalConjugation`); 2.4 (`generalConnectedReduction`);
-0.1 (`centralSplitQuotient`); ShimuraVarieties
-Layer 7 (conjugation of connected Shimura data); ShimuraVarieties §8.22 (canonical towers for
-general data).
+0.1 (`centralSplitQuotient`); ShimuraVarieties §§7.5, 7.8–7.11 and 7.13 (conjugation of connected
+Shimura data: the marked comparison with its completed symmetry and independence, the reflex-field
+descent cocycle and its continuity); ShimuraVarieties §8.22 (canonical towers for general data).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -1051,8 +1060,9 @@ Milne III Theorem 6.2.
 *Source:* [Milne90], III Theorem 4.1, p.59; Remark 4.5, p.60; Theorem 6.2, p.62.
 
 *Needs:* 2.5 (`generalPrincipalModel`); 2.6 (`generalCompactDualMap`);
-2.4 (`generalConnectedReduction`); ShimuraVarieties Layer 7 (conjugation of connected Shimura
-data).
+2.4 (`generalConnectedReduction`); ShimuraVarieties §§7.5, 7.8, 7.10 and 7.11 (conjugation of
+connected Shimura data: the marked comparison, its independence of the marked point and the descent
+cocycle).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -1237,8 +1247,9 @@ The API:
   induced map of v∘u is the composite of the induced map of v with the induced map of u; all datum,
   level, field and model hypotheses remain fixed.
 
-*Needs:* 0.1 (`centralSplitQuotient`); 1.10 (`principalHeckePullback`); ShimuraVarieties Layer 8 (the
-canonical finite étale tower and Hecke spans over the reflex field); ShimuraVarieties Layer 1 (the
+*Needs:* 0.1 (`centralSplitQuotient`); 1.10 (`principalHeckePullback`); ShimuraVarieties §§8.1–8.4 and
+8.8 (the canonical finite étale tower and Hecke spans over the reflex field, in the abelian-type lane);
+ShimuraVarieties Layer 1 (the
 analytic tower, level maps and Hecke translations).
 *Lean:* none; specified in the README only.
 
@@ -1283,8 +1294,9 @@ The API:
   level, field and model hypotheses remain fixed.
 
 *Needs:* 3.1 (`automorphicVectorBundle`); 1.6 (`hodgeCanonicalPrincipalBundle`); ShimuraVarieties §P.3
-(homogeneous variation) and ShimuraData §§3.1–3.6 (variations of Hodge structure); AbelianSchemesAndArithmeticModuli A4 (`AbelianH1dR` with its Hodge
-sequence and Gauss–Manin connection, `AbelianTate`, `exteriorCohomology`).
+(homogeneous variation) and ShimuraData §§3.1–3.6 (variations of Hodge structure); AbelianSchemesAndArithmeticModuli
+§§A4.1, A4.3 and A4.4 (`AbelianTate`, `AbelianH1dR` with its Hodge sequence and Gauss–Manin connection,
+`exteriorCohomology`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -1308,8 +1320,8 @@ twists and Hecke pullbacks. The comparison does not add crystalline or `B_dR` as
 *Source:* [AG], Proposition 3.3.1; Proposition 3.5.1, pp.418–422; [Milne90], III §6, pp.61–62.
 
 *Needs:* 3.4 (`bettiCoefficientLocalSystem`); 3.5 (`etaleCoefficientLocalSystem`); 3.6
-(`filteredDeRhamCoefficient`); AbelianSchemesAndArithmeticModuli A4 (`AbelianH1dR` with its Hodge
-sequence and Gauss–Manin connection, `AbelianTate`, `exteriorCohomology`).
+(`filteredDeRhamCoefficient`); AbelianSchemesAndArithmeticModuli §§A4.1, A4.3 and A4.4 (`AbelianTate`,
+`AbelianH1dR` with its Hodge sequence and Gauss–Manin connection, `exteriorCohomology`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -1501,9 +1513,9 @@ The API:
   induced map of v∘u is the composite of the induced map of v with the induced map of u; all datum,
   level, field and model hypotheses remain fixed.
 
-*Needs:* 3.1 (`automorphicVectorBundle`); ShimuraCompactifications Layer 6 (§6.1 `SemiAbelianScheme`,
-§6.7 `UniversalDegeneration`); ShimuraCompactifications Layer 7 (§7.3 `IntegralToroidalModel`,
-§7.4 `IntegralToroidalModel.formalCompletion`).
+*Needs:* 3.1 (`automorphicVectorBundle`); ShimuraCompactifications §§6.1 and 6.7 (`SemiAbelianScheme`,
+`UniversalDegeneration`); ShimuraCompactifications §§7.3 and 7.4 (`IntegralToroidalModel`,
+`IntegralToroidalModel.formalCompletion`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -1524,9 +1536,9 @@ compactification alone does not establish the gluing or uniqueness.
 
 *Source:* [Milne90], V §6 Theorem 6.1, p.90.
 
-*Needs:* 5.1 (`boundaryCoefficientChart`); ShimuraCompactifications Layer 2 (§2.3 `ToroidalSpace`,
-§2.6 `ToroidalSpace.smooth_normalCrossings`, §2.7 `ToroidalSpace.algebraization`); ShimuraCompactifications Layer 6
-(§6.1 `SemiAbelianScheme`, §6.7 `UniversalDegeneration`); AlgebraicModuliForArithmeticGeometry §3.1
+*Needs:* 5.1 (`boundaryCoefficientChart`); ShimuraCompactifications §§2.3, 2.6 and 2.7 (`ToroidalSpace`,
+`ToroidalSpace.smooth_normalCrossings`, `ToroidalSpace.algebraization`); ShimuraCompactifications §§6.1
+and 6.7 (`SemiAbelianScheme`, `UniversalDegeneration`); AlgebraicModuliForArithmeticGeometry §3.1
 (`spaceFpqcQuasicoherentDescent`).
 *Lean:* none; specified in the README only.
 
@@ -1570,8 +1582,8 @@ The API:
   and model hypotheses remain fixed.
 
 *Needs:* 5.1 (`boundaryCoefficientChart`); 3.1 (`automorphicVectorBundle`);
-ShimuraCompactifications Layer 2 (§2.3 `ToroidalSpace`, §2.6 `ToroidalSpace.smooth_normalCrossings`,
-§2.7 `ToroidalSpace.algebraization`); 5.2 (`canonicalExtensionGluing`).
+ShimuraCompactifications §§2.3, 2.6 and 2.7 (`ToroidalSpace`, `ToroidalSpace.smooth_normalCrossings`,
+`ToroidalSpace.algebraization`); 5.2 (`canonicalExtensionGluing`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -1609,8 +1621,8 @@ The API:
   map of v∘u is the composite of the induced map of v with the induced map of u; all datum, level,
   field and model hypotheses remain fixed.
 
-*Needs:* 5.3 (`canonicalExtension`); ShimuraCompactifications Layer 2 (§2.3 `ToroidalSpace`,
-§2.6 `ToroidalSpace.smooth_normalCrossings`, §2.7 `ToroidalSpace.algebraization`).
+*Needs:* 5.3 (`canonicalExtension`); ShimuraCompactifications §§2.3, 2.6 and 2.7 (`ToroidalSpace`,
+`ToroidalSpace.smooth_normalCrossings`, `ToroidalSpace.algebraization`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -1632,9 +1644,9 @@ pushforwards and section spaces, with coherent composition laws.
 
 *Source:* [HarrisLoc], §1.4, Theorem 1.4.2 and (1.4.3), p.10.
 
-*Needs:* 5.3 (`canonicalExtension`); 5.4 (`subcanonicalExtension`); ShimuraCompactifications Layer 4
-(§4.1 `ToroidalRefinement`, §4.4 `ToroidalRefinement.choice_comparison`, §4.9 `ToroidalRefinement.pushforward_boundaryIdeal`,
-§4.10 `ToroidalRefinement.cohomology_iso`).
+*Needs:* 5.3 (`canonicalExtension`); 5.4 (`subcanonicalExtension`); ShimuraCompactifications §§4.1,
+4.4, 4.9 and 4.10 (`ToroidalRefinement`, `ToroidalRefinement.choice_comparison`,
+`ToroidalRefinement.pushforward_boundaryIdeal`, `ToroidalRefinement.cohomology_iso`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -1656,8 +1668,9 @@ theorem about higher direct images.
 
 *Source:* [LanIntro], §4.2.7, p.49; [HarrisLoc], §1.4, (1.4.3), pp.10–11.
 
-*Needs:* 5.5 (`refinementCanonicalExtension`); ShimuraCompactifications Layer 4 (§4.1 `ToroidalRefinement`,
-§4.4 `ToroidalRefinement.choice_comparison`, §4.9 `ToroidalRefinement.pushforward_boundaryIdeal`, §4.10 `ToroidalRefinement.cohomology_iso`).
+*Needs:* 5.5 (`refinementCanonicalExtension`); ShimuraCompactifications §§4.1, 4.4, 4.9 and 4.10
+(`ToroidalRefinement`, `ToroidalRefinement.choice_comparison`, `ToroidalRefinement.pushforward_boundaryIdeal`,
+`ToroidalRefinement.cohomology_iso`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -1770,8 +1783,8 @@ all-prime integral extension follows from this rationality statement.
 *Source:* [Milne90], V §6 Theorem 6.2, p.91.
 
 *Needs:* 5.3 (`canonicalExtension`); 5.2 (`canonicalExtensionGluing`); 5.4
-(`subcanonicalExtension`); 0.9 (`coefficientGaloisDescent`); ShimuraCompactifications Layer 2
-(§2.3 `ToroidalSpace`, §2.6 `ToroidalSpace.smooth_normalCrossings`, §2.7 `ToroidalSpace.algebraization`); 3.1
+(`subcanonicalExtension`); 0.9 (`coefficientGaloisDescent`); ShimuraCompactifications §§2.3, 2.6 and
+2.7 (`ToroidalSpace`, `ToroidalSpace.smooth_normalCrossings`, `ToroidalSpace.algebraization`); 3.1
 (`automorphicVectorBundle`).
 *Lean:* none; specified in the README only.
 
@@ -1824,9 +1837,9 @@ The API:
   are the extensions 5.3 and 5.4 of the automorphic bundle of `W`.
 
 *Needs:* 0.4 (`associatedCoefficient`); 5.3 (`canonicalExtension`); 5.4 (`subcanonicalExtension`);
-ShimuraCompactifications Layer 7 (§7.3 `IntegralToroidalModel`, §7.4 `IntegralToroidalModel.formalCompletion`,
-§7.21 `IntegralToroidalModel.formallyCanonical`); ShimuraCompactifications Layer 6 (§6.1 `SemiAbelianScheme`,
-§6.7 `UniversalDegeneration`); ShimuraCompactifications Layer 4 (§4.9 `ToroidalRefinement.pushforward_boundaryIdeal`).
+ShimuraCompactifications §§7.3, 7.4 and 7.21 (`IntegralToroidalModel`, `IntegralToroidalModel.formalCompletion`,
+`IntegralToroidalModel.formallyCanonical`); ShimuraCompactifications §§6.1 and 6.7 (`SemiAbelianScheme`,
+`UniversalDegeneration`); ShimuraCompactifications §4.9 (`ToroidalRefinement.pushforward_boundaryIdeal`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -2590,7 +2603,7 @@ The API:
 3.6–3.8; 5.7; PadicHodgeTheory §§2.1–2.4
 (completed structure sheaves, periods on affinoid perfectoids and profinite products,
 structural de Rham sheaves, rational acyclicity, Poincaré and Faltings),
-§0.1 (the Tate–Sen input from PadicPeriodRings §§1.1–1.5 and 2),
+§0.1 (the Tate–Sen and de Rham-ring input from PadicPeriodRings §§1.1–1.9, 2.1–2.8, 3.1–3.3),
 §§7.1–7.3 (relative `B_dR⁺` local systems, filtered connections and the relative
 Hodge–Tate filtration, including its first step); ComplexComparisonPartII C5.6
 (nilpotent-residue canonical extensions); EnhancedDerivedSheaves Layers E1, E2:towers
@@ -3813,8 +3826,9 @@ kernel comparison in the course notes does not prove a full Dolbeault resolution
 *Source:* [LanIntro], §4.2.7, pp.49–50; [HarrisLog], p.3, degree-zero kernels only.
 
 *Needs:* 11.1 (`classicalForms`); 11.2 (`cuspForms`); 3.2 (`automorphicAnalyticComparison`); 0.8
-(`sectionsEquivariant`); 5.3 (`canonicalExtension`); 5.4 (`subcanonicalExtension`); ShimuraCompactifications Layer 7
-(§7.17 `IntegralMinimalModel.hodgeLine_ample`, §7.13 `IntegralToroidalModel.hodgeLine_semiample`, §7.14 `IntegralToroidalModel.hodgeSectionAlgebra_fg`); ComplexComparisonPartII C2 (`projectiveGeometricDictionaries`);
+(`sectionsEquivariant`); 5.3 (`canonicalExtension`); 5.4 (`subcanonicalExtension`); ShimuraCompactifications
+§§7.13, 7.14 and 7.17 (`IntegralToroidalModel.hodgeLine_semiample`, `IntegralToroidalModel.hodgeSectionAlgebra_fg`,
+`IntegralMinimalModel.hodgeLine_ample`); ComplexComparisonPartII C2 (`projectiveGeometricDictionaries`);
 ComplexComparisonPartII §C1.9 (proper coherent GAGA).
 *Lean:* none; specified in the README only.
 
@@ -4145,7 +4159,7 @@ products is asserted.
 
 *Source:* [StacksColimit], 0GQZ, Lemma 103.13.5.
 
-*Needs:* SchemeAndStackFoundations Layer 1 (§1.22).
+*Needs:* SchemeAndStackFoundations §1.22 (quasi-coherent modules on stacks).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -4189,8 +4203,8 @@ The API:
   `AF_cusp(W, L)` are 11.1 and 11.2 of the automorphic bundle of `W`.
 
 *Needs:* 5.10 (`integralLeviCoefficient`); 11.1 (`classicalForms`); 11.2 (`cuspForms`); 11.19
-(`qcqsSectionsColimit`); ShimuraCompactifications Layer 7 (§7.3 `IntegralToroidalModel`);
-ShimuraCompactifications Layer 4 (§4.10 `ToroidalRefinement.cohomology_iso`).
+(`qcqsSectionsColimit`); ShimuraCompactifications §7.3 (`IntegralToroidalModel`);
+ShimuraCompactifications §4.10 (`ToroidalRefinement.cohomology_iso`).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -4230,6 +4244,81 @@ and algebraic descent); 3.1, 3.3; 1.5, 1.10; 5.3, 5.6.
 - For `GSp₄` and `κ=(1,0;−1)`, the coefficient is `ω_A(−1)⊗O^sm`.
 - Tensoring with a central character of nonzero `μ`-degree changes the Tate
   twist by that degree; the tensor-unit check alone would miss its sign.
+
+### 11.22 Products of integral forms
+
+Construct `integralForms_mul`. In the good-prime PEL setting of 11.20, with coefficient base `R`
+(`O_{F₀,(□)}` for scalar weights, an `R₀`-algebra for representations of `M₀` as in 5.10), let
+`W, W′` be representations of `M₀` over `R` that are locally free of finite presentation and
+`M, M′` arbitrary `R`-modules. The product
+`AF(W, M) ⊗_R AF(W′, M′) → AF(W ⊗_R W′, M ⊗_R M′)`, `f ⊗ g ↦ f·g`, is the composite of the
+multiplication `Γ(𝓕) ⊗_R Γ(𝓖) → Γ(𝓕 ⊗ 𝓖)` of sections of quasi-coherent modules on `M^tor_H` with
+the isomorphism `(Ecan(W) ⊗_R M) ⊗ (Ecan(W′) ⊗_R M′) ≅ Ecan(W ⊗_R W′) ⊗_R (M ⊗_R M′)` induced by
+0.4's tensor isomorphism for the associated bundles of the principal `M₀`-bundle `E^can_{M₀}` of
+5.10. For scalar weights `k, l ≥ 0` it is `AF(k, M) ⊗_R AF(l, M′) → AF(k + l, M ⊗_R M′)` through
+`ω_tor^{⊗k} ⊗ ω_tor^{⊗l} = ω_tor^{⊗(k+l)}`. For a commutative `R`-algebra `B`, composing with the
+coefficient map of the multiplication `B ⊗_R B → B` makes `AF(•, B) = ⊕_{k≥0} AF(k, B)` a
+commutative graded `B`-algebra, with unit the image of `1 ∈ B` in `AF(0, B)`, and makes `AF(•, M)`
+a graded module over `AF(•, R)`.
+
+In the ramified Hilbert setting of 11.15, let `R` be a Noetherian `O`-algebra and `U` a
+sufficiently small level prime to `p`, and let `Λ_U(R)` be the set of `(k, m) ∈ ℤ^Θ × ℤ^Θ` for
+which `χ_{k+2m,R}` is trivial on `O_F^× ∩ U`; it is a subgroup, since
+`χ_{n+n′,R} = χ_{n,R}χ_{n′,R}`. For `(k, m), (k′, m′) ∈ Λ_U(R)` the isomorphism
+`A_{k,m,R} ⊗ A_{k′,m′,R} ≅ A_{k+k′,m+m′,R}` of 11.15 gives the product
+`Γ(Y_R, A_{k,m,R}) ⊗_R Γ(Y_R, A_{k′,m′,R}) → Γ(Y_R, A_{k+k′,m+m′,R})`, and
+`⊕_{(k,m)∈Λ_U(R)} Γ(Y_R, A_{k,m,R})` is a commutative `Λ_U(R)`-graded `R`-algebra with unit
+`1 ∈ Γ(Y_R, A_{0,0,R}) = Γ(Y_R, O)`. These section modules are the spaces `M_{k,m}(U; R)` of 12.17.
+
+*Hypotheses.* Those of 11.20 (neat level, smooth projective `Σ`) and of 11.15 (Noetherian `R`,
+sufficiently small `U` prime to `p`). The modules `M, M′` need not be flat, finitely generated or
+algebras. A form with coefficients in `M` need not come from `AF(W, R) ⊗_R M` (11.20), so the
+product is formed on the coefficient sheaves. Neither product is an isomorphism in general.
+
+*Source:* none; the products are composites of the multiplication of sections with the tensor
+isomorphisms of 0.4, 5.10 and 11.15, and each listed property follows from the corresponding
+property of those isomorphisms and of pullback of quasi-coherent modules.
+
+The API:
+
+- `integralForms_mul_assoc`: the product is associative for the associativity isomorphisms of the
+  representations and coefficient modules, commutative in the form `f·g = σ(g·f)` for the swaps `σ`
+  of `W ⊗ W′` and `M ⊗ M′`, and has unit `1 ∈ AF(R, R) = Γ(M^tor_H, O)`, using `Ecan(R) = O` (5.10).
+- `integralForms_mul_map`: for `R`-linear `u : M → N`, `u′ : M′ → N′` and `M₀`-equivariant
+  `v : W → W₁`, `v′ : W′ → W₁′`, `(u ⊗ u′)_*(f·g) = u_*f · u′_*g` and
+  `(v ⊗ v′)_*(f·g) = v_*f · v′_*g` (11.20 `integralForms_map`, 5.10 `integralLeviCoefficient_map`).
+- `integralForms_mul_cusp`: since `Esub(W) ⊗ Ecan(W′) = Ecan(W ⊗ W′) ⊗ I_D`, the product restricts
+  to `AF_cusp(W, M) ⊗_R AF(W′, M′) → AF_cusp(W ⊗ W′, M ⊗ M′)`, compatibly with the injections of
+  11.20 `integralForms_cusp_include`; `⊕_k AF_cusp(k, B)` is a graded ideal of `AF(•, B)`.
+- `integralForms_mul_fan`: the refinement identifications of 11.20 `integralForms_fan` preserve
+  products.
+- `integralForms_mul_charZero`: for a field `L` of characteristic zero over the base and
+  `M = M′ = L`, the product composed with the coefficient map of the multiplication
+  `L ⊗_R L → L` is 11.1's `classicalForms_multiply` under 11.20 `integralForms_charZero`.
+- `hilbertForms_mul`: the Hilbert product is associative, commutative and unital, and commutes with
+  the base change maps along `R → R′` of Noetherian `O`-algebras (11.15
+  `ramifiedHilbertLine_baseChange`); the unit condition over `R` implies it over `R′`.
+
+*Needs:* 11.20 (`integralForms`); 5.10 (`integralLeviCoefficient`); 0.4 (`associatedCoefficient`);
+11.1 (`classicalForms`); 11.15 (`ramifiedHilbertLine`); ShimuraCompactifications §4.10
+(`ToroidalRefinement.cohomology_iso`); SchemeAndStackFoundations §1.22 (quasi-coherent modules on
+stacks).
+
+*Lean:* none; specified in the README only.
+
+**Checks.**
+
+- (degenerate) If `M = 0` or `M′ = 0` the product is zero, and `1·f = f` for `1 ∈ AF(0, R)`.
+- (computation) On a boundary chart where `ω_tor` is trivialized by `du/u`,
+  `(q^a(du/u)^k ⊗ m)·(q^b(du/u)^l ⊗ m′) = q^{a+b}(du/u)^{k+l} ⊗ (m ⊗ m′)`; for a nonzerodivisor `p`
+  and `M = M′ = R/p` the target coefficient module is `R/p ⊗_R R/p = R/p`.
+- (non-example) For `M = R/p` a form in `AF(k, R/p)` need not lift to `AF(k, R)`: by 11.20's Check
+  the reduction is onto exactly when `H¹(M^tor_H, ω_tor^k)` has no `p`-torsion. So multiplying lifts
+  over `R` and reducing does not define the product; the product of sections of the coefficient
+  sheaves does.
+- (computation) Over a nonzero `R` flat over `O`, every pair in `Λ_U(R)` has `k + 2m` parallel, by
+  the descent dichotomy of 11.15, and this condition is preserved by sums, as the Hilbert product
+  requires.
 
 ### Examples
 
@@ -4371,8 +4460,8 @@ The API:
 (`ToroidalRefinement.cohomology_iso`), §6.1 (`SemiAbelianScheme`), §6.7 (`UniversalDegeneration`),
 §7.3 (`IntegralToroidalModel`), §7.4 (`IntegralToroidalModel.formalCompletion`),
 §7.15 (`HodgeLineFJ`); AdicSpacesPartIII F0;
-SchemeAndStackFoundations Layers 1–2 (quasi-coherent descent, module tensor products and the
-projection formula).
+SchemeAndStackFoundations §§1.1, 2.6 and 2.18 (quasi-coherent descent, higher direct images, derived
+tensor products and the projection formula).
 *Lean:* none; specified in the README only.
 
 **Checks.**
@@ -4858,10 +4947,10 @@ The API:
   intertwines vector expansions and has its cocycle law.
 
 *Needs:* 12.2 (`ScalarFourierJacobi.torsorCoefficient`); 5.10
-(`integralLeviCoefficient`); ShimuraCompactifications Layer 4 (§4.10 `ToroidalRefinement.cohomology_iso`,
-§4.9 `ToroidalRefinement.pushforward_boundaryIdeal`); 11.20 (`integralForms`); ShimuraCompactifications Layer 5
-(§5.1 `ToroidalCanonicalModel.general_functorial`); ShimuraCompactifications Layer 6 (§6.1 `SemiAbelianScheme`,
-§6.7 `UniversalDegeneration`); 3.1 (`automorphicVectorBundle`); 3.3
+(`integralLeviCoefficient`); ShimuraCompactifications §§4.9 and 4.10 (`ToroidalRefinement.pushforward_boundaryIdeal`,
+`ToroidalRefinement.cohomology_iso`); 11.20 (`integralForms`); ShimuraCompactifications §5.1
+(`ToroidalCanonicalModel.general_functorial`); ShimuraCompactifications §§6.1 and 6.7 (`SemiAbelianScheme`,
+`UniversalDegeneration`); 3.1 (`automorphicVectorBundle`); 3.3
 (`leviHighestWeightConvention`); 5.3 (`canonicalExtension`); 5.1 (`boundaryCoefficientChart`);
 6.1 (`generalCanonicalExtension`); 6.2
 (`generalBoundaryCoefficientComparison`, for general data); 11.1 (`classicalForms`).
@@ -5192,6 +5281,415 @@ SchemeAndStackFoundations Layer 2 (§§2.6, 2.18).
   the ordinary one under the supplier comparison.
 - When D is nonempty, silently using `ω^λ` in place of `ω^λ(−D)` fails the cusp-coefficient convention.
 
+### 12.24 Coefficient functors of flat two-term complexes
+
+Construct `flatComplexCoefficient`. Let `R` be a commutative ring and `d : P⁰ → P¹` an `R`-linear
+map of flat `R`-modules, with `Z = ker d` and `Q = coker d`. For an `R`-module `B` put
+`κ_d(B) = ker(d ⊗ id_B : P⁰ ⊗_R B → P¹ ⊗_R B)`, and for an `R`-linear `u : B → B′` let `κ_d(u)` be
+the restriction of `id_{P⁰} ⊗ u`. Then `κ_d` is left exact, commutes with filtered colimits and
+with flat base change, has a universal-coefficient sequence, admits the dévissage from prime
+quotients to arbitrary coefficients, and keeps these properties on eigen-submodules of group
+actions, as listed in the API.
+
+Each assertion is elementary. Left exactness, filtered colimits and flat base change follow from
+exactness of tensoring with the flat modules `P⁰`, `P¹`, `R′` and of filtered colimits. The
+universal-coefficient sequence follows from the `Tor` sequences of `0 → Z → P⁰ → d(P⁰) → 0` and
+`0 → d(P⁰) → P¹ → Q → 0`, which give `Tor_1^R(d(P⁰), B) ≅ Tor_2^R(Q, B)` and
+`ker(d(P⁰) ⊗_R B → P¹ ⊗_R B) ≅ Tor_1^R(Q, B)`. The dévissage uses prime filtrations of finitely
+generated modules over a Noetherian ring, the extension step of 12.6 (left exactness of the source
+and injectivity of the target on the first term), and the union of the finitely generated
+submodules of `B` with the same injectivity; over a Dedekind domain `κ_d(R) → κ_d(Frac R)` is
+injective, so injectivity at `Frac R` gives it at `R`. Eigen-submodules are kernels of natural maps
+into finite products of copies of `κ_d`, and such kernels keep left exactness, filtered colimits
+and flat base change, the last by naturality for the maps `b ↦ b ⊗ r`.
+
+In this roadmap `AF(W, −)` and `AF_cusp(W, −)` of 11.20 are such functors (12.26), so their left
+exactness and commutation with filtered colimits are instances, and so is 12.3. Each single degree
+`Γ(C_Φ, Ψ_Φ(ℓ) ⊗ L_Φ^k ⊗_R M)` of the coefficient family of 12.4 is one by the same atlas
+presentation; the product over all degrees is not one in general, and 12.4 uses only left
+exactness of products and invariants. The passage of 12.6–12.8 from prime quotients to arbitrary
+coefficients is the dévissage with `F = AF(k, −)`, `G` the invariant coefficient family of 12.4
+and `η` the torsor-level expansion `FJ^C` of 12.2. The Hilbert constant-term modules of 12.25 are
+finite products of such functors.
+
+The norm and idempotent descriptions of eigen-submodules are supplied by Tau Ceti and are not
+targets. For a finite group `Δ`, a character `ψ : Δ → R^×` and a representation `ρ` of `Δ` on an
+`R`-module `V`, put `V[ψ] = ⨅_{δ∈Δ} Module.End.eigenspace (ρ δ) (ψ δ)`, Tau Ceti's
+`Representation.charEigenspace ρ ψ`. The element `N_ψ = Σ_{δ∈Δ} ψ(δ)⁻¹δ` acts as
+`Representation.charSum ρ ψ`, which maps `V` into `V[ψ]` and is multiplication by `|Δ|` on `V[ψ]`
+(`Representation.charSum_apply_mem`, `Representation.charSum_apply_of_mem`, in
+`TauCeti.RepresentationTheory.LinearCharacter.Eigenspace`); so `|Δ|·V[ψ] ⊂ N_ψV ⊂ V[ψ]`, and
+`N_ψ² = |Δ|N_ψ` (`Representation.charSum_comp_charSum`). If `|Δ|` is invertible in `R`,
+`e_ψ = |Δ|⁻¹N_ψ` is the idempotent `TauCeti.charIdempotent ψ` of `R[Δ]` and `V[ψ] = e_ψV`
+(`TauCeti.isIdempotentElem_charIdempotent`, `Representation.range_asAlgebraHom_charIdempotent`, in
+`TauCeti.RepresentationTheory.GroupAlgebra.CharIdempotent`). Without that invertibility the second
+inclusion can be strict (Checks), so the eigen-submodule is `V[ψ]` and not the image of an
+idempotent.
+
+*Hypotheses.* `P⁰` and `P¹` are flat; they need not be finitely generated or projective. The group
+`Δ` of the eigen-submodule statement need not be finite, and its order is inverted only in the
+idempotent description. No assertion concerns infinite products, which `κ_d` does not preserve in
+general.
+
+*Source:* none; every assertion is elementary and derived above.
+
+The API:
+
+- `flatComplexCoefficient_map`: `κ_d` is an `R`-linear functor with identity and composition laws,
+  and `κ_d(R) = Z`.
+- `flatComplexCoefficient_leftExact`: for every exact `0 → B′ → B → B″` the sequence
+  `0 → κ_d(B′) → κ_d(B) → κ_d(B″)` is exact. Flatness of `P⁰` (Mathlib
+  `Module.Flat.lTensor_exact`) gives the injectivity and lifts an element of the middle kernel to
+  `P⁰ ⊗_R B′`, and flatness of `P¹` puts that lift in `κ_d(B′)`.
+- `flatComplexCoefficient_colimit`: for a filtered system `(B_i)` the map
+  `colim_i κ_d(B_i) → κ_d(colim_i B_i)` is an isomorphism.
+- `flatComplexCoefficient_universal`: the natural map `Z ⊗_R B → κ_d(B)` is Mathlib's
+  `LinearMap.tensorKer` (`Mathlib.RingTheory.Flat.Equalizer`, with the tensor factors exchanged),
+  an isomorphism for flat `B` (`LinearMap.tensorKerEquiv`). Tau Ceti's
+  `LinearMap.surjective_tensorKer_iff` and `LinearMap.injective_tensorKer_iff`
+  (`TauCeti.LinearAlgebra.TensorProduct.TensorKer`) reduce its surjectivity and injectivity to
+  injectivity of `d(P⁰) ⊗_R B → P¹ ⊗_R B` and of `Z ⊗_R B → P⁰ ⊗_R B`, and
+  `LinearMap.bijective_tensorKer_of_flat` gives bijectivity when `Q` and `d(P⁰)` are flat. The
+  target is the natural exact sequence `0 → Tor_2^R(Q, B) → Z ⊗_R B → κ_d(B) → Tor_1^R(Q, B) → 0`:
+  so the comparison map `Z ⊗_R B → κ_d(B)` is injective for every `B` when `R` is a field or a
+  Dedekind domain, and an isomorphism whenever `Tor_1^R(Q, B) = Tor_2^R(Q, B) = 0`, for instance
+  when `B` or `Q` is flat.
+- `flatComplexCoefficient_baseChange`: for a ring map `R → R′`, `d ⊗_R R′` is a map of flat
+  `R′`-modules with `κ_{d⊗R′}(B′) = κ_d(B′)` for every `R′`-module `B′`; if `R′` is flat over `R`,
+  the natural map `κ_d(B) ⊗_R R′ → κ_d(B ⊗_R R′)` is an isomorphism, Mathlib's
+  `LinearMap.tensorKerEquiv` for `d ⊗ id_B` and the flat module `R′`.
+- `flatComplexCoefficient_devissage`: let `F` be `κ_d`, or any additive functor from `R`-modules to
+  abelian groups that is left exact in the above sense and commutes with filtered colimits, let `G`
+  be a functor from `R`-modules to abelian groups sending injective maps to injective maps, and
+  `η : F → G` a natural transformation. If `R` is Noetherian and `η_{R/𝔭}` is injective for every
+  prime `𝔭` of `R`, then `η_B` is injective for every `R`-module `B`. If `R` is a field or a
+  Dedekind domain, injectivity of `η_{Frac R}` and of `η_{R/𝔪}` for every maximal ideal `𝔪`
+  suffices. `G` need not commute with filtered colimits.
+- `flatComplexCoefficient_eigen`: let a group `Δ` act on `κ_d` by natural `R`-linear automorphisms,
+  for instance through automorphisms of `P⁰` and `P¹` commuting with `d`, let `S ⊂ Δ` be a finite
+  generating set, `ψ : Δ → R^×` a character and `ρ_B` the representation of `Δ` on `κ_d(B)`. The
+  eigen-submodule `κ_d(B)[ψ] = ⨅_{δ∈Δ} Module.End.eigenspace (ρ_B δ) (ψ δ)`, of the `x` with
+  `δx = ψ(δ)x` for all `δ ∈ Δ`, is Tau Ceti's `Representation.charEigenspace ρ_B ψ`
+  (`TauCeti.RepresentationTheory.LinearCharacter.Eigenspace`), the eigenpart of `κ_d(B)` in
+  SchemeAndStackFoundations §2.23a. It is the module of invariants of the twist of `ρ_B` by `ψ⁻¹`
+  (`Representation.charEigenspace_eq_invariants_charTwist`), hence by Tau Ceti's
+  `Representation.mem_invariants_iff_of_closure_eq_top` (`TauCeti.RepresentationTheory.Invariants`)
+  the kernel of `x ↦ (sx − ψ(s)x)_{s∈S}` into `∏_{s∈S} κ_d(B)`, and `ψ = 1` gives the invariants
+  (`Representation.charEigenspace_one`). For one `B` and flat `R → R′`, Tau Ceti's
+  `Representation.invariantsBaseChangeEquiv` (`TauCeti.RepresentationTheory.BaseChange`, for `Δ`
+  finitely generated) applied to that twist, with `flatComplexCoefficient_baseChange`, gives
+  `κ_d(B ⊗_R R′)[ψ] = κ_d(B)[ψ] ⊗_R R′`. The target is `B ↦ κ_d(B)[ψ]` as a functor: it is left
+  exact and commutes with filtered colimits, composing these properties of `κ_d` with those of
+  eigenparts of modules (SchemeAndStackFoundations §2.23a, `Δ` being finitely generated), and the
+  dévissage applies to it. If `Δ` acts through `P⁰` and `P¹`, then `κ_d(B)[ψ] = κ_{d_ψ}(B)` for the
+  map of flat modules `d_ψ : P⁰ → P¹ × ∏_{s∈S} P⁰`, `x ↦ (dx, (sx − ψ(s)x)_{s∈S})`.
+
+*Needs:* Mathlib `Module.Flat` (tensoring with a flat module preserves injections); Mathlib
+`Module.Flat.lTensor_exact`; Mathlib `LinearMap.tensorKer`, `LinearMap.tensorKerEquiv`; Mathlib
+`TensorProduct.directLimitLeft` (tensor products commute with direct limits); Mathlib
+`Module.End.eigenspace`, `Representation.invariants`; Mathlib
+`IsNoetherianRing.induction_on_isQuotientEquivQuotientPrime`; Mathlib
+`CategoryTheory.ShortComplex.mono_τ₂_of_exact_of_mono`; Tau Ceti
+`LinearMap.surjective_tensorKer_iff`, `LinearMap.injective_tensorKer_iff`,
+`LinearMap.bijective_tensorKer_of_flat`; Tau Ceti `Representation.charEigenspace`,
+`Representation.charEigenspace_eq_invariants_charTwist`, `Representation.charEigenspace_one`,
+`Representation.mem_invariants_iff_of_closure_eq_top`, `Representation.invariantsBaseChangeEquiv`;
+Tau Ceti `Representation.charSum`, `TauCeti.charIdempotent`; SchemeAndStackFoundations §2.23a
+(character eigenparts of modules: left exactness and commutation with filtered colimits).
+
+*Lean:* none; specified in the README only.
+
+**Checks.**
+
+- (computation) For `R = ℤ`, `P⁰ = P¹ = ℤ` and `d` multiplication by an integer `n ≥ 2`: `Z = 0`,
+  `Q = ℤ/n` and `κ_d(B) = B[n] ≅ Tor_1^ℤ(ℤ/n, B)`; `κ_d(ℚ) = 0`, and `κ_d(𝔽_ℓ)` is `𝔽_ℓ` if `ℓ | n`
+  and `0` otherwise. On `0 → ℤ → ℤ → ℤ/n → 0`, with first map multiplication by `n`, the last map
+  `κ_d(ℤ) = 0 → κ_d(ℤ/n) = ℤ/n` is not onto: `κ_d` is left exact and not right exact.
+- (non-example) With the same `d`, `n = p` prime, `G = 0` and `η = 0`, `η_ℚ` is injective because
+  `κ_d(ℚ) = 0`, while `η_{𝔽_p}` is not: the residue fields cannot be dropped from the dévissage.
+- (non-example) For `P⁰ = ⊕_{n∈ℕ} ℤ`, `P¹ = 0` and `d = 0`, the canonical map
+  `κ_d(∏_{i∈ℕ} ℤ) = ⊕_n ∏_i ℤ → ∏_i κ_d(ℤ) = ∏_i ⊕_n ℤ` misses the family `(e_i)_i` of basis
+  vectors, so `κ_d` does not commute with infinite products.
+- (non-example) For `d` multiplication by `p` on `ℤ` and the non-flat `ℤ → 𝔽_p`,
+  `κ_d(ℤ) ⊗ 𝔽_p = 0` while `κ_d(𝔽_p) = 𝔽_p`; flat base change needs flatness.
+- (computation) For the trivial action of `Δ = C_p` on `V = 𝔽_p`, `V[1] = V` while
+  `N_1V = pV = 0`; defining invariants as the image of the norm fails.
+
+### 12.25 Hilbert constant-term modules and the total constant term
+
+Construct `HilbertConstantTerm.module`. In the prime-to-`p` Hilbert setting of 12.17 (`F ≠ ℚ`
+totally real, `p` possibly ramified, `p = 2` included), let `U` be a sufficiently small level prime
+to `p`, `(k, m) ∈ ℤ^Θ × ℤ^Θ`, and `Cusp(U)` the set of cusps of 7.2, identified there with
+`B(F)_+\GL₂(A_{F,f})/U`, where `B(F)_+` is the group of upper triangular matrices in `GL₂(F)`
+with totally positive determinant. It is finite. The finite part of the adelic Iwasawa
+decomposition (AdelicAlgebraicGroups §3.1, for `GL₂`, its upper Borel `B` and `K_v = GL₂(O_v)` at
+the finite places) gives `GL₂(A_{F,f}) = B(A_{F,f})·GL₂(Ô_F)`, with `Ô_F` the profinite completion
+of `O_F`. For representatives `k_1, …, k_r` of the finitely many left cosets of `GL₂(Ô_F) ∩ U`
+in the compact group `GL₂(Ô_F)`, every cusp is `B(F)_+bk_iU` for some `i` and some
+`b ∈ B(A_{F,f})`, and `b` matters only through its class in `B(F)_+\B(A_{F,f})/V_i`, where
+`V_i = B(A_{F,f}) ∩ k_iUk_i⁻¹` is compact open in `B(A_{F,f})`. Finiteness of class numbers
+(AdelicAlgebraicGroups §3.4) for the linear algebraic group `B` makes `B(F)\B(A_{F,f})/V_i`
+finite, and each of its classes is a union of at most `2^{[F:ℚ]}` classes for `B(F)_+`, whose
+index in `B(F)` is the order `2^{[F:ℚ]}` of `F^×/F^×_+`. For cusp data `c̃` with a splitting, as
+in 12.17, and `γ = (α β; 0 δ)` in the cusp stabilizer `Γ_{c,U}` of 7.5, written in that
+splitting, put
+`ε_c̃(γ) = χ_m(α)χ_{k+m}(δ) ∈ O^×`; it is a character of `Γ_{c,U}`, as the diagonal entries of
+upper triangular matrices are multiplicative. At `t = 0` the splitting phase is `1`, and 7.5's
+coefficient relation says that the constant coefficient `r_0 ∈ D_{k,m,c̃} ⊗_O B` of a descended
+family satisfies `r_0 = ε_c̃(γ)r_0` for every `γ ∈ Γ_{c,U}`. Let `I_c̃ ⊂ O` be the ideal generated
+by the elements `ε_c̃(γ) − 1`, `γ ∈ Γ_{c,U}`, and `ϖ` a uniformizer of `O`. For an `O`-module `B`
+let `C_c̃(B) = {x ∈ D_{k,m,c̃} ⊗_O B : ε_c̃(γ)x = x for all γ ∈ Γ_{c,U}}`, the submodule fixed by
+the stabilizer. As `D_{k,m,c̃}` is free of rank one, `C_c̃(B) = D_{k,m,c̃} ⊗_O B[I_c̃]`, where
+`B[I]` is the submodule killed by `I`: this is `D_{k,m,c̃} ⊗_O B` if `ε_c̃` is trivial, `0` if
+`I_c̃ = O`, and `D_{k,m,c̃} ⊗_O B[ϖ^r]` if `I_c̃ = ϖ^rO` with `r ≥ 1`. The constant-term module
+`C_{k,m}(U; B)` is the module of families `(x_c̃)` indexed by all cusp data of level `U` with
+splittings, `x_c̃ ∈ D_{k,m,c̃} ⊗_O B`, compatible under the transports of 12.17 at `t = 0`, on
+which splitting changes act trivially (7.5). Choosing one datum per cusp identifies it with
+`∏_{c∈Cusp(U)} C_c(B)`; stabilizer invariance is compatibility under self-transports.
+
+For a Noetherian `O`-algebra `R` with `(k, m) ∈ Λ_U(R)` (11.22), the total constant term
+`const_U : M_{k,m}(U; R) → C_{k,m}(U; R)` sends `f` to the degree-zero coefficients
+`HilbertQExpansion.coeff` of its expansions `q_c̃(f)`. It lands in the compatible families by the
+transports of 12.17 and the descent relation of 7.5, and its kernel is the Hilbert cusp space of
+12.19.
+
+IntegralIwasawaTheory §9.3 (*Integral cusp-constant lifting*) defines a different module,
+`C_{p,k}(ψ, B)`: on its own Hilbert cusp geometry at parallel weight `k`, the eigenmodule, for a
+character `ψ` of the narrow ray group acting by diamond operators, of the sum of the constant lines
+at the admissible `p`-unramified cusps, those whose cusp automorphisms act trivially on the line.
+`C_{k,m}(U; B)` is formed instead on the splitting models of Layer 7 at prime-to-`p` level, where
+every cusp is `p`-unramified, and for all `(k, m)`; at a cusp whose stabilizer acts nontrivially on
+the line it keeps `D_{k,m,c} ⊗_O B[I_c]`, which is zero for `O`-flat `B`, so that on such `B` only
+the full lines at the other cusps remain, as in §9.3, but is nonzero for `B = O/I_c` when
+`I_c ≠ O` (second Check); and its eigen-submodules below are for characters of the level group
+`U/U′`, not of the narrow ray group.
+
+*Hypotheses.* `U` and the levels `U′` below are prime to `p`, and every level at which forms, cusp
+constants or `const` are formed is sufficiently small. For the action of `U/U′` only `U′` has to
+be, and `U ⊂ GL₂(Ô_F)`: right translation by `δ ∈ U` then changes level structures only, a level
+map between models of the equal levels `U′` and `δ⁻¹U′δ`, and no model of level `U` is used, so
+`U` may be the `K₀(𝔫)` of `levelGroup_lowerRight`, which contains `−1` and is not neat. For `U`
+not sufficiently small and `c = B(F)_+gU′`, `Γ_{c,U}` denotes `B(F)_+ ∩ gUg⁻¹`, the set of
+`b ∈ B(F)_+` with `gδ ∈ bgU′` for some `δ ∈ U`. The unit condition `(k, m) ∈ Λ_U(R)`, given by
+the formula of 11.22 also when `U` is not sufficiently small, is imposed at the larger level `U`
+wherever forms or the action of `U/U′` occur. `C_{k,m}(U; B)` is defined for every `O`-module `B`,
+`const_U` on the forms of 12.17 over Noetherian `O`-algebras. Formation of `C_{k,m}(U; −)` commutes
+with flat base change but not with reduction modulo `ϖ` when some `I_c` is a proper nonzero ideal.
+
+*Source:* none; the finiteness of `Cusp(U)` is derived above from AdelicAlgebraicGroups §§3.1 and
+3.4, the formula for `C_c̃`, the properties of `const_U` and the level statements in the API below
+from 7.1–7.5, 11.22, 12.17, 12.18 and 12.24, the comparison over `ℂ` from 7.1, 11.9, 11.12 and
+11.18, and the level group of `K₀(𝔫)` from Tau Ceti's lower-right character.
+
+The API:
+
+- `HilbertConstantTerm.module_map`: an `O`-linear map `B → B′` induces
+  `C_{k,m}(U; B) → C_{k,m}(U; B′)`, with identity and composition laws. Each factor `C_c(−)` is the
+  coefficient functor of the flat two-term complex `D_{k,m,c} → D_{k,m,c}` given by a generator
+  `a_c` of `I_c` (12.24), so `C_{k,m}(U; −)` is left exact and commutes with filtered colimits; as
+  `R[I_c] = ker(a_c : R → R)`, `C_{k,m}(U; R) ⊗_R R′ = C_{k,m}(U; R′)` for flat maps `R → R′` of
+  `O`-algebras.
+- `HilbertConstantTerm.const_map`: `const_U` is `R`-linear and natural in maps `R → R′` of
+  Noetherian `O`-algebras (12.17 `HilbertQExpansion.coefficient_map`).
+- `HilbertConstantTerm.const_mul`: for the products of 11.22 and the isomorphisms
+  `D_{k,m,c̃} ⊗_O D_{k′,m′,c̃} ≅ D_{k+k′,m+m′,c̃}` of 7.4, `const_U(fg) = const_U(f)·const_U(g)` and
+  `const_U(1) = 1`; hence the Hilbert cusp spaces of 12.19 form a graded ideal of the algebra of
+  11.22. Formal restriction is multiplicative because the chart trivializations of 7.4 are
+  compatible with tensor products, and the degree-zero coefficient of a product receives only the
+  product of the degree-zero coefficients, since two elements of `N⁻¹Λ_+ ∪ {0}` with sum `0` are
+  both `0`.
+- `HilbertConstantTerm.const_level`: for sufficiently small prime-to-`p` levels `U′ ⊂ U` with
+  `(k, m) ∈ Λ_U(R)`, also `(k, m) ∈ Λ_{U′}(R)`; the level map `Y_{U′} → Y_U` of 7.3 and 7.5 pulls
+  `M_{k,m}(U; R)` back to `M_{k,m}(U′; R)`, cusps map by `B(F)_+gU′ ↦ B(F)_+gU`, and the component
+  of `const_{U′}(f|_{U′})` at a cusp `c′` is the image of the component of `const_U(f)` at the image
+  cusp under the canonical line identification. This follows from 12.17
+  `HilbertQExpansion.fineLevel` for a fine level `U(N) ⊂ U′`, applied to `U′` and to `U`, since the
+  line identifications for `U(N) ⊂ U′` are isomorphisms.
+- `HilbertConstantTerm.levelGroup`: for `U′` normal in `U` and `Δ = U/U′`, `Δ` acts `R`-linearly
+  on `M_{k,m}(U′; R)` by `f ↦ δ·f`, the pullback along the right translation by `δ ∈ U`, a level
+  map `Y_{U′} → Y_{δ⁻¹U′δ} = Y_{U′}` of 7.3 descended through 7.5. This is a left action, as right
+  translation by `δδ′` is right translation by `δ` followed by right translation by `δ′`. A level
+  map is not an isogeny: on the fine-level cover of 7.5 it changes only the level structure of the
+  universal family, and the identification of the pulled-back line with `A_{k,m}` is induced by
+  the identity of that family on the lines `ω_θ`, `δ_θ` of 7.1, with no determinant, norm or unit
+  factor. The action is therefore multiplicative for the products of 11.22, compatibly with the
+  tensor isomorphisms of 11.15. `Δ` acts on `Cusp(U′)` on the right,
+  `c = B(F)_+gU′ ↦ cδ = B(F)_+gδU′`, the convention `[x, a] ↦ [x, aδ]` of AdelicAlgebraicGroups
+  §4.5 (*Hecke correspondences*) read on the double cosets of 7.2. For cusp data `c̃` at `c` with a
+  splitting, the datum `c̃δ` at `cδ` obtained by right translation has the same sequence
+  `0 → I → H → J → 0`, splitting and orientation, and its level orbit translated by `δ`. So
+  `D_{k,m,c̃δ} = D_{k,m,c̃}`, and the transport along the translation is the identity of this
+  module, a level map acting on `I` and `J` by the identity (7.4
+  `ramifiedBoundaryCoefficientLines_transport`). `Δ` acts on the left on `C_{k,m}(U′; R)` by
+  `(δx)_c̃ = x_{c̃δ}`, both `(δ(δ′x))_c̃` and `((δδ′)x)_c̃` being `x_{c̃δδ′}`, and `const_{U′}` is
+  `Δ`-equivariant (7.5 `ramifiedHilbertFormalDescent_refine`): the constant term of `δ·f` at `c̃`
+  is the constant term of `f` at `c̃δ`, in the same module. A scalar `ε ∈ O_F^× ∩ U` fixes every
+  cusp; as the element `ε·1` of `Γ_{c,U}` it fixes every degree and phase in 7.5's relation and has
+  character value `χ_m(ε)χ_{k+m}(ε) = χ_{k+2m,R}(ε)`, which is `1` by the unit condition at `U`, so
+  with 12.18 these scalars `ε·1` act trivially on `M_{k,m}(U′; R)` and on `C_{k,m}(U′; R)`; the
+  scalar matrices of `U` that are not of this form need not. No uniformization of `Y_{U′}(ℂ)` is
+  fixed here and no function on `GL₂(A_F)` is attached to a form. The complex comparison of this
+  roadmap is for `R` a field of characteristic zero embedded in `ℂ`, where `k + 2m = w` is parallel
+  (11.22): on the generic fibre `ω_θ` and `δ_θ` are the embedding factors of
+  HilbertModularVarietiesAndShimuraCurves H5.3 (7.1), so `A_{k,m}` is there the coefficient of
+  11.12 of weight `(k, w)`, whose sections 11.9 and 11.18 compare with holomorphic sections over
+  the analytic quotients of 0.7; there `δ` acts by pullback along the analytified right
+  translation, with the same identity on the lines. For a character `ψ : Δ → R^×`,
+  `M_{k,m}(U′; R)[ψ]` and `C_{k,m}(U′; R)[ψ]` are the eigen-submodules
+  `⨅_{δ∈Δ} Module.End.eigenspace (ρ δ) (ψ δ)` of 12.24 for these actions `ρ`, the `x` with
+  `δx = ψ(δ)x` for all `δ ∈ Δ`; the second, as a functor of `R`-modules, has the properties of
+  12.24 `flatComplexCoefficient_eigen`, and `const_{U′}` maps the first into the second.
+  Evaluation at one cusp `c` in each `Δ`-orbit identifies `C_{k,m}(U′; R)[ψ]` with the product over
+  the orbits of `{x ∈ C_c(R) : σ_c(δ)x = ψ(δ)x for all δ ∈ Δ_c}`, where `Δ_c` is the stabilizer of
+  `c`, `I_c` the ideal of `c` at level `U′`, and `σ_c : Δ_c → (O/I_c)^×` the action of `Δ_c` on
+  `C_c(R)`. This is well defined: an element of `Δ_c` acts on the factor at `c` through the
+  self-transport of an element of `Γ_{c,U}`, which multiplies `D_{k,m,c}` by a unit of `O` and is
+  determined by the element of `Δ_c` only modulo `Γ_{c,U′}`; elements of `Γ_{c,U′}` multiply by
+  units in `1 + I_c`, by 7.5's relation at `t = 0` and the definition of `I_c`, and `I_c` kills
+  `C_c(R)`. No division by `|Δ|` occurs.
+- `HilbertConstantTerm.levelGroup_lowerRight`: for a nonzero ideal `𝔫 ⊂ O_F` prime to `p`, let
+  `K₁(𝔫) ⊂ K₀(𝔫)` be the matrices `(a b; c d) ∈ GL₂(Ô_F)` with `c ∈ 𝔫Ô_F`, for `K₁(𝔫)` also with
+  `d − 1 ∈ 𝔫Ô_F` (Tau Ceti `IsDedekindDomain.FiniteAdeleRing.level1` and
+  `IsDedekindDomain.FiniteAdeleRing.level0`, the images of `TauCeti.GL2K1` and `TauCeti.GL2K0` for
+  the ideal `𝔫Ô_F` of `Ô_F`). The lower-right entry `d_δ ∈ (Ô_F/𝔫Ô_F)^× = (O_F/𝔫)^×` of
+  `δ ∈ K₀(𝔫)` is a surjective character with kernel `K₁(𝔫)` (`TauCeti.GL2K0.lowerRight`,
+  `TauCeti.GL2K0.lowerRight_surjective`, `TauCeti.GL2K1.subgroupOf_GL2K0`) and identifies
+  `Δ = K₀(𝔫)/K₁(𝔫)` with `(O_F/𝔫)^×`; the upper-left entry is a character of `K₀(𝔫)` that does not
+  factor through `Δ` unless `(O_F/𝔫)^×` is trivial, as `diag(u, 1) ∈ K₁(𝔫)` for every `u ∈ Ô_F^×`
+  (`IsDedekindDomain.FiniteAdeleRing.integralGL_diagGL_mem_level1`). Let `U′ = K₁(𝔫)` be
+  sufficiently small, `U = K₀(𝔫)` (Hypotheses), `χ : (O_F/𝔫)^× → R^×` a character and
+  `ψ(δ) = χ(d_δ)`. Then `M_{k,m}(K₁(𝔫); R)[ψ]` consists of the `f` with `δ·f = χ(d_δ)f` for every
+  `δ ∈ K₀(𝔫)`, and the components of `const_{K₁(𝔫)}(f)` satisfy
+  `const_{c̃δ}(f) = χ(d_δ)·const_c̃(f)` in `D_{k,m,c̃} ⊗_O R` for every cusp datum `c̃` and every
+  `δ ∈ K₀(𝔫)`. As `O_F^× ⊂ K₀(𝔫)`, the unit condition at `K₀(𝔫)` asks `χ_{k+2m,R}` to be trivial
+  on all of `O_F^×`, which for nonzero `R` flat over `O` means `k + 2m = w` parallel with
+  `N(ε)^w = 1` for every unit `ε`; the scalars `ε·1`, `ε ∈ O_F^×`, then act trivially, so both
+  eigen-submodules are killed by every `χ(ε) − 1`, `ε ∈ O_F^×`, and vanish when `R` is a domain and
+  `χ` is nontrivial on the image of `O_F^×`. At the cusp at infinity `c_∞ = B(F)_+K₁(𝔫)`,
+  `δ ∈ K₀(𝔫)` fixes `c_∞` exactly when `δ ∈ bK₁(𝔫)` for some
+  `b = (α β; 0 d) ∈ B(F)_+ ∩ GL₂(O_F)`; then `α, d ∈ O_F^×` and `δ` has the class `d mod 𝔫` of the
+  scalar `d`. So `Δ_{c_∞}` is the image of `O_F^×` and acts trivially on `C_{c_∞}(R)`; for `χ`
+  trivial on that image and a cusp datum `c̃_∞` at `c_∞`, every `x ∈ C_{c_∞}(R)` is the component at
+  `c̃_∞` of exactly one `ψ`-eigenvector supported on the orbit of `c_∞`, and its component at
+  `c̃_∞δ` is `χ(d_δ)x`.
+
+*Needs:* 7.1 (`ramifiedHilbertOpenSplittingModel`: the lines `ω_θ`, `δ_θ` and their compatibility
+with prime-to-`p` level maps); 7.2 (`ramifiedHilbertCuspData`); 7.3
+(`ramifiedHilbertBoundaryModel`); 7.4 (`ramifiedBoundaryCoefficientLines`); 7.5
+(`ramifiedHilbertFormalDescent`); 0.7 (`analyticCoefficient`); 11.9
+(`analyticClassicalComparison`); 11.12 (`hilbertCoefficient`); 11.15 (`ramifiedHilbertLine`);
+11.18 (`numberFieldFormsBaseChange`); 11.22 (`integralForms_mul`); 12.17 (`HilbertQExpansion.map`);
+12.18 (`HilbertQExpansion.expansionPrinciple`); 12.19 (`HilbertQExpansion.cusp_iff_constantTerms`);
+12.24 (`flatComplexCoefficient`); AdelicAlgebraicGroups §3.1 (*Adelic Iwasawa decomposition and
+integration formula*), §3.4 (*Finiteness of class numbers*), §4.5 (*Hecke correspondences*);
+HilbertModularVarietiesAndShimuraCurves H5.3 (Hilbert Hodge splitting and descent); Tau Ceti
+`Representation.charEigenspace`, `IsDedekindDomain.FiniteAdeleRing.level0`,
+`IsDedekindDomain.FiniteAdeleRing.level1`,
+`IsDedekindDomain.FiniteAdeleRing.integralGL_diagGL_mem_level1`, `TauCeti.GL2K0.lowerRight`,
+`TauCeti.GL2K0.lowerRight_surjective`, `TauCeti.GL2K1.subgroupOf_GL2K0`.
+
+*Lean:* none; specified in the README only.
+
+**Checks.**
+
+- (degenerate) For `(k, m) = (0, 0)`, `1 ∈ M_{0,0}(U; O)` has constant `1` at every cusp, since
+  `D_{0,0,c̃} = O` with identity chart maps (7.4); as `1 ∈ C_c(O) = O[I_c]`, every `I_c` is zero and
+  `C_c(B) = B`. Over the zero ring all these modules vanish.
+- (computation) If `ε_c` has image `{±1}` and `p = 2`, then `I_c = 2O`, `C_c(O) = 0` and
+  `C_c(O/2O) = D_{k,m,c} ⊗_O O/2O`, so `C_{k,m}(U; O) ⊗_O O/2O → C_{k,m}(U; O/2O)` is not onto; for
+  odd `p` the same character gives `I_c = O`, and both modules vanish.
+- (computation) On a chart, `(a + Σ_{t≠0} a_t q^t)(b + Σ_{t≠0} b_t q^t)` has constant `ab`, while
+  its coefficient at a nonzero `t` is `ab_t + a_tb + Σ_{s+s′=t, s,s′≠0} a_sb_{s′}`: constant terms
+  are multiplicative and higher coefficients are not.
+- (non-example) If a stabilizer `Δ_c` has order divisible by `p` and `σ_c` is trivial, then for
+  `R = O/ϖO` and `ψ = 1` the orbit of `c` contributes a copy of `C_c(R)`, nonzero unless `I_c = O`,
+  to the invariants, while the image of `Σ_{δ∈Δ}δ` on that orbit is divisible by `|Δ_c|`, hence
+  zero: the invariants are not the image of the norm.
+- (computation) On a `Δ`-orbit with trivial stabilizers, every `x ∈ C_c(R)` extends uniquely to a
+  `ψ`-eigenvector supported on the orbit, for every `ψ`.
+- (computation) Let `F = ℚ(√5)`, `φ = (1 + √5)/2`, and `𝔫` divisible by `7`, prime to `p`, with
+  `K₁(𝔫)` sufficiently small; take `R = O` with a primitive cube root of unity `ζ ∈ O`, `k = (2, 2)`
+  and `m = (0, 0)`. Then `χ_{k+2m}(ε) = N(ε)² = 1` on `O_F^×`, the unit condition at `K₀(𝔫)`, and
+  `ε_c̃(γ) = N(d)² = 1` for the unit lower-right entry `d` of `γ`, so every `C_c(O)` is
+  `D_{k,m,c}`. Since `5` is not a square modulo `7`, `O_F/7 = 𝔽₄₉`, on which Frobenius is
+  conjugation; so `φ⁸ = φφ̄ = −1`, and the image `⟨φ⟩` of `O_F^× = ±φ^ℤ` in the cyclic group
+  `𝔽₄₉^×` of order `48` has order `16`. The class of `2 ∈ 𝔽₇^×`, of order `3`, generates the
+  quotient; let `χ` be the character of `(O_F/𝔫)^×` through `(O_F/7)^×` that is trivial on `⟨φ⟩`
+  and has `χ(2) = ζ`. Let `s ∈ Ô_F^×` be `2` at `7` and `1` elsewhere, `δ = diag(1, s) ∈ K₀(𝔫)`
+  and `δ′ = diag(s, 1) ∈ K₁(𝔫)`: `ψ(δ) = ζ`, `ψ(δ′) = 1`, and `c_∞δ ≠ c_∞` because `2 ∉ ⟨φ⟩`.
+  For `x ∈ C_{c_∞}(O)`, the `ψ`-eigenvector of `levelGroup_lowerRight` with component `x` at `c̃_∞`
+  has components `ζx` at `c̃_∞δ` and `ζ²x` at `c̃_∞δ²`. Taking `χ(d_δ)⁻¹` for `ψ(δ)`, or letting
+  `Δ` act through `x_{c̃δ⁻¹}`, exchanges `ζx` and `ζ²x`; taking the upper-left entry would give
+  `δ′ ∈ K₁(𝔫)`, which acts trivially, the eigenvalue `ζ`.
+
+### 12.26 Level-group eigen-submodules of integral forms
+
+Prove `integralForms_levelEigen`. In the good-prime PEL setting of 11.20, with coefficient base `R`
+(`O_{F₀,(□)}` for scalar weights, an `R₀`-algebra for representations of `M₀` as in 5.10), let
+`K′ ⊂ K` be open compact subgroups of `G(Ẑ^□)` with `K′` neat and normal in `K`, put `Δ = K/K′`,
+fix a smooth projective cone decomposition at level `K′` invariant under `K`, and write `AF_{K′}`
+for the modules of 11.20 at level `K′`, on `M^tor_{K′,R} = M^tor_{K′} ×_{S₀} Spec R`.
+
+Presentation. Choose a smooth surjection `V₀ → M^tor_{K′,R}` from an affine scheme and an étale
+surjection `V₁ → V₀ ×_{M^tor_{K′,R}} V₀` from an affine scheme; they exist because the model is
+quasi-compact and separated (ShimuraCompactifications §7.3). The sheaf condition along this atlas
+gives `AF_{K′}(W, M) = ker(Γ(V₀, Ecan(W)) ⊗_R M → Γ(V₁, Ecan(W)) ⊗_R M)` for the difference of
+the two pullbacks, and both modules are `R`-flat because `V₀` and `V₁` are smooth over `R` and
+`Ecan(W)` is locally free (5.10). So `AF_{K′}(W, −)` is a coefficient functor of a flat two-term
+complex (12.24), and so is `AF_{cusp,K′}(W, −)` with `Esub(W)`. In particular
+`AF_{K′}(W, M ⊗_R R′) = AF_{K′}(W, M) ⊗_R R′` for flat `R → R′`, and for `R` a field or a Dedekind
+domain there is an exact sequence `0 → AF_{K′}(W, R) ⊗_R M → AF_{K′}(W, M) → Tor_1^R(Q, M) → 0`,
+with `Q` the cokernel of the presentation.
+
+Action. For `δ ∈ K`, `K′ ∩ δK′δ⁻¹ = K′`, so the correspondence of 12.11 at level `K′` has `p₁` the
+identity and `H_δ = θ_δ ∘ p₂^*` is an `R`-linear automorphism of `AF_{K′}(W, M)` preserving the
+cusp forms. By 12.12 with `ν = 1`, `H_{δδ′} = H_δ ∘ H_{δ′}`, since `[K′δK′]·[K′δ′K′] = [K′δδ′K′]`
+for elements normalizing `K′`, and `H_δ` is the identity for `δ ∈ K′`; so `δ ↦ H_δ` is a
+representation of `Δ` (a left action), whose invariants are the level-`K` forms of 12.13. The
+action is natural in `M` and compatible with fan refinement (12.11).
+
+Eigen-submodules. For a character `ψ : Δ → R^×` put
+`AF_{K′}(W, M)[ψ] = ⨅_{δ∈Δ} Module.End.eigenspace (H_δ) (ψ δ)`, the `f` with `H_δf = ψ(δ)f` for
+all `δ ∈ Δ` (Tau Ceti's `Representation.charEigenspace` of `δ ↦ H_δ`, as in 12.24), and likewise
+for cusp forms; for `ψ = 1` this is the module of level-`K` forms of 12.13. As functors of `M`
+these are left exact, commute with filtered colimits, satisfy
+`AF_{K′}(W, M ⊗_R R′)[ψ] = AF_{K′}(W, M)[ψ] ⊗_R R′` for flat `R → R′`, and admit the dévissage of
+12.24. With `N_ψ = Σ_δ ψ(δ)⁻¹H_δ`, Tau Ceti's `Representation.charSum` (12.24),
+`|Δ|·AF_{K′}(W, M)[ψ] ⊂ N_ψ AF_{K′}(W, M) ⊂ AF_{K′}(W, M)[ψ]`, and
+`AF_{K′}(W, M)[ψ] = e_ψ AF_{K′}(W, M)` when `|Δ|` is invertible in `R`.
+
+Recognition. Under the hypotheses of 12.9 for scalar weights, or of 12.16 for vector weights, at
+level `K′`, and for `M₁ ⊂ M`, a form `f ∈ AF_{K′}(W, M)[ψ]` lies in `AF_{K′}(W, M₁)[ψ]` exactly when
+its expansions at the chosen cusps lie in the images of the `M₁`-coefficient family: 12.9 or 12.16
+puts `f` in `AF_{K′}(W, M₁)`, and the eigen-condition descends because
+`AF_{K′}(W, M₁) → AF_{K′}(W, M)` is injective and `Δ`-equivariant.
+
+*Hypotheses.* `K′` is neat and normal in `K` and the cone decomposition is `K`-invariant; `K` need
+not be neat. The order of `Δ` is inverted only for the idempotent description. Base change of
+eigen-submodules is asserted for flat `R → R′` only.
+
+*Source:* none; the presentation is the sheaf condition on a quasi-compact separated stack, and the
+remaining assertions are derived above from 12.11–12.13, 12.24 and 12.9 or 12.16.
+
+*Needs:* 11.20 (`integralForms`); 5.10 (`integralLeviCoefficient`); 12.24
+(`flatComplexCoefficient`); 12.11 (`ClassicalHecke.operator`); 12.12 (`ClassicalHecke.convolution`);
+12.13 (`ClassicalHecke.nonNeatDescent`); 12.9 (`FourierJacobi.coefficientRecognition`); 12.16
+(`VectorFourierJacobi.expansionPrinciple`);
+ShimuraCompactifications §7.3 (`IntegralToroidalModel`), §4.3 (`ToroidalHeckeSpan`);
+SchemeAndStackFoundations §1.22 (quasi-coherent modules on stacks); Tau Ceti
+`Representation.charEigenspace`, `Representation.charSum`, `TauCeti.charIdempotent`.
+
+*Lean:* none; specified in the README only.
+
+**Checks.**
+
+- (degenerate) For `K′ = K` the group `Δ` is trivial, only `ψ = 1` occurs, and
+  `AF_{K′}(W, M)[1] = AF_{K′}(W, M)`.
+- (computation) In weight `0` with `W = R`, `H_δ(1) = 1` for every `δ` (12.11's trivial-bundle
+  Check, `p₁` having degree `1`), so `1` is `Δ`-invariant and `N_1(1) = |Δ|·1`; over a residue
+  field of `R` whose characteristic divides `|Δ|`, the invariant form `1` is killed by `N_1`, and no
+  averaging operator `|Δ|⁻¹N_1` exists there.
+
 ### Examples
 
 - The formal series `(1 − q)⁻¹` has coefficient `1` in every degree over a nonzero ring; a
@@ -5209,7 +5707,7 @@ SchemeAndStackFoundations Layer 2 (§§2.6, 2.18).
 
 ### Dependencies
 
-Layers 0–11; ShimuraCompactifications Layers 0–8; AdelicAlgebraicGroups §4.5; AdicSpacesPartIII F0;
+Layers 0–11; ShimuraCompactifications Layers 0–8; AdelicAlgebraicGroups §§3.1, 3.4, 4.5; AdicSpacesPartIII F0;
 SchemeAndStackFoundations Layers 1–2; AlgebraicModularFormsAndSerreWeights R15.1–R15.2;
 HilbertModularVarietiesAndShimuraCurves H2, H3; Tau Ceti Hecke rings;
 7.3–7.6, 8.1–8.5, 9.1–9.3 and 10.6–10.8.
@@ -5273,9 +5771,8 @@ and coefficient-detecting expansions.
   canonical and subcanonical extensions (Layers 3–5).
 - **OverconvergentAutomorphicForms** (O1, O6, O8), **AbelianVarietiesIsogenousToNoJacobian**,
   **TorsionCohomologyInfrastructure** (TC.1), **AutomorphicBundlesPartII**, and the
-  Iwasawa-theoretic roadmaps (AutomorphicPadicLFunctions, AutomorphicCongruences,
-  IntegralIwasawaTheory, PadicFamilies) use classical forms, Hecke operators and the expansion
-  principle (Layers 11–12).
+  Iwasawa-theoretic roadmaps (AutomorphicPadicLFunctions, AutomorphicCongruences) use classical
+  forms, Hecke operators and the expansion principle (Layers 11–12).
 
 ## Scope and ownership
 
@@ -5313,6 +5810,10 @@ The roadmap owns:
 - geometric Hecke operators and their convolution law, the expansion principle with arbitrary
   coefficients, vector-valued Fourier–Jacobi expansions, Diamond's ramified Hilbert q-expansions,
   the Hecke action on expansions, and the classical Siegel Hodge–Tate decompositions (Layer 12).
+- products of integral forms in the good-prime PEL and ramified Hilbert settings (11.22), the
+  coefficient functors of flat two-term complexes behind coefficient change, Hilbert constant-term
+  modules at prime-to-`p` level for weights `(k, m)` with the total constant term, and level-group
+  eigen-submodules of integral forms (12.24–12.26).
 
 It leaves to other roadmaps:
 
@@ -5363,7 +5864,10 @@ It leaves to other roadmaps:
   Torsors, fpqc descent of quasi-coherent sheaves,
   quasi-coherent sheaves on algebraic stacks, coarse moduli spaces and tame stacks are
   SchemeAndStackFoundations Layer 1 and AlgebraicModuliForArithmeticGeometry §§3.1 and 5.3. Formal
-  completion along a closed subset is AdicSpacesPartIII F0.
+  completion along a closed subset is AdicSpacesPartIII F0. The parallel-weight constant-term module
+  `C_{p,k}(ψ, B)` at the admissible `p`-unramified cusps, with characters of the narrow ray group
+  acting by diamond operators, and its integral lifting theorem are IntegralIwasawaTheory §9.3;
+  12.25 says how its own module differs.
 - **Log-adic foundations.** PrismaticCohomologyPartIV §8.60 owns log-adic structures,
   logification, pullback, integral fs charts, the Kummer-étale site and finite-free local systems
   on it. Layer 8 uses these carriers on smooth pairs and their pulled-back closed strata and
@@ -5407,6 +5911,10 @@ It leaves to other roadmaps:
   `PowerSeries.isUnit_iff_constantCoeff` (the completion obstruction), and for traces
   `Algebra.trace_algebraMap_of_basis`, `Algebra.trace_trace`, `LinearMap.trace_baseChange`.
 - Cocharacter inversion: `AddMonoidAlgebra.mapDomainBialgHom` and `LaurentPolynomial.invert`.
+- Coefficient functors of flat two-term complexes and their eigen-submodules (12.24–12.26):
+  `Module.Flat.lTensor_exact`, `LinearMap.tensorKer` and `LinearMap.tensorKerEquiv` (kernels under
+  flat tensoring), `TensorProduct.directLimitLeft`, `Module.End.eigenspace`,
+  `Representation.invariants`.
 
 ### From Tau Ceti (pinned)
 
@@ -5422,6 +5930,27 @@ It leaves to other roadmaps:
 - Hecke rings: `HeckeCosetModule.instRingHeckeRing`, `HeckeRing.GL2.heckeRingHomCharSpace`,
   `HeckeRing.GL2.twistedHeckeSlashSum_diagCosetGamma0_of_prime` (analytic nebentypus action at good
   primes), and the sheafified tensor product `AlgebraicGeometry.Scheme.Modules.tensorProduct`.
+- Kernels under tensoring and character eigen-submodules (12.24–12.26):
+  `LinearMap.surjective_tensorKer_iff`, `LinearMap.injective_tensorKer_iff`,
+  `LinearMap.bijective_tensorKer_of_flat` (`TauCeti.LinearAlgebra.TensorProduct.TensorKer`);
+  `Representation.charEigenspace`, the infimum of the Mathlib eigenspaces
+  `Module.End.eigenspace (ρ δ) (ψ δ)`, with `Representation.charEigenspace_eq_invariants_charTwist`
+  and `Representation.charEigenspace_one`, the character sum `Representation.charSum`
+  (`Representation.charSum_apply_mem`, `Representation.charSum_apply_of_mem`,
+  `Representation.charSum_comp_charSum`) (`TauCeti.RepresentationTheory.LinearCharacter.Eigenspace`);
+  `Representation.mem_invariants_iff_of_closure_eq_top` (`TauCeti.RepresentationTheory.Invariants`);
+  `Representation.invariantsBaseChangeEquiv` (`TauCeti.RepresentationTheory.BaseChange`);
+  `TauCeti.charIdempotent`, `TauCeti.isIdempotentElem_charIdempotent`,
+  `Representation.range_asAlgebraHom_charIdempotent`
+  (`TauCeti.RepresentationTheory.GroupAlgebra.CharIdempotent`).
+- Congruence levels of `GL₂` over the finite adeles and their level group (12.25):
+  `IsDedekindDomain.FiniteAdeleRing.level0`, `IsDedekindDomain.FiniteAdeleRing.level1`
+  (`TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CongruenceLevel`),
+  `IsDedekindDomain.FiniteAdeleRing.integralGL_diagGL_mem_level1`
+  (`TauCeti.RingTheory.DedekindDomain.FiniteAdeleRing.CongruenceLevel.Determinant`), and the
+  lower-right character `TauCeti.GL2K0.lowerRight` of `K₀(I)` with
+  `TauCeti.GL2K0.lowerRight_surjective` and its kernel `TauCeti.GL2K1.subgroupOf_GL2K0`
+  (`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level`).
 
 ### From TauCetiRoadmap roadmaps
 
@@ -5444,13 +5973,18 @@ It leaves to other roadmaps:
   convention for `μ_h`.
 - **AdelicAlgebraicGroups.** §4.3 (`Neat.IsNeatLevel`), §4.5 (*Hecke correspondences*;
   *Degree of a Hecke correspondence*; *Cartesian squares of level maps*, which
-  needs `U′L = U`): the group-theoretic part of the Hecke targets of Layer 12.
+  needs `U′L = U`): the group-theoretic part of the Hecke targets of Layer 12. §3.1 (*Adelic
+  Iwasawa decomposition and integration formula*, whose finite part for `GL₂` and
+  `K_v = GL₂(O_v)` is `GL₂(A_{F,f}) = B(A_{F,f})·GL₂(Ô_F)`) and §3.4 (*Finiteness of class
+  numbers*, for every linear algebraic group over `F`, applied to the upper Borel `B` of `GL₂`):
+  the finiteness of the cusp set in 12.25.
 
 ### From other roadmaps
 
 | Roadmap and layer | Used for |
 |---|---|
 | SchemeAndStackFoundations §§1.1, 1.15–1.16, 1.22–1.23, 2.6, 2.18, 4.8–4.9 | torsors and geometric contracted products, fpqc descent, coherent sheaves on stacks, coarse spaces, formal functions and Stein factorization |
+| SchemeAndStackFoundations §2.23a | character eigenparts of modules, `⨅ g, Module.End.eigenspace (ρ g) (ψ g)`, the carrier of the eigen-submodules of 12.24–12.26, with their left exactness, filtered colimits and flat base change |
 | AlgebraicModuliForArithmeticGeometry §3.1 (`affineFpqcQuasicoherentDescent`, `spaceFpqcQuasicoherentDescent`), §5.3 (`ArithmeticModuli.tame_finite_flat_descent`, for finite algebras) | fpqc descent of coefficients and tame descent of finite algebras |
 | AdicSpacesPartIII F0 (`FormalScheme.completion`, `FormalScheme.completion.map`, completion of coherent sheaves, sections near a closed subset after EGA I (10.8.11)) | formal boundary charts |
 | ComplexComparisonPartII C0 (`CoherentAnalytification`, `coherentPullbackOperations`), Layer 2 (`projectiveGeometricDictionaries`) | analytification and projective GAGA |
@@ -5470,7 +6004,7 @@ It leaves to other roadmaps:
 | AdicEtaleGeometry §§A1.2–A1.7, A1.12 | Finite étale chart algebras, stability, étale sites, points and descent, and the pro-étale site. Layer 8 uses these in the pro-Kummer construction over the shared Kummer-étale site. |
 | PrismaticCohomologyPartIV §8.60 | `TauCeti.LogAdic.LogStructure`, `logification`, `logPullback`, `IntegralChart`, `KummerEtaleSite`, and `NoetherianFsLogAdicSpace.kummerSite`, `.kummerTopology`, `.LocalSystem`, `.trivialLogSite`; the shared locally noetherian fs carriers specialized in 8.1. |
 | AdicSpacesPartII Layer R0; AdicSpacesPartIII Layers F0, R2 | Analytic morphisms and charts; formal completions of locally Noetherian schemes, coherent formal modules and sections near a closed subset; admissible blow-ups and generic fibres. Formal completion uses `FormalScheme.completion` and its map API, compatible with SchemeAndStackFoundations §4.8. |
-| PadicHodgeTheory §§0.1, 2.1–2.4, 2.7, 7.1–7.3 | Tate–Sen descent from PadicPeriodRings §§1.1–1.5, 2; completed structure and period sheaves on perfectoids and profinite products; filtered Poincaré and Faltings; finite-coefficient primitive comparison and finiteness; filtered connections, relative de Rham pairs and the relative Hodge–Tate filtration. The proper and smooth hypotheses are retained. Layer 8 constructs the horizontal-boundary and supported variants. |
+| PadicHodgeTheory §§0.1, 2.1–2.4, 2.7, 7.1–7.3 | Tate–Sen descent and de Rham rings from PadicPeriodRings §§1.1–1.9, 2.1–2.8, 3.1–3.3; completed structure and period sheaves on perfectoids and profinite products; filtered Poincaré and Faltings; finite-coefficient primitive comparison and finiteness; filtered connections, relative de Rham pairs and the relative Hodge–Tate filtration. The proper and smooth hypotheses are retained. Layer 8 constructs the horizontal-boundary and supported variants. |
 | FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.19, R07.2.21, R07.6.6 | The rational Hodge–Tate sequence, the `BT₁` Hasse invariant, and `illusieObstructionHomomorphisms` with its co-Lie cone, square-zero lifting criterion and functoriality. CohomologyComparisons §6.2 supplies the shared cyclotomic-base abelian-family small-Hasse subgroup and quotient package; 10.1 applies it to Siegel families. |
 | DerivedModuleAlgebra §§0.4, 0.8 | The full cotangent complex and transitivity triangle used by the co-Lie obstruction argument. |
 | DerivedDeRhamCohomology §§1.14–1.22 | Filtered derived categories, filtered completion, completed tensors, and the stated valid exchanges with derived operations. This is the filtered categorical infrastructure of Layers 8 and 9. |
