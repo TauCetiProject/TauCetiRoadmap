@@ -1,20 +1,41 @@
 name: Goals
 
 # The items files in goals/ are generated from the goal files and the roadmaps' READMEs by
-# .github/scripts/gen_goals.py. This checks a pull request that touches them or their generator: the
-# generator's tests pass, every goal resolves, no cycle among a goal's items is left that
-# goals/cycle-exceptions.toml does not break, and the committed items files and goals/DIAGNOSTICS.md
-# equal what the generator makes of the roadmaps. The stated graph of every roadmap is uploaded as an
-# artifact, `goals-graph`. Pull requests that only change roadmaps are not checked here: sync-main brings
-# the items files on main up to date within a day.
+# .github/scripts/gen_goals.py.
+#
+# `validate` runs on every pull request that touches a roadmap, an archived roadmap, the goals, the
+# umbrellas or their generators. It reads GitHub's merge of the pull request into main and fails when
+# the change makes a goal invalid where main's goals are not: a root that no longer resolves, a cycle
+# among a goal's items that goals/cycle-exceptions.toml does not break, a worker key that names two
+# sections or a section under two keys, conflicting recorded state, or a reference among a goal's items
+# that newly resolves to nothing (`gen_goals.py --validate BASE`). It does not fail because the
+# generated items files are stale: the author of a README change is not asked to regenerate them, and
+# sync-main regenerates them on main. It writes to the job summary which sections change fingerprint or
+# title and which ids are removed or reassigned (`gen_goals.py --changed BASE`), for the reviewers.
+#
+# `sections` runs on the same merge commit: it fails when the change brings a new cycle, an unresolved
+# reference or a hold into a README it touches, or leaves a new README with a section that states no
+# need or a long layer without sections (`check_sections.py --base BASE`), and writes what it finds to
+# the job summary.
+#
+# `check` runs when the pull request touches anything besides roadmaps: the generator's tests pass, and
+# the committed items files and goals/DIAGNOSTICS.md equal what the generator makes of the roadmaps of
+# the pull request's own head commit. The stated graph of every roadmap is uploaded as an artifact,
+# `goals-graph`.
 
 on:
   pull_request:
     paths:
+      - "TauCetiRoadmap/**"
+      - "Completed/**"
       - "goals/**"
+      - "umbrellas/**"
       - ".github/scripts/gen_goals.py"
       - ".github/scripts/test_gen_goals.py"
       - ".github/scripts/gen_umbrella.py"
+      - ".github/scripts/check_sections.py"
+      - ".github/scripts/test_check_sections.py"
+      - ".github/scripts/section_fingerprints.py"
       - ".github/scripts/roadmap_ids.py"
       - ".github/workflows/sync-main.yml"
       - ".github/workflows/goals.yml"
@@ -23,7 +44,63 @@ permissions:
   contents: read
 
 jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    outputs:
+      generated: ${{ steps.scope.outputs.generated }}
+    steps:
+      # The merge commit GitHub makes for the pull request, with its first parent, main as it is now, so
+      # that the change is compared with what it merges into.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Whether the pull request touches more than roadmaps
+        id: scope
+        run: |
+          set -euo pipefail
+          changed=$(git diff --name-only HEAD^1 HEAD)
+          if grep -qvE '^(TauCetiRoadmap|Completed)/' <<< "$changed"; then
+            echo "generated=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check that the change leaves the goals valid
+        run: |
+          set -euo pipefail
+          { echo "## Goals"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          python3 .github/scripts/gen_goals.py --validate HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+      - name: List the sections the change alters
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          { echo "## Sections"; echo; echo '```'; python3 .github/scripts/gen_goals.py --changed HEAD^1; echo '```'; } \
+            >> "$GITHUB_STEP_SUMMARY"
+
+  sections:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Check the sections of the READMEs the change touches
+        run: |
+          set -euo pipefail
+          { echo "## Section check"; echo; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          python3 .github/scripts/check_sections.py --base HEAD^1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
   check:
+    needs: validate
+    if: ${{ !cancelled() && needs.validate.outputs.generated == 'true' }}
     runs-on: ubuntu-24.04
     steps:
       # The pull request's head commit, as in umbrellas.yml: the items files are compared with what the
@@ -31,9 +108,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
 
       - name: Test the generator
         run: python3 .github/scripts/test_gen_goals.py
+
+      - name: Test the section check
+        run: python3 .github/scripts/test_check_sections.py
 
       - name: Check the goals against the roadmaps
         run: python3 .github/scripts/gen_goals.py
