@@ -6,6 +6,7 @@ public import TauCeti.Combinatorics.Ramsey.Hypergraph
 public import TauCeti.GroupTheory.Amenable.Basic
 public import TauCeti.GroupTheory.Amenable.Int
 public import TauCeti.Combinatorics.SimpleGraph.ExtensionProperty
+public import TauCeti.ModelTheory.RelationalConfiguration.Topology
 
 /-!
 # Structural Ramsey theory and topological dynamics: target signatures
@@ -14,18 +15,23 @@ public import TauCeti.Combinatorics.SimpleGraph.ExtensionProperty
 These statements suggest Lean forms for its definitions and milestones; discharging them finishes
 neither a layer nor the roadmap.
 
-Definitions: extreme amenability, universal minimal flows and unique ergodicity of flows and of
-groups (Layer 1); automorphism groups as subgroups of `Equiv.Perm M`, binary relations with the
-logic action, the space of linear orders and orbit closures (Layer 0); the embedding and copy
-forms of the Ramsey property, ordered graph embeddings and the ordering property (Layers 2–3);
-`ℚ` with the discrete topology, ordered embedding counts, Henson graphs and natural extensions
-(Layer 4).
+Definitions: extreme amenability, universal minimal flows, unique ergodicity of flows and of
+groups, and natural extensions (Layer 1); automorphism groups as subgroups of `Equiv.Perm M`,
+binary relations with the logic action, the space of linear orders, orbit closures, finite
+`K_n`-free graphs and Henson graphs (Layer 0); the embedding and copy forms of the Ramsey
+property, ordered graph embeddings and the ordering property (Layers 2–3); `ℚ` with the discrete
+topology and ordered embedding counts (Layer 4).
 
 Proved here:
 * `autGroup` is a subgroup, and `orbitClosure`, `linearOrdersFlow` and `linearOrdersFlowOf` are
   invariant;
+* binary relations are Tau Ceti's relational configurations of the order language, by an
+  equivariant homeomorphism, so the logic action on them is jointly continuous by Tau Ceti's
+  `instContinuousSMulPerm`; the linear orders form a closed set;
+* `orbitClosure_ofLT_eq_linearOrders`: when every linear order of every finite set is the
+  restriction of a translate of the order, the orbit closure is the space of all linear orders;
 * `exists_orderingProperty`, the ordering property for `K_n`-free graphs, from the stated
-  Nešetřil–Rödl theorem `nesetril_rodl` (TRACE §D);
+  Nešetřil–Rödl theorem `nesetril_rodl` (README §2.5; KPT §8, Nešetřil 1995);
 * `extremelyAmenable_autGroup_rat` (Pestov), from the stated correspondence
   `extremelyAmenable_autGroup_iff` and the stated finite Ramsey theorem
   `embeddingRamsey_finite_linearOrders`, with Mathlib's Fraïssé limit for dense linear orders;
@@ -170,6 +176,59 @@ theorem continuous_const_smul (g : Equiv.Perm M) : Continuous fun r : BinRel M =
   continuous_pi fun x => continuous_pi fun y =>
     (continuous_apply (g⁻¹ y)).comp (continuous_apply (g⁻¹ x))
 
+/-- Binary relations are the relational configurations (Tau Ceti) of the order language, whose
+one relation symbol is binary. -/
+def equivConfiguration (M : Type w) : BinRel M ≃ TauCeti.RelationalConfiguration Language.order M
+    where
+  toFun r := fun
+    | ⟨_, .le, v⟩ => r (v 0) (v 1)
+  invFun c x y := c ⟨2, .le, ![x, y]⟩
+  left_inv _ := rfl
+  right_inv c := by
+    funext ⟨n, R, v⟩
+    cases R
+    change c ⟨2, _, ![v 0, v 1]⟩ = c ⟨2, _, v⟩
+    congr
+    ext i
+    fin_cases i <;> rfl
+
+open TauCeti.RelationalConfiguration in
+theorem equivConfiguration_atom (r : BinRel M) (w : Fin 2 → M) :
+    (equivConfiguration M r).eval (atom (Language.orderRel.le : Language.order.Relations 2) w) =
+      r (w 0) (w 1) :=
+  (eval_def _ _).trans
+    ((congrArg (equivConfiguration M r) (Atom.eta ⟨2, (Language.orderRel.le, w)⟩)).trans rfl)
+
+open TauCeti.RelationalConfiguration in
+/-- The comparison intertwines the logic action with Tau Ceti's relabelling action. -/
+theorem equivConfiguration_smul (g : Equiv.Perm M) (r : BinRel M) :
+    equivConfiguration M (g • r) = g • equivConfiguration M r := by
+  apply TauCeti.RelationalConfiguration.ext
+  intro a
+  induction a using Atom.induction_atom with
+  | h R x =>
+    rw [eval_perm_smul, Atom.map_atom]
+    cases R
+    exact (equivConfiguration_atom (g • r) x).trans
+      ((equivConfiguration_atom r (g.symm ∘ x)).symm : r (g.symm (x 0)) (g.symm (x 1)) = _)
+
+open TauCeti.RelationalConfiguration in
+/-- §0.3: the comparison with Tau Ceti's configurations is a homeomorphism. -/
+def homeomorphConfiguration (M : Type w) :
+    BinRel M ≃ₜ TauCeti.RelationalConfiguration Language.order M where
+  toEquiv := equivConfiguration M
+  continuous_toFun := by
+    refine continuous_iff.2 fun a => ?_
+    induction a using Atom.induction_atom with
+    | h R x =>
+      cases R
+      exact ((continuous_apply (x 1)).comp
+        (continuous_apply (x 0) : Continuous fun r : M → M → Bool => r (x 0))).congr
+        fun r => (equivConfiguration_atom r x).symm
+  continuous_invFun := continuous_pi fun x => continuous_pi fun y =>
+    (continuous_eval (L := Language.order) (V := M) ⟨2, (Language.orderRel.le, ![x, y])⟩).congr
+      fun c => eval_def c _
+
 /-- The strict linear orders on `M`. -/
 def linearOrders (M : Type w) : Set (BinRel M) :=
   {r | (∀ x, r x x = false) ∧ (∀ x y z, r x y = true → r y z = true → r x z = true) ∧
@@ -202,15 +261,55 @@ section Orders
 
 variable {M : Type w} [TopologicalSpace M] [DiscreteTopology M]
 
-/-- §0.3: the logic action on binary relations is jointly continuous. -/
+/-- §0.3: the logic action on binary relations is jointly continuous, transported from Tau Ceti's
+`RelationalConfiguration.instContinuousSMulPerm`. -/
 instance : ContinuousSMul (Equiv.Perm M) (BinRel M) := by
-  sorry
-
-/-- §0.3: the linear orders form a closed invariant subset. -/
-theorem isClosed_linearOrders : IsClosed (linearOrders M) := by
-  sorry
+  refine ⟨?_⟩
+  have h : (fun p : Equiv.Perm M × BinRel M => p.1 • p.2) =
+      fun p => (homeomorphConfiguration M).symm (p.1 • homeomorphConfiguration M p.2) := by
+    funext p
+    apply (homeomorphConfiguration M).injective
+    simp only [Homeomorph.apply_symm_apply]
+    exact equivConfiguration_smul p.1 p.2
+  rw [h]
+  exact (homeomorphConfiguration M).symm.continuous.comp
+    (continuous_fst.smul ((homeomorphConfiguration M).continuous.comp continuous_snd))
 
 end Orders
+
+section LinearOrders
+
+variable {M : Type w}
+
+theorem continuous_binRel_apply (x y : M) : Continuous fun r : BinRel M => r x y :=
+  (continuous_apply y).comp (continuous_apply x)
+
+/-- §0.3: the linear orders form a closed subset. -/
+theorem isClosed_linearOrders : IsClosed (linearOrders M) := by
+  have h₁ : IsClosed {r : BinRel M | ∀ x, r x x = false} := by
+    simp only [Set.ofPred_forall]
+    exact isClosed_iInter fun x => isClosed_eq (continuous_binRel_apply x x) continuous_const
+  have h₂ : IsClosed {r : BinRel M |
+      ∀ x y z, r x y = true → r y z = true → r x z = true} := by
+    simp only [Set.ofPred_forall]
+    refine isClosed_iInter fun x => isClosed_iInter fun y => isClosed_iInter fun z => ?_
+    have : {r : BinRel M | r x y = true → r y z = true → r x z = true} =
+        (fun r : BinRel M => (r x y, r y z, r x z)) ⁻¹'
+          {b | b.1 = true → b.2.1 = true → b.2.2 = true} := rfl
+    rw [this]
+    exact (isClosed_discrete _).preimage ((continuous_binRel_apply x y).prodMk
+      ((continuous_binRel_apply y z).prodMk (continuous_binRel_apply x z)))
+  have h₃ : IsClosed {r : BinRel M | ∀ x y, x ≠ y → r x y = true ∨ r y x = true} := by
+    simp only [Set.ofPred_forall]
+    refine isClosed_iInter fun x => isClosed_iInter fun y => isClosed_iInter fun _ => ?_
+    have : {r : BinRel M | r x y = true ∨ r y x = true} =
+        (fun r : BinRel M => (r x y, r y x)) ⁻¹' {b | b.1 = true ∨ b.2 = true} := rfl
+    rw [this]
+    exact (isClosed_discrete _).preimage
+      ((continuous_binRel_apply x y).prodMk (continuous_binRel_apply y x))
+  exact h₁.inter (h₂.inter h₃)
+
+end LinearOrders
 
 /-- The orbit closure of `r` under a group of permutations, as an invariant subset. -/
 def orbitClosure {M : Type w} (H : Subgroup (Equiv.Perm M)) (r : BinRel M) :
@@ -220,6 +319,68 @@ def orbitClosure {M : Type w} (H : Subgroup (Equiv.Perm M)) (r : BinRel M) :
     refine map_mem_closure (continuous_const_smul (c : Equiv.Perm M)) hs ?_
     rintro _ ⟨d, rfl⟩
     exact ⟨c * d, mul_smul c d r⟩
+
+/-- §0.3: if every linear order of every finite set is the restriction of a translate of the
+order of `M`, the orbit closure of that order is the space of all linear orders. §3.4 supplies the
+hypothesis when the ordered age is `K ∗ LO`. -/
+theorem orbitClosure_ofLT_eq_linearOrders {M : Type w} [LinearOrder M]
+    (H : Subgroup (Equiv.Perm M))
+    (hall : ∀ (F : Finset M) (r : BinRel M), r ∈ linearOrders M →
+      ∃ g : H, ∀ x ∈ F, ∀ y ∈ F, ((g : Equiv.Perm M) • ofLT M) x y = r x y) :
+    (orbitClosure H (ofLT M) : Set (BinRel M)) = linearOrders M := by
+  apply Set.Subset.antisymm
+  · refine closure_minimal ?_ isClosed_linearOrders
+    rintro _ ⟨g, rfl⟩
+    exact smul_mem_linearOrders (g : Equiv.Perm M) ofLT_mem_linearOrders
+  · intro r hr
+    change r ∈ closure (MulAction.orbit H (ofLT M))
+    rw [mem_closure_iff_nhds]
+    intro t ht
+    have ht' : (t : Set (M → M → Bool)) ∈
+        (Filter.pi fun x => 𝓝 ((r : M → M → Bool) x) : Filter (M → M → Bool)) :=
+      (nhds_pi (a := (r : M → M → Bool))).ge ht
+    obtain ⟨I, s, hs, hst⟩ := Filter.mem_pi'.1 ht'
+    have hs' : ∀ x, ∃ J : Finset M, ∃ s' : M → Set Bool, (∀ y, s' y ∈ 𝓝 (r x y)) ∧
+        (J : Set M).pi s' ⊆ s x := by
+      intro x
+      have := hs x
+      rw [nhds_pi, Filter.mem_pi'] at this
+      exact this
+    choose J s' hs'n hs'J using hs'
+    obtain ⟨g, hg⟩ := hall (I ∪ I.biUnion J) r hr
+    refine ⟨(g : Equiv.Perm M) • ofLT M, hst fun x hx => hs'J x fun y hy => ?_, g, rfl⟩
+    have hxF : x ∈ I ∪ I.biUnion J := Finset.mem_union_left _ hx
+    have hyF : y ∈ I ∪ I.biUnion J :=
+      Finset.mem_union_right _ (Finset.mem_biUnion.2 ⟨x, hx, hy⟩)
+    change ((g : Equiv.Perm M) • ofLT M) x y ∈ s' x y
+    rw [hg x hxF y hyF]
+    exact mem_of_mem_nhds (hs'n x y)
+
+/-! ### Layer 0: finite `K_n`-free graphs and the Henson graphs -/
+
+/-- §0.4: the finite `K_n`-free graphs, as structures in the graph language. -/
+def finiteCliqueFreeGraphs (n : ℕ) : Set (CategoryTheory.Bundled.{0} Language.graph.Structure) :=
+  {A | Finite A ∧ ∃ _ : A ⊨ Language.Theory.simpleGraph,
+    (Language.simpleGraphOfStructure A).CliqueFree n}
+
+/-- §0.4: the Henson graph `H_n` on `ℕ`: `K_n`-free, and every finite `K_{n-1}`-free set `s` has,
+for each finite `t` disjoint from it, a vertex outside `s ∪ t` adjacent to all of `s` and to none
+of `t`. -/
+def IsHensonGraph (n : ℕ) (G : SimpleGraph ℕ) : Prop :=
+  G.CliqueFree n ∧ ∀ s t : Finset ℕ, Disjoint s t → (G.induce (s : Set ℕ)).CliqueFree (n - 1) →
+    ∃ v, v ∉ s ∧ v ∉ t ∧ (∀ x ∈ s, G.Adj v x) ∧ ∀ y ∈ t, ¬ G.Adj v y
+
+/-- §0.4: for `n ≥ 3` the Henson graphs are exactly the graphs on `ℕ` that are Fraïssé limits of
+the finite `K_n`-free graphs. -/
+theorem isHensonGraph_iff {n : ℕ} (hn : 3 ≤ n) (G : SimpleGraph ℕ) :
+    IsHensonGraph n G ↔
+      letI := G.structure
+      Language.graph.IsFraisseLimit (finiteCliqueFreeGraphs n) ℕ := by
+  sorry
+
+/-- §0.4: a Henson graph exists for every `n ≥ 3`. -/
+theorem exists_isHensonGraph {n : ℕ} (hn : 3 ≤ n) : ∃ G : SimpleGraph ℕ, IsHensonGraph n G := by
+  sorry
 
 /-! ### Layer 2: structural Ramsey theory -/
 
@@ -356,10 +517,10 @@ theorem path3_cliqueFree : path3.CliqueFree 3 := by
 
 variable {V : Type} [LinearOrder V]
 
-/-- Vertices of the test graph of TRACE §D: `A`, then `A` reversed, then the ordered path. -/
+/-- Vertices of the test graph of §2.5: `A`, then `A` reversed, then the ordered path. -/
 abbrev GadgetV (V : Type) [LinearOrder V] : Type := Lex (V ⊕ Lex (Vᵒᵈ ⊕ Fin 3))
 
-/-- The test graph of TRACE §D: `A`, `A` with the reversed order, and the ordered path, disjointly
+/-- The test graph of §2.5: `A`, `A` with the reversed order, and the ordered path, disjointly
 and in that order. -/
 def gadget (A : SimpleGraph V) : SimpleGraph (GadgetV V) :=
   (A ⊕g ((A.comap OrderDual.ofDual ⊕g path3).comap ofLex)).comap ofLex
@@ -431,7 +592,7 @@ def botPair (hxy : x < y) (hadj : ¬ C.Adj x y) : OrdEmb (⊥ : SimpleGraph (Fin
 end Pairs
 
 /-- §2.5: the ordering property for `K_n`-free graphs, derived from the Nešetřil–Rödl theorem
-(TRACE §D). Apply `nesetril_rodl` to edges and then to non-edges, colouring an increasing pair by
+(KPT §8; Nešetřil 1995). Apply `nesetril_rodl` to edges and then to non-edges, colouring an increasing pair by
 whether `r` agrees with the order on it. In the resulting copy of the test graph all edges and all
 non-edges compare alike, and the path forces the two to agree, so `r` agrees with the order on the
 whole copy or reverses it on the whole copy; embed `A` by the first or the reversed block. -/
@@ -620,7 +781,7 @@ theorem uniquelyErgodic_perm_nat : UniquelyErgodic.{0, 0} (Equiv.Perm ℕ) := by
   exact (uniquelyErgodic_iff_isUniquelyErgodic _ isUniversalMinimalFlow_linearOrders).2
     isUniquelyErgodic_linearOrders
 
-/-- §4.3 (Angel–Kechris–Lyons, Proposition 9.3): the uniform measure on the linear orders of `ℕ`,
+/-- §4.2 (Angel–Kechris–Lyons, Proposition 9.3): the uniform measure on the linear orders of `ℕ`,
 giving each order of `n` points mass `1 / n!`, is invariant under every group of permutations. -/
 theorem exists_smulInvariantMeasure_linearOrdersFlowOf (H : Subgroup (Equiv.Perm ℕ)) :
     letI : MeasurableSpace (linearOrdersFlowOf H) := borel _
@@ -676,7 +837,7 @@ theorem exists_graph_uniform_ordCount {k : ℕ} (H : SimpleGraph (Fin k)) {ε : 
       ∀ τ σ, |(ordCount H G τ σ : ℝ) / Nat.card (H ↪g G) - 1 / k.factorial| < ε := by
   sorry
 
-/-- §4.6 (Angel–Kechris–Lyons, Theorem 1.1 and §9): the universal minimal flow of the automorphism
+/-- §4.6 (Angel–Kechris–Lyons, Theorems 1.1 and 1.4, §9): the universal minimal flow of the automorphism
 group of the Rado graph is uniquely ergodic. An invariant measure is a consistent random ordering
 of the finite subgraphs (AKL §9); averaging over the embeddings of `exists_graph_uniform_ordCount`
 (AKL Lemma 2.1) and the extension property force it to be uniform. -/
@@ -697,13 +858,6 @@ theorem uniquelyErgodic_autGroup_rado :
   have : BorelSpace (linearOrdersFlowOf (autGroup Language.graph ℕ)) := ⟨rfl⟩
   exact (uniquelyErgodic_iff_isUniquelyErgodic _ isUniversalMinimalFlow_rado).2
     isUniquelyErgodic_rado
-
-/-- The Henson graph `H_n` on `ℕ`: `K_n`-free, and every finite `K_{n-1}`-free set `s` has, for
-each finite `t` disjoint from it, a vertex outside `s ∪ t` adjacent to all of `s` and to none of
-`t`. -/
-def IsHensonGraph (n : ℕ) (G : SimpleGraph ℕ) : Prop :=
-  G.CliqueFree n ∧ ∀ s t : Finset ℕ, Disjoint s t → (G.induce (s : Set ℕ)).CliqueFree (n - 1) →
-    ∃ v, v ∉ s ∧ v ∉ t ∧ (∀ x ∈ s, G.Adj v x) ∧ ∀ y ∈ t, ¬ G.Adj v y
 
 /-- §4.4 (KPT Theorem 8.1(ii)): the universal minimal flow of the automorphism group of a Henson
 graph is the space of linear orders of `ℕ`. -/
@@ -788,7 +942,7 @@ theorem continuousSMul_natExt (hT : Continuous T) :
     simp only [zpow_sub_one, Equiv.Perm.coe_mul]
     exact ih.comp continuous_natExtShift_symm
 
-/-- §4.5: the natural extension of a minimal surjective self-map of a compact space is minimal.
+/-- §1.6: the natural extension of a minimal surjective self-map of a compact space is minimal.
 A closed invariant `Y` projects onto a closed `T`-invariant subset of every coordinate, hence onto
 `X`; a basic neighbourhood depends on finitely many coordinates, all determined by the largest. -/
 theorem isMinimal_natExt [CompactSpace X] [T2Space X] (hT : Continuous T)
@@ -796,7 +950,7 @@ theorem isMinimal_natExt [CompactSpace X] [T2Space X] (hT : Continuous T)
     MulAction.IsMinimal (Multiplicative ℤ) (NatExt T) := by
   sorry
 
-/-- §4.5: every `T`-invariant regular Borel probability measure lifts to a shift-invariant one on
+/-- §1.6: every `T`-invariant regular Borel probability measure lifts to a shift-invariant one on
 the natural extension, with the given measure as its image at coordinate `0`. The lift gives
 `π_n⁻¹ A` mass `μ A` (consistent because `π_n = T ∘ π_{n+1}` and `T_* μ = μ`); it exists by the
 Riesz representation theorem on the functions depending on finitely many coordinates. -/
@@ -811,8 +965,8 @@ theorem exists_lift_natExt [CompactSpace X] [T2Space X] [MeasurableSpace X] [Bor
 
 end NatExt
 
-/-- §4.5 (Oxtoby, *Ergodic sets*, 1952, §10; Downarowicz, *Survey of odometers and Toeplitz
-flows*, Example 10.3): a minimal surjective self-map of a compact space with two distinct invariant
+/-- §4.5 (Deka–Jackson–Kwietniak–Mance, arXiv 2210.08937, §9, Theorem 35 and Fact 36, after
+Oxtoby, *Ergodic sets*, 1952, §10, and Downarowicz, Example 10.3): a minimal surjective self-map of a compact space with two distinct invariant
 measures. It is Oxtoby's one-sided Toeplitz subshift of `{0,1}^ℕ` with the shift, built from a
 sequence `(s_j)` with `∑ 1 / s_j < 1`; its two ergodic measures give the cylinder `{x₀ = 1}`
 different masses. -/
