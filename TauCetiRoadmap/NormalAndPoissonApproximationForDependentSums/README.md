@@ -69,7 +69,9 @@ to `G(n, p)` and to head runs.
   size-bias coupling is the identity `E[X f(X)] = μ E[f(Xˢ)]` for bounded measurable `f`; a
   coupling of two laws is Tau Ceti's `TauCeti.IsCoupling`. No size-bias law is defined here:
   Tau Ceti's `MeasureTheory.Measure.weighted` with weight `x` is the size-biased law of
-  StandardDistributions 7.12, and `Xˢ` has it exactly when the identity holds.
+  StandardDistributions 7.12. For `X ≥ 0` with positive finite mean `μ`, `Xˢ` has it exactly when
+  the identity holds. At `μ = 0` the identity holds for every `Xˢ` while the weighted law is the
+  zero measure: for `X = 0` and `Xˢ = 1` the identity holds and the law of `Xˢ` is `δ₁`.
 - **Random graphs.** `G(n, p)` is Mathlib's `SimpleGraph.binomialRandom (Fin n) p` with
   `p : unitInterval`, the law under which the edges are independent with probability `p`. On a
   finite vertex type every set of graphs is measurable: `{G}` is the preimage of the singleton
@@ -146,8 +148,9 @@ So SteinsMethodForNormalApproximation 4.2 applies and gives
 
     W₁ ≤ s⁻³ ∑ᵢ E[|Xᵢ| (∑_{j ∈ Nᵢ} Xⱼ)²] + √(2/π) s⁻² √(Var T).
 
-It remains to show `∑ᵢ E[|Xᵢ| (∑_{j ∈ Nᵢ} Xⱼ)²] ≤ D² ∑ cᵢ` and `Var T ≤ 8 D³ ∑ aᵢ`; then
-`√(2/π) · √(8 D³ ∑ aᵢ) = 4 D^(3/2) √(∑ aᵢ) / √π`. All the expectations below are finite because
+It remains to show `∑ᵢ E[|Xᵢ| (∑_{j ∈ Nᵢ} Xⱼ)²] ≤ D² ∑ cᵢ` and `Var T ≤ 4 D³ ∑ aᵢ`; then
+`√(2/π) · √(4 D³ ∑ aᵢ) = 2√2 D^(3/2) √(∑ aᵢ) / √π`, at most the stated
+`4 D^(3/2) √(∑ aᵢ) / √π`. All the expectations below are finite because
 every `Xᵢ` is in `L⁴`, so every product of at most four of them is integrable (Hölder).
 
 *Step 2: the first term.* Pointwise, `|Xᵢ| (∑_{j ∈ Nᵢ} Xⱼ)² ≤ ∑_{j ∈ Nᵢ} ∑_{k ∈ Nᵢ} |Xᵢ Xⱼ Xₖ|`
@@ -173,13 +176,13 @@ Write `M_{ij} = Nᵢ ∪ Nⱼ` and split `Q` into two cases.
   1.1 (also when `i = j` or `k = l`, when `A` or `B` has one element), the products `XᵢXⱼ` and
   `XₖXₗ` are independent, and the covariance is `0`.
 - *Case (b): `k ∈ M_{ij}` or `l ∈ M_{ij}`.* Let `S ⊆ Q` be the set of these quadruples. For each,
-  `|Cov(XᵢXⱼ, XₖXₗ)| ≤ E|XᵢXⱼXₖXₗ| + E|XᵢXⱼ| E|XₖXₗ|`. Pointwise,
-  `|XᵢXⱼXₖXₗ| ≤ (Xᵢ⁴ + Xⱼ⁴ + Xₖ⁴ + Xₗ⁴)/4`. By the Cauchy–Schwarz inequality twice,
-  `E|XᵢXⱼ| ≤ (E Xᵢ² E Xⱼ²)^(1/2) ≤ (aᵢ aⱼ)^(1/4)`, likewise for `k, l`, and the inequality of
-  arithmetic and geometric means gives `(aᵢ aⱼ aₖ aₗ)^(1/4) ≤ (aᵢ + aⱼ + aₖ + aₗ)/4`. These hold
-  also when indices coincide. So `|Cov(XᵢXⱼ, XₖXₗ)| ≤ (aᵢ + aⱼ + aₖ + aₗ)/2` on `S`.
+  the Cauchy–Schwarz inequality for the covariance gives
+  `|Cov(XᵢXⱼ, XₖXₗ)| ≤ (E[Xᵢ²Xⱼ²] E[Xₖ²Xₗ²])^(1/2)`, and once more
+  `E[Xᵢ²Xⱼ²] ≤ (aᵢ aⱼ)^(1/2)`, likewise for `k, l`. The inequality of arithmetic and geometric
+  means gives `(aᵢ aⱼ aₖ aₗ)^(1/4) ≤ (aᵢ + aⱼ + aₖ + aₗ)/4`. These hold also when indices
+  coincide. So `|Cov(XᵢXⱼ, XₖXₗ)| ≤ (aᵢ + aⱼ + aₖ + aₗ)/4` on `S`.
 
-Hence `Var T ≤ ½ ∑_{S} (aᵢ + aⱼ + aₖ + aₗ)`. The set `S` is invariant under the three swaps
+Hence `Var T ≤ ¼ ∑_{S} (aᵢ + aⱼ + aₖ + aₗ)`. The set `S` is invariant under the three swaps
 `(i, j, k, l) ↦ (j, i, k, l)`, `(i, j, k, l) ↦ (i, j, l, k)` and `(i, j, k, l) ↦ (k, l, i, j)`:
 
 - the first swap keeps `Q` because `j ∈ Nᵢ ⇔ i ∈ Nⱼ`, and keeps the condition because
@@ -190,12 +193,12 @@ Hence `Var T ≤ ½ ∑_{S} (aᵢ + aⱼ + aₖ + aₗ)`. The set `S` is invaria
   `b ∈ {k, l}`, the condition for `(k, l, i, j)`.
 
 The swaps carry `aⱼ`, `aₗ` and `aₖ` to `aᵢ`, `aₖ` and `aᵢ` respectively, so
-`∑_{S} aⱼ = ∑_{S} aₖ = ∑_{S} aₗ = ∑_{S} aᵢ` and `Var T ≤ 2 ∑_{S} aᵢ`. Count: for fixed `i` and
+`∑_{S} aⱼ = ∑_{S} aₖ = ∑_{S} aₗ = ∑_{S} aᵢ` and `Var T ≤ ∑_{S} aᵢ`. Count: for fixed `i` and
 `j ∈ Nᵢ`, the pairs `(k, l)` with `(i, j, k, l) ∈ S` are those with `k ∈ M_{ij}` and `l ∈ Nₖ`,
 at most `|M_{ij}| D` of them, together with those with `l ∈ M_{ij}` and `l ∈ Nₖ`, that is
 `k ∈ N_l`, at most `|M_{ij}| D` of them. As `|M_{ij}| ≤ |Nᵢ| + |Nⱼ| ≤ 2D`, there are at most
 `4D²` such pairs, and at most `D` choices of `j`. So `∑_{S} aᵢ ≤ ∑ᵢ aᵢ · D · 4D² = 4D³ ∑ aᵢ`, and
-`Var T ≤ 8 D³ ∑ aᵢ`.
+`Var T ≤ 4 D³ ∑ aᵢ`.
 
 **Checks.**
 - Independence from the variables outside each neighbourhood does not suffice. Let
@@ -212,11 +215,11 @@ at most `|M_{ij}| D` of them, together with those with `l ∈ M_{ij}` and `l ∈
 - One summand: `E|X|³ ≥ s³` and `E X⁴ ≥ s⁴`, so the right side is at least `1 + 4/√π = 3.26`,
   while `W₁ ≤ E|W| + E|Z| ≤ 1 + √(2/π)`.
 - The count of Step 3, exactly: moving sums `Xᵢ = εᵢ + εᵢ₊₁` of five signs, four summands,
-  `D = 3`: `Var T = 116 ≤ 8 · 27 · 32 = 6912`. A star, `X₁ = ε₁ + ε₂ + ε₃` and `Xᵢ₊₁ = εᵢ`,
-  `D = 4`: `Var T = 108 ≤ 12288`. Four copies of one centred Bernoulli variable `B − 1/3` with the
-  complete graph, `D = 4`: `Var T = 512/81 ≤ 4096/27`. Three pairs `(B_a, 2B_a)` of a Bernoulli
-  variable with mean `1/10`, centred, `D = 2`: `Var T = 8748/625 ≤ 134028/625`. In each case also
-  `E T = s²`.
+  `D = 3`: `Var T = 116 ≤ 4 · 27 · 32 = 3456`. A star, `X₁ = ε₁ + ε₂ + ε₃` and `Xᵢ₊₁ = εᵢ`,
+  `D = 4`: `Var T = 108 ≤ 4 · 64 · 24 = 6144`. Four copies of one centred Bernoulli variable
+  `B − 1/3` with the complete graph, `D = 4`: `Var T = 512/81 ≤ 2048/27`. Three pairs `(B_a, 2B_a)`
+  of a Bernoulli variable with mean `1/10`, centred, `D = 2`: `Var T = 8748/625 ≤ 67014/625`. In
+  each case also `E T = s²`.
 
 *Needs:* 1.1 (the definition); SteinsMethodForNormalApproximation 4.2
 (`wassersteinEDist_map_sum_le_of_dependencyNeighbourhoods`); Mathlib `ProbabilityTheory.IndepFun`,
@@ -499,9 +502,10 @@ PoissonApproximation 2.3. Conclude with Tau Ceti's `MeasureTheory.etvDist_le_two
   `b₃ = 9/2500`, the bound is `0.289` and the distance `0.0164`.
 
 *Needs:* PoissonApproximation 2.2 (`steinSolution`, `steinSolution_stein`), 2.3
-(`abs_steinSolution_succ_sub_le`, `abs_steinSolution_le`), 3.1 (`occurrences`, `intensity`,
-copied); Mathlib `MeasureTheory.condExp`, `MeasureTheory.condExp_mul_of_stronglyMeasurable_left`,
-`MeasureTheory.integral_condExp`, `MeasureTheory.tvDist`; Tau Ceti
+(`abs_steinSolution_succ_sub_le`, `abs_steinSolution_le`), PoissonApproximation 3.1
+(`occurrences`, `intensity`, copied); Mathlib `MeasureTheory.condExp`,
+`MeasureTheory.condExp_mul_of_stronglyMeasurable_left`, `MeasureTheory.integral_condExp`,
+`MeasureTheory.tvDist`; Tau Ceti
 `MeasureTheory.etvDist_le_two_mul_iff`.
 
 ### 4.2 Size-bias and increasing couplings
@@ -554,7 +558,7 @@ the sum is `∑ pᵢ (2pᵢ − 1 − λ) + E W² = Var W − λ + 2 ∑ pᵢ²`
   to `2/3`, a monotone coupling exists, and the bound `0.180` exceeds the distance `0.0473`.
 
 *Needs:* PoissonApproximation 2.2 (`steinSolution_stein`), 2.3 (`abs_steinSolution_succ_sub_le`),
-3.1 (`occurrences`, `intensity`, copied); Mathlib `ProbabilityTheory.cond`,
+PoissonApproximation 3.1 (`occurrences`, `intensity`, copied); Mathlib `ProbabilityTheory.cond`,
 `ProbabilityTheory.variance`, `MeasureTheory.tvDist`; Tau Ceti `TauCeti.IsCoupling`,
 `MeasureTheory.etvDist_le_two_mul_iff`.
 
@@ -578,13 +582,14 @@ triangle count of `G(n, p)` is within `2 (1 − e^(−λ)) (p³ + 3 (n − 3) p�
 normalization and `Var W − λ + 2λ p³` evaluated). For `p = c/n` the bound is of order `1/n`; with
 `n pₙ → c` it gives again the Poisson limit of RandomGraphs 11.2.
 
-Route. Index the triangle indicators `Y_α` by the three-element sets `α`, so that the count is the
-number of occurrences of the family. For each `α`, the graph `G ∪ α` obtained by adding the edges
-of `α` has, by the independence of the edges, the law of `G(n, p)` conditioned on `α ⊆ G`, and
+Route. If `λ = 0` (`n < 3` or `p = 0`), the count is `0` almost surely and both sides are `0`.
+Let `λ > 0`, so that every event `α ⊆ G` has the positive probability `p³`. Index the triangle
+indicators `Y_α` by the three-element sets `α`, so that the count is the number of occurrences of
+the family. For each `α`, the graph `G ∪ α` obtained by adding the edges of `α` has, by the
+independence of the edges, the law of `G(n, p)` conditioned on `α ⊆ G`, and
 `Y_β(G) ≤ Y_β(G ∪ α)` for every `β`; so the law of `(Y(G), Y(G ∪ α))` is an increasing coupling
 as in 4.2. By the variance of the route of 3.1, `Var W − λ + 2 ∑ p_α² = Var W − λ + 2λp³` equals
-`λ (p³ + 3 (n − 3) p² (1 − p))`, and 4.2 gives the bound for `λ > 0`. If `λ = 0` (`n < 3` or
-`p = 0`), the count is `0` almost surely and both sides are `0`.
+`λ (p³ + 3 (n − 3) p² (1 − p))`, and 4.2 gives the bound.
 
 **Checks.**
 - `n = 3`: the count is a Bernoulli variable with mean `q = p³`, and the bound `2q(1 − e^(−q))` is
@@ -605,15 +610,18 @@ the number of isolated vertices of `G(n, p)` is within
 numbers (Ross's survey, Example 4.5 and Proposition 4.13, pp. 45–46, with `min(1, λ)` in the
 half normalization). For `p = (log n + c)/n` the bound is of order `log n / n`.
 
-Route. Let `n ≥ 1`, and let `Wˢ(G)` be the number of isolated vertices of `G` with the edges at
-the vertex `0` erased. As in the route of 3.2, given that `0` is isolated the other indicators
+Route. For `n = 0` both sides are `0`. If `p = 1` and `n ≥ 2`, the graph is complete almost
+surely, so the count is `0` almost surely, `λ = 0` and both sides are `0`. Otherwise `n ≥ 1` and
+`0` is isolated with probability `(1 − p)^(n−1) > 0` (for `n = 1` this is `1`). Let `Wˢ(G)` be
+the number of isolated vertices of `G` with the edges at the vertex `0` erased. As in the route
+of 3.2, given that `0` is isolated the other indicators
 have the law they have after erasing the edges at `0`, and all vertices are alike, so
 `E[W f(W)] = n P(0 isolated) E f(Wˢ) = λ E f(Wˢ)` (Ross, Corollary 4.12, p. 45). Erasing edges
 never destroys an isolated vertex, so `|W + 1 − Wˢ|` is the indicator that `0` is isolated plus
 the number of vertices `j ≠ 0` that become isolated by the erasing, whose mean is
 `(1 − p)^(n−1) + (n − 1) p (1 − p)^(n−2)`: a
 vertex `j ≠ 0` becomes isolated exactly when its only edge is the one to `0`. Apply the first
-bound of 4.2. For `n = 0` both sides are `0`.
+bound of 4.2.
 
 **Checks.**
 - `n = 1`: the count is `1`, `λ = 1`, and both sides are `2(1 − e^(−1)) = 1.2642`.
@@ -708,11 +716,11 @@ Stated by other roadmaps and used here:
 Not treated here: normal approximation in the Kolmogorov or total variation distance, which needs
 the concentration inequalities of Chen and Shao, and Berry–Esseen bounds for dependent sums;
 zero-bias couplings; Poisson approximation by exchangeable pairs; counts of general subgraphs of
-`G(n, p)` and the full range of the triangle normal approximation (`n p → ∞`); implicit monotone
-couplings through Strassen's theorem; Poisson process and compound Poisson approximation; and the
-Lovász local lemma, whose dependency digraphs of events are a different notion. The
-Malliavin–Stein method and the fourth moment theorem, with Stein bounds in total variation and
-Kolmogorov distance for the normal law, are not treated here.
+`G(n, p)` and the full range of the triangle normal approximation (`n p → ∞` and
+`n² (1 − p) → ∞`); implicit monotone couplings through Strassen's theorem; Poisson process and
+compound Poisson approximation; and the Lovász local lemma, whose dependency digraphs of events
+are a different notion. The Malliavin–Stein method and the fourth moment theorem, with Stein
+bounds in total variation and Kolmogorov distance for the normal law, are not treated here.
 
 A public Lean development, Asher Yan's ProbabilityApproximation (Apache-2.0), proves a nonuniform
 Berry–Esseen bound by Stein's method; it has no dependency graphs, couplings or Poisson
