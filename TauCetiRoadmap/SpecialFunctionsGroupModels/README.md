@@ -1252,12 +1252,12 @@ Gel'fand-pair theory of which `(SU(2), T)` is an instance (5.4). It restates non
 - `ContRepresentation.IsUnitary` (`TauCeti/RepresentationTheory/Continuous/Unitary/Basic.lean`):
   `∀ g v w, ⟪π g v, π g w⟫ = ⟪v, w⟫`. The unitarity predicate throughout.
 - `ContRepresentation.matrixCoeff`
-  (`TauCeti/RepresentationTheory/Continuous/MatrixCoefficient.lean`):
+  (`TauCeti/RepresentationTheory/Continuous/MatrixCoefficient/Basic.lean`):
   the coefficient `g ↦ ⟪π g v, w⟫` as an element of `C(G, 𝕜)` for norm-continuous `π`. 3.1
   relates `matrixElement` to it.
 - `MeasureTheory.Measure.leftRegular`, `MeasureTheory.Measure.isUnitary_leftRegular`,
   `MeasureTheory.Measure.continuous_leftRegular_apply`
-  (`TauCeti/RepresentationTheory/Continuous/LeftRegular.lean`): left translation
+  (`TauCeti/RepresentationTheory/Continuous/LeftRegular/Basic.lean`): left translation
   `f ↦ f(g⁻¹ ·)` on `Lᵖ(G, μ)` for left-invariant `μ`, unitary for `p = 2`, with continuous
   orbits for `p < ∞` and locally finite `μ`. Used in 1.3.
 - `ContRepresentation.mem_invariants_restrict`
@@ -1265,10 +1265,10 @@ Gel'fand-pair theory of which `(SU(2), T)` is an instance (5.4). It restates non
   restriction `π.restrict S.subtype` exactly when `π s v = v` for all `s ∈ S`. Used in 5.3 for the
   `K`-fixed vectors.
 - `ContRepresentation.toStronglyContinuousGroup`
-  (`TauCeti/RepresentationTheory/Continuous/OneParameter.lean`): a representation of `ℝ` with
+  (`TauCeti/RepresentationTheory/Continuous/OneParameter/Basic.lean`): a representation of `ℝ` with
   continuous orbits as a strongly continuous group. Used in 4.1 for the one-parameter subgroups.
 - `TauCeti.HeisenbergGroup` and `TauCeti.HeisenbergGroup.equivProd`
-  (`TauCeti/GroupTheory/SpecificGroups/Heisenberg.lean`): the group of triples with
+  (`TauCeti/GroupTheory/SpecificGroups/Heisenberg/Basic.lean`): the group of triples with
   `(x, y, z)(x', y', z') = (x + x', y + y', z + z' + x y')`. Used in 0.2 and 2.5.
 
 ### From Mathlib

@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"HilbertModularForms","to_sha":"9704c2d815796ef95adecf832d8659fffe51140e","ts":"2026-12-06T09:14:48Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the unitary normalization (0.4); locally uniform limits and polydisc Cauchy estimates for holomorphy (0.2)","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"}],"readme_sha":"35b683068ddb64b47fd045c15a2e110dcbf416254ef7b9d377fade41b6445435","roadmap":"HilbertModularForms","to_sha":"9704c2d815796ef95adecf832d8659fffe51140e"}-->
+# Status: HilbertModularForms
+
+This file documents the status of the HilbertModularForms roadmap up until `9704c2d` (2026-12-06T09:14:48Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 0 is mostly built. Hilbert upper half-space, the action of `GL₂⁺(F)`, holomorphy and the nonparallel weight-`k` slash are all in place, but the unitary normalization and the analytic limit and Cauchy estimates are still missing. No milestone of Layers 1–11 has been proved: there are no congruence groups, cusps, Fourier expansions, spaces of forms, Hecke operators or newforms yet.
+
+### Named results
+
+- **The cocycle identity for the slash** — the multiplier `∏_w σ_w(det γ)^(k_w+m_w−1) j(σ_w γ, z_w)^(−k_w)` satisfies the cocycle relation, which makes the slash a right action in arbitrary, possibly nonparallel, weight ([`slashFactor_mul`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Slash.html#TauCeti.HilbertModularForm.slashFactor_mul)).
+- **Action of scalar matrices** — a scalar `a ∈ F^×` acts by `N(a)^(k₀−2)` with the signed norm, not the absolute one ([`slash_scalar`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Slash.html#TauCeti.HilbertModularForm.slash_scalar)). It rests on writing the norm of a totally real field as the product of its real embeddings ([`prod_embedding_of_isReal_eq_norm`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/InfinitePlace/Trace.html#TauCeti.NumberField.InfinitePlace.prod_embedding_of_isReal_eq_norm)).
+- **The slash preserves holomorphy** — slashing a holomorphic function on the product of upper half-planes gives a holomorphic function ([`mdifferentiable_slash`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Slash.html#TauCeti.HilbertModularForm.mdifferentiable_slash)).
+- **Comparison with the one-variable slash** — on a product of functions of one variable, the slash is the product of Mathlib's one-variable weight-`k_w` slashes times `∏_w σ_w(det γ)^(m_w)` ([`slash_prod_apply`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Slash.html#TauCeti.HilbertModularForm.slash_prod_apply)). In parallel weight the extra factor disappears ([`slash_parallel_prod_apply`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Slash.html#TauCeti.HilbertModularForm.slash_parallel_prod_apply)).
+- **The two notions of holomorphy agree** — complex differentiability of the coordinatewise extension on the open polyhalf-plane is the same as holomorphy on the product complex manifold ([`isHolomorphic_iff_mdifferentiable`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Holomorphy.html#TauCeti.HilbertModularForm.isHolomorphic_iff_mdifferentiable)).
+
+### Notable definitions and infrastructure
+
+- **Weights** ([`Weight`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Slash.html#TauCeti.HilbertModularForm.Weight)) — an integer at each infinite place, all of one parity, with maximum `k₀` and defects `m_w = (k₀ − k_w)/2`. The parity condition makes the division exact, and parallel weight means that every defect vanishes. Every later layer is indexed by these weights.
+- **The arithmetic slash action** ([instance](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Slash.html#TauCeti.HilbertModularForm.instSlashActionWeightSubtypeGeneralLinearGroupFinOfNatNatMemSubgroupGl2PosForallUpperHalfSpaceComplex)) — the action of `GL₂⁺(F)` on functions `ℍ^Σ → ℂ`, also packaged as a complex-linear map and a linear equivalence. The roadmap's invariant spaces and Hecke operators are meant to be built from this action.
+- **Holomorphy and Fourier exponentials** ([`IsHolomorphic`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Holomorphy.html#TauCeti.HilbertModularForm.IsHolomorphic), [`expTrace`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Hilbert/Holomorphy.html#TauCeti.HilbertModularForm.expTrace)) — holomorphy is closed under the ring operations and under the action. The exponentials `e(Tr(μz))`, defined through the trace pairing, are holomorphic for every `μ`, and Fourier expansion will be built from them.
+
+### Roadmap coverage
+
+Layer 0 is partial. The domain and the action (0.1) were already in place: the Möbius formula, the imaginary-part formula, scalars as the kernel and a holomorphic action. This window added the denominator cocycle. The slash (0.3) is done. Holomorphy (0.2) is done except for closure under locally uniform limits and the multivariable Cauchy estimates. The unitary normalization (0.4) has not begun. Layers 1–11 are untouched: no lattice stabilizers, no `Γ₀(𝔫)_𝔟`, no cusps or narrow-class representatives, no Fourier expansions, spaces of forms, reduction theory, Eisenstein series, Hecke operators, adelic dictionary, newforms, `L`-functions, twists, Jacquet–Langlands or LMFDB layer. Some neighbouring modules hold ingredients for Layers 1–2: unit groups of Hilbert cusps, and a coefficient-level Koecher support lemma for unit-covariant families. They do not prove the milestones themselves.
+
+## The frontier
+
+- **The unitary normalization (0.4)** — define the slash with factor `∏_w σ_w(det γ)^(k_w/2) j_w^(−k_w)` using real powers, and prove that the arithmetic slash is `N(det γ)^((k₀−2)/2)` times it, so the two agree on matrices whose determinant is a totally positive unit. Everything it needs is in place.
+- **Finishing holomorphy (0.2)** — prove that holomorphy is preserved by locally uniform limits on `ℍ^Σ`, and prove the Cauchy bounds `|∂^α f(z)| ≤ M ∏_w α_w!/r_w^(α_w)` on polydiscs. Fourier expansion and Koecher's principle in Layer 2 rely on these.
+- **Lattices and congruence groups (1.1–1.2)** — the stabilizers `Γ_𝔟` of `𝒪_F ⊕ 𝔟` and the groups `Γ₀(𝔫)_𝔟`, together with their structure. Section 1.1 uses the index-ideal result of the K-theory roadmap (KTheoryLowDegrees §5.4).
+- **Cusps and their count (1.4)** — prove the bijection between the cusps of `Γ_𝔟` and the class group, then the formula `#C(Γ₀(𝔫)_𝔟) = h_F Σ_{𝔞∣𝔫} #((𝒪_F/𝔤_𝔞)^×/U_𝔞)`. The existing cusp unit groups are a starting point. This needs 1.1–1.3.
+- **Fourier expansion and Koecher's principle (2.1–2.2)** — the trace pairing and exponentials are ready, and the coefficient-level support lemma already captures the combinatorial core of Koecher's argument. What remains is the expansion of a periodic holomorphic function and the growth argument that connects it to that lemma.

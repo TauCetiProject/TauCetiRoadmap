@@ -334,9 +334,9 @@ Unlike Tau Ceti’s `FiniteBilinearModule`, this target does not assume a symmet
 
 ### 0.14 Symplectic transvections
 
-**Definition.** Let `(V, ω)` be a finite-dimensional symplectic space over any field `k` (`ω` nondegenerate alternating, written `⟨·,·⟩`). For `v ∈ V` and `r ∈ k, T_v^r : V → V` is `x ↦ x + r⟨v, x⟩v`, and `T_v := T_v^1`. It is the Mathlib transvection with linear form `r⟨v, ·⟩` and vector `v` (the form vanishes on `v`). It is the coordinate-free form, valued in `TauCeti.BilinForm.isometryGroup ω`, of the pinned `TauCeti.GLSymplecticFin.symplecticTransvection`: if `dim V = 2m` and `ω` has Gram matrix `JFin m k` in a basis, the coordinate isomorphism `V ≅ (Fin (m + m) → k)` carries `T_v^r` to `symplecticTransvection v r` with the same parameter, and the second to fifth facts below are that declaration's formula and laws in coordinates.
+**Definition.** Let `(V, ω)` be a finite-dimensional symplectic space over any field `k` (`ω` nondegenerate alternating, written `⟨·,·⟩`). For `v ∈ V` and `r ∈ k, T_v^r : V → V` is `x ↦ x + r⟨v, x⟩v`, and `T_v := T_v^1`. It is the Mathlib transvection with linear form `r⟨v, ·⟩` and vector `v` (the form vanishes on `v`). It is the coordinate-free form, valued in `LinearMap.isometryGroup ω`, of the pinned `TauCeti.GLSymplecticFin.symplecticTransvection`: if `dim V = 2m` and `ω` has Gram matrix `JFin m k` in a basis, the coordinate isomorphism `V ≅ (Fin (m + m) → k)` carries `T_v^r` to `symplecticTransvection v r` with the same parameter, and the second to fifth facts below are that declaration's formula and laws in coordinates.
 
-- `T_v^r ∈ Sp(V, ω)` (as an element of `TauCeti.BilinForm.isometryGroup ω`).
+- `T_v^r ∈ Sp(V, ω)` (as an element of `LinearMap.isometryGroup ω`).
 - `T_v^r x = x + r⟨v, x⟩ v`.
 - `T_v^r T_v^s = T_v^{r+s}`; `T_v^0 = 1`; `(T_v^r)⁻¹ = T_v^{−r}`.
 - `T_{cv}^r = T_v^{c² r}`.
@@ -349,7 +349,7 @@ Unlike Tau Ceti’s `FiniteBilinearModule`, this target does not assume a symmet
 - `T_v^r` preserves `ω: ω(T_v^r x, T_v^r y) = ω(x, y)`.
 - `(T_v^r − 1)² = 0`.
 
-*Construction.* Define `T_v^r := LinearMap.transvection (r·⟨v, ·⟩) v`; since `⟨v, v⟩ = 0` it is invertible with inverse `T_v^{−r}`. Check `⟨T_v^r x, T_v^r y⟩ = ⟨x, y⟩` using bilinearity and `⟨v, v⟩ = 0`. (LV20, §2.7, (2.4), p. 15.) *Needs:* Mathlib `LinearMap.transvection`; Tau Ceti `TauCeti.BilinForm.isometryGroup`; Mathlib `LinearEquiv.transvection`.
+*Construction.* Define `T_v^r := LinearMap.transvection (r·⟨v, ·⟩) v`; since `⟨v, v⟩ = 0` it is invertible with inverse `T_v^{−r}`. Check `⟨T_v^r x, T_v^r y⟩ = ⟨x, y⟩` using bilinearity and `⟨v, v⟩ = 0`. (LV20, §2.7, (2.4), p. 15.) *Needs:* Mathlib `LinearMap.transvection`; Tau Ceti `LinearMap.isometryGroup`; Mathlib `LinearEquiv.transvection`.
 
 **Checks.**
 
@@ -995,6 +995,26 @@ At a local point `y` write `𝓔_y = y^*ℰ` and `ℋ_y = y^*ℋ` for the integr
 - For an elliptic curve with ordinary reduction, `φ` has slopes 0 and 1 on the two-dimensional `H¹_dR`; for supersingular reduction both slopes are 1/2.
 - For the constant family `X = A × 𝒴, φ_y = φ_{y₀}` under the identity transport.
 
+### 2.12 Abelian-by-finite families of locally constant relative dimension
+
+**Definition and lemma.** Let `B` be a scheme and `Y` a `B`-scheme. An abelian-by-finite family of locally constant relative dimension over `Y` is a pair of morphisms `X →f Y' →π Y` together with a polarization `λ` of `f`, where `π` is finite étale and surjective and (`f : X → Y'`, zero section, `λ`) is a polarized abelian scheme. Its relative dimension `δ : Y' → ℤ_{≥0}`, `δ(y') = dim X_{y'}`, is locally constant, as for every abelian scheme (AbelianSchemesAndArithmeticModuli §A1.1), and no condition is imposed on it. For `d ≥ 0` let `Y'_d ⊆ Y'` be the open and closed subscheme on which `δ = d`, `π_d := π|_{Y'_d}`, `X_d := f^{-1}(Y'_d)` and `f_d := f|_{X_d}`. Then: `(a)` each `X_d →f_d Y'_d →π_d Y` with the restricted polarization is an abelian-by-finite family of constant relative dimension `d` in the sense of 2.1 (`π_d` is finite étale, possibly not surjective, and `Y'_d` may be empty), `Y' = ⊔_d Y'_d` and `X = ⊔_d X_d`, only finitely many `Y'_d` are nonempty when `Y` is quasi-compact, and when `δ` is constant with value `d` the family is an abelian-by-finite family of 2.1 with `π` surjective; `(b)` pullback along `Y₁ → Y` and along `B₁ → B` preserves the surjectivity of `π` and the decomposition; `(c)` for a point `y` of `Y`, `E_y = Γ(π^{-1}(y), 𝒪) = ∏_d E_{d,y}` with `E_{d,y} = Γ(π_d^{-1}(y), 𝒪)` is a nonzero finite étale `κ(y)`-algebra, and `X_y` is the disjoint union of the polarized abelian varieties `X_{y'}`, `y' ∈ π^{-1}(y)`, of dimensions `δ(y')`; `(d)` for a number field `K` and a smooth (respectively smooth proper) `K`-variety `Y`, a good model over `𝒪 = 𝒪_S` of such a family is an abelian-by-finite family `𝒳 → 𝒴' → 𝒴` of locally constant relative dimension over `𝒪` satisfying the conditions of 2.2, the degree of the polarization being invertible on every `𝒴'_d`; equivalently, its components `𝒳_d → 𝒴'_d → 𝒴` are good models of the `X_d → Y'_d → Y` over one common `𝒴`; a good model exists after enlarging `S`, and any two become isomorphic after enlarging `S` further; `(e)` for a good model, `ℰ := π_*𝒪_{𝒴'} = ∏_d ℰ_d` with `ℰ_d = π_{d*}𝒪_{𝒴'_d}`, and `ℋ := π_*H¹_dR(𝒳/𝒴') = ⊕_d ℋ_d` with `ℋ_d` the de Rham bundle of the component of relative dimension `d` (2.4); so `ℋ` is a finite locally free `ℰ`-module of rank `2d` over the factor `ℰ_d` (with `ℋ_0 = 0`), `F¹ℋ = ⊕_d F¹ℋ_d` is locally free of rank `d` over `ℰ_d` with locally free quotient, the polarization pairing `ℋ × ℋ → ℰ` is the orthogonal sum of the pairings of 2.4 `(b)`, `ℰ`-bilinear, alternating and perfect, with `F¹ℋ` Lagrangian, `∇ = ⊕_d ∇_d` is integrable with the `ℰ`-Leibniz rule and the horizontal pairing of 2.4 `(c)`, and for `y ∈ 𝒴(R)` with `R` an `𝒪`-algebra, `y^*ℋ = H¹_dR(X_y/R)` as an `E_y`-module, compatibly with filtration, pairing and base change.
+
+- The structure `(Y', π, X, f, e, λ)` with `π` finite étale and surjective, and the relative dimension `δ` of `f`.
+- The decomposition `Y' = ⊔_d Y'_d`, `X = ⊔_d X_d` into abelian-by-finite families of constant relative dimension `d` (2.1).
+- Pullback along `Y₁ → Y` and along `B₁ → B`, compatible with the decomposition, with composition and with identity.
+- `E_y = ∏_d E_{d,y} ≠ 0`, and the fibre `X_y` as a disjoint union of abelian varieties of dimensions `δ(y')`.
+- Good models over `𝒪_S` (2.2), their existence after enlarging `S` and their uniqueness after enlarging `S` further (2.3).
+- `ℋ = ⊕_d ℋ_d` as a finite locally free `ℰ`-module of rank `2d` over `ℰ_d`, with `F¹ℋ`, the perfect alternating `ℰ`-valued pairing for which `F¹ℋ` is Lagrangian, `∇` and the fibre identification `y^*ℋ = H¹_dR(X_y/R)`.
+
+*Construction.* `δ` is locally constant, so each `Y'_d` is open and closed in `Y'`; an open and closed immersion followed by the finite étale `π` is finite étale, and the restriction of a polarized abelian scheme to an open and closed subscheme of its base is a polarized abelian scheme. `Y'` is finite over `Y`, hence quasi-compact when `Y` is, and then meets only finitely many `Y'_d`. Surjectivity, finite étaleness and the relative dimension of an abelian scheme are preserved by base change. For `(d)` spread out the whole family at once as in 2.3, inverting the degrees of the finitely many component polarizations, or apply 2.3 to each component and identify the resulting models of `Y` by its uniqueness clause; the model `𝒴' → 𝒴` is surjective because `𝒴` is flat over `𝒪`, so that every connected component of `𝒴` meets the generic fibre, where `π` is surjective, and the image of a finite étale morphism is open and closed. For `(e)`, `π_*` commutes with finite disjoint unions of the source, so 2.4 applied to each component gives every structure on `ℋ_d`; the summands for different `d` are orthogonal because the pairing is `ℰ`-bilinear and `ℰ_d·ℰ_{d'} = 0` for `d ≠ d'`; the component of relative dimension zero is `X_0 = Y'_0`, with `H¹_dR = 0`. (LV20, §5, Definition 5.1, p. 25, which fixes no relative dimension; `(a)`–`(e)` are this roadmap's own derivation from 2.1–2.4.) *Needs:* 2.1; 2.1a; 2.2; 2.3; 2.4; AbelianSchemesAndArithmeticModuli §§A0.1, A1.1; AbelianSchemesAndArithmeticModuli §A2.5; Mathlib `AlgebraicGeometry.Etale`; Mathlib `AlgebraicGeometry.IsFinite`.
+
+**Checks.**
+
+- For `Y' = Y ⊔ Y` with the constant families `E × Y` (an elliptic curve) and `A × Y` (an abelian surface), `ℰ = 𝒪_𝒴 × 𝒪_𝒴` and `ℋ` has rank `2` over the first factor and `4` over the second; it is not free of constant rank over `ℰ`, so 2.4 applies only to the two components separately.
+- A component of relative dimension zero (`X_0 = Y'_0`) contributes a nonzero factor `ℰ_0` of `ℰ` and the zero summand `ℋ_0 = 0`.
+- For `Y ≠ ∅` the empty cover `∅ → Y` is finite étale but not surjective and would give `E_y = 0`; surjectivity excludes it.
+- With `δ` constant equal to `d`, the definition, the good models and the de Rham bundle are those of 2.1–2.4.
+
 ### Examples
 
 - The Legendre family over `ℤ[1/2][t, 1/(t(1 − t))]` with its principal polarization is a good model
@@ -1026,7 +1046,7 @@ This field-independent algebraic target differs from the real-vector-space `Geom
 
 **Lemma.** Every isotropic subspace `L` of a `2d`-dimensional symplectic space has dimension at most `d`. It is Lagrangian `(L=L^⊥)` exactly when its dimension is `d`.
 
-*Proof sketch.* `(a) dim L + dim L^⊥ = 2d` for nondegenerate `ω`, and `L ⊆ L^⊥` for isotropic `L`. (Own linear-algebra derivation from the dimension formula; LV20, §6, Lemma 6.4, p. 33, uses this criterion.) *Needs:* Mathlib `LinearMap.BilinForm.IsAlt`; Mathlib `LinearMap.BilinForm.Nondegenerate`; Mathlib `LinearMap.BilinForm.orthogonal`; Mathlib `LinearMap.BilinForm.finrank_orthogonal`; Tau Ceti `TauCeti.BilinForm.isometryGroup`.
+*Proof sketch.* `(a) dim L + dim L^⊥ = 2d` for nondegenerate `ω`, and `L ⊆ L^⊥` for isotropic `L`. (Own linear-algebra derivation from the dimension formula; LV20, §6, Lemma 6.4, p. 33, uses this criterion.) *Needs:* Mathlib `LinearMap.BilinForm.IsAlt`; Mathlib `LinearMap.BilinForm.Nondegenerate`; Mathlib `LinearMap.BilinForm.orthogonal`; Mathlib `LinearMap.BilinForm.finrank_orthogonal`; Tau Ceti `LinearMap.isometryGroup`.
 
 **Checks.**
 
@@ -1297,6 +1317,25 @@ Isotropy forces the componentwise rank: an isotropic `E ⊗ A`-submodule whose q
 
 - Legendre family, `Z' = {a point}`: only finitely many `λ` in a residue disk have `Φ_v(λ)` equal to a given line.
 - The hypothesis `m = 1` is needed: for `m ≥ 2` the preimage of a proper closed subset is in general an analytic subset of positive dimension.
+
+### 3.20 The period variety of a symplectic module of locally constant rank over a finite étale algebra
+
+**Definition and lemma.** Let `k` be a field, `E` a finite étale `k`-algebra, `V` a finitely generated `E`-module and `ω : V × V → E` an `E`-bilinear, alternating, perfect pairing. On each field factor of `E` the module `V` has even dimension; for `d ≥ 0` let `e_d ∈ E` be the idempotent of the product `E_d` of the field factors on which `V` has dimension `2d`. Then `E = ∏_d E_d`, `V = ⊕_d V_d` with `V_d := e_d V` free of rank `2d` over `E_d`, and `ω = ⊕_d ω_d` is an orthogonal sum. Put `ω_tr := tr_{E/k} ∘ ω`, a nondegenerate alternating form on the `k`-space `V` of dimension `Σ_d 2d[E_d:k]`. The period variety `LGr_E(V, ω)` is the closed subscheme of `LGr(V, ω_tr)` whose `A`-points are the Lagrangian `W ⊆ A ⊗_k V` that are `E ⊗_k A`-submodules; when `V` is free of rank `2d` over `E` it is the period variety of 3.8. Then: `(a)` over a field `k' ⊇ k` its points are the `E ⊗ k'`-submodules `W ⊆ V ⊗ k'` that are isotropic for `ω` and have `e_d W` free of rank `d` over `E_d ⊗ k'` for every `d`; `(b)` `W ↦ (e_d W)_d` is an isomorphism `LGr_E(V, ω) ≅ ∏_d LGr_{E_d}(V_d, ω_d)`, the product over the `d` with `E_d ≠ 0`, each factor being the period variety of 3.8 (Lawrence–Venkatesh's `Res^{E_d}_k LGr(V_d, ω_d)`) and the factor with `d = 0` being `Spec k`; `(c)` `LGr_E(V, ω)` is smooth, projective and geometrically irreducible of dimension `Σ_d [E_d:k]·d(d+1)/2`; for a field `k' ⊇ k` over which `E` splits, with `Σ = Hom_k(E, k')`, `V ⊗ k' = ⊕_{τ∈Σ} V_τ` with `(V_τ, ω_τ)` symplectic of dimension `2d(τ)`, where `d(τ) = d` when `τ` factors through `E_d`, and `LGr_E(V, ω) ⊗ k' ≅ ∏_{τ∈Σ} LGr(V_τ, ω_τ)`; `Sp_E(V, ω)(k̄) = ∏_τ Sp(V_τ, ω_τ)(k̄)` acts transitively on its `k̄`-points; `LGr_E(V, ω) ⊗ k' = LGr_{E⊗k'}(V ⊗ k', ω ⊗ k')` for every field `k' ⊇ k`; and for a decomposition `E = E₁ × E₂` the projection `LGr_E(V, ω) → LGr_{E₁}(V₁, ω₁)` is surjective, with a section through any point, and maps Zariski-dense sets of points to Zariski-dense sets.
+
+- The decomposition `E = ∏_d E_d`, `V = ⊕_d V_d` by the dimension of `V` on the field factors of `E`.
+- `LGr_E(V, ω)` as a closed subscheme of `LGr`(`V`, tr `∘ ω`), equal to the period variety of 3.8 when `V` is free of constant rank.
+- Over a field `k' ⊇ k`, its points: the `ω`-isotropic `E ⊗ k'`-submodules of rank `d` over each `E_d ⊗ k'`.
+- `LGr_E(V, ω) ≅ ∏_d LGr_{E_d}(V_d, ω_d)` and, over a splitting field `k'`, `LGr_E(V, ω) ⊗ k' ≅ ∏_τ LGr(V_τ, ω_τ)`.
+- Smooth, projective and geometrically irreducible of dimension `Σ_d [E_d:k]·d(d+1)/2`.
+- Transitivity of `Sp_E(V, ω)(k̄)`, compatibility with base change, and surjectivity and preservation of density for factor projections.
+
+*Construction.* `E` is a finite product of finite separable field extensions of `k` (0.1–0.2); over each of them `V` is a vector space with a nondegenerate alternating form, hence of even dimension, and grouping the factors by that dimension gives the `E_d`; a finitely generated module of constant rank over a finite product of fields is free. `ω_tr` is nondegenerate as in 3.8. `(a)`: over `k'`, an `E`-stable isotropic `W` splits along the idempotents of `E ⊗ k'` into isotropic pieces `W_τ ⊆ V_τ` of dimension at most `d(τ)` (3.1), and the total dimension `Σ_τ d(τ)` forces equality. `(b)`: the idempotents `e_d` split every `E ⊗ A`-submodule as `W = ⊕_d e_d W`; `ω_tr(e_d x, e_{d'} y) = tr(e_d e_{d'} ω(x, y)) = 0` for `d ≠ d'`, so `W` is isotropic exactly when every `e_d W` is; `(A ⊗ V)/W = ⊕_d (A ⊗ V_d)/e_d W` is locally free exactly when every summand is, and at every point of `Spec A` the summand for `d` has rank at least `d[E_d:k]` by 3.1, so the total rank `Σ_d d[E_d:k]` forces rank `d[E_d:k]` for each `d`; this bijection is functorial in `A`. `(c)` follows from `(b)`, from 3.9 for each factor and from 3.6 for the zero space, products of smooth projective geometrically irreducible varieties being smooth, projective and geometrically irreducible; transitivity and base change are factorwise, and the factor projection is a product projection as in 3.9. (LV20, §6, (6.2) and the product decomposition of the period variety that follows it, p. 30, where `V` has the same rank on every factor; the grouping of the factors by rank is this roadmap's own.) *Needs:* 0.1; 0.2; 3.1; 3.6; 3.8; 3.9; SchemeAndStackFoundations Layer 0; Mathlib `AlgebraicGeometry.Etale`.
+
+**Checks.**
+
+- `E = k × k` and `V = k² × k⁴` with the standard forms: `V` is not free over `E`, so 3.8 does not apply; `LGr_E(V, ω) ≅ ℙ¹ × LGr(k⁴)` has dimension `1 + 3 = 4`, while `LGr(V, ω_tr)` has dimension `6`. An `E`-stable subspace with component dimensions `(0, 3)` has half the total dimension but is not isotropic.
+- `E = k × k` and `V = 0 × k²`: the factor with `d = 0` is `Spec k`, and `LGr_E(V, ω) ≅ ℙ¹`.
+- For a good model of a family of 2.12 and `y ∈ 𝒴(𝒪)`, `H¹_dR(X_y/K)` with its polarization pairing is such a module over `E_y`, and its Hodge filtration `F¹` is a `K`-point of `LGr_{E_y}(H¹_dR(X_y/K))` (2.12 `(e)`).
 
 ### Examples
 
@@ -1877,6 +1916,20 @@ the finiteness criterion together with Faltings's finiteness lemma.
 - For `π = id, size_v(π^{-1}(y)) = 1` for all `y` and the proposition is empty, which is why Lawrence and Venkatesh pass to abelian-by-finite families.
 - For `Y = ℙ¹_ℚ` and `Y′ = X = ∅`, full monodromy is vacuous and the total function gives size zero, but `ℙ¹(ℚ)` is infinite. The hypothesis `n ≥ 1` excludes this case.
 
+### 7.10 Isotropic subspaces meeting four Lagrangians in half their dimension
+
+**Lemma.** Let `(V, ω)` be a symplectic space of dimension `2d ≥ 0` over a field `k` of any characteristic and `r ≥ 4`. Let `I_r ⊆ LGr(V, ω)^r` be the set of tuples `(F_1, …, F_r)` of Lagrangians (over `k̄`) for which some nonzero isotropic subspace `W ⊆ V ⊗ k̄` satisfies `dim(F_j ∩ W) ≥ dim(W)/2` for all `j`. Then `I_r` is Zariski closed and `I_r ≠ LGr(V, ω)^r`: with its reduced structure it is a proper closed subscheme of the `r`-fold Lagrangian Grassmannian, of dimension `< r·d(d+1)/2`, and it is empty when `d = 0`.
+
+*Proof sketch.* If `d = 0` there is no nonzero `W`; let `d ≥ 1`. Closedness: a nonzero isotropic `W` has dimension `w` with `1 ≤ w ≤ d` (3.1); the `w`-dimensional isotropic subspaces form the closed subscheme `IGr(V, w)` of the Grassmannian `Gr(V, w)` on which the section of `(∧²𝒲)^∨` induced by `ω` on the tautological subbundle `𝒲` vanishes, as in 3.6, so `IGr(V, w)` is projective; in `IGr(V, w) × LGr(V, ω)^r` the conditions `dim(F_j ∩ W) ≥ ⌈w/2⌉` are rank conditions on tautological bundles, hence closed, and `I_r` is the union over `w` of their images under the proper projections. Properness: in a symplectic basis `(e_i, f_i)` (3.2) identify `V ⊗ k̄` with `k̄^d ⊕ k̄^d` and `ω((x, y), (x', y')) = x·y' − y·x'`, where `·` is the dot product; the graph `Γ_S = {(x, Sx)}` of a symmetric matrix `S` is Lagrangian (3.4). Take `F_1 = k̄^d ⊕ 0`, `F_2 = 0 ⊕ k̄^d`, `F_3 = Γ_I`, `F_4 = Γ_D` with `D = diag(λ_1, …, λ_d)` for pairwise distinct `λ_i ∈ k̄`, and any `F_5, …, F_r`. Suppose `W ≠ 0` is isotropic with `dim(F_j ∩ W) ≥ dim(W)/2` for `j ≤ 4`. As `F_1 ∩ F_2 = 0`, `W = (W ∩ F_1) ⊕ (W ∩ F_2)` with both summands of dimension `m = dim(W)/2 ≥ 1`; write them `P ⊕ 0` and `0 ⊕ Q` with `P, Q ⊆ k̄^d`. Isotropy of `W` says `p·q = 0` for `p ∈ P` and `q ∈ Q`. `W ∩ Γ_I = {(p, p) : p ∈ P ∩ Q}` has dimension at least `m`, so `P = Q`, which is therefore totally isotropic for the dot product; `W ∩ Γ_D = {(p, Dp) : p ∈ P, Dp ∈ P}` has dimension at least `m`, so `DP ⊆ P`, and since the eigenvalues of `D` are distinct, `P` is spanned by some of the standard basis vectors `e_i`, while `e_i·e_i = 1 ≠ 0`. So this tuple is a `k̄`-point outside `I_r`, and the dimension bound follows because `LGr(V, ω)^r` is geometrically irreducible of dimension `r·d(d+1)/2` (3.7). (Own derivation, adapting LV20, §6, Lemma 6.4 and its proof, pp. 33–34: `F_1`, `F_2`, `F_3` are the Lagrangians used there, `F_4` generalises the fourth, and the isotropy of `W` takes the place of the fifth Lagrangian.) *Needs:* 3.1; 3.2; 3.4; 3.6; 3.7; AlgebraicModuliForArithmeticGeometry §§1.3, 1.7; SchemeAndStackFoundations Layer 0.
+
+**Checks.**
+
+- `d = 1`: a nonzero isotropic `W` is a line and the condition forces `W = F_j` for every `j`, so `I_r` is the small diagonal; already two distinct Lagrangians give tuples outside it.
+- The first three Lagrangians alone do not suffice: for `d = 2` and `i ∈ k̄` with `i² = −1` (so `i = 1` in characteristic two), `W = span(e₁ + i·e₂, f₁ + i·f₂)` is isotropic and meets each of `F_1, F_2, F_3` in a line, but it meets `F_4` only in `0`.
+- In characteristic two one may take `d = 2` and `D = diag(0, 1)`, so `F_4 = span(e₁, e₂ + f₂)`; `F_4` need not be transverse to `F_1`.
+- For `d ≥ 1`, a tuple repeating one Lagrangian `F` lies in `I_r`, with `W = F`.
+- For `r ≥ 5` in characteristic zero a nonzero isotropic subspace is proper, so `I_r ⊆ E_r` of 7.4; the lemma also covers `r = 4` and every characteristic.
+
 ### Examples
 
 - A single `7`-cycle has `size_v = 1` and a single `8`-cycle has `size_v = 0`; one fixed point together with
@@ -2118,6 +2171,19 @@ These nonzero scalar multiples have the same symplectic group as the intersectio
 - `q = 3, g = 2: M = (ℤ/2)⁴, Υ` has 15 elements, the fibres have 9, and #`π⁻¹(y) = 135`.
 - The count `J_{2g}(N) ≥ N^{2g}/2` is Layer LV.0'`s` generating-tuple count.
 
+### 8.15 Kodaira–Parshin fibres over points with values in a field of characteristic zero
+
+**Lemma.** Let `Y`, `K`, `q` and `Z_q → Y'_q → Y` be as in 8.13 and `N = q − 1`. Let `F ⊇ K` be a field of characteristic zero (for instance a completion `K_v`), `F̄` an algebraic closure, `G_F = Gal(F̄/F)` and `y ∈ Y(F)`, and write `π^{-1}(y) = Y'_q ×_{Y,y} Spec F`, a finite étale `F`-scheme. Put `Γ_y := π₁^et(Y_{F̄} ∖ {y})` (at a geometric base point), let `c_y ⊆ Γ_y` be the set of generators of the inertia subgroups at the points above `y`, and let `G_F` act on `S(Γ_y, c_y, Aff(q))/Aff(q)` (8.2) through the outer action of the arithmetic exact sequence of `Y_F ∖ {y}`. Then: `(i)` for `y' ∈ π^{-1}(y)(F̄)` the restriction of `Z_q → Y'_q × Y` to `{y'} × (Y_{F̄} ∖ {y})` is a connected `Aff(q)`-torsor ramified at `y`, and its monodromy class defines a `G_F`-equivariant bijection `π^{-1}(y)(F̄) ≅ S(Γ_y, c_y, Aff(q))/Aff(q)` onto the `Aff(q)`-conjugacy classes of continuous surjections `Γ_y → Aff(q)` nontrivial on `c_y`; `(ii)` composition with `λ` defines a `G_F`-equivariant map `ψ_y : π^{-1}(y)(F̄) → H¹_et(Y_{F̄}, ℤ/N) = Hom(π₁^et(Y_{F̄}), ℤ/N)` whose image `Υ` is the set of surjective homomorphisms `π₁^et(Y_{F̄}) → ℤ/N` (in the coordinates of a standard generating system, the `2g`-tuples whose entries generate `ℤ/N`) and every fibre of which over `Υ` has `q^{2g−2}` elements, so that #`π^{-1}(y)(F̄) = q^{2g−2}·J_{2g}(N)`; `(iii)` for `y ∈ Y(K)` and a `K`-embedding `K̄ → F̄`, the bijection and the map `ψ_y` attached to the image of `y` in `Y(F)` are those of 8.13 and 8.14, restricted along `G_F → G_K`.
+
+*Proof sketch.* `(i)`: by 8.7 `(ii)` and base change the restriction is an `Aff(q)`-torsor; it is connected because the fibres of `Z_q → Y'_q` are connected, and ramified at `y` because `Z_{q,y'} → Y` is branched exactly at `π(y') = y`. Its monodromy is therefore a surjection `Γ_y → Aff(q)` nontrivial on `c_y`, well defined up to conjugacy. These torsors are the fibres of one torsor over `π^{-1}(y) × (Y_F ∖ {y})` defined over `F`, so replacing `y'` by a `G_F`-conjugate twists the monodromy by the outer action, as in 8.6 `(2)`. Bijectivity: `y` factors through the residue field `F₀ ⊆ F` of its image point of `Y`, which is finitely generated over `K` of transcendence degree at most one; choose an algebraic closure `F̄₀ ⊆ F̄` and a `K`-embedding `F̄₀ → ℂ`, which exists because `ℂ` has infinite transcendence degree over the number field `K`. Pullback from `Y_{F̄₀} ∖ {y}` to `Y_{F̄} ∖ {y}` and to `Y_ℂ ∖ {y}` is an equivalence on finite étale covers and an isomorphism on `π₁^et` (InverseGaloisAndArithmeticFundamentalGroups §IG.1.3, invariance under algebraically closed base extension in characteristic zero), the finite étale `π^{-1}(y)` has the same geometric points over `F̄₀`, `F̄` and `ℂ`, and over `ℂ` the map is the bijection `e^{-1}(y) ≃ S(y)` of 8.5, natural in `y ∈ Y(ℂ)`. `(ii)`: as in 8.14, `φ(c_y)` lies in `[Aff(q), Aff(q)]`, so `λ ∘ φ` factors through `π₁^et(Y_{F̄})`, depends only on the class of `φ` and is `G_F`-equivariant; the transport of `(i)` identifies `Γ_y` with the profinite completion of the free group `π₁(Y(ℂ) ∖ {y})` of rank `2g` (8.1) and `π₁^et(Y_{F̄})` with that of `π₁(Y(ℂ))`, so the count of 8.14 applies. `(iii)`: the same invariance for `K̄ ⊆ F̄`, with the description of 8.7 `(ii)` over `K̄`. (LV20, §5, property (iii), p. 26, and (5.5), p. 27; §7.3, Lemma 7.4 (2) and its proof, pp. 37–38. LV20 works over `K`, with `K̄` and `G_K`; the extension to fields `F ⊇ K` of characteristic zero is this roadmap's own.) *Needs:* 8.1; 8.2; 8.5; 8.6; 8.7; 8.13; 8.14; InverseGaloisAndArithmeticFundamentalGroups §IG.1.3; InverseGaloisAndArithmeticFundamentalGroups Layer IG.0; EtaleCohomologyFoundations §§F.0.A1–F.0.A2.
+
+**Checks.**
+
+- `F = K` gives 8.13 and 8.14; for `q = 3` and `g = 2` every `y ∈ Y(F)` has `135` geometric points above it, `Υ` has `15` elements and the fibres of `ψ_y` have `9`.
+- For `F = K_v` and `y ∈ Y(K_v)` not in `Y(K)`, 8.13 says nothing, while `(i)` describes `π^{-1}(y)(K̄_v)` as a `G_{K_v}`-set.
+- The geometric generic point of `Y` is covered: there `F₀ = K(Y)` has transcendence degree one, and its algebraic closure embeds in `ℂ` over `K`.
+- Surjections `Γ_y → Aff(q)` trivial on `c_y` factor through `π₁^et(Y_{F̄})` and classify unramified covers of `Y_{F̄}`; they are not monodromies of fibres of `Z_q`, which is why the condition on `c_y` is part of `(i)`.
+
 ### Examples
 
 - For `g = 2` and `q = 3` (`Aff(3) = Sym(3)`) there are `810` peripheral-nontrivial surjections from the free
@@ -2214,7 +2280,7 @@ circle, where explicit curves are available.
 - `Mon_Z(T_e^{n_e})` is the multitwist `∏ T_{e_i}^{n_e/d_i}` on homology.
 - `q = 3, g = 2: 135` factors.
 
-*Construction.* Existence of a lift: `f` preserves the class of `Cov`, so the pullback covering is isomorphic to `Z`; composing gives a homeomorphism of `Z°` covering `f`, which extends over the point above `y` (Layer LV.5). Uniqueness: two lifts differ by a deck transformation, i.e. by an element of the centralizer of the monodromy group `Aff(q)` in `Sym(𝔽_q)`, which is trivial (Layer LV.0); the same argument applies to isotopies, so lifting is well defined on mapping classes and multiplicative. `Mon_Z` preserves the intersection form and the decomposition of primitive homology 9.2, so it lands in `Sp(H₁^Pr)`. The action of `Mod(Y ∖ {y})` on the finite set `{Z_i}` has a normal kernel of finite index; its preimage under the homomorphism `Push` is normal of finite index. A point-push is isotopic to the identity on `Y`, so it acts trivially on `H₁(Y ∖ {y}) = H₁(Y)`; by equivariance of the transfer its lift acts trivially on `π^*H₁(Y)`. (LV20, §8.2.1, p. 40; §8.2.2, p. 40.) *Needs:* 0.9; 5.20; 5.24; 5.25; 5.26; 9.1; 9.2; 9.3; Tau Ceti `TauCeti.BilinForm.isometryGroup`.
+*Construction.* Existence of a lift: `f` preserves the class of `Cov`, so the pullback covering is isomorphic to `Z`; composing gives a homeomorphism of `Z°` covering `f`, which extends over the point above `y` (Layer LV.5). Uniqueness: two lifts differ by a deck transformation, i.e. by an element of the centralizer of the monodromy group `Aff(q)` in `Sym(𝔽_q)`, which is trivial (Layer LV.0); the same argument applies to isotopies, so lifting is well defined on mapping classes and multiplicative. `Mon_Z` preserves the intersection form and the decomposition of primitive homology 9.2, so it lands in `Sp(H₁^Pr)`. The action of `Mod(Y ∖ {y})` on the finite set `{Z_i}` has a normal kernel of finite index; its preimage under the homomorphism `Push` is normal of finite index. A point-push is isotopic to the identity on `Y`, so it acts trivially on `H₁(Y ∖ {y}) = H₁(Y)`; by equivariance of the transfer its lift acts trivially on `π^*H₁(Y)`. (LV20, §8.2.1, p. 40; §8.2.2, p. 40.) *Needs:* 0.9; 5.20; 5.24; 5.25; 5.26; 9.1; 9.2; 9.3; Tau Ceti `LinearMap.isometryGroup`.
 
 **Checks.**
 
@@ -2643,7 +2709,7 @@ It leaves to other roadmaps:
 - Number fields: `NumberField.exists_isArithFrobAt`.
 - Representations and linear algebra: `Rep.mackeyDecomposition` (algebraic, no continuity; the continuous form is
   ArithmeticGaloisRepresentations §1.3), `TauCeti.nonempty_linearEquiv_of_finrank_linearMap_eq` (multiplicity criterion
-  over a semisimple algebra), `TauCeti.BilinForm.isometryGroup` (the group `Sp(V, ω)` of a nondegenerate alternating
+  over a semisimple algebra), `LinearMap.isometryGroup` (the group `Sp(V, ω)` of a nondegenerate alternating
   form) and `LinearMap.GeneralLinearGroup.IsUnipotent`.
 - Symplectic transvections in coordinates, for 0.14: `TauCeti.GLSymplecticFin.symplecticTransvection v c`, the element
   `x ↦ x + c·ω(v, x)·v` of the standard symplectic group of `ω(x, y) = xᵀ·JFin·y` on `Fin (m + m) → R` over a
@@ -2703,7 +2769,7 @@ It leaves to other roadmaps:
 - **LocalFieldsRamification** Layer 2: for `ℚ_p ⊆ K ⊆ L` finite unramified, `L/ℚ_p` is cyclic generated by arithmetic
   Frobenius, `σ^{[K:ℚ_p]}` generates `Gal(L/K)` with fixed field `K`; composita of unramified extensions are unramified;
   the residue correspondence.
-- **NumberFieldArithmetic** Layers 1.5, 2.3 and 5 (5.3 `semilocalEquiv`, 5.6 decomposition groups): unramified
+- **NumberFieldArithmetic** Layers 1.5, 2.3 and 5 (5.3 `adicCompletionSemilocalEquiv`, 5.6 decomposition groups): unramified
   primes in composita, Frobenius orders and residue degrees, `K_v ⊗_K L ≅ ∏_{w|v} L_w`.
 - **Chebotarev** Layer 10: every conjugacy class of a finite Galois group is the Frobenius class of infinitely many
   unramified primes, so of one outside any finite set.
@@ -2770,7 +2836,7 @@ It leaves to other roadmaps:
   Integer filtration indices range over all of `ℤ`; negative jumps are retained.
 - **PadicHodgeTheory** §3.2 supplies the mean Hodge weight `t_H/rank` of a nonzero
   filtered space, using the preceding carrier. Section 3.3 supplies period functors from
-  PadicPeriodRings §§4.1–4.3, their exactness and strictness on de Rham representations, compatibility
+  PadicPeriodRings §§6.1–6.3, 7.1–7.3 on the carriers of §§3.1–3.3, 5.1–5.6, their exactness and strictness on de Rham representations, compatibility
   with tensors, duals and determinants, rank-one local algebraicity and de Rham finite induction.
   For a `ℚ_p`-valued character of jump `k`, its composition with local Artin equals
   `N_(F/ℚ_p)^k` near `1` on units, and its quotient by `χ_cyc^(−k)` has finite inertia image.

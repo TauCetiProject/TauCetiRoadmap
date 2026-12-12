@@ -388,29 +388,16 @@ Prove the following.
    Identify the embedded structures through the topological group isomorphisms
    `Matrix.GeneralLinearGroup.realifyEquivRange` and
    `Matrix.unitaryGroupEquivSymplecticInfOrthogonal`: these are diffeomorphisms.
-5. *The adjoint model of Sp_R.* For n ≥ 1, apply the adjoint-model construction of LieGroups Layer 9
-   to Sp_R with the positive Cartan metric −B(X, dθ Y) and the finite centre {±I}. Identify its
-   compact adjoint subgroup with Ad(U(n)) and prove Ad⁻¹(Ad(U(n))) = U(n), using that the central
-   kernel {±I} lies in U(n). Give the matrix comparison: if A = PU and Ad(A) is orthogonal for the
-   Cartan metric, then Ad(P) is both positive self-adjoint and orthogonal, hence the identity, and
-   positivity of P with the central-kernel calculation forces P = 1. These structural and adjoint
-   comparisons are not hypotheses of the trace-growth proofs above.
-6. *Matrix models.* Give the matrix-model specializations of LieGroups Layer 9 for H = C_R and for
-   H = Sp_R, both with π = id: prove closedness and transpose stability of H in GL_(2n)(ℝ), use the
-   connectedness above, and identify K_H = H ∩ O(2n) with the realified U(n). Apply the generic
-   matrix-model theorem and compare its polar and maximality maps with the direct proofs above. No
-   semisimplicity or finite-centre hypothesis is imposed on GL(n, ℂ).
 
 The construction order is §2.0, then the concrete matrix, preservation, connectedness and direct
-maximality results, then items 4–6. The generic theorems of LieGroups Layer 9 are that roadmap's,
-and the results of this section before item 4 do not depend on them.
+maximality results, then item 4. None of them depends on the generic theorems of LieGroups Layer 9;
+their applications to Sp_R and C_R are §2.4.
 *Needs:* §2.0; Tau Ceti `Matrix.realify`, `Matrix.GeneralLinearGroup.realify` and the
 realification, intersection, compactness, polar-preservation, connectedness and maximality
 declarations named above, `TauCeti.GLSymplecticFin`, `TauCeti.Lie.isEmbeddedLieSubgroup_of_isClosed`,
 `TauCeti.Lie.isEmbeddedLieSubgroup_unitarySubgroup`, `TauCeti.hasTrivialRadical_sp`,
 `LieAlgebra.Symplectic.killingForm_apply`; Mathlib `Matrix.symplecticGroup`,
-`Matrix.orthogonalGroup`, `Matrix.unitaryGroup`, `Unitary.toUnits`; for items 5 and 6,
-LieGroups Layer 9.
+`Matrix.orthogonalGroup`, `Matrix.unitaryGroup`, `Unitary.toUnits`.
 
 **Checks.**
 - For n = 1, Sp(2, ℝ) = SL₂(ℝ), and each pairwise intersection is SO(2), the realification of
@@ -423,7 +410,7 @@ LieGroups Layer 9.
   form 8 tr(XY) of sl₄(ℝ) is different: the Killing form of a subalgebra is not the restriction of
   the ambient one.
 - C_R for n = 1 is {[[x, −y], [y, x]] : (x, y) ≠ (0, 0)} ≅ ℂ*, connected, whereas GL₂(ℝ), which
-  contains it, has two components; −I = realify(−1) lies in U(1), as item 5 uses.
+  contains it, has two components.
 
 <a id="c22-exact-lagrangians-and-basic-examples"></a>
 
@@ -665,6 +652,28 @@ Prove the following.
   symplectomorphism is again a Lagrangian immersion with one double point, which a version that
   replaced it by its image would lose.
 
+### 2.4 Adjoint and matrix models of Sp_R and C_R
+
+Apply the generic theorems of LieGroups Layer 9 to the groups of §2.1.
+
+1. *The adjoint model of Sp_R.* For n ≥ 1, apply the adjoint-model construction of LieGroups §9.1
+   to Sp_R with the positive Cartan metric −B(X, dθ Y) and the finite centre {±I} of §2.1. Identify
+   its compact adjoint subgroup with Ad(U(n)) and prove Ad⁻¹(Ad(U(n))) = U(n), using that the
+   central kernel {±I} lies in U(n). Give the matrix comparison: if A = PU and Ad(A) is orthogonal
+   for the Cartan metric, then Ad(P) is both positive self-adjoint and orthogonal, hence the
+   identity, and positivity of P with the central-kernel calculation forces P = 1. These structural
+   and adjoint comparisons are not hypotheses of the trace-growth proofs of §2.1.
+2. *Matrix models.* Give the matrix-model specializations of LieGroups §9.2 for H = C_R and for
+   H = Sp_R, both with π = id: prove closedness and transpose stability of H in GL_(2n)(ℝ), use the
+   connectedness of §2.1, and identify K_H = H ∩ O(2n) with the realified U(n). Apply the generic
+   matrix-model theorem and compare its polar and maximality maps with the direct proofs of §2.1. No
+   semisimplicity or finite-centre hypothesis is imposed on GL(n, ℂ).
+
+*Needs:* §2.1; LieGroups §§9.1–9.2.
+
+**Checks.**
+- For n = 1, −I = realify(−1) lies in U(1), as item 1 uses.
+
 ### Examples
 
 - The zero section, the graphs of closed one-forms and the conormal bundles of submanifolds are
@@ -680,9 +689,9 @@ Layer 1. Tau Ceti: the matrix polar package, realification, the symplectic, orth
 subgroups and their intersections, compactness, connectedness and maximality; the structure of
 Sp_R and of its Lie algebra; the exact Lagrangian, conormal, graph, Liouville-field, surface, torus
 and cosphere results; the tangent-image predicates and the linear symplectic facts. LieGroups
-Layers 2 and 9 for §2.1 items 4–6; SmoothBundlesConnections §B1.2, §B1.4 and §B2.1;
-UniversalCovers Stages 1–2; DifferentialGeometry Layers 3 and 8; ComplexKahlerGeometry §6.3. Within
-the layer, §2.1 needs §2.0; §2.2 and §2.3 need neither.
+Layer 2 for §2.1 item 4 and LieGroups §§9.1–9.2 for §2.4; SmoothBundlesConnections §B1.2, §B1.4
+and §B2.1; UniversalCovers Stages 1–2; DifferentialGeometry Layers 3 and 8; ComplexKahlerGeometry
+§6.3. Within the layer, §2.1 needs §2.0 and §2.4 needs §2.1; §2.2 and §2.3 need neither.
 
 ## Layer 3: correspondences and generating functions
 
@@ -1209,10 +1218,10 @@ smooth-parameter primitives, time-dependent pullback and flows); DifferentialGeo
 
 **This roadmap owns** the targets stated above: the open-restriction forms of fibre translation and
 dilation (§1.4); the smooth ambient polar coordinates (§2.0); the reindexing, topology comparison,
-connectedness of C_R, Lie subgroup identifications, the adjoint model of Sp_R and the matrix-model
-specializations (§2.1); the two-point intersection theorem, the conormal bundle, canonical relations
-with diffeomorphic projections, the local Liouville flow rescaling and the Kodaira–Thurston manifold
-(§2.2); symplectic, isotropic and coisotropic embeddings, rescaling of symplectic tangent images,
+connectedness of C_R and Lie subgroup identifications (§2.1); the adjoint model of Sp_R and the
+matrix-model specializations (§2.4); the two-point intersection theorem, the conormal bundle,
+canonical relations with diffeomorphic projections, the local Liouville flow rescaling and the
+Kodaira–Thurston manifold (§2.2); symplectic, isotropic and coisotropic embeddings, rescaling of symplectic tangent images,
 transport of Lagrangian immersions and the tangent-image forms of the linear facts (§2.3); the
 composition of Lagrangian correspondences (§3.0); generating functions on manifolds, with branch
 uniqueness, exact primitive, composition and families (§3.0a); the discrete action, iterates, open
@@ -1261,7 +1270,7 @@ owner, and never assumptions.
   Layers 2–5).
 - The closed-subgroup theorem, the general compact-complexification theorem and the generic
   Cartan, adjoint-model and matrix-model theorems: LieGroups Layers 2, 7 and 9. Their applications
-  to C_R and Sp_R are §2.1 here.
+  to C_R and Sp_R are §§2.1 and 2.4 here.
 - The parity of odd Betti numbers of compact Kähler manifolds: ComplexKahlerGeometry §6.3 (K6.1).
 - Universal covers, deck groups and the Galois correspondence: UniversalCovers Stages 1–2.
 - The contact predicate, the Levi form and contact-specific Darboux, Gray and neighbourhood
@@ -1273,8 +1282,9 @@ owner, and never assumptions.
 
 **Former numbering.** Citations of the former section ids resolve as follows: C1 is now Layer 1,
 its item n being §1.n; C2 is now Layer 2, its opening paragraphs being §2.3; C2.0, C2.1 and C2.2
-are now §2.0, §2.1 and §2.2; C3 is now Layer 3, its opening paragraphs being §3.0 and §3.0a; C3.1
-is now §3.1; and C4 is now Layer 4, §4.1–§4.8 in the same order.
+are now §2.0, §2.1 and §2.2, except that items 5 and 6 of C2.1 resolve to items 1 and 2 of §2.4; C3
+is now Layer 3, its opening paragraphs being §3.0 and §3.0a; C3.1 is now §3.1; and C4 is now
+Layer 4, §4.1–§4.8 in the same order.
 
 ## Exact supplier contracts
 
@@ -1511,7 +1521,7 @@ Layer 2 (the closed-subgroup theorem), whose Tau Ceti form is
 `TauCeti.Lie.isEmbeddedLieSubgroup_of_isClosed`, used in §2.1 item 4; Layer 9 (the global
 matrix-cover model, its adjoint-model construction for a connected semisimple group with finite
 centre and a positive integrated Cartan involution, and the matrix-model polar and maximality
-theorem for a closed transpose-stable H ≤ GL_N(ℝ)), used in §2.1 items 5 and 6.
+theorem for a closed transpose-stable H ≤ GL_N(ℝ)), used in §2.4.
 
 ### From TauCetiRoadmap.ComplexKahlerGeometry
 
