@@ -24,7 +24,7 @@ Layer 0–Layer 1 fix the data, levels and selected actions. Layer 2 constructs 
 
 Let E/ℚₚ be finite, O its integers, ϖ a uniformizer and k its finite residue field; enlarge E to contain the indicated roots and characters. O/ϖᵐ, E/O and characteristic-zero fibers are distinct coefficient objects; a closed arithmetic fiber is a vector space over its residue field E′=κ(q′), finite over E. An eigenform or eigenclass witnessing occurrence is nonzero. A coherent section is cuspidal when it belongs to the subcanonical coefficient ω(μ)(−D), where X is the supplied toroidal compactification and D its boundary. The notation XΔ(Q) uses the intermediate cover for a quotient Δ of the full diamond group. A superscript “selected” always denotes the simultaneous residual-root summand of two commuting p-actions: the summand on which both T−c and Q−d act topologically nilpotently (§1.2). For the Weil–Deligne convention, geometric Frobenius has norm q⁻¹: with r(F)=diag(1,q) and N=E₁₂ one has r(F)Nr(F)⁻¹=q⁻¹N, giving N/3 at q=3. All geometric constructions are functorial for the specified levels and coefficient maps; thresholds for positive twists may depend on the finite list of levels.
 
-Use geometric Frobenius and ε of Hodge–Tate weight −1, with ε(Frobℓ)=ℓ⁻¹ at ℓ≠p. Local reciprocity sends a uniformizer to geometric Frobenius. CG weights (a,2) have multiplier ε^(1−a) and Hodge–Tate multiset 0,0,a−1,a−1. The BCGP arithmetic weight-two representation has multiplier ε⁻¹; its coherent dual-spin normalization is ρf=ρπ∨ε⁻³. The P12 list iκ=(0,2−k₂,1−k₁,3−k₁−k₂) gives the automorphic cyclotomic exponents in P12 §3.2, so in this Hodge–Tate convention its automorphic Hodge–Tate weights are −iκ. P12 Definition 5.3 instead prescribes deformation characters λr|Ip=ε^(−ir); this opposite sign, as well as its flag-ratio direction, is included in the flag-orientation contract. For κ=(2,2), the automorphic exponents 0,0,−1,−1 give weights 0,0,1,1, while the printed deformation prescription gives exponents 0,0,1,1. No comparison of these prescriptions is assumed without the supplier dictionary (P12 line 639, line 665 and line 987). Full multipliers are carried independently of their determinant squares, including at trace zero.
+Use geometric Frobenius and ε of Hodge–Tate weight −1, with ε(Frobℓ)=ℓ⁻¹ at ℓ≠p. Local reciprocity sends a uniformizer to geometric Frobenius. CG weights (a,2) have multiplier ε^(1−a) and Hodge–Tate multiset 0,0,a−1,a−1. The BCGP arithmetic weight-two representation has multiplier ε⁻¹; its coherent dual-spin normalization is ρf=ρπ∨ε⁻³. The P12 list iκ=(0,2−k₂,1−k₁,3−k₁−k₂) gives the automorphic cyclotomic exponents in P12 §3.2, so in this Hodge–Tate convention its automorphic Hodge–Tate weights are −iκ. P12 Definition 5.3 instead prescribes deformation characters λr|Ip=ε^(−ir); this opposite sign, as well as its flag-ratio direction, is included in the flag-orientation contract. For κ=(2,2), the automorphic exponents 0,0,−1,−1 give weights 0,0,1,1, while the printed deformation prescription gives exponents 0,0,1,1. No comparison of these prescriptions is assumed without the supplier dictionary (P12 §3.2 and Theorem 3.4, p.13; Definition 5.3, p.20). Full multipliers are carried independently of their determinant squares, including at trace zero.
 
 Write Ω(k,r)=ω(k+r,r), with k≥0 and integral r. Pilloni's infinity parameter is (1−k−r,2−r;k+2r). The bundle is Symᵏ of the rank-two Hodge bundle tensored by detʳ, so negative determinant powers mean dual line bundles, not natural-number subtraction. Weights and cyclotomic exponents are integers. Fourier indices are symmetric matrices Q=[[m,r/2],[r/2,n]], with binary discriminant d(Q)=r²−4mn=−4det(Q); p is odd wherever the half-integral convention is used.
 
@@ -38,7 +38,7 @@ For polynomial notation, distinguish the CG monic polynomial det(X−ρ(Frobℓ)
 
 The P12 ordinary-family implications retain the strong-ordinary flag/Ext comparison, well-ramified local conditions and horizontal control. They yield ordinary p-adic cusp forms at integral weights; a classicality conclusion requires its own analytic and geometric hypotheses. The BCGP implications retain the marked characteristic-zero patching comparisons of §10.7, all hypotheses of one complete seed alternative, the support contracts from OrdinaryAutomorphicFormsAndModularityLiftingPartII §§4.7–4.8 at p=2 and §§6.3–6.4 at p>2 and the four independent multiplicity equalities. They use the exact singular Sen/Cousin comparison and classification of packets in the supplied classicality theorem. No equality of all reduced global deformation components is required to conclude rank one on the component through q.
 
-Every classification-dependent assertion is an implication from the specified inputs on packets, multiplicities and twisted weighted stabilization. The local adjoint-L assertion for generic packets is an additional local input to the monodromy theorem, rather than a global analytic nonvanishing assumption (BCGP25 Remark 1.8.20, p.14; BCGP25 line 680).
+Every classification-dependent assertion is an implication from the specified inputs on packets, multiplicities and twisted weighted stabilization. The local adjoint-L assertion for generic packets is an additional local input to the monodromy theorem, rather than a global analytic nonvanishing assumption (BCGP25 Remark 1.8.20, p.14).
 
 ## Layer 0: Conventions, residual data and tame levels
 
@@ -48,7 +48,7 @@ Fix the full multiplier and the weight/Frobenius dictionaries, the four-factor o
 
 For a field k and α,β ∈ k, define the nondegenerate ordinary-root condition by (α²−1)(β²−1)(α−β)(α²β²−1) ≠ 0. In arithmetic uses α,β are specified units, not merely an unordered pair of roots. This is the CG20 condition; it is stronger than α≠β and is unrelated to the regular-semisimple condition at an auxiliary prime.
 
-(CG20, Theorem 1.1(2), p.802; §4, pp.812–813; CG20 line 38.)
+(CG20, Theorem 1.1(2), p.802; §4, pp.812–813.)
 
 Define the product on the existing field carrier; derive the four nonvanishing factors using absence of zero divisors. Show invariance under exchanging the two roots and under injective field extension.
 
@@ -72,7 +72,7 @@ Expose all four exclusions and preserve the distinction between units at p and f
 
 Use ε of Hodge–Tate weight −1 and geometric Frobenius throughout the CG branch. Its bundle ω(a,b) is the supplied rank-two Hodge bundle representation Sym^(a−b)⊗det^b. Pilloni’s Ω(k,r) is ω(k+r,r), with infinity parameter λ=(1−k−r,2−r;k+2r). In BCGP25, scalar weight two corresponds to λ=(1,1;2) and central character |·|²; its overconvergent Galois convention is dual-spin ρπ∨ε⁻³. Import the good-prime spin/dual-spin and full multiplier conversion from the IntegralHeckeAndGaloisDeterminants IHG.3a–IHG.3b, preserving every central operator.
 
-(P20, §5.3, author pp.24–25; CG20 Remarks 5.10–5.11, pp.833–834; BCGP25 §1.8.12, p.12, Definition 1.8.16, p.13 and Lemma 4.12.1, p.112; P20 line 1086.)
+(P20, §5.3, author pp.24–25; CG20 Remarks 5.10–5.11, pp.833–834; BCGP25 §1.8.12, p.12, Definition 1.8.16, p.13 and Lemma 4.12.1, p.112.)
 
 Compute the highest weight of the Hodge bundle representation and compare each infinity-parameter convention. Use the upstream dual/twist and full multiplier identities rather than rediscover the spin polynomial. Keep the correction to the first infinity-coordinate sign explicit.
 
@@ -90,7 +90,7 @@ Test Ω(0,2)=ω(2,2) and its λ=(−1,0;4) in the Pilloni convention; it is not 
 
 A CG lifting datum consists of an odd prime p≥5, a finite extension E/Qp with integers O, uniformizer ϖ and residue field k; an integer a with a=2 or 4≤a<p−1; a continuous absolutely irreducible odd residual representation r̄:GQ→GSp₄(k) with multiplier ε̄^(1−a); chosen nondegenerate roots α,β; and a local basis at p with diagonal λ(α),λ(β),ε̄^(1−a)λ(β⁻¹),ε̄^(1−a)λ(α⁻¹), zero (1,2) and (3,4) entries and an unramified isotropic two-plane. It also records CG20 Assumptions 4.1–4.3, the minimal local deformation conditions and a chosen nonzero cuspidal residual eigensystem. The generic deformation functors, representations and pairings are supplied objects, not new definitions here.
 
-(CG20, §4, Assumptions 4.1–4.3 and Definition 4.6, pp.812–816; Definition 6.15, p.844; CG20 line 519.)
+(CG20, §4, Assumptions 4.1–4.3 and Definition 4.6, pp.812–816; Definition 6.15, p.844.)
 
 Use the supplier representation, pairing and deformation objects and impose this particular conjunction of conditions. Keep three image conditions separate: Q(ad⁰r̄) excludes ζp; for every m there is σ∈GQ(ζpᵐ) with four distinct roots and eigenvalue 1 on each irreducible adjoint constituent; the images of ad⁰r̄ and ad⁰r̄(1) have no quotient of order p. Record away-p types U₁,U₂,U₃ by unipotent monodromy ranks 1,2,3; P by two isotropic inertia-character planes with x−1 prime to p; H by absolutely irreducible inertia with x⁴−1 prime to p. Under the fixed cyclotomic multiplier the P case is empty. The local minimal functor fixes the full multiplier, preserves those inertia conditions and, at p, has the split unramified two-plane with characters lifting the specified roots, as in Definition 4.6. Representability remains a supplier obligation.
 
@@ -116,7 +116,7 @@ Do not replace Assumption 4.1 by adequacy, or the selected ordinary plane by an 
 
 From a CG lifting datum satisfying Assumption 4.2 choose q≥3, q∉S(r̄)∪{p}, with q≠1 mod p and no ratio of residual Frobenius eigenvalues equal to q. At U₁,U₂,U₃ primes choose respectively paramodular, Klingen and Iwahori level; at P choose strict Klingen level; at H choose full congruence level at x; impose full level q and hyperspecial level elsewhere. For Q disjoint from S(r̄)∪{p,q}, form K₀(Q) and K₁(Q) (Klingen Π(x) and Π(x)⁺ at x∈Q), the group ΔQ=∏x∈Q(Z/xZ)^× of the étale cover X₁(Q)→X₀(Q) (through Π(x)/Π(x)⁺≅(Z/xZ)^×), and the intermediate cover XΔ(Q) for any quotient Δ of ΔQ; the patching argument uses quotients of p-power order. The prime q makes these moduli problems neat.
 
-(CG20, Assumption 4.2, p.813; §§5.1–5.2, pp.820–822; §6.3, pp.840–841; proof of Theorem 6.13, p.843; §7.2, p.851; CG20 line 529.)
+(CG20, Assumption 4.2, p.813; §§5.1–5.2, pp.820–822; §6.3, pp.840–841; proof of Theorem 6.13, p.843; §7.2, p.851.)
 
 Choose the Frobenius class by Chebotarev from the stated neatness witness, then choose a prime outside the finite excluded set. Use the suppliers for integral models, compatible fans and bundles; specify the local compact subgroups and their Klingen-character kernels. The no-eigenvalue-ratio condition gives H²(Qq,ad⁰r̄)=0 and forces every relevant lift to be unramified at q.
 
@@ -141,7 +141,7 @@ State the auxiliary-prime unramifiedness for the lift itself, and identify the t
 
 A CG Taylor–Wiles refinement at x∉S∪{p} consists of x≡1 mod pᴺ, four distinct residual Frobenius roots (αx,βx,γx,δx), two specified complementary isotropic planes, the pairing labels αxδx=βxγx=ν(Frobx), and the extra separation αxβx≠γxδx. Roots lift uniquely in the appropriate henselian Hecke factor. The pairing labels and product separation are additional requirements, not consequences of the two isotropic planes.
 
-(CG20, §4, p.815; Proposition 4.10, p.818; Assumption 7.1 and Theorem 7.2, pp.846–847; CG20 line 719.)
+(CG20, §4, p.815; Proposition 4.10, p.818; Assumption 7.1 and Theorem 7.2, pp.846–847.)
 
 Use the supplier auxiliary-prime theorem with the precise CG image hypothesis, not a dimension-general theorem with different assumptions. Label roots respecting the symplectic pairing, and exchange βx and γx when necessary to get the product separation. Track the chosen isotropic plane through scalar inertia deformations.
 
@@ -177,7 +177,7 @@ Construct the specialized anemic, full and p-enlarged Hecke images on the actual
 
 For the supplied cuspidal coherent sections H⁰(X₁(Q),ω(μ)(−D)⊗E/O), define Tanμ(Q) as the O-subalgebra image generated by spherical operators away from S∪Q∪{p}; Tμ(Q) adds Ux,i and ΔQ; T̃μ(Q) adds the integral p-operators Tp,1 and Qp,2=(pTp,2+(p+p³)Sp)p^(2−b) for μ=(a,b). Restrict these actual images to the invariant X₀(Q) subspace when that level is used. Define ordinary images by restriction to the invertible Tp,1Qp,2 summand, rather than by simply adjoining inverses to an unrelated ring.
 
-(CG20, Definitions 5.13–5.14, pp.834–835; Lemma 8.8, p.860; CG20 line 1398.)
+(CG20, Definitions 5.13–5.14, pp.834–835; Lemma 8.8, p.860.)
 
 Import abstract Hecke images, spin-polynomial normalizations and factorial projectors; specify the generating double cosets and their actual action. Fourier identities alone do not define higher-degree actions. Prove the X₀(Q) subspace is stable and that the three ring maps are induced by their common faithful image action.
 
@@ -204,7 +204,7 @@ A relation in an abstract double-coset algebra is transported to the actual imag
 
 On a finite O-Hecke algebra over the finite residue field k, with its adic topology, or compatibly on its finite quotients, use the supplied factorial root selector e(T,c)=1−limn(T−c)^(n!). Define eβ=e(Tp,1,β)e(Qp,2,αβ) in the regular-weight setting used by CG20, and eαβ=e(Tp,1,α+β)e(Qp,2,αβ) in weight (a,2). Over O the selected summand is the simultaneous residual-root factor: on it T−c and Q−d both act topologically nilpotently. Its complement is the direct sum of the factor on which T−c is invertible and the factor on which T−c is topologically nilpotent and Q−d is invertible; on every joint local factor outside the selected summand at least one of the two root differences is invertible, and neither T−c nor Q−d need be invertible on the whole complement. Modulo every ϖᵐ its image is the intersection of the two algebraic generalized root submodules, and over the residue field k it is the intersection of Mathlib’s generalized eigenspaces. No identification with exact generalized eigenspaces on a characteristic-zero fiber is asserted. The two complementary limits are multiplied separately; taking one complement of their product selects an incorrect union.
 
-(CG20, §6.3, p.841; §6.4, p.845, with the joint-selector correction; CG20 line 1640.)
+(CG20, §6.3, p.841; §6.4, p.845, with the joint-selector correction.)
 
 Apply the upstream factorial-powers theorem in each finite quotient and then take the compatible adic limit. Use commuting p-operators to multiply commuting idempotents and identify the image, in each finite quotient, with the intersection of the two Fitting nilpotent parts. The regular β selector uses the regular residual Qp,2 value αβ; retain the source weight and normalization when transferring selectors.
 
@@ -229,7 +229,7 @@ Verify the scalar root pairs directly, including points satisfying exactly one o
 
 For the fixed level from Layer 0, say that r̄ is Katz modular of weight (a,2) with ordered roots α,β when there is a nonzero section η∈H⁰(X,ω(a,2)(−D)k)[m∅] satisfying Tp,1η=(α+β)η and Qp,2η=αβη. The anemic ideal m∅ is of Galois type r̄ using the imported residual-polynomial interface. The cuspidal condition, the actual level and nonzeroness are all part of the predicate.
 
-(CG20, Definition 6.15 and Assumption 6.16, pp.844–845, corrected nonzero cuspidal formulation; CG20 line 1760.)
+(CG20, Definition 6.15 and Assumption 6.16, pp.844–845, corrected nonzero cuspidal formulation.)
 
 Specialize the supplied Galois-type maximal-ideal predicate to the coherent cuspidal space and the normalized two p-operators. Relate existence of such η to nonzero residual selected eigenspace, after the coefficient field contains the required eigenvalues.
 
@@ -265,7 +265,7 @@ Construct number fields for coherent eigensystems and apply the all-degree Pillo
 
 Let K be neat and Ω(k,r)=ω(k+r,r), k≥0, r∈Z, on the Siegel threefold. Every simultaneous characteristic-zero Hecke character Θ occurring in any finite-dimensional Hⁱ of its canonical or subcanonical extension has values in a number field E. For every λ|p choose an embedding E→Q̄p. Finite-dimensionality is used for this actual Hecke image, so an arbitrary character of a free algebra is not covered.
 
-(P20, Theorem 5.3.1, author p.25; weight convention, author p.24; P20 line 1098.)
+(P20, Theorem 5.3.1, author p.25; weight convention, author p.24.)
 
 Use the rational structure on the algebraic variety and bundle, finite coherent cohomology and the rational Hecke action. The image of the commutative Hecke algebra in EndQ(Hⁱ) is finite-dimensional; the residue field of its characteristic-zero character is finite over Q. Identify all eigenvalues with this common finite field and transport along each chosen p-adic embedding.
 
@@ -283,7 +283,7 @@ Treat both extension conventions and each degree; do not appeal only to a coeffi
 
 If π is the cuspidal automorphic representation of a classical Siegel form of weight (2,2), then no finite local component is Steinberg in the source’s normalized central-character convention. At a Steinberg place x, the normalized Ux,1 eigenvalue in weight (j,k) is x^((j+k−6)/2), and in weight (2,2) it is x⁻¹, contradicting integrality of the Fourier-normalized Hecke action. Include any allowed finite unramified unit twist in the local calculation; its valuation does not change the contradiction.
 
-(CG20, Theorem 5.9 and proof, p.832; CG20 line 1304.)
+(CG20, Theorem 5.9 and proof, p.832.)
 
 Use the exact supplier contract for the local Steinberg parameter and its U-eigenvalue in the exact geometric normalization from SmoothRepresentationsOfLocalGroups SR.4.5 through the Steinberg eigenvalue contract. Establish integrality of the action on the Fourier lattice and hence integrality of its eigenvalue. At the residue characteristic x that Steinberg eigenvalue has negative valuation; conclude it cannot occur.
 
@@ -301,7 +301,7 @@ The proof is an integral Hecke-eigenvalue obstruction, not a consequence of an u
 
 For the characteristic-zero coherent eigensystems of Layer 2, the away-p Hecke action factors continuously through the inverse limit of finite free integral Hecke images on cuspidal H⁰ at varying p-levels and finite sets of regular weights. The resulting continuous semisimple ρΘ,λ:GQ→GL₄(Q̄p) is unramified outside Np and satisfies det(1−XρΘ,λ(Frobℓ))=Θ(Qℓ(X)) at ℓ∤Np. This applies to every coherent degree and both canonical and subcanonical extensions. It does not identify the unusual integral models in Pilloni–Stroh with a chosen Kottwitz lattice.
 
-(PS16, Theorem 0.1, pp.1–2; Theorem 3.6 and Remark 3.10, pp.16–17; Corollary 3.14, p.19; P20 Theorem 5.3.1, author p.25; PS16 line 896.)
+(PS16, Theorem 0.1, pp.1–2; Theorem 3.6 and Remark 3.10, pp.16–17; Corollary 3.14, p.19; P20 Theorem 5.3.1, author p.25.)
 
 Import the geometric interpolation input for the modified ample Hodge bundle: Hodge–Tate sections give a Hecke-stable cover, and Čech localization modulo pˢ reduces classes to sections. Clear denominators with high powers, use positivity and Serre vanishing to lift regular-weight sections, and pass through the finite integral Hecke images. Use duality for the other extension convention; reconstruct the semisimple representation from the continuous determinant and good-prime identities. Record an independent lattice-comparison obligation before applying this theorem to a specific torsion integral lattice.
 
@@ -321,7 +321,7 @@ Do not infer CG20 Lemma 6.9 for its torsion lattice solely from this characteris
 
 For a simple-generic cuspidal GSp₄ representation over a totally real field with archimedean parameter φ(w,m₁,m₂), m₁>m₂≥0 and w+1≡m₁+m₂ mod 2, assume spherical level at every v|p and four distinct inverse Hecke roots there. Under the classification hypotheses, Mok’s associated p-adic representation is crystalline at v|p, hence de Rham, including the stated limit-of-discrete-series cases. This theorem does not assert de Rhamness for every ordinary singular coherent eigensystem; that general expectation is the proposition recorded in ModularityAndLanglandsExtensions §0.4 and is not assumed here.
 
-(M14, §4, Theorem 4.14 and Proposition 4.16, pp.40–42; P20 §5.3, author pp.25–26; M14 line 1677.)
+(M14, §4, Theorem 4.14 and Proposition 4.16, pp.40–42; P20 §5.3, author pp.25–26.)
 
 Import the regular-weight crystalline realizations from AutomorphicGaloisRepresentationsPartII AG2.6, which covers good p-level and regular weight (a,b) with a≥b≥3 only, and the analytic continuation of crystalline periods, in its `G_{F_v}` version with `φ^{f_v}`, from AutomorphicGaloisRepresentations §0.4. Construct here the finite-slope family through the given point and verify on that family the smallness, Sen-polynomial, invertibility and injectivity hypotheses of the continuation theorem, for each of the four refinements at v|p. Four distinct specialized Frobenius eigenvalues make the four specialized period lines independent, so the crystalline module has dimension four. Carry the central character and archimedean parity through the weight dictionary. Apply coefficient extension and de Rham descent from the period-functor API.
 
@@ -340,7 +340,7 @@ A repeated-root ordinary representation is outside this specialization; do not r
 
 Let F⁺ be totally real with p completely split, and let π be an ordinary cuspidal weight-two GSp₄(A_F⁺) representation in the BCGP25 convention λ=(1,1;2), with central character |·|². There is a continuous semisimple ρπ:G_F⁺→GSp₄(Q̄p), multiplier ε⁻¹. Away from p its Weil–Deligne semisimplification equals recGT(πv|ν|^(−3/2))ss. At v|p it is upper triangular with diagonal α,β,β⁻¹ε⁻¹,α⁻¹ε⁻¹, where α and β are potentially unramified. Neither full monodromy equality nor de Rhamness follows from this basic interpolation statement.
 
-(BCGP25, §1.8.12, p.12; Definition 1.8.16 and Theorem 1.8.17, pp.13–14; BCGP25 line 641.)
+(BCGP25, §1.8.12, p.12; Definition 1.8.16 and Theorem 1.8.17, pp.13–14.)
 
 Use the ordinary families with dense regular classical points and the fixed central-character identity. Interpolate the symplectic Galois object; at p retain the four ordered ordinary characters and potential unramifiedness. Apply the semisimplified local comparison with its explicit |ν| twist. When ρπ is irreducible, the ε⁻¹-line in ∧²ρπ gives a nondegenerate alternating pairing; in general the GSp₄-valued output comes from GSp₄ pseudocharacters (pseudocharacter supplier contract).
 
@@ -358,7 +358,7 @@ The statement is over Q̄p, so no integral descent is involved, also at p=2; the
 
 In §2.5, if π is of general type and the corresponding ρπ is pure, upgrade the away-p comparison to an equality of Frobenius-semisimplified Weil–Deligne representations retaining monodromy N. The general-type and purity assumptions are not omitted.
 
-(BCGP25, Remark 1.8.20 and its argument, p.14; BCGP25 line 679.)
+(BCGP25, Remark 1.8.20 and its argument, p.14.)
 
 General type means the transfer to GL₄ is cuspidal, hence locally generic, so πv⊗|ν|^(−3/2) belongs to one of the generic L-packets; by ModularityAndLanglandsExtensions §3.5(vii) the adjoint L-factor of its parameter is holomorphic at s=1. Purity of ρπ makes its Frobenius-semisimplified Weil–Deligne representation pure; by the pure-monodromy uniqueness contract on SmoothRepresentationsOfLocalGroups SR.4.5 a pure Weil–Deligne representation with the given semisimplification carries the unique monodromy compatible with that holomorphy, which is the monodromy of the automorphic side. Keep the N-bearing comparison distinct from the basic semisimplified interpolation theorem.
 
@@ -376,7 +376,7 @@ An unramified-trace identity alone cannot certify this target. The adjoint input
 
 For an ordinary overconvergent eigenform f∈H⁰⁰_w(Sh_Kp,ω(2,2;−w),sm), with w even and smooth torus character χ=χ₁⊗χ₂⊗χ₃⊗χ₄, construct its semisimple GSp₄ representation ρf with good-prime polynomial Pℓ in BCGP25’s dual-spin convention: at classical points it is ρπ∨ε⁻³. Under local reciprocity the ordered p-diagonal characters on z∈Qp× are χ₄(z)⁻¹z^(−1−w/2), χ₃(z)⁻¹z^(−1−w/2), χ₂(z)⁻¹z^(−2−w/2), χ₁(z)⁻¹z^(−2−w/2). Specify the reciprocity convention on p as well as Zp×.
 
-(BCGP25, Lemma 4.12.1 and its proof, p.112; Remark 4.12.2, p.112; BCGP25 line 5020.)
+(BCGP25, Lemma 4.12.1 and its proof, p.112; Remark 4.12.2, p.112.)
 
 Import higher-Hida/overconvergent spaces and their local torus action. Interpolate the dual-spin polynomial with the central operator and compare with the classical dual-and-twist formula. Read the local characters from the ordered torus eigensystem, correcting the double inverse printed in the final two entries of BCGP25 Lemma 4.12.1.
 
@@ -396,7 +396,7 @@ Never identify this dual-spin representation with the geometric-spin ρπ withou
 
 Let V=H³(RHom_b(λ,RΓ(Sh_Kp^tor,Qp)^la)^ord_mρ̄), λ=(1,1;w), with the algebraic torus character removed as in BCGP25. Assume residual absolute irreducibility, ρf irreducible, and either Zariski image containing Sp₄, or image containing SL₂×SL₂ with ρf becoming reducible on an index-two subgroup. For an occurring eigenform f, the eigenspace V[mf] is nonzero, finite-dimensional and isomorphic to ρf⊗W for a finite-dimensional nonzero multiplicity space W.
 
-(BCGP25, Lemma 4.12.3 and proof, p.113; Propositions 4.11.1–4.11.2, pp.109–110; Theorem 1.8.29, p.17; BCGP25 line 5046.)
+(BCGP25, Lemma 4.12.3 and proof, p.113; Propositions 4.11.1–4.11.2, pp.109–110; Theorem 1.8.29, p.17.)
 
 Use the four higher-Coleman graded pieces and exactness of χ-isotypic parts for smooth T(Zp)-modules in characteristic zero: (V⊗Cp)[χ] is finite-dimensional, with Gr⁰ the ordinary overconvergent H⁰. The maximal ideal mf lies in the support of the finite-length module (V⊗Cp)[χ], through its quotient Gr⁰, so its mf-torsion is nonzero; no exactness of the eigenspace functor is needed. Each Frobℓ satisfies Pℓ mod mf on V[mf] by the Eichler–Shimura relation. In the index-two case identify the two constituents ϱ and ϱᶜ, and derive det ϱ=ν on that subgroup from the symplectic pairing and the independent SL₂ factors. Apply the GSp₄ semisimplicity criteria for representations annihilated by the Frobenius characteristic polynomials of ρf (BCGP25 Propositions 4.11.1–4.11.2); the Cayley–Hamilton recognition of IntegralHeckeAndGaloisDeterminants §1.6 needs annihilation by the whole Cayley–Hamilton ideal and does not apply directly.
 
@@ -442,7 +442,7 @@ Choose Hasse shifts above the supplied vanishing thresholds and use the imported
 
 For μ=(a,b), take the supplied primary scalar Hasse invariant h of weight (p−1,p−1) and the chosen characteristic-zero lift A of hʳ, r>0, of AlgebraicModularFormsAndSerreWeightsPartII §4.1, pulled back to the levels of §0.4, and choose a threshold N(μ) for higher-cohomology vanishing after a sufficiently positive scalar shift. For coefficients O/ϖᵐ choose s divisible by p^(m−1) with t=rs(p−1)≥N(μ), and set μ′=μ+(t,t). By that roadmap's §§4.2–4.3, multiplication by Aˢ is then injective on O/ϖᵐ forms and cusp forms and is equivariant for the normalized away-p Hecke action, the tame U operators and the deck transformations. Equivariance for the normalized p-operators is a separate assertion and is not inferred from this construction.
 
-(CG20, Definition 6.1, Definition 6.3, Lemma 6.4 and Remark 6.5, pp.836–837; CG20 line 1434.)
+(CG20, Definition 6.1, Definition 6.3, Lemma 6.4 and Remark 6.5, pp.836–837.)
 
 Choose the shift using the supplied positivity/vanishing theorem, preserving the difference a−b. The integer N(μ) is chosen for the finite set of levels used in this comparison; write N(μ,levels) when those levels vary. No bound uniform over all Q is required.
 
@@ -464,7 +464,7 @@ Track m and the divisibility of s; a lift merely congruent to hʳ modulo ϖ need
 
 ### 3.2 Secondary Hasse geometry
 
-At the levels X₁(Q), X_Δ(Q) and X₀(Q) of §0.4, let S be the compactified nonordinary divisor of the special fibre, the zero locus of h. Use the secondary Hasse section h′ of AlgebraicModularFormsAndSerreWeightsPartII §§3.1–3.6, a section on S of the determinant power of weight p²−1 that is a unit on the rank-one open. These levels are neat, prime to p and hyperspecial at p, so h′ is defined at each of them, the level maps and deck transformations among them preserve it, and multiplication by h′ is injective on the locally free coefficient sheaves ω(μ) and ω(μ)(−D) restricted to S, because S is a reduced Cohen–Macaulay surface on whose every component h′ is generically a unit. For odd p use the square root b₀ of that roadmap's §3.7: h′ vanishes to order two along the reduced supersingular curve Z_red, so its zero scheme is 2Z_red rather than that reduced curve. The level descent of §6.3 uses this section with its actual multiplicity (P20 §§6.3.2–6.4 and Remark 6.4.1, pp.30–37; CG20 proof of Lemma 7.5, pp.849–850; P20 line 1345, line 1374 and line 1652; CG20 line 1910 and line 1936).
+At the levels X₁(Q), X_Δ(Q) and X₀(Q) of §0.4, let S be the compactified nonordinary divisor of the special fibre, the zero locus of h. Use the secondary Hasse section h′ of AlgebraicModularFormsAndSerreWeightsPartII §§3.1–3.6, a section on S of the determinant power of weight p²−1 that is a unit on the rank-one open. These levels are neat, prime to p and hyperspecial at p, so h′ is defined at each of them, the level maps and deck transformations among them preserve it, and multiplication by h′ is injective on the locally free coefficient sheaves ω(μ) and ω(μ)(−D) restricted to S, because S is a reduced Cohen–Macaulay surface on whose every component h′ is generically a unit. For odd p use the square root b₀ of that roadmap's §3.7: h′ vanishes to order two along the reduced supersingular curve Z_red, so its zero scheme is 2Z_red rather than that reduced curve. The level descent of §6.3 uses this section with its actual multiplicity (P20 §§6.3.2–6.4 and Remark 6.4.1, pp.30–37; CG20 proof of Lemma 7.5, pp.849–850).
 
 The specialization has the following interfaces.
 
@@ -485,7 +485,7 @@ The specialization has the following interfaces.
 
 For the selected finite-level module Hμ,m^sel specialize the supplied action-annihilator to Jμ,m^sel=Ann(Tμ^sel,Hμ,m^sel), and its enlarged-image counterpart. The regular-weight comparison uses the composite e′β∘Aˢ on the β-part. Once this composite is proved injective, it induces a surjection from the high-weight Hecke image to Tμ^sel/Jμ,m^sel for the operators whose actions intertwine. The target ideal is the annihilator of the selected module, not that of the full coherent module.
 
-(CG20, Remark 6.5, p.837; proof of Theorem 6.13, pp.842–843; selected-annihilator correction; CG20 line 1483.)
+(CG20, Remark 6.5, p.837; proof of Theorem 6.13, pp.842–843; selected-annihilator correction.)
 
 Define the annihilator using the actual action on the named summand. For regular β-parts prove injectivity on the socle using the residual p-operator formulas, and then on the finite local module. Factor the intertwining action through the image quotient; show surjectivity on the specified generating operators. In singular weight postpone the corresponding injection until §4.8.
 
@@ -509,7 +509,7 @@ Do not claim that Aˢ alone preserves the β-summand, or that the full p-charact
 
 For every non-Eisenstein maximal ideal of the anemic image in Layer 1, ModularityAndLanglandsExtensions §3.30 supplies a continuous semisimple residual GL₄ representation matching the good-prime spin polynomial, unique up to isomorphism, and, when it is absolutely irreducible, its nondegenerate alternating pairing. The target here is that this pairing carries the full prescribed central multiplier and that the realization transports along the selected and enlarged image maps. Its pullbacks along T→T̃ and ordinary/selected image maps have the same residual representation. The central character is constructed independently from the full spherical central operators, not inferred from the determinant square.
 
-(CG20, Proposition 6.6, pp.837–838; Proposition 6.8 and Lemma 6.9, pp.838–840; Definition 6.11, p.840; CG20 line 1500.)
+(CG20, Proposition 6.6, pp.837–838; Proposition 6.8 and Lemma 6.9, pp.838–840; Definition 6.11, p.840.)
 
 Import the residual realization and its absolutely irreducible symplectic pairing from ModularityAndLanglandsExtensions §3.30, retaining its classification, coefficient, polarization and unitary-descent hypotheses; its weight lift to (a+t,b+t) with p−1 dividing t is the Hasse transfer of Layer 3. Layer 1 uses the corresponding matching-polynomial ideal only when this existence theorem is invoked. Do not assert that reducibility itself implies symplecticity. Interpolate the full central Hecke character from the spherical central operators and compare it with the multiplier of the imported pairing; transport the realization to the selected and enlarged image rings by the shared good polynomials.
 
@@ -528,7 +528,7 @@ Keep Arthur/classification assumptions visible from Lemma 6.9 onward. Absolute i
 
 For regular μ=(a,b), a≥b≥3, a non-Eisenstein maximal ideal with residual r̄, the prescribed tame level and labelled auxiliary primes, construct rβμ,m:GQ→GSp₄(Tμ(Q)β_m). It matches every good-prime spin polynomial away from S∪Q∪{p}; has multiplier χμ,0ε^(−(a+b−3)) with χμ,0 finite order and residually trivial; and is upper triangular at p with diagonal λ(dp,1), ε^(−(b−2))λ(dp,2), ε^(−(a−1))λ(dp,3), ε^(−(a+b−3))λ(dp,4), where dp,1≡β and dp,2≡α. After an odd-p square-root character twist it has the required weakly minimal away-p local conditions. The additional equality involving the complete Hecke polynomial at p is not included without a separate proof.
 
-(CG20, Theorem 6.13(1)–(4) and proof, pp.841–844, restricted to the assertions transported by the proof; CG20 line 1652.)
+(CG20, Theorem 6.13(1)–(4) and proof, pp.841–844, restricted to the assertions transported by the proof.)
 
 At high regular weight use vanishing, a torsion-free characteristic-zero eigenform decomposition and the supplied regular Galois representations. The Hecke image embeds into the product of their integer rings. Import the regular-weight eigenform representations of CG20 Proposition 6.8 (existence, crystalline at p with Frobenius polynomial Qp, ordinary shape, symplectic pairing, local–global compatibility) from the automorphic Galois suppliers. Descend traces and the full multiplier into the integral image by the IntegralHeckeAndGaloisDeterminants §1.5 odd-p symplectic descent theorem; pass to selected finite-quotient image rings. Obtain the ordered ordinary characters from the regular ordinary theory, carrying their four cyclotomic exponents. Take the compatible inverse limit and use the unique finite-character square root congruent to 1 to fix the multiplier; verify weak minimality prime by prime, including unramifiedness at q.
 
@@ -558,7 +558,7 @@ Specialize the formal U,Z,Z₂,X₂ operators and Hasse spaces in characteristic
 
 Work over k of odd characteristic p, at the levels of §0.4 with trivialized auxiliary Nebentypus, in weights (j,2) with j≥4 or j=2. Let q-series have coefficients in Sym^(j−2)(k²), indexed by p-integral positive-semidefinite binary forms Q with bounded tame denominators and the prescribed Γ-equivariance. On these series use the formal operators of AlgebraicModularFormsAndSerreWeightsPartII §§5.2–5.5: a(UF;Q)=a(F;pQ); Z, the sum over the p+1 local p-branches M of the terms Sym^(j−2)(M)a(F;M⁻¹·Q) at their transported tame markings, nonintegral indices contributing zero, where M·Q=det(M)⁻¹MQMᵗ; Z₂=UZ; and a(X₂F;Q)=(d(Q)/p)a(F;Q). When Γ⊇Γ(N) with p∤N and diag(p,1) normalizes the image of Γ in SL₂(ℤ/N), Z is, after that roadmap's tame relabeling, the sum over integral representatives M of Γ diag(p,1) Γ; otherwise that literal double-coset sum has more than p+1 terms and is not Z. Over k these operators satisfy UZ₂=Z₂U, UX₂=0, X₂³=X₂ and Z₂X₂=0, and in weight (j,2) the integral operators of §1.1 reduce to T=U+Z, to Q₂=Z₂ for j>2 and to Q₂=Z₂+X₂ for j=2 (that roadmap's §§5.6–5.7). An integral binary-form index Q is p-primitive when its three coefficients are not all divisible by p; this is a condition on the index, not on a series over k.
 
-(CG20, §§8.1–8.3, Theorem 8.1, Lemmas 8.3–8.6 and Definition 8.7, pp.856–859; CG20 line 2273.)
+(CG20, §§8.1–8.3, Theorem 8.1, Lemmas 8.3–8.6 and Definition 8.7, pp.856–859.)
 
 For Q=[[m,r/2],[r/2,n]], use d(Q)=r²−4mn in every Legendre symbol. The finite-index action and the dual coefficient action are fixed together before taking reduction; a p-divisible discriminant does not mean all three coefficients are divisible by p.
 
@@ -581,7 +581,7 @@ Do not assert that every formal series is modular. The modularity of T and Q₂ 
 
 For p>3 take the scalar theta operator Θ, with Fourier multiplier det(Q) and weight shift (p+1,p+1), and the vector operator θ₁ from weight (j,k) to (j+p−1,k+p+1), for d=j−k≥2, k≥2 and p>d+1, whose coefficient is the normalized contraction of a(F;Q)⊗Q with no extra determinant factor and whose target symmetric degree is j−k−2, from AlgebraicModularFormsAndSerreWeightsPartII §8.2; injectivity of Θ in weight (k,k) for 2≤k≤p+1, k≠p−1 and p∤k(2k−1) from its §8.6; and injectivity of θ₁ in weight (j,2) for 4≤j<p−1 from its §8.7. Layer 4 applies them at the levels of §0.4 in two cases: θ₁ on cuspidal weight (j,2) with 4≤j<p−1, landing in weight (j+p−1,p+3), in §§4.5 and 4.7; and Θ on scalar weight (p+1,p+1), landing in weight (2p+2,2p+2), in the scalar step of §4.7. The scalar Hasse exception k=p−1 and the vector coefficient normalization are part of the imported statements.
 
-(CG20, Proposition 8.9 and Theorems 8.10–8.11, pp.861–863, with the scalar Hasse exception and vector-formula correction; CG20 line 2402. The two operators are Yam14 Propositions 3.10 and 3.13, pp.23–25; Yam14 line 1246 and line 1327.)
+(CG20, Proposition 8.9 and Theorems 8.10–8.11, pp.861–863, with the scalar Hasse exception and vector-formula correction. The two operators are Yam14 Propositions 3.10 and 3.13, pp.23–25.)
 
 The specialization has the following interfaces.
 
@@ -595,7 +595,7 @@ The specialization has the following interfaces.
 - At p=7,k=p+1=8, k(2k−1)=120≡1 modulo 7, so the scalar arithmetic exclusion is satisfied.
 - At p=7, (j,k)=(2,2) would give target (8,10) of symmetric degree −2, so it is excluded from the vector construction. The input (4,2) has d=2 with 7>3 and gives (10,10) of symmetric degree 0.
 - At p=7, (j,k)=(6,2) satisfies the construction bound p>d+1, 7>5, but fails the separate injectivity bound j<p−1, 6<6.
-- For (j,k)=(4,2) the vector target weight is (p+3,p+3). At p=7 the coefficient y² at the rank-one index Q=x² has normalized contraction 1/3=5 and det(Q)=0, so the vector formula with the determinant factor printed in CG20 Proposition 8.9(2) would change 5 to 0 (CG20 p.861; CG20 line 2417).
+- For (j,k)=(4,2) the vector target weight is (p+3,p+3). At p=7 the coefficient y² at the rank-one index Q=x² has normalized contraction 1/3=5 and det(Q)=0, so the vector formula with the determinant factor printed in CG20 Proposition 8.9(2) would change 5 to 0 (CG20 p.861).
 
 *Needs:* AlgebraicModularFormsAndSerreWeightsPartII §§8.2, 8.6–8.7; §0.4.
 
@@ -603,7 +603,7 @@ The specialization has the following interfaces.
 
 Let M be the q-expansions of the localized selected cuspidal weight-(j,2) k-space and let N be its Hasse embedding into a sufficiently regular modular-form space, viewed in the same formal coefficient space because h has expansion 1. Keep the finite-dimensional ambient Hecke-stable space and its U-generalized decomposition N=Nα⊕Nβ⊕N₀. Let πβ be the normalized idempotent projection onto Nβ. A power of U−α can have the same kernel in the relevant subspace, but is not defined to be πβ.
 
-(CG20, §8.6, Theorem 8.13 and Lemmas 8.15–8.17, pp.864–870; CG20 line 2525.)
+(CG20, §8.6, Theorem 8.13 and Lemmas 8.15–8.17, pp.864–870.)
 
 Use the q-expansion principle to regard Hasse multiplication as an inclusion of the same coefficient vectors. Enlarge to a finite-dimensional U-stable modular space before discussing generalized eigenspaces. Import the ordinary regular root calculation to prove that U(U−α)(U−β) acts nilpotently; use distinct α,β,0 to split N.
 
@@ -627,7 +627,7 @@ The input M need not be U-stable; every use of U iteration must take place in it
 
 For the spaces M⊂N of Layer 4, use T=U+Z and, in characteristic p and weight (j,2), Q₂=Z₂ for j>2 and Q₂=Z₂+X₂ for j=2. If Q₂ is invertible on M, then for j>2 M is contained in the U-invertible part of N. For j=2, Z₂ is injective on M and its image is contained in the U-invertible part. The proof uses W=Σi≥0UⁱM, which is finite-dimensional and U-stable, and Z₂W⊂UW.
 
-(CG20, Lemma 8.15 and proof, pp.867–868; Lemma 8.16, p.868; CG20 line 2623.)
+(CG20, Lemma 8.15 and proof, pp.867–868; Lemma 8.16, p.868.)
 
 Enlarge M to W and use UZ=Z₂ with commutation of U and Z₂ to obtain Z₂W⊂UW, then iterate inside W. For j>2 use invertibility of Q₂=Z₂ to place M in ∩nUⁿW. For j=2 use X₂³=X₂, Z₂X₂=0 and the eigenvalue Q₂=αβ with (αβ)²≠1 to deduce injectivity of Z₂, before applying the same envelope argument.
 
@@ -645,7 +645,7 @@ Do not use Q₂-invertibility on a larger unrelated space; the envelope argument
 
 For j≥4 in the theta range, prove the formal characteristic-p identity θ₁(ZF)=0 for every Γ-equivariant integral q-expansion of weight (j,2), including coefficients whose discriminant is divisible by p. This is the all-index coefficient theorem needed by cuspidal doubling; CG20 Proposition 8.25 motivates the contraction calculation. Its proof obligation is the integral transvectant equivariance identity: contraction of Sym^(j−2)(M)v against M·Q equals det(M) times the transported contraction of v against Q, in the exact dual-form convention, when det(M)=p.
 
-(CG20, Proposition 8.25, contraction claim and proof, pp.876–877; Proposition 8.9, p.861; CG20 line 2925.)
+(CG20, Proposition 8.25, contraction claim and proof, pp.876–877; Proposition 8.9, p.861.)
 
 Write the contraction in the chosen binary-form coordinates over Z localized away from the required factorial denominators. Verify the GL₂ covariance with the precise determinant-normalized action on indices and the dual/contraction conventions; reduce modulo p only after clearing justified denominators. Apply the identity term by term to the finite Z sum for every index, not only a minimal-discriminant coefficient. The all-index annihilation is a proof obligation of this subsection, including singular discriminants; §8.2 has §4.5 among its premises.
 
@@ -665,7 +665,7 @@ This target is a proof obligation, not a claimed new proof of Proposition 8.25. 
 
 A nonzero kernel of πβ∘h on the selected source yields a nonzero constrained vector after simultaneous finite-dimensional spectral reduction. For j>2, take F with UF=αF, TF=(α+β)F and hence ZF=βF. For j=2, write F=Fα+F₀ with UFα=αFα, UF₀=0, X₂F=αβF₀ and ZF=βF+αF₀, while Q₂F=αβF. These are consequences for a reduced kernel vector, not equalities asserted on every generalized eigenvector.
 
-(CG20, Lemma 8.17 and proof, pp.868–871; CG20 line 2660.)
+(CG20, Lemma 8.17 and proof, pp.868–871.)
 
 Use the commuting selected Hecke action on the nonzero kernel to pass to a simultaneous eigenvector over a splitting field. In j>2 eliminate N₀ with the ordinary-envelope theorem and identify the remaining α-eigenvector. In j=2 retain the zero-root component and derive its X₂ and Z relations from the formal operators; never discard F₀ without proof.
 
@@ -683,11 +683,11 @@ The scalar-weight system contains the extra αF₀ term; omitting it would false
 
 Under the root condition and p−1>j≥4, a cuspidal vector satisfying UF=αF and ZF=βF vanishes, using §4.5 and theta injectivity. In weight (2,2), a cuspidal vector satisfying the full scalar system of §4.6 also vanishes. The statement is restricted to cusp forms, so the minimal-discriminant argument starts with a positive-definite coefficient and does not assume a nonzero discriminant for an arbitrary noncuspidal series.
 
-(CG20, Theorem 8.22 and §§8.7–8.9, pp.873–877, with the cuspidal restriction and scalar correction; CG20 line 2818.)
+(CG20, Theorem 8.22 and §§8.7–8.9, pp.873–877, with the cuspidal restriction and scalar correction.)
 
 For j>2 use βθ₁F=θ₁ZF=0 and β≠0, then the vector theta injectivity of §4.2. The all-index contraction obligation must be discharged first.
 
-Before the scalar vanishing argument, use neighbor reciprocity at the actual tame level. For the double coset Δ=Γ diag(p,1) Γ, the forward neighbor multiset F_Δ([Q]) of Γ-classes of p-integral binary forms (CG20 Definition 8.19 with M ranging over Δ), the reverse multiset F_Δ∨ for Δ∨={pM⁻¹ : M∈Δ} and their oriented reciprocity are AlgebraicModularFormsAndSerreWeightsPartII §§6.1 and 6.3, which also give the local marked multisets of the p+1 branches of Z with their reverse branches. That reciprocity gives [Q]∈F_Δ∨([P]) from [P]∈F_Δ([Q]); the converse is the same identity Q=M·P read from Δ∨, so [P]∈F_Δ([Q]) exactly when [Q]∈F_Δ∨([P]). At a general neat tame level Δ∨=Γ diag(1,p) Γ is a second correspondence. For Γ⊇Γ(N) with p∤N, with H the image of Γ in SL₂(ℤ/N) and N(H) its normalizer, Δ∨ equals nΔn′ for some elements n,n′ of SL₂(ℤ) normalizing Γ exactly when diag(1,p)∈N(H) diag(p,1) N(H) modulo N, because a Γ(N)-double coset of an integral matrix of determinant p is determined by its residue modulo N (the stabilizer SL₂(ℤ)∩M SL₂(ℤ)M⁻¹ of such an M is a conjugate of Γ₀(p) and maps onto SL₂(ℤ/N)); the identifications Δ∨=Δ, Δ∨=nΔ, Δ∨=Δn′ and Δ∨=nΔn⁻¹ are the cases n′=n⁻¹=1, n′=1, n=1 and n′=n⁻¹. The identification holds at principal level by conjugation and at Γ₁(N)-type level by a one-sided diamond composition, and it fails for every n,n′ at a level whose residual group is a nonsplit torus (Checks), so no such identification is assumed. Keep both correspondences. Construct the forward and reverse maps between the Fourier-coefficient spaces of the relevant level and cusp, with their actual tame Hecke and diamond actions, and derive the two-correspondence recurrence for the coefficients of F from the action of Z of §4.1 on the selected eigenspace and the reverse correspondence, through F_Δ and F_Δ∨ at a level where Z is the literal Δ sum (§4.1) and through the local marked multisets and their reverse branches otherwise. Deduce the scalar exclusion that the minimal-discriminant step needs from the stated arithmetic data, the root condition of §0.1 and in particular β²≠1 and (αβ)²≠1, as an explicit premise of the scalar endpoint; the two-correspondence recurrence and this deduction are targets of this subsection. A same-level transport of Δ∨ to Δ by normalizing elements is used only at a level where the double-coset identity Γ diag(1,p) Γ=n Γ diag(p,1) Γ n′ has been proved, as at principal level, where every element of SL₂(ℤ) normalizes Γ(N) and n=[[0,1],[−1,0]], n′=n⁻¹ works, or at Γ₁(N)-type level, where n≡diag(p⁻¹,p) modulo N, n′=1 works. All neat tame levels are retained (CG20 Definition 8.19 and Lemma 8.20, p.872, whose same-correspondence symmetry holds at full level SL₂(ℤ) only; CG20 line 2773 and line 2793).
+Before the scalar vanishing argument, use neighbor reciprocity at the actual tame level. For the double coset Δ=Γ diag(p,1) Γ, the forward neighbor multiset F_Δ([Q]) of Γ-classes of p-integral binary forms (CG20 Definition 8.19 with M ranging over Δ), the reverse multiset F_Δ∨ for Δ∨={pM⁻¹ : M∈Δ} and their oriented reciprocity are AlgebraicModularFormsAndSerreWeightsPartII §§6.1 and 6.3, which also give the local marked multisets of the p+1 branches of Z with their reverse branches. That reciprocity gives [Q]∈F_Δ∨([P]) from [P]∈F_Δ([Q]); the converse is the same identity Q=M·P read from Δ∨, so [P]∈F_Δ([Q]) exactly when [Q]∈F_Δ∨([P]). At a general neat tame level Δ∨=Γ diag(1,p) Γ is a second correspondence. For Γ⊇Γ(N) with p∤N, with H the image of Γ in SL₂(ℤ/N) and N(H) its normalizer, Δ∨ equals nΔn′ for some elements n,n′ of SL₂(ℤ) normalizing Γ exactly when diag(1,p)∈N(H) diag(p,1) N(H) modulo N, because a Γ(N)-double coset of an integral matrix of determinant p is determined by its residue modulo N (the stabilizer SL₂(ℤ)∩M SL₂(ℤ)M⁻¹ of such an M is a conjugate of Γ₀(p) and maps onto SL₂(ℤ/N)); the identifications Δ∨=Δ, Δ∨=nΔ, Δ∨=Δn′ and Δ∨=nΔn⁻¹ are the cases n′=n⁻¹=1, n′=1, n=1 and n′=n⁻¹. The identification holds at principal level by conjugation and at Γ₁(N)-type level by a one-sided diamond composition, and it fails for every n,n′ at a level whose residual group is a nonsplit torus (Checks), so no such identification is assumed. Keep both correspondences. Construct the forward and reverse maps between the Fourier-coefficient spaces of the relevant level and cusp, with their actual tame Hecke and diamond actions, and derive the two-correspondence recurrence for the coefficients of F from the action of Z of §4.1 on the selected eigenspace and the reverse correspondence, through F_Δ and F_Δ∨ at a level where Z is the literal Δ sum (§4.1) and through the local marked multisets and their reverse branches otherwise. Deduce the scalar exclusion that the minimal-discriminant step needs from the stated arithmetic data, the root condition of §0.1 and in particular β²≠1 and (αβ)²≠1, as an explicit premise of the scalar endpoint; the two-correspondence recurrence and this deduction are targets of this subsection. A same-level transport of Δ∨ to Δ by normalizing elements is used only at a level where the double-coset identity Γ diag(1,p) Γ=n Γ diag(p,1) Γ n′ has been proved, as at principal level, where every element of SL₂(ℤ) normalizes Γ(N) and n=[[0,1],[−1,0]], n′=n⁻¹ works, or at Γ₁(N)-type level, where n≡diag(p⁻¹,p) modulo N, n′=1 works. All neat tame levels are retained (CG20 Definition 8.19 and Lemma 8.20, p.872, whose same-correspondence symmetry holds at full level SL₂(ℤ) only).
 
 For the scalar case show coefficients at nonsquare discriminants vanish by the transported neighbor recurrence and β²≠1; handle p-divisible discriminants via a minimal positive discriminant and a p-primitive neighbor argument. Represent the scalar difference F−X₂F in weight (p+1,p+1) by hF−hQ₂F+Q₂(hF), then use the scalar theta injectivity at k=p+1. Do not claim that X₂F is modular of weight (2,2). Conclude F=X₂F; UX₂=0 and the retained scalar kernel relations, together with (αβ)²≠1, force F=0. Neighbor cycles and Lemma 8.24 supply checks on the coefficient recurrence, not a substitute for all-index contraction.
 
@@ -709,7 +709,7 @@ The theta weight is exactly p+1 in the scalar step; an arbitrary large Hasse shi
 
 For cuspidal weight (j,2), j=2 or 4≤j<p−1, residual roots satisfying Layer 0 and the chosen non-Eisenstein eigensystem, the maps from the selected source to the regular β-part given by e′β∘Aˢ are injective, and likewise with α and β exchanged. This holds at the stated finite coefficient quotients after lifting the residual injectivity through the torsion filtration. It is conditional on the corrected Fourier contraction and scalar kernel obligations recorded in Layer 4.
 
-(CG20, Theorem 8.13, pp.864–865; reduction pp.867–873; proof completed pp.874–877; CG20 line 2525.)
+(CG20, Theorem 8.13, pp.864–865; reduction pp.867–873; proof completed pp.874–877.)
 
 Reduce a nonzero kernel modulo ϖ to the constrained systems of §4.6. Apply cuspidal kernel vanishing in the two distinct weight regimes. Lift injectivity using successive ϖ-torsion layers and repeat after exchanging the roots. Use these actual composite injections, rather than bare Hasse multiplication, to obtain the selected image-algebra quotient maps.
 
@@ -739,7 +739,7 @@ Use the two independent ordinary lines in the same reconstructed representation 
 
 Over each selected finite Hecke quotient in weight (a,2), the regular α- and β-ordinary constructions yield two unramified rank-one local subrepresentations whose reductions are the two specified independent residual lines. They span a rank-two direct summand, invariant and unramified at p, and the symplectic pairing vanishes on it. Thus the two lines yield the precise ordinary local condition in CG20 Definition 4.6(6), not just two unrelated subquotients.
 
-(CG20, Theorem 6.17 and proof, pp.845–846; CG20 line 1789.)
+(CG20, Theorem 6.17 and proof, pp.845–846.)
 
 Use the two selected quotient maps to identify the global Galois representation uniquely, then regard both local lines inside this same representation. Residual independence and Nakayama imply that their sum is a direct summand; verify compatibility with coefficient quotient transitions. Use the fixed symplectic multiplier and the residual tame-character separation ensured by p−1>a to prove isotropy. Identify the quotient characters by the pairing and preserve the source ordinary ordering.
 
@@ -757,7 +757,7 @@ Two unramified characters appearing only as semisimplified constituents do not s
 
 For a CG lifting datum with a=2 or 4≤a<p−1 and every labelled Q, construct a continuous rσ,m:GQ→GSp₄(Tσ(Q)αβ_m), σ=(a,2), lifting r̄, matching the good-prime spin polynomials and satisfying the fixed-multiplier minimal deformation condition outside Q. This includes the split unramified two-plane at p, weakly minimal inertia away p, unramifiedness at q, and inverse scalar inertia on the two isotropic Q-planes. Consequently the universal minimal-outside-Q ring RQ maps to this Hecke image. The theorem depends on the corrected doubling argument.
 
-(CG20, Theorem 6.17, pp.845–846; Definition 4.6, pp.815–816; CG20 line 1789.)
+(CG20, Theorem 6.17, pp.845–846; Definition 4.6, pp.815–816.)
 
 Construct representations over the selected O/ϖᵐ image quotients by the two regular comparisons and absolute-irreducible reconstruction. Normalize the full multiplier with the compatible finite-character square root, which uses p odd. Check the p-condition via the actual two-plane theorem; check each away-p condition via the regular local representation and the finite scalar twist. Use uniqueness and compatible quotient actions to take the inverse limit, then invoke the supplied universal property of RQ.
 
@@ -787,7 +787,7 @@ Construct the labelled Klingen block projector. Prove the high-weight integral p
 
 For the labelled roots of §0.5, let Rx=(xUx,2−α′xγ′x)(xUx,2−β′xδ′x)(xUx,2−γ′xδ′x), and let prx be the compatible factorial-power projector of Rx onto its unit factors. Put prQ=∏x∈Qprx and define the level-raising map prQ∘i from hyperspecial to Klingen level. Let m be the maximal ideal generated by m∅, xUx,2−α′xβ′x, Ux,1−α′x−β′x and ⟨u⟩−1 for u∈ΔQ; without the diamond generators the quotient is only a finite k[ΔQ]-algebra. Use Rx consistently; an undefined R′x is not a separate operator.
 
-(CG20, Theorem 7.2 and definition of prx, p.847; CG20 line 1843.)
+(CG20, Theorem 7.2 and definition of prx, p.847.)
 
 Evaluate each polynomial factor on the possible Klingen Satake blocks using the supplied local calculation. Use the root and product separations to distinguish the desired unit block; apply the upstream factorial-power construction. Prove compatibility with pullback and trace and multiplicativity across different x.
 
@@ -813,7 +813,7 @@ The ideal m is the labelled block lying over the given residual system, not an a
 
 For sufficiently regular shifted weight and the labelled non-Eisenstein block, prQ∘i is an isomorphism on cuspidal H⁰ at the base and Klingen levels. Its inverse is v_Q⁻¹∘tr, where v_Q=tr∘prQ∘i is a p-adic limit of spherical Hecke operators at the primes of Q and is congruent to 1 modulo m∅ under the Taylor–Wiles labelling; d_Q⁻¹tr, with d_Q=[K:K₀(Q)] the degree of X₀(Q)→X, is not an inverse. At each x the characteristic-zero no-newforms calculation is the Klingen no-newforms result of the Klingen level-comparison contract; its integral extension uses torsion-freeness and cohomology/base-change in the vanishing range.
 
-(CG20, Theorem 7.3 and proof, pp.847–848, with its Klingen no-newforms input in the Klingen level-comparison contract; with inverse as specified in §6.2; CG20 line 1859.)
+(CG20, Theorem 7.3 and proof, pp.847–848, with its Klingen no-newforms input in the Klingen level-comparison contract; with inverse as specified in §6.2.)
 
 Use the exact supplier contract for the exact local Klingen invariant-vector and eigenvalue computation, not a general Satake theorem alone. Apply regular-weight cohomological vanishing and identify the integral lattice in the characteristic-zero decomposition. Show that v_Q=tr∘prQ∘i lies in the completed spherical Hecke algebra at Q, compute it modulo m∅ from the regular residual Satake parameters (each prime contributes d_x·(1/4)≡1, using x≡1 mod p), and deduce that v_Q⁻¹∘tr is an O-integral inverse commuting with h.
 
@@ -831,7 +831,7 @@ A characteristic-zero isomorphism alone does not give the integral comparison. I
 
 For the same levels and block, the comparison holds on H⁰ over k in all required weights, on the relevant nonordinary divisor sections, and on H¹ over k, with the inverse v_Q⁻¹∘tr of §6.2. Use the h multiplication sequences and a secondary Hasse invariant on the nonordinary locus. Multiplication by h is injective on H⁰ because each connected component of the smooth special fibre is integral and h is nonzero on it; multiplication by the secondary invariant is injective because the nonordinary locus is a Cartier divisor in a smooth threefold, without embedded components, and the invariant is nonzero on each irreducible component. Smoothness alone does not imply irreducibility. The H¹ comparison is proved by reverse induction from the high-weight vanishing range.
 
-(CG20, Lemmas 7.4–7.6 and proofs, pp.848–850; CG20 line 1881.)
+(CG20, Lemmas 7.4–7.6 and proofs, pp.848–850.)
 
 Use a cartesian Hasse multiplication square and injectivity of q-expansions to descend the H⁰ comparison. Apply the secondary Hasse multiplier on the nonordinary divisor; verify its nonzerodivisor property component by component. Write the two long exact sequences at consecutive Hasse-shifted weights. With H⁰ and divisor H⁰ comparisons established and high-weight H¹=0, descend the H¹ comparison through the exact sequence; do not assert it directly from H⁰.
 
@@ -849,7 +849,7 @@ Use the geometric secondary-Hasse input of §3.2. The reverse induction must nam
 
 For every m≥1, prQ∘i gives the labelled-block isomorphism on H⁰(X,ω(μ)(−D)O/ϖᵐ) and H⁰(X₀(Q),ω(μ)(−D)O/ϖᵐ), with inverse v_Q⁻¹∘tr (not d_Q⁻¹tr). Passing to the direct limit yields the E/O comparison of CG20 Theorem 7.2. BCGP21 Proposition 7.9.8 supplies a separate ordinary-module coinvariant comparison under its own setup; its proof uses derived cohomological comparisons. Neither that proposition nor this degree-zero theorem is exported here as an unrestricted all-degree isomorphism.
 
-(CG20, Theorem 7.2, p.847; proof pp.850–851; Appendix A.3.2, Lemma A.6, pp.887–888; BCGP21, Hypothesis 7.8.1, pp.211–212; Proposition 7.9.8, pp.222–223; CG20 line 1971.)
+(CG20, Theorem 7.2, p.847; proof pp.850–851; Appendix A.3.2, Lemma A.6, pp.887–888; BCGP21, Hypothesis 7.8.1, pp.211–212; Proposition 7.9.8, pp.222–223.)
 
 For m=1 use the established H⁰ comparison and the H¹ comparison over k. For m>1 use the exact coefficient sequence 0→k→O/ϖᵐ→O/ϖᵐ⁻¹→0 and the two long exact cohomology sequences, with the H¹ control needed to compare the connecting maps. Check compatibility with the transition maps, then pass to E/O and dualize only after recording the direction of the maps.
 
@@ -879,7 +879,7 @@ Identify the dual cuspidal module via L=ω(1,3−a) and supplied integral cohere
 
 For L=ω(1,3−a) and a quotient Δ of ΔQ, define the coherent homology module MΔ=H₀(XΔ(Q),L)m as the compact fraction-quotient O-dual of H⁰(XΔ(Q),ω(a,2)(−D)E/O)m via the supplied integral Serre duality convention. The bundle identity is ω³⊗L∨(−D)=ω(a,2)(−D). Put S=O[Δ]. Keep this full module distinct from its eαβ-summand. Use p>a−2, the bound under which (Sym^(a−2))^∨≅Sym^(a−2)⊗det^(2−a) integrally, with the stronger p−1>a imposed in the final theorem.
 
-(CG20, §7.2, p.851, standing bound p>a−2; Theorem 7.11, p.853; CG20 line 1988 and line 1998.)
+(CG20, §7.2, p.851, standing bound p>a−2; Theorem 7.11, p.853.)
 
 Import coherent homology, completed duals and integral Serre duality from AutomorphicBundlesPartII Layers 1–2. Calculate the two weights using the actual duality formula, including the cusp boundary. Transport the Hecke/diamond action with its contragredient convention and preserve the αβ labels.
 
@@ -906,7 +906,7 @@ No theorem about balance of MΔ is silently inherited by an idempotent summand.
 
 Assume H²(X₀(Q),ω(a,2)(−D)k)m∅=0. Then H₁(X₀(Q),L)m is O-torsion-free by the supplied duality and coefficient sequence. For the balance calculation this vanishing is needed at X₀(Q), not at every intermediate XΔ(Q). For the final minimal theorem retain its stated uniform H² hypothesis for i=0,1 and all required Taylor–Wiles Q. The a≥4 vanishing theorem is imported with its full good-prime and weight hypotheses; in weight (2,2) this remains an assumption.
 
-(CG20, Assumption 7.7, Remark 7.8 and Lemma 7.9, pp.851–852; Theorem 5.1, pp.822–823; Theorem 9.1(6), p.878; CG20 line 2001.)
+(CG20, Assumption 7.7, Remark 7.8 and Lemma 7.9, pp.851–852; Theorem 5.1, pp.822–823; Theorem 9.1(6), p.878.)
 
 The coefficient sequence and H² vanishing imply divisibility of H¹ of the E/O-valued dualizing cusp bundle. Duality turns divisibility into absence of ϖ-torsion in H₁. Use the supplier vanishing theorem for a≥4 in its actual range. Do not infer full H² vanishing from an interior-cohomology expectation.
 
@@ -924,9 +924,9 @@ The uniform condition used in Layer 8 and the narrower condition used in the bal
 
 For S=O[Δ] and MΔ as in Layer 7, assume the H² vanishing at X₀(Q), the supplied Hochschild–Serre identification (MΔ)Δ≅H₀(X₀(Q),L)m and the surjection H₁(X₀(Q),L)m→Tor₁^S(MΔ,O). Let r=rankO H₀(X₀(Q),L)m. The defect dS(MΔ)=dimk(MΔ/mS MΔ)−dimk Tor₁^S(MΔ,k) is nonnegative if dimE H₁(X₀(Q),L)m,E≤r. The localized boundary/Arthur theorem supplies equality of the characteristic-zero dimensions. Hence the full MΔ is balanced, with all classification assumptions retained.
 
-(CG20, Theorem 7.11 and proof, pp.853–855; Lemma 7.10, pp.852–853; CG20 line 2056.)
+(CG20, Theorem 7.11 and proof, pp.853–855; Lemma 7.10, pp.852–853.)
 
-CG20 prints Theorem 7.11 with p−2>a (CG20 line 2058); its proof uses only the section's standing bound p>a−2 (CG20 line 1988 and line 1998), which is the range stated here. For an odd residual representation a is even, so for odd p the final bound p−1>a already gives a≤p−3<p−2 and every application in Layer 8 lies inside the printed range.
+CG20 prints Theorem 7.11 with p−2>a (p.853); its proof uses only the section's standing bound p>a−2 (§7.2, p.851), which is the range stated here. For an odd residual representation a is even, so for odd p the final bound p−1>a already gives a≤p−3<p−2 and every application in Layer 8 lies inside the printed range.
 
 Use the supplied homological Hochschild–Serre low-degree exact sequence with its actual direction; bound the O-rank of the Tor term by the torsion-free H₁ rank. Reduce the S-module defect to the displayed characteristic-zero inequality using the precise Tor coefficient sequence from §§5.5–5.8. Import localized subcanonical/canonical agreement, exclusion of Arthur types (b)–(f), the general-type limit-of-discrete-series contribution and dim H¹=dim H⁰ from AutomorphicBundlesPartII Layers 6–8. 
 
@@ -945,7 +945,7 @@ Show the exact rank/defect calculation; a qualitative appeal to Hochschild–Ser
 
 Under the final lifting hypotheses prove dS(eαβMΔ)≥0. Required additional input: an integral eαβ action on the coherent complex or on H₀ and H₁, commuting with diamonds, duality and the Hochschild–Serre comparison, together with the characteristic-zero rank inequality on this very summand. Whole-module balance alone is insufficient. This is the selected-summand proof obligation in the final patching argument; the endpoint is conditional on it.
 
-(CG20, Theorem 9.1 proof, step (c), p.880; Theorem 7.11, pp.853–855; CG20 line 3076.)
+(CG20, Theorem 9.1 proof, step (c), p.880; Theorem 7.11, pp.853–855.)
 
 Use the normalized integral p-actions of AutomorphicBundlesPartII §§3.13 and 4.2 (the normalized integral p-action contract) and compare their idempotents through duality and the cover spectral sequence. Apply the rank/defect calculation to the selected exact sequence, not to the full sequence followed by an unsupported inference. Use AutomorphicBundlesPartII §8.9 with the selected rank-inequality contract for dim_E eαβH₁≤dim_E eαβH₀ on L=ω(1,3−a), with the projector transported through Serre duality. Its route groups the multiplicity-counted characteristic-zero summands by finite part; the normalized degree-one p-action is required before making that grouping equivariant. Every minimal lifting implication includes selected balance as an explicit premise.
 
@@ -975,7 +975,7 @@ Assemble the GSp4 balanced patching datum, including its fixed-multiplier diamon
 
 For qTW=dimk of the dual Selmer group, choose labelled QN of cardinality qTW with x≡1 mod pᴺ and a quotient ΔN≅(Z/pᴺ)^qTW. Let HN be the dual selected cuspidal module at the corresponding ΔN-cover; H is its base-level counterpart. The supplied presentation gives R∞=O[[x₁,…,x_(qTW−1)]]→RQN→Rmin, with qTW≥1 justified by the fixed-multiplier Selmer dimension formula. Equip HN with the compatible S_N=O[ΔN] and R∞ actions. Their augmentations identify (HN)ΔN≅H. The modules are finite balanced by §7.4, conditional on its explicit proof obligation.
 
-(CG20, Theorem 9.1 proof, items (1)–(4), pp.879–880; Proposition 3.3, pp.811–812; CG20 line 3040.)
+(CG20, Theorem 9.1 proof, items (1)–(4), pp.879–880; Proposition 3.3, pp.811–812.)
 
 Take the exact CG fixed-multiplier Taylor–Wiles rings and presentation from the global supplier; do not substitute a GLn polarized problem with different real-place dimensions. For each QN use the nonregular Galois representation and the selected dual module to construct compatible actions. After the fixed-multiplier twist, inertia is diag(χ,χ,χ⁻¹,χ⁻¹) and χ⁻²=⟨u⟩. This proves the diamond action factors through the deformation-ring action. Identify the augmentation kernel using universal inertia matrix entries; scalar identities in the Hecke image alone do not prove the universal-ring assertion. Use the degree-zero level comparison for the coinvariants and the selected balance theorem for the defect condition.
 
@@ -999,7 +999,7 @@ Verify the exact diamond-inertia exponent and that augmentation recovers Rmin. T
 
 For a CG lifting datum, the uniform hypothesis H²(Xi(Q),ω(a,2)(−D)k)m∅=0 for i=0,1 and all required labelled Q, the classification input and the corrected doubling and selected-balance proof obligations, the classifying map Rmin→Tσ(∅)αβ_m is an isomorphism. The compact fraction-quotient O-dual of H⁰(X,ω(a,2)(−D)E/O)αβ_m is a finite free module over this Hecke algebra. Its rank is positive because Katz modularity supplies a nonzero residual selected section. All conditional inputs are part of the theorem contract.
 
-(CG20, Theorem 9.1, pp.878–879; proof pp.879–880; CG20 line 2999.)
+(CG20, Theorem 9.1, pp.878–879; proof pp.879–880.)
 
 Apply the imported balanced-module patching theorem with the verified ring-action, augmentation and defect data. Obtain freeness over Rmin; use the nonzero residual module to rule out rank zero. The Hecke image acts faithfully by definition; a positive free Rmin-module has faithful Rmin-action, so the surjective classifying map has zero kernel and Rmin=T.
 
@@ -1015,9 +1015,9 @@ The endpoint retains the Fourier, selected-balance and classification premises, 
 
 ### 8.3 The a≥4 minimal theorem
 
-For 4≤a<p−1 in the same fixed-multiplier residual setting, the supplied coherent vanishing theorem discharges the uniform H² hypothesis. With the corrected doubling, selected-balance and classification inputs, deduce minimal R=T and dual cuspidal freeness at the q-enlarged minimal level of §0.4. Absolute irreducibility and the global cyclotomic multiplier remain hypotheses. Neatness (CG Assumption 4.2) follows for p≥5 when r̄ is surjective onto GSp₄(𝔽_p): the image then contains σ with r̄(σ)=λI₄ for a scalar λ≠±1. Choose q with geometric Frobenius conjugate to σ. Since ν(r̄(σ))=ε̄(σ)^(1−a)=λ²≠1, ε̄(σ)≠1, and therefore q=ε̄(σ)⁻¹≢1 modulo p, while every eigenvalue ratio of a scalar is 1 (CG20 p.813; CG20 line 532). Surjectivity also forces ε̄^(1−a) to be onto 𝔽_p^×, that is gcd(a−1,p−1)=1. Otherwise Assumption 4.2 remains a hypothesis; it does not follow from Assumption 4.1(H1), which only excludes ζ_p from ℚ(ad⁰r̄).
+For 4≤a<p−1 in the same fixed-multiplier residual setting, the supplied coherent vanishing theorem discharges the uniform H² hypothesis. With the corrected doubling, selected-balance and classification inputs, deduce minimal R=T and dual cuspidal freeness at the q-enlarged minimal level of §0.4. Absolute irreducibility and the global cyclotomic multiplier remain hypotheses. Neatness (CG Assumption 4.2) follows for p≥5 when r̄ is surjective onto GSp₄(𝔽_p): the image then contains σ with r̄(σ)=λI₄ for a scalar λ≠±1. Choose q with geometric Frobenius conjugate to σ. Since ν(r̄(σ))=ε̄(σ)^(1−a)=λ²≠1, ε̄(σ)≠1, and therefore q=ε̄(σ)⁻¹≢1 modulo p, while every eigenvalue ratio of a scalar is 1 (CG20 p.813). Surjectivity also forces ε̄^(1−a) to be onto 𝔽_p^×, that is gcd(a−1,p−1)=1. Otherwise Assumption 4.2 remains a hypothesis; it does not follow from Assumption 4.1(H1), which only excludes ζ_p from ℚ(ad⁰r̄).
 
-(CG20, Theorem 1.2, p.803; Theorem 9.1, pp.878–880; Assumption 4.2, p.813; CG20 line 76.)
+(CG20, Theorem 1.2, p.803; Theorem 9.1, pp.878–880; Assumption 4.2, p.813.)
 
 Check that the vanishing range covers both levels and every Q used by the patching construction. Give the scalar neatness witness when r̄ is surjective onto GSp₄(𝔽_p), and retain Assumption 4.2 otherwise. Identify the level of §0.4 and its cuspidal Hecke image with the level and Hecke algebra of CG20 Theorem 1.2.
 
@@ -1026,7 +1026,7 @@ Check that the vanishing range covers both levels and every Q used by the patchi
 - At p=7,a=4, 4≤a<p−1 holds and the imported H² vanishing range applies.
 - At p=5,a=4, a<p−1 is false even though the separate vanishing range includes a=4; the lifting range remains stricter.
 - At a=2, 4≤a is false, leaving the uniform H² condition in §8.2.
-- At p=11 and a=4 the exponent 1−a=−3 is prime to p−1=10. Conditional on surjectivity, λ=2 gives λ²=4≠1; a geometric Frobenius at q with that scalar image has ε̄(Frob_q)=q⁻¹ and q³=4, hence q≡5 modulo 11 (5³=125≡4, and ε̄(Frob_q)=9 with 9⁻³=4), while every eigenvalue ratio is 1≠5. At p=7 and a=4 the multiplier ε̄⁻³ has image {±1}, so no r̄ is surjective onto GSp₄(𝔽₇) and the scalar 3I₄, of multiplier 2, is not in the image; at p=3 every scalar of 𝔽₃^× is ±1 with λ²=1, so no scalar witness exists. For the induced representation r̄=Ind_K^ℚ ϱ̄ of CG20 Example 4.11(1) the restriction to `G_{ℚ(ζ_{p^m})}` has image SL₂(𝔽_p)²⋊ℤ/2 (CG20 line 756), a proper subgroup of Sp₄(𝔽_p), so r̄ is not surjective and Assumption 4.2 stays a hypothesis.
+- At p=11 and a=4 the exponent 1−a=−3 is prime to p−1=10. Conditional on surjectivity, λ=2 gives λ²=4≠1; a geometric Frobenius at q with that scalar image has ε̄(Frob_q)=q⁻¹ and q³=4, hence q≡5 modulo 11 (5³=125≡4, and ε̄(Frob_q)=9 with 9⁻³=4), while every eigenvalue ratio is 1≠5. At p=7 and a=4 the multiplier ε̄⁻³ has image {±1}, so no r̄ is surjective onto GSp₄(𝔽₇) and the scalar 3I₄, of multiplier 2, is not in the image; at p=3 every scalar of 𝔽₃^× is ±1 with λ²=1, so no scalar witness exists. For the induced representation r̄=Ind_K^ℚ ϱ̄ of CG20 Example 4.11(1) the restriction to `G_{ℚ(ζ_{p^m})}` has image SL₂(𝔽_p)²⋊ℤ/2 (proof of Example 4.11, p.819), a proper subgroup of Sp₄(𝔽_p), so r̄ is not surjective and Assumption 4.2 stays a hypothesis.
 
 No unspecified level N(r̄) replaces the actual q-enlarged minimal level.
 
@@ -1036,7 +1036,7 @@ No unspecified level N(r̄) replaces the actual q-enlarged minimal level.
 
 Check the level recipe on the source genus-two Jacobian example: Iwahori at 5 and paramodular at 3 and 19. Its conjectural nonliftable mod-2 weight-(2,2) class is an illustration of conjectural modularity, outside the odd-p minimal theorem. Import the six-point symplectic model and the S₆≅Sp₄(𝔽₂) identification from AbelianSchemesAndArithmeticModuli A3.12, and use its transposition and three-cycle actions to interpret the mod-2 illustration. For Res_K/Q(E), with K imaginary quadratic and E non-CM, the big-image illustration requires E and its conjugate to be nonisogenous over K̄. Weight-(2,2) interior-H² vanishing and the Hecke-ring torsion-freeness expectation remain unproved and unused.
 
-(CG20, Remark 4.12, pp.819–820; §5.4, pp.831–832; §1.2, p.804; Remark 6.14, p.842; Remark 8.18, p.871; CG20 line 816.)
+(CG20, Remark 4.12, pp.819–820; §5.4, pp.831–832; §1.2, p.804; Remark 6.14, p.842; Remark 8.18, p.871.)
 
 Separate the arithmetic level calculation from the conjectural existence of a mod-2 modular eigensystem. Use the imported six-point model for the finite-group illustration. Use the Weil-restriction open-image contract of ArithmeticGaloisRepresentations §6.4, with geometric nonisogeny. Use the two regular root lines and the zero-root factor to explain the scalar-weight tripling phenomenon without asserting classicality of every p-adic lift.
 
@@ -1062,7 +1062,7 @@ A mod-2 illustration cannot be used to test a p≥5 lifting theorem.
 
 Let r:GQ→GSp₄(Q̄p) have a stable lattice with a CG residual lifting datum, ordinary crystalline local representation at p with Hodge–Tate multiset [0,0,a−1,a−1], and the corresponding minimal away-p ramification. For 4≤a<p−1 and the corrected theorem inputs, r is the Galois representation of a cuspidal Siegel eigenform of weight (a,2) at the stated minimal level. State the Hodge–Tate convention explicitly: ε has weight −1, so the representation with multiplier ε^(1−a) has weights 0,0,a−1,a−1. The good-prime Euler polynomials agree. Equality of every bad Euler factor requires the separate full local–global compatibility theorem.
 
-(CG20, Theorem 1.1, p.802; Theorem 9.1, pp.878–880, with the crystalline and level qualifications; CG20 line 38.)
+(CG20, Theorem 1.1, p.802; Theorem 9.1, pp.878–880, with the crystalline and level qualifications.)
 
 Use the classifying O-valued point of Rmin and transport it through R=T. Pass from its characteristic-zero eigensystem to a cuspidal characteristic-zero section using coherent base change in the proved range; identify the attached representation by good-prime uniqueness. Use the assumed crystalline condition where Frobenius unit roots and the classical ordinary comparison require it. State the Euler-factor consequence only at the primes covered by the proved local comparison.
 
@@ -1092,7 +1092,7 @@ Specialize Pilloni’s admissibility data, keeping its image conditions distinct
 
 An ordinary admissibility datum in the P12 branch consists of p≥5, N prime to p, K⊃K(N), either K neat or p≥7, and an ordinary cuspidal eigenform f of weight κ₀ with its residual Galois system. Require absolute irreducibility (a strengthening of the source’s irreducibility wording), SYMP (the invariant nondegenerate bilinear similitude form is unique up to scalar and alternating), and the exact P12 §5.7 image conditions. These are ζp∉L₀ for the adjoint fixed field; for every m a four-distinct-root σ∈GQ(ζpᵐ) having eigenvalue 1 on every irreducible adjoint constituent; dim H⁰(GQ,gsp₄)=1 and H⁰(GQ,gsp₄(1))=0. Impose the well-ramified χℓ, ε₂, ε, TR local conditions and their chosen tame levels, and strong ordinarity for the ordered four local characters. Fix the flag orientation explicitly before identifying the automorphic and deformation versions.
 
-(P12, Definitions 3.2–3.3, p.14; Definitions 5.1–5.3, pp.19–20; §5.7, pp.23–24; §7.1, pp.35–36 (author pagination); P12 line 1768.)
+(P12, Definitions 3.2–3.3, p.14; Definitions 5.1–5.3, pp.19–20; §5.7, pp.23–24; §7.1, pp.35–36 (author pagination).)
 
 Specialize the supplier residual pairing, ordinary flags and local deformation conditions; do not identify these image conditions with CG20 H1–H3. At χℓ primes use two isotropic inertia-character planes, χℓ nontrivial and ℓ−1 prime to p, with strict Klingen level; ε₂ uses Klingen and ε uses Iwahori; TR requires irreducible inertia and p∤ℓ⁴−1. The automorphic definition excludes λ̄r/λ̄r′ equal to 1 or ε̄ for r>r′; the deformation paragraph prints the reverse index direction. Record and resolve that orientation discrepancy in the supplier comparison rather than treating the two predicates as identical.
 
@@ -1118,7 +1118,7 @@ This branch has no dyadic case and does not use the CG weight-(a,2) balanced mod
 
 For a P12 admissibility datum with the flag-orientation comparison established, let R̃ be the supplied universal variable-weight ordinary minimal deformation ring and T̃ the localized ordinary cuspidal Hida Hecke image over its two-weight Iwasawa algebra Λ. The natural map R̃→T̃ is an isomorphism; T̃ is finite flat over Λ and the dual ordinary module M̃ is finite free over T̃. For every integral weight κ lifting the residual weight, T̃⊗Λ,κO→Tκ is an isomorphism. These are p-adic ordinary family conclusions, not a claim of classicality in every specialization.
 
-(P12, Theorems 7.1–7.2 and §7.3, pp.36–37 (author pagination); P12 line 1792.)
+(P12, Theorems 7.1–7.2 and §7.3, pp.36–37 (author pagination).)
 
 Use the supplied horizontal Hida control theorem to build fixed-weight finite free O[ΔQ] modules and identify their augmentation with the base module. Verify the equality of diamond and universal-inertia actions, then apply the defect-zero Taylor–Wiles criterion supplied by the commutative-algebra roadmap. At each integral κ obtain fixed-weight Rκ=Tκ and freeness. Use finiteness, constant rank and density of integral weights over Λ to prove the family isomorphism, flatness and module freeness, without using the singular coherent balance theorem.
 
@@ -1136,7 +1136,7 @@ The flag/Ext comparison of the flag-orientation contract is a hypothesis of this
 
 Let ρ:GQ→GSp₄(O) have the same residual representation as the P12 seed, inertia isomorphic to the seed at every v∤p, and an ordinary local filtration of weight iκ′=(0,2−k₂′,1−k₁′,3−k₁′−k₂′), for integral κ′=(k₁′,k₂′). Under §9.2, ρ is attached to a cuspidal ordinary p-adic eigenform f′ of weight κ′ and level K. Overconvergence, when supplied by ordinary analytic continuation, is recorded separately from classicality.
 
-(P12, Theorem 7.1, p.36; P20 introduction, author pp.5–6; P12 line 1795.)
+(P12, Theorem 7.1, p.36; P20 introduction, author pp.5–6.)
 
 The local and residual conditions define an O-valued point of R̃ over κ′. Transport the point through R̃=T̃ and use Hida control to obtain the p-adic cuspidal eigenform. Identify the full Galois representation by absolute irreducibility and the good-prime polynomial identities. Use an actual analytic-continuation theorem if overconvergence is claimed.
 
@@ -1154,7 +1154,7 @@ For κ′=(2,2), the conclusion remains p-adic; the BCGP classicality branch nee
 
 For a parallel-weight P12 seed and the corresponding GL₂-parabolic ordinary space, let Λ′ be its one-weight Iwasawa algebra and R̃′ the universal well-ramified ordinary deformation ring with its unique ordered flag satisfying λA,0|Ip=1 and λA,2/λA,1=ε. Then R̃′≅T̃′ is finite flat over Λ′ and M̃′ is finite free. A lift with seed inertia and parallel weight (0,2−k′,1−k′,3−2k′) is attached to a GL₂-parabolic ordinary cuspidal p-adic form of weight (k′,k′). Here GL₂ denotes the parabolic in the genus-two construction, not a change to a rank-two Galois representation.
 
-(P12, §7.4 and Theorem 7.3, pp.37–38 (author pagination); P12 line 1887.)
+(P12, §7.4 and Theorem 7.3, pp.37–38 (author pagination).)
 
 Use the supplied parabolic horizontal-control theorem instead of the Borel Hida theorem. Impose the two explicit inertia-character relations in the same universal ordinary deformation framework. Repeat the fixed-weight and weight-density steps over Λ′, preserving the rank-four symplectic representation and the chosen tame level.
 
@@ -1184,7 +1184,7 @@ Fix the distinct BCGP25 weight-two and integral-enormity data, including its dya
 
 A BCGP characteristic-zero datum consists of p≥2 and ρ:GQ→GSp₄(O), unramified outside finitely many primes, with multiplier ε⁻¹, absolutely irreducible residual representation, pure, ordinary semistable of weight two and p-distinguished at p, with a chosen p-stabilization (αp,βp). Require ρ(GQ(ζp∞)) integrally enormous in Definition 7.1.1, meaning absolute irreducibility on E⁴ and, for every simple E[H]-submodule W⊂E⊗ad⁰ with H=ρ(GQ(ζp∞)), existence of h∈H whose reduction has four distinct roots and whose action on W has eigenvalue 1. For p=2 require ρ̄(GQ(i))=ρ̄(GQ); for odd p require a regular-semisimple element in ρ̄(GQ) outside Sp₄(Fp). Choose the neat prime r>5 with ρ itself unramified at r, residual regular-semisimple Frobenius, r≢1 mod p if p is odd and r≢1 mod 4 if p=2. Order its symplectic Frobenius roots as αr,1,αr,2,rαr,2⁻¹,rαr,1⁻¹.
 
-(BCGP25, Definition 7.1.1, Lemma 7.1.2 and Hypothesis 7.1.3, pp.153–154; Definition 7.4.1, p.167; BCGP25 line 6927 and line 6933.)
+(BCGP25, Definition 7.1.1, Lemma 7.1.2 and Hypothesis 7.1.3, pp.153–154; Definition 7.4.1, p.167.)
 
 Specialize the global and local deformation objects with the exact weight-two ordinary semistable condition and chosen unramified plane. Use the integral enormous-image condition of this source, which is not ACC+ enormous image; the latter has different mod-p adjoint cohomology conditions and cannot be substituted at p=2. Choose the neat r under the appropriate odd/dyadic congruence and verify unramifiedness of ρ, not merely of ρ̄.
 
@@ -1208,7 +1208,7 @@ The definition is independent of CG20’s small-weight and odd-p conditions.
 
 Let S={r}∪Ram(ρ) and retain its p-part, and choose tame compacts Kℓ (hyperspecial outside S, Iw₁(r) at r). At QN use Iwahori and pro-p-Iwahori levels, with ΔQN=∏ℓ∈QN((Fℓ×)(p))² modulo the fixed center convention. For each of the four genus-two Weyl chambers w separately, construct the higher-Hida dual module M_w and auxiliary M_N,w over ΛGSp₄,Q using (7.4.6), the partial central condition before the full character |·|², and localization at the common anemic ideal, the r-refinement and the p-ideal (Up,0−1,Up,1−αp,Up,2−αpβp). The two torus characters of the ordinary deformation define its Λ action.
 
-(BCGP25, Definitions 7.4.2–7.4.3 and equations (7.4.4)–(7.4.6), pp.167–169; BCGP25 line 7692.)
+(BCGP25, Definitions 7.4.2–7.4.3 and equations (7.4.4)–(7.4.6), pp.167–169.)
 
 Use the supplied four higher-Hida complexes and duality; impose exactly the stated central and smooth torus conditions. Localize successively at the good polynomial and central system, at the r-refinement, and at the normalized p-eigenvalues. At each QN identify the rank-two diamond torus per prime; do not reuse the rank-one Klingen diamonds of CG20. Keep all four w modules individually named through base change and patching.
 
@@ -1235,7 +1235,7 @@ The fixed-center partial character condition is part of the construction; taking
 
 For each w, M_w is finite free over Λ and M_N,w is finite free over Λ[ΔQN]. This uses the projectivity of the higher-Hida module after the partial central condition, and the specified subsequent base changes. It holds for p=2 as well as odd p; no averaging by the genus-two Weyl-group order 8 is used.
 
-(BCGP25, Lemma 7.3.8, p.167; Lemma 7.4.7, p.169; BCGP25 line 7768.)
+(BCGP25, Lemma 7.3.8, p.167; Lemma 7.4.7, p.169.)
 
 Import the finite projective complex/module theorem with the same torus and central conditions. Carry out the Λ[ΔQN] specialization through the supplied projectivity-compatible maps. Use the relevant complete-local semilocal decomposition to pass from projective to free on each localized coefficient factor.
 
@@ -1253,7 +1253,7 @@ Finite freeness does not imply positive rank. No division by the Weyl order is v
 
 Define TSQ as the image of the abstract Hecke generators in EndΛ(M_N,w), using the localizations and full central character just specified; at Q=∅ denote it TS. It is the faithful action image, permitted to be the zero algebra before nonvanishing is proved. Retain the full central operator in the good-prime polynomial system. Compatibility with chamber duality is a comparison theorem, not a definition equating all four modules.
 
-(BCGP25, Definition 7.4.9, p.170; BCGP25 line 7788.)
+(BCGP25, Definition 7.4.9, p.170.)
 
 Take the actual endomorphism image rather than assert injectivity of the abstract Hecke algebra. Keep its Λ[ΔQN] structure and full central system, with zero-ring behavior allowed. Compare compatible changes of coefficients and level through the intertwining maps.
 
@@ -1277,7 +1277,7 @@ Nonvanishing of this image is a conclusion of §11.4.
 
 For every N,w construct the Λ[ΔQN]-algebra map RSQN→TSQN. When the localized module is nonzero, this map classifies the interpolated symplectic Galois representation with full multiplier ε⁻¹ and the source’s local ordinary and tame conditions. When its action image is the zero ring, the assertion is the unique algebra map to that ring; the zero ring is not treated as a coefficient object with residue field k. The maps commute with augmentation to RS→TS and with the actions on M_N,w and M_w. The descent step uses IntegralHeckeAndGaloisDeterminants §1.5 with the all-characteristic symplectic-descent contract, retaining the same form and full multiplier also at p=2.
 
-(BCGP25, Lemma 7.4.8 and Proposition 7.4.10 with proof, p.170; BCGP25 line 7799.)
+(BCGP25, Lemma 7.4.8 and Proposition 7.4.10 with proof, p.170.)
 
 If the localized module is zero, use the unique algebra map to its zero image. Otherwise argue as in BCGP21 Theorem 7.9.4: the Hecke image embeds in a product of fields given by dense regular classical points, the product of their GSp₄-valued representations has traces and multiplier in the Hecke image (the central operators lie there), and IntegralHeckeAndGaloisDeterminants §1.5 with the all-characteristic symplectic-descent contract descends it to the Hecke image for every p. Verify ordinary local characters and every tame local deformation condition, then apply the universal property. Check the two diamond actions agree and pass to the full-center specialization.
 
@@ -1295,7 +1295,7 @@ Dense field-valued points do not automatically provide an integral GSp₄-valued
 
 On the regular residual Satake block, use the projective finite-group module comparison of Lemmas 7.4.11–7.4.12 to identify spherical and selected Iwahori invariants without dividing by 8. After partial-central specialization and then the full central character, (M_N,w)ΔQN≅M_w equivariantly for RSQN→RS. This is the exact augmentation comparison required in Hypothesis 7.2.1(4).
 
-(BCGP25, Lemmas 7.4.11–7.4.12, pp.171–172; Lemma 7.4.15, p.173; BCGP25 line 7869.)
+(BCGP25, Lemmas 7.4.11–7.4.12, pp.171–172; Lemma 7.4.15, p.173.)
 
 Apply the norm/invariants/coinvariants comparison only to the supplied projective finite-group module. Calculate the regular Satake block at each auxiliary prime and verify that the selected character factor is the spherical one. Impose the central conditions in the order used by the projectivity theorem, then identify the augmented Hecke and Galois actions.
 
@@ -1313,7 +1313,7 @@ A blanket assertion that invariants commute with quotient or base change is not 
 
 Let q⊂RS be the characteristic-zero prime defined by ρ. For each w, (M_w)q is a finite free (RS)q-module, with rank possibly zero. Apply the abstract characteristic-zero patching theorem to the finite Λ[ΔN]-free modules with compatible augmentation. Its proof must use a cofinal system of open ideals suitable for both the weight variables and diamond variables, a constructed compatible action of the patched deformation ring, the cotangent bound, and a justified lift through the completed regular local ring. These extra proof obligations are recorded explicitly; the printed assertion that powers of the augmentation ideal alone form the needed cofinal system is insufficient.
 
-(BCGP25, Hypothesis 7.2.1, Lemma 7.2.2 and Proposition 7.2.3, pp.161–163; Proposition 7.4.16, p.174; BCGP25 line 7435.)
+(BCGP25, Hypothesis 7.2.1, Lemma 7.2.2 and Proposition 7.2.3, pp.161–163; Proposition 7.4.16, p.174.)
 
 Use the exact supplier contract for the corrected abstract patching construction from the commutative-algebra owner, with open ideals containing weight/maximal-ideal powers and large enough diamond kernels. Construct the ring action before using the patched module; compare the quotient topology with the module topology. At q invert p, use the bounded relative cotangent module to get the completed-ring surjection. Justify the S∞-algebra lift and the dimension/depth calculation with the same coefficient ring. Apply Auslander–Buchsbaum and specialize the augmentation to obtain finite local freeness. Do not infer automorphy, positive support, global freeness or rank one at this stage.
 
@@ -1345,7 +1345,7 @@ Define the two-wall R-regular weight condition and compute multiplicity one only
 
 For an integer parameter R≥1 and ordered integral Hodge–Tate weights h₁,h₂ of the two ordinary torus characters, define R-regular numerical weight by h₂−h₁≥R and 1−2h₂≥R. For a weight-space point also require that the two inertia characters are algebraic with these weights. The light numerical predicate is separate from the existence of those algebraic characters.
 
-(BCGP25, Definition 7.5.7, p.176; BCGP25 line 8091.)
+(BCGP25, Definition 7.5.7, p.176.)
 
 Use a positive natural bound R and the existing integer carrier for the two inequalities; transport the resulting condition to the supplied weight-space characters. Derive monotonicity in R and preserve the order of the two characters.
 
@@ -1370,7 +1370,7 @@ Do not replace the second inequality by a difference of the weights, or apply th
 
 For Layer 10 data require one of two seed alternatives. A: p=2, a solvable CM extension F/Q and ordinary RACSDC π on GL₄/F with r̄π,2≅ρ̄|GF, nearly adequate residual image over F, a residual regular-semisimple element there, a strongly residually odd polarized pair (ρ̄|GF,1) at an infinite place of F⁺, and ρ̄(GQ(i))=ρ̄(GQ). B: p>2, an ordinary cuspidal GSp₄/Q seed π with central |·|² and ρ̄π,p≅ρ̄, GSp₄-reasonable and tidy residual representation, a regular-semisimple element outside Sp₄(Fp), and compatible p-stabilizations such that the seed local representation lies on a unique ordinary component and ρ lies on that same component. The initial matching is residual, not equality of the target p-adic representation with an automorphic one.
 
-(BCGP25, Proposition 7.5.10, hypotheses (A1)–(A5) and (B1)–(B5), p.177; BCGP25 line 8129.)
+(BCGP25, Proposition 7.5.10, hypotheses (A1)–(A5) and (B1)–(B5), p.177.)
 
 Use the residual image and polarized-oddness notions from their supplier APIs with their actual coefficient fields. Record all five conditions in each alternative and the exact residual restriction field. In alternative B include the unique-component property for the seed local representation in addition to shared component membership.
 
@@ -1394,9 +1394,9 @@ Do not strengthen residual matching to p-adic matching in a way that would assum
 
 Choose Kℓ=Par(ℓ^a(ρ|GQℓ)) at ℓ∉{p,r}. Let q′ be a closed arithmetic point of RS[1/p], with finite residue field E′=κ(q′) over E, on a common irreducible component with q. For sufficiently large R and every chamber w, if q′ has R-regular classical weight and (M_w)q′≠0, then dim_E′(M_w ⊗_RS E′)=1. The nonzero hypothesis is essential; this theorem does not construct a classical point in the support.
 
-(BCGP25, Proposition 7.5.1 and Lemma 7.5.2, pp.174–175; equation (7.5.5) and Lemma 7.5.8, pp.176–177; BCGP25 line 8103.)
+(BCGP25, Proposition 7.5.1 and Lemma 7.5.2, pp.174–175; equation (7.5.5) and Lemma 7.5.8, pp.176–177.)
 
-Apply the source after a finite coefficient extension L/E containing E′ and the point’s refinements, with integers O_L, so the point is represented by RS→O_L. Carry the chosen component, conductor, stabilization and nonzero-support hypotheses through coefficient change. Arithmetic control and field base change identify the resulting fiber with (M_w ⊗_RS E′) ⊗_E′ L; its L-dimension equals the original E′-dimension. The source’s E-dimension formula is its O-valued-point case (BCGP25 line 8085 and line 8096). Use regular arithmetic control to identify this fiber with the sum of cuspidal automorphic representations having the same Galois point and the specified refinements. Use localized boundary/interior comparison and global multiplicity one for general-type packets; these are supplier inputs, not new classification theorems here. At ℓ≠p,r use the unique generic paramodular newvector at the conductor and constancy of the relevant pure local conductor on the component. At p use the one-dimensional simultaneous ordinary refinement eigenspace of the regular principal series; at r use the one-dimensional selected Iwahori block and residual regular semisimplicity.
+Apply the source after a finite coefficient extension L/E containing E′ and the point’s refinements, with integers O_L, so the point is represented by RS→O_L. Carry the chosen component, conductor, stabilization and nonzero-support hypotheses through coefficient change. Arithmetic control and field base change identify the resulting fiber with (M_w ⊗_RS E′) ⊗_E′ L; its L-dimension equals the original E′-dimension. The source’s E-dimension formula is its O-valued-point case (BCGP25 equation (7.5.6) and Lemma 7.5.8, p.176). Use regular arithmetic control to identify this fiber with the sum of cuspidal automorphic representations having the same Galois point and the specified refinements. Use localized boundary/interior comparison and global multiplicity one for general-type packets; these are supplier inputs, not new classification theorems here. At ℓ≠p,r use the unique generic paramodular newvector at the conductor and constancy of the relevant pure local conductor on the component. At p use the one-dimensional simultaneous ordinary refinement eigenspace of the regular principal series; at r use the one-dimensional selected Iwahori block and residual regular semisimplicity.
 
 **Checks.**
 
@@ -1413,7 +1413,7 @@ A point on another local deformation component is not covered by the conductor/r
 
 With Layer 10 data and one seed alternative, prove (M_w)q≠0 for all four w by exhibiting a deformation component through q contained in Hecke support. The dyadic route uses ordinary unitary deformation finiteness and regular automorphy lifting after solvable CM base change, followed by solvable descent. The odd-prime route uses the component selected by B5 and regular GSp₄ ordinary automorphy lifting. Only the component through q is required; no global identification of all reduced deformation components with the Hecke algebra is asserted.
 
-(BCGP25, Proposition 7.5.10 proof, pp.177–179; Lemma 7.5.4, p.176; Proposition 7.5.3, p.175; Theorems 5.7.14 (p.134) and 6.3.4 (p.148) as imported inputs; BCGP25 line 8169.)
+(BCGP25, Proposition 7.5.10 proof, pp.177–179; Lemma 7.5.4, p.176; Proposition 7.5.3, p.175; Theorems 5.7.14 (p.134) and 6.3.4 (p.148) as imported inputs.)
 
 Apply OrdinaryAutomorphicFormsAndModularityLiftingPartII §§4.7–4.8 at p=2 (the dyadic ordinary-support contract), or §§6.3–6.4 at p>2 (the symplectic component-support contract), under the full hypotheses in the exact supplier contracts. In the dyadic alternative, make the source’s solvable CM preparation so places above 2 and below ramification split, F/F⁺ is unramified at finite places and 4[F⁺:ℚ] is divisible by 4; retain near adequacy, regular semisimplicity and strong residual oddness. In the odd-prime alternative retain the unique seed component and the tame q_v≡1 modulo 9 condition when p=3. Use finiteness and the dimension lower bound to make a component through q dominate the relevant weight component, then prove density of regular arithmetic points there. Apply the appropriate regular automorphy theorem at those points and the source’s solvable descent Proposition 7.5.3 to put them in Hecke support. Pass from dense supported points to support of the selected component; since M_w is finite and locally free at q, infer its positive local rank.
 
@@ -1435,7 +1435,7 @@ This is the nonvanishing proof; local freeness alone gives no support. The regul
 
 Under the running Layer 10 data, the complete seed alternative and the corrected patching/supplier proof obligations, (M_w)q is finite free of rank one over (RS)q for every one of the four w. The deduction combines local freeness, positive support through q and a sufficiently regular nonzero classical point on a relevant component; it does not equate total rank across the four chambers with one.
 
-(BCGP25, Proposition 7.5.10 conclusion and final proof paragraph, pp.177–179; BCGP25 line 8232.)
+(BCGP25, Proposition 7.5.10 conclusion and final proof paragraph, pp.177–179.)
 
 Use finite local freeness at q to obtain a neighborhood on which each module has constant rank. Choose a closed R-regular arithmetic point q′ on the supported component in that neighborhood, from the dense set supplied by §11.4, and put E′=κ(q′). Apply regular multiplicity one at this nonzero point and identify dim_E′(M_w ⊗_RS E′) with the constant rank. Repeat for each w, retaining all four one-dimensional fibers over E′.
 
@@ -1453,7 +1453,7 @@ The argument needs the regular point in the free neighborhood and in support, no
 
 Assume Layer 10 data, the full dyadic or odd seed alternative, the explicit corrected patching and interpolation proof obligations, and either Zariski image containing Sp₄ or image containing SL₂×SL₂ with ρ irreducible and becoming reducible over an index-two subgroup. Then ρ is the representation of a classical cuspidal Siegel modular form of weight (2,2). Use the local semistable weight-two hypothesis to supply de Rhamness and the four rank-one multiplicities to verify the higher-Coleman classicality criterion. The theorem is not obtained by removing the H² hypothesis from CG20’s integral R=T theorem.
 
-(BCGP25, Theorem 7.5.11, p.179; Theorem 4.12.4 and Remarks 4.12.5–4.12.6, pp.113–114; BCGP25 line 8241.)
+(BCGP25, Theorem 7.5.11, p.179; Theorem 4.12.4 and Remarks 4.12.5–4.12.6, pp.113–114.)
 
 At the E-rational point q use the arithmetic specialization/control theorem to obtain the ordinary overconvergent eigensystem with the same full good-prime data. Use isotypy to identify its completed eigenspace with ρ⊗W, not just an unspecified four-dimensional representation. The four rank-one graded pieces give equal multiplicities n=1 and total dimension 4. Semistability gives de Rhamness and semisimplicity of the required Sen operator. Apply the imported classicality theorem; retain the classification input on packets used to pass from higher-degree classicality to the degree-zero cusp form. Compare the geometric and dual-spin conventions before concluding that the form realizes the original ρ.
 
@@ -1623,7 +1623,7 @@ What SmoothRepresentationsOfLocalGroups must provide (the paramodular newvector 
 - The application’s central character |·|² is trivial on ℤ_ℓ^×, so it satisfies the hypothesis.
 - An unramified central character ω has an unramified square root χ over an algebraically closed field; ν takes K(ℓⁿ) into ℤ_ℓ^×, where χ is trivial, so twisting by χ⁻¹∘ν preserves every paramodular fixed space and gives central character ωχ⁻²=1, since ν(zI₄)=z². At the uniformizer, ω(ℓ)=2 and χ(ℓ)=√2 give 2·(√2)⁻²=1, whereas twisting by χ∘ν would give ω(ℓ)χ(ℓ)²=4, not 1. This reduces the contract to trivial central character.
 
-What SmoothRepresentationsOfLocalGroups must provide (the refinement-line contract): Prove one-dimensionality of the selected ordinary p-refinement and neat-prime Iwahori refinement lines under the regularity and distinct-root hypotheses in the proof of BCGP25 Lemma 7.5.8, pp.176–177, especially p.177 (BCGP25 line 8119), invoking BCGP21 Propositions 2.4.24 and 2.4.26, pp.26–27.
+What SmoothRepresentationsOfLocalGroups must provide (the refinement-line contract): Prove one-dimensionality of the selected ordinary p-refinement and neat-prime Iwahori refinement lines under the regularity and distinct-root hypotheses in the proof of BCGP25 Lemma 7.5.8, pp.176–177, especially p.177, invoking BCGP21 Propositions 2.4.24 and 2.4.26, pp.26–27.
 
 What SmoothRepresentationsOfLocalGroups must provide (the pure-monodromy uniqueness contract): Prove the local uniqueness of monodromy with the given semisimplification under purity and the adjoint holomorphy condition, in the geometric-Frobenius convention of BCGP25 Remark 1.8.20.
 
@@ -1631,11 +1631,11 @@ What SmoothRepresentationsOfLocalGroups must provide (the projective Satake cont
 
 ### From TauCetiRoadmap.OrdinaryAutomorphicFormsAndModularityLiftingPartII
 
-Sections 2.1–2.2 supply the universal ordinary Hecke algebra of a definite unitary group and its Hida theory and arithmetic control at p=2; §§3.1–3.2 supply the ordinary global problem with its ring `R^{T,ord}` and the dimension bound; §4.7 supplies finiteness of `R^{T,ord}` over Λ and §4.8 the dyadic reduced R=T (BCGP25 Theorem 5.7.14, pp.134–135; BCGP25 line 6088). Section 1.3 supplies near adequacy, a weakly adequate image with H¹(H,k)=0 and H¹(H,ad)=0 (BCGP25 Definition 5.3.3, p.120; BCGP25 line 5426). For n≥2 retain a CM field F with F/F⁺ unramified at finite places, splitting of places above 2 and below seed ramification, n[F⁺:ℚ] divisible by 4, an ordinary RACSDC residual seed, nearly adequate residual image containing a regular-semisimple element, and strong residual oddness when n is even. The finite set T consists of split places and contains those above 2 and below seed ramification. Finiteness over Λ=O[[T(2)]] requires no extra tame depth; the nilpotent-kernel Hecke comparison retains sufficiently deep level at T outside 2. The coefficient convention is f(gu)=u⁻¹f(g); use upper-Iwahori levels above 2 and the algebraic weight twist in arithmetic control.
+Sections 2.1–2.2 supply the universal ordinary Hecke algebra of a definite unitary group and its Hida theory and arithmetic control at p=2; §§3.1–3.2 supply the ordinary global problem with its ring `R^{T,ord}` and the dimension bound; §4.7 supplies finiteness of `R^{T,ord}` over Λ and §4.8 the dyadic reduced R=T (BCGP25 Theorem 5.7.14, pp.134–135). Section 1.3 supplies near adequacy, a weakly adequate image with H¹(H,k)=0 and H¹(H,ad)=0 (BCGP25 Definition 5.3.3, p.120). For n≥2 retain a CM field F with F/F⁺ unramified at finite places, splitting of places above 2 and below seed ramification, n[F⁺:ℚ] divisible by 4, an ordinary RACSDC residual seed, nearly adequate residual image containing a regular-semisimple element, and strong residual oddness when n is even. The finite set T consists of split places and contains those above 2 and below seed ramification. Finiteness over Λ=O[[T(2)]] requires no extra tame depth; the nilpotent-kernel Hecke comparison retains sufficiently deep level at T outside 2. The coefficient convention is f(gu)=u⁻¹f(g); use upper-Iwahori levels above 2 and the algebraic weight twist in arithmetic control.
 
 What OrdinaryAutomorphicFormsAndModularityLiftingPartII must provide (the dyadic ordinary-support contract): Supply §§1.3, 2.1–2.2, 3.1–3.2 and 4.7–4.8 at p=2, including near adequacy, the arbitrary-rank definite-unitary ordinary Hecke algebra with Hida theory and arithmetic control, the ordinary global problem with its dimension bound, and the finiteness and sufficiently-deep-level reduced R=T of BCGP25 Theorem 5.7.14 under all six hypotheses.
 
-Sections 5.4–5.6 supply ordinary GSp₄ seed data, the selected ordinary problems S₁ and `S_{1,π}` and the Galois representation over the GSp₄ Hida–Hecke algebra; §6.3 supplies the symplectic ordinary reduced R=T and §6.4 finiteness of `R_{S_{1,π}}` over the weight algebra (BCGP25 Hypothesis 6.3.1 and Theorem 6.3.4, pp.146–148; BCGP25 line 6628 and line 6694). Section 5.2 supplies GSp₄-reasonableness of a residual representation for p≥3, the notion of BCGP25 Proposition 7.5.10(B2) (p.177; BCGP25 line 8147). Retain p>2 split completely in F⁺, an ordinary cuspidal GSp₄ seed of central character |·|² in weight two or regular weight, reasonable and tidy residual image, compatible stabilizations and the unique seed component at each v|p. At tame R require trivial residual restriction, Iwahori seed vectors and q_v≡1 modulo p, strengthened to q_v≡1 modulo 9 at p=3. Use the neat auxiliary place supplied by tidiness and only the seed-selected local components, without imposing residual p-distinction.
+Sections 5.4–5.6 supply ordinary GSp₄ seed data, the selected ordinary problems S₁ and `S_{1,π}` and the Galois representation over the GSp₄ Hida–Hecke algebra; §6.3 supplies the symplectic ordinary reduced R=T and §6.4 finiteness of `R_{S_{1,π}}` over the weight algebra (BCGP25 Hypothesis 6.3.1 and Theorem 6.3.4, pp.146–148). Section 5.2 supplies GSp₄-reasonableness of a residual representation for p≥3, the notion of BCGP25 Proposition 7.5.10(B2) (p.177). Retain p>2 split completely in F⁺, an ordinary cuspidal GSp₄ seed of central character |·|² in weight two or regular weight, reasonable and tidy residual image, compatible stabilizations and the unique seed component at each v|p. At tame R require trivial residual restriction, Iwahori seed vectors and q_v≡1 modulo p, strengthened to q_v≡1 modulo 9 at p=3. Use the neat auxiliary place supplied by tidiness and only the seed-selected local components, without imposing residual p-distinction.
 
 What OrdinaryAutomorphicFormsAndModularityLiftingPartII must provide (the symplectic component-support contract): Supply §§5.2, 5.4–5.6 and 6.3–6.4, including GSp₄-reasonableness, the ordinary seed datum, the selected ordinary deformation problem and Hida–Hecke Galois representation, and the reduced R=T and finiteness of BCGP25 Theorem 6.3.4 on the seed-selected components under Hypothesis 6.3.1, retaining q_v≡1 modulo 9 when p=3.
 
@@ -1643,18 +1643,18 @@ What OrdinaryAutomorphicFormsAndModularityLiftingPartII must provide (the symple
 
 - At n=4 and [F⁺:ℚ]=1 the dyadic divisibility test gives 4≡0 modulo 4; n=2 gives 2 and fails it. These are numerical controls, not existence assertions for such CM fields.
 - At u=diag(1,3) and n=2, the universal weight factor ∏u_i^(1−i) is 1/3; replacing it by 3 changes arithmetic specialization. For the contragredient coefficient rule, a one-dimensional coefficient action u↦3 gives f(gu)=f(g)/3, whereas u↦1 gives f(gu)=f(g).
-- At p=2, n=2, [F⁺:ℚ]=2 and #T=3, the supplier’s polarized strict-conjugacy deformation complex with local classes µ_v has h⁰=0, hⁱ=0 for i≥4, h² equal to the dimension of its dual H¹ Selmer group, and h³=h⁰(F(S)/F⁺, ad r̄(1))=1 (OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.2; Tho17 Lemma 2.15, p.10; Tho17 line 433). At p=2, ad r̄(1)=ad r̄, and an element (B,b)j acts on ad r̄ by X↦−BXᵗB⁻¹, which fixes I₂ because −1=1; absolute irreducibility leaves only this scalar line. With q=5 Taylor–Wiles primes and h²=1, the Euler characteristic is χ=1−#T−q+[F⁺:ℚ]n(n−1)/2=1−3−5+2=−5, so h¹=h²−h³−χ=1−1+5=5, the supplier’s generator count g=q+#T−1−[F⁺:ℚ]n(n−1)/2=5; the value h³=0 would give 6 (Tho17, proof of Proposition 2.21, pp.14–15; Tho17 line 614). Transpose fixes I₂, but Tr(I₂I₂)=Tr(I₂)=1+1=0, so the scalar-class pairing is zero. For T the finite places of S, a scalar-derived class survives in the dual H¹ at every sufficiently deep Taylor–Wiles level; it contributes through H². BCGP25 states vanishing outside degrees 1 and 2, which omits this degree-three scalar invariant (BCGP25 §5.4, pp.122–123, and Lemma 5.5.3, p.125; BCGP25 line 5567 and line 5640).
+- At p=2, n=2, [F⁺:ℚ]=2 and #T=3, the supplier’s polarized strict-conjugacy deformation complex with local classes µ_v has h⁰=0, hⁱ=0 for i≥4, h² equal to the dimension of its dual H¹ Selmer group, and h³=h⁰(F(S)/F⁺, ad r̄(1))=1 (OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.2; Tho17 Lemma 2.15, p.10). At p=2, ad r̄(1)=ad r̄, and an element (B,b)j acts on ad r̄ by X↦−BXᵗB⁻¹, which fixes I₂ because −1=1; absolute irreducibility leaves only this scalar line. With q=5 Taylor–Wiles primes and h²=1, the Euler characteristic is χ=1−#T−q+[F⁺:ℚ]n(n−1)/2=1−3−5+2=−5, so h¹=h²−h³−χ=1−1+5=5, the supplier’s generator count g=q+#T−1−[F⁺:ℚ]n(n−1)/2=5; the value h³=0 would give 6 (Tho17, proof of Proposition 2.21, pp.14–15). Transpose fixes I₂, but Tr(I₂I₂)=Tr(I₂)=1+1=0, so the scalar-class pairing is zero. For T the finite places of S, a scalar-derived class survives in the dual H¹ at every sufficiently deep Taylor–Wiles level; it contributes through H². BCGP25 states vanishing outside degrees 1 and 2, which omits this degree-three scalar invariant (BCGP25 §5.4, pp.122–123, and Lemma 5.5.3, p.125).
 - At p=3, q_v=7 passes modulo 3 but fails modulo 9; q_v=19 passes both tests.
 - In E[x,y]/(xy), the origin lies on two components, so it cannot serve as the unique seed component even though it lies on x=0.
 - A nontrivial 2-power tame character ψ reduces to 1 but has inertia eigenvalue ψ(σ)≠1; ψ⊕1^(n−1) fails unipotent ramification. Solvable preparation controls restrictions of original local lifts, rather than all lifts over the larger field.
 
 ### From TauCetiRoadmap.PotentialAutomorphyInfrastructurePartII
 
-PL.4, “Strong residual oddness at a real place (p = 2)”. For a perfect field k of characteristic 2, even n and a polarized pair (ρ̄,µ̄) over a CM field F, extended to r̄:G_F⁺→𝒢_n(k), the pair is strongly residually odd at an infinite place v of F⁺ when r̄(c_v) is GL_n(k)-conjugate to (1_n,1)j rather than to (Ψ_n,1)j with Ψ_n antidiagonal (Tho17 Definition 3.3, p.16; BCGP25 Definition 5.2.1, p.117; BCGP25 line 5249). It is consumed with n=4 in seed alternative A of this roadmap's §11.2 and in the dyadic hypotheses of the OrdinaryAutomorphicFormsAndModularityLiftingPartII contract above.
+PL.4, “Strong residual oddness at a real place (p = 2)”. For a perfect field k of characteristic 2, even n and a polarized pair (ρ̄,µ̄) over a CM field F, extended to r̄:G_F⁺→𝒢_n(k), the pair is strongly residually odd at an infinite place v of F⁺ when r̄(c_v) is GL_n(k)-conjugate to (1_n,1)j rather than to (Ψ_n,1)j with Ψ_n antidiagonal (Tho17 Definition 3.3, p.16; BCGP25 Definition 5.2.1, p.117). It is consumed with n=4 in seed alternative A of this roadmap's §11.2 and in the dyadic hypotheses of the OrdinaryAutomorphicFormsAndModularityLiftingPartII contract above.
 
 ## References
 
-All statements are phrased independently; the locators refer to the exact versions listed here. Source-line references identify the numbered extraction of the same file. Bibliographic publication dates do not change the version used for a theorem number.
+All statements are phrased independently; the locators refer to the exact versions listed here. Bibliographic publication dates do not change the version used for a theorem number.
 
 - **CG20.** Frank Calegari and David Geraghty, *Minimal modularity lifting for nonregular symplectic representations* (2020). Author-hosted published typeset text; PDF page n is published page 800+n. [Legal source](https://www.math.uchicago.edu/~fcale/papers/Siegel.pdf).
 - **P20.** Vincent Pilloni, *Higher coherent cohomology and p-adic modular forms of singular weights* (2020). 17 June 2019 author version, 113 pages; numbering and pagination refer to this version. [Legal source](https://www.imo.universite-paris-saclay.fr/~pilloni/complexhidatheorygsp4.pdf).
