@@ -40,9 +40,10 @@ Cauchy-determinant computation gives the exact strong theorem.
 The nearest roadmaps and library areas are these.
 [PositiveDefiniteSequencesAndToeplitzForms](../PositiveDefiniteSequencesAndToeplitzForms/README.md)
 owns Toeplitz sections, circle moments and their positivity (§§3.1–3.4) and the truncated
-trigonometric moment problem (Layer 5); this roadmap copies its two definitions and consumes §§3.2
-and 5.3. [NevanlinnaPickInterpolation][npi] owns Schur functions, the Schur algorithm and Schur's
-theorem (its §§1.1–2.4); Layer 2 consumes them and owns their link to measures.
+trigonometric moment problem (Layer 5); this roadmap uses the Tau Ceti implementation of its
+§§3.1–3.2 and consumes its §5.3. [NevanlinnaPickInterpolation][npi] owns Schur functions, the
+Schur algorithm and Schur's theorem (its §§1.1–2.4, with §§1.1–1.3 in Tau Ceti); Layer 2 consumes
+them and owns their link to measures.
 [ToeplitzOperators](../OperatorTheory/ToeplitzOperators/README.md) owns Toeplitz operators on the
 Hardy space, and Tau Ceti owns the Herglotz representation and the boundary Hardy space that
 Layers 2 and 4 use. On the real line,
@@ -78,8 +79,8 @@ The numbers in the Checks are recomputed from the definitions at 50 significant 
   `L²(μ)` is antilinear in its first argument, `polyInner μ p q = ∫ conj(p z) q z dμ`, as in
   Simon. Normalized arc length is `arcMeasure`, the measure `TauCeti.circleDensityMeasure` with
   density `1`. A measure is *nontrivial* (`IsNontrivial`) when no finite set carries it, the
-  condition `μ sᶜ ≠ 0` for every finite `s` that PositiveDefiniteSequencesAndToeplitzForms §3.2
-  uses.
+  condition `μ sᶜ ≠ 0` for every finite `s` that Tau Ceti's
+  `MeasureTheory.Measure.posDef_toeplitzSection_circleMoment_iff` uses.
 - **Polynomials.** `monicOP μ n` is Gram–Schmidt applied to `1, X, X², …` in `L²(μ)`. With Lean's
   division by zero the definition needs no hypothesis; for a measure carried by `N + 1` points the
   polynomials of degree at most `N + 1` are the true ones, and later ones are not used. The
@@ -89,14 +90,17 @@ The numbers in the Checks are recomputed from the definitions at 50 significant 
 - **Verblunsky coefficients.** `verblunsky μ n = −conj(Φₙ₊₁(0))`, Simon's and Golinskii's
   convention, and `verblunskyProd μ n = ∏_{j<n} (1 − |αⱼ|²)`. Khrushchev writes `aₙ` for the
   same numbers.
-- **Moments and Toeplitz determinants.** `circleMoment μ k = ∫ zᵏ dμ` for `k : ℤ`, and
-  `toeplitzSection φ n` has entry `φ (j − k)` in row `j` and column `k`, both copied verbatim from
+- **Moments and Toeplitz determinants.** `MeasureTheory.Measure.circleMoment`, written
+  `circleMoment μ k = ∫ zᵏ dμ` for `k : ℤ`, and `TauCeti.toeplitzSection`, where
+  `toeplitzSection φ n` has entry `φ (j − k)` in row `j` and column `k`, are Tau Ceti's
+  (`TauCeti/Analysis/PositiveDefinite/`), the definitions of
   PositiveDefiniteSequencesAndToeplitzForms §§3.1–3.2. The Gram matrix `⟨zʲ, zᵏ⟩ = c(k − j)` is the
   transpose of the section, with the same determinant. Here `Dₙ` is the determinant of size `n`;
   Simon, Golinskii, Khrushchev and Nikolski write `Dₙ` for size `n + 1`.
-- **Schur functions.** `IsSchurFunction`, `schurStep` and `schurParam` are verbatim copies of
-  [NevanlinnaPickInterpolation][npi] §§1.1, 1.2 and 2.1. The Schur function of `μ` is
-  `measureSchur μ`, built from Tau Ceti's Herglotz transform
+- **Schur functions.** `TauCeti.IsSchurFunction` and `TauCeti.schurStep`
+  (`TauCeti/Analysis/Complex/Pick/Schur.lean`) are the definitions of
+  [NevanlinnaPickInterpolation][npi] §§1.1–1.2, and `schurParam` is a verbatim copy of its §2.1.
+  The Schur function of `μ` is `measureSchur μ`, built from Tau Ceti's Herglotz transform
   `μ.herglotzTransform w = ∫ (z + w)/(z − w) dμ(z)`.
 - **Weights and junk values.** `weight μ` is the Radon–Nikodym derivative of `μ` with respect to
   `arcMeasure`, converted to a real number. `Real.log 0 = 0` in Mathlib, so the Szegő condition
@@ -191,7 +195,7 @@ points, so `‖Φₙ‖ > 0` for a nontrivial measure, and `‖Φ₀‖² = μ(u
 change of basis to `Φ₀, …, Φₙ₋₁` is unitriangular, so the Gram determinant equals that of the
 diagonal Gram matrix of the `Φⱼ`, which is `∏ ‖Φⱼ‖²`; conclude with 1.3.
 
-*Needs:* 1.1, 1.3; PositiveDefiniteSequencesAndToeplitzForms §§3.1–3.2 (definitions only);
+*Needs:* 1.1, 1.3; Tau Ceti `TauCeti.toeplitzSection`, `MeasureTheory.Measure.circleMoment`;
 Mathlib `Matrix.det_mul`, `Matrix.det_transpose`.
 
 ### Checks
@@ -238,8 +242,7 @@ is `e^{2a cos θ} dm / I₀(2a)` with `a = 0.7`.
 
 ### Dependencies
 
-Layer 1 uses PositiveDefiniteSequencesAndToeplitzForms §§3.1–3.2 (definitions) and Tau Ceti's
-measures on the circle; no other layer.
+Layer 1 uses Tau Ceti's moments, Toeplitz sections and measures on the circle; no other layer.
 
 ## Layer 2: Geronimus' and Verblunsky's theorems
 
@@ -290,8 +293,10 @@ because its `αₙ` lies in the open disc (1.3). So the open disc of centre `Q�
 in the closed disc of centre `Pₙ(a)` and the same radius, which forces `Pₙ(a) = Qₙ(a)`; comparing
 the two formulas for the given measure gives `αₙ = γₙ`.
 
-*Needs:* 1.2, 1.3; [NevanlinnaPickInterpolation][npi] §§1.1–1.3, 2.1, 2.3 and 2.4; Tau
-Ceti `TauCeti.exists_isFiniteMeasure_eq_herglotzTransform_add`,
+*Needs:* 1.2, 1.3; [NevanlinnaPickInterpolation][npi] §§2.1, 2.3 and 2.4; Tau Ceti
+`TauCeti.IsSchurFunction`, `TauCeti.schurStep`, `TauCeti.IsSchurFunction.schurStep`,
+`TauCeti.schurUnstep`, `TauCeti.IsSchurFunction.schurUnstep` (that roadmap's §§1.1–1.3),
+`TauCeti.exists_isFiniteMeasure_eq_herglotzTransform_add`,
 `MeasureTheory.Measure.differentiableOn_herglotzTransform`,
 `MeasureTheory.Measure.re_herglotzTransform_nonneg`; Mathlib
 `Complex.norm_le_norm_of_mapsTo_ball`, `Complex.norm_le_of_forall_mem_frontier_norm_le`.
@@ -349,11 +354,13 @@ the given ones.
 Uniqueness: two such measures share the moments `c_k`, `|k| ≤ N + 1` (the prose target of 2.2
 with `n = N + 1`, and `c₋ₖ = conj(c_k)`);
 their Toeplitz section of size `N + 2` is not positive definite
-(PositiveDefiniteSequencesAndToeplitzForms §3.2), and PositiveDefiniteSequencesAndToeplitzForms
-§5.3 says that at most one finite measure has these moments.
+(`MeasureTheory.Measure.posDef_toeplitzSection_circleMoment_iff`), and
+PositiveDefiniteSequencesAndToeplitzForms §5.3 says that at most one finite measure has these
+moments.
 
 *Needs:* 1.3, 2.1, 2.2; [NevanlinnaPickInterpolation][npi] §§2.3–2.4;
-PositiveDefiniteSequencesAndToeplitzForms §§3.2, 5.3.
+PositiveDefiniteSequencesAndToeplitzForms §5.3; Tau Ceti
+`MeasureTheory.Measure.posDef_toeplitzSection_circleMoment_iff`.
 
 ### 2.4 Bernstein–Szegő approximations
 
@@ -412,8 +419,9 @@ are those of `μ`; all are probability measures and trigonometric polynomials ar
 
 ### Dependencies
 
-Layer 2 uses Layer 1, [NevanlinnaPickInterpolation][npi] §§1.1–1.3, 2.1, 2.3 and 2.4,
-PositiveDefiniteSequencesAndToeplitzForms §§3.2 and 5.3, and Tau Ceti's Herglotz representation.
+Layer 2 uses Layer 1, [NevanlinnaPickInterpolation][npi] §§2.1, 2.3 and 2.4 with Tau Ceti's
+implementation of its §§1.1–1.3, PositiveDefiniteSequencesAndToeplitzForms §5.3, Tau Ceti's
+positivity of moment sections and Tau Ceti's Herglotz representation.
 
 ## Layer 3: kernels, paraorthogonal polynomials and the CMV matrix
 
@@ -574,9 +582,11 @@ Upper bound, assuming `P > 0`: then the Szegő condition holds and `P ≤ exp �
   and then `∫ hₙ⁻ dm = ∫ hₙ⁺ dm − ∫ hₙ dm ≤ 1 − log P` (Khrushchev, (8.93)); this is where `P > 0`
   is used.
 - The positive measures `hₙ⁺ dm` and `hₙ⁻ dm` have bounded mass on the compact circle. Tau Ceti's
-  `TauCeti.finite_measure_cluster_limit`, applied to the measures on `Circle ⊕ Circle` that carry
-  `hₙ⁺ dm` on one copy and `hₙ⁻ dm` on the other, gives an ultrafilter `U ≤ atTop` along which both
-  converge weakly, to `λ⁺` and `λ⁻`. The `L²` bound passes to the limit as `∫ g dλ⁺ ≤ ‖g‖_{L²(m)}`
+  `TauCeti.exists_ultrafilter_tendsto_integral_of_isTightMeasureSet`, applied with the filter
+  `atTop` on `ℕ` to the measures on `Circle ⊕ Circle` that carry `hₙ⁺ dm` on one copy and `hₙ⁻ dm`
+  on the other, and with `S` their range (tight, since `Circle ⊕ Circle` is compact, and of mass at
+  most `2 − log P`), gives an ultrafilter `U ≤ atTop` along which both converge weakly, to `λ⁺` and
+  `λ⁻`. The `L²` bound passes to the limit as `∫ g dλ⁺ ≤ ‖g‖_{L²(m)}`
   for continuous `g ≥ 0`, so `λ⁺ = ψ⁺ dm` is absolutely continuous; write `λ⁻ = ψ⁻ dm + νₛ` with
   `νₛ` singular (Lebesgue decomposition; Khrushchev, (8.94)–(8.95)).
 - For an arc `I` whose end points are atoms of neither `νₛ` nor `μ` (all but countably many),
@@ -596,7 +606,8 @@ The two headlines follow. Under the Szegő condition the lower bound gives `P > 
 bound gives equality. Without it, `P > 0` would give the Szegő condition by the upper bound, so
 `P = 0`.
 
-*Needs:* 1.3, 1.4, 2.4; Tau Ceti `TauCeti.finite_measure_cluster_limit`,
+*Needs:* 1.3, 1.4, 2.4; Tau Ceti
+`TauCeti.exists_ultrafilter_tendsto_integral_of_isTightMeasureSet`,
 `TauCeti.integral_circleDensityMeasure`; Mathlib `MeromorphicOn.circleAverage_log_norm`,
 `ConvexOn.map_integral_le`, `convexOn_exp`, `VitaliFamily.ae_tendsto_rnDeriv`,
 `IsUnifLocDoublingMeasure.vitaliFamily`, `AddCircle.homeomorphCircle`,
@@ -649,10 +660,8 @@ Golinskii, (9.3.5), p. 207).
   almost everywhere (Simon, (8.11), §8; Golinskii, p. 208). Route: `P[w]` is a harmonic majorant of
   `|D|²` (Tau Ceti's `TauCeti.harmonicOnNhd_planarPoissonIntegral`), and a holomorphic function on
   the disc with a harmonic majorant `u` of its squared modulus is the disk function of a Hardy
-  element of squared norm at most `u(0)`. This step is proved here: by the Parseval identity
-  `∫ |D(rζ)|² dm(ζ) = ∑ |dₖ|² r^{2k}` for the Taylor coefficients `dₖ` and the mean value property
-  of `u`, `∑ |dₖ|² r^{2k} ≤ u(0)` for every `r < 1`, so `∑ |dₖ|² ≤ u(0)`, and the Hardy element
-  `∑ dₖ eₖ` (`TauCeti.hardyBasis`) has disk function `D` by `TauCeti.HardySpace.diskFunction_def`.
+  element of squared norm at most `u(0)`
+  (`TauCeti.HardySpace.exists_eqOn_diskFunction_of_harmonic_majorant`).
   Tau Ceti's `TauCeti.HardySpace.tendsto_eLpNorm_diskFunction_sub` gives `D(r ·) → D*` in `L²`,
   hence along a sequence `rₖ → 1` almost everywhere (convergence in measure, then a subsequence);
   `log |D(r ·)|² = P[log w](r ·) → log w` in `L¹` by the previous target, hence almost everywhere
@@ -660,9 +669,9 @@ Golinskii, (9.3.5), p. 207).
 - Target in prose (polynomial multiples): for a polynomial `q` and a Hardy element `x` there is a
   Hardy element with boundary function `q x` and disk function `q · x.diskFunction`. Route: by
   linearity it suffices to take `q = zᵏ`; multiplication by the `k`-th Fourier mode shifts the
-  Fourier coefficients up by `k`, so the product is in the Hardy space by
-  `TauCeti.mem_hardySubmodule_iff`, and `TauCeti.HardySpace.diskFunction_def` gives its disk
-  function.
+  Fourier coefficients up by `k`, so the product is in the Hardy space
+  (`TauCeti.fourierLp_natCast_smul_mem_hardySubmodule`), and `TauCeti.HardySpace.diskFunction_def`
+  gives its disk function.
 - Target in prose: `∫ |φₙ* − D*⁻¹|² w dm → 0` and `∫ |φₙ|² dμₛ → 0` (Simon, Theorem 8.4 (i)–(ii)).
 
 *Proof route.* Simon's proof of Theorem 8.4. By the boundary-value target,
@@ -679,7 +688,8 @@ with 3.1's `christoffel_eq`.
 *Needs:* 3.1, 4.1 (with its transport target); Tau Ceti `TauCeti.HardySpace.diskFunction`,
 `TauCeti.HardySpace.diskFunction_def`, `TauCeti.HardySpace.diskFunction_apply_zero`,
 `TauCeti.HardySpace.norm_diskFunction_le`, `TauCeti.HardySpace.tendsto_eLpNorm_diskFunction_sub`,
-`TauCeti.hardyBasis`, `TauCeti.mem_hardySubmodule_iff`, `TauCeti.tendsto_planarPoissonIntegral`,
+`TauCeti.HardySpace.exists_eqOn_diskFunction_of_harmonic_majorant`,
+`TauCeti.fourierLp_natCast_smul_mem_hardySubmodule`, `TauCeti.tendsto_planarPoissonIntegral`,
 `TauCeti.harmonicOnNhd_planarPoissonIntegral`, `MeasureTheory.Measure.herglotzTransform`; Mathlib
 `ConvexOn.map_integral_le`, `convexOn_exp`,
 `MeasureTheory.tendsto_integral_of_dominated_convergence`,
@@ -720,8 +730,8 @@ there by induction on the size). `exp L̂(0) = |p(0)|⁻²` (Jensen's formula, t
 the disc) and `L̂(k) = ∑ⱼ zⱼ⁻ᵏ/k` for `k ≥ 1` give the product form of the right-hand side; repeated
 zeros follow by continuity of both sides in the zeros.
 
-*Needs:* 1.5, 2.4 (with its prose target), 4.1; PositiveDefiniteSequencesAndToeplitzForms §3.1
-(definition); Mathlib `Matrix.det_mul`, `MeromorphicOn.circleAverage_log_norm`.
+*Needs:* 1.5, 2.4 (with its prose target), 4.1; Tau Ceti `TauCeti.toeplitzSection`; Mathlib
+`Matrix.det_mul`, `MeromorphicOn.circleAverage_log_norm`.
 
 ### Checks
 
@@ -805,21 +815,22 @@ Owned here:
 
 - PositiveDefiniteSequencesAndToeplitzForms owns Toeplitz sections, circle moments, the
   positivity of moment sections (§3.2), Toeplitz determinants as positivity tests (§3.3) and the
-  truncated trigonometric moment problem (Layer 5). This roadmap copies `toeplitzSection` and
-  `circleMoment` verbatim and consumes §§3.2 and 5.3; its own Toeplitz-determinant target 1.5 is the
-  product formula through the Verblunsky coefficients, which that roadmap leaves out of its scope.
+  truncated trigonometric moment problem (Layer 5). Tau Ceti implements its §§3.1–3.2
+  (`TauCeti/Analysis/PositiveDefinite/`), which this roadmap uses, and this roadmap consumes its
+  §5.3; its own Toeplitz-determinant target 1.5 is the product formula through the Verblunsky
+  coefficients, which that roadmap leaves out of its scope.
 - [NevanlinnaPickInterpolation][npi] owns Schur functions, the Schur step, Schur parameters,
   Schur's theorem, finite Blaschke products, Pick's theorem and the Carathéodory–Fejér problem for
-  Schur functions; this roadmap copies `IsSchurFunction`, `schurStep` and `schurParam` verbatim and
-  consumes its §§1.1–2.4. Measures, orthogonal polynomials and Geronimus' theorem are outside that
-  roadmap's scope and owned here.
+  Schur functions. Tau Ceti implements its §§1.1–1.3 (`TauCeti/Analysis/Complex/Pick/`), which
+  this roadmap uses; this roadmap copies `schurParam` verbatim and consumes its §§2.1–2.4.
+  Measures, orthogonal polynomials and Geronimus' theorem are outside that roadmap's scope and
+  owned here.
 - Tau Ceti owns the Herglotz representation of holomorphic functions with nonnegative real part
-  (`TauCeti/Analysis/Complex/Herglotz.lean`), the measures `TauCeti.circleDensityMeasure`, the
+  (`TauCeti/Analysis/Complex/Herglotz/Basic.lean`), the measures `TauCeti.circleDensityMeasure`, the
   boundary Hardy space with its disk functions (`TauCeti/Analysis/Fourier/Hardy/`), the planar
-  Poisson integral and Prokhorov's compactness for finite measures; all are consumed, none restated.
-  The pinned Tau Ceti has the inequality from a Hardy element to a harmonic majorant of its disk
-  function, not the converse; 4.3 proves the converse as a step of the route of its
-  boundary-values target.
+  Poisson integral, the description of the Hardy space of the disc by harmonic majorants
+  (`TauCeti/Analysis/Fourier/Hardy/HarmonicMajorant.lean`) and Prokhorov's compactness for finite
+  measures; all are consumed, none restated.
   Herglotz's theorem on positive-definite sequences is in the pinned Tau Ceti
   (`TauCeti/Analysis/Bochner/Herglotz.lean`) and is not used here.
 - [ToeplitzOperators](../OperatorTheory/ToeplitzOperators/README.md) owns Toeplitz and Hankel
@@ -899,6 +910,20 @@ Owned here:
 
 ### From Tau Ceti
 
+- `TauCeti.toeplitzSection` (`TauCeti/Analysis/PositiveDefinite/Toeplitz.lean`, imported through
+  `CircleMoment.lean`), `MeasureTheory.Measure.circleMoment` and
+  `MeasureTheory.Measure.posDef_toeplitzSection_circleMoment_iff`
+  (`TauCeti/Analysis/PositiveDefinite/CircleMoment.lean`, imported): Toeplitz sections and circle
+  moments, the definitions of PositiveDefiniteSequencesAndToeplitzForms §§3.1–3.2, and that
+  roadmap's §3.2 theorem that the section of size `n` of the moments of a finite measure is
+  positive definite exactly when no set of fewer than `n` points carries the measure. Used in
+  §§1.5, 2.3, 4.4.
+- `TauCeti.IsSchurFunction`, `TauCeti.schurStep`, `TauCeti.IsSchurFunction.schurStep`
+  (`TauCeti/Analysis/Complex/Pick/Schur.lean`, imported through `InverseStep.lean`),
+  `TauCeti.schurUnstep` and `TauCeti.IsSchurFunction.schurUnstep`
+  (`TauCeti/Analysis/Complex/Pick/InverseStep.lean`, imported): Schur functions, the Schur step
+  and its inverse, each mapping Schur functions to Schur functions, NevanlinnaPickInterpolation
+  §§1.1–1.3. Used in §§2.1–2.3.
 - `TauCeti.circleDensityMeasure`, `TauCeti.integral_circleDensityMeasure`,
   `TauCeti.circleAverage_sub_zpow` (`TauCeti/MeasureTheory/Group/Circle.lean`, imported): measures
   on `Circle` with continuous density, their integrals as circle averages, and orthogonality of the
@@ -907,23 +932,29 @@ Owned here:
   `MeasureTheory.Measure.differentiableOn_herglotzTransform`,
   `MeasureTheory.Measure.re_herglotzTransform_nonneg` and
   `TauCeti.exists_isFiniteMeasure_eq_herglotzTransform_add`
-  (`TauCeti/Analysis/Complex/Herglotz.lean`, imported): the Herglotz transform
+  (`TauCeti/Analysis/Complex/Herglotz/Basic.lean`, imported): the Herglotz transform
   `∫ (z + w)/(z − w) dμ(z)`, holomorphic with nonnegative real part, and the representation of
   every holomorphic function on the disc with nonnegative real part as such a transform plus an
   imaginary constant. Used in §§2.1–2.3.
-- `TauCeti.finite_measure_cluster_limit` (`TauCeti/MeasureTheory/Measure/Prokhorov.lean`,
-  imported): a tight sequence of finite measures with bounded mass converges weakly along an
-  ultrafilter `U ≤ atTop` to a finite measure. Used in §4.1.
+- `TauCeti.exists_ultrafilter_tendsto_integral_of_isTightMeasureSet`
+  (`TauCeti/MeasureTheory/Measure/Prokhorov.lean`, imported): a family of measures that frequently
+  lies along a filter `l` in a tight set of uniformly bounded mass converges weakly along an
+  ultrafilter `U ≤ l` to a finite measure. Used in §4.1 with `l = atTop` on `ℕ` and the range of
+  the sequence as the set.
 - `TauCeti.HardySpace.diskFunction`, `TauCeti.HardySpace.diskFunction_def`,
   `TauCeti.HardySpace.diskFunction_apply_zero`, `TauCeti.HardySpace.norm_diskFunction_le`,
   `TauCeti.HardySpace.tendsto_eLpNorm_diskFunction_sub`
-  (`TauCeti/Analysis/Fourier/Hardy/DiskFunction.lean`, imported) and `TauCeti.hardyBasis`,
-  `TauCeti.mem_hardySubmodule_iff` (`TauCeti/Analysis/Fourier/Hardy/Basic.lean`, imported through
-  it): the holomorphic function of a boundary Hardy function as a power series in its Fourier
-  coefficients, its value at `0`, the bound `|F(w)| ≤ ‖x‖/√(1 − |w|²)`, the `L²` convergence of its
-  circle restrictions, the Hilbert basis of Fourier modes, and the Hardy space as the functions
-  with vanishing negative coefficients. The Hardy space lives on the additive circle `ℝ/ℤ` and is
-  transported to `Circle` by the prose target of 4.1. Used in §4.3.
+  (`TauCeti/Analysis/Fourier/Hardy/DiskFunction.lean`, imported),
+  `TauCeti.fourierLp_natCast_smul_mem_hardySubmodule` (`TauCeti/Analysis/Fourier/Hardy/Basic.lean`,
+  imported through it) and `TauCeti.HardySpace.exists_eqOn_diskFunction_of_harmonic_majorant`
+  (`TauCeti/Analysis/Fourier/Hardy/HarmonicMajorant.lean`, imported): the holomorphic function of a
+  boundary Hardy function as a power series in its Fourier coefficients, its value at `0`, the
+  bound `|F(w)| ≤ ‖x‖/√(1 − |w|²)`, the `L²` convergence of its circle restrictions, the
+  invariance of the Hardy space under multiplication by `zᵏ`, `k ≥ 0`, and the converse of the
+  harmonic-majorant bound: a holomorphic function on the disc whose squared modulus has a harmonic
+  majorant `u` is the disk function of a Hardy element of squared norm at most `u(0)`. The Hardy
+  space lives on the additive circle `ℝ/ℤ` and is transported to `Circle` by the prose target of
+  4.1. Used in §4.3.
 - `TauCeti.tendsto_planarPoissonIntegral` and `TauCeti.harmonicOnNhd_planarPoissonIntegral`
   (`TauCeti/Analysis/Complex/Poisson/Integral.lean`, imported): the Poisson integral of continuous
   boundary data tends to the boundary value, and the Poisson integral of integrable boundary data
@@ -931,17 +962,14 @@ Owned here:
 
 ### From other roadmaps
 
-- [PositiveDefiniteSequencesAndToeplitzForms][pdstf]
-  §§3.1–3.2: `toeplitzSection` and `circleMoment`, copied verbatim in `Suggested.lean`;
-  §3.2: the Toeplitz section of size `n` of the moments of a finite measure is positive definite
-  exactly when no set of fewer than `n` points carries the measure; §5.3: a finite measure is
-  determined by the moments `c_k`, `|k| < N`, when the section of size `N` is not positive
-  definite. Used in §§1.5, 2.3, 4.4.
-- [NevanlinnaPickInterpolation][npi] §§1.1–1.3 and 2.1: Schur functions, the Schur step and
-  its inverse, and Schur parameters (`IsSchurFunction`, `schurStep`, `schurParam` copied verbatim);
-  §2.1: the parameters of a Schur function form a Schur sequence; §2.3: every Schur sequence is the
-  parameter sequence of a Schur function; §2.4: a Schur function is a finite Blaschke product of
-  degree `n` exactly when its parameters stop at `n` with modulus one. Used in §§2.1–2.3.
+- [PositiveDefiniteSequencesAndToeplitzForms][pdstf] §5.3: a finite measure is determined by
+  the moments `c_k`, `|k| < N`, when the section of size `N` is not positive definite. Used in
+  §2.3.
+- [NevanlinnaPickInterpolation][npi] §2.1: Schur parameters (`schurParam` copied verbatim in
+  `Suggested.lean`, over Tau Ceti's `TauCeti.schurStep`), and the parameters of a Schur function
+  form a Schur sequence; §2.3: every Schur sequence is the parameter sequence of a Schur function;
+  §2.4: a Schur function is a finite Blaschke product of degree `n` exactly when its parameters
+  stop at `n` with modulus one. Used in §§2.1–2.3.
 
 ## Beyond this roadmap
 

@@ -1,9 +1,12 @@
 import Mathlib
-import TauCeti.Analysis.Complex.Herglotz
+import TauCeti.Analysis.Complex.Herglotz.Basic
 import TauCeti.MeasureTheory.Group.Circle
 import TauCeti.MeasureTheory.Measure.Prokhorov
 import TauCeti.Analysis.Fourier.Hardy.DiskFunction
+import TauCeti.Analysis.Fourier.Hardy.HarmonicMajorant
 import TauCeti.Analysis.Complex.Poisson.Integral
+import TauCeti.Analysis.Complex.Pick.InverseStep
+import TauCeti.Analysis.PositiveDefinite.CircleMoment
 
 /-!
 # Orthogonal polynomials on the unit circle: target signatures
@@ -24,10 +27,11 @@ degree at most `N` are the true ones. The reversed polynomial of degree `n` is
 carries it. Normalized arc length is `arcMeasure`, the density of `μ` with respect to it is
 `weight μ`, and the Szegő condition asks that the weight be positive almost everywhere with
 integrable logarithm; the positivity is needed because `Real.log 0 = 0` in Mathlib. Moments
-`circleMoment μ k = ∫ z ^ k dμ` and Toeplitz sections `toeplitzSection φ n`, with entry
-`φ (j - k)` in row `j` and column `k`, are the conventions of the roadmap on positive-definite
-sequences and Toeplitz forms (§§3.1–3.2), and the Schur functions and Schur parameters are those of
-the Nevanlinna–Pick interpolation roadmap (§§1.1–2.1); both are copied verbatim below.
+`μ.circleMoment k = ∫ z ^ k dμ` and Toeplitz sections `TauCeti.toeplitzSection φ n`, with entry
+`φ (j - k)` in row `j` and column `k`, are Tau Ceti's implementation of the roadmap on
+positive-definite sequences and Toeplitz forms (§§3.1–3.2). Schur functions and the Schur step
+are Tau Ceti's implementation of the Nevanlinna–Pick interpolation roadmap (§§1.1–1.2), and its
+Schur parameters (§2.1) are copied verbatim below.
 -/
 
 noncomputable section
@@ -39,30 +43,10 @@ namespace TauCetiRoadmap.OrthogonalPolynomialsOnTheUnitCircle
 
 /-! ## Local copies of supplier definitions -/
 
-/-- Verbatim copy of `toeplitzSection` of the roadmap on positive-definite sequences and Toeplitz
-forms, §3.1: the `n × n` matrix with entry `φ (j - k)` in row `j` and column `k`. -/
-def toeplitzSection (φ : ℤ → ℂ) (n : ℕ) : Matrix (Fin n) (Fin n) ℂ :=
-  Matrix.of fun j k ↦ φ ((j : ℤ) - k)
-
-/-- Verbatim copy of `circleMoment` of the roadmap on positive-definite sequences and Toeplitz
-forms, §3.2: the moment sequence `k ↦ ∫ z ^ k dμ(z)` of a measure on the unit circle. -/
-def circleMoment (μ : Measure Circle) (k : ℤ) : ℂ :=
-  ∫ z : Circle, (z : ℂ) ^ k ∂μ
-
-/-- Verbatim copy of `IsSchurFunction` of the Nevanlinna–Pick interpolation roadmap, §1.1:
-holomorphic on the open unit disc, with values in the closed unit disc there. -/
-def IsSchurFunction (f : ℂ → ℂ) : Prop :=
-  DifferentiableOn ℂ f (ball 0 1) ∧ MapsTo f (ball 0 1) (closedBall 0 1)
-
-/-- Verbatim copy of `schurStep` of the Nevanlinna–Pick interpolation roadmap, §1.2. -/
-def schurStep (f : ℂ → ℂ) (z : ℂ) : ℂ :=
-  if z = 0 then deriv f 0 / (1 - conj (f 0) * f 0)
-  else (f z - f 0) / (z * (1 - conj (f 0) * f z))
-
 /-- Verbatim copy of `schurParam` of the Nevanlinna–Pick interpolation roadmap, §2.1: the value
-at `0` of the `n`-th Schur iterate. -/
+at `0` of the `n`-th Schur iterate, for Tau Ceti's `TauCeti.schurStep`. -/
 def schurParam (f : ℂ → ℂ) (n : ℕ) : ℂ :=
-  (schurStep^[n] f) 0
+  (TauCeti.schurStep^[n] f) 0
 
 /-! ## Layer 1: monic orthogonal polynomials and the Szegő recursion -/
 
@@ -137,7 +121,7 @@ theorem norm_lt_one_of_isRoot_monicOP (μ : Measure Circle) [IsFiniteMeasure μ]
 /-- 1.5 The Toeplitz determinant of size `n` of the moments is `∏_{j<n} ‖Φⱼ‖²`. -/
 theorem det_toeplitzSection_circleMoment (μ : Measure Circle) [IsProbabilityMeasure μ]
     (hμ : IsNontrivial μ) (n : ℕ) :
-    (toeplitzSection (circleMoment μ) n).det =
+    (TauCeti.toeplitzSection μ.circleMoment n).det =
       ((∏ j ∈ Finset.range n, verblunskyProd μ j : ℝ) : ℂ) := by
   sorry
 
@@ -151,7 +135,7 @@ def measureSchur (μ : Measure Circle) (z : ℂ) : ℂ :=
 
 /-- 2.1 The Schur function of a probability measure is a Schur function. -/
 theorem isSchurFunction_measureSchur (μ : Measure Circle) [IsProbabilityMeasure μ] :
-    IsSchurFunction (measureSchur μ) := by
+    TauCeti.IsSchurFunction (measureSchur μ) := by
   sorry
 
 /-- 2.1 Geronimus' theorem: the Schur parameters of a nontrivial probability measure are its
@@ -247,7 +231,7 @@ theorem paraOP_roots (μ : Measure Circle) [IsProbabilityMeasure μ] (hμ : IsNo
       (∀ z ∈ (paraOP μ β n).roots, ‖z‖ = 1) ∧
       ∃ w : ℂ → ℝ, (∀ z ∈ (paraOP μ β n).roots, 0 < w z) ∧
         ∀ k : ℤ, |k| ≤ n →
-          circleMoment μ k = ∑ z ∈ (paraOP μ β n).roots.toFinset, (w z : ℂ) * z ^ k := by
+          μ.circleMoment k = ∑ z ∈ (paraOP μ β n).roots.toFinset, (w z : ℂ) * z ^ k := by
   sorry
 
 /-- 3.3 The `2 × 2` block `Θ(a) = [[conj a, ρ], [ρ, -a]]`, `ρ = √(1 - |a|²)`. -/
@@ -365,7 +349,7 @@ Toeplitz determinant of size `n ≥ m` satisfies `Dₙ(w) e^{-n L̂(0)} = exp �
 theorem det_toeplitzSection_mul_exp_of_polynomial {p : ℂ[X]} (hp : p ≠ 0)
     (hroot : ∀ z, p.IsRoot z → ‖z‖ ≠ 1) {L : Circle → ℝ}
     (hL : ∀ z : Circle, L z = -(2 * Real.log ‖p.eval (z : ℂ)‖)) {n : ℕ} (hn : p.natDegree ≤ n) :
-    (toeplitzSection (circleMoment
+    (TauCeti.toeplitzSection (Measure.circleMoment
           (arcMeasure.withDensity fun z ↦ ENNReal.ofReal (Real.exp (L z)))) n).det *
         Complex.exp (-(n : ℂ) * circleFourier (fun z ↦ (L z : ℂ)) 0) =
       ((Real.exp (∑' k : ℕ, (k : ℝ) * ‖circleFourier (fun z ↦ (L z : ℂ)) k‖ ^ 2) : ℝ) : ℂ) := by
@@ -373,6 +357,14 @@ theorem det_toeplitzSection_mul_exp_of_polynomial {p : ℂ[X]} (hp : p ≠ 0)
 
 /-! ## Supplier contracts -/
 
+#check @TauCeti.toeplitzSection
+#check @MeasureTheory.Measure.circleMoment
+#check @MeasureTheory.Measure.posDef_toeplitzSection_circleMoment_iff
+#check @TauCeti.IsSchurFunction
+#check @TauCeti.schurStep
+#check @TauCeti.IsSchurFunction.schurStep
+#check @TauCeti.schurUnstep
+#check @TauCeti.IsSchurFunction.schurUnstep
 #check @TauCeti.circleDensityMeasure
 #check @TauCeti.integral_circleDensityMeasure
 #check @TauCeti.circleAverage_sub_zpow
@@ -380,7 +372,7 @@ theorem det_toeplitzSection_mul_exp_of_polynomial {p : ℂ[X]} (hp : p ≠ 0)
 #check @MeasureTheory.Measure.differentiableOn_herglotzTransform
 #check @MeasureTheory.Measure.re_herglotzTransform_nonneg
 #check @TauCeti.exists_isFiniteMeasure_eq_herglotzTransform_add
-#check @TauCeti.finite_measure_cluster_limit
+#check @TauCeti.exists_ultrafilter_tendsto_integral_of_isTightMeasureSet
 #check @TauCeti.HardySpace.diskFunction
 #check @TauCeti.HardySpace.norm_diskFunction_le
 #check @TauCeti.HardySpace.tendsto_eLpNorm_diskFunction_sub
@@ -388,8 +380,8 @@ theorem det_toeplitzSection_mul_exp_of_polynomial {p : ℂ[X]} (hp : p ≠ 0)
 #check @TauCeti.tendsto_planarPoissonIntegral
 #check @TauCeti.harmonicOnNhd_planarPoissonIntegral
 #check @TauCeti.HardySpace.diskFunction_def
-#check @TauCeti.hardyBasis
-#check @TauCeti.mem_hardySubmodule_iff
+#check @TauCeti.HardySpace.exists_eqOn_diskFunction_of_harmonic_majorant
+#check @TauCeti.fourierLp_natCast_smul_mem_hardySubmodule
 #check @Polynomial.Monic
 #check @Polynomial.reflect
 #check @Polynomial.coeff_reflect
