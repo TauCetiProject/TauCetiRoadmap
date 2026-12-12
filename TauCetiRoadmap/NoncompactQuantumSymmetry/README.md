@@ -1067,7 +1067,7 @@ For the preliminary quasi-simple and unitary-equivalence statements see
    *Needs:* items 1–3 (admissibility, K-finite smooth vectors, the Casimir and the
    derived-convolution law); CompactGroups and LieHighestWeight (the compact
    highest-weight Casimir formula and the finiteness of K-types with bounded
-   eigenvalue); M0a.TypeIComparison (GCR-to-factor-type-I direction); CStarAlgebras C2
+   eigenvalue); M0a.1 TypeIComparison (GCR-to-factor-type-I direction); CStarAlgebras C2
    (an irreducible C*-algebra of compact operators is K(H)); OperatorAlgebraDynamics D1
    (density of `C_c∞(G)` in the full group C*-algebra).
 
@@ -2030,7 +2030,7 @@ For the shear t·(a,b)=(a+tb,b), b=1 has orbit ℝ×{1} and trivial stabilizer; 
 
 ### Dependencies
 
-P.2; M0a.TypeIComparison; M0; M1; OperatorAlgebraDynamics D1.BorelPrefix and D1.TwistedBorel; CStarAlgebras C1/C2/C5; HilbertModules H3; VonNeumannAlgebras V3 and V4.0.Fields/Decomposition; SelfAdjointSpectralTheory SA-B85. ParameterizedRefinement follows TypeIDisintegration and RectangularField.
+P.2; M0a.1 TypeIComparison; M0; M1; OperatorAlgebraDynamics D1.BorelPrefix and D1.TwistedBorel; CStarAlgebras C1/C2/C5; HilbertModules H3; VonNeumannAlgebras V3 and V4.0.Fields/Decomposition; SelfAdjointSpectralTheory SA-B85. ParameterizedRefinement follows TypeIDisintegration and RectangularField.
 
 ## Layer 6: M3 — Euclidean, Galilei and Bargmann models
 

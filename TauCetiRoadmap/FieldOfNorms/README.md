@@ -1,12 +1,12 @@
 # Roadmap: the field of norms of an arithmetically profinite extension
 
-**Summary.** Let `K` be a nonarchimedean local field with residue characteristic `p`, and `L/K`
+**Summary.** Let `K` be a complete discretely valued field with perfect residue field of characteristic `p`, and `L/K`
 an infinite separable algebraic extension that is **arithmetically profinite** (APF): for every
 `u ≥ −1` the subgroup `G_K(u)·G_L` of the absolute Galois group is open. Fontaine and Wintenberger
 [Wintenberger 1983] attach to `L/K` its **field of norms** `X_K(L)`. Its multiplicative group is the
 inverse limit `lim E^×` of the multiplicative groups of the finite subextensions `E` of `L/K` under
-the norm maps, and its addition is a limit of norms. `X_K(L)` is a local field of characteristic
-`p`, with the residue field of `L`. The construction is functorial, and `M ↦ X_{L/K}(M)` is an
+the norm maps, and its addition is a limit of norms. `X_K(L)` is a complete discretely valued field of characteristic
+`p`, with the same perfect residue field as `L`. The construction is functorial, and `M ↦ X_{L/K}(M)` is an
 equivalence between separable algebraic extensions of `L` and of `X_K(L)`. So
 
 `G_L ≅ G_{X_K(L)}`,
@@ -49,16 +49,18 @@ which does not depend on Layer 4:
 ## Conventions
 
 - **Home.** The suggested home is `TauCeti/NumberTheory/LocalField/FieldOfNorms/`.
-- **Base fields.** `K` carries
-  `[Field K] [ValuativeRel K] [TopologicalSpace K] [IsNonarchimedeanLocalField K]`. Its residue
-  field is finite of characteristic `p`. `K` may have characteristic `0` or `p`. Valuations are
-  normalized, `v_E(E^×) = ℤ` for each local field `E`, and extended to algebraic extensions.
+- **Base fields.** For the APF theory and its tilt comparison, `K` is complete and discretely
+  valued, with perfect residue field of characteristic `p`. Its characteristic is `0` or `p`.
+  Normalize `v_E(E^×)=ℤ` for each finite subextension and extend the valuation to algebraic
+  extensions. A nonarchimedean local field in the finite-residue sense is a specialization. The
+  pinned `IsNonarchimedeanLocalField` lemmas and the `Suggested.lean` norm-estimate statements
+  supply that specialization; the general proofs use the valuation and ramification interfaces below.
 - **Extensions.** `G_K` is `Field.absoluteGaloisGroup K`, the automorphism group of
   `AlgebraicClosure K` with the Krull topology. An extension of `K` is an
   `L : IntermediateField K (AlgebraicClosure K)` with `Algebra.IsSeparable K L`, and
   `G_L = L.fixingSubgroup`, a closed subgroup. `𝓔_{L/K}` is the set of finite subextensions of
   `L/K`, directed by inclusion; for an abstract extension `L/K` it is the type
-  `FiniteSubextension K L`. A finite subextension `E` is a local field through Tau Ceti's
+  `FiniteSubextension K L`. In the finite-residue specialization, `E` carries the local-field structure through Tau Ceti's
   `finiteIntermediateFieldValuativeRel`, `finiteIntermediateFieldTopology` and
   `finiteIntermediateField_isNonarchimedeanLocalField`, installed locally as in
   FilteredLocalGaloisGroups. As there, statements avoid the Galois group of an infinite
@@ -71,10 +73,9 @@ which does not depend on Layer 4:
   `L` because an element separable over `K` and purely inseparable over `L` is in `L`. Then
   `U = E.fixingSubgroup`, because an automorphism fixing `E` fixes its purely inseparable closure.
   This description is target 0.0.
-- **The upper filtration** is `F_K`, written `G_K(u)`, of FilteredLocalGaloisGroups Layer 2. By
-  its 2.1, `G_K(u)` is ClassFieldTheory Layer 7's `localAbsoluteUpperRamificationGroup K u` for
-  `u ≥ −1`, and `G_K` for `u < −1`; on a local field this agrees with `G_K^u` of
-  RamificationOfCompleteDiscretelyValuedFields §4a.1. For `L/K` Galois, `Gal(L/K)` carries the quotient filtration `Gal(L/K)^u`, the
+- **The upper filtration** is `F_K`. The groups `G_K(u)` for `u ≥ −1` are the absolute upper groups from
+  RamificationOfCompleteDiscretelyValuedFields §4a.1, and `G_K(u)=G_K` for `u < −1`.
+  On a finite-residue field this is FilteredLocalGaloisGroups §2.1’s filtration. For `L/K` Galois, `Gal(L/K)` carries the quotient filtration `Gal(L/K)^u`, the
   image of `G_K(u)`.
 - **Herbrand functions** are FilteredLocalGaloisGroups Layer 1's `GroupFiltration.herbrandPsi F_K G_L`:
   `ψ_{L/K}(u) = (1/f) ∫_0^u [G_K : G_K(t)·G_L] dt` for `u ≥ 0`, with `f = [G_K : G_K(0)·G_L]`, and
@@ -91,15 +92,15 @@ which does not depend on Layer 4:
 - **The field of norms** is the set of norm-compatible families `(α_E)_{E ∈ 𝓔_{L/K}}`,
   `α_E ∈ E`, `N_{E'/E}(α_{E'}) = α_E` for `E ⊆ E'` (the predicate `IsNormCompatible`, and the
   submonoid `fieldOfNorms K L` of `∏_E E`), with termwise multiplication and the addition of
-  Layer 1.5. It is a type with its own `Field`, `ValuativeRel`, `TopologicalSpace` and
-  `IsNonarchimedeanLocalField` instances. For `E` and `E'` in `𝓔_{L/K}`, `E'` is an extension of
+  Layer 1.5. Equip it with its complete discrete valuation and the induced topology.
+  The `IsNonarchimedeanLocalField` instance is for finite residue field. For `E` and `E'` in `𝓔_{L/K}`, `E'` is an extension of
   `E` through `IntermediateField.extendScalars`.
 - **Completions.** For `L` separable algebraic over `K`, `L̂` is `UniformSpace.Completion L` for
   the uniform structure of the unique norm on `L` extending the normalized absolute value of `K`
   (the spectral norm), with the extended norm. It is a `NontriviallyNormedField` with
   `IsUltrametricDist` and `CompleteSpace`. The same applies to `M̂` for `M/L` separable algebraic.
   For `K` of characteristic `0`, `Ĉ` is the completion `C_K` of `AlgebraicClosure K` of
-  PadicPeriodRings §2 (`PadicFieldCompletion`), identified there with Mathlib's `PadicComplex p`.
+  PadicPeriodRings §2.1 (`PadicFieldCompletion`), identified there with Mathlib's `PadicComplex p` whenever a valued embedding `K→ℂ_p` is specified. This includes finite extensions of `ℚ_p` and `Frac W(F̄_p)`; no finite-extension assumption is required for the comparison.
 - **Tilts.** For a complete valued field `E` of residue characteristic `p`, Wintenberger's `R(E)`
   is the set of sequences `(x_n)_{n ≥ 0}` in `E` with `x_{n+1}^p = x_n`, with termwise
   multiplication and the addition `(x + y)_n = lim_m (x_{n+m} + y_{n+m})^{p^m}`. Here `R(E)` always
@@ -135,12 +136,12 @@ bijection from `𝓔_{L/K}` onto the open subgroups of `G_K` containing `G_L`, w
 the conventions it is then `E_u.fixingSubgroup` for a unique `E_u ∈ 𝓔_{L/K}`, the fixed field of
 `G_K(u)·H` in `L`. `u ↦ E_u` is monotone and `⋃_u E_u = L`. Finite separable extensions are APF,
 because `H` is open. An APF extension has finite residue extension: `E_0 = L ∩ K^ur` is the maximal
-unramified subextension. The maximal unramified extension `K^ur` is not APF, because
+unramified subextension. If `K^ur/K` is infinite, it is outside the APF domain, since
 `G_K(0)·G_{K^ur} = G_{K^ur}` has infinite index.
 
 ### 0.2 Herbrand functions
 
-For `L/K` APF, `ψ_{L/K}` and `φ_{L/K}` as in the conventions. The integrand is finite and monotone.
+For `L/K` APF, `ψ_{L/K}` and `φ_{L/K}` as in the conventions. The integrand is monotone and takes finite values.
 `ψ_{L/K}` is continuous, strictly increasing, piecewise linear, the identity on `(−∞, 0]`, and a
 bijection of `ℝ` onto itself. This extends FilteredLocalGaloisGroups' `strictMono_herbrandPsi` and
 `surjective_herbrandPsi` from open `H` to closed `H` with every `G(t)·H` open. On `(−∞, u]`,
@@ -148,7 +149,7 @@ bijection of `ℝ` onto itself. This extends FilteredLocalGaloisGroups' `strictM
 `G_K(t)·H = G_K(t)·E.fixingSubgroup`. **Transitivity** [Wintenberger 1983, 1.2.1]: for `E ∈ 𝓔_{L/K}`
 with `L/E` APF (equivalently `L/K` APF, by 0.3), `ψ_{L/K} = ψ_{L/E} ∘ ψ_{E/K}`. Here `ψ_{L/E}` is
 computed in `G_E` with the filtration `F_E`, which is the restriction of `F_K` to `G_E` by
-FilteredLocalGaloisGroups 2.2.
+RamificationOfCompleteDiscretelyValuedFields §4a.2’s open-subgroup formula.
 
 ### 0.3 Stability [Wintenberger 1983, Prop. 1.2.3]
 
@@ -207,7 +208,7 @@ monotonicity of `v ↦ (G_K^0 : (G_K^0 ∩ G_M)G_K(v))`, as in [Wintenberger 198
 
 - For `L/K` Galois, `L/K` is APF iff every `Gal(L/K)^u` is open in `Gal(L/K)`. Equivalently, the
   quotient filtration has finitely many jumps in each bounded interval and `Gal(L/K)^0` is open.
-- **An abelian `L/K` with finite residue extension is strictly APF.** Write `G = Gal(L/K)` and
+- **An abelian `L/K` with finite residue field and finite residue extension is strictly APF.** Write `G = Gal(L/K)` and
   `q_L = #k_L`.
   - By Hasse–Arf at every finite level, the upper jumps of `G` are integers, so `G^u = G^{⌈u⌉}`.
   - For `n ≥ 1` and every finite level `M`, `Gal(M/K)^n / Gal(M/K)^{n+1}` is
@@ -219,8 +220,26 @@ monotonicity of `v ↦ (G_K^0 : (G_K^0 ∩ G_M)G_K(v))`, as in [Wintenberger 198
     `ψ_{L/K}(u) ≥ ψ_{L/K}(n) ≥ I_n`. The ratio of 0.4 is therefore at least
     `I_n / I_{n+1} ≥ 1/q_L`.
 
-  This covers the cyclotomic tower and every `ℤ_p`-extension with finite residue extension, in
-  both characteristics.
+  This covers the cyclotomic tower and the `ℤ_p`-extensions with finite residue extension over
+  finite-residue fields.
+
+### 0.7 The cyclotomic tower over a p-adic field
+
+For a mixed-characteristic base of the Conventions, use the full cyclotomic tower of
+PadicPeriodRings §0.6. First take `K₀=W(k)[1/p]`. At each finite cyclotomic stage over `K₀`,
+the cyclotomic uniformizer and its Eisenstein polynomial give the same Galois group and
+integer-normalized lower ramification indices as over `ℚ_p`. Use the induced equality of upper
+filtrations and Herbrand functions at every finite stage to identify the APF and strict APF
+bounds with those over `ℚ_p`. For general `K`, use `K/K₀` finite and strict APF stability under
+finite extensions at the top and change of finite base (§0.3), applied to
+`K₀(μ_{p^∞})⊆K(μ_{p^∞})`. Keep the finite cyclotomic torsion, including at `p=2`.
+Then §§1.5 and 2.2–2.3 give the field of norms, extension equivalence and Galois action
+of this tower. Its residue field is that of the tower, a finite extension of `k`.
+
+*Needs:* §§0.3–0.6; PadicPeriodRings §0.6; RamificationOfCompleteDiscretelyValuedFields §§3a.1–3a.2 and 4a.1.
+
+**Checks.** For `K=Frac W(𝔽̄_p)`, the cyclotomic extension is totally ramified and its norm
+field is `𝔽̄_p((u))`. The proof uses the cyclotomic filtration, independently of the size of `k`.
 
 ## Layer 1: the field of norms
 
@@ -278,9 +297,8 @@ RamificationOfCompleteDiscretelyValuedFields §4a.2.
 - For `α, β ∈ X_K(L)` and `E ∈ 𝓔_{L/K}`, `N_{E'/E}(α_{E'} + β_{E'})` converges along `𝓔_{L/E}`
   to some `γ_E`, and `α + β = (γ_E)` is norm-compatible.
 - With this addition, `X_K(L)` is a field of characteristic `p`, complete for `v`, with
-  `v(X_K(L)^×) = ℤ` and residue field `k_L` through `f_{L/K}`. `k_L` is finite, so `X_K(L)` is a
-  nonarchimedean local field: `X_K(L)` carries `Field`, `ValuativeRel`, `TopologicalSpace` and
-  `IsNonarchimedeanLocalField` instances.
+  `v(X_K(L)^×) = ℤ` and residue field `k_L` through `f_{L/K}`. This residue field is perfect.
+  When it is finite, supply the `IsNonarchimedeanLocalField` instance on the same valued field.
 - A uniformizer is any `α` with `v(α) = 1`, and `X_K(L) ≅ k_L((α))`.
 
 ### 1.6 Change of base [Wintenberger 1983, 2.1.4]
@@ -369,6 +387,9 @@ lower index of `σ^{p^n}` (the conventions). Then `i_{n+1} − i_n = p^{n+1} e(�
 ramified `ℤ_p`-extension, `e(Γ) = e_K`, the absolute ramification index of `K`, in characteristic
 `0`, and `e(Γ) = ∞` in characteristic `p` [Wintenberger 2004, 2.1], by 3.1.
 
+The full-faithfulness and cofinal-system applications below use the finite-residue
+specialization; their inputs are the general constructions of Layers 0–3 and 5.
+
 ### 4.1 The categories [Wintenberger 2004, 2.7]
 
 - **`ΓEXT`.** Objects: `L/K` with `K` a nonarchimedean local field and `L/K` Galois, totally
@@ -414,7 +435,7 @@ ramified `ℤ_p`-extension, `e(Γ) = e_K`, the absolute ramification index of `K
     `p`-power roots of a principal unit in it consists of roots of unity; then `u ∈ ε^{ℚ_p}`,
     so `η = χ_cyc`, which is ramified.
   - Then `τ(log u_n) = η(τ) log u_n`, so `log u_n ∈ Ĉ(η⁻¹)^{G_K}`. This is `0` by the `H⁰` part
-    of PadicPeriodRings §2, `tateSen_character`: `η⁻¹` takes values in `ℤ_p^× ⊆ 𝒪_K^×`, its
+    of PadicPeriodRings §2.8, `tateSen_character`: `η⁻¹` takes values in `ℤ_p^× ⊆ 𝒪_K^×`, its
     image is closed in `ℤ_p^×` and so finite or containing an open subgroup isomorphic to
     `ℤ_p`, and `η⁻¹(I_K)` is infinite. So the `u_n` are compatible `p`-power roots of unity.
 
@@ -541,7 +562,7 @@ composite.
   `fieldOfNorms K L ≅ L` multiplicatively. Layer 1 needs `L/K` infinite. `ψ_{L/K}` is the
   `ψ_{L/K}` of RamificationOfCompleteDiscretelyValuedFields §4a.2, and `i(L/K)` for `L/K` Galois
   is the least upper jump.
-- **The maximal unramified extension is not APF** (0.1). `G_K(0)·G_{K^ur} = G_{K^ur}` has infinite
+- **An infinite maximal unramified extension is not APF** (0.1). `G_K(0)·G_{K^ur} = G_{K^ur}` has infinite
   index, matching its infinite residue extension.
 - **Cyclotomic tower.** `K = ℚ_p`, `L = ℚ_p(μ_{p^∞})`.
   - `L/K` is abelian with finite residue extension, so strictly APF (0.6).
@@ -559,7 +580,7 @@ composite.
     1.5 gives `(ζ_{p^n})_n − 1 = (ζ_{p^n} − 1)_n = −π`. So
     `X_K(γ)(1 − π) = (1 − π)^{χ_cyc(γ)}` for `γ ∈ Gal(L/K)`.
   - Check: `1 + ū ↦ 1 − π`, that is `ū ↦ −π`, identifies the reduction `𝔽_p((ū))` of the completed
-    Amice field `E_C`, `C = ℚ_p`, of NoncommutativeAndEquivariantIwasawa §F.6 stage 1 with
+    Amice field `E_C`, `C = ℚ_p`, of NoncommutativeAndEquivariantIwasawa §F.6.1 with
     `X_{ℚ_p}(L)`, intertwining its cyclotomic action `γ(1 + ū) = (1 + ū)^{χ_cyc(γ)}` with
     `X_K(γ)`. The identification `ū ↦ π` does not: for `χ_cyc(γ) = −1` the coefficients of `π²`
     in `X_K(γ)(1 + π) = 2 − (1 − π)^{−1}` and in `(1 + π)^{−1}` are `−1` and `1`.
@@ -599,10 +620,11 @@ composite.
 
 This roadmap owns:
 
-- APF and strictly APF extensions of nonarchimedean local fields, their Herbrand functions, the
+- APF and strictly APF extensions over complete discretely valued fields with perfect residue field, their Herbrand functions, the
   invariants `i(L/K)` and `c(L/K)`, elementary extensions and the tower of elementary extensions,
   the stability properties, and the APF property of finite separable extensions, of abelian
-  extensions with finite residue extension, and of the worked examples;
+  extensions with finite residue extension over a finite base residue field (§0.6), of the
+  cyclotomic tower over a mixed-characteristic base with perfect residue field (§0.7), and of the worked examples;
 - the field of norms `X_K(L)` of an infinite APF extension and `X_{L/K}(M)` of a separable
   algebraic extension of it, with the ring `A_K(L)`, the field structure, the valuation, the
   residue field and the local-field structure;
@@ -634,7 +656,7 @@ It does not own:
   [local fields and ramification roadmap](../../Completed/LocalFieldsRamification/README.md),
   implemented in Tau Ceti.
 - **Ax–Sen–Tate and Tate–Sen**: the fixed points of a closed subgroup on `Ĉ` and the vanishing of
-  `Ĉ(η)^{G_K}` for a character `η` with infinite inertia image: PadicPeriodRings §1.2 and §2.
+  `Ĉ(η)^{G_K}` for a character `η` with infinite inertia image: PadicPeriodRings §§1.2, 2.1–2.8.
 - **Tilts and perfectoid fields**: the tilt of a perfectoid field and its sharp map, Fontaine's
   `θ` and its kernel, and the Fontaine–Wintenberger theorem `G_K ≅ G_{K♭}` for a perfectoid field
   `K`: Mathlib's `Tilt` and `PreTilt`, and [PerfectoidSpaces](../PerfectoidSpaces/README.md),
@@ -646,15 +668,12 @@ It does not own:
   checks the agreement.
 - **The cyclotomic Amice field**: the completed Amice field `E_C` with reduction `k_C((ū))`, its
   cyclotomic Frobenius and the cyclotomic field-of-norms equivalence in Fontaine's explicit form:
-  [NoncommutativeAndEquivariantIwasawa](../NoncommutativeAndEquivariantIwasawa/README.md) §F.6
-  stage 1, consumed by PhiGammaModulesAndIwasawaCohomology §1.0. The identification
+  [NoncommutativeAndEquivariantIwasawa](../NoncommutativeAndEquivariantIwasawa/README.md) §F.6.1, consumed by PhiGammaModulesAndIwasawaCohomology §1.0. The identification
   `X_{ℚ_p}(ℚ_p(μ_{p^∞})) ≅ 𝔽_p((π))` with its reduction is a Check of the cyclotomic worked
   example.
 - **Sen's theorem** that a Galois extension with finite residue extension and `p`-adic Lie Galois
   group is strictly APF [Sen 1972]. No statement here needs it: the strictly APF extensions used
-  are abelian (0.6) or contain a `ℤ_p`-extension of finite index (Layer 4).
-- **Complete discretely valued fields with infinite perfect residue field**, the generality of
-  [Wintenberger 1983]. Every base field here is a nonarchimedean local field.
+  come from §§0.6–0.7 or contain a `ℤ_p`-extension of finite index (Layer 4).
 - **Full faithfulness on all `p`-adic Lie extensions**, the form [Abrashkin 2010, §7.1] attributes
   to [Wintenberger 1980]: its proof is not available in print, and it is not a target. The
   anabelian roadmaps consume 4.3 along the cofinal systems of 4.4 instead.
@@ -665,7 +684,7 @@ It does not own:
 RamificationOfCompleteDiscretelyValuedFields §§4a.1–4a.2. Layer 1 needs Layer 0. Layers 2 and 3
 need Layer 1, and Layer 3 also needs 2.1–2.2. Layer 5 needs Layer 2, the strictly APF part of
 Layer 0, and PerfectoidSpaces P1 and P3.8. Layer 4 needs Layers 2 and 3 and 5.2; in
-characteristic `0` also PadicPeriodRings §1.2 and §2, and for 4.4 in characteristic `p`
+characteristic `0` also PadicPeriodRings §§1.2, 2.1–2.8, and for 4.4 in characteristic `p`
 FunctionFieldArithmetic §3.1. The anabelian roadmaps consume 2.2, 3.3, 4.3 and 4.4.
 
 ## Exact supplier contracts
@@ -708,8 +727,8 @@ FunctionFieldArithmetic §3.1. The anabelian roadmaps consume 2.2, 3.3, 4.3 and 
 
 - **§1.2**: `padicComplex_fixed_closure_eq`, the fixed points in `ℂ_p` of a closed subgroup
   `H ⊆ G_{ℚ_p}` are the completion of the fixed field of `H`.
-- **§2**: the completion `C_K` of `AlgebraicClosure K` (`PadicFieldCompletion`) and its
-  identification with `PadicComplex p` for finite `K/ℚ_p`; the `H⁰` part of `tateSen_character`,
+- **§§2.1, 2.8**: the completion `C_K` of `AlgebraicClosure K` (`PadicFieldCompletion`) and its
+  identification with `PadicComplex p` for every specified valued embedding `K→ℂ_p` (including finite `K/ℚ_p` and `Frac W(F̄_p)`); the `H⁰` part of `tateSen_character`,
   `C(η)^{G_K} = 0` for a continuous `η : G_K → 𝒪_K^×` whose image is finite or contains an open
   subgroup isomorphic to `ℤ_p` and with `η(I_K)` infinite.
 
@@ -745,7 +764,7 @@ FunctionFieldArithmetic §3.1. The anabelian roadmaps consume 2.2, 3.3, 4.3 and 
 - K. Keating, *Wintenberger's functor for abelian extensions*, J. Théor. Nombres Bordeaux **21**
   (2009) — §3 (faithfulness).
 - J. Tate, *p-divisible groups*, Proc. Conf. Local Fields (Driebergen 1966), 1967 — §3.3, Thm. 2,
-  through PadicPeriodRings §2.
+  through PadicPeriodRings §§2.1–2.8.
 - J.-M. Fontaine and J.-P. Wintenberger, *Le "corps des normes" de certaines extensions
   algébriques de corps locaux* and *Extensions algébriques et corps des normes des extensions APF
   des corps locaux*, C. R. Acad. Sci. Paris Sér. A **288** (1979), 367–370 and 441–444.

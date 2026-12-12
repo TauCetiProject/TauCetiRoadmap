@@ -2,7 +2,7 @@ module
 
 import Mathlib
 import TauCeti.Geometry.Manifold.Riemannian.Geodesic.Normal.Basic
-import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional
+import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.Sectional.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita.Regularity
 
 /-!

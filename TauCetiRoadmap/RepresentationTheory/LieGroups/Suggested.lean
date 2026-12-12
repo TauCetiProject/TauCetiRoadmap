@@ -4,10 +4,13 @@ import TauCeti.Geometry.Lie.Exponential.Basic
 import TauCeti.Geometry.Lie.Functor
 import TauCeti.Geometry.Lie.Subgroup.LieAlgebra
 import TauCeti.Geometry.Lie.Subgroup.Immersed.Basic
+import TauCeti.Geometry.Lie.InvariantVectorField.Foliation
 import TauCeti.Geometry.Lie.Subgroup.Torus
 import TauCeti.Geometry.Lie.Subgroup.Weyl.Density
 import TauCeti.Algebra.Group.NormalizerQuotient.Basic
 import TauCeti.Analysis.Matrix.Normed
+import TauCeti.Geometry.Lie.Exponential.CommutativeGroup.Basic
+import TauCeti.Geometry.Lie.ContinuousFunctor
 
 /-!
 # Lie groups and the Lie algebra correspondence: target signatures
@@ -29,11 +32,16 @@ the whole group), and `Ad (lieExp X) = exp (ad X)` on left-invariant derivations
 (`LeftInvariantDerivation.Ad_lieExp`).
 
 Headline theorems of the README that are not statable at the pins, and what each lacks:
-
 * Layer 3, the global Baker–Campbell–Hausdorff series and its convergence, remainder and
   functoriality laws: the pins have no carrier for the degreewise Dynkin series (only the local
   germs `TauCeti.lieLocalBCH` and `NormedSpace.localBCH`), and a `sorry`'d function would be
   sorry'd data.
+* Layer 4, the coreflection of §4.3 (integration left adjoint to the Lie functor): the pins have
+  neither category nor the Lie functor, and the integration functor is data whose objects are the
+  groups of Lie's third theorem, so a `sorry`'d functor would be `sorry`'d data.
+* Layer 6, the equivalence `T ↦ ker(exp_T)` of §6.1 from compact connected commutative Lie groups
+  to finitely generated free `ℤ`-modules: the pins have neither category, and the functor is data;
+  its full faithfulness is stated (`existsUnique_continuousMonoidHom_lieMap_ker`).
 * Layer 6, the identification of the geometric Weyl group `N_G(T)/T` with `RootPairing.weylGroup`
   of the compact real root datum, and the positive-root form `∏ |1 − α(t)⁻¹|²` of the Weyl
   density: no root datum is attached to a compact Lie group at the pins; `TauCeti.Lie.weylDensity`
@@ -137,6 +145,54 @@ theorem exists_immersedLieSubgroup_lieSubalgebra
 
 end Integration
 
+section Correspondence
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type v} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+  {G : Type w} [TopologicalSpace G] [ChartedSpace H G]
+  [Group G] [LieGroup I ∞ G] [T2Space G]
+
+-- `LieSubalgebra.integralLeafSubgroup` takes an `IsManifold I (1 + 1) G` instance, which instance
+-- search does not identify with the `IsManifold I 2 G` instance of `LieGroup I ∞ G`.
+local instance : IsManifold I (1 + 1) G := inferInstanceAs (IsManifold I 2 G)
+
+/-- **Naturality of the correspondence**: a smooth homomorphism maps the integral leaf subgroup of
+`𝔥` onto the integral leaf subgroup of the image of `𝔥` under its Lie map. README, §4.4. -/
+theorem map_integralLeafSubgroup
+    {E' : Type u'} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
+    {H' : Type v'} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless]
+    {G' : Type w'} [TopologicalSpace G'] [ChartedSpace H' G'] [Group G'] [LieGroup I' ∞ G']
+    [T2Space G']
+    (φ : ContMDiffMonoidMorphism I I' ∞ G G')
+    (𝔥 : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
+    (𝔥.integralLeafSubgroup (I := I)).map φ.toMonoidHom =
+      (𝔥.map (lieMap φ)).integralLeafSubgroup (I := I') := sorry
+
+/-- **Normal subgroups and ideals**: in a connected Lie group, a connected immersed Lie subgroup is
+normal exactly when its Lie algebra is an ideal. README, §4.4. -/
+theorem normal_iff_exists_lieIdeal [ConnectedSpace G] {K : Subgroup G}
+    (hK : TauCeti.Lie.IsImmersedLieSubgroup (I := I) K) :
+    K.Normal ↔ ∃ 𝔞 : LieIdeal ℝ (LeftInvariantDerivation I G),
+      (𝔞 : LieSubalgebra ℝ (LeftInvariantDerivation I G)) =
+        TauCeti.Lie.lieSubalgebraOfSubgroup (I := I) K := sorry
+
+/-- **The Lie algebra of the integral leaf subgroup** of `𝔥` is `𝔥`, with no closedness
+assumption: the identity in which the route of §4.1 ends. README, §§4.1 and 4.4. -/
+theorem lieSubalgebraOfSubgroup_integralLeafSubgroup
+    (𝔥 : LieSubalgebra ℝ (LeftInvariantDerivation I G)) :
+    TauCeti.Lie.lieSubalgebraOfSubgroup (I := I) (𝔥.integralLeafSubgroup (I := I)) = 𝔥 := sorry
+
+/-- **The Galois connection**: for every Lie subalgebra `𝔥` and every subgroup `Q`, closed or
+not, `integralLeafSubgroup 𝔥 ≤ Q ↔ 𝔥 ≤ lieSubalgebraOfSubgroup Q`. With
+`lieSubalgebraOfSubgroup_integralLeafSubgroup` it is a Galois coinsertion. Joins of connected
+immersed subgroups are therefore the abstract subgroups they generate. README, §4.4. -/
+theorem gc_integralLeafSubgroup_lieSubalgebraOfSubgroup :
+    GaloisConnection
+      (fun 𝔥 : LieSubalgebra ℝ (LeftInvariantDerivation I G) ↦ 𝔥.integralLeafSubgroup (I := I))
+      (TauCeti.Lie.lieSubalgebraOfSubgroup (I := I)) := sorry
+
+end Correspondence
+
 /-- **Lie's third theorem**: every finite-dimensional real Lie algebra is `Lie(G)` for a
 simply-connected Lie group `G`, stated as existence of a Lie group whose left-invariant derivations
 are Lie-isomorphic to `L`. Kirillov, online author copy, Thm. 3.48; README, §4.2. -/
@@ -186,6 +242,33 @@ theorem lieExp_surjective_of_isNilpotent [ConnectedSpace G]
 end Covers
 
 /-! ## Layer 6: maximal tori, the Weyl group, and Weyl integration -/
+
+section Tori
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  {H : Type v} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {G : Type w} [TopologicalSpace G] [ChartedSpace H G]
+  [Group G] [LieGroup I ∞ G] [T2Space G] [BoundarylessManifold I G]
+  [IsMulCommutative G] [CompactSpace G] [ConnectedSpace G]
+  {E' : Type u'} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
+  {H' : Type v'} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
+  {G' : Type w'} [TopologicalSpace G'] [ChartedSpace H' G']
+  [Group G'] [LieGroup I' ∞ G'] [T2Space G'] [BoundarylessManifold I' G']
+  [IsMulCommutative G'] [CompactSpace G'] [ConnectedSpace G']
+
+/-- **Tori and their exponential lattices** (full faithfulness): for compact connected
+commutative Lie groups `G` and `G'`, every additive map between the kernels of their exponentials
+is the restriction of the Lie map of exactly one continuous homomorphism `G →ₜ* G'`. With
+essential surjectivity onto finitely generated free `ℤ`-modules this is the equivalence
+`T ↦ ker(exp_T)` of the README, §6.1; for `Circle` the kernel is `2πℤ`, and `z ↦ z²` restricts to
+multiplication by `2`. -/
+theorem existsUnique_continuousMonoidHom_lieMap_ker
+    (g : (TauCeti.lieExpAddMonoidHom (I := I) (G := G)).ker →+
+      (TauCeti.lieExpAddMonoidHom (I := I') (G := G')).ker) :
+    ∃! f : G →ₜ* G', ∀ X : (TauCeti.lieExpAddMonoidHom (I := I) (G := G)).ker,
+      ContinuousMonoidHom.lieMap (I := I) (I' := I') f X = g X := sorry
+
+end Tori
 
 section Structure
 

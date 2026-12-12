@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"AdaptiveTimeSteppingForODEs","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"Bogacki–Shampine 3(2) pair and order checks, asymptotic exactness, the zero-indicator counterexample, the Heun–Euler Lipschitz bound","state":"partial"},{"id":"Layer 2","remaining":"meshwise Grönwall residual bound, budget recurrence, Euler and Heun certificates","state":"untouched"},{"id":"Layer 3","remaining":"residual-envelope acceptance; proposal factor, trial transitions, AdaptiveState and adaptiveRun","state":"partial"},{"id":"Layer 4","remaining":"acceptedStep_spec, the componentwise small-step bound, adaptiveRun_completion and indicatorRun_completion","state":"partial"},{"id":"Layer 5","remaining":"global reconstruction tolerance and nodal error convergence under a step cap","state":"untouched"}],"readme_sha":"98984d91a027653498a1f989ea2c22913bc80301980b4c0fd454ec788b2b08b3","roadmap":"AdaptiveTimeSteppingForODEs","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+# Status: AdaptiveTimeSteppingForODEs
+
+This file documents the status of the AdaptiveTimeSteppingForODEs roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** No layer is finished. Layers 1, 3 and 4 each have their first pieces: embedded pairs with the reliability identity, componentwise tolerance scaling, and local termination of geometric rejection. The continuous reconstructions of Layer 2, step proposals and the adaptive run, the finite-progress theorems and all of Layer 5 have not been started.
+
+### Named results
+
+- **Local termination of geometric rejection** — if every admissible step up to some `δ > 0` is accepted, then shrinking a trial step by a fixed factor `θ ∈ (0,1)` from `H > 0` reaches a first accepted trial. That trial comes no later than any index `k` with `θᵏH ≤ δ`, and it has length at least `min H (θδ)`. See [`exists_firstAccepted`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Adaptive/Rejection.html#TauCeti.exists_firstAccepted), [`FirstAccepted.le_of_pow_mul_le`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Adaptive/Rejection.html#TauCeti.FirstAccepted.le_of_pow_mul_le) and [`FirstAccepted.min_le_pow_mul`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Adaptive/Rejection.html#TauCeti.FirstAccepted.min_le_pow_mul).
+- **Termination from a local power bound** — an indicator with `η(h) ≤ C hʳ` near zero, where `r ≠ 0`, satisfies the small-step hypothesis for any positive threshold, so the rejection loop terminates. A companion lemma handles error per unit time when `r ≥ 2`. See [`exists_firstAccepted_of_le_mul_pow`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Adaptive/Rejection.html#TauCeti.exists_firstAccepted_of_le_mul_pow) and [`exists_pos_forall_le_mul_of_le_mul_pow`](https://taucetiproject.org/docs/TauCeti/Analysis/Real/LocalPowerBounds.html#TauCeti.exists_pos_forall_le_mul_of_le_mul_pow).
+- **Conditional reliability of an embedded difference** — a bound on the higher-order local error gives two-sided bounds on the lower-order local error, centred at the norm of the embedded difference. The bounds come from the identity `e_L − Δ = e_H`. See [`norm_embeddedError_bounds_of_highError_bound`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Adaptive/Reliability.html#TauCeti.norm_embeddedError_bounds_of_highError_bound).
+- **Exact componentwise acceptance test** — for positive scales, the normalised indicator is at most one exactly when every component satisfies `|Δᵢ| ≤ sᵢ`. The indicator does not change when the units of a component change. See [`scaledError_le_one_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Adaptive/Tolerance.html#TauCeti.scaledError_le_one_iff) and [`scaledError_mul_left`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Adaptive/Tolerance.html#TauCeti.scaledError_mul_left).
+
+### Notable definitions and infrastructure
+
+- **Embedded Runge–Kutta pairs** — an explicit supplier tableau together with a second weight vector, where both outputs share one set of stages. The difference between the outputs is the step size times the stages weighted by the difference of the weights. That makes the later indicator bounds pure algebra. See [`EmbeddedPair`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Embedded.html#TauCeti.EmbeddedPair) and [`EmbeddedPair.highOutput_sub_lowOutput`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Embedded.html#TauCeti.EmbeddedPair.highOutput_sub_lowOutput).
+- **The Heun–Euler pair** — its lower output is the explicit Euler step, and its difference is `(h/2)(k₂ − k₁)`. This is the identity the uniform Heun–Euler indicator bound of 1.3 will start from. See [`heunEulerPair`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Embedded.html#TauCeti.heunEulerPair) and [`heunEulerPair_highOutput_sub_lowOutput`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/RungeKutta/Embedded.html#TauCeti.heunEulerPair_highOutput_sub_lowOutput).
+- **First accepted trial** — [`FirstAccepted`](https://taucetiproject.org/docs/TauCeti/Analysis/ODE/Adaptive/Rejection.html#TauCeti.FirstAccepted) records that a trial is accepted and every earlier trial was rejected, and it is identified with `Nat.find`. The planned `acceptedStep` construction will be built on it.
+
+### Roadmap coverage
+
+Layers 1, 3 and 4 are partial. In **Layer 1**, the shared-stage identity and the Heun–Euler pair are in place, along with the reliability identity and two-sided bounds of 1.2. Still missing are the Bogacki–Shampine 3(2) pair, the order verification and the last-stage endpoint property of 1.1; asymptotic exactness and the counterexample of 1.2; and the Lipschitz bound of 1.3. In **Layer 3**, the componentwise scaling of 3.1 is done, but acceptance from a residual certificate and everything in 3.2 (proposal factor, trial transitions, `AdaptiveState`, `adaptiveRun`) have not landed. In **Layer 4**, local termination and its power-bound derivation (4.1) are proved for an abstract indicator. The normalised componentwise version of the small-step bound, `acceptedStep_spec`, and the finite-progress theorems of 4.2 and 4.3 are open. **Layers 2 and 5** are untouched.
+
+## The frontier
+
+- **Heun–Euler indicator bound (1.3)** — prove `‖Δ‖ ≤ (M_t + L‖f(t,u)‖)h²/2` from the difference identity that has already landed. This is the concrete exponent-two bound that 4.3 needs.
+- **Bogacki–Shampine pair and order checks (1.1)** — instantiate the 3(2) pair and verify orders two/one and three/two, including failure of the next order. This needs the supplier's order conditions from OneStepMethodsForODEs.
+- **Proposals and the adaptive run (3.2)** — define the clipped proposal factor, trial transitions, `acceptedStep` (on top of `FirstAccepted`) and `adaptiveRun`. This is the prerequisite for every completion theorem.
+- **Finite progress (4.2, 4.3)** — prove the uniform lower bound on accepted step length and completion at `T`. Both are blocked on 3.2.
+- **Residual certificates (Layer 2)** — the meshwise Grönwall bound and the Euler/Heun reconstructions have not been started. They are independent of the controller work and are prerequisites for Layer 5.

@@ -53,7 +53,8 @@ Bruhat, and the Cartan, Iwasawa and `KAK` decompositions. The next section gives
 ## How to read the build
 
 The layers come in three groups, ordered by their *Needs:* lines: a target uses only its own and earlier
-layers, except that Lie's third theorem (§4.2) uses the universal cover of §5.1.
+layers, except that Lie's third theorem (§4.2) and the counit of the adjunction of §4.3 use the
+construction of the universal cover in §5.1, which does not depend on Layer 4.
 
 - **The Lie functor, from groups to algebras (Layers 0–3).** Layer 0 fixes the Lie algebra, the
   exponential map and one-parameter subgroups; Layer 1 the adjoint representations and the
@@ -650,7 +651,8 @@ DifferentialGeometry 4.3–4.4 (Frobenius and leaves; Tau Ceti `TauCeti.IsInvolu
   subgroup of `iℝ` but whose source is not the circle; the bijection up to isomorphism needs
   injectivity. Dropping connectedness would admit the discrete group `X = SL₂(ℤ)` with
   `K = SL₂(ℤ)`, a countable immersed subgroup with `lieSubalgebraOfSubgroup K = 0`, whose Lie
-  algebra integrates to `{1}`; connectedness is what makes `𝔥 ↦ integralLeafSubgroup 𝔥` injective.
+  algebra integrates to `{1}`; connectedness is what makes a subgroup with given Lie algebra
+  unique, so that `K ↦ lieSubalgebraOfSubgroup K` is injective on immersed subgroups.
   The immersion field is the only smoothness condition: a `ℚ`-linear automorphism of `X = ℝ = G`
   exchanging two Hamel basis vectors is an injective homomorphism of a connected group onto `K = ℝ`
   that is not continuous. For a smooth injective homomorphism the injectivity of the differential
@@ -690,11 +692,115 @@ surjectivity) this is the equivalence `SimplyConnLieGrp ≃ FinDimLieAlg` (Kiril
 copy, Thm. 3.38 and Cors. 3.49–3.50).
 *Needs:* §§3.1–3.2, §4.1; for the second route §3.3's Tau Ceti `TauCeti.lieLocalBCH`.
 
+State the equivalence as a coreflection. Neither pin has the categories, so define them here.
+The names in this paragraph are proposals, and `Suggested.lean` does not state them: a category of
+finite-dimensional real Lie groups and smooth homomorphisms (say LieGroupCat), a category of
+finite-dimensional real Lie algebras and Lie-algebra homomorphisms (say FGLieAlgCat), and the Lie
+functor between them, built from §3.1's `lieMap`, `lieMap_id` and `lieMap_comp`. Define the
+integration functor Γ in the other direction, sending `L` to the simply connected group of Lie's
+third theorem (§4.2) and a Lie-algebra homomorphism to the smooth homomorphism that
+`exists_monoidHom_of_lieHom` gives, unique by §3.2's `lieMap_injective`. Prove that Γ is left
+adjoint to the Lie functor: with a chosen identification `e_L : Lie (Γ L) ≅ L`, the hom-set
+bijection `(Γ L ⟶ H) ≃ (L ⟶ Lie H)` sends `f` to `Lie f ∘ e_L⁻¹`, bijective by
+`exists_monoidHom_of_lieHom` and `lieMap_injective`. A smooth homomorphism out of the connected
+`Γ L` lands in the identity component `H⁰`, so the bijection holds for every target `H`. The unit
+is an isomorphism, so Γ is fully faithful with essential image the simply connected groups. The
+counit at `H` is the composite `Γ (Lie H) → H⁰ ↪ H` of the universal covering homomorphism of `H⁰`
+(§5.1, the construction of the cover) with the inclusion. The equivalence of the simply connected
+groups with the finite-dimensional Lie algebras is the restriction of this adjunction. Lie's third
+theorem as stated in §4.2 produces a group, model and chart space in the universe of `L`, so state
+Γ and the adjunction for Lie algebras in a universe `u` and the groups whose carrier, model and
+chart space all lie in `u`.
+*Needs:* §§3.1–3.2 and the morphism theorem above; §4.2 for the objects of `Γ`; §5.1's
+construction of the universal cover, which does not use §4.3, for the counit.
+
 **Checks.**
 - `G = ℝ`, `G' = Circle`, `Lie(Circle) ≅ ℝ` by `circleLieAlgebraEquiv`: the Lie-algebra map
   `x ↦ cx` integrates to `t ↦ Circle.exp (ct)` for every real `c`. For the source `Circle` instead,
   only the integers `c` integrate, since `Circle.exp (c · 2π) = 1` is needed: simple connectedness of
   the source is used.
+
+### 4.4 The Galois coinsertion, naturality and normal subgroups
+
+These results hold for every finite-dimensional real Lie group, refine §4.1 and do not use
+§§4.2–4.3. Where a step uses the leaf topology of §4.1, apply it in the identity component `G⁰`,
+which is second-countable, being connected and hence σ-compact, and contains every connected
+immersed subgroup. Sources: Kirillov, online author copy, Thm. 3.19(2), for the normal-subgroup
+criterion, stated there for closed subgroups and without the connectedness of `G` that its converse
+needs (see the Checks); Knapp, Ch. I, §10, for the image of a smooth homomorphism as an analytic
+subgroup, which is the range formula; Neeb, Rem. II.6.5(b) and Problem IV.1, for the identification
+of `integralLeafSubgroup (lieSubalgebraOfSubgroup Q)` with the arc-component of `Q`.
+
+*The Galois coinsertion.* Prove `gc_integralLeafSubgroup_lieSubalgebraOfSubgroup`: for every Lie subalgebra
+`𝔥 ≤ 𝔤` and every subgroup `Q ≤ G`, closed or not,
+`integralLeafSubgroup 𝔥 ≤ Q ↔ 𝔥 ≤ lieSubalgebraOfSubgroup Q`, and prove
+`lieSubalgebraOfSubgroup_integralLeafSubgroup`: `lieSubalgebraOfSubgroup (integralLeafSubgroup 𝔥)
+= 𝔥`, the identity in which §4.1's route ends. Package the two as a `GaloisCoinsertion`. Route:
+`→` is `TauCeti.Lie.lieSubalgebraOfSubgroup_mono` together with that identity. `←` uses §2.1's
+`mem_lieSubalgebraOfSubgroup_iff`, which puts `lieExp X` in `Q` for every `X ∈ 𝔥`, and the
+generation of the integral leaf subgroup by `lieExp '' 𝔥` as an abstract subgroup, which follows
+from §4.1's leaf topology: the leaf is connected, and the exponentials of `𝔥` fill a neighbourhood
+of `1` in it. The fixed points on the group side are the connected immersed subgroups, which makes
+§4.1's bijection an order isomorphism, and `Q ↦
+integralLeafSubgroup (lieSubalgebraOfSubgroup Q)` is the largest connected immersed subgroup
+contained in `Q`. Read off the lattice operations from the adjunction:
+- the left adjoint preserves joins, so `integralLeafSubgroup (⨆ i, 𝔥 i) = ⨆ i, integralLeafSubgroup
+  (𝔥 i)` in `Subgroup G`. The join of connected immersed subgroups is the abstract subgroup they
+  generate, with no closure taken;
+- the right adjoint preserves meets, so `lieSubalgebraOfSubgroup (⨅ i, Q i) = ⨅ i,
+  lieSubalgebraOfSubgroup (Q i)` for arbitrary subgroups, extending
+  `TauCeti.Lie.lieSubalgebraOfSubgroup_inf` beyond closed ones. The meet of connected immersed `K`
+  and `L` is `integralLeafSubgroup (𝔨 ⊓ 𝔩)`, the largest connected immersed subgroup contained in
+  `K ⊓ L`.
+*Needs:* §2.1, §4.1.
+
+*Naturality.* For a smooth homomorphism `φ : G → G'` and a Lie subalgebra `𝔥 ≤ 𝔤`, prove
+`map_integralLeafSubgroup`:
+`(integralLeafSubgroup 𝔥).map φ = integralLeafSubgroup (𝔥.map (lieMap φ))`, and for connected
+`G` the range formula `φ.range = integralLeafSubgroup (lieMap φ).range`; for general `G` the
+latter describes `φ(G⁰)`. Route: both sides are generated by exponentials (the generation step
+of the Galois coinsertion above), `Subgroup.map` commutes with
+`Subgroup.closure`, and `map_lieExp` moves the exponential across `φ`. With the Galois coinsertion,
+for connected immersed `K ≤ G` and an arbitrary subgroup `Q' ≤ G'`,
+`K.map φ ≤ Q' ↔ K ≤ integralLeafSubgroup ((lieSubalgebraOfSubgroup Q').comap (lieMap φ))`, by
+`LieSubalgebra.map_le_iff_le_comap`. For closed `Q'`, the subgroup `φ⁻¹ Q'` is closed, hence
+embedded (§2.2), with Lie algebra the preimage under `lieMap φ` of that of `Q'`. So the right-hand
+side is the identity component of `φ⁻¹ Q'`.
+*Needs:* §§0.3, 3.1, 4.1 and the Galois coinsertion above; §2.2 for the closed-preimage
+identification.
+
+*Normal subgroups.* For connected `G`, prove `normal_iff_exists_lieIdeal`: a connected immersed
+subgroup `K` is normal exactly when `lieSubalgebraOfSubgroup K` is an ideal; the forward
+implication needs no connectedness of `G`. Route: first,
+`lieSubalgebraOfSubgroup (g K g⁻¹) = Ad g (lieSubalgebraOfSubgroup K)` for every subgroup `K`, from
+`TauCeti.Lie.conj_lieExp` and §2.1. By this and injectivity of the correspondence, `K` is normal
+exactly when `Ad g` preserves `𝔨` for every `g`. If every `Ad (lieExp (t • X))` preserves `𝔨`,
+differentiating at `t = 0` (`TauCeti.Lie.hasDerivAt_Ad_lieExp_smul_apply_zero`, with `𝔨` closed as
+a finite-dimensional subspace) gives `⁅X, 𝔨⁆ ⊆ 𝔨`. Conversely,
+`Ad (lieExp X) = exp (ad X)` (`LeftInvariantDerivation.Ad_lieExp`) preserves an ideal, and
+connected `G` is generated by exponentials (§3.2).
+*Needs:* §§1.1–1.3, §2.1, §3.2, §4.1 and naturality above.
+
+**Checks.**
+- `G = (ℝ/ℤ)²` is abelian: every Lie subalgebra is an ideal and every subgroup is normal,
+  including the dense irrational line, which is not closed.
+- `G = SU(2)` and `K` the diagonal circle: `𝔨 = 𝔲(1)` is not an ideal of `𝔰𝔲(2)`, and `K` is not
+  normal.
+- Connectedness of `G` is needed for the reverse implication. In `G = ℝ² ⋊ ℤ/2`, with `ℤ/2`
+  swapping the coordinates, `𝔤 = ℝ²` is abelian, so `𝔨 = ℝ × 0` is an ideal, but `K = ℝ × 0` is
+  not normal: the swap moves it to `0 × ℝ`.
+- Connectedness of the source is needed for the range formula. For `φ = id` on the discrete group
+  `ℤ/2`, the range is the whole group while the integral leaf subgroup of the zero Lie algebra is
+  trivial.
+- The meet is not the intersection. In `(ℝ/ℤ)²` the circles `t ↦ (t, 0)` and `t ↦ (t, 2t)` meet in
+  the two points `(0, 0)` and `(1/2, 0)`, while their Lie algebras meet in `0` and the meet is
+  trivial.
+- The join is not the product set. In the Heisenberg group, the product of the two horizontal
+  one-parameter subgroups is a two-dimensional subset, but the join of their Lie algebras is the
+  whole three-dimensional Heisenberg algebra, and the join of the subgroups is the whole group.
+- The join is not the closure. In `(ℝ/ℤ)³` the lines of slopes `(1, √2, 0)` and `(0, 1, √3)` span
+  a plane meeting `ℤ³` only in `0`, whose image `K ⊔ L` is a dense, non-closed immersed subgroup of
+  dimension two. The closure of `K ⊔ L` is the whole torus, which is strictly larger.
 
 ### Examples
 
@@ -724,15 +830,12 @@ kernel of `p` is central (`TauCeti.UniversalCover.ker_projHom_le_center`) and di
 of `G` are the continuous homomorphisms out of `G̃` that kill `ker p`
 (`TauCeti.UniversalCover.homEquivKerProjHom`, with its Lie-map form
 `TauCeti.UniversalCover.lieMap_homEquivKerProjHom_symm`). This construction is independent of Lie's
-third theorem and is the input Layer 4 draws on. Prove the refinement of §4.3 to connected sources:
-for connected `G`, a Lie-algebra homomorphism `f : 𝔤 → 𝔤'` is `lieMap φ` for a smooth `φ : G →* G'`
-if and only if the homomorphism `G̃ → G'` integrating `f ∘ lieMap p` (§4.3) is trivial on `ker p`,
-and then `φ` is unique.
-*Needs:* §4.3; Tau Ceti as named.
+third theorem and of all of Layer 4, and is the input Layer 4 draws on; the refinement of §4.3 to
+connected sources that it makes possible is §5.5.
+*Needs:* Tau Ceti as named.
 
 **Checks.**
-- `G = Circle`: `G̃ = ℝ`, `ker p = 2πℤ ≅ π₁(S¹) = ℤ`, and the homomorphism `x ↦ cx` of Lie algebras
-  descends to `Circle → Circle` exactly for integer `c`, as in §4.3.
+- `G = Circle`: `G̃ = ℝ` and `ker p = 2πℤ ≅ π₁(S¹) = ℤ`.
 - `G = SO(3)`: `G̃ = SU(2)` and `ker p = {±1}`, central of order two.
 
 ### 5.2 Centres, adjoint quotients and marked global forms
@@ -850,6 +953,19 @@ possibly infinite-dimensional scope and the Casimir comparison.
   polynomials of degree at most one: faithfulness needs the action on all smooth functions, not on
   a finite-dimensional space of them.
 
+### 5.5 Integration on connected sources
+
+Prove the refinement of §4.3 to connected sources: for connected `G` with universal cover
+`p : G̃ →* G` (§5.1), a Lie-algebra homomorphism `f : 𝔤 → 𝔤'` is `lieMap φ` for a smooth
+`φ : G →* G'` if and only if the homomorphism `G̃ → G'` integrating `f ∘ lieMap p` (§4.3) is trivial
+on `ker p`, and then `φ` is unique (Kirillov, online author copy, Thms. 2.5 and 3.38, and the
+remark after Thm. 4.3).
+*Needs:* §4.3; §5.1.
+
+**Checks.**
+- `G = Circle`, `G̃ = ℝ`, `ker p = 2πℤ`: the homomorphism `x ↦ cx` of Lie algebras descends to
+  `Circle → Circle` exactly for integer `c`, as in §4.3.
+
 ### Examples
 
 - Connected integrations of `𝔰𝔩₂(ℝ)` with centre `Z(U) ≅ ℤ`: `PSL₂(ℝ) = U/Z(U)`, `SL₂(ℝ) = U/2ℤ` and the
@@ -954,6 +1070,34 @@ equality `C_G(T) = T` of §6.7.
   centralizer before `C_G(T) = T` is proved.
 - The character criterion on the circle: `t = e^{2πiθ}` generates a dense subgroup iff `θ` is
   irrational, iff `tⁿ ≠ 1` for every `n ≠ 0`, the characters of the circle being `z ↦ zⁿ`.
+
+*Tori and lattices.* Prove that `T ↦ ker(exp_T)` is an equivalence from compact connected
+commutative Lie groups to finitely generated free ℤ-modules. Neither pin has the categories; take
+the full subcategory of §4.3's category of Lie groups on the compact connected commutative groups,
+and the full subcategory of `ModuleCat ℤ` on the finitely generated free modules. The functor sends
+`T` to `(TauCeti.lieExpAddMonoidHom).ker.toIntSubmodule`, a full lattice in `𝔱`
+(`TauCeti.isZLattice_ker_lieExpAddMonoidHom`), and a homomorphism `f` to the restriction of its Lie
+map, which carries kernel into kernel by `ContinuousMonoidHom.map_lieExp`. Full faithfulness is
+`existsUnique_continuousMonoidHom_lieMap_ker`: every additive map of exponential kernels is the
+restriction of `lieMap f` for exactly one continuous homomorphism `f`. Route: uniqueness is
+`ContinuousMonoidHom.lieMap_injective`, as the kernel spans `𝔱`
+(`TauCeti.span_ker_lieExpAddMonoidHom_eq_top`); for existence extend the map `ℝ`-linearly to `L`, a
+Lie map since both algebras are abelian, and descend it through
+`TauCeti.lieExpQuotientKerContinuousAddEquiv` to `f` with `f (lieExp Y) = lieExp (L Y)`. As also
+`f (lieExp Y) = lieExp (lieMap f Y)` (`ContinuousMonoidHom.map_lieExp`), the one-parameter
+subgroups `t ↦ lieExp (t • L X)` and `t ↦ lieExp (t • lieMap f X)` coincide for each `X`, and the
+uniqueness of §0.3 gives `lieMap f = L`. Essential surjectivity: `ℤⁿ` is the kernel of the
+`n`-fold product of circles (Mathlib's `Prod.instLieGroup`; the one-point group for `n = 0`).
+(Knapp, Cor. 1.103(c), for the objects; Knapp, Prop. 4.58, for the morphisms into `Circle`, by the
+same descent.)
+*Needs:* §§0.3, 3.1–3.2, §4.3's category of Lie groups; Tau Ceti as named.
+
+**Checks** for the lattice equivalence.
+- `Circle`, with `Lie(Circle) ≅ ℝ` by `circleLieAlgebraEquiv`, goes to the kernel `2πℤ ≅ ℤ`, and
+  `z ↦ z²` goes to multiplication by `2`.
+- Connectedness is needed: the finite group `ℤ/2` and the trivial group both have kernel `0`, and
+  the identity and the trivial endomorphism of `ℤ/2` have the same restriction.
+- Compactness is needed: `ℝ` has kernel `0`, and every `t ↦ ct` restricts to the zero map.
 
 ### 6.2 Homogeneous-space floor
 
@@ -1199,7 +1343,7 @@ For `SU(2)` this recovers CompactGroups §E.4 (Tau Ceti `TauCeti.SU2.weyl_integr
 
 ### Dependencies
 
-Layers 0–5A; §2.4 and §4.3 for §6.6. CompactGroups §§0.1, 6.2 and E.1–E.4.
+Layers 0–5A; §4.3 for §6.1's lattice equivalence; §2.4 and §4.3 for §6.6. CompactGroups §§0.1, 6.2 and E.1–E.4.
 SmoothBundlesConnections B1.1 and B1.4. DifferentialGeometry 10.2–10.5. RootSystems through Tau
 Ceti's chamber theorems. Mathlib root pairings, Killing Lie algebras and Haar measure.
 
@@ -1872,7 +2016,7 @@ those results. The compact semisimple finite-centre branch is a separate applica
 integrated positive Cartan involution and its adjoint model, with its own finite-cover hypotheses. A
 circle with inversion and compact fixed group `{±1}` is not such compatible central data.
 (Knapp, Ch. VI, §3.)
-*Needs:* §9.1; CotangentLagrangian C2.0–C2.1 for the matrix applications; Tau Ceti as named.
+*Needs:* §9.1; CotangentLagrangian §§2.0–2.1 for the matrix applications; Tau Ceti as named.
 
 **Checks** for the Cartan datum (`FiniteCartanMatrixModel`, `CartanInvolution`).
 - `G = H = GL_n(ℝ)`, `π = id`, `θ` the transpose-inverse: `K = O(n)`, `𝔭` the symmetric matrices, and
@@ -2075,12 +2219,15 @@ and 7), GeometricQuantization (Layers 6, 7 and 8), GeneralizedCohomology (Layer 
 This roadmap owns the targets of the layers above: the derivative of the exponential map (§1.4); the
 Lie algebra of an arbitrary subgroup (§2.1), the transport of the matrix groups to Mathlib's names and
 the simple connectedness of `SU(2)` (§§2.3–2.4); the Baker–Campbell–Hausdorff series (§3.3); the
-integration theorems (§§4.1–4.3, 5.1); centres, adjoint groups and connected integrations (§5.2); the
+integration theorems (§§4.1–4.4, 5.1, 5.5); centres, adjoint groups and connected integrations (§5.2); the
 nilpotent BCH groups (§5.3); central characters (§5.4); the compact invariant metric (§5A.1); the
-maximal-torus theorems, the compact root system, the rank-one representatives, the Weyl group
-comparison and the Weyl integration formula (§§6.1, 6.3–6.9); all of Layers 7, 8 and 9. Of the lower
-analytic dictionary of §7.9 it owns the reductive part: the central torus, the derived subgroup and
-the central multiplication.
+equivalence of tori with their exponential lattices and the maximal-torus theorems, the compact
+root system, the rank-one representatives, the Weyl group comparison and the Weyl integration
+formula (§§6.1, 6.3–6.9); all of Layers 7, 8 and 9. Of the lower analytic dictionary of §7.9 it
+owns the reductive part: the central torus, the derived subgroup and the central multiplication.
+The character duality of ConvexityToric T1 is the case of §6.1's lattice equivalence with target
+`Circle`, whose exponential on `Lie(Circle) ≅ ℝ` has kernel `2πℤ`; its 2π normalization and its
+restriction, quotient and integral basis-change formulas are T1's.
 
 **Already in the library.** The following are proved at the pins and are used above by name (the
 exact declarations are in the supplier contracts below):
@@ -2160,7 +2307,9 @@ are outside this roadmap.
   `Matrix.exp_zsmul`, `Matrix.isUnit_exp`, `Matrix.exp_units_conj`, `Matrix.exp_conj`,
   `Matrix.BlockTriangular.exp`; `Circle`, `Circle.exp`, `Circle.exp_zero`, `Circle.exp_add`, `AddCircle`,
   `AddCircle.haarAddCircle`.
-- Lie algebras: `LieRing`, `LieAlgebra`, `LieHom`, `LieEquiv`, `LieSubalgebra`, `LieIdeal`,
+- Orders: `GaloisConnection`, `GaloisCoinsertion`.
+- Lie algebras: `LieRing`, `LieAlgebra`, `LieHom`, `LieEquiv`, `LieSubalgebra`,
+  `LieSubalgebra.map_le_iff_le_comap`, `LieIdeal`,
   `LieAlgebra.ad` with `LieAlgebra.ad_apply`, `LieDerivation.ad_ker_eq_center`, `LieAlgebra.center`,
   `LieAlgebra.derivedSeries`, `LieRing.IsNilpotent`, `LieAlgebra.IsSemisimple`, `killingForm`,
   `LieAlgebra.IsKilling`, `LieSubalgebra.IsCartanSubalgebra`, `LieAlgebra.IsKilling.rootSystem`,
@@ -2214,6 +2363,7 @@ recorded with them; "standing" means a finite-dimensional real model and `LieGro
 - *Subgroups* (`Geometry/Lie/Subgroup/`): `TauCeti.Lie.lieSubalgebraOfSubgroup` (the Lie subalgebra
   generated by the directions of one-parameter subgroups in `K`, for every subgroup),
   `TauCeti.Lie.mem_lieSubalgebraOfSubgroup` (closed `K`), `TauCeti.Lie.lieSubalgebraOfSubgroup_top`,
+  `TauCeti.Lie.lieSubalgebraOfSubgroup_mono`, `TauCeti.Lie.lieSubalgebraOfSubgroup_inf`,
   `TauCeti.Lie.lieSubalgebraOfSubgroup_le_comap_Ad_sub_id`; `TauCeti.Lie.EmbeddedLieSubgroupData`,
   `TauCeti.Lie.isEmbeddedLieSubgroup_of_isClosed`,
   `TauCeti.Lie.nonempty_embeddedLieSubgroupData_lieSubalgebraOfSubgroup_of_isClosed`,
