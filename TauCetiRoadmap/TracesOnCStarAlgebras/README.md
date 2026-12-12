@@ -127,7 +127,7 @@ Define traces and faithfulness as in Conventions (Dixmier 1963, Définition 2, p
   and suprema of upward directed families of traces are traces.
 
 *Needs:* Mathlib `CFC.sqrt`, the nonunital continuous functional calculus and the `StarOrderedRing`
-order, `Unitization ℂ B`; VonNeumannAlgebras V0 for the boundedness of positive functionals.
+order, `Unitization ℂ B`; VonNeumannAlgebras Layer 0 for the boundedness of positive functionals.
 
 **Checks.**
 
@@ -252,7 +252,7 @@ conjugate-linear isometric involution `J_τΛ(x) = Λ(x*)` with `J_τπ_τ(a)J_�
   `π_τᵒᵖ(Bᵒᵖ)'' = M_τ'`, and `J_τ M_τ J_τ = M_τ'` (V11's Tomita theorem for the full closure of
   `𝔄_τ`, with `R_l(𝔄_τ'') = R_l(𝔄_τ)`).
 
-*Needs:* Tr1.1–Tr1.2; CStarAlgebras C1.5; VonNeumannAlgebras V1, V11; Tau Ceti
+*Needs:* Tr1.1–Tr1.2; CStarAlgebras C1.5; VonNeumannAlgebras Layers 1, 11; Tau Ceti
 `NonUnitalStarAlgHom.IsNondegenerate`, `VonNeumannAlgebra.adjoin`.
 
 **Checks.**
@@ -295,7 +295,7 @@ conjugate-linear isometric involution `J_τΛ(x) = Λ(x*)` with `J_τπ_τ(a)J_�
   `M_ω`; for a tracial state of a unital algebra it is the vector trace of
   AmenableTracesOnCStarAlgebras §1.4.
 
-*Needs:* Tr2.1; VonNeumannAlgebras V1, V4, V6, V10.TracialLp, V11;
+*Needs:* Tr2.1; VonNeumannAlgebras Layers 1, 4, 6, §V10.TracialLp, Layer 11;
 CStarAlgebras C1.5; Mathlib `PositiveLinearMap.GNS`, `NonUnitalStarAlgHom.map_cfcₙ` and the
 order lemmas of the continuous functional calculus.
 
@@ -335,7 +335,7 @@ and `(π', θ')` are quasi-equivalent if a star isomorphism `Φ : π(B)'' → π
   semifinite trace on `M_n(M_τ)`; the ideal `M_n(𝔫_τ)` maps into `𝔫_{τ̄⊗Tr}` with strongly dense
   image, so `τ_n` is semifinite by the first item.
 
-*Needs:* Tr2.2; VonNeumannAlgebras V1, V4, V6.
+*Needs:* Tr2.2; VonNeumannAlgebras Layers 1, 4, 6.
 
 **Checks.**
 
@@ -460,7 +460,7 @@ Throughout, `τ` is a semifinite lower semicontinuous trace and `1 ≤ p < ∞`.
   `J₁(K_N)` with `|||x|||₁ = ‖x‖ + τ(|x|)` is the trace ideal of Hochs–Kaad–Schemaitat, §6.2.
 - Bounded traces: `J_p = B`, with `|||·|||_p` equivalent to `‖·‖`.
 
-*Needs:* Tr3.1–Tr3.3; VonNeumannAlgebras V1, V6, V10.TracialLp; NoncommutativeIntegration §1.5;
+*Needs:* Tr3.1–Tr3.3; VonNeumannAlgebras Layers 1, 6, §V10.TracialLp; NoncommutativeIntegration §1.5;
 OperatorTheory/OperatorIdeals Part B.
 
 **Checks.**
@@ -563,7 +563,7 @@ semicontinuous trace on an AF algebra is determined by its values on projections
 the bijection restricts, under `τ_*[1] = 1`, to CStarClassification §3.4's
 `T(A) ≅ S(K₀(A),[1])`.
 
-*Needs:* Tr4.2; CStarClassification Layer 2 and §3.4; OperatorKTheory K2.3; VonNeumannAlgebras V3.
+*Needs:* Tr4.2; CStarClassification Layer 2 and §3.4; OperatorKTheory K2.3; VonNeumannAlgebras Layer 3.
 
 **Checks.**
 

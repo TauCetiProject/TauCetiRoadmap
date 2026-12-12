@@ -2140,7 +2140,7 @@ The Yang–Mills calculus has the following API.
   vanishes on no nonzero a in the Coulomb slice: H_A¹=0 there, agreeing with
   the index count (3,0,3) below.
 
-*Needs:* SmoothBundlesConnections B3–B5; ComplexKahlerGeometry K5's Hodge
+*Needs:* SmoothBundlesConnections Layers 3–5; ComplexKahlerGeometry K5's Hodge
 star and L² pairing on forms; the energy normalization below.
 
 Build principal SU(2) connections and gauge transformations on
@@ -2181,7 +2181,7 @@ The connection, gauge quotient and BPST constructions have the following API.
 - A regular irreducible has central stabilizer {±1}, dimension 0; an S¹ reducible instead has dimension 1 and weight-two normal action.
 - A charge-one ASD bubble has energy 8π²; replacing it by a flat connection gives charge 0 and energy 0, not the same ideal bubble.
 
-*Needs:* SmoothBundlesConnections B1–B5 and this layer's Yang–Mills
+*Needs:* SmoothBundlesConnections Layers 1–5 and this layer's Yang–Mills
 calculus; ComplexKahlerGeometry K5; PseudodifferentialOperators P5–P7; the
 S⁴ chart and clutching comparison.
 
@@ -2240,7 +2240,7 @@ The deformation, stabilizer and Kuranishi constructions have the following API.
   6−0−12=−6=−3(1−8+9). The metric derivative at a flat is 0,
   so this example cannot become regular through metric transversality.
 
-*Needs:* SmoothBundlesConnections B1–B5 and this layer's Yang–Mills
+*Needs:* SmoothBundlesConnections Layers 1–5 and this layer's Yang–Mills
 calculus; ComplexKahlerGeometry K5's Hodge and Sobolev comparisons; PseudodifferentialOperators P5–P7's closed
 range and elliptic regularity; IndexTheory I4; the Coulomb slice above
 (Feehan–Leness §3.1, pp. 16–17).
@@ -2333,7 +2333,7 @@ The flat Maurer–Cartan and holonomy comparisons have the following API.
   dimension 12 each, and H⁰=0. Holonomy does not erase this obstruction.
 
 *Needs:* §5.1's Coulomb and Hodge splittings; AlgebraicTopology's
-local-coefficient cohomology; SmoothBundlesConnections B4–B5's Bianchi
+local-coefficient cohomology; SmoothBundlesConnections Layers 4–5's Bianchi
 identity and parallel transport; this layer's Yang–Mills energy identity.
 
 ### 5.2 Metric transversality on its positive-charge branch
@@ -2638,7 +2638,7 @@ The elimination-to-complex-incidence comparison and the marked boundary
 charts are additional proof targets; they are not conclusions of a
 numerical Euler-characteristic calculation.
 
-*Needs:* GroebnerGeometry G1's elimination and saturation;
+*Needs:* GroebnerGeometry Layer 1's elimination and saturation;
 AffineMorseLefschetz A0's projective zero loci and coefficient families;
 complex differentiation in the projective charts.
 

@@ -223,7 +223,7 @@ additive Karoubi completion alone does not supply infinite W* sums.
 
 *Needs:* Mathlib `Category`, `Preadditive`, `Linear`, biproducts,
 `Karoubi`, `CStarModule`, `MulOpposite`; CStarAlgebras C1–C5;
-HilbertModules H1–H3; VonNeumannAlgebras V4.
+HilbertModules H1–H3; VonNeumannAlgebras Layer 4.
 
 ### CA1b. Analytic bicategories and correspondences
 
@@ -498,7 +498,11 @@ and, for the fusion-category comparisons only,
 `TauCeti.IsPseudoUnitary.of_leftDim_eq_frobeniusPerronDim`,
 `TauCeti.PivotalCategory.eq_of_leftDim_eq_frobeniusPerronDim` and
 `TauCeti.IsPseudoUnitary.existsUnique_pivotalCategory`; PivotalSpherical
-Layers 0–6 and 9 and the Frobenius–Schur indicators of Layer 8.
+Layers 2, 3, 5, 6 and 9 and the Frobenius–Schur indicators of Layer 8,
+with Tau Ceti's duals, double duals, pivotal structures and Grothendieck
+based ring (`TauCeti.rightDualFunctorMonoidal`,
+`TauCeti.doubleRightDualFunctor`, `TauCeti.PivotalCategory`,
+`TauCeti.SplitK0`).
 
 ### CA2b. Planar and module correspondences
 
@@ -894,7 +898,7 @@ of all Hilbert-space operators in an analytic representation.
 `MonoidalRightAction.monoidalOppositeRightAction`,
 `MonoidalLeftAction.leftActionOfMonoidalOppositeRightAction`; Tau Ceti
 `TauCeti.freeMod`, `TauCeti.freeModAdjunction`; CStarAlgebras C4;
-VonNeumannAlgebras V4.
+VonNeumannAlgebras Layer 4.
 
 ### Examples
 
@@ -961,7 +965,7 @@ finite-index, extremality and the fixed representation hypotheses.
   infinite index: its internal object is connected and not compact, so
   discreteness does not imply compactness.
 
-*Needs:* CA3, CA4; VonNeumannAlgebras V4, V6, V11; Subfactors 1.1–1.2,
+*Needs:* CA3, CA4; VonNeumannAlgebras Layers 4, 6, 11; Subfactors 1.1–1.2,
 2.4–2.5, 5.1.
 
 ### Examples
@@ -2157,7 +2161,7 @@ is asserted.
   centrally free. Reading central freeness as outerness of the simple
   images would accept this action.
 
-*Needs:* CA1a, CA1b, CA2a, CA2b, CA6; VonNeumannAlgebras V4, V5, V11, V12, V13;
+*Needs:* CA1a, CA1b, CA2a, CA2b, CA6; VonNeumannAlgebras Layers 4, 5, 11, 12, 13;
 Subfactors 1.1–1.2, 2.4–2.5, 9.1–9.2.
 
 ### Examples

@@ -615,7 +615,7 @@ smooth frames by a Gram normalization; conversely, construct the image bundle of
 self-adjoint idempotent from local frames on the open sets where minors are invertible (the
 continuous image bundle is Tau Ceti's `TauCeti.rangeVectorBundle`). This needs only smooth bundles
 and sections, not a Dirac operator or Layer 6.
-*Needs:* PseudodifferentialOperators P1.0; SmoothBundlesConnections B2; ComplexKahlerGeometry K5a;
+*Needs:* PseudodifferentialOperators P1.0; SmoothBundlesConnections Layer 2; ComplexKahlerGeometry K5a;
 TopologicalKTheory T1; HilbertModules H1, H5; Tau Ceti `TauCeti.rangeVectorBundle`,
 `TauCeti.exists_continuous_injective_fin_of_compactSpace`; Mathlib `ContMDiffSection`,
 `ContMDiffVectorBundle`, `Module.Projective`, `Module.Finite`.
@@ -646,7 +646,7 @@ functional `τ_D` (BanachSpaceTheory B5), and let `E = f C(X)ᴺ`, at first a co
 Construct the unitary `H ≃ f L²(X, λ)ᴺ` from the absolute-continuity equation and density; the
 transpose preserves the pointwise Hermitian form and its integral, so this unitary extends the
 represented left-module comparison of §2.3 (Connes 2008, proof of Lemma 2.1, eqs. (5)–(6)).
-*Needs:* §§2.3, 3.3; BanachSpaceTheory B5; VonNeumannAlgebras V2; Tau Ceti
+*Needs:* §§2.3, 3.3; BanachSpaceTheory B5; VonNeumannAlgebras Layer 2; Tau Ceti
 `MeasureTheory.Lp.multiplicationOperator`.
 
 It comes with the following API.
@@ -830,7 +830,7 @@ trace-class case, the dependence of the constant on the normalization of the nor
 infinite multiplicity, where both sides are infinite. This formula is a theorem to prove here, not an
 assumption supplied by the existence of a direct integral.
 *Needs:* §§4.1–4.2; SelfAdjointSpectralTheory SA-B85 (multiplicity classification of representations
-of `C(K)`); VonNeumannAlgebras V4 (direct integrals, V4.0.Fields).
+of `C(K)`); VonNeumannAlgebras Layer 4 (direct integrals, §V4.0.Fields).
 
 **Checks.**
 - For `p = 1` and `t` multiplication by `x` on `L²([0, 1])`, `m_ac = 1` on `[0, 1]` and the formula
@@ -1075,7 +1075,7 @@ distinct preimages and comparing the resulting copies of the same restricted Leb
 representation (Connes 2008, Theorem 8.5). The fibre-count function is lower semicontinuous because
 `s_α` is open (Connes 2008, Lemma 8.1). Sheets carrying mutually singular measures would not give
 this inequality.
-*Needs:* §6.2; SelfAdjointSpectralTheory SA-B85; VonNeumannAlgebras V4.
+*Needs:* §6.2; SelfAdjointSpectralTheory SA-B85; VonNeumannAlgebras Layer 4.
 
 **Checks.**
 - For `s = cos` on the circle with `V` the whole circle, each `y ∈ (−1, 1)` has two preimages and
@@ -1287,7 +1287,7 @@ Clifford-compatible one-form `A`. The unique Bochner connection of `D_g²` (Pseu
 P1.0) is not substituted for a Clifford connection of `D_g` without proof. Transport the
 decomposition through `U` to the original weighted realization; there, symmetry of `c ∘ ∇` with the
 unchanged metric is not asserted before the measure comparison.
-*Needs:* §7.4; SmoothBundlesConnections B3; SpinGeometry G3.3.
+*Needs:* §7.4; SmoothBundlesConnections Layer 3; SpinGeometry G3.3.
 
 **Checks.**
 - On the circle, `D = i d/dt + φ(t)` with real smooth `φ` is symmetric and of Dirac type with `∇ = d`
@@ -1690,7 +1690,7 @@ graph-domain criterion with weight `1 + λ_i² + μ_j²`. The square is `D₁² 
 commutators, regularity through the `D²`-test of §1.3, and the dimension condition at `p + q` from the
 two counting upper bounds; exact two-sided Weyl growth requires the lower bounds as well
 (Dąbrowski–Dossena §§2–5).
-*Needs:* §§1.2–1.4, 2.1; NoncommutativeGeometry N5; VonNeumannAlgebras V2; Mathlib
+*Needs:* §§1.2–1.4, 2.1; NoncommutativeGeometry N5; VonNeumannAlgebras Layer 2; Mathlib
 `TensorProduct.instInnerProductSpace`.
 
 **Checks.**

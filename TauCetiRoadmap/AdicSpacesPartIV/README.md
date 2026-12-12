@@ -1341,7 +1341,7 @@ comparison, and the analytification functor with its compatibilities); AdicEtale
 (the étale site with its base change and slices, the corrected pro-étale site with its slices and
 the projection `ν`, étale morphisms by local description, strongly sheafy pairs, and geometric
 points with the splitting of their étale covers and Scholze's point morphisms `i_x`);
-SchemeAndStackFoundations layer SF.4 (strict normal crossings divisors of schemes, for the
+SchemeAndStackFoundations Layer 4 (strict normal crossings divisors of schemes, for the
 comparison in *analytification-of-smooth-pair*); Tau Ceti `TauCeti.ValuationSpectrum.closedPolydisc`;
 Mathlib `CategoryTheory.GrothendieckTopology` with `over`, `overPullback` and `Point`,
 `CategoryTheory.Functor.IsContinuous`, `CoverPreserving`, `compatiblePreservingOfFlat`,

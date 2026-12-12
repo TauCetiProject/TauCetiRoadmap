@@ -743,9 +743,9 @@ The arithmetic-form API includes:
   level M coprime to 2, and the descent condition would not be a condition on a μ₁₀-structure.
 
 *Needs:* ModularCurves Layers 1–5, especially §5.1a for Y_μ(N), its universal family and
-differential line, and §§9A–9B for elliptic families, level moduli,
-isogenies and descent, §4C and §0E for the auxiliary-level descent, and Layer 10 for the
-Tate curve over ℤ[1/N₀]((q)); §10D for the uniformisation, the complex Tate curve and the
+differential line, and ModularCurves §§6.1–6.2 for elliptic families, level moduli, isogenies
+and descent, ModularCurves §3.5 and §0.5 for the auxiliary-level descent, and ModularCurves Layer 10
+for the Tate curve over ℤ[1/N₀]((q)); §10D for the uniformisation, the complex Tate curve and the
 algebraicity of holomorphic sections; Mathlib differential, tensor and power-series carriers;
 §0.1 for the analytic character action. The canonical μ_N-embedding and Tate evaluation,
 all-cusp Laurent criterion, analytic comparison and field-base-change theorem are targets of
@@ -1373,8 +1373,8 @@ The comparison API includes:
 
 *Needs:* AlgebraicCurves §12C for the function-field/morphism correspondence for
 smooth projective curves; §10A for the degree of j and X(1) ≃ ℙ¹; FuchsianOrbifolds Layers 3–4 for cusp
-coordinates and X₁(N)^an; ModularCurves §§1.3, 2.2–2.5, 3.2, 5.1–5.2, 6.1–6.2,
-Layers 4C, 0E, 9E and 10 for variable changes, differentials, the algebraic Weil
+coordinates and X₁(N)^an; ModularCurves §§1.3, 2.2–2.5, 3.2, 5.1–5.2, 6.1–6.2, 3.5, 0.5
+and 6.5 and Layer 10 for variable changes, differentials, the algebraic Weil
 pairing, point and multiplicative level structures, both fine curves, finite frame
 quotients, descent, the coarse j-line and the Tate curve;
 Mathlib ℘, the lattice sums, the j-invariant isomorphism theorem, the Eisenstein series, and

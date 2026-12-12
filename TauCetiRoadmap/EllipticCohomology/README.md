@@ -385,9 +385,9 @@ equivalence. Prove these two statements with their marked special-fibre
 and residue-field descent data. The nodal Tate chart uses its separately
 constructed q-parameter and multiplicative identity component.
 
-*Needs:* ModularCurves §§7C–7F's formal completions and marked
+*Needs:* ModularCurves §§7.1–7.5's formal completions and marked
 Serre–Tate comparison; EllipticCurves Layer 1(i)'s formal group;
-BordismFormalGroups F5's algebraic deformation theory; E1's nodal charts
+BordismFormalGroups Layer 5's algebraic deformation theory; E1's nodal charts
 and differential descent (Goerss §§3.2–3.3 and §4.3).
 
 **Checks.**
@@ -435,8 +435,8 @@ without a global trivialization use the graded line powers, and glue after
 trivializing ω. Include multiplicative K-theory at the Tate boundary.
 
 *Needs:* E1's formal-group/Hodge descent and height strata;
-BordismFormalGroups F5's exact-functor theorem and F6's height-bound
-localization (Goerss §3.2).
+BordismFormalGroups Layer 5's exact-functor theorem and
+BordismFormalGroups Layer 6's height-bound localization (Goerss §3.2).
 
 **Checks.**
 - With trivialized ω the coefficient groups in degrees −2,0,2 are
@@ -471,7 +471,7 @@ construction targets precede the elliptic gluing.
    `X→L_K(1)(B smash X)→L_K(1)(B smash X)` with second map ψ_g−1,
    where B is the odd-prime Adams summand or KO at 2. Retain the generator
    dependence and the distinction between the summand and the 2-primary case.
-*Needs:* BordismFormalGroups F6's local categories and norm comparisons;
+*Needs:* BordismFormalGroups Layer 6's local categories and norm comparisons;
    GeneralizedCohomology G3.8's derived limits; Mathlib `mahler`,
    `PadicInt.hasSum_mahler` and `PadicInt.mahlerEquiv` (DFHH Chapter 6).
 
@@ -496,9 +496,9 @@ construction targets precede the elliptic gluing.
    fields/groups by the specified scalar extension and descent;
    do not assert that unchanged cooperation formula for every perfect
    field. State each residue-field/Galois action explicitly.
-*Needs:* BordismFormalGroups F5's Lubin–Tate deformation and F6's
-   K(h)-localization; E1's perfect-field descent; E2.3's obstruction
-   machinery for the realization proof (Goerss Theorem 3.6).
+*Needs:* BordismFormalGroups Layer 5's Lubin–Tate deformation and
+   BordismFormalGroups Layer 6's K(h)-localization; E1's perfect-field descent;
+   E2.3's obstruction machinery for the realization proof (Goerss Theorem 3.6).
 
    **Checks.**
    - At h=1, k=𝔽_p, π₀ is ℤ_p; at h=2 it is ℤ_p[[u₁]]. Giving both
@@ -523,10 +523,10 @@ construction targets precede the elliptic gluing.
    and the vanishing calculations in the universal deformation case.
    Prove its homotopy-coherent functoriality on the elliptic deformation
    maps, including changes of coordinate and differential.
-*Needs:* GeneralizedCohomology G2's commutative spectra and cell models;
-   BordismFormalGroups F4's projective resolutions/cooperations and F6's
-   completed local categories; E2.1's continuous modules (DFHH Chapters
-   7–8, especially the universal-deformation realization).
+*Needs:* GeneralizedCohomology Layer 2's commutative spectra and cell models;
+   BordismFormalGroups Layer 4's projective resolutions/cooperations and
+   BordismFormalGroups Layer 6's completed local categories; E2.1's continuous
+   modules (DFHH Chapters 7–8, especially the universal-deformation realization).
 
    **Checks.**
    - For a finite projective homology module A⊕A, the Hom comparison
@@ -610,7 +610,7 @@ construction targets precede the elliptic gluing.
    diagram by contractible mapping-space components. Compare with
    completed K-theory on the Tate curve.
 *Needs:* E2.4's Igusa θ-algebra and E2.1's KO/cooperation comparison;
-   BordismFormalGroups F6's K(1)-local norm theorem; GeneralizedCohomology
+   BordismFormalGroups Layer 6's K(1)-local norm theorem; GeneralizedCohomology
    G3.8's completions (DFHH Chapter 12 §7 and Appendix A).
 
    **Checks.**
@@ -671,9 +671,9 @@ construction targets precede the elliptic gluing.
    hypercover model/descent and rectification comparisons on G's spectral
    category before identifying this gluing with O^top.
 
-*Needs:* ModularCurves §5B's ordered full-level cover; E1's
+*Needs:* ModularCurves §5.2's ordered full-level cover; E1's
    deformation/algebraization and E2.1–E2.4's local realizations;
-   BordismFormalGroups F6's fracture squares; GeneralizedCohomology
+   BordismFormalGroups Layer 6's fracture squares; GeneralizedCohomology
    G3.8's derived limits (DFHH Chapter 12 §8, Lemmas 8.3–8.6 and §9).
 
    **Checks.**
@@ -901,7 +901,7 @@ spectral sphere and its p-localizations, not a private stable-stem carrier.
    sphere element. This is a separate construction/proof target in
    this lane; generic naturality does not establish the differential.
 
-*Needs:* BordismFormalGroups F4's BP/MU cobar resolutions, sphere
+*Needs:* BordismFormalGroups Layer 4's BP/MU cobar resolutions, sphere
 convergence, Moore connecting maps and coherent Toda systems. E4.S.2
 uses E4.S.1's κ,η,ν,ε detections; E4.S.3 uses that chosen κ̄ system;
 E4.S.4 uses F4's 3-local BP resolution, independently of the 2-local
@@ -980,10 +980,11 @@ localization and comparison constructions are targets here, using E1/E2's
 homotopy-sheaf machinery and F4's MU comodules; no synthetic category is
 assumed as a native supplier.
 
-*Needs:* GeneralizedCohomology G2's enriched spectra and G3.8's derived
-limits; BordismFormalGroups F4's finite MU-projectives, comodules and
-resolutions; E1/E2's sheaf and localization constructions (Pstrągowski
-§§4–5; CDvN §§2–3; synthetic-descent Definitions 1.9–1.10).
+*Needs:* GeneralizedCohomology Layer 2's enriched spectra and
+GeneralizedCohomology §G3.8's derived limits; BordismFormalGroups Layer 4's
+finite MU-projectives, comodules and resolutions; E1/E2's sheaf and
+localization constructions (Pstrągowski §§4–5; CDvN §§2–3; synthetic-descent
+Definitions 1.9–1.10).
 
 The synthetic constructions have the following API:
 - Finite-sum descent sends the empty object to the terminal spectrum and
@@ -1032,7 +1033,7 @@ Hodge-trivialization convention. Construct the exact fully faithful
 strong symmetric monoidal inclusion i:C_ev→C_Z, its unit/tensor maps,
 and the even/odd projections; its image is not all of C_Z.
 
-*Needs:* BordismFormalGroups F1/F4's MU Hopf algebroid and graded
+*Needs:* BordismFormalGroups Layers 1 and 4's MU Hopf algebroid and graded
 comodules; SchemeAndStackFoundations §§1.18–1.22's fpqc descent;
 E4.A's stable/local comodule comparisons (Goerss §3.1; Mathew §2).
 
@@ -1342,7 +1343,7 @@ of each higher operation used in the independent DSS argument, on the
 same coherent systems as F4's operations after τ-inversion.
 
 *Needs:* E4.U's atomic differentials; E4.A's transfer, τ-quotients and
-signature comparison; BordismFormalGroups F4's coherent higher systems
+signature comparison; BordismFormalGroups Layer 4's coherent higher systems
 (CDvN Lemma 6.57, Propositions 6.58, 6.69). The connective MU comparison
 additionally uses the completed Gap Theorem (Mathew §§3 and 5).
 
@@ -1369,7 +1370,7 @@ provides the required filtered system in each case before applying the
 all-arity forward comparison.
 
 *Needs:* E4.U's unit tower comparison; E4.A's τ-truncated modules,
-Massey-system transport and detections; BordismFormalGroups F4's
+Massey-system transport and detections; BordismFormalGroups Layer 4's
 threefold Moss theorem and higher coherent comparisons.
 
 Compute the integral graded coefficient groups and products of tmf and
@@ -1428,7 +1429,7 @@ the holomorphic target is the connective map's target.
 
 *Needs:* E4.S's sphere inputs, E4.U's normalization, E4.A's independent
 DSS/Gap and higher systems; E3's global spectra and q-expansion;
-BordismFormalGroups F4 and F6 (Bauer §8; Hopkins Proposition 4.6).
+BordismFormalGroups Layers 4 and 6 (Bauer §8; Hopkins Proposition 4.6).
 
 **Checks.**
 - The periodic classes at 2, at 3 and integrally have degrees
@@ -1658,7 +1659,7 @@ bundle classifiers; Mathlib `Matrix.orthogonalGroup`; E4.S's sphere
 inputs and E4's tmf coefficients; E5's bstring and the loop Thom
 construction below (Devalapurkar Construction 3.1, Proposition 3.2
 and Proposition 5.9). The independent sevenfold systems additionally
-use BordismFormalGroups F4 and the James filtration.
+use BordismFormalGroups Layer 4 and the James filtration.
 
 Own the special E1 Thom/quotient refinement for these loop maps: construct
 the loop-multiplicative spherical-fibration diagram, its derived Thom
@@ -1671,7 +1672,7 @@ Thom comparisons used above. Compare the constructed E1 map B→MString,
 the Thomification of N→BString into the E∞ MString above, with its
 underlying E1 model.
 *Needs:* E5's loop map and spherical fibration; GeneralizedCohomology
-G5.3's underlying Thom colimit; BordismFormalGroups F4's attaching
+G5.3's underlying Thom colimit; BordismFormalGroups Layer 4's attaching
 systems (Devalapurkar Proposition 3.2 and its proof).
 
 **Checks.**
@@ -1709,7 +1710,7 @@ spectrum, the orientation and the q-expansion/torsion comparisons they
 require.
 
 *Needs:* E6's DA(1) complex and tmf-module comparison; E5's B and its
-Thom filtration; BordismFormalGroups F4's BP and idempotent machinery;
+Thom filtration; BordismFormalGroups Layer 4's BP and idempotent machinery;
 E4's coefficients and coherent detections (Devalapurkar §§4–5).
 
 **Checks.**
@@ -1778,7 +1779,7 @@ log-étale transition maps and comparison with ModularCurves' coarse
 compactifications. Prove their pullback/descent relation to the
 level-one stable compactification. Prove forgetful and change-of-level
 maps, descent under deck groups and boundary K-theory comparisons.
-*Needs:* ModularCurves §5B's level moduli and Layer 10's coarse
+*Needs:* ModularCurves §5.2's level moduli and Layer 10's coarse
 compactification; E1's level-one stack; E6's log site and E3's sheaf
 (Hill–Lawson §3 and Theorems 5.17, 6.1).
 
@@ -1834,7 +1835,7 @@ completion comparison used in the coefficient calculation.
 
 *Needs:* E6's Γ₁(3) sheaf; GeneralizedCohomology G3.8's connective
 covers and G5's finite duality; E4's Gap and homology comparisons;
-BordismFormalGroups F2/F4's Steenrod and BP comparisons (Mathew
+BordismFormalGroups Layers 2 and 4's Steenrod and BP comparisons (Mathew
 Definitions 4.1–4.2 and §4; E1's native Weierstrass signs).
 
 Construct the primary and secondary detection maps that String-bordism
