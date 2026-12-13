@@ -1346,7 +1346,7 @@ Prove the following API statements.
 
 ([GZ86], Chapter IV, §1, p. 271.)
 
-*Needs:* §1.1; §1.3; AutomorphicLFunctionsAndLocalFactors AL.0 (local Fourier analysis); ArithmeticGaloisRepresentations §2.7, Standard-test-function evaluations and Root-number product formula (standard evaluations and finite-sum epsilon product); AutomorphicLFunctionsAndLocalFactors AL.1.5.3, Canonical rank-one comparison (algebraic Hecke comparison with LFunctions Layers 5–6); §1.15c Unitary Hecke continuation and functional equation; AutomorphicLFunctionsAndLocalFactors Rank-one local zeta integral and functional equation (AL.1.3.2); AutomorphicLFunctionsAndLocalFactors The global standard L-function (AL.2.4.1) at `n = 1` (global zeta integral for arbitrary Schwartz–Bruhat test functions, continuation and reflected equation); AL.1 (number-field normalization adapters).
+*Needs:* §1.1; §1.3; AutomorphicLFunctionsAndLocalFactors AL.0 (local Fourier analysis); ArithmeticGaloisRepresentations §2.7, Standard-test-function evaluations and Root-number product formula (standard evaluations and finite-sum epsilon product); AnalyticNumberTheoryPartI §2.3a, Canonical rank-one comparison (algebraic Hecke comparison with LFunctions Layers 5–6); §1.15c Unitary Hecke continuation and functional equation; AutomorphicLFunctionsAndLocalFactors Rank-one local zeta integral and functional equation (AL.1.3.2); AutomorphicLFunctionsAndLocalFactors The global standard L-function (AL.2.4.1) at `n = 1` (global zeta integral for arbitrary Schwartz–Bruhat test functions, continuation and reflected equation); AutomorphicLFunctionsAndLocalFactors Layer AL.1 (number-field normalization adapters).
 
 
 ### 1.26 Eisenstein series `E^{(D₁)}_s` attached to a decomposition `D = D₁·D₂`
@@ -1365,7 +1365,7 @@ Prove the following API statements.
 
 ([GZ86], Chapter IV, §2, (2.1), p. 273.)
 
-*Needs:* §1.1; §1.3; AutomorphicLFunctionsAndLocalFactors AL.0 (local Fourier analysis); ArithmeticGaloisRepresentations §2.7, Standard-test-function evaluations and Root-number product formula (standard evaluations and finite-sum epsilon product); AutomorphicLFunctionsAndLocalFactors AL.1.5.3, Canonical rank-one comparison (algebraic Hecke comparison with LFunctions Layers 5–6); §1.15c Unitary Hecke continuation and functional equation; AutomorphicLFunctionsAndLocalFactors Rank-one local zeta integral and functional equation (AL.1.3.2); AutomorphicLFunctionsAndLocalFactors The global standard L-function (AL.2.4.1) at `n = 1` (global zeta integral for arbitrary Schwartz–Bruhat test functions, continuation and reflected equation); AL.1 (number-field normalization adapters); `Int.IsFundamentalDiscr` and `Int.isFundamentalDiscr_iff_squarefree` (Mathlib).
+*Needs:* §1.1; §1.3; AutomorphicLFunctionsAndLocalFactors AL.0 (local Fourier analysis); ArithmeticGaloisRepresentations §2.7, Standard-test-function evaluations and Root-number product formula (standard evaluations and finite-sum epsilon product); AnalyticNumberTheoryPartI §2.3a, Canonical rank-one comparison (algebraic Hecke comparison with LFunctions Layers 5–6); §1.15c Unitary Hecke continuation and functional equation; AutomorphicLFunctionsAndLocalFactors Rank-one local zeta integral and functional equation (AL.1.3.2); AutomorphicLFunctionsAndLocalFactors The global standard L-function (AL.2.4.1) at `n = 1` (global zeta integral for arbitrary Schwartz–Bruhat test functions, continuation and reflected equation); AutomorphicLFunctionsAndLocalFactors Layer AL.1 (number-field normalization adapters); `Int.IsFundamentalDiscr` and `Int.isFundamentalDiscr_iff_squarefree` (Mathlib).
 
 
 ### 1.27 Poisson (Lipschitz-type) identity for `Σ_l (z+l)^{−(2k−1)}|z+l|^{−2s}`
@@ -1983,7 +1983,7 @@ Work under the following hypotheses. Use the unitary normalization, global root 
 - A positive constant centered completion has positive zeroth derivative and every higher derivative is zero.
 - For a polynomial centered completion every derivative above its degree vanishes; strictness requires the stated non-polynomial hypothesis.
 
-*Needs:* Real coefficients of unitary self-dual factors (AL.2.1.7); §3.6b (growth of the centered entire standard completion); AutomorphicLFunctionsAndLocalFactors AL.2, centered entire functions and paired Hadamard theorem; its AL.3 unramified pure realization.
+*Needs:* Real coefficients of unitary self-dual factors (AutomorphicLFunctionsAndLocalFactors §AL.2.1.7); §3.6b (growth of the centered entire standard completion); AutomorphicLFunctionsAndLocalFactors AL.2, centered entire functions and paired Hadamard theorem; AutomorphicLFunctionsAndLocalFactors Layer AL.3 unramified pure realization.
 
 
 ### 3.6d Clearing the trivial function-field poles
@@ -2438,7 +2438,7 @@ Prove `moeglin_waldspurger`, the everywhere-unramified function-field residual c
 
 (Source: Mœglin–Waldspurger [MW89], introduction theorem, pp.605–606; Cogdell [Cog04], Lecture 9, pp.75–76, for the isobaric Langlands data.)
 
-*Needs:* §§1.1–1.5, 2.4 and 2.6; AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, GLₙ isobaric sums (AL.R.4); its cuspidal continuation and poles (AL.3.6.1); SmoothRepresentationsOfLocalGroups SR.2–SR.3; §0.48 for archimedean Langlands quotients. AutomorphicFormsOnReductiveGroups §§2.1–2.4 supplies the shared constructions used by these adapters.
+*Needs:* §§1.1–1.5, 2.4 and 2.6; AutomorphicLFunctionsAndLocalFactors, Representation prerequisites, GLₙ isobaric sums (AL.R.4); its cuspidal continuation and poles (AutomorphicLFunctionsAndLocalFactors §AL.3.6.1); SmoothRepresentationsOfLocalGroups SR.2–SR.3; §0.48 for archimedean Langlands quotients. AutomorphicFormsOnReductiveGroups §§2.1–2.4 supplies the shared constructions used by these adapters.
 
 
 ### 4.15 Residual twist stabilizers
@@ -2631,7 +2631,7 @@ A reflected compatible rank-one parameter family has half the norm squared of th
 
 ### Dependencies
 
-The associate model uses direct integrals and continued unitary intertwiner fields. The isometric packet map of §4.2 uses the wave packets of §3.7 and the norm identity of §3.8; onto completeness, §4.3, also uses the elementary decomposition of §1.10 and all residual flags. The finite-multiplicity extension is built on the supplied cuspidal finiteness. Compact quotient kernels use the measurable kernel and trace API; the Laplacian of a compact quotient in §§4.21–4.22 uses the elliptic theory of PseudodifferentialOperators §§5.2, 5.3, 6.2 and 7.1. Function-field discrete-pair classification, torus covers and spherical sections form the separate branch specified in How to read the build; critical modular integrals use the cusp decay of AnalyticNumberTheoryPartI §2.1b and §4.18 at every cusp endpoint.
+The associate model uses direct integrals and continued unitary intertwiner fields. The isometric packet map of §4.2 uses the wave packets of §3.7 and the norm identity of §3.8; onto completeness, §4.3, also uses the elementary decomposition of §1.10 and all residual flags. The finite-multiplicity extension is built on the supplied cuspidal finiteness. Compact quotient kernels use the measurable kernel and trace API; the Laplacian of a compact quotient in §§4.21–4.22 uses the elliptic theory of PseudodifferentialOperators §§5.2, 5.3, 6.2 and 7.1. Function-field discrete-pair classification, torus covers and spherical sections form the separate branch specified in How to read the build; critical modular integrals use the cusp decay of AnalyticNumberTheoryPartI §2.1b; and §4.18 at every cusp endpoint.
 
 ## Layer 5: Weighted cohomology and cuspidal support
 

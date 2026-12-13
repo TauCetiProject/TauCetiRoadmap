@@ -632,7 +632,7 @@ Weight two gives parabolic weight one and the Jacobian branch; weight twelve giv
 
 ### Dependencies
 
-*Needs:* R34.1–R34.3; DeligneWeightsAndPurity DWP.0, §4.3, DWP.7–DWP.9; EtaleCohomologyFoundations §§F.5–F.7; ModularCurvesPartII §§14.1–14.4a, 14.11, 16.1–16.4; AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2. The classical compactification, Scholl correspondence and Hilbert projector comparisons are R34.5 targets with the detailed contracts in §§3.9, 5.5–5.7.
+*Needs:* R34.1–R34.3; DeligneWeightsAndPurity DWP.0, §4.3, DWP.7–DWP.9; EtaleCohomologyFoundations §§F.5–F.7; ModularCurvesPartII §§14.1–14.4a, 14.11, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §§6.1–6.2. The classical compactification, Scholl correspondence and Hilbert projector comparisons are R34.5 targets with the detailed contracts in §§3.9, 5.5–5.7.
 
 ## Layer 6: Eigenform purity, compatibility and the restricted local export (R34.6)
 
@@ -778,7 +778,7 @@ For `Δ` at 2 the common cohomological polynomial is `X²+24X+2048` and the weig
 
 ### Dependencies
 
-*Needs:* R34.1–R34.5; DeligneWeightsAndPurity DWP.0, DWP.1, DWP.10; AlgebraicModularFormsAndSerreWeights R15.5A.1–R15.5A.2; ArithmeticGaloisRepresentations §§2.4–2.6; ClassFieldTheory Layers 11–12; EtaleCohomologyFoundations §§F.5–F.6; PadicDifferentialEquationsAndRigidCohomology §RD.7.7; GL2AutomorphicRepresentationsAndTransfer §§R17.3.1, R17.3.3, R17.3.5–R17.3.8 for global transfer, multiplicities and coefficient models, and §§R16.0.1, R16.3.1–R16.3.4 for local parameters and normalization. The source-qualified Hilbert comparison and its degree/twist normalization are targets here; its crystalline spectral-sequence, correspondence-trace and coefficient-vanishing inputs are targets of R34.3.
+*Needs:* R34.1–R34.5; DeligneWeightsAndPurity DWP.0, DWP.1, DWP.10; AlgebraicModularFormsAndSerreWeights §§6.1–6.2; ArithmeticGaloisRepresentations §§2.4–2.6; ClassFieldTheory Layers 11–12; EtaleCohomologyFoundations §§F.5–F.6; PadicDifferentialEquationsAndRigidCohomology §RD.7.7; GL2AutomorphicRepresentationsAndTransfer §§R17.3.1, R17.3.3, R17.3.5–R17.3.8 for global transfer, multiplicities and coefficient models, and §§R16.0.1, R16.3.1–R16.3.4 for local parameters and normalization. The source-qualified Hilbert comparison and its degree/twist normalization are targets here; its crystalline spectral-sequence, correspondence-trace and coefficient-vanishing inputs are targets of R34.3.
 
 ## Suggested Lean forms
 
