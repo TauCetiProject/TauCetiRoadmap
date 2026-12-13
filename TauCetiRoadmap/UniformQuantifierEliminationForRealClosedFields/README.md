@@ -6,8 +6,8 @@ the theorem says this. Take a finite family of polynomials in one unknown `t` wh
 are integer polynomials in parameters `x`, and a sign condition on the family. The set of
 parameters at which some `t` realizes the sign condition is described by one Boolean combination
 of sign conditions on finitely many integer polynomials in `x`, and the same description works in
-every ordered real closed field (Bochnak–Coste–Roy, Theorem 1.4.2). Tau Ceti at the pin proves
-the projection theorem only over `ℝ`, through cylindrical algebraic decomposition, which uses the
+every ordered real closed field (Bochnak–Coste–Roy, Theorem 1.4.2). Tau Ceti proves the
+projection theorem only over `ℝ`, through cylindrical algebraic decomposition, which uses the
 completeness of `ℝ`. Its theorems on definable sets and quantifier-free formulas over an arbitrary
 ordered field are conditional on the class `TauCeti.HasSemialgebraicProjections`. This roadmap
 proves the elimination uniformly over all ordered real closed fields, by an algebraic route
@@ -22,7 +22,7 @@ sign condition on finitely many univariate polynomials is realized on the line i
 realized at a root of `C C′`, where `C` is the product of the nonzero members, or near `+∞` or `−∞`
 (adapted from Basu–Pollack–Roy, Lemma 2.75, which treats strict sign conditions). The count of roots
 of `C C′` at which a sign condition holds is a fixed rational combination of Tarski queries. This is
-the Ben-Or–Kozen–Reif sign determination, which Tau Ceti has at the pin. Each Tarski query is a
+the Ben-Or–Kozen–Reif sign determination, which Tau Ceti has. Each Tarski query is a
 count of permanences minus variations of signed subresultant coefficients. These coefficients are
 integer polynomials in the coefficients of the family. They are evaluated after a reduction to a
 monic polynomial (Cohen–Mahboubi, §5.2) and a case split on the degrees of the specializations.
@@ -228,7 +228,7 @@ The three statements of this section are API lemmas, proved in `Suggested.lean`.
 ### 2.2 Operations
 
 *Needs:* 2.1; Tau Ceti `TauCeti.isSemialgebraic_setOf_sign_eval`,
-`RingHom.strictMono_of_isRealClosed`; Mathlib `MvPolynomial.bind₁`.
+`RingHom.strictMono_of_isRealClosed`; Mathlib `MvPolynomial.comp_aeval_apply`.
 
 The statements of this section that carry a Lean name are API lemmas, proved in
 `Suggested.lean`.
@@ -249,7 +249,8 @@ The statements of this section that carry a Lean name are API lemmas, proved in
 
 *Proof route.* `IsUniformlySemialgebraic.combine` concatenates the finitely many polynomial lists
 and reindexes them; the other combinations are instances. Substitution replaces each `p i` by its
-composition with `q` (`MvPolynomial.aeval` commutes with `MvPolynomial.bind₁`). Specialization is
+composition `MvPolynomial.aeval q (p i)` with `q` (evaluation of a composite,
+`MvPolynomial.comp_aeval_apply`). Specialization is
 `TauCeti.isSemialgebraic_setOf_sign_eval`, with the integer polynomials mapped to `R`. For the
 invariance, `RingHom.strictMono_of_isRealClosed` makes `f` order preserving, so
 `sign (f a) = sign a`, and `f (aeval x p) = aeval (f ∘ x) p` for integer `p`.
@@ -389,7 +390,8 @@ many of them is a finite disjunction over their possible values.
 - **Uniform realizability** (`isUniformlySemialgebraic_exists_sign_eval_map_eq`): for a finite
   parametric family `Q` and a sign condition `τ`, the parameters `x` at which some `t ∈ R`
   realizes `τ` on `Q_x` form a uniformly semialgebraic family (Bochnak–Coste–Roy,
-  Theorem 1.4.2, p. 17; Basu–Pollack–Roy, Theorem 2.76, p. 68, and its proof, pp. 68–69).
+  Theorem 1.4.2, p. 17; Basu–Pollack–Roy, Theorem 2.76, p. 68, and its proof, pp. 68–69; open
+  access: Basu 2014, Theorem 2.1, p. 5, over one real closed field).
 
 The stable form, a single description for the set of sign conditions realized on `Q_x` as a
 function of `x`, is the finite union over all `τ` of this statement and is not stated
@@ -412,11 +414,12 @@ product of the nonzero members of `Q_x`, which on each stratum of the vanishing 
 
 ### 4.2 Projection of uniform families
 
-*Needs:* 2.2, 4.1; Mathlib `MvPolynomial.optionEquivLeft`,
-`MvPolynomial.optionEquivLeft_elim_eval`.
+*Needs:* 2.2, 4.1; Mathlib `MvPolynomial.optionEquivLeft`; Tau Ceti
+`MvPolynomial.optionEquivLeft_elim_aeval`.
 
 - **One coordinate** (`IsUniformlySemialgebraic.exists_optionElim`): existential quantification
-  over one coordinate preserves uniform semialgebraicity.
+  over one coordinate preserves uniform semialgebraicity (Bochnak–Coste–Roy, Theorem 1.4.2,
+  p. 17; in first-order form, open access: Marker 2000, Theorem 3.5, p. 24).
 - **Finitely many coordinates** (`IsUniformlySemialgebraic.exists_sumElim`): existential
   quantification over a finite block of coordinates preserves it.
 
@@ -429,10 +432,9 @@ not use that section.
 
 *Proof route.* An integer polynomial in the variables `Option σ`, evaluated at the point with
 coordinate `t` at `none` and `x` elsewhere, is its image under `MvPolynomial.optionEquivLeft`,
-specialized at `x` and evaluated at `t`. This identity is proved by induction on the polynomial;
-`MvPolynomial.optionEquivLeft_elim_eval` is the same identity for a polynomial with coefficients
-in the ring of the point. It is a step of this route and carries no Lean name. By it the
-description of `S` in the variables `Option σ` becomes
+specialized at `x` and evaluated at `t`: this is Tau Ceti's
+`MvPolynomial.optionEquivLeft_elim_aeval` with coefficients in `ℤ` and the point in `R`. By it
+the description of `S` in the variables `Option σ` becomes
 a sign condition on a parametric family in the unknown `t`. Expand `Φ` as the disjunction over the
 sign vectors it accepts, and apply 4.1 to each. A finite block is eliminated one coordinate at a
 time, by induction on the cardinality, through the equivalences of `Option` with `Fin`
@@ -496,7 +498,8 @@ and Tau Ceti `FirstOrder.Language.BoundedFormula.IsQF.exists_realize_iff_sign`,
 - **Tarski–Seidenberg** (`isSemialgebraic_image_tail_of_isRealClosed`): over every ordered real
   closed field the projection of a semialgebraic subset of `Rⁿ⁺¹` that forgets the coordinate
   `0` is semialgebraic (Basu–Pollack–Roy, Theorem 2.76, p. 68; Bochnak–Coste–Roy,
-  Theorem 2.2.1, p. 26; Marker, Corollary 3.3.18, p. 98). It is a corollary of the quantifier
+  Theorem 2.2.1, p. 26; Marker, Corollary 3.3.18, p. 98; open access: Marker 2000, p. 21). It is
+  a corollary of the quantifier
   elimination of [K3BlochGroups] §5.8, by the first route below.
 - **The instance** (`hasSemialgebraicProjections_of_isRealClosed`): every ordered real closed
   field has semialgebraic projections.
@@ -553,7 +556,8 @@ field.
 
 - **Closure** (`IsSemialgebraic.closure_of_isRealClosed`): for the order topology on `R` and the
   product topology on `σ → R`, `σ` finite, the closure of a semialgebraic set is semialgebraic
-  (Bochnak–Coste–Roy, Proposition 2.2.2, p. 27; Marker, Corollary 3.3.19, p. 98).
+  (Bochnak–Coste–Roy, Proposition 2.2.2, p. 27; Marker, Corollary 3.3.19, p. 98; open access:
+  Marker 2000, p. 21).
 
 Over `ℝ` with its metric topology, and for finite `σ`, the closure, the interior and the frontier of
 a semialgebraic set are semialgebraic by Tau Ceti's `TauCeti.IsSemialgebraic.closure`,
@@ -578,7 +582,8 @@ polynomial maps by `TauCeti.IsSemialgebraic.preimage_eval`.
 
 *Needs:* 5.2; Tau Ceti `TauCeti.isSemialgebraic_iff_definable`,
 `TauCeti.exists_isQF_realize_iff`, `TauCeti.IsSemialgebraicOn`,
-`TauCeti.IsSemialgebraicOn.isSemialgebraic_image`,
+`TauCeti.IsSemialgebraicOn.isSemialgebraic_image`, `TauCeti.OMinimalStructure.semialgebraic`,
+`TauCeti.isSemialgebraic_fin_one_iff`,
 `FirstOrder.Language.BoundedFormula.IsQF.exists_realize_iff_sign`,
 `FirstOrder.Language.BoundedFormula.exists_isQF_realize_iff_sign`.
 
@@ -588,8 +593,11 @@ with parameters in the language of ordered rings (`TauCeti.isSemialgebraic_iff_d
 formula with parameters is equivalent to a quantifier-free one (`TauCeti.exists_isQF_realize_iff`;
 Marker, Theorem 3.3.15, p. 97, in the form with parameters). Images of semialgebraic sets under
 semialgebraic maps are semialgebraic (`TauCeti.IsSemialgebraicOn.isSemialgebraic_image`;
-Basu–Pollack–Roy, Proposition 2.83, p. 71). These are one step each from the instance and carry no
-Lean name here.
+Basu–Pollack–Roy, Proposition 2.83, p. 71). The semialgebraic sets are the definable sets of an
+o-minimal structure, `TauCeti.OMinimalStructure.semialgebraic`, whose one-variable condition is
+Tau Ceti's `TauCeti.isSemialgebraic_fin_one_iff` over every ordered real closed field (Marker
+2000, Corollary 3.7, p. 25). These are one step each from the instance and carry no Lean name
+here.
 
 Uniformity in the field is not part of these statements. Quantifier elimination for the first-order
 theory of real closed ordered fields, with one quantifier-free formula for all of them, is
@@ -615,7 +623,8 @@ Mathlib `IsRealClosed`, `ULift.ringEquiv`.
   coefficients in `R` in finitely many unknowns is solvable in `R′`, with the coefficients mapped by
   `f`, if and only if it is solvable in `R` (Bochnak–Coste–Roy, Proposition 4.1.1, pp. 83–84; the
   case of existential formulas of Bochnak–Coste–Roy, Proposition 5.2.3, p. 99, and of
-  Basu–Pollack–Roy, Theorem 2.80, p. 70).
+  Basu–Pollack–Roy, Theorem 2.80, p. 70; open access, in first-order form for an inclusion of
+  real closed fields: Marker 2000, §4, p. 25).
 - **Change of universe** (API lemmas `isStrictOrderedRing_ulift`, `isRealClosed_ulift`): `ULift` of
   a strictly ordered field is a strictly ordered ring for the order through `ULift.down`, and
   `ULift` of an ordered real closed field is real closed. Both are proved in `Suggested.lean`.
@@ -659,7 +668,8 @@ the same ring isomorphism.
 - **Transfer of solvability** (`exists_sign_aeval_iff_of_isRealClosed`): a sign condition on
   finitely many integer polynomials in finitely many unknowns is solvable in one ordered real
   closed field if and only if it is solvable in any other (the case of existential formulas of
-  Basu–Pollack–Roy, Theorem 2.81, p. 70).
+  Basu–Pollack–Roy, Theorem 2.81, p. 70; open access, in first-order form: Marker 2000,
+  Corollary 3.6, p. 25).
 
 Completeness, the statement that any two real closed ordered fields satisfy the same sentences with
 rational constants, is [K3BlochGroups] §5.8 and is not a target here. The statement of this
@@ -830,8 +840,11 @@ universes are handled by `ULift` as in 6.1.
   produced are consumed here.
 - **[ShimuraVarieties] §3.4b** owns o-minimal structures and the semialgebraic o-minimal structure
   over `ℝ`. The description of the semialgebraic subsets of the line over an ordered real closed
-  field, as the finite unions of points and open intervals, and with it o-minimality of such a
-  field, are not targets here.
+  field, as the finite unions of points and open intervals, is Tau Ceti's
+  `TauCeti.isSemialgebraic_fin_one_iff`, and the semialgebraic o-minimal structure
+  `TauCeti.OMinimalStructure.semialgebraic` is stated under the class
+  `TauCeti.HasSemialgebraicProjections`. With the instance of 5.2 it exists over every ordered
+  real closed field (5.4, prose); neither is a target here.
 - **[MotivesAndAlgebraicCycles] §7.6a** owns the locally semialgebraic spaces of points of
   schemes of finite type over a real closed field, their sheaf theory, and the extension of these
   data along extensions of real closed fields. The extension of a semialgebraic subset of `R^σ`
@@ -841,6 +854,10 @@ universes are handled by `ULift` as in 6.1.
   their dimension over `ℝ`, and [AlgebraicTopologyPartII] asks for both over every real closed
   field, compatibly with extensions of real closed fields. Triangulation and dimension are not
   targets here.
+- **[RealRootCountingAndIsolation]** §4.3 and **[PolynomialRemainderSequencesAndResultants]** §6.2
+  identify, over a real closed field, the Tarski query `TaQ(g, f)` with the signature of Hermite's
+  matrix and of the Bézout matrix of `f` and `f′ g % f`. Neither is used: the Tarski queries here
+  are computed from Tau Ceti's signed subresultant coefficients (3.1).
 - **[QuadraticFormInvariantsPartII] §6.0** owns real closures of ordered fields; real closures are
   not constructed here.
 - **[RealSurfacePeriodIndex] §0.5a** owns the Artin–Lang theorem for orderings of function fields.
@@ -857,15 +874,14 @@ universes are handled by `ULift` as in 6.1.
 ### From Mathlib
 
 - `IsRealClosed`: real closed fields (all layers).
-- `MvPolynomial.aeval`, `MvPolynomial.map`, `MvPolynomial.optionEquivLeft`,
-  `MvPolynomial.optionEquivLeft_elim_eval`: evaluation, coefficient maps, the passage between
-  `MvPolynomial (Option σ)` and polynomials over `MvPolynomial σ`, and evaluation through it for
-  coefficients in the ring of the point (Layers 2, 4, 5, 6).
+- `MvPolynomial.aeval`, `MvPolynomial.map`, `MvPolynomial.optionEquivLeft`: evaluation,
+  coefficient maps, and the passage between `MvPolynomial (Option σ)` and polynomials over
+  `MvPolynomial σ` (Layers 2, 4, 5, 6).
 - `MvPolynomial.finSuccEquiv`, `MvPolynomial.eval_eq_eval_mv_eval'`: a polynomial in `n + 1`
   variables as a polynomial in the variable `0` over the polynomials in the others, and its
   evaluation (5.2).
-- `MvPolynomial.bind₁`, `MvPolynomial.map_map`: substitution of polynomials (2.2) and composition
-  of coefficient maps (6.3).
+- `MvPolynomial.comp_aeval_apply`, `MvPolynomial.map_map`: substitution of polynomials (2.2) and
+  composition of coefficient maps (6.3).
 - `ULift.ringEquiv`: the ring isomorphism between `ULift` of a ring and the ring (6.1).
 - `Polynomial.integralNormalization`, `Polynomial.scaleRoots`: the reduction to monic
   polynomials (3.1).
@@ -881,8 +897,15 @@ universes are handled by `ULift` as in 6.1.
   `TauCeti.isSemialgebraic_iff_definable`, `TauCeti.exists_isQF_realize_iff`
   (TauCeti/Geometry/RealAlgebraic/Semialgebraic/QuantifierElimination.lean): the projection class
   and the conditional theorems discharged by 5.2 (5.2, 5.4).
-- `TauCeti.IsSemialgebraicOn`, `TauCeti.IsSemialgebraicOn.isSemialgebraic_image`
+- `TauCeti.IsSemialgebraicOn` (TauCeti/Geometry/RealAlgebraic/Semialgebraic/Function.lean),
+  `TauCeti.IsSemialgebraicOn.isSemialgebraic_image`
   (TauCeti/Geometry/RealAlgebraic/Semialgebraic/Image.lean): semialgebraic maps (5.4).
+- `TauCeti.isSemialgebraic_fin_one_iff`, `TauCeti.OMinimalStructure.semialgebraic`
+  (TauCeti/Geometry/RealAlgebraic/Semialgebraic/OMinimal.lean): semialgebraic subsets of the line
+  over a real closed field and the semialgebraic o-minimal structure under the projection class
+  (5.4).
+- `MvPolynomial.optionEquivLeft_elim_aeval` (TauCeti/Algebra/MvPolynomial/Equiv.lean): evaluation
+  through `MvPolynomial.optionEquivLeft` at a point of an algebra over the coefficient ring (4.2).
 - `TauCeti.isSemialgebraic_setOf_map_eval_eq_zero`,
   `TauCeti.isSemialgebraic_setOf_natDegree_map_eval_eq`
   (TauCeti/Geometry/RealAlgebraic/Semialgebraic/RootCount.lean): vanishing and degree strata of a
@@ -953,6 +976,8 @@ README.
 [AlgebraicTopologyPartII]: ../AlgebraicTopologyPartII/README.md
 [Neuromanifolds]: ../Neuromanifolds/README.md
 [AffineMorseLefschetz]: ../AffineMorseLefschetz/README.md
+[RealRootCountingAndIsolation]: ../RealRootCountingAndIsolation/README.md
+[PolynomialRemainderSequencesAndResultants]: ../PolynomialRemainderSequencesAndResultants/README.md
 
 ## Beyond this roadmap
 
@@ -1005,5 +1030,24 @@ README.
 - D. Marker, *Model Theory: An Introduction*, Graduate Texts in Mathematics 217, Springer, 2002:
   Theorem 3.3.15 (p. 97), Corollaries 3.3.18–3.3.19 (p. 98).
 - C. Cohen, A. Mahboubi, Formal proofs in real algebraic geometry: from ordered fields to
-  quantifier elimination, *Logical Methods in Computer Science* 8 (1:02), 2012 (pages are those
-  of the journal version): §5.2 (pp. 22–23), §6.2.1 (p. 31).
+  quantifier elimination, *Logical Methods in Computer Science* 8 (1:02), 2012, open access
+  ([journal][cm-lmcs]; also arXiv:1201.3731; pages are those of the journal version): §5.2
+  (pp. 22–23), §6.2.1 (p. 31).
+
+Open-access accounts, secondary to the books above, for readers without them:
+
+- D. Marker, Introduction to model theory, in *Model Theory, Algebra, and Geometry*, MSRI
+  Publications 39, Cambridge University Press, 2000, pp. 15–35 ([SLMath library][marker-msri]):
+  p. 21 (projections and closures of semialgebraic sets over a real closed field, through
+  definability; 5.2, 5.3), Theorem 3.5 (p. 24, quantifier elimination for real closed ordered
+  fields; 4.2), Corollary 3.6 (p. 25, completeness; 6.2), Corollary 3.7 (p. 25, definable subsets
+  of the line; 5.4), §4 (pp. 25–26, model completeness: an inclusion of real closed fields is
+  elementary; 6.1). These are the first-order forms whose polynomial forms are targets here.
+- S. Basu, Algorithms in real algebraic geometry: a survey, [arXiv:1409.1534v1][basu-survey],
+  2014: §2.1 with Theorem 2.1 (p. 5), the Tarski–Seidenberg theorem over a real closed field, and
+  an overview of the algorithmic proofs and of effective quantifier elimination (4.1; *Beyond this
+  roadmap*).
+
+[cm-lmcs]: https://lmcs.episciences.org/844
+[marker-msri]: https://library.slmath.org/books/Book39/files/marker.pdf
+[basu-survey]: https://arxiv.org/abs/1409.1534

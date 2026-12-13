@@ -76,17 +76,16 @@ Lean-named statement: negation and binary and finite conjunctions and disjunctio
 application each of `IsUniformlySemialgebraic.combine`); the renaming of variables in 2.2 (the
 case `q = X ∘ g` of `IsUniformlySemialgebraic.comp_aeval`); the stable elimination family of
 4.1 (the finite union over all sign conditions of
-`isUniformlySemialgebraic_exists_sign_eval_map_eq`); the evaluation of an integer polynomial in
-the variables `Option σ` through `MvPolynomial.optionEquivLeft` and universal quantification in
-4.2 (an induction on the polynomial, and complements of
-`IsUniformlySemialgebraic.exists_optionElim`); parametric realizability over a fixed field in 5.2
-(the route of `isSemialgebraic_image_tail_of_isRealClosed`); the interior and frontier in 5.3
-(complements and differences of closures); definable sets, quantifier elimination with
-parameters and images under semialgebraic maps over a fixed field in 5.4 (Tau Ceti's theorems
-under the instance of 5.2); the homomorphism form of the Artin–Lang theorem in 6.1 (the case of
-equations of `exists_sign_eval_map_iff`); the emptiness criterion in 6.3 (the case `t = ∅` of
-`semialgebraicExtension_subset_semialgebraicExtension_iff`); and the extension of semialgebraic
-maps in 6.4 (Layer 4 applied to the sentence saying that a set is a graph, as in the README).
+`isUniformlySemialgebraic_exists_sign_eval_map_eq`); universal quantification in 4.2
+(complements of `IsUniformlySemialgebraic.exists_optionElim`); parametric realizability over a
+fixed field in 5.2 (the route of `isSemialgebraic_image_tail_of_isRealClosed`); the interior and
+frontier in 5.3 (complements and differences of closures); definable sets, quantifier elimination
+with parameters, images under semialgebraic maps and the semialgebraic o-minimal structure over a
+fixed field in 5.4 (Tau Ceti's theorems under the instance of 5.2); the homomorphism form of the
+Artin–Lang theorem in 6.1 (the case of equations of `exists_sign_eval_map_iff`); the emptiness
+criterion in 6.3 (the case `t = ∅` of `semialgebraicExtension_subset_semialgebraicExtension_iff`);
+and the extension of semialgebraic maps in 6.4 (Layer 4 applied to the sentence saying that a set
+is a graph, as in the README).
 
 Conventions. An ordered real closed field is
 `[Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]`. Points of `R ^ n` are
@@ -261,8 +260,8 @@ theorem IsUniformlySemialgebraic.comp_aeval {S : RealClosedPred.{u} σ}
     (hS : IsUniformlySemialgebraic S) (q : σ → MvPolynomial τ ℤ) :
     IsUniformlySemialgebraic fun R _ _ _ _ (y : τ → R) => S R fun i => aeval y (q i) := by
   obtain ⟨m, p, Φ, h⟩ := hS
-  exact ⟨m, fun i => MvPolynomial.bind₁ q (p i), Φ, fun R _ _ _ _ y => by
-    simp only [h, MvPolynomial.aeval_bind₁]⟩
+  exact ⟨m, fun i => aeval q (p i), Φ, fun R _ _ _ _ y => by
+    simp only [h, MvPolynomial.comp_aeval_apply]⟩
 
 /-- 2.2. **Specialization.** In a fixed ordered real closed field, a uniformly semialgebraic
 property defines a semialgebraic set, by `TauCeti.isSemialgebraic_setOf_sign_eval`. -/
@@ -409,7 +408,7 @@ theorem tarskiQuery_map_eq_integralNormalization {A R : Type*} [CommRing A] [Fie
     simp only [← hmap, a, leadingCoeff, coeff_map, hdeg]
   have ha : f a ≠ 0 := hlc ▸ leadingCoeff_ne_zero.mpr hx
   rw [← integralNormalization_map _ _ ha, hmap,
-    tarskiQuery_integralNormalization hx fun z _ => ?_]
+    tarskiQuery_integralNormalization fun z _ => ?_]
   rw [hlc, eval_map, sign_eval₂_C_pow_mul_scaleRoots _ _ ha, eval_map]
 
 /-- 3.1. For a monic `P` and a coefficient specialization `f` into an ordered real closed field,
@@ -493,7 +492,9 @@ theorem isUniformlySemialgebraic_exists_sign_eval_map_eq [Finite ι]
 
 /-- 4.2. **Uniform projection** (Bochnak–Coste–Roy, Theorem 1.4.2; Basu–Pollack–Roy,
 Theorem 2.76). Existential quantification over one coordinate preserves uniform
-semialgebraicity. -/
+semialgebraicity. The route evaluates an integer polynomial in the variables `Option σ` through
+`MvPolynomial.optionEquivLeft` by Tau Ceti's `MvPolynomial.optionEquivLeft_elim_aeval`
+(TauCeti/Algebra/MvPolynomial/Equiv.lean), with coefficients in `ℤ` and the point in `R`. -/
 theorem IsUniformlySemialgebraic.exists_optionElim {S : RealClosedPred.{u} (Option σ)}
     (hS : IsUniformlySemialgebraic S) :
     IsUniformlySemialgebraic fun R _ _ _ _ x => ∃ t : R, S R fun o => o.elim t x := by
@@ -508,9 +509,6 @@ theorem IsUniformlySemialgebraic.exists_sumElim {κ : Type*} [Finite κ]
 
 end Elimination
 
--- Route tool of 4.2: evaluation at a point of `Option σ → R` through
--- `MvPolynomial.optionEquivLeft`, for coefficients in the ring of the point.
-#check @MvPolynomial.optionEquivLeft_elim_eval
 
 /-! ## Layer 5: semialgebraic geometry over a fixed real closed field -/
 
@@ -568,6 +566,9 @@ this instance Tau Ceti's conditional theorems `TauCeti.isSemialgebraic_iff_defin
 (TauCeti/Geometry/RealAlgebraic/Semialgebraic/QuantifierElimination.lean) and
 `TauCeti.IsSemialgebraicOn.isSemialgebraic_image`
 (TauCeti/Geometry/RealAlgebraic/Semialgebraic/Image.lean) hold over every ordered real closed
+field, and Tau Ceti's `TauCeti.OMinimalStructure.semialgebraic`
+(TauCeti/Geometry/RealAlgebraic/Semialgebraic/OMinimal.lean), whose one-variable condition is
+`TauCeti.isSemialgebraic_fin_one_iff`, is an o-minimal structure on every ordered real closed
 field. -/
 instance hasSemialgebraicProjections_of_isRealClosed : HasSemialgebraicProjections R :=
   ⟨isSemialgebraic_image_tail_of_isRealClosed⟩
