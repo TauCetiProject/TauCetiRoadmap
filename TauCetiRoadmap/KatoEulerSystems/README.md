@@ -199,7 +199,7 @@ consequence of the linear formula.
   rejects it (the constant has order 0, the `c = 5` level-four unit order `−4`).
 
 *Needs:* `PadicFamilies` §4.0.1 (theta unit, its uniqueness, smoothed Siegel
-units); `ModularCurves` §§2A, 5B; `ModularCurvesPartII` §§3.14, 8.1–8.5; Mathlib
+units); `ModularCurves` §§2.1, 5.2; `ModularCurvesPartII` §§3.14, 8.1–8.5; Mathlib
 `Units.map` and ℚ-module operations.
 
 ### 0.2 Galois action and two-coordinate distribution
@@ -240,7 +240,7 @@ second-coordinate roots only.
 - `A = 1` gives the one-element fiber; `A = 0` is excluded, its fiber not being
   the finite isogeny fiber of the theorem.
 
-*Needs:* 0.1; `PadicFamilies` §4.0.1; `ModularCurves` §5B;
+*Needs:* 0.1; `PadicFamilies` §4.0.1; `ModularCurves` §5.2;
 `ModularCurvesPartII` §§5.12, 5.15.
 
 ### 0.3 Analytic product, cusp order and integral descent
@@ -1598,7 +1598,7 @@ consequences above use the imported statements and do not derive them from 4.1.
   integer multiplications of degree one, so the non-CM hypothesis fails as it must.
 
 *Needs:* `NoncommutativeAndEquivariantIwasawa` §4.0; `AdelicImagesAndModularCurves` §4.3;
-`ModularCurves` §2E; `EllipticCurves` Layers 4 and 6; the consistency remark alone uses 4.1
+`ModularCurves` §2.5; `EllipticCurves` Layers 4 and 6; the consistency remark alone uses 4.1
 and `EllipticCurveModularity` R29.4–R29.6.
 
 ### Examples
