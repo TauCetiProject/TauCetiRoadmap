@@ -1004,7 +1004,7 @@ Let `ε > 0`, `f ∈ C²` and `u₀ ∈ L^∞(E)`. With `Γ_s = TauCeti.heatKern
   `N · TV(u₀) = 1 · 2`.
 
 *Needs:* §5.2–§5.3, §6.1–§6.3; Tau Ceti
-`isCompact_closure_of_comp_add_sub_of_unifTight`; GeometricMeasureTheory G3–G4.
+`isCompact_closure_of_comp_add_sub_of_unifTight`; GeometricMeasureTheory Layers 3–4.
 
 ### Examples
 
@@ -1150,8 +1150,8 @@ Locators are relative to `TauCeti/` at the pinned revision.
   `fenchelConjugate_innerₗ_fenchelConjugate_innerₗ` (`Analysis/Convex/FenchelMoreau.lean:245`)
   and `TauCeti.subdifferential` (`Analysis/Convex/Subdifferential.lean:89`).
 - `exists_fenchelConjugate_eq_of_superlinear`,
-  `contDiff_fenchelConjugate_toReal_of_superlinear` and
-  `mem_subdifferential_iff_eq_gradient_fenchelConjugate_of_superlinear`
+  `StrictConvexOn.contDiff_legendreTransformToReal_of_superlinear` and
+  `StrictConvexOn.mem_subdifferential_iff_eq_gradient_legendreTransformToReal_of_superlinear`
   (`Analysis/Convex/Superlinear.lean:88,178,190`): finiteness, attainment and `C¹` regularity
   of the conjugate of a superlinear function, the start of §1.1.
 - `ConvexOn.ae_existsUnique_isPositive_isLittleO` (`Analysis/Convex/Alexandrov.lean:623`):

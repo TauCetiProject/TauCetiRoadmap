@@ -63,7 +63,7 @@ class CheckRoadmapTopicsTest(unittest.TestCase):
         self.roadmap("Completed/Gamma", '"topic" = "math.\\u004eT"\n')
         self.roadmap("TauCetiRoadmap/Delta",
                      'topic = "math.PR"\nfacades = ["TauCeti.Probability.DeFinetti", "TauCeti.«A b».C"]\n')
-        self.roadmap("TauCetiRoadmap/Epsilon", 'topic = "math.PR"\nfacades = []\n')
+        self.roadmap("TauCetiRoadmap/Epsilon", 'topic = "math.PR"\nfacades = []\nid = "EpsilonPrime"\n')
         (self.root / "TauCetiRoadmap" / "Scratch").mkdir()  # no README, so not a roadmap
         code, output, _ = self.run_check()
         self.assertEqual(code, 0, output)

@@ -2019,7 +2019,7 @@ geometric fibre of `C_K[-δ](-δ/2)`, where
 `δ=⟨2ρ,μ⟩`, equal to `d(n-d)` in
 the `GL_n` case.
 
-*Needs:* §HS2.10, §HS2.8, §HS3.3, §HS2.5, §HS2.4, §HS2.6; **EndoscopicTransferAndUnitaryTraceComparison**, §§12.1–12.8 and §12.17; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.2; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.1; **AInfCohomology**, AI.2; **IgusaVarietiesAndTorsionConcentration**, §§IG.0.11 and IG.0.27.
+*Needs:* §HS2.10, §HS2.8, §HS3.3, §HS2.5, §HS2.4, §HS2.6; **EndoscopicTransferAndUnitaryTraceComparison**, §§12.1–12.8 and §12.17; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.2; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.1; **AInfCohomology**, AI.2; **IgusaVarietiesAndTorsionConcentration**, §0.11 and §0.27.
 
 (Sources: [SW], Theorem 24.2.5, p. 227; Proof of Theorem 24.2.5, p. 227; 12.1, footnote 1, p. 99; After the proof of Theorem 24.2.5, p. 229; 24.3, before Definition 24.3.3, p. 230; Corollary 24.3.5, p. 231; Appendix to Lecture 21, after Remark 21.6.7, p. 200.)
 
@@ -2098,7 +2098,7 @@ For the height-two Lubin–Tate datum, `d=1` and `RΓ_c(M,Z_ℓ)=⊕_Z Z_ℓ(−
 
 ### Dependencies
 
-*Needs:* HS0–HS2; **VStackSheavesAndLisseCategories**, VS2–VS5; **SmoothRepresentationsOfLocalGroups**, SR.0d–SR.3 and SR.6; **ClassicalAdicEtaleCohomology**, §§8.1–8.6 and 9.4–9.7; **DiamondSixOperations**, S0–S5; **AdicCoefficientsAndComparisons**, L0; **EnhancedDerivedSheaves**, E5:abstract; **GeometricSatakeAndFusion**, GS3–GS4; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.1–R07.2; **AInfCohomology**, AI.2; **EndoscopicTransferAndUnitaryTraceComparison**, §§12.3–12.8 and §12.17; **IgusaVarietiesAndTorsionConcentration**, §§IG.0.11 and IG.0.27; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Minuscule local Shimura spaces and their Hecke realization”. HS3.9 states the independent general deformation-space hypotheses explicitly.
+*Needs:* HS0–HS2; **VStackSheavesAndLisseCategories**, VS2–VS5; **SmoothRepresentationsOfLocalGroups**, SR.0d–SR.3 and SR.6; **ClassicalAdicEtaleCohomology**, §§8.1–8.6 and 9.4–9.7; **DiamondSixOperations**, S0–S5; **AdicCoefficientsAndComparisons**, L0; **EnhancedDerivedSheaves**, E5:abstract; **GeometricSatakeAndFusion**, GS3–GS4; **FiniteFlatGroupsAndIntegralPadicHodgeTheory**, R07.1–R07.2; **AInfCohomology**, AI.2; **EndoscopicTransferAndUnitaryTraceComparison**, §§12.3–12.8 and §12.17; **IgusaVarietiesAndTorsionConcentration**, §0.11 and §0.27; **AutomorphicGaloisRepresentationsPartII**, AG2.6, “Minuscule local Shimura spaces and their Hecke realization”. HS3.9 states the independent general deformation-space hypotheses explicitly.
 
 ## Layer HS4: Coherent operations and comparison diagrams
 

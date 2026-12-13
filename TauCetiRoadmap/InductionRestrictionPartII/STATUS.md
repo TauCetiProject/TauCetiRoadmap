@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"InductionRestrictionPartII","to_sha":"e84b508324fd0391cea732ce74fb4c3d597edc83","ts":"2026-12-09T12:27:14Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer RS.0","remaining":"the five-term exact sequence (RS.0.1) and the Hall-coinvariant comparison (RS.0.3)","state":"partial"},{"id":"Layer RS.1","remaining":"local class normalization, normalized factors commuting, and the reduced-cover homology image (RS.1.2-1.4)","state":"partial"},{"id":"Layer RS.3","remaining":"all of RS.3.1-3.5; needs the supplied unit action on the marked extension","state":"untouched"},{"id":"Layer RS.4","remaining":"fiber theorems RS.4.1-4.3, 4.5-4.7, parity linear algebra RS.4.11-4.17 and RS.4.19","state":"partial"},{"id":"Layer RS.6","remaining":"Künneth comparison and abelian exterior-square isomorphism, anti-diagonal multiplier, RS.6.1-6.5, the order-96 model and RS.6.10","state":"partial"}],"readme_sha":"a053ed5ba701f1fc6aacc7b21b48bcc4d59d6e614e9a90f5110585804057f62a","roadmap":"InductionRestrictionPartII","to_sha":"e84b508324fd0391cea732ce74fb4c3d597edc83"}-->
+# Status: InductionRestrictionPartII
+
+This file documents the status of the InductionRestrictionPartII roadmap up until `e84b508` (2026-12-09T12:27:14Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Much of the pure algebra is now in place: the two-adic survival criterion, the parity degree series, the power law for commuting-pair classes, finiteness of integral homology, the wreath and sum-kernel models, and now the exterior-square comparison map with its reduction to finitely generated groups. Nothing yet involves a reduced cover, the universal marked extension or the unit action. Layer RS.3 has not started, and none of the fixed-fiber theorems or multiplier comparisons are proved.
+
+### Named results
+
+- **The two-adic survival criterion**: in a torsion commutative group, for odd q > 1, the equation h^(q−1) = b^((q−1)/2) is solvable exactly when the obstruction threshold of b is below v₂(q−1). This is RS.4.10 in abstract-group form ([`exists_pow_sub_one_eq_pow_iff_obstructionThreshold_lt`](https://taucetiproject.org/docs/TauCeti/Algebra/Group/ElementaryTwoQuotient/TorsionImage.html#TauCeti.exists_pow_sub_one_eq_pow_iff_obstructionThreshold_lt)).
+- **The parity degree series**: integer degree vectors with every coordinate at least N₀, parities in a set C and a given total degree are counted by the series X^(N·N₀)·W(X)·(1−X²)^(−N), where W is the weight polynomial of the translated parity set. This is RS.4.18 for arbitrary C ([`mk_natCard_parityDegrees_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Enumerative/ParityDegreeSeries.html#TauCeti.mk_natCard_parityDegrees_eq)).
+- **The power law for homological commutators**: for commuting x and y, ⟨xⁿ, y⟩ = n⟨x, y⟩ in H₂(G, ℤ). This is RS.1.1 ([`homologicalCommutator_pow_left`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/HomologicalCommutator.html#TauCeti.groupHomology.homologicalCommutator_pow_left)).
+- **Finiteness of integral homology**: a finite group with finitely generated integral coefficients has finite homology in every positive degree, which is RS.0.2 ([`groupHomology.finite_succ`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/Finiteness.html#groupHomology.finite_succ)).
+- **Reduction of the exterior-square comparison to finitely generated groups**: if Λ²S → H₂(S, ℤ) is bijective for every finitely generated subgroup S of an abelian group A, then it is bijective for A ([`exteriorSquareToH2_bijective_of_forall_fg`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/ExteriorSquare.html#TauCeti.groupHomology.exteriorSquareToH2_bijective_of_forall_fg)). The base case proved so far is cyclic groups, finite or infinite ([`exteriorSquareToH2_bijective_of_isCyclic`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/ExteriorSquare.html#TauCeti.groupHomology.exteriorSquareToH2_bijective_of_isCyclic)).
+
+### Notable definitions and infrastructure
+
+- The [torsion-image filtration](https://taucetiproject.org/docs/TauCeti/Algebra/Group/ElementaryTwoQuotient/TorsionImage.html#TauCeti.torsionImageFiltration) of A/A² and the [obstruction threshold](https://taucetiproject.org/docs/TauCeti/Algebra/Group/ElementaryTwoQuotient/TorsionImage.html#TauCeti.obstructionThreshold) reduce fiber survival to a single comparison of 2-adic valuations (RS.4.8–4.9).
+- The [exterior-square comparison](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/ExteriorSquare.html#TauCeti.groupHomology.exteriorSquareToH2) Λ²A → H₂(A, ℤ) sends a ∧ b to the [homological commutator](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Homological/GroupHomology/HomologicalCommutator.html#TauCeti.groupHomology.homologicalCommutator) ⟨a, b⟩, and it is natural in A. It is the map that RS.6.8 must show is an isomorphism.
+- The [swap wreath product](https://taucetiproject.org/docs/TauCeti/GroupTheory/SemidirectProduct/SwapWreath.html#TauCeti.SwapWreath) and its [sum-kernel model](https://taucetiproject.org/docs/TauCeti/GroupTheory/SemidirectProduct/SwapWreath.html#TauCeti.sumKernelModel), of order 2|G||[G,G]|, are the marked carriers for Wood's Table 2 examples. For abelian G the sum-kernel model is the anti-diagonal model.
+
+### Roadmap coverage
+
+**RS.0** is partial: finiteness (RS.0.2) is done, but the five-term exact sequence (RS.0.1) and the Hall-coinvariant comparison (RS.0.3) are not. **RS.1** is partial: the power law (RS.1.1) is done, and local normalization, commuting normalized factors and the reduced-cover homology image (RS.1.2–1.4) are not. **RS.3** is untouched. **RS.4** is partial: square-times-torsion solvability, the filtration, the threshold, the two-adic criterion in abstract form and the parity degree series (RS.4.4, 4.8–4.10, 4.18) are done. The fiber statements (RS.4.1–4.3, 4.5–4.7), the parity linear algebra (RS.4.11–4.17) and RS.4.19 are not. **RS.6** is partial: the RS.6.9 model formulas and the RS.6.8 anti-diagonal construction are in place, along with the RS.6.8 exterior-square map, its naturality, the directed-union reduction and the cyclic case. The Künneth comparison, the abelian exterior-square isomorphism, the anti-diagonal multiplier, RS.6.1–6.5, and the order-96 model and its applications (RS.6.6–6.7, 6.10) have not landed.
+
+## The frontier
+
+- **The abelian exterior-square isomorphism (RS.6.8)**: only the step from cyclic groups to finitely generated abelian groups remains. It needs the degree-two Künneth comparison `multiplier_prod_abelian`, M(A×B) ≅ M(A) ⊕ M(B) ⊕ (A⊗B), which the roadmap proves itself.
+- **The anti-diagonal multiplier (RS.6.8)**: show that M(G) → M(F(G)) is bijective for odd-order abelian G. This needs the isomorphism above and the odd-index-two reduction RS.6.1.
+- **Hall coinvariants (RS.0.3)**: identify M(H)_G with the Hall-primary part of M(G). This rests on Tau Ceti's homological transfer, and it feeds RS.6.1.
+- **The five-term exact sequence (RS.0.1)**: this needs the section-cocycle class map from InverseGaloisAndArithmeticFundamentalGroups (IG.3.4).
+- **The fixed-fiber theorems (RS.4.1–4.7) and kernel automorphisms (RS.3)**: the algebra these theorems end in is done, but every statement needs the supplied reduced cover, marked extension and unit action. The roadmap records these as absent at its pins.

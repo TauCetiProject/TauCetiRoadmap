@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"GraphicalModelsAndConditionalIndependence","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"1.2: agreement of CondIndep with Mathlib's CondIndepFun (condIndep_iff_condIndepFun)","state":"partial"},{"id":"Layer 2","remaining":"2.3: define factorization over complete sets and prove Factorizes.isGlobalMarkov","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"f0a2531abcd339dab2476bd7eabeebd3f1fb31c800ed7e26345b1ae43325be2e","roadmap":"GraphicalModelsAndConditionalIndependence","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+# Status: GraphicalModelsAndConditionalIndependence
+
+This file documents the status of the GraphicalModelsAndConditionalIndependence roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Most of the finite calculus of conditional independence (Layer 1) is in place, along with the Markov-property half of the undirected theory (Layer 2). Still missing in those layers are the comparison with Mathlib's conditional independence and clique factorization. The Hammersley–Clifford theorem, Moussouris' law and the whole directed-acyclic-graph layer have not begun.
+
+### Named results
+
+- **The chain rule for conditional independence** — for every law, `A ⊥ (B ∪ D) | S` holds exactly when `A ⊥ B | S` and `A ⊥ D | S ∪ B`. This is decomposition, weak union and contraction in a single equivalence, with no disjointness assumed ([`condIndep_union_iff`](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/ChainRule.html#TauCeti.GraphicalModel.condIndep_union_iff)).
+- **The intersection property** — for a positive law and disjoint `B`, `D`, the statements `A ⊥ B | S ∪ D` and `A ⊥ D | S ∪ B` give `A ⊥ (B ∪ D) | S` ([`condIndep_union_of_pos`](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/Intersection.html#TauCeti.GraphicalModel.condIndep_union_of_pos)). Counterexamples show that [positivity](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/Intersection.html#TauCeti.GraphicalModel.exists_condIndep_and_not_condIndep_union) and [disjointness](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/Intersection.html#TauCeti.GraphicalModel.exists_pos_condIndep_and_not_condIndep) are both needed.
+- **The Pearl–Paz theorem** — a positive law that is pairwise Markov for an undirected graph is globally Markov for it ([`IsPairwiseMarkov.isGlobalMarkov_of_pos`](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/UndirectedMarkov.html#SimpleGraph.IsPairwiseMarkov.isGlobalMarkov_of_pos)).
+- **Global ⇒ local ⇒ pairwise** — for every law, the global Markov property implies the [local one](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/UndirectedMarkov.html#SimpleGraph.IsGlobalMarkov.isLocalMarkov), and the local property implies the [pairwise one](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/UndirectedMarkov.html#SimpleGraph.IsLocalMarkov.isPairwiseMarkov). Without positivity neither implication reverses: Evans's Example 4.12 is [pairwise but not local](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/UndirectedMarkov.html#TauCeti.GraphicalModel.exists_isPairwiseMarkov_and_not_isLocalMarkov), and four copies of one bit on two disjoint edges are [local but not global](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/UndirectedMarkov.html#TauCeti.GraphicalModel.exists_isLocalMarkov_and_not_isGlobalMarkov).
+
+### Notable definitions and infrastructure
+
+- **Conditional independence by margins** — [`CondIndep`](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/CondIndep.html#TauCeti.GraphicalModel.CondIndep) is the identity `p(x_S) p(x_{A∪B∪S}) = p(x_{A∪S}) p(x_{B∪S})` at every configuration, with overlapping sets allowed. Its basic API includes symmetry, scaling invariance and the fact that determined variables are independent of everything. A summing-out lemma for margins drives the proofs of the chain rule and the intersection property.
+- **Separation of vertex sets by walks** — [`IsVertexSetSeparator`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Connectivity/SetSeparator.html#SimpleGraph.IsVertexSetSeparator) is the roadmap's `Separates`. It is characterised as non-reachability in the graph with the separator deleted, and it agrees with the existing notion of a separator of two vertices on singletons. Its splitting lemma [`union_left_or_union_right`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/Connectivity/SetSeparator.html#SimpleGraph.IsVertexSetSeparator.union_left_or_union_right) is the graph-theoretic step in Pearl–Paz.
+- **The three undirected Markov properties** — [`IsPairwiseMarkov`](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/UndirectedMarkov.html#SimpleGraph.IsPairwiseMarkov), [`IsLocalMarkov`](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/UndirectedMarkov.html#SimpleGraph.IsLocalMarkov) and [`IsGlobalMarkov`](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/UndirectedMarkov.html#SimpleGraph.IsGlobalMarkov). The global property is stated for arbitrary sets and shown to be [equivalent to its pairwise-disjoint form](https://taucetiproject.org/docs/TauCeti/Probability/GraphicalModel/UndirectedMarkov.html#SimpleGraph.isGlobalMarkov_iff_forall_disjoint), which is the roadmap's definition.
+
+### Roadmap coverage
+
+Layer 1 is done except for 1.2. Margins and conditional independence (1.1), the chain rule (1.3) and the intersection property (1.4) are proved, with their Checks. The agreement theorem with Mathlib's `CondIndepFun` (1.2) has not landed. Layer 2 is partial. Separation (2.1), the three Markov properties and their counterexamples (2.2), and all of 2.4, including Pearl–Paz for positive laws, are proved. Factorization over complete sets and the theorem that it implies the global property (2.3) have not landed. Layers 3 (Hammersley–Clifford, the positive-law equivalence, Moussouris' law) and 4 (acyclic digraphs, recursive factorization, d-separation and moralization) are untouched.
+
+## The frontier
+
+- **Factorization implies the global Markov property (2.3)** — define `Factorizes` over complete sets and prove `Factorizes.isGlobalMarkov`. The separation and chain-rule ingredients it needs are now available.
+- **Agreement with Mathlib (1.2)** — prove `condIndep_iff_condIndepFun`, identifying `CondIndep` for point masses with Mathlib's `CondIndepFun` for the coordinate restrictions. It is independent of everything else in the roadmap.
+- **Hammersley–Clifford (3.1)** — prove `factorizes_of_isPairwiseMarkov` by Möbius inversion of `log p` around a reference configuration. It needs the definition of factorization from 2.3.
+- **The positive-law equivalence and Moussouris' law (3.2, 3.3)** — 3.2 follows from 2.3, 2.4 and 3.1. Moussouris' globally Markov but non-factorizing law on the four-cycle needs only 2.3's definition and could be done first.
+- **Directed acyclic graphs (Layer 4)** — nothing has landed. It begins with acyclicity, parents, ancestors and descendants (4.1) and does not depend on Layer 3.
