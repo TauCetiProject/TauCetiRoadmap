@@ -260,7 +260,7 @@ Use a point in weights 0, 1 and −1, the generic-fibre-only smooth V-scheme Spe
 
 ### Dependencies
 
-AdicSpacesPartIV §§F1.5–F1.9; RigidAnalyticGeometry §§8.1,8.4; EnhancedDerivedSheaves §§0.1–0.4; EtaleCohomologyFoundations §§G.2–G.3; ColemanIntegration §L3.Fb.1; contracts rigid-realizations and relative-hodge. Every contract is used on its stated domain.
+AdicSpacesPartIV §§F1.5–F1.9; RigidAnalyticGeometry §8.1; AdicSpacesPartIII §R3.7; EnhancedDerivedSheaves §§0.1–0.4; EtaleCohomologyFoundations §§G.2–G.3; ColemanIntegration §L3.Fb.1; contracts rigid-realizations and relative-hodge. Every contract is used on its stated domain.
 
 ## Layer 3: Divided and undivided log-syntomic complexes
 
@@ -707,7 +707,7 @@ For P¹/S compute H⁰=O, H¹=0 and H²=O(−1). For G_m/S compute the residues 
 
 ### Dependencies
 
-Layer 1; Layer 2 comparison diagram; AdicSpacesPartIV §§F1.5,F1.7–F1.9; RigidAnalyticGeometry §§7.3–7.4,8.1,8.4; contracts relative-rigid-realization, relative-rigid-coefficients, relative-rigid-projective-finiteness, relative-rigid-log-finiteness, relative-hodge, rigid-gysin and rigid-realizations. Every contract is used on its stated domain.
+Layer 1; Layer 2 comparison diagram; AdicSpacesPartIV §§F1.5,F1.7–F1.9; RigidAnalyticGeometry §§7.3–7.4,8.1; AdicSpacesPartIII §R3.7; contracts relative-rigid-realization, relative-rigid-coefficients, relative-rigid-projective-finiteness, relative-rigid-log-finiteness, relative-hodge, rigid-gysin and rigid-realizations. Every contract is used on its stated domain.
 
 ## Layer 7: Frobenius-point specialization and absolute evaluation
 
@@ -828,7 +828,7 @@ CrystallineCohomology §§CR.5:log-algebra.1–CR.5:log-algebra.5, CR.5.1–CR.5
 
 PadicDifferentialEquationsAndRigidCohomology §§RD.3.13,RD.3.25,RD.3.28–RD.3.32 own general overconvergent Frobenius connections and change of lift; §§RD.4.5–RD.4.11,RD.4.18,RD.4.23–RD.4.24,RD.4.31 own rigid cohomology, its independence, absolute continuous-form comparison and scalar extension; §RD.5.115 owns liftable proper smooth direct images. Its §§RD.5.107–RD.5.109 supply relative log convergent/crystalline perfectness; its §RD.6.88 supplies the finite-field curve Gysin sequence. The variants here retain algebraic Hodge filtration, strict exactness and relative residue/evaluation, with the stronger domains of the stated contracts. They do not reconstruct those unfiltered theories.
 
-AdicSpacesPartIV §§F1.5,F1.7–F1.9,F1.12,F1.16 own weak completions, dagger geometry, coherent acyclicity, continuous differentials and logarithmic complexes; RigidAnalyticGeometry §§6.1–6.2,7.3–7.4,8.1,8.4 own classical rigid sites, analytification and proper GAGA. Section 6.5 here keeps the relative direct-image edge comparison, rather than a second affinoid coherent-vanishing theorem. EnhancedDerivedSheaves §§0.1–0.4,E2:towers.1,E5:abstract own enhanced fibres, tensors and inverse limits. EtaleCohomologyFoundations §§F.0.3,F.1,F.3a,F.4.1–F.4.5 own Tate sheaves and étale realizations, and its §§G.2–G.3 own Nagata compactification and common refinements of compactifications. DerivedModuleAlgebra §0.K.1 owns scalar-sequence Koszul complexes; AInfCohomology §AI.1.7 owns cochain Koszul complexes of commuting module endomorphisms. The arithmetic semidirect-product totalization and its continuous-cohomology comparison enter through `local-period-koszul-resolution`.
+AdicSpacesPartIV §§F1.5,F1.7–F1.9,F1.12,F1.16 own weak completions, dagger geometry, coherent acyclicity, continuous differentials and logarithmic complexes; RigidAnalyticGeometry §§6.1–6.2,7.3–7.4,8.1 own classical rigid sites and analytification, and AdicSpacesPartIII §R3.7 owns proper GAGA. Section 6.5 here keeps the relative direct-image edge comparison, rather than a second affinoid coherent-vanishing theorem. EnhancedDerivedSheaves §§0.1–0.4,E2:towers.1,E5:abstract own enhanced fibres, tensors and inverse limits. EtaleCohomologyFoundations §§F.0.3,F.1,F.3a,F.4.1–F.4.5 own Tate sheaves and étale realizations, and its §§G.2–G.3 own Nagata compactification and common refinements of compactifications. DerivedModuleAlgebra §0.K.1 owns scalar-sequence Koszul complexes; AInfCohomology §AI.1.7 owns cochain Koszul complexes of commuting module endomorphisms. The arithmetic semidirect-product totalization and its continuous-cohomology comparison enter through `local-period-koszul-resolution`.
 
 Mathlib's mapping cone, semilinear isocrystals, abelian Ext, de Rham period-ring completion carriers and p-adic integer scalar action are already in the library. Tau Ceti's Quillen exact structures, opposite and monoidal exact structures, conflation-exact functors and cone contractibility theorem are already in the library. Their precise declarations are supplier contracts below. Tau Ceti's standard syntomic algebra predicate concerns morphisms and does not provide cohomology. GrothendieckEulerForms Layers 0 and 5 state the general exact-structure and abelian Ext boundaries; general exact-category Yoneda theory enters through `exact-yoneda`, without an abelian instance on FilFMIC.
 
@@ -869,7 +869,11 @@ AdicSpacesPartIV §F1.5, §F1.7, §F1.8, §F1.9, §F1.12, §F1.16: Weak completi
 
 ### From TauCetiRoadmap.RigidAnalyticGeometry
 
-RigidAnalyticGeometry §6.1, §6.2, §7.3, §7.4, §8.1, §8.4: Classical rigid sites, coherent/proper cohomology, analytification and proper GAGA; not general open-family coherence.
+RigidAnalyticGeometry §6.1, §6.2, §7.3, §7.4, §8.1: Classical rigid sites, coherent/proper cohomology and analytification; not general open-family coherence.
+
+### From TauCetiRoadmap.AdicSpacesPartIII
+
+AdicSpacesPartIII §R3.7: exact analytification of coherent sheaves and proper GAGA, absolute (coherent cohomology of a scheme proper over an affinoid base) and relative (higher direct images under a proper morphism). Used in 2.2 and 6.4.
 
 ### From TauCetiRoadmap.ClassicalAdicEtaleCohomology
 
