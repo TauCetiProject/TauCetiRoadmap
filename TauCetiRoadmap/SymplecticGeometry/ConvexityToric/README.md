@@ -757,7 +757,7 @@ For chamber identifications, curvature and volume prove:
   full-isotropy volume is 2πc/k². At k=2 these are πc and πc/2, respectively.
 
 *Needs:* Layer 4.1; HamiltonianReduction R3; SmoothBundlesConnections B6.2–B6.3;
-Orbifolds §4.8, §§4.9–4.9c and O5; DifferentialGeometry Layer 6.
+Orbifolds §4.8, §§4.9–4.9c and Layer 5; DifferentialGeometry Layer 6.
 
 ### Examples
 

@@ -757,7 +757,7 @@ The interface includes the following facts.
 - Over a DVR, [O --π^a--> O] in degrees 0, 1 is perfect and acyclic after inverting π, and its determinant lattice is π^a·O.
 - The residue field 𝔽₂ over R=ℤ₂[C₂] has infinite projective dimension: R has Krull dimension 1 while its maximal ideal (2,g−1) has cotangent dimension 2, so R is not regular (Stacks, Tag 00OC, regular-local-ring criterion). Its self-Ext¹ has dimension 2, whereas H¹(C₂,𝔽₂) has dimension 1; these are different Ext groups. Thus this finite module is not perfect and has no perfect-complex determinant.
 
-*Needs:* Layers PS.3.1–PS.3.2; ArithmeticGaloisDuality D7 (Tate-modified cochains, finiteness and perfectness); NoncommutativeAndEquivariantIwasawa §F.3 (ordinary-real comparison and determinant correction); SelmerIwasawaCohomology Layer 2 (Selmer groups and complexes, condition-change triangles, lattice-change cones); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1.
+*Needs:* Layers PS.3.1–PS.3.2; ArithmeticGaloisDuality D7 (Tate-modified cochains, finiteness and perfectness); NoncommutativeAndEquivariantIwasawa §F.3 (ordinary-real comparison and determinant correction); SelmerIwasawaCohomology §§2.9, 2.21, 2.23, 2.24 (Selmer groups and complexes, condition-change triangles, lattice-change cones); TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1.
 
 ### PS.4.2 The finite lattice correction
 
@@ -787,7 +787,7 @@ The interface includes the following facts.
 - A finite H¹ = O/π contributes +1 to the exponent of the lattice, not −1.
 - A unit differential gives O; a zero differential is excluded, since the complex is then not acyclic after inverting π.
 
-*Needs:* Layer PS.4.1; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1 (rational trivialization and characteristic divisor); ArithmeticGaloisDuality D7 (derived tensor and Tor); SelmerIwasawaCohomology Layer 3 (Selmer determinant).
+*Needs:* Layer PS.4.1; TauCetiRoadmap PadicMeasuresIwasawaAlgebras §5.1 (rational trivialization and characteristic divisor); ArithmeticGaloisDuality D7 (derived tensor and Tor); SelmerIwasawaCohomology §3.14 (Selmer determinant).
 
 ### PS.4.3 Local Euler and Tamagawa corrections
 
@@ -811,7 +811,7 @@ The interface includes the following facts.
 - For v=ℓ≠p and V=ℚ_p(1), geometric Frobenius has eigenvalue ℓ⁻¹, so RΓ_f is acyclic because 1−ℓ⁻¹≠0. Full local cohomology has dim H¹=dim H²=1 by Kummer theory and local duality; replacing RΓ by this finite complex loses both groups.
 - At v | p, omitting the tangent quotient breaks the Bloch–Kato comparison triangle: for V = ℚ_p(1) over ℚ_p, dim H¹_f = 1 = dim H⁰ + dim t_V with H⁰ = 0 and t_V one-dimensional, whereas the triangle without t_V predicts 0.
 
-*Needs:* Layers PS.4.2 and PS.1.1; SelmerIwasawaCohomology Layer 2 and Layer 4 (Bloch–Kato condition); AutomorphicLFunctionsAndLocalFactors AL.5; TauCetiRoadmap EllipticCurves Layer 4.
+*Needs:* Layers PS.4.2 and PS.1.1; SelmerIwasawaCohomology Layer 2 and §4.9 (Bloch–Kato condition); AutomorphicLFunctionsAndLocalFactors AL.5; TauCetiRoadmap EllipticCurves Layer 4.
 
 ### PS.4.4 The real dyadic restriction
 
@@ -1008,7 +1008,7 @@ The interface includes the following facts.
 - The unit pair ℚ(0) has V_∞^+ ≠ 0 and D_∞⁰ = D_∞, so it fails weight ≤ −3 at i = 0.
 - For E : y² = x³ − 2, P = (3, 5) has 2P with x-coordinate 129/100, which is not integral, so P has infinite order (Nagell–Lutz). For h¹(E)(1), of weight −1, D_∞ has dimension 2 and D_∞⁰ and V_∞^+ are complementary lines, so D_∞/(D_∞⁰ + V_∞^+) = 0, while the Kummer map puts E(ℚ) ⊗ ℚ_p ≠ 0 into H¹_f(ℚ, V_p) (BK Proposition 5.4). No triple exists for this pair.
 
-*Needs:* MotivesAndAlgebraicCycles MC.2 (realization equivalence); the explicit regulator comparisons of the triple; SelmerIwasawaCohomology Layer 2 (Galois Selmer groups) and §§4.7, 4.9 (small-weight comparison and finite condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5 (period sequences and realizations).
+*Needs:* MotivesAndAlgebraicCycles MC.2 (realization equivalence); the explicit regulator comparisons of the triple; SelmerIwasawaCohomology §2.9 (Galois Selmer groups) and §§4.7, 4.9 (small-weight comparison and finite condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P3, R07.P5 (period sequences and realizations).
 
 ### PS.6.2 Bloch–Kato points, the Tamagawa measure and Sha
 

@@ -2244,8 +2244,8 @@ This symmetry is asserted for the untwisted spin operator. A general
 Hermitian twist W has no asserted quaternionic kernel or even complex index;
 a compatible quaternionic symmetry for a twist requires its own intertwining
 data. IndexTheory I7.5 consumes the numerical Â/signature comparison; it
-is not an input to this construction. *Needs:* SpinRepresentations Layer 7's
-real Clifford classification; Tau Ceti
+is not an input to this construction. *Needs:* Tau Ceti's real Clifford
+classification `TauCeti.realClifford_classification`; Tau Ceti
 `Representation.IsQuaternionicStructure`; Mathlib `Quaternion.ofComplex`;
 G5.1; G6.0; G6.1's domains and chiral adjoints; ComplexKahlerGeometry
 K5a's H¹/L² carriers; TopologicalKTheory T7's class a; the parity

@@ -300,7 +300,7 @@ Construct the unaugmented smooth-source carriers independently of the nodal map 
 - The Sobolev completion of smooth maps in a fixed class is separable for `p < ∞`; for `p = ∞` it is not, which is why `p < ∞` is required.
 - For a nonconstant map u from the fixed sphere `OnePoint ℂ`, the Möbius transformations φ with `u∘φ = u` form the finite group `Aut(u)` of §1.2: trivial for the degree-one parametrization of a line, `{±1}` for `z ↦ z²` composed with that parametrization. A carrier that first divided the sphere by its whole Möbius group and then imposed the equation would lose this residual isotropy, and one that imposed no quotient at all would carry the six-dimensional `PSL(2,ℂ)` orbit as spurious tangent directions.
 
-*Needs:* ComplexCurveModuli §§0.1a–0.1f, §0.3 and §0.5, D3 item 5, D5; HeegaardFloer F2.6a; §2.1, §2.2.
+*Needs:* ComplexCurveModuli §§0.1a–0.1f, §0.3, §0.5, §3.5 and Layer 5; HeegaardFloer F2.6a; §2.1, §2.2.
 
 ### 2.5 The early smooth unaugmented index (M2.0a)
 

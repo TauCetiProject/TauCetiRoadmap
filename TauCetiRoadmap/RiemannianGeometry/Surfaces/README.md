@@ -220,7 +220,7 @@ strip. The formulas do not extend across a focal point or a competing nearest-po
 - Plane circle of radius ρ with inward normal: `t` is the distance to the circle for
   `0 ≤ t < ρ`, and the centre is the focal point where the identification stops.
 
-*Needs:* 1.2; RiemannianGeometry §R4; HopfRinow's local minimizing geodesics.
+*Needs:* 1.2; RiemannianGeometry R4.2; HopfRinow's local minimizing geodesics.
 
 ### 1.4 Polar length and area
 
@@ -314,7 +314,7 @@ minimizing normals, using Rademacher's theorem for the distance in charts.
 - Unit sphere, σ the equator and D the closed northern hemisphere, with `ℓ ≥ π/2`: `c ≡ π/2`,
   the pole being the focal point of every normal geodesic.
 
-*Needs:* 1.2, 1.3; RiemannianGeometry §R6; RiemannianGeometry §R4; `LipschitzWith.ae_differentiableAt`; DifferentialGeometry 10.2.
+*Needs:* 1.2, 1.3; RiemannianGeometry §R6; RiemannianGeometry R4.2; `LipschitzWith.ae_differentiableAt`; DifferentialGeometry 10.2.
 
 ### 2.2 Integration formula and coarea
 

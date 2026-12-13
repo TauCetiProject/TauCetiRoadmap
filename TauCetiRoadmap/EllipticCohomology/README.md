@@ -609,7 +609,7 @@ construction targets precede the elliptic gluing.
    complexes vanish, construct the local algebra spectra, and lift the
    diagram by contractible mapping-space components. Compare with
    completed K-theory on the Tate curve.
-*Needs:* Layer 2 item 4's Igusa θ-algebra and E2.1's KO/cooperation comparison;
+*Needs:* Layer 2 item 4's Igusa θ-algebra and Layer 2 item 1's KO/cooperation comparison;
    BordismFormalGroups Layer 6's K(1)-local norm theorem; GeneralizedCohomology
    G3.8's completions (DFHH Chapter 12 §7 and Appendix A).
 

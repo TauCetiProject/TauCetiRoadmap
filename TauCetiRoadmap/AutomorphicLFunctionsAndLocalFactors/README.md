@@ -1610,7 +1610,7 @@ For a regular algebraic cuspidal `GLₙ` representation over a number field in t
 
 (Source: Clozel, *Motifs et formes automorphes*, §3, Théorème 3.13; Raghuram, §2.5.2.1–§2.5.2.3, pp.24–25, rational Whittaker and geometric models.)
 
-*Needs:* **AutomorphicFormsOnReductiveGroups**, §5.7, Clozel rationality and exact-field finite-part descent; Restricted tensor realizations (AL.R.3); Generic finite-place newforms (AL.3.3.5); ArithmeticLocallySymmetricSpaces §ALS.F.7 and §ALS.5b.1/§ALS.5b.5; Global Whittaker factorization (AL.3.4.2); The analytic proof of strong multiplicity one (AL.3.7.1) and Strong multiplicity one for isobaric sums (AL.3.7.2).
+*Needs:* **AutomorphicFormsOnReductiveGroups**, §5.7, Clozel rationality and exact-field finite-part descent; Restricted tensor realizations (AL.R.3); Generic finite-place newforms (AL.3.3.5); ArithmeticLocallySymmetricSpaces §ALS.F.7, §ALS.5b.1 and §ALS.5b.5; Global Whittaker factorization (AL.3.4.2); The analytic proof of strong multiplicity one (AL.3.7.1) and Strong multiplicity one for isobaric sums (AL.3.7.2).
 
 ### AL.3.8 Central periods
 

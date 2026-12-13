@@ -812,7 +812,7 @@ controls the topology of a minimal surface inside the ball [CM4, Lemma C.1].
 - In `ℝ^m` every ball qualifies, and the statement is the absence of closed minimal
   submanifolds of 3.3.
 
-*Needs:* RiemannianGeometry §R4's Hessian of the squared distance (MS1); RiemannianGeometry §R5a's induced connection and
+*Needs:* RiemannianGeometry R4.1's Hessian of the squared distance (MS1); RiemannianGeometry §R5a's induced connection and
 mean-curvature vector; `TauCeti.Manifold.laplaceBeltrami_nonpos_of_isLocalMax`.
 
 ### 3.5 Mean value inequality
@@ -1321,7 +1321,7 @@ separates M, by R7.9.
 - Negative control for two-sidedness: `ℝP² ⊂ ℝP³` is stable (6.5); the constant 1 is not a
   section of its normal bundle.
 
-*Needs:* 6.3; RiemannianGeometry §R7.1 and RiemannianGeometry §R7.9, for the separation statement.
+*Needs:* 6.3; RiemannianGeometry §R7.1 item 6 and RiemannianGeometry §R7.9, for the separation statement.
 
 ### 6.5 Examples in `S³` and `ℝP³`: equatorial sphere, projective plane, Clifford torus
 
@@ -1844,7 +1844,7 @@ link in `S²`, so it is a single punctured plane `Π ∖ {0}` through 0 with mul
 - On a plane of `ℝ³` the formula is `Hess_Σ(r²) = 2g_Σ` exactly: the terms `O(r²)` and
   `O(r|A|)` vanish.
 
-*Needs:* 8.1; RiemannianGeometry §R4's Hessian of the squared distance (MS1); 3.1; 5.2 with RiemannianGeometry §2.3's Euclidean limits
+*Needs:* 8.1; RiemannianGeometry R4.1's Hessian of the squared distance (MS1); 3.1; 5.2 with RiemannianGeometry §2.3's Euclidean limits
 of rescaled metrics (MS1); DifferentialGeometry 10.2 (a regular value of `r|_Σ`).
 
 ### 8.3 Minimal-graph barrier trapping and smooth extension across the puncture
@@ -2260,7 +2260,7 @@ owns the form with the second fundamental forms. Realizing a prescribed field V 
 - Sign: with the two endpoint terms exchanged the same example would give `−½`, against
   `0 ≤ d²L/ds²` for the minimizing segment.
 
-*Needs:* RiemannianGeometry §R3 (the second variation of length with free endpoints) and RiemannianGeometry §R4 (the first variation
+*Needs:* RiemannianGeometry §R3 (the second variation of length with free endpoints) and RiemannianGeometry R4.2 (the first variation
 with a moving endpoint); RiemannianGeometry §R5a's second fundamental form; HopfRinow Layers 0–4 (the exponential
 map).
 
@@ -2322,7 +2322,7 @@ has genus γ̃ with `γ̃ − 1 = d(γ − 1)`.
 - An embedded minimal sphere in `ℝP³` would have `γ̃ − 1 = 2(0 − 1)`, that is `γ̃ = −1`: there
   is none, as the surjectivity of `π₁(Σ) → π₁(M)` also shows.
 
-*Needs:* 11.2; RiemannianGeometry §R4 (Bonnet–Myers) and RiemannianGeometry §R4 (the universal Riemannian cover); RiemannianGeometry §R7.9;
+*Needs:* 11.2; RiemannianGeometry R4.5 (Bonnet–Myers) and RiemannianGeometry R4.3 (the universal Riemannian cover); RiemannianGeometry §R7.9;
 `TauCeti.eulerChar_eq_mul_of_isCoveringMap` (AlgebraicTopology §7.3), with AlgebraicTopology
 §8.7.
 

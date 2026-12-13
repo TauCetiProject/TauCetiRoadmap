@@ -1020,7 +1020,7 @@ The predicate `SeparableResidueMap` uses general separability of the induced res
 - The residue extension 𝔽₂→𝔽₄ is separable of degree 2.
 - The local field inclusion 𝔽₂(t)→𝔽₂(`t^{1/2}`) has inseparable degree 2 and fails the separability condition.
 
-*Needs:* §4.8; §4.6; §4.12; §4.7; DeformationAndDerivedPatchingAlgebra §1.10 (common Cohen extension); PerfectoidSpacesPartII §3.6 (perfectoid riemann extension); PerfectoidSpacesPartII §5.8 (kummer almost faithful flatness); PerfectoidSpacesPartII Layer 5; DeformationAndDerivedPatchingAlgebra §§1.9–1.15.
+*Needs:* §4.8; §4.6; §4.12; §4.7; DeformationAndDerivedPatchingAlgebra §1.10 (common Cohen extension); PerfectoidSpacesPartII §3.6 (perfectoid riemann extension); PerfectoidSpacesPartII §5.8 (kummer almost faithful flatness); PerfectoidSpacesPartII §RA.5; DeformationAndDerivedPatchingAlgebra §§1.9–1.15.
 
 ### 6.3 Cohen–Macaulayness descends along pure maps to regular rings with a big Cohen–Macaulay square
 

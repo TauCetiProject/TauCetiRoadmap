@@ -1919,7 +1919,7 @@ Work under the following hypotheses. Use the unitary normalization, global root 
 - A positive constant centered completion has positive zeroth derivative and every higher derivative is zero.
 - For a polynomial centered completion every derivative above its degree vanishes; strictness requires the stated non-polynomial hypothesis.
 
-*Needs:* Real coefficients of unitary self-dual factors (AL.2.1.7); §3.6b (growth of the centered entire standard completion); AutomorphicLFunctionsAndLocalFactors AL.2, centered entire functions and paired Hadamard theorem; its AutomorphicLFunctionsAndLocalFactors Layer AL.3 unramified pure realization.
+*Needs:* Real coefficients of unitary self-dual factors (AutomorphicLFunctionsAndLocalFactors §AL.2.1.7); §3.6b (growth of the centered entire standard completion); AutomorphicLFunctionsAndLocalFactors AL.2, centered entire functions and paired Hadamard theorem; AutomorphicLFunctionsAndLocalFactors Layer AL.3 unramified pure realization.
 
 
 ### 3.6d Clearing the trivial function-field poles

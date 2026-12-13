@@ -584,7 +584,7 @@ A proof route is as follows. Apply PadicHodgeRegulators §1.4 with its ordered p
 - On the trivial representation the supplied dual exponential sends log χ_cyc to 1. At p=5,n=0 the finite coefficient multiplying δ_0 is −1/5; at n=1 it is 1/25. Replacing it by 1 or −1/25 changes the normalization.
 - At p=5 take u=6∈ℤ₅ˣ⊂Oˣ, with N_(Φ/ℚ₅)(6)=36 and log₅(6)=5−25/2+125/3−⋯ of valuation 1, so nonzero. Arithmetic reciprocity gives log χ_cyc(Art_Φ(6))=log₅(36⁻¹)=−2log₅(6). The supplier's ordered pairing gives P(κ_Kum(6),log χ_cyc)=log χ_cyc(rec_geo(6))=2log₅(6), and reversing the two degree-one entries gives −2log₅(6). On the de Rham side, with d₁ the supplier's invariant basis of D_dR(ℚ₅(1)) over Φ, κ_Kum(6)=exp(log₅(6)·d₁) and exp*(log χ_cyc)=1, so the trace pairing is Tr_(Φ/ℚ₅)(log₅(6))=2log₅(6), agreeing with P. Reading the supplier identity with Art_Φ in place of rec_geo would give −2log₅(6) on the duality side against +2log₅(6) on the de Rham side, a sign error in the derivative comparison.
 
-*Needs:* §4.2; §1.3; §2.1; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 2.7, 2.8, 2.9, 2.10, 3.1–3.6; §2.5.
+*Needs:* §4.2; §1.3; §2.1; §2.5; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 2.7, 2.8, 2.9, 2.10, 3.1–3.6.
 
 ### 4.4 CM-class derivative values and sign
 
@@ -620,7 +620,7 @@ For p=5 take discriminant −7 and h=1. Exact order l means conductor l², and �
 
 ### Dependencies
 
-The subsection *Needs:* lines give the internal dependencies. External inputs: ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6; NonordinaryCMSpecialValues §§2.7, 2.8, 2.9, 2.10, 3.1–3.6; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 2.7, 2.8, 2.9, 2.10, 3.1–3.6; §2.5; NonordinaryCMSpecialValues §§1.2–1.5, 6.1–6.4, 5.6, 5.7; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues §§5.1–5.7, 6.1–6.4.
+The subsection *Needs:* lines give the internal dependencies. External inputs: ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6; NonordinaryCMSpecialValues §§2.7, 2.8, 2.9, 2.10, 3.1–3.6; PadicHodgeRegulators §1.4; ClassFieldTheory Layer 7; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 2.7, 2.8, 2.9, 2.10, 3.1–3.6; this roadmap's §2.5; NonordinaryCMSpecialValues §§1.2–1.5, 6.1–6.4, 5.6, 5.7; PadicMeasuresIwasawaAlgebras §5.2; NonordinaryCMSpecialValues §§5.1–5.7, 6.1–6.4.
 
 ## Layer 5: A primitive modular formal point
 
