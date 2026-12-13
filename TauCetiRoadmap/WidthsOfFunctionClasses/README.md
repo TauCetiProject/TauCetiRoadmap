@@ -20,13 +20,14 @@ as s-numbers of operators. It has four layers.
   divisor sums, its bound `3ᵈ N (1 + log N)^(d-1)` and its asymptotic constant `2ᵈ / (d-1)!`, and
   for `Hˢ_mix(𝕋ᵈ)` the Kühn–Sickel–Ullrich asymptotic constant `(2ᵈ / (d-1)!)ˢ`.
 
-The nearest roadmaps are these. [SNumbers](../SNumbers/README.md) defines the Kolmogorov,
-Gelfand, Bernstein and entropy numbers of operators and owns their axioms, their comparisons,
-duality for compact operators and the approximation numbers of diagonal maps; this roadmap
-copies its definitions and evaluates them on concrete operators. CompressedSensingRecovery
-Layer 6 owns the Gelfand widths of `ℓ₁ᴺ`-balls in `ℓ_pᴺ` (Kashin, Garnaev–Gluskin); §2.6 here
-dualizes them. ParametricApproximationAndModelReduction §1.1 owns the Kolmogorov width of a
-subset of a Banach space; this roadmap works with operators and does not restate it.
+The nearest roadmaps are these. [SNumbers][SN] defines the Kolmogorov, Gelfand, Bernstein and
+entropy numbers of operators and owns their axioms, their comparisons, duality for compact
+operators and the approximation numbers of diagonal maps; the pinned Tau Ceti implements its
+definitions and many of its comparisons, and this roadmap consumes them and evaluates them on
+concrete operators. [CompressedSensingRecovery][CSR] Layer 6 owns the Gelfand widths of
+`ℓ₁ᴺ`-balls in `ℓ_pᴺ` (Kashin, Garnaev–Gluskin); §2.6 here dualizes them.
+[ParametricApproximationAndModelReduction][PAMR] §1.1 owns the Kolmogorov width of a subset of a
+Banach space; this roadmap works with operators and does not restate it.
 [QuasiMonteCarloSparseGridsAndTractability](../QuasiMonteCarloSparseGridsAndTractability/README.md)
 §4.1 identifies minimal errors on Hilbert spaces with approximation numbers and §4.4 owns the
 singular values of tensor products; Layers 3 and 4 give the approximation numbers that those
@@ -35,29 +36,33 @@ results turn into minimal errors. [TopologicalCombinatorics](../TopologicalCombi
 
 ## How to read the build
 
-Layer 1 is general: it holds for bounded operators between real normed spaces. Layer 2 applies
-it and the SNumbers theory to matrices between the spaces `PiLp p (fun _ : Fin N => ℝ)`. Layers 3
-and 4 do not use Layer 2, and they use Layer 1 only through §3.4 (Carl's inequality); they reduce
-every width of a Fourier multiplier to a counting problem for lattice points, through the
-approximation numbers of diagonal operators in Tau Ceti (relabelled in 3.0) and the uniqueness of
-s-numbers on Hilbert spaces (SNumbers SN-B03). Each layer ends with its Checks; every number in
-them follows from the definitions by direct computation.
+Layer 1 is general: it holds for bounded operators between real normed spaces. Layer 2 applies it
+and the SNumbers theory to matrices between the spaces `PiLp p (fun _ : Fin N => ℝ)`. Layers 3 and 4
+do not use Layer 2, and they use Layer 1 only through §3.4 (Carl's inequality); they reduce every
+width of a Fourier multiplier to a counting problem for lattice points, through the approximation
+numbers of diagonal operators in Tau Ceti (relabelled in 3.0) and the uniqueness of s-numbers on
+Hilbert spaces (Tau Ceti `TauCeti.SNumbers.IsSNumberSequence.eq_singularValue`). Each layer ends
+with its Checks; every number in them follows from the definitions by direct computation.
 
 ## Conventions
 
-- All width sequences are zero-based and `ℝ≥0`-valued, as in SNumbers. For `T : X →L Y`:
-  `kolmogorovNumber T n` is `dₙ(T)` (subspaces of `Y` of dimension `≤ n`), `gelfandNumber T n`
-  is `cₙ(T)` (closed subspaces of `X` of codimension `≤ n`), `bernsteinNumber T n` is `bₙ(T)`
-  (subspaces of `X` of dimension `n + 1`), `entropyNumber T n` is the dyadic entropy number
-  `eₙ(T)` (at most `2ⁿ` balls), and Tau Ceti's `ContinuousLinearMap.singularValue T n` is the
-  approximation number `aₙ(T)` (operators of rank `≤ n`). These are the widths of Pinkus 1985,
+- All width sequences are zero-based and `ℝ≥0`-valued, as in SNumbers and Tau Ceti. For
+  `T : X →L Y`, Tau Ceti's `ContinuousLinearMap.kolmogorovNumber` gives `dₙ(T)` (subspaces of
+  `Y` of dimension `≤ n`), `ContinuousLinearMap.gelfandNumber` gives `cₙ(T)` (closed subspaces of
+  `X` of codimension `≤ n`), `ContinuousLinearMap.bernsteinNumber` gives `bₙ(T)` (subspaces of
+  `X` of dimension `n + 1`), `ContinuousLinearMap.entropyNumber` gives the dyadic entropy number
+  `eₙ(T)` (at most `2ⁿ` balls), and `ContinuousLinearMap.singularValue` gives the approximation
+  number `aₙ(T)` (operators of rank `≤ n`). These are the widths of Pinkus 1985,
   Chapter II, §7, of the image of the unit ball: `dₙ`, `dⁿ`, `bₙ` and the linear width `δₙ`.
   Dũng–Temlyakov–Ullrich write `λ_m` for the linear width with rank `≤ m` ((4.1.1), p. 46), which
   is `aₘ` here.
-- The four width definitions and `diagOp` are verbatim local copies of SNumbers (SN-A08, SN-A10,
-  SN-A16, SN-D01, SN-E04) in the namespace `TauCetiRoadmap.WidthsOfFunctionClasses`. The radii
-  admissible in `entropyNumber` always include `‖T‖`, so `eₙ(T) ≤ ‖T‖`; `eₙ(T) → 0` holds only for
-  compact `T` (SNumbers SN-D06).
+- The four width definitions are Tau Ceti's implementations of SNumbers SN-A08, SN-A10, SN-A16
+  and SN-D01, in `TauCeti/Analysis/Normed/Operator/SNumbers/` (`Gelfand.lean`, `Kolmogorov.lean`,
+  `Bernstein.lean`, `Entropy/Basic.lean`). Only `diagOp` (SN-E04) is a verbatim local copy, in the
+  namespace `TauCetiRoadmap.WidthsOfFunctionClasses`. The radii admissible in the entropy numbers
+  always include `‖T‖`, so `eₙ(T) ≤ ‖T‖` (`ContinuousLinearMap.entropyNumber_le_nnnorm`); for a
+  complete target `eₙ(T) → 0` holds only for compact `T`
+  (`ContinuousLinearMap.isCompactOperator_iff_tendsto_entropyNumber`, SNumbers SN-D06).
 - `matrixCLM p q A` is the real `N × M` matrix `A` from `ℓ_pᴹ` to `ℓ_qᴺ` (source exponent first),
   while the copied `diagOp p q σ` keeps the SNumbers order: target `ℓ_p`, source `ℓ_q`. Pinkus's
   `dₙ(𝒟_p; ℓ_q)` is `dₙ(diagOp q p σ)`.
@@ -78,9 +83,10 @@ them follows from the definitions by direct computation.
   differ by a factor between `1` and `2^(s/2)`, so the two normalizations give the same orders and
   different constants. The multiplier model is used because it covers every `d` and the weight
   `(1 + |k|²)ˢ` of (10.2.1), which `TauCeti.CircleSobolev` does not.
-- On a Hilbert space every s-number sequence is the approximation-number sequence (SNumbers
-  SN-B03); in particular `dₙ = cₙ = bₙ = aₙ` for the multipliers of Layers 3 and 4, and every
-  statement there about `aₙ` is a statement about all four widths.
+- On a Hilbert space every s-number sequence is the approximation-number sequence
+  (`TauCeti.SNumbers.IsSNumberSequence.eq_singularValue`, SNumbers SN-B03); in particular
+  `dₙ = cₙ = bₙ = aₙ` for the multipliers of Layers 3 and 4, and every statement there about `aₙ` is
+  a statement about all four widths.
 
 ## Layer 1: widths of operators compared
 
@@ -99,8 +105,9 @@ and continuous on the unit sphere of `M`. The Borsuk–Ulam theorem (Topological
 `P_ε x = 0` and the distance from `x` to `V` in the perturbed norm is at least `1`. Let `ε → 0`
 along a sequence and pass to a limit point of the chosen `x` by compactness of the sphere of `M`.
 
-*Needs:* TopologicalCombinatorics §4.1; SNumbers SN-A10, SN-A11 (unit-ball form); Mathlib
-compactness of spheres in finite dimension.
+*Needs:* TopologicalCombinatorics §4.1; Tau Ceti
+`ContinuousLinearMap.kolmogorovNumber_eq_iInf_sSup_infNndist` (unit-ball form); Mathlib compactness
+of spheres in finite dimension.
 
 ### 1.2 Bernstein numbers below Kolmogorov numbers
 
@@ -112,7 +119,8 @@ compactness of spheres in finite dimension.
 `γ` times the unit ball of the `(n+1)`-dimensional space `T M`, and §1.1 applied to `T M` gives
 `dₙ(T) ≥ γ`.
 
-*Needs:* 1.1; SNumbers SN-A11, SN-A16.
+*Needs:* §1.1; Tau Ceti `ContinuousLinearMap.kolmogorovNumber_eq_iInf_sSup_infNndist`,
+`ContinuousLinearMap.bernsteinNumber`.
 
 ### 1.3 Widths on an (n+1)-dimensional source
 
@@ -131,7 +139,7 @@ of the unit sphere of `X`. By Hahn–Banach choose `g ∈ X*` with `‖g‖ = 1`
 target does not work: for `id : ℓ₂² → ℓ∞²` and `n = 1`, `γ = 1/√2`, the functional `(1, 0)` norms
 `T x₀ = (1, 1)/√2`, and its kernel leaves distance `1`.)
 
-*Needs:* 1.2; Mathlib Hahn–Banach `exists_dual_vector`.
+*Needs:* §1.2; Mathlib Hahn–Banach `exists_dual_vector`.
 
 ### 1.4 Carl's inequality
 
@@ -154,7 +162,8 @@ Ceti `TauCeti.coveringNumber_le_of_subset_closedBall`). The total bit count
 to `≲ B 2^(-Jr) ≲_r B k^(-r)`, which is `e_k(T) ≤ C B k^(-r)`. For `k < c(r)` the bound follows
 from `e_k(T) ≤ ‖T‖ = d₀(T) ≤ B`.
 
-*Needs:* SNumbers SN-A10, SN-A11, SN-D01; Tau Ceti `TauCeti.coveringNumber_le_of_subset_closedBall`.
+*Needs:* Tau Ceti `ContinuousLinearMap.kolmogorovNumber_eq_iInf_sSup_infNndist`,
+`ContinuousLinearMap.entropyNumber`, `TauCeti.coveringNumber_le_of_subset_closedBall`.
 
 ### Checks
 
@@ -163,11 +172,13 @@ from `e_k(T) ≤ ‖T‖ = d₀(T) ≤ B`.
   p. 22).
 - For the same map, `b₁ = 1/√2 = 0.7071067811…`, attained on `span {e₁, e₂}`; it is at most
   `d₁ = 0.8164965809…`, as 1.2 requires.
-- For the same map, `b₁ ≤ c₁ = 1/√2` (Pinkus's Example 1 and SNumbers SN-B11), with equality.
+- For the same map, `b₁ ≤ c₁ = 1/√2` (Pinkus's Example 1 and
+  `ContinuousLinearMap.bernsteinNumber_le_gelfandNumber`), with equality.
 - Negative control for 1.3: on a two-dimensional source and `n = 0`, `d₀ = ‖T‖`, which is the
   largest gain, not the least; the dimension must be exactly `n + 1`.
 - Carl at the identity of `ℓ₂ᴹ` with `n = M`: `d_{m-1} = 1` for `m ≤ M`, so `B = M^r`, and the
-  conclusion at `k = M − 1` is `e_{M-1} ≤ C (M/(M−1))^r`; with `e_{M-1} ≥ 1/2` (SNumbers SN-D09)
+  conclusion at `k = M − 1` is `e_{M-1} ≤ C (M/(M−1))^r`; with `e_{M-1} ≥ 1/2`
+  (`ContinuousLinearMap.one_half_le_entropyNumber_id`)
   this forces `C ≥ 1/2 · ((M−1)/M)^r` for every `M`, hence `C ≥ 1/2`.
 - Negative control for 1.4: the restriction `k ≤ n` is needed. For the identity of `ℓ₂ᴹ` and
   `n = 1` the hypothesis holds with `B = 1`, but `k^r e_k ≤ C` fails for `k = M − 1` and large `M`,
@@ -194,13 +205,16 @@ For `1 ≤ p < q ≤ ∞`, `1/r = 1/p − 1/q`, `σ : Fin m → ℝ` with `|σ|`
 
 *Proof route.* Upper bounds: truncation `diag(σ₀, …, σ_{n-1}, 0, …)` has rank `n` and error
 `‖diag(0, …, σ_n, …)‖`, which is the tail norm by Hölder's inequality with `1/p = 1/r + 1/q`;
-this bounds `aₙ`, hence `dₙ` and `cₙ` (SNumbers SN-B01). Lower bounds (Pinkus): by the duality
+this bounds `aₙ`, hence `dₙ` and `cₙ` (`ContinuousLinearMap.kolmogorovNumber_le_singularValue`,
+`ContinuousLinearMap.gelfandNumber_le_singularValue`). Lower bounds (Pinkus): by the duality
 2.4 and Pinkus's Lemma 2.3, every `n`-codimensional subspace contains a sign-like vector with at
 most `n` coordinates off `±1`, and Lemma 2.4 turns it into the lower bound for `dⁿ`; the bound for
 `dₙ` is the dual statement through 2.4. The approximation numbers for `q < ∞` are SNumbers
 SN-E05; the case `q = ∞` is the same argument.
 
-*Needs:* 2.4; SNumbers SN-B01, SN-E05; Mathlib Hölder's inequality `Real.inner_le_Lp_mul_Lq`.
+*Needs:* §2.4; SNumbers SN-E05; Tau Ceti `ContinuousLinearMap.kolmogorovNumber_le_singularValue`,
+`ContinuousLinearMap.gelfandNumber_le_singularValue`; Mathlib Hölder's inequality
+`Real.inner_le_Lp_mul_Lq`.
 
 ### 2.2 Diagonal maps from ℓ₁ to ℓ₂
 
@@ -218,22 +232,27 @@ SN-E05; the case `q = ∞` is the same argument.
 `σ_k (1 − P_kk)^(1/2)`, and `dₙ` is the minimum of `max_k σ_k (1 − λ_k)^(1/2)` over admissible
 diagonals `λ`, a convex problem whose optimum is the stated maximum.
 
-*Needs:* SNumbers SN-A11; Mathlib `Matrix.PosSemidef`, orthogonal projections.
+*Needs:* §2.3 (for the approximation numbers); Tau Ceti
+`ContinuousLinearMap.kolmogorovNumber_eq_iInf_sSup_infNndist`; Mathlib `Matrix.PosSemidef`,
+orthogonal projections.
 
 ### 2.3 Linear widths from ℓ₁ᴹ
 
 - Target in prose: `aₙ(matrixCLM 1 q A) = dₙ(matrixCLM 1 q A)` for every real matrix `A` and
-  every `q` (Pinkus 1985, Chapter VI, Proposition 1.1 (e), p. 198, for square matrices). It is a
-  consequence of SNumbers SN-A14 (Pietsch's lifting identity; compose with the norm-one section
-  `e_j ↦ δ_{e_j}` of the summation map), and is proved here directly.
+  every `q` (Pinkus 1985, Chapter VI, Proposition 1.1 (e), p. 198, for square matrices). It is
+  Tau Ceti's lifting identity `ContinuousLinearMap.singularValue_lpOne_eq_kolmogorovNumber`
+  (`aₙ(S) = dₙ(S)` for every `S` out of `lp (fun _ : ι ↦ 𝕜) 1`), transported to `PiLp 1`.
 
-*Proof route.* `dₙ ≤ aₙ` is SNumbers SN-B01. For `aₙ ≤ dₙ`, fix `V` of dimension `≤ n` in the
-target. Best approximations from the finite-dimensional `V` exist, by compactness of closed
-balls in `V`; choose `v_j ∈ V` with `‖A e_j − v_j‖` equal to the distance from `A e_j` to `V`, and
-let `R` be the matrix with columns `v_j`. Then `R` has rank `≤ n`, and since an operator out of
-`ℓ₁ᴹ` has norm the largest norm of a column, `‖A − R‖ = max_j ‖A e_j − v_j‖ ≤ ‖π_V A‖`.
+*Proof route.* Put `S = matrixCLM 1 q A ∘L J` with Mathlib's isometric isomorphism
+`J = lpPiLpₗᵢ : lp (fun _ : Fin M => ℝ) 1 ≃ₗᵢ PiLp 1 (fun _ : Fin M => ℝ)`. The lifting identity
+gives `aₙ(S) = dₙ(S)`. Composition with `J` and with `J⁻¹` changes neither side:
+`ContinuousLinearMap.singularValue_comp_linearIsometryEquiv` for `aₙ`, and the ideal inequality
+`ContinuousLinearMap.kolmogorovNumber_comp_comp_le` applied with `J` and with `J⁻¹`, both of norm
+`≤ 1`, for `dₙ`.
 
-*Needs:* SNumbers SN-A11, SN-B01.
+*Needs:* Tau Ceti `ContinuousLinearMap.singularValue_lpOne_eq_kolmogorovNumber`,
+`ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`,
+`ContinuousLinearMap.kolmogorovNumber_comp_comp_le`; Mathlib `lpPiLpₗᵢ`.
 
 ### 2.4 Transpose duality
 
@@ -245,12 +264,13 @@ let `R` be the matrix with columns `v_j`. Then `R` has rank `≤ n`, and since a
 `T = matrixCLM q' p' Aᵀ`. The dual of `ℓ_rᴷ` is `ℓ_{r'}ᴷ` isometrically, by the finite-dimensional
 Hölder duality, which no supplier states and which is proved inside this route from
 `Real.inner_le_Lp_mul_Lq` and its equality case; under these identifications `T'` is
-`matrixCLM p q A`. Kolmogorov numbers are invariant under composition with isometric
-isomorphisms, by the ideal property (S3) of an s-number sequence (SNumbers SN-A12). Foucart–Rauhut
-give a direct proof for `A = 1` through the best-approximation characterization (their
-Lemma 10.15, p. 323).
+`matrixCLM p q A`. Kolmogorov numbers are invariant under composition with isometric isomorphisms,
+by the ideal inequality `ContinuousLinearMap.kolmogorovNumber_comp_comp_le`. Foucart–Rauhut give a
+direct proof for `A = 1` through the best-approximation characterization (their Lemma 10.15,
+p. 323).
 
-*Needs:* SNumbers SN-A12, SN-C13; Mathlib `ENNReal.HolderConjugate`, `Real.inner_le_Lp_mul_Lq`.
+*Needs:* SNumbers SN-C13; Tau Ceti `ContinuousLinearMap.kolmogorovNumber_comp_comp_le`; Mathlib
+`ENNReal.HolderConjugate`, `Real.inner_le_Lp_mul_Lq`.
 
 ### 2.5 Pinkus's lower bound from ℓ₁ to ℓ∞
 
@@ -267,7 +287,7 @@ applying Cauchy–Schwarz to the other `M − 1` gives
 `‖x‖₁` is `cₙ(id : ℓ₂ᴹ → ℓ∞ᴹ) = dₙ(id : ℓ₁ᴹ → ℓ₂ᴹ) = ((M − n)/M)^(1/2)` by 2.4 and the identity
 case of 2.2, and substituting gives the bound.
 
-*Needs:* 2.2, 2.4.
+*Needs:* §§2.2, 2.4.
 
 ### 2.6 Kolmogorov numbers into ℓ∞ᴺ
 
@@ -277,11 +297,13 @@ case of 2.2, and substituting gives the bound.
   (Foucart–Rauhut 2013, Theorem 10.16, p. 324).
 
 *Proof route.* By 2.4 with `A = 1`, `d_m(id : ℓ_pᴺ → ℓ∞ᴺ) = c_m(id : ℓ₁ᴺ → ℓ_{p'}ᴺ)` with
-`1 ≤ p' ≤ 2`. CompressedSensingRecovery §6.1 identifies the latter, in prose through SNumbers
-SN-A08, with its Gelfand width of the `ℓ₁ᴺ`-ball in `ℓ_{p'}ᴺ`, and its §6.5 (lower bound, every
-`p' ≥ 1`) and §6.6 (upper bound, `p' ≤ 2`) give the two sides with exponent `1 − 1/p' = 1/p`.
+`1 ≤ p' ≤ 2`. CompressedSensingRecovery §6.1 identifies the latter, in prose through SNumbers SN-A08
+(Tau Ceti's `ContinuousLinearMap.gelfandNumber`), with its Gelfand width of the `ℓ₁ᴺ`-ball in
+`ℓ_{p'}ᴺ`, and its §6.5 (lower bound, every `p' ≥ 1`) and §6.6 (upper bound, `p' ≤ 2`) give the two
+sides with exponent `1 − 1/p' = 1/p`.
 
-*Needs:* 2.4; CompressedSensingRecovery §6.1, §6.5, §6.6; SNumbers SN-A08.
+*Needs:* §2.4; CompressedSensingRecovery §§6.1, 6.5, 6.6; Tau Ceti
+`ContinuousLinearMap.gelfandNumber`.
 
 ### Checks
 
@@ -291,7 +313,8 @@ SN-A08, with its Gelfand width of the `ℓ₁ᴺ`-ball in `ℓ_{p'}ᴺ`, and its
 - `matrixCLM`: `diagOp p q σ = matrixCLM q p (Matrix.diagonal σ)`; the exponents swap, and
   `matrixCLM p q (Matrix.diagonal σ)` is a different map when `p ≠ q` (negative control).
 - 2.1 at `σ = (3, 2, 1)`, `p = 1`, `q = 2` (`r = 2`), `n = 1`: `d₁ = c₁ = √5 = 2.2360679…`; a
-  random search over 20000 hyperplanes gives `max ‖D x‖₁ ≥ 2.2490…`, consistent with `c₁ = √5`.
+  direct minimization of `max ‖D x‖₁` over the hyperplanes of the source, and of the largest
+  distance to a line over the lines of the target, gives `2.2360680` for both.
 - 2.2 at `σ = 1`: the maximum reproduces `((M − n)/M)^(1/2)` for `M ≤ 5` and all `n < M`, for
   example `√(2/3) = 0.8164965809…` at `M = 3`, `n = 1`.
 - 2.2 at `σ = (1, 0.3)`, `n = 1`: `0.3/√1.09 = 0.2873478855…`, which a direct minimization over
@@ -323,25 +346,30 @@ SN-A08, with its Gelfand width of the `ℓ₁ᴺ`-ball in `ℓ_{p'}ᴺ`, and its
 - `sobolevMultiplier d s`: the multiplier with symbol `sobolevWeight d s`, the embedding
   `Hˢ(𝕋ᵈ) → L²(𝕋ᵈ)` (Conventions).
 
-- Target in prose (the rearrangement): if `e : ℕ ≃ (Fin d → ℤ)` makes `|w (e i)|` nonincreasing
-  in `i`, then `aₙ(torusMultiplier w) = |w (e n)|`; consequently `aₙ ≤ t` if and only if at most
-  `n` frequencies have `|w k| > t`. For `sobolevWeight d s` and `mixedWeight d s` such an `e`
-  exists: the symbol is positive, and for `s > 0` each set `{k : w k > t}` with `t > 0` is finite
-  (for `s = 0` the symbol is `1` and every `e` works). Pinkus 1985, Chapter IV, Theorem 4.1
+- Target in prose (the rearrangement): `aₙ(torusMultiplier w) ≤ t` if and only if at most `n`
+  frequencies have `|w k| > t`; and if `e : ℕ ≃ (Fin d → ℤ)` makes `|w (e i)|` nonincreasing in
+  `i`, then `aₙ(torusMultiplier w) = |w (e n)|`. For `d ≥ 1`, `sobolevWeight d s` and
+  `mixedWeight d s` have such an `e`: the symbol is positive, and for `s > 0` each set
+  `{k : w k > t}` with `t > 0` is finite (for `s = 0` the symbol is `1` and every `e` works). For
+  `d = 0` the frequency set `Fin 0 → ℤ` has one point and there is no such `e`; the counting form
+  still holds. Pinkus 1985, Chapter IV, Theorem 4.1
   (p. 96), is the univariate model, for periodic convolutions with Fourier coefficients already
   in decreasing order. Every headline of Layers 3 and 4 is a lattice-point count through it,
   cited below as the rearrangement of 3.0.
 
-*Proof route.* The map `x ↦ x ∘ e` is a linear isometric equivalence from `ℓ²(ℤᵈ)` to `ℓ²(ℕ)`
-(unconditional sums are invariant under bijections), and it carries `lp.diagonalCLM w` to
-`lp.diagonalCLM (w ∘ e)`. Composing with it and with `UnitAddTorus.mFourierBasis.repr` leaves the
-approximation numbers unchanged (`ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`),
-and `lp.singularValue_diagonalCLM` evaluates them for nonincreasing `|w ∘ e|`. For the counting
-form: if `aₙ ≤ t`, every `k` with `|w k| > t` is among `e 0, …, e (n − 1)`; if `aₙ > t`, the
-`n + 1` frequencies `e 0, …, e n` all have `|w| > t`.
+*Proof route.* Composing with `UnitAddTorus.mFourierBasis.repr` leaves the approximation numbers
+unchanged (`ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`), so they are those of
+`lp.diagonalCLM w` on `ℓ²(ℤᵈ)`. The counting form is the pair of index-set bounds on an arbitrary
+index type: `lp.singularValue_diagonalCLM_le` (at most `n` coefficients above `t` give `aₙ ≤ t`) and
+`lp.le_singularValue_diagonalCLM` (`n + 1` coefficients of size at least `c` give `aₙ ≥ c`,
+applied with `c` the least of `n + 1` coefficients above `t`). For the exact
+form, `x ↦ x ∘ e` is a linear isometric equivalence from `ℓ²(ℤᵈ)` to `ℓ²(ℕ)` (unconditional sums
+are invariant under bijections) carrying `lp.diagonalCLM w` to `lp.diagonalCLM (w ∘ e)`, and
+`lp.singularValue_diagonalCLM` evaluates its approximation numbers for nonincreasing `|w ∘ e|`.
 
-*Needs:* Tau Ceti `lp.singularValue_diagonalCLM`,
-`ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`; Mathlib `Equiv.tsum_eq`.
+*Needs:* Tau Ceti `lp.singularValue_diagonalCLM`, `lp.singularValue_diagonalCLM_le`,
+`lp.le_singularValue_diagonalCLM`, `ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`;
+Mathlib `Equiv.tsum_eq`.
 
 ### 3.1 The circle
 
@@ -395,14 +423,20 @@ case `s = 0` is trivial.
 
 Adaptation; the univariate case is (6.2.1) of Dũng–Temlyakov–Ullrich 2018 (p. 99).
 
-*Proof route.* Lower: SNumbers SN-D12 gives `aₙ ≤ 2 eₙ` on Hilbert spaces, and 3.2 bounds `aₙ`
-below. Upper: Carl's inequality 1.4 after restriction of scalars to `ℝ`. A complex subspace of
-dimension `n` is a real one of dimension `2n`, so the real Kolmogorov number of index `2n` is at
-most the complex one of index `n`, which is `aₙ` (SNumbers SN-B03) and is bounded by 3.2.
-Entropy numbers do not depend on the scalar field. For `s = 0` the operator is the identity of
-`L²` and `1/2 ≤ eₙ ≤ 1` (SNumbers SN-D09 and the norm bound).
+*Proof route.* Lower: `ContinuousLinearMap.singularValue_le_two_mul_entropyNumber` gives `aₙ ≤ 2 eₙ`
+between inner product spaces, and 3.2 bounds `aₙ` below. Upper: Carl's inequality 1.4 after
+restriction of scalars to `ℝ`. A complex subspace of dimension `n` is a real one of dimension `2n`,
+so the real Kolmogorov number of index `2n` is at most the complex one of index `n`, which is `aₙ`
+(`TauCeti.SNumbers.IsSNumberSequence.eq_singularValue` with
+`TauCeti.SNumbers.isSNumberSequence_kolmogorov`) and is bounded by 3.2. Entropy numbers do not
+depend on the scalar field. For `s = 0` the operator is the identity of `L²` and `1/2 ≤ eₙ ≤ 1`
+(`ContinuousLinearMap.one_half_le_entropyNumber_id` and
+`ContinuousLinearMap.entropyNumber_le_nnnorm`).
 
-*Needs:* 1.4, 3.2; SNumbers SN-B03, SN-D09, SN-D12.
+*Needs:* §§1.4, 3.2; Tau Ceti `ContinuousLinearMap.singularValue_le_two_mul_entropyNumber`,
+`TauCeti.SNumbers.IsSNumberSequence.eq_singularValue`,
+`TauCeti.SNumbers.isSNumberSequence_kolmogorov`, `ContinuousLinearMap.one_half_le_entropyNumber_id`,
+`ContinuousLinearMap.entropyNumber_le_nnnorm`.
 
 ### Checks
 
@@ -433,8 +467,9 @@ Entropy numbers do not depend on the scalar field. For `s = 0` the operator is t
   infimum `2.25` for `d = 1` (it is `9/4 + 9/n²` at even `n`, never equal to `2.25`) and minimum
   `2.7` (`d = 2`), `3.393…` (`d = 3`), `4.033…` (`d = 4`), and of
   `(1 + d)(n + 1)^(2/d)` to it `4`, `3`, `3.174…`, `3.535…`, attained at `n = 1` for the latter.
-- Negative control for 3.2: at `n = 0` the right side is `3ˢ · 0^(-s/d) = 0` in Lean while
-  `a₀ = 1`; the hypothesis `1 ≤ n` is needed.
+- Negative control for 3.2, for `s > 0`: at `n = 0` the right side is `3ˢ · 0^(-s/d) = 0` in
+  Lean while `a₀ = 1`; the hypothesis `1 ≤ n` is needed. (At `s = 0` the right side is
+  `3⁰ · 0⁰ = 1` and the bound `a₀ ≤ 1` holds.)
 - 3.3: the ratio `n / (value)^(d/2)` at the largest enumerated `n` is `1.99999999…` (`d = 1`),
   `3.14154…` (`d = 2`), `4.1872…` (`d = 3`) and `4.927…` (`d = 4`), against
   `ω_d = 2, π, 4π/3, π²/2`.
@@ -477,7 +512,8 @@ For `d ≥ 1` and `s ≥ 0`:
   `m^s (log m)^(-(d−1)s) aₘ → (2ᵈ / (d − 1)!)ˢ` (Dũng–Temlyakov–Ullrich 2018, (10.2.2), p. 174,
   after Kühn–Sickel–Ullrich; DTU states it without proof, and the route below is this roadmap's).
 - Target in prose: the Kolmogorov, Gelfand and linear widths of the unit ball of `Hˢ_mix(𝕋ᵈ)` in
-  `L²` are the same numbers (Conventions; SNumbers SN-B03), as are the minimal errors of
+  `L²` are the same numbers (Conventions; `TauCeti.SNumbers.IsSNumberSequence.eq_singularValue`),
+  as are the minimal errors of
   QuasiMonteCarloSparseGridsAndTractability §4.1 for this embedding.
 
 *Proof route.* By the rearrangement of 3.0, `aₘ ≤ t` if and only if
@@ -528,19 +564,21 @@ This roadmap owns the evaluations and estimates of widths of concrete operators:
 listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
 
 - SNumbers owns the definitions of the Kolmogorov, Gelfand, Bernstein, Hilbert and entropy
-  numbers, their axioms, `bₙ ≤ cₙ` (SN-B11), `max(cₙ, dₙ) ≤ e(n+1) bₙ` (SN-C12), duality
-  (SN-C13–SN-C15), the entropy comparisons (SN-D07, SN-D11, SN-D12), the approximation numbers of
-  diagonal maps with equal exponents (SN-E04) and into a smaller target exponent from a finite one
-  (SN-E05), and the inclusion `ℓ₁ → ℓ∞` (SN-E10–SN-E14). Nothing of these is restated; 2.1 adds
-  the Kolmogorov numbers and the source exponent `∞`.
-- The pinned Tau Ceti has the approximation numbers, `lp.diagonalCLM`,
-  `lp.singularValue_diagonalCLM` (diagonal operators on `ℕ` with nonincreasing `|w|`) and the
-  circle Sobolev spaces `TauCeti.CircleSobolev`; the prose targets of 2.3 and 3.0 are routed
-  through them.
-- CompressedSensingRecovery Layer 6 owns the Gelfand width of a set, the `ℓ₁ᴺ`-ball and the
-  two-sided Gelfand
-  widths of `ℓ₁ᴺ`-balls in `ℓ_pᴺ`; 2.6 consumes them and owns only the dual statement.
-- ParametricApproximationAndModelReduction §1.1 owns the Kolmogorov width of a set and its
+  numbers, their axioms, `bₙ ≤ cₙ` (SN-B11), `max(cₙ, dₙ) ≤ e(n+1) bₙ` (SN-C12), Pietsch's
+  lifting identity (SN-A14), duality (SN-C13–SN-C15), the entropy comparisons (SN-D07, SN-D11,
+  SN-D12), the approximation numbers of diagonal maps with equal exponents (SN-E04) and into a
+  smaller target exponent from a finite one (SN-E05), and the inclusion `ℓ₁ → ℓ∞`
+  (SN-E10–SN-E14). Nothing of these is restated; 2.1 adds the Kolmogorov numbers and the source
+  exponent `∞`.
+- The pinned Tau Ceti implements the four width definitions, the approximation numbers, the
+  comparisons and the lifting identity listed under *From Tau Ceti*, the diagonal operators
+  `lp.diagonalCLM` with their approximation numbers, and the circle Sobolev spaces
+  `TauCeti.CircleSobolev`. The prose targets of 2.3 and 3.0 are these results transported along
+  isometric isomorphisms; 2.3 is the lifting identity on `PiLp 1`.
+- [CompressedSensingRecovery][CSR] Layer 6 owns the Gelfand width of a set, the `ℓ₁ᴺ`-ball and
+  the two-sided Gelfand widths of `ℓ₁ᴺ`-balls in `ℓ_pᴺ`; 2.6 consumes them and owns only the dual
+  statement.
+- [ParametricApproximationAndModelReduction][PAMR] §1.1 owns the Kolmogorov width of a set and its
   elementary properties. This roadmap states widths of operators only.
 - QuasiMonteCarloSparseGridsAndTractability owns minimal errors (§4.1), tractability
   (§§4.2–4.3), the singular values of tensor products (§4.4) and sparse-grid dimensions
@@ -556,18 +594,14 @@ listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
 
 ### From SNumbers
 
-- SN-A08, SN-A10, SN-A16, SN-D01, SN-E04: the definitions copied verbatim.
-- SN-A12: Kolmogorov numbers are an s-number sequence, with the ideal property (2.4).
-- SN-A11: the unit-ball form of the Kolmogorov numbers (1.1, 1.2, 1.4, 2.2).
-- SN-B01: `sₙ ≤ aₙ` (2.1). SN-B03: uniqueness on Hilbert spaces (3.4, 4.2, Conventions).
-- SN-B11: `bₙ ≤ cₙ` (Checks of Layer 1). SN-D09: entropy of the identity (3.4, Checks of
-  Layer 1).
+- SN-E04: the definition of `diagOp`, copied verbatim.
 - SN-C13: `dₙ(T') = cₙ(T)` (2.4).
-- SN-D06: `eₙ(T) → 0` only for compact `T` (Conventions). SN-D12: `aₙ ≤ 2 eₙ` on Hilbert
-  spaces (3.4).
-- SN-E05: approximation numbers of diagonal maps (2.1).
+- SN-E05: approximation numbers of diagonal maps into a smaller target exponent (2.1).
 
-### From CompressedSensingRecovery
+The other SNumbers targets this roadmap uses are at the pinned Tau Ceti and are consumed from
+there (*From Tau Ceti*).
+
+### From [CompressedSensingRecovery][CSR]
 
 - §6.1: the Gelfand width of a set and, in prose, its identification for the unit ball of `ℓ₁ᴺ`
   with `c_m(id : ℓ₁ᴺ → ℓ_pᴺ)` (2.6).
@@ -589,17 +623,52 @@ listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
 
 ### From Tau Ceti
 
-- `ContinuousLinearMap.singularValue` (approximation numbers), `lp.diagonalCLM` (the diagonal
-  operator on `ℓ²`), `lp.singularValue_diagonalCLM` (its approximation numbers for nonincreasing
-  `|w|` on `ℕ`, 3.0), `ContinuousLinearMap.singularValue_comp_linearIsometryEquiv` (invariance
-  under isometric isomorphisms, 3.0) and `TauCeti.coveringNumber_le_of_subset_closedBall`
-  (volumetric covering bound), all in the pinned Tau Ceti; `TauCeti.CircleSobolev` and
-  `TauCeti.CircleSobolev.inclusion` are named in Conventions and a Check only.
+All at the pinned revision; the definitions are imported in `Suggested.lean`, the results are
+cited by module path.
+
+- `ContinuousLinearMap.kolmogorovNumber`, `ContinuousLinearMap.gelfandNumber`,
+  `ContinuousLinearMap.bernsteinNumber`, `ContinuousLinearMap.entropyNumber`
+  (`TauCeti/Analysis/Normed/Operator/SNumbers/Kolmogorov.lean`, `Gelfand.lean`, `Bernstein.lean`,
+  `Entropy/Basic.lean`; SNumbers SN-A10, SN-A08, SN-A16, SN-D01): the widths of every layer.
+- `ContinuousLinearMap.singularValue`
+  (`TauCeti/Analysis/OperatorIdeal/ApproximationNumber/Basic.lean`): the approximation numbers.
+- `ContinuousLinearMap.kolmogorovNumber_eq_iInf_sSup_infNndist` (`SNumbers/Kolmogorov.lean`;
+  SN-A11): the unit-ball form (1.1, 1.2, 1.4, 2.2).
+- `ContinuousLinearMap.kolmogorovNumber_comp_comp_le` (`SNumbers/Kolmogorov.lean`; the ideal
+  property of SN-A12) and `TauCeti.SNumbers.isSNumberSequence_kolmogorov` (SN-A12) (2.3, 2.4,
+  3.4).
+- `ContinuousLinearMap.kolmogorovNumber_le_singularValue` (`SNumbers/Kolmogorov.lean`) and
+  `ContinuousLinearMap.gelfandNumber_le_singularValue` (`SNumbers/Gelfand.lean`): SN-B01 (2.1).
+- `ContinuousLinearMap.singularValue_lpOne_eq_kolmogorovNumber` (`SNumbers/Lifting.lean`; SN-A14):
+  `aₙ = dₙ` out of scalar `ℓ₁` (2.2, 2.3).
+- `TauCeti.SNumbers.IsSNumberSequence.eq_singularValue` (`SNumbers/Uniqueness.lean`; SN-B03):
+  uniqueness on Hilbert spaces (3.4, 4.2, Conventions).
+- `ContinuousLinearMap.bernsteinNumber_le_gelfandNumber` (`SNumbers/Bernstein.lean`; SN-B11):
+  Checks of Layer 1.
+- `ContinuousLinearMap.singularValue_le_two_mul_entropyNumber` (`SNumbers/Entropy/Hilbert.lean`;
+  SN-D12): `aₙ ≤ 2 eₙ` between inner product spaces (3.4).
+- `ContinuousLinearMap.one_half_le_entropyNumber_id`, `ContinuousLinearMap.entropyNumber_le_nnnorm`
+  and `ContinuousLinearMap.isCompactOperator_iff_tendsto_entropyNumber`
+  (`SNumbers/Entropy/Basic.lean`; SN-D09, SN-D06): 3.4, Conventions and Checks of Layer 1.
+- `lp.diagonalCLM` (`TauCeti/Analysis/Normed/Lp/Diagonal/Basic.lean`): the diagonal operator on
+  `ℓ²` (3.0).
+- `lp.singularValue_diagonalCLM`, `lp.singularValue_diagonalCLM_le` and
+  `lp.le_singularValue_diagonalCLM`
+  (`TauCeti/Analysis/OperatorIdeal/ApproximationNumber/Diagonal.lean`): the approximation numbers
+  of `lp.diagonalCLM` for nonincreasing `|w|` on `ℕ`, and the index-set bounds on any index type
+  (3.0).
+- `ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`
+  (`TauCeti/Analysis/OperatorIdeal/ApproximationNumber/Isometry.lean`): invariance under
+  isometric isomorphisms (2.3, 3.0).
+- `TauCeti.coveringNumber_le_of_subset_closedBall`
+  (`TauCeti/Analysis/Normed/Module/CoveringNumber.lean`): the volumetric covering bound (1.4).
+- `TauCeti.CircleSobolev` and `TauCeti.CircleSobolev.inclusion`
+  (`TauCeti/Analysis/Sobolev/Circle/Basic.lean`): named in Conventions and a Check only.
 
 ### From Mathlib
 
 - `UnitAddTorus.mFourierBasis`, `UnitAddTorus.mFourierBasis_repr`, `Matrix.toLpLin`,
-  `exists_dual_vector`, `Equiv.tsum_eq`, `ENNReal.HolderConjugate`,
+  `exists_dual_vector`, `Equiv.tsum_eq`, `lpPiLpₗᵢ`, `ENNReal.HolderConjugate`,
   `ZLattice.covolume.tendsto_card_le_div'`, `EuclideanSpace.volume_ball`.
 
 ## Beyond this roadmap
@@ -618,7 +687,7 @@ listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
   the volumes of `ℓ_p` balls, Maurey's lemma with the multiset count and an interpolation
   inequality for entropy numbers (DTU Theorems 6.1.10–6.1.11, p. 98).
 - Explicit two-sided bounds for the mixed multiplier, `aₘ ≤ ((3√2)ᵈ/(d−1)!)ˢ (log m)^((d−1)s)/mˢ`
-  for `m ≥ 27ᵈ` and the matching lower bound for `m > (12e²)ᵈ` (Dũng–Temlyakov–Ullrich 2018,
+  for `m ≥ 27ᵈ` and a lower bound of the same order for `m > (12e²)ᵈ` (Dũng–Temlyakov–Ullrich 2018,
   Theorem 10.2.2, pp. 174–175, stated without proof; Kühn–Sickel–Ullrich, *Approximation of mixed
   order Sobolev functions on the d-torus*). The counting of 4.1 gives other constants only.
 - Preasymptotic upper bounds for `d ≥ 2` and `2 ≤ m ≤ (d/2) 4ᵈ` (Dũng–Temlyakov–Ullrich 2018,
@@ -642,6 +711,9 @@ listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
   asymptotics, preasymptotics, and d-dependence, Constr. Approx. 42 (2015), 353–398 (cited
   through Dũng–Temlyakov–Ullrich, (10.2.2) and Theorem 10.2.2; not read).
 
+[SN]: ../SNumbers/README.md
+[CSR]: ../CompressedSensingRecovery/README.md
+[PAMR]: ../ParametricApproximationAndModelReduction/README.md
 [Sieve]: ../SieveMethodsAndPrimePatterns/README.md
 [ANT1]: ../AnalyticNumberTheoryPartI/README.md
 [ADS2]: ../ArithmeticDirichletSeriesPartII/README.md
