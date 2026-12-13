@@ -4,6 +4,8 @@ public import Mathlib
 public import TauCeti.Analysis.Analytic.Inverse
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Columns
+public import TauCeti.Analysis.SpecialFunctions.Bessel.Spherical
+public import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Basic
 
 /-!
 # Spheroidal wave functions: target signatures
@@ -23,16 +25,18 @@ Helmholtz equation through the focal set (README 1.2) need families and domains 
 that this file does not define; the other prose targets are statable with the definitions below
 and are left to the README.
 
-The definitions below are roadmap-local. `nthLeast` copies SpecialFunctionsMathieu, the Ferrers
-function `ferrersP` and the hypergeometric function under it copy SpecialFunctionsLegendre, and
-the spherical Bessel functions copy SpecialFunctionsBessel, verbatim, so that this file compiles
-against the pins alone. The owned definitions are stated with their intended bodies so that the
-conventions are checked by the compiler: the eigenvalues as ordered elements of the set of `λ`
-admitting an entire solution of the factor equation, the angular functions through the explicit
-power series of that equation with the normalization DLMF 30.4.1 and the sign rule of DLMF §30.4(i),
-the Ferrers coefficients by the integral DLMF 30.8.2, and the radial functions by their series of
-spherical Bessel functions. Theorems are stated with `sorry`. Section numbers in docstrings are
-those of the README; equation numbers are DLMF's.
+The spherical Bessel functions `Complex.sphericalBesselJ`, `Complex.sphericalBesselY` and Euler's
+integral `Complex.eulerIntegral` are Tau Ceti's. The other supplier definitions are roadmap-local
+copies, so that this file compiles against the pins alone: `nthLeast` copies
+SpecialFunctionsMathieu, the Ferrers function `ferrersP` and the hypergeometric function under it
+copy SpecialFunctionsLegendre (over Tau Ceti's Euler integral), and the spherical Hankel functions
+copy SpecialFunctionsBessel, verbatim. The owned definitions are stated with their intended
+bodies so that the conventions are checked by the compiler: the eigenvalues as ordered elements
+of the set of `λ` admitting an entire solution of the factor equation, the angular functions
+through the explicit power series of that equation with the normalization DLMF 30.4.1 and the
+sign rule of DLMF §30.4(i), the Ferrers coefficients by the integral DLMF 30.8.2, and the radial
+functions by their series of spherical Bessel functions. Theorems are stated with `sorry`.
+Section numbers in docstrings are those of the README; equation numbers are DLMF's.
 -/
 
 @[expose] public section
@@ -53,15 +57,10 @@ def nthLeast (S : Set ℝ) : ℕ → ℝ
   | 0 => sInf S
   | m + 1 => sInf (S ∩ Ioi (nthLeast S m))
 
-/-- Local copy, verbatim, of `eulerIntegral` from SpecialFunctionsLegendre §1.1 (owner; it copies
-SpecialFunctionsHypergeometric): Euler's integral
-`(Γ(b) Γ(c − b))⁻¹ ∫₀¹ t^{b−1} (1 − t)^{c−b−1} (1 − zt)^{−a} dt` (DLMF 15.6.1). -/
-def eulerIntegral (a b c z : ℂ) : ℂ :=
-  (Gamma b * Gamma (c - b))⁻¹ *
-    ∫ t in (0 : ℝ)..1, (t : ℂ) ^ (b - 1) * (1 - (t : ℂ)) ^ (c - b - 1) * (1 - z * t) ^ (-a)
-
-/-- Local copy, verbatim, of `IsEulerContinuation` from SpecialFunctionsLegendre §1.1 (owner):
-`G` continues Euler's integral. -/
+/-- Local copy of `IsEulerContinuation` from SpecialFunctionsLegendre §1.1 (owner): `G` continues
+Euler's integral. Verbatim, except that `eulerIntegral` is Tau Ceti's `Complex.eulerIntegral`,
+whose body is that of SpecialFunctionsLegendre's local `eulerIntegral`
+(`(Γ(b) Γ(c − b))⁻¹ ∫₀¹ t^{b−1} (1 − t)^{c−b−1} (1 − zt)^{−a} dt`, DLMF 15.6.1). -/
 def IsEulerContinuation (G : ℂ → ℂ → ℂ → ℂ → ℂ) : Prop :=
   (∀ a c z, 1 - z ∈ slitPlane → Differentiable ℂ fun b => G a b c z) ∧
   (∀ a b z, 1 - z ∈ slitPlane → Differentiable ℂ fun c => G a b c z) ∧
@@ -83,31 +82,16 @@ function of the first kind `𝖯^μ_ν(z)` (DLMF 14.3.1). -/
 def ferrersP (ν μ z : ℂ) : ℂ :=
   ((1 + z) / (1 - z)) ^ (μ / 2) * 𝐅 (ν + 1) (-ν) (1 - μ) ((1 - z) / 2)
 
-/-- Mathlib's regularized `₀F₁`: `𝐅₀(b) x = ∑ₙ xⁿ / (n! Γ(b + n))` (SpecialFunctionsBessel's
-`𝐅(b)`). -/
-local notation "𝐅₀(" b ")" => Complex.regularizedHGFun (0 : Multiset ℂ) ({b} : Multiset ℂ)
-
 namespace Complex
 
-/-- Local copy, verbatim, of `Complex.sphericalBesselJ` from SpecialFunctionsBessel §3.1
-(owner; notation renamed to avoid the clash with `𝐅`):
-`𝗃_n(z) = (√π/2) (z/2)ⁿ 𝐅(n + 3/2, −(z/2)²)` (DLMF 10.47.3). -/
-def sphericalBesselJ (n : ℕ) (z : ℂ) : ℂ :=
-  (Real.sqrt π : ℂ) / 2 * (z / 2) ^ n * 𝐅₀((n : ℂ) + 3 / 2) (-(z / 2) ^ 2)
-
-/-- Local copy, verbatim, of `Complex.sphericalBesselY` from SpecialFunctionsBessel §3.1
-(owner; notation renamed to avoid the clash with `𝐅`):
-`𝗒_n(z) = (−1)^{n+1} (√π/2) (z/2)^{−n−1} 𝐅(½ − n, −(z/2)²)` (DLMF 10.47.4). -/
-def sphericalBesselY (n : ℕ) (z : ℂ) : ℂ :=
-  (-1 : ℂ) ^ (n + 1) * (Real.sqrt π : ℂ) / 2 * (z / 2) ^ (-((n : ℤ) + 1)) *
-    𝐅₀(1 / 2 - (n : ℂ)) (-(z / 2) ^ 2)
-
 /-- Local copy, verbatim, of `Complex.sphericalHankelH1` from SpecialFunctionsBessel §3.1
-(owner): `𝗁⁽¹⁾_n = 𝗃_n + i 𝗒_n` (DLMF 10.47.10). -/
+(owner), over Tau Ceti's `Complex.sphericalBesselJ` and `Complex.sphericalBesselY`:
+`𝗁⁽¹⁾_n = 𝗃_n + i 𝗒_n` (DLMF 10.47.10). -/
 def sphericalHankelH1 (n : ℕ) (z : ℂ) : ℂ := sphericalBesselJ n z + I * sphericalBesselY n z
 
 /-- Local copy, verbatim, of `Complex.sphericalHankelH2` from SpecialFunctionsBessel §3.1
-(owner): `𝗁⁽²⁾_n = 𝗃_n − i 𝗒_n` (DLMF 10.47.10). -/
+(owner), over Tau Ceti's `Complex.sphericalBesselJ` and `Complex.sphericalBesselY`:
+`𝗁⁽²⁾_n = 𝗃_n − i 𝗒_n` (DLMF 10.47.10). -/
 def sphericalHankelH2 (n : ℕ) (z : ℂ) : ℂ := sphericalBesselJ n z - I * sphericalBesselY n z
 
 end Complex
@@ -584,6 +568,9 @@ theorem ferrersRecA_neg (m n : ℕ) (hmn : m ≤ n) (c2 : ℝ) :
 #check @ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top
 #check @HilbertBasis.mkOfOrthogonalEqBot
 #check @Complex.regularizedHGFun
+#check @Complex.sphericalBesselJ
+#check @Complex.sphericalBesselY
+#check @Complex.eulerIntegral
 #check @intervalIntegral.integral_mul_deriv_eq_deriv_mul
 #check @polynomialFunctions_closure_eq_top
 #check @Laplacian.laplacian

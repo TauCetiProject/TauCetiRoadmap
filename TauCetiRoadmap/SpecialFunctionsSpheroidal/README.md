@@ -33,8 +33,12 @@ Neither Mathlib nor Tau Ceti has any of this theory. Mathlib has the Laplacian
 `Laplacian.laplacian`, interval integrals, `HilbertBasis` and the regularized `₀F₁`
 `Complex.regularizedHGFun`. Tau Ceti has the spectral theorem for compact self-adjoint operators
 (`ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`), the compactness of
-Hilbert–Schmidt operators and the analytic implicit root theorem
-(`AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`).
+Hilbert–Schmidt operators, the analytic implicit root theorem
+(`AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`), Abel's identity for equations in
+Sturm–Liouville form (`TauCeti/Analysis/ODE/Wronskian.lean`), Euler's integral
+`Complex.eulerIntegral` under the Ferrers functions, and the spherical Bessel functions
+`Complex.sphericalBesselJ` and `Complex.sphericalBesselY` from which the radial functions are
+built.
 
 The roadmap covers:
 - prolate and oblate spheroidal coordinates and the separation of the Helmholtz equation
@@ -159,7 +163,8 @@ concentration n c                     : ℕ → ℝ → ℝ                    �
   `A^{−m}_n = ∑ (−1)^k a^{−m}_{n,k}` (DLMF 30.11.4). The coefficients `a^m_{n,k}` for
   `−N ≤ k < −R` of DLMF §30.8(ii) and `A^{+m}_n` are not used.
 - **Radial functions.** `ψ^{(j)}_k` is `𝗃_k`, `𝗒_k`, `𝗁⁽¹⁾_k`, `𝗁⁽²⁾_k` for `j = 1, 2, 3, 4`
-  (SpecialFunctionsBessel's spherical functions, its 3.1), and
+  (SpecialFunctionsBessel's spherical functions, its Conventions and 3.1; `𝗃_k` and `𝗒_k` are
+  Tau Ceti's `Complex.sphericalBesselJ` and `Complex.sphericalBesselY`, with the same bodies), and
   `S^{m(j)}_n(z, γ) = (1 − z⁻²)^{m/2} A^{−m}_n(γ²)⁻¹ ∑_k a^{−m}_{n,k}(γ²) ψ^{(j)}_{n+2k}(γz)`
   (DLMF 30.11.3) with the principal power, holomorphic off `[−1, 1]`.
 - **Order zero.** For `c > 0`, `κ⁰_n(c)` is Osipov–Rokhlin–Xiao's `λ_n(c)`, the eigenvalue of
@@ -365,7 +370,8 @@ is no cycle.
 - **The eigenvalue functions** (derived): `F_j(λ, γ²)`, the value at `z = 0` of
   `(1 − z²)^{m+1} 𝒲{factorSeries m λ γ² j, h}`, is entire in `(λ, γ²)` (by 2.2 and the first
   bullet; `z = 0` lies in both discs), and vanishes exactly when `factorSeries m λ γ² j` is
-  entire: by Abel's identity the expression is constant in `z`, and it vanishes iff the series
+  entire: by Abel's identity (Tau Ceti's, in `TauCeti/Analysis/ODE/Wronskian.lean`, with
+  `p = (1 − z²)^{m+1}`) the expression is constant in `z`, and it vanishes iff the series
   is a multiple of `h`, that is (2.1) analytic at `1`, hence (parity) at `−1`, hence entire.
 
 **Checks.**
@@ -376,7 +382,8 @@ is no cycle.
 - Negative control: at `(0, 2, 0)` the even series `1 − z artanh z` is not `h`: it is unbounded
   at `1`, and `F_0(2, 0) ≠ 0` while `F_1(2, 0) = 0`.
 
-*Needs:* AsymptoticExpansions §10.3 (applied, with the parameters carried along).
+*Needs:* AsymptoticExpansions §10.3 (applied, with the parameters carried along); Tau Ceti
+`TauCeti/Analysis/ODE/Wronskian.lean` (Abel's identity).
 
 ### Dependencies
 
@@ -398,7 +405,9 @@ SpecialFunctionsHeun Layer 7.
   vanishing at `±1`.
 
 Route. (a) *Simplicity.* For two entire solutions `g₁`, `g₂` at the same `λ`,
-`(1 − z²)^{m+1} 𝒲{g₁, g₂}` is constant (Abel's identity for the factor equation) and vanishes at
+`(1 − z²)^{m+1} 𝒲{g₁, g₂}` is constant (Abel's identity for the factor equation, which is in
+Sturm–Liouville form with `p = (1 − z²)^{m+1}` after multiplication by `(1 − z²)^m`: Tau Ceti's,
+in `TauCeti/Analysis/ODE/Wronskian.lean`, on `ℂ`) and vanishes at
 `z = 1`, so `g₁`, `g₂` are dependent. (b) *Parity.* `g(−z)` is again a solution, so by (a) every
 entire solution is even or odd, hence a multiple of `factorSeries m λ γ² j` for the matching `j`.
 (c) *Existence and discreteness.* Let `𝖯̂^m_N = ((N + ½)(N − m)!/(N + m)!)^{1/2} 𝖯^m_N`,
@@ -456,8 +465,9 @@ the parity proved here.
 
 *Needs:* SpecialFunctionsLegendre 1.4, 2.1, 2.4; SpecialFunctionsMathieu Conventions (`nthLeast`);
 AsymptoticExpansions §10.3; 3.2 (for step (g)); Tau Ceti's
-`ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector` and
-`ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top`.
+`ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`,
+`ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top` and
+`TauCeti/Analysis/ODE/Wronskian.lean` (Abel's identity).
 
 ### 3.2 The values at `γ² = 0`
 
@@ -842,7 +852,8 @@ Weierstrass approximation theorem.
   (`a^{−m}_{n,k}/a^{−m}_{n,k−1} ∼ γ²/(16k²)` against `𝗒_{N+2}(w)/𝗒_N(w) ∼ 4N²/w²` with `N ∼ 2k`),
   so it converges for `|z| > 1` and diverges for `|z| < 1`.
 
-*Needs:* SpecialFunctionsBessel 3.1, 3.2.
+*Needs:* Tau Ceti `Complex.sphericalBesselJ`, `Complex.sphericalBesselY`;
+SpecialFunctionsBessel 3.1, 3.2.
 
 ### 6.2 The connection with the angular functions
 
@@ -874,7 +885,8 @@ Weierstrass approximation theorem.
 ### 6.3 The Wronskian
 
 - **DLMF 30.11.7**: for `|z| > 1`, `𝒲{S^{m(1)}_n, S^{m(2)}_n} = 1/(γ(z² − 1))`
-  (`wronskian_radialS`). Route: `(z² − 1) 𝒲` is constant (Abel's identity for 30.2.1); its value
+  (`wronskian_radialS`). Route: `(z² − 1) 𝒲` is constant on `|z| > 1` (Abel's identity for
+  30.2.1, Tau Ceti's, in `TauCeti/Analysis/ODE/Wronskian.lean`, with `p = 1 − z²`); its value
   at `∞` from 6.4, with the asymptotics of the derivatives from Cauchy's estimate on discs of
   radius `1` in a smaller sector, and `𝒲{𝗃_n, 𝗒_n} = z⁻²` (SpecialFunctionsBessel 3.2, 10.50.1) is
   `1/γ`.
@@ -885,7 +897,8 @@ Weierstrass approximation theorem.
 - Negative control: at `(1, 2, 4, 3 + i)`, `γ z² 𝒲` (the Bessel normalization without the
   factor `1 − z⁻²`) differs from `1` by `z⁻²`.
 
-*Needs:* SpecialFunctionsBessel 3.2.
+*Needs:* SpecialFunctionsBessel 3.2; Tau Ceti `TauCeti/Analysis/ODE/Wronskian.lean` (Abel's
+identity); 6.1 and 6.4.
 
 ### 6.4 Behaviour at infinity
 
@@ -913,7 +926,7 @@ Weierstrass approximation theorem.
 - Negative control (the printed term): `|S − ψ| |z|² e^{−|Im z|}` is `4.3 · 10³`, `9.3 · 10⁷`,
   `4.5 · 10¹⁶` at the same points.
 
-*Needs:* SpecialFunctionsBessel 3.2.
+*Needs:* SpecialFunctionsBessel 3.2; 4.5 and 6.1.
 
 ### 6.5 Integral representation
 
@@ -1105,6 +1118,8 @@ statements to prove; they test the conventions on explicit values.
   `ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top`, consumed in 3.1;
 - the analytic implicit root theorem: Tau Ceti's
   `AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`, consumed in 3.3;
+- Abel's identity for an equation in Sturm–Liouville form `p f″ + p′ f′ + q f = 0`: Tau Ceti's,
+  in `TauCeti/Analysis/ODE/Wronskian.lean`, consumed in 2.4, 3.1 and 6.3;
 - the construction of a Hilbert basis from a complete orthonormal family: Mathlib's
   `HilbertBasis.mkOfOrthogonalEqBot`, consumed in 4.3;
 - integration by parts on an interval: Mathlib's
@@ -1116,7 +1131,9 @@ statements to prove; they test the conventions on explicit values.
 - Parseval's identity in a Hilbert basis: Mathlib's `HilbertBasis.hasSum_inner_mul_inner`,
   consumed in 7.2;
 - the Laplacian `Laplacian.laplacian` and the regularized `₀F₁` `Complex.regularizedHGFun`,
-  through the definitions.
+  through the definitions;
+- the spherical Bessel functions `Complex.sphericalBesselJ`, `Complex.sphericalBesselY` and
+  Euler's integral `Complex.eulerIntegral`: Tau Ceti's, through the definitions.
 
 **What it owns:**
 - the spheroidal coordinates as maps and the separated product solutions (Layer 1);
@@ -1135,7 +1152,7 @@ statements to prove; they test the conventions on explicit values.
   count of its 6.2 is consumed as well.
 - *Spherical Bessel functions.* `𝗃_n`, `𝗒_n`, `𝗁⁽¹⁾_n`, `𝗁⁽²⁾_n`, their finite sums,
   recurrences, Wronskians and the integral 10.54.2 are SpecialFunctionsBessel's (its 3.1, 3.2,
-  5.4).
+  5.4); the definitions of `𝗃_n` and `𝗒_n` are Tau Ceti's.
 - *The local theory of linear equations.* Ordinary points and regular singularities are
   AsymptoticExpansions §§10.2–10.3.
 - *The confluent Heun form* of the spheroidal equation is SpecialFunctionsHeun's (its Layer 7,
@@ -1162,10 +1179,28 @@ SamplingAndDiscreteFourierAnalysis.
 
 ## Exact supplier contracts
 
+### From Tau Ceti
+
+- `ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`
+  (`TauCeti/Analysis/InnerProductSpace/Spectrum.lean`), used in 3.1 and 4.3.
+- `ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top`
+  (`TauCeti/Analysis/InnerProductSpace/HilbertSchmidt/Columns.lean`), used in 3.1.
+- `AnalyticAt.exists_analyticAt_eventually_eq_zero_iff` (`TauCeti/Analysis/Analytic/Inverse.lean`),
+  used in 3.3.
+- Abel's identity for `p f″ + p′ f′ + q f = 0` on an open preconnected set
+  (`TauCeti/Analysis/ODE/Wronskian.lean`), used in 2.4, 3.1 and 6.3.
+- `Complex.sphericalBesselJ`, `Complex.sphericalBesselY`
+  (`TauCeti/Analysis/SpecialFunctions/Bessel/Spherical.lean`), in the definition of the radial
+  functions (6.1) and in 5.1.
+- `Complex.eulerIntegral`
+  (`TauCeti/Analysis/SpecialFunctions/Hypergeometric/EulerIntegral/Basic.lean`), under the local
+  copy of `ferrersP`.
+
 ### From [SpecialFunctionsLegendre](../SpecialFunctionsLegendre/README.md)
 
 - `ferrersP ν μ z` with the definition of its 1.1 (local copy in `Suggested.lean`, with
-  `eulerIntegral`, `IsEulerContinuation` and `regularizedGaussHypergeometric`).
+  `IsEulerContinuation` and `regularizedGaussHypergeometric`; its local Euler integral is Tau
+  Ceti's `Complex.eulerIntegral`, which has the same body).
 - The associated Legendre equation (its 1.3), used in 2.3 and 3.2.
 - The recurrences in the degree and the order and the derivative formulas (its 1.4, DLMF
   14.10.1–14.10.5), used in 3.1 (the tridiagonal matrix `M`) and 4.4.
@@ -1183,8 +1218,10 @@ SamplingAndDiscreteFourierAnalysis.
 
 ### From [SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md)
 
-- `𝗃_n`, `𝗒_n`, `𝗁⁽¹⁾_n`, `𝗁⁽²⁾_n` with the definitions of its Conventions (local copies in
-  `Suggested.lean`), their equations and relations (its 3.1).
+- `𝗃_n`, `𝗒_n`, `𝗁⁽¹⁾_n`, `𝗁⁽²⁾_n` with the definitions of its Conventions (`𝗃_n` and `𝗒_n`
+  are Tau Ceti's `Complex.sphericalBesselJ` and `Complex.sphericalBesselY`, with the same bodies;
+  `𝗁⁽¹⁾_n`, `𝗁⁽²⁾_n` are local copies in `Suggested.lean`), their equations and relations
+  (its 3.1).
 - The finite sums 10.49.2–10.49.13, the recurrences 10.51 and the Wronskian 10.50.1 (its 3.2),
   used in 6.1–6.4.
 - `∫₋₁¹ e^{izt} P_n(t) dt = 2iⁿ 𝗃_n(z)`, which is DLMF 10.54.2 with `t = cos θ` (its 5.4),
@@ -1264,7 +1301,8 @@ Contributors should not attempt it under this roadmap.
   coordinates).
 - P. E. Falloon, P. C. Abbott and J. B. Wang, *Theory and computation of spheroidal
   wavefunctions*, J. Phys. A: Math. Gen. **36** (2003), 5477–5495, §§2.1–2.4 (pp. 5479–5482),
-  Appendices B–C (pp. 5490–5491).
+  Appendices B–C (pp. 5490–5491). Equation numbers and pages are those of the journal version;
+  the arXiv preprint math-ph/0212051 numbers its equations differently.
 - G. Kristensson, *Second Order Differential Equations: Special Functions and Their
   Classification*, Springer, 2010, §§8.6.2–8.6.3, pp. 160–161.
 - N. N. Lebedev, *Special Functions and Their Applications*, revised English edition, translated
