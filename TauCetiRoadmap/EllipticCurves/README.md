@@ -969,7 +969,7 @@ representation.
   against the degree form directly (`HasseBound.lean`), so the two lemmas are comparison theorems
   that certify the bespoke notions as computations of the real ones, not inputs to the bound.
 
-*Needs:* §§1.3, 1.8, 3.1, 3.2; Layers 0 and 0.5.
+*Needs:* §§1.3, 1.8, 1.12, 3.1, 3.2; Layers 0 and 0.5.
 
 #### 3.5 The zeta function of `E/𝔽_q`
 
@@ -1007,7 +1007,7 @@ representation.
     `(1 − aT + qT²)/((1 − T)(1 − qT))` by the same factor `1/(qT²)`, so the rational function is
     unchanged, while the power series has no such substitution.
 
-*Needs:* §§1.3, 1.7, 3.1, 3.2, 3.4; Layer 0.5; Mathlib `PowerSeries.exp`, `FiniteField.Extension`.
+*Needs:* §§1.3, 1.7, 1.12, 3.1, 3.2, 3.4; Layer 0.5; Mathlib `PowerSeries.exp`, `FiniteField.Extension`.
 
 #### 3.6 Supersingular invariants and the Frobenius over `𝔽_(p²)`
 
@@ -1402,7 +1402,8 @@ rather than repeated at each use site.
     the translate is minimal at every `v ≠ 2` and not integral at `2`; without the clause it would
     pass as semi-global at `v₀ = 2`.
 
-*Needs:* §§4.1, 4.5a.1; Mathlib `IsMinimal`, `IsIntegral`, `mem_integers_of_valuation_le_one`.
+*Needs:* §§4.1, 4.5a.1; Mathlib `WeierstrassCurve.IsMinimal`, `WeierstrassCurve.IsIntegral`,
+`IsDedekindDomain.HeightOneSpectrum.mem_integers_of_valuation_le_one`.
 
 #### 4.5a.3 The minimal discriminant ideal
 
@@ -1529,7 +1530,7 @@ rather than repeated at each use site.
   - `y² = x³ + p` over `ℚ`, `p ≥ 5`, has potential good reduction at `p` and is not semistable there,
     while 11.a2 is semistable at `11` and never potentially good there (`v(j) = −5`).
 
-*Needs:* §§4.1, 4.4, 4.5a.1; Mathlib `HasAdditiveReduction`, `WeierstrassCurve.baseChange`.
+*Needs:* §§4.1, 4.4, 4.5a.1; Mathlib `WeierstrassCurve.HasAdditiveReduction`, `WeierstrassCurve.baseChange`.
 
 #### Examples
 
@@ -1644,7 +1645,7 @@ route needs anyway.
   - At `3` the same `W₀` is `3`-integral, so `b₂ = 0` is a three-witness, and step 6 with
     `a₁ = 0`, `b₂ = 0`, `a₃ = 1` returns `(r, s, t) = (0, 0, 1/2)`, the same transform.
 
-*Needs:* §§4.5a.1, 4.5a.4; Mathlib `WeierstrassCurve.VariableChange`, `IsMinimal`,
+*Needs:* §§4.5a.1, 4.5a.4; Mathlib `WeierstrassCurve.VariableChange`, `WeierstrassCurve.IsMinimal`,
 `NumberField.RingOfIntegers`, `IsDedekindDomain.HeightOneSpectrum`.
 
 #### 4.5b.2 Patching local minimal changes of variables
@@ -1658,7 +1659,8 @@ route needs anyway.
   infrastructure with Kraus's exact-invariant construction, but the two patching theorems are not
   silently identified.
 
-*Needs:* §§4.1, 4.5a.2, 4.5a.4, 4.5b.1; Mathlib `exists_isMinimal`, `WeierstrassCurve.VariableChange`.
+*Needs:* §§4.1, 4.5a.2, 4.5a.4, 4.5b.1; Mathlib `WeierstrassCurve.exists_isMinimal`,
+`WeierstrassCurve.VariableChange`.
 
 #### 4.5b.3 Global-minimality equivalence
 
@@ -1732,7 +1734,8 @@ route needs anyway.
   by the primes above `2` and `3` would give the unconditional finite-avoidance corollary; that
   corollary belongs to external integration, not to this roadmap.
 
-*Needs:* §§4.1, 4.5a.2, 4.5a.4, 4.5a.5, 4.5b.1; Mathlib `exists_isMinimal`, `FractionalIdeal`.
+*Needs:* §§4.1, 4.5a.2, 4.5a.4, 4.5a.5, 4.5b.1; Mathlib `WeierstrassCurve.exists_isMinimal`,
+`FractionalIdeal`.
 
 #### Examples
 
@@ -2410,7 +2413,8 @@ boundary is the point: this layer is useful without pretending to be exhaustive.
   - `u ≠ ±1` changes the set: `5P = (1/4, −5/8)` on 37.a1 becomes `(1, −5)` on the rescaled
     `[0, 0, 8, −16, 0]`, integral there and not on 37.a1.
 
-*Needs:* Mathlib `WeierstrassCurve.Affine.Point`, `IsIntegral`, `WeierstrassCurve.VariableChange`.
+*Needs:* Mathlib `WeierstrassCurve.Affine.Point`, `WeierstrassCurve.IsIntegral`,
+`WeierstrassCurve.VariableChange`.
 
 #### Examples
 
