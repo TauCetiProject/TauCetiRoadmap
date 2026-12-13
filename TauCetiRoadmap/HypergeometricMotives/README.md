@@ -2035,7 +2035,7 @@ This is the LMFDB's Legendre family `A2.2_B1.1` (`δ = 0`), whose motive at `t` 
   `4 = 8 − (−1)^3 · (−4)`, while dropping the sign `(−1)^{(q−1)/2}` would give `12`.
 - `λ = 1`: the curve `y² = x(x − 1)²` is singular, and the hypothesis `λ ≠ 1` excludes it.
 
-*Needs:* 4.3, 4.12; `EllipticLegendreCharacterInterfaces` 0.1, 5.1; `ModularCurves` 4C;
+*Needs:* 4.3, 4.12; `EllipticLegendreCharacterInterfaces` 0.1, 5.1; `ModularCurves` 3.5;
 Tau Ceti `WeierstrassCurve.pointCount`; Mathlib `quadraticChar`, `jacobiSum`.
 
 ### 6.2 The cubic family

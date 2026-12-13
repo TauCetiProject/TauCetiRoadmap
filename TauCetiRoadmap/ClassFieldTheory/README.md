@@ -1080,7 +1080,9 @@ Layers 5–6; the native LocalFieldsRamification contract in Exact supplier cont
 *Prerequisites:* Layers 4, 5, 6, 7. In particular norm limitation (Layer 4), the Kummer theory of
 Layer 5 (`kummerClass`, `kummerEquivOfCharZero`, `h2MuEquivZMod_mixed`), the local duality of
 Layer 5 and the Galois dictionary `classField` of Layer 5 are prerequisites of this layer, not
-consequences of it. The interface is in
+consequences of it.
+
+The interface is in
 `TauCeti/NumberTheory/ClassFieldTheory/LocalExistence/`, and consumed here under Tau Ceti's names;
 the statements below are the contract. The characteristic-zero statements carry the instance
 argument `[CharZero K]`, which every finite extension of `ℚ_p` satisfies. Neither existence

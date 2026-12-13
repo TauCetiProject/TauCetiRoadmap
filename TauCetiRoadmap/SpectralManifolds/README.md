@@ -375,7 +375,7 @@ It comes with the following API.
   noncommutative represented left action these operators need not be 𝒜-linear, and ordinary
   regularity is kept as a separate input.
 - An arbitrary regular bounded perturbation of `D` is not asserted to preserve the geometric
-  conditions; the perturbations that do are those of §7.8.
+  conditions; the perturbations that do are those of §§7.8 and 7.10.
 
 **Checks.**
 - On the circle, every `C∞(S¹)`-linear endomorphism of `H∞ = C∞(S¹)` is multiplication by a smooth
@@ -505,8 +505,8 @@ and is required neither to equal `χ` nor to commute with it. A real structure o
 package has KO-dimension of the parity of its spectral grading (§1.4), independently of `p`. Strong
 orientation is the subclass with `χD = −Dχ` for even `p` and `χ = 1` for odd `p`, regarded as the
 even triple with grading `χ`, respectively the odd triple; any other grading `γ` of the weak package
-is forgotten in that comparison. The reduction of the weak package to the strong one is §7.8; it
-accommodates Hodge–de Rham data without confusing exterior parity and volume chirality.
+is forgotten in that comparison. The reduction of the weak package to the strong one is §§7.8 and
+7.10; it accommodates Hodge–de Rham data without confusing exterior parity and volume chirality.
 *Needs:* §§1.4, 2.1–2.5.
 
 It comes with the following API.
@@ -615,7 +615,7 @@ smooth frames by a Gram normalization; conversely, construct the image bundle of
 self-adjoint idempotent from local frames on the open sets where minors are invertible (the
 continuous image bundle is Tau Ceti's `TauCeti.rangeVectorBundle`). This needs only smooth bundles
 and sections, not a Dirac operator or Layer 6.
-*Needs:* PseudodifferentialOperators P1.0; SmoothBundlesConnections B2; ComplexKahlerGeometry K5a;
+*Needs:* PseudodifferentialOperators P1.0; SmoothBundlesConnections Layer 2; ComplexKahlerGeometry K5a;
 TopologicalKTheory T1; HilbertModules H1, H5; Tau Ceti `TauCeti.rangeVectorBundle`,
 `TauCeti.exists_continuous_injective_fin_of_compactSpace`; Mathlib `ContMDiffSection`,
 `ContMDiffVectorBundle`, `Module.Projective`, `Module.Finite`.
@@ -646,7 +646,7 @@ functional `τ_D` (BanachSpaceTheory B5), and let `E = f C(X)ᴺ`, at first a co
 Construct the unitary `H ≃ f L²(X, λ)ᴺ` from the absolute-continuity equation and density; the
 transpose preserves the pointwise Hermitian form and its integral, so this unitary extends the
 represented left-module comparison of §2.3 (Connes 2008, proof of Lemma 2.1, eqs. (5)–(6)).
-*Needs:* §§2.3, 3.3; BanachSpaceTheory B5; VonNeumannAlgebras V2; Tau Ceti
+*Needs:* §§2.3, 3.3; BanachSpaceTheory B5; VonNeumannAlgebras Layer 2; Tau Ceti
 `MeasureTheory.Lp.multiplicationOperator`.
 
 It comes with the following API.
@@ -830,7 +830,7 @@ trace-class case, the dependence of the constant on the normalization of the nor
 infinite multiplicity, where both sides are infinite. This formula is a theorem to prove here, not an
 assumption supplied by the existence of a direct integral.
 *Needs:* §§4.1–4.2; SelfAdjointSpectralTheory SA-B85 (multiplicity classification of representations
-of `C(K)`); VonNeumannAlgebras V4 (direct integrals, V4.0.Fields).
+of `C(K)`); VonNeumannAlgebras Layer 4 (direct integrals, §V4.0.Fields).
 
 **Checks.**
 - For `p = 1` and `t` multiplication by `x` on `L²([0, 1])`, `m_ac = 1` on `[0, 1]` and the formula
@@ -1075,7 +1075,7 @@ distinct preimages and comparing the resulting copies of the same restricted Leb
 representation (Connes 2008, Theorem 8.5). The fibre-count function is lower semicontinuous because
 `s_α` is open (Connes 2008, Lemma 8.1). Sheets carrying mutually singular measures would not give
 this inequality.
-*Needs:* §6.2; SelfAdjointSpectralTheory SA-B85; VonNeumannAlgebras V4.
+*Needs:* §6.2; SelfAdjointSpectralTheory SA-B85; VonNeumannAlgebras Layer 4.
 
 **Checks.**
 - For `s = cos` on the circle with `V` the whole circle, each `y ∈ (−1, 1)` has two preimages and
@@ -1210,7 +1210,7 @@ by zero, contradicting the nonvanishing `p`-fold alternating product after compl
 Prove this finite-dimensional argument and obtain a smooth positive definite metric `g` (Ćaćić 2011,
 proof of Corollary 2.19). Consequently `D` is of Dirac type, with Fourier principal symbol `i c(ξ)`
 (Convention 8), and `D²` is of Laplace type. The scalar condition is thus a consequence for the
-strong package and is kept explicit in the weakly oriented variant (§7.8). Recover `g` uniquely from
+strong package and is kept explicit in the weakly oriented variant (§7.10). Recover `g` uniquely from
 the commutators, and `E` with its Clifford action `c` up to unitary bundle equivalence.
 *Needs:* §§2.2, 3.4, 5.2, 7.1; PseudodifferentialOperators P1.0 (principal symbols).
 
@@ -1287,7 +1287,7 @@ Clifford-compatible one-form `A`. The unique Bochner connection of `D_g²` (Pseu
 P1.0) is not substituted for a Clifford connection of `D_g` without proof. Transport the
 decomposition through `U` to the original weighted realization; there, symmetry of `c ∘ ∇` with the
 unchanged metric is not asserted before the measure comparison.
-*Needs:* §7.4; SmoothBundlesConnections B3; SpinGeometry G3.3.
+*Needs:* §7.4; SmoothBundlesConnections Layer 3; SpinGeometry G3.3.
 
 **Checks.**
 - On the circle, `D = i d/dt + φ(t)` with real smooth `φ` is symmetric and of Dirac type with `∇ = d`
@@ -1357,7 +1357,7 @@ for `f, k` with supports at distance greater than `|t|`, without assuming a poin
 - On two disjoint circles, the function equal to `0` on one and `s` on the other has `[D, f] = 0` for
   every `s`, so the spectral distance between the circles is `∞`.
 
-### 7.8 The weakly oriented variant and real Clifford modules
+### 7.8 The weakly oriented variant
 
 Reduce the weakly oriented package (§2.6) to the strongly oriented one (Ćaćić 2011, Corollary 2.19
 and Appendix A). For even `p` put `D₀ = (D − χDχ)/2`, `M = (D + χDχ)/2`; for odd `p` put
@@ -1365,22 +1365,11 @@ and Appendix A). For even `p` put `D₀ = (D − χDχ)/2`, `M = (D + χDχ)/2`;
 bounded smooth module endomorphism and `D₀` is self-adjoint with the same smooth core. Establish the
 regular-perturbation estimates with the differential-operator filtration generated by 𝒜, `[D, 𝒜]` and
 the smooth endomorphisms, commutation with `D²` raising the order by at most one. Prove that graph
-domains, the dimension condition, strong regularity and the Dixmier integral are preserved for these
-particular `M`, by resolvent identities and ideal estimates (§7.9). For even `p`, `χ` is now a grading
-of `D₀`; for odd `p`, `D₁² = D₀²` and the represented cycle of `D₁` is `1`. Reconstruct with `D₀` or
-`D₁` and transport back to `D`. These perturbation conclusions are not claimed for every bounded
+domains, the dimension condition and strong regularity are preserved for these particular `M`, by
+resolvent identities. For even `p`, `χ` is now a grading of `D₀`; for odd `p`, `D₁² = D₀²` and the
+represented cycle of `D₁` is `1`. These perturbation conclusions are not claimed for every bounded
 self-adjoint `M`.
-
-If the weakly oriented package carries a real structure `J` of KO-dimension `n` with
-`J π(a) J⁻¹ = π(a*)` for every `a`, then `J` preserves `H∞` and descends through §3.4 to an antiunitary
-bundle map on `E`. Since `M` is 𝒜-linear, `[D, f] = [D₀, f]`, and `JD = ε′DJ` gives
-`J [D, f] J⁻¹ = ε′ [D, f]` for real `f`; for even `n` the spectral grading `γ` is a bundle grading
-anticommuting with every `[D, f]`. Hence `E` is a real Clifford module of KO-dimension `n` and `D` is
-`J`-compatible, for every `n` and independently of `p` (Ćaćić 2012, Proposition 2.16). This is the
-target for real commutative triples whose KO-dimension differs from `p`; the Spin conclusion of §8.5
-is drawn only in KO-dimension `p` with its irreducibility hypothesis. With the scalar-square condition
-of §2.6, recover the Clifford metric of the original `D` by the cotangent computation of §7.2.
-*Needs:* §§2.6, 3.4, 6.7, 7.2, 7.9.
+*Needs:* §§2.6, 3.4.
 
 **Checks.**
 - For the full Hodge–de Rham triple of the circle, `χ = Γ` commutes with `D = c(dt) d/dt`, so `M = 0`,
@@ -1389,7 +1378,7 @@ of §2.6, recover the Clifford metric of the original `D` by the cotangent compu
 
 ### 7.9 Fractional powers and the trace comparison
 
-Prove the operator-ideal inequality used in §7.8: if `A` and `B` are positive compact operators,
+Prove the operator-ideal inequality used in §7.10: if `A` and `B` are positive compact operators,
 `0 < α ≤ 1` and `Σ_j μ_j(A − B)^α < ∞`, then `A^α − B^α` is trace class with
 `‖A^α − B^α‖₁ ≤ Σ_j μ_j(A − B)^α` (Birman–Koplienko–Solomyak 1975 for the trace norm; Ando 1988 for
 every unitarily invariant norm). *Route:* finite-dimensional spectral majorization from the positive
@@ -1416,6 +1405,23 @@ term.
 - For `p = 3`: `n = 2`, `α = 3/4`; for `p = 1`: `n = 1`, `α = 1/2`. The expansion
   `(1 + t²)^(−p/2) = t^(−p) (1 − (p/2) t^(−2) + ⋯)` gives the leading difference `(p/2) t^(−p−2)`, whose
   sum over eigenvalues `|λ_j| ≥ c(j + 1)^(1/p)` is bounded by `Σ (j + 1)^(−1 − 2/p) < ∞`.
+
+### 7.10 Reconstruction of the weakly oriented variant and real Clifford modules
+
+For the operators `D₀`, `M` and `D₁` of §7.8, prove that the Dixmier integral is preserved for
+these particular `M`, by resolvent identities and the ideal estimates of §7.9. Reconstruct with `D₀`
+or `D₁` and transport back to `D`.
+
+If the weakly oriented package carries a real structure `J` of KO-dimension `n` with
+`J π(a) J⁻¹ = π(a*)` for every `a`, then `J` preserves `H∞` and descends through §3.4 to an antiunitary
+bundle map on `E`. Since `M` is 𝒜-linear, `[D, f] = [D₀, f]`, and `JD = ε′DJ` gives
+`J [D, f] J⁻¹ = ε′ [D, f]` for real `f`; for even `n` the spectral grading `γ` is a bundle grading
+anticommuting with every `[D, f]`. Hence `E` is a real Clifford module of KO-dimension `n` and `D` is
+`J`-compatible, for every `n` and independently of `p` (Ćaćić 2012, Proposition 2.16). This is the
+target for real commutative triples whose KO-dimension differs from `p`; the Spin conclusion of §8.5
+is drawn only in KO-dimension `p` with its irreducibility hypothesis. With the scalar-square condition
+of §2.6, recover the Clifford metric of the original `D` by the cotangent computation of §7.2.
+*Needs:* §§2.6, 3.4, 6.7, 7.2, 7.8, 7.9.
 
 ### Examples
 
@@ -1535,7 +1541,7 @@ hypothesis. Compare the resulting Spin lift with SpinGeometry G4–G5 and its li
 connection. Then `D = D_spin + Φ` with `Φ` a symmetric zero-order term compatible with the parity and
 `J`; `D_spin` itself corresponds to `Φ = 0`, and no spectral-action variational theorem is used to
 force this choice (Ćaćić 2012, §§1.1, 2.1–2.4).
-*Needs:* §§1.5, 3.4, 7.5, 7.8, 8.2–8.3; SpinGeometry G1, G4, G5.
+*Needs:* §§1.5, 3.4, 7.5, 7.8, 7.10, 8.2–8.3; SpinGeometry G1, G4, G5.
 
 **Checks.**
 - On the circle with the periodic spin structure, `S` is the trivial line, `c(dt) = i` and `C` is
@@ -1684,7 +1690,7 @@ graph-domain criterion with weight `1 + λ_i² + μ_j²`. The square is `D₁² 
 commutators, regularity through the `D²`-test of §1.3, and the dimension condition at `p + q` from the
 two counting upper bounds; exact two-sided Weyl growth requires the lower bounds as well
 (Dąbrowski–Dossena §§2–5).
-*Needs:* §§1.2–1.4, 2.1; NoncommutativeGeometry N5; VonNeumannAlgebras V2; Mathlib
+*Needs:* §§1.2–1.4, 2.1; NoncommutativeGeometry N5; VonNeumannAlgebras Layer 2; Mathlib
 `TensorProduct.instInnerProductSpace`.
 
 **Checks.**
@@ -1973,14 +1979,14 @@ Hodge–de Rham package has spectral grading the exterior parity `γ`, orientati
 `γΓ = (−1)ᵖ Γγ`, and complex conjugation as a real structure of KO-dimension `0` for every `p`. Its
 products (§10.2) with finite real triples of KO-dimension `m` over the algebra `ℂ` give real
 commutative triples of KO-dimension `m` over the same manifold for every `m mod 8` (Ćaćić 2012,
-Proposition 2.24), all reconstructed by the real Clifford-module target of §7.8. Include the oriented
+Proposition 2.24), all reconstructed by the real Clifford-module target of §7.10. Include the oriented
 non-Spin manifold `ℂP²`, showing that a real structure on the reducible bundle of forms gives no Spin
 conclusion: FourManifolds F4's integral lift of `w₂` (§4.1) supplies its Spinᶜ structure, its odd
 intersection form rules out Spin through the Wu identities of FourManifolds §4.2, and §8.2 constructs
 the corresponding irreducible Clifford module. On round spheres consume SpinGeometry's
 scalar-curvature kernel vanishing (G6.3 and G6.5), and check the geometric spectral conditions and the
 distance independently of a closed formula for all eigenvalues.
-*Needs:* §§6.8, 7.8, 8.2, 10.2; FourManifolds F4 (§§4.1–4.2); SpinGeometry G6.3, G6.5.
+*Needs:* §§6.8, 7.8, 7.10, 8.2, 10.2; FourManifolds F4 (§§4.1–4.2); SpinGeometry G6.3, G6.5.
 
 **Checks.**
 - On the circle, with `c(dt) = [[0, −1], [1, 0]]` on `Ω⁰ ⊕ Ω¹`: `Γ = −i c(dt) = [[0, i], [−i, 0]]`,
@@ -2369,8 +2375,8 @@ G5.5: the KO Thom orientation of a real spin bundle by the Clifford-module const
   Spin.
 - B. Ćaćić, [*A reconstruction theorem for almost-commutative spectral triples*, arXiv
   1101.5908v4](https://arxiv.org/html/1101.5908v4), Definitions 2.7 and 2.9 (pre-orientability and
-  Dirac type, §2.6), Corollary 2.19 and Appendix A: the weak-orientation perturbation argument; §7.8
-  keeps all its domain, regularity and trace perturbation obligations.
+  Dirac type, §2.6), Corollary 2.19 and Appendix A: the weak-orientation perturbation argument;
+  §§7.8 and 7.10 keep all its domain, regularity and trace perturbation obligations.
 - J. Brodzki, V. Mathai, J. Rosenberg and R. J. Szabo, [*D-branes, RR-fields and duality on
   noncommutative manifolds*, arXiv hep-th/0607020v3](https://arxiv.org/abs/hep-th/0607020v3), Comm.
   Math. Phys. 277 (2008), 643–706, §§2.3 and 2.5: the index class of a spectral triple with an
