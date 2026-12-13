@@ -1125,7 +1125,7 @@ Let `G` be a smooth unipotent `k`-group. Prove the following.
 
 *Needs:* ReductiveGroups Layers 3 and 5; Tau Ceti `TauCeti.CommHopfAlgCat.image`, the scheme-theoretic
 centre (`TauCeti/Algebra/AlgebraicGroup/Center/`, with its base change); SchemeAndStackFoundations
-§0.11, §1.24; Tau Ceti density of separable points and 6.7 (non-algebraic
+§0.11, §1.24; Tau Ceti density of separable points; 6.7 (non-algebraic
 separable extensions).
 
 **Checks.**
@@ -1193,7 +1193,7 @@ Oes84, V 3.3, p. 59; Mil15, 15.64).
   non-commutative group with (W), such as Gabber's (Layer 6, Examples), is a closed subgroup of a
   group with (S) but never a normal one (Oes84, V 4.2).
 
-*Needs:* 4.2, 4.5, 5.1, 5.3, 6.1, 6.2; ReductiveGroups Layer 3; Tau Ceti density of separable points and
+*Needs:* 4.2, 4.5, 5.1, 5.3, 6.1, 6.2; ReductiveGroups Layer 3; Tau Ceti density of separable points;
 6.7 (separable compatibility of the series for non-algebraic extensions);
 for the example of the last bullet only, the Examples of this layer.
 
@@ -1314,7 +1314,7 @@ connected subgroup with (S). Prove the following.
 
 *Needs:* 6.4; ReductiveGroups Layer 4 (tori), Layer 5 ('Radical descent and quotient comparison'),
 Layer 9D (pseudo-reductive basic theory), 'Native unipotent radical'; SchemeAndStackFoundations
-§1.15; Tau Ceti density of separable points, 6.8, 3.8 and
+§1.15; Tau Ceti density of separable points; 6.8, 3.8 and
 6.9 (second bullet).
 
 **Checks.**
