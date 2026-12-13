@@ -394,7 +394,7 @@ Tau Ceti `MonomialOrder.IsGroebnerBasis.isRemainder_iff_eq_normalForm` and
 
 - In lexicographic order `x > y`, dividing `x³ + y` by `{x² − y, y² − 1}` yields `xy + y`.
   The pending leading term `xy` has no divisor and is moved to the remainder.
-- Over `ℤ`, dividing `2x³` by `{x² − y}` gives `2xy`.
+- Over `ℤ` in the same lexicographic order, dividing `2x³` by `{x² − y}` gives `2xy`.
 - Division by `{1}` gives zero, and division by the empty set returns the dividend.
 
 ### Examples
@@ -1340,6 +1340,8 @@ quasi-coherent algebras; ClassicalGroups Layer 6.
   specializes to the chart and exactness statements of §4.10.
 - FourManifolds consumes Layer 1's elimination and saturation (§1.7).
 - McKaySkewGroup §7.2 consumes Layer 1's standard monomials and normal forms (§1.2).
+- MultivariateSignDetermination §1.2 uses §1.11 to identify quotient coordinates
+  with the coefficients of a terminal remainder.
 - TensorProductCombinatorics §1.5 consumes Layer 2's exponent monoid, generated lattice and
   cone, saturation and Gordan comparisons (§§2.1–2.3).
 - ReductiveGroups §10D consumes Layer 5's flag-minor algebra, its standard monomials and its

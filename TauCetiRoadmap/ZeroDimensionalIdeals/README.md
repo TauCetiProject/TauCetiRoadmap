@@ -412,7 +412,7 @@ signature is `0` in both cases.
 
 ### 3.3 Weighted trace signatures over a real closed field
 
-Let `R` be an ordered real closed field and `A) a finite-dimensional commutative
+Let `R` be an ordered real closed field and `A` a finite-dimensional commutative
 `R`-algebra. For `h ∈ A`, the quadratic form of
 `(Algebra.traceForm R A).compl₂ (Algebra.lmul R A h)` is
 `u ↦ trace(h u²)`. Prove that its signature is
@@ -457,6 +457,7 @@ This is the signature assertion of Basu–Pollack–Roy, Theorem 4.100, pp. 151�
 ### Dependencies
 
 3.1 uses the decomposition of the route of 2.3 and Mathlib's signature. 3.2 uses the route of 3.1.
+§3.3 uses the trace calculation of §§3.1–3.2 and Tau Ceti's algebraic closedness of `R[i]`.
 
 ## Layer 4: the radical
 
@@ -684,6 +685,11 @@ its radical case, the multiplicity of a point, the eigenvalue theorem, Stickelbe
 the joint eigenvectors, the type of real trace forms and the count of real solutions, the radical
 criterion and the radical formula, the characterisation of ideals with a shape lemma, the shape
 lemma and the linear change of coordinates, all stated above.
+
+For `A = R[X]/(f)` with `f ≠ 0`, §3.3 gives the signature clause of
+[RealRootCountingAndIsolation §4.3](../RealRootCountingAndIsolation/README.md#43-inertia-and-signature-over-a-real-closed-field)
+in the power basis of its §4.1. That roadmap also gives the individual inertia
+indices of the univariate Hermite matrix.
 
 Already in the libraries, and consumed rather than restated:
 

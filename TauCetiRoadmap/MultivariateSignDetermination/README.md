@@ -41,12 +41,13 @@ univariate specialization.
 
 ### 1.1 Coordinates and multiplication tables
 
-For a basis `b : Module.Basis (Fin N) K A`, a table consists of the coordinates `u` of
-`1` and constants `c[i,j,k]` with `b_i b_j = ∑_k c[i,j,k] b_k`. Say that the table
-represents `A` in this basis when these equations hold. In coordinates, the product of
-`v` and `w` has `k`-th entry `∑_{i,j} v_i w_j c[i,j,k]`. Prove agreement with `b.repr`
+For a basis `b : Module.Basis (Fin N) K A`, a `MultiplicationTable` records a
+unit vector `u` and constants `c[i,j,k]`. The relation `MultiplicationTable.Represents`
+says that `u` gives the coordinates of `1` and `b_i b_j = ∑_k c[i,j,k] b_k`.
+The coordinate product `MultiplicationTable.mulCoords` of `v` and `w` has
+`k`-th entry `∑_{i,j} v_i w_j c[i,j,k]`. Prove agreement with `b.repr`
 for the unit, addition, scalar multiplication, multiplication and natural powers.
-For `v` representing `h`, the multiplication matrix has `(k,j)`-entry
+For `v` representing `h`, `MultiplicationTable.leftMulMatrix` has `(k,j)`-entry
 `∑_i v_i c[i,j,k]`. It equals `Algebra.leftMulMatrix b h`, so its trace is
 `Algebra.trace K A h`. These identities underlie BPR, Algorithms 12.4–12.5, pp. 453–454.
 
@@ -65,7 +66,8 @@ if and only if for every variable `x_i` some leading monomial of `G` is a pure p
 `x_i^(d_i)` with `d_i > 0`. In that case the standard monomials are exactly those in
 the box `0 ≤ a_i < d_i` divisible by none of the leading monomials of `G`. If a
 variable has no such bound, all its pure powers are standard. This proves the equivalence
-by the finite-index criterion for the standard-monomial basis.
+by the finite-index criterion for the standard-monomial basis (BPR, Propositions 12.5
+and 12.7, pp. 450–451).
 
 For a finite quotient, fix the basis obtained by reindexing
 `IsGroebnerBasis.basisQuotient` by the lexicographic order of the exponent tuples in
@@ -98,7 +100,7 @@ For a finite-dimensional commutative `K`-algebra `A`, define
 of `(Algebra.traceForm K A).compl₂ (Algebra.lmul K A h)`. Apply Mathlib's
 `Algebra.traceMatrix_of_basis_mulVec` to each column to get
 `H_b(h)[i,j] = Algebra.trace K A (h * b_i * b_j)`. For a test polynomial `g`
-in a finite quotient the weight is `Ideal.Quotient.mk I g`.
+in a finite quotient the weight is `Ideal.Quotient.mk I g` (BPR, §4.6, p. 150).
 
 Prove symmetry, linearity in `h`, agreement with `Algebra.traceMatrix K b` at
 `h = 1`, and the change-of-basis law `H_(bP)(h) = Pᵀ H_b(h) P` when the columns
@@ -106,7 +108,7 @@ of `P` are the new basis vectors in old coordinates. Under extension of scalars 
 matrix maps entrywise in the extended basis, by the trace identity on
 `1 ⊗ (h b_i b_j)`.
 
-To express the entries in a multiplication table, put `τ_k = ∑_j c[k,j,j]` and
+The table formula `MultiplicationTable.hermiteMatrix` uses `τ_k = ∑_j c[k,j,j]` and
 `D[i,j] = ∑_k c[i,j,k] τ_k`. Then `D = H_b(1)`. If `v` represents `h`, put
 `w = vᵀ D`. The identity `H_b(h)[i,j] = ∑_k c[i,j,k] w_k` follows by applying
 the trace functional to `h(b_i b_j)`.
@@ -120,8 +122,10 @@ the trace functional to `h(b_i b_j)`.
 For `h ∈ A`, define the query over `R` by the integer
 `∑_{φ : A →ₐ[K] R} (SignType.sign (φ h) : ℤ)`. Let `p` be the characteristic
 polynomial of `H_b(h)`. Prove that the query equals `Var(p(X)) − Var(p(−X))`,
-with both variations over `K` (BPR, Algorithm 12.7, p. 455). Extend scalars,
-use `AlgHom.liftEquiv` and `AlgHom.liftEquiv_symm_apply` to identify evaluation
+with both variations over `K` (BPR, Algorithm 12.7, p. 455).
+`MultiplicationTable.tarskiQuery` expresses this difference using the table matrix
+of §2.1. Extend scalars and use `AlgHom.liftEquiv` and `AlgHom.liftEquiv_symm_apply`
+to identify evaluation
 of `1 ⊗ h` under `R`-algebra maps with evaluation of `h` under `K`-algebra
 maps, and apply the weighted trace-signature theorem and the Descartes inertia identity.
 
@@ -148,13 +152,15 @@ Tau Ceti `Ideal.zeroLocusEquivAlgHom`, `Ideal.finite_zeroLocus`.
 
 Let `S` be a finite type of samples and `B` a commutative monoid of query inputs.
 Each sample has a monoid homomorphism `ev_a : B →* R` into the multiplicative
-monoid of an ordered field. For a test tuple `q` in `B`, let `cσ` be the
+monoid of a linearly ordered commutative ring.
+For a test tuple `q` in `B`, let `cσ` be the
 `Function.occCount` of `a ↦ (j ↦ SignType.sign (ev_a (q_j)))` at `σ`.
 For a row `e ∈ {0,1,2}^s`, its moment is the sum of the signs of
 `ev_a (∏_j q_j^(e_j))` over `a ∈ S`.
 
 For distinct candidate columns containing every attained vector, prove that their count
-vector solves the moment system over `ℚ` on any selected rows. The matrix entry
+vector solves the moment system over `ℚ` on any selected rows
+(BPR, Proposition 10.59, p. 384). The matrix entry
 at `(e,σ)` is `∏_j σ_j^(e_j)`. Apply `Function.mulVec_occCount` and multiplicativity
 of sign, using Tau Ceti's `fullMatrix` for the entries and `signMatrix` for a single
 coordinate. Any invertible square restriction to the candidate columns determines
@@ -176,14 +182,16 @@ tuple has support `Σ`, and an exponent family `E` is adapted to `Σ`, meaning t
 gives a square invertible sign matrix on those columns. After adjoining one test, the
 candidate sign columns are the three extensions of each column of `Σ`. The candidate
 rows are the exponent-zero, exponent-one and exponent-two extensions of each row of
-`E`. Their sign matrix is the tensor product of the old matrix and `signMatrix`,
-with the old index first in each pair. The extended matrix is invertible, and by §3.1
-its inverse applied to the extended moments gives the new counts on these candidates.
+`E`. Their sign matrix is the tensor product of `signMatrix` and the old matrix,
+with the adjoined coordinate first in each pair, as in `fullMatrix_fin_succ`.
+The extended matrix is invertible. By §3.1 its inverse applied to the extended
+moments gives the new counts on these candidates.
 All other counts are zero, and the new support consists precisely of the columns with
 positive count.
 
-Show that the new support admits adapted rows **within the candidate rows**. Restrict
-the extended matrix to its positive count columns. These columns are independent as
+Show that the new support admits adapted rows **within the candidate rows**
+(`exists_adapted_rows_succ`). Restrict the extended matrix to its positive count
+columns. These columns are independent as
 a subset of the columns of an invertible matrix. The pivot columns in a row reduction
 of its transpose then select a square invertible restriction of the original matrix.
 This follows from preservation of row span and the identity submatrix on the pivot
@@ -220,7 +228,7 @@ Apply §3.2 to the sample of `K`-algebra maps `A → R` and the moment identitie
 with `SignType.sign (φ(q_j)) = σ_j` for all `j`. These maps form a finite type,
 of cardinality at most `dim_K A` by `card_algHom_le_finrank`. This identifies
 the support and cardinalities from at most `1 + 2s dim_K A` weighted signatures.
-For a supplied certified Gröbner basis, the coordinates of §1.2 and the Hermite
+For a supplied finite monic Gröbner basis, the coordinates of §1.2 and the Hermite
 identity of §2.1 express the same moments using the standard-monomial table.
 Transport through `Ideal.zeroLocusEquivAlgHom` to obtain the count formula on `Z`.
 The counts are independent of the basis, polynomial representatives, and ordered
@@ -240,10 +248,12 @@ power basis is the Hermite matrix of RealRootCountingAndIsolation §4.1 by its e
 formula. When `p` is a nonzero constant, both matrices have size zero.
 The map `a ↦ a 0` identifies the real zero locus with the distinct roots of the scalar
 extension of `p` to `R`. The query of §2.2 agrees with the univariate Hermite signature
-of RealRootCountingAndIsolation §4.3 and hence with
-`Polynomial.tarskiQuery (p.map _) (h.map _)`, also given by Tau Ceti's whole-line
-Sturm–Tarski theorem. Use `determineSigns_tarskiQuery` to identify the count table
-with the existing univariate counts, including non-squarefree `p` and nonzero constants.
+of RealRootCountingAndIsolation §4.3 (BPR, Theorem 4.57, pp. 130–131) and hence with
+`Polynomial.tarskiQuery (p.map _) (h.map _)` (`weightedQuery_eq_polynomial_tarskiQuery`),
+also given by Tau Ceti's whole-line Sturm–Tarski theorem. Use
+`determineSigns_tarskiQuery` to identify the count table with the existing univariate
+counts, including non-squarefree `p` and nonzero constants (compare BPR, Algorithm 10.13,
+p. 396).
 
 *Needs:* §§2.1–2.2, 4.1; RealRootCountingAndIsolation §§4.1, 4.3; Mathlib
 `MvPolynomial.uniqueAlgEquiv`, `AdjoinRoot`, `AdjoinRoot.powerBasis`; Tau Ceti
@@ -268,7 +278,8 @@ owns division and normal forms. ZeroDimensionalIdeals owns weighted trace signat
 and the correspondence between points and algebra maps. RealRootCountingAndIsolation
 owns univariate Hermite matrices and the Descartes inertia identity.
 RealAlgebraicGeometry owns the univariate sign-counting theory and CAD.
-The polynomial scope is finite-dimensional quotients with a supplied Gröbner basis.
+The polynomial scope is finite-dimensional quotients with a supplied finite monic
+Gröbner basis.
 
 ## Exact supplier contracts
 
@@ -328,12 +339,14 @@ The polynomial scope is finite-dimensional quotients with a supplied Gröbner ba
 ## References
 
 - S. Basu, R. Pollack, M.-F. Roy, [*Algorithms in Real Algebraic Geometry*](https://doi.org/10.1007/3-540-33099-2),
-  2nd ed., Springer, 2006. Theorem 4.100, pp. 151–152, gives multivariate Hermite,
-  Proposition 8.20 and Algorithm 8.18, pp. 300–301, relate inertia to signs,
+  2nd ed., Springer, 2006. Theorem 4.57, pp. 130–131, and §4.6, pp. 150–152, give
+  the univariate and multivariate Hermite formulas. Proposition 8.20 and Algorithm 8.18,
+  pp. 300–301, relate inertia to signs.
   Proposition 10.59, p. 384, and Algorithm 10.11, pp. 390–391, give the moment
-  identity and the sign determination recurrence, and Algorithms 12.4–12.5,
-  pp. 453–454, and 12.7–12.8, pp. 455–456, give the quotient arithmetic and
-  multivariate sign determination.
+  identity and the sign determination recurrence. Algorithm 10.13, p. 396, specializes
+  to the univariate case. Propositions 12.5 and 12.7, pp. 450–451, characterize the
+  quotient basis and its finiteness. Algorithms 12.4–12.5, pp. 453–454, and 12.7–12.8,
+  pp. 455–456, give the quotient arithmetic and multivariate sign determination.
 - C. Cohen and A. Mahboubi,
   [*Formal proofs in real algebraic geometry: from ordered fields to quantifier elimination*](https://doi.org/10.2168/LMCS-8(1:2)2012),
   LMCS 8(1), 2012. A formal precedent for Tarski queries and sign determination.

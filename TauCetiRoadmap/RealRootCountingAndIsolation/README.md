@@ -266,8 +266,10 @@ identity used in Basu–Pollack–Roy, Proposition 8.20, p. 300, and Algorithm 8
 
 ### Dependencies
 
-Mathlib's sign variations and Descartes' inequality; Tau Ceti's first and last signs, the
-intermediate value theorem, signs at roots and ordered real closures.
+§§2.1–2.3 use Mathlib's sign variations and Descartes' inequality, and Tau Ceti's first
+and last signs, intermediate value theorem and signs at roots. §2.4 uses Mathlib's
+characteristic polynomial and quadratic-form signatures, and Tau Ceti's real closures,
+algebraic closedness of `R[i]` and Newton identities.
 
 ## Layer 3: the Budan–Fourier theorem
 

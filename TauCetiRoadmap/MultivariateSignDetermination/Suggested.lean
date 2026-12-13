@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.Geometry.RealAlgebraic.SignDetermination.Defs
 import TauCeti.Geometry.RealAlgebraic.SignDetermination.Moments
 import TauCeti.RingTheory.MvPolynomial.ZeroLocus
 
@@ -7,11 +8,12 @@ import TauCeti.RingTheory.MvPolynomial.ZeroLocus
 
 The roadmap is `README.md`. These selected statements are suggested forms and do not
 exhaust the roadmap. They cover the quotient-coordinate formulas, the weighted Hermite matrix,
-the Tarski query and its point-counting formula, and the finite-sample moment identity.
+the Tarski query and its point-counting formula, the finite-sample moment identity, the
+adapted-row refinement, and agreement with the univariate Tarski query.
 
-The adapted-row refinement, the `1 + 2sr` query bound, and invariance under changes of basis
-and real closed extension are specified in the README. The univariate comparison there
-uses the Hermite matrix specified by RealRootCountingAndIsolation §4.1.
+The `1 + 2sr` query bound follows from the adapted-row refinement as in README §3.2.
+Basis and real-closure invariance are stated in README §2.2. The matrix comparison of
+README §4.2 uses the Hermite matrix specified by RealRootCountingAndIsolation §4.1.
 -/
 
 namespace TauCetiRoadmap.MultivariateSignDetermination
@@ -133,6 +135,32 @@ theorem signMomentMatrix_mulVec {B R S C E : Type*} {s : ℕ}
     (Matrix.of fun e c => ∏ j, (columns c j : ℚ) ^ (rows e j).val) *ᵥ
         (fun c => (Function.occCount (fun a j => SignType.sign (ev a (q j))) (columns c) : ℚ)) =
       fun e => ∑ a : S, (SignType.sign (ev a (∏ j, q j ^ (rows e j).val)) : ℚ) := by
+  sorry
+
+open TauCeti.SignDetermination in
+/-- On distinct columns extending the old sign words, adapted rows can be chosen
+from the three extensions of the old adapted rows. -/
+theorem exists_adapted_rows_succ {s : ℕ} {C C' : Type*} [Fintype C] [DecidableEq C]
+    [Fintype C'] [DecidableEq C']
+    (cols : C → Fin s → SignType) (rows : C → Fin s → Fin 3)
+    (hE : IsUnit ((fullMatrix (Fin s)).submatrix rows cols))
+    (cols' : C' → Fin (s + 1) → SignType) (hinj : Function.Injective cols')
+    (htail : ∀ c', ∃ c, cols c = Fin.tail (cols' c')) :
+    ∃ rows' : C' → Fin (s + 1) → Fin 3,
+      (∀ c', ∃ c, rows c = Fin.tail (rows' c')) ∧
+        IsUnit ((fullMatrix (Fin (s + 1))).submatrix rows' cols') := by
+  sorry
+
+/-- In the power basis of the quotient by a nonzero polynomial, the Hermite
+characteristic-polynomial query agrees with the univariate Tarski query. -/
+theorem weightedQuery_eq_polynomial_tarskiQuery {K R : Type*}
+    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R] [Algebra K R]
+    (hKR : StrictMono (algebraMap K R)) (p g : Polynomial K) (hp : p ≠ 0) :
+    let b := (AdjoinRoot.powerBasis hp).basis
+    let P := (weightedHermiteMatrix b (AdjoinRoot.mk p g)).charpoly
+    (P.signVariations : ℤ) - (P.comp (-Polynomial.X)).signVariations =
+      Polynomial.tarskiQuery (p.map (algebraMap K R)) (g.map (algebraMap K R)) := by
   sorry
 
 end TauCetiRoadmap.MultivariateSignDetermination
