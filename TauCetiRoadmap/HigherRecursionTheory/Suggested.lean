@@ -5,6 +5,7 @@ public import TauCeti.Computability.Jump.Basic
 public import TauCeti.Computability.Join
 public import TauCeti.Computability.Hierarchy.Basic
 public import TauCeti.SetTheory.Descriptive.Tree
+public import TauCeti.SetTheory.Descriptive.Antichain
 public import TauCeti.ModelTheory.Scott.Rank
 
 /-!
@@ -39,6 +40,8 @@ Proved here:
   `H Y a` agree, from existence and uniqueness of the hierarchy;
 * `H_one`: `H ∅ 1 = ∅`;
 * `exists_computable_notation_bound`, from the node form of the compiler;
+* `silver_coanalytic`: Silver's theorem for coanalytic equivalence relations on a Polish space,
+  from its form on Baire space through a continuous surjection;
 * `omega1CK_mem_orbitStable`, `orbitRank_le_omega1CK`, `internalScottRank_le`: the effective
   Nadel bound in Tau Ceti's vocabulary, from its tuple form;
 * `IsComputableStructure.of_finite`: the finite-language case of computable structures;
@@ -479,6 +482,39 @@ theorem uniform_delta11_subset_hyp :
           Code.eval (H ∅ (u (Nat.pair (encode c₁) (encode c₂))).1).oracle
             (ofNat Code (u (Nat.pair (encode c₁) (encode c₂))).2) n = A.oracle n := by
   sorry
+
+/-! ### §8.4: Silver's theorem for coanalytic equivalence relations -/
+
+/-- **§8.4, Silver's theorem on Baire space.** A coanalytic equivalence relation on Baire space
+has countably many classes or a Cantor antichain. By boldface agreement (§1.2) such a relation is
+`Π¹₁(p)` for a real `p`, and the Gandy–Harrington proof of §8.4, relativized to `p`, applies. -/
+theorem silver_coanalytic_baire (E : Setoid (ℕ → ℕ))
+    (hE : MeasureTheory.AnalyticSet {q : (ℕ → ℕ) × (ℕ → ℕ) | ¬ E q.1 q.2}) :
+    Countable (Quotient E) ∨ E.HasCantorAntichainOn Set.univ := by
+  sorry
+
+/-- **§8.4, Silver's theorem on a Polish space.** Pull `E` back along a continuous surjection
+`f` from Baire space. The pulled-back relation is coanalytic and has the same classes; a Cantor
+antichain `g` for it gives the Cantor antichain `f ∘ g` for `E`, injective because its values are
+pairwise inequivalent. -/
+theorem silver_coanalytic {X : Type*} [TopologicalSpace X] [PolishSpace X] (E : Setoid X)
+    (hE : MeasureTheory.AnalyticSet {q : X × X | ¬ E q.1 q.2}) :
+    Countable (Quotient E) ∨ E.HasCantorAntichainOn Set.univ := by
+  rcases isEmpty_or_nonempty X with hX | hX
+  · have : IsEmpty (Quotient E) := ⟨fun q => Quotient.inductionOn q isEmptyElim⟩
+    exact Or.inl inferInstance
+  obtain ⟨f, hf, hs⟩ := PolishSpace.exists_nat_nat_continuous_surjective X
+  let E' : Setoid (ℕ → ℕ) :=
+    ⟨fun a b => E (f a) (f b), ⟨fun _ => E.refl _, fun h => E.symm h, fun h k => E.trans h k⟩⟩
+  have hE' : MeasureTheory.AnalyticSet {q : (ℕ → ℕ) × (ℕ → ℕ) | ¬ E' q.1 q.2} :=
+    hE.preimage (hf.prodMap hf)
+  rcases silver_coanalytic_baire E' hE' with h | h
+  · refine Or.inl (Function.Surjective.countable (f := Quotient.map' f fun _ _ h => h) ?_)
+    intro q
+    induction q using Quotient.inductionOn with
+    | h x => obtain ⟨y, rfl⟩ := hs x; exact ⟨Quotient.mk _ y, rfl⟩
+  · obtain ⟨g, hg, -, hgE⟩ := Setoid.hasCantorAntichainOn_iff.mp h
+    exact Or.inr (Setoid.hasCantorAntichainOn_iff.mpr ⟨f ∘ g, hf.comp hg, fun _ => trivial, hgE⟩)
 
 /-! ### §9.4: the effective Nadel bound, in Tau Ceti's Scott-rank vocabulary -/
 

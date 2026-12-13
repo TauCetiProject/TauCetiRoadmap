@@ -784,9 +784,17 @@ Relativize §§5.1–5.2: `X ≤_h Y` iff `X` is `Δ¹₁(Y)`. Prove that `{(x, 
 Define Borel codes on well-founded trees with labelled leaves (Marker 10.1; Marks, Definition
 1.24), the coded set `B(x)`, and computable and hyperarithmetic codes. Prove Suslin–Kleene: a
 pointset is `Δ¹₁` iff it has a computable Borel code (Marks, Theorem 1.27; Marker 10.8), with the
-boldface form through relativization.
+boldface form through relativization. Prove also, uniformly in indices `e` of pairs of programs
+(a tree and a labelling, Marks, Definition 1.24):
 
-*Needs:* Mathlib `MeasurableSet`, `borel`; §§1.2–1.3, 4.1–4.3, 5.2.
+- *validity*: the set of `e` coding an effective Borel code is `Π¹₁`, since the coded tree must
+  be well-founded (§1.4) and the conditions on the labelling are arithmetical;
+- *the two evaluation forms*: a `Σ¹₁` relation `x ∈_Σ B(e)` and a `Π¹₁` relation `x ∈_Π B(e)`,
+  both equal to `x ∈ B(e)` whenever `e` is valid. The first says that some `f : T → {0, 1}`
+  obeying the clauses of the proof of Marks, Theorem 1.27 has `f(∅) = 1`; the second, that none
+  has `f(∅) = 0`. On a valid code such an `f` exists and is unique, by well-founded recursion.
+
+*Needs:* Mathlib `MeasurableSet`, `borel`; §§1.2–1.4, 4.1–4.3, 5.2.
 
 **Checks.**
 
@@ -1026,12 +1034,25 @@ Let `X_low = {x | ω₁ˣ = ω₁ᶜᵏ}`. Prove (Marks, Exercises 3.16 and 3.30
 
 Prove (Moschovakis, *Descriptive Set Theory*, 2H.5): an analytic subset of a Polish space has the
 Baire property, and hence so does a coanalytic one. Write `A = π[F]` for a closed
-`F ⊆ X × (ℕ → ℕ)` and `A_s = π[F ∩ (X × N_s)]`, so that `A_s = ⋃ᵢ A_{s⌢i}`. Every set has a Baire
-envelope: a set with the Baire property containing it, whose difference with any other such set
-containing it is meagre. Choose envelopes `A_s^*` inside the closures of the `A_s`. Then
-`A_∅^* ∖ A` is contained in the union of the meagre sets `A_s^* ∖ ⋃ᵢ A_{s⌢i}^*`: a point outside
-that union lies in `A_{y↾n}^*` for some `y` and every `n`, hence in the closure of every
-`A_{y↾n}`, hence in `A` because `F` is closed. So `A_∅^*` and `A` differ by a meagre set.
+`F ⊆ X × (ℕ → ℕ)` and `A_s = π[F ∩ (X × N_s)]`, so that `A_s = ⋃ᵢ A_{s⌢i}`.
+
+First prove the *envelope lemma*, for an arbitrary `B ⊆ X` and a countable base of `X`: let `U`
+be the union of the basic open sets `V` with `B ∩ V` meagre, and `B^* = (X ∖ U) ∪ (B ∩ U)`. Then:
+
+- `B ∩ U` is meagre, as a countable union of the meagre sets `B ∩ V`; so `B^*` has the Baire
+  property, as a closed set together with a meagre one, and `B ⊆ B^*`;
+- `B^*` is contained in the closure of `B`: a point outside the closure has a basic
+  neighbourhood missing `B`, which lies in `U`;
+- `B^*` is minimal modulo meagre sets: if `C ⊇ B` has the Baire property, then `B^* ∖ C` is
+  meagre. Indeed `S = (X ∖ U) ∖ C` has the Baire property, so `S = G △ M` with `G` open and
+  `M` meagre. For a basic `V ⊆ G`, `B ∩ V ⊆ C ∩ V ⊆ M` is meagre, so `V ⊆ U` and `V ∩ S = ∅`,
+  whence `V ⊆ M`. So `G` is meagre, hence so is `S`, and `B^* ∖ C ⊆ S`.
+
+Let `A_s^*` be the envelope of `A_s`. Then `A_∅^* ∖ A` is contained in the union of the sets
+`A_s^* ∖ ⋃ᵢ A_{s⌢i}^*`, which are meagre by minimality because `A_s ⊆ ⋃ᵢ A_{s⌢i}^*` and the
+union has the Baire property. A point of `A_∅^*` outside that union lies in `A_{y↾n}^*` for some
+`y` and every `n`, hence in the closure of every `A_{y↾n}`, hence in `A` because `F` is closed.
+So `A_∅^*` and `A` differ by a meagre set.
 
 *Needs:* Mathlib `BaireMeasurableSet`, `MeasureTheory.AnalyticSet`,
 `MeasureTheory.analyticSet_iff_exists_polishSpace_range`, `IsMeagre`.
@@ -1044,13 +1065,21 @@ that union lies in `A_{y↾n}^*` for some `y` and every `n`, hence in the closur
 ### 8.4 Silver's theorem for coanalytic equivalence relations
 
 Prove (Marks, Theorem 3.24, by a category form of Harrington's proof from Marks's section 3.5): a
-`Π¹₁` equivalence relation `E` on Baire space has countably many classes or a Cantor antichain,
-`Countable (Quotient E) ∨ E.HasCantorAntichainOn Set.univ` (Tau Ceti's
-`Setoid.HasCantorAntichainOn`). Route:
+coanalytic equivalence relation `E` on a Polish space `Ω` has countably many classes or a Cantor
+antichain, `Countable (Quotient E) ∨ E.HasCantorAntichainOn Set.univ` (Tau Ceti's
+`Setoid.HasCantorAntichainOn`). The proof has three stages: the lightface theorem for a `Π¹₁`
+relation on Baire space, its relativization to a real parameter, and the transfer to `Ω`.
 
-1. By §6.4, every `Σ¹₁` set inside one class lies in a `Δ¹₁` set inside one class, so the union
-   `C` of the `Δ¹₁` sets inside one class is `Π¹₁`. If `C` is everything, `E` has countably many
-   classes, since there are countably many `Δ¹₁` sets.
+*The lightface theorem.* Let `E` be a `Π¹₁` equivalence relation on Baire space.
+
+1. By §6.4, every `Σ¹₁` set inside one class lies in a `Δ¹₁` set inside one class. Let `C` be the
+   union of the `Δ¹₁` sets inside one class. By Suslin–Kleene (§5.4) these are the sets `B(e)` for
+   valid codes `e`, so
+   `x ∈ C ↔ ∃ e, valid e ∧ x ∈_Π B(e) ∧ ∀ y z, ¬ (y ∈_Σ B(e) ∧ z ∈_Σ B(e)) ∨ y E z`.
+   Validity and `∈_Π` are `Π¹₁`, the negated `Σ¹₁` condition and `E` are `Π¹₁`, and `Π¹₁` is
+   closed under `∀` over reals and `∃` over numbers (§1.2); so `C` is `Π¹₁`. Countability of the
+   family alone would not give this. If `C` is everything, `E` has countably many classes, since
+   there are countably many codes.
 2. Otherwise `A = Cᶜ` is a nonempty `Σ¹₁` set, and no nonempty `Σ¹₁` set `B ⊆ A` lies inside one
    class, so `(B × B) ∖ E` is a nonempty `Σ¹₁` subset of the plane. Let `X = A ∩ X_low` with the
    Gandy–Harrington topology `τ`. It is nonempty by §6.3, and Polish as an open subset of
@@ -1079,13 +1108,33 @@ Prove (Marks, Theorem 3.24, by a category form of Harrington's proof from Marks'
    `E`-inequivalent values on distinct points. Composed with the inclusion of `X` into Baire
    space it is continuous for the usual topology, and it is a Cantor antichain for `E`.
 
+*Relativization.* For a real `p`, relativize to `p` the definitions and theorems used above:
+`Σ¹₁(p)` and `Δ¹₁(p)` (§1.2), effective Borel codes relative to `p` with validity and the two
+evaluation forms (§5.4), first reflection for `Σ¹₁(p)` sets (§6.4), player II's strategy in the
+Choquet game on nonempty `Σ¹₁(p)` sets computable from `O^p` and the relativized Gandy basis
+theorem (§6.3), the Gandy–Harrington topology `τ_p` generated by the `Σ¹₁(p)` sets (§8.1), and
+the space `X_low^p = {x | ω₁^{x ⊕ p} = ω₁^p}` with the criterion of §8.2. State these as targets;
+their proofs are the proofs above with `p` added as an oracle. Steps 1–5 then prove the theorem
+for every `Π¹₁(p)` equivalence relation on Baire space.
+
+*Transfer to Polish spaces.* For a coanalytic `E` on Baire space, the complement of `E` is
+analytic in `(ℕ → ℕ) × (ℕ → ℕ)`, which is computably homeomorphic to Baire space, so by boldface
+agreement (§1.2) `E` is `Π¹₁(p)` for some `p`. For a nonempty Polish `Ω`, take a continuous
+surjection `f : (ℕ → ℕ) → Ω` (`PolishSpace.exists_nat_nat_continuous_surjective`) and let
+`x E' y ↔ f x E f y`. The complement of `E'` is the preimage of the complement of `E` under
+`f × f`, hence analytic (`MeasureTheory.AnalyticSet.preimage`). The map `f` induces a surjection
+`Quotient E' → Quotient E`, so countably many `E'`-classes give countably many `E`-classes. A
+Cantor antichain `g` for `E'` gives the continuous `f ∘ g` with pairwise `E`-inequivalent values,
+which are in particular distinct, so `f ∘ g` is injective. An empty `Ω` has no classes.
+
 The theorem for Borel relations is Tau Ceti's `Setoid.silver_dichotomy`; this section proves the
 coanalytic form.
 
 *Needs:* Mathlib `BaireMeasurableSet`, `BaireMeasurableSet.residualEq_isOpen`, `IsMeagre`,
-`IsOpen.polishSpace`, `MeasureTheory.AnalyticSet.preimage`; Tau Ceti
-`Setoid.HasCantorAntichainOn`, `Setoid.hasCantorAntichainOn_univ_of_isMeagre`; §§5.3, 6.3–6.4,
-8.1–8.3.
+`IsOpen.polishSpace`, `MeasureTheory.AnalyticSet.preimage`,
+`PolishSpace.exists_nat_nat_continuous_surjective`, `Function.Surjective.countable`; Tau Ceti
+`Setoid.HasCantorAntichainOn`, `Setoid.hasCantorAntichainOn_iff`,
+`Setoid.hasCantorAntichainOn_univ_of_isMeagre`; §§1.2, 5.3–5.4, 6.3–6.4, 8.1–8.3.
 
 **Checks.**
 
