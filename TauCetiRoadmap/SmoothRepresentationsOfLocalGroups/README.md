@@ -2642,30 +2642,65 @@ E/F a quadratic étale algebra or E = F, and G(W′) the unitary, symplectic or 
 group of a nondegenerate ε-Hermitian E-module W′ (ReductiveGroupsPartII RG2.0a.4 for the
 unitary case). Let Y ⊂ W′ be a totally isotropic direct summand of rank k ≥ 1, so that
 W′ = Y ⊕ W ⊕ Y^∨ and the stabilizer P = P(Y) has Levi M ≅ GL_E(Y) × G(W). Prove: (1) GL_E(Y)
-(for split E, each of its two factors) has infinitely many inertial classes of irreducible
-cuspidal representations: the twists τ ⊗ (χ ∘ det) of one of them by characters χ of E^× fall
-into infinitely many classes, because τ ⊗ (χ ∘ det) ≅ τ ⊗ (ψ ∘ det) with ψ unramified forces
-χ^k = ψ^k (compare central characters), so the restrictions χ|_{O_E^×} of the χ in one class
-lie in one coset of the finite group of characters of O_E^× of order dividing k.
+has an irreducible cuspidal representation, and its irreducible cuspidal representations fall
+into infinitely many inertial classes, infinitely many of them different from their conjugate
+duals c(·)^∨; for split E, GL_E(Y) is GL_k(F) × GL_k(F) and the first two assertions hold for
+each factor. For existence, let σ be an irreducible cuspidal representation of GL_k over the
+residue field (no nonzero vector of σ is fixed by the unipotent radical of a proper parabolic
+subgroup; that one exists is part of this target), inflate it to GL_k(O_E) and extend it to
+K = E^× GL_k(O_E) with ϖ_E acting trivially. An element outside K lies in Kϖ^λK with λ dominant
+and not central; the x ∈ GL_k(O_E) with `ϖ^{−λ} x ϖ^λ ≡ 1` modulo ϖ_E reduce onto the unipotent
+radical of a proper parabolic subgroup and act trivially in the conjugate of the extension by
+ϖ^λ, so an operator intertwining the extension at ϖ^λ takes values in vectors of σ fixed by that
+radical, which are zero. The intertwining is therefore K, and the compact induction to GL_k(E) is irreducible with
+matrix coefficients compact modulo the centre (*compact-induction-criterion*), hence cuspidal
+(*harish-chandra-compactness*). The twists τ ⊗ (χ ∘ det) of one irreducible cuspidal τ by
+characters χ of E^× fall into infinitely many classes, because τ ⊗ (χ ∘ det) ≅ τ ⊗ (ψ ∘ det)
+with ψ unramified forces χ^k = ψ^k (compare central characters), so the restrictions
+`χ|_{O_E^×}` of the χ in one class lie in one coset of the finite group of characters of O_E^×
+of order dividing k. Inertially equivalent representations have the same central character on
+O_F^× (F^× acting through the centre), and that of c(τ′)^∨ is the inverse of that of τ′; so the
+class of τ ⊗ (χ ∘ det) is that of its conjugate dual only if `χ^{2k} = ω_τ^{−2}` on O_F^×, ω_τ the
+central character of τ, which leaves finitely many values of `χ^k|_{O_F^×}`, while distinct
+values give distinct classes and infinitely many values occur.
 (2) For finitely many irreducible representations π₁, …, π_m of groups G(V_j), the
 inertial classes [τ] of irreducible cuspidal τ of GL_k(E) for which some π_j lies in a Bernstein
 component [GL_E(Y′) × G(V′), τ ⊠ μ] (Y′ ⊂ V_j totally isotropic of rank k, μ irreducible) form a
 finite set: they are the classes of the rank-k general linear factors of the cuspidal supports of
-the π_j and of their conjugate duals c(·)^∨. (3) For an irreducible π_W of G(W), the unnormalized
-induction I(τ, π_W) = Ind_P^{G(W′)}(τ ⊠ π_W) is irreducible for ψ in a Zariski-open subset of the
-unramified twists ψτ, and τ can be chosen outside the finite set of (2) with I(τ, π_W)
-irreducible ([GGP09] Theorem 15.1, Corollary 15.2 and its proof, pp. 60–63). *Needs:*
-*cuspidal-support*, *bernstein-components*, *unramified-characters*, *generic-irreducibility*,
-*finite-length*; ReductiveGroupsPartII RG2.0a.4.
+the π_j and of their conjugate duals c(·)^∨. (3) Let π_W be an irreducible representation of G(W)
+with cuspidal support (L_W, ρ_W), and let the class [τ] differ from [c(τ)^∨] and from the classes
+of the rank-k general linear blocks of ρ_W and of their conjugate duals. Then the unnormalized
+induction `I(ψτ, π_W) = Ind_P^{G(W′)}(ψτ ⊠ π_W)` is irreducible for every unramified character ψ
+of GL_E(Y). By (1), such τ exist outside any finite set of classes, that of (2) included; the
+proof of [GGP09] Corollary 15.2, p. 63, applies Theorem 15.1, pp. 60–63, with such a choice.
+*Needs:* *cuspidal-support*, *bernstein-components*, *bernstein-decomposition*,
+*unramified-characters*, *geometric-lemma*, *first-adjointness*, *parabolic-induction*,
+*compact-induction-criterion*, *admissibility-of-irreducibles*, *harish-chandra-compactness*;
+ReductiveGroupsPartII RG2.0a.4.
 
-The route of (1) and (2) is the finiteness of cuspidal support: the Weyl group of the Levi of a
+The route of (2) is the finiteness of cuspidal support: the Weyl group of the Levi of a
 cuspidal datum of G(V_j) permutes its general linear blocks and replaces a block ρ by c(ρ)^∨, so
 an equality of inertial classes [GL_E(Y′) × L′, τ ⊠ ρ′] = [L_j, ρ_j] forces [τ] to be one of the
-finitely many block classes of ρ_j or their conjugate duals. In (3), irreducibility is an open
-condition on the twists, as in the first step of the proof of *generic-irreducibility* ([Ber92]
-Ch. IV §1.2, Theorem 27, p. 86); the existence of an irreducible member with the exclusion of
-(2) is the choice made in the proof of [GGP09] Corollary 15.2, p. 63. No supercuspidality of π_W
-or of the π_j is assumed, and every residue characteristic, split E and k = 1 are included.
+finitely many block classes of ρ_j or their conjugate duals. In (3), unnormalized and normalized
+induction differ by an unramified twist of the factor GL_E(Y). Write L = GL_E(Y) × L_W and s for
+the inertial class of (L, τ ⊠ ρ_W) in G(W′). An element of the normaliser of L that fixes s keeps
+the block τ in its place, since moving it would send it to a block of ρ_W or to c(τ)^∨, which the
+hypotheses exclude; so it lies in M (*bernstein-components*). By *geometric-lemma*, every graded piece of `r_P I(ψτ, π_W)`
+other than ψτ ⊠ π_W lies outside the Bernstein block of M containing ψτ ⊠ π_W
+(*bernstein-decomposition*); so the functor F, r_P followed by projection to that block, which is
+left adjoint to induction from the block (*first-adjointness*), satisfies F ∘ i_P ≅ id. Induction
+from the block is then an equivalence onto the block s, and takes irreducibles to irreducibles,
+once F(V) ≠ 0 for every irreducible V in s. Such a V embeds in i_Q(y) for a parabolic subgroup
+Q ⊂ P with Levi L and a Weyl conjugate y of an unramified twist of τ ⊠ ρ_W (*cuspidal-support*).
+A simple reflection that moves the block of τ exchanges it with an adjacent block or replaces it
+by its conjugate dual, and by the hypotheses on [τ] it moves the cuspidal datum of the
+corresponding corank-one Levi subgroup to another inertial class. The corank-one induction is
+then irreducible in both orders ([Ber92] Ch. IV §3.1, Theorem 28 and its first Corollary,
+pp. 93–95, stated there for groups with compact centre), and the two orders have the same constituents
+(*cuspidal-support*); by induction in stages (*parabolic-induction*) the reflection does not
+change i_Q(y). So y may be taken with the twist of τ in the factor GL_E(Y), and then Frobenius
+reciprocity gives F(V) ≠ 0. No supercuspidality of π_W or of the π_j is assumed, and every
+residue characteristic, split E and k = 1 are included.
 
 **Checks.**
 
@@ -2674,6 +2709,9 @@ or of the π_j is assumed, and every residue characteristic, split E and k = 1 a
 - For W = 0 and G(W′) = U(Y ⊕ Y^∨), the Levi is GL_E(Y) alone, and (2) excludes the classes [τ]
   and [c(τ)^∨] of the cuspidal supports given: replacing a block by its conjugate dual is a Weyl
   conjugation, so excluding [τ] alone would leave a forbidden block.
+- For k = 1, W = 0, G(W′) = Sp(Y ⊕ Y^∨) = SL_2(F) and τ trivial, [τ] = [c(τ)^∨], and the
+  unnormalized induction is the space of smooth functions on P\G(W′), which contains the constants
+  as a proper subrepresentation: the hypothesis [τ] ≠ [c(τ)^∨] of (3) cannot be dropped.
 - For split E the group GL_E(Y) is GL_k(F) × GL_k(F) and a cuspidal τ is a pair; (2) is then a
   statement about two blocks of a general linear group, with no conjugate duality.
 
@@ -3337,40 +3375,75 @@ extension of ℚ_p for any p, including p = 2, G an unramified connected reducti
 (split, or quasi-split split over an unramified extension, unitary groups of unramified E/K
 included) with a hyperspecial K₀ = G(O_K) given by a reductive integral model, Haar measure with
 vol(K₀) = 1, and π an irreducible unramified representation of G(K) with Satake parameter t
-(*spherical-parameter*). Prove that the spherical matrix coefficient Γ_t(g) = ⟨π(g)v°, ṽ°⟩, for
-K₀-fixed v°, ṽ° with ⟨v°, ṽ°⟩ = 1, is given on the Cartan double cosets K₀ϖ^λK₀ (λ dominant) by
-Macdonald's formula, a sum over the relative Weyl group that is a rational function of q and
-the Satake variables, regular at every regular t; that the volume of K₀ϖ^λK₀ is the index
-[K₀ : K₀ ∩ ϖ^λK₀ϖ^{−λ}], a polynomial in q given by the root data; and that for coincident or
-otherwise singular Satake parameters Γ_t is the limit of the formula along regular t. For the
-unitary group of an unramified quadratic E/K, the base change of π to GL(E) has the Satake
-parameter of the standard base-change embedding of dual groups, compatibly with normalized
-induction from the Borel subgroup ([Harris] §2.2, pp. 7–23).
+(*spherical-parameter*); let Γ_t(g) = ⟨π(g)v°, ṽ°⟩ for K₀-fixed v°, ṽ° with ⟨v°, ṽ°⟩ = 1. Prove
+that for every dominant cocharacter λ of the maximal split torus
+`Γ_t(ϖ^λ) = S(1_{K₀ϖ^λK₀})(t) / vol(K₀ϖ^λK₀)`, with S the normalized Satake transform of
+*satake-transform*, at every t, singular parameters included, and that
+`vol(K₀ϖ^λK₀) = [K₀ : K₀ ∩ ϖ^λK₀ϖ^{−λ}]` is the value of `S(1_{K₀ϖ^λK₀})` at the parameter
+`t_{δ_B^{1/2}}` of the trivial representation (*pseudoroot*). Prove that at regular t, fixed by no
+nontrivial element of the relative Weyl group W, the same value is Macdonald's sum
+
+```text
+Γ_t(ϖ^λ) = Q⁻¹ · Σ_{w ∈ W} γ(wχ) · (wχ · δ_B^{1/2})(ϖ^λ),        Q = Σ_{w ∈ W} q(w)⁻¹,
+γ(χ) = ∏_{α > 0} (1 − q_{α/2}^{−1/2} q_α^{−1} χ(a_α)⁻¹)(1 + q_{α/2}^{−1/2} χ(a_α)⁻¹) / (1 − χ(a_α)⁻²),
+```
+
+where χ is the unramified character of the minimal Levi subgroup whose normalized induction has
+parameter t, the product runs over the positive non-divisible relative roots, q(w) = [IwI : I]
+for the Iwahori subgroup I ⊂ K₀, and a_α, q_α and `q_{α/2}` are the translation and the indices of
+[Cas80] §1, (8)–(14), pp. 389–390 ([Cas80] Theorem 4.2, p. 403, over every nonarchimedean local
+field; regularity as in §3, p. 397). For split G, q_α = q, `q_{α/2} = 1`, a_α is the image of ϖ
+under the coroot of α, and `γ(χ) = ∏_{α > 0} (1 − q⁻¹χ(a_α)⁻¹)/(1 − χ(a_α)⁻¹)`. Both formulas
+are rational in t, so the Weyl sum is the restriction to regular t of the Laurent polynomial of
+the first. For GL_n(E), E/K unramified quadratic, the first formula and *macdonald-formula* give
+`Γ_t(ϖ^λ) = q^{⟨λ,2ρ⟩} P_λ(t; q^{−2}) / vol(K₀ϖ^λK₀)`. For the unitary group of an unramified
+quadratic E/K, the unramified base change of π to GL_n(E) is the unramified representation whose
+Satake parameter is the image of t under the standard base-change embedding of dual groups; by
+*spherical-parameter* for both groups this is compatible with normalized induction from the
+Borel subgroup ([Harris] §2.2, pp. 7–8 and 21–22, at the places of odd residue characteristic it
+treats).
 
 **Spherical Whittaker vectors of general linear groups** (*spherical-whittaker-vector*). For
-GL_k(K), any p, a character ψ of K of conductor O_K and an irreducible generic unramified π,
-prove that the ψ-Whittaker model of π contains exactly one GL_k(O_K)-fixed W° with W°(1) = 1, and
-that its value at ϖ^λ vanishes unless λ is dominant; this is the normalized vector of [Zhang14]
-equations (3.3) and (3.26), pp. 14 and 19. *Needs:* *satake-isomorphism*, *spherical-parameter*, *gln-generators*,
-*hall-littlewood*, *macdonald-formula*; ReductiveGroupsPartII RG2.3 and RG2.4.
+GL_k(K), any p, a character ψ of K of conductor O_K, an irreducible generic unramified π and a
+nonzero Whittaker functional ℓ on π for the character `u ↦ ψ(u₁₂ + ⋯ + u_{k−1,k})` of the upper
+unitriangular group U (*whittaker-functionals*), prove that the functions W_v(g) = ℓ(π(g)v) with v
+fixed by K₀ = GL_k(O_K) form a line containing exactly one W° with W°(1) = 1, and that W°(ϖ^λ)
+vanishes unless λ is dominant; this is the normalized vector of [Zhang14] equations (3.3) and
+(3.26), pp. 14 and 19. *Needs:* *satake-transform*, *satake-isomorphism*, *spherical-parameter*,
+*pseudoroot*, *corner-irreducibles*, *admissibility-of-irreducibles*, *whittaker-functionals*,
+*gln-generators*, *hall-littlewood*, *macdonald-formula*; ReductiveGroupsPartII RG2.3 and RG2.4.
 
-The route of both statements is the Iwasawa decomposition G(K) = B(K)K₀ of RG2.4: the spherical
-vector of the unramified principal series is the function whose restriction to K₀ is constant,
-and the integral over K₀ of its translates gives Macdonald's sum over the Weyl group. The
-computation uses only the root data, the residue cardinality q and the Haar measure, never the
-invertibility of 2, so it holds for every p; Harris's unitary formulas are the case of the
-quasi-split unitary groups.
+Route of the first statement: Γ_t is bi-invariant under K₀, so its integral over K₀ϖ^λK₀ is
+vol(K₀ϖ^λK₀)·Γ_t(ϖ^λ). The same integral is `⟨π(1_{K₀ϖ^λK₀})v°, ṽ°⟩`, and the K₀-fixed space
+of π is a line (*corner-irreducibles* and *admissibility-of-irreducibles*, the spherical Hecke
+algebra being commutative by *satake-isomorphism*) on which the operator of `1_{K₀ϖ^λK₀}` acts by
+`S(1_{K₀ϖ^λK₀})(t)` (*spherical-parameter*). The trivial representation, with Γ ≡ 1, gives the
+volume. Nothing is divided by 2, so every p is included. Casselman obtains the Weyl sum by
+expanding the spherical vector of the unramified principal series in its Iwahori-fixed vectors
+and applying the intertwining operators of [Cas80] §3, Theorem 3.1, p. 397. Route of the second
+statement: by the Iwasawa decomposition of RG2.4, W_v is determined by its values at the ϖ^λ. If
+`λ_i < λ_{i+1}` and u ∈ U(O_K) has entry x at (i, i+1) and no other entry off the diagonal, then
+`W_v(ϖ^λ) = W_v(ϖ^λ u) = ψ(ϖ^{λ_i − λ_{i+1}} x) W_v(ϖ^λ)`, and ψ is nontrivial on `ϖ^{−1}O_K`, so
+W_v(ϖ^λ) = 0. For λ dominant, the cosets in K₀ϖ^λK₀/K₀ are uϖ^μK₀ with u ∈ U(K) and μ ≤ λ
+(*satake-isomorphism*), those with μ = λ being the `q^{⟨λ,2ρ⟩}` cosets with u ∈ U(O_K). Evaluating
+at 1 the eigen-equation of the operator of K₀ϖ^λK₀ therefore expresses `q^{⟨λ,2ρ⟩} W_v(ϖ^λ)` as the
+Hecke eigenvalue times W_v(1) minus a combination of values at dominant μ < λ, and by induction in
+the dominance order W_v(1) = 0 forces W_v = 0. As v ↦ W_v is injective, π being irreducible, the
+K₀-fixed W_v form a line on which evaluation at 1 is nonzero; [Zhang14] (3.3) and (3.26) normalize
+by W°(1) = 1 without proving that this is possible.
 
 **Checks.**
 
-- For G = GL_1 the formula gives Γ_t(ϖ^m) = t^m and the double coset volume 1.
-- For GL_2, λ = (1, 0), the volume of K₀ diag(ϖ, 1)K₀ is q + 1, equal to 3 at q = 2: the dyadic
-  case is not excluded by any factor 1/2.
-- For GL_2 and λ = (1, 0) the Weyl-group sum is Γ_t(diag(ϖ, 1)) = q^{−1/2}(t₁ + t₂)/(1 + q^{−1}).
-  At the regular parameter (q^{1/2}, q^{−1/2}) of the trivial representation it is 1, as Γ_t ≡ 1
-  requires, and times the volume q + 1 it is the Hecke eigenvalue q^{1/2}(t₁ + t₂). At the singular
-  parameter t₁ = t₂ = 1 its two terms have poles that cancel, and the value is the limit
-  2q^{−1/2}/(1 + q^{−1}).
+- For G = GL_1 both formulas give Γ_t(ϖ^m) = t^m, and the double coset volume is 1.
+- For GL_2, λ = (1, 0), the volume of K₀ diag(ϖ, 1)K₀ is q + 1, the value of `q^{1/2}(X₁ + X₂)`
+  at `t_{δ_B^{1/2}} = (q^{−1/2}, q^{1/2})`, equal to 3 at q = 2: the dyadic case is not excluded by
+  any factor 1/2.
+- For GL_2 and λ = (1, 0) the first formula gives `Γ_t(diag(ϖ, 1)) = q^{1/2}(t₁ + t₂)/(q + 1)`, and
+  the Weyl sum, with Q = 1 + q⁻¹ and `γ(χ) = (1 − q⁻¹t₂/t₁)/(1 − t₂/t₁)`, gives
+  `q^{−1/2}(t₁ + t₂)/(1 + q⁻¹)`, the same function. At the parameter `(q^{1/2}, q^{−1/2})` of the
+  trivial representation it is 1, as Γ ≡ 1 requires. At the singular parameter t₁ = t₂ = 1 the two
+  terms of the Weyl sum have poles that cancel, and the first formula gives the value
+  `2q^{1/2}/(q + 1)` directly.
 
 ### Examples
 
