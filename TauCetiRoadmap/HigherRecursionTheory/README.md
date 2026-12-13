@@ -1185,10 +1185,18 @@ numbers is hyperarithmetic iff it is definable in `(ℕ; +, ×)` by a computable
 
 ### 9.3 Barwise–Kreisel compactness
 
-Prove (Marker 11.8–11.9): if `T` is a `Π¹₁` set of hyperarithmetic sentences of the infinitary
-language and every `Δ¹₁` subset of `T` has a model, then `T` has a model. Route: pass to
-hyperarithmetic Borel codes of the model classes in the space of structures on `ℕ`, and use
-Kreisel uniformization (§5.6) with `Σ¹₁` separation (§5.5).
+Prove (Marker, Lemma 11.8 and Corollary 11.9): if `T` is a `Π¹₁` set of hyperarithmetic
+sentences of the infinitary language and every `Δ¹₁` subset of `T` has a model, then `T` has a
+model. Models are nonempty, as in Tau Ceti's `FirstOrder.Language.Theoryω.IsSatisfiable`.
+
+Route. Let `Str` be the space of structures whose carrier is `ℕ` or `Fin k` for some `k ≥ 1`: a
+countable disjoint union of spaces of relational configurations, embedded computably as a closed
+subset of Baire space by recording the carrier size in the first coordinate. Each subset of `T`
+is countable, so by downward Löwenheim–Skolem
+(`FirstOrder.Language.Theoryω.Model.exists_countable_model`) it has a model iff it has one in
+`Str`; the space of structures on `ℕ` alone would miss the finite models. Pass to
+hyperarithmetic Borel codes of the model classes in `Str`, uniformly in the sentences, and use
+Kreisel uniformization (§5.6) with `Σ¹₁` separation (§5.5), as in Marker's Lemma 11.8.
 
 Prove also the `ω₁ᶜᵏ`-indexed form (Barwise; Montalbán, Theorem VI.22): let `f` be a partial
 computable function such that `f(ξ)` is an index of a computable infinitary sentence `φ_ξ` for
@@ -1199,15 +1207,17 @@ with a valuation" is `Σ¹₁` in `α` (Montalbán, Observation III.4). By hypot
 well-founded part, so by §4.2 it holds at some `α*` outside it. A valuation is the truth relation
 on well-founded formula trees, so a model for `α*` satisfies every `φ_ξ` in the well-founded part.
 
-*Needs:* Tau Ceti `TauCeti.RelationalConfiguration`; §§5.4–5.6, 7.4, 9.1–9.2.
+*Needs:* Tau Ceti `TauCeti.RelationalConfiguration`, `FirstOrder.Language.Theoryω.IsSatisfiable`,
+`FirstOrder.Language.Theoryω.Model.exists_countable_model`; §§5.4–5.6, 7.4, 9.1–9.2.
 
 **Checks.**
 
 - Finite subsets do not suffice. With unary predicates `Pₙ` and `Q`, the computable theory
   `{∀ x, ⋁ₙ Pₙ x, ∃ x, Q x} ∪ {∀ x, Q x → ¬ Pₙ x | n ∈ ℕ}` has no model, since a witness of `Q`
-  satisfies no `Pₙ`; but every finite subset has the one-point model in `Q` and in a `Pₙ` not
-  mentioned. The theorem is consistent with this, because the whole theory is a `Δ¹₁` subset of
-  itself.
+  satisfies no `Pₙ`. Every finite subset has a model: every `Pₙ` occurs in the infinitary
+  disjunction, so choose an index `n` whose exclusion axiom `∀ x, Q x → ¬ Pₙ x` is absent from the
+  subset, and take the one-point structure in `Q` and `Pₙ`. The theorem is consistent with this,
+  because the whole theory is a `Δ¹₁` subset of itself.
 
 ### 9.4 The effective Nadel bound
 
@@ -1311,7 +1321,9 @@ atomic formulas):
   tuple, which `ω` one-element steps cover;
 - `a ≤_{γ+1} b` implies `b ≤_γ a` (extend by the empty tuple), and hence, by induction,
   `a ≤_{f(β)} b` implies `BFEquiv β n a b` with `f(0) = 1`, `f(β + 1) = f(β) + 2` and `f` continuous
-  at limits; so `f(λ) = λ` at every limit `λ`;
+  at limits. The recurrence gives `f(β) = 1 + 2·β` (ordinal arithmetic): both sides are `1` at
+  `0`, add `2` at successors, since `2·(β + 1) = 2·β + 2`, and are continuous at limits. So
+  `f(λ) = 1 + 2·λ = λ` at every nonzero limit `λ`, because `2·λ = λ` and `1 + λ = λ`;
 - consequently `BFEquiv λ` and two-sided `≤_λ` coincide at every limit `λ` with `ω·β < λ` for all
   `β < λ`, in particular at `λ = ω₁ᶜᵏ`, and for a computable structure `r_K(M) = ω₁ᶜᵏ` iff
   `r(M) = ω₁ᶜᵏ`.
@@ -1373,7 +1385,8 @@ Outside this roadmap:
 - `MeasureTheory.AnalyticSet`, `MeasureTheory.analyticSet_iff_exists_polishSpace_range`,
   `MeasureTheory.AnalyticSet.preimage`, `MeasurableSet`, `borel`, `Perfect`, `PolishSpace`,
   `Dense`, `IsGδ.polishSpace`, `IsOpen.polishSpace`, `Topology.IsEmbedding`, `IsMeagre`,
-  `BaireMeasurableSet`, `BaireMeasurableSet.residualEq_isOpen`;
+  `BaireMeasurableSet`, `BaireMeasurableSet.residualEq_isOpen`,
+  `PolishSpace.exists_nat_nat_continuous_surjective`, `Function.Surjective.countable`;
 - `FirstOrder.Language.Equiv`.
 
 ### From Tau Ceti
@@ -1398,9 +1411,11 @@ Outside this roadmap:
   `Descriptive.Tree.IsWellFounded.rank_le_of_relHom`, `Descriptive.Tree.body`, `Descriptive.KBLT`,
   `Descriptive.wellFounded_kbLT_iff`, `MeasureTheory.exists_tree_of_analyticSet_cantor`,
   `MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one`;
-- antichains: `Setoid.HasCantorAntichainOn`, `Setoid.hasCantorAntichainOn_univ_of_isMeagre`,
-  `Setoid.silver_dichotomy`;
-- model theory: `FirstOrder.Language.BoundedFormulaInf`, `TauCeti.RelationalConfiguration`,
+- antichains: `Setoid.HasCantorAntichainOn`, `Setoid.hasCantorAntichainOn_iff`,
+  `Setoid.hasCantorAntichainOn_univ_of_isMeagre`, `Setoid.silver_dichotomy`;
+- model theory: `FirstOrder.Language.BoundedFormulaInf`,
+  `FirstOrder.Language.Theoryω.IsSatisfiable`,
+  `FirstOrder.Language.Theoryω.Model.exists_countable_model`, `TauCeti.RelationalConfiguration`,
   `TauCeti.BFEquiv`, `TauCeti.orbitStable`, `TauCeti.orbitRank`, `TauCeti.orbitRank_le`,
   `TauCeti.internalScottRank`, `TauCeti.mem_orbitStable_iff_of_countable`,
   `TauCeti.internalScottRank_le_iff`, `TauCeti.bfEquiv_orbitRank_iff_exists_equiv_comp_eq`,
