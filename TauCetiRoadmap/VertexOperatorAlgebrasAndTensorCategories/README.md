@@ -323,8 +323,8 @@ Section 7 displays the m=2 finite-generation argument; its
 FHL 4.7.4 decomposition and Dong–Mason/Li spanning inputs, the finite
 fixed-weight count and the general finite-factor induction remain explicit
 suppliers. These source steps do not prove all-state Jacobi, simplicity,
-or the actual four-sector frame comparison. The external FHL/FLM decomposition, spanning and construction
-inputs remain independent proof obligations.
+or the actual four-sector frame comparison. The external FHL, Dong–Mason/Li and FLM inputs remain independent
+proof obligations.
 
 The full twisted module has ground weight 3/2, and the chosen lift of θ
 multiplies a vector with k oscillators by (−1)^(k+1). Hence T⁺ is integrally
