@@ -47,7 +47,7 @@ Apply the Enriques classification input; compare the finite subgroup with the nu
 
 - μ₂ and α₂ in characteristic two each have length two and one geometric point.
 
-*Needs:* WeilConjectures §7.12 (Enriques condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory, R07.1; EnriquesSurfaces E1a–E1f for the characteristic-not-two specialization.
+*Needs:* WeilConjectures §7.12 (Enriques condition); FiniteFlatGroupsAndIntegralPadicHodgeTheory, R07.1; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
 ### 0.3 Enriques numerical and cohomological invariants
 
@@ -57,7 +57,7 @@ In characteristic two, prove h¹(O_Y)=h²(O_Y)≤1. The numerical rank and étal
 
 Use Picard finiteness, coherent duality and the geometric Enriques classification; request the cycle-class rank comparison and ℓ-independent Betti package. These are geometric invariants, not data assumed in a surface record. ([SCH23](#references), §4, p. 12)
 
-*Needs:* WeilConjectures §7.12 (Enriques condition); [0.2](#02-numerically-trivial-picard-group-of-an-enriques-surface); SchemeAndStackFoundations, §§2.6 and 2.20; SchemeAndStackFoundations, §§2.2–2.4, 2.11, 2.15 and 2.22; WeilConjectures, §§7.12–7.14; EnriquesSurfaces E1a–E1f for the characteristic-not-two specialization.
+*Needs:* WeilConjectures §7.12 (Enriques condition); [0.2](#02-numerically-trivial-picard-group-of-an-enriques-surface); SchemeAndStackFoundations, §§2.6 and 2.20; SchemeAndStackFoundations, §§2.2–2.4, 2.11, 2.15 and 2.22; WeilConjectures, §§7.12–7.14; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
 ### 0.4 The Enriques numerical lattice
 
@@ -67,7 +67,7 @@ Extend the numerical-lattice comparison to characteristic two: the intersection 
 
 In characteristic two descend divisor intersection through Pic^τ and prove freeness, evenness, integral perfectness and Hodge-index signature on Num(Y); combine this with EnriquesSurfaces E1b–E1e in the other characteristics. The identification with U ⊕ E₈(−1) then follows from the classification contract under Exact supplier contracts. In particular perfectness is a geometric theorem, not a consequence of the rank alone. ([SCH23](#references), §4, p. 12)
 
-*Needs:* [0.3](#03-enriques-numerical-and-cohomological-invariants); SchemeAndStackFoundations, §§5.9–5.10; IntegralLattices, Layer 6, milestone 6A (indefinite classification); `TauCeti.IntegralLattice`; `TauCeti.IntegralLattice.hyperbolicPlane`; `TauCeti.IntegralLattice.typeE₈RootLattice`; EnriquesSurfaces E1a–E1f for the characteristic-not-two specialization.
+*Needs:* [0.3](#03-enriques-numerical-and-cohomological-invariants); SchemeAndStackFoundations, §§5.9–5.10; IntegralLattices, Layer 6, milestone 6A (indefinite classification); `TauCeti.IntegralLattice`; `TauCeti.IntegralLattice.hyperbolicPlane`; `TauCeti.IntegralLattice.typeE₈RootLattice`; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
 ### Examples
 
@@ -113,7 +113,7 @@ Its API consists of the following facts.
 
 - The zero divisor fails: twice zero is zero, while the fibre over the rational base point is nonzero, with coefficient 2 on a component of a smooth double fibre.
 
-*Needs:* WeilConjectures §7.12 (Enriques condition); SchemeAndStackFoundations, §§5.9–5.10; EnriquesSurfaces E1a–E1f for the characteristic-not-two specialization.
+*Needs:* WeilConjectures §7.12 (Enriques condition); SchemeAndStackFoundations, §§5.9–5.10; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
 ### 1.2 (−2)-curve and two-section on an Enriques surface
 
@@ -177,7 +177,7 @@ Extend nodal reflection reduction to characteristic two: if D is effective with 
 
 Combine the characteristic-two theorem with EnriquesSurfaces E1f in other characteristics. Reflect in a nodal class with negative intersection, extracting a nonnegative effective nodal multiple. Use termination of the reflection process and uniqueness of the nef representative in the nodal Weyl orbit, not only the abstract signature. MMV22 quotes the result without proof; a complete proof is part of this target. ([MMV22](#references), §2.1, Lemma 2.3, p. 4)
 
-*Needs:* [0.4](#04-the-enriques-numerical-lattice); [1.2](#12-2-curve-and-two-section-on-an-enriques-surface); SchemeAndStackFoundations, §§5.9–5.10; EnriquesSurfaces E1a–E1f for the characteristic-not-two specialization.
+*Needs:* [0.4](#04-the-enriques-numerical-lattice); [1.2](#12-2-curve-and-two-section-on-an-enriques-surface); SchemeAndStackFoundations, §§5.9–5.10; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
 ### 1.6 Existence of genus-one fibrations
 
@@ -187,7 +187,7 @@ In characteristic two, prove that every Enriques surface over an algebraically c
 
 Together with EnriquesSurfaces E1f this gives existence in every characteristic. Use the numerical U⊕E₈(−1) lattice to find an effective nef primitive isotropic class by Riemann–Roch and reflections; apply the half-fibre linear-system theorem. The reflection/effectivity theorem is a separate geometric proof obligation, not a consequence of abstract lattice isometry alone. ([SCH23](#references), Proposition 4.1, p. 12; [MMV22](#references), §2.1, Lemmas 2.1–2.4, pp. 3–4)
 
-*Needs:* [0.4](#04-the-enriques-numerical-lattice); [1.3](#13-curves-of-canonical-type-on-an-enriques-surface-induce-genus-one-fibrations); [1.4](#14-nef-primitive-isotropic-half-fibres); [1.5](#15-nef-reduction-by-nodal-reflections); SchemeAndStackFoundations, §§5.9–5.10; EnriquesSurfaces E1a–E1f for the characteristic-not-two specialization.
+*Needs:* [0.4](#04-the-enriques-numerical-lattice); [1.3](#13-curves-of-canonical-type-on-an-enriques-surface-induce-genus-one-fibrations); [1.4](#14-nef-primitive-isotropic-half-fibres); [1.5](#15-nef-reduction-by-nodal-reflections); SchemeAndStackFoundations, §§5.9–5.10; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
 ### 1.7 Double fibres
 
@@ -227,7 +227,7 @@ When the classical criteria hold, every genus-one fibration has precisely two ta
 
 Apply the genus-one canonical bundle formula to the two tame multiplicities and compare Pic^τ points with ω_Y. The characteristic-two ordinary case is distinguished by its local Picard torsion. ([SCH23](#references), Proposition 4.2, p. 12)
 
-*Needs:* [1.9](#19-classical-enriques-criteria); [1.1](#11-half-fibre); EnriquesSurfaces E1a–E1f for the characteristic-not-two specialization.
+*Needs:* [1.9](#19-classical-enriques-criteria); [1.1](#11-half-fibre); EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
 ### 1.11 Characteristic-two tame half-fibre types
 
@@ -1006,7 +1006,7 @@ For an ordinary geometric Enriques surface in characteristic two, prove that its
 
 Combine this ordinary characteristic-two result with EnriquesSurfaces E1a outside characteristic two. The canonical inclusion is nonzero, so the étale double torsor is connected. Étaleness gives smoothness, pullback trivializes ω and Euler characteristic doubles to two; coherent duality gives H¹(O)=0. Use the shared K3 definition from K3SurfacesAndSymplecticBoundedness, including its proper/projective bridge. Do not rename the singular K3-like local covers as K3 surfaces. ([SCH23](#references), §4, p. 13, and Proposition 5.5, pp. 15–16, using the canonical-cover theorem.)
 
-*Needs:* [2.4](#24-family-of-canonical-coverings); [0.2](#02-numerically-trivial-picard-group-of-an-enriques-surface); [1.10](#110-tame-double-fibres-and-canonical-bundle); [1.12](#112-ordinary-enriques-surfaces); SchemeAndStackFoundations, §§2.6 and 2.20; K3SurfacesAndSymplecticBoundedness §§1.1–1.3; EnriquesSurfaces E1a–E1f for the characteristic-not-two specialization.
+*Needs:* [2.4](#24-family-of-canonical-coverings); [0.2](#02-numerically-trivial-picard-group-of-an-enriques-surface); [1.10](#110-tame-double-fibres-and-canonical-bundle); [1.12](#112-ordinary-enriques-surfaces); SchemeAndStackFoundations, §§2.6 and 2.20; K3SurfacesAndSymplecticBoundedness §§1.1–1.3; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
 ### 3.10a Étale fundamental groups of geometric Enriques surfaces
 
@@ -1778,7 +1778,7 @@ Prove this independently of §8.4. The Enriques deformation calculation of CDL20
 - For V=W(k)[π]/(π²−p), any W(k)-algebra map V→W₂(k) with π reducing to zero would have π² mapping to zero but p mapping to nonzero p, so the ramified lift cannot be restricted in that way.
 - The compatible tower (P¹ over V/(π^(n+1)),O(1)) algebraizes to (P¹_V,O(1)), with line degree one at levels zero and one. Taking O(1) at level zero and O(2) at level one fails compatibility since their restrictions have degrees one and two; properness of the levels alone cannot replace the compatible ample line.
 
-*Needs:* §§0.2–0.4 and 8.1 for Enriques coherent and tangent invariants; the polarized Enriques characteristic-zero deformation construction of CDL2021 Theorems 5.11.4–5.11.5, proved in this target; SchemeAndStackFoundations §§4.1–4.6 for deformation; AdicSpacesPartIII F0.6, F0.7, F0.8, R2.9 smooth-formal-scheme and R2.1 adic-local-flatness-criterion for the tower comparison, projective algebraization and smoothness; K3SurfacesAndSymplecticBoundedness §§1.1–1.3 for the canonical-cover K3 comparison used in that construction; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1; EnriquesSurfaces E1a–E1f for the characteristic-not-two specialization.
+*Needs:* §§0.2–0.4 and 8.1 for Enriques coherent and tangent invariants; the polarized Enriques characteristic-zero deformation construction of CDL2021 Theorems 5.11.4–5.11.5, proved in this target; SchemeAndStackFoundations §§4.1–4.6 for deformation; AdicSpacesPartIII F0.6, F0.7, F0.8, R2.9 smooth-formal-scheme and R2.1 adic-local-flatness-criterion for the tower comparison, projective algebraization and smoothness; K3SurfacesAndSymplecticBoundedness §§1.1–1.3 for the canonical-cover K3 comparison used in that construction; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
 ### 8.4 Miniversal Enriques deformation ring
 
