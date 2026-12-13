@@ -244,7 +244,7 @@ For the trivial C_p-action on KU_p^∧, identify π₀((KU_p^∧)^tC_p) with ℚ
 
 - At p=2, ((1+z)²−1)/z=2+z, so z=−2 and inverting z gives ℚ₂. At p=3 the equation is z²+3z+3=0, an Eisenstein polynomial, and the result is ℚ₃(ζ₃). Both are nonzero; their positive finite-height localizations are 0.
 
-*Needs:* GeneralAlgebraicKTheoryPartII §4.24 (localized Tate vanishing); GeneralAlgebraicKTheoryPartII §4.20 (height-one class equality); GeneralizedCohomology G5.4 (oriented KU); BordismFormalGroups Layer 3 (Adams splitting of ku_(p) with its Bott action) and §F6.5 (E(n)-locality of Landweber-exact theories and the K(n)-localization formula), or RefinedTraceMethods §6.8 (K(1)-localization as p-completed KU-localization); StableHomotopyKTheoryPartII §2.7 (Segal comparison) and §7.2 (uncompleted KU Tate coefficients); the Euler-inversion calculation in this subsection.
+*Needs:* GeneralAlgebraicKTheoryPartII §4.24 (localized Tate vanishing); GeneralAlgebraicKTheoryPartII §4.20 (height-one class equality); GeneralizedCohomology G5.4 (oriented KU); BordismFormalGroups Layer 3 (Adams splitting of ku_(p) with its Bott action) and BordismFormalGroups §F6.5 (E(n)-locality of Landweber-exact theories and the K(n)-localization formula), or RefinedTraceMethods §6.8 (K(1)-localization as p-completed KU-localization); StableHomotopyKTheoryPartII §2.7 (Segal comparison) and §7.2 (uncompleted KU Tate coefficients); the Euler-inversion calculation in this subsection.
 
 ### 4.2 Higher semiadditivity of chromatic local categories
 

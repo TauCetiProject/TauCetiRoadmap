@@ -4435,7 +4435,7 @@ Spread the pointed pair to a finitely generated characteristic-zero subfield and
 
 Sources: [Jean-Pierre Serre](#reference-serre-generalized-jacobians), Chapter V §3, no. 19, Proposition 11 and its corollary, pp. 99–101, for the Abel map on homology; ComplexComparisonPartII §§C6.2–C6.3 for Riemann existence and finite-coefficient comparison. The Tate-module statements follow by inverse limits and duality.
 
-*Needs:* [Generalized Jacobian of a reduced boundary](#generalized-jacobian-of-a-reduced-boundary); ComplexComparisonPartII §§C6.2–C6.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 (finite covers, field-extension invariance and adic limits); SchemeAndStackFoundations Layer 3 (spreading out); AbelianSchemesAndArithmeticModuli §A4.4 for the proper specialization.
+*Needs:* [Generalized Jacobian of a reduced boundary](#generalized-jacobian-of-a-reduced-boundary); ComplexComparisonPartII §§C6.2–C6.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 (finite covers, field-extension invariance and adic limits); SchemeAndStackFoundations §0.9 (spreading out); AbelianSchemesAndArithmeticModuli §A4.4 for the proper specialization.
 
 #### Filtered de Rham comparison for the generalized Jacobian
 

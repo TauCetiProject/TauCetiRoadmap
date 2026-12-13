@@ -95,6 +95,7 @@ body:
         - AssociationSchemes
         - AsymptoticExpansions
         - AsymptoticSpectra
+        - AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials
         - AutomorphicBundles
         - AutomorphicBundlesPartII
         - AutomorphicCongruences
@@ -149,6 +150,7 @@ body:
         - CanonicalModelsAndGonality
         - CantorSetAndCompactMetricSpaces
         - CapacityAndFinePotentialTheory
+        - CartesianDoubleCategories
         - CategoricalOperatorAlgebras
         - CerfTheory
         - CertifiedFourierApproximation
@@ -206,6 +208,7 @@ body:
         - ComputationalNumberTheory
         - ConcreteFusionCategories
         - ConditioningAndPerturbation
+        - ConeComplexesAndSubdivisions
         - ConesOfRankKAndMonotoneFlows
         - ConformalMappingPartII
         - CongruenceSpectralGap
@@ -243,6 +246,7 @@ body:
         - DefectOfValuedFields
         - DeformationAndDerivedPatchingAlgebra
         - DeformationAndDerivedPatchingAlgebraPartII
+        - DegreeOfRationalApproximation
         - DeligneWeightsAndPurity
         - DeligneWeightsAndPurityPartII
         - DelsarteTheoryOfCodesAndDesigns
@@ -427,6 +431,7 @@ body:
         - GibbsSpecificationsGeneralSpinAndPseudolikelihood
         - GlauberDynamicsOfTheIsingModel
         - GlaubermanZStar
+        - GlimmEffros
         - GlobalFields
         - GlobalGaloisDeformations
         - GlobalGaloisDeformationsPartII
@@ -475,6 +480,7 @@ body:
         - HeightsRationalPointsAndObstructions
         - HeightsRationalPointsAndObstructionsPartII
         - HermitianKTheoryOfPoincareCategories
+        - HiddenMarkovIdentifiabilityAndGrowthTransforms
         - HiddenMarkovModels
         - HigherHidaAndColemanTheory
         - HilbertModularForms
@@ -482,6 +488,7 @@ body:
         - HilbertModularVarietiesAndShimuraCurves
         - HilbertModularVarietiesAndShimuraCurvesPartII
         - HilbertModules
+        - HilbertTransformAndLittlewoodPaleyTheory
         - HittingAndCoverTimes
         - HochschildHomologyAndHKR
         - HodgeClassesForJacquetLanglands
@@ -516,6 +523,7 @@ body:
         - IntegerPolyhedraAndTotalUnimodularity
         - IntegrableDispersiveEquations
         - IntegralClosureOfIdealsAndReductions
+        - IntegralClosureOfIdealsAndReductionsPartII
         - IntegralGeometryOfConvexBodies
         - IntegralHeckeAndGaloisDeterminants
         - IntegralIwasawaTheory
@@ -588,6 +596,7 @@ body:
         - LocalLanglandsCorrespondenceForG2
         - LocalLimitTheorems
         - LocalPurity
+        - LocalUniformization
         - LocalVariationalFieldTheory
         - LocallyAnalyticDistributions
         - LocallyAnalyticDistributionsPartII
@@ -606,10 +615,12 @@ body:
         - LovaszThetaFunction
         - LowRankRandomizedAndTensorApproximation
         - LubinTateFormalModulesAndQuasiCanonicalLifts
+        - LumpabilityAndKemenyConstant
         - LyapunovStabilityOfODEs
         - MCMCAsymptoticVariance
         - MaassForms
         - MacaulayHilbertFunctions
+        - MacdonaldParkingFunctions
         - MacdonaldPolynomials
         - MalliavinSteinAndFourthMoment
         - MappingClassGroupsAndCanonicalRepresentations
@@ -821,6 +832,7 @@ body:
         - QuantumEnvelopingAlgebras
         - QuantumErrorCorrection
         - QuantumFoundations
+        - QuantumGroupModularData
         - QuantumGroups
         - QuantumGroupsAtRootsOfUnity
         - QuantumOptimization
@@ -980,9 +992,11 @@ body:
         - SpectrallyPositiveLevyProcesses
         - SphericalCodesAndKissingNumbers
         - SpinGeometry
+        - SplineApproximationAndTotalPositivity
         - SplinesAndMultiresolution
         - SporadicOrders
         - SpringerResolutionAndCharacteristicCycles
+        - StableHeightProcess
         - StableHomotopyKTheory
         - StableHomotopyKTheoryPartII
         - StableLocalLimitTheorems
@@ -1042,6 +1056,8 @@ body:
         - TopologicalMirrorSymmetryForHitchinSystems
         - TopologicalSheafCohomology
         - ToricIdealsAndMarkovBases
+        - ToroidalEmbeddings
+        - ToroidalSemistableReduction
         - TorsionCohomologyInfrastructure
         - TotalNonnegativityAndBidiagonalFactorization
         - TraceInequalitiesAndQuantumEntropy
@@ -1051,7 +1067,9 @@ body:
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
         - TypeAHeckeAlgebras
+        - TypeTwoComputability
         - UMDSpaces
+        - UniformInfinitePlanarTriangulation
         - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
         - VStackSheavesAndLisseCategories

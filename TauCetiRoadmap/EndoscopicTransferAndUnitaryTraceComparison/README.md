@@ -2872,7 +2872,7 @@ Apply finite-level algebraic étale cohomology and its six operations. Mantovan 
 - Absolute Frobenius acts invertibly on rational `ℓ`-adic cohomology. This assertion does not replace an integral torsion-concentration theorem.
 - For a nonproper leaf the target is `H_c`, not ordinary `H`; their traces need not agree.
 
-*Needs:* §7.8; §7.9; §2.16; `TauCetiRoadmap.EtaleCohomologyFoundations` §§F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 (finite étale pullback/trace and rational compact supports); Mathlib `MeasureTheory.Measure.IsHaarMeasure`; `TauCetiRoadmap.AbelianSchemesAndArithmeticModuli` §A4.1 (The integral Tate module).
+*Needs:* §7.8; §7.9; §2.16; `TauCetiRoadmap.EtaleCohomologyFoundations` §§0.8, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 (finite étale pullback/trace and rational compact supports); Mathlib `MeasureTheory.Measure.IsHaarMeasure`; `TauCetiRoadmap.AbelianSchemesAndArithmeticModuli` §A4.1 (The integral Tate module).
 
 ### 7.10a Cohomological correspondence inputs for Igusa traces
 

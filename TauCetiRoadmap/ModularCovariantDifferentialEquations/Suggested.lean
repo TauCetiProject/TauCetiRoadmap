@@ -11,7 +11,8 @@ Serre derivative, integral-weight slash, matrices, determinant and general
 linear group are existing native carriers. The weight changes at each iterate.
 
 The determinant uses the y-row last, so its leading cofactor is the Wronskian.
-These scalar-function targets need no new bundled vector-valued modular form.
+These scalar-function targets, including compatible-weight weak-frame
+existence, need no new bundled vector-valued modular form.
 The bundled all-cusp weak-form derivative map in README 1.3 still requires the
 QSeriesPartitionsAndMockModularForms 8.1 carrier and its 8.4a expansion adapters.
 -/
@@ -98,6 +99,22 @@ theorem cofactorCoeff_slash {s : ℕ} (k : ℤ) (Γ : Subgroup SL(2, ℤ))
       (γ : SL(2, ℤ)) =
       fun τ => Matrix.det (ρ γ : Matrix (Fin s) (Fin s) ℂ) *
         cofactorCoeff k F l τ := by
+  sorry
+
+/-- A weakly holomorphic full-group frame at a compatible integral weight.
+The determinant is not identically zero; interior determinant zeros are
+allowed. Exponential cusp growth uses semisimple unit-circle translation.
+The finite-principal-part comparison and the proof remain obligations. -/
+theorem exists_weak_frame {d : ℕ} (w : ℤ) (ρ : SL(2, ℤ) →* GL (Fin d) ℂ)
+    (hT : ∃ (P : GL (Fin d) ℂ) (c : Fin d → ℂ), (∀ i, ‖c i‖ = 1) ∧
+      (P * ρ ModularGroup.T * P⁻¹ : Matrix (Fin d) (Fin d) ℂ) = Matrix.diagonal c)
+    (hneg : (ρ (-1) : Matrix (Fin d) (Fin d) ℂ) = ((-1 : ℂ) ^ w) • 1) :
+    ∃ G : Fin d → Fin d → ℍ → ℂ,
+      (∀ i j, MDifferentiable 𝓘(ℂ) 𝓘(ℂ, ℂ) (G i j)) ∧
+      (∀ (γ : SL(2, ℤ)) i j, (G i j) ∣[w] γ =
+        fun τ => ∑ l, (ρ γ : Matrix (Fin d) (Fin d) ℂ) i l * G l j τ) ∧
+      (∀ i j, ∃ C : ℝ, (G i j) =O[atImInfty] fun τ => Real.exp (C * τ.im)) ∧
+      (fun τ => Matrix.det (fun i j => G i j τ)) ≠ 0 := by
   sorry
 
 end TauCetiRoadmap.ModularCovariantDifferentialEquations

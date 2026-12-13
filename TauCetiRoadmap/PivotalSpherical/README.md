@@ -361,6 +361,7 @@ compatibility with the chosen left/right-dual comparisons.
 
 *Needs:* 6.1 for double-dual traces and their nonvanishing on simples;
 6.5–6.6 for the normalized construction; Tau Ceti's duals and double duals
+(`TauCeti.leftDualRightDualIso`, `TauCeti.rightDualLeftDualIso`)
 for dual cancellation;
 Layer 3 for extension from simple objects. Fusion is essential: general
 unimodularity alone does not imply the trace characterization
@@ -600,7 +601,8 @@ contributes `ω(g⁻¹, g, g⁻¹)⁻¹ = ω(g, g⁻¹, g) = ω(g, g^{n-1}, g)`;
 
 ### Dependencies
 
-Layer 2; supplier contracts of Layer 7; Tau Ceti's pivotal structures.
+Layer 2; supplier contracts of Layer 7; Tau Ceti's pivotal structures (`TauCeti.PivotalCategory`,
+`TauCeti.PivotalCategory.instTorsor`, `TauCeti.pivotalCategoryOfRightRigid`).
 
 ## Layer 9: gradings and the universal grading group
 

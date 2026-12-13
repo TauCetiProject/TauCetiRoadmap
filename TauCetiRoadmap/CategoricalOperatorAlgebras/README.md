@@ -498,7 +498,11 @@ and, for the fusion-category comparisons only,
 `TauCeti.IsPseudoUnitary.of_leftDim_eq_frobeniusPerronDim`,
 `TauCeti.PivotalCategory.eq_of_leftDim_eq_frobeniusPerronDim` and
 `TauCeti.IsPseudoUnitary.existsUnique_pivotalCategory`; PivotalSpherical
-Layers 2, 3, 5, 6 and 9 and the Frobenius–Schur indicators of Layer 8, with Tau Ceti's duals, double duals, pivotal structures and Grothendieck based ring.
+Layers 2, 3, 5, 6 and 9 and the Frobenius–Schur indicators of Layer 8,
+with Tau Ceti's duals, double duals, pivotal structures and Grothendieck
+based ring (`TauCeti.rightDualFunctorMonoidal`,
+`TauCeti.doubleRightDualFunctor`, `TauCeti.PivotalCategory`,
+`TauCeti.SplitK0`).
 
 ### CA2b. Planar and module correspondences
 

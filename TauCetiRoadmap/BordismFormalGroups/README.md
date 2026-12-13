@@ -759,7 +759,8 @@ TangentialBordism consumes these operations, algebras and towers.
 *Needs:* AlgebraicTopology's ordinary cohomology with cup products, Stage
 5.5's cohomological Serre spectral sequence and Stage 8.8–8.10's
 Eilenberg–MacLane models, universal classes and representability;
-GeneralizedCohomology Layer 2's cofiber sequences, §G2.7's HF_p, §G3.2's
+GeneralizedCohomology Layer 2's cofiber sequences,
+GeneralizedCohomology §G2.7's HF_p, GeneralizedCohomology §G3.2's
 presentation of HF_p by its levels with the Milnor sequence of their
 restriction tower, G3.8's homotopy limits and their Milnor sequence (for
 the HF_p-nilpotent completion) and G3.9's derived p-completion. Hatcher,
@@ -3455,8 +3456,9 @@ local categories and fracture functors.
 *Needs:* GeneralizedCohomology Layer 2 (simplicial model of spectra and
 projective BG-diagrams), §G2.11 (enriched, quasicategorical and monoidal
 foundations), §G3.4 (telescopes and their Milnor sequences, for R⁰(BG),
-K(n)^*(BC_p) and the countable-cell models), §G3.8 (homotopy limits and
-their Milnor sequence), §G3.9 (derived p-completion),
+K(n)^*(BC_p) and the countable-cell models),
+GeneralizedCohomology §G3.8 (homotopy limits and their Milnor sequence),
+§G3.9 (derived p-completion),
 §G4.3–G4.5 (Thom isomorphisms, Euler classes and complex orientations, for
 the Gysin sequence of the circle bundle over CP∞), §G5.1 (finite duality) and §G5.4 (strict MU); F3.2 and F3.3 (K(n), its
 p-series v_n x^(p^n), and E(n)); F4.1 (the derived right-module category

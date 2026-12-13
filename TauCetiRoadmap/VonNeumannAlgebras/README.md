@@ -2344,7 +2344,7 @@ First prove that the predual representation β_g(ω)=ω∘α_(g⁻¹) is norm-co
 
 Let A_c={x∈M : g↦α_g(x) is norm continuous}. Prove it is an invariant unital C*-subalgebra. For f∈C_c(G), define x_f by the adjoint of the bounded predual integral, equivalently ω(x_f)=∫f(g)ω(α_g(x))dμ(g) for every ω∈M_*. Prove ‖x_f‖≤‖f‖₁‖x‖ and ‖α_h(x_f)−x_f‖≤‖L_h f−f‖₁‖x‖, where L_h f(r)=f(h⁻¹r). The chosen normalized kernels shrinking to the identity give x_(u_U)→x ultraweakly, so A_c is ultraweakly dense in M. This same bridge supplies the following compact-action predual-continuity and smoothing claims; for compact G its normalized Haar average is the predual-adjoint average already specified there.
 
-Construct K=L²(G,μ;H) and its unitary identification with L²(G,μ)⊗̂H without a separability assumption. On actual almost-everywhere classes define (π_α(x)f)(r)=α_(r⁻¹)(x)f(r) and (λ_s f)(r)=f(s⁻¹r). Prove representative independence, linearity and the bound ‖π_α(x)f‖₂≤‖x‖‖f‖₂. Consume Tau Ceti's native [`ContinuousOn.aestronglyMeasurable_of_measure_ne_top` and `AEFinStronglyMeasurable.aestronglyMeasurable_smul`](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/MeasureTheory/Function/StronglyMeasurable/InnerRegular.lean#L73-L111). Use their actual `InnerRegularCompactLTTop`, Borel/R1 source and pseudo-metrizable target hypotheses on finite-measure restrictions; do not impose global sigma-finiteness or duplicate these native measurability proofs. After orbit norm continuity has been established, reuse [`ContRepresentation.integratedOperatorL1` and its vector formula](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Continuous/Integrated/Basic.lean#L140-L197) wherever their scalar-weight representation hypotheses apply, transporting multiplicative/additive notation. Its definition allows a noncommutative `AddGroup`; do not import its separate convolution theorem's `AddCommGroup`, `SFinite` and `SecondCountableTopologyEither` restrictions into that definition. Own the combined L²-vector/predual-coefficient measurability and normal-extension adapter using these primitives: every Bochner L² vector is supported, modulo a Haar-null set, on a countable union of compact sets. Obtain this from its finite-measure level sets {‖f‖≥1/n} and Radon inner approximation, with compact exhaustions up to null sets; this is a localization for that vector, not a claim that G is sigma-compact or its Haar measure sigma-finite. On these compact carriers the continuous H-valued orbit images of the countably many values approximating f are separable. Combine their strong measurability with simple-vector approximation to prove strong measurability of r↦α_(r⁻¹)(x)f(r). Use finite-carrier localization for each pair of vectors when required; no equality between a product sigma-algebra and an uncountable product's full Borel sigma-algebra is assumed.
+Construct K=L²(G,μ;H) and its unitary identification with L²(G,μ)⊗̂H without a separability assumption. On actual almost-everywhere classes define (π_α(x)f)(r)=α_(r⁻¹)(x)f(r) and (λ_s f)(r)=f(s⁻¹r). Prove representative independence, linearity and the bound ‖π_α(x)f‖₂≤‖x‖‖f‖₂. Consume Tau Ceti's native [`ContinuousOn.aestronglyMeasurable_of_sigmaFinite` and `AEFinStronglyMeasurable.aestronglyMeasurable_smul`](https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/MeasureTheory/Function/StronglyMeasurable/InnerRegular.lean#L82-L129). Use their actual `InnerRegularCompactLTTop`, Borel/R1 source and pseudo-metrizable target hypotheses on σ-finite restrictions (finite-measure ones included); do not impose global sigma-finiteness or duplicate these native measurability proofs. After orbit norm continuity has been established, reuse [`ContRepresentation.integratedOperatorL1` and its vector formula](https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/RepresentationTheory/Continuous/Integrated/Basic.lean#L140-L197) wherever their scalar-weight representation hypotheses apply, transporting multiplicative/additive notation. Its definition allows a noncommutative `AddGroup`; do not import its separate convolution theorem's `AddCommGroup`, `SFinite` and `SecondCountableTopologyEither` restrictions into that definition. Own the combined L²-vector/predual-coefficient measurability and normal-extension adapter using these primitives: every Bochner L² vector is supported, modulo a Haar-null set, on a countable union of compact sets. Obtain this from its finite-measure level sets {‖f‖≥1/n} and Radon inner approximation, with compact exhaustions up to null sets; this is a localization for that vector, not a claim that G is sigma-compact or its Haar measure sigma-finite. On these compact carriers the continuous H-valued orbit images of the countably many values approximating f are separable. Combine their strong measurability with simple-vector approximation to prove strong measurability of r↦α_(r⁻¹)(x)f(r). Use finite-carrier localization for each pair of vectors when required; no equality between a product sigma-algebra and an uncountable product's full Borel sigma-algebra is assumed.
 
 Prove π_α is a unital star homomorphism and is faithful. For x≠0 choose ξ with xξ≠0; continuity gives a neighbourhood of the identity on which ‖α_(r⁻¹)(x)ξ‖ is bounded below. Choose a compact subset of this neighbourhood with positive finite Haar measure, and test on 1_C ξ. Prove normality by an actual predual map: with the conjugate-first inner product set ω_(ξ,η)(y)=⟨ξ,yη⟩, form ρ_(f,h)(r)=β_r(ω_(f(r),h(r))). Establish strong measurability in M_* using the norm-continuous predual action, the continuous bilinear/sesquilinear vector-functional map and the compact-carrier localization; prove ‖ρ_(f,h)(r)‖≤‖f(r)‖‖h(r)‖ and hence L¹ integrability by Cauchy–Schwarz. Its Bochner integral is the normal functional x↦⟨f,π_α(x)h⟩. V4's concrete predual and normality criteria then give ultraweak continuity of π_α and a von Neumann image. Do not interchange an arbitrary increasing net with a scalar Haar integral as a replacement for this predual construction.
 
@@ -3396,7 +3396,7 @@ VIII.2.6, Rieffel–van Daele, §5, and Hiai, Remark 13.18, are the sources.
 Construct tensor-product n.s.f. weights on spatial von Neumann tensors
 from the algebraic tensor product of their full left Hilbert algebras,
 its left-Hilbert-algebra completion and full closure, then the
-canonical weight just constructed. Do not assume the algebraic tensor
+canonical weight of §11.1 on its left von Neumann algebra. Do not assume the algebraic tensor
 product already full. Prove the finite-weight positive-simple-tensor
 formula and its extension by monotone approximation.
 Prove faithful semifiniteness, associativity, restriction and scalar-rescaling
@@ -3404,12 +3404,14 @@ laws, the GNS tensor-product identification, and
 `σ_t^(φ⊗ψ)=σ_t^φ⊗σ_t^ψ`, with the corresponding modular-operator
 and conjugation formulas. Include finite matrix traces and the semifinite
 trace on B(H); use 0·∞=0 in the extended-positive evaluation formula.
-*Needs:* §11.1 (its full left Hilbert algebras), Layer 2's spatial tensor product, Layer 6's traces.
+*Needs:* §11.1 (its full left Hilbert algebras), Layer 2's spatial tensor product, Layer 6's traces;
+Kustermans–Vaes, Introduction, p. 2 (the tensor product of n.s.f. weights is n.s.f., with GNS
+construction on `H_φ⊗H_ψ`), and Hiai, §12.1, p. 121 (`σ_t^(ψ⊗Tr)=σ_t^ψ⊗id` on `M⊗M₂`), are the sources.
 
 ### 11.3 The standard form
 
-Construct the standard form for every von Neumann algebra from this GNS
-representation: a Hilbert space H, conjugation J and natural cone
+Construct the standard form for every von Neumann algebra from the weight GNS
+representation of §11.1: a Hilbert space H, conjugation J and natural cone
 `P=closure {Δ_φ^(1/4)Λ_φ(x) : x∈m_φ⁺}`. Prove these vectors lie
 in the required fractional-power domain and identify this cone with
 the closure of ξJξ for ξ in the Tomita algebra. Prove P is complex self-dual in V10’s pairing convention,
@@ -3439,8 +3441,8 @@ IX.1.13–IX.1.18, and Hiai, §3 (Theorems 3.12–3.13), are the sources.
 
 Define the extended positive cone of N using additive homogeneous lower-semicontinuous
 functions on N_*⁺, and operator-valued weights M⁺→N̂⁺ by additivity, positive homogeneity,
-normality and `T(n*xn)=n*T(x)n`. Develop faithful/semifinite domains, composition with
-scalar weights and the canonical dual operator-valued weight for a crossed product.
+normality and `T(n*xn)=n*T(x)n`. Develop faithful/semifinite domains and composition with
+scalar weights.
 Compare general-weight modular theory with V10 and V6's tracial weights.
 Build relative modular operators and Connes's spatial derivative.
 For a normal semifinite weight φ on M and an n.s.f. weight Ψ on M′,
@@ -3697,7 +3699,8 @@ and amplification returning from the corner. Prove the general
 finite-coordinate extraction and regrouping step of Araki–Woods Lemma7.5;
 binary absorption alone does not suffice for arbitrary matrix products.
 Deduce absorption of R_λ when λ and its powers are in r_∞(M,Ω).
-*Needs:* §11.6's cocycles and `Out(M)`, §V10.ModularTheory, Layer 2's incomplete tensor product and
+*Needs:* §11.6's cocycles and `Out(M)`, §11.7 (Kadison–Sakai and the semifiniteness criterion, for
+`0∉S(M)` implying semifinite), §V10.ModularTheory, Layer 2's incomplete tensor product and
 Layer 8's product automorphisms, §V4.Normality; Connes 1973, §3 (the invariants S and T) and §3.6.1,
 Araki–Woods, Definition 3.2, Lemmas 5.4 and 7.5 and Theorem 7.6, are the sources.
 
@@ -3862,7 +3865,8 @@ duality.
 §V8.RegularL2; BanachAlgebras A7.CharactersAndUniqueness; Tau Ceti
 `ContRepresentation.exists_pontryaginMeasureTransform_eq_inner` and
 `MeasureTheory.FiniteMeasure.ext_of_forall_pontryaginMeasureTransform_eq_of_innerRegular`;
-Mathlib `PontryaginDual` and Haar measure; AmenableGroups Layer 7.
+Mathlib `PontryaginDual` and Haar measure; AmenableGroups Layer 7; Rudin, *Fourier Analysis on
+Groups*, §§1.5–1.7, is the source for inversion, Plancherel and duality.
 
 **Checks.**
 
@@ -3901,7 +3905,9 @@ trace and dual action, and the flow of weights
 on its center. Fix dual characters `χ_s(t)=exp(i s t)` and dual action `θ_s(u_t)=exp(i s t)u_t`,
 so the core trace scales by `Tr∘θ_s=exp(s)Tr`. Fix its normalization by
 `h_φ^(it)=u_t` and `φ̂(x)=Tr(h_φ x)` on the weight domain.
-Normalize the dual operator-valued weight by
+Construct the canonical dual operator-valued weight from a crossed product of §11.13 onto its
+copy of M (for an abelian group, the integral of the dual action over the dual group: Hiai,
+Theorem 10.13). Normalize the dual operator-valued weight by
 `T(x)=∫_ℝ θ_s(x) ds`, with ordinary Lebesgue ds on the dual
 parameter and dual pairing exp(ist); use dt/(2π) on the original
 parameter for the compatible Fourier inversion convention. Prove
@@ -3925,8 +3931,8 @@ whose core is zero. Define flows on standard measure algebras, conjugacy
 modulo null sets, ergodicity, transitivity and nonsingularity.
 *Needs:* §11.13's crossed products and dual actions, §11.6 (Connes cocycles), §11.7's
 density/cocycle theorem, §11.4's operator-valued weights, §11.9 (the Connes spectrum), Layer 6's
-semifinite traces, §V4.0.Decomposition's measurable selection; Connes–Takesaki 1977 and Takesaki
-II, Chapter XII, §1, are the sources.
+semifinite traces, §V4.0.Decomposition's measurable selection; Connes–Takesaki 1977, Takesaki
+II, Chapter XII, §1, and Haagerup 1979, Theorems 1.2–1.3, are the sources.
 
 **Checks.**
 
@@ -3966,7 +3972,9 @@ prove the converse for nonsingular transformations by measurable
 marker partitions and finite orbit intervals. Include finite orbit
 components and aperiodic components separately. FactorRigidity, Layer 7 (§7.1),
 consumes this relation API and owns its p.m.p. cost theory.
-*Needs:* §11.14's flows, §V4.0.Decomposition's measurable selection.
+*Needs:* §11.14's flows, §V4.0.Decomposition's measurable selection; Connes–Feldman–Weiss,
+Definition 1 and the facts recalled after it, is the source for hyperfinite relations and their
+single-transformation presentation.
 
 **Checks.**
 
@@ -3982,8 +3990,9 @@ consumes this relation API and owns its p.m.p. cost theory.
   `d(T,T_n)=2^(−n)→0`, as `[R]=closure(⋃ₙ[R_n])` requires.
 - The orbit relation of the Bernoulli shift of F₂ on `{0,1}^(F₂)` is not hyperfinite: its regular
   algebra `L∞(X)⋊F₂` contains `L(F₂)` with a trace-preserving conditional expectation, while V13
-  shows that a hyperfinite relation has an injective regular algebra, that injectivity passes to
-  expected subalgebras, and that `L(F₂)` is not injective.
+  (a later layer that builds on this section, used here by this Check alone) shows that a
+  hyperfinite relation has an injective regular algebra, that injectivity passes to expected
+  subalgebras, and that `L(F₂)` is not injective.
 
 ### 11.16 Flow realization and the discrete decomposition
 
@@ -3994,8 +4003,8 @@ a III₀ factor. Construct a measurable cross-section with positive
 return time, its suspension and modulus cocycle; supply the nonsingular
 odometer/skew-product construction realizing the prescribed flow and
 verify its associated-flow calculation. Prove the discrete decomposition of III_λ
-factors by first constructing a faithful n.s.f. periodic weight of
-infinite multiplicity with factorial centralizer and
+factors by first constructing a faithful n.s.f. periodic weight whose
+centralizer is a properly infinite factor, with
 `σ_(T₀)=id`, `T₀=−2π/logλ`. The circle flow gives an inner
 modular period T₀. Start with a faithful n.s.f. weight ψ of infinite
 total value, write `σ_(T₀)^ψ=Ad(b)` with b∈Z(M_ψ), choose bounded
@@ -4011,8 +4020,8 @@ as a II∞ crossed product by a trace-scaling ℤ action, and specify equivalenc
 `w_(n+m)=w_n(ηα_nη⁻¹)(w_m)`; prove this gives isomorphic crossed products.
 *Needs:* §11.14's continuous core and flow of weights, §11.15's measured equivalence relations,
 §11.13's crossed products, §11.6 (Connes cocycles), §11.7's weight perturbations, §11.9's ratio sets,
-Layer 6's semifinite traces, §V4.0.Decomposition's measurable selection; Connes–Takesaki 1977 and
-Haagerup 1979, Theorems 1.2–1.3, are the sources.
+Layer 6's semifinite traces, §V4.0.Decomposition's measurable selection; Connes–Takesaki 1977 is
+the source.
 
 ### 11.17 Dominant weights and integrability
 
@@ -4035,7 +4044,8 @@ Include the weight-comparison/support and integrability theory of
 Takesaki II XII.4.4,4.18–4.21: construct the center-valued support
 in the balanced-weight algebra, its order/comparison theorem, and
 identify integrability with continuity of its translated support.
-*Needs:* §11.14's continuous decomposition and §11.13 (Takesaki duality), Layer 5's properly
+*Needs:* §11.14's continuous decomposition and §11.13 (Takesaki duality), §11.2 (tensor-product
+weights, for `ψ⊗Tr` and tensor-weight absorption), Layer 5's properly
 infinite stabilization, §V4.0.Decomposition's measurable selection; Takesaki II, XII.4.4 and
 4.18–4.21, and Connes–Takesaki 1977.
 
@@ -4684,7 +4694,7 @@ group algebras and nonsingular crossed products of injective bases. Establish th
 maps and use it to construct finite-dimensional approximants for ergodic ℤ crossed products.
 Include polynomial-growth groups as amenable examples.
 *Needs:* V13a, V13b.SpatialNorm, Layer 11's standard form (`M′≃Mᵒᵖ`), Layer 4's predual and the weak
-topology `σ(M_*,M)`, Layer 6's L² (Powers–Størmer), Layer 8's crossed products, AmenableGroups Layers 5–7,
+topology `σ(M_*,M)`, Layer 8's crossed products, Layer 6's L² (Powers–Størmer), AmenableGroups Layers 5–7,
 Mathlib's trace norm on `M_n(ℂ)_*`; the sources named at the criterion.
 
 **Checks.**
@@ -5306,7 +5316,7 @@ complete real inner product space, not assumed symmetric
 (`Mathlib/Analysis/InnerProductSpace/LaxMilgram.lean`).
 
 **From Tau Ceti.** The Stone theorem in `TauCeti.Analysis.Semigroups.Group.Stone.Unbounded`;
-the measurability lemmas `ContinuousOn.aestronglyMeasurable_of_measure_ne_top` and
+the measurability lemmas `ContinuousOn.aestronglyMeasurable_of_sigmaFinite` and
 `AEFinStronglyMeasurable.aestronglyMeasurable_smul`
 (`TauCeti/MeasureTheory/Function/StronglyMeasurable/InnerRegular.lean`);
 `ContRepresentation.integratedOperatorL1`
@@ -5616,7 +5626,12 @@ application of V8), GlobalNumberFields Layer 4 (finite adeles), and OptimalTrans
   3.12–3.13 (standard form), §5, Theorem 6.5, pp. 55–56 (Tomiyama), Theorem 6.6 (Takesaki's expectation theorem), Theorem 7.6
   (Connes cocycles), §8, Proposition 9.3, p. 83, and Theorem 9.4, p. 84 (the weights φ_h and their
   cocycles), Theorem 9.7, p. 87 (Pedersen–Takesaki, faithful weights), Theorem 10.7 (Takesaki
-  duality), §12 and §13 (relative modular operators and spatial derivatives).
+  duality), Theorem 10.13 (the dual operator-valued weight), §12 and §13 (relative modular
+  operators and spatial derivatives), with p. 121 for the modular group of `ψ⊗Tr` on `M⊗M₂` (11.2).
+- Johan Kustermans and Stefaan Vaes, [*Locally compact quantum groups in the von Neumann
+  algebraic setting*](https://arxiv.org/abs/math/0005219), Math. Scand. 92 (2003), 68–92: the
+  conventions on weights in the Introduction, p. 2 of arXiv v1, for the tensor product of n.s.f.
+  weights and its GNS construction (11.2).
 - William Arveson, *Subalgebras of C*-algebras*, Acta Math. 123 (1969), 141–224, Theorem 1.2.3,
   for the completely positive extension theorem of 13.1.
 - Jun Tomiyama, *On the projection of norm one in W*-algebras*, Proc. Japan Acad. 33 (1957),
@@ -5677,8 +5692,9 @@ application of V8), GlobalNumberFields Layer 4 (finite adeles), and OptimalTrans
   and Lemma 4.4 give the form and expected-subfactor application used here.
 - Connes–Feldman–Weiss, [*Amenable equivalence relations are generated
   by a single transformation*](https://archives.ihes.fr/document/M_80_31.pdf),
-  Definitions 5–6, Proposition 7, Lemmas 8–9 and Theorem 10, for
-  invariant means, the regular-algebra projection and finite-subrelation
+  Definition 1 and the facts recalled after it, for hyperfinite relations and their
+  single-transformation presentation (V11); Definitions 5–6, Proposition 7, Lemmas 8–9 and
+  Theorem 10, for invariant means, the regular-algebra projection and finite-subrelation
   cover. V11 separately develops the hyperfinite/single-transformation
   comparison used in the headline.
 - Connes, [*Periodic automorphisms of the hyperfinite factor of type II₁*](https://alainconnes.org/wp-content/uploads/szego.pdf),
