@@ -179,7 +179,7 @@ composition of finite-set maps.
 
 Provide the following API.
 
-- AG2.6's `HeckeModification` pulled back to `Perf_k`: for `S ∈ Perf_k` the groupoid of `((D_i)_{i∈I}, E_1, E_2, α)` with `α: E_1|_{X_S∖⋃D_i} ≅ E_2|_{X_S∖⋃D_i}` meromorphic along `Σ D_i`; morphisms are the pairs `(f_1,f_2)` intertwining `α`; it is functorial in `S` by pullback.
+- §AG2.6.12's `HeckeModification` pulled back to `Perf_k`: for `S ∈ Perf_k` the groupoid of `((D_i)_{i∈I}, E_1, E_2, α)` with `α: E_1|_{X_S∖⋃D_i} ≅ E_2|_{X_S∖⋃D_i}` meromorphic along `Σ D_i`; morphisms are the pairs `(f_1,f_2)` intertwining `α`; it is functorial in `S` by pullback.
 - the supplier's source map `p_1: Hck^I_G → Bun_G`, `((D_i),E_1,E_2,α) ↦ E_1`.
 - the supplier's target map `p_2: Hck^I_G → Bun_G × (Div¹)^I`, `((D_i),E_1,E_2,α) ↦ (E_2,(D_i))`.
 - The leg map `Hck^I_G → (Div¹)^I` is the second component of `p_2`; `e`, `sw` and `loc` are maps over `(Div¹)^I` and `ι_a` is a map over `(Div¹)^J`.
@@ -233,7 +233,7 @@ of maps from quasicompact bases. Zero bounds give the unit; inversion uses
 Provide the following API.
 
 - `inv(E_1,E_2,α) ∈ X_*(T)⁺` for a geometric point of `Hck^{∗}_G` together with an embedding over `E` of `E′` into the untilt of the leg: the `μ` with `α̂(e_1) ∈ e_2·G(B⁺_dR)μ(ξ)G(B⁺_dR)`; it is independent of `e_1`, `e_2` and `ξ`, and another embedding replaces it by a conjugate under `Gal(E′|E)`, so that for a point of `Hck^{∗}_G` it is defined up to `Γ`.
-- AG2.6's bounded pieces, the substacks `Hck^I_{G,≤μ•}` (`G` split, or over `∏ Div¹_{F_i}` for the fields of definition `F_i`, with coincidence of legs taken in `Div¹_E` and each `μ_i` transported by the `F_i`-structure of its leg) and `Hck^I_{G,W}` (`W_i` finite, `Γ`-stable, closed under `≤`) of `Hck^I_G`.
+- §AG2.6.12's bounded pieces, the substacks `Hck^I_{G,≤μ•}` (`G` split, or over `∏ Div¹_{F_i}` for the fields of definition `F_i`, with coincidence of legs taken in `Div¹_E` and each `μ_i` transported by the `F_i`-structure of its leg) and `Hck^I_{G,W}` (`W_i` finite, `Γ`-stable, closed under `≤`) of `Hck^I_G`.
 - the supplier's statement that `Hck^I_{G,W} → Hck^I_G` is a closed immersion, equal to the preimage under `loc` of the closed substack of the local Hecke stack defined by the same condition; it is stable under the action of `L⁺G` on the fibres of `p_2`.
 - `W_i ⊂ W′_i` for all `i` implies `Hck^I_{G,W} ⊂ Hck^I_{G,W′}`; for `G` split, `μ′_i ≤ μ_i` for all `i` implies `Hck^I_{G,≤μ′•} ⊂ Hck^I_{G,≤μ•}`.
 - Every map `S → Hck^I_G` with `S` quasicompact factors through `Hck^I_{G,W}` for some `W`.
@@ -594,7 +594,7 @@ solid sheaves.
 
 Provide the following API.
 
-- For a finite set `I` and `V∈Rep_Λ((Ĝ⋊Q)^I)`: the functor `T_V: D_■(Bun_G,Λ)→D_■(Bun_G×(Div¹)^I,Λ)`, `T_V(A)=p_{2♮}(p_1^*A⊗■_ΛS′_V)`, whose restriction to `D_lis(Bun_G,Λ)` is AG2.6's `HeckeFunctor`.
+- For a finite set `I` and `V∈Rep_Λ((Ĝ⋊Q)^I)`: the functor `T_V: D_■(Bun_G,Λ)→D_■(Bun_G×(Div¹)^I,Λ)`, `T_V(A)=p_{2♮}(p_1^*A⊗■_ΛS′_V)`, whose restriction to `D_lis(Bun_G,Λ)` is §AG2.6.12's `HeckeFunctor`.
 - The endofunctor `T̃_V` of `D_■(Bun_G×(Div¹)^I,Λ)`, `T̃_V(B)=p_{2♮}(h_1^*B⊗■_ΛS′_V)` with `h_1=(p_1,legs)`; it satisfies `T_V(A)=T̃_V(pr^*A)`.
 - `T_V` and `T̃_V` are exact, `Λ`-linear and commute with all colimits; `T̃_V` is `D_■((Div¹)^I,Λ)`-linear: `T̃_V(B⊗■pr_2^*M)≅T̃_V(B)⊗■pr_2^*M` for `M∈D_■((Div¹)^I,Λ)`.
 - `V↦T_V` is a `Λ`-linear functor from `Rep_Λ((Ĝ⋊Q)^I)` to functors `D_■(Bun_G,Λ)→D_■(Bun_G×(Div¹)^I,Λ)`, with `T_{id}=id` and `T_{g∘f}=T_g∘T_f`; a short exact sequence of representations gives a cofibre sequence of functors, and `T_{V⊕W}=T_V⊕T_W`.
@@ -1220,7 +1220,7 @@ Provide the following API.
 - For `K′ ⊂ K` the map `Sht_{(G,b,μ•),K′} → Sht_{(G,b,μ•),K}`, `𝒫′ ↦ 𝒫′·K`, is finite étale of degree `[K:K′]`, a `K/K′`-torsor when `K′` is normal in `K`; it is the identity for `K′ = K`, is compatible with composition for `K″ ⊂ K′ ⊂ K`, and commutes with `π_K` and `f_K`.
 - `Sht_{(G,b,μ•),∞} = lim_K Sht_{(G,b,μ•),K} = 𝒫_η` is a pro-étale `G(E)`-torsor over `Gr^{tw,a}`; over the complement of the Frobenius-twisted partial diagonals, the loci `S_i♯ = φ^n(S_j♯)` with `i ≠ j` and `n ≠ 0`, its `S`-points are the tuples `((S_i♯), α)` with `α: E_1 ≅ E_b` an isomorphism away from the images `D_i` of the `S_i♯` in `X_S`, meromorphic and bounded by `μ•`, that is by `Σ_{j: S_j♯ = S_i♯} μ_j` at `D_i` (for `E = Q_p` this is the isomorphism of HS2.7 off the nontrivial Frobenius translates; the argument is the same for general `E`).
 - `g ∈ G(E) = Aut(E_1)` acts on `𝒫_η = Isom(E_1, E)` by `τ ↦ τ∘g⁻¹` and induces isomorphisms `Sht_{(G,b,μ•),K} ≅ Sht_{(G,b,μ•),gKg⁻¹}`, `𝒫 ↦ 𝒫·g⁻¹`, compatible with transition maps and with products in `G(E)`, as in HS2.6; `j ∈ J_b(E)` acts on every level by changing `ι_r`; the two actions commute and both commute with `f_K`.
-- For `|I| = 1`, `Gr^tw_{G,Spd F̆_1,≤μ_1} = Gr_{G,Spd F̆_1,≤μ_1}` and, for `E = Q_p`, the tower is the one-leg tower of HS2.6; for finite `E/Q_p` and minuscule `μ_1` it is AG2.6's `localShimuraTower` for `(G,b,μ_1)`, with the same `μ_1`, compatibly with both group actions, transitions and period maps.
+- For `|I| = 1`, `Gr^tw_{G,Spd F̆_1,≤μ_1} = Gr_{G,Spd F̆_1,≤μ_1}` and, for `E = Q_p`, the tower is the one-leg tower of HS2.6; for finite `E/Q_p` and minuscule `μ_1` it is §AG2.6.14's `localShimuraTower` for `(G,b,μ_1)`, with the same `μ_1`, compatibly with both group actions, transitions and period maps.
 - For `E = Q_p` and `K = 𝒢(Z_p)`, with `𝒢` smooth over `Z_p` with generic fibre `G` and connected special fibre, `Sht_{(G,b,μ•),K}` is the moduli space of framed `𝒢`-shtukas on `S ×̇ Spa Z_p` (Scholze–Weinstein 23.1.1 and 23.5.3).
 - For `I = ∅: Sht_{(G,b,∅),K} = ∅` if `[b] ≠ 1` in `B(G)`, and `Sht_{(G,1,∅),K}` is the constant sheaf `G(E)/K`.
 - For `G = G_m`, one leg, `μ = id` and `b = π⁻¹`, so that `E_b = O(1): Sht_{(G_m,b,μ),∞}` is the sheaf of pairs `(S♯, s)` with `s` a section of `O_{X_S}(1)` whose divisor is the image of `S♯`, that is `(BC(O(1)) ∖ {0}) ×_{Div¹} Spd Ĕ ≅ Z × Spd Ĕ_∞`, with `Ĕ_∞` the completion of the compositum of `Ĕ` and the Lubin–Tate extension `E_∞` of `E` (Fargues–Scholze II.2.2–II.2.4).
@@ -2187,7 +2187,7 @@ unit of the restriction of `V` to the diagonal `Ĝ`
 give natural transformations of underlying endofunctors, with
 their representation-morphism composition identities. No Weil
 equivariance is claimed for these general maps. Excursion operators
-are AG2.6's `excursionOperator` on the imported Hecke functor; they are not
+are §AG2.6.13's `excursionOperator` on the imported Hecke functor; they are not
 constructed here.
 
 *Needs:* §HS4.1, §HS1.2, §HS1.10, §HS2.18; **GeometricSatakeAndFusion**, GS3; `CategoryTheory.ExactPairing`; `CategoryTheory.Functor.Monoidal`.
@@ -2219,7 +2219,7 @@ Provide the following API.
 - For `V ∈ Rep_Λ(Ĝ⋊Q)` and `γ`, `γ_1`, `γ_2 ∈ W_E: (γ,γ)∘create_V = create_V` as maps `id → T_{V⊠V∨}` of underlying endofunctors, and `annihilate′_V∘(γ_1,γ_2)∘create_V = annihilate′_V∘(γ_1γ_2^{-1},1)∘create_V`.
 - For `G = G_m`, `V = χ_1`, `γ_1`, `γ_2 ∈ W_E` and a smooth character `χ: E^× → Λ^×`, regarded as an object of `D(E^×,Λ) ≅ D_lis(Bun^b_{G_m},Λ)` for any `b ∈ B(G_m)` (the natural transformations extend from the compact objects to `D_lis(Bun_{G_m},Λ)`, their Ind-completion, because the functors `T_V` commute with colimits; a character need not be a compact object): `annihilate′_V∘(γ_1,γ_2)∘create_V` acts on `χ` by the scalar `χ(rec_HS(γ_1γ_2^{-1}))`, where `rec_HS` is the right-frame geometric reciprocity map of HS2.18, including its fixed inversion relative to arithmetic `localWeilArtinEquiv`. The value is computed with the covariant transport of HS1.9: on the stratum of `L`, the leg of weight `1` identifies `L(−D)` with `L(−1)` by division by a section `s` of `O(1)` with divisor `D`; the transported section is `γ_1(s)=s·rec_HS(γ_1)`, and the automorphism `ψ_γ⁻¹` of `L(−1)` is multiplication by `rec_HS(γ_1)`, which acts on `χ` by `χ(rec_HS(γ_1))`; the leg of weight `−1` identifies `L(D)` with `L(1)` by multiplication by `s` and contributes `χ(rec_HS(γ_2))⁻¹`. Taking the pullback `g_γ^*s=s·rec_HS(γ)⁻¹` for the transported section inverts both factors and is excluded because the uniform transport of HS1.9 must be a left action of `W_E^I` for every `G`; on a torus alone both signs are homomorphisms.
 - For `G = G_m`, `V = χ_1` and a smooth character `χ` of `E^×` with `χ(rec_HS(γ_0)) ≠ 1` for some `γ_0 ∈ W_E`: on the object `χ`, `(γ_0,1)∘create_V = χ(rec_HS(γ_0))·create_V ≠ create_V`. So `create_V` is not invariant under `W_E²`, only under its diagonal.
-- The instance of AutomorphicGaloisRepresentationsPartII §AG2.6.13, “The parameter stack and geometric spectral action”: `E = ℚ_11`, `ℓ = 5`, `Λ = 𝔽̄_5`, `V = χ_1`, `χ` the unramified character with `χ(11) = 2`, and `γ ∈ W_E` a geometric Frobenius, so that `v_11(rec_HS(γ)) = 1` and `χ(rec_HS(γ)) = χ(11) = 2`: the composite `annihilate′_V∘(γ,1)∘create_V` acts on `χ` by `2`, and `(1,γ)` gives `2⁻¹ = 3`. AG2.6's Check on this instance assigns `2` to its normalized `geometricSpectralAction` and `3` to the raw composite of `V ↦ T_V`, on the reading that Fargues–Scholze's `T_{V_μ}` is its `T_{θ*V_μ}`. The functors agree, not their labels: Fargues–Scholze's `T_{V_μ}` and `HeckeFunctor` both carry the degree-`d` stratum of `Bun_{G_m}` to degree `d+1` (the proof of FS Theorem IX.7.2, p. 336, computes `T_V` on `Bun_{G_m}` through the standard modification `O → O(1)`), so the raw composite here is Fargues–Scholze's own, and its value on this instance is `2`, the number AG2.6's Check attaches to the normalized action.
+- The instance of AutomorphicGaloisRepresentationsPartII §AG2.6.13, “The parameter stack and geometric spectral action”: `E = ℚ_11`, `ℓ = 5`, `Λ = 𝔽̄_5`, `V = χ_1`, `χ` the unramified character with `χ(11) = 2`, and `γ ∈ W_E` a geometric Frobenius, so that `v_11(rec_HS(γ)) = 1` and `χ(rec_HS(γ)) = χ(11) = 2`: the composite `annihilate′_V∘(γ,1)∘create_V` acts on `χ` by `2`, and `(1,γ)` gives `2⁻¹ = 3`. §AG2.6.13's Check on this instance assigns `2` to its normalized `geometricSpectralAction` and `3` to the raw composite of `V ↦ T_V`, on the reading that Fargues–Scholze's `T_{V_μ}` is its `T_{θ*V_μ}`. The functors agree, not their labels: Fargues–Scholze's `T_{V_μ}` and `HeckeFunctor` both carry the degree-`d` stratum of `Bun_{G_m}` to degree `d+1` (the proof of FS Theorem IX.7.2, p. 336, computes `T_V` on `Bun_{G_m}` through the standard modification `O → O(1)`), so the raw composite here is Fargues–Scholze's own, and its value on this instance is `2`, the number §AG2.6.13's Check attaches to the normalized action.
 - For `V = 1: create_1` and `annihilate_1` are the unit constraints, and `annihilate′_1∘(γ_1,γ_2)∘create_1` is the identity for all `γ_1`, `γ_2 ∈ W_E`.
 
 ### HS4.3 — Adjoint-group morphisms and global Hecke diagrams
@@ -2241,7 +2241,7 @@ in the lisse Weil-equivariant category, using the local comparison
 over the other bundle projection. Both comparisons are natural
 and compatible with finite-set maps. The pushforwards here are
 relative homology. Consequences for the spectral centre and semisimple
-parameters of AG2.6's geometric spectral action are not asserted here.
+parameters of §AG2.6.13's geometric spectral action are not asserted here.
 
 *Needs:* §HS4.1, §HS0.6, §HS1.2, §HS1.9; **GeometricSatakeAndFusion**, GS4, “Integral identification, normalization and functoriality”; **VStackSheavesAndLisseCategories**, VS2; **GeometricSatakeAndFusion**, GS3.
 
@@ -2303,7 +2303,7 @@ Diagonal restriction of legwise induction is not identified with induction
 of diagonal restriction. Parameter-stack and excursion-algebra comparisons
 are not asserted here: the algebraic carriers are LanglandsParameterStacks
 §§1.7–1.8 and SmoothRepresentationsOfLocalGroups SR.6.1–SR.6.3, and their
-geometric action is AG2.6's.
+geometric action is §AG2.6.13's.
 
 *Needs:* §HS4.1, §HS1.2, §HS0.1, §HS1.9; **GeometricSatakeAndFusion**, GS4, “Integral identification, normalization and functoriality”; **BunGAndNewtonStrata**, §§2.8, 2.11–2.23; **VStackSheavesAndLisseCategories**, VS2.
 
@@ -2444,7 +2444,7 @@ For a rank-two dual-group representation, annihilation after symmetrized creatio
 AdmissiblePairsAndPadicHodgeStructures consumes the classical period points of
 HS2.12 and the nonemptiness and connectedness of HS2.15. The geometric spectral action,
 excursion operators, spectral centre and finite wild levels are owned upstream by
-AutomorphicGaloisRepresentationsPartII §AG2.6.12 on the Hecke functor this roadmap imports;
+AutomorphicGaloisRepresentationsPartII §AG2.6.13, on the Hecke functor of §AG2.6.12 that this roadmap imports;
 the adjoint-map, product, Weil-restriction and Levi diagrams of HS4 are stated here as
 targets on that functor.
 
