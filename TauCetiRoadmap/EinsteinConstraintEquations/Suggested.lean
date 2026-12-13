@@ -6,6 +6,7 @@ public import TauCeti.Analysis.PDE.Yamabe.ConformalLaplacian
 public import TauCeti.Analysis.Convex.SchauderFixedPoint
 public import TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
 public import TauCeti.Geometry.Manifold.Riemannian.Killing.Basic
+public import TauCeti.Geometry.Manifold.Riemannian.AsymptoticallyEuclidean.Flux
 
 /-!
 # The Einstein constraint equations: suggested target signatures
@@ -45,7 +46,8 @@ in the README only.
 - §5.2: `flatVectorLaplacian_homogeneous_eq_zero` is the vanishing in the first bullet for real
   degrees and real fields; complex degrees, the exact set of degrees and the weighted isomorphism.
 - §8.3: `harmonicOnNhd_brillLindquist` and `tendsto_massFlux_brillLindquist` are the harmonicity and
-  the mass at infinity; the ends at the points `x_i` and their masses.
+  the mass at infinity, the latter through Tau Ceti's `TauCeti.normalizedCoordinateFlux`; the ends
+  at the points `x_i` and their masses.
 - §9.1: `exists_eq_add_inner_of_hessian_eq` is the second bullet; constant scalar curvature and the
   space forms.
 
@@ -58,12 +60,13 @@ Stated in the README only, each for the reason given:
 - the covariance bullet of §2.3: stating it needs two Riemannian-bundle instances on `M`, the metric
   and its conformal rescaling;
 - §3.4, §4.1 and §4.3: the first eigenfunction and seeds are not defined here;
-- §5.1, §§5.3–5.6 and §9.3: weighted Sobolev spaces on AE manifolds and the ADM mass are not
-  defined here (Tau Ceti's weighted classes are on `ℝⁿ`);
+- §5.1, §§5.3–5.6 and §9.3: weighted Sobolev spaces on AE manifolds and the ADM mass of AE
+  manifolds are not defined here (Tau Ceti's weighted classes and mass flux are on `ℝⁿ`);
 - §9.2: variations of Riemannian metrics and weighted spaces vanishing at `∂Ω` are not defined
   here;
-- §§8.1–8.2: conformally flat metrics are not defined here; Schwarzschild data is the case `N = 1`
-  of `brillLindquist`.
+- §§8.1–8.2: conformally flat metrics on manifolds are not defined here; Schwarzschild data is the
+  case `N = 1` of `brillLindquist`, and its mass at infinity is Tau Ceti's
+  `TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow`.
 
 Suggested home: `TauCeti/Analysis/PDE/EinsteinConstraints/`, with §3.1 in
 `TauCeti/Order/` or next to Tau Ceti's fixed-point theorems.
@@ -158,26 +161,17 @@ theorem exists_eq_add_inner_of_hessian_eq (hn : 2 ≤ finrank ℝ E) {U : Set E}
     ∃ (a : ℝ) (v : E), ∀ x ∈ U, N x = a + ⟪v, x⟫ := by
   sorry
 
-variable [MeasurableSpace E] [BorelSpace E]
+end Euclidean
 
-/-- The **mass flux** `−½ r^{n−1} ⨍_{S^{n−1}} ∂_r w(rω) dω` of a conformally flat metric `w e`,
-`e` the Euclidean metric, at radius `r`; its limit is PositiveMass §0.2's mass of `w e`
-(README, §8.3). -/
-def conformallyFlatMassFlux (w : E → ℝ) (r : ℝ) : ℝ :=
-  -(1 / 2) * r ^ (finrank ℝ E - 1) *
-    average ((volume : Measure E).toSphere)
-      (fun (u : sphere (0 : E) 1) ↦ ⟪gradient w (r • (u : E)), (u : E)⟫)
-
-/-- **§8.3, the mass of Brill–Lindquist data at infinity.** The mass flux of
-`φ^{4/(n−2)} e`, `φ` the Brill–Lindquist factor, tends to `Σᵢ mᵢ`. -/
-theorem tendsto_massFlux_brillLindquist (hn : 3 ≤ finrank ℝ E) {N : ℕ} (m : Fin N → ℝ)
-    (c : Fin N → E) :
-    Tendsto (conformallyFlatMassFlux
-        (fun x ↦ brillLindquist m c x ^ (4 / ((finrank ℝ E : ℝ) - 2))))
+/-- **§8.3, the mass of Brill–Lindquist data at infinity.** Tau Ceti's normalized coordinate flux
+(PositiveMass §0.2's mass) of `φ^{4/(n−2)} e`, `φ` the Brill–Lindquist factor and `e` the
+Euclidean metric, tends to `Σᵢ mᵢ`. -/
+theorem tendsto_massFlux_brillLindquist {n : ℕ} (hn : 3 ≤ n) {N : ℕ} (m : Fin N → ℝ)
+    (c : Fin N → EuclideanSpace ℝ (Fin n)) :
+    Tendsto (TauCeti.normalizedCoordinateFlux fun y : EuclideanSpace ℝ (Fin n) ↦ fun i j ↦
+        if i = j then brillLindquist m c y ^ (4 / ((n : ℝ) - 2)) else 0)
       atTop (𝓝 (∑ i, m i)) := by
   sorry
-
-end Euclidean
 
 /-! ### Layer 3: monotone iteration -/
 
@@ -280,12 +274,13 @@ end
 #check @TauCeti.schauderFixedPoint_closedConvex
 #check @TauCeti.schauderFixedPoint_closedConvex_continuousOn
 #check @TauCeti.brouwerFixedPoint_compactConvex
+#check @TauCeti.normalizedCoordinateFlux
+#check @TauCeti.coordinateFluxIntegrand_conformal
+#check @TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow
 #check @Laplacian.laplacian
 #check @IsCoercive.continuousLinearEquivOfBilin
 #check @HasStrictFDerivAt.implicitFunctionOfComplemented
 #check @ImplicitFunctionData
-#check @MeasureTheory.Measure.toSphere
-#check @MeasureTheory.average
 #check @IsCompact.tendsto_subseq
 #check @ContinuousLinearMap.adjoint
 #check @gradient

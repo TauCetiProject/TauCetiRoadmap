@@ -661,8 +661,8 @@ inequality; Tau Ceti's `schauderFixedPoint_closedConvex`.
 ### 5.5 Near-maximal data
 
 Let `(g, σ, 0)` be an AE seed with `g` Yamabe positive, and `φ₀` §5.4's solution. Prove
-(Bartnik–Isenberg
-2004; Choquet-Bruhat 2009, Chapter VII):
+(Bartnik–Isenberg 2004; Choquet-Bruhat, Isenberg and York 2000;
+Choquet-Bruhat 2009, Chapter VII):
 
 - **Implicit function theorem.** There is `ε > 0` such that for `τ ∈ W^{1,p}_{δ−1}` with
   `‖τ‖_{W^{1,p}_{δ−1}} < ε`, §2.3's system has a solution `(φ, W)` with `φ − 1 ∈ W^{2,p}_δ`,
@@ -739,7 +739,7 @@ Route: §2.2 and `W^{1,p} ⊂ L^∞`; Rellich's theorem.
 
 Let `M` be closed and connected, `g` without CKVs, and `(g, σ₀, τ₀)` a CMC seed in an existence case of
 §4.2 other than the exceptional one (`λ₁ = 0`, `σ₀ ≡ 0`, `τ₀ = 0`), with solution `φ₀`. Prove
-(Choquet-Bruhat, Isenberg and York 2000; Bartnik–Isenberg 2004):
+(Bartnik–Isenberg 2004):
 
 - **Near-CMC existence.** For `(σ, τ)` close to `(σ₀, τ₀)` in `W^{1,p}`, §2.3's system has a solution
   close to `(φ₀, 0)` in `W^{2,p}`, unique there and depending smoothly on `(σ, τ)`.
@@ -818,9 +818,11 @@ compact by the `W^{2,p}` estimates; `B` is closed and convex in `C⁰`. Apply Ta
 
 Let `M` be closed and connected, `g` without CKVs and with `Scal_g ≥ R_min > 0`, `τ ∈ W^{1,p}` with
 `dτ ≢ 0`, and `σ` TT with `σ ≢ 0`. Let `K_τ = C_g b_n‖dτ‖_{L^p}` (§6.1),
-`c₀ = (R_min/(4K_τ²))^{1/(N₊−1)}`, and suppose `‖σ‖²_{L^∞} ≤ R_min c₀^{1+N₋}/4`. Holst, Nagy and
-Tsogtgerel (2009) and Maxwell (2009) prove existence for Yamabe-positive metrics with small
-nonzero `σ` and arbitrary `τ`; this section states the case of positive scalar curvature. Prove:
+`c₀ = (R_min/(4K_τ²))^{1/(N₊−1)}`, and suppose `‖σ‖²_{L^∞} ≤ R_min c₀^{1+N₋}/4`. Maxwell (2009),
+with the global supersolution of Holst, Nagy and Tsogtgerel (2009), proves existence in dimension 3
+for Yamabe-positive metrics with small nonzero `σ` and arbitrary `τ` (Holst, Nagy and Tsogtgerel's
+own theorem assumes a nonzero energy density); this section states the case of positive scalar
+curvature. Prove:
 
 - **Positive kernel.** If `λ₁(L_g) > 0` and `V ∈ C⁰(M)` with `V ≥ Scal_g`, then `(a_nΔ⁺ + V)^{−1}`
   has a kernel `G`, continuous and positive off the diagonal, with `inf_{x≠y} G(x, y) > 0`; so
@@ -887,9 +889,11 @@ Let `m > 0` and `φ_m = 1 + (m/2)r^{2−n}` on `ℝⁿ ∖ {0}`, `r = |x|`. Prov
 - **Mass.** The ADM mass of each end is `m` (PositiveMass §0.2).
 
 Route: `ι*e = (ρ_m/r)⁴e = ((ρ_m/r)^{n−2})^q e` and `φ_m(ι(x))(ρ_m/r)^{n−2} = φ_m(x)`; the fixed set
-of an isometry is totally geodesic. The mass from PositiveMass §0.4 with `c = m/2`.
+of an isometry is totally geodesic. The mass from PositiveMass §0.4 with `c = m/2`; at infinity it
+is Tau Ceti's `TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow` with `c = m/2`.
 
-*Needs:* §8.1; PositiveMass §0.2, §0.4.
+*Needs:* §8.1; PositiveMass §0.2, §0.4; Tau Ceti's
+`TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow`.
 
 **Checks.**
 
@@ -908,12 +912,18 @@ Let `m_1, …, m_N > 0`, distinct `x_1, …, x_N ∈ ℝⁿ`, and
   `M_i = m_i(1 + Σ_{j≠i} m_j/(2|x_i − x_j|^{n−2}))`.
 
 Route: harmonicity of `|x − x_i|^{2−n}`. For a conformally flat metric `w e`, PositiveMass §0.2's mass
-is the limit of `−½ r^{n−1}⨍_{S^{n−1}} ∂_r w(rω) dω` (`conformallyFlatMassFlux`), which for
-`w = (1 + c r^{2−n} + O(r^{1−n}))^q` tends to `2c`. At `x_i`, invert with radius `a`,
+is the limit of Tau Ceti's `TauCeti.normalizedCoordinateFlux`, whose density is `(1 − n)∂_r w`
+(`TauCeti.coordinateFluxIntegrand_conformal`); so it is the limit of
+`−½ r^{n−1}⨍_{S^{n−1}} ∂_r w(rω) dω`, which for `w = (1 + c r^{2−n} + O₁(r^{1−n}))^q` tends to `2c`,
+the value for `w = (1 + c r^{2−n})^q` given by
+`TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow`. At `x_i`, invert with radius
+`a`,
 `a^{n−2} = m_i/2`, centred at `x_i`: the pulled-back factor is
 `1 + (m_i/2)(1 + Σ_{j≠i} m_j/(2|x_i − x_j|^{n−2}))ρ^{2−n} + O(ρ^{1−n})` in the new radius `ρ`.
 
-*Needs:* §8.1, §8.2; PositiveMass §0.2, §0.4.
+*Needs:* §8.1, §8.2; PositiveMass §0.2, §0.4; Tau Ceti's `TauCeti.normalizedCoordinateFlux`,
+`TauCeti.coordinateFluxIntegrand_conformal` and
+`TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow`.
 
 **Checks.**
 
@@ -962,13 +972,18 @@ Let `Ω ⋐ M` be a smooth bounded domain such that `g` has no nonzero static po
   `‖S − Scal_g‖_ρ < ε`,
   there is a smooth metric `g′` with `Scal_{g′} = S` and `g′ − g` supported in `Ω̄`.
 
-Here `ρ > 0` on `Ω` is Chruściel and Delay's weight, `L²_ρ` is `L²(Ω, ρ dV_g)`, `H^k_ρ` has the norm
-`Σ_{j≤k}‖∇^j u‖_{L²_ρ}` (their weights add powers of a second weight on the derivatives), and
-`‖·‖_ρ` is the norm of `L²_{ρ^{−1}}`.
+Here `d` is the distance to `∂Ω`, and `ρ > 0` on `Ω` is smooth and equal to `e^{−1/d}` near `∂Ω`.
+For the linear estimates of the route and of §10.1, `L²_ρ` is `L²(Ω, ρ dV_g)` and `H^k_ρ` has the
+norm `Σ_{j≤k}‖∇^j u‖_{L²_ρ}` (Corvino–Schoen and Chruściel–Delay add powers of `d` on the
+derivatives). The smallness is in a weighted Hölder norm: `‖·‖_ρ` is the norm of Corvino and
+Schoen's weighted Hölder space `C^{0,α}_{ρ^{−1}}`, `0 < α < 1`.
 
 Route: the basic estimate `‖N‖_{H²_ρ} ≤ C‖L*_g N‖_{L²_ρ}` on `Ω`, from the injective symbol of §1.2
 and the absence of static potentials; then solve `DScal_g(ρL*_g N) = f` variationally,
-`h = ρL*_g N`, and iterate for the nonlinear equation. Chruściel and Delay's weights decay
+`h = ρL*_g N`. Weighted Schauder estimates bound `h` in the weighted `C^{2,α}` norm by `‖f‖_ρ`, which
+bounds the quadratic remainder `Scal(g + h) − Scal(g) − DScal_g(h)`, with its terms `h ∗ ∇²h` and
+`∇h ∗ ∇h`, by the square of that norm; iterate for the nonlinear equation. Chruściel and Delay's
+weights decay
 exponentially at `∂Ω` and make `h` smooth up to the boundary with all derivatives vanishing there.
 
 *Needs:* §1.2, §9.1; PseudodifferentialOperators §6.2; Mathlib's Lax–Milgram theorem.
@@ -989,7 +1004,8 @@ set with `u` harmonic and `u → 1`, and with mass `m > 0`. Then
 - **Gluing.** For every large `R` there is a scalar-flat metric `g_R`, equal to `g` on `{|x| ≤ R}`
   and to a Schwarzschild metric `g_{m̃}(· − c)` of §8.2 on `{|x| ≥ 2R}`, with `m̃ → m` and
   `|c|/R → 0` as `R → ∞`.
-- **Density.** If `(M, g)` is AE and scalar-flat with one end and mass `m > 0`, it is the limit in
+- **Density.** If `(M, g)` is AE of order `ϑ > (n − 2)/2` (PositiveMass §0.1), scalar-flat, with one
+  end and mass `m > 0`, then for every `δ` with `−min(ϑ, n − 2) < δ < (2 − n)/2` it is the limit in
   `W^{2,p}_δ` of scalar-flat metrics that are Schwarzschild outside a compact set, with masses
   converging to `m`. By the positive mass theorem, `m > 0` holds unless `g` is flat, for
   `3 ≤ n ≤ 7` (PositiveMass §8.1) and for spin `M` (PositiveMass §8.2).
@@ -1000,12 +1016,14 @@ glue with a cutoff; the scalar curvature error is small. By §9.1 the flat annul
 projection on them. To leading order the projections on the constant and on the linear potentials
 are, up to a common nonzero factor depending on `n` and `R`, `m̃ − m` and `m̃c − m c_g`,
 so for `m > 0` it has a zero in the parameters `(m̃, c) ∈ ℝ^{1+n}` by Brouwer's theorem (Tau Ceti).
-For density, PositiveMass §2.1 approximates by harmonically flat metrics with
-`Scal ≥ 0`; a conformal factor from PositiveMass §1.4 makes them scalar-flat and keeps them
+For density, PositiveMass §2.1 approximates in `W^{2,p}_δ`, for these `δ`, by harmonically flat
+metrics with `Scal ≥ 0`; a conformal factor from PositiveMass §1.4 makes them scalar-flat and keeps
+them
 harmonically flat (PositiveMass §0.4); their masses converge to `m > 0`, and the first bullet
-applies.
+applies. The glued metric differs from the harmonically flat one by `O₂(r^{2−n})` on `{|x| ≥ R}`,
+uniformly in `R`, which tends to `0` in `W^{2,p}_δ` as `R → ∞` since `δ > 2 − n`.
 
-*Needs:* §8.2, §9.1, §9.2; PositiveMass §0.4, §1.4, §2.1, §8.1, §8.2; Tau Ceti's Brouwer theorem
+*Needs:* §8.2, §9.1, §9.2; PositiveMass §0.1, §0.4, §1.4, §2.1, §8.1, §8.2; Tau Ceti's Brouwer theorem
 (`AlgebraicTopology/Singular/BrouwerFixedPoint.lean`).
 
 **Checks.**
@@ -1054,7 +1072,8 @@ orthogonal to it, so it is zero, against the uniform weighted estimate with a lo
 In the setting of §10.1, prove (Corvino–Schoen 2006; Chruściel–Delay 2003):
 
 - **Deformation modulo KIDs.** There is `ε > 0` such that for every smooth `f` with
-  `f − Φ(g, k)` supported in `Ω̄` and `‖f − Φ(g, k)‖_ρ < ε`, there are smooth `(g′, k′)` with
+  `f − Φ(g, k)` supported in `Ω̄` and `‖f − Φ(g, k)‖_ρ < ε`, now the norm of
+  `C^{0,α}_{ρ^{−1}} × C^{1,α}_{ρ^{−1}}` (§9.2), there are smooth `(g′, k′)` with
   `(g′ − g, k′ − k)` supported in `Ω̄` and `Φ(g′, k′) − f ∈ ρ𝒦_Ω`.
 - **Uniformity.** The same holds, with the same `ε`, for every `(g̃, k̃)` in the neighbourhood `𝒰`
   of §10.1 in place of `(g, k)`, with `Φ(g′, k′) − f ∈ ρ𝒦_Ω`, `𝒦_Ω` the kernel of `DΦ*_{(g,k)}`.
@@ -1260,8 +1279,9 @@ Out of scope:
 - nonexistence and non-uniqueness results for far-from-CMC data, and the conformal method for
   fluids and other matter models beyond Layer 11;
 - near- and far-from-CMC existence for seed metrics that are only Yamabe negative or Yamabe
-  positive, in the generality of Isenberg–Moncrief 1996, Holst–Nagy–Tsogtgerel 2009 and
-  Maxwell 2009 (Layers 6 and 7 state the cases of negative and positive scalar curvature);
+  positive, in the generality of Isenberg–Moncrief 1996 and of Maxwell 2009 with
+  Holst–Nagy–Tsogtgerel 2009 (Layers 6 and 7 state the cases of negative and positive scalar
+  curvature);
 - Brill waves and other time-symmetric data that are not conformally flat.
 
 For comparison only: Yamabe §9.1 (the Yamabe theorem, which Layer 4 does not need: the first
@@ -1279,8 +1299,6 @@ At the revision `9a422c5` pinned by the content repository's `lake-manifest.json
   conformal Killing operator and vector Laplacian of §2.1, §5.2 and `Suggested.lean`.
 - `Laplacian.laplacian`, through the instance `InnerProductSpace.instLaplacian`: the Euclidean
   Laplacian of §5.2, §8.3, §9.1 and `Suggested.lean`.
-- `MeasureTheory.Measure.toSphere` and `MeasureTheory.average`: the sphere averages of the mass flux
-  in §8.3 and `Suggested.lean`.
 - `ImplicitFunctionData` and `HasStrictFDerivAt.implicitFunctionOfComplemented`: the implicit
   function theorem between Banach spaces, with complemented kernel, of §5.5 and §6.2.
 - `IsCoercive.continuousLinearEquivOfBilin`: the Lax–Milgram theorem in §9.2 and §10.2.
@@ -1312,6 +1330,11 @@ At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json
   (`Analysis/Convex/SchauderFixedPoint.lean`): Schauder's theorem, used in §5.4, §6.3 and §7.1.
 - `TauCeti.brouwerFixedPoint_compactConvex` (`AlgebraicTopology/Singular/BrouwerFixedPoint.lean`):
   Brouwer's theorem, used in §9.3 and §10.3.
+- `TauCeti.normalizedCoordinateFlux`, `TauCeti.coordinateFluxIntegrand_conformal` and
+  `TauCeti.tendsto_normalizedCoordinateFlux_conformal_one_add_mul_rpow`
+  (`Geometry/Manifold/Riemannian/AsymptoticallyEuclidean/Flux.lean`): PositiveMass §0.2's mass flux
+  on `ℝⁿ`, its density `(1 − n)∂_r w` for a conformally flat metric `w e`, and the mass `2c` of
+  `(1 + c|x|^{2−n})^q e`, used in §8.2, §8.3 and `Suggested.lean`.
 
 ### From TauCetiRoadmap.LorentzianGeometry
 
@@ -1332,7 +1355,7 @@ At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json
 
 `Suggested.lean` does not import it.
 
-- §0.1: AE ends, consumed in the Conventions and §5.1.
+- §0.1: AE ends, consumed in the Conventions, §5.1 and §9.3.
 - §0.2: the ADM mass, consumed in §5.6, §8.2 and §8.3.
 - §0.3: weighted decay classes, consumed in the Conventions and §5.1.
 - §0.4: the scalar law for `φ^q g`, the mass shift `m(g) + 2c` and harmonic flatness under
@@ -1376,7 +1399,6 @@ At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json
 
 ### From TauCetiRoadmap.EllipticProblemsOnNonsmoothDomains
 
-This roadmap is in TauCetiRoadmap PR 5483, cited at its head commit `1fa24b490`.
 `Suggested.lean` does not import it.
 
 - §5.3: operator pencils, including constant-coefficient Douglis–Nirenberg systems, consumed in
