@@ -2221,7 +2221,7 @@ split H¹ over Q̄_ℓ into two rank-one eigenspaces. They are finitely
 ramified and de Rham by the abelian H¹ comparison and stability under
 direct summands. Apply the geometric-character theorem of
 AutomorphicGaloisRepresentations §3.13 to these characters. Its converse
-and AG2.0's `AlgHeckeChar.galoisChar` realize the same algebraic
+and AutomorphicGaloisRepresentationsPartII §AG2.0.4's `AlgHeckeChar.galoisChar` realize the same algebraic
 characters at every coefficient prime: the M-linear good Frobenius
 polynomials from AbelianSchemesAndArithmeticModuli A6 identify those
 realizations with the two CM eigenspaces by Chebotarev. This is an
