@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.NumberTheory.DirichletCharacter.GeneralizedBernoulli
 import TauCeti.NumberTheory.LocalField.Teichmuller
-import TauCeti.NumberTheory.Padics.PadicIntegers
+import TauCeti.NumberTheory.Padics.PadicInt.Basic
 import TauCeti.NumberTheory.Padics.RingHoms
 import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Normalized
 
@@ -11,7 +11,8 @@ import TauCeti.NumberTheory.ModularForms.EisensteinSeries.Normalized
 These signatures are suggested forms, not an exhaustive checklist. `README.md` is the definitive
 roadmap. The statements cover normalized Mellin continuation and algebraic Dirichlet values
 (§§0.1–0.4), existence of the Iwasawa logarithm (§0.6), arithmetic smoothing, wild-character
-interpolation and tame interpolation (§§1.2, 2.2 and 2.4), complex and p-adic logarithmic values and the Bernoulli residue limit
+interpolation and tame interpolation (§§1.2, 2.2 and 2.4), the Kummer congruences (§2.6a),
+complex and p-adic logarithmic values and the Bernoulli residue limit
 (§§3.4, 3.6–3.7), continuous and locally analytic Morita Gamma, Gross–Koblitz,
 Ferrero–Greenberg and the finite-level distribution rank theorem (Layer 4), and the full
 localized Eisenstein specialization and classical character q-expansion (§§5.5 and 5.9).
@@ -191,6 +192,27 @@ theorem existsUnique_tameMeasure (p : ℕ) [Fact p.Prime]
         -η.generalizedBernoulli (k + 1) / (k + 1) := by
   sorry
 
+/-- Kummer congruences for a character whose modulus `N` is divisible by `p` and whose conductor
+is not a power of `p` (README §2.6a). The coefficients `K` carry the general hypotheses of
+`existsUnique_tameMeasure`; `teich` is the Teichmüller character modulo `p` (trivial at `p = 2`).
+For `1 ≤ m ≤ n` with `p ^ r ∣ n - m`, both values are integral and they agree modulo `p ^ (r + 1)`,
+stated through the norm of `K`. -/
+theorem kummerCongruence (p : ℕ) [Fact p.Prime] [NeZero p]
+    {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
+    [Algebra ℤ_[p] K] [IsBoundedSMul ℤ_[p] K] [ContinuousSMul ℤ_[p] K] [Algebra ℚ K]
+    (N : ℕ) [NeZero N] (hpN : p ∣ N) (χ : DirichletCharacter K N)
+    (hcond : ∀ k : ℕ, χ.conductor ≠ p ^ k)
+    (teich : DirichletCharacter ℤ_[p] p)
+    (hteich : ∀ a : ZMod p, a ≠ 0 → PadicInt.toZMod (teich a) = a)
+    (m n r : ℕ) (hm : 1 ≤ m) (hmn : m ≤ n) (hr : p ^ r ∣ n - m) :
+    let teich' : DirichletCharacter K N :=
+      DirichletCharacter.changeLevel hpN (teich.ringHomComp (algebraMap ℤ_[p] K))
+    ‖χ.generalizedBernoulli n / n‖ ≤ 1 ∧
+      ‖(χ * teich' ^ (n - m)).generalizedBernoulli m / m‖ ≤ 1 ∧
+      ‖χ.generalizedBernoulli n / n - (χ * teich' ^ (n - m)).generalizedBernoulli m / m‖ ≤
+        ‖(p : K)‖ ^ (r + 1) := by
+  sorry
+
 /-- The complex cyclotomic logarithm sum has the inverse-character Gauss normalization. -/
 def complexGaussLogValue {N : ℕ} [NeZero N] (θ : DirichletCharacter ℂ N) (ε : ℂ) : ℂ :=
   -(∑ a : (ZMod N)ˣ, θ⁻¹ (a : ZMod N) * ε ^ (a : ZMod N).val)⁻¹ *
@@ -324,12 +346,12 @@ theorem ferreroGreenberg_derivative (p : ℕ) [Fact p.Prime]
 
 /-- A weighted division relation for a finite set of roots. -/
 def divisionRelator {X : Type*} [AddCommGroup X] (m w : ℕ) (a : X) (s : Finset X) :
-    FreeAbelianGroup X :=
-  m ^ w • (∑ b ∈ s, FreeAbelianGroup.of b) - FreeAbelianGroup.of a
+    FreeAddCommGroup X :=
+  m ^ w • (∑ b ∈ s, FreeAddCommGroup.of b) - FreeAddCommGroup.of a
 
 /-- The native quotient uses exactly the finite sets equal to entire multiplication fibers. -/
 abbrev universalWeightedDistribution (X : Type*) [AddCommGroup X] (S : Set ℕ+) (w : ℕ) :=
-  FreeAbelianGroup X ⧸ AddSubgroup.closure
+  FreeAddCommGroup X ⧸ AddSubgroup.closure
     {r | ∃ m : ℕ+, m ∈ S ∧ ∃ (a : X) (s : Finset X),
       (∀ b, b ∈ s ↔ (m : ℕ) • b = a) ∧ r = divisionRelator (m : ℕ) w a s}
 
@@ -339,7 +361,7 @@ theorem universalWeightedDistribution_finiteBasis (d N w : ℕ) (hd : 0 < d) (hN
     let Q := universalWeightedDistribution (Fin d → AddCircle (1 : ℚ)) Set.univ w
     let V : AddSubgroup Q := AddSubgroup.closure
       (Set.range fun x : {x : Fin d → AddCircle (1 : ℚ) // N • x = 0} =>
-        (QuotientAddGroup.mk (FreeAbelianGroup.of x.val) : Q))
+        (QuotientAddGroup.mk (FreeAddCommGroup.of x.val) : Q))
     Module.Free ℤ V ∧ Module.rank ℤ V =
       (Nat.card {x : Fin d → AddCircle (1 : ℚ) // addOrderOf x = N} : Cardinal) := by
   sorry

@@ -234,8 +234,8 @@ a family of submodules whose direct sum is the module. In [Suggested.lean](Sugge
 `TauCetiRoadmap.DGAInfinity.InternalGrading`, with membership in the degree-`p` summand
 `TauCetiRoadmap.DGAInfinity.InternalGrading.IsHomogeneous` and linear maps of degree `q`, sending
 degree `p` into degree `p + q`, `TauCetiRoadmap.DGAInfinity.LinearHasDegree`. The latter is Tau
-Ceti's `TauCeti.LinearMap.IsHomogeneous` on the two families of summands with `p` and `x` taken
-explicitly, the form `TauCeti.LinearMap.isHomogeneous_def` unfolds it to; StablePeriodicCurved
+Ceti's `LinearMap.IsHomogeneous` on the two families of summands with `p` and `x` taken
+explicitly, the form `LinearMap.isHomogeneous_def` unfolds it to; StablePeriodicCurved
 applies it in that form. The shift of a grading is
 `TauCeti.InternalGrading.shift`, with `(G.shift c)^p = G^{p+c}`, and the Koszul sign operator
 `TauCeti.InternalGrading.koszulTwist` multiplies degree `e` by `(−1)^{qe}`. Tau Ceti supplies the
@@ -1962,7 +1962,7 @@ Paths are under `TauCeti/`. Every declaration below is proved in Tau Ceti.
   `TauCeti.InternalGrading.opposite`, `TauCeti.InternalGrading.directSum`,
   `TauCeti.InternalGrading.toGradedObject`, `TauCeti.InternalGrading.ofGradedObject`,
   `TauCeti.InternalGrading.totalIso`, `TauCeti.InternalGrading.tensorProductGradedObjectIso`,
-  `TauCeti.LinearMap.IsHomogeneous` with `TauCeti.LinearMap.isHomogeneous_def`,
+  `LinearMap.IsHomogeneous` with `LinearMap.isHomogeneous_def`,
   `TauCeti.MultilinearMap.IsHomogeneous`, `TauCeti.InternalGrading.signedCompMultilinearMap` with
   its evaluation lemma giving the substitution sign; `TauCeti.GradedLinearQuiver` with
   `TauCeti.GradedLinearQuiver.pathOperationEquiv` and
