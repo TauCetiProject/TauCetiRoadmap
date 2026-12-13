@@ -633,8 +633,9 @@ condition, which an `𝔽₅`-model of determinant `ε̄₅⁻¹` satisfies (Che
 in three steps.
 
 The components above 5. The character `ε₅ det r′` has finite order and is trivial modulo 5, so it
-has 5-power order; twisting `r′` by its square root, as Kisin twists his witness in the proof of
-Theorem (3.5.5), gives `det r′ = ε₅⁻¹` and changes neither potential ordinarity nor monodromy.
+has 5-power order; twisting `r′` by the inverse of its square root, as Kisin twists his witness in
+the proof of Theorem (3.5.5), gives `det r′ = ε₅⁻¹` and changes neither potential ordinarity nor
+monodromy.
 The soluble totally real base change of §5.19's proof (GL2ModularityLifting §5.3) is taken linearly
 disjoint from the field cut out by `r̄` and `μ₅`, and such that r and `r′` become semistable at
 every finite place and `r̄` trivial at every place above 5 and at every place where r or `r′`
@@ -818,11 +819,11 @@ level, whose specialisations of parallel weight `k ≥ 2` are classical cusp for
 all but finitely many arithmetic points ([Wiles88](#references), Theorem 1.4.1). Its coefficients
 lie in a normal domain finite over `Λ = 𝒪⟦T⟧`, which is local, so every specialisation has Hecke
 eigenvalues congruent to those of π′ modulo its maximal ideal. Let `π₂` be the cuspidal
-representation of a specialisation of parallel weight two. At a good place v the eigenvalue of π′
-is the trace of `ρ^∨` at `Frob_v`, and that of `π₂` is the trace of `ρ_{π₂,ι}` (Conventions), so
-the two have the same semisimplified reduction (ArithmeticGaloisRepresentations §§1.7, 1.9 and
-5.3). [BLGG13II](#references), proof of Theorem 3.1.1, makes this passage for the
-Langlands–Tunnell form at p = 3.
+representation of a classical specialisation of parallel weight two. At a good place v the
+eigenvalue of π′ is the trace of `ρ^∨` at `Frob_v`, and that of `π₂` is the trace of `ρ_{π₂,ι}`
+(Conventions), so the two have the same semisimplified reduction
+(ArithmeticGaloisRepresentations §§1.7, 1.9 and 5.3). [BLGG13II](#references), proof of
+Theorem 3.1.1, makes this passage for the Langlands–Tunnell form at p = 3.
 
 With F = K′ and p = 3 the step makes `r̄|G_{K′}`, the reduction of `(ρ|G_{K′})^∨`, residually
 modular. Then §2.2 with `A = E ⊗ K′`, e = 1 and ℓ = 3 makes `H¹(E)|G_{K′}` modular. It is
@@ -834,8 +835,8 @@ Langlands–Tunnell that [FLHS15](#references) state as Theorem 6.
 
 ([FLHS15](#references), Theorem 6 and Corollary 5.1, p.9; [BLGG13II](#references), proof of
 Theorem 3.1.1, p.3; [Wiles88](#references), the definitions of ordinary forms and Λ-stabilised
-newforms and Theorem 3, pp.530–532, the definition of Λ-adic forms, §1.2, p.536, and §1.4, p.545,
-and Theorem 1.4.1, p.546, whose proof, pp.546–551, treats every weight `k ≥ 1`.)
+newforms and Theorem 3, pp.530–532, the definition of Λ-adic forms, §1.2, p.536, and §1.4,
+pp.544–545, and Theorem 1.4.1, p.546, whose proof, pp.546–551, treats every weight `k ≥ 1`.)
 
 *Needs:* §2.2; GL2AutomorphicRepresentationsAndTransfer R17.5.8, R17.5.10 and R17.5.13 (the
 Langlands–Tunnell theorem in parallel weight one and the totally odd finite-image lift) and
@@ -1670,5 +1671,5 @@ All statements above are in our own words. Locators refer to the exact versions 
   forms*](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0094/LOG_0028.pdf), Invent.
   Math. 94 (1988), 529–573, as digitized by the Göttingen GDZ. The definitions of ordinary forms and
   of Λ-stabilised newforms and Theorem 3, pp.530–532; the definition of Λ-adic forms, §1.2, p.536,
-  and §1.4, p.545; Theorem 1.4.1, p.546, and its proof for every weight `k ≥ 1`, pp.546–551. Used in
-  §2.4.
+  and §1.4, pp.544–545; Theorem 1.4.1, p.546, and its proof for every weight `k ≥ 1`, pp.546–551.
+  Used in §2.4.
