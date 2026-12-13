@@ -239,22 +239,24 @@ that an infinite-dimensional `End(F)` is a finite Hopf algebra.
 Define `r(c_{f,v},c_{g,w})=(f⊗g)(R(v⊗w))` using the locally finite
 operator of 1.1. Prove independence of every finite coefficient
 presentation on the actual module carriers. Combine a zero relation
-Σ_l c_(f_l,v_l)=0 into c_(f,v)=0 on D=⊕_l V_l. Then f vanishes on
-the cyclic submodule U_q·v. Construct its type-1 weight decomposition
-and use inclusion naturality to place R(v⊗w) in (U_q·v)⊗W, where
+`Σ_l c_(f_l,v_l)=0` into `c_(f,v)=0` on `D=⊕_l V_l`. Then f vanishes on
+the cyclic submodule `U_q·v`. Construct its type-1 weight decomposition
+and use inclusion naturality to place R(v⊗w) in `(U_q·v)⊗W`, where
 f⊗g vanishes. Repeat in the second variable and use direct-sum
 naturality to recover the original finite sums. This establishes
 bilinearity on O_q, not merely on chosen coefficient generators.
 
-For the submodule dictionary, use 0.1's finite weight support Ω and
-perfect lattice duality. For each λ≠μ in Ω choose y_(λ,μ) separating
-their integer pairings. Infinite order of q makes the denominator in
+For the submodule dictionary, let `Ω` be the finite set of weights of
+the ambient `D=⊕_l V_l`. In the second variable take `Ω` from the
+corresponding ambient direct sum. By 0.1 and perfect lattice duality,
+for each λ≠μ in `Ω` choose y_(λ,μ) separating their integer pairings.
+Infinite order of q makes the denominator in
 
-P_λ=Π_(μ∈Ω,μ≠λ)
-(K_(y_(λ,μ))−q^⟨μ,y_(λ,μ)⟩ id)/
-(q^⟨λ,y_(λ,μ)⟩−q^⟨μ,y_(λ,μ)⟩)
+    P_λ=Π_(μ∈Ω,μ≠λ)
+    (K_(y_(λ,μ))−q^⟨μ,y_(λ,μ)⟩ id)/
+    (q^⟨λ,y_(λ,μ)⟩−q^⟨μ,y_(λ,μ)⟩)
 
-nonzero. Prove P_λ is the actual weight projection. Every U_q-submodule
+nonzero. Prove `P_λ` is the actual weight projection. Every U_q-submodule
 is stable under these polynomial operators and hence splits by weights;
 root-vector local nilpotence is inherited. This step uses no generic
 semisimplicity premise and retains arbitrary fields and torus weights.
@@ -267,9 +269,9 @@ their stated reconstruction and split-density suppliers. Naturality of
 R⁻¹ gives its presentation independence by the same argument. Obtain
 the convolution inverse from R⁻¹ by finite dual-basis insertion, prove
 both ordered coquasitriangular leg identities, and identify the actual
-right-comodule map v⊗w↦Σ w₀⊗v₀ r(v₁,w₁) with τR under the tensor
+right-comodule map `v⊗w↦Σ w₀⊗v₀ r(v₁,w₁)` with τR under the tensor
 equivalence. Retain the inverse/flip adapter for left-comodule conventions.
-*Needs:* 2.1, 1.1–1.2 and NonsymmetricTannakaReconstruction §§1.1–1.3,
+*Needs:* 0.1, 2.1, 1.1–1.2 and NonsymmetricTannakaReconstruction §§1.1–1.3,
 2.1–2.4, 3.1–3.3 for ordinary coend and braided reconstruction.
 Source: the arbitrary-field reconstruction input is
 NonsymmetricTannakaReconstruction §§1.1 and 3.2; this section constructs
