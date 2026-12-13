@@ -2,7 +2,7 @@
 
 **Summary.** This roadmap studies one explicit sequence of real numbers and the gaps built from it. For `d ≥ 2` and `θ = π / (d + 1)`, the squared coherence constant is the closed form `C_N(d)² = 2 (d − 1) / ((d + 1) cos² θ) · (((d + 1)² + 2) / 6 · sin² θ − 1)`. It equals `1` at `d = 2` and `d = 3`, and `(99 − 42√5) / 5 > 1` at `d = 4`. It is strictly increasing from `d = 3` on, and for every `d ≥ 4` it lies strictly between `1` and `π² / 3 − 2`. As `d` grows, `C_N(d)` tends to `√(π² / 3 − 2)` without reaching it. Built from it are the dimensionless mass constant `C_N(d)² − 1`, which vanishes exactly at `d = 2, 3` and is positive from `d = 4` on, and the ratio `1 / C_N(d)²`. The second layer also proves the spectral gap `2 cos(π / (N + 1)) − 2 cos(2π / (N + 1)) > 0` between the two largest eigenvalues of the path `P_N`, equal to `1` at `N = 4`. It then shows that the smaller of the path gap and the mass constant is positive for `N ≥ 2` and `d ≥ 4`.
 
-The roadmap builds on `GraphSpectra`, whose path-graph spectrum (`adjSpectrum_pathGraph`) is already in Tau Ceti and gives the path gap. `TightBindingAlphaModel` uses the constant and the mass constant as its dimensional gate. Its Layer 5 identifies `C_N(d)²` with the Robertson ratio of position and transport in the fundamental mode of the open tight-binding chain of `OpenTightBindingChain`, and with the energy–position uncertainty ratio of the chain's maximal-current state.
+The roadmap builds on `GraphSpectra`, whose path-graph spectrum (`adjSpectrum_pathGraph`) is already in Tau Ceti and gives the path gap. `TightBindingAlphaModel` uses the constant and the mass constant as its dimensional gate. Its Layer 5 identifies `C_N(d)²` with the Robertson ratio of position and transport in the fundamental mode of the open tight-binding chain `-t A(P_d)`, and with the energy–position uncertainty ratio of the chain's maximal-current state.
 
 Layer 1 proves the values, the monotonicity, the two-sided bound and the limit of `C_N(d)`. Layer 2 builds the path gap, the mass constant, their minimum and the ratio `1 / C_N(d)²`. Every `d` and `N` is finite: the limit is approached by finite sizes and attained by none.
 
@@ -71,7 +71,7 @@ Prove `mandelstamTammRatio 2 = 1`, `mandelstamTammRatio 3 = 1`, `mandelstamTammR
 ## Scope and ownership
 
 - This roadmap owns `theta`, `coherenceConstantSq`, `coherenceConstant`, `coherenceConstantInf`, `geometricGap`, `deltaInf`, `chainSpectralGap`, `massConstantSq`, `latticeUnifiedGap` and `mandelstamTammRatio`, all as closed forms in `d` or `N`.
-- The identification of `C_N(d)²` with uncertainty ratios of the open tight-binding chain is `TightBindingAlphaModel` Layer 5, which uses the chain of `OpenTightBindingChain`.
+- The identification of `C_N(d)²` with uncertainty ratios of the open tight-binding chain is `TightBindingAlphaModel` Layer 5, which works on the open tight-binding chain `-t A(P_d)`.
 - The path-graph spectrum belongs to `GraphSpectra` and is already in Tau Ceti.
 - The constant and its long-chain behaviour are formalized in physlib under `PhyslibAlpha/CondensedMatter/TightBindingChain/MaxCurrentState/`; this roadmap builds them over Mathlib and Tau Ceti and cites them as prior work.
 
