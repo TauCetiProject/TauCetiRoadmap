@@ -264,7 +264,7 @@ and Sherman–Morrison–Woodbury are Mathlib's (`Matrix.invOf_fromBlocks₁₁_
 `Matrix.det_fromBlocks₁₁`, `Matrix.det_one_add_mul_comm`, `Matrix.add_mul_mul_inv_eq_sub`). Prove
 the resolvent identity, positivity and support statements, and uniform-integrability estimates from
 trace powers; take the Hermitian dilation of a rectangular matrix from SSP-D06. *Needs:* §1.1;
-SSP-D06; Tau Ceti resolvents and spectral measures; Mathlib `resolventTransform` and the block
+SpectralSubspacePerturbation §D.6; Tau Ceti resolvents and spectral measures; Mathlib `resolventTransform` and the block
 identities.
 
 **Checks.**
@@ -390,7 +390,7 @@ of `λ_max(∑ Yᵢ) ≥ (1+δ)μ_max` is at most `d[e^δ/(1+δ)^(1+δ)]^(μ_max
 probability of `λ_min(∑ Yᵢ) ≤ (1-δ)μ_min` is at most `d[e^(-δ)/(1-δ)^(1-δ)]^(μ_min/L)` for `0 < δ <
 1` (Tropp 2012, Theorem 1.1); `L = 0` is handled directly. Give rectangular Bernstein through the
 Hermitian dilation of SSP-D06. These are theorems under summand hypotheses, not consequences of an
-assumed matrix moment-generating-function estimate. *Needs:* §2.1; SSP-D06, SSP-D13; Mathlib matrix
+assumed matrix moment-generating-function estimate. *Needs:* §2.1; SpectralSubspacePerturbation §D.6, SpectralSubspacePerturbation §D.13; Mathlib matrix
 exponential and continuous functional calculus.
 
 **Checks.**

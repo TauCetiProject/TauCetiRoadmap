@@ -1094,7 +1094,7 @@ assembly. *Needs:* FrobeniusRestrictedRieszSums §0.1, 2.1, 2.4, 2.7; ClassField
 `isPrincipal_map_hilbertClassField`, `count_relDiscr_eq_finsum_abelianConductor_exponent`); GlobalNumberFields (Completed)
 Layer 2 (the ray-class exact sequence and the class-number formula); NumberFieldArithmetic §6.4 (Completed; the bound
 `v_P(𝔡) ≤ e_P − 1 + v_P(e_P)`) and NumberFieldArithmetic §4.2 (the tower formula); Mathlib `NumberField.exists_ideal_in_class_of_norm_le`;
-ComplexMultiplicationAndExplicitReciprocity §§3.2, 4.3; ShimuraVarieties §5.9; ImaginaryQuadraticClassNumber H3.1;
+ComplexMultiplicationAndExplicitReciprocity §§3.2, 4.3; ShimuraVarieties §5.9; ImaginaryQuadraticClassNumber §3.1;
 EllipticCurves Layer 4; SlopesOfHermitianVectorBundles §3.5.
 
 ### 2.6a Enlarging the field of places

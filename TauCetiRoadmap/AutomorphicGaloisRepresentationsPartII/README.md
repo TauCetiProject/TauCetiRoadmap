@@ -2668,7 +2668,7 @@ IX.4.1, Proposition IX.5.3 and Proposition IX.6.5, pp.327–333; Theorem I.10.1,
   quotient). So `θ*V≇V^∨` integrally, and only `θ*` enters the integral action.
 
 *Needs:* §AG2.6.12 (bundle and Hecke categories);
-LanglandsParameterStacks LP1.7–LP1.8 and LP4.1–LP4.3;
+LanglandsParameterStacks §§1.8–1.9 and §§6.1–6.3;
 SmoothRepresentationsOfLocalGroups SR.6.1–SR.6.3; SchemeAndStackFoundations, quotient stacks;
 EnhancedDerivedSheaves E5; ReductiveGroupsPartII RG2.5; ClassFieldTheory Layer 9.
 
