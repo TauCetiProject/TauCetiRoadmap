@@ -275,7 +275,7 @@ when `M,N` have constant ranks, `det(M(χ)) = det M · χ^{rank M}` when `M` has
 change; the underlying scalar determinant commutes with arbitrary ring base change
 (DDT, §2.1, p. 52; Stacks, §15.120, tag 0FJ9).
 *Needs:* PadicMeasuresIwasawaAlgebras §5.1; EtaleCohomologyFoundations §F.10.3;
-the exterior-power comparison above and §F.4.0's coefficient extension.
+the exterior-power comparison above and EtaleCohomologyFoundations §F.4.0's coefficient extension.
 The bundled determinant-line construction retains its projective carrier; on free carriers
 its scalar action agrees with `LinearMap.det (ρ g)`.
 
@@ -1781,7 +1781,7 @@ vector space `V` over a number field `C`. Fix embeddings `ι∞ : C → ℂ` and
 `v ∤ ℓ`, let `I_v` be the inertia image, `q_v` the residue cardinality and `Φ_v` an arithmetic
 Frobenius lift. Put `P_v(T) = det_C(1 − Tρ(Φ_v) | V^{I_v})`. Prove that inertia invariants commute
 with both coefficient extensions and that the complex Artin factor of AdelicAlgebraicGroups
-AA.2.4 is `L_v(ρ_ℂ,s) = (ι∞(P_v)(q_v^{−s}))⁻¹`, as a meromorphic function of `s`.
+§2.4 is `L_v(ρ_ℂ,s) = (ι∞(P_v)(q_v^{−s}))⁻¹`, as a meromorphic function of `s`.
 Here each embedding acts coefficientwise on `P_v`; no identification of the complex and ℓ-adic
 coefficient spaces is required.
 
@@ -1795,7 +1795,7 @@ arithmetic Frobenius on the original invariant space. Prove the determinant comp
 these identifications. This is the finite-image specialization of Marzec–Neururer, Definition
 5.11, p. 62, and Deligne 1973, 3.5.1, p. 528, and 8.12, p. 572.
 *Needs:* §§1.1–1.2 (continuous representations, coefficient extension and duals), §2.5 (local
-polynomials and exact inertia invariants); AdelicAlgebraicGroups AA.2.4, *convergence-factors*.
+polynomials and exact inertia invariants); AdelicAlgebraicGroups §2.4, *convergence-factors*.
 
 **Checks.**
 - Zero inertia invariants give `P_v = 1` and Artin factor one; the rank-one trivial
@@ -2145,7 +2145,7 @@ For §2.3: PadicLocalLanglandsForGL2Qp §0.3's fundamental characters.
 For §§2.4–2.5: SmoothRepresentationsOfLocalGroups SR.5.2 `wd-linear-substrate`,
 `nilpotent-exp-log`, `wd-complete-coefficients`, `wd-parameter-operations`,
 `full-wd-construction`, `wd-frobenius-semisimplification` and `classical-llc-normalization`.
-For §2.5a: AdelicAlgebraicGroups AA.2.4's finite-image factors, induction and assembly.
+For §2.5a: AdelicAlgebraicGroups §2.4's finite-image factors, induction and assembly.
 For §2.6: Tau Ceti's Krull–Schmidt existence and uniqueness,
 `exists_linearEquiv_directSum_isIndecomposableModule` and `exists_equiv_linearEquiv_of_directSum`.
 For §2.7: AnalyticNumberTheoryPartII §§5.3g, 5.3h and 5.3j; GlobalNumberFields Layers 4–6 and
@@ -3658,7 +3658,7 @@ specializations on `T_ℓ` for `ℓ ≠ char k`
 (Stacks, Lemma 15.13.2, [tag 09ZL](https://stacks.math.columbia.edu/tag/09ZL);
 Silverman, VII.3.1(b), p. 192). *Needs:* the preceding torsion-specialization target;
 SchemeAndStackFoundations §0.14, `henselian_finiteEtale_equivalence`;
-ModularCurves Layers 1C–1D; AbelianSchemesAndArithmeticModuli A1.6 and A3.2.
+ModularCurves Layers 1.3–1.4; AbelianSchemesAndArithmeticModuli A1.6 and A3.2.
 
 **Checks.**
 - For `N = 1`, all four torsion groups are trivial and both maps send the identity to the
@@ -5580,7 +5580,7 @@ AL.1.6.1 identifies §2.7's local-constant product with the root-number factor `
 derives the same equation by Eisenstein theory. With the same primitive conductor and
 archimedean factors, these completions agree on `Re(s) > 1` and hence as meromorphic germs, with
 root number §2.7's `W_H`.
-AdelicAlgebraicGroups AA.2.4 supplies
+AdelicAlgebraicGroups §2.4 supplies
 finite-image Artin factors, induction and meromorphic assembly; §2.5a owns their comparison with
 the geometric-Frobenius local polynomials on the dual ℓ-adic representation. CFSGBasicProperties T1–T2 supplies finite
 fixed-point root calculus and simplicity; §7.12 owns the Hermitian matrix and projective-quotient
@@ -6021,7 +6021,7 @@ and factors Hecke's Gauss-sum root number for every unitary character independen
 continuation. The downstream AutomorphicLFunctionsAndLocalFactors AL.1 and AutomorphicSpectralTheory
 §1.15c compare it with a functional-equation constant.
 
-AdelicAlgebraicGroups AA.2.4, *convergence-factors*, supplies finite-image complex Artin factors,
+AdelicAlgebraicGroups §2.4, *convergence-factors*, supplies finite-image complex Artin factors,
 their ramified induction identity, Artin–Hecke comparison and global meromorphic assembly.
 Section 2.5a compares those factors with §2.5's local polynomials over a common number field
 with specified complex and ℓ-adic embeddings: the geometric lift on the dual ℓ-adic representation
@@ -6059,7 +6059,7 @@ is computed directly. The automorphism-group input to the verification lemmas re
 | Projective-unitary simplicity | CFSGBasicProperties T1–T2; Mathlib rank-two simplicity | §7.12 owns the Hermitian matrix, centre and quotient comparison with the valid derived central quotient at fixed-field parameter `q`, and transports supplied simplicity. Rank two uses `PSL₂(F_q)`; the small exceptions and rank one are direct checks. |
 | Arithmetic character constants and root numbers | §2.7 here, `local-constant-gauss-sum` and `root-number-product-formula` | Finite Gauss-sum definitions and identities for all local quasi-characters and global unitary characters, independent of analytic functional equations. |
 | Finite-order character globalisation | §2.7 here, **Finite-order character globalisation** | Grunwald–Wang's finite-order character-extension corollary, with unrestricted exponent and auxiliary ramification, uses ClassFieldTheory Layers 7, 9 and 11–12's reciprocity. |
-| Finite-image Artin factors and meromorphic assembly | AdelicAlgebraicGroups AA.2.4, *convergence-factors* | §2.5a owns the coefficient-extension and Frobenius comparison with §2.5's local polynomials on dual ℓ-adic representations. |
+| Finite-image Artin factors and meromorphic assembly | AdelicAlgebraicGroups §2.4, *convergence-factors* | §2.5a owns the coefficient-extension and Frobenius comparison with §2.5's local polynomials on dual ℓ-adic representations. |
 | Categorical duality trace | PivotalSpherical §Layer 2 / Left and right trace (`leftTrace`, `rightTrace`, common spherical `trace`); AdicSpacesPartIII §R3.8 / *projective-trace-realization*, `LinearMap.projectiveTrace_eq_categoricalTrace` | §7.2 consumes the supplied finite-projective symmetric-duality comparison and identification of `End_A(A)` with `A`. |
 | Concrete projective contraction trace | AdicSpacesPartIII §R3.8 / *projective-module-trace* and *projective-trace-realization*, `LinearMap.projectiveTrace`, `LinearMap.projectiveTrace_eq_trace` | §7.2 transports the supplied trace to continuous representations through the *ContinuousRep.endTrace* consumer alias and owns the trace-zero adjoint and pairing consequences. The contraction formula gives finite-free compatibility with Mathlib without assuming finite projective modules are free. |
 
