@@ -161,7 +161,7 @@ One proof route is as follows. Apply the cofinal plus comparison to S. Both func
 - The two maps are maps of spectra before any Galois action is imposed; c_B is not declared Galois-equivariant on all KSp groups.
 - The alternating form on ℤ² with matrix [[0,2],[−2,0]] has determinant 4 and elementary divisor 2, so it is not an object of S; every alternating 3×3 integer matrix has determinant 0, so S has no object of odd rank. The hyperbolic functor sends ℤ to h and −1∈GL₁(ℤ) to diag(−1,−1)∈Sp₂(ℤ), and the forgetful functor sends h to ℤ², so c_B H([ℤ])=2[ℤ].
 
-*Needs:* SymplecticGeometry, CotangentLagrangian §§C2.0–C2.1; StableHomotopyKTheory §§3.27, 4.16–4.18; AbelianSchemesAndArithmeticModuli §A5.4; HermitianKTheoryOfPoincareCategories §§0.5, 8.1, 8.3; GeometryOfNumbersAndQuadraticArithmetic §§6.5–6.8a, 6.10a–6.11; GeneralizedCohomology G5.4–G5.6 and TopologicalKTheory T4–T5, T7; `TauCeti.SymplecticForm.exists_compatible`.
+*Needs:* SymplecticGeometry, CotangentLagrangian §§2.0–2.1; StableHomotopyKTheory §§3.27, 4.16–4.18; AbelianSchemesAndArithmeticModuli §A5.4; HermitianKTheoryOfPoincareCategories §§0.5, 8.1, 8.3; GeometryOfNumbersAndQuadraticArithmetic §§6.5–6.8a, 6.10a–6.11; GeneralizedCohomology G5.4–G5.6 and TopologicalKTheory T4–T5, T7; `TauCeti.SymplecticForm.exists_compatible`.
 
 ### 1.2 Bott-inverted symplectic K-theory
 

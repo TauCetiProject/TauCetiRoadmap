@@ -710,7 +710,7 @@ For bounded prisms define `FormalQCoh(Spf A)=D_(p,I)-comp(A)` and identify it wi
 
 **Proof route.** Establish affine enhanced faithfully flat descent using module descent and convergent truncation towers, then take the monoidal pointwise limits (SAG Proposition 6.2.3.1, p.492). Tensor associativity and completion prove the affine formulas; completed faithfully flat descent gives the formal Čech descriptions. Duality gives the projection formula for dualizable coefficients.
 
-*Needs:* EnhancedDerivedSheaves §§E0.4, E2.6–E2.7, E5:abstract.2–E5:abstract.4; DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §1.22; SchemeAndStackFoundations §§1.1, 1.18, 1.21; AlgebraicVectorBundles §§L0A–L0B for ordinary module/sheaf conventions.
+*Needs:* EnhancedDerivedSheaves §§E0.4, E2.6–E2.7, E5:abstract.2–E5:abstract.4; DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §1.22; SchemeAndStackFoundations §§1.1, 1.18, 1.21; AlgebraicVectorBundles Layers 1–2 for ordinary module/sheaf conventions.
 
 ### 4.1 The absolute prismatic site of a p-adic formal scheme
 
@@ -1920,7 +1920,7 @@ Over perfect `(A,I)`, let C consist of symmetric monoidal `G:Sm_(A/I)→D̂(A)` 
 
 (BS22, Theorem 18.2; p. 122; BS22, Theorem 18.2, the sentence after it; p. 122; BS22, Lemma 18.3 and its proof; p. 122; BS22, §18, introduction; p.122.)
 
-*Needs:* PrismaticCohomology §2.1, PerfectoidSpaces §P4.15.3, PrismaticCohomology §2.17, PrismaticCohomology §1.19, PrismaticCohomology §1.4, PrismaticCohomology §0.65, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.55, PrismaticCohomology §0.81, DerivedDeRhamCohomology §§5.1–5.7, EnhancedDerivedSheaves §E5:abstract.1, §5.13, §5.23, PrismaticCohomology §0.56.
+*Needs:* PrismaticCohomology §2.1, PerfectoidSpaces §P4.15.3, PrismaticCohomology §2.17, PrismaticCohomology §1.19, PrismaticCohomology §1.4, PrismaticCohomology §0.65, PerfectoidSpaces §P4.15.2, PrismaticCohomology §0.55, PrismaticCohomology §0.81, DerivedDeRhamCohomology §§5.1–5.7, EnhancedDerivedSheaves §E5:abstract.1; §5.13, §5.23, PrismaticCohomology §0.56.
 
 **Checks.**
 
