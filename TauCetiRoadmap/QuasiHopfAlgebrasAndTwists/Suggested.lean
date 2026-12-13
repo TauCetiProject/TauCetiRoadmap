@@ -32,7 +32,7 @@ structure QuasiData (k H : Type*) [Field k] [Ring H] [Algebra k H] where
   counit : H →ₐ[k] k
   Φ : (H ⊗[k] (H ⊗[k] H))ˣ
 
-/-- Full normalized quasi-bialgebra laws, including the actual pentagon. -/
+/-- Full normalized quasi-bialgebra laws, including the pentagon. -/
 def IsQuasiBialgebra (q : QuasiData k H) : Prop :=
   (∀ h : H, map (AlgHom.id k H) q.comul (q.comul h) =
     (q.Φ : H ⊗[k] (H ⊗[k] H)) *

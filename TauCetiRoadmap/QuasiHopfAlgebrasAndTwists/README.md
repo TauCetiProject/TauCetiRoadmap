@@ -561,7 +561,7 @@ normalized μ_n-valued 3-cocycle. Group multiplication tables on each
 fixed finite type form a finite set; the full group equations restrict
 that set, and §4.4's finite-root comparison covers all cocycle classes.
 Restrict by the exact projective-simple rank of §4.3. Prove both validity
-of every listed pair and coverage of every allowed pair, hence
+of every pair of the finite family and coverage of every allowed pair, hence
 finiteness up to group isomorphism and U(1)-cohomology. At R=0 there
 are no pairs, since r_α≥1; do not evaluate the R≥1 bound at Q=0.
 
