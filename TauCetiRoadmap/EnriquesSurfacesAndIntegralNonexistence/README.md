@@ -28,7 +28,7 @@ In fibre tables, E_n is a smooth elliptic curve over F₂ with n rational points
 
 The component intersection graph records vertices and total intersection numbers. It does not distinguish individual conjugate nodes or branches of a node. Thus descent of this graph is compatible with nonsplit I₁ or I₂ fibres; it does not turn Ĩ_n into I_n.
 
-The Enriques API below is specified in prose. In `Suggested.lean` the corresponding representative names live under `TauCetiRoadmap.EnriquesSurfacesAndIntegralNonexistence`. Its matrices and dyadic representative function have real bodies on existing carriers. The geometric objects and theorems are specified here; the Lean module docstring identifies their missing carriers.
+The Enriques API below is specified in prose. The lattice and dyadic statements of §§1.26, 3.6 and 6.1–6.3 are proved in the pinned Tau Ceti, whose declarations those sections name, so `Suggested.lean` states none of them. The geometric objects and theorems are specified here; the Lean module docstring identifies their missing carriers.
 
 ## Layer 0: geometric Enriques surfaces and their numerical lattice
 
@@ -65,7 +65,7 @@ k is algebraically closed; Y/k is a geometric Enriques surface.
 
 Extend the numerical-lattice comparison to characteristic two: the intersection pairing on geometric Num(Y) is even, unimodular and has signature (1,9). As an integral lattice it is isometric to U⊕E₈(−1), where U has off-diagonal entries one and diagonal entries zero.
 
-In characteristic two descend divisor intersection through Pic^τ and prove freeness, evenness, integral perfectness and Hodge-index signature on Num(Y); combine this with EnriquesSurfaces E1b–E1e in the other characteristics. The identification with U ⊕ E₈(−1) then follows from the classification contract under Exact supplier contracts. In particular perfectness is a geometric theorem, not a consequence of the rank alone. ([SCH23](#references), §4, p. 12)
+In characteristic two descend divisor intersection through Pic^τ and prove freeness, evenness, integral perfectness and Hodge-index signature on Num(Y); combine this with EnriquesSurfaces §§1.2–1.5 in the other characteristics. The identification with U ⊕ E₈(−1) then follows from the classification contract under Exact supplier contracts. In particular perfectness is a geometric theorem, not a consequence of the rank alone. ([SCH23](#references), §4, p. 12)
 
 *Needs:* [0.3](#03-enriques-numerical-and-cohomological-invariants); SchemeAndStackFoundations, §§5.9–5.10; IntegralLattices, Layer 6, milestone 6A (indefinite classification); `TauCeti.IntegralLattice`; `TauCeti.IntegralLattice.hyperbolicPlane`; `TauCeti.IntegralLattice.typeE₈RootLattice`; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
@@ -175,7 +175,7 @@ k is algebraically closed; Y/k is a geometric Enriques surface. D is an effectiv
 
 Extend nodal reflection reduction to characteristic two: if D is effective with D²≥0 on a geometric Enriques surface in that characteristic, there are a nef divisor D′ and nonnegative integers a_i with D linearly equivalent to D′+Σa_iR_i for (−2)-curves R_i. The nef representative in the nodal Weyl orbit is unique and D′²=D².
 
-Combine the characteristic-two theorem with EnriquesSurfaces E1f in other characteristics. Reflect in a nodal class with negative intersection, extracting a nonnegative effective nodal multiple. Use termination of the reflection process and uniqueness of the nef representative in the nodal Weyl orbit, not only the abstract signature. MMV22 quotes the result without proof; a complete proof is part of this target. ([MMV22](#references), §2.1, Lemma 2.3, p. 4)
+Combine the characteristic-two theorem with EnriquesSurfaces §1.6 in other characteristics. Reflect in a nodal class with negative intersection, extracting a nonnegative effective nodal multiple. Use termination of the reflection process and uniqueness of the nef representative in the nodal Weyl orbit, not only the abstract signature. MMV22 quotes the result without proof; a complete proof is part of this target. ([MMV22](#references), §2.1, Lemma 2.3, p. 4)
 
 *Needs:* [0.4](#04-the-enriques-numerical-lattice); [1.2](#12-2-curve-and-two-section-on-an-enriques-surface); SchemeAndStackFoundations, §§5.9–5.10; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
@@ -185,7 +185,7 @@ k is algebraically closed; Y/k is a geometric Enriques surface.
 
 In characteristic two, prove that every Enriques surface over an algebraically closed field has a genus-one fibration to P¹.
 
-Together with EnriquesSurfaces E1f this gives existence in every characteristic. Use the numerical U⊕E₈(−1) lattice to find an effective nef primitive isotropic class by Riemann–Roch and reflections; apply the half-fibre linear-system theorem. The reflection/effectivity theorem is a separate geometric proof obligation, not a consequence of abstract lattice isometry alone. ([SCH23](#references), Proposition 4.1, p. 12; [MMV22](#references), §2.1, Lemmas 2.1–2.4, pp. 3–4)
+Together with EnriquesSurfaces §1.6 this gives existence in every characteristic. Use the numerical U⊕E₈(−1) lattice to find an effective nef primitive isotropic class by Riemann–Roch and reflections; apply the half-fibre linear-system theorem. The reflection/effectivity theorem is a separate geometric proof obligation, not a consequence of abstract lattice isometry alone. ([SCH23](#references), Proposition 4.1, p. 12; [MMV22](#references), §2.1, Lemmas 2.1–2.4, pp. 3–4)
 
 *Needs:* [0.4](#04-the-enriques-numerical-lattice); [1.3](#13-curves-of-canonical-type-on-an-enriques-surface-induce-genus-one-fibrations); [1.4](#14-nef-primitive-isotropic-half-fibres); [1.5](#15-nef-reduction-by-nodal-reflections); SchemeAndStackFoundations, §§5.9–5.10; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
@@ -527,7 +527,9 @@ Nef isotropic classes lie in the same closed positive cone. If their intersectio
 
 For every geometric Enriques Y and effective divisor D with D²>0, prove that D is linearly equivalent to D₁+D₂ with nonzero effective Dᵢ and Dᵢ²≥0 (Lang1983, Theorem 4.1, printed p. 62; Lang1983 line 757). No classical or generic-Pic⁰-order hypothesis is imposed.
 
-Define `enriquesNumericalLattice` as the native orthogonal sum of the hyperbolic plane and the negated E₈ root lattice `IntegralLattice.typeE₈RootLattice`. For h,d in this integral carrier L=U⊕E₈(−1), with h²>0, d²>0 and d·h>0, prove `positive_cone_decomposition`: d=d₁+d₂ with nonzero integral dᵢ, dᵢ²≥0 and dᵢ·h>0 (Lang1983, Theorem 4.2, printed p. 62; Lang1983 line 760). The numerical theorem is independent of any chosen fibration. The model uses the native integral pairing, rather than the entire rational ambient space.
+Define the Enriques lattice as the native orthogonal sum of the hyperbolic plane and the negated E₈ root lattice `IntegralLattice.typeE₈RootLattice`. For h,d in this integral carrier L=U⊕E₈(−1), with h²>0, d²>0 and d·h>0, prove the positive-cone decomposition d=d₁+d₂ with nonzero integral dᵢ, dᵢ²≥0 and dᵢ·h>0 (Lang1983, Theorem 4.2, printed p. 62; Lang1983 line 760). The numerical theorem is independent of any chosen fibration. The model uses the native integral pairing, rather than the entire rational ambient space.
+
+*In Tau Ceti:* (the numerical decomposition) `TauCeti.IntegralLattice.enriquesNumericalLattice`, `TauCeti.IntegralLattice.exists_eq_add_enriquesNumericalLattice`.
 
 Its API consists of the following facts.
 
@@ -928,17 +930,19 @@ e,a,b lie in {0,1}; dyadic representatives live in Q× and are embedded in Q₂�
 
 For e,a,b∈{0,1}, dyadicRepresentative(e,a,b)=(−1)^e2^a5^b∈Q×. After embedding in Q₂ these eight numbers represent distinct square classes, and every nonzero dyadic number has a unique represented class.
 
+*In Tau Ceti:* `TauCeti.dyadicRepresentative`, `TauCeti.existsUnique_isSquare_div_dyadicRepresentative`.
+
 Specialize the existing local-field unit filtration to Q₂: valuation parity gives a, odd units modulo eight give e,b. For units congruent to one modulo eight, apply the existing strong Hensel theorem to the square equation. Unramified quadratic class five has the étale integral equation z²−z−1. ([SCH23](#references), Proposition 5.5, pp. 15–16, for the canonical-cover application; the explicit four-twist comparison is the strengthened argument specified in this layer.)
 
 Its API consists of the following facts.
 
-- `dyadicRepresentative`: The explicit rational number (−1)^e2^a5^b, with each exponent Fin 2.
+- The representative function: the explicit rational number (−1)^e2^a5^b, with each exponent Fin 2.
 
 - Each representative is nonzero.
 
 - The representative is u(e,a) times 5^b.
 
-- `dyadic_square_classes`: For x∈Q₂× there is a unique triple (e,a,b) for which x/representative(e,a,b) is a square.
+- The square-class theorem: for x∈Q₂× there is a unique triple (e,a,b) for which x/representative(e,a,b) is a square.
 
 **Checks.**
 
@@ -1004,7 +1008,7 @@ k is algebraically closed; Y/k is a geometric Enriques surface. The canonical Ca
 
 For an ordinary geometric Enriques surface in characteristic two, prove that its canonical étale torsor is a connected smooth K3 surface.
 
-Combine this ordinary characteristic-two result with EnriquesSurfaces E1a outside characteristic two. The canonical inclusion is nonzero, so the étale double torsor is connected. Étaleness gives smoothness, pullback trivializes ω and Euler characteristic doubles to two; coherent duality gives H¹(O)=0. Use the shared K3 definition from K3SurfacesAndSymplecticBoundedness, including its proper/projective bridge. Do not rename the singular K3-like local covers as K3 surfaces. ([SCH23](#references), §4, p. 13, and Proposition 5.5, pp. 15–16, using the canonical-cover theorem.)
+Combine this ordinary characteristic-two result with EnriquesSurfaces §1.1 outside characteristic two. The canonical inclusion is nonzero, so the étale double torsor is connected. Étaleness gives smoothness, pullback trivializes ω and Euler characteristic doubles to two; coherent duality gives H¹(O)=0. Use the shared K3 definition from K3SurfacesAndSymplecticBoundedness, including its proper/projective bridge. Do not rename the singular K3-like local covers as K3 surfaces. ([SCH23](#references), §4, p. 13, and Proposition 5.5, pp. 15–16, using the canonical-cover theorem.)
 
 *Needs:* [2.4](#24-family-of-canonical-coverings); [0.2](#02-numerically-trivial-picard-group-of-an-enriques-surface); [1.10](#110-tame-double-fibres-and-canonical-bundle); [1.12](#112-ordinary-enriques-surfaces); SchemeAndStackFoundations, §§2.6 and 2.20; K3SurfacesAndSymplecticBoundedness §§1.1–1.3; EnriquesSurfaces §§1.1–1.6 for the characteristic-not-two specialization.
 
@@ -1454,17 +1458,19 @@ The two explicit integer matrices have indices Fin 10 and are realized on the st
 
 Define firstGram=N₁ and secondGram=N₂ on Fin 10 with the two ordered bases in [6.2](#62-first-ten-curve-lattice-discriminant) and [6.3](#63-second-ten-curve-lattice-discriminant). Construct firstLattice and secondLattice with IntegralLattice.ofGramMatrix and Pi.basisFun over Q, retaining its full Z-carrier. The matrices are symmetric and even, have determinant −4, and induce their displayed entries on the native carrier basis.
 
+*In Tau Ceti:* `TauCeti.EnriquesTenCurve.firstGram`, `TauCeti.EnriquesTenCurve.secondGram`, `TauCeti.EnriquesTenCurve.firstLattice`, `TauCeti.EnriquesTenCurve.secondLattice`, `TauCeti.EnriquesTenCurve.firstGram_isSymm`, `TauCeti.EnriquesTenCurve.secondGram_isSymm`, `TauCeti.EnriquesTenCurve.det_firstGram`, `TauCeti.EnriquesTenCurve.det_secondGram`, `TauCeti.EnriquesTenCurve.isEven_firstLattice`, `TauCeti.EnriquesTenCurve.isEven_secondLattice`.
+
 Enter the integer matrices rather than a new abstract lattice record. Their D₈ chain has edges (C₁,C₂),…,(C₅,C₆),(C₆,C₇),(C₆,C₈). N₁ adds R²=−2, R·C₄=R·F=1; N₂ has the orthogonal U block F′·F=1. Invoke native Gram constructor and basis-pairing theorem. Exact rational elimination verifies both inverses against (14),(16), determinant −4 and rank eight modulo two. The latter with determinant absolute value four proves Smith factors 1⁸,2,2. Verify the dual norm coefficients and the fifteen incidence cosets with the native half-norm convention. ([SCH23](#references), §12, matrices (14), (16), author pp. 41–44)
 
 Its API consists of the following facts.
 
-- `firstGram`: N₁ in basis (C₁,…,C₈,R,F), with the explicit entries stated above.
+- firstGram: N₁ in basis (C₁,…,C₈,R,F), with the explicit entries stated above.
 
-- `secondGram`: N₂ in basis (C₁,…,C₈,F′,F), D₈(−1)⊕U.
+- secondGram: N₂ in basis (C₁,…,C₈,F′,F), D₈(−1)⊕U.
 
-- `firstLattice`: The native IntegralLattice.ofGramMatrix of N₁ on Q¹⁰.
+- firstLattice: The native IntegralLattice.ofGramMatrix of N₁ on Q¹⁰.
 
-- `secondLattice`: The native IntegralLattice.ofGramMatrix of N₂ on Q¹⁰.
+- secondLattice: The native IntegralLattice.ofGramMatrix of N₂ on Q¹⁰.
 
 - Both displayed matrices are symmetric; their symmetry proofs are constructor arguments.
 
@@ -1514,7 +1520,9 @@ Let Y/k be geometric Enriques. Assume a simple I₄* fibre C₀+C₁+2(C₂+⋯+
 
 Construct the integral Gram lattice using the native ofGramMatrix, compute determinant, inverse and Smith data exactly, and compare the chosen geometric classes with that basis. Use the native discriminant cardinality and index-square formula for the embedding in Num(Y). Translate full norm modulo 2Z to the built half-norm modulo Z; do not define another discriminant form. ([SCH23](#references), §12 matrix(14), pp. 41–42)
 
-The native headline `firstLattice_discriminant_group` asserts that its discriminant group has order four and exponent two, so it is isomorphic to ZMod 2 × ZMod 2; order four alone would also admit ZMod 4. The lattice is even and has exactly three isotropic classes, including zero; the two nonzero isotropic classes are the spinors.
+The native headline for firstLattice asserts that its discriminant group has order four and exponent two, so it is isomorphic to ZMod 2 × ZMod 2; order four alone would also admit ZMod 4. The lattice is even and has exactly three isotropic classes, including zero; the two nonzero isotropic classes are the spinors.
+
+*In Tau Ceti:* (the native headline) `TauCeti.EnriquesTenCurve.natCard_discriminantGroup_firstLattice`, `TauCeti.EnriquesTenCurve.exponent_discriminantGroup_firstLattice`.
 
 **Checks.**
 
@@ -1539,7 +1547,9 @@ Let Y/k be geometric Enriques with affine D₈ curves C₀,…,C₈ and a furthe
 
 Use the native Gram lattice, exact inverse (16), Smith/cardinality and even-overlattice classification. Determine the two allowed index-two even extensions. The generic degree part is split off separately and is not included in this order-two quotient. ([SCH23](#references), §12 matrix(16), p. 43)
 
-The native headline `secondLattice_discriminant_group` asserts that its discriminant group has order four and exponent two, so it is isomorphic to ZMod 2 × ZMod 2. The second model is even and has exactly three isotropic classes, including zero and the two spinors.
+The native headline for secondLattice asserts that its discriminant group has order four and exponent two, so it is isomorphic to ZMod 2 × ZMod 2. The second model is even and has exactly three isotropic classes, including zero and the two spinors.
+
+*In Tau Ceti:* (the native headline) `TauCeti.EnriquesTenCurve.natCard_discriminantGroup_secondLattice`, `TauCeti.EnriquesTenCurve.exponent_discriminantGroup_secondLattice`.
 
 *Needs:* [0.4](#04-the-enriques-numerical-lattice); [6.2](#62-first-ten-curve-lattice-discriminant); `TauCeti.IntegralLattice.discriminantQuadraticMap`; [6.1](#61-the-two-integral-gram-models).
 
@@ -1777,7 +1787,7 @@ For supersingular Y use [8.2](#82-supersingular-enriques-surfaces-do-not-lift-to
 
 ### 8.3a Characteristic-zero lifting after a finite Witt extension
 
-For every geometric Enriques surface Y/k in characteristic two, prove that there is a finite extension V of W(k), a complete DVR with residue field k, and a smooth proper projective V-scheme with special fibre Y. Together with EnriquesSurfaces E1a in characteristic greater than two, this gives the finite-Witt-extension lifting theorem in every positive characteristic. Thus the miniversal deformation formally lifts to characteristic zero (CDL2021, 2024 draft Theorem 5.11.5, printed pp. 610–611; CDL2021 lines 28665–28696).
+For every geometric Enriques surface Y/k in characteristic two, prove that there is a finite extension V of W(k), a complete DVR with residue field k, and a smooth proper projective V-scheme with special fibre Y. Together with EnriquesSurfaces §1.1 in characteristic greater than two, this gives the finite-Witt-extension lifting theorem in every positive characteristic. Thus the miniversal deformation formally lifts to characteristic zero (CDL2021, 2024 draft Theorem 5.11.5, printed pp. 610–611; CDL2021 lines 28665–28696).
 
 Prove this independently of §8.4. The Enriques deformation calculation of CDL2021 Theorem 5.11.4 supplies the characteristic-zero branch in characteristic two; its construction, rather than the regularity conclusion of §8.4, is part of this target. Lift an ample line bundle after the finite extension using the Enriques polarized deformation argument, retaining compatible smooth proper levels Y_n over V/(π^(n+1)) and line bundles L_n with ample L₀. Apply AdicSpacesPartIII F0.6 to obtain the proper formal scheme and its invertible sheaf, and F0.8's grothendieck-algebraization with its ample-line conclusion to construct the projective V-scheme and line bundle. The flatness and smoothness comparisons in the supplier contract make this algebraization smooth over V. The ramified base is essential; this does not imply a W₂(k)-lift.
 
@@ -1850,7 +1860,7 @@ Any later work on Enriques surfaces over arbitrary fields, for instance over the
 
 This roadmap owns the coherent Enriques invariants, its numerical intersection lattice, half-fibres and Enriques-specific two-sections, the characteristic-two type distinctions, conductrix and exceptionality, families and canonical coverings, and the Enriques applications of numerical descent. It owns the four-global-twist comparison, the Enriques-to-Jacobian comparison, the configuration exclusions, and the lifting and nonexistence theorems. Its statements concern actual schemes, algebraic spaces, line bundles and cohomology groups.
 
-EnriquesSurfaces E0–E1f develops the geometric characteristic-not-two invariants, numerical lattice, canonical étale cover, lifting, half-fibres and nodal reflection reduction. Its core stops before the characteristic-two types and arithmetic descent. The variants here add characteristic two, arbitrary ground fields or algebraic-space families; their characteristic-not-two geometric specializations use that interface.
+EnriquesSurfaces §§0.1–0.3 and 1.1–1.6 develop the geometric characteristic-not-two invariants, numerical lattice, canonical étale cover, lifting, half-fibres and nodal reflection reduction. Its core stops before the characteristic-two types and arithmetic descent. The variants here add characteristic two, arbitrary ground fields or algebraic-space families; their characteristic-not-two geometric specializations use that interface.
 
 The following material has other owners and is used through their interfaces.
 
@@ -1869,7 +1879,7 @@ The Enriques geometric invariants, primitive-nef linear-system theorem, nodal re
 
 ### From Mathlib
 
-Use Mathlib at `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52` for the representative Lean signatures.
+Use Mathlib at `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52` for the declarations below.
 
 - `Pi.basisFun`, `Mathlib/LinearAlgebra/StdBasis.lean`, supplies the standard basis of a finite coordinate-function module. In Layer 6 use `Pi.basisFun ℚ (Fin 10)`.
 - `bijective_algebraMap_int_of_finite_of_unramified`, `Mathlib/NumberTheory/NumberField/ExistsRamified.lean`, says that the integer algebra map into a finite unramified faithful ℤ-algebra that is a domain is bijective. The passage from a general finite étale ℤ-algebra to its domain factors, and then to the triviality of π₁(Spec ℤ), uses the scheme-theoretic decomposition contract below.
@@ -1887,7 +1897,7 @@ The **AlgebraicVectorBundles** tensor and relative-Spec interface is used to for
 
 ### From TauCetiRoadmap.EnriquesSurfaces
 
-Use E0 for the surface/curve restriction and field-extension adapters on the shared Cartier-divisor and line-bundle carriers. E1a supplies coherent vanishing, the numerical Picard kernel, the canonical étale K3 cover and a projective W(k)-lift in characteristic greater than two; E1b–E1e supplies the integral numerical pairing and its U ⊕ E₈(−1) isometry outside characteristic two. E1f supplies geometric genus-one existence, half-fibres, the two tame double fibres and effective-root reflection reduction on that same characteristic-not-two domain. Here §§0.2–0.4, 1.1–1.10, 3.10 and 8.3a extend those results to characteristic two or arbitrary fields as stated. No positive-characteristic-two conclusion is inferred from those imports.
+Use EnriquesSurfaces §§0.1–0.3 for the surface/curve restriction and field-extension adapters on the shared Cartier-divisor and line-bundle carriers. Its §1.1 supplies coherent vanishing, the numerical Picard kernel, the canonical étale K3 cover and a projective W(k)-lift in characteristic greater than two; its §§1.2–1.5 supply the integral numerical pairing and its U ⊕ E₈(−1) isometry outside characteristic two. Its §1.6 supplies geometric genus-one existence, half-fibres, the two tame double fibres and effective-root reflection reduction on that same characteristic-not-two domain. Here §§0.2–0.4, 1.1–1.10, 3.10 and 8.3a extend those results to characteristic two or arbitrary fields as stated. No positive-characteristic-two conclusion is inferred from those imports.
 
 Use InverseGaloisAndArithmeticFundamentalGroups §IG.0.3 on Spec ℤ: its normality, connectedness and local Noetherianity allow finite monodromy for the integral numerical local system, and its finite étale trivializing cover becomes trivial by the stated unramified-algebra theorem.
 
@@ -1904,7 +1914,7 @@ Use InverseGaloisAndArithmeticFundamentalGroups §IG.0.3 on Spec ℤ: its normal
 - **AlgebraicModuliForArithmeticGeometryPartII** §§0.3, 1.1 and 1.3 supply the numerical group Pic/Pic^τ of a proper scheme over a field or a Noetherian base and the invariance of numerical triviality under field extension, and §2.5 identifies Pic^τ over a field with the numerically trivial classes; §§2.3, 3.2 and 3.3 use them. Its §3.7 supplies descent of contractions under a constant numerical local system (SCH23, Theorem 1.3), and §§4.8–4.10 fibre-graph descent, rationality of the image of a reducible fibre and label descent (SCH23, Theorem 2.1), over any field; §§4.5, 4.7 and 5.2, and §8.6 through §§5.1 and 5.3, use these fibre statements over F₂ in their finite-field form for genus-one fibrations, NeronModelsAndSemistableAbelianVarietiesPartII §2.9, which their *Needs:* lines cite.
 - **SmallRamificationAndAbelianVarietyBaseCasesPartII** §3.3 supplies Fontaine's vanishing Hʲ(X,Ωⁱ)=0 for i≠j and i+j≤3 for a smooth proper ℚ-scheme with proper smooth ℤ_p-scheme models at every prime (§3.2 is its Witt-local form), and §4.2 its K3 form: a smooth proper ℚ-scheme whose geometric base change satisfies the shared K3 predicate has, for some prime p, no proper smooth model over W(F̄_p), hence none over ℤ_p. §3.13 applies §4.2 to the K3 generic fibre and the ℤ_p-models of §3.11.
 
-The pinned dyadic-unit inputs are `TauCeti.exists_eq_neg_one_pow_mul_five_pow_mul_sq` and `TauCeti.isSquare_coe_iff_mem_unitsPrincipal_three` in `TauCeti/NumberTheory/Padics/SerreSigns.lean`. The full eight-class count is `TauCeti.card_squareClasses_padic_two` in `TauCeti/NumberTheory/LocalField/SquareClass.lean`. Layer 3 supplies the explicitly ordered representative comparison and the canonical-twist comparison, rather than a second square-class group or cardinality theorem. The native Cartier duality is in `TauCeti/AlgebraicGeometry/AffineGroupScheme/CartierDuality/FiniteLocallyFree.lean`; `TauCeti.AlgebraicGeometry.LineBundleClass` is in `TauCeti/AlgebraicGeometry/LineBundle/Class.lean`, `Scheme.CartierDivisor.toLineBundleClassHom` is in `TauCeti/AlgebraicGeometry/CartierDivisor/Picard.lean`, the regular-curve `LineBundleClass.eulerDegreeHom` and `LineBundleClass.picZero` are in `TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/PicZero.lean`, and `rigidifiedPicardFunctor` is in `TauCeti/AlgebraicGeometry/PicardFunctor/Rigidified.lean`.
+The pinned dyadic-unit inputs are `TauCeti.exists_eq_neg_one_pow_mul_five_pow_mul_sq` and `TauCeti.isSquare_coe_iff_mem_unitsPrincipal_three` in `TauCeti/NumberTheory/Padics/SerreSigns.lean`. The full eight-class count is `TauCeti.card_squareClasses_padic_two` in `TauCeti/NumberTheory/LocalField/SquareClass.lean`. The explicitly ordered representative comparison of §3.6 is `TauCeti.existsUnique_isSquare_div_dyadicRepresentative` in `TauCeti/NumberTheory/Padics/SquareClassRepresentatives.lean`, and Layer 3 supplies the canonical-twist comparison; neither restates the square-class group or its cardinality. The native Cartier duality is in `TauCeti/AlgebraicGeometry/AffineGroupScheme/CartierDuality/FiniteLocallyFree.lean`; `TauCeti.AlgebraicGeometry.LineBundleClass` is in `TauCeti/AlgebraicGeometry/LineBundle/Class.lean`, `Scheme.CartierDivisor.toLineBundleClassHom` is in `TauCeti/AlgebraicGeometry/CartierDivisor/Picard.lean`, the regular-curve `LineBundleClass.eulerDegreeHom` and `LineBundleClass.picZero` are in `TauCeti/AlgebraicGeometry/WeilDivisor/Scheme/PicZero.lean`, and `rigidifiedPicardFunctor` is in `TauCeti/AlgebraicGeometry/PicardFunctor/Rigidified.lean`.
 
 ## References
 
