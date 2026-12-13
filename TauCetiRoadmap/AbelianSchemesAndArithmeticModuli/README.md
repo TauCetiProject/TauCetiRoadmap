@@ -3077,7 +3077,7 @@ locally Noetherian approximations, with the polarizations and their equations re
 For `E` with
 `j = 1728` over `ℂ`, `Aut(E, λ) = μ₄` and `[i]` acts nontrivially on `E[3]`. *Needs:* A1.2, A3.4, A3.8, A6.7,
 A6.11, A6.14; A0.3(4) (`homAndIsomSchemes`), A2.2, A2.6;
-AlgebraicModuliForArithmeticGeometry Layer 5 §5.2; ModularCurves 0.5 (approximation and descent).
+AlgebraicModuliForArithmeticGeometry §5.2; ModularCurves 0.5 (approximation and descent).
 
 Prove the algebraic tool eq_one_of_root_of_unity: over a field `F` of characteristic
 zero, if `π` is integral over `ℤ`, `n : ℤ` satisfies `3 ≤ n`, `ζ = 1 + nπ`, and
@@ -3299,8 +3299,8 @@ contains infinitely many `[n]`, with graphs of distinct Hilbert polynomials, so 
 fail; for elliptic curves `E`, `E′` over a field with no homomorphism between them over an algebraic
 closure, the Hom functor is the zero group, represented by the base, and is finite. A jump of the
 endomorphism ring of a special fibre does not lift every special homomorphism. *Needs:* A0.3, A1.2,
-A1.8, A2.6, A2.8, A3.2, A5.6, A6.7, finiteEtaleHomExtension above; AlgebraicModuliForArithmeticGeometry Layer 2 §2.1,
-Layer 3 §3.4.
+A1.8, A2.6, A2.8, A3.2, A5.6, A6.7, finiteEtaleHomExtension above; AlgebraicModuliForArithmeticGeometry §§2.1,
+3.4.
 
 **Checks.**
 
@@ -3504,7 +3504,7 @@ not freely available; its proof in the affine-neighbourhood form is part of this
 with `K`-points `L^×`. For inseparable `L/K` it is not a torus: `L ⊗_K K̄` has a nonzero nilradical `N`,
 and `1 + N` gives a nontrivial unipotent subgroup over `K̄`. For `K = 𝔽₂(s)` and `L = K(√s)`,
 `L ⊗_K K̄ ≅ K̄[ε]/(ε²)`, and by base change `Res_{L/K} 𝔾_m` becomes `𝔾_m × 𝔾_a` over `K̄` through
-`a + bε ↦ (a, b/a)`. The separable case, where it is a torus, is A6.31. *Needs:* A2.1; AlgebraicModuliForArithmeticGeometry Layer 3 §3.4.
+`a + bε ↦ (a, b/a)`. The separable case, where it is a torus, is A6.31. *Needs:* A2.1; AlgebraicModuliForArithmeticGeometry §3.4.
 
 ### A6.31 Weil restriction along a separable extension splits geometrically
 
@@ -4231,8 +4231,6 @@ scheme of constant rank `n` of a commutative group scheme over any base is kille
 consumes these.
 
 ### From TauCetiRoadmap roadmaps
-
-Here `AlgebraicModuliForArithmeticGeometry` abbreviates the roadmap AlgebraicModuliForArithmeticGeometry.
 
 - *JacobianChallenge, Layer E*: `[n]` as an isogeny, the cube and square, the dual abelian variety
   and polarizations over a field; the field carrier with its Hom, End and products is the Tau Ceti

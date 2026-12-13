@@ -1445,7 +1445,7 @@ characteristic polynomial of geometric Frobenius, if `w ∤ ℓ`, and crystallin
 `J_κ` if `w ∣ ℓ`, with `ι(Q)` as characteristic polynomial of geometric Frobenius on its Weil–Deligne representation
 when `w` is moreover split with Hecke polynomial `Q` (10.4). These properties of `r_{ℓ,ι}(Π)` follow from the standard
 theorems: `EndoscopicTransferAndUnitaryTraceComparison §6.29` for `BC(Π)`, and, for each of its blocks,
-`AutomorphicGaloisRepresentationsPartII` §AG2.3.11 (Arbitrary regular conjugate-self-dual existence), §AG2.5.1 (Comparison of
+`AutomorphicGaloisRepresentationsPartII` §AG2.3.1 (Arbitrary regular conjugate-self-dual existence), §AG2.5.1 (Comparison of
 the early polynomial with normalized local Langlands) and AG2.6 (Polarized admissibility at the coefficient prime), as
 assembled in §16.1 and in 10.4; for `ℓ` odd with every place above `ℓ` split in `E`,
 `PotentialAutomorphyInfrastructurePartII §3.6` states the same representation with its properties at the split places.
@@ -1554,7 +1554,7 @@ be attached to `P`, `A` a place over `w`, `s ∈ D_A` with `s⁻¹` acting on th
 `Π_w` its component at `w`, read on `GL_n(E_w)` through `ι_w`; it has an Iwahori eigenvector for the same character,
 so `rec(Π_w ⊗ |det|^{(1−n)/2}) ≅ ⊕_i ξ_i∘Art_{E_w}^{−1}`, with `N = 0` (10.5 (c)). The standard local–global
 compatibility at `w`, `WD(r|_{D_A})^{F-ss} ≅ ι∘rec(Π_w ⊗ |det|^{(1−n)/2})` for every `r` attached to `P` (10.5 (a):
-`AutomorphicGaloisRepresentationsPartII` §AG2.5.14 (Caraiani’s full away-prime compatibility) away from `ℓ`,
+`AutomorphicGaloisRepresentationsPartII` §AG2.5.3 (Caraiani’s full away-prime compatibility) away from `ℓ`,
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §15.1` above `ℓ`), has
 (a)–(c) as consequences (10.5 (b)): finite type is `N = 0`, the jumps are the labelled Hodge–Tate weights, and
 `Π_i (X − ι(ξ_i(x)))` is the characteristic polynomial of the operator of `s`.
@@ -2082,7 +2082,7 @@ representation `ρ_κ` lets a component act through its entrywise conjugate (Ade
 `λ_v` at `τ = Φ_v` and `−w₀λ_v` at the other embedding over `v`. (b) `BC(Π)` and its blocks are given by
 `EndoscopicTransferAndUnitaryTraceComparison §6.29` (`[E⁺:ℚ] ≥ 2`, as `E` contains `ℚ(ζ_5040)`), and `r_{ℓ,ι}(Π)` by
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1`, from
-`AutomorphicGaloisRepresentationsPartII` §AG2.3.11 (Arbitrary regular conjugate-self-dual existence) and AG2.2 (Twisting an
+`AutomorphicGaloisRepresentationsPartII` §AG2.3.1 (Arbitrary regular conjugate-self-dual existence) and AG2.2 (Twisting an
 essentially self-dual form into unitary type) for each block; for `ℓ` odd with every place above `ℓ` split in `E` it is
 also the representation of `PotentialAutomorphyInfrastructurePartII §3.6`, as §16.1 notes. At a split `w`, `BC(Π)_w` is
 the component of `Π` read on `GL_n(E_w)` through `ι_w` (§16.1, with the local matching at unramified and split finite
@@ -2104,7 +2104,7 @@ signs agree as they stand: in §16.1 the cyclotomic character has weight `−1`,
 CrystallineRepresentationsAndKisinModules §3.1 jump `−1` (in PadicHodgeTheory it has weight `+1`, so a jump `u` is a
 weight `−u` there). At a split `w ∣ ℓ`, `BC(Π)_w`, which is `Π_w` read through `ι_w`, is unramified, so its parameter is
 unramified with `N = 0` (`AutomorphicGaloisRepresentationsPartII` §AG2.5.1 (Comparison of the early polynomial with
-normalized local Langlands)). The `π_{i,w}` are tempered (§AG2.5.8 (Temperedness of regular unitary-type cuspidal forms),
+normalized local Langlands)). The `π_{i,w}` are tempered (§AG2.5.12 (Temperedness of regular unitary-type cuspidal forms),
 applied to the conjugate self-dual twist of AG2.2, which differs from `π_i` by a unitary character), so `BC(Π)_w` is the
 Langlands quotient of the `π_{i,w} ⊗ |det|^{(d_i−1)/2−j}` (`AutomorphicSpectralTheory §4.14a`,
 `AutomorphicSpectralTheory §7.0b`, `AutomorphicLFunctionsAndLocalFactors §AL.R.4`) and its parameter is the sum of
@@ -2151,8 +2151,8 @@ descent);
 representations of definite unitary groups); `AutomorphicGaloisRepresentationsPartII` AG2.0 (Automorphic
 specialization of the integral Hecke polynomial), §AG2.0.6 (The Hodge–Tate multiset attached to a weight:
 `HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`), AG2.2 (Twisting an essentially self-dual form into
-unitary type), §AG2.3.11 (Arbitrary regular conjugate-self-dual existence), §AG2.5.1 (Comparison of the early polynomial with
-normalized local Langlands), §AG2.5.8 (Temperedness of regular unitary-type cuspidal forms), AG2.6 (Polarized
+unitary type), §AG2.3.1 (Arbitrary regular conjugate-self-dual existence), §AG2.5.1 (Comparison of the early polynomial with
+normalized local Langlands), §AG2.5.12 (Temperedness of regular unitary-type cuspidal forms), AG2.6 (Polarized
 admissibility at the coefficient prime); `AutomorphicSpectralTheory §4.14a` (Number-field `GLₙ` residual blocks);
 `AutomorphicSpectralTheory §7.0b` (Local matching and twisted character transfer);
 `AutomorphicLFunctionsAndLocalFactors §AL.R.4` (`GLₙ` isobaric sums);
@@ -2169,12 +2169,12 @@ for definite unitary groups through weak base change to `GL_n`; not part of the 
 *Route:* (a) By 10.4 (b), `r` is conjugate to `r_{ℓ,ι}(Π)`, the sum of the `r_{ℓ,ι}(π_i ⊗ |det|^{s_{ij}})` over the
 blocks of `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1`, each
 regular algebraic, polarized and cuspidal. Away from `ℓ`, §14.1 of the same roadmap
-(`AutomorphicGaloisRepresentationsPartII` §AG2.5.14 (Caraiani’s full away-prime compatibility), after the twist of AG2.2
+(`AutomorphicGaloisRepresentationsPartII` §AG2.5.3 (Caraiani’s full away-prime compatibility), after the twist of AG2.2
 (Twisting an essentially self-dual form into unitary type)) gives the Weil–Deligne representation of each block at `w`
 as `ι∘rec^T` of its component. At the split `w`, `BC(Π)_w = Π_w`
 (`EndoscopicTransferAndUnitaryTraceComparison §6.29`), and the parameter of the component at `w` of the isobaric sum
 of Speh representations `BC(Π)` is the sum, over the blocks, of these parameters, with the twists `s_{ij}` of §16.1:
-the `π_{i,w}` are tempered (`AutomorphicGaloisRepresentationsPartII` §AG2.5.8 (Temperedness of regular unitary-type
+the `π_{i,w}` are tempered (`AutomorphicGaloisRepresentationsPartII` §AG2.5.12 (Temperedness of regular unitary-type
 cuspidal forms), applied to the conjugate self-dual twist of AG2.2, which differs from `π_i` by a unitary character),
 the component at `w` of `Speh(π_i, d_i)` is the Langlands quotient of the segment of twists
 `π_{i,w} ⊗ |det|^{(d_i−1)/2−j}`, `0 ≤ j < d_i` (`AutomorphicSpectralTheory §4.14a`,
@@ -2245,8 +2245,8 @@ IdelicReciprocityCountsAndCyclotomicClassGroups §§1.4, 2.1 (tame inertia; loca
 `EndoscopicTransferAndUnitaryTraceComparison §10.30` (Identification with the classical correspondence);
 `AutomorphicSpectralTheory §4.14a` (Number-field `GLₙ` residual blocks); `AutomorphicSpectralTheory §7.0b` (Local
 matching and twisted character transfer); `AutomorphicLFunctionsAndLocalFactors §AL.R.4` (`GLₙ` isobaric sums);
-`AutomorphicGaloisRepresentationsPartII` AG2.2 (Twisting an essentially self-dual form into unitary type), §AG2.5.14
-(Caraiani’s full away-prime compatibility), §AG2.5.8 (Temperedness of regular unitary-type cuspidal forms);
+`AutomorphicGaloisRepresentationsPartII` AG2.2 (Twisting an essentially self-dual form into unitary type), §AG2.5.3
+(Caraiani’s full away-prime compatibility), §AG2.5.12 (Temperedness of regular unitary-type cuspidal forms);
 `RiemannHypothesisForDirichletLFunctions/BaseChangeAndGaloisRepresentationsForUnitaryGroups §14.1` (Polarized
 away-prime comparison), BaseChangeAndGaloisRepresentationsForUnitaryGroups §15.1 (Trivial-monodromy comparison at the coefficient prime for parameters induced from
 unramified extensions), BaseChangeAndGaloisRepresentationsForUnitaryGroups §16.1 (Galois representations of definite unitary groups).
@@ -2464,7 +2464,7 @@ On Tau Ceti's main branch, later than the revision pinned here:
   `AutomorphicGaloisRepresentationsPartII` §§AG2.0.6, AG2.0.8 (A Galois representation attached to `π` at the good places, and its
   functoriality under twist, dual, conjugation and base change; The Hodge–Tate multiset attached to a weight:
   `HT_τ = {a_{ιτ,1} + n − 1, …, a_{ιτ,n}}`; The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character, its
-  Hodge–Tate numbers and its weight), AG2.2 (Twisting an essentially self-dual form into unitary type), §AG2.3.11
+  Hodge–Tate numbers and its weight), AG2.2 (Twisting an essentially self-dual form into unitary type), §AG2.3.1
   (Arbitrary regular conjugate-self-dual existence), AG2.5 (Comparison of the early polynomial with normalized local
   Langlands; Caraiani’s full away-prime compatibility; Temperedness of regular unitary-type cuspidal forms), AG2.6
   (Polarized admissibility at the coefficient prime; Nonselfdual de Rham comparison at `ℓ`, in rank one); for definite

@@ -3748,8 +3748,9 @@ and filtered spectral sequences; AlgebraicTopology Stage 8's relative
 Hurewicz theorem, transported to connective spectra through
 GeneralizedCohomology G2.5 and G2.7, with G2.4's cofibre triangles and
 long exact sequences for the unit S→K(ℤ); for the odd-primary fourth
-stem, BordismFormalGroups Layer 3's BP_*BP and Layer 4's cobar complex and
-convergent Adams–Novikov spectral sequence and GeneralizedCohomology
+stem, BordismFormalGroups Layer 3's BP_*BP and
+BordismFormalGroups Layer 4's cobar complex and convergent
+Adams–Novikov spectral sequence and GeneralizedCohomology
 G3.9's prime localization; §3.2's Solomon–Tits theorem and group
 homology; Layer 3's finite generation and ranks; §6.4's dyadic 2-rank
 formula. The rank and component filtrations, integer Steinberg homology,

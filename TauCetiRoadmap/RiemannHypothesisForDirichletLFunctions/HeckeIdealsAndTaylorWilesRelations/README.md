@@ -214,7 +214,7 @@ Hence the cuspidal representation `Π` of `ρ` has level potentially prime to `l
 §AG2.6) and is `ι`-ordinary (PotentialAutomorphyInfrastructurePartII §0.5). Away from `l`, Caraiani's full local–global
 compatibility, with the monodromy operator (AutomorphicGaloisRepresentationsPartII §AG2.5, *Caraiani's full away-prime
 compatibility*), determines `Π_w` from `ρ|_{G_{L_w}}`: `Π_w` is unramified wherever `ρ` is, in particular outside `S` and at
-`v₀`. As `ρ` is semisimple (AutomorphicGaloisRepresentationsPartII §AG2.3.11, *Arbitrary regular conjugate-self-dual
+`v₀`. As `ρ` is semisimple (AutomorphicGaloisRepresentationsPartII §AG2.3.1, *Arbitrary regular conjugate-self-dual
 existence*), the trace form on the span of `ρ(G_{L,S})` is
 nondegenerate, so at `S_t` the relation of (1) makes `ρ` trivial on the inertia elements killed by all `χ̄_i`; its monodromy
 vanishes there, and `Π_w` is a principal series with the type of `⊕Teich(χ̄_i)|_I`. The descent `σ` of `Π` to `G`

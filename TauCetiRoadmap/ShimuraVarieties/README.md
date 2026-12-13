@@ -227,7 +227,7 @@ Prove `TauCeti.Shimura.neat_sublevels` as follows. Specialize AdelicAlgebraicGro
 
 Import AdelicAlgebraicGroups §4.3 / `Neat.exists_isNeatLevel_le`, including its normality and finite-index conclusions; do not repeat its faithful-representation congruence proof.
 
-Use the AdelicAlgebraicGroups Layer 4 and §P.4 neat-level predicates: both require rational points in every adelic conjugate to be neat. Representation independence identifies their conventions.
+Use the §P.4 and AdelicAlgebraicGroups Layer 4 neat-level predicates: both require rational points in every adelic conjugate to be neat. Representation independence identifies their conventions.
 
 Apply the supplier to each prescribed compact open sublevel. Neatness is stable under subgroups, so these sublevels form a cofinal system for the tower.
 

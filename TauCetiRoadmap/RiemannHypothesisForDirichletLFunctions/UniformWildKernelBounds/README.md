@@ -2133,7 +2133,7 @@ semisimplified Weil representation of `rec(π_v|det|^{−3/2})` times the powers
 representation may be ramified, as the flag characters agree with `χ_ℓ^{m_{v,i}}` only up to characters of finite order on inertia.
 The values at `s` are `ℓ`-adic units, so the eigenvalues have valuations `−m_{v,i}·v_ℓ(Q)`, pairwise at least `2v_ℓ(Q)` apart: no two
 of the four characters differ by `|·|^{±1}` (that would give two eigenvalues of ratio `Q^{±1}`), and the monodromy of `rec(π_v)`
-vanishes. As `L` is CM, `π_v` is tempered (AutomorphicGaloisRepresentationsPartII §AG2.5.8, *Temperedness of regular unitary-type
+vanishes. As `L` is CM, `π_v` is tempered (AutomorphicGaloisRepresentationsPartII §AG2.5.12, *Temperedness of regular unitary-type
 cuspidal forms*), so with vanishing monodromy the four characters are unitary up to one common twist and the four eigenvalues have
 one complex absolute value under the coefficient isomorphism of the comparison. A ratio `ψ_{v,i}(s)/ψ_{v,j}(s)` of finite order
 would then give `Q^{m_{v,i} − m_{v,j}}` absolute value `1`, against `m_{v,i} ≠ m_{v,j}`. An element with free ratios has separable
@@ -3457,7 +3457,7 @@ cyclotomic exponents `m_i`. (a) Away from `ℓ`, inertia acts through `r̄(I_p)`
 `ℓ` (as `ℓ ∤ o_ψ`), hence through the characters `ψ^{w_i}|_{I_p}`, of conductor dividing `N`; at `ℓ` the flag of 4.1 (points) has
 inertial characters `χ_ℓ^{m_i}(comp_ℓψ)^{w_i}`, of level `N`; then (0) over `K`. For `W` the corner gives a sum of two characters of
 level `N|d_K|` on each inertia group, and the same argument over `ℚ` uses the compatibility of the cuspidal representations of
-`GL₂(𝔸_ℚ)` (GL2AutomorphicRepresentationsAndTransfer R17.6.4 away from `ℓ`; at `ℓ`, AutomorphicGaloisRepresentationsPartII §AG2.6.26,
+`GL₂(𝔸_ℚ)` (GL2AutomorphicRepresentationsAndTransfer R17.6.4 away from `ℓ`; at `ℓ`, AutomorphicGaloisRepresentationsPartII §AG2.6.27,
 *Totally real polarized coefficient-prime descent*, with its hypothesis from ModularityAndLanglandsExtensions §2.43). (b) The
 same, with 4.5(b). (c) Away from `T` inertia acts through `(ψ, ξ, ω)`, a finite abelian quotient of level `M`; at `p ∈ S_b` through
 `ψ(I_p)`; at `ℓ` the flag of 4.4 has inertial characters `χ_ℓ^{e+1}ω⁻¹ξψ, χ_ℓ^eψ, χ_ℓω⁻¹ξ, 1`, whose finite parts involve `ω`, so
@@ -4031,7 +4031,7 @@ representations by segments (SmoothRepresentationsOfLocalGroups SR.5.2); the min
 numbers (BernoulliBoundsForClassGroupEigenspaces §10.1); the class-number bounds of number fields through divisor sums (ExplicitNumberFields §§0.3, 5.3); Hilbert modular forms: the adelic carrier with its finite Hecke action (GL2AutomorphicRepresentationsAndTransfer R16.1.6), the classical forms of parallel weight at least two with their coefficients, integral lattices and Hecke operators (NoncommutativeAndEquivariantIwasawa §F.5), and the level-one Hasse lift (IntegralIwasawaTheory §9.3). Washington's theorem on the prime-to-`p` part of class numbers in a
 cyclotomic `ℤ_p`-tower is not used. Towers at an odd tower prime are not treated. The routes use purity of Frobenius
 eigenvalues only through the temperedness of the local components above `ℓ` of regular algebraic conjugate self-dual cuspidal
-representations over CM fields (AutomorphicGaloisRepresentationsPartII §AG2.5.8, *Temperedness of regular unitary-type cuspidal
+representations over CM fields (AutomorphicGaloisRepresentationsPartII §AG2.5.12, *Temperedness of regular unitary-type cuspidal
 forms*), in the free ratios of 3.20(f) and 4.4; elsewhere the Jacquet–Shalika bound replaces it, and the weak purity of
 pro-modular points in 4.4 comes from the Hecke side. They consume local–global compatibility away from `ℓ` (AutomorphicGaloisRepresentationsPartII
 AG2.5, *Caraiani's full away-prime compatibility*) in 4.8, and at the places above `ℓ` (AG2.6, *Polarized coefficient-prime
