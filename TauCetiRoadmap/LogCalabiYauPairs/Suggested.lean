@@ -37,7 +37,14 @@ namespace TauCetiRoadmap.LogCalabiYauPairs
 `δ = ∑ D_i` is primitive in `L`. Then the `D_i` are linearly independent over `ℤ`, and the square
 of the order `s` of the torsion subgroup of `L/M`, `M = ∑ ℤD_i`, divides `n`. Here `s` is the
 index of `M/ℤδ` in its saturation in `δ^⊥/ℤδ`, since the saturation of `M` in `L` lies in
-`δ^⊥` and contains `ℤδ`. -/
+`δ^⊥` and contains `ℤδ`.
+
+The unimodularity `hL` is the standing hypothesis of README §8.3; these two conclusions do not
+need it, only that the form is integral on `L` and that `δ` is primitive. A relation
+`∑ c_i D_i = 0` puts `(c_i)` in the kernel of the Gram matrix of the `D_i`, which is minus the
+Laplacian of the cycle graph on `ℤ/n` and so has kernel `ℚ(1, …, 1)`: the relation reads `cδ = 0`,
+with `δ ≠ 0`. The saturation of `M` meets `ℚδ` in `ℤδ`, so modulo `ℤδ` it is an integral
+overlattice of `M/ℤδ` of index `s`, and `M/ℤδ` has determinant `±n`. -/
 theorem cycle_classes_independent_and_saturation_index_sq_dvd
     {V : Type*} [AddCommGroup V] [Module ℚ V]
     (L : IntegralLattice V) (hL : L.IsUnimodular)
