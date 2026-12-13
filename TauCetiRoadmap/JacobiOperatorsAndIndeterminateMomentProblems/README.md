@@ -19,7 +19,7 @@ solutions of an indeterminate problem.
   is essentially self-adjoint, and then the polynomials are dense in `L²(μ)` (M. Riesz); a
   measure is determinate exactly when the polynomials are dense in `L²((1 + x²)μ)`. Carleman's
   criteria follow from the operator picture: `∑ 1/aₙ = ∞` gives determinacy, the moment bound
-  `∑ s₂ₙ^(−1/(2n)) ≤ 2e ∑ 1/aₖ` turns this into Carleman's condition for the Hamburger problem,
+  `∑ s₂ₙ^(−1/(2n)) ≤ e ∑ 1/aₖ` turns this into Carleman's condition for the Hamburger problem,
   and symmetrization gives the Stieltjes form.
 - *The indeterminate case.* The four Nevanlinna functions `A, B, C, D` are entire with
   `AD − BC = 1`; every solution satisfies the Weyl inequality, with equality exactly for the
@@ -40,19 +40,21 @@ then the operators on `ℓ²`, then determinacy, then the indeterminate case.
 
 The nearest roadmaps are these. [SpecialFunctionsOrthogonalPolynomialsGeneral][GEN] owns the
 recurrence polynomials, the orthogonal polynomials of a measure, Favard's and Hamburger's
-existence theorems and uniqueness for bounded coefficients; this roadmap carries verbatim
-local copies of its `monicThreeTerm` and `corecursive` (§§1.1–1.2) and consumes its Casoratian
-(§1.2), the monic extremal property (§2.5), the orthonormal recurrence and the Jacobi matrix of a
-measure (§§3.3–3.4), Christoffel–Darboux and the Christoffel function (§§4.1, 4.3), the
-functional of a recurrence and Favard's theorem (§§7.1–7.2) and the associated polynomials as
-integrals (§9.1). [HankelFormsAndRealMomentProblems][HANKEL] owns the
-existence side of the Hamburger, Stieltjes and Hausdorff problems and names the indeterminate
-problem, Nevanlinna's parametrization and Carleman's criterion as outside its scope; nothing
-passes between it and this roadmap. [UnboundedOperators][UO] §§4.1 and 4.3 supply deficiency
-indices and the extension theory of symmetric operators, and
-[SelfAdjointSpectralTheory][SAST] Part E supplies the spectral measure of an unbounded
-self-adjoint operator with its resolvent formula. [SchrodingerOperatorsAndSpectralTypes][SCHR]
-treats continuous Schrödinger operators and has no Jacobi operators.
+existence theorems and uniqueness for bounded coefficients. Its recurrence polynomials
+`monicThreeTerm` and `corecursive` (§§1.1–1.2), their Casoratian (§1.2) and the
+Christoffel–Darboux identity of a recurrence (§4.1) are in the pinned Tau Ceti and are used from
+there; this roadmap consumes General's monic extremal property (§2.5), the orthonormal recurrence
+and the Jacobi matrix of a measure (§§3.3–3.4), the Christoffel function (§4.3), the functional of
+a recurrence and Favard's theorem (§§7.1–7.2) and the associated polynomials as integrals (§9.1).
+[HankelFormsAndRealMomentProblems][HANKEL] owns the existence side of the Hamburger, Stieltjes
+and Hausdorff problems and names the indeterminate problem, Nevanlinna's parametrization and
+Carleman's criterion as outside its scope; nothing passes between it and this roadmap.
+[UnboundedOperators][UO] §4.3 supplies the extension theory of symmetric operators. The spectral
+measure of an unbounded self-adjoint operator with its resolvent formula
+([SelfAdjointSpectralTheory][SAST] Part E) and the deficiency subspaces with von Neumann's
+criterion ([UnboundedOperators][UO] §4.1) are in the pinned Tau Ceti and are used from there.
+[SchrodingerOperatorsAndSpectralTypes][SCHR] treats continuous Schrödinger operators and has no
+Jacobi operators.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
@@ -85,9 +87,9 @@ page or a proof route, and a *Needs:* line; each layer ends with a Checks subsec
   `(τu)ₙ₊₁ = aₙ₊₁uₙ₊₂ + bₙ₊₁uₙ₊₁ + aₙuₙ`, the matrix with `bₙ` on the diagonal and `aₙ` at
   `(n, n + 1)` and `(n + 1, n)` (Schmüdgen 2017, (5.24), p. 102; Schmüdgen 2012, (16.8),
   p. 368). The convention `(Ju)ₙ = aₙ₊₁uₙ₊₁ + bₙuₙ + aₙuₙ₋₁`, with the index of `a` shifted by one,
-  is a different matrix (negative control in the Checks of Layer 1). The relation
-  to the monic recurrence of SpecialFunctionsOrthogonalPolynomialsGeneral §1.1 is `α = b`,
-  `β_{n+1} = aₙ²`.
+  is a different matrix (negative control in the Checks of Layer 1). The relation to the monic
+  recurrence `monicThreeTerm` of SpecialFunctionsOrthogonalPolynomialsGeneral §1.1, in Tau Ceti
+  as `Polynomial.monicThreeTerm`, is `α = b`, `β_{n+1} = aₙ²`.
 - **Polynomials.** `pₙ = firstKind a b n` and `qₙ = secondKind a b n` are real polynomials with
   `p₀ = 1`, `p₁ = (X − b₀)/a₀`, `q₀ = 0`, `q₁ = 1/a₀` and
   `pₙ₊₁ = ((X − bₙ)pₙ − aₙ₋₁pₙ₋₁)/aₙ`; the sequences `p_z = (pₙ(z))ₙ` and `q_z = (qₙ(z))ₙ` are
@@ -96,8 +98,8 @@ page or a proof route, and a *Needs:* line; each layer ends with a Checks subsec
   set of probability measures `μ` on `ℝ` with integrable powers and `∫ xⁿ dμ = sₙ` (Schmüdgen's
   set of representing measures). The problem is *determinate* when this set is a subsingleton;
   *indeterminate* is `¬ (jacobiMeasures a b).Subsingleton`, which by 1.4 means at least two
-  solutions. For a single measure, `IsMomentDeterminate μ` is a verbatim local copy of Tau Ceti's
-  predicate.
+  solutions. For a single measure, determinacy is Tau Ceti's
+  `MeasureTheory.Measure.IsMomentDeterminate` (`TauCeti/Probability/Moments/Determinacy.lean`).
 - **Hilbert space and operators.** The Hilbert space is Mathlib's `ℓ²(ℕ, ℂ)`, with inner product
   conjugate-linear in the first argument (Schmüdgen's is linear in the first). Operators are
   Mathlib's partial linear maps `ℓ²(ℕ, ℂ) →ₗ.[ℂ] ℓ²(ℕ, ℂ)`, with `LinearPMap.adjoint`,
@@ -107,10 +109,12 @@ page or a proof route, and a *Needs:* line; each layer ends with a Checks subsec
   `∫ (x − z)⁻¹ dμ(x)`, which is Schmüdgen's `I_μ(z)`. A finite measure `ν` is the spectral measure
   of `A` at `ξ` (`IsSpectralMeasureAt A ξ ν`) when `⟪ξ, u⟫ = ∫ (x − z)⁻¹ dν(x)` whenever `z` is
   nonreal and `Au − zu = ξ`; this pins the sign of the resolvent (see the Checks of Layer 3). It
-  is not a second notion of spectral measure: for a self-adjoint `A` it is the diagonal measure at
-  `ξ` of the projection-valued spectral measure of [SelfAdjointSpectralTheory][SAST] (SA-E05),
-  characterized through the resolvent because the spectral theorem for unbounded operators is not
-  at the pinned Tau Ceti.
+  is not a second notion of spectral measure: for a self-adjoint `A` it holds exactly for the
+  diagonal measure at `ξ` of Tau Ceti's projection-valued spectral measure `LinearPMap.spectralPVM`
+  (`TauCeti/Analysis/InnerProductSpace/LinearPMap/ProjValMeasure/Basic.lean`; SA-E05 of
+  [SelfAdjointSpectralTheory][SAST]), by Tau Ceti
+  `IsSelfAdjoint.neg_inner_resolvent_apply_eq_resolventTransform` and Stieltjes inversion. Being a
+  property of a measure, it keeps the proof of self-adjointness out of the statements.
 - **Pick functions.** A Pick function is `φ : ℂ → ℂ` holomorphic on Mathlib's
   `UpperHalfPlane.upperHalfPlaneSet` with `Im φ ≥ 0` there, the hypotheses of Tau Ceti's
   Nevanlinna representation; constant real functions are included. The value `∞` of the
@@ -148,8 +152,8 @@ polynomials of the Conventions (Schmüdgen 2017, Proposition 5.6, p. 98, and §5
 *Proof route.* Induction on `n` with the two recurrences; the eigen-relations are the recurrences
 read at `n` and `n + 1`, with `q₁ = 1/a₀` producing the `e₀` term at `n = 0`.
 
-*Needs:* Mathlib `Polynomial.aeval`; local copies of `monicThreeTerm` and `corecursive`
-(SpecialFunctionsOrthogonalPolynomialsGeneral §§1.1–1.2).
+*Needs:* Mathlib `Polynomial.aeval`; Tau Ceti `Polynomial.monicThreeTerm`,
+`Polynomial.corecursive` (`TauCeti/RingTheory/Polynomial/ThreeTermRecurrence.lean`).
 
 ### 1.2 The Wronskian
 
@@ -159,14 +163,15 @@ read at `n` and `n + 1`, with `q₁ = 1/a₀` producing the `e₀` term at `n = 
   complex sequences (Schmüdgen 2017, Lemma 5.23, p. 108).
 - Target in prose: the Wronskian of the two kinds,
   `aₙ(pₙ(z)qₙ₊₁(z) − pₙ₊₁(z)qₙ(z)) = 1` (Schmüdgen 2017, Corollary 5.25, (5.52), p. 110). It is
-  the Casoratian of SpecialFunctionsOrthogonalPolynomialsGeneral §1.2,
-  `Pₙ Qₙ₊₁ − Pₙ₊₁ Qₙ = β₁ ⋯ βₙ` in the notation of 1.1, divided by `(a₀ ⋯ aₙ₋₁)² aₙ` through the
-  monic form of 1.1; equivalently, it is the Green sum above with `γ = q_z`, `β = p_z`.
+  the Casoratian `Pₙ Qₙ₊₁ − Pₙ₊₁ Qₙ = β₁ ⋯ βₙ` in the notation of 1.1 (Tau Ceti
+  `Polynomial.monicThreeTerm_mul_corecursive_sub_mul_corecursive`), divided by `(a₀ ⋯ aₙ₋₁)² aₙ`
+  through the monic form of 1.1; equivalently, it is the Green sum above with `γ = q_z`,
+  `β = p_z`.
 
 *Proof route.* The Green sum telescopes. For the Wronskian of the two kinds, by 1.1 the summand of
 the Green sum with `γ = q_z`, `β = p_z` is `(e₀)ₖ (p_z)ₖ = δₖ₀`, so the sum is `p₀ = 1`.
 
-*Needs:* §1.1; SpecialFunctionsOrthogonalPolynomialsGeneral §1.2 (the Casoratian).
+*Needs:* §1.1; Tau Ceti `Polynomial.monicThreeTerm_mul_corecursive_sub_mul_corecursive`.
 
 ### 1.3 The polynomials `Aₙ, Bₙ, Cₙ, Dₙ`
 
@@ -174,16 +179,16 @@ the Green sum with `γ = q_z`, `β = p_z` is `(e₀)ₖ (p_z)ₖ = δₖ₀`, so
   `Bₙ(z, w) = −1 + (z − w)∑_{k ≤ n} pₖ(z)qₖ(w)`, `Cₙ(z, w) = 1 + (z − w)∑_{k ≤ n} qₖ(z)pₖ(w)`,
   `Dₙ(z, w) = (z − w)∑_{k ≤ n} pₖ(z)pₖ(w)`. Then each has the closed form of Schmüdgen 2017,
   Proposition 5.24, p. 109 (for example `Dₙ(z, w) = aₙ(pₙ₊₁(z)pₙ(w) − pₙ(z)pₙ₊₁(w))`, which is
-  the Christoffel–Darboux identity of SpecialFunctionsOrthogonalPolynomialsGeneral §4.1 for the
-  orthonormal system), the identities (5.53)–(5.54) of Corollary 5.26, p. 111, hold, and
+  Tau Ceti's Christoffel–Darboux identity of a recurrence,
+  `TauCeti.christoffelDarboux_of_recurrence`, for the orthonormal system), the identities
+  (5.53)–(5.54) of Corollary 5.26, p. 111, hold, and
   `Aₙ(z, w)Dₙ(z, w) − Bₙ(z, w)Cₙ(z, w) = 1` (Corollary 5.27, p. 112; Ismail, (21.1.9), p. 531).
 
 *Proof route.* Each closed form is the Green sum of 1.2 for the pair of solutions of
 `τu = zu` and `τu = wu` (Schmüdgen 2017, proof of Proposition 5.24, p. 110); the determinant
 identity follows from the closed forms and 1.2 (proof of Corollary 5.27).
 
-*Needs:* §1.2; SpecialFunctionsOrthogonalPolynomialsGeneral §4.1 (Christoffel–Darboux, for
-`Dₙ`).
+*Needs:* §1.2; Tau Ceti `TauCeti.christoffelDarboux_of_recurrence` (for `Dₙ`).
 
 ### 1.4 The moment sequence and its solutions
 
@@ -246,8 +251,8 @@ theorem).
   semicircle law `(2/π)√(1 − x²)` on `[−1, 1]`.
 - For the Gaussian, `N(0, 1) ∈ jacobiMeasures`; `N(0, 2)` is not (`s₂ = 2 ≠ 1`).
 
-*Dependencies:* SpecialFunctionsOrthogonalPolynomialsGeneral §§1.1–1.2 (local copies and the
-Casoratian), §2.5, §3.3, §4.1, §§7.1–7.2.
+*Dependencies:* SpecialFunctionsOrthogonalPolynomialsGeneral §2.5, §3.3, §§7.1–7.2; Tau Ceti
+recurrence polynomials, Casoratian and Christoffel–Darboux identity.
 
 ## Layer 2: The Jacobi operators on `ℓ²`
 
@@ -286,13 +291,15 @@ converge since `u, v, τu, τv ∈ ℓ²`.
   Proposition 6.6, p. 124).
 - Target in prose: the minimal operator has deficiency indices `(0, 0)` or `(1, 1)`, the latter
   exactly when `p_z ∈ ℓ²` for nonreal `z` (Schmüdgen 2017, Corollary 6.7, p. 124; Schmüdgen 2012,
-  Corollary 16.9, p. 371).
+  Corollary 16.9, p. 371): the deficiency subspace `LinearPMap.deficiencySubspace` of Tau Ceti at
+  `z` consists of the `c p_z ∈ ℓ²`.
 
 *Proof route.* `τu = zu` determines `uₙ₊₁` from `uₙ, uₙ₋₁` since `aₙ > 0`, and `p_z` solves it with
-`p₀ = 1`. The deficiency spaces are the kernels of `T_max − z` for nonreal `z` by 2.2, and the
-complex conjugation `u ↦ ū` exchanges those for `z` and `z̄`.
+`p₀ = 1`. The deficiency subspaces are the kernels of `T_max − z` by 2.2 and Tau Ceti
+`LinearPMap.mem_deficiencySubspace_iff_adjoint` (the minimal domain is dense), and the complex
+conjugation `u ↦ ū` exchanges those for `z` and `z̄`.
 
-*Needs:* §§1.1, 2.2.
+*Needs:* §§1.1, 2.2; Tau Ceti `LinearPMap.mem_deficiencySubspace_iff_adjoint`.
 
 ### 2.4 The limit-point/limit-circle alternative
 
@@ -308,12 +315,15 @@ Weyl inequality of 4.3 applied to any solution (Schmüdgen 2017, Corollary 5.22,
 `p_z, q_z ∈ ℓ²` for one `z ∈ ℂ`, write `p_x` by the variation-of-constants identity (5.53) of 1.3,
 `pₙ₊₁(x) = pₙ₊₁(z) + (x − z)qₙ₊₁(z)∑_{k ≤ n}pₖ(z)pₖ(x) + (z − x)pₙ₊₁(z)∑_{k ≤ n}qₖ(z)pₖ(x)`, and
 apply the discrete Grönwall-type Lemma 6.15 (p. 129) to get `p_x ∈ ℓ²`; likewise `q_x` from
-(5.54) (Schmüdgen 2017, proof of Theorem 6.16, p. 131). Essential self-adjointness is deficiency
-indices `(0, 0)` (UnboundedOperators §4.1, UO-D01) and 2.3.
+(5.54) (Schmüdgen 2017, proof of Theorem 6.16, p. 131). Essential self-adjointness is von
+Neumann's criterion for the closure, a closed symmetric operator (Tau Ceti
+`isSelfAdjoint_iff_deficiencySubspace_eq_bot_and_deficiencySubspace_eq_bot`, in the namespace
+`LinearPMap.IsFormalAdjoint`), whose deficiency subspaces are those of the minimal operator
+(the shifts have the same closed range), with 2.3.
 
 *Needs:* §§1.3, 1.4 (existence of a solution), 2.3, 4.3 (the Weyl inequality, whose proof does
-not use 2.4);
-[UnboundedOperators][UO] §4.1 (UO-D01).
+not use 2.4); Tau Ceti
+`isSelfAdjoint_iff_deficiencySubspace_eq_bot_and_deficiencySubspace_eq_bot`.
 
 ### 2.5 Bounded coefficients
 
@@ -329,8 +339,10 @@ not use 2.4);
 everywhere is self-adjoint. For the converse, `‖T eₙ‖² = aₙ₋₁² + bₙ² + aₙ²` (Schmüdgen 2017,
 p. 133).
 
-*Needs:* §§2.1–2.2; Tau Ceti `isSelfAdjoint_of_surjective_addSub` (or directly: a bounded
-symmetric operator defined everywhere is self-adjoint).
+*Needs:* §§2.1–2.2; Tau Ceti `LinearPMap.isSelfAdjoint_of_surjective_addSub`
+(`TauCeti/Analysis/InnerProductSpace/LinearPMap/PairShift.lean`): for bounded symmetric `T`
+defined everywhere, `‖(T ± i)u‖ ≥ ‖u‖` gives a closed range, and a vector orthogonal to it is an
+eigenvector of `T` for `∓i`, hence `0`.
 
 ### Checks
 
@@ -352,8 +364,9 @@ symmetric operator defined everywhere is self-adjoint).
   the domain of the closure of the minimal operator (Schmüdgen 2017, Lemma 6.22, p. 134), so the two
   operators differ.
 
-*Dependencies:* Layer 1; [UnboundedOperators][UO] §4.1; the Weyl inequality of 4.3, whose
-*Needs:* are §§1.1 and 1.4 only, so no target of Layer 2 waits for Layers 3–4.
+*Dependencies:* Layer 1; Tau Ceti deficiency subspaces and self-adjointness criteria; the
+Weyl inequality of 4.3, whose *Needs:* are §§1.1 and 1.4 only, so no target of Layer 2 waits
+for Layers 3–4.
 
 ## Layer 3: Self-adjoint extensions and determinacy
 
@@ -367,23 +380,31 @@ is nonreal and `Au − zu = ξ`.
   then `ν` solves the moment problem and the polynomials are dense in `L²(ν)` (Schmüdgen 2017,
   Theorem 6.1, p. 121, Corollary 6.3, p. 123, and Definition 6.4, p. 123).
 - That every self-adjoint `A` has a spectral measure at every `ξ`, unique by Stieltjes inversion,
-  is SelfAdjointSpectralTheory SA-E05 with SA-E44 read through the resolvent (see *Conventions*);
-  it is consumed, not a target.
+  is not a target: it is the diagonal measure `(A.spectralPVM hA).diag ξ` of Tau Ceti's
+  `LinearPMap.spectralPVM`, by `IsSelfAdjoint.neg_inner_resolvent_apply_eq_resolventTransform`,
+  unique by `MeasureTheory.Measure.ext_of_resolventTransform` (see *Conventions*).
 - Target in prose: every solution is the spectral measure at `e₀` of a self-adjoint extension of
   the minimal operator in a possibly larger Hilbert space, multiplication by `x` on `L²(μ)`
-  (Schmüdgen 2017, Proposition 6.2, p. 122, and Corollary 6.3, p. 123).
+  (Tau Ceti `MeasureTheory.Lp.maximalMultiplication`) through the isometry `eₙ ↦ pₙ`
+  (Schmüdgen 2017, Proposition 6.2, p. 122, and Corollary 6.3, p. 123). It is a step of the route
+  of 3.2.
 
-*Proof route.* The spectral measure exists by SelfAdjointSpectralTheory SA-E01 and SA-E05 (the
-resolvent formula), and is
-unique by Tau Ceti `MeasureTheory.Measure.ext_of_resolventTransform`. Its moments are
+*Proof route.* The spectral measure is the diagonal measure of Tau Ceti's `LinearPMap.spectralPVM`
+(`TauCeti/Analysis/InnerProductSpace/LinearPMap/ProjValMeasure/Basic.lean`), which satisfies the
+resolvent formula by `IsSelfAdjoint.neg_inner_resolvent_apply_eq_resolventTransform` and is unique
+by Tau Ceti `MeasureTheory.Measure.ext_of_resolventTransform`. Its moments are
 `∫ xⁿ dν = ⟪e₀, Aⁿe₀⟫ = (τⁿe₀)₀` because `e₀` lies in the domain of every power of `A` and `A`
-agrees with `τ` on finitely supported sequences; integrability of `xⁿ` is the domain condition
-of the spectral calculus (UnboundedOperators Layer 1, UO-A01). The unitary
-`eₙ ↦ pₙ` of `ℓ²` onto `L²(ν)` intertwines `A` with multiplication by `x` and has dense range
-since `e₀` is cyclic for a self-adjoint extension in `ℓ²`; this is the density.
+agrees with `τ` on finitely supported sequences; `A` is the spectral integral of `x`
+(`IsSelfAdjoint.spectralIntegral_ofReal_spectralPVM`), and the diagonal measure of `Aξ` is
+`x² dν_ξ` (`TauCeti.ProjValMeasure.diag_spectralIntegral`), so `‖Aⁿe₀‖² = ∫ x²ⁿ dν` and every
+power is integrable. The unitary `eₙ ↦ pₙ` of `ℓ²` onto `L²(ν)` intertwines `A` with
+multiplication by `x` and has dense range since `e₀` is cyclic for a self-adjoint extension in
+`ℓ²`; this is the density.
 
-*Needs:* §§1.4, 2.1; [SelfAdjointSpectralTheory][SAST] E.1 (SA-E01, SA-E05, SA-E44);
-[UnboundedOperators][UO] Layer 1 (UO-A01); Tau Ceti `ext_of_resolventTransform`.
+*Needs:* §§1.4, 2.1; Tau Ceti `LinearPMap.spectralPVM`,
+`IsSelfAdjoint.neg_inner_resolvent_apply_eq_resolventTransform`,
+`IsSelfAdjoint.spectralIntegral_ofReal_spectralPVM`, `TauCeti.ProjValMeasure.diag_spectralIntegral`,
+`ext_of_resolventTransform`.
 
 ### 3.2 Determinacy and essential self-adjointness
 
@@ -419,9 +440,9 @@ the Conventions.
 
 *Proof route.* In the determinate case the closure is the unique self-adjoint extension, so the
 solution is the spectral measure of an extension in `ℓ²`, and 3.1 gives the density. For the
-criterion: if `μ` has finite support `{x₁, …, x_k}`, both sides hold: a measure `ν` with the same
-moments has `∫ ∏(x − xᵢ)² dν = ∫ ∏(x − xᵢ)² dμ = 0`, so `ν` is carried by the same finite set, and
-Tau Ceti compact determinacy applies to the pair; density holds in finite dimension. Otherwise
+criterion: if `μ` has finite support, both sides hold: `μ` is moment-determinate by Tau Ceti
+`MeasureTheory.Measure.IsMomentDeterminate.of_isCompact_of_measure_compl_eq_zero`, and density
+holds in finite dimension. Otherwise
 normalize `μ` to a probability measure, take its Jacobi matrix from
 SpecialFunctionsOrthogonalPolynomialsGeneral §3.4, and use 3.2: determinacy is density of
 `(x ± i)ℂ[x]` in the closure of `ℂ[x]` in `L²(μ)`, which is density of `ℂ[x]` in `L²((1 + x²)μ)` by
@@ -429,7 +450,7 @@ approximating compactly supported continuous functions (Schmüdgen 2017, proof o
 p. 127).
 
 *Needs:* §§3.1–3.2; SpecialFunctionsOrthogonalPolynomialsGeneral §3.4; Tau Ceti
-`ext_of_forall_integral_pow_eq_of_support`.
+`IsMomentDeterminate.of_isCompact_of_measure_compl_eq_zero`.
 
 ### 3.4 Carleman's condition for Jacobi matrices
 
@@ -446,7 +467,8 @@ p. 132); then 3.2.
 ### 3.5 Carleman's condition for moment sequences
 
 - **Moment bound** (`sum_jacobiMoment_rpow_le`):
-  `∑_{n=1}^{N} s₂ₙ^(−1/(2n)) ≤ 2e ∑_{k<N} 1/aₖ` (Schmüdgen 2017, (6.11)–(6.13), pp. 132–133).
+  `∑_{n=1}^{N} s₂ₙ^(−1/(2n)) ≤ e ∑_{k<N} 1/aₖ` (adaptation of Schmüdgen 2017, (6.11)–(6.13),
+  pp. 132–133, whose constant is `2e`: Carleman's inequality replaces (6.12)–(6.13)).
 - **Hamburger** (`isMomentDeterminate_of_tsum_eq_top`): if `∑_{n ≥ 1} s₂ₙ^(−1/(2n)) = ∞`, the
   measure is moment-determinate (Schmüdgen 2017, Theorem 4.3 (i), p. 80, with the second proof,
   pp. 132–133; Koosis, Chapter V, §C.1, p. 126).
@@ -454,11 +476,14 @@ p. 132); then 3.2.
   `∑_{n ≥ 1} sₙ^(−1/(2n)) = ∞`, then `μ` is the only measure on `[0, ∞)` with its moments
   (Schmüdgen 2017, Theorem 4.3 (ii), p. 80).
 
-*Proof route.* The moment bound: by 1.4, `s₂ₙ^(−1/(2n)) ≤ (a₀ ⋯ aₙ₋₁)^(−1/n)`; by AM–GM with
-weights `k` and `n! ≥ (n/e)ⁿ`, `(a₀ ⋯ aₙ₋₁)^(−1/n) ≤ (e/n²)∑_{k ≤ n} k/aₖ₋₁` (6.12); summing over
-`n ≤ N` and exchanging sums, `∑_{n=k}^{N} k/n² < 2` (6.13). Hamburger: a measure with finite
-support is determinate as in the route of 3.3 (every `ν` with its moments is carried by the same
-finite set, then Tau Ceti compact determinacy); otherwise normalize to a probability
+*Proof route.* The moment bound: by 1.4, `s₂ₙ^(−1/(2n)) ≤ (a₀ ⋯ aₙ₋₁)^(−1/n)` (6.11); Tau Ceti's
+Carleman inequality for finite sections, `TauCeti.carleman_sum_range_le_sum_one_add_inv_pow`
+(`TauCeti/Analysis/Inequalities/Carleman.lean`), applied to `cₖ = 1/aₖ` in `ℝ≥0∞`, gives
+`∑_{n=1}^{N} (c₀ ⋯ cₙ₋₁)^(1/n) ≤ ∑_{k<N} (1 + 1/(k + 1))^(k+1) cₖ`, and
+`(1 + 1/m)^m ≤ e` is Mathlib `Real.one_add_inv_pow_le_exp`. Hamburger: a measure with finite
+support is determinate by Tau Ceti
+`MeasureTheory.Measure.IsMomentDeterminate.of_isCompact_of_measure_compl_eq_zero`; otherwise
+normalize to a probability
 measure, take its Jacobi matrix (General §3.4); a divergent left side forces `∑ 1/aₖ = ∞`, and
 3.4 with 1.4 gives uniqueness among probability measures, hence among all measures with the same
 moments after scaling. Stieltjes: the symmetrization
@@ -469,8 +494,8 @@ applies to `σ`; the symmetrization of another solution `ν` on `[0, ∞)` has t
 3.18–3.19, p. 68, used in the proof of Theorem 4.3, p. 81).
 
 *Needs:* §§1.4, 3.4; SpecialFunctionsOrthogonalPolynomialsGeneral §3.4; Mathlib
-`Real.geom_mean_le_arith_mean_weighted`, `Stirling.le_factorial_stirling`; Tau Ceti
-`ext_of_forall_integral_pow_eq_of_support`.
+`Real.one_add_inv_pow_le_exp`; Tau Ceti `TauCeti.carleman_sum_range_le_sum_one_add_inv_pow`,
+`IsMomentDeterminate.of_isCompact_of_measure_compl_eq_zero`.
 
 ### Checks
 
@@ -484,12 +509,14 @@ applies to `σ`; the symmetrization of another solution `ν` on `[0, ∞)` has t
 - `PolynomialsDense` holds for every finitely supported measure.
 - Negative control: `PolynomialsDense` fails for the lognormal law, an absolutely continuous
   solution of an indeterminate problem, which by 4.5 is not a von Neumann solution.
-- `IsMomentDeterminate` holds for the Gaussian: a measure `ν` with the Gaussian moments has
-  `∫ e^(a|x|) dν ≤ 2∑ₙ a²ⁿ(2n − 1)!!/(2n)! = 2e^(a²/2)`, so both measures have an exponential
-  moment and Tau Ceti `ext_of_forall_integral_pow_eq_of_exists_integrable_exp` applies.
-- Negative control: the measures `logNormalMomentPerturbation ε`, `|ε| ≤ 1`, all have moments
-  `e^(n²/2)` and are pairwise distinct (Tau Ceti `integral_pow_logNormalMomentPerturbation`,
-  `injOn_logNormalMomentPerturbation`), so the lognormal law is not determinate.
+- `IsMomentDeterminate` holds for every Gaussian law (Tau Ceti
+  `TauCeti.Probability.isMomentDeterminate_gaussianReal`,
+  `TauCeti/Probability/Distributions/Gaussian/Moments.lean`), so the criterion of 3.3 gives
+  `PolynomialsDense` for `(1 + x²)N(0, 1)`.
+- Negative control: the standard lognormal law is not moment-determinate (Tau Ceti
+  `TauCeti.Probability.not_isMomentDeterminate_logNormalMeasure`,
+  `TauCeti/Probability/Distributions/LogNormal/MomentIndeterminacy.lean`), so by 3.3 the
+  polynomials are not dense in `L²((1 + x²)μ)` for it.
 - Carleman for `e^(−|x|)/2`, with `s₂ₙ = (2n)!`: the partial sums of `∑ s₂ₙ^(−1/(2n))` are
   `2.73, 5.65, 9.69` at `10, 100, 2000` terms and `n s₂ₙ^(−1/(2n)) → e/2 = 1.359`: divergent,
   hence determinate.
@@ -498,13 +525,14 @@ applies to `σ`; the symmetrization of another solution `ν` on `[0, ∞)` has t
   Krein's criterion (Schmüdgen 2017, Example 4.18, p. 88).
 - Negative control: the Stieltjes terms `sₙ^(−1/(2n)) = e^(−n/4)` of the lognormal law sum to
   `3.52`, so the Stieltjes form does not apply to that indeterminate law.
-- The moment bound of 3.5 for the lognormal parameters: `0.57806 ≤ 2.84987` at `N = 5` and
-  `0.58198 ≤ 2.84998` at `N = 17`.
+- The moment bound of 3.5 for the lognormal parameters: `0.57806 ≤ 1.42494` at `N = 5` and
+  `0.58198 ≤ 1.42499` at `N = 17` (Schmüdgen's `2e` gives `2.84987` and `2.84998`).
 - (6.11) for the lognormal parameters: `s₂ₙ^(1/(2n)) = e^n` against
   `(a₀ ⋯ aₙ₋₁)^(1/n) = 2.16, 6.35, 138.7` at `n = 1, 2, 5`.
 
-*Dependencies:* Layers 1–2; [SelfAdjointSpectralTheory][SAST] E.1; [UnboundedOperators][UO]
-Layer 1, §4.3; SpecialFunctionsOrthogonalPolynomialsGeneral §3.4.
+*Dependencies:* Layers 1–2; [UnboundedOperators][UO] §4.3;
+SpecialFunctionsOrthogonalPolynomialsGeneral §3.4; Tau Ceti spectral measures, moment
+determinacy and Carleman's inequality.
 
 ## Layer 4: The indeterminate case
 
@@ -748,23 +776,28 @@ Owned here:
   Favard's and Hamburger's theorems and uniqueness for bounded coefficients (§§7.1–7.4),
   completeness under an exponential moment (§8.1) and Markov's theorem for
   compact support (§§9.2–9.3). Its *Beyond* names M. Riesz's theorem and the indeterminate
-  problem, which are owned here. Layer 1 defines the orthonormal polynomials from the Jacobi
-  matrix and relates them to its monic ones (1.1); the Wronskian of the two kinds (1.2), the
-  Christoffel–Darboux form of `Dₙ` (1.3), the existence of a solution and the moment bound (1.4)
-  are its Casoratian, Christoffel–Darboux identity, Favard's theorem and monic extremal property
-  in orthonormal normalization, and are stated here in prose only. The Green sum (1.2) and the
-  orthonormality characterization of the solutions (1.4) are owned here.
+  problem, which are owned here. Its recurrence polynomials, their Casoratian and the
+  Christoffel–Darboux identity of a recurrence are in the pinned Tau Ceti
+  (`TauCeti/RingTheory/Polynomial/ThreeTermRecurrence.lean`). Layer 1 defines the orthonormal
+  polynomials from the Jacobi matrix and relates them to its monic ones (1.1); the Wronskian of
+  the two kinds (1.2), the Christoffel–Darboux form of `Dₙ` (1.3), the existence of a solution and
+  the moment bound (1.4) are the Casoratian, the Christoffel–Darboux identity, Favard's theorem
+  and the monic extremal property in orthonormal normalization, and are stated here in prose only.
+  The Green sum (1.2) and the orthonormality characterization of the solutions (1.4) are owned
+  here.
 - [HankelFormsAndRealMomentProblems][HANKEL] owns the existence theorems of Hamburger, Stieltjes
   and Hausdorff with Hankel positivity and the truncated problem, and names the indeterminate
   problem, Nevanlinna's parametrization and Carleman's and Krein's criteria as outside its scope.
 - [UnboundedOperators][UO] owns deficiency indices, extensions of symmetric operators and the
   spectral integral; [SelfAdjointSpectralTheory][SAST] owns the spectral measure of an unbounded
-  self-adjoint operator. They are consumed, not restated.
-- Formalized in Tau Ceti and consumed, not restated: moment determinacy under an exponential
-  moment and for compact support, the lognormal counterexample, Stieltjes inversion and the
-  asymptotic expansion of resolvent transforms, and the Nevanlinna representation of Pick functions
-  (see *Exact supplier contracts*). The predicate `IsMomentDeterminate` is Tau Ceti's but not at
-  the pinned revision; `Suggested.lean` carries a verbatim local copy.
+  self-adjoint operator. The extension theory (UO §4.3) is consumed; the deficiency subspaces, the
+  spectral measure and the spectral integral are consumed from their Tau Ceti implementations.
+- Formalized in Tau Ceti and consumed, not restated: the predicate `IsMomentDeterminate`, moment
+  determinacy under an exponential moment, for compact support and for Gaussian laws, the
+  lognormal counterexample, Carleman's inequality, Stieltjes inversion and the asymptotic
+  expansion of resolvent transforms, the Nevanlinna representation of Pick functions, the spectral
+  measure of a self-adjoint partial linear map, deficiency subspaces and von Neumann's
+  self-adjointness criteria (see *Exact supplier contracts*).
 - Finite Jacobi matrices and their inverse spectral problems belong to the roadmap
   FiniteJacobiMatricesAndInverseSpectralProblems, and Lanczos' method as Gauss quadrature to
   [KrylovMethodsAndOrthogonalPolynomials][KRY]; nothing passes between them and this roadmap.
@@ -789,25 +822,54 @@ Owned here:
 - `MeasureTheory.eLpNorm`, `MeasureTheory.MemLp`, `MeasureTheory.Measure.withDensity`: density
   statements.
   Used in §§3.3, 4.3.
-- `Real.geom_mean_le_arith_mean_weighted` (`Mathlib/Analysis/MeanInequalities.lean`) and
-  `Stirling.le_factorial_stirling` (`Mathlib/Analysis/SpecialFunctions/Stirling.lean`): AM–GM and
-  `n! ≥ √(2πn)(n/e)ⁿ`. Used in §3.5.
+- `Real.one_add_inv_pow_le_exp` (`Mathlib/Analysis/Complex/Exponential.lean`):
+  `(1 + 1/n)ⁿ ≤ e`. Used in §3.5.
 - `Orthonormal.tsum_inner_products_le` (`Mathlib/Analysis/InnerProductSpace/Orthonormal.lean`):
   Bessel's inequality. Used in §4.3.
 
 ### From Tau Ceti
 
-All at the pinned revision and `#check`ed in `Suggested.lean`.
+All at the pinned revision. The declarations that statements use are imported and `#check`ed in
+`Suggested.lean`; the others are cited by module path.
 
-- `TauCeti.Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp`
-  (`TauCeti/Probability/Moments/Determinacy.lean`): two finite measures with an exponential moment
-  and equal moments are equal. Used in the Checks of Layer 3.
-- `TauCeti.Measure.ext_of_forall_integral_pow_eq_of_support`
-  (`TauCeti/Probability/Moments/CompactDeterminacy.lean`): compact determinacy. Used in §§3.3, 3.5.
-- `TauCeti.Probability.integral_pow_logNormalMomentPerturbation`,
-  `TauCeti.Probability.injOn_logNormalMomentPerturbation`
-  (`TauCeti/Probability/Distributions/LogNormal/MomentIndeterminacy.lean`): the lognormal family
-  with moments `e^(n²/2)`. Used in the Checks of Layers 3–4.
+- `MeasureTheory.Measure.IsMomentDeterminate` (`TauCeti/Probability/Moments/Determinacy.lean`):
+  moment determinacy of a measure among all measures with finite moments, used in §§3.3, 3.5,
+  4.5; with `MeasureTheory.Measure.IsMomentDeterminate.of_isCompact_of_measure_compl_eq_zero`
+  (same module), compactly supported finite measures are determinate, used in §§3.3, 3.5.
+- `TauCeti.Probability.isMomentDeterminate_gaussianReal`
+  (`TauCeti/Probability/Distributions/Gaussian/Moments.lean`) and
+  `TauCeti.Probability.not_isMomentDeterminate_logNormalMeasure`
+  (`TauCeti/Probability/Distributions/LogNormal/MomentIndeterminacy.lean`): Gaussian laws are
+  determinate, the standard lognormal law is not. Used in the Checks of Layer 3.
+- `Polynomial.monicThreeTerm`, `Polynomial.corecursive`,
+  `Polynomial.monicThreeTerm_mul_corecursive_sub_mul_corecursive` and
+  `TauCeti.christoffelDarboux_of_recurrence`
+  (`TauCeti/RingTheory/Polynomial/ThreeTermRecurrence.lean`):
+  the recurrence polynomials of SpecialFunctionsOrthogonalPolynomialsGeneral §§1.1–1.2, their
+  Casoratian and the Christoffel–Darboux identity of a recurrence. Used in §§1.1–1.3.
+- `TauCeti.carleman_sum_range_le_sum_one_add_inv_pow`
+  (`TauCeti/Analysis/Inequalities/Carleman.lean`):
+  Pólya's form of Carleman's inequality for finite sections. Used in §3.5.
+- `LinearPMap.deficiencySubspace`, `LinearPMap.mem_deficiencySubspace_iff_adjoint`
+  (`TauCeti/Analysis/InnerProductSpace/LinearPMap/SelfAdjoint.lean`) and
+  `isSelfAdjoint_iff_deficiencySubspace_eq_bot_and_deficiencySubspace_eq_bot`, in the namespace
+  `LinearPMap.IsFormalAdjoint`
+  (`TauCeti/Analysis/InnerProductSpace/LinearPMap/SymmetricSpectrum.lean`):
+  deficiency subspaces and von Neumann's criterion. Used in §§2.3–2.4.
+- `LinearPMap.isSelfAdjoint_of_surjective_addSub`
+  (`TauCeti/Analysis/InnerProductSpace/LinearPMap/PairShift.lean`): a symmetric operator with
+  `A ± i` surjective is self-adjoint. Used in §2.5.
+- `LinearPMap.spectralPVM` and `IsSelfAdjoint.neg_inner_resolvent_apply_eq_resolventTransform`
+  (`TauCeti/Analysis/InnerProductSpace/LinearPMap/ProjValMeasure/Basic.lean`): the spectral measure
+  of a self-adjoint partial linear map and the resolvent formula
+  `−⟪ξ, R(z)ξ⟫ = resolventTransform μ_ξ z`; `IsSelfAdjoint.spectralIntegral_ofReal_spectralPVM`
+  (`…/LinearPMap/ProjValMeasure/SpectralIntegral.lean`) and
+  `TauCeti.ProjValMeasure.diag_spectralIntegral`
+  (`TauCeti/Analysis/InnerProductSpace/ProjValMeasure/SpectralIntegral.lean`): `A` is the spectral
+  integral of `x`, and the diagonal measure of a spectral integral. Used in §3.1.
+- `MeasureTheory.Lp.maximalMultiplication`
+  (`TauCeti/MeasureTheory/Function/Lp/MaximalMultiplication/Basic.lean`): multiplication by a
+  function on `L²(μ)` as a partial linear map. Used in the prose target of §3.1.
 - `MeasureTheory.Measure.ext_of_resolventTransform`
   (`TauCeti/MeasureTheory/Measure/ResolventTransform/Inversion.lean`): a finite measure is
   determined by its transform on the upper half-plane. Used in §§3.1–3.2, 4.4. The atoms of a
@@ -819,32 +881,27 @@ All at the pinned revision and `#check`ed in `Suggested.lean`.
 - `TauCeti.exists_isFiniteMeasure_eq_nevanlinnaKernel_add`
   (`TauCeti/Analysis/Complex/Pick/Nevanlinna.lean`): the Nevanlinna representation of a Pick
   function. Used in §4.6.
-- `LinearPMap.isSelfAdjoint_of_surjective_addSub`
-  (`TauCeti/Analysis/InnerProductSpace/LinearPMap/SelfAdjoint.lean`): von Neumann's criterion for
-  self-adjointness. Used in §2.5.
 
 ### From other roadmaps
 
-- [SpecialFunctionsOrthogonalPolynomialsGeneral][GEN] §1.1 `monicThreeTerm` and §1.2
-  `corecursive` (verbatim local copies; used in §1.1); §1.2 the Casoratian (§1.2); §2.5 the monic
-  extremal property (§1.4); §3.3 the orthonormal recurrence (§1.4); §3.4 the Jacobi matrix of a
-  measure (§§3.3, 3.5); §4.1 the Christoffel–Darboux identity (§1.3); §4.3 the Christoffel
-  function (§4.5); §7.1 the functional of a recurrence (§1.4); §7.2 Favard's theorem (§1.4); §8.1
-  completeness under an exponential moment (a Check of Layer 3); §9.1 the associated polynomials
-  as integrals (§4.3).
-- [UnboundedOperators][UO] Layer 1 (UO-A01, the spectral integral; §3.1), §4.1 (UO-D01, deficiency
-  indices; §2.4) and §4.3 (UO-D02, extensions of symmetric operators; §§3.2, 4.4).
-- [SelfAdjointSpectralTheory][SAST] Part E, E.1 (SA-E01 the spectral measure of an unbounded
-  self-adjoint operator, SA-E05 its resolvent formula, SA-E44 uniqueness): §§3.1, 4.4.
+- [SpecialFunctionsOrthogonalPolynomialsGeneral][GEN] §2.5 the monic extremal property (§1.4);
+  §3.3 the orthonormal recurrence (§1.4); §3.4 the Jacobi matrix of a measure (§§3.3, 3.5); §4.3
+  the Christoffel function (§4.5); §7.1 the functional of a recurrence (§1.4); §7.2 Favard's
+  theorem (§1.4); §8.1 completeness under an exponential moment (a Check of Layer 3); §9.1 the
+  associated polynomials as integrals (§4.3).
+- [UnboundedOperators][UO] §4.3 (UO-D02, extensions of symmetric operators; §§3.2, 4.4).
 
 ## Beyond this roadmap
 
 - **Krein's criterion**: an absolutely continuous `μ = f dx` with
   `∫ log f(x)/(1 + x²) dx > −∞` is indeterminate and the polynomials are not dense in `L²(μ)`
   (Schmüdgen 2017, Theorem 4.14, pp. 85–86; Stieltjes form, Theorem 4.17, p. 87; Koosis,
-  Chapter V, §C.2, pp. 128–129). Every proof uses Szegő's theorem on the line or outer functions
-  in the half-plane and the Paley–Wiener theorem, none of which Mathlib or Tau Ceti has; the right
-  home is a roadmap on Hardy spaces of the half-plane and Szegő's theorem.
+  Chapter V, §C.2, pp. 128–129). The proof needs the Hardy space `H¹` of the upper half-plane: an
+  `H¹` function with boundary modulus `f`, the outer function of `log f`, and the vanishing of the
+  Fourier transform of an `H¹` boundary function on a half-line (Schmüdgen 2017, proof of
+  Theorem 4.14, p. 86). The pinned Tau Ceti has outer functions of the half-plane
+  (`TauCeti/Analysis/Complex/UpperHalfPlane/Outer/`) and the `H²` boundary theory, not these `H¹`
+  facts; their home is a roadmap on Hardy spaces of the half-plane.
 - **The converse to Carleman for Jacobi matrices** under log-concavity and bounded `bₙ`
   (Berezanskii; Schmüdgen 2017, Remark 6.20, p. 132), and Carleman's theorem through
   quasi-analytic classes (Denjoy–Carleman; Schmüdgen 2017, Theorem 4.4, p. 81), the route of

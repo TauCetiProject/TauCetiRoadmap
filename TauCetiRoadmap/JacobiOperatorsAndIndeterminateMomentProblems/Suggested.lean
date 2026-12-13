@@ -2,13 +2,7 @@ module
 
 public import Mathlib
 public import TauCeti.Probability.Moments.Determinacy
-public import TauCeti.Probability.Moments.CompactDeterminacy
-public import TauCeti.Probability.Distributions.LogNormal.MomentIndeterminacy
-public import TauCeti.MeasureTheory.Measure.ResolventTransform.Inversion
-public import TauCeti.MeasureTheory.Measure.ResolventTransform.Expansion
-public import TauCeti.MeasureTheory.Measure.ResolventTransform.Atoms
-public import TauCeti.Analysis.Complex.Pick.Nevanlinna
-public import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjoint
+public import TauCeti.RingTheory.Polynomial.ThreeTermRecurrence
 
 /-!
 # Jacobi operators and indeterminate moment problems: target signatures
@@ -19,23 +13,26 @@ of the README that carry a Lean name, each with every conclusion the README atta
 with the definitions their statements need. The README's other headlines are targets of the same
 standing, stated there in prose with their locators or proof routes, and are not stated here. They
 are of two kinds. Corollaries kept in prose, each a short step from a stated theorem or from a
-target of SpecialFunctionsOrthogonalPolynomialsGeneral: the Wronskian identity
-`aₙ (pₙ qₙ₊₁ − pₙ₊₁ qₙ) = 1` (1.2, from General's Casoratian), Schmüdgen's identities for the four
-polynomials `Aₙ, Bₙ, Cₙ, Dₙ` with `Aₙ Dₙ − Bₙ Cₙ = 1` (1.3, from the Green sum), the existence of a
-solution and the moment bound `s₂ₙ ≥ (a₀ ⋯ aₙ₋₁)²` (1.4, from General's Favard theorem and monic
-extremal property), the forms "for one `z`" of the criteria of 2.4 and the criterion
-"`p_z, q_z ∈ ℓ²` at `z = 0`" for indeterminacy (3.2, from 2.4), the transform identity of a von
-Neumann solution at a general base point (4.4, a step of its route), the disjointness of the
-supports of the von Neumann solutions (4.5, from the atom statement), the asymptotic expansion of
-the transform of a solution (4.6, from Tau Ceti's expansion of resolvent transforms) and the
-injectivity of the Nevanlinna parametrization (4.7, algebra). Targets whose carrier is not in the
-pinned libraries: the deficiency indices `(0, 0)` or `(1, 1)` of the minimal operator (2.3,
-deficiency indices of UnboundedOperators), the representation of every solution by a self-adjoint
-extension in a larger Hilbert space (3.1; `IsSpectralMeasureAt` is defined on `ℓ²(ℕ, ℂ)` only),
-and the decomposition of the maximal domain with the self-adjoint extensions in `ℓ²` as a
-one-parameter family (4.4, the extension theory of UnboundedOperators). The existence and
-uniqueness of the spectral measure of a self-adjoint operator at a vector (3.1) is not a target:
-it is SelfAdjointSpectralTheory SA-E05 with SA-E44 read through the resolvent, and is consumed.
+result of Tau Ceti or of SpecialFunctionsOrthogonalPolynomialsGeneral: the Wronskian identity
+`aₙ (pₙ qₙ₊₁ − pₙ₊₁ qₙ) = 1` (1.2, from Tau Ceti's Casoratian
+`Polynomial.monicThreeTerm_mul_corecursive_sub_mul_corecursive`), Schmüdgen's identities for the
+four polynomials `Aₙ, Bₙ, Cₙ, Dₙ` with `Aₙ Dₙ − Bₙ Cₙ = 1` (1.3, from the Green sum), the existence
+of a solution and the moment bound `s₂ₙ ≥ (a₀ ⋯ aₙ₋₁)²` (1.4, from General's Favard theorem and
+monic extremal property), the deficiency indices `(0, 0)` or `(1, 1)` of the minimal operator (2.3,
+from 2.2, the eigensolutions of 2.3 and Tau Ceti's `LinearPMap.deficiencySubspace` with
+`LinearPMap.mem_deficiencySubspace_iff_adjoint`), the forms "for one `z`" of the criteria of 2.4 and
+the criterion "`p_z, q_z ∈ ℓ²` at `z = 0`" for indeterminacy (3.2, from 2.4), the representation of
+every solution by multiplication by `x` on `L²(μ)` (3.1, a step of the route of 3.2), the transform
+identity of a von Neumann solution at a general base point (4.4, a step of its route), the
+disjointness of the supports of the von Neumann solutions (4.5, from the atom statement), the
+asymptotic expansion of the transform of a solution (4.6, from Tau Ceti's expansion of resolvent
+transforms) and the injectivity of the Nevanlinna parametrization (4.7, algebra). One target
+whose carrier is not in the pinned libraries: the decomposition of the maximal domain with the
+self-adjoint extensions in `ℓ²` as a one-parameter family (4.4, the extension theory of
+UnboundedOperators). The existence and uniqueness of the spectral measure of a self-adjoint
+operator at a vector (3.1) is not a target: it is the diagonal measure of Tau Ceti's
+`LinearPMap.spectralPVM`, which satisfies `IsSpectralMeasureAt` by
+`IsSelfAdjoint.neg_inner_resolvent_apply_eq_resolventTransform`, and is consumed.
 
 The conventions of the README are used throughout. A Jacobi matrix is a pair of real sequences
 `a, b : ℕ → ℝ` with `a n > 0`; the Jacobi expression acts on complex sequences by
@@ -47,12 +44,29 @@ normalized by `s₀ = 1`, so its solutions are probability measures. The four Ne
 `tsum`s; outside the indeterminate case the series need not converge, and where one does not the
 function takes a junk value, so every statement about them carries the indeterminacy hypothesis.
 Carleman's conditions are divergence of sums in `ℝ≥0∞`, where a vanishing moment gives the term `⊤`.
-Moment determinacy of a single measure is a verbatim local copy of Tau Ceti's
-`MeasureTheory.Measure.IsMomentDeterminate`, which is not at the pinned Tau Ceti revision; the
-three-term recurrence polynomials are verbatim local copies from
-SpecialFunctionsOrthogonalPolynomialsGeneral §§1.1–1.2. The definitions carry no `sorry`. The
-implementation namespace of the README is `TauCeti`; the prototypes live in this roadmap's
-namespace. -/
+Moment determinacy of a single measure is Tau Ceti's `MeasureTheory.Measure.IsMomentDeterminate`,
+and the three-term recurrence polynomials are Tau Ceti's `Polynomial.monicThreeTerm` and
+`Polynomial.corecursive` (SpecialFunctionsOrthogonalPolynomialsGeneral §§1.1–1.2). The
+definitions carry no `sorry`. The implementation namespace of the README is `TauCeti`; the
+prototypes live in this roadmap's namespace.
+
+The routes of the README also use these Tau Ceti results, cited there by module path and not
+imported here: `MeasureTheory.Measure.IsMomentDeterminate.of_isCompact_of_measure_compl_eq_zero`,
+`TauCeti.Probability.isMomentDeterminate_gaussianReal`,
+`TauCeti.Probability.not_isMomentDeterminate_logNormalMeasure`,
+`TauCeti.carleman_sum_range_le_sum_one_add_inv_pow`,
+`MeasureTheory.Measure.ext_of_resolventTransform`,
+`MeasureTheory.tendsto_mul_im_resolventTransform`,
+`MeasureTheory.tendsto_mul_I_pow_mul_resolventTransform_add_sum`,
+`TauCeti.exists_isFiniteMeasure_eq_nevanlinnaKernel_add`,
+`LinearPMap.isSelfAdjoint_of_surjective_addSub`,
+`isSelfAdjoint_iff_deficiencySubspace_eq_bot_and_deficiencySubspace_eq_bot` (in the namespace
+`LinearPMap.IsFormalAdjoint`),
+`LinearPMap.deficiencySubspace`, `LinearPMap.mem_deficiencySubspace_iff_adjoint`,
+`MeasureTheory.Lp.maximalMultiplication`, `LinearPMap.spectralPVM`,
+`IsSelfAdjoint.neg_inner_resolvent_apply_eq_resolventTransform`,
+`IsSelfAdjoint.spectralIntegral_ofReal_spectralPVM` and
+`TauCeti.ProjValMeasure.diag_spectralIntegral`. -/
 
 @[expose] public section
 
@@ -62,40 +76,6 @@ open MeasureTheory Filter Set Finset Topology Polynomial Complex
 open scoped ENNReal NNReal InnerProductSpace lp ComplexConjugate
 
 namespace TauCetiRoadmap.JacobiOperatorsAndIndeterminateMomentProblems
-
-/-! ## Local copies -/
-
-/-- The monic polynomials of a three-term recurrence (DLMF 18.2.11_5): `p₀ = 1`, `p₁ = X − α₀`,
-`p_{n+2} = (X − α_{n+1}) p_{n+1} − β_{n+1} p_n`.
-
-Verbatim local copy of `monicThreeTerm` of the roadmap
-SpecialFunctionsOrthogonalPolynomialsGeneral, §1.1, which owns it. -/
-def monicThreeTerm {R : Type*} [CommRing R] (α β : ℕ → R) : ℕ → R[X]
-  | 0 => 1
-  | 1 => X - C (α 0)
-  | n + 2 => (X - C (α (n + 1))) * monicThreeTerm α β (n + 1) - C (β (n + 1)) * monicThreeTerm α β n
-
-/-- The corecursive polynomials `p_n^{(0)}` (DLMF 18.2.32): `p₀ = 0`, `p₁ = 1`.
-
-Verbatim local copy of `corecursive` of the roadmap
-SpecialFunctionsOrthogonalPolynomialsGeneral, §1.2, which owns it. -/
-def corecursive {R : Type*} [CommRing R] (α β : ℕ → R) : ℕ → R[X]
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (X - C (α (n + 1))) * corecursive α β (n + 1) - C (β (n + 1)) * corecursive α β n
-
-/-- A measure `μ` on `ℝ` is *moment-determinate* if all of its polynomial moments `∫ xⁿ dμ` are
-finite and `μ` is the only measure on `ℝ` with these moments: every measure `ν` with finite
-moments `∫ xⁿ dν = ∫ xⁿ dμ` is `μ`. Taking `n = 0` shows that such `ν` are finite.
-
-Verbatim local copy of `MeasureTheory.Measure.IsMomentDeterminate`
-(`TauCeti/Probability/Moments/Determinacy.lean`), which is not at the pinned Tau Ceti revision. -/
-structure IsMomentDeterminate (μ : Measure ℝ) : Prop where
-  /-- Every polynomial moment of `μ` is finite. -/
-  integrable_pow (n : ℕ) : Integrable (fun x : ℝ ↦ x ^ n) μ
-  /-- A measure whose polynomial moments are finite and equal to those of `μ` is `μ`. -/
-  eq_of_forall_integral_pow_eq {ν : Measure ℝ} (hν : ∀ n : ℕ, Integrable (fun x : ℝ ↦ x ^ n) ν)
-    (h : ∀ n : ℕ, ∫ x, x ^ n ∂ν = ∫ x, x ^ n ∂μ) : ν = μ
 
 /-! ## Layer 1: polynomials of the first and second kind and the moment sequence -/
 
@@ -154,8 +134,8 @@ def jacobiMeasures (a b : ℕ → ℝ) : Set (Measure ℝ) :=
   {μ | IsProbabilityMeasure μ ∧
     ∀ n : ℕ, Integrable (fun x : ℝ ↦ x ^ n) μ ∧ ∫ x, x ^ n ∂μ = jacobiMoment a b n}
 
-/-- 1.1: the orthonormal polynomials are the monic recurrence polynomials of
-SpecialFunctionsOrthogonalPolynomialsGeneral §1.1 with `α = b` and `β_{n+1} = aₙ²`, divided by
+/-- 1.1: the orthonormal polynomials are Tau Ceti's monic recurrence polynomials
+`Polynomial.monicThreeTerm` with `α = b` and `β_{n+1} = aₙ²`, divided by
 `a₀ ⋯ a_{n−1}`, and the polynomials of the second kind are the corecursive polynomials
 divided by the same product. This holds for every real sequence `a`. -/
 theorem firstKind_eq_monicThreeTerm (a b : ℕ → ℝ) (n : ℕ) :
@@ -335,7 +315,7 @@ theorem polynomialsDense_of_subsingleton {a : ℕ → ℝ} (ha : ∀ n, 0 < a n)
 polynomials are dense in `L²((1 + x²) μ)` (Schmüdgen 2017, Corollary 6.11). -/
 theorem isMomentDeterminate_iff_polynomialsDense {μ : Measure ℝ}
     (hμ : ∀ n : ℕ, Integrable (fun x : ℝ ↦ x ^ n) μ) :
-    IsMomentDeterminate μ ↔
+    μ.IsMomentDeterminate ↔
       PolynomialsDense (μ.withDensity fun x ↦ ENNReal.ofReal (1 + x ^ 2)) := by
   sorry
 
@@ -347,10 +327,11 @@ theorem determinate_of_tsum_inv_eq_top {a : ℕ → ℝ} (ha : ∀ n, 0 < a n) (
     IsSelfAdjoint (jacobiMin a b).closure ∧ (jacobiMeasures a b).Subsingleton := by
   sorry
 
-/-- 3.5: `∑_{n=1}^{N} s_{2n}^{−1/(2n)} ≤ 2e ∑_{k<N} 1/aₖ` (Schmüdgen 2017, p. 133). -/
+/-- 3.5: `∑_{n=1}^{N} s_{2n}^{−1/(2n)} ≤ e ∑_{k<N} 1/aₖ`: Schmüdgen 2017, (6.11), p. 132, with
+Carleman's inequality in place of (6.12)–(6.13), which give `2e`. -/
 theorem sum_jacobiMoment_rpow_le {a : ℕ → ℝ} (ha : ∀ n, 0 < a n) (b : ℕ → ℝ) (N : ℕ) :
     ∑ n ∈ Icc 1 N, jacobiMoment a b (2 * n) ^ (-(1 / (2 * n : ℝ))) ≤
-      2 * Real.exp 1 * ∑ k ∈ range N, (a k)⁻¹ := by
+      Real.exp 1 * ∑ k ∈ range N, (a k)⁻¹ := by
   sorry
 
 /-- 3.5: Carleman's theorem for the Hamburger moment problem: if
@@ -359,7 +340,7 @@ Theorem 4.3 (i)). -/
 theorem isMomentDeterminate_of_tsum_eq_top {μ : Measure ℝ}
     (hμ : ∀ n : ℕ, Integrable (fun x : ℝ ↦ x ^ n) μ)
     (h : ∑' n : ℕ, ENNReal.ofReal (∫ x, x ^ (2 * (n + 1)) ∂μ) ^ (-(1 / (2 * (n + 1) : ℝ))) = ∞) :
-    IsMomentDeterminate μ := by
+    μ.IsMomentDeterminate := by
   sorry
 
 /-- 3.5: Carleman's theorem for the Stieltjes moment problem: for `μ` on `[0, ∞)`, if
@@ -490,7 +471,7 @@ theorem measureReal_singleton_le {a : ℕ → ℝ} (ha : ∀ n, 0 < a n) (b : �
 theorem isMomentDeterminate_restrict_compl_singleton {a : ℕ → ℝ} (ha : ∀ n, 0 < a n)
     (b : ℕ → ℝ) (hind : ¬ (jacobiMeasures a b).Subsingleton) {μ : Measure ℝ}
     (hμ : μ ∈ jacobiMeasures a b) (hvN : PolynomialsDense μ) {x : ℝ} (hx : μ {x} ≠ 0) :
-    IsMomentDeterminate (μ.restrict {x}ᶜ) := by
+    (μ.restrict {x}ᶜ).IsMomentDeterminate := by
   sorry
 
 /-- 4.6: Hamburger–Nevanlinna: a Pick function with the asymptotic expansion
@@ -541,21 +522,15 @@ end Indeterminate
 #check @Polynomial.aeval
 #check @lp.coeFn_add
 #check @lp.coeFn_smul
-#check @Real.geom_mean_le_arith_mean_weighted
-#check @Stirling.le_factorial_stirling
+#check @Real.one_add_inv_pow_le_exp
 #check @Orthonormal.tsum_inner_products_le
 
-/-! Tau Ceti contracts. -/
+/-! Tau Ceti contracts from the imported modules. -/
 
-#check @MeasureTheory.tendsto_mul_im_resolventTransform
-#check @TauCeti.Probability.logNormalMomentPerturbation
-#check @TauCeti.Measure.ext_of_forall_integral_pow_eq_of_exists_integrable_exp
-#check @TauCeti.Measure.ext_of_forall_integral_pow_eq_of_support
-#check @TauCeti.Probability.integral_pow_logNormalMomentPerturbation
-#check @TauCeti.Probability.injOn_logNormalMomentPerturbation
-#check @MeasureTheory.Measure.ext_of_resolventTransform
-#check @MeasureTheory.tendsto_mul_I_pow_mul_resolventTransform_add_sum
-#check @TauCeti.exists_isFiniteMeasure_eq_nevanlinnaKernel_add
-#check @LinearPMap.isSelfAdjoint_of_surjective_addSub
+#check @MeasureTheory.Measure.IsMomentDeterminate
+#check @Polynomial.monicThreeTerm
+#check @Polynomial.corecursive
+#check @Polynomial.monicThreeTerm_mul_corecursive_sub_mul_corecursive
+#check @TauCeti.christoffelDarboux_of_recurrence
 
 end TauCetiRoadmap.JacobiOperatorsAndIndeterminateMomentProblems
