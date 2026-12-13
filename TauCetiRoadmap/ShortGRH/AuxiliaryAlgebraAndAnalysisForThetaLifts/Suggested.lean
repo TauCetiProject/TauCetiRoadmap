@@ -9,19 +9,27 @@ place of its proof. The overview of the README singles out seven results, one fo
 Layers 1–3 (the two sections of Layer 4 compare 1.2 and 2.2 with the standard theory and are not
 headline results), and all of them can be stated on carriers that the pinned Mathlib already has:
 
-* Amitsur's theorem (1.1), both parts: on `Matrix.charpoly` and `Submodule.span`.
+* Characteristic polynomials over the base ring (1.1), both parts, (b) being a consequence of
+  Amitsur's formula: on `Matrix.charpoly` and `Submodule.span`, with "lifts to `B[X]`"
+  (`Polynomial.lifts`) written coefficientwise (`Polynomial.lifts_iff_coeff_lifts`).
 * Multiplicative functions of finite modules that are trivial on projective modules (1.2): on
   `ModuleCat` over `MonoidAlgebra R Δ` and `CategoryTheory.ShortComplex.ShortExact`; the class `𝒞`
-  and the function `φ` are arguments, `𝒞` with a hypothesis that characterises it.
+  and the function `φ` are arguments, `𝒞` with a hypothesis that characterises it. The statement
+  is the README's form with the trace condition: the hypothesis on `φ` is asked of the modules of
+  `𝒞` that satisfy the trace condition, Higman's equivalent criterion for projectivity over
+  `𝔽_ℓ[Δ]` (README §4.1 (a)); since the trace condition implies projectivity
+  (`Rep.moduleProjective_of_id_mem_range_norm_linHom`), it implies the form with projectivity.
 * The weighted Combinatorial Nullstellensatz with multiplicity (1.3): on `MvPolynomial` and
-  `MvPolynomial.vanishingIdeal`, with the cost of an exponent written out as a sum.
+  `MvPolynomial.vanishingIdeal`, with the cost of an exponent, its weighted degree, written out as
+  a sum.
 * Auerbach's lemma for a compact family of linear forms (2.1): on `Module.Dual` and `Module.Basis`.
 * Gelfand's trick for `GL_n` over a valuation ring (2.2), all three parts: on `ValuationSubring`,
   `Matrix.GeneralLinearGroup` and `Representation`. The Hecke operators of (b) and (c) are written
   as sums over the cosets `gK` with chosen representatives (`Quotient.out`); in (c) the operator is
-  an argument with a hypothesis that gives its value. The library's Hecke rings
-  (`HeckeCosetModule`) ask that double cosets be finite unions of cosets, which a general valuation
-  ring does not give, so they are not used here.
+  an argument with a hypothesis that gives its value. By README §2.2 (a) the Hecke functions are
+  the elements of the Hecke ring (`HeckeRing`) of `K` in its commensurator; the library has neither
+  the instance for this pair nor the operators on fixed vectors, so the statements are written
+  with functions and sums.
 * The complex Gaussian integral for accretive matrices (3.1), both parts: with `(A + Aᴴ).PosDef`
   for "accretive" and Lebesgue measure on `n → ℂ`.
 * Hua's bound for integrals of negative powers of determinants (3.2), both parts: as lower Lebesgue
@@ -32,9 +40,10 @@ namespace TauCetiRoadmap.ShortGRH.AuxiliaryAlgebraAndAnalysisForThetaLifts
 
 open Matrix
 
-/-- README §1.1 (a). Let `ρ : Λ → M_n(A)` be a homomorphism of `B`-algebras. If every coefficient of
-the characteristic polynomial of `ρ w` lies in the image of `B`, then `det (ρ w)` is the image of
-some `F : B`, and some `v : Λ` has `ρ v * ρ w = ρ w * ρ v = F • 1`. -/
+/-- README §1.1 (a). Let `ρ : Λ → M_n(A)` be a homomorphism of `B`-algebras. If the characteristic
+polynomial of `ρ w` lifts to `B[X]`, that is, every coefficient of it lies in the image of `B`
+(`Polynomial.lifts_iff_coeff_lifts`), then `det (ρ w)` is the image of some `F : B`, and some
+`v : Λ` has `ρ v * ρ w = ρ w * ρ v = F • 1`. -/
 theorem exists_mul_eq_smul_one_of_charpoly_coeff_mem {B A Λ n : Type*} [CommRing B]
     [CommRing A] [Algebra B A] [Ring Λ] [Algebra B Λ] [Fintype n] [DecidableEq n]
     (ρ : Λ →ₐ[B] Matrix n n A) (w : Λ)
@@ -43,10 +52,10 @@ theorem exists_mul_eq_smul_one_of_charpoly_coeff_mem {B A Λ n : Type*} [CommRin
       ρ w * ρ v = F • (1 : Matrix n n A) := by
   sorry
 
-/-- README §1.1 (b), Amitsur's theorem. Let `ρ : Λ → M_n(A)` be a homomorphism of `B`-algebras;
-call `w : Λ` integral for `ρ` if every coefficient of `(ρ w).charpoly` lies in the image of
-`B → A`. If a set `S` of elements integral for `ρ` spans `Λ` as a `B`-module, then every element
-of `Λ` is integral for `ρ`. -/
+/-- README §1.1 (b), a consequence of Amitsur's formula. Let `ρ : Λ → M_n(A)` be a homomorphism of
+`B`-algebras. If a set `S` spans `Λ` as a `B`-module and `(ρ s).charpoly` lifts to `B[X]` for every
+`s ∈ S`, that is, every coefficient of it lies in the image of `B → A`, then `(ρ w).charpoly` lifts
+to `B[X]` for every `w : Λ`. -/
 theorem charpoly_coeff_mem_range_of_span_eq_top {B A Λ n : Type*} [CommRing B] [CommRing A]
     [Algebra B A] [Ring Λ] [Algebra B Λ] [Fintype n] [DecidableEq n]
     (ρ : Λ →ₐ[B] Matrix n n A) (S : Set Λ)
@@ -55,11 +64,14 @@ theorem charpoly_coeff_mem_range_of_span_eq_top {B A Λ n : Type*} [CommRing B] 
     (ρ w).charpoly.coeff k ∈ (algebraMap B A).range := by
   sorry
 
-/-- README §1.2. Let `Δ` be a finite group, `z` a central element, `ℓ` a prime and `R` a commutative
-ring, and let `𝒞` be the class of the finite `R[Δ]`-modules killed by `ℓ` on which `z` fixes no
-non-zero vector. Let `φ` be multiplicative in the short exact sequences whose middle term lies in
-`𝒞`, and equal to `1` on the modules of `𝒞` that satisfy Higman's criterion (some additive `τ` has
-`∑ g, g τ g⁻¹ = 1`). Then `φ = 1` on `𝒞`. -/
+/-- README §1.2, in the form with the trace condition. Let `Δ` be a finite group, `z` a central
+element, `ℓ` a prime and `R` a commutative ring, and let `𝒞` be the class of the finite
+`R[Δ]`-modules killed by `ℓ` on which `z` fixes no non-zero vector. Let `φ` be multiplicative in
+the short exact sequences whose middle term lies in `𝒞`, and equal to `1` on the modules of `𝒞`
+that satisfy the trace condition (some additive `τ` has `∑ g, g τ g⁻¹ = 1`), which by Higman's
+criterion (README §4.1 (a)) are those projective over `𝔽_ℓ[Δ]`. Then `φ = 1` on `𝒞`. As the trace
+condition implies projectivity (`Rep.moduleProjective_of_id_mem_range_norm_linHom`), this form
+implies the one with projectivity over `𝔽_ℓ[Δ]`. -/
 theorem eq_one_of_multiplicative_of_eq_one_of_higman {R Δ : Type} [CommRing R] [Group Δ]
     [Fintype Δ] (z : Δ) (hz : ∀ g : Δ, z * g = g * z) (ℓ : ℕ) (hℓ : ℓ.Prime)
     (𝒞 : ModuleCat.{0} (MonoidAlgebra R Δ) → Prop)
@@ -74,11 +86,12 @@ theorem eq_one_of_multiplicative_of_eq_one_of_higman {R Δ : Type} [CommRing R] 
   sorry
 
 /-- README §1.3, the weighted Combinatorial Nullstellensatz with multiplicity. For positive integers
-`κ u`, the cost of an exponent `α` is `∑ u, α u / κ u`. Let `z t`, `t : T`, be pairwise distinct
-points of `ι → K` with `#T ≥ ∏ u, κ u`, and for each `u` let `g u` be a polynomial all of whose
-monomials have cost `< 1` and whose value at every `z t` is `z t u ^ κ u`. If `f ≠ 0` lies, for
-every `t`, in the `d`-th power of the ideal of the polynomials that vanish at `z t`, then some
-monomial with non-zero coefficient in `f` has cost `≥ d`. -/
+`κ u`, the cost of an exponent `α`, its weighted degree for the weights `1 / κ u`, is
+`∑ u, α u / κ u`. Let `z t`, `t : T`, be pairwise distinct points of `ι → K` with
+`#T ≥ ∏ u, κ u`, and for each `u` let `g u` be a polynomial all of whose monomials have cost `< 1`
+and whose value at every `z t` is `z t u ^ κ u`. If `f ≠ 0` lies, for every `t`, in the `d`-th
+power of the ideal of the polynomials that vanish at `z t`, then some monomial with non-zero
+coefficient in `f` has cost `≥ d`. -/
 theorem exists_mem_support_le_cost_of_mem_vanishingIdeal_pow {K ι T : Type*} [Field K]
     [Fintype ι] [Fintype T] (κ : ι → ℕ) (hκ : ∀ u, 0 < κ u) (z : T → ι → K)
     (hz : Function.Injective z) (hT : ∏ u, κ u ≤ Fintype.card T) (g : ι → MvPolynomial ι K)

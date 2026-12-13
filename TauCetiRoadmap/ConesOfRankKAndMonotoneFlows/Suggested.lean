@@ -33,6 +33,8 @@ hypothesis (D), README 5.2, is stated. Sánchez's cooperativity (README 4.2) is 
 
 @[expose] public section
 
+open scoped Pointwise
+
 namespace TauCetiRoadmap.ConesOfRankKAndMonotoneFlows
 
 open Filter Set Topology Module

@@ -5,7 +5,7 @@ public import TauCeti.Analysis.InnerProductSpace.MoorePenrose
 public import TauCeti.Analysis.InnerProductSpace.Spectrum
 public import TauCeti.Analysis.InnerProductSpace.ContinuousFunctionalCalculus
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
-public import TauCeti.Analysis.Convex.Subdifferential
+public import TauCeti.Analysis.Convex.Subdifferential.Basic
 
 /-!
 # Regularization of linear ill-posed problems: target signatures
