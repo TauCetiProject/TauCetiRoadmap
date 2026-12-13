@@ -1590,7 +1590,7 @@ weights `{0, 2}` above `t`. At small `l` the projective field of `σ′` differs
 `γπ` field by ramification at `v_1`, and Dickson gives field size `q ≥ t − 1 > 4r`. Potentially
 diagonalizable automorphy lifting over `F(ζ_t)` (ModularityAndLanglandsExtensions §2.16)
 gives the two comparisons, with coefficient conjugation (AutomorphicGaloisRepresentationsPartII
-AG2.6).
+§AG2.6.30).
 
 **Checks.**
 
