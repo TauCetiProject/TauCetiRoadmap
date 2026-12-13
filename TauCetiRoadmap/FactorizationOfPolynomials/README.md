@@ -55,12 +55,12 @@ norm (Trager's method); for separable `P` and a separable polynomial, a substitu
 The neighbours are [ComputationalNumberTheory], which owns Rabin's irreducibility criterion, the
 checked factor presentations and the lifting of coprime monic factors modulo prime powers;
 [GeometryOfNumbersAndQuadraticArithmetic], which owns the definition of LLL-reduced bases and
-their inequalities; [ClassicalArithmeticCompletion], which owns Mignotte's inequality for
-irreducible integer factors; [FormalLaurentPuiseux], which owns the lifting of coprime monic
-factors over power series rings; PolynomialRemainderSequencesAndResultants, which owns the
-squarefree decomposition and the gcd with the derivative over every field, of which the
-squarefree part of 1.0 is the case of a perfect field (its Layer 4); and
-PolynomialsOverFiniteFields, which owns the density of
+their inequalities, consumed here in their Tau Ceti form; [ClassicalArithmeticCompletion], which
+owns Mignotte's inequality for irreducible integer factors; [FormalLaurentPuiseux], which owns
+the lifting of coprime monic factors over power series rings;
+[PolynomialRemainderSequencesAndResultants], which owns the squarefree decomposition and the gcd
+with the derivative over every field, of which the squarefree part of 1.0 is the case of a
+perfect field (its Layer 4); and [PolynomialsOverFiniteFields], which owns the density of
 irreducible polynomials and the order of a polynomial (its Layers 1 and 2).
 
 Layers 1–3 treat finite fields, beginning with the reduction to
@@ -109,9 +109,10 @@ Layers 1–5 and 8 are independent of Layers 6–7.
   `f = g = 0`.
 - **Lattices.** A lattice is the `ℤ`-span of a family `b : Fin n → E` in a real inner product
   space, indexed from `0`. `b*ᵢ` is `InnerProductSpace.gramSchmidt`, unnormalized, and
-  `μ_{ij} = ⟨bᵢ, b*ⱼ⟩/‖b*ⱼ‖²` is `lllCoefficient`, which is `0` when `b*ⱼ = 0`. `IsLLLReduced`
-  includes linear independence and uses the Lovász condition with parameter `3/4`; von zur Gathen
-  and Gerhard call "reduced" the weaker condition `‖b*ᵢ‖² ≤ 2‖b*ᵢ₊₁‖²`.
+  `μ_{ij} = ⟨bᵢ, b*ⱼ⟩/‖b*ⱼ‖²` is Tau Ceti's `InnerProductSpace.lllCoefficient`, which is `0`
+  when `b*ⱼ = 0`. Tau Ceti's `InnerProductSpace.IsLLLReduced` includes linear independence and
+  uses the Lovász condition with parameter `3/4`; von zur Gathen and Gerhard call "reduced" the
+  weaker condition `‖b*ᵢ‖² ≤ 2‖b*ᵢ₊₁‖²`.
 - **Simple extensions.** In Layer 8, `K` is any field, `P ∈ K[y]` is monic, and `L` is Mathlib's
   `AdjoinRoot P`, a field when `P` is irreducible, with `α` the class of `y`. The irreducibility
   of `P` is the instance `[Fact (Irreducible P)]` where it is needed.
@@ -122,7 +123,7 @@ Layers 1–5 and 8 are independent of Layers 6–7.
 
 *Needs:* Mathlib `Polynomial.expand_contract`, `polynomial_expand_eq`,
 `PerfectField.separable_of_irreducible`, `UniqueFactorizationMonoid.normalizedFactors`;
-PolynomialRemainderSequencesAndResultants 4.2 (the gcd with the derivative over every field)
+[PolynomialRemainderSequencesAndResultants] 4.2 (the gcd with the derivative over every field)
 for the squarefree part.
 
 Let `K` be a perfect field of characteristic `p` and `f = lc(f) ∏ g^(e_g)` the factorization of
@@ -131,31 +132,33 @@ a nonzero `f ∈ K[X]` into monic irreducible factors. Put `u = gcd(f, f′)` an
 - **Vanishing derivative** (`Polynomial.derivative_eq_zero_iff_exists_pow_eq`, proved): over a
   commutative ring without zero divisors that is perfect of prime characteristic `p`, `f′ = 0`
   exactly when `f = h^p` for some polynomial `h` (von zur Gathen–Gerhard, (4), p. 397, over
-  `𝔽_q`).
+  `𝔽_q`; open account: Shoup, Theorem 20.3, p. 527, for monic `f` over `𝔽_q`).
 - **The root** (`Polynomial.map_frobeniusEquiv_symm_contract_pow`, proved): if `f′ = 0`, then
   `f = h^p` for the polynomial `h` whose `i`-th coefficient is the `p`-th root of the
-  coefficient of `f` of index `i p`. It is Mathlib's `Polynomial.expand_contract` composed with
-  `polynomial_expand_eq`.
+  coefficient of `f` of index `i p` (open account: Shoup, (20.2) in Theorem 20.3, p. 527). It is
+  Mathlib's `Polynomial.expand_contract` composed with `polynomial_expand_eq`.
 - **The squarefree part** (`Polynomial.div_gcd_derivative_eq_C_mul_prod`): for every `f`, `v` is
   `lc(f)` times the product of the monic irreducible factors `g` of `f` with `p ∤ e_g` (von zur
-  Gathen–Gerhard, Exercise 14.27(i), p. 426, for monic `f` over `𝔽_q`; Algorithm 14.19, p. 394,
-  in characteristic `0`). This is the case of a perfect field of
-  PolynomialRemainderSequencesAndResultants 4.2, which states over every field that, for
-  `f ≠ 0`, `f / gcd(f, f′)` is `lc(f)` times the product of the monic irreducible factors `g`
-  with `e_g g′ ≠ 0`. The statement is a target of that roadmap and is consumed from it; it has
-  a Lean name here because the two statements below and the reduction are built on this form.
+  Gathen–Gerhard, Exercise 14.27(i), p. 426, for monic `f` over `𝔽_q`; Algorithm 14.19, p. 394, in
+  characteristic `0`; open account: Shoup, Theorem 20.4, p. 527, for monic `f` over `𝔽_q`). This is
+  the case of a perfect field of [PolynomialRemainderSequencesAndResultants] 4.2, which states over
+  every field that, for `f ≠ 0`, `f / gcd(f, f′)` is `lc(f)` times the product of the monic
+  irreducible factors `g` with `e_g g′ ≠ 0`. The statement is a target of that roadmap and is
+  consumed from it; it has a Lean name here because the two statements below and the reduction are
+  built on this form.
 - **The `p`-th power part** (`Polynomial.gcd_derivative_div_gcd_pow_eq_prod`): for `f ≠ 0` of
   degree `n`, the quotient `w = u / gcd(u, v^n)` is the product of the `g^(e_g)` over the monic
   irreducible factors `g` of `f` with `p ∣ e_g` (von zur Gathen–Gerhard, Exercise 14.27(ii),
   p. 426).
 - **Reduction to squarefree polynomials.** For `f ≠ 0` and `p` prime, `v` is squarefree, `w` has
-  derivative `0`, and its `p`-th root `h` is the product of the `g^(e_g / p)` over the factors
-  with `p ∣ e_g`, of degree at most `n / p`. So the monic irreducible factors of `f` are those of
-  the squarefree `v` together with those of `h`, and repeating the step with `h` in place of `f`
-  ends after at most `1 + log n / log p` steps (von zur Gathen–Gerhard, Exercise 14.27(iii),
-  p. 426). A prose corollary of the four statements and of unique factorization.
+  derivative `0`, and its `p`-th root `h` is the product of the `g^(e_g / p)` over the factors with
+  `p ∣ e_g`, of degree at most `n / p`. So the monic irreducible factors of `f` are those of the
+  squarefree `v` together with those of `h`, and repeating the step with `h` in place of `f` ends
+  after at most `1 + log n / log p` steps (von zur Gathen–Gerhard, Exercise 14.27(iii), p. 426; open
+  account: Shoup, Algorithm SFD and Theorem 20.5, p. 528). A prose corollary of the four statements
+  and of unique factorization.
 
-*Route.* The third statement, for `f ≠ 0`, is PolynomialRemainderSequencesAndResultants 4.2:
+*Route.* The third statement, for `f ≠ 0`, is [PolynomialRemainderSequencesAndResultants] 4.2:
 over a perfect field every irreducible `g` is separable, so `g′ ≠ 0`, and `e_g g′ ≠ 0` exactly
 when `p ∤ e_g`. For `f = 0` both sides are `0`. The same 4.2 gives the multiplicities in `u`: a
 monic irreducible factor `g` of `f` of multiplicity `e` has multiplicity `e − 1` in the monic
@@ -197,7 +200,7 @@ statement, `gcd(u, v^n)` is the product of the `g^(e_g − 1)` with `p ∤ e_g`,
 - **Factors of degree dividing `i`** (`Polynomial.gcd_X_pow_card_pow_sub_X_eq_prod`): for `f`
   squarefree over `𝔽_q` and every `i`, `gcd(X^(q^i) − X, f)` is the product of the monic
   irreducible factors of `f` whose degree divides `i` (von zur Gathen–Gerhard, Theorem 14.2,
-  p. 380, for the divisibility).
+  p. 380, for the divisibility; open account: Shoup, Theorem 19.10, p. 513).
 - **The number of roots** (`Polynomial.card_roots_toFinset_eq_natDegree_gcd`): for `f ≠ 0`, the
   number of distinct roots of `f` in `𝔽_q` is `deg gcd(X^q − X, f)`.
 
@@ -234,7 +237,7 @@ and over an infinite field, where `Nat.card K = 0`, they have `1 − X` in place
   and every `j`, `fⱼ` is the product of the irreducible factors of `f` of degree `> j`.
 - **Factors** (`Polynomial.distinctDegreeFactor_eq_prod`): for `f` monic and squarefree and
   `i ≥ 1`, `gᵢ` is the product of the irreducible factors of `f` of degree `i` (von zur
-  Gathen–Gerhard, Theorem 14.4, p. 381).
+  Gathen–Gerhard, Theorem 14.4, p. 381; open account: Shoup, §20.4.1, pp. 530–531).
 - **Termination** (`Polynomial.distinctDegreeRemainder_eq_one`, derived from the first
   statement): if every irreducible factor has degree `≤ i`, then `fᵢ = 1`.
 - **Completeness** (`Polynomial.prod_distinctDegreeFactor`): `∏_{i=1}^{deg f} gᵢ = f`.
@@ -255,7 +258,7 @@ and exceeds `j`, that is, equals `j + 1`; dividing removes them.
 
 Mathlib finite fields and unique factorization of `K[X]`; for 1.0, Mathlib's perfect rings and
 perfect fields and the expansion `X ↦ X^p` of polynomials with its inverse on polynomials in
-`X^p`, and PolynomialRemainderSequencesAndResultants 4.2 for the squarefree part and the
+`X^p`, and [PolynomialRemainderSequencesAndResultants] 4.2 for the squarefree part and the
 multiplicities in `gcd(f, f′)`. 1.0 uses neither 1.1 nor 1.2; it reduces a general input to the
 squarefree inputs that 1.1, 1.2 and Layers 2–3 assume. The product formula for `X^(qⁿ) − X`
 over all monic irreducible polynomials is not used: 1.1 needs only the divisibility criterion.
@@ -264,14 +267,15 @@ over all monic irreducible polynomials is not used: 1.1 needs only the divisibil
 
 ### 2.1 Berlekamp's identity
 
-*Needs:* Mathlib `FiniteField.roots_X_pow_card_sub_X`.
+*Needs:* Tau Ceti `TauCeti.FiniteField.prod_X_sub_C_eq_X_pow_card_sub_X`.
 
 - **The product over the constants** (`Polynomial.prod_sub_C_eq_pow_card_sub`, proved): for every
   `h ∈ 𝔽_q[X]`, `∏_{c ∈ 𝔽_q} (h − c) = h^q − h`. It is the factorization
-  `∏_{c ∈ 𝔽_q} (X − c) = X^q − X`, which follows from Mathlib's roots of `X^q − X`, with `h`
-  substituted for `X`.
+  `∏_{c ∈ 𝔽_q} (X − c) = X^q − X`, Tau Ceti's
+  `TauCeti.FiniteField.prod_X_sub_C_eq_X_pow_card_sub_X`, with `h` substituted for `X`.
 - **Berlekamp's identity** (`Polynomial.prod_gcd_sub_C_eq`): if `f` is monic and
-  `f ∣ h^q − h`, then `f = ∏_{c ∈ 𝔽_q} gcd(f, h − c)` (Lidl–Niederreiter, Theorem 4.1, p. 148).
+  `f ∣ h^q − h`, then `f = ∏_{c ∈ 𝔽_q} gcd(f, h − c)` (Lidl–Niederreiter, Theorem 4.1, p. 148;
+  open account: Winkler's notes, p. 64, over `𝔽_p` for squarefree `f`).
 - **Nontrivial splitting.** If moreover `1 ≤ deg h < deg f`, some `gcd(f, h − c)` is neither `1`
   nor `f` (Lidl–Niederreiter, p. 149, `f`-reducing polynomials). A prose corollary of the
   identity.
@@ -302,7 +306,8 @@ lies in it exactly when `h^q = h`. No definition is made here.
   there is a constant `c` with `g^e ∣ h − c`.
 - **Dimension** (`Polynomial.finrank_frobeniusFixedSubalgebra_adjoinRoot`): for `f ≠ 0`, the
   dimension over `𝔽_q` is the number of distinct monic irreducible factors of `f`
-  (Lidl–Niederreiter, pp. 149–150, the `q^k` solutions of (4.3), for squarefree `f`).
+  (Lidl–Niederreiter, pp. 149–150, the `q^k` solutions of (4.3), for squarefree `f`; open
+  accounts: Shoup, §20.5, pp. 538–539, and Winkler's notes, p. 64, for squarefree `f`).
 
 *Route.* By the Chinese remainder theorem `𝔽_q[X]/(f)` is the product of the local rings
 `𝔽_q[X]/(g^e)` over the prime powers exactly dividing `f`, compatibly with the Frobenius. In a
@@ -329,7 +334,8 @@ Frobenius in the basis `1, x, …, x^(n−1)` of `𝔽_q[X]/(f)` (von zur Gathen
 
 - **Rank** (`Polynomial.rank_berlekampMatrix_sub_one_add_card`): for `f` monic, the rank of
   `Q − I` plus the number of distinct monic irreducible factors of `f` is `deg f`
-  (Lidl–Niederreiter, p. 150, for squarefree `f`).
+  (Lidl–Niederreiter, p. 150, for squarefree `f`; open account: Winkler's notes, Theorem 5.1.2,
+  p. 65, for the kernel of `Q − I`).
 - **Irreducibility.** A monic squarefree `f` of degree `n ≥ 1` is irreducible exactly when
   `Q − I` has rank `n − 1` (von zur Gathen–Gerhard, (9), p. 402). A prose corollary of the rank
   formula.
@@ -352,7 +358,8 @@ exactly when it has one monic irreducible factor.
 - **A basis separates the factors** (`Polynomial.exists_basis_separates`): for every `f`, any
   basis of the Berlekamp subalgebra, and distinct monic irreducible factors `g₁ ≠ g₂` of `f`,
   some basis element is congruent to constants `c₁ ≠ c₂` modulo `g₁` and `g₂`
-  (Lidl–Niederreiter, p. 151, for monic squarefree `f`).
+  (Lidl–Niederreiter, p. 151, for monic squarefree `f`; open account: Winkler's notes,
+  Lemma 5.1.1, p. 64, for the existence of a separating element).
 
 *Route.* By 2.2 every element of the subalgebra is congruent to a constant modulo each
 irreducible factor of `f`, and these constants are arbitrary at distinct factors. The elements
@@ -371,7 +378,8 @@ outside it.
 ### Dependencies
 
 Layer 1 is not used. Mathlib `AdjoinRoot`, the Chinese remainder theorem for pairwise coprime
-polynomials, and matrices of linear maps; Tau Ceti `TauCeti/FieldTheory/Finite/Frobenius.lean`.
+polynomials, and matrices of linear maps; Tau Ceti `TauCeti/FieldTheory/Finite/Frobenius.lean`
+and `TauCeti/FieldTheory/Finite/ProdXSubC.lean`.
 
 ## Layer 3: equal-degree splitting
 
@@ -382,7 +390,8 @@ field with `q^d` elements, whose unit group is cyclic); 1.1 for the prose step.
 
 - **The dichotomy** (`Polynomial.xor_dvd_pow_sub_one_dvd_pow_add_one`): for `q` odd, `g`
   irreducible of degree `d` and `g ∤ a`, with `e = (q^d − 1)/2`, exactly one of `g ∣ a^e − 1`
-  and `g ∣ a^e + 1` holds (von zur Gathen–Gerhard, Lemma 14.7, p. 384).
+  and `g ∣ a^e + 1` holds (von zur Gathen–Gerhard, Lemma 14.7, p. 384; open account: Shoup,
+  §20.4.2, p. 536).
 - The gcd of a squarefree `f` with `a^e − 1` is the product of the irreducible factors `g` of
   `f` with `g ∣ a^e − 1`: the gcd formula of 1.1. A prose step.
 
@@ -402,7 +411,8 @@ field with `q^d` elements, whose unit group is cyclic); 1.1 for the prose step.
   squarefree with `r` irreducible factors, all of degree `d`, and `S` a set of polynomials. The
   number of coprime residues `a` for which the factors of `f` dividing `a^((q^d−1)/2) − 1` are
   exactly those in `S`, multiplied by `2^r`, is `(q^d − 1)^r` (von zur Gathen–Gerhard,
-  Lemma 14.7 with the Chinese remainder theorem, p. 384).
+  Lemma 14.7 with the Chinese remainder theorem, p. 384; open account: Shoup, §20.4.2,
+  pp. 535–536, in the language of random residues).
 - **Proper splittings** (`Polynomial.ncard_proper_mul_two_pow`): under the same hypotheses the
   number of coprime residues for which `gcd(a^((q^d−1)/2) − 1, f)` is neither `1` nor `f`,
   multiplied by `2^(r−1)`, is `(2^(r−1) − 1)(q^d − 1)^r`; the proportion is `1 − 2^(1−r)` (von zur
@@ -431,7 +441,7 @@ improper exactly for the patterns `S = ∅` and `S =` all factors, because by th
 - **The trace dichotomy** (`Polynomial.xor_dvd_sum_pow_two_pow`): let `K` have characteristic
   `2`, `g` be irreducible with `q^(deg g) = 2^m`, and `T = ∑_{i<m} a^(2^i)`. For every `a`
   exactly one of `g ∣ T` and `g ∣ T + 1` holds (von zur Gathen–Gerhard, Exercise 14.16,
-  pp. 423–424).
+  pp. 423–424; open account: Shoup, §20.4.2, (20.4), p. 532).
 - **Equidistribution** (`Polynomial.ncard_trace_pattern_mul_two_pow`): for `f` monic and
   squarefree with `r` irreducible factors, all of degree `d`, `q^d = 2^m`, and a set `S` of
   polynomials, the number of `a` with `deg a < deg f` for which the factors of `f` dividing `T`
@@ -555,7 +565,8 @@ every commutative ring, so `p` need not be prime; for `p = 0` the two lifts are 
   `p ∤ lc(f)`, and `f ≡ lc(f) ∏ᵢ uᵢ mod p` with the `uᵢ` monic and pairwise coprime modulo `p`,
   over a finite index type. For every `k` there are monic `vᵢ ≡ uᵢ mod p` with
   `deg vᵢ = deg uᵢ` and `f ≡ lc(f) ∏ᵢ vᵢ mod p^k` (von zur Gathen–Gerhard, Algorithm 15.17,
-  p. 450, and Theorem 15.18, p. 451).
+  p. 450, and Theorem 15.18, p. 451; open account: Winkler's notes, Theorem 5.2.2, p. 67, for
+  primitive squarefree `f`).
 
 For monic `f`, [ComputationalNumberTheory] 1.26 states the lifting of a finite pairwise coprime
 monic factorization over `ZMod (p ^ k)`. 4.3 adds the leading coefficient `lc(f)` prime to `p`,
@@ -592,7 +603,8 @@ leading coefficient, and the induction hypothesis applies to it.
   squarefree modulo `p`, `g ∣ f` in `ℤ[X]`, and `u ∈ ℤ[X]` any polynomial. If `u` divides `f`
   modulo `p^l` and divides `g` modulo `p`, then `u` divides `g` modulo `p^l` (von zur
   Gathen–Gerhard, Corollary 15.15, p. 449, which also assumes `p ∤ lc(f)`, `l ≥ 1`, and `u`
-  monic and nonconstant).
+  monic and nonconstant; open account: Lenstra–Lenstra–Lovász, (2.5), p. 526, for `u` monic and
+  irreducible modulo `p` with `u²` not dividing `f` modulo `p`).
 
 *Route.* The route differs from the source, which lifts `g ≡ u v` by 4.2 and compares two lifts
 by uniqueness, and for that needs `u` monic. Write `f = g q`. Modulo `p`, `u` divides `g`, and
@@ -641,16 +653,19 @@ representative in `[−M/2, M/2)`.
 - **Coefficients** (`Polynomial.coeff_balancedMod`, proved): the `i`-th coefficient is
   `Int.bmod (f.coeff i) M`.
 - **Recovery** (`Polynomial.balancedMod_eq_of_dvd_sub`, proved): if `a ≡ b mod M` and
-  `2 |bᵢ| < M` for all `i`, then `balancedMod M a = b`.
+  `2 |bᵢ| < M` for all `i`, then `balancedMod M a = b`. Tau Ceti's
+  `Polynomial.eq_of_map_zmod_eq_of_abs_coeff_le` (`TauCeti/Algebra/Polynomial/Map/ZMod.lean`) is
+  the same uniqueness of representatives of absolute value at most `B` modulo `n > 2B`.
 - If `p ∤ lc(f) · disc(f)`, then `f` is squarefree modulo `p`: Tau Ceti's separability criterion.
   A prose step.
 - **The divisor bound of Landau and Mignotte.** If `f = g q` in `ℤ[X]` with `f ≠ 0`, then every
   coefficient `c` of `g` satisfies `|c| ≤ 2^(deg f) ‖f‖₂`, hence
-  `|lc(q) · c| ≤ |lc(f)| · 2^(deg f) ‖f‖₂`. A prose step from the two Mathlib inequalities for
-  the Mahler measure: Landau's inequality and the binomial bound for the coefficients of a
-  factor. Tau Ceti's Gelfond bound `Polynomial.prod_supNorm_le_two_pow_mul_supNorm_prod` for the
-  largest coefficients of the factors of a complex polynomial gives the same step, since the
-  largest coefficient of a nonzero integer polynomial is at least `1` in absolute value.
+  `|lc(q) · c| ≤ |lc(f)| · 2^(deg f) ‖f‖₂` (open account: Klüners, Theorem 1, p. 2). A prose step
+  from the two Mathlib inequalities for the Mahler measure: Landau's inequality and the binomial
+  bound for the coefficients of a factor. Tau Ceti's Gelfond bound
+  `Polynomial.prod_supNorm_le_two_pow_mul_supNorm_prod` for the largest coefficients of the factors
+  of a complex polynomial gives the same step, since the largest coefficient of a nonzero integer
+  polynomial is at least `1` in absolute value.
 
 *Route.* For the bound: the Mahler measure `M(q)` of a nonzero integer polynomial is at least
 `1`, so the coefficients of `g` are at most `2^(deg g) M(g q)`, and `M(f) ≤ ‖f‖₂`; `lc(q)`
@@ -669,13 +684,14 @@ divides `lc(f)`.
 *Needs:* 4.4 (or 4.2 with uniqueness), 5.1; Mathlib `Polynomial.primPart` and primitive
 polynomials.
 
-- **Recombination** (`Polynomial.exists_finset_associated_primPart_balancedMod`): let `f ∈ ℤ[X]`
-  be primitive, `p` a prime with `p ∤ lc(f) · disc(f)`, and `l` such that
+- **Recombination** (`Polynomial.exists_finset_associated_primPart_balancedMod`): let `f ∈ ℤ[X]` be
+  primitive, `p` a prime with `p ∤ lc(f) · disc(f)`, and `l` such that
   `2 |lc(f)| · 2^(deg f) ‖f‖₂ < p^l`. Let `f ≡ lc(f) ∏ᵢ uᵢ mod p^l` with the `uᵢ` monic and
   irreducible modulo `p`, over a finite index type. Then for every divisor `g` of `f` in `ℤ[X]`
-  there is a set `S` of indices such that the primitive part of the balanced residue modulo `p^l`
-  of `lc(f) ∏_{i ∈ S} uᵢ` is associated to `g` (von zur Gathen–Gerhard, Algorithm 15.19, p. 453,
-  and Theorem 15.20, p. 454).
+  there is a set `S` of indices such that the primitive part of the balanced residue modulo `p^l` of
+  `lc(f) ∏_{i ∈ S} uᵢ` is associated to `g` (von zur Gathen–Gerhard, Algorithm 15.19, p. 453, and
+  Theorem 15.20, p. 454; open accounts: Klüners, §2, pp. 2–3, for monic `f`, and Winkler's notes,
+  the Berlekamp–Hensel algorithm, p. 69).
 
 *Route.* Write `f = g q`. Modulo `p` the factorization of `f` is unique and squarefree, so the
 reduction of `g` is its leading coefficient times `∏_{i ∈ S} uᵢ`; by uniqueness of Hensel lifts
@@ -712,7 +728,9 @@ Gathen–Gerhard, §15.3, p. 441).
   (`Polynomial.natDegree_le_two_of_mem_normalizedFactors_swinnertonDyer`): for every prime `p`,
   every irreducible factor of `S_k` modulo `p` has degree at most `2`.
 - **Number of factors.** Modulo every prime, `S_k` has at least `2^(k−1)` irreducible factors,
-  counted with multiplicity. A prose corollary of the degree and of the bound for the factors.
+  counted with multiplicity. A prose corollary of the degree and of the bound for the factors
+  (open account: Klüners, p. 3, for the polynomials of degree `2^ℓ` with Galois group
+  `(ℤ/2)^ℓ`).
 
 *Route.* The resultant with `y² − p_k` is the product over the two roots, which gives the
 product form by induction, in any domain containing square roots of the primes. Over `ℚ`, the
@@ -733,25 +751,35 @@ have degree `≤ 2`; `2^k` is the sum of at most `2` per factor.
 
 Layer 4. Tau Ceti `TauCeti/RingTheory/Polynomial/Resultant/Discriminant.lean`,
 `TauCeti/NumberTheory/Multiquadratic/Prime/GaloisGroup.lean` and, for the alternative route to
-the divisor bound, `TauCeti/Analysis/Polynomial/SupNorm/Factor.lean`; Mathlib Mahler measure.
+the divisor bound, `TauCeti/Analysis/Polynomial/SupNorm/Factor.lean` and
+`TauCeti/Analysis/Polynomial/SupNorm/MahlerMeasure.lean` (`‖f‖_∞ ≤ 2^(deg f) M(f)`); Mathlib
+Mahler measure.
 
 ## Layer 6: the reduction algorithm of Lenstra, Lenstra and Lovász
 
-The definitions `lllCoefficient` and `IsLLLReduced` and the inequalities for reduced bases are
-those of [GeometryOfNumbersAndQuadraticArithmetic] 5.1.1–5.1.4. This layer proves what the
-algorithm does to a basis.
+The definitions of the Gram–Schmidt coefficients and of LLL-reduced families and the inequalities
+for reduced bases are those of [GeometryOfNumbersAndQuadraticArithmetic] 5.1.1–5.1.4; Tau Ceti
+has them as `InnerProductSpace.lllCoefficient`, `InnerProductSpace.IsLLLReduced` and
+`InnerProductSpace.IsLLLReduced.norm_sq_le_two_pow_mul_norm_sq`
+(`TauCeti/Analysis/InnerProductSpace/GramSchmidt/LLL.lean`), and this roadmap uses them in that
+form. This layer proves what the algorithm does to a basis (open account: Lenstra–Lenstra–Lovász,
+(1.15)–(1.25), pp. 518–522).
 
 ### 6.1 Size reduction
 
-*Needs:* Mathlib `InnerProductSpace.gramSchmidt`.
+*Needs:* Mathlib `InnerProductSpace.gramSchmidt`; Tau Ceti
+`InnerProductSpace.gramSchmidt_eq_iff_sub_mem_span_Iio`, `InnerProductSpace.lllCoefficient`.
 
 - **Invariance.** For any family `b`, `j < i` and real `c`, replacing `bᵢ` by `bᵢ + c bⱼ` does
-  not change the Gram–Schmidt vectors. A prose step: the spans of the initial segments do not
-  change, `b*ₖ` is the component of `bₖ` orthogonal to the span of the earlier vectors, and
-  for `k = i` the added vector lies in that span.
+  not change the Gram–Schmidt vectors. A prose step from Tau Ceti's
+  `InnerProductSpace.gramSchmidt_eq_iff_sub_mem_span_Iio`
+  (`TauCeti/Analysis/InnerProductSpace/GramSchmidt/Unitriangular.lean`): two families have the
+  same Gram–Schmidt vectors exactly when each difference `b'ₖ − bₖ` lies in the span of the
+  `bₗ` with `l < k`.
 - **Size reduction** (`exists_sizeReduced`): for `b` linearly independent there is a linearly
   independent `b'` with the same `ℤ`-span and the same Gram–Schmidt vectors and with
-  `|μ'_{ij}| ≤ 1/2` for all `j < i` (von zur Gathen–Gerhard, Algorithm 16.10, step 3, p. 478).
+  `|μ'_{ij}| ≤ 1/2` for all `j < i` (von zur Gathen–Gerhard, Algorithm 16.10, step 3, p. 478;
+  open account: Lenstra–Lenstra–Lovász, (1.15)–(1.21), pp. 518–520).
 
 *Route.* Reduce `bᵢ` against `b_{i−1}, …, b₀` in this order with nearest integers; by the
 invariance the Gram–Schmidt vectors stay the same, and a step with `bⱼ` changes `μ_{il}` only
@@ -766,7 +794,8 @@ for `l ≤ j`.
 ### 6.2 The exchange step and the potential
 
 *Needs:* 6.1; Mathlib `Equiv.swap`, `Matrix.gram`,
-`InnerProductSpace.gramSchmidt_orthogonal`.
+`InnerProductSpace.gramSchmidt_orthogonal`; Tau Ceti `Matrix.one_le_det_of_map_eq_gram`,
+`TauCeti.norm_gramSchmidt_le_norm`.
 
 Define `lllPotential b = ∏ᵢ ‖b*ᵢ‖^(2(n−1−i))`, the product of the Gram determinants of the
 initial segments `b₀, …, b_{k−1}` for `1 ≤ k < n` (von zur Gathen–Gerhard, Lemma 16.15 and the
@@ -774,7 +803,7 @@ quantity `D` after Lemma 16.16, p. 483).
 
 - **Other vectors** (`gramSchmidt_comp_swap_of_ne`): exchanging `cⱼ` and `cₖ`, `k = j + 1`,
   changes no Gram–Schmidt vector other than those at `j` and `k` (von zur Gathen–Gerhard,
-  Lemma 16.13(i), p. 481).
+  Lemma 16.13(i), p. 481; open account: Lenstra–Lenstra–Lovász, (1.22), p. 520).
 - **The vector at `j`** (`gramSchmidt_comp_swap_left`): after the exchange the Gram–Schmidt
   vector at `j` is
   `c*_k + μ_{kj} c*_j` (von zur Gathen–Gerhard, the proof of Lemma 16.13(ii), p. 482).
@@ -784,13 +813,14 @@ quantity `D` after Lemma 16.16, p. 483).
   condition fails at `(j, k)`, that is, `‖c*_k‖² < (3/4 − μ_{kj}²) ‖c*_j‖²`, then the potential
   of the exchanged family is less than `3/4` times that of `c` (after von zur Gathen–Gerhard,
   Lemma 16.16(ii), p. 483, whose exchange condition is `‖c*_j‖² > 2 ‖c*_k‖²` for a size-reduced
-  family).
+  family; open account: Lenstra–Lenstra–Lovász, (1.23)–(1.25), p. 521).
 - **Lower bound** (`one_le_lllPotential`): if `b` is linearly independent and all inner products
-  `⟨bᵢ, bⱼ⟩` are integers, then `1 ≤ lllPotential b` (von zur Gathen–Gerhard, p. 483).
+  `⟨bᵢ, bⱼ⟩` are integers, then `1 ≤ lllPotential b` (von zur Gathen–Gerhard, p. 483; open
+  account: Lenstra–Lenstra–Lovász, p. 522).
 - **Upper bound.** For every family `b` the potential is at most `∏ᵢ ‖bᵢ‖^(2(n−1−i))` (von zur
-  Gathen–Gerhard, p. 483). A prose step: `‖b*ᵢ‖ ≤ ‖bᵢ‖` for every `i`, because `b*ᵢ` is the
-  component of `bᵢ` orthogonal to the span of the earlier vectors, and the product is taken
-  factor by factor.
+  Gathen–Gerhard, p. 483). A prose step from Tau Ceti's `TauCeti.norm_gramSchmidt_le_norm`,
+  `‖b*ᵢ‖ ≤ ‖bᵢ‖` (`TauCeti/Analysis/InnerProductSpace/GramSchmidt/Ortho.lean`), taken factor by
+  factor.
 - **The number of exchanges.** Size reduction does not change the potential and preserves
   integrality of the Gram matrix, so a run of the algorithm on a basis with integral Gram matrix
   performs at most `log_{4/3} D₀` exchanges, `D₀` the initial potential (von zur Gathen–Gerhard,
@@ -805,8 +835,10 @@ the first, so the product of their squared norms is the Gram determinant
 `‖a‖² ‖a'‖² − ⟨a, a'⟩²` of the pair, which is symmetric. In the potential only the factor at `j`
 changes its total weight: with `d` the Gram–Schmidt vector at `j` after the exchange, the
 potential is multiplied by `‖d‖²/‖c*_j‖²`, and `‖d‖² = ‖c*_k‖² + μ_{kj}² ‖c*_j‖²` by
-orthogonality. Each Gram determinant of an integral
-basis is a positive integer.
+orthogonality. For the lower bound, the Gram determinant of an initial segment is the product of
+its squared Gram–Schmidt norms, and Tau Ceti's `Matrix.one_le_det_of_map_eq_gram`
+(`TauCeti/Analysis/InnerProductSpace/Gram/Integral.lean`) bounds the Gram determinant of a
+linearly independent family with integral Gram matrix below by `1`.
 
 **Checks.**
 - `n ≤ 1`: the potential is the empty product or `‖b*₀‖⁰`, equal to `1`.
@@ -827,8 +859,10 @@ basis is a positive integer.
 
 - **Existence** (`exists_isLLLReduced`): for every linearly independent `b : Fin n → E` there is
   a family `b'` with the same `ℤ`-span that is LLL-reduced (von zur Gathen–Gerhard,
-  Theorem 16.11, p. 480, for the algorithm on integral bases). The content of this target is
-  that reduction by the steps of 6.1 and 6.2 reaches a reduced basis.
+  Theorem 16.11, p. 480, for the algorithm on integral bases; open account:
+  Lenstra–Lenstra–Lovász, (1.23), pp. 521–522, for real bases through a lower bound for the
+  Gram determinants). The content of this target is that reduction by the steps of 6.1 and 6.2
+  reaches a reduced basis.
 
 *Route.* For a basis with integral Gram matrix the potential is at least `1` (6.2), so after at
 most `log_{4/3} D₀` exchanges, each followed by size reduction, no Lovász condition fails. For a
@@ -849,19 +883,22 @@ forms of the initial segments. That extension is not relied on.
 - `b = ((1, 0), (0, 1))` is reduced.
 - `((2, 0), (1, 1))` is not reduced, and `((1, 1), (1, −1))` is a reduced basis of the same
   lattice.
-- A dependent family has no reduced basis of its span of the same length: `IsLLLReduced`
-  includes linear independence.
+- A dependent family has no reduced basis of its span of the same length:
+  `InnerProductSpace.IsLLLReduced` includes linear independence.
 
 ### Dependencies
 
-Mathlib Gram–Schmidt orthogonalization and Gram matrices. The definitions and the short-vector
-inequality of [GeometryOfNumbersAndQuadraticArithmetic] Layer 5.
+Mathlib Gram–Schmidt orthogonalization and Gram matrices; Tau Ceti
+`TauCeti/Analysis/InnerProductSpace/GramSchmidt/LLL.lean` (the definitions of
+[GeometryOfNumbersAndQuadraticArithmetic] Layer 5), `GramSchmidt/Unitriangular.lean`,
+`GramSchmidt/Ortho.lean` and `Gram/Integral.lean` under `TauCeti/Analysis/InnerProductSpace/`.
 
 ## Layer 7: factorization by short lattice vectors
 
 ### 7.1 Resultants and common factors modulo `m`
 
-*Needs:* Mathlib `Polynomial.resultant`; Tau Ceti `OrthonormalBasis.norm_det_le_prod_norm`.
+*Needs:* Mathlib `Polynomial.resultant`, `Polynomial.exists_mul_add_mul_eq_C_resultant`; Tau
+Ceti `OrthonormalBasis.norm_det_le_prod_norm`.
 
 - **Hadamard's bound for the resultant** (`Polynomial.resultant_sq_le`): for `f, g ∈ ℤ[X]`,
   `Res(f, g)² ≤ ‖f‖^(2 deg g) ‖g‖^(2 deg f)`.
@@ -873,13 +910,13 @@ inequality of [GeometryOfNumbersAndQuadraticArithmetic] Layer 5.
   monic of positive degree dividing `g` and `b` modulo `m`, and
   `‖g‖^(2 deg b) ‖b‖^(2 deg g) < m²`. Then `g ∣ b`.
 
-*Route.* The Sylvester matrix has `deg g` columns of norm `‖f‖` and `deg f` columns of norm
-`‖g‖`; apply Hadamard's inequality. If `f` and `g` were coprime over `ℚ`, then
-`Res(f, g) = s f + t g ≠ 0` with `s, t ∈ ℤ[X]`; modulo `m` the monic nonconstant `u` divides the
-constant `Res(f, g)`, so `m ∣ Res(f, g)` and `m² ≤ Res(f, g)²`. For the third statement, `g` is
-primitive and irreducible over `ℚ` by Gauss's lemma when it is not constant, so a nonconstant
-common factor is `g`; when `g` and `b` are both constant, `m` divides both and `g = ± m`; when
-only `g` is constant, the second statement shows that the hypotheses cannot hold.
+*Route.* The Sylvester matrix has `deg g` columns of norm `‖f‖` and `deg f` columns of norm `‖g‖`;
+apply Hadamard's inequality. If `f` and `g` were coprime over `ℚ`, then `Res(f, g) = s f + t g ≠ 0`
+with `s, t ∈ ℤ[X]` (Mathlib's `Polynomial.exists_mul_add_mul_eq_C_resultant`); modulo `m` the monic
+nonconstant `u` divides the constant `Res(f, g)`, so `m ∣ Res(f, g)` and `m² ≤ Res(f, g)²`. For the
+third statement, `g` is primitive and irreducible over `ℚ` by Gauss's lemma when it is not constant,
+so a nonconstant common factor is `g`; when `g` and `b` are both constant, `m` divides both and
+`g = ± m`; when only `g` is constant, the second statement shows that the hypotheses cannot hold.
 
 **Checks.**
 - `Res(2, 3X) = 2`: equality, with the bound `4¹ · 9⁰ = 4` for the square.
@@ -896,7 +933,8 @@ only `g` is constant, the second statement shows that the hypotheses cannot hold
 *Needs:* Mathlib `Polynomial.degreeLT`.
 
 Define `Polynomial.factorLattice u m j` as the `ℤ`-module of the `b ∈ ℤ[X]` of degree `< j` in
-the ideal generated by `u` and `m` (von zur Gathen–Gerhard, (6)–(7), p. 488).
+the ideal generated by `u` and `m` (von zur Gathen–Gerhard, (6)–(7), p. 488; open account:
+Lenstra–Lenstra–Lovász, (2.6), pp. 526–527, for `m = p^k` and `j = m + 1` there).
 
 - **Membership** (`Polynomial.mem_factorLattice`, proved): `b` belongs to it exactly when
   `deg b < j` and `u` divides `b` modulo `m`.
@@ -915,9 +953,11 @@ the ideal generated by `u` and `m` (von zur Gathen–Gerhard, (6)–(7), p. 488)
 
 ### 7.3 The first vector of a reduced basis
 
-*Needs:* 7.1, 7.2; the short-vector inequality of
-[GeometryOfNumbersAndQuadraticArithmetic] 5.1.4; Mathlib `EuclideanSpace`; 5.1 and 4.4 for the
-bounds in terms of `f`.
+*Needs:* 7.1, 7.2; Tau Ceti `InnerProductSpace.IsLLLReduced.norm_sq_le_two_pow_mul_norm_sq`;
+Mathlib `EuclideanSpace`; 5.1 and 4.4 for the bounds in terms of `f`.
+
+The short-vector inequality is [GeometryOfNumbersAndQuadraticArithmetic] 5.1.4, consumed in its
+Tau Ceti form.
 
 Define `Polynomial.coeffVector j f ∈ ℝ^j` as the vector of the coefficients of `f` of index
 `< j`.
@@ -926,7 +966,9 @@ Define `Polynomial.coeffVector j f ∈ ℝ^j` as the vector of the coefficients 
   degree, `g ∈ ℤ[X]` irreducible with `deg g < j`, `u` dividing `g` modulo `m`, and
   `b : Fin j → ℤ[X]` a family that spans the factor lattice of `(u, m, j)` over `ℤ` and whose
   coefficient vectors are LLL-reduced. If `2^((j−1) deg g) ‖g‖^(2(j−1+deg g)) < m²`, then
-  `g ∣ b₀` (von zur Gathen–Gerhard, Algorithm 16.22, pp. 489–490, and Theorem 16.23, p. 490).
+  `g ∣ b₀` (von zur Gathen–Gerhard, Algorithm 16.22, pp. 489–490, and Theorem 16.23, p. 490;
+  open account: Lenstra–Lenstra–Lovász, (2.7) and (2.13), pp. 527–528, for the irreducible
+  factor `h₀` of `f` there).
 - **Recovery of the factor** (`Polynomial.associated_of_isLLLReduced_factorLattice`): with
   `j = deg g + 1` and `2^((deg g)²) ‖g‖^(4 deg g) < m²`, `b₀ = ± g`.
 - **Bounds in terms of `f`.** If `g ∣ f` with `f` of degree `n`, then `deg g ≤ n` and
@@ -952,8 +994,10 @@ vector, so `c = ± 1`.
 
 ### Dependencies
 
-4.4 and 5.1 for the prose steps of 7.3; [GeometryOfNumbersAndQuadraticArithmetic] 5.1.4; Tau
-Ceti `TauCeti/Analysis/InnerProductSpace/Gram/Hadamard.lean`. The theorems of 7.3 assume a
+4.4 and 5.1 for the prose steps of 7.3; Tau Ceti
+`TauCeti/Analysis/InnerProductSpace/GramSchmidt/LLL.lean` (the short-vector inequality of
+[GeometryOfNumbersAndQuadraticArithmetic] 5.1.4) and
+`TauCeti/Analysis/InnerProductSpace/Gram/Hadamard.lean`. The theorems of 7.3 assume a
 reduced basis; its existence is 6.3.
 
 ## Layer 8: the norm method over a simple algebraic extension
@@ -961,12 +1005,13 @@ reduced basis; its existence is 6.3.
 ### 8.1 The norm of a polynomial
 
 *Needs:* Mathlib `AdjoinRoot.modByMonicHom`, `Polynomial.resultant`; Tau Ceti
-`AdjoinRoot.norm_mk_eq_resultant`.
+`AdjoinRoot.norm_mk_eq_resultant`, `AdjoinRoot.norm_mk_eq_prod_eval`.
 
 Define `Polynomial.normLift hP f ∈ K[y][x]` by replacing every coefficient of `f ∈ L[x]` by its
 representative of degree `< deg P`, and `Polynomial.adjoinRootNorm hP f ∈ K[x]` as the resultant
 with respect to `y` of `P` and the lift (Winkler, §5.4, p. 141; Pohst–Zassenhaus,
-Definition (4.6), p. 346, as the product over the conjugates).
+Definition (4.6), p. 346, as the product over the conjugates; open account: Winkler's notes,
+§5.3, p. 73).
 
 - **The lift** (`Polynomial.eval_map_normLift`, proved): evaluating `y` at `α` in the lift
   returns `f`.
@@ -974,14 +1019,15 @@ Definition (4.6), p. 346, as the product over the conjugates).
   the norm is the product over the roots `β` of `P` in `Ω`, with multiplicity, of the lift
   evaluated at `y = β`.
 - **Multiplicativity** (`Polynomial.adjoinRootNorm_mul`): `N(f g) = N(f) N(g)` (Winkler,
-  (5.4.1), p. 141).
+  (5.4.1), p. 141; open account: Winkler's notes, (5.4.1), p. 73).
 - **Polynomials over `K`** (`Polynomial.adjoinRootNorm_map`): `N(g) = g^(deg P)` for
   `g ∈ K[x]`.
 
-*Route.* The resultant of a monic `P` with `F` is the product of `F(β)` over the roots of `P`,
-with multiplicity. Multiplicativity holds for every monic `P`: by Tau Ceti's
-`AdjoinRoot.norm_mk_eq_resultant` the resultant of `P` and `F` is the norm of the class of `F`
-in `K[x][y]/(P)` over `K[x]`, which depends on `F` only modulo `P` and is multiplicative.
+*Route.* The resultant of a monic `P` with `F` is the product of `F(β)` over the roots of `P`, with
+multiplicity (for `P` split into linear factors this is Tau Ceti's `AdjoinRoot.norm_mk_eq_prod_eval`
+combined with `AdjoinRoot.norm_mk_eq_resultant`). Multiplicativity holds for every monic `P`: by Tau
+Ceti's `AdjoinRoot.norm_mk_eq_resultant` the resultant of `P` and `F` is the norm of the class of
+`F` in `K[x][y]/(P)` over `K[x]`, which depends on `F` only modulo `P` and is multiplicative.
 
 **Checks.**
 - `P = y² − 2`, `f = x − α`: the lift is `x − y` and `N(f) = x² − 2`.
@@ -1002,7 +1048,8 @@ in `K[x][y]/(P)` over `K[x]`, which depends on `F` only modulo `P` and is multip
 - **Powers of irreducibles** (`Polynomial.exists_irreducible_associated_adjoinRootNorm_pow`): for
   `P` irreducible over any field `K` and `f` irreducible in `L[x]`, there are an irreducible
   `G ∈ K[x]` and `k ≥ 1` with `f ∣ G` in `L[x]` and `N(f)` associated to `G^k` (Winkler,
-  Theorem 5.4.1, p. 141; Pohst–Zassenhaus, Lemma (4.8), p. 346).
+  Theorem 5.4.1, p. 141; Pohst–Zassenhaus, Lemma (4.8), p. 346; open account: Winkler's notes,
+  Theorem 5.3.1, p. 74, in characteristic `0`).
 
 *Route.* By Tau Ceti's identification `N(f)` is the norm of `f` for the free `K[x]`-algebra
 `L[x] ≅ K[x][y]/(P)`, the determinant of multiplication by `f`, so `f` divides it by the
@@ -1024,7 +1071,8 @@ be an irreducible factor of `N(f)` over `K` that `f` divides in `L[x]`; then
 - **Shifts** (`Polynomial.finite_setOf_not_squarefree_adjoinRootNorm_comp`): for `P` irreducible
   and separable and `f ∈ L[x]` separable, the set of `s ∈ K` for which the norm of
   `f(x − s α)` is not squarefree is finite (Winkler, Lemma 5.4.3 and Theorem 5.4.5, p. 142, in
-  characteristic `0`, where squarefree polynomials are separable).
+  characteristic `0`, where squarefree polynomials are separable; open account: Winkler's notes,
+  Lemma 5.3.3 and Theorem 5.3.5, p. 75).
 
 *Route.* In a splitting field the roots of the norm of `f(x − s α)` are the `γ + s β` for `β` a
 root of `P` and `γ` a root of the conjugate of `f` belonging to `β`. Two of them with the same
@@ -1047,7 +1095,7 @@ root of `P` and `γ` a root of the conjugate of `f` belonging to `β`. Two of th
 - **Factorization** (`Polynomial.associated_prod_gcd_of_squarefree_adjoinRootNorm`): for `P`
   irreducible and `N(f)` squarefree, `f` is associated to the product of the
   `gcd(f, G)` over the monic irreducible factors `G` of `N(f)` (Winkler, Theorem 5.4.2, p. 141;
-  Pohst–Zassenhaus, Lemma (4.9), p. 346).
+  Pohst–Zassenhaus, Lemma (4.9), p. 346; open account: Winkler's notes, Theorem 5.3.2, p. 74).
 - **Irreducibility** (`Polynomial.irreducible_gcd_of_squarefree_adjoinRootNorm`): under the same
   hypotheses each `gcd(f, G)` is irreducible in `L[x]`.
 
@@ -1095,7 +1143,9 @@ Hadamard's bound for the resultant, the common-factor lemma, `Polynomial.factorL
 `Polynomial.normLift`, `Polynomial.adjoinRootNorm` and the norm method (Layer 8).
 
 **Not owned here.**
-- Rabin's irreducibility criterion is [ComputationalNumberTheory] 0.15. The checked factor
+- Rabin's irreducibility criterion is [ComputationalNumberTheory] 0.15, proved in Tau Ceti as
+  `Polynomial.rabin_iff_irreducible` (`TauCeti/FieldTheory/Finite/Irreducible/Rabin.lean`), and
+  is not used here. The checked factor
   presentations over finite fields and over `ℚ` (1.22–1.25, 1.27–1.28) certify a given
   factorization; this roadmap proves the theorems by which the algorithms find one, and does not
   define presentations or executable procedures.
@@ -1109,31 +1159,40 @@ Hadamard's bound for the resultant, the common-factor lemma, `Polynomial.factorL
   over `ℤ` when `f` and `g` are not monic, where `p` may divide `lc(f)` and, in 4.2, need not
   be prime.
 - [FormalLaurentPuiseux] 5.2 lifts a factorization of a monic polynomial over a power series
-  ring `R[[t]]` into coprime monic factors, with uniqueness, along the powers of `t`. It is the
-  theorem of 4.2 for another filtration and for monic factors; it does not apply to `ℤ` and the
-  powers of `p`, and is not consumed. The Bézout relation with degree bounds on which it rests
+  ring `R[[t]]` into coprime monic factors, with uniqueness, along the powers of `t`; Tau Ceti
+  proves it in `TauCeti/RingTheory/PowerSeries/Hensel.lean`, and the factorization over a
+  Henselian pair as `Ideal.existsUnique_monic_mul_eq`
+  (`TauCeti/RingTheory/Henselian/Factorization.lean`). Both are the theorem of 4.2 for another
+  filtration and for monic factors; they do not apply to `ℤ` and the powers of `p`, and are not
+  consumed. The Bézout relation with degree bounds on which it rests
   is in Tau Ceti (`TauCeti/RingTheory/Polynomial/DegreeLT.lean`); the route of 4.2 uses its
   uniqueness part.
 - The subalgebra of the fixed points of an iterate of the Frobenius of an algebra over a finite
   field, with its membership lemma, is in Tau Ceti
   (`TauCeti/FieldTheory/Finite/Frobenius.lean`); Layer 2 owns its structure and dimension for
   `𝔽_q[X]/(f)`.
-- `lllCoefficient`, `IsLLLReduced`, the decay of the Gram–Schmidt norms and the short-vector
-  inequality are [GeometryOfNumbersAndQuadraticArithmetic] 5.1.1–5.1.4, which states properties
-  of reduced bases only; the two definitions are copied verbatim in `Suggested.lean`.
+- The definitions of the Gram–Schmidt coefficients and of LLL-reduced families, the decay of
+  the Gram–Schmidt norms and the short-vector inequality are
+  [GeometryOfNumbersAndQuadraticArithmetic] 5.1.1–5.1.4, which states properties of reduced
+  bases only. Tau Ceti implements them in
+  `TauCeti/Analysis/InnerProductSpace/GramSchmidt/LLL.lean`, and `Suggested.lean` uses the Tau
+  Ceti declarations.
   HKZAndSlideReducedBases 2.1 proves the existence of Hermite–Korkine–Zolotarev reduced bases, a
   different and stronger notion of reduction; 6.3 is the existence statement for the notion of
   [GeometryOfNumbersAndQuadraticArithmetic] Layer 5, and its content is that the reduction
   algorithm terminates. [EffectiveDiophantineMethods] 1.2 uses reduced bases for linear forms.
 - The characterization of the families with the same Gram–Schmidt vectors (those whose
-  differences lie in the spans of the earlier vectors) is not a target; 6.1 uses, as a prose
-  step, the case of one vector changed by a multiple of an earlier one.
+  differences lie in the spans of the earlier vectors) is Tau Ceti's
+  `InnerProductSpace.gramSchmidt_eq_iff_sub_mem_span_Iio`; 6.1 uses, as a prose step, the case
+  of one vector changed by a multiple of an earlier one.
 - The inequality `‖b*ᵢ‖ ≤ ‖bᵢ‖` between a Gram–Schmidt vector and the vector it comes from is
-  not a target; the upper bound for the potential in 6.2 is a prose step from it.
+  Tau Ceti's `TauCeti.norm_gramSchmidt_le_norm`; the upper bound for the potential in 6.2 is a
+  prose step from it. The lower bound `1` for the Gram determinant of an integral family is Tau
+  Ceti's `Matrix.one_le_det_of_map_eq_gram`, the step of the lower bound in 6.2.
 - Mignotte's inequality for irreducible integer factors is [ClassicalArithmeticCompletion] 3.15.
   The divisor bound used in 5.1 and 7.3 is the classical bound of Landau and Mignotte for all
   divisors, a prose step from Mathlib's Mahler measure.
-- PolynomialRemainderSequencesAndResultants owns the squarefree decomposition
+- [PolynomialRemainderSequencesAndResultants] owns the squarefree decomposition
   `f = lc(f) ∏ gᵢ^i` into monic, squarefree, pairwise coprime `gᵢ` with its uniqueness and the
   radical (4.1); the gcd with the derivative over every field, with the squarefree part
   `f / gcd(f, f′)` as `lc(f)` times the product of the monic irreducible factors `g` with
@@ -1150,13 +1209,17 @@ Hadamard's bound for the resultant, the common-factor lemma, `Polynomial.factorL
   to its derivative (von zur Gathen–Gerhard, Corollary 14.25, p. 397) is Mathlib's
   `PerfectField.separable_iff_squarefree`, and is not a target.
 - The product formula for `X^(qⁿ) − X` over the monic irreducible polynomials of degree
-  dividing `n` is a route step of [CharacterSumsOverFiniteFields] 3.2. For the number `N_q(n)`
-  of monic irreducible polynomials of degree `n`, the bounds
+  dividing `n` is a route step of [CharacterSumsOverFiniteFields] 3.2; Tau Ceti has the
+  description of the normalized factors of `X^(qⁿ) − X` as
+  `Polynomial.mem_normalizedFactors_X_pow_card_pow_sub_X_iff`
+  (`TauCeti/FieldTheory/Finite/Irreducible.lean`), which is not used here. For the number
+  `N_q(n)` of monic irreducible polynomials of degree `n`, the bounds
   `qⁿ − 2 q^(n/2) ≤ n N_q(n) ≤ qⁿ` are [FiniteReductiveGroups] 5.1 (for `n ≥ 2` and nonzero
   constant term), and the upper bound for `n ≥ 1` is [SieveMethodsAndPrimePatterns] 0.10. The
-  density bound `qⁿ ≤ 2n N_q(n)` and the order of a polynomial are PolynomialsOverFiniteFields
+  density bound `qⁿ ≤ 2n N_q(n)` and the order of a polynomial are [PolynomialsOverFiniteFields]
   1.1 and 2.1. None of these is used here: this roadmap uses only Mathlib's divisibility
-  criterion and Mathlib's roots of `X^q − X`.
+  criterion, Mathlib's roots of `X^q − X` and Tau Ceti's product `∏_{a ∈ 𝔽_q} (X − a) = X^q − X`
+  (2.1).
 
 ## Exact supplier contracts
 
@@ -1174,7 +1237,7 @@ Hadamard's bound for the resultant, the common-factor lemma, `Polynomial.factorL
 - `PerfectField.separable_of_irreducible`: an irreducible polynomial over a perfect field is
   separable, that is, coprime to its derivative (1.0).
 - `FiniteField.roots_X_pow_card_sub_X`: the roots of `X^q − X` are the elements of `𝔽_q`, each
-  once (1.1, 2.1).
+  once (1.1).
 - `FiniteField.frobeniusAlgHom`, `AdjoinRoot.powerBasis'`: the Frobenius of `𝔽_q[X]/(f)` and
   the basis of powers for monic `f` (2.3).
 - `Int.bmod`, `Polynomial.primPart`, `Polynomial.discr`: the balanced residue, primitive parts
@@ -1200,6 +1263,10 @@ Hadamard's bound for the resultant, the common-factor lemma, `Polynomial.factorL
   (`TauCeti/FieldTheory/Finite/Frobenius.lean`): for a finite field `K`, a `K`-algebra `A` and
   `n`, the subalgebra of the fixed points of the `n`-th iterate of the Frobenius of `A`, and its
   membership `a ^ (Nat.card K) ^ n = a` (Layer 2, with `n = 1`).
+- `TauCeti.FiniteField.prod_X_sub_C_eq_X_pow_card_sub_X`
+  (`TauCeti/FieldTheory/Finite/ProdXSubC.lean`): for a finite field `K` with `Fintype K`,
+  `∏_{a ∈ K} (X − a) = X^q − X` with `q = Fintype.card K` (2.1, the proof of
+  `Polynomial.prod_sub_C_eq_pow_card_sub`).
 - `IsCoprime.eq_zero_of_mul_add_mul_eq_zero`
   (`TauCeti/RingTheory/Polynomial/DegreeLT.lean`): over a commutative ring, for `g` monic and
   coprime to `h`, `g b + h a = 0` with `deg a < deg g` forces `a = b = 0` (4.2, uniqueness). Its
@@ -1216,20 +1283,39 @@ Hadamard's bound for the resultant, the common-factor lemma, `Polynomial.factorL
 - `TauCeti.Multiquadratic.card_aut_adjoin_sqrt_primes`
   (`TauCeti/NumberTheory/Multiquadratic/Prime/GaloisGroup.lean`): the field generated over `ℚ` by
   the square roots of finitely many distinct primes has `2^k` automorphisms (5.3).
+- `InnerProductSpace.lllCoefficient` and `InnerProductSpace.IsLLLReduced`
+  (`TauCeti/Analysis/InnerProductSpace/GramSchmidt/LLL.lean`): the coefficient
+  `⟨bᵢ, b*ⱼ⟩/‖b*ⱼ‖²`, and the structure of a linearly independent family `b : Fin n → E` with
+  `|μᵢⱼ| ≤ 1/2` for `j < i` and the Lovász condition `(3/4 − μᵢⱼ²) ‖b*ⱼ‖² ≤ ‖b*ᵢ‖²` for
+  `j + 1 = i` (Layers 6 and 7; the definitions of [GeometryOfNumbersAndQuadraticArithmetic]
+  5.1.1 and 5.1.2).
+- `InnerProductSpace.IsLLLReduced.norm_sq_le_two_pow_mul_norm_sq` (same file): for `0 < n`, an
+  LLL-reduced `b` and a nonzero `x` in the `ℤ`-span of `b`, `‖b₀‖² ≤ 2^(n−1) ‖x‖²` (7.3;
+  [GeometryOfNumbersAndQuadraticArithmetic] 5.1.4).
+- `InnerProductSpace.gramSchmidt_eq_iff_sub_mem_span_Iio`
+  (`TauCeti/Analysis/InnerProductSpace/GramSchmidt/Unitriangular.lean`): two families have the
+  same Gram–Schmidt vectors exactly when each difference `b'ₖ − bₖ` lies in the span of the
+  `bₗ` with `l < k` (6.1, the invariance).
+- `TauCeti.norm_gramSchmidt_le_norm` (`TauCeti/Analysis/InnerProductSpace/GramSchmidt/Ortho.lean`):
+  `‖b*ᵢ‖ ≤ ‖bᵢ‖` (6.2, the upper bound).
+- `Matrix.one_le_det_of_map_eq_gram` (`TauCeti/Analysis/InnerProductSpace/Gram/Integral.lean`):
+  the Gram determinant of a linearly independent family with integral Gram matrix is at least
+  `1` (6.2, the lower bound).
 - `OrthonormalBasis.norm_det_le_prod_norm`
   (`TauCeti/Analysis/InnerProductSpace/Gram/Hadamard.lean`): Hadamard's inequality for the
   determinant of a family in an orthonormal basis (7.1).
 - `AdjoinRoot.norm_mk_eq_resultant` (`TauCeti/RingTheory/Polynomial/Resultant/AdjoinRoot.lean`):
   the norm of the class of `p` in `R[X]/(g)`, `g` monic, is the resultant of `g` and `p` (8.1,
-  8.2).
+  8.2); `AdjoinRoot.norm_mk_eq_prod_eval` (same file), the norm as the product of the values at
+  the roots when `g` splits (8.1, the route).
 
 ### From roadmaps
 
 - [GeometryOfNumbersAndQuadraticArithmetic] 5.1.1 and 5.1.2: the definitions of the Gram–Schmidt
-  coefficients and of LLL-reduced families, copied verbatim; 5.1.4: for `n ≥ 1` and an
-  LLL-reduced family `b`, every nonzero `x` in its `ℤ`-span satisfies `‖b₀‖² ≤ 2^(n−1) ‖x‖²`
-  (7.3).
-- PolynomialRemainderSequencesAndResultants 4.2: for `f ≠ 0` over any field, a monic
+  coefficients and of LLL-reduced families; 5.1.4: for `n ≥ 1` and an LLL-reduced family `b`,
+  every nonzero `x` in its `ℤ`-span satisfies `‖b₀‖² ≤ 2^(n−1) ‖x‖²` (7.3). All three are
+  consumed in their Tau Ceti form, listed above.
+- [PolynomialRemainderSequencesAndResultants] 4.2: for `f ≠ 0` over any field, a monic
   irreducible factor `g` of `f` of multiplicity `e` has multiplicity `e − 1` in `gcd(f, f′)` if
   `e ≠ 0` in the field and `g` is separable, and multiplicity `e` otherwise; equivalently
   `f / gcd(f, f′)` is `lc(f)` times the product of the monic irreducible factors `g` with
@@ -1292,6 +1378,10 @@ not as the specification:
 
 ## References
 
+Each headline restating a source result cites one of the books below. Where an open-access
+account covers it, the layers also cite that account as "open account"; those accounts are listed
+second, with what each covers.
+
 - R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Encyclopedia of Mathematics and its
   Applications 20, Cambridge University Press, 1997. Used: Theorem 4.1, p. 148; `f`-reducing
   polynomials and (4.3), p. 149; the rank of `B − I`, p. 150; separation of the factors, p. 151.
@@ -1314,11 +1404,46 @@ not as the specification:
   Theorem 5.4.5, p. 142.
 - The original papers: E. R. Berlekamp, Factoring polynomials over large finite fields, *Math.
   Comp.* 24 (1970), 713–735; D. G. Cantor and H. Zassenhaus, A new algorithm for factoring
-  polynomials over finite fields, *Math. Comp.* 36 (1981), 587–592; A. K. Lenstra, H. W. Lenstra
-  Jr. and L. Lovász, Factoring polynomials with rational coefficients, *Math. Ann.* 261 (1982),
-  515–534; B. M. Trager, Algebraic factoring and rational function integration, *Proc.
-  SYMSAC '76*, 219–226. Cited for attribution; no locator is used.
+  polynomials over finite fields, *Math. Comp.* 36 (1981), 587–592; B. M. Trager, Algebraic
+  factoring and rational function integration, *Proc. SYMSAC '76*, 219–226. Cited for
+  attribution; no locator is used.
 
+Open-access accounts:
+
+- V. Shoup, *A Computational Introduction to Number Theory and Algebra*, version 2, 2008, the second
+  edition published by Cambridge University Press; the electronic version is free under a Creative
+  Commons licence at [shoup.net/ntb][Shoup]. Page numbers are those of that version. Covers Layers
+  1–3 over `𝔽_q`: the factorization of `X^(q^ℓ) − X` into the monic irreducibles of degree dividing
+  `ℓ`, Theorem 19.10, p. 513 (1.1); `p`-th roots and the squarefree part `f / gcd(f, f′)` for monic
+  `f`, Theorems 20.3 and 20.4, p. 527, and Algorithm SFD with Theorem 20.5, p. 528 (1.0);
+  distinct-degree factorization, §20.4.1, pp. 530–531 (1.2); equal-degree splitting with the trace
+  polynomial for `p = 2`, (20.4), p. 532, and with `a^((q^k − 1)/2) − 1` for odd `p`, (20.5),
+  pp. 535–536 (Layer 3); Berlekamp's subalgebra, its dimension and the kernel of
+  `α ↦ α^q − α`, §20.5, pp. 538–541 (Layer 2).
+- A. K. Lenstra, H. W. Lenstra Jr. and L. Lovász, Factoring polynomials with rational
+  coefficients, *Math. Ann.* 261 (1982), 515–534, open at the [Leiden mathematical institute][LLL].
+  Covers Layers 6 and 7 and 4.4: reduced bases, (1.4)–(1.5), p. 516; size reduction and the
+  exchange step, (1.15)–(1.22), pp. 518–520; termination through the product of the Gram
+  determinants, (1.23)–(1.25), pp. 521–522 (6.2, 6.3); the transfer of divisibility from `p` to
+  `p^k`, (2.5), p. 526 (4.4); the factor lattice, (2.6), pp. 526–527 (7.2); the first vector of a
+  reduced basis, (2.7) and (2.13), pp. 527–528 (7.3).
+- J. Klüners, The van Hoeij algorithm for factoring polynomials, survey chapter, author's version
+  at [Paderborn][Klueners]. Covers Layer 5: the Zassenhaus algorithm for monic squarefree `f`
+  with `p ∤ disc(f)`, Hensel lifting, the coefficient bound (Theorem 1, p. 2) and balanced
+  residues, §2, pp. 2–3 (5.1, 5.2); and the polynomials of degree `2^ℓ` with Galois group
+  `(ℤ/2)^ℓ` that have at least `n/2` factors modulo every prime, p. 3 (5.3).
+- F. Winkler, *Computer Algebra*, lecture notes, chapter 5 "Factorization", RISC Linz, 2012, at
+  [RISC][Winkler5] (printed pp. 63–76), an account by the author of the cited book. Covers
+  Berlekamp's algorithm over `ℤ_p` (Lemma 5.1.1 and (5.1.2), p. 64; Theorem 5.1.2, p. 65; Layer 2);
+  multifactor Hensel lifting (Theorem 5.2.2, p. 67; 4.3) and recombination (the Berlekamp–Hensel
+  algorithm, p. 69; 5.2); and the norm method in characteristic `0` (§5.3: the norm and its
+  multiplicativity (5.4.1), p. 73; Theorems 5.3.1 and 5.3.2, p. 74; Lemma 5.3.3 and Theorem 5.3.5,
+  p. 75; Layer 8).
+
+[Shoup]: https://shoup.net/ntb/ntb-v2.pdf
+[LLL]: https://pub.math.leidenuniv.nl/~lenstrahw/PUBLICATIONS/1982f/art.pdf
+[Klueners]: https://math.uni-paderborn.de/fileadmin/mathematik/AG-Computeralgebra/Publications-klueners/factor_lll.pdf
+[Winkler5]: https://www3.risc.jku.at/education/courses/ws2012/ca/5-factorize.pdf
 [ComputationalNumberTheory]: ../ComputationalNumberTheory/README.md
 [GeometryOfNumbersAndQuadraticArithmetic]: ../GeometryOfNumbersAndQuadraticArithmetic/README.md
 [ClassicalArithmeticCompletion]: ../ClassicalArithmeticCompletion/README.md
@@ -1328,3 +1453,5 @@ not as the specification:
 [CharacterSumsOverFiniteFields]: ../CharacterSumsOverFiniteFields/README.md
 [FiniteReductiveGroups]: ../RiemannHypothesisForDirichletLFunctions/FiniteReductiveGroups/README.md
 [SieveMethodsAndPrimePatterns]: ../SieveMethodsAndPrimePatterns/README.md
+[PolynomialRemainderSequencesAndResultants]: ../PolynomialRemainderSequencesAndResultants/README.md
+[PolynomialsOverFiniteFields]: ../PolynomialsOverFiniteFields/README.md

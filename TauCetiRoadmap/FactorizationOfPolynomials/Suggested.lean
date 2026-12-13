@@ -1,5 +1,7 @@
 import Mathlib
+import TauCeti.Analysis.InnerProductSpace.GramSchmidt.LLL
 import TauCeti.FieldTheory.Finite.Frobenius
+import TauCeti.FieldTheory.Finite.ProdXSubC
 
 /-!
 # Factorization of polynomials: suggested statements
@@ -40,16 +42,26 @@ from `Polynomial.distinctDegreeRemainder_eq_prod`, and `Polynomial.swinnertonDye
 
 The Berlekamp subalgebra of `K[X]/(f)` is Tau Ceti's
 `TauCeti.FiniteField.frobeniusFixedSubalgebra K (AdjoinRoot f) 1`, with membership
-`TauCeti.FiniteField.mem_frobeniusFixedSubalgebra`; no definition is made for it here. Six Tau
-Ceti declarations that the routes of the README use are not needed to state anything here, and
-their modules are not imported: `IsCoprime.eq_zero_of_mul_add_mul_eq_zero` (4.2, uniqueness) and
-its companion `IsCoprime.exists_mem_degreeLT_mul_add_mul_eq` (named in 4.2),
-`Polynomial.separable_map_zmod_iff_not_dvd_discr` (5.1, 5.2),
-`TauCeti.Multiquadratic.card_aut_adjoin_sqrt_primes` (5.3),
-`OrthonormalBasis.norm_det_le_prod_norm` (7.1) and `AdjoinRoot.norm_mk_eq_resultant` (8.1, 8.2);
-`Polynomial.prod_supNorm_le_two_pow_mul_supNorm_prod` is an alternative supplier in 5.1. The file
-ends with `#check` lines for the library declarations whose exact form the statements and routes
-depend on and that no declaration above them spells out in full.
+`TauCeti.FiniteField.mem_frobeniusFixedSubalgebra`; no definition is made for it here. The
+Gram–Schmidt coefficient and LLL-reduced families of Layers 6 and 7 are Tau Ceti's
+`InnerProductSpace.lllCoefficient` and `InnerProductSpace.IsLLLReduced`, the definitions of
+GeometryOfNumbersAndQuadraticArithmetic 5.1.1 and 5.1.2, and the short-vector inequality used in
+7.3 is Tau Ceti's `InnerProductSpace.IsLLLReduced.norm_sq_le_two_pow_mul_norm_sq` (5.1.4 there).
+
+Tau Ceti declarations that the routes of the README use or name but that are not needed to state
+anything here; their modules are not imported: `IsCoprime.eq_zero_of_mul_add_mul_eq_zero` (4.2,
+uniqueness) and its companion `IsCoprime.exists_mem_degreeLT_mul_add_mul_eq` (named in 4.2);
+`InnerProductSpace.gramSchmidt_eq_iff_sub_mem_span_Iio` (6.1); `TauCeti.norm_gramSchmidt_le_norm`
+and `Matrix.one_le_det_of_map_eq_gram` (6.2); `Polynomial.separable_map_zmod_iff_not_dvd_discr`
+(5.1, 5.2); `Polynomial.eq_of_map_zmod_eq_of_abs_coeff_le` (named in 5.1);
+`TauCeti.Multiquadratic.card_aut_adjoin_sqrt_primes` (5.3);
+`OrthonormalBasis.norm_det_le_prod_norm` (7.1); `AdjoinRoot.norm_mk_eq_resultant` (8.1, 8.2) and
+`AdjoinRoot.norm_mk_eq_prod_eval` (8.1). `Polynomial.prod_supNorm_le_two_pow_mul_supNorm_prod`
+is an alternative supplier in 5.1. `Polynomial.rabin_iff_irreducible`,
+`Ideal.existsUnique_monic_mul_eq` and `Polynomial.mem_normalizedFactors_X_pow_card_pow_sub_X_iff`
+are named in the scope of the README and are not used. Each layer section opens with `#check`
+lines for the library declarations whose exact form its statements and routes depend on and that
+no declaration spells out in full.
 
 Conventions. `K` is a perfect field of characteristic `p` in 1.0, and a field in Layer 8. In the
 rest of Layer 1 and in Layer 3 it is a field with `[Finite K]` and `q = Nat.card K` elements, as
@@ -71,38 +83,19 @@ open Polynomial UniqueFactorizationMonoid
 
 namespace TauCetiRoadmap.FactorizationOfPolynomials
 
-/-! ## Local copies of definitions owned elsewhere
-
-The two definitions of this section are owned by the roadmap
-GeometryOfNumbersAndQuadraticArithmetic (5.1.1 and 5.1.2) and are copied verbatim. -/
-
-section LocalCopies
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
-
-/-- Local copy (GeometryOfNumbersAndQuadraticArithmetic, 5.1.1): the Gram–Schmidt coefficient
-`μ_{ij} = ⟨b_i, b*_j⟩ / ‖b*_j‖²`. -/
-def lllCoefficient (b : Fin n → E) (i j : Fin n) : ℝ :=
-  inner ℝ (b i) (InnerProductSpace.gramSchmidt ℝ b j) /
-    ‖InnerProductSpace.gramSchmidt ℝ b j‖ ^ 2
-
-/-- Local copy (GeometryOfNumbersAndQuadraticArithmetic, 5.1.2): a linearly independent family is
-LLL-reduced if it is size-reduced and satisfies the Lovász condition with parameter `3/4`. -/
-def IsLLLReduced (b : Fin n → E) : Prop :=
-  LinearIndependent ℝ b ∧
-  (∀ i j, j < i → |lllCoefficient b i j| ≤ 1/2) ∧
-  (∀ i j, j.val + 1 = i.val →
-    (3/4 - (lllCoefficient b i j) ^ 2) * ‖InnerProductSpace.gramSchmidt ℝ b j‖ ^ 2 ≤
-      ‖InnerProductSpace.gramSchmidt ℝ b i‖ ^ 2)
-
-end LocalCopies
-
 namespace Polynomial
 
 /-! ## Layer 1: the squarefree part, gcds with a squarefree polynomial and distinct-degree
 factorization -/
 
 section SquarefreePart
+
+-- Route tools of 1.0.
+#check @UniqueFactorizationMonoid.normalizedFactors
+#check @Polynomial.expand_contract
+#check @polynomial_expand_eq
+#check @PerfectField.separable_of_irreducible
+#check @PerfectField.separable_iff_squarefree
 
 section PerfectRing
 
@@ -153,6 +146,10 @@ theorem gcd_derivative_div_gcd_pow_eq_prod {f : K[X]} (hf : f ≠ 0) :
 end SquarefreePart
 
 section Layer1
+
+-- Route tools of 1.1.
+#check @Irreducible.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X
+#check @FiniteField.roots_X_pow_card_sub_X
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
@@ -224,23 +221,18 @@ end Layer1
 
 section Layer2
 
+-- The membership lemma of the Berlekamp subalgebra (2.2).
+#check @TauCeti.FiniteField.mem_frobeniusFixedSubalgebra
+
 variable {K : Type*} [Field K] [Fintype K]
 
 /-- 2.1. `∏_{c ∈ K} (h - c) = h ^ q - h`: the factorization of `X ^ q - X` over `K`, with `h`
-substituted for `X`. Proved. -/
+substituted for `X`. Proved from Tau Ceti's
+`TauCeti.FiniteField.prod_X_sub_C_eq_X_pow_card_sub_X`. -/
 theorem prod_sub_C_eq_pow_card_sub (h : K[X]) :
     ∏ c : K, (h - C c) = h ^ Fintype.card K - h := by
-  have hq : 1 < Fintype.card K := Fintype.one_lt_card
-  have hm : (X ^ Fintype.card K - X : K[X]).Monic := monic_X_pow_sub (by simpa using hq)
-  have hc : (X ^ Fintype.card K - X : K[X]).roots.card =
-      (X ^ Fintype.card K - X : K[X]).natDegree := by
-    rw [FiniteField.roots_X_pow_card_sub_X, natDegree_X_pow_sub_X hq]
-    rfl
-  have key := prod_multiset_X_sub_C_of_monic_of_roots_card_eq hm hc
-  rw [FiniteField.roots_X_pow_card_sub_X] at key
-  have key' : ∏ c : K, (X - C c) = (X ^ Fintype.card K - X : K[X]) := key
-  have := congrArg (fun P : K[X] => P.comp h) key'
-  simpa [prod_comp] using this
+  simpa [prod_comp] using
+    congrArg (fun P : K[X] ↦ P.comp h) (TauCeti.FiniteField.prod_X_sub_C_eq_X_pow_card_sub_X K)
 
 /-- 2.3. The Petr–Berlekamp matrix of a monic `f`: the matrix of the Frobenius of `K[X]/(f)` in
 the basis `1, x, …, x^(n-1)`. -/
@@ -420,6 +412,12 @@ end Layer4
 
 section Layer5
 
+-- Route tools of 5.1 and 5.2.
+#check @Polynomial.discr
+#check @Polynomial.primPart
+#check @Polynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff
+#check @Polynomial.norm_coeff_le_choose_mul_mahlerMeasure_of_one_le_mahlerMeasure
+
 /-- 5.1. The balanced residue of an integer polynomial modulo `M`: every coefficient is replaced
 by its representative in `[-M/2, M/2)`. -/
 def balancedMod (M : ℕ) (f : ℤ[X]) : ℤ[X] :=
@@ -429,9 +427,9 @@ def balancedMod (M : ℕ) (f : ℤ[X]) : ℤ[X] :=
 theorem coeff_balancedMod (M : ℕ) (f : ℤ[X]) (i : ℕ) :
     (balancedMod M f).coeff i = Int.bmod (f.coeff i) M := by
   by_cases hi : i ∈ f.support
-  · simp [balancedMod, finsetSum_coeff, coeff_X_pow, Finset.sum_ite_eq, hi]
+  · simp [balancedMod, coeff_X_pow, Finset.sum_ite_eq, hi]
   · have h0 : f.coeff i = 0 := by simpa using hi
-    simp [balancedMod, finsetSum_coeff, coeff_X_pow, Finset.sum_ite_eq, hi, h0]
+    simp [balancedMod, coeff_X_pow, Finset.sum_ite_eq, hi, h0]
 
 /-- 5.1. A polynomial with small coefficients is recovered from any polynomial congruent to it.
 Proved. -/
@@ -513,6 +511,10 @@ section Layer6
 
 open InnerProductSpace
 
+-- Route tools of 6.2.
+#check @InnerProductSpace.gramSchmidt_orthogonal
+#check @Matrix.gram
+
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
 /-- 6.1. Size reduction: a linearly independent family can be replaced by a size-reduced family
@@ -578,6 +580,11 @@ namespace Polynomial
 
 section Layer7
 
+-- Route tools of 7.1 and 7.3.
+#check @Polynomial.resultant
+#check @Polynomial.exists_mul_add_mul_eq_C_resultant
+#check @InnerProductSpace.IsLLLReduced.norm_sq_le_two_pow_mul_norm_sq
+
 /-- 7.1. Hadamard's bound for the resultant of integer polynomials, in squared form. -/
 theorem resultant_sq_le (f g : ℤ[X]) :
     resultant f g ^ 2 ≤ (∑ i ∈ f.support, f.coeff i ^ 2) ^ g.natDegree *
@@ -639,7 +646,7 @@ theorem dvd_of_isLLLReduced_factorLattice {u g : ℤ[X]} {m : ℤ} {j : ℕ} (hj
     (hu : u.Monic) (hu0 : 0 < u.natDegree) (hg : Irreducible g) (hgj : g.natDegree < j)
     (hug : ∃ w : ℤ[X], C m ∣ g - u * w) {b : Fin j → ℤ[X]}
     (hspan : Submodule.span ℤ (Set.range b) = factorLattice u m j)
-    (hred : IsLLLReduced fun i ↦ coeffVector j (b i))
+    (hred : InnerProductSpace.IsLLLReduced fun i ↦ coeffVector j (b i))
     (hm : 2 ^ ((j - 1) * g.natDegree) *
       (∑ i ∈ g.support, g.coeff i ^ 2) ^ (j - 1 + g.natDegree) < m ^ 2) :
     g ∣ b ⟨0, hj⟩ := by
@@ -651,7 +658,7 @@ theorem associated_of_isLLLReduced_factorLattice {u g : ℤ[X]} {m : ℤ} (hu : 
     (hu0 : 0 < u.natDegree) (hg : Irreducible g) (hug : ∃ w : ℤ[X], C m ∣ g - u * w)
     {b : Fin (g.natDegree + 1) → ℤ[X]}
     (hspan : Submodule.span ℤ (Set.range b) = factorLattice u m (g.natDegree + 1))
-    (hred : IsLLLReduced fun i ↦ coeffVector (g.natDegree + 1) (b i))
+    (hred : InnerProductSpace.IsLLLReduced fun i ↦ coeffVector (g.natDegree + 1) (b i))
     (hm : 2 ^ (g.natDegree * g.natDegree) *
       (∑ i ∈ g.support, g.coeff i ^ 2) ^ (2 * g.natDegree) < m ^ 2) :
     Associated (b 0) g := by
@@ -753,21 +760,5 @@ theorem irreducible_gcd_of_squarefree_adjoinRootNorm (hP : P.Monic)
 end Layer8
 
 end Polynomial
-
--- Library declarations whose exact form the statements and routes of the README depend on.
-#check @UniqueFactorizationMonoid.normalizedFactors
-#check @Polynomial.expand_contract
-#check @polynomial_expand_eq
-#check @PerfectField.separable_of_irreducible
-#check @PerfectField.separable_iff_squarefree
-#check @Irreducible.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X
-#check @TauCeti.FiniteField.mem_frobeniusFixedSubalgebra
-#check @Polynomial.discr
-#check @Polynomial.primPart
-#check @Polynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff
-#check @Polynomial.norm_coeff_le_choose_mul_mahlerMeasure_of_one_le_mahlerMeasure
-#check @Polynomial.resultant
-#check @InnerProductSpace.gramSchmidt_orthogonal
-#check @Matrix.gram
 
 end TauCetiRoadmap.FactorizationOfPolynomials
