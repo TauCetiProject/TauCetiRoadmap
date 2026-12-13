@@ -781,7 +781,7 @@ structure in additivity, products and bordism laws.
   connected sum.
 - If a closed Spin manifold carries a PSC metric then α(M)=0.
 
-*Needs:* 1.2; SpinGeometry G5–G6; TopologicalKTheory T7.
+*Needs:* 1.2; SpinGeometry Layers 5–6; TopologicalKTheory T7.
 
 **Checks.**
 
@@ -1104,7 +1104,7 @@ comparison.
   Dirac operators, hence a null index bundle.
 - Isotopic PSC metrics are concordant.
 
-*Needs:* 1.2, 1.4; 4.4; 5.1; SpinGeometry G5–G6; PseudodifferentialOperators
+*Needs:* 1.2, 1.4; 4.4; 5.1; SpinGeometry Layers 5–6; PseudodifferentialOperators
 Layer 5.
 
 **Checks.**
