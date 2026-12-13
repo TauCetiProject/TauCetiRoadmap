@@ -553,7 +553,8 @@ for newforms and cuspidal representations of `GL₂(𝔸_ℚ)`; AutomorphicGaloi
 
 *Needs:* §R29.3.2; EllipticCurveModularityTotallyReal §§4.2, 4.4;
 GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2; AutomorphicGaloisRepresentations
-§3.10.
+§3.10; R29.4, **Conductor specialization**, for `N_E` (it uses nothing of R29.3);
+NeronModelsAndSemistableAbelianVarieties §5.3a.
 
 ### R29.3.4 Rationality of the whole coefficient field
 
@@ -586,7 +587,9 @@ and rationality**
 Algebraic integrality of normalized newform coefficients is part of the modular-form
 input, as in Cremona §2.6, pp. 24–25.
 
-*Needs:* §R29.3.2; ModularForms Layer 5; ModularForms §8.2.
+*Needs:* §R29.3.2; ModularForms Layer 5; ModularForms §8.2; Tau Ceti
+`HeckeRing.GL2.Newform.exists_χ_eq_and_qExpansion_eq_map` (the conjugate newform) and
+`HeckeRing.GL2.Newform.isIntegral_qExpansion_coeff` (integrality of every coefficient).
 
 ### R29.3.5 The newform of an elliptic curve
 
