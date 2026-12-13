@@ -1116,7 +1116,7 @@ Outside this roadmap:
   randomness;
 - `Π¹₁` uniformization of reals, Louveau's theorem, the projective hierarchy and determinacy;
 - computable structure theory beyond Layer 9: `Δ⁰_α`-categoricity, the metatheorem of Ash and
-  Knight, jump inversion. The computable presentation of a relational language in §9.4 is the
+  Knight, jump inversion. The computable presentation of a relational language in §9.1 is the
   notion computable model theory uses, and is stated here in that generality.
 
 ## Exact supplier contracts
