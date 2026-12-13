@@ -757,7 +757,7 @@ torus knot it gives the combinatorial form of the Kronheimer–Mrowka theorem,
 `g_s(T_{p,q}) = (p − 1)(q − 1)/2`.
 
 *Needs:* §3.5, §3.6; §2.3 (grid diagrams to smooth embeddings); Tau Ceti `TauCeti.sliceGenus`,
-`TauCeti.KnotCobordism`, `TauCeti.KnotCobordism.genus`; KhovanovHomology K7 (the movie
+`TauCeti.KnotCobordism`, `TauCeti.KnotCobordism.genus`; KhovanovHomology Layer 7 (the movie
 presentation of a link cobordism); GeometricTopology §4.3 (Seifert surfaces).
 
 **Checks.**

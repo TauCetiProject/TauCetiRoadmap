@@ -120,7 +120,7 @@ The construction has the following API.
 - For the tower with stages Y_n=Σ^(−n)H𝔽_p and zero transition maps, every stage has nonzero cohomology, but every class dies at the next stage, so H_c^*=0. A definition that ignored the transition maps, such as ⊕_nH*(Y_n), would be nonzero.
 - For the Singer tower of S at p=2, H_c^*=Σ𝔽₂[x^(±1)], which has negative-degree classes. Its limit is S_2^∧, whose ordinary mod-2 cohomology is zero in negative degrees. Thus the comparison is not an isomorphism; this test uses the subsequent Singer and Segal theorems.
 
-*Needs:* TangentialBordism §B4 items 2 and 7; GeneralizedCohomology G3.8 and StableHomotopyKTheory §7.9 (homotopy limits and Milnor comparison); StableHomotopyKTheory Layer 5 (smash, suspension, Eilenberg–MacLane and connectivity).
+*Needs:* TangentialBordism §§4.2 and 4.4; GeneralizedCohomology G3.8 and StableHomotopyKTheory §7.9 (homotopy limits and Milnor comparison); StableHomotopyKTheory Layer 5 (smash, suspension, Eilenberg–MacLane and connectivity).
 
 
 ### 2.2 Adams spectral sequence for inverse limits
@@ -141,7 +141,7 @@ One proof route is as follows. Take the compatible Adams resolutions of all Y_n,
 - For the constant H𝔽_p tower, continuous cohomology is A_p, Ext is 𝔽_p at (0,0), and π₀ of the completed limit is 𝔽_p.
 - In the Singer sphere tower at p=2 the Thom bottom degree of U_n(S) is 1−n; the values 1,0,−1 at n=0,1,2 exclude any common lower bound.
 
-*Needs:* TangentialBordism §B4 items 2 and 7; §2.1; StableHomotopyKTheory §7.9 (spectral Milnor sequence); GeneralizedCohomology G3.9 (derived completion and its function-spectrum model); StableHomotopyKTheory §7.26 (complete strong convergence).
+*Needs:* TangentialBordism §§4.2 and 4.4; §2.1; StableHomotopyKTheory §7.9 (spectral Milnor sequence); GeneralizedCohomology G3.9 (derived completion and its function-spectrum model); StableHomotopyKTheory §7.26 (complete strong convergence).
 
 
 ### 2.3 The cohomological Singer construction
@@ -168,7 +168,7 @@ The construction has the following API.
 - At p=2, Sq¹(x^(−1)⊗1)=1 in Σ^(−1)R_+(𝔽₂); a coefficientwise trivial Steenrod action gives zero and fails this test.
 - At odd p, β(xy^(−1)⊗1)=1 and β(y^r⊗1)=0 in Σ^(−1)R_+(𝔽_p).
 
-*Needs:* TangentialBordism §B4 items 2 and 7; §1.1.
+*Needs:* TangentialBordism §§4.2 and 4.4; §1.1.
 
 
 ### 2.4 Singer Tor-equivalence
@@ -187,7 +187,7 @@ One proof route is as follows. For the finite sub-Hopf algebras A_p(n) of the ex
 - For M=𝔽_p and N=𝔽_p, the bidegree (0,0) Hom comparison has dimension 1 on both sides; the augmentation unit maps to 1, not 0.
 - For N=Σᵈ𝔽_p the same comparison is shifted by d; at d=−1 its only scalar Hom test moves by −1, showing that a suspension error is visible.
 
-*Needs:* §2.3; TangentialBordism §B4 items 2 and 7 and BordismFormalGroups §F6.3; the exhaustive-chain supplier contract (the chain A_p(n) and the freeness of A_p over it).
+*Needs:* §2.3; TangentialBordism §§4.2 and 4.4 and BordismFormalGroups §F6.3; the exhaustive-chain supplier contract (the chain A_p(n) and the freeness of A_p over it).
 
 
 ### 2.5 The extended-power Singer approximation
@@ -213,7 +213,7 @@ The construction has the following API.
 - U_0(B)=ΣD_(C_p)(B), not D_(C_p)(B).
 - For B=S, U_n(S)≃Σ(BC_p)^(−n·the reduced regular representation), where the reduced regular representation is the reduced regular bundle; at p=2 this is the suspended Thom spectrum of −n times the real sign line.
 
-*Needs:* GeneralizedCohomology G2.8 and BordismFormalGroups §F6.5; TangentialBordism §B4 items 2 and 7 and BordismFormalGroups §F6.3; BordismFormalGroups §F6.5 (finite-action norm, Tate and transfers); RefinedTraceMethods §§2.11–2.13 (genuine equivariance); GeneralizedCohomology G3.8 and StableHomotopyKTheory §7.9 (homotopy limits and Milnor comparison).
+*Needs:* GeneralizedCohomology G2.8 and BordismFormalGroups §F6.5; TangentialBordism §§4.2 and 4.4 and BordismFormalGroups §F6.3; BordismFormalGroups §F6.5 (finite-action norm, Tate and transfers); RefinedTraceMethods §§2.11–2.13 (genuine equivariance); GeneralizedCohomology G3.8 and StableHomotopyKTheory §7.9 (homotopy limits and Milnor comparison).
 
 
 ### 2.6 Topological Singer cohomology comparison
@@ -249,7 +249,7 @@ One proof route is as follows. Compare the ordinary Adams spectral sequence for 
 - At B=H𝔽_p, π₀Δ_p is the identity of 𝔽_p and all other target homotopy groups vanish.
 - At B=Hℚ both the p-completion and tensor Tate target are zero, although B itself has π₀=ℚ.
 
-*Needs:* TangentialBordism §B4 items 2 and 7; §2.2; §2.6; §2.4; RefinedTraceMethods §2.3 and KTheoryFiniteLocalFields §4.4 (boundedness and residual Tate comparison); StableHomotopyKTheory §7.16 (mod-p detection for complete spectra).
+*Needs:* TangentialBordism §§4.2 and 4.4; §2.2; §2.6; §2.4; RefinedTraceMethods §2.3 and KTheoryFiniteLocalFields §4.4 (boundedness and residual Tate comparison); StableHomotopyKTheory §7.16 (mod-p detection for complete spectra).
 
 
 ### Examples
@@ -306,7 +306,7 @@ The construction has the following API.
 - For X=H𝔽_p⊕H𝔽_p the mixed tensor words form free C_p-orbits and vanish after Tate; each fixed truncation has exactly the two diagonal contributions.
 - The inverse limit of the H𝔽_p truncation tower is H𝔽_p by the finite-type Segal theorem, although individual stages have many Tate degrees.
 
-*Needs:* AInfCohomology §AI.7.2 (Spectral Tate diagonal); RefinedTraceMethods §2.3 and KTheoryFiniteLocalFields §4.4 (boundedness and residual Tate comparison); BordismFormalGroups §F6.5 (finite-action norm, Tate and transfers); StableHomotopyKTheory Layer 5 (smash, suspension, Eilenberg–MacLane and connectivity); TangentialBordism §B4 items 2 and 7 and BordismFormalGroups §F6.3; KTheoryFiniteLocalFields §4.5 (homotopy Tate spectral sequence, with finitely many nonzero rows after truncation).
+*Needs:* AInfCohomology §AI.7.2 (Spectral Tate diagonal); RefinedTraceMethods §2.3 and KTheoryFiniteLocalFields §4.4 (boundedness and residual Tate comparison); BordismFormalGroups §F6.5 (finite-action norm, Tate and transfers); StableHomotopyKTheory Layer 5 (smash, suspension, Eilenberg–MacLane and connectivity); TangentialBordism §§4.2 and 4.4 and BordismFormalGroups §F6.3; KTheoryFiniteLocalFields §4.5 (homotopy Tate spectral sequence, with finitely many nonzero rows after truncation).
 
 
 ### 3.3 The arbitrary-dimensional HF_p case
@@ -723,7 +723,7 @@ One proof route is as follows. Use the extended-power Thom comparison to identif
 - For x in H¹(BC₃;𝔽₃) and y=βx, the expression is x−ye; both degrees are 1 because 2−1=1. Omitting βP⁰ loses the second nonzero component.
 - At p=3 on BC₃×BC₃ take degree-one x and z with y=βx and w=βz; all positive reduced powers of x, z and xz vanish. The formula gives x−ye, z−we and, since β(xz)=yz−xw, xz+(yz−xw)e. The product (x−ye)(z−we)=xz−xwe+yze is the same class, using e·z=−z·e and e²=0. The unsigned formula would give x+ye and z+we with product xz+(xw−yz)e, while its value on xz is xz+(yz−xw)e; since yze and xwe are independent, the unsigned formula is not multiplicative.
 
-*Needs:* TangentialBordism §B4 items 1, 2 and 7; §5.5; §5.4; §6.1.
+*Needs:* TangentialBordism §§4.1, 4.2 and 4.4; §5.5; §5.4; §6.1.
 
 
 ### 6.3 Frobenius as the total Steenrod operation
@@ -745,7 +745,7 @@ One proof route is as follows. The all-degree Frobenius theorem identifies evalu
 - At p=3 the component θ₀ sends x∈H¹(BC₃;𝔽₃) to −βx=−y and the degree-two class xz∈H²(BC₃×BC₃;𝔽₃) to +β(xz)=yz−xw. The sign alternates with the degree, as stability under x↦ι×x requires; a component equal to the unsigned β on every degree would make φ non-multiplicative by the last Check of §6.2.
 - For the mod-2 unit in H⁰(*), all positive components vanish while Sq⁰ is 1. On u in H¹(ℝP∞;𝔽₂), Sq¹u=u²≠0; agreement on coefficient π₀ alone would miss this component.
 
-*Needs:* §5.6; §6.2; §6.1; TangentialBordism §B4 items 2 and 7; RefinedTraceMethods §2.8 (E∞ Tate-valued Frobenius).
+*Needs:* §5.6; §6.2; §6.1; TangentialBordism §§4.2 and 4.4; RefinedTraceMethods §2.8 (E∞ Tate-valued Frobenius).
 
 
 ### Examples

@@ -836,8 +836,8 @@ the direct images shifted by the curve shift `[1]` is used. Here `A†` is the r
 (2.3.7.2), and §4.2.4, (4.2.4.1), pp. 15–16 and 43–44). Prove that the dagger-to-completed ring map
 `A† → A₀` is faithfully flat, so that an isomorphism after `⊗ A₀` descends, and that the fibre of the
 map at an `R`-point after any finite extension of `R` is the absolute specialization map of
-PadicDifferentialEquationsAndRigidCohomology §RD.4.58. *Needs:* §§1.3, 1.5–1.6; §RD.4.58, §RD.4.59,
-§RD.3.8; gap:relative-level-geometry.
+PadicDifferentialEquationsAndRigidCohomology §RD.4.58. *Needs:* §§1.3, 1.5–1.6; PadicDifferentialEquationsAndRigidCohomology §RD.4.58, PadicDifferentialEquationsAndRigidCohomology §RD.4.59,
+PadicDifferentialEquationsAndRigidCohomology §RD.3.8; gap:relative-level-geometry.
 
 - The relative map is `D_{X_K}`-linear and horizontal after `⊗ A†`.
 - Its formation commutes with finite extension of `R` and with restriction to opens of `X`.
@@ -1223,7 +1223,7 @@ with a fibre functor that is exact and faithful after a finite extension of coef
 specializes PadicDifferentialEquationsAndRigidCohomology §RD.2.52 and §RD.6.65 and MotivesAndAlgebraicCycles
 §§6.1–6.3 to the image of `Rep(H)`, and gives closed embeddings `G_geo → G_alg → H` and `G_geo → G_arith → H`
 compatible with the fibres (Xu–Zhu §4.5.1, (4.5.1.1), p. 51). A comparison of monodromy across coefficient
-theories is §7.6, not an arrow among these groups. *Needs:* §§2.1, 4.1; §§RD.2.52, RD.6.65;
+theories is §7.6, not an arrow among these groups. *Needs:* §§2.1, 4.1; PadicDifferentialEquationsAndRigidCohomology §§RD.2.52, RD.6.65;
 MotivesAndAlgebraicCycles §§6.1–6.3, 6.8; ReductiveGroups Layer 1.
 
 - Each functor from `Rep(H)` factors through its generated category, and the associated group embeds in
@@ -1359,7 +1359,7 @@ invariant under a central lift, and the conclusion `D₂ = 1` of Gross–Reeder 
 Route: `D/C = D^ad`; the upper filtration passes to quotients, and `C` meets no upper ramification group of
 positive index, these being `p`-groups; the subextension cut out by `C` is tame of degree `c`, so its Herbrand
 function is `u ↦ u/c`, and Herbrand's theorem for the quotient carries the lower break `1` of `D^ad` to the lower
-break `c` of `D`. *Needs:* ReductiveGroups Layers 7, 9; §RD.6.51; Tau Ceti
+break `c` of `D`. *Needs:* ReductiveGroups Layers 7, 9; PadicDifferentialEquationsAndRigidCohomology §RD.6.51; Tau Ceti
 `TauCeti.LocalFieldsRamification.map_restrictNormalHom_lowerRamificationGroupReal` and
 `TauCeti.LocalFieldsRamification.map_restrictNormalHom_upperRamificationGroup`.
 
