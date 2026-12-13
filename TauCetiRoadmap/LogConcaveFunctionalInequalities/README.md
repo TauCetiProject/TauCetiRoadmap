@@ -696,7 +696,7 @@ outside the scope. Nothing in this roadmap's files was taken from these reposito
 - `TauCeti/InformationTheory/KullbackLeibler/Variational.lean`:
   `TauCeti.klDiv_eq_iSup_integral_sub_log_integral_exp` (for probability measures, the
   Donsker–Varadhan formula over bounded measurable functions).
-- `TauCeti/Analysis/PDE/HopfLax.lean`: `TauCeti.hopfLax`, `TauCeti.hopfLax_add_add_smul_le` (for
+- `TauCeti/Analysis/PDE/HopfLax/Basic.lean`: `TauCeti.hopfLax`, `TauCeti.hopfLax_add_add_smul_le` (for
   `φ` and `L` bounded below, `L` convex, `t > 0` and `h ≥ 0`,
   `u(t + h, x + h w) ≤ u(t, x) + h L(w)`).
 - `TauCeti/Probability/Distributions/Gaussian/Density.lean`:

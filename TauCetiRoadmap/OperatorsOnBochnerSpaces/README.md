@@ -704,6 +704,16 @@ If Xⱼ has Fourier type pⱼ with constant Aⱼ in dimension d, the complex int
 
 For the ℓʳ fibre, mixed-norm Minkowski with scalar Hausdorff–Young gives the full range `p ≤ r ≤ p′` for `1 < p ≤ 2`. For r < p, put disjoint translates of a fixed compactly supported scalar test in N different coordinates. The ratio of Fourier and source norms grows like `N^(1/r−1/p)`. For r > p′ use duality on those finite coordinate spaces. Apply §7.2 for the corresponding torus statement. Every infinite-dimensional scalar Lʳ in the support convention above contains disjoint normalized indicators spanning ℓʳ of each finite dimension, so the same test gives the upper limit min(r,r′) for its Fourier type. [Mixed norms][B]
 
+**Peetre's embeddings.** Let `(X₀,X₁)` be a compatible couple of complex Banach spaces with Fourier types `p₀,p₁∈[1,2]` on ℝ. Put `1/p=(1−θ)/p₀+θ/p₁` for `0<θ<1`. Prove the continuous inclusions
+
+> `(X₀,X₁)_(θ,p) ↪ [X₀,X₁]_θ ↪ (X₀,X₁)_(θ,p′)`.
+
+Both maps preserve the element of `X₀+X₁`. The real spaces use the K-method with measure `dt/t`. For the first inclusion, truncate a second mean representation u and form `f(z)=∫ t^(z−θ)u(t) dt/t`. In the logarithmic variable the two boundary traces are Fourier transforms. The endpoint Fourier bounds and the strip estimate make the truncated values Cauchy in the complex norm. For the other inclusion, start with an intersection-valued strip function from the dense elementary class and multiply by `exp(z²−θ²)`. Fourier inversion on the line through θ represents its value at θ. Shifting that integral to each boundary gives the two weighted bounds for a second mean representation at `p₀′,p₁′`. Apply §3.3, swapping endpoints and replacing θ by `1−θ` when needed. [Strip estimates][STRIP] · [Elementary strip functions][ELEMENTARY]
+
+Taking `p₀=p₁=1` gives the inclusions with real exponents 1 and ∞ for every complex Banach couple. Hilbert endpoints have Fourier type 2, so the two maps identify `(H₀,H₁)_(θ,2)` with `[H₀,H₁]_θ` with equivalent norms. On the constant scalar couple at `θ=1/2` the K-norm is `√2 |x|` and the complex norm is `|x|`. [Endpoint Fourier bounds][FTBOUND] · [K-method normalization][K]
+
+*Needs:* §3.2, §3.3, §7.1, §7.2; NoncommutativeIntegration §2.7; Mathlib Banach-valued Fourier inversion on Schwartz functions.
+
 ## Scope and ownership
 
 The extension problem concerns operators acting in the scalar function variable. BochnerSpaces supplies fibrewise bounded maps, density, tensor products, mixed norms and norming pairings. The general Banach-couple interpolation functors belong to NoncommutativeIntegration. PDE supplies scalar interpolation and maximal inequalities. Section 4.1 strengthens the existing diagonal Marcinkiewicz estimates with explicit strong and weak bounds. PDE §2.2 covers off-diagonal interpolation. Completeness of the space of Banach-valued Schwartz functions follows from the completed tensor product description in AutomorphicSpectralTheory §0.14. The regularization argument in §5.2 uses scalar Schwartz tests. The Fourier results here concern the geometry of the target Banach space. The Sobolev construction supplies global arbitrary-order Euclidean spaces with Banach-valued fibres. SobolevMapsBetweenManifolds and PseudoholomorphicCurveAnalysis supply the local first-order and planar theories. StochasticCalculus owns signed scalar localization on probability spaces. Layer 1 extends its indicator identities to Banach-valued functions and gives uniqueness on general measures. [Vector-valued Schwartz spaces][SCHV]
@@ -731,6 +741,8 @@ The invariant mean on ℤ from AmenableGroups §6.1 gives the example in §2.6 o
 ### From NoncommutativeIntegration
 
 NoncommutativeIntegration §§2.2–2.4 supply the compatible couple, sum and intersection spaces, Calderón’s lower complex method, density, the real K-method and functoriality for compatible endpoint operators. Its finite-sequence complex interpolation identity (§2.5) is used in our §3.2. Section 3.3 compares the second mean norm with that K-method, which §6.3 uses for fractional Sobolev spaces. Compare the theorems in layer 3 with the existing fixed-fibre isometry and the Hilbert-output Riesz–Thorin theorem. [Banach couples][NC] · [Complex method][CI] · [Riesz–Thorin][RT]
+
+Peetre's embeddings in §7.3 use the boundary Lᵖ estimate for Calderón evaluation from NoncommutativeIntegration §2.7. [Strip estimates][STRIP]
 
 ### From PDE
 
@@ -769,11 +781,15 @@ Use §2.1’s finite real conditional expectation on a probability space for a v
 | Convolution and smooth approximation (§§5.1–5.4) | 2.3.3–2.3.5 and 2.3.8–2.3.9 for differentiation and approximate identities, 2.4.32–2.4.33 for Schwartz regularization, 2.4.6–2.4.8 and 2.4.23 for the Fourier image and smooth cores, 2.5.5–2.5.6 for approximation of derivatives |
 | Weak derivatives and Sobolev spaces (§§6.1–6.3) | 2.5.1–2.5.4 for weak derivatives, 2.5.7–2.5.15 for difference quotients, curves and variation, 2.5.16–2.5.17 for the fractional space |
 | Fourier type and transference (§§7.1–7.3) | 2.4.9–2.4.12 for extension and dimension bounds, 2.4.16–2.4.20 for duality, interpolation and the torus–lattice comparison, with the authors’ correction to p. 115 |
+| Peetre's embeddings (§7.3) | C.4.1–C.4.2, pp. 559–562, for the comparison with the K-method and the Hilbert couple corollary |
 
 [B]: ../BochnerSpaces/README.md
 [BMOLL]: ../BochnerSpaces/README.md#52-mollification-and-compact-support-approximation
 [BAN]: ../BanachSpaceTheory/README.md
 [NC]: ../NoncommutativeIntegration/README.md
+[STRIP]: ../NoncommutativeIntegration/README.md#27-the-strip-poisson-formula-and-boundary-estimates
+[ELEMENTARY]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Normed/Interpolation/ComplexMethod/Density.lean#L374
+[FTBOUND]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Fourier/FourierType/Basic.lean
 [PDE]: ../PDE/README.md
 [MARC]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/MeasureTheory/Integral/Marcinkiewicz/General.lean#L585
 [MARCINF]: https://github.com/TauCetiProject/TauCeti/blob/2fd255d997f47c0b5d834ee416c7015d55444ce5/TauCeti/MeasureTheory/Integral/Marcinkiewicz/Basic.lean#L362

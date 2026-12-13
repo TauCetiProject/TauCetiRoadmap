@@ -273,7 +273,7 @@ theorem uniform_renewal_tauberian {X : Type*} [TopologicalSpace X] [CompactSpace
     (hpole : ∀ y : ℝ, ∃ ρ > 0, ∃ G : ℂ → C(X, ℂ),
       AnalyticOnNhd ℂ G (Metric.ball ((a : ℂ) + y * Complex.I) ρ) ∧
       ∀ s ∈ Metric.ball ((a : ℂ) + y * Complex.I) ρ, a < s.re →
-        F s = G s + (s - a)⁻¹ • (Complex.ofRealCLM : C(ℝ, ℂ)).comp B) :
+        F s = G s + (s - a)⁻¹ • Complex.ofRealCLM.toContinuousMap.comp B) :
     TendstoUniformly (fun r x => Real.exp (-(a * r)) * α x r) (fun x => B x) atTop := by
   sorry
 

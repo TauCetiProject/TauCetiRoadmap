@@ -1288,7 +1288,7 @@ The contraction `𝔛(pⁿ)^{⋆−mod} → 𝔛(pⁿ)^{⋆−HT}` identifies or
 - At `g=2, p=2`, exterior powers of `4ω⊆ω^mod` give `16detω⊆detω^mod`; `n₀=5`, rather than the level predicted by the odd-prime formula.
 - On the ordinary locus the Hodge–Tate image already spans `ω`; the minor modification is the identity and the bound `4ω⊆ω` holds. At a toroidal cusp the estimate must survive the semi-abelian boundary extension before determinant descent.
 
-*Needs:* §1.28; §3.3; AdicSpacesPartIII §R2.5; HodgeTateAndCanonicalSubgroups §§0.5, 0.18, 5.5, 5.6; ShimuraCompactifications §§7.16–7.20.
+*Needs:* §1.28; §3.3; AdicSpacesPartIII §§R2.2, R2.5; HodgeTateAndCanonicalSubgroups §§0.5, 0.18, 5.5, 5.6; ShimuraCompactifications §§7.16–7.20.
 
 ### 3.10 The elliptic period map: quotient-line description, `π_HT^*𝒪(1) = ω` and the automorphy factor `cz + d`
 
@@ -2337,7 +2337,7 @@ ShimuraCompactifications §§2.8, 3.1 supplies the minimal boundary map and gene
 
 ### From adic geometry
 
-AdicSpaces Layers 0–5 supplies spectra and gluing. AdicSpacesPartII §§R1.3–R1.4 supplies functorial analytification and compatibility with finite, étale and smooth maps. AdicSpacesPartIII §§R2.4–R2.5, R2.10 supplies specialization, generic fibres, admissible blow-ups, fractional Hasse domains and their transitions; §R3.8 supplies finite locally free analytic traces, transitivity, scalar base change and the finite étale trace pairing. These are morphism and sheaf contracts, beyond geometric points.
+AdicSpaces Layers 0–5 supplies spectra and gluing. AdicSpacesPartII §§R1.3–R1.4 supplies functorial analytification and compatibility with finite, étale and smooth maps. AdicSpacesPartIII §§R2.2, R2.4–R2.5, R2.10 supplies specialization, generic fibres, admissible blow-ups, fractional Hasse domains and their transitions; §R3.8 supplies finite locally free analytic traces, transitivity, scalar base change and the finite étale trace pairing. These are morphism and sheaf contracts, beyond geometric points.
 
 ### From DiamondsAndVStacks
 
