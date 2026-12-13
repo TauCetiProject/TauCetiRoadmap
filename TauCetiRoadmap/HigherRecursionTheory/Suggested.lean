@@ -404,11 +404,13 @@ No source states the compiler below; it is a derived target, proved in README §
 
 /-- §2.3: notation addition `+_O`, defined by the recursion theorem through
 `a +_O 1 = a`, `a +_O 2^b = 2^(a +_O b)`, `a +_O 3·5^e = 3·5^{e'}` with
-`φ_{e'}(n) = a +_O φ_e(n)`, and `a +_O b = a` when `b` has none of these shapes. On valid notations
+`φ_{e'}(n) = a +_O φ_e(n)`, and `a +_O b = 7` (a fixed malformed code) when `b` has none of these
+shapes; the left operand or `0` as fallback would break inversion (README §2.3). On valid notations
 it adds the denoted ordinals, and adding a nonzero notation moves strictly `<*`-up; this second
 clause is what makes padded partial sums usable as a limit notation (`Denotes.lim` asks for a
 `<*`-increasing sequence). The third clause is the inversion property that makes the compiler a
-reduction: if `a ∈ O` and `a +_O b ∈ O`, then `b ∈ O` and `|b| ≤ |a +_O b|`. -/
+reduction: if `a ∈ O` and `a +_O b ∈ O`, then `b ∈ O` and `|b| ≤ |a +_O b|`. Its proof uses
+injectivity of `x ↦ a +_O x` on valid notations and then cancellation. -/
 theorem exists_addO :
     ∃ add : ℕ → ℕ → ℕ, Computable₂ add ∧
       (∀ {a b : ℕ} {α β : Ordinal.{0}}, Denotes ∅ a α → Denotes ∅ b β →

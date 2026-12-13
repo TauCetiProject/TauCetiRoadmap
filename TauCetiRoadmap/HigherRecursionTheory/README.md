@@ -367,19 +367,36 @@ then the recursion theorem gives a total computable `G` with `G(a) = F(a, G ↾ 
 Define notation addition `+_O` (Sacks I.3.3) by the recursion theorem: `a +_O 1 = a`,
 `a +_O 2^b = 2^(a +_O b)` for `b ≥ 1`, `a +_O 3·5^e = 3·5^{e'}` with
 `φ^∅_{e'}(n) = a +_O φ^∅_e(n)`,
-and `a +_O b = 0` when `b` has none of these shapes. Prove that `+_O` is total computable and, for
-`a ∈ O`:
+and `a +_O b = 7` when `b` has none of these shapes. The fallback `7` is a fixed positive code of
+none of the three shapes, so it is not a notation, and no clause can produce the zero notation `1`
+from a malformed operand. Prove that `+_O` is total computable and, for `a ∈ O`:
 
 - for `b ∈ O`, `|a +_O b| = |a| + |b|`, and `a <* a +_O b` when `b ≠ 1`;
+- *injectivity*: for `x, y ∈ O`, `a +_O x = a +_O y` implies `x = y`;
 - *cancellation*: for `x, y ∈ O`, `a +_O x <* a +_O y` implies `x <* y`;
 - *inversion*: for every `b` with `a +_O b ∈ O`, `b ∈ O` and `|b| ≤ |a +_O b|`.
 
-Cancellation is proved by induction on `|y|`. The `<*`-predecessors of `2^w` are `1`, `w` and
-those of `w`; those of `3·5^e` are `1` and those of the values `φ^∅_e(n)`, together with the
-values themselves; and `x ↦ a +_O x` is injective on arguments with values in `O`, because the
-s-m-n index is (`TauCeti.Oracle.Single.Code.curry_inj`). Inversion is proved by induction on
-`|a +_O b|`, by cases on the shape of `b`; at a limit, cancellation makes the values `φ^∅_e(n)`
-increase.
+Injectivity is proved by induction on `|x|`. Operands of different shapes give values of
+different shapes or of different ordinals (`|a +_O 1| = |a| < |a +_O y|` for `y ≠ 1`); two
+successor operands reduce to the induction hypothesis; two limit operands `3·5^e`, `3·5^f` give
+equal s-m-n indices, so `e = f` (`TauCeti.Oracle.Single.Code.curry_inj`).
+
+Cancellation is proved by induction on `|y|`, using injectivity. The `<*`-predecessors of `2^w`
+are `1`, `w` and those of `w`; those of `3·5^e` are `1`, the values `φ^∅_e(n)` and their
+predecessors. If `a +_O x = 1` then `x = 1 <* y`. If `a +_O x` equals `a +_O w` or one of the
+values `a +_O φ^∅_e(n)`, injectivity identifies `x` with `w` or with `φ^∅_e(n)`; otherwise
+`a +_O x` lies below one of them and the induction hypothesis applies.
+
+Inversion is proved by induction on `|a +_O b|`, by cases on the shape of `b`:
+
+- `b = 1` is a notation;
+- `b = 2^c` with `c ≥ 1`: `a +_O b = 2^(a +_O c)`, and `2^x ∈ O` with `x ≥ 1` forces `x ∈ O`, so
+  `c ∈ O` by induction;
+- `b = 3·5^e`: `a +_O b = 3·5^{e'}` is in `O` only if `φ^∅_{e'}` is total, so `φ^∅_e` is total;
+  each value `a +_O φ^∅_e(n)` is in `O`, so `φ^∅_e(n) ∈ O` by induction, and cancellation makes
+  the values `φ^∅_e(n)` increase. A malformed or partial sequence `φ^∅_e` gives a malformed or
+  partial `φ^∅_{e'}`, whose limit code is not a notation;
+- `b` of none of the shapes: `a +_O b = 7 ∉ O`.
 
 *Needs:* Tau Ceti `TauCeti.Oracle.Single.Code.fixed_point_param`,
 `TauCeti.Oracle.Single.Code.curry`, `TauCeti.Oracle.Single.Code.eval_curry`,
@@ -389,8 +406,10 @@ increase.
 
 - `a +_O 2 = 2^a`, and `|1 +_O b| = |b|` for `b ∈ O`.
 - `a <* a +_O b` fails for `b = 1`: the strictness hypothesis is needed.
-- The value `0` off the three shapes is what inversion needs: with `a +_O b = a` there, `a +_O 0`
-  would be in `O` although `0` is not.
+- The fallback must be a fixed malformed code. With the left operand as fallback,
+  `1 +_O 7 = 1 ∈ O` although `7 ∉ O`. With the fallback `0`, `1 +_O 7 = 0`, so
+  `1 +_O 128 = 2^(1 +_O 7) = 2^0 = 1 ∈ O` although `128 = 2^7 ∉ O`. Both violate inversion.
+- With the fallback `7`: `1 +_O 128 = 2^7 = 128 ∉ O`, as inversion requires.
 
 ### 2.4 `ω₁ᶜᵏ`
 
