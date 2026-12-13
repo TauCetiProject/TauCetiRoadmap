@@ -192,6 +192,53 @@ Gannon §3.2, equation (23) and Theorem 3.2 define exponent-dependent `P_λ`; it
 
 **Checks.** Constants 0 and 1 for the trivial representation have the same strictly negative part and are distinguished by exponent zero. If the trivial summand is absent, `V^Γ=0` and all-cusp polar parts alone are injective. No prescribed polar part is asserted realizable.
 
+### 3.3 Nonnegative-coefficient rigidity without unitarity
+
+Specialize §1.1 to Γ=SL₂(ℤ) and any integer weight k. In a fixed component
+basis, supply, for every τ in the upper half-plane, the complete convergent expansions
+
+`F_j(τ)=Σ_(n≥0)a_j(n)exp(2πi nτ/N_j)`, with `N_j≥1`.
+
+Require every a_j(n) to be real and nonnegative, for every component and
+every n. Prove that if every a_j(0)=0, then F=0. At weight zero, without
+that vanishing premise, prove F is constant with value in V^ρ. These are
+the integral-weight specializations of Knopp–Mason2003 Lemma4.2, printed
+pp.123–124. No unitarity, congruence kernel, component independence or
+full-value-span premise is imposed.
+
+For the cuspidal conclusion, complete expansions at i/y give exponential
+decay as y→0⁺ after the actual S transformation; the fixed matrix and weight
+factor preserve that limit. Nonnegative full sums give
+`0≤F_j(iy₀)≤F_j(iy)` for `0<y<y₀`, hence vanish on the positive imaginary
+axis. Holomorphic identity then gives F=0 on the whole upper half-plane.
+For weight zero, prove that `(2πi)⁻¹F′` is a weight-two form for the same
+representation, with coefficients `(n/N_j)a_j(n)` and zero constant terms.
+Apply the cuspidal conclusion and the connected-domain constant theorem.
+All derivative, complete-sum and same-representation comparisons are targets.
+
+The fixed basis and all-degree nonnegativity are essential; arbitrary basis
+changes or a finite coefficient prefix do not supply them. Entire rational
+nonnegative exponents are required, so weak forms with a pole and logarithmic
+expansions are outside this statement. This supplies neither integrality nor
+an existence or classification theorem. Translation-period information acts
+on the actual value span; no conclusion about an unused ambient summand is
+needed. The supplied expansions do not require semisimplicity of an unused
+ambient monodromy; §2.1 may construct them only when its own hypotheses hold.
+
+*Needs:* §1.1; the supplied full rational entire expansions, with the
+QSeriesPartitionsAndMockModularForms §8.4a coefficient dictionary wherever
+its hypotheses apply; native
+scalar holomorphic differentiation, coefficient uniqueness and identity
+theorem; exact full-sum comparison and exponential decay. This branch is
+independent of §§1.3, 3.1–3.2 and the congruence/Sturm branch.
+
+**Checks.** A nonnegative invariant constant is allowed at weight zero.
+E₄ has nonnegative coefficients and positive weight, and is not cuspidal.
+The nonconstant weak weight-zero j function has a pole and does not qualify.
+The empty component family gives the zero function. Positivity in another
+basis is a different hypothesis.
+
+
 ## Layer 4: scalar finite-coefficient comparison adapter
 
 ### 4.1 Independently proved congruence kernel
@@ -247,6 +294,8 @@ Suggested.lean states the bounded unitary weight-zero theorem and the native sca
 
 The §4 branch is independent of §3 and of unitarity. Minimal scalar differential operators and the general existence problem for vector-valued forms are owned elsewhere and are not prerequisites here. Mathlib `Derivative.normalizedDerivOfComplex`, `Derivative.serreDerivative` and `Derivative.serreDerivative_slash_equivariant` remain the scalar calculus suppliers; this roadmap does not redefine them.
 
+The §3.3 nonnegative-coefficient branch uses §1.1, supplied full rational entire expansions and native scalar holomorphic calculus. It is independent of the Hermitian and scalar-Sturm branches and supplies no all-coefficient integrality theorem.
+
 The finite key definition uses §2.1; its weight-zero injectivity uses §3.2. Neither depends on collocation. The coordinate-projection affine identity of §2.2 is self-contained finite linear algebra: CertifiedModularFunctionComputation §3.5 owns its analytic scaled-coordinate consumer and independent minor checks. No reverse proof edge from that consumer establishes this key.
 
 ## Scope and ownership
@@ -271,6 +320,7 @@ QSeriesPartitionsAndMockModularForms owns the general finite-dimensional carrier
 
 - Terry Gannon, *The theory of vector-valued modular forms for the modular group*, [arXiv:1310.4458v1](https://arxiv.org/abs/1310.4458v1), §2 (multiplier/exponent conventions), §3.2, equation (23) and Theorem 3.2 (pp.10–11), and §3.5 (p.24, unitary boundary). Theorem 3.2 concerns exponent-dependent principal parts and does not assert that canonical exponents are always bijective. The constant warning is explicitly illustrated on p.11. Section 3.1 here gives its own bounded weight-zero argument and claims no general existence theorem from this source.
 - Marvin Knopp and Geoffrey Mason, *Logarithmic vector-valued modular forms*, [arXiv:0910.3976v1](https://arxiv.org/abs/0910.3976v1), §2.2, Lemma 2.1 (p.4), Theorem 2.2 and Lemma 2.3 (p.5), and equations (12)–(13) (p.6): convergent holomorphic expansions with polynomial/logarithmic Jordan terms. Section 2.1 uses these expansion conventions (Knopp–Mason Lemma 2.1, Theorem 2.2 and Lemma 2.3); its exponential-growth cutoff remains an explicit additional input. The lower-truncated cusp condition is specified in §2.3 (p.6). Finite lower bounds in §2.1 here come from its explicit exponential-growth hypothesis and the QSeries supplier, not from unrestricted holomorphy alone.
+- Marvin Knopp and Geoffrey Mason, *On vector-valued modular forms and their Fourier coefficients*, Acta Arithmetica110.2 (2003),117–124, [DOI](https://doi.org/10.4064/aa110-2-2), Lemma4.2 (printed pp.123–124), with its entire rational-power definition on pp.117–118. Section3.3 uses the integral-weight, multiplier-free specialization and its direct same-function proof; the polynomial-growth theorem and the separate 2004 Poincaré-series existence theorem are not inputs.
 - Fred Diamond and Jerry Shurman, *A First Course in Modular Forms*, GTM 228, Springer (2005), §§1.2 and 2.4, [DOI](https://doi.org/10.1007/b138781): scalar modular forms and cusp conventions, as cited by the native WeakForm supplier.
 - F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*, JAMS 38 (2025), 627–702, [DOI](https://doi.org/10.1090/jams/1053), Definition 7.3.1 and Remark 7.3.2 (pp.688–689), for the existing narrower vector-valued specialization and induction convention.
 - TauCetiRoadmap `QSeriesPartitionsAndMockModularForms` §§8.1, 8.4a; `ModularFormsPartII` §§1.1,1.4,7.3,7.5–7.8; `ModularForms` §0.2 for the eta multiplier and its squared character; `FuchsianOrbifolds` §§3.3–3.5, 4.1–4.3 for cusp compactification and local bounded extension.
