@@ -41,9 +41,9 @@ Five other roadmaps are nearest.
   property with its void probabilities, Mecke formula and binomial form in a window, thinning,
   stationarity, the reduced second factorial moment measure, ergodicity and the stationary Palm
   probability. This roadmap reads its summary statistics off those objects.
-- SpatialCoxAndClusterProcesses (a roadmap of the same family) supplies the Cox property on
-  windows and the pair correlations of reweighted, log-Gaussian and Thomas processes, to which
-  the K-function and the minimum contrast estimators are applied.
+- [SpatialCoxAndClusterProcesses](../SpatialCoxAndClusterProcesses/README.md) supplies the Cox
+  property on windows and the pair correlations of reweighted, log-Gaussian and Thomas
+  processes, to which the K-function and the minimum contrast estimators are applied.
 - [SecondOrderRandomFields](../SecondOrderRandomFields/README.md) supplies the second-order
   stationary fields that direct the reweighted and space–time Cox processes.
 - [GeometryOfNumbersAndQuadraticArithmetic](../GeometryOfNumbersAndQuadraticArithmetic/README.md)
@@ -87,8 +87,9 @@ integrated squared distance to the estimate. Existence and consistency are deter
 statements about the contrast, so the almost sure consistency of the estimator follows from
 Layer 4.
 
-Layers 2 and 3 need Layer 1. Layer 4 needs Layers 1 and 2. Layers 5 and 6 need Layer 1 and
-reuse the edge correction of Layer 4. Layer 7 needs Layers 2 and 4.
+Layers 2 and 3 need Layer 1. Layer 4 needs Layers 1 and 2. Layer 5 needs Layers 1 and 2 (5.2
+uses the K-function of 2.1) and the translation-corrected estimator of 4.2. Layer 6 needs Layer 1
+only; it states no estimator. Layer 7 needs Layers 2 and 4.
 
 ## Conventions
 
@@ -107,7 +108,8 @@ These are fixed for every target. A statement that departs from them is a differ
   N : Ω → `Measure` (`E` d × M) on the product with a measurable mark space M, so that the
   markings of SpatialPointProcessFoundations §6.2 are not needed to state the targets.
 - **Poisson processes** are `IsPoissonPointProcess` P N Λ, the property
-  `IsPoissonRandomMeasure` of SpatialPointProcessFoundations §5.1 on the point-measure carrier:
+  `IsPoissonRandomMeasure` of SpatialPointProcessFoundations §5.1 on the point-measure carrier
+  (in the pinned Tau Ceti as `TauCeti.Probability.IsPoissonRandomMeasure`):
   independent Poisson counts on disjoint sets of finite intensity, and almost surely infinite
   counts on sets of infinite intensity. The property at the empty set forces P to be a
   probability measure, so the Poisson statements carry no separate hypothesis on P.
@@ -357,8 +359,10 @@ These are fixed for every target. A statement that departs from them is a differ
 - `thomasK` κ σ 0 = 0.
 - `thomasK` κ σ r → π r² as κ → ∞, the Poisson value.
 - Identifiability needs an interval: (κ, σ) = (25, 0.05) and (30, 0.045) agree at r = 0.05 to
-  3.9 × 10⁻⁶, and (30, 0.045012) agrees with (25, 0.05) there exactly, so one radius does not
-  separate parameters; on [0.02, 0.1] they differ by up to 1.65 × 10⁻³.
+  3.9 × 10⁻⁶, and (30, σ₁) with σ₁ = 0.0450116…, the solution of
+  (1 − e^(−r²/(4σ²)))/30 = (1 − e^(−1/4))/25 at r = 0.05, agrees with (25, 0.05) there exactly,
+  so one radius does not separate parameters; on [0.02, 0.1] the pairs with σ = 0.045 and with
+  σ = σ₁ differ by up to 1.65 × 10⁻³ and 1.66 × 10⁻³.
 
 ## Layer 3: the empty-space, nearest-neighbour and J-functions
 
@@ -700,8 +704,9 @@ These are fixed for every target. A statement that departs from them is a differ
   ρ(x)ρ(y) 𝔼[R(x)R(y)] = ρ(x)ρ(y)(1 + C(y − x)), as in its §2.1 on `E` d; then 1.3 on
   G = ℝ² × ℝ and polar coordinates in the spatial factor.
   D (12.5) carries an extra factor λ⁻², which is wrong in that formula: D's σ² r(s, t) is the
-  covariance of R, which has mean 1, so the pair correlation is 1 + σ² r and no λ⁻² arises (for
-  a non-constant λ(x, t) the factor is not even a number). Here C is that covariance.
+  covariance of R, which has mean 1 (D, p. 226, names σ² the variance of R(x, t) and r its
+  correlation function), so the pair correlation is 1 + σ² r and no λ⁻² arises (for a
+  non-constant λ(x, t) the factor is not even a number). Here C is that covariance.
 - **Separable covariances.** If C(s, u) = C₁(s)C₂(u), then
   K(r, v) − π r² v = 2π (∫₀^r C₁(s) s ds)(∫₀^v C₂(u) du) (D (12.6), p. 226, without its factor
   λ⁻²). Route: Fubini.
@@ -788,12 +793,13 @@ No roadmap consumes this one. Neighbouring roadmaps leave material to it by subj
 - SpatialCoxAndClusterProcesses names the summary statistics of point patterns and minimum
   contrast estimation as its consumers by subject, and lists the J-function of shot-noise Cox
   processes and the F- and G-functions of Neyman–Scott processes in its Beyond section.
-- InfiniteVolumeGibbsPointProcesses states the J-function identities of stationary Gibbs
-  processes in product form without the definitions of Layer 3, and expects the ergodic
-  consistency theorems of point pattern statistics to take ergodic limits as hypotheses, which
-  its Layer 2 discharges; 4.5 is stated in that form.
-- PointProcessLikelihood names composite likelihood and minimum contrast estimation as outside
-  its scope; this roadmap owns minimum contrast estimation (Layer 7).
+- [InfiniteVolumeGibbsPointProcesses](../InfiniteVolumeGibbsPointProcesses/README.md) states the
+  J-function identities of stationary Gibbs processes in product form without the definitions of
+  Layer 3, and expects the ergodic consistency theorems of point pattern statistics to take ergodic
+  limits as hypotheses, which its Layer 2 discharges; 4.5 is stated in that form.
+- [PointProcessLikelihood](../PointProcessLikelihood/README.md) names composite likelihood and
+  minimum contrast estimation as outside its scope; this roadmap owns minimum contrast estimation
+  (Layer 7).
 
 ## Scope and ownership
 
@@ -849,7 +855,8 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
   dilates of a convex window, which that roadmap does not state; the route of 4.5 derives them,
   with the count limits as the case g = 1, from the tempered pointwise ergodic theorem of
   GeometryOfNumbersAndQuadraticArithmetic §4.2.
-- The spherical contact distribution of a Boolean model is RandomClosedSetsAndBooleanModels'; at
+- The spherical contact distribution of a Boolean model is
+  [RandomClosedSetsAndBooleanModels](../RandomClosedSetsAndBooleanModels/README.md)'; at
   point grains it is the empty-space function F of 3.1.
 - The Strauss and area-interaction models are
   [FiniteGibbsPointProcesses](../FiniteGibbsPointProcesses/README.md)' (§§4.1 and 4.3); their
@@ -859,14 +866,18 @@ The numbers are those of the layers above, and k.n names subsection n of Layer k
 
 ### From [SpatialPointProcessFoundations](../SpatialPointProcessFoundations/README.md)
 
-Consumed by name, as local copies in `Suggested.lean`, in this roadmap's namespace:
-- §1.1: `IsIntegerValued`, `LocallyFiniteMeasure`, `PointMeasure`,
-  `PointMeasure.toLocallyFinite` and `PointMeasure.count`;
-- §1.2: the vague topology and the Borel structures;
+Consumed by name, from Tau Ceti (see [From Tau Ceti and Mathlib](#from-tau-ceti-and-mathlib)):
+- §1.1: `IsIntegerValued`;
 - §2.1: `intensity`;
+- §5.1: `IsPoissonRandomMeasure`.
+
+Consumed by name, as local copies in `Suggested.lean`, in this roadmap's namespace:
+- §1.1: `LocallyFiniteMeasure`, `PointMeasure`, `PointMeasure.toLocallyFinite` and
+  `PointMeasure.count`;
+- §1.2: the vague topology and the Borel structures;
 - §4.1: `factorialMeasure`;
 - §4.2: `factorialMomentMeasure` and `IsProductDensity`;
-- §5.1: `IsPoissonRandomMeasure` and `IsPoissonPointProcess`;
+- §5.1: `IsPoissonPointProcess`;
 - §7.1: `E`, `unitCube`, the translation action on `PointMeasure` with its supporting lemma
   `map_sub_add_eq_map_map_sub`, and `IsStationary`;
 - §7.2: `intensityDensity`;
@@ -889,7 +900,7 @@ Consumed in prose, as stated there:
   stationary Poisson process (4.5);
 - §8.2: the refined Campbell theorem (4.5, 5.1).
 
-### From SpatialCoxAndClusterProcesses
+### From [SpatialCoxAndClusterProcesses](../SpatialCoxAndClusterProcesses/README.md)
 
 - §1.1, as a local copy: `IsCoxOnWindows`.
 - §1.2, in prose: the product densities of a Cox process with a directing density (6.2).
@@ -898,8 +909,8 @@ Consumed in prose, as stated there:
 
 ### From [SecondOrderRandomFields](../SecondOrderRandomFields/README.md)
 
-- §§1.1 and 1.3, as local copies: `IsSecondOrderField`, `IsSecondOrderStationary` and
-  `stationaryCov`.
+- §1.1, from Tau Ceti: `IsSecondOrderField`.
+- §1.3, as local copies: `IsSecondOrderStationary` and `stationaryCov`.
 
 ### From [DeterminantalPointProcesses](../DeterminantalPointProcesses/README.md)
 
@@ -919,11 +930,21 @@ Consumed in prose, as stated there:
 
 ### From Tau Ceti and Mathlib
 
+- Tau Ceti: `MeasureTheory.Measure.IsIntegerValued`
+  (`TauCeti/MeasureTheory/Measure/IntegerValued/Basic.lean`), `MeasureTheory.Measure.intensity`
+  (`TauCeti/Probability/RandomMeasure/Intensity.lean`), `TauCeti.Probability.IsPoissonRandomMeasure`
+  (`TauCeti/Probability/PointProcess/Poisson/Basic.lean`) and `TauCeti.IsSecondOrderField`
+  (`TauCeti/Probability/RandomField/Basic.lean`), with the bodies that
+  SpatialPointProcessFoundations §§1.1, 2.1 and 5.1 and SecondOrderRandomFields §1.1 give them. The
+  pinned Tau Ceti also has carriers `TauCeti.LocallyFiniteMeasure` and `TauCeti.PointMeasure` on the
+  same underlying types, with the σ-algebras generated by evaluations and without the vague
+  topology; this roadmap uses the carriers of SpatialPointProcessFoundations §§1.1–1.2, whose Borel
+  structures are those of the vague topology.
 - Mathlib: product measures, densities, `EuclideanSpace.volume_closedBall`,
   `integral_fun_norm_addHaar`, `measurePreserving_homeomorphUnitSphereProd`,
   `IsCompact.exists_isMinOn`, `variance` and uniform convergence on a set.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 - Variances and central limit theorems for K̂ and for the minimum contrast estimator (Heinrich;
   Guan and Sherman; MW07 §8.2).
