@@ -64,7 +64,7 @@ theorem regularInvariants_iff_principalInertia
 open HeckeRing.GL2
 
 local notation "S₂(" N ")" =>
-  cuspFormCharSpace (N := N) (2 : ℤ) (1 : (ZMod N)ˣ →* ℂˣ)
+  TauCeti.cuspFormCharSpace (N := N) (2 : ℤ) (1 : (ZMod N)ˣ →* ℂˣ)
 
 /-- The full complex Hecke image on weight-two trivial-character cusp forms, generated
 by every positive-index operator, including the bad-prime blocks (README §7.5). -/
@@ -80,7 +80,7 @@ def firstCoefficientHeckePairing (N : ℕ) [NeZero N] :
     analyticFullHeckeAlgebra N →ₗ[ℂ] S₂(N) →ₗ[ℂ] ℂ :=
   ((LinearMap.llcomp ℂ S₂(N) S₂(N) ℂ)
     ((CuspForm.qExpansionCoeffₗ (by norm_num) (TauCeti.one_mem_strictPeriods_Gamma1_map N)
-      2 1).comp (cuspFormCharSpace (N := N) 2 (1 : (ZMod N)ˣ →* ℂˣ)).subtype)).comp
+      2 1).comp (TauCeti.cuspFormCharSpace (N := N) 2 (1 : (ZMod N)ˣ →* ℂˣ)).subtype)).comp
     (analyticFullHeckeAlgebra N).val.toLinearMap
 
 /-- The full Hecke first-coefficient pairing is perfect over `ℂ`, identifying each
