@@ -786,8 +786,9 @@ identified with its density, and `c_θ` its constant. Prove ([S, Theorem 2.2], p
   `0`, while `μ_θ(x) ≤ e^{−a²/16}/π` for some `a > 0` and large `θ` (Newton's formula for the
   radial `log μ_θ` and the mass `≳ θ^{−1/2}` that the potential bound leaves in
   `{1 ≤ |x| ≤ 1 + θ^{−1/2}}`); in
-  particular `μ_θ = |S^{d−1}|⁻¹ΔV + (θ|S^{d−1}|)⁻¹Δ log(|S^{d−1}|⁻¹ΔV) + O(θ⁻²)` well inside `Σ`
-  ([S, (2.5.32)]).
+  particular, for `m ≥ 3` (take `m = 3`, `n = γ′ = 0`),
+  `μ_θ = |S^{d−1}|⁻¹ΔV + (θ|S^{d−1}|)⁻¹Δ log(|S^{d−1}|⁻¹ΔV) + O(θ⁻²)` well inside `Σ`
+  ([S, (2.5.32)]). For `m = 2` the estimate controls only `μ_θ − f₀`, at order `θ⁻¹`.
 
 *Proof route.* [AS22]'s, by maximum principles and elliptic regularity, without energy estimates.
 The Euler–Lagrange equation of §1.3 gives `Δ log μ_θ = θ(|S^{d−1}|μ_θ − ΔV)`. A comparison principle
@@ -980,7 +981,10 @@ exponential tightness) and §6.2 (`isExponentiallyTight_empiricalLaw`); Mathlib
   `gaussianEnsemble_spectralMeasure_ldp` for its `V = x²/2`: speed `βN²` with rate `E − min E` here,
   speed `n²` with rate `(β/2)(E_V − 3/4) = β(E − min E)` there, the same principle since `E_V = 2E`
   and `min E = 3/8` (Conventions); translating the semicircle by `1` costs `¼` in `E`, so the
-  probability of a small neighbourhood of it decays like `e^{−βN²/4}`, `e^{−N²/2}` at `β = 2`.
+  local rate at speed `N²` is `β/4`, hence `1/2` for `β = 2`: for neighbourhoods `U` of the
+  translate, `N⁻² log P(μ̂_N ∈ U)` has `liminf` and `limsup` in `N` that tend to `−β/4` as `U`
+  shrinks. A fixed `U` contains a translate by some `0 < t < 1`, of cost `t²/4`, so the
+  neighbourhood must shrink after the limit in `N`.
 - The Ginibre gas: the empirical measure concentrates on `π⁻¹1_{B(0,1)}`, in agreement with
   RandomMatrices §10.3's circular law.
 - Propagation of chaos with `k = 1`: the one-point marginal is `E[μ̂_N]`, and the bound of the
