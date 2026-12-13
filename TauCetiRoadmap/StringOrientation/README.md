@@ -158,7 +158,7 @@ sequence and the vanishing of H³ of these 3-connected stages over ℤ and 𝔽�
   `S⁴∪_2e⁵` tests nothing: its multiplication-by-2 cochain map sits in degrees 4
   and 5, so `H⁴=0`, `H⁵=ℤ/2`, and every stable Spin bundle on it is trivial.
 
-*Needs:* GeneralizedCohomology G5.0 (`stableBSpin_hopfGenerator_cTwo`), G3;
+*Needs:* GeneralizedCohomology G5.0 (`stableBSpin_hopfGenerator_cTwo`), Layer 3;
 CharacteristicClasses (p₁, w₄, c₂ on finite classifying spaces); AlgebraicTopology
 Stage 8.10.
 
@@ -209,7 +209,7 @@ adjunction before realization.
 - `π₃String(n)=0→π₃Spin(n)=ℤ→π₂K(ℤ,2)=ℤ→π₂String(n)=0` is exact with the middle
   map an isomorphism.
 
-*Needs:* S1.1; GeneralizedCohomology G2, G2.10, G5.0, G5.6; DGFloer Layer 1
+*Needs:* S1.1; GeneralizedCohomology Layer 2, §G2.10, §G5.0, §G5.6; DGFloer Layer 1
 item 2 and Layer 11 item 3; AlgebraicTopology Stage 6, Stage 8.3, 8.5, 8.7, 8.10.
 
 ### 1.3 String structures, existence and the torsor (S1.3)
@@ -395,7 +395,7 @@ equivalence to S1's finite-rank diagram.
 - `π₈τ_(≥8)ko=ℤ=π₈BString` and `π₄=0` on both sides.
 - Rationally, `H*(BString;ℚ)=ℚ[p₂,p₃,…]`: degree 4 is zero, degree 8 is spanned by p₂.
 
-*Needs:* S1.2, S1.4; EllipticCohomology E5; GeneralizedCohomology G3.8, G5.0, G5.3.
+*Needs:* S1.2, S1.4; EllipticCohomology Layer 5; GeneralizedCohomology G3.8, G5.0, G5.3.
 
 ### 2.2 Geometric String bordism (S2.2)
 
@@ -449,7 +449,7 @@ pairing and the forgetful map to rational Spin bordism.
 - Rational detection fails integrally: the framed S¹ with the Lie framing is
   nonzero in `Ω₁^fr=ℤ/2` but has no rational characteristic numbers.
 
-*Needs:* S1.2, S2.1; GeneralizedCohomology G5 (bundle-diagram interface), G5.3,
+*Needs:* S1.2, S2.1; GeneralizedCohomology Layer 5 (bundle-diagram interface), §G5.3,
 G5.6; DGFloer Layer 1 item 2 (cohomological Serre spectral sequence);
 GeometricTopology §§1.1, 1.3 and 1.5 (collars, gluing and tubular neighbourhoods); CharacteristicClasses C2 (Thom isomorphism).
 
@@ -508,7 +508,7 @@ and export the sign conversion.
   and `π₉(S⁶)` are both ℤ/24; stating the stem on `S⁴` would be false.
 
 *Needs:* S1.4, S2.1, S2.2; IndexTheory I7; SpinGeometry G4.1; GeneralizedCohomology
-G2 item 5, G5.0, G5.6; EllipticCohomology E4.S and E5 (third stable stem).
+G2 item 5, G5.0, G5.6; EllipticCohomology E4.S and Layer 5 (third stable stem).
 
 ### Examples
 
@@ -819,7 +819,7 @@ introduced.
 - Fibre integration over S¹ sends `du∧dθ` to `2π du` and `dθ∧du` to `−2π du`; the
   X-first orientation would give the opposite signs.
 
-*Needs:* Orbifolds O2 item 6; Mathlib `DiffeologicalSpace`, `Diffeology.IsPlot`,
+*Needs:* Orbifolds §2.6; Mathlib `DiffeologicalSpace`, `Diffeology.IsPlot`,
 `Diffeology.DSmooth`, `DiffeologicalSpace.CorePlotsOn`,
 `DiffeologicalSpace.ofCorePlotsOn`, `Diffeology.IsDTopologyCompatible`,
 `Diffeology.IsContDiffCompatible`, `ContMDiffMap`; DifferentialGeometry.
@@ -1045,7 +1045,7 @@ after inverting 2.
 - The odd-primary comparison fails at 2: `π₁MSpin=ℤ/2` while `π₁MSO=0`, so
   `MSpin→MSO` is not an equivalence before inverting 2.
 
-*Needs:* BordismFormalGroups F3–F5; S2.2; CharacteristicClasses C2 (Thom
+*Needs:* BordismFormalGroups Layers 3–5; S2.2; CharacteristicClasses C2 (Thom
 isomorphism); DGFloer Layer 1 item 2 (homology Serre spectral sequence) and
 item 4 (Hurewicz modulo a Serre class); AlgebraicTopology Stage 8.5 (Whitehead).
 
@@ -1158,7 +1158,7 @@ Corollary 2, line 146).
   dimension 3), which the OP²-bundle ideal, concentrated in degrees ≥16, misses;
   so 6 must be inverted.
 
-*Needs:* S5.2–S5.4; S4.2; EllipticCohomology E5.
+*Needs:* S5.2–S5.4; S4.2; EllipticCohomology Layer 5.
 
 ### Examples
 
@@ -1210,7 +1210,7 @@ constant term is injective.
 - Weight 14: `M_14=ℂE₄²E₆`, constant term 1.
 - Dimension 32: `dim M_16=2`, excluded.
 
-*Needs:* S4.2, S6.1; SpinGeometry G6; IndexTheory I7; ModularForms.
+*Needs:* S4.2, S6.1; SpinGeometry Layer 6; IndexTheory I7; ModularForms.
 
 ### 6.3 Framed counterexamples to the refined questions (S6.3)
 
@@ -1241,7 +1241,7 @@ multiplication by d₂ on `π_*tmf_(2)` and by d₃ on `π_*tmf_(3)` is injectiv
   opposite convention `Ric=−g/4`.
 - Orders: `24=8·3`, `192·3=576=72·8`.
 
-*Needs:* S2.3, S6.1; EllipticCohomology E4, E5, E6; Tau Ceti
+*Needs:* S2.3, S6.1; EllipticCohomology Layers 4–6; Tau Ceti
 `CovariantDerivative.ricciTensor`.
 
 ### Examples

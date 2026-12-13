@@ -1,0 +1,14 @@
+# Progress log: SidonSetsAndLinearEquations
+
+An append-only record of what landed on the SidonSetsAndLinearEquations roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"b9b628e35672f82b0685de80b74506f3e38ee178","prs":[52895,"forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#10648","forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#9448"],"roadmap":"SidonSetsAndLinearEquations","to_sha":"68e6e891de3ec36fdda9d845a25db1ced3d7e907"}-->
+## SidonSetsAndLinearEquations: 2026-12-02 to 2026-12-05 (`b9b628e` to `68e6e89`)
+
+The Sidon-set roadmap opened with its first upper bound: the [Erdős–Turán–Lindström bound](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/Sidon/UpperBound.html#Finset.IsSidon.card_lt_sqrt_add_rpow_add_one), that a Sidon set inside `{1, …, N}` has fewer than `√N + N^(1/4) + 1` elements (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/9448). The same work introduced [Sidon sets](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/Sidon/Basic.html#Finset.IsSidon) in the strong form the roadmap asks for. It also proved the [difference characterisation](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/Sidon/Basic.html#Finset.isSidon_iff_sub), the [energy identity](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/Sidon/Basic.html#Finset.isSidon_iff_addEnergy) `E(A, A) + |A| = 2|A|²`, and the [counting bound](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/Sidon/Basic.html#Finset.IsSidon.card_mul_card_sub_one_le) `|A|(|A| − 1) ≤ |G| − 1` in a finite abelian group. With these, the whole first layer is done.
+
+On the construction side, the [Erdős–Turán set](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/Sidon/ErdosTuran.html#TauCeti.erdosTuranSet) `{2pk + (k² mod p) : 0 ≤ k < p}` is now proved to be a [Sidon set for every prime `p`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/Sidon/ErdosTuran.html#TauCeti.isSidon_erdosTuranSet), with `p` elements all below `2p²`. The roadmap's single `erdosTuranSet_spec` statement landed as three separate lemmas. Bose's and Singer's sets, and the asymptotic size of the largest Sidon set, have not started.
+
+Separately, [Erdős's theorem on sum-free subsets](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/SumFree/Erdos.html#TauCeti.exists_isSumFree_card_add_one_le) landed with the Alon–Kleitman constant: every nonempty set of `n` nonzero integers has a sum-free subset `B` with `3|B| ≥ n + 1` (TauCeti#52895). It follows the roadmap's finite route through the [middle third of `ℤ/p`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/SumFree/Erdos.html#TauCeti.isSumFree_image_natCast_Icc) for a prime `p ≡ 2 (mod 3)`, avoiding the circle average.

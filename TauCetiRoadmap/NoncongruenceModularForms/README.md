@@ -570,7 +570,7 @@ normal cores: the laws for `Γ̄₁ ⊓ Γ̄₂` and `Γ̄.normalCore` are those
 `±Γ̄₁ ⊓ ±Γ̄₂ = ±(Γ̄₁ ⊓ Γ̄₂)` and `(±Γ̄).normalCore = ±(Γ̄.normalCore)`, read through 0.4.
 The strict-level laws are 3.1's, not transported.
 
-*Needs:* §§0.4, 2.1, 3.1; ModularFormsPartII W1.3, W1.5–W1.6.
+*Needs:* §§0.4, 2.1, 3.1; ModularFormsPartII §1.3, §§1.5–1.6.
 
 ### 3.3 The permutation form of Wohlfahrt
 
@@ -603,7 +603,7 @@ projective congruence group has noncongruence lifts.
   Γ(12); their projective group has level 6 and is congruence (Kiming–Schütt–Verrill,
   §5, the Γ₀(6) example). Thus projective congruence does not imply congruence of a lift.
 
-*Needs:* §3.2; ModularFormsPartII W1.8; Mathlib `Gamma` and `Subgroup.normalClosure`.
+*Needs:* §3.2; ModularFormsPartII §1.8; Mathlib `Gamma` and `Subgroup.normalClosure`.
 *Source:* Kiming–Schütt–Verrill 2011, §3, Lemma 7, Proposition 3 and Remark 8;
 Wohlfahrt 1964, Theorem 2.
 
@@ -1376,7 +1376,7 @@ passing between commensurable groups changes a local coordinate by a positive po
 so a pole cannot disappear on pullback. This gives the native `ModularForm` conclusion,
 not merely a weak form with possible poles.
 
-*Needs:* §§7.2, 8.1; ModularFormsPartII W1.2, W6.3–W6.5. *Source:* Calegari–Dimitrov–Tang, *The unbounded denominators
+*Needs:* §§7.2, 8.1; ModularFormsPartII §1.2, §6.3, §6.4, §6.6. *Source:* Calegari–Dimitrov–Tang, *The unbounded denominators
 conjecture*, Theorem 1.0.1 and Remark 6.3.1 (numbering of arXiv:2109.09040v4).
 
 The signatures on native forms are `unbounded_denominators` and `unbounded_denominators_numberField`.
