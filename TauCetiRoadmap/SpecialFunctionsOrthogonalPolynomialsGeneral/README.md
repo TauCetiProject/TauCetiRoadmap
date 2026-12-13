@@ -918,9 +918,10 @@ being `ENNReal.ofReal (x − a)⁻¹`. Let `μ` be an orthogonality measure with
   (Gautschi, (2.4.22)–(2.4.23), p. 128, for `M = 0` and `a` off the support interval, where
   `c_{n+1} = −ρ_{n+1}(a)/ρ_n(a)` with `ρ_k(a) = ∫ p_k(x)/(a − x) dμ(x)`).
 - **Different masses give different systems**: `c₁` is strictly increasing in `M`, so the measures
-  `geronimusMeasure μ a M`, `M ≥ 0`, have pairwise different monic orthogonal polynomials, all
-  with the kernel polynomials `p_n` at `a` (6.1); this is Chihara's observation that infinitely
-  many orthogonal systems have the same kernel polynomials (Ch. I, Exercise 7.2, p. 39). Route:
+  `geronimusMeasure μ a M`, `M ≥ 0`, have pairwise different monic orthogonal polynomials, and
+  for each of them the kernel polynomials at `a` (4.3) are nonzero multiples of the `p_n`, since
+  `|x − a| dν = dμ` (6.1); this is Chihara's observation that infinitely many orthogonal systems
+  have the same monic kernel polynomials (Ch. I, Exercise 7.2, p. 39). Route:
   with `I₀ = ∫ (x − a)⁻¹ dμ` and `I₁ = ∫ p₁/(x − a) dμ`,
   `c₁ = −(I₁ + M p₁(a))/(I₀ + M)` has derivative `(I₁ − p₁(a) I₀)/(I₀ + M)² = μ(ℝ)/(I₀ + M)²`,
   since `(p₁(x) − p₁(a))/(x − a) = 1`.
@@ -1428,9 +1429,11 @@ Mathlib (10.1–10.3); Layers 2–3 (10.3 for the non-orthogonality, 10.4).
 - LaguerreJacobi defines the Laguerre, Jacobi and Gegenbauer polynomials and proves their
   orthogonality and `L²` bases; Layers 3–5 then give their recurrences, kernels, zeros and
   quadrature as instances.
-- Quadrature rules with prescribed nodes at the ends of the interval (Radau and Lobatto rules)
-  use the polynomials of `|x − a| dμ` and `(x − a)(b − x) dμ` from 6.1 and 6.4, and modification
-  algorithms for recurrence coefficients use the Darboux factorization of 6.7.
+- Quadrature rules with prescribed nodes at the ends of the interval (Radau and Lobatto rules,
+  [GaussQuadratureErrorsAndExtrapolation](../GaussQuadratureErrorsAndExtrapolation/README.md)
+  §1.2) use the polynomials of `|x − a| dμ` and `(x − a)(b − x) dμ` from 6.1, applied once or
+  twice, or from 6.4, and modification algorithms for recurrence coefficients use the Darboux
+  factorization of 6.7.
 
 ## Beyond this roadmap (a roadmap for a roadmap; do not implement)
 
@@ -1556,8 +1559,8 @@ provides:
   as a Sheffer system that is not orthogonal, the `q`-Pochhammer symbols, and rational
   modifications beyond 6.4–6.6 with the Toda flow. See the last section for these.
 - Geronimus' theorem that the Schur parameters of a measure on the unit circle are its Verblunsky
-  coefficients is a different result from the Geronimus transformation of 6.6 and belongs with the
-  polynomials orthogonal on the unit circle.
+  coefficients is a different result from the Geronimus transformation of 6.6; it is §2.1 of
+  [OrthogonalPolynomialsOnTheUnitCircle](../OrthogonalPolynomialsOnTheUnitCircle/README.md).
 
 **The boundary in one sentence:** this roadmap owns the general theory of polynomials orthogonal
 for a positive measure on `ℝ` with finite moments and infinite support (and its finite-support
