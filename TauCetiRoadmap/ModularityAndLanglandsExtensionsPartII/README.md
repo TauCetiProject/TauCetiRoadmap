@@ -222,12 +222,17 @@ the `p = 2` supplier of §9.4); (7) `det r_{π,ι} = det r_{π′,ι} = ε^{−1
 at `p`; (9) Iwahori-spherical away
 from `p` with an even number of ramified places; (10) `r̄` trivial on `S = S_p ∪ Σ`, with
 `q_v ≡ 1` modulo `p` and `π_v`, `π′_v` Steinberg on `Σ`; (11) an everywhere unramified CM quadratic
-`K/F` in which `S` splits (nt21b §2, setting and Theorem 2.1, p. 5; reductions (6)–(11), p. 6).
+`K/F` in which `S` splits, for `p = 2` the field `K = F(√−1)` (nt21b §2, setting and Theorem 2.1,
+p. 5; reductions (6)–(11), p. 6). For `p = 2`, nt21b asks only for some such `K`; `F(√−1)` is one
+once `−1` is a square in `F_v` for every `v ∈ S` (it is then split above `2`, and unramified at odd
+places as `−1` is a unit), and it lies in `F(μ_4)`, so every place `v` with `q_v ≡ 1` modulo `4` splits
+in it, which the Taylor–Wiles count of §9.6 needs.
 One then works with `Π = π_K` and the pseudodeformation ring `P` of `Sym^{n−1} r̄|_{G_K}`.
 
 *Proof sketch.* The soluble totally real extension is built from cyclic steps with prescribed split
 places (PotentialAutomorphyInfrastructure §2.5) and steps with prescribed completions at `S`
-(PotentialModularityAndCompatibleSystems §2.16), linearly disjoint from the field cut out by `r̄`.
+(PotentialModularityAndCompatibleSystems §2.16), linearly disjoint from the field cut out by `r̄`; for
+`p = 2` these completions are taken to contain `√−1`.
 Soluble base change and descent (PotentialAutomorphyInfrastructurePartII Layer 0;
 EndoscopicTransferAndUnitaryTraceComparison §6.24) preserve all hypotheses and the conclusion; the
 sandwich hypothesis is stable under base change disjoint from the residual field.
@@ -237,7 +242,8 @@ sandwich hypothesis is stable under base change disjoint from the residual field
 - The data `(p, F, ι, n, π, π′)` with the hypotheses above.
 - The integer `a` with `PSL_2(𝔽_{p^a}) ⊂ Proj r̄(G_F) ⊂ PGL_2(𝔽_{p^a})` and `p^a > max(5, 2n − 1)`.
 - A soluble totally real `E/F` after which (6)–(11) hold, with the conclusion descending.
-- The everywhere unramified CM quadratic `K/F` in which `S` splits, and `Π = π_K`.
+- The everywhere unramified CM quadratic `K/F` in which `S` splits (`K = F(√−1)` for `p = 2`), and
+  `Π = π_K`.
 
 **Checks.**
 
@@ -269,7 +275,7 @@ p. 7; the construction of `P → R` from it, p. 8).
 scheme `𝒢` over `𝒪_{F_v}` (Kisin's construction of `R_v`). Raynaud's embedding of `𝒢`, dualised,
 gives a Galois-stable lattice `L` in a crystalline representation with Hodge–Tate weights in
 `{0, 1}` and a `G_{F_v}`-equivariant surjection `L ↠ A²`
-(FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4, supplier contracts): the quotient is `A²`
+(FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.43): the quotient is `A²`
 itself, not its dual. Hence `Sym^{n−1}_{ℤ_p} L ↠ Sym^{n−1}_{ℤ_p} A² ↠ Sym^{n−1}_A A² = A^n`, the
 second map being the change of coefficient ring from `ℤ_p` to `A`, and `Sym^{n−1}_{ℤ_p} L` is a
 lattice in a crystalline representation with weights in `[0, n − 1]`
@@ -460,12 +466,23 @@ the maximal abelian pro-`2` extension of `F` unramified outside `Q` and `(S ∪ 
 `Sp R_∞ → Sp P_∞` equivariant and lifting to `H_{G,∞}` (nt21b Proposition 2.8, p. 17; Lemma 2.9, p. 18;
 proof, pp. 18–19).
 
-*Proof sketch.* Lemma 2.9: the dyadic Taylor–Wiles sets of GlobalGaloisDeformations §§5.3–5.4, with
-each auxiliary Frobenius, chosen by Chebotarev in their construction, taken so that `Proj r̄(Frob_v)`
-is the image of `diag(t, t^{−1})` for a generator `t` of `𝔽_{2^a}^×`; then `α/β = t^{±2}` has order
-`2^a − 1 ≥ n`. Such elements exist over `KF̃_n`, `F̃_n` the Kummer extension of §5.3 there, because
-`KF̃_n/F` is soluble and the perfect group `SL_2(𝔽_{2^a})`, `2^a > 5`, therefore lies in
-`Proj r̄(G_{KF̃_n})` (nt21b, proof of Lemma 2.9, p. 19). Patch as in GL2ModularityLifting §§6.1,
+*Proof sketch.* Lemma 2.9: take the dyadic Taylor–Wiles sets `Q_m` of GlobalGaloisDeformations
+§§5.3–5.4 for `m > n₀` with `m ≥ N + 2`, where `F_m = F(μ_{2^m})` and `F̃_m` is its Kummer extension
+of §5.3 there, with each auxiliary Frobenius, chosen by Chebotarev in their construction, taken so
+that `Proj r̄(Frob_v)` is the image of `diag(t, t^{−1})` for a generator `t` of `𝔽_{2^a}^×`; then
+`α/β = t^{±2}` has order `2^a − 1 ≥ n`. Such elements exist in `G_{F̃_m}`: `F̃_m/F` is soluble, so the
+perfect group `SL_2(𝔽_{2^a})`, `2^a > 5`, lies in `Proj r̄(G_{F̃_m})` (nt21b, proof of Lemma 2.9,
+p. 19). They detect every class `φ ∈ H¹(F_S/F, ad r̄)` that is non-zero on `G_{LF̃_m}`, `L` the field
+cut out by `ad r̄`; the others are inflated from `Gal(F̃_m/F)` with scalar values (inflation–restriction,
+ArithmeticGaloisDuality §R02.2.2, with `H¹(SL_2(𝔽_{2^a}), ad r̄) = 0`) and form the residual of §5.4
+there. Indeed the `k`-span of `φ(G_{LF̃_m})` is a non-zero submodule of `ad r̄`, so it contains the
+scalars, which meet `(σ − 1) ad r̄` in `0` (ArithmeticGaloisRepresentations §4.7); if
+`φ(σ) ∈ (σ − 1) ad r̄`, some `τ ∈ G_{LF̃_m}` puts `φ(τσ) = φ(τ) + φ(σ)` outside it, while
+`Proj r̄(τσ) = Proj r̄(σ)`. As `K = F(√−1)` lies in `F_m` (reduction (11) of §9.1), every place of `Q_m`
+splits in `K`, so `Q_m` is a Taylor–Wiles datum of §9.3 of level `N`, and the counts of §5.4 there
+(its `S` contains the infinite places: `|Q_m| = q`; `h¹_{Q_m-split}(S, ad r̄) = 2`, whence `g` generators
+by its (5); `Θ_{Q_m}/(2^{m−2}) ≅ (ℤ/2^{m−2})^γ` with `γ ≥ 0` by its (6)–(7), hence modulo `2^N`) give
+Lemma 2.9. Patch as in GL2ModularityLifting §§6.1,
 6.6, 6.7: import the compatible free action chunks detecting Artinian stabilizers, their free
 patched action and determinant-fibre comparison. Retain the quadratic twists from `Θ_Q`, the twisting characters of §9.4 on the unitary
 side, and their compatible actions on `P_N` and on both finite-level modules as further decorations
@@ -491,9 +508,18 @@ choice of DeformationAndDerivedPatchingAlgebra §§5.2–5.3 keeps them, and §5
   determinant-one fibre is `ℤ₂[[x]]/(x² + 2x)`, finite flat of degree `2`.
 - The quadratic `θ_χ` of §9.4 is what lets `Ĝ_m^γ[2]` act on `H_{G,∞}`; for odd `n` no such twisting
   is needed on the unitary side.
+- The count needs `K ⊂ F(μ_{2^∞})`. For `K/F` unramified at every finite place, with character
+  `χ_K`, `χ_K · 1` is a non-zero class of `H¹(F_S/F, ad r̄)` (the quotient of `ad r̄` by the scalars
+  has no `G_F`-invariants, ArithmeticGaloisRepresentations §4.7) vanishing at every place split in
+  `K`. For `F = ℚ(√5, √21)`, `K = F(√−3)` is unramified at every finite place and split above `2`,
+  while `F(√−1)`, `F(√2)`, `F(√−2)` ramify above `2`; so `χ_K` is not inflated from `Gal(F_m/F)`, a
+  set `Q` of places split in `K` and in `F_m` leaves a residual of dimension at least `3`, and the
+  relative tangent space, of dimension `h¹_{Q-split}(S, ad r̄) + 2|Q| − 1`, has dimension at least
+  `2q + 2 > g` when `|Q| = q`.
 
-*Needs:* §§9.3, 9.4; GL2ModularityLifting §§6.1, 6.6, 6.7; GlobalGaloisDeformations §§4.6, 4.11, 5.3–5.4;
-DeformationAndDerivedPatchingAlgebra §§5.2–5.4; ArithmeticGaloisDuality §R02.3.5.
+*Needs:* §§9.1, 9.3, 9.4; GL2ModularityLifting §§6.1, 6.6, 6.7; GlobalGaloisDeformations §§4.6, 4.11, 5.3–5.4;
+DeformationAndDerivedPatchingAlgebra §§5.2–5.4; ArithmeticGaloisRepresentations §4.7;
+ArithmeticGaloisDuality §§R02.2.2, R02.3.5.
 
 ### 9.7 Regularity of P at an automorphic point transfers automorphy
 
@@ -581,8 +607,8 @@ PotentialAutomorphyInfrastructure §2.5;
 PotentialModularityAndCompatibleSystems §2.16; GlobalGaloisDeformations §§4.6, 4.11, 5.3–5.6, 8.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory
 Layer R07.4; LocalGaloisDeformationRings §8.14; IntegralHeckeAndGaloisDeterminants §§1.4, 4.1;
 GL2ModularityLifting Layers 2, 3, 6; DeformationAndDerivedPatchingAlgebra §§5.2–5.6, 6.1, 6.7;
-EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.29; ArithmeticGaloisRepresentations §§7.1,
-7.6, 7.7, 7.10; PadicHodgeTheory §§3.1–3.2, 4.4; ArithmeticGaloisDuality §§R02.2.2, R02.3.5; Chebotarev Layer 10.
+EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.29; ArithmeticGaloisRepresentations §§4.7,
+7.1, 7.6, 7.7, 7.10; PadicHodgeTheory §§3.1–3.2, 4.4; ArithmeticGaloisDuality §§R02.2.2, R02.3.5; Chebotarev Layer 10.
 
 ## Layer 11: the untwisted tensor product `r_π ⊗ Sym^{r−1} r_σ`
 
@@ -1133,7 +1159,9 @@ for `v ∈ Σ` away from `p`, `q_v ≡ 1` modulo `p` with `π_v`, `π′_v` Stei
 may be (if `Σ_π ∩ S_p ≠ ∅` then `p > 2`, since at such a place `π_v` is an unramified twist of
 Steinberg, so `r_{π,ι}|_{G_{F_v}}` is not potentially crystalline and (4) of §12.7 excludes `p = 2`);
 (14) an `S`-split everywhere unramified quadratic CM `K/F` with
-CM type `Φ` and places `S̃`; (15) everywhere unramified type-`A_0` characters `X`, `Y` of `K` with
+CM type `Φ` and places `S̃`, for `p = 2` the field `K = F(√−1)` as in (11) of §9.1 (nt26 asks only for
+some such `K`; with this one every place `v` with `q_v ≡ 1` modulo `4` splits in `K`, which the dyadic
+count of §12.6 needs as §9.6 does); (15) everywhere unramified type-`A_0` characters `X`, `Y` of `K` with
 `X ∘ N = χ ∘ N` (where `σ ≅ σ^∨ ⊗ χ`), `Y ∘ N = |·|` and prescribed infinity types; (16)
 `(r_π ⊗ r_σ)|_{G_{K(ζ_{p^∞})}}` and `(r_{π′} ⊗ r_σ)|_{G_K}` irreducible. Define `π_K = BC(π)`,
 `π′_K = BC(π′)`, `σ_K = BC(σ) ⊗ X^{−1}`, the RACSDC representation `T` of `GL_n(𝔸_K)` of weight `0`
@@ -1144,7 +1172,8 @@ pp. 27–28).
 
 *Proof sketch.* The soluble totally real extension is built from cyclic steps with prescribed split
 places (PotentialAutomorphyInfrastructure §2.5) and steps with prescribed completions at `S`
-(PotentialModularityAndCompatibleSystems §2.16), which give (11)–(13). Soluble base change preserves
+(PotentialModularityAndCompatibleSystems §2.16), which give (11)–(13) and, for `p = 2`, completions
+at `S` containing `√−1`, so that `F(√−1)` satisfies (14). Soluble base change preserves
 (1)–(9) of §12.7 and the conclusion descends (PotentialAutomorphyInfrastructurePartII Layer 0). `X X^c = χ ∘ N` and `Y Y^c = |·|_K` give
 `r_T^c ≅ r_T^∨ ⊗ ε^{1−2r}`, and `X^{−1} Y^{1−r}` has trivial infinity type (Layer 0, auxiliary
 characters).
@@ -1205,7 +1234,7 @@ pp. 28–29; Corollary 4.3, p. 29).
 
 *Proof sketch.* At a potentially crystalline place of weights `{0, 1}`, each Artinian rank-two point
 is a quotient of a lattice in a crystalline representation with weights `{0, 1}`
-(FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4, supplier contracts); tensor with the fixed
+(FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.4.43); tensor with the fixed
 semistable lattice and character (the tensor product is semistable and its weights are the pairwise
 sums, PadicHodgeTheory §§3.1–3.2), which gives a uniform interval. At a non-crystalline ordinary
 place use the closed stable torsion-semistable quotient `R′` of the local ring
@@ -2572,7 +2601,9 @@ argument), §10.10 (prescribed-type local-to-global lifting in weight two, `p` o
 
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations
 
-§4.4 (Dickson's classification and its consequences for residual images), §7.1 (continuous
+§4.4 (Dickson's classification and its consequences for residual images), §4.7 (in characteristic
+two, for `r ≥ 2`, the `SL_2(𝔽_{2^r})`-submodules of the full adjoint are `0`, the scalars, `ad⁰` and
+`ad`, the quotient by the scalars has no invariants, and `H¹(SL_2(𝔽_{2^r}), ad) = 0`), §7.1 (continuous
 symmetric, exterior and tensor powers), §7.6 (Zariski closures, monodromy groups, Goursat), §7.7
 (`H⁰` and `H¹` of `SL_2(𝔽)` with coefficients in `ad⁰` vanish for `𝔽` finite of odd characteristic and
 `#𝔽 ≠ 5`), §7.8
