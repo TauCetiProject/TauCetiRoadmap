@@ -2139,18 +2139,19 @@ gauge forms and the global discriminant; these are not supplied by the linear la
     open subgroup of its own real points, and the invariant form `x dy − y dx`, which is `dθ` in the
     angle chart, gives it mass `2π`, which is irrational.
 
-### 2.9 Artin–Tate convergence factors and the measures of the Gan–Gross–Prasad comparison
+### 2.9 Artin–Tate convergence factors and Gross's measures
 
 - **Gross's local factors and hyperspecial volumes.** (*artin-tate-convergence-factors*) Let `F`
-  be a number field, `H` a connected reductive group over `F` with a gauge form `ω_H` defined over
-  `F`, `M_H` the Artin–Tate motive of `H` (the graded Galois module of invariant polynomials of
+  be a number field, `ψ` a nontrivial character of `𝔸_F/F`, `H` a connected reductive group over `F`
+  with a gauge form `ω_H` defined over `F`, `|ω_H|_v` the Haar measure on `H(F_v)` defined by `ω_H`
+  and the `ψ_v`-self-dual measure on `F_v`, `M_H` the Artin–Tate motive of `H` (the graded Galois module of invariant polynomials of
   degree `d` twisted by `1 − d`), `Δ_{H,v} = L_v(0, M_H^∨(1))` its local factor at a finite place
   `v` (`Δ_{H,v} = 1` at the archimedean places), and, for a finite set `S` of places containing the
   archimedean ones, `Δ_H^{S,*}` the leading coefficient at `s = 0` of `L^S(s, M_H^∨(1))`. Prove:
-  (1) at every finite `v` where `H` has a smooth reductive model `𝓗_v` whose invariant top forms
-  `ω_H` generates, `vol_{|ω_H|_v}(𝓗_v(𝒪_v)) = q_v^{−dim H} #𝓗_v(k_v) = Δ_{H,v}^{−1}`; (2) hence the
-  measure `dh = (Δ_H^*)^{−1} ∏_v Δ_{H,v}|ω_H|_v`, defined for `S` containing the places where `H`
-  or `ω_H` ramifies as `(Δ_H^{S,*})^{−1} ∏_{v∈S} |ω_H|_v ⊗ ⊗_{v∉S} dh_v`, with `dh_v` the Haar
+  (1) at every finite `v` where `ψ_v` has conductor `𝒪_v` and `H` has a smooth reductive model
+  `𝓗_v` whose invariant top forms `ω_H` generates, `vol_{|ω_H|_v}(𝓗_v(𝒪_v)) = q_v^{−dim H} #𝓗_v(k_v) = Δ_{H,v}^{−1}`; (2) hence the
+  measure `dh = (Δ_H^*)^{−1} ∏_v Δ_{H,v}|ω_H|_v`, defined for `S` containing the places where `H`,
+  `ω_H` or `ψ` ramifies as `(Δ_H^{S,*})^{−1} ∏_{v∈S} |ω_H|_v ⊗ ⊗_{v∉S} dh_v`, with `dh_v` the Haar
   measure giving `𝓗_v(𝒪_v)` volume one and `Δ_H^* = Δ_H^{S,*} ∏_{v∈S finite} Δ_{H,v}`, does not
   depend on `S` nor on `ω_H` (product formula), and its partial measures at the places of `S` are
   the `|ω_H|_v`; (3) when `X*_F(H) = 0` (unitary groups included), `dh` is the Tamagawa measure of
@@ -2170,7 +2171,6 @@ gauge forms and the global discriminant; these are not supplied by the linear la
   convergence factors of §2.4; (4) is the unipotent case of §2.4; (5) is additivity of `M_H`.
   *Needs:* §§2.2–2.4 (quotient measures, Tamagawa normalization) and *Weil's volume formula for
   integral points*; ReductiveGroupsPartII, RG2.3 (reductive models and hyperspecial subgroups).
-  *Lean:* none; specified in the README only.
 
   **Checks.**
   - For `U(1)` over an inert place `v` with `q_v = 2`, `#U(1)(𝔽₂) = 3 = q + 1` and

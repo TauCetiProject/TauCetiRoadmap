@@ -2644,8 +2644,10 @@ unitary case). Let Y ⊂ W′ be a totally isotropic direct summand of rank k �
 W′ = Y ⊕ W ⊕ Y^∨ and the stabilizer P = P(Y) has Levi M ≅ GL_E(Y) × G(W). Prove: (1) GL_E(Y)
 (for split E, each of its two factors) has infinitely many inertial classes of irreducible
 cuspidal representations: the twists τ ⊗ (χ ∘ det) of one of them by characters χ of E^× fall
-into infinitely many classes, because only finitely many χ have τ ⊗ (χ ∘ det) ≅ τ ⊗ ψ with ψ
-unramified. (2) For finitely many irreducible representations π₁, …, π_m of groups G(V_j), the
+into infinitely many classes, because τ ⊗ (χ ∘ det) ≅ τ ⊗ (ψ ∘ det) with ψ unramified forces
+χ^k = ψ^k (compare central characters), so the restrictions χ|_{O_E^×} of the χ in one class
+lie in one coset of the finite group of characters of O_E^× of order dividing k.
+(2) For finitely many irreducible representations π₁, …, π_m of groups G(V_j), the
 inertial classes [τ] of irreducible cuspidal τ of GL_k(E) for which some π_j lies in a Bernstein
 component [GL_E(Y′) × G(V′), τ ⊠ μ] (Y′ ⊂ V_j totally isotropic of rank k, μ irreducible) form a
 finite set: they are the classes of the rank-k general linear factors of the cuspidal supports of
@@ -3348,8 +3350,8 @@ induction from the Borel subgroup ([Harris] §2.2, pp. 7–23).
 **Spherical Whittaker vectors of general linear groups** (*spherical-whittaker-vector*). For
 GL_k(K), any p, a character ψ of K of conductor O_K and an irreducible generic unramified π,
 prove that the ψ-Whittaker model of π contains exactly one GL_k(O_K)-fixed W° with W°(1) = 1, and
-that its value at ϖ^λ vanishes unless λ is dominant ([Zhang14] equations (3.3) and (3.26),
-pp. 14 and 19). *Needs:* *satake-isomorphism*, *spherical-parameter*, *gln-generators*,
+that its value at ϖ^λ vanishes unless λ is dominant; this is the normalized vector of [Zhang14]
+equations (3.3) and (3.26), pp. 14 and 19. *Needs:* *satake-isomorphism*, *spherical-parameter*, *gln-generators*,
 *hall-littlewood*, *macdonald-formula*; ReductiveGroupsPartII RG2.3 and RG2.4.
 
 The route of both statements is the Iwasawa decomposition G(K) = B(K)K₀ of RG2.4: the spherical
@@ -3364,9 +3366,11 @@ quasi-split unitary groups.
 - For G = GL_1 the formula gives Γ_t(ϖ^m) = t^m and the double coset volume 1.
 - For GL_2, λ = (1, 0), the volume of K₀ diag(ϖ, 1)K₀ is q + 1, equal to 3 at q = 2: the dyadic
   case is not excluded by any factor 1/2.
-- At the Satake parameter of the trivial representation of GL_2, Γ_t ≡ 1; the formula there is
-  the limit along regular t of the Weyl-group sum, whose individual terms have poles at singular
-  t that cancel in the sum.
+- For GL_2 and λ = (1, 0) the Weyl-group sum is Γ_t(diag(ϖ, 1)) = q^{−1/2}(t₁ + t₂)/(1 + q^{−1}).
+  At the regular parameter (q^{1/2}, q^{−1/2}) of the trivial representation it is 1, as Γ_t ≡ 1
+  requires, and times the volume q + 1 it is the Hecke eigenvalue q^{1/2}(t₁ + t₂). At the singular
+  parameter t₁ = t₂ = 1 its two terms have poles that cancel, and the value is the limit
+  2q^{−1/2}/(1 + q^{−1}).
 
 ### Examples
 

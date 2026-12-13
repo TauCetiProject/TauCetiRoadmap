@@ -2071,20 +2071,20 @@ Let `F` be a local field of characteristic zero, `E/F` a quadratic field extensi
 
 *Hypotheses.* `F` of characteristic zero, archimedean or not; `E/F` a field; every Hermitian space of every rank.
 
-([R. Beuzart-Plessis — Endoscopie et conjecture locale raffinée de Gan-Gross-Prasad pour les groupes unitaires](https://arxiv.org/abs/1212.0951v2), Sections 7.2, 7.7 and 8.3.)
+The normalizations of (3) are those with which [R. Beuzart-Plessis — Endoscopie et conjecture locale raffinée de Gan-Gross-Prasad pour les groupes unitaires](https://arxiv.org/abs/1212.0951v2) states the endoscopic character identities of unitary groups (Section 7.2) and fixes their constants (Sections 7.7 and 8.3). The route of (1) and (2) is semisimple descent (§2.1) to the Lie algebras of centralizers, where near each semisimple point a quasi-character is a combination of Fourier transforms of nilpotent orbital integrals (§2.6; §2.3 at the real place), together with the compatibility of transfer with the Fourier transform (§2.13).
 
 **Checks.**
 
 - For `U(1)`, the only elliptic datum is principal, the transfer factor is `1` and a quasi-character is a smooth function on `E¹`; transfer is the identity.
 - For `U(2)` over a nonarchimedean `F`, the quasi-split form has `F`-rank `1` and the anisotropic form rank `0`, so `e(U(V)) = (−1)^{1−0} = −1` on the anisotropic form: a transfer to the inner form without this sign would give the wrong stable distribution.
 
-*Needs:* §§2.1, 2.4, 2.9 and 2.11 for orbital integrals, transfer factors and their normalization; §4.7 for smooth transfer; §4.9 for stable base change.
+*Needs:* §§2.1, 2.4, 2.9 and 2.11 for orbital integrals, transfer factors and their normalization; §1.13 for the Kottwitz sign; §§2.3, 2.6 and 2.13 for germs and Fourier transforms; §4.7 for smooth transfer; §4.9 for stable base change.
 
 ### 4.13 The Jacquet–Rallis fundamental lemma
 
 Fix a local field `F`, a quadratic étale `E/F` with quadratic character `η` (trivial for `E = F × F`) and `n ≥ 1`. Put `G′ = Res_{E/F}(GL_n × GL_{n+1})` with the subgroups `H₁ = Res_{E/F}GL_n`, embedded diagonally, and `H₂ = GL_n × GL_{n+1}`, the latter with the character `η(det g_n)^{n+1} η(det g_{n+1})^n`; for each nondegenerate Hermitian space `h` of rank `n` put `U_h = U(h) × U(h ⊕ ⟨1⟩)` with the diagonal subgroup `H_h = U(h)`. Regular semisimple double cosets `H₁\G′/H₂` and `H_h\U_h/H_h` match by their invariants; the relative orbital integrals use self-dual additive measures for `ψ_E(x) = ψ_F(Tr_{E/F}(τx))` with `ψ_F` nontrivial and `τ ∈ E^×` of trace zero, quotient measures by disintegration, and the transfer factor `Ω` of the cited source, so that `f′` and the family `(f_h)_h` *match* when `Ω(γ)O_γ(f′) = O_δ(f_h)` for matching regular semisimple `γ` and `δ`, and `O_γ(f′) = 0` when `γ` matches no `δ`.
 
-Let `F` be nonarchimedean of characteristic zero and `E/F` unramified (any residue characteristic, `p = 2` included). Prove that the characteristic function of `G′(O_F)` matches the family that is the characteristic function of `U_{h₀}(O_F)` on the split form `h₀` with a self-dual lattice and `0` on the other form, with the measures above, translated explicitly from the volume-one measures of the source; and that for `E = F × F` the unit test and every spherical Hecke function have the elementary transfer by convolution along `GL_n × GL_{n+1}`.
+Let `F` be nonarchimedean of characteristic zero and `E/F` unramified (any residue characteristic, `p = 2` included). Prove that the characteristic function of `G′(O_F)` matches the family that is the characteristic function of `U_{h₀}(O_F)` on the form `h₀` that has a self-dual lattice and `0` on the other form, with the measures above, translated explicitly from the volume-one measures of the source; and that for `E = F × F` the unit test and every spherical Hecke function have the elementary transfer by convolution along `GL_n × GL_{n+1}`.
 
 *Hypotheses.* `F` nonarchimedean of characteristic zero; `E/F` unramified or split; every `n ≥ 1`.
 
@@ -2092,7 +2092,7 @@ Let `F` be nonarchimedean of characteristic zero and `E/F` unramified (any resid
 
 **Checks.**
 
-- For `n = 1` and `E/F` unramified, `H_h\U_h/H_h` is described by `U(1)`-conjugacy on `U(h ⊕ ⟨1⟩)` and the statement reduces to an identity of explicit orbital integrals on `GL₂(O_F)`; at `p = 2` no division by `2` occurs, since the trace `O_E → O_F` is surjective.
+- For `n = 1` and `E/F` unramified, `H_h\U_h/H_h` is described by `U(1)`-conjugacy on `U(h ⊕ ⟨1⟩)` and the statement reduces to an identity between explicit orbital integrals of the unit tests of `GL₁(E) × GL₂(E)` and of `U(1) × U(2)`; at `p = 2` no division by `2` occurs, since the trace `O_E → O_F` is surjective.
 - Since every regular semisimple `γ` matches elements of exactly one form, the zero member on the non-split form says that `O_γ` of the unit test vanishes at every `γ` matching that form; a nonzero member there would contradict this vanishing.
 
 *Needs:* §4.6 for the group fundamental lemma method; §4.10a for spherical transfer in every residue characteristic; AdelicAlgebraicGroups §2.2 for quotient measures.
@@ -2108,13 +2108,13 @@ In the setting of §4.13, let `F` be nonarchimedean of characteristic zero and `
 **Checks.**
 
 - For `E = F × F` there is one Hermitian form in each rank, and a test on `G′ = GL_n(F)² × GL_{n+1}(F)²` transfers to `U_h = GL_n(F) × GL_{n+1}(F)` by integrating one factor against the other; the family has one member.
-- A family supported on the non-split form transfers to an `f′` whose orbital integrals vanish at every `γ` matching the split form: the two directions of matching are needed separately.
+- A family supported on one form transfers to an `f′` whose orbital integrals vanish at every `γ` matching another form: the two directions of matching are needed separately.
 
 *Needs:* §4.13; §4.7 for the descent and Fourier-transform method of smooth transfer.
 
 ### 4.16 Jacquet–Rallis transfer at archimedean places
 
-In the setting of §4.13, let `F = ℝ` or `ℂ` and `E/F` quadratic étale. Prove that there are dense subspaces of the Schwartz space of `G′(F)` and of the finite direct sum over `h` of the Schwartz spaces of `U_h(F)`, each in its Fréchet topology, whose members have matching transfers in the other space, with the transfer factor and quotient measures of §4.13; that relative orbital integrals are continuous on these Schwartz spaces; and that a family in the dense unitary subspace supported on one form has a transfer whose other components are zero. Transfer for every archimedean Schwartz test is not asserted.
+In the setting of §4.13, let `F = ℝ` or `ℂ` and `E/F` quadratic étale. Prove that there are dense subspaces of the Schwartz space of `G′(F)` and of the finite direct sum over `h` of the Schwartz spaces of `U_h(F)`, each in its Fréchet topology, whose members have matching transfers in the other space, with the transfer factor and quotient measures of §4.13; that relative orbital integrals are continuous on these Schwartz spaces; and that every member of the dense subspace on one `U_h(F)`, extended by zero to the other forms, matches a test on `G′(F)`. Transfer for every archimedean Schwartz test is not asserted.
 
 *Hypotheses.* `F` archimedean; `E/F` quadratic étale; every `n ≥ 1`.
 
@@ -2122,7 +2122,7 @@ In the setting of §4.13, let `F = ℝ` or `ℂ` and `E/F` quadratic étale. Pro
 
 **Checks.**
 
-- For `F = ℂ` the algebra `E = ℂ × ℂ` is split and the statement is the archimedean case of the elementary convolution transfer of §4.13, with dense subspace the whole Schwartz space.
+- For `F = ℂ` the algebra `E = ℂ × ℂ` is split and, as in the split case of §4.13, transfer is integration of one factor against the other, defined on the whole Schwartz space.
 - A continuous identity of relative characters that holds on the dense subspaces extends to the whole Schwartz spaces; an identity that is not continuous would not, which is why continuity of the orbital integrals is part of the statement.
 
 *Needs:* §4.13; AutomorphicSpectralTheory §§2.26–2.27 for the archimedean Harish-Chandra Schwartz spaces.
@@ -4664,11 +4664,11 @@ Use KMSW §1.7.1 pp. 88–89 for the generic pure-inner multiplicity statement a
 
 ### 11.5 The enhanced tempered local correspondence for pure inner forms of unitary groups
 
-Let `F` be a local field of characteristic zero, `E/F` a quadratic field extension, `n ≥ 1`, and fix a Whittaker datum `𝔴` of the quasi-split unitary group of rank `n`. With the local classification of §11.0d and the packets of §11.2, prove that the irreducible tempered representations of the unitary groups `U(V)`, `V` running over the isometry classes of nondegenerate Hermitian spaces of rank `n`, correspond bijectively to the pairs `(φ, η)` in which `φ` is a bounded conjugate-self-dual representation `M_φ` of the Weil–Deligne group of `E` of dimension `n` and sign `(−1)^{n−1}`, up to isomorphism, and `η` is a character of the component group `S_φ = ⊕_i (ℤ/2)a_i`, the sum over the distinct irreducible summands `M_i` of `M_φ` of that sign; the space `V` is determined by `η(z_φ)`, where `z_φ = Σ_i (dim M_i)a_i`, through the discriminant of `V`. Prove the following properties: (a) `η = 1` exactly for the `𝔴`-generic member on the quasi-split form; (b) central characters, contragredients and determinant twists `π ⊗ (χ ∘ det)` correspond to the operations on `M_φ` (restriction to the centre, `M_φ^∨` with the same `η`, and `M_φ ⊗ χ_E` for the base change `χ_E` of a character `χ` of `E¹`); (c) tempered parabolic induction corresponds to direct sums of parameters, with `S_φ` of the inducing data mapping to `S_φ`; (d) replacing `𝔴` by its conjugate under `a ∈ F^×` multiplies `η` by `a_i ↦ ω_{E/F}(a)^{dim M_i}`; (e) the ordinary and twisted endoscopic character identities hold with the Whittaker-normalized transfer factors of §4.12; (f) at `F = ℝ` the labels `(φ, η)` agree with the enhancement labels of the real tempered representations of `U(p, q)` fixed by a complementary reference form. For `E = F × F` the group is `GL_n(F)` and the correspondence is the singleton correspondence of §10.
+Let `F` be a local field of characteristic zero, `E/F` a quadratic field extension, `n ≥ 1`, and fix a Whittaker datum `𝔴` of the quasi-split unitary group of rank `n`. With the local classification of §11.0d and the packets of §11.2, prove that the irreducible tempered representations of the unitary groups `U(V)`, `V` running over the isometry classes of nondegenerate Hermitian spaces of rank `n`, correspond bijectively to the pairs `(φ, η)` in which `φ` is a bounded conjugate-self-dual representation `M_φ` of the Weil–Deligne group of `E` of dimension `n` and sign `(−1)^{n−1}`, up to isomorphism, and `η` is a character of the component group `S_φ = ⊕_i (ℤ/2)a_i`, the sum over the distinct irreducible summands `M_i` of `M_φ` of that sign; `η(z_φ)`, where `z_φ = Σ_i (dim M_i)a_i`, determines the discriminant of `V`, hence `V` itself when `F` is nonarchimedean. Prove the following properties: (a) `η = 1` exactly for the `𝔴`-generic member on the quasi-split form; (b) central characters, contragredients and determinant twists `π ⊗ (χ ∘ det)` correspond to the operations on `M_φ` (restriction to the centre; `M_φ^∨`, with `η` multiplied, for even `n`, by the character of (d) for `a = −1`, since the contragredient of a `𝔴`-generic representation is generic for the conjugate of `𝔴` by `−1`; and `M_φ ⊗ χ_E` for the base change `χ_E` of a character `χ` of `E¹`); (c) tempered parabolic induction corresponds to direct sums of parameters, with `S_φ` of the inducing data mapping to `S_φ`; (d) for even `n`, replacing `𝔴` by its conjugate under `a ∈ F^×` multiplies `η` by `a_i ↦ ω_{E/F}(a)^{dim M_i}`, while for odd `n` there is one Whittaker datum up to conjugacy; (e) the ordinary and twisted endoscopic character identities hold with the Whittaker-normalized transfer factors of §4.12; (f) at `F = ℝ` the labels `(φ, η)` agree with the enhancement labels of the real tempered representations of `U(p, q)` fixed by a complementary reference form. For `E = F × F` the group is `GL_n(F)` and the correspondence is the singleton correspondence of §10.
 
 *Hypotheses.* `F` of characteristic zero, archimedean or not, `p = 2` included; every rank and every pure inner form.
 
-([T. Kaletha, A. Mínguez, S. W. Shin and P.-J. White — Endoscopic classification of representations: inner forms of unitary groups](https://arxiv.org/abs/1409.3731v1), Sections 0.4.4 and 1.2.4; [R. Beuzart-Plessis — Endoscopie et conjecture locale raffinée de Gan-Gross-Prasad pour les groupes unitaires](https://arxiv.org/abs/1212.0951v2), Section 7.2; [W. T. Gan, B. H. Gross and D. Prasad — Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups](https://arxiv.org/abs/0909.2999v1), §12, p. 44; [H. Xue — Bessel models for real unitary groups: the tempered case](https://par.nsf.gov/servlets/purl/10476094), Sections 2.1–2.3.)
+([T. Kaletha, A. Mínguez, S. W. Shin and P.-J. White — Endoscopic classification of representations: inner forms of unitary groups](https://arxiv.org/abs/1409.3731v1), Sections 0.4.4 and 1.2.4; [R. Beuzart-Plessis — Endoscopie et conjecture locale raffinée de Gan-Gross-Prasad pour les groupes unitaires](https://arxiv.org/abs/1212.0951v2), Section 7.2.)
 
 **Checks.**
 
@@ -4702,7 +4702,7 @@ In the setting of §4.13, let `F` be any local field of characteristic zero. For
 
 **Checks.**
 
-- Scaling the measure on `H_h` by `2` doubles `J_σ` and leaves `I_Π` unchanged, so `κ_{h,ψ}` halves: the constant is attached to the measures, not to `σ` alone.
+- Doubling the measure on `H_h` multiplies the orbital integrals on `U_h`, taken over `H_h × H_h`, by `4`, so the family matching a fixed `f′` is divided by `4`, while `J_σ`, one integral over `H_h`, doubles: `J_σ(f_h)` halves, `I_Π(f′)` is unchanged and `κ_{h,ψ}` doubles. The constant is attached to the measures, not to `σ` alone.
 - For a non-distinguished `σ`, `J_σ = 0`; the identity is asserted only for distinguished `σ`, and `κ_{h,ψ} ≠ 0` is part of the statement.
 
 *Needs:* §§4.13, 4.15 and 4.16; §11.5 for the tempered packets and local base change; AutomorphicSpectralTheory §2.27 for the Plancherel formula; AutomorphicLFunctionsAndLocalFactors AL.3 for Whittaker models and Rankin–Selberg periods.
@@ -5737,7 +5737,7 @@ Rational Igusa clients consume the geometry of Layer 7, the signed stable formul
 
 CountingBundlesAndHallAlgebrasOfCurves consumes the canonical Higgs sheaf stack and its locally free open of §3.20. ExcursionOperatorsAndSpectralActionPartII consumes the orbital and character statements of §§2.18–2.22. IgusaVarietiesAndTorsionConcentrationPartII consumes the minimally ramified CM characters of §6.30. ScholzeFunctorAndModpCohomologyOfTheLubinTateTower consumes the descended Lubin–Tate quotients of §12.23.
 
-GanGrossPrasadUnitaryGroups consumes §4.12 in its §3.6, §§4.13, 4.15 and 4.16 and the local comparison of §11.15 in its §§6.3a–6.5, the geometric comparison of §6.31 in its §6.4, the enhanced local correspondence of §11.5 in its Layers 3–5, and the generic global classification of §11.6 in its Layers 4–7.
+GanGrossPrasadUnitaryGroups consumes §4.12 in its §3.6, §§4.13, 4.15 and 4.16 and the local comparison of §11.15 in its §§6.3a–6.5, the geometric comparison of §6.31 in its §6.4, the enhanced local correspondence of §11.5 in its Layers 3–4, and the generic global classification of §11.6 in its Layers 4–7.
 
 ## Scope and ownership
 
@@ -5987,9 +5987,7 @@ All packet, pairing and multiplicity assertions in §§11.2–11.4 and their con
 - H. Jacquet and J. Shalika, *Exterior square L-functions*, in *Automorphic forms, Shimura varieties, and L-functions II* (Perspectives in Math. 11, 1990), 143–226; §8, Theorem 1, as recorded in Kim's Proposition 3.9; cited by locator.
 - K. Hiraga and H. Saito, *On L-packets for inner forms of SL_n*, Mem. Amer. Math. Soc. 215 (2012), no. 1013; Theorem 4.14, as recorded in Gee–Taïbi's Theorem 5.1.2; cited by locator.
 - [David Hansen — Excursion operators and the stable Bernstein center](https://doi.org/10.1017/fmp.2026.10028). Forum of Mathematics, Pi 14 (2026), e10, pp. 1–14.
-- [W. T. Gan, B. H. Gross and D. Prasad — Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups](https://arxiv.org/abs/0909.2999v1). arXiv:0909.2999v1 (2009); §12, p. 44.
 - [R. Beuzart-Plessis — Endoscopie et conjecture locale raffinée de Gan-Gross-Prasad pour les groupes unitaires](https://arxiv.org/abs/1212.0951v2). arXiv:1212.0951v2 (2012); Sections 7.2, 7.7 and 8.3.
 - [R. Beuzart-Plessis — A new proof of Jacquet-Rallis's fundamental lemma](https://arxiv.org/abs/1901.02653v3). arXiv:1901.02653v3; Theorem 1 and the group comparison, p. 3.
 - [R. Beuzart-Plessis — Plancherel formula for GL_n(F)\GL_n(E) and applications to the Ichino–Ikeda and formal degree conjectures for unitary groups](https://arxiv.org/abs/1812.00047v2). arXiv:1812.00047v2; §§5.1–5.6, pp. 84–92.
 - [R. Beuzart-Plessis, P.-H. Chaudouard and M. Zydor — The global Gan-Gross-Prasad conjecture for unitary groups: the endoscopic case](https://arxiv.org/abs/2007.05601v1). arXiv:2007.05601v1 (2020); §§2.3.2–2.3.3 and §§10.1.6–10.3.5, pp. 88–92.
-- [H. Xue — Bessel models for real unitary groups: the tempered case](https://par.nsf.gov/servlets/purl/10476094). 2023; Sections 2.1–2.3.

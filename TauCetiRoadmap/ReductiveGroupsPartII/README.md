@@ -1132,7 +1132,6 @@ and `M = (X ⊕ X') ⊕ (X ⊕ X')^⊥`; (3) Witt's theorem: an isometry between
 isometries of `M` are the pairs `(g, (g⁻¹)^∨)` with `g ∈ GL(M₀)`; in this case (1)–(3) are
 statements of linear algebra over `k` about `M₀` and its dual ([GGP] §2, pp. 5–7).
 *Needs:* Mathlib `LinearMap.Nondegenerate`; ReductiveGroups layer 0.
-*Lean:* none (README-only).
 
 **The unitary group scheme of a Hermitian module.** (*unitary-group-scheme*) In the setting of
 *etale-hermitian-modules*, let `U(h)` be the functor on commutative `k`-algebras `R` whose
@@ -1150,7 +1149,6 @@ each rank ([GGP] §2, pp. 5–7).
 *Needs:* *etale-hermitian-modules*; *weil-restriction-group-scheme*;
 *weil-restriction-descent-of-properties*; *weil-restriction-separable-splitting*; ReductiveGroups
 layers 0, 3 and 7; Mathlib `Matrix.unitaryGroup`.
-*Lean:* none (README-only).
 
 **Checks.**
 

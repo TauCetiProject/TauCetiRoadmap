@@ -1166,14 +1166,14 @@ Let `V` be a Hermitian and `V′` a skew-Hermitian space over `ℂ/ℝ`, of dime
 
 Real `V`, `V′` of any signatures; equal or adjacent ranks for the convergence statement.
 
-*Proof input.* The overlap estimate is the one-variable bound `∫|φ(x)||φ′(λx)|dx ≤ min(1, λ^{−1})‖φ‖_{L^∞(1+x²)}‖φ′‖_{L^1}` applied coordinatewise, with `p` a product of such norms; the matrix coefficients of the mixed model are such overlaps after the Iwasawa decomposition of the Siegel parabolic.
+*Proof input.* The overlap estimate is the one-variable bound `∫|φ(x)||φ′(λx)|dx ≤ min(‖φ‖_{L¹}‖φ′‖_{L^∞}, λ^{−1}‖φ‖_{L^∞}‖φ′‖_{L¹})` applied coordinatewise (the first form where `λ_j < 1`, the second where `λ_j ≥ 1`), with `p(Φ) = π^m sup_x |Φ(x)| ∏_j (1 + x_j²)`, `m` the number of coordinates, which bounds every mixed `L¹`–`L^∞` norm; the matrix coefficients of the mixed model are such overlaps after the Iwasawa decomposition of the Siegel parabolic.
 
 (Xue23, §3.1, Lemmas 3.1–3.4, pp. 1003–1009.) *Needs:* 0.18, 2.3, 3.3, 3.3b.
 
 **Checks.**
 
 - For `λ_j = 1` the bound is the Cauchy–Schwarz-type estimate `∫|Φ||Φ′| ≤ p(Φ)p(Φ′)`; for `λ_j → ∞` it decays like `λ_j^{−1}`, the Jacobian of the dilation, and no faster bound holds for `Φ = Φ′` a Gaussian.
-- For `n′ = 0` the oscillator is the trivial representation of `U(V)` on `ℂ` and the estimate holds with the empty product.
+- For `n′ = 0` the oscillator is one-dimensional and the estimate holds with the empty product.
 
 ### 3.47 Real tempered theta lifts and the signature of the target
 

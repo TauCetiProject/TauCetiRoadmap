@@ -318,7 +318,7 @@ A proof route is as follows. A linear map changes the strip seminorms of §§0.5
 **Checks.**
 
 - For the diagonal embedding `h* → h* × h*`, `λ ↦ (λ, λ)`, with `W₂ = W × W`, the pullback of `μ₁ ⊗ μ₂` is `μ₁μ₂`, a product of sharp symbols, hence sharp.
-- Injectivity is needed: the zero map pulls every symbol back to a constant, but the lower bound `‖ι(α)‖ ≥ c‖α‖` of the route fails and composition with a section is not defined.
+- Injectivity is needed: the zero map pulls a sharp seed `μ` with `μ(0) ≠ 0` back to the constant `μ(0)`, which is not sharp when some `Y_ϑ` is infinite (§0.7).
 
 *Needs:* §§0.4, 0.5 and 0.7.
 
@@ -1570,7 +1570,7 @@ Layer 4 and the earlier symbol and Schwartz-action layers; AutomorphicSpectralTh
 
 ## Downstream consumers
 
-Relative period comparisons, such as GanGrossPrasadUnitaryGroups §§6.2a–6.4, use the T-multipliers of §4.3, the isolation theorems of §§5.3 and 5.6, relative-character convergence (§3.1), cuspidal-support projections (§§3.3–3.4) and the Schwartz kernels with their spectral expansion (§§3.8–3.10). The theorem that base-change-compatible multipliers preserve matching and smooth transfer (BPLZZ §4.2, Proposition 4.8) is GanGrossPrasadUnitaryGroups §6.3a, which uses the scalar multiplier action of §4.3 and the symbol pullback of §0.5. Automorphic applications can use the non-CAP endpoint without an auxiliary supercuspidal local factor; a prescribed representation need not already occur in the automorphic spectrum. GanGrossPrasadUnitaryGroups §6.3a also uses the sharp-symbol pullback of §0.11, and its §6.4 the isolation of one cuspidal-support component of a product of general linear groups of §5.8.
+Relative period comparisons, such as GanGrossPrasadUnitaryGroups §§6.2a–6.4, use the T-multipliers of §4.3, the isolation theorems of §§5.3 and 5.6, relative-character convergence (§3.1), cuspidal-support projections (§§3.3–3.4) and the Schwartz kernels with their spectral expansion (§§3.8–3.10). The theorem that base-change-compatible multipliers preserve matching and smooth transfer (BPLZZ §4.2, Proposition 4.8) is GanGrossPrasadUnitaryGroups §6.3a, which uses the scalar multiplier action of §4.3 and the symbol pullback of §0.5. Automorphic applications can use the non-CAP endpoint without an auxiliary supercuspidal local factor; a prescribed representation need not already occur in the automorphic spectrum. GanGrossPrasadUnitaryGroups §§6.3a and 6.4 also use the sharp-symbol pullback of §0.11 and the isolation of one cuspidal-support component of a product of general linear groups of §5.8.
 
 ## Worked examples
 
