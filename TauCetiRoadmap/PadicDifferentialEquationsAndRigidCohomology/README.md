@@ -14108,7 +14108,7 @@ MotivesAndAlgebraicCycles §§6.1–6.3. Its application adapter here identifies
 category with Tau Ceti's finite comodules and preserves the specified fibre functor (§RD.2.52).
 
 **What it takes from TauCetiRoadmap.** AdicSpaces for the analytic vocabulary; AlgebraicCurves
-Layer 9 for the comparison of Kähler and Weil differentials with residues; EllipticCurves Layer 3
+Layer 9 for the comparison of Kähler and Weil differentials with residues; EllipticCurves §3.3
 for the criterion "supersingular if and only if `p` divides the trace"; JacobianChallenge Layer F
 for Jacobians and the Abel–Jacobi map; NewtonPolygons §§2.1, 3.2–3.3 for coefficient polygons,
 polynomial products and root multisets; ReductiveGroups Layers 1–3 for Lie algebras of algebraic
