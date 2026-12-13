@@ -195,7 +195,7 @@ The nonlinear change v=u², the compact-order example and the formal nilpotent e
 
 ### Dependencies
 
-§§1.1–1.4; DifferentialGeometry Layers 0–2; SmoothBundlesConnections B2; PseudodifferentialOperators P1.0; native real descent and polynomial algebra.
+§§1.1–1.4; DifferentialGeometry Layers 0–2; SmoothBundlesConnections Layer 2; PseudodifferentialOperators P1.0; native real descent and polynomial algebra.
 
 ## Layer 2: first variation and Euler operator
 
@@ -387,7 +387,7 @@ For compact Σ with smooth boundary construct a full explicit boundary branch on
 
 The phase construction is the vertical cotangent-density construction; the domain extensions are proved here from Layer 2 and Stokes, not inferred from a global divergence quotient. The local bracket comparison is Barnich–Fulp–Lada–Stasheff, §3.2, equation (27), p.17.
 
-*Needs:* Layers 1–2; SmoothBundlesConnections B2–B4; DifferentialGeometry §5.5 density integration.
+*Needs:* Layers 1–2; SmoothBundlesConnections Layers 2–4; DifferentialGeometry §5.5a density integration.
 
 The construction has the following API.
 
@@ -712,7 +712,7 @@ Define a finite-order evolutionary characteristic and its prolongation, and prov
 
 Use Anderson, §5A, Corollary 5.3, pp.197–198, and Barnich–Brandt–Henneaux, §6.6 for the current identity; Stokes retains the stated flux hypotheses.
 
-*Needs:* Layers 1–2; §3.1; SmoothBundlesConnections B3–B4; DifferentialGeometry Stokes.
+*Needs:* Layers 1–2; §3.1; SmoothBundlesConnections Layers 3–4; DifferentialGeometry Stokes.
 
 The construction has the following API.
 
@@ -945,7 +945,7 @@ The mixed-metric block, stationary annihilator and n=0,1 complexes distinguish t
 
 ### Dependencies
 
-Layers 1–2, §3.1, Layer 4 and the fixed model actions; SmoothBundlesConnections B3–B4; native exterior/symmetric algebras. Regular coordinates precede identity normal form and the KT contraction.
+Layers 1–2, §3.1, Layer 4 and the fixed model actions; SmoothBundlesConnections Layers 3–4; native exterior/symmetric algebras. Regular coordinates precede identity normal form and the KT contraction.
 
 ## Layer 6: background geometry and stress-energy
 
@@ -955,7 +955,7 @@ For a base vector field with a specified field-bundle lift derive the density Li
 
 Use Bär–Gauduchon–Moroianu, §6, pp.16–17, for spinor stress and §5 for the connection comparison; the scalar/Maxwell tensors follow from the specified actions.
 
-*Needs:* Layers 1–4; §3.10; SmoothBundlesConnections B2–B4; SpinRepresentations Layer 7.
+*Needs:* Layers 1–4; §3.10; SmoothBundlesConnections Layers 2–4; SpinRepresentations Layer 7.
 
 The construction has the following API.
 
@@ -1042,7 +1042,7 @@ Scalar and Maxwell energies, torsion trace and the conformal metric path fix the
 
 ### Dependencies
 
-Layers 1–5; §3.10 finite Dirac algebra; HopfRinow Layer 1; SmoothBundlesConnections B2–B4; SpinRepresentations Layer 7; DifferentialGeometry Stokes/density comparison. Construct the metric/density adapter in §6.3 before using it in §6.2; it uses no Dirac variation conclusion.
+Layers 1–5; §3.10 finite Dirac algebra; HopfRinow Layer 1; SmoothBundlesConnections Layers 2–4; SpinRepresentations Layer 7; DifferentialGeometry Stokes/density comparison. Construct the metric/density adapter in §6.3 before using it in §6.2; it uses no Dirac variation conclusion.
 
 ## Worked examples
 
