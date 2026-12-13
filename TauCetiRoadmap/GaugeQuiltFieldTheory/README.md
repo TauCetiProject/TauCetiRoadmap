@@ -29,7 +29,7 @@ Define the decorated connected bordism category for the fixed `(r,d)`. An object
 - A determinant-preserving diffeomorphism of decorated surfaces, that is, an orientation-preserving diffeomorphism covered by a bundle isomorphism compatible with `Λ`, `δ` and `θ`, has a mapping cylinder, which is an invertible morphism; the mapping cylinder of the identity is the identity, and mapping cylinders compose as the diffeomorphisms do.
 - Reversing the orientation of a decorated bordism and exchanging its ends gives a decorated bordism in the opposite direction; reversing twice gives back the original class.
 
-*Needs:* GeometricTopology §1.1 (smooth collars) and §1.3 (gluing along the boundary); SmoothBundlesConnections B1–B3 (bundles, the determinant line, connections); Wehrheim–Woodward Definitions 2.2.1 and 2.2.6.
+*Needs:* GeometricTopology §1.1 (smooth collars) and §1.3 (gluing along the boundary); SmoothBundlesConnections Layers 1–3 (bundles, the determinant line, connections); Wehrheim–Woodward Definitions 2.2.1 and 2.2.6.
 
 ### Examples
 
@@ -52,7 +52,7 @@ Define `M(P,δ)` as the space of central-curvature unitary connections on `P` wh
 - The constant central gauge transformations `μ_r·I_r` act trivially on the fixed-determinant central-curvature connections; for `g ≥ 1`, where these connections exist and have central stabilizers, they form the global ineffective kernel of the determinant-one gauge group.
 - At a connection whose trace-free stabilizer Lie algebra vanishes, the tangent space of `M(P,δ)` is the first cohomology `H¹_A` of the trace-free deformation complex `Ω⁰(su(P)) → Ω¹(su(P)) → Ω²(su(P))` with both maps `d_A`, and `Ω` is nondegenerate on it.
 
-*Needs:* HamiltonianReduction R5 (the surface quotient, moment map, central-curvature level and stabilizers); SmoothBundlesConnections B3–B4 (connections, curvature, the gauge group).
+*Needs:* HamiltonianReduction R5 (the surface quotient, moment map, central-curvature level and stabilizers); SmoothBundlesConnections Layers 3–4 (connections, curvature, the gauge group).
 
 ### 1.2 The twisted relation model
 
@@ -84,7 +84,7 @@ For `r ≥ 1` and `IsPrimitiveRoot ζ r`, prove:
 - `r = 2`, `ζ = −1`, `g = 1`, the pair of the first Check: `BAB⁻¹ = −A` and `ABA⁻¹ = −B`, so every sign change `(A,B) ↦ (±A,±B)` stays in the conjugation orbit. The residual `H¹(X;ℤ/2)` action on the rank-two odd moduli of §1.6 is therefore not free.
 - Existence for every `r`: the clock matrix `diag(1, ζ, …, ζ^(r−1))` and the cyclic shift satisfy `CSC⁻¹S⁻¹ = ζ·1` (or `ζ⁻¹·1` with the other cyclic direction), and dividing each by an `r`-th root of its determinant puts them in `SU(r)` without changing the commutator; for `r = 2` this recovers the pair of the first Check up to conjugation. A version requiring `A` and `B` to be the unscaled clock and shift would fail for even `r`, where their determinants are `−1`.
 
-*Needs:* Mathlib `Matrix.specialUnitaryGroup`, `commutatorElement`, `ConjAct`, `MulAction.orbitRel`, `IsPrimitiveRoot`, `Subgroup.center`, `SimplyConnectedSpace` and the quotient topology; Tau Ceti `TauCeti.Matrix.isCompact_specialUnitaryGroup`; for the comparison and the simple connectivity, §1.1, HamiltonianReduction R5 (continuous holonomy) and SmoothBundlesConnections B5 (parallel transport and the flat-holonomy correspondence); Wehrheim–Woodward Theorem 3.3.3 and Remark 3.3.7.
+*Needs:* Mathlib `Matrix.specialUnitaryGroup`, `commutatorElement`, `ConjAct`, `MulAction.orbitRel`, `IsPrimitiveRoot`, `Subgroup.center`, `SimplyConnectedSpace` and the quotient topology; Tau Ceti `TauCeti.Matrix.isCompact_specialUnitaryGroup`; for the comparison and the simple connectivity, §1.1, HamiltonianReduction R5 (continuous holonomy) and SmoothBundlesConnections Layer 5 (parallel transport and the flat-holonomy correspondence); Wehrheim–Woodward Theorem 3.3.3 and Remark 3.3.7.
 
 ### 1.3 The smooth symplectic quotient in rank at least two
 
@@ -120,7 +120,7 @@ Construct naturality under determinant-preserving surface diffeomorphisms and bu
 
 - The twist `z_(r,d) = exp(2πi d/r)·I_r` depends only on `d mod r`, and tensoring with a line of degree `ℓ` shifts `d` by `rℓ`, so the relation model is unchanged: for `r = 3`, `d = 5`, `ℓ = −1` gives `d′ = 2` with the same `ζ = exp(4πi/3)`. A rule shifting the degree by `ℓ` instead would change `ζ` (`d = 4` gives `exp(2πi/3)`) and could leave the coprime range (`d = 3`).
 
-*Needs:* §§1.1–1.3; SmoothBundlesConnections B2–B3 (tensor products of bundles and of connections); Layer 0 (decorated bordisms, for the extensions over `Q`); Wehrheim–Woodward Lemma 3.3.6.
+*Needs:* §§1.1–1.3; SmoothBundlesConnections Layers 2–3 (tensor products of bundles and of connections); Layer 0 (decorated bordisms, for the extensions over `Q`); Wehrheim–Woodward Lemma 3.3.6.
 
 ### 1.6 Rank two, odd degree
 
@@ -128,7 +128,7 @@ For `r = 2` and odd `d`, `M(P,δ)` is the odd `SO(3)` surface moduli. Prove the 
 
 The two normalizations compare as follows. The pairing `−tr₂(ξη) = 4π²·B(ξ,η)`, with the same anti-Hermitian matrices, fundamental trace and left gauge action, is the one InstantonFloerTheory IF0 uses. Prove that the unnormalized pairing `−∫_X tr₂(a∧b)` equals `4π²·Ω(a,b)`, so for `r = 2` its class is `4π²τ_WW·c₁ = π²·c₁` (Daemi–Fukaya–Lipyanskiy eq. (2.5) has this shape, with their trace taken through the inner product of the `SO(3)` bundle `ad P`; positivity of their metric (2.4) makes that trace a positive multiple of `tr₂`, a constant their text does not fix). Rescaling by the positive constant `4π²` preserves Lagrangian submanifolds, compatible almost complex structures and monotonicity; the constant `τ` in `[ω] = τ·c₁` is multiplied by `4π²`. On `X`, the `L²` pairing `−(1/(4π²))∫_X tr₂(a∧*b)`, normalized as the pairing of IF0 on three-manifolds, equals `Ω(a,*b)`. With the representation model and the genus-one point above, this is the surface input that InstantonFloerTheory IF9 takes for its Atiyah–Floer comparison (Downstream consumers below).
 
-*Needs:* §§1.1–1.3 and §1.5; SmoothBundlesConnections B2 (the adjoint bundle) and B4 (the gauge group); CharacteristicClasses C3.2 (Stiefel–Whitney classes and the mod-two reduction of Chern classes); AlgebraicTopology §6.1 (cohomology with `ℤ/2` coefficients); Daemi–Fukaya–Lipyanskiy Remark 2.2, eq. (2.5) and Lemma 2.43.
+*Needs:* §§1.1–1.3 and §1.5; SmoothBundlesConnections Layer 2 (the adjoint bundle) and Layer 4 (the gauge group); CharacteristicClasses C3.2 (Stiefel–Whitney classes and the mod-two reduction of Chern classes); AlgebraicTopology §6.1 (cohomology with `ℤ/2` coefficients); Daemi–Fukaya–Lipyanskiy Remark 2.2, eq. (2.5) and Lemma 2.43.
 
 ### Examples
 
@@ -157,7 +157,7 @@ For each elementary connected one- or two-handle bordism, and for cylinders, def
 - The one-handle `r = 2`, `g = 1 → 2`: `π₁(Y) = π₁(T²) * ℤ`, the new holonomy `C` ranges over `SU(2)` and the relation `[A,B] = −1` is unchanged, so `M(Q) = L_1 ≅ S³` of the first Check of §2.3, of dimension `3 = (2g−1)(r²−1)`; Lemma 3.4.4(b2) embeds `H¹(Y;ad)` into `H¹(X_+;ad)`, of dimension `6`, and the restriction to the genus-one end is the constant map to the point `M(P_-)`.
 - The one-handle from the sphere, `r ≥ 2`, `g = 0 → 1`: the central relation on the torus end reads `[C,1] = 1 = z_(r,d)`, which fails for `r ≥ 2`, so `M(Q)` is empty, as is its target `M(P_-)⁻ × M(P_+) = ∅ × M(P_+)`; a definition of `M(Q)` by representations of `π₁(Y) = ℤ` without the central relation would give the nonempty `SU(r)/conj`. Lemma 3.4.4 does not apply here (both ends must have positive genus); this is the empty correspondence of the sphere branch of §2.6.
 
-*Needs:* §0.1 (decorated bordisms); Layer 1 (the surface values and their representation model, §§1.1–1.3); SmoothBundlesConnections B2–B5; DifferentialGeometry Layers 5, 6 and 8; AlgebraicTopology §2.6, Layer 4 and Layer 6; HamiltonianReduction R5 (the surface ends); Tau Ceti `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap`; Wehrheim–Woodward Definitions 2.2.1 and 2.2.6, Lemma 3.4.4 and Theorem 3.4.3.
+*Needs:* §0.1 (decorated bordisms); Layer 1 (the surface values and their representation model, §§1.1–1.3); SmoothBundlesConnections Layers 2–5; DifferentialGeometry Layers 5, 6 and 8; AlgebraicTopology §2.6, Layer 4 and Layer 6; HamiltonianReduction R5 (the surface ends); Tau Ceti `TauCeti.SmoothTwoForm.IsNondegenerate.IsLagrangianMap`; Wehrheim–Woodward Definitions 2.2.1 and 2.2.6, Lemma 3.4.4 and Theorem 3.4.3.
 
 ### 2.2 Evaluation bundles and surface spin data
 
@@ -181,7 +181,7 @@ For every oriented bundle `E`, construct the distinguished stable spin lift `δ(
 - The full-turn count: the rotation by `θ` in the plane `(e₁,e₂)` lifts to `cos(θ/2) + sin(θ/2)e₁e₂` in `Spin(k)`, and `diag(R_θ,R_θ)` lifts to the product `(cos(θ/2) + sin(θ/2)e₁e₂)(cos(θ/2) + sin(θ/2)e_(k+1)e_(k+2))` in `Spin(2k)`, the two factors commuting; at `θ = 2π` each factor is `−1` and the product is `+1`, so the lift of the generating loop of `π₁(SO(k))` closes and `A ↦ diag(A,A)` lifts to `Spin(2k)` for `k ≥ 2`. The one-block map `A ↦ diag(A,1)` has no lift: the same loop lifts to a path ending at `−1`.
 - Whitney: for oriented `E`, `w₂(E⊕E) = 2w₂(E) + w₁(E)² = 0`, consistent with the existence of `δ(E)`; `E_2 ⊕ ℝ³` with `η_2 ≠ 0` has `w₂ ≠ 0`, so no lift exists for the pairing of `E_2` with a trivial bundle of the same rank, and the doubling is essential.
 
-*Needs:* §1.2 (`relationSet_stabilizer_central`), §1.3 (simple connectivity, even Chern evaluations); SpinGeometry G4 (spin lifts, `w₂`, stabilization, direct sum, the `H¹(−;ℤ/2)` torsor); CharacteristicClasses C3.2 (Whitney sum formula, `w₂` as the mod-two reduction of `c₁` for complex bundles); SmoothBundlesConnections B1–B2 and B5; AlgebraicTopology §6.1 (universal coefficients and the coefficient sequence of `0 → ℤ → ℤ → ℤ/2 → 0`); Scaduto–Stoffregen, *On Newstead's Mayer–Vietoris argument*, introduction, and *The cohomology of rank two stable bundle moduli*, introduction.
+*Needs:* §1.2 (`relationSet_stabilizer_central`), §1.3 (simple connectivity, even Chern evaluations); SpinGeometry Layer 4 (spin lifts, `w₂`, stabilization, direct sum, the `H¹(−;ℤ/2)` torsor); CharacteristicClasses C3.2 (Whitney sum formula, `w₂` as the mod-two reduction of `c₁` for complex bundles); SmoothBundlesConnections Layers 1–2 and 5; AlgebraicTopology §6.1 (universal coefficients and the coefficient sequence of `0 → ℤ → ℤ → ℤ/2 → 0`); Scaduto–Stoffregen, *On Newstead's Mayer–Vietoris argument*, introduction, and *The cohomology of rank two stable bundle moduli*, introduction.
 
 ### 2.3 Handle relative-spin lifts and the rank-two nonspin example
 
@@ -207,7 +207,7 @@ The rank-two example `r = 2`, `d = 1`, `g = 2 → 3` is not spin. Here `E_g` is 
 - Dimension count: `dim L_g = (2g−2)(r²−1) + (r²−1) = (2g−1)(r²−1)`, half of `dim(N_g × N_(g+1)) = (4g−2)(r²−1)`; a model that let the new holonomy `C` range over `U(r)` would have dimension `(2g−2)(r²−1) + r²` and could not be Lagrangian.
 - `r = 2`, `g = 2 → 3`: `w₂(TL_2) = p*η_2 ≠ 0` while `w₂(TN_2) = 0`, so `L_2` is not spin; the relative-spin lift exists for the background `(0, E_3)`, and `p*b_2 + q*b_3 = q*η_3 = p*η_2` is `w₂(TL_2)`, as the identity requires.
 
-*Needs:* §2.2 (`E_g`, `B_g`, `σ_g`, `δ`); §1.2 (`relationSet_stabilizer_central`, the genus-one point); §1.5 (the symplectomorphism of a determinant-preserving diffeomorphism); SpinGeometry G4; CharacteristicClasses C3.2 (Whitney sum formula); Wehrheim–Woodward Lemma 3.4.5; Scaduto–Stoffregen, both references, as located above.
+*Needs:* §2.2 (`E_g`, `B_g`, `σ_g`, `δ`); §1.2 (`relationSet_stabilizer_central`, the genus-one point); §1.5 (the symplectomorphism of a determinant-preserving diffeomorphism); SpinGeometry Layer 4; CharacteristicClasses C3.2 (Whitney sum formula); Wehrheim–Woodward Lemma 3.4.5; Scaduto–Stoffregen, both references, as located above.
 
 ### 2.4 Stabilization, composition and choice transport
 
@@ -221,7 +221,7 @@ on `F`, with every bundle pulled back along its projection. Define the composed 
 
 Construct the evaluation-bundle isomorphisms under base-point/holonomy-presentation changes, determinant-preserving surface and bordism diffeomorphisms, and the line-tensoring maps of §1.5. The trace-free adjoint bundle is unchanged by a central line tensor, so these comparisons carry `η_g`, `B_g`, the tangent stabilization and the doubled spin lift. Paths used to move an evaluation point and all relative determinant identifications remain comparison data. On the simply connected surface values and elementary supports, prove the vanishing of the relevant `H¹` lift torsors and identify the resulting spin-structure classes. Construct orientation-line comparisons on the full change groupoid, prove that the residual constant spin-deck automorphism does not change a determinant orientation, and prove identity/composition and isotopy laws there. This is descent of the orientation construction, not a strict mapping-class-group action on one chosen principal spin bundle. For other admissible branes retain FukayaTheory's `H¹`/relative-background twist and sign; their different decorations are not identified.
 
-*Needs:* §§2.2–2.3; SpinGeometry G4; SmoothBundlesConnections B1–B2; FukayaTheory FK1.1 (relative-spin skeletal presentations, orientation-line change laws); AlgebraicTopology Layer 4 (cellular approximation); HeegaardFloer F1.4 (determinant lines).
+*Needs:* §§2.2–2.3; SpinGeometry Layer 4; SmoothBundlesConnections Layers 1–2; FukayaTheory FK1.1 (relative-spin skeletal presentations, orientation-line change laws); AlgebraicTopology Layer 4 (cellular approximation); HeegaardFloer F1.4 (determinant lines).
 
 ### 2.5 Orientation lines of quilted operators
 
@@ -286,7 +286,7 @@ For each connected Cerf replacement, pull the frame and evaluation bundles of §
 
 Transport the fourfold Maslov cover and phase lifts separately. Establish the signed determinant/orientation-line relations, compatibility with concatenation and coherence between successive moves on the connected Cerf change groupoid; uniqueness of a spin class is not substituted for those diagrams. The result is a decomposition-independent connected bordism assignment (Wehrheim–Woodward Theorem 2.2.13, applied as in the proof of Theorem 3.5.1). It does not introduce disconnected intermediate levels or zero-/three-handle pieces through an unstated extension of the source category.
 
-*Needs:* §3.1; Layer 2 (§§2.1–2.6); SmoothBundlesConnections B5; AlgebraicTopology Layer 4 and Layer 6; Wehrheim–Woodward Lemma 3.4.4 and the proof of Theorem 3.5.1.
+*Needs:* §3.1; Layer 2 (§§2.1–2.6); SmoothBundlesConnections Layer 5; AlgebraicTopology Layer 4 and Layer 6; Wehrheim–Woodward Lemma 3.4.4 and the proof of Theorem 3.5.1.
 
 ### Examples
 

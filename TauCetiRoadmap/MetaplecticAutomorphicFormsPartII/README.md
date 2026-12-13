@@ -20,7 +20,7 @@ Layer 0 adapts coordinates to an isotropic subspace I, exhibiting I^⊥/I as a s
 
 - From Layer 1 on, `k` is a finite field of odd characteristic `p` with `q` elements. Layer 0 is linear algebra over an arbitrary field `k`, of any characteristic; the odd-characteristic hypothesis enters with the half-form Heisenberg group of §1.1. All representations are finite-dimensional over `ℂ`. Every sum is finite.
 - `ψ : k → ℂˣ` is a nontrivial additive character (`AddChar k ℂ` with `ψ ≠ 1`). It need not be injective when `k` is not a prime field; every nonzero linear functional `λ` on a `k`-space is still detected, because `z ↦ ψ(cλ(z))` is nontrivial for a suitable `c ∈ k` (Mathlib `AddChar.IsPrimitive.of_ne_one`).
-- `V` is a finite-dimensional `k`-space with an alternating nondegenerate form `ω`; `dim V = 2n`. `Sp(V)` is Tau Ceti's `TauCeti.BilinForm.isometryGroup ω`, a subgroup of `V ≃ₗ[k] V` whose multiplication is composition, `(gh)v = g(hv)`.
+- `V` is a finite-dimensional `k`-space with an alternating nondegenerate form `ω`; `dim V = 2n`. `Sp(V)` is Tau Ceti's `LinearMap.isometryGroup ω`, a subgroup of `V ≃ₗ[k] V` whose multiplication is composition, `(gh)v = g(hv)`.
 - The Heisenberg group `H(V)` has coefficient-first coordinates `(t, v)` and law `(t, v)(s, w) = (t + s + ω(v, w)/2, v + w)`; its commutator `ghg⁻¹h⁻¹` is `(ω(v, w), 0)`. This is MetaplecticAutomorphicForms §0.1 for the form `ω/2`, and the convention of F21, proof of Lemma 7.10, p. 33, and of FS25, Example 3.1.6, p. 11. `Sp(V)` acts by `g·(t, v) = (t, gv)` (`heisenbergAction`, §1.1).
 - A full polarization is `V = X × X*` with `X* = Module.Dual k X` and the form `((x, y), (x′, y′)) ↦ y′(x) − y(x′)`, written `polarizationForm k X`. In coordinates `X = kⁿ`, `y(z)` is the dot product. In block form `J = (0, I; −I, 0)` sends `(x, y)` to `(y, −x)`; it is the negative of Mathlib's `Matrix.J`, so the two are never identified by name.
 - The Schrödinger operator is `(π(t, x, y) f)(z) = ψ(t + y(z) + y(x)/2) f(z + x)` on `X → ℂ`. Translation by `x` is `π(0, x, 0)`, modulation by `y` is `π(0, 0, y)`.
@@ -72,7 +72,7 @@ Its API:
 - `J(1, 0) = (0, −1)`, and `polarizationForm` takes the value `1` on `((1, 0), (0, 1))` and on their images `((0, −1), (1, 0))`, so `J` is an isometry; Mathlib's `Matrix.J` acts by the negative and is a different element.
 - On `X = 0` the form is the zero form on the zero space, which is nondegenerate; `Sp` is trivial.
 
-*Needs:* Mathlib `LinearMap.mk₂`, `Module.Dual`; Tau Ceti `TauCeti.BilinForm.isometryGroup`, `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`.
+*Needs:* Mathlib `LinearMap.mk₂`, `Module.Dual`; Tau Ceti `LinearMap.isometryGroup`, `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J`.
 
 ### Examples
 
@@ -86,7 +86,7 @@ Within this roadmap: none. From other roadmaps: MordellLawrenceVenkatesh §3.1. 
 
 ### 1.1 The Heisenberg group of a finite symplectic space
 
-Define `heisenbergFactorSet ω` as the factor set `(v, w) ↦ ω(v, w)/2` of `Multiplicative V` with values in `Multiplicative k` for the trivial action, for every bilinear form `ω` over a field `k`: it is Tau Ceti's `TauCeti.FactorSet.ofBimultiplicative` of the map `(v, w) ↦ ω(v, w)/2`, which is additive in each variable, so no cocycle identity is proved here. Define `Heisenberg ω` as its Tau Ceti extension; for alternating `ω` and `ringChar k ≠ 2` this is the Heisenberg group `H(V)`. This is MetaplecticAutomorphicForms §0.1 for the bilinear form `ω/2`; the theorems of §§0.2–0.8 there are used for it without change, the isometry group of `ω/2` being that of `ω`. Define `heisenbergAction ω`, a homomorphism from `Sp(V) = TauCeti.BilinForm.isometryGroup ω` to `MulAut (Heisenberg ω)`, by `g · (t, v) = (t, g v)`; each `g` acts by a group automorphism because it preserves `ω`. It is the action `extensionIsometryAction` of MetaplecticAutomorphicForms §0.8 for `ω/2`, read on `Sp(V)`.
+Define `heisenbergFactorSet ω` as the factor set `(v, w) ↦ ω(v, w)/2` of `Multiplicative V` with values in `Multiplicative k` for the trivial action, for every bilinear form `ω` over a field `k`: it is Tau Ceti's `TauCeti.FactorSet.ofBimultiplicative` of the map `(v, w) ↦ ω(v, w)/2`, which is additive in each variable, so no cocycle identity is proved here. Define `Heisenberg ω` as its Tau Ceti extension; for alternating `ω` and `ringChar k ≠ 2` this is the Heisenberg group `H(V)`. This is MetaplecticAutomorphicForms §0.1 for the bilinear form `ω/2`; the theorems of §§0.2–0.8 there are used for it without change, the isometry group of `ω/2` being that of `ω`. Define `heisenbergAction ω`, a homomorphism from `Sp(V) = LinearMap.isometryGroup ω` to `MulAut (Heisenberg ω)`, by `g · (t, v) = (t, g v)`; each `g` acts by a group automorphism because it preserves `ω`. It is the action `extensionIsometryAction` of MetaplecticAutomorphicForms §0.8 for `ω/2`, read on `Sp(V)`.
 
 Its API (from MetaplecticAutomorphicForms §§0.3–0.8 when 2 is invertible):
 
@@ -94,7 +94,7 @@ Its API (from MetaplecticAutomorphicForms §§0.3–0.8 when 2 is invertible):
 - For alternating `ω` the commutator of `(t, v)` and `(s, w)` is `(ω(v, w), 0)`.
 - For nondegenerate alternating `ω` the centre is `{(t, 0)}`, isomorphic to `k`; `H(V)` has order `q^{2n+1}`.
 - `heisenbergAction ω g` sends `(t, v)` to `(t, g v)`; it is a group automorphism fixing every central element `(t, 0)`, and `heisenbergAction ω (g h)` is `heisenbergAction ω g` composed with `heisenbergAction ω h`.
-- For a unit `c` of `k`, `TauCeti.BilinForm.isometryGroup (c • ω) = TauCeti.BilinForm.isometryGroup ω`, by `TauCeti.BilinForm.mem_isometryGroup_iff` after cancelling `c`. With `c = 1/2` this identifies `Sp(V)` with the domain of `extensionIsometryAction` for `E_{ω/2}`, and `heisenbergAction ω` is that action composed with the identification.
+- For a unit `c` of `k`, `LinearMap.isometryGroup (c • ω) = LinearMap.isometryGroup ω`, by `LinearMap.mem_isometryGroup_iff` after cancelling `c`. With `c = 1/2` this identifies `Sp(V)` with the domain of `extensionIsometryAction` for `E_{ω/2}`, and `heisenbergAction ω` is that action composed with the identification.
 - For `V = k²` with the standard form, `(t, x, y) ↦ (x, y, t + xy/2)` is an isomorphism onto `TauCeti.HeisenbergGroup k`.
 
 **Checks.**
@@ -106,9 +106,9 @@ Its API (from MetaplecticAutomorphicForms §§0.3–0.8 when 2 is invertible):
 - In `𝔽₃²` with `g = J`, `J(1, 0) = (0, −1)` and `J(0, 1) = (1, 0)`: `heisenbergAction` sends `(0, (1, 0))(0, (0, 1)) = (2, (1, 1))` to `(2, (1, −1))`, and the product of the images `(0, (0, −1))(0, (1, 0))` is `(ω((0, −1), (1, 0))/2, (1, −1)) = (2, (1, −1))`.
 - For the non-isometry `g = diag(2, 1)` of `𝔽₃²` (`ω(ge₁, ge₂) = 2`), the coordinate map sends `(2, (1, 1))` to `(2, (2, 1))`, while `(0, (2, 0))(0, (0, 1)) = (1, (2, 1))`: without the isometry condition the map is not a homomorphism.
 - With the lower shear `u(1)(x, y) = (x, x + y)`, the element `J u(1)` sends `(0, (1, 0))` to `(0, J(1, 1)) = (0, (1, −1))`, the same as acting by `u(1)` and then by `J`. The convention `g · (t, v) = (t, g⁻¹v)` gives `(0, (0, 1))` for `J u(1)` but `(0, (1, 1))` for the two steps, so it is not a homomorphism on `Sp(V)`.
-- In characteristic 2 the scalar `1/2` takes the junk value `0`, which is not a unit, and `TauCeti.BilinForm.isometryGroup 0` is all of `V ≃ₗ[k] V`: the identification of isometry groups needs `c` to be a unit.
+- In characteristic 2 the scalar `1/2` takes the junk value `0`, which is not a unit, and `LinearMap.isometryGroup 0` is all of `V ≃ₗ[k] V`: the identification of isometry groups needs `c` to be a unit.
 
-*Needs:* MetaplecticAutomorphicForms §§0.1–0.8; Tau Ceti `TauCeti.FactorSet.ofBimultiplicative`, `TauCeti.FactorSet.Extension`, `TauCeti.trivialMulDistribMulAction`, `TauCeti.HeisenbergGroup`, `TauCeti.BilinForm.isometryGroup`, `TauCeti.BilinForm.mem_isometryGroup_iff`; Mathlib `MulAut`.
+*Needs:* MetaplecticAutomorphicForms §§0.1–0.8; Tau Ceti `TauCeti.FactorSet.ofBimultiplicative`, `TauCeti.FactorSet.Extension`, `TauCeti.trivialMulDistribMulAction`, `TauCeti.HeisenbergGroup`, `LinearMap.isometryGroup`, `LinearMap.mem_isometryGroup_iff`; Mathlib `MulAut`.
 
 ### 1.2 The Schrödinger representation
 
@@ -232,7 +232,7 @@ Its API:
 - In the `𝔽₃` plane let `g = u(1)`, of order 3. Rescaling only `μ(g)` by `ζ` multiplies `c(g, g)` by `ζ² ≠ 1` and preserves Egorov covariance: the factor set is not determined by covariance.
 - On the `𝔽₃` model, `Rδ₀ = δ₀` and `Rδ₁ = δ₂`, so `tr R = 1`. A conjugate `μ(g)Rμ(g)⁻¹` equal to `−R` would have trace `−1`, and the zero operator is not invertible, so parity commutes with every `μ(g)` exactly, not up to a sign.
 
-*Needs:* §§1.2–1.3; MetaplecticAutomorphicForms §0.8; Tau Ceti `TauCeti.BilinForm.isometryGroup`, `TauCeti.IsProjectiveRep`, `TauCeti.IsProjectiveRep.rescale`.
+*Needs:* §§1.2–1.3; MetaplecticAutomorphicForms §0.8; Tau Ceti `LinearMap.isometryGroup`, `TauCeti.IsProjectiveRep`, `TauCeti.IsProjectiveRep.rescale`.
 
 ### 2.2 Normalization by the parity determinant
 
@@ -285,7 +285,7 @@ Its API:
 - For `q = 5, n = 1`, `ψ(1) = exp(2πi/5)`: `κ_J = −1`, and `W(m(2))δ₀ = χ₅(2)δ₀ = −δ₀` because 2 is not a square mod 5.
 - The `J` of this roadmap sends `(1, 0)` to `(0, −1)`; using `Matrix.J`, which sends `(1, 0)` to `(0, 1)`, replaces `F_ψ` by its inverse and fails Egorov covariance for the formula above.
 
-*Needs:* §2.2; §0.2; Mathlib `quadraticChar`, `AddChar.sum_mulShift`, `AddChar.IsPrimitive.of_ne_one`; Tau Ceti `TauCeti.BilinForm.isometryGroup`.
+*Needs:* §2.2; §0.2; Mathlib `quadraticChar`, `AddChar.sum_mulShift`, `AddChar.IsPrimitive.of_ne_one`; Tau Ceti `LinearMap.isometryGroup`.
 
 ### 2.4 The Weil–Heisenberg representation
 
@@ -530,7 +530,7 @@ The Heisenberg and Weil theory of Layers 1–4 is the odd-characteristic theory:
 ### From Tau Ceti
 
 - `TauCeti.FactorSet`, `TauCeti.FactorSet.Extension` (the twisted product `M × G` with `⟨a, g⟩⟨b, h⟩ = ⟨a · g•b · α(g, h), gh⟩`), `TauCeti.FactorSet.inl`, `TauCeti.FactorSet.rightHom` (the projection `⟨a, g⟩ ↦ g`), `TauCeti.trivialMulDistribMulAction`, and `TauCeti.FactorSet.ofBimultiplicative` with `TauCeti.FactorSet.ofBimultiplicative_apply` (`TauCeti/GroupTheory/GroupExtension/Of/FactorSet.lean`: a map `β : G →* G →* M`, multiplicative in each variable, is a factor set for a trivial action, with value `β g h` at `(g, h)`): the carrier of `H(V)`.
-- `TauCeti.BilinForm.isometryGroup` and `TauCeti.BilinForm.mem_isometryGroup_iff` (membership is `B(gx, gy) = B(x, y)` for all `x, y`): the carrier of `Sp(V)`.
+- `LinearMap.isometryGroup` and `LinearMap.mem_isometryGroup_iff` (membership is `B(gx, gy) = B(x, y)` for all `x, y`): the carrier of `Sp(V)`.
 - `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J` and `LinearMap.BilinForm.IsAlt.even_finrank` (`TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis`): symplectic bases with matrix `Matrix.J` and even dimension, for a nondegenerate alternating form over a field.
 - `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_inl_eq` (`TauCeti.LinearAlgebra.BilinearForm.LagrangianBasis`): over any field, of any characteristic, a basis `(eᵢ)` of a Lagrangian `U = U^⊥` of a finite-dimensional nondegenerate alternating space extends to a basis `(eᵢ, fᵢ)` with Gram matrix `Matrix.J`, so `B(fᵢ, eⱼ) = δᵢⱼ` and `B(eᵢ, fⱼ) = −δᵢⱼ`; the partners `−fᵢ` give this roadmap's sign `ω(eᵢ, fᵢ) = 1`.
 - `TauCeti.HeisenbergGroup`, `TauCeti.HeisenbergGroup.card_eq`, `TauCeti.HeisenbergGroup.commutatorElement_eq`: the rank-one polarized Heisenberg group `(x, y, z)(x′, y′, z′) = (x + x′, y + y′, z + z′ + x y′)`.
@@ -549,7 +549,7 @@ Layer 0, over a commutative ring `R` with 2 invertible, applied with `R = k`:
 - §0.1 `bilinearFactorSet`: the extension `E_B` of `W` by `C` with law `(t, x)(s, y) = (t + s + B(x, y), x + y)`. Here `B = ω/2`; `heisenbergFactorSet ω` above is this factor set.
 - §§0.3, 0.5 `halfForm_commutator`: for alternating `ω`, the commutator `pqp⁻¹q⁻¹` in `E_{ω/2}` is `inl(ω(x, y))`.
 - §0.6 `halfForm_center`: for alternating nondegenerate `ω`, the centre of `E_{ω/2}` is the image of `inl`.
-- §§0.7–0.8 `extensionIsometry`, `extensionIsometryAction`: an isometry `e` acts by `(t, x) ↦ (t, e x)`, fixing the centre, as a homomorphism from `TauCeti.BilinForm.isometryGroup B` to the automorphisms of `E_B`. For `B = ω/2` its domain is `TauCeti.BilinForm.isometryGroup (ω/2)`, which equals `TauCeti.BilinForm.isometryGroup ω` because `1/2` is a unit (§1.1); `heisenbergAction ω` above is this action on `Sp(V)`.
+- §§0.7–0.8 `extensionIsometry`, `extensionIsometryAction`: an isometry `e` acts by `(t, x) ↦ (t, e x)`, fixing the centre, as a homomorphism from `LinearMap.isometryGroup B` to the automorphisms of `E_B`. For `B = ω/2` its domain is `LinearMap.isometryGroup (ω/2)`, which equals `LinearMap.isometryGroup ω` because `1/2` is a unit (§1.1); `heisenbergAction ω` above is this action on `Sp(V)`.
 - §§0.9–0.10 `polarization_cocycle`, `polarizationEquiv`: the isomorphism `E_{(B − Bᵀ)/2} ≃ E_B`, `(t, x) ↦ (t + B(x, x)/2, x)`.
 - §0.9a `exists_lagrangianComplement`: over every field, a Lagrangian `X` has a Lagrangian complement `Y` with `Y ≅ X^∨` through `ω`, and `Sp(W)` is transitive on Lagrangians.
 

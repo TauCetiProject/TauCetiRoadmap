@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.Algebra.Group.PowMonoidHom
 import TauCeti.FieldTheory.Trace
 import TauCeti.NumberTheory.EffectiveBounds.ClassNumber.Basic

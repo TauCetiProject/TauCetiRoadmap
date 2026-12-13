@@ -1,48 +1,49 @@
-<!--tauceti-status:v1 {"roadmap":"QuantumEnvelopingAlgebras","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871","ts":"2026-12-06T19:17:05Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the statement that the reflections generate a Coxeter group with the given braid lengths","state":"partial"},{"id":"Layer 1","remaining":"J = I_S (primitive-element argument, integral form over R), coproduct r and braided antipode on f, pairings and double (1.4-1.5)","state":"partial"},{"id":"Layer 2","remaining":"the braid automorphisms themselves, braid relations, root vectors, category O and the character formula","state":"partial"},{"id":"Layer 3","remaining":"stability under T_i, the base-change isomorphism K ⊗_A U_A ≅ U_v, integral PBW basis and the v = 1 Kostant comparison","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"the reduction of halves and modified forms in 5.1, and the Frobenius maps and sequences of 5.2-5.4","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","remaining":"action over the roadmap's U, simplicity of degree-n parts, the v = 1 comparison, integral monomial lattices and root-of-unity sequences","state":"partial"}],"readme_sha":"fc27540b156f7020ec63f25aad731cff805e1808d7f0a7e9ad30af2dad0d2b56","roadmap":"QuantumEnvelopingAlgebras","to_sha":"c1b405a572ca8a5533de0e2396d51c61330b9871"}-->
+<!--tauceti-status:v1 {"roadmap":"QuantumEnvelopingAlgebras","to_sha":"1bfa714619a14c26388c4b015dc9b5aa33a54288","ts":"2026-12-12T15:57:41Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"the statement that the reflections generate a Coxeter group with the given braid lengths","state":"partial"},{"id":"Layer 1","remaining":"Serre-to-radical isomorphism for U, Serre isomorphism over R and k ⊗_R f_R ≅ f_k, coproduct r on f itself, pairings and double (1.4-1.5)","state":"partial"},{"id":"Layer 2","remaining":"the braid automorphisms themselves, braid relations, root vectors, category O and the character formula","state":"partial"},{"id":"Layer 3","remaining":"stability under T_i, the base-change isomorphism K ⊗_A U_A ≅ U_v, integral PBW basis and the v = 1 Kostant comparison","state":"partial"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","remaining":"the reduction of halves and modified forms in 5.1, and the Frobenius maps and sequences of 5.2-5.4","state":"partial"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","remaining":"action over the roadmap's U, simplicity of degree-n parts, the v = 1 comparison, integral monomial lattices and root-of-unity sequences","state":"partial"}],"readme_sha":"cadba5882e4db3a14ed44c50dc4d9d907d3781089f7d275cf852f50fcf26a9d0","roadmap":"QuantumEnvelopingAlgebras","to_sha":"1bfa714619a14c26388c4b015dc9b5aa33a54288"}-->
 # Status: QuantumEnvelopingAlgebras
 
-This file documents the status of the QuantumEnvelopingAlgebras roadmap up until `c1b405a` (2026-12-06T19:17:05Z). There may have been subsequent updates.
+This file documents the status of the QuantumEnvelopingAlgebras roadmap up until `1bfa714` (2026-12-12T15:57:41Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** The generic Drinfeld–Jimbo algebra exists as the Serre presentation on the full `Y`. It has its Hopf structure, its triangular decomposition in both orders, and an embedded rank-one `U_(qᵢ)(sl₂)` for each simple root. Still open: `J = I_S`, the braided coproduct on `f`, the pairings and double, and most of Layers 2 and 3. Layers 4, 6 and 7 have not begun.
+**At a glance.** The generic Drinfeld–Jimbo algebra exists on the full `Y` in both its Serre and radical presentations, each with a triangular decomposition. The Serre presentation theorem `J = I_S` is now proved for `f`, but it has not yet been lifted to an isomorphism of the two presentations of `U`. The pairings and double, most of Layers 2, 3, 5 and 8, and all of Layers 4, 6 and 7 have not begun.
 
 ### Named results
 
-- **The Hopf structure of the Drinfeld–Jimbo algebra** — whenever the Serre quantum factorials `[1 − aᵢⱼ]_(qᵢ)!` are nonzero, `U` is a Hopf algebra with `Δ(Eᵢ) = Eᵢ ⊗ 1 + Kᵢ ⊗ Eᵢ` and the divided-power formulas of §1.2 ([`hopfAlgebra`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Hopf.html#TauCeti.QuantizedEnvelopingAlgebra.hopfAlgebra)).
-- **The triangular decomposition** — for `q ≠ 0` and nonzero Serre quantum factorials, both `U⁻ ⊗ U⁰ ⊗ U⁺ → U` and the opposite order `U⁺ ⊗ U⁰ ⊗ U⁻ → U` are bijective, with `U^± ≅ T/I_S` and `U⁰ ≅ K[Y]` ([`oppositeTriangularMap_bijective`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Triangular/Serre.html#TauCeti.QuantizedEnvelopingAlgebra.oppositeTriangularMap_bijective)).
-- **The rank-one embedding** — for each simple root, `U_(qᵢ)(sl₂)` maps injectively, compatibly with the Hopf structure, onto the subalgebra generated by `Eᵢ`, `Fᵢ`, `Kᵢ^(±1)`, and `K_y` lies in the image only for `y ∈ ℤdᵢhᵢ` ([`rankOneAlgHom_injective`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/RankOne.html#TauCeti.QuantizedEnvelopingAlgebra.rankOneAlgHom_injective)).
-- **The Serre elements lie in the radical** — every divided-power Serre element lies in the radical `J` of Lusztig's form, so `T/I_S` maps onto `f`. This is half of `J = I_S` ([`serreSum_mem_halfRadical`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/HalfAlgebra/Serre.html#TauCeti.serreSum_mem_halfRadical)).
+- **The Serre presentation theorem for `f`** — over any field with a generic parameter, the radical of Lusztig's form is the ideal generated by the quantum Serre elements, so `T/I_S ≅ f` ([`halfIdeal_eq_halfSerreIdeal`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/HalfAlgebra/Serre/Comparison.html#TauCeti.halfIdeal_eq_halfSerreIdeal), [`halfSerreEquivHalf`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/HalfAlgebra/Serre/Comparison.html#TauCeti.halfSerreEquivHalf)).
+- **The Hopf structure of the Drinfeld–Jimbo algebra** — whenever the Serre quantum factorials are nonzero, the Serre-presented `U` is a Hopf algebra with `Δ(Eᵢ) = Eᵢ ⊗ 1 + Kᵢ ⊗ Eᵢ`, and the divided-power formulas of §1.2 hold ([`hopfAlgebra`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Hopf.html#TauCeti.QuantizedEnvelopingAlgebra.hopfAlgebra)).
+- **The triangular decomposition** — for `q ≠ 0`, multiplication `f ⊗ K[Y] ⊗ f → U` is bijective for Lusztig's radical presentation, and the toral generators are linearly independent ([`triangularMap_bijective`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Triangular/Radical.html#TauCeti.QuantizedEnvelopingAlgebra.RadicalQuotient.triangularMap_bijective)). The Serre presentation has the decomposition in both orders.
+- **The rank-one embedding** — for each simple root, `U_(qᵢ)(sl₂)` maps injectively, compatibly with the Hopf structure, onto the subalgebra generated by `Eᵢ`, `Fᵢ`, `Kᵢ^(±1)`. A toral generator `K_y` lies in the image only for `y ∈ ℤdᵢhᵢ` ([`rankOneAlgHom_injective`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/RankOne.html#TauCeti.QuantizedEnvelopingAlgebra.rankOneAlgHom_injective)).
 - **The quantum Lucas theorem for signed Laurent Gaussians** — when `ζ²` is a primitive `l`-th root of unity, `[m₁l + m₀ choose r₁l + r₀]_ζ` is a sign times `[m₀ choose r₀]_ζ` times `binom(m₁, r₁)`, for every integer `m₁` ([`laurentEval_signedLaurentQuantumBinomial_mul_add_mul_add`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantumInteger/Laurent/Lucas.html#TauCeti.laurentEval_signedLaurentQuantumBinomial_mul_add_mul_add)).
 
 ### Notable definitions and infrastructure
 
-- **The Drinfeld–Jimbo algebra** [`QuantizedEnvelopingAlgebra`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Basic.html#TauCeti.QuantizedEnvelopingAlgebra) — `Eᵢ`, `Fᵢ` and `K_y` for every `y ∈ Y`, modulo the torus, mixed and quantum Serre relations. It becomes the radical-defined `U` once `J = I_S` is proved.
-- **The algebra `f`** [`Half`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/HalfAlgebra/Basic.html#TauCeti.Half) — the free algebra modulo the radical, with a nondegenerate pairing, skew derivatives and torus scalings.
-- **The integral torus** [`integralFormTorus`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/IntegralForm/Torus/Basic.html#TauCeti.QuantizedEnvelopingAlgebra.integralFormTorus) — the `ℤ[v, v⁻¹]`-algebra generated by the `K_μ` and the full-lattice binomials. It has the toral basis `K_(Σ_(j∈S) b_j) ∏[K_(b_j); 0 choose n_j]` for every basis of `Y` (`integralFormTorusBasis`). When `v` is generic it is [exactly the toral part of the generators of `U_A`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/IntegralForm/Torus/Basic.html#TauCeti.QuantizedEnvelopingAlgebra.integralFormTorus_eq_adjoin).
+- **Lusztig's radical presentation** [`RadicalQuotient`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Radical.html#TauCeti.QuantizedEnvelopingAlgebra.RadicalQuotient) — the roadmap's `U`. The Serre presentation [surjects onto it](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/Radical.html#TauCeti.QuantizedEnvelopingAlgebra.RadicalQuotient.ofSerre_surjective), and with `J = I_S` known on the halves, injectivity of that surjection is the remaining step.
+- **The integral form of `f` over `R`** [`halfIntegralForm`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/HalfAlgebra/Serre/IntegralForm.html#TauCeti.SerreCoefficientRing.halfIntegralForm) — the `R`-subalgebra of the generic half generated by the `θᵢ`. It is identified with the radical quotient over `R`, and its graded pieces are free of the generic rank. This is the base for specializing to every residue field.
+- **The integral torus** [`integralFormTorus`](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/IntegralForm/Torus/Basic.html#TauCeti.QuantizedEnvelopingAlgebra.integralFormTorus) — the `ℤ[v, v⁻¹]`-algebra generated by the `K_μ` and the full-lattice binomials. It has a toral basis for every basis of `Y`.
 
 ### Roadmap coverage
 
-- **Layer 0** is partial, and only the statement that the reflections generate a Coxeter group remains.
+- **Layer 0** is partial. Only the statement that the reflections generate a Coxeter group with the given braid lengths remains. The functoriality of data is in place through [`CartanDatum.Hom`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Cartan/Datum/Hom.html#TauCeti.CartanDatum.Hom).
 - **Layer 1** is partial:
-  - §§1.1–1.3 are done for the Serre-presented algebra. The triangular decomposition for the radical-defined `U` waits on `J = I_S`.
-  - §1.0 lacks the coproduct `r` and the braided antipode.
-  - In §1.3a, the following are proved: `I_S ⊆ J`, the `Q⁺`-grading of `T/I_S`, `T/I_S = ⊕ₙ Cᵢθᵢⁿ` with `Cᵢ = ker Rᵢ`, local nilpotence of `ad θᵢ`, and the rank-one bound. The primitive-element argument and the integral form over `R` are missing.
+  - §§1.1–1.3 are done for both presentations.
+  - In §1.0, `f` has its perfect degreewise pairing, torus action, base change and a signed braided reversal. The coproduct `r` and the antipode's convolution identities exist only on `T/I_S`.
+  - In §1.3a, `J = I_S` holds and `f_R` is free of the generic rank. Three things remain: the isomorphism of the two presentations of `U`, the Serre isomorphism over `R`, and `k ⊗_R f_R ≅ f_k`.
   - §§1.4–1.5 are untouched.
-- **Layer 2** is partial: braid-operator values exist, but no automorphisms, root vectors or category `O`.
-- **Layer 3** is partial: `U_A` is Hopf-stable and its torus has the required basis. Stability under `Tᵢ`, base change, the PBW basis and the `v = 1` comparison are missing.
-- **Layer 5** has the order data and the modified datum of §5.1; §§5.2–5.4 are untouched.
-- **Layer 8** is partial: the quantum plane acts over QuantumGroups' rank-one algebra, not over this roadmap's `U`.
+- **Layers 2, 3, 5 and 8** are partial:
+  - Layer 2 has braid-operator values on generators.
+  - Layer 3 has a Hopf-stable `U_A` with a toral basis.
+  - Layer 5 has the order data and the modified datum.
+  - Layer 8 has the quantum plane over the rank-one algebra over `ℂ`.
 - **Layers 4, 6 and 7** are untouched.
 
 ## The frontier
 
-- **The Serre presentation theorem `J = I_S` (§1.3a)** — `Cᵢ = ker Rᵢ` and local nilpotence are in place. What remains is the least-height primitive argument with `S_H²`, which needs the braided coproduct and antipode on `T/I_S`, and then the integral version over `R`.
-- **The coproduct `r` and braided antipode on `f` (§1.0)** — build them on the existing braided tensor product, show that `J` is a coideal, and descend them. Both the step above and §1.4 depend on this.
-- **The braid automorphisms (§2.1)** — assemble `Tᵢ` and its inverse and prove the braid relations. Stability of `U_A` under `Tᵢ` and the PBW basis of Layer 3 wait on this.
-- **Base change for `U_A` (§3.1)** — the toral basis is done. `K ⊗_A U_A ≅ U_v` remains, and §5.2 depends on it.
-- **The pairings and double (§§1.4–1.5)** — untouched. These need the coproduct `r` and, for the comparison with the Serre presentation, `J = I_S`.
+- **The Drinfeld–Jimbo presentation of `U` (§1.3a)** — show that the surjection from the Serre presentation onto the radical one is injective, then transport the Hopf structure. Both triangular decompositions and `T/I_S ≅ f` are in place, so this should be close.
+- **The integral Serre theorem over `R` (§1.3a)** — prove that `(T_R/I_(S,R))_ν → f_(R,ν)` is an isomorphism. Also prove that the pairing is perfect over every residue field, and deduce `k ⊗_R f_R ≅ f_k` and the triangular factorization of `U_R`.
+- **The braid automorphisms (§2.1)** — assemble `Tᵢ` and its inverse from the [braid-operator values](https://taucetiproject.org/docs/TauCeti/QuantumGroups/QuantizedEnvelopingAlgebra/BraidImage.html#TauCeti.QuantizedEnvelopingAlgebra.braidImage), and prove the braid relations. Stability of `U_A` under `Tᵢ` and the PBW basis of Layer 3 wait on this.
+- **Base change for `U_A` (§3.1)** — `K ⊗_A U_A ≅ U_v` remains, and §5.2 depends on it.
+- **The pairings and double (§§1.4–1.5)** — untouched. They need the braided coproduct on `f`, which can now be transported from `T/I_S`.

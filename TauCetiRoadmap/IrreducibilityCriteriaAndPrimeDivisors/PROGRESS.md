@@ -1,0 +1,12 @@
+# Progress log: IrreducibilityCriteriaAndPrimeDivisors
+
+An append-only record of what landed on the IrreducibilityCriteriaAndPrimeDivisors roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"ae432038d5654690b8809d8472916a1b7d48c5f1","prs":[57190],"roadmap":"IrreducibilityCriteriaAndPrimeDivisors","to_sha":"0ad56898acd612932cd1b43df90a95bf37ea0ad9"}-->
+## IrreducibilityCriteriaAndPrimeDivisors: 2026-12-10 to 2026-12-11 (`ae43203` to `0ad5689`)
+
+Osada's criterion is the first result of this roadmap to land (TauCeti#57190). It says that a monic integer polynomial whose constant term is ±p, with p prime and p > 1 + |a₁| + ⋯ + |aₙ₋₁|, is irreducible ([`irreducible_of_osada`](https://taucetiproject.org/docs/TauCeti/Analysis/Polynomial/OsadaCriterion.html#Polynomial.Monic.irreducible_of_osada)). The equality case is there too: with ≤ in place of <, the polynomial is irreducible as long as no root is a root of unity ([`irreducible_of_osada_of_le`](https://taucetiproject.org/docs/TauCeti/Analysis/Polynomial/OsadaCriterion.html#Polynomial.Monic.irreducible_of_osada_of_le)). Each case rests on a root-location theorem. The strict inequality pushes every complex root outside the closed unit disc ([`one_lt_norm_of_osada`](https://taucetiproject.org/docs/TauCeti/Analysis/Polynomial/OsadaCriterion.html#Polynomial.Monic.one_lt_norm_of_osada)), and the weak one outside the open disc.
+
+Kronecker's theorem enters through the Mahler measure, which is a different route from the roadmap's suggested one. If every root has absolute value at least 1, the Mahler measure equals the absolute value of the constant coefficient ([`mahlerMeasure_eq_norm_coeff_zero_of_one_le_norm`](https://taucetiproject.org/docs/TauCeti/Analysis/Polynomial/MahlerMeasure.html#Polynomial.mahlerMeasure_eq_norm_coeff_zero_of_one_le_norm)). So an integer polynomial with constant term ±1 and no roots inside the unit disc has only roots of unity as roots ([`pow_eq_one_of_isUnit_coeff_zero_of_one_le_norm`](https://taucetiproject.org/docs/TauCeti/NumberTheory/MahlerMeasure.html#Polynomial.pow_eq_one_of_isUnit_coeff_zero_of_one_le_norm)). This completes section 2.1 of the roadmap. Brauer's criterion, the other half of the dominant-coefficient layer, has not started.

@@ -5,7 +5,7 @@ public import TauCeti.Analysis.BoundedVariation.TotalVariation
 public import TauCeti.Analysis.BoundedVariation.Translation
 public import TauCeti.Analysis.BoundedVariation.Compactness
 public import TauCeti.Analysis.BoundedVariation.Real
-public import TauCeti.Analysis.ODE.InitialCondition
+public import TauCeti.Analysis.ODE.LocalFlow
 
 /-!
 # Finite volume schemes and hyperbolic systems: suggested target signatures
@@ -929,7 +929,7 @@ end Systems
 #check @HasStrictFDerivAt.implicitFunction
 #check @LipschitzOnWith.comp_eVariationOn_le
 #check @ODE_solution_unique
-#check @ODE.exists_contDiffAt_localFlow
+#check @ODE.exists_contDiffOn_localFlow
 #check @TauCeti.lintegral_enorm_comp_add_sub_le_mul_totalVariationOn
 #check @TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le
 #check @TauCeti.Real.ofReal_sum_abs_sub_le_totalVariationOn
