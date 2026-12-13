@@ -104,80 +104,98 @@ basis-independent and satisfy the duality identities with the module
 associator. With bijective `S`, construct the other dual, naturality,
 and the comparison after a change of quasi-antipode. Prove that a
 finite-dimensional quasi-bialgebra with a quasi-antipode has bijective
-`S`. Own the required one-sided-rigidity theorem here: a finite linear
+`S`. This section owns the one-sided-rigidity theorem: a finite linear
 abelian ring category with simple unit and left duals has right duals
-([EGNO] Proposition 4.2.10 over an algebraically closed field). Apply it
-to the finite module category, then use the right-dual module identities
-to prove antipode bijectivity. Over an arbitrary field use algebraic
-closure, finite-dimensional scalar extension of the quasi-antipode data,
-and descent of the nonzero determinant of `S`. This proof does not use
-finite-tensor FP theory before rigidity has been established.
+([EGNO] Proposition 4.2.10 over an algebraically closed field). Apply
+essential surjectivity of left dualization to the regular module to
+prove `ker S=0`, then use finite-dimensionality. Over an arbitrary
+field, extend all quasi-antipode data to an algebraic closure and descend
+the nonzero determinant of `S`. This route does not assume a right-dual
+formula for `S⁻¹` or use finite-tensor FP theory before rigidity.
 
-**One-sided rigidity: exact pre-rigidity source and adapters.**
-EGNO Proposition4.2.10／Lemma4.2.11 的完整 proof（printed67–68／
-PDF84–85）使用 Proposition3.3.13(1) 的 FP dimension preservation。
-前置是 finite-rank transitive unital ℤ₊-ring，不要求 based-ring
-involution、simple dual permutation 或已知 categorical rigidity。
-在 locally finite k-linear abelian category 上先給 bilinear／biexact
-monoidal tensor、simple unit 與 End(1)=k、每個 object 的左對偶，
-並保留 finite category 的 finite-dimensional algebra model、有限
-simple classes、finite length／Hom 與 projective covers。
+**Pre-rigidity Grothendieck ring and positive characters.** Start with
+a locally finite k-linear abelian category, bilinear biexact monoidal
+tensor, simple unit with `End(1)=k`, and a left dual for every object.
+Retain the finite-category hypotheses: a finite-dimensional algebra
+model, finitely many simple classes, finite length and Hom spaces, and
+projective covers. The required ring is a finite-rank transitive unital
+ℤ₊-ring; no based-ring involution, simple-dual permutation or categorical
+rigidity is assumed at this stage.
 
-Lemma4.5.1 以 biexact tensor 和 associator 證 Gr(C) 的正整數
-structure constants 與 associativity。Proposition4.5.4 的 only-left-dual
-argument 給兩側 transitivity：X⊗X* 及 X*⊗X 含 unit 作為
-composition factor，故 X⊗X*⊗Z 與 Z⊗X*⊗X 含任意 simple Z，
-再取中間 object 的 simple composition factors。Simple unit 在
-本 target 明給；在 Rep_fd(H) 是 counit 的一維 module，不先用
-rigidity 後的 unit theorem。這些 lemmas 必須前置，不能因其
-printed numbering在4.2之後而漏掉邏輯依賴。
+Construct the simple-class ℤ-basis of `Gr(C)`. Its structure constants
+are the **nonnegative** Jordan–Hölder multiplicities in [EGNO] (4.7);
+Lemma 4.5.1 proves associativity using biexactness and the associator.
+Proposition 4.5.4 uses only left duals to obtain transitivity: both
+`X⊗X*` and `X*⊗X` have the unit as a composition factor, so
+`X⊗X*⊗Z` and `Z⊗X*⊗X` have any simple `Z` as a composition factor.
+Resolve the intervening objects into simple composition factors. The
+resulting positive sums of structure constants do not make every
+individual constant positive. In `Rep_fd(H)` the simple unit is the
+one-dimensional counit module. Establish these ring properties before
+using positive-character theory, even though their printed numbering
+comes after Proposition 4.2.10.
 
-左對偶 D:Cᵒᵖ→C 的 full faithfulness、exactness 與 reversed-tensor
-comparison 分別用2.10.8、4.2.9、2.10.7(b)；tensor exactness 用
-Definition4.2.3，不引用只對已 rigid category 的4.2.1。D 誘導
-到相應 opposite Grothendieck ring 的 nonnegative unital homomorphism；
-章3 Def3.3.1、Proposition3.3.6(3)／3.3.13(1) 的 positive-character
-uniqueness 給 FPdim preservation，沒有回用 finite-tensor FP theory。
-Simple FPdim 的有限分組與 fullness 給 simple-dual permutation；
-有限次 double dual 固定所有 simple classes。以 projective covers、
-相同 finite length 及 projective presentations／cokernels，證 D
-本質滿射，再取得 right duals。原一般 one-sided-rigidity 目標完整保留。
+Consume the existing declarations in
+`TauCeti/LinearAlgebra/Matrix/PerronFrobenius/Character.lean`:
+`Module.Basis.ringHom_eq_of_nonneg`,
+`Module.Basis.exists_ringHom_apply_pos`, and
+`Module.Basis.existsUnique_ringHom_nonneg`. They supply the real
+positive-character theory of a finite ℤ-basis with nonnegative structure
+constants and the specified one-sided transitivity condition
+`∀ j l, 0 < Σ_i b.repr (b j * b i) l`. The categorical consumer supplies
+that basis, its coefficients and this transitivity hypothesis; it does
+not reconstruct [EGNO] Propositions 3.3.6(3) and 3.3.13(1) here.
+Uniqueness needs only transitivity and nonnegative character values;
+existence additionally uses nonnegative constants and a nonempty basis.
 
-對 finite H，先由 quasi-antipode 全 axioms 構造 actual module
-左對偶，其 action 是 (h f)(v)=f(S(h)v)。若 h∈ker S，h 在每個
-左對偶上作用為零。本質滿射使 regular left H-module 同構某個
-V*；沿 actual module isomorphism transport 後 h 在 regular module
-上作用為零，代入1得 h=0。Finite-dimensional linear injectivity
-才給 S bijective；不猜 right-dual S⁻¹ formula，不要求 α／β units。
-這是本節明列的人類接合，非把 Remark5.13.3 的短句當 native proof。
+Left dualization `D:Cᵒᵖ→C` is fully faithful, exact and reverses tensor
+products, using [EGNO] Propositions 2.10.8 and 4.2.9 and Exercise
+2.10.7(b). Tensor exactness is the assumption in Definition 4.2.3,
+not an appeal to Proposition 4.2.1 for an already rigid category.
+Construct the induced opposite-ring map and the corresponding
+nonnegative unital character `FPdim ∘ [D]`; because the real target is
+commutative, the opposite multiplication causes no new character theory.
+The cited uniqueness theorem identifies this character with `FPdim`.
+The actual Grothendieck-ring, dual-functor and FPdim-convention comparisons
+remain targets.
 
-任意 field 的原路線先 extend 全 quasi-data／antipode laws 至 kbar，
-其 finite algebra module category 的 tensor biexactness 由 underlying
-vector spaces 給出，再用上述 algebraically closed-field 來源。
-S_kbar=1⊗S 的 matrix determinant 是 det S 的 field embedding；
-kbar 上 bijectivity 與 embedding injectivity 給 det S≠0，遂降回
-原 field。Tensor reassociations、unit／Φ inverse、所有 quasi-antipode
-identities、actual regular-module transport與 determinant descent 均需
-獨立 exporter；不聲稱所有原 modules 與 kbar modules 已 category equivalent。
+The finite grouping by simple FP dimensions and full faithfulness give
+the simple-dual permutation; a finite iterate of double dualization fixes
+all simple classes. Use projective covers, equal finite lengths and
+projective presentations/cokernels to prove essential surjectivity of
+`D`, and hence obtain right duals. The original general one-sided-rigidity
+target is retained.
 
-*Source／Needs:* EGNO AMS205(2015) author-final cached text 的所選
-statement／proof已讀，並核已有 November8,2026 errata 的相關段；
-4.2.8 的 exactness correction須採Definition4.2.3。本輪未重新核
-原 PDF download/hash或視讀整本。章3 positive-matrix／positive-character
-suppliers、左對偶 coherence、finite algebra/projective-cover dictionary、
-scalar extension及上述 actual S adapters仍是本節需要的實作目標。
-其 DAG 是 finite algebra category＋quasi-antipode left dual →
-only-left-dual positive Gr(C)／independent algebraic FP → exact/full
-D與projective covers → D本質滿射 → regular-module ker S=0 →
-finite S bijective → arbitrary-field descent。原 twist／R／gauge、
-finite-group／projective／DLN 目標及 source exercise 限度不變；
-source選段 qualification 不代表新增 native proofs 已完成。
+For finite-dimensional `H`, construct the actual left-dual module from
+all quasi-antipode identities, with action `(h f)(v)=f(S(h)v)`. An element
+`h∈ker S` acts as zero on every left dual. Essential surjectivity identifies
+the regular left module with some `V*`; transport the action through that
+module isomorphism. Thus `h` acts as zero on the regular module, and
+evaluation at `1` gives `h=0`. Linear injectivity in finite dimension gives
+bijectivity of `S`, without requiring `α` or `β` to be units.
 
- *Needs:* 0.2, 1.1 and
-FiniteTensorAndExactModuleCategories §0.1 for finite algebra models;
-the one-sided-rigidity input and base-change proof are owned here. Source: [EGNO]
-§5.13, Remark 5.13.3 and Proposition 4.2.10. The one-sided-rigidity
-lemma and its base-change/descent refinement are targets of this section.
+For an arbitrary field, extend the complete quasi-algebra and antipode
+data to an algebraic closure. Its finite algebra module category has
+biexact tensor from the underlying vector spaces, so the preceding
+algebraically closed argument applies. Prove that `S_kbar=1⊗S` and its
+matrix determinant is the image of `det S`. Injectivity of the field
+embedding then gives `det S≠0` over the original field. Tensor
+reassociations, unit and inverse-associator maps, all quasi-antipode
+identities, the actual regular-module comparison and determinant descent
+remain required; no equivalence between all original-field and all
+algebraic-closure module categories is asserted.
+
+*Needs:* 0.2, 1.1; FiniteTensorAndExactModuleCategories §0.1 for finite
+algebra models; the three positive-character declarations above; the
+actual simple-class basis, nonnegative multiplicities and transitivity;
+left-dual coherence, finite projective-cover comparisons, scalar extension
+and determinant descent. Sources: [EGNO] Definition 4.2.3, Propositions
+2.10.8, 4.2.9–4.2.10 and 4.5.4, Lemmas 4.2.11 and 4.5.1, Exercise
+2.10.7(b), §5.13 and Remark 5.13.3 (printed pp. 67–68 for the one-sided
+proof). The one-sided theorem and its base-change/descent refinement are
+targets here; ordinary/quasi twists, R/gauge comparisons and the later
+finite-group/projective/DLN targets retain their original ownership.
+
 
 ## Layer 2: twisting and gauge equivalence
 
