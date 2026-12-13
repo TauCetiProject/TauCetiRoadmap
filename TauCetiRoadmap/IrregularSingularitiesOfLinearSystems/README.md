@@ -4,29 +4,37 @@
 `z^(r+1) Y′ = A(z) Y` at an irregular singular point of Poincaré rank `r ≥ 1`, for `A`
 holomorphic at `0` with distinct eigenvalues of `A(0)`: the formal normal form, the sectorial
 solutions that realize it, the Stokes matrices that compare them, and the Malgrange–Sibuya
-classification by Stokes data.
+classification by Stokes data. The formal theory is stated over `R⟦X⟧` for a commutative
+`ℂ`-algebra `R`, with the differences of the leading eigenvalues units of `R`. The analytic
+theory is stated for holomorphic families `A(z, u)` over an open parameter set `U`, with values
+in a finite-dimensional local commutative Banach `ℂ`-algebra `B = ℂ ⊕ 𝔪` (`𝔪` nilpotent), so that
+families and their finite nilpotent thickenings are covered; a single system is the constant
+family with `B = ℂ`.
 
 - Formal theory: gauge transformations and the homological equation `z^(r+1) T′ = A T − T B`;
-  the formal block splitting of a system whose leading term has blocks with disjoint spectra;
+  the formal block splitting of a system whose leading term has blocks with coprime
+  characteristic polynomials;
   the unique formal normal form `diag(Λ₁, …, Λₙ)` with polynomials `Λⱼ` of degree at most `r`
   and the gauge `T` with `T(0) = 1`; the formal fundamental solution `T z^L exp Q`; the formal
   meromorphic classification (`Λ` up to a permutation and integer shifts of the exponents `L`);
   the convergence of `det T`.
-- Sectorial theory: flat exponentials, anti-Stokes directions, Stokes arcs and generic arcs;
-  local sectorial solutions asymptotic to `T`, their gluing along generic arcs, and the main
-  asymptotic existence theorem in this setting with Gevrey bounds of order `1/r`; uniqueness on
+- Sectorial theory: flat exponentials, anti-Stokes directions, Stokes arcs, generic arcs and arcs
+  that are generic uniformly on a parameter set; local sectorial solutions asymptotic to `T`
+  uniformly in the parameter, their gluing along uniformly generic arcs, and the main asymptotic
+  existence theorem in this setting with Gevrey bounds of order `1/r`; uniqueness on
   arcs of opening larger than `π/r` and its failure on arcs of opening `π/r`; the identification
   of every asymptotic expansion of a solution with the formal one, and the Gevrey order `1/r` of
   `T`.
-- The Stokes phenomenon: Stokes matrices between overlapping sectorial solutions, unipotent with
-  a prescribed zero pattern; the factorization of the topological monodromy into the formal
-  monodromy `exp(2πi L)` and the Stokes matrices of one turn; triviality of all Stokes matrices
-  exactly for convergent `T`.
-- Classification: two systems with the same normal form are equivalent by a holomorphic gauge
-  `G` with `G(0) = 1` exactly when the Stokes matrices of their sectorial solutions on a common
-  chain of arcs agree, and every admissible family of Stokes matrices occurs.
-- Summability: `T` is `r`-summable in every direction that is not anti-Stokes, with the
-  sectorial solutions as its sums.
+- The Stokes phenomenon: Stokes matrices between overlapping sectorial solutions, holomorphic in the
+  parameter and unipotent with a prescribed zero pattern; the factorization of the topological
+  monodromy into the formal monodromy `exp(2πi L)` and the Stokes matrices of one turn; triviality
+  of all Stokes matrices exactly for convergent `T`.
+- Classification: two families with the same normal form are equivalent by a gauge `G(z, u)`,
+  holomorphic in both variables, with `G(0, u) = 1` exactly when the Stokes matrices of their
+  sectorial solutions on a common chain of arcs agree, and every holomorphic family of admissible
+  Stokes matrices occurs near every parameter.
+- Summability, for a single system with `B = ℂ`: `T` is `r`-summable in every direction that is
+  not anti-Stokes, with the sectorial solutions as its sums.
 
 The roadmap is a synthesis of several sources. Loday-Richaud (*Divergent Series, Summability
 and Resurgence II*, Chapters 1, 3–5 and 7) supplies the formal invariants, the main asymptotic
@@ -34,35 +42,42 @@ existence theorem, the Stokes cocycle, the Malgrange–Sibuya theorems with Sibu
 summability of formal solutions; Wasow (*Linear Turning Point Theory*, Chapters 2–3) supplies the
 block diagonalization and the integral-equation method for local asymptotic solutions; Sabbah
 (*Introduction to Stokes Structures*, Chapter 12) supplies the sectorial lifting of formal
-decompositions in the form used for the Riemann–Hilbert correspondence. The layers follow proof
+decompositions in the form used for the Riemann–Hilbert correspondence. The parameters and the
+coefficient algebra `B` are an adaptation: the routes run the single-system arguments with
+constants uniform on a small parameter set and with values in the Banach space of bounded
+holomorphic functions of the parameter, and a statement with `B` is decided by its scalar part,
+the image under the residue character `B → ℂ`. The layers follow proof
 dependency: the formal layer feeds the sectorial layer, whose existence and uniqueness give the
 Stokes matrices; the classification layer glues sectorial data; the summability layer combines
-the existence theorem with the sibling roadmap's definitions.
+the existence theorem with the definitions of BorelSummabilityAndResurgence.
 
-The nearest roadmaps are these.
-[AsymptoticExpansions](../AsymptoticExpansions/README.md) supplies the asymptotic-expansion
-predicate (§1.1), Ritt's theorem on differentiating expansions in sectors (§1.5) and the
-Borel–Ritt theorem (§1.6). Its §10.4 owns the existence, uniqueness and Stokes multipliers
-(DLMF 2.7.17) of the second-order equation with an irregular singularity of rank one at
-infinity; after `z ↦ 1/z`, the companion system and a constant conjugation (§1.2) these are the
-case `n = 2`, `r = 1` of §§2.5, 2.6 and 3.1 here, which do not restate them. The sibling roadmap
-BorelSummabilityAndResurgence supplies sectors in logarithmic coordinates and Gevrey asymptotics
-(§2.1), the Cauchy–Heine and Ramis–Sibuya theorems (§2.6) and `k`-summability (§3.1), and leaves
-the summability of formal solutions of linear systems to this roadmap.
-[PainleveEquations](../PainleveEquations/README.md) owns the general Levelt–Turrittin
-decomposition over `ℂ((z))` with ramification (§1.1), and its §4.1 owns sectorial existence,
-the Stokes classification and the inverse construction in families for rank-two local types,
-which for a constant family contain the case `n = 2` of the formal isotropy (§1.3) and of
-§§2.3–2.6 and 4.1–4.2 here; this roadmap owns the unramified case with distinct leading
-eigenvalues in every rank `n`. [PadicDifferentialEquationsAndRigidCohomology][padic] owns the
-formal slopes and irregularity over `F((t))` (§RD.6.52a); nothing passes between it and this
-roadmap.
+The nearest roadmaps are these. [AsymptoticExpansions](../AsymptoticExpansions/README.md) supplies
+the asymptotic-expansion predicate (§1.1), Ritt's theorem on differentiating expansions in sectors
+(§1.5) and the Borel–Ritt theorem (§1.6), of which the routes of Layer 2 use the forms with values
+in a complete normed space. Its §10.4 owns the existence, uniqueness and Stokes multipliers (DLMF
+2.7.17) of the second-order equation with an irregular singularity of rank one at infinity; after
+`z ↦ 1/z`, the companion system and a constant conjugation (§1.2) these are the case `n = 2`,
+`r = 1` of §§2.5, 2.6 and 3.1 here, which do not restate them.
+[BorelSummabilityAndResurgence](../BorelSummabilityAndResurgence/README.md) supplies sectors in
+logarithmic coordinates and Gevrey asymptotics (§2.1), the Cauchy–Heine and Ramis–Sibuya theorems
+(§2.6) and `k`-summability (§3.1), all with values in a complex normed space, and leaves the
+summability of formal solutions of linear systems to this roadmap.
+[PainleveEquations](../PainleveEquations/README.md) owns the general Levelt–Turrittin decomposition
+over `ℂ((z))` with ramification (§1.1). Its §4.1 states, for its rank-two local types and in
+families with finite nilpotent thickenings, sectorial existence, overlap uniqueness, the formal
+isotropy, the Stokes classification and the inverse construction, and so duplicates the analytic
+core of this roadmap; each roadmap owns its own statements. The results here are stated so that
+their case `n = 2`, for a family over a parameter chart with values in a finite nilpotent thickening
+`B`, is the generic unramified case of that section, and PainleveEquations is a prospective consumer
+(*Downstream consumers*). [PadicDifferentialEquationsAndRigidCohomology][padic] owns the formal
+slopes and irregularity over `F((t))` (§RD.6.52a); nothing passes between it and this roadmap.
 
 ## How to read the build
 
-Layer 1 is formal algebra over `ℂ⟦X⟧` and `ℂ⸨X⸩`. Layers 2–4 are complex analysis on sectors,
-written in the logarithmic coordinate. Layer 5 is prose: it combines Layer 2 with the sibling
-roadmap's definition of `k`-summability. `Suggested.lean` states every
+Layer 1 is formal algebra over `R⟦X⟧` for a commutative ring `R` and over `ℂ⸨X⸩`. Layers 2–4 are
+complex analysis on sectors, written in the logarithmic coordinate, for holomorphic families with
+values in `B`. Layer 5 is prose, for a single system with `B = ℂ`: it combines Layer 2 with the
+definition of `k`-summability of BorelSummabilityAndResurgence. `Suggested.lean` states every
 headline with a Lean name together with every conclusion attached to it here; it is not an
 exhaustive acceptance test, and the prose headlines are targets of the same standing.
 
@@ -73,34 +88,56 @@ exhaustive acceptance test, and the prose headlines are targets of the same stan
   are the diagonal entries of `A(0)`, which is assumed diagonal with distinct entries in Layers
   2–4; a diagonalizable `A(0)` with distinct eigenvalues is reduced to this case by a constant
   conjugation (§1.2). Matrix asymptotics and derivatives are entrywise.
+- **Coefficients and families.** In Layer 1, `R` is a commutative ring, a `ℂ`-algebra for the
+  normal form, and "distinct leading eigenvalues" becomes "the differences `A(0)ᵢᵢ − A(0)ⱼⱼ`,
+  `i ≠ j`, are units of `R`"; for `R = ℂ` the two agree. In Layers 2–4, `B` is a
+  finite-dimensional local commutative `ℂ`-algebra with a complete norm making it a normed
+  algebra (`NormedCommRing`, `NormedAlgebra ℂ B`, `IsLocalRing`, `FiniteDimensional ℂ B`), so
+  `B = ℂ ⊕ 𝔪` with `𝔪` its nilpotent maximal ideal, and `χ : B →ₐ[ℂ] ℂ` is the residue character
+  with kernel `𝔪`; an element of `B` is a unit exactly when its image under `χ` is nonzero. A family
+  is `A : ℂ → P → Matrix ι ι B`, holomorphic in `(z, u)` on `{|z| < ρ} × U` with `U` open in a
+  finite-dimensional complex normed space `P`; the leading eigenvalues at `u` are
+  `χ(A(0, u)ᵢᵢ)`, assumed pairwise distinct at every `u ∈ U`, and `(T(u), Λ(u))` is the normal
+  form at `u` (`IsNormalFormFamily`). A single system is the family over a one-point `U` with
+  `B = ℂ` and `χ = id`; Layer 5 is stated only in that case.
 - **Gauge transformations.** `T` carries the system with matrix `B` to the one with matrix `A`
   when `z^(r+1) T′ = A T − T B` (`IsFormalGauge` for formal `T`); then `Y = T Y₀` solves the
   `A`-system when `Y₀` solves the `B`-system. A normal form is `diag(Λ₁, …, Λₙ)` with polynomials
   `Λⱼ` of degree at most `r`; its exponent is `L = (Λⱼ)_r` and its exponential part is
   `Q = −∑_{k<r} (Λⱼ)_k z^(k−r) / (r − k)` (`formalExponential`).
-- **Logarithmic coordinates.** As in BorelSummabilityAndResurgence §2.1, `z = exp ζ`, the sector
-  `a < arg z < b`, `0 < |z| < R` is `logSector a b R = {ζ | Re ζ < log R, a < Im ζ < b}`, so that
-  directions are real numbers and sectors of opening larger than `2π` are sets of complex
+- **Logarithmic coordinates.** As in
+  [BorelSummabilityAndResurgence](../BorelSummabilityAndResurgence/README.md) §2.1, `z = exp ζ`, the
+  sector `a < arg z < b`, `0 < |z| < R` is `logSector a b R = {ζ | Re ζ < log R, a < Im ζ < b}`, so
+  that directions are real numbers and sectors of opening larger than `2π` are sets of complex
   numbers. A solution `Y` of the system becomes `W(ζ) = Y(exp ζ)` with
   `dW/dζ = exp(−rζ) A(exp ζ) W`, and the gauge equation for a sectorial solution `F` reads
-  `dF/dζ = exp(−rζ) (A(exp ζ) F − F Λ(exp ζ))`. The term `cₙ zⁿ` is `exp(nζ) cₙ`.
+  `dF/dζ = exp(−rζ) (A(exp ζ) F − F Λ(exp ζ))`, where `Λ(exp ζ)` evaluates the polynomials with
+  coefficients in `B` at `exp ζ` (`evalAt`). The term `cₙ zⁿ` is `exp(nζ) cₙ`.
 - **Asymptotics on open sectors** hold on every closed proper subsector (Loday-Richaud,
-  Definition 1.1.1, p. 2): `HasSectorialExpansion a b c f` asks for the expansion along the
-  filter `logSubsectorFilter a' b'` of `Re ζ → −∞` with `a' ≤ Im ζ ≤ b'`, for all
-  `a < a' ≤ b' < b`.
+  Definition 1.1.1, p. 2), uniformly in the parameter: `HasSectorialExpansion a b U c f` asks for
+  the remainder bounds along the filter `logSubsectorFilter a' b'` of `Re ζ → −∞` with
+  `a' ≤ Im ζ ≤ b'`, for all `a < a' ≤ b' < b`, with one constant for all `u ∈ U`. At a single
+  parameter it is Tau Ceti's `Asymptotics.HasAsymptoticExpansion` in the scale `exp(nζ)`
+  (`hasSectorialExpansion_singleton_iff`).
 - **Directions.** With leading eigenvalues `ev`, the direction `α` is anti-Stokes
   (`IsAntiStokes`) when `r α ≡ arg(ev i − ev j) mod 2π` for some `ev i ≠ ev j`: there
   `exp(q_i − q_j) ≈ exp(−(ev i − ev j)/(r z^r))` decays fastest. The Stokes arc of `α` is the
   closed arc of length `π/r` bisected by `α`, on which `exp(q_i − q_j)` is flat in the interior;
   an open arc is generic (`IsGenericArc`) when it contains no Stokes arc (Loday-Richaud,
-  Definitions 3.3.5, 3.3.6, pp. 77–78, and 3.3.9, p. 79).
+  Definitions 3.3.5, 3.3.6, pp. 77–78, and 3.3.9, p. 79). For a family the leading eigenvalues
+  `ev u` move with `u`, and an arc is uniformly generic on `U` (`IsUniformlyGenericArc`) when a
+  slightly larger arc is generic for every `u ∈ U`, or when `ev` is constant on `U` and the arc is
+  generic for it. Since the eigenvalues are continuous in `u`, every arc generic for `ev u₀` with a
+  margin is uniformly generic on a small enough neighbourhood of `u₀`.
 - **Junk values.** `Real.log R` for `R ≤ 0` is junk, and every theorem that concludes on a sector
   assumes `0 < R ≤ ρ` (the radius of the disc of holomorphy of `A`) or produces `R > 0`; the
   monodromy theorem, which has no `ρ`, assumes `R > 0` and needs no holomorphy of `A`, since its
   hypotheses give the holomorphy of `W` and of the `F ν`. `π / r` at `r = 0` is `0`; every theorem
   that needs the irregular case assumes `1 ≤ r`. `taylorSeries` of a function not holomorphic at `0`
   is junk; it is used only under holomorphy hypotheses. The inverse `⁻¹` of a singular matrix is
-  junk; the monodromy theorem assumes the Stokes matrices invertible.
+  junk; the monodromy theorem assumes the Stokes matrices invertible. Every family theorem
+  concludes only at parameters in its set `U` or in a neighbourhood `V ⊆ U` it produces, so
+  values of `A` off `U` are never used.
 - **Namespace.** Implementations live in `TauCeti`; `Suggested.lean` states the prototypes in
   `TauCetiRoadmap.IrregularSingularitiesOfLinearSystems`.
 
@@ -108,23 +145,25 @@ exhaustive acceptance test, and the prose headlines are targets of the same stan
 
 ### 1.1 Gauge transformations and block splitting
 
-**Definitions.** `formalDeriv T` is the entrywise derivative of a matrix of power series;
-`IsFormalGauge r A B T` is `X^(r+1) • formalDeriv T = A * T − T * B`; `leadingBlock A p a` is
-the block of `A(0)` on the indices labelled `a` by a partition `p`.
+**Definitions.** Over a commutative ring `R`: `formalDeriv T` is the entrywise derivative of a
+matrix over `R⟦X⟧`; `IsFormalGauge r A B T` is `X^(r+1) • formalDeriv T = A * T − T * B`;
+`leadingBlock A p a` is the block of `A(0)` on the indices labelled `a` by a partition `p`.
 
-- **Formal block splitting** (`existsUnique_formalBlockSplitting`): let `r ≥ 1`, let `A(0)` be
-  block diagonal for a partition `p`, with pairwise coprime characteristic polynomials of the
-  blocks. Then there is exactly one pair `(T, B)` with `T(0) = 1`, every coefficient of positive
-  order of `T` block-off-diagonal, `B` block diagonal, and `IsFormalGauge r A B T`.
-  Adaptation of the formal block diagonalization of Wasow, §2.3, p. 16, to the irregular point,
-  with the homological system of Loday-Richaud, (3.8), p. 76.
+- **Formal block splitting** (`existsUnique_formalBlockSplitting`): over a commutative ring `R`,
+  let `r ≥ 1`, let `A(0)` be block diagonal for a partition `p`, with pairwise coprime
+  characteristic polynomials of the blocks. Then there is exactly one pair `(T, B)` with
+  `T(0) = 1`, every coefficient of positive order of `T` block-off-diagonal, `B` block diagonal,
+  and `IsFormalGauge r A B T`.
+  Adaptation of the formal block diagonalization of Wasow, §2.3, p. 16, to the irregular point
+  and to coefficients in `R`, with the homological system of Loday-Richaud, (3.8), p. 76.
 
 *Proof route.* Compare coefficients of `zᵏ`: the term of order `k` of `z^(r+1) T′` is
 `(k − r) T_{k−r}`, already known because `r ≥ 1`. The block-diagonal part of the equation gives
 `B_k` from `A_k` and earlier terms; the block-off-diagonal part is the Sylvester equation
 `A₀ T_k − T_k A₀ = known` on each pair of blocks, uniquely solvable because the blocks'
-characteristic polynomials are coprime (Bezout with `Matrix.aeval_self_charpoly`). Uniqueness is
-the same triangular recursion.
+characteristic polynomials are coprime: from `u p_a + v p_b = 1` and Cayley–Hamilton
+(`Matrix.aeval_self_charpoly`), `p_b` of the block `a` is invertible, and so is the Sylvester
+operator, over any commutative ring. Uniqueness is the same triangular recursion.
 
 *Needs:* Mathlib's `PowerSeries.derivative`, `Matrix.charpoly`, `Matrix.aeval_self_charpoly`.
 
@@ -158,22 +197,33 @@ the same triangular recursion.
 
 **Definition.** `normalFormMatrix Λ` is `diag(Λ₁, …, Λₙ)` as a matrix of power series.
 
-- **Formal normal form** (`existsUnique_formalNormalForm`): for `r ≥ 1` and `A(0)` diagonal with
-  distinct entries, there is exactly one pair `(T, Λ)` with `T(0) = 1`, `deg Λⱼ ≤ r` and
-  `IsFormalGauge r A (normalFormMatrix Λ) T`; then `Λⱼ(0) = A(0)ⱼⱼ`. Loday-Richaud, Theorem
-  3.3.1, p. 72, and the homological system (3.8), p. 76, in the unramified case with distinct
-  leading eigenvalues.
+- **Formal normal form** (`existsUnique_formalNormalForm`): over a commutative `ℂ`-algebra `R`,
+  for `r ≥ 1` and `A(0)` diagonal with `A(0)ᵢᵢ − A(0)ⱼⱼ` a unit of `R` for `i ≠ j`, there is
+  exactly one pair `(T, Λ)` with `T(0) = 1`, `deg Λⱼ ≤ r` and
+  `IsFormalGauge r A (normalFormMatrix Λ) T`; then `Λⱼ(0) = A(0)ⱼⱼ`. For `R = ℂ` this is
+  Loday-Richaud, Theorem 3.3.1, p. 72, and the homological system (3.8), p. 76, in the unramified
+  case with distinct leading eigenvalues; for general `R` it is an adaptation, by the proof route
+  below.
 - **Diagonalizable leading term** (prose target): if `A(0) = P D P⁻¹` with `D` diagonal with
   distinct entries, `P T`, with `T` the normal-form gauge of `P⁻¹ A P`, is the unique gauge of
   `A` to `diag(Λ)` with constant term `P`.
+- **Parameters** (prose target): if the coefficients of `A` are holomorphic functions of `u` in an
+  open set `U` with `A(0, u)` diagonal and pairwise distinct `χ(A(0, u)ᵢᵢ)`, the coefficients of
+  `T(u)` and `Λ(u)` are holomorphic in `u`: by the recursions of the proof route each is a
+  polynomial in the coefficients of `A`, the inverses of the differences and rational numbers.
 
-*Proof route.* Apply §1.1 with the partition into singletons: `B = diag(b₁, …, bₙ)`. The diagonal
-gauge `tⱼ = exp(∑_{k>r} (bⱼ)_k z^(k−r)/(k − r))` satisfies `z^(r+1) tⱼ′ = (bⱼ − Λⱼ) tⱼ` with `Λⱼ`
-the truncation of `bⱼ` at degree `r`, so `T · diag(t)` is a gauge to `diag(Λ)`. Uniqueness: for
-two solutions, `U = T⁻¹ T′` satisfies `z^(r+1) U′ = diag(Λ) U − U diag(Λ')` with `U(0) = 1`;
-entrywise the scalar argument of §1.3 over `ℂ⟦X⟧` gives `Λ = Λ'` on the diagonal and `U = 1`.
+*Proof route.* Apply §1.1 with the partition into singletons: the characteristic polynomials
+`x − A(0)ᵢᵢ` and `x − A(0)ⱼⱼ` are coprime exactly when the difference is a unit, and
+`B = diag(b₁, …, bₙ)`. The diagonal gauge `tⱼ = exp(∑_{k>r} (bⱼ)_k z^(k−r)/(k − r))`, which needs
+division by integers and so the `ℂ`-algebra structure, satisfies `z^(r+1) tⱼ′ = (bⱼ − Λⱼ) tⱼ` with
+`Λⱼ` the truncation of `bⱼ` at degree `r`, so `T · diag(t)` is a gauge to `diag(Λ)`. Uniqueness:
+for two solutions, `M = T⁻¹ T′` satisfies `z^(r+1) M′ = diag(Λ) M − M diag(Λ')` with `M(0) = 1`
+and `Λ(0) = Λ'(0) = diag A(0)`. Off the diagonal, `z^(r+1) Mᵢⱼ′ = (Λᵢ − Λ'ⱼ) Mᵢⱼ` with
+`Λᵢ(0) − Λ'ⱼ(0)` a unit, so the lowest coefficient of `Mᵢⱼ` is `0` and, inductively, all are. On
+the diagonal `Mᵢᵢ` is a unit and `z^(r+1) Mᵢᵢ′/Mᵢᵢ = Λᵢ − Λ'ᵢ` has order above `r` and degree at
+most `r`, so `Λᵢ = Λ'ᵢ` and `Mᵢᵢ′ = 0`, hence `Mᵢᵢ = 1` since `R` has no additive torsion.
 
-*Needs:* 1.1, 1.3; Mathlib's `PowerSeries.exp` composition and `Polynomial` coercions.
+*Needs:* 1.1; Mathlib's `PowerSeries.exp` composition and `Polynomial` coercions.
 
 **Checks.**
 - Euler system: `Λ = (−1, 0)`, `T₀₁ = Ê = ∑_{n≥0} (−1)ⁿ n! z^(n+1)` (coefficients
@@ -187,6 +237,13 @@ entrywise the scalar argument of §1.3 over `ℂ⟦X⟧` gives `Λ = Λ'` on the
 - Negative control: without the degree bound uniqueness fails. For the system of the previous
   Check, `(T, b)` and `(T diag(t), Λ)`, with `T` the §1.1 splitting, are two different pairs with
   constant term `1`, since `deg bⱼ > 1 = r`; for the Euler system `b = Λ` and they coincide.
+- Coefficients in the dual numbers `ℂ[ε]/(ε²)`: for `A = [[1 + ε, X], [0, 0]]` at `r = 1`, whose
+  leading difference `1 + ε` is a unit, `Λ = (1 + ε, 0)` and `T₀₁ = −∑_{n≥1} (n − 1)! (1 − nε) zⁿ`
+  (coefficients `−1 + ε, −1 + 2ε, −2 + 6ε, −6 + 24ε`); at `ε = 0` it is the series of §1.1.
+- Negative control for the unit hypothesis (`not_exists_formalNormalForm_dualNumber`): for
+  `A = [[ε, X], [0, 0]]` over the dual numbers the leading difference `ε` is nonzero but not a
+  unit, and there is no normal form with `deg Λⱼ ≤ 1`: the order-one equation of the entry
+  `(0, 1)` reads `ε t₁ + 1 = 0`.
 
 ### 1.3 Laurent solutions and formal classification
 
@@ -241,7 +298,8 @@ permutation matrix times `diag(X^mᵢ)` is a gauge. Isotropy: the scalar case en
 
 ### 1.5 The determinant of the gauge
 
-**Definition.** `IsConvergent f`: `‖fₙ‖ ≤ C Kⁿ` for some `C, K > 0`.
+**Definition.** `IsConvergent f`, for a power series over a normed ring: `‖fₙ‖ ≤ C Kⁿ` for some
+`C, K > 0`.
 
 - **Convergent determinant** (`isConvergent_det_of_isFormalGauge`): if `A` and `B` have
   convergent entries, `T(0) = 1` and `IsFormalGauge r A B T`, then `det T` is convergent, even
@@ -263,15 +321,21 @@ convergent series divisible by `X^(r+1)`, and `det T = exp ∫ (tr A − tr B)/X
 
 ### Dependencies
 
-Mathlib's power series, Laurent series and characteristic polynomials.
+Mathlib's power series, Laurent series and characteristic polynomials. §§1.3–1.5 are stated over
+`ℂ`; Layers 2–4 use §1.2 over `B`.
 
 ## Layer 2: sectorial solutions
 
 ### 2.1 Sectors, expansions and flatness
 
 **Definitions.** `logSector a b R` (verbatim local copy from BorelSummabilityAndResurgence §2.1);
-`logSubsectorFilter a b`; `HasSectorialExpansion a b c f` (Conventions).
+`logSubsectorFilter a b`; `HasSectorialExpansion a b U c f`, the expansion uniform in `u ∈ U`
+(Conventions).
 
+- **One parameter** (`hasSectorialExpansion_singleton_iff`): for `U = {u}`,
+  `HasSectorialExpansion a b {u} c f` holds exactly when, on every closed proper subarc `[a', b']`,
+  `f(·, u)` has Tau Ceti's asymptotic expansion `Asymptotics.HasAsymptoticExpansion` with
+  coefficients `c(·, u)` along `logSubsectorFilter a' b'` in the scale `exp(nζ)`. Proof route below.
 - **Flat exponentials** (`isFlat_cexp_iff`): for `r ≥ 1`, `exp(a z^(−r)) z^μ` is `O(z^N)` for
   every `N` on the closed arc `[φ₁, φ₂]` exactly when `Re(a exp(−i r φ)) < 0` for every `φ` in the
   arc.
@@ -284,16 +348,25 @@ Mathlib's power series, Laurent series and characteristic polynomials.
   `exp(q_i − q_j) z^(L_i − L_j)`; the closed-arc form of `isFlat_cexp_iff` does not extend to such
   `q`: at `r = 2`, `exp(i/z² − 1/z)` has modulus `exp(−1/|z|)` at the direction `0`, flat on the
   closed arc `[0, 0]`, although `Re(i) = 0` there.
+- **Flatness with coefficients in `B`** (prose target): for `q` a polynomial in `1/z` with
+  coefficients in `B` and `μ ∈ B`, `exp(q(z)) z^μ` (that is `exp(q(e^ζ) + μζ)`) is flat on a closed
+  subarc exactly when `exp(χ q(z)) z^(χ μ)` is: the quotient is `exp(n(ζ))` with `n` a polynomial in
+  `e^(−ζ)` and `ζ` with coefficients in the nilpotent ideal `𝔪`, a polynomial in `e^(−ζ)` and `ζ`
+  itself, which a flat exponential absorbs. Hence the open-arc criterion holds with `a` replaced by
+  `χ a`. Proof route: expand `exp(n)` as a finite sum.
 
-*Proof route.* `|exp(a e^(−rζ))| = exp(e^(−r Re ζ) Re(a e^(−i r Im ζ)))`; on a compact arc with
-negative maximum `−c`, the bound `exp(−c e^(−r x)) ≤ C_N e^(N x)` holds as `x → −∞`; at a
-direction with `Re = 0` the modulus along the ray is `|z^μ|`, not flat. Open-arc criterion: the
-lower terms of `q` are `O(|z|^(1−r))`, so on a closed subarc where the maximum of
-`Re(a e^(−irφ))` is `−c < 0`, `|exp(q) z^μ| ≤ exp(−c |z|^(−r)/2)` for small `|z|`; conversely
-the zeros of `Re(a e^(−irφ))` are simple, so a zero in the open arc has directions of positive
-real part on one side, inside the arc, where the modulus grows.
+*Proof route.* One parameter: the product filter with `𝓟 {u}` is the image of the filter in `ζ`, so
+the two `O`-statements are the same. Flat exponentials:
+`|exp(a e^(−rζ))| = exp(e^(−r Re ζ) Re(a e^(−i r Im ζ)))`; on a compact arc with negative maximum
+`−c`, the bound `exp(−c e^(−r x)) ≤ C_N e^(N x)` holds as `x → −∞`; at a direction with `Re = 0` the
+modulus along the ray is `|z^μ|`, not flat. Open-arc criterion: the lower terms of `q` are
+`O(|z|^(1−r))`, so on a closed subarc where the maximum of `Re(a e^(−irφ))` is `−c < 0`,
+`|exp(q) z^μ| ≤ exp(−c |z|^(−r)/2)` for small `|z|`; conversely the zeros of `Re(a e^(−irφ))` are
+simple, so a zero in the open arc has directions of positive real part on one side, inside the arc,
+where the modulus grows.
 
-*Needs:* Mathlib's `Real.isBigO_exp_comp_exp_comp`.
+*Needs:* Tau Ceti's `Asymptotics.HasAsymptoticExpansion`
+(`TauCeti/Analysis/Asymptotics/Expansion/Basic.lean`); Mathlib's `Real.isBigO_exp_comp_exp_comp`.
 
 **Checks.**
 - `logSector 0 1 1` contains `−1 + 0.5i` and not `−1 + 1.5i`; `logSector a b R` is empty when
@@ -306,6 +379,13 @@ real part on one side, inside the arc, where the modulus grows.
 - `HasSectorialExpansion` of a holomorphic function at `0` holds with its Taylor coefficients on
   every sector; negative control (proper subsectors): `exp(−1/z)` has the zero expansion on
   `(−π/2, π/2)` but not uniformly up to the boundary, where `|exp(−1/z)| = 1`.
+- Uniformity in the parameter: `exp(u z)` has the expansion `∑ uⁿ zⁿ/n!` uniformly on the bounded
+  set `U = {|u| < 1}`; negative control: `z/(z + u)` has an expansion on `(−π/2, π/2)` at every
+  `u` of the disc `U = {|u − 1| < 1}`, but not uniformly, since at `u = |z| ∈ U` the remainder
+  after `N = 1` terms is `z/(z + u) = 1/2`, not `O(|z|)`.
+- `exp(ε/z)` over the dual numbers is `1 + ε/z`, flat on no arc, as `exp(χ(ε)/z) = 1` is not;
+  `exp((−1 + ε)/z) = exp(−1/z)(1 + ε/z)` is flat on closed subarcs of `(−π/2, π/2)`, as
+  `exp(−1/z)` is.
 - Flatness at `φ = π` of `exp(1/z) z^(0.3 + 0.2i)`: ratio to `|z|^20` is `1.1·10⁻²²` at
   `Re ζ = −5`; at `φ = π/2` the ratio to `|z|` grows (`24.2`, `801` at `Re ζ = −5, −10`).
 - Negative control for `r ≥ 1`: at `r = 0`, `exp(a + μζ)` with `a = −1`, `μ = 0.3 + 0.2i` is not
@@ -314,7 +394,9 @@ real part on one side, inside the arc, where the modulus grows.
 
 ### 2.2 Anti-Stokes directions and generic arcs
 
-**Definitions.** `IsAntiStokes r ev α`; `IsGenericArc r ev a b` (Conventions).
+**Definitions.** `IsAntiStokes r ev α`; `IsGenericArc r ev a b`;
+`IsUniformlyGenericArc r ev U a b` for leading eigenvalues `ev u` depending on `u ∈ U`
+(Conventions).
 
 - **Short arcs are generic** (prose target): every open arc of length at most `π/r` is generic
   (Loday-Richaud, proof of Corollary 3.4.2 (iii), p. 88).
@@ -338,28 +420,47 @@ direction strictly between `α` and `α⁺`. The anti-Stokes directions of the p
 - Every open arc of length `π` is generic for the Euler system (140 centres tested).
 - With `ev` constant there is no anti-Stokes direction and every arc is generic; this is why the
   existence theorem assumes distinct leading eigenvalues.
+- For a constant family, `IsUniformlyGenericArc r (fun _ => ev) U a b` is `IsGenericArc r ev a b`
+  for nonempty `U`, through its second alternative.
+- Leading eigenvalues `(0, 1 + u/2)` on `U = {|u| < 1}`, `r = 1`: the arc `(−π/6, 7π/6)` of
+  opening `4π/3` is uniformly generic with margin `ε = 10⁻³` (`isUniformlyGenericArc_noCollision`;
+  `10⁵` sampled parameters), since the anti-Stokes directions stay within `π/6` of `0` and `π`.
+- Negative control, colliding eigenvalues (`not_isUniformlyGenericArc_collision`): for
+  `(0, u)` on the same `U`, which collide at `u = 0`, the same arc is not uniformly generic: at
+  `u = −i/2` the anti-Stokes direction `π/2` has its Stokes arc `[0, π]` inside it, and as `u`
+  turns around `0` every direction is anti-Stokes.
 
 ### 2.3 Local existence
 
-**Definitions.** `taylorSeries f`, `taylorMatrix A`; `IsSectorialSolution r A Λ T a b R F`: `F`
-solves the gauge equation on `logSector a b R` and `HasSectorialExpansion a b` holds with the
-entries of `T`.
+**Definitions.** `taylorSeries f`, `taylorMatrix A` for `B`-valued functions; `evalAt Λ z`, the
+value of a polynomial with coefficients in `B` at `z ∈ ℂ`; `IsNormalFormFamily r ρ U χ A T Λ`, the
+standing hypotheses of Layers 2–4 (`r ≥ 1`, `ρ > 0`, `U` open, `A` holomorphic in `(z, u)` on
+`{|z| < ρ} × U`, `A(0, u)` diagonal with pairwise distinct `χ(A(0, u)ᵢᵢ)`, and `(T(u), Λ(u))` the
+normal form of §1.2 of the Taylor series of `A(·, u)` at each `u ∈ U`);
+`IsSectorialSolution r U A Λ T a b R F`: `F` is holomorphic in `(ζ, u)` on
+`logSector a b R × U`, solves the gauge equation at each `u ∈ U`, and
+`HasSectorialExpansion a b U` holds with the entries of `T`.
 
-- **Local existence** (`exists_local_sectorialSolution`): for `r ≥ 1`, `A` holomorphic on a disc
-  with `A(0)` diagonal with distinct entries, and `(T, Λ)` the normal form of the Taylor series of
-  `A`, every direction `θ` bisects an arc `(θ − δ, θ + δ)`, `δ > 0`, carrying a sectorial solution
-  on `logSector (θ − δ) (θ + δ) R` for some `R > 0`. Adaptation of Wasow, Definitions 3.3-1 and
-  3.3-2 and Theorem 3.3-1 with its proof, pp. 42–44, from the parameter `ε → 0` on a compact
-  accessible domain to the variable `z → 0` on a narrow sector; Sabbah, Theorem 12.5, p. 181,
-  states the local lifting at each direction (statement only), and Loday-Richaud, Corollary 3.4.5
-  (i), p. 90, states it for systems through Theorem 3.4.1, whose proof is not used here.
+- **Local existence** (`exists_local_sectorialSolution`): under `IsNormalFormFamily`, for every
+  `u₀ ∈ U` and every direction `θ` there are `δ > 0`, a neighbourhood `V ⊆ U` of `u₀` and `R > 0`
+  with a family of sectorial solutions over `V` on `logSector (θ − δ) (θ + δ) R`. Adaptation of
+  Wasow, Definitions 3.3-1 and 3.3-2 and Theorem 3.3-1 with its proof, pp. 42–44, from the parameter
+  `ε → 0` on a compact accessible domain to the variable `z → 0` on a narrow sector; Sabbah, Theorem
+  12.5, p. 181, states the local lifting at each direction (statement only), and Loday-Richaud,
+  Corollary 3.4.5 (i), p. 90, states it for systems through Theorem 3.4.1, whose proof is not used
+  here; the parameters and the algebra `B` are a further adaptation, by the proof route below.
 - **Actual fundamental solution** (prose target): for a sectorial solution `F`,
-  `F(ζ) formalExponential r Λ ζ` solves `dW/dζ = exp(−rζ) A(exp ζ) W` on the sector, and `F` is
-  invertible at every point of the sector.
+  `F(ζ, u) formalExponential r Λ(u) ζ` solves `dW/dζ = exp(−rζ) A(exp ζ, u) W` on the sector, and
+  `F(ζ, u)` is invertible at every point of the sector.
 
-*Proof route.* Borel–Ritt (AsymptoticExpansions §1.6, after `z ↦ 1/z`, entrywise) gives `G`
-holomorphic on a sector of opening less than `2π` about `θ` with expansion `T`; Ritt's theorem
-(AsymptoticExpansions §1.5) differentiates the expansion, so by §1.2 the defect
+*Proof route.* Shrink `U` to a ball `V` about `u₀` with compact closure in `U`, on which the
+coefficients `Tₙ(u)` are bounded holomorphic functions (§1.2, parameters), and let
+`E = 𝒪_b(V, Matrix ι ι B)` be the Banach space of bounded holomorphic functions on `V` with the
+sup norm. Borel–Ritt with coefficients in the complete space `E` (AsymptoticExpansions §1.6, after
+`z ↦ 1/z`) gives `G` holomorphic on a sector of opening less than `2π` about `θ` with
+expansion `T`, uniformly in `u ∈ V`; Ritt's theorem with values in `E` (AsymptoticExpansions §1.5;
+Tau Ceti's `Asymptotics.isBigO_deriv_of_isBigO_sector`, `TauCeti/Analysis/Asymptotics/Ritt.lean`)
+differentiates the expansion, so by §1.2 the defect
 `K = z^(r+1) G′ − A G + G Λ` has the zero expansion, and `G` is invertible for small `|z|`. Put
 `F = G (1 + H)`; then `z^(r+1) H′ = Λ H − H Λ − G⁻¹ K (1 + H)`, a linear equation for each column
 of `H` separately, which variation of parameters turns into Wasow's vector integral equation
@@ -376,12 +477,20 @@ followed by the arc `|t| = |z|`, on which `Re q_jk` decreases. The paths have
 bounded length, the kernel is bounded on them, and the integrand is `O(|t|^N)` for every `N`, so
 for small `R` the operator is a contraction in the sup norm (Wasow (3.3-12)–(3.3-13)); its fixed
 point `H` is flat, because on the parts of a path with `|t| ≥ 2^(1/r) |z|` the kernel is at most
-`exp(−c |z|^(−r))` and on the rest the integrand is `O(|z|^N)`. Fundamental solution: by
+`exp(−c |z|^(−r))` and on the rest the integrand is `O(|z|^N)`. With parameters: the paths
+depend on `ev j − ev k` only through the sign pattern of `g` on the closed arc, which is locally
+constant in `u` once `δ` is small for `u₀` and `V` is shrunk; the kernel bounds, the contraction
+constant and the flatness constants are then uniform in `u ∈ V`, the integrand is holomorphic in
+`u`, and the fixed point is holomorphic in `(ζ, u)` as a uniform limit of holomorphic iterates.
+With coefficients in `B`, `exp(q_jk)` is `exp(χ q_jk)` times a polynomial in `1/z` and `log z`
+with nilpotent coefficients (§2.1, flatness with coefficients in `B`), which only changes the
+constants. Fundamental solution: by
 Liouville's formula `det(F E)` solves a scalar linear equation, so it vanishes nowhere on the
 connected sector unless it vanishes identically, and `F → 1`.
 
-*Needs:* 1.2, 1.4, 2.1; AsymptoticExpansions §§1.5, 1.6; Mathlib's interval integrals and the
-contraction mapping theorem.
+*Needs:* 1.2, 1.4, 2.1; AsymptoticExpansions §§1.5, 1.6 (with values in a complete normed
+space); Tau Ceti's Ritt theorem; Mathlib's interval integrals and the contraction mapping
+theorem.
 
 **Checks.**
 - `taylorSeries exp` has coefficients `1/n!`; `taylorSeries` of a polynomial is the polynomial.
@@ -395,16 +504,28 @@ contraction mapping theorem.
   `6.6·10⁻³⁶` at `z = 0.1 e^(0.4i)`), so `[[1, f], [0, 1]]` is a sectorial solution on
   `(−3π/2, 3π/2)`; the Laplace integral along the ray of angle `θ′ ≠ π` (mod `2π`) gives a local
   solution about every direction within `π/2` of `θ′`.
+- `evalAt (C b) z = b`, `evalAt X z = z • 1`, and for `B = ℂ` `evalAt Λ z` is `Λ.eval z`.
+- `IsNormalFormFamily` for a constant family with `B = ℂ` is the conjunction of the hypotheses on a
+  single system: `A` holomorphic on the disc, `A(0)` diagonal with distinct entries, `(T, Λ)` the
+  normal form.
+- Family Euler system `A(z, u) = [[−u, z], [0, 0]]` on `U = {|u − 1| < 1/2}`: `Λ(u) = (−u, 0)`,
+  `T₀₁(u) = ∑_{n≥1} (−1)^(n−1) (n − 1)! u⁻ⁿ zⁿ` (recursion checked through `n = 8` at
+  `u = 1.2 + 0.3i`), with sums `∫₀^(∞ e^(iθ′)) e^(−ξ/z)/(u + ξ) dξ` along rays avoiding `−u`.
+- Negative controls for `IsNormalFormFamily`: the dual-number system `[[ε, z], [0, 0]]` fails
+  the distinctness hypothesis, since `χ(ε) = χ(0)`; the family `[[u, z], [0, 0]]` fails it on any
+  `U` containing `0`.
 
 ### 2.4 Gluing on a generic arc
 
 - **Gluing** (`exists_sectorialSolution_of_chain`): with the hypotheses of §2.3, let `F ν` be
-  sectorial solutions on `logSector (a ν) (b ν) R`, `ν ≤ m`, with `0 < R ≤ ρ`, on arcs whose ends
-  increase and whose consecutive members overlap, and let the union `(a 0, b m)` be generic.
-  Then there is one sectorial solution on `logSector (a 0) (b m) R`. Adaptation of Loday-Richaud,
-  Lemma 3.5.13, p. 104, with its proof, pp. 104–105, and the moving of factors along a covering
-  that follows it, p. 105, in the single-level case; the remark after the proof of Lemma 3.4.3,
-  p. 89, states the conclusion ("any generic arc is convenient").
+  families of sectorial solutions over `U` on `logSector (a ν) (b ν) R`, `ν ≤ m`, with `0 < R ≤ ρ`,
+  on arcs whose ends increase and whose consecutive members overlap, and let the union `(a 0, b m)`
+  be uniformly generic on `U` for the leading eigenvalues `χ(A(0, u)ᵢᵢ)`. Then every `u₀ ∈ U` has a
+  neighbourhood `V ⊆ U` with one family of sectorial solutions over `V` on
+  `logSector (a 0) (b m) R`. Adaptation of Loday-Richaud, Lemma 3.5.13, p. 104, with its proof, pp.
+  104–105, and the moving of factors along a covering that follows it, p. 105, in the single-level
+  case; the remark after the proof of Lemma 3.4.3, p. 89, states the conclusion ("any generic arc is
+  convenient").
 
 *Proof route.* Induction on `m`; a sub-arc of a generic arc is generic, so it suffices to glue
 `G` on `(a 0, b (m−1))` to `F m` on `(a m, b m)` across the overlap `O = (a m, b (m−1))`. There
@@ -421,7 +542,15 @@ pp. 104–105; inverting first reverses the order of the factors): `C = C_L C_R`
 respectively on `(a m, b m)`. Then `G E C_L E⁻¹` and `F m E C_R⁻¹ E⁻¹` are still sectorial
 solutions (the factors solve `z^(r+1) U′ = Λ U − U Λ` and are asymptotic to `1` on their arcs),
 they agree on `O`, and they glue; a closed subarc of `(a 0, b m)` splits at a direction of `O`
-into closed subarcs of the two arcs.
+into closed subarcs of the two arcs. With parameters, `C(u)` is holomorphic in `u` (a product of
+holomorphic matrices), and its zero pattern at each `u` is decided by the scalar parts `χ(ev)`
+(§2.1, flatness with coefficients in `B`). Take the margin `ε` of uniform genericity and `V` so
+small that the anti-Stokes directions move by less than `ε/2` on `V`; then the side, `C_L` or
+`C_R`, to which a pair goes can be fixed at `u₀`, an entry vanishes at the parameters where its
+pair is not flat on `O`, and where it does not vanish the exponential decays on closed subarcs
+of its side with constants independent of `u`. The peeling uses only ring operations, so `C_L`,
+`C_R` are holomorphic in `u` and the glued family is uniform on `V`. For the second alternative
+of `IsUniformlyGenericArc` the anti-Stokes directions do not move.
 
 *Needs:* 1.4, 2.1, 2.2, 2.3; Mathlib's `Convex.is_const_of_fderivWithin_eq_zero`.
 
@@ -440,13 +569,14 @@ into closed subarcs of the two arcs.
 
 ### 2.5 The main asymptotic existence theorem
 
-- **Main asymptotic existence theorem** (`exists_sectorialSolution`): with the hypotheses of
-  §2.3, for every generic arc `(a, b)` there are `R > 0` and a sectorial solution `F` on
-  `logSector a b R` with, on every proper subsector, the Gevrey bound of order `1/r`
-  `‖F − ∑_{n<N} Tₙ zⁿ‖ ≤ C Kᴺ (N!)^(1/r) |z|ᴺ` entrywise for all `N`, the form of
-  BorelSummabilityAndResurgence §2.1. Adaptation: the existence part is Loday-Richaud,
-  Corollary 3.4.5, p. 90, with the remark on p. 89 that any generic arc is convenient; the
-  Gevrey part is the argument by which Loday-Richaud derives the Maillet–Ramis theorem from the
+- **Main asymptotic existence theorem** (`exists_sectorialSolution`): with the hypotheses of §2.3,
+  for every arc `(a, b)` uniformly generic on `U` and every `u₀ ∈ U` there are a neighbourhood
+  `V ⊆ U` of `u₀`, `R > 0` and a family of sectorial solutions `F` over `V` on `logSector a b R`
+  with, on every proper subsector, the Gevrey bound of order `1/r`
+  `‖F(·, u) − ∑_{n<N} Tₙ(u) zⁿ‖ ≤ C Kᴺ (N!)^(1/r) |z|ᴺ` entrywise for all `N` and all `u ∈ V`, the
+  form of BorelSummabilityAndResurgence §2.1. Adaptation: the existence part is Loday-Richaud,
+  Corollary 3.4.5, p. 90, with the remark on p. 89 that any generic arc is convenient; the Gevrey
+  part is the argument by which Loday-Richaud derives the Maillet–Ramis theorem from the
   Ramis–Sibuya theorem, p. 142, carried over to systems.
 
 *Proof route.* Existence: cover the closure of `(a, b)` by finitely many local sectors (§2.3)
@@ -461,7 +591,8 @@ exponentials `exp(q_i − q_j) z^(L_i − L_j)` with `Re((ev i − ev j) e^(−i
 hence `≥ c > 0` on its closed subarcs, so they are exponentially flat of order `r` on proper
 subsectors (§2.1, open-arc criterion); the same holds across the wrap, where the last solution meets
 the first one turned by `2π`. BorelSummabilityAndResurgence §2.6 (the Ramis–Sibuya theorem with
-`k = r` and `ρ = R`, entrywise in `ℂ`) gives a Gevrey series to which `F` is Gevrey asymptotic of
+`k = r` and `ρ = R`, entrywise with values in the complete space `𝒪_b(V, B)`, which makes the
+constants uniform in `u ∈ V`) gives a Gevrey series to which `F` is Gevrey asymptotic of
 order `1/r` on `I`; it is `T` because Poincaré coefficients are unique. Finitely many subarcs `I`
 give the bound on the proper subsector.
 
@@ -472,19 +603,24 @@ give the bound on the proper subsector.
   most `0.389 · 3ᴺ N! |z|ᴺ` for `N < 15`, `|z| ∈ {0.05, 0.1, 0.2}`.
 - `(−π/2, 3π/2)` is a generic arc of the Euler system on which the Borel sum is the sectorial
   solution; `(π/2 − 0.3, 3π/2 + 0.3)` is not generic and carries none (§2.4).
+- Family Euler system on `U = {|u − 1| < 1/2}` (§2.3): the anti-Stokes directions `arg u` and
+  `arg(−u)` stay within `π/6` of `0` and `π`, so `(−π/4, 5π/4)` is uniformly generic with margin
+  `π/12`, and the Laplace sums in the directions of that arc form one family of sectorial
+  solutions on it.
 
 ### 2.6 Uniqueness
 
-- **Uniqueness on wide sectors** (`sectorialSolution_unique`): for `0 < R ≤ ρ`, two sectorial
-  solutions on `logSector a b R` with `b − a > π/r` coincide. Loday-Richaud, p. 103 (no
-  exponential of order `r` is flat on an arc larger than `π/r`).
+- **Uniqueness on wide sectors** (`sectorialSolution_unique`): for `0 < R ≤ ρ`, two families of
+  sectorial solutions over `U` on `logSector a b R` with `b − a > π/r` coincide at every `u ∈ U`.
+  Loday-Richaud, p. 103 (no exponential of order `r` is flat on an arc larger than `π/r`).
 - **Non-uniqueness on arcs of opening `π/r`** (prose Check): for the Euler system,
   `[[1, f + c exp(1/z)], [0, 1]]` is a sectorial solution on `(π/2, 3π/2)` for every `c`.
 
 *Proof route.* By the computation in the route of §2.4, `F₁⁻¹ F₂ = E C E⁻¹` with `C` constant;
 entry `(i, j)` is `C_ij exp(q_i − q_j) z^(L_i − L_j)`, asymptotic to `δ_ij`. Off the diagonal it
 would be flat on an open arc longer than `π/r`, so `C_ij = 0` by the open-arc criterion of
-§2.1; on the diagonal `C_ii = 1`.
+§2.1, applied at each `u` with the scalar parts (§2.1, flatness with coefficients in `B`); on the
+diagonal `C_ii = 1`.
 
 *Needs:* 2.1, 2.3, 2.4.
 
@@ -496,14 +632,17 @@ would be flat on an open arc longer than `π/r`, so `C_ij = 0` by the open-arc c
 ### 2.7 Expansions of solutions are formal solutions
 
 - **Formal side of a sectorial solution** (`sectorialExpansion_eq_formalNormalForm`): for
-  `0 < R ≤ ρ`, a solution of the gauge equation on `logSector a b R` with `a < b` and an
-  asymptotic expansion `c` whose constant term is `1` has `c = T`. Loday-Richaud,
-  Proposition 1.1.9, p. 11 (the Taylor map is a morphism of differential algebras).
+  `0 < R ≤ ρ`, a family of solutions of the gauge equation on `logSector a b R` with `a < b` and an
+  asymptotic expansion `c(u)`, uniform in `u ∈ U`, whose constant term is `1` has `c(u) = T(u)` at
+  every `u ∈ U`. Loday-Richaud, Proposition 1.1.9, p. 11 (the Taylor map is a morphism of
+  differential algebras).
 
-*Proof route.* Differentiate the expansion termwise (AsymptoticExpansions §1.5, Ritt's theorem,
-in the logarithmic coordinate), so `c` solves the formal gauge equation; uniqueness in §1.2.
+*Proof route.* At each `u`, by `hasSectorialExpansion_singleton_iff` the expansion is Tau Ceti's;
+differentiate it termwise (AsymptoticExpansions §1.5, Ritt's theorem, in the logarithmic
+coordinate), so `c(u)` solves the formal gauge equation over `B`; uniqueness in §1.2 over `B`,
+whose leading differences are units because their residues are nonzero.
 
-*Needs:* 1.2; AsymptoticExpansions §1.1 (`HasAsymptoticExpansion`, local copy), §1.5.
+*Needs:* 1.2, 2.1; AsymptoticExpansions §1.5 and Tau Ceti's Ritt theorem.
 
 **Checks.**
 - Negative control for `c 0 = 1`: `F = 0` solves the gauge equation with expansion `0`; and for
@@ -511,12 +650,14 @@ in the logarithmic coordinate), so `c` solves the formal gauge equation; uniquen
 
 ### 2.8 The Gevrey order of the formal gauge
 
-- **Gevrey order `1/r`** (`norm_coeff_formalNormalForm_le`): with the hypotheses of §2.3, the
-  normal-form gauge satisfies `‖Tₙ‖ ≤ C Kⁿ (n!)^(1/r)` entrywise. Adaptation: Loday-Richaud,
-  Theorem 4.2.7 (Maillet–Ramis), p. 129, is the scalar analogue, and its derivation from the
-  Ramis–Sibuya theorem on p. 142 is the route.
+- **Gevrey order `1/r`** (`norm_coeff_formalNormalForm_le`): with the hypotheses of §2.3, at every
+  `u ∈ U` the normal-form gauge satisfies `‖Tₙ(u)‖ ≤ C Kⁿ (n!)^(1/r)` entrywise. Adaptation:
+  Loday-Richaud, Theorem 4.2.7 (Maillet–Ramis), p. 129, is the scalar analogue, and its derivation
+  from the Ramis–Sibuya theorem on p. 142 is the route.
 
-*Proof route.* Apply the existence part of §2.5 to the arc `(0, π/r)`, generic by §2.2, and the
+*Proof route.* Apply the existence part of §2.5 at `u` to the arc `(0, π/(2r))`: with a margin
+`ε < π/(4r)` it stays shorter than `π/r`, so it is generic for every parameter (§2.2) and
+uniformly generic on `U`. Use the
 Gevrey part on a proper subsector: each entry of `F` is Gevrey asymptotic of order `1/r` to the
 entry of `T` in the sense of BorelSummabilityAndResurgence §2.1, and its theorem that the
 series of a Gevrey asymptotic function is Gevrey (Loday-Richaud, Proposition 1.2.10, p. 17)
@@ -535,29 +676,34 @@ maximum of the constants over the finitely many entries and make them positive.
 
 ### Dependencies
 
-Layer 1; BorelSummabilityAndResurgence §§2.1, 2.6; AsymptoticExpansions §§1.1, 1.5, 1.6.
+Layer 1; BorelSummabilityAndResurgence §§2.1, 2.6; AsymptoticExpansions §§1.5, 1.6; Tau Ceti's
+asymptotic expansions and Ritt theorem.
 
 ## Layer 3: the Stokes phenomenon
 
 ### 3.1 Stokes matrices
 
-**Definitions.** `formalExponential r Λ ζ` (§1.4); `IsStokesMatrix r Λ a₁ b₁ a₂ b₂ R F₁ F₂ S`:
-`F₂ E = F₁ E S` on the common part of the two sectors.
+**Definitions.** `formalExponential r Λ ζ` (§1.4), with values in `B` through the exponential
+of the Banach algebra; `IsStokesMatrix r U Λ a₁ b₁ a₂ b₂ R F₁ F₂ S`: `F₂ E = F₁ E S` on the common
+part of the two sectors at every `u ∈ U`.
 
-- **Stokes matrices** (`existsUnique_stokesMatrix`): for `0 < R ≤ ρ` and sectorial solutions `F₁`,
-  `F₂` on overlapping sectors of radius `R` there is exactly one `S` with `IsStokesMatrix`; it has
-  unit diagonal, `det S = 1`, and `S_ij ≠ 0` for `i ≠ j` only if `Re((ev i − ev j) e^(−i r φ)) > 0`
-  at every direction `φ` of the overlap. Loday-Richaud, (3.15)–(3.16), p. 99, Proposition 3.5.8,
-  p. 100, and Theorem 3.5.14 with the remark after it, p. 106. "Stokes matrix" is meant here in
-  the wide sense of that remark (any two overlapping sectorial solutions); Loday-Richaud reserves
-  the term for the matrices attached to anti-Stokes directions, which are those of §3.2.
+- **Stokes matrices** (`existsUnique_stokesMatrix`): for `0 < R ≤ ρ` and families of sectorial
+  solutions `F₁`, `F₂` over `U` on overlapping sectors of radius `R` there is exactly one family
+  `S(u)`, `u ∈ U`, with `IsStokesMatrix`; it is holomorphic in `u`, and at every `u` it has unit
+  diagonal, `det S = 1`, and `S_ij ≠ 0` for `i ≠ j` only if `Re((ev i − ev j) e^(−i r φ)) > 0` at
+  every direction `φ` of the overlap, with `ev = χ(A(0, u)ᵢᵢ)`. Loday-Richaud, (3.15)–(3.16), p. 99,
+  Proposition 3.5.8, p. 100, and Theorem 3.5.14 with the remark after it, p. 106. "Stokes matrix" is
+  meant here in the wide sense of that remark (any two overlapping sectorial solutions);
+  Loday-Richaud reserves the term for the matrices attached to anti-Stokes directions, which are
+  those of §3.2.
 
 *Proof route.* The computation in the route of §2.4. `F₁ E` and `F₂ E` are fundamental solutions on
 the convex overlap (§2.3), so `(F₁ E)⁻¹ F₂ E` has zero derivative and is constant
 (`Convex.is_const_of_fderivWithin_eq_zero`). The entries of `E S E⁻¹ = F₁⁻¹ F₂` are asymptotic to
 `δ_ij`; the open-arc criterion of §2.1 gives the zero pattern, and the unit diagonal follows.
 Ordering the indices by `Re(ev i e^(−i r φ))` at one direction of the overlap makes `S`
-unitriangular, so `det S = 1` (`Matrix.BlockTriangular.det`).
+unitriangular, so `det S = 1` (`Matrix.BlockTriangular.det`). Holomorphy in `u`:
+`S = E⁻¹ F₁⁻¹ F₂ E` at one fixed `ζ` of the overlap, a product of functions holomorphic in `u`.
 
 *Needs:* 1.4, 2.1, 2.3.
 
@@ -571,10 +717,15 @@ unitriangular, so `det S = 1` (`Matrix.BlockTriangular.det`).
   only for `S = 2`, whose diagonal is not `1`, so the unit diagonal comes from the common
   expansion; it holds for every `S` when the sectors are disjoint, which is why the theorem
   assumes overlap.
+- Family Euler system on `U = {|u − 1| < 1/2}` (§2.3): across `arg(−u)`, `S₀₁(u) = −2πi` for every
+  `u`, a constant and so holomorphic family (to 39 digits at `u = 1, 1.2 + 0.3i, 0.7 − 0.2i`, from
+  the Laplace sums at angles `arg(−u) ± 0.3` at `z = 0.1 e^(i arg(−u))`), while the direction
+  where the jump occurs moves with `u`.
 - `formalExponential 1 (−1, 0) ζ = diag(exp(e^(−ζ)), 1)`, i.e. `diag(exp(1/z), 1)`;
   `formalExponential 0 Λ ζ = diag(exp(Λⱼ(0) ζ)) = z^L`; negative control:
   `formalExponential r Λ (ζ + 2πi) = formalExponential r Λ ζ · exp(2πi L)`, not
-  `formalExponential r Λ ζ`, when `L ∉ ℤⁿ`.
+  `formalExponential r Λ ζ`, when `L ∉ ℤⁿ`; over the dual numbers,
+  `formalExponential 0 (ε) ζ = 1 + ε ζ`, i.e. `z^ε = 1 + ε log z`.
 
 ### 3.2 Stokes matrices of anti-Stokes directions
 
@@ -596,11 +747,11 @@ a sectorial solution on the arc turned by `2π`, and `E(ζ) = E(ζ − 2πi) e^(
 **Definition.** `IsArcChain m a b`: arcs `(a ν, b ν)` with increasing ends, consecutive overlaps,
 and `(a m, b m)` the first arc turned by `2π`.
 
-- **Monodromy factorization** (`monodromy_eq_mul_inv_prod_stokes`): on a chain of arcs with
-  solutions `F ν` of the gauge equation, `F m(ζ) = F 0(ζ − 2πi)`, and invertible Stokes matrices
-  `S ν` between consecutive ones, a solution `W` of the system on `Re ζ < log R` equal to `F₀ E`
-  on the first sector satisfies `W(ζ + 2πi) = W(ζ) e^(2πiL) (S₀ ⋯ S_{m−1})⁻¹`. Adaptation: proof
-  route below.
+- **Monodromy factorization** (`monodromy_eq_mul_inv_prod_stokes`): at every `u ∈ U`, on a chain of
+  arcs with solutions `F ν` of the gauge equation, `F m(ζ) = F 0(ζ − 2πi)`, and invertible Stokes
+  matrices `S ν` between consecutive ones, a solution `W` of the system on `Re ζ < log R` equal to
+  `F₀ E` on the first sector satisfies `W(ζ + 2πi) = W(ζ) e^(2πiL) (S₀ ⋯ S_{m−1})⁻¹`. Adaptation:
+  proof route below.
 - **Topological monodromy** (prose target): the monodromy of the system around `0` is conjugate to
   `e^(2πiL) (S₀ ⋯ S_{m−1})⁻¹`, so its trace and eigenvalues are those of this product.
 
@@ -625,12 +776,13 @@ the half-plane by the identity theorem.
 ### 3.4 Triviality of the Stokes phenomenon
 
 - **Stokes matrices are trivial exactly for convergent `T`**
-  (`sectorialSolutions_agree_iff_isConvergent`): sectorial solutions on sectors of radius
-  `R ∈ (0, ρ]` and opening larger than `π/r` agree on all overlaps if and only if every entry of `T`
-  converges. Loday-Richaud, Theorem 3.5.5, p. 96, and Theorem 3.5.6, p. 97 (the class of a
-  convergent gauge is trivial).
+  (`sectorialSolutions_agree_iff_isConvergent`): families of sectorial solutions over subsets of `U`
+  on sectors of radius `R ∈ (0, ρ]` and opening larger than `π/r` agree on all overlaps if and only
+  if every entry of `T(u)` converges for every `u ∈ U`. Loday-Richaud, Theorem 3.5.5, p. 96, and
+  Theorem 3.5.6, p. 97 (the class of a convergent gauge is trivial).
 
-*Proof route.* If `T` converges, its sum is holomorphic on a disc and a sectorial solution on
+*Proof route.* At each `u` separately, using families over a small ball about `u`, which exist
+by §2.5. If `T` converges, its sum is holomorphic on a disc and a sectorial solution on
 every sector of radius `R ≤ ρ` (the gauge equation holds as an identity of convergent series and
 extends by the identity theorem), and §2.6 gives agreement. Conversely, by §§2.2, 2.5 sectorial
 solutions exist on arcs of opening larger than
@@ -654,16 +806,20 @@ determinants.
 ### 4.1 Classification by Stokes matrices
 
 - **Equal Stokes matrices iff equivalence by a gauge with `G(0) = 1`**
-  (`stokesMatrices_eq_iff_exists_gauge`):
-  two systems with the same normal form `Λ` and sectorial solutions `F`, `F'` on the same chain
-  of arcs, each closing up after one turn, have equal Stokes matrices exactly when a gauge `G`
-  holomorphic on `|z| < R` with `G(0) = 1` and `z^(r+1) G′ = A′ G − G A` carries `F` to `F'`.
-  Loday-Richaud, Theorem 3.5.6 (Malgrange–Sibuya classification), p. 97, injectivity part.
+  (`stokesMatrices_eq_iff_exists_gauge`): two families with the same normal forms `Λ(u)` and
+  families of sectorial solutions `F`, `F'` over `U` on the same chain of arcs, each closing up
+  after one turn, have equal Stokes matrices at every `u ∈ U` exactly when a gauge `G(z, u)`
+  holomorphic on `{|z| < R} × U` with `G(0, u) = 1` and `z^(r+1) ∂_z G = A′ G − G A` carries `F` to
+  `F'`. Loday-Richaud, Theorem 3.5.6 (Malgrange–Sibuya classification), p. 97, injectivity part; the
+  parameters are an adaptation by the proof route below.
 
 *Proof route.* If the Stokes matrices agree, `F'_ν F_ν⁻¹` agree on overlaps (the factors
 `E S E⁻¹` cancel) and glue along the chain to a `2πi`-periodic function, bounded near `0`,
-holomorphic at `0` by removable singularities, with value `1` at `0`. Conversely, `G F_ν` has
-the Stokes matrices of `F`, and §3.1 uniqueness gives `S' = S`.
+holomorphic at `0` by removable singularities, with value `1` at `0`. With parameters the glued
+`G` is holomorphic in `(z, u)` off `z = 0` and bounded near `{0} × U` uniformly on compact sets
+of `U`, by the uniform expansions; the Cauchy integral over a circle `|z| = R/2` then extends it
+holomorphically in both variables. Conversely, `G F_ν` has the Stokes matrices of `F`, and §3.1
+uniqueness gives `S' = S`.
 
 *Needs:* 2.3, 3.1, 3.3.
 
@@ -675,12 +831,15 @@ the Stokes matrices of `F`, and §3.1 uniqueness gives `S' = S`.
 
 ### 4.2 Realization of Stokes data
 
-- **Every admissible Stokes datum occurs** (`exists_system_of_stokesData`): for `Λ` of degree at
-  most `r` with distinct `Λⱼ(0)`, a chain of arcs each of opening less than `2π`, and matrices with
-  unit diagonal and the zero pattern of §3.1 on the overlaps, there is a system `A` holomorphic at
-  `0` with `A(0) = diag(Λⱼ(0))`, normal form `(T, Λ)`, and sectorial solutions on the chain closing
-  up after one turn whose Stokes matrices are the given ones. Loday-Richaud, Theorem 3.5.6,
-  surjectivity part, pp. 97–98, with Sibuya's proof of Theorem 3.5.5, §3.5.4, pp. 107–113.
+- **Every admissible Stokes datum occurs** (`exists_system_of_stokesData`): for `Λ(u)` of degree at
+  most `r`, with coefficients holomorphic in `u ∈ U` and pairwise distinct `χ(Λⱼ(u)(0))`, a chain of
+  arcs each of opening less than `2π`, and matrices `S ν (u)` holomorphic in `u` with unit diagonal
+  and the zero pattern of §3.1 on the overlaps, every `u₀ ∈ U` has an open neighbourhood `V ⊆ U`
+  with a family `A` holomorphic on `{|z| < R} × V`, `A(0, u) = diag(Λⱼ(u)(0))`, normal form
+  `(T(u), Λ(u))`, and families of sectorial solutions on the chain closing up after one turn whose
+  Stokes matrices are the given ones. Loday-Richaud, Theorem 3.5.6, surjectivity part, pp. 97–98,
+  with Sibuya's proof of Theorem 3.5.5, §3.5.4, pp. 107–113; the parameters are an adaptation by the
+  proof route below.
 
 *Proof route.* The arcs, of opening less than `2π`, are arcs of the circle of directions and the
 chain is a covering of it. The matrices `E S_ν E⁻¹` are flat isotropies on the overlaps (§2.1,
@@ -689,13 +848,16 @@ Cauchy–Heine integrals (BorelSummabilityAndResurgence §2.6; Loday-Richaud (3.
 108–113) split it as `F_ν⁻¹ F_{ν+1}` with `F_ν` asymptotic to a common series; then
 `A = (z^(r+1) F_ν′ + F_ν Λ) F_ν⁻¹` glues to a bounded holomorphic function on a punctured disc,
 holomorphic at `0`, and the common expansion is its normal-form gauge by §§2.7, 1.2. The
-Cauchy–Heine integrals are taken over overlaps, which have opening less than `2π` as the sibling
-requires.
+Cauchy–Heine integrals are taken over overlaps, which have opening less than `2π` as
+BorelSummabilityAndResurgence requires. With parameters: shrink to a ball `V` about `u₀` on which
+the zero pattern of the data is admissible with a uniform margin, as in §2.4, and run Sibuya's
+approximations with values in the complete space `𝒪_b(V, Matrix ι ι B)`; the Cauchy–Heine
+integrals and the contraction are uniform, and the limits are holomorphic in `u`.
 
 *Needs:* 1.2, 2.1, 2.7, 3.1; BorelSummabilityAndResurgence §2.6.
 
 **Checks.**
-- All `S ν = 1`: `A = diag(Λ)`, `T = 1`, `F = 1`.
+- All `S ν = 1`: `A = diag(Λ)`, `T = 1`, `F = 1`, for every family `Λ(u)`.
 - Euler data `S = [[1, −2πi], [0, 1]]` at `π` and `1` at `0` with `Λ = (−1, 0)` is realized by the
   Euler system (§3.1).
 - Negative control for the zero pattern: `S₁₀ ≠ 0` at the overlap about `π` of the Euler arcs
@@ -709,18 +871,19 @@ Layers 1–3; BorelSummabilityAndResurgence §2.6.
 
 ### 5.1 `r`-summability of the normal-form gauge
 
-- **Single level** (prose target): with the hypotheses of §2.3, every entry of `T` is
-  `r`-summable in every direction `θ` that is not anti-Stokes, in the sense of
+- **Single level** (prose target): for a single system with `B = ℂ` and the hypotheses of §2.3,
+  every entry of `T` is `r`-summable in every direction `θ` that is not anti-Stokes, in the sense of
   BorelSummabilityAndResurgence §3.1 on the closed arc `[θ − π/(2r), θ + π/(2r)]`, whose length
-  `π/r` meets the sibling's width condition `π/k ≤ β − α` with `k = r`, with sum the sectorial
-  solution of §2.5 on a generic arc containing it. Loday-Richaud, Theorem 5.2.5, p. 142, and
+  `π/r` meets its width condition `π/k ≤ β − α` with `k = r`, with sum the sectorial solution of
+  §2.5 on a generic arc containing it. Loday-Richaud, Theorem 5.2.5, p. 142, and
   Corollary 5.2.7, p. 144, in the unramified case with distinct leading eigenvalues (all
   determining polynomials `q_i − q_j` of degree `r`).
 
 *Proof route.* If `θ` is not anti-Stokes, the closed arc `[θ − π/(2r), θ + π/(2r)]` contains no
 Stokes arc, and neither does a slightly larger open arc (finitely many anti-Stokes directions per
 turn); §2.5 gives a sectorial solution there whose Gevrey bound of order `1/r` is, entrywise and
-with the holomorphy of §2.3, the sibling's Gevrey asymptotics of order `1/k` (§2.1) on an open
+with the holomorphy of §2.3, the Gevrey asymptotics of order `1/k` of
+BorelSummabilityAndResurgence §2.1 on an open
 sector containing the closed arc, which is the definition of a `k`-sum with `k = r`.
 
 *Needs:* 2.2, 2.5; BorelSummabilityAndResurgence §§2.1, 3.1, 4.4 (Check).
@@ -733,11 +896,16 @@ sector containing the closed arc, which is the definition of a `k`-sum with `k =
 
 ## Downstream consumers
 
-- The general-`n` theorems here contain, as the case `n = 2`, PainleveEquations §4.1 for a
-  constant family of unramified rank-two local types, and AsymptoticExpansions §10.4 (existence,
-  uniqueness and the Stokes multipliers of DLMF 2.7.17 for the second-order equation of rank one
-  at infinity) after `z ↦ 1/z`, the companion system and a constant conjugation; those roadmaps
-  own their statements, and neither consumes this one.
+- [PainleveEquations](../PainleveEquations/README.md) §4.1 (prospective consumer): its sectorial
+  existence, overlap uniqueness, formal isotropy, Stokes classification and inverse construction
+  in families at a generic unramified pole are the case `n = 2` of §§1.3, 2.3–2.6 and 4.1–4.2 here,
+  for a family over a time or exponent chart `U` with values in a finite nilpotent thickening `B`;
+  the totally ramified poles of that section are outside this roadmap. PainleveEquations owns its
+  statements and does not consume this roadmap.
+- AsymptoticExpansions §10.4 (existence, uniqueness and the Stokes multipliers of DLMF 2.7.17 for
+  the second-order equation of rank one at infinity) is, after `z ↦ 1/z`, the companion system
+  and a constant conjugation, the case `n = 2`, `r = 1`, `U` a point and `B = ℂ` of §§2.5, 2.6
+  and 3.1 here; it owns its statements and does not consume this roadmap.
 - The special-function roadmaps whose functions have irregular singular points (Bessel,
   confluent hypergeometric, Airy, parabolic cylinder at `∞`) can read their Stokes multipliers as
   Stokes matrices of §3.1.
@@ -751,16 +919,18 @@ in `Suggested.lean` is proved.
 Owned here:
 
 - formal gauge transformations `formalDeriv`, `IsFormalGauge`, `leadingBlock`, the block
-  splitting, `normalFormMatrix`, the normal form, `laurentNormalForm`, scalar Laurent solutions,
+  splitting over a commutative ring, `normalFormMatrix`, the normal form over a commutative
+  `ℂ`-algebra and its dependence on parameters, `laurentNormalForm`, scalar Laurent solutions,
   the formal classification and isotropy, the formal fundamental solution, and `IsConvergent` with
   the determinant theorem (Layer 1);
-- `logSubsectorFilter`, `HasSectorialExpansion`, flat exponentials, `IsAntiStokes`,
-  `IsGenericArc`, `taylorSeries`, `taylorMatrix`, `IsSectorialSolution`, local existence, gluing,
-  the main asymptotic existence theorem, uniqueness, the formal side of sectorial solutions and
-  the Gevrey order of `T` (Layer 2);
-- `formalExponential`, `IsStokesMatrix`, `IsArcChain`, Stokes matrices, the monodromy
-  factorization and the triviality criterion (Layer 3);
-- the Malgrange–Sibuya classification and realization (Layer 4);
+- `logSubsectorFilter`, `HasSectorialExpansion` (uniform in a parameter), flat exponentials,
+  `IsAntiStokes`, `IsGenericArc`, `IsUniformlyGenericArc`, `taylorSeries`, `taylorMatrix`,
+  `evalAt`, `IsNormalFormFamily`, `IsSectorialSolution`, local existence, gluing, the main
+  asymptotic existence theorem, uniqueness, the formal side of sectorial solutions and the Gevrey
+  order of `T`, all for families with values in `B` (Layer 2);
+- `formalExponential`, `IsStokesMatrix`, `IsArcChain`, Stokes matrices and their holomorphy in
+  the parameter, the monodromy factorization and the triviality criterion (Layer 3);
+- the Malgrange–Sibuya classification and realization in families (Layer 4);
 - the `r`-summability of the normal-form gauge (Layer 5, prose). The multi-level
   multisummability of formal solutions (Loday-Richaud, Theorem 7.3.5) is not a target: its route
   rests on the general main asymptotic existence theorem, listed in *Beyond this roadmap*; the
@@ -773,26 +943,27 @@ Owned here:
   roadmap does not restate it. Its §1.2 here is owned for what the general decomposition does not
   give: a gauge with coefficients in `ℂ⟦X⟧` and constant term `1`, normal-form entries that are
   polynomials of degree at most `r`, and uniqueness of the pair `(T, Λ)`, all of which Layers 2–4
-  use. PainleveEquations §4.1 owns sectorial existence, overlap uniqueness, the formal isotropy
-  ("horizontal formal automorphisms are constant diagonal"), the Stokes classification and the
-  inverse construction in families with lattices and flags for its rank-two local types; for a
-  constant family its generic unramified types contain the case `n = 2` of §§1.3 (isotropy),
-  2.3–2.6 and 4.1–4.2 here, which is not restated separately; this roadmap owns general `n`.
+  use. PainleveEquations §4.1 owns its own statements of sectorial existence, overlap uniqueness,
+  the formal isotropy, the Stokes classification and the inverse construction in families with
+  lattices and flags for its rank-two local types, including finite nilpotent thickenings and the
+  totally ramified poles. At a generic unramified pole these duplicate the case `n = 2` of
+  §§1.3, 2.3–2.6 and 4.1–4.2 here; this roadmap owns general `n`, families and coefficients in `B`.
 - [PadicDifferentialEquationsAndRigidCohomology][padic] §RD.6.52a owns formal slopes, normal forms
   with finite ramification and the irregularity over `F((t))`; Newton polygons and the
   irregularity are not restated here.
 - [FormalConnectionsOpers](../FormalConnectionsOpers/README.md) §6.2 owns the cyclic-vector
   theorem; the passage between scalar equations and systems is not restated.
-- [AsymptoticExpansions](../AsymptoticExpansions/README.md) owns Poincaré expansions (§1.1,
-  local copy), Ritt's theorem (§1.5), the Borel–Ritt theorem (§1.6) and the second-order
+- [AsymptoticExpansions](../AsymptoticExpansions/README.md) owns Poincaré expansions (§1.1),
+  Ritt's theorem (§1.5), the Borel–Ritt theorem (§1.6), including its form for coefficients in a
+  complete normed space, and the second-order
   rank-one theory at infinity (§10.4): existence and uniqueness of the recessive solutions on
   sectors and their Stokes multipliers (DLMF 2.7.17). After `z ↦ 1/z`, the companion system and a
   constant conjugation, these are the case `n = 2`, `r = 1` of §§2.5, 2.6 and 3.1 here, which do
   not restate them.
-- The sibling roadmap BorelSummabilityAndResurgence owns Gevrey asymptotics, the Gevrey
-  Borel–Ritt, Cauchy–Heine and Ramis–Sibuya theorems, `k`-summability, the Stokes jump of Laplace
-  integrals, multisummability and its cochain characterization; this roadmap consumes them in
-  prose, apart from the verbatim local copy of its sector `logSector`.
+- [BorelSummabilityAndResurgence](../BorelSummabilityAndResurgence/README.md) owns Gevrey
+  asymptotics, the Gevrey Borel–Ritt, Cauchy–Heine and Ramis–Sibuya theorems, `k`-summability, the
+  Stokes jump of Laplace integrals, multisummability and its cochain characterization; this roadmap
+  consumes them in prose, apart from the verbatim local copy of its sector `logSector`.
 - [ComplexComparisonPartII](../ComplexComparisonPartII/README.md) C5.6 owns regular singular
   connections; the regular singular case `r = 0` is not treated here.
 
@@ -817,15 +988,29 @@ Owned here:
   (`Mathlib/Analysis/Complex/RemovableSingularity.lean`): removable singularities, §§3.4, 4.1,
   4.2.
 
+### From Tau Ceti
+
+- `Asymptotics.HasAsymptoticExpansion` (`TauCeti/Analysis/Asymptotics/Expansion/Basic.lean`):
+  `∀ N, f − ∑_{n<N} φₙ • aₙ = O(φ_N)` along a filter, with values in a normed space; used in
+  `hasSectorialExpansion_singleton_iff` (§2.1) and through it in §2.7.
+- `Asymptotics.isBigO_deriv_of_isBigO_sector` (`TauCeti/Analysis/Asymptotics/Ritt.lean`): Ritt's
+  theorem with values in a complex normed space, a holomorphic `f = O(|z|^ν)` on
+  `{R < |z|, |arg z| < θ}` having `f′ = O(|z|^(ν−1))` on the closed subsectors `|arg z| ≤ θ′`,
+  `θ′ < θ`; consumed in §§2.3 and 2.7 after `z ↦ 1/z`, with values in `𝒪_b(V, Matrix ι ι B)` in
+  §2.3. It is the theorem of AsymptoticExpansions §1.5, with values in a normed space.
+- `Asymptotics.exists_hasAsymptoticExpansion_sector`
+  (`TauCeti/Analysis/Asymptotics/BorelRitt.lean`): the Borel–Ritt theorem for complex
+  coefficients; it is the case `E = ℂ` of the form of AsymptoticExpansions §1.6 consumed in §2.3,
+  and suffices for a single system with `B = ℂ`, entrywise.
+
 ### From other roadmaps
 
-- [AsymptoticExpansions](../AsymptoticExpansions/README.md): §1.1 (`HasAsymptoticExpansion`,
-  `∀ N, f − ∑_{n<N} φₙ aₙ = O(φ_N)` along a filter; verbatim local copy), consumed in Layers 2–4;
-  §1.5 (Ritt's theorem: a holomorphic `f = O(|z|^ν)` on `{R < |z|, |ph z| < θ}` with `θ ≤ π`
-  has `f′ = O(|z|^(ν−1))` on closed subsectors), consumed in §§2.3 and 2.7 after `z ↦ 1/z`;
-  §1.6 (Borel–Ritt: every sequence is the Poincaré expansion of a function holomorphic on
-  `{1 < |z|, |ph z| < θ}`, `θ ∈ (0, π)`), consumed in §2.3 after `z ↦ 1/z`.
-- BorelSummabilityAndResurgence (sibling roadmap):
+- [AsymptoticExpansions](../AsymptoticExpansions/README.md): §1.5 (Ritt's theorem, above);
+  §1.6 (Borel–Ritt for coefficients `a : ℕ → E` in a complete normed space `E`: for `0 < θ < π`
+  there is `f`, holomorphic on `{1 < |z|, |arg z| < θ}`, with the Poincaré expansion `∑ aₙ z⁻ⁿ` on
+  `|arg z| ≤ θ` as `z → ∞`), consumed in §2.3 after `z ↦ 1/z` with
+  `E = 𝒪_b(V, Matrix ι ι B)`, which makes the expansion uniform and holomorphic in the parameter.
+- [BorelSummabilityAndResurgence](../BorelSummabilityAndResurgence/README.md):
   - §2.1: the sector `logSector α β ρ` (verbatim local copy), Gevrey asymptotics of order `s` on
     `logSector α β ρ` (holomorphy and, on every proper subsector, a bound
     `C A^N (N!)^s exp(N Re ζ)` for the remainder after `N` terms) and the theorem that for
@@ -837,13 +1022,13 @@ Owned here:
     its proper subsectors, consecutive differences and the difference across the wrap
     exponentially flat of order `k` on the overlaps; conclusion: one Gevrey series of order
     `1/k` to which every function is Gevrey asymptotic of order `1/k`), consumed in §2.5 with
-    `k = r` in `ℂ`.
+    `k = r` with values in `𝒪_b(V, B)`.
   - §3.1: `k`-sums on a closed arc `[α, β]` with `π/k ≤ β − α` (Gevrey asymptotic of order `1/k`
     on some `logSector α′ β′ ρ` with `α′ < α`, `β′ > β`, `ρ > 0`), consumed in §5.1 with `k = r`.
   - §4.3: the jump of Laplace integrals across a simple pole, consumed in the Check of §2.4.
   - §4.4: the `1`-summability of the Euler series, consumed in the Check of §5.1.
 
-## Beyond this roadmap (a roadmap for a roadmap; do not implement)
+## Beyond this roadmap
 
 - **The general main asymptotic existence theorem**: surjectivity of a differential operator on
   flat and exponentially flat germs, with several levels and ramification (Loday-Richaud,
@@ -861,11 +1046,12 @@ Owned here:
   Delabaere–Mitschi–Ramis).
 - **Irregularity and index theorems** of Malgrange and Ramis (Loday-Richaud, Chapter 4).
 - **Stokes-filtered local systems and the Riemann–Hilbert–Birkhoff correspondence** (Sabbah,
-  Chapters 2 and 5) in every rank; PainleveEquations §4.1 already owns it in rank two. With it, the
+  Chapters 2 and 5) in every rank; PainleveEquations §4.1 owns its rank-two form. With it, the
   differential Galois group generated by formal monodromy, exponential torus and Stokes matrices
   (Ramis's density theorem).
-- **Families and isomonodromy**: holomorphic dependence of Stokes data on parameters, beyond the
-  rank-two families of PainleveEquations.
+- **Isomonodromy**: isomonodromic deformations and their Schlesinger-type equations in every rank,
+  and families in which leading eigenvalues collide; holomorphic dependence on parameters away
+  from collisions is Layers 2–4 here.
 
 ## Prior formalization
 
