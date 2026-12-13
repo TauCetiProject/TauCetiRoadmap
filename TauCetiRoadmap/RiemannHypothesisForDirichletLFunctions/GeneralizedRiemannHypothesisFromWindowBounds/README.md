@@ -1074,7 +1074,7 @@ The forms of these theorems for the completed L-functions of primitive Dirichlet
 the Dedekind zeta functions of fields abelian over `ℚ` and for the Hecke characters of abelian
 extensions of `ℚ` are drawn from 5.1 and 5.2 in
 ConsequencesOfTheRiemannHypothesisForDirichletLFunctions §§0.1–0.3, through ZerosOfLFunctions
-§9.1, AnalyticNumberTheoryPartI §2.42 and QuasiRiemannHypothesis §§5.4, 5.4a.
+§9.5, AnalyticNumberTheoryPartI §2.42 and QuasiRiemannHypothesis §§5.4, 5.4a.
 
 ### 5.1 The generalized Riemann hypothesis for Dirichlet L-functions
 

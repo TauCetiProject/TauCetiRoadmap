@@ -63,9 +63,9 @@ an isogeny some power of which is a Frobenius and whose §15 with a Frobenius en
 which include the Suzuki and Ree groups, the second edition of Digne–Michel, cited as a whole†; each section names the
 locators of the other sources.
 
-*Notation.* "Rational" means `F`-stable. `(T₀, B₀ = T₀ ⋉ U₀)` is a rational Borel pair (ReductiveGroups §7a.1), `W = N_G(T₀)/T₀` with its
+*Notation.* "Rational" means `F`-stable. `(T₀, B₀ = T₀ ⋉ U₀)` is a rational Borel pair (ReductiveGroups §7a.4), `W = N_G(T₀)/T₀` with its
 action of `F`, simple reflections `S`, length function `ℓ` and `|Φ⁺|` positive roots, `T_w` a rational maximal torus of
-type `w` (ReductiveGroups §7a.2), and `L_J` the standard rational Levi subgroup of an `F`-stable `J ⊂ S`, with `|J/F|` the number of
+type `w` (ReductiveGroups §7a.5), and `L_J` the standard rational Levi subgroup of an `F`-stable `J ⊂ S`, with `|J/F|` the number of
 `F`-orbits in `J`. A *rational Levi subgroup* is a rational Levi complement of a rational parabolic subgroup; `R_L^G` and
 `*R_L^G` are the Harish-Chandra functors of ReductiveGroups Layer 7c with `Λ = ℂ`, independent of the parabolic subgroup by ReductiveGroups Layer 7e,
 and also denote the maps they induce on class functions (`R_L^G = Ind_{P^F}^{G^F} ∘ Inf_{L^F}^{P^F}`). Every `g ∈ G^F`
@@ -102,17 +102,17 @@ is smooth, quasi-projective and of pure dimension `ℓ(w)`; `G^F` acts on it by 
 and `Y_U → X_B = {gB ∈ G/B : g⁻¹F(g) ∈ B·F(B)}` is a `T^F`-torsor.
 
 *Route.* `ℒ⁻¹(U·F(U))` is étale over the smooth variety `U·F(U)`, an orbit of `U × F(U)` acting by `(u, v)·x = uxv⁻¹`
-(ReductiveGroups §7a.3), and it is stable under right multiplication by `U`, since `ℒ(gu) = u⁻¹ℒ(g)F(u)`; `Y_U` is its image in `G/U`,
+(ReductiveGroups §7a.6), and it is stable under right multiplication by `U`, since `ℒ(gu) = u⁻¹ℒ(g)F(u)`; `Y_U` is its image in `G/U`,
 the quotient by this free action, and its dimension is the length of `w` by the Bruhat cell of `(B, F(B))`. The
 `T^F`-torsor: `F(B) = ṅBṅ⁻¹` with `ṅ ∈ N_G(T)`, and the torus coordinate `τ(x)`, the `a ∈ T` of an expression
 `x = uav ∈ B·F(B)` with `u ∈ U`, `v ∈ F(U)`, is a well-defined morphism `B·F(B) → T` (the cell coordinates of ReductiveGroups Layer 7C,
 transported to `(T, B)`); `φ(gU) = τ(g⁻¹F(g))` is a morphism from the preimage of `X_B` in `G/U` to `T`, with
 `Y_U = φ⁻¹(1)` and `φ(gtU) = φ(gU)·t⁻¹F(t)` for `t ∈ T`. Over an open subset of `X_B` on which `G/U → G/B` has a section,
-`Y_U` is therefore the pullback of the Lang torsor of `T` (ReductiveGroups §7a.3 for `T`), and being a torsor is local on the base.
+`Y_U` is therefore the pullback of the Lang torsor of `T` (ReductiveGroups §7a.6 for `T`), and being a torsor is local on the base.
 For `Ỹ = {g ∈ G : g⁻¹F(g) ∈ F(U)}`, the map `Ỹ → Y_U`, `g ↦ gU`, used in §§1.4, 1.5 and 1.8, is a torsor under
 `U ∩ F(U)`, an affine space, and is Zariski-locally trivial because `G → G/U` is.
 (Deligne–Lusztig 1976, §1†; Dudas–Michel 2015, Definition 14.2 and the models after it, p. 61.)
-*Needs:* ReductiveGroups §7a.3 for `G` and for `T` (with ReductiveGroups Layer 9E for Steinberg endomorphisms); ReductiveGroups Layer 7's Bruhat decomposition; ReductiveGroups Layer
+*Needs:* ReductiveGroups §7a.6 for `G` and for `T` (with ReductiveGroups Layer 9E for Steinberg endomorphisms); ReductiveGroups Layer 7's Bruhat decomposition; ReductiveGroups Layer
 7C's cell coordinates; SchemeAndStackFoundations §§1.1 and 1.15.
 
 ### 1.2 Deligne–Lusztig characters and Green functions
@@ -167,7 +167,7 @@ for any choice of Borel subgroups `B ⊃ T`, `B′ ⊃ T′` defining the two si
 
 *Route.* By `Lef(h, X) = Lef(h⁻¹, X)` and the Künneth and quotient formulas, the pairing is
 `|T^F|⁻¹|T′^F|⁻¹ Σ_{t,t′} θ(t)⁻¹θ′(t′)·Lef((t, t′), G^F\(Y_U × Y_{U′}))`. With `Ỹ = {g ∈ G : g⁻¹F(g) ∈ F(U)}` and `Ỹ′`
-likewise, `Ỹ × Ỹ′ → Y_U × Y_{U′}` is an equivariant fibration in affine spaces (§1.1), and ReductiveGroups §7a.3 identifies
+likewise, `Ỹ × Ỹ′ → Y_U × Y_{U′}` is an equivariant fibration in affine spaces (§1.1), and ReductiveGroups §7a.6 identifies
 `G^F\(Ỹ × Ỹ′)` with `Z = {(x, x′, y) ∈ F(U) × F(U′) × G : xF(y) = yx′}`, on which `(t, t′)` acts by
 `(x, x′, y) ↦ (t⁻¹xt, t′⁻¹x′t′, t⁻¹yt′)`. Let `N_G(T′, T) = {n ∈ G : nT′n⁻¹ = T}`. The Bruhat decomposition
 `G = ⊔ BnB′`, `n ∈ N_G(T′, T)/T′`, gives a filtered stratification of `Z` (a decomposition into finitely many locally
@@ -180,7 +180,7 @@ themselves are not fibred in affine spaces over tori. Independence of `B`: for t
 pairings of the two characters are all `|W_{G^F}(T, θ)|`, so their difference has norm zero.
 (Deligne–Lusztig 1976, Theorem 6.8† and its proof; Carter, Theorem 7.3.4†; Dudas–Michel 2015, Corollary 14.6, p. 63;
 Digne–Michel 2020†.)
-*Needs:* §§1.1, 1.2; ReductiveGroups §7a.3; ReductiveGroups Layer 7's Bruhat decomposition; EtaleDualityAndPerverseSheaves §7.6 (*lefschetzIntegrality*;
+*Needs:* §§1.1, 1.2; ReductiveGroups §7a.6; ReductiveGroups Layer 7's Bruhat decomposition; EtaleDualityAndPerverseSheaves §7.6 (*lefschetzIntegrality*;
 *lefschetzDevissage*: additivity over filtered stratifications, the value on a finite scheme, the Künneth and quotient
 formulas; *lefschetzGroupActions*: the torus fixed-point formula and fibrations in affine spaces);
 EtaleCohomologyFoundations §§F.2.5, F.2.5a and F.2.7.
@@ -231,16 +231,16 @@ semisimple;
 (d) `1_{G^F} = |W|⁻¹ Σ_{w∈W} R_{T_w}^G(1)` and `St_G = |W|⁻¹ Σ_{w∈W} ε_G ε_{T_w} R_{T_w}^G(1)`.
 
 *Route*, in the order (a), (c), (d), (b). (a) By the Mackey theorem for Harish-Chandra functors (ReductiveGroups Layer 7d) and the
-rational Bruhat decomposition (ReductiveGroups §7a.1), `⟨St_G, St_G⟩ = Σ_{J,K}(−1)^{|J/F|+|K/F|}·#(W_J\W/W_K)^F`, the double cosets
+rational Bruhat decomposition (ReductiveGroups §7a.4), `⟨St_G, St_G⟩ = Σ_{J,K}(−1)^{|J/F|+|K/F|}·#(W_J\W/W_K)^F`, the double cosets
 counted being the `F`-fixed ones, and Solomon's identity in its twisted form gives `1`; and `St_G(1) = |G^F|_p > 0` by
-the first step of (b), which uses only ReductiveGroups §7a.1. (c) When `F` acts trivially on `W`: by §1.5 (b), (c) and ReductiveGroups §7a.2,
+the first step of (b), which uses only ReductiveGroups §7a.4. (c) When `F` acts trivially on `W`: by §1.5 (b), (c) and ReductiveGroups §7a.5,
 `⟨R_{T_w}^G(1), R_{L_J}^G(1)⟩` is the number `N_J(w)` of cosets `vW_J` with `v⁻¹wv ∈ W_J`, and Solomon's alternating sum
 over the parabolic subgroups of the Coxeter group `W` gives `Σ_J (−1)^{|J|} N_J(w) = (−1)^{ℓ(w)}`, which is
 `ε_Gε_{T_w}` (Dudas–Michel 2015, Remark 15.7, p. 69). For a non-trivial action of `F` on `W`, (c) is cited: the
 published proof goes through the duality functor `Σ_J (−1)^{|J/F|} R_{L_J}^G ∘ *R_{L_J}^G`, which gives (c)
 (Dudas–Michel 2015, Theorem 14.5, p. 63, Proposition 14.13 (iii), p. 65, and Definition 15.1, p. 67, for a Frobenius
 endomorphism; Digne–Michel 2020† for Frobenius roots). (d) The two averages have norm one by §1.4 (the twisted
-classes of `W` and their centralizers, ReductiveGroups §7a.2), and
+classes of `W` and their centralizers, ReductiveGroups §7a.5), and
 pair to `1` with `1_{G^F}` (§1.5 (c)) and with `St_G` (by (c)). (b) `St_G` restricts to the regular character of the
 Sylow `p`-subgroup `U₀^F` (the Mackey decomposition over `U₀^F\G^F/P_J^F`, in which the coefficient of every `w ≠ w₀`
 is a product of factors `1 − 1`), which gives `St_G(1)` and the vanishing at unipotent `u ≠ 1`; at `su`, (d), §1.3
@@ -249,7 +249,7 @@ and the rewriting of a Weyl average as a sum over all rational maximal tori give
 group `W^F`, and for the restriction to `U₀^F`; Solomon 1966 for `F` trivial on `W`; Deligne–Lusztig 1976, §7†;
 Dudas–Michel 2015, Lemma 15.2 and Corollary 15.3, pp. 67–68, and Proposition 15.10, p. 70, for a Frobenius
 endomorphism; Digne–Michel 2020†.)
-*Needs:* §§1.3–1.5; ReductiveGroups §§7a.1, 7a.2, 7.5, 7c.1; ReductiveGroups Layers 7b–7d; RepresentationTheory/InductionRestriction Layer 3 (the
+*Needs:* §§1.3–1.5; ReductiveGroups §§7a.4, 7a.5, 7.5, 7c.1; ReductiveGroups Layers 7b–7d; RepresentationTheory/InductionRestriction Layer 3 (the
 Mackey decomposition).
 
 ### 1.7 Degree, sign and irreducibility
@@ -263,7 +263,7 @@ reductive group and the induction hypothesis gives `Q^{C°(s)}_{xTx⁻¹}(1)`, w
 `|Z^F|·|G^F|_p·R_T^G(1)(1)`; §1.6 (c) then forces the value, and §1.2 removes `θ`. (b) Norm one (§1.4) and positive
 degree after the sign (a). (Deligne–Lusztig 1976, Theorem 7.1† and its corollaries; Carter, 7.5.1† and 7.5.2†;
 Dudas–Michel 2015, Proposition 15.6, p. 68, and Remark 15.7, p. 69, for a Frobenius endomorphism; Digne–Michel 2020†.)
-*Needs:* §§1.2–1.6; ReductiveGroups §§7a.2, 7.5.
+*Needs:* §§1.2–1.6; ReductiveGroups §§7a.5, 7.5.
 
 ### 1.8 Geometric conjugacy, Lusztig series and exhaustion
 
@@ -367,7 +367,7 @@ supporting `End(Γ_ψ)` (ReductiveGroups §7i.2), is the number of geometric con
 
 ### Dependencies
 
-ReductiveGroups Layers 4, 7, 7C, 7a–7e, 7h, 7i and 9E, with §§7.5, 7a.1–7a.3, 7c.1 and 7C.6; SchemeAndStackFoundations §§1.1 and 1.15;
+ReductiveGroups Layers 4, 7, 7C, 7a–7e, 7h, 7i and 9E, with §§7.5, 7a.4–7a.6, 7c.1 and 7C.6; SchemeAndStackFoundations §§1.1 and 1.15;
 EtaleCohomologyFoundations §§F.2.5, F.2.5a, F.2.7, F.3 and F.4.5; EtaleDualityAndPerverseSheaves §7.6 (Lefschetz
 numbers of finite-order automorphisms); Tau Ceti's class functions, character pairing and virtual characters (supplier
 contracts); RepresentationTheory/InductionRestriction Layers 2–3.
@@ -421,7 +421,7 @@ Notation for this layer.
   and finitely supported functions from orbits to `ℕ` into monic polynomials with nonzero constant term (the
   **labelled form**). `N*_q(m)` is the number of Frobenius orbits of degree `m`, that is the number of monic
   irreducible polynomials of degree `m` over `F` other than `X`.
-- **Tori.** For `τ ⊢ n`, `T_τ` is a rational maximal torus of `GL_n` whose type (ReductiveGroups §7a.2, rational
+- **Tori.** For `τ ⊢ n`, `T_τ` is a rational maximal torus of `GL_n` whose type (ReductiveGroups §7a.5, rational
   maximal tori and the twisted classes of the Weyl group, here `S_n` with trivial Frobenius action) has cycle type
   `τ`; `T_τ^{Fr} ≅ ∏_i 𝔽_{q^{τ_i}}^×`, and `ε_Gε_{T_τ} = (−1)^{n−ℓ(τ)}` (the `𝔽_q`-ranks of `GL_n` and of `T_τ` are `n`
   and `ℓ(τ)`; Layer 1, signs). The **Coxeter torus** `T_{(n)}` has `T_{(n)}^{Fr} ≅ 𝔽_{q^n}^×`, realised by the
@@ -460,7 +460,7 @@ parametrisation, and the semisimple classes are the characteristic polynomials, 
 `n` with nonzero constant term. Generating function: the monic polynomials with nonzero constant term have
 generating function `(1 − t)/(1 − qt) = ∏_d (1 − t^d)^{−N*_q(d)}` (unique factorisation); the class count is
 `∏_d (Σ_μ t^{d|μ|})^{N*_q(d)} = ∏_d ∏_{i≥1} (1 − t^{di})^{−N*_q(d)}`, and substituting `t ↦ t^i` in the first identity
-gives the product. Pairs: by the twisted classes of the Weyl group (ReductiveGroups §7a.2), a pair is up to
+gives the product. Pairs: by the twisted classes of the Weyl group (ReductiveGroups §7a.5), a pair is up to
 conjugacy a cycle type `τ ⊢ n` with a character `θ = ⊠_i θ_i` of `∏_i 𝔽_{q^{τ_i}}^×` up to the normaliser
 `∏_k (ℤ/k ≀ S_{a_k})` (`a_k` the number of parts equal to `k`, `ℤ/k` acting by Frobenius). A character of `𝔽_{q^r}^×`
 whose Frobenius orbit has size `d ∣ r` factors through the norm to `𝔽_{q^d}^×` (by Hilbert 90 the kernel of the norm
@@ -470,7 +470,7 @@ each orbit, the parts of `ν_O` being the `τ_i/|O|` with `θ_i` over `O`: every
 `∏_O Σ_k p(k) t^{|O|k} = ∏_d ∏_{i≥1} (1 − t^{di})^{−N*_q(d)}`, the product above. For `L = ∏_i GL_{n_i}` both counts are
 products over the factors.
 
-*Needs:* ClassicalArithmeticCompletion §3.59; ReductiveGroups §7a.2 (rational maximal tori and the twisted classes
+*Needs:* ClassicalArithmeticCompletion §3.59; ReductiveGroups §7a.5 (rational maximal tori and the twisted classes
 of the Weyl group); Mathlib `Matrix.charpoly`, `Polynomial.Monic`, `Irreducible`, `Nat.Partition`, `PowerSeries`.
 
 (Green, *The characters of the finite general linear groups*, 1955, for the classes; Macdonald, *Symmetric functions
@@ -590,7 +590,7 @@ and `ℓ_d(u)` the number of Jordan blocks of `u` in `C_G(s) ≅ GL_{n/d}(𝔽_{
 `σ_θ(su) = (−1)^{n−1} (Σ_{j=0}^{d−1} θ(z^{q^j}))·∏_{i=1}^{ℓ_d(u)−1}(1 − q^{di})`.
 
 Route: `θ` regular is in general position for `T_{(n)}`, whose Weyl group `N_G(T_{(n)})/T_{(n)}^{Fr} ≅ ℤ/n` acts by
-Frobenius (ReductiveGroups §7a.2); so irreducibility up to the sign `ε_Gε_{T_{(n)}} = (−1)^{n−1}` and the degree are the
+Frobenius (ReductiveGroups §7a.5); so irreducibility up to the sign `ε_Gε_{T_{(n)}} = (−1)^{n−1}` and the degree are the
 degree and irreducibility theorems (§1.7), the orbit criterion is the inner product formula
 (§1.4), and cuspidality is the cuspidality theorem (§1.9), `T_{(n)}` lying in no proper rational Levi subgroup
 (`𝔽_{q^n}^×` acts irreducibly on `F^n`). Central character and dual from the definition of `R_T^G(θ)` (§1.2); twist
@@ -608,7 +608,7 @@ values at unipotent elements are §2.2(c) over `𝔽_{q^d}`, and on unipotent el
 which gives the product.
 
 *Needs:* §2.2(c); §§1.2, 1.3, 1.4, 1.7, 1.9 (Deligne–Lusztig characters and Green functions,
-the character formula, the inner product formula, degree, sign and irreducibility, cuspidality) and ReductiveGroups §7a.2 (rational
+the character formula, the inner product formula, degree, sign and irreducibility, cuspidality) and ReductiveGroups §7a.5 (rational
 maximal tori); Mathlib `GaloisField`.
 
 (Green 1955, the characters, their degree and their values; his Lemma 6.3 for the orbit criterion. Deligne–Lusztig
@@ -1044,7 +1044,7 @@ have norm fibres of sizes `30, 90, 60` (§2.12).
 ### Dependencies
 
 RepresentationTheory/CharacterTheory Layers 0–3 and 9, §3.6; RepresentationTheory/SemisimpleAlgebras Layer 1; RepresentationTheory/InductionRestriction Layers 0, 2–5; ReductiveGroups Layers 7a–7e
-(with §§7a.2, 7c.1), 7h and 7i; Layer 1; RepresentationTheory/SchurWeyl Layer 4 and Layer 7 (§§7.5–7.7); TypeAHeckeAlgebras §§1.1, 1.2;
+(with §§7a.5, 7c.1), 7h and 7i; Layer 1; RepresentationTheory/SchurWeyl Layer 4 and Layer 7 (§§7.5–7.7); TypeAHeckeAlgebras §§1.1, 1.2;
 ClassicalArithmeticCompletion §§3.56, 3.59; Mathlib `GaloisField`, `Matrix.charpoly`, `Polynomial.Monic`, `Irreducible`,
 `Nat.Partition`, `PowerSeries`, `gaussSum`, `AddChar`, `MulChar`.
 
@@ -1136,7 +1136,7 @@ It does not own, and consumes by name:
 | Borel subgroups, conjugacy of maximal tori, the Weyl group and the Bruhat decomposition | Layer 7 |
 | centralizers of semisimple elements | §7.5 |
 | products of root subgroups and the cell coordinates; regular unipotent elements | Layer 7C (7C.6) |
-| `G^F` for the `q`-Frobenius and for `GL_n` with the standard Frobenius, Lang's theorem, rational Borel pairs and the rational Bruhat decomposition, rational maximal tori and the twisted classes of the Weyl group, the Lang map as a finite étale torsor | Layer 7a (§§7a.1–7a.3) |
+| `G^F` for the `q`-Frobenius and for `GL_n` with the standard Frobenius, Lang's theorem, rational Borel pairs and the rational Bruhat decomposition, rational maximal tori and the twisted classes of the Weyl group, the Lang map as a finite étale torsor | Layer 7a (§§7a.1–7a.2, 7a.4–7a.6) |
 | rational parabolic and Levi subgroups | Layer 7b |
 | Harish-Chandra induction and restriction over `ℂ`, the adapter `R = Ind ∘ Inf`, adjunction, transitivity | Layer 7c (§7c.1) |
 | the Mackey formula for Harish-Chandra functors | Layer 7d |

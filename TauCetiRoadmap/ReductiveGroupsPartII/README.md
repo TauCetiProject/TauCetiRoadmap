@@ -4464,18 +4464,18 @@ therefore smooth over `O` by the Jacobian criterion (Mathlib `Algebra.Submersive
 gives `Algebra.IsStandardSmooth` and so `Algebra.Smooth`, on the principal opens where a maximal
 minor of the differential is a unit; these cover the fibre and are glued by
 `RingHom.Smooth.ofLocalizationSpanTarget`), hence `O`-flat (`Algebra.Smooth.flat`), with generic
-fibre `U(V)`, connected reductive by ReductiveGroups §9D.1, and it is `𝒢_Λ` by the
+fibre `U(V)`, connected reductive by ReductiveGroups §9D.10, and it is `𝒢_Λ` by the
 uniqueness clause of *schematic-closure*. Its special fibre is the fibre over `H mod ϖ` of the same
 morphism over `κ`, the unitary group of the nondegenerate reduction of `h` on `Λ/ϖΛ` over the
 residue field `κ′` of `O′`, which is connected reductive in every characteristic by ReductiveGroups
-§9D.1, `κ′/κ` being a separable quadratic field extension; so `𝒢_Λ` is reductive.
+§9D.10, `κ′/κ` being a separable quadratic field extension; so `𝒢_Λ` is reductive.
 The passage to almost all places of a number field belongs to AdelicAlgebraicGroups §1.1
 (*Reductive models outside finitely many places*, *Uniqueness of integral models up to enlarging
 `S`*).
 
 *Needs:* *smooth-affine-model*; *schematic-closure*; *reductive-model*; RG2.0a
 *weil-restriction-group-scheme*; RG2.0a *integral-weil-restriction*; RG2.0a
-*weil-restriction-base-change*; ReductiveGroups layer 6 and §9D.1; Mathlib `Submodule.IsFullLattice`,
+*weil-restriction-base-change*; ReductiveGroups layer 6 and §9D.10; Mathlib `Submodule.IsFullLattice`,
 `Algebra.SubmersivePresentation`, `Algebra.IsStandardSmooth`,
 `RingHom.Smooth.ofLocalizationSpanTarget` and `Algebra.Smooth.flat`.
 *Lean:* none (README-only).
@@ -7288,7 +7288,7 @@ reductive", "semisimple", "simply connected" and for central isogenies; layer 7 
 theory over a field — maximal split tori `S`, `Z = Z_G(S)`, `N`, the relative root system
 `Φ(G,S)`, the root subgroups `U_a`, parabolic and Levi subgroups, the absolute root datum with its
 Galois action, the Bruhat decomposition and BN-pairs; layer 9 for the pinned Chevalley–Demazure
-group schemes over `ℤ` and the isomorphism theorem for pinned groups; §9D.1 for the unitary group
+group schemes over `ℤ` and the isomorphism theorem for pinned groups; §9D.10 for the unitary group
 of a Hermitian space over a separable quadratic field extension,
 a connected reductive form of `GL_n` (RG2.3.5a). The valued theory here
 consumes these objects; RG2.1.2 states from the coordinate Hopf algebra the maximal split torus,

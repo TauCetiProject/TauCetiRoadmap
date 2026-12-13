@@ -680,7 +680,7 @@ functional equation `ζ(s) = 2(2π)^(−(1−s)) Γ(1−s) cos(π(1−s)/2) ζ(1
 the hypothesis on `Re s > 1/2`, `Γ(1−s) ≠ 0` because `Re(1−s) > 0`, and the cosine vanishes only at
 the trivial zeros, at `0`, where `ζ` does not vanish, and at points of real part at least `2`.
 
-*Corollary of:* ZerosOfLFunctions §9.1 (for a primitive Dirichlet character, the hypothesis on the
+*Corollary of:* ZerosOfLFunctions §9.5 (for a primitive Dirichlet character, the hypothesis on the
 completed function is equivalent to the absence of zeros of its L-function right of `1/2`), at
 `q = 1` with the `ζ` bridge of ZerosOfLFunctions Layer 9, for the clause
 `RiemannHypothesis ↔ ZeroFreeRightOf (1/2) riemannZeta` and, through the hinge, its value form; the
@@ -1429,7 +1429,7 @@ AnalyticNumberTheoryPartI §§1.6 and 2.42 and ClassicalArithmeticCompletion §5
 inverse, reflection and strip-form clauses of 9.4 being corollaries of §1.6a, and its
 change-of-level, primitive-character, modulus-one and quantified clauses of §1.6);
 ClassicalArithmeticCompletion §5.16a for 9.9. ZerosOfLFunctions Layer 0 for
-*entireCompletion* and Layer 9 for *AllOnCriticalLine* and *GRH* and §9.1, of whose case `q = 1`
+*entireCompletion* and Layer 9 for *AllOnCriticalLine* and *GRH* and §9.5, of whose case `q = 1`
 the `ζ` clause of 9.3 is a corollary;
 ZerosOfLFunctions §§1.4–1.6, 2.1–2.2, 3.4, 4.4–4.5, 5.5–5.6a, 6.2–6.5,
 7.3, 7.6 and 8.3–8.8 for 9.3–9.9, and §8.5a, cited for the case `ℚ` of 9.9. LFunctions Layers 0 and 3–8. Mathlib `RiemannHypothesis`,
@@ -1806,7 +1806,7 @@ for every primitive finite-order ray-class character `ψ` (the explicit formula 
 corollary of it); §8.7a:
 *PrimitiveRayClassCharacter.of_comp_dictionary_eq*, two reciprocity dictionaries induce the same
 primitive characters (8.8); §8.8: reciprocity dictionaries and their splitting laws, *exceptionalChebotarevTerm*,
-*exceptionalRayClassTerm*, `frobeniusPsi` and `frobeniusPrimeCount`. §9.1: for a primitive Dirichlet
+*exceptionalRayClassTerm*, `frobeniusPsi` and `frobeniusPrimeCount`. §9.5: for a primitive Dirichlet
 character, the equivalence of the hypothesis on the completed function with the absence of zeros of
 the L-function right of `1/2` (the `ζ` clause of 9.3, its case `q = 1`). Layer 9: *AllOnCriticalLine*,
 and *GRH* over the two families with its bridge to `RiemannHypothesis` at `ζ` (9.3).

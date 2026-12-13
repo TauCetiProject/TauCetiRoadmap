@@ -38,7 +38,7 @@ Dirichlet character is in the library (`TauCeti.LFunctions.dirichletData`, LFunc
 the predicate `GeneralizedRiemannHypothesis` of a record (RiemannHypothesisStatementsAndConsequences
 §9.3) is not; 0.1 is stated with that predicate unfolded, for Mathlib's
 `DirichletCharacter.completedLFunction`, which has the same divisor as the completed function
-`N^(s/2) · χ.completedLFunction s` of the record (ZerosOfLFunctions §§6.4a, 9.1).
+`N^(s/2) · χ.completedLFunction s` of the record (ZerosOfLFunctions §§6.4a, 9.5).
 
 Every headline theorem of the roadmap is statable at the pins and is stated here. The statements
 of 1.3 and 1.6 use four definitions of WeilPositivityAndLiCriterion, repeated here with the same

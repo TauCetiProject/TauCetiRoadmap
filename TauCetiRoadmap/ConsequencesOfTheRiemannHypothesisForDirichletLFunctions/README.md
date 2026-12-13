@@ -239,10 +239,10 @@ and wherever a statement rests on a record in any other way, the record stays.
 
 ## Layer 0: the hypothesis for further L-functions, and the hypotheses and records of other roadmaps
 
-### 0.1 Completed L-functions (ZerosOfLFunctions §9.1)
+### 0.1 Completed L-functions (ZerosOfLFunctions §9.5)
 
 *Origin:* published: Davenport (2000), chapters 9 and 12, the completed L-function of a primitive
-Dirichlet character, its functional equation and its zeros, in the form of ZerosOfLFunctions §9.1,
+Dirichlet character, its functional equation and its zeros, in the form of ZerosOfLFunctions §9.5,
 with its hypothesis supplied by the main theorems.
 
 `re_eq_half_of_meromorphicOrderAt_completedLFunction_pos`: for a primitive
@@ -251,15 +251,15 @@ point of positive order of its completed function, which has the divisor of Math
 `DirichletCharacter.completedLFunction χ`, has real part `1/2`. And
 `riemannZetaData.GeneralizedRiemannHypothesis`.
 
-Route: ZerosOfLFunctions §9.1, from its (iii) to its (i), with
+Route: ZerosOfLFunctions §9.5, from its (iii) to its (i), with
 GeneralizedRiemannHypothesisFromWindowBounds §5.1 for `χ`, (i) being the hypothesis of the record
 `dirichletData χ hχ` (LFunctions Layer 4), whose completed function
 `q^(s/2) · DirichletCharacter.completedLFunction χ s` has the divisor of
-`DirichletCharacter.completedLFunction χ` (ZerosOfLFunctions §§6.4a, 9.1), by the divisor form of
+`DirichletCharacter.completedLFunction χ` (ZerosOfLFunctions §§6.4a, 9.5), by the divisor form of
 RiemannHypothesisStatementsAndConsequences §9.3; GeneralizedRiemannHypothesisFromWindowBounds §5.2
 and the `ζ` bridge of RiemannHypothesisStatementsAndConsequences §9.3.
 
-*Needs:* GeneralizedRiemannHypothesisFromWindowBounds §§5.1, 5.2; ZerosOfLFunctions §§6.4a, 9.1;
+*Needs:* GeneralizedRiemannHypothesisFromWindowBounds §§5.1, 5.2; ZerosOfLFunctions §§6.4a, 9.5;
 RiemannHypothesisStatementsAndConsequences §9.3; LFunctions Layer 4.
 
 ### 0.2 Dedekind zeta functions of abelian fields (AnalyticNumberTheoryPartI §2.42)
@@ -538,7 +538,7 @@ Mathlib's value at the pole, which is why that record concerns nonprincipal char
 
 GeneralizedRiemannHypothesisFromWindowBounds §§5.1–5.3; RiemannHypothesisStatementsAndConsequences
 §§8.4a, 8.8, 9.3–9.6, 10.3, 11.1; AnalyticNumberTheoryPartI §§0.16, 1.6, 2.18a, 2.42;
-ZerosOfLFunctions §§6.3, 6.4a, 8.8, 9.1 and Layer 9; QuasiRiemannHypothesis §§1.1, 5.4, 5.4a;
+ZerosOfLFunctions §§6.3, 6.4a, 8.8, 9.5 and Layer 9; QuasiRiemannHypothesis §§1.1, 5.4, 5.4a;
 ClassFieldTheory C.6, Layers 12 and 13; LFunctions Layers 4 and 5; ExplicitZetaBounds §§0.2–0.4b,
 5.2, 9.3; ExplicitPrimeCounting §§1.1, 1.2, 2.1; ErdosProgressionPowers §§0.9, 2.3, 2.6; Tau Ceti's
 ray-class characters and their induction.
@@ -1917,7 +1917,7 @@ is a conditional theorem with the hypotheses that the main theorems give removed
   Dirichlet records: LFunctions Layers 3–8; the bundled primitive Dirichlet characters and the
   rational dictionary: RiemannHypothesisStatementsAndConsequences §§10.3, 11.1; for a primitive
   Dirichlet character, the equivalence of the hypothesis on its completed function with
-  zero-freeness of its L-function right of `1/2`: ZerosOfLFunctions §9.1;
+  zero-freeness of its L-function right of `1/2`: ZerosOfLFunctions §9.5;
 - the one-dimensional comparison of Artin and Hecke characters: AnalyticNumberTheoryPartI §2.18a;
   the factorization of the Dedekind zeta function of a field abelian over `ℚ` into Dirichlet
   L-functions: AnalyticNumberTheoryPartI §2.42; the reciprocity dictionary: ZerosOfLFunctions §8.8;
@@ -1955,7 +1955,7 @@ is a conditional theorem with the hypotheses that the main theorems give removed
 - the equivalence between the extended Riemann hypothesis of a field abelian over `ℚ` and the
   hypothesis for the Dirichlet characters of its zeta function (AnalyticNumberTheoryPartI §2.42),
   the equivalence between the hypothesis on the completed and on the uncompleted L-function of a
-  primitive Dirichlet character (ZerosOfLFunctions §9.1), and the base-change factorization of the
+  primitive Dirichlet character (ZerosOfLFunctions §9.5), and the base-change factorization of the
   norm-composed characters with the identification of the characters of abelian extensions of `ℚ`
   as norm-composed characters (QuasiRiemannHypothesis §§5.4, 5.4a): this roadmap applies them in
   0.1, 0.2 and 0.3;
@@ -2019,7 +2019,7 @@ is a conditional theorem with the hypotheses that the main theorems give removed
 - §6.3: *IsExceptionalZero* (for 0.5); §6.4a: the completed function
   `q^(s/2) · χ.completedLFunction s` of the record of a primitive `χ` (for 0.1); §8.8: the
   reciprocity dictionary (Conventions, for 0.3 and 2.1); Layer 9: *GRH* for the records (0.5, 4.6,
-  4.7); §9.1: for a primitive Dirichlet character, the equivalence of the hypothesis on Mathlib's
+  4.7); §9.5: for a primitive Dirichlet character, the equivalence of the hypothesis on Mathlib's
   completed function with zero-freeness of its L-function right of `1/2` (0.1).
 
 ### From RiemannHypothesisStatementsAndConsequences, a sub-roadmap of RiemannHypothesisForDirichletLFunctions

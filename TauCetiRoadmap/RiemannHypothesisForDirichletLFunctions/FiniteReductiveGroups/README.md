@@ -192,7 +192,7 @@ entries of the columns in distinct rows), and `m` is unique because a permutatio
 identity; the order of `GL_n(𝔽_q)`, the product of the `q^n − q^i`, `0 ≤ i < n`, is Mathlib's. The route written here is
 not that proof's: it obtains the decomposition for every `G^F` from Lang's theorem and fixed-coset lifting.
 
-*Corollary of:* ReductiveGroups §7a.1 (rational Borel pairs, the Sylow subgroup `U₀^F` and the rational Bruhat
+*Corollary of:* ReductiveGroups §7a.4 (rational Borel pairs, the Sylow subgroup `U₀^F` and the rational Bruhat
 decomposition with its cell sizes, extended to Steinberg endomorphisms in ReductiveGroups Layer 9E), for every clause but
 the order formula.
 
@@ -233,9 +233,9 @@ rational maximal torus is of some type, and `T ↦ type` is a bijection from `G^
 maximal tori to `F`-classes of `W` (`w ∼ v⁻¹wF(v)`); `N_{G^F}(T)/T^F ≅ {v ∈ W : v⁻¹wF(v) = w}`. Write
 `T_w` for a torus of type `w`.
 
-This is ReductiveGroups §7a.2 (rational maximal tori), extended to Steinberg endomorphisms in ReductiveGroups Layer 9E.
+This is ReductiveGroups §7a.5 (rational maximal tori), extended to Steinberg endomorphisms in ReductiveGroups Layer 9E.
 
-*Needs:* 0.1; ReductiveGroups §7a.2 (Layer 9E for Steinberg endomorphisms).
+*Needs:* 0.1; ReductiveGroups §7a.5 (Layer 9E for Steinberg endomorphisms).
 
 **Checks.**
 - `GL₂`: two classes, `T₁^F ≅ (𝔽_q^×)²` of order `(q−1)²` and `T_s^F ≅ 𝔽_{q²}^×` of order `q² − 1`; they
@@ -371,7 +371,7 @@ The Bruhat decomposition gives `|GL₂(𝔽_q)| = q·(q−1)²·(1 + q) = q(q−
 
 ### Dependencies
 
-ReductiveGroups Layers 4, 7, 7a, 7b, 7C, 9 and 9E, with §7.5 (centralisers of semisimple elements, 0.3), §§7a.1, 7a.2 (0.1, 0.2), §7C.6 and §7i.1 (0.5); DeligneLusztigTheory §2.1 (0.4); Mathlib's `Matrix.charpoly`, `Polynomial.Monic`, `Irreducible` and `Squarefree`.
+ReductiveGroups Layers 4, 7, 7a, 7b, 7C, 9 and 9E, with §7.5 (centralisers of semisimple elements, 0.3), §§7a.4, 7a.5 (0.1, 0.2), §7C.6 and §7i.1 (0.5); DeligneLusztigTheory §2.1 (0.4); Mathlib's `Matrix.charpoly`, `Polynomial.Monic`, `Irreducible` and `Squarefree`.
 
 ## Layer 1: Harish-Chandra theory
 
@@ -1281,11 +1281,11 @@ relative position of `B` and `F(B)`. The variety
 on it by left and `T^F` by right multiplication, and `Y_U → X_B = {gB : g⁻¹F(g) ∈ B·F(B)}` is a
 `T^F`-torsor.
 
-(a) is ReductiveGroups §7a.3 (the Lang map as a finite étale torsor), extended to Steinberg endomorphisms in ReductiveGroups
+(a) is ReductiveGroups §7a.6 (the Lang map as a finite étale torsor), extended to Steinberg endomorphisms in ReductiveGroups
 Layer 9E, where the differential of `F` at `1` is nilpotent; (b) is DeligneLusztigTheory §1.1, and the quotient `Y_U/T^F`
 (EtaleCohomologyFoundations §F.2.5a) is `X_B` by descent along the torsor, as in (a).
 
-*Needs:* 0.1, 0.2; EtaleCohomologyFoundations §F.2.5a; ReductiveGroups §7a.3 (Layer 9E for Steinberg endomorphisms); DeligneLusztigTheory §1.1.
+*Needs:* 0.1, 0.2; EtaleCohomologyFoundations §F.2.5a; ReductiveGroups §7a.6 (Layer 9E for Steinberg endomorphisms); DeligneLusztigTheory §1.1.
 
 **Checks.**
 - A bijection on geometric points is not an isomorphism: the absolute Frobenius `x ↦ x^p` of `𝔾_a` is bijective on
@@ -1699,7 +1699,7 @@ For `GL₂`, `R_{T₁}^G(1) = 1 + St` and `R_{T_s}^G(1) = 1 − St`, of degree `
 Layers 0–3, with 5.1 and 5.2. From Layer 5, 4.4, 4.5, 4.7 and 4.9 use the wider form of 5.1 (the Coxeter torus
 `T_{(n)}`, its normaliser and the absence of a proper rational Levi subgroup containing it), whose route uses nothing of
 Layer 4, and 4.8 uses the definition of a label (5.2), which rests on 4.2–4.4, 4.7 and 4.9 and not on 4.8; so
-item by item the dependencies between the two layers are acyclic. ReductiveGroups Layers 7, 7a, 7b, 7c, 7d, 7C and 9E, with §7a.3 (4.1) and §§7h.2, 7i.2, 7i.3 (4.8, 4.11); DeligneLusztigTheory Layer 1 (4.1–4.11) and §§2.2, 2.4, 2.5, 2.7–2.9 (4.4, 4.5, 4.7–4.11); RepresentationTheory/CharacterTheory Layer 3; EtaleCohomologyFoundations §F.2.5a and EtaleDualityAndPerverseSheaves §7.6 (4.1, 4.2).
+item by item the dependencies between the two layers are acyclic. ReductiveGroups Layers 7, 7a, 7b, 7c, 7d, 7C and 9E, with §7a.6 (4.1) and §§7h.2, 7i.2, 7i.3 (4.8, 4.11); DeligneLusztigTheory Layer 1 (4.1–4.11) and §§2.2, 2.4, 2.5, 2.7–2.9 (4.4, 4.5, 4.7–4.11); RepresentationTheory/CharacterTheory Layer 3; EtaleCohomologyFoundations §F.2.5a and EtaleDualityAndPerverseSheaves §7.6 (4.1, 4.2).
 
 ## Layer 5: Green's theory of `GL_n(𝔽_q)`
 
@@ -2768,18 +2768,18 @@ The roadmap owns, in the forms stated here:
   statement (6.5) (Layer 6).
 
 The general theorems of which the sections carrying a `*Corollary of:*` line are corollaries are owned by their homes:
-ReductiveGroups §§7.5, 7a.1, 7c.1 and Layers 7d, 7h and 7i (Layers 0, 1, 2 and 4);
+ReductiveGroups §§7.5, 7a.4, 7c.1 and Layers 7d, 7h and 7i (Layers 0, 1, 2 and 4);
 DeligneLusztigTheory Layer 1 (Layer 4) and §§2.1, 2.2, 2.4–2.10, 2.12 (0.4, 2.4, 2.7, Layer 4 and Layer 5);
 EtaleCohomologyFoundations §F.2.7 (3.2); CharacterSumsOverFiniteFields §3.1a (5.1); SmoothRepresentationsOfLocalGroups
 SR.7.1 and SR.7.2 (6.0, 6.1, 6.3). The general statements that the sections stating a form of [FormalProof] cite in a
 sentence (0.4, 1.0–1.3, 2.3, 2.6, 3.2, 4.4, 4.5, 4.7–4.11, 5.1, 5.4, 5.7, 5.9), and those of 0.1, 0.3 and 2.2, are owned
-by the sections named there, among them ReductiveGroups §§7a.1, 7b.1, 7i.2, 7i.3,
+by the sections named there, among them ReductiveGroups §§7a.4, 7b.1, 7i.2, 7i.3,
 DeligneLusztigTheory §§1.4–1.11, 2.1, 2.6, 2.9, 2.10, EtaleCohomologyFoundations §§F.2.5, F.2.5a, F.10.4a and
 EtaleDualityAndPerverseSheaves §7.6. The statements of 0.2, 0.5 (a), (b), 1.4 (the presentation of the endomorphism
 algebra), 2.1 but for its `GL_n` clause, 2.4 (a)–(d), 3.1, 3.3, 3.4, 4.1–4.3, the vanishing of the proper
 Harish-Chandra restrictions of `J_n(θ̃)` in 4.5 (b) and 4.9, 4.6, 5.1 (a), 5.2 but for its separation clause, 5.5, 5.6, the
 uniqueness of the label in 4.8 and 5.7, the count of cuspidal characters in 5.9, 5.10 (a), 5.11 (a), (b) and the first part
-of (c), and 6.1, which this roadmap restates, are owned by the sections they cite: ReductiveGroups §§7a.2, 7a.3, 7C.6 and
+of (c), and 6.1, which this roadmap restates, are owned by the sections they cite: ReductiveGroups §§7a.5, 7a.6, 7C.6 and
 7i.1, DeligneLusztigTheory §§1.1–1.3, 1.6, 2.2, 2.4, 2.5 and 2.7–2.12,
 CharacterSumsOverFiniteFields §3.1a, EtaleDualityAndPerverseSheaves §7.6 and SmoothRepresentationsOfLocalGroups SR.7.2.
 
@@ -2791,7 +2791,7 @@ It does not own, and consumes by name:
   7C, 9 and 9E; the centralisers of semisimple elements: **ReductiveGroups** §7.5;
 - the rational Borel pairs and maximal tori, the Lang torsor, regular unipotent elements, Harish-Chandra series and
   Gelfand–Graev representations of every finite reductive group: **ReductiveGroups**
-  §§7a.1–7a.3, 7b.1, 7c.1, 7C.6 and Layers 7h and 7i;
+  §§7a.4–7a.6, 7b.1, 7c.1, 7C.6 and Layers 7h and 7i;
 - Deligne–Lusztig induction of every finite reductive group: **DeligneLusztigTheory** Layer 1;
 - Green's theory of the characters of `GL_n(𝔽_q)`: **DeligneLusztigTheory** Layer 2;
 - the Lefschetz numbers of finite-order automorphisms and the finiteness of the stabilisers of a diagonalisable group:
@@ -2853,7 +2853,7 @@ of positive-depth quotients `GL_n(𝒪/ϖ^r)`, `r ≥ 2`.
 | Borel subgroups, maximal tori, Weyl groups, parabolic subgroups, the Bruhat decomposition and its cells, the Tits system | Layer 7 |
 | root subgroups and their commutator relations (2.1) | Layers 7C, 9 |
 | centralisers of semisimple elements: `C_G(s)°` reductive, generated by a maximal torus through `s` and the `U_α` with `α(s) = 1`, containing every maximal torus through `s` (0.3) | §7.5 |
-| rational Borel pairs and the rational Bruhat decomposition, rational maximal tori, the Lang map as a finite étale torsor (0.1, 0.2, 4.1) | §§7a.1–7a.3 |
+| rational Borel pairs and the rational Bruhat decomposition, rational maximal tori, the Lang map as a finite étale torsor (0.1, 0.2, 4.1) | §§7a.4–7a.6 |
 | parabolic subgroups contained in a parabolic subgroup, transitivity of the Harish-Chandra functors (1.0, 1.4) | §§7b.1, 7c.1 |
 | regular unipotent elements and their rational form (0.5) | §§7C.6, 7i.1 |
 | cuspidal representations, cuspidal support and Harish-Chandra series, endomorphism algebras (1.1–1.4, 2.4, 4.8, 5.11, 6.1, 6.3) | Layer 7h (§§7h.1–7h.3) |

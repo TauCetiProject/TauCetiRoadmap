@@ -50,7 +50,7 @@ proves Hadamard's factorization at order at most one, in general and for these L
 proves the zero-free regions, Layer 7 the exact count by the argument principle on a rectangle, and
 Layer 8 the explicit formulas and the prime counts. Layer 9 gives the meaning of a certified list of
 zeros. It needs Layers 0 and 4, 7.2 for its bridge to the contour integral, and 5.6a, 6.4a and 6.5
-for 9.1; everything in it except that bridge and 9.1 can be built early.
+for 9.5; everything in it except that bridge and 9.5 can be built early.
 
 [`Suggested.lean`](Suggested.lean) states the headline theorems against the pinned libraries; it is
 not the roadmap.
@@ -2767,6 +2767,8 @@ the real parities of Hecke characters and the infinite part of the conductor
 
 This layer gives the meaning of a certified list of zeros; nothing here proves a numerical fact.
 
+### 9.1 Certificates of zeros in rectangles
+
 Define *HasZerosInRects* `f U R Bs ms`, for `U` open, `f` meromorphic on `U`, a closed valid
 rectangle `R ⊆ U`, a finite list `Bs` of closed valid rectangles and `ms : List ℕ`, as the
 conjunction of: `∀ z ∈ R, 0 ≤ divisor f U z`; each `B ∈ Bs` lies in `R`; the interiors of the `B`
@@ -2779,11 +2781,10 @@ are pairwise disjoint; `∀ z ∈ frontier R ∪ ⋃ frontier B, meromorphicOrde
   `∂R'` and every `B` lies in `R'`; replacing `B` by `B' ⊆ B` keeps it when `f` is regular and
   nonvanishing on `∂B'` and the counts agree.
 - **Boundary**: if `meromorphicOrderAt f z ≠ 0` for some `z ∈ ∂R`, no certificate for `R` exists.
-- **Bridge to Layer 7**: a certificate together with the canonical-representative condition of
-  7.2 makes `zeroCount f U R` the contour integral of 7.2; the germ-level boundary condition alone
-  does not.
 
-*Needs:* Layer 4.1; Layer 7.2 for the bridge.
+*Needs:* §4.1; §0.2 for *entireCompletion*.
+
+*In Tau Ceti:* `TauCeti.HasZerosInRects`, `TauCeti.HasZerosInRects.exists_mem_interior`, `TauCeti.HasZerosInRects.of_rectangle_subset`, `TauCeti.HasZerosInRects.of_forall₂_subset`, `TauCeti.not_hasZerosInRects_of_meromorphicOrderAt_ne_zero`.
 
 **Checks.**
 
@@ -2796,11 +2797,17 @@ are pairwise disjoint; `∀ z ∈ frontier R ∪ ⋃ frontier B, meromorphicOrde
 - With signed counts an omitted zero could cancel an omitted pole; the no-poles clause and
   natural-number multiplicities exclude it.
 
+### 9.2 Zeros on the critical line
+
 Define *AllOnCriticalLine* `f U R` as `∀ ρ ∈ R, 0 < divisor f U ρ → ρ.re = 1/2`.
 
 - If every `B ∈ Bs` satisfies the same property, the certificate gives *AllOnCriticalLine*.
 - If `B` is invariant under `s ↦ 1 − conj s`, the divisor of `f` is invariant under the same map,
   and `zeroCount f U B = 1`, then the zero in `B` has real part `1/2`.
+
+*Needs:* §§4.1, 9.1.
+
+*In Tau Ceti:* `TauCeti.LFunctions.AllOnCriticalLine`, `TauCeti.HasZerosInRects.allOnCriticalLine`, `TauCeti.LFunctions.allOnCriticalLine_of_zeroCount_eq_one`.
 
 **Checks.**
 
@@ -2810,10 +2817,16 @@ Define *AllOnCriticalLine* `f U R` as `∀ ρ ∈ R, 0 < divisor f U ρ → ρ.r
 - `Λ(1 − conj s) = conj Λ(s)` for `ζ`, so the hypothesis is invariance of the divisor, not of the
   function.
 
+### 9.3 The generalized Riemann hypothesis
+
 Define *GRH* over the two families as `∀ ρ, 0 < divisor Λ univ ρ → ρ.re = 1/2`, and prove that at
 the `ζ` instance it is Mathlib's `RiemannHypothesis`: a point of positive divisor of
 `completedRiemannZeta` is a nontrivial zero of `riemannZeta`; the trivial zeros have divisor `0`;
 and `0` and `1` have divisor `−1`.
+
+*Needs:* §4.2; L-functions Layers 3 and 5 for the two families; Mathlib `RiemannHypothesis`.
+
+*In Tau Ceti:* `TauCeti.LFunctions.allOnCriticalLine_completedRiemannZeta_iff`, `TauCeti.LFunctions.riemannZetaData_generalizedRiemannHypothesis_iff`.
 
 **Checks.**
 
@@ -2823,7 +2836,17 @@ and `0` and `1` have divisor `−1`.
 - The bridge to `RiemannHypothesis` would fail for a definition through `riemannZeta`, whose
   trivial zeros violate `ρ.re = 1/2`.
 
-### 9.1 Primitive Dirichlet characters: the completed and the uncompleted hypothesis
+### 9.4 The bridge to the contour integral
+
+- **Bridge to Layer 7**: a certificate together with the canonical-representative condition of
+  7.2 makes `zeroCount f U R` the contour integral of 7.2; the germ-level boundary condition alone
+  suffices as well.
+
+*Needs:* §§7.2, 9.1.
+
+*In Tau Ceti:* `TauCeti.Contour.argumentPrinciple_rectBoundary_zeroCount`.
+
+### 9.5 Primitive Dirichlet characters: the completed and the uncompleted hypothesis
 
 Let `χ` be a primitive Dirichlet character modulo `q ≥ 1` (`DirichletCharacter.IsPrimitive`), of
 parity `a ∈ {0, 1}`, and `Λ_χ = DirichletCharacter.completedLFunction χ`, which agrees with
@@ -2889,9 +2912,11 @@ above, and 5.6a and 6.5 at the `ζ` instance (for `q = 1`); Conventions (gamma f
 
 ### Dependencies
 
-Layer 4.1; Layer 0 for *entireCompletion*; Layer 7.2 for the bridge; 5.6a, 6.4a and 6.5 (for 9.1).
-Mathlib `RiemannHypothesis`; Mathlib's Dirichlet `L`-functions, their completions and functional
-equation (9.1).
+Each section states its needs; the layer as a whole uses §4.1, §4.2 for the divisor of a record
+(§9.3 only), §0.2 for *entireCompletion*, and §7.2 for the bridge (§9.4 only). L-functions Layers 3
+and 5 for the two families and Mathlib `RiemannHypothesis` (§9.3).
+§§5.6a, 6.4a and 6.5, and Mathlib's Dirichlet `L`-functions, their completions and functional
+equation (§9.5).
 
 ## Downstream consumers
 
@@ -2963,7 +2988,7 @@ the two differ exactly at the ordinates.
   comparison `Li x − x/log x ∼ x/log² x` (Layer 8);
 - the semantics of a certified list of zeros and the generalized Riemann hypothesis as a `Prop`
   over the two families (Layer 9), and, for a primitive Dirichlet character, the equivalence of the
-  hypothesis on the completed function with zero-freeness of `L(·, χ)` right of `1/2` (9.1).
+  hypothesis on the completed function with zero-freeness of `L(·, χ)` right of `1/2` (9.5).
 
 ### Consumed, not redefined
 
@@ -3106,7 +3131,7 @@ the two differ exactly at the ordinates.
   `DirichletCharacter.differentiable_completedLFunction`,
   `DirichletCharacter.IsPrimitive.completedLFunction_one_sub` and
   `DirichletCharacter.completedLFunction_modOne_eq` (the functional equation of a primitive
-  character, and the completed function at modulus `1`, which is `completedRiemannZeta`; for 9.1),
+  character, and the completed function at modulus `1`, which is `completedRiemannZeta`; for 9.5),
   `riemannZeta_ne_zero_of_one_le_re`, `DirichletCharacter.LFunction_ne_zero_of_one_le_re`,
   `DirichletCharacter.LFunction_apply_one_ne_zero`,
   `DirichletCharacter.norm_LFunction_product_ge_one`; `analyticOrderNatAt` (the multiplicity
@@ -3433,7 +3458,7 @@ and nonabelian Chebotarev is not owned here.
 
 - H. Davenport, *Multiplicative Number Theory*, 3rd ed. rev. H. L. Montgomery, GTM 74 — §9 (the
   functional equation of `L(s, χ)` for primitive `χ`, and `ξ(s, χ)`), §11 (integral functions of
-  order one), §12 (the infinite products for `ξ(s)` and `ξ(s, χ)`; the zeros of `ξ(s, χ)`, 9.1), §13
+  order one), §12 (the infinite products for `ξ(s)` and `ξ(s, χ)`; the zeros of `ξ(s, χ)`, 9.5), §13
   (zero-free region for `ζ`), §14 (zero-free regions for `L(s, χ)`), §§15–16 (`N(T)` and
   `N(T, χ)`), §17 (explicit formula for `ψ`), §18 (prime number theorem), §19 (explicit formula
   for `ψ(x, χ)`), §20 (primes in progressions). Cited by locator.

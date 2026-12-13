@@ -69,7 +69,7 @@ Not stated here:
   6.4a, Selberg's formula for `ζ'/ζ` (8.4a), the prime counts at `ℚ` under a zero-free
   half-plane (8.5a), the independence of primitive characters from the reciprocity dictionary
   (8.7a), and the equivalence of the completed and the uncompleted hypothesis for a primitive
-  Dirichlet character (9.1).
+  Dirichlet character (9.5).
 -/
 
 namespace TauCetiRoadmap.ZerosOfLFunctions

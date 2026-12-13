@@ -56,13 +56,13 @@ Representations are Mathlib's `FDRep ℂ (GL (Fin n) F)`, the irreducible ones t
   cohomology and the virtual characters `R_T^G(θ)` and Green functions defined from it by Lefschetz
   numbers. Compactly supported `ℓ`-adic cohomology with the action of finite groups
   (EtaleCohomologyFoundations §F.2.5) is not at the pins, nor are the rational maximal tori with
-  their types (ReductiveGroups §7a.2) and the Harish-Chandra functors (ReductiveGroups Layer 7c).
+  their types (ReductiveGroups §7a.5) and the Harish-Chandra functors (ReductiveGroups Layer 7c).
   Tau Ceti has reductive groups over a field as Hopf algebras (`TauCeti.ReductiveCommHopfAlgCat`)
   and identifies the points fixed by the `q`-Frobenius with the rational points
   (`TauCeti.FiniteField.rationalPointsMulEquiv`), which gives `G^F` for the `q`-Frobenius, but no
   `ℓ`-adic cohomology.
 * §2.1: the count of the classes of pairs `(T, θ)` of a rational maximal torus and a character, as
-  the rational maximal tori of `GL_n` and their twisted classes are ReductiveGroups' (§7a.2).
+  the rational maximal tori of `GL_n` and their twisted classes are ReductiveGroups' (§7a.5).
 * §2.2 (a), the description of the derivatives `π^{(i)}` in (b), and (d): they concern the
   derivative functors `Ψ^±`, `Φ^±` and the Harish-Chandra product `σ × σ`. Mathlib's
   `Representation.ind` induces along a group homomorphism, but the standard parabolic subgroups of

@@ -207,7 +207,7 @@ AdelicAlgebraicGroups §2.4 (for a group with a unipotent radical, OrbitMeasures
 quotient of Tamagawa measures on a homogeneous space are those of OrbitMeasuresOnAdelicGroups §2.6
 *top-form-measure* and *homogeneous-gauge-measure*. For `U(V)` with `n ≥ 1` the convergence factors are `L_v(1, η_v)` and
 the leading coefficient is `L(1, η)`, the character module being `ℤ` with the nontrivial element of
-`Gal(E/F)` acting by `−1` (ReductiveGroups §9D.1). For `n = 0`, `U(V)` is the trivial group, its character module is
+`Gal(E/F)` acting by `−1` (ReductiveGroups §9D.10). For `n = 0`, `U(V)` is the trivial group, its character module is
 `0`, no convergence factors enter, and its Tamagawa number is `1`.
 *Compact-dual measure.* For a CM extension `E/F` and `V` with the same signature `(p, q)` at every real place, `μ^c`
 on `U(V)(F_∞)` is the product over the real places of the Haar measure `μ^c_{p,q}` of `U(p, q)` determined by:
@@ -244,7 +244,7 @@ only. The statements of 1.3, 1.5, 3.3, 4.3, 4.6 and 6.1b are not statements of [
 published theorems in the form used here and cite the home section that states each; 3.3 (in characteristic `≠ 2`) is
 a published theorem, cited with it; 4.6 adapts published theorems on integral models, its first two statements being
 cited from its home; 6.1b adapts published archimedean densities to the normalisations of this roadmap. The parts
-of 0.2 that ReductiveGroups §9D.1 does not state, the statements of 4.10, 5.8, 6.4a and 7.2, and the parts that each
+of 0.2 that ReductiveGroups §9D.10 does not state, the statements of 4.10, 5.8, 6.4a and 7.2, and the parts that each
 label names are this roadmap's own formulations.
 
 **Corollaries of general theorems.** A section may carry, as a third line under these two labels, `*Corollary of:*`,
@@ -306,7 +306,7 @@ characteristic `≠ 2`); Mathlib `Matrix.unitaryGroup`, `Matrix.specialUnitaryGr
 
 *Origin:* published for a field `E` of characteristic `≠ 2`: Platonov and Rapinchuk (1994), second edition with
 I. Rapinchuk (2023), §2.3.3 and Proposition 2.35 (3), the clauses of the structure of `U(V)` and `SU(V)` that
-ReductiveGroups §9D.1 states (named in the `*Corollary of:*` line). This roadmap's own formulation: the other clauses
+ReductiveGroups §9D.10 states (named in the `*Corollary of:*` line). This roadmap's own formulation: the other clauses
 of the structure (the word outer, absolute almost simplicity for `n ≥ 2`), the whole structure for `E = F × F`, the
 homomorphic section `s_x` of `det` attached to a vector with `h(x, x) ≠ 0`, the existence of
 such a vector (an elementary lemma), and the centre of `U(V)`.
@@ -320,7 +320,7 @@ is a scalar: it commutes with the Cayley transforms of all skew-adjoint matrices
 written here finds the vector `x` through the nondegeneracy of the trace form of `E`, in every characteristic, and
 reads the centre off `GL_E(V)` after base change.
 
-*Corollary of:* ReductiveGroups §9D.1 (for a separable quadratic field extension and a
+*Corollary of:* ReductiveGroups §9D.10 (for a separable quadratic field extension and a
 nondegenerate Hermitian or skew-Hermitian space of dimension `n ≥ 1`: `U(V)` is connected reductive and a form of
 `GL_n` split by `E`, `SU(V)` is a simply connected semisimple form of `SL_n`, `det` is smooth and surjective with
 kernel `SU(V)`, and `X^*(U(V)) = X^*(U(1)) ≅ ℤ` with the nontrivial element of `Gal(E/F)` acting by `−1`), for these
@@ -366,7 +366,7 @@ nontrivial element of `Gal(E/F)` exchanges the two factors, hence maps the chara
 characters, the Galois-fixed ones, are `0`. For `E = F × F` no base change is needed:
 `U(1) = {(a, a^{−1})}` is split over `F`.
 
-*Needs:* 0.1; ReductiveGroups Layer 6; ReductiveGroups §9D.1 (the clauses of the `*Corollary of:*` line).
+*Needs:* 0.1; ReductiveGroups Layer 6; ReductiveGroups §9D.10 (the clauses of the `*Corollary of:*` line).
 
 **Checks.**
 
@@ -383,7 +383,7 @@ For `E = ℚ(i)`, `n = 1` and the standard form, `U(V)(ℚ) = {a ∈ ℚ(i) : a�
 
 ### Dependencies
 
-ReductiveGroupsPartII RG2.0a and MetaplecticAutomorphicForms §3.2a (0.1); ReductiveGroups Layer 6 and §9D.1 (0.2); Mathlib's unitary matrix groups and sesquilinear forms.
+ReductiveGroupsPartII RG2.0a and MetaplecticAutomorphicForms §3.2a (0.1); ReductiveGroups Layer 6 and §9D.10 (0.2); Mathlib's unitary matrix groups and sesquilinear forms.
 
 ## Layer 1: Hermitian forms over a quadratic étale algebra
 
@@ -876,10 +876,10 @@ is compact, spans `V_v` and is preserved by `U(V)(F_v)`. (b) Sylvester (2.2): `U
 exactly when `pq = 0`, and complex or split real places give `GL_n(ℂ)` or `GL_n(ℝ)`. (c) from (a),
 (b). (d) for `S` containing the archimedean places is AdelicAlgebraicGroups §4.2 *strong-approximation-sufficiency*
 applied to `SU(V)`, a simply connected form of `SL_n`, hence absolutely almost simple for `n ≥ 2` (ReductiveGroups
-§9D.1); for the other `S`, `S = {v}` among them, it is the classical theorem in this generality
+§9D.10); for the other `S`, `S = {v}` among them, it is the classical theorem in this generality
 (Kneser, Platonov), stated for a simply connected absolutely almost simple group and any finite set of places in
 [Rapinchuk], Theorem 2.3, p. 12, and applied to `SU(V)`, a simply connected form of `SL_n`, hence absolutely almost
-simple for `n ≥ 2` (ReductiveGroups §9D.1); its proof is not given here.
+simple for `n ≥ 2` (ReductiveGroups §9D.10); its proof is not given here.
 (e) `h` and `ch` have the same isometries; the signs by weak approximation
 (`TauCeti.GlobalNumberFields.weakApproximation_denseRange`). (f) The Cayley transform `c(X) = (1 − X)(1 + X)^{−1}`, over
 `F` and over every `F_v`, maps the `X ∈ End_E(V)` with `h(Xx, y) = −h(x, Xy)` and `1 + X` invertible bijectively onto
@@ -891,7 +891,7 @@ outside a finite set. The consequence: `U(L_v) = U(V)(F_v) ∩ GL(L_v)` is open,
 `g ∈ U(V)(F)`; for `W`, the same with `U(W^⊥)`. The form of the formal proof is the density at the places dividing
 `N`, the condition on `γ` being open and satisfied by `g_v^{−1}` there.
 
-*Needs:* 0.2, 1.2, 2.1, 2.2, 2.3, 2.4; AdelicAlgebraicGroups §4.2; ReductiveGroups §9D.1; GlobalNumberFields Layer 1.
+*Needs:* 0.2, 1.2, 2.1, 2.2, 2.3, 2.4; AdelicAlgebraicGroups §4.2; ReductiveGroups §9D.10; GlobalNumberFields Layer 1.
 
 **Checks.**
 
@@ -912,7 +912,7 @@ Over `ℚ_3(i)/ℚ_3`, `⟨1, 1⟩` is hyperbolic and `⟨1, 3⟩` is anisotropi
 
 ### Dependencies
 
-Layers 0 and 1; ClassFieldTheory §6.1; GlobalQuadraticForms 4.1 (2.4); AdelicAlgebraicGroups §4.2, ReductiveGroups §9D.1 and GlobalNumberFields Layer 1 (2.5); Mathlib's Hermitian and positive definite matrices.
+Layers 0 and 1; ClassFieldTheory §6.1; GlobalQuadraticForms 4.1 (2.4); AdelicAlgebraicGroups §4.2, ReductiveGroups §9D.10 and GlobalNumberFields Layer 1 (2.5); Mathlib's Hermitian and positive definite matrices.
 
 ## Layer 3: global classification
 
@@ -3004,11 +3004,11 @@ the punctured adelic cone `C(𝔸)`, the restricted product of the punctured loc
 fibre measures `|dx/dq_h|_v`.
 
 Route: (a) Put `G = U(V')`, `H = U(V')_x`, `t = h(x, x)`. `H` is connected; `X^*(G) → X^*(H)` is an
-isomorphism (both are `ℤ` with the nontrivial element of `Gal(E/F)` acting by `−1`, ReductiveGroups §9D.1, as
+isomorphism (both are `ℤ` with the nontrivial element of `Gal(E/F)` acting by `−1`, ReductiveGroups §9D.10, as
 `dim x^⊥` and `dim W_0` are at least `1`); `τ(U(W_0) ⋉ N) = τ(U(W_0))` (OrbitMeasuresOnAdelicGroups §3.4a
 *tamagawa-number-unipotent-radical*); and `G` and `H` are unimodular in the algebraic sense required
 by OrbitMeasuresOnAdelicGroups §2.6 *homogeneous-gauge-measure*: `det Ad_{Lie G} = 1` and
-`det Ad_{Lie U(x^⊥)} = 1` because these groups are reductive (ReductiveGroups §9D.1), and for `H = U(W_0) ⋉ N` the
+`det Ad_{Lie U(x^⊥)} = 1` because these groups are reductive (ReductiveGroups §9D.10), and for `H = U(W_0) ⋉ N` the
 factor `U(W_0)` acts on `Lie N = W_0 ⊕ {z : z + z̄ = 0}` with determinant `N_{E/F}(det g) = 1` (on the
 `F`-space `W_0`; trivially on the centre) while `N` acts unipotently. The orbit `X` of `x` is the
 fibre `{q_h = t}` for `t ≠ 0` and, for `t = 0`, the open `G`-orbit in the cone `{q_h = 0}`, which omits
@@ -3059,7 +3059,7 @@ vectors chosen (two chains of two vectors of nonzero norm with the same orthogon
 (`GlobalTheory.T.unitaryStabilizer_measure_independent_of_path`)), where this roadmap takes the Tamagawa measures.
 
 *Needs:* 0.1, 0.2, 1.1, 1.2, 4.2, 6.0, 6.0a; AdelicAlgebraicGroups §§2.2, 2.4; OrbitMeasuresOnAdelicGroups
-§§2.6 (*homogeneous-gauge-measure*), 3.4a (*tamagawa-number-unipotent-radical*); ReductiveGroups §9D.1.
+§§2.6 (*homogeneous-gauge-measure*), 3.4a (*tamagawa-number-unipotent-radical*); ReductiveGroups §9D.10.
 
 **Checks.**
 
@@ -4019,7 +4019,7 @@ so it holds for every product `Φ_∞ ⊗ ⊗_{v<∞}Φ_v` of nonnegative measur
 (6.0b); by OrbitMeasuresOnAdelicGroups §2.6 *homogeneous-gauge-measure* (iii), (iv) (`A = V^k`,
 `B = Herm_k`, `Φ(X) = T_X`, `X_T` the whole fibre, along which `dΦ` is onto because `T` is
 nondegenerate; `U(V)` acts by `X ↦ gX` with determinant `N_{E/F}(det g)^k = 1`; `U(V)` and `U(W)` are
-reductive, and their character modules agree because `dim W ≥ 1`, ReductiveGroups §9D.1) the quotient measure is
+reductive, and their character modules agree because `dim W ≥ 1`, ReductiveGroups §9D.10) the quotient measure is
 the restricted product of the local fibre measures, the archimedean ones taken together. The local
 integrals are finite: at the finite places by compact support, and at the archimedean places because
 the fibre measure `μ_T` on `X_T(F_∞)` has polynomial volume growth, `∫_{X_T(F_∞)}(1 + |X|²)^{−N}dμ_T < ∞`
@@ -4062,7 +4062,7 @@ with a determinant of norm one. `N(F)\N(𝔸)` is compact by induction along a c
 quotients, from the compactness of `F\𝔸`.
 
 *Needs:* 1.1, 3.5, 4.2, 5.1, 5.5, 6.0a, 6.0b, 6.1, 6.1a, 6.1b; AdelicAlgebraicGroups §§2.2, 2.4 and OrbitMeasuresOnAdelicGroups §2.6
-(*homogeneous-gauge-measure*); AnalyticNumberTheoryPartII §§5.3g, 5.3h; ReductiveGroups §9D.1.
+(*homogeneous-gauge-measure*); AnalyticNumberTheoryPartII §§5.3g, 5.3h; ReductiveGroups §9D.10.
 
 **Checks.**
 
@@ -4091,7 +4091,7 @@ For `ℚ(i)/ℚ`, `τ(U(1)) = (4/π)·π·2/4 = 2` (6.0). Over `ℚ_3(√−3)`,
 
 ### Dependencies
 
-Layers 0–5; AdelicAlgebraicGroups §§2.2, 2.4, 2.5, 3.1, 3.4 and OrbitMeasuresOnAdelicGroups §§2.6, 3.4a; ReductiveGroups §9D.1 (6.0b, 6.5); GeometryOfNumbersAndQuadraticArithmetic 3.1.3, 3.2.1, 3.2.2, §3.3; QuadraticFormInvariants Layer 1; AnalyticNumberTheoryPartI §2.17a; AnalyticNumberTheoryPartII §§5.3g, 5.3h; Mathlib's Haar measures, the Gamma function and Hilbert's Theorem 90.
+Layers 0–5; AdelicAlgebraicGroups §§2.2, 2.4, 2.5, 3.1, 3.4 and OrbitMeasuresOnAdelicGroups §§2.6, 3.4a; ReductiveGroups §9D.10 (6.0b, 6.5); GeometryOfNumbersAndQuadraticArithmetic 3.1.3, 3.2.1, 3.2.2, §3.3; QuadraticFormInvariants Layer 1; AnalyticNumberTheoryPartI §2.17a; AnalyticNumberTheoryPartII §§5.3g, 5.3h; Mathlib's Haar measures, the Gamma function and Hilbert's Theorem 90.
 
 ## Layer 7: Hermitian theta series
 
@@ -4264,7 +4264,7 @@ This sub-roadmap of [RiemannHypothesisForDirichletLFunctions](../README.md) is i
 included (its decomposition and isometry group in characteristic `≠ 2` are consumed from
 MetaplecticAutomorphicForms §3.2a), and their base change (Layer 1); the group schemes `U(V)`, `SU(V)` of an
 arbitrary Hermitian space, their reductive structure, the section of `det` and the centre of `U(V)` (Layer 0; for a
-field `E` the clauses of the structure that ReductiveGroups §9D.1 states are corollaries of
+field `E` the clauses of the structure that ReductiveGroups §9D.10 states are corollaries of
 it) and the integral models of lattice stabilizers (4.6); the forms
 stated in Layers 2–3 of the classification of Hermitian spaces over nonarchimedean local fields and over number
 fields, of Landherr's theorem in both directions, of the coherence criterion in dimension one and of the Hasse
@@ -4326,7 +4326,7 @@ group schemes.
 
 **General theorems in their homes.** What is owned here is the form of each statement given here. The general
 theorems of which sections here are corollaries (their `*Corollary of:*` lines), or which they cite for the theorem
-they state (1.3, 1.5, 4.3, 4.6 and 5.3), are owned by their homes: ReductiveGroups §9D.1;
+they state (1.3, 1.5, 4.3, 4.6 and 5.3), are owned by their homes: ReductiveGroups §9D.10;
 ReductiveGroupsPartII §RG2.3.5a; GeometryOfNumbersAndQuadraticArithmetic §§2.2.6, 2.4.7, 2.4.8, 2.5.7, 2.7.4–2.7.7,
 2.9.2, 2.9.3, 2.9.3a and 2.12.1–2.12.2, 2.12.3, 2.12.4, 2.9.6, 2a.1–2a.5, 3.1.3, 3.2.8, 3.2.9 and 4.4.13; AdelicAlgebraicGroups
 §§1.5a, 3.4a, 4.1a, 4.2a, 4.5a; MetaplecticAutomorphicForms §§3.2a, 6.4b; AutomorphicFormsOnReductiveGroups §7.5;
@@ -4515,7 +4515,7 @@ measures on a `G`-stable open subvariety of a fibre `Φ^{−1}(t)`, all for `G` 
 
 ### From TauCetiRoadmap.ReductiveGroups
 
-Layer 6: reductive, semisimple and simply connected groups. §9D.1: the unitary group `U(V)` of a nondegenerate
+Layer 6: reductive, semisimple and simply connected groups. §9D.10: the unitary group `U(V)` of a nondegenerate
 Hermitian or skew-Hermitian space over a separable quadratic field extension is a connected
 reductive form of `GL_n`, `SU(V)` a simply connected semisimple form of `SL_n`, `det` smooth and surjective with
 `X^*(U(V)) ≅ ℤ` and the Galois action by `−1`; used in 0.2 (its `*Corollary of:*` line), in 2.5(d), in the
