@@ -882,8 +882,6 @@ The proof proceeds as follows. Σ-primitive version first: lattice construction 
 
 *Needs:* §§0.2, 0.7, 1.8, 2.6, 2.7, 2.12 and 2.13; SelmerIwasawaCohomology §2.8.
 
-<a id="215-λ-adic-beilinsonflach-classes-for-a-hida-family-and-the-cm-family"></a>
-
 ### 2.15 CM specialization and integral normalization of Beilinson–Flach classes
 
 The general geometric construction, moment and norm relations, and ordinary
