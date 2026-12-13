@@ -1123,14 +1123,16 @@ field of characteristic `≠ 2`, `E` a quadratic étale `k`-algebra with its non
 `ε ∈ {±1}`, and `M` a finitely generated projective `E`-module of constant rank `n ≥ 0` with a
 nondegenerate `ε`-Hermitian form `h`: `c`-semilinear in the first variable, `E`-linear in the
 second, `h(y, x) = ε·c(h(x, y))`, and `M → Hom_E(M, E)^c` bijective. Prove: (1) for every
-submodule `N` on which `h` is nondegenerate, `M = N ⊕ N^⊥`; (2) every totally isotropic direct
-summand `X` has a totally isotropic direct summand `X'` with `h : X' × X → E` perfect, so that
-`X ⊕ X'` has a hyperbolic basis `e_i, f_i` (`h(e_i, f_j) = δ_ij`, `h(e_i, e_j) = h(f_i, f_j) = 0`)
-and `M = (X ⊕ X') ⊕ (X ⊕ X')^⊥`; (3) Witt's theorem: an isometry between two direct summands of
-`M` extends to an isometry of `M`, and `h₁ ⊕ h ≅ h₂ ⊕ h` implies `h₁ ≅ h₂`; (4) for `E = k × k`,
-`M = M₀ ⊕ M₀'` with `M₀ = (1,0)M`, `h` identifies `M₀'` with the `k`-dual of `M₀`, and the
-isometries of `M` are the pairs `(g, (g⁻¹)^∨)` with `g ∈ GL(M₀)`; in this case (1)–(3) are
-statements of linear algebra over `k` about `M₀` and its dual ([GGP] §2, pp. 5–7).
+submodule `N` on which `h` is nondegenerate, `M = N ⊕ N^⊥` ([GGP] §2, p. 7); (2) every totally
+isotropic direct summand `X` of constant rank `r` has a totally isotropic direct summand `X'` of
+constant rank `r` with `h : X' × X → E` perfect, so that `X ⊕ X'` has a hyperbolic basis
+`e_i, f_i`, `1 ≤ i ≤ r` (`h(e_i, f_j) = δ_ij`, `h(e_i, e_j) = h(f_i, f_j) = 0`), and
+`M = (X ⊕ X') ⊕ (X ⊕ X')^⊥`; (3) Witt's theorem: an isometry between two direct summands of
+`M` extends to an isometry of `M`, and `h₁ ⊕ h ≅ h₂ ⊕ h` implies `h₁ ≅ h₂` ([Scharlau], Chapter 7,
+for a field `E`); (4) for `E = k × k`, `M = M₀ ⊕ M₀'` with `M₀ = (1,0)M`, `h` identifies `M₀'`
+with the `k`-dual of `M₀`, and the isometries of `M` are the pairs `(g, (g⁻¹)^∨)` with
+`g ∈ GL(M₀)` ([GGP] §2, p. 6); in this case (1)–(3) are statements of linear algebra over `k`
+about `M₀` and its dual.
 *Needs:* Mathlib `LinearMap.Nondegenerate`; ReductiveGroups layer 0.
 
 **The unitary group scheme of a Hermitian module.** (*unitary-group-scheme*) In the setting of
@@ -1138,14 +1140,14 @@ statements of linear algebra over `k` about `M₀` and its dual ([GGP] §2, pp. 
 `R`-points are the `E ⊗_k R`-linear automorphisms `g` of `M ⊗_k R` with `h_R(gx, gy) = h_R(x, y)`.
 Prove that `U(h)` is represented by a closed `k`-subgroup scheme of `Res_{E/k} GL(M)`, smooth,
 connected and reductive of dimension `n²` (the trivial group for `n = 0`); that for `E = k × k`
-the projection `g ↦ g|_{M₀}` of (4) is an isomorphism `U(h) ≅ GL(M₀)`; that for a field extension
-`k'/k` the scalar extension `h ⊗_k k'` is a nondegenerate `ε`-Hermitian module over the quadratic
-étale `k'`-algebra `E ⊗_k k'` with `U(h)_{k'} = U(h ⊗_k k')`; and that when `E` is a field with
-`c` as its star operation and `h(x, y) = Σ c(x_i) y_i` on `M = E^n`, `U(h)(k)` is Mathlib's
+the projection `g ↦ g|_{M₀}` of (4) is an isomorphism `U(h) ≅ GL(M₀)` ([GGP] §2, p. 6); that for
+a field extension `k'/k` the scalar extension `h ⊗_k k'` is a nondegenerate `ε`-Hermitian module
+over the quadratic étale `k'`-algebra `E ⊗_k k'` with `U(h)_{k'} = U(h ⊗_k k')`; and that when `E`
+is a field with `c` as its star operation and `h(x, y) = Σ c(x_i) y_i` on `M = E^n`, `U(h)(k)` is Mathlib's
 `Matrix.unitaryGroup (Fin n) E`, including `n = 0`. For a local field `k` of characteristic zero,
-the Hermitian modules of rank `n` (fixed `ε`) correspond bijectively to `H¹(k, U(h))`, so their
-unitary groups are exactly the pure inner forms of `U(h)`; for `E = k × k` there is one class in
-each rank ([GGP] §2, pp. 5–7).
+the isometry classes of Hermitian modules of rank `n` (fixed `ε`) correspond bijectively to
+`H¹(k, U(h))`, so their unitary groups are exactly the pure inner forms of `U(h)`; for `E = k × k`
+there is one class in each rank ([GGP] §2, Lemma 2.1, p. 6).
 *Needs:* *etale-hermitian-modules*; *weil-restriction-group-scheme*;
 *weil-restriction-descent-of-properties*; *weil-restriction-separable-splitting*; ReductiveGroups
 layers 0, 3 and 7; Mathlib `Matrix.unitaryGroup`.
@@ -1162,6 +1164,10 @@ layers 0, 3 and 7; Mathlib `Matrix.unitaryGroup`.
   `e + f` is isotropic and `h(e + af, e + af) = a − c(a)`, a unit for `a = (1, 0)` when
   `E = k × k` and for every `a ∉ k` when `E` is a field: (1) needs the nondegeneracy hypothesis on
   `N`, not merely `N ≠ 0`.
+- (non-example) Over `E = k × k` with `M = E` and `h(x, y) = c(x)y`, the summand `X = (1, 0)E` is
+  totally isotropic (`h((a, 0), (b, 0)) = (0, a)(b, 0) = 0`) but not of constant rank: its only
+  partner in (2) is `X' = (0, 1)E`, and `X ⊕ X' = M` is free of rank one, with no hyperbolic basis
+  `e, f`. (2) needs the constant rank.
 - Over `k = ℝ`, `E = ℂ`, the forms of signature `(2, 0)` and `(1, 1)` are not isometric (the first
   has no isotropic vector), while their unitary groups `U(2)` and `U(1, 1)` are inner forms of each
   other: the classification is by the form, not by the group up to inner twisting.
@@ -7473,6 +7479,8 @@ prove these inputs in the validity range of the ordinary and graph-twisted finit
   author preprint (40-page version). https://www.mi.uni-koeln.de/mi/Forschung/Rapoport/redshi.pdf
 - [Richarz] Timo Richarz, *On the Iwahori–Weyl group*, Bull. Soc. Math. France 144 (2016), 117–124;
   arXiv:1310.4635v1. https://arxiv.org/abs/1310.4635
+- [Scharlau] Winfried Scharlau, *Quadratic and Hermitian Forms*, Grundlehren der mathematischen
+  Wissenschaften 270, Springer (1985), Chapter 7. https://doi.org/10.1007/978-3-642-69971-9
 - [Serre] Jean-Pierre Serre, *Arbres, amalgames, SL₂*, Astérisque 46, Société Mathématique de
   France (1977); English translation *Trees*, Springer (1980). Page numbers are those of the Numdam
   scan.
