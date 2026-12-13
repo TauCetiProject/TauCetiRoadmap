@@ -16,7 +16,7 @@ The roadmap builds on GlobalShtukasAndFunctionFieldLanglands for Harder–Narasi
 
 ## How to read the build
 
-Layers 0–2 fix coefficients and residues, apply categorical decomposition to coherent sheaves, and express nilpotent-pair masses by Jordan flags and a finite-field tower exponential. Layers 3–5 turn those flags into Hall pairings, construct the universal spherical form and evaluate the pairings by ordered shuffle residues. Layer 6 extracts bundle counts and their origin constants. Layers 7–8 build coherent canonical Higgs geometry and the stable Higgs moduli, prove the Białynicki-Birula–Hesselink strata theorem, and compare Higgs and bundle counts in every characteristic by positive Higgs HN integration. Layer 9 converts those counts into pure cohomology, positivity and nilpotent-cone invariants. Layer 10 proves Mellit's integrality and deformation theorems for the generic kernel and applies them to the curve kernel to prove Laurent integrality and degree independence. Layer 11 treats quasi-parabolic counts, exact HN types and constructible Hall theory. Within a layer, named dependencies determine the construction order. Suggested.lean states the finite-field nilpotent matrix count and degree independence of the native absolute bundle count; its docstring identifies the other headlines and their missing carriers.
+Layers 0–2 fix coefficients and residues, apply categorical decomposition to coherent sheaves, and express nilpotent-pair masses by Jordan flags and a finite-field tower exponential. Layers 3–5 turn those flags into Hall pairings, construct the universal spherical form and evaluate the pairings by ordered shuffle residues. Layer 6 extracts bundle counts and their origin constants. Layers 7–8 build coherent canonical Higgs geometry and the stable Higgs moduli, prove the Białynicki-Birula–Hesselink strata theorem, and compare Higgs and bundle counts in every characteristic by positive Higgs HN integration. Layer 9 converts those counts into pure cohomology, positivity and nilpotent-cone invariants. Layer 10 proves Mellit's integrality and deformation theorems for the generic kernel and applies them to the curve kernel to prove Laurent integrality and degree independence. Layer 11 treats quasi-parabolic counts, exact HN types and constructible Hall theory. Within a layer, named dependencies determine the construction order. Suggested.lean states degree independence of the native absolute bundle count; its docstring identifies the other headlines and their missing carriers.
 
 ## Conventions
 
@@ -140,6 +140,8 @@ The interface has the following properties.
 - For f with pole order ≤1 at u, dRes(f dz/z)=−rRes f.
 - The descending list of variables and pole equations is part of an iterated residue operation, not a permutation-invariant set.
 
+*In Tau Ceti:* `TauCeti.normalizedResidue`, `TauCeti.differentialResidue`, `TauCeti.differentialResidue_eq_neg_normalizedResidue`, `TauCeti.normalizedResidue_inv_one_sub_X_div_C`, `TauCeti.differentialResidue_inv_one_sub_X_div_C`, `TauCeti.normalizedResidue_one_sub_X_div_C_zpow`, `TauCeti.differentialResidue_one_sub_X_div_C_zpow_neg_two`, `TauCeti.normalizedResidue_eq_zero_of_mem_integers`, `TauCeti.differentialResidue_eq_zero_of_mem_integers` (the one-variable residues on rational functions, their simple-pole relation and the three Checks below); the iterated block residue is not part of them.
+
 One route is as follows. Use the local Laurent expansion at a nonzero point. For differential residue substitute dz/z=−dh/(1−h). Iterate one-variable normalized residues in the exact block order.
 
 *Needs:* §0.1.
@@ -196,9 +198,11 @@ One route is as follows. Write composition in block matrices and identify the id
 
 ### 1.4 finite-field nilpotent matrix count
 
-Prove the following statement. For a finite field K of cardinality Q and n≥0, `#{u∈M_n(K):u is nilpotent}=Q^{n(n−1)}`. The empty matrix counts once. The unit denominator used in §1.5 is the supplied general-linear-group cardinality. The headline `nilpotent_matrix_count` states the formula for every field K with a finite underlying type and every natural n. (S16, §2.2, Corollary 2.5, p.309; Appendix A, p.356 (Fine–Herstein input); S16 line 615).
+Prove the following statement. For a finite field K of cardinality Q and n≥0, `#{u∈M_n(K):u is nilpotent}=Q^{n(n−1)}`. The empty matrix counts once. The unit denominator used in §1.5 is the supplied general-linear-group cardinality. (S16, §2.2, Corollary 2.5, p.309; Appendix A, p.356 (Fine–Herstein input); S16 line 615).
 
 The supporting input is FH58, Theorem 1, p.499, proof pp.499–503; the same count is stated in S16, Corollary 2.5, p.309.
+
+*In Tau Ceti:* `TauCeti.nilpotent_matrix_count`, for every field K with a finite underlying type and every natural n.
 
 One route is as follows. Classify nilpotent modules by Jordan partitions and compute their centralizer units. Sum the reciprocal centralizer masses by the q-binomial/Heine identity. Multiply by #GL_n(K); the exact primary proof of the partition summation is part of the enumeration proof.
 
@@ -212,7 +216,7 @@ One route is as follows. Classify nilpotent modules by Jordan partitions and com
 
 Prove the following statement. For the decomposition above, `#End_nil(M)/#Aut(M)=∏_i Q_i^{n_i(n_i−1)}/#GL_{n_i}(F_{Q_i})`, where `Q_i=#k_{M_i}`. The identical radical-fibre factor cancels from numerator and denominator. (S16, §2.2, Corollary 2.5, p.309; S16 line 615).
 
-One route is as follows. Push nilpotents and units to the semisimple quotient; both maps have fibres of size #rad. Factor over simple matrix components and apply the matrix count.
+One route is as follows. Push nilpotents and units to the semisimple quotient; both maps have fibres of size #rad. Factor over simple matrix components and apply the matrix count. For a finite ring with a surjection onto `∏_i M_{n_i}(K_i)`, the K_i finite fields, whose kernel consists of nilpotents, this is Tau Ceti's `RingHom.natCard_isNilpotent_div_natCard_units`; §1.3 supplies that surjection for End(M).
 
 *Needs:* §1.3; §1.4.
 
