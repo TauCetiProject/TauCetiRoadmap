@@ -41,7 +41,7 @@ exponential matrices. Pascal's triangle is `[eᵗ, t]`, the Stirling numbers of 
 of the first kind are the arrays `[1, eᵗ − 1]` and `[1, log(1/(1 − t))]`, and for `g(0) = 0` the
 Bell matrix `[1, g]` has the entries `B_{n,k}(g₁, g₂, …)`. The signed Stirling array
 `[1, log(1 + t)]` and the Lah array `[1, t/(1 − t)]` are stated in prose (6.4), over the numbers of
-StirlingLahAndBellNumbers.
+[StirlingLahAndBellNumbers].
 
 ## Conventions
 
@@ -178,10 +178,10 @@ product. `RiordanGroup.d`, `RiordanGroup.h` are the components, and `RiordanGrou
 
 The proved API lemmas of this section and of 1.1, 2.2, 2.3, 4.1, 4.3, 4.5, 6.1 and 6.3 are proved
 in `Suggested.lean`, each by `rfl`, a structure field or a few lines from the definitions; they
-are sanity statements of the definitions and are not targets. The proved corollaries of 2.2 and
-6.3 have complete proofs there from the product theorems of 1.2 and 6.2, which are targets. Every
-other theorem that this README names as its own is a target, stated in `Suggested.lean` with
-`sorry`.
+are sanity statements of the definitions and are not targets. The proved corollaries of 2.2, 3.1
+and 6.3 have complete proofs there from the product theorems of 1.2 and 6.2 and the functional
+equation of 3.1, which are targets. Every other theorem that this README names as its own is a
+target, stated in `Suggested.lean` with `sorry`.
 
 *Proof route.* The action is the multiplicative part of the algebra automorphism
 `TauCeti.FormalCoordinate.substAlgEquiv`. It is a homomorphism from the opposite group because
@@ -282,8 +282,8 @@ Layer 1, Mathlib, Tau Ceti.
 ### 3.1 The `A`-sequence of an element
 
 *Needs:* 1.1, 1.2, 2.1; Mathlib `PowerSeries.subst_comp_subst_apply`,
-`PowerSeries.subst_substInvOfIsUnit_left`, `PowerSeries.subst_substInvOfIsUnit_right`; Tau Ceti
-`PowerSeries.eq_subst_substInvOfIsUnit_of_subst_eq`.
+`PowerSeries.subst_substInvOfIsUnit_left`, `PowerSeries.subst_substInvOfIsUnit_right`,
+`PowerSeries.X_mul_cancel`; Tau Ceti `PowerSeries.subst_eq_iff_eq_subst_substInvOfIsUnit`.
 
 **Definition** (`RiordanGroup.aSeries`): `A = (h/t)(h̄)`, the generating function of the
 `A`-sequence.
@@ -294,11 +294,12 @@ Layer 1, Mathlib, Tau Ceti.
   al., (4.1.2), p. 71).
 - **Reversion** (`RiordanGroup.aSeries_mul_h_inv`, `RiordanGroup.constantCoeff_aSeries`):
   `A h̄ = t`, that is `A = t/h̄` (Shapiro et al., Theorem 4.3, p. 72), and `A(0) = h'(0)`.
-- **Uniqueness** (`RiordanGroup.eq_aSeries_of_h_eq`): every `A'` with `h = t A'(h)` is `A`.
+- **Uniqueness** (`RiordanGroup.eq_aSeries_of_h_eq`, proved corollary of the functional
+  equation): every `A'` with `h = t A'(h)` is `A`.
 
 Remark (not a target). By the functional equation and the uniqueness clause of
-FormalLagrangeInversion 4.1, `h` is the solution of `h = t A(h)` there, so the power corollary of
-FormalLagrangeInversion 4.3 gives the entries of the Lagrange array `(1, h)`: for `1 ≤ k ≤ n`,
+[FormalLagrangeInversion] 4.1, `h` is the solution of `h = t A(h)` there, so the power corollary of
+[FormalLagrangeInversion] 4.3 gives the entries of the Lagrange array `(1, h)`: for `1 ≤ k ≤ n`,
 `n [tⁿ] hᵏ = k [tⁿ⁻ᵏ] Aⁿ`. Both results are owned there and not restated here.
 
 *Proof route.* Recurrence: `[tⁿ⁺¹] d hᵏ · t A(h) = [tⁿ] d hᵏ A(h)`, and the fundamental theorem
@@ -306,8 +307,10 @@ FormalLagrangeInversion 4.3 gives the entries of the Lagrange array `(1, h)`: fo
 `t A(h) = t · (h/t)(h̄(h)) = t · (h/t) = h` by associativity
 (`PowerSeries.subst_comp_subst_apply`) and `PowerSeries.subst_substInvOfIsUnit_left`.
 Reversion: `A h̄ = ((h/t) t)(h̄) = h(h̄) = t` (`PowerSeries.subst_substInvOfIsUnit_right`).
-Uniqueness: cancel `t` (a nonzerodivisor), so `A(h) = A'(h) = G`, and both `A` and `A'` equal
-`G(h̄)` (`PowerSeries.eq_subst_substInvOfIsUnit_of_subst_eq`).
+Uniqueness: cancel `t` (`PowerSeries.X_mul_cancel`), so `A(h) = A'(h) = G`. Since `h(0) = 0` and
+`h'(0)` is a unit, `F(h) = G` holds exactly when `F = G(h̄)`
+(`PowerSeries.subst_eq_iff_eq_subst_substInvOfIsUnit`); its forward direction gives `A = G(h̄)`
+and `A' = G(h̄)`.
 
 **Checks.**
 - Pascal `(1/(1 − t), t/(1 − t))` has `A = 1 + t` and satisfies the recurrence for `n, k ≤ 7`.
@@ -372,7 +375,7 @@ column by column.
 
 ### Dependencies
 
-Layers 1–2, Mathlib, Tau Ceti. FormalLagrangeInversion 4.1 and 4.3 enter only the remark of 3.1,
+Layers 1–2, Mathlib, Tau Ceti. [FormalLagrangeInversion] 4.1 and 4.3 enter only the remark of 3.1,
 not a target.
 
 ## Layer 4: partial and complete Bell polynomials
@@ -475,7 +478,7 @@ headline over `MvPolynomial ℕ A`.
 *Proof route.* Recurrence: remove the block of the last element of `Fin (n + 1)`. It has `r + 1`
 elements for some `r ≤ n`, chosen with `r` others in `(n choose r)` ways. The remaining `n − r`
 elements carry a partition into `k` blocks, which the relabelling of 4.1 turns into `B_{n−r,k}`.
-Powers, by the universal case as in FormalLagrangeInversion 4.3: let `G = ∑_{m ≥ 1} yₘ tᵐ` over
+Powers, by the universal case as in [FormalLagrangeInversion] 4.3: let `G = ∑_{m ≥ 1} yₘ tᵐ` over
 `ℤ[y₁, y₂, …]`. Over `ℚ[y₁, y₂, …]`, a `ℚ`-algebra, the identity for `G` is the first conclusion
 of [ExponentialFormulaAndLabelledStructures] 1.1 with the weights `c m = m! yₘ`, `c 0 = 0`. Both
 sides have coefficients in `ℤ[y₁, y₂, …]`, which embeds in `ℚ[y₁, y₂, …]`
@@ -582,7 +585,7 @@ specialize to `R` with `PowerSeries.map_subst` and `MvPolynomial.map_partialBell
 `PowerSeries.coeff_log`; Tau Ceti `PowerSeries.subst_exp_logOf`, `PowerSeries.logOf_subst_exp`.
 For the prose corollaries only: 4.5; [ExponentialFormulaAndLabelledStructures] 1.1 (the forward
 formula; the headline uses the local copy of its `egf`, and its formula only through 4.4);
-MobiusFunctionsOfLattices 4.1 (the Möbius form).
+[MobiusFunctionsOfLattices] 4.1 (the Möbius form).
 
 - **Inverse moment–cumulant formula** (`egf_eq_subst_exp_iff`): over a commutative `ℚ`-algebra,
   for sequences with `μ₀ = 1` and `κ₀ = 0`, `egf μ = exp(egf κ)` if and only if
@@ -594,8 +597,9 @@ Corollaries in prose:
   of [ExponentialFormulaAndLabelledStructures] 1.1 with `MvPolynomial.eval_completeBell`, and is
   not restated.
 - **Möbius form.** `(−1)^(k−1) (k − 1)!` is the Möbius function of the partition lattice of a
-  `k`-element set from the bottom to the top, MobiusFunctionsOfLattices 4.1. So
-  `κₙ = ∑_π Möb(π, ⊤) ∏_{B ∈ π} μ_{|B|}` over the set partitions `π` of `Fin n`.
+  `k`-element set from the bottom to the top, [MobiusFunctionsOfLattices] 4.1. So, for `n ≥ 1`,
+  `κₙ = ∑_π Möb(π, ⊤) ∏_{B ∈ π} μ_{|B|}` over the set partitions `π` of `Fin n`. At `n = 0` the
+  right side is `Möb(⊥, ⊤) = 1`, while `κ₀ = 0`.
 - **Additivity.** If `μ` and `ν` have cumulants `κ` and `λ`, the binomial convolution
   `∑ₖ (n choose k) μₖ ν_{n−k}` has cumulants `κ + λ`. This follows from the theorem and
   `exp(K + L) = exp K · exp L`, or from `MvPolynomial.eval_completeBell_add` with the forward
@@ -624,19 +628,19 @@ roadmap owns only the inverse formula and the equivalence.
 
 *Needs:* 4.1, 4.4; Mathlib `Nat.stirlingSecond`, `Nat.stirlingFirst`, `PowerSeries.exp`,
 `PowerSeries.exp_pow_eq_rescale_exp`; [ExponentialFormulaAndLabelledStructures] 2.1;
-StirlingLahAndBellNumbers 4.2, 6.1 and 6.4; FormalLagrangeInversion 7.2.
+[StirlingLahAndBellNumbers] 4.2, 6.1 and 6.4; [FormalLagrangeInversion] 7.2.
 
 Targets in prose, each one step from a supplier with the powers headline of 4.4:
 - `B_{n,k}(1, 1, 1, …) = S(n, k)` (Comtet, Theorem 3.3B, [3g], p. 135): each term of the
   definition is `1`, and [ExponentialFormulaAndLabelledStructures] 2.1 counts the partitions.
 - `B_{n,k}(0!, 1!, 2!, …) = [n k]` (Comtet, [3i], p. 135): `g = log(1/(1 − t))`, with column
-  generating functions from StirlingLahAndBellNumbers 4.2.
+  generating functions from [StirlingLahAndBellNumbers] 4.2.
 - `B_{n,k}(1!, 2!, 3!, …) = L(n, k)` (Comtet, [3h], p. 135): `g = t/(1 − t)`, with
-  StirlingLahAndBellNumbers 6.4.
+  [StirlingLahAndBellNumbers] 6.4.
 - `B_{n,k}(1, 2, 3, …) = (n choose k) kⁿ⁻ᵏ` (Comtet, [3i'], p. 135): `g = t eᵗ`, and
   `gᵏ = tᵏ e^(kt)` by `PowerSeries.exp_pow_eq_rescale_exp`.
 - `B_{n,k}(1, 2, 9, 64, …) = (n choose k) k nⁿ⁻ᵏ⁻¹` for `1 ≤ k ≤ n`, with `xₘ = mᵐ⁻¹`
-  (Pitman, (1.56), p. 29): `g` is the tree function, with FormalLagrangeInversion 7.2.
+  (Pitman, (1.56), p. 29): `g` is the tree function, with [FormalLagrangeInversion] 7.2.
 
 **Checks.**
 - All five identities for `n, k ≤ 7` (the last for `1 ≤ k ≤ n`).
@@ -651,10 +655,10 @@ Targets in prose, each one step from a supplier with the powers headline of 4.4:
 
 ### Dependencies
 
-Layer 4; [ExponentialFormulaAndLabelledStructures] 1.1 and 2.1, MobiusFunctionsOfLattices 4.1,
-StirlingLahAndBellNumbers 4.2, 6.1 and 6.4, FormalLagrangeInversion 7.2 (the prose corollaries of
-5.3 and the special values of 5.4 only). Beyond Layer 4, the headlines of 5.1, 5.2 and 5.3 need
-only Mathlib and Tau Ceti.
+Layer 4; [ExponentialFormulaAndLabelledStructures] 1.1 and 2.1, [MobiusFunctionsOfLattices] 4.1,
+[StirlingLahAndBellNumbers] 4.2, 6.1 and 6.4, [FormalLagrangeInversion] 7.2 (the prose
+corollaries of 5.3 and the special values of 5.4 only). Beyond Layer 4, the headlines of 5.1, 5.2
+and 5.3 need only Mathlib and Tau Ceti.
 
 ## Layer 6: exponential Riordan arrays
 
@@ -739,8 +743,8 @@ invertible factorials reduces to 2.2.
 ### 6.4 Pascal, Stirling, Lah and Bell arrays
 
 *Needs:* 4.4, 6.1; Mathlib `PowerSeries.coeff_exp`, `PowerSeries.logOf`, `Nat.stirlingSecond`,
-`Nat.stirlingFirst`; [ExponentialFormulaAndLabelledStructures] 2.2; StirlingLahAndBellNumbers 4.2;
-for the targets in prose StirlingLahAndBellNumbers 1.1, 1.4, 6.1 and 6.4.
+`Nat.stirlingFirst`; [ExponentialFormulaAndLabelledStructures] 2.2; [StirlingLahAndBellNumbers] 4.2;
+for the targets in prose [StirlingLahAndBellNumbers] 1.1, 1.4, 6.1 and 6.4.
 
 - **Pascal** (`expRiordanArray_exp_X`): `[eᵗ, t]` has entries `(n choose k)` (Shapiro et al.,
   Example 6.1, p. 125).
@@ -752,10 +756,10 @@ for the targets in prose StirlingLahAndBellNumbers 1.1, 1.4, 6.1 and 6.4.
   entries `B_{n,k}(g)`.
 
 Targets in prose, each one step from 6.1 and a supplier's column generating function:
-- **Signed Stirling array.** `[1, log(1 + t)]` has entries `s(n, k)`, by StirlingLahAndBellNumbers
+- **Signed Stirling array.** `[1, log(1 + t)]` has entries `s(n, k)`, by [StirlingLahAndBellNumbers]
   4.2 and 1.1 (Shapiro et al., pp. 153–154). Orthogonality of the Stirling numbers,
-  StirlingLahAndBellNumbers 1.4, is the product `[1, eᵗ − 1][1, log(1 + t)] = [1, t]`.
-- **Lah array.** `[1, t/(1 − t)]` has entries `L(n, k)`, by StirlingLahAndBellNumbers 6.4
+  [StirlingLahAndBellNumbers] 1.4, is the product `[1, eᵗ − 1][1, log(1 + t)] = [1, t]`.
+- **Lah array.** `[1, t/(1 − t)]` has entries `L(n, k)`, by [StirlingLahAndBellNumbers] 6.4
   (Shapiro et al., p. 170, for `[1, t/(t − 1)]`, entries `(−1)ᵏ L(n, k)`).
 - **Bell matrices multiply.** The product law of 6.2 for `[1, g][1, f] = [1, f(g)]` is the
   multiplicativity of 5.2.
@@ -764,7 +768,7 @@ Targets in prose, each one step from 6.1 and a supplier's column generating func
 vanish for `n < k`. Stirling arrays: by the columns lemma of 6.1, column `k` of `[1, f]` has
 exponential generating function `fᵏ/k!`. For `f = eᵗ − 1` this is the column generating function
 of `S(n, k)` of [ExponentialFormulaAndLabelledStructures] 2.2, mapped from `ℚ` to the
-`ℚ`-algebra, and for `f = log(1/(1 − t))` that of `[n k]` of StirlingLahAndBellNumbers 4.2;
+`ℚ`-algebra, and for `f = log(1/(1 − t))` that of `[n k]` of [StirlingLahAndBellNumbers] 4.2;
 compare coefficients and cancel `k!`. Bell matrix: `n! [tⁿ] gᵏ = k! B_{n,k}(g)` by the powers
 theorem of 4.4; divide by `k!`.
 
@@ -785,8 +789,8 @@ theorem of 4.4; divide by `k!`.
 ### Dependencies
 
 Layers 1–2, 4, and 3.1 for the corollary of 6.3 on the exponential `A`-sequence;
-[ExponentialFormulaAndLabelledStructures] 1.1 and 2.2, StirlingLahAndBellNumbers 1.1, 1.4, 4.2, 6.1
-and 6.4.
+[ExponentialFormulaAndLabelledStructures] 1.1 and 2.2, [StirlingLahAndBellNumbers] 1.1, 1.4, 4.2,
+6.1 and 6.4.
 
 ## Downstream consumers
 
@@ -794,8 +798,8 @@ and 6.4.
   group with its product law, and the Appell and Lagrange subgroups; it carries verbatim copies
   of their definitions), 6.1 (the exponential array, copied), 6.2 (the fundamental theorem with
   its row-polynomial corollary, and the product), 6.3 (the exponential representation and its
-  faithfulness) and 6.4 (the Stirling array `[1, eᵗ − 1]`; the Stirling and Lah arrays as
-  instances). There the row polynomials of `[g, f]` are the Sheffer sequence of the delta
+  faithfulness) and 6.4 (the Stirling arrays of both kinds and the Lah array, as instances of its
+  connection constants). There the row polynomials of `[g, f]` are the Sheffer sequence of the delta
   operator `f̄(D)`, and umbral composition is the product of 6.3.
 
 ## Scope and ownership
@@ -830,14 +834,17 @@ Owned here:
   `PowerSeries.factorial_mul_coeff_pow`, is the first conclusion of 1.1 with
   `c m = m! [tᵐ] g` after unfolding `MvPolynomial.partialBell`; what is owned here is its
   extension to every commutative ring, by universal coefficients, not a restatement of 1.1.
-- The Möbius function of the partition lattice is MobiusFunctionsOfLattices 4.1; 5.3 uses it only
+- The Möbius function of the partition lattice is [MobiusFunctionsOfLattices] 4.1; 5.3 uses it only
   in a prose corollary.
 - Lagrange inversion, the solution operator of `h = t A(h)` and the tree function are
-  FormalLagrangeInversion 4.1, 4.3 and 7.2. Its Riordan form, the entries of Lagrange arrays, is
-  FormalLagrangeInversion 4.3 read through 3.1 and is not restated.
+  [FormalLagrangeInversion] 4.1, 4.3 and 7.2. Its Riordan form, the entries of Lagrange arrays, is
+  [FormalLagrangeInversion] 4.3 read through 3.1 and is not restated.
 - The signed Stirling numbers, the Lah numbers and their column generating functions are
-  StirlingLahAndBellNumbers 1.1, 4.2, 6.1 and 6.4; the Stirling numbers of both kinds and the
-  Bell numbers are Mathlib's (`Nat.stirlingFirst`, `Nat.stirlingSecond`, `Nat.bell`).
+  [StirlingLahAndBellNumbers] 1.1, 4.2, 6.1 and 6.4; the Stirling numbers of both kinds and the
+  Bell numbers are Mathlib's (`Nat.stirlingFirst`, `Nat.stirlingSecond`, `Nat.bell`). Tau Ceti
+  defines the Lah numbers by their recurrence, with the closed form, in
+  `TauCeti/Combinatorics/Enumerative/Lah.lean`; this roadmap uses them only through the column
+  generating function of [StirlingLahAndBellNumbers] 6.4, in prose targets.
 - Sheffer sequences with their delta operators over a `ℚ`-algebra are
   [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3, which defines them by the generating
   function `f(t) exp(x u(t))` with `f(0) = 1`, `u(0) = 0` and `u'(0) = 1`, and characterizes them
@@ -848,9 +855,9 @@ Owned here:
 - The Sheffer correspondence of exponential Riordan arrays with umbral composition, polynomials of
   binomial type and the umbral group are FiniteOperatorCalculus, Layers 3, 4 and 6, which consumes
   1.1, 2.1, 2.3 and 6.1–6.4.
-- SymbolicMethodAndCombinatorialClasses 4.5 states the compositional formula
-  `egf h = (egf f)(egf g)` for `h(n) = ∑_π f(|π|) ∏_{B ∈ π} g(|B|)` over a commutative
-  `ℚ`-algebra, as a prose corollary of the exponential formula. It is the sum over `k` of the Faà
+- [SymbolicMethodAndCombinatorialClasses] 4.5 states the compositional formula
+  `egf h = (egf f)(egf g)` for `h(n) = ∑_π f(|π|) ∏_{B ∈ π} g(|B|)` and `g(0) = 0` over a
+  commutative `ℚ`-algebra, from the exponential formula. It is the sum over `k` of the Faà
   di Bruno formula of 5.1 with `B_{n,k}` unfolded by 4.1. The set-partition form with exponential
   generating functions is owned there; the form with Bell polynomials over every commutative ring
   is owned here.
@@ -867,8 +874,8 @@ Owned here:
   recurrence, its `κ₁, …, κₖ` are the formal cumulants of 5.3 of the moment sequence; Layer 5
   stays formal.
 - The special values of 5.4 and the arrays of 6.4 are the targets that the downstream list of
-  StirlingLahAndBellNumbers attributes to this roadmap. That roadmap consumes nothing from here.
-- StirlingLahAndBellNumbers 4.1 turns column generating functions `k! ∑ₙ a(n, k) tⁿ/n! = Lᵏ`
+  [StirlingLahAndBellNumbers] attributes to this roadmap. That roadmap consumes nothing from here.
+- [StirlingLahAndBellNumbers] 4.1 turns column generating functions `k! ∑ₙ a(n, k) tⁿ/n! = Lᵏ`
   into the bivariate generating function `exp(yL)`. The row-polynomial corollary of 6.2 is its
   analogue for every `[g, f]`; the Stirling and Lah rows are its case `g = 1`.
 - [ExponentialFormulaAndLabelledStructures] 1.2, `n h(n) = ∑ₖ (n choose k) k c(k) h(n − k)` for
@@ -887,8 +894,8 @@ Owned here:
   `PowerSeries.subst_substInvOfIsUnit_right`, `PowerSeries.coeff_one_substInvOfIsUnit`: the
   compositional inverse for unit linear coefficient (2.1, 3.1, 3.2, 5.2).
 - `PowerSeries.isUnit_iff_constantCoeff`, `PowerSeries.coeff_mul`, `PowerSeries.X_pow_dvd_iff`,
-  `PowerSeries.mk_one_pow_eq_mk_choose_add`: units, products and the powers of `1/(1 − t)` (1.1,
-  1.3, 2.1).
+  `PowerSeries.X_mul_cancel`, `PowerSeries.mk_one_pow_eq_mk_choose_add`: units, products,
+  cancellation of `t` and the powers of `1/(1 − t)` (1.1, 1.3, 2.1, 3.1).
 - `PowerSeries.exp`, `PowerSeries.coeff_exp`, `PowerSeries.exp_pow_eq_rescale_exp`,
   `PowerSeries.log`, `PowerSeries.coeff_log`, `PowerSeries.logOf`: exponential and logarithm (5.3,
   5.4, 6.4).
@@ -914,12 +921,13 @@ Owned here:
   (`TauCeti/RingTheory/PowerSeries/Coordinate/Basic.lean`): the group of series with zero constant
   term and unit linear coefficient under composition, `φ * ψ = φ(ψ)`, with its substitution
   automorphisms (Layer 2).
-- `PowerSeries.eq_subst_substInvOfIsUnit_of_subst_eq`
-  (`TauCeti/RingTheory/PowerSeries/SubstInv.lean`): if `f(P) = g` for `P(0) = 0` and `P'(0)` a
-  unit, then `f = g(P̄)` (3.1).
+- `PowerSeries.subst_eq_iff_eq_subst_substInvOfIsUnit`
+  (`TauCeti/RingTheory/PowerSeries/Subst/Inv.lean`): for `P(0) = 0` and `P'(0)` a unit,
+  `f(P) = g` if and only if `f = g(P̄)` (3.1, the forward direction).
 - `PowerSeries.subst_exp_logOf`, `PowerSeries.logOf_subst_exp`
-  (`TauCeti/RingTheory/PowerSeries/Log.lean`): `exp` and `logOf` are inverse bijections between
-  series with constant term `0` and constant term `1`, over a commutative `ℚ`-algebra (5.3).
+  (`TauCeti/RingTheory/PowerSeries/Log/Basic.lean`): `exp` and `logOf` are inverse bijections
+  between series with constant term `0` and constant term `1`, over a commutative `ℚ`-algebra
+  (5.3; `Suggested.lean` uses both to reduce the headline to the coefficients of `logOf`).
 - `TauCeti/Order/Partition/Finpartition.lean` (the pullback of a finite partition along a map and
   the product over its parts) is a route tool for the relabelling of 4.1; no statement uses it.
 
@@ -934,13 +942,13 @@ Owned here:
 - 2.1: the number of partitions of an `n`-element set into `k` blocks is `S(n, k)` (5.4).
 - 2.2: over `ℚ`, `k! egf S(·, k) = (eᵗ − 1)ᵏ` (6.4), to be mapped to a `ℚ`-algebra.
 
-### From MobiusFunctionsOfLattices
+### From [MobiusFunctionsOfLattices]
 
 - 4.1: the Möbius function of the lattice of partitions of a finite set,
   `Möb(σ, π) = ∏ (−1)^(k−1) (k − 1)!` over the blocks of `π`, with `k` the number of blocks of `σ`
   inside each block (5.3, prose corollary only).
 
-### From FormalLagrangeInversion
+### From [FormalLagrangeInversion]
 
 - 4.1: the solution operator of `f = t φ(f)` over a commutative ring, with existence and
   uniqueness (3.1, remark only).
@@ -948,7 +956,7 @@ Owned here:
   corollary (3.1, remark only).
 - 7.2: the tree function `T = t e^T` with `n [tⁿ] Tᵏ = k nⁿ⁻ᵏ/(n − k)!` for `k ≤ n` (5.4).
 
-### From StirlingLahAndBellNumbers
+### From [StirlingLahAndBellNumbers]
 
 - 1.1: the signed Stirling numbers of the first kind `s(n, k) = (−1)^(n−k) [n k]` (6.4, prose).
 - 1.4: orthogonality of the Stirling numbers (6.4, prose).
@@ -1031,3 +1039,7 @@ Springer volume, not of the author's online lecture notes.
   ../MathematicalStatisticsHigherOrderAndResampling/README.md
 [SpecialFunctionsOrthogonalPolynomialsGeneral]:
   ../SpecialFunctionsOrthogonalPolynomialsGeneral/README.md
+[MobiusFunctionsOfLattices]: ../MobiusFunctionsOfLattices/README.md
+[FormalLagrangeInversion]: ../FormalLagrangeInversion/README.md
+[StirlingLahAndBellNumbers]: ../StirlingLahAndBellNumbers/README.md
+[SymbolicMethodAndCombinatorialClasses]: ../SymbolicMethodAndCombinatorialClasses/README.md

@@ -1,7 +1,7 @@
 import Mathlib
 import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
-import TauCeti.RingTheory.PowerSeries.Log
-import TauCeti.RingTheory.PowerSeries.SubstInv
+import TauCeti.RingTheory.PowerSeries.Log.Basic
+import TauCeti.RingTheory.PowerSeries.Subst.Inv
 
 /-!
 # Bell polynomials and Riordan arrays: suggested statements
@@ -20,19 +20,23 @@ The headline theorems, each with `sorry`, are:
   `exists_toMatrix_eq_iff_exists_aSequence`, and the `Z`-sequence `existsUnique_zSequence` with
   `RiordanGroup.d_mul_one_sub_X_mul_subst`;
 * Layer 4: the count `Finpartition.card_filter_map_card_parts_eq_bell`, the multinomial formula
-  `MvPolynomial.partialBell_eq_sum_partition`, the recurrence `MvPolynomial.partialBell_succ_succ`
-  and the binomial convolution `MvPolynomial.eval_completeBell_add`;
-* Layer 5: the powers `PowerSeries.factorial_mul_coeff_pow`, the Faà di Bruno formula
-  `PowerSeries.factorial_mul_coeff_subst`, the Bell matrix of a composite
-  `PowerSeries.eval_partialBell_subst` and the moment–cumulant equivalence `egf_eq_subst_exp_iff`;
+  `MvPolynomial.partialBell_eq_sum_partition`, the recurrence `MvPolynomial.partialBell_succ_succ`,
+  the powers `PowerSeries.factorial_mul_coeff_pow` and the binomial convolution
+  `MvPolynomial.eval_completeBell_add`;
+* Layer 5: the Faà di Bruno formula `PowerSeries.factorial_mul_coeff_subst`, the Bell matrix of a
+  composite `PowerSeries.eval_partialBell_subst` and the moment–cumulant equivalence
+  `egf_eq_subst_exp_iff`;
 * Layer 6: the fundamental theorem `sum_expRiordanArray_mul`, the product
   `sum_expRiordanArray_mul_expRiordanArray`, and the arrays `expRiordanArray_exp_X`,
   `expRiordanArray_one_exp_sub_one`, `expRiordanArray_one_logOf_mk_one` and
   `expRiordanArray_one_eq_eval_partialBell`.
 The other statements with `sorry` are API of the definitions that is not one step from them:
-`riordanArray_self`, `RiordanGroup.constantCoeff_aSeries`, `RiordanGroup.eq_aSeries_of_h_eq`,
+`riordanArray_self`, `RiordanGroup.constantCoeff_aSeries`,
 `MvPolynomial.sum_finpartition_prod_X_eq_partialBell`, `MvPolynomial.vars_partialBell` and
-`RiordanGroup.toExpMatrix_injective`. These 30 statements are the targets of this file.
+`RiordanGroup.toExpMatrix_injective`. These 29 statements are the targets of this file. The proof
+of `egf_eq_subst_exp_iff` reduces it to the coefficients of `logOf (egf μ)` by Tau Ceti's
+`PowerSeries.subst_exp_logOf` and `PowerSeries.logOf_subst_exp`; that remaining step carries the
+`sorry`.
 
 The lemmas the README calls proved API are proved here, each by `rfl`, a structure field or a few
 lines from the definitions, and do not depend on `sorry`; they are sanity statements of the
@@ -48,10 +52,13 @@ the membership and component lemmas of the Appell and Lagrange subgroups,
 `MvPolynomial.isWeightedHomogeneous_partialBell` and `MvPolynomial.eval_partialBell_mul_pow` (4.3);
 `MvPolynomial.eval_completeBell` (4.5); `factorial_mul_expRiordanArray` and
 `factorial_smul_egf_expRiordanArray` (6.1); `RiordanGroup.toExpMatrix_one` (6.3).
-Three statements are proved corollaries: `RiordanGroup.toMatrix_mul` and
+Four statements are proved corollaries: `RiordanGroup.toMatrix_mul` and
 `RiordanGroup.submatrix_toMatrix_mul` (2.2) have complete proofs from the product theorem
-`sum_riordanArray_mul_riordanArray`, and `RiordanGroup.toExpMatrix_mul` (6.3) from
-`sum_expRiordanArray_mul_expRiordanArray`; they depend on `sorry` only through those targets.
+`sum_riordanArray_mul_riordanArray`, `RiordanGroup.eq_aSeries_of_h_eq` (3.1) from
+`RiordanGroup.h_eq_X_mul_subst_aSeries` and Tau Ceti's
+`PowerSeries.subst_eq_iff_eq_subst_substInvOfIsUnit`, and `RiordanGroup.toExpMatrix_mul` (6.3)
+from `sum_expRiordanArray_mul_expRiordanArray`; they depend on `sorry` only through those
+targets.
 
 The README's other targets are stated there in prose, each because it is one step from a
 Lean-named statement or from a supplier:
@@ -423,10 +430,15 @@ theorem aSeries_mul_h_inv (x : RiordanGroup R) : x.aSeries * x⁻¹.h = X := by
 theorem constantCoeff_aSeries (x : RiordanGroup R) : constantCoeff x.aSeries = coeff 1 x.h := by
   sorry
 
-/-- 3.1: the `A`-sequence is determined by `h`. -/
+/-- 3.1: the `A`-sequence is determined by `h`. Proved corollary of
+`h_eq_X_mul_subst_aSeries`. -/
 theorem eq_aSeries_of_h_eq (x : RiordanGroup R) {A : R⟦X⟧} (hA : x.h = X * A.subst x.h) :
     A = x.aSeries := by
-  sorry
+  have hG : A.subst x.h = x.aSeries.subst x.h :=
+    X_mul_cancel (hA.symm.trans (h_eq_X_mul_subst_aSeries x))
+  rw [(subst_eq_iff_eq_subst_substInvOfIsUnit x.constantCoeff_h x.isUnit_coeff_one_h).mp hG]
+  exact ((subst_eq_iff_eq_subst_substInvOfIsUnit (f := x.aSeries) x.constantCoeff_h
+    x.isUnit_coeff_one_h).mp rfl).symm
 
 end RiordanGroup
 
@@ -456,7 +468,6 @@ theorem RiordanGroup.d_mul_one_sub_X_mul_subst (x : RiordanGroup R) (z : ℕ →
 #check @PowerSeries.subst_comp_subst_apply
 #check @PowerSeries.subst_substInvOfIsUnit_right
 #check @PowerSeries.coeff_one_substInvOfIsUnit
-#check @PowerSeries.eq_subst_substInvOfIsUnit_of_subst_eq
 
 end Sequences
 
@@ -647,18 +658,9 @@ end Bell
 
 end MvPolynomial
 
--- Supplier declarations that the README names in this layer and that no statement here uses.
-#check @Multiset.bell_eq
-#check @MvPolynomial.map_injective
-#check @Nat.bell
-
-/-! ## Layer 5: Faà di Bruno and cumulants -/
-
-section FaaDiBruno
+section Powers
 
 open _root_.MvPolynomial
-
-section CommRing
 
 variable {R : Type*} [CommRing R]
 
@@ -669,6 +671,23 @@ theorem PowerSeries.factorial_mul_coeff_pow {g : R⟦X⟧} (hg : constantCoeff g
       (k.factorial : R) *
         eval (fun m ↦ (m.factorial : R) * coeff m g) (MvPolynomial.partialBell R n k) := by
   sorry
+
+end Powers
+
+-- Supplier declarations that the README names in this layer and that no statement here uses.
+#check @Multiset.bell_eq
+#check @MvPolynomial.map_injective
+#check @Nat.bell
+
+/-! ## Layer 5: Faà di Bruno, Bell matrices and cumulants -/
+
+section FaaDiBruno
+
+open _root_.MvPolynomial
+
+section CommRing
+
+variable {R : Type*} [CommRing R]
 
 /-- 5.1: **the Faà di Bruno formula** (Comtet, Theorem 3.4A, [4c], p. 137; Charalambides,
 Theorem 11.4, (11.18), p. 420), over every commutative ring: with `fₖ = k! [tᵏ] f` and
@@ -703,14 +722,23 @@ theorem egf_eq_subst_exp_iff (μ κ : ℕ → A) (hμ : μ 0 = 1) (hκ : κ 0 = 
     egf μ = (exp A).subst (egf κ) ↔
       ∀ n, 1 ≤ n → κ n = ∑ k ∈ Icc 1 n,
         (-1) ^ (k - 1) * ((k - 1).factorial : A) * eval μ (MvPolynomial.partialBell A n k) := by
-  sorry
+  have hμ1 : constantCoeff (egf μ) = 1 := by simp [egf, ← coeff_zero_eq_constantCoeff_apply, hμ]
+  have hκ0 : constantCoeff (egf κ) = 0 := by simp [egf, ← coeff_zero_eq_constantCoeff_apply, hκ]
+  -- The coefficients of `logOf (egf μ)`: 5.1 with `f = log(1 + t)` and `g = egf μ - 1`.
+  have key : egf κ = logOf (egf μ) ↔ ∀ n, 1 ≤ n → κ n = ∑ k ∈ Icc 1 n,
+      (-1) ^ (k - 1) * ((k - 1).factorial : A) * eval μ (MvPolynomial.partialBell A n k) := by
+    sorry
+  rw [← key]
+  constructor
+  · intro h
+    rw [h, logOf_subst_exp hκ0]
+  · intro h
+    rw [h, subst_exp_logOf hμ1]
 
 -- Supplier declarations that the README names in this layer and that no statement here uses.
 #check @PowerSeries.map_subst
 #check @PowerSeries.log
 #check @PowerSeries.coeff_log
-#check @PowerSeries.subst_exp_logOf
-#check @PowerSeries.logOf_subst_exp
 #check @PowerSeries.exp_pow_eq_rescale_exp
 
 end FaaDiBruno
