@@ -2387,7 +2387,10 @@ characteristic zero `G` is smooth, Conventions). Prove the three inputs of the r
 
 `G′` and `H′ = G′ ∩ H_{k′}`, the stabilizer of the line of `m` in `G′`, are cut out of `G_{k′}`
 and `H_{k′}` by nilpotent ideals, and the geometrically reduced case over `k′` represents
-`G′/H′`; the second and third inputs then give a scheme `Q` representing `G/H`.
+`G′/H′`; so the second input represents `G_{k′}/H_{k′}`. This is the restriction of `G/H` to
+`k′`-algebras: the fppf coverings of a `k′`-algebra are `k′`-algebras, so sheafifying the
+pointwise coset presheaf commutes with the restriction. The third input then gives a scheme `Q`
+representing `G/H`.
 The orbit map, invariant under right multiplication by `H`, factors as the quotient map
 `q : G → Q`, which is faithfully flat (Milne, Proposition 5.25, p. 105), followed by a
 monomorphism `Q → ℙ(V)`, which is an immersion (Milne, Proposition 7.20). As `q` is surjective and
@@ -2406,8 +2409,8 @@ carrying `toOrbit` to `q`; so `toOrbit` is flat, and the argument above applies.
 `TauCeti.AlgebraicGeometry.LineBundleClass.isRelativelyAmple_one_iff`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.IsRelativelyAmple.eventually_isAmple_mul_pullback_pow`,
 `TauCeti.AlgebraicGeometry.LineBundleClass.IsAmple.of_pow`; for `G` not geometrically reduced,
-the three inputs of the route, proved here, and Tau Ceti
-`AlgebraicGeometry.Scheme.Hom.locallyClosedImageIsoOfFactorization`; Mathlib
+the three inputs of the route and the restriction of `G/H` to `k′`-algebras, proved here, and
+Tau Ceti `AlgebraicGeometry.Scheme.Hom.locallyClosedImageIsoOfFactorization`; Mathlib
 `AlgebraicGeometry.Scheme.IsQuasiAffine.of_isImmersion`.
 
 **Checks.**
