@@ -14,16 +14,18 @@ stated here.
   Hecke `L`-values barely divisible by `ℓ`. The statement of 5.4 is about the admissible data of
   OneSidedPrimeSumBoundsAndAdmissibleData §3.2, their tame characters of `U(1)` and the `L`-values
   of ramified pairs (DeterminantsOfThetaLiftChains §1.1), main summands and Selmer lengths with
-  divisible coefficients (CongruencesOfTwistedThetaLifts §§1.3, 1.5), and cocycles that obey the
-  crystalline relations above `ℓ` (4.1). The general form 2.7 is about Selmer data and
-  Stickelberger systems (1.1, 2.3), which are definitions of this roadmap built on cocycles of the
-  absolute Galois group of a CM field and on class groups of `U(1)`. Neither Mathlib nor Tau Ceti
-  declares these carriers at the pins, and they are not encoded here.
+  divisible coefficients (CongruencesOfTwistedThetaLifts §§1.3, 1.5), and the Bloch–Kato
+  conditions above `ℓ` (4.1). The general form 2.7 is about Selmer data and Stickelberger systems
+  (1.1, 2.3), which are definitions of this roadmap built on Selmer structures on the continuous
+  cohomology of the absolute Galois group of a CM field, with local conditions at decomposition
+  groups, and on class groups of `U(1)`. Neither Mathlib nor Tau Ceti declares these carriers at
+  the pins, and they are not encoded here.
 * The defect of the dual of a summand at a place above `ℓ` (4.6, through 3.6 and 3.7): a bound for
-  the length by which the crystalline cocycles of a lattice over a local Galois group fail to be
-  orthogonal, under cup products, to those of a class of lattices. Crystalline cocycles and the
-  classes of lattices are defined through the period ring `B_max` (3.1). Neither
-  Mathlib nor Tau Ceti declares a crystalline period ring (`B_cris` or `B_max`) at the pins.
+  the length by which the Bloch–Kato classes of a lattice over a local Galois group fail to be
+  orthogonal, under the local Tate pairing modulo powers of `p`, to those of a class of lattices.
+  The Bloch–Kato condition and the classes of lattices are defined through crystalline period rings
+  (3.1). Neither Mathlib nor Tau Ceti declares a crystalline period ring (`B_cris` or `B_max`) at
+  the pins.
 
 The statements of Layers 1 to 3 that precede these (the descent 1.5, the estimate at roots of unity
 2.6, the exponent bounds 3.3 to 3.5) are steps of the route, not headlines, and are not stated here.

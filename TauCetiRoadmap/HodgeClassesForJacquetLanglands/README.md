@@ -1833,7 +1833,7 @@ outside the local norm group exchanges the two norm-support cosets (IP23, Lemma 
 - The hyperspecial condition at `v₀` keeps the finite vectors fixed by the translation.
 - The two cosets are those of `F^×N(𝔸_E^×)` in `𝔸^×`, of index two.
 
-*Needs:* §§2.5, 7.5; ClassFieldTheory §5.4 and Layer 8.
+*Needs:* §§2.5, 7.5; ClassFieldTheory §W.4 and Layer 8.
 
 ### 7.7 The auxiliary finite-order character
 
@@ -2224,7 +2224,7 @@ for the Bloch–Kato subgroups of AnabelianGeometryAndNonabelianChabauty §4.6,
 `H¹_g(K, ℚ_ℓ) = H¹_f(K, ℚ_ℓ) = Hom(K^×/𝒪_K^×, ℚ_ℓ)` under local reciprocity (IP23, Remark 11.10, p. 90). For a finite place `v ∤ ℓ` of a number field every continuous
 `c : G_{k_v} → ℚ_ℓ` is unramified, since `𝒪_v^×` has no nonzero continuous `ℚ_ℓ`-valued homomorphism.
 *Proof route:* a de Rham extension is Hodge–Tate, so the class of `c` dies in `H¹(G_K, ℂ_ℓ)`, which is
-spanned by `log χ` (PadicPeriodRings §1.4); by Sen's theory the restriction of `c` to inertia then has
+spanned by `log χ` (PadicPeriodRings §1.9); by Sen's theory the restriction of `c` to inertia then has
 finite image, hence is zero.
 
 **Checks.**
@@ -2234,7 +2234,7 @@ finite image, hence is zero.
 - The unramified homomorphism `Frob ↦ 1` defines a crystalline, hence de Rham, extension.
 - At `v ∤ ℓ` the statement is about all of `H¹`, not only `H¹_f`.
 
-*Needs:* PadicPeriodRings §1.4; PadicHodgeTheory §§3.3, 4.4; SelmerIwasawaCohomology §§2.7, 4.9;
+*Needs:* PadicPeriodRings §1.9; PadicHodgeTheory §§3.3, 4.4; SelmerIwasawaCohomology §§2.7, 4.9;
 AnabelianGeometryAndNonabelianChabauty §4.6; ClassFieldTheory Layers 6–8.
 
 ### 9.4 Triviality of geometric unipotent extensions
@@ -2286,7 +2286,7 @@ predicts that `H²[Π^S](1)` has trivial semisimplification.
 ### Dependencies
 
 Layers 0, 5, 8; ReductiveGroupsPartII §§RG2.5.1–RG2.5.2;
-ClassFieldTheory Layers 6–8, 11; GlobalNumberFields Layers 2, 4, 10; PadicPeriodRings §1.4;
+ClassFieldTheory Layers 6–8, 11; GlobalNumberFields Layers 2, 4, 10; PadicPeriodRings §1.9;
 PadicHodgeTheory §§3.1, 3.3, 4.4; SelmerIwasawaCohomology §§2.7, 4.9;
 AnabelianGeometryAndNonabelianChabauty §4.6; Mathlib `exteriorPower.map`.
 
@@ -2351,7 +2351,7 @@ ensures at the finite places and `E` being CM at the real ones.
   `2·½ = 0`, and `E` embeds. For `B = M₂(ℚ)` every invariant is `0` and every quadratic field embeds.
 
 *Needs:* §0.4; GlobalNumberFields Layer 1; EndoscopicTransferAndUnitaryTraceComparison §8.3;
-ClassFieldTheory Layers 5 and 10 and §5.4; Tau Ceti `TauCeti.brauerCohomologyEquiv`,
+ClassFieldTheory Layers 5 and 10 and §W.4; Tau Ceti `TauCeti.brauerCohomologyEquiv`,
 `TauCeti.brauerCohomologyEquiv_baseChange`.
 
 ### 10.3 The realization-compatible restriction map
@@ -2699,7 +2699,7 @@ It leaves the following to the named roadmaps and does not state them again.
   representations and their stability under subobjects and quotients are PadicHodgeTheory §3.1;
   de Rham representations are its §3.3, the character criterion with coefficients its §3.6, and the
   de Rham comparison for lisse coefficients on proper smooth adic spaces its §7.2; Tate's
-  computation of `H¹(G_K, ℂ_p)` is PadicPeriodRings §1.4; the unramified and Bloch–Kato finite local
+  computation of `H¹(G_K, ℂ_p)` is PadicPeriodRings §1.9; the unramified and Bloch–Kato finite local
   conditions are SelmerIwasawaCohomology §§2.7 and 4.9, and the Bloch–Kato subgroup `H¹_g` of de Rham
   classes is AnabelianGeometryAndNonabelianChabauty §4.6.
 
@@ -2761,7 +2761,7 @@ Kottwitz's conjecture: the all-`ℓ` statement is conditional on the explicit hy
   the identification of the Brauer group of central simple algebras over a field `K` with
   `H²(G_K, (Kˢ)ˣ)`, under which scalar extension to a finite separable `L/K` is restriction; through
   it the cohomological invariants of ClassFieldTheory are read on quaternion algebras (§§0.4, 10.2).
-- `TauCeti.symPowerRep` (`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower.lean`): the
+- `TauCeti.symPowerRep` (`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower/Basic.lean`): the
   `d`-th symmetric power of the standard representation of `GL n` over a commutative ring, used at
   `n = 2` for the factors `Sym^{k_v−2}` of `τ_k`.
 - `Orientation.barHodgeStar` and `Orientation.barHodgeStar_barHodgeStar`
@@ -3101,7 +3101,7 @@ discretely valued `k/ℚ_p` with perfect residue field, and, for a de Rham lisse
 `X` with associated filtered bundle `E`, the Galois-equivariant strictly filtered comparison
 `H^i(X_{k̄}, L) ⊗ B_dR ≃ H^i_dR(X, E) ⊗_k B_dR`, so that `H^i(X_{k̄}, L)` is a de Rham representation
 with `D_dR = H^i_dR(X, E)`).
-PadicPeriodRings §1.4 (`H¹(G_K, ℂ_p)` is spanned by `log χ`).
+PadicPeriodRings §1.9 (`H¹(G_K, ℂ_p)` is spanned by `log χ`).
 SelmerIwasawaCohomology §2.7 the unramified condition and §4.9 the Bloch–Kato local condition `H¹_f`,
 with `H¹_f(K, ℚ_p) = H¹_ur(K, ℚ_p)` for the trivial representation.
 

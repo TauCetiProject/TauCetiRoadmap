@@ -36,10 +36,10 @@ The following headlines are not statable at the pins:
   Ito's all-invertible-order constant-coefficient theorem in either characteristic
   (§3.4), with its Galois-stable application (§3.6), lack analytic and pseudo-adic
   support cohomology, sliced nearby cycles over general bases, uniform annular direct
-  images and their descent comparisons. The adapted-open plurinodal refinement,
-  compact-support nearby-cycle stalk comparison and smooth nonproper annular
-  duality consumed from ClassicalAdicEtaleCohomology in §3.4 lack those same
-  carriers and normalized trace maps.
+  images and their descent comparisons. The compact-support nearby-cycle stalk
+  comparison of §3.4, and the adapted-open plurinodal refinement and smooth
+  nonproper annular duality it consumes from ClassicalAdicEtaleCohomology, lack
+  those same carriers and normalized trace maps.
   Cup compatibility (§3.5) uses native Ext functoriality, but its geometric
   application lacks those sites and the module-sheaf cohomology comparison.
 * The tilted approximation (§4.1) lacks the toric models, open projection and tube

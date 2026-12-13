@@ -703,7 +703,7 @@ Every result that is not listed in a layer belongs to the
   unitary orbits of rectangular matrices are classified by singular values)
   (`TauCeti/Analysis/Matrix/SingularValues.lean`).
 - `TauCeti.UnitarilyInvariantSeminorm.frobenius_apply_eq_sqrt_sum_sq_singularValues`
-  (`TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Frobenius.lean`).
+  (`TauCeti/Analysis/InnerProductSpace/UnitarilyInvariantSeminorm/Frobenius/Basic.lean`).
 - `LinearMap.singularValues_adjoint` (`TauCeti/Analysis/InnerProductSpace/SingularValues.lean`)
   and `LinearMap.hermitianDilation`
   (`TauCeti/Analysis/InnerProductSpace/HermitianDilation/Basic.lean`).
