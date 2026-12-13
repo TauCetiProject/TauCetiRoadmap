@@ -1848,11 +1848,11 @@ measure.
 *Needs:* BanachAlgebras A7.CharactersAndUniqueness (`L¹(G)`, the
 character correspondence with its topology, Riemann–Lebesgue); Tau Ceti
 `TauCeti.CStarAction.FullCrossedProduct` (`C*(G)=ℂ⋊G`, its universal norm
-and canonical unitaries, the integrated form of λ); VonNeumannAlgebras V11
+and canonical unitaries, the integrated form of λ); VonNeumannAlgebras Layer 11
 (the Fourier transform on `L¹(G)` and the Fourier isomorphism
 `C*_r(G)≅C₀(Ĝ)` with `‖λ(f)‖=sup|f̂|`); D2 (the amenable comparison) and
 Tau Ceti `TauCeti.Amenable.of_commGroup` (abelian groups are amenable); the dual Haar measure, Plancherel unitary, Fourier inversion
-and Pontryagin duality theorem of VonNeumannAlgebras V11; Mathlib
+and Pontryagin duality theorem of VonNeumannAlgebras Layer 11; Mathlib
 `PontryaginDual`, `Circle`, Haar measure with `Measure.IsHaarMeasure` and
 `Measure.Regular`, and `Lp`; Tau Ceti `TauCeti.circleEquivPontryaginDualInt`
 and Mathlib `Real.instFourierTransform` with `Real.fourier_eq'` for the
@@ -1933,7 +1933,7 @@ second real-case proof is given here.
 
 *Needs:* D3 (`C₀(G)⋊G≅K(L²G)` with its integral kernels); D4.Harmonic
 (the dual group and `C*(Ĝ)≅C₀(G)`); the Pontryagin duality theorem and the
-dual Haar measure of VonNeumannAlgebras V11; Tau Ceti's integrated forms
+dual Haar measure of VonNeumannAlgebras Layer 11; Tau Ceti's integrated forms
 and `NonUnitalStarAlgHom.multiplierExtension` (the extension of π to
 multipliers); CStarAlgebras C2.3–C2.4 (the representation theory of compact
 operators); Mathlib `PontryaginDual`, `Lp`, `lp` and
@@ -1986,7 +1986,7 @@ specified maps, not merely an abstract Morita equivalence.
 the amenable comparison for abelian G); D3 (`C₀(G)⋊G≅K(L²G)` by integral
 kernels); D4.Harmonic (`C*(Ĝ)≅C₀(G)`, the full/reduced agreement); the dual
 Haar measure with the Plancherel unitary, Fourier inversion and the
-Pontryagin duality theorem of VonNeumannAlgebras V11; Mathlib
+Pontryagin duality theorem of VonNeumannAlgebras Layer 11; Mathlib
 `PontryaginDual`.
 
 ### Examples
@@ -2872,9 +2872,9 @@ and SA-B79 (the PVM carrier, integration, null sets, commutative
 representations); D5.Fields with VonNeumannAlgebras V4.0.Fields
 (measurable fields and direct integrals for separable A);
 CStarAlgebras C2.1–C2.2 (states and their GNS representations);
-VonNeumannAlgebras V1 (Kaplansky density in its strong-star form, for the
-strip condition on M), V10.ModularTheory (the standard form and natural
-cone of a cyclic separating vector) and V10.KMS (the KMS characterization
+VonNeumannAlgebras Layer 1 (Kaplansky density in its strong-star form, for the
+strip condition on M), §V10.ModularTheory (the standard form and natural
+cone of a cyclic separating vector) and §V10.KMS (the KMS characterization
 of the modular group), for `σ^ω̄_t=τ̄_(−βt)` and the bounded perturbations
 `Ω^Q`; Tau Ceti `NonUnitalStarAlgHom.multiplierExtension` (π̃_ω);
 Tau Ceti `TauCeti.CStarAction.kmsStates` (the set `K_β` in the weak-* dual);
@@ -3271,7 +3271,7 @@ hypothesis.
 CStarAlgebras C2.1–C2.2 (states) and C5.1–C5.2 and C5.4
 (tensor products, inductive limits);
 RepresentationTheory/SpinRepresentations (finite-dimensional Clifford and
-exterior algebras); VonNeumannAlgebras V2 (the completed Hilbert tensor
+exterior algebras); VonNeumannAlgebras Layer 2 (the completed Hilbert tensor
 product with `commIsometry` and `assocIsometry` on the completions, iterated
 to the powers `h^(⊗̂n)`); Tau Ceti `PiTensorProduct.reindexRepresentation`
 (the permutation action on algebraic tensor powers);

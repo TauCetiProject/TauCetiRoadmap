@@ -676,7 +676,7 @@ These are Hamiltonian applications of that measure, with its symplectic normaliz
 - For 2dx∧dy the same square has mass 2, excluding an unnormalized volume choice.
 - A point in dimension zero has mass 1; the product of two unit symplectic squares has mass 1.
 
-*Needs:* SmoothBundlesConnections B2.4; DifferentialGeometry §5.5; Layer 1.1's
+*Needs:* SmoothBundlesConnections B2.4; DifferentialGeometry §5.5a; Layer 1.1's
 `HamiltonianTorusData`.
 
 For a Hamiltonian torus space with **proper** μ define the Duistermaat–Heckman (DH) measure as μ_*Liouville

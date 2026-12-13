@@ -5441,7 +5441,7 @@ Use `g_μν=η_μν+κh_μν`, η=(+---), with h symmetric, and the normalizatio
 - In this Ricci convention the unit `2`-sphere has `R=−2`; a convention with `R=+2` differs by the overall sign, which the comparison with the curvature operator records.
 - De Donder gauge `F_μ=∂^νh_(μν)−½∂_μh` at linear order gives `Mξ=□ξ` for the gauge variation `δ_ξh=∂ξ+∂ξ`, since `∂^ν(∂_μξ_ν+∂_νξ_μ)−∂_μ∂·ξ=□ξ_μ`.
 
-*Needs:* SmoothBundlesConnections B3–B4 (`CovariantDerivative.curvatureOperator`); HopfRinow Layer 1 (Tau Ceti `TauCeti.Manifold.ContMDiffNondegenerateMetric`); LocalVariationalFieldTheory Layer 6; Donoghue 1994 §2.
+*Needs:* SmoothBundlesConnections Layers 3–4 (`CovariantDerivative.curvatureOperator`); HopfRinow Layer 1 (Tau Ceti `TauCeti.Manifold.ContMDiffNondegenerateMetric`); LocalVariationalFieldTheory Layer 6; Donoghue 1994 §2.
 
 ### 11.3 The formal jet carrier of the Einstein–Hilbert action
 
