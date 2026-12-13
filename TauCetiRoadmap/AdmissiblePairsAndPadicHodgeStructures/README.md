@@ -201,7 +201,7 @@ The consuming constructions use this interface as follows. §§2.1–2.2: Matche
 
 **Acceptance.** Basicness must be tested in G, not merely its Levi quotient.
 
-*Needs:* BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.13; RelativeFarguesFontaine §7.0; BunGAndNewtonStrata §1.8; BunGAndNewtonStrata §§1.23 and 1.33; BunGAndNewtonStrata §1.36; VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals Layer 1, Tensor and dual calculus for isocrystals; ReductiveGroupsPartII RG2.1 / steinberg-quasi-split; ReductiveGroups Layers 5 and 6A; ReductiveGroups Layer 2; `WittVector.Isocrystal`; `WittVector.StandardOneDimIsocrystal`; `WittVector.isocrystal_classification`.
+*Needs:* BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.13; RelativeFarguesFontaine §7.0; BunGAndNewtonStrata §1.8; BunGAndNewtonStrata §§1.23 and 1.33; BunGAndNewtonStrata §1.36; VectorBundlesAndIsocrystals §1.1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals §1.1, Tensor and dual calculus for isocrystals; ReductiveGroupsPartII RG2.1 / steinberg-quasi-split; ReductiveGroups Layers 5 and 6A; ReductiveGroups Layer 2; `WittVector.Isocrystal`; `WittVector.StandardOneDimIsocrystal`; `WittVector.isocrystal_classification`.
 
 ### 1.2 Levi invariance of B(G)
 
@@ -267,7 +267,7 @@ The consuming constructions use this interface as follows. Layer 1 §1.5: Identi
 
 **Acceptance.** Nonbasic bundle forms and automorphism kernels are not discarded.
 
-*Needs:* §1.1; DiamondsAndVStacks D4 / small-v-sheaves-and-small-v-stacks; DiamondsAndVStacks D4 / spaces-and-surjectivity-for-small-v-stacks; VectorBundlesAndIsocrystals Layer 2, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VStackSheavesAndLisseCategories §VS4.0, The stack of bundles; BunGAndNewtonStrata §2.12; VStackSheavesAndLisseCategories §VS4.0 / bundle-stack-geometry.
+*Needs:* §1.1; DiamondsAndVStacks D4 / small-v-sheaves-and-small-v-stacks; DiamondsAndVStacks D4 / spaces-and-surjectivity-for-small-v-stacks; VectorBundlesAndIsocrystals §2.1, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals §2.2, Slope-sensitive cohomology of standard bundles; VStackSheavesAndLisseCategories §VS4.0, The stack of bundles; BunGAndNewtonStrata §2.12; VStackSheavesAndLisseCategories §VS4.0 / bundle-stack-geometry.
 
 ### 1.5 Basic-stratum theorem
 
@@ -279,7 +279,7 @@ Twist the vector-group quotients of U by E_b. Basicness makes their isocrystals 
 
 **Acceptance.** The Borel example at nonbasic b must fail the claimed extension.
 
-*Needs:* §1.4; §1.3; §1.2; VStackSheavesAndLisseCategories §VS4.0, Newton geometry; VStackSheavesAndLisseCategories §VS4.0, Full stratum automorphisms; VectorBundlesAndIsocrystals Layer 2, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VStackSheavesAndLisseCategories §VS4.0 / bundle-stack-geometry.
+*Needs:* §1.4; §1.3; §1.2; VStackSheavesAndLisseCategories §VS4.0, Newton geometry; VStackSheavesAndLisseCategories §VS4.0, Full stratum automorphisms; VectorBundlesAndIsocrystals §2.1, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals §2.2, Slope-sensitive cohomology of standard bundles; VStackSheavesAndLisseCategories §VS4.0 / bundle-stack-geometry.
 
 ### 1.6 Basic twisting of bundle stacks
 
@@ -323,8 +323,8 @@ For the basic slope-zero matrix b = [[1,1],[0,1]] and x = diag(2,1), both fixed 
 - BunGAndNewtonStrata §1.8.
 - BunGAndNewtonStrata §§1.23 and 1.33.
 - BunGAndNewtonStrata §1.36.
-- VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals.
-- VectorBundlesAndIsocrystals Layer 1, Tensor and dual calculus for isocrystals.
+- VectorBundlesAndIsocrystals §1.1, Dieudonné–Manin classification of finite isocrystals.
+- VectorBundlesAndIsocrystals §1.1, Tensor and dual calculus for isocrystals.
 - ReductiveGroupsPartII RG2.1 / steinberg-quasi-split.
 - ReductiveGroups Layers 5 and 6A.
 - ReductiveGroups Layer 2.
@@ -335,8 +335,8 @@ For the basic slope-zero matrix b = [[1,1],[0,1]] and x = diag(2,1), both fixed 
 - MotivesAndAlgebraicCycles §6.8.
 - DiamondsAndVStacks D4 / small-v-sheaves-and-small-v-stacks.
 - DiamondsAndVStacks D4 / spaces-and-surjectivity-for-small-v-stacks.
-- VectorBundlesAndIsocrystals Layer 2, The exact tensor isocrystal-to-bundle functor.
-- VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles.
+- VectorBundlesAndIsocrystals §2.1, The exact tensor isocrystal-to-bundle functor.
+- VectorBundlesAndIsocrystals §2.2, Slope-sensitive cohomology of standard bundles.
 - VStackSheavesAndLisseCategories §VS4.0, The stack of bundles.
 - BunGAndNewtonStrata §2.12.
 - VStackSheavesAndLisseCategories §VS4.0, Newton geometry.
@@ -2028,7 +2028,7 @@ All imported statements retain their supplier's hypotheses. General local coeffi
 Use Mathlib at `9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52`.
 
 - `WittVector.Isocrystal`, `WittVector.IsocrystalHom` and `WittVector.IsocrystalEquiv` in `Mathlib/RingTheory/WittVector/Isocrystal.lean`, lines 111, 130 and 136, give modules with a Frobenius-semilinear automorphism and Frobenius-compatible maps. The class itself imposes no finite-dimensionality; finite-dimensional objects are selected explicitly.
-- `WittVector.StandardOneDimIsocrystal` and `WittVector.StandardOneDimIsocrystal.frobenius_apply`, in that file, lines 155 and 170, use Frobenius p^m σ. `WittVector.isocrystal_classification`, line 178, requires an algebraically closed characteristic-p field and finrank = 1. Full Dieudonné–Manin classification comes from VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals.
+- `WittVector.StandardOneDimIsocrystal` and `WittVector.StandardOneDimIsocrystal.frobenius_apply`, in that file, lines 155 and 170, use Frobenius p^m σ. `WittVector.isocrystal_classification`, line 178, requires an algebraically closed characteristic-p field and finrank = 1. Full Dieudonné–Manin classification comes from VectorBundlesAndIsocrystals §1.1, Dieudonné–Manin classification of finite isocrystals.
 - `dense_iInter_of_isOpen` and `nonempty_interior_of_iUnion_of_closed` in `Mathlib/Topology/Baire/Lemmas.lean`, lines 167 and 287, require a Baire space and a countable index type; the second requires a nonempty space and a closed cover. `BaireSpace.of_completelyPseudoMetrizable` in `Mathlib/Topology/Baire/CompleteMetrizable.lean`, line 30, supplies the complete-metrizable instance.
 - The absolute `BDeRhamPlus` completion in `Mathlib/RingTheory/Perfectoid/BDeRham.lean`, line 75, is the adic completion of p-localized Witt vectors of the pretilt at the kernel of Fontaine θ. Its signature requires a commutative p-adically complete ring with p noninvertible and p prime; it does not require a perfectoid instance and does not itself assert a geometric DVR. If p = 0 in the input it is the zero ring. It supplies a native completion carrier. Its geometric DVR hypotheses and the relative coefficient sheaves are consumed through PadicHodgeTheory and RelativeFarguesFontaine; an absolute ring is not a relative period-local-system category.
 
@@ -2099,7 +2099,7 @@ Consumed sections: BunGAndNewtonStrata §0.6; BunGAndNewtonStrata §1.8; BunGAnd
 
 Use finite-dimensional slope decompositions, reversal of Newton slope by the isocrystal-to-bundle functor, full bundle classification, fixed-slope abelianness, Hom/Ext computations and relative slope-zero local systems and constant-slope local triviality.
 
-Consumed sections: VectorBundlesAndIsocrystals Layer 1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals Layer 1, Tensor and dual calculus for isocrystals; VectorBundlesAndIsocrystals Layer 2, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystals Layer 2, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles; VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
+Consumed sections: VectorBundlesAndIsocrystals §1.1, Dieudonné–Manin classification of finite isocrystals; VectorBundlesAndIsocrystals §1.1, Tensor and dual calculus for isocrystals; VectorBundlesAndIsocrystals §2.2, Slope-sensitive cohomology of standard bundles; VectorBundlesAndIsocrystals §2.1, The exact tensor isocrystal-to-bundle functor; VectorBundlesAndIsocrystals §4.2, Geometric classification of vector bundles; VectorBundlesAndIsocrystals §4.1, Fixed-slope abelian finite-length category; VectorBundlesAndIsocrystals §4.2, Hom and extension calculus for geometric bundles; VectorBundlesAndIsocrystals §6.1, Relative HN filtration and pro-étale splitting; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
 
 ### From TauCetiRoadmap.ReductiveGroupsPartII
 
