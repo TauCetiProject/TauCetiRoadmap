@@ -1096,7 +1096,7 @@ The dimension and q-expansion theorems give spanning, and the pivot coefficients
 integral coordinates (Stein Algorithm 2.18, Lemma 2.20 and Remark 2.21, pp.19–21;
 Stein lines 1096, 1134 and 1162).
 *Needs:* §§3.1–3.3; Mathlib `ModularForm.dimension_level_one`,
-`ModularForm.sturm_bound_levelOne_nat`; AlgebraicModularFormsAndSerreWeights R15.2.
+`ModularForm.sturm_bound_levelOne_nat`; AlgebraicModularFormsAndSerreWeights Layer 2.
 
 **Checks.**
 
@@ -1109,7 +1109,7 @@ Stein lines 1096, 1134 and 1162).
 
 Let k∈ℕ and f belong to integralModularLattice k. For a prime p, if every coefficient a_n(f) for 0≤n≤floor(k/12) is divisible by p, then every coefficient is divisible by p. This is a congruence statement in the integral lattice, not the characteristic-zero identity theorem.
 
-Use the integral triangular basis at level one to propagate divisibility from the initial coefficients to all integral coordinates. Stein’s alternative proof uses the integral polynomial-in-j expansion and multiplication by Δ. Apply `exists_integralModularBasis` to recover each integral coordinate at its pivot. ([Stein](#source-stein), Theorem 9.18, pp.171–172, level-one case.) *Needs:* `integralModularLattice` (3.1); `exists_integralModularBasis` (3.3a); AlgebraicModularFormsAndSerreWeights R15.2.
+Use the integral triangular basis at level one to propagate divisibility from the initial coefficients to all integral coordinates. Stein’s alternative proof uses the integral polynomial-in-j expansion and multiplication by Δ. Apply `exists_integralModularBasis` to recover each integral coordinate at its pivot. ([Stein](#source-stein), Theorem 9.18, pp.171–172, level-one case.) *Needs:* `integralModularLattice` (3.1); `exists_integralModularBasis` (3.3a); AlgebraicModularFormsAndSerreWeights Layer 2.
 
 ### 3.5 Equality of finite modular coefficient data
 
@@ -1183,7 +1183,7 @@ Reduce the exact numeral modulo 107. This arithmetic check uses the exact coeffi
 
 The determinant of the level-one T₇₉ matrix on the integral weight-38 cusp lattice is divisible by 79. Together with the Deligne–Serre lifting lemma, this yields a characteristic-zero eigenform with a₇₉ in a prime above 79. Also gcd(37,80)=1. The determinant statement alone is kept separate from that eigenform-lifting input.
 
-Construct the dimension-two Miller basis, compute the recurrence through degree 158, and reduce its exact integer determinant modulo 79. A singular reduction gives a residual eigensystem, which lifts to a characteristic-zero eigenform by the Deligne–Serre lifting lemma of AlgebraicModularFormsAndSerreWeights R15.5. ([BCG](#source-bcg), Corollary 3.2 proof, p.518.) *Needs:* integral Hecke matrix (3.7); AlgebraicModularFormsAndSerreWeights R15.5 (Deligne–Serre lifting of eigenvalues).
+Construct the dimension-two Miller basis, compute the recurrence through degree 158, and reduce its exact integer determinant modulo 79. A singular reduction gives a residual eigensystem, which lifts to a characteristic-zero eigenform by the Deligne–Serre lifting lemma of AlgebraicModularFormsAndSerreWeights R15.5. ([BCG](#source-bcg), Corollary 3.2 proof, p.518.) *Needs:* integral Hecke matrix (3.7); AlgebraicModularFormsAndSerreWeights Layer 5 (Deligne–Serre lifting of eigenvalues).
 
 ### 3.11 Exact nonordinary weight-prime pair (`NonordinaryLevelOnePair`)
 
@@ -1200,7 +1200,7 @@ basis identifies the coefficient lattice modulo p with 𝔽_p^d, so it is equiva
 to the determinant formulation. It requires no choice of a characteristic-zero
 Hecke eigenform or of an independent eigenvalue at each prime.
 
-Use the matrix construction and reduce its integer determinant into ZMod p. The empty matrix has determinant one, so zero-dimensional spaces never pass. ([BCG](#source-bcg), Corollary 3.2 and Remark 3.3, p.518.) *Needs:* integral Hecke matrix (3.7); level-one prime recurrence (3.6); AlgebraicModularFormsAndSerreWeights R15.5 (Deligne–Serre lifting of eigenvalues).
+Use the matrix construction and reduce its integer determinant into ZMod p. The empty matrix has determinant one, so zero-dimensional spaces never pass. ([BCG](#source-bcg), Corollary 3.2 and Remark 3.3, p.518.) *Needs:* integral Hecke matrix (3.7); level-one prime recurrence (3.6); AlgebraicModularFormsAndSerreWeights Layer 5 (Deligne–Serre lifting of eigenvalues).
 
 **Checks.**
 
@@ -1249,7 +1249,7 @@ after this comparison.
 
 *Needs:* Miller basis (3.3); integral Hecke recurrence and matrices (3.6–3.7);
 Mathlib `Module.Basis.baseChange` and `LinearMap.baseChange`;
-AlgebraicModularFormsAndSerreWeights R15.1, “Level-one and level-two descent”, and R15.2,
+AlgebraicModularFormsAndSerreWeights Layer 1, “Level-one and level-two descent”, and R15.2,
 “The integral cusp lattice and its reduction image”.
 
 **Checks.**
@@ -1271,7 +1271,7 @@ At ℓ=2, a₂(f)=−48≡59 and 2⁸¹≡45 modulo 107, so the companion eigenv
 exponent 25 would instead give 56 and 95, fixing the twist convention.
 
 Use §3.13a to identify the localized and residual Fourier lattices with R15.2’s
-coefficient lattice and geometric reduction image. Construct a common residual eigensystem, apply the mod-p theta/Hasse weight comparison, and prove the full congruence with a congruence Sturm bound. The theta operator, its eigenvalue shift a_ℓ ↦ ℓ·a_ℓ and the Hasse invariant are AlgebraicModularFormsAndSerreWeights R15.3's; the lift of a residual eigensystem is R15.5's; the cohomological normalization is the one fixed in this statement. These proof inputs are not inferred from two Hecke eigenvalues. ([BCG](#source-bcg), Theorem 2.4 proof, p.515.) *Needs:* localized Fourier lattice and geometric reduction image (3.13a); integral Hecke matrix (3.7); `levelOne_congruence_sturm` (3.4); the coefficient identity of §3.8 (3.8); AlgebraicModularFormsAndSerreWeights R15.3; AlgebraicModularFormsAndSerreWeights R15.5 (Deligne–Serre lifting of eigenvalues).
+coefficient lattice and geometric reduction image. Construct a common residual eigensystem, apply the mod-p theta/Hasse weight comparison, and prove the full congruence with a congruence Sturm bound. The theta operator, its eigenvalue shift a_ℓ ↦ ℓ·a_ℓ and the Hasse invariant are AlgebraicModularFormsAndSerreWeights R15.3's; the lift of a residual eigensystem is R15.5's; the cohomological normalization is the one fixed in this statement. These proof inputs are not inferred from two Hecke eigenvalues. ([BCG](#source-bcg), Theorem 2.4 proof, p.515.) *Needs:* localized Fourier lattice and geometric reduction image (3.13a); integral Hecke matrix (3.7); `levelOne_congruence_sturm` (3.4); the coefficient identity of §3.8 (3.8); AlgebraicModularFormsAndSerreWeights Layer 3; AlgebraicModularFormsAndSerreWeights Layer 5 (Deligne–Serre lifting of eigenvalues).
 
 The acceptance carrier `ResidualCuspSpace p k` is
 `AlgebraicClosure (ZMod p) ⊗[ℤ] integralCuspLattice k`, using the prime-field
@@ -1322,7 +1322,7 @@ The acceptance predicate `OrdinaryCompanionPair p k` uses two instances of
 functions a,b satisfying the eigenvector equations for every prime, including p.
 The twist comparison is imposed at every prime other than p.
 
-Use §3.13a for the coefficient-lattice and geometric-reduction comparisons, then the integer Hecke matrices and coefficientwise reduction into the algebraic closure. Record both operator families, their intrinsic recurrence comparisons, two nonzero simultaneous eigenvectors and their eigenvalue function. Characteristic-zero lifting is the Deligne–Serre lemma of AlgebraicModularFormsAndSerreWeights R15.5. ([BCG](#source-bcg), Theorem 2.1 and §2.3, pp.513–515; Remark 3.3, p.518.) *Needs:* localized Fourier lattice and geometric reduction image (3.13a); integral Hecke matrix (3.7); level-one prime recurrence (3.6); complete companion eigensystem at weight 82 (3.14); AlgebraicModularFormsAndSerreWeights R15.5 (Deligne–Serre lifting of eigenvalues).
+Use §3.13a for the coefficient-lattice and geometric-reduction comparisons, then the integer Hecke matrices and coefficientwise reduction into the algebraic closure. Record both operator families, their intrinsic recurrence comparisons, two nonzero simultaneous eigenvectors and their eigenvalue function. Characteristic-zero lifting is the Deligne–Serre lemma of AlgebraicModularFormsAndSerreWeights R15.5. ([BCG](#source-bcg), Theorem 2.1 and §2.3, pp.513–515; Remark 3.3, p.518.) *Needs:* localized Fourier lattice and geometric reduction image (3.13a); integral Hecke matrix (3.7); level-one prime recurrence (3.6); complete companion eigensystem at weight 82 (3.14); AlgebraicModularFormsAndSerreWeights Layer 5 (Deligne–Serre lifting of eigenvalues).
 
 **Checks.**
 
@@ -1334,7 +1334,7 @@ Use §3.13a for the coefficient-lattice and geometric-reduction comparisons, the
 
 For (p,k)=(107,26),(139,20),(173,68),(179,30),(191,30),(193,48), an ordinary companion pair p k exists and gcd(k−1,p−1)=1. The candidate at p=151 has weights 52 and 100, and gcd(51,150)=gcd(99,150)=3, so those companion forms do not satisfy BCG Theorem 2.1. No exhaustive statement about all primes is made.
 
-Establish the simultaneous eigensystem for each pair, lift it with the Deligne–Serre lemma of AlgebraicModularFormsAndSerreWeights R15.5, and check the integer gcd. T₂/T₃ checks are discovery evidence; the target requires full congruence presentations. ([BCG](#source-bcg), Remark 3.3, p.518; [CG13](#source-cg13), §§6–7, pp.11–12 and Appendix, Table of results, p.14, C-marked entries.) *Needs:* ordinary companion pair (3.15); `levelOne_congruence_sturm` (3.4); AlgebraicModularFormsAndSerreWeights R15.5 (Deligne–Serre lifting of eigenvalues).
+Establish the simultaneous eigensystem for each pair, lift it with the Deligne–Serre lemma of AlgebraicModularFormsAndSerreWeights R15.5, and check the integer gcd. T₂/T₃ checks are discovery evidence; the target requires full congruence presentations. ([BCG](#source-bcg), Remark 3.3, p.518; [CG13](#source-cg13), §§6–7, pp.11–12 and Appendix, Table of results, p.14, C-marked entries.) *Needs:* ordinary companion pair (3.15); `levelOne_congruence_sturm` (3.4); AlgebraicModularFormsAndSerreWeights Layer 5 (Deligne–Serre lifting of eigenvalues).
 
 ### 3.17 Point counts over a finite field by enumeration
 
