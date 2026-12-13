@@ -735,17 +735,35 @@ which they all factor.
 
 This section belongs in ReductiveGroups Layer 3 and is stated here, over any field `k`, for 3.7,
 5.3, 6.2, 6.4, 6.6 and 8.2. Let `G` be a group scheme of finite type over `k` and `f_i : X_i → G`
-finitely many morphisms from geometrically reduced `k`-schemes of finite type. Prove that the `f_i`
-all factor through a smallest closed subgroup `H ⊆ G`, the subgroup they *generate*; that `H` is
-smooth, that its formation commutes with field extension, and that it is connected when every `X_i`
-is geometrically connected with a point mapped to `1`; and that for large `n` the map `Xⁿ → H`,
-`(x_1, …, x_n) ↦ f(x_1)⋯f(x_n)`, is schematically dominant when `X ≠ ∅`, where `f : X → G` is `f_i`
-on one copy of each `X_i` and `f_i⁻¹` on another (Mil15, Prop. 2.24–2.29 and the proof of 2.24).
+finitely many morphisms from geometrically reduced `k`-schemes of finite type. Let `f : X → G` be
+`f_i` on one copy of each `X_i` and `f_i⁻¹` on another, and let `f_n : Xⁿ → G` be
+`(x_1, …, x_n) ↦ f(x_1)⋯f(x_n)`, with `f_0 = 1`. Prove the following.
+
+- The `f_i` all factor through a smallest closed subgroup `H ⊆ G`, the subgroup they *generate*.
+  It is the closure of the union of the images of all the `f_n`, with its reduced structure. `H` is
+  smooth, its formation commutes with field extension, and it is connected when every `X_i` is
+  geometrically connected with a point mapped to `1` (Mil15, Prop. 2.24–2.29 and the proof of
+  2.24).
+- If the family is nonempty and every `X_i` is geometrically connected with a point mapped to `1`,
+  then `f_n : Xⁿ → H` is surjective, hence schematically dominant, for every large `n`. Route: over
+  `k̄`, for an irreducible component `C` of some `X_i` and `c ∈ C(k̄)`, the maps
+  `x ↦ f_i(x)f_i(c)⁻¹` and `x ↦ f_i(c)f_i(x)⁻¹` on `C` take the value `1` at `c`, and their images
+  lie in that of `f_2`. Take a finite product `P` of such images whose closure has the largest
+  dimension. That closure is irreducible and stable under right multiplication by each of these
+  images, which come in inverse pairs, so it is a closed subgroup. Following chains of components
+  of `X_i` from the point over `1` shows that it contains every `f_i(X_i)`, so it is `H`. As `P` is
+  constructible and dense in `H`, `P·P = H`, and the image of `f_n` grows with `n` since
+  `1 ∈ f(X)`.
 
 *Needs:* ReductiveGroups Layers 0 and 3 (base change, closed subgroups and images).
 
 **Checks.**
 - `Spec k[t]/(tᵖ) ⊂ 𝔾_a` generates `α_p`, not smooth; `1 ∈ 𝔾_a(k)` generates `ℤ/p`, not connected.
+- A fixed length does not suffice in general. For `t ∈ k^×` of infinite order, such as `t ∈ 𝔽_p(t)`,
+  the point `t ∈ 𝔾_m(k)` generates `𝔾_m`, since an infinite set of points of a curve is dense. The
+  image of `f_n` is the finite set `{t^(n−2j) : 0 ≤ j ≤ n}`; here `Spec k` is geometrically
+  connected, with no point mapped to `1`. For `Spec k ⊔ Spec k` mapped to `1` and `t`, which has
+  such a point but is not connected, the image of `f_n` is `{t^m : |m| ≤ n}`, again finite.
 
 ### Examples
 
