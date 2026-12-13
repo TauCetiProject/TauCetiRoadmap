@@ -2641,7 +2641,12 @@ Checks: (1, 1) acts as the identity; on rank-one operators the inverse sits in t
 E/F a quadratic étale algebra or E = F, and G(W′) the unitary, symplectic or special orthogonal
 group of a nondegenerate ε-Hermitian E-module W′ (ReductiveGroupsPartII RG2.0a.4 for the
 unitary case). Let Y ⊂ W′ be a totally isotropic direct summand of rank k ≥ 1, so that
-W′ = Y ⊕ W ⊕ Y^∨ and the stabilizer P = P(Y) has Levi M ≅ GL_E(Y) × G(W). Prove: (1) GL_E(Y)
+W′ = Y ⊕ W ⊕ Y^∨ and the stabilizer P = P(Y) has Levi M ≅ GL_E(Y) × G(W). For split E,
+RG2.0a.4 (4) identifies G(W′) with GL(W′₀), W′₀ = (1,0)W′, and P with the stabilizer of a flag
+Y₀ ⊂ Z ⊂ W′₀, where Y₀ = (1,0)Y and Z is the annihilator of (0,1)Y, so that G(W) = GL(Z/Y₀); in
+bases of Y₀ and of W′₀/Z, the latter dual to one of (0,1)Y, a representation τ₁ ⊠ τ₂ of
+GL_E(Y) = GL_k(F) × GL_k(F) is τ₁ ⊠ τ₂′ on GL(Y₀) × GL(W′₀/Z), where `τ₂′(g) = τ₂(ᵗg⁻¹)`.
+Prove: (1) GL_E(Y)
 has an irreducible cuspidal representation, and its irreducible cuspidal representations fall
 into infinitely many inertial classes, infinitely many of them different from their conjugate
 duals c(·)^∨; for split E, GL_E(Y) is GL_k(F) × GL_k(F) and the first two assertions hold for
@@ -2666,13 +2671,19 @@ values give distinct classes and infinitely many values occur.
 (2) For finitely many irreducible representations π₁, …, π_m of groups G(V_j), the
 inertial classes [τ] of irreducible cuspidal τ of GL_k(E) for which some π_j lies in a Bernstein
 component [GL_E(Y′) × G(V′), τ ⊠ μ] (Y′ ⊂ V_j totally isotropic of rank k, μ irreducible) form a
-finite set: they are the classes of the rank-k general linear factors of the cuspidal supports of
-the π_j and of their conjugate duals c(·)^∨. (3) Let π_W be an irreducible representation of G(W)
-with cuspidal support (L_W, ρ_W), and let the class [τ] differ from [c(τ)^∨] and from the classes
-of the rank-k general linear blocks of ρ_W and of their conjugate duals. Then the unnormalized
+finite set: for E a field they are the classes of the rank-k general linear factors of the
+cuspidal supports of the π_j and of their conjugate duals c(·)^∨; for split E, with τ = τ₁ ⊠ τ₂,
+both [τ₁] and [τ₂′] are classes of rank-k blocks of the cuspidal supports of the π_j as
+representations of the general linear groups G(V_j). (3) Let π_W be an irreducible
+representation of G(W) with cuspidal support (L_W, ρ_W). For E a field, let the class [τ] differ
+from [c(τ)^∨] and from the classes of the rank-k general linear blocks of ρ_W and of their
+conjugate duals; for split E, with τ = τ₁ ⊠ τ₂, let [τ₁] ≠ [τ₂′] and let neither be the class of
+a rank-k block of ρ_W, the cuspidal support of π_W as a representation of the general linear
+group GL(Z/Y₀). Then the unnormalized
 induction `I(ψτ, π_W) = Ind_P^{G(W′)}(ψτ ⊠ π_W)` is irreducible for every unramified character ψ
-of GL_E(Y). By (1), such τ exist outside any finite set of classes, that of (2) included; the
-proof of [GGP09] Corollary 15.2, p. 63, applies Theorem 15.1, pp. 60–63, with such a choice.
+of GL_E(Y). By (1), such τ exist outside any finite set of classes, that of (2) included (for
+split E, choose [τ₁] and then [τ₂], each outside a finite set); the
+proof of [GGP09] Corollary 15.2, p. 63, applies Theorem 15.1, p. 61, with such a choice.
 *Needs:* *cuspidal-support*, *bernstein-components*, *bernstein-decomposition*,
 *unramified-characters*, *geometric-lemma*, *first-adjointness*, *parabolic-induction*,
 *compact-induction-criterion*, *admissibility-of-irreducibles*, *harish-chandra-compactness*;
@@ -2699,7 +2710,11 @@ then irreducible in both orders ([Ber92] Ch. IV §3.1, Theorem 28 and its first 
 pp. 93–95, stated there for groups with compact centre), and the two orders have the same constituents
 (*cuspidal-support*); by induction in stages (*parabolic-induction*) the reflection does not
 change i_Q(y). So y may be taken with the twist of τ in the factor GL_E(Y), and then Frobenius
-reciprocity gives F(V) ≠ 0. No supercuspidality of π_W or of the π_j is assumed, and every
+reciprocity gives F(V) ≠ 0. For split E the route runs in GL(W′₀), with
+L = GL(Y₀) × L_W × GL(W′₀/Z) and the two blocks τ₁ and τ₂′ in place of the block τ: the
+normaliser and the simple reflections move each of them only by exchange with another block,
+never by a duality, and the split hypothesis of (3) keeps each in its place and makes each such
+exchange irreducible. No supercuspidality of π_W or of the π_j is assumed, and every
 residue characteristic, split E and k = 1 are included.
 
 **Checks.**
@@ -2714,6 +2729,12 @@ residue characteristic, split E and k = 1 are included.
   as a proper subrepresentation: the hypothesis [τ] ≠ [c(τ)^∨] of (3) cannot be dropped.
 - For split E the group GL_E(Y) is GL_k(F) × GL_k(F) and a cuspidal τ is a pair; (2) is then a
   statement about two blocks of a general linear group, with no conjugate duality.
+- For split E, k = 1, dim W′₀ = 3 and π_W trivial on G(W) = GL(Z/Y₀) = F^×, take τ = 1 ⊠ θ with θ
+  ramified, so τ₂′ = θ⁻¹ and [τ] ≠ [c(τ)^∨]. Then I(τ, π_W) is the unnormalized induction of
+  1 ⊗ 1 ⊗ θ⁻¹ from the Borel subgroup stabilizing Y₀ ⊂ Z, and by induction in stages it contains
+  the induction of `1_{GL_2} ⊠ θ⁻¹` from the stabilizer of Z as a proper nonzero subrepresentation:
+  [τ₁] = [1] is the class of the block of π_W, so the split hypothesis of (3) excludes this τ,
+  while [τ] ≠ [c(τ)^∨] alone does not.
 
 ### Examples
 
@@ -4744,7 +4765,7 @@ cuspidal τ; the filtration of *derivative-exactness* then leaves only the Schwa
 nonzero and is the highest nonzero derivative of τ. By *highest-derivative-adapter* it is
 irreducible; it is a representation of the trivial group GL_0(F), on which the normalised and
 unnormalised derivatives agree, so it is a line. This is the theorem of
-Gelfand and Kazhdan quoted in [GGP09] §15, pp. 62–63. *Needs:* *mirabolic-derivatives*,
+Gelfand and Kazhdan quoted in [GGP09] §15, p. 63. *Needs:* *mirabolic-derivatives*,
 *derivative-exactness*, *schwartz-submodule*, *twisted-coinvariants*, *cuspidal-representations*,
 *highest-derivative-adapter*.
 
