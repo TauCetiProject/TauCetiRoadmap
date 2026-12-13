@@ -246,7 +246,7 @@ Prove injectivity of algebraic restriction into induction: for dominant algebrai
 - The locally analytic distribution on a torus is the dual of the κ-action line, so its action character is κ⁻¹. A nontrivial character and its dual do not have the same action in general.
 - The induction multiplication sends z⊗z² to z³ in a compatible one-variable chart, with the product Borel character. Multiplication by the trivial-weight constant 1 is the identity; a fixed nontrivial weight space need not contain that constant.
 
-*Needs:* finite projective modules and representations; AutomorphicBundles B0 and B2; AdicSpacesPartII R0.5; LocallyAnalyticDistributions Layers 0 and 4 for analytic charts and restriction; PadicFamilies §§2a.1–2a.14 for family finite-slope applications.
+*Needs:* finite projective modules and representations; AutomorphicBundles Layer 0 and Layer 3; AdicSpacesPartII R0.5; LocallyAnalyticDistributions Layers 0 and 4 for analytic charts and restriction; PadicFamilies §§2a.1–2a.14 for family finite-slope applications.
 
 ### 0.5 Normalized Siegel coefficients and the induction dictionary
 
@@ -459,7 +459,7 @@ The basic theory of these definitions has the following interfaces.
 - For inverted left cocycle of that identity left cocycle, take A=[1,1;0,1], B=[1,0;1,1]. Then J_(AB)=AB=[2,1;1,1], different from BA=[1,1;1,2]. The inverse two-step factor is B⁻¹A⁻¹=[1,−1;−1,2], whereas A⁻¹B⁻¹=[2,−1;−1,1]. This detects a reversed noncommutative cocycle or omitted coefficient inversion.
 - For inverted left cocycle of the trivial left cocycle, J=1 at every argument; a nontrivial arbitrary function is not asserted to satisfy a cocycle law. A constant frame change conjugates the factor and multiplies vectors by ρ(b⁻¹). For a line and b=2 over ℚ₅, this halves the coordinate; the inverse frame change recovers it.
 
-*Needs:* §0.4 representations; group actions and inversion; AutomorphicBundles B0 for the associated-bundle convention.
+*Needs:* §0.4 representations; group actions and inversion; AutomorphicBundles Layer 0 for the associated-bundle convention.
 
 ### 1.2 Analytic coefficient equalizers and functoriality
 
@@ -564,7 +564,7 @@ Define the geometric Hilbert coefficient line at (κ,n,ε) independently as the 
 
 Prove Hilbert algebraic specialization: after generic splitting, the line of algebraic geometric weight κ=∏σ σ^kσ is canonically the analytification of ⊗σ ωσ^kσ on the admitted domain. Negative integers use dual lines. The proof compares the actual Hodge–Tate differential frame with the supplied classical frame and its factor j, rather than declaring the two lines equal because both have rank one. Retain any finite-order nebentype when κ is locally algebraic. Sources: BHW Remark 6.7, p.1758; AIP-adic §4.1 and Proposition 4.3, pp.15–16; AutomorphicBundles B4 supplies the classical line. In the notation ω^1, distinguish the literal character 1 from parallel weight one, which is the norm character.
 
-*Needs:* §2.2; HodgeTateAndCanonicalSubgroups §§5.8 and 5.10–5.12 for the actual differential frame; AutomorphicBundles B4 for the classical line; generic splitting of §0.1.
+*Needs:* §2.2; HodgeTateAndCanonicalSubgroups §§5.8 and 5.10–5.12 for the actual differential frame; AutomorphicBundles Layer 11 for the classical line; generic splitting of §0.1.
 
 ### Examples
 
@@ -954,7 +954,7 @@ Prove the family Koecher theorem for d>1: on the admitted Hilbert family, deleti
 - The integral fixed-radius cusp form module contains zero and maps injectively to rational forms on a torsion-free model. Reduction modulo p may kill a nonzero p-multiple, so reduction is not this injection.
 - The integral overconvergent cusp form module is formed before rationalization; q and its positive-radius restrictions agree in it. A rational section with no integral representative is not inserted merely because it is cuspidal.
 
-*Needs:* Layers 2–5; AutomorphicBundles B3 and B5; HodgeTateAndCanonicalSubgroups §5.1 for ordinary finite Igusa torsors on toroidal semiabelian charts; ShimuraCompactifications §§8.21, 8.23–8.25, 8.28 and 8.32–8.38 for toroidal charts, semiabelian families and the normal minimal contraction, §§8.45–8.50 and 8.56–8.57 for all-prime ordinary models, level maps and cusp-unit gluing, with the specified codimension condition.
+*Needs:* Layers 2–5; AutomorphicBundles Layer 5 and Layer 12; HodgeTateAndCanonicalSubgroups §5.1 for ordinary finite Igusa torsors on toroidal semiabelian charts; ShimuraCompactifications §§8.21, 8.23–8.25, 8.28 and 8.32–8.38 for toroidal charts, semiabelian families and the normal minimal contraction, §§8.45–8.50 and 8.56–8.57 for all-prime ordinary models, level maps and cusp-unit gluing, with the specified codimension condition.
 
 ### 6.2 Integral boundary vanishing and its coefficient consequence
 
@@ -1294,7 +1294,7 @@ The basic theory of these definitions has the following interfaces.
 - On the blow-up of the quadrant at the origin, with x=u and y=uv, the pullback of the reduced boundary ideal (xy) is (u²v), whereas the reduced total toroidal boundary has ideal (uv). Their exceptional orders are 2 and 1, detecting naive boundary-ideal pullback through a refinement. The contracted origin's ideal (x,y) pulls back to (u), also different from (uv); a minimal cusp ideal does not define the toroidal boundary kernel.
 - The normalized two-sheet correspondence at p=2 has trace 2 on 1 and rational normalization 2/2=1 on both toroidal and minimal descriptions. Its unnormalized torsion trace is computed before completion; multiplication by 1/2 is not an integral-unit operation. For κ=x, p=5 and frame change u=2, both weighted descriptions multiply the coordinate by 1/2, retaining the inverse character.
 
-*Needs:* §§1.3, 3.1–3.4, 4.1–4.3, 5.1–5.4, 6.1–6.7 and 7.1–7.4 for coefficient, lattice, boundary and Hecke comparisons; HodgeTateAndCanonicalSubgroups §§4.3 and 5.1 for the canonical quotient and ordinary Igusa torsors on semiabelian/one-motive charts; ShimuraCompactifications §§4.1–4.4 for level maps, correspondences and common refinements, §4.7 for coherent formal functions, §§4.9–4.11 for boundary and completed refinement comparisons, §§8.21, 8.23–8.25, 8.28 and 8.32–8.38 for semiabelian charts and proper minimal contractions, and §§8.45–8.50, 8.56–8.57 for integral ordinary charts, level maps, stabilizers and gluing; AutomorphicBundles B3.Hilbert.1–3 for the ramified boundary and algebraic coefficient models; PerfectoidShimuraVarieties §0.general.1, §§1.13–1.14 and 5.4–5.10 for the tower limits and their compatible maps.
+*Needs:* §§1.3, 3.1–3.4, 4.1–4.3, 5.1–5.4, 6.1–6.7 and 7.1–7.4 for coefficient, lattice, boundary and Hecke comparisons; HodgeTateAndCanonicalSubgroups §§4.3 and 5.1 for the canonical quotient and ordinary Igusa torsors on semiabelian/one-motive charts; ShimuraCompactifications §§4.1–4.4 for level maps, correspondences and common refinements, §4.7 for coherent formal functions, §§4.9–4.11 for boundary and completed refinement comparisons, §§8.21, 8.23–8.25, 8.28 and 8.32–8.38 for semiabelian charts and proper minimal contractions, and §§8.45–8.50, 8.56–8.57 for integral ordinary charts, level maps, stabilizers and gluing; AutomorphicBundles §§7.3–7.5 for the ramified boundary and algebraic coefficient models; PerfectoidShimuraVarieties §0.general.1, §§1.13–1.14 and 5.4–5.10 for the tower limits and their compatible maps.
 
 ### Examples
 

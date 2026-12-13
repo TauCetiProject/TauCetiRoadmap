@@ -1252,7 +1252,7 @@ For K=ℚₚ,n=2 and r=χ₁⊕χ₂ with `chi_i=z^(h_i) unr(phi_i)`, h₁<h₂ 
 
 One proof proceeds as follows. Apply the two-dimensional incidence calculation and retain the Galois framing directions. Identify the two transferred components and their crystalline/noncrystalline loci. Check dimensions against §9.6 and verify the corresponding two principal-series constituents through gap:constituent-conventions.
 
-*Needs:* §9.8; §8.1; §9.6; SpringerResolutionAndCharacteristicCycles §6.6.
+*Needs:* §9.8; §8.1; §9.6; SpringerResolutionAndCharacteristicCycles §6.5.
 
 **Checks.**
 
