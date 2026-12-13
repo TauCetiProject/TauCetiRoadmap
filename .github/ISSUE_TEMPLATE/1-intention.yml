@@ -1084,6 +1084,7 @@ body:
         - TopologicalMirrorSymmetryForHitchinSystems
         - TopologicalSheafCohomology
         - ToricIdealsAndMarkovBases
+        - ToricWeakFactorization
         - ToroidalEmbeddings
         - ToroidalSemistableReduction
         - TorsionCohomologyInfrastructure
