@@ -625,6 +625,25 @@ twice and cancel nonzero r^n. H_U is a raw function used for coefficient
 comparison; no new modular representation law is asserted for it.
 The existing local `HasFPowerSeriesAt` uniqueness route is an alternative.
 
+For the local alternative, retain the actual `H=q^N f` and prove that
+`cuspFunction 1 H` agrees with a specified `ψ:ℂ→ℂ` on a punctured
+neighbourhood of0. Supply a positive-radius actual `HasFPowerSeriesAt`
+for ψ at0, with its specified complex coefficients; a formal sequence
+alone does not supply this germ. In `QExpansion/Basic.lean`, reuse
+`TauCeti.UpperHalfPlane.cuspFunction_eventuallyEq_nhds_of_continuousAt` to include
+q=0, then `TauCeti.UpperHalfPlane.qExpansion_eq_taylorSeries`. Transport the
+Taylor series by `TauCeti.taylorSeries_congr` and identify its coefficients
+by `HasFPowerSeriesAt.coeff_taylorSeries`; these are existing suppliers,
+not a new generic coefficient-uniqueness target. This local route does
+not need a HasSum at every τ∈ℍ. Once this actual normalized cusp is
+analytic, `TauCeti.UpperHalfPlane.laurentQExpansion_eq_of_analyticAt_qParam_pow_mul`
+in `QExpansion/Laurent.lean` gives the Laurent shift by −N directly;
+it supplies meromorphy and the necessary order bound internally.
+Separate exact-pole-order or full-domain-sum premises are therefore
+unnecessary for this branch. The actual punctured germ, radius, coefficient
+casts and signed-index transport remain required; it does not replace
+§4.2's same-object comparison or other cutoff branches.
+
 Reuse the named Laurent, growth and raw q-expansion uniqueness
 declarations above; complete signed-sum reindexing, cusp-dilation, height/radius,
 scalar-cast and chosen-gauge transport are the consumer interfaces here.
