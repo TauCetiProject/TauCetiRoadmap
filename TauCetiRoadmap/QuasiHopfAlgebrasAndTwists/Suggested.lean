@@ -1,7 +1,7 @@
 import Mathlib
 
 /-!
-# Quasi-bialgebras: explicit native tensor carriers
+# Quasi-bialgebras: explicit tensor carriers
 
 All triple tensors use H ⊗ (H ⊗ H). The pentagon uses
 H ⊗ (H ⊗ (H ⊗ H)); every reassociation is an algebra equivalence.
