@@ -304,7 +304,8 @@ the two formulas for the given measure gives `αₙ = γₙ`.
 ### 2.2 Verblunsky's theorem
 
 - **Uniqueness** (`eq_of_verblunsky_eq`): nontrivial probability measures with the same Verblunsky
-  coefficients are equal (Simon, Theorem 2.3, §2; Golinskii, Theorem 9.2.1, p. 203).
+  coefficients are equal (Simon, §2, the paragraph before Theorem 2.3; Golinskii, Theorem 9.2.1,
+  p. 203).
 - **Existence** (`exists_verblunsky_eq`): every sequence in the open disc is the sequence of
   Verblunsky coefficients of a nontrivial probability measure (Simon, Theorem 2.3, §2, proved in
   §3; Khrushchev, Theorem 8.34, p. 344).
@@ -339,8 +340,8 @@ carry `μ`.
   and by no fewer has `|αₙ| < 1` for `n < N` and `|α_N| = 1` (Simon, Theorem 2.1, §2).
 - **Finite Verblunsky theorem** (`existsUnique_verblunsky_finite`): for `α₀, …, α_{N−1}` in the
   open disc and `|α_N| = 1` exactly one probability measure carried by `N + 1` points has these
-  coefficients of index at most `N` (Simon, Theorem 2.3 with the space of sequences before it,
-  §2).
+  coefficients of index at most `N` (Simon, §2: the space of sequences and the paragraph before
+  Theorem 2.3 for uniqueness, Theorem 2.3 for existence).
 
 *Proof route.* Finite support: the argument of 1.3 for `n < N`, and `‖Φ_{N+1}‖ = 0` because
 `Φ_{N+1}` vanishes on the `N + 1` points, while `‖Φ_N‖ > 0`. Existence: as in 2.2, with the Schur
@@ -716,8 +717,11 @@ with 3.1's `christoffel_eq`.
   target of 2.4) and `∏_{j<m} (1 − |αⱼ|²)^{−(j+1)} = exp ∑ k |L̂(k)|²`, by 1.5.
 
 *Proof route.* Nikolski's solution, with the steps he takes from §5.6.1(ii), p. 271, proved here.
-Reflecting zeros inside the disc changes neither `|p|` on the circle nor the right-hand side, so
-assume all zeros `z₀, …, z_{m−1}` lie outside the closed disc. Both sides are unchanged when `w` is
+A zero at the origin is dropped: the factor `z` has modulus one on the circle, so dividing it out
+leaves `w` unchanged and lowers `m`, and the statement for the lower degree covers every size
+`n ≥ m`. Reflecting a nonzero zero `a` inside the disc, that is replacing the factor `z − a` by
+`1 − conj(a) z`, changes neither `|p|` on the circle nor the right-hand side, so assume all zeros
+`z₀, …, z_{m−1}` lie outside the closed disc. Both sides are unchanged when `w` is
 multiplied by a positive constant, so normalize it to a probability measure. Constancy: the monic
 polynomial `P = zᵐ conj(p(1/conj z))/conj(p(0))` has its zeros `1/conj(zⱼ)` in the open disc and
 `|P| = |p|/|p(0)|` on the circle, so by the prose target of 2.4 the coefficients of `w dm` vanish
@@ -785,8 +789,8 @@ Layer 4 uses Layers 1–3 and Tau Ceti's Hardy space and Poisson integrals.
   of its scope.
 - Rakhmanov's theorem, the Szegő mapping and the Geronimus relations, and the transfer of Szegő
   asymptotics to orthogonal polynomials on `[−2, 2]` (*Beyond this roadmap*) start from Layers
-  2–4; the roadmap on asymptotics and potential theory of orthogonal polynomials assigns these to
-  a roadmap on the circle.
+  2–4; [AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials][apt] assigns these to a roadmap on
+  orthogonal polynomials on the circle (its *Beyond this roadmap*).
 - Linear statistics of the circular unitary ensemble, whose eigenvalue law is owned by
   [RandomMatrices](../RandomMatrices/README.md) (its §5.4), are Toeplitz determinants through
   Heine's identity, which neither roadmap owns; 1.5 and 4.4 are the finite and exact forms of the
@@ -843,7 +847,10 @@ Owned here:
   Darboux, quadrature) and assigns the Szegő and Nevai classes to a roadmap on the circle;
   [ZerosOfOrthogonalPolynomials](../ZerosOfOrthogonalPolynomials/README.md) and
   [HankelFormsAndRealMomentProblems](../HankelFormsAndRealMomentProblems/README.md) leave Szegő
-  theory out of scope. The real-line statements are not restated here.
+  theory out of scope. The pinned Tau Ceti implements the real-line monic orthogonal polynomials,
+  orthogonal systems and the three-term recurrence (`TauCeti/Analysis/OrthogonalPolynomials/`) for
+  measures on `ℝ` and real polynomials; they do not apply to measures on `Circle`. The real-line
+  statements are not restated here.
 - The roadmap on stationary time series and linear prediction owns the Yule–Walker equations, the
   Durbin–Levinson algorithm with partial autocorrelations, the factorization of the real
   autocovariance determinant into prediction errors and Wold's decomposition, for real stationary
@@ -863,8 +870,8 @@ Owned here:
   compatible with a boundary and the Herglotz representation of a normalized logarithm (its
   §§3.1–3.3); nothing passes between that roadmap and this one.
 - The roadmap on Jacobi operators and indeterminate moment problems owns Jacobi matrices on `ℓ²`
-  and their spectral measures; the roadmap on asymptotics and potential theory of orthogonal
-  polynomials owns `n`-th root asymptotics and regularity on the line. The CMV matrix is the circle
+  and their spectral measures; [AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials][apt] owns
+  `n`-th root asymptotics and regularity on the line. The CMV matrix is the circle
   analogue of the former, and nothing is shared.
 
 ## Exact supplier contracts
@@ -980,12 +987,22 @@ Owned here:
   Szegő condition (Simon, Theorem 8.5; Golinskii, Theorem 9.3.2, p. 208), with the
   Golinskii–Ibragimov theorem that `∑ n |αₙ|² < ∞` forces `μₛ = 0`. The proofs read here
   (Nikolski, §5.6.5; Böttcher and Silbermann, §10.4) use determinants `det(I + K)` of trace-class
-  perturbations of the identity on the Hardy space, which no library or roadmap provides; 4.4 is
-  the case that needs none.
+  perturbations of the identity on the Hardy space. The pinned libraries have no such determinant;
+  [RandomMatrices](../RandomMatrices/README.md) §8.3 plans the trace functional and the Fredholm
+  determinant of trace-class operators on Tau Ceti's operator-ideal carriers. The pinned Tau Ceti
+  has the Schatten classes (`TauCeti/Analysis/OperatorIdeal/Family/Schatten.lean`), the classical
+  Hankel operators and Widom's identity for finite Toeplitz sections
+  (`TauCeti/Analysis/Fourier/Hardy/Widom.lean`). What the general theorem still needs is that the
+  Hankel operators of `w` and `w⁻¹` are Hilbert–Schmidt for the symbol class above, so that the
+  Hankel products in Widom's identity are trace class, and the value `exp ∑_{k≥1} k |L̂(k)|²` of
+  the Fredholm determinant of the product of the Toeplitz operators of `w` and `w⁻¹`; 4.4 is the
+  case that needs none.
 - **Rakhmanov's theorem** (`w > 0` almost everywhere implies `αₙ → 0`; Khrushchev, Theorem 8.59,
   p. 358), Khrushchev's formula and the theory of Erdős and Rakhmanov measures (Khrushchev,
   §§8.4–8.6; Simon, §7). The proofs use boundary values of bounded holomorphic functions on the
-  disc almost everywhere (Fatou's theorem on the disc), which no library or roadmap provides.
+  disc almost everywhere (Fatou's theorem on the disc), which the pinned libraries do not have;
+  [DiracScatteringAndNonlinearFourierTransform][dirac] §§2.4–2.5 plans them on the upper
+  half-plane, and no roadmap states the disc form.
 - **The Szegő mapping and the Geronimus relations** between measures on `[−2, 2]` and symmetric
   measures on the circle (Simon, §11; the mapping itself is Golinskii, Theorem 9.1.3, p. 201),
   with their consequences on the line: the Denisov–Rakhmanov theorem, Szegő asymptotics outside
@@ -1016,3 +1033,4 @@ Owned here:
 [npi]: ../NevanlinnaPickInterpolation/README.md
 [dirac]: ../DiracScatteringAndNonlinearFourierTransform/README.md
 [pdstf]: ../PositiveDefiniteSequencesAndToeplitzForms/README.md
+[apt]: ../AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials/README.md
