@@ -155,6 +155,7 @@ body:
         - CategoricalOperatorAlgebras
         - CerfTheory
         - CertifiedFourierApproximation
+        - CertifiedModularFunctionComputation
         - ChannelCoding
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
@@ -311,6 +312,7 @@ body:
         - EllipticIntegrals
         - EllipticKTheory
         - EllipticLegendreCharacterInterfaces
+        - EllipticProblemsOnNonsmoothDomains
         - EllipticSurfacesAndUniruledness
         - EllipticSystemsAndElasticity
         - EndoscopicTransferAndUnitaryTraceComparison
@@ -595,6 +597,7 @@ body:
         - LinearAlgebraMethodInCombinatorics
         - LinearAutoencodersAndPCA
         - LinearFormsInLogarithms
+        - LinearHyperbolicCauchyProblems
         - LinearMultistepMethods
         - LinearQuadraticControl
         - LinearSystemsAndControl
@@ -818,6 +821,7 @@ body:
         - PresentationsOfMonoidalCategories
         - PrimitiveGroupSocles
         - PrimitivePrimeDivisors
+        - PrincipalPartsOfVectorValuedModularForms
         - PrismaticCohomology
         - PrismaticCohomologyPartII
         - PrismaticCohomologyPartIII
@@ -910,6 +914,7 @@ body:
         - RiemannHypothesisForDirichletLFunctions
         - RiemannianGeometry
         - RiemannianManifoldsWithConvexBoundary
+        - RieszPotentialTheory
         - RiffleShufflesAndFiniteFieldPolynomials
         - RigidAnalyticGeometry
         - RiskMeasures
@@ -1071,6 +1076,7 @@ body:
         - ThetaSeries
         - ThresholdFunctionsAndMargins
         - TimeFrequencyAnalysis
+        - TimeHarmonicScattering
         - TimeReversalOfMarkovChains
         - TopologicalCombinatorics
         - TopologicalDataAnalysis
