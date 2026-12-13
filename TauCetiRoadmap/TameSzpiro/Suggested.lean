@@ -6,7 +6,11 @@ import TauCeti.RingTheory.Radical.NatInt
 /-!
 # Tame reduction and primitive radicals
 
-**The definitive document is `README.md`.** These signatures cover selected milestones.
+**The definitive document is `README.md`.** This file states all three headline theorems
+using the pinned versions of Mathlib and Tau Ceti. They cover agreement with Tate's
+algorithm (§1.2), primitive radical divisibility (§2.2) and the conditional height bound (§3.1).
+
+The remaining signatures cover selected milestones.
 The proofs marked `sorry` are roadmap targets. The arithmetic lemmas check the table.
 -/
 

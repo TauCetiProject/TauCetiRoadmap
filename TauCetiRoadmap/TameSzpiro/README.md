@@ -111,15 +111,26 @@ For the resulting symbol prove
 
     min(3x, 2y) = g_s.
 
-Identify the algorithmic Ogg exponent with the value in §1.1. These
-statements require no completeness hypothesis on `R`.
+Tau Ceti gives the algorithmic Ogg exponent as zero at good reduction,
+one at multiplicative reduction and at least two at additive reduction.
+When 2 and 3 are units in `R`, prove that the exponent at additive
+reduction is exactly two. With `m_s` the component count, this follows
+from `d = d_s` and `d_s + 1 − m_s = 2` in §1.1. None of these statements
+requires `R` to be complete.
 
 Start with the terminal equations of [T] and [S, IV §9, Steps 1–10],
-in the order of the last column of §1.1. Derive the exact order of `Δ`
-and the condition on `c₄` at each step. At Step 6 use the nonzero
-discriminant of the residual cubic. At Step 7 treat the odd and even
-stages separately. In each case use the last nondivisibility test to
-obtain `d = n + 6` and show `x = 2`. For the additive normal forms
+in the order of the last column of §1.1. At Steps 1 and 2,
+`IsTateTerminal.addVal_Δ_eq` gives `d = n` for `Iₙ`, including `I₀`.
+For `n > 0`, `IsTateTerminal.hasMultiplicativeReduction_iff` gives
+multiplicative reduction, so `c₄` is a unit and `x = 0`. On every
+additive row, `IsTateTerminal.dvd_c₄` gives `x ≥ 1`. These results
+hold without assuming that 2 and 3 are units.
+
+For Steps 3–10, use the unit hypotheses to derive `d = d_s` on each
+additive row. At Step 6 use the nonzero discriminant of the residual
+cubic. At Step 7 treat the odd and even stages separately. In each
+case use the last nondivisibility test to obtain `d = n + 6` and show
+`x = 2`. At Steps 8–10 prove `x ≥ 3`. For the additive normal forms
 compare [DD, Theorem 1 and Proposition 2] over a complete ring.
 
 Changes between minimal equations scale `c₄, c₆, Δ` by units. Transport
@@ -308,10 +319,16 @@ multiplier lie outside these targets.
 
 - `TauCeti.AlgebraicGeometry.EllipticCurve.TateAlgorithm.Reduction.Symbol`
   supplies `TauCeti.ReductionSymbol`, `componentCount` and
-  `algorithmicOggExponent`. The `Terminal` and `Reduction.Curve` modules
-  supply `WeierstrassCurve.IsTateTerminal`, `reductionSymbol_eq_iff`,
-  `exists_isTateTerminal_reductionSymbol`, `reductionSymbol_smul` and
-  `natCast_algorithmicOggExponent`.
+  `algorithmicOggExponent`.
+- `Terminal` supplies `WeierstrassCurve.IsTateTerminal`,
+  `WeierstrassCurve.IsTateTerminal.addVal_Δ_eq` and
+  `WeierstrassCurve.IsTateTerminal.dvd_c₄`. The `Reduction.Type` module
+  supplies `WeierstrassCurve.IsTateTerminal.hasMultiplicativeReduction_iff`.
+- `Reduction.Curve` supplies `reductionSymbol_eq_iff`,
+  `exists_isTateTerminal_reductionSymbol` and `reductionSymbol_smul`.
+  For the Ogg exponent use `natCast_algorithmicOggExponent`,
+  `algorithmicOggExponent_eq_zero_iff`, `algorithmicOggExponent_eq_one_iff`
+  and `two_le_algorithmicOggExponent_iff`.
 - `WeierstrassCurve.reducedMinimalModel`,
   `isReducedMinimal_reducedMinimalModel` and `IsGlobalMinimal.isIntegral`
   give the global model and its integrality. `IsGlobalMinimal.isMinimal`
