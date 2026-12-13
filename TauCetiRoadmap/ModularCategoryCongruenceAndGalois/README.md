@@ -1,7 +1,10 @@
 # Roadmap: congruence and Galois laws for modular categories
 
-**Summary.** Prove the general congruence, cyclotomic rationality and signed-permutation
-Galois theorem for every modular representation of a modular category.
+**Summary.** For every ordinary lift ρ of an actual modular category, prove
+its exact level n = ord(ρ(t)), with N | n | 12N; prove that all matrix
+entries lie in its embedded cyclotomic field ℚ(ζₙ); and prove that the
+square Galois action is conjugation by a signed permutation in the same
+categorical simple-label basis.
 This supplies the general theorem used by quantum and finite-group
 specializations. Exact matrix certificates and abstract admissible modular
 data retain their separate owners: an abstract matrix datum is not thereby
@@ -73,7 +76,7 @@ its projective generator equations alone. The finite order of the twist
 and its identification with the Frobenius–Schur exponent are proved in 0.3,
 after constructing the indicators and center comparisons. They are not
 inputs obtained from a congruence theorem.
-Source: [DLN] §1.3, printed pp. 2128–2129, equation (1-6).
+Source: [DLN] §1.3, printed pp. 2128–2129, equations (1-3), (1-4) and (1-6).
 
 *Needs:* BraidedFusionAndModularData §3.3; PivotalSpherical §§2.1, 6.9, 10.1;
 Tau Ceti `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`;
@@ -106,7 +109,10 @@ PivotalSpherical §§6.9, 10.1 and 11.1–11.5 under their stated hypotheses
 for nonvanishing, the finite semisimple center, its canonical spherical/ribbon
 structure and coherent forgetful adjunction. These generic constructions
 retain that owner. Prove here the actual simple-label, trace and normalization
-comparisons and the needed general-k center modularity; the complex
+comparisons and the needed general-k center modularity, using [Müger]
+Theorem 1.2, printed pp. 160–161. Retain its spherical, semisimple,
+finite-simple and nonzero-global-dimension hypotheses, and prove
+that dim Z(C) = dim(C)² and p±(Z(C)) = dim(C). The complex
 modularity supplier is only its complex specialization. Neither a bare
 braided equivalence nor the source's omitted naturality checks supply the
 required convention or ribbon/adjunction comparison.
@@ -145,7 +151,8 @@ Corollary 5.6 and Proposition 5.7, including the intervening paragraph
 extending the exponent/twist proof to algebraically closed characteristic-zero k;
 [NS07] Theorems 5.5 and 7.7 are originally over ℂ;
 [NSa] Theorem 5.1; [ENO] Proposition 2.9 and Remark 3.1;
-[Müger] Theorem 3.16, Corollary 5.6, Theorem 7.10 and Proposition 8.1.
+[Müger] Theorem 1.2 (printed pp. 160–161), Theorem 3.16, Corollary 5.6,
+  Theorem 7.10 and Proposition 8.1.
 
 *Needs:* §0.1; PivotalSpherical §§2.1, 6.9, 10.1, 11.1–11.5;
 BraidedFusionAndModularData §§0.2, 1.2;
@@ -214,10 +221,18 @@ of those two multiplier statements. Handle L = 1
 separately from the source's multiplier theorem stated for L > 1.
 
 Prove that the twelfth-root characters are trivial on Γ(12), using
-Γ(12) ≤ SL₂(ℤ)′ ([Beyl] Lemma 1.13 as cited by [DLN]), and prove
-the level/order comparison of [DLN] Lemma A.1 for normal congruence
-subgroups, consuming the prime-in-progression theorem in its nonzero
-lower-left-entry case and treating triangular matrices separately.
+Γ(12) ≤ SL₂(ℤ)′ ([Beyl] Lemma 1.13 as cited by [DLN]). Consume the
+existing native normal-congruence level comparison rather than rebuilding
+[DLN] Lemma A.1: `CongruenceSubgroup.Gamma_le_of_normal_of_T_pow_mem`
+in `TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Wohlfahrt.lean`
+requires a normal subgroup containing Tᴺ and Γ(ν), with ν ≠ 0.
+Together with `Subgroup.strictLevel_dvd_iff_of_normal` in
+`TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/StrictLevel.lean`
+and `CongruenceSubgroup.IsCongruenceSubgroup.Gamma_le_iff_strictLevel_dvd`,
+it identifies the exact congruence level with the quotient translation order.
+Keep normality and the positive existing congruence level; do not replace
+strict level by the level after adjoining the center. The categorical
+application and the specialized multiplier proof remain targets here.
 Apply the result to Layer 1
 to obtain, for every modular representation of A,
 
@@ -230,8 +245,9 @@ presentation carriers. The specialized multiplier computation and lift
 comparison are owned here; the general cohomology theory is not rebuilt.
 
 *Needs:* §§0.1–0.2; Layer 1; RepresentationTheory/InductionRestriction §7.2;
-CohomologyOfGroups §6.4; Mathlib congruence subgroups, roots of unity
-and primes in arithmetic progressions;
+CohomologyOfGroups §6.4; Mathlib congruence subgroups and roots of unity;
+Tau Ceti `TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/Wohlfahrt.lean`
+and `TauCeti/NumberTheory/ModularForms/CongruenceSubgroups/StrictLevel.lean`;
 Tau Ceti `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`.
 
 ## Layer 3: rationality in the actual lifted cyclotomic field
@@ -343,8 +359,11 @@ fields, primitive roots, finite Galois automorphisms and exact matrices;
 Layers 3–4 construct their actual embeddings and entry witnesses in the
 categorical simple basis. `TauCeti.frobeniusSchurIndicator` supplies the
 ordinary higher indicator used in the uniform exponent definition.
-ModularRepresentationCertificates §§1.1–1.2 and 4.1–4.2 use ℂ and are
-consumed only in that specialization, never as a general-k carrier.
+The pinned Wohlfahrt and StrictLevel files supply the normal-congruence
+level comparison used in Layer 2, with the normality and nonzero-level
+hypotheses above. ModularRepresentationCertificates §§1.1–1.2 and
+4.1–4.2 receive the complex specialization as downstream consumers in
+Layer 5; they do not supply the general-k categorical construction.
 
 ## References
 
@@ -374,7 +393,8 @@ consumed only in that specialization, never as a general-k carrier.
   quantum double of tensor categories and subfactors*, Journal of Pure and
   Applied Algebra 180 (2003), 159–219,
   [published paper](https://www.math.ru.nl/~mueger/PDF/10.pdf),
-  Theorem 3.16, Corollary 5.6, Theorem 7.10 and Proposition 8.1.
+  Theorem 1.2 (printed pp. 160–161), Theorem 3.16, Corollary 5.6,
+  Theorem 7.10 and Proposition 8.1.
 - [SZ] Y. Sommerhäuser and Y. Zhu, *Hopf algebras and congruence subgroups*,
   [author version](https://arxiv.org/abs/0710.0705v2), 6 February 2008,
   the orbit theorem in §1.3 and its §1.2/§1.3 arithmetic inputs.

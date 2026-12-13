@@ -13,28 +13,26 @@ import TauCeti.CategoryTheory.Simple.Classes
 These are suggested forms, not an exhaustive checklist. The README remains
 the definitive specification of every mathematical target.
 
-All four `sorry` statements are unproved targets. The first two concern
-actual modular-group subgroups and ordinary matrix representations. The
-third states the categorical level headline over an arbitrary algebraically
-closed characteristic-zero field, using the actual spherical trace,
-forward twist and uniform higher indicators of the same category. Its
-scalar-lift hypotheses identify the actual categorical projective generators;
-they do not replace the category by abstract numerical modular data.
+All four `sorry` statements are unproved targets. The ordinary-lift target
+uses actual modular-group subgroups and matrix representations. The other
+three concern an actual modular category over an algebraically closed
+characteristic-zero field, its spherical trace, forward twist and uniform
+higher indicators, with scalar lifts of those same categorical generators.
+Generalized indicators, the canonical-center action and their comparisons
+remain proof inputs to construct.
 
-The source-level proposal has not been elaborated or compiled. Generalized
-indicators, the canonical-center action and their comparisons remain proof
-inputs to construct, rather than premises asserting the level conclusion.
+The cyclotomic target supplies a primitive-root witness and entry membership
+in the actual embedded field `IntermediateField.adjoin ℚ {ζ}`. The Galois
+target uses automorphisms of that field and entry lifts of every group
+element, preserving the categorical simple-label basis. Its signed matrix
+has row i and column π(i), and its square action composes the automorphism.
+It does not replace these data by an automorphism of the whole scalar field.
 
-The fourth target supplies an actual primitive-root witness and entry
-membership in `IntermediateField.adjoin ℚ {ζ}` for the same categorical
-lift. These are standard field carriers at the pins, not absent APIs.
-The complete Galois headline has not yet been prototyped here. Its precise
-construction data are the restricted field-automorphism action on these
-entry witnesses, the actual simple-label permutation and sign functions,
-and the categorical character comparison establishing their laws. No
-automorphism of the whole scalar field or unrelated conjugated matrix
-basis is substituted for that construction. Those targets remain in the
-README, rather than being removed by this illustrative interface.
+The README also specifies DLN Theorem II(iv): for σₐ(ζₙ) = ζₙᵃ and
+ab ≡ 1 mod n, prove G_(σₐ) = tᵃ s tᵇ s tᵃ s⁻¹, including independence
+of the representative b and the comparison in the finite quotient.
+The generic normal-congruence level comparison is supplied by the pinned
+Wohlfahrt and StrictLevel theorems; it is not a new target here.
 
 -/
 
@@ -42,18 +40,9 @@ open CategoryTheory CategoryTheory.Limits MonoidalCategory TauCeti
 open CongruenceSubgroup
 open scoped MatrixGroups
 
-universe w v u uₖ
+universe v u uₖ
 
 namespace TauCetiRoadmap.ModularCategoryCongruenceAndGalois
-
-/-- DLN Lemma A.1: the exact positive congruence level of a normal subgroup
-is the order of the actual translation in the quotient group. -/
-theorem level_eq_translation_order
-    (H : Subgroup SL(2, ℤ)) [H.Normal] (m : ℕ) (hm : 0 < m)
-    (hlevel : Gamma m ≤ H)
-    (hminimal : ∀ L, 0 < L → Gamma L ≤ H → m ≤ L) :
-    orderOf (QuotientGroup.mk (s := H) ModularGroup.T) = m := by
-  sorry
 
 /-- DLN Theorem 2.3: every ordinary lift of a positive-dimensional
 projective congruence representation has an exact level dividing 12L. The
@@ -77,7 +66,7 @@ variable (C : Type u) [Category.{v} C] [Abelian C] [MonoidalCategory C]
   [MonoidalPreadditive C] [RigidCategory C] [PivotalCategory C]
   [SphericalCategory C] [BraidedCategory C] [Linear k C] [MonoidalLinear k C]
   [IsFiniteSemisimpleCategory C] [∀ X Y : C, FiniteDimensional k (X ⟶ Y)]
-  [Simple (𝟙_ C)] [EssentiallySmall.{w} C] [Fintype (SimpleClasses C)]
+  [Simple (𝟙_ C)] [Fintype (SimpleClasses C)]
   [DecidableEq (SimpleClasses C)]
 
 /-- Actual pivotal dimension, read in the endomorphism algebra of the
@@ -143,6 +132,34 @@ theorem categorical_lift_cyclotomic_entries
       ∀ (γ : SL(2, ℤ)) (i j : SimpleClasses C),
         (ρ γ : Matrix (SimpleClasses C) (SimpleClasses C) k) i j ∈
           IntermediateField.adjoin ℚ ({ζ} : Set k) := by
+  sorry
+
+/-- DLN Theorem II(iii): the embedded cyclotomic Galois action of every
+actual categorical lift is a signed permutation, and its square acts by
+conjugation on every group element in the same simple-class basis. -/
+theorem categorical_lift_galois
+    (hmodular : (sMatrixDLN k C).det ≠ 0)
+    (N : ℕ+) (hN : IsUniformFSExponent k C N)
+    (ρ : SL(2, ℤ) →* GL (SimpleClasses C) k)
+    (hliftS : ∃ a : kˣ,
+      (ρ ModularGroup.S : Matrix (SimpleClasses C) (SimpleClasses C) k) =
+        (a : k) • sMatrixDLN k C)
+    (hliftT : ∃ b : kˣ,
+      (ρ ModularGroup.T : Matrix (SimpleClasses C) (SimpleClasses C) k) =
+        (b : k) • thetaMatrix k C)
+    (ζ : k) (hζ : IsPrimitiveRoot ζ (orderOf (ρ ModularGroup.T)))
+    (R : SL(2, ℤ) → Matrix (SimpleClasses C) (SimpleClasses C)
+      (IntermediateField.adjoin ℚ ({ζ} : Set k)))
+    (hR : ∀ γ, (R γ).map (algebraMap _ k) =
+      (ρ γ : Matrix (SimpleClasses C) (SimpleClasses C) k))
+    (σ : IntermediateField.adjoin ℚ ({ζ} : Set k) ≃ₐ[ℚ]
+      IntermediateField.adjoin ℚ ({ζ} : Set k)) :
+    ∃ (π : Equiv.Perm (SimpleClasses C)) (ε : SimpleClasses C → ℤˣ),
+      let G : Matrix (SimpleClasses C) (SimpleClasses C)
+          (IntermediateField.adjoin ℚ ({ζ} : Set k)) := fun i j =>
+        if π i = j then ((ε i : ℤ) : IntermediateField.adjoin ℚ ({ζ} : Set k)) else 0
+      (R ModularGroup.S).map σ = G * R ModularGroup.S ∧
+        ∀ γ, (R γ).map (fun x => σ (σ x)) = G * R γ * G⁻¹ := by
   sorry
 
 end Categorical
