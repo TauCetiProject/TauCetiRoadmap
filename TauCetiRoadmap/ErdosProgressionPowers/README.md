@@ -1551,7 +1551,7 @@ EllipticCurveModularityPartII §2.0 owns the geometric-torsion module on that
 subgroup and its Galois representation, its §2.2 the rendering of the deletion level
 on the pinned carriers, and its §5.1 the full-two-torsion predicate.
 EllipticCurves Layer 6 owns the `x − θ` Kummer map with kernel 2E(K),
-and Layer 8 owns the semistable algorithmic–Artin conductor comparison. The first family here differs by its progression normalization;
+and its §8.4 owns the semistable algorithmic–Artin conductor comparison. The first family here differs by its progression normalization;
 the second differs by its equal-sum quadratic identity. ModularForms Layers 2–4, 8
 and 10 own Hecke operators, newforms, coefficient fields and dimension formulas.
 ModularCurves §4C owns the universal Legendre family and its field fibres.
@@ -1776,7 +1776,7 @@ supplied conductor setting of ArithmeticGaloisRepresentations §§3.1–3.3.
 Consume Layer 2's actual torsion Galois action and its functoriality, Layer 3's
 Hasse bound and supersingular criteria (with p≥5 for the trace-zero criterion),
 and Layer 4's integral-model minimality and good/multiplicative reduction.
-Consume Layer 6’s `x − θ` Kummer map and kernel 2E(K), and Layer 8’s
+Consume Layer 6’s `x − θ` Kummer map and kernel 2E(K), and §8.4’s
 semistable algorithmic–Artin conductor comparison (the Szpiro block). At an odd prime,
 a unit discriminant gives good reduction; a unit c₄ and positive discriminant
 valuation give minimal multiplicative reduction. The Frey–Hellegouarch curve
@@ -1811,7 +1811,7 @@ general additive comparison at ell=3 is assumed.
 
 ### From TauCetiRoadmap.EllipticCurveModularity
 
-Consume R29.3's “The newform of an elliptic curve,” R29.4's “The level is
+Consume §R29.3.5's “The newform of an elliptic curve,” R29.4's “The level is
 the conductor” and R29.6's modularity theorem. Every elliptic E/ℚ has an
 attached normalized weight-two trivial-character newform at its positive
 arithmetic conductor M, with integer coefficients and the same traces at
