@@ -3376,9 +3376,8 @@ evaluations and the finite-sum root-number identity. ClassicalArithmeticCompleti
 the Deligne–Langlands local constants of complex Weil representations with their λ-constants,
 and its §7.12c the completed finite-image Artin functions with their functional equation;
 R16.0/local-langlands extends those constants to Weil–Deligne representations.
-AutomorphicLFunctionsAndLocalFactors AL.1.6.2 supplies the canonical
-scalar Hecke completion and functional equation for every unitary idele-class character
-as the rank-one case of Godement–Jacquet.
+AnalyticNumberTheoryPartI §2.3a supplies the canonical
+scalar Hecke completion and functional equation for every unitary idele-class character.
 AutomorphicSpectralTheory §1.15c identifies its Eisenstein
 construction with that supplied completion.
 AutomorphicLFunctionsAndLocalFactors AL.1.3.2–AL.1.3.3 supplies
@@ -3649,9 +3648,9 @@ constant of a Weil–Deligne representation from that of §7.12b.
 AutomorphicLFunctionsAndLocalFactors AL.1.3.2–AL.1.3.3
 supplies local zeta integrals, analytic extension and the functional equation, identifying its epsilon
 factor with ArithmeticGaloisRepresentations §2.7's `tateLocalConstant`.
-AutomorphicLFunctionsAndLocalFactors AL.1.6.2
+AnalyticNumberTheoryPartI §2.3a
 supplies the canonical scalar completion, analytic extension, reflected equation and polar divisor
-for all unitary Hecke characters through the rank-one case of Godement–Jacquet, with
+for all unitary Hecke characters, with
 quasi-characters obtained by norm twists. Its root number is the arithmetic Gauss-sum
 root number above. AutomorphicSpectralTheory §1.15c
 identifies its Eisenstein construction with this same completion by agreement of the full
