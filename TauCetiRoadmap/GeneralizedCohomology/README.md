@@ -4173,7 +4173,7 @@ rings and formal-group universal theorems remain with their named consumers.
   connective ku or ko, and its operator map induces the commutative-ring equivalence of the Γ/Bott
   KU and KO with the operator model.
 
-*Needs:* 5.4; G4.3–4.5; HilbertModules H2, H4–H6; CStarAlgebras C5; SpinGeometry G1.3; OperatorTheory SelfAdjointSpectralTheory Parts C–D.
+*Needs:* 5.4; G4.3–4.5; HilbertModules Layer 2, Layers 4–6; CStarAlgebras Layer 5; SpinGeometry G1.3; OperatorTheory SelfAdjointSpectralTheory Parts C–D.
 
 **Checks.**
 
@@ -4596,7 +4596,7 @@ formed within one common filtration level. These maps and paths use the full coh
 
 ### Dependencies
 
-G5.0 uses G2.9, G3.10, §4.0, G4.5, G4.6, TopologicalKTheory T1.6, T7.0 and T7.1, CharacteristicClasses C1.1b, SpinGeometry G4.1, AlgebraicTopology Stage 4.5 and GeometricTopology Layer 11.3. §§5.1–5.3 use Layers 2–4; G5.2 also uses Tau Ceti's tubular neighbourhoods and GeometricTopology Layer 1.5's uniqueness of tubes. G5.4 uses G2.5, G2.8 and TopologicalKTheory T7.1. G5.5 uses G4.3–4.5, HilbertModules H2 and H4–H6, CStarAlgebras C5, SpinGeometry G1.3 and OperatorTheory SelfAdjointSpectralTheory Parts C–D. G5.6 uses G2.5, G2.7 and AlgebraicTopology Stages 4.10, 5.5 and 8.8d. G5.7 uses G2.1, G2.11, G3.6, G3.8, G4.3, G5.1–5.5, CharacteristicClasses C1.2, C1.5, C2.4 and C2.5, AlgebraicTopology Stages 5.5, 6.4 and 8.2, GeometricTopology Layers 1.1 and 11.3, Tau Ceti's Riemannian metrics and tubular neighbourhoods, SmoothBundlesConnections B1.4, TopologicalKTheory T1.5, ComplexKahlerGeometry K7.1 and RepresentationTheory CompactGroups Layer 0.
+G5.0 uses G2.9, G3.10, §4.0, G4.5, G4.6, TopologicalKTheory T1.6, T7.0 and T7.1, CharacteristicClasses C1.1b, SpinGeometry G4.1, AlgebraicTopology Stage 4.5 and GeometricTopology Layer 11.3. §§5.1–5.3 use Layers 2–4; G5.2 also uses Tau Ceti's tubular neighbourhoods and GeometricTopology Layer 1.5's uniqueness of tubes. G5.4 uses G2.5, G2.8 and TopologicalKTheory T7.1. G5.5 uses G4.3–4.5, HilbertModules Layer 2 and Layers 4–6, CStarAlgebras Layer 5, SpinGeometry G1.3 and OperatorTheory SelfAdjointSpectralTheory Parts C–D. G5.6 uses G2.5, G2.7 and AlgebraicTopology Stages 4.10, 5.5 and 8.8d. G5.7 uses G2.1, G2.11, G3.6, G3.8, G4.3, G5.1–5.5, CharacteristicClasses C1.2, C1.5, C2.4 and C2.5, AlgebraicTopology Stages 5.5, 6.4 and 8.2, GeometricTopology Layers 1.1 and 11.3, Tau Ceti's Riemannian metrics and tubular neighbourhoods, SmoothBundlesConnections B1.4, TopologicalKTheory T1.5, ComplexKahlerGeometry K7.1 and RepresentationTheory CompactGroups Layer 0.
 
 ## Downstream consumers
 
