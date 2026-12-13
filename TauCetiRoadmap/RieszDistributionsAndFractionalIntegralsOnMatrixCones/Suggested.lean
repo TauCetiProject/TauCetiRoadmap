@@ -26,7 +26,9 @@ names are not imported here, because no statement needs them: the route tools
 consumed through GammaBetaAndLaplaceIntegralsOnMatrixCones; and, for Checks only, the scalar
 integrals `TauCeti.fractionalIntegral` and `TauCeti.weylFractionalIntegral` and the real Gram law
 `TauCeti.Probability.wishartGramMeasure`, `TauCeti.Probability.ae_rank_eq_wishartGramMeasure` and
-`TauCeti.Probability.support_wishartGramMeasure_of_posDef`.
+`TauCeti.Probability.support_wishartGramMeasure_of_posDef`; and, for a remark only, the Capelli
+identity `Matrix.quantumMinor_mulLeft_X_mul_transpose_pderiv_eq_mulLeft_det_comp_columnDet`
+(`TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Capelli.lean`).
 -/
 
 noncomputable section

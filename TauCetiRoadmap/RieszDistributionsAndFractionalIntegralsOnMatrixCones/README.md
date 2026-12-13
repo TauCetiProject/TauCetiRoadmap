@@ -17,14 +17,13 @@ semidefinite matrices of at most that rank.
 
 The roadmap is a synthesis of several sources: Faraut and Korányi for the Bernstein identity, the
 Riesz distributions and the positivity theorem, Gindikin for the Riemann–Liouville operators of a
-homogeneous cone and the positivity set, Herz for the Riemann–Liouville integral of the real
-cone, and Mathai, Mathai–Haubold and Mathai–Provost–Haubold for the Kober integrals in both
-fields. It consumes the gamma, beta and Laplace integrals of the cone from the companion roadmap
-GammaBetaAndLaplaceIntegralsOnMatrixCones and the mean and determinant moments of real Wishart
-laws from [StandardDistributions][SD], uses the Capelli identity of
-[IntegralWeylModulesOfGeneralLinearGroups][IWM] in a second proof of the complex Bernstein
-identity, and compares its rank statements with the Gaussian Gram law of StandardDistributions.
-The scalar case `m = 1` is classical fractional calculus, which the roadmap
+homogeneous cone and the positivity set, Herz for the Riemann–Liouville integral of the real cone,
+and Mathai, Mathai–Haubold and Mathai–Provost–Haubold for the Kober integrals in both fields. It
+consumes the gamma, beta and Laplace integrals of the cone from the roadmap
+GammaBetaAndLaplaceIntegralsOnMatrixCones and the mean and determinant moments of real Wishart laws
+from [StandardDistributions][SD], uses Tau Ceti's Capelli identity in a second proof of the complex
+Bernstein identity, and compares its rank statements with the Gaussian Gram law of
+StandardDistributions. The scalar case `m = 1` is classical fractional calculus, which the roadmap
 FractionalCalculusAndMittagLeffler develops on the half-line.
 
 [SD]: ../StandardDistributions/README.md
@@ -95,7 +94,7 @@ The layers are in build order: each layer needs only earlier layers and the supp
   `Γ_m(a)⁻¹ ∫_(0<Y<X) Δ(X − Y)^(a − h) f(Y) dY`, the Riemann–Liouville integral of the first kind
   of Mathai–Provost–Haubold (5.7.12), p. 372. `koberLeft u a f` and `koberRight u a f` are the
   Kober (Erdélyi–Kober) integrals of the first and second kinds, `K⁺_(u,a)` and `K⁻_(u,a)` below.
-  `IsConeSupported f` says that `f` is smooth (`ContDiff ℝ ∞`; at the pinned Mathlib
+  `IsConeSupported f` says that `f` is smooth (`ContDiff ℝ ∞`; in Mathlib
   `ContDiff ℝ ⊤` would mean analytic, and an analytic function supported in `X₀ + Ω̄` is `0`) with
   support in `X₀ + Ω̄` for some `X₀`, and
   `rlOp a f` is the Riemann–Liouville integral of complex order `a` on such `f`.
@@ -138,7 +137,7 @@ for `det Y`, whose real part is `Δ(Y)`. The same argument over `S_k` gives the 
 - `skewDir i j = 0` over `ℝ` and for `i = j`; over `ℂ` and `i ≠ j` it is nonzero, so the real case
   is not the complex one with `Im = 0` dropped by hand.
 - `m = 2`, `𝕜 = ℝ`, `Y = ((1.3, 0.7), (0.7, −0.4))`, `X = ((0.5, 0.2), (0.2, −0.3))`: both sides
-  of the symbol identity are `−2.886227629` (symbolic differentiation, `notes/checks_cayley.py`).
+  of the symbol identity are `−2.886227629` (symbolic differentiation).
 - `m = 2`, `𝕜 = ℂ`, `Y = ((1.3, 0.7 + 0.4i), (0.7 − 0.4i, −0.4))`,
   `X = ((0.5, 0.2 + 0.1i), (0.2 − 0.1i, −0.3))`: both sides are `−3.621918105`.
 - `m = 3`, `𝕜 = ℂ`, `Y` with diagonal `(1.1, 0.9, 1.3)` and `Y₁₂ = 0.1 + 0.05i`,
@@ -163,7 +162,9 @@ for `det Y`, whose real part is `Δ(Y)`. The same argument over `S_k` gives the 
 `S − εI` dominates `|X|^m e^(−⟨S, X⟩)` near `S`, and the symbol of 1.1 at `Y = −X` gives the
 factor `Δ(−X) = (−1)^m Δ(X)`. `cayley_detPow`: for real `a > r` and `S` in the cone the transform
 of `Δ^(a − h)` at `S` is `Γ_m(a) Δ(S)^(−a)` (GammaBetaAndLaplaceIntegralsOnMatrixCones §4.3, with
-`tubeLogDet (tubePoint S 0) = log Δ(S)`), and that of `Δ^(a + 1 − h)` is `Γ_m(a + 1) Δ(S)^(−a−1)`.
+`tubeLogDet (tubePoint S 0) = log Δ(S)`), and that of `Δ^(a + 1 − h)` is `Γ_m(a + 1) Δ(S)^(−a−1)`;
+both converge absolutely at every `S` in the cone, by the convergence criterion of §3.1 of that
+roadmap at `S = I` and the congruence `X ↦ L X Lᴴ` of its §2.2 with `S⁻¹ = L Lᴴ`.
 By `cayley_laplace`, `Δ(∂_S) Δ(S)^(−a) = (−1)^m Γ_m(a + 1)/Γ_m(a) Δ(S)^(−a−1)`, and the
 recurrence `Γ_m(a + 1) = Γ_m(a) ∏ⱼ (a − θ (j − 1))` (§3.1 of the same roadmap) gives the identity
 at `s = −a`, since `(−1)^m ∏ⱼ (−s − θ (j − 1)) = ∏ⱼ (s + θ (j − 1))`. For fixed `X`, the chain
@@ -175,10 +176,12 @@ identity on the half-line `s < −r` holds for every complex `s`.
 for a polynomial `F` on all complex `m × m` matrices, `partialD i j` of the restriction of `F` is
 the restriction of `∂F/∂z_ji`, so `cayley` is `det(∂)` on restrictions, and the Capelli identity
 applied to `det(z)^s`, on which the polarisation operators `E_ab` act as `s δ_ab`, gives
-`det(∂) det^s = s(s + 1) ⋯ (s + m − 1) det^(s − 1)`. This uses the Capelli identity of
+`det(∂) det^s = s(s + 1) ⋯ (s + m − 1) det^(s − 1)`. This uses the Capelli identity, which is
+Tau Ceti's `Matrix.quantumMinor_mulLeft_X_mul_transpose_pderiv_eq_mulLeft_det_comp_columnDet`
+(`TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Capelli.lean`) and a step of
 IntegralWeylModulesOfGeneralLinearGroups §3.1; the Laplace route above does not.
 
-*Needs:* 1.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §§3.1, 4.3; Mathlib
+*Needs:* 1.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §§2.2, 3.1, 4.3; Mathlib
 `hasFDerivAt_integral_of_dominated_of_fderiv_le`.
 
 **Checks.**
@@ -218,7 +221,7 @@ does not vanish for `Re a > r`.
 **Checks.**
 - `m = 1`: `R_a(x) = x^(a − 1)/Γ(a)` on `(0, ∞)`, and `∫₀^x R_a(x − y) R_b(y) dy` at `a = 1.4`,
   `b = 0.7`, `x = 1.7` is `1.71301219366033`, the value of `R_(2.1)(1.7)`
-  (`notes/checks_integrals.py`).
+  (adaptive quadrature).
 - `rieszDensity a X = 0` for `X` not positive definite, and the Laplace transform at `S = I` is
   `1`.
 - Negative control: with Faraut–Korányi's gamma function `2^((n − m)/2) Γ_m(a)` against the
@@ -242,9 +245,10 @@ with the inner integral in `Y` evaluated by 2.1 at `Re a`, `Re b`, gives
 `∫_(0<Z<X) |f(Z)| R_(Re a + Re b)(X − Z) dZ` up to a constant; this is finite for almost every `X`
 (again by Tonelli over an interval `0 < X < X₁`), and Fubini with 2.1 gives the law.
 `laplace_rlInt`: the convolution theorem (GammaBetaAndLaplaceIntegralsOnMatrixCones §4.4) with the
-transform of 2.1; `Damped (rieszDensity a) S` holds by §3.1 of that roadmap.
+transform of 2.1; `Damped (rieszDensity a) S` holds by the convergence criterion of §3.1 of that
+roadmap at `S = I` and the congruence of its §2.2.
 
-*Needs:* 2.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §§3.1, 4.4; Mathlib
+*Needs:* 2.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §§2.2, 3.1, 4.4; Mathlib
 `MeasureTheory.integral_prod`, `MeasureTheory.lintegral_prod`.
 
 **Checks.**
@@ -410,8 +414,9 @@ integral against `R_(a + k)` is the pairing of 3.2, which is independent of `k` 
 - `m = 1`: for `f` smooth and supported in `[x₀, ∞)`,
   `I^a f(x) = Γ(a)⁻¹ ∫_(x₀)^x (x − t)^(a − 1) f(t) dt` for `a > 0` (the Riemann–Liouville
   integral with lower limit `x₀`), and `I^(−1) f = f′`.
-- `X = X₀`: `I^a f(X₀) = 0`, since `X₀ − Y − X₀ = −Y` is in the closed cone only for `Y = 0`.
-- Negative control: for `f = 1` on all of `Herm 𝕜 m` (not cone-supported) the integral
+- `X = X₀`, `m ≥ 1`: `I^a f(X₀) = 0`, since `X₀ − Y − X₀ = −Y` is in the closed cone only for
+  `Y = 0`. (At `m = 0` the cone is a point and `I^a f = f`, as in 3.2.)
+- Negative control, `m ≥ 1`: for `f = 1` on all of `Herm 𝕜 m` (not cone-supported) the integral
   `∫_Ω R_a(Y) dY` diverges for every `a` with `Re a > r`, so the support condition is needed.
 
 ### 4.2 Group law and shift
@@ -449,7 +454,7 @@ replaced by `a + b`, that is, by 4.1 and 3.2; the identity theorem in `b` gives 
 - `m = 1`: `I^(−1) I^1 f = f` (`(d/dx) ∫_(x₀)^x f = f`) and `I^1 I^(−1) f = f` because `f(x₀) = 0`.
 - `m = 1`, `f(x) = e^(−1/x)` for `x > 0` and `0` otherwise (smooth, supported in `[0, ∞)`):
   `I^½ I^½ f(1)` and `I^1 f(1) = ∫₀¹ e^(−1/t) dt` are both `0.148495506776`
-  (`notes/checks_rlop.py`).
+  (adaptive quadrature).
 - Negative control: `Δ(∂) I^a = I^(a + 1)` (the wrong direction) fails at `m = 1`, `a = 1`:
   `(d/dx) ∫_(x₀)^x f = f ≠ I^2 f`.
 
@@ -485,9 +490,10 @@ the image is the closure of the range of `gramH` (Tau Ceti
 semidefinite matrices of rank at most `j` (diagonalize and take `j` scaled eigenvector rows; Mathlib
 `Matrix.posSemidef_conjTranspose_mul_self`).
 
-*Remark.* Over `ℝ` the rank and support agree with the Gaussian Gram law of StandardDistributions
-§6.4 (Tau Ceti `TauCeti.Probability.ae_rank_eq_wishartGramMeasure` and
-`TauCeti.Probability.support_wishartGramMeasure_of_posDef`), which differs from the Gram measure
+*Remark.* Over `ℝ` the rank and support agree with those of the Gaussian Gram law of
+StandardDistributions §6.4, whose exact rank and support are Tau Ceti's
+`TauCeti.Probability.ae_rank_eq_wishartGramMeasure` and
+`TauCeti.Probability.support_wishartGramMeasure_of_posDef`; that law differs from the Gram measure
 by the density `e^(−tr X)` and a constant; the statement for `j ≥ m` is also the polar coordinates
 of GammaBetaAndLaplaceIntegralsOnMatrixCones §3.5.
 
@@ -497,7 +503,7 @@ of GammaBetaAndLaplaceIntegralsOnMatrixCones §3.5.
 
 **Checks.**
 - `m = 2`, `j = 1`, `𝕜 = ℝ`, `S = ((1.3, 0.4), (0.4, 0.9))`: Gauss–Hermite quadrature of
-  `∫ e^(−tr(S Aᵀ A)) dA` gives `3.126001527 = π Δ(S)^(−½)` (`notes/checks_gram.py`).
+  `∫ e^(−tr(S Aᵀ A)) dA` gives `3.126001527 = π Δ(S)^(−½)`.
 - `m = 2`, `j = 1`, `𝕜 = ℂ`, `S = ((1.3, 0.4 + 0.2i), (0.4 − 0.2i, 0.9))`: it gives
   `10.17484990 = π² Δ(S)^(−1)`.
 - Negative control: the constant `π^(j m)` instead of `π^(θ j m)` over `ℝ` gives `9.82` instead of
@@ -551,10 +557,11 @@ GammaBetaAndLaplaceIntegralsOnMatrixCones §3.1.
 - Monte Carlo moments of the Gram law (`a = θ ν`) tilted by `e^(−tr X)`, over `ℝ`, `m = 3`, `a = 2`:
   `(E Δ₁, E Δ₂, E Δ₃) = (2.004, 3.002, 3.019)` against `(2, 3, 3)`.
 - The same over `ℂ`, `m = 3`, `a = 4`: `(4.001, 12.009, 23.984)` against `(4, 12, 24)`.
-- Comparison with StandardDistributions §6.4: over `ℝ` the law `e^(−tr X) R_(n/2)` is the Wishart
-  law with `n` degrees of freedom and scale `S = I/2`. Its mean `n S` has `(1, 1)` entry `n/2`, the
-  `k = 1` moment `a`; its determinant moment `2^m det(S) Γ_m(n/2 + 1)/Γ_m(n/2)` is
-  `∏_(i<m) (n/2 − i/2)`, the `k = m` moment. At `m = 3`, `n = 4` both give `2` and `3`.
+- Comparison with StandardDistributions §§6.4–6.5: over `ℝ` the law `e^(−tr X) R_(n/2)` is the
+  Wishart law with `n` degrees of freedom and scale `S = I/2`. Its mean `n S` has `(1, 1)` entry
+  `n/2`, the `k = 1` moment `a` (§6.4); its determinant moment (§6.5)
+  `2^m det(S) Γ_m(n/2 + 1)/Γ_m(n/2)` is `∏_(i<m) (n/2 − i/2)`, the `k = m` moment. At `m = 3`,
+  `n = 4` both give `2` and `3`.
 - `m = 1`: the set is `[0, ∞)`, and `R_a = x^(a − 1)/Γ(a) dx` for `a > 0`, `δ` at `0`.
 - Negative control (the gap): over `ℝ`, `m = 3`, `a = 0.7 ∈ (½, 1)`, the moments are
   `(0.7, 0.14, −0.042)`, so `R_(0.7)` is not a positive measure although `a > 0`; over `ℂ`, `m = 3`,
@@ -564,12 +571,13 @@ GammaBetaAndLaplaceIntegralsOnMatrixCones §3.1.
 
 ## Downstream consumers
 
-- The companion roadmaps on hypergeometric and Bessel functions of matrix argument can use the
-  Riemann–Liouville and Kober integrals (2.2, 2.3) for Euler-type integral representations and
-  the Laplace multiplier (2.2) for Laplace representations.
-- A companion roadmap on matrix-variate distributions and latent roots can use the Riesz
-  probability laws, their moments and Gindikin's set (5.2), and the Gram measures with their rank
-  and support (5.1) for singular Wishart laws in both fields.
+- The Euler-type integral representations of HypergeometricFunctionsOfMatrixArgument and
+  GaussAndConfluentFunctionsOfMatrixArgument, and Bessel functions of matrix argument, can use the
+  Riemann–Liouville and Kober integrals (2.2, 2.3) and the Laplace multiplier (2.2); neither of
+  those roadmaps consumes this one.
+- Matrix-variate distributions and latent roots can use the Riesz probability laws, their moments
+  and Gindikin's set (5.2), and the Gram measures with their rank and support (5.1) for singular
+  Wishart laws in both fields.
 
 ## Scope and ownership
 
@@ -589,21 +597,25 @@ on `Herm 𝕜 m`, the moments of the Riesz laws and Gindikin's theorem (Layer 5)
   convolution with its convolution theorem are GammaBetaAndLaplaceIntegralsOnMatrixCones
   (*Conventions* and Layers 2–4); this roadmap copies its definitions and consumes §§2.2, 3.1,
   3.2, 3.3, 3.5, 4.3 and 4.4.
-- The Capelli identity for a general `K × K` matrix is
-  [IntegralWeylModulesOfGeneralLinearGroups][IWM] §3.1; a remark in 1.2 uses it for a second proof
-  in the complex model.
-- The real Gaussian Gram law, its rank and its support are [StandardDistributions][SD] §6.4 and
-  Tau Ceti; here they are a check of the real case of 5.1, which is owned for both fields.
+- The Capelli identity for a general `K × K` matrix is in Tau Ceti
+  (`Matrix.quantumMinor_mulLeft_X_mul_transpose_pderiv_eq_mulLeft_det_comp_columnDet`) and is a
+  step of [IntegralWeylModulesOfGeneralLinearGroups][IWM] §3.1; a remark in 1.2 uses it for a
+  second proof in the complex model.
+- The real Gaussian Gram law is [StandardDistributions][SD] §6.4, whose exact rank and support are
+  Tau Ceti's `TauCeti.Probability.ae_rank_eq_wishartGramMeasure` and
+  `TauCeti.Probability.support_wishartGramMeasure_of_posDef`; here they are a check of the real
+  case of 5.1, which is owned for both fields.
 - The mean and the real-power determinant moments of the real Wishart law are StandardDistributions
-  §6.4. At scale `I/2` they are the `k = 1` and `k = m` cases of the moments of 5.2 over `ℝ` for
-  `a = n/2 > r`; the target `integral_leadingMinor_rieszDensity` covers every leading minor, both
-  fields and complex `a`, and 5.2 compares the overlap with §6.4 in a Check.
+  §6.4 (mean) and §6.5 (determinant moments). At scale `I/2` they are the `k = 1` and `k = m` cases
+  of the moments of 5.2 over `ℝ` for `a = n/2 > r`; the target `integral_leadingMinor_rieszDensity`
+  covers every leading minor, both fields and complex `a`, and 5.2 compares the overlap with
+  §§6.4–6.5 in a Check.
 - The scalar Riemann–Liouville and Weyl integrals are in Tau Ceti
   (`TauCeti.fractionalIntegral`, `TauCeti.weylFractionalIntegral`); the scalar fractional calculus
   of the half-line, with Caputo derivatives and Mittag-Leffler functions, belongs to
   FractionalCalculusAndMittagLeffler. Here `m = 1` is a check.
-- Zonal polynomials of matrix argument and their Laplace and beta integrals belong to a companion
-  roadmap and are not used.
+- Zonal polynomials of matrix argument and their Laplace and beta integrals are
+  ZonalPolynomialsOfMatrixArgument and are not used here.
 
 ## Exact supplier contracts
 
@@ -627,6 +639,10 @@ on `Herm 𝕜 m`, the moments of the Riesz laws and Gindikin's theorem (Layer 5)
 
 ### From Tau Ceti
 
+- `Matrix.quantumMinor_mulLeft_X_mul_transpose_pderiv_eq_mulLeft_det_comp_columnDet`
+  (`TauCeti/Algebra/Lie/GeneralLinear/QuantumMinor/Capelli.lean`): the Capelli identity
+  `det(x) det(∂) = ` the column-ordered Capelli determinant of the polarisation operators, for a
+  `K × K` matrix of variables over a commutative ring (used only in the remark of 1.2).
 - `MeasureTheory.Measure.ae_rank_eq_min`
   (`TauCeti/MeasureTheory/Measure/Matrix/Basic.lean`): a matrix with an absolutely continuous law
   has full rank almost surely (5.1).
@@ -641,8 +657,8 @@ on `Herm 𝕜 m`, the moments of the Riesz laws and Gindikin's theorem (Layer 5)
   scalar integrals, as checks at `m = 1` (2.2, 2.3).
 - `Matrix.selfAdjointConjugate`, `MeasureTheory.lintegral_comp_selfAdjointConjugate`
   (`TauCeti/LinearAlgebra/Matrix/Hermitian/Congruence.lean`,
-  `TauCeti/MeasureTheory/Measure/HermitianMatrix/Jacobian.lean`): congruence, through §2.2 of the
-  companion roadmap (2.3).
+  `TauCeti/MeasureTheory/Measure/HermitianMatrix/Jacobian.lean`): congruence, through
+  GammaBetaAndLaplaceIntegralsOnMatrixCones §2.2 (2.3).
 
 ### From GammaBetaAndLaplaceIntegralsOnMatrixCones
 
@@ -663,16 +679,11 @@ on `Herm 𝕜 m`, the moments of the Riesz laws and Gindikin's theorem (Layer 5)
 - §4.4: the convolution theorem, for `f` and `g` with absolutely convergent Laplace integrals at
   `S` (2.2).
 
-### From [IntegralWeylModulesOfGeneralLinearGroups][IWM]
-
-- §3.1: the Capelli identity, `det(x) det(∂) = ` the column-ordered Capelli determinant of the
-  polarisation operators, for a `K × K` matrix of variables over a commutative ring (used only in
-  the remark of 1.2).
-
 ### From [StandardDistributions][SD]
 
-- §6.4: the real Gaussian Gram law with its rank and support (the remark of 5.1), and the mean and
-  determinant moments of the real Wishart law (a Check of 5.2).
+- §6.4: the real Gaussian Gram law (the remark of 5.1) and the mean of the real Wishart law (a
+  Check of 5.2).
+- §6.5: the determinant moments of the real Wishart law (a Check of 5.2).
 
 ## Beyond this roadmap
 
