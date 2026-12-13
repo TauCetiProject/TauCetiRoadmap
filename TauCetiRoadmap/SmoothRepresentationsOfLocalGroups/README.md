@@ -3392,7 +3392,7 @@ where χ is the unramified character of the minimal Levi subgroup whose normaliz
 parameter t, the product runs over the positive non-divisible relative roots, q(w) = [IwI : I]
 for the Iwahori subgroup I ⊂ K₀, and a_α, q_α and `q_{α/2}` are the translation and the indices of
 [Cas80] §1, (8)–(14), pp. 389–390 ([Cas80] Theorem 4.2, p. 403, over every nonarchimedean local
-field; regularity as in §3, p. 397). For split G, q_α = q, `q_{α/2} = 1`, a_α is the image of ϖ
+field). For split G, q_α = q, `q_{α/2} = 1`, a_α is the image of ϖ
 under the coroot of α, and `γ(χ) = ∏_{α > 0} (1 − q⁻¹χ(a_α)⁻¹)/(1 − χ(a_α)⁻¹)`. Both formulas
 are rational in t, so the Weyl sum is the restriction to regular t of the Laurent polynomial of
 the first. For GL_n(E), E/K unramified quadratic, the first formula and *macdonald-formula* give
@@ -3418,9 +3418,9 @@ vol(K₀ϖ^λK₀)·Γ_t(ϖ^λ). The same integral is `⟨π(1_{K₀ϖ^λK₀})v
 of π is a line (*corner-irreducibles* and *admissibility-of-irreducibles*, the spherical Hecke
 algebra being commutative by *satake-isomorphism*) on which the operator of `1_{K₀ϖ^λK₀}` acts by
 `S(1_{K₀ϖ^λK₀})(t)` (*spherical-parameter*). The trivial representation, with Γ ≡ 1, gives the
-volume. Nothing is divided by 2, so every p is included. Casselman obtains the Weyl sum by
-expanding the spherical vector of the unramified principal series in its Iwahori-fixed vectors
-and applying the intertwining operators of [Cas80] §3, Theorem 3.1, p. 397. Route of the second
+volume. Nothing is divided by 2, so every p is included. The proof of [Cas80] Theorem 4.2
+expands the spherical vector of the unramified principal series in its Iwahori-fixed vectors and
+applies the intertwining operators between the principal series. Route of the second
 statement: by the Iwasawa decomposition of RG2.4, W_v is determined by its values at the ϖ^λ. If
 `λ_i < λ_{i+1}` and u ∈ U(O_K) has entry x at (i, i+1) and no other entry off the diagonal, then
 `W_v(ϖ^λ) = W_v(ϖ^λ u) = ψ(ϖ^{λ_i − λ_{i+1}} x) W_v(ϖ^λ)`, and ψ is nontrivial on `ϖ^{−1}O_K`, so
