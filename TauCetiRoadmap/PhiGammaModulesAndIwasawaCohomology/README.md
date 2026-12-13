@@ -3168,7 +3168,8 @@ Its kernel is finite projective of rank `d−1`. Its cokernel is locally killed 
 a closed bad locus disjoint from `f⁻¹Z`; on the complement `λ` is a surjection and its dual spans the required
 `H⁰`. For a smooth rigid curve `X` one can take `X′=X`. Source: KPX Theorem 6.3.9, pp.68–70.
 *Needs:* §7.6 flattening; §§7.1–7.2 period factors and field submodules; §§4.4–4.5 perfect cohomology and
-derived fibers; RigidAnalyticGeometry §§6.1–6.3 coherent sheaves.
+derived fibers; RigidAnalyticGeometry §§6.1–6.3 G-topologies, sheaves and rigid spaces;
+AdicSpacesPartIII §§R3.2–R3.4 coherent sheaves.
 
 The construction first normalizes and treats connected normal components, so generic ranks are constant. Apply
 §7.6 to `M^∨(δ)` and its `t_σ` quotients: `H⁰` becomes a line bundle, `H¹,H²` have Tor dimension at most one,
@@ -3179,7 +3180,8 @@ propagates a uniform local bound through the radii. Finally flatten its presenta
 projective of rank `d−1`. This last modification is necessary; a pointwise rank count alone does not construct
 a subbundle.
 *Needs:* §7.6 flattening; §§7.1–7.2 period factors and field submodules; §§4.4–4.5 perfect cohomology and
-derived fibers; RigidAnalyticGeometry §§6.1–6.3 coherent sheaves.
+derived fibers; RigidAnalyticGeometry §§6.1–6.3 G-topologies, sheaves and rigid spaces;
+AdicSpacesPartIII §§R3.2–R3.4 coherent sheaves.
 
 **API.**
 
