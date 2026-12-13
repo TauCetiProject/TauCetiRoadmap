@@ -564,7 +564,7 @@ Intertwining Operator Algebras*, q-alg/9704008v3, Lemma 4.1,
 Theorems 4.2–4.3, Remark 4.5 and Proposition 1.7. On a supplied finite-colour
 realization satisfying Definition 2.1's module, associativity, skew and
 other axioms, replace its arbitrary-length product-convergence requirement
-by the specified three-field absolute convergence on |z₁|>|z₂|>|z₃|>0,
+by the specified three-variable absolute convergence on |z₁|>|z₂|>|z₃|>0,
 exactly as in Remark 4.5; retain the other convergence premises of this route.
 For this selected source proof require each colour's weight support to lie
 in h_a+ℤ with h_a∈ℝ, as assumed immediately after Definition 2.1.
@@ -592,12 +592,11 @@ The source's ordinary and older generalized-module definitions do not
 establish the modern logarithmic/Jordan or arbitrary weak-module branch.
 Those original targets retain their full carriers and analytic suppliers.
 
-The v3 reproduced OCR selected statements and proofs were read; this does
-not qualify a PDF/journal-page dictionary, the cited FHL formal-Jacobi proof,
-or native inverse-functor and action/field adapters. Associativity and
-convergence are inputs to this source route, not a construction of the
-vertex tensor structure it uses. The VOA supplier owns these analytic
-inputs; this roadmap consumes them for its existing conditional comparison.
+The FHL formal-Jacobi input and native inverse-functor/action-field
+comparisons remain explicit proof obligations. Associativity and convergence
+are inputs to this route, not a construction of its vertex tensor structure.
+VertexOperatorAlgebrasAndTensorCategories Layer 8 owns the required analytic
+inputs; this roadmap consumes them for the conditional comparison.
 
 When that same underlying A is supplied with a finite semisimple
 presentation `A≅⊕_i M_i^(m_i)`, construct its restriction to every actual
@@ -642,6 +641,38 @@ The generic tensor/equivariantization constructions of 0.1–0.4 precede these
 conditional VOA applications. Sources: HKL 3.2 proof, (3.13)–(3.17),
 Remark 3.3 and Theorems 3.4–3.5.
 
+**Owned superalgebra and twisted-field carriers.** Layer 4 owns the following definitions and the comparisons with the VOA supplier's Layer 1 module carriers and Layers 7–9 tensor/analytic structure. They are targets on actual objects and fields, not assumed external types. Following McRae, arXiv:1910.13226, Definitions 4.1, 4.3 and 4.6, define a vertex operator superalgebra A as a superspace A=A₀⊕A₁ with a compatible half-integer conformal grading A=⊕_(r∈½ℤ) A_(r), finite-dimensional weight pieces and vanishing pieces for sufficiently negative r, an even field Y(a,x)b=Σ_(n∈ℤ) a_n b x^(−n−1), and even vacuum 1∈A_(0) and conformal vector ω∈A_(2). Require lower truncation Y(a,x)b∈A((x)), vacuum and creation, the all-state super Jacobi identity with sign (−1)^(|a||b|), the Virasoro relations with central charge c and L(0)-weight decomposition, and the L(−1)-derivative identity. Parity and conformal weight are distinct compatible gradings: do not impose A_i=⊕_(r∈i/2+ℤ) A_(r). Define the parity automorphism P_A=id_(A₀)⊕(−id_(A₁)). An automorphism preserves parity, vacuum, conformal vector and every field coefficient; it therefore preserves conformal weights.
+
+For every finite-order such automorphism g, choose the source logarithm η with exp(2πiη)=g: on the eigenspace with eigenvalue exp(2πiα), take the unique 0≤α<1, with α∈(1/N)ℤ when g^N=id. Define a strongly-graded generalized g-twisted A-module W to be a complex-weight-graded superspace W=⊕_(h∈ℂ) W_[h], compatible with parity, with an even field
+
+`Y_W(a,x)w=Σ_(n∈ℂ) Σ_(j≥0) a_(n;j)w x^(−n−1)(log x)^j`.
+
+Each input has finite log degree. Require finite-dimensional generalized-weight pieces and, for every h, W_[h+r]=0 for real r sufficiently negative; do not replace this condition by a uniform bound over all weight cosets. Require integer-translate lower truncation: for every a,w,n, a_(n+m;j)w=0 for sufficiently large integers m≥0, uniformly in j. Require g-equivariance `Y_W(g a,exp(2πi)x)=Y_W(a,x)`, with the positive branch continuation shifting log x by 2πi, the vacuum identity, the generalized L_W(0)-eigenspace grading, and the L(−1)-derivative identity. The all-state twisted super Jacobi identity is
+
+`x₀⁻¹δ((x₁−x₂)/x₀)Y_W(a,x₁)Y_W(b,x₂) − (−1)^(|a||b|) x₀⁻¹δ((−x₂+x₁)/x₀)Y_W(b,x₂)Y_W(a,x₁)`
+
+`= x₁⁻¹δ((x₂+x₀)/x₁)Y_W(Y(((x₂+x₀)/x₁)^η a,x₀)b,x₂)`.
+
+Use the indicated formal binomial expansions and the same logarithm and evaluation branches. For finite-order g the locally nilpotent part of η vanishes; compare this carrier with the conventional fractional-mode, log-zero twisted field by a proved coefficient/branch identity. Retain generalized, possibly nonsemisimple L_W(0), even in this specialization. No extra chosen action of g on W is part of Definition 4.6. Morphisms preserve the stated gradings and intertwine every complex-mode/log coefficient; use even morphisms for the underlying abelian category and parity-homogeneous morphisms with the source's signs for its supercategory. If the supplied HLZ category uses an additional strong grading, require the actual fields, completions and these morphisms to match that grading rather than inferring it from finite-dimensional weight pieces alone.
+
+For A purely even and g=id this recovers the ordinary generalized A-module carrier after the exact field/grade dictionary; L_W(0)-semisimplicity is a further specialization. This definition does not remove the existing arbitrary weak-module, ordinary or logarithmic targets. For the supplied category C and actual A-actions, prove the Definition 4.6 field conditions correspond to Definition 2.3's categorical condition μ_W(g⊠id) M_(A,W)=μ_W, using Propositions 4.11/4.13 and Theorem 4.14 with the same P(z), branch, associativity and locality inputs. A categorical action or a vector-space identification alone does not supply that comparison.
+
+*Needs:* the definitions owned here; VertexOperatorAlgebrasAndTensorCategories Layer 1 and Layers 7–9 for the matched actual module, completion, P(z), analytic and HLZ category structure; this roadmap's 0.1 and Layers 2–3 for action and crossed coherence. All-state field and categorical comparisons remain targets.
+
+**Owned supercategory constructions.** Keep the full super scope of the McRae route. Layer 4 owns the auxiliary supercategory S(C), the superalgebra and module-supercategory definitions and their comparisons with this roadmap's existing constructions in §§2–3; no Tannakian roadmap is assumed to supply them. Following McRae §2.1, work over a field of characteristic different from 2 with a given abelian linear braided tensor category C and right-exact tensoring. An object of S(C) is a pair (X₀,X₁); its morphisms are maps X₀⊕X₁→Y₀⊕Y₁, graded by `f P_X=(−1)^|f| P_Y f`. Define its tensor components by parity sums, and for homogeneous f₂ use the underlying C-map `(f₁ P_X^|f₂|)⊠f₂`. Prove the super interchange law
+
+`(f₁⊠f₂)(g₁⊠g₂)=(−1)^(|f₂||g₁|)(f₁g₁⊠f₂g₂)`.
+
+Its unit is (1,0), associators are the corresponding parity-component sums, and the braiding on X_i⊠Y_j is (−1)^(ij) times the braiding of C. Prove the triangle, pentagon, naturality and braided coherence with these actual maps. This restriction on the super route does not change 0.1/1.1's arbitrary-field action targets.
+
+Define a superalgebra object A as an even unital associative multiplication in S(C), commutative for this signed braiding. Define Rep_C A by actual even unital associative actions μ_W:A⊠W→W and action-intertwining morphisms in S(C). Its tensor product is the even cokernel of the difference between the left A-action on the first factor and the braiding-transported action on the second factor. Construct the resulting action, unit and associators using that cokernel's universal property and right exactness. Preserve homogeneous morphisms and signs; only the even-morphism underlying category is asserted to be abelian, not the full supercategory with arbitrary mixed-parity module morphisms. Compare the actual induction A⊠−, its unit/tensor maps and action-field inverse constructions.
+
+For an automorphism group Γ of A, define the g-sector by μ_W(g⊠id) M_(A,W)=μ_W. Own the braided Γ-crossed supercategory structure of McRae Definition 2.6: sector products g,h↦gh, even action T_g precomposing with g⁻¹ and sending h to ghg⁻¹, even crossed braiding X_g⊠Y→T_g(Y)⊠X_g, action compatibility and both crossed hexagon/heptagon diagrams. Include its tensorator direction and the coherent non-strict comparison required by 0.1; do not silently identify inverse tensorator conventions. This is the full signed extension of the existing crossed constructions, not a claim that a braiding exists on every nonneutral sector.
+
+For the decomposition theorem, retain Assumption 3.1's finite Γ, invertible |Γ|, containment of P_A, haploidity, ε_Aι_A=id, ι_Aε_A=|Γ|⁻¹Σ_γγ, evaluation ε_Aμ_A with an even coevaluation satisfying both triangles, and μ_Acoev_A=|Γ|ι_A. They concern A itself, not rigidity or semisimplicity of all C. Prove sector decomposition and the super crossed coherence under these inputs. For equivariantization, use even equivariant maps and the parity compatibility φ_W(P_A)=P_W; the resulting parity-compatible equivariantization is an ordinary braided category, while Rep_C A retains its supercategory structure. Keep the actual fixed-point/induction unit and counit comparisons and all original generalized/logarithmic targets.
+
+The pure-even construction is an explicit specialization, not a replacement for the super target. The finite marked Rep(Γ) image route below remains the stated ordinary route; a super application must separately supply its actual parity/twist, evaluation, coevaluation and dimension comparisons. TannakianCategories may be consumed only for a specifically stated super fibre-functor interface, not as an owner of these monoidal or crossed supercategories. Sources: McRae §2.1, Definitions 2.1/2.3/2.6, §2.3, Assumption 3.1 and Theorems 3.3, 4.14–4.15 and 4.17, with their actual analytic and algebraic inputs. Appendix A's crossed-coherence proof, external CKM and parity-extension inputs remain separate proof obligations.
+
 For a separate conditional source route on the existing actual VOA-action
 carriers, record McRae,
 *Twisted modules and G-equivariantization in logarithmic conformal field theory*,
@@ -670,11 +701,15 @@ inverse with 0.1's tensorator convention and preserve the full coherence.
 The neutral sector is the local-module category after the same handedness
 comparison; an ordinary braiding on every twisted sector is not asserted.
 
-*Needs:* the actual C/A-action and twisted-field carriers from the VOA
-supplier, with the full conditions above; 0.1 for coherent actions. Compare
-Layer 3's structural diagrams without importing its fusion hypotheses:
-construct the ordinary pure-even crossed carrier for this supplied C. Full
-supercategory constructions retain their separate TannakianCategories owner.
+*Needs:* VertexOperatorAlgebrasAndTensorCategories Layer 1 supplies the
+generalized-module ambient C, and Layers 7–9 supply its logarithmic P(z)
+tensor products and HLZ coherence, under their exact hypotheses. This
+Layer 4 owns the superalgebra, finite-order g-twisted-module and full
+supercategory definitions and comparisons specified above; those objects
+are not asserted to be supplied by the existing VOA or Tannakian roadmap.
+Use 0.1 for coherent actions. Compare Layer 3's crossed diagrams without
+its fusion hypotheses. Prove the full supercategory construction with its
+Koszul/parity conditions, then its ordinary pure-even specialization.
 For the marked-image producer used here, record McRae, *On the tensor
 structure of modules for compact orbifold vertex operator algebras*,
 arXiv:1810.00747v5, Assumptions 3.1/4.2, Theorem 3.2, Proposition 3.5,
@@ -711,7 +746,8 @@ The actual simple-A-module comparison and the normalized pairing remain
 required. Neither the full given C nor its arbitrary modules acquire
 rigidity from this construction. For an infinite compact group, A need
 not belong to the finite-sum image and the finite formula is not asserted.
-Keep the super parity/twist comparison at its original separate owner.
+The super parity/twist comparison remains a distinct target of this
+Layer 4; the ordinary integer-grading argument does not prove it.
 
 No rigidity or semisimplicity
 of all C is required for this source route. Its categorical Theorem 3.3
@@ -721,13 +757,15 @@ and KO results whose external proofs are not newly qualified here. Do not
 replace an abstract nonfaithful G by its image Γ without a separate comparison
 of equivariant data. The source's noncommuting twisted-intertwiner comparison
 with other definitions remains limited as in Remark 4.16. C₂-cofiniteness
-and strong rationality occur only in the separate 4.20/4.23 applications;
+and strong rationality occur only in the separate Theorem 4.20/Corollary 4.23 applications;
 this route neither constructs the given HLZ category nor proves general
 orbifold rationality. Existing ordinary/generalized/logarithmic targets and
-all their hypotheses remain unchanged. The selected public HTML proofs
-were read, including 4.14/4.17 and the algebraic details in Appendix B;
-Appendix A's full crossed-coherence proof, diagram visuals, external proofs,
-native adapters and a PDF/journal-page dictionary remain unqualified.
+all their hypotheses remain unchanged. Appendix A's full crossed-coherence
+argument, the categorical self-duality/projection producers, the external
+intertwiner/analytic results and the actual native comparisons remain
+explicit proof obligations. No ordinary braiding on every twisted sector,
+fusion structure or full-C rigidity is inferred.
+
 **Regular algebra orientation.** For the finite-dimensional
 representation carrier Rep_k(G), use the function algebra A=k^G over a field k with
 pointwise multiplication and unit. Fix the structural left action
@@ -811,8 +849,10 @@ their equivariant compatibility; Layer 4 records the conditional HKL interface.
 It consumes projective representation theory and centralizer theory;
 classification of graded extensions by O₃/O₄ belongs to
 FusionExtensionsAndBrauerPicard. Full Tannakian recognition, super
-categories and Deligne's theorem belong to TannakianCategories. No theorem
-here identifies an arbitrary symmetric subcategory with Rep(G).
+fibre-functor interfaces and Deligne's theorem belong to TannakianCategories.
+Layer 4 owns the superalgebra, module-supercategory and crossed-supercategory
+constructions specified above. No theorem here identifies an arbitrary
+symmetric subcategory with Rep(G).
 
 ## Exact supplier contracts
 
@@ -930,6 +970,11 @@ Use existing Representation and group algebra APIs for Rep_k(G).
 - [HKL] Y.-Z. Huang, A. Kirillov Jr. and J. Lepowsky, *Braided tensor
   categories and extensions of vertex operator algebras*, arXiv:1406.3420v1:
   Definition 3.1, Theorems 3.2/3.4/3.5.
+- [Hu3] Y.-Z. Huang, *Generalized Rationality and a “Jacobi Identity” for
+  Intertwining Operator Algebras*, arXiv:q-alg/9704008v3, Definition 2.1,
+  Proposition 1.7, Lemma 4.1, Theorems 4.2–4.3 and Remark 4.5.
+  The selected route retains real h_a+ℤ weight supports and its exact
+  three-variable convergence premise.
 - [McRae] R. McRae, *Twisted modules and G-equivariantization in
   logarithmic conformal field theory*, arXiv:1910.13226:
   Assumption 3.1, Theorems 3.3, 4.14–4.15 and 4.17, Remark 4.16.
