@@ -83,7 +83,7 @@ its statement and its route use.
   `rec(π_v ⊗ |det|_v^{−1/2})` and the cohomological local factor is `L(s−1/2, π_v)`.
 - **Modular.** For F totally real, a continuous semisimple `r : G_F → GL₂(ℚ̄_ℓ)` is *modular* if
   `r ≅ ρ_{π,ι}` for a cuspidal π of type `(2,0)`; for semisimple r this is the attachment
-  predicate `IsAttached` of AutomorphicGaloisRepresentationsPartII AG2.0, read through the
+  predicate `IsAttached` of AutomorphicGaloisRepresentationsPartII §AG2.0.8, read through the
   Hilbert-member identification of AG2.P. An elliptic curve E/F is modular if `H¹(E)` is
   modular for one ℓ and ι, equivalently for all (§2.1). A residual `r̄ : G_F → GL₂(𝔽̄_ℓ)` is
   *residually modular* if `r̄^ss` is the semisimplified reduction of `ρ_{π₀,ι}` for a cuspidal
@@ -345,7 +345,7 @@ SmallRamificationAndAbelianVarietyBaseCases §5.0d over L in rank two, with coef
 bad set S, good polynomials `P_{θ,v}`, member at the place λ of `M₀` induced by `j_ℓ` the
 eigenspace `W_{θ,ℓ}`, realized over the completion `M_{0,λ}` (the rotations have eigenvalues in
 `M₀`), and Hodge multiset `{0,1}` at every embedding of L. Prove that it satisfies the weak predicate
-of AutomorphicGaloisRepresentationsPartII AG2.P. The direction is eigenspaces (§1.3), then their
+of AutomorphicGaloisRepresentationsPartII §AG2.P.4. The direction is eigenspaces (§1.3), then their
 properties, then the packaged system.
 
 For the determinant use `[x,y]_θ = ⟨x, w′^*y⟩`, with `⟨,⟩` the cup product into
@@ -365,7 +365,7 @@ integers independent of ℓ. Oddness is `ε_ℓ⁻¹(c) = −1`.
 `characterSystem θ` and `character_system_properties`; FaltingsFinitenessAndIsogenyTheorems R28.4;
 AbelianSchemesAndArithmeticModuli A4.1 and A6.11; NeronModelsAndSemistableAbelianVarieties §§5.1
 and 5.3; SmallRamificationAndAbelianVarietyBaseCases §5.0d (the carrier with its restriction, dual
-and Tate twist, for the assembly and its API); AutomorphicGaloisRepresentationsPartII AG2.P;
+and Tate twist, for the assembly and its API); AutomorphicGaloisRepresentationsPartII §AG2.P.4;
 ArithmeticGaloisRepresentations §4.1.
 
 **API.**
