@@ -39,7 +39,7 @@ pins lack together with everything they are built from:
   PresentableNCategories Layers 0–2);
 * the quasicategories `CAlg(C)` and `Mod_A(C)` of commutative algebras and modules in a symmetric
   monoidal quasicategory, and the commutative coalgebras of the opposite symmetric monoidal
-  structure (EnhancedDerivedSheaves §§E5:abstract.2, E5:abstract.6);
+  structure (EnhancedDerivedSheaves §§E5:abstract.2, E5:abstract.7);
 * the tower `nPr`, its embeddings `CAlg(nPr) → CAlg((n+1)Pr)` and their colimit `StRing`, of which
   Gestalten are the opposite (PresentableNCategories Layer 5);
 * the homotopy bicategories `h₂^κ M` of an object M of `nPr`, in which the adjoints defining n-prim,

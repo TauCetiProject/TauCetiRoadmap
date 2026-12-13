@@ -615,7 +615,7 @@ ComplexKahlerGeometry's.
   `(u + iv)·s = u·s − v·(Js)` would make `i·(i·s) = −s` as well but would turn ℂ-linear maps into
   antilinear ones, which the kernel API detects on `s ↦ Js`.
 
-*Needs:* §G1.1, §G0.1 (subbundle API); SmoothBundlesConnections B2 (complexification);
+*Needs:* §G1.1, §G0.1 (subbundle API); SmoothBundlesConnections Layer 2 (complexification);
 PseudodifferentialOperators P1.0 (complex section modules).
 
 ### G1.7 Pullback of algebroid cochains
@@ -634,7 +634,7 @@ rank-two subbundle of `Tℝ³`.
 ### Dependencies
 
 Layer 0 for subbundles and bracket naturality; PseudodifferentialOperators P1.0;
-DifferentialGeometry 0.1, 0.2 and Layer 4; SmoothBundlesConnections B1.0 and B2; Mathlib's Lie
+DifferentialGeometry 0.1, 0.2 and Layer 4; SmoothBundlesConnections B1.0 and Layer 2; Mathlib's Lie
 and Lie–Rinehart classes and low-degree Lie cohomology.
 
 ## Layer 2: Differentiation, orbits and representations (G2)
@@ -1041,7 +1041,7 @@ instances on smooth functions through Mathlib's Lie and derivation classes.
 - Linear Lie–Poisson `{ℓ_ξ,ℓ_η} = ℓ_{[ξ,η]}` on `𝔤*` satisfies Jacobi exactly because the Lie
   algebra bracket does (§G4.6A).
 
-*Needs:* §G1.3a (fibrewise wedge); DifferentialGeometry 0.1, 0.2; SmoothBundlesConnections B2
+*Needs:* §G1.3a (fibrewise wedge); DifferentialGeometry 0.1, 0.2; SmoothBundlesConnections Layer 2
 (exterior powers); Mathlib `VectorField.mlieBracket`, `Derivation`, `LieRing`, `LieAlgebra`.
 
 ### G4.2 Poisson maps, the symplectic case and the legacy adapter
@@ -1089,7 +1089,7 @@ is the only input HamiltonianReduction R1 takes from this roadmap for these pred
 
 *Needs:* §G4.1; HamiltonianSystems Layer 1 (`IsHamiltonianVectorField`, `poissonBracket`,
 `IsSymplectic`); DifferentialGeometry 0.4 (`legacySmoothTwoFormEquiv`, evaluation law,
-`legacySmoothTwoFormEquiv_isClosed_iff`); CotangentLagrangian C1 (`ω = −dθ`); Tau Ceti
+`legacySmoothTwoFormEquiv_isClosed_iff`); CotangentLagrangian Layer 1 (`ω = −dθ`); Tau Ceti
 `SmoothTwoForm`.
 
 ### G4.3 The Hamiltonian homomorphism on a Poisson manifold
@@ -1276,7 +1276,7 @@ rank-varying plane; the two-leaf coadjoint orbit of a disconnected group.
 ### Dependencies
 
 Layers 1 and 2; DifferentialGeometry 0.1, 0.2, 0.4 and Layers 1, 3, 4, 6; SmoothBundlesConnections
-B2; HamiltonianSystems Layer 1; CotangentLagrangian C1; LieGroups Layer 1.
+B2; HamiltonianSystems Layer 1; CotangentLagrangian Layer 1; LieGroups Layer 1.
 
 ## Layer 5: Integration and the monodromy obstruction (G5)
 
@@ -1539,7 +1539,7 @@ so `r = 0` and `A_η` is not integrable (Crainic–Fernandes 2003, Examples 3.7 
   `M = S²` alone with `∫a = 1` the group is `ℤ` and `A_η` integrates to a prequantum circle bundle
   groupoid.
 
-*Needs:* §G5.1, §G5.2, §G5.3, §G5.5, §G2.4; DifferentialGeometry 8.3, 10.3–10.4, Layer 5
+*Needs:* §G5.1, §G5.2, §G5.3, §G5.5, §G2.4; DifferentialGeometry 8.3, 10.3, Layer 5
 (Stokes); Mathlib degree and orientation facts for the sphere.
 
 ### Examples
@@ -1583,7 +1583,7 @@ convention, and verify anchor and bracket.
   `dx ∧ d(p₁ + p₂) = dx ∧ dp₁ + dx ∧ dp₂`.
 - The unit groupoid of `M` with any two-form fails `dim Γ = 2 dim M` unless `dim M = 0`.
 
-*Needs:* §G0.2, §G2.1, §G4.2, §G4.4; DifferentialGeometry Layer 1; CotangentLagrangian C1.
+*Needs:* §G0.2, §G2.1, §G4.2, §G4.4; DifferentialGeometry Layer 1; CotangentLagrangian Layer 1.
 
 ### G6.2 Tangent and cotangent groupoids
 
@@ -1616,7 +1616,7 @@ on `A*`.
 - The sign in `s̃` is forced: with `s̃(α,β) = +β` the pair-groupoid product would not satisfy
   `λ(dm(v,w)) = α(v) + β(w)` (the `v_y` terms `β₁(v_y) + α₂(v_y)` would not cancel).
 
-*Needs:* §G0.2, §G2.1, §G4.6A, §G6.1; CotangentLagrangian C1.
+*Needs:* §G0.2, §G2.1, §G4.6A, §G6.1; CotangentLagrangian Layer 1.
 
 ### G6.3 The cotangent groupoid of a Lie group
 
@@ -1645,7 +1645,7 @@ and target and reverse the base sign; prove the distinction by the raw right-inv
 - `T*SO(3) ⇉ 𝔰𝔬(3)*` has isotropy `S¹` at `ν ≠ 0` and `SO(3)` at `0`; its source fibres are
   `SO(3)`, not simply connected, so `T*SU(2)` is the source-simply-connected integration.
 
-*Needs:* §G2.2, §G4.6A, §G6.2; LieGroups Layers 0–1; CotangentLagrangian C1.
+*Needs:* §G2.2, §G4.6A, §G6.2; LieGroups Layers 0–1; CotangentLagrangian Layer 1.
 
 ### G6.4 The symplectic integration theorem
 
@@ -1701,7 +1701,7 @@ source-simply-connected exactly for connected simply connected `G`.
 - `𝔤*` with positive Lie–Poisson: `Σ(𝔤*) = T*G̃ ⇉ 𝔤*` with `Ω = ω_can` (§G6.3), and
   `T*SO(3) ⇉ 𝔰𝔬(3)*` is a symplectic integration that is not source-simply-connected.
 
-*Needs:* §G4.4, §G4.6A, §G5.4, §G5.5, §G6.1, §G6.2, §G6.3; CotangentLagrangian C1;
+*Needs:* §G4.4, §G4.6A, §G5.4, §G5.5, §G6.1, §G6.2, §G6.3; CotangentLagrangian Layer 1;
 DifferentialGeometry Layer 1.
 
 ### Examples
@@ -1753,7 +1753,7 @@ hold on the fibre product, not on `Γ × P`.
   and at a unit `Ω(a,w) = Ω(a, du(dt w))` since `ker ds` and `ker dt` are `Ω`-orthogonal, which is
   again `−t*(σ_Ω(a))(w)`.
 
-*Needs:* §G3.1, §G6.1, §G6.2; DifferentialGeometry Layer 1; CotangentLagrangian C1.
+*Needs:* §G3.1, §G6.1, §G6.2; DifferentialGeometry Layer 1; CotangentLagrangian Layer 1.
 
 ### G7.2 The isotropy quotient of a level and the kernel of the restricted form
 

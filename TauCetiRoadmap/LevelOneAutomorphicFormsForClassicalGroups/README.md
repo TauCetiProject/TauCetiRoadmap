@@ -907,7 +907,7 @@ subgroup `Sp_{2g}(ℤ_p)`, contains exactly one member with a nonzero `Sp_{2g}(�
 that member has trivial packet character (Tai17 Lemma 4.1.1, p. 305); the whole local packet need not
 be a singleton. Local multiplicity one is used only in the holomorphic cases of §§3.5 and 3.8.
 
-*Needs:* §3.2; ModularityAndLanglandsExtensions §§3.15 and 3.17 with its standing premises.
+*Needs:* §3.2; EndoscopicTransferAndUnitaryTraceComparison §11.0g; ModularityAndLanglandsExtensions §3.17 with its standing premises.
 
 **Checks.**
 
@@ -2598,7 +2598,7 @@ product (CT19a Definition 1.5).
 - The `N`-invariants of `⋀^g ℚ^Ω` are `ℚσ_C` for `g ∈ {0, 8, 12, 16, 24}` and `0` otherwise (CT19a
   Proposition 1.4, proof).
 
-*Needs:* §8.3; AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1; CFSGBasicProperties P2-L;
+*Needs:* §8.3; AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1; CFSGBasicProperties Layer 8;
 Rank24LatticeConstructions Layer 6; `TauCeti.BinaryGolay.code`, `TauCeti.BinaryGolay.weightEnumerator_code`, `TauCeti.leechLattice`.
 
 **Checks.**
@@ -2646,7 +2646,7 @@ The definition is a submodule: invariance is preserved by sums and scalar multip
 - The invariant forms for `L` and for an isometric lattice correspond under the isometry.
 - Every element of `O(Leech)` has determinant `1`, the case `g = 24`.
 
-*Needs:* §§6.6–6.7, 8.4; CFSGBasicProperties P2-L (gap:conway-group-average-charpoly);
+*Needs:* §§6.6–6.7, 8.4; CFSGBasicProperties Layer 8 (gap:conway-group-average-charpoly);
 OrthogonalTamagawaAndLatticeMass §4.2; Rank24LatticeConstructions Layer 6; `TauCeti.IntegralLattice`,
 `TauCeti.IntegralLattice.Isometry`, `TauCeti.IntegralLattice.vectorsOfNorm`, `TauCeti.leechLattice`;
 Mathlib `AlternatingMap`.

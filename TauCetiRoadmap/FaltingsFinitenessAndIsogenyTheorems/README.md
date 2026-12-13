@@ -1750,7 +1750,7 @@ for a finite-dimensional semisimple `ℚ`-algebra `E`, a `ℤ`-order `O ⊆ E` a
 geometrically closed conjugacy orbit `X ⊆ E` of the algebraic group `E^×`, the set
 `X(ℚ) ∩ O` has finitely many `O^×`-orbits. Construct this specialization of arithmetic
 orbit finiteness (Milne, I Theorem 15.5, pp. 65–66, citing Borel 1969, §9.11) using
-AdelicAlgebraicGroups AA.3.3: reductive subgroup reduction, closed-orbit lattice finiteness
+AdelicAlgebraicGroups §3.3: reductive subgroup reduction, closed-orbit lattice finiteness
 and rational points on closed orbits. Here `E^×` is reductive by its geometric matrix
 algebra decomposition, and `O^×` is arithmetic by the left-regular embedding: it is the
 stabilizer of the lattice `O`. The supplied Siegel-domain reduction and lattice bounds
@@ -1788,7 +1788,7 @@ isomorphic factors. Finite generation of Hom and rational semisimplicity identif
 `End_k(A)` with an order, and the preceding idempotent theorem applies.
 
 *Needs:* PadicDifferentialEquationsAndRigidCohomology §RD.5.116 (Zarhin's trick);
-ClassicalArithmeticCompletion §7.4 (orders); AdelicAlgebraicGroups AA.3.3
+ClassicalArithmeticCompletion §7.4 (orders); AdelicAlgebraicGroups §3.3
 (the three reduction contracts above); AbelianSchemesAndArithmeticModuli A2.2
 `AbelianScheme.dual`, A6.7 `homFreeFinite`, A6.8 `endQ_isSemisimple`;
 the arithmetic closed-orbit adapter and
@@ -1978,7 +1978,7 @@ AbelianSchemesAndArithmeticModuliPartII B4.1; AbelianSchemesAndArithmeticModuli 
 NeronModelsAndSemistableAbelianVarieties Layers 3, 5; ArithmeticGaloisRepresentations Layers 1, 5, 6, 7;
 WeightsInEtaleCohomology R34.2; DeligneWeightsAndPurity DWP.0, DWP.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory
 R07.1; ClassicalArithmeticCompletion §§7.4, 7.21, 7.56; ArithmeticStatisticsPartI Layer 0;
-AdelicAlgebraicGroups AA.3.3;
+AdelicAlgebraicGroups §3.3;
 PadicDifferentialEquationsAndRigidCohomology §RD.5.116; Mathlib (polynomials, induced
 representations, transfer, cyclotomic fields, semisimple rings, lattices).
 
@@ -2576,7 +2576,7 @@ The Weierstrass Hom modules are `TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny
   semisimple `K₀`-algebra `C`, an `O₀`-order `R ⊆ C` contained in a maximal order and a
   finite-dimensional left `C`-module `N`, the full `R`-stable `O₀`-lattices in `N` have finitely many
   orbits under `Aut_C(N)`. Used in R28.5.9.
-- *AdelicAlgebraicGroups*: AA.3.3, “Reduction for reductive subgroups of GL_n”,
+- *AdelicAlgebraicGroups* §3.3, “Reduction for reductive subgroups of GL_n”,
   “Closed-orbit lattice finiteness” and “Rational points on closed orbits”. R28.5.12 constructs
   the arithmetic closed-conjugacy-orbit adapter from these reduction results.
 

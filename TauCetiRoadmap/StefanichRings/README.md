@@ -49,7 +49,7 @@ n ≥ 1 and `R ∈ CAlg(nPr)`, `Mod_R(nPr) = Mod_R(1Pr)` (PresentableNCategories
 the functor `Mod_{A_n}(nPr) → A_{n+1}` is the counit of the embedding `C ↦ Mod_C(nPr)` of
 PresentableNCategories §5.2 at `A_{n+1}`, whose right adjoint takes `A_{n+1}` to `End_{A_{n+1}}(1) ≅ A_n`.
 A commutative coalgebra of a symmetric monoidal ∞-category C is a commutative algebra of `Cᵒᵖ` with the opposite
-symmetric monoidal structure (EnhancedDerivedSheaves §E5:abstract.6, *commutativeCoalgebras*).
+symmetric monoidal structure (EnhancedDerivedSheaves §E5:abstract.7, *commutativeCoalgebras*).
 
 **Two kinds of Hom.** For an object M of `nPr`, n ≥ 1, and objects X, Y of M, `Hom_M(X, Y)` is the object of
 `(n−1)Pr` of PresentableNCategories §§3.5, 5.1, whose objects are the 1-cells `X → Y` of M. When M is moreover a
@@ -820,8 +820,8 @@ n-suaveness of RationalAnalyticPrismatization §0.4.
 
 - `(B/A)^!_m` is a commutative coalgebra of `A_{m+1}`, the functor `f_{m♯} : B_{m+1} → A_{m+1}` being left adjoint to
   the symmetric monoidal functor `f^*_m`, so that its opposite is lax symmetric monoidal for the opposite structures
-  (EnhancedDerivedSheaves §E5:abstract.6, *oplaxLeftAdjoint*). Its internal dual `[(B/A)^!_m, 1]_{A_{m+1}}` is
-  `(B/A)_m` as a commutative algebra (EnhancedDerivedSheaves §E5:abstract.6, *internalDualLax*), the counit
+  (EnhancedDerivedSheaves §E5:abstract.7, *oplaxLeftAdjoint*). Its internal dual `[(B/A)^!_m, 1]_{A_{m+1}}` is
+  `(B/A)_m` as a commutative algebra (EnhancedDerivedSheaves §E5:abstract.7, *internalDualLax*), the counit
   dualizing to the unit `1 → (B/A)_m` (Gest p. 56): `f_{m♯}` is `A_{m+1}`-linear, so
   `Map(V, [(B/A)^!_m, 1]) ≃ Map(f_{m♯}(f^*_m V), 1) ≃ Map(f^*_m V, 1) ≃ Map(V, f_{m,*}1)` for V in `A_{m+1}`.
 - If `(B/A)^!_m` is dualizable, the counit `(B/A)^!_m → 1` has a right adjoint in `A_{m+1}` if and only if the unit
@@ -830,7 +830,7 @@ n-suaveness of RationalAnalyticPrismatization §0.4.
 - Every n-suave map is (n + 1)-suave.
 
 *Needs:* §§0.2, 4.1; PresentableNCategories §§3.5, 7.1–7.4; EnhancedDerivedSheaves §E5:abstract.2
-(*commutativeAlgebras*), §E5:abstract.6 (*commutativeCoalgebras*, *oplaxLeftAdjoint*, *internalDualLax*: the
+(*commutativeAlgebras*), §E5:abstract.7 (*commutativeCoalgebras*, *oplaxLeftAdjoint*, *internalDualLax*: the
 coalgebra and its dual); RationalAnalyticPrismatization §0.4 (the case of uncountable κ); for the third Check only,
 §§0.4, 2.1, 3.4 and 4.7.
 
@@ -865,7 +865,7 @@ Prove moreover, for n-suave f, any g and m ≥ n:
   pp. 57–58). It is an equivalence when `(B/A)^!_m` is dualizable, as for m ≥ n + 1 when Δf is n-suave too (§4.7,
   below), and need not be one otherwise (Checks).
 
-*Needs:* RationalAnalyticPrismatization §0.4; §§0.5, 4.2; EnhancedDerivedSheaves §E5:abstract.6
+*Needs:* RationalAnalyticPrismatization §0.4; §§0.5, 4.2; EnhancedDerivedSheaves §E5:abstract.7
 (*commutativeCoalgebras*, *oplaxLeftAdjoint*: the coalgebra structures and their naturality); for the Check only,
 §§1.3, 4.5 (ii) and 5.3 (a) and PresentableNCategories §§1.5, 6.1.
 
@@ -902,7 +902,7 @@ For a Stefanich ring A and n ≥ 0, prove (Gest Proposition 7.5, p. 62):
 - (ii) for every `g : A → C`, base change `− ⊗_A C` preserves κ-small limits of n-suave A-algebras.
 
 *Needs:* §§1.2, 1.7 (b)–(c) (the left adjoint into the limit and the right adjoint of the counit out of the
-colimit), 4.2–4.3; EnhancedDerivedSheaves §E5:abstract.6 (*commutativeCoalgebras*).
+colimit), 4.2–4.3; EnhancedDerivedSheaves §E5:abstract.7 (*commutativeCoalgebras*).
 
 **Checks.**
 
@@ -959,7 +959,7 @@ colimits in `nPr` (PresentableNCategories, Conventions).
 ### Dependencies
 
 Layers 0–3; §5.3 (a) (for the Check of §4.3 only); RationalAnalyticPrismatization §0.4; PresentableNCategories
-§§1.5, 3.5, 5.1, 6.1, 7.1–7.4, 8.2; EnhancedDerivedSheaves §§E5:abstract.2, E5:abstract.6, E5:presentability.2;
+§§1.5, 3.5, 5.1, 6.1, 7.1–7.4, 8.2; EnhancedDerivedSheaves §§E5:abstract.2, E5:abstract.7, E5:presentability.2;
 GeneralizedCohomology §2.11 (for §4.6); Tau Ceti `TauCeti.Biequivalence`; Mathlib `Bicategory.Opposite.bicategory`,
 `CategoryTheory.Bicategory.Adjunction`, `CategoryTheory.Pseudofunctor`, `CategoryTheory.Pseudofunctor.mapAdjunction`.
 
@@ -1196,7 +1196,7 @@ Sections stated here at the generality of another roadmap. §§1.4, 1.7 and 4.1 
 2-categories and symmetric monoidal presentable n-categories, at the generality of PresentableNCategories, which does
 not state them; they belong with that roadmap's Layers 1, 6 and 7. The opposite symmetric monoidal structure, the
 commutative coalgebras of a symmetric monoidal ∞-category, the lax structure on the opposite of a left adjoint of a
-symmetric monoidal functor and the lax internal dual are stated by EnhancedDerivedSheaves §E5:abstract.6, which the
+symmetric monoidal functor and the lax internal dual are stated by EnhancedDerivedSheaves §E5:abstract.7, which the
 Conventions and §§4.2, 4.3 and 4.5 above cite.
 
 Coincidences and deferrals:
@@ -1318,7 +1318,7 @@ Coincidences and deferrals:
 - §E1.3 (*enhancedDerived*) and §E5:abstract.4 (*derivedTensor_symmetricMonoidal*): the derived ∞-category `D(R)` of a
   commutative ring with its symmetric monoidal structure (Conventions, §§1.8, 5.5).
 - §E5:abstract.2 (*commutativeAlgebras*, *moduleObjects*, *extensionScalars*): commutative algebras and modules.
-- §E5:abstract.6 (*oppositeSymmetricMonoidal*, *commutativeCoalgebras*, *oplaxLeftAdjoint*, *internalDualLax*): for
+- §E5:abstract.7 (*oppositeSymmetricMonoidal*, *commutativeCoalgebras*, *oplaxLeftAdjoint*, *internalDualLax*): for
   symmetric monoidal ∞-categories C and D, the opposite `Cᵒᵖ` is symmetric monoidal with the tensor product of C on
   objects, through the involution of `Cat∞` (HA Remark 2.4.2.7, p. 294), and the commutative coalgebras of C are
   `CAlg(Cᵒᵖ)ᵒᵖ`, the commutative analogue of the associative coalgebras `Alg(Cᵒᵖ)ᵒᵖ` of HA Remark 5.2.2.19, p. 828;

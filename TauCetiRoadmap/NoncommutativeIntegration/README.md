@@ -258,7 +258,7 @@ rearrangement formula `τ(|x|^p)=∫₀^∞ μ_s(x)^p ds`. The variant with `g(s
 followed by the limit r↑p (Fack–Kosaki, proof of Theorem 4.9(iii)) is the Haagerup-space
 argument of §3.3, where `∫₀^∞ μ_s(x)^p ds` diverges. Pointwise `μ_(s+t)` bounds alone do not
 give these constants.
-*Needs:* §1.1; VonNeumannAlgebras V2 (the amplification tensor product); OperatorTheory/Majorization
+*Needs:* §1.1; VonNeumannAlgebras Layer 2 (the amplification tensor product); OperatorTheory/Majorization
 MAJ-A28 and MAJ-A31 for the matrix Check; Fack–Kosaki, §4.
 
 **Checks.**
@@ -528,6 +528,40 @@ Schatten interpolation through the matrix identification.
   √N, consistent with the value 1 and showing that the bound is not sharp; the pairs (p_j,q_j)
   are interpolated together, never one exponent at a time.
 
+### 2.7 The strip Poisson formula and boundary estimates
+
+For the vertical strip, put
+`P(u,t) = sin(πu)/(2(cosh(πt)−cos(πu)))` for `0<u<1`. At `z=u+iv` the left and right
+boundary measures have densities `P(u,t−v)` and `P(1−u,t−v)` with respect to Lebesgue measure.
+Prove positivity, masses `1−u` and `u`, and membership in every `Lʳ(ℝ)`, `1≤r≤∞`.
+For every bounded continuous Banach-valued function on the closed strip, holomorphic inside,
+recover `f(z)` as the sum of the two Bochner integrals of `f(it)` and `f(1+it)` against these
+measures. Pull back normalized circle measure under the strip-to-disc map centred at z.
+The two ends of the strip correspond to points of circle measure zero, so radial approximation
+and bounded convergence suffice there. Apply continuous linear functionals for the vector formula.
+
+For an admissible bounded-boundary function on a complex Banach couple, write
+`bⱼ(t)=‖f(j+it)‖_(Eⱼ)`, `K₀=P(θ,·)`, `K₁=P(1−θ,·)` and `w₀=1−θ, w₁=θ`. Prove
+
+> `log ‖f(θ)‖_[E₀,E₁]_θ ≤ ∫ K₀ log b₀ + ∫ K₁ log b₁`.
+
+Use the extended logarithm at zero. Equivalently, replace each `log bⱼ` on the right by
+`log(bⱼ+ε)`, exponentiate and take the infimum over `ε>0`. A continuous majorant φ of the
+boundary logarithms on the circle bounds the logarithm of the interpolation norm by the circle
+average of φ. Near the two ends of the strip the majorants can be taken constant on arcs of
+arbitrarily small measure.
+[Harmonic majorants for the complex method](https://github.com/TauCetiProject/TauCeti/pull/56741)
+
+Jensen on the probability densities `Kⱼ/wⱼ` gives
+`‖f(θ)‖_[E₀,E₁]_θ ≤ (∫ K₀ b₀ / w₀)^w₀ (∫ K₁ b₁ / w₁)^w₁`.
+For `bⱼ∈L^(qⱼ)(ℝ)`, `1≤qⱼ≤∞`, Hölder and weighted AM–GM give the bound
+`‖K₀‖_(q₀′) ‖b₀‖_(q₀) + ‖K₁‖_(q₁′) ‖b₁‖_(q₁)`.
+
+*Needs:* §2.3; Mathlib disc Poisson formula, Bochner integration, Jensen and Hölder.
+
+**Check.** On the constant scalar couple, `f(z)=a^z` with `a>1` has boundary norms 1 and a.
+The logarithmic estimate is an equality, with value `θ log a` at θ.
+
 ### Examples
 
 - (L¹(M,τ),M) for M=M_d(ℂ): every interpolation space is M_d(ℂ) with a Schatten norm, and the
@@ -660,7 +694,7 @@ corners: `Lp(eMe)=eLp(M)e` for a projection e∈M (Hiai, Remark 11.31). Prove th
 right supports of every finite-p element are σ-finite projections, and the identity
 `Lp(M)=⋃_e eLp(M)e` over σ-finite projections e, with compatible embeddings and norms of the
 corners.
-*Needs:* §3.1–§3.3; VonNeumannAlgebras V4.Core, V5 and Layer 11 (standard form); Hiai, §11.2.
+*Needs:* §3.1–§3.3; VonNeumannAlgebras V4.Core, Layer 5 and Layer 11 (standard form); Hiai, §11.2.
 
 **Checks.**
 - Duality at p=1: `L¹(M)*=M` by `tr_H(hx)=ω(x)` for h=h_ω, which is the predual pairing of §3.2;
@@ -802,7 +836,7 @@ with density of simple tensors, the norm formula `‖f‖^p=∫‖f(ω)‖_p^p d
 conditional expectations in the Ω variable and with finite sign averages. Prove the
 finite-matrix version `Lp(M_n(M))=Lp(M_n(ℂ)⊗̄M)` and the row and column versions used in
 Layer 6.
-*Needs:* §3.4, §3.5, §4.3; VonNeumannAlgebras V2 and Layer 11 (tensor-product weights); Mathlib
+*Needs:* §3.4, §3.5, §4.3; VonNeumannAlgebras Layer 2 and Layer 11 (tensor-product weights); Mathlib
 `MeasureTheory.Lp`; Pisier–Xu, *Non-Commutative Lp-Spaces*, §3.
 
 **Checks.**
@@ -839,7 +873,7 @@ restricts to σ^φ on M, fixes each `λ(g)`, and that `σ^φ̂_g=Ad λ(g)` for g
 0≤θ<2π, so f(1)=0, put `a_n=2^n b_n` and `φ_n(x)=φ̂(e^(−a_n)x)`. Prove that b_n lies in the
 centre of the centralizer of φ̂, derive `σ^(φ_n)_t=Ad(e^(−ita_n))∘σ^φ̂_t` and its period
 `2^(−n)`, and set `R_n=R_(φ_n)`, the centralizer (Haagerup–Junge–Xu, Lemma 2.4(i)).
-*Needs:* VonNeumannAlgebras V8 (discrete crossed products and the canonical expectation) and
+*Needs:* VonNeumannAlgebras Layer 8 (discrete crossed products and the canonical expectation) and
 Layer 11 (modular groups, Connes cocycles); Haagerup–Junge–Xu, §2.
 
 **Checks.**
@@ -911,7 +945,7 @@ the p_i-corner inclusions `Lp(p_iRp_i)=p_iLp(R)p_i` of §3.4 before claiming the
 1-complementation, and prove that the embeddings and finite-corner approximations agree on
 overlaps. The index set need not be a sequence; finite does not mean finite-dimensional, and
 nothing here asserts hyperfiniteness.
-*Needs:* §3.4, §5.3; VonNeumannAlgebras V5; Haagerup–Junge–Xu, Remark 2.8.
+*Needs:* §3.4, §5.3; VonNeumannAlgebras Layer 5; Haagerup–Junge–Xu, Remark 2.8.
 
 **Checks.**
 - M=ℓ∞(I) for uncountable I: the σ-finite corners are `ℓ∞(J)` for countable J⊆I, directed by
@@ -946,7 +980,7 @@ reduction `[[0,x],[x*,0]]` of nonselfadjoint elements; pass to arbitrary Haageru
 approximates a general finite algebra by matrix algebras. In `Suggested.lean`,
 `matrix_ball_carlen_lieb_low` and `matrix_ball_carlen_lieb_high` state the two inequalities on
 `CStarMatrix (Fin d) (Fin d) ℂ` with the gauge `matrixLpGauge`, for every d.
-*Needs:* §2.5, §3.3, §3.4, §5.3; CStarAlgebras C4; BanachSpaceTheory B2; Mathlib
+*Needs:* §2.5, §3.3, §3.4, §5.3; CStarAlgebras Layer 4; BanachSpaceTheory B2; Mathlib
 `UniformConvexSpace`; Ricard–Xu, §§1–2; Hiai, Propositions 5.11 and 11.26.
 
 **Checks.**
@@ -997,7 +1031,7 @@ the same norm `(∑‖a_k‖₂²)^(1/2)`. In `Suggested.lean`, on `CStarMatrix 
 `matrixLpGauge p x` is `tr(|x|^p)^(1/p)` with the unnormalized trace, `columnSquare a` and
 `rowSquare a` are the two square functions, and `rowColumnSumGauge p a` is the sum norm
 `inf_(a=b+c)(C_p(b)+R_p(c))`.
-*Needs:* §1.5, §2.5, §3.4, §4.3, §4.4; VonNeumannAlgebras V2; CStarAlgebras C3 and C5;
+*Needs:* §1.5, §2.5, §3.4, §4.3, §4.4; VonNeumannAlgebras Layer 2; CStarAlgebras Layer 3 and Layer 5;
 Mathlib `CStarMatrix`, `CFC.sqrt`, `CFC.nnrpow`, `Matrix.trace`; Pisier–Xu 1997, §1.
 
 **Checks.**
@@ -1085,7 +1119,7 @@ Identify the commutative specialization with the classical scalar and Hilbert-sp
 Khintchine inequality. In `Suggested.lean`, `matrix_khintchine_one` states the inequality on
 `CStarMatrix (Fin d) (Fin d) ℂ` with `(√3)⁻¹·rowColumnSumGauge 1 a≤randomSumGauge 1 a≤rowColumnSumGauge 1 a`
 for every d, n and a.
-*Needs:* §2.1 (p=1 duality), §6.1, §6.2; CStarAlgebras C3; VonNeumannAlgebras V4.Core; Pisier,
+*Needs:* §2.1 (p=1 duality), §6.1, §6.2; CStarAlgebras Layer 3; VonNeumannAlgebras V4.Core; Pisier,
 GT, §9; Haagerup–Musat 2007, §2.
 
 **Checks.**
@@ -1298,7 +1332,7 @@ and 6.12). Apply the finite-tracial estimates of §7.3 on each R_m and pass to t
 and Burkholder–Gundy hold for the state-preserving nontracial filtration with the same constants
 (Haagerup–Junge–Xu, Theorem 6.8); the contractions preserve the martingale decompositions in
 the low-p sum norm.
-*Needs:* §5.1–§5.3, §7.3, §8.1; VonNeumannAlgebras V8; Haagerup–Junge–Xu, §6.
+*Needs:* §5.1–§5.3, §7.3, §8.1; VonNeumannAlgebras Layer 8; Haagerup–Junge–Xu, §6.
 
 **Checks.**
 - Commutation witness on a covariant generator: `Ê_n(xλ(g))=E_n(x)λ(g)` and
@@ -1524,6 +1558,9 @@ Item 9: the scalar Riesz–Thorin theorem.
 
 ## References
 
+- T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+  Lemmas C.2.9–C.2.10 and Corollary C.2.11, pp. 544–545, for the strip kernels and boundary
+  estimates in §2.7. [Published volume](https://doi.org/10.1007/978-3-319-48520-1)
 - Bergh–Löfström, *Interpolation Spaces: An Introduction*, Springer 1976 (cited by locator):
   §1.3 for Lorentz spaces; §§2.3 and 3.1 for couples and the K-functional; Theorems 3.1.2 and
   3.4.1 for the real method; §4.1 and Theorems 4.1.2, 4.3.1, 4.5.1 and 4.6.1 for the complex
