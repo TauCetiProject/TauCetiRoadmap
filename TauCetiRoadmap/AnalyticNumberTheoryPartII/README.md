@@ -1770,7 +1770,7 @@ For the canonical `β-scaling` measure on `A_f`, `β>0`, compare positive-ration
 
 See [117][R117], §1 ratio-set definition, p.2.
 
-*Needs:* §6.2; VonNeumannAlgebras V8 and V11; `MeasureTheory.Measure.rnDeriv`.
+*Needs:* §6.2; VonNeumannAlgebras Layers 8 and 11; `MeasureTheory.Measure.rnDeriv`.
 
 ### 6.6 Finite spectral determinant benchmark
 
@@ -2812,7 +2812,7 @@ The intended interface is:
 
 See Neshveyev, [Ergodicity of the action of the positive rationals on the group of finite adeles][R114], corollary proof, p.3; and [Von Neumann algebras of the Bost–Connes type][R117], §1, pp.1–2 and Theorem 2.1, p.3. These sources prove the arithmetic application. The general classification and flow-of-weights contracts come from VonNeumannAlgebras V11, with the convention adapter above.
 
-*Needs:* VonNeumannAlgebras V0–V4, V8, V10.ModularTheory, V10.KMS, V10.AffineHecke and V11; §6.5; the BC expectation/compression construction; the arithmetic ergodicity and full-ratio-set proofs.
+*Needs:* VonNeumannAlgebras Layers 0–4, 8, §V10.ModularTheory, §V10.KMS, §V10.AffineHecke and Layer 11; §6.5; the BC expectation/compression construction; the arithmetic ergodicity and full-ratio-set proofs.
 
 ### 6.42 The critical KMS factors have type III₁
 
@@ -3090,7 +3090,7 @@ On `ℓ²(ℕ≥1)`, `Hε_n=(log n)ε_n`, so `exp(−βH)` has positive-integer-
 
 ### Dependencies
 
-Mathlib Hecke and `C⋆-algebra`, Hilbert-space and measure tools where available; the exact positive-functional representation in the boundary section; ProfiniteArithmetic Layer 0, RestrictedProducts, GlobalNumberFields Layer 4 and the restricted-product Haar measures of §5.3f. The BC universal completion, dilation-corner comparison and expectation-state comparison are local proof targets; crossed products, the amenable norm comparison, the reduced expectation and the dense-core KMS criterion come from OperatorAlgebraDynamics `D1`, `D2` and `D7`. AmenableGroups Layer 6 supplies amenability of `Q_+×`. VonNeumannAlgebras V0–V4, V8 and V10–V11 supply the measured operator foundations, modular theory and ratio-set/flow classification; its V10.Hecke and V10.AffineHecke supply the Hecke pair, the complex Hecke algebra, its regular representations and the Haar corner state, V10.AffineAP the progression prime theorem, and V10.AffineType the Haar ergodicity, freeness, `β=1` state identification and type III statements that are the `β=1` instances of §§6.9, 6.33, 6.41 and 6.42. FuchsianOrbifolds Layers 0–2, 4 supply the compact quotient and area formula; DifferentialGeometry Layer `12` supplies the metric measure and Green identity, with the opposite Laplacian sign. ComplexKahlerGeometry K5a supplies the closed-manifold realization and spectrum; the closed-manifold scalar comparison compares its trivial complex line bundle with scalar `L²`, the energy form and negative div grad. The local explicit-kernel comparison, Gaussian orbital trace, full heat expansion and Weyl adapters above provide the additional hyperbolic analysis. Layer 4 Barnes G normalizes the identity determinant factor.
+Mathlib Hecke and `C⋆-algebra`, Hilbert-space and measure tools where available; the exact positive-functional representation in the boundary section; ProfiniteArithmetic Layer 0, RestrictedProducts, GlobalNumberFields Layer 4 and the restricted-product Haar measures of §5.3f. The BC universal completion, dilation-corner comparison and expectation-state comparison are local proof targets; crossed products, the amenable norm comparison, the reduced expectation and the dense-core KMS criterion come from OperatorAlgebraDynamics `D1`, `D2` and `D7`. AmenableGroups Layer 6 supplies amenability of `Q_+×`. VonNeumannAlgebras Layers 0–4, 8 and 10–11 supply the measured operator foundations, modular theory and ratio-set/flow classification; its V10.Hecke and V10.AffineHecke supply the Hecke pair, the complex Hecke algebra, its regular representations and the Haar corner state, V10.AffineAP the progression prime theorem, and V10.AffineType the Haar ergodicity, freeness, `β=1` state identification and type III statements that are the `β=1` instances of §§6.9, 6.33, 6.41 and 6.42. FuchsianOrbifolds Layers 0–2, 4 supply the compact quotient and area formula; DifferentialGeometry Layer `12` supplies the metric measure and Green identity, with the opposite Laplacian sign. ComplexKahlerGeometry K5a supplies the closed-manifold realization and spectrum; the closed-manifold scalar comparison compares its trivial complex line bundle with scalar `L²`, the energy form and negative div grad. The local explicit-kernel comparison, Gaussian orbital trace, full heat expansion and Weyl adapters above provide the additional hyperbolic analysis. Layer 4 Barnes G normalizes the identity determinant factor.
 
 ## Downstream consumers
 

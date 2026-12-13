@@ -678,7 +678,7 @@ The construction has the following API.
 
 Paired vertical and circular sides are absent from the true boundary integral. The top contribution is −i∫₀ᵐ∂zF(x+iY)dx.
 
-*Needs:* §2.2; §2.1; §1.2; FuchsianOrbifolds Layer 1; DifferentialGeometry §§5.3, 5.5 and 5.6.3.
+*Needs:* §2.2; §2.1; §1.2; FuchsianOrbifolds Layer 1; DifferentialGeometry §§5.3, 5.5a, 5.5b and 5.6.3.
 
 ### 5.2 Nielsen-core Stokes formula
 
@@ -694,7 +694,7 @@ For λ=0, the width-m mean a(Y)=∫₀ᵐF(x+iY)dx satisfies a″(Y)=0 and the f
 
 The coefficient is λ/2, not λ or λ/(2i). For F=1 and λ=0 both sides vanish while I_A(1)=πℓ_A. No division by λ occurs in the harmonic branch.
 
-*Needs:* §5.1; §2.1; Mathlib `UpperHalfPlane.volume_def`; DifferentialGeometry §§5.3, 5.5 and 5.6.3; AnalyticNumberTheoryPartI §2.1.
+*Needs:* §5.1; §2.1; Mathlib `UpperHalfPlane.volume_def`; DifferentialGeometry §§5.3, 5.5a, 5.5b and 5.6.3; AnalyticNumberTheoryPartI §2.1.
 
 ### 5.3 Completed critical-line specialization
 

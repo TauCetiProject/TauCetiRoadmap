@@ -937,7 +937,7 @@ outside these hypotheses.
   second slot would break the adjoint relation `⟨iPu, v⟩ = ⟨u, −iP†v⟩`.
 
 *Needs:* Layers 2.6, 4.1–4.3; PseudodifferentialOperators P5 and P7; ComplexKahlerGeometry K5a;
-TopologicalKTheory T6.8; OperatorKTheory K4.1; SmoothBundlesConnections B3–B4 principal and
+TopologicalKTheory T6.8; OperatorKTheory K4.1; SmoothBundlesConnections Layers 3–4 principal and
 associated bundles.
 
 ### Examples
@@ -1350,7 +1350,7 @@ Hirzebruch–Riemann–Roch and the genus dictionary.
   = −*dy = dx`.
 
 *Needs:* Layers 2.5, 6.1 and 7.3; ComplexKahlerGeometry K5 and K7; CharacteristicClasses C1.4–C1.6
-and C4; SmoothBundlesConnections B6; GeometricTopology Layer 1 and its contract
+and C4; SmoothBundlesConnections Layer 6; GeometricTopology Layer 1 and its contract
 `gap:smooth-surface-classification`.
 
 ### 7.5 Twisted spin Dirac operators and Rokhlin's theorem (I7.5)
