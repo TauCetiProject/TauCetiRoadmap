@@ -642,6 +642,54 @@ The generic tensor/equivariantization constructions of 0.1–0.4 precede these
 conditional VOA applications. Sources: HKL 3.2 proof, (3.13)–(3.17),
 Remark 3.3 and Theorems 3.4–3.5.
 
+For a separate conditional source route on the existing actual VOA-action
+carriers, record McRae,
+*Twisted modules and G-equivariantization in logarithmic conformal field theory*,
+arXiv:1910.13226, Theorems 4.14–4.15 and 4.17. Let A be a simple vertex
+operator superalgebra and Γ an actual finite subgroup of Aut(A) containing
+its parity automorphism. Supply an abelian category C of strongly-graded
+generalized A^Γ-modules which contains A and has the specified HLZ vertex
+tensor structure. Define Rep_C A using actual unital, associative A-actions
+on objects of C. It is not an arbitrary numerical model, nor is an action
+alone its analytic module dictionary. Propositions 4.11 and 4.13 and Theorem 4.14 compare
+categorical twisting with the actual g-twisted fields on these same objects;
+retain their intertwiner, branch, grading, lower-truncation and analytic
+associativity inputs. In particular μ_W(g⊠id) M_(A,W)=μ_W, while
+T_g precomposes the action with g⁻¹ and sends the h-sector to ghg⁻¹.
+
+Theorem 4.15 decomposes Rep_C A into its Γ-twisted sectors and supplies
+a braided Γ-crossed supercategory. Theorem 4.17 gives the braided tensor
+equivalence C ≃ (Rep_C A)^Γ by induction A⊠−, with quasi-inverse given by
+Γ-fixed points. Compare the actual unit and counit, including
+Ψ_W=μ_W(id_A⊠ι_(W^Γ)), all morphisms and tensor/braiding maps. The source
+uses parity-compatible equivariant objects φ_W(P_A)=P_W. For the ordinary
+even specialization take pure-even carriers and morphisms; the resulting
+braided Γ-crossed category is not automatically fusion. The action's
+source tensorator points T_g(X⊠_A Y)→T_g(X)⊠_A T_g(Y), so compare its
+inverse with 0.1's tensorator convention and preserve the full coherence.
+The neutral sector is the local-module category after the same handedness
+comparison; an ordinary braiding on every twisted sector is not asserted.
+
+*Needs:* the actual C/A-action and twisted-field carriers from the VOA
+supplier, with the full conditions above; 0.1 for coherent actions. Compare
+Layer 3's structural diagrams without importing its fusion hypotheses:
+construct the ordinary pure-even crossed carrier for this supplied C. Full
+supercategory constructions retain their separate TannakianCategories owner.
+No rigidity or semisimplicity
+of all C is required for this source route. Its categorical Theorem 3.3
+nevertheless requires A's normalized self-duality, dimension |Γ| and
+averaging/projection inputs; Theorem 4.15 supplies them using DLM, McRae
+and KO results whose external proofs are not newly qualified here. Do not
+replace an abstract nonfaithful G by its image Γ without a separate comparison
+of equivariant data. The source's noncommuting twisted-intertwiner comparison
+with other definitions remains limited as in Remark 4.16. C₂-cofiniteness
+and strong rationality occur only in the separate 4.20/4.23 applications;
+this route neither constructs the given HLZ category nor proves general
+orbifold rationality. Existing ordinary/generalized/logarithmic targets and
+all their hypotheses remain unchanged. The selected public HTML proofs
+were read, including 4.14/4.17 and the algebraic details in Appendix B;
+Appendix A's full crossed-coherence proof, diagram visuals, external proofs,
+native adapters and a PDF/journal-page dictionary remain unqualified.
 **Regular algebra orientation.** For the finite-dimensional
 representation carrier Rep_k(G), use the function algebra A=k^G over a field k with
 pointwise multiplication and unit. Fix the structural left action
@@ -844,3 +892,6 @@ Use existing Representation and group algebra APIs for Rep_k(G).
 - [HKL] Y.-Z. Huang, A. Kirillov Jr. and J. Lepowsky, *Braided tensor
   categories and extensions of vertex operator algebras*, arXiv:1406.3420v1:
   Definition 3.1, Theorems 3.2/3.4/3.5.
+- [McRae] R. McRae, *Twisted modules and G-equivariantization in
+  logarithmic conformal field theory*, arXiv:1910.13226:
+  Assumption 3.1, Theorems 3.3, 4.14–4.15 and 4.17, Remark 4.16.
