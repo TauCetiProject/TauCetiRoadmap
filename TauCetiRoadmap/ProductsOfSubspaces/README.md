@@ -142,14 +142,23 @@ finite boundary prove
 
     ∂(X + Y) + ∂(X ∩ Y) ≤ ∂X + ∂Y.
 
-Choose a nonzero linear functional `ℓ : M → K`. Write `X★` for the
-orthogonal complement of `XS` under the nondegenerate pairing
-`(x,y) ↦ ℓ(xy)`. Prove `∂X★ ≤ ∂X` for finite boundary and
-`X★★ = sat(X)` for finite-dimensional `X`. Work with the saturated
-finite-dimensional spaces `X = sat(X)` and their duals. These duals
-have finite codimension even when `M/K` has infinite degree. Prove
-closure under intersections and `(X + Y)★★`, and show that duality
-is involutive and preserves both boundary and stabilizing scalars.
+For each nonzero `K`-linear functional `ℓ : M → K`, write `X★` for
+the orthogonal complement of `XS` under the nondegenerate pairing
+`(x,y) ↦ ℓ(xy)`. Prove the duality statements for every such `ℓ`.
+The dual can vary with `ℓ`, while saturation and boundary depend only
+on `X` and `S`. Prove `∂X★ ≤ ∂X` for finite boundary and
+`X★★ = sat(X)` for finite-dimensional `X`.
+
+Work with the family of saturated finite-dimensional spaces
+`X = sat(X)` and their duals. These duals have finite codimension
+even when `M/K` has infinite degree. Prove closure under intersections
+and `(X + Y)★★`, and show that duality is involutive and preserves
+both boundary and stabilizing scalars on this family.
+
+Show that every nonzero proper member has positive boundary. For
+finite-dimensional `X`, a zero boundary gives `XS = X`, hence
+`S ⊆ H(X)`. Since `K(S) = M`, this forces `X = 0` or `X = M`.
+Use duality for the infinite-dimensional members.
 
 Prove the properness criterion of [BSZ, Lemma 12]. If `X` is
 finite-dimensional, `∂X < dim S`, `0 ≠ x ∈ X ∩ Y` and `X` embeds
@@ -157,22 +166,38 @@ linearly in `Y★`, then `(X + Y)★★ ≠ M`. Indeed, pairing with `XS`
 maps `Y★` into the linear dual of `XS ⧸ xS`, of dimension less than
 `dim X`. The kernel `(X + Y)★` is therefore nonzero.
 
-**Kernels [BSZ, §3].** For each positive boundary value below
-`dim S − 1`, choose a space of least dimension with this boundary
-and rescale it to contain `1`. Such a kernel is finite-dimensional
-by duality. Prove that the kernels are intermediate fields strictly
-containing `K`, nested in decreasing order as the boundary increases,
-and that each stabilizes every space of its boundary [BSZ, Theorem 15].
+**Kernels [BSZ, §3].** List in increasing order the positive boundary
+values `λᵢ < dim S − 1` attained by saturated finite-dimensional
+subspaces of `M` and their duals. An `i`-kernel is a member of this
+family of least dimension among those with boundary `λᵢ`. Every
+infinite-dimensional member has a finite-dimensional dual with the
+same boundary. Thus the saturated finite-dimensional spaces alone
+determine the boundary values and kernels, independently of `ℓ`.
 
-For the least positive boundary, intersect a space `X` of that boundary
-with `xF₁`, where `F₁` is the first kernel and `0 ≠ x ∈ X`. The
-properness criterion and submodularity force the intersection to have
-the same boundary. Minimality gives `xF₁ ⊆ X`. For each successive
-kernel prove containment in its predecessor, the field property, then
-stabilization [BSZ, Propositions 20–22].
+For each `i`, rescale an `i`-kernel to obtain `Fᵢ` containing `1`.
+Prove that the `Fᵢ` are intermediate fields strictly containing `K`,
+nested in decreasing order as the boundary increases, and that `Fᵢ`
+stabilizes every member of the family with boundary `λᵢ`
+[BSZ, Theorem 15].
 
-If `ST ≠ M` has small growth, `sat(T)` is nonzero and proper. A zero
-boundary would put `S` in its stabilizer, contradicting `K(S) = M`.
+For a member `X` with boundary `λ₁`, take `0 ≠ x ∈ X` and intersect
+`X` with `xF₁`. The properness criterion and submodularity force the
+intersection to have boundary `λ₁`. Minimality gives `xF₁ ⊆ X`.
+For each successive kernel prove containment in its predecessor,
+the field property, then stabilization [BSZ, Propositions 20–22].
+
+For the field property [BSZ, Proposition 21], fix `0 ≠ x ∈ Fᵢ`.
+By saturation it suffices to show `xFᵢS ⊆ FᵢS`. If this fails, take
+`y ∈ xFᵢS ∖ FᵢS` and choose a new functional `ℓ` vanishing on `FᵢS`
+with `ℓ(y) = 1`. For this choice `1 ∈ Fᵢ★` and `x ∉ Fᵢ★`.
+
+Put `Z = (Fᵢ + Fᵢ★)★★`. The properness criterion gives `Z ≠ M`,
+so `0 ≠ Z★ ⊆ Fᵢ`. Since each earlier `Fⱼ` strictly contains `Fᵢ`,
+minimality gives `∂Z = ∂Z★ ≥ λᵢ`. Submodularity now forces
+`∂(Fᵢ ∩ Fᵢ★) ≤ λᵢ`, impossible for a nonzero member of the family
+strictly contained in `Fᵢ`.
+
+If `ST ≠ M` has small growth, `sat(T)` is nonzero and proper.
 Thus `0 < ∂sat(T) ≤ ∂T < dim S − 1`. The smallest kernel stabilizes
 `sat(T)` and therefore `ST`.
 
@@ -298,7 +323,7 @@ rationals. The product bounds require no hypothesis on exponentials.
 - [HLX] Xiang-Dong Hou, Ka Hin Leung and Qing Xiang,
   [*A Generalization of an Addition Theorem of Kneser*](https://doi.org/10.1006/jnth.2002.2793),
   *Journal of Number Theory* 97 (2002), 1–9.
-  [Author's copy](https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/a/6387/files/2017/08/Kneser-167tfeu.pdf),
+  [PDF](https://bpb-us-w2.wpmucdn.com/sites.udel.edu/dist/a/6387/files/2017/08/Kneser-167tfeu.pdf),
   Lemma 2.1 and Theorem 2.4.
 - [EKL] Shalom Eliahou, Michel Kervaire and Cédric Lecouvey,
   [*On the product of vector spaces in a commutative field extension*](https://arxiv.org/abs/0802.4186),

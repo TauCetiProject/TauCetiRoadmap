@@ -25,7 +25,8 @@ theorem kneser (A B : Submodule K L) [FiniteDimensional K A] [FiniteDimensional 
       Module.finrank K (A * B) + Module.finrank K ((A * B) / (A * B)) := by
   sorry
 
-/-- §3.1. In prime degree the only possible stabilizers are the base and ambient fields. -/
+/-- §3.1. If `d = [L : K]` is prime, then nonzero `K`-subspaces `A` and `B` satisfy
+`min(d, dim A + dim B − 1) ≤ dim AB`. -/
 theorem prime_degree [FiniteDimensional K L] (hd : (Module.finrank K L).Prime)
     (A B : Submodule K L) (hA : A ≠ ⊥) (hB : B ≠ ⊥) :
     min (Module.finrank K L) (Module.finrank K A + Module.finrank K B - 1) ≤
