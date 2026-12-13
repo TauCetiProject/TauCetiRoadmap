@@ -1,11 +1,15 @@
 import Mathlib
 import TauCeti.LinearAlgebra.Projectivization.AffineChart
 import TauCeti.LinearAlgebra.Projectivization.ZeroLocus
+import TauCeti.RingTheory.GradedAlgebra.HilbertSeries.RegularElement
+import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 import TauCeti.RingTheory.GradedAlgebra.Quotient
 import TauCeti.RingTheory.MvPolynomial.Dehomogenization
 import TauCeti.RingTheory.MvPolynomial.Groebner.Basic
 import TauCeti.RingTheory.MvPolynomial.Groebner.Reduced
+import TauCeti.RingTheory.MvPolynomial.Finrank
 import TauCeti.RingTheory.MvPolynomial.Ideal
+import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Multiplicity
 
 /-!
 # Gröbner bases, elimination and Bézout's theorem: suggested statements
@@ -30,18 +34,19 @@ for reduced Gröbner bases `totalDegree_le_of_isReducedGroebnerBasis_of_isHomoge
 `finrank_quotient_eq_prod_totalDegree`; and Bézout's theorem for plane curves `bezout_plane` with
 the bound `ncard_projectiveZeroLocus_le_mul` over any field. The other statements with `sorry`
 support them: the remainder `0` as a `t`-representation (1.1), the Hilbert polynomial of the
-polynomial ring (4.1), the Hilbert function modulo one regular form (6.1), and the multiplicity
+polynomial ring (4.1), and the multiplicity
 of a projective point in any chart and in any linear chart, with its comparison, for two
 relatively prime forms in three variables, with the length of the quotient of the local ring of
 the chart by the two dehomogenized equations (6.4).
 
-Ten statements are proved here; they are API and not targets:
+Eleven statements are proved here; they are API and not targets:
 `MonomialOrder.HasTRepresentation.mono`, `MonomialOrder.HasTRepresentation.add`,
 `MonomialOrder.HasTRepresentation.monomial_mul`,
 `mem_radical_iff_map_rename_some_sup_span_eq_top`, `isReducedGroebnerBasis_singleton_one_iff`,
 `hilbertPolynomial_eq_of_eventually_eq`,
 `projectiveZeroLocus_span_range_eq_complexProjectiveZeroLocus`,
-`mk_mem_projectiveZeroLocus_iff`, `mem_affineOpen_chartIndex` and
+`mk_mem_projectiveZeroLocus_iff`, `hilbertFunction_sup_span_singleton_add` (the Hilbert
+function modulo one regular form), `mem_affineOpen_chartIndex` and
 `projectivePointMultiplicity_eq_zero_of_notMem`.
 
 The specialization of a resultant into an algebraically closed field (2.1) is not stated here:
@@ -53,21 +58,25 @@ representation and the Gröbner test by disjoint leading monomials of Layer 1; t
 two specializations (the form of the consumed statement used in 2.2), the corollary for a
 constant leading coefficient and the geometric extension theorem of Layer 2; radical membership
 for a generating set and its Gröbner decision in Layer 3; the Hilbert function of the polynomial
-ring, the existence of the Hilbert polynomial, Krull dimension by independent variables (a step of
-the route of 4.3), the degree bound for the Hilbert polynomial, the affine-cone form of the
+ring, Krull dimension by independent variables (a step of the route of 4.3), the affine-cone
+form of the
 projective weak Nullstellensatz and the vanishing criterion over an algebraically closed field in
 Layer 4; the cone families of 5.3 and the extended order, the small weights and the passage to the
 reduced basis of 5.4, which are steps of the routes of Layer 5; and, in Layer 6, the degrees
-below the degree of a regular form, the Hilbert series of a quotient by a regular sequence of
-forms (a step of the routes of 6.3 and 6.5), the regularity of forms with a finite quotient
-(consumed from another roadmap), the count with multiplicity, the count of distinct solutions,
-the Hilbert function of two relatively prime forms and the affine bound.
+below the degree of a regular form, the regularity of forms with a finite quotient (consumed
+from another roadmap), the count with multiplicity, the count of distinct solutions, the Hilbert
+function of two relatively prime forms and the affine bound. Three statements of the README are
+Tau Ceti's and are cited there, not restated: the existence of the Hilbert polynomial with its
+degree bound (`TauCeti.GradedModule.hilbertSerre_field`, 4.1), the powers of the variables in an
+ideal without projective zeros (`TauCeti.exists_homogeneous_coordinate_certificate`, 4.4), and
+the Hilbert series of a quotient by a weakly regular sequence of forms
+(`TauCeti.GradedAlgebra.mk_finrank_quotientPiece_of_isWeaklyRegular`, 6.1).
 
 After each layer, under a line comment, `#check` pins the Mathlib lemmas, and the lemmas of the
 Tau Ceti modules imported here, whose exact form a route of that layer depends on. Tau Ceti lemmas
 of modules that no statement of this file needs are named, with their files, in the docstrings of
 the statements whose routes use them; among them are the theorems on lengths of quotients by two
-equations of `TauCeti/RingTheory/Intersection.lean`, which are stated for Mathlib's
+equations of `TauCeti/RingTheory/Intersection/Basic.lean`, which are stated for Mathlib's
 `Module.length` and define nothing.
 
 Conventions. Polynomials are Mathlib's `MvPolynomial`; leading monomials and coefficients are
@@ -84,12 +93,23 @@ its line, as in Tau Ceti's `TauCeti.complexProjectiveZeroLocus`
 
 The declarations live in the namespace `TauCetiRoadmap.GroebnerEliminationAndBezout`; in Tau Ceti
 they belong to the namespace `TauCeti`. The Hilbert function, through Tau Ceti's
-`TauCeti.GradedAlgebra.quotientPiece`, and the multiplicity of a point are verbatim local copies
-of the definitions of MacaulayHilbertFunctions (Conventions, item 3) and of
+`TauCeti.GradedAlgebra.quotientPiece`, is a verbatim local copy of the definition of
+MacaulayHilbertFunctions (Conventions, item 3). The multiplicity of an affine point is Tau Ceti's
+`MvPolynomial.pointMultiplicity`
+(`TauCeti/RingTheory/MvPolynomial/ZeroDimensional/Multiplicity.lean`), the definition of
 ZeroDimensionalIdeals 2.1. The Hilbert polynomial is that of GroebnerGeometry 4.9, which defines
 it in words. This file has no definition of it: the theorems of Layer 4 are stated for every
 `P : ℚ[X]` whose values are those of the Hilbert function in all large degrees, and there is at
 most one (`hilbertPolynomial_eq_of_eventually_eq`).
+
+Tau Ceti declarations named in the README's *Scope and ownership* and not used here:
+`TauCeti.ComplexProjectiveSpace.chartIndex`
+(`TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Basic.lean`), a chart index over `ℂ`
+taken by choice; `MonomialOrder.exists_sPolynomialStep_completion`
+(`TauCeti/RingTheory/MvPolynomial/Groebner/SPolynomialCompletion.lean`), S-polynomial completion;
+`Ideal.homogenization` (`TauCeti/RingTheory/MvPolynomial/Homogenization.lean`), the
+homogenization of an ideal at a coordinate; and `MvPolynomial.charpoly_lmul_eq_finprod`
+(`TauCeti/RingTheory/MvPolynomial/ZeroDimensional/Stickelberger.lean`), Stickelberger's formula.
 -/
 
 noncomputable section
@@ -103,7 +123,7 @@ universe u
 
 namespace TauCetiRoadmap.GroebnerEliminationAndBezout
 
-/-! ## Local copies of definitions owned by other roadmaps -/
+/-! ## Local copy of a definition owned by another roadmap -/
 
 section LocalCopies
 
@@ -114,14 +134,6 @@ Hilbert function of `k[X 0, …, X (n-1)] ⧸ I`: the dimension of the image of 
 polynomials of degree `d` in the quotient. -/
 noncomputable def hilbertFunction (I : Ideal (MvPolynomial (Fin n) k)) (d : ℕ) : ℕ :=
   Module.finrank k (TauCeti.GradedAlgebra.quotientPiece (homogeneousSubmodule (Fin n) k) I d)
-
-/-- Verbatim copy of ZeroDimensionalIdeals 2.1: the multiplicity of a point `a`: the dimension of
-the localization of the polynomial ring at the maximal ideal of `a`, modulo the extension of `I`.
-It is `0` when `a` is not a point. -/
-noncomputable def pointMultiplicity {σ K : Type*} [Field K] (I : Ideal (MvPolynomial σ K))
-    (a : σ → K) : ℕ :=
-  Module.finrank K (Localization.AtPrime (vanishingIdeal K {a} : Ideal (MvPolynomial σ K)) ⧸
-    I.map (algebraMap (MvPolynomial σ K) (Localization.AtPrime (vanishingIdeal K {a}))))
 
 end LocalCopies
 
@@ -343,7 +355,9 @@ is one less than the Krull dimension of the quotient. The route counts standard 
 Ceti's `MonomialOrder.finrank_map_weightedHomogeneousSubmodule`
 (`TauCeti/RingTheory/MvPolynomial/Groebner/Homogeneous.lean`) and compares the count with the
 Krull dimension through the prose target of 4.2, whose route uses Tau Ceti's
-`TauCeti.ringKrullDim_eq_toNat_trdeg` (`TauCeti/RingTheory/KrullDimension/FiniteType.lean`). -/
+`AlgebraicIndependent.natCard_le_ringKrullDim` and
+`TauCeti.exists_algebraicIndependent_of_le_ringKrullDim`
+(`TauCeti/RingTheory/KrullDimension/FiniteType.lean`). -/
 theorem ringKrullDim_quotient_eq_natDegree_hilbertPolynomial_add_one
     {I : Ideal (MvPolynomial (Fin n) k)}
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k)) {P : Polynomial ℚ}
@@ -396,7 +410,7 @@ theorem mk_mem_projectiveZeroLocus_iff {σ : Type*} {I : Ideal (MvPolynomial σ 
     have hd : homogeneousComponent d f ∈ I := by
       have := hI d hf
       exact (decomposition.decompose'_apply f d) ▸ this
-    rw [(homogeneousComponent_isHomogeneous d f).eval_smul, h _ hd, smul_zero]
+    rw [(homogeneousComponent_isHomogeneous d f).eval_smul, h _ hd, mul_zero]
 
 /-- 4.4 The projective weak Nullstellensatz. -/
 theorem projectiveZeroLocus_eq_empty_iff [IsAlgClosed k] {σ : Type*} [Finite σ]
@@ -493,21 +507,45 @@ section Bezout
 variable {k : Type*} [Field k] {n : ℕ}
 
 /-- 6.1 One regular form: if `f` is a form of degree `d` regular on `k[x] ⧸ I`, then
-`HF_{I + (f)}(d + s) + HF_I(s) = HF_I(d + s)`. The route grades `k[x] ⧸ I` by Tau Ceti's
-`TauCeti.GradedAlgebra.isInternal_quotientPiece`
-(`TauCeti/RingTheory/GradedAlgebra/Homogeneous/Quotient.lean`) and applies Tau Ceti's
-`TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_add`
-(`TauCeti/RingTheory/GradedAlgebra/HilbertSeries/RegularElement.lean`), whose companions
-`TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_of_lt` and
-`TauCeti.GradedAlgebra.mk_finrank_quotientPiece_span_singleton` give the degrees below `d` and
-the Hilbert series. Regular sequences in the prose targets of 6.1 and 6.2 are Mathlib's
-`RingTheory.Sequence.IsWeaklyRegular`, applied to `List.ofFn g`. -/
+`HF_{I + (f)}(d + s) + HF_I(s) = HF_I(d + s)`. Proved API: `k[x] ⧸ I` is graded by Tau Ceti's
+`TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`, the third isomorphism theorem identifies
+the pieces of `(k[x] ⧸ I) ⧸ (f̄)` with those of `k[x] ⧸ (I + (f))`
+(`TauCeti.GradedAlgebra.map_quotientPiece_quotientPiece`), and Tau Ceti's
+`TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_add` is the exact sequence of
+multiplication by `f̄`. The Hilbert series of a quotient by a weakly regular sequence of forms,
+used by 6.3 and 6.5, is Tau Ceti's
+`TauCeti.GradedAlgebra.mk_finrank_quotientPiece_of_isWeaklyRegular`
+(`TauCeti/RingTheory/GradedAlgebra/HilbertSeries/RegularSequence.lean`); regular sequences are
+Mathlib's `RingTheory.Sequence.IsWeaklyRegular`. -/
 theorem hilbertFunction_sup_span_singleton_add {I : Ideal (MvPolynomial (Fin n) k)}
     (hI : I.IsHomogeneous (homogeneousSubmodule (Fin n) k)) {f : MvPolynomial (Fin n) k} {d : ℕ}
     (hf : f.IsHomogeneous d) (hreg : IsSMulRegular (MvPolynomial (Fin n) k ⧸ I) f) (s : ℕ) :
     hilbertFunction (I ⊔ Ideal.span {f}) (d + s) + hilbertFunction I s =
       hilbertFunction I (d + s) := by
-  sorry
+  classical
+  let 𝒜 := homogeneousSubmodule (Fin n) k
+  let := TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece 𝒜 I hI
+  have hp : Ideal.Quotient.mk I f ∈ TauCeti.GradedAlgebra.quotientPiece 𝒜 I d :=
+    TauCeti.GradedAlgebra.mk_mem_quotientPiece 𝒜 I ((mem_homogeneousSubmodule d f).2 hf)
+  have hleft : IsLeftRegular (Ideal.Quotient.mk I f) := by
+    intro a b hab
+    apply hreg
+    exact (Algebra.smul_def f a).trans (hab.trans (Algebra.smul_def f b).symm)
+  have hstep := TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_add
+    (TauCeti.GradedAlgebra.quotientPiece 𝒜 I) hp hleft s
+  have hdim (m : ℕ) :
+      Module.finrank k (TauCeti.GradedAlgebra.quotientPiece
+        (TauCeti.GradedAlgebra.quotientPiece 𝒜 I)
+        (Ideal.span {Ideal.Quotient.mk I f}) m) = hilbertFunction (I ⊔ Ideal.span {f}) m := by
+    have hmap := TauCeti.GradedAlgebra.map_quotientPiece_quotientPiece 𝒜 I (Ideal.span {f}) m
+    let e := (DoubleQuot.quotQuotEquivQuotSupₐ k I (Ideal.span {f})).toLinearEquiv
+    have h := (e.finrank_map_eq _).symm.trans (congrArg
+      (fun q : Submodule k (MvPolynomial (Fin n) k ⧸ (I ⊔ Ideal.span {f})) ↦
+        Module.finrank k q) hmap)
+    rw [Ideal.map_span, Set.image_singleton] at h
+    exact h
+  rw [hdim] at hstep
+  exact hstep
 
 /-- 6.3 Bézout's theorem for `n` equations: if the leading forms of `f₁, …, fₙ` have a
 finite-dimensional quotient, so has `f₁, …, fₙ`, of dimension `∏ deg fᵢ`. -/
@@ -532,9 +570,10 @@ theorem mem_affineOpen_chartIndex (p : ℙ k (Fin (n + 1) → k)) :
   classical
   exact Fin.find_spec (p := fun i ↦ p ∈ Projectivization.affineOpen i) _
 
-/-- 6.4 The multiplicity of a point of `ℙⁿ` for an ideal of `k[x₀, …, xₙ]`: the multiplicity of
-its coordinates in Tau Ceti's standard affine chart `Projectivization.affineChart`, at the first
-chart containing the point, for the dehomogenized ideal. -/
+/-- 6.4 The multiplicity of a point of `ℙⁿ` for an ideal of `k[x₀, …, xₙ]`: Tau Ceti's
+multiplicity `MvPolynomial.pointMultiplicity` of its coordinates in Tau Ceti's standard affine
+chart `Projectivization.affineChart`, at the first chart containing the point, for the
+dehomogenized ideal. -/
 def projectivePointMultiplicity (I : Ideal (MvPolynomial (Fin (n + 1)) k))
     (p : ℙ k (Fin (n + 1) → k)) : ℕ :=
   pointMultiplicity (I.map (TauCeti.dehomogenize (chartIndex p)))
@@ -584,7 +623,7 @@ theorem projectivePointMultiplicity_eq_zero_of_notMem
     refine hfv ?_
     rw [← sum_homogeneousComponent f, map_sum]
     exact Finset.sum_eq_zero fun d _ ↦ by
-      rw [(homogeneousComponent_isHomogeneous d f).eval_smul, hcon d, smul_zero]
+      rw [(homogeneousComponent_isHomogeneous d f).eval_smul, hcon d, mul_zero]
   have hmem : homogeneousComponent d f ∈ I := (decomposition.decompose'_apply f d) ▸ hI d hf
   set i := chartIndex (Projectivization.mk k w hw) with hidef
   set a : Fin n → k := fun j ↦ w (i.succAbove j) / w i with hadef
@@ -599,7 +638,8 @@ theorem projectivePointMultiplicity_eq_zero_of_notMem
     Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ hmem))
       (IsLocalization.map_units _
         (⟨_, hg⟩ : (vanishingIdeal k {a} : Ideal (MvPolynomial (Fin n) k)).primeCompl))
-  rw [projectivePointMultiplicity, pointMultiplicity, Projectivization.affineChart_mk, ← hidef,
+  rw [projectivePointMultiplicity, MvPolynomial.pointMultiplicity_def,
+    Projectivization.affineChart_mk, ← hidef,
     ← hadef, htop]
   have : Subsingleton (Localization.AtPrime (vanishingIdeal k {a}) ⧸
       (⊤ : Ideal (Localization.AtPrime (vanishingIdeal k {a})))) :=
@@ -610,12 +650,13 @@ theorem projectivePointMultiplicity_eq_zero_of_notMem
 over any field, a vector `v` with `v i ≠ 0` and a localization `R` of `k[x, y]` at the maximal
 ideal of the point `(v j / v i)` of the chart of index `i`, the multiplicity of the point of `v`
 is the length over `R` of the quotient of `R` by the two dehomogenized equations. That length is
-the one of the theorems of Tau Ceti's `TauCeti/RingTheory/Intersection.lean`, which are stated
-for `Module.length R (R ⧸ Ideal.span {f, g})` in a commutative ring `R`
+the one of the theorems of Tau Ceti's `TauCeti/RingTheory/Intersection/Basic.lean`, which are
+stated for `Module.length R (R ⧸ Ideal.span {f, g})` in a commutative ring `R`
 (`TauCeti.exists_nat_length_quotient_span_pair`, `TauCeti.length_quotient_span_pair_comm`,
 `TauCeti.ord_eq_length_quotient_span_pair`). The point has coordinates in `k`, so the residue
-field of `R` is `k`, and by Mathlib's `IsLocalRing.length_restrictScalars` the length over `R`
-is the length over `k`, which for a finite-dimensional space is the dimension. Relative
+field of `R` is `k`, and by Tau Ceti's `TauCeti.finrank_eq_length_mul_finrank_residueField`
+(`TauCeti/RingTheory/Length.lean`, from Mathlib's `IsLocalRing.length_restrictScalars`) the
+dimension over `k` is the length over `R`. Relative
 primality makes the dimension finite; without it the left side can be `0` and the right side
 `⊤`. -/
 theorem projectivePointMultiplicity_span_pair_eq_length {f g : MvPolynomial (Fin 3) k} {m n : ℕ}
@@ -663,5 +704,9 @@ end Bezout
 #check @Projectivization.affineChart_mk
 #check @Module.length_eq_finrank
 #check @IsLocalRing.length_restrictScalars
+#check @MvPolynomial.finsum_mem_pointMultiplicity_eq_finrank
+#check @MvPolynomial.pointMultiplicity_pos_of_mem
+#check @TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_of_lt
+#check @TauCeti.GradedAlgebra.isInternal_quotientPiece
 
 end TauCetiRoadmap.GroebnerEliminationAndBezout

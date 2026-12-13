@@ -45,15 +45,16 @@ form. Its headlines are:
 
 The roadmap builds on [GroebnerGeometry] (Gröbner bases, Buchberger's criterion and elimination,
 its Layer 1, and Hilbert polynomials of graded modules, its 4.9), [ZeroDimensionalIdeals] (the
-finiteness theorem, the number of points, the multiplicity of a point and Stickelberger's
-formula, its 1.1, 1.2, 2.1 and 2.3),
+finiteness theorem and the number of points, its 1.1 and 1.2; its multiplicity of a point, 2.1,
+and the sum of the multiplicities from 2.3 are consumed in their Tau Ceti form),
 [AlgebraicModuliForArithmeticGeometry] (the Hilbert–Serre theorem, its 1.5) and
 [ReflectionInvariantTheory] (homogeneous systems of parameters of a polynomial ring are regular
-sequences, its 1.2). It also consumes the Hilbert function of MacaulayHilbertFunctions (its
+sequences, its 1.2). It also consumes the Hilbert function of [MacaulayHilbertFunctions] (its
 Conventions, item 3), the specialization of a resultant into an algebraically closed field of
-PolynomialRemainderSequencesAndResultants 7.1, Tau Ceti's standard affine charts of projective
-space, and Tau Ceti's lengths of quotients by two equations, with which 6.4 compares the
-multiplicities.
+[PolynomialRemainderSequencesAndResultants] 7.1, Tau Ceti's Hilbert–Serre theorem over a field
+and its Hilbert series of quotients by regular sequences of forms, Tau Ceti's standard affine
+charts of projective space, and Tau Ceti's lengths of quotients by two equations, with which 6.4
+compares the multiplicities.
 
 Layer 1 adds `t`-representations to Tau Ceti's Gröbner bases and proves Buchberger's two
 criteria. Layer 2 proves the extension theorem from the specialization of resultants. Layer 3
@@ -83,7 +84,7 @@ of two plane curves with lengths.
 - **Gradings.** Forms of degree `s` are Mathlib's `homogeneousSubmodule`, with Mathlib's graded
   algebra `MvPolynomial.gradedAlgebra`; homogeneous ideals are `Ideal.IsHomogeneous`. The ideal of
   the variables is Mathlib's `MvPolynomial.idealOfVars`.
-- **Hilbert functions.** `hilbertFunction I s` is the definition of MacaulayHilbertFunctions
+- **Hilbert functions.** `hilbertFunction I s` is the definition of [MacaulayHilbertFunctions]
   (its Conventions, item 3): the dimension of the image in `k[x₁, …, xₙ] ⧸ I` of the forms of
   degree `s`, through Tau Ceti's `TauCeti.GradedAlgebra.quotientPiece`. `Suggested.lean` carries
   a verbatim copy. It is defined for every ideal and depends only on the forms in `I`; the
@@ -94,30 +95,31 @@ of two plane curves with lengths.
   `Suggested.lean` has no definition of it: the theorems of Layer 4 are stated for every
   `P : ℚ[X]` with `hilbertFunction I s = P(s)` for all large `s`, so they hold for whichever
   definition 4.9 receives. There is at most one such `P` (4.1), and for a homogeneous ideal
-  there is one. Mathlib's `Polynomial.hilbertPoly p d` is the polynomial that eventually agrees
-  with the coefficients of `p/(1 − X)^d`.
+  there is one, by Tau Ceti's Hilbert–Serre theorem over a field
+  (`TauCeti.GradedModule.hilbertSerre_field`). Mathlib's `Polynomial.hilbertPoly p d` is the
+  polynomial that eventually agrees with the coefficients of `p/(1 − X)^d`.
 - **Points.** Affine zero sets are Mathlib's `MvPolynomial.zeroLocus`, and `vanishingIdeal` is its
-  partner. Projective space is Mathlib's `Projectivization`, `ℙ k (σ → k)`; a point `p` is the
-  line `p.submodule` (Mathlib's `Projectivization.submodule`), and a polynomial vanishes at `p`
-  when it vanishes on that line, the convention of Tau Ceti's
-  `TauCeti.complexProjectiveZeroLocus`
+  partner. Projective space is Mathlib's `Projectivization`, `ℙ k (σ → k)`; a point `p` is the line
+  `p.submodule` (Mathlib's `Projectivization.submodule`), and a polynomial vanishes at `p` when it
+  vanishes on that line, the convention of Tau Ceti's `TauCeti.complexProjectiveZeroLocus`
   (`TauCeti/LinearAlgebra/Projectivization/ZeroLocus.lean`), which no choice of a representative
   enters. The standard affine opens and charts are Tau Ceti's `Projectivization.affineOpen` and
-  `Projectivization.affineChart` (`TauCeti/LinearAlgebra/Projectivization/AffineChart.lean`):
-  the chart of index `i` sends the point of `v` with `v i ≠ 0` to the ratios `v j / v i` over the
-  other indices `j`, in increasing order (`Projectivization.affineChart_mk`). The multiplicity
-  of an affine point is `pointMultiplicity` of [ZeroDimensionalIdeals] 2.1, the dimension of the
-  local ring of the quotient at the point; `Suggested.lean` carries a verbatim copy. It is `0` at
-  points that are not zeros, and it is `Module.finrank`, hence `0`, when that local ring is
+  `Projectivization.affineChart` (`TauCeti/LinearAlgebra/Projectivization/AffineChart.lean`): the
+  chart of index `i` sends the point of `v` with `v i ≠ 0` to the ratios `v j / v i` over the other
+  indices `j`, in increasing order (`Projectivization.affineChart_mk`). The multiplicity of an
+  affine point is Tau Ceti's `MvPolynomial.pointMultiplicity`
+  (`TauCeti/RingTheory/MvPolynomial/ZeroDimensional/Multiplicity.lean`), the definition of
+  [ZeroDimensionalIdeals] 2.1: the dimension of the local ring of the quotient at the point. It is
+  `0` at points that are not zeros, and it is `Module.finrank`, hence `0`, when that local ring is
   infinite-dimensional.
-- **Proved statements.** Ten statements with a Lean name are proved in `Suggested.lean`; they
-  are API and not targets: `HasTRepresentation.mono`, `HasTRepresentation.add` and
+- **Proved statements.** Eleven statements with a Lean name are proved in `Suggested.lean`;
+  they are API and not targets: `HasTRepresentation.mono`, `HasTRepresentation.add` and
   `HasTRepresentation.monomial_mul` (1.1), `mem_radical_iff_map_rename_some_sup_span_eq_top`
   (3.1), `isReducedGroebnerBasis_singleton_one_iff` (3.2),
   `hilbertPolynomial_eq_of_eventually_eq` (4.1),
   `projectiveZeroLocus_span_range_eq_complexProjectiveZeroLocus` and
-  `mk_mem_projectiveZeroLocus_iff` (4.4), `mem_affineOpen_chartIndex` and
-  `projectivePointMultiplicity_eq_zero_of_notMem` (6.4).
+  `mk_mem_projectiveZeroLocus_iff` (4.4), `hilbertFunction_sup_span_singleton_add` (6.1),
+  `mem_affineOpen_chartIndex` and `projectivePointMultiplicity_eq_zero_of_notMem` (6.4).
 - **Junk values.** `Module.finrank` and `ncard` are `0` for infinite objects, so finiteness
   is always a separate hypothesis or conclusion. The zero polynomial is homogeneous of every
   degree, and `homogeneousComponent (f.totalDegree) f` of `f = 0` is `0`. The theorems allow these
@@ -142,8 +144,9 @@ of two plane curves with lengths.
 `t` and a polynomial `f`, a `t`-representation of `f` is a finitely supported family `q` on `G`
 with `f = ∑ q_b b` and `deg b + deg q_b ≤ t` whenever `q_b ≠ 0` (Becker–Weispfenning, the
 definition before Theorem 5.64, p. 219; Cox–Little–O'Shea IVA, §2.9, Definition 5, p. 107, for
-the strict form). `HasRepresentationBelowLcm m G g₁ g₂` says that `S(g₁, g₂)` is `0` or has a
-`t`-representation for some `t < lcm(lm g₁, lm g₂)`.
+the strict form; open access: Eder–Faugère, Definition 2.6, p. 6, standard representations by
+monomial multiples over a field). `HasRepresentationBelowLcm m G g₁ g₂` says that `S(g₁, g₂)`
+is `0` or has a `t`-representation for some `t < lcm(lm g₁, lm g₂)`.
 
 - **Remainder zero** (`isRemainder_zero_iff_hasTRepresentation`): `0` is a remainder of `f` on
   division by `G` exactly when `f` has a `deg f`-representation (Becker–Weispfenning, the remark
@@ -184,7 +187,8 @@ need not satisfy Tau Ceti's bound for `f = 0`, which forces `q_b b = 0` for ever
   commutative ring, if the nonzero members of `G` have unit leading coefficients and
   `HasRepresentationBelowLcm m G g₁ g₂` holds for all `g₁, g₂ ∈ G`, then `G` is a Gröbner basis of
   `Ideal.span G` (Becker–Weispfenning, Theorem 5.64, p. 219, over a field, for finite `G` without
-  `0`; Cox–Little–O'Shea IVA, §2.9, Theorem 6, p. 108).
+  `0`; Cox–Little–O'Shea IVA, §2.9, Theorem 6, p. 108; open access: Eder–Faugère, the text after
+  Definition 2.6 and Theorem 2.8, p. 6, over a field and for finite `G`).
 
 Corollary in prose: the converse holds, since for a Gröbner basis `0` is a remainder of every
 S-polynomial (Tau Ceti), and a nonzero S-polynomial has degree below the lcm
@@ -216,7 +220,8 @@ contradicting minimality (Becker–Weispfenning, proof of Theorem 5.64, from p. 
   commutative ring without zero divisors, if `lm g` and `lm h` are coprime
   (`m.degree g ⊓ m.degree h = 0`) and `g, h ∈ G`, then `0` is a remainder of `S(g, h)` on
   division by `G` (Becker–Weispfenning, Lemma 5.66, p. 222; Cox–Little–O'Shea IVA, §2.9,
-  Proposition 4, p. 106; both over a field).
+  Proposition 4, p. 106; open access: Eder–Faugère, Lemma 12.1, p. 36, the product criterion;
+  all three over a field).
 
 Corollary in prose: over a field, `G` is a Gröbner basis of `Ideal.span G` if and only if `0` is
 a remainder of `S(g, h)` for every pair whose leading monomials are not coprime
@@ -248,7 +253,8 @@ Lemma 5.66).
   ring, if `p` has a unit leading coefficient, `lm p` divides `lcm(lm g₁, lm g₂)`, and
   `HasRepresentationBelowLcm m G g₁ p` and `HasRepresentationBelowLcm m G p g₂` hold, then
   `HasRepresentationBelowLcm m G g₁ g₂` holds (Becker–Weispfenning, Proposition 5.70,
-  pp. 223–224, over a field).
+  pp. 223–224, over a field; open access: Eder–Faugère, Lemma 12.2, p. 36, the chain criterion
+  over a field, with standard representations in the place of representations below the lcm).
 
 *Proof route.* With `a, b, c` the leading coefficients of `g₁, p, g₂` and `s₁, s₂` the monomials
 with `s₁ lcm(lm g₁, lm p) = lcm(lm g₁, lm g₂) = s₂ lcm(lm p, lm g₂)` (they exist by the
@@ -274,10 +280,10 @@ Tau Ceti's remainders, Gröbner bases and Buchberger's criterion; Mathlib's S-po
 
 ### 2.1 Specializing a resultant
 
-*Needs:* PolynomialRemainderSequencesAndResultants 7.1; Mathlib `Polynomial.resultant`.
+*Needs:* [PolynomialRemainderSequencesAndResultants] 7.1; Mathlib `Polynomial.resultant`.
 
 This subsection has no target of its own. The specialization of a resultant into an
-algebraically closed field is 7.1 of PolynomialRemainderSequencesAndResultants: for `f, g` over
+algebraically closed field is 7.1 of [PolynomialRemainderSequencesAndResultants]: for `f, g` over
 a commutative ring `A`, formal degrees `m ≥ deg f` and `n ≥ deg g`, not both `0`, and a ring
 homomorphism `φ` from `A` to an algebraically closed field `K`, `φ(Res_{m,n}(f, g)) = 0` if
 and only if `φ` kills both the coefficient of `f` at `m` and the coefficient of `g` at `n`, or
@@ -307,7 +313,7 @@ first alternative of 7.1 fails and the two specializations have a common root.
 
 ### 2.2 The extension theorem
 
-*Needs:* 2.1, with PolynomialRemainderSequencesAndResultants 7.1; Mathlib
+*Needs:* 2.1, with [PolynomialRemainderSequencesAndResultants] 7.1; Mathlib
 `MvPolynomial.finSuccEquiv`, `Polynomial.exists_mul_add_mul_eq_C_resultant`;
 [GroebnerGeometry] 1.7 for the geometric corollary.
 
@@ -344,7 +350,7 @@ are not both `0`), hence vanishes at `a`, and the corollary of 2.1 gives a commo
 
 ### Dependencies
 
-PolynomialRemainderSequencesAndResultants 7.1; Mathlib's resultants and
+[PolynomialRemainderSequencesAndResultants] 7.1; Mathlib's resultants and
 `MvPolynomial.finSuccEquiv`; the elimination theorem of [GroebnerGeometry] 1.7 for the geometric
 reading.
 
@@ -358,8 +364,10 @@ reading.
 - **Radical membership** (`mem_radical_iff_map_rename_some_sup_span_eq_top`): over any
   commutative ring `R` and for any ideal `I` of `R[xᵢ : i ∈ σ]`, `f ∈ √I` if and only if
   `I.map (rename some) ⊔ Ideal.span {rename some f * X none - 1} = ⊤`
-  (Cox–Little–O'Shea IVA, §4.2, Proposition 8, pp. 184–185, over a field). This is proved in
-  `Suggested.lean`, from Tau Ceti's saturation lemma.
+  (Cox–Little–O'Shea IVA, §4.2, Proposition 8, pp. 184–185, over a field; open access: Fulton,
+  §1.7, proof of Hilbert's Nullstellensatz, pp. 10–11, the step of Rabinowitsch from `1` in the
+  auxiliary ideal to a power of `f` in `I`). This is proved in `Suggested.lean`, from Tau Ceti's
+  saturation lemma.
 
 Corollary in prose: for a generating set `S`, `f ∈ √(Ideal.span S)` if and only if `1` lies in
 the ideal generated by the renamed members of `S` and `f y − 1`, since the image of a span is the
@@ -414,11 +422,11 @@ Tau Ceti's saturation lemma and reduced Gröbner bases.
 
 ### 4.1 Hilbert functions and Hilbert polynomials
 
-*Needs:* the Hilbert function of MacaulayHilbertFunctions, its Conventions, item 3 (verbatim
-copy); [GroebnerGeometry] 4.9; [AlgebraicModuliForArithmeticGeometry] 1.5; Tau Ceti
+*Needs:* the Hilbert function of [MacaulayHilbertFunctions], its Conventions, item 3 (verbatim
+copy); [AlgebraicModuliForArithmeticGeometry] 1.5; Tau Ceti
 `TauCeti.finrank_homogeneousSubmodule_eq_multichoose`,
-`TauCeti.GradedAlgebra.isInternal_quotientPiece`; Mathlib `Polynomial.hilbertPoly`,
-`Polynomial.coeff_mul_invOneSubPow_eq_hilbertPoly_eval`.
+`TauCeti.GradedAlgebra.isInternal_quotientPiece`, `TauCeti.GradedModule.hilbertSerre_field`;
+Mathlib `Polynomial.hilbertPoly`, `Polynomial.coeff_mul_invOneSubPow_eq_hilbertPoly_eval`.
 
 **The Hilbert polynomial** (that of [GroebnerGeometry] 4.9; no definition here). For a
 finitely generated graded module over a standard graded polynomial ring, 4.9 defines the Hilbert
@@ -427,7 +435,9 @@ homogeneous ideal `I` of `k[x₁, …, xₙ]` the module is `k[x] ⧸ I`, graded
 forms of degree `s` (`TauCeti.GradedAlgebra.isInternal_quotientPiece`); its Hilbert function is
 `hilbertFunction I`, and its Hilbert polynomial is the polynomial `P ∈ ℚ[X]` with
 `hilbertFunction I s = P(s)` for all sufficiently large `s` (Cox–Little–O'Shea IVA, §9.3, the
-text after the proof of Proposition 9, p. 493). `Suggested.lean` does not define it. The
+text after the proof of Proposition 9, p. 493; open access: the Stacks Project, Proposition
+10.58.7, Tag 00K1, and Example 10.58.9, Tag 00K2, for finitely generated graded modules over
+`k[x₁, …, xₙ]`). `Suggested.lean` does not define it. The
 statements of this layer are about every `P ∈ ℚ[X]` with this property, called below *a
 Hilbert polynomial of `I`*; by the uniqueness statement there is at most one, so they hold
 for any definition of the eventual polynomial of 4.9 and nothing is carried across a chosen
@@ -452,9 +462,13 @@ forms of degree `s`, whose dimension is Tau Ceti's
 `TauCeti.finrank_homogeneousSubmodule_eq_multichoose`
 ([AlgebraicModuliForArithmeticGeometry] 1.5 states the rank over a Noetherian base). Existence:
 for a homogeneous ideal `I` there is a `P ∈ ℚ[X]` whose values are those of
-`hilbertFunction I` in all large degrees. For `n = 0` the Hilbert function vanishes in the
-degrees `s ≥ 1` and the polynomial is `0`. For `n ≥ 1`, `k[x] ⧸ I` is a finitely generated
-graded module over the polynomial ring, and 4.9 gives its eventual polynomial.
+`hilbertFunction I` in all large degrees, of degree less than `n` and with integer values at
+the integers. This is Tau Ceti's Hilbert–Serre theorem over a field,
+`TauCeti.GradedModule.hilbertSerre_field`
+(`TauCeti/Algebra/Module/GradedModule/HilbertSerre.lean`), for the module `k[x] ⧸ I` over
+`k[x]`, graded over `ℤ` by the images of the forms of degree `s` for `s ≥ 0` and by `0` in
+negative degrees (`TauCeti.GradedAlgebra.isInternal_quotientPiece`); it gives the polynomial and
+its degree bound in every number of variables, `n = 0` included, where the polynomial is `0`.
 
 *Proof route.* Uniqueness: two polynomials agreeing at all large integers agree at infinitely
 many points. The
@@ -483,20 +497,23 @@ function vanishes for `s ≥ 1` and `Polynomial.hilbertPoly 1 0 = 0`.
 
 ### 4.2 Dimension and independent variables
 
-*Needs:* Tau Ceti `TauCeti.ringKrullDim_eq_toNat_trdeg`; Mathlib's Krull dimension.
+*Needs:* Tau Ceti `AlgebraicIndependent.natCard_le_ringKrullDim`,
+`TauCeti.exists_algebraicIndependent_of_le_ringKrullDim`; Mathlib's Krull dimension.
 
-Target in prose, a step of the route of 4.3. For a proper ideal `J` of a polynomial ring `k[x]`
-in a finite set of variables, the Krull dimension of `k[x] ⧸ J` is the largest size of a set `T`
-of variables such that no nonzero member of `J` involves only the variables in `T`
-(Cox–Little–O'Shea IVA, §9.5, Corollary 4, p. 509, for `J = I(V)`).
+Target in prose, a step of the route of 4.3, read off from Tau Ceti. For a proper ideal `J` of a
+polynomial ring `k[x]` in a finite set of variables, the Krull dimension of `k[x] ⧸ J` is the
+largest size of a set `T` of variables such that no nonzero member of `J` involves only the
+variables in `T` (Cox–Little–O'Shea IVA, §9.5, Corollary 4, p. 509, for `J = I(V)`).
 
 *Proof route.* The classes of the variables in `T` are algebraically independent modulo `J`
-exactly when `J ∩ k[x_T] = 0`. For the lower bound, independent elements of a finitely generated
-algebra bound the Krull dimension from below (localize at the nonzero polynomials in them and
-take a prime maximal for disjointness). For the upper bound, the dimension is the largest
-dimension of `k[x]/𝔭` over the minimal primes `𝔭 ⊇ J`, each equal to a transcendence degree
-(`TauCeti.ringKrullDim_eq_toNat_trdeg`), and a transcendence basis can be chosen among the
-generators `x_i`; a set `T` independent modulo `𝔭` is independent modulo `J`.
+exactly when `J ∩ k[x_T] = 0`. Tau Ceti
+(`TauCeti/RingTheory/KrullDimension/FiniteType.lean`) gives both bounds: independent elements of
+a finitely generated algebra bound its Krull dimension from below
+(`AlgebraicIndependent.natCard_le_ringKrullDim`), and if the dimension is at least `d` then `d`
+independent elements can be chosen among any generating set
+(`TauCeti.exists_algebraicIndependent_of_le_ringKrullDim`), here among the classes of the
+variables; an independent family is injective, so these are the classes of `d` distinct
+variables.
 
 **Checks.**
 - For the twisted cubic the largest such `T` has `2` elements (for example `{x, w}`), and the
@@ -519,13 +536,18 @@ Here `P` is a Hilbert polynomial of a homogeneous ideal `I` (4.1): any `P ∈ �
   p. 493, which over an algebraically closed field equates the degree of the Hilbert polynomial
   of `I` with that of `I(V(I))` and with the largest dimension of a coordinate subspace in the
   zero set of the leading-term ideal; here Krull dimension replaces the dimension of the zero
-  set, and no hypothesis on the field remains.
+  set, and no hypothesis on the field remains. Open access: the Stacks Project, Lemma 10.117.1,
+  Tag 00P6, states `dim S = deg P + 1` over any field for a graded algebra `S` generated by
+  finitely many elements of degree `1` with `S₀ = k`, with `deg 0 = −1`; for `S = k[x] ⧸ I` with
+  `I` homogeneous and proper this is the statement for `P ≠ 0`.
 - **The zero polynomial** (`hilbertPolynomial_eq_zero_iff`): for a homogeneous ideal `I`,
   `P = 0` if and only if `idealOfVars ^ r ≤ I` for some `r` (Cox–Little–O'Shea IVA, §9.3,
   Exercise 15(a), p. 497).
 
 Corollary in prose: for `P ≠ 0`, `deg P < n` in `n` variables, since `dim k[x] = n`. (For
-`P = 0`, with the degree taken as the natural number `0`, this fails in no variables.)
+`P = 0`, with the degree taken as the natural number `0`, this fails in no variables.) Tau Ceti's
+`TauCeti.GradedModule.hilbertSerre_field` gives the bound `degree P < n` in `WithBot ℕ`, which
+holds in every case.
 
 *Proof route.* The route is this roadmap's, assembled from the source's steps. By hypothesis
 the values of `P` are those of the Hilbert function in all large
@@ -569,7 +591,7 @@ is, `idealOfVars ^ r ≤ I`.
 *Needs:* 4.3; [ZeroDimensionalIdeals] 1.1 for the affine-cone corollary; Mathlib
 `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`, `Projectivization.submodule`,
 `Projectivization.submodule_mk`; Tau Ceti `TauCeti.complexProjectiveZeroLocus`,
-`TauCeti.mem_complexProjectiveZeroLocus`.
+`TauCeti.mem_complexProjectiveZeroLocus`, `TauCeti.exists_homogeneous_coordinate_certificate`.
 
 **Definition** (`projectiveZeroLocus`). The projective zero set of an ideal `I` of `k[x]`, in
 any set `σ` of variables and over any field: the points `p` of `ℙ k (σ → k)` such that every
@@ -587,7 +609,8 @@ polynomials in `Fin N` variables; the two agree where both apply.
 - **The projective weak Nullstellensatz** (`projectiveZeroLocus_eq_empty_iff`): over an
   algebraically closed field and in a finite set of variables, for homogeneous `I`, `V(I) = ∅`
   if and only if `idealOfVars ^ r ≤ I` for some `r` (Cox–Little–O'Shea IVA, §8.3, Theorem 8,
-  (i) ⇔ (iv), p. 410).
+  (i) ⇔ (iv), p. 410; open access: Fulton, §4.2, the projective Nullstellensatz, part (1),
+  p. 46, in the form that `I` contains all forms of large degree).
 
 Corollaries in prose. Over an algebraically closed field, `V(I) = ∅` if and only if the Hilbert
 polynomial is `0` (4.3; Cox–Little–O'Shea IVA, §9.3, Exercise 15(b), p. 497). The affine cone:
@@ -601,9 +624,13 @@ contains the line of each of its nonzero points, and a line over an infinite fie
 (`Projectivization.submodule_mk`). A homogeneous `I` contains the homogeneous components of its
 members, and a form that vanishes at `v` vanishes at every `c v`. `V(I) = ∅` says that `0` is
 the only
-common zero in `kⁿ`; by the Nullstellensatz (`MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`)
-every variable lies in `√I`, so a power of each lies in `I` and `idealOfVars ^ r ≤ I` for `r`
-the sum of the exponents, and conversely.
+common zero in `kⁿ`. Tau Ceti's `TauCeti.exists_homogeneous_coordinate_certificate`
+(`TauCeti/RingTheory/MvPolynomial/Homogeneous/ProjectiveNullstellensatz.lean`), applied with
+the homogeneous members of `I` as its equations and the empty family of forms, then gives one
+exponent `N` with `x_i ^ N ∈ I` for every variable; its proof is the Nullstellensatz
+(`MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`). A monomial of degree `r = #σ (N − 1) + 1`
+has an exponent at least `N`, so `idealOfVars ^ r ≤ I`. Conversely, if `idealOfVars ^ r ≤ I`
+and `v ≠ 0`, some `v i ≠ 0`, and `x_i ^ r ∈ I` does not vanish at `v`.
 
 **Checks.**
 - `I = (x, y, z)²`: `V(I) = ∅`, and `k[x, y, z]/I` has dimension `4`.
@@ -643,10 +670,11 @@ the sum of the exponents, and conversely.
 
 ### Dependencies
 
-[GroebnerGeometry] 4.9; [ZeroDimensionalIdeals] 1.1; [AlgebraicModuliForArithmeticGeometry] 1.5;
-the Hilbert function of MacaulayHilbertFunctions (its Conventions, item 3); Tau Ceti's graded
-quotients, dimensions of forms, graded standard-monomial bases, transcendence degrees and
-projective zero loci; Mathlib's Nullstellensatz, Krull dimension and `Polynomial.hilbertPoly`.
+[ZeroDimensionalIdeals] 1.1; [AlgebraicModuliForArithmeticGeometry] 1.5; the Hilbert function of
+[MacaulayHilbertFunctions] (its Conventions, item 3); Tau Ceti's graded quotients, Hilbert–Serre
+theorem, dimensions of forms, graded standard-monomial bases, transcendence degrees, homogeneous
+certificates and projective zero loci; Mathlib's Nullstellensatz, Krull dimension and
+`Polynomial.hilbertPoly`.
 
 ## Layer 5: degree bounds
 
@@ -658,7 +686,9 @@ projective zero loci; Mathlib's Nullstellensatz, Krull dimension and `Polynomial
   if `A y = b` is solvable over `F[x₁, …, x_N]`, the entries of `A` have degree at most `d` and
   those of `b` at most `D`, then it has a solution of degree at most
   `D + (#rows + d + 2) ^ (4 ^ N)` (von zur Gathen–Gerhard, §21.7, pp. 616–617, citing Hermann
-  for a doubly exponential bound).
+  for a doubly exponential bound; open access: Aschenbrenner, Theorem 3.4, p. 18, the bound
+  `(2 m d)^(2^N)` for `m` rows and entries of `A` and `b` of degree at most `d`, by the same
+  induction).
 
 *Proof route.* Hermann's induction on `N`. Over an infinite field: reduce to a system of full
 row rank by a nonzero maximal minor; after a generic linear change of coordinates the minor is
@@ -683,7 +713,9 @@ degrees.
 - **Cofactors** (`exists_linearCombination_totalDegree_le`): over a field, if every member of `S`
   has degree at most `d` and `f ∈ Ideal.span S`, then `f = ∑ q_b b` with
   `deg q_b ≤ deg f + (d + 2) ^ (8 ^ n)` for every `b`, whatever the number of members of `S`
-  (von zur Gathen–Gerhard, §21.7, pp. 616–617, formula (12)).
+  (von zur Gathen–Gerhard, §21.7, pp. 616–617, formula (12); open access: Aschenbrenner, the
+  theorem of Hermann in the introduction, p. 1, with a bound depending only on `n` and `d` when
+  `f` also has degree at most `d`).
 
 *Proof route.* `f` lies in the ideal of a finite subset `T` of `S`. Then `f = ∑ q_b b`, over
 `b ∈ T`, is a solvable system of one equation, and 5.1 with one row, whose bound does not depend
@@ -915,35 +947,38 @@ bases and dehomogenization.
 ### 6.1 Quotients by regular sequences of forms
 
 *Needs:* 4.1; Tau Ceti `TauCeti.GradedAlgebra.quotientPiece`,
-`TauCeti.GradedAlgebra.isInternal_quotientPiece`,
+`TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`,
+`TauCeti.GradedAlgebra.map_quotientPiece_quotientPiece`,
 `TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_add`,
 `TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_of_lt`,
-`TauCeti.GradedAlgebra.mk_finrank_quotientPiece_span_singleton`; Mathlib
+`TauCeti.GradedAlgebra.mk_finrank_quotientPiece_of_isWeaklyRegular`; Mathlib
 `RingTheory.Sequence.IsWeaklyRegular`.
 
 - **One regular form** (`hilbertFunction_sup_span_singleton_add`): if `I` is homogeneous and the
   form `f` of degree `d` is regular on `k[x] ⧸ I`, then
   `hilbertFunction (I ⊔ (f)) (d + s) + hilbertFunction I s = hilbertFunction I (d + s)`.
+  Proved API: this is proved in `Suggested.lean`, from Tau Ceti's lemmas below.
 
-Target in prose, a step of the routes of 6.3 and 6.5: for a weakly regular sequence of forms
+The form used in the routes of 6.3 and 6.5 is Tau Ceti's: for a weakly regular sequence of forms
 `g₁, …, g_r` of degrees `d₁, …, d_r` in `n` variables, the Hilbert series of `k[x] ⧸ (g)` times
-`(1 − X)ⁿ` is `∏ (1 − X^dᵢ)`.
+`(1 − X)ⁿ` is `∏ (1 − X^dᵢ)`. This is
+`TauCeti.GradedAlgebra.mk_finrank_quotientPiece_of_isWeaklyRegular`
+(`TauCeti/RingTheory/GradedAlgebra/HilbertSeries/RegularSequence.lean`), for the grading of
+`k[x]` by forms and the list of pairs `(gᵢ, dᵢ)`, with the series of `k[x]` from 4.1; it is not
+restated here.
 
 Corollary in prose: below the degree of `f` nothing changes: the Hilbert functions of
-`I + (f)` and of `I` agree in the degrees `t < d`, without regularity.
+`I + (f)` and of `I` agree in the degrees `t < d`, without regularity
+(`TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_of_lt`, through the same
+identification).
 
 *Proof route.* For homogeneous `I` the images of the forms of degree `s` grade `A = k[x] ⧸ I`
-(`TauCeti.GradedAlgebra.isInternal_quotientPiece`), and `(k[x] ⧸ I) ⧸ (f̄)` is
-`k[x] ⧸ (I + (f))`, with the image of the forms of degree `s` corresponding on both sides; this
-identification is the step to prove. Tau Ceti's lemmas for one homogeneous regular element of a
-graded algebra, applied to `A` and `f̄`, then give the three statements: the exact sequence
-`0 → A_s → A_(d + s) → (A/(f̄))_(d + s) → 0` of multiplication by `f̄`
-(`TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_add`), the degrees below `d`
-(`TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_of_lt`), and the series of `A/(f̄)`
-as the series of `A` times `1 − X^d`
-(`TauCeti.GradedAlgebra.mk_finrank_quotientPiece_span_singleton`). For the series of a
-sequence: induction on `r`, each step multiplying the series by `1 − X^dᵢ`, starting from
-`1/(1 − X)ⁿ` (4.1).
+(`TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`). The third isomorphism theorem
+`(k[x] ⧸ I) ⧸ (f̄) ≅ k[x] ⧸ (I + (f))` carries the image of the forms of degree `s` on the left to
+that on the right (`TauCeti.GradedAlgebra.map_quotientPiece_quotientPiece`), so the Hilbert
+function of `I + (f)` is that of `A ⧸ (f̄)`. Tau Ceti's exact sequence
+`0 → A_s → A_(d + s) → (A/(f̄))_(d + s) → 0` of multiplication by the regular element `f̄`
+(`TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_add`) gives the identity.
 
 **Checks.**
 - `(x², y³)` in `k[x, y]`: Hilbert function `1, 2, 2, 1, 0, …`, and the series times `(1 − X)²`
@@ -983,8 +1018,9 @@ is empty.
 
 ### 6.3 Bézout's theorem for `n` equations
 
-*Needs:* 4.4, 6.1, 6.2; [ZeroDimensionalIdeals] 1.2, 2.1 and 2.3 (`pointMultiplicity`,
-verbatim copy); Mathlib `card_algHom_le_finrank` through [ZeroDimensionalIdeals] 1.2.
+*Needs:* 4.4, 6.1, 6.2; [ZeroDimensionalIdeals] 1.2; Tau Ceti `MvPolynomial.pointMultiplicity`,
+`MvPolynomial.finsum_mem_pointMultiplicity_eq_finrank`; Mathlib `card_algHom_le_finrank` through
+[ZeroDimensionalIdeals] 1.2.
 
 - **The dimension count** (`finrank_quotient_eq_prod_totalDegree`): over any field, if the
   leading forms `homogeneousComponent (deg fᵢ) fᵢ` of `f₁, …, fₙ ∈ k[x₁, …, xₙ]` generate an
@@ -992,11 +1028,12 @@ verbatim copy); Mathlib `card_algHom_le_finrank` through [ZeroDimensionalIdeals]
   `∏ deg fᵢ` (Cox–Little–O'Shea UAG, Chapter 3, Theorem (5.5), p. 115, over `ℂ` for
   `dᵢ ≥ 1` under the hypothesis of no solutions at infinity).
 
-Corollaries in prose. Count with multiplicity: over an algebraically closed field, under the
-same hypothesis, the multiplicities `pointMultiplicity` of the common zeros sum to
-`∏ deg fᵢ`; this is the dimension count with the degree comparison in the route of
-[ZeroDimensionalIdeals] 2.3, by which the multiplicities of the points of a finite-dimensional
-quotient sum to its dimension. Over an algebraically closed field and for `dᵢ ≥ 1`, the
+Corollaries in prose. Count with multiplicity: over an algebraically closed field, under the same
+hypothesis, the multiplicities `MvPolynomial.pointMultiplicity` of the common zeros sum to
+`∏ deg fᵢ`; this is the dimension count with Tau Ceti's
+`MvPolynomial.finsum_mem_pointMultiplicity_eq_finrank`, by which the multiplicities of the points of
+a finite-dimensional quotient over an algebraically closed field sum to its dimension (the degree
+comparison of [ZeroDimensionalIdeals] 2.3). Over an algebraically closed field and for `dᵢ ≥ 1`, the
 hypothesis is that the leading forms have no common zero other than `0` (4.4). Over any field
 `k ⊆ K`, the system has at most `∏ deg fᵢ` common zeros in `Kⁿ`, by the bound of the number of
 points by the dimension that [ZeroDimensionalIdeals] 1.2 reads from Mathlib's
@@ -1026,7 +1063,8 @@ Koszul syzygy, and subtracting it lowers the degree. So `η` is a basis of `k[x]
 ### 6.4 Multiplicities at projective points
 
 *Needs:* 4.4; 6.1, through Steps 1 and 2 of the route of 6.5, for the comparison with lengths;
-[ZeroDimensionalIdeals] 2.1; Tau Ceti `Projectivization.affineOpen`,
+Tau Ceti `MvPolynomial.pointMultiplicity`, `MvPolynomial.pointMultiplicity_def`,
+`TauCeti.finrank_eq_length_mul_finrank_residueField`, `Projectivization.affineOpen`,
 `Projectivization.exists_mem_affineOpen`, `Projectivization.mk_mem_affineOpen_iff`,
 `Projectivization.affineChart`, `Projectivization.affineChart_mk`, `TauCeti.dehomogenize`,
 `TauCeti.aeval_dehomogenize`, `TauCeti.eval_dehomogenize_div`; Mathlib `Fin.find`, `Module.length`,
@@ -1063,7 +1101,7 @@ coordinates of a point are not a definition of this roadmap: they are Tau Ceti's
   quotient of `R` by the images of `TauCeti.dehomogenize i f` and `TauCeti.dehomogenize i g`;
   the equality is one of elements of `ℕ∞`, whose left side is a natural number, so the length
   is finite. This length is the object of Tau Ceti's theorems on quotients by two equations
-  (`TauCeti/RingTheory/Intersection.lean`). Those theorems are stated for
+  (`TauCeti/RingTheory/Intersection/Basic.lean`). Those theorems are stated for
   `Module.length R (R ⧸ Ideal.span {f, g})` with `f, g` in any commutative ring `R`; they
   define no intersection number of their own and do not localize, so the local ring is given
   to them, and here it is `R`. Among them are `TauCeti.exists_nat_length_quotient_span_pair`
@@ -1099,12 +1137,12 @@ sides. `M` is finite-dimensional: by the first step of this route `k[x, y] ⧸ (
 `k[x₀, x₁, x₂] ⧸ (f, g, x_i − 1)`, which is finite-dimensional by Steps 1 and 2 of the route of
 6.5 for the linear form `x_i` (these steps use 6.1 and not 6.4, so there is no cycle), and the
 localization of a finite-dimensional algebra at a maximal ideal is a quotient of it. Evaluation
-at `a` identifies the residue field `R ⧸ 𝔪` with `k`. For the local ring `R` over the field
-`k`, which is a local ring with residue field `k`, `IsLocalRing.length_restrictScalars` says
-that the length of `M` over `k` is its length over `R` times the length over `k` of the residue
-field of `R`, which is `1`: each factor of a composition series over `R` is `R ⧸ 𝔪`, a line
-over `k`. The length of `M` over `k` is its dimension (`Module.length_eq_finrank`). So the
-length of `M` over `R` is its dimension over `k`.
+at `a` identifies the residue field `R ⧸ 𝔪` with `k`. For the local `k`-algebra `R`, Tau Ceti's
+`TauCeti.finrank_eq_length_mul_finrank_residueField` (`TauCeti/RingTheory/Length.lean`, from
+Mathlib's `IsLocalRing.length_restrictScalars`) says that the dimension of `M` over `k` is its
+length over `R`, read in `ℕ` by `toNat`, times the degree of the residue field of `R` over `k`,
+which is `1`. The length is finite: were it `⊤`, the dimension would be `0`, so `M = 0`, whose
+length is `0`. So the length of `M` over `R` is its dimension over `k`.
 
 **Checks.**
 - `p = [1 : 2 : 3]` has chart index `0` and chart point `(2, 3)`.
@@ -1154,8 +1192,10 @@ length of `M` over `R` is its dimension over `k`.
 
 ### 6.5 Bézout's theorem for plane curves
 
-*Needs:* 4.4, 6.1, 6.4; [GroebnerGeometry] 1.10; [ZeroDimensionalIdeals] 1.2, 2.1 and 2.3;
-Tau Ceti `MonomialOrder.finrank_map_weightedHomogeneousSubmodule`; Mathlib `IsRelPrime`.
+*Needs:* 4.4, 6.1, 6.4; [GroebnerGeometry] 1.10; [ZeroDimensionalIdeals] 1.2; Tau Ceti
+`MonomialOrder.finrank_map_weightedHomogeneousSubmodule`,
+`MvPolynomial.finsum_mem_pointMultiplicity_eq_finrank`, `MvPolynomial.pointMultiplicity_pos_of_mem`;
+Mathlib `IsRelPrime`.
 
 - **The bound** (`ncard_projectiveZeroLocus_le_mul`): over any field, two relatively prime forms
   `f, g ∈ k[x, y, z]` of degrees `m, n` have finitely many projective common zeros, at most
@@ -1210,12 +1250,12 @@ comparing homogeneous components gives `c_j ≡ ℓ c_(j−1)` modulo `(f, g)` f
 `c_d ≡ ℓ c_(d−1) − h`, so `c_j ≡ 0` for `j < d` and `c_(d+i) ≡ −ℓⁱ h`; since `c` has finitely
 many components, `ℓˢ h ∈ (f, g)` for some `s`, and `h ∈ (f, g)` by injectivity. So for large
 `d` the map from `Γ_d` to `k[x, y, z] ⧸ (f, g, ℓ − 1)` is injective, its images have dimension
-`m n`, increase and exhaust the quotient, and the quotient has dimension exactly `m n`. By the
-degree comparison in the route of [ZeroDimensionalIdeals] 2.3 the multiplicities of its points
+`m n`, increase and exhaust the quotient, and the quotient has dimension exactly `m n`. By Tau
+Ceti's `MvPolynomial.finsum_mem_pointMultiplicity_eq_finrank` the multiplicities of its points
 sum to `m n`. Its points are the vectors `ℓ(v)⁻¹ v` for the common zeros `[v]`, one for each
 (4.4, *Representatives*), and by 6.4 (*Any linear chart*) their multiplicities are the
-projective ones. Positivity: at a common zero the local quotient in the chart `ℓ = 1` is
-finite-dimensional and not zero ([ZeroDimensionalIdeals] 2.1, 2.3).
+projective ones. Positivity: at a common zero of a finite-dimensional quotient the multiplicity
+is positive (`MvPolynomial.pointMultiplicity_pos_of_mem`).
 
 The affine corollary: the same count with the polynomials of degree at most `d` in the place
 of the forms of degree `d`. For relatively prime `f, g ∈ k[x, y]` the relations
@@ -1243,9 +1283,10 @@ dimension at most `m n`, and [ZeroDimensionalIdeals] 1.2 bounds the points over 
 ### Dependencies
 
 Layer 4 (4.1, 4.4), and through 4.4 Tau Ceti's projective zero locus; [GroebnerGeometry] 1.10;
-[ZeroDimensionalIdeals] 1.2, 2.1 and 2.3; [ReflectionInvariantTheory] 1.2; Tau Ceti's standard
-affine charts, dehomogenization, graded standard-monomial bases, Hilbert functions of quotients
-by one regular element and lengths of quotients by two equations; Mathlib's `Module.length`.
+[ZeroDimensionalIdeals] 1.2; [ReflectionInvariantTheory] 1.2; Tau Ceti's multiplicities of
+points with their sum, standard affine charts, dehomogenization, graded standard-monomial bases,
+Hilbert series of quotients by regular sequences, lengths of quotients by two equations and the
+comparison of length and dimension over a local algebra; Mathlib's `Module.length`.
 
 ## Scope and ownership
 
@@ -1258,49 +1299,52 @@ Owned here: `HasTRepresentation`, `HasRepresentationBelowLcm` and Buchberger's c
 an ideal given by any generating set (Layer 2); radical membership (Layer 3); the Hilbert
 polynomial of the polynomial ring, the degree of the Hilbert polynomial and its vanishing,
 `projectiveZeroLocus` with the projective weak Nullstellensatz, and the dimension theorem
-(Layer 4); Hermann's bounds and the bounds for reduced Gröbner bases (Layer 5); the Hilbert
-function modulo one regular form, Bézout's theorem for `n` equations, `chartIndex` and
-`projectivePointMultiplicity` with the multiplicity in any linear chart and its comparison
-with lengths for two plane curves, and Bézout's theorem for plane curves (Layer 6). Krull
-dimension by independent variables (4.2) and the Hilbert series
-of a quotient by a regular sequence of forms (6.1) are steps of routes, stated in prose with
-their routes; they carry no Lean name.
+(Layer 4); Hermann's bounds and the bounds for reduced Gröbner bases (Layer 5); Bézout's
+theorem for `n` equations, `chartIndex` and `projectivePointMultiplicity` with the
+multiplicity in any linear chart and its comparison with lengths for two plane curves, and
+Bézout's theorem for plane curves (Layer 6). Krull dimension by independent variables (4.2) is
+a step of a route, stated in prose with its route; it carries no Lean name. The Hilbert
+function modulo one regular form (6.1) is proved API from Tau Ceti's lemmas, and the Hilbert
+series of a quotient by a regular sequence of forms (6.1) and the existence of the Hilbert
+polynomial with its degree bound (4.1) are Tau Ceti's and are not restated.
 
 **Not owned here.**
 - Gröbner bases, remainders, Buchberger's criterion, completion, reduced bases, elimination,
-  intersection and saturation are [GroebnerGeometry] 1.1–1.7; the extension theorem of Layer 2
-  is the step after its elimination theorem. Tau Ceti's proof of Buchberger's criterion
+  intersection and saturation are [GroebnerGeometry] 1.1–1.7; the extension theorem of Layer 2 is
+  the step after its elimination theorem. Tau Ceti's proof of Buchberger's criterion
   (`TauCeti/RingTheory/MvPolynomial/Groebner/Buchberger.lean`) works with spans of multiples of
-  bounded leading exponent that are private to that file; `HasTRepresentation` is a public
-  predicate for the same bound, and 1.1 relates it to Tau Ceti's remainders. [GroebnerGeometry]
-  1.4 states Buchberger's criterion in the form with remainder `0` of every S-polynomial, the
-  existence of finite Gröbner bases and the termination of S-polynomial completion over a field;
-  it states neither the criterion with representations below the lcm (1.2) nor the first and
-  the second criterion (1.3, 1.4), which Layer 1 adds: they allow pairs to be skipped in the
-  test of 1.4 of that roadmap.
+  bounded leading exponent that are private to that file; `HasTRepresentation` is a public predicate
+  for the same bound, and 1.1 relates it to Tau Ceti's remainders. [GroebnerGeometry] 1.4 states
+  Buchberger's criterion in the form with remainder `0` of every S-polynomial, the existence of
+  finite Gröbner bases and the termination of S-polynomial completion over a field (Tau Ceti's
+  `MonomialOrder.exists_sPolynomialStep_completion`,
+  `TauCeti/RingTheory/MvPolynomial/Groebner/SPolynomialCompletion.lean`); it states neither the
+  criterion with representations below the lcm (1.2) nor the first and the second criterion (1.3,
+  1.4), which Layer 1 adds: they allow pairs to be skipped in the test of 1.4 of that roadmap.
 - The specialization of a resultant at formal degrees into an algebraically closed field, with
   the elimination and extension statements for two polynomials as its corollaries, is
-  PolynomialRemainderSequencesAndResultants 7.1; 2.1 consumes it and has no target. The case of
+  [PolynomialRemainderSequencesAndResultants] 7.1; 2.1 consumes it and has no target. The case of
   two binary forms of the same degree over a field, the vanishing of the resultant exactly at a
   common zero in the projective line over an algebraic closure, is [ArithmeticDynamics] 0.12,
   for the resultant of its 0.4. Layer 2 owns the extension theorem for an ideal with an
   arbitrary generating set (2.2), which neither states.
 - The Hilbert function of a graded module, its Hilbert series, and its eventual Hilbert
   polynomial with its existence are [GroebnerGeometry] 4.9 and the Hilbert–Serre theorem of
-  [AlgebraicModuliForArithmeticGeometry] 1.5. Layer 4 has no notion of Hilbert polynomial of
+  [AlgebraicModuliForArithmeticGeometry] 1.5; Tau Ceti proves the existence over a field
+  (`TauCeti.GradedModule.hilbertSerre_field`). Layer 4 has no notion of Hilbert polynomial of
   its own: its theorems are about the polynomial of 4.9 for the module `k[x] ⧸ I`, stated
   for every polynomial with its defining property and without a definition; it reads the
-  existence from 4.9 (4.1) and relates the degree to dimension. 4.9 also asks for the comparison
-  of the eventual polynomial with Mathlib's `Polynomial.hilbertPoly`; `hilbertPolynomial_bot`
-  (4.1) is that comparison for the module `k[x]`, and no second notion.
-  Macaulay's and Gotzmann's theorems on Hilbert functions are MacaulayHilbertFunctions,
+  existence from Tau Ceti (4.1) and relates the degree to dimension. 4.9 also asks for the
+  comparison of the eventual polynomial with Mathlib's `Polynomial.hilbertPoly`;
+  `hilbertPolynomial_bot` (4.1) is that comparison for the module `k[x]`, and no second notion.
+  Macaulay's and Gotzmann's theorems on Hilbert functions are [MacaulayHilbertFunctions],
   Layer 3; its definition of the Hilbert function (its Conventions, item 3) is copied here.
   Its 3.5, Gotzmann's representation, states that for every homogeneous ideal `I` there is
   exactly one weakly decreasing list `a₀ ≥ a₁ ≥ ⋯` of natural numbers such that
   `hilbertFunction I d` is the sum of the binomial coefficients `C(d + aᵢ − i, aᵢ)` for all
-  large `d`. Each term is a polynomial in `d`, so this is a third source for the existence
+  large `d`. Each term is a polynomial in `d`, so this is another source for the existence
   statement of 4.1, for quotients of a polynomial ring over a field; the route of 4.1 reads the
-  existence from 4.9 and does not use it. That roadmap does not relate the degree of the
+  existence from Tau Ceti and does not use it. That roadmap does not relate the degree of the
   polynomial to dimension.
 - The rank `C(n + d, n)` of the degree-`d` part of a polynomial ring in `n + 1` variables over a
   Noetherian ring is part of [AlgebraicModuliForArithmeticGeometry] 1.5, and Tau Ceti's
@@ -1324,7 +1368,9 @@ their routes; they carry no Lean name.
   over `ℂ`; Layer 6 uses the charts and owns only the choice `chartIndex` of a chart. Tau
   Ceti's charted-space structure on a projectivization
   (`TauCeti/Geometry/Manifold/Instances/Projectivization.lean`) takes at each point a chart
-  given by choice; `chartIndex` is the first chart that contains the point, and by 6.4 the
+  given by choice, and so does `TauCeti.ComplexProjectiveSpace.chartIndex`
+  (`TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Basic.lean`) over `ℂ`; `chartIndex`
+  here is over any field and is the first chart that contains the point, and by 6.4 the
   multiplicity does not depend on the chart.
 - The projective zero locus of a finite family of complex forms as a topological space, with
   its coefficient parameters and incidence varieties, is [AffineMorseLefschetz] 0.1–0.3; its
@@ -1334,14 +1380,19 @@ their routes; they carry no Lean name.
   the weight. The invariance of standard monomials under a field extension is
   [GroebnerGeometry] 1.10. The homogenization of [GroebnerGeometry] 4.3 is that of an ideal for
   a weight, in `k[t][x]` with its `t`-saturation; 5.4 homogenizes generators in one more
-  variable through Tau Ceti's `TauCeti.dehomogenize` and does not use it.
+  variable through Tau Ceti's `TauCeti.dehomogenize` and does not use it, nor Tau Ceti's
+  homogenization of an ideal at a coordinate, `Ideal.homogenization`
+  (`TauCeti/RingTheory/MvPolynomial/Homogenization.lean`).
 - The dimension of the support of a coherent sheaf as the degree of its Hilbert polynomial, for a
   very ample line bundle, is part of [AlgebraicModuliForArithmeticGeometry] 1.5. Layer 4 proves
   the algebraic statement for homogeneous ideals of a polynomial ring over a field, by Krull
   dimension, without schemes.
 - Finite-dimensional quotients, the number of points, the multiplicity of a point and
-  Stickelberger's theorem are [ZeroDimensionalIdeals] 1.1–2.3; Layer 6 consumes its
-  `pointMultiplicity` and its 2.3.
+  Stickelberger's theorem are [ZeroDimensionalIdeals] 1.1–2.3. Its multiplicity (2.1) and the sum
+  of the multiplicities (the degree comparison of 2.3) are Tau Ceti's
+  `MvPolynomial.pointMultiplicity` and `MvPolynomial.finsum_mem_pointMultiplicity_eq_finrank`,
+  which Layer 6 consumes; Stickelberger's formula itself is Tau Ceti's
+  `MvPolynomial.charpoly_lmul_eq_finprod` and is not used.
 - Bézout's inequality for equidimensional closed subschemes of `ℙⁿ_k`, with equality and
   intersection multiplicities for proper intersections, is [SchemeAndStackFoundations] 5.12.
   Layer 6 proves the polynomial forms: `n` affine equations with a finite-codimension hypothesis
@@ -1356,7 +1407,7 @@ their routes; they carry no Lean name.
   and makes no use of function fields.
 - The lengths of quotients of a commutative ring by two equations, with their symmetry, their
   finiteness and positivity in a local ring and their additivity over a product of equations,
-  are Tau Ceti's (`TauCeti/RingTheory/Intersection.lean`), which reads them as local
+  are Tau Ceti's (`TauCeti/RingTheory/Intersection/Basic.lean`), which reads them as local
   intersection numbers of two curves. They are not restated here. 6.4 owns only the comparison:
   for two relatively prime forms in three variables over any field, the multiplicity of a
   projective point is that length in the local ring of a chart.
@@ -1411,20 +1462,44 @@ their routes; they carry no Lean name.
   (5.4).
 - `Ideal.mem_comap_rename_some_map_rename_some_sup_span_iff`
   (`TauCeti/RingTheory/MvPolynomial/Ideal.lean`): saturation by one more variable (3.1).
-- `TauCeti.GradedAlgebra.quotientPiece` (`TauCeti/RingTheory/GradedAlgebra/Quotient.lean`),
-  `TauCeti.GradedAlgebra.isInternal_quotientPiece`
-  (`TauCeti/RingTheory/GradedAlgebra/Homogeneous/Quotient.lean`) and
+- `TauCeti.GradedAlgebra.quotientPiece`, `TauCeti.GradedAlgebra.map_quotientPiece_quotientPiece`
+  (`TauCeti/RingTheory/GradedAlgebra/Quotient.lean`),
+  `TauCeti.GradedAlgebra.isInternal_quotientPiece`,
+  `TauCeti.GradedAlgebra.gradedAlgebraQuotientPiece`
+  (`TauCeti/RingTheory/GradedAlgebra/Homogeneous/Quotient.lean`),
   `TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_add`,
-  `TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_of_lt`,
-  `TauCeti.GradedAlgebra.mk_finrank_quotientPiece_span_singleton`
-  (`TauCeti/RingTheory/GradedAlgebra/HilbertSeries/RegularElement.lean`): the grading of a
-  quotient by a homogeneous ideal, and the dimension counts and the Hilbert series for one
-  homogeneous regular element (4.1, 6.1).
+  `TauCeti.GradedAlgebra.finrank_quotientPiece_span_singleton_of_lt`
+  (`TauCeti/RingTheory/GradedAlgebra/HilbertSeries/RegularElement.lean`) and
+  `TauCeti.GradedAlgebra.mk_finrank_quotientPiece_of_isWeaklyRegular`
+  (`TauCeti/RingTheory/GradedAlgebra/HilbertSeries/RegularSequence.lean`): the grading of a
+  quotient by a homogeneous ideal, the quotient pieces of successive quotients, the dimension
+  counts for one homogeneous regular element, and the Hilbert series of a quotient by a
+  homogeneous weakly regular sequence (4.1, 6.1, 6.3, 6.5).
+- `TauCeti.GradedModule.hilbertSerre_field`
+  (`TauCeti/Algebra/Module/GradedModule/HilbertSerre.lean`): over a field, a finitely generated
+  `ℤ`-graded module over `k[x₁, …, xₙ]` has graded pieces whose dimensions agree in all large
+  degrees with a polynomial in `ℚ[X]` of degree less than `n` with integer values (4.1).
+- `TauCeti.exists_homogeneous_coordinate_certificate`
+  (`TauCeti/RingTheory/MvPolynomial/Homogeneous/ProjectiveNullstellensatz.lean`): forms without
+  a common zero other than `0` over an algebraically closed extension give a common power of each
+  variable modulo homogeneous equations (4.4).
 - `TauCeti.finrank_homogeneousSubmodule_eq_multichoose`
   (`TauCeti/RingTheory/MvPolynomial/Finrank.lean`): the dimension of the forms of degree `d`
   (4.1).
-- `TauCeti.ringKrullDim_eq_toNat_trdeg` (`TauCeti/RingTheory/KrullDimension/FiniteType.lean`):
-  Krull dimension of a finitely generated domain as a transcendence degree (4.2).
+- `AlgebraicIndependent.natCard_le_ringKrullDim`,
+  `TauCeti.exists_algebraicIndependent_of_le_ringKrullDim`
+  (`TauCeti/RingTheory/KrullDimension/FiniteType.lean`): a finitely generated algebra over a field
+  has Krull dimension at least `d` exactly when it has `d` algebraically independent elements,
+  which can be chosen among any generating set (4.2).
+- `MvPolynomial.pointMultiplicity`, `MvPolynomial.pointMultiplicity_def`,
+  `MvPolynomial.pointMultiplicity_pos_of_mem`,
+  `MvPolynomial.finsum_mem_pointMultiplicity_eq_finrank`
+  (`TauCeti/RingTheory/MvPolynomial/ZeroDimensional/Multiplicity.lean`): the multiplicity of a point
+  of a polynomial ideal, the definition of [ZeroDimensionalIdeals] 2.1, positive at the points of a
+  finite-dimensional quotient, with multiplicities summing to the dimension over an algebraically
+  closed field (6.3–6.5).
+- `TauCeti.finrank_eq_length_mul_finrank_residueField` (`TauCeti/RingTheory/Length.lean`): over a
+  local algebra over a field, dimension is length times the degree of the residue field (6.4).
 - `TauCeti.dehomogenize`, `TauCeti.aeval_dehomogenize`, `TauCeti.eval_dehomogenize_div`,
   `TauCeti.coeff_dehomogenize_of_isHomogeneous`, `TauCeti.exists_isHomogeneous_dehomogenize_eq`
   (`TauCeti/RingTheory/MvPolynomial/Dehomogenization.lean`): dehomogenization at a coordinate,
@@ -1438,9 +1513,9 @@ their routes; they carry no Lean name.
   (`TauCeti/LinearAlgebra/Projectivization/ZeroLocus.lean`): the projective zero locus of a
   family of complex polynomials, the convention that `projectiveZeroLocus` follows (4.4).
 - `TauCeti.exists_nat_length_quotient_span_pair`, `TauCeti.length_quotient_span_pair_comm`,
-  `TauCeti.ord_eq_length_quotient_span_pair` (`TauCeti/RingTheory/Intersection.lean`): theorems
-  on the length of the quotient of a commutative ring by two equations, the length with which
-  6.4 compares the multiplicity (6.4).
+  `TauCeti.ord_eq_length_quotient_span_pair` (`TauCeti/RingTheory/Intersection/Basic.lean`):
+  theorems on the length of the quotient of a commutative ring by two equations, the length with
+  which 6.4 compares the multiplicity (6.4).
 
 ### From [GroebnerGeometry]
 
@@ -1448,10 +1523,6 @@ their routes; they carry no Lean name.
   for the geometric corollary of 2.2.
 - 1.8: finite weight realization, through the Tau Ceti lemma above (5.4).
 - 1.10: the standard monomials of an ideal and of its extension to a larger field agree (6.5).
-- 4.9: the Hilbert function and the eventual Hilbert polynomial of a finitely generated graded
-  module over a standard graded polynomial ring, and its existence, for the module
-  `k[x] ⧸ I`; the theorems are stated for every polynomial with the defining property of 4.9
-  (4.1, 4.3, 4.5).
 
 ### From [ZeroDimensionalIdeals]
 
@@ -1459,10 +1530,6 @@ their routes; they carry no Lean name.
   algebraically closed field is finite (the affine-cone corollary of 4.4).
 - 1.2: the bound of the number of points by the dimension, over every extension field (6.3,
   6.5).
-- 2.1: `pointMultiplicity` (verbatim copy), `0` off the zero set and positive at a point of a
-  finite-dimensional quotient (6.3–6.5).
-- 2.3: Stickelberger's formula, whose degree comparison gives `∑ μ(a) = dim` over an
-  algebraically closed field (6.3, 6.5).
 
 ### From [AlgebraicModuliForArithmeticGeometry]
 
@@ -1475,11 +1542,11 @@ their routes; they carry no Lean name.
   vector space over a field is a regular sequence, and the polynomial ring is free over the
   subalgebra it generates; the case of the trivial group (6.2).
 
-### From MacaulayHilbertFunctions
+### From [MacaulayHilbertFunctions]
 
 - Conventions, item 3: `hilbertFunction` (verbatim copy), used in Layers 4 and 6.
 
-### From PolynomialRemainderSequencesAndResultants
+### From [PolynomialRemainderSequencesAndResultants]
 
 - 7.1: for polynomials `f, g` over a commutative ring, formal degrees that bound their degrees
   and are not both `0`, and a homomorphism `φ` into an algebraically closed field, the image
@@ -1496,7 +1563,8 @@ their routes; they carry no Lean name.
   Theorem 5.71, p. 225, and signature-based algorithms such as F5.
 - **Bézout in `ℙⁿ`.** Bézout's theorem for `n` forms in `n + 1` variables with finitely many
   projective common zeros (Cox–Little–O'Shea UAG, Chapter 3, §5, p. 114), and the
-  multihomogeneous and BKK bounds.
+  multihomogeneous bounds. The Bernstein–Kushnirenko (BKK) root counts on the torus are
+  [BernsteinKushnirenkoRootCounts]; neither roadmap uses the other.
 - **Degree of a projective variety.** The leading coefficient of the Hilbert polynomial and its
   geometric meaning.
 - **Sharper degree bounds.** The constants of Dubé's paper and of Liang, Corollaries 38 and
@@ -1543,6 +1611,16 @@ their routes; they carry no Lean name.
 
 ## References
 
+Open-access accounts are marked *open access*; each entry names the headlines it supports, and the
+headlines cite them beside the books.
+
+- M. Aschenbrenner, Ideal membership in polynomial rings over the integers, open access as
+  [arXiv:math/0305172v2][Aschenbrenner] (2003), whose numbering is used. Used: the theorem of
+  Hermann in the introduction, p. 1 (degree bound for ideal membership over a field, independent of
+  the field); §3, Hermann's method, Theorem 3.2, p. 16, and Theorem 3.4, p. 18 (a solvable system
+  `A y = b` over `F[X₁, …, X_N]` with entries of degree at most `d` and `m` rows has a solution of
+  degree at most `(2 m d)^(2^N)`). Supports 5.1 and 5.2 (a bound of the same shape with other
+  constants).
 - T. Becker and V. Weispfenning, *Gröbner Bases: A Computational Approach to Commutative Algebra*,
   Springer GTM 141, 1993. Used: the definition of `t`-representations, the remark after it and
   Theorem 5.64, p. 219; the proof of Theorem 5.64, p. 220; Lemma 5.66, p. 222;
@@ -1561,11 +1639,24 @@ their routes; they carry no Lean name.
   (UAG). Used: Chapter 3, §5, p. 114, and Theorem (5.5), p. 115.
 - T. W. Dubé, The structure of polynomial ideals and Gröbner bases, *SIAM J. Comput.* 19 (1990),
   750–773 (attribution of the method of 5.3; cited by title, no locator is used).
-- W. Fulton, *Algebraic Curves*, 2008 edition. Used: §3.3, Theorem 3, p. 37; §5.3, Bézout's
-  theorem and its proof, Steps 1–3, pp. 57–58, Corollary 3, p. 58. The field of the book is
-  algebraically closed from Chapter 2 on (p. 17).
-- Y. Liang, Degree bounds for Gröbner bases of modules, arXiv:1905.07517v3 (2020). Used: the
-  introduction, p. 1 (Dubé's bound); Corollary 38, p. 17; Corollary 42, p. 19.
+- C. Eder and J.-C. Faugère, A survey on signature-based Gröbner basis computations, open access
+  as [arXiv:1404.1774v1][EderFaugere] (2014). Used: Definition 2.6, the remark after it and
+  Theorem 2.8, p. 6 (standard representations and Buchberger's criterion); §12.1, Lemma 12.1
+  (product criterion) and Lemma 12.2 (chain criterion), p. 36; all over a field. Supports 1.1–1.4.
+- W. Fulton, *Algebraic Curves*, 2008 edition, which the author made available without charge (Third
+  Preface); open access as [the author's free 2008 edition (archived copy of his University of
+  Michigan page)][Fulton], dated January 28, 2008. Used: §1.7, Hilbert's Nullstellensatz and its
+  proof by Rabinowitsch, pp. 10–11; §3.3, Theorem 3, p. 37; §4.2, the projective Nullstellensatz, p.
+  46; §5.3, Bézout's theorem and its proof, Steps 1–3, pp. 57–58, Corollary 3, p. 58. The field of
+  the book is algebraically closed from Chapter 2 on (p. 17). Supports 3.1, 4.4, 6.4 and 6.5.
+- Y. Liang, Degree bounds for Gröbner bases of modules, open access as
+  [arXiv:1905.07517v3][Liang] (2020). Used: the introduction, p. 1 (Dubé's bound); Corollary 38,
+  p. 17; Corollary 42, p. 19. Supports 5.3 and 5.4.
+- The Stacks Project, open access at [stacks.math.columbia.edu][Stacks], cited by tag. Used:
+  Algebra, Proposition 10.58.7, Tag 00K1, and Example 10.58.9, Tag 00K2 (the Hilbert polynomial of
+  a finitely generated graded module over `k[X₁, …, X_d]`); Lemma 10.117.1, Tag 00P6
+  (`dim S = deg P + 1` for a graded algebra over a field generated in degree `1` with `S₀ = k`).
+  Supports 4.1 and 4.3.
 - J. von zur Gathen and J. Gerhard, *Modern Computer Algebra*, 3rd ed., Cambridge, 2013. Used:
   §21.7, Theorem 21.40 and formula (12), p. 616, formula (13), p. 617; Notes 21.7, p. 618.
 
@@ -1579,4 +1670,12 @@ their routes; they carry no Lean name.
 [AlgebraicCurves]: ../AlgebraicCurves/README.md
 [ArithmeticDynamics]: ../ArithmeticDynamics/README.md
 [ArithmeticStatisticsPartV]: ../ArithmeticStatisticsPartV/README.md
+[PolynomialRemainderSequencesAndResultants]: ../PolynomialRemainderSequencesAndResultants/README.md
+[MacaulayHilbertFunctions]: ../MacaulayHilbertFunctions/README.md
+[BernsteinKushnirenkoRootCounts]: ../BernsteinKushnirenkoRootCounts/README.md
 [lean-POLY]: https://github.com/bjbraams/lean-POLY
+[Aschenbrenner]: https://arxiv.org/abs/math/0305172v2
+[EderFaugere]: https://arxiv.org/abs/1404.1774v1
+[Fulton]: https://web.archive.org/web/20251003210056/https://dept.math.lsa.umich.edu/~wfulton/CurveBook.pdf
+[Liang]: https://arxiv.org/abs/1905.07517v3
+[Stacks]: https://stacks.math.columbia.edu
