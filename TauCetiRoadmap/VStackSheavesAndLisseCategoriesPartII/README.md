@@ -108,7 +108,7 @@ In the sources it enters as follows: objects of the correspondence 2-categories 
 - For S a geometric point and G = Z_p, the point q : S → [S/G_S] is surjective and representable but is not a chart: it is not cohomologically smooth, since with F_ℓ coefficients, ℓ ≠ p, as in the definition of smoothness, its base change Z_p × S → S has the noninvertible sheaf of distributions as dualizing object (FS21 Remark IV.1.10). In contrast, Rq^!F_ℓ = Haar(Z_p, F_ℓ) ≅ F_ℓ is invertible, but its formation does not commute with this base change: the germs of δ₀ and the normalised Haar measure at 0 are linearly independent.
 - Every decent v-stack satisfies the base roadmap's definition of an Artin v-stack (VStackSheavesAndLisseCategories §VS0.1 (*artin-v-stack-definition*)).
 
-*Needs:* VS6.1; DiamondsAndVStacks §D4.7 (*small-v-sheaves-and-small-v-stacks*); DiamondsAndVStacks §D5.1 (*spatial-diamond*); DiamondsAndVStacks §D5.12 (*relative-representability*); DiamondSixOperations §S4.2.
+*Needs:* §6.1; DiamondsAndVStacks §D4.7 (*small-v-sheaves-and-small-v-stacks*); DiamondsAndVStacks §D5.1 (*spatial-diamond*); DiamondsAndVStacks §D5.12 (*relative-representability*); DiamondSixOperations §S4.2.
 
 ### 6.3 Decent v-stacks are Artin v-stacks
 
@@ -129,7 +129,7 @@ Gulotta–Hansen–Weinstein, Proposition 4.4 and proof, p. 20, shows decent v-s
 - For S a geometric point and G as in VS10.6 (for instance G = GL_n(Z_p)), the classifying stack [S/G_S] is an Artin v-stack (HKW22 Example 4.2.2).
 - A locally separated locally spatial diamond is Artin with the identity chart.
 
-*Needs:* VS6.2; VS6.1; VStackSheavesAndLisseCategories §VS0.1 (*artin-v-stack-definition*).
+*Needs:* §6.2; §6.1; VStackSheavesAndLisseCategories §VS0.1 (*artin-v-stack-definition*).
 
 ### 6.4 Fibre products of decent v-stacks
 
@@ -150,7 +150,7 @@ Gulotta–Hansen–Weinstein, Proposition 4.5 and proof, pp. 20–21, proves fib
 - For decent S, products X ×_S Y of decent S-v-stacks are decent, as the tensor product of Corr_S requires.
 - The inertia stack In_S(X) = X ×_(X ×_S X) X of a decent X is decent.
 
-*Needs:* VS6.2; VS6.3; VS6.1; DiamondSixOperations §S4.4.
+*Needs:* §6.2; §6.3; §6.1; DiamondSixOperations §S4.4.
 
 ### 6.5 Basic examples of decent v-stacks
 
@@ -171,7 +171,7 @@ Gulotta–Hansen–Weinstein, Discussion after Definition 1.1, p. 3, states that
 - Spa(C, O_C)^♢ and the open unit disc over C are decent.
 - Spd Z_p is decent but not a diamond.
 
-*Needs:* VS6.2; DiamondsAndVStacks §D6.4 (*gluing-and-the-diamond-functor*); DiamondsAndVStacks §D6.5 (*etale-site-comparison*); DiamondSixOperations §S5.5.
+*Needs:* §6.2; DiamondsAndVStacks §D6.4 (*gluing-and-the-diamond-functor*); DiamondsAndVStacks §D6.5 (*etale-site-comparison*); DiamondSixOperations §S5.5.
 
 ### 6.6 Fine morphisms of decent v-stacks
 
@@ -206,7 +206,7 @@ In the sources it enters as follows: the exceptional functors Rf_!, Rf^! exist f
 - For S a geometric point and G = GL_n(Z_p), the structure map [S/G_S] → S is fine (HKW22 Example 4.2.4).
 - The structure map of the infinite-dimensional perfectoid ball B = Spa(C⟨T_1^(1/p^∞), T_2^(1/p^∞), …⟩) → Spa C is not fine, although its point T_1 = T_2 = … = 0 has residue field C. By VS6.7 (iv) fineness would require locally finite dim.trg, which for the quasicompact B means dim.trg(B → Spa C) < ∞; but at the Gauss point of B (the supremum norm of the coefficients) the reductions of T_1, T_2, … are algebraically independent over the residue field of C, so by Abhyankar's inequality its completed residue field, and every complete algebraically closed extension of it, has infinite topological transcendence degree over C.
 
-*Needs:* VS6.2; DiamondSixOperations §S0.1; DiamondSixOperations §S0.2; DiamondSixOperations §S4.3.
+*Needs:* §6.2; DiamondSixOperations §S0.1; DiamondSixOperations §S0.2; DiamondSixOperations §S4.3.
 
 ### 6.7 Permanence of fine morphisms
 
@@ -228,7 +228,7 @@ Gulotta–Hansen–Weinstein, Proposition 4.8 and proof, pp. 23–26, proves com
 - The left leg of every 1-morphism of Corr_S is fine (HKW22 footnote 4, p. 28).
 - Fine maps include all maps representable in nice diamonds.
 
-*Needs:* VS6.6; VS6.4; DiamondSixOperations §S0.2; DiamondSixOperations §S4.3.
+*Needs:* §6.6; §6.4; DiamondSixOperations §S0.2; DiamondSixOperations §S4.3.
 
 ### 6.8 Cohomologically smooth fine morphisms
 
@@ -261,7 +261,7 @@ In the sources it enters as follows: smooth fine maps have invertible relative d
 - For S a geometric point and G = Z_p, the point S → [S/G_S] is fine but not ℓ-cohomologically smooth; for S = ∅ it is id_∅, which is smooth.
 - Open immersions of decent v-stacks are ℓ-cohomologically smooth, in agreement with the cohomological smoothness criterion.
 
-*Needs:* VS6.6; VS6.7; DiamondSixOperations §S4.2; DiamondSixOperations §S4.4; VStackSheavesAndLisseCategories §VS0.2 (*shriek-pullback-for-smooth-stacky-maps*); VStackSheavesAndLisseCategories §VS0.2 (the Check that the point of [∗/ℤ_p] is not a smooth atlas).
+*Needs:* §6.6; §6.7; DiamondSixOperations §S4.2; DiamondSixOperations §S4.4; VStackSheavesAndLisseCategories §VS0.2 (*shriek-pullback-for-smooth-stacky-maps*); VStackSheavesAndLisseCategories §VS0.2 (the Check that the point of [∗/ℤ_p] is not a smooth atlas).
 
 ### 6.9 Classifying stacks of group diamonds and their 2-morphisms
 
@@ -357,7 +357,7 @@ In the sources it enters as follows: 2-morphisms of Corr_S are proper maps p wit
 - The base V must be a separated spatial diamond: the identity of Spd Z_p (decent, VS6.5) is proper nice and satisfies (b), but (a) and (c) fail. Spd Z_p is not a diamond, and not even a spatial v-sheaf, since it is not quasiseparated: its characteristic-p locus is the final v-sheaf, so for two maps Spd F_p((t^(1/p^∞))) → Spd Z_p through characteristic-p untilts the fibre product over Spd Z_p is the absolute product, the perfectoid punctured open unit disc over F_p((t^(1/p^∞))), which is not quasicompact (Sch17, proof of Proposition 11.4). Its closed point is hit only by characteristic-p untilts Spa(C, C⁺) → Spd Z_p, and none is quasi-pro-étale: the base change along another such point Spa(C′, C′⁺) is the absolute product Spa(C, C⁺) × Spa(C′, C′⁺), which surjects onto the punctured open unit disc over Spa(C′, C′⁺), so it has points whose completed residue field is larger than C′ and is not pro-étale over Spa(C′, C′⁺).
 - For f proper nice between locally spatial diamonds, the notion is Scholze's proper map in the eligible class of DiamondSixOperations S0.
 
-*Needs:* VS6.7; VS6.6; VS6.5; DiamondsAndVStacks §D4.11 (Proper maps of v-stacks); DiamondSixOperations §S0.1; DiamondSixOperations §S0.4; DiamondSixOperations §S4.3; DiamondSixOperations §S4.4; DiamondsAndVStacks §D5.1 (*spatial-diamond*); DiamondsAndVStacks §D5.2 (*injection-and-finite-etale-permanence*); DiamondsAndVStacks §D5.5 (*quasi-pro-etale-and-fibre-product-permanence*); DiamondsAndVStacks §D5.11 (*spatial-v-sheaf-criterion*); DiamondsAndVStacks §D5.12 (*relative-representability*).
+*Needs:* §6.7; §6.6; §6.5; DiamondsAndVStacks §D4.11 (Proper maps of v-stacks); DiamondSixOperations §S0.1; DiamondSixOperations §S0.4; DiamondSixOperations §S4.3; DiamondSixOperations §S4.4; DiamondsAndVStacks §D5.1 (*spatial-diamond*); DiamondsAndVStacks §D5.2 (*injection-and-finite-etale-permanence*); DiamondsAndVStacks §D5.5 (*quasi-pro-etale-and-fibre-product-permanence*); DiamondsAndVStacks §D5.11 (*spatial-v-sheaf-criterion*); DiamondsAndVStacks §D5.12 (*relative-representability*).
 
 ### Examples
 
@@ -430,7 +430,7 @@ Gulotta–Hansen–Weinstein, Proposition 3.7, Lemma 3.8, Corollary 3.9, Lemma 3
 - For a proper prespatial curve over Spd C the amplitude of Rf_* is at most 3.
 - A quasicompact open immersion has Rj_* of amplitude zero.
 
-*Needs:* VS7.1; DiamondSixOperations §S1.1; DiamondSixOperations §S1.4; DiamondsAndVStacks §D5.14 (*berkovich-quotient*); DiamondsAndVStacks §D5.15 (*reduction-to-spatial-and-hausdorff-cohomology*); DiamondEtaleCohomology §C8.44 (Spectral-space cohomological dimension).
+*Needs:* §7.1; DiamondSixOperations §S1.1; DiamondSixOperations §S1.4; DiamondsAndVStacks §D5.14 (*berkovich-quotient*); DiamondsAndVStacks §D5.15 (*reduction-to-spatial-and-hausdorff-cohomology*); DiamondEtaleCohomology §C8.44 (Spectral-space cohomological dimension).
 
 ### 7.3 Exceptional pushforward for weakly compactifiable maps
 
@@ -463,7 +463,7 @@ In the sources it enters as follows: the class W of weakly compactifiable maps m
 - For f representable in spatial diamonds, compactifiable of finite dim.trg, Rf_! is DiamondSixOperations §S1.2.
 - The infinite-dimensional perfectoid ball over Spa C is not weakly compactifiable over Spa C: it is not locally of finite dim.trg.
 
-*Needs:* VS7.1; VS7.2; DiamondSixOperations §S0.1; DiamondSixOperations §S0.2; DiamondSixOperations §S1.2; DiamondSixOperations §S1.5.
+*Needs:* §7.1; §7.2; DiamondSixOperations §S0.1; DiamondSixOperations §S0.2; DiamondSixOperations §S1.2; DiamondSixOperations §S1.5.
 
 ### 7.4 Enhanced operations for coproducts of qcqs v-sheaves
 
@@ -497,7 +497,7 @@ In the sources it enters as follows: Input I of the first iteration of DESCENT (
 - For the profinite set T = Z₂, the surjection f : T × Spa C → Spa C is weakly compactifiable (proper of dim.trg 0) but not cohomologically smooth, so the smooth-surjection statement above does not apply to it. With Λ = F_ℓ (ℓ ≠ p) its dualizing object is the sheaf of distributions (VS10.4), and its stalk at t₀ = 0 has dimension at least 2, so it is not invertible. Put U_n = 2ⁿZ₂, x_n = 2ⁿ, y_n = 3·2ⁿ and ν(V) = Σ_n (1_V(x_n) − 1_V(y_n)) for V clopen; the sum is finite (a clopen V contains U_N for large N when 0 ∈ V and misses U_N for large N otherwise), so ν is a distribution. On U_n, δ₀ gives 1 and ν gives 0; on W_n = 2ⁿ + 2^(n+2)Z₂ ⊂ U_n, which contains x_n and no other x_m or y_m, δ₀ gives 0 and ν gives 1. So a·δ₀ + b·ν vanishes on all clopens near 0 only for a = b = 0. The same computation works at any non-isolated point with a countable clopen neighbourhood basis, for instance in any infinite metrizable profinite set; it does not apply as written at the point 0 of {0,1}^I with I uncountable, which has no countable neighbourhood basis, since countably many clopens involve only countably many coordinates.
 - For every nonempty profinite set T, f : T × Spa C → Spa C is of universal !-codescent; for T = Z₂ this is a positive control outside the smooth class. Choose t₀ ∈ T: the section s = (t₀, id) is a closed immersion with f ∘ s = id, so s^!f^! ≅ id, and inserting t₀ as an extra first coordinate gives extra degeneracies of the Čech nerve of f augmented to Spa C; a split augmented cosimplicial diagram of ∞-categories is a limit diagram, and the splitting survives every base change. Cohomological smoothness is a sufficient condition for !-codescent here, not a necessary one.
 
-*Needs:* VS7.3; VS7.1; EnhancedDerivedSheaves §E3.4; EnhancedDerivedSheaves §E5:abstract.1; EnhancedDerivedSheaves §E3.2; EnhancedDerivedSheaves §E2.6; DiamondSixOperations §S4.1; gap:vs-pii-enhanced-operation-map; EnhancedDerivedSheaves §E3.5; AnalyticStacks §0.3; gap:vs-pii-descent.
+*Needs:* §7.3; §7.1; EnhancedDerivedSheaves §E3.4; EnhancedDerivedSheaves §E5:abstract.1; EnhancedDerivedSheaves §E3.2; EnhancedDerivedSheaves §E2.6; DiamondSixOperations §S4.1; gap:vs-pii-enhanced-operation-map; EnhancedDerivedSheaves §E3.5; AnalyticStacks §0.3; gap:vs-pii-descent.
 
 ### 7.5 Exceptional functors for fine maps of decent v-stacks
 
@@ -520,7 +520,7 @@ Gulotta–Hansen–Weinstein, Theorem 1.4, pp. 3–4; Theorem 2.6, p. 12, states
 - For S a geometric point, G as in VS10.6 and f : [S/G_S] → S, Rf_! is group homology twisted by Haar measures (VS10.9).
 - For f representable in nice diamonds the functors are those of DiamondSixOperations S2–S3.
 
-*Needs:* VS7.4; VS6.6; VS6.7; VS6.4; DiamondSixOperations §S2.3; DiamondSixOperations §S2.4; DiamondSixOperations §S3.1; EnhancedDerivedSheaves §E3.2; VStackSheavesAndLisseCategories §VS0.2 (*enhanced-smooth-descent*); gap:vs-pii-enhanced-operation-map; EnhancedDerivedSheaves §E3.5; AnalyticStacks §0.3; gap:vs-pii-descent.
+*Needs:* §7.4; §6.6; §6.7; §6.4; DiamondSixOperations §S2.3; DiamondSixOperations §S2.4; DiamondSixOperations §S3.1; EnhancedDerivedSheaves §E3.2; VStackSheavesAndLisseCategories §VS0.2 (*enhanced-smooth-descent*); gap:vs-pii-enhanced-operation-map; EnhancedDerivedSheaves §E3.5; AnalyticStacks §0.3; gap:vs-pii-descent.
 
 ### 7.6 The six-functor identities for fine maps
 
@@ -543,7 +543,7 @@ Hansen–Kaletha–Weinstein, Theorems 4.1.4–4.1.5, pp. 22–23; Theorem 4.1.8
 - For S a geometric point, G as in VS10.6, f : [S/G_S] → S and B = Λ, (P4) identifies the dual of group homology with group cohomology twisted by Haar(G, Λ)^∗.
 - For f representable in nice diamonds the identities are those of DiamondSixOperations S2–S4 (HKW22 Theorems 4.1.4–4.1.5).
 
-*Needs:* VS7.5; DiamondSixOperations §S3.4; DiamondSixOperations §S3.2; DiamondSixOperations §S3.3; EnhancedDerivedSheaves §E3.4; EnhancedDerivedSheaves §E1.4.
+*Needs:* §7.5; DiamondSixOperations §S3.4; DiamondSixOperations §S3.2; DiamondSixOperations §S3.3; EnhancedDerivedSheaves §E3.4; EnhancedDerivedSheaves §E1.4.
 
 ### 7.7 Exceptional and ordinary pushforward for proper fine maps
 
@@ -578,7 +578,7 @@ The API of the construction:
 - For S a geometric point and Λ = F₃, q : S → B(C₂) is proper nice with Aut(q) = C₂ = {1, α_σ} (VS6.9). On q_!Λ = q_*Λ = Λ[C₂], with basis e_1, e_σ, the 2-morphism α_σ acts through α_σ! and α_σ* by the swap e_1 ↔ e_σ, not by the identity, while on q^*(sign) = Λ it acts by −1. The comparison c_q, which sends e_g to the function δ_g, commutes with the swap, as pseudo-naturality requires; a formulation treating 2-morphisms between 0-truncated maps as identities would force the swap of F₃² to be the identity.
 - For S a geometric point, f : B(C₃) → S (p = 2, Λ = F₃) is fine but not proper, and H^(-1)(Rf_!Λ) = F₃ while H^(-1)(Rf_*Λ) = 0 (VS6.11): no comparison isomorphism exists for it, and none is claimed.
 
-*Needs:* VS6.11; VS6.10; VS6.2; VS7.5; VS7.6; DiamondsAndVStacks §D4.11 (Proper maps of v-stacks); DiamondSixOperations §S1.2; DiamondSixOperations §S2.3; DiamondSixOperations §S2.4; DiamondSixOperations §S4.5; EnhancedDerivedSheaves §E3.4.
+*Needs:* §6.11; §6.10; §6.2; §7.5; §7.6; DiamondsAndVStacks §D4.11 (Proper maps of v-stacks); DiamondSixOperations §S1.2; DiamondSixOperations §S2.3; DiamondSixOperations §S2.4; DiamondSixOperations §S4.5; EnhancedDerivedSheaves §E3.4.
 
 ### 7.8 Intrinsic cohomological smoothness for fine maps
 
@@ -601,7 +601,7 @@ Gulotta–Hansen–Weinstein, Proposition 4.14 and proof, p. 31, characterises �
 - For S a geometric point, G = Z_p, Λ ≠ 0 (for instance Λ = F_ℓ) and the point q : S → [S/G_S], Rq^!Λ = Haar(Z_p, Λ) is invertible but Rq^!Λ ⊗ q^*M → Rq^!M fails to be an isomorphism for the regular smooth representation M = C(Z_p, Λ), so q is not smooth; for Λ = 0 the map is 0 → 0, and the failure of smoothness is seen with F_ℓ coefficients.
 - For S a geometric point, p = 2, Λ = F₃ and f : B(C₃) → S (smooth by VS10.9, C₃ being locally pro-2 with open trivial subgroup), Rf^!M is M with trivial action (Haar(C₃, F₃) ≅ F₃ by counting measure), so both Rf_! of VS7.5 and the base roadmap's f_! are derived coinvariants, with H^(-1)(Rf_!Λ) = H₁(C₃, F₃) = F₃. A model identifying the smooth-class pushforward with Rf_* would give H^(-1) = 0 and H¹ = H¹(C₃, F₃) = F₃ instead (VS6.11, VS7.7).
 
-*Needs:* VS6.8; VS7.5; VS7.6; DiamondSixOperations §S4.2; DiamondSixOperations §S4.1; DiamondSixOperations §S4.5; VStackSheavesAndLisseCategories §VS1.2 (*smooth-ula-criterion*); VStackSheavesAndLisseCategories §VS0.2 (*shriek-pullback-for-smooth-stacky-maps*).
+*Needs:* §6.8; §7.5; §7.6; DiamondSixOperations §S4.2; DiamondSixOperations §S4.1; DiamondSixOperations §S4.5; VStackSheavesAndLisseCategories §VS1.2 (*smooth-ula-criterion*); VStackSheavesAndLisseCategories §VS0.2 (*shriek-pullback-for-smooth-stacky-maps*).
 
 ### 7.9 Relative dualizing complexes and integration
 
@@ -636,7 +636,7 @@ In the sources it enters as follows: characteristic classes are sections of K_(I
 - For S a geometric point (Spd C or Spd k), T = Z_p as a profinite set and Λ ≠ 0 (for instance Λ = F_ℓ), K_(T_S/S) is not invertible: H^0(T_S, K) = Dist(Z_p, Λ) (VS10.4) is not a rank-one locally free C(Z_p, Λ)-module, since the computation of the VS7.4 Check (written there for Z₂, valid at every non-isolated point of a metrizable profinite set) gives two Λ-independent germs of distributions at 0. For Λ = 0 every object is 0 and K = 0 is the invertible unit of the zero category; for S = ∅, T_S = ∅, D_ét(T_S, Λ) is zero and K = 0 is again invertible; for S = Spd C ⊔ Spd C, H^0(T_S, K) = Dist(Z_p, Λ)². So the nonzero coefficients and the hypothesis on S are both needed.
 - For f representable in nice diamonds and smooth, K_(X/S) is the dualizing complex of DiamondSixOperations §S4.3.
 
-*Needs:* VS7.5; VS7.7; DiamondSixOperations §S4.3.
+*Needs:* §7.5; §7.7; DiamondSixOperations §S4.3.
 
 ### 7.10 Upper shriek commutes with twisting by invertible objects
 
@@ -659,7 +659,7 @@ Hansen–Kaletha–Weinstein, Lemma 4.1.10 and proof, p. 24, proves that upper s
 - ⊗-invertible objects need not be single shifts. Take p = 2, S = Spd C a geometric point, Λ = F₃ × F₃ with idempotents e₁ = (1, 0), e₂ = (0, 1), and I = e₁Λ ⊕ e₂Λ[1] on S. Then J = e₁Λ ⊕ e₂Λ[−1] is a tensor inverse: e₁Λ ⊗ e₂Λ = 0, so I ⊗ J = e₁Λ ⊕ e₂Λ = Λ. But H⁰(I) = e₁Λ ≅ F₃ and H⁻¹(I) = e₂Λ ≅ F₃ are both nonzero, and every étale cover of S splits, so I is not étale locally L[n] for one n, and it is not invertible in the sense of DiamondSixOperations §S4.2. The theorem applies to it: for f : (P¹_C)^♢ → S and A = Λ, both Rf^!Λ ⊗ f^*I and Rf^!I equal e₁Λ(1)[2] ⊕ e₂Λ(1)[3], with nonzero cohomology sheaves in degrees −2 and −3 only.
 - The hypothesis on I cannot be dropped. For S a geometric point, G = Z_p, Λ ≠ 0, the point q : S → [S/G_S] and I = M the regular smooth representation C(Z_p, Λ), w_(Λ,M) is the map Rq^!Λ ⊗ q^*M → Rq^!M of the VS7.8 Checks, which is not an isomorphism; M is not ⊗-invertible, since q^*M is a free Λ-module of infinite rank while the pullback of a ⊗-invertible object to S is ⊗-invertible in D(Λ), hence perfect.
 
-*Needs:* VS7.6; DiamondSixOperations §S4.2.
+*Needs:* §7.6; DiamondSixOperations §S4.2.
 
 ### 7.11 The dualizing complex of the relative diagonal
 
@@ -679,7 +679,7 @@ Hansen–Kaletha–Weinstein, Lemma 4.1.11, equation (4.1.3) and proof, pp. 24�
 - For S a geometric point, G as in VS10.6 and f : [S/G_S] → S, K_([S/G_S]/[S/G_S]×_S[S/G_S]) ≅ Haar(G, Λ).
 - For f the identity both sides are Λ.
 
-*Needs:* VS7.10; VS7.8.
+*Needs:* §7.10; §7.8.
 
 ### Examples
 
@@ -751,7 +751,7 @@ Lu–Zheng, §1.2, Constructions 1.7–1.8 and Remark 1.9, pp. 5–7, constructs
 - Applied to a symmetric monoidal base change functor it gives the base change of local terms (VS9.6).
 - For the empty correspondence on X = P¹_C, with X′ = C′ = S, the 2-cell is the closed immersion ∅ → X, which is cohomologically proper; a map X → ∅ cannot exist. Both trace integrals are 0.
 
-*Needs:* VS8.1; Mathlib `CategoryTheory.Bicategory.Adjunction`; Mathlib `CategoryTheory.Pseudofunctor`.
+*Needs:* §8.1; Mathlib `CategoryTheory.Bicategory.Adjunction`; Mathlib `CategoryTheory.Pseudofunctor`.
 
 ### 8.3 The symmetric monoidal Grothendieck construction
 
@@ -787,7 +787,7 @@ In the sources it enters as follows: the category of cohomological correspondenc
 - For B = Corr_S and F = (c ↦ c₂!c₁^*), the morphisms of C_F over c are Hom(c₁^*L, c₂^!M) by adjunction, recovering HKW22 Definition 4.3.4.
 - If some F_(c,c′) is not an isomorphism, the transfer of dualizability along right-adjointable f can fail; the isomorphism hypothesis is part of the statement.
 
-*Needs:* VS8.1; VS8.2; Mathlib `CategoryTheory.Bicategory`; Mathlib `CategoryTheory.Pseudofunctor`.
+*Needs:* §8.1; §8.2; Mathlib `CategoryTheory.Bicategory`; Mathlib `CategoryTheory.Pseudofunctor`.
 
 ### 8.4 Biduality criteria for dualizability in D(Λ)
 
@@ -821,7 +821,7 @@ In the sources it enters as follows: dualizability of (S, A) in CoCorr_S over a 
 - For Λ = Z and M = Q[0], M is neither perfect nor compact nor dualizable: (b) fails since 𝔻M = RHom(Q, Z) has H⁰ = 0 and H¹ = Ext¹(Q, Z) ≠ 0, so M ⊗ 𝔻M has no H⁰ while RHom(M, M) has H⁰ = Q.
 - For Λ a field and M = Λ^(ℕ)[0], M → 𝔻𝔻M is injective but not surjective, so (a) fails; M is not perfect.
 
-*Needs:* VS8.1; EnhancedDerivedSheaves §E1.4; Mathlib `DerivedCategory`; Mathlib `Module.IsReflexive`; Tau Ceti `LinearMap.projectiveTrace`; EtaleCohomologyFoundations §F.10.3; DGAInfinity Layer 5; AdicSpacesPartIII §R3.8 (*projective-trace-realization*).
+*Needs:* §8.1; EnhancedDerivedSheaves §E1.4; Mathlib `DerivedCategory`; Mathlib `Module.IsReflexive`; Tau Ceti `LinearMap.projectiveTrace`; EtaleCohomologyFoundations §F.10.3; DGAInfinity Layer 5; AdicSpacesPartIII §R3.8 (*projective-trace-realization*).
 
 ### 8.5 Reflexivity over truncated discrete valuation rings
 
@@ -878,7 +878,7 @@ In the sources it enters as follows: CoCorr_S lies over Corr_S (HKW22 Definition
 - For S a geometric point, G as in VS10.6 and X = [S/G_S], tr(id_X) = [G_S//G_S], the adjoint quotient.
 - An open immersion p : C → D compatible with the legs is not a 2-morphism unless it is also closed (e.g. the inclusion of the open disc into the closed disc is not), since 2-morphisms are proper and the definition of CoCorr_S needs p_* = p_!.
 
-*Needs:* VS6.2; VS6.4; VS6.6; VS6.7; VS6.11; VS7.7; VS8.1.
+*Needs:* §6.2; §6.4; §6.6; §6.7; §6.11; §7.7; §8.1.
 
 ### 8.7 The symmetric monoidal 2-category of cohomological correspondences
 
@@ -917,7 +917,7 @@ In the sources it enters as follows: dualizable objects of CoCorr_S (HKW22 Propo
 - For a G-equivariant A on X with action α : X × G → X, the equivariance isomorphism A|_(X×G) → α^*A is in general not a 1-morphism of CoCorr_S over (pr, α), because α^* ≠ α^!: for X = S a geometric point, G = G_m^♢ and Λ ≠ 0, α is the structure map G → S and α^*Λ = Λ while α^!Λ = Λ(1)[2]. When α is étale, as for a finite group G, α^! = α^* and it is a 1-morphism. Working over the base G repairs the general case (VS11.11).
 - The forgetful functor to Corr_S is strict symmetric monoidal and identity on 2-morphisms.
 
-*Needs:* VS8.6; VS8.3; VS7.5; VS7.6; VS7.7; VS7.9; VS6.10.
+*Needs:* §8.6; §8.3; §7.5; §7.6; §7.7; §7.9; §6.10.
 
 ### 8.8 Dualizability in cohomological correspondences
 
@@ -938,7 +938,7 @@ Hansen–Kaletha–Weinstein, Proposition 4.3.5 and proof, p. 31, characterises 
 - (S, A) is dualizable iff A is perfect (VS8.4).
 - (X, Λ_X) for X smooth fine over S is dualizable with dual (X, K_(X/S)).
 
-*Needs:* VS8.7; VS8.1; VS7.9; VS7.6.
+*Needs:* §8.7; §8.1; §7.9; §7.6.
 
 ### 8.9 Dualizable objects are the universally locally acyclic ones
 
@@ -960,7 +960,7 @@ Hansen–Kaletha–Weinstein, §4.3, paragraph after Proposition 4.3.5, p. 31, s
 - On the closed disc over Spd C and for Λ ≠ 0 (for instance Λ = F₃), j_!Λ for the open unit disc j is not ULA over S, so (D, j_!Λ) is not dualizable.
 - For Λ = 0 every object is 0, j_!0 is ULA and (D, 0) is dualizable; the nonzero hypothesis in the previous Check is needed.
 
-*Needs:* VS8.8; VStackSheavesAndLisseCategories §VS1.1 (*ula-definition-with-constructibility*); VStackSheavesAndLisseCategories §VS1.2 (*ula-for-artin-v-stacks*); VStackSheavesAndLisseCategories §VS1.1 (*ula-dualizability-criterion*); VStackSheavesAndLisseCategories §VS1.1 (*ula-descent-and-smooth-locality*); VStackSheavesAndLisseCategories §VS1.1 (sub-target *Relative adjoints and ULA calculus*); VStackSheavesAndLisseCategories §VS1.2 (*smooth-ula-criterion*); VS7.8.
+*Needs:* §8.8; VStackSheavesAndLisseCategories §VS1.1 (*ula-definition-with-constructibility*); VStackSheavesAndLisseCategories §VS1.2 (*ula-for-artin-v-stacks*); VStackSheavesAndLisseCategories §VS1.1 (*ula-dualizability-criterion*); VStackSheavesAndLisseCategories §VS1.1 (*ula-descent-and-smooth-locality*); VStackSheavesAndLisseCategories §VS1.1 (sub-target *Relative adjoints and ULA calculus*); VStackSheavesAndLisseCategories §VS1.2 (*smooth-ula-criterion*); §7.8.
 
 ### 8.10 The trace class of a cohomological correspondence
 
@@ -993,7 +993,7 @@ In the sources it enters as follows: traces of endomorphisms lying over correspo
 - For X = T_S with T finite and c the graph of a permutation σ of T, Fix(c) = (T^σ)_S and tr_c(u, Λ) is the function x ↦ tr(u_x) on fixed points.
 - For Λ ≠ 0 and A = j_!Λ on the closed disc over Spd C with j the inclusion of the open disc, (X, A) is not dualizable and no trace class is defined; the naive formula fails (HKW22).
 
-*Needs:* VS8.8; VS8.9; VS8.7; VS7.6; VS7.9.
+*Needs:* §8.8; §8.9; §8.7; §7.6; §7.9.
 
 ### 8.11 Inertia stacks and characteristic classes
 
@@ -1027,7 +1027,7 @@ In the sources it enters as follows: characteristic classes push forward along p
 - For S a geometric point and X = [S/(Z/2)_S], In_S(X) ≠ X: it has two components (the identity and the nontrivial element); for S = ∅ both are empty and In_S(X) = X.
 - For X smooth proper over S = Spd C and A = Λ, ∫_X cc_(X/S)(Λ) = χ(RΓ(X, Λ)) (VS9.2 with X′ = S).
 
-*Needs:* VS8.10; VS6.4; VS6.7.
+*Needs:* §8.10; §6.4; §6.7.
 
 ### 8.12 Characteristic classes restrict to open substacks
 
@@ -1047,7 +1047,7 @@ Hansen–Kaletha–Weinstein, Lemma 4.3.7, p. 32, states that inertia stacks and
 - For S a geometric point, X = S ⊔ S, A = (Λ², Λ³) and U the first component: In_S(X) = X, cc_(X/S)(A) = (2, 3) and cc_(U/S)(A|_U) = 2, its restriction. An open subset of In_S(X) need not be the inertia of an open substack: for X = [S/(Z/2)], In_S(X) has two components, the one of the nontrivial element is open, but the only open substacks of X are ∅ and X.
 - For U = X the statement is trivial.
 
-*Needs:* VS8.11; VS8.9; VStackSheavesAndLisseCategories §VS1.1 (*ula-descent-and-smooth-locality*).
+*Needs:* §8.11; §8.9; VStackSheavesAndLisseCategories §VS1.1 (*ula-descent-and-smooth-locality*).
 
 ### Examples
 
@@ -1091,7 +1091,7 @@ Hansen–Kaletha–Weinstein, Theorem 4.3.8 and proof, pp. 32–33, states and p
 - For c = id and p = q it gives VS9.2.
 - For X = P¹_C, X′ = C′ = S and C = ∅, p : ∅ → S yields the square ∅ → X; tr(0 | RΓ(P¹, Λ)) = 0 = ∫_∅.
 
-*Needs:* VS8.7; VS8.6; VS8.2; VS8.3; VS8.10; VS7.7.
+*Needs:* §8.7; §8.6; §8.2; §8.3; §8.10; §7.7.
 
 ### 9.2 Characteristic classes commute with proper pushforward
 
@@ -1111,7 +1111,7 @@ Hansen–Kaletha–Weinstein, Corollary 4.3.9, p. 33, deduces that characteristi
 - For X′ = S and X cohomologically proper over S = Spd C: ∫_(In_S(X)) cc_(X/S)(A) = χ(RΓ(X, A)).
 - For p an isomorphism the statement is the transport of structure.
 
-*Needs:* VS9.1; VS8.11; VS7.7.
+*Needs:* §9.1; §8.11; §7.7.
 
 ### 9.3 The Lefschetz trace formula for proper diamonds
 
@@ -1133,7 +1133,7 @@ Hansen–Kaletha–Weinstein, Example 4.3.10, equation (4.3.5), Definition 4.3.1
 - For g = id on a finite set X = T_S, the formula counts points.
 - Properness is needed: for C of characteristic 0, Λ ≠ 0, the closed unit disc D over Spd C (not proper) and g(T) = T + p, Fix(g) = ∅ while tr(g | RΓ(D, Λ)) = 1, since RΓ(D, Λ) = Λ.
 
-*Needs:* VS9.1; VS8.4; VS8.9; VS7.9.
+*Needs:* §9.1; §8.4; §8.9; §7.9.
 
 ### 9.4 Local terms
 
@@ -1170,7 +1170,7 @@ In the sources it enters as follows: the Lefschetz formula as a sum of local ter
 - For a non-isolated fixed locus (g = id on P¹), there is no pointwise local term: the class lives in H^0(P¹, K) and only its integral χ(P¹) = 2 is a number.
 - For X a perfect scheme separated and perfectly of finite type over k, loc_β agrees with the local term of EtaleDualityAndPerverseSheaves §6.3 (trace maps and local terms) after diamondification.
 
-*Needs:* VS8.10; VS7.9; VS7.7; VS9.3.
+*Needs:* §8.10; §7.9; §7.7; §9.3.
 
 ### 9.5 Base change of cohomological correspondences
 
@@ -1203,7 +1203,7 @@ In the sources it enters as follows: local terms commute with base change (HKW22
 - Base change preserves categorical traces: tr(a^*𝔣) = a^*tr(𝔣).
 - Without the mate a_C^*Rc₂^! → Rc₂,T^!a_X^*, the pullback of u is a map a_C^*c₁^*F → a_C^*c₂^!F, which is not a cohomological correspondence over c_T; the mate is needed even though it need not be an isomorphism.
 
-*Needs:* VS8.7; VS7.6; VS6.4; VS6.7.
+*Needs:* §8.7; §7.6; §6.4; §6.7.
 
 ### 9.6 Local terms commute with base change
 
@@ -1224,7 +1224,7 @@ Hansen–Kaletha–Weinstein, Proposition 5.3.1 and proof, p. 49, proves local t
 - For T → S the inclusion of a geometric point, the local terms over S are determined by those at geometric points.
 - For a = id the statement is trivial.
 
-*Needs:* VS9.5; VS9.4; VS8.2; VS8.9.
+*Needs:* §9.5; §9.4; §8.2; §8.9.
 
 ### 9.7 Diamondification of cohomological correspondences of perfect schemes
 
@@ -1257,7 +1257,7 @@ In the sources it enters as follows: comparison of scheme and v-sheaf local term
 - For a non-separated perfect scheme (the line with doubled origin) the correspondence category of PSch^ft_k does not contain it, and the representability statement used for c₂^♢ fails.
 - For Λ = F_ℓ[t], ℓ ≠ p, the coefficient condition nΛ = 0 holds with n = ℓ; gap:vs-pii-scheme-correspondences is required, since §6.2’s finite-ring range does not contain Λ.
 
-*Needs:* AdicCoefficientsAndComparisons L1 (*L1/char-p-scheme-diamond-and-comparison-functor*); AdicCoefficientsAndComparisons L1 (*L1/comparison-pullback*); AdicCoefficientsAndComparisons L3 (*L3/full-faithfulness-27-2*); AdicCoefficientsAndComparisons L3 (*L3/rf-shriek-comparison-27-4*); AdicCoefficientsAndComparisons L3 (*L3/commutation-and-adjoints-27-1-27-3*); AdicCoefficientsAndComparisons L3 (*L3/internal-Hom-right-adjoint*); EtaleDualityAndPerverseSheaves §6.1 (scheme correspondences and fixed schemes); EtaleDualityAndPerverseSheaves §6.2 (cohomological correspondences and composition); VS8.7; gap:vs-pii-scheme-correspondences.
+*Needs:* AdicCoefficientsAndComparisons L1 (*L1/char-p-scheme-diamond-and-comparison-functor*); AdicCoefficientsAndComparisons L1 (*L1/comparison-pullback*); AdicCoefficientsAndComparisons L3 (*L3/full-faithfulness-27-2*); AdicCoefficientsAndComparisons L3 (*L3/rf-shriek-comparison-27-4*); AdicCoefficientsAndComparisons L3 (*L3/commutation-and-adjoints-27-1-27-3*); AdicCoefficientsAndComparisons L3 (*L3/internal-Hom-right-adjoint*); EtaleDualityAndPerverseSheaves §6.1 (scheme correspondences and fixed schemes); EtaleDualityAndPerverseSheaves §6.2 (cohomological correspondences and composition); §8.7; gap:vs-pii-scheme-correspondences.
 
 The general-coefficient scheme correspondence interface is required by gap:vs-pii-scheme-correspondences; the supplied finite-ring bounded constructible finite-Tor instance uses EtaleDualityAndPerverseSheaves §6.2.
 
@@ -1282,7 +1282,7 @@ Hansen–Kaletha–Weinstein, Proposition 5.3.2 and proof, pp. 49–50, proves t
 - For Frobenius correspondences on perfect varieties, the v-sheaf local terms recover the scheme local terms.
 - For X = Spec k and Λ = F_ℓ[t], the two traces of id on Λ[0] are 1; deriving their scheme trace comparison requires gap:vs-pii-scheme-local-terms.
 
-*Needs:* VS9.7; VS9.4; VS9.6; VS8.2; EtaleDualityAndPerverseSheaves §6.3 (trace maps and local terms); EtaleDualityAndPerverseSheaves §6.2 (pullback along morphisms of correspondences and restriction to open subschemes); AdicCoefficientsAndComparisons L3 (*L3/rf-shriek-comparison-27-4*); SchemeAndStackFoundations §0.24 (`perfection_universalHomeomorphism`) and §0.23a (étale topological invariance); gap:vs-pii-scheme-correspondences; gap:vs-pii-scheme-local-terms.
+*Needs:* §9.7; §9.4; §9.6; §8.2; EtaleDualityAndPerverseSheaves §6.3 (trace maps and local terms); EtaleDualityAndPerverseSheaves §6.2 (pullback along morphisms of correspondences and restriction to open subschemes); AdicCoefficientsAndComparisons L3 (*L3/rf-shriek-comparison-27-4*); SchemeAndStackFoundations §0.24 (`perfection_universalHomeomorphism`) and §0.23a (étale topological invariance); gap:vs-pii-scheme-correspondences; gap:vs-pii-scheme-local-terms.
 
 The general-coefficient scheme correspondence and f-ULA local-term interfaces are required by gap:vs-pii-scheme-correspondences and gap:vs-pii-scheme-local-terms; the supplied finite-ring bounded constructible finite-Tor instance uses EtaleDualityAndPerverseSheaves §§6.2–6.3.
 
@@ -1372,7 +1372,7 @@ The API of the construction:
 - For T empty, C(T, Λ) = 0, the only module is 0 and the only sheaf is 0, so both equivalences are between zero categories.
 - For T = Z_p (compact) and the constant sheaf Λ, the compactly supported and the global sections are both C(Z_p, Λ), and M^s = M^c = M for every C(Z_p, Λ)-module M.
 
-*Needs:* VS10.1; Mathlib `TopologicalSpace.CompactOpens`.
+*Needs:* §10.1; Mathlib `TopologicalSpace.CompactOpens`.
 
 ### 10.3 Distributions on a locally profinite set
 
@@ -1405,7 +1405,7 @@ In the sources it enters as follows: H^0(T_S, f^!Λ) ≅ Dist(T, Λ) (HKW22 Exam
 - For G = Z_p and p ∈ Λ^×, the normalised Haar measure of SmoothRepresentationsOfLocalGroups §SR.1.1 (*a-valued-haar-measure*) is a Z_p-invariant element of Dist(Z_p, Λ).
 - For T = Z_p and Λ = F_ℓ (ℓ ≠ p), the Haar distribution is not of the form h ↦ Σ_x a_x h(x) for finitely many Dirac masses, so Dist(T, Λ) is strictly larger than the span of Dirac masses.
 
-*Needs:* VS10.1; SmoothRepresentationsOfLocalGroups §SR.1.1 (*locally-constant-compact-support*); Mathlib `Module.Dual`.
+*Needs:* §10.1; SmoothRepresentationsOfLocalGroups §SR.1.1 (*locally-constant-compact-support*); Mathlib `Module.Dual`.
 
 ### 10.4 Operations on a constant locally profinite diamond
 
@@ -1427,7 +1427,7 @@ Hansen–Kaletha–Weinstein, Example 4.2.1, p. 25, identifies D_ét(T_S, Λ) wi
 - For T finite discrete, D_ét(T_S, Λ) is the category of families (M_t)_(t ∈ T) of objects of D(Λ); f^*M = (M)_(t ∈ T), Rf^!M = (M)_(t ∈ T), Rf_!(M_t) = ⊕_t M_t and Rf_*(M_t) = ∏_t M_t, the finite sum and product agreeing. For T = {a, b} and Λ = F_3, f^*Λ = (Λ, Λ) and Rf_!f^*Λ = Λ² has dimension 2, not 1, so the functors are not identities; they are identities only for T a point, and for T empty f^* lands in the zero category and Rf_!, Rf_* give 0.
 - For T = Z_p, Rf^!Λ is the sheaf of distributions of DiamondSixOperations §S5.4.
 
-*Needs:* VS10.2; VS10.3; DiamondsAndVStacks §D4.6 (*compact-hausdorff-diamonds*); DiamondSixOperations §S1.3; DiamondSixOperations §S2.3; DiamondSixOperations §S3.1; DiamondSixOperations §S5.4; VS6.5.
+*Needs:* §10.2; §10.3; DiamondsAndVStacks §D4.6 (*compact-hausdorff-diamonds*); DiamondSixOperations §S1.3; DiamondSixOperations §S2.3; DiamondSixOperations §S3.1; DiamondSixOperations §S5.4; §6.5.
 
 ### 10.5 The module of Haar measures
 
@@ -1457,7 +1457,7 @@ In the sources it enters as follows: q^!Λ = Haar(G, Λ) and K_([S/G_S]/S) = Haa
 - For G = Z_p and Λ = F_p, Haar(G, Λ) = 0: the invertibility hypothesis cannot be dropped.
 - For G the group of upper triangular matrices [[a, b], [0, 1]] in GL₂(Q_p), right translation by diag(p, 1) acts on Haar(G, Λ) by the scalar |p|⁻¹ = p under (g·μ)(E) = μ(Eg); for p = 2 and Λ = F_5 this scalar is 2 ≠ 1.
 
-*Needs:* SmoothRepresentationsOfLocalGroups §SR.1.1 (*a-valued-haar-measure*); SmoothRepresentationsOfLocalGroups §SR.1.1 (*locally-constant-compact-support*); SmoothRepresentationsOfLocalGroups §SR.2.2 (*modulus-character*); SmoothRepresentationsOfLocalGroups §SR.0.3 (*unit-pro-order*); VS10.3.
+*Needs:* SmoothRepresentationsOfLocalGroups §SR.1.1 (*a-valued-haar-measure*); SmoothRepresentationsOfLocalGroups §SR.1.1 (*locally-constant-compact-support*); SmoothRepresentationsOfLocalGroups §SR.2.2 (*modulus-character*); SmoothRepresentationsOfLocalGroups §SR.0.3 (*unit-pro-order*); §10.3.
 
 ### 10.6 Classifying stacks of locally pro-p groups are decent
 
@@ -1478,7 +1478,7 @@ Hansen–Kaletha–Weinstein, Example 4.2.2 and footnote 3, pp. 25–26, states 
 - For G = GL_n(Z_p), [S/G_S] is decent.
 - For G = Q_p^× ⊂ GL₁(Q_p), [S/G_S] is decent.
 
-*Needs:* VS6.9; VS6.2; VS6.5; VS10.4; DiamondSixOperations §S5.4.
+*Needs:* §6.9; §6.2; §6.5; §10.4; DiamondSixOperations §S5.4.
 
 ### 10.7 The four operations of the point of a classifying stack
 
@@ -1500,7 +1500,7 @@ Hansen–Kaletha–Weinstein, Example 4.2.2, pp. 25–26, computes q^*, Rq_*, Rq
 - For G finite, Rq_* = Rq_! = Λ[G] ⊗ − and Rq^! = q^* up to Haar(G, Λ) ≅ Λ.
 - For G = Z_p and M = Λ, Rq_*Λ = C(Z_p, Λ) and Rq^!Λ = Haar(Z_p, Λ).
 
-*Needs:* VS10.6; VS10.4; VS10.5; VStackSheavesAndLisseCategories §VS4.2 (*classifying-stack-equivalence*); VS6.10; VS7.6; SmoothRepresentationsOfLocalGroups §SR.2.1 (*smooth-induction*); SmoothRepresentationsOfLocalGroups §SR.2.1 (*compact-induction*); SmoothRepresentationsOfLocalGroups §SR.2.1 (*frobenius-reciprocity*).
+*Needs:* §10.6; §10.4; §10.5; VStackSheavesAndLisseCategories §VS4.2 (*classifying-stack-equivalence*); §6.10; §7.6; SmoothRepresentationsOfLocalGroups §SR.2.1 (*smooth-induction*); SmoothRepresentationsOfLocalGroups §SR.2.1 (*compact-induction*); SmoothRepresentationsOfLocalGroups §SR.2.1 (*frobenius-reciprocity*).
 
 ### 10.8 Restriction, induction and compact induction as operations
 
@@ -1521,7 +1521,7 @@ Hansen–Kaletha–Weinstein, Example 4.2.3, p. 26, computes q^*, Rq_*, Rq_! as 
 - For H = 1 the statements reduce to VS10.7.
 - For G = H × H′ with H′ finite, Rq^!M = M as an H-representation (Haar(H′) ≅ Λ).
 
-*Needs:* VS10.7; VS10.6; SmoothRepresentationsOfLocalGroups §SR.2.1 (*smooth-induction*); SmoothRepresentationsOfLocalGroups §SR.2.1 (*compact-induction*); SmoothRepresentationsOfLocalGroups §SR.2.1 (*frobenius-reciprocity*); VS6.10.
+*Needs:* §10.7; §10.6; SmoothRepresentationsOfLocalGroups §SR.2.1 (*smooth-induction*); SmoothRepresentationsOfLocalGroups §SR.2.1 (*compact-induction*); SmoothRepresentationsOfLocalGroups §SR.2.1 (*frobenius-reciprocity*); §6.10.
 
 ### 10.9 The structure map of a classifying stack
 
@@ -1543,7 +1543,7 @@ Hansen–Kaletha–Weinstein, Example 4.2.4, p. 27, shows [S/G_S] → S is fine 
 - For G finite of order invertible in Λ, Rf_* = Rf_! = (−)^G.
 - For G = Z_p and M = Λ, Rf_*Λ = Λ in degree 0 (p invertible) and K = Haar(Z_p, Λ)^∗ ≅ Λ.
 
-*Needs:* VS10.7; VS10.5; VS6.8; VS7.8; VS7.9; VS7.10; SmoothRepresentationsOfLocalGroups §SR.0d.2 (*derived-invariants*); DiamondSixOperations §S5.4; VStackSheavesAndLisseCategories §VS4.2 (*classifying-stack-equivalence*).
+*Needs:* §10.7; §10.5; §6.8; §7.8; §7.9; §7.10; SmoothRepresentationsOfLocalGroups §SR.0d.2 (*derived-invariants*); DiamondSixOperations §S5.4; VStackSheavesAndLisseCategories §VS4.2 (*classifying-stack-equivalence*).
 
 ### 10.10 Quotients of locally profinite sets by locally pro-p groups
 
@@ -1566,7 +1566,7 @@ Hansen–Kaletha–Weinstein, Example 4.2.5 and equation (4.2.1), p. 27, shows [
 - For T a point, H^0 = Haar(G, Λ)^∗ invariants.
 - The untwisting needs a generator, not merely a nonzero Haar measure. Take G = 1, T a point, p = 2 and Λ = Z/9 (so 9Λ = 0 with 9 prime to p), and let μ₀ be counting measure, the generator with μ₀(G) = 1. Both Hom_G(C_c(T, Λ) ⊗ Haar(G, Λ), Λ) and Dist(T, Λ)^G are Λ, coordinatised by D ↦ D(1 ⊗ μ₀) and by evaluation at the point. The generator μ₀ gives a ↦ a, a unit multiple uμ₀ gives a ↦ ua, a bijection, while the nonzero Haar measure μ = 3μ₀ gives a ↦ 3a, whose image and kernel are both {0, 3, 6}.
 
-*Needs:* VS10.6; VS10.2; VS10.4; VS10.9; VS10.3; VS10.5; VS6.7; VS7.9.
+*Needs:* §10.6; §10.2; §10.4; §10.9; §10.3; §10.5; §6.7; §7.9.
 
 ### Examples
 
@@ -1606,7 +1606,7 @@ Hansen–Kaletha–Weinstein, Proposition 4.4.1 and proof, pp. 34–35; Definiti
 - For Λ ≠ 0, the regular representation C_c(G, Λ) of a noncompact G is not admissible: its K-invariants are not finitely generated. For G = Q₂ (p = 2) and Λ = F₃, C_c(Q₂, F₃)^(Z₂) is the direct sum of copies of F₃ indexed by Q₂/Z₂.
 - For Λ = 0 every smooth representation is 0, hence admissible with dual 0; the nonzero hypothesis in the previous Check is needed.
 
-*Needs:* VS8.9; VS8.8; VS8.4; VS10.9; VS10.8; VS10.5; VStackSheavesAndLisseCategories §VS1.2 (*smooth-ula-criterion*); VStackSheavesAndLisseCategories §VS5.2 (sub-target *Torsion ULA and perfect invariants*); SmoothRepresentationsOfLocalGroups §SR.0d.2 (*derived-smooth-dual*); SmoothRepresentationsOfLocalGroups §SR.0d.2 (*compact-generation*); SmoothRepresentationsOfLocalGroups §SR.0d.2 (*derived-invariants*); VStackSheavesAndLisseCategories §VS4.2 (*classifying-stack-equivalence*).
+*Needs:* §8.9; §8.8; §8.4; §10.9; §10.8; §10.5; VStackSheavesAndLisseCategories §VS1.2 (*smooth-ula-criterion*); VStackSheavesAndLisseCategories §VS5.2 (sub-target *Torsion ULA and perfect invariants*); SmoothRepresentationsOfLocalGroups §SR.0d.2 (*derived-smooth-dual*); SmoothRepresentationsOfLocalGroups §SR.0d.2 (*compact-generation*); SmoothRepresentationsOfLocalGroups §SR.0d.2 (*derived-invariants*); VStackSheavesAndLisseCategories §VS4.2 (*classifying-stack-equivalence*).
 
 ### 11.2 The inertia stack of a classifying stack
 
@@ -1627,7 +1627,7 @@ Hansen–Kaletha–Weinstein, §4.4, p. 35, identifies the inertia stack of [S/G
 - For G abelian, In_S([S/G_S]) = G_S × [S/G_S].
 - Orientation (permutations composed right to left): for G = S₃, P = G the trivial right torsor and a left multiplication by c = (12), which commutes with right multiplication, φ(y) = y⁻¹cy. At y = g = (123), φ(g) = (13) = g⁻¹φ(1)g, whereas the left-torsor formula gφ(1)g⁻¹ would give (23); abelian groups cannot distinguish the two.
 
-*Needs:* VS8.11; VS6.9; VS10.10; VS10.6.
+*Needs:* §8.11; §6.9; §10.10; §10.6.
 
 ### 11.3 Trace distributions of admissible objects
 
@@ -1664,7 +1664,7 @@ In the sources it enters as follows: trace distributions are characteristic clas
 - tr.dist(Λ[1]) = −tr.dist(Λ) for G compact.
 - For the affine group {(a, b)} over ℚ₂ of the Conventions (p = 2), Λ = F_5, M = Λ trivial, K a compact open pro-2 subgroup, μ normalised by μ(K) = 1, h = 1_K and g = diag(2, 1) (so χ_G(g) = 2 and g·1_K = 1_(gKg⁻¹)): tr.dist(Λ)(g·h ⊗ g·μ) = 2·μ(gKg⁻¹) = 2·μ(Kg⁻¹) = 2·2⁻¹ = 2·3 = 1 = tr.dist(Λ)(h ⊗ μ); with the other direction (g·h)(x) = h(gxg⁻¹) the value would be 2·μ(Kg) = 2·2 = 4 ≠ 1 in F_5, so only the stated direction makes tr.dist invariant.
 
-*Needs:* VS11.1; VS10.5; VS8.4; SmoothRepresentationsOfLocalGroups §SR.0.3 (*averaging-projector*); SmoothRepresentationsOfLocalGroups §SR.1.1 (*integration*); SmoothRepresentationsOfLocalGroups §SR.1.1 (*convolution-algebra*); SmoothRepresentationsOfLocalGroups §SR.0.3 (*compact-open-invariants*).
+*Needs:* §11.1; §10.5; §8.4; SmoothRepresentationsOfLocalGroups §SR.0.3 (*averaging-projector*); SmoothRepresentationsOfLocalGroups §SR.1.1 (*integration*); SmoothRepresentationsOfLocalGroups §SR.1.1 (*convolution-algebra*); SmoothRepresentationsOfLocalGroups §SR.0.3 (*compact-open-invariants*).
 
 ### 11.4 The characteristic class of an admissible object is its trace distribution
 
@@ -1684,7 +1684,7 @@ Hansen–Kaletha–Weinstein, Proposition 4.4.3 and proof, pp. 35–36, proves t
 - For G finite, cc(M) is the character of M.
 - For M = Λ and G compact pro-p, cc(Λ) is the Haar distribution.
 
-*Needs:* VS11.3; VS11.2; VS11.1; VS8.11; VS8.8.
+*Needs:* §11.3; §11.2; §11.1; §8.11; §8.8.
 
 ### 11.5 The modified Künneth map
 
@@ -1715,7 +1715,7 @@ In the sources it enters as follows: the Künneth pairing of sections of dualizi
 - The twist by g^*K_(U/T) cannot be dropped from the target of κ. Take S = T = X₁ = X₂ = Spd C, U = Y₁ = Y₂ the perfectoid closed unit ball over T (cohomologically smooth of dimension one, K_(U/T) ≅ Λ(1)[2]), f_i the structure maps (so f : U → T and g = id_U) and A₁ = A₂ = Λ ≠ 0. The source f₁^!A₁ ⊠_U f₂^!A₂ is Λ(2)[4], while the untwisted object f^!(A₁ ⊠_T A₂) is Λ(1)[2]: at a geometric stalk H^(−4) is Λ against 0 and H^(−2) is 0 against Λ, so the two are not isomorphic. The zero map between them exists, so what fails without the twist is an isomorphism, not the existence of a map. With the twist both sides are Λ(2)[4], and κ_(U/T) is an isomorphism.
 - For U = T, κ agrees with the Künneth map used to define tensor products in CoCorr_S.
 
-*Needs:* VS7.6; VS7.11; VS7.8; VS7.9.
+*Needs:* §7.6; §7.11; §7.8; §7.9.
 
 ### 11.6 Canonical trivialisation over the inertia of a smooth base
 
@@ -1736,7 +1736,7 @@ Hansen–Kaletha–Weinstein, Lemma 4.5.2 and proof, pp. 37–38, with the prece
 - For T = [S/G] with G finite étale, In_S(T) is a finite union of classifying stacks and K is trivial.
 - For T = S, the statement is cc_(S/S)(Λ) = 1.
 
-*Needs:* VS8.11; VS8.8; VS7.8; VS6.8.
+*Needs:* §8.11; §8.8; §7.8; §6.8.
 
 ### 11.7 Based cohomological correspondences
 
@@ -1773,7 +1773,7 @@ In the sources it enters as follows: dualizability and traces of fibre products 
 - For 𝔛_i = (X_i → T, A_i, Λ_T), 𝔛₁ ⊠_𝔗 𝔛₂ has sheaf A₁ ⊠_T A₂, with no twist.
 - Without the invertible object B, the composite (4.5.7) does not define a morphism (X₁ ×_T X₂, A₁ ⊠_T A₂) → (X′₁ ×_(T′) X′₂, A′₁ ⊠_(T′) A′₂) of naive fibre products over a morphism of bases (HKW22 p. 38). Its Künneth step κ_(U/T′) lands in (c′)^!(A′₁ ⊠_(T′) A′₂) ⊗ q^*K_(U/T′), and with no factor ((u′)^!B′)^(−1) to absorb K_(U/T′) this object need not be isomorphic to (c′)^!(A′₁ ⊠_(T′) A′₂), as the following example shows. For S = T = T′ = X_i = X′_i = Spd C, U = C₁ = C₂ the perfectoid closed unit ball over S and A_i = A′_i = Λ ≠ 0, the two objects are Λ(2)[4] and Λ(1)[2], with H^(−4) equal to Λ and 0 (VS11.5). Positive dimension of U → T′ and Λ ≠ 0 do not by themselves force a difference: with the same spaces and A′₁ = 0, both objects are 0.
 
-*Needs:* VS8.7; VS8.3; VS8.8; VS11.5; VS7.8; VS7.10; VS7.11; VS6.8.
+*Needs:* §8.7; §8.3; §8.8; §11.5; §7.8; §7.10; §7.11; §6.8.
 
 ### 11.8 Functoriality and monoidality of fibre products over a base
 
@@ -1795,7 +1795,7 @@ Hansen–Kaletha–Weinstein, Equations (4.5.8)–(4.5.9) and the sentence after
 - For trivial bases the statement is the functoriality of the tensor product of CoCorr_S.
 - Applied to coev and ev of dualizable objects with common base it gives the dualizability of 𝔛₁ ⊠_𝔗 𝔛₂ (VS11.9).
 
-*Needs:* VS11.7; VS11.5; VS7.6; VS7.5.
+*Needs:* §11.7; §11.5; §7.6; §7.5.
 
 ### 11.9 A Künneth formula for characteristic classes
 
@@ -1816,7 +1816,7 @@ Hansen–Kaletha–Weinstein, Theorem 4.5.3 and equation (4.5.2), p. 38, and pro
 - For T = S, cc_(X₁/S)(A₁) ⊠_S cc_(X₂/S)(A₂) = cc_(X₁×_SX₂/S)(A₁ ⊠_S A₂), the analogue of tr(A ⊗ B) = tr(A)tr(B).
 - For X₁ = X₂ = T and A_i = Λ, both sides are cc_(T/S)(Λ_T).
 
-*Needs:* VS11.8; VS11.7; VS11.6; VS11.5; VS8.9; VS8.11; VS8.2.
+*Needs:* §11.8; §11.7; §11.6; §11.5; §8.9; §8.11; §8.2.
 
 ### 11.10 The inertia stack of a quotient stack
 
@@ -1837,7 +1837,7 @@ Hansen–Kaletha–Weinstein, §4.6, pp. 41–42, presents In_S([X/G]) as [Fix(c
 - For X = S, In_S([S/G]) = [G//G].
 - For G acting trivially, In_S([X/G]) = X × [G//G].
 
-*Needs:* VS8.11; VS11.2; VS6.9; VS6.4; VS6.7.
+*Needs:* §8.11; §11.2; §6.9; §6.4; §6.7.
 
 ### 11.11 The universal local term of a group action
 
@@ -1869,7 +1869,7 @@ In the sources it enters as follows: compared with the characteristic class of A
 - Restricting along 1 ∈ G(S) gives cc_(X/S)(A_X).
 - The pair (pr_X, α) with the equivariance isomorphism is in general not an endomorphism in CoCorr_S, since α^* ≠ α^!: for X = S a geometric point, G = G_m^♢ and Λ ≠ 0, α^*Λ = Λ while α^!Λ = Λ(1)[2]. For G finite étale it is one: for G = Z/2 swapping X = {a, b}_S, Fix(pr_X, α) consists of (a, 1) and (b, 1) over 1 and is empty over σ, and its trace class is (1, 1), agreeing with the universal local term above. The construction over G works uniformly.
 
-*Needs:* VS11.10; VS8.10; VS8.7; VS9.5; VStackSheavesAndLisseCategories §VS1.1 (*ula-descent-and-smooth-locality*); VS8.9.
+*Needs:* §11.10; §8.10; §8.7; §9.5; VStackSheavesAndLisseCategories §VS1.1 (*ula-descent-and-smooth-locality*); §8.9.
 
 ### 11.12 Characteristic classes on [X/G] are universal local terms
 
@@ -1891,7 +1891,7 @@ Hansen–Kaletha–Weinstein, Theorem 4.6.1, equations (4.6.1)–(4.6.4) and pro
 - Restricting to g ∈ G(S) gives the local terms tr(g, u_g) from the characteristic class on [X/G].
 - Orientation of α₀ (permutations composed right to left; G = S₃ constant over a geometric point S, a finite étale group diamond). Take x = (12), a = (123) and the point t = (x, 1, 1). The automorphism (x, g, h) ↦ (x, xg, h) sends t·(a, 1) = (x, a, 1) to (x, xa, 1), and t to (x, x, 1), whose translate by (a, 1) is again (x, xa, 1), with xa = (23); so it is a torsor automorphism. The unconverted (x, g, h) ↦ (x, gx, h) sends t·(a, 1) to (x, ax, 1) with ax = (13), but t to (x, x, 1), whose translate is (x, (23), 1); it does not commute with the right action. On the unit section the converted automorphism has inertia coordinate x = (12), so the middle map of tr_G sends (12) to the class of transpositions, not to the class of 1.
 
-*Needs:* VS11.11; VS11.10; VS11.6; VS11.7; VS11.8; VS11.2; VS8.9; VS8.11; VS6.9.
+*Needs:* §11.11; §11.10; §11.6; §11.7; §11.8; §11.2; §8.9; §8.11; §6.9.
 
 ### 11.13 On an étale locus of fixed points the characteristic class is the local-term function
 
@@ -1912,7 +1912,7 @@ Hansen–Kaletha–Weinstein, §4.6, closing remark, p. 44, states that over a c
 - For g(z) = az with a ∈ C^× ∖ {1}, the equations for fixed points near 0 and ∞ have linear terms (a − 1)z and (a⁻¹ − 1)w; both coefficients are nonzero, so the fixed-locus projection is étale near these points.
 - Counterexample to the source's hypothesis: for the smooth group of matrices [[a, b], [0, 1]] (a ∈ 1 + ϖO, b ∈ O, with 0 < |ϖ| < 1) over C acting on P¹ and U = G ∖ {1}, every element of U has isolated fixed points, but the reduced fixed locus over U is two sections meeting along a = 1, not étale over U.
 
-*Needs:* VS11.12; VS11.11; VS11.10; VS11.6; VS9.4.
+*Needs:* §11.12; §11.11; §11.10; §11.6; §9.4.
 
 ### Examples
 

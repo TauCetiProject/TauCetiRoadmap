@@ -10883,7 +10883,7 @@ The API:
 
 - For `Z(A) = (A ×_S A^∨)^4`, the relative dimension is `8·dim(A)`, fibrewise over `S` and compatibly with every base change.
 
-*Needs:* AbelianSchemesAndArithmeticModuli §A1.1 *Products, base change and relative dimension*; §A2.2 *The dual abelian scheme and the Poincaré bundle*; §A3.3 *Quotients by finite locally free subgroups*; §A3.6 *Theta groups and polarized descent*; §A3.11 *Principally polarized quotients and spreading* (field quotient input); Mathlib `Nat.sum_four_squares`.
+*Needs:* AbelianSchemesAndArithmeticModuli §A1.1 *Products, base change and relative dimension*; AbelianSchemesAndArithmeticModuli §A2.2 *The dual abelian scheme and the Poincaré bundle*; AbelianSchemesAndArithmeticModuli §A3.3 *Quotients by finite locally free subgroups*; AbelianSchemesAndArithmeticModuli §A3.6 *Theta groups and polarized descent*; AbelianSchemesAndArithmeticModuli §A3.11 *Principally polarized quotients and spreading* (field quotient input); Mathlib `Nat.sum_four_squares`.
 
 **Checks.**
 
