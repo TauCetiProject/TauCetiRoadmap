@@ -68,7 +68,7 @@ proves stability by induction on the homological degree. Layer 5 builds cell mod
   `TauCeti.BraidGroup.sigma i` for `i = 0, …, n − 2`. The positive Hurwitz move at positions
   `(i, i + 1)` replaces `(a, b)` by `(a b a⁻¹, a)`; its inverse replaces `(a, b)` by `(b, b⁻¹ a b)`.
   This is the convention of InverseGaloisAndArithmeticFundamentalGroups §IG.3.2 and of EVW (1.3.2)
-  (EVW16 line 102). Exponents mean `g^h = h⁻¹ g h` (EVW16 line 341). Permutations compose from right
+  (EVW16, p. 3). Exponents mean `g^h = h⁻¹ g h` (EVW16 §1.11, p. 8). Permutations compose from right
   to left and the ordered product of a tuple is `g_1 g_2 ⋯ g_n`, the boundary monodromy.
 - `Hur_n` is the marked Hurwitz space `Hur^c_{G,n}` of §IG.5.2, with fibre `c^n` over the base
   configuration, including non-generating tuples and every boundary product; `CHur_n` is its
@@ -78,7 +78,7 @@ proves stability by induction on the homological degree. Layer 5 builds cell mod
   `HurwitzFibre c true n` for `CHur_n`, and `UnmarkedFibre c full n` for the quotients.
 - Gradings. The *internal* grading is the number `n` of branch points and is nonnegative; the
   homological degree of a complex is a separate index. The internal shift is `M[q]_n = M_(n−q)`,
-  zero for `n < q` (EVW16 line 347). For a graded module `V`, `deg V` is the largest `n` with
+  zero for `n < q` (EVW16 §1.11, p. 8). For a graded module `V`, `deg V` is the largest `n` with
   `V_n ≠ 0`, `deg 0 = −∞` and `deg V = +∞` for unbounded support; a bound `deg V ≤ b` means
   `V_n = 0` for every `n > b`. Internal shifts carry no Koszul signs.
 - Constants. `D ≥ 1` is admissible when it satisfies §0.8; `a = D d` is the degree of `U_D`. Fix
@@ -108,7 +108,7 @@ Define `IsNonsplitting c` for a conjugacy class `c` of a group `G`: `c` generate
 every subgroup `H ≤ G` any two elements of `c ∩ H` are conjugate by an element of `H`. Because `c`
 is a single class of `G`, the intersection `c ∩ H` is stable under conjugation by `H`, so the
 second condition says exactly that `c ∩ H` is empty or a single conjugacy class of `H`
-(EVW16 Definition 3.1, p. 12; EVW16 line 537). *Needs:* Mathlib `ConjClasses`, `Subgroup.closure`.
+(EVW16 Definition 3.1, p. 12). *Needs:* Mathlib `ConjClasses`, `Subgroup.closure`.
 
 - `IsNonsplitting c` implies that `c` generates `G`.
 - The pairwise-conjugacy formulation is equivalent to the empty-or-one-class formulation, given
@@ -124,7 +124,7 @@ second condition says exactly that `c ∩ H` is empty or a single conjugacy clas
   of order two and the trivial group, with intersections `c`, `∅`, one transposition and `∅`.
 - In `S₄` the transposition class is not nonsplitting: `H = ⟨(12), (34)⟩` is abelian and contains
   the two transpositions `(12)` and `(34)`, which are not conjugate in `H`. For this class the
-  number of components of `Hur^c_{S₄,n}` grows at least linearly in `n` (EVW16 line 131).
+  number of components of `Hur^c_{S₄,n}` grows at least linearly in `n` (EVW16 §1.4, p. 3).
 - In `C₆` the class of the involution has the subgroup property but does not generate, so it is not
   nonsplitting; a definition without generation would accept it.
 - In `A₄` one class of 3-cycles is nonsplitting: its intersection with each subgroup of order three
@@ -133,7 +133,7 @@ second condition says exactly that `c ∩ H` is empty or a single conjugacy clas
 ### 0.2 The involution class of a group of order `2s`
 
 Prove: if `|G| = 2s` with `s` odd, the elements of order two form one conjugacy class `c`, and if
-`c` generates `G` then `c` is nonsplitting (EVW16 Lemma 3.2, p. 12; EVW16 line 544). *Proof
+`c` generates `G` then `c` is nonsplitting (EVW16 Lemma 3.2, p. 12). *Proof
 sketch.* The Sylow 2-subgroups have order two and are conjugate, so their nonidentity elements form
 the unique class of involutions; a subgroup `H` containing an involution has order `2s'` with `s'`
 odd, and the same argument in `H` shows `c ∩ H` is one class of `H`. *Needs:* §0.1; Mathlib
@@ -168,7 +168,7 @@ holds (fields `HurwitzFibre.tuple`, `HurwitzFibre.mem`, `HurwitzFibre.gen`), wit
 `HurwitzFibre.instMulAction`; the simultaneous conjugation `conjFibre h`, the relation
 `conjSetoid`, and the unmarked fibre `UnmarkedFibre c full n`, its quotient, with the induced action
 `UnmarkedFibre.instMulAction` and class map `UnmarkedFibre.mk` (EVW16 Definition 2.2 and §2.4,
-pp. 9–11; EVW16 lines 399–416). *Needs:* §IG.3.2 *The Hurwitz braid action*; Tau Ceti
+pp. 9–11). *Needs:* §IG.3.2 *The Hurwitz braid action*; Tau Ceti
 `TauCeti.BraidGroup.lift`, `TauCeti.BraidGroup.sigma_induction_on`; Mathlib `ConjClasses`,
 `Subgroup.closure`.
 
@@ -220,7 +220,7 @@ under `TauCeti.BraidGroup.castAdd n` on the first `m` strands for `m ≥ 1` and 
 generator indices of the first are at most `m − 2` and those of the second at least `m`. This
 gluing is associative and unital up to homotopy, so it makes the union of the Hurwitz spaces an
 H-space and is associative and unital on homology, and it is equivariant for simultaneous
-conjugation (EVW16 §2.6, pp. 11–12; EVW16 lines 509–517). *Needs:* §0.3; Tau Ceti
+conjugation (EVW16 §2.6, pp. 11–12). *Needs:* §0.3; Tau Ceti
 `TauCeti.BraidGroup.natAdd`, `TauCeti.BraidGroup.natAdd_sigma`, `TauCeti.BraidGroup.castAdd`,
 `TauCeti.BraidGroup.castAdd_sigma`, `TauCeti.BraidGroup.sigma_mul_sigma_comm`; §IG.5.2 *Marked
 topological Hurwitz spaces*; AlgebraicTopology Layer 5 (gap:algtop-borel-construction) for the
@@ -261,7 +261,7 @@ homology with coefficients in `k[HurwitzFibre c false n]`, `k[HurwitzFibre c tru
 `k[UnmarkedFibre c full n]`; the quotient `Hur_n/G` is the covering space with fibre
 `c^n/G`, because the conjugation action on the fibre commutes with the braid action. Applied to
 `glue` it identifies the gluing of a component with `groupHomology.map (shiftHom m n)` of the map
-of permutation modules (EVW16 §2.2, p. 10, Borel construction; EVW16 line 426). *Proof sketch.*
+of permutation modules (EVW16 §2.2, p. 10, Borel construction). *Proof sketch.*
 `Conf_n` is a path-connected `K(B_n, 1)` (§IG.5.1). Pull the covering back along the CW
 approximation `Z → Conf_n` (Tau Ceti `TauCeti.cwApproximation`,
 `TauCeti.isWeakHomotopyEquivalence_cwApproximationMap`): `Z` is a CW `K(B_n, 1)`, and the map from
@@ -295,7 +295,7 @@ Define `R` as Mathlib's `MonoidAlgebra k S` of the braid-orbit monoid `S = ⊔_n
 action of `G` and the grading by boundary product. Write `r_g` for the basis element of the
 one-term tuple `(g)`. Then `R` is generated by the `r_g`, `g ∈ c`, subject to
 `r_g r_h = r_(g h g⁻¹) r_g`, and gluing identifies `R` with `⊕_n H_0(Hur_n; k)` as graded algebras
-(EVW16 §3.3, p. 13; EVW16 lines 561–569). *Needs:* §IG.3.2 *The braid-orbit monoid*, *The Hurwitz
+(EVW16 §3.3, p. 13). *Needs:* §IG.3.2 *The braid-orbit monoid*, *The Hurwitz
 braid action*; §0.4, §0.5; Mathlib `MonoidAlgebra`, `MonoidAlgebra.single`, and
 `AddMonoidAlgebra.gradeBy` through `MonoidAlgebra.toAdditiveAlgEquiv` for the length grading;
 Tau Ceti `TauCeti.InternalGrading.ofDecomposition`.
@@ -322,8 +322,8 @@ Tau Ceti `TauCeti.InternalGrading.ofDecomposition`.
 
 For `D ≥ 1` put `U_D = Σ_(g ∈ c) r_g^(D d)`. Each block `r_g^(D d)` has boundary product `g^(D d) = 1`
 and is central, so `U_D` is a central element of degree `a = D d`, fixed by simultaneous
-conjugation, with boundary product one; no normalizing scalar is used (EVW16 Lemma 3.5, p. 14;
-EVW16 line 623). On braid-group homology `U` is induced by the morphism of representations
+conjugation, with boundary product one; no normalizing scalar is used (EVW16 Lemma 3.5, p. 14).
+On braid-group homology `U` is induced by the morphism of representations
 `markedStabilizer k c full m n`, the sum over `g ∈ c` of `glueRepHom k c full m n g`, the gluing
 of `(g, …, g)` of length `m` along `shiftHom m n`; on the unmarked fibres it is
 `unmarkedStabilizer k c full m n`, sending the class of `s` to `unmarkedGlueSum`, the sum over `g`
@@ -357,7 +357,7 @@ Prove: if `c` is nonsplitting, there are `D ≥ 1` and `N ≥ 0`, depending only
 `R[U_D]` and `R/U_D R` have finite degree, bounded independently of the field. `D` may be chosen
 simultaneously for all subgroups `H` with `c ∩ H` nonempty and generating `H`, and every positive
 multiple of an admissible `D` is admissible after enlarging `N` (EVW16 Lemma 3.5, p. 14, using
-Proposition 3.4, p. 13; EVW16 lines 574–685). *Proof sketch.* Let `S_n(H)` be the braid orbits of
+Proposition 3.4, p. 13). *Proof sketch.* Let `S_n(H)` be the braid orbits of
 tuples in `c^n` generating exactly `H`. If it is nonempty, `c ∩ H` generates `H` and is one class of
 `H` by nonsplitting, so the extraction of §IG.3.2 applies in `H` and multiplication by
 `r_g^d`, `g ∈ c ∩ H`, maps `S_n(H)` onto `S_(n+d)(H)` for large `n`. Surjections between finite sets
@@ -400,7 +400,7 @@ What this layer proves is that `R` acts like a ring of cohomological dimension o
 
 Use graded left and right `R`-modules with an internal nonnegative grading, morphisms of internal
 degree zero, `deg` as in the conventions, and the shift `M[q]`; a homogeneous map of degree `a` is a
-degree-zero map `M[a] → N` (EVW16 §1.11, p. 8; EVW16 lines 342–349). Homological complexes keep a
+degree-zero map `M[a] → N` (EVW16 §1.11, p. 8). Homological complexes keep a
 separate chain index. Graded left `R`-modules are objects of `TauCeti.GradedModuleCat` for the
 length grading of `R`; graded right `R`-modules are the graded `(k, R)`-bimodules taken by
 `TauCeti.GradedModuleCat.bimoduleModuleTensor`, that is graded modules over `k ⊗_k Rᵐᵒᵖ` with the
@@ -431,7 +431,7 @@ tensor product of `TauCeti.trivialGrading` and the opposite grading
 For a graded left `R`-module `M` let `M[U] = ker(U : M → M)`, in the source grading, and `M/UM` in
 the target grading; put `A(M) = max(deg M[U], deg M/UM)` and
 `δ(M) = max(deg Tor_0^R(R̄, M), deg Tor_1^R(R̄, M))` (EVW16 (4.5.1)–(4.5.3), p. 18;
-EVW16 lines 815–827). Finite `A(M)` is the meaning of eventual `U`-stability. *Needs:* §0.7,
+the notation after Lemma 4.5). Finite `A(M)` is the meaning of eventual `U`-stability. *Needs:* §0.7,
 §0.8, §1.1; Tau Ceti `TauCeti.GradedModuleCat.bimoduleModuleTensor`; Mathlib
 `CategoryTheory.Functor.leftDerived`; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
 
@@ -461,7 +461,7 @@ products and for `Tor` over `R̄`; §§1.6, 1.7, 1.9 and 1.10 consume them.
 Construct, for every graded left `R`-module `M`, a first-quadrant spectral sequence
 `E²_(i,j) = Tor_i^(R̄)(k, Tor_j^R(R̄, M)) ⇒ Tor_(i+j)^R(k, M)` preserving the internal grading; the
 inner `Tor` is a left `R̄`-module, and commutativity of `R` is not used (EVW16 (4.3.1), p. 17;
-EVW16 line 782). *Proof sketch.* `R̄ ⊗_R −` takes graded free `R`-modules to graded free
+§4.3). *Proof sketch.* `R̄ ⊗_R −` takes graded free `R`-modules to graded free
 `R̄`-modules, so the composite-functor spectral sequence applies; each total degree has finitely
 many bidegrees. *Needs:* §1.2; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
 
@@ -477,7 +477,7 @@ many bidegrees. *Needs:* §1.2; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral
 
 Prove: for a graded right `R`-module `N` and a graded left `R`-module `M`,
 `deg(N ⊗_R M) ≤ deg N + deg H_0^aug(M)` whenever the right side is finite; the same holds over `R̄`
-(EVW16 Lemma 4.4, p. 17; EVW16 line 785). *Proof sketch.* Filter a bounded `N` from its top degree;
+(EVW16 Lemma 4.4, p. 17). *Proof sketch.* Filter a bounded `N` from its top degree;
 the top piece is a sum of shifted copies of `k`, and right exactness of the balanced tensor product
 reduces to `N = k`. *Needs:* §1.1, §1.2; Tau Ceti `TauCeti.BalancedTensorProduct`,
 `TauCeti.BalancedTensorProduct.grading`, `TauCeti.GradedModuleCat.bimoduleModuleTensor`.
@@ -490,7 +490,7 @@ reduces to `N = k`. *Needs:* §1.1, §1.2; Tau Ceti `TauCeti.BalancedTensorProdu
 ### 1.5 `Tor` over the central quotient
 
 Prove: for a graded left `R̄`-module `V`, `deg Tor_i^(R̄)(k, V) ≤ i deg R̄ + deg V` for every `i ≥ 0`,
-and in particular `≤ i A1 + deg V` (EVW16 Lemma 4.5, p. 17; EVW16 line 800). *Proof sketch.* A
+and in particular `≤ i A1 + deg V` (EVW16 Lemma 4.5, p. 17). *Proof sketch.* A
 graded free right resolution of `k` over `R̄` can be chosen with `i`-th term generated in degrees
 `≤ i deg R̄`; tensor with `V` and apply §1.4. *Needs:* §1.4, §1.2; DGAInfinity Layer 5
 (gap:dga-graded-tor-spectral-sequences).
@@ -508,7 +508,7 @@ by `δ(M)`, and `δ(M)` and every `Tor_i^R(N, M)` by the degrees of `H_0^aug(M)`
 
 Prove: for every graded left `R`-module `M`, `A(M) ≤ δ(M) + A1`; more precisely there is a sequence
 `R[U] ⊗_R M → M[U] → Tor_1^R(R̄, M)`, exact in the middle, whose first map has degree zero and whose
-second map has degree `a` (EVW16 Lemma 4.6 and (4.6.3), p. 18; EVW16 lines 828–864). *Proof
+second map has degree `a` (EVW16 Lemma 4.6 and (4.6.3), p. 18). *Proof
 sketch.* Factor `U : M → M` through `UR ⊗_R M`, tensor the sequences `R[U] → R → UR` and
 `UR → R → R̄` with `M`, and apply §1.4 with `deg H_0^aug(M) ≤ deg M/UM ≤ δ(M)`. *Needs:* §1.2,
 §1.4; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
@@ -523,7 +523,7 @@ sketch.* Factor `U : M → M` through `UR ⊗_R M`, tensor the sequences `R[U] �
 ### 1.7 Higher quotient `Tor`
 
 Prove: `deg Tor_i^R(R̄, M) ≤ δ(M) + A1 i` for every `i ≥ 0` (EVW16 Lemma 4.7, p. 19;
-EVW16 lines 866–898). *Proof sketch.* `R[U]` is a right `R̄`-module; resolve it by graded free right
+the proof there). *Proof sketch.* `R[U]` is a right `R̄`-module; resolve it by graded free right
 `R̄`-modules `Q_j` generated in degrees `≤ (j + 1) A1`, and splice with `R[U] → R → R → R̄` into the
 homogeneous complex `P_0 = R`, `P_1 = R[a]`, `P_j = Q_(j−2)[a]` for `j ≥ 2`. The hyperhomology
 spectral sequence of `P ⊗_R M` bounds `Tor_b^R(R̄, M)`, `b ≥ 2`, by the pieces
@@ -539,7 +539,7 @@ spectral sequence of `P ⊗_R M` bounds `Tor_b^R(R̄, M)`, `b ≥ 2`, by the pie
 
 Prove: for a graded left `R̄`-module `V` with `deg(k ⊗_(R̄) V)` finite,
 `deg V ≤ deg(k ⊗_(R̄) V) + deg R̄`; in particular `k ⊗_(R̄) V = 0` implies `V = 0` (EVW16 Lemma 4.8,
-p. 19; EVW16 line 899). *Proof sketch.* Lift a homogeneous basis of the coinvariants; the quotient
+p. 19). *Proof sketch.* Lift a homogeneous basis of the coinvariants; the quotient
 by the submodule they generate has zero coinvariants, and its lowest nonzero degree would survive in
 the coinvariants. *Needs:* §1.1, §1.2; Tau Ceti `TauCeti.GradedModuleCat`.
 
@@ -556,7 +556,7 @@ the coinvariants. *Needs:* §1.1, §1.2; Tau Ceti `TauCeti.GradedModuleCat`.
 
 Prove: for every graded left `R`-module `M`,
 `δ(M) ≤ max(deg H_0^aug(M), deg H_1^aug(M)) + 4 A1` (EVW16 Lemma 4.9 and (4.9.1)–(4.9.4), p. 20;
-EVW16 lines 909–927). *Proof sketch.* `deg R̄ ⊗_R M ≤ deg H_0^aug(M) + deg R̄` by §1.4; the
+the proof there). *Proof sketch.* `deg R̄ ⊗_R M ≤ deg H_0^aug(M) + deg R̄` by §1.4; the
 low-degree segment of §1.3 and §1.8 bound `Tor_1^R(R̄, M)` by `deg R̄` plus the larger of
 `deg H_1^aug(M)` and `deg Tor_2^(R̄)(k, R̄ ⊗_R M) ≤ 3 deg R̄ + deg H_0^aug(M)`. *Needs:* §1.3,
 §1.4, §1.5, §1.8.
@@ -570,7 +570,7 @@ low-degree segment of §1.3 and §1.8 bound `Tor_1^R(R̄, M)` by `deg R̄` plus 
 
 Prove: for a graded right `R`-module `N` and a graded left `R`-module `M`,
 `deg Tor_i^R(N, M) ≤ deg N + max(deg H_0^aug(M), deg H_1^aug(M)) + A1 i + 4 A1` for all `i ≥ 0`
-(EVW16 Proposition 4.10, p. 20; EVW16 lines 928–945). *Proof sketch.* Reduce to `N = k` by
+(EVW16 Proposition 4.10, p. 20). *Proof sketch.* Reduce to `N = k` by
 filtering; in §1.3 a term of total degree `i = a' + b` has degree at most
 `a' deg R̄ + b A1 + δ(M)` by §1.5 and §1.7, and §1.9 bounds `δ(M)`. *Needs:* §1.3, §1.5,
 §1.7, §1.9; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
@@ -589,8 +589,8 @@ and 3.3–3.5 consume them.
 Define, for a graded left `R`-module `M`, the homological complex `K(M)` with
 `K(M)_q = k[c^q] ⊗_k M[q]`, `q ≥ 0`, and differential `K(M)_(q+1) → K(M)_q`,
 `(g_0, …, g_q) ⊗ m ↦ Σ_(i=0)^q (−1)^i (g_0, …, ĝ_i, …, g_q) ⊗ r(g_i^(g_(i+1) ⋯ g_q)) m`, the empty
-suffix product being `1`; `k[c^q]` sits in internal degree zero (EVW16 §4.1 and (4.1.1), p. 16;
-EVW16 lines 726–740). *Needs:* §0.6, §1.1; Mathlib `TensorProduct`, `HomologicalComplex`; Tau Ceti
+suffix product being `1`; `k[c^q]` sits in internal degree zero (EVW16 §4.1 and (4.1.1), p. 16).
+*Needs:* §0.6, §1.1; Mathlib `TensorProduct`, `HomologicalComplex`; Tau Ceti
 `TauCeti.GradedModuleCat`.
 
 - The `n`-th internal piece in chain degree `q` is `k[c^q] ⊗ M_(n−q)`, zero for `n < q`.
@@ -638,8 +638,8 @@ bound `deg H_q(K(R))` by `A2 + q`; §§1.16, 1.19, 4.1 and 4.2 consume this boun
 Construct, for `g ∈ c`, the `k`-linear map `S_g` on the basis of `K(R)`: for a tuple `w` of length `q`
 and a basis element `s` of `R` with boundary product `b`,
 `S_g(w; s) = (g^((∂w · b)⁻¹), w; s)`; it raises chain degree and internal degree by one and
-satisfies `d S_g + S_g d = ` right multiplication by `r_g` (EVW16 proof of Lemma 4.11, p. 21;
-EVW16 lines 953–958). *Needs:* §1.11, §1.12; §IG.3.2 *The braid-orbit monoid*.
+satisfies `d S_g + S_g d = ` right multiplication by `r_g` (EVW16 proof of Lemma 4.11, p. 21).
+*Needs:* §1.11, §1.12; §IG.3.2 *The braid-orbit monoid*.
 
 - The prefix depends only on the braid orbit of `s`, since the boundary product is braid invariant.
 - `S_g` has homological degree `+1` and internal degree `+1`.
@@ -668,7 +668,7 @@ acts by zero on it (EVW16 Lemma 4.11, p. 21). *Needs:* §1.13, §0.7, §1.12.
 ### 1.15 Regular K-homology has linear support
 
 Prove: `deg H_q(K(R)) ≤ A2 + q` for every `q ≥ 0` (EVW16 Proposition 4.12, p. 21;
-EVW16 lines 959–978). *Proof sketch.* `U` is an isomorphism on `K(R)_q` in source degrees
+the proof there). *Proof sketch.* `U` is an isomorphism on `K(R)_q` in source degrees
 `> A1 + q`, hence on cycles; cycles are generated in degrees `≤ A1 + a + q`, and §1.14 turns
 generation into a support bound. *Needs:* §0.8, §1.2, §1.14, §1.12.
 
@@ -688,7 +688,7 @@ generation into a support bound. *Needs:* §0.8, §1.2, §1.14, §1.12.
 Construct the first-quadrant spectral sequence `E²_(i,j) = Tor_i^R(H_j(K(R)), M) ⇒ H_(i+j)(K(M))`,
 preserving the internal grading, and prove
 `deg H_q(K(M)) ≤ max(deg H_0^aug(M), deg H_1^aug(M)) + A1 q + 4 A1 + A2` (EVW16 Proposition 4.13,
-p. 21, with the positive slope of the conventions; EVW16 lines 979–988). *Proof sketch.* Apply the
+p. 21, with the positive slope of the conventions). *Proof sketch.* Apply the
 hyperhomology spectral sequence to the right-free complex `K(R)` and a free resolution of `M`; on
 the diagonal `i + j = q`, §1.10 and §1.15 give
 `max(deg H_0^aug, deg H_1^aug) + (A2 + j) + A1 i + 4 A1`, and `j + A1 i ≤ A1 q` because `A1 ≥ 1`.
@@ -707,7 +707,7 @@ the diagonal `i + j = q`, §1.10 and §1.15 give
 
 Prove: there are a natural isomorphism `H_0^aug(M) ≅ H_0(K(M))` and a natural surjection
 `H_1(K(M)) → H_1^aug(M)`, preserving the internal grading; so `deg H_i^aug(M) ≤ deg H_i(K(M))` for
-`i = 0, 1` (EVW16 (4.14.1), p. 22; EVW16 lines 1007–1035). *Proof sketch.* Factor
+`i = 0, 1` (EVW16 (4.14.1), p. 22). *Proof sketch.* Factor
 `K(M)_1 → M` as `k[c] ⊗ M[1] → R_+ ⊗_R M → M`; the first map is surjective, kills the image of
 `K(M)_2` by the relation of §0.6, and the kernel of the second is `Tor_1^R(k, M)`. *Needs:*
 §1.11, §1.2; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
@@ -801,7 +801,7 @@ Prove: there are compatible isomorphisms
 `Mod(D, P) ≅ TauCeti.BraidGroup n ≅ π_1(Conf_n(int D), P)`, the last the
 identification of ReductiveGroups Layer 11A transported to the disc, under which the generator
 `σ_i` corresponds to the positive half twist exchanging the `i`-th and `(i+1)`-st points (EVW16 §2.1,
-p. 8; EVW16 lines 354–368). *Proof sketch.* The evaluation map `Diff(D, ∂D) → Conf_n(int D)`,
+p. 8). *Proof sketch.* The evaluation map `Diff(D, ∂D) → Conf_n(int D)`,
 `φ ↦ φ(P)`, is a locally trivial fibre bundle with fibre `Diff(D, P; ∂D)` over `P`. The
 evaluation `e : Diff(D, ∂D) → PConf_n(int D)` at the points `P_1, …, P_n` in order has
 continuous local sections: GeometricTopology §3.3 (the restriction fibration, with `N` the finite
@@ -817,7 +817,7 @@ fibre `Diff(D, P; ∂D)`. The exact sequence below uses only that `π_0` and
 in the boundary-pointwise form (GeometricTopology §3.12).
 Smale proves contractibility for the diffeomorphisms of the square that are the identity on a
 neighbourhood of the boundary, in the `C^r` topology (SMA59, Theorem B and Theorem 4; SMA59
-lines 15–17, 124–129). The corresponding subgroup `Diff_c(D)` of `Diff(D, ∂D)`, of diffeomorphisms
+pp. 621, 624). The corresponding subgroup `Diff_c(D)` of `Diff(D, ∂D)`, of diffeomorphisms
 equal to the identity on a neighbourhood of `∂D`, is not closed (Checks below), so it is not a
 retract of `Diff(D, ∂D)`; GeometricTopology §3.12 passes from it to `Diff(D, ∂D)` by homotopies
 that straighten a compact family near `∂D` along a collar and move members of `Diff_c(D)` within
@@ -887,12 +887,12 @@ Define, for a closed smooth oriented disc `S`, a finite nonempty set `Δ ⊂ ∂
 `Δ ∪ Λ`, of a smooth embedded arc from a point of `Δ` to a point of `Λ` whose interior avoids `∂S`
 and `Λ` and whose initial vector is not tangent to `∂S`; a simplex is a finite set of classes with
 simultaneous representatives disjoint except at common endpoints. `A(S; Δ, Λ)` is the subcomplex
-of the simplices whose arcs have distinct endpoints in `Λ` (HW10 §7, pp. 34–35; HW10
-lines 1625–1643). The arc complex of this layer is `A(D; {∗}, P)`: a `q`-simplex is a set of
+of the simplices whose arcs have distinct endpoints in `Λ` (HW10 §7, pp. 34–35).
+The arc complex of this layer is `A(D; {∗}, P)`: a `q`-simplex is a set of
 `q + 1` classes with simultaneous representatives meeting only at `∗`, with distinct tangent
 directions there and distinct endpoints in `P`. Order a simplex of `A(D; {∗}, P)` by the clockwise
 order of its tangent directions at `∗`, the order of `P_1, …, P_n` for the straight arcs; faces
-delete arcs, which makes it a semisimplicial set (EVW16 §5.5, p. 25; EVW16 lines 1139–1159, with
+delete arcs, which makes it a semisimplicial set (EVW16 §5.5, p. 25, with
 the order of *Notes on the sources*). *Needs:* §2.1; GeometricTopology §3.3
 (gap:geomtop-arc-isotopy-extension), §1.7.2; AlgebraicTopology Layer 4.
 
@@ -926,7 +926,7 @@ Define, for `0 ≤ q < n`, the subgroup `L_(n,q) ≤ B_n` generated by the class
 `σ_(q+2), …, σ_(n−1)` (native indices `q + 1, …, n − 2`), trivial when the range is empty; put
 `A(n)_q = B_n/L_(n,q)`, left cosets with `B_n` acting on the left, for `q < n`, and `A(n)_q = ∅` for
 `q ≥ n`; faces `∂_i(b L_q) = b s_(q,i) L_(q−1)` with `s_(q,i) = σ_(i+1) ⋯ σ_q`, `s_(q,q) = 1`, for
-`0 ≤ i ≤ q`, and the augmentation `A(n)_0 → pt` (EVW16 §5.2, p. 23; EVW16 lines 1062–1069, with the
+`0 ≤ i ≤ q`, and the augmentation `A(n)_0 → pt` (EVW16 §5.2, p. 23, with the
 truncation of *Notes on the sources*). The shifted-strand inclusion `B_(n−q−1) → B_n`,
 `σ_j ↦ σ_(j+q+1)`, is Tau Ceti's block inclusion `TauCeti.BraidGroup.natAdd (q + 1)` for
 `q ≤ n − 2` and the trivial homomorphism out of `B_0` for `q = n − 1`; prove that it is injective
@@ -957,7 +957,7 @@ Layer 5 (gap:algtop-borel-construction).
 Prove: the faces are independent of the representative and `B_n`-equivariant, and
 `∂_i ∂_j = ∂_(j−1) ∂_i` for `0 ≤ i < j ≤ q`; with the augmentation, `A(n)` is an augmented
 semisimplicial `B_n`-set of dimension `n − 1` for `n ≥ 1` (EVW16 Proposition 5.3 and the vertex
-description, pp. 23–24; EVW16 lines 1070–1095). *Proof sketch.* `L_q` commutes with `σ_j` for
+description, pp. 23–24). *Proof sketch.* `L_q` commutes with `σ_j` for
 `j ≤ q` and lies in `L_(q−1)`; for `j = q` use `s_(q,i) = s_(q−1,i) σ_q` with `σ_q ∈ L_(q−2)`; for
 `j < q` move `σ_j` through the increasing products by the braid relations. *Needs:* §2.3; Tau Ceti
 `TauCeti.BraidGroup.sigma_mul_sigma_comm`, `TauCeti.BraidGroup.sigma_braid`.
@@ -973,8 +973,7 @@ description, pp. 23–24; EVW16 lines 1070–1095). *Proof sketch.* `L_q` commut
 Prove: for `0 ≤ q < n`, `B_n` acts transitively on the `q`-simplices of the arc complex, the
 stabilizer of the standard simplex `v_q` of the straight arcs from `∗` to `P_1, …, P_(q+1)`, in
 this order, is `L_(n,q)`, and `b L_q ↦ b · v_q` is an equivariant isomorphism of augmented
-semisimplicial sets from `A(n)` to the arc complex (EVW16 Proposition 5.6 and (5.6.1), pp. 25–27;
-EVW16 lines 1160–1251).
+semisimplicial sets from `A(n)` to the arc complex (EVW16 Proposition 5.6 and (5.6.1), pp. 25–27).
 *Proof sketch.* Straighten two simplices near `∗`, match endpoints using the surjection onto `S_n`,
 and retract arcs inside disjoint tubular neighbourhoods. For the stabilizer, isotope a mapping class
 fixing the arc classes to one fixing the arcs pointwise, one arc at a time: the obstruction to
@@ -1004,15 +1003,15 @@ GeometricTopology §3.3 (gap:geomtop-arc-isotopy-extension), §1.7.2, Layer 3 (�
 ### 2.6 Connectivity of the arc complex
 
 Prove: for every closed disc `S`, finite nonempty `Δ ⊂ ∂S` and finite `Λ ⊂ int S`, the complex
-`F(S; Δ, Λ)` is contractible when `|Λ| ≥ 1` (HW10 Lemma 7.1, p. 34; HW10 lines 1631–1638), and
+`F(S; Δ, Λ)` is contractible when `|Λ| ≥ 1` (HW10 Lemma 7.1, p. 34), and
 `A(S; Δ, Λ)` is `(|Λ| − 2)`-connected and Cohen–Macaulay of dimension `|Λ| − 1` (HW10
-Proposition 7.2, p. 35; HW10 lines 1644–1667; HW10 Definition 3.4, p. 16). For `S = D`, `Δ = {∗}`,
+Proposition 7.2, p. 35; HW10 Definition 3.4, p. 16). For `S = D`, `Δ = {∗}`,
 `Λ = P` and `n ≥ 1` this says that the realization of the arc complex, and hence of `A(n)` by
 §2.5, is `(n − 2)`-connected; for `n = 1` this means nonempty and for `n = 2` path connected (EVW16
 Proposition 5.6, p. 25). *Proof sketch.* `F(S; Δ, Λ)` deformation retracts onto the star of a
-vertex by Hatcher's surgery flow (HAT91, proof of the Theorem, p. 4; HAT91 lines 101–106), in the
-form of WAH08 Lemma 2.5 (WAH08 lines 302–303), which applies since `∂S` carries only points of `Δ`;
-that the points of `Λ` are interior plays no role (HW10 lines 1632–1638). For `A`, induct on
+vertex by Hatcher's surgery flow (HAT91, proof of the Theorem, p. 4), in the
+form of WAH08 Lemma 2.5, which applies since `∂S` carries only points of `Δ`;
+that the points of `Λ` are interior plays no role (HW10, proof of Lemma 7.1, pp. 34–35). For `A`, induct on
 `|Λ|`, the cases `|Λ| ≤ 1` being immediate as `Δ` is nonempty. The discs of the argument are
 combinatorial balls, not only complexes whose realization is a disc, because the argument needs
 the links of their simplices off the boundary to be spheres; two facts provide them. (i) A
@@ -1042,7 +1041,7 @@ boundary `T`, whose realization is a disc with boundary sphere `|T|`, into `F(S;
 simplex of this disc is bad when each endpoint in `Λ` of its arcs is the endpoint of at least two
 of them; a bad simplex `σ` of maximal dimension `p ≥ 1` has `d ≤ p` distinct endpoints, and its
 link maps into the join of the complexes `A(S_i; Δ_i, Λ_i)` of the pieces `S_i` of `S` cut along
-its arcs (HW10 lines 1654–1663).
+its arcs (HW10, proof of Proposition 7.2, p. 35).
 Each `S_i` is a disc, its set `Δ_i` of copies of points of `Δ` on `∂S_i` is nonempty, and
 `Λ_i = Λ ∩ int S_i`, with `Σ |Λ_i| = |Λ| − d`; so the pieces lie in the same family, and by
 induction and the join connectivity the join is `(|Λ| − d − 2)`-connected, at least
@@ -1055,7 +1054,7 @@ every new simplex contains a vertex of `D'` outside `Lk(σ)`, whose arc lies in 
 at a point that no other arc of that simplex reaches (HW10 Proposition 7.2, p. 35).
 Cutting `S` along the arcs of a `q`-simplex of `A(S; Δ, Λ)`, which end at distinct points, leaves
 one disc `S'`, and the link of the simplex is `A(S'; Δ', Λ')` with `|Λ'| = |Λ| − q − 1`, which
-gives the Cohen–Macaulay property (HW10 lines 1645–1648). *Needs:* §2.2, §2.5; Tau Ceti
+gives the Cohen–Macaulay property (HW10, proof of Proposition 7.2, p. 35). *Needs:* §2.2, §2.5; Tau Ceti
 `PreAbstractSimplicialComplex.IsCombinatorialBall`,
 `PreAbstractSimplicialComplex.IsCombinatorialSphere`,
 `PreAbstractSimplicialComplex.IsCombinatorialSphere.join_ball` (the cone),
@@ -1116,7 +1115,7 @@ ReductiveGroups Layer 11A; GeometricTopology Layer 1 (§1.7.2) and Layer 3
 ### 3.1 Graded homology modules of Hurwitz spaces
 
 Define `M_p = ⊕_(n ≥ 0) H_p(Hur_n; k)`, graded by `n`, with the left `R`-action given by gluing a
-component on the left (EVW16 (5.0.2), p. 23; EVW16 line 1043). In braid-group homology a basis
+component on the left (EVW16 (5.0.2), p. 23). In braid-group homology a basis
 element of `R_m` represented by `t` acts by `groupHomology.map (shiftHom m n)` of gluing `t`
 (§0.5). *Needs:* §0.4, §0.5, §0.6, §1.1; AlgebraicTopology Layer 2, §5.1.
 
@@ -1139,7 +1138,7 @@ Construct, for each `n`, the semisimplicial space `X(n)_q = EB_n ×_(B_n) (A(n)_
 thick realization `X(n)` (Tau Ceti `TauCeti.fatRealization`), augmented to `Hur_n` by
 `TauCeti.fatRealization.augment`; the augmentation is a bundle with fibre `|A(n)|`, and
 for `n ≥ 2` it induces isomorphisms `H_t(X(n); k) → H_t(Hur_n; k)` for `t < n − 2` (EVW16 §5.3,
-p. 24; EVW16 lines 1099–1111). *Proof sketch.* Realization commutes with the Borel construction;
+p. 24). *Proof sketch.* Realization commutes with the Borel construction;
 apply §2.6 and the Serre spectral sequence of the bundle. *Needs:* §2.4, §2.6; §IG.5.2; Tau Ceti
 `TauCeti.fatRealization`, `TauCeti.fatRealization.augment`; AlgebraicTopology §5.10, Layer 5
 (§5.5; gap:algtop-borel-construction), Layer 8.
@@ -1161,7 +1160,7 @@ Prove: for `0 ≤ q < n`, `X(n)_q ≃ EB_n ×_(L_q) c^n ≃ c^(q+1) × Hur_(n−
 `H_p(X(n)_q; k) ≅ (K(M_p)_(q+1))_n`; under these identifications the face of `b L_q ↦ b s_(q,i) L_(q−1)`
 acts on tuples by `s_(q,i)⁻¹`, removing `g_i` from the first `q + 1` entries and prefixing
 `g_i^(g_(i+1) ⋯ g_q)` to the rest, so the alternating face sum is the differential of §1.11 (EVW16
-§§5.3–5.4 and Lemma 5.4, pp. 24–25; EVW16 lines 1105–1134). *Proof sketch.* Induce from `L_q`; the
+§§5.3–5.4 and Lemma 5.4, pp. 24–25). *Proof sketch.* Induce from `L_q`; the
 tail subgroup fixes the first `q + 1` entries and acts on the others by the Hurwitz action; the face
 `(e, g) ↦ (e s_(q,i), s_(q,i)⁻¹ g)` is freely homotopic to `(e, g) ↦ (e, s_(q,i)⁻¹ g)`. *Needs:*
 §3.2, §2.3, §2.5, §3.1, §1.11; §IG.3.2 *The Hurwitz braid action*; AlgebraicTopology
@@ -1186,7 +1185,7 @@ Construct, from the skeletal filtration of `X(n)`, a first-quadrant homological 
 `E¹_(q,p) = H_p(X(n)_q; k) = (K(M_p)_(q+1))_n`, zero for `q ≥ n`, with `d¹` the alternating face map
 and `d^r` of bidegree `(−r, r − 1)`, converging to `H_(p+q)(X(n); k)`, which is `H_(p+q)(Hur_n; k)`
 for `p + q < n − 2`. For `q > 0`, `E²_(q,p) = (H_(q+1) K(M_p))_n`, and
-`E²_(0,p) = coker(K(M_p)_2 → K(M_p)_1)_n` (EVW16 Proposition 5.1, p. 23; EVW16 lines 1049–1052).
+`E²_(0,p) = coker(K(M_p)_2 → K(M_p)_1)_n` (EVW16 Proposition 5.1, p. 23).
 *Needs:* §3.2, §3.3, §1.11; Mathlib `CategoryTheory.SpectralSequence`; AlgebraicTopology
 §5.10, Layer 5.
 
@@ -1209,7 +1208,7 @@ for `p + q < n − 2`. For `q > 0`, `E²_(q,p) = (H_(q+1) K(M_p))_n`, and
 
 Prove: for all `p, n` there is an exact sequence
 `0 → (H_1 K(M_p))_n → E²_(0,p) → (M_p)_n → (H_0 K(M_p))_n → 0`, whose middle map is the edge map of
-§3.4 (EVW16 proof of Theorem 6.1, p. 28; EVW16 lines 1279–1306). *Proof sketch.* Chain algebra
+§3.4 (EVW16 proof of Theorem 6.1, p. 28). *Proof sketch.* Chain algebra
 gives the kernel and cokernel of `coker(K_2 → K_1) → K_0`; §3.3 identifies `K_1 → K_0` with the
 augmentation; no differential leaves column zero. *Needs:* §3.4, §1.11, §1.17.
 
@@ -1234,7 +1233,7 @@ Layers 0, 1, 2; §IG.5.2; AlgebraicTopology Layers 2, 4, 5, 8; Mathlib
 
 Prove: for all `p, q ≥ 0`, `deg H_q(K(M_p)) ≤ A2 + A0 (3p + q)`, with constants independent of the
 permitted field; for `p > 0` moreover `deg H_0 K(M_p), deg H_1 K(M_p) ≤ A2 + 3 A0 p` (EVW16 proof of
-Theorem 6.1, pp. 27–29; EVW16 lines 1267–1309). *Proof sketch.* Induct on `p`. For `p = 0`,
+Theorem 6.1, pp. 27–29). *Proof sketch.* Induct on `p`. For `p = 0`,
 `M_0 = R` and §1.15 applies, as `A0 ≥ 1`. For `p = P > 0` and `n > A2 + 3 A0 P`, the induction
 hypothesis kills the terms `E²_(j,P+1−j)`, `j ≥ 2`, of degree `≤ A2 + A0(3P + 4 − 2j)`, and the terms
 `E²_(j,P−j)`, `j ≥ 1`, of degree `≤ A2 + A0(3P + 1 − 2j)`; as `A2 ≥ 2` and `A0 ≥ 7`, also `P < n − 2`.
@@ -1253,7 +1252,7 @@ So `E²_(0,P) → (M_P)_n` is an isomorphism and §3.5 kills both low K-groups; 
 Prove: for a finite group `G` and a nonsplitting class `c`, with `U = U_D` and `a = D d`, there are
 `A, B ≥ 0` depending only on `(G, c)` such that for every permitted field `k` and all `p, n ≥ 0`
 with `n > A p + B`, `U : H_p(Hur_n; k) → H_p(Hur_(n+a); k)` is an isomorphism; one can take
-`A = 3 A0` and `B = A2 + A0 + 2` (EVW16 Theorem 6.1 and (6.1.1), p. 27; EVW16 lines 1256–1261).
+`A = 3 A0` and `B = A2 + A0 + 2` (EVW16 Theorem 6.1 and (6.1.1), p. 27).
 *Proof sketch.* In §1.19 take `b = A2 + 3 A0 p` from §4.1 for `p > 0`, and `b = A2 + 1` from §1.15
 for `p = 0`, where `M_0 = R`; in both cases `n > 3 A0 p + A2 + A0 + 2` gives `n ≥ b + A0`. *Needs:*
 §4.1, §1.15, §1.19, §0.7, §3.1.
@@ -1272,7 +1271,7 @@ Prove: with `D` chosen simultaneously for all subgroups generated by their inter
 and `A, B` enlarged depending only on `(G, c)`, `U` restricts to isomorphisms
 `H_p(CHur_n; k) → H_p(CHur_(n+a); k)` for `n > A p + B`. On the stratum of exact image `H` the
 diagonal part of `U` is `U_H = Σ_(g ∈ c ∩ H) r_g^(D d)`, with coefficient one (EVW16 Theorem 6.1,
-(6.1.2) and (6.1.6), pp. 27–29; EVW16 lines 1262–1337, with the correction of *Notes on the
+(6.1.2) and (6.1.6), pp. 27–29, with the correction of *Notes on the
 sources*). *Proof sketch.* Decompose `Hur_n` by exact image; `U` maps the `H`-stratum to strata of
 supergroups, its diagonal block is `U_H` for `(H, c ∩ H)`, which is nonsplitting, and induction on
 `|H|` with §4.2 for each subgroup gives injectivity and surjectivity on the full stratum. *Needs:*
@@ -1289,7 +1288,7 @@ supergroups, its diagonal block is `U_H` for `(H, c ∩ H)`, which is nonsplitti
 
 Prove: for `X = Hur_n` or `CHur_n` and a permitted field, `X//G → X/G` induces isomorphisms on
 homology and `H_p(X/G; k) ≅ H_p(X; k)_G`. The stabilizer of a point of exact image `H` is `C_G(H)`,
-and on `CHur_n` it is `Z(G)` (EVW16 proof of Corollary 6.2, p. 29; EVW16 lines 1347–1360). The
+and on `CHur_n` it is `Z(G)` (EVW16 proof of Corollary 6.2, p. 29). The
 action of `G` on `X` is not free, so the coinvariant comparison of AlgebraicTopology §5.3,
 which is for free actions, is not applied to it. *Proof sketch.* In braid-group homology,
 let `F` be the fibre of `X` over the base configuration: `c^n` for `Hur_n` and the generating
@@ -1326,7 +1325,7 @@ Prove: for a nonsplitting class `c` and every permitted field, `U` induces isomo
 `n > A p + B`, with the constants of §§4.2–4.3. EVW state this for centreless `G`, the case in
 which `CHur^c_{G,n}/G` is homeomorphic to the complex points of the Hurwitz scheme
 `Hn^c_{G,n}` of §5.3 (for `1 ∉ c`); the argument does not use
-centrelessness (EVW16 Corollary 6.2, p. 29; EVW16 lines 1341–1346). *Proof sketch.* `U` is fixed
+centrelessness (EVW16 Corollary 6.2, p. 29). *Proof sketch.* `U` is fixed
 by conjugation and gluing is equivariant, so the isomorphisms of §§4.2–4.3 are isomorphisms of
 `k[G]`-modules; take coinvariants and apply §4.4.
 
@@ -1367,8 +1366,8 @@ Construct, for `n ≥ 2`, a finite CW complex `Z_n ≃ Conf_n` with one `q`-cell
 subset of the simple reflections `{s_1, …, s_(n−1)}` of `S_n`, `2^(n−1)` cells in all; `Z_0, Z_1` are
 points. Pull back each of the four Hurwitz covers along the homotopy equivalence and lift cells:
 each Hurwitz variant with `n` branch points is homotopy equivalent to a CW complex with at most
-`(2|G|)^n` cells (EVW16 Proposition 2.5, p. 11; EVW16 lines 501–505; CD95 Theorem 1.4.1, p. 5, and
-Corollary 2.2.3, p. 9; CD95 lines 181, 334). *Proof sketch.* Specialize the Salvetti complex of
+`(2|G|)^n` cells (EVW16 Proposition 2.5, p. 11; CD95 Theorem 1.4.1, p. 5, and
+Corollary 2.2.3, p. 9). *Proof sketch.* Specialize the Salvetti complex of
 ReductiveGroups Layer 11B to the Weyl arrangement of type `A_(n−1)`, the root hyperplanes
 `z_i = z_j` of `ℂ^n` with Weyl group `S_n`: its complement is `PConf_n(ℂ)` (the diagonal line is a
 `W`-fixed central summand, a contractible factor), its quotient by `S_n` is `Conf_n(ℂ)`, and the
@@ -1413,7 +1412,7 @@ Prove: for a nonsplitting class `c` of a finite group `G` there is `C`, dependin
 such that for every permitted field `k` and all `i, n ≥ 0`, each of `H_i(Hur_n; k)`,
 `H_i(CHur_n; k)`, `H_i(Hur_n/G; k)`, `H_i(CHur_n/G; k)` has dimension at most `C^(i+1)`; one can take
 `C = (2|G|)^(A + B + a + 1)` (EVW16 Proposition 2.5, p. 11, and proof of Proposition 7.8, p. 35;
-EVW16 lines 1596–1602). This is `uniform_betti_bound` in Lean, with the four spaces given by
+the passage at (7.8.3)). This is `uniform_betti_bound` in Lean, with the four spaces given by
 `HurwitzFibre c full n` and `UnmarkedFibre c full n`. *Proof sketch.* Every Betti number with `n`
 branch points is at most `(2|G|)^n` by §5.1. If `n > A i + B`, invert stabilizations of degree
 `a` along the residue class of `n` modulo `a` down to some `m ≤ A i + B + a`; every inverted map has
@@ -1436,12 +1435,12 @@ Prove: let `G` be finite and centreless, `c` a rational conjugacy class, generat
 nonsplitting, `q` a prime power prime to `|G|`, and `Hn^c_{G,n}` the Hurwitz scheme over
 `ℤ[1/|G|]` of tame `G`-covers of `ℙ¹` branched at `n` points of `𝔸¹` and possibly at `∞`, whose
 inertia at each of the `n` finite branch points has a generator in `c`, with no condition at `∞`
-(the class locus of §IG.5.3; EVW16 §7.3, p. 32; EVW16 lines 1461–1466). There is `C = C(G, c)` such
+(the class locus of §IG.5.3; EVW16 §7.3, p. 32). There is `C = C(G, c)` such
 that for every `i, n ≥ 0` and every prime
 `ℓ > max(|G|, q, n)`,
 `dim_(ℚ_ℓ) H^i_ét(Hn^c_{G,n} ⊗ 𝔽̄_q, ℚ_ℓ) ≤ C^(i+1)` and
 `dim_(𝔽_ℓ) H^i_ét(Hn^c_{G,n} ⊗ 𝔽̄_q, 𝔽_ℓ) ≤ C^(i+1)`
-(EVW16 Proposition 7.8 and (7.8.1), p. 34; EVW16 lines 1578–1606; Remark 7.9, p. 35).
+(EVW16 Proposition 7.8 and (7.8.1), p. 34; Remark 7.9, p. 35).
 *Proof sketch.* If `G` is trivial then `c = {1}`; a cover with trivial group is unramified, so
 `Hn^c_{1,0}` is `Spec ℤ` and `Hn^c_{1,n}` is empty for `n ≥ 1`, and every dimension is `1` for
 `(i, n) = (0, 0)` and `0` otherwise, at most `C^(i+1)` for every `C ≥ 1`. Otherwise `1 ∉ c`,
@@ -1505,41 +1504,41 @@ Layer 4, §5.3.
 The theorem and equation numbers of EVW16 agree in the arXiv version and the published article; the
 following statements of the source are corrected where they are used.
 
-- EVW16 Definition 2.2 (p. 9; EVW16 lines 395–413): the description of the fibres lists the
+- EVW16 Definition 2.2 (p. 9): the description of the fibres lists the
   generating tuples of `c^n` and of `G^n` in the wrong order, and calls `Sur(π, G)` a subset of
   `Hom^c(π, G)`. The fibre of `CHur_{G,n}` is the set of generating tuples in `G^n`, that of
   `CHur^c_{G,n}` the generating tuples in `c^n`, and only `Sur^c(π, G)` lies in `Hom^c(π, G)`. The
   parent's §IG.5.2 uses the corrected fibres.
-- EVW16 proof of Lemma 4.6 (p. 18; EVW16 line 852): the tensor product before (4.6.3) is written
+- EVW16 proof of Lemma 4.6 (p. 18): the tensor product before (4.6.3) is written
   `M ⊗_R R[U]`; it is `R[U] ⊗_R M`, as in (4.6.3), since `M` is only a left module.
-- EVW16 §5.2 (p. 23; EVW16 lines 1062–1067): `A_q = B_n/L_q` is stated for all `q`; it holds for
+- EVW16 §5.2 (p. 23): `A_q = B_n/L_q` is stated for all `q`; it holds for
   `0 ≤ q < n`, and `A_q = ∅` for `q ≥ n`, since a `q`-simplex needs `q + 1` distinct endpoints. For
   `n = 1` the formula would give a point `A_1 = B_1/L_1`.
-- EVW16 (6.1.6) (p. 29; EVW16 line 1325): the diagonal of `U` on the stratum of exact image `Q` is
+- EVW16 (6.1.6) (p. 29): the diagonal of `U` on the stratum of exact image `Q` is
   `U_Q` itself, not `|c|/|c ∩ Q| · U_Q`; summands with `g ∉ Q` leave the stratum, and each
   summand with `g ∈ Q` occurs once. The induction is unaffected.
-- EVW16 Proposition 4.13 and (4.5.3) (pp. 18, 21; EVW16 lines 825–827, 979–988): the bound replaces
+- EVW16 Proposition 4.13 and (4.5.3) (pp. 18, 21): the bound replaces
   `(q − i) + A1 i` by `A1 q`, which needs `A1 ≥ 1`, while (4.5.3) allows `A1 = A(R) = 0`. For `G`
   trivial, `R = k[t]`, `U = t`, `M = k`: `A(R) = 0`, `A2 = 1`, the stated bound is `2` for every `q`,
   but `H_3 K(k) = k[3]`. The constants of the conventions, with `A1 ≥ max(1, a, A(R))`, repair it;
   Theorem 4.2 and Theorem 6.1 hold with them.
-- EVW16 proof of Lemma 4.7 (p. 19; EVW16 lines 872–885): the spliced resolution is displayed with
+- EVW16 proof of Lemma 4.7 (p. 19): the spliced resolution is displayed with
   `P_0 = P_1 = R`, but multiplication by `U` has degree `a`; the homogeneous complex is `P_0 = R`,
   `P_1 = R[a]`, `P_j = Q_(j−2)[a]`, and `A1 ≥ a` absorbs the shift in the induction.
-- EVW16 (7.8.3) (p. 35; EVW16 line 1599): the stabilization is written from `n` to `n + D`; it goes
+- EVW16 (7.8.3) (p. 35): the stabilization is written from `n` to `n + D`; it goes
   from `n` to `n + D d = n + deg U`, and the fixed-degree comparison at both ends needs
   `ℓ > max(|G|, q, n + deg U)`. §5.3 avoids this comparison.
-- EVW16 §5.5 and proof of Proposition 5.6 (p. 25; EVW16 lines 1151–1153 and 1203–1205): the arcs
+- EVW16 §5.5 and proof of Proposition 5.6 (p. 25): the arcs
   are ordered counterclockwise at `∗`, while the direction of the half twist `σ_j` is left open
-  (EVW16 lines 360–368). With the counterclockwise half twist of ReductiveGroups Layer 11A the face
+  (EVW16 §2.1, p. 8). With the counterclockwise half twist of ReductiveGroups Layer 11A the face
   formula `∂_i(v_q) = s_(q,i) v_(q−1)` holds for the clockwise order, which §2.2 uses (§2.5,
   Checks); the counterclockwise order goes with the clockwise half twist.
-- EVW16 §7.3 and Lemma 7.4 (p. 32; EVW16 lines 1461–1471): the class locus asks a generator of
+- EVW16 §7.3 and Lemma 7.4 (p. 32): the class locus asks a generator of
   inertia at each branch point of the cover to lie in `c`, while Lemma 7.4 identifies its complex
   points with `CHur^c_{G,n}/G`, which puts no condition on the boundary monodromy. The two agree
   when the condition is read at the `n` finite branch points only, as §5.3 states it (§5.3,
   Checks).
-- HW10 Lemma 7.1 and Proposition 7.2 (pp. 34–35; HW10 lines 1625–1644) take `Δ_0` finite; it has to
+- HW10 Lemma 7.1 and Proposition 7.2 (pp. 34–35) take `Δ_0` finite; it has to
   be nonempty, since for `Δ_0 = ∅` there are no arcs. They are stated for a connected surface with
   `Δ_0` on one boundary circle, and on an orientable surface of positive genus the pieces cut off
   in the proof of Proposition 7.2 can carry copies of a point of `Δ_0` on two boundary circles;
@@ -1976,7 +1975,7 @@ DGAInfinity's, and this roadmap takes it from there.
 - [EVW16] J. S. Ellenberg, A. Venkatesh, C. Westerland, *Homological stability for Hurwitz spaces
   and the Cohen–Lenstra conjecture over function fields*, Ann. of Math. 183 (2016), 729–786;
   [arXiv:0912.0325v4](https://arxiv.org/abs/0912.0325v4). Locators give the theorem number, the
-  page of the arXiv version and its line in the cached text.
+  page and the section of the arXiv version.
 - [HW10] A. Hatcher, N. Wahl, *Stabilization for mapping class groups of 3-manifolds*, Duke Math.
   J. 155 (2010), 205–269; [arXiv:0709.2173v4](https://arxiv.org/abs/0709.2173v4), §7, Lemma 7.1 and
   Proposition 7.2, and Definition 3.4.
@@ -1986,13 +1985,13 @@ DGAInfinity's, and this roadmap takes it from there.
   Lemma 2.2.1, Corollary 2.2.3.
 - [SMA59] S. Smale, *Diffeomorphisms of the 2-sphere*, Proc. Amer. Math. Soc. 10 (1959), 621–626;
   [AMS open archive](https://www.ams.org/journals/proc/1959-010-04/S0002-9939-1959-0112149-8/),
-  Theorem B and Theorem 4. Locators give the line in the cached text.
+  Theorem B and Theorem 4.
 - [PAL60] R. S. Palais, *Local triviality of the restriction map for embeddings*, Comment. Math.
   Helv. 34 (1960), 305–312, [doi:10.1007/BF02565942](https://doi.org/10.1007/BF02565942),
   Theorem A and §3; cited by its locator.
 - [HAT91] A. Hatcher, *On triangulations of surfaces*, Topology Appl. 40 (1991), 189–194;
   [author's revised version](https://pi.math.cornell.edu/~hatcher/Papers/TriangSurf.pdf), the
-  Theorem and its proof. Locators give the page and the line of the author's version.
+  Theorem and its proof. Locators give the page of the author's version.
 - [WAH08] N. Wahl, *Homological stability for the mapping class groups of non-orientable surfaces*,
   Invent. Math. 171 (2008), 389–424; [arXiv:math/0601310v2](https://arxiv.org/abs/math/0601310v2),
   Lemma 2.5.
