@@ -1,11 +1,11 @@
 import Mathlib
-import TauCeti.LinearAlgebra.Matrix.Hermitian.Congruence
-import TauCeti.MeasureTheory.Measure.HermitianMatrix.Jacobian
-import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Congruence
-import TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.SpectralIntegration
-import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Lebesgue
-import TauCeti.MeasureTheory.Measure.HermitianMatrix.Lebesgue
+import TauCeti.Analysis.Matrix.SelfAdjoint
 import TauCeti.Analysis.SpecialFunctions.MultivariateGamma.Basic
+import TauCeti.LinearAlgebra.Matrix.Hermitian.Congruence
+import TauCeti.MeasureTheory.Measure.HermitianMatrix.Lebesgue
+import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Lebesgue
+import TauCeti.RepresentationTheory.Compact.Haar
+import TauCeti.Topology.Algebra.UnitaryGroup
 
 /-!
 # Gamma, beta and Laplace integrals on matrix cones: target signatures
@@ -30,10 +30,24 @@ The Euclidean Jordan algebra definitions `IsCompleteSystem`, `IsPrimitive`, `IsJ
 `rank`, `quadratic`, `IsJordanIdeal` and `IsSimpleJordan` are verbatim copies of the definitions
 of EuclideanJordanAlgebras §§1.2, 2.1, 2.3, 3.1 and 6.1, which own them.
 
-Five statements are proved here and are to be moved as they stand: `charpoly_sqrtConj_swap`,
-`coordVolume_real`, `coordVolume_complex`, `coneGamma_real` and `coneGamma_add_one`. Every other
-theorem is a target with a `sorry` proof. The file ends with a catalogue of the supplier
-declarations the README names.
+Three targets are proved here and are to be moved as they stand: `coordVolume_real`,
+`coordVolume_complex` and `coneGamma_real`. Two proved statements are sanity checks, not
+headlines: `charpoly_sqrtConj_swap` (three rewrites with Mathlib lemmas) and `coneGamma_add_one`
+(`Complex.Gamma_add_one` under a product). Every other theorem is a target with a `sorry` proof.
+The file ends with a catalogue of the supplier declarations the README names that are in its
+imports. The README also names Tau Ceti declarations that no statement here needs, which are
+cited by module and not imported: `MeasureTheory.lintegral_comp_selfAdjointConjugate`
+(`TauCeti/MeasureTheory/Measure/HermitianMatrix/Jacobian.lean`),
+`Matrix.det_symmetricCongruenceLinearMap` and
+`Matrix.GeneralLinearGroup.map_symmetricCongruence_symmetricLebesgue`
+(`TauCeti/MeasureTheory/Measure/SymmetricMatrix/Congruence.lean`),
+`TauCeti.map_symmetricInv_symmetricLebesgue`
+(`TauCeti/MeasureTheory/Measure/SymmetricMatrix/Inv.lean`),
+`TauCeti.exists_lintegral_selfAdjoint_spectral`
+(`TauCeti/MeasureTheory/Measure/SelfAdjointMatrix/SpectralIntegration.lean`),
+`Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_self_eq`
+(`TauCeti/Analysis/Matrix/LDL.lean`) and `Matrix.IsLowerTriangular.eq_of_mul_transpose_self_eq`
+(`TauCeti/LinearAlgebra/Matrix/Triangular.lean`).
 -/
 
 noncomputable section
@@ -278,8 +292,8 @@ theorem det_linearMap_quadratic (hs : IsSimpleJordan J) {p : Fin (rank J) → J}
 
 end Jordan
 
-/-- The spectra of `X^(1/2) Y X^(1/2)` and `Y^(1/2) X Y^(1/2)` agree for positive semidefinite
-`X`, `Y` (§1.2). -/
+/-- Sanity check: the spectra of `X^(1/2) Y X^(1/2)` and `Y^(1/2) X Y^(1/2)` agree for positive
+semidefinite `X`, `Y` (§1.2). -/
 theorem charpoly_sqrtConj_swap {X Y : Matrix (Fin m) (Fin m) 𝕜} (hX : X.PosSemidef)
     (hY : Y.PosSemidef) :
     (CFC.sqrt X * Y * CFC.sqrt X).charpoly = (CFC.sqrt Y * X * CFC.sqrt Y).charpoly := by
@@ -408,7 +422,8 @@ theorem coneGamma_real (a : ℝ) :
   rw [← Complex.ofReal_sub, Complex.Gamma_ofReal]
 
 omit [MeasurableSpace 𝕜] [BorelSpace 𝕜] in
-/-- `Γ_m(a + 1) = Γ_m(a) ∏ⱼ (a − θ (j − 1))` away from the points `a = θ (j − 1)` (§3.1). -/
+/-- Sanity check: `Γ_m(a + 1) = Γ_m(a) ∏ⱼ (a − θ (j − 1))` away from the points
+`a = θ (j − 1)` (§3.1). -/
 theorem coneGamma_add_one {a : ℂ} (ha : ∀ j : Fin m, a ≠ ((theta 𝕜 * (j : ℕ) : ℝ) : ℂ)) :
     coneGamma 𝕜 m (a + 1) = coneGamma 𝕜 m a * ∏ j : Fin m, (a - (theta 𝕜 * (j : ℕ) : ℝ)) := by
   simp only [coneGamma, coneGammaVec, mul_assoc, ← Finset.prod_mul_distrib]
@@ -559,9 +574,6 @@ Mathlib, then Tau Ceti at the pinned commit. -/
 #check @CFC.sqrt
 #check @MvPolynomial.eval
 #check @MvPolynomial.funext_set
-#check @LDL.lower
-#check @LDL.diag
-#check @LDL.lower_conj_diag
 #check @Matrix.det_mul
 #check @MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar
 #check @MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul
@@ -593,10 +605,6 @@ Mathlib, then Tau Ceti at the pinned commit. -/
 #check @Matrix.selfAdjointConjugate
 #check @Matrix.det_selfAdjointConjugate
 #check @Matrix.det_selfAdjointConjugate_complex
-#check @MeasureTheory.lintegral_comp_selfAdjointConjugate
-#check @Matrix.det_symmetricCongruenceLinearMap
-#check @Matrix.GeneralLinearGroup.map_symmetricCongruence_symmetricLebesgue
-#check @TauCeti.exists_lintegral_selfAdjoint_spectral
 #check @Matrix.UnitaryGroup.selfAdjointConj
 #check @TauCeti.selfAdjointDiagonal
 #check @TauCeti.haarProb

@@ -28,9 +28,10 @@ frames, rank and the quadratic representation of
 [EuclideanJordanAlgebras](../EuclideanJordanAlgebras/README.md). The eigenvalue forms of the gamma
 and Laplace integrals for a general Jack parameter belong to
 [JackIntegralTransforms](../JackIntegralTransforms/README.md). The gamma and beta functions,
-the Laplace transform and the convolution theorem pass to the roadmaps on Riesz distributions,
-zonal polynomials, hypergeometric and Bessel functions of matrix argument, and matrix-variate
-distributions (see *Downstream consumers*).
+the Laplace transform and the convolution theorem pass to the roadmaps
+RieszDistributionsAndFractionalIntegralsOnMatrixCones, ZonalPolynomialsOfMatrixArgument,
+HypergeometricFunctionsOfMatrixArgument and GaussAndConfluentFunctionsOfMatrixArgument (see
+*Downstream consumers*).
 
 ## How to read the build
 
@@ -80,7 +81,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   `coordVolume` is the product measure `dT` of the diagonal and the real and imaginary parts of
   the entries below it, so one measure serves both sides of the change of variables.
 - **Constants.** `coneGammaVec 𝕜 m s` is `π^((n − m)/2) ∏ⱼ Γ(sⱼ − θ (j − 1))`, defined as this
-  product, so meromorphic in each `sⱼ` and entire as a function never needs continuation;
+  product, hence meromorphic in each `sⱼ` with poles at `sⱼ = θ (j − 1) − k`, `k = 0, 1, …`, so
+  no analytic continuation of the integral is needed;
   `coneGamma 𝕜 m a` is the constant exponent `sⱼ = a`. `spectralConstant 𝕜 m` is
   `m! π^((n − m)/2) ∏ⱼ Γ(1 + θ)/Γ(1 + j θ)`, and `chamber m` is the set of strictly decreasing
   vectors.
@@ -98,9 +100,12 @@ The layers are in build order: each layer needs only earlier layers and the supp
   integrability hypothesis is needed. Bochner integrals are evaluated only under hypotheses that
   make them absolutely convergent, and `integrable_vectorPower_iff` and `integral_vectorBeta`
   state integrability as a conjunct.
-- **Proved statements.** `coordVolume_real`, `coordVolume_complex`, `charpoly_sqrtConj_swap`,
-  `coneGamma_real` and `coneGamma_add_one` are targets whose proofs are given in
-  `Suggested.lean`, to be moved as they stand; they are named as API of the owned definitions.
+- **Proved statements.** `coordVolume_real`, `coordVolume_complex` and `coneGamma_real` are
+  targets whose proofs are given in `Suggested.lean`, to be moved as they stand; they are named
+  as API of the owned definitions. `charpoly_sqrtConj_swap` (three rewrites with Mathlib's
+  `Matrix.charpoly_mul_comm` and `CFC.sqrt_mul_sqrt_self`) and `coneGamma_add_one`
+  (`Complex.Gamma_add_one` under a product) are sanity checks, proved in `Suggested.lean` and not
+  counted as headlines; they are kept because the consumers of 1.2 and 3.1 cite them.
 - **Coverage.** `Suggested.lean` states the headlines that carry a Lean name, each with every
   conclusion attached to it here; it is not an exhaustive acceptance test, and the other
   headlines (the corollaries named in the text) are targets of the same standing, stated in
@@ -115,6 +120,11 @@ The layers are in build order: each layer needs only earlier layers and the supp
 3.1 and 6.1. The determinant `det x` of that roadmap's §2.4 is the product of the eigenvalues
 with multiplicity, which for `x = Σᵢ aᵢ pᵢ` with a Jordan frame `p` is `∏ᵢ aᵢ`; the statements
 below read it off frames, so that they need no copy of a determinant.
+
+The section is a statement about every Euclidean Jordan algebra and extends
+EuclideanJordanAlgebras Layer 6, whose §§2.4, 3.1, 6.1 and 6.2 supply every input. No later
+section of this roadmap consumes it: the Jacobians of Layer 2 come from Tau Ceti's determinant
+lemmas for congruence, and 1.1 is the conceptual source of their exponent `h`.
 
 - **The determinant law** (`det_quadratic_frame`): in a Euclidean Jordan algebra, if
   `x = Σᵢ aᵢ pᵢ`, `y = Σᵢ bᵢ qᵢ` and `P(x) y = Σᵢ cᵢ rᵢ` with Jordan frames `p`, `q`, `r`, then
@@ -159,8 +169,9 @@ which is `1` at `x = e`. A general algebra is the product of its simple ideals
 A spectral function of a product `X Y` of two positive semidefinite matrices is read as a function
 of `X^(1/2) Y X^(1/2)`; it does not depend on the order of the factors.
 
-- **Spectra of symmetrized products** (`charpoly_sqrtConj_swap`): for positive semidefinite `X`,
-  `Y`, the characteristic polynomials of `X^(1/2) Y X^(1/2)` and `Y^(1/2) X Y^(1/2)` agree. The
+- **Spectra of symmetrized products** (`charpoly_sqrtConj_swap`, a sanity check): for positive
+  semidefinite `X`, `Y`, the characteristic polynomials of `X^(1/2) Y X^(1/2)` and
+  `Y^(1/2) X Y^(1/2)` agree. The
   proof is given: both equal that of `X Y`, by Mathlib's `Matrix.charpoly_mul_comm` and
   `CFC.sqrt_mul_sqrt_self`.
 
@@ -197,16 +208,19 @@ sides in those coordinates, and Mathlib's `MvPolynomial.funext_set` applies.
   `Δ_s(T Y Tᴴ) = Δ_s(T Tᴴ) Δ_s(Y)` (Faraut–Korányi, Proposition VI.3.10, p. 114; Terras,
   Proposition 1.2.1 (2), p. 45, real).
 
-*Proof route.* Existence from Mathlib's `LDL.lower` and `LDL.diag`, which give `X = L D Lᴴ` with
-`L` unit lower triangular and `D` positive diagonal, by `T = L D^(1/2)`; uniqueness because
-`T₁⁻¹ T₂` is lower triangular with positive diagonal and unitary, hence the identity. For the
-powers, the leading `k × k` block of `T Y Tᴴ` is `T_k Y_k T_kᴴ` with `T_k` the leading block of
-`T`, so `Δ_k(T Y Tᴴ) = (∏_(i≤k) tᵢᵢ)² Δ_k(Y)` by multiplicativity of the determinant; the
-telescoped exponents of `vectorPower` turn these into the two statements with real logarithms of
-positive numbers. Over `ℝ` the decomposition is StandardDistributions §6.2.
+*Proof route.* Existence is Tau Ceti's
+`Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_self_eq` (Cholesky over `RCLike` fields),
+which gives `X = Bᴴ B` with `B` upper triangular with positive diagonal: take `T = Bᴴ`. Uniqueness
+because `T₁⁻¹ T₂` is lower triangular with positive diagonal and unitary, hence the identity; over
+`ℝ` this is Tau Ceti's `Matrix.IsLowerTriangular.eq_of_mul_transpose_self_eq`, and the argument over
+`ℂ` is the same. For the powers, the leading `k × k` block of `T Y Tᴴ` is `T_k Y_k T_kᴴ` with `T_k`
+the leading block of `T`, so `Δ_k(T Y Tᴴ) = (∏_(i≤k) tᵢᵢ)² Δ_k(Y)` by multiplicativity of the
+determinant; the telescoped exponents of `vectorPower` turn these into the two statements with real
+logarithms of positive numbers. Over `ℝ` the decomposition is StandardDistributions §6.2.
 
-*Needs:* StandardDistributions §6.2; Mathlib `LDL.lower`, `LDL.diag`, `Matrix.det_mul`; Tau Ceti
-`Matrix.selfAdjointConjugate`.
+*Needs:* StandardDistributions §6.2; Mathlib `Matrix.det_mul`; Tau Ceti
+`Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_self_eq`,
+`Matrix.IsLowerTriangular.eq_of_mul_transpose_self_eq`, `Matrix.selfAdjointConjugate`.
 
 **Checks.**
 - `m = 1`: `T = (√x)`, and `Δ_s(x) = x^s`.
@@ -276,15 +290,16 @@ For inversion, the derivative at `X` is `U ↦ −X⁻¹ U X⁻¹`, a congruence
 absolute determinant `Δ(X)^(−2h)`; inversion is a smooth involution of the open cone, and the
 change-of-variables formula for injective differentiable maps (Mathlib
 `MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`) gives the formula. Over `ℝ`
-this is StandardDistributions §6.6. The invariance follows by substituting the two Jacobians into
-the density `Δ^(−h)`.
+this is StandardDistributions §6.6 (Tau Ceti's `TauCeti.map_symmetricInv_symmetricLebesgue`). The
+invariance follows by substituting the two Jacobians into the density `Δ^(−h)`.
 
 *Needs:* 2.1; StandardDistributions §§6.1, 6.6; Mathlib
 `MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar`,
 `MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`; Tau Ceti
 `MeasureTheory.lintegral_comp_selfAdjointConjugate`,
 `Matrix.GeneralLinearGroup.map_symmetricCongruence_symmetricLebesgue`,
-`Matrix.det_selfAdjointConjugate`, `Matrix.det_symmetricCongruenceLinearMap`.
+`Matrix.det_selfAdjointConjugate`, `Matrix.det_symmetricCongruenceLinearMap`,
+`TauCeti.map_symmetricInv_symmetricLebesgue`.
 
 **Checks.**
 - `m = 1`: `x ↦ c² x` has Jacobian `c²` (`h = 1`); `x ↦ 1/x` has Jacobian `x⁻²`; and
@@ -398,8 +413,8 @@ The substitution is Mathlib's `MeasureTheory.lintegral_image_eq_lintegral_abs_de
   Mathai–Provost–Haubold, (5.1a.3), p. 292, complex scalar; Terras, (1.45), p. 47, real vector).
 - **The real case** (`coneGamma_real`): `coneGamma ℝ m a` is Tau Ceti's
   `TauCeti.multivariateGamma m a` for real `a`. The proof is given.
-- **Recurrence** (`coneGamma_add_one`): `Γ_m(a + 1) = Γ_m(a) ∏ⱼ (a − θ (j − 1))` for `a` off the
-  points `θ (j − 1)`. The proof is given.
+- **Recurrence** (`coneGamma_add_one`, a sanity check): `Γ_m(a + 1) = Γ_m(a) ∏ⱼ (a − θ (j − 1))`
+  for `a` off the points `θ (j − 1)`. The proof is given.
 
 *Proof route.* By 2.3 and 1.3 the integrand becomes
 `2^m ∏ᵢ tᵢᵢ^(2sᵢ − 2h + 1 + d(m − i)) e^(−Σ |tᵢⱼ|²)`, a product of `m` one-dimensional gamma
@@ -522,11 +537,11 @@ form the quotient `U_l(𝕜)/U_(l−m)(𝕜)`.
   p. 20, real).
 
 *Proof route.* The rank-deficient matrices are a null set (a nonzero maximal minor is a nonzero
-polynomial). Right multiplication `A ↦ A C` acts on `X` by `C X Cᴴ` and on `dA` by `|det C|^(dl)`,
-so the image of `dA` under `A ↦ Aᴴ A` has a density relative to `dX` that transforms like
-`Δ^(lθ − h)` by 2.2, and is a constant multiple of it. Invariance of `dA` under left
-multiplication by `U_l(𝕜)` makes the fibre measure the image of Haar measure. The constant comes
-from `g(A) = exp(−tr Aᴴ A)`: the left side is `π^(dlm/2)` and the right side is
+polynomial). Right multiplication `A ↦ A C` acts on `X = Aᴴ A` by `Cᴴ X C`, the congruence of 2.2 by
+`Cᴴ`, and on `dA` by `|det C|^(dl)`, so the image of `dA` under `A ↦ Aᴴ A` has a density relative to
+`dX` that transforms like `Δ^(lθ − h)` by 2.2, and is a constant multiple of it. Invariance of `dA`
+under left multiplication by `U_l(𝕜)` makes the fibre measure the image of Haar measure. The
+constant comes from `g(A) = exp(−tr Aᴴ A)`: the left side is `π^(dlm/2)` and the right side is
 `(π^(dlm/2)/Γ_m(lθ)) Γ_m(lθ)` by 3.1 with `s = lθ`.
 
 Tau Ceti has the local complex Gram density for square matrices near the identity, with the
@@ -571,10 +586,16 @@ Hence `Δ` has no zero on the tube, and, since `tubeLogDet(S + i0) = log Δ(S)` 
 *Proof route.* For the determinant, `S + iT = S^(1/2)(I + i S^(−1/2) T S^(−1/2)) S^(1/2)`; the
 middle matrix has the eigenvalues `1 + iτ` with `τ` real, the eigenvalues of `S⁻¹ T`, so
 `Δ(S + iT) = Δ(S) ∏ (1 + iτ)` and every factor has positive real part, where the principal
-logarithm is holomorphic. The sum over the roots of the characteristic polynomial is a
-symmetric function of the `τ`, holomorphic in `Z` where the roots stay in the half-plane, by
-the holomorphic dependence of `Σ_τ φ(τ)` on the coefficients (Cauchy's integral
-`(2πi)⁻¹ ∮ φ(ζ) p′(ζ)/p(ζ) dζ` over a contour enclosing the roots). For the transform, a
+logarithm is holomorphic. The `τ` depend on `S` and `T` separately, not holomorphically on `Z`
+(at `m = 1` the sum is `Log z − log(Re z)`), so holomorphy goes through the eigenvalues `μ` of
+`Z` itself. For a unit eigenvector `v`, `Re μ = vᴴ S v > 0`, so the roots of `det(ζ − Z)`, whose
+coefficients are polynomials in `Z`, lie in the open right half-plane, and
+`F(Z) = Σ_μ Log μ` is holomorphic on the tube with `exp F = Δ`, by the holomorphic dependence of
+`Σ_μ φ(μ)` on the coefficients (Cauchy's integral `(2πi)⁻¹ ∮ φ(ζ) p′(ζ)/p(ζ) dζ` over a contour
+enclosing the roots, locally constant in `Z`). The same integral, with the characteristic
+polynomial of `S⁻¹ T` (real roots, coefficients continuous in `(S, T)`) and `φ(ζ) = Log(1 + iζ)`,
+shows that `tubeLogDet` is continuous. Two continuous logarithms of `Δ` on the convex tube that
+agree at `Z = I` (both are `0`) are equal, so `tubeLogDet = F`. For the transform, a
 compact subset of the tube has real parts bounded below by some `S₀ > 0`, and
 `|e^(−tr Z X)| ≤ e^(−tr(S₀ X))` dominates the integrand and its derivatives uniformly.
 
@@ -706,35 +727,39 @@ and of the transform, and `e^(−tr(Z(Y + W))) = e^(−tr(Z Y)) e^(−tr(Z W))` 
 
 ## Downstream consumers
 
-- A companion roadmap on Riesz distributions and fractional integrals on matrix cones uses the
-  gamma function and its recurrence (3.1), the beta integrals (3.2), the transforms of powers on
-  the tube (4.3), the convolution theorem (4.4) and the invariant measure (2.2) for the Riesz
-  distributions, their continuation and the Riemann–Liouville and Kober integrals.
-- A companion roadmap on zonal polynomials of matrix argument uses the spectral and logarithmic
-  coordinates (2.4, 2.5), the generalized powers (1.3) and the gamma and beta integrals (3.1, 3.2)
-  for the Laplace and beta integrals of zonal polynomials.
-- Companion roadmaps on hypergeometric functions of matrix argument and on the Gauss and confluent
-  functions of matrix argument use the gamma and beta functions (3.1–3.3), the Laplace transform
-  with its uniqueness (4.1, 4.3) and the product arguments (1.2) for Euler integrals and Laplace
+- RieszDistributionsAndFractionalIntegralsOnMatrixCones uses the invariant measure (2.2), the
+  gamma function and its recurrence (3.1), the beta integrals of both kinds (3.2, 3.3), the polar
+  coordinates (3.5), the transforms of powers on the tube (4.3) and the convolution theorem (4.4)
+  for the Riesz distributions, their continuation, the Gram measures and the Riemann–Liouville
+  and Kober integrals.
+- ZonalPolynomialsOfMatrixArgument uses the product arguments (1.2), the generalized powers and
+  triangular decomposition (1.3), the invariant measure (2.2) and the gamma and beta integrals
+  (3.1, 3.2) for the spherical polynomials and the Laplace and beta integrals of zonal
+  polynomials.
+- HypergeometricFunctionsOfMatrixArgument uses the gamma and beta functions (3.1, 3.2) for the
+  generalized Pochhammer symbols and the integral representations of its series.
+- GaussAndConfluentFunctionsOfMatrixArgument uses the product arguments (1.2), the invariant
+  measure (2.2), the gamma and beta integrals (3.1–3.3), and the Laplace transform with its
+  uniqueness and the transforms of powers (4.1, 4.3) for Euler integrals and Laplace
   representations.
-- A companion roadmap on Bessel functions of matrix argument and Hankel transforms uses the
-  Laplace transform and its inversion (4.1–4.3) and the polar coordinates (3.5).
-- A companion roadmap on matrix-variate distributions and latent roots uses the Jacobians (2.2,
-  2.3), the spectral coordinates (2.4, 2.5), the beta and Dirichlet integrals and the polar
-  coordinates (3.2–3.5) and the Laplace transform of powers (4.3) for matrix beta, Wishart and
-  Dirichlet laws in both fields.
+- Work on Bessel functions of matrix argument and Hankel transforms can use the Laplace transform
+  and its inversion (4.1–4.3) and the polar coordinates (3.5); work on matrix-variate
+  distributions and latent roots can use the Jacobians (2.2, 2.3), the spectral coordinates
+  (2.4, 2.5), the beta and Dirichlet integrals and the polar coordinates (3.2–3.5) and the
+  Laplace transform of powers (4.3) for matrix beta, Wishart and Dirichlet laws in both fields.
 
 ## Scope and ownership
 
 The roadmap is complete when every target is a theorem of the `TauCeti` namespace with the
-hypotheses stated here and every statement of `Suggested.lean` is proved (five are proved there,
-see *Conventions*).
+hypotheses stated here and every statement of `Suggested.lean` is proved (three targets and two
+sanity checks are proved there, see *Conventions*).
 
-Owned here: the determinant law of 1.1; the triangular decomposition over `ℂ` and the
-generalized powers of 1.3; `coordVolume` and `invMeasure` (2.1); in 2.2 the packaging of the
-congruence Jacobian for `RCLike` fields and `coordVolume` (both cases are suppliers' results), the
-inversion Jacobian over `ℂ` and the invariance of `d_*X`; the triangular change of variables over
-`ℂ` (2.3); the value of the spectral constant (2.4); logarithmic coordinates (2.5); the gamma
+Owned here: the determinant law of 1.1; the uniqueness of the triangular decomposition over `ℂ`, its
+form in the coordinates `lowerPart`, and the generalized powers of 1.3 (existence over both fields
+is Tau Ceti's Cholesky factorization); `coordVolume` and `invMeasure` (2.1); in 2.2 the packaging of
+the congruence Jacobian for `RCLike` fields and `coordVolume` (both cases are suppliers' results),
+the inversion Jacobian over `ℂ` and the invariance of `d_*X`; the triangular change of variables
+over `ℂ` (2.3); the value of the spectral constant (2.4); logarithmic coordinates (2.5); the gamma
 integral with vector and complex exponents and its convergence criterion (3.1); the vector beta
 integrals, the beta integral of the second kind and the Dirichlet integral (3.2–3.4); polar
 coordinates of rectangular matrices (3.5); the tube logarithm and the Laplace transform with
@@ -765,15 +790,19 @@ holomorphy, uniqueness, inversion, transforms of powers and convolution (Layer 4
 - The eigenvalue forms of the gamma integral, of the Laplace transform of `Δ^μ` and of the
   Laplace transforms of Jack polynomials, for every Jack parameter, are
   [JackIntegralTransforms](../JackIntegralTransforms/README.md) §§1.2a, 2.1a and 2.2; here the
-  integrals are over matrices, for the parameters `θ = 1/2` and `θ = 1` of the two fields. The pull
-  request *Add Dunkl–Laplace injectivity and inversion interfaces* adds a §2.3 to that roadmap,
-  with injectivity and inversion of the radial Laplace transform in eigenvalue coordinates; 4.1
-  and 4.2 here are the matrix statements.
-- The affine-invariant geometry of the cone is OperatorMonotoneFunctionsAndMatrixMeans Layer 7 and
-  is not used.
+  integrals are over matrices, for the parameters `θ = 1/2` and `θ = 1` of the two fields, and
+  the uniqueness and inversion of 4.1 and 4.2 are statements about functions of matrices, not
+  of eigenvalues.
+- The affine-invariant geometry of the cone is
+  [OperatorMonotoneFunctionsAndMatrixMeans](../OperatorMonotoneFunctionsAndMatrixMeans/README.md)
+  Layer 7 and is not used.
 - Riesz distributions, Gindikin's positivity theorem, the determinant differential operator, and
-  the Riemann–Liouville and Kober integrals of the cone belong to the companion roadmap on Riesz
-  distributions (see *Downstream consumers*).
+  the Riemann–Liouville and Kober integrals of the cone are
+  RieszDistributionsAndFractionalIntegralsOnMatrixCones; zonal polynomials and their integrals
+  are ZonalPolynomialsOfMatrixArgument; the series `pFq` of matrix argument are
+  HypergeometricFunctionsOfMatrixArgument, and the Gauss and confluent functions are
+  GaussAndConfluentFunctionsOfMatrixArgument. Bessel functions of matrix argument, Hankel
+  transforms and matrix-variate distributions are outside this roadmap.
 
 ## Exact supplier contracts
 
@@ -782,8 +811,7 @@ holomorphy, uniqueness, inversion, transforms of powers and convolution (Layer 4
 - `Matrix.charpoly_mul_comm`, `CFC.sqrt_mul_sqrt_self`, `CFC.sqrt`: spectra of products and
   square roots (1.2, 3.5).
 - `MvPolynomial.eval`, `MvPolynomial.funext_set`: polynomials agreeing on a box (1.2).
-- `LDL.lower`, `LDL.diag`, `LDL.lower_conj_diag`, `Matrix.det_mul`: the `LDLᴴ` decomposition for
-  positive definite matrices over `RCLike` fields and determinants (1.3).
+- `Matrix.det_mul`: multiplicativity of determinants (1.3).
 - `MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar`,
   `MeasureTheory.lintegral_image_eq_lintegral_abs_det_fderiv_mul`: linear and nonlinear changes of
   variables (2.2, 2.3).
@@ -820,13 +848,21 @@ holomorphy, uniqueness, inversion, transforms of powers and convolution (Layer 4
   determinant and Jacobian (2.2).
 - `TauCeti/Analysis/Matrix/PosDef.lean`: the positive definite self-adjoint matrices form an open
   set (1.2).
+- `Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_self_eq`
+  (`TauCeti/Analysis/Matrix/LDL.lean`): Cholesky factorization over `RCLike` fields (1.3).
+- `Matrix.IsLowerTriangular.eq_of_mul_transpose_self_eq`
+  (`TauCeti/LinearAlgebra/Matrix/Triangular.lean`): uniqueness of the real Cholesky factor (1.3).
+- `TauCeti.map_symmetricInv_symmetricLebesgue`
+  (`TauCeti/MeasureTheory/Measure/SymmetricMatrix/Inv.lean`): the real inversion Jacobian on the
+  cone (2.2).
 - `TauCeti.exists_lintegral_selfAdjoint_spectral`, `Matrix.UnitaryGroup.selfAdjointConj`,
   `TauCeti.selfAdjointDiagonal`
   (`TauCeti/MeasureTheory/Measure/SelfAdjointMatrix/SpectralIntegration.lean`,
   `TauCeti/Analysis/Matrix/SelfAdjoint.lean`): spectral integration with an unspecified constant
   (2.4, 2.5).
 - `TauCeti.haarProb` (`TauCeti/RepresentationTheory/Compact/Haar.lean`): Haar probability measure
-  on the unitary groups (2.4, 2.5, 3.5).
+  on the unitary groups (2.4, 2.5, 3.5), with their compact topology from
+  `TauCeti/Topology/Algebra/UnitaryGroup.lean`.
 - `TauCeti.multivariateGamma` (`TauCeti/Analysis/SpecialFunctions/MultivariateGamma/Basic.lean`):
   the real multivariate gamma function (3.1).
 
@@ -875,8 +911,6 @@ holomorphy, uniqueness, inversion, transforms of powers and convolution (Layer 4
 - Integrals over the bounded symmetric domains and the Siegel and Hua integrals of the classical
   domains (Hua, *Harmonic Analysis of Functions of Several Complex Variables in the Classical
   Domains*).
-- Riesz distributions and fractional integration, which belong to the companion roadmap on Riesz
-  distributions named in *Scope and ownership*.
 
 ## Prior formalization
 
