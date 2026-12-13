@@ -77,7 +77,8 @@ with *Dependencies*, and Checks are given per subsection.
 
 - **Bernoulli numbers.** `bernoulli n` is Mathlib's, with `B₁ = −1/2`, and
   `Polynomial.bernoulli n` is Mathlib's `Bₙ(x)` over `ℚ`, with `Bₙ(0) = Bₙ`. Statements with the
-  other convention `B₁ = +1/2` are false at `n = 1`; the Checks of 3.2 and 7.1 record this.
+  other convention `B₁ = +1/2` are false where `B₁` enters; the Checks of 3.2 and 7.1 record
+  this.
 - **Euler polynomials.** `Polynomial.euler n : ℚ[X]` is defined here (1.1). Values in a
   commutative `ℚ`-algebra `A` are `aeval x (euler n)`; values in `ℚ` are `(euler n).eval x`.
 - **Euler numbers.** `eulerNumber n : ℤ` is the signed Euler number of DLMF §24.2(ii), as
@@ -475,7 +476,7 @@ same way.
 
 **Checks.**
 - At `n = 1, 2, 3` and `x ∈ {0, 1/7, 1/4, 1/2, 5/6, 1}`, the two series agree with the formulas to
-  `7 × 10⁻⁵¹` (polylogarithm evaluation at 50 digits).
+  `10⁻⁶⁰` (polylogarithm evaluation at 60 digits).
 - Negative control for `0 ≤ x ≤ 1`: at `x = 3/2`, `n = 1` the series is `−0.968946…`, while
   `−π³/8 · E₂(3/2) = −2.906838…`. The series is antiperiodic, and the polynomial is not.
 
@@ -532,6 +533,7 @@ tends to `1`, and `Asymptotics.isEquivalent_of_tendsto_one` concludes.
 - At `n = 1, 2, 5` the ratio lies between `1 − 3^{−(2n+1)}` and `1`.
 
 *Needs:* 4.2; ClassicalArithmeticCompletion §2.4 (`eulerNumber`); Mathlib
+`Antitone.alternating_series_le_tendsto`, `Antitone.tendsto_le_alternating_series`,
 `Asymptotics.isEquivalent_of_tendsto_one`.
 
 ### Dependencies
@@ -789,7 +791,7 @@ at `0` of 1.2 with `G¹ = G` (Tau Ceti's `PowerSeries.binomialPow_one`), and ord
   `2 E₂(0) = 0`.
 - `2ⁿ E_n^{(2)}(1)` is `n!` times the coefficient of `tⁿ` in `sech² t` for `n ≤ 7`.
 
-*Needs:* 6.1, 5.2 (for the shape of the proofs); Tau Ceti `PowerSeries.binomialPow_one`,
+*Needs:* 1.2, 6.1, 5.2 (for the shape of the proofs); Tau Ceti `PowerSeries.binomialPow_one`,
 `PowerSeries.binomialPow_zero`, `PowerSeries.binomialPow_add`.
 
 ### Dependencies
@@ -924,13 +926,13 @@ Not owned here:
 - The Sheffer and Appell theory in general, and the non-orthogonality of the Bernoulli
   polynomials, are SpecialFunctionsOrthogonalPolynomialsGeneral §10.3.
 - The coefficients of `Γ(n + α)/Γ(n + 1)` in the roadmap
-  AnalyticCombinatoricsSingularityAnalysis, §2.1, are polynomials in `α` related to Nörlund
+  [AnalyticCombinatoricsSingularityAnalysis][ACSA] §2.1 are polynomials in `α` related to Nörlund
   polynomials. This roadmap does not use them, and they do not use it.
 - General powers of power series with constant coefficient `1` and their exponent laws are
   Tau Ceti's `PowerSeries.binomialPow` (`TauCeti/RingTheory/PowerSeries/Binomial.lean`); over a
   `ℚ`-algebra they are the formal powers `exp(a log f)` of [FormalLagrangeInversion][FLI] §1.1.
   5.1 and 6.1 state only the facts specific to `t/(eᵗ − 1)` and `2/(eᵗ + 1)`.
-  AsymptoticExpansions §1.4 owns complex powers of series with constant term `1` in its
+  [AsymptoticExpansions][AE] §1.4 owns complex powers of series with constant term `1` in its
   asymptotic-series setting, with their exponent law; Layers 5–6 do not use them.
 - The `sech` identity of 2.1 is the even part of ClassicalArithmeticCompletion §2.30 (the
   series `sec X`) transported by the sign twist `X^{2n} ↦ (−1)ⁿ X^{2n}`. It is stated here
@@ -1060,8 +1062,8 @@ the `sec + tan` series (ClassicalArithmeticCompletion), or about Sheffer sequenc
 - **Euler–Boole summation.** The Euler analogue of the Euler–Maclaurin formula, with the
   periodic Euler functions `Ẽₙ` (DLMF §24.17(i), p. 597).
 - **Inequalities and zeros.** Bounds on `|E_{2n}|` and on `Eₙ(x)` on `[0, 1]` (DLMF §24.9,
-  p. 593), and the real zeros of `Eₙ` (DLMF §24.12(ii), p. 594), of which 1.5 uses one
-  factorization.
+  p. 593), and the real and multiple zeros of `Eₙ` (DLMF §24.12(ii) and (iv), p. 594), of which
+  1.5 uses the factorization of (iv).
 - **Congruences.** Kummer-type congruences for Euler numbers (DLMF §24.10, p. 593).
 - **Bernoulli numbers of the second kind and degenerate Bernoulli numbers.**
   `n! bₙ = −B_n^{(n−1)}/(n − 1)` (DLMF 24.16.6, p. 596) and DLMF 24.16.7–24.16.8,
@@ -1126,6 +1128,8 @@ the `sec + tan` series (ClassicalArithmeticCompletion), or about Sheffer sequenc
 [EFLS]: ../ExponentialFormulaAndLabelledStructures/README.md
 [FLI]: ../FormalLagrangeInversion/README.md
 [SLB]: ../StirlingLahAndBellNumbers/README.md
+[ACSA]: ../AnalyticCombinatoricsSingularityAnalysis/README.md
+[AE]: ../AsymptoticExpansions/README.md
 [lean-COMB]: https://github.com/bjbraams/lean-COMB
 [lean-DLMF]: https://github.com/bjbraams/lean-DLMF
 

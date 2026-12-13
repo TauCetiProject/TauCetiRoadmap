@@ -622,6 +622,7 @@ variable (K) in
 def eulerZeroPowerSeries : PowerSeries K :=
   PowerSeries.mk fun n => algebraMap ℚ K ((euler n).eval 0 / n !)
 
+omit [BinomialRing K] in
 /-- 6.1 `(∑ Eₙ(0) tⁿ/n!)(eᵗ + 1) = 2`. -/
 theorem eulerZeroPowerSeries_mul_exp_add_one :
     eulerZeroPowerSeries K * (PowerSeries.exp K + 1) = 2 := by
