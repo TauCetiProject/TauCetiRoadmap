@@ -10,7 +10,7 @@ Layer 0 fixes the Selmer, Eisenstein-ideal, period and polarized-lattice convent
 
 - **Fields and towers.** K is imaginary quadratic in the SU/CLW/FW and BCS descent arguments. In the Hilbert engine F is totally real and M/F is CM quadratic; in the quartic application F is real quadratic and M=FK. The suffix g^F or E^F means quadratic twist over Q, while g_F means base change to F. Γ_K has cyclotomic and anticyclotomic directions Γ_K⁺ and Γ_K⁻. Coefficient rings and completed tensor products are specified at each target.
 - **Selmer conditions.** Galois representations with coefficients are unramified outside a finite set of places, so that global cohomology is that of G_(F,S) for a finite S. Σ relaxes conditions only at places away from p. At every v|p the chosen Greenberg condition remains in force, even if v∈Σ. In the inertia-kernel convention T_v=0 means unramified at p; it is not the strict zero local condition. Primitive, inertia-kernel and locally-trivial conditions are compared by explicit maps before being identified. Compact integral Tate lattices, discrete p-divisible representations and their Iwasawa dual coefficients are distinct carriers.
-- **Characteristic divisors.** For a finite torsion module over a noetherian normal domain, Ch or char denotes the divisorial ideal determined by its height-one lengths. Such an ideal need not be principal on a normal Hida branch; it is the ideal of gap:divisorial-char-ideal (PadicMeasuresIwasawaAlgebras §4.6). Principal characteristic generators are used only with the required UFD hypothesis. Some source theorems extend the characteristic ideal to zero for non-torsion modules; that convention gives no torsion proof. Control specializes a principal analytic majorant with nonzero specialization, not an arbitrary nonprincipal characteristic ideal.
+- **Characteristic divisors.** For a finite torsion module over a noetherian normal domain, Ch or char denotes the divisorial ideal determined by its height-one lengths. Such an ideal need not be principal on a normal Hida branch; it is Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`, read off the characteristic divisor of PadicMeasuresIwasawaAlgebras §4.6. Principal characteristic generators are used only with the required UFD hypothesis. Some source theorems extend the characteristic ideal to zero for non-torsion modules; that convention gives no torsion proof. Control specializes a principal analytic majorant with nonzero specialization, not an arbitrary nonprincipal characteristic ideal.
 - **Containment direction.** Ch(X)⊆(L) is the reverse divisibility: L divides a characteristic generator when a generator exists. Kato supplies the opposite containment (L)⊆Ch(X). All products, cancellations and scalar descent take place in the coefficient ring stated, with nonzero/torsion hypotheses retained.
 - **Forms and ideals.** ℰ_D denotes an Eisenstein family, I_D the ideal of Hecke-operator differences in the cuspidal algebra, and 𝔈_D=ker(Λ_D→h_D/I_D) its coefficient-ring ideal. Context-dependent E_D notation in the sources is separated here into the family ℰ_D and the coefficient ideal 𝔈_D. A nonvanishing hypothesis modulo a prime concerns ℰ_D. The Hecke algebra on boundary-corank-at-most-one forms and its cuspidal quotient are distinguished; an Eisenstein eigencharacter on the former need not lift the cuspidal quotient character to Λ_D. In the SU layer, “noncuspidal” refers to this boundary-corank module, not to every form.
 - **Frobenius and twists.** Each source retains its own reciprocity convention. For det(1−MX), trace is minus coefficient 1: diag(1,2,3,4) gives coefficients (1,−10,35,−50,24) and trace 10. SU Lemma 3.2.17 uses det(1−X·frob_ℓ⁻¹ | (T⊗Frac A)^(I_ℓ)) and substitutes ℓ⁻¹ε(frob_ℓ). Nakamura's newform Euler polynomial is 1−a_ℓX+ℓᵏ⁻¹ε(ℓ)X². Passing to Mathlib's det(T·I−M), a dual representation or a Tate twist requires the explicit reciprocal-polynomial/representation dictionary.
@@ -41,7 +41,7 @@ The interface is used in SU-2014 Thm 3.6.1, p. 41 to Ch^Σ_(K_∞)(f) is the cha
 - For T unramified outside a finite set S_T, the dual X^Σ_F = Hom_A(Sel^Σ_F, A^∨) is a finitely generated A-module.
 - Σ ⊆ Σ′ gives an inclusion Sel^Σ ⊆ Sel^(Σ′) and a surjection X^(Σ′) → X^Σ.
 - Sel^Σ_(F_∞)(T) ≅ Sel^Σ_F(T ⊗_A Λ_(F,A)(ε_F⁻¹)) as Λ_(F,A)-modules, compatibly with the local conditions.
-- For finite torsion X over a noetherian normal domain, Ch is the divisorial ideal corresponding to div(X) (gap:divisorial-char-ideal). In a UFD it agrees with `charIdeal` of PadicMeasuresIwasawaAlgebras §4.6, and it contains the zeroth Fitting ideal, being the smallest divisorial ideal containing it.
+- For finite torsion X over a noetherian normal domain, Ch is the divisorial ideal corresponding to div(X) (Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`). In a UFD it agrees with `charIdeal` of PadicMeasuresIwasawaAlgebras §4.6, and it contains the zeroth Fitting ideal, being the smallest divisorial ideal containing it.
 - For an ideal 𝔞 with A/𝔞 profinite there is a natural map X^Σ(T)/𝔞 → X^Σ(T/𝔞T); it is an isomorphism under the hypotheses of [§0.3](#03-specializing-σ-primitive-selmer-groups-and-their-characteristic-ideals).
 - The module agrees with the Galois Selmer group of SelmerIwasawaCohomology §2.9 whose local conditions are relaxed at the non-p places of Σ, unramified at the other non-p places and Greenberg at every p-place.
 - Two classes in Sel^Σ are equal iff their images in global H¹ agree; membership is exactly the vanishing of the stated localization maps.
@@ -55,7 +55,7 @@ The interface is used in SU-2014 Thm 3.6.1, p. 41 to Ch^Σ_(K_∞)(f) is the cha
 - If T_v=T at all p-places and S contains Σ, p and ram(T), then Sel^Σ_F=H¹(G_(F,S),T⊗A^∨) when S=Σ∪{v|p}∪ram(T) and ram(T) away from p lies in Σ.
 - For Σ⊂Σ′ the quotient embeds in the sum of changed local-condition quotients; surjectivity onto all local terms needs the additional hypotheses of §0.2(iii).
 
-*Needs:* SelmerIwasawaCohomology §§2.1, 2.7, 2.8, 2.9, 2.10, 3.1 and 3.2; PadicMeasuresIwasawaAlgebras §4.6; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal); Tau Ceti `TauCeti.ContCohomology.H1`; Mathlib `Module.length`; Mathlib `LocalizedModule`.
+*Needs:* SelmerIwasawaCohomology §§2.1, 2.7, 2.8, 2.9, 2.10, 3.1 and 3.2; PadicMeasuresIwasawaAlgebras §4.6; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`; Tau Ceti `TauCeti.ContCohomology.H1`; Mathlib `Module.length`; Mathlib `LocalizedModule`.
 
 ### 0.2 Primitive against Σ-primitive Selmer groups and the removed Euler factors
 
@@ -72,7 +72,7 @@ The proof proceeds as follows. (i): the cokernel of Sel^(Σ∖S) → Sel^Σ inje
 - Transfer a primitive/imprimitive bound only after matching identical Euler elements on the arithmetic and analytic sides; do not cancel a vanishing specialization.
 - A Steinberg Euler element is a unit in the local power-series ring exactly when its residue at augmentation is nonzero. With ℓ=11, p=5 and α=1, 1−ℓ⁻¹γ has augmentation 10/11, so it is not a unit even though the residual representation can be ramified.
 
-*Needs:* §0.1; SelmerIwasawaCohomology §2.23; PadicMeasuresIwasawaAlgebras §§4.1 and 4.6; ArithmeticGaloisDuality §R02.4.3; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal).
+*Needs:* §0.1; SelmerIwasawaCohomology §2.23; PadicMeasuresIwasawaAlgebras §§4.1 and 4.6; ArithmeticGaloisDuality §R02.4.3; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`.
 
 ### 0.3 Specializing Σ-primitive Selmer groups and their characteristic ideals
 
@@ -91,7 +91,7 @@ The proof proceeds as follows. Fitting ideals commute with base change of a pres
 - For X = A/(T) ⊕ A/(T−p), Ch_A(X) = (T(T−p)) specializes to 0, and X/TX = ℤ_p ⊕ 𝔽_p has positive rank and extended characteristic ideal 0. This tests only the zero convention, since both containments are equalities.
 - For X = A/(p) the generator p reduces to p and X/TX = 𝔽_p has characteristic ideal (p): the μ-part specializes without loss.
 
-*Needs:* §0.1; SelmerIwasawaCohomology §3.10; PadicMeasuresIwasawaAlgebras §4.6; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal); Tau Ceti `TauCeti.fittingIdeal` with its base change (cited in PadicMeasuresIwasawaAlgebras §6.5).
+*Needs:* §0.1; SelmerIwasawaCohomology §3.10; PadicMeasuresIwasawaAlgebras §4.6; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`; Tau Ceti `TauCeti.fittingIdeal` with its base change (cited in PadicMeasuresIwasawaAlgebras §6.5).
 
 ### 0.4 The Eisenstein ideal of an Eisenstein family
 
@@ -207,7 +207,7 @@ The proof proceeds as follows. Choose the stable orbit module ℒ of SU §4.3 an
 - Excluded-prime check: when ord_P Ch^Σ_ℚ(ψν) > 0 and Lemma 4.3.11 fails, no conclusion is drawn.
 - The extension classes are those of the automorphic family; the theorem does not presuppose any divisibility of characteristic ideals.
 
-*Needs:* §§0.1, 0.5 and 0.6; IntegralHeckeAndGaloisDeterminants §1.4; PadicMeasuresIwasawaAlgebras §4.6; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal); Mathlib `Module.length`.
+*Needs:* §§0.1, 0.5 and 0.6; IntegralHeckeAndGaloisDeterminants §1.4; PadicMeasuresIwasawaAlgebras §4.6; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`; Mathlib `Module.length`.
 
 ### 0.8 Canonical periods, Petersson norms and the congruence number
 
@@ -271,7 +271,7 @@ For the inertia-kernel ordinary condition with T_v=0 and trivial Q_p/Z_p coeffic
 
 ### Dependencies
 
-Suppliers: ArithmeticGaloisDuality §R02.4.3; AutomorphicPadicLFunctionsPartII §8.5, (gap:katz-ht93-normalization); EulerSystemsCyclotomicMainConjecture (gap:rubin-imaginary-quadratic); IntegralHeckeAndGaloisDeterminants §§1.3, 1.4 and 5.3; PadicFamilies §§1.3, 1.7, 1.8, 1.10 and 1.11, (gap:hida-rankin-selberg-cm), (gap:cm-congruence-katz-integral); PadicMeasuresIwasawaAlgebras §§4.1 and 4.6, (gap:divisorial-char-ideal); SelmerIwasawaCohomology §§2.1, 2.7, 2.8, 2.9, 2.10, 2.23, 3.1, 3.2 and 3.10. Libraries: Mathlib `Ideal.map`; Mathlib `Ideal.span`; Mathlib `IsDiscreteValuationRing`; Mathlib `IsReduced`; Mathlib `LocalizedModule`; Mathlib `Matrix.charpoly`; Mathlib `Module.length`; Mathlib `RingHom.ker`; Tau Ceti `TauCeti.ContCohomology.H1`; Tau Ceti `TauCeti.fittingIdeal` with its base change (cited in PadicMeasuresIwasawaAlgebras §6.5).
+Suppliers: ArithmeticGaloisDuality §R02.4.3; AutomorphicPadicLFunctionsPartII §8.5, (gap:katz-ht93-normalization); EulerSystemsCyclotomicMainConjecture (gap:rubin-imaginary-quadratic); IntegralHeckeAndGaloisDeterminants §§1.3, 1.4 and 5.3; PadicFamilies §§1.3, 1.7, 1.8, 1.10 and 1.11, (gap:hida-rankin-selberg-cm), (gap:cm-congruence-katz-integral); PadicMeasuresIwasawaAlgebras §§4.1 and 4.6; SelmerIwasawaCohomology §§2.1, 2.7, 2.8, 2.9, 2.10, 2.23, 3.1, 3.2 and 3.10. Libraries: Mathlib `Ideal.map`; Mathlib `Ideal.span`; Mathlib `IsDiscreteValuationRing`; Mathlib `IsReduced`; Mathlib `LocalizedModule`; Mathlib `Matrix.charpoly`; Mathlib `Module.length`; Mathlib `RingHom.ker`; Tau Ceti `TauCeti.ContCohomology.H1`; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`; Tau Ceti `TauCeti.fittingIdeal` with its base change (cited in PadicMeasuresIwasawaAlgebras §6.5).
 
 ## Layer 1: The ordinary GU(2,2) construction over Q
 
@@ -542,7 +542,7 @@ The proof proceeds as follows. If X^Σ_(K_∞)(𝐟) is not torsion, Ch^Σ = 0 b
 - Level parity: N⁻ = 1 has zero prime factors, an even number, and is excluded; N⁻ a single prime inert in K, at which ρ̄_𝐟 is ramified, is admitted.
 - Pulled-back witness: for 11a1, p = 7, K = ℚ(√−3) and Σ ⊇ {3, 7, 11, 113}, let Q be a height-one prime of 𝕀[[Γ^+_K]] containing E_(𝐟,K,1,113), whose weight-two value 12915/12769 has 7-adic valuation 1, and P_0 = Q·𝕀[[Γ_K]]. The analytic side gains ord_Q(E_(𝐟,K,1,113)) ≥ 1 at P_0 from L^Σ = E_(𝐟,K,1,113)·L^(Σ∖{113}), and the Selmer side gains the same term from Ch^Σ = Ch^(Σ∖{113})·E_(𝐟,K,1,113) in the torsion case, so the bound at P_0 holds with both terms retained; a proof using only the coefficient argument of §1.7 has no datum with ℰ_D ≢ 0 mod P_0Λ_D at this Q and proves nothing there.
 
-*Needs:* §§0.1, 0.2, 0.3, 1.5, 1.7 and 1.9; PadicMeasuresIwasawaAlgebras §4.6; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal).
+*Needs:* §§0.1, 0.2, 0.3, 1.5, 1.7 and 1.9; PadicMeasuresIwasawaAlgebras §4.6; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`.
 
 ### 1.11 Skinner–Urban's cyclotomic divisibility
 
@@ -569,7 +569,7 @@ At a residual Eisenstein point the trace is χ′+tr ρ₀+χ, so its value at t
 
 ### Dependencies
 
-Earlier layers: §§0.1, 0.2, 0.3, 0.4, 0.5, 0.7 and 0.8. Suppliers: AutomorphicBundles §§12.2, 12.8, 12.15 and 12.16; AutomorphicGaloisRepresentationsPartII Layer AG2.2 (geometric existence in the Shin-regular range), Layer AG2.2 (Galois assembly for discrete unitary transfer), (gap:unitary-galois-imaginary-quadratic), Layer AG2.5 (unramifiedness and the good-prime polynomial), Layer AG2.6 (polarized admissibility at the coefficient prime); DirichletPadicLFunctions §2.8; IgusaVarietiesAndTorsionConcentration (gap:unitary-ordinary-igusa); IntegralHeckeAndGaloisDeterminants §§3a.1, 4.1 and 4.2; IntegralIwasawaTheory §5.0; MetaplecticAutomorphicForms §§6.2, 6.10a and 6.11; ModularSymbolsPadicLFunctions §1.1; PELModuli §§M5.5 and M5.6; PadicFamilies §§0a.11, 0a.15, 0a.16, 1.3 and 4.1, (gap:hecke-l-values-mod-p), (gap:hida-rankin-selberg-cm), (gap:vatsal-theta-mu); PadicMeasuresIwasawaAlgebras §4.6, (gap:divisorial-char-ideal); ShimuraCompactifications §§7.3 and 7.16. Libraries: Mathlib `MvPowerSeries`.
+Earlier layers: §§0.1, 0.2, 0.3, 0.4, 0.5, 0.7 and 0.8. Suppliers: AutomorphicBundles §§12.2, 12.8, 12.15 and 12.16; AutomorphicGaloisRepresentationsPartII Layer AG2.2 (geometric existence in the Shin-regular range), Layer AG2.2 (Galois assembly for discrete unitary transfer), (gap:unitary-galois-imaginary-quadratic), Layer AG2.5 (unramifiedness and the good-prime polynomial), Layer AG2.6 (polarized admissibility at the coefficient prime); DirichletPadicLFunctions §2.8; IgusaVarietiesAndTorsionConcentration (gap:unitary-ordinary-igusa); IntegralHeckeAndGaloisDeterminants §§3a.1, 4.1 and 4.2; IntegralIwasawaTheory §5.0; MetaplecticAutomorphicForms §§6.2, 6.10a and 6.11; ModularSymbolsPadicLFunctions §1.1; PELModuli §§M5.5 and M5.6; PadicFamilies §§0a.11, 0a.15, 0a.16, 1.3 and 4.1, (gap:hecke-l-values-mod-p), (gap:hida-rankin-selberg-cm), (gap:vatsal-theta-mu); PadicMeasuresIwasawaAlgebras §4.6; ShimuraCompactifications §§7.3 and 7.16. Libraries: Mathlib `MvPowerSeries`; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`.
 
 ## Layer 2: Semi-ordinary GU(3,1) congruences, general weights and seed main conjectures
 
@@ -1747,7 +1747,7 @@ The proof proceeds as follows. Use Wan 27 to lift the cuspidal reduction of the 
 - A vanishing/nonunit coefficient cannot be used as a denominator.
 - The unlocalized map R/P→Frac(R/P) need not be onto: for R=k[x,y], P=(x), it is k[y]→k(y). Localization of the Hecke source is essential.
 
-*Needs:* §§1.2, 5.3, 5.5 and 5.6; PadicMeasuresIwasawaAlgebras §4.6; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal).
+*Needs:* §§1.2, 5.3, 5.5 and 5.6; PadicMeasuresIwasawaAlgebras §4.6; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`.
 
 ### 5.8 Polarized 1+2+1 extension with ordinary local conditions
 
@@ -1765,7 +1765,7 @@ The proof proceeds as follows. Use the determinant and Hecke-algebra ingredients
 - Orientation of the scalar term: ord_P(𝔈_D) = 2 with the scalar Selmer characteristic ideal of χ′/χ of valuation 0 at P gives ord_(P_0)(char X^Σ) ≥ 2; with scalar valuation 1 only ≥ 1 follows, through §0.7(iv); with scalar valuation 2 nothing follows.
 - Localization changes contractions: in A = ℤ the ideal (6) localized at (2) becomes 2ℤ_((2)), whose contraction to ℤ is (2) ≠ (6); equality of a localized congruence ideal with its global contraction must be proved, not presumed.
 
-*Needs:* §§0.1, 0.5, 0.6, 0.7, 5.6 and 5.7; IntegralHeckeAndGaloisDeterminants §§1.3, 1.4, 3a.1, 4.1 and 4.2; OrdinaryAutomorphicFormsAndModularityLifting (gap:fujiwara-minimal); IntegralIwasawaTheory §12.1; SelmerIwasawaCohomology §3.11; PadicMeasuresIwasawaAlgebras §4.6; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal).
+*Needs:* §§0.1, 0.5, 0.6, 0.7, 5.6 and 5.7; IntegralHeckeAndGaloisDeterminants §§1.3, 1.4, 3a.1, 4.1 and 4.2; OrdinaryAutomorphicFormsAndModularityLifting (gap:fujiwara-minimal); IntegralIwasawaTheory §12.1; SelmerIwasawaCohomology §3.11; PadicMeasuresIwasawaAlgebras §4.6; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`.
 
 ### 5.9 The pulled-back height-one primes
 
@@ -1775,13 +1775,13 @@ Assume the ordinary primitive and imprimitive local conditions use the same latt
 
 The source is [Wan-2015](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/CEF44E686A47C92CDAAAC4BA361E9CB5/S205050941500016Xa.pdf/the-iwasawa-main-conjecture-for-hilbert-modular-forms.pdf), Lemma 87, p.71; proof of Theorem 101, p.89. Exceptional primes and local-factor comparison rather than automatic primitivity.
 
-The proof proceeds as follows. Apply Wan 87 to the primitive-normalized function with the nonsplit Euler product retained. Use the Selmer supplier’s Poitou–Tate exact sequence; prove its global compact term is both torsion-free (residual irreducibility) and torsion under the stated cotorsion hypothesis. Match each local characteristic divisor with its analytic Euler factor and use divisorial characteristic multiplicativity. Use the divisorial characteristic ideal of gap:divisorial-char-ideal, not the principal-generator theorem of PadicMeasuresIwasawaAlgebras §4.6, which is available only for a UFD.
+The proof proceeds as follows. Apply Wan 87 to the primitive-normalized function with the nonsplit Euler product retained. Use the Selmer supplier’s Poitou–Tate exact sequence; prove its global compact term is both torsion-free (residual irreducibility) and torsion under the stated cotorsion hypothesis. Match each local characteristic divisor with its analytic Euler factor and use divisorial characteristic multiplicativity. Use the divisorial characteristic ideal Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`, not the principal-generator theorem of PadicMeasuresIwasawaAlgebras §4.6, which is available only for a UFD.
 
 **Checks.**
 
 - Primitive analytic valuation 0 and removed nonsplit factor valuation 1 give imprimitive analytic valuation 1; primitive Selmer length 2 and local term length 1 give imprimitive length 3, and the bound reads 3 ≥ 1. With primitive length 0 and the local term dropped on the Selmer side only, it would compare 0 with 1 and fail.
 
-*Needs:* §§0.2 and 5.4; SelmerIwasawaCohomology §§2.23 and 3.17; PadicMeasuresIwasawaAlgebras §4.6; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal).
+*Needs:* §§0.2 and 5.4; SelmerIwasawaCohomology §§2.23 and 3.17; PadicMeasuresIwasawaAlgebras §4.6; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`.
 
 ### 5.10 Wan’s parallel Hilbert-family divisibility
 
@@ -1799,7 +1799,7 @@ The proof proceeds as follows. Combine the coefficient coprimality, congruence l
 - p = 5 is admitted: [F(ζ_5):F] = 4 for F unramified at 5, so the stabilizer argument of §5.4 goes through, and the Theorem 8 exception at p = 5 (projective image PGL₂(𝔽₅) with the cyclotomic character through the abelianization) is excluded by the Fujiwara instance; p = 3 is not admitted.
 - Separate the source’s extended ideal from cotorsion needed to use a nonzero characteristic divisor.
 
-*Needs:* §§5.4, 5.7, 5.8 and 5.9; PadicFamilies §5.8; PadicFamilies (gap:hilbert-hida-odd-degree); PadicMeasuresIwasawaAlgebras §4.6; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal).
+*Needs:* §§5.4, 5.7, 5.8 and 5.9; PadicFamilies §5.8; PadicFamilies (gap:hilbert-hida-odd-degree); PadicMeasuresIwasawaAlgebras §4.6; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`.
 
 ### 5.11 Arithmetic specialization with control corrections
 
@@ -1817,7 +1817,7 @@ The proof proceeds as follows. Use the imported Hida control theorem to identify
 - Tensor product against a kernel: for the injection ℤ_p —p→ ℤ_p with cokernel 𝔽_p, applying ⊗ 𝔽_p gives the zero map 𝔽_p → 𝔽_p, not injective; a Selmer kernel computed before specialization is not the kernel after it, which is why the Tor correction is retained.
 - Finite flatness does not give regularity: O[[x,y,z]][t]/(t² − x²) is finite flat of rank 2 over O[[x,y,z]], reduced for odd p and singular (§3.2); a specialization argument that assumed a regular branch would not apply to it.
 
-*Needs:* §§0.3 and 5.10; SelmerIwasawaCohomology §§3.10, 3.11 and 3.16; PadicFamilies §§5.8 and 5.9; PadicFamilies (gap:hilbert-hida-odd-degree); DeformationAndDerivedPatchingAlgebra §§6.2 and 7.3; PadicMeasuresIwasawaAlgebras §4.6; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal).
+*Needs:* §§0.3 and 5.10; SelmerIwasawaCohomology §§3.10, 3.11 and 3.16; PadicFamilies §§5.8 and 5.9; PadicFamilies (gap:hilbert-hida-odd-degree); DeformationAndDerivedPatchingAlgebra §§6.2 and 7.3; PadicMeasuresIwasawaAlgebras §4.6; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`.
 
 ### 5.12 The BCS quartic-CM input
 
@@ -1860,7 +1860,7 @@ In degree [F:Q]=2, n⁻=1 has zero prime factors and satisfies the even parity c
 
 ### Dependencies
 
-Earlier layers: §§0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.1 and 1.2. Suppliers: DeformationAndDerivedPatchingAlgebra §§6.2 and 7.3; GlobalGaloisDeformations (gap:minimal-lift-base-change); IgusaVarietiesAndTorsionConcentration (gap:unitary-ordinary-igusa); IntegralHeckeAndGaloisDeterminants §§1.3, 1.4, 2.1, 2.2, 2.3, 3a.1, 4.1 and 4.2; IntegralIwasawaTheory §12.1; MetaplecticAutomorphicForms §§6.10a and 6.11; OrdinaryAutomorphicFormsAndModularityLifting (gap:fujiwara-minimal); PELModuli §§M5.5 and M5.6; PadicFamilies §§5.1, 5.6, 5.7, 5.8 and 5.9, (gap:hilbert-hida-odd-degree), (gap:anticyclotomic-nonvanishing-mod-p), (gap:hecke-l-values-mod-p), (gap:hilbert-cm-unit-congruence); PadicMeasuresIwasawaAlgebras §4.6, (gap:divisorial-char-ideal); SelmerIwasawaCohomology §§2.23, 3.2, 3.10, 3.11, 3.16, 3.17, 3.18, 3.19 and 3.20. Libraries: Mathlib `Ideal.comap`; Mathlib `Ideal.map_span`; Mathlib `Ideal.mem_comap`; Mathlib `Ideal.span_singleton_mul_left_unit`; Tau Ceti `NumberField.ncard_primesOver_multiquadratic_iff`; Tau Ceti `TauCeti.Multiquadratic.isGalois`.
+Earlier layers: §§0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.1 and 1.2. Suppliers: DeformationAndDerivedPatchingAlgebra §§6.2 and 7.3; GlobalGaloisDeformations (gap:minimal-lift-base-change); IgusaVarietiesAndTorsionConcentration (gap:unitary-ordinary-igusa); IntegralHeckeAndGaloisDeterminants §§1.3, 1.4, 2.1, 2.2, 2.3, 3a.1, 4.1 and 4.2; IntegralIwasawaTheory §12.1; MetaplecticAutomorphicForms §§6.10a and 6.11; OrdinaryAutomorphicFormsAndModularityLifting (gap:fujiwara-minimal); PELModuli §§M5.5 and M5.6; PadicFamilies §§5.1, 5.6, 5.7, 5.8 and 5.9, (gap:hilbert-hida-odd-degree), (gap:anticyclotomic-nonvanishing-mod-p), (gap:hecke-l-values-mod-p), (gap:hilbert-cm-unit-congruence); PadicMeasuresIwasawaAlgebras §4.6; SelmerIwasawaCohomology §§2.23, 3.2, 3.10, 3.11, 3.16, 3.17, 3.18, 3.19 and 3.20. Libraries: Mathlib `Ideal.comap`; Mathlib `Ideal.map_span`; Mathlib `Ideal.mem_comap`; Mathlib `Ideal.span_singleton_mul_left_unit`; Tau Ceti `NumberField.ncard_primesOver_multiquadratic_iff`; Tau Ceti `TauCeti.Multiquadratic.isGalois`; Tau Ceti `TauCeti.Iwasawa.divisorialCharIdeal`.
 
 ## Layer 6: The early two-variable product bound
 
@@ -2107,7 +2107,7 @@ Assume all four factors lie in the same domain and use the same integral/rationa
 
 The source is [BCS-published](https://web.math.ucsb.edu/~castella/BCS-print.pdf), Proof of Theorem 1.1.2, p.12. Nonnegative defects and factorwise equality.
 
-The proof proceeds as follows. Import UFD characteristic ideals and their height-one lengths. If the analytic comparison uses a finite coefficient extension, use the faithful characteristic base change and ideal contraction of gap:divisorial-char-ideal; the determinant norm after restriction of scalars is a different interface and cannot supply that theorem. Choose nonzero generators or work with the associated finite effective divisors; orient the inequalities correctly. Apply the four individual Kato inequalities and early product inequality; use normality/principality to conclude equality of ideals. The final cancellation holds for any finite family of ideals J_i over a domain, without UFD or principality hypotheses on J_i: for x∈J_i multiply by the nonzero product of the other L_j; the product containment and cancellation give x∈(L_i). The UFD hypotheses above construct the arithmetic characteristic ideals and their divisors, rather than being needed for this final cancellation.
+The proof proceeds as follows. Import UFD characteristic ideals and their height-one lengths. If the analytic comparison uses a finite coefficient extension O → O′, use the base change of the characteristic ideal of PadicMeasuresIwasawaAlgebras §4.6 and contract back along O[[Γ_Q]] → O′[[Γ_Q]], which is free of finite rank, so that an inclusion between ideals of O[[Γ_Q]] holds once it holds after the extension; the determinant norm after restriction of scalars is a different interface and cannot supply that theorem. Choose nonzero generators or work with the associated finite effective divisors; orient the inequalities correctly. Apply the four individual Kato inequalities and early product inequality; use normality/principality to conclude equality of ideals. The final cancellation holds for any finite family of ideals J_i over a domain, without UFD or principality hypotheses on J_i: for x∈J_i multiply by the nonzero product of the other L_j; the product containment and cancellation give x∈(L_i). The UFD hypotheses above construct the arithmetic characteristic ideals and their divisors, rather than being needed for this final cancellation.
 
 **Checks.**
 
@@ -2141,7 +2141,7 @@ Assume exactly the preceding rational endpoint hypotheses and the free rank-one 
 
 The source is [BCS-published](https://web.math.ucsb.edu/~castella/BCS-print.pdf), Theorem 1.1.2(b), p.2; proof, p.12. Integral equality under the exact image condition. [Kato](https://www.numdam.org/item/AST_2004__295__117_0.pdf), Theorem 17.4(3) and Theorem 12.5(4). The integral clause of the divisibility used in BCS (5.4).
 
-The proof proceeds as follows. Use the twist stability of (im) from §7.6, not rational lattice independence, for the four primitive integral upper bounds obtained from KatoEulerSystems §4.3 and gap:kato-neron-saturated-comparison in §7.7. Apply the factor separation of §7.8 in Λ_Q, including the height-one prime (p). Descend any coefficient extension by the faithful characteristic-ideal base change of gap:divisorial-char-ideal.
+The proof proceeds as follows. Use the twist stability of (im) from §7.6, not rational lattice independence, for the four primitive integral upper bounds obtained from KatoEulerSystems §4.3 and gap:kato-neron-saturated-comparison in §7.7. Apply the factor separation of §7.8 in Λ_Q, including the height-one prime (p). Descend any coefficient extension by the base change of the characteristic ideal of PadicMeasuresIwasawaAlgebras §4.6 and contraction, as in §7.8.
 
 **Checks.**
 
@@ -2150,7 +2150,7 @@ The proof proceeds as follows. Use the twist stability of (im) from §7.6, not r
 - For E: y² = x³ − 4x + 7 at p = 5, Δ = −16·11·97, #E(𝔽₃) = 7 and #E(𝔽₅) = 4, so a₃ = −3 and a₅ = 2. The Frobenius polynomial at 3 has discriminant 2 mod 5, giving irreducible E[5]. At 11, c₄ = 192 is a unit, v₁₁(Δ) = 1 and −c₆ = 6048 ≡ 9 mod 11, so the reduction is split multiplicative. Tate inertia gives a unit transvection on T₅(E), fixing μ_(5^∞), hence (im). The Euler augmentation 10/11 has v₅ = 1. This E is included in the integral endpoint and requires the saturated comparison, since the unsaturated unit criterion fails.
 - If r_(E^χ) = p, the unsaturated bound loses one valuation at (p). The saturated comparison must recover the primitive determinant and regulator, not infer (L) ⊆ char(X) by cancelling p from (pL) ⊆ char(X).
 
-*Needs:* §§7.6, 7.7, 7.8 and 7.9; KatoEulerSystems §§4.3, 6.6 and 7.4; KatoEulerSystems (gap:kato-neron-saturated-comparison); PadicMeasuresIwasawaAlgebras §4.6; PadicMeasuresIwasawaAlgebras (gap:divisorial-char-ideal).
+*Needs:* §§7.6, 7.7, 7.8 and 7.9; KatoEulerSystems §§4.3, 6.6 and 7.4; KatoEulerSystems (gap:kato-neron-saturated-comparison); PadicMeasuresIwasawaAlgebras §4.6.
 
 ### Examples
 
@@ -2160,7 +2160,7 @@ At a fixed height-one prime let the four Kato defects ord(L_χ)−ord(J_χ) be d
 
 ### Dependencies
 
-Earlier layers: §§0.2, 0.3, 6.4 and 6.6. Suppliers: EllipticCurves Layer 2; KatoEulerSystems §§4.1, 4.2, 4.3, 6.6 and 7.4, (gap:kato-neron-saturated-comparison); ModularSymbolsPadicLFunctions §§1.1 and 2.5, (gap:msd-neron-periods); PadicFamilies §4.0.3, (gap:hida-rankin-selberg-cm); PadicMeasuresIwasawaAlgebras §4.6, (gap:divisorial-char-ideal); ProfiniteCohomology Layer 7; SelmerIwasawaCohomology §§2.8a, 2.9, 2.12, 3.2, 3.10, 3.11, 3.18, 3.19 and 3.20. Libraries: Mathlib `Ideal.map_mul`; Mathlib `Ideal.span_singleton_mul_left_unit`; Tau Ceti `WeierstrassCurve.quadraticTwistPointEquiv_map_eq_quadraticCharacter_smul_map`.
+Earlier layers: §§0.2, 0.3, 6.4 and 6.6. Suppliers: EllipticCurves Layer 2; KatoEulerSystems §§4.1, 4.2, 4.3, 6.6 and 7.4, (gap:kato-neron-saturated-comparison); ModularSymbolsPadicLFunctions §§1.1 and 2.5, (gap:msd-neron-periods); PadicFamilies §4.0.3, (gap:hida-rankin-selberg-cm); PadicMeasuresIwasawaAlgebras §4.6; ProfiniteCohomology Layer 7; SelmerIwasawaCohomology §§2.8a, 2.9, 2.12, 3.2, 3.10, 3.11, 3.18, 3.19 and 3.20. Libraries: Mathlib `Ideal.map_mul`; Mathlib `Ideal.span_singleton_mul_left_unit`; Tau Ceti `WeierstrassCurve.quadraticTwistPointEquiv_map_eq_quadraticCharacter_smul_map`.
 
 ## Layer 8: The ordinary elliptic-curve aggregate
 
@@ -2208,7 +2208,7 @@ The following statements have no other owner and are targets here, in the genera
 | AutomorphicPadicLFunctionsPartII, §8.5 | The bounded p-adic measure on Gal(K(p^∞f)/K) of an imaginary quadratic K with p split, with its interpolation formula at critical Hecke characters: Katz's two-variable p-adic L-function and, by pushforward, its anticyclotomic restriction. Its comparison with the Hida–Tilouine normalization is a gap. |
 | IntegralHeckeAndGaloisDeterminants, §§1.3–1.4, 2.1–2.3, 3a.1, 4.1–4.2, 5.3 | Generalized matrix algebras, reducibility ideals and extension modules, integral Hecke images, GLₙ Hecke polynomials, determinant uniqueness and interpolation, lattice changes. |
 | ProfiniteCohomology, Layer 7; EllipticCurves, Layers 2 and 7; NumberFieldArithmetic, §1.1 | Continuous Shapiro for discrete coefficients; torsion, Tate modules and Selmer kernels of elliptic curves; the splitting dictionary for number fields. |
-| PadicMeasuresIwasawaAlgebras, §§4.1, 4.4, 4.6, 5.1 | Pseudo-null modules, μ and λ, characteristic divisors and principal characteristic ideals over UFDs, determinant lines of perfect complexes. The divisorial characteristic ideal over a nonfactorial normal domain is a gap. |
+| PadicMeasuresIwasawaAlgebras, §§4.1, 4.4, 4.6, 5.1 | Pseudo-null modules, μ and λ, characteristic divisors and principal characteristic ideals over UFDs with their base change along a finite extension of O, determinant lines of perfect complexes. The divisorial characteristic ideal over a nonfactorial normal domain is the pinned Tau Ceti's `TauCeti.Iwasawa.divisorialCharIdeal`. |
 | SelmerIwasawaCohomology, Layers 2–4; PhiGammaModulesAndIwasawaCohomology, §§4.4, 4.5, 5.4; ArithmeticGaloisDuality, §R02.4.3 and Layer D7 | Selmer structures, Pontryagin duals, ordinary and unramified local conditions, Iwasawa cohomology and control along finite layers, Poitou–Tate; relative Herr complexes over affinoid coefficients; derived continuous cochains and duality. Control along an arbitrary ideal of the coefficient ring is §0.3 here. |
 | PELModuli, §§M5.5–M5.6; ShimuraCompactifications, §§7.3, 7.15, 7.16; AutomorphicBundles, §§12.2, 12.8, 12.15, 12.16; IgusaVarietiesAndTorsionConcentration | Unitary PEL data of the needed signatures, integral toroidal and minimal compactifications, Fourier–Jacobi expansions of classical forms and the expansion principle. The Igusa tower over the ordinary locus of these unitary Shimura varieties and its p-adic forms are a gap on IgusaVarietiesAndTorsionConcentration. |
 | MetaplecticAutomorphicForms, §§3.3, 6.2, 6.10a–6.13, 6.17–6.20; AutomorphicLFunctionsAndLocalFactors, Layer AL.3; AutomorphicSpectralTheory, §§1.2, 2.4, 4.3 | Unitary dual-pair splittings, Siegel–Weil sections, doubling factors and local doubling zeta integrals, Rallis inner products, the Jacobi group and Fourier–Jacobi extraction; Whittaker models and local Rankin–Selberg integrals; Eisenstein series and the spectral decomposition. |
@@ -2236,13 +2236,15 @@ The Eisenstein quotient presentation uses `RingHom.quotientKerEquivOfSurjective`
 
 ### From Tau Ceti
 
-The dependency pin is Tau Ceti `358314d4ab97483df4fc4cb8adcc02e74a8d9f5a`. It supplies `TauCeti.ContCohomology.H1`, the additive quotient of continuous cocycles by coboundaries; `TauCeti.fittingIdeal` with its base change; `WeierstrassCurve.quadraticTwistPointEquiv_map_eq_quadraticCharacter_smul_map`; `NumberField.ncard_primesOver_multiquadratic_iff` for odd primes avoiding the radicands; `TauCeti.Multiquadratic.isGalois` when 2≠0 in the base field; and `TauCeti.Multiquadratic.oddPrimeDiscriminant`, the discriminant p* = (−1)^((p−1)/2)p. Point equivariance must still be restricted to p-power torsion, passed through compatible inverse limits and matched to the ordinary filtration. The splitting criterion verifies selected fields; it does not select them.
+The dependency pin is Tau Ceti `f98bd9c3c208db35fc8f57a4d28b8c152fb83008`. It supplies `TauCeti.ContCohomology.H1`, the additive quotient of continuous cocycles by coboundaries; `TauCeti.fittingIdeal` with its base change; `WeierstrassCurve.quadraticTwistPointEquiv_map_eq_quadraticCharacter_smul_map`; `NumberField.ncard_primesOver_multiquadratic_iff` for odd primes avoiding the radicands; `TauCeti.Multiquadratic.isGalois` when 2≠0 in the base field; and `TauCeti.Multiquadratic.oddPrimeDiscriminant`, the discriminant p* = (−1)^((p−1)/2)p. Point equivariance must still be restricted to p-power torsion, passed through compatible inverse limits and matched to the ordinary filtration. The splitting criterion verifies selected fields; it does not select them.
+
+It also supplies `TauCeti.Iwasawa.divisorialCharIdeal`, the divisorial characteristic ideal Ch_A(M) = ⋂_𝔭 𝔭^(length_(A_𝔭) M_𝔭) over the height-one primes 𝔭 (symbolic powers), read off `TauCeti.Iwasawa.charDivisor`. For a finitely generated torsion module M over a noetherian ring A it generates 𝔪_𝔭^(length_(A_𝔭) M_𝔭) in A_𝔭 at every height-one 𝔭 (`TauCeti.Iwasawa.map_divisorialCharIdeal_of_height_eq_one`), is A exactly when M is pseudo-null (`TauCeti.Iwasawa.divisorialCharIdeal_eq_top_iff`), is the divisorial hull of Ch_A(M′)·Ch_A(M″) in a short exact sequence 0 → M′ → M → M″ → 0 (`TauCeti.Iwasawa.divisorialCharIdeal_eq_of_exact`), equals `TauCeti.Iwasawa.charIdeal` when A is a factorial domain (`TauCeti.Iwasawa.divisorialCharIdeal_eq_charIdeal`), and contains the zeroth Fitting ideal when A is an integrally closed domain (`TauCeti.Iwasawa.fittingIdeal_le_divisorialCharIdeal`). For such a domain A and f ≠ 0, Ch_A(M) ⊆ fA exactly when ord_𝔭(f) ≤ length_(A_𝔭) M_𝔭 at every height-one 𝔭: one direction localizes at the discrete valuation rings A_𝔭 (`IsLocalization.AtPrime.isDiscreteValuationRing_of_height_eq_one`), the other detects membership in fA at the height-one primes, A satisfying (S₂) (`TauCeti.satisfiesSerreS_two_of_forall_isIntegrallyClosed`, `Module.SatisfiesSerreS.mem_span_singleton_of_forall_height_eq_one`).
 
 ### From TauCetiRoadmap.PadicMeasuresIwasawaAlgebras
 
-Import §4.1 (pseudo-null modules and pseudo-isomorphism), §4.4 (μ and λ), §4.6 (`charDivisor` over a noetherian integrally closed domain; the principal `charIdeal` over a noetherian normal UFD, with multiplicativity in exact sequences and the pseudo-null criterion) and §5.1 (`detLine` of a perfect complex: for [A→(1−α)A] in degrees 0,1 the standard basis maps to 1−α over the fraction field when that scalar is nonzero, and the inverse determinant gives the reciprocal lattice). §4.6 builds the divisor over a normal domain but its ideal only over a UFD; SU's normal Hida branches and Wan's coefficient rings need the following.
+Import §4.1 (pseudo-null modules and pseudo-isomorphism), §4.4 (μ and λ), §4.6 (`charDivisor` over a noetherian integrally closed domain; the principal `charIdeal` over a noetherian normal UFD, with multiplicativity in exact sequences and the pseudo-null criterion) and §5.1 (`detLine` of a perfect complex: for [A→(1−α)A] in degrees 0,1 the standard basis maps to 1−α over the fraction field when that scalar is nonzero, and the inverse determinant gives the reciprocal lattice). §4.6 builds the divisor over a normal domain but its ideal only over a UFD; SU's normal Hida branches and Wan's coefficient rings use the divisorial ideal of the pinned Tau Ceti (above).
 
-What PadicMeasuresIwasawaAlgebras must provide (gap:divisorial-char-ideal): for a finitely generated torsion module M over a noetherian integrally closed domain A, the divisorial ideal Ch_A(M) = ⋂_𝔭 𝔭^(length_(A_𝔭) M_𝔭) (𝔭 of height one, symbolic powers) attached to `charDivisor`, equal to A exactly when M is pseudo-null, equal to `charIdeal` when A is factorial, multiplicative in short exact sequences up to divisorial hull, with Ch_A(M) ⊆ fA for f ≠ 0 if and only if ord_𝔭(f) ≤ length_(A_𝔭) M_𝔭 at every height-one 𝔭, and, for a finite extension O→O′ of p-adic rings of integers and A = O⟦T_1,…,T_r⟧, the base change Ch_(A⊗O′)(M⊗O′) = Ch_A(M)·(A⊗O′) whose contraction to A is Ch_A(M).
+§4.6 also states the base change of the characteristic ideal along a finite free extension O → O′ of complete discrete valuation rings with finite residue fields, over Λ_O = O⟦T⟧: char_(Λ_O′)(Λ_O′ ⊗ M) = char_(Λ_O)(M)·Λ_O′. §§7.8 and 7.10 use it over O[[Γ_Q]] ≅ O⟦T⟧, a factorial ring, on which Ch is `charIdeal`; since O′[[Γ_Q]] is free of finite rank over O[[Γ_Q]], hence faithfully flat, every ideal of O[[Γ_Q]] is the contraction of its extension, so an inclusion or equality between ideals of O[[Γ_Q]] proved after the coefficient extension holds before it.
 
 ### From TauCetiRoadmap.SelmerIwasawaCohomology
 
