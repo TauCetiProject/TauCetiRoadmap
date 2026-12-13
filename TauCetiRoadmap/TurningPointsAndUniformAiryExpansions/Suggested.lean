@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.ODE.Wronskian
+public import TauCeti.Analysis.SpecialFunctions.Airy.Real
 
 /-!
 # Turning points and uniform Airy expansions: target signatures
@@ -18,10 +18,27 @@ consequence of a stated theorem; and the expansion of integrals with two coalesc
 through the cubic normal form (§8.4), which is §8.3 after a change of variable along a general
 contour, under hypotheses on that change of variable stated in the README.
 
-The Airy functions `airyAi`, `airyBi`, their real restrictions and their real zeros are owned by
-the SpecialFunctionsAiry roadmap (its Conventions and §§1.1, 5.2). The pinned Tau Ceti does not
-define them, so this file carries verbatim local copies, each with a docstring naming its owner;
-an implementation imports the owner's declarations instead. The definitions carry no `sorry`.
+The Airy functions are Tau Ceti's `TauCeti.airyAi`, `TauCeti.airyBi` and their real restrictions
+`Real.airyAi`, `Real.airyBi`, imported. Their real zeros `a_k`, `b_k` are the `negativeZero`
+construction of the SpecialFunctionsAiry roadmap (its Conventions and §5.2), which the pinned
+Tau Ceti does not have; this file carries verbatim local copies of `negativeZero`, `airyAiZero`
+and `airyBiZero`, built on Tau Ceti's real Airy functions, each with a docstring naming its owner.
+The definitions carry no `sorry`.
+
+Route tools from Tau Ceti named in the README and not imported here, since no statement needs
+them: `Real.airyAi_pos` (`TauCeti/Analysis/SpecialFunctions/Airy/Recessive.lean`);
+`TauCeti.airyAi_ode`, `TauCeti.airyBi_ode`, `TauCeti.wronskian_airyAi_airyBi`
+(`Airy/Equation.lean`); `TauCeti.airyAi_eq_ray_integral` (`Airy/RayIntegral.lean`);
+`Real.airyModulus`, `Real.airyDerivModulus`, `Real.hasDerivAt_airyModulus`, `Real.airyPhase`,
+`TauCeti.airy_modulus_phase_deriv` (`Airy/ModulusPhase.lean`);
+`TauCeti.exists_liouvilleGreen_left`, `TauCeti.exists_liouvilleGreen_right`
+(`TauCeti/Analysis/ODE/Liouville/Interval.lean`),
+`TauCeti.exists_liouvilleGreen_isEquivalent_atTop`,
+`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop` (`ODE/Liouville/Recessive.lean`);
+`TauCeti.exists_cubic_normal_form` (`TauCeti/Analysis/Complex/CubicNormalForm.lean`);
+`TauCeti.exists_volterra_solution` (`TauCeti/Analysis/Asymptotics/Volterra.lean`), whose name
+the weighted Volterra headlines of §3.1 avoid; `TauCeti.wronskian_eq_of_hasDerivAt`
+(`TauCeti/Analysis/ODE/Wronskian.lean`).
 
 Conventions, as in the README: the large parameter is `u > 0` for differential equations and
 `x > 0` for integrals; an open interval with endpoints `a b : EReal` is the preimage of
@@ -41,9 +58,6 @@ open scoped Real ContDiff
 
 namespace TauCetiRoadmap.TurningPointsAndUniformAiryExpansions
 
-/-- Mathlib's regularized `₀F₁`: `𝐅(b) x = ∑ₙ xⁿ / (n! Γ(b + n))`. -/
-local notation "𝐅(" b ")" => Complex.regularizedHGFun (0 : Multiset ℂ) ({b} : Multiset ℂ)
-
 /-- The open interval with extended-real endpoints `a`, `b`, as a set of reals. -/
 local notation "Ioo'" a:max b:max => ((↑) : ℝ → EReal) ⁻¹' Set.Ioo a b
 
@@ -53,32 +67,12 @@ local notation "leftEnd " a:max => Filter.comap ((↑) : ℝ → EReal) (𝓝[>]
 /-- The right end `x → b−` of an interval with extended-real endpoint `b`. -/
 local notation "rightEnd " b:max => Filter.comap ((↑) : ℝ → EReal) (𝓝[<] b)
 
+/-- Tau Ceti's Airy function `Ai : ℂ → ℂ`. -/
+local notation "Ai" => TauCeti.airyAi
+
 /-! ## Local copies of supplier definitions -/
 
-/-- The Airy function `Ai` (DLMF 9.4.1), written through the regularized `₀F₁`. Owned by
-SpecialFunctionsAiry (Conventions, §1.1); verbatim local copy. -/
-def airyAi (z : ℂ) : ℂ :=
-  (3 : ℂ) ^ (-(2 / 3 : ℂ)) * 𝐅(2 / 3) (z ^ 3 / 9) -
-    (3 : ℂ) ^ (-(4 / 3 : ℂ)) * z * 𝐅(4 / 3) (z ^ 3 / 9)
-
-/-- The Airy function `Bi` (DLMF 9.4.3), written through the regularized `₀F₁`. Owned by
-SpecialFunctionsAiry (Conventions, §1.1); verbatim local copy. -/
-def airyBi (z : ℂ) : ℂ :=
-  (3 : ℂ) ^ (-(1 / 6 : ℂ)) * 𝐅(2 / 3) (z ^ 3 / 9) +
-    (3 : ℂ) ^ (-(5 / 6 : ℂ)) * z * 𝐅(4 / 3) (z ^ 3 / 9)
-
-local notation "Ai" => TauCetiRoadmap.TurningPointsAndUniformAiryExpansions.airyAi
-local notation "Bi" => TauCetiRoadmap.TurningPointsAndUniformAiryExpansions.airyBi
-
 namespace Real
-
-/-- The real restriction of `Ai`. Owned by SpecialFunctionsAiry (Conventions); verbatim local
-copy. -/
-def airyAi (x : ℝ) : ℝ := (Ai x).re
-
-/-- The real restriction of `Bi`. Owned by SpecialFunctionsAiry (Conventions); verbatim local
-copy. -/
-def airyBi (x : ℝ) : ℝ := (Bi x).re
 
 /-- The `k`th negative zero of `f`, counted from `0`: exactly `k − 1` zeros lie in `(x, 0)`.
 Owned by SpecialFunctionsAiry (Conventions); verbatim local copy. -/
@@ -87,12 +81,12 @@ def negativeZero (f : ℝ → ℝ) (k : ℕ) : ℝ :=
     x < 0 ∧ f x = 0 ∧ {y : ℝ | x < y ∧ y < 0 ∧ f y = 0}.ncard = k - 1
 
 /-- The zeros `a_k` of `Ai`. Owned by SpecialFunctionsAiry (Conventions, §5.2); verbatim local
-copy. -/
-def airyAiZero (k : ℕ) : ℝ := negativeZero airyAi k
+copy, with Tau Ceti's `Real.airyAi`. -/
+def airyAiZero (k : ℕ) : ℝ := negativeZero _root_.Real.airyAi k
 
 /-- The negative zeros `b_k` of `Bi`. Owned by SpecialFunctionsAiry (Conventions, §5.2);
-verbatim local copy. -/
-def airyBiZero (k : ℕ) : ℝ := negativeZero airyBi k
+verbatim local copy, with Tau Ceti's `Real.airyBi`. -/
+def airyBiZero (k : ℕ) : ℝ := negativeZero _root_.Real.airyBi k
 
 end Real
 
@@ -239,7 +233,7 @@ pp. 218–219), real variable and `ψ₁ = 0`; `φ` and `ψ₀` need only be int
 `h(ξ) = ∫_a^ξ K(ξ, v) (φ(v) J(v) + ψ₀(v) h(v)) dv` with `K(ξ, ξ) = 0`,
 `|K(ξ, v)| ≤ P₀(ξ) Q(v)`, `|∂K/∂ξ| ≤ P₁(ξ) Q(v)`, `Q |J| ≤ κ` and `P₀ Q ≤ κ₀` has a `C¹` solution
 with `|h|/P₀, |h′|/P₁ ≤ κ Φ exp(κ₀ Ψ₀)`, where `Φ = ∫_a^ξ |φ|` and `Ψ₀ = ∫_a^ξ |ψ₀|`. -/
-theorem exists_volterra_solution {a b : EReal} {K K₁ : ℝ → ℝ → ℂ} {J φ ψ₀ : ℝ → ℂ}
+theorem exists_weightedVolterra_solution {a b : EReal} {K K₁ : ℝ → ℝ → ℂ} {J φ ψ₀ : ℝ → ℂ}
     {P₀ P₁ Q : ℝ → ℝ} {κ κ₀ : ℝ}
     (hK : ContinuousOn (Function.uncurry K) (Ioo' a b ×ˢ Ioo' a b))
     (hK₁ : ContinuousOn (Function.uncurry K₁) (Ioo' a b ×ˢ Ioo' a b))
@@ -266,7 +260,7 @@ theorem exists_volterra_solution {a b : EReal} {K K₁ : ℝ → ℝ → ℂ} {J
 /-- **3.1** The sharpened bound (Olver, Ch. 6, Theorem 10.2, (10.07), p. 220): when `φ = ψ₀` and
 `κ₀ > 0`, the equation `h(ξ) = ∫_a^ξ K(ξ, v) ψ₀(v) (J(v) + h(v)) dv` has a `C¹` solution with
 `|h|/P₀, |h′|/P₁ ≤ (κ/κ₀) (exp(κ₀ Ψ₀) − 1)`. -/
-theorem exists_volterra_solution_of_eq {a b : EReal} {K K₁ : ℝ → ℝ → ℂ} {J ψ₀ : ℝ → ℂ}
+theorem exists_weightedVolterra_solution_of_eq {a b : EReal} {K K₁ : ℝ → ℝ → ℂ} {J ψ₀ : ℝ → ℂ}
     {P₀ P₁ Q : ℝ → ℝ} {κ κ₀ : ℝ}
     (hK : ContinuousOn (Function.uncurry K) (Ioo' a b ×ˢ Ioo' a b))
     (hK₁ : ContinuousOn (Function.uncurry K₁) (Ioo' a b ×ˢ Ioo' a b))
@@ -638,8 +632,13 @@ theorem airyRayIntegral_uniform_expansion {R θ ζ₁ C₀ k : ℝ} (hR : 0 < R)
           x ^ (-(2 / 3 : ℝ)) * ‖deriv Ai (((x ^ (2 / 3 : ℝ) * ζ : ℝ) : ℂ))‖) := by
   sorry
 
--- Route tools from Tau Ceti and Mathlib named in the README.
-#check @TauCeti.wronskian_eq_of_hasDerivAt
+-- Tau Ceti's Airy functions, imported, and route tools from Mathlib named in the README.
+#check @TauCeti.airyAi
+#check @TauCeti.airyBi
+#check @_root_.Real.airyAi
+#check @_root_.Real.airyBi
+#check @_root_.Real.wronskian_airyAi_airyBi
+#check @Complex.regularizedHGFun
 #check @HasStrictDerivAt.to_localInverse
 #check @Complex.differentiableOn_update_limUnder_of_bddAbove
 #check @Complex.norm_deriv_le_of_forall_mem_sphere_norm_le

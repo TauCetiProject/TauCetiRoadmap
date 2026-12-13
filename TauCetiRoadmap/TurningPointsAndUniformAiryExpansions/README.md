@@ -46,23 +46,25 @@ variable feed the error bounds of Layer 3, which give the zeros, the higher appr
 connection formulas and the quantization rule; the integral theory of Layer 8 uses only the Airy
 functions and the contour integral of `Ai`.
 
-The nearest roadmaps and library areas are these.
-[AsymptoticExpansions](../AsymptoticExpansions/README.md) supplies the Liouville transformation,
-the Liouville–Green theorem with error bounds, Volterra integral equations and the cubic normal
-form of a phase with two coalescing critical points, and lists the uniform expansions in terms of
-special functions, the turning-point theory of the DLMF and the Airy-type expansion of coalescing
-saddles among the material it leaves to other roadmaps; this roadmap owns exactly that material
-for a simple turning point and for two coalescing saddles.
-[SpecialFunctionsAiry](../SpecialFunctionsAiry/README.md)
-supplies `Ai`, `Bi`, their real zeros, modulus and phase, and names the turning-point theory as
-a consumer; its modulus `√(Ai² + Bi²)` agrees with Olver's `M` only for `x ≤ c`, and the weighted
-functions of Layer 1 are owned here. [SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md)
-and [SpecialFunctionsParabolicCylinder](../SpecialFunctionsParabolicCylinder/README.md) leave
-their large-order uniform expansions, which rest on this theory, out of scope; nothing passes
-from them to this roadmap.
-[SchrodingerOperatorsAndSpectralTypes](../SchrodingerOperatorsAndSpectralTypes/README.md)
-treats Schrödinger operators with bounded potentials by operator theory; Layer 7 here works with
-ordinary differential equations only and needs no operator.
+The nearest roadmaps and library areas are these. Tau Ceti supplies the Airy functions with their
+equation, Wronskian, ray integral and modulus and phase, the Liouville–Green theorem with error
+bounds and its recessive and dominant solutions, and the cubic normal form of a phase with two
+coalescing critical points. [AsymptoticExpansions](../AsymptoticExpansions/README.md) supplies the
+Liouville transformation for complex coefficients and Volterra integral equations, and lists the
+uniform expansions in terms of special functions, the turning-point theory of the DLMF and the
+Airy-type expansion of coalescing saddles among the material it leaves to other roadmaps; this
+roadmap owns exactly that material for a simple turning point and for two coalescing saddles.
+[SpecialFunctionsAiry](../SpecialFunctionsAiry/README.md) supplies the asymptotic expansions of `Ai`
+and `Bi` with error bounds, the modulus–phase forms and the real zeros, and names the turning-point
+theory as a consumer; the modulus `√(Ai² + Bi²)` agrees with Olver's `M` only for `x ≤ c`, and the
+weighted functions of Layer 1 are owned here.
+[SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md) and
+[SpecialFunctionsParabolicCylinder](../SpecialFunctionsParabolicCylinder/README.md) leave their
+large-order uniform expansions, which rest on this theory, out of scope; nothing passes from them to
+this roadmap.
+[SchrodingerOperatorsAndSpectralTypes](../SchrodingerOperatorsAndSpectralTypes/README.md) treats
+Schrödinger operators with bounded potentials by operator theory; Layer 7 here works with ordinary
+differential equations only and needs no operator.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
@@ -75,21 +77,24 @@ Suggested home: `TauCeti/Analysis/ODE/TurningPoint/` for Layers 1–7 and
 
 ## How to read the build
 
-Layer 1 defines the auxiliary functions of the Airy functions and proves their bounds; it uses
-only SpecialFunctionsAiry. Layer 2 constructs the Langer variable and the coefficient `ψ`. Layer 3
-proves Olver's error bounds for the first approximation from Layers 1–2 by a Volterra integral
-equation, whose weighted bounds it proves first. Layers 4 (zeros), 5 (higher approximations), 6
-(connection formulas) and 7 (Bohr–Sommerfeld) each use Layer 3 and not each other. Layer 8
-is independent of Layers 2–7. Each subsection has bold headlines with a Lean name, a locator with
-its printed page or a proof route, and a *Needs:* line; each layer ends with **Checks.** and
-*Dependencies*.
+Layer 1 defines the auxiliary functions of the Airy functions and proves their bounds; it uses only
+Tau Ceti's Airy functions and SpecialFunctionsAiry. Layer 2 constructs the Langer variable and the
+coefficient `ψ`. Layer 3 proves Olver's error bounds for the first approximation from Layers 1–2 by
+a Volterra integral equation, whose weighted bounds it proves first. Layers 4 (zeros), 5 (higher
+approximations), 6 (connection formulas) and 7 (Bohr–Sommerfeld) each use Layer 3 and not each
+other. Layer 8 is independent of Layers 2–7. Each subsection has bold headlines with a Lean name, a
+locator with its printed page or a proof route, and a *Needs:* line; each layer ends with
+**Checks.** and *Dependencies*.
 
 ## Conventions
 
-- **Airy functions.** `Ai`, `Bi : ℂ → ℂ` and their real restrictions are those of
-  SpecialFunctionsAiry (Conventions, §1.1), written through `Complex.regularizedHGFun`; the real
-  zeros `a_k` of `Ai` and `b_k` of `Bi`, numbered from `0` downwards starting at `k = 1`, are its
-  `negativeZero` construction (§5.2). `Suggested.lean` carries verbatim local copies.
+- **Airy functions.** `Ai`, `Bi : ℂ → ℂ` and their real restrictions are Tau Ceti's
+  `TauCeti.airyAi`, `TauCeti.airyBi`, `Real.airyAi` and `Real.airyBi`
+  (`TauCeti/Analysis/SpecialFunctions/Airy/Basic.lean` and `Real.lean`), written through
+  `Complex.regularizedHGFun` as in SpecialFunctionsAiry (Conventions, §1.1); the real zeros `a_k`
+  of `Ai` and `b_k` of `Bi`, numbered from `0` downwards starting at `k = 1`, are the
+  `negativeZero` construction of SpecialFunctionsAiry (Conventions, §5.2), of which
+  `Suggested.lean` carries verbatim local copies built on Tau Ceti's real Airy functions.
 - **Large parameters.** The parameter of a differential equation is `u > 0`; the parameter of an
   integral is `x > 0`. A uniform statement is an explicit inequality with constants independent
   of the variable, as in AsymptoticExpansions (Conventions).
@@ -120,13 +125,13 @@ its printed page or a proof route, and a *Needs:* line; each layer ends with **C
 - **The weight function** (`airyWeight_spec`): `E` is continuous and nondecreasing on `ℝ`, and
   `E ≥ 1` (Olver, Ch. 11, §2.2, (2.03), p. 395).
 
-*Proof route.* `Ai > 0` on `[0, ∞)` and `Ai` has no zero in `(a₁, 0)` (SpecialFunctionsAiry
-§5.2), and `Bi/Ai` has derivative `1/(π Ai²) > 0` by the Wronskian `Ai Bi′ − Ai′ Bi = 1/π`
-(SpecialFunctionsAiry §1.3); so `Bi/Ai` is strictly increasing on `(a₁, ∞)` and crosses `1` once
-there, at `c`. The numerical bracket is a sign check of `Ai − Bi` at the two endpoints from the
-Maclaurin series with a tail bound.
+*Proof route.* `Ai > 0` on `[0, ∞)` (`Real.airyAi_pos`) and `Ai` has no zero in `(a₁, 0)`
+(SpecialFunctionsAiry §5.2), and `Bi/Ai` has derivative `1/(π Ai²) > 0` by the Wronskian
+`Ai Bi′ − Ai′ Bi = 1/π` (`Real.wronskian_airyAi_airyBi`); so `Bi/Ai` is strictly increasing on
+`(a₁, ∞)` and crosses `1` once there, at `c`. The numerical bracket is a sign check of `Ai − Bi` at
+the two endpoints from the Maclaurin series with a tail bound.
 
-*Needs:* SpecialFunctionsAiry §§1.1, 1.3, 5.2.
+*Needs:* SpecialFunctionsAiry §5.2; Tau Ceti `Real.airyAi_pos`, `Real.wronskian_airyAi_airyBi`.
 
 ### 1.2 The modulus functions
 
@@ -145,9 +150,11 @@ Target in prose: the envelope inequalities `|Ai| ≤ env Ai`, `|Bi| ≤ env Bi`,
 
 *Proof route.* Positivity: `Ai` and `Bi` have no common zero, by the Wronskian. The asymptotic
 forms follow from the expansions of SpecialFunctionsAiry §§3.2–3.4 at `±∞`; on `x ≤ c`, `M` and
-`N` are the modulus functions of SpecialFunctionsAiry §4.1, whose behaviour at `−∞` is its §4.4.
+`N` are Tau Ceti's modulus functions `Real.airyModulus` and `Real.airyDerivModulus`, whose
+behaviour at `−∞` is SpecialFunctionsAiry §4.4.
 
-*Needs:* 1.1; SpecialFunctionsAiry §§1.3, 3.2–3.4, 4.1, 4.4.
+*Needs:* 1.1; SpecialFunctionsAiry §§3.2–3.4, 4.4; Tau Ceti `Real.wronskian_airyAi_airyBi`,
+`Real.airyModulus`, `Real.airyDerivModulus`.
 
 ### 1.3 The constant `λ`
 
@@ -179,7 +186,8 @@ function) with limit `1` by 1.2. On `[c, ∞)` both products equal
 `M″ = x M + 1/(π² M³)` (SpecialFunctionsAiry §4.3); Olver's proof differentiates these
 identities and uses `M → 0`, `M′ → 0` at `−∞`.
 
-*Needs:* 1.2; SpecialFunctionsAiry §§4.1, 4.3, 4.4.
+*Needs:* 1.2; SpecialFunctionsAiry §§4.3, 4.4; Tau Ceti `Real.airyModulus`,
+`Real.hasDerivAt_airyModulus`.
 
 **Checks.**
 
@@ -193,8 +201,8 @@ identities and uses `M → 0`, `M′ → 0` at `−∞`.
   `E(−1) = 0.44066…`, below `1`; this is why `E = 1` there.
 - `airyEnvModulus`: `M(0) = (2 Ai(0) Bi(0))^{1/2} = 0.66078 1664…`, `M(1) = 0.5716`,
   `M(2) = 0.4800`, `M(5) = 0.3775`.
-- `airyEnvModulus` (negative control): the unweighted modulus `√(Ai² + Bi²)` of
-  SpecialFunctionsAiry is `3.29828…` at `x = 2`, not `0.4800`; it agrees with `M` only on
+- `airyEnvModulus` (negative control): the unweighted modulus `√(Ai² + Bi²)`, Tau Ceti's
+  `Real.airyModulus`, is `3.29828…` at `x = 2`, not `0.4800`; it agrees with `M` only on
   `x ≤ c`.
 - `airyEnvDerivModulus`: `N(0) = 0.48171 7190…`, `N(1) = 0.5687`, `N(2) = 0.6665`,
   `N(5) = 0.8433`.
@@ -216,7 +224,8 @@ identities and uses `M → 0`, `M′ → 0` at `−∞`.
 
 ### Dependencies
 
-SpecialFunctionsAiry §§1.1, 1.3, 3.2–3.5, 4.1, 4.3–4.4, 5.2. No other layer.
+SpecialFunctionsAiry §§3.2–3.5, 4.3–4.4, 5.2; Tau Ceti's real Airy functions, their Wronskian
+and modulus functions. No other layer.
 
 ## Layer 2: the Langer variable
 
@@ -312,12 +321,12 @@ On an open interval `(a, b)` with `a b : EReal`, consider
 (they need not be continuous or bounded), and `Q |J| ≤ κ` and `P₀ Q ≤ κ₀` on `(a, b)`. Put
 `Φ(ξ) = ∫_a^ξ |φ|` and `Ψ₀(ξ) = ∫_a^ξ |ψ₀|`.
 
-- **Existence and bound** (`exists_volterra_solution`): there is a `C¹` solution `h` with
+- **Existence and bound** (`exists_weightedVolterra_solution`): there is a `C¹` solution `h` with
   `|h(ξ)| ≤ P₀(ξ) κ Φ(ξ) exp(κ₀ Ψ₀(ξ))` and `|h′(ξ)| ≤ P₁(ξ) κ Φ(ξ) exp(κ₀ Ψ₀(ξ))` (Olver, Ch. 6,
   §10.2 and Theorem 10.1, (10.01)–(10.03), pp. 218–219, in the case `ψ₁ = 0`).
-- **Sharpened bound** (`exists_volterra_solution_of_eq`): if `φ = ψ₀` and `κ₀ > 0`, there is a
-  `C¹` solution with `|h(ξ)| ≤ P₀(ξ) (κ/κ₀) (exp(κ₀ Ψ₀(ξ)) − 1)` and the same bound with `P₁`
-  for `|h′(ξ)|` (Olver, Ch. 6, Theorem 10.2, (10.07), p. 220).
+- **Sharpened bound** (`exists_weightedVolterra_solution_of_eq`): if `φ = ψ₀` and `κ₀ > 0`, there is
+  a `C¹` solution with `|h(ξ)| ≤ P₀(ξ) (κ/κ₀) (exp(κ₀ Ψ₀(ξ)) − 1)` and the same bound with `P₁` for
+  `|h′(ξ)|` (Olver, Ch. 6, Theorem 10.2, (10.07), p. 220).
 
 Equations integrated from the right end `b`, as in the recessive case of 3.2, are the reflection
 `ξ ↦ −ξ` of these. Olver lets `φ`, `ψ₀` have finitely many discontinuities and infinities, which
@@ -337,7 +346,8 @@ is used. When `φ = ψ₀`, the same induction gives
 `(κ/κ₀)(exp(κ₀ Ψ₀) − 1)`. This is the scheme of AsymptoticExpansions §10.1 with the weights
 `P₀`, `P₁`, `Q` and integrable rather than continuous coefficients, which §10.1 does not
 provide: it assumes `J`, `ψ` continuous, and its sharp bound covers only constant `P` and
-`J = ψ`.
+`J = ψ`. Tau Ceti proves §10.1 on a half-line, `b = ∞`, with the same restrictions
+(`TauCeti.exists_volterra_solution`); the names here differ from it.
 
 *Needs:* AsymptoticExpansions §10.1; Mathlib's differentiation of parametric integrals.
 
@@ -357,8 +367,8 @@ With the hypotheses of Layer 2, `g` continuous and complex valued, and `u > 0`:
   `|ε₁′(x)| ≤ u^{2/3} (dζ/dx) (E N)(u^{2/3} ζ) σ(𝒱_{a,x}(H)/u)` (same locators).
 
 *Proof route.* By 2.4 it suffices to treat `d²W/dζ² = (u² ζ + ψ) W`. For the dominant solution
-the error `ε₁` satisfies, by variation of parameters and the Wronskian of SpecialFunctionsAiry
-§1.3, the Volterra equation
+the error `ε₁` satisfies, by variation of parameters and the Wronskian
+`TauCeti.wronskian_airyAi_airyBi`, the Volterra equation
 `ε₁(ζ) = π u^{−2/3} ∫_α^ζ K(ζ, v) ψ(v) (Bi(u^{2/3} v) + ε₁(v)) dv`, `α` the image of `a`, with
 
 ```text
@@ -376,7 +386,8 @@ when `ψ(0) ≠ 0`. The weighted kernel is bounded by `P₀(ζ) Q(v)` with `P₀
 `σ(𝒱(H)/u)`. The recessive solution is the reflected case. The variable change back to `x`
 multiplies the derivative bound by `dζ/dx`.
 
-*Needs:* 1.1–1.3, 2.1–2.4, 3.1; SpecialFunctionsAiry §§1.2–1.3.
+*Needs:* 1.1–1.3, 2.1–2.4, 3.1; Tau Ceti `TauCeti.airyAi_ode`, `TauCeti.airyBi_ode`,
+`TauCeti.wronskian_airyAi_airyBi`.
 
 ### 3.3 Uniformity
 
@@ -402,7 +413,7 @@ Target in prose: if the variation of `H` over `(a, b)` is finite, then
 
 ### Dependencies
 
-Layers 1–2; AsymptoticExpansions §10.1; SpecialFunctionsAiry §§1.2–1.3.
+Layers 1–2; AsymptoticExpansions §10.1; Tau Ceti's Airy equation and Wronskian.
 
 ## Layer 4: zeros
 
@@ -419,7 +430,8 @@ is finite, and `σ(𝒱_{a,b}(H)/u) < 1/2` (Olver, Ch. 11, (6.01), p. 405).
   §6.3, p. 407).
 
 *Proof route.* Olver, Ch. 11, §§6.1–6.2, pp. 405–407: write `Ai = M sin θ`, `Bi = M cos θ` on
-`x ≤ c` (SpecialFunctionsAiry §4.2) and use `θ(a_n) = nπ`, `θ(b_n) = (n − 1/2)π`
+`x ≤ c` (SpecialFunctionsAiry §4.2, with Tau Ceti's `Real.airyModulus` and `Real.airyPhase`) and
+use `θ(a_n) = nπ`, `θ(b_n) = (n − 1/2)π`
 (SpecialFunctionsAiry §5.2), `|θ′| = 1/(π M²)` and Lemma 5.1 (1.4); on `x ≥ c`,
 `|ε| ≤ 2^{1/2} Ai σ < Ai`. Uniqueness compares derivatives by the second bound of 3.2. Olver
 states the location bound with `σ` at `u^{−2/3} b_{n+1}`; the bound at the zero itself is
@@ -433,7 +445,8 @@ smaller and comes out of the same argument.
   `|u^{2/3} ζ − b_n| ≤ (π²/2) M(a_{n−1})² σ(𝒱_{a,x}(H)/u)`, and when the range reaches `a_n` the
   interval contains exactly one zero (Olver, Ch. 11, §§6.1–6.3, pp. 405–407).
 
-*Needs (4.1–4.2):* 1.1–1.4, 3.2; SpecialFunctionsAiry §§4.1–4.2, 5.2.
+*Needs (4.1–4.2):* 1.1–1.4, 3.2; SpecialFunctionsAiry §§4.2, 5.2; Tau Ceti `Real.airyModulus`,
+`Real.airyPhase`, `TauCeti.airy_modulus_phase_deriv`.
 
 ### 4.3 Asymptotics of the zeros
 
@@ -455,7 +468,7 @@ p. 407). This follows from 4.1–4.2 and `σ(V/u) = O(u⁻¹)`.
 
 ### Dependencies
 
-Layers 1, 3; SpecialFunctionsAiry §§4.1–4.2, 5.2.
+Layers 1, 3; SpecialFunctionsAiry §§4.2, 5.2; Tau Ceti's modulus and phase functions.
 
 ## Layer 5: higher approximations
 
@@ -504,7 +517,7 @@ and `R(ζ) = ∓2 |ζ|^{1/2} u^{−2n} d(|ζ|^{1/2} B_n)/dζ` for `ζ ≷ 0`, by
 `κ₀ = λ/u`, `P₀ = E M` and `P₁ = u^{2/3} E N`, gives the stated bounds. The recessive solution is
 the reflected case.
 
-*Needs:* 1.1–1.3, 3.1–3.2, 5.1; SpecialFunctionsAiry §1.3.
+*Needs:* 1.1–1.3, 3.1–3.2, 5.1; Tau Ceti `TauCeti.wronskian_airyAi_airyBi`.
 
 ### 5.3 The envelope form
 
@@ -539,7 +552,7 @@ uniformly for `ζ ∈ (α, β)`, and likewise with `Bi` (DLMF 2.8.15–2.8.16, p
 
 ### Dependencies
 
-Layers 1, 3; SpecialFunctionsAiry §1.3.
+Layers 1, 3; Tau Ceti's Airy Wronskian.
 
 ## Layer 6: connection formulas
 
@@ -563,7 +576,10 @@ over `(a, b)` is finite (Olver, Ch. 13, §7.1, conditions (i)–(iii), (7.06)–
   `|η| ≤ 2^{1/2} σ(𝒱_{a,b}(H))` (Olver, Ch. 13, §7.3, (7.15)–(7.16), p. 493).
 
 *Proof route (6.1–6.2).* Apply 3.2 with `u = 1` and compare with the Liouville–Green forms at
-the ends (AsymptoticExpansions §§11.1–11.2) through the asymptotic forms of `Ai` and `Bi` at
+the ends (`TauCeti.exists_liouvilleGreen_left`, `TauCeti.exists_liouvilleGreen_right`, with
+`TauCeti.exists_liouvilleGreen_isEquivalent_atTop` and
+`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop` for the recessive solution at the right end)
+through the asymptotic forms of `Ai` and `Bi` at
 `±∞` (SpecialFunctionsAiry §§3.2–3.4) and the limits of `ζ`; the bounds on `α`, `δ`, `η` come
 from the bounds of 3.2 at the ends and 1.3 (Olver, Ch. 13, §§7.2–7.3, pp. 492–494). The direction
 matters: 6.1 says nothing about a solution specified at the left end (Olver, Ch. 13, §7.4,
@@ -577,7 +593,10 @@ Target in prose: for `w″ = (u² f + g) w` with the same hypotheses, the recess
 6.2 with `η = O(u⁻¹)` (compare Olver, Ch. 13, Exercise 7.2, p. 494). This is 6.1–6.2
 applied to `u² f` in place of `f`, whose error-control variation is `𝒱(H)/u`.
 
-*Needs (6.1–6.3):* 1.3, 3.2; AsymptoticExpansions §§11.1–11.2; SpecialFunctionsAiry §§3.2–3.4.
+*Needs (6.1–6.3):* 1.3, 3.2; SpecialFunctionsAiry §§3.2–3.4; Tau Ceti
+`TauCeti.exists_liouvilleGreen_left`, `TauCeti.exists_liouvilleGreen_right`,
+`TauCeti.exists_liouvilleGreen_isEquivalent_atTop`,
+`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop`.
 
 **Checks.**
 
@@ -591,7 +610,8 @@ applied to `u² f` in place of `f`, whose error-control variation is `𝒱(H)/u`
 
 ### Dependencies
 
-Layers 1, 3; AsymptoticExpansions §§11.1–11.2; SpecialFunctionsAiry §§3.2–3.4.
+Layers 1, 3; SpecialFunctionsAiry §§3.2–3.4; Tau Ceti's Liouville–Green theorem with its
+recessive solutions.
 
 ## Layer 7: the Bohr–Sommerfeld rule
 
@@ -657,11 +677,11 @@ Layer 3; SpecialFunctionsAiry §§3.4–3.5; Tau Ceti `TauCeti.wronskian_eq_of_h
 ## Layer 8: coalescing saddle points
 
 `airyRayIntegral x ζ φ` is `∫ exp(x (t³/3 − ζ t)) φ(t) dt` along the contour of `Ai` in
-SpecialFunctionsAiry §2.1, from `∞ e^{−πi/3}` through `0` to `∞ e^{πi/3}`, written as two rays.
-`airyValleyDomain R θ` is the disc `|t| < R` together with the open sectors of half-angle `θ`
-about the rays `arg t = ±π/3`. Wong's integrals carry the factor `exp(−x (u³/3 − ζ u))`; the
-convention here is that of SpecialFunctionsAiry §2.1, with `t = −u`, which changes the sign of
-the recursion below.
+`TauCeti.airyAi_eq_ray_integral` (SpecialFunctionsAiry §2.1), from `∞ e^{−πi/3}` through `0` to
+`∞ e^{πi/3}`, written as two rays. `airyValleyDomain R θ` is the disc `|t| < R` together with the
+open sectors of half-angle `θ` about the rays `arg t = ±π/3`. Wong's integrals carry the factor
+`exp(−x (u³/3 − ζ u))`; the convention here is that of `TauCeti.airyAi_eq_ray_integral`, with
+`t = −u`, which changes the sign of the recursion below.
 
 ### 8.1 Bleistein's division
 
@@ -688,11 +708,11 @@ J(φ₀) = 2πi (x^{−1/3} Ai ∑_{m<n} a_m x^{−m} − x^{−2/3} Ai′ ∑_{
 ```
 
 *Proof route.* `J(1) = 2πi x^{−1/3} Ai(x^{2/3} ζ)` by scaling `t = x^{−1/3} s` in
-SpecialFunctionsAiry §2.1, `J(t) = −2πi x^{−2/3} Ai′(x^{2/3} ζ)` by differentiating in `ζ`, and
-one integration by parts on each ray turns `J((t² − ζ) ψ)` into `−x⁻¹ J(ψ′)`, the boundary terms
+`TauCeti.airyAi_eq_ray_integral`, `J(t) = −2πi x^{−2/3} Ai′(x^{2/3} ζ)` by differentiating in `ζ`,
+and one integration by parts on each ray turns `J((t² − ζ) ψ)` into `−x⁻¹ J(ψ′)`, the boundary terms
 cancelling at `0` and vanishing at `∞`.
 
-*Needs:* 8.1; SpecialFunctionsAiry §2.1.
+*Needs:* 8.1; Tau Ceti `TauCeti.airyAi_eq_ray_integral`.
 
 ### 8.3 The uniform expansion
 
@@ -718,16 +738,16 @@ asymptotic forms of SpecialFunctionsAiry §§3.2–3.4. Cauchy estimates
 (`Complex.norm_deriv_le_of_forall_mem_sphere_norm_le`) bound the `φ_m`, `a_m`, `b_m` uniformly
 in `ζ` from the bound on `φ₀`.
 
-*Needs:* 8.1–8.2; SpecialFunctionsAiry §§2.1, 3.2–3.4; Mathlib
-`Complex.norm_deriv_le_of_forall_mem_sphere_norm_le`.
+*Needs:* 8.1–8.2; SpecialFunctionsAiry §§3.2–3.4; Tau Ceti `TauCeti.airyAi_eq_ray_integral`;
+Mathlib `Complex.norm_deriv_le_of_forall_mem_sphere_norm_le`.
 
 ### 8.4 Integrals with two coalescing saddles
 
 Target in prose: let `I(α, x) = ∫_C e^{−x p(α, t)} q(α, t) dt` along a contour `C`, with `p`, `q`
-holomorphic in `t` and `p` having two saddles that coalesce at `α = α̂` as in
-AsymptoticExpansions §7.3, which gives the cubic normal form `p = w³/3 − ζ(α) w + η(α)` with
-`w(α, t)` holomorphic near `(α̂, t̂)` only. Let `A` be a set of parameters near `α̂` with `ζ(α)`
-real, and assume, with `R`, `θ`, `C₀`, `k` independent of `α ∈ A`:
+holomorphic in `t` and `p` having two saddles that coalesce at `α = α̂` as in AsymptoticExpansions
+§7.3; Tau Ceti's `TauCeti.exists_cubic_normal_form` gives the cubic normal form
+`p = w³/3 − ζ(α) w + η(α)` with `w(α, t)` holomorphic near `(α̂, t̂)` only. Let `A` be a set of
+parameters near `α̂` with `ζ(α)` real, and assume, with `R`, `θ`, `C₀`, `k` independent of `α ∈ A`:
 
 - the map `t ↦ s = −w(α, t)` extends to a biholomorphism of a neighbourhood of `C` onto an open
   set containing `airyValleyDomain R θ`, carrying `C` onto the two rays of `airyRayIntegral`;
@@ -747,7 +767,7 @@ normal form alone does not give the identity: the hypotheses on the extension an
 part of the target. It has no Lean name because the contour `C` is general; given the
 hypotheses it is 8.3 after one change of variable.
 
-*Needs:* 8.3; AsymptoticExpansions §7.3.
+*Needs:* 8.3; Tau Ceti `TauCeti.exists_cubic_normal_form`.
 
 **Checks.**
 
@@ -768,7 +788,8 @@ hypotheses it is 8.3 after one change of variable.
 
 ### Dependencies
 
-SpecialFunctionsAiry §§2.1, 3.2–3.4; AsymptoticExpansions §7.3 (8.4 only). No other layer.
+SpecialFunctionsAiry §§3.2–3.4; Tau Ceti's ray integral of `Ai` and cubic normal form (8.4 only).
+No other layer.
 
 ## Downstream consumers
 
@@ -803,19 +824,22 @@ Owned here:
 
 **Not owned here.**
 
+- Formalized in Tau Ceti and consumed, not restated (*From Tau Ceti* below): the Airy functions
+  `Ai`, `Bi` and their real restrictions, Airy's equation, the Wronskian `1/π`, the ray integral of
+  `Ai`, the unweighted modulus and phase functions, the Liouville–Green theorem on an interval with
+  its recessive solutions, the cubic normal form, Volterra integral equations on a half-line and
+  the constancy of the Wronskian. Tau Ceti's Bleistein method for real integrals with a coalescing
+  endpoint (`TauCeti/Analysis/Asymptotics/Bleistein/`) is a different problem from the two saddles
+  of Layer 8.
 - [AsymptoticExpansions](../AsymptoticExpansions/README.md) owns the Liouville–Green theorem and
-  the Liouville transformation (§§11.1–11.4), Volterra integral equations (§10.1) and the cubic
-  normal form (§7.3); they are consumed, not restated. The weighted bounds of §3.1 here extend
-  §10.1 and do not restate it. Its Bleistein method for real integrals
-  with a coalescing endpoint (§§7.1–7.2) is a different problem from the two saddles of Layer 8.
-- [SpecialFunctionsAiry](../SpecialFunctionsAiry/README.md) owns `Ai`, `Bi`, their real zeros,
-  their contour integrals, their asymptotic expansions and their (unweighted) modulus and phase;
-  `Suggested.lean` uses verbatim local copies of its definitions.
-- Tau Ceti: the constancy of the Wronskian (`TauCeti.wronskian_eq_of_hasDerivAt`, *From Tau
-  Ceti* below) is consumed in §7.1. The pinned Tau Ceti has none of the Airy functions, the
-  Liouville–Green theorem, the cubic normal form or Bleistein's method; the routes cite them
-  through the roadmaps that own them, SpecialFunctionsAiry and AsymptoticExpansions, and
-  `Suggested.lean` carries local copies of `airyAi` and `airyBi`.
+  the Liouville transformation (§§11.1–11.4), Volterra integral equations (§10.1), the cubic
+  normal form (§7.3) and Bleistein's method for a coalescing endpoint (§§7.1–7.2); the routes
+  consume the Liouville transformation for complex coefficients (§11.3) from it and take the
+  rest from Tau Ceti. The weighted bounds of §3.1 here extend §10.1 and do not restate it.
+- [SpecialFunctionsAiry](../SpecialFunctionsAiry/README.md) owns the asymptotic expansions of
+  `Ai`, `Bi` with error bounds, the modulus–phase forms and the behaviour of the modulus at the
+  ends, and the real zeros with the `negativeZero` construction; `Suggested.lean` carries verbatim
+  local copies of `negativeZero`, `airyAiZero` and `airyBiZero`.
 - [SchrodingerOperatorsAndSpectralTypes](../SchrodingerOperatorsAndSpectralTypes/README.md) owns
   spectral theory of Schrödinger operators; Layer 7 is a statement about ordinary differential
   equations and does not restate any of it.
@@ -827,7 +851,7 @@ Owned here:
 ### From Mathlib
 
 - `Complex.regularizedHGFun` (`Mathlib/Analysis/SpecialFunctions/RegularizedHypergeometric.lean`):
-  the regularized `₀F₁` through which the local copies of `Ai`, `Bi` are written.
+  the regularized `₀F₁` through which Tau Ceti writes `Ai`, `Bi`.
 - `HasStrictDerivAt.to_localInverse`
   (`Mathlib/Analysis/Calculus/InverseFunctionTheorem/Deriv.lean`): the inverse of the Langer
   variable. Used in §2.4.
@@ -838,25 +862,56 @@ Owned here:
 
 ### From Tau Ceti
 
-- `TauCeti.wronskian_eq_of_hasDerivAt` (`TauCeti/Analysis/ODE/Wronskian.lean`, imported by
-  `Suggested.lean`): for real `φ`, `ψ` with `φ″ = q φ` and `ψ″ = q ψ` on `ℝ`, the Wronskian
-  `ψ φ′ − φ ψ′` is constant. Used in §7.1.
+- `TauCeti.airyAi`, `TauCeti.airyBi` (`TauCeti/Analysis/SpecialFunctions/Airy/Basic.lean`) and
+  `Real.airyAi`, `Real.airyBi`, `Real.airyAi_pos`, `Real.wronskian_airyAi_airyBi`
+  (`TauCeti/Analysis/SpecialFunctions/Airy/Real.lean`, imported by `Suggested.lean`, and
+  `Recessive.lean`): the Airy functions DLMF 9.4.1, 9.4.3 written through the regularized `₀F₁`,
+  their real restrictions `x ↦ (Ai x).re`, `Ai > 0` on `[0, ∞)` and
+  `Ai Bi′ − Ai′ Bi = 1/π` on `ℝ`. Used throughout; the last two in §1.1.
+- `TauCeti.airyAi_ode`, `TauCeti.airyBi_ode`, `TauCeti.wronskian_airyAi_airyBi`
+  (`TauCeti/Analysis/SpecialFunctions/Airy/Equation.lean`): Airy's equation `w″ = z w` and
+  `𝒲{Ai, Bi} = 1/π` on `ℂ`. Used in §§3.2, 5.2.
+- `TauCeti.airyAi_eq_ray_integral` (`TauCeti/Analysis/SpecialFunctions/Airy/RayIntegral.lean`):
+  `Ai(z) = (2πi)⁻¹ (∫₀^∞ e^{πi/3} f_z(r e^{πi/3}) dr − ∫₀^∞ e^{−πi/3} f_z(r e^{−πi/3}) dr)` with
+  `f_z(t) = exp(t³/3 − z t)` (DLMF 9.5.4). Used in Layer 8.
+- `Real.airyModulus`, `Real.airyDerivModulus`, `Real.hasDerivAt_airyModulus`, `Real.airyPhase`
+  and `TauCeti.airy_modulus_phase_deriv`
+  (`TauCeti/Analysis/SpecialFunctions/Airy/ModulusPhase.lean`): `M = (Ai² + Bi²)^{1/2}`,
+  `N = (Ai′² + Bi′²)^{1/2}`, the derivative of `M`, the phase `θ` and `θ′ = −1/(π M²)`. Used in
+  §§1.2, 1.4, 4.1–4.2.
+- `TauCeti.exists_liouvilleGreen_left`, `TauCeti.exists_liouvilleGreen_right`,
+  `TauCeti.exists_liouvilleGreen_isEquivalent_atTop` and
+  `TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop`
+  (`TauCeti/Analysis/ODE/Liouville/Interval.lean` and `Recessive.lean`): for `f` positive and
+  `C²` and `g` continuous on an open interval `(a₁, a₂)`, with the error-control function
+  integrable at the relevant end, the solutions `f^{−1/4} e^{±ξ} (1 + ε)` with
+  `|ε|, ½ f^{−1/2} |ε′| ≤ exp(½ V) − 1` (DLMF 2.7.20–2.7.25), the asymptotic equivalence
+  `w₂ ∼ f^{−1/4} e^{−ξ}` at `a₂`, and its uniqueness when `ξ → ∞` at `a₂` and the coefficient of
+  the equation is continuous (DLMF 2.7.26). Used in Layer 6.
+- `TauCeti.exists_cubic_normal_form` (`TauCeti/Analysis/Complex/CubicNormalForm.lean`): for `p`
+  holomorphic near `(α₀, t₀)` with `∂p/∂t = ∂²p/∂t² = 0 ≠ ∂³p/∂t³` there, holomorphic `ζ`, `η`,
+  `w` with `p = w³/3 − ζ w + η` near `(α₀, t₀)` and `∂w/∂t (α₀, t₀) ≠ 0` (DLMF 2.4.18). Used in
+  §8.4.
+- `TauCeti.exists_volterra_solution` (`TauCeti/Analysis/Asymptotics/Volterra.lean`): Volterra
+  equations with continuous data and separable kernel bounds on a half-line (Olver, Ch. 6,
+  Theorem 10.1, `b = ∞`). Named in §3.1, which extends it.
+- `TauCeti.wronskian_eq_of_hasDerivAt` (`TauCeti/Analysis/ODE/Wronskian.lean`): for real `φ`, `ψ`
+  with `φ″ = q φ` and `ψ″ = q ψ` on `ℝ`, the Wronskian `ψ φ′ − φ ψ′` is constant. Used in §7.1.
 
 ### From other roadmaps
 
-- [AsymptoticExpansions](../AsymptoticExpansions/README.md): §7.3 (cubic normal form,
-  `p = w³/3 − ζ(α) w + η(α)`), consumed in §8.4; §10.1 (Volterra integral equations by
-  successive approximation), consumed in §3.1; §§11.1–11.2 (Liouville–Green theorem with the
-  bound `|ε_j| ≤ exp(½ V_j) − 1`, recessive and dominant solutions), consumed in Layer 6; §11.3
-  (Liouville transformation for a `C³` change of variable with positive derivative), consumed in
-  §2.4. Its hypotheses are carried: `f` positive and `C²` and `g` continuous on the
-  Liouville–Green intervals, which in Layer 6 are the intervals on either side of the turning
-  point.
-- [SpecialFunctionsAiry](../SpecialFunctionsAiry/README.md): Conventions and §1.1 (definitions,
-  local copies), §1.2 (Airy's equation), §1.3 (Wronskian `1/π`), §2.1 (ray integral of `Ai`),
-  §§3.2–3.5 (asymptotic expansions and error bounds on the real line, consumed in Layers 1, 6, 7
-  and 8), §§4.1–4.4 (modulus and
-  phase on `x ≤ c`), §5.2 (real zeros, their phases and interlacing).
+- [AsymptoticExpansions](../AsymptoticExpansions/README.md): §10.1 (Volterra integral equations
+  by successive approximation), whose scheme §3.1 extends; §11.3 (Liouville transformation for a
+  `C³` change of variable with positive derivative and complex coefficients), consumed in §2.4.
+  The cubic normal form (§7.3) and the Liouville–Green theorem with its recessive solutions
+  (§§11.1–11.2) are taken from Tau Ceti; their hypotheses are carried: `f` positive and `C²` and
+  `g` continuous on the Liouville–Green intervals, which in Layer 6 are the intervals on either
+  side of the turning point.
+- [SpecialFunctionsAiry](../SpecialFunctionsAiry/README.md): Conventions and §5.2 (`negativeZero`,
+  local copies; real zeros, their phases and interlacing), §§3.2–3.5 (asymptotic expansions and
+  error bounds on the real line, consumed in Layers 1, 6, 7 and 8), §4.2 (the modulus–phase forms
+  on `x ≤ c`), §§4.3–4.4 (identities of the modulus and its behaviour at the ends). Its §§1.1–1.3,
+  2.1 and 4.1 are taken from Tau Ceti.
 
 ## Prior formalization
 
