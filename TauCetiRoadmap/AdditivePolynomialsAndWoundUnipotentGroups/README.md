@@ -913,8 +913,8 @@ Prove the following.
   not have (W) (Con15, Remark 2.3; AnabelianGeometryAndNonabelianChabauty, Layer 2, 'Unipotent
   groups and their homogeneous quotients in characteristic zero', (a)).
 - A group with (S) and (W) is trivial.
-- A smooth connected subgroup of a group with (S) need not have (S): Rosenlicht's group (5.1)
-  lies in `𝔾_a²`.
+- A smooth connected subgroup of a group with (S) need not have (S): Rosenlicht's group (the first
+  Check below) lies in `𝔾_a²`.
 
 *Needs:* 3.6, 4.1, 4.3; ReductiveGroups Layer 3; AnabelianGeometryAndNonabelianChabauty, Layer 2,
 'Unipotent groups and their homogeneous quotients in characteristic zero', (a); for the Checks
@@ -1357,10 +1357,10 @@ connected unipotent normal subgroups of `G_(k_s)`, so lie in `R_u,k(G)_(k_s)`.
 ### 6.9 Maximal tori over an arbitrary field
 
 This section belongs in ReductiveGroups Layer 7 and is stated here, over any field `k` of any
-characteristic, for 6.6 and 8.3. Let `G` be a smooth connected group scheme of finite type over `k`.
-Prove that `G` has a `k`-torus `T` with `T_(k̄)` maximal in `G_(k̄)` (Mil15, Theorem 18.65), and
-that every `k`-torus maximal among the `k`-tori of `G`, such as the one Tau Ceti's
-`TauCeti.HopfIdeal.exists_isMaximalTorus` gives for affine `G`, is one: `T_K` is maximal in `G_K`
+characteristic, for 6.6 and 8.3. Let `G` be a smooth connected affine group scheme of finite type
+over `k`. Prove that `G` has a `k`-torus `T` with `T_(k̄)` maximal in `G_(k̄)` (Mil15, Theorem 18.65;
+Bor91, 18.2, attribution), and that every `k`-torus maximal among the `k`-tori of `G`, such as the
+one Tau Ceti's `TauCeti.HopfIdeal.exists_isMaximalTorus` gives, is one: `T_K` is maximal in `G_K`
 for every field extension `K/k` (Mil15, Prop. 18.66). Prove that a surjective homomorphism
 `f : G → H` of such groups carries such a `T` onto a `k`-torus `f(T)` with `f(T)_(k̄)` maximal in
 `H_(k̄)` (Mil15, Prop. 18.24, over `k̄`).
