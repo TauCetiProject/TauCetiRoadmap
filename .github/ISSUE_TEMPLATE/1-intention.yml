@@ -137,6 +137,7 @@ body:
         - BoundsOnCodes
         - BraidedFusionAndModularData
         - BranchingProcessesAndRandomGraphs
+        - BranchingRandomWalks
         - BrauerOvalsAndMinimalGersgorinSets
         - BreuilKisinModules
         - BridgelandStability
@@ -211,6 +212,7 @@ body:
         - ComputabilityTheory
         - ComputationalNumberTheory
         - ConcreteFusionCategories
+        - CondensationInRandomTrees
         - ConditioningAndPerturbation
         - ConeComplexesAndSubdivisions
         - ConesOfRankKAndMonotoneFlows
@@ -748,6 +750,7 @@ body:
         - OrdinaryAutomorphicFormsAndModularityLifting
         - OrdinaryAutomorphicFormsAndModularityLiftingPartII
         - OrnsteinUhlenbeckSemigroup
+        - OrthogonalPolynomialsOnTheUnitCircle
         - OrthogonalTamagawaAndLatticeMass
         - OverconvergentAutomorphicForms
         - PACBayesBounds
@@ -812,6 +815,7 @@ body:
         - PositiveDefiniteSequencesAndToeplitzForms
         - PositiveMass
         - PositiveScalarCurvature
+        - PositiveSelfSimilarMarkovProcesses
         - PotentialAutomorphyDworkMotivesPartII
         - PotentialAutomorphyInfrastructure
         - PotentialAutomorphyInfrastructurePartII
@@ -876,6 +880,7 @@ body:
         - RandomTelegraphProcess
         - RandomTessellations
         - RandomWalkFluctuationTheory
+        - RandomWalksConditionedToStayPositive
         - RandomWalksOnFiniteGroups
         - RandomizedSmoothing
         - Rank24LatticeConstructions
