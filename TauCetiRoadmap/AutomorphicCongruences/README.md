@@ -1153,7 +1153,7 @@ The proof proceeds as follows. Twisting by canonical square roots of characters 
 
 - O[[x,y,z]] has Krull dimension 4. B = O[[x,y,z]][t]/(t² − x²) is finite free of rank 2 over O[[x,y,z]], a complete intersection and reduced (t² − x² = (t − x)(t + x) with distinct prime factors), but singular at its maximal ideal, since t² − x² lies in the square of the maximal ideal. O[t]/(t²) is finite flat over O and not reduced. Finite flatness gives neither regularity nor reducedness; both are proved separately.
 
-*Needs:* §3.1; LocalGaloisDeformationRings §§1.1, 3.4, 6.12, 8.3, F.2.5 and F.2.9; GlobalGaloisDeformations §§3.7 and 3.8; CompletedCohomologyAndLocalGlobalCompatibility §6.2; GL2ModularityLifting §§8.7 and 8.8; DeformationAndDerivedPatchingAlgebra §§3.1 and 3.4; Mathlib `IsRegularLocalRing`; Mathlib `IsReduced`.
+*Needs:* §3.1; SerreModularityByCompatibleSystems §S6.3; LocalGaloisDeformationRings §§1.1, 3.4, 6.12, 8.3, F.2.5 and F.2.9; GlobalGaloisDeformations §§3.7 and 3.8; CompletedCohomologyAndLocalGlobalCompatibility §6.2; GL2ModularityLifting §§8.7 and 8.8; DeformationAndDerivedPatchingAlgebra §§3.1 and 3.4; Mathlib `IsRegularLocalRing`; Mathlib `IsReduced`.
 
 ### 3.3 Classical points of good reduction type exist and are dense
 
