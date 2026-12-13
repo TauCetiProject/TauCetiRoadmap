@@ -52,10 +52,10 @@ and local inertia interfaces. The quantitative elliptic isogeny-degree theorem i
 not statable because the stable Faltings-height carrier is missing. The weight-two
 cup/Chern sign and Tate-module duality comparisons lack the normalized modular-unit
 symbols, their étale classes and the attached filtered de Rham eigenform line at
-the pins. README.md consumes PadicFamilies §§4.0.1–4.0.3 for the raw classes,
-raw reciprocity and CM comparison, KatoEulerSystems §2.0 for the labelled
-pushforward and KatoEulerSystems §5.3 for the reciprocity law of the class at
-conductor one; no roadmap module is imported here.
+the pins. README.md consumes KatoEulerSystems §§0.0, 2.0 and 3a.3–3a.4 for the
+classes and their reciprocity laws, §3.3 for the period and §7.9 for the rank-zero
+specialization, and ModularIwasawaMainConjecturesPartII §8.7a for the CM case;
+no roadmap module is imported here.
 -/
 
 noncomputable section
