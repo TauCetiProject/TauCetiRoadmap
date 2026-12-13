@@ -528,6 +528,40 @@ Schatten interpolation through the matrix identification.
   √N, consistent with the value 1 and showing that the bound is not sharp; the pairs (p_j,q_j)
   are interpolated together, never one exponent at a time.
 
+### 2.7 The strip Poisson formula and boundary estimates
+
+For the vertical strip, put
+`P(u,t) = sin(πu)/(2(cosh(πt)−cos(πu)))` for `0<u<1`. At `z=u+iv` the left and right
+boundary measures have densities `P(u,t−v)` and `P(1−u,t−v)` with respect to Lebesgue measure.
+Prove positivity, masses `1−u` and `u`, and membership in every `Lʳ(ℝ)`, `1≤r≤∞`.
+For every bounded continuous Banach-valued function on the closed strip, holomorphic inside,
+recover `f(z)` as the sum of the two Bochner integrals of `f(it)` and `f(1+it)` against these
+measures. Pull back normalized circle measure under the strip-to-disc map centred at z.
+The two ends of the strip correspond to points of circle measure zero, so radial approximation
+and bounded convergence suffice there. Apply continuous linear functionals for the vector formula.
+
+For an admissible bounded-boundary function on a complex Banach couple, write
+`bⱼ(t)=‖f(j+it)‖_(Eⱼ)`, `K₀=P(θ,·)`, `K₁=P(1−θ,·)` and `w₀=1−θ, w₁=θ`. Prove
+
+> `log ‖f(θ)‖_[E₀,E₁]_θ ≤ ∫ K₀ log b₀ + ∫ K₁ log b₁`.
+
+Use the extended logarithm at zero. Equivalently, replace each `log bⱼ` on the right by
+`log(bⱼ+ε)`, exponentiate and take the infimum over `ε>0`. A continuous majorant φ of the
+boundary logarithms on the circle bounds the logarithm of the interpolation norm by the circle
+average of φ. Near the two ends of the strip the majorants can be taken constant on arcs of
+arbitrarily small measure.
+[Harmonic majorants for the complex method](https://github.com/TauCetiProject/TauCeti/pull/56741)
+
+Jensen on the probability densities `Kⱼ/wⱼ` gives
+`‖f(θ)‖_[E₀,E₁]_θ ≤ (∫ K₀ b₀ / w₀)^w₀ (∫ K₁ b₁ / w₁)^w₁`.
+For `bⱼ∈L^(qⱼ)(ℝ)`, `1≤qⱼ≤∞`, Hölder and weighted AM–GM give the bound
+`‖K₀‖_(q₀′) ‖b₀‖_(q₀) + ‖K₁‖_(q₁′) ‖b₁‖_(q₁)`.
+
+*Needs:* §2.3; Mathlib disc Poisson formula, Bochner integration, Jensen and Hölder.
+
+**Check.** On the constant scalar couple, `f(z)=a^z` with `a>1` has boundary norms 1 and a.
+The logarithmic estimate is an equality, with value `θ log a` at θ.
+
 ### Examples
 
 - (L¹(M,τ),M) for M=M_d(ℂ): every interpolation space is M_d(ℂ) with a Schatten norm, and the
@@ -946,7 +980,7 @@ reduction `[[0,x],[x*,0]]` of nonselfadjoint elements; pass to arbitrary Haageru
 approximates a general finite algebra by matrix algebras. In `Suggested.lean`,
 `matrix_ball_carlen_lieb_low` and `matrix_ball_carlen_lieb_high` state the two inequalities on
 `CStarMatrix (Fin d) (Fin d) ℂ` with the gauge `matrixLpGauge`, for every d.
-*Needs:* §2.5, §3.3, §3.4, §5.3; CStarAlgebras C4; BanachSpaceTheory B2; Mathlib
+*Needs:* §2.5, §3.3, §3.4, §5.3; CStarAlgebras Layer 4; BanachSpaceTheory B2; Mathlib
 `UniformConvexSpace`; Ricard–Xu, §§1–2; Hiai, Propositions 5.11 and 11.26.
 
 **Checks.**
@@ -997,7 +1031,7 @@ the same norm `(∑‖a_k‖₂²)^(1/2)`. In `Suggested.lean`, on `CStarMatrix 
 `matrixLpGauge p x` is `tr(|x|^p)^(1/p)` with the unnormalized trace, `columnSquare a` and
 `rowSquare a` are the two square functions, and `rowColumnSumGauge p a` is the sum norm
 `inf_(a=b+c)(C_p(b)+R_p(c))`.
-*Needs:* §1.5, §2.5, §3.4, §4.3, §4.4; VonNeumannAlgebras Layer 2; CStarAlgebras C3 and C5;
+*Needs:* §1.5, §2.5, §3.4, §4.3, §4.4; VonNeumannAlgebras Layer 2; CStarAlgebras Layer 3 and Layer 5;
 Mathlib `CStarMatrix`, `CFC.sqrt`, `CFC.nnrpow`, `Matrix.trace`; Pisier–Xu 1997, §1.
 
 **Checks.**
@@ -1085,7 +1119,7 @@ Identify the commutative specialization with the classical scalar and Hilbert-sp
 Khintchine inequality. In `Suggested.lean`, `matrix_khintchine_one` states the inequality on
 `CStarMatrix (Fin d) (Fin d) ℂ` with `(√3)⁻¹·rowColumnSumGauge 1 a≤randomSumGauge 1 a≤rowColumnSumGauge 1 a`
 for every d, n and a.
-*Needs:* §2.1 (p=1 duality), §6.1, §6.2; CStarAlgebras C3; VonNeumannAlgebras V4.Core; Pisier,
+*Needs:* §2.1 (p=1 duality), §6.1, §6.2; CStarAlgebras Layer 3; VonNeumannAlgebras V4.Core; Pisier,
 GT, §9; Haagerup–Musat 2007, §2.
 
 **Checks.**
@@ -1524,6 +1558,9 @@ Item 9: the scalar Riesz–Thorin theorem.
 
 ## References
 
+- T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+  Lemmas C.2.9–C.2.10 and Corollary C.2.11, pp. 544–545, for the strip kernels and boundary
+  estimates in §2.7. [Published volume](https://doi.org/10.1007/978-3-319-48520-1)
 - Bergh–Löfström, *Interpolation Spaces: An Introduction*, Springer 1976 (cited by locator):
   §1.3 for Lorentz spaces; §§2.3 and 3.1 for couples and the K-functional; Theorems 3.1.2 and
   3.4.1 for the real method; §4.1 and Theorems 4.1.2, 4.3.1, 4.5.1 and 4.6.1 for the complex
