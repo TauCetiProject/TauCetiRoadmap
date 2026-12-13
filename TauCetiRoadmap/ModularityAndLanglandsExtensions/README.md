@@ -745,7 +745,7 @@ Proof route: symplectic induction, residual Dwork potential automorphy, BLGGT 2.
 
 ([BLGGT], Prop. 3.2.1 and proof pp.45–48; §1.5 gives `𝒢_n` and the polarized deformation problem.)
 
-*Needs:* [§2.14]; GGD, symplectic induction and dimension inequality; LGD, ordinary component rings; DeformationAndDerivedPatchingAlgebra Layers 7–9; the ordinary finiteness assertion in BLGGT 2.4.2 of [§2.2].
+*Needs:* [§2.14]; ArithmeticGaloisRepresentations §7.4, symplectic induction `𝒢_n → GSp_{2n}`; GGD, dimension inequality; LGD, ordinary component rings; DeformationAndDerivedPatchingAlgebra Layers 7–9; the ordinary finiteness assertion in BLGGT 2.4.2 of [§2.2].
 
 ### 2.16 Potentially diagonalizable polarized lifting
 
@@ -780,7 +780,7 @@ Proof route: symplectic induction and [§2.14], prescribed ordinary lifts [§2.1
 
 ([BLGGT], §3.3, Prop. 3.3.1, pp. 47–48.)
 
-*Needs:* AutomorphicGaloisRepresentationsPartII Layer AG2.0 (polarized Galois representation); §§2.2 and 2.14–2.15; GGD, symplectic induction.
+*Needs:* AutomorphicGaloisRepresentationsPartII Layer AG2.0 (polarized Galois representation); §§2.2 and 2.14–2.15; ArithmeticGaloisRepresentations §7.4, symplectic induction `𝒢_n → GSp_{2n}`.
 
 ### 2.18 Ordinary auxiliary primes with full residual elliptic image
 
@@ -1310,7 +1310,7 @@ Global lifts retain each theorem’s rational splitting/convergence/cuspidality.
 
 ### 3.2 Co-tempered Arthur packets and local intertwining comparisons
 
-The weighted orbital distributions are EndoscopicTransferAndUnitaryTraceComparison §2.17; the weighted fundamental lemma and the local and global stabilization of the distributions are its §§11.0a–11.0c; ordinary transfer is ET §§4.7, 4.10, 5.2 and 6.18 with AutomorphicSpectralTheory AS.6. This section owns the co-tempered packets and local intertwining relations of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, which those sections do not state.
+The weighted orbital distributions are EndoscopicTransferAndUnitaryTraceComparison §2.17; the weighted fundamental lemma and the local and global stabilization of the distributions are its §§11.0a–11.0c; ordinary transfer is ET §§4.7, 4.10, 5.2 and 6.18 with AutomorphicSpectralTheory Layer 6. This section owns the co-tempered packets and local intertwining relations of Atobe–Gan–Ichino–Kaletha–Mínguez–Shin, which those sections do not state.
 
 AGIKMS1.10.5: quasi-split odd SO,Sp,even orthogonal (outer conventions retained),U over nonarchimedean char-zero F. Assume1.10.4: endoscopic identities/LIR for tempered G-parameters and all strictly smaller standard dimensions. Co-tempered `ψ` gives a multiplicity-free Arthur packets satisfying two character identities. For co-tempered Levi `ψ_M=ψ_t⊕`⋯`⊕ψ_1⊕ψ_0` with irreducible conjugate-self-dual GL summands,and each irreducible induced `π`,
 `⟨ũ,π̃_M⟩R_P(w_u,π̃_M,ψ_M)|_π=⟨s_u,π⟩_ψ id`.
@@ -1371,7 +1371,7 @@ Route: Belt5.2/6.2’s exterior integral/local nonzero choices (2.2),entire in o
 
 ([Shahidi 1997](#reference-shahidi-1997), Thm. 1.1 p.312, even-rank proof §2 pp.313–317, odd-rank reduction §3 pp.317–320 and the completed functional equation Thm. 4.1 p.321; [Belt](#reference-belt-square), Thm. 2.2 p.5, proofs pp.30–32 and 36–37; Thm. 5.2 and proof pp.41–42, Thm. 6.2 p.45; [BCGP], proof of Lemma 8.3.2, p.247.)
 
-*Needs:* AutomorphicLFunctionsAndLocalFactors Layer AL.4, unramified L-group factors, and AutomorphicLFunctionsAndLocalFactors Layer AL.3, Rankin–Selberg continuation/poles; SR, normalized induction and meromorphic intertwiners; AutomorphicSpectralTheory, Eisenstein-series functional equations. The integral continuation comparison is owned here; AutomorphicLFunctionsAndLocalFactors Layer AL.4 supplies its unramified Euler factors.
+*Needs:* AutomorphicLFunctionsAndLocalFactors Layer AL.4, unramified L-group factors, and AutomorphicLFunctionsAndLocalFactors Layer AL.3, Rankin–Selberg continuation/poles; SR, normalized induction; AutomorphicSpectralTheory §2.1, meromorphic local intertwiners; AutomorphicSpectralTheory, Eisenstein-series functional equations. The integral continuation comparison is owned here; AutomorphicLFunctionsAndLocalFactors Layer AL.4 supplies its unramified Euler factors.
 
 ### 3.4 Symplectic and orthogonal type of a self-dual cuspidal representation
 
@@ -3114,9 +3114,9 @@ SerreModularityByCompatibleSystems, Layer S7, supplies rational weight-one desce
 
 #### Trace formula and intertwining inputs
 
-Import AutomorphicSpectralTheory AS.6 invariant trace formula,ET§§4.7/4.10 ordinary transfer/twisted FL,5.2 GL Rankin–Selberg normalization,6.18 elliptic stabilization,§§11.0a–11.0c weighted fundamental lemma and weighted stabilization,and the classifications of §§11.0d–11.0h and 11.2–11.4. §3.2 adds co-tempered intertwining. Each classification retains any additional inner-form/archimedean input;quasi-split nonarchimedean results do not supply it.
+Import AutomorphicSpectralTheory Layer 6 invariant trace formula,ET§§4.7/4.10 ordinary transfer/twisted FL,5.2 GL Rankin–Selberg normalization,6.18 elliptic stabilization,§§11.0a–11.0c weighted fundamental lemma and weighted stabilization,and the classifications of §§11.0d–11.0h and 11.2–11.4. §3.2 adds co-tempered intertwining. Each classification retains any additional inner-form/archimedean input;quasi-split nonarchimedean results do not supply it.
 
-*Needs:* AutomorphicSpectralTheory AS.6; EndoscopicTransferAndUnitaryTraceComparison §§4.7, 4.10, 5.2, 6.18, 11.0a–11.0h and 11.2–11.4; [§3.2].
+*Needs:* AutomorphicSpectralTheory Layer 6; EndoscopicTransferAndUnitaryTraceComparison §§4.7, 4.10, 5.2, 6.18, 11.0a–11.0h and 11.2–11.4; [§3.2].
 
 #### The classification input for the symplectic branch
 
