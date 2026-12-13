@@ -1246,19 +1246,7 @@ as `narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one` and
 primes, which is `μ` for a fundamental discriminant); for such `Δ` the milestone is the
 comparison, through `maximalOrderNarrowPicEquiv`, of the genus of 3F and of B2's `NarrowPic` of
 the maximal order with these genus characters. The
-non-fundamental orders with `Δ > 0` are proved here along the four steps. *Needs:* 3C, 3F, B4;
-the native dictionary and composition laws above; Mathlib `jacobiSym.quadratic_reciprocity`
-(step 1) and `Nat.forall_exists_prime_gt_and_eq_mod` (step 2); for step 3, T
-`exists_eq_smul_reflected_iff_picClass_sq_eq_one` and
-`exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one` (the ambiguous classes are the classes of
-order at most 2), `specialOrthogonalGroupEquivNormOneUnits`,
-`card_specialOrthogonalGroup_of_binaryDiscriminant_neg` and
-`infinite_specialOrthogonalGroup_of_binaryDiscriminant_pos_of_not_isSquare`, and Mathlib
-`isCyclic_subgroup_units` and `Subgroup.dense_or_isCyclic` (the structure of `SO(f)`);
-for fundamental `Δ`, T `isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one`,
-`mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff`,
-`narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`, `natCard_narrowClassGroup_sq_eq_one_eq_two_pow`
-and `maximalOrderNarrowPicEquiv`.
+non-fundamental orders with `Δ > 0` are proved here along the four steps.
 
 **Checks (nonsquare branch).**
 
@@ -1367,7 +1355,18 @@ elementary law from B2, and its class set is a type of its own.
 
 *Needs:* §3C, §3F, §B2, §B4, §B6; Tau Ceti `posDefProperClassToPic_mk_mul_of_united`,
 `properClassToNarrowPic_mk_mul_of_united`, `exists_smul_splitTriangularForm_eq_iff`,
-`splitProperClassEquivUnits`, `ringClassArtinEquiv`, `posDefProperClassEquivGal`.
+`splitProperClassEquivUnits`, `ringClassArtinEquiv`, `posDefProperClassEquivGal`; Mathlib
+`jacobiSym.quadratic_reciprocity` (step 1) and `Nat.forall_exists_prime_gt_and_eq_mod` (step 2);
+for step 3, Tau Ceti `exists_eq_smul_reflected_iff_picClass_sq_eq_one` and
+`exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one` (the ambiguous classes are the classes of
+order at most 2), `specialOrthogonalGroupEquivNormOneUnits`,
+`card_specialOrthogonalGroup_of_binaryDiscriminant_neg` and
+`infinite_specialOrthogonalGroup_of_binaryDiscriminant_pos_of_not_isSquare`, and Mathlib
+`isCyclic_subgroup_units` and `Subgroup.dense_or_isCyclic` (the structure of `SO(f)`);
+for fundamental `Δ`, Tau Ceti `isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one`,
+`mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff`,
+`narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`, `natCard_narrowClassGroup_sq_eq_one_eq_two_pow`
+and `maximalOrderNarrowPicEquiv`.
 
 ### B4. Automorphisms, ambiguous classes, and the Pell criterion (native)
 
@@ -1626,11 +1625,7 @@ the full class number in place of `h⁺`: an ambiguous proper class is one full 
 `|O(M)| = 2w` and a pair of inverse non-ambiguous proper classes is one full class with
 `|O(M)| = w` (B4), and with `a` ambiguous classes `h(gen L) = (h⁺(gen L) + a)/2` (the native
 `properClassNumber_add_card_eq_two_mul_classNumber`), so it is `h⁺`, not `h`, that appears in the
-mass. *Needs:* T `properMass`, `card_specialOrthogonalGroup_of_binaryDiscriminant_neg`,
-`SameGenus.determinant_eq`, `IsPosDef.finite_genusClasses`, `properMass_eq_two_mul_mass`; L B1
-for the order.
-
-*Needs:* §B1.
+mass.
 
 For `A₂` this gives `Δ = −3`, `w = 6`, `h⁺ = 1` with the principal class ambiguous, so
 `h = 1`, `|O(A₂)| = 12` and `m = 1/12`. The genus of `!![4, 1; 1, 6]` separates the two
@@ -1639,6 +1634,9 @@ the two classes are `!![2, 1; 1, 12]` with `|O| = 4` and `!![4, 1; 1, 6]` with `
 and `m = 1/4 + 1/2 = 3/4 = h⁺/(2w)`, whereas `h/(2w)` would give `1/2`. These values are in
 the Conway–Sloane normalization of equation (1) that the successor's 7H uses in rank 2, so the
 two documents cannot drift apart on the rank-2 constant.
+
+*Needs:* §B1, §B4; Tau Ceti `properMass`, `card_specialOrthogonalGroup_of_binaryDiscriminant_neg`,
+`SameGenus.determinant_eq`, `IsPosDef.finite_genusClasses`, `properMass_eq_two_mul_mass`.
 
 ### Examples
 
@@ -1651,11 +1649,11 @@ two documents cannot drift apart on the rank-2 constant.
 | B1 | native (`binaryNormForm`, `binaryContent`, `binaryDiscriminant`, `binaryProperClass`, `binaryOrder`, `binaryNumberFieldOrder`, `binaryOrderEquivProductOfSq`); no prerequisites here |
 | B2 | T `scale`, `binaryProperClass`, `posDefProperClassEquivPic`, `properClassEquivNarrowPic`, `SplitProperClass`, `splitProperClassEquivUnits`; L B1 |
 | B3 | T `posDefProperClassToPic_mk_mul_of_united`, `properClassToNarrowPic_mk_mul_of_united`, `exists_smul_splitTriangularForm_eq_iff`, `splitProperClassEquivUnits`, `ringClassArtinEquiv`, `posDefProperClassEquivGal`; for fundamental `Δ` also T `isSquare_iff_forall_genusCharFunNarrowClassGroupHom_eq_one`, `mem_range_genusCharFunElementaryTwoQuotientFamilyLinearMap_iff`, `narrowTwoRank_eq_ncard_ramifiedPrimes_sub_one`, `natCard_narrowClassGroup_sq_eq_one_eq_two_pow`, `maximalOrderNarrowPicEquiv`; M `jacobiSym.quadratic_reciprocity`, `Nat.forall_exists_prime_gt_and_eq_mod` (the bound and the realization of the genus characters); T `exists_eq_smul_reflected_iff_picClass_sq_eq_one`, `exists_eq_smul_reflected_iff_narrowPicClass_sq_eq_one`, `specialOrthogonalGroupEquivNormOneUnits`, `card_specialOrthogonalGroup_of_binaryDiscriminant_neg`, `infinite_specialOrthogonalGroup_of_binaryDiscriminant_pos_of_not_isSquare` and M `isCyclic_subgroup_units`, `Subgroup.dense_or_isCyclic` (the count `#C[2] = 2^{μ−1}` of ambiguous classes, step 3); L 3C, 3F, B2, B4 for the genus; L B6 for the split torus quotient; no split ring class field, and none is formable |
-| B4 | native (`specialOrthogonalGroupEquivNormOneUnits`, `index_specialOrthogonalGroup_eq_two_iff_reflected`, `IsPosDef.index_specialOrthogonalGroup_eq_two_iff_picClass_sq_eq_one`, `index_specialOrthogonalGroup_eq_two_iff_narrowPicClass_sq_eq_one`); no prerequisites here |
+| B4 | native (`specialOrthogonalGroupEquivNormOneUnits`, `index_specialOrthogonalGroup_eq_two_iff_reflected`, `IsPosDef.index_specialOrthogonalGroup_eq_two_iff_picClass_sq_eq_one`, `index_specialOrthogonalGroup_eq_two_iff_narrowPicClass_sq_eq_one`); L B1, B2 for the statement |
 | B5 | T `posDefProperClass_mk_primitiveReducedForms_bijective`, `picClass_primitiveReducedForms_bijective`, `lagrangeReducedForms`, `exists_finset_forall_exists_smul_mem`, `splitProperClassEquivUnits`, `finite_pic`, `NumberFieldOrder.finite_narrowPic`, `properClassEquivNarrowPic` (the transport of the cycle count to `NarrowPic`); L B2; the reduction step `ρ` and the cycle theorem of indefinite reduced forms are proved in B5 |
 | B6 | M `ℤ_[p]`, `ℚ_[p]`, `LinearMap.BilinForm.baseChange`; L 3A, B4 |
 | B7 | M `MeasureTheory.Measure.haar`; T `RestrictedProductGroup`, `CompactOpenSubgroups`, `integralSubgroup`, `isCompact_integralSubgroup`, `rationalDiagonal`; L B3, B4, B5, B6 |
-| B8 | T `properMass`, `properMass_eq_two_mul_mass`, `card_specialOrthogonalGroup_of_binaryDiscriminant_neg`, `SameGenus.determinant_eq`, `IsPosDef.finite_genusClasses`; L B1 |
+| B8 | T `properMass`, `properMass_eq_two_mul_mass`, `card_specialOrthogonalGroup_of_binaryDiscriminant_neg`, `SameGenus.determinant_eq`, `IsPosDef.finite_genusClasses`; L B1, B4 |
 
 ## Layer 4: classes, spinor genera, and neighbors
 
