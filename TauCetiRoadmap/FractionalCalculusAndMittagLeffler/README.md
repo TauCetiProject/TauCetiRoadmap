@@ -38,8 +38,11 @@ the two derivatives are built from it, the Mittag-Leffler function is then the e
 of the equations they define, and complete monotonicity comes last because it needs the
 Laplace-transform and Bernstein-function theory of Tau Ceti.
 
-The nearest roadmaps and library areas are these. Tau Ceti supplies the complete-monotonicity
-and Bernstein–Widder theory that Layer 6 uses.
+The nearest roadmaps and library areas are these. Tau Ceti supplies the Riemann–Liouville
+integral itself with its power rule, the Laplace-transform predicate with the transform of a
+derivative and the complex Gamma–Laplace integral, which Layers 1, 3 and 4 use, and the
+complete-monotonicity and Bernstein–Widder theory that Layer 6 uses; its Weyl fractional integral,
+taken from `+∞`, is a different operator.
 [AsymptoticExpansions](../AsymptoticExpansions/README.md) §9.3 expands the same integral
 `I^μ f(x)` as `x → ∞`; nothing passes between the two roadmaps.
 [HardyHilbertAndCarlemanInequalities](../HardyHilbertAndCarlemanInequalities/README.md)
@@ -52,9 +55,9 @@ here is its formula 10.46.3, the Mittag-Leffler function.
 [SecondKindIntegralEquations](../SecondKindIntegralEquations/README.md) §6.2 solves weakly
 singular Volterra equations with continuous data; §5.2 here gives the explicit resolvent of the
 constant-coefficient Abel kernel for `L¹` data.
-[ArithmeticDirichletSeriesPartII][ads2] §§0.1–0.1a supplies the Laplace-transform predicate and
-the transform of a derivative, and [AnalyticNumberTheoryPartII][ant2] §4.5c the complex
-Gamma–Laplace integral; Layers 1, 3 and 4 state their Laplace rules with them.
+[ArithmeticDirichletSeriesPartII][ads2] §§0.1–0.1a and [AnalyticNumberTheoryPartII][ant2]
+§4.5c specify the Laplace-transform predicate, the transform of a derivative and the complex
+Gamma–Laplace integral that this roadmap takes from Tau Ceti.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
 `sorry`, the headlines below that carry a Lean name, each with every conclusion this README
@@ -67,22 +70,23 @@ Suggested home: `TauCeti/Analysis/FractionalCalculus/` for Layers 1–3 and 5, a
 
 ## How to read the build
 
-Layer 1 is the Riemann–Liouville integral: Fubini and the Beta integral give the semigroup law,
-and the convolution structure gives the Laplace rule. Layer 2 defines the Riemann–Liouville
-derivative from Layer 1 and the Lebesgue differentiation theorem. Layer 3 defines the Caputo
-derivative by subtracting a Taylor polynomial and relates it to Layers 1 and 2. Layer 4 is the
-Mittag-Leffler function as a power series, with termwise Laplace transforms and termwise
-fractional integrals from Layer 1. Layer 5 solves the linear equations with Layers 3 and 4.
-Layer 6 proves complete monotonicity from Layer 4 and Tau Ceti's Bernstein–Widder theory. Each
-subsection has bold headlines with a Lean name, a locator with its printed page or a proof route,
-and a *Needs:* line; each layer ends with **Checks.** and *Dependencies*.
+Layer 1 is the theory of Tau Ceti's Riemann–Liouville integral: Fubini and the Beta integral give
+the semigroup law, and the convolution structure gives the Laplace rule. Layer 2 defines the
+Riemann–Liouville derivative from Layer 1 and the Lebesgue differentiation theorem. Layer 3 defines
+the Caputo derivative by subtracting a Taylor polynomial and relates it to Layers 1 and 2. Layer 4
+is the Mittag-Leffler function as a power series, with termwise Laplace transforms and termwise
+fractional integrals from Layer 1. Layer 5 solves the linear equations with Layers 3 and 4. Layer 6
+proves complete monotonicity from Layer 4 and Tau Ceti's Bernstein–Widder theory. Each subsection
+has bold headlines with a Lean name, a locator with its printed page or a proof route, and a
+*Needs:* line; each layer ends with **Checks.** and *Dependencies*.
 
 ## Conventions
 
 - **Base point and orders.** All operators have base point `0`. Orders are real. Statements about
   derivatives are made at points `x > 0`, almost everywhere on `(0, T]`, or on `(0, T)`; the value
   at `0` is never used. Data are functions on `ℝ` whose values on `(-∞, 0]` are irrelevant.
-- **The Riemann–Liouville integral** is `fractionalIntegral`,
+- **The Riemann–Liouville integral** is Tau Ceti's `TauCeti.fractionalIntegral`
+  (`TauCeti/Analysis/MellinTransform/FractionalIntegral.lean`),
   `I^μ g(x) = Γ(μ)⁻¹ ∫₀^x (x − t)^(μ−1) g(t) dt`, for functions valued in a real normed space.
   Mathlib's `Real.Gamma 0 = 0` and `0⁻¹ = 0` make `I^0 g = 0` the junk value; every theorem about
   `I^μ` assumes `μ > 0`, and the derivatives below never call `I^0`.
@@ -100,10 +104,11 @@ and a *Needs:* line; each layer ends with **Checks.** and *Dependencies*.
   and `z^k / 0 = 0`, which is the value `0` of `1/Γ`; with this reading every identity of Layer 4
   holds for all complex `β`, as in the sources. `E_α` is `mittagLeffler α 1`. For real arguments
   the value is real and Layer 6 states facts about its real part.
-- **Laplace transforms** use the predicate `HasLaplace` of [ArithmeticDirichletSeriesPartII][ads2]
-  §0.1: `HasLaplace f s z` says that `t ↦ exp(−s t) f(t)` is integrable on `(0, ∞)` with integral
-  `z`. A Laplace rule is
-  stated as an implication between such predicates, with explicit half-planes. Complex powers
+- **Laplace transforms** use Tau Ceti's predicate `TauCeti.HasLaplace`
+  (`TauCeti/Analysis/LaplaceTransform/Basic.lean`; the predicate of
+  [ArithmeticDirichletSeriesPartII][ads2] §0.1): `HasLaplace f s z` says that `t ↦ exp(−s t) f(t)`
+  is integrable on `(0, ∞)` with integral `z`. A Laplace rule is stated as an implication between
+  such predicates, with explicit half-planes. Complex powers
   `s^w` are Mathlib's principal `cpow`; for `Re s > 0` it satisfies `s^(a+b) = s^a s^b`.
 - **Real and complex parameters.** Diethelm states Theorems 4.3 and 7.2 for real `λ` and
   Theorem 7.1 for real `s`; the statements here take complex `λ`, `β` and `s`, and the cited
@@ -155,16 +160,15 @@ it is finite, so Fubini applies at that `x` and the identity holds there. No con
   `‖I^μ f(x)‖ ≤ M x^μ / Γ(μ + 1)` on `[0, T]` (Diethelm, proof of Theorem 2.2, p. 15, for the
   continuity; the bound is the proof route below).
 
-- Target in prose: the power rule `I^μ t^β = Γ(β + 1)/Γ(β + μ + 1) x^(β+μ)` for `μ > 0`,
-  `β > −1` and `x > 0` (Diethelm, Example 2.1, p. 20).
+- Consumed, not restated: the power rule `I^μ t^β = Γ(β + 1)/Γ(β + μ + 1) x^(β+μ)` for `μ > 0`,
+  `β > −1` and `x > 0` (Diethelm, Example 2.1, p. 20) is Tau Ceti's
+  `TauCeti.fractionalIntegral_rpow`.
 
 *Proof route.* Substitute `t = x u`: `I^μ f(x) = x^μ Γ(μ)⁻¹ ∫₀¹ (1 − u)^(μ−1) f(x u) du`, which is
 continuous in `x` by dominated convergence with the integrable majorant `M (1 − u)^(μ−1)`; the
-bound is the same majorant with `∫₀¹ (1 − u)^(μ−1) du = 1/μ` and `μ Γ(μ) = Γ(μ + 1)`. Power rule:
-the same substitution gives `x^(β+μ) Γ(μ)⁻¹ B(β + 1, μ)`, and
-`B(β + 1, μ) = Γ(β + 1) Γ(μ)/Γ(β + μ + 1)` (`Complex.Gamma_mul_Gamma_eq_betaIntegral`).
+bound is the same majorant with `∫₀¹ (1 − u)^(μ−1) du = 1/μ` and `μ Γ(μ) = Γ(μ + 1)`.
 
-*Needs:* Mathlib dominated convergence and the Beta integral.
+*Needs:* Mathlib dominated convergence.
 
 ### 1.3 The Laplace rule
 
@@ -173,17 +177,18 @@ the same substitution gives `x^(β+μ) Γ(μ)⁻¹ B(β + 1, μ)`, and
   real `s`; Evangelista–Lenzi, (2.28), p. 63).
 - Consumed, not restated: the complex power rule
   `∫₀^∞ t^(w−1) e^(−st) dt = Γ(w) s^(−w)`, absolutely convergent, for `Re w > 0` and `Re s > 0`,
-  is [AnalyticNumberTheoryPartII][ant2] §4.5c (there `Γ(w) exp(−w Log s)`, which is `Γ(w) s^(−w)`
-  with Mathlib's principal `cpow`); the rule for derivatives, `HasLaplace f′ s (s F − f(0))` for
-  `f` continuous at `0` from the right and differentiable on `(0, ∞)` with `HasLaplace f s F` and
-  `t ↦ e^(−st) f′(t)` integrable on `(0, ∞)`, is ArithmeticDirichletSeriesPartII §0.1a.
+  is Tau Ceti's `Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos` with
+  `Complex.integrableOn_cpow_mul_exp_neg_mul_Ioi` (Mathlib's principal `cpow`); the rule for
+  derivatives, `HasLaplace f′ s (s F − f(0))` for `f` continuous at `0` from the right and
+  differentiable on `(0, ∞)` with `HasLaplace f s F` and `t ↦ e^(−st) f′(t)` integrable on
+  `(0, ∞)`, is Tau Ceti's `TauCeti.hasLaplace_deriv`.
 
 *Proof route.* `I^α f` is the convolution on `(0, ∞)` of `f` with `g(t) = t^(α−1)/Γ(α)`, whose
 Laplace transform is `s^(−α)` for `Re s > 0`. Tonelli applied to `e^(−t Re s) |f| * g` gives
 the integrability, and Fubini on `0 < u < t` gives the value.
 
-*Needs:* 1.1; AnalyticNumberTheoryPartII §4.5c; ArithmeticDirichletSeriesPartII §0.1; Mathlib
-Fubini–Tonelli.
+*Needs:* 1.1; Tau Ceti `Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos`,
+`TauCeti.HasLaplace`; Mathlib Fubini–Tonelli.
 
 **Checks.**
 
@@ -195,8 +200,8 @@ Fubini–Tonelli.
   `1.1768851872…`; at `μ = 1/2`, `x = 1` the value is `2/√π = 1.1283791670…`.
 - The semigroup law at `μ = 0.3`, `ν = 0.5`, `g(t) = e^t cos 3t`, `x = 1.2`: both sides are
   `−1.2237344772…`.
-- The power rule of §1.2
-  `I^μ t^β = Γ(β + 1)/Γ(β + μ + 1) x^(β+μ)` at `μ = 0.3`, `β = −0.4`, `x = 1.2`: both sides are
+- The power rule `TauCeti.fractionalIntegral_rpow`,
+  `I^μ t^β = Γ(β + 1)/Γ(β + μ + 1) x^(β+μ)`, at `μ = 0.3`, `β = −0.4`, `x = 1.2`: both sides are
   `1.3683771322…`.
 - The Laplace rule at `α = 0.4`, `f = cos`, `s = 1.5 + 0.8i`: `𝓛[I^α cos](s)`, by quadrature of
   `e^(−st) I^α cos(t)` over `(0, ∞)` with `I^α cos` from the incomplete Gamma function, and
@@ -210,9 +215,8 @@ Fubini–Tonelli.
 
 ### Dependencies
 
-Mathlib's Fubini–Tonelli, dominated convergence, the Beta and Gamma integrals;
-ArithmeticDirichletSeriesPartII §0.1 (the predicate `HasLaplace`) and AnalyticNumberTheoryPartII
-§4.5c (the complex power rule).
+Mathlib's Fubini–Tonelli, dominated convergence, the Beta and Gamma integrals; Tau Ceti's
+`TauCeti.fractionalIntegral`, `TauCeti.HasLaplace` and the complex Gamma–Laplace integral.
 
 ## Layer 2: The Riemann–Liouville derivative
 
@@ -229,12 +233,13 @@ ArithmeticDirichletSeriesPartII §0.1 (the predicate `HasLaplace`) and AnalyticN
   p. 28; Gorenflo–Kilbas–Mainardi–Rogosin, (E.3.9), p. 335).
 
 *Proof route.* Integer order: `I^1 f = ∫₀^x f` and the fundamental theorem of calculus give
-`D^(n+1) I^1 f = D^n f` on `(0, ∞)`. Power rule: the power rule of §1.2 for `I^(m−α)` gives
+`D^(n+1) I^1 f = D^n f` on `(0, ∞)`. Power rule: `TauCeti.fractionalIntegral_rpow` for `I^(m−α)`
+gives
 `Γ(β + 1)/Γ(β + 1 + m − α) x^(β+m−α)`, and `m` derivatives multiply by the falling factorial
 `Γ(β + 1 + m − α)/Γ(β + 1 − α)`, which is `0` exactly when `β + 1 − α` is a non-positive
 integer.
 
-*Needs:* 1.1, 1.2 (the power rule).
+*Needs:* 1.1; Tau Ceti `TauCeti.fractionalIntegral_rpow`.
 
 ### 2.2 Inverse laws
 
@@ -343,13 +348,13 @@ Taylor's formula.
   p. 338, case `m = 1`).
 
 *Proof route.* By §3.1, `D_*^α f = I^(m−α) f^(m)`, so §1.3 gives `s^(α−m) 𝓛[f^(m)]`, and the
-rule for derivatives of ArithmeticDirichletSeriesPartII §0.1a, applied to `f^(k)` for `k < m`,
+rule for derivatives `TauCeti.hasLaplace_deriv`, applied to `f^(k)` for `k < m`,
 gives `s^m F − ∑ s^(m−1−k) f^(k)(0)`. Its hypotheses hold at each step with `E = ℂ`: `f^(k)` is
 continuous on `[0, ∞)` and has derivative `f^(k+1)` on `(0, ∞)`, and for `Re s > σ` the bound
 `|e^(−st) f^(j)(t)| ≤ e^(−σt) |f^(j)(t)|` makes `e^(−st) f^(j)` integrable for every `j ≤ m`.
 For `α = m`, `D_*^m f = f^(m)` on `(0, ∞)` and the second step alone suffices.
 
-*Needs:* 1.3, 3.1; ArithmeticDirichletSeriesPartII §0.1a.
+*Needs:* 1.3, 3.1; Tau Ceti `TauCeti.hasLaplace_deriv`.
 
 **Checks.**
 
@@ -370,7 +375,7 @@ For `α = m`, `D_*^m f = f^(m)` on `(0, ∞)` and the second step alone suffices
 
 ### Dependencies
 
-Layers 1 and 2; ArithmeticDirichletSeriesPartII §0.1a (§3.3); Mathlib's Taylor formula and
+Layers 1 and 2; Tau Ceti's `TauCeti.hasLaplace_deriv` (§3.3); Mathlib's Taylor formula and
 `iteratedDerivWithin`.
 
 ## Layer 4: The Mittag-Leffler function
@@ -445,14 +450,15 @@ an entire function exists in Mathlib, so the two bounds are stated directly.
   (Gorenflo–Kilbas–Mainardi–Rogosin, Lemma 3.24, p. 49, and (3.7.44), p. 50), the case `β = 1`,
   `μ = α` of the previous headline combined with the first recurrence of §4.1.
 
-*Proof route.* Termwise: the complex power rule of AnalyticNumberTheoryPartII §4.5c,
+*Proof route.* Termwise: the complex power rule
+`Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos`,
 `∫₀^∞ e^(−st) t^(w−1) dt = Γ(w) s^(−w)` for `Re w > 0`, `Re s > 0`, summed against
 `λ^k / Γ(αk + β)`, gives `∑ λ^k s^(−αk−β) = s^(α−β)/(s^α − λ)`, because `|λ| < |s|^α`. Summability
 uses the same product bound for `|Γ(αk + β)|`. The fractional integral is termwise the
 complex power rule `I^μ t^(w−1) = Γ(w)/Γ(w + μ) x^(w+μ−1)`, the Beta integral at complex `w`.
 
-*Needs:* 1.1, 4.1; AnalyticNumberTheoryPartII §4.5c; Mathlib's Beta integral
-`Complex.Gamma_mul_Gamma_eq_betaIntegral`.
+*Needs:* 1.1, 4.1; Tau Ceti `Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos`; Mathlib's Beta
+integral `Complex.Gamma_mul_Gamma_eq_betaIntegral`.
 
 **Checks.**
 
@@ -484,7 +490,8 @@ complex power rule `I^μ t^(w−1) = Γ(w)/Γ(w + μ) x^(w+μ−1)`, the Beta in
 
 ### Dependencies
 
-Layer 1; Mathlib's complex Gamma function, Stirling's formula and power series.
+Layer 1; Tau Ceti's complex Gamma–Laplace integral; Mathlib's complex Gamma function, Stirling's
+formula and power series.
 
 ## Layer 5: Fractional relaxation and the Abel–Volterra equation
 
@@ -666,7 +673,7 @@ two continuous densities agree at every `t > 0`.
 *Needs:* 4.3, 6.1 (for the prose target); Tau Ceti's
 `TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`,
 `TauCeti.Contour.classicalResidueTheorem_nullHomologous` and
-`TauCeti.Contour.isNullHomologous_of_starConvex`; Mathlib's Tonelli theorem.
+`AbsolutelyContinuousOnInterval.isNullHomologous_of_starConvex`; Mathlib's Tonelli theorem.
 
 **Checks.**
 
@@ -723,27 +730,30 @@ in `Suggested.lean` is proved.
 
 Owned here:
 
-- the Riemann–Liouville integral `fractionalIntegral`, the Riemann–Liouville derivative
-  `riemannLiouvilleDeriv`, the Caputo derivative `caputoDeriv` and the Mittag-Leffler function
-  `mittagLeffler`;
-- the semigroup, continuity, power and Laplace theorems for the Riemann–Liouville integral
-  (Layer 1);
+- the Riemann–Liouville derivative `riemannLiouvilleDeriv`, the Caputo derivative `caputoDeriv`
+  and the Mittag-Leffler function `mittagLeffler`;
+- the integrability, semigroup, continuity and Laplace theorems for the Riemann–Liouville
+  integral (Layer 1);
 - the calculus of the two derivatives (Layers 2 and 3), the function theory of `E_{α,β}`
   (Layer 4), the linear equations (Layer 5) and complete monotonicity (Layer 6).
 
 **Not owned here.**
 
-- Formalized in Tau Ceti and consumed: completely monotone functions with their
+- Formalized in Tau Ceti and consumed: the Riemann–Liouville integral `TauCeti.fractionalIntegral`
+  with its power rule, the Laplace-transform predicate `TauCeti.HasLaplace` with the transform of
+  a derivative, the complex Gamma–Laplace integral, completely monotone functions with their
   closure under negative derivatives, the complete monotonicity of Laplace transforms of measures
   with finite moments and the uniqueness of Laplace transforms of finite measures, Bernstein
   functions, the Bernstein–Widder theorem, and the residue theorem (see *Exact supplier
-  contracts*).
-- [ArithmeticDirichletSeriesPartII][ads2] §0.1 owns the Laplace-transform predicate `HasLaplace`
-  with its API, and §0.1a the transform of a derivative; this roadmap uses the predicate (a
-  verbatim local copy in `Suggested.lean`) and owns only the Laplace rules of `I^α` (§1.3), of the
-  Caputo derivative (§3.3) and of `t^(β−1) E_{α,β}(λ t^α)` (§4.3).
-- [AnalyticNumberTheoryPartII][ant2] §4.5c owns the complex Gamma–Laplace integral
-  `∫₀^∞ t^(w−1) e^(−st) dt = Γ(w) s^(−w)`, the complex power rule used in §§1.3 and 4.3.
+  contracts*). This roadmap owns only the Laplace rules of `I^α` (§1.3), of the Caputo derivative
+  (§3.3) and of `t^(β−1) E_{α,β}(λ t^α)` (§4.3).
+- Tau Ceti's Weyl fractional integral `TauCeti.weylFractionalIntegral`,
+  `W^a g(c) = Γ(a)⁻¹ ∫_c^∞ (w − c)^(a−1) g(w) dw`, is taken from `+∞`, with its semigroup law and
+  inversion for continuous data vanishing to the right of a point; it is a different operator from
+  `I^μ`, whose base point is `0`, and none of its results is restated here.
+- [ArithmeticDirichletSeriesPartII][ads2] §§0.1–0.1a and [AnalyticNumberTheoryPartII][ant2] §4.5c
+  specify the Laplace-transform predicate, the transform of a derivative and the complex
+  Gamma–Laplace integral; this roadmap takes them from Tau Ceti.
 - [AsymptoticExpansions](../AsymptoticExpansions/README.md) §9.3 owns the asymptotic expansions of
   `I^μ f(x)` as `x → ∞` (DLMF 2.6.33–2.6.47).
 - [HardyHilbertAndCarlemanInequalities](../HardyHilbertAndCarlemanInequalities/README.md) §2.2
@@ -787,13 +797,32 @@ Owned here:
 
 ### From Tau Ceti
 
+- `TauCeti.fractionalIntegral` and `TauCeti.fractionalIntegral_rpow`
+  (`TauCeti/Analysis/MellinTransform/FractionalIntegral.lean`, imported by `Suggested.lean`): the
+  Riemann–Liouville integral `I^μ g(x) = Γ(μ)⁻¹ ∫₀^x (x − t)^(μ−1) g(t) dt` and its power rule
+  `I^μ t^β = Γ(β + 1)/Γ(β + μ + 1) x^(β+μ)` for `μ > 0`, `β > −1`, `x > 0`. Used throughout; the
+  power rule in §2.1.
+- `TauCeti.HasLaplace` and `TauCeti.hasLaplace_deriv`
+  (`TauCeti/Analysis/LaplaceTransform/Basic.lean`, imported): for `f : ℝ → E` with
+  `NormedSpace ℝ E` and `SMul ℂ E`, `s : ℂ`, `z : E` and a measure `μ` with default
+  `volume.restrict (Ioi 0)`, `HasLaplace f s z μ` is the conjunction of the integrability of
+  `t ↦ exp(−s t) • f t` with respect to `μ` and `∫ exp(−s t) • f t ∂μ = z`; and, for a complex
+  Banach space `E` and every complex `s`, if `f` is continuous at `0` from the right, has
+  derivative `f′(t)` at every `t > 0`, `HasLaplace f s z` holds and `t ↦ e^(−st) • f′(t)` is
+  integrable on `(0, ∞)`, then `HasLaplace f′ s (s • z − f(0))`. Used in §§1.3, 3.3, 4.3; the
+  derivative rule in §3.3 with `E = ℂ`.
+- `Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos` and
+  `Complex.integrableOn_cpow_mul_exp_neg_mul_Ioi`
+  (`TauCeti/Analysis/SpecialFunctions/Gamma/IntegralComplexRate.lean`): for `Re w > 0` and
+  `Re s > 0`, `t ↦ t^(w−1) e^(−st)` is integrable on `(0, ∞)` with integral `Γ(w) s^(−w)`. Used
+  in §1.3 for the kernel `t^(α−1)/Γ(α)` and termwise in §4.3.
 - `TauCeti.IsCompletelyMonotone`, `TauCeti.IsCompletelyMonotoneOnIoi`,
   `TauCeti.IsContinuousCompletelyMonotoneOnIoi`
   (`TauCeti/Analysis/CompletelyMonotone/Basic.lean`, imported by `Suggested.lean`): complete
   monotonicity on `[0, ∞)` and on `(0, ∞)`. Used in Layer 6.
 - `TauCeti.RepresentsLaplace` and `TauCeti.hausdorff_bernstein_widder_existsUnique`
-  (`TauCeti/Analysis/CompletelyMonotone/Laplace/Representation.lean` and
-  `TauCeti/Analysis/CompletelyMonotone/Bernstein/HausdorffBernsteinWidder.lean`, imported): a
+  (`TauCeti/Analysis/CompletelyMonotone/Laplace/Representation.lean`, imported, and
+  `TauCeti/Analysis/CompletelyMonotone/Bernstein/HausdorffBernsteinWidder.lean`): a
   function continuous on `[0, ∞)` is completely monotone on `(0, ∞)` if and only if it is the
   Laplace transform of a finite measure on `ℝ≥0`, which is then unique. Used in §6.1.
 - `TauCeti.isCompletelyMonotone_laplaceTransform_of_moments` and
@@ -803,43 +832,25 @@ Owned here:
   two finite measures on `ℝ≥0` whose Laplace transforms agree at every natural number are equal.
   Used in §§6.1 and 6.3.
 - `TauCeti.IsCompletelyMonotone.neg_derivWithin`
-  (`TauCeti/Analysis/CompletelyMonotone/Closure.lean`, imported): the negative derivative within
+  (`TauCeti/Analysis/CompletelyMonotone/Closure.lean`): the negative derivative within
   `[0, ∞)` of a completely monotone function is completely monotone. Used in §6.2.
 - `TauCeti.Contour.classicalResidueTheorem_nullHomologous`
-  (`TauCeti/Analysis/Contour/Residue/Cycle.lean`, imported) and
-  `TauCeti.Contour.isNullHomologous_of_starConvex`
-  (`TauCeti/Analysis/Contour/Winding/StarConvex.lean`, imported): the residue theorem for a
-  closed piecewise-`C¹` curve null-homologous in an open set, and null-homology of closed curves
-  in star-convex sets. Used in §6.3.
+  (`TauCeti/Analysis/Contour/Residue/Cycle.lean`) and
+  `AbsolutelyContinuousOnInterval.isNullHomologous_of_starConvex`
+  (`TauCeti/Analysis/Contour/Winding/AbsolutelyContinuous/StarConvex.lean`): the residue theorem
+  for a closed absolutely continuous curve null-homologous in an open set, and null-homology of
+  closed absolutely continuous curves in star-convex sets. Used in §6.3.
 - `TauCeti.isBernsteinFunction_rpow`, `TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction`
   and `TauCeti.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul_rpow`
-  (`TauCeti/Analysis/CompletelyMonotone/Bernstein/Power.lean` and `Composition.lean`, imported):
+  (`TauCeti/Analysis/CompletelyMonotone/Bernstein/Power.lean` and `Composition.lean`):
   `t^s` is a Bernstein function for `0 ≤ s ≤ 1`, a completely monotone function of a positive
   Bernstein function is completely monotone, and `exp(−x t^s)` is continuous completely monotone
   on `(0, ∞)`. Used in §6.1.
 - `TauCeti.RepresentsLaplace.isContinuousCompletelyMonotoneOnIoi` and
   `TauCeti.IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction`
-  (`TauCeti/Analysis/CompletelyMonotone/Laplace/Representation.lean` and `Composition.lean`,
-  imported): a Laplace transform of a finite measure is continuous completely monotone on
+  (`TauCeti/Analysis/CompletelyMonotone/Laplace/Representation.lean`, imported, and
+  `Composition.lean`): a Laplace transform of a finite measure is continuous completely monotone on
   `(0, ∞)`, and composition with a Bernstein function preserves this. Used in §6.1.
-
-### From [ArithmeticDirichletSeriesPartII][ads2] §§0.1–0.1a
-
-- **`HasLaplace`** (§0.1): for `f : ℝ → E` with `NormedSpace ℝ E` and `SMul ℂ E`, `s : ℂ`, `z : E`
-  and a measure `μ` with default `volume.restrict (Ioi 0)`, `HasLaplace f s z μ` is the
-  conjunction of the integrability of `t ↦ exp(−s t) • f t` with respect to `μ` and
-  `∫ exp(−s t) • f t ∂μ = z`. `Suggested.lean` carries a verbatim local copy. Used in §§1.3, 3.3,
-  4.3.
-- **The transform of a derivative** (§0.1a): for a complex Banach space `E`,
-  if `f` is continuous at `0` from the right, `f` has derivative `f′(t)` at every `t > 0`,
-  `HasLaplace f s z` and `t ↦ e^(−st) • f′(t)` is integrable on `(0, ∞)`, then
-  `HasLaplace f′ s (s • z − f(0))`, for every complex `s`. Used in §3.3 with `E = ℂ`.
-
-### From [AnalyticNumberTheoryPartII][ant2] §4.5c
-
-- **The complex Gamma–Laplace integral**: for `Re w > 0` and `Re s > 0`,
-  `∫₀^∞ t^(w−1) e^(−st) dt = Γ(w) exp(−w Log s)`, absolutely convergent, with the principal
-  logarithm. Used in §1.3 for the kernel `t^(α−1)/Γ(α)` and termwise in §4.3.
 
 The other roadmaps named in *Scope and ownership* bound this one; nothing is consumed from them.
 

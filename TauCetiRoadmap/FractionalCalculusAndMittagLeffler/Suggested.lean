@@ -3,12 +3,8 @@ module
 public import Mathlib
 public import TauCeti.Analysis.CompletelyMonotone.Basic
 public import TauCeti.Analysis.CompletelyMonotone.Laplace.Representation
-public import TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder
-public import TauCeti.Analysis.CompletelyMonotone.Bernstein.Power
-public import TauCeti.Analysis.CompletelyMonotone.Composition
-public import TauCeti.Analysis.CompletelyMonotone.Closure
-public import TauCeti.Analysis.Contour.Residue.Cycle
-public import TauCeti.Analysis.Contour.Winding.StarConvex
+public import TauCeti.Analysis.LaplaceTransform.Basic
+public import TauCeti.Analysis.MellinTransform.FractionalIntegral
 
 /-!
 # Fractional calculus and Mittag-Leffler functions: target signatures
@@ -20,10 +16,9 @@ to it, together with the definitions their statements need. The README's other h
 targets of the same standing, stated there in prose with their locators or proof routes, and are
 not stated here.
 
-The conventions of the README are used throughout. The Riemann–Liouville integral is
-`fractionalIntegral`, defined below; the Laplace-transform predicate is `HasLaplace`, a verbatim
-local copy of the predicate of ArithmeticDirichletSeriesPartII §0.1, which owns it.
-Orders are real, the base point is `0`, and statements about derivatives
+The conventions of the README are used throughout. The Riemann–Liouville integral is Tau Ceti's
+`TauCeti.fractionalIntegral` and the Laplace-transform predicate is Tau Ceti's `TauCeti.HasLaplace`,
+both imported. Orders are real, the base point is `0`, and statements about derivatives
 are made at points `x > 0`. The Riemann–Liouville derivative uses the integer `⌊α⌋₊ + 1` and the
 Caputo derivative subtracts the Taylor polynomial of degree `⌈α⌉₊ - 1`, so both are defined at every
 order `α ≥ 0` without a case split. The Mittag-Leffler function has a real first parameter and a
@@ -32,8 +27,7 @@ vanishes at the poles, so that `z ^ k / Complex.Gamma w` is the value `0` of `1/
 definitions carry no `sorry`. The implementation namespace of the README is `TauCeti`; the
 prototypes live in this roadmap's namespace.
 
-Prose targets of the README (no Lean name): the commutativity `I^μ I^ν = I^ν I^μ`; the power
-rule `I^μ t^β = Γ(β + 1) / Γ(β + μ + 1) x^(β + μ)`; the composition
+Prose targets of the README (no Lean name): the commutativity `I^μ I^ν = I^ν I^μ`; the composition
 `D^μ D^ν f = D^(μ+ν) f` for `f = I^(μ+ν) φ`; `I^α D^α f = f` for `f = I^α φ`; the Laplace rule
 for the Riemann–Liouville derivative of order in `(0, 1)`; the identity
 `E_α(λ t^α) = 1 + λ I^α[E_α(λ s^α)](t)`; the sum over roots of unity
@@ -45,9 +39,22 @@ function `E_α(-λ t^α)`, `λ > 0`, for `0 < α ≤ 1`, with `0 < E_α(-x) ≤ 
 transform of `E_α(-t^α)` on the whole half-plane `Re s > 0`; and the Stieltjes form
 `∫₀^∞ K_α(r) / (s + r) dr = s^(α-1) / (s^α + 1)` of the spectral density.
 
-Consumed from roadmaps on main and not restated: the transform of a derivative
-(ArithmeticDirichletSeriesPartII §0.1a) and the complex Gamma–Laplace integral
-`∫₀^∞ t^(w-1) e^(-st) dt = Γ(w) s^(-w)` (AnalyticNumberTheoryPartII §4.5c).
+Consumed from Tau Ceti and not restated: the power rule
+`I^μ t^β = Γ(β + 1) / Γ(β + μ + 1) x^(β + μ)` (`TauCeti.fractionalIntegral_rpow`), the transform
+of a derivative (`TauCeti.hasLaplace_deriv`) and the complex Gamma–Laplace integral
+`∫₀^∞ t^(w-1) e^(-st) dt = Γ(w) s^(-w)`. The routes of the README also use Tau Ceti
+declarations of modules that no statement here needs; they are named here and not imported:
+`Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos` and
+`Complex.integrableOn_cpow_mul_exp_neg_mul_Ioi` (the complex Gamma–Laplace integral),
+`TauCeti.hausdorff_bernstein_widder_existsUnique`, `TauCeti.isBernsteinFunction_rpow`,
+`TauCeti.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul_rpow`,
+`TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction`,
+`TauCeti.IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction`,
+`TauCeti.IsCompletelyMonotone.neg_derivWithin`,
+`TauCeti.Contour.classicalResidueTheorem_nullHomologous` and
+`AbsolutelyContinuousOnInterval.isNullHomologous_of_starConvex`. Tau Ceti's Weyl fractional
+integral `TauCeti.weylFractionalIntegral`, taken from `+∞`, is a different operator and is not
+used.
 -/
 
 @[expose] public section
@@ -59,33 +66,7 @@ open scoped Nat Real NNReal
 
 namespace TauCetiRoadmap.FractionalCalculusAndMittagLeffler
 
-/-! ## The Riemann–Liouville integral and the Laplace-transform predicate -/
-
-section Integral
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/-- Conventions: the Riemann–Liouville fractional integral of order `μ`
-(DLMF 2.6.33), `I^μ g(x) = Γ(μ)⁻¹ ∫₀^x (x - t)^(μ - 1) g(t) dt`. -/
-def fractionalIntegral (μ : ℝ) (g : ℝ → E) (x : ℝ) : E :=
-  (Real.Gamma μ)⁻¹ • ∫ t in (0 : ℝ)..x, (x - t) ^ (μ - 1) • g t
-
-end Integral
-
-section Laplace
-
-variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SMul ℂ E]
-
-/-- Local copy, verbatim, of `HasLaplace` from ArithmeticDirichletSeriesPartII §0.1 (owner).
-`HasLaplace f s z μ` asserts that
-`t ↦ Complex.exp (-s * t) • f t` is Bochner-integrable with respect to `μ` and has integral `z`.
-With the default measure `volume.restrict (Ioi 0)`, this is the one-sided Laplace transform
-`∫₀^∞ exp (-s t) • f t dt = z` at complex parameter `s`. -/
-def HasLaplace (f : ℝ → E) (s : ℂ) (z : E) (μ : Measure ℝ := volume.restrict (Ioi 0)) : Prop :=
-  Integrable (fun t : ℝ ↦ Complex.exp (-s * t) • f t) μ ∧
-    ∫ t : ℝ, Complex.exp (-s * t) • f t ∂μ = z
-
-end Laplace
+open TauCeti (fractionalIntegral HasLaplace)
 
 /-! ## Layer 1: Riemann–Liouville integrals -/
 
@@ -411,22 +392,18 @@ end CompleteMonotonicity
 
 -- Supplier declarations used by the routes
 
--- Tau Ceti, complete monotonicity and Bernstein functions (Layer 6)
+-- Tau Ceti, imported: the Riemann–Liouville integral, Laplace transforms and complete monotonicity
+#check @TauCeti.fractionalIntegral
+#check @TauCeti.fractionalIntegral_rpow
+#check @TauCeti.HasLaplace
+#check @TauCeti.hasLaplace_deriv
 #check @TauCeti.IsCompletelyMonotone
 #check @TauCeti.IsCompletelyMonotoneOnIoi
 #check @TauCeti.IsContinuousCompletelyMonotoneOnIoi
 #check @TauCeti.RepresentsLaplace
-#check @TauCeti.hausdorff_bernstein_widder_existsUnique
-#check @TauCeti.isBernsteinFunction_rpow
-#check @TauCeti.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul_rpow
-#check @TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction
-#check @TauCeti.IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction
 #check @TauCeti.RepresentsLaplace.isContinuousCompletelyMonotoneOnIoi
-#check @TauCeti.IsCompletelyMonotone.neg_derivWithin
 #check @TauCeti.isCompletelyMonotone_laplaceTransform_of_moments
 #check @TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq
-#check @TauCeti.Contour.classicalResidueTheorem_nullHomologous
-#check @TauCeti.Contour.isNullHomologous_of_starConvex
 
 -- Mathlib, Gamma and Beta functions, Stirling's formula, Lebesgue differentiation, Taylor
 #check @Complex.Gamma_neg_nat_eq_zero
