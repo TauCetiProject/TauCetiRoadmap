@@ -33,12 +33,13 @@ Appell, this roadmap proves the following.
   exponential Riordan array `[1, h(f̄)]`.
 
 The roadmap builds on [SpecialFunctionsOrthogonalPolynomialsGeneral], which supplies the action of
-a power series on polynomials, the normalized Sheffer systems with their lowering criterion and the
-difference relations of the factorial polynomials. BellPolynomialsAndRiordanArrays supplies the
-exponential Riordan arrays and the Riordan group, whose row polynomials and products are the
-Sheffer sequences and their umbral composition. FormalLagrangeInversion supplies Lagrange
-inversion, which gives the transfer formulas. Mathlib supplies substitution and the compositional
-inverse of power series, and Tau Ceti the Taylor exponential of a derivation.
+a power series on polynomials and the normalized Sheffer systems with their lowering criterion.
+BellPolynomialsAndRiordanArrays supplies the exponential Riordan arrays and the Riordan group,
+whose row polynomials and products are the Sheffer sequences and their umbral composition.
+[FormalLagrangeInversion] supplies Lagrange inversion, which gives the transfer formulas. Mathlib
+supplies substitution and the compositional inverse of power series, and Tau Ceti the Taylor
+exponential of a derivation, the difference relations of the factorial polynomials and the
+vanishing of a polynomial that is zero at the natural numbers.
 
 Layer guide. Layer 1 is the action of power series and the isomorphism theorem. Layer 2 computes
 with the polynomials of `g(t) e^{x φ(t)}`. Layer 3 is delta operators, basic sequences and binomial
@@ -140,7 +141,7 @@ is `Dᵏ(x q) = x Dᵏ q + k Dᵏ⁻¹ q`, by induction from `Polynomial.derivat
 *Needs:* 1.1; Mathlib `Subalgebra.centralizer`, `Subalgebra.mem_centralizer_iff`,
 `Polynomial.taylor`, `Polynomial.taylor_apply`, `Polynomial.taylor_taylor`,
 `Polynomial.natDegree_taylor`, `Polynomial.derivative_comp`; for Boole's formula, Tau Ceti
-`Polynomial.taylorExp_smul_derivative'`, `Derivation.taylorExp_apply_eq_sum`.
+`TauCeti/RingTheory/Derivation/TaylorExp.lean`.
 
 **Definition** (`shiftInvariant`): the subalgebra of `Module.End R R[X]` centralizing every
 `Eᵃ` (Rota–Kahaner–Odlyzko, Section 2, p. 687).
@@ -151,10 +152,10 @@ is `Dᵏ(x q) = x Dᵏ q + k Dᵏ⁻¹ q`, by induction from `Polynomial.derivat
   is shift-invariant, by the agreement of 1.1.
 
 Corollary in prose: **Boole's formula** `Eᵃ = e^{aD}` (Kung–Rota–Yan, 4.3.1, p. 189) and
-`E − I = (e^t − 1)(D)`, over a commutative `ℚ`-algebra. Tau Ceti's
-`Polynomial.taylorExp_smul_derivative'` identifies `Eᵃ` with the exponential of the derivation
-`aD`, `Derivation.taylorExp_apply_eq_sum` expands it on each polynomial as `∑ₖ aᵏ Dᵏ/k!`, and 1.1
-identifies the sum with `f(D)` for `f = e^{at}`.
+`E − I = (e^t − 1)(D)`, over a commutative `ℚ`-algebra. Tau Ceti
+(`TauCeti/RingTheory/Derivation/TaylorExp.lean`) identifies `Eᵃ` with the exponential of the
+derivation `aD` and expands that exponential on each polynomial as the finite sum
+`∑ₖ aᵏ Dᵏ/k!`, and 1.1 identifies the sum with `f(D)` for `f = e^{at}`.
 
 *Proof route.* Membership is `Subalgebra.mem_centralizer_iff`. `Eᵃ p` is `p` composed with
 `x + a` (`Polynomial.taylor_apply`), so `D Eᵃ = Eᵃ D` is the chain rule
@@ -172,15 +173,12 @@ with every `f(D)`.
 
 ### 1.3 The indicator and the isomorphism theorem
 
-*Needs:* 1.1, 1.2; Mathlib `HasUniqueDiv.of_module_rat`,
-`Polynomial.fwdDiff_iter_degree_eq_factorial`, `fwdDiff_iter_eq_sum_shift`.
+*Needs:* 1.1, 1.2; Mathlib `HasUniqueDiv.of_module_rat`; Tau Ceti
+`TauCeti/Algebra/Group/ForwardDiff.lean`.
 
 **Definition** (`indicator`): `indicator T = ∑ₖ (T xᵏ)(0) tᵏ/k!` (Rota–Kahaner–Odlyzko,
 Section 4, p. 694).
 
-- **Vanishing at the natural numbers** (`eq_zero_of_eval_natCast_eq_zero`, proved API): over a
-  commutative ring with unique division by natural numbers, for example a `ℚ`-algebra, a
-  polynomial `p` with `p(m) = 0` for `m = 0, 1, …, deg p` is `0`.
 - **Indicator of `f(D)`** (`indicator_derivativeActionₗ`, derived corollary): `indicator f(D) = f`
   (Rota–Kahaner–Odlyzko, Section 4, p. 694), by the agreement and the values at zero of 1.1.
 - **Representation** (`derivativeActionₗ_indicator`): a shift-invariant `T` is `f(D)` for its
@@ -203,14 +201,13 @@ Corollaries in prose:
 - Shift-invariant operators commute with one another (Rota–Kahaner–Odlyzko, Theorem 3,
   Corollary 4, p. 694), by the isomorphism theorem.
 
-*Proof route.* Vanishing: the `deg p`-th forward difference of `p` is the constant
-`(deg p)!` times the leading coefficient (`Polynomial.fwdDiff_iter_degree_eq_factorial`), and at
-`0` it is an integral combination of `p(0), …, p(deg p)` (`fwdDiff_iter_eq_sum_shift`); so the
-leading coefficient is `0`. The indicator of `f(D)` is 1.1's value at `0`. For the representation,
+*Proof route.* The indicator of `f(D)` is 1.1's value at `0`. For the representation,
 shift invariance gives
 `(T xⁿ)(a) = (Eᵃ T xⁿ)(0) = (T (x + a)ⁿ)(0) = ∑ₖ (n choose k) aⁿ⁻ᵏ (T xᵏ)(0)`, which is
 `(f(D) xⁿ)(a)` by the same expansion of `f(D)`. The two polynomials agree at every natural
-number, so they are equal by `eq_zero_of_eval_natCast_eq_zero` with
+number, so they are equal by the vanishing lemma of Tau Ceti
+(`TauCeti/Algebra/Group/ForwardDiff.lean`: over a commutative ring with unique division by
+natural numbers, a polynomial that vanishes at `0, 1, …, deg p` is `0`) with
 `HasUniqueDiv.of_module_rat`. This route differs from Rota–Kahaner–Odlyzko, who obtain the
 representation from the first expansion theorem; here the expansion theorem (5.1) comes after
 it. Injectivity follows from the indicator. Commuting with `D` implies commuting with
@@ -227,14 +224,14 @@ hence some `g(D)` with `fg = 1`.
 - Negative control: multiplication by `x` has indicator `0` but is not `0(D)`; the
   representation needs shift invariance.
 - Negative control: `D` itself is not invertible: it kills `1`, and `t` has `t(0) = 0`.
-- Vanishing: `x² − x` vanishes at `0` and `1` but not at `2`; the values up to `deg p` are needed.
-- Negative control: over `ℤ/2`, `x² + x` vanishes at every natural number and is not `0`; unique
-  division by natural numbers is needed.
+- Negative control for the `ℚ`-algebra in the route of the representation: over `ℤ/2`, `x² + x`
+  vanishes at every natural number and is not `0`, so values at the natural numbers do not
+  determine a polynomial there.
 
 ### Dependencies
 
-Mathlib; Tau Ceti `Polynomial.taylorExp_smul_derivative'`,
-`Derivation.taylorExp_apply_eq_sum`; [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3
+Mathlib; Tau Ceti `TauCeti/RingTheory/Derivation/TaylorExp.lean`,
+`TauCeti/Algebra/Group/ForwardDiff.lean`; [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3
 (`derivativeAction`).
 
 ## Layer 2: the polynomials of `g(t) e^{x φ(t)}`
@@ -397,7 +394,7 @@ on `n` that solves for `pₙ`, and whose Corollary 3 expands `Eᵃ` by the first
 ### 3.3 Binomial type
 
 *Needs:* 1.3, 3.2; Mathlib `PowerSeries.exp_mul_exp_eq_exp_add`, `HasUniqueDiv.of_module_rat`,
-`PowerSeries.eq_substInvOfIsUnit_of_subst_eq_X`.
+`PowerSeries.eq_substInvOfIsUnit_of_subst_eq_X`; Tau Ceti `TauCeti/Algebra/Group/ForwardDiff.lean`.
 
 **Definition** (`IsBinomialType`): `deg pₙ = n` and
 `pₙ(x + y) = ∑ₖ (n choose k) pₖ(x) pₙ₋ₖ(y)` for all `x`, `y` (Rota–Kahaner–Odlyzko, p. 687).
@@ -423,7 +420,7 @@ with `c (Q x) = 1`, so `c` is a unit. Conversely, binomial type with a unit coef
 `(1, 0)` reads `d = 2ed` and `c + d = ec + 2ed`, so `c = ec`, and `e = 1` because `c` is a unit.
 The pointwise identity is an identity in `A[x, y]`: for each natural `y` both sides agree at
 every natural `x`, and then as polynomials in `y` over `A[x]` they agree at every natural `y`
-(`eq_zero_of_eval_natCast_eq_zero` of 1.3 twice, with `HasUniqueDiv.of_module_rat`). At
+(the vanishing lemma of 1.3 twice, with `HasUniqueDiv.of_module_rat`). At
 `x = y = 0` induction gives `pₙ(0) = 0` for `n ≥ 1`. The coefficient of `y` gives
 `p′ₙ = ∑ₖ (n choose k) pₖ p′ₙ₋ₖ(0)`, so `F = ∑ₙ pₙ tⁿ/n!` satisfies `∂ₓF = u F` with
 `u = ∑ₙ p′ₙ(0) tⁿ/n!`. Hence `F e^{−x u}` has coefficients with zero derivative, constant over a
@@ -455,9 +452,10 @@ Rota–Kahaner–Odlyzko, who define `Q` by `Q pₙ = n pₙ₋₁` and prove th
 `monic_ascPochhammer`, `ascPochhammer_natDegree`, `Polynomial.Monic.natDegree_map`,
 `Polynomial.eval_map`, `Polynomial.taylor_apply`, `Polynomial.derivative_X_pow`,
 `PowerSeries.log`, `PowerSeries.subst_log_exp_sub_one`,
-`PowerSeries.eq_substInvOfIsUnit_of_subst_eq_X`, `Nat.stirlingSecond`; Tau Ceti
-`TauCeti.descPochhammer_natDegree`; [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.1;
-BellPolynomialsAndRiordanArrays 6.4.
+`PowerSeries.eq_substInvOfIsUnit_of_subst_eq_X`, `PowerSeries.exp_pow_eq_rescale_exp`,
+`fwdDiff_iter_eq_sum_shift`, `Nat.stirlingSecond`; Tau Ceti
+`TauCeti/RingTheory/Polynomial/Pochhammer.lean`, `TauCeti/Algebra/Group/BackwardDiff.lean`,
+`TauCeti/Algebra/Group/ForwardDiff.lean`.
 
 The three pairs are stated over a nontrivial `A`:
 
@@ -474,21 +472,27 @@ Corollaries in prose, over a nontrivial `A`: `D` has basic sequence `xⁿ`, from
 `Polynomial.derivative_X_pow`; `(x)ₙ`, `x⁽ⁿ⁾` and `Tₙ` are of binomial type, by 3.3.
 
 *Proof route.* The lowering relations `(E − I)(x)ₙ₊₁ = (n + 1)(x)ₙ` and
-`(I − E⁻¹) x⁽ⁿ⁺¹⁾ = (n + 1) x⁽ⁿ⁾` are the difference relations of
-[SpecialFunctionsOrthogonalPolynomialsGeneral] 10.1, which owns them as identities of functions on
-a commutative ring. Apply them in the ring `A[X]` at the point `x`: the falling factorial of
-`A[X]` is the image of that of `A` (`descPochhammer_map`), its value at `x + 1` is the composite
-with `x + 1` (`Polynomial.eval_map`), and that is `E` applied to it (`Polynomial.taylor_apply`);
-likewise for the rising factorial with `ascPochhammer_map` and `x − 1`. The remaining conditions:
-`(x)₀ = x⁽⁰⁾ = 1`; the degrees are `TauCeti.descPochhammer_natDegree`, and for the rising
-factorial `ascPochhammer_natDegree` over `ℕ`, transported by monicity (`monic_ascPochhammer`)
-with `ascPochhammer_map` and `Polynomial.Monic.natDegree_map`; the values at `0` vanish because
-`x` divides `(x)ₙ₊₁` and `x⁽ⁿ⁺¹⁾` (`descPochhammer_succ_left`, `ascPochhammer_succ_left`). Both
-operators are shift-invariant by 1.2 and send `x` to `1`. Touchard: `log(1 + t)` has inverse
-`e^t − 1` (`PowerSeries.subst_log_exp_sub_one`,
-`PowerSeries.eq_substInvOfIsUnit_of_subst_eq_X`), so by 3.2 the basic sequence is
-`shefferPoly 1 (e^t − 1)`. By 2.2 its coefficients are the entries of `[1, e^t − 1]`, which are
-`S(n, k)` by the Stirling array of the second kind of BellPolynomialsAndRiordanArrays 6.4.
+`(I − E⁻¹) x⁽ⁿ⁺¹⁾ = (n + 1) x⁽ⁿ⁾` are the difference relations of the falling and rising
+factorials, which Tau Ceti states as identities of functions on every ring
+(`TauCeti/RingTheory/Polynomial/Pochhammer.lean`, with the backward difference of
+`TauCeti/Algebra/Group/BackwardDiff.lean`). Apply them in the ring `A[X]` at the point `x`: the
+falling factorial of `A[X]` is the image of that of `A` (`descPochhammer_map`), its value at
+`x + 1` is the composite with `x + 1` (`Polynomial.eval_map`), and that is `E` applied to it
+(`Polynomial.taylor_apply`); likewise for the rising factorial with `ascPochhammer_map` and
+`x − 1`. The remaining conditions: `(x)₀ = x⁽⁰⁾ = 1`; the degree of `(x)ₙ` is `n` over every
+nontrivial ring by the same Tau Ceti file, and for the rising factorial `ascPochhammer_natDegree`
+over `ℕ`, transported by monicity (`monic_ascPochhammer`) with `ascPochhammer_map` and
+`Polynomial.Monic.natDegree_map`; the values at `0` vanish because `x` divides `(x)ₙ₊₁` and
+`x⁽ⁿ⁺¹⁾` (`descPochhammer_succ_left`, `ascPochhammer_succ_left`). Both operators are
+shift-invariant by 1.2 and send `x` to `1`. Touchard: `log(1 + t)` has inverse `e^t − 1`
+(`PowerSeries.subst_log_exp_sub_one`, `PowerSeries.eq_substInvOfIsUnit_of_subst_eq_X`), so by
+3.2 the basic sequence is `shefferPoly 1 (e^t − 1)`. By 2.2 its coefficients are the entries
+`n!/k! [tⁿ] (e^t − 1)ᵏ` of `[1, e^t − 1]`. Expanding `(e^t − 1)ᵏ` binomially, with
+`n! [tⁿ] e^{jt} = jⁿ` (`PowerSeries.exp_pow_eq_rescale_exp`), gives
+`n! [tⁿ] (e^t − 1)ᵏ = ∑ⱼ (k choose j) (−1)ᵏ⁻ʲ jⁿ`, the `k`-th forward difference of `t ↦ tⁿ` at
+`0` (`fwdDiff_iter_eq_sum_shift`), which is `k! S(n, k)` by Tau Ceti
+(`TauCeti/Algebra/Group/ForwardDiff.lean`). This is the Stirling array of the second kind of
+BellPolynomialsAndRiordanArrays 6.4, here read off from Tau Ceti.
 
 **Checks.**
 - `(x)ₙ` is basic for `E − I`, `n ≤ 6`.
@@ -500,8 +504,9 @@ operators are shift-invariant by 1.2 and send `x` to `1`. Touchard: `log(1 + t)`
 
 ### Dependencies
 
-Layers 1–2; Tau Ceti `TauCeti.descPochhammer_natDegree`;
-[SpecialFunctionsOrthogonalPolynomialsGeneral] 10.1; BellPolynomialsAndRiordanArrays 6.4.
+Layers 1–2; Tau Ceti `TauCeti/Algebra/Group/ForwardDiff.lean` (for 3.3 and 3.4),
+`TauCeti/RingTheory/Polynomial/Pochhammer.lean` and `TauCeti/Algebra/Group/BackwardDiff.lean`
+(for 3.4).
 
 ## Layer 4: Sheffer and Appell sequences
 
@@ -629,7 +634,8 @@ This route differs from Rota–Kahaner–Odlyzko, who apply `T` to the binomial 
 **Checks.**
 - Newton's formula: `r(x + a) = ∑ₖ (a)ₖ/k! (E − I)ᵏ r` for `r = x⁴ − 2x` and `a = 5/2`, where
   every `(a)ₖ` is nonzero.
-- `D = ∑ₖ (−1)ᵏ⁻¹ (k − 1)!/k! (E − I)ᵏ`, Gregory's `log(I + Δ)`, on `x⁴ − 2x`.
+- `D = ∑_{k ≥ 1} (−1)ᵏ⁻¹ (E − I)ᵏ/k`, Gregory's `log(I + Δ)`, on `x⁴ − 2x`; the coefficient
+  `(D (x)ₖ)(0)/k!` is `(−1)ᵏ⁻¹/k` for `k ≥ 1` and `(D 1)(0) = 0` for `k = 0`.
 - `T = Eᵃ`, `Q = D`: the expansion is Taylor's formula `r(x + a) = ∑ₖ aᵏ/k! Dᵏ r`.
 
 ### 5.2 The Pincherle derivative
@@ -660,7 +666,7 @@ shift-invariant (Rota–Kahaner–Odlyzko, Proposition 1, p. 694), by the first 
 ### 5.3 The transfer formulas
 
 *Needs:* 1.1, 1.3, 2.2, 3.2, 5.2; Mathlib `PowerSeries.eq_X_mul_shift_add_const`;
-FormalLagrangeInversion 4.1 and 4.3.
+[FormalLagrangeInversion] 4.1 and 4.3.
 
 - **Factorization** (`isDeltaOperator_iff_exists_derivative_mul`): `Q` is a delta operator iff
   `Q = D P` with `P` invertible and shift-invariant (Rota–Kahaner–Odlyzko, Proposition 4, p. 695;
@@ -676,7 +682,7 @@ FormalLagrangeInversion 4.1 and 4.3.
 *Proof route.* Factorization: `f = t π` with `π₀ = f₁` (`PowerSeries.eq_X_mul_shift_add_const`),
 so `f(D) = D π(D)` with `π(D)` invertible by 1.3; conversely `D P x = D(P x)` is the unit constant
 `P`'s indicator at `0`. First transfer formula: with `P = π(D)`, `f = t π`, and
-`f̄ = t (1/π)(f̄)` is FormalLagrangeInversion 4.1's solution with `φ = 1/π`, by its reversion.
+`f̄ = t (1/π)(f̄)` is [FormalLagrangeInversion] 4.1's solution with `φ = 1/π`, by its reversion.
 For `1 ≤ k ≤ n` its power corollary of 4.3, `n [tⁿ] f̄ᵏ = k [tⁿ⁻ᵏ] π⁻ⁿ`, makes the coefficient
 of `xᵏ` in `pₙ`, `n!/k! [tⁿ] f̄ᵏ` (2.2), equal to `(n − 1)!/(k − 1)! [tⁿ⁻ᵏ] π⁻ⁿ`. That is the
 coefficient of `xᵏ` in `x P⁻ⁿ xⁿ⁻¹` by 1.1. The coefficient of `x⁰` is `0` on both sides for
@@ -697,7 +703,7 @@ identities with the Pincherle derivative that the right sides form the basic seq
 
 *Needs:* 1.2, 2.3, 3.2, 3.3, 4.1, 5.1, 5.3; Mathlib `Polynomial.taylor_taylor`,
 `Polynomial.taylor_X_pow`, `MvPolynomial.map_injective`;
-[SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3; FormalLagrangeInversion 7.2.
+[SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3; [FormalLagrangeInversion] 7.2.
 
 **Definition** (`abelPolynomial`): `A₀ = 1` and `Aₙ(x; z) = x (x − nz)ⁿ⁻¹` for `n ≥ 1`, over a
 commutative ring.
@@ -715,7 +721,7 @@ commutative ring.
 
 Corollaries in prose:
 - For `z` a unit, the generating function `e^{x f̄}`, `f = t e^{zt}`, is `e^{−(x/z) T(−zt)}` for the
-  tree function `T` of FormalLagrangeInversion 7.2; its coefficient formula
+  tree function `T` of [FormalLagrangeInversion] 7.2; its coefficient formula
   `[tⁿ] e^{aT} = a (a + n)ⁿ⁻¹/n!` for `n ≥ 1`, at `a = −x/z`, recovers `Aₙ` for `n ≥ 1`, and
   `A₀ = 1` is the constant term.
 - Comtet's expansion of a polynomial `r(a) = ∑ₖ Aₖ(a; u) r⁽ᵏ⁾(ku)/k!` (Comtet, [1e], p. 129) is
@@ -746,7 +752,7 @@ theorem. The passage to every commutative ring is this roadmap's.
 
 ### Dependencies
 
-Layers 1–4; FormalLagrangeInversion 4.1 and 4.3, 7.2 (prose only);
+Layers 1–4; [FormalLagrangeInversion] 4.1 and 4.3, 7.2 (prose only);
 [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3.
 
 ## Layer 6: umbral composition, the Sheffer group and connection constants
@@ -776,7 +782,7 @@ p. 41).
 - The Touchard polynomials composed with `(x)ₙ` give `xⁿ`, `n ≤ 6`.
 - `(xⁿ)` composed with `s = ((x − 1)ₙ)` is `s`, `n ≤ 6`.
 - Negative control: umbral composition is not commutative: `((x)ₙ)` composed with `((x + 1)ⁿ)`
-  has second term `x² + x`, and `((x + 1)ⁿ)` composed with `((x)ₙ)` has `x² + x + 1`.
+  has term `n = 2` equal to `x² + x`, and `((x + 1)ⁿ)` composed with `((x)ₙ)` has `x² + x + 1`.
 
 ### 6.2 Umbral composition of Sheffer polynomials
 
@@ -796,7 +802,7 @@ differs from Roman, Rota–Kahaner–Odlyzko and Kung–Rota–Yan, who compose 
 - `(1/(1 − t), t + t²)` composed with `(e^t, 2t)`: both sides agree for `n ≤ 6`.
 - `g = 1`, `f = t`: the left factor is `(xⁿ)` and the law reduces to the identity of 6.1.
 - Negative control: the order matters: for the same pairs `shefferPoly (h · g(l)) (f(l))` has
-  second term `2x + 3`, the composition `2x + 2`.
+  term `n = 1` equal to `2x + 3`, the composition `2x + 2`.
 
 ### 6.3 The Sheffer group
 
@@ -836,7 +842,8 @@ through the first corollary. Image: 4.1 and 3.1. The series `φ` of a Sheffer se
 
 ### 6.4 Binomial-type and Appell subgroups
 
-*Needs:* 1.3, 2.2, 2.3, 3.1, 3.2, 3.3, 4.2, 6.3; BellPolynomialsAndRiordanArrays 2.3.
+*Needs:* 1.3, 2.2, 2.3, 3.1, 3.2, 3.3, 4.2, 6.3; Tau Ceti `TauCeti/Algebra/Group/ForwardDiff.lean`;
+BellPolynomialsAndRiordanArrays 2.3.
 
 - **Binomial type** (`RiordanGroup.isBinomialType_toSheffer_iff`): over a nontrivial `A`,
   `toSheffer x` is of binomial type iff `x` lies in the Lagrange subgroup (Shapiro et al.,
@@ -858,7 +865,7 @@ Corollaries in prose, over a nontrivial `A`:
 *Proof route.* Binomial type: by 3.3 and the gf, `d e^{(x + y) h} = d² e^{(x + y) h}` as series
 in `t` with polynomial coefficients, so `d = d²`, and `d` is a unit, so `d = 1`; the converse is
 3.2 and 3.3. Pointwise identities over `A` are polynomial identities because a polynomial over a
-`ℚ`-algebra that vanishes at `0, 1, 2, …` is `0` (`eq_zero_of_eval_natCast_eq_zero` of 1.3).
+`ℚ`-algebra that vanishes at `0, 1, 2, …` is `0` (the vanishing lemma of 1.3).
 Appell: `D` multiplies by `h` and the index shift multiplies by `t` (2.3), so Appell means
 `sₙ(d h, h) = sₙ(t d, h)`; the values at `0` (2.2) give
 `d h = t d`, and `d` is a unit, so `h = t`.
@@ -891,12 +898,12 @@ BellPolynomialsAndRiordanArrays 6.4.
 
 Instances, owned elsewhere and not targets here. The theorem with 3.4 and the three arrays of
 BellPolynomialsAndRiordanArrays 6.4 reads:
-- `xⁿ = ∑ₖ S(n, k) (x)ₖ`, with `[1, e^t − 1]`. The identity is StirlingLahAndBellNumbers 1.3.
+- `xⁿ = ∑ₖ S(n, k) (x)ₖ`, with `[1, e^t − 1]`. The identity is [StirlingLahAndBellNumbers] 1.3.
 - `(x)ₙ = ∑ₖ s(n, k) xᵏ`, with `[1, log(1 + t)]`. The identity is a prose corollary of
-  StirlingLahAndBellNumbers 1.2, which owns the coefficients of the falling factorial.
+  [StirlingLahAndBellNumbers] 1.2, which owns the coefficients of the falling factorial.
 - `x⁽ⁿ⁾ = ∑ₖ L(n, k) (x)ₖ`, with `[1, t/(1 − t)]` (Roman, Chapter 5, Example 1, p. 133). The
   identity is [SpecialFunctionsGamma] 4.3 over `ℂ`, and a prose corollary of
-  StirlingLahAndBellNumbers 6.3 over every commutative ring.
+  [StirlingLahAndBellNumbers] 6.3 over every commutative ring.
 
 *Proof route.* A basic sequence `p` of `f(D)` has `p₁ = c x`, and `f(D) p₁ = 1` reads
 `c f₀ x + c f₁ = 1` (1.1); so `f(0) = 0` and `f′(0)` is a unit, and likewise for `h`. Hence 3.2
@@ -915,9 +922,10 @@ applies to `p` and to `q`. `h̄(h(f̄)) = f̄` by `PowerSeries.subst_comp_subst_
 
 ### Dependencies
 
-Layers 1–4; BellPolynomialsAndRiordanArrays 2.1, 2.3, 6.2, 6.3 and 6.4 (the last for the
-instances of 6.5 only); StirlingLahAndBellNumbers 1.2, 1.3 and 6.3 and [SpecialFunctionsGamma]
-4.3 as owners of those instances.
+Layers 1–4; Tau Ceti `TauCeti/Algebra/Group/ForwardDiff.lean` (6.4);
+BellPolynomialsAndRiordanArrays 2.1, 2.3, 6.2, 6.3 and 6.4 (the last for the instances of 6.5
+only); [StirlingLahAndBellNumbers] 1.2, 1.3 and 6.3 and [SpecialFunctionsGamma] 4.3 as owners of
+those instances.
 
 ## Scope and ownership
 
@@ -954,8 +962,9 @@ Owned here:
   given `u`; it states neither the existence nor the uniqueness of the one with `pₙ(0) = 0` for
   `n ≥ 1`, which 3.2 gives for every delta operator.
 - The difference relations of the falling and rising factorials, as identities of functions on a
-  commutative ring, are [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.1; 3.4 consumes them
-  for the operators `E − I` and `I − E⁻¹` on `A[x]`.
+  commutative ring, are targets of [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.1, and Tau
+  Ceti proves them over every ring (`TauCeti/RingTheory/Polynomial/Pochhammer.lean`); 3.4
+  consumes Tau Ceti's for the operators `E − I` and `I − E⁻¹` on `A[x]`.
 - The exponential Riordan arrays, their fundamental theorem and product, the Riordan group with
   its exponential representation, the Appell and Lagrange subgroups, and the Stirling and Lah
   arrays are BellPolynomialsAndRiordanArrays 1.1, 2.1, 2.3 and 6.1–6.4. Its row-polynomial
@@ -964,23 +973,29 @@ Owned here:
   calculus; they are Layers 3, 4 and 6 here.
 - The exponential generating function `k! ∑ₙ S(n, k) tⁿ/n! = (e^t − 1)ᵏ` is
   [ExponentialFormulaAndLabelledStructures] 2.2. The Stirling array `[1, e^t − 1]` of
-  BellPolynomialsAndRiordanArrays 6.4, which 3.4 consumes, rests on it. That roadmap places
-  polynomials of binomial type outside its scope.
-- Lagrange inversion and the tree function are FormalLagrangeInversion 4.1, 4.3 and 7.2; they
+  BellPolynomialsAndRiordanArrays 6.4 rests on it; 3.4 reads the same entries off Tau Ceti's
+  forward differences of powers. That roadmap places polynomials of binomial type outside its
+  scope.
+- Lagrange inversion and the tree function are [FormalLagrangeInversion] 4.1, 4.3 and 7.2; they
   enter the transfer formulas (5.3) and a prose corollary of 5.4.
 - The expansions `xⁿ = ∑ₖ S(n, k)(x)ₖ`, `(x)ₙ = ∑ₖ s(n, k) xᵏ` and `x⁽ⁿ⁾ = ∑ₖ L(n, k)(x)ₖ` are
-  StirlingLahAndBellNumbers 1.3, 1.2 and 6.3, the last also [SpecialFunctionsGamma] 4.3 over
-  `ℂ`; 6.5 names them as instances and does not restate them as targets. The inverse relations
-  of StirlingLahAndBellNumbers 1.4 and 6.3 are the group inverse of 6.3 here read on the arrays
-  of BellPolynomialsAndRiordanArrays 6.4.
+  [StirlingLahAndBellNumbers] 1.3, 1.2 and 6.3, the last also [SpecialFunctionsGamma] 4.3 over
+  `ℂ`; 6.5 names them as instances and does not restate them as targets. Tau Ceti has the first
+  evaluated at every element of a ring (`TauCeti/RingTheory/Polynomial/Pochhammer.lean`). The
+  inverse relations of [StirlingLahAndBellNumbers] 1.4 and 6.3 are the group inverse of 6.3 here
+  read on the arrays of BellPolynomialsAndRiordanArrays 6.4.
 - Mathlib owns `Polynomial.taylor`, the Pochhammer polynomials, `PowerSeries.subst`,
   `PowerSeries.substInvOfIsUnit`, `PowerSeries.exp` and `PowerSeries.log`. Tau Ceti owns
   `TauCeti.FormalCoordinate` and the identification of the shift `Eᵃ` with the Taylor exponential
-  of the derivation `aD`, `Polynomial.taylorExp_smul_derivative'`; Boole's formula in the form
-  `Eᵃ = f(D)` with `f = e^{at}` is the prose corollary of 1.2. Tau Ceti has the Hopf algebra of
-  the additive group on the symmetric algebra
+  of the derivation `aD` (`TauCeti/RingTheory/Derivation/TaylorExp.lean`); Boole's formula in the
+  form `Eᵃ = f(D)` with `f = e^{at}` is the prose corollary of 1.2. Tau Ceti has the Hopf algebra
+  of the additive group on the symmetric algebra
   (`TauCeti/Algebra/HopfAlgebra/SymmetricAlgebra/Basic.lean`), not on `R[X]`; this roadmap states
-  binomial type by values at points and uses no coproduct.
+  binomial type by values at points and uses no coproduct. Tau Ceti's Hermite polynomials with a
+  variance parameter (`TauCeti/RingTheory/Polynomial/Hermite/Heat.lean`) satisfy an addition
+  formula in the pair of point and variance; they are not a sequence of binomial type in the
+  sense of 3.3, which has one sequence and one variable. Its operator `(D + c)ᵐ` on polynomials
+  (`TauCeti/Algebra/Polynomial/ExpDerivFactor.lean`) is the case `f = (t + c)ᵐ` of 1.1.
 - The Gregory–Newton expansion of a polynomial in binomial polynomials is
   [ClassicalArithmeticCompletion] 3.38; 5.1 gives Newton's formula only as a Check.
 
@@ -997,8 +1012,9 @@ Owned here:
 - `Polynomial.lsum`, `Polynomial.lhom_ext'`, `LinearMap.toSpanSingleton`, `LinearMap.mulLeft`,
   `Subalgebra.centralizer`, `Subalgebra.mem_centralizer_iff`: linear maps on `A[x]` (1.1, 1.2,
   5.2, 6.1).
-- `HasUniqueDiv.of_module_rat`, `Polynomial.fwdDiff_iter_degree_eq_factorial`,
-  `fwdDiff_iter_eq_sum_shift`: polynomial identities from values at natural numbers (1.3, 3.3).
+- `HasUniqueDiv.of_module_rat`: polynomial identities from values at natural numbers (1.3, 3.3,
+  6.4).
+- `fwdDiff_iter_eq_sum_shift`: the `k`-th forward difference as an alternating sum (3.4).
 - `descPochhammer`, `descPochhammer_map`, `descPochhammer_succ_left`, `ascPochhammer`,
   `ascPochhammer_map`, `ascPochhammer_succ_left`, `monic_ascPochhammer`,
   `ascPochhammer_natDegree`, `Polynomial.Monic.natDegree_map`, `Polynomial.eval_map`,
@@ -1010,8 +1026,9 @@ Owned here:
   `PowerSeries.subst_substInvOfIsUnit_left` (5.1, 6.5),
   `PowerSeries.eq_substInvOfIsUnit_of_subst_eq_X` (3.3, 3.4, 4.1): the compositional inverse.
 - `PowerSeries.exp`, `PowerSeries.coeff_exp`, `PowerSeries.exp_mul_exp_eq_exp_add`,
-  `PowerSeries.derivative_exp`, `PowerSeries.log`, `PowerSeries.subst_log_exp_sub_one`: the
-  exponential and the logarithm (2.1, 2.2, 2.3, 3.3, 3.4, 4.1).
+  `PowerSeries.exp_pow_eq_rescale_exp`, `PowerSeries.derivative_exp`, `PowerSeries.log`,
+  `PowerSeries.subst_log_exp_sub_one`: the exponential and the logarithm (2.1, 2.2, 2.3, 3.3, 3.4,
+  4.1).
 - `PowerSeries.derivative`, `PowerSeries.derivative_subst`, `PowerSeries.coeff_mul`,
   `PowerSeries.eq_X_mul_shift_add_const`, `PowerSeries.isUnit_iff_constantCoeff`: series
   calculus (1.1, 2.3, 4.1, 5.2, 5.3).
@@ -1021,18 +1038,20 @@ Owned here:
 
 ### From Tau Ceti
 
-- `Polynomial.taylorExp_smul_derivative'`, `Derivation.taylorExp_apply_eq_sum`
-  (`TauCeti/RingTheory/Derivation/TaylorExp.lean`): over a commutative `ℚ`-algebra, the shift
-  `Eᵃ` is the exponential of the derivation `aD`, a finite sum on each polynomial (1.2).
-- `TauCeti.descPochhammer_natDegree` (`TauCeti/RingTheory/Polynomial/Pochhammer.lean`): the
-  falling factorial `(x)ₙ` has degree `n` over every nontrivial ring (3.4).
+- `TauCeti/RingTheory/Derivation/TaylorExp.lean`: over a commutative `ℚ`-algebra, the shift `Eᵃ`
+  is the exponential of the derivation `aD`, a finite sum `∑ₖ aᵏ Dᵏ/k!` on each polynomial (1.2).
+- `TauCeti/Algebra/Group/ForwardDiff.lean`: over a commutative ring with unique division by
+  natural numbers, a polynomial vanishing at `0, 1, …, deg p` is `0` (1.3, 3.3, 6.4); over every
+  ring, the `k`-th forward difference of `t ↦ tⁿ` at `0` is `k! S(n, k)` (3.4).
+- `TauCeti/RingTheory/Polynomial/Pochhammer.lean`, with `TauCeti/Algebra/Group/BackwardDiff.lean`:
+  over every ring, the falling factorial `(x)ₙ` has degree `n` when the ring is nontrivial, the
+  forward difference of `x ↦ (x)ₙ₊₁` is `x ↦ (n + 1)(x)ₙ`, and the backward difference
+  `f(x) − f(x − 1)` of `x ↦ x⁽ⁿ⁺¹⁾` is `x ↦ (n + 1) x⁽ⁿ⁾` (3.4).
 - `TauCeti.FormalCoordinate` (`TauCeti/RingTheory/PowerSeries/Coordinate/Basic.lean`): the
   composition group underlying `RiordanGroup` (Layer 6).
 
 ### From SpecialFunctionsOrthogonalPolynomialsGeneral
 
-- 10.1: over a commutative ring, the forward difference of `x ↦ (x)ₙ₊₁` is `x ↦ (n + 1)(x)ₙ`,
-  and the backward difference of `x ↦ x⁽ⁿ⁺¹⁾` is `x ↦ (n + 1) x⁽ⁿ⁾` (3.4).
 - 10.3: `derivativeAction v p = ∑_{k ≤ deg p} vₖ Dᵏ p` over a commutative ring, and
   `IsSheffer p f u` over a `ℚ`-algebra, with `f(0) = 1`, `u(0) = 0`, `u′(0) = 1`, `deg pₙ = n`
   and `∑ pₙ tⁿ/n! = f(t) e^{x u(t)}` (verbatim copies). Its lowering criterion: for such `u`, the
@@ -1061,7 +1080,7 @@ Owned here:
   6.5); the arrays `[1, log(1 + t)]` and `[1, t/(1 − t)]` have entries `s(n, k)` and `L(n, k)`,
   which it states as targets in prose (6.5).
 
-### From FormalLagrangeInversion
+### From [FormalLagrangeInversion]
 
 - 4.1: over a commutative ring, the solution `w = t φ(w)` exists, is unique, and equals the
   compositional inverse of `t/φ` when `φ(0)` is a unit (5.3).
@@ -1178,6 +1197,8 @@ edition (1974) for Comtet.
 
 [ClassicalArithmeticCompletion]: ../ClassicalArithmeticCompletion/README.md
 [ExponentialFormulaAndLabelledStructures]: ../ExponentialFormulaAndLabelledStructures/README.md
+[FormalLagrangeInversion]: ../FormalLagrangeInversion/README.md
 [SpecialFunctionsGamma]: ../SpecialFunctionsGamma/README.md
 [SpecialFunctionsOrthogonalPolynomialsGeneral]:
   ../SpecialFunctionsOrthogonalPolynomialsGeneral/README.md
+[StirlingLahAndBellNumbers]: ../StirlingLahAndBellNumbers/README.md

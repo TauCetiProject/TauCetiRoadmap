@@ -1,6 +1,4 @@
 import Mathlib
-import TauCeti.RingTheory.Derivation.TaylorExp
-import TauCeti.RingTheory.Polynomial.Pochhammer
 import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 
 /-!
@@ -9,7 +7,7 @@ import TauCeti.RingTheory.PowerSeries.Coordinate.Basic
 This file is not the roadmap: the roadmap is `README.md`. It states, against the pinned Mathlib
 and Tau Ceti, the headlines of the README: the statements that carry a Lean name, each with every
 conclusion the README attaches to it, together with the definitions their statements need. Its
-theorems are of three kinds, listed below: 32 targets, stated with `sorry`; 10 proved API lemmas,
+theorems are of three kinds, listed below: 32 targets, stated with `sorry`; 9 proved API lemmas,
 which do not depend on `sorry`; and 12 corollaries derived here from targets, which depend on
 `sorry` through those targets and only through them.
 
@@ -49,7 +47,7 @@ of the routes that are not one step from a definition or from another target:
 The declarations marked "proved API" are proved here in a few lines from Mathlib and do not depend
 on `sorry`; they are sanity statements of the definitions they accompany, not targets:
 `natDegree_derivativeAction_le` and `eval_zero_derivativeAction_X_pow` (1.1), `mem_shiftInvariant`
-(1.2), `eq_zero_of_eval_natCast_eq_zero` (1.3), `mk_shefferPoly` and `shefferPoly_one_X` (2.1),
+(1.2), `mk_shefferPoly` and `shefferPoly_one_X` (2.1),
 `shefferPoly_X_mul` (2.3), `umbralLinearMap_monomial` and `umbralComp_assoc` (6.1) and
 `RiordanGroup.toSheffer_one` (6.3).
 
@@ -65,8 +63,8 @@ and `exists_algEquiv_shiftInvariant` (1.3), `isSheffer_iff_eq_shefferPoly` (2.3)
 
 The README also states corollaries in prose, without a Lean name, each because it is one step from
 a statement of this file or from a supplier:
-* 1.2: Boole's formula `Eᵃ = e^{aD}` and `Δ = e^D − 1`, from Tau Ceti's
-  `Polynomial.taylorExp_smul_derivative'` and `Derivation.taylorExp_apply_eq_sum` with
+* 1.2: Boole's formula `Eᵃ = e^{aD}` and `Δ = e^D − 1`, from the Taylor exponential of a
+  derivation in Tau Ceti (`TauCeti/RingTheory/Derivation/TaylorExp.lean`) with
   `derivativeActionₗ_apply`;
 * 1.3: the shift-invariant operators as the `f(D)`, from `derivativeActionₗ_indicator` and
   `taylor_mem_shiftInvariant`; the commutativity of shift-invariant operators, from
@@ -294,26 +292,6 @@ theorem taylor_mem_shiftInvariant (a : R) (f : R⟦X⟧) :
 
 end Action
 
-section Vanishing
-
-/-- 1.3 (proved API): over a commutative ring with unique division by natural numbers, for example
-a `ℚ`-algebra (`HasUniqueDiv.of_module_rat`), a polynomial that vanishes at `0, 1, …, natDegree p`
-is zero. The `natDegree p`-th forward difference of `p` is the constant
-`(natDegree p)! • p.leadingCoeff`, and at `0` it is an integral combination of these values. -/
-theorem eq_zero_of_eval_natCast_eq_zero {R : Type*} [CommRing R] [HasUniqueDiv R] (p : R[X])
-    (h : ∀ m ≤ p.natDegree, p.eval (m : R) = 0) : p = 0 := by
-  have hd := congrFun p.fwdDiff_iter_degree_eq_factorial 0
-  have hsum : (fwdDiff 1)^[p.natDegree] p.eval 0 = 0 := by
-    rw [fwdDiff_iter_eq_sum_shift]
-    exact Finset.sum_eq_zero fun k hk ↦ by
-      simp [h k (Nat.lt_succ_iff.mp (Finset.mem_range.mp hk))]
-  rw [hsum] at hd
-  simp only [Pi.smul_apply, Pi.natCast_apply, smul_eq_mul, ← nsmul_eq_mul'] at hd
-  exact leadingCoeff_eq_zero.mp
-    ((nsmul_eq_zero_iff_right (Nat.factorial_ne_zero _)).mp hd.symm)
-
-end Vanishing
-
 section Indicator
 
 variable {A : Type*} [CommRing A] [Algebra ℚ A]
@@ -381,8 +359,6 @@ end Indicator
 #check @Polynomial.derivative_mul
 #check @HasUniqueDiv.of_module_rat
 #check @PowerSeries.coeff_mul
-#check @Polynomial.taylorExp_smul_derivative'
-#check @Derivation.taylorExp_apply_eq_sum
 
 /-! ## Layer 2: the polynomials of `g(t) e^{x φ(t)}` -/
 
@@ -581,7 +557,8 @@ end Delta
 #check @Polynomial.Monic.natDegree_map
 #check @PowerSeries.exp_mul_exp_eq_exp_add
 #check @PowerSeries.subst_log_exp_sub_one
-#check @TauCeti.descPochhammer_natDegree
+#check @PowerSeries.exp_pow_eq_rescale_exp
+#check @fwdDiff_iter_eq_sum_shift
 
 /-! ## Layer 4: Sheffer and Appell sequences -/
 
