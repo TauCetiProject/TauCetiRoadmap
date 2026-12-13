@@ -237,12 +237,38 @@ proves the tensor equivalence with the category of 0.1 without asserting
 that an infinite-dimensional `End(F)` is a finite Hopf algebra.
 
 Define `r(c_{f,v},c_{g,w})=(f⊗g)(R(v⊗w))` using the locally finite
-operator of 1.1. Its naturality makes it descend through the coend
-relations; 2.1's injective coefficient realization identifies this coend
-with `O_q`. Obtain the convolution inverse from `R⁻¹`, prove both
-coquasitriangular leg identities, and identify the right-comodule braiding
-with `τR` under the tensor equivalence. Retain the inverse/flip adapter
-when comparing to left-comodule conventions.
+operator of 1.1. Prove independence of every finite coefficient
+presentation on the actual module carriers. Combine a zero relation
+Σ_l c_(f_l,v_l)=0 into c_(f,v)=0 on D=⊕_l V_l. Then f vanishes on
+the cyclic submodule U_q·v. Construct its type-1 weight decomposition
+and use inclusion naturality to place R(v⊗w) in (U_q·v)⊗W, where
+f⊗g vanishes. Repeat in the second variable and use direct-sum
+naturality to recover the original finite sums. This establishes
+bilinearity on O_q, not merely on chosen coefficient generators.
+
+For the submodule dictionary, use 0.1's finite weight support Ω and
+perfect lattice duality. For each λ≠μ in Ω choose y_(λ,μ) separating
+their integer pairings. Infinite order of q makes the denominator in
+
+P_λ=Π_(μ∈Ω,μ≠λ)
+(K_(y_(λ,μ))−q^⟨μ,y_(λ,μ)⟩ id)/
+(q^⟨λ,y_(λ,μ)⟩−q^⟨μ,y_(λ,μ)⟩)
+
+nonzero. Prove P_λ is the actual weight projection. Every U_q-submodule
+is stable under these polynomial operators and hence splits by weights;
+root-vector local nilpotence is inherited. This step uses no generic
+semisimplicity premise and retains arbitrary fields and torus weights.
+The cyclic submodule and all inclusions must be actual module maps.
+
+Also compare the same r with the morphism relations of the ordinary
+coend; 2.1's injective coefficient realization identifies that coend
+with O_q. This comparison and the complete comodule inverse retain
+their stated reconstruction and split-density suppliers. Naturality of
+R⁻¹ gives its presentation independence by the same argument. Obtain
+the convolution inverse from R⁻¹ by finite dual-basis insertion, prove
+both ordered coquasitriangular leg identities, and identify the actual
+right-comodule map v⊗w↦Σ w₀⊗v₀ r(v₁,w₁) with τR under the tensor
+equivalence. Retain the inverse/flip adapter for left-comodule conventions.
 *Needs:* 2.1, 1.1–1.2 and NonsymmetricTannakaReconstruction §§1.1–1.3,
 2.1–2.4, 3.1–3.3 for ordinary coend and braided reconstruction.
 Source: the arbitrary-field reconstruction input is
