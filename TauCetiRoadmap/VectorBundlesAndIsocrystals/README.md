@@ -515,7 +515,7 @@ For `λ<0`, `H⁰(X_S,O(λ))=0` and the v-sheaf `H¹(O(λ))` is locally spatial,
 
 ([FS][FS], Proposition II.2.5 and proof, pp. 62–64.)
 
-*Needs:* §2.1 ([The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor), [Two-term Frobenius complex for curve cohomology](#two-term-frobenius-complex-for-curve-cohomology), [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology)); [Lubin–Tate universal cover and sections of O(1)](#lubintate-universal-cover-and-sections-of-o1); [The fundamental untilt sequence and degree-one divisors](#the-fundamental-untilt-sequence-and-degree-one-divisors); §1.3 ([Coefficient extension and induction adjunction](#coefficient-extension-and-induction-adjunction)).
+*Needs:* §2.1 ([The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor), [Two-term Frobenius complex for curve cohomology](#two-term-frobenius-complex-for-curve-cohomology), [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology)); §5.1 ([Lubin–Tate universal cover and sections of O(1)](#lubintate-universal-cover-and-sections-of-o1), [The fundamental untilt sequence and degree-one divisors](#the-fundamental-untilt-sequence-and-degree-one-divisors)); §1.3 ([Coefficient extension and induction adjunction](#coefficient-extension-and-induction-adjunction)).
 
 ### 2.3 The geometric curve and its local rings
 
@@ -555,7 +555,7 @@ For complete algebraically closed perfectoid C, Layer 0 supplies `P_C=⊕_{n≥0
 
 ([FS][FS], Proof of Proposition II.2.9, p. 68; [FS][FS], Proposition II.2.7, pp. 66–67.)
 
-*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Classical points and annular Dedekind rings](#classical-points-and-annular-dedekind-rings); §0.7; §0.8; §2.2; [Lubin–Tate universal cover and sections of O(1)](#lubintate-universal-cover-and-sections-of-o1); AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
+*Needs:* PrismaticCohomologyPartIII §7.0 / layer-7-absolute-ff for the supplied absolute specialization; [Classical points and annular Dedekind rings](#classical-points-and-annular-dedekind-rings); §0.7; §0.8; §2.2; §5.1 ([Lubin–Tate universal cover and sections of O(1)](#lubintate-universal-cover-and-sections-of-o1)); AdicSpacesPartIII §R3.5; AdicSpacesPartIII §§R3.1–R3.4; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
 
 #### Regular noetherian geometric curve and PID complements
 
@@ -995,7 +995,7 @@ The natural E-algebra map `End_Φ(D(−d,h))→End_{X_C}(O(d/h))` is an isomorph
 
 *Needs:* [Division endomorphisms of a simple isocrystal](#division-endomorphisms-of-a-simple-isocrystal); [Slope-labelled cyclic algebra](#slope-labelled-cyclic-algebra); [Arithmetic Brauer invariant and slope normalization](#arithmetic-brauer-invariant-and-slope-normalization); [The exact tensor isocrystal-to-bundle functor](#the-exact-tensor-isocrystal-to-bundle-functor); [Hom and extension calculus for geometric bundles](#hom-and-extension-calculus-for-geometric-bundles).
 
-*Needs:* §§1.1, 1.2, 1.3, 2.1, 2.2, 2.4, 3.1, 3.3 and 4.1; Layer 5; DiamondsAndVStacks D3.10 and D6.9; PerfectoidSpaces Layer P1; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
+*Needs:* §§1.1, 1.2, 1.3, 2.1, 2.2, 2.4, 3.1, 3.3, 4.1 and 5.1; DiamondsAndVStacks D3.10 and D6.9; PerfectoidSpaces Layer P1; SchemeAndStackFoundations §§0.3–0.4, 2.18 and 3.3–3.4.
 
 ### 4.3 Coherent sheaves and finite étale algebras
 
@@ -1029,7 +1029,7 @@ For complete algebraically closed perfectoid C, every finite étale `O_{X_C}`-al
 
 ## Layer 5: Banach–Colmez spaces
 
-### Basic section sheaves, Lubin–Tate geometry and projectivization
+### 5.1 Basic section sheaves, Lubin–Tate geometry and projectivization
 
 These are the early geometric constructions used in Layer 2. The crystalline `φ=π` Hom comparison is an explicit input from R07.2; the full-faithfulness statement of SW13 alone does not prove that comparison. Separate the degree-one sequence and section/divisor quotient from its later arithmetic torsor comparison.
 
@@ -1111,7 +1111,9 @@ W is an E-module v-sheaf; the zero section is closed in the locally spatial case
 
 *Needs:* [Banach–Colmez section and hypercohomology sheaves](#banachcolmez-section-and-hypercohomology-sheaves); DiamondsAndVStacks D0 / groupoid-quotients-and-two-fibre-products; DiamondsAndVStacks D5 / relative-representability.
 
-### Ordinary projectivized properness
+*Needs:* §§0.5 and 2.1; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.25–R07.2.28; ClassFieldTheory Layer 8; DiamondsAndVStacks D0.26 and D5.12; Mathlib `CategoryTheory.Sheaf` and `CategoryTheory.ShortComplex.homology`.
+
+### 5.2 Ordinary projectivized properness
 
 Ordinary section-sheaf properness uses positive generation and the contracting-action criterion. The application must show that a finite collection of untilt evaluations jointly detects vanishing and gives common contraction and negative-orbit escape bounds on each quasicompact open. It precedes and supplies family HN semicontinuity; it does not consume geometric bundle classification. Dualizing a presentation of the dual bundle produces `E→O(n)^m` with `n>0`, retaining the sign needed for positive twist geometry.
 
@@ -1144,9 +1146,11 @@ For the second assertion one reduces to a qcqs base S. Freeness of the `O_E×`-a
 
 *Needs:* [Banach–Colmez section and hypercohomology sheaves](#banachcolmez-section-and-hypercohomology-sheaves); [Global generation and vanishing after positive twists](#global-generation-and-vanishing-after-positive-twists); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); [Quotients by contracting automorphisms](#quotients-by-contracting-automorphisms); DiamondsAndVStacks D5 / relative-representability; DiamondEtaleCohomology C4; [Scalar projectivization](#scalar-projectivization).
 
+*Needs:* §§2.2, 3.1 and 5.1; AdicSpacesPartII §R0.0; DiamondsAndVStacks D0.1 and D5.12; DiamondEtaleCohomology C4; Mathlib `SpectralSpace` and `Specializes`; Tau Ceti `TauCeti.ValuationSpectrum.spectralSpace_spa_of_pairOfDefinition`.
+
 ### Positive presentations and general two-term geometry
 
-For these targets first use the family results of Layer 6: constant-polygon splitting, the local-system comparison and relative cohomology vanishings. Small-slope middle bundles and kernels must be fibrewise semistable; average degree/rank alone does not meet the hypothesis.
+For these targets first use the family results of Layer 6: constant-polygon splitting and the local-system comparison. Small-slope middle bundles and kernels must be fibrewise semistable; average degree/rank alone does not meet the hypothesis.
 
 #### Small-slope resolutions of positive bundles
 
@@ -1167,6 +1171,16 @@ Let `S∈Perf_Fq`, E a bundle on `X_S` and `r≥1`. (a) If all HN slopes of E at
 ([FS][FS], Corollary II.3.3(i)–(iv), pp. 78–79; II.3.2 proof, pp. 76–78.)
 
 *Needs:* [Small-slope resolutions of positive bundles](#small-slope-resolutions-of-positive-bundles); [Relative HN filtration and pro-étale splitting](#relative-hn-filtration-and-pro-étale-splitting); [Annular Frobenius descent for bundles](#annular-frobenius-descent-for-bundles); [Base change of the geometric HN filtration](#base-change-of-the-geometric-hn-filtration); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); [Ordinary Banach–Colmez properness](#ordinary-banachcolmez-properness); [Geometric classification of vector bundles](#geometric-classification-of-vector-bundles); [Upper semicontinuity of geometric HN polygons](#upper-semicontinuity-of-geometric-hn-polygons).
+
+#### Slope-dependent cohomology vanishing
+
+For a bundle E on `X_S`: everywhere negative slopes imply `H⁰(X_S,E)=0`, universally after perfectoid base change; everywhere nonnegative slopes imply `H¹(X_S,E)=0` after some pro-étale cover of S; everywhere positive slopes imply an étale cover `S′→S` such that `H¹(X_T,E_T)=0` for EVERY affinoid perfectoid `T/S′`. The second assertion is local vanishing of cohomology, not vanishing on every original S.
+
+`S∈Perf_Fq`; slope assertions hold at all geometric points.
+
+([FS][FS], Proposition II.3.4(i)–(iii), p. 79.)
+
+*Needs:* [Banach–Colmez section and hypercohomology sheaves](#banachcolmez-section-and-hypercohomology-sheaves); [Relative HN filtration and pro-étale splitting](#relative-hn-filtration-and-pro-étale-splitting); [Small-slope resolutions of positive bundles](#small-slope-resolutions-of-positive-bundles); [Étale positive-slope presentations](#étale-positive-slope-presentations); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology).
 
 #### Two-term Banach–Colmez geometry
 
@@ -1649,17 +1663,7 @@ Every geometric fibre is semistable of slope zero. On each component of locally 
 
 *Needs:* [Relative HN filtration and pro-étale splitting](#relative-hn-filtration-and-pro-étale-splitting); [Two-term Frobenius complex for curve cohomology](#two-term-frobenius-complex-for-curve-cohomology); DiamondsAndVStacks D3.10 / locally-profinite-torsors; `CategoryTheory.Equivalence`; [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles).
 
-#### Slope-dependent cohomology vanishing
-
-For a bundle E on `X_S`: everywhere negative slopes imply `H⁰(X_S,E)=0`, universally after perfectoid base change; everywhere nonnegative slopes imply `H¹(X_S,E)=0` after some pro-étale cover of S; everywhere positive slopes imply an étale cover `S′→S` such that `H¹(X_T,E_T)=0` for EVERY affinoid perfectoid `T/S′`. The second assertion is local vanishing of cohomology, not vanishing on every original S.
-
-`S∈Perf_Fq`; slope assertions hold at all geometric points.
-
-([FS][FS], Proposition II.3.4(i)–(iii), p. 79.)
-
-*Needs:* [Banach–Colmez section and hypercohomology sheaves](#banachcolmez-section-and-hypercohomology-sheaves); [Relative HN filtration and pro-étale splitting](#relative-hn-filtration-and-pro-étale-splitting); [Small-slope resolutions of positive bundles](#small-slope-resolutions-of-positive-bundles); [Étale positive-slope presentations](#étale-positive-slope-presentations); [Slope-sensitive cohomology of standard bundles](#slope-sensitive-cohomology-of-standard-bundles); [V-descent of bundles and their derived cohomology](#v-descent-of-bundles-and-their-derived-cohomology).
-
-*Needs:* §§2.1, 2.2, 2.4, 4.1 and 4.2; Layer 5; DiamondsAndVStacks D3.10; Mathlib `CategoryTheory.Equivalence`.
+*Needs:* §§2.1, 2.2, 2.4, 4.1, 4.2 and 5.2; DiamondsAndVStacks D3.10; Mathlib `CategoryTheory.Equivalence`.
 
 ### 6.2 Pure models and annular approximation
 
@@ -1773,7 +1777,7 @@ If M over `ℛ̃_R` has everywhere negative slopes, then `H⁰_{φ^a}(M) = 0`, `
 
 ### 6.4 Ring/sheaf comparisons and local purity
 
-Retain the KL perfect-uniform analytic-base hypotheses, but do not require a chosen untilt for the characteristic-p ring/sheaf and adic-locus formulations. For the two-out-of-three theorem add KL Hypothesis 8.6.1. Global lattices, arbitrary bounded models, local models and pointwise purity remain separate notions. The Tate-curve p-monodromy example separates them. The stronger bounded-ring interpretation of the separate nodal example requires a patching argument and is not inferred just from the sheaf example.
+Retain the KL perfect-uniform analytic-base hypotheses, but do not require a chosen untilt for the characteristic-p ring/sheaf and adic-locus formulations.
 
 #### Ring and sheaf Frobenius-module comparison
 
@@ -1801,7 +1805,7 @@ Extend the pure/étale-locus interface intrinsically to perfect uniform adic spa
 
 ### 6.5 Twisted and integral local systems
 
-Retain the KL perfect-uniform analytic-base hypotheses for the integral ring extension and pure-module statements; the intrinsic characteristic-p comparison does not require a chosen untilt. Use the twisted local systems of PhiGammaModulesAndIwasawaCohomology §1.0b with arithmetic Frobenius and the unramified coefficient extension. Integral comparisons involve actual lattices; after taking isogenies they give globally pure models, while rational local systems may have no global integral lattice.
+Retain the KL perfect-uniform analytic-base hypotheses for the integral ring extension and pure-module statements; the intrinsic characteristic-p comparison does not require a chosen untilt. Use the twisted local systems of PhiGammaModulesAndIwasawaCohomology §1.0b with arithmetic Frobenius and the unramified coefficient extension. Integral comparisons involve actual lattices; after taking isogenies they give globally pure models, while rational local systems may have no global integral lattice. For the two-out-of-three theorem add KL Hypothesis 8.6.1. Global lattices, arbitrary bounded models, local models and pointwise purity remain separate notions. The Tate-curve p-monodromy example separates them. The stronger bounded-ring interpretation of the separate nodal example requires a patching argument and is not inferred just from the sheaf example.
 
 #### Integral Frobenius and local-system comparison
 
