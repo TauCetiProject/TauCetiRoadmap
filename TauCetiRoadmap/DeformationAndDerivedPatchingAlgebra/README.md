@@ -1164,7 +1164,7 @@ Balance permits a square presentation before injectivity is known. The dimension
 
 ### Dependencies
 
-Layers 1, 3 and 4; PadicMeasuresIwasawaAlgebras L1 for finite group-ring quotients; native finite choice and compactness; finite-module completion. Module patching does not depend on the complex patching theorem. Arithmetic patching applications consume these algebraic results.
+Layers 1, 3 and 4; PadicMeasuresIwasawaAlgebras Layer 1 for finite group-ring quotients; native finite choice and compactness; finite-module completion. Module patching does not depend on the complex patching theorem. Arithmetic patching applications consume these algebraic results.
 
 ## Layer 6: Components, specialization cycles and quotient identification
 
