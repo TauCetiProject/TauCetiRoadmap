@@ -353,14 +353,15 @@ All files are under `TauCeti/`. Line numbers refer to revision `2fd255d`.
   `W1p.norm_hyperplaneTrace_le` and `W1p.hyperplaneTrace_unique`
   (`Analysis/Sobolev/Trace/Hyperplane.lean:182,187,199,219`): the `L²` trace of a whole-space
   `H¹` function on a hyperplane, agreeing with restriction on test functions;
-  `TauCeti.sq_le_integral_Ioi_sq_add_deriv_sq` and `TauCeti.sq_le_integral_sq_add_deriv_sq`
-  (`Analysis/Sobolev/Trace/Estimate.lean:29,59`): the one-dimensional energy estimate
-  `g(a)² ≤ ∫_{t>a} (g² + g'²)` for compactly supported `C¹` functions, the flat-boundary `H¹`
+  `ContDiff.norm_rpow_le_integral_Ioi` and `ContDiff.norm_rpow_le_integral`
+  (`MeasureTheory/Integral/EndpointEstimates.lean`): the one-dimensional energy estimate
+  `‖g(a)‖ʳ ≤ ∫_{t>a} ((r − 1)‖g‖ʳ + ‖g'‖ʳ)` for `1 ≤ r` and compactly supported `C¹` curves in a
+  real normed space, at `r = 2` the estimate `g(a)² ≤ ∫_{t>a} (g² + g'²)`, the flat-boundary `H¹`
   trace inequality behind it.
 - `TauCeti.W1p0.isCompactOperator_valueL` (`Analysis/Sobolev/RellichKondrachov.lean:141`,
   bounded open `Ω`, `p ≠ ∞`): Rellich compactness of `W^{1,p}_0(Ω) → Lᵖ(Ω)`.
-  `TauCeti.W1p.isCompactOperator_valueL_restrictL` (`Analysis/Sobolev/W1p/LocalCompactness.lean:111`,
-  `p ≠ ∞`): restriction of `W^{1,p}(Ω)` to an open `V` with compact closure inside `Ω` is compact
+  `TauCeti.W1p.isCompactOperator_value_restrictL` (`Analysis/Sobolev/W1p/LocalCompactness.lean`,
+  `1 ≤ p ≤ ∞`): restriction of `W^{1,p}(Ω)` to an open `V` with compact closure inside `Ω` is compact
   into `Lᵖ(V)`, for every open `Ω`, with no boundary regularity.
 - `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le`
   (`Analysis/Sobolev/DifferenceQuotient.lean:172`): the `L²` difference-quotient criterion; a
@@ -380,8 +381,11 @@ All files are under `TauCeti/`. Line numbers refer to revision `2fd255d`.
   finite `p` and a level `k ≥ 0`, the truncation `(u − k)⁺` of `u ∈ W^{1,p}(Ω)` lies in
   `W^{1,p}(Ω)` with weak gradient `1_{u>k}∇u`, is continuous in the `W^{1,p}` norm, and lies in
   `W^{1,p}_0(Ω)` when `u` does, with no boundedness or boundary regularity of `Ω`.
-- `MeasureTheory.Lp.exists_w1p_value_eq_of_memSobolev_one` (`Analysis/Sobolev/BesselPotential.lean:132`):
-  a real `L²` function in the Bessel space `H^{1,2}` is the value of a `W^{1,2}(ℝⁿ)` element.
+- `TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions`
+  (`Analysis/Sobolev/BesselPotential/Basic.lean`): for `1 < p < ∞` and `s ≥ 1`, a real function
+  in the Bessel space `H^{s,p}` agrees almost everywhere with the value of a `W^{1,p}(ℝⁿ)`
+  element; at `p = 2`, `s = 1`, a real `L²` function in `H^{1,2}` is the value of a `W^{1,2}(ℝⁿ)`
+  element.
 - `TauCeti.HolderSpace` with its norm and completeness (`Analysis/Holder/Normed.lean:58,199,311`)
   and `TauCeti.holderSubmodule` (`Analysis/Holder/Basic.lean:45`): the bounded globally
   `α`-Hölder functions on a metric space as a Banach space, the `k = 0` case of §1.7; its
@@ -469,18 +473,20 @@ All files are under `TauCeti/`. Line numbers refer to revision `2fd255d`.
   exponent with `1/2* + 1/n = 1/2` (hence `n ≥ 3`), with exponent and constant depending only on
   `λ, Λ, n` and the constant `C R^(−α) R^(−n/2) ‖u‖_{L²(Ω)}` on a set whose closed
   `R`-thickening lies in `Ω`; the representative is the precise representative. Its two inputs
-  are pinned under the same predicate and the same `n ≥ 3` hypothesis.
+  are pinned under the same predicate.
   `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_max_sub_sq_le`,
-  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`, `…_of_inv_add_eq_inv` and
+  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral_of_forall_eLpNorm_le`,
+  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral` and
   `TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`
-  (`Analysis/PDE/Regularity/LocalBoundedness.lean:89,503,562,618`): De Giorgi's energy recursion
+  (`Analysis/PDE/Regularity/LocalBoundedness/Basic.lean`): De Giorgi's energy recursion
   between two truncation levels of a weak subsolution under a Sobolev inequality
   `‖v‖_q ≤ S‖∇v‖₂` on `W^{1,2}_0(Ω)` with `q > 2`; local boundedness above a level,
   `u ≤ k + D R^{−n/2}‖(u − k)⁺‖_{L²(B(x₀,R))}` almost everywhere on `B(x₀, R/2)` for a weak
-  subsolution and `B(x₀, R) ⊆ Ω`, first under such a Sobolev inequality and then for `n ≥ 3`
-  through the Gagliardo–Nirenberg–Sobolev exponent; and the two-sided bound
-  `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}` almost everywhere on `B(x₀, R/2)` for weak solutions,
-  `n ≥ 3`, with `D` depending on `λ, Λ, n` and the Haar normalization.
+  subsolution and `B(x₀, R) ⊆ Ω`, first under such a Sobolev inequality on the ball, with
+  `S^{1/α} R^{−1/α}`, `α = 1 − 2/q`, in place of `R^{−n/2}`, and then in every dimension `n ≥ 1`;
+  and the two-sided bound `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}` almost everywhere on `B(x₀, R/2)`
+  for weak solutions in every dimension `n ≥ 1`, with `D` depending on `λ, Λ, n` and the Haar
+  normalization.
   `TauCeti.W1p.sub_mul_measureReal_mul_measureReal_le_of_convex`, `…_of_eq_ball`,
   `…_of_ball_subset` and `TauCeti.W1p.sq_sub_mul_measureReal_mul_measureReal_le_of_ball_subset`
   (`Analysis/Sobolev/Poincare/Wirtinger/DeGiorgi.lean:119,205,227,268`): De Giorgi's
@@ -592,9 +598,10 @@ All files are under `TauCeti/`. Line numbers refer to revision `2fd255d`.
   `TauCeti.le_of_laplacian_add_fderiv_nonneg_le_frontier` and
   `TauCeti.eqOn_of_laplacian_add_fderiv_eq_of_eqOn_frontier`
   (`Analysis/InnerProductSpace/Laplacian/DriftMaximumPrinciple.lean:288,353`), and the
-  necessity of the sign condition `c ≥ 0`, witnessed by `sin` on `[0, π]` with `Δ sin = −sin`,
-  is `TauCeti.exists_neg_constant_laplacian_eq_mul_eq_zero_on_frontier_pos`
-  (`Analysis/InnerProductSpace/Laplacian/SignCondition.lean:81`). Section 3.2 extends
+  necessity of the sign condition `c ≥ 0`, witnessed by `sin` on `[0, π]` with `Δ sin = −sin`
+  and, for every constant `c < 0`, by `sin(√(−c) x)` on `[0, π/√(−c)]` with `Δu = cu`,
+  is `TauCeti.exists_laplacian_eq_mul_eqOn_zero_frontier_pos_of_neg`
+  (`Analysis/InnerProductSpace/Laplacian/SignCondition.lean`). Section 3.2 extends
   all four to variable symmetric principal coefficients.
 - `TauCeti.halfSpaceGreenKernel` with `halfSpaceGreenKernel_pos`,
   `harmonicOnNhd_halfSpaceGreenKernel` and `TauCeti.halfSpacePoissonKernel`
@@ -794,8 +801,9 @@ hypotheses; full `W^{k,∞}`-norm smooth density is false and is not asserted.
 
 Prove `W^{k,2}(ℝⁿ) = H^{k,2}(ℝⁿ)` with equivalent norms for every `k`: a real `L²` function lies
 in Mathlib's `TemperedDistribution.MemSobolev k 2` exactly when it is the value of an element of
-`W^{k,2}(ℝⁿ)`, with the pinned `MeasureTheory.Lp.exists_w1p_value_eq_of_memSobolev_one` as the order-one
-inclusion `H^{1,2} ⊆ W^{1,2}`. Prove Calderón's agreement `W^{k,p}(ℝⁿ) = H^{k,p}(ℝⁿ)` for
+`W^{k,2}(ℝⁿ)`, with the pinned
+`TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions` at `p = 2`, `s = 1` as
+the order-one inclusion `H^{1,2} ⊆ W^{1,2}`. Prove Calderón's agreement `W^{k,p}(ℝⁿ) = H^{k,p}(ℝⁿ)` for
 `1 < p < ∞` and integer `k` (Stein, *Singular Integrals*, Chapter V, §3, Theorem 3), consuming
 §2.3's Mihlin–Hörmander theorem for the multipliers `ξ^α (1 + 4π²|ξ|²)^{−k/2}`. The two scales
 genuinely differ at `p = 1` and `p = ∞`, so the Bessel definition is never reused as the domain
@@ -822,7 +830,7 @@ theory.
   equates them.
 
 *Needs:* Mathlib `TemperedDistribution.MemSobolev`, `Lp.toTemperedDistribution`; Tau Ceti
-`MeasureTheory.Lp.exists_w1p_value_eq_of_memSobolev_one`; §2.3 Mihlin–Hörmander.
+`TemperedDistribution.exists_w1p_value_ae_eq_of_mem_realSobolevFunctions`; §2.3 Mihlin–Hörmander.
 
 ### 1.4 Embeddings (A4)
 
@@ -972,7 +980,8 @@ extension and translation estimates, and at `p = ∞` through uniformly bounded 
 extensions and Arzelà–Ascoli on the compact closure. The zero-boundary case on an arbitrary
 bounded open set is the pinned `TauCeti.W1p0.isCompactOperator_valueL`, and the interior case,
 restriction of `W^{1,p}(Ω)` to an open `V` with compact closure inside `Ω` compact into `Lᵖ(V)`
-for finite `p` and every open `Ω`, is the pinned `TauCeti.W1p.isCompactOperator_valueL_restrictL`;
+for every `1 ≤ p ≤ ∞` and every open `Ω`, is the pinned
+`TauCeti.W1p.isCompactOperator_value_restrictL`;
 the target is the statement up to the boundary, which is where the Lipschitz hypothesis
 enters. Give its target ranges `1 ≤ q < p*` if `p < n`, every finite `q` if `p = n`, and Hölder
 compactness below the Morrey exponent if `p > n`. These constructions use no mean-zero Poincaré
@@ -1014,11 +1023,11 @@ for the graph surface measure: Mathlib `MeasureTheory.Measure.euclideanHausdorff
 `LinearMap.euclideanHausdorffMeasure_image_eq_normDet_mul_volume`,
 `LipschitzOnWith.hausdorffMeasure_image_le`, `LipschitzWith.ae_differentiableAt`; for the trace
 and its kernel: the graph measure, Tau Ceti `TauCeti.W1p.hyperplaneTrace` as the flat model
-with its one-dimensional energy estimate `TauCeti.sq_le_integral_Ioi_sq_add_deriv_sq`,
+with its one-dimensional energy estimate `ContDiff.norm_rpow_le_integral_Ioi`,
 `TauCeti.W1p0.extendByZeroL`, §1.2 density; for the extension operator: the predicate and §1.2
 density, and §1.4 Lipschitz representatives at `p = ∞`; for Rellich compactness: the extension
 operator, Tau Ceti `TauCeti.W1p0.isCompactOperator_valueL` and
-`TauCeti.W1p.isCompactOperator_valueL_restrictL`, and Arzelà–Ascoli at `p = ∞`.
+`TauCeti.W1p.isCompactOperator_value_restrictL`, and Arzelà–Ascoli at `p = ∞`.
 
 ### 1.7 Hölder and Campanato spaces (A7)
 
@@ -2292,7 +2301,7 @@ divergence datum `F ∈ L²` only puts the right-hand side in `H⁻¹` and gives
 `TauCeti.PDE.UniformlyEllipticOn.exists_lowerOrder_eq` as the model), `TauCeti.Wkp`, the pinned
 difference-quotient criterion
 `TauCeti.exists_norm_le_hasWeakLineDerivOn_of_frequently_eLpNorm_inv_mul_sub_le` and the pinned
-local Rellich theorem `TauCeti.W1p.isCompactOperator_valueL_restrictL`; for the `Hᵏ` bootstrap:
+local Rellich theorem `TauCeti.W1p.isCompactOperator_value_restrictL`; for the `Hᵏ` bootstrap:
 the `H²` estimate applied to difference quotients of the equation; for the global versions
 only: §1.6 boundary charts and §1.2 density.
 
@@ -2442,12 +2451,15 @@ ball, which is the finite-`q` inequality for `n = 2` and the `L^∞` bound of §
 - The exponent `α` depends only on `n` and `Λ/λ` and tends to `0` as `Λ/λ → ∞`.
 - The Harnack constant depends only on `n` and `Λ/λ` on balls of fixed ratio.
 - Weak solutions of the homogeneous equation are locally bounded with
-  `sup_{B_r} |u| ≤ C r^{−n/2}‖u‖_{L²(B_{2r})}`: pinned for `n ≥ 3` under the operator-bound
-  predicate as `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}` almost everywhere on `B(x₀, R/2)`
-  (`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`); the targets are the
-  same bound for `n = 1, 2`, its transfer to the inverse-coercive predicate through §4.1's
-  adapter, and the subsolution form above a level `k` with `(u − k)⁺`, pinned for `n ≥ 3` as
-  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral_of_inv_add_eq_inv`.
+  `sup_{B_r} |u| ≤ C r^{−n/2}‖u‖_{L²(B_{2r})}`, and weak subsolutions satisfy the one-sided form
+  above a level `k` with `(u − k)⁺`, in every dimension `n ≥ 1`: pinned under the operator-bound
+  predicate as `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}` and
+  `u ≤ k + D R^{−n/2}‖(u − k)⁺‖_{L²(B(x₀,R))}` almost everywhere on `B(x₀, R/2)`
+  (`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`,
+  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral`), and under the
+  inverse-coercive predicate, with `D` depending on a bound for `Λ/λ`
+  (`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`,
+  `TauCeti.PDE.exists_ae_value_le_add_mul_rpow_mul_sqrt_setIntegral_of_isUniformlyEllipticAE`).
 
 **Checks.**
 
