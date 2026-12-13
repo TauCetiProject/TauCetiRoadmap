@@ -1,6 +1,6 @@
 # Roadmap: automorphic L-functions and local factors
 
-**Summary.** An automorphic representation of `GLₙ` over a number field has an L-function, an Euler product with one local factor at each place. This roadmap constructs these local factors and the completed L-functions, for the standard L-function of `GLₙ` and for Rankin–Selberg L-functions of pairs. It uses integral representations: at a finite place the local factor is the common denominator of a family of local zeta integrals. Its local statements are made for every local field F: ℝ, ℂ, and the finite extensions of `ℚₚ` and of `𝔽_p((t))`, except the statements on generalized Steinberg representations and their Rankin–Selberg factors and on the regularity of tempered factors, which rest on the classification of generic representations by segments and are made in characteristic zero, as are the statements on the invariant Whittaker pairing and its Fourier identity.
+**Summary.** An automorphic representation of `GLₙ` over a number field has an L-function, an Euler product with one local factor at each place. This roadmap constructs these local factors and the completed L-functions, for the standard L-function of `GLₙ` and for Rankin–Selberg L-functions of pairs. It uses integral representations: at a finite place the local factor is the common denominator of a family of local zeta integrals. Its local statements are made for every local field F: ℝ, ℂ, and the finite extensions of `ℚₚ` and of `𝔽_p((t))`, except the statements on generalized Steinberg representations and their Rankin–Selberg factors and on the regularity of tempered factors, which rest on the classification of generic representations by segments and are made in characteristic zero, as are the statements on the invariant Whittaker pairing and its Fourier identity, and on conjugate-dual parameters and signed Asai factors.
 
 Rank one is Tate's theory, recast through distributions. For a quasi-character χ of `F^×`, the distributions on Schwartz–Bruhat functions that transform by χ under scaling form a one-dimensional space. From this uniqueness the roadmap deduces that Tate's zeta integral `Z(f,χ,s)=∫f(x)χ(x)|x|^s d^×x` continues meromorphically and satisfies `Z(f̂,χ⁻¹,1−s)=γ(s,χ,ψ)Z(f,χ,s)`, with the same γ for every test function f. For a nontrivial additive character ψ and its self-dual measure, γ is `ε(s,χ,ψ)L(1−s,χ⁻¹)/L(s,χ)`.
 
@@ -1357,13 +1357,13 @@ Require the following API.
 
 - The integral defining `ϑ` converges absolutely, and `ϑ` is a positive definite `GL_k(F)`-invariant Hermitian form on the Whittaker model.
 - For nonarchimedean `F`, unramified `π`, `ψ` of conductor `O_F` and the spherical `W` with `W(1)=1`, `ϑ(W,W)=vol(GL_k(O_F))L(1,π×π^∨)`, the volume taken for the unnormalized differential measure on `GL_k(F)`.
-- For tempered `π`, `F_{W,W′}(u)=∫_{N°}ϑ(π(vu)W,W′)dv` converges absolutely and lies in `L²(N_ab)`, its Fourier transform is smooth on the open set of regular characters, and `F̂_{W,W′}(ψ_t)=δ_{B_k}(t)⁻¹W(t)conj(W′(t))` for `t∈A_k`.
+- For tempered `π`, `F_{W,W′}(u)=∫_{N°}ϑ(π(vu)W,W′)dv` converges absolutely and lies in `L²(N_ab)`, its Fourier transform is smooth on the open set of regular characters (those nontrivial on every simple root group, which are exactly the `ψ_t`, `t∈A_k`), and `F̂_{W,W′}(ψ_t)=δ_{B_k}(t)⁻¹W(t)conj(W′(t))` for `t∈A_k`.
 
 **Checks.**
 
 - For `k=1` and an unramified unitary character, `vol(O_F^×)L(1,χ×χ⁻¹)=(1−q⁻¹)(1−q⁻¹)⁻¹=1=ϑ(W,W)`.
 - For `k=2` and unramified `π` with Satake parameters `α,β`, `W(diag(ϖ^m,1))=q^{−m/2}Σ_{i+j=m}α^iβ^j` for `m≥0` and the Cauchy identity give `ϑ(W,W)=(1−q⁻¹)(1−q⁻²)L(1,π×π^∨)=vol(GL₂(O_F))L(1,π×π^∨)`. Normalizing `GL₁(O_F)` to volume one instead gives `(1−q⁻²)L(1,π×π^∨)`, so the measure convention is part of the statement.
-- For `k=1`, `N_k` is trivial, `N_ab` is a point and the Fourier identity reads `ϑ(W,W′)=W(1)conj(W′(1))`.
+- For `k=2`, `N°` is trivial and `N_ab=N_2≅F`. Since `diag(a,1)u_x=u_{ax}diag(a,1)`, `F_{W,W′}(u_x)=∫_{F^×}ψ(ax)W(diag(a,1))conj(W′(diag(a,1)))|a|^{−1}da` is the Fourier transform of `a↦|a|^{−1}W(diag(a,1))conj(W′(diag(a,1)))`, and Fourier inversion for the self-dual measure gives `F̂_{W,W′}(ψ_t)=|t₁/t₂|^{−1}W(t)conj(W′(t))=δ_{B_2}(t)^{−1}W(t)conj(W′(t))`, the central character being unitary. For nonarchimedean F the measure `ζ_F(1)da/|a|` on `F^×` would give `ζ_F(1)` times this.
 
 (Source: W. Zhang, *Automorphic period and the central value of Rankin–Selberg L-function*, equation (3.2) and the unramified value following it, pp.13–14; Lemma 4.9, pp.30–31.)
 
@@ -2403,21 +2403,21 @@ Work under the following hypotheses. Require the actual local-global identificat
 
 *Needs:* The unramified Rankin–Selberg test (AL.3.3.6); Transport of supplied local parameter comparisons (AL.4.2.1).
 
-#### AL.4.2.5 Conjugate-dual parameters, signed Asai factors and their epsilon identities
+#### AL.4.2.5 Conjugate-dual parameters and signed Asai factors
 
-Let F be a local field of characteristic zero, E/F a quadratic étale algebra with nontrivial involution c and quadratic character `η = η_{E/F}` (trivial for `E = F×F`), `ψ_E` a nontrivial additive character of E trivial on F, and M a finite-dimensional Weil–Deligne representation of E (a Weil representation at archimedean places). Call M conjugate-self-dual of sign `b = ±1` when there is a nondegenerate pairing `B : M × M^c → ℂ` with `B(x, y) = b·B(y, s(x))` for `s ∈ W_F \ W_E` as in the cited source. Define the signed Asai representations `As⁺(M)`, the tensor induction of M from `W_E` to `W_F` (`M ⊗ M^c` with its `W_F`-action for split E), and `As⁻(M) = As⁺(M) ⊗ η`, with their factors `L_F(s, M, As^±)`, `ε_F(s, M, As^±, ψ_F)` through the Weil–Deligne operations of this group. Prove: (1) the completed factors are compatible with direct sums, induction, tensor products and duals, and the zero parameter has factor 1; (2) `ε(1/2, M, ψ_E) = 1` for conjugate-orthogonal M (sign `b = +1`); (3) `ε(1/2, M, ψ_E)ε(1/2, M^∨, ψ_E) = det M(−1)`; (4) `ε(1/2, M, ψ_E(t·)) = det M(t) ε(1/2, M, ψ_E)` for `t ∈ F^×`; (5) for a conjugate-self-dual M of sign `(−1)^{m−1}` and dimension m, the adjoint representation of the corresponding parameter of the unitary group of rank m is `As^{(−1)^m}(M)` as a representation of `W_F`, so the adjoint factor is `L_F(s, M, As^{(−1)^m})`. Frobenius is geometric, of norm `q^{−1}`; the arithmetic normalization is obtained by inversion. Split E, gamma factors and residue characteristic 2 are included.
+Let F be a local field of characteristic zero, E/F a quadratic étale algebra with nontrivial involution c and quadratic character `η = η_{E/F}` (trivial for `E = F×F`), and M a finite-dimensional Weil–Deligne representation of E (a Weil representation at archimedean places). For a field E, call M conjugate-self-dual of sign `b = ±1` when there is a nondegenerate bilinear form B on M with `B(τx, sτs⁻¹y) = B(x, y)` for `τ ∈ W_E` and `B(y, x) = b·B(x, s²y)`, for one (equivalently every) `s ∈ W_F \ W_E`; for split E, M is a pair `(M₁, M₂)` of representations of `W_F` with `M^c = (M₂, M₁)`, and it is conjugate-self-dual, of both signs, when `M₂ ≅ M₁^∨`. Define the signed Asai representations `As⁺(M)`, the tensor induction of M from `W_E` to `W_F` (`M ⊗ M^c` with its `W_F`-action for split E), and `As⁻(M) = As⁺(M) ⊗ η`, with their L-factors `L_F(s, M, As^±)`, those of Weil–Deligne representations of `W_F` at finite places and the archimedean factors at infinite places. Prove: (1) `As^±(M ⊕ N) ≅ As^±(M) ⊕ As^±(N) ⊕ Ind_{W_E}^{W_F}(M ⊗ N^c)` (for split E, `Ind` of a pair is the sum of its members), `As⁺(M ⊗ N) ≅ As⁺(M) ⊗ As⁺(N)` and `As^±(M^∨) ≅ As^±(M)^∨`, so that `L_F(s, M ⊕ N, As^±) = L_F(s, M, As^±) L_F(s, N, As^±) L_E(s, M ⊗ N^c)`, and the zero parameter has factor 1; (2) for a conjugate-self-dual M of sign `(−1)^{m−1}` and dimension m, the adjoint representation of the corresponding parameter of the unitary group of rank m is `As^{(−1)^m}(M)` as a representation of `W_F`, so the adjoint factor is `L_F(s, M, As^{(−1)^m})`. Frobenius is geometric, of norm `q^{−1}`; the arithmetic normalization is obtained by inversion. Split E and residue characteristic 2 are included.
 
 Work under the following hypotheses. Characteristic zero; the statements concern Weil–Deligne representations, and nothing is assumed of a correspondence with representations of unitary groups.
 
-(Source: Gan–Gross–Prasad, §3, p. 8, §5, p. 16, and Theorem 6.1, pp. 20–21; Harris, Remark 1.4, p. 3; Beuzart-Plessis–Chaudouard–Zydor, §10.3.5, p. 92.)
+(Source: Gan–Gross–Prasad, §3, pp. 10–11, and §7, Proposition 7.4, pp. 24–25; Harris, Remark 1.4, p. 3; Beuzart-Plessis–Chaudouard–Zydor, §10.3.5, p. 92.)
 
 **Checks.**
 
-- For `M = 0`, every factor is 1 and (2)–(4) read `1 = 1`, `1 = det 0(−1) = 1`.
-- For `m = 1` and M a character `μ` of `E^×` with `μ|F^× = 1` (conjugate-orthogonal), `As⁺(μ) = μ|_{F^×} = 1` and `L_F(s, μ, As⁺) = ζ_F(s)`, while `As⁻(μ) = η`; the adjoint factor of `U(1)` is `L_F(s, η)`, so the sign `(−1)^m = −1` selects `As⁻`, as (5) states.
-- (3) with `M = μ` a character gives `ε(1/2, μ, ψ_E)ε(1/2, μ^{−1}, ψ_E) = μ(−1)`, the classical identity for Tate's epsilon factors of AL.1.3.
+- For `M = 0`, `As^±(M) = 0` and every factor is 1.
+- For `m = 1` and M a character `μ` of `E^×` with `μ|F^× = 1` (conjugate-orthogonal), `As⁺(μ) = μ|_{F^×} = 1` and `L_F(s, μ, As⁺) = ζ_F(s)`, while `As⁻(μ) = η`; the adjoint factor of `U(1)` is `L_F(s, η)`, so the sign `(−1)^m = −1` selects `As⁻`, as (2) states.
+- For `m = 1` and M a character `μ` of `E^×` with `μ|F^× = η`, the form `B(x, y) = xy` gives `b = μ(s²) = −1`, since `s²` maps to an element of `F^×` that is not a norm from `E^×`: μ is conjugate-symplectic, and `As⁻(μ) = η·η = 1` has an invariant line. The symmetry law read without the square, with s acting trivially on M, would give `b = +1`.
 
-*Needs:* Transport of supplied local parameter comparisons (AL.4.2.1); Functorial operations on unramified factors (AL.4.2.2); Local epsilon factors and Gauss sums (AL.1.3); Canonical archimedean factors (AL.1.4.2).
+*Needs:* Transport of supplied local parameter comparisons (AL.4.2.1); Functorial operations on unramified factors (AL.4.2.2); Canonical archimedean factors (AL.1.4.2); **ArithmeticGaloisRepresentations**, §7.1, Powers, tensor induction, restriction of scalars (tensor induction from an open subgroup of finite index and the Asai representation); **ArithmeticGaloisRepresentations**, §2.5, Local factors (L-factors of Weil–Deligne representations, their additivity and induced representations).
 
 #### AL.4.2.6 Regularity of tempered signed Asai factors at the edge
 
@@ -2432,7 +2432,7 @@ Work under the following hypotheses. Boundedness of M is required; unitarity of 
 - For `M = μ` a unitary conjugate-orthogonal character of `E^×` (`m = 1`), `L_F(s, μ, As⁻) = L_F(s, η)`, finite and nonzero at `s = 1`.
 - A nontempered `M = μ|·|^{β} ⊕ μ|·|^{−β}` with `μ|F^× = 1` and `0 < β < 1/2` makes `As⁺(M)` contain `|·|_F^{−2β}`, whose factor has a pole at `s = 2β > 0`: boundedness cannot be dropped.
 
-*Needs:* Conjugate-dual parameters, signed Asai factors and their epsilon identities (AL.4.2.5); Regularity of tempered local factors on the right half-plane (AL.3.3.11); Canonical archimedean factors (AL.1.4.2).
+*Needs:* Conjugate-dual parameters and signed Asai factors (AL.4.2.5); Regularity of tempered local factors on the right half-plane (AL.3.3.11); Canonical archimedean factors (AL.1.4.2).
 
 ### Examples
 
@@ -2440,7 +2440,7 @@ The one-dimensional operators 2 and 3 give tensor polynomial `1−6T`; their dir
 
 ### Dependencies
 
-AL.2–AL.3 local factors; ReductiveGroupsPartII RG2.5.2 for the L-group, with its unramified Frobenius coset formed in The unramified L-group Euler factor (AL.4.1.1); SmoothRepresentationsOfLocalGroups SR.4; IntegralHeckeAndGaloisDeterminants §3a.1; ArithmeticGaloisRepresentations §§2.4–2.7; the archimedean representation/parameter and restricted tensor prerequisites here; completed ArithmeticDirichletSeries layer 3.
+AL.2–AL.3 local factors; ReductiveGroupsPartII RG2.5.2 for the L-group, with its unramified Frobenius coset formed in The unramified L-group Euler factor (AL.4.1.1); SmoothRepresentationsOfLocalGroups SR.4; IntegralHeckeAndGaloisDeterminants §3a.1; ArithmeticGaloisRepresentations §§2.4–2.7; the archimedean representation/parameter and restricted tensor prerequisites here; completed ArithmeticDirichletSeries layer 3. ArithmeticGaloisRepresentations §7.1 supplies the tensor induction of AL.4.2.5.
 
 ## Layer AL.5: Values, signs and finite corrections
 
@@ -2489,18 +2489,18 @@ Work under the following hypotheses. `q>1`; zero functions require separate infi
 
 #### AL.5.1.3 Distinguished mirabolic functionals and their norm residues
 
-Let E/F be a quadratic extension of number fields, `m ≥ 1`, and `Π_m` the full normalized induction to `GL_m(𝔸_E)` of distinct unitary cuspidal conjugate-self-dual constituents `Π_{m,1}, …, Π_{m,r_m}`, each with `L(s, Π_{m,j}, As^{(−1)^{m+1}})` having a pole at `s = 1`. For a pure tensor `W` in the Whittaker model of `Π_m` and a finite set S of places outside which everything is unramified, define the `(−1)^{m+1}`-distinguished mirabolic functional by the integral over `N_m(𝔸_F)\P_m(𝔸_F)` of `W` against `η^{(m+1)}` and the Whittaker norm by the integral of `|W|²` over `N_m(𝔸_E)\P_m(𝔸_E)`. Prove that both integrals converge, that their unramified local factors outside S give `(Δ_{GL_m/F}^{S,*})^{−1} L^{S,*}(1, Π_m, As^{(−1)^{m+1}})` and `(Δ_{Res GL_m}^{S,*})^{−1} L^{S,*}(1, Π_m × Π_m^∨)`, where `L^{S,*}(1)` is the finite nonzero limit of `(s − 1)^{r_m}L^S(s)` and `r_m` is the exact order of the pole of both functions, independently of S large; and that the Whittaker norm equals the normalized induced Petersson norm. Endoscopic inductions, all infinite places and local ramification are included.
+Let E/F be a quadratic extension of number fields, `m ≥ 1`, and `Π_m` the full normalized induction to `GL_m(𝔸_E)` of distinct unitary cuspidal conjugate-self-dual constituents `Π_{m,1}, …, Π_{m,r_m}`, each with `L(s, Π_{m,j}, As^{(−1)^{m+1}})` having a pole at `s = 1`. Here `L(s, Π, As^±)` is the product over the places v of F of the factors of AL.4.2.5 at the parameter of `Π_v` (that of SmoothRepresentationsOfLocalGroups §SR.5.2, *classical-llc-normalization*, at finite places and of AL.R.2 at infinite places). Let S be a finite set of places of F, containing the infinite places, outside which E, `Π_m` and the additive character are unramified, `L^S` the product over the places outside S, and W a pure tensor in the Whittaker model of `Π_m` whose components outside S are spherical with value 1 at the identity. Define the `(−1)^{m+1}`-distinguished mirabolic functional as `(Δ_{GL_m/F}^{S,*})^{−1} L^{S,*}(1, Π_m, As^{(−1)^{m+1}})` times the integral of `W(p)η(det p)^{m+1}` over `N_m(F_S)\P_m(F_S)`, and the Whittaker norm as `(Δ_{Res GL_m}^{S,*})^{−1} L^{S,*}(1, Π_m × Π_m^∨)` times the integral of `|W(p)|²` over `N_m(E_S)\P_m(E_S)`, with the differential and quotient measures of AL.3.8.3 on `N_m\P_m ≅ N_{m−1}\GL_{m−1}` at each place. Here `L^{S,*}(1)` is the finite nonzero limit of `(s − 1)^{r_m}L^S(s)`, `r_m` being the exact order of the pole of both functions at `s = 1`, and `Δ_{GL_m/F}^{S,*}` and `Δ_{Res GL_m}^{S,*}` are the leading coefficients at `s = 0` of `ζ_F^S(s+1)⋯ζ_F^S(s+m)` and `ζ_E^S(s+1)⋯ζ_E^S(s+m)`. Prove that both integrals over the places of S converge; that at a place v outside S the local integral of the spherical vector is `L_v(1, Π_{m,v}, As^{(−1)^{m+1}})/Δ_{GL_m/F,v}`, resp. `L_v(1, Π_{m,v} × Π_{m,v}^∨)/Δ_{Res GL_m,v}`, with `Δ_{GL_m/F,v} = ∏_{j=1}^m ζ_{F_v}(j)` and `Δ_{Res GL_m,v} = ∏_{j=1}^m ζ_{E_v}(j)`, so that neither expression depends on S once S is large; and that the Whittaker norm equals the normalized induced Petersson norm. Endoscopic inductions, all infinite places and local ramification are included.
 
 Work under the following hypotheses. The constituents are distinct; with a repeated constituent the pole order changes. The two-degree assembly of these functionals into a global period is not part of this statement.
 
-(Source: Beuzart-Plessis–Chaudouard–Zydor, §8.1.2 and Theorem 8.1.2.1, pp. 76–77; W. Zhang, *Automorphic period and the central value of Rankin–Selberg L-function*, §§3.1–3.2, pp. 13–19.)
+(Source: Beuzart-Plessis–Chaudouard–Zydor, §§2.3.3–2.3.4, p. 15, §8.1.2 and Theorem 8.1.2.1, pp. 76–77; W. Zhang, *Automorphic period and the central value of Rankin–Selberg L-function*, §§3.1–3.2, pp. 13–19.)
 
 **Checks.**
 
-- For `m = 1` and one constituent `μ` (a Hecke character of `E^×` trivial on `𝔸_F^×`), `r_1 = 1`, the Asai function is `ζ_F(s)` and the Rankin–Selberg function is `ζ_E(s)`; both have simple poles at `s = 1`, so `L^{S,*}(1)` is a residue, not a value.
+- For `m = 1` and one constituent `μ` (a Hecke character of `E^×` trivial on `𝔸_F^×`), `r_1 = 1`, the Asai function is `ζ_F(s)` and the Rankin–Selberg function is `ζ_E(s)`; both have simple poles at `s = 1`, so `L^{S,*}(1)` is a residue, not a value. `P_1` is trivial, and the residues of `ζ_F^S` and `ζ_E^S` cancel against `Δ^{S,*}`: the two expressions are `W(1)` and `|W(1)|²` for every S, while omitting `Δ^{S,*}` would leave a residue of `ζ_F^S`, resp. `ζ_E^S`, that changes with S.
 - With two distinct constituents the pole order is 2: using the residue of a simple pole would give 0 or ∞.
 
-*Needs:* The mirabolic Eisenstein series (AL.3.5.1); Global Rankin–Selberg unfolding (AL.3.5.3); Continuation and the Rankin–Selberg pole criterion (AL.3.6.1); Conjugate-dual parameters, signed Asai factors and their epsilon identities (AL.4.2.5).
+*Needs:* The mirabolic Eisenstein series (AL.3.5.1); Continuation and residues of mirabolic Eisenstein series (AL.3.5.2); Global Rankin–Selberg unfolding (AL.3.5.3); Continuation and the Rankin–Selberg pole criterion (AL.3.6.1); Rankin–Selberg nonvanishing on the boundary (AL.3.6.3); The invariant Whittaker pairing and its Fourier identity (AL.3.1.4); Differential and quotient Haar measures for adjacent-rank periods (AL.3.8.3); Archimedean `GLₙ` parameters (AL.R.2); Conjugate-dual parameters and signed Asai factors (AL.4.2.5); **SmoothRepresentationsOfLocalGroups**, SR.5.2 *classical-llc-normalization*, for the parameters of the local components.
 
 ### AL.5.2 Complex period and stabilization dictionary
 
@@ -2542,18 +2542,18 @@ Work under the following hypotheses. Self-duality identifies both sides without 
 
 #### AL.5.3.3 Central and edge values of conjugate-self-dual isobaric sums
 
-Let E/F be a quadratic extension of number fields, and `Π_a`, `Π_b` normalized isobaric inductions to `GL_a(𝔸_E)`, `GL_b(𝔸_E)` of distinct unitary cuspidal conjugate-self-dual constituents, those of `Π_m` with Asai pole sign `(−1)^{m+1}`, and `a − b` odd. Prove that the completed `L_E(s, Π_a × Π_b)` is holomorphic at `s = 1/2`, where it may vanish, and is 1 for `b = 0`; that each opposite-parity value `L_F(1, Π_m, As^{(−1)^m})` is finite and nonzero; and that the completed `L_F(i, η^i)`, `i ≥ 1`, are finite and nonzero for the nontrivial quadratic character η of E/F. The central value is not inverted anywhere; at adjacent ranks the product of the opposite-parity Asai values is the global adjoint denominator of AL.4.2.5(5).
+Let E/F be a quadratic extension of number fields, and `Π_a`, `Π_b` normalized isobaric inductions to `GL_a(𝔸_E)`, `GL_b(𝔸_E)` of distinct unitary cuspidal conjugate-self-dual constituents, those of `Π_m` with Asai pole sign `(−1)^{m+1}`, and `a − b` odd. Prove that the completed `L_E(s, Π_a × Π_b)` is holomorphic at `s = 1/2`, where it may vanish, and is 1 for `b = 0`; that each opposite-parity value `L_F(1, Π_m, As^{(−1)^m})` of the completed Asai function of AL.5.1.3 is finite and nonzero; and that the completed `L_F(i, η^i)`, `i ≥ 1`, are finite and nonzero for the nontrivial quadratic character η of E/F. The central value is not inverted anywhere; at adjacent ranks the product of the opposite-parity Asai values is the global adjoint denominator of AL.4.2.5(2).
 
 Work under the following hypotheses. Distinct constituents with the stated pole signs; all infinite factors included.
 
-(Source: Gan–Gross–Prasad, Conjecture 24.1, p. 90; Harris, Remark 1.4, p. 3; Beuzart-Plessis–Chaudouard–Zydor, §§1.1.2–1.1.6, pp. 2–5; Beuzart-Plessis–Liu–Zhang–Zhu, Definition 1.5, p. 3.)
+(Source: Harris, Remark 1.4, p. 3; Beuzart-Plessis–Chaudouard–Zydor, §§1.1.2–1.1.6, pp. 2–5; Beuzart-Plessis–Liu–Zhang–Zhu, Definition 1.5, p. 3.)
 
 **Checks.**
 
 - For `a = 1`, `b = 0`, the Rankin–Selberg factor is 1 and only the edge values enter.
 - `L_F(1, η)` for `η` the character of `ℚ(i)/ℚ` is `π/4` times the archimedean factor, finite and nonzero; for `i = 2`, `η² = 1` and `L_F(2, 1) = ζ_F(2)` completed is finite and nonzero.
 
-*Needs:* Conjugate-dual parameters, signed Asai factors and their epsilon identities (AL.4.2.5); Continuation and the Rankin–Selberg pole criterion (AL.3.6.1); Distinguished mirabolic functionals and their norm residues (AL.5.1.3); Regularity of tempered local factors on the right half-plane (AL.3.3.11).
+*Needs:* Conjugate-dual parameters and signed Asai factors (AL.4.2.5); Continuation and the Rankin–Selberg pole criterion (AL.3.6.1); Rankin–Selberg nonvanishing on the boundary (AL.3.6.3); Distinguished mirabolic functionals and their norm residues (AL.5.1.3); Regularity of tempered local factors on the right half-plane (AL.3.3.11).
 
 ### AL.5.4 Refined GL₂ Euler factors and conductor tests
 
@@ -2598,13 +2598,13 @@ At `s=0, 1−p^(−s)` has derivative `log(p)`, and its square has second deriva
 
 ### Dependencies
 
-AL.1–AL.4; the generic finite-place newform target; Tau Ceti's modular coefficient and L-function APIs; the actual critical-value algebraicity input with nonzero period and Gauss sum specified in AL.5.
+AL.1–AL.4; the generic finite-place newform target; Tau Ceti's modular coefficient and L-function APIs; the actual critical-value algebraicity input with nonzero period and Gauss sum specified in AL.5. AL.5.1.3 also uses SmoothRepresentationsOfLocalGroups SR.5.2 *classical-llc-normalization* and Archimedean `GLₙ` parameters (AL.R.2) for the parameters of the local components.
 
 ## Downstream consumers
 
 AutomorphicSpectralTheory, GL2AutomorphicRepresentationsAndTransfer, DirichletPadicLFunctions and EndoscopicTransferAndUnitaryTraceComparison consume The global standard L-function (AL.2.4.1); their rank-one Hecke continuation is AnalyticNumberTheoryPartI §2.3a. AutomorphicSpectralTheory and GL2AutomorphicRepresentationsAndTransfer also use AL.1's Rank-one local zeta integral and functional equation (AL.1.3.2). AutomorphicSpectralTheory §§2.3a, 3.6a–3.6d, 4.14a, 4.15a–4.15e and 7.1–7.2 use the scalar factors here for normalized-intertwiner bounds, growth and superpositivity, residual factors and transfer applications. Its §1.15c Eisenstein construction identifies its conductor-balanced Hecke function with AnalyticNumberTheoryPartI §2.3a's continuation by agreement on `Re(s)>1`; its §3.6a intertwining construction proves bounds for the same completed Rankin–Selberg function used by AL.3. The canonical scalar endpoints belong here; the Eisenstein and intertwining constructions and their comparison with these endpoints belong to AutomorphicSpectralTheory. GlobalShtukasAndFunctionFieldLanglands takes the two-leg shtukas of AL.3.10.8 and the curve correspondence of AL.3.10; MaassForms takes the Maass standard functions of AL.2.6 and the adjoint value of AL.3.16; ClassicalArithmeticCompletion takes AL.1's local epsilon factors, and the standard character and self-dual measures through the identifiers mapped in Scope and ownership. CongruenceSpectralGap takes the self-pair block factors and positivity of AL.3.3.9 and AL.3.6.4, the twist laws of AL.3.3.10 and the Rankin–Selberg analytic card of AL.3.9.7; ExoticMonoidalStructuresAndAbstractAutomorphicity takes the partial Fourier transforms and the convolution module `S(F)` of AL.0.3.8–AL.0.3.9, the function-field matrix-integral convergence of AL.2.4.2 and the function-field multiplicity one of AL.3.4.4; GanGrossPrasadUnitaryGroups takes the tempered regularity of AL.3.3.11 and the Haar comparison of AL.3.8.3. GanGrossPrasadUnitaryGroups consumes The invariant Whittaker pairing and its Fourier identity (AL.3.1.4) in its §§5.1a and 5.3.
 
-GanGrossPrasadUnitaryGroups consumes the signed Asai factors and epsilon identities of AL.4.2.5 in its Layers 3–6 and the tempered edge regularity of AL.4.2.6 in its Layer 5, the mirabolic functionals and norm residues of AL.5.1.3 in its §§6.1–6.1a, and the central and edge values of AL.5.3.3 in its §§4.4, 5.1, 6.1, 6.1a and 7.2.
+GanGrossPrasadUnitaryGroups consumes the signed Asai factors and the adjoint identification of AL.4.2.5 in its Layers 3–6 and the tempered edge regularity of AL.4.2.6 in its Layer 5, the mirabolic functionals and norm residues of AL.5.1.3 in its §§6.1–6.1a, and the central and edge values of AL.5.3.3 in its §§4.4, 5.1, 6.1, 6.1a and 7.2.
 
 ## Scope and ownership
 
@@ -2787,7 +2787,7 @@ and the Schwartz-distribution measure comparison is an AL.1 target.
   generalized Steinberg representations `L(Δ)`, and *modular-generic-segments* the
   classification of irreducible generic representations, for F a finite extension of
   `ℚ_p` and complex coefficients, as irreducible products of `L(Δ_i)` over pairwise
-  unlinked segments, unique up to order; AL.3.3.9 and AL.3.3.11 use both.
+  unlinked segments, unique up to order; AL.3.3.9 and AL.3.3.11 use both. SR.5.2 *classical-llc-normalization* supplies the local parameters of the Asai functions of AL.5.1.3.
 - **ReductiveGroupsPartII**, RG2.5.1–RG2.5.2, supplies the dual group and L-group.
   The unramified L-group Euler factor (AL.4.1.1) forms the Frobenius
   coset `Ĝ ⋊ Frob_v` of an unramified group from that L-group.
@@ -2799,7 +2799,7 @@ and the Schwartz-distribution measure comparison is an AL.1 target.
   Frobenius conversion; §2.7 supplies epsilon factors and owns the canonical finite
   rank-one `tateLocalConstant`. AL.1 proves the unconditional local distribution
   comparison. AL.4 takes supplied higher-rank ramified factor equalities as inputs, and proves their
-  normalization transport and the unramified determinant comparison.
+  normalization transport and the unramified determinant comparison. §7.1 supplies the tensor induction and the Asai representation used in AL.4.2.5.
 - **ArithmeticGaloisRepresentations**, Layer 3, supplies the Artin/Swan conductor in
   equal characteristic with its continuity and finite-wild-image hypotheses. AL.3
   constructs the equal-characteristic Weil-parameter adapter and epsilon-exponent comparison.
@@ -2953,11 +2953,11 @@ The mathematical hypotheses above define the scope of each target. `Suggested.le
 
 - A. V. Zelevinsky, *Induced representations of reductive p-adic groups II. On irreducible representations of GL(n)*, Annales scientifiques de l'École Normale Supérieure (4) 13 (1980), 165–210, [Numdam](https://www.numdam.org/item/ASENS_1980_4_13_2_165_0.pdf). 1.11, p.175; 9.1, p.197, and §9.3, Theorem (I. N. Bernstein), p.198.
 
-- W. T. Gan, B. H. Gross and D. Prasad, *Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups*, [arXiv:0909.2999v1](https://arxiv.org/abs/0909.2999v1) (2009); §3, p. 8, §5, p. 16, Theorem 6.1, pp. 20–21, and Conjecture 24.1, p. 90.
+- W. T. Gan, B. H. Gross and D. Prasad, *Symplectic local root numbers, central critical L-values, and restriction problems in the representation theory of classical groups*, [arXiv:0909.2999v1](https://arxiv.org/abs/0909.2999v1) (2009); §3, pp. 10–11, and §7, Proposition 7.4, pp. 24–25.
 
 - R. N. Harris, *The refined Gross–Prasad conjecture for unitary groups*, [arXiv:1201.0518v2](https://arxiv.org/abs/1201.0518v2) (2012); Remark 1.4, p. 3.
 
-- R. Beuzart-Plessis, P.-H. Chaudouard and M. Zydor, *The global Gan-Gross-Prasad conjecture for unitary groups: the endoscopic case*, [arXiv:2007.05601v1](https://arxiv.org/abs/2007.05601v1) (2020); §§1.1.2–1.1.6, pp. 2–5, §8.1.2 and Theorem 8.1.2.1, pp. 76–77, and §10.3.5, p. 92.
+- R. Beuzart-Plessis, P.-H. Chaudouard and M. Zydor, *The global Gan-Gross-Prasad conjecture for unitary groups: the endoscopic case*, [arXiv:2007.05601v1](https://arxiv.org/abs/2007.05601v1) (2020); §§1.1.2–1.1.6, pp. 2–5, §§2.3.3–2.3.4, p. 15, §8.1.2 and Theorem 8.1.2.1, pp. 76–77, and §10.3.5, p. 92.
 
 - R. Beuzart-Plessis, Y. Liu, W. Zhang and X. Zhu, *Isolation of cuspidal spectrum, with application to the Gan–Gross–Prasad conjecture*, [arXiv:1912.07169v3](https://arxiv.org/abs/1912.07169v3) (2019); Definition 1.5, p. 3.
 
