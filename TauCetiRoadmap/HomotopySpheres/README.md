@@ -1024,7 +1024,7 @@ its vanishing after one suspension by the interchange identity.
 
 #### 3C.5 Hopf invariant one and smooth sphere frames
 
-*Needs:* 3A.2; AlgebraicTopology cup/cross products; TopologicalKTheory T2.5/T3–T4; CharacteristicClasses C6.2–3/C7.3; SpinRepresentations Layer 7.
+*Needs:* 3A.2; AlgebraicTopology cup/cross products; TopologicalKTheory T2.5/T3–T4; CharacteristicClasses C6.2–3/C7.3; Tau Ceti `TauCeti.realClifford_classification`.
 
 **Hopf invariant one and parallelizable standard spheres.** For d≥2 and
 a based continuous f:S^(2d−1)→Sᵈ define the integral Hopf invariant by
@@ -1422,7 +1422,7 @@ Proposition 1.14, p.25, for the clutching comparison).
 
 #### 4B.9 Clifford comparison
 
-*Needs:* 4B.7; SpinRepresentations Layer 7 real Clifford classes.
+*Needs:* 4B.7; Tau Ceti `TauCeti.realCliffordBottEquiv`, `TauCeti.nonempty_realCliffordEightPeriodicityEquiv` and `TauCeti.realClifford_classification` (real Clifford classes).
 
 Compare the topological Bott maps with the Clifford-module Bott classes supplied by the
 representation-theory roadmap.  This comparison prevents two unrelated periodicity APIs.
@@ -1443,7 +1443,7 @@ loop equivalences and their composites; the full eight-entry table is a conseque
 - At ranks 4 and 8, the degree-three and degree-seven bounds 5≤4 and 9≤8 fail; no stable-table assertion is made at those excluded ranks.
 
 *Needs:* Section 4A's actual finite-to-stable maps; RiemannianGeometry R1–R3;
-MorseTheory M5; the algebraic Clifford comparison from SpinRepresentations Layer 7.
+MorseTheory M5; the algebraic Clifford comparison from Tau Ceti `TauCeti.realCliffordBottEquiv`, `TauCeti.nonempty_realCliffordEightPeriodicityEquiv` and `TauCeti.realClifford_classification`.
 
 ### 4C. Stable `J`
 

@@ -1285,7 +1285,7 @@ For algebraically closed complete `C/ℚ_p` prove Scholze–Weinstein's equivale
 
 Full faithfulness transports `O_B`-actions, Cartier duality and polarizations. A principal quasi-polarization corresponds to a perfect alternating Tate pairing with `W` its annihilator after the Tate twist; impose the determinant condition on `W`. The integral lattice `T` is retained. A rational `B`-action alone is not an integral `O_B`-action. FiniteFlatGroupsAndIntegralPadicHodgeTheory supplies the universal cover (R07.2.25) and Theorem A (R07.2.28) and leaves this classification unstated; HodgeTateAndCanonicalSubgroups §§2.4–2.8 supplies only the Hodge–Tate sequence; the classification and its PEL transport are owned here.
 
-Source: SW13, Theorem B, p.4, Theorem 5.2.1, pp.51–54, Proposition 5.2.8, pp.54–55, and the completion of the proof in §6.2, pp.57–58. *Needs:* 3.0a; 0.27; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1, R07.2.25, R07.2.28, R07.6; RelativeFarguesFontaine §§6.6–6.7 (modifications at the untilt divisor), §6.15 (the lattice–subspace dictionary and the `p`-divisible range); VectorBundlesAndIsocrystals Layers 2–3; HodgeTateAndCanonicalSubgroups §§2.4–2.8 (the Hodge–Tate sequence only).
+Source: SW13, Theorem B, p.4, Theorem 5.2.1, pp.51–54, Proposition 5.2.8, pp.54–55, and the completion of the proof in §6.2, pp.57–58. *Needs:* 3.0a; 0.27; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.1, R07.2.25, R07.2.28, R07.6; RelativeFarguesFontaine §§6.6–6.7 (modifications at the untilt divisor), §6.15 (the lattice–subspace dictionary and the `p`-divisible range); VectorBundlesAndIsocrystals Layers 2–4; HodgeTateAndCanonicalSubgroups §§2.4–2.8 (the Hodge–Tate sequence only).
 
 **Checks.**
 

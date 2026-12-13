@@ -319,8 +319,8 @@ ideals and quotients; Rørdam, §1.2). Deduce invariance under strong Morita equ
 separable algebras through HilbertModules H3–H4 (Morita equivalent separable algebras are stably
 isomorphic). Use projection corners and §1.3's perturbation estimates for hereditary subalgebras
 rather than assuming their intersections with the chosen finite stages are dense. Compute the
-diagrams and ordered K₀ maps in these constructions. *Needs:* §1.3, §2.2; CStarAlgebras Layer 1
-(hereditary subalgebras, ideals), C5 (tensor products, inductive limits); HilbertModules Layers 3–4.
+diagrams and ordered K₀ maps in these constructions. *Needs:* §1.3, §2.2; CStarAlgebras Layer 1 (hereditary
+subalgebras, ideals), Layer 5 (tensor products, inductive limits); HilbertModules Layers 3–4.
 
 **Checks.**
 

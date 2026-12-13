@@ -1762,7 +1762,7 @@ N comparison at three. No global ordinary hypothesis on E is imposed.
 
 Layer 2 supplies the abelian extension of the Jacobian near O. The
 abelian-scheme torsion supplier, local inverse function theorem and Néron
-semistability criterion give local constancy. Néron-model §§3.10, 3.14 and
+semistability criterion give local constancy. NeronModelsAndSemistableAbelianVarieties §§3.10, 3.14 and
 5.3 supply toric uniformization and semistable comparison; NeronModelsAndSemistableAbelianVarieties §6.10 supplies
 the coefficient-independent graded Frobenius polynomials. The finite-set
 argument, local parameter pullback and characterwise rank deduction are

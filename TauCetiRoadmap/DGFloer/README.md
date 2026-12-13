@@ -2079,7 +2079,7 @@ For an arbitrary symplectomorphism ψ, construct the **linear seam application**
   `LJz = (−4, −4) = −2aJz`, as `LJz = 2bz − 2aJz` predicts, whereas a `C_J` commuting with `J`
   would give `LJz = 0`.
 
-*Needs:* 7.C.0–7.C.1; PseudoholomorphicCurveAnalysis §4.2 and §5.1; HeegaardFloer F0, F1.1–F1.4, §4.2 and §4.2; Salamon §§2.1–2.7; Floer–Hofer–Salamon Lemma 6.5.
+*Needs:* 7.C.0–7.C.1; PseudoholomorphicCurveAnalysis §4.2 and §5.1; HeegaardFloer F0, F1.1–F1.4 and §4.2 (items a and c); Salamon §§2.1–2.7; Floer–Hofer–Salamon Lemma 6.5.
 
 ### 7.C.2a Ordered determinant kernels, count functionals and family conventions
 
@@ -2169,7 +2169,7 @@ Consume HeegaardFloer F2.2a and F2.2c for the two-map unique-continuation and ac
 
 For a supplied domain-parametrized problem with specified variation space, fixed regions, collision strata and face restrictions, group sphere attachments by their actual common structure in the chosen tame or compatible lane. Wherever the structure depends only on t, every equal-t attachment belongs to the same group, including distinct s or domain points. Fixed pole groups use J₀. Free domain attachment points admit independent localized directions only when those directions belong to the supplied variation space. Apply the common-J theorem within a group and prove the resulting conditional combined range and restriction laws. Actual continuation/PSS applications instantiate this theorem after their carriers and strata exist: fixed end/tail groups consume the selected t-families, free groups consume their actual interior directions, and relative true faces consume their previously selected face data. Their collision, matching, smooth-selection and corner laws are construction outputs of those applications. The grouped theorem uses the selected lane’s actual tangent space and coefficient/coercivity bounds; a compatible-only range theorem is not an input to the arbitrary-tame conclusion.
 
-*Needs:* HeegaardFloer §4.2, §4.2 and F2.6a–d; 7.C.2b(i).
+*Needs:* HeegaardFloer §4.2 (items a and c) and F2.6a–d; 7.C.2b(i).
 
 #### 7.C.2b(v) Compact exhaustion within each actual stratum
 
