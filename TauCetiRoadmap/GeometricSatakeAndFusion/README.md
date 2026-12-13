@@ -1145,7 +1145,7 @@ Use the cellwise locally constant perfect criterion, whose restriction over the 
 
 ([FS](#source-fs), VI.6.7, p. 214; VI.7.4, pp. 217–219.)
 
-*Needs:* [ULA recognition by constant terms](#19-ula-recognition-by-constant-terms); [Integral bounded Grassmannian families](#030-integral-bounded-grassmannian-families); [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); AdicCoefficientsAndComparisons §L3.5; EtaleDualityAndPerverseSheaves §2.2; AdicCoefficientsAndComparisons §L3.2; AdicCoefficientsAndComparisons §L3.1.
+*Needs:* [ULA recognition by constant terms](#19-ula-recognition-by-constant-terms); [Integral bounded Grassmannian families](#030-integral-bounded-grassmannian-families); [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); AdicCoefficientsAndComparisons §L1.1 (`char-p-scheme-diamond-and-comparison-functor`); AdicCoefficientsAndComparisons §L1.4; AdicCoefficientsAndComparisons §L3.5; EtaleDualityAndPerverseSheaves §2.2; AdicCoefficientsAndComparisons §L3.2; AdicCoefficientsAndComparisons §L3.1.
 
 ### Perverse descent and flatness
 
