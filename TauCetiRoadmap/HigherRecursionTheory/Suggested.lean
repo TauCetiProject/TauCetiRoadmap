@@ -16,16 +16,16 @@ neither a layer nor the roadmap.
 Definitions:
 * the positive coding convention for Kleene's `O`: the generators `StarGen` of the c.e. relation
   `StarLT` (`<*`), the relation `Denotes a α` (the notation `a` denotes `α`), `KleeneO` and `LtO`
-  (Layer 2; BN.1);
+  (§§2.1–2.2);
 * lightface `Σ¹₁`, `Π¹₁` and `Δ¹₁` subsets of `ℕ` in Kleene normal form, with witnesses in Baire
-  space (`baireOracle`) and one oracle program for every witness (Layer 1); `IsSigma11Cantor`, the
+  space (`baireOracle`) and one oracle program for every witness (§1.2); `IsSigma11Cantor`, the
   same form over Cantor space, which collapses to `Π⁰₁`;
 * the valid-notation hierarchy interface: columns `col Z b`, the arithmetical predicate
-  `Hierarchy a Z`, and `H a` defined by its existential form (Layer 3.2);
+  `Hierarchy a Z`, and `H a` defined by its existential form (§3.1);
 * tree codes `IsTreeCode`, the coded tree `treeOf e`, and the bounded classes `WFLe α` in Tau
-  Ceti's rank (BN.2);
+  Ceti's rank (§§0.2, 3.4);
 * `omega1CK`, `IsHyp`, computable structures `IsComputableStructure`, and Harrison orders
-  `IsHarrisonOrder` on `OrderedBy R` (Layers 7.5 and 9.4).
+  `IsHarrisonOrder` on `OrderedBy R` (§§7.4, 9.4).
 
 Proved here:
 * `starGen_ne_one`, `not_starLT_one`: nothing lies `<*`-below the zero notation `1`;
@@ -52,7 +52,7 @@ namespace TauCetiRoadmap.HigherRecursionTheory
 /-- `φ_e(n)`: the `e`-th partial computable function. -/
 def phi (e n : ℕ) : Part ℕ := Nat.Partrec.Code.eval (ofNat Nat.Partrec.Code e) n
 
-/-! ### Layer 2 and BN.1: Kleene's `O` with positive codes -/
+/-! ### §§2.1–2.2: Kleene's `O` with positive codes -/
 
 /-- The generators of `<*`, each restricted to positive codes: `1 <* x` for `x ≥ 2`,
 `x <* 2^x` for `x ≥ 1`, and `φ_e(n) <* 3·5^e` for a convergent positive `φ_e(n)`. Without the
@@ -76,7 +76,7 @@ theorem starGen_ne_one {b c : ℕ} (h : StarGen b c) : c ≠ 1 := by
   | succ hx => exact (Nat.one_lt_two_pow (by omega)).ne'
   | lim _ _ => exact three_mul_five_pow_ne_one _
 
-/-- BN.1, coding convention: nothing lies `<*`-below the zero notation. -/
+/-- §2.1, coding convention: nothing lies `<*`-below the zero notation. -/
 theorem not_starLT_one (b : ℕ) : ¬ StarLT b 1 := by
   intro h
   cases h with
@@ -147,18 +147,18 @@ theorem KleeneO.of_starGen {b c : ℕ} (hc : KleeneO c) (h : StarGen b c) : Klee
       obtain rfl := Part.mem_unique hm (hf n)
       exact ⟨α n, hd n⟩
 
-/-- BN.1: the `<*`-predecessors of a valid notation are valid notations. -/
+/-- §2.1: the `<*`-predecessors of a valid notation are valid notations. -/
 theorem KleeneO.of_starLT {b c : ℕ} (hc : KleeneO c) (h : StarLT b c) : KleeneO b := by
   induction h using Relation.TransGen.head_induction_on with
   | single h => exact hc.of_starGen h
   | head h _ ih => exact ih.of_starGen h
 
-/-- BN.1: `<*` is c.e. -/
+/-- §2.2: `<*` is c.e. -/
 theorem rePred_starLT : REPred fun p : ℕ × ℕ => StarLT p.1 p.2 := by
   sorry
 
-/-- BN.1, uniform form (Astor–Dzhafarov–Montalbán–Solomon–Westrick, §2.3): a computable `p` with
-`W_{p(a)} = {b : b <* a}` for every `a`. -/
+/-- §2.2, uniform form (Astor–Dzhafarov–Montalbán–Solomon–Westrick, section 2.3): a computable `p`
+with `W_{p(a)} = {b : b <* a}` for every `a`. -/
 theorem exists_computable_predecessor_index :
     ∃ p : ℕ → ℕ, Computable p ∧ ∀ a b, (phi (p a) b).Dom ↔ StarLT b a := by
   sorry
@@ -182,7 +182,7 @@ theorem Denotes.lt_of_ltO {a b : ℕ} {α β : Ordinal.{0}} (hα : Denotes a α)
     (h : StarLT b a) : β < α := by
   sorry
 
-/-! ### Layer 1: lightface analytical classes on `ℕ` -/
+/-! ### §1.2: lightface analytical classes on `ℕ` -/
 
 open TauCeti.Oracle.Single
 
@@ -201,7 +201,7 @@ def IsSigma11 (p : ℕ → Prop) : Prop :=
 def IsSigma11Cantor (p : ℕ → Prop) : Prop :=
   ∃ c : Code, ∀ n, p n ↔ ∃ Z : Set ℕ, ¬ (Code.eval Z.oracle c n).Dom
 
-/-- **The compactness obstruction (Layer 1 Check).** Set-valued witnesses give exactly the
+/-- **The compactness obstruction (§1.2).** Set-valued witnesses give exactly the
 lightface `Π⁰₁` predicates. For fixed `c` and `n`, the set of `Z` on which `Φ_c^Z(n)` halts is
 effectively open in Cantor space, and by effective compactness the condition that it is
 everything is c.e. Conversely, a program that ignores its oracle gives every `Π⁰₁` predicate. -/
@@ -215,18 +215,18 @@ def IsPi11 (p : ℕ → Prop) : Prop := IsSigma11 fun n => ¬ p n
 /-- Lightface `Δ¹₁`. -/
 def IsDelta11 (p : ℕ → Prop) : Prop := IsSigma11 p ∧ IsPi11 p
 
-/-- Layer 2.1 (Sacks I.2.2(i)): `O` is `Π¹₁`. The witness for `a ∉ O` codes a set closed under
+/-- §2.1 (Sacks I.2.2(i)): `O` is `Π¹₁`. The witness for `a ∉ O` codes a set closed under
 the clauses of `O` and omitting `a`, with Skolem functions for the convergence conditions; with
 Cantor-space witnesses the statement would say that `O` is c.e. -/
 theorem isPi11_kleeneO : IsPi11 KleeneO := by
   sorry
 
-/-- Layer 2.1 (Π¹₁-completeness of `O`): `O` is not `Σ¹₁`. This is why the graph of `a ↦ H a`
+/-- §2.5 (Π¹₁-completeness of `O`): `O` is not `Σ¹₁`. This is why the graph of `a ↦ H a`
 over valid notations is not `Σ¹₁`. -/
 theorem not_isSigma11_kleeneO : ¬ IsSigma11 KleeneO := by
   sorry
 
-/-! ### Layer 3.2: the valid-notation hierarchy interface -/
+/-! ### §3.1: the valid-notation hierarchy interface -/
 
 /-- Column `b` of a coded hierarchy `Z`. -/
 def col (Z : Set ℕ) (b : ℕ) : Set ℕ := {n | Nat.pair b n ∈ Z}
@@ -242,27 +242,30 @@ def Hierarchy (a : ℕ) (Z : Set ℕ) : Prop :=
       (∀ d, b = 3 * 5 ^ d →
         col Z b = {n | StarLT n.unpair.1 b ∧ n.unpair.2 ∈ col Z n.unpair.1})
 
-/-- Layer 3.2, **uniform form**: one oracle program `c` puts `Hierarchy a Z` in `Π⁰₂` normal form
+/-- §3.1, **uniform form**: one oracle program `c` puts `Hierarchy a Z` in `Π⁰₂` normal form
 for every oracle `Z` and every `a` (Montalbán Obs. V.13). The quantifier order `∃ c ∀ Z` is what
-the `Σ¹₁` and `Π¹₁` definitions of `H` consume (`exists_uniform_delta11_H`): Skolemizing `m ↦ k`
-moves the inner quantifier into the Baire-space witness, and the matrix stays one program. -/
+the `Σ¹₁` and `Π¹₁` definitions of `H` consume (`exists_uniform_delta11_H`). There the Baire-space
+witness codes `Z`, a Skolem function `m ↦ k(m)` and a stage function `m ↦ s(m)`, and the matrix
+says that the run of `c` on `⟨a, ⟨m, k(m)⟩⟩` against `Z` succeeds at fuel `s(m)`
+(`TauCeti.Oracle.Single.Code.evaln`): each instance is decidable, so the matrix is `Π⁰₁`.
+Skolemizing only `m ↦ k(m)` would leave the halting predicate under `∀ m`. -/
 theorem exists_code_hierarchy :
     ∃ c : Code, ∀ (Z : Set ℕ) (a : ℕ),
       Hierarchy a Z ↔ ∀ m, ∃ k, (Code.eval Z.oracle c (Nat.pair a (Nat.pair m k))).Dom := by
   sorry
 
-/-- Layer 3.2, per-oracle form: `Hierarchy a Z` is `Π⁰₂` in `Z`. This is a corollary of
+/-- §3.1, per-oracle form: `Hierarchy a Z` is `Π⁰₂` in `Z`. This is a corollary of
 `exists_code_hierarchy`, and it is too weak for the normal forms: there the matrix may not depend
 on `Z`. -/
 theorem isPi_hierarchy (Z : Set ℕ) :
     TauCeti.ArithmeticalHierarchy.IsPi Z 2 fun a => Hierarchy a Z := by
   sorry
 
-/-- Layer 3.2: a valid notation has a hierarchy (well-founded recursion on `<_O`). -/
+/-- §3.1: a valid notation has a hierarchy (well-founded recursion on `<_O`). -/
 theorem exists_hierarchy {a : ℕ} (ha : KleeneO a) : ∃ Z, Hierarchy a Z := by
   sorry
 
-/-- Layer 3.2: a valid notation has at most one hierarchy (`<_O`-induction and the support
+/-- §3.1: a valid notation has at most one hierarchy (`<_O`-induction and the support
 condition). -/
 theorem Hierarchy.unique {a : ℕ} (ha : KleeneO a) {Z Y : Set ℕ} (hZ : Hierarchy a Z)
     (hY : Hierarchy a Y) : Z = Y := by
@@ -280,7 +283,7 @@ theorem H_eq_col {a : ℕ} (ha : KleeneO a) {Z : Set ℕ} (hZ : Hierarchy a Z) :
     rwa [Hierarchy.unique ha hY hZ] at hn
   · exact fun hn => ⟨Z, hZ, hn⟩
 
-/-- Layer 3.2: the universal form, from existence and uniqueness. With the definition of `H` this
+/-- §3.1: the universal form, from existence and uniqueness. With the definition of `H` this
 gives the `Σ¹₁` and `Π¹₁` definitions of `H a`, uniformly on valid notations. -/
 theorem mem_H_iff_forall {a n : ℕ} (ha : KleeneO a) :
     n ∈ H a ↔ ∀ Z, Hierarchy a Z → n ∈ col Z a := by
@@ -300,25 +303,26 @@ theorem H_one : H 1 = ∅ := by
   rw [h1] at hn
   exact hn
 
-/-- Layer 3.1: the successor clause on valid notations. -/
+/-- §3.2: the successor clause on valid notations. -/
 theorem H_two_pow {a : ℕ} (ha : KleeneO a) : H (2 ^ a) = (H a).jump := by
   sorry
 
-/-- Layer 3.2: `H a` is `Δ¹₁` uniformly on valid notations: one pair of programs serves every
-`a ∈ O`. The witness `x` codes a hierarchy `Z` together with a Skolem function for the `Π⁰₂`
-matrix of `exists_code_hierarchy`. The first clause holds for every `a`, by the definition of `H`;
-the second needs existence and uniqueness of the hierarchy. -/
+/-- §3.1: `H a` is `Δ¹₁` uniformly on valid notations: one pair of programs serves every `a ∈ O`.
+The witness `x` codes a hierarchy `Z` together with a Skolem function and halting stages for the
+`Π⁰₂` matrix of `exists_code_hierarchy`, so that what remains is `Π⁰₁` in `x`. The first clause
+holds for every `a`, by the definition of `H`; the second needs existence and uniqueness of the
+hierarchy. -/
 theorem exists_uniform_delta11_H :
     ∃ c₁ c₂ : Code, ∀ a, KleeneO a → ∀ n,
       (n ∈ H a ↔ ∃ x : ℕ → ℕ, ¬ (Code.eval (baireOracle x) c₁ (Nat.pair a n)).Dom) ∧
       (n ∉ H a ↔ ∃ x : ℕ → ℕ, ¬ (Code.eval (baireOracle x) c₂ (Nat.pair a n)).Dom) := by
   sorry
 
-/-- Layer 3.2: the global relation restricted to valid notations is `Π¹₁`. -/
+/-- §3.1: the global relation restricted to valid notations is `Π¹₁`. -/
 theorem isPi11_graph_H : IsPi11 fun q => KleeneO q.unpair.1 ∧ q.unpair.2 ∈ H q.unpair.1 := by
   sorry
 
-/-! ### BN.2: bounded tree problems -/
+/-! ### §§0.2–0.3 and 3.4: tree codes and bounded tree problems -/
 
 /-- The set of finite sequences accepted by `φ_e`. -/
 def treeSet (e : ℕ) : Set (List ℕ) := {s | 1 ∈ phi e (encode s)}
@@ -340,7 +344,7 @@ def WFLe (α : Ordinal.{0}) : Set ℕ :=
   {e | IsTreeCode e ∧ IsWellFounded (treeOf e) ∧ rank (treeOf e) ≤ Order.succ α}
 
 open Descriptive.Tree in
-/-- BN.2, successor case, on trees: the guard `[n] ∈ T` restricts to the children present. -/
+/-- §0.3, successor case, on trees: the guard `[n] ∈ T` restricts to the children present. -/
 theorem rank_le_succ_succ_iff {T : Descriptive.tree ℕ} (hT : [] ∈ T) (α : Ordinal.{0}) :
     (IsWellFounded T ∧ rank T ≤ Order.succ (Order.succ α)) ↔
       ∀ n, [n] ∈ T →
@@ -349,7 +353,7 @@ theorem rank_le_succ_succ_iff {T : Descriptive.tree ℕ} (hT : [] ∈ T) (α : O
   sorry
 
 open Descriptive.Tree in
-/-- BN.2, limit case, on trees: every child present is bounded by some earlier level. Without the
+/-- §0.3, limit case, on trees: every child present is bounded by some earlier level. Without the
 guard `[n] ∈ T`, an absent child would give the empty subtree, and even the one-node tree would
 fail. -/
 theorem rank_le_succ_iSup_iff {T : Descriptive.tree ℕ} (hT : [] ∈ T) {α : ℕ → Ordinal.{0}}
@@ -360,7 +364,7 @@ theorem rank_le_succ_iSup_iff {T : Descriptive.tree ℕ} (hT : [] ∈ T) {α : �
           rank (Descriptive.Tree.subAt T [n]) ≤ Order.succ (α m) := by
   sorry
 
-/-- **BN.2, uniformity (i)**: uniformly in a valid notation `b`, the bounded tree problem
+/-- **§3.4, the bounded tree decision**: uniformly in a valid notation `b`, the bounded tree problem
 `WF_{≤b}` is decided by `H_{2^{2^b}} = (H_b)″`. -/
 theorem bounded_tree_decision :
     ∃ g : ℕ → ℕ, Computable g ∧ ∀ b α, Denotes b α → ∀ e,
@@ -368,11 +372,11 @@ theorem bounded_tree_decision :
   sorry
 
 
-/-! ### Uniformity (ii): the padded-sum tree-to-notation compiler (derived target)
+/-! ### §2.6 and §5.2: the padded-sum compiler and the uniform Kleene theorem
 
-No source states the compiler below; it is a derived target, proved in the outline. -/
+No source states the compiler below; it is a derived target, proved in README §2.6. -/
 
-/-- Layer 2.3 (target): notation addition `+_O`, defined by the recursion theorem through
+/-- §2.3: notation addition `+_O`, defined by the recursion theorem through
 `a +_O 1 = a`, `a +_O 2^b = 2^(a +_O b)` and `a +_O 3·5^e = 3·5^{e'}` with
 `φ_{e'}(n) = a +_O φ_e(n)`. On valid notations it adds the denoted ordinals, and adding a nonzero
 notation moves strictly `<*`-up. The second clause is what makes padded partial sums usable as a
@@ -397,8 +401,8 @@ theorem exists_computable_notation_compiler :
   sorry
 
 open Descriptive.Tree in
-/-- Uniformity (ii), step 3 (uniform Markwald–Spector, one direction): from a code of a
-well-founded tree, compute a notation bounding its rank. The root case of the compiler. -/
+/-- §2.6, root case (uniform Markwald–Spector, one direction): from a code of a well-founded
+tree, compute a notation bounding its rank. -/
 theorem exists_computable_notation_bound :
     ∃ h : ℕ → ℕ, Computable h ∧ ∀ e, IsTreeCode e → IsWellFounded (treeOf e) →
       ∃ α, Denotes (h e) α ∧ rank (treeOf e) ≤ Order.succ α := by
@@ -409,10 +413,25 @@ theorem exists_computable_notation_bound :
     exact he.2.1
   simpa using hNT e he hwf [] hnil
 
-/-- **Uniformity (ii)** (Moschovakis survey, Theorem 3E.1: `Δ¹₁ ⊆ HYP`, uniformly; the survey
-works with its own notation system and with computable well-orderings, Lemmas 3E.2–3E.4):
-uniformly in a pair of `Σ¹₁` programs for complementary sets, compute a valid notation in `O` and
-a reduction to its H-set. The passage to `O` uses `exists_computable_notation_bound`. -/
+open Descriptive.Tree in
+/-- §1.3, halting trees: from an oracle program `c` and an input `n`, a code of the tree of finite
+sequences against which the run of `c` on `n`, with fuel the length of the sequence, does not
+succeed. The code is a tree code for every input, and the tree is ill-founded exactly when some
+real is a witness for `c` at `n`. -/
+theorem exists_computable_haltTree :
+    ∃ t : ℕ → ℕ, Computable t ∧ ∀ (c : Code) (n : ℕ),
+      IsTreeCode (t (Nat.pair (encode c) n)) ∧
+        (¬ IsWellFounded (treeOf (t (Nat.pair (encode c) n))) ↔
+          ∃ x : ℕ → ℕ, ¬ (Code.eval (baireOracle x) c n).Dom) := by
+  sorry
+
+/-- **§5.2, the uniform Kleene theorem** (Moschovakis survey, Theorem 3E.1: `Δ¹₁ ⊆ HYP`, uniformly):
+from a pair of `Σ¹₁` programs for complementary sets, compute a valid notation and a reduction to
+its H-set. Route (README §5.2): `T_n` is the halting tree of `c₂`, the program of the complement, so
+`n ∈ A` iff `T_n` is well-founded; `S_n` is the halting tree of `c₁`. The synchronous products `T_n
+× S_n` are all well-founded, and so is their sum `P`. The compiler of §2.6 bounds `P` by a notation
+`b₀`, and pairing with a path of `S_n` embeds `T_n` into `T_n × S_n` when `n ∈ A`. So `n ∈ A` iff
+`T_n` has rank at most `|b₀|`, which `bounded_tree_decision` decides from `H (2^2^b₀)`. -/
 theorem uniform_delta11_subset_hyp :
     ∃ u : ℕ → ℕ × ℕ, Computable u ∧ ∀ (c₁ c₂ : Code) (A : Set ℕ),
       (∀ n, n ∈ A ↔ ∃ x : ℕ → ℕ, ¬ (Code.eval (baireOracle x) c₁ n).Dom) →
@@ -422,7 +441,7 @@ theorem uniform_delta11_subset_hyp :
             (ofNat Code (u (Nat.pair (encode c₁) (encode c₂))).2) n = A.oracle n := by
   sorry
 
-/-! ### Layer 9.4: the effective Nadel bound, in Tau Ceti's Scott-rank vocabulary -/
+/-! ### §9.4: the effective Nadel bound, in Tau Ceti's Scott-rank vocabulary -/
 
 universe u v
 
@@ -436,18 +455,20 @@ def IsHyp (p : ℕ → Prop) : Prop :=
   ∃ b, KleeneO b ∧ ∃ c : Code, ∀ m, Code.eval (H b).oracle c m = {m | p m}.oracle m
 
 /-- A computable structure in a finite relational language: the carrier is presented by its
-`Primcodable` instance and every relation is computable. For infinite languages the relations
-would have to be computable uniformly in the symbol. -/
+`Primcodable` instance and every relation is computable. This is the finite-language case of the
+README's notion (§9.4), in which the language has a computable presentation and the relations are
+uniformly computable in the symbol; the theorems below are stated for this case. -/
 structure IsComputableStructure (L : FirstOrder.Language.{u, v}) [L.IsRelational] (M : Type)
     [L.Structure M] [Primcodable M] : Prop where
   finite : Finite (Σ n, L.Relations n)
   computable : ∀ n (r : L.Relations n), ComputablePred fun v : Fin n → M => Structure.RelMap r v
 
-variable {L : FirstOrder.Language.{u, v}} [L.IsRelational] {M : Type} [L.Structure M] [Primcodable M]
+variable {L : FirstOrder.Language.{u, v}} [L.IsRelational] {M : Type} [L.Structure M]
+  [Primcodable M]
 
-/-- Layer 9.2: on a computable structure, each level `β < ω₁ᶜᵏ` of Tau Ceti's back-and-forth
-relation is hyperarithmetic (effective transfinite recursion along a notation for `β`; a
-successor level is `Π⁰₂` over the previous one). -/
+/-- §9.4, effective input: on a computable structure, each level `β < ω₁ᶜᵏ` of Tau Ceti's
+back-and-forth relation is hyperarithmetic (effective transfinite recursion along a notation for
+`β`; a successor level is `Π⁰₂` over the previous one). -/
 theorem IsComputableStructure.isHyp_bfEquiv (hM : IsComputableStructure L M) {β : Ordinal.{0}}
     (hβ : β < omega1CK) (n : ℕ) :
     IsHyp fun q => ∃ a b : Fin n → M,
@@ -480,7 +501,7 @@ theorem IsComputableStructure.internalScottRank_le (hM : IsComputableStructure L
   rw [internalScottRank_le_iff]
   exact fun _ a => Order.lt_add_one_iff.mpr (hM.orbitRank_le_omega1CK a)
 
-/-! ### Layer 7.5: the Harrison order attains the bound -/
+/-! ### §§7.4 and 9.5: the Harrison order attains the bound -/
 
 /-- `ℕ` ordered by a relation `R`. -/
 def OrderedBy (_R : ℕ → ℕ → Prop) : Type := ℕ
@@ -516,7 +537,7 @@ theorem IsHarrisonOrder.isComputableStructure {R : ℕ → ℕ → Prop} (hR : I
   · funext v
     exact congrFun hfR (v 0, v 1)
 
-/-- **The fixed-witness lower bound** (derived; argument in the outline, Layer 7.5). Take `x` the
+/-- **The fixed-witness lower bound** (§9.5). Take `x` the
 least element of a non-initial block. For each `β < ω₁ᶜᵏ` the set
 `D = {z : BFEquiv β ![x] ![z]}` is hyperarithmetic, contains the least elements of all
 non-initial blocks, and so has no least element if it misses the well-founded part; it would
