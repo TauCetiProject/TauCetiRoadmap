@@ -50,8 +50,8 @@ nontrivial nonarchimedean absolute value, every finite projective module over th
 algebra `K⟨t₁, …, tₙ⟩†` is free.
 
 NoncommutativeAndEquivariantIwasawa provides the Robba ring, its slope theory, and the local
-monodromy theorem for perfect `k` and an overconvergent lift; this roadmap extends that
-theorem to imperfect residue fields and general Frobenius lifts. CrystallineCohomology provides
+monodromy theorem for perfect `k`; this roadmap extends that theorem to imperfect residue
+fields. CrystallineCohomology provides
 constant-coefficient rigid cohomology of smooth schemes, which this roadmap extends to
 overconvergent coefficients. DeligneWeightsAndPurity provides `ι`-weights and the `ℓ`-adic purity
 used to compare Weil factors. ColemanIntegration builds on the Frobenius lifts on dagger algebras
@@ -4500,7 +4500,7 @@ The API:
 
 ### RD.2.31 The p-adic local monodromy theorem (Crew's conjecture): `(φ,∇)`-modules over the Robba ring are quasi-unipotent
 
-**Theorem.** Let `K` be a complete DISCRETELY VALUED field of characteristic 0 with residue field `k` of characteristic `p` (`k` arbitrary), `R_K` the Robba ring over `K` and `φ` ANY Frobenius lift on `R_K` (§RD.0.5). Then every `(φ,∇)`-module `M` over `R_K` (§RD.1.43) is quasi-unipotent (§RD.2.14): there is a finite separable extension `L` of `k((t))` (nearly finite separable if `k` is imperfect) such that `M ⊗_{R_K} R^L` admits a filtration by `(φ,∇)`-submodules whose successive quotients are spanned by horizontal sections; equivalently `M` admits a filtration over `R_K` by `(φ,∇)`-submodules with quasi-constant successive quotients. The filtration may be taken to be the slope filtration refined as follows: each step `M_i` of the slope filtration is a `(φ,∇)`-submodule, each bounded model `N_i` is `∇`-stable and becomes spanned by horizontal sections over `R^{bd}_L` (§RD.2.30). (arXiv:math/0110124 Theorem 1.1 and its precise form Theorem 6.12; SFR Theorem 7.2.5; Kedlaya overview Theorem 6.2.1.) When `k` is perfect and `φ` is overconvergent, the theorem, with horizontality of the slope filtration and of its pure models, is NoncommutativeAndEquivariantIwasawa §F.6.2's quasi-unipotence theorem; the proof consumes it on that domain and extends it to arbitrary `k` and arbitrary lifts through the nearly finite separable covers of §RD.2.30 and the lift independence of §RD.1.44.
+**Theorem.** Let `K` be a complete DISCRETELY VALUED field of characteristic 0 with residue field `k` of characteristic `p` (`k` arbitrary), `R_K` the Robba ring over `K` and `φ` ANY Frobenius lift on `R_K` (§RD.0.5). Then every `(φ,∇)`-module `M` over `R_K` (§RD.1.43) is quasi-unipotent (§RD.2.14): there is a finite separable extension `L` of `k((t))` (nearly finite separable if `k` is imperfect) such that `M ⊗_{R_K} R^L` admits a filtration by `(φ,∇)`-submodules whose successive quotients are spanned by horizontal sections; equivalently `M` admits a filtration over `R_K` by `(φ,∇)`-submodules with quasi-constant successive quotients. The filtration may be taken to be the slope filtration refined as follows: each step `M_i` of the slope filtration is a `(φ,∇)`-submodule, each bounded model `N_i` is `∇`-stable and becomes spanned by horizontal sections over `R^{bd}_L` (§RD.2.30). (arXiv:math/0110124 Theorem 1.1 and its precise form Theorem 6.12; SFR Theorem 7.2.5; Kedlaya overview Theorem 6.2.1.) When `k` is perfect, the theorem, with horizontality of the slope filtration and of its pure models, is NoncommutativeAndEquivariantIwasawa §F.6.2's quasi-unipotence theorem, whose overconvergent lifts are exactly the Frobenius lifts of §RD.0.5; the proof consumes it on that domain and extends it to arbitrary `k` through the nearly finite separable covers of §RD.2.30 and the lift independence of §RD.1.44.
 
 *Hypotheses.*
 
@@ -4510,7 +4510,7 @@ The API:
 - Kedlaya 2004 assumes `φ` is a composition power of a p-power Frobenius lift; SFR allows any Frobenius lift, and §RD.1.44 shows the choice of `φ` does not matter.
 - Modules are finite free (finite locally free over the Bézout ring `R_K`, §RD.0.30; finitely presented modules with connection are free, §RD.2.1).
 
-*Proof sketch.* For perfect `k` and overconvergent `φ`, take the conclusion from NoncommutativeAndEquivariantIwasawa §F.6.2. Steps 1–5 treat the remaining cases of imperfect residue fields or general Frobenius lifts.
+*Proof sketch.* For perfect `k`, take the conclusion from NoncommutativeAndEquivariantIwasawa §F.6.2. Steps 1–5 treat the remaining case of imperfect residue fields.
 
 1. Horizontality of the slope filtration: §RD.2.9 (each `M_i` is a `(φ,∇)`-submodule).
 2. It suffices to show each graded piece `M_i/M_{i−1}` is quasi-unipotent (quasi-unipotence is stable under extensions). Unipotence does not depend on the Frobenius lift, so one may apply `[b]_*` and twist to reduce to the unit-root case (SFR proof of Theorem 7.2.5).
@@ -4533,7 +4533,7 @@ The API:
 
 ### RD.2.32 Local monodromy theorem in finite étale form (the form used for finiteness of rigid cohomology)
 
-**Theorem.** Let `M` be a free `(σ,∇)`-module over `R_K`. Then there exist an integer `m ≥ 0`, a finite unramified extension `K_1` of `K_0 = K^{σ^{-m}}`, a finite Galois étale extension `R'` of `R^int_{K_1}`, and a continuous `K_1`-algebra isomorphism `R'' := R_{K_1} ⊗_{R^int_{K_1}} R' ≅ R_{K_1}`, such that `M ⊗ R''` is unipotent, i.e. has a basis `v_1`,..., `v_n` with `∇v_i ∈ (R'' v_1 + ... + R'' v_{i−1}) ⊗ dt/t`. The conclusion does not depend on the choice of the isomorphism `R'' ≅ R_{K_1}`. (Kedlaya, Finiteness of rigid cohomology with coefficients, Theorem 5.1.2.) If `k` is perfect one may take `m = 0`. When `k` is perfect and `σ` is overconvergent, the existence of `R'` making `M` unipotent is NoncommutativeAndEquivariantIwasawa §F.6.2's unipotence after a finite separable residue cover lifted to an integral finite étale Robba extension, with `m = 0`; the proof consumes it there and extends it to arbitrary `k` through the nearly finite separable covers of §RD.2.30 (via §RD.2.31) and the lift independence of §RD.1.44.
+**Theorem.** Let `M` be a free `(σ,∇)`-module over `R_K`. Then there exist an integer `m ≥ 0`, a finite unramified extension `K_1` of `K_0 = K^{σ^{-m}}`, a finite Galois étale extension `R'` of `R^int_{K_1}`, and a continuous `K_1`-algebra isomorphism `R'' := R_{K_1} ⊗_{R^int_{K_1}} R' ≅ R_{K_1}`, such that `M ⊗ R''` is unipotent, i.e. has a basis `v_1`,..., `v_n` with `∇v_i ∈ (R'' v_1 + ... + R'' v_{i−1}) ⊗ dt/t`. The conclusion does not depend on the choice of the isomorphism `R'' ≅ R_{K_1}`. (Kedlaya, Finiteness of rigid cohomology with coefficients, Theorem 5.1.2.) If `k` is perfect one may take `m = 0`. When `k` is perfect, the existence of `R'` making `M` unipotent is NoncommutativeAndEquivariantIwasawa §F.6.2's unipotence after a finite separable residue cover lifted to an integral finite étale Robba extension, with `m = 0`; the proof consumes it there and extends it to arbitrary `k` through the nearly finite separable covers of §RD.2.30 (via §RD.2.31) and the lift independence of §RD.1.44.
 
 *Hypotheses.*
 
@@ -4553,7 +4553,7 @@ The API:
 
 ### RD.2.33 Logarithmic form of the p-adic local monodromy theorem
 
-**Theorem.** Let `M` be a `(σ,∇)`-module over `R_K` (`K` discretely valued, any `k`, any Frobenius lift). Then for some finite separable (nearly finite separable if `k` is imperfect) extension `L` of `k((t))`, `M` admits a basis over `R^L_log` of elements of `ker ∇`; i.e. the horizontal sections `V_L(M) := (M ⊗_{R_K} R^L_log)^{∇=0}` satisfy `V_L(M) ⊗_{K'} R^L_log ≅ M ⊗ R^L_log`, where `K'` is the field of constants of `R^L`. If `k` is algebraically closed, `M ⊗ R^L_log` is a direct sum of standard `(σ,∇)`-submodules. (arXiv:math/0110124 Theorem 6.13, the form used in Berger's proof of the p-adic monodromy conjecture.) When `k` is perfect and `σ` is overconvergent, the horizontal basis over `R^L_log` is NoncommutativeAndEquivariantIwasawa §F.6.2's logarithmic horizontal basis, consumed there; the proof extends it to arbitrary `k` through the nearly finite separable covers of §RD.2.30 and the lift independence of §RD.1.44, and the decomposition for algebraically closed `k` is this roadmap's own.
+**Theorem.** Let `M` be a `(σ,∇)`-module over `R_K` (`K` discretely valued, any `k`, any Frobenius lift). Then for some finite separable (nearly finite separable if `k` is imperfect) extension `L` of `k((t))`, `M` admits a basis over `R^L_log` of elements of `ker ∇`; i.e. the horizontal sections `V_L(M) := (M ⊗_{R_K} R^L_log)^{∇=0}` satisfy `V_L(M) ⊗_{K'} R^L_log ≅ M ⊗ R^L_log`, where `K'` is the field of constants of `R^L`. If `k` is algebraically closed, `M ⊗ R^L_log` is a direct sum of standard `(σ,∇)`-submodules. (arXiv:math/0110124 Theorem 6.13, the form used in Berger's proof of the p-adic monodromy conjecture.) When `k` is perfect, the horizontal basis over `R^L_log` is NoncommutativeAndEquivariantIwasawa §F.6.2's logarithmic horizontal basis, consumed there; the proof extends it to arbitrary `k` through the nearly finite separable covers of §RD.2.30 and the lift independence of §RD.1.44, and the decomposition for algebraically closed `k` is this roadmap's own.
 
 *Hypotheses.* Same hypotheses as §RD.2.31.
 
@@ -14278,7 +14278,7 @@ last is the only `ℓ`-adic geometric input, and it enters only the comparison o
  Cohen-ring étale equivalence, slope theory with the adapter `deg_w = e_C·deg`, Frobenius-fixed bases and finite-level descent for finite coefficient fields, and quasi-unipotent,
  finite-étale and logarithmic local monodromy for perfect residue fields with overconvergent Frobenius. Layers RD.0–RD.2 consume these on that domain and add carriers
  over arbitrary complete nonarchimedean fields, the Fontaine–Katz equivalence, and the monodromy
- theorems for general Frobenius lifts and imperfect residue fields with nearly finite separable
+ theorems for imperfect residue fields with nearly finite separable
  covers; every target that restricts to the supplier says so. FiniteFlatGroupsAndIntegralPadicHodgeTheory
  §§R07.4.7–R07.4.8 is a sibling consumer of the same objects in the perfect-residue case
  `W(k)[1/p], q = p`, `t ↦ t^p`; its §§R07.3.2–R07.3.3 (weak admissibility, Newton above Hodge) are
