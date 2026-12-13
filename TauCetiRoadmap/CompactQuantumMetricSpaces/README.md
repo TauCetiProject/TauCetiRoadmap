@@ -792,7 +792,7 @@ its state metric with `W₁` and its point metric with the geodesic distance. Fo
 open Euclidean domain `O` use R7.8's bounded-function distance formula of 3.1 type, not a
 compact state-space conclusion for `C(O)`. This section owns the metric consequence; the
 analytic Dirac operator and the gradient approximation remain with their suppliers.
-*Needs:* 3.5, 3.3, 1.4; RiemannianGeometry R7.8; SpinGeometry G6.
+*Needs:* 3.5, 3.3, 1.4; RiemannianGeometry R7.8; SpinGeometry Layer 6.
 
 **Checks.**
 
@@ -1353,7 +1353,7 @@ modulus one. `V` intertwines `λ_Θ(θ)` with `π_τ` and commutes with every op
 two Fourier bases with the same eigenvalues, in particular with the derivations `δ_j` and with N7's
 Fourier–Dirac operator `D` on `ℓ²(ℤ²) ⊗ ℂ²`. No irrationality hypothesis enters any metric theorem.
 *Needs:* 6.0; HeisenbergImprimitivity §3.1 (trace, Fourier coefficients, gauge action with its fixed
-algebra and gauge average); OperatorKTheory K7.5 (point-norm continuity of the gauge action);
+algebra and gauge average); OperatorKTheory §7.5 (point-norm continuity of the gauge action);
 NoncommutativeGeometry N6 and N7; CompactGroups Layer 0 (Haar averaging on `Tᵈ`).
 
 **Checks.**
