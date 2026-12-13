@@ -1419,16 +1419,49 @@ Prove irreducible_cyclotomic: for every λ, `V_λ(f)` is irreducible over
 `G_(ℚ(μ_(p^∞)))`, because the identity component of the Zariski closure of the image
 of any open subgroup contains `SL₂` (`AutomorphicGaloisRepresentations` §7.5).
 
-At a place `λ₀` where `B_(λ₀)` is a division algebra, `ρ(H) ⊂ B_(λ₀)^×` and for
-`d ∈ B_(λ₀)` with `d ≠ 1` the element `d − 1` is invertible: no element of `ρ(H)`
-other than 1 fixes a nonzero vector. Kato's 12.8.2, p. 223, asserts an open
-subgroup of `SL₂(ℤ_p)` in the image at every λ; at these places that subgroup would
-contain nontrivial unipotents of `ρ(H)`, so the assertion is not available, and
-admissibility there is a hypothesis of the statements that need it. Passing to a power in
-the finite-index inner-twist kernel does not remove the obstruction, and Zariski density of
-the image is not Kato's hypothesis 13.4(v). Admissibility holds at
-every λ when Γ is trivial (then B is split, since `B ⊂ M₂(F)` has dimension four
-over `F⁰ = F`), and for elliptic curves over ℚ.
+At a place `λ₀` where `B_(λ₀)` is a division algebra, `ρ(H) ⊂ B_(λ₀)^×`. For
+`d ≠ 1` in `B_(λ₀)`, the element `d − 1` is invertible, so the fixed space of
+`d` on `V_λ(f)` is zero. Kato's assertion (12.8.2), p. 223, that the cyclotomic
+image contains an open subgroup of `SL₂(ℤ_p)` at every λ is false at such a place.
+The intersection of an open subgroup of `SL₂(ℤ_p)` with the finite-index inner-twist
+kernel image would still contain nontrivial upper unipotents. If the full cyclotomic
+image extends beyond `ρ(H)`, the weaker fixed-space condition is a separate
+question. Admissibility holds at every λ when Γ is trivial because then
+`B ⊂ M₂(F)` has dimension four over `F⁰ = F` and is split. This applies in
+particular to non-CM elliptic curves over ℚ.
+
+**Use of the fixed-space hypothesis in Kato's non-CM argument.**
+
+- In §13.8, (12.8.2) is used to verify 13.4(v) on `G_(ℚ(μ_(p^∞)))`. Together
+  with the nonvanishing of the geometric zeta submodule on each height-zero
+  component (Proposition 13.7, §4.2b here), Theorem 13.4(1) proves that
+  `H²_Iw(T)` is torsion (Theorem 12.4(1), §4.4 here). The Euler characteristic
+  then gives rank one for `H¹_Iw(V)` in Theorem 12.4(2). The torsion-freeness
+  argument in §13.8 uses the vanishing of invariants and irreducibility.
+  The integral freeness argument for Theorem 12.4(3) also uses residual
+  irreducibility and `p ≠ 2`.
+- In §13.9 the rational rank-one result makes the interpolation specializations
+  separate the candidate zeta elements, proving independence of the choices
+  in the normalized zeta map. Sections 13.10–13.12 use that map to prove
+  the canonical interpolation statement and the finite-index comparison
+  (Theorems 12.5(1) and 12.6, §§5.1–5.3 here). The construction of the
+  smoothed classes, their explicit reciprocity in Theorem 9.7 and the
+  nonvanishing argument in Proposition 13.7 precede this use of rank one.
+- In §13.13, Theorem 12.5(2) follows from the rank-one result and Proposition
+  13.7. The rational inequality of Theorem 12.5(3) uses 13.4(v) directly
+  through Theorem 13.4(2) for the kernel of the local map. The rest of
+  §13.13 treats the local degree-two term by local duality and the
+  Hodge–Tate and Frobenius calculation (§7.2 here). The rational bound
+  is used in the critical-twist Selmer and Tamagawa arguments (§14.13),
+  the ordinary Selmer comparison (§17.13), and the rank bound of Lemma
+  18.7. A replacement proof of degree-two torsion in Theorem 12.4(1)
+  would recover the rank-one input but would still leave the rational
+  inequality to prove.
+- The integral inequality in §13.14 (Theorem 12.5(4)) uses Theorem 13.4(3).
+  It requires `T/(τ−1)T` free of rank one over the coefficient integers,
+  residual irreducibility and odd p. Kato's condition (12.5.2) supplies
+  the requisite integral image in that application. The rational
+  fixed-space hypothesis alone allows a nonunit unipotent parameter.
 
 Define upperUnipotent x as the action `(v₀,v₁) ↦ (v₀ + x v₁, v₁)` on column
 vectors and HasOneDimFixedSpace σ as `finrank (ker (σ − 1)) = 1` for an
@@ -1457,8 +1490,18 @@ are those furnished by the elliptic-unit argument of Kato §§15.12–15.17.
   needed.
 - `diag(1, ζ)` with `ζ ≠ 1` also has one-dimensional fixed space: admissibility
   does not require a unipotent element.
-- In a quaternion division algebra, `d − 1` is invertible for every `d ≠ 1`, so the
-  fixed space of every nonidentity element is zero.
+- The weight-two newform [243.2.a.d](https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/243/2/a/d/)
+  has trivial nebentypus, Hecke field `ℚ(√6)`, and one nontrivial inner twist,
+  the quadratic character of conductor 3. Thus `F⁰ = ℚ` and
+  `H = G_(ℚ(√−3))`. Its modular abelian surface has geometric endomorphism
+  algebra of discriminant 6 (Guitart, §4, p. 11). The Momose algebra is in
+  the inverse Brauer class (Brown–Ghate, Theorems 2.5.1 and 3.1.1),
+  which coincides with the original class by 2-torsion. At the coefficient
+  place above 3 it is therefore a division algebra
+  over `ℚ₃`. Since `ℚ(√−3) = ℚ(μ₃)`, the full image of
+  `G_(ℚ(μ_(3^∞)))` lies in its multiplicative group. For every element of
+  this image the fixed space has dimension zero or two. This pair fails
+  even Kato's rational condition 13.4(v).
 - At `k = 3` the reduced norms of `ρ_f(H)` are squares, and `[ℤ_p^× : (ℤ_p^×)²] = 2` for every
   odd p: the image has infinite index in every open subgroup of the adelic group of units with
   reduced norm in `ℚ̂^×`, so openness must be stated in Loeffler's group of pairs. At a single
@@ -3523,6 +3566,13 @@ All statements here are paraphrases. Page numbers refer to the stated edition.
   **27** (1985), 185–194, §3 (pp. 190–192) with Theorem 3.1 (p. 191); Eknath Ghate, Enrique
   González-Jiménez and Jordi Quer, *On the Brauer class of modular endomorphism algebras*,
   IMRN 2005, no. 12, 701–723, Corollary 4.7 (p. 714).
+- A. F. Brown and Eknath Ghate, [*Endomorphism algebras of motives attached to
+  elliptic modular forms*](https://aif.centre-mersenne.org/articles/10.5802/aif.1989/),
+  Ann. Inst. Fourier **53** (2003), 1615–1676, Theorems 2.5.1 and 3.1.1
+  (the endomorphism algebra and its commutant).
+- Xavier Guitart, [*Fields of definition of building blocks with quaternionic
+  multiplication*](https://www.impan.pl/shop/en/publication/transaction/download/product/82108#page=11),
+  Acta Arith. **153** (2012), 1–14, §4, p. 11 (the level-243 example).
 - Jean-Pierre Serre, *Propriétés galoisiennes des points d'ordre fini des courbes
   elliptiques*, Invent. Math. **15** (1972), 259–331, Théorèmes 2–3.
 - David E. Rohrlich, *L-functions and division towers*,
