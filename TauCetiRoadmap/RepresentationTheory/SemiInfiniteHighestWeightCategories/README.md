@@ -15,7 +15,7 @@ Layers 0–2 construct the ambient categories, strata and flags. Layer 3 treats 
 - Individual simples are indexed by `B`, strata by a poset `Λ`, and the stratum map is a surjection `ρ:B → Λ` with finite fibers, after discarding unused strata. Distinct simples in one stratum remain distinct. A sign is a function `ε:Λ → {+,-}`.
 - “Lower finite” means each principal lower set is finite. “Upper finite” has the dual meaning. Use native `LocallyFiniteOrderBot`/`LocallyFiniteOrderTop` or the equivalent set-finiteness hypotheses. A saturated subset is a lower ideal. Interval finiteness alone is weaker.
 - A locally finite abelian category here has finite-length objects and finite-dimensional Hom spaces. Distinguish it from its ind-completion. An upper finite module category can contain objects of infinite length. The four ambient category conditions, their realization data and the Schurian envelope are specified in §0.3.
-- A locally unital algebra has specified orthogonal idempotents and finite local units. Modules are locally unital. Locally finite-dimensional means every corner `e_iAe_j` is finite-dimensional. A locally finite-dimensional module has each `e_iM` finite-dimensional. Essentially finite-dimensional means each `Ae_i` and `e_iA` is finite-dimensional. Use `⨁_{i,j} Hom(T(i),T(j))`, with opposite multiplication as required for left modules, for the tilting algebra.
+- A locally unital algebra has a specified family of pairwise orthogonal idempotents whose finite sums supply local units. Modules are locally unital. Locally finite-dimensional means every corner `e_iAe_j` is finite-dimensional. A locally finite-dimensional module has each `e_iM` finite-dimensional. Essentially finite-dimensional means each `Ae_i` and `e_iA` is finite-dimensional. Use `⨁_{i,j} Hom(T(i),T(j))`, with opposite multiplication as required for left modules, for the tilting algebra.
 - References S0.3, S2.2 and similar denote targets of StratifiedAlgebras. The word *Schurian* describes a category of locally finite-dimensional modules as specified in §0.3.
 
 ## Layer 0: Finite support and categorical foundations
@@ -47,6 +47,8 @@ Work with `𝕜`-linear abelian categories and equivalences. Keep the field and 
 | Essentially finite | Locally finite, with enough projectives and enough injectives | Equivalence with finite-dimensional modules over an essentially finite-dimensional locally unital algebra |
 | Schurian | Equivalent to locally finite-dimensional modules over a locally finite-dimensional locally unital algebra | The locally unital algebra and equivalence are realization data. Hom spaces and object lengths need not be finite |
 
+For locally unital `A`, show that finite sums of the chosen idempotents witness `TauCeti.IsIdempotented A`. Use `TauCeti.NondegMod 𝕜 A` for left modules. Identify nondegeneracy with `M = ⨁_i e_iM` using common local units and orthogonality. Treat right modules via the opposite algebra.
+
 Develop the following constructions separately.
 
 1. For the finite case take the opposite endomorphism algebra of a projective generator and construct the Hom equivalence, its inverse and the labeled simple/projective comparisons. For the locally finite case choose one simple `L_b` per isomorphism class and its injective envelope `I_b` in `Ind(𝒞)` from §0.2. Set `ω(X) = ⨁_b Hom(X,I_b)^*`. On simples use essentiality to identify `Hom(L_c,I_b)` with `Hom(L_c,L_b)`. By exactness and induction on length, only finitely many summands contribute to each `X` and each is finite-dimensional. Prove that `ω` is additive, linear, exact and faithful, detecting each nonzero image. Apply MotivesAndAlgebraicCycles §5.2 to obtain the coalgebra, the equivalence with finite-dimensional right comodules and the natural identification of the underlying vector-space functor with `ω`. Compare choices via equivalences of comodule categories. No canonical coalgebra independent of the fiber functor is asserted. [BS, §2.1, Lemma 2.1] and [CI, Lemma 1.3.2].
@@ -56,7 +58,7 @@ Develop the following constructions separately.
 
 Each realization comparison includes exactness, scalar linearity and natural isomorphisms on simples, projectives and injectives where those objects belong to the indicated category. Use the Schurian realization specified in the table throughout Layers 0–6.
 
-*Needs:* §§0.1–0.2; MotivesAndAlgebraicCycles §5.2; ArtinAlgebras §§0.1–0.3, 1.5, 2.2; Mathlib linear abelian categories, generators and finite-dimensional duals.
+*Needs:* §§0.1–0.2; MotivesAndAlgebraicCycles §5.2; ArtinAlgebras §§0.1–0.3, 1.5, 2.2; Tau Ceti idempotented algebras and nondegenerate modules; Mathlib linear abelian categories, generators and finite-dimensional duals.
 
 ### 0.4 Serre subquotients and admissibility
 
@@ -68,11 +70,13 @@ Call a stratification admissible when every `L(b)` has a projective cover and an
 
 ### 0.5 Coend coalgebras and cohom
 
-For a locally unital realization `A` and a locally finite-dimensional left module `T`, construct the restricted right dual `T°=⨁_i(e_iT)^*` and the balanced tensor product `C_T=T° ⊗_A T`. For each finite-dimensional `e_iT` take a basis `v_r` and dual basis `v^r`. For `c_{rs} = [v^s ⊗ v_r]` the coproduct is `Σ_u c_{ru} ⊗ c_{us}` and the counit is `δ_{rs}`. Check that convolution corresponds to reversed composition by evaluating on the matrix coefficients. Prove independence of bases and descent through the balanced relations. [BS, (2.13)–(2.14).]
+For a locally unital realization `A` and a locally finite-dimensional left module `T`, construct the restricted right dual `T°=⨁_i(e_iT)^*` and put `C_T=T° ⊗_A T`. For any locally unital left module `V`, extend the actions on `T°` and `V` to the unitization `A⁺ = Unitization 𝕜 A` using their scalar actions. Realize `T° ⊗_A V` by `TauCeti.BalancedTensorProduct 𝕜 A⁺ T° V`. Prove that the balancing relations for `A⁺` span exactly those for `A` in `T° ⊗_𝕜 V`, since the scalar part already balances. Deduce the universal property for `A`-balanced bilinear maps and naturality in `V`.
+
+For each finite-dimensional `e_iT` take a basis `v_r` and dual basis `v^r`. For `c_{rs} = [v^s ⊗ v_r]` the coproduct is `Σ_u c_{ru} ⊗ c_{us}` and the counit is `δ_{rs}`. Check that convolution corresponds to reversed composition by evaluating on the matrix coefficients. Prove independence of bases and descent through the balanced relations. [BS, (2.13)–(2.14).]
 
 Construct `End_A(T)ᵒᵖ ≅ C_T^*`, where the endomorphism algebra carries the finite topology. Identify `C_T` with the continuous dual of that topological algebra. Construct the right `C_T`-comodule structure on `T° ⊗_A V` by `[v^s ⊗ w] ↦ Σ_u [v^u ⊗ w] ⊗ c_{us}` for `w ∈ e_iV`. Check balancing, counitality, coassociativity and naturality in any locally unital `V`. Prove `Cohom_A(T,V) = T° ⊗_A V ≅ Hom_A(V,T)^{cont,*}` and its adjunction with `⨁_i Hom_{C_T}((e_iT)^*,-)`. Prove that finitely generated `V` gives a finite-dimensional comodule. [BS, Lemmas 2.9–2.11.] Layer 4 applies this construction to a tilting generator.
 
-*Needs:* §§0.1, 0.3; Tau Ceti balanced tensor products; Mathlib coalgebras, finite-dimensional duals and linear topologies.
+*Needs:* §§0.1, 0.3; Tau Ceti `TauCeti.BalancedTensorProduct` and its universal property; Mathlib unitization, coalgebras, finite-dimensional duals and linear topologies.
 
 ## Layer 1: Stratifications, signs and the finite comparison
 
@@ -342,15 +346,28 @@ Give a concrete test of the failure described in [C, §4.3.2]. Construct the loc
 
 ### 6.4 Mazorchuk–Miemietz construction
 
-Use the finite-dimensional algebra case of [MM, §2] needed for §6.5. The extension to basic linear categories with countably many objects and finite-dimensional projectives and injectives lies outside this target.
+Take a nonzero basic essentially finite-dimensional locally unital `𝕜`-algebra `A` with at most countably many distinguished primitive idempotents `e_x` indexed by `X`, one per simple as in §0.3. Thus `Ae_x` and `e_xA` are finite-dimensional. Fix a filtration by two-sided ideals `A=I_0 ⊋ ⋯ ⊋ I_N=0` with `N ≥ 1`, semisimple bimodule layers `D_s=I_s/I_{s+1}` and `I_r I_s ⊆ I_{r+s}`. Extend by `I_s=A` for `s ≤ 0` and `I_s=0` for `s ≥ N`. Show `D_0 ≅ ⨁_x 𝕜 e_x` on finite corners `eAe` for sums `e` of the chosen idempotents. The ideal `eI_1e` is nilpotent. Cutting a simple bimodule by `e` on both sides gives a simple bimodule or zero, so the basic algebra `eAe/eI_1e` is semisimple as a bimodule over itself and hence semisimple.
 
-For a nonzero basic finite-dimensional algebra `A`, fix a finite filtration `A=I_0 ⊃ ⋯ ⊃ I_N=0` with semisimple bimodule layers and `I_rI_s ⊆ I_{r+s}`. Construct the locally unital algebra `C(A)` of finite-support matrices with entries `C(A)_{ij} = I_{i−j}` for `i ≥ j` and `C(A)_{ij} = A/I_{N+i−j}` for `i < j`, where `I_r=A` for `r ≤ 0` and `I_r=0` for `r ≥ N`. Prove that multiplication induced from `A` is well defined and associative, identify local units and corners, and compute vertex projectives and injectives. For labels `(λ,i)`, use strict comparison by level `i<j`, leaving distinct same-level labels incomparable, and its reverse. Compute standards, costandards and projective flags. Prove the finite-dimensional module category is essentially finite highest weight for both orders. Neither presenting order is upper or lower finite. Use Layers 0–1 for the categorical comparison. [MM, §2, Proposition 1 and Corollary 2.]
+Construct `C=C(A)` as finite-support matrices on `ℤ` with entries `C_{ij}=I_{i−j}/I_{N+i−j}`. Prove that multiplication of lifts in `A` descends to an associative product by multiplicativity of the filtration. For `p_{x,i}` put `e_x` in position `(i,i)`. Prove that finite sums of these idempotents give local units. Identify the simple heads of the columns with the coordinate simples at `(x,i)` via `D_0` and use singleton strata. Compute the projective columns `Cp_{x,i}` and injectives `(p_{x,i}C)^*`. They are finite-dimensional since only `|i−j|<N` contributes and the corresponding pieces are subquotients of `Ae_x` or `e_xA`. [MM, §2.]
 
-*Needs:* §§0.3, 1.1–1.3; Mathlib ideals, bimodules and finitely supported functions.
+Use the two level orders of [MM], comparing distinct levels by `i<j` and by `i>j`, with distinct labels at the same level incomparable. For a column `P=Cp_{x,i}`, write `P_t=C_{i+t,i}e_x` for its component at level `i+t`. Construct two descending filtrations from `P` to zero, indexed by `0 ≤ s ≤ N`. The arrows on `Δ` indicate the order of levels.
+
+- For increasing levels take `F^s_t` to be the image of `I_{max(t,s)}e_x`. Put `Δ↑(x,i)=P/F¹`. Its components are `D_0 e_x` for `−N<t≤0` and zero elsewhere. For `0≤s<N`, identify `F^s/F^{s+1}` with the sum of `Δ↑(y,i+s)` with multiplicities `dim_𝕜 e_yD_s e_x`.
+- For decreasing levels take `G^s_t` to be the image of `I_{t+s}e_x`. Put `Δ↓(x,i)=P/G¹`. Its components are `D_t e_x` for `0≤t<N` and zero elsewhere. Identify `G^s/G^{s+1} ≅ Δ↓(x,i−s)` for `0≤s<N`.
+
+Verify stability and these identifications under matrix multiplication. At relative level `t`, the component of `F^s/F^{s+1}` is `D_s e_x` for `s−N<t≤s` and zero elsewhere. The component of `G^s/G^{s+1}` is `D_{t+s}e_x`. Prove the maximal quotient property for both standards by showing that their supports lie below the head and that their kernels have flags whose factors have strictly higher heads. Obtain right standards by `C(A)ᵒᵖ ≅ C(Aᵒᵖ)` with levels negated, interchanging the two orders. Dualize the right standards for the corresponding order to obtain left costandards. [MM, Proposition 1 and Corollary 2.]
+
+For finite `X` prove that the two level orders give essentially finite highest weight structures on finite-dimensional locally unital left `C`-modules. For infinite `X` the interval from `(x,0)` to `(x,2)` in the increasing level order contains all of level `1`. Hence the level orders fail the interval condition in [BS, §3.1, (EF)].
+
+For infinite `X` use the order generated by `(x,i) < (y,i+1)` when `e_yAe_x ≠ 0` or `e_xAe_y ≠ 0`, and its reverse. Each step has finitely many choices because `Ae_x` and `e_xA` are finite-dimensional. The level difference bounds the number of steps in an interval. Each vertex is adjacent to its own translate. The formulas above use only comparisons between different levels at the same vertex or at two vertices joined by a nonzero corner of `A`. Realize the latter by one step between the vertices and the remaining steps at a fixed vertex. Deduce the same standards, costandards and projective flags for these interval-finite orders and prove both highest weight structures by §1.2. Neither order is upper or lower finite. The restriction of comparisons is a deduction from the support calculations in [MM].
+
+*Needs:* §§0.3–0.4, 1.1–1.3, 2.1; Mathlib ideals, bimodules, finitely supported functions and reflexive transitive closure.
+
+**Check.** For `A=⨁_{x∈ℕ} 𝕜 e_x` and `N=1`, the restricted order is a disjoint union of integer chains. Both standard families consist of simples and the interval from `(x,0)` to `(x,2)` has three elements.
 
 ### 6.5 Symmetry and an explicit specialization
 
-If a symmetrizing form on `A` induces perfect pairings `A/I_j × I_{N-j} → 𝕜`, construct the associative symmetric form on `C(A)` and prove its nondegeneracy on opposite finite corners [MM, Theorem 4]. This symmetry identifies opposite finite corners with their duals. Apply this to `A=𝕜[t]/(t^m)`, `I_j=(t^j)`, `m ≥ 2`, using the coefficient of `t^{m-1}` as trace. Prove the `m=2` presentation agrees with §6.3, including both standard families. As a boundary check, prove that a finite-dimensional symmetric quasihereditary algebra is semisimple, by S2.3 and the fact that a module of finite projective dimension over a finite-dimensional self-injective algebra is projective. Prove the latter by splitting the last monomorphism of a finite resolution and inducting.
+Here take `X` finite in §6.4, so `A` is a finite-dimensional unital algebra. If a symmetrizing form on `A` induces perfect pairings `A/I_j × I_{N-j} → 𝕜`, construct the associative symmetric form on `C(A)` and prove its nondegeneracy on opposite finite corners [MM, Theorem 4]. This symmetry identifies opposite finite corners with their duals. Apply this to `A=𝕜[t]/(t^m)`, `I_j=(t^j)`, `m ≥ 2`, using the coefficient of `t^{m-1}` as trace. Prove the `m=2` presentation agrees with §6.3, including both standard families. As a boundary check, prove that a finite-dimensional symmetric quasihereditary algebra is semisimple, by S2.3 and the fact that a module of finite projective dimension over a finite-dimensional self-injective algebra is projective. Prove the latter by splitting the last monomorphism of a finite resolution and inducting.
 
 *Needs:* §§6.3–6.4; StratifiedAlgebras Layer 2; Mathlib bilinear forms and self-injective modules.
 
@@ -381,7 +398,7 @@ Apply the finite comparisons to the finite-dimensional, algebraically closed fie
 - Use the infinite ascending chain of vertices with arrows `n → n+1` to test support and finite lower closures. When identifying its representation category with a highest weight example, specify the locally finite module category and prove the Layers 1–2 axioms. Finite-dimensional comodules and all locally finite-dimensional modules must remain different categories.
 - Use §3.5 to compare the two notions of standard on the dual numbers. Compute their dimensions and check the coalgebra hypotheses separately.
 - Include the duality-rigidity counterexample §6.3 as a theorem with a computed distinction between the two structures.
-- Use §6.4–§6.5 to test the same highest weight axioms on a family of symmetric infinite algebras. The truncated-polynomial specialization and its zigzag identification are explicit comparison targets, including the change of matrix and path conventions.
+- Compare the level orders with the interval-finite orders in §6.4 for infinitely many vertices. Use §6.5 to test the same highest weight axioms on a family of symmetric infinite algebras. The truncated-polynomial specialization and its zigzag identification are explicit comparison targets, including the change of matrix and path conventions.
 
 ## Downstream consumers
 
@@ -389,7 +406,7 @@ The quasihereditary Manin Hopf algebras of Raedschelders–Van den Bergh and the
 
 ## Scope and ownership
 
-This roadmap owns abstract infinite stratification, the coalgebra comparison, the three kinds of infinite flags, semi-infinite tilting and Ringel duality including the equivalences on strata, three-factor and triangular bases, essential orders and the two rigidity theorems and the construction `C(A)`.
+This roadmap owns abstract infinite stratification, the coalgebra comparison, the three kinds of infinite flags, semi-infinite tilting and Ringel duality including the equivalences on strata, three-factor and triangular bases, essential orders, the two rigidity theorems and the construction `C(A)` for at most countably many vertices. The symmetry theorem for `C(A)` takes finite-dimensional `A`.
 
 Section 0.3 constructs the fiber functor. MotivesAndAlgebraicCycles §5.2 reconstructs from it. NonsymmetricTannakaReconstruction §1.4 supplies the general comodule ind-equivalence used in §0.2. Its §1.3 studies the dual of a coend for an exact faithful finite-dimensional fiber functor on an abelian category. Section 0.5 here treats `T° ⊗_A T` for a locally unital algebra and a locally finite-dimensional module, with the finite topology on `End_A(T)` and the cohom adjunction needed in §4.2.
 
@@ -401,11 +418,13 @@ General graded or Koszul highest weight theory, affine cellularity, cellularity 
 
 ### From Mathlib
 
-Use `Coalgebra`, `ModuleCat`, native filtrations and subobjects, `LowerSet`, `OrderDual` and locally finite orders. `Set.Finite.lowerClosure` gives finite saturation. Use the Serre-class localizations at `isoModSerre` in §0.4, native ind-completion, exact functors and Ext. For §0.2 use the Grothendieck abelian instance for the ind-category of a small abelian category and the resulting existence of enough injectives. In §0.5 build the balanced quotient for a locally unital action and its topological comparison here, checking local units throughout.
+Use `Coalgebra`, `ModuleCat`, native filtrations and subobjects, `LowerSet`, `OrderDual` and locally finite orders. `Set.Finite.lowerClosure` gives finite saturation. Use the Serre-class localizations at `isoModSerre` in §0.4, native ind-completion, exact functors and Ext. For §0.2 use the Grothendieck abelian instance for the ind-category of a small abelian category and the resulting existence of enough injectives. Use `Unitization` in §0.5 for the comparison of balancing relations and prove the topological duality here.
 
 ### From Tau Ceti
 
 - For §§0.1–0.2 use `TauCeti/Algebra/Coalgebra/Comodule/`, in particular `Basic`, `Abelian`, `Finite/Basic`, `Finite/Abelian`, `Convolution/Basic`, `Convolution/Finite`, `Convolution/Module`, `Convolution/DualCoalgebra` and `EnoughInjectives`. Use `Subcomodule/Finite`, `Subcomodule/DirectedUnion` and `Subcoalgebra/Finite` under `TauCeti/Algebra/Coalgebra/`. For essential monomorphisms and uniqueness of envelopes use `TauCeti.IsEssentialMono` in `TauCeti/CategoryTheory/Injective/Envelope`. Section 0.2 proves existence in the ind-category and the Ext comparisons.
+- For §0.3 use `TauCeti.IsIdempotented` and `TauCeti.NondegMod` from `TauCeti/RingTheory/Idempotented/Basic` and `NondegMod`. Keep the specified orthogonal family as extra data for the decompositions and finite-support tests.
+- For §0.5 use `TauCeti.BalancedTensorProduct` and `TauCeti.BalancedTensorProduct.liftEquiv` from `TauCeti/LinearAlgebra/TensorProduct/Balanced/Basic` over the unital algebra `A⁺`. The regular first factor is the case `TauCeti.TensorOverSelf` in `TauCeti/RingTheory/Idempotented/TensorProduct`. Section 0.5 gives the locally unital quotient description for the restricted dual and constructs the coaction.
 
 ### From MotivesAndAlgebraicCycles
 
