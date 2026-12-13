@@ -228,11 +228,11 @@ continuity on a finite generating family); *ContinuousRep.trivial*; and *Continu
 - The forgetful map to `ContRepresentation` is injective and its image is exactly the jointly
   continuous `ContRepresentation`s; a definition that forgot joint continuity would make it surjective.
 
-**Exterior powers of projective modules.** Use Tau Ceti's exterior-power scalar-extension
-comparison from `TauCeti.LinearAlgebra.ExteriorPower.BaseChange`:
-`TauCeti.exteriorPower.equivBaseChange`, its inverse's pure-tensor formula
-`TauCeti.exteriorPower.equivBaseChange_symm_tmul_ιMulti`, and naturality
-`TauCeti.exteriorPower.equivBaseChange_map`. For commutative `A`, an `A`-module `M`, `r ∈ ℕ`
+**Exterior powers of projective modules.** Use Mathlib's exterior-power scalar-extension
+comparison `exteriorPower.baseChangeEquiv`, its pure-tensor formula
+`exteriorPower.baseChangeEquiv_tmul_ιMulti`, and Tau Ceti's naturality
+`TauCeti.exteriorPower.baseChangeEquiv_symm_map` from
+`TauCeti.LinearAlgebra.ExteriorPower.BaseChange`. For commutative `A`, an `A`-module `M`, `r ∈ ℕ`
 and a commutative `A`-algebra `B`, this identifies `B ⊗_A ⋀^r_A M` with
 `⋀^r_B (B ⊗_A M)` without flatness. Using this comparison, prove that `⋀^r_A M` is
 finitely generated projective when `M` is; and that `M` of
@@ -275,7 +275,7 @@ when `M,N` have constant ranks, `det(M(χ)) = det M · χ^{rank M}` when `M` has
 change; the underlying scalar determinant commutes with arbitrary ring base change
 (DDT, §2.1, p. 52; Stacks, §15.120, tag 0FJ9).
 *Needs:* PadicMeasuresIwasawaAlgebras §5.1; EtaleCohomologyFoundations §F.10.3;
-the exterior-power comparison above and §F.4.0's coefficient extension.
+the exterior-power comparison above and EtaleCohomologyFoundations §F.4.0's coefficient extension.
 The bundled determinant-line construction retains its projective carrier; on free carriers
 its scalar action agrees with `LinearMap.det (ρ g)`.
 
@@ -832,7 +832,8 @@ of this model with the split integral model after further coefficient enlargemen
 group conjugates hyperspecial points and the conjugator lifts to `Ĝ` after finite extension
 (BHKT, proof of Theorem 4.8(ii), p. 17, using Larsen 1995, Lemma 2.4).
 *Needs:* ReductiveGroupsPartII RG2.2 *bruhat-tits-fixed-point-theorem*, RG2.2.3
-*building-field-extension-embedding*, and RG2.3 hyperspecial models and stabilizers;
+*building-field-extension-embedding*, RG2.2.3 *fixed-points-under-field-extension*, and RG2.3
+hyperspecial models and stabilizers;
 ReductiveGroups central isogenies.
 
 **Checks.**
@@ -1780,7 +1781,7 @@ vector space `V` over a number field `C`. Fix embeddings `ι∞ : C → ℂ` and
 `v ∤ ℓ`, let `I_v` be the inertia image, `q_v` the residue cardinality and `Φ_v` an arithmetic
 Frobenius lift. Put `P_v(T) = det_C(1 − Tρ(Φ_v) | V^{I_v})`. Prove that inertia invariants commute
 with both coefficient extensions and that the complex Artin factor of AdelicAlgebraicGroups
-AA.2.4 is `L_v(ρ_ℂ,s) = (ι∞(P_v)(q_v^{−s}))⁻¹`, as a meromorphic function of `s`.
+§2.4 is `L_v(ρ_ℂ,s) = (ι∞(P_v)(q_v^{−s}))⁻¹`, as a meromorphic function of `s`.
 Here each embedding acts coefficientwise on `P_v`; no identification of the complex and ℓ-adic
 coefficient spaces is required.
 
@@ -1794,7 +1795,7 @@ arithmetic Frobenius on the original invariant space. Prove the determinant comp
 these identifications. This is the finite-image specialization of Marzec–Neururer, Definition
 5.11, p. 62, and Deligne 1973, 3.5.1, p. 528, and 8.12, p. 572.
 *Needs:* §§1.1–1.2 (continuous representations, coefficient extension and duals), §2.5 (local
-polynomials and exact inertia invariants); AdelicAlgebraicGroups AA.2.4, *convergence-factors*.
+polynomials and exact inertia invariants); AdelicAlgebraicGroups §2.4, *convergence-factors*.
 
 **Checks.**
 - Zero inertia invariants give `P_v = 1` and Artin factor one; the rank-one trivial
@@ -2144,7 +2145,7 @@ For §2.3: PadicLocalLanglandsForGL2Qp §0.3's fundamental characters.
 For §§2.4–2.5: SmoothRepresentationsOfLocalGroups SR.5.2 `wd-linear-substrate`,
 `nilpotent-exp-log`, `wd-complete-coefficients`, `wd-parameter-operations`,
 `full-wd-construction`, `wd-frobenius-semisimplification` and `classical-llc-normalization`.
-For §2.5a: AdelicAlgebraicGroups AA.2.4's finite-image factors, induction and assembly.
+For §2.5a: AdelicAlgebraicGroups §2.4's finite-image factors, induction and assembly.
 For §2.6: Tau Ceti's Krull–Schmidt existence and uniqueness,
 `exists_linearEquiv_directSum_isIndecomposableModule` and `exists_equiv_linearEquiv_of_directSum`.
 For §2.7: AnalyticNumberTheoryPartII §§5.3g, 5.3h and 5.3j; GlobalNumberFields Layers 4–6 and
@@ -2448,14 +2449,16 @@ restriction of `χ` to `I_K ≅ G_{K̂^ur}` (§3.0) has finite abelian image, so
 breaks are the upper jumps of a finite abelian extension of `K̂^ur`, integers by Hasse–Arf over
 the perfect residue field `k̄` (Serre 1961, n° 3.7, (33), p. 138; Serre, *Local Fields*, VI §2).
 Prove that for `K` a nonarchimedean local field and `χ` of finite order,
-`a(χ) = characterConductorExp (χ ∘ artinMap)`: by gap:unit-filtration-reciprocity,
+`a(χ) = characterConductorExp (χ ∘ artinMap)`: by ClassFieldTheory §7.1,
 `χ ∘ artinMap` is trivial on `U_K^n` iff `χ` is trivial on `G_K^n`, iff
 `n ≥ 1 + u(χ)` for ramified `χ` and `n ≥ 0` for unramified `χ`, and `characterConductorExp` is
 the least such `n`. At the completion of a number field this comparison is
 AnalyticNumberTheoryPartI §2.2a's character value; here `K` may have characteristic `p`.
 *Needs:* RamificationOfCompleteDiscretelyValuedFields §3a.3 (Hasse–Arf in both characteristics) and §4a.3 (the completed maximal-unramified comparison), as recorded in
-§3.0; §3.1 (breaks); ClassFieldTheory Layer 7 (`artinMap`, `characterConductorExp`) and
-gap:unit-filtration-reciprocity for the local-field character-conductor comparison.
+§3.0, and RamificationOfCompleteDiscretelyValuedFields §4a.1 (on a nonarchimedean local field,
+the agreement of the absolute upper filtration with that of ClassFieldTheory §7.1); §3.1
+(breaks); ClassFieldTheory Layer 7 (`artinMap`, `characterConductorExp`) and
+ClassFieldTheory §7.1 for the local-field character-conductor comparison.
 
 **Checks.**
 - A nontrivial tame quadratic character over `ℚ_p`, `p` odd, has break `0` and Artin conductor `1`;
@@ -2731,7 +2734,8 @@ Layers 1 and 2; `TauCetiRoadmap.RamificationOfCompleteDiscretelyValuedFields` §
 functions and the completed maximal-unramified comparison);
 `TauCetiRoadmap.LocalFieldsRamification` (unramified extensions and Frobenius, the ramification
 filtration, the absolute Galois group);
-`TauCetiRoadmap.ClassFieldTheory` layers 7 (with gap:unit-filtration-reciprocity) and 9;
+`TauCetiRoadmap.ClassFieldTheory` layers 7 (with the unit-filtration reciprocity of
+ClassFieldTheory §7.1) and 9;
 `TauCetiRoadmap.NumberFieldArithmetic` layer 5;
 `TauCetiRoadmap.AnalyticNumberTheoryPartI` §2.2a (finite-level Artin and Swan conductors, their
 integrality, the induction and conductor–discriminant formulas);
@@ -3654,7 +3658,7 @@ specializations on `T_ℓ` for `ℓ ≠ char k`
 (Stacks, Lemma 15.13.2, [tag 09ZL](https://stacks.math.columbia.edu/tag/09ZL);
 Silverman, VII.3.1(b), p. 192). *Needs:* the preceding torsion-specialization target;
 SchemeAndStackFoundations §0.14, `henselian_finiteEtale_equivalence`;
-ModularCurves Layers 1C–1D; AbelianSchemesAndArithmeticModuli A1.6 and A3.2.
+ModularCurves Layers 1.3–1.4; AbelianSchemesAndArithmeticModuli A1.6 and A3.2.
 
 **Checks.**
 - For `N = 1`, all four torsion groups are trivial and both maps send the identity to the
@@ -5473,7 +5477,7 @@ The roadmap owns:
   comparison), representation break decompositions on that absolute upper-numbering filtration
   of `G_K`, the derived eventual Herbrand formula used for induction, the
   representation-theoretic character-conductor comparison given by the unit-filtration
-  reciprocity declared on ClassFieldTheory as gap:unit-filtration-reciprocity, Swan and Artin
+  reciprocity of ClassFieldTheory §7.1, Swan and Artin
   conductors of representations of `G_K` with finite wild image, with integrality, induction
   and twist formulas, on the finite-level conductors of AnalyticNumberTheoryPartI §2.2a,
   the conductor of a Weil–Deligne representation,
@@ -5532,8 +5536,7 @@ characteristics, with the structure of the lower quotients, Hilbert's different 
 Hasse–Arf, the absolute upper filtration with its inertia `G_K^0` and wild inertia `G_K^{0+}`,
 the finite-separable transition functions and the completed maximal-unramified comparison, is
 `TauCetiRoadmap.RamificationOfCompleteDiscretelyValuedFields` §§3a.1–3a.3 and 4a.1–4a.3, and
-unit-filtration reciprocity at every depth is what `TauCetiRoadmap.ClassFieldTheory` must
-provide, declared as gap:unit-filtration-reciprocity in the supplier contracts; §3.0
+unit-filtration reciprocity at every depth is `TauCetiRoadmap.ClassFieldTheory` §7.1; §3.0
 records the part of these contracts the conductor theory uses, and §§3.1–3.2 use them for
 representation breaks and conductors.
 Other supplied inputs are
@@ -5577,7 +5580,7 @@ AL.1.6.1 identifies §2.7's local-constant product with the root-number factor `
 derives the same equation by Eisenstein theory. With the same primitive conductor and
 archimedean factors, these completions agree on `Re(s) > 1` and hence as meromorphic germs, with
 root number §2.7's `W_H`.
-AdelicAlgebraicGroups AA.2.4 supplies
+AdelicAlgebraicGroups §2.4 supplies
 finite-image Artin factors, induction and meromorphic assembly; §2.5a owns their comparison with
 the geometric-Frobenius local polynomials on the dual ℓ-adic representation. CFSGBasicProperties T1–T2 supplies finite
 fixed-point root calculus and simplicity; §7.12 owns the Hermitian matrix and projective-quotient
@@ -5842,16 +5845,15 @@ the ones §2.7 uses, so no conversion factor enters.
 Layer 7: `artinMap` with its normalisation (a uniformiser maps to an arithmetic Frobenius lift,
 `isArithFrobeniusLift_of_mk_eq_artinMap_uniformizer`), finite-quotient and norm compatibility,
 `normResidue` and `characterConductorExp` with its attained minimum and unramified criterion.
-What ClassFieldTheory must provide (gap:unit-filtration-reciprocity): for a nonarchimedean local
-field `F` of either characteristic, every finite abelian `L/F` inside a fixed separable closure
-and every integer `n ≥ 0`, depth zero included, `normResidue` carries the image of `U_F^n` in
-`F^×/N(L^×)` onto the image of the upper ramification group `Gal(L/F)^n`, and the closure of
-`artinMap(U_F^n)` in `G_F^{ab}` is the image of the absolute upper group `G_F^n` of
-RamificationOfCompleteDiscretelyValuedFields §4a.1. Section 3.2 here compares the
-representation-theoretic Artin conductor of a finite-order character with
-`characterConductorExp` through gap:unit-filtration-reciprocity; the conductor targets Layer 7
-does state (the attained minimum `characterConductorExp` and the norm-group bounds) do not give
-the depth-by-depth identification that comparison needs.
+ClassFieldTheory §7.1: unit-filtration reciprocity at every depth
+(`normResidue_map_unitFiltration`, `map_artinMap_unitFiltration_eq_upper`): for a nonarchimedean
+local field `F` of either characteristic, every finite abelian `L/F` inside a fixed separable
+closure and every integer `n ≥ 0`, depth zero included, `normResidue` carries the image of `U_F^n`
+in `F^×/N(L^×)` onto the image of the upper ramification group `Gal(L/F)^n`, and the closure of
+`artinMap(U_F^n)` in `G_F^{ab}` is the image of the absolute upper group `G_F^n`, which
+RamificationOfCompleteDiscretelyValuedFields §4a.1 identifies on a local field with its own.
+Section 3.2 here compares the representation-theoretic Artin conductor of a finite-order
+character with `characterConductorExp` through this depth-by-depth identification.
 Layer 9: `WeilGroup K` with the Weil
 topology in which inertia is open (`isOpenEmbedding_inertiaToWeil`), `weilDegree` (kernel inertia, value
 `1` on arithmetic lifts through `unramifiedCoordinate_weilDegree`), `weilTransfer` with
@@ -5871,6 +5873,18 @@ its bijectivity onto the decomposition group with Frobenius and conjugation comp
 localisation of the different (§5.9) and the valuation of the relative discriminant (§5.10). Layer 6:
 the different-exponent formula (§6.3). The sum formula `v(𝔡_{F'/F}) = Σ_{w|v} δ(F'_w/F_v)` is §3.5
 here.
+
+### From `TauCetiRoadmap.SubspaceTheorem`
+
+Section 0.1, for a finite extension `F/K` of number fields and a place `v` of `K`: the real
+absolute values of `F` lying over `v` are, over a finite place, the `(e f)`-th roots of the finite
+places of `F` at the primes above it, and, over an infinite place, the underlying absolute values
+of the infinite places of `F` above it; such an absolute value is nonarchimedean exactly when `v`
+is finite. Section 0.2: a group `G` acting on a field `F` by ring automorphisms acts on
+`AbsoluteValue F ℝ` by `(g • w) x = w (g⁻¹ • x)`, and for an `R`-algebra `F` with
+`SMulCommClass G R F` the action does not change the restriction to `R`. The absolute-value places
+of §2.1 here carry the restriction of that action, and §2.1 takes from §0.1, with `K = ℚ`, the
+description of the places of a number field and of the restriction to `F` of a place of `F̄`.
 
 ### From `TauCetiRoadmap.Chebotarev` and `TauCetiRoadmap.ArithmeticDirichletSeries`
 
@@ -6007,7 +6021,7 @@ and factors Hecke's Gauss-sum root number for every unitary character independen
 continuation. The downstream AutomorphicLFunctionsAndLocalFactors AL.1 and AutomorphicSpectralTheory
 §1.15c compare it with a functional-equation constant.
 
-AdelicAlgebraicGroups AA.2.4, *convergence-factors*, supplies finite-image complex Artin factors,
+AdelicAlgebraicGroups §2.4, *convergence-factors*, supplies finite-image complex Artin factors,
 their ramified induction identity, Artin–Hecke comparison and global meromorphic assembly.
 Section 2.5a compares those factors with §2.5's local polynomials over a common number field
 with specified complex and ℓ-adic embeddings: the geometric lift on the dual ℓ-adic representation
@@ -6045,7 +6059,7 @@ is computed directly. The automorphism-group input to the verification lemmas re
 | Projective-unitary simplicity | CFSGBasicProperties T1–T2; Mathlib rank-two simplicity | §7.12 owns the Hermitian matrix, centre and quotient comparison with the valid derived central quotient at fixed-field parameter `q`, and transports supplied simplicity. Rank two uses `PSL₂(F_q)`; the small exceptions and rank one are direct checks. |
 | Arithmetic character constants and root numbers | §2.7 here, `local-constant-gauss-sum` and `root-number-product-formula` | Finite Gauss-sum definitions and identities for all local quasi-characters and global unitary characters, independent of analytic functional equations. |
 | Finite-order character globalisation | §2.7 here, **Finite-order character globalisation** | Grunwald–Wang's finite-order character-extension corollary, with unrestricted exponent and auxiliary ramification, uses ClassFieldTheory Layers 7, 9 and 11–12's reciprocity. |
-| Finite-image Artin factors and meromorphic assembly | AdelicAlgebraicGroups AA.2.4, *convergence-factors* | §2.5a owns the coefficient-extension and Frobenius comparison with §2.5's local polynomials on dual ℓ-adic representations. |
+| Finite-image Artin factors and meromorphic assembly | AdelicAlgebraicGroups §2.4, *convergence-factors* | §2.5a owns the coefficient-extension and Frobenius comparison with §2.5's local polynomials on dual ℓ-adic representations. |
 | Categorical duality trace | PivotalSpherical §Layer 2 / Left and right trace (`leftTrace`, `rightTrace`, common spherical `trace`); AdicSpacesPartIII §R3.8 / *projective-trace-realization*, `LinearMap.projectiveTrace_eq_categoricalTrace` | §7.2 consumes the supplied finite-projective symmetric-duality comparison and identification of `End_A(A)` with `A`. |
 | Concrete projective contraction trace | AdicSpacesPartIII §R3.8 / *projective-module-trace* and *projective-trace-realization*, `LinearMap.projectiveTrace`, `LinearMap.projectiveTrace_eq_trace` | §7.2 transports the supplied trace to continuous representations through the *ContinuousRep.endTrace* consumer alias and owns the trace-zero adjoint and pairing consequences. The contraction formula gives finite-free compatibility with Mathlib without assuming finite projective modules are free. |
 

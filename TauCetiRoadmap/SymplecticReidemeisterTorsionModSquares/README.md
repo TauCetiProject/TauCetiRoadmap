@@ -1109,7 +1109,7 @@ A proof route is as follows. Import the universal Chern class and its real compa
 - Rank zero has fundamental group 0, not ℤ; it is outside the positive-rank kernel comparison.
 - For the discrete group C₂ itself, its nontrivial H²(C₂;ℤ) class reduces nontrivially in H²(C₂;𝔽₂), yet lifts through ℤ/4 and has zero Bockstein; nonzero class does not imply nonzero Bockstein.
 
-*Needs:* KTheoryFiniteLocalFields §1.8; RepresentationTheory/LieGroups Layer 5; MetaplecticAutomorphicForms §2.4b; gap:real-chern-bockstein; gap:symplectic-universal-cover-kernel.
+*Needs:* KTheoryFiniteLocalFields §§1.8, 1.11; RepresentationTheory/LieGroups Layer 5; MetaplecticAutomorphicForms §2.4b; gap:real-chern-bockstein; gap:symplectic-universal-cover-kernel.
 
 ### 8.2 Vanishing of the real degree-three Chern component
 
@@ -1123,7 +1123,7 @@ A proof route is as follows. Use the coefficient Bockstein compatibility of the 
 - A hypothetical nonzero c₃₁ value would therefore give β_et(c₃₁)=t² rather than 0, contradicting the lifted metaplectic component.
 - For the zero group cycle the value is 0 in additive notation, or 1 as a square class; vanishing on integral cycles alone leaves the possible H₂[2] cokernel and cannot prove the full-domain claim.
 
-*Needs:* §8.1; KTheoryFiniteLocalFields §1.8; gap:real-chern-bockstein-compatibility.
+*Needs:* §8.1; KTheoryFiniteLocalFields §§1.8, 1.11.
 
 ### Examples
 
@@ -1131,7 +1131,7 @@ The real quadratic character has nonzero coefficient Bockstein; the metaplectic 
 
 ### Dependencies
 
-KTheoryFiniteLocalFields §1.8; gap:real-chern-bockstein; gap:real-chern-bockstein-compatibility; RepresentationTheory/LieGroups Layer 5; MetaplecticAutomorphicForms §2.4b. The subsection Needs lines separate statement inputs from the indicated proof route.
+KTheoryFiniteLocalFields §§1.8, 1.11; gap:real-chern-bockstein; RepresentationTheory/LieGroups Layer 5; MetaplecticAutomorphicForms §2.4b. The subsection Needs lines separate statement inputs from the indicated proof route.
 
 ## Downstream consumers
 
@@ -1227,9 +1227,9 @@ Sections 1.5 and 1.9: all odd finite fields, every positive finite symplectic ra
 
 What KTheoryFiniteLocalFields must provide (gap:witt-sylow-lift): Provide compatible lifts of every finite-field symplectic Sylow 2-subgroup representation through truncated Witt rings to the full Witt ring in odd residue characteristic, using smooth congruence kernels and averaging.
 
-What KTheoryFiniteLocalFields must provide (gap:real-chern-bockstein): Provide the real c₂₂ and c₃₁ components of the universal standard-representation étale c₂ for discrete Sp₂ᵣ(ℝ), r≥1, with c₂₂ equal to the discrete pullback of the real metaplectic double-cover class.
+What KTheoryFiniteLocalFields must provide (gap:real-chern-bockstein): For discrete G=Sp₂ᵣ(ℝ), r≥1, identify c₂₂ with the discrete pullback of the real metaplectic double-cover class in H²(G;𝔽₂)=Hom(H₂(G;𝔽₂),𝔽₂). Here c₂₂ and c₃₁ are the slant components of Section 1.11 of the mod-two c₂ of the standard representation on H₂(G;𝔽₂) and on H₃(G;𝔽₂), with values in H²_et(ℝ,μ₂^⊗2)=𝔽₂ and H¹_et(ℝ,μ₂^⊗2)=𝔽₂.
 
-What KTheoryFiniteLocalFields must provide (gap:real-chern-bockstein-compatibility): For discrete G=Sp₂ᵣ(ℝ), r≥1, prove β_et(c₃₁(z))=c₂₂(β_G z) for every z∈H₃(G;𝔽₂), where β_G:H₃(G;𝔽₂)→H₂(G;𝔽₂) is the homological coefficient Bockstein and β_et:H¹_et(ℝ,𝔽₂)→H²_et(ℝ,𝔽₂) is the étale coefficient Bockstein.
+Section 1.11: for a commutative ring A with 2 invertible, a discrete group G, a representation ρ of G and i≥1, the étale coefficient Bockstein of the slant component of the mod-two class cᵢ(ρ) on z∈H_k(G;𝔽₂), k≥1, is its slant component on β_G z. For A=ℝ, i=2, k=3 and the standard representation of discrete G=Sp₂ᵣ(ℝ), r≥1, this is β_et(c₃₁(z))=c₂₂(β_G z) for every z∈H₃(G;𝔽₂), where β_G:H₃(G;𝔽₂)→H₂(G;𝔽₂) is the homological coefficient Bockstein and β_et:H¹_et(ℝ,𝔽₂)→H²_et(ℝ,𝔽₂) is the étale coefficient Bockstein, μ₂^⊗2=𝔽₂ and μ₄^⊗2=ℤ/4 being constant over ℝ.
 
 ### From TauCetiRoadmap.K3BlochGroups
 

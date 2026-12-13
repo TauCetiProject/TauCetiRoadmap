@@ -3932,7 +3932,7 @@ Construct the rigidified Picard sheaf from divisors prime to D modulo functions 
 
 The construction follows [Jean-Pierre Serre](#reference-serre-generalized-jacobians), Chapter V §1, no. 6, pp. 81–82; §2, nos. 7–9, pp. 82–89; §3, nos. 12–17, especially Theorem 3, pp. 91–98; §4, nos. 20–22, pp. 102–107. The torsion sequence follows from this extension and the supplied abelian-variety torsion theorem.
 
-*Needs:* JacobianChallenge D–F (proper Picard/Jacobian and Abel maps); SchemeAndStackFoundations SF.2–SF.3 (fppf sheaves, descent, divisors and Picard objects); AlgebraicModuliForArithmeticGeometry §§7.3–7.6 (Picard sheaves and rigidified line bundles); AbelianSchemesAndArithmeticModuli §A3.2 (multiplication and finite étale torsion); ReductiveGroups Layer 4 (tori); ReductiveGroupsPartII §RG2.0a (affine restriction of scalars).
+*Needs:* JacobianChallenge D–F (proper Picard/Jacobian and Abel maps); SchemeAndStackFoundations Layers 2–3 (fppf sheaves, descent, divisors and Picard objects); AlgebraicModuliForArithmeticGeometry §§7.3–7.6 (Picard sheaves and rigidified line bundles); AbelianSchemesAndArithmeticModuli §A3.2 (multiplication and finite étale torsion); ReductiveGroups Layer 4 (tori); ReductiveGroupsPartII §RG2.0a (affine restriction of scalars).
 
 #### Étale cohomology of curves with `μ_n` coefficients
 
@@ -4034,7 +4034,7 @@ For a separable closure k_s inside an algebraic closure k̄ of any field k, impo
 - For V=0 the map F−1 is the unique surjection 0→0. For V=k and F=0 it is −id with kernel zero; for `F(a)=a^p` its kernel is F_p and every equation `a^p−a=b` has a root. Over F_p itself F−1 is zero and is not surjective, so algebraic closedness cannot be dropped.
 - For `k=F₂(t)` and `k′=F₂(t^(1/2))`, the radicial degree-2 projection induces equivalent étale sites and identical finite-coefficient cohomology, although its field extension is not separable. For the separable extension `F₄/F₂`, the arithmetic fundamental groups instead map by an index-2 inclusion; an ordinary homeomorphism of one-point spectra is insufficient.
 
-*Needs:* SchemeAndStackFoundations §§0.23a, 2.11 and SF.3 (coherent curve cohomology); EtaleCohomologyFoundations §F.0.4; finite-dimensional semilinear algebra and additive polynomial maps; §1.4 finite-cover effacement.
+*Needs:* SchemeAndStackFoundations §§0.23a, 2.11 and Layer 3 (coherent curve cohomology); EtaleCohomologyFoundations §F.0.4; finite-dimensional semilinear algebra and additive polynomial maps; §1.4 finite-cover effacement.
 
 #### Geometric smooth-curve finite-cover effacement
 
@@ -4102,7 +4102,7 @@ First treat geometrically connected C. Pass from k_s to k̄ using the preceding 
 - P¹ fails over an algebraically closed field: for any invertible prime ℓ its comparison in degree two is `0→F_ℓ`, not an isomorphism.
 - A positive-genus smooth proper curve over `F₂(t)` is included even though k_s is imperfect; topological invariance handles k̄/k_s. An elliptic curve over F₄ viewed as a connected F₂-curve has two geometric components, each of genus one, and is included as well.
 
-*Needs:* §1.3 the finite-coefficient predicate; §1.4 finite-cover effacement; §1.6 the raw comparison; §1.9 geometric effacement, characteristic-p vanishing, inseparable transport and separable-closure invariance; AlgebraicCurves Layers 0 and 12 (constant fields and the scheme dictionary); SchemeAndStackFoundations SF.0, SF.3 and §4.9 (normality, curve affineness, coherent base change and Stein factorization); EtaleCohomologyFoundations §F.0.4; §1.1 change of geometric base point.
+*Needs:* §1.3 the finite-coefficient predicate; §1.4 finite-cover effacement; §1.6 the raw comparison; §1.9 geometric effacement, characteristic-p vanishing, inseparable transport and separable-closure invariance; AlgebraicCurves Layers 0 and 12 (constant fields and the scheme dictionary); SchemeAndStackFoundations Layers 0, 3 and §4.9 (normality, curve affineness, coherent base change and Stein factorization); EtaleCohomologyFoundations §F.0.4; §1.1 change of geometric base point.
 
 #### One cover kills a finite family of positive-degree classes
 
@@ -4419,7 +4419,7 @@ Prove compatibility with pullback, cup products, Tate twists, trace and supporte
 - For `X=ℙ¹`, `H²` is `ℚ_p(−1)`: covariant crystalline Frobenius is `pσ` and `Fil¹` is the whole line. The dual Tate line has Frobenius `p⁻¹σ`.
 - For the smooth pair `(ℙ¹,{0,∞})`, `H¹` of `𝔾_m` is `ℚ_p(−1)`, and dlog z is its logarithmic de Rham class. Omitting the boundary from the de Rham complex incorrectly makes this class disappear.
 
-*Needs:* [De Rham exactness and Hodge–Tate grading](#20-linear-periods-and-word-coordinates); CrystallineCohomology §§CR.2.3, CR.3.2–CR.3.4, CR.3:duality.1 and Layers CR.5–CR.6; EtaleCohomologyFoundations §§F.4–F.6; SchemeAndStackFoundations Layer SF.2.
+*Needs:* [De Rham exactness and Hodge–Tate grading](#20-linear-periods-and-word-coordinates); CrystallineCohomology §§CR.2.3, CR.3.2–CR.3.4, CR.3:duality.1 and Layers CR.5–CR.6; EtaleCohomologyFoundations §§F.4.0–F.4.6, F.5, F.6; SchemeAndStackFoundations Layer 2.
 
 #### Finite étale and Tate-module comparison for the generalized Jacobian
 
@@ -4435,7 +4435,7 @@ Spread the pointed pair to a finitely generated characteristic-zero subfield and
 
 Sources: [Jean-Pierre Serre](#reference-serre-generalized-jacobians), Chapter V §3, no. 19, Proposition 11 and its corollary, pp. 99–101, for the Abel map on homology; ComplexComparisonPartII §§C6.2–C6.3 for Riemann existence and finite-coefficient comparison. The Tate-module statements follow by inverse limits and duality.
 
-*Needs:* [Generalized Jacobian of a reduced boundary](#generalized-jacobian-of-a-reduced-boundary); ComplexComparisonPartII §§C6.2–C6.3; EtaleCohomologyFoundations §§F.0–F.4 (finite covers, field-extension invariance and adic limits); SchemeAndStackFoundations SF.3 (spreading out); AbelianSchemesAndArithmeticModuli §A4.4 for the proper specialization.
+*Needs:* [Generalized Jacobian of a reduced boundary](#generalized-jacobian-of-a-reduced-boundary); ComplexComparisonPartII §§C6.2–C6.3; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, F.2.1–F.2.7, F.3.0, F.3, F.4.0–F.4.6 (finite covers, field-extension invariance and adic limits); SchemeAndStackFoundations §0.9 (spreading out); AbelianSchemesAndArithmeticModuli §A4.4 for the proper specialization.
 
 #### Filtered de Rham comparison for the generalized Jacobian
 
@@ -4465,7 +4465,7 @@ Its API identifies each derived reduction modulo tʳ with the corresponding fini
 - Two distinct endpoints give two evaluations on the same algebra; replacing them with a single augmentation does not define the two-sided path bar construction.
 - Reduction modulo t followed by passage to cohomology retains derived base change. Replacing a complex by its cohomology before reduction is not the definition.
 
-*Needs:* [Linear geometric period comparisons](#linear-geometric-period-comparisons); PadicPeriodRings §§3.1–3.3, 5.1–5.6; SchemeAndStackFoundations Layer SF.2; CrystallineCohomology §CR.5.4; DerivedModuleAlgebra §§1.2–1.6 (derived completion, quotient towers and reduction maps).
+*Needs:* [Linear geometric period comparisons](#linear-geometric-period-comparisons); PadicPeriodRings §§3.1–3.3, 5.1–5.6; SchemeAndStackFoundations Layer 2; CrystallineCohomology §CR.5.4; DerivedModuleAlgebra §§1.2–1.6 (derived completion, quotient towers and reduction maps).
 
 #### Word algebra and shuffle coordinates
 
@@ -5344,6 +5344,32 @@ The API has the following requirements.
 The construction and its conventions follow [Minhyong Kim](#reference-kim2009), §1, pp. 91–96 and 101–106; [Minhyong Kim and Akio Tamagawa](#reference-kt), Theorem 0.1 and its proof, author pp. 1–5.
 
 Use [InverseGaloisAndArithmeticFundamentalGroups](../InverseGaloisAndArithmeticFundamentalGroups/README.md) Layer IG.1 (arithmetic fundamental groups, inertia and specialization); [ArithmeticGaloisDuality](../ArithmeticGaloisDuality/README.md) Layer R02.3 (restricted ramification and the S-idele class formation); [Integral tangential realization and comparison](#212-tangential-unipotent-fibres).
+
+### 2.14 Unipotent étale categories of normal varieties
+
+**Pointed unipotent étale category of a normal variety.** Let k be an algebraically closed field, ℓ a prime invertible in k, X a connected normal separated k-scheme of finite type and x a geometric point of X. Let `C_et(X,ℚ_ℓ)` be the full subcategory of lisse `ℚ_ℓ`-sheaves on X of finite unipotent length in the sense of [Unipotent length](#22-unipotent-categories-fundamental-groups-and-path-torsors), that is, successive extensions of finite direct sums of the constant sheaf `ℚ_ℓ`, with the stalk fibre functor `ω_x`. (a) `C_et(X,ℚ_ℓ)` is closed under subquotients, extensions, tensor products and duals, and `(C_et(X,ℚ_ℓ),ω_x)` is neutral Tannakian over `ℚ_ℓ` with `End(1)=ℚ_ℓ`. Its group `U_x=Aut^⊗(ω_x)` is pro-unipotent, and `ω_x` identifies the category with the continuous finite-dimensional unipotent `ℚ_ℓ`-representations of `π₁^ét(X,x)`; thus `U_x` is the `ℚ_ℓ`-pro-unipotent completion of `π₁^ét(X,x)`: every continuous homomorphism from `π₁^ét(X,x)` to the `ℚ_ℓ`-points of a unipotent `ℚ_ℓ`-group factors uniquely through an algebraic homomorphism from `U_x`. Tensor paths `P(x,x′)` for geometric points x′ of X, their composition and inverses, and pullback along pointed morphisms of such varieties are defined and behave as in §2.2. (b) For every object L, with `V=ω_x(L)`, the natural maps `H^i(U_x,V)→H^i_et(X,L)` from Hochschild cohomology of the affine group scheme `U_x`, that is Ext in its category of representations, to étale cohomology are isomorphisms for `i=0,1` and injective for `i=2`. In particular `Ext^1(1,1)=H^1_et(X,ℚ_ℓ)` is finite-dimensional and, for the pronilpotent Lie algebra `u_x=Lie(U_x)`, `H^1(u_x)=H^1_et(X,ℚ_ℓ)` and `H^2(u_x)` embeds in `H^2_et(X,ℚ_ℓ)`. (c) For `n≥0` and a surjection `E→U_x⟨n⟩` of unipotent `ℚ_ℓ`-groups of finite type whose kernel V is a vector group, the quotient map `U_x→U_x⟨n⟩` lifts to a homomorphism `U_x→E` exactly when the pulled-back extension class in `H^2(U_x,V)` vanishes, equivalently when its image in `H^2_et(X,V_X)` vanishes, `V_X` being the unipotent lisse sheaf of the `U_x`-module V; when lifts exist, their classes under conjugation by `V(ℚ_ℓ)` form a torsor under `H^1(U_x,V)=H^1_et(X,V_X)`. (d) The lower central quotients `U_x⟨n⟩=U_x/Γ_(n+1)U_x` are unipotent groups of finite type, `U_x⟨1⟩` is the vector group of `H^1_et(X,ℚ_ℓ)∨`, and the length quotients `A_n` of the completed path algebra are finite-dimensional; the constructions and laws of §2.3, stated there for curves, hold for `(C_et(X,ℚ_ℓ),ω_x)` with the same statements.
+
+k algebraically closed; ℓ invertible in k; X connected, normal, separated and of finite type; x a geometric point. Finite rank and continuity are those of the imported lisse sheaves; no smoothness, properness or dimension bound is assumed.
+
+Apply [Unipotent length](#22-unipotent-categories-fundamental-groups-and-path-torsors), [Invariant vectors and unipotence](#invariant-vectors-and-unipotence) and neutral reconstruction to the imported category of lisse `ℚ_ℓ`-sheaves, identified with continuous representations through a `π₁`-stable `ℤ_ℓ`-lattice. For (b), first compare `H^i(U_x,V)` with continuous cohomology of `π₁^ét(X,x)`: by the universal property of the completion, an extension or cocycle that becomes trivial on `π₁^ét(X,x)` is trivial on `U_x`, and every continuous cocycle into a unipotent module factors through `U_x`; this gives an isomorphism for `i≤1` and an injection for `i=2`. Then compare continuous cohomology with étale cohomology at each finite level `T/ℓ^m` of a lattice T: by §1.3 the comparison maps `εⁿ` are isomorphisms in degrees 0 and 1, and `ε²` is injective because `R¹ρ_*` of a finite locally constant sheaf vanishes in the Leray spectral sequence of that section; finiteness of `H^0` and `H^1` with finite coefficients on finite-type k-schemes removes the `lim^1` terms, and rationalization is exact. These two comparisons are the proof of (b); no published statement is cited for it. (c) is the Hochschild description of extensions of unipotent groups, which have scheme-theoretic sections over a field of characteristic zero, followed by (b). (d) follows as in §2.3 from the finite dimensionality of `H^1`.
+
+The API has the following requirements.
+
+- The full unipotent subcategory of lisse `ℚ_ℓ`-sheaves on X, its stalk fibre functor and its neutral Tannakian structure.
+- The universal property of `U_x` as the `ℚ_ℓ`-pro-unipotent completion of `π₁^ét(X,x)`.
+- The comparison maps of (b), with their isomorphism and injectivity statements, natural in L and in pointed morphisms.
+- The lifting criterion and torsor of (c) for every finite depth n.
+- The finite-type towers of (d) and their compatibility with tensor paths.
+
+**Checks.**
+
+- For `X=𝔸¹` over k of characteristic `p>0`, `π₁^ét(X)` has a large pro-p quotient from Artin–Schreier covers, but `H^1_et(X,ℚ_ℓ)=0`, so every object of `C_et` is constant and `U_x=1`; the unipotent completion forgets the wild part.
+- For `X=𝔾_m`, `H^1_et=ℚ_ℓ(−1)`, `U_x=𝔾_a` and `H^2_et=0`.
+- For a proper smooth elliptic curve, `u_x` is abelian of dimension two, and `H^2(u_x)=Λ^2H^1` is one-dimensional and maps isomorphically onto `H^2_et=ℚ_ℓ(−1)` by cup product.
+- For `X=ℙ²`, simply connected, `U_x=1` and `H^2(u_x)=0`, while `H^2_et(ℙ²,ℚ_ℓ)=ℚ_ℓ(−1)`: the degree-two map is injective, not surjective.
+- A rank-one lisse sheaf with nontrivial finite monodromy is lisse but has no unipotent filtration, so it is not an object of `C_et`.
+
+*Needs:* §1.3; [Unipotent groups and their homogeneous quotients in characteristic zero](#unipotent-groups-and-their-homogeneous-quotients-in-characteristic-zero)(b); §2.1; §2.2; §2.3; InverseGaloisAndArithmeticFundamentalGroups §IG.0.3; EtaleCohomologyFoundations §§F.0.2, F.3 and F.4.5; CohomologyOfGroupSchemesAndCurrentAlgebras §§1.3 and 3.3 (rational cohomology of a pro-unipotent group as the colimit over its finite-type quotients; Hochschild's comparison with Lie algebra cohomology); Tau Ceti continuous group cohomology.
 
 ### Examples
 
@@ -6358,7 +6384,7 @@ For a field K, a smooth pro-variety is a K-scheme exhibited as a cofiltered inve
 - The inverse system of nonempty opens of a smooth geometrically connected curve C has limit `Spec K(C)`; shrinking past a fixed finite branch set makes a given generically étale finite cover étale.
 - The system with transition t↦t² on `G_m` has degree 2, not 1, so is not a birational presentation. Also `G_m` itself has `2·0−2+2=0` and is not a hyperbolic target.
 
-*Needs:* SchemeAndStackFoundations SF.0–SF.2 (scheme limits, finite-presentation descent and finite étale base change); Layer 1, arithmetic paths; [Geometrically pro-p arithmetic quotient](#geometrically-pro-p-arithmetic-quotient).
+*Needs:* SchemeAndStackFoundations Layers 0–2 (scheme limits, finite-presentation descent and finite étale base change); Layer 1, arithmetic paths; [Geometrically pro-p arithmetic quotient](#geometrically-pro-p-arithmetic-quotient).
 
 #### Reconstruction for open curves and birational limits
 
@@ -8932,6 +8958,8 @@ This layer uses [EtaleCohomologyFoundations](../EtaleCohomologyFoundations/READM
 
 EffectiveDiophantineMethods consumes §5.8's global abelian logarithm, integration pairing and regular Coleman/abelian equality, together with the residue-chart zero bounds, path equations and quadratic height loci of Layers 5–6. Its §4.2 abelian-logarithm names and §4.6 regular comparison use these common constructions; its finite data and effective applications belong there. ColemanIntegration supplies the analytic Coleman algebra and transport; the generic Jacobian comparison belongs to §5.8 here. HeightsRationalPointsAndObstructions §§1.15a–1.16 remains the sole supplier of formal groups, identity charts and their convergent formal logarithms. The supplier order is formal charts and logarithms, Coleman integration, the global logarithm and comparisons here, then their effective applications. Generic restricted-series zero bounds come from RestrictedPowerSeries §2.4, and analytic Coleman functions, primitives and polylogarithms from ColemanIntegration L1–L2; Layer 5 supplies their tensor-path comparisons and Chabauty applications. PeriodsAndSpecialValues uses tangential path periods and the two finite towers. Arithmetic Galois and moduli applications use the relative outer reconstruction interfaces of Layer 3. General motives and K-theory may consume the supplied neutral tensor reconstruction and the Tate-character and Selmer comparisons constructed here.
 
+EllAdicHomotopyTypesAndWeights consumes the unipotent étale categories of normal varieties of §2.14, with their `H^1` and `H^2` comparisons and finite towers.
+
 A theorem identifying all rational points from these equations assumes the stated local images, complete correction sets, rank and completeness of the specified zero sets. Named conjectures remain hypotheses of their conditional consequences.
 
 ## Scope and ownership
@@ -9029,6 +9057,8 @@ ResolutionOfSingularitiesCharacteristicZero §§6.1–6.2 supplies smooth projec
 **TauCetiRoadmap.ReductiveGroups Layers 0, 3 and 5 and ReductiveGroupsPartII RG2.0a.** Use functors of points, affine torsor descent, closed subgroups and their Lie algebras, represented normal quotients, the unipotent radical, and Weil restriction (§RG2.0a.1). Unipotent groups over a field of characteristic zero, with their homogeneous quotients by non-normal subgroups and the point formula `(U/H)(R)=U(R)/H(R)`, are the Layer 2 target [Unipotent groups and their homogeneous quotients in characteristic zero](#unipotent-groups-and-their-homogeneous-quotients-in-characteristic-zero).
 
 **MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8.** Use neutral reconstruction over any field without a tensor-generator hypothesis and the general affine fpqc tensor-isomorphism torsor. Section 6.8 supplies right precomposition, commuting left postcomposition, scalar extension and the conversion to the common left-action torsor-class carrier in the finite-type case. Section 2.1 identifies its representation-category specialization, also used in PadicHodgeTheory §5.5, and constructs the characteristic-zero unipotent quotient.
+
+**CohomologyOfGroupSchemesAndCurrentAlgebras §§1.3 and 3.3.** Use that rational cohomology of an affine group scheme over a field, with coefficients in a finite-dimensional rational module, is the filtered colimit of that of its finite-type quotients through which the module factors (§1.3), and Hochschild's isomorphism `Hⁿ(U,M)≅Hⁿ(Lie U,M)` for a smooth unipotent group U of finite type over a field of characteristic zero and every rational U-module M (§3.3). §2.14 combines them for the pro-unipotent group `U_x`.
 
 **AlgebraicModuliForArithmeticGeometry §2.1.** Use relative Hom and Isom representability. The finiteness and unramifiedness of dominant maps between proper hyperbolic curves is the Layer 3 target [Dominant maps between proper hyperbolic curves](#39-hom-and-isom-theorems-over-p-adic-and-number-fields). TauCetiRoadmap.StableReduction supplies stable models, thickness and normalization; NeronModelsAndSemistableAbelianVarieties §§2.2, 3.13–3.14, 4.3 supplies component groups, Raynaud extensions, rigid uniformization and integral monodromy pairings.
 

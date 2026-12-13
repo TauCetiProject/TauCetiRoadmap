@@ -423,7 +423,7 @@ Let G_ar=Aut⊗(ωχ|C_ar), G_geo=Aut⊗(ωχ|C_geo), and Gal_k^alg be the Tanna
 
 Throughout this subsection, categories and fibre functors are those of Layer 2; the coefficient field F has characteristic zero.
 
-One proof route is as follows. Apply EHS Theorem A.1 through the Tannaka kernel exactness contract. The origin-supported Galois embedding is full and stable under subquotients, giving faithful flatness. Every geometric object embeds in a pullback. Objects becoming sums of geometric units are precisely origin-supported arithmetic objects modulo N. The maximal geometric unit subobject descends, by its canonical origin-supported projector. These verify kernel exactness, not merely normality on rational points.
+One proof route is as follows. Apply EHS Theorem A.1 through MotivesAndAlgebraicCycles §6.15. The origin-supported Galois embedding is full and stable under subquotients, giving faithful flatness. Every geometric object embeds in a pullback. Objects becoming sums of geometric units are precisely origin-supported arithmetic objects modulo N. The maximal geometric unit subobject descends, by its canonical origin-supported projector. These verify kernel exactness, not merely normality on rational points.
 
 **Checks.**
 
@@ -431,7 +431,7 @@ One proof route is as follows. Apply EHS Theorem A.1 through the Tannaka kernel 
 - For k algebraically closed the arithmetic and geometric categories coincide.
 - The upper-triangular two-dimensional unipotent Galois representation at 0 has geometric fibre F² but a nontrivial arithmetic action; replacing the proalgebraic quotient by a trivial group fails.
 
-*Needs:* §2.1; MotivesAndAlgebraicCycles §§6.1–6.3, 6.8; Tannaka kernel exactness contract.
+*Needs:* §2.1; MotivesAndAlgebraicCycles §§6.1–6.3, 6.8; MotivesAndAlgebraicCycles §6.15.
 
 ### 2.3 Galois normalization of geometric monodromy
 
@@ -471,7 +471,7 @@ For A=Spec k, every geometric object is a sum of tensor units, so G_geo=1 and G_
 
 ### Dependencies
 
-§1.1; §1.2; EtaleDualityAndPerverseSheaves §5.10; MotivesAndAlgebraicCycles §§6.1–6.3, 6.8; §0.2; §1.3; §1.4; §0.6; EtaleDualityAndPerverseSheaves §§3.3–3.5; EtaleCohomologyFoundations §§F.0.2, F.4.5; closed-extension constructible comparison contract. The exact supplier contracts above retain their coefficient, dimension and finiteness hypotheses.
+§1.1; §1.2; EtaleDualityAndPerverseSheaves §5.10; MotivesAndAlgebraicCycles §§6.1–6.3, 6.8; MotivesAndAlgebraicCycles §6.15; §0.2; §1.3; §1.4; §0.6; EtaleDualityAndPerverseSheaves §§3.3–3.5; EtaleCohomologyFoundations §§F.0.2, F.4.5; closed-extension constructible comparison contract. The exact supplier contracts above retain their coefficient, dimension and finiteness hypotheses.
 
 ## Layer 3: hypersurface Euler and Hodge data
 
@@ -1232,7 +1232,7 @@ One proof route is as follows. Use adjunction and the Layer 3 Euler calculation 
 - A positive-dimensional translation orbit cannot lie in this fixed |L|.
 - For a polarization with d=2, deg φ_L=d²=4; a translation class therefore contributes at most four Picard-fixed translates.
 
-*Needs:* §9.1; §3.1; AbelianSchemesAndArithmeticModuli §A2.4; AbelianSchemesAndArithmeticModuli §A5; AbelianSchemesAndArithmeticModuli §§A1.2 and A6.25; StableReductionPartII §§4.8, 6.3, 6.6, 6.12 and 6.14; polarized integral Jacobian contract; JacobianChallenge Layer F; JacobianChallengePartII §§2.1–2.4; relative pointed Albanese contract.
+*Needs:* §9.1; §3.1; AbelianSchemesAndArithmeticModuli §A2.4; AbelianSchemesAndArithmeticModuli §A5; AbelianSchemesAndArithmeticModuli §§A1.2 and A6.25; StableReductionPartII §§4.8, 6.3, 6.6, 6.12 and 6.14; polarized integral Jacobian contract; JacobianChallenge Layer F; JacobianChallengePartII §§2.1–2.4; JacobianChallengePartII §2.8.
 
 ### 9.3 Transport Hodge relations and period fibres
 
@@ -1287,7 +1287,7 @@ For an abelian surface, g(H)=1+d; d=1 gives genus 2 and Torelli applies also to 
 
 ### Dependencies
 
-AbelianSchemesAndArithmeticModuli §A2.4; AbelianSchemesAndArithmeticModuli §§A3.1–A3.5; AlgebraicModuliForArithmeticGeometry §§1.1 and 1.7; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier`; Mathlib `AlgebraicGeometry.Scheme.Hom.isOpen_smoothLocus`; ComplexComparisonPartII §§C5.2–C5.3; ShimuraData §§3.1–3.4; Tau Ceti `TauCeti.Hodge.HodgeStructure.internalHom`, `TauCeti.Hodge.HodgeStructure.Hom.exists_toIntLinearMap_eq_iff`, `TauCeti.Hodge.IsPolarization.internalHom`; HodgeStructures L1, L3; ShimuraData §3.19; ComplexComparisonPartII §C4.5; isogeny character/trace contract; §3.1; AbelianSchemesAndArithmeticModuli §A5; AbelianSchemesAndArithmeticModuli §§A1.2 and A6.25; StableReductionPartII §§4.8, 6.3, 6.6, 6.12 and 6.14; polarized integral Jacobian contract; JacobianChallenge Layer F; JacobianChallengePartII §§2.1–2.4; relative pointed Albanese contract; §7.5; §4.6; AbelianSchemesAndArithmeticModuli §A1.8(1); ample-divisor Albanese and translation-stabilizer quotient contracts. The exact supplier contracts above retain their coefficient, dimension and finiteness hypotheses.
+AbelianSchemesAndArithmeticModuli §A2.4; AbelianSchemesAndArithmeticModuli §§A3.1–A3.5; AlgebraicModuliForArithmeticGeometry §§1.1 and 1.7; Tau Ceti `AlgebraicGeometry.Scheme.IdealSheafData.IsRelativeEffectiveCartier`; Mathlib `AlgebraicGeometry.Scheme.Hom.isOpen_smoothLocus`; ComplexComparisonPartII §§C5.2–C5.3; ShimuraData §§3.1–3.4; Tau Ceti `TauCeti.Hodge.HodgeStructure.internalHom`, `TauCeti.Hodge.HodgeStructure.Hom.exists_toIntLinearMap_eq_iff`, `TauCeti.Hodge.IsPolarization.internalHom`; HodgeStructures L1, L3; ShimuraData §3.19; ComplexComparisonPartII §C4.5; isogeny character/trace contract; §3.1; AbelianSchemesAndArithmeticModuli §A5; AbelianSchemesAndArithmeticModuli §§A1.2 and A6.25; StableReductionPartII §§4.8, 6.3, 6.6, 6.12 and 6.14; polarized integral Jacobian contract; JacobianChallenge Layer F; JacobianChallengePartII §§2.1–2.4; JacobianChallengePartII §2.8; §7.5; §4.6; AbelianSchemesAndArithmeticModuli §A1.8(1); ample-divisor Albanese and translation-stabilizer quotient contracts. The exact supplier contracts above retain their coefficient, dimension and finiteness hypotheses.
 
 ## Downstream consumers
 
@@ -1301,7 +1301,7 @@ Mathlib already supplies finite subsets, binomial coefficients, derived categori
 
 AbelianSchemesAndArithmeticModuli §§A1.2, A1.8 and A2–A6 owns Weil's extension criterion, abelian schemes, duality, isogenies, the universal vector extension (hence the moduli space A♮ of §0.7), degree-one realizations and rigid Hom spaces; AbelianSchemesAndArithmeticModuliPartII §P1.1 owns the Poincaré bundle on A×A♮ with its universal relative connection. SchemeAndStackFoundations Layer 5 owns Chow operations, Chern classes and Riemann–Roch. SpringerResolutionAndCharacteristicCycles §§8.1, 8.6, 9.1, 9.4–9.5 and 9.7 owns coherent D-modules, their full characteristic cycles and regular holonomicity. The clean quotient and its convolution applications here differ from those full cycles. ComplexComparisonPartII §§C6.1 and C6.6 owns constructible topological coefficients and the étale–Betti comparison, and §§C5.1–C5.6 owns de Rham–Betti comparison, geometric Hodge theory and regular-singular connections. PadicHodgeTheory §§3.3 and 8.1–8.2 owns geometric p-adic comparison and its sign convention.
 
-MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8 owns abstract neutral reconstruction and tensor-isomorphism torsors. ReductiveGroups Layers 6–10, LieHighestWeight Layers 6 and 8, SpinRepresentations Layers 4–5, and LieHighestWeightPartII §N2 own the generic group and highest-weight inputs; the classification of finite-dimensional irreducible modules by dominant integral highest weights is Tau Ceti's and is cited by declaration. MordellLawrenceVenkatesh §§0.22–0.24 owns Lie-Goursat. ClassicalArithmeticCompletion §§2.18, 2.39, 2.56–2.57, 2.71 and 2.77–2.78 owns Eulerian numbers and all general Appendix C inequalities. This roadmap owns the bespoke Appendix B comparisons of §6.2, with their unbounded ranges, and their occupancy consequences: each comparison is calibrated to one occupancy estimate of LS Appendix B and has no use outside the exterior-power argument, and it is derived from the imported general bounds rather than restating them. FiniteGroupInvariants §10.5 owns Jordan's theorem on finite subgroups of general linear groups over characteristic-zero fields, its form for subgroups finite modulo scalars and the resulting bound on irreducible dimensions; the family detection argument of §7.4 consumes them and states no Jordan theorem of its own.
+MotivesAndAlgebraicCycles §§6.1–6.3 and 6.8 owns abstract neutral reconstruction and tensor-isomorphism torsors, and §6.15 the kernel criterion for a closed immersion followed by a faithfully flat map of affine group schemes, which §2.2 applies. ReductiveGroups Layers 6–10, LieHighestWeight Layers 6 and 8, SpinRepresentations Layers 4–5, and LieHighestWeightPartII §N2 own the generic group and highest-weight inputs; the classification of finite-dimensional irreducible modules by dominant integral highest weights is Tau Ceti's and is cited by declaration. MordellLawrenceVenkatesh §§0.22–0.24 owns Lie-Goursat. ClassicalArithmeticCompletion §§2.18, 2.39, 2.56–2.57, 2.71 and 2.77–2.78 owns Eulerian numbers and all general Appendix C inequalities. This roadmap owns the bespoke Appendix B comparisons of §6.2, with their unbounded ranges, and their occupancy consequences: each comparison is calibrated to one occupancy estimate of LS Appendix B and has no use outside the exterior-power argument, and it is derived from the imported general bounds rather than restating them. FiniteGroupInvariants §10.5 owns Jordan's theorem on finite subgroups of general linear groups over characteristic-zero fields, its form for subgroups finite modulo scalars and the resulting bound on irreducible dimensions; the family detection argument of §7.4 consumes them and states no Jordan theorem of its own.
 
 ShimuraData §§3.1–3.4 owns variations, their morphisms, subvariations, direct sums, holomorphic pullbacks and polarizations; it constructs no Hom, tensor or dual variation, and the Hom variation of two polarized integral variations, on which the transport relation of §9.3 is read, is owned here (§9.3), built on the fibrewise integral internal Hom of Hodge structures that Tau Ceti supplies. HodgeStructures L0–L3 owns pure integral Hodge structures, their polarizations and period-domain points. StableReductionPartII §§4.8, 6.3, 6.6, 6.12 and 6.14 owns curve level moduli, the full-level Torelli morphism and its finite fibres. JacobianChallenge Layer F and JacobianChallengePartII §2 own Abel–Jacobi morphisms. The fixed-linear-system period-finiteness arguments here consume these objects. This roadmap owns the transport Hodge relation theorem of §9.3 and its application to the period maps of §9.1: HodgeStructures stops at period-domain points, ShimuraData §§3.1–3.4 supplies variations and their morphisms, and ShimuraVarieties §§3.5b.1 and 3.5c treat period maps of polarized variations only through local nilpotent orbits and definability; none of them states the transport relation, its descent along split morphisms of variations or its comparison with period-map fibres. Exact additions needed of these owners are specified below.
 
@@ -1355,7 +1355,7 @@ The latter contract supplies §§2.1, 7.3 and 7.5 for arbitrary characters. Tens
 
 Consume §§6.1–6.3 for neutral reconstruction, represented finite-type images and faithful-flat/closed-immersion criteria, and §6.8 for the affine tensor-isomorphism torsor with precomposition and postcomposition actions. On the category generated by one object its finite-type torsor has an F-point because F is algebraically closed; this uses finite type and gives inner-conjugacy independence of the chosen point.
 
-What MotivesAndAlgebraicCycles must provide (gap:tannaka-kernel-exactness): the Tannaka kernel exactness contract. For a closed immersion L→G followed by a faithfully flat G→Q of affine group schemes, identify L with the scheme-theoretic kernel precisely when Q-representations are the L-trivial objects, maximal L-trivial subobjects descend, and every L-object embeds in a restriction of a G-object.
+Consume §6.15 for the kernel criterion: for a closed immersion L→G followed by a faithfully flat G→Q of affine group schemes over a field, L is identified with the scheme-theoretic kernel precisely when Q-representations are the L-trivial objects, maximal L-trivial subobjects descend, and every L-object embeds in a restriction of a G-object.
 
 This is the general criterion of EHS Appendix A, Theorem A.1(iii), pp.20–21, EHS line 781.
 
@@ -1455,9 +1455,9 @@ Consume StableReductionPartII §4.8 for the fine smooth full-level curve scheme 
 
 What StableReductionPartII must provide (gap:polarized-integral-jacobian-comparison): the polarized integral Jacobian contract, extending the Hodge-bundle comparisons of its §§6.7 and 6.13 along the Torelli morphism of §6.12. For every smooth proper complex curve family, the Abel–Jacobi comparison H¹(J(C),ℤ)≅H¹(C,ℤ) is an isomorphism of polarized integral weight-one variations, identifies the canonical principal polarization with cup product, and commutes with base change and the Torelli period map.
 
-What JacobianChallengePartII must provide (gap:relative-pointed-albanese): the relative pointed Albanese contract. For a pointed smooth projective curve C of genus at least one, a reduced connected parameter scheme T and a pointed T-map C×T→A×T to a constant abelian scheme, there is a unique factorization through a homomorphism J(C)×T→A×T, compatible with base change in T.
+JacobianChallengePartII §2.8 supplies the pointed Albanese property over a base: for a pointed smooth projective geometrically connected curve C of genus at least one, a reduced connected parameter scheme T and a pointed T-map C×T→A×T to a constant abelian scheme, there is a unique factorization through a homomorphism J(C)×T→A×T, compatible with base change in T.
 
-The field statement and Torelli are JV Proposition 6.1, pp.19–20, JV line 941, and Theorem 12.1, p.38, JV line 1713; the relative and polarized requirements are retained explicitly.
+The field statement and Torelli are JV Proposition 6.1, pp.19–20, JV line 941, and Theorem 12.1, p.38, JV line 1713; the relative statement is JacobianChallengePartII §2.8, and the polarized requirement is retained explicitly.
 
 ## References
 

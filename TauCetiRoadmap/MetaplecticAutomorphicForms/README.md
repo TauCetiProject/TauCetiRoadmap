@@ -1582,7 +1582,7 @@ Define `thetaSectionCollection` as follows. A local quadratic/Hermitian collecti
 
 Number-field local collection, common inducing character, matching archimedean data. For quadratic spaces, admissible invariant systems, global existence and classification come from GlobalQuadraticForms Layers3,7,8; QuadraticFormInvariants §6C supplies only local Hilbert/Hasse invariants and its cohomological comparison. The global Hermitian analogue requires a separate source-qualified extension, not an assumed consequence of local theta nonvanishing.
 
-(AGHMP18, Published §6.1 `equations(6.1.1)–(6.1.2)`, printed466–467, PDF76–77). *Needs:* 6.2, 4.3; QuadraticFormInvariants §6C; AutomorphicSpectralTheory §§2.4, 2.6; GlobalQuadraticForms Layer 3; GlobalQuadraticForms Layer 7; GlobalQuadraticForms Layer 8.
+(AGHMP18, Published §6.1 `equations(6.1.1)–(6.1.2)`, printed466–467, PDF76–77). *Needs:* 6.2, 4.3; QuadraticFormInvariants §6C; AutomorphicSpectralTheory §§2.4, 2.6; Tau Ceti `TauCeti.NumberField.QuadraticForm.GlobalFormInvariants` and `GlobalFormInvariants.IsAdmissible`; GlobalQuadraticForms Layer 7; GlobalQuadraticForms Layer 8.
 
 - `thetaSectionCollection_tensor`: Almost-everywhere standard local sections give the restricted tensor section.
 - `thetaSectionCollection_global`: For a coherent datum the section equals that of the global Schwartz vector.

@@ -12,7 +12,7 @@ The third is Gabber's duality theorem, for n ≥ 2. A dualizing complex on a noe
 
 The first application is the local Lefschetz theorem. For a regular local ring (R, 𝔪) of dimension d, not necessarily excellent, f ∈ 𝔪 and a prime ℓ invertible in R, restriction H^i_𝔪(R, ℤ/ℓ) → H^i_𝔪(R/(f), ℤ/ℓ) is bijective for i < d − 1 and injective for i = d − 1. The second compares a henselian perfectoid pair with its tilt: opens whose closed complements correspond in the common special fibre have isomorphic étale cohomology with torsion coefficients.
 
-LefschetzPencilsAndVanishingCycles provides absolute cohomological purity, and is to provide the affine Lefschetz theorem over a trait, used in the general proof. AdicCoefficientsAndComparisonsPartII provides alterations and logarithmic modifications for uniformization. PurityForFlatCohomology uses local Lefschetz to bound étale depth by virtual dimension.
+LefschetzPencilsAndVanishingCycles provides absolute cohomological purity and the affine Lefschetz theorem over a trait, used in the general proof. AdicCoefficientsAndComparisonsPartII provides alterations and logarithmic modifications for uniformization. PurityForFlatCohomology uses local Lefschetz to bound étale depth by virtual dimension.
 
 Layer 0 builds alteration topologies and reductions to complete local rings. Layer 1 proves the Cohen–Gabber theorem, that a reduced equidimensional complete noetherian local ring of characteristic p > 0 and dimension d is finite, torsion-free and generically étale over a power-series ring in d variables over its residue field, and partial algebraization. Layer 2 proves local uniformization of noetherian quasi-excellent schemes by regular schemes with strict normal crossings boundary, in the alteration topology. Layer 3 builds oriented products of topoi and oriented cohomological descent. Layers 4 to 7 prove the theorems above in order. Layer 8, tilting, is independent of the quasi-excellent build.
 
@@ -22,7 +22,7 @@ Layer 0 builds the alteration sites, the scheme h-topology and approximation, us
 
 ## Conventions
 
-Rings are commutative with identity. A local ring is nonzero, as in Mathlib's `IsLocalRing`. All scheme statements use the native `AlgebraicGeometry.Scheme`; no separatedness is imposed unless stated. Noetherianity is not replaced by finite Krull dimension. Quasi-excellence and excellence have the definitions of SchemeAndStackFoundations §0.21, where a quasi-excellent ring is a G-ring that is also J-2. For a noetherian local ring A, Tau Ceti's `TauCeti.Excellence.IsGRing` asks that A_p → Â_p be regular for every prime p; at the maximal ideal this is regularity of the completion map A → Â, and ILO I 5.3.1 passes that case to every prime (ILO14 line 667). ILO I 5.5.1(ii) shows that this condition is quasi-excellence of A: in the local case it implies the openness condition, which descends from the complete local ring along the regular completion map (ILO14 lines 722–734). The local statement of §5.7 uses only the regularity of A → Â; the native statement of §5.9 uses the identification, because its route passes to henselizations, quotients and normalizations of quasi-excellent rings. Coherent topoi and coherent morphisms have the finite-limit and quasi-compactness conventions of AdicEtaleGeometry §§A1.14–A1.15. Sites, diagrams and coefficient modules live in fixed universes; one enlarges the sheaf universe when forming a topos, rather than postulating a set of all schemes or topoi.
+Rings are commutative with identity. A local ring is nonzero, as in Mathlib's `IsLocalRing`. All scheme statements use the native `AlgebraicGeometry.Scheme`; no separatedness is imposed unless stated. Noetherianity is not replaced by finite Krull dimension. Quasi-excellence and excellence have the definitions of SchemeAndStackFoundations §0.21, where a quasi-excellent ring is a G-ring that is also J-2. For a noetherian local ring A, Tau Ceti's `TauCeti.Excellence.IsGRing` asks that A_p → Â_p be regular for every prime p; at the maximal ideal this is regularity of the completion map A → Â, and ILO I 5.3.1 passes that case to every prime (ILO14 line 667). ILO I 5.5.1(ii) shows that this condition is quasi-excellence of A: in the local case it implies the openness condition, which descends from the complete local ring along the regular completion map (ILO14 lines 722–734). The local statement of §5.7 uses only the regularity of A → Â; the native statement of §5.9 uses the identification, because its route passes to henselizations, quotients and normalizations of quasi-excellent rings. Coherent topoi and coherent morphisms have the finite-limit and quasi-compactness conventions of AdicEtaleGeometry §§A1.12, A1.15. Sites, diagrams and coefficient modules live in fixed universes; one enlarges the sheaf universe when forming a topos, rather than postulating a set of all schemes or topoi.
 
 For finite cohomology coefficients, n ≥ 1 is invertible on the base and Λ = ℤ/n; q in R^q is a nonnegative integer. Layer 6 uses n ≥ 2, as in ILO XVII, so that the coefficient ring is nonzero. The n = 1 cohomology and all its support groups are zero. Every ℓ-cohomological-dimension statement assumes ℓ prime and invertible on its base. Layer 3 treats torsion abelian coefficients only. Torsion groups in Layer 8 include characteristic-primary torsion. Algebraic tilting allows ℓ = p.
 
@@ -570,7 +570,7 @@ Its interface consists of the following facts.
 
 A proof route is as follows. Define the site and check the sheaf condition reduces to (a), (b) and bijectivity along (c) (ILO XI 1.1–1.2). Construct p_1, p_2, τ and the universal property: morphisms T → X ←×_S Y correspond to triples (a, b, t) with t : g b ⇒ f a (ILO XI 1.3–1.7). Points are triples (x, y, a specialization g(y) ⇝ f(x)); the scheme specialization comparison with ClassicalAdicEtaleCohomology §5.4 and the trait comparison with LefschetzPencilsAndVanishingCycles §§0.2–0.5 preserve that same arrow.
 
-*Needs:* LefschetzPencilsAndVanishingCycles §§0.2–0.5; EtaleCohomologyFoundations §§F.0–F.1, 0.7; Mathlib `AlgebraicGeometry.Scheme.smallEtaleTopology`; AdicEtaleGeometry §§A1.14–A1.15; EnhancedDerivedSheaves §§0.1–0.4; ClassicalAdicEtaleCohomology §5.4 for the scheme specialization and comparison.
+*Needs:* LefschetzPencilsAndVanishingCycles §§0.2–0.5; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; Mathlib `AlgebraicGeometry.Scheme.smallEtaleTopology`; AdicEtaleGeometry §§A1.12, A1.15; EnhancedDerivedSheaves §§0.1–0.4; ClassicalAdicEtaleCohomology §5.4 for the scheme specialization and comparison.
 
 **Checks.**
 
@@ -590,7 +590,7 @@ X, Y, S coherent topoi and f, g coherent morphisms .
 
 A proof route is as follows. T is coherent and p_1, p_2 are coherent (ILO XI Lemme 2.5). Check the isomorphism on points of X; at a point x the stalk of Rp_(1*)p_2^*F is the cohomology of the tube over x, computed as a filtered colimit over neighbourhoods, which matches the stalk of f^*Rg_*F (ILO XI 2.4, proof).
 
-*Needs:* §3.1; EtaleCohomologyFoundations §§F.0–F.1, 0.7; AdicEtaleGeometry §§A1.14–A1.15; EnhancedDerivedSheaves §§0.1–0.4.
+*Needs:* §3.1; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; AdicEtaleGeometry §§A1.12, A1.15; EnhancedDerivedSheaves §§0.1–0.4.
 
 **Checks.**
 
@@ -638,7 +638,7 @@ Let S be a coherent scheme, g : Y → S, π : S′ → S proper, a : X → S′ 
 
 A proof route is as follows. Reduce by the tube base change theorem (§3.2) to a statement on strictly henselian local bases. Apply ordinary proper base change for torsion sheaves to the strictly local fibre and use the section determined by the lifted geometric point to identify the adjunction map (ILO XII 1.2.1, 1.3.1–1.3.3). Gabber’s affine proper base change is not needed for this step.
 
-*Needs:* §3.2; §3.1; EtaleCohomologyFoundations §§F.0–F.1, 0.7.
+*Needs:* §3.2; §3.1; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7.
 
 **Checks.**
 
@@ -690,7 +690,7 @@ A strict trait contributes the three underlying point pairs (s,s), (η,η), (s,�
 
 ### Dependencies
 
-Layer 0; AdicEtaleGeometry §§A1.14–A1.15; ClassicalAdicEtaleCohomology §5.4 for the scheme-oriented product; EnhancedDerivedSheaves §§0.1–0.4, E2; EtaleCohomologyFoundations §§F.1, F.2.1; SchemeAndStackFoundations §§2.15–2.16; LefschetzPencilsAndVanishingCycles §§0.2–0.5 for the trait comparison.
+Layer 0; AdicEtaleGeometry §§A1.12, A1.15; ClassicalAdicEtaleCohomology §5.4 for the scheme-oriented product; EnhancedDerivedSheaves §§0.1–0.4, E2; EtaleCohomologyFoundations §§F.1, F.2.1; SchemeAndStackFoundations §§2.15–2.16; LefschetzPencilsAndVanishingCycles §§0.2–0.5 for the trait comparison.
 
 ## Layer 4: Gabber's finiteness theorem
 
@@ -704,7 +704,7 @@ X noetherian quasi-excellent; n invertible on X; f of finite type; F constructib
 
 A proof route is as follows. Classical reductions : to F = ℤ/ℓ constant and to f an open immersion j : U → X (ILO XIII 2.1.1–2.1.2). By the constructibility criterion of ILO XIII §2.2 it suffices that for every closed immersion g : Z → X, g^*R^q j_*ℤ/ℓ is constructible over a dense open of Z. Take the scheme h-hypercovering X_• → X of §2.4, with ordinary matching objects and regular terms in every degree; only its terms of degree ≤ q + 1 enter the descent complex truncated in degrees ≤ q. On each connected term, U_p is an snc complement or empty. Absolute purity makes Rj_(p*)ℤ/ℓ constructible on the former; on the latter it is zero. In both cases its restriction to Z_p = Z ×_X X_p has constructible cohomology; no snc condition on the test-closed subset Z is required. Apply Deligne’s generic constructibility over the noetherian base Z (SGA 4½ [Th. finitude] 1.9(i), p. 236) to the finite-type maps ε_p : Z_p → Z and the finitely many constructible cohomology sheaves needed in total degree q. These maps need not be proper. A common dense open of Z works, and oriented hypercover base change identifies the truncated descent complex with g^*Rj_*ℤ/ℓ (ILO-final-XIII, §2.2.3, p. 263; ILO-final-XIII lines 109–118). Use the general-base generic-constructibility contract of EtaleCohomologyFoundations §F.3.
 
-*Needs:* §2.4 for ordinary scheme h-hypercovers with snc-complement or empty U-parts; §3.6 for their hyper-base-change; §2.2; LefschetzPencilsAndVanishingCycles §0.10; EtaleCohomologyFoundations §§F.0–F.1, 0.7; EtaleCohomologyFoundations §F.3, the general-base generic-constructibility contract.
+*Needs:* §2.4 for ordinary scheme h-hypercovers with snc-complement or empty U-parts; §3.6 for their hyper-base-change; §2.2; LefschetzPencilsAndVanishingCycles §0.10; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EtaleCohomologyFoundations §F.3, the general-base generic-constructibility contract.
 
 **Checks.**
 
@@ -722,7 +722,7 @@ X noetherian quasi-excellent (possibly of infinite Krull dimension); n invertibl
 
 A proof route is as follows. Part (i) is §4.1; the proof of both parts at once proceeds by induction on c of the statement (P_c): for an open immersion j : U → X and K ∈ D^b_c(U), Rj_*K is constructible and bounded outside a closed subset of codimension > c (ILO XIII 3.1). Inductive step: by prime-to-ℓ uniformization (§2.3) in the standard form of §0.3 (proper birational, Nisnevich, finite flat of degree prime to ℓ), compare the defect complexes ψ along the three kinds of maps; the finite flat step is split by the trace since the degree is prime to ℓ (ILO XIII 3.2–3.5). On the regular schemes with snc boundary at the top, Rj_*Λ is constructible and bounded by absolute purity (ILO XIII 3.6.2); reduce from K to constant coefficients (ILO XIII 3.7).
 
-*Needs:* §4.1; §2.3; §0.3; §2.4; LefschetzPencilsAndVanishingCycles §0.10; EtaleCohomologyFoundations §§F.0–F.1, 0.7.
+*Needs:* §4.1; §2.3; §0.3; §2.4; LefschetzPencilsAndVanishingCycles §0.10; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7.
 
 **Checks.**
 
@@ -808,7 +808,7 @@ g regular between noetherian schemes; f qcqs; n invertible on S.
 
 A proof route is as follows. Popescu: write S′ as a filtered limit of smooth S-schemes S_i (SchemeAndStackFoundations §0.15). Smooth base change along each S_i → S and passage to the limit in étale cohomology (ILO XIV 2.5.3).
 
-*Needs:* SchemeAndStackFoundations §§0.12–0.16, 0.21; SchemeAndStackFoundations §2.15 for étale cohomology of limits; EtaleCohomologyFoundations §§F.0–F.1, 0.7, F.2.2 for smooth base change.
+*Needs:* SchemeAndStackFoundations §§0.12–0.16, 0.21; SchemeAndStackFoundations §2.15 for étale cohomology of limits; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7, F.2.2 for smooth base change.
 
 **Checks.**
 
@@ -840,9 +840,9 @@ A proof route is as follows. (1) Reduce to X, Y integral and f dominant; X is un
 
 Let S be a trait, X′ the strict localization of a scheme of finite type over S at a geometric point, of dimension d, U ⊂ X′ an affine open and n invertible on S. Prove H^q(U, ℤ/n) = 0 for q > d. (ILO14, Exposé XV, §3.3.2, p. 224 (printed), using the trait theorem recalled in Remarque 1.1.3, p. 219; ILO14 lines 10337, 10552). ILO calls such X′ essentially of finite type over S (ILO XV 3.1.4, ILO14 lines 10484–10486); it is a limit of étale neighbourhoods, and in general not the spectrum of a localization of a finitely generated algebra.
 
-A proof route applies the affine support bound supplied by LefschetzPencilsAndVanishingCycles §6.2 (the trait affine-Lefschetz contract) to finite-type trait models. The affine open U and its complement descend to some affine étale neighbourhood of the geometric point, and étale continuity passes the bound to the strict localization X′, as in ILO XV 3.3.2. This reduction uses the supplied trait bound, independently of §5.6.
+A proof route applies the affine support bound supplied by LefschetzPencilsAndVanishingCycles §6.7 to finite-type trait models. The affine open U and its complement descend to some affine étale neighbourhood of the geometric point, and étale continuity passes the bound to the strict localization X′, as in ILO XV 3.3.2. This reduction uses the supplied trait bound, independently of §5.6.
 
-*Needs:* §5.4; LefschetzPencilsAndVanishingCycles §6.2, the trait affine-Lefschetz contract; SchemeAndStackFoundations §2.15 for torsion étale continuity.
+*Needs:* §5.4; LefschetzPencilsAndVanishingCycles §6.7 (affine Lefschetz bound over a trait); SchemeAndStackFoundations §2.15 for torsion étale continuity.
 
 **Checks.**
 
@@ -862,7 +862,7 @@ A proof route is as follows. Reformulate stalkwise at geometric points and reduc
 
 Branch comparison. Let g : X′ → X be a morphism of schemes, j : U → X an open immersion with closed complement Z, j′ : U′ = g⁻¹(U) → X′ its base change with complement Z′, and F ⊆ Z a closed subset with preimage F′. Say that (Z ⊂ X) and (Z′ ⊂ X′) have the same combinatorics along F if for every geometric point z′ of F′ with image z: the strict henselizations X_(z) and X′_(z′) are regular; Z_(z) is a strict normal crossings divisor with branch equations f₁, …, f_r forming part of a regular system of parameters; and the images of g*f₁, …, g*f_r in m/m², for m the maximal ideal of X′_(z′), are linearly independent over the residue field. Then Z′_(z′) is a strict normal crossings divisor with branches V(g*f_i), of the same codimension as Z_(z). Prove that, under this hypothesis, for every n invertible on X the base-change map g*(Rj_*ℤ/n)|F′ → (Rj′_*ℤ/n)|F′ is an isomorphism (ILO14, Exposé XV, Définition 2.1.4, 2.1.5 and Proposition 2.1.7, pp. 220–221 (printed); ILO14 line 10400; in 2.1.4(iii) the maximal ideal is that of X′_(z′), since every g*f_i vanishes on Z′_(z′)). Route: localize at z′ and z to a local morphism of strictly local schemes; by absolute purity (LefschetzPencilsAndVanishingCycles §0.10) both RΓ(U, ℤ/n) and RΓ(U′, ℤ/n) are exterior algebras on their H¹, which are free on the Kummer classes of the branches; the Kummer class of V(f_i) restricts to the Kummer class of V(g*f_i), a branch of Z′_(z′) by the cotangent condition, so the map on H¹, hence on every H^q, is an isomorphism.
 
-*Needs:* §5.5; §5.4; §5.3; §2.4 for ordinary scheme h-hypercovers with regular terms, used through degree N + 1; §3.6 for their hyper-base-change; §0.5; §0.3; LefschetzPencilsAndVanishingCycles §0.10; EtaleCohomologyFoundations §§F.0–F.1, 0.7; SchemeAndStackFoundations §0.21, the henselian quasi-excellence and universal catenarity contract.
+*Needs:* §5.5; §5.4; §5.3; §2.4 for ordinary scheme h-hypercovers with regular terms, used through degree N + 1; §3.6 for their hyper-base-change; §0.5; §0.3; LefschetzPencilsAndVanishingCycles §0.10; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; SchemeAndStackFoundations §0.21, the henselian quasi-excellence and universal catenarity contract.
 
 **Checks.**
 
@@ -976,7 +976,7 @@ A strict trait has normalized δ-values 1 and 0 and tame generic cohomology in d
 
 ### Dependencies
 
-Layers 0, 2–3; SchemeAndStackFoundations §§0.9, 0.12–0.16, 0.20–0.21, 2.11, 2.15–2.16, 4.20; EtaleCohomologyFoundations §§F.2.1–F.3, F.8; LefschetzPencilsAndVanishingCycles §0.10; ArcTopologyAndDescent §§8.7–8.9; ClassicalAdicEtaleCohomology §5.3, NoncommutativeAndEquivariantIwasawa §0.11 and Tau Ceti's cohomological dimension of profinite groups for §5.9.
+Layers 0, 2–3; SchemeAndStackFoundations §§0.9, 0.12–0.16, 0.20–0.21, 2.11, 2.15–2.16, 4.20; EtaleCohomologyFoundations §§F.2.1–F.3, F.8; LefschetzPencilsAndVanishingCycles §§0.10, 6.7; ArcTopologyAndDescent §§8.7–8.9; ClassicalAdicEtaleCohomology §5.3, NoncommutativeAndEquivariantIwasawa §0.11 and Tau Ceti's cohomological dimension of profinite groups for §5.9.
 
 ## Layer 6: Dualizing complexes on excellent schemes and local duality
 
@@ -1004,7 +1004,7 @@ Its interface consists of the following facts.
 
 A proof route is as follows. On a strictly henselian trait compute RΓ_s(K) by the complex F(K) of XVII 1.2.2.1. The map from K_η̄(−1) first uses K_η̄ → K_η̄^S and then tame evaluation; the generator-change homotopy makes the induced derived map independent of the choice (1.2.3.1–1.2.3.2, pp. 260–262). For an integral strictly local excellent curve normalize to a strictly henselian trait and insert the factor 1/[s̃:s] (1.3.1, p. 262). For an immediate specialization on X use the closure of the generizing point and i^! (1.4.1). Codimension-zero transport and immediate maps compose when the total codimension is at most one (1.4.2, p. 263). The higher group maps and their general composition law belong to the joint induction of 3.1.1–3.1.2 in the joint top-class theorem.
 
-*Needs:* EtaleCohomologyFoundations §F.5; EtaleDualityAndPerverseSheaves §§0.1–0.2; EtaleCohomologyFoundations §0.7 and EnhancedDerivedSheaves §§0.3–0.4 for open-immersion tensor–Hom exchange; EtaleCohomologyFoundations §§F.0–F.1, 0.7; LefschetzPencilsAndVanishingCycles §§0.2–0.5; §5.1; SchemeAndStackFoundations §0.21, the henselian quasi-excellence and universal catenarity contract.
+*Needs:* EtaleCohomologyFoundations §F.5; EtaleDualityAndPerverseSheaves §§0.1–0.2; EtaleCohomologyFoundations §0.7 and EnhancedDerivedSheaves §§0.3–0.4 for open-immersion tensor–Hom exchange; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; LefschetzPencilsAndVanishingCycles §§0.2–0.5; §5.1; SchemeAndStackFoundations §0.21, the henselian quasi-excellence and universal catenarity contract.
 
 **Checks.**
 
@@ -1036,7 +1036,7 @@ Functoriality under regular pullback and finite-type exceptional pullback is the
 
 A proof route is as follows. Definition (ILO XVII 2.1.2). Étale restriction and quasi-finite exceptional pullback transport putative structures (2.2.1, 2.4.3.1). For f finite surjective, a putative K is potential iff f^!K with its induced pinnings is potential (2.4.3.3). Finite pushforward does not preserve rank-one pinnings: two points over a point would give Λ².
 
-*Needs:* §6.1; §5.1; EtaleCohomologyFoundations §§F.0–F.1, 0.7; EtaleCohomologyFoundations §F.5; EtaleDualityAndPerverseSheaves §§0.1–0.2; EtaleCohomologyFoundations §0.7 and EnhancedDerivedSheaves §§0.3–0.4 for open-immersion tensor–Hom exchange.
+*Needs:* §6.1; §5.1; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EtaleCohomologyFoundations §F.5; EtaleDualityAndPerverseSheaves §§0.1–0.2; EtaleCohomologyFoundations §0.7 and EnhancedDerivedSheaves §§0.3–0.4 for open-immersion tensor–Hom exchange.
 
 **Checks.**
 
@@ -1134,7 +1134,7 @@ Its interface consists of the following facts.
 
 A proof route is as follows. Use Gabber’s weak-perversity construction, valid for noetherian X with p monotone under specialization. Iteratively modify a Godement resolution by the sheaf of sections with supports in the specialization-closed families determined by p; the depth estimates and truncation arguments give orthogonality and the truncation triangle (G04 §§4–6, pp. 3–8). This construction covers perversities that do not come from a finite constructible stratification. Stalk and local-support conditions are étale-local, so restriction is t-exact. Proposition 5.2.2 of ILO XVII adds that pullback along a pseudo-open immersion is t-exact and has a perverse right adjoint τ_(≤p)Rf_*. For the finite-type-field middle-perversity comparison use the owner’s EtaleCohomologyFoundations §F.8 contract. Constructibility requires its separate hypotheses; G04 §8, Théorème 8.2, pp. 10–12 treats the constructible restriction. No general constructibility assertion for an arbitrary p is made.
 
-*Needs:* EtaleCohomologyFoundations §§F.0–F.1, 0.7; Mathlib `CategoryTheory.Triangulated.TStructure`; EtaleCohomologyFoundations §F.8; EtaleDualityAndPerverseSheaves §§2.4, 2.11.
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; Mathlib `CategoryTheory.Triangulated.TStructure`; EtaleCohomologyFoundations §F.8; EtaleDualityAndPerverseSheaves §§2.4, 2.11.
 
 **Checks.**
 
@@ -1224,7 +1224,7 @@ Its interface consists of the following facts.
 
 A proof route is as follows. Definition (ILO XVII 0.8). For two dualizing objects, comparison of the two duality equivalences makes their difference tensor-invertible (7.5.1.1, pp. 308–309). For Λ = ℤ/n apply self-injectivity and finite-module biduality to each prime-power factor and then the Chinese remainder decomposition.
 
-*Needs:* EtaleCohomologyFoundations §§F.0–F.1, 0.7; EtaleCohomologyFoundations §F.5; EtaleDualityAndPerverseSheaves §§0.1–0.2; EtaleCohomologyFoundations §0.7 and EnhancedDerivedSheaves §§0.3–0.4 for open-immersion tensor–Hom exchange; EtaleDualityAndPerverseSheaves §0.1.
+*Needs:* EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7; EtaleCohomologyFoundations §F.5; EtaleDualityAndPerverseSheaves §§0.1–0.2; EtaleCohomologyFoundations §0.7 and EnhancedDerivedSheaves §§0.3–0.4 for open-immersion tensor–Hom exchange; EtaleDualityAndPerverseSheaves §0.1.
 
 **Checks.**
 
@@ -1348,7 +1348,7 @@ R regular local; f ∈ 𝔪; ℓ invertible.
 
 A proof route is as follows. Reduce to strictly henselian R and apply the supported clause of CS24 Lemma 3.1.2 to the constructible sheaf j_!ℤ/ℓ and the maximal-ideal completion. This compares H^i_𝔪(R,j_!ℤ/ℓ) with the same supported cohomology on the complete regular local ring; it does not first compare H^i(R[1/f],ℤ/ℓ). If f = 0 then j_!ℤ/ℓ = 0. Otherwise the complete ring is excellent and the remaining duality argument applies. With K = Λ(d)[2d] (§6.11), D(j_!Λ) = Rj_*(K|_U), whose stalk at the closed point is RΓ(R[1/f], Λ(d)[2d]); by §7.1, H⁻ⁱ(D(j_!Λ))_x̄ = 0 for −i + 2d > d, i.e. for i < d. Local duality (§6.12) gives H^i_𝔪(R, j_!Λ) ≅ Hom(H⁻ⁱ(D(j_!Λ))_x̄, Λ) = 0 for i < d.
 
-*Needs:* §7.1; §6.11; §6.12; ArcTopologyAndDescent §§8.6–8.9; EtaleCohomologyFoundations §§F.0–F.1, 0.7.
+*Needs:* §7.1; §6.11; §6.12; ArcTopologyAndDescent §§8.6–8.9; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7.
 
 **Checks.**
 
@@ -1364,7 +1364,7 @@ R regular local of dimension d; f ∈ 𝔪 (R/(f) need not be regular); ℓ inve
 
 A proof route is as follows. The exact sequence 0 → j_!ℤ/ℓ → ℤ/ℓ → i_*ℤ/ℓ → 0 for i : Spec R/(f) → Spec R gives a long exact sequence of local cohomology with H^i_𝔪(R, i_*ℤ/ℓ) = H^i_𝔪(R/(f), ℤ/ℓ). By §7.2, H^i_𝔪(R, j_!ℤ/ℓ) = 0 for i < d, which gives the bijectivity for i < d − 1 and injectivity for i = d − 1.
 
-*Needs:* §7.2; LefschetzPencilsAndVanishingCycles §0.10; EtaleCohomologyFoundations §§F.0–F.1, 0.7.
+*Needs:* §7.2; LefschetzPencilsAndVanishingCycles §0.10; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7.
 
 **Checks.**
 
@@ -1508,7 +1508,7 @@ As in §8.1.
 
 A proof route is as follows. Apply §8.5 to the matched pairs (Spec A, Spec A^♭) and (Spec A − Z, Spec A^♭ − Z^♭) and take cones in the cohomology-with-supports triangle (EtaleCohomologyFoundations §§F.0–F.1, 0.7).
 
-*Needs:* §8.5; EtaleCohomologyFoundations §§F.0–F.1, 0.7.
+*Needs:* §8.5; EtaleCohomologyFoundations §§F.0.1–F.0.4, F.0.A1, F.0.A0, F.0.A2, F.1, 0.7.
 
 **Checks.**
 
@@ -1540,7 +1540,7 @@ Ownership is by mathematical object:
 
 - AdicCoefficientsAndComparisonsPartII §§PA.0.2–PA.0.8, PA.0.11, PA.1.2–PA.1.4, PA.4.1–PA.4.8 and PA.5.1–PA.5.4 own maximally dominating morphisms, alterations and their degree conditions, flattening, snc supports, excellent-surface resolution, Riemann–Zariski spaces, logarithmic modifications and stable modifications. Here the new objects are the alteration sites and the quasi-excellent uniformization theorems.
 
-- LefschetzPencilsAndVanishingCycles §0.10 owns absolute cohomological purity, including the closed-point and sheafified cycle-class forms, and the very tame quotient theorem for log regular schemes. Both local-purity statements of Česnavičius–Scholze are applications of that theorem, not additional theorem targets. Their perfectoid proof uses §8.6; its arithmetic and geometric examples appear in Layer 7. Sections 0.2–0.5 of the supplier own the trait-oriented product. The trait affine Lefschetz theorem is assigned to its trait-perversity section 6.2 by the exact supplier contract below; §5.5 proves its strict-local consequence. ClassicalAdicEtaleCohomology §5.4 owns the general-base oriented product of small étale topoi of schemes, its site, projections and scheme-point specialization formula. Section 3.1 extends to arbitrary topoi presented by the stated finite-limit sites; its scheme specialization is the supplied construction, identified by the universal property.
+- LefschetzPencilsAndVanishingCycles §0.10 owns absolute cohomological purity, including the closed-point and sheafified cycle-class forms, and the very tame quotient theorem for log regular schemes. Both local-purity statements of Česnavičius–Scholze are applications of that theorem, not additional theorem targets. Their perfectoid proof uses §8.6; its arithmetic and geometric examples appear in Layer 7. Sections 0.2–0.5 of the supplier own the trait-oriented product. Section 6.7 of the supplier owns the trait affine Lefschetz theorem; §5.5 proves its strict-local consequence. ClassicalAdicEtaleCohomology §5.4 owns the general-base oriented product of small étale topoi of schemes, its site, projections and scheme-point specialization formula. Section 3.1 extends to arbitrary topoi presented by the stated finite-limit sites; its scheme specialization is the supplied construction, identified by the universal property.
 
 - EtaleCohomologyFoundations §§F.0–F.1, 0.7, F.2.1–F.2.2, F.5–F.6 and EnhancedDerivedSheaves §§0.1–0.4 own derived sheaves, tensor–Hom, localization, proper and smooth base change, exceptional inverse image and smooth purity. EtaleDualityAndPerverseSheaves §0.1 owns coefficient duality and §0.2 its all-constructible finite-type extension. The self-injectivity of ℤ/n is supplied by Tau Ceti as `Module.Baer.zmod_self`. The general noetherian dualizing predicate here extends the geometric domain of those duality statements.
 
@@ -1619,7 +1619,7 @@ Use §§PA.0.2–PA.0.8 for maximal dominance, alterations with degree controls,
 
 ### From TauCetiRoadmap.AdicEtaleGeometry
 
-Sections A1.14–A1.15 supply coherent-topos conventions, localizations and Deligne's enough-points theorem on small coherent sites in the enlarged sheaf universe. Layer 3 uses these for the pointwise proof of the tube comparison; this is a general coherent-topos input, independent of any analytic-space comparison.
+Sections A1.12 and A1.15 supply coherent-topos conventions, localizations and Deligne's enough-points theorem on small coherent sites in the enlarged sheaf universe. Layer 3 uses these for the pointwise proof of the tube comparison; this is a general coherent-topos input, independent of any analytic-space comparison.
 
 ### From TauCetiRoadmap.EnhancedDerivedSheaves
 
@@ -1645,9 +1645,9 @@ Sections 0.1–0.2 supply self-injective finite-coefficient duality, finite-modu
 
 Sections 0.2–0.5 supply the trait-oriented product and its Milnor-tube stalk formula. Section 0.10 supplies the very tame quotient theorem used in §2.3: for an admissible, generically free, very tame action of a finite group on a noetherian fs log regular scheme, the quotient is fs log regular and the quotient map is a Kummer étale cover (ILO VI 3.2). Section 0.10 also supplies the fundamental-class isomorphism i^!Λ ≅ Λ(−c)[−2c] for regular closed immersions of regular noetherian schemes with c pure codimension and n invertible. For an snc complement it supplies R¹j_*Λ as the sum of boundary Tate lines and R^qj_*Λ as its q-th exterior power. The local closed-point statement applies without excellence. Its sheafified form is concentrated in degree 2c; ordinary support cohomology can have higher terms from residue-field cohomology. A strict trait has H²_s(Λ(1)) = Λ and a strict regular surface has H⁴_s(Λ(2)) = Λ, fixing the same normalization as Layer 6.
 
-What LefschetzPencilsAndVanishingCycles must provide (gap:ILLUSIE-2003): at §6.2, for a trait S with δ_S(η) = 1 and δ_S(s) = 0, a finite-type S-scheme X, an affine finite-type f : Y → X, n invertible on S and a constructible ℤ/n-sheaf F on Y, prove δ_X(R^q f_*F) ≤ f^*δ_X(F) − q for every q, with δ_X induced from δ_S, independently of quasi-excellent affine Lefschetz.
+Section 6.7 supplies the affine Lefschetz bound over a trait used in §5.5: for a trait S with δ_S(η) = 1 and δ_S(s) = 0, a finite-type S-scheme X, an affine finite-type f : Y → X, n invertible on S and a constructible ℤ/n-sheaf F on Y, δ_X(R^q f_*F) ≤ f^*δ_X(F) − q for every q, with δ_X induced from δ_S, independently of quasi-excellent affine Lefschetz.
 
-The source is Ill03, Théorème 2.4 (cited through ILO14), as recalled in ILO14, XV 1.1.3 and 3.3.2, pp. 219, 224; ILO14 lines 10337, 10557. Section 6.2 supplies the trait-perversity setting; the additional contract here is the independent affine support bound itself.
+The source is Ill03, Théorème 2.4 (cited through ILO14), as recalled in ILO14, XV 1.1.3 and 3.3.2, pp. 219, 224; ILO14 lines 10337, 10557.
 
 ### From TauCetiRoadmap.ArcTopologyAndDescent
 
