@@ -23,13 +23,16 @@ copies of definitions of GammaBetaAndLaplaceIntegralsOnMatrixCones, which owns t
 Conventions.
 
 Partitions with at most `m` parts are antitone vectors `κ : Fin m → ℕ`. Jack polynomials have
-no Lean carrier at the pinned libraries; `IsJackPoly` characterizes the monic Jack polynomial
+no Lean carrier in Mathlib or Tau Ceti; `IsJackPoly` characterizes the monic Jack polynomial
 `P_κ^(α)` in `m` variables by symmetry, homogeneity, its leading coefficient, dominance
 triangularity and the eigen-equation of the second-order operator `D_α`. The Laplace–Beltrami
 operator `lbOp` of the cone is written with iterated derivatives along an explicit family of
 directions that sums to the basis sum over an orthonormal basis of `Herm 𝕜 m`.
 
-Every theorem is a target with a `sorry` proof.
+Every theorem is a target with a `sorry` proof. One headline of the README is a prose target
+because it is not statable here: the identification of the solution of `IsJackPoly` with the Jack
+polynomial `P_κ^(α)` of MacdonaldPolynomials §3.1 (§4.1), since that polynomial has no Lean
+carrier in Mathlib or Tau Ceti.
 -/
 
 noncomputable section
@@ -295,6 +298,20 @@ def zonalBranchCoeff (α : ℝ) (κ : Fin (m + 1) → ℕ) (μ : Fin m → ℕ) 
     branchCoeff α κ μ * (hookProd α μ * hookProd' α μ) /
       (α ^ (∑ i, μ i) * (∑ i, μ i).factorial)
 
+/-- The partitions `λ` with at most `m` parts such that `λ / μ` is a vertical `r`-strip:
+`μᵢ ≤ λᵢ ≤ μᵢ + 1` and `|λ| = |μ| + r`. -/
+def verticalStrips (μ : Fin m → ℕ) (r : ℕ) : Finset (Fin m → ℕ) :=
+  (Fintype.piFinset fun i => Finset.Icc (μ i) (μ i + 1)).filter
+    fun lam => (∀ i j : Fin m, i ≤ j → lam j ≤ lam i) ∧ ∑ i, lam i = ∑ i, μ i + r
+
+/-- Forrester's Pieri coefficient `ψ′_λ/μ`: the product over the boxes `s = (i, j)` of `λ` with
+`λᵢ = μᵢ` and `μ′ⱼ < λ′ⱼ` of `(c_λ(s)/c′_λ(s))/(c_μ(s)/c′_μ(s))`, with the lower hook
+`c(s) = l + 1 + α a` and the upper hook `c′(s) = l + α (a + 1)`. -/
+def pieriCoeff (α : ℝ) (lam μ : Fin m → ℕ) : ℝ :=
+  ∏ i, ∏ j ∈ (Finset.range (lam i)).filter (fun j => lam i = μ i ∧ colLen μ j < colLen lam j),
+    (stripHook α (fun _ => false) lam i j / stripHook α (fun _ => true) lam i j) /
+      (stripHook α (fun _ => false) μ i j / stripHook α (fun _ => true) μ i j)
+
 /-! ## Owned definitions: compact averages and the cone transform -/
 
 section Haar
@@ -409,6 +426,28 @@ theorem integral_sphericalSpace {κ : Fin m → ℕ} (hκ : Antitone κ) {p : He
     ∫ U, p (Matrix.UnitaryGroup.selfAdjointConj U X)
         ∂TauCeti.haarProb (Matrix.unitaryGroup (Fin m) 𝕜) =
       p (idH 𝕜 m) * sphericalPoly κ X := by
+  sorry
+
+/-- Each `P_κ` is irreducible under the congruence action of `GL(m, 𝕜)` (§3.1). -/
+theorem sphericalSpace_irreducible {κ : Fin m → ℕ} (hκ : Antitone κ)
+    (W : Submodule ℝ (Herm 𝕜 m → ℝ)) (hW : W ≤ sphericalSpace 𝕜 κ)
+    (hinv : ∀ (g : Matrix.GeneralLinearGroup (Fin m) 𝕜), ∀ p ∈ W,
+      (fun X : Herm 𝕜 m =>
+        p (Matrix.selfAdjointConjugate ℝ (g : Matrix (Fin m) (Fin m) 𝕜) X)) ∈ W) :
+    W = ⊥ ∨ W = sphericalSpace 𝕜 κ := by
+  sorry
+
+/-- For antitone `κ ≠ μ` the spaces `P_κ` and `P_μ` are inequivalent: a linear map that sends
+`P_κ` into `P_μ` and commutes with the congruence action vanishes on `P_κ` (§3.1). -/
+theorem sphericalSpace_inequivalent {κ μ : Fin m → ℕ} (hκ : Antitone κ) (hμ : Antitone μ)
+    (hne : κ ≠ μ) (T : (Herm 𝕜 m → ℝ) →ₗ[ℝ] (Herm 𝕜 m → ℝ))
+    (hT : ∀ p ∈ sphericalSpace 𝕜 κ, T p ∈ sphericalSpace 𝕜 μ)
+    (hcomm : ∀ (g : Matrix.GeneralLinearGroup (Fin m) 𝕜), ∀ p ∈ sphericalSpace 𝕜 κ,
+      T (fun X : Herm 𝕜 m =>
+          p (Matrix.selfAdjointConjugate ℝ (g : Matrix (Fin m) (Fin m) 𝕜) X)) =
+        fun X : Herm 𝕜 m =>
+          T p (Matrix.selfAdjointConjugate ℝ (g : Matrix (Fin m) (Fin m) 𝕜) X)) :
+    ∀ p ∈ sphericalSpace 𝕜 κ, T p = 0 := by
   sorry
 
 /-- The `Φ_κ`, `|κ| = k`, form a basis of the invariant homogeneous polynomials of degree `k`
@@ -609,6 +648,26 @@ theorem jack_branch {α : ℝ} (hα : 0 < α) {κ : Fin (m + 1) → ℕ} (hκ : 
     hookProd α κ * MvPolynomial.eval x p =
       ∑ μ ∈ interlacing κ, hookProd α μ * MvPolynomial.eval (fun i => x i.castSucc) (q μ) *
         x (Fin.last m) ^ (∑ i, κ i - ∑ i, μ i) * branchCoeff α κ μ := by
+  sorry
+
+/-- The vertical-strip Pieri formula `e_r P_μ = Σ_λ ψ′_λ/μ P_λ` for Jack polynomials in `m`
+variables (§6.1). -/
+theorem jack_pieri {α : ℝ} (hα : 0 < α) {μ : Fin m → ℕ} (hμ : Antitone μ) (r : ℕ)
+    {q : (Fin m → ℕ) → MvPolynomial (Fin m) ℝ} (hq : ∀ ν, Antitone ν → IsJackPoly α ν (q ν)) :
+    MvPolynomial.esymm (Fin m) ℝ r * q μ =
+      ∑ lam ∈ verticalStrips μ r, MvPolynomial.C (pieriCoeff α lam μ) * q lam := by
+  sorry
+
+/-- The dual Cauchy expansion `∏_(k,l) (1 + xₖ yₗ) = Σ_κ P_κ^(α)(x) P_κ′^(1/α)(y)` over the
+partitions with at most `m` parts and parts at most `n` (§6.1). -/
+theorem jack_dualCauchy {α : ℝ} (hα : 0 < α) {n : ℕ}
+    {p : (Fin m → ℕ) → MvPolynomial (Fin m) ℝ} (hp : ∀ κ, Antitone κ → IsJackPoly α κ (p κ))
+    {q : (Fin n → ℕ) → MvPolynomial (Fin n) ℝ}
+    (hq : ∀ ν, Antitone ν → IsJackPoly (1 / α) ν (q ν)) (x : Fin m → ℝ) (y : Fin n → ℝ) :
+    ∏ k, ∏ l, (1 + x k * y l) =
+      ∑ κ ∈ (Fintype.piFinset fun _ : Fin m => Finset.range (n + 1)).filter
+          (fun κ => ∀ i j : Fin m, i ≤ j → κ j ≤ κ i),
+        MvPolynomial.eval x (p κ) * MvPolynomial.eval y (q fun l => colLen κ l) := by
   sorry
 
 /-- The branching rule for zonal polynomials of diagonal matrices (§6.2). -/

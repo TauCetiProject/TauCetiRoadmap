@@ -92,7 +92,7 @@ The layers are in build order: each layer needs only earlier layers and the supp
   the normalization of JackIntegralTransforms §1.2 (`C_λ = u_λ P_λ`, trace sum `p₁^k`); for
   `𝕜 = ℝ` it is James's and Muirhead's `C_κ`, and for `𝕜 = ℂ` it is the normalized Schur
   polynomial `k! s_κ / H_κ` with `H_κ` the hook-length product.
-- **Jack polynomials.** Jack polynomials have no Lean carrier at the pinned libraries.
+- **Jack polynomials.** Jack polynomials have no Lean carrier in Mathlib or Tau Ceti.
   `IsJackPoly α κ p` characterizes the monic Jack polynomial `P_κ^(α)` in `m` variables: `p` is
   symmetric, homogeneous of degree `|κ|`, has coefficient `1` at `x^κ`, every exponent in its
   support is dominated by `κ` (sums of the `j` largest entries, `topSum`), and `JackEigenEq`
@@ -115,7 +115,11 @@ The layers are in build order: each layer needs only earlier layers and the supp
   `B^μ(i, j)`, where `B^ν(i, j)` (`stripHook`) is the upper hook `l + α(a + 1)` in the columns
   with `κ′_j = μ′_j` and the lower hook `l + 1 + α a` in the others. `zonalBranchCoeff α κ μ` is
   `(α^|κ| |κ|!/(c_κ c′_κ)) β_κμ (c_μ c′_μ)/(α^|μ| |μ|!)`, the coefficient in the `C`
-  normalization.
+  normalization. `verticalStrips μ r` is the set of `λ` with `μᵢ ≤ λᵢ ≤ μᵢ + 1` and
+  `|λ| = |μ| + r`, so that `λ/μ` is a vertical `r`-strip, and `pieriCoeff α λ μ` is Forrester's
+  `ψ′_λ/μ`, the product over the boxes `s = (i, j)` of `λ` with `λᵢ = μᵢ` and `μ′ⱼ < λ′ⱼ` of
+  `(c_λ(s)/c′_λ(s))/(c_μ(s)/c′_μ(s))`, with the lower hook `c(s) = l + 1 + α a` and the upper hook
+  `c′(s) = l + α(a + 1)` of `stripHook`.
 - **Cone transform.** `RadialCompact f` says that `f` is continuous, `K`-invariant and has compact
   support inside the open cone. `radialConvolution f g X` is
   `∫ f(Y) g(Y^(−1/2) X Y^(−1/2)) d_*Y` and `sphericalTransform f s` is `∫ f(X) φ_s(X⁻¹) d_*X`,
@@ -124,6 +128,14 @@ The layers are in build order: each layer needs only earlier layers and the supp
   absolutely integrable under the stated hypotheses, and the Laplace and beta integrals state
   integrability as a conjunct. The compact averages are integrals of continuous functions over a
   compact group with a probability measure.
+- **Checks.** Exact values are computed symbolically from the definitions, with the Jack
+  polynomials obtained by solving the conditions of `IsJackPoly`; approximate values come from
+  quadrature or from Monte Carlo sampling of Haar, Wishart or matrix beta laws, as each Check
+  says.
+- **Checks.** Exact values are computed symbolically from the definitions, with the Jack
+  polynomials obtained by solving the conditions of `IsJackPoly`; approximate values come from
+  quadrature or from Monte Carlo sampling of Haar, Wishart or matrix beta laws, as each Check
+  says.
 - **Coverage.** `Suggested.lean` states the headlines that carry a Lean name, each with every
   conclusion attached to it here; it is not an exhaustive acceptance test, and the corollaries
   stated in prose are targets of the same standing.
@@ -181,7 +193,7 @@ triangular multiplicativity of generalized powers); Tau Ceti `TauCeti.haarProb`,
   `[0, 1]` for the first row of a Haar unitary.
 - `m = 2`, both fields, `s = (0.7 + 0.4i, −0.3 + 0.2i)` and random positive definite `X`, `Y`:
   Haar Monte Carlo of the left side (4000 samples) agrees with `φ_s(X) φ_s(Y)` within one
-  standard error (`notes/check_integrals.py`).
+  standard error.
 - `s = (1, 0, …, 0)`: `φ_s(X) = tr X / m`, and the formula is
   `∫_K tr(X k Y kᴴ) dk / m = (tr X / m)(tr Y / m)`.
 - Negative control: without the average over `k` the formula fails: at `m = 2`, `s = (1, 0)`,
@@ -206,14 +218,14 @@ decomposition `g = k p` with `p` positive definite. A `RadialCompact` function l
 continuous compactly supported bi-`K`-invariant function `g ↦ f(g gᴴ)` on `G`, and the
 convolution on `G` pushes forward to `radialConvolution` (Faraut–Korányi, §XIV.4, p. 308, for the
 convolution on the cone). The pushforward uses the invariance of `invMeasure` under congruence.
-Mathlib gives `GL(m, 𝕜)` its topological group structure, but no local compactness instance
-elaborates at the pin; the route proves it: the map from `GL(m, 𝕜)` to the matrices is an open
-embedding onto the matrices with nonzero determinant, since inversion is continuous there. The
-route equips `GL(m, 𝕜)` with the Borel σ-algebra of this topology, and proves that it is
-unimodular, as SpecialFunctionsGroupModels §5.1 requires: left and right multiplication by `g`
-on the `m × m` matrices over `𝕜` both have Jacobian `|det g|^(d m)`, so
-`|det g|^(−d m)` times Lebesgue measure on the open set of invertible matrices is a left and
-right Haar measure.
+Mathlib gives `GL(m, 𝕜)` its topological group structure, and its instance for the units of a
+locally compact `T₁` monoid with continuous multiplication gives local compactness once the
+matrices carry the local compactness of `Fin m → Fin m → 𝕜`, which the type synonym `Matrix`
+does not inherit automatically and which is transferred in one line. The route equips
+`GL(m, 𝕜)` with the Borel σ-algebra of this topology, and proves that it is unimodular, as
+SpecialFunctionsGroupModels §5.1 requires: left and right multiplication by `g` on the `m × m`
+matrices over `𝕜` both have Jacobian `|det g|^(d m)`, so `|det g|^(−d m)` times Lebesgue measure
+on the open set of invertible matrices is a left and right Haar measure.
 
 *Needs:* SpecialFunctionsGroupModels §5.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §2.2
 (invariance of `invMeasure` under congruence and inversion); Mathlib `Matrix.GeneralLinearGroup`,
@@ -239,8 +251,8 @@ right Haar measure.
 (invariance of `invMeasure`), insert the average over `K` allowed by the invariance of `f`, and
 apply the product formula 1.2 with the arguments `X⁻¹`; this is Faraut and Korányi's proof. The
 second follows from the first by Fubini, since all integrands are continuous with compact support
-in the variable of `f` or `g`. The second is the cone instance of SpecialFunctionsGroupModels
-§5.2 (multiplicativity of the spherical transform), and that route is an alternative.
+in the variable of `f` or `g`. The second is the cone instance of the multiplicativity of the
+spherical transform in SpecialFunctionsGroupModels §5.2; the route above does not use it.
 
 *Needs:* 1.2, 2.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §2.2;
 Mathlib `MeasureTheory.integral_prod`.
@@ -273,7 +285,7 @@ exponents and its convergence region); Mathlib `MeasureTheory.integral_prod`.
 
 **Checks.**
 - `m = 1`: `∫_0^∞ e^(−1/x) x^(−s) dx/x = Γ(s)`; at `s = 1.5` and `s = 2.25 + 0.5i` quadrature
-  agrees with `Γ(s)` to `10⁻⁸` (`notes/check_integrals.py`).
+  agrees with `Γ(s)` to `10⁻⁸`.
 - `m = 2`, `𝕜 = ℝ`: the region is `Re s₁ > 0`, `Re s₂ > 1/2`; over `ℂ` it is `Re s₂ > 1`.
 - Negative control: at `m = 1`, `s = 0` the integral `∫ e^(−1/x) dx/x` diverges at infinity, and
   `Γ(0)` is a pole; the hypothesis is sharp.
@@ -291,9 +303,12 @@ exponents and its convergence region); Mathlib `MeasureTheory.integral_prod`.
 - **Mean value** (`integral_sphericalSpace`): for `p ∈ P_κ`,
   `∫_K p(k X kᴴ) dk = p(I) Φ_κ(X)` for every self-adjoint `X` (Faraut–Korányi, Proposition XI.3.1,
   p. 228).
-- **Irreducibility** (prose target): each `P_κ` is irreducible under the congruence action of
-  `GL(m, 𝕜)`, and `P_κ`, `P_μ` are inequivalent for `κ ≠ μ` (Faraut–Korányi, Theorem XI.2.4,
-  pp. 226–227).
+- **Irreducibility** (`sphericalSpace_irreducible`): for an antitone `κ`, every subspace of `P_κ`
+  that is stable under the congruence action `p ↦ p(g · gᴴ)` of `GL(m, 𝕜)` is `0` or `P_κ`
+  (Faraut–Korányi, Theorem XI.2.4, pp. 226–227).
+- **Inequivalence** (`sphericalSpace_inequivalent`): for antitone `κ ≠ μ`, every linear map that
+  sends `P_κ` into `P_μ` and commutes with the congruence action vanishes on `P_κ`
+  (Faraut–Korányi, Theorem XI.2.4, pp. 226–227).
 
 The `K`-invariants of `P_κ` are the line of `Φ_κ`: this is the case `p` invariant of the mean
 value statement (Gross–Richards, Theorem 4.8, p. 796, for the uniqueness of the invariant line).
@@ -304,11 +319,21 @@ such polynomials stays in the finite-dimensional space. For the decomposition, F
 Korányi: every invariant subspace contains a conical polynomial (Proposition XI.2.2, p. 225),
 which is a multiple of some `Δ_μ` (Proposition XI.2.1, p. 224); the gamma identity of
 Lemma XI.2.3, p. 226, forces `μ = κ` inside `P_κ`, so `P_κ` is irreducible; and the Fischer inner
-product makes the sum orthogonal and exhaustive (proof of Theorem XI.2.4, p. 227).
-The mean value follows by Schur's lemma: the average is a `K`-invariant element of `P_κ`, hence a
-multiple of `Φ_κ`, evaluated at `I`.
+product makes the sum orthogonal and exhaustive (proof of Theorem XI.2.4, p. 227). The real span
+is irreducible because its complexification is. For inequivalence, an equivariant map sends the
+conical polynomial `Δ_κ` of `P_κ` to a polynomial of `P_μ` on which lower triangular `t` acts by
+the same character `Δ_κ(t tᴴ)`; the conical polynomials of `P_μ` are the multiples of `Δ_μ`, whose
+character differs, so `Δ_κ` goes to `0`, and `Δ_κ` generates `P_κ`.
 
-*Needs:* 1.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §3.1 (the gamma integral with vector
+The mean value is proved directly, without the decomposition. By linearity it suffices to take a
+generator `p(X) = Δ_κ(g X gᴴ)`. Write `g = t k₀` with `t` lower triangular with positive diagonal
+and `k₀` unitary (the triangular decomposition `g gᴴ = t tᴴ`, with `k₀ = t⁻¹ g`). Invariance of
+Haar measure removes `k₀`, and the identity `Δ_κ(t Y tᴴ) = Δ_κ(t tᴴ) Δ_κ(Y)`, which holds for
+every self-adjoint `Y` because each leading block of `t Y tᴴ` is `t_j Y_j t_jᴴ`, gives
+`∫_K Δ_κ(t k X kᴴ tᴴ) dk = Δ_κ(t tᴴ) Φ_κ(X) = p(I) Φ_κ(X)`.
+
+*Needs:* 1.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §1.3 (triangular decomposition and
+triangular multiplicativity of generalized powers), §3.1 (the gamma integral with vector
 exponents, for Lemma XI.2.3); Tau Ceti `Matrix.selfAdjointConjugate`, `TauCeti.haarProb`; Mathlib
 `MultilinearMap`, `iSupIndep`, `MeasureTheory.integral_smul`.
 
@@ -321,6 +346,12 @@ exponents, for Lemma XI.2.3); Tau Ceti `Matrix.selfAdjointConjugate`, `TauCeti.h
 - `Φ_(1)(X) = tr X / m`, both fields.
 - `Φ_(1,1)(X) = det X` at `m = 2`, both fields.
 - Negative control: `Δ_(2)(X) = x₁₁²` itself is not `K`-invariant; the average is needed.
+- Negative control for irreducibility: `homogPoly 𝕜 2 2` is not irreducible, since the line of
+  `det` is stable under congruence (`det(g X gᴴ) = |det g|² det X`).
+- Inequivalence across degrees: `g = c I` acts on `P_κ` by `c^(2|κ|)`, so an equivariant map
+  from `P_(1)` to `P_(1,1)` vanishes.
+- Negative control: without antitonicity inequivalence fails: `minorPower (0, 1) = Δ₂` (the
+  exponent `0 − 1` is `0` in `ℕ`), so `P_(0,1) = P_(1,1)`, and the identity map is equivariant.
 
 ### 3.2 The basis of invariants
 
@@ -361,7 +392,7 @@ average keeps the bound. Mathlib's eigenvalue bounds for Hermitian matrices give
 - `X = diag(1, −1/2, 1/4)`, `c = 1`, `κ = (3)`: `Φ_(3)(X) = 41/320` over `ℝ` and `11/128` over
   `ℂ`, both below `1`.
 - 300 random spectra at `m = 3`, `k = 3, 4`, both fields: the largest ratio
-  `|Φ_κ(X)|/ρ(X)^k` is `0.951` (`notes/check_matrix.py`).
+  `|Φ_κ(X)|/ρ(X)^k` is `0.951`.
 - Negative control: the bound fails with `C_κ` in place of `Φ_κ`: `C_(2)(I) = 8/3 > 1` at
   `m = 2`, `𝕜 = ℝ`.
 
@@ -393,7 +424,8 @@ since `E ↦ k E kᴴ` is orthogonal, it is the trace of `E ↦ D²f(g X gᴴ)(g
 the second-order term of `L(f ∘ (g · gᴴ))(X)` by the chain rule. The first-order term `Df(Y)(Y)` is
 equivariant for every linear map. In the coordinates of `Suggested.lean`, the family
 `hermSym ((u/2) eᵢⱼ)` gives every element `Eₐ` of an orthonormal basis once for `i = j`, `u = 1`,
-and twice with weight `1/4` each for `i ≠ j`, which is the same sum.
+and twice for `i ≠ j`, from `(i, j)` and `(j, i)`, each time as `Eₐ/√2`, so with weight `1/2` in
+the second derivative; the two weights add to `1`, which is the same sum.
 
 Generalized powers: for lower triangular `t` with positive diagonal,
 `Δ_κ(t Y tᴴ) = Δ_κ(t tᴴ) Δ_κ(Y)` (GammaBetaAndLaplaceIntegralsOnMatrixCones §1.3, through 1.1),
@@ -417,22 +449,22 @@ triangular multiplicativity of generalized powers); Tau Ceti `Matrix.selfAdjoint
 
 **Checks.**
 - The family of `Suggested.lean` satisfies `Σₐ Eₐ² = (1 + θ(m − 1)) I` for `m = 2, 3`, both
-  fields (`notes/check_radial.py`), as an orthonormal basis must.
+  fields, as an orthonormal basis must.
 - `m = 2`, `𝕜 = ℝ`: `lbEigenvalue` is `5` at `κ = (2)` and `2` at `κ = (1, 1)`, Muirhead's
   `ρ_κ + k(m + 1)/2` with `ρ_κ = Σ κᵢ(κᵢ − i)` (one-based `i`).
 - `lbEigenvalue θ κ` equals Faraut and Korányi's `(s | s − 2ρ)` at `s = κ` for `κ = (2, 1, 0)` and
-  `(3, 2, 1)`, both fields (`notes/check_radial.py`).
+  `(3, 2, 1)`, both fields.
 - `hermSym ((1/2) eᵢᵢ) = eᵢᵢ`, `hermSym ((i/2) eᵢᵢ) = 0`, and for `i ≠ j`
   `hermSym ((1/2) eᵢⱼ) = (eᵢⱼ + eⱼᵢ)/2`.
 - Negative control: without the factor `1/2` in the family, `Σₐ Eₐ²` would be
   `4(1 + θ(m − 1)) I`, and `L` would be four times the Laplace–Beltrami operator in its
   second-order part.
 - `L Δ_κ(X)/Δ_κ(X) = lbEigenvalue θ κ` to `10⁻¹³` at random positive definite `X`, for eight
-  partitions with `m = 2, 3`, both fields (`notes/check_radial.py`).
+  partitions with `m = 2, 3`, both fields.
 - The congruence statement holds to `10⁻¹³` for a non-invariant cubic `f` at random `X` and
-  random invertible `g`, `m = 2, 3`, both fields (`notes/check_radial.py`).
+  random invertible `g`, `m = 2, 3`, both fields.
 - The radial formula agrees with `L C_κ(diag(x))` to `10⁻¹⁴` for seven partitions, both fields,
-  and `L C_κ(X) = lbEigenvalue θ κ · C_κ(X)` at random non-diagonal `X` (`notes/check_radial.py`).
+  and `L C_κ(X) = lbEigenvalue θ κ · C_κ(X)` at random non-diagonal `X`.
 - Negative control: without the factors `X^(1/2)` (the flat Laplacian plus the same Euler term),
   the congruence statement fails for `f(X) = x₁₁²`, `m = 2`, `𝕜 = ℝ`: `1.32` against `3.25`.
 - Negative control: with the Euler coefficient `1` in place of `1 + θ(m − 1) = 3/2`,
@@ -499,25 +531,23 @@ for the remarks only; Mathlib `Matrix.IsHermitian.spectral_theorem`, `MvPolynomi
 `MvPolynomial.pderiv`, `FractionRing`, `MvPolynomial.funext_set`.
 
 **Checks.**
-- `m = 2`, `α = 2`: `P_(2) = m_(2) + (2/3) m_(1,1)` (`notes/check_jack.py`).
+- `m = 2`, `α = 2`: `P_(2) = m_(2) + (2/3) m_(1,1)`.
 - `m = 2`, `α = 2`: `e_(2) = 4` and `e_(1,1) = 1`, Muirhead's `ρ_κ + k(m − 1)`.
 - `m = 1`: `P_(k) = x^k`, `e = k(k − 1)`, and `C_(k)(x) = x^k` in both fields.
 - `m ≤ 3`, `k ≤ 4`, `α ∈ {2, 1, 3/2}`: the leading coefficient of `C_κ(I) P_κ/P_κ(1^m)` is
-  `α^k k!/c′_κ` (`notes/check_jack.py`).
+  `α^k k!/c′_κ`.
 - The stable operator `D_α − 2θ(m − 1) E` is self-adjoint for the α-Hall form on the power sums
-  of degree `k ≤ 4`, `α ∈ {2, 1, 3/2}`, and its matrix is the same for `m = k` and `m = k + 1`
-  (`notes/check_radial.py`).
+  of degree `k ≤ 4`, `α ∈ {2, 1, 3/2}`, and its matrix is the same for `m = k` and `m = k + 1`.
 - `m = 2`, both fields, `|κ| = 2, 3`, `Y₀ = diag(1, −2)`: exact Gauss–Legendre quadrature of
-  `Φ_κ(Y₀)` over the first row of `k` equals `P_κ(1, −2)/P_κ(1, 1)` at `α = 1/θ` to `10⁻¹²`
-  (`notes/check_mc_large.py`).
+  `Φ_κ(Y₀)` over the first row of `k` equals `P_κ(1, −2)/P_κ(1, 1)` at `α = 1/θ` to `10⁻¹²`.
 - `m = 3`, both fields, `|κ| = 2, 3`: Haar Monte Carlo of `Φ_κ(X)` (200000 samples) agrees with
-  `P_κ(eig X)/P_κ(1^m)` at `α = 1/θ` within `1.4` standard errors (`notes/check_matrix.py`).
+  `P_κ(eig X)/P_κ(1^m)` at `α = 1/θ` within `1.4` standard errors.
 - Negative control: at `Y₀ = diag(1, −2)`, `𝕜 = ℝ`, Haar Monte Carlo gives
   `Φ_(2)(Y₀) = 1.3745 ± 0.0030` against `P^(2)` value `11/8` and Schur (`α = 1`) value `1`; at
   `Y₀ = [[1, i], [−i, −2]]`, `𝕜 = ℂ`, `1.3373 ± 0.0032` against `4/3` and the `α = 2` value
-  `15/8` (`notes/check_explicit.py`); the field fixes `α`.
+  `15/8`; the field fixes `α`.
 - Negative control: with the Hall form of `α = 1` in place of the α-Hall form at `α = 2`, `k = 3`,
-  the stable operator is not self-adjoint (`notes/check_radial.py`).
+  the stable operator is not self-adjoint.
 - Negative control: `x₁²` has support `(2, 0)`, not dominated by `(1, 1)` (`topSum` at `1`:
   `2 > 1`), so `IsJackPoly α (1, 1)` excludes it.
 
@@ -546,8 +576,7 @@ when at least `ℓ(κ)` are positive, the monomial `x^κ` at the sorted eigenval
 **Checks.**
 - `m = 2`: `C_(2)(I) = 8/3`, `C_(1,1)(I) = 4/3` over `ℝ`, and `3`, `1` over `ℂ`; each pair sums
   to `(tr I)² = 4`.
-- Rank one, `m = 3`, both fields: `C_(2)(v vᴴ) = ‖v‖⁴` and `C_(1,1)(v vᴴ) = 0`
-  (`notes/check_matrix.py`).
+- Rank one, `m = 3`, both fields: `C_(2)(v vᴴ) = ‖v‖⁴` and `C_(1,1)(v vᴴ) = 0`.
 - Rank two, positive semidefinite, `m = 3`: `C_(1,1) > 0`, `C_(2,1) > 0` and `C_(1,1,1) = 0`.
 - Negative control: positivity needs semidefiniteness: at `X = diag(1, −2, 0)`,
   `C_(1,1)(X) = −8/3` over `ℝ` and `−2` over `ℂ`.
@@ -573,7 +602,7 @@ eigenvalues; these match `J_(2) = p₁² + α p₂` and `J_(1,1) = p₁² − p�
 
 **Checks.**
 - `m = 1`: `(1 + α) x² = x² + α x²`.
-- `𝕜 = ℝ`: `C_(2) = (p₁² + 2p₂)/3` (`notes/check_jack.py`, `m ≤ 3`).
+- `𝕜 = ℝ`: `C_(2) = (p₁² + 2p₂)/3` (`m ≤ 3`).
 - `𝕜 = ℝ`: `C_(1,1) = 2(p₁² − p₂)/3`, so `C_(2) + C_(1,1) = p₁²`.
 - `𝕜 = ℂ`: `C_(2) = (p₁² + p₂)/2`.
 - `𝕜 = ℂ`: `C_(1,1) = (p₁² − p₂)/2`, so `C_(2) + C_(1,1) = p₁²`.
@@ -628,8 +657,7 @@ continuous on the semidefinite matrices).
 - `m = 1`: both sides are `x^k y^k`.
 - `Y = I`: the left side is `C_κ(X)`, and so is the right.
 - `m = 2`, `κ = (2)`, `X₁ = [[2, 1], [1, 2]]`, `Y₀ = diag(1, −2)`, `𝕜 = ℝ`: Haar Monte Carlo
-  (200000 samples) gives `16.483 ± 0.020` against `C_(2)(X₁) C_(2)(Y₀)/C_(2)(I) = 33/2`
-  (`notes/check_explicit.py`).
+  (200000 samples) gives `16.483 ± 0.020` against `C_(2)(X₁) C_(2)(Y₀)/C_(2)(I) = 33/2`.
 - `m = 2`, `κ = (2)`, `X₁ = [[2, 1 + i], [1 − i, 3]]`, `Y₀ = [[1, i], [−i, −2]]`, `𝕜 = ℂ`:
   `27.965 ± 0.040` against `28`.
 - `m = 2`, `κ = (1, 1)`: `C_(1,1)(Z) = C_(1,1)(I) det Z`, so both sides are
@@ -663,8 +691,7 @@ the top component of `Φ_κ(I + X)` is `Φ_κ(X)`; and `X = tI` gives
 *Needs:* 3.1, 3.2; Mathlib `add_pow`.
 
 **Checks.**
-- `m = 2`, `𝕜 = ℝ`: `binom((2), ·) = 1, 2, 1, 0` at `0, (1), (2), (1, 1)`
-  (`notes/check_branch_binom.py`).
+- `m = 2`, `𝕜 = ℝ`: `binom((2), ·) = 1, 2, 1, 0` at `0, (1), (2), (1, 1)`.
 - `m = 2`, `𝕜 = ℂ`: `binom((1,1), ·) = 1, 2, 0, 1` at `0, (1), (2), (1, 1)`.
 - `m = 4`, `𝕜 = ℝ`: the rows `(3, 1)`, `(2, 2)` and `(2, 1, 1)` of Muirhead's Table 2, p. 268, are
   reproduced exactly, for example `binom((3,1), (2)) = 11/3` and `binom((3,1), (2,1)) = 14/5`.
@@ -704,14 +731,12 @@ set `−I < X < I`, hence everywhere.
 **Checks.**
 - `m = 1`: `Σ (a)_k x^k/k! = (1 − x)^(−a)`.
 - `m = 2`, both fields, `a = 7/3`: for `k ≤ 8` the degree-`k` part `Σ_(|κ|=k) [a]_κ C_κ(x)/k!` is
-  the degree-`k` Taylor part of `(1 − x₁)^(−a) (1 − x₂)^(−a)`, as polynomials
-  (`notes/check_radial.py`).
+  the degree-`k` Taylor part of `(1 − x₁)^(−a) (1 − x₂)^(−a)`, as polynomials.
 - `m = 2`, `a = 7/3`, `X = diag(0.6, −0.5)` (`Σ|xᵢ| = 1.1`, outside the region of
   JackIntegralTransforms §1.2): the partial sum through `|κ| = 12` is `3.265243` in both fields,
   and the Taylor partial sum through total degree `60` is `3.29341973`, which is
   `Δ(I − X)^(−a)` to eight digits.
-- Finite form, `N = 2`, `m = 2`, both fields: the identity holds as polynomials
-  (`notes/check_branch_binom.py`).
+- Finite form, `N = 2`, `m = 2`, both fields: the identity holds as polynomials.
 - `shiftedFactorial` satisfies the box rule `[a]_(κ+eᵢ) = [a]_κ (a − θ i + κᵢ)` (zero-based `i`);
   for example `[a]_(2) = a(a + 1)` and `[a]_(1,1) = a(a − θ)`.
 - `[−N]_κ = 0` exactly when `κ₁ > N`: `[−2]_(3) = (−2)(−1)(0) = 0`, `[−2]_(2,2) ≠ 0` for `θ = 1/2`.
@@ -747,7 +772,7 @@ gamma integral at `a + |κ|`.
 - `m = 1`: `∫_0^∞ e^(−s x) x^a (x y)^k dx/x = Γ(a + k) s^(−a−k) y^k = (a)_k Γ(a) s^(−a) (y/s)^k`.
 - `m = 2`, `S = I`, `a = 3`, `𝕜 = ℝ`, `Y₀ = diag(1, −2)`: Wishart Monte Carlo (200000 samples)
   of `E[C_κ(X^(1/2) Y₀ X^(1/2))] = [a]_κ C_κ(Y₀)` gives `43.95 ± 0.11` against `44` for
-  `κ = (2)` and `−19.99 ± 0.04` against `−20` for `κ = (1, 1)` (`notes/check_explicit.py`).
+  `κ = (2)` and `−19.99 ± 0.04` against `−20` for `κ = (1, 1)`.
 - `m = 2`, `S = I`, `a = 3`, `𝕜 = ℂ`, `Y₀ = [[1, i], [−i, −2]]`: `48.15 ± 0.14` against `48`
   for `κ = (2)` and `−17.97 ± 0.04` against `−18` for `κ = (1, 1)`.
 - `Y = 0`: both sides vanish for `|κ| ≥ 1`.
@@ -767,7 +792,8 @@ and 5.1 reduce the integral to `C_κ(Y)/C_κ(I) ∫ Δ^(a−h)(U) Δ^(b−h)(I �
 (GammaBetaAndLaplaceIntegralsOnMatrixCones §3.2), `Γ_m(a + κ) Γ_m(b)/Γ_m(a + b + κ)`. The shifted
 factorials do not vanish under the hypotheses: `Re(a + b) − θ i + j > 0`.
 
-*Needs:* 1.1, 5.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §3.2 (the vector beta integral with its
+*Needs:* 1.1, 5.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §§2.2, 3.2 (invariance of `dU` and
+of the interval `0 < U < I` under unitary conjugation; the vector beta integral with its
 integrability); Mathlib `Complex.Gamma_add_one`.
 
 **Checks.**
@@ -775,7 +801,7 @@ integrability); Mathlib `Complex.Gamma_add_one`.
 - `m = 2`, `a = 2`, `b = 3`, `𝕜 = ℝ`, `Y₀ = diag(1, −2)`: Monte Carlo with the matrix beta law
   `U = (W₁ + W₂)^(−1/2) W₁ (W₁ + W₂)^(−1/2)` (`2·10⁷` samples) gives `0.73329 ± 0.00014` against
   `([a]_κ/[a + b]_κ) C_κ(Y₀) = 11/15` for `κ = (2)` and `−0.35546 ± 0.00007` against `−16/45` for
-  `κ = (1, 1)` (`notes/check_mc_large.py`).
+  `κ = (1, 1)`.
 - `m = 2`, `a = 2`, `b = 3`, `𝕜 = ℂ`, `Y₀ = [[1, i], [−i, −2]]`: `0.7982 ± 0.0017` against `4/5`
   for `κ = (2)` and `−0.2990 ± 0.0007` against `−3/10` for `κ = (1, 1)`.
 - `κ = 0`: the statement is the scalar beta integral of GammaBetaAndLaplaceIntegralsOnMatrixCones
@@ -792,11 +818,13 @@ integrability); Mathlib `Complex.Gamma_add_one`.
   (Koev–Edelman, (3.8), p. 837, and (3.9), p. 838; Forrester, Proposition 12.8.7, (12.202),
   p. 588, in the `P` normalization, with `β_κμ = c_κ ψ_κ/μ / c_μ` and `ψ_κ/μ` from (12.195),
   p. 586, and (12.201), p. 588).
-- **Pieri formula** (prose target): for `α > 0`, `e_r P_μ^(α) = Σ_λ ψ′_λ/μ P_λ^(α)` over the `λ`
-  with `λ/μ` a vertical `r`-strip, with the closed coefficients
-  `ψ′_λ/μ = ∏ (c_λ(s)/c′_λ(s))/(c_μ(s)/c′_μ(s))` over the boxes `s = (i, j)` of `λ` with
-  `λᵢ = μᵢ` and `μ′ⱼ < λ′ⱼ` (Forrester, Proposition 12.8.6, (12.195)–(12.196), pp. 586–587).
-- **Dual Cauchy expansion** (prose target): `∏_(k,l) (1 + xₖ yₗ) = Σ_κ P_κ^(α)(x) P_κ′^(1/α)(y)`
+- **Pieri formula** (`jack_pieri`): for `α > 0`, an antitone `μ` with at most `m` parts and the
+  Jack polynomials `q ν` in `m` variables, `e_r P_μ^(α) = Σ_λ ψ′_λ/μ P_λ^(α)` over
+  `λ ∈ verticalStrips μ r`, with `ψ′_λ/μ = pieriCoeff α λ μ` (Forrester, Proposition 12.8.6,
+  (12.195)–(12.196), pp. 586–587).
+- **Dual Cauchy expansion** (`jack_dualCauchy`): for `α > 0`, `x` in `m` and `y` in `n`
+  variables, `∏_(k,l) (1 + xₖ yₗ) = Σ_κ P_κ^(α)(x) P_κ′^(1/α)(y)`, over the partitions `κ` with at
+  most `m` parts and parts at most `n`, whose conjugate `κ′` (`colLen`) has at most `n` parts
   (Forrester, Proposition 12.8.2 and (12.187), pp. 584–585, written there with `1 − xₖ yₗ` and the
   signs `(−1)^|κ|`).
 
@@ -815,6 +843,8 @@ variables, apply the Pieri formula in the `y` variables at parameter `1/α`, and
 coefficients of `P_κ′(y) P_μ(x₁, …, x_m)` (Forrester, (12.203)–(12.204), p. 588); this gives
 `ψ_κ/μ = ψ′_κ′/μ′(1/α)`, and the `J` normalization gives Koev and Edelman's form. The one-box
 case `r = 1` of the Pieri formula is JackIntegralTransforms §1.1a, a Check of the closed form.
+`verticalStrips` is the row-length form of the vertical strips of Tau Ceti's Young diagrams
+(`TauCeti/Combinatorics/Young/VerticalStrip.lean`), which the route does not need.
 
 *Needs:* 4.1; MacdonaldPolynomials §3.1 (the Jack basis); JackIntegralTransforms §1.1a (the
 one-box Pieri formula, for comparison).
@@ -823,15 +853,23 @@ one-box Pieri formula, for comparison).
 - `κ = (2)`, `m + 1 = 2`: `β = α + 1, 2, 1` at `μ = (0), (1), (2)`, and
   `J_(2)(x₁, x₂) = (1 + α)(x₁² + x₂²) + 2 x₁ x₂ = p₁² + α p₂`.
 - `κ = (1, 1)`: `β_((1,1),(1)) = 2`, and `J_(1,1) = 2 x₁ x₂ = p₁² − p₂`.
-- `α ∈ {2, 1, 3/2}`, `m + 1 ∈ {2, 3}`, `|κ| ≤ 4`: 54 identities verified symbolically
-  (`notes/check_branch_binom.py`).
+- `α ∈ {2, 1, 3/2}`, `m + 1 ∈ {2, 3}`, `|κ| ≤ 4`: 54 identities verified symbolically.
 - Forrester's coefficients in the `J` normalization, `c_κ ψ_κ/μ / c_μ`, equal `β_κμ` in 360
-  cases (`α ∈ {2, 1, 3/2}` and symbolic `α`, `m + 1 ∈ {2, 3}`, `|κ| ≤ 5`;
-  `notes/check_radial.py`).
+  cases (`α ∈ {2, 1, 3/2}` and symbolic `α`, `m + 1 ∈ {2, 3}`, `|κ| ≤ 5`).
 - Negative control: exchanging the two hooks in `stripHook` gives `β_((2),(1)) = 6` instead of `2`
   at `α = 2`.
 - Negative control: `μ = (2, 2)` is not in `interlacing (2, 1, 0)`; the four interlacing `μ` are
   `(1, 0), (1, 1), (2, 0), (2, 1)`.
+- Pieri formula, exact symbolic computation with the Jack polynomials computed from `IsJackPoly`:
+  `e_r P_μ = Σ ψ′_λ/μ P_λ` holds in all 108 cases with `α ∈ {2, 3/2}`, `m ≤ 3`, `|μ| ≤ 3`,
+  `r ≤ m`.
+- Pieri formula at `α = 2`, `m = 2`, `μ = (1)`: `e₁ P_(1) = P_(2) + (4/3) P_(1,1)`, since
+  `P_(2) = x₁² + x₂² + (2/3) x₁ x₂`; with the two hooks exchanged in `pieriCoeff` the coefficient
+  would be `3/4`.
+- Dual Cauchy expansion, exact symbolic computation: the identity holds in all 16 cases with
+  `α ∈ {2, 3/2}`, `m, n ≤ 3`, `m n ≤ 6`.
+- Negative control: the parameter `α` on both sides in place of `1/α` on the `y` side fails at
+  `α = 2`, `m = n = 2`: the left side minus the right side is `(2/3) x₁ x₂ y₁ y₂`.
 
 ### 6.2 Branching for zonal polynomials
 
@@ -852,21 +890,23 @@ prose.
 - `m + 1 = 2`, `κ = (2)`: the coefficients are `1, 2/(1 + α), 1` at `μ = (0), (1), (2)`, giving
   `C_(2) = x₁² + x₂² + 2 x₁ x₂/(1 + α)`.
 - `κ = (1, 1)`: the coefficient at `μ = (1)` is `2α/(1 + α)`, giving `C_(1,1) = 2α x₁ x₂/(1 + α)`.
-- `α ∈ {2, 1}`, `m + 1 ∈ {2, 3}`, `|κ| ≤ 4`: 36 identities verified symbolically
-  (`notes/check_branch_binom.py`).
+- `α ∈ {2, 1}`, `m + 1 ∈ {2, 3}`, `|κ| ≤ 4`: 36 identities verified symbolically.
 - Negative control: the `J`-coefficient `β_κμ` used for `C` gives `C_(2)(x₁, x₂)` with
   coefficient `α + 1` at `x₂²` instead of `1`.
 
 ## Downstream consumers
 
-- A companion roadmap on hypergeometric functions of matrix argument uses the zonal polynomials
-  (Layer 4), the averaging identity (5.1), the binomial series (5.3) and the Laplace and beta
-  integrals (5.4, 5.5) for the series `pFq`, their two-argument forms and their integral
-  representations.
-- Companion roadmaps on the Gauss and confluent functions and on Bessel functions of matrix
-  argument use the binomial coefficients (5.2), the Laplace integral (5.4) and the branching
-  evaluation (6.2).
-- A companion roadmap on matrix-variate distributions and latent roots uses the averaging identity
+- HypergeometricFunctionsOfMatrixArgument uses the bound (3.3), the zonal polynomials with their
+  Jack identification, trace normalization and positivity (4.1, 4.2), the averaging identity
+  (5.1), the binomial series and its finite form (5.3), the Laplace and beta integrals (5.4, 5.5)
+  and the branching evaluation (6.2) for the series `pFq`, their two-argument forms and their
+  integral representations.
+- GaussAndConfluentFunctionsOfMatrixArgument uses the bound (3.3), the Jack identification and
+  trace normalization (4.1, 4.2), the binomial series (5.3) and the Laplace and beta integrals
+  (5.4, 5.5) for the Gauss and confluent functions of matrix argument.
+- Bessel functions of matrix argument and Hankel transforms, outside this roadmap, use the
+  binomial coefficients (5.2), the Laplace integral (5.4) and the branching evaluation (6.2).
+- Matrix-variate distributions and latent roots, outside this roadmap, use the averaging identity
   (5.1), the Laplace integral (5.4) and the positivity and rank criterion (4.2) for noncentral
   Wishart and latent-root laws.
 
@@ -960,9 +1000,11 @@ polynomials, the closed branching coefficients and their zonal form (Layer 6).
   pairing and inverse (verbatim copies).
 - §1.2: equal spectra of `X^(1/2) Y X^(1/2)` and `Y^(1/2) X Y^(1/2)` for semidefinite `X`, `Y`
   (4.4).
-- §1.3: triangular decomposition and triangular multiplicativity of generalized powers (1.2, 3.4).
+- §1.3: triangular decomposition and triangular multiplicativity of generalized powers (1.2, 3.1,
+  3.4).
 - §2.1: `coordVolume` and `invMeasure` (verbatim copies).
-- §2.2: invariance of `invMeasure` under congruence and inversion (2.1–2.3, 5.4).
+- §2.2: invariance of `invMeasure` under congruence and inversion, and of `dU` under unitary
+  conjugation (2.1–2.3, 5.4, 5.5).
 - §3.1: the gamma integral with vector exponents and its convergence region, `coneGammaVec` and
   `coneGamma` (verbatim copies) (2.3, 3.1, 5.4).
 - §3.2: the vector beta integral on `0 < U < I` with its integrability (5.5).
@@ -986,7 +1028,9 @@ polynomials, the closed branching coefficients and their zonal form (Layer 6).
 
 ### From [SpecialFunctionsGroupModels](../SpecialFunctionsGroupModels/README.md)
 
-- §5.1: Gelfand's criterion for symmetric pairs (2.1).
+- §5.1: Gelfand's criterion for symmetric pairs on a unimodular locally compact group (2.1).
+- §5.2: multiplicativity of the spherical transform, of which 2.2 is the cone instance (remark of
+  2.2; not used by its route).
 
 ### From [SymmetricFunctions](../SymmetricFunctions/README.md)
 
@@ -1007,8 +1051,8 @@ polynomials, the closed branching coefficients and their zonal form (Layer 6).
 - The cost analysis of the evaluation algorithms of Koev and Edelman (Algorithms 4.1 and 4.2 and
   §5), which needs a cost model.
 - The Laurent expansions, generalized Laguerre polynomials and Hankel transforms of
-  Faraut–Korányi, Chapters XII and XV; the Laguerre and Hankel theory belongs to a companion
-  roadmap on Bessel functions of matrix argument.
+  Faraut–Korányi, Chapters XII and XV; the Laguerre and Hankel theory belongs with Bessel
+  functions of matrix argument, outside this roadmap.
 
 ## Prior formalization
 
