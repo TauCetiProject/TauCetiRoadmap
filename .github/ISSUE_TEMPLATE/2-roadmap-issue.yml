@@ -1088,6 +1088,7 @@ body:
         - TypeTwoComputability
         - UMDSpaces
         - UniformInfinitePlanarTriangulation
+        - UniformSpanningTreesAndTransferCurrents
         - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
         - VStackSheavesAndLisseCategories
