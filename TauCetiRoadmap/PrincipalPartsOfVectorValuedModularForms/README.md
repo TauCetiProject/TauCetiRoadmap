@@ -127,7 +127,7 @@ transport of the actual function. Consume the named public declarations
 with their hypotheses; the generic growth-to-meromorphy and complete
 Laurent convergence providers do not themselves prove these adapters.
 
-### 1.2 Actual full-rank columns: four explicit existence targets
+### 1.2 Actual full-rank columns: six explicit existence targets
 
 Prove existence of η and actual weakly holomorphic columns Φ with
 `Φ=q^η A(q)`, A holomorphic and invertible at zero. The conclusion is about
@@ -493,8 +493,7 @@ original p. 5, lines 20 and 25, the meromorphic vector η is replaced by
 the meromorphic matrix B, and line 30's “every element of the solution
 space” is replaced by “an integral matrix”. Require one common matrix
 logarithmic gauge; independently chosen row gauges do not by themselves
-control the matrix and its inverse. The UCSB translation by Luisa Meinke
-is marked subject to correction; comparison with the original formulas
+control the matrix and its inverse. Comparison with the original formulas
 and the Behnke–Stein, Cartan, Nakano and Kodaira–Spencer inputs belongs
 to this source route's proof obligations.
 
@@ -2042,14 +2041,14 @@ requires its independently proved congruence kernel. The `BoundedFiniteIndex`
 branch in §4.6 instead requires an independently proved normal finite-index
 subgroup inside the actual kernel, without a congruence-kernel conclusion.
 
-The optional §1.2e branch has the one-way edge
+The alternative §1.2e branch has the one-way edge
 `ModularCovariantDifferentialEquations §3.6 → Existence initial surjectivity`.
 The frame supplier does not consume this roadmap's initial surjectivity,
 bijective exponent, index formula or reconstruction. The original general
 RH branch remains available independently, including outside unit-circle T.
 
 
-The optional §1.2f branch has the one-way edges
+The alternative §1.2f branch has the one-way edges
 `ComplexComparisonPartII C5.6/C1.9(ii) (or Röhrl realization) → §1.2f owned weak meromorphic B/common certainty → Existence weak Θ`
 and `Existence weak Θ → §1.2d scalar-J normalization`.
 The exact scalar/elliptic/cusp adapters are shared existing targets, not
@@ -2240,8 +2239,7 @@ does not prove those wider principal-part results.
 
 - Röhrl [30], Bolibruch [7], Kimura [16] and Levelt [20], as cited in
   Gannon pp. 9–10, retain their external analytic existence/local-normal-form
-  proof obligations. The available UCSB Röhrl text is a translation marked
-  subject to correction; its meromorphic realization does not alone establish
+  proof obligations. Röhrl's meromorphic realization does not alone establish
   an everywhere invertible frame with no apparent pole. The Levelt theorem and relevant
   Arnol’d–Il’yashenko reduction remain explicit analytic proof inputs. In
   particular, §1.2b's semisimple log-free local factorization and §1.2d's retained
