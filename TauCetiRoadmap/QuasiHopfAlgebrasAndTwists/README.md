@@ -11,6 +11,10 @@ For finite `G` and normalized `ω∈Z³(G,k×)`, construct a double of
 dimension `|G|²` with `Rep_fd(D^ω(G))≃Z(Vec_G^ω)` as braided
 categories. A normalized twist `J` gives a monoidal equivalence
 `Rep(Hᴶ)≃Rep(H)` that is the identity on underlying modules.
+Section 4.3 constructs the modular S/T pair on the complete projective
+simple family of the twisted double; §4.4 proves finiteness of pairs
+(G,[α]) with a bounded number of such simples, up to the stated group
+isomorphism and cohomology equivalences.
 
 HopfBraidingAndDoubles supplies the ordinary R-matrix convention;
 PivotalSpherical supplies the pointed categories of graded vector spaces.
@@ -56,7 +60,7 @@ mathematical sources.
 
 ### 0.1 Algebraic structures and morphisms
 
-The native `QuasiData` and `IsQuasiBialgebra` state the associator
+The Tau Ceti `QuasiData` and `IsQuasiBialgebra` state the associator
 data and full normalized laws in `H⊗(H⊗H)`.
 Define the quasi-bialgebra structure with the displayed equations, its
 morphisms and isomorphisms, identity/composition, and transport along
@@ -163,8 +167,8 @@ The finite grouping by simple FP dimensions and full faithfulness give
 the simple-dual permutation; a finite iterate of double dualization fixes
 all simple classes. Use projective covers, equal finite lengths and
 projective presentations/cokernels to prove essential surjectivity of
-`D`, and hence obtain right duals. The original general one-sided-rigidity
-target is retained.
+`D`, and hence obtain right duals. Prove the stated general
+one-sided-rigidity theorem.
 
 For finite-dimensional `H`, construct the actual left-dual module from
 all quasi-antipode identities, with action `(h f)(v)=f(S(h)v)`. An element
@@ -194,14 +198,14 @@ and determinant descent. Sources: [EGNO] Definition 4.2.3, Propositions
 2.10.7(b), §5.13 and Remark 5.13.3 (printed pp. 67–68 for the one-sided
 proof). The one-sided theorem and its base-change/descent refinement are
 targets here; ordinary/quasi twists, R/gauge comparisons and the later
-finite-group/projective/DLN targets retain their original ownership.
+finite-group/projective/DLN comparisons are targets of their specified sections.
 
 
 ## Layer 2: twisting and gauge equivalence
 
 ### 2.1 Arbitrary normalized twists
 
-The native `IsNormalizedTwist`, `twistedAssociator` and
+The Tau Ceti `IsNormalizedTwist`, `twistedAssociator` and
 `normalized_twist` specify the normalization, ordered associator
 formula and normalized-twist target.
 Prove the displayed twist formulas define a quasi-bialgebra, with a
@@ -226,7 +230,7 @@ this exercise supplies the formulas, whose proof is a target here.
 
 When `Φ=1`, prove `Φᴶ=1` exactly when
 `(id⊗Δ)(J)(1⊗J)=(Δ⊗id)(J)(J⊗1)`.
-The native `twistedAssociator_eq_one_iff` pins this factor order by
+The Tau Ceti `twistedAssociator_eq_one_iff` pins this factor order by
 cancellation of units; it uses no quasi-bialgebra axioms and does
 not itself prove the twist-construction theorem of 2.1.
 For such a twist define `Q=Σ S(a_i)b_i`, prove its inverse is
@@ -398,7 +402,7 @@ on homogeneous vectors as in [Majid] §2, Proposition 3.2 and Proposition
 3.3. This proves `Rep_fd(D^ω(G)) ≃ Z(Vec_G^ω)` without assuming a
 finite-centre reconstruction theorem. Recover and compare the quasi-R
 structure from these explicit maps, with the half-braiding inversion and
-`R₂₁⁻¹` adapter of HopfBraidingAndDoubles.
+`R₂₁⁻¹` comparison of HopfBraidingAndDoubles.
 
 [GM]'s associator is the inverse of its cocycle parameter; substitute
 `ω⁻¹` throughout its formulas to match 4.1. After this substitution its
@@ -450,9 +454,14 @@ For any normalized 2-cocycle b on H put
 `η(t,a)=b(t,t⁻¹)/(b(t,a)b(ta,t⁻¹))`. Prove
 `χ(tat⁻¹)=η(t,a)χ(a)`. The column sum at b-regular a and z=tat⁻¹ is
 `Σ_χ conjχ(a)χ(z)=η(t,a)|C_H(a)|`; it is zero off K_a, and nonregular
-columns vanish. Independence of t requires regularity. Preserve the
-ordinary-character owner and derive these projective comparisons from
-the complete twisted modules or their finite central extension. The
+columns vanish. Independence of t requires regularity. Consume
+`FDRep.char_orthonormal` from `Mathlib/RepresentationTheory/Character.lean`
+for ordinary finite-group irreducibles over an algebraically closed field
+with invertible group order; over ℂ compare inverse characters with their
+complex conjugates. It supplies row orthogonality, not the projective
+column relation. This section proves the phase-preserving projective
+column formula from the complete twisted modules or their finite central
+extension, together with the required character/central-character comparisons. The
 phase-free literal CGR (5.12) fails: a coboundary S₃ control has sum −2
 instead of 2 on conjugate transpositions. Row orthogonality is retained.
 
@@ -505,15 +514,21 @@ e=3. Its complete weighted carrier and CGR (6.2)–(6.3) formulas supply
 an exact normalization control, not a general proof or analytic realization.
 
 *Needs:* §§1.2 and 4.2; InductionRestriction §§7.2–7.4;
-PivotalSpherical §8.1; BraidedFusionAndModularData §§2.3 and 3.1;
+PivotalSpherical §§8.1–8.3; BraidedFusionAndModularData §§2.3 and 3.1;
 HopfBraidingAndDoubles §§1.1 and 2.2 for the matched ordinary convention.
 The congruence/Galois conclusion additionally assumes [DLN] Theorem II.
 
 ### 4.4 Finite cocycle coverage and complete bounded enumeration
 
-Use `groupCohomology.natCard_nsmul_eq_zero` in Tau Ceti's
+For a finite G in any universe, first transport its group structure and
+cochains along an equivalence G≃Fin n, n=|G|. Use
+`groupCohomology.natCard_nsmul_eq_zero` in Tau Ceti's
 `RepresentationTheory/Homological/GroupCohomology/Corestriction.lean`,
-at degree 3 and the trivial ℤ-representation Additive(U(1)). Reuse
+at degree 3 and the trivial ℤ-representation Additive(U(1)) on that
+transported group. The declaration has k and G in the same universe;
+ℤ and Fin n meet that condition. Prove transport preserves the cocycle
+class, group order, annihilation and the resulting normalized cochain
+identity, then carry the conclusion back along the same equivalence. Reuse
 CohomologyOfGroups §6.1's normalized-cochain comparison to connect the
 actual multiplicative cocycle class to this same cohomology model.
 For n=|G|, choose normalized 2-cochain d with αⁿ=δd and normalized γ
@@ -521,7 +536,7 @@ with γ(g,h)ⁿ=d(g,h)⁻¹. Prove α′=α·δγ is cohomologous, normalized an
 μ_n-valued. The δ is necessary because γ has degree 2. Thus all normalized
 μ_n-valued 3-cochains satisfying the full cocycle equations cover every
 U(1)-class; no unproved list of cohomology representatives is required.
-Keeping duplicates is finite; μ_n-valued coboundaries alone need not
+This finite family may contain cohomologous cocycles; μ_n-valued coboundaries alone need not
 decide U(1)-cohomology equivalence. Prove same quasi-Hopf/module/S/T
 transport under actual cochain change, including the parameter inversion.
 
@@ -563,7 +578,7 @@ source citation does not supply those proofs. This route is a theoretical
 finite-domain theorem, not a practical exhaustive-runtime claim.
 
 *Needs:* §4.3's complete projective-simple family; CohomologyOfGroups
-§6.1; native positive-degree cohomology annihilation and Mathlib
+§6.1; Tau Ceti positive-degree cohomology annihilation and Mathlib
 `sum_conjClasses_card_eq_card`; finite group structures and root-of-unity
 cochains on Fin n.
 
@@ -573,8 +588,9 @@ carrier/matrices/category comparison; §4.4's class-equation bound plus cochain 
 → finite representatives → equivalence quotients and exact matrix
 comparisons. Generic group cohomology, projective representations,
 ordinary Hopf R/ribbon and modular-category constructions retain their
-specified suppliers. The conditional [DLN] conclusion does not turn
-certificate hypotheses into a proved congruence theorem. Analytic vector-valued modular-form (VVMF)
+specified suppliers. The congruence/Galois conclusion of §4.3 assumes
+[DLN] Theorem II itself; finite-order matrices and finite image do not
+establish that theorem. Analytic vector-valued modular-form (VVMF)
 realization and arbitrary modular-data classification are separate targets.
 
 ## Worked examples
@@ -650,16 +666,19 @@ the comparisons in 2.3 do not redefine or reclassify either one.
 
 ### From CohomologyOfGroups
 
-Section 6.1 supplies the normalized-cochain comparison. The existing native
+Section 6.1 supplies the normalized-cochain comparison. The existing Tau Ceti
 `groupCohomology.natCard_nsmul_eq_zero` supplies positive-degree annihilation;
-§4.4 adds only the multiplicative U(1)/finite-root representative adapter,
+§4.4 adds only the multiplicative U(1)/finite-root representative comparison,
 not a second transfer theory.
 
 ### From PivotalSpherical and PresentationsOfMonoidalCategories
 
 PivotalSpherical §8.1 supplies the pointed graded categories and their
 scalar associators on the category side of 4.1, including monoidal equivalence under
-coboundary change. Here the new target is their quasi-Hopf model.
+coboundary change. Sections 8.2–8.3 supply the canonical pivotal
+components and their spherical traces, respectively; §4.3 compares the
+twisted-double centre, trace and twist with those structures. The
+quasi-Hopf model is constructed here.
 
 ### From BraidedFusionAndModularData
 

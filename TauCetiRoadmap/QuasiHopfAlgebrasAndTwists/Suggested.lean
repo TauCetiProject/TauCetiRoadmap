@@ -10,7 +10,11 @@ matching README 2.1. The admitted statements below are roadmap goals.
 The headline Rep(Hᴶ) ≃ Rep(H) needs the quasi-bialgebra module-category
 carrier; Rep_fd(D^ω(G)) ≃ Z(Vec_G^ω) needs VecTwisted and D^ω(G).
 Those carriers are subsequent constructions; these signatures do not
-state either headline equivalence.
+state either headline equivalence. README 4.3 additionally targets the
+modular S/T pair on the complete projective simples of the twisted double;
+4.4 targets finiteness of pairs (G, [α]) with a bounded number of these
+simples. Both require the double and its simple modules constructed later;
+the signatures below do not state these two results either.
 -/
 
 open scoped TensorProduct
