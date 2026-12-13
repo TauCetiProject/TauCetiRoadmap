@@ -1582,7 +1582,7 @@ Mathlib, ODE Picard–Lindelöf. Use `IsPicardLindelof`, `exists_eq_forall_mem_I
 
 ### Supplier quotient-predicates
 
-[SchemeAndStackFoundations](../../TauCetiRoadmap/SchemeAndStackFoundations/README.md) — 1.17. Categorical/geometric quotient definitions, Artin bootstrap and the stated finite-group projective quotients. Use the reductive GIT contract below. 4.2 constructs the classical representation and character quotients, wild framing groupoids and Stokes quotients.
+[SchemeAndStackFoundations](../../TauCetiRoadmap/SchemeAndStackFoundations/README.md) — 1.14a, 1.17. Categorical/geometric quotient definitions, Artin bootstrap and the stated finite-group projective quotients. Use the reductive GIT contract below. 4.2 constructs the classical representation and character quotients, wild framing groupoids and Stokes quotients.
 
 ### Supplier reductive-git
 

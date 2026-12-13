@@ -182,7 +182,7 @@ The analytic-category and duality interfaces have the following API.
 - On ℂ², J(z₁,z₂)=(−conj z₂,conj z₁) satisfies J²=−I; ordinary conjugation squares to I. Both are antiunitary, so antiunitarity alone does not choose the sign.
 - The forgetful functor of SU(2) sends the invariant cup e₀⊗e₁−e₁⊗e₀, of zigzag sign −1, to a cup of sign −1 on ℂ². The symmetric cup e₀⊗e₀+e₁⊗e₁ of Hilb_f has sign +1 and is not SU(2)-invariant, so it cannot replace the image.
 
-*Needs:* HilbertModules H2 for the module-category example; Mathlib `CategoryTheory.Category`, `CategoryTheory.Linear`, `CategoryTheory.MonoidalCategory`, `CategoryTheory.Idempotents.Karoubi` and native rigid pairings; PivotalSpherical Layers 0–2,7. Longo–Roberts §§2–3 and Appendix; Neshveyev–Tuset §§2.2 and 2.7; signed equations also follow by transporting the two conjugate equations, and sign preservation by applying τ to the zigzag equation.
+*Needs:* HilbertModules H2 for the module-category example; Mathlib `CategoryTheory.Category`, `CategoryTheory.Linear`, `CategoryTheory.MonoidalCategory`, `CategoryTheory.Idempotents.Karoubi` and native rigid pairings; Tau Ceti's duals and pivotal structures (`TauCeti.doubleRightDualFunctor`, `TauCeti.PivotalCategory`) and PivotalSpherical Layers 2 and 7. Longo–Roberts §§2–3 and Appendix; Neshveyev–Tuset §§2.2 and 2.7; signed equations also follow by transporting the two conjugate equations, and sign preservation by applying τ to the zigzag equation.
 
 ### 0.2 Temperley–Lieb comparison for self-dual objects
 
@@ -239,7 +239,7 @@ identifies T_n with tr̂ through `presentedTLEquiv`.
 Return to the cup. The positive form ε^n T_n(x†x) on TL_n(εd) is, for either
 sign, the pullback of Subfactors 3.2's form T_n(y†y) on TL_n(d), through the
 identity or through s. Deduce that d lies in `jonesLoopParameters` by
-Subfactors 3.2's pullback criterion, that the kernel of Φ_R on TL_n(εd) is the
+Subfactors 3.3's pullback criterion, that the kernel of Φ_R on TL_n(εd) is the
 trace radical, carried through s when ε=−1, and that Φ_R induces injective
 *-homomorphisms Q_n→End(X^⊗n), compatible with strand inclusions and
 precomposed with s⁻¹ when ε=−1. Both presentations send the normalized
@@ -736,7 +736,7 @@ The defining objects have the following API.
 - For F=diag(2,1/2), both traces are 5/2>2, but tr(F diag(1,0))=2 and tr(F⁻¹ diag(1,0))=1/2; the latter projection is not an irreducible intertwiner.
 - For the trivial object, evaluation and coevaluation are scalar identities and both triangle composites are 1; on a two-dimensional classical object the cup norm squared is 2, so it is not a unitary map.
 
-*Needs:* §§3.1–3.2; §0.1; PivotalSpherical Layers 0–2,7; native Tau Ceti Finite/RightRigid and commutative Finite/Rigid. Timmermann §3.2 and §5.4.
+*Needs:* §§3.1–3.2; §0.1; Tau Ceti's duals and pivotal structures (`TauCeti.doubleRightDualFunctor`, `TauCeti.PivotalCategory`) and PivotalSpherical Layers 2 and 7; native Tau Ceti Finite/RightRigid and commutative Finite/Rigid. Timmermann §3.2 and §5.4.
 
 ### 3.4 Tomita comparison
 
@@ -1711,7 +1711,7 @@ The defining objects have the following API.
 - For H=ℂ[C₂] with generator u, both g=1 and g=u are group-like units with S²=id=Ad(g). On the sign module, where u acts by −1, the right dimension tr(g) is 1 for g=1 and −1 for g=u, and the left dimension tr(g⁻¹) agrees with it in both cases: the pivotal structure depends on the pivot, not only on S².
 - For L₁⊗L₁, dimensions give 4=3+1; for L₀⁻⊗L₀⁻ the resulting sign is + and dimension 1. For H=k[C₂], S=S⁻¹ sends the nonidentity generator to itself, so the two dual actions agree.
 
-*Needs:* §§8.1–8.4; Tau Ceti `Algebra/Category/FiniteHopfModuleCat/`, `Algebra/HopfAlgebra/InverseAntipode.lean`, `CategoryTheory/Monoidal/Pivotal/` and `QuantumGroups/UqSl2/{Antipode,Hopf,ComulPow,TensorProduct,QuantumTrace,Character}` with `QuantumGroups/UqSl2/ClebschGordan/`, `QuantumGroups/UqSl2/Dual/` and `QuantumGroups/UqSl2/LadderModule/SignTensor.lean`; Mathlib ModuleCat, FGModuleCat, ExactPairing and Rep.equivalenceModuleMonoidAlgebra; PivotalSpherical Layers 0–2,7. Virelizier Lemma 2.3 and Proposition 4.1, pp.6–7,13–14; the signed normalization and trace comparisons are the displayed constructions.
+*Needs:* §§8.1–8.4; Tau Ceti `Algebra/Category/FiniteHopfModuleCat/`, `Algebra/HopfAlgebra/InverseAntipode.lean`, `CategoryTheory/Monoidal/Pivotal/` and `QuantumGroups/UqSl2/{Antipode,Hopf,ComulPow,TensorProduct,QuantumTrace,Character}` with `QuantumGroups/UqSl2/ClebschGordan/`, `QuantumGroups/UqSl2/Dual/` and `QuantumGroups/UqSl2/LadderModule/SignTensor.lean`; Mathlib ModuleCat, FGModuleCat, ExactPairing and Rep.equivalenceModuleMonoidAlgebra; Tau Ceti's duals and pivotal structures (`TauCeti.doubleRightDualFunctor`, `TauCeti.PivotalCategory`) and PivotalSpherical Layers 2 and 7. Virelizier Lemma 2.3 and Proposition 4.1, pp.6–7,13–14; the signed normalization and trace comparisons are the displayed constructions.
 
 ### 8.6 Compact real form and the SUq(2) comparison
 

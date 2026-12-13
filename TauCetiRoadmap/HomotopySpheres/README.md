@@ -645,10 +645,11 @@ independence of the starting representative.
 #### 3A.4 Freudenthal comparison
 
 *Needs:* 3A.2–3; RiemannianGeometry R3.4's normalized sphere suspension and comparison
-range; AlgebraicTopology Stage 4 item 4's raw sphere suspension.
+range; AlgebraicTopology Stage 4 item 4's raw sphere suspension and Stage 4 item 11's
+ordinary-to-convenient comparisons.
 
 Transport RiemannianGeometry R3 item 4's normalized sphere suspension along the based
-ordinary-to-convenient comparisons of AlgebraicTopology Stage 4 item 8. Prove that the square with this roadmap's
+ordinary-to-convenient comparisons of AlgebraicTopology Stage 4 item 11. Prove that the square with this roadmap's
 suspension homomorphism commutes, retaining the interval-last orientation and degree +1.
 The normalized sphere range therefore applies to the same map
 `π_q(Sⁿ) → π_(q+1)(S^(n+1))` for `n ≥ 2`. It is an isomorphism for
@@ -795,7 +796,7 @@ for the EHP range.
 *Needs:* 3A.2 reduced cones; AlgebraicTopology Stage 4 item 8 convenient products, smash
 product and reduced suspension; 3B.1–3B.2 word filtration and its smash-power quotients;
 3B.4 for the loop-space form; AlgebraicTopology cellular homology and Stage 8 item 5 (homological Whitehead);
-GeneralizedCohomology G2 items 4–5 for the stable form.
+GeneralizedCohomology G2.4–G2.5 for the stable form.
 
 Let X and Y be pointed CW complexes whose basepoints are 0-cells, with X×Y the convenient
 product. Prove the product splitting: a based homotopy equivalence
@@ -889,7 +890,7 @@ CW comparison and Whitehead, specifically Stage 4 item 7's realization CW struct
 Stage 4 item 8's convenient products and pointed adjunction;
 CharacteristicClasses C1.2b's actual singular counit and weak equivalence;
 Completed/UniversalCovers; DGFloer Layer 1 item 2's abstract CW-approximation comparison;
-GeneralizedCohomology G2 items 4–5 for the stable form of 3B.6.
+GeneralizedCohomology G2.4–G2.5 for the stable form of 3B.6.
 The literal theorem uses path-connected well-pointed CW input, and the raw upgrade requires CW type.
 
 ### 3C. EHP, Hopf invariants and secondary composition
@@ -1297,7 +1298,7 @@ with determinant +1. The cyclic column permutation has sign (−1)²=+1. Using
 
 *Needs:* TopologicalKTheory T1.5a–T1.6; Section 3A; DifferentialGeometry smooth bundle
 and collar comparison; CharacteristicClasses C7.3 tangent/hyperplane adapter; AlgebraicTopology
-Stage 4 item 6's projective quotient; GeneralizedCohomology G4.0a–G4.0b and
+Stage 4 item 6's projective quotient; GeneralizedCohomology §4.0 and G4.0b and
 ComplexKahlerGeometry K7.1/RiemannianGeometry R3.3c for the Hopf maps.
 The finite comparisons do not use Bott periodicity.
 
@@ -1462,20 +1463,19 @@ construction on `∂(D^(i+1) × D^r)` in Hatcher, *Vector Bundles and K-Theory*,
 Prove compatibility with block inclusion on `SO`, suspension on sphere maps, basepoint change,
 and composition.  Pass to colimits to define stable `J_n : pi_n(SO) -> pi_n^S`.
 
-#### 4C.3 Change of framing
+#### 4C.3 Stable J and clutching
 
-*Needs:* 4C.2 and 4A.5; Section 5.1 smooth PT comparison.
+*Needs:* 4C.2 and 4A.5.
 
-Identify `J` with the change in Pontryagin--Thom class caused by changing a stable framing by
-an element of `pi_n(SO)`.  Prove compatibility with the `BSO` clutching description.
+Prove compatibility of stable `J` with the `BSO` clutching description.
 
-The stable J API includes additive and stabilization laws, compatibility with clutching,
-and the change-of-framing action proved after the smooth PT comparison in Layer 5.
+The stable J API includes additive and stabilization laws and compatibility with clutching.
+Its change-of-framing action is proved after the smooth PT comparison in Layer 5, in §5.2.
+Defining J by the sphere action precedes that comparison, so it is not circular. The
+seventh-degree numerical calibration belongs to Layer 9A.
 
 **Checks.**
 
-- The bounding framing on `S¹` has class zero. Twisting it by the generator of
-  `π₁(SO)` gives `J₁(1)=η`, the nonzero element of `π₁^S`.
 - StringOrientation S2.3 gives `J₃ : ℤ → ℤ/24` onto with kernel `24ℤ`.
 - The source of `J₆` is zero, so `coker J₆=π₆^S`.
 - The degree-seven Bott generator has e-invariant ±1/240 in Layer 9A, whereas its realified complex counterpart 2b has ±1/120. Halving an equality in ℚ/ℤ is not a unique operation.
@@ -1489,9 +1489,7 @@ generator distinguish the stable table from a zero-table model.
 
 ### Dependencies
 
-*Needs:* Sections 3A and 4A–4B for stable J and Bott; Layer 5 for the framing-action
-comparison only. Defining J by the sphere action precedes that comparison, so it is not
-circular. The seventh-degree numerical calibration belongs to Layer 9A.
+*Needs:* Sections 3A and 4A–4B for stable J and Bott.
 
 ## Layer 5: stable framings and Pontryagin--Thom
 
@@ -1613,7 +1611,7 @@ part of the cited B3.2(b–c) supplier, not inferred from Atiyah's count alone.
 
 *Needs:* Section 5.0; TopologicalKTheory T1.5a; SpinGeometry G4; TangentialBordism
 B1 and B3.2(b–c); AlgebraicTopology relative duality and the fibration LES from DGFloer
-Layer 1 item 2; GeneralizedCohomology G4.0a–G4.0b's quaternionic charts and smooth
+Layer 1 item 2; GeneralizedCohomology §4.0 and G4.0b's quaternionic charts and smooth
 Hopf quotient; ComplexKahlerGeometry K7.1's complex charts and RiemannianGeometry
 R3.3c's based complex Hopf comparison. Honest-rank cancellation applies to the relative pair of dimension at most 3
 and uses connectivity at least 3; it is a separate lifting argument over that pair.
@@ -1642,7 +1640,7 @@ to the tangent-framed model used for almost-framed cycles.
 #### 5.1.3 Comparison of collapse representatives
 
 *Needs:* 5.0; 5.1 items 1–2; the supplied finite normal tubes and augmentation;
-CharacteristicClasses C2.0 and GeneralizedCohomology G4 item 2 for the pointed Thom model
+CharacteristicClasses C2.0 and GeneralizedCohomology G4.2 for the pointed Thom model
 and its suspension and compact-base comparisons.
 
 Compare its collapse on a fixed normal frame φ with the finite collapse of 5.0:
@@ -1678,9 +1676,22 @@ Its comparison API includes:
 - For two points, Th(ν) is Sᵏ∨Sᵏ; its augmentation folds the two summands and has signed count 2, so replacing the Thom space itself by Sᵏ loses a summand.
 
 *Needs:* Section 5.0, StringOrientation S2.2–S2.3; Section 4A smooth framing comparison;
-Section 4C for the change-of-framing formula; GeometricTopology Layer 1 normal tubes.
+Section 4C's sphere-action J for the change-of-framing formula; GeometricTopology
+Layer 1 normal tubes.
 The classical finite collapse and inverse are Milnor §7, Theorems A–C, pp.43–44;
 the stable coefficient theorem is the named StringOrientation contract.
+
+### 5.2 Change of framing and stable J
+
+*Needs:* 4C.2; 5.1.4 smooth PT comparison and J action.
+
+Identify `J` with the change in Pontryagin--Thom class caused by changing a stable framing by
+an element of `pi_n(SO)`. This is the change-of-framing action of the stable J API of 4C.
+
+**Checks.**
+
+- The bounding framing on `S¹` has class zero. Twisting it by the generator of
+  `π₁(SO)` gives `J₁(1)=η`, the nonzero element of `π₁^S`.
 
 ### Examples
 
@@ -2528,7 +2539,7 @@ used in 9.3 and 9.5; a second computation of the third-stem group is not a targe
 
 *Needs:* 9.1; 3C.4 full 2-local EHP and composition identities; 3A.4 stable-range
 comparison. The all-prime passage additionally uses DGFloer Layer 1 items 2 and 4,
-TangentialBordism B4.1–2/B4.7 and GeneralizedCohomology G5 item 6.
+TangentialBordism B4.1–2/B4.7 and GeneralizedCohomology G5.6.
 
 Prove π₄⁽S⁾=0 and π₅⁽S⁾=0. The native stable-range acceptance statements are
 `sphere_homotopyGroup_fourthStem`, asserting π_(n+4)(Sⁿ,x)=0 for n≥6,
@@ -2915,7 +2926,7 @@ dimensions 7, 11 and 15 (k=2, 3, 4) are witnessed by the computations above.
 ### Dependencies
 
 *Needs:* TangentialBordism B4.1–2/B4.7 for Adams towers; DGFloer Layer 1 item 4 for
-finite generation; GeneralizedCohomology G5 item 6 for rational vanishing; Sections 3A,
+finite generation; GeneralizedCohomology G5.6 for rational vanishing; Sections 3A,
 4C, 5, 6A–6C, 7C and 8 for the actual stable and filling maps; TopologicalKTheory T7
 and CharacteristicClasses C6–C7 for Bott/characteristic normalization; IndexTheory I7.2
 and I7.5 for signature and untwisted Spin index integrality. The order bound is

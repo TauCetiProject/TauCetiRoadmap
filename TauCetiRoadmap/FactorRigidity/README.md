@@ -191,8 +191,8 @@ the II₁ factor case.
 - For `Q = ℂ1`, `⟨M,e_Q⟩ = B(L²(M))` and `Tr` is the usual trace, with `Tr(e_ℂ) = 1`.
 - For `M = ℂ⊕ℂ ⊇ Q = ℂ1` the basic construction is `M₂(ℂ)`, not `ℂ⊕ℂ`; for `Q = ℂ⊕ℂ` it is `ℂ⊕ℂ`.
 
-*Needs:* VonNeumannAlgebras §V11 (trace-preserving expectations onto every subalgebra of a finite
-algebra), §V6 (tracial standard form); Subfactors §S2 (factor case, for comparison).
+*Needs:* VonNeumannAlgebras Layer 11 (trace-preserving expectations onto every subalgebra of a finite
+algebra), Layer 6 (tracial standard form); Subfactors §S2 (factor case, for comparison).
 
 ### 2.2 Relative amenability
 
@@ -224,7 +224,7 @@ Definition 13.4.5, p. 235).
   `F₂` (AmenableGroups Layer 3); relative amenability does not assert finite index, as `Λ = {1}` in
   an amenable infinite `Γ` shows.
 
-*Needs:* §2.1; Layer 1.3; VonNeumannAlgebras §§V12–V13b; AmenableGroups Layers 1–3.
+*Needs:* §2.1; Layer 1.3; VonNeumannAlgebras Layers 12–13; AmenableGroups Layers 1–3.
 
 ### 2.3 Localization and amenable summands
 
@@ -379,7 +379,7 @@ and its corner, commutant and inclusion comparisons.
   vectors is `0`); a definition on the whole space would fail for it.
 - `L(F₂)` is full and `R` is not: `R` has nontrivial central sequences (VonNeumannAlgebras §V12).
 
-*Needs:* §3.1; VonNeumannAlgebras §§V8, V12; OperatorAlgebraDynamics §D2 (P₂ criterion and its
+*Needs:* §3.1; VonNeumannAlgebras Layers 8, 12; OperatorAlgebraDynamics §D2 (P₂ criterion and its
 converse); AmenableGroups Layer 5 (Følner criteria).
 
 ### Examples
@@ -513,7 +513,7 @@ choosing a finite matrix realization.
 - For `Λ ≤ Γ`, `L(Γ) ≺_(L(Γ)) L(Λ)` iff `[Γ:Λ] < ∞`; for `Λ = {1}` and `Γ` infinite the unitaries
   `u_g` witness nonintertwining.
 
-*Needs:* Layer 2.1; Subfactors §S1; VonNeumannAlgebras §§V5–V7.
+*Needs:* Layer 2.1; Subfactors §S1; VonNeumannAlgebras Layers 5–7.
 
 ### 5.2 Rigidity against Haagerup approximation
 
@@ -569,7 +569,7 @@ rigid and `M` has the Haagerup property relative to `A`, the two Cartans are uni
 - Uniqueness is only for rigid Cartans: a II₁ factor can have non-conjugate Cartans, and the
   theorem says nothing about non-rigid ones.
 
-*Needs:* Layer 5; VonNeumannAlgebras §V11.
+*Needs:* Layer 5; VonNeumannAlgebras Layer 11.
 
 ### 6.2 Measured relations and their algebras
 
@@ -601,7 +601,7 @@ convolution representation of the untwisted algebra `L(R)` from §V11's measured
 - The restriction construction on the full relation on two points with `t = 1/2` gives the trivial
   relation on one point, matching the corner `pM₂(ℂ)p = ℂ` with `τ(p) = 1/2`.
 
-*Needs:* §6.1; VonNeumannAlgebras §§V4, V8, V11.
+*Needs:* §6.1; VonNeumannAlgebras Layers 4, 8, 11.
 
 ### Examples
 
@@ -646,7 +646,7 @@ define cost `Σᵢ μ(dom φ_i)` and `C(R)` its infimum over generating graphing
 - For `R` of cost `2` and `t = 1/2`, `C(R^t) = 1 + 2 = 3`; the formula `C(R^t) = C(R)/t` would give
   `4`.
 
-*Needs:* Layer 6.2; VonNeumannAlgebras §V11 (hyperfinite relations).
+*Needs:* Layer 6.2; VonNeumannAlgebras Layer 11 (hyperfinite relations).
 
 ### 7.2 Fundamental groups
 
@@ -665,7 +665,7 @@ multiplication and reciprocal laws (a subgroup of `ℝ_(>0)`), and compatibility
 - `F(M)` contains `1` and is closed under inverses: `M^t ≅ M` gives `M ≅ (M^t)^(1/t) ≅ M^(1/t)`.
 - For `M = M_n(ℂ)` the definition does not apply (not II₁): `M^t` exists only for `t ∈ (1/n)ℕ`.
 
-*Needs:* §7.1; Layer 6; VonNeumannAlgebras §V7.
+*Needs:* §7.1; Layer 6; VonNeumannAlgebras Layer 7.
 
 ### 7.3 `F(L(ℤ²⋊F_n)) = {1}`
 
@@ -686,7 +686,7 @@ and row reduction, so the theorem has an instance.
 - The cost argument needs `1 < n < ∞`: for `n = 1` the cost is `1` and the formula gives no
   information, and for `F_∞` the cost is infinite.
 
-*Needs:* §§7.1–7.2; Layers 3.2, 4.3, 6.1; VonNeumannAlgebras §V8.
+*Needs:* §§7.1–7.2; Layers 3.2, 4.3, 6.1; VonNeumannAlgebras Layer 8.
 
 ### Examples
 
@@ -721,7 +721,7 @@ I, §1; Popa, ICM 2006, §5).
 - Transversality fails without the involution: the shift `α_t(u) = e^(it)u` on `L(ℤ)` inside
   `L(ℤ)` has `‖α_(2t)(u)−u‖₂ = |e^(2it)−1|` while `α_t(u) ∈ M`, so the right side is `0`.
 
-*Needs:* Layers 3.3, 5; VonNeumannAlgebras §V2 (Borel logarithms, spatial tensors).
+*Needs:* Layers 3.3, 5; VonNeumannAlgebras Layer 2 (Borel logarithms, spatial tensors).
 
 ### 8.2 Mixing and clustering
 
@@ -742,7 +742,7 @@ translates lie in `B_j` outside a finite set of group elements; and for each `g,
 - Read along the cofinite filter, every action of a finite group is mixing (the limit is along the
   bottom filter), so the mixing statements of this layer carry `Γ` infinite as a hypothesis.
 
-*Needs:* §8.1; VonNeumannAlgebras §V8.
+*Needs:* §8.1; VonNeumannAlgebras Layer 8.
 
 ### 8.3 Bernoulli enlargements and the descent lemma
 
@@ -787,7 +787,7 @@ a maximal family of orthogonal corner partial isometries to obtain the absorptio
 - The no-corner hypothesis cannot be dropped: `P = A` itself embeds into `Ã`, and `x` in the
   second tensor factor at one coordinate satisfies `Ax = xA ⊆ xM` without lying in `M`.
 
-*Needs:* §§8.1–8.2; Layer 5; VonNeumannAlgebras §V8 (`V8.BernoulliArbitraryDiscrete`, crossed
+*Needs:* §§8.1–8.2; Layer 5; VonNeumannAlgebras Layer 8 (`V8.BernoulliArbitraryDiscrete`, crossed
 products).
 
 ### 8.4 Popa's absorption theorem
@@ -869,7 +869,7 @@ recovered map is an action conjugacy with the character twist above.
 - For `t = 1/2` there is no isomorphism at all: the Bernoulli factor of `ℤ²⋊SL₂(ℤ)` is not
   isomorphic to its corner of trace `1/2`.
 
-*Needs:* Layers 5, 8; VonNeumannAlgebras §§V8, V12.
+*Needs:* Layers 5, 8; VonNeumannAlgebras Layers 8, 12.
 
 ### 9.2 Consequences
 
@@ -931,7 +931,7 @@ direct summand in a tracial free product `M₁*M₂`, `P'∩p(M₁*M₂)^ωp ⊆
 relative-coarse localization. Prove that a diffuse subalgebra of `M₁` has no corner intertwining
 into `M₂` inside `M₁*M₂` (Lemma 19.1.4). No property (T) of `P` is assumed.
 
-*Needs:* Layers 2.3, 3.4, 5, 8.1; FreeProbability §§F3–F4; VonNeumannAlgebras §§V2, V12.
+*Needs:* Layers 2.3, 3.4, 5, 8.1; FreeProbability §§F3–F4; VonNeumannAlgebras Layers 2, 12.
 
 ### 10.3 Solidity and primeness of `L(F_n)`
 
@@ -952,7 +952,7 @@ the expected `L(F₂)`). Comparison of `L(F_m)` with `L(F_n)` is not a target.
 - `L(F₂)⊗̄L(F₂)` is not prime, and is not solid: `L(F₂)⊗1` has diffuse relative commutant
   `1⊗L(F₂)` and is not amenable.
 
-*Needs:* §§10.1–10.2; Layer 5.2; VonNeumannAlgebras §§V12–V13b.
+*Needs:* §§10.1–10.2; Layer 5.2; VonNeumannAlgebras Layers 12–13.
 
 ### Examples
 

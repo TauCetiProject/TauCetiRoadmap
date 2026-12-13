@@ -2536,7 +2536,8 @@ lines 137–143 record that the proof of the original input by Cheng and Graham 
 argument uses the input at heights of at least `5.45·10⁸`, where 4.6 and the first item of 4.7
 hold without a record of 0.4b.
 
-*Needs:* 7.1, 4.6, 4.7, 0.4, 0.5 (Ford's polynomial); the parameters of `ford2002zerofree` §§8–9.
+*Needs:* 7.1, 4.6, 4.7, 0.4, 0.5 (Ford's polynomial); the parameters of `ford2002zerofree` in its
+eighth and ninth sections.
 
 **Checks.**
 
@@ -2621,12 +2622,7 @@ Instances, each at its source's polynomial, smoothing and parameters:
   `θ = 1.13489` (lines 1362–1368), for which `C(η) ≤ 0` on `[0, 1/(5 log(3·10¹²))]` and `K` is
   increasing on `[0, 1]` (lines 1374–1377), and seven iterations (Table 3); given `RH(3·10¹²)` and
   `BrentPlattTrudgianRecord` (through the `5.573412` instance), this instance is
-  `riemannZeta_ne_zero_classical`;
-- `R₀ = 4.896` for `t ≥ 3`, in the form with `>`: no zero with `t ≥ 3` and `β > 1 − 1/(4.896 log t)`
-  (Bellotti, Trudgian and Yang, Theorem 1, `bellottitrudgianyang2026` line 67, an unrefereed
-  preprint), given `RH(3·10¹²)`, `BrentPlattTrudgianRecord` and the records
-  `HiaryRecord`, `PatelRecord` and `YangRecord` of 7.4: their Lemma 1 for `3 ≤ t ≤ exp(76.47)` from
-  `RH(3·10¹²)`, and the Littlewood-type region 7.4 above.
+  `riemannZeta_ne_zero_classical`.
 
 The regions are antitone in `R₀`: for `R₀ ≥ R₀'` the region of `R₀` lies inside that of `R₀'`, so
 the `5.558691` instance gives, under its hypotheses, the region with `≥` for every `R₀ ≥ 5.558691`,
@@ -2646,9 +2642,8 @@ suppose a zero `ρ₀ = β₀ + iγ₀` just outside the region; apply `Σ_k a_k
 `σ + ikγ₀`, smoothed by the Laplace transform of `h`; bound the zero sums by 7.1 with the zeros
 below `T₀` on the line by `RH(T₀)`, the tail by Lehman's lemma (5.4) and the gamma terms by 2.7.
 
-*Needs:* 7.1, 7.2, 0.4, 0.4b (`BrentPlattTrudgianRecord`; `HiaryRecord`, `PatelRecord` and
-`YangRecord` for the `4.896` instance), 0.5, 2.7, 5.4; 7.4 (for the `4.896` instance); the
-sources' polynomials and parameters.
+*Needs:* 7.1, 7.2, 0.4, 0.4b (`BrentPlattTrudgianRecord`), 0.5, 2.7, 5.4; the sources'
+polynomials and parameters.
 
 **Checks.**
 
@@ -2657,9 +2652,7 @@ sources' polynomials and parameters.
   `σ > 1/2` for `|t| ≥ 2` (`1/(5.558691 log 2) = 0.2595 < 1/2`).
 - The boundary: at `|t| = 3·10¹²` (`log|t| = 28.72963`) the boundary point of the `5.573412` region
   is `σ = 1 − 0.0062452 = 0.9937548`, which the form with `>` does not exclude; it lies inside the
-  `5.558691` region `σ ≥ 0.9937382`, so the form with `≥` at `5.573412` holds as a consequence. For
-  `4.896`, the smallest constant, no such consequence exists and only the form with `>` is asserted
-  (its boundary at that height is `σ = 0.9928907`).
+  `5.558691` region `σ ≥ 0.9937382`, so the form with `≥` at `5.573412` holds as a consequence.
 - The constants decrease along the chain `9.645908801 > 8.464 > 5.69693 > 5.68371 > 5.573412 >
   5.558691 > 4.896`, and a smaller constant gives a wider region; the preprint's `5.70176` is weaker
   than the published `5.69693`, so stating the published value is the stronger claim, supported by
@@ -2699,9 +2692,9 @@ with `|t| ≥ t₀` and `σ ≥ 1 − 1/(R log |t|)`. Prove:
   *ClassicalZeroFreeRegion* `R' t₀` for every `R' > R`;
 - the instances of 7.3 in it: given `RH(3·10¹²)` and `BrentPlattTrudgianRecord`,
   *ClassicalZeroFreeRegion* `5.558691 2`, which is `riemannZeta_ne_zero_classical`, hence the
-  predicate at `5.573412`, at `5.5666305` and at every `R ≥ 5.558691`; given `RH(30 610 046 000)`
-  and `BrentPlattTrudgianRecord`, the predicate at `5.69693` and at `5.68371` with `t₀ = 2`; and,
-  under the hypotheses of the `4.896` instance, the predicate at every `R > 4.896` with `t₀ = 3`.
+  predicate at `5.573412`, at `5.5666305` and at every `R ≥ 5.558691`; and given
+  `RH(30 610 046 000)` and `BrentPlattTrudgianRecord`, the predicate at `5.69693` and at `5.68371`
+  with `t₀ = 2`.
 
 Kadiri's explicit formula is the smoothed form of the positivity that the criterion of 7.3 uses. Let
 `d > 0` and let `f : [0, d] → ℝ` be twice continuously differentiable, extended by `0` beyond `d`,
@@ -3149,8 +3142,27 @@ optimised bound for `ζ'/ζ` (`leeLeong2022` lines 249–257).
   `1/ζ` has poles at the zeros on that line; the verification puts every zero with
   `|γ| ≤ 3 000 175 332 800` on it, at distance at least `1/4` from `σ ≥ 3/4`. A zero with ordinate
   just above that height and real part between `3/4` and `0.99289` (the boundary there of the widest
-  region of 7.3, `R₀ = 4.896`), which no statement here excludes, would make `1/ζ` unbounded near
-  `σ + i·3 000 175 332 800` for such `σ`, which is why the range stops half a unit below the height.
+  region stated here, `R₀ = 4.896`), which no statement here excludes, would make `1/ζ` unbounded
+  near `σ + i·3 000 175 332 800` for such `σ`, which is why the range stops half a unit below the
+  height.
+
+### 7.11 The region with `R₀ = 4.896`
+
+Prove the region with `R₀ = 4.896` for `t ≥ 3`, in the form with `>`: no zero with `t ≥ 3` and
+`β > 1 − 1/(4.896 log t)` (Bellotti, Trudgian and Yang, Theorem 1, `bellottitrudgianyang2026`
+line 67, an unrefereed preprint), given `RH(3·10¹²)`, `BrentPlattTrudgianRecord` and the records
+`HiaryRecord`, `PatelRecord` and `YangRecord` of 7.4: their Lemma 1 for `3 ≤ t ≤ exp(76.47)` from
+`RH(3·10¹²)`, and the Littlewood-type region 7.4 above. In the predicate of 7.3a: under these
+hypotheses, *ClassicalZeroFreeRegion* holds at every `R > 4.896` with `t₀ = 3`.
+
+*Needs:* 0.4, 0.4b (`BrentPlattTrudgianRecord`, `HiaryRecord`, `PatelRecord`, `YangRecord`), 7.3a,
+7.4.
+
+**Checks.**
+
+- For `4.896`, the smallest constant of the chain of 7.3, no consequence of a smaller constant's
+  region gives the form with `≥`, and only the form with `>` is asserted (its boundary at
+  `|t| = 3·10¹²` is `σ = 0.9928907`).
 
 ### Examples
 

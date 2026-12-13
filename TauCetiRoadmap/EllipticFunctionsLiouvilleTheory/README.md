@@ -246,8 +246,7 @@ divisor: `f/g` has divisor `0`, so it has no poles and no zeros, and the first h
 constant, nonzero because `f` does not vanish off a discrete set.
 
 *Needs:* §1.1; Mathlib `IsZLattice.isCompact_range_of_periodic`,
-`Differentiable.apply_eq_apply_of_bounded`; for the alternative route §4.4 and Tau Ceti
-`TauCeti.RiemannSurface.MeromorphicFunction.exists_algebraMap_eq_of_forall_ne_infty`.
+`Differentiable.apply_eq_apply_of_bounded`.
 
 ### 2.2 Liouville's second theorem
 
@@ -326,8 +325,7 @@ holomorphic map to the sphere, and Tau Ceti's
 have the same multiplicity sum; the fibre multiplicity at a point is the order of `f − c` there, or
 minus the order of `f` at a pole.
 
-*Needs:* §§1.1–1.2, 2.1–2.2; Tau Ceti `TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt`;
-for the alternative route §4.4 and Tau Ceti `TauCeti.RiemannSurface.fiberMultiplicitySum_eq_degree`.
+*Needs:* §§1.1–1.2, 2.1–2.2; Tau Ceti `TauCeti.Contour.residue_logDeriv_eq_meromorphicOrderAt`.
 
 ### 2.4 Abel's condition
 

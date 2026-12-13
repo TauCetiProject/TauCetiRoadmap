@@ -254,7 +254,7 @@ and `E_YM=∫|F_𝔄|²_B=8π²κ`. On manifolds with ends κ is the relative tr
 stated end lifts, not automatically an integer. Derive both the factor 2 between the spatial and the
 four-dimensional curvature norms and the perturbation correction (§3.2). Choose the determinant-one
 deck generator using the mapping-torus bundle with κ = 1, and prove that it lowers the real CS lift
-by 1 and contributes +8 to the ASD path index (§3.3). Derive the obstruction and half-period law for
+by 1. Derive the obstruction and half-period law for
 the chosen extended gauge transformation separately (§10.3). A sign in a cited source with the
 opposite gauge convention is transported through these definitions.
 
@@ -267,13 +267,12 @@ opposite gauge convention is transported through these definitions.
   `E_YM=8π²κ` and `E_flow=(1/(4π²))∫|∂_sA|²_B=κ`; this is the factor 2 between the spatial and the
   four-dimensional norms. The charge-one instanton on `S⁴` has `E_YM=8π²`.
 - Deck generator: a determinant-one gauge transformation of degree one on `Y` is the clutching map of
-  the mapping-torus bundle over `S¹×Y` with `κ=1`; the CS lift drops by exactly 1 and the ASD path
-  index along it is `8κ=8`, so the relative grading is `ℤ/8`; the half-period extended-gauge path of
-  §10.3 carries `κ=1/2` and index 4.
+  the mapping-torus bundle over `S¹×Y` with `κ=1`; the CS lift drops by exactly 1; the half-period
+  extended-gauge path of §10.3 carries `κ=1/2`.
 
 *Needs:* §0.3; CharacteristicClasses C3.3 (integral Pontryagin classes) and C4.1–C4.2 (Pontryagin
 forms and their integral comparison); DifferentialGeometry Layer 5 (Stokes) and Layer 6 (de Rham
-classes); §3.3 for the index clause; Donaldson §§2.5.2–2.5.3 (pp. 16–23).
+classes); Donaldson §§2.5.2–2.5.3 (pp. 16–23).
 
 ### 0.5 Coefficient and grading scopes
 
@@ -300,8 +299,8 @@ Rational operations μ = −p₁/4, their integral multiples and integer-valued 
 Mathlib's smooth vector bundles and their smooth sections (`ContMDiffSection`); SmoothBundlesConnections
 B1.3, B2.5, B3.1–B3.3, B4.1–B4.2 and B5.2; DifferentialGeometry Layers 5–6; ComplexKahlerGeometry K5a
 §5.1; CharacteristicClasses C3.2, C3.3, C3.5 and C4.1–C4.2; AlgebraicTopology §§6.3–6.4. Of later
-layers, only the index clause of §0.4 uses §3.3, and the extended-gauge half-period law of §0.4 is
-completed in §10.3.
+layers, the extended-gauge half-period law of §0.4 is completed in §10.3; the index contribution of
+the deck generator is proved in §3.3.
 
 ## Layer 1: nonlinear gauge completions and quotient topology
 
@@ -550,7 +549,8 @@ from the symbol and index comparison (Donaldson–Kronheimer Chapter 4; Donaldso
 tube version), retaining the stabilizer and obstruction spaces in the index. The cylindrical and
 cobordism end corrections come from the relative spectral-flow and Fredholm gluing problem; the
 closed formula does not supply them by omission. Define the relative degree by the path index modulo
-8, and prove independence of the path through the gauge-period and index calculation of §0.4
+8, prove that the deck generator of §0.4 contributes +8 to the ASD path index, and prove
+independence of the path through the gauge period of §0.4 and that index calculation
 (Donaldson §3.3.2, p. 64). A trajectory contributes to the differential when its unquotiented index
 is 1 and its translation quotient is zero-dimensional; prove the homological convention
 |β| = |α| − 1. The degree-four extended-gauge action induces the folded ℤ/4 grading only after its
@@ -1329,8 +1329,8 @@ embedded ones without this input.
 
 - A sphere class of Chern number 2 has Maslov index `2·2=4` and `Ω`-area `2/4=1/2`, since
   `c₁(M(P,δ))=4[Ω]`; this is the action drop of the half-period `J` of §10.3, of path index 4, and
-  under the unnormalized pairing the same class has area `4π²·(1/2)=2π²`. Consistently with §0.4, a
-  charge-one instanton has index 8 and action drop 1, twice both numbers.
+  under the unnormalized pairing the same class has area `4π²·(1/2)=2π²`. Consistently with §§0.4
+  and 3.3, a charge-one instanton has index 8 and action drop 1, twice both numbers.
 - `Ω(a,*a)=−(1/(4π²))∫tr₂(a∧*a)=(1/(4π²))∫B(a∧*a)=(1/(4π²))‖a‖²_B>0` for `a≠0`, and `Ω(*a,*b)=Ω(a,b)`
   since `*` is a rotation on the one-forms of a surface and `**=−1` there; so `J=*` is
   `Ω`-compatible with `J²=−1`.
@@ -1580,17 +1580,17 @@ Use a Laurent variable U, distinct from the point operation u, acting by
 
     U : (i, A_h) ↦ (i+4, A_h + 1/2),   C̄_G = ⊕_(α in the finite folded set) ℤ[U,U⁻¹] ⊗ o_α̃.
 
-Derive this normalization from Layer 0. Its determinant-one deck T is the **forward path** α̃ → Tα̃ of
-charge 1 and ASD path index +8, whose target action is lower by 1. Since a path index is the
-difference of the Floer gradings of its endpoints, the generator Tα̃ has grading i(α̃) − 8; the path's
-+8 is not the grading shift of the target generator. Choose the half-period extended-gauge path J
-with charge 1/2, path index 4 and action drop 1/2. Prove J² = T on the period cover, with its
-determinant and orientation-line action; this is not an equality of arbitrary full gauge
-transformations. Thus the source's upward-action variable is U = J⁻¹, and **U² = T⁻¹** on this cover
-(Daemi–Fukaya–Lipyanskiy, *Atiyah–Floer*, §7.1, pp. 83–84, and Definition 7.4, p. 85). Transport CS_h
-and its perturbation normalization through the source's tr₂, energy and surface-form conventions.
-Retain the nonautonomous error integral for continuation (§3.2). A variable name alone fixes none of
-these signs.
+Derive this normalization from Layer 0, with the deck path's ASD index from §3.3. Its determinant-one
+deck T is the **forward path** α̃ → Tα̃ of charge 1 and ASD path index +8, whose target action is
+lower by 1. Since a path index is the difference of the Floer gradings of its endpoints, the generator
+Tα̃ has grading i(α̃) − 8; the path's +8 is not the grading shift of the target generator. Choose the
+half-period extended-gauge path J with charge 1/2, path index 4 and action drop 1/2. Prove J² = T on
+the period cover, with its determinant and orientation-line action; this is not an equality of
+arbitrary full gauge transformations. Thus the source's upward-action variable is U = J⁻¹, and
+**U² = T⁻¹** on this cover (Daemi–Fukaya–Lipyanskiy, *Atiyah–Floer*, §7.1, pp. 83–84, and
+Definition 7.4, p. 85). Transport CS_h and its perturbation normalization through the source's tr₂,
+energy and surface-form conventions. Retain the nonautonomous error integral for continuation (§3.2).
+A variable name alone fixes none of these signs.
 
 Define the differential by counting each rigid trajectory in its path class and transporting the
 input lift to the corresponding output lift. Prove its finite support as a Laurent expression, its
@@ -1623,8 +1623,8 @@ construction; U is never identified with μ or with its point-projector polynomi
   complex; the second identification needs the free `J` action on generators secured in §2.3.
 
 *Needs:* §§10.1–10.2 (the signed mixed map); §§5.1–5.2 (the folded and determinant-one complexes);
-§0.4 (the deck generator and the CS lift); §3.2 (the nonautonomous energy integral); §9.4 (the strip
-lift via caps); Mathlib `LaurentPolynomial`, `LaurentPolynomial.C`, `LaurentPolynomial.T`,
+§0.4 (the deck generator and the CS lift); §3.3 (the ASD path index of the deck); §3.2 (the
+nonautonomous energy integral); §9.4 (the strip lift via caps); Mathlib `LaurentPolynomial`, `LaurentPolynomial.C`, `LaurentPolynomial.T`,
 `LaurentPolynomial.eval₂`, `LaurentPolynomial.isLocalization`; Daemi–Fukaya–Lipyanskiy,
 *Atiyah–Floer*, §4.4 (p. 53), §7.1 (pp. 83–84) and Definition 7.4 (p. 85).
 

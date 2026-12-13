@@ -567,8 +567,9 @@ In `Suggested.lean`: `genus`.
   `(ℓ − 1)/2` cusps, all of width `ℓ`, forming one orbit; `C_s⁺(ℓ)` has one rational cusp and
   one orbit of size `(ℓ − 1)/2`.
 
-*Needs:* 1.1; the action is pure finite group theory. The identification with the geometric
-cusps of `X_H` and their residue fields is Layer 5.1.
+The identification with the geometric cusps of `X_H` and their residue fields is Layer 5.1.
+
+*Needs:* 1.1; the action is pure finite group theory.
 
 `rationalCusps`, `cuspOrbits` and `cuspField` have no declaration in `Suggested.lean`, whose
 `Cusps H` is the `⟨T⟩`-orbit set of 1.1; their definitions above (for `IsFullDet H` only) and
@@ -1701,7 +1702,7 @@ arithmetic with Layers 0–4.
   (`G = ±H'`) has `[±G : ±H'] = 1`, so it induces an isomorphism `X_{H'} ≅ X_{±H'}` (the knowl
   `modcurve.modular_cover`).
 
-*Needs:* 1.1–1.5; MC2 §§5.10–5.12, 5.15, 6.1, 6.3, 8.3.
+*Needs:* 1.1–1.5; ModularCurvesPartII §§5.10–5.12, 5.15, 6.1, 6.3, 8.3.
 
 **Checks.**
 
@@ -1764,7 +1765,7 @@ Let `K` be a number field and `IsFullDet H`.
   prefix of the **maximal** modular curve `X_{H_E}` (coarse version `X_{±H_E}`) on which `E`
   defines a rational point, the knowls `columns.ec_curvedata.adelic_*` verbatim.
 
-*Needs:* 3.2–3.5, 5.1; MC2 §9.7, §5.16; EC Layer 5 (twists as `H¹(G_K, Aut)`).
+*Needs:* 3.2–3.5, 5.1; ModularCurvesPartII §§9.7, 5.16; EC Layer 5 (twists as `H¹(G_K, Aut)`).
 
 **Checks.**
 

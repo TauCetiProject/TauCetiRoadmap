@@ -520,7 +520,7 @@ The two finite products exhibit different orientations: D at order two is 1+x, w
 
 ### Dependencies
 
-This layer consumes Layer 0, the Bloch and finite-K-theory suppliers, complex and p-adic-independent Pochhammer analysis, and Chebotarev. Its conditional numerical comparison consumes a single eta value but does not consume Nahm asymptotics as a construction input. The all-order Chern torsors use the early étale construction directly; they remain available at the orders excluded from finite-regulator descent. The normalization diagram and torsor coherence are named prerequisites of Layer 3, not silently settled by local numerical tests.
+This layer consumes Layer 0, the Bloch and finite-K-theory suppliers, complex and p-adic-independent Pochhammer analysis, and Chebotarev. Its conditional numerical comparison consumes a single eta value but does not consume Nahm asymptotics as a construction input. The all-order Chern torsors use the early étale construction directly; they remain available at the orders excluded from finite-regulator descent. The normalization diagram and torsor coherence are named prerequisites consumed by Layer 3, not silently settled by local numerical tests.
 
 ## Layer 2: arithmetic Habiro rings
 
