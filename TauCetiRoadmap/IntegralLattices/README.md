@@ -2686,8 +2686,8 @@ Quadratic Forms Layers 4–6, over its Tau Ceti foundations (`QuadraticForm.Loca
 V.3.3; Milnor–Husemoller,
 Chapter II).
 
-**Characteristic signature and the general signature-neighbour corollary, after the odd
-theorem** (Serre, V.2.1 Theorem 2 with its corollaries, proved there through the same odd
+**Characteristic signature and the general signature-neighbour corollary, after the odd theorem**
+(Serre, V.2.1 Theorem 2 with its corollaries, proved there through the same odd
 classification; Milnor–Husemoller, Chapter II). For any unimodular `L`, of either parity and any
 signature `(r, s)`, and any characteristic `w`, let `J = L ⊕ W` with `W = ⟨1⟩ ⊕ ⟨−1⟩`: it is odd,
 unimodular and indefinite, of signature `(r + 1, s + 1)`. The vector `(w, 1, 1)` is characteristic
