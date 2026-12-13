@@ -2746,8 +2746,8 @@ finiteness of `nonmaximalPrimes A` only); JC; `HyperellipticCurves`; `SatoTateGr
 
 ModularIwasawaMainConjectures uses 2.2's lifting theorem for `SL₂(ℤ_p)`, `p ≥ 5`, in its §3.6, to
 obtain the full `p`-adic image of an elliptic curve from a surjective residual image.
-KatoEulerSystems uses 4.3, surjectivity onto `GL₂(ℤ_ℓ)` for all but finitely many `ℓ`. The
-LMFDB-facing roadmaps on curves and Galois images (`HyperellipticCurves`, `SatoTateGroups`,
+
+The LMFDB-facing roadmaps on curves and Galois images (`HyperellipticCurves`, `SatoTateGroups`,
 `CanonicalModelsAndGonality`) leave the Galois images of genus-two Jacobians (Layer 7) and the
 arithmetic of `X_H` (Layer 5) to this roadmap.
 

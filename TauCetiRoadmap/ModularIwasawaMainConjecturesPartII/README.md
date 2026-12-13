@@ -805,18 +805,23 @@ of KatoEulerSystems §§7.2 and 7.9. This gives Bloch–Kato Selmer
 finiteness over finite abelian extensions at noncentral critical twists
 and at central character components with nonzero critical value
 (Kato Theorem 14.2 and §§15.15–15.17). Apply the same inputs to the
-finite-order twists that occur in §7.9, including those for CM modular
+finite-order twists that occur in KatoEulerSystems §7.9, including those for CM modular
 abelian factors. At weight two this gives Corollary 14.3 for the CM
 factors and the CM case of finite generation over every fixed
 cyclotomic tower of Theorem 14.4, using Rohrlich nonvanishing and the
-torsion and rank argument of KatoEulerSystems §7.9.
+torsion and rank argument of KatoEulerSystems §7.9. The bound also
+supplies Theorem 12.5(3) in Kato §14.13 for CM forms. Apply that
+specialization argument as in katoTamagawaBound (KatoEulerSystems §7.9)
+to obtain Theorem 14.5(1)–(2) in the CM case, with its stated L-value
+hypotheses.
 
 For a good ordinary CM newform, the same canonical bound supplies
 the CM input of KatoEulerSystems §7.3a. Apply its ordinary regulator
 and local-condition comparison to obtain torsion of the ordinary
 Selmer dual and the rational height-one bound in the fixed good-period
 normalization (Kato Theorem 17.4 and §17.13). This includes the CM case
-of ModularIwasawaMainConjectures §0.3(2).
+of ModularIwasawaMainConjectures §0.3(2). At odd good ordinary primes
+this also discharges the CM input to its §3.9.
 
 *Needs:* §§7.8–7.9, 8.4; KatoEulerSystems §§7.2, 7.3a, 7.9;
 ModularIwasawaMainConjectures §0.3 for the ordinary Selmer convention.
@@ -830,6 +835,10 @@ For the congruent-number curve `y² = x³ − x` (32.2.a.a), `p = 2`, `f = (1 + 
 Layers 0–4, 6 and 7; NonordinaryCMSpecialValues §§2.4, 2.6; KatoEulerSystems §§4.2, 5.1, 5.3, 7.2, 7.3a, 7.9; ModularIwasawaMainConjectures §§0.1, 0.3, 0.6, 0.7; SelmerIwasawaCohomology §§3.7, 3.15; PadicMeasuresIwasawaAlgebras §4.6.
 
 ## Downstream consumers
+
+Section 8.7a supplies the CM cases of the elliptic conclusions in KatoEulerSystems §§7.3 and
+7.9, the rank-zero application of EllipticCurveModularityPartII §6.0e, and torsion of the
+ordinary Selmer dual for the CM case of ModularIwasawaMainConjectures §3.9.
 
 The rank-zero `p`-converse for CM elliptic curves and CM newforms at every prime, and its congruent-number and cube-sum applications (CMRankZeroConverse), use the rational equivariant main conjecture of §6.2, the contained-case descent of §7.6, the generator identification of §7.8 and Kato's main conjecture of §8.6 with the dictionary of §8.7. The Eisenstein-prime anticyclotomic arguments of Castella–Grossi–Lee–Skinner use §§5.4–5.5.
 
@@ -946,6 +955,9 @@ Layer 1 (integral norm, trace and Coleman interpolation over `O[[T]]`, `p = 2` i
 §2.1 (Kato's CM theta function `aθ_E` for `a` prime to 6: uniqueness, `(c)θ_E = cθ_E`, the norm law along `O_K`-linear isogenies whose kernel meets `E[a]` trivially, and (15.4.3)–(15.4.4)); §2.2 (canonical CM pairs of modulus `f`, their base change and Artin action; the standard elliptic units `a z_f = aθ_E(α)⁻¹` for `a` prime to `6f`, their unit property and norm compatibility in the `p`-tower; Kronecker's limit formula); §2.3 (the zeta element `z_{p∞f} ∈ H¹_{p∞f}(ℤ_p(1)) ⊗ Q(Λ)`, its independence of `a`, the integrality of `(N(a) − σ_a)·z_{p∞f}` and the finite-layer Kronecker formula (15.6.5)); §2.4 (the realizations `V_L(ψ)`, `V_{L_λ}(ψ)`, `S(ψ)`, `per_ψ` and the de Rham comparison, in the cohomological convention, for type `(−r, 0)` and every `r ≥ 1`); §2.5 (the height-one explicit reciprocity law in the form Kato applies); §2.6 (Kato's Proposition 15.9 and the smoothed period formula (15.9.1)–(15.9.2)). All of these are stated for every prime `p`. The supplier uses ordinary absolute values and an explicit factor 2; here `log(uū) = 2 log|u|_ordinary`, so its formulas and generators are unchanged.
 
 ### From KatoEulerSystems
+
+§0.0 supplies the theta unit with divisor `c²[0] − [c]⁎[0]`, its distribution and
+isogeny norm laws, and its Tate expansion.
 
 §4.2 (nonvanishing of twisted critical values: for every sign and every character component of `G_∞`, infinitely many finite-order characters `χ` of `p`-power conductor with `L_{{p}}(f*, χ, k − 1) ≠ 0`, through Jacquet–Shalika for `k ≥ 3` and Rohrlich for `k = 2`), §5.1 (the rational zeta morphism `γ ↦ z_γ(f)`, its conjugation law `z_{ιγ} = −σ_{−1}z_γ`, and `Z(f)` as the `Λ_ℚ`-span of its values) and §5.3 (critical interpolation `Σ_σ χ(σ) per_f(ω_{γ,r,n}^σ)^± = (2πi)^{k−r−1}L_{{p}}(f*, χ, r)γ^±`). Its §4.4 deduces CM rank one and torsion-freeness from the degree-two vanishing established in §7.8 here. Its §7.2 transfers the rational elliptic-unit bound under the span comparison of §8.4 here; §7.9 here also gives the integral condition-(b) variant. Its §§7.3a and 7.9 give the conditional applications used in §8.7a here.
 

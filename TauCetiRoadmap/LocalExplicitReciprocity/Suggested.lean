@@ -1,9 +1,10 @@
 module
 
 /-!
-# LocalExplicitReciprocity
+# LocalExplicitReciprocity: target signatures
 
-The headline formula in §LER.2.2 requires filtered de Rham period rings with
-connection over imperfect residue fields and the torsion-frame regulator on
-norm-compatible Milnor symbols. The pinned libraries lack these carriers.
+The roadmap is README.md. The headline formula in §LER.2.2 needs filtered de Rham
+period rings with connection over imperfect residue fields and the torsion-frame
+regulator on norm-compatible Milnor symbols. This file has no declarations because
+the pinned libraries lack those carriers.
 -/

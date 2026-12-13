@@ -7,10 +7,10 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Galois.Basic
 # KatoEulerSystems: target signatures
 
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib and Tau Ceti APIs. The image theorems of §4.7 are
-imported, not stated: the openness of the p-adic image of a non-CM elliptic curve at every
-prime is NoncommutativeAndEquivariantIwasawa §4.0, and its surjectivity for all but finitely
-many primes follows in §4.7 from §4.1 and the Weil pairing. The elliptic cases of §7.9 are statable:
+theorems against the pinned Mathlib and Tau Ceti APIs. Section 4.7 uses
+NoncommutativeAndEquivariantIwasawa §4.0 for openness of the p-adic image of a non-CM
+elliptic curve at every prime. It deduces surjectivity over ℚ at all but finitely many
+primes from §4.1 and the Weil pairing. This file gives only the elliptic signatures of §7.9:
 finite generation over every fixed cyclotomic tower, and finiteness of the Mordell–Weil
 χ-part over cyclotomic fields when the continued twisted L-function is nonzero at 1, whose
 case m = 1 is finiteness of rational points at analytic rank zero (the elliptic instance of

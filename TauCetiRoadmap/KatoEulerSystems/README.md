@@ -1559,7 +1559,7 @@ cyclotomic submodule has nonzero localization at the generic point of
 every rational character component. In each component use the infinitely
 many nonzero specializations of §4.2 and the reciprocity formula of
 §3a.4, allowing the moment and smoothing choices of §2.1. On each sign
-choose an admissible pair of a moment and a label whose Betti period is
+choose a pair of a moment and a label allowed in §2.1 whose Betti period is
 nonzero, using the Ash–Stevens spanning theorem (Kato Theorem 13.6)
 and the modular-symbol generators of ModularSymbolsPadicLFunctions §0.2.
 A nonzero
@@ -1768,7 +1768,7 @@ Let E/ℚ be an elliptic curve without complex multiplication: every endomorphis
 is multiplication by an integer. The image at every prime is open by
 `NoncommutativeAndEquivariantIwasawa` §4.0, applied to Tau Ceti's
 `WeierstrassCurve.tateModuleGaloisRepresentation`. For almost every prime,
-apply `integralImage_almostAll` (§4.1) to the attached rational weight-two
+apply integralImage_almostAll (§4.1) to the attached rational weight-two
 newform, using the Tate-module comparison of EllipticCurveModularity
 R29.4–R29.6. The Tate twist is trivial on the cyclotomic kernel. The resulting
 image contains `SL₂(ℤ_p)` in an integral basis, and the determinant is
@@ -2885,11 +2885,14 @@ level dividing N (Diamond–Shurman, *A First Course in Modular Forms*, Theorem 
 is simple over ℚ because its endomorphism algebra over ℚ is the field `K_f` (Ribet, Math. Ann.
 253 (1980)), and by Poincaré reducibility a quotient is isogenous to a product of simple
 factors. Let K and χ be as above with `L(A,χ,1) ≠ 0`, where `L(A,χ,s)` is the product of the
-`L(f^σ,χ,s)` over the newform constituents and their Galois conjugates. Then `A(K)^(χ)` is
-finite. For every prime p such that each constituent is admissible over K at every place above
-p, `Sel_(p^∞)(A/K)^(χ)` is finite; this holds for all but finitely many p, and for every p when
-A is an elliptic curve. If no constituent has complex multiplication, `Sel_(p^∞)(A/K)^(χ)` is
-zero for all but finitely many p. Proof: finiteness of Selmer groups and of Mordell–Weil χ-parts
+`L(f^σ,χ,s)` over the newform constituents and their Galois conjugates. At each coefficient
+prime used in the proof, the CM inputs are the degree-two vanishing of §4.4 and the elliptic-unit
+bound and comparison of §7.2 for each CM constituent. If there is a prime p at which every
+constituent is admissible over K at all places above p and the CM inputs hold, then
+`A(K)^(χ)` is finite. For every prime p satisfying these conditions,
+`Sel_(p^∞)(A/K)^(χ)` is finite. Admissibility holds for all but finitely many p, and for every p
+when A is an elliptic curve. If no constituent has complex multiplication, the Selmer group
+is zero for all but finitely many p. Proof: finiteness of Selmer groups and of Mordell–Weil χ-parts
 is invariant under isogeny; `V_p(A_f)` is the sum over `λ | p` of the arithmetic
 representations of f of `AutomorphicGaloisRepresentations` §6.1, a decomposition preserving
 the `K_f`-action. In the cohomological convention of the Conventions, the arithmetic
@@ -2999,7 +3002,10 @@ the unconditional CM instance of the signature uses the inputs
 from ModularIwasawaMainConjecturesPartII §8.7a.
 
 Prove katoTamagawaBound (Kato Theorem 14.5, pp. 236–237). Let `1 ≤ r ≤ k−1`, `(f,λ)` admissible
-and T a stable lattice of `V_λ(f)(r)`; if `r = k/2` assume `L(f,k/2) ≠ 0`.
+and T a stable lattice of `V_λ(f)(r)`; if `r = k/2` assume `L(f,k/2) ≠ 0`. For a CM form,
+parts (1) and (2) assume the degree-two vanishing of §4.4 and the elliptic-unit bound and
+comparison of §7.2, as in blochKatoSelmer_finite. ModularIwasawaMainConjecturesPartII §8.7a
+discharges these CM inputs.
 
 1. `H²(ℤ[1/p],T)` is finite and `H¹(ℤ[1/p],T)` has O-rank one.
 2. If `r > k/2` assume also `L_({p})(f,k−r) ≠ 0`. For γ with `γ^± ≠ 0`, `± = (−1)^(r−1)`, the image
@@ -3094,12 +3100,10 @@ ModularIwasawaMainConjecturesPartII §8.7a for CM curves.
 reciprocity law and cyclotomic bounds of §§0.0, 3a.3–3a.4, 4.2b, 4.4–4.4a and 7.3a.
 `EllipticCurveModularityPartII` §6.0e uses the weight-two labelled classes
 of §2.0 and their reciprocity law of §3a.4 for its rank-zero application.
-`CompletedCohomologyAndLocalGlobalCompatibility` §2.6 compares its source
-coefficient descent with the integral moment of §2.3.
 `ModularIwasawaMainConjecturesPartII` §§7.8–7.9 and 8.4–8.6
 supplies the CM instances of the structural and bound hypotheses. Its
 §8.7a applies the conditional statements to obtain the unconditional
-CM finiteness and ordinary Selmer results.
+CM finiteness, Theorem 14.5(1)–(2), and the ordinary Selmer results.
 `EulerSystemsAndKolyvaginSystems` supplies the general Euler-system bounds;
 §§2.1 and 4.3 supply the classes and verify the hypotheses in Kato's setting.
 
@@ -3154,8 +3158,10 @@ treat the canonical zeta morphism and its cohomological bound.
 
 Openness of the p-adic image of a non-CM elliptic curve over a number field at every p,
 including `p = 2, 3`, is `NoncommutativeAndEquivariantIwasawa` §4.0, and the surjectivity of
-that image for all but finitely many p follows in §4.7 from §4.1 and the Weil pairing. The
-finiteness of `A_f(ℚ)` for a weight-two newform f with trivial character and `L(f,1) ≠ 0`,
+that image for all but finitely many p over ℚ follows in §4.7 from §4.1 and the Weil pairing.
+AdelicImagesAndModularCurves §4.3 gives the surjectivity theorem over an arbitrary number field.
+
+The finiteness of `A_f(ℚ)` for a weight-two newform f with trivial character and `L(f,1) ≠ 0`,
 in particular of `E(ℚ)` when `L(E,1) ≠ 0`, is a downstream application in `EllipticCurveModularityPartII` §6.0e. Section 7.9
 keeps Kato's general theorem, over every finite abelian K, for the χ-parts of Selmer and
 Mordell–Weil groups at every admissible p, for arbitrary nebentypus and every critical

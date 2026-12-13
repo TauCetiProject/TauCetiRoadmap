@@ -155,7 +155,7 @@ with the Milnor transfer for finite extensions and Galois
 corestriction. Use the rational-function residue construction of
 the Bass–Tate transfer and the corresponding compatibility of
 Galois residues with cup products and corestriction (Gille–Szamuely,
-first edition, Proposition 7.5.5). For a finite
+first edition, Corollary 7.5.4 and Proposition 7.5.5). For a finite
 étale algebra sum the transfers into each target factor.
 
 Cup the symbol, in order, with the degree-zero frame monomial
@@ -203,9 +203,9 @@ multiplication by `p` on `G`. For the triple of §LER.2.1 take units `θ_{i,n} �
 `N_p θ_{i,n+1} = θ_{i,n}`. The ordered symbols
 `u_n = {θ_{1,n}(e_{1,n}), …, θ_{h,n}(e_{h,n})}` are to be proved norm compatible.
 For `m ≥ 1` and a basis `ω` of `coLie(G)`, prove the displayed
-formula with an overall sign `ε ∈ {1, −1}` determined by the
-comparison maps and written order of §LER.2.1. Derive this sign
-from those maps, with `ε = +1` in relative height one. Compare
+formula with `ε ∈ {1, −1}` in place of the printed `(−1)^(h−1)`.
+Derive `ε` from the comparison maps and written order of §LER.2.1,
+with `ε = +1` in relative height one. Compare
 the derived sign with the two source conventions described below.
 Theorem 4.3.1 prints
 
@@ -289,9 +289,10 @@ roadmaps.
 
 ## References
 
-- Philippe Gille and Tamás Szamuely, *Central Simple Algebras and
-  Galois Cohomology*, first edition, Cambridge University Press, 2006,
-  Proposition 7.5.5, p. 211 (Milnor norms and Galois corestriction).
+- Philippe Gille and Tamás Szamuely, [*Central Simple Algebras and
+  Galois Cohomology*](https://www.math.ens.psl.eu/~benoist/refs/Gille-Szamuely.pdf#page=225),
+  first edition, Cambridge University Press, 2006, Corollary 7.5.4 and
+  Proposition 7.5.5, pp. 211–212 (residues and compatibility of Milnor norms with Galois corestriction).
 
 - Kazuya Kato, *Generalized explicit reciprocity laws*, Adv. Stud. Contemp.
   Math. (Pusan) 1 (1999), 57–126. Section and equation numbers follow the
