@@ -1,13 +1,13 @@
 # Roadmap: congruence and Galois laws for modular categories
 
-Prove the general congruence, cyclotomic rationality and signed-permutation
+**Summary.** Prove the general congruence, cyclotomic rationality and signed-permutation
 Galois theorem for every modular representation of a modular category.
 This supplies the general theorem used by quantum and finite-group
 specializations. Exact matrix certificates and abstract admissible modular
 data retain their separate owners: an abstract matrix datum is not thereby
 realized by a modular category.
 
-## Scope and conventions
+## Conventions
 
 Let k be an algebraically closed field of characteristic zero. Let A be a
 braided spherical fusion category over k with nonsingular modular S-matrix,
@@ -25,13 +25,19 @@ Use the Dong–Lin–Ng conventions
     p± = Σ_i d_i² θ_i^±1.
 
 The trace is on the actual tensor product in the displayed double braiding.
-Let N be the Frobenius–Schur exponent; prove N = ord(Θ) and N ≥ 1.
+Let N be the uniform Frobenius–Schur exponent: the least positive n
+such that ν_n(V) = d(V) for every object V. Use the existing
+`TauCeti.frobeniusSchurIndicator` for these ordinary higher indicators.
+Existence, equivalence with the individual-exponent formulation and
+N = ord(Θ) are targets of §0.3, with N ≥ 1. The definition follows
+[NS10] §5 after Corollary 5.6, not a finite truncation of indicators.
 Let Γ(L) be the kernel of reduction SL₂(ℤ) → SL₂(ℤ/Lℤ).
 The least such L for a representation kernel is its congruence level.
 Write the generators as s = [[0,-1],[1,0]], t = [[1,1],[0,1]].
 
-A modular representation is any ordinary lift ρ of the actual projective
-modular representation of A. Put s_ρ = ρ(s), t_ρ = ρ(t), and n = ord(t_ρ).
+Define the actual projective action β_D : SL₂(ℤ) → PGL(k^I) by
+β_D(s) = [S_D] and β_D(t) = [Θ], using the generator relations of §0.1.
+A modular representation is any ordinary lift ρ of β_D. Put s_ρ = ρ(s), t_ρ = ρ(t), and n = ord(t_ρ).
 Keep N and n distinct. A finite-image representation of SL₂(ℤ), or a pair
 of finite-order generators satisfying its presentation, is not an input
 substitute for the modular-category realization.
@@ -40,19 +46,23 @@ substitute for the modular-category realization.
 
 ### 0.1 From the existing braided modular data
 
-For k = ℂ, consume BraidedFusionAndModularData §§1.1, 2.3 and 3.1–3.2
-and PivotalSpherical's actual spherical trace, duality and ribbon structure,
-under each supplier's stated field hypotheses. For general algebraically
-closed characteristic-zero k, prove here the corresponding finite trace,
-fusion/Verlinde, nonvanishing and modular-matrix comparisons on the actual
-categorical data. The complex supplier is only the complex specialization;
-it does not establish these general-k statements by itself. Use algebraic
-categorical identities without assuming an ordering or positive square root
-on k. Generic category and trace definitions retain their existing owners.
+Consume BraidedFusionAndModularData §3.3 for the actual S-matrix,
+character, Verlinde, nonvanishing and Gauss-sum identities over every
+algebraically closed characteristic-zero k, without a square root.
+PivotalSpherical §§2.1, 6.9 and 10.1 supply the actual spherical trace,
+nonvanishing and ribbon compatibility under their stated hypotheses.
+These generic categorical identities retain those owners. Here prove
+the convention adapter on their actual categorical data.
 Identify the same simple objects, dimensions, Gauss sums and charge
 conjugation. Its inverse-twist T convention must be converted explicitly:
 prove Θ = T⁻¹ and the first-index dual permutation relating S_D to its
-trace matrix. Prove the resulting ordered matrix identities
+trace matrix: S_D = C S, Θ = T⁻¹. If β_B(s) = [S] and
+β_B(t) = [T] is the supplier’s projective action, prove
+β_D = β_B ∘ ι, where ι(g) = jgj⁻¹ and j = diag(1,−1). Thus
+ι(s) = s⁻¹ and ι(t) = t⁻¹. Prove Γ(L) is stable under ι and
+the diagonal quotient word of Layer 4 is fixed by ι modulo n.
+Use S² = dim(A) C to identify [C S] = [S⁻¹]. Prove the resulting
+ordered matrix identities
 
     (S_D Θ)³ = p+ S_D²,
     S_D² = p+ p- C,
@@ -60,9 +70,14 @@ trace matrix. Prove the resulting ordered matrix identities
 
 Do not change the supplier's conventions or infer an ordinary lift from
 its projective generator equations alone. The finite order of the twist
-and its identification with the Frobenius–Schur exponent are categorical
-theorems to prove using the generalized-indicator construction.
-Source: [DLN] §1.3, printed pp. 2128–2129; [NS07] Theorem 7.7.
+and its identification with the Frobenius–Schur exponent are proved in 0.3,
+after constructing the indicators and center comparisons. They are not
+inputs obtained from a congruence theorem.
+Source: [DLN] §1.3, printed pp. 2128–2129, equation (1-6).
+
+*Needs:* BraidedFusionAndModularData §3.3; PivotalSpherical §§2.1, 6.9, 10.1;
+Tau Ceti `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`;
+Mathlib `Matrix.ProjGenLinGroup`, `CongruenceSubgroup.Gamma`.
 
 ### 0.2 All ordinary lifts
 
@@ -76,32 +91,130 @@ For every twelfth root x of unity, set
 Prove the generator relations and that every ordinary lift is of this
 form. Prove the character comparison, including ρ(s)² = x⁶C.
 The choices need not be unique; existence and coverage are the targets.
-The anomaly-free canonical lift is treated separately with p+ as the
-chosen square root. Source: [DLN] §§1.2–1.3, equations (1-2), (1-7), (1-8).
+When p+ = p-, prove the anomaly-free canonical lift is ζ = 1,
+ρ(s) = S_D/p+ and ρ(t) = Θ, with p+ nonzero and (p+)² = dim(A).
+No positive square root is selected over general k.
+Source: [DLN] §§1.2–1.3, equations (1-2), (1-7), (1-8).
+
+*Needs:* §0.1; Mathlib roots of unity and algebraic closedness;
+Tau Ceti `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`.
+
+### 0.3 Indicator foundations before congruence
+
+For an actual spherical fusion category C over k, consume
+PivotalSpherical §§6.9, 10.1 and 11.1–11.5 under their stated hypotheses
+for nonvanishing, the finite semisimple center, its canonical spherical/ribbon
+structure and coherent forgetful adjunction. These generic constructions
+retain that owner. Prove here the actual simple-label, trace and normalization
+comparisons and the needed general-k center modularity; the complex
+modularity supplier is only its complex specialization. Neither a bare
+braided equivalence nor the source's omitted naturality checks supply the
+required convention or ribbon/adjunction comparison.
+
+Construct Vᵐ for every integer m using the actual duality and unit maps,
+and the operators E_(m,l) on Hom_C(X,Vᵐ) for X in Z(C). Their indicators
+are ordinary linear traces on these finite Hom spaces. Prove
+
+    E_(m,k+l) = E_(m,k) E_(m,l) if kl ≥ 0 or m ≠ 0,
+    E_(m,m+l)(f) = E_(m,l)(f) ∘ θ_X⁻¹ if m ≠ 0.
+
+When m ≠ 0, prove invertibility and E_(m,mN) = id if θ_Xᴺ = id;
+the positive period is |m|N. Do not assign inverse or mixed-sign power
+laws to m = 0. Transport the construction through pivotal-preserving
+strictification, and retain the actual negative-power dual comparisons.
+
+Build the canonical center modular action from its matrix relations and
+prove indicator equivariance for every integer pair, before using any
+congruence-kernel conclusion. Prove existence of a common finite
+Frobenius–Schur exponent, compare the common exponent with the source's
+individual minima, and prove
+
+    FSexp(C) = ord(θ_Z(C)) = FSexp(Z(C)),
+    FSexp(A) = ord(Θ_A) for modular A.
+
+Use the actual center simple-pair/ribbon comparison for the second line.
+Prove center indicators and normalized center S entries lie in the actual
+embedded Q_N. Period |m|N alone gives a potentially larger field; it does
+not prove Q_N-rationality. Construct the finite-field restriction/extension
+maps used by trace-of-powers arguments, without embedding all of k into ℂ.
+This is the foundational cyclotomic construction used by 1 and 3, not the
+all-lift congruence result of 2 or an assumption of the Galois theorem of 4.
+
+Sources: [NS10] Definition 2.1, Lemmas 2.5 and 2.7, Theorem 5.4,
+Corollary 5.6 and Proposition 5.7, including the intervening paragraph
+extending the exponent/twist proof to algebraically closed characteristic-zero k;
+[NS07] Theorems 5.5 and 7.7 are originally over ℂ;
+[NSa] Theorem 5.1; [ENO] Proposition 2.9 and Remark 3.1;
+[Müger] Theorem 3.16, Corollary 5.6, Theorem 7.10 and Proposition 8.1.
+
+*Needs:* §0.1; PivotalSpherical §§2.1, 6.9, 10.1, 11.1–11.5;
+BraidedFusionAndModularData §§0.2, 1.2;
+Mathlib finite-dimensional linear traces, tensor products and cyclotomic fields;
+Tau Ceti `TauCeti.frobeniusSchurIndicator`.
 
 ## Layer 1: the projective congruence theorem
 
-Construct the generalized Frobenius–Schur indicators and the modular-group
-action used in [NS10], retaining the actual spherical category and its
-center comparisons. Prove that the kernel of the projective modular
-representation is a congruence subgroup of exact level N. This includes
+Consume 0.3's independently constructed indicators, center action,
+exponent and cyclotomic comparisons. Prove that the kernel of β_D, the actual
+projective modular representation is a congruence subgroup of exact level N. This includes
 containment of Γ(N) and the minimality argument, not only finite image.
 Source: [NS10] Theorem 6.8; [DLN] §1.3 and the proof of Theorem II(i).
-The center's canonical representation and cyclotomic field comparison
-are separate intermediate targets, with [NS10] Theorems 6.7 and 7.1.
+The canonical center congruence theorem is a separate intermediate target;
+[NS10] Theorem 7.1 is used later for all-lift rationality and finite image.
+
+For Γ(N)-invariance of indicators, construct the right-row equivalence
+relation on all integer pairs. Prove its stability and the two properties
+used by [SZ] §1.3: translation by the N-th unipotent power, and
+(m,l) equivalent to (m,kl) when k ≡ 1 mod N and the gcd is preserved.
+Supply the right-row/left-column adapter; transpose is not a group
+homomorphism. The orbit criterion says Γ(N)-orbits lie within each such
+relation's classes, not that an arbitrary relation equals the orbit partition.
+Handle the zero row and nonprimitive gcd reduction. For N = 1, prove the
+degree-one/unit-simple and actual canonical-center comparison; for N = 2,
+prove normalClosure(t²) = Γ(2) in SL₂(ℤ), including its central −I.
+Neither boundary may be replaced by the source's N > 2 arithmetic branch.
+
+Prove the correctly typed multiplication bridge of [NS10] Lemma 6.6:
+V = K_k(A), W = K_k(Z(A)), φ : V ⊗ V → W is the actual equivariant
+simple-pair map, and μ : V ⊗ V → V is Grothendieck multiplication.
+Use the form B([U_i],[U_j]) = δ_ij and the Hom-multiplicity indicators
+on W to prove (gz)(g̃z′) = zz′ on V. The printed statement's undeclared
+K_k(Z(C)) is not the carrier of ρ_A. Apply the bridge separately to the
+canonical center with its unit invariance and exponent normalization;
+then use the center tensor comparison and a nonzero contraction scalar
+for the general projective statement. The indicators are those of [NS10]
+§2, with equivariance in Theorem 5.4 and the summary [DLN] Theorem 5.1. Prove minimality for every positive
+L with Γ(L) in the respective kernel, by the actual translation/twist order.
+
+*Needs:* §§0.1, 0.3; Mathlib integer gcd, finite Chinese remainder theorem,
+tensor products and finite-dimensional bilinear forms.
 
 ## Layer 2: congruence kernels of every linear lift
 
 For an arbitrary positive-dimensional projective representation of SL₂(ℤ)
 whose kernel has exact congruence level L, prove every ordinary lift has
-congruence level m satisfying L | m | 12L. Prove the finite-quotient
-projective cocycle, its inflation under reduction, and the lifting lemmas.
+congruence level m satisfying L | m | 12L. Consume
+RepresentationTheory/InductionRestriction §7.2 for normalized factor sets,
+the class of a projective action and its vanishing/linearization criterion:
+`TauCeti.IsProjectiveRep`, `TauCeti.IsProjectiveRep.cohomologyClass`,
+`TauCeti.IsProjectiveRep.cohomologyClass_eq_zero_iff`,
+`TauCeti.IsProjectiveRep.exists_monoidHom_of_cohomologyClass_eq_zero` and
+`MonoidHom.exists_isProjectiveRep_toPGL_eq`. Preserve its chosen-basis
+and nonzero/faithful-scalar-action hypotheses for the intrinsic PGL class.
+Consume CohomologyOfGroups §6.4 for inflation. Here prove that the
+class of the composite under finite reduction is the inflation of the
+same class, and the specialized level and multiplier comparisons.
 The essential arithmetic input is the specified Schur-multiplier theorem
 for SL₂(ℤ/Lℤ): its second cohomology is trivial unless 4 | L, and the
-reduction from level 2L kills the inflation obstruction. Handle L = 1
+reduction from level 2L kills the inflation obstruction. The full
+multiplier input is [Beyl] Theorem 3.9; the 2-primary inflation
+vanishing is [Beyl] Corollary 3.10. [DLN] Theorem 2.1 supplies
+the reduction to the 2-primary computation, not a replacement proof
+of those two multiplier statements. Handle L = 1
 separately from the source's multiplier theorem stated for L > 1.
 
-Prove that the twelfth-root characters are trivial on Γ(12), and prove
+Prove that the twelfth-root characters are trivial on Γ(12), using
+Γ(12) ≤ SL₂(ℤ)′ ([Beyl] Lemma 1.13 as cited by [DLN]), and prove
 the level/order comparison of [DLN] Lemma A.1 for normal congruence
 subgroups, consuming the prime-in-progression theorem in its nonzero
 lower-left-entry case and treating triangular matrices separately.
@@ -116,6 +229,11 @@ Consume existing group cohomology, inflation, finite reduction and
 presentation carriers. The specialized multiplier computation and lift
 comparison are owned here; the general cohomology theory is not rebuilt.
 
+*Needs:* §§0.1–0.2; Layer 1; RepresentationTheory/InductionRestriction §7.2;
+CohomologyOfGroups §6.4; Mathlib congruence subgroups, roots of unity
+and primes in arithmetic progressions;
+Tau Ceti `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`.
+
 ## Layer 3: rationality in the actual lifted cyclotomic field
 
 For every lift, choose a primitive n-th root ζ_n in k and the actual
@@ -126,6 +244,9 @@ the same entrywise field statement. Prove compatibility with the
 twelfth-root character comparison and each lift's own n.
 Source: [NS10] Theorem 7.1; [DLN] Theorem II(ii).
 Finite level and eigenvalues alone do not supply this rationality proof.
+
+*Needs:* §§0.2–0.3; Mathlib cyclotomic intermediate fields, primitive
+roots and finite Galois restriction/extension maps.
 
 ## Layer 4: signed permutations and the square Galois action
 
@@ -143,9 +264,9 @@ prove the exact formula, with σ_a(ζ_n) = ζ_n^a,
     G_(σ_a) = t_ρ^a s_ρ t_ρ^b s_ρ t_ρ^a s_ρ⁻¹.
 
 Prove independence of the integer representative b and the corresponding
-group-element comparison in the finite quotient. Use 0.1's general-k
-Verlinde eigenvalue/character comparison for the same fusion coefficients;
-reuse the complex supplier only in its complex specialization. Prove
+group-element comparison in the finite quotient. Use BraidedFusionAndModularData §3.3 for the general-k
+Verlinde eigenvalue and exhaustive fusion-character comparison in the
+same simple basis, through the adapter of §0.1. Prove
 the generalized-indicator technical lemma, rather than assume it from
 an approximate matrix calculation. Source: [DLN] Theorem II(iii)–(iv),
 §4, Lemma 4.2 and its proof in §5.
@@ -155,7 +276,10 @@ for every modular category. Retain [DLN] Example 4.6 and Proposition 4.7:
 the additional unnormalized law is tied to the anomaly being a fourth
 root of unity. Do not drop the lift's scalar normalization.
 
-## Layer 5: exported comparisons and acceptance
+*Needs:* Layers 0–3; BraidedFusionAndModularData §3.3;
+Mathlib finite Galois groups, matrix inverses and signed permutation matrices.
+
+## Layer 5: exported comparisons
 
 Export the actual finite-quotient representation, the exact level, embedded
 cyclotomic entry witnesses, signed permutations and the square-action law
@@ -169,38 +293,69 @@ and check its remaining admissibility clauses. These four conclusions
 do not prove every item of its LiftConditions for an arbitrary abstract
 datum, a bound on all possible ranks, or completeness of an enumeration.
 
-| Construction input | Existing owner and exact use |
-| --- | --- |
-| Actual fusion, spherical trace, duality and ribbon data | PivotalSpherical and BraidedFusionAndModularData §§1.1, 2.3, 3.1–3.2 under their field hypotheses; the matrix-convention adapter and the needed general-k algebraic comparisons are owned here |
-| Group cohomology and inflation | CohomologyOfGroups; the finite-quotient multiplier and obstruction calculations of Layer 2 are owned here |
-| Modular-group presentation and reduction maps | BraidedFusionAndModularData §3.2 and ModularRepresentationCertificates §§1.1–1.2, 4.1–4.2; no reverse finite-image implication is used |
-| Cyclotomic fields, Galois automorphisms and exact finite matrices | Mathlib; actual field embeddings and simple-label entry witnesses are owned here |
+*Needs:* Layers 0–4.
 
-The generalized-indicator definitions, equivariance and NS congruence
-theorems are explicit construction targets in Layers 0–4. A citation to
-their external statements is not a claim of an implemented main supplier.
+## Scope and ownership
 
-Dependency order: 0.1 → 0.2; 0.1 → 1; 0.2 + 1 → 2;
-0.1 + 0.2 + the cyclotomic indicator comparison → 3;
-0–3 + the §5 indicator lemma → 4; 0–4 → 5.
-All construction roadmap suppliers must be on main before this roadmap
-merges. No downstream quantum, quasi-Hopf or classification target is
-a construction prerequisite, so the new general supplier introduces no
-reverse dependency. Analytic modular forms, VVMF reconstruction and
-numerical enumeration are not constructed here.
+This roadmap owns the modular-category convention adapter, generalized
+indicators and congruence/Galois proofs. BraidedFusionAndModularData §3.3
+owns the general-field modular-matrix identities. PivotalSpherical owns
+generic trace, fusion-center and adjunction constructions. Finite matrix
+certificates, abstract admissible modular data and categorical quantum
+specializations retain their separate owners. Analytic modular forms,
+VVMF reconstruction and numerical enumeration are outside this scope.
 
-Acceptance requires complete theorem statements for every ordinary lift,
-actual matrix/trace comparisons, exact minimal levels and all-γ laws,
-the finite-quotient and cyclotomic embeddings, and proofs of the named
-multiplier/indicator inputs. All implementation targets remain unproved;
-this roadmap has no Lean implementation or native verification claim.
+Dependency order: §0.1 → §0.2; §0.1 → §0.3; §0.3 → Layer 1;
+§0.2 + Layer 1 → Layer 2; §§0.2–0.3 → Layer 3;
+Layers 0–3 + the §5 indicator lemma → Layer 4; Layers 0–4 → Layer 5.
+The center action, exponent and center-rationality constructions precede
+the congruence conclusion, which supplies none of its own premises.
+Quantum, quasi-Hopf and abstract classification targets are downstream
+consumers, not construction prerequisites.
 
-## Sources and credits
+## Exact supplier contracts
+
+### From PivotalSpherical and BraidedFusionAndModularData
+
+PivotalSpherical §§2.1, 6.9, 10.1 and 11.1–11.5 supply actual traces,
+nonvanishing, ribbon compatibility, coherent forgetful adjunction and the
+finite spherical center under their stated hypotheses. BraidedFusionAndModularData
+§3.3 supplies the general-field matrix, character, Verlinde and Gauss-sum
+identities. Its §§0.2 and 1.2 supply central tensor functors and the
+pivot-free factorizability comparison. The general-k center modularity,
+actual label/ribbon comparisons and indicators in §0.3 are constructed here.
+
+### From RepresentationTheory/InductionRestriction and CohomologyOfGroups
+
+RepresentationTheory/InductionRestriction §7.2 supplies projective factor
+sets, their class and vanishing/linearization criterion, with its finite
+basis and nonzero/faithfulness requirements. CohomologyOfGroups §6.4
+supplies inflation. Layer 2 constructs the reduction/inflation compatibility,
+specialized SL₂ multipliers and level bookkeeping, without duplicating those
+generic classes or their lifting criterion.
+
+### From Mathlib and Tau Ceti
+
+The pinned `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`
+and Mathlib `CongruenceSubgroup.Gamma` supply the general-field generator
+presentation and finite reduction carriers. Mathlib supplies cyclotomic
+fields, primitive roots, finite Galois automorphisms and exact matrices;
+Layers 3–4 construct their actual embeddings and entry witnesses in the
+categorical simple basis. `TauCeti.frobeniusSchurIndicator` supplies the
+ordinary higher indicator used in the uniform exponent definition.
+ModularRepresentationCertificates §§1.1–1.2 and 4.1–4.2 use ℂ and are
+consumed only in that specialization, never as a general-k carrier.
+
+## References
 
 - [DLN] C. Dong, X. Lin and S.-H. Ng, *Congruence property in conformal
   field theory*, Algebra & Number Theory 9 (2015), 2121–2166,
   [published paper](https://msp.org/ant/2015/9-9/ant-v9-n9-p03-s.pdf),
   Theorem II, §§1.2–1.4, 2, 4–5 and Appendix A.
+- [Beyl] F. R. Beyl, *The Schur multiplicator of SL(2, ℤ/mℤ) and the
+  congruence subgroup property*, Mathematische Zeitschrift 191 (1986),
+  23–42, [DOI](https://doi.org/10.1007/BF01163607), Theorem 3.9,
+  Corollary 3.10 and Lemma 1.13, with these locators as cited by [DLN].
 - [NS10] S.-H. Ng and P. Schauenburg, *Congruence subgroups and
   generalized Frobenius–Schur indicators*, Communications in Mathematical
   Physics 300 (2010), 1–46, Theorems 6.7–6.8 and 7.1.
@@ -208,13 +363,22 @@ this roadmap has no Lean implementation or native verification claim.
   exponents of spherical categories*, Advances in Mathematics 211 (2007),
   34–71, Theorem 7.7.
 
-Source qualification: the selected published [DLN] statements, normalization
-formulas, local lifting proof, Galois reduction, indicator-lemma proof and
-appendix level argument were read. Its [NS07], [NS10], Beyl and signed-S
-inputs remain transitive proof dependencies; their full proofs have not
-been independently qualified in this submission. The complete categorical
-and arithmetic constructions remain unproved targets.
+- [NSa] S.-H. Ng and P. Schauenburg, *Higher Frobenius–Schur indicators for
+  pivotal categories*, [author version](https://arxiv.org/abs/math/0503167v2),
+  31 December 2005, Theorem 5.1 and the pivotal transport comparisons.
+- [ENO] P. Etingof, D. Nikshych and V. Ostrik, *On fusion categories*,
+  [author version](https://arxiv.org/abs/math/0203060v11), 28 April 2017,
+  Proposition 2.9, Remark 3.1 and Appendix 10. This version is not asserted
+  to have identical pagination to the 2005 journal article.
+- [Müger] M. Müger, *From subfactors to categories and topology II: The
+  quantum double of tensor categories and subfactors*, Journal of Pure and
+  Applied Algebra 180 (2003), 159–219,
+  [published paper](https://www.math.ru.nl/~mueger/PDF/10.pdf),
+  Theorem 3.16, Corollary 5.6, Theorem 7.10 and Proposition 8.1.
+- [SZ] Y. Sommerhäuser and Y. Zhu, *Hopf algebras and congruence subgroups*,
+  [author version](https://arxiv.org/abs/0710.0705v2), 6 February 2008,
+  the orbit theorem in §1.3 and its §1.2/§1.3 arithmetic inputs.
 
-Scope selected by **Jin-Cheng Guu**; continuing the original **sol 6.1**
-roadmap campaign with Codex source and interface review. The cited
-textbooks and papers supply the mathematics and retain their authors' credit.
+**Authorship.** The scope was selected by **Jin-Cheng Guu**. The original
+roadmap was developed with **sol 6.1**, using the cited textbooks and
+papers as mathematical sources; their authors retain credit.

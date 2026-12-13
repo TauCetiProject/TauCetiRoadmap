@@ -7,8 +7,9 @@ categories it proves the S-matrix square identity, Verlinde formula, Gauss-sum
 relations and the resulting projective action of the modular group.
 
 Layers 0 and the pivot-free part of 1.2 work over any algebraically
-closed field `k` of characteristic zero. Trace/matrix Layers 1.1 and
-2–3 work over `ℂ`. Braided fusion categories need not start with a
+closed field `k` of characteristic zero. Trace/matrix Layers 1.1, 2 and §§3.1–3.2 work over `ℂ`;
+§3.3 proves the modular matrix identities over general `k` without
+a square-root normalization. Braided fusion categories need not start with a
 pivotal structure; the modular-data layers explicitly assume a spherical
 structure and its ribbon twist. PivotalSpherical supplies traces, dimensions,
 ribbon compatibility and the fusion centre. Existing braided and centre APIs
@@ -171,6 +172,62 @@ PSL₂ quotient supplied by FuchsianOrbifolds Layer 2 and a central
 extension comparison. This is a definite target, not a conditional
 library assumption; a projective representation need not factor through
 PSL₂ since the dual permutation need not be scalar.
+
+### 3.3 Modular identities over algebraically closed characteristic-zero fields
+
+Let `k` be algebraically closed of characteristic zero, and let `C` be a
+`k`-linear braided spherical fusion category with simple tensor unit,
+finite-dimensional Hom spaces, scalar simple endomorphism algebras and a
+finite nonempty set `I` of simple classes. Use PivotalSpherical's actual
+pivotal trace and the ribbon twist furnished by its §10.1. Define `S`,
+`d_i`, `E` and `T=diag(θ_i⁻¹)` by the same categorical formulas as in
+Conventions, read through `End(𝟙_C) ≃ₐ[k] k`. Assume this actual `S` is
+invertible. No unitarity, ordered scalar field, positivity of simple
+dimensions, or chosen square root is an input.
+
+Prove independence of representatives, `S_ij=S_ji`, `S_0j=d_j`,
+`d_j≠0`, and `D=Σ_i d_i²=dim(C)≠0`. For the split fusion algebra
+`K_k(C)` with basis `v_i`, prove `χ_a(v_i)=S_ia/d_a` extends to a
+unital `k`-algebra homomorphism. Prove these characters are pairwise
+distinct and every `k`-algebra homomorphism `K_k(C)→k` is exactly one
+`χ_a`. This is an exhaustive character comparison in the actual basis,
+not an eigenvalue claim for an unrelated numerical matrix.
+
+Let `N_ij^k=dim_k Hom(V_k,V_i⊗V_j)` be the actual fusion multiplicity,
+and `N_i` have row `j`, column `k` equal to `N_ij^k`. Prove
+
+    S² = D E,
+    N_i · (S_ja)_j = (S_ia/d_a) (S_ja)_j,
+    N_ij^k = D⁻¹ Σ_a S_ia S_ja S_(k*,a) / d_a.
+
+The Hom-multiplicity dictionary with the split Grothendieck ring is part
+of the proof. State the transposed multiplication convention separately.
+Inversion follows from `S⁻¹=D⁻¹ E S` and duality. For the actual
+Gauss sums `τ±=Σ_i θ_i^±1 d_i²`, prove
+
+    τ+ τ- = D ≠ 0,
+    (S T)³ = τ- S²,
+    S⁴ = D² I.
+
+Prove the resulting projective modular action over `k`, with
+`s↦[S]`, `t↦[T]`, using the pinned modular-group presentation.
+This constructs the general-field projective action without importing the
+complex positive-square-root construction of §3.1. The center modularity
+and congruence theorems are separate consumers, not assumptions of these
+identities. This section retains ownership of all these general-field
+matrix and fusion-character statements; ModularCategoryCongruenceAndGalois
+owns the dual-first-index/forward-twist adapter and its congruence results.
+
+Sources: [EGNO] §§8.13–8.16, especially Proposition 8.14.2,
+Corollaries 8.14.4–8.14.5, Proposition 8.15.4 and Theorem 8.16.1.
+Construct the algebraic character and balancing proofs over `k`; do not
+transport all of `k` into `ℂ` or infer an exhaustive character theorem
+from invertibility of an arbitrary pair of matrices.
+
+*Needs:* PivotalSpherical §§2.1, 6.9, 10.1; Mathlib finite matrices,
+split finite-dimensional commutative algebra character theory;
+Tau Ceti actual spherical traces, `TauCeti.leftDim_ne_zero_of_simple`,
+split Grothendieck ring and `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`.
 
 ## Checks
 
