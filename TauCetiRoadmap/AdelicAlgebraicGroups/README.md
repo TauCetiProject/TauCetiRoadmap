@@ -2144,8 +2144,12 @@ gauge forms and the global discriminant; these are not supplied by the linear la
 - **Gross's local factors and hyperspecial volumes.** (*artin-tate-convergence-factors*) Let `F`
   be a number field, `ψ` a nontrivial character of `𝔸_F/F`, `H` a connected reductive group over `F`
   with a gauge form `ω_H` defined over `F`, `|ω_H|_v` the Haar measure on `H(F_v)` defined by `ω_H`
-  and the `ψ_v`-self-dual measure on `F_v`, `M_H` the Artin–Tate motive of `H` (the graded Galois module of invariant polynomials of
-  degree `d` twisted by `1 − d`), `Δ_{H,v} = L_v(0, M_H^∨(1))` its local factor at a finite place
+  and the `ψ_v`-self-dual measure on `F_v`, and `M_H = ⊕_{d≥1} V_d(1 − d)` the Artin–Tate motive
+  of `H`: for a maximal torus `T` in a Borel subgroup, both defined over `F`, of the quasi-split
+  inner form of `H`, with Weyl group `W(T)`, and `I₊` the ideal of elements of positive degree in
+  `Sym(X*(T) ⊗ ℚ)^{W(T)}`, `V_d` is the degree-`d` part of `I₊/I₊²` (the primitive invariants of degree
+  `d`, not all invariant polynomials of that degree) with the Galois action induced from `X*(T)`.
+  Let `Δ_{H,v} = L_v(0, M_H^∨(1))` be its local factor at a finite place
   `v` (`Δ_{H,v} = 1` at the archimedean places), and, for a finite set `S` of places containing the
   archimedean ones, `Δ_H^{S,*}` the leading coefficient at `s = 0` of `L^S(s, M_H^∨(1))`. Prove:
   (1) at every finite `v` where `ψ_v` has conductor `𝒪_v` and `H` has a smooth reductive model
@@ -2154,23 +2158,32 @@ gauge forms and the global discriminant; these are not supplied by the linear la
   `ω_H` or `ψ` ramifies as `(Δ_H^{S,*})^{−1} ∏_{v∈S} |ω_H|_v ⊗ ⊗_{v∉S} dh_v`, with `dh_v` the Haar
   measure giving `𝓗_v(𝒪_v)` volume one and `Δ_H^* = Δ_H^{S,*} ∏_{v∈S finite} Δ_{H,v}`, does not
   depend on `S` nor on `ω_H` (product formula), and its partial measures at the places of `S` are
-  the `|ω_H|_v`; (3) when `X*_F(H) = 0` (unitary groups included), `dh` is the Tamagawa measure of
-  §2.4 with its Artin convergence factors of the character module: the degree-one part of `M_H` is
-  the character module, its factors and leading coefficient are those of §2.4, and the factors of
+  the `|ω_H|_v` ([BPCZ], §§2.3.2–2.3.3); (3) for every such `H`, unitary groups and `GL_n`
+  included, `dh` is the Tamagawa measure of §2.4 with its Artin convergence factors of the
+  character module: the `ψ_v`-self-dual measures are the additive measures of §2.4 times constants
+  whose product over all places is `|d_F|^{−1/2}`, which gives its factor `|d_F|^{−dim H/2}`; the
+  degree-one part of `M_H` is the character module, its factors and leading coefficient are those
+  of §2.4, and the factors of
   the higher degrees form an absolutely convergent product equal to their contribution to
   `Δ_H^*`; (4) for a unipotent `F`-group `N` the motive is zero, `Δ_N = 1`, and `[N]` has volume
   one for `|ω_N|` with `ω_N` rational; (5) for `H = H₁ × H₂`, `M_H = M_{H₁} ⊕ M_{H₂}` and
   `dh = dh₁ ⊗ dh₂`, while a subgroup such as the diagonal `U(W)` in `U(V) × U(W)` carries its own
   `dh`, not a restriction. For the unitary group `U(V)` of a Hermitian space of rank `n` over a quadratic
-  extension `E/F` with character `η`, `Δ_{U(V),v} = ∏_{i=1}^{n} L_v(i, η^i)` at every finite place and for
-  every inner form ([BPCZ], §§2.3.2–2.3.3).
+  extension `E/F` with character `η`, the primitive invariants are the elementary symmetric
+  polynomials of degrees `1, …, n` (`W(T) = S_n`), on which the nontrivial element of `Gal(E/F)` acts
+  by `(−1)^i` in degree `i`; hence `M_{U(V)} = ⊕_{i=1}^{n} η^i(1 − i)` and
+  `Δ_{U(V),v} = ∏_{i=1}^{n} L_v(i, η^i)` at every finite place and for every inner form.
 
   Route: (1) is *Weil's volume formula for integral points* together with the count of
-  `#𝓗_v(k_v)` by the Frobenius action on the invariant polynomials of the Weyl group; (2) follows
+  `#𝓗_v(k_v)` by the Frobenius action on the primitive invariants of the Weyl group; (2) follows
   from (1) and the product formula for `ω_H ↦ cω_H`; (3) compares the degree-one part with the
-  convergence factors of §2.4; (4) is the unipotent case of §2.4; (5) is additivity of `M_H`.
+  convergence factors of §2.4; for (4), a unipotent `F`-group has a chain of normal `F`-subgroups
+  with successive quotients `G_a` (`F` has characteristic zero), the volume of `[N]` is
+  multiplicative along it by the quotient measures of §§2.2–2.3, and `𝔸_F/F` has volume one for
+  the self-dual measure (AnalyticNumberTheoryPartII §5.3h); (5) is additivity of `M_H`.
   *Needs:* §§2.2–2.4 (quotient measures, Tamagawa normalization) and *Weil's volume formula for
-  integral points*; ReductiveGroupsPartII, RG2.3 (reductive models and hyperspecial subgroups).
+  integral points*; ReductiveGroupsPartII, RG2.3 (reductive models and hyperspecial subgroups);
+  AnalyticNumberTheoryPartII §§5.3g–5.3h (self-dual measures; volume one of `𝔸_F/F`).
 
   **Checks.**
   - For `U(1)` over an inert place `v` with `q_v = 2`, `#U(1)(𝔽₂) = 3 = q + 1` and
@@ -2178,7 +2191,13 @@ gauge forms and the global discriminant; these are not supplied by the linear la
     `ζ_v(1)`.
   - For `GL_1 = G_m`, `M = ℚ(0)`, `Δ_v = ζ_v(1)` and `#𝔽_q^× q^{−1} = 1 − q^{−1} = ζ_v(1)^{−1}`;
     `L^S(s, ℚ(1))` has a pole at `s = 0`, so the leading coefficient, not the value, enters
-    `Δ^{S,*}`.
+    `Δ^{S,*}`. Only the primitive invariant `x` counts: all of `ℚ[x]` would give
+    `∏_{d≥1} ζ_v(d)`, whose first two factors alone give `2 · 4/3 = 8/3 ≠ 2` at `q_v = 2`. The
+    leading coefficient `Δ^* = Res_{s=1} ζ_F` is the `ρ` of §2.4, so (3) holds for `G_m` although
+    `X*_F(G_m) ≠ 0`.
+  - For `U(2)` at an inert place with `q_v = 2`, `#U(2)(𝔽₂) = 2 · 3 · 3 = 18` and
+    `18/2⁴ = 9/8 = (1 + 1/2)(1 − 1/4) = L_v(1, η)^{−1} L_v(2, η²)^{−1}`; counting both invariants
+    `e₁²` and `e₂` of degree two would give a second factor `1 − 1/4`.
   - For `N = G_a` over `ℚ` and `ω = dT`, `[N] = ℚ\𝔸` has volume one, the value recorded in the
     examples of this layer.
 
@@ -2193,6 +2212,9 @@ the idele normalization by `1 − p⁻¹`, `τ_{G_a}` of `[0,1) × ℤ̂` for `G
 `L_v^split(1,1)` is `2` at residue cardinality `2`, and rank two gives `4`.
 
 ### Dependencies
+
+§2.9 uses the reductive models and hyperspecial subgroups of ReductiveGroupsPartII RG2.3 and the
+self-dual measures of AnalyticNumberTheoryPartII §§5.3g–5.3h, under which `𝔸_F/F` has volume one.
 
 Layers 0 and 1; Mathlib's group-like elements, modular character,
 fundamental domains, `L²` spaces, exterior powers and Dedekind zeta residues; Tau Ceti's geometric
@@ -5316,7 +5338,7 @@ positive scalar direction disappears in idele classes modulo squares, while a no
 
 ### Dependencies
 
-Layers 1–3; Mathlib's double cosets, action categories, properly discontinuous actions and
+Layers 1–3; Mathlib's double cosets, action categories, Pontryagin duals (§4.15), properly discontinuous actions and
 covering maps; Tau Ceti's Hecke degrees, covering-map composition and quaternion norm form;
 ReductiveGroups, layers 1, 6 and 7; ReductiveGroupsPartII, RG2.3 and RG2.4; GlobalNumberFields,
 layers 1 and 6; Chebotarev, layer 10; GlobalQuadraticForms, layer 5; ClassFieldTheory, layers 5,
@@ -6447,7 +6469,7 @@ Restricted products: `RestrictedProduct.topologicalSpace_eq_iSup`,
 `MeasureTheory.Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure`,
 `MeasureTheory.QuotientMeasureEqMeasurePreimage`, `QuotientGroup.integral_eq_integral_automorphize`,
 `MeasureTheory.Measure.ext_of_integral_eq_on_compactlySupported`,
-`MeasureTheory.Lp`, `MonoidHom.isOpenMap_of_sigmaCompact`, and the general theory of locally
+`MeasureTheory.Lp`, `MonoidHom.isOpenMap_of_sigmaCompact`, `PontryaginDual` (§4.15), and the general theory of locally
 compact groups, quotient topologies and summable series. Number fields: `NumberField.AdeleRing`,
 `IsDedekindDomain.FiniteAdeleRing`, `NumberField.IdeleGroup`, `NumberField.IdeleClassGroup`,
 `NumberField.mixedEmbedding.volume_fundamentalDomain_stdBasis`, `NumberField.mixedEmbedding.norm`,
@@ -6584,6 +6606,9 @@ coefficient at one, positive for representations realized over `ℚ`). It has no
 there; *convergence-factors* and §2.5 consume it.
 
 ### From TauCetiRoadmap.AnalyticNumberTheoryPartII
+
+§2.9 consumes §5.3g (the local self-dual measures, `N(𝔇_v)^{−1/2} dx_v` at a finite place for the
+standard character) and §5.3h (the volume one of `𝔸_F/F` for their product).
 
 §5.3f (restricted products of Haar measures,
 `TauCetiRoadmap.AnalyticNumberTheoryPartII.exists_unique_restrictedAddHaar`: the unique Haar
