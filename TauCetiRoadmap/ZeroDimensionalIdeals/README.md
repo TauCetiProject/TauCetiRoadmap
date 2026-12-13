@@ -220,9 +220,10 @@ the polynomial ring).
 ### 2.2 The eigenvalue theorem
 
 Prove `hasEigenvalue_lmul_iff`: if `K` is algebraically closed and `A` is finite-dimensional,
-then `μ` is an eigenvalue of `m_f` if and only if `μ = f(a)` for some point `a` of `I` (Cox (2020),
-Theorem 1.1, p. 1, statement only; Sturmfels (2002), Theorem 2.6, p. 17, in the joint form of 2.4).
-(Proved here.)
+then `μ` is an eigenvalue of `m_f` if and only if `μ = f(a)` for some point `a` of `I`.
+Cox (2020), Theorem 1.1, p. 1 (statement only), works over any base field and takes the
+points and eigenvalues over its algebraic closure. Sturmfels (2002), Theorem 2.6, p. 17,
+gives the joint form of 2.4. (Proved here.)
 
 Route. `μ` is an eigenvalue exactly when it lies in the spectrum of `m_f`
 (`Module.End.hasEigenvalue_iff_mem_spectrum`), that is, when `m_(f − μ)` is not invertible; since
@@ -250,8 +251,9 @@ then for every `f`
 
     (m_f).charpoly = ∏ᶠ a ∈ zeroLocus K I, (X − C (f a)) ^ pointMultiplicity I a
 
-(Cox (2020), Theorem 1.2 and formula (1.2), p. 1, statement only, with Cox's sign convention).
-(Proved here.)
+Cox (2020), Theorem 1.2 and formula (1.2), p. 1 (statement only), work over any base field
+with the points taken over its algebraic closure. Cox writes the formula for `det(m_f − X)`.
+See Conventions for the sign change to the monic characteristic polynomial. (Proved here.)
 
 Route. `A` is Artinian; its nilradical is nilpotent (`IsArtinianRing.isNilpotent_jacobson`), say
 of index `s`, and `IsArtinianRing.quotNilradicalPowEquivPi A s` splits `A` as the product of the
@@ -325,8 +327,8 @@ The trace form of a commutative `ℝ`-algebra `A` is Mathlib's `Algebra.traceFor
 Prove `sigPos_sigNeg_traceForm`: for a finite-dimensional commutative `ℝ`-algebra `A`, the trace
 form has `sigPos = r₁ + r₂` and `sigNeg = r₂`, where `r₁` and `r₂` are the numbers of maximal
 ideals `𝔪` of `A` with `dim A/𝔪` equal to `1` and to `2` (Cox (2020), Theorem 5.1, p. 8, proof
-p. 9, from the Stickelberger trace formula, Theorem 4.1, p. 6, proof pp. 6–7, after Scheja and
-Storch).
+p. 9, from the Stickelberger trace formula, Theorem 4.1, statement and proof on p. 6, after
+Scheja and Storch).
 
 Route. The residue fields `L_𝔪 = A/𝔪` are `ℝ` or `ℂ`. Cox's Theorem 4.1 gives
 `trace_A(m_α) = ∑ λ_𝔪 trace_(L_𝔪)(α mod 𝔪)` with `λ_𝔪 = dim A_𝔪 / [L_𝔪 : ℝ]`; a direct route
@@ -494,7 +496,7 @@ is squarefree (`Squarefree.squarefree_of_dvd`). By 4.1, `J` is radical, and `I �
 - In positive characteristic `p / gcd(p, p′)` is not the squarefree part: over `𝔽₂`, `p = T²` has
   `p′ = 0`, so `p / gcd(p, p′) = 1`, while `rad p = T`; for `I = (x²) ⊆ 𝔽₂[x]` the formula with
   `rad` gives the radical `(x)`, the other would give the unit ideal.
-- In characteristic `0` the two agree: for Sturmfels's degree-8 eliminant
+- In characteristic `0` the two agree: for the degree-8 eliminant of Sturmfels (2002), §2.1, p. 14,
   `x⁸ + (6/25) x⁶ + (17/625) x⁴ + (8/15625) x²` both are
   `x⁷ + (6/25) x⁵ + (17/625) x³ + (8/15625) x`.
 - Perfectness is needed: for `(x² + t, y² + t)` over `𝔽₂(t)` the radicals of the minimal
@@ -749,12 +751,12 @@ representations; every procedure that computes a Gröbner basis, a normal form o
 
 - B. Sturmfels, *Solving Systems of Polynomial Equations*, CBMS Regional Conference Series in
   Mathematics 97, AMS, 2002; the author's preprint at `math.berkeley.edu/~bernd/cbms.pdf`, whose
-  page numbers are those of the book: Chapter 2, Proposition 2.1 (p. 13), Theorem 2.2 (p. 14),
-  Proposition 2.3 and the sentence before it (p. 15), Proposition 2.5 (p. 16), Theorem 2.6 with
-  (2.5) (p. 17, proof pp. 17–18), Corollary 2.7 (p. 18), §2.4 with Theorem 2.8 and Corollary 2.9
-  (p. 20).
+  page numbers are those of the book: Chapter 2, Proposition 2.1 (p. 13), Theorem 2.2 and the
+  eliminant of example (2.1) (p. 14), Proposition 2.3 and the sentence before it (p. 15),
+  Proposition 2.5 (p. 16), Theorem 2.6 with (2.5) (p. 17, proof pp. 17–18), Corollary 2.7 (p. 18),
+  §2.4 with Theorem 2.8 and Corollary 2.9 (p. 20).
 - D. A. Cox, *Stickelberger and the Eigenvalue Theorem*, arXiv:2007.12573v3 (2020): Theorems 1.1
-  and 1.2 with (1.2) (p. 1), (1.3) (p. 2), Theorem 4.1 (p. 6, proof pp. 6–7), Corollary 4.2
+  and 1.2 with (1.2) (p. 1), (1.3) (p. 2), Theorem 4.1 (statement and proof p. 6), Corollary 4.2
   (p. 7), Theorem 5.1 (p. 8, proof p. 9), Corollary 5.2 (p. 9), Theorem 5.3 (pp. 9–10).
 - D. A. Cox and C. D'Andrea, *Subresultants and the Shape Lemma*, arXiv:2112.10306v2 (2023):
   Example 1.1 (p. 1), Lemma 2.1 (p. 6), Lemma 2.2 (pp. 6–7).
