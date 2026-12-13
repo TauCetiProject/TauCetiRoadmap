@@ -102,30 +102,30 @@ part is zero. `P_λ(0)=0`. A zero coefficient at n=0 must not be dropped from th
 map's convention. Explicit gauge shifts must preserve the actual function.
 
 
-**既有解析供應與實際係數接合。** TauCeti main
-`1bfa714619a14c26388c4b015dc9b5aa33a54288` 的
-`TauCeti/NumberTheory/ModularForms/QExpansion/Growth.lean` 已有
-`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_isBigO_exp`：
-正週期 h、`f ∘ ofComplex` 的 h-periodicity、在 `atImInfty` 最終
-holomorphic，以及同一濾子的全域 exponential Big-O，推出
-`MeromorphicAt (cuspFunction h f) 0`。先將實際 gauged component 的
-水平 strip 增長界，藉週期性移到一個基本 strip，再取得所需的全域
-Big-O；不能直接把未接合的 strip 假設餵給此定理。
+**Existing analytic providers and actual coefficient comparison.**
+`TauCeti/NumberTheory/ModularForms/QExpansion/Growth.lean` provides
+`TauCeti.UpperHalfPlane.meromorphicAt_cuspFunction_of_isBigO_exp`.
+Its inputs are a positive period h, h-periodicity of `f ∘ ofComplex`,
+eventual holomorphy at `atImInfty` and a global exponential Big-O in
+that same filter. For the actual gauged component, use periodicity to
+move points to a fundamental horizontal strip and prove the required
+global bound. A strip bound alone is not this theorem's input.
 
-同目錄 `Laurent.lean` 的 `hasSum_laurentQExpansion` 在正週期、
-上述 periodicity 與 cusp meromorphy 下，給出足夠高的上半平面上
-完整雙向 Laurent 級數收斂到同一實際函數。其
-`laurentQExpansion_eq_laurentQExpansion_iff` 給完整 Laurent 級數
-相等當且僅當實際函數在 `atImInfty` 最終相等；延伸到整個 ℍ
-還須 holomorphic identity-theorem adapter。這不是有限前綴相等
-定理，也不取代後面的 index／有限維與重建 targets。
+`Laurent.lean` provides `hasSum_laurentQExpansion`: with the same
+positive period, periodicity and cusp meromorphy, the complete signed-
+integer Laurent series converges to the same actual function sufficiently
+high in the upper half-plane. Its
+`laurentQExpansion_eq_laurentQExpansion_iff` identifies equality of the
+complete Laurent expansions with eventual equality at `atImInfty`.
+Extension to all of ℍ requires the holomorphic identity-theorem adapter.
+Neither assertion is finite-prefix determination or replaces the later
+index, finite-dimensionality or reconstruction targets.
 
-因此 generic growth→meromorphy 與完整 Laurent convergence 已有
-供應；本層負責實際 weak carrier 的 gauge holomorphy／periodicity、
-strip→global bound、係數 linearity／shift、以及實際函數的 transport。
-候選 native PR #57336 的私有 gauge lemmas 不當作已可匯入的公開
-API；須由原 owner 匯出適當接口，或以 main 的公開供應完成接合。
-此處為 main source 核對，不宣稱新編譯或候選 native PR 已驗證。
+This section owns the actual weak-carrier gauge holomorphy and periodicity,
+strip-to-global bound, coefficient linearity and integer-shift laws, and
+transport of the actual function. Consume the named public declarations
+with their hypotheses; the generic growth-to-meromorphy and complete
+Laurent convergence providers do not themselves prove these adapters.
 
 ### 1.2 Actual full-rank columns: four explicit existence targets
 
@@ -185,8 +185,8 @@ rank. Over ℂ the finite orders at 0 and 1 imply this condition, because the
 minimal polynomial divides a square-free polynomial `X^m−1`. The article
 first constructs a regular-singular system with the same monodromy and singular
 points, and then states the diagonalizable case for the final Fuchsian reduction.
-The last step refers to its [9], Arnol’d–Il’yashenko 1985, whose relevant proof
-has not been independently read here. Regular singularity alone does not supply
+The last Fuchsian reduction invokes its [9], Arnol’d–Il’yashenko 1985;
+that reduction is an explicit analytic proof dependency. Regular singularity alone does not supply
 the simple-pole conclusion; the special realization remains a proof target. *Needs:* exact three-puncture chart/cover and monodromy
 carriers; the specialized realization target itself, or the supplier/remaining
 trivialization route below. This layer owns the specialized global-trivialization target.
@@ -234,9 +234,9 @@ proves `T_i=U_i u_i^A_i u_i^E_i`, with U_i single-valued and holomorphic;
 Proposition 2.3 proves that the regular-singular system is Fuchsian at the
 point exactly when `det U_i(a_i)≠0`. Both local proofs are present in that
 paper. The finite logarithmic-sum expansion (2.6) is an imported input from
-its [1], Coddington–Levinson; that input's full proof and the original Levelt
-paper remain unqualified here. This is an additional explicit proof route,
-not a claim to have read the Levelt original or proved the native targets.
+its [1], Coddington–Levinson. The imported logarithmic-sum theorem and
+the local Levelt theorem are explicit analytic proof inputs; the displayed
+valuation and Fuchsian criteria do not replace them.
 
 For semisimple local monodromy, supply the adapted-eigenbasis lemma for its
 stable valuation flag, including repeated eigenvalues and resonant differences.
@@ -255,53 +255,58 @@ normalization, remain proof obligations. This route imposes no unit-circle,
 finite-image, irreducibility, rank-three or nonresonance restriction.
 
 
-**半單分支的直接無 log 論證。** 上述引用路線的 generic (2.6)
-仍有未讀的外部入口；本半單 target 另有下列直接路線，不依賴
-generic logarithmic-sum 定理。先從 §1.2a 的實際 Fuchsian 系統
-取得每個固定 lift、每個有界閉角度區間上的一致 moderate growth。
-若 `B(u)=R/u+B₀(u)`，縮小圓盤使 `‖uB(u)‖≤M`，固定半徑的
-緊 arc 給一致初值界；以反向 radial ODE／Gronwall 得
-`‖f(r,θ)‖≤C(r₀/r)^M`。這個 ODE、arc compactness 與 uniform
-bound 接合仍須 native 證明；不把逐射線估計當作一致 sector 估計。
-Bolibrukh 導論 printed p.2 的 Fuchsian→regular-singular 是來源
-斷言，該頁未給此完整證明；上述直接 argument 明列其所需輸入。
+**Direct log-free argument for the semisimple branch.** The generic
+logarithmic-sum theorem used in (2.6) remains a separate proof input.
+For the semisimple target, an alternative starts with the actual Fuchsian
+system of §1.2a. On every fixed lift and bounded closed angle interval,
+prove uniform moderate growth. If B(u)=R/u+B₀(u), shrink the disk so
+that ‖uB(u)‖≤M. A compact arc at a fixed radius supplies a uniform
+initial bound; the reversed radial ODE and Gronwall give
+‖f(r,θ)‖≤C(r₀/r)^M. The ODE, arc compactness and uniform-bound
+adapters are targets. Individual-ray estimates do not suffice for a
+uniform sector estimate. Bolibrukh's introduction, printed p. 2, states
+Fuchsian implies regular singularity; this route proves the required
+uniform estimate with the displayed inputs.
 
-對 Log-positive deck operation δ 的 eigenfunction `δ*f=ξf`，
-選 `exp(2πiλ)=ξ` 且 `0≤Re λ<1`。`g=exp(−λ Log u)f`
-下降為 single-valued holomorphic 函數；λ 可為複數，不加 `|ξ|=1`。
-在長 2π 的閉角度區間取有限 sector cover；
-`|exp(−λ Log u)|=r^(−Re λ) exp(Im λ·θ)` 與一致冪次界給
-某個整數 K 的全穿孔圓盤 bound `‖u^K g‖≤C`。可去奇點與
-Taylor 展開遂給 g 的收斂 Laurent 展開及有限負支撐，因而無 log。
-K 是從實際增長取得的界，不是任意指定的 residue／exponent lift。
+For an eigenfunction δ*f=ξf of the Log-positive deck operation, choose
+exp(2πiλ)=ξ with 0≤Re λ<1. Then g=exp(−λ Log u)f descends to
+a single-valued holomorphic function. λ may be complex; do not assume
+|ξ|=1. A finite sector cover of a closed angle interval of length 2π,
+the identity |exp(−λ Log u)|=r^(−Re λ)exp(Im λ·θ), and the uniform
+power bound give ‖u^K g‖≤C on a full punctured disk for some integer K.
+Removability and Taylor expansion give a convergent Laurent expansion
+of g with finite negative support, hence no logarithmic terms. K comes
+from actual growth and is not an arbitrarily prescribed residue lift.
 
-同一 ξ 使用同一 λ。在有限維 eigenspace 以 `ord₀(g)` 分層；
-有限基底給下界、解析唯一性給交集零，故 valuation flag 只有有限
-跳躍。提升各層 quotient basis 得 adapted eigenbasis，允許重複
-特徵值及 resonance。令各欄階數為 n_j，得到
-`T_i=U(u)u^L`，`L=diag(n_j+λ_j)`，U 在中心 holomorphic。
-各欄 leading vector 非零尚不足以保證 U(0) 可逆。Fuchsian 方程
-給 `R U(0)=U(0)L`；若 kernel 非零，可取其 L-eigenvector。
-由 λ 的半開 Re strip，相同 n_j+λ_j 只來自同一 ξ、λ 與 n；
-adapted quotient 的 leading-coefficient injection 與 kernel 矛盾。
-故 U(0) 可逆，縮小圓盤後 U⁻¹ holomorphic，完成所需 local frame。
-一般 regular-singular 系統不能跳過這個 Fuchsian 步驟。
+Use the same λ for a fixed ξ. Filter its finite-dimensional eigenspace
+by ord₀(g). A finite basis bounds the filtration below and analytic
+uniqueness makes its intersection zero, so there are finitely many jumps.
+Lift bases of the successive quotients to an adapted eigenbasis, allowing
+repeated eigenvalues and resonance. With column orders n_j, obtain
+T_i=U(u)u^L, L=diag(n_j+λ_j), and U holomorphic at the centre.
+Nonzero leading vectors of individual columns do not prove U(0)
+invertible. The Fuchsian equation gives R U(0)=U(0)L. If its kernel
+were nonzero, it would contain an L-eigenvector. The half-open real-part
+strip implies equal n_j+λ_j come from the same ξ, λ and n. Leading-
+coefficient injectivity of the adapted quotient contradicts such a kernel.
+Thus U(0) is invertible and U⁻¹ is holomorphic on a smaller disk.
+A general regular-singular system cannot skip this Fuchsian step.
 
-native 解析接合可消費 §1.1 的既有 main 供應。選 Y>0，使
-`s=exp(−2πY)<ε`，用 `Log u=2πi(τ+iY)` 將 ℍ 映到局部 cover；
-gauged eigenfunction 成為週期一的 holomorphic 函數，且
-`u=s*q`。必須證明 cover／deck、periodicity、uniform growth 到
-`atImInfty` Big-O，以及 `cuspFunction` 與下降函數 `g(s*q)` 的
-同一物件識別；非零座標伸縮把 main 的 q=0 meromorphy／Laurent
-結果移回 u=0。不能要求這個 generic local solution 具備完整
-modular covariance，或用形式級數代替實際函數。
+The local analytic comparison can consume §1.1's public providers. Choose
+Y>0 with s=exp(−2πY)<ε and use Log u=2πi(τ+iY) to map ℍ to the
+local cover. The gauged eigenfunction becomes holomorphic and period one,
+with u=s*q. Prove the cover/deck law, periodicity, uniform-growth to
+`atImInfty` Big-O, and identification of `cuspFunction` with the same
+descended g(s*q). Nonzero coordinate scaling transports cusp meromorphy
+and the complete Laurent expansion from q=0 to u=0. This generic local
+solution need not have full modular covariance, and a formal series is
+not a substitute for the actual function.
 
-最後以 `T_i=T C_i` 取得原 inverse frame；based loops、inverse-deck
-方向與 §1.2d 的固定 T basis 正規化仍是獨立 adapters。此路線不
-縮小原任意 rank、一般 complex diagonal-T 範圍；nonsemisimple
-分支與其 generic log 定理維持另外的 targets。以上是明列輸入的
-人類證明路線，native adapters 仍未證，亦不供應 global RH、
-index、duality 或最後的分類完備性定理。
+Finally T_i=T C_i recovers the retained inverse frame. Based loops,
+inverse-deck direction and §1.2d's fixed-T-basis normalization remain
+separate adapters. Arbitrary rank and general complex diagonal T are
+retained. The nonsemisimple/log branch remains a separate target. This
+argument does not supply global RH, index, duality or classification.
 
 ### 1.2c Modular pullback, exact pole clearing, cusp factorization
 
@@ -453,119 +458,205 @@ roadmap's own argument and is not attributed to Knopp–Mason as a stated
 principal-part theorem.
 
 
-### 1.2f General-complex-T weak meromorphic-frame supplier
+### 1.2f General-complex-T weak meromorphic-frame route
 
-本分支補足一般 complex semisimple T 的另一個初始 frame 來源。
-目標是 actual weak Θ、`det Θ` 不恆零，以及 retained diagonal-T gauge
-在 cusp 的 meromorphy；它供應 §1.2d 的 scalar-J normalization，
-不要求在整個 ℍ 處處可逆。原 §§1.2a–c 的特殊 strong RH、
-no-apparent-pole 與中心可逆 local frame 目標全部保留。
+This section owns the weak-frame existence target for general complex
+semisimple T: an actual weak matrix Θ with det Θ not identically zero
+and a meromorphic cusp germ in its retained diagonal-T gauge. It supplies
+§1.2d's scalar-J normalization without requiring pointwise invertibility
+on all of ℍ. The special strong RH, no-apparent-pole and centre-invertible
+local-frame targets of §§1.2a–c remain independent targets.
 
-**來源與版本。** Röhrl，*Das Riemann-Hilbertsche Problem der Theorie
- der linearen Differentialgleichungen*，Math. Ann. 133 (1957), 1–25，
-DOI `10.1007/BF01343983`。已讀 Luisa Meinke 的23頁 UCSB 英譯，
-其封面明示 subject to correction；§§1–4 的相關 statement／proof
-route 與 Theorem I（PDF17／printed16）已讀。Theorem I 給任意
-rank 的 meromorphic matrix B、`det B≢0`、指定 punctures 的 points
-of certainty，以及 source `α*B=µ(α)B`。這裡 nonsingular 是 det
-不恆零，不是 pointwise inverse；source Fuchsian type 也不等於
-本 roadmap 的 simple-pole Fuchsian system。
+**Owned weak-frame target.** On X=P¹ with D={0,1,∞}, fix the
+universal cover, based loops, fibre identifications and the prescribed
+left deck representation µ. Construct a meromorphic matrix B on that
+cover with det B not identically zero and B(αx)=µ(α)B(x). At every
+specified puncture require a common matrix logarithmic gauge whose
+single-valued matrix extends meromorphically to the centre, with
+meromorphic inverse. Prove the deck-multiplication, logarithm and fibre
+comparisons. Prove this target by the logarithmic-bundle route below,
+using ComplexComparisonPartII §§C5.6 and C1.9(ii), or by the Röhrl route.
+It is a target of this section, not an unnamed external provider.
 
-官方同卷 p.472 的 Druckfehlerberichtigung，DOI
-`10.1007/BF01343759`，已從原 German 一頁 scan 全文／視讀。
-它更正原 p.5 line20 的 meromorphic vector η 為 meromorphic
-matrix B、line25 的 η 為 B，並將 line30 的 every element of the
-solution space 改為 an integral matrix。使用整個 matrix 的共同
-logarithmic gauge 與 meromorphic extension；不能逐 row 任選不同
-vector gauges 就宣稱得到同一 matrix 與其 inverse 的界。原文1–25
-尚未取得，英譯中的公式／gluing 文字仍須與原文核對。
+Röhrl's Theorem I and §§1–4 give a source route through a meromorphic
+matrix with prescribed monodromy and points of certainty. Here
+nonsingular means det B is not identically zero, not a pointwise inverse;
+source Fuchsian type does not mean this roadmap's simple-pole Fuchsian
+system. The source matrix is already left-monodromy data formed from
+rows of a right differential system. Its inverse continues as
+B⁻¹µ⁻¹; do not apply §1.2b's column-to-inverse-left comparison to B.
+Use B directly and prove constant fibre conjugation, the normalized
+modular pullback and the exact weight twist.
 
-**Weak-frame 來源契約與接合 targets。** 在 P¹、D={0,1,∞}、
-retained fibre／based loops 的指定 µ 下，消費或證明下列 weak
-supplier：B 在 cover 上 meromorphic，det 不恆零，左 monodromy
-為 µ；每個指定 puncture 有同一 matrix logarithmic gauge，其
-single-valued matrix 在中心 meromorphically extend。需明證 source
-的 deck／乘法慣例與所選 logarithm／µ 的識別。來源 B 以 rows
-構成、滿足 right differential system，已是左 monodromy 形式；
-`B⁻¹` 的 continuation 是 `B⁻¹µ⁻¹`，不能套用 §1.2b 的 column
-frame→inverse-left formula。可直接用 B，另證 constant fibre
-conjugation、normalized modular pullback 與 exact weight twist。
+Use Röhrl's p. 472 erratum to the matrix definition of certainty: on
+original p. 5, lines 20 and 25, the meromorphic vector η is replaced by
+the meromorphic matrix B, and line 30's “every element of the solution
+space” is replaced by “an integral matrix”. Require one common matrix
+logarithmic gauge; independently chosen row gauges do not by themselves
+control the matrix and its inverse. The UCSB translation by Luisa Meinke
+is marked subject to correction; comparison with the original formulas
+and the Behnke–Stein, Cartan, Nakano and Kodaira–Spencer inputs belongs
+to this source route's proof obligations.
 
-共同 log-gauged matrix H 及 `H⁻¹=adj(H)/det H` 都 meromorphic
-至中心。固定有界角度 lift 上 matrix powers 至多冪次乘有限 log
-增長，因此 B 與其 inverse 有一致 sector moderate bounds。
-其在指定 puncture 附近沒有額外 pole／det-zero accumulation；
-monodromy-invariant 的 projected pole set 在 compact complement
-局部離散，故額外 apparent poles 只有有限個。必須證明此
-compactness／projection argument，不給 rank-only 數量或階数界。
-額外點附近的 meromorphic frame 給 identity monodromy；這不表示
-其 differential matrix 的 pole 是 simple，或同一 frame 可去奇點。
+For a common log-gauged matrix H, both H and H⁻¹=adj(H)/det H
+are meromorphic at the centre. Matrix powers on a bounded-angle lift
+have at most polynomial growth times finitely many logarithmic factors.
+Prove uniform sector bounds for B and B⁻¹. There is then no additional
+pole or determinant-zero accumulation near a specified puncture.
+The monodromy-invariant projected pole set is locally discrete on the
+compact complement, so the apparent pole set is finite. Prove this
+projection and compactness argument; no rank-only count or order bound
+is asserted. An extra point has identity local monodromy, which neither
+makes its differential matrix simple-pole nor removes it in the same
+frame.
 
-若 local left monodromy 半單，用 P_c diagonalize µ_c，對 `P_c B`
-的每個 row 消去相應 scalar eigenmonodromy。共同 sector bounds
-與 §1.2b 的 finite-angle/removability argument 給 row 的有限
-Laurent。這個 weak route 不需 Fuchsian residue argument：中心
-leading matrix 可退化，inverse 只需有限 pole 的 meromorphy。
-一般 nonsemisimple/log 分支仍為另外的 target。
+For semisimple local left monodromy, diagonalize µ_c by P_c and remove
+the scalar eigenmonodromy from each row of P_c B. The common sector
+bounds and §1.2b's finite-angle descent/removability argument give finite
+Laurent principal parts. This route permits a singular leading matrix:
+only a meromorphic inverse with finite poles is required, not centre
+invertibility or the Fuchsian residue criterion. The nonsemisimple/log
+branch remains a separate target. Rank zero has its empty-frame endpoint;
+the positive-rank construction imposes no upper rank bound.
 
-用 normalized `z=J/1728` pullback。finite elliptic orders 3、2 與
-upstairs ramification 使 local branches 單值，moderate growth 給
-有限 elliptic poles。對有限 apparent pole values 以及 0、1 選
-非零 scalar polynomial P(z)，取足夠 zero orders，同時清除全部
-ℍ 上的 elliptic／apparent orbits，而非只清一個代表。乘上
-`Δ^(k/12)` 後，證明 exact weight-k／ρ transformation law、全 ℍ
-holomorphy 與 strip-uniform finite exponential cusp growth。exact Δ
-branch／multiplier、µ→ρ 與 fixed-loop adapters 消費 §1.2c 已擁有的
-幾何／scalar targets；此處不依賴其 special-RH realization。
+Pull back by z=J/1728. Elliptic orders 3 and 2 and the corresponding
+upstairs ramification make the local branches single-valued; moderate
+growth gives finite elliptic poles. Choose a nonzero polynomial P(z)
+with sufficiently high zero orders at the finitely many apparent values
+and at 0 and 1, clearing every orbit on ℍ. With the exact Δ^(k/12)
+branch, prove the weight-k/ρ law, all-ℍ holomorphy and strip-uniform
+finite exponential cusp growth. The Δ multiplier, µ-to-ρ identification,
+fixed-loop and scalar/geometry comparisons are the targets of §1.2c;
+this use does not depend on its special strong-RH realization.
 
-在 retained diagonal-T basis 用實際 translation law 使
-`C=q^(-r)Θ` 週期一；§1.1 的 main growth/Laurent suppliers 給
-cusp meromorphy。`det Θ` 不恆零，holomorphic identity 與 meromorphic
-matrix inverse 給足夠小 cusp puncture 的 C inverse。此時 §1.2d
-的 row pole shifts／scalar-J triangular matching 才給 initial-surjective
-η。整數 shifts 是實際 frame 所選，不承諾任意 prescribed exponent。
+In the retained diagonal-T basis, the actual translation law makes
+C=q^(−r)Θ periodic of period one. Consume §1.1's Growth/Laurent
+results with their hypotheses to obtain cusp meromorphy. The nonzero
+determinant germ and adjugate formula give a meromorphic inverse on a
+sufficiently small cusp puncture. Only then apply §1.2d's actual row
+shifts and scalar-J triangular matching to construct initial-surjective
+η. Integer lifts are those of the constructed frame, not arbitrary
+prescribed exponents.
 
-*Needs:* weak meromorphic-frame／共同 certainty supplier；finite-pole
-projection／compactness；FuchsianOrbifolds 的 normalized J、elliptic
-charts 與 cusp coordinate；已擁有的 exact Δ／representation-twist
-adapter；§1.1 的實際 gauge、main growth/Laurent 與 matrix inverse。
-本分支只供 Θ，再交 §1.2d 的 algebraic matching；供應者不消費
-本 roadmap 的 initial surjectivity、index、chosen bijectivity 或
-vector C[J]-freeness，故不形成循環依賴。
+*Needs:* this section's weak-frame/common-log-gauge existence target;
+ComplexComparisonPartII §§C5.6 and C1.9(ii) for the bundle route;
+finite-pole projection and compactness; FuchsianOrbifolds §§1.2 and 6.1
+for elliptic charts and orders, §§3.4–3.5 for the cusp coordinate and
+extension/growth criteria, and §§6.2–6.4 for the normalized J quotient;
+§1.2c's exact Δ/representation-twist comparisons; §1.1's actual gauge,
+Growth/Laurent results and the meromorphic matrix inverse. Neither
+construction of B nor the geometric suppliers consumes initial
+surjectivity, index, chosen bijectivity or vector ℂ[J]-freeness.
 
-**驗收界線。** 翻譯 Theorems1–4 的 bundle／Runge／kernel／gluing
-proof route 已讀，但其 Behnke–Stein、Cartan、Nakano／Kodaira–Spencer
-及原文比對入口尚未完整核實。以上是明列 inputs 的人類接合路線，
-weak supplier 與 native adapters 均仍待證；不是已完成的 source
-proof chain。全 rank／一般 complex T、原 strong RH／index／kernel／
-duality、獨立極點界與分類完備性 targets 保持。
+#### Logarithmic-bundle route and actual holomorphic clearing
 
+**Geometric construction of the owned weak frame.** On X=P¹_ℂ,
+D={0,1,∞}, start with a finite-rank µ-associated flat bundle defined by
+(x,v)∼(αx,µ(α)v). Its sections in horizontal-cover coordinates satisfy
+f(αx)=µ(α)f(x). Consume ComplexComparisonPartII §C5.6's
+CanonicalLogExtension for its finite-rank local system and §C1.9(ii)'s
+projectiveComplexGaga to algebraize the locally free logarithmic bundle.
+Preserve local freeness by the coherent comparison and faithfully flat
+stalk descent. These are geometry-roadmap contracts; constructing the
+actual associated bundle, section comparisons and frame is owned here.
 
-#### Logarithmic-bundle supplier and actual holomorphic clearing
+The algebraic generic fibre is a d-dimensional ℂ(z)-vector space.
+Choose a basis and spread it to rational sections, shrinking to a common
+nonempty open on which its determinant is nonzero. The complement on
+P¹ is finite. Local parameters give finite denominators for the sections
+and their inverse matrix. After analytification and the curve section
+comparison, their columns in the specified horizontal-cover coordinates
+give B(αx)=µ(α)B(x) directly. Do not invert B to guess a representation,
+and do not use vector ℂ[J]-freeness, surjectivity or index.
 
-**可重用的幾何 weak-frame 路線。** 另一個明列 geometry inputs 的 supplier，可不經 Röhrl 的外部 Runge／gluing 鏈。令 X=P¹_ℂ、D={0,1,∞}，給有限 rank d>0、指定 universal cover 與左 deck 同態 µ。先按 (x,v)∼(αx,µ(α)v) 定義 associated flat bundle；sections 在 horizontal-cover coordinates 滿足 f(αx)=µ(α)f(x)。把其 horizontal local system 送入 ComplexComparisonPartII C5.6 的 CanonicalLogExtension，再用 C1.9 的 projectiveComplexGaga(ii) algebraize 有限 locally free logarithmic bundle。這些是 existing roadmap 契約，未資格化為已證 native exporter；local-freeness 必須由 exact GAGA／faithfully flat stalk descent 保持。
+A common logarithmic frame gives B_c=exp(L_c Log u_c)R_c(u_c),
+where R_c and R_c⁻¹ are single-valued meromorphic matrices at the
+centre. Coordinate continuation is exp(+2πiL_c), whereas the physical
+horizontal monodromy of d+L_c du_c/u_c is exp(−2πiL_c).
+Prove the associated-bundle, positive-loop, deck and retained-fibre
+comparisons before identifying the coordinate matrix with µ. Pointwise
+inverses of the matrices µ(γ) are not automatically a representation of
+the same group. Residue-strip choices do not prescribe arbitrary lifts.
+This common frame supplies certainty and bounded-angle sector bounds.
 
-algebraic bundle 的 generic fibre 是 d-dimensional ℂ(z)-vector space。選 generic basis、spread 為 rational sections，縮到 determinant 非零的共同非空 open。P¹ curve 的補集有限；local parameters 清有限 denominators，使這些 sections 及 local inverse matrix meromorphic，det 不恆零。analytification／curve section comparison 後，在指定 horizontal-cover coordinates 以 columns 組 B，按 section 定義直接得 B(αx)=µ(α)B(x)。這是左 µ，不取 B inverse 來猜 representation；亦不消費 vector ℂ[J] freeness、surjectivity 或 index。
+The dependency order is µ-associated flat bundle → C5.6 logarithmic
+extension → C1.9(ii) algebraization/generic rational basis → left-µ
+meromorphic B with common certainty → this section's actual weak Θ
+→ §1.2d scalar-J matching. Geometry retains its original ownership;
+strong RH, centre invertibility, all ranks, general complex T and the
+index/kernel/duality targets retain their full scope.
 
-C5.6 的共同 logarithmic frame 在這些 coordinates 給 B_c=exp(L_c Log u_c)R_c(u_c)，R_c single-valued meromorphic 至中心、det 不恆零，故 R_c inverse meromorphic。這給整個矩陣的共同 certainty／bounded-angle sector bounds，非逐 section 任選 gauges。coordinate continuation 為 exp(+2πiL_c)，connection d+L_c du_c/u_c 的 physical horizontal monodromy 為 exp(−2πiL_c)。只有指定 associated bundle、based-loop／deck multiplication 與 retained fibre maps 核對後才能認作所需 µ；不能把逐 µ(γ) inverse 默認為同一群的 homomorphism或自動dual。原 residue-strip 選擇不承諾任意 prescribed lifts。
+**Actual holomorphic clearing.** Let Γ act on ℍ by biholomorphisms,
+k∈ℤ and ρ:Γ→GL_d(ℂ). Give an exact automorphy factor j(γ,τ)^k
+that is an analytic unit on all ℍ and satisfies the cocycle law. The main
+application uses Γ=SL₂(ℤ) and j(γ,τ)=cτ+d. Give a Γ-invariant
+holomorphic scalar z, here J/1728, and a Γ-stable closed locally discrete
+removed set A with finitely many z-values. Require z−z(a) to have finite
+positive zero order m_a at every a∈A. Suppose F is holomorphic on
+ℍ∖A, has the exact weight-k/ρ law there, and has a finite-pole
+meromorphic germ at every removed point. For each removed value v,
+require a common finite bound on the maximum component pole order at
+all its removed preimages. Finitely many values alone do not give this
+bound. In the main application, finite orbits and the quotient-fibre
+contract prove it by the order transport below.
 
-DAG：指定 µ-associated flat bundle → C5.6 logarithmic extension → projective GAGA／generic rational basis → 左 µ meromorphic B／共同 certainty → 本 §1.2f actual weak Θ → 原 §1.2d scalar-J matching。既有幾何 supplier 的 ownership 保留；原 strong RH／no-apparent-pole／中心可逆目標獨立保留，一般 complex T、allrank、index／kernel／duality範圍不變。
+Choose nonzero P with zero order M_v at each value, large enough that
+m_a M_v bounds the maximum component pole order of F at every a.
+Transport this order along an orbit: a local biholomorphism preserves
+order, j(γ,τ)^k is a unit, and the constant invertible matrix ρ(γ)
+gives an inequality in both directions, using its inverse. Thus the
+maximum component pole order is unchanged even when coordinates
+cancel. Invariance of z preserves m_a. The quotient and ramification
+contracts give all preimages of each finite z-value as the corresponding
+orbit, including elliptic orders 3 and 2; one polynomial clears all orbits.
 
-**Actual holomorphic clearing theorem（本節已有 all-ℍ 目標的精確 adapter）。** 給 Γ 以 biholomorphisms 作用於 ℍ、weight k∈ℤ、ρ:Γ→GL_d(ℂ)，以及 exact automorphy factor j(γ,τ)^k；它對每個 γ 在全 ℍ 是 analytic unit，滿足相應 cocycle law。主應用採 Γ=SL₂(ℤ) 與 standard j(γ,τ)=cτ+d。另給 Γ-invariant holomorphic normalized scalar z=J/1728。給 Γ-stable locally discrete closed removed set A⊂ℍ；其 z-values 有限，z 在每個 a∈A 對 z(a) 的零階 m_a≥1。一般 clearing statement 另要求每個 removed value v 的全部 preimages 中，F 的最大 component pole order 有共同有限上界；有限 z-values 本身不供應此界。主應用以 finite orbits／quotient-fibre theorem 與下述 order transport 證出這個前提。F 在 ℍ∖A holomorphic，具有 exact weight-k／ρ law；每個 a 的 F 是有限 pole 的 meromorphic germ。主應用Γ=SL₂(ℤ)，normalized quotient/chart契約保證每個指定 finite z-value 的全部 preimages 是對應 orbit，elliptic ramification 對應 orders3、2。
+Define G=P(z)F first only on ℍ∖A. Its germ at every removed point
+has nonnegative order, hence a unique holomorphic removable extension.
+Local discreteness and uniqueness on overlaps produce an actual
+Θ:ℍ→ℂ^d, entrywise for matrices. A normalized-zero meromorphic
+representative multiplied pointwise is insufficient: assigning (1/u)(0)=0
+and then multiplying by u gives 1 off 0 but 0 at 0. Use the unique analytic
+extension instead. On the dense open, invariance of P(z) gives covariance;
+both sides of Θ(γτ)=j(γ,τ)^kρ(γ)Θ(τ) are holomorphic on ℍ,
+so uniqueness extends it to every removed point, for each fixed γ.
 
-選非零 scalar polynomial P，每個 removed z-value v 的零階 M_v 足夠大，使 m_a M_v ≥ F 在 a 的最大 component pole order。若使用有限 orbit 代表選擇這些 orders，必須先證 order transport：γ是local biholomorphism，j(γ,τ)^k是analytic unit，ρ(γ)是constant invertible matrix，故向量 germ 的最大 component pole order沿整個orbit不變；不同coordinates的cancellation不損此結論，因ρ inverse給反向不等式。z invariant同樣保持 m_a。因此有限 orbit／quotient inputs給單一 P 清全部 A，而非只清代表。
+**Cusp, determinant and the same coefficients.** If F's retained
+T-gauge is an actual meromorphic cusp germ and z=q⁻¹/1728 plus a
+holomorphic germ, P(z) is meromorphic in the same q-coordinate.
+The finite removed values avoid a sufficiently small cusp puncture,
+where Θ equals the original product. Prove the actual coordinate,
+branch and translation identities, so Θ's gauge germ is P(z) times
+F's gauge germ. Its finite Laurent principal part gives strip-uniform
+finite exponential growth; all-ℍ holomorphy supplies bounds on compact
+finite-height strips. This proves actual weak membership without a
+unit-circle restriction on the general complex exponents.
 
-先只在 ℍ∖A 定義 G=P(z)F。每個 a 的 local meromorphic product 零階非負，故有唯一 holomorphic removable extension。local discreteness使局部延拓相容，holomorphic uniqueness在overlap給唯一actual Θ:ℍ→ℂ^d（matrix版本逐entry），與G在非removedopen相等。不能把meromorphic germ／normalized-zero representative的pointwise product當這個延拓：若(1/z)(0):=0，乘z後在puncture為1、0點仍0，並不holomorphic。
+For matrices, det Θ=P(z)^d det F on the dense open. Nonzero P,
+nonconstant z and det F not identically zero imply det Θ not identically
+zero. The retained-T gauge has a nonzero determinant germ, by the
+holomorphic identity theorem; adjugate/determinant gives its meromorphic
+cusp inverse. Neither all-ℍ pointwise invertibility nor an invertible
+leading matrix is required. Consume this Θ in §1.2d, rather than
+reconstructing its scalar-J normalization.
 
-在非removedopen，由P(z) invariant得Θ(γτ)=j(γ,τ)^kρ(γ)Θ(τ)。兩邊作為全ℍ上的holomorphic functions，在dense open相等，故對每個固定γ在所有removedpoints也相等。這同時證all-orbit延拓的相容性，不先把normalized0值代入covariance。
+For the same actual function, gauge and coordinate, complete Laurent
+uniqueness gives coeffΘ(n)=Σ_l coeffP(z)(l) coeffF(n−l).
+Both supports are bounded below, so each signed-integer coefficient sum
+is finite. Preserve cutoffs, zero coefficients and all component relations.
+Prove the actual product and complete-HasSum comparison, not only a
+formal-series equality, and establish actual weak membership before
+using subsequent coefficient consumers.
 
-**Cusp／determinant／同一係數。** 若F的retained diagonal-T gauge已是actual meromorphic cusp germ，且z=q⁻¹/1728+holomorphic part，則P(z)是同一q-coordinate的meromorphic scalar germ；延拓Θ在足夠高cusp區域等於原G，故gauge germ正是P(z)乘F的gauge germ。須證有限removed z-values避開足夠小cusp puncture、actual coordinate／branch與translation identity；不能由形式prefix推actualidentity。從此actual germ與其有限Laurent負支撐取得strip-uniform finite exponentialgrowth，再以全ℍholomorphy在有限高度compact strips補界，得到原NativeWeak的actualmembership。generalcomplex exponents只影響有限exponentialfactor，不加unit-circle限制。
-
-matrix版本若detF在非removedopen不恆零，非零P與非constantz給detΘ=P(z)^d detF不恆零；此identity先在denseopen成立再延拓。actualretainedT gauge C=q^(−r)Θ的det germ不恆零，否則holomorphicidentity會使detΘ全ℍ為零；adjugate／det遂给cuspmeromorphic C inverse，允許有限pole，不要求Θ全ℍpointwiseinverse或中心leadingmatrix可逆。原 §1.2d的actualrow shifts與scalar-J matching消費這個Θ，不重造normalization。
-
-在sameactualfunction/gauge/coordinate下，complete Laurent uniqueness給coeffΘ(n)=Σ_l coeffP(z)(l) coeffF(n−l)。兩邊support boundedbelow，故每個固定n只有有限l項；signedintegercutoffs、零coeff及全部componentrelations保留。此coefftransport／completeHasSum是待證actualadapter，不是把normalizedzero values或formalseries替換成函數。先證Θactualweakmembership，才允許後續nativecoefficientconsumers。
-
-*Needs／qualification:* C5.6／C1.9仍為geometryroadmapcontracts；associatedbundle／horizontalcoordinates／fixedloops、GAGA localfree descent、genericrationalsection到sameanalyticgerm、finiteallorbitordtransport與uniqueactualremovableextension、exactΔ／µ→ρ、retainedT cusp與completeLaurenttransport均未證。末端可用已核main Growth／Laurent actualproof，在其正period、holomorphy、globalgrowth／cuspmeromorphyhypotheses下使用，不重造generic theorem。沒有nativeCanonicalLogExtension／GAGA／meromorphicbundleframe exporter已資格化；精確名稱0hits不能推repositoryabsence。原所有strongRH／generalcomplexT／allrank／index／kernel／duality與原owners保持。
+*Needs:* ComplexComparisonPartII §§C5.6 and C1.9(ii), with the
+associated-bundle, local-free descent, horizontal-coordinate and rational-
+section/analytic-germ comparisons owned here; FuchsianOrbifolds §§1.2,
+6.1, 3.4–3.5 and 6.2–6.4; finite all-orbit order transport and unique
+actual removable extension; exact Δ, µ-to-ρ and fixed-loop comparisons;
+retained-T cusp meromorphy and actual complete Laurent transport.
+Consume §1.1's Growth/Laurent declarations at their positive-period,
+holomorphy and growth/meromorphy hypotheses. Geometry contracts do not
+constitute completed native proofs. The strong-RH/general-complex-T/
+all-rank/index/kernel/duality targets and all existing owners remain.
 
 
 ### Existing logarithmic supplier and remaining special global step
@@ -633,51 +724,63 @@ basis in §2.2 then permits the elliptic determinant/local calculation of
 TrΛ=c(ρ,k); gauge-change indices finish the displayed formula. Do not use
 that formula to obtain the bijective exponent needed by its own calculation.
 
-**Independent coherent-bundle provider for finite kernel/cokernel.** 另一條
-條件式路線只供本節的有限維部分，不取代上述 injectivity／initial
-surjectivity／chosen-exponent construction。固定同一 actual W、retained
-basis／complex exponents λ 及 degree-zero-inclusive P_λ。額外建立
-X=P¹_ℂ 上 locally free coherent bundle E=E_(k,λ+1)，使 elliptic
-charts 恰好表達 actual ℍ holomorphy／weight-k／ρ law，在指定 cusp
-q-coordinate 的 λ-gauge 中，E 的 regular sections 恰好有 degrees≥1。
-需證 central compatibility、weight line、elliptic invariant descent、
-每 row 指定 integer lift 的 lattice modification，以及 same actual
-section／coefficient 的雙向字典。裸 CanonicalLogExtension 不供這個
-字典；GAGA 亦不把任何較大的 formal carrier 變成 actual W。
+**Independent coherent-bundle route for finite kernel/cokernel.** This
+conditional route supplies only the finite-dimensional part of this
+section; it does not replace its injectivity, initial-surjectivity or
+chosen-exponent construction. Fix the same actual W, retained basis,
+complex exponents λ and degree-zero-inclusive P_λ. This section owns
+the construction of a locally free coherent bundle E=E_(k,λ+1) on
+X=P¹_ℂ and the actual lattice/section/finite-jet comparisons. Its elliptic
+charts must encode actual ℍ holomorphy and the weight-k/ρ law. In the
+specified cusp q-coordinate, regular E-sections must have λ-gauge
+degrees ≥1. Prove central compatibility, the weight line, elliptic
+invariant descent, each row's chosen integer lattice modification and
+the bidirectional dictionary with the same actual forms and coefficients.
+CanonicalLogExtension alone does not supply this dictionary, and GAGA
+does not identify a larger formal carrier with actual W.
 
-對每個 N≥0 給相容的 complex-linear identification
-`H⁰(X,E((N+1)∞)) ≃ W_N`，其中 W_N 是 W 中全部 λ-gauge
-coefficients 在 n<−N 消失的 actual forms；給 coherent quotient
-`Q_N=E((N+1)∞)/E` 的 global sections 與同一 PP_N 的精確識別。
-PP_N 保留 degrees −N,…,0；N=0 仍有 d 個 constant-gauge
-coefficients。Finite coherent sequence 的 cohomology 片段為
-`0→H⁰(E)→H⁰(E((N+1)∞))→PP_N→H¹(E)`，中間 map 必須正是
-P_λ 的 restriction，不能只比 dimensions。Connecting maps δ_N
-與 N-inclusions 相容；每個 principal vector 有 finite support，
-遂定義 δ:PP→H¹(E)。Finite-N exactness 與每個 actual F 的
-complete Laurent lower cutoff 給 `ker δ=range P_λ`。因此
-`ker P_λ≃H⁰(E)`、`PP/range P_λ≃image δ ↪ H¹(E)`；獨立
-finite coherent H⁰/H¹ supplier 即給兩者有限維。
+For every N≥0, construct compatible complex-linear identifications
+H⁰(X,E((N+1)∞))≃W_N, where W_N consists of the actual forms whose
+λ-gauge coefficients vanish in degrees n<−N. Identify global sections
+of Q_N=E((N+1)∞)/E with the same PP_N, retaining degrees −N,…,0;
+N=0 still has d constant-gauge coordinates. The coherent cohomology
+sequence gives 0→H⁰(E)→H⁰(E((N+1)∞))→PP_N→H¹(E).
+The middle map must be exactly P_λ restricted to W_N, rather than a
+comparison of dimensions. Require connecting maps δ_N compatible
+with N-inclusions. Finite support defines δ:PP→H¹(E); finite-N
+exactness and each actual form's complete Laurent lower cutoff give
+ker δ=range P_λ. Hence ker P_λ≃H⁰(E) and
+PP/range P_λ≃image δ ↪ H¹(E).
 
-Kernel bundle 是 λ+1 而非 λ，因 P_λ=0 消去所有 n≤0；
-不同 rows 的 arbitrary integer lifts 不是一個 scalar twist。只用
-finite-N sequences，不把 E(*∞) 冒稱 coherent，也不預設
-filtered-colimit cohomology 或 H¹(E(*∞))=0。δ 不自動 onto H¹(E)，
-故此路線不給指定 P_λ 的滿射、explicit index、chosen bijectivity、
-vector ℂ[J] basis 或 dual obstruction theorem；原 targets 與其
-proof ordering 完整保留。
+ComplexComparisonPartII §C1.6's cartanSerreFiniteness supplies finite
+H⁰ and H¹ for a coherent analytic module on compact Hausdorff
+second-countable X^an. If E is algebraic, §C1.9(ii)'s
+projectiveComplexGaga supplies the canonical algebraic/analytic coherent
+cohomology comparison on P¹. These are the named geometric providers;
+this section owns the prescribed lattice and actual section/jet dictionary.
+With these contracts and comparisons, the displayed injection proves
+finite kernel and cokernel independently of initial surjectivity or index.
 
-*Needs for this alternative:* 原 §1.1 actual carrier／gauge／完整 Laurent
-與 zero-vanishing/order adapters；FuchsianOrbifolds 的 normalized
-quotient／elliptic／cusp chart、既有 exact weight／central targets；
-ComplexComparisonPartII C5.6 的 log extension 及 C1.9 projective
-GAGA／cohomology comparison，加上獨立 finite proper coherent
-H⁰/H¹ theorem、actual prescribed-lattice／section／finite-jet 字典。
-這些幾何 exporter 仍是待供應的 roadmap 契約，非已證 native。
-其 DAG 是 geometric bundle／lattice／finite cohomology → exact
-finite section/PP sequence → finite ker/coker；不反用本 roadmap 的
-initial surjectivity、index 或 free basis。條件式人類 argument 明列
-於此，沒有新的 primary-source theorem 或 native proof 完成宣稱。
+The kernel lattice is λ+1, not λ, because P_λ=0 removes all n≤0.
+Independent row-wise integer lifts are not a scalar twist. Use finite-N
+sequences only: E(*∞) is not asserted coherent, filtered-colimit
+cohomology is not presumed, and H¹(E(*∞)) is not assumed zero.
+The map δ is not automatically onto H¹(E). This route therefore does
+not prove surjectivity of P_λ, its explicit index, chosen bijectivity,
+a vector ℂ[J] basis or the dual-obstruction theorem. The original
+targets and their proof order remain unchanged.
+
+*Needs for this alternative:* §1.1's actual carrier/gauge, complete
+Laurent and zero/order comparisons; FuchsianOrbifolds §§1.2 and 6.1
+for elliptic charts/orders, §§3.4–3.5 for cusp coordinates and extension,
+and §§6.2–6.4 for the normalized J quotient; the exact weight/central
+conditions; ComplexComparisonPartII §C5.6's logarithmic extension,
+§C1.6's coherent finiteness and §C1.9(ii)'s projective GAGA/cohomology
+comparison. The lattice/section/finite-jet identifications remain targets
+of this section, and the geometry contracts are not completed native
+proofs. The dependency order is geometric bundle/lattice and named finite
+cohomology providers → actual finite section/PP sequence → finite
+kernel/cokernel. It does not use initial surjectivity, index or a free basis.
 
 
 *Needs:* §§1.1–1.2; finite-dimensional linear algebra; §2.1a's explicit high-cusp-decay injectivity,
@@ -1912,7 +2015,7 @@ planned files, not existing modules:
 | Proposed module | Targets | Direct predecessors |
 | --- | --- | --- |
 | `Basic.lean` | gauge principal parts, cutoffs, shifted kernel | QSeries carrier/Vector integral specialization and central compatibility/Laurent coordinates |
-| `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization; §1.2e's unit-circle alternative and §1.2f's general-complex-T weak Θ supplier | `Basic`, specialized analytic existence/elliptic pole clearing; the alternative uses ModularCovariantDifferentialEquations §3.6 and scalar-J/gauge adapters instead of the special RH frame; §1.2f uses the weak meromorphic/certainty supplier, finite all-orbit scalar clearing and actual gauge/cusp adapters |
+| `Existence.lean` | special RH, Levelt, pullback and fixed-basis normalization; §1.2e's unit-circle alternative and §1.2f's owned general-complex-T meromorphic B/common-certainty and weak Θ constructions | `Basic`, specialized analytic existence/elliptic pole clearing; the alternative uses ModularCovariantDifferentialEquations §3.6 and scalar-J/gauge adapters instead of the special RH frame; §1.2f constructs the associated bundle, weak B and common certainty using ComplexComparisonPartII C5.6/C1.9(ii) or the Röhrl route, then proves finite all-orbit clearing and actual gauge/cusp comparisons |
 | `IndexBasic.lean` | finite kernel/cokernel, §2.1b's exact one-entry gauge sequence and §2.1c's terminating chosen-exponent construction | `Basic`, `Existence`, high-decay adapter/ModularCovariantDifferentialEquations §§2.2, 3.1 (actual value span and Wronskian); actual scalar-J closure and Laurent coefficient separation |
 | `BoundedFiniteIndex.lean` | §4.6 internal normal finite-index kernel, fixed-m actual Sturm key and scalar realization | `Basic`, exact kernel/index/strict-width and actual gauge/pole adapters, existing scalar weak-form/discriminant/Sturm suppliers; no `IndexBasic` |
 | `BoundedCongruence.lean` | §§4.4–4.5 fixed-m Sturm/gauge keys, exact basis/cutoff transport, finite scalar covariance and actual realization, bounded dimension and specialized finite kernel | `Basic`, exact actual gauge/kernel/pole adapters, existing scalar weak-form/discriminant/Sturm/normality and full SL₂ generation suppliers; no `IndexBasic` |
@@ -1947,10 +2050,10 @@ RH branch remains available independently, including outside unit-circle T.
 
 
 The optional §1.2f branch has the one-way edges
-`Röhrl weak meromorphic-frame/certainty supplier → Existence weak Θ`
+`ComplexComparisonPartII C5.6/C1.9(ii) (or Röhrl realization) → §1.2f owned weak meromorphic B/common certainty → Existence weak Θ`
 and `Existence weak Θ → §1.2d scalar-J normalization`.
 The exact scalar/elliptic/cusp adapters are shared existing targets, not
-consumers of the special strong-RH realization. Neither the weak supplier
+consumers of the special strong-RH realization. Neither the owned weak-frame construction
 nor those adapters use this roadmap's surjectivity, index or free basis.
 The strong-RH/no-apparent-pole target stays independently owned by §1.2a.
 
@@ -2041,8 +2144,15 @@ and scalar-J matching.
 **Logarithmic extension.** ComplexComparisonPartII §C5.6 supplies
 `CanonicalLogExtension`, its retained horizontal local system and residue-strip
 convention, together with the regular-singular comparison contract. Section
-1.2a consumes this extension on P¹\{0,1,∞}; the special global
-trivialization and apparent-pole removal are separate targets proved here.
+1.2a consumes this extension on P¹\{0,1,∞}; its special global
+trivialization and apparent-pole removal remain targets here. Section 1.2f
+uses C5.6 and C1.9(ii)'s projective coherent GAGA to construct the
+associated logarithmic bundle and its generic rational frame, with actual
+left-deck/common-certainty comparisons owned by 1.2f. Section 2.1 owns
+the prescribed lattice and actual section/finite-jet dictionary, consumes
+C1.6's Cartan–Serre finite coherent cohomology, and uses C1.9(ii)
+for algebraic/analytic cohomology comparison when E is algebraic.
+These geometric contracts are named providers, not completed native proofs.
 
 **Carrier and central restriction.** QSeriesPartitionsAndMockModularForms
 §§8.1, 8.4a and VectorValuedModularFunctions §§1.1–1.2 own the general
@@ -2099,8 +2209,8 @@ does not prove those wider principal-part results.
   sketches and refer to [6], listed as “in preparation” in that PDF. The
   roadmap targets require complete proofs despite that source
   limitation. The proof of 3.5 is displayed, but relies on the earlier
-  existence/index/dual matrix results; it is not an independently verified
-  native theorem.
+  existence/index/dual matrix results, which must be established before
+  this conclusion is used.
 - P. Bantay and T. Gannon, *Vector-valued modular functions for the modular
   group and the hypergeometric equation*,
   [arXiv:0705.2467](https://arxiv.org/abs/0705.2467). This is Gannon's [5],
@@ -2109,27 +2219,31 @@ does not prove those wider principal-part results.
 - A. A. Bolibrukh, *The Riemann–Hilbert problem* (1990),
   [official MathNet record rm4714](https://www.mathnet.ru/eng/rm4714),
   [DOI 10.1070/RM1990v045n02ABEH002350](https://doi.org/10.1070/RM1990v045n02ABEH002350).
-  The official English PDF was read at printed pp. 4–6 for §1.1 and the
-  diagonalizable-monodromy sufficient condition. Its general Plemelj argument
-  has a gap at the last Fuchsian reduction; the special case cites [9],
-  V. I. Arnol’d and Yu. S. Il’yashenko, *Ordinary differential equations*,
-  VINITI, 1985. That proof dependency remains unread. The arbitrary-three-point
-  Theorem 2 on p. 3 is rank-three only and is not the all-rank input here.
-- Röhrl 1957 原文 DOI [10.1007/BF01343983](https://doi.org/10.1007/BF01343983)，
-  Math. Ann.133,1–25；可讀 UCSB Luisa Meinke 英譯的 §§1–4／Theorem I
-  給 §1.2f 的 weak-frame source route，原25頁 German 全文尚未取得。
-  同卷 p.472 [官方 Druckfehlerberichtigung](https://doi.org/10.1007/BF01343759)
-  的原一頁 scan 已全文／視讀：p.5 lines20/25 的 matrix-B 更正與
-  line30 integral-matrix 更正須用於共同 certainty gauge。
-  翻譯錯誤及外部 Runge／kernel／bundle／gluing inputs 仍待核實；
-  §1.2f 是 conditional derived adapter，不聲稱 source/native proof 完成。
+  Section 1.1, printed pp. 4–6, gives the diagonalizable-monodromy
+  sufficient condition. The general Plemelj argument has a gap at the
+  final Fuchsian reduction; the special case invokes [9], V. I. Arnol’d
+  and Yu. S. Il’yashenko, *Ordinary differential equations*, VINITI,
+  1985. This final reduction remains an analytic proof dependency.
+  The arbitrary-three-point Theorem 2, printed p. 3, is rank-three only
+  and is not the all-rank input here.
+- Helmut Röhrl, *Das Riemann-Hilbertsche Problem der Theorie der linearen
+  Differentialgleichungen*, Math. Ann. 133 (1957), 1–25,
+  [DOI 10.1007/BF01343983](https://doi.org/10.1007/BF01343983),
+  §§1–4 and Theorem I; *Druckfehlerberichtigung*, same volume, p. 472,
+  [DOI 10.1007/BF01343759](https://doi.org/10.1007/BF01343759).
+  The erratum replaces the p. 5 vector η by the matrix B in lines 20
+  and 25, and line 30's solution-space element by an integral matrix.
+  Section 1.2f retains the common matrix certainty gauge and the source's
+  weak meromorphic realization, separately from strong RH and apparent-
+  pole removal. The original analytic Runge, bundle and gluing inputs
+  remain proof dependencies of this source route.
+
 - Röhrl [30], Bolibruch [7], Kimura [16] and Levelt [20], as cited in
   Gannon pp. 9–10, retain their external analytic existence/local-normal-form
   proof obligations. The available UCSB Röhrl text is a translation marked
   subject to correction; its meromorphic realization does not alone establish
-  an everywhere invertible frame with no apparent pole. The original Levelt
-  paper and the relevant Arnol’d–Il’yashenko proof have not been independently
-  read. None of these citations supplies a completed native theorem. In
+  an everywhere invertible frame with no apparent pole. The Levelt theorem and relevant
+  Arnol’d–Il’yashenko reduction remain explicit analytic proof inputs. In
   particular, §1.2b's semisimple log-free local factorization and §1.2d's retained
   diagonal-T cusp normalization remain distinct proof targets.
 - The existing main-roadmap contracts named in Scope provide the automorphic
