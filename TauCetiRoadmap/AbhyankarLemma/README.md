@@ -279,7 +279,7 @@ the base change of `X` to `U` into open and closed subschemes each mapping isomo
 Prove the local form used in §3.3, `finiteEtale_split_of_strictlyHenselian`: over a strictly
 henselian local ring every finite étale algebra is a finite product of copies of the base.
 *Needs:* Mathlib `(@IsFinite ⊓ @Etale : MorphismProperty Scheme).Over ⊤ S`;
-ModularCurves §4D (strict henselisation);
+ModularCurves §0.9 (strict henselisation);
 SchemeAndStackFoundations §0.12 (henselisation); Mathlib `HenselianLocalRing`, `IsSepClosed`,
 `Algebra.Etale`, `IsRegularLocalRing`, `AdicCompletion`.
 
@@ -324,7 +324,7 @@ descend and `n ∈ A_fˣ`. Since `f` is prime and `n ∉ (f)` (the tame ramifica
 to the residue characteristic at `(f)`),
 `n ∈ A_fˣ` forces `n ∈ Aˣ`. This establishes the required standard-cover exponent condition,
 rather than assuming it from the DVR classification alone.
-*Needs:* §§0.2–0.4, 1.1, 2.2, 3.1, 3.2; ModularCurves §4D;
+*Needs:* §§0.2–0.4, 1.1, 2.2, 3.1, 3.2; ModularCurves §0.9;
 PurityOfBranchLocus §0.3; SchemeAndStackFoundations §§0.14, 4.13; Mathlib
 `CommRingCat.isFinitelyPresentable_under`.
 

@@ -101,7 +101,7 @@ the level. -/
 theorem higherWeight_attachment {N : ℕ} [NeZero N] (k : ℤ) (hk : 2 ≤ k)
     (K : Type*) [Field K] [NumberField K] (ι : K →+* ℂ)
     (χ : (ZMod N)ˣ →* Kˣ)
-    (f : modFormCharSpace k ((Units.map ι.toMonoidHom).comp χ))
+    (f : TauCeti.modFormCharSpace k ((Units.map ι.toMonoidHom).comp χ))
     (hf : f ≠ 0) (a : ℕ → K)
     (heig : ∀ (q : ℕ) (hq : q.Prime) (_hqN : Nat.Coprime q N),
       HeckeRing.GL2.heckeTNat k q (_hn := ⟨hq.ne_zero⟩) f.val = ι (a q) • f.val)
@@ -154,7 +154,7 @@ level, whose arithmetic Frobenius traces are the Hecke eigenvalues. Its
 irreducibility is equivalent to cuspidality of the form. -/
 theorem weightOne_attachment {N : ℕ} [NeZero N]
     (χ : (ZMod N)ˣ →* ℂˣ) (hodd : (χ (-1) : ℂ) = -1)
-    (f : modFormCharSpace 1 χ) (hf : f ≠ 0) (a : ℕ → ℂ)
+    (f : TauCeti.modFormCharSpace 1 χ) (hf : f ≠ 0) (a : ℕ → ℂ)
     (heig : ∀ (q : ℕ) (hq : q.Prime) (_hqN : Nat.Coprime q N),
       HeckeRing.GL2.heckeTNat 1 q (_hn := ⟨hq.ne_zero⟩) f.val = a q • f.val) :
     let act := fun σ : Field.absoluteGaloisGroup ℚ =>
@@ -192,7 +192,7 @@ theorem residual_attachment
     (ι : K →+* ℂ) (red : O →+* κ)
     (hred : RingHom.ker red = maximalIdeal O)
     (χ : (ZMod N)ˣ →* Oˣ)
-    (f : modFormCharSpace (k : ℤ)
+    (f : TauCeti.modFormCharSpace (k : ℤ)
       ((Units.map (ι.comp (algebraMap O K)).toMonoidHom).comp χ))
     (b : ℕ → O)
     (hb : ∀ n, (UpperHalfPlane.qExpansion 1 f.val).coeff n = ι (algebraMap O K (b n)))

@@ -574,7 +574,7 @@ on these predicates and on `TauCeti.IntegralManifold` directly. The pinned files
 `TauCeti/Geometry/Manifold/Distribution/Graph.lean`, together with, under
 `TauCeti/Geometry/Manifold/`:
 
-- `Distribution/IntegralManifold.lean`: the unbundled predicate `TauCeti.IsIntegralManifold`
+- `Distribution/IntegralManifold/Basic.lean`: the unbundled predicate `TauCeti.IsIntegralManifold`
   (nonempty source, `C^n` immersion, range of the differential equal to the fibre of `D`) with
   `TauCeti.IsIntegralManifold.isImmersion`, `TauCeti.IsIntegralManifold.range_mfderiv`,
   `TauCeti.IsIntegralManifold.finrank_model_eq` and `TauCeti.isIntegralManifold_id`, and the
@@ -1438,7 +1438,7 @@ Every headline of this layer takes the family `D` with the hypotheses
 `TauCeti.IsContMDiffDistribution I ∞ k D` (rank `k`, smooth local frames) and,
 where needed, `TauCeti.IsInvolutiveDistribution I D`, and concludes the latter
 where involutivity is the conclusion. The bundled integral manifold of 4.2 is Tau Ceti's
-`TauCeti.IntegralManifold` (`Geometry/Manifold/Distribution/IntegralManifold.lean`): a nonempty
+`TauCeti.IntegralManifold` (`Geometry/Manifold/Distribution/IntegralManifold/Basic.lean`): a nonempty
 carrier with its own topology, charts on `ℝ^k` and `C^n` manifold structure, a map into `M`, and
 the two facts that the map is a `C^n` immersion and that its differential has range the fibre of
 `D` at every point. The six statements below are stated on `TauCeti.IntegralManifold`, with the
@@ -1504,7 +1504,7 @@ carrier in the universe of `M`; `Suggested.lean` has no definition in this layer
   they do not replace the local definition of involutivity. *Needs:* 4.1; Mathlib's
   `Manifold.IsImmersion`, `mlieBracket` and smooth bump functions; Tau Ceti's
   `TauCeti.IsInvolutiveDistribution`, `TauCeti.IsIntegralManifold` and `TauCeti.IntegralManifold`
-  (`Distribution/IntegralManifold.lean`); 0.3, 1.1 and 1.4's invariant formula `TauCeti.mextDeriv_apply_one`
+  (`Distribution/IntegralManifold/Basic.lean`); 0.3, 1.1 and 1.4's invariant formula `TauCeti.mextDeriv_apply_one`
   for the annihilating-form criterion.
 
   **Checks.**
@@ -2348,7 +2348,7 @@ their outward-first orientations, the integral of top forms, coordinate area, an
 manifold theorems are constructed independently before that comparison;
 neither consumes it as a prerequisite. *Needs:* Tau Ceti's `TauCeti.Green.green_ac_winding`,
 `TauCeti.Green.green_ac_winding_sum`, `TauCeti.Contour.Cycle.green_winding`,
-`TauCeti.Green.green_ac_index_one` and `TauCeti.Green.green_ac_flux`; nothing of layers 0–5.5
+`TauCeti.Green.green_ac_index_one` and `TauCeti.Green.green_ac_flux`; without using layers 0–5
 and 12.
 
 **Acceptance examples.** Tau Ceti proves them (`Analysis/Green/Examples/` and
@@ -2656,7 +2656,7 @@ with de Rham cohomology on those carriers, and never a second singular theory.*
   `TauCeti.integralTopForm_mextDeriv_eq_zero` (5.3; `DifferentialForm/Integration/BoundarylessStokes.lean`),
   and commuting with extension by zero; `TauCeti.poincarePairing I M o`, the pairing
   `H^k_dR(M) → H^l_c(M) → ℝ`, `⟨[φ], [ψ]⟩ = ∫_M φ ∧ ψ` for `k + l = n`, the wedge of 6.1 followed
-  by integration, with `TauCeti.poincarePairing_mk` (`DeRham/PoincarePairing.lean`). The name
+  by integration, with `TauCeti.poincarePairing_mk` (`DeRham/PoincarePairing/Basic.lean`). The name
   poincarePairing under which consumers cite 9.1 is this declaration. ⚠ "boundaryless" is what
   makes the pairing well defined on classes: on `[0, 1]`, `[dx] = 0` in `H¹_dR` while
   `∫₀¹ dx = 1`.
@@ -2785,7 +2785,7 @@ signed count of 10.3 are Tau Ceti's; the rest are targets.*
   are consumed, never re-proved; the comparison of this degree with the homological degree is
   the algebraic-topology roadmap's (*Scope and ownership*). *Acceptance* (dimension `≥ 1`):
   `deg id = 1`, `deg const = 0`, `deg (z ↦ zⁿ) = n`, `deg antipodal = (−1)^(n+1)`, and for the
-  loop `t ↦ exp(2πikt)`, `TauCeti.Circle.degree = k`. *Needs:* 10.3–10.4; 5.4; 8.3; Tau Ceti's
+  loop `t ↦ exp(2πikt)`, `TauCeti.Circle.degree = k`. *Needs:* 10.3; 5.4; 8.3; Tau Ceti's
   `Circle.degree`.
 
 ### Layer 11: the hairy ball theorem
@@ -2850,7 +2850,7 @@ Riesz duality.*
   and `Bundle.ContMDiffRiemannianMetric.restrictBoundaryTangentSpace`
   (`Riemannian/Boundary.lean`). Consume the existing analytic
   `sphereRoundMetric` and its instances on spheres and Circle; the round metric of the circle
-  is Tau Ceti's `TauCeti.roundMetricCircle` (`Riemannian/Circle.lean`), bundling that metric,
+  is Tau Ceti's `TauCeti.roundMetricCircle` (`Riemannian/Circle/Basic.lean`), bundling that metric,
   with `Circle.roundMetricCircle_inner`, and `roundMetricCircle` of `Suggested.lean`
   selects the same native instance, kept because `volume_circle` is stated on it. The new circle target is
   its volume comparison `volume_circle`, using the angular integral gate of 5.5a. *Needs:*
