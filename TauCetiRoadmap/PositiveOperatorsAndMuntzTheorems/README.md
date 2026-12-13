@@ -46,10 +46,10 @@ moment problem and [ToeplitzOperators][TOE] §1.2 owns the Fejér means on the c
 passes between them and this roadmap beyond Mathlib's Bernstein basis.
 
 [Suggested.lean](Suggested.lean) states, against the pinned Mathlib and Tau Ceti and each with
-`sorry`, the headlines below that carry a Lean name, each with every conclusion this README
-attaches to it, together with the definitions their statements need. It is not an exhaustive
-acceptance test: the README's targets in prose are of the same standing, stated there with
-their locators or proof routes.
+`sorry` but the first headline of 5.2, whose proof from Tau Ceti is given, the headlines below
+that carry a Lean name, each with every conclusion this README attaches to it, together with the
+definitions their statements need. It is not an exhaustive acceptance test: the README's targets
+in prose are of the same standing, stated there with their locators or proof routes.
 
 Suggested home: `TauCeti/Analysis/Approximation/PositiveOperators/` for Layers 1–4 and
 `TauCeti/Analysis/Approximation/Muntz/` for Layers 5–6.
@@ -516,21 +516,20 @@ triangular determinant `Matrix.det_fromBlocks_zero₂₁`.
   `det G(v₀, …, vₙ₋₁, g) = det G(v₀, …, vₙ₋₁) · dist(g, span(v₀, …, vₙ₋₁))²`, with `G` the Gram
   matrix; for linearly independent `vₖ` this is the ratio form of DeVore–Lorentz, Chapter 11,
   Proposition 5.3, p. 346, and Borwein–Erdélyi, §4.2, E.2 a], p. 176, and for dependent `vₖ`
-  both sides are `0`.
+  both sides are `0`. It is the one-vector case of Tau Ceti's
+  `Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`, and `Suggested.lean` gives its proof,
+  to be moved as it stands.
 - **Exact distance** (`iInf_integral_sq_rpow_sub_sum`): for `q > −1/2` and distinct
   `λ₀, …, λₙ₋₁ > −1/2`,
   `inf_c ∫₀¹ (x^q − ∑ₖ cₖ x^λₖ)² dx = (2q + 1)⁻¹ ∏ₖ ((q − λₖ)/(q + λₖ + 1))²`
   (DeVore–Lorentz, Chapter 11, Theorem 5.4, p. 346, proof p. 347; Borwein–Erdélyi, §4.2,
   E.2 c], p. 177).
 
-*Proof route.* Gram determinant and distance: if the `vₖ` are linearly dependent, so is the
-completed family, and both determinants vanish by
-`Matrix.det_gram_ne_zero_iff_linearIndependent`. Otherwise `A = G(v₀, …, vₙ₋₁)` is invertible
-and `G(v₀, …, vₙ₋₁, g)` is the block matrix `[[A, b], [b*, ‖g‖²]]` with `bₖ = ⟪vₖ, g⟫`, so its
-determinant is `det A · (‖g‖² − b* A⁻¹ b)` by the Schur complement (`Matrix.det_fromBlocks₁₁`).
-With `c = A⁻¹ b`, `p = ∑ₖ cₖ vₖ` is the orthogonal projection of `g` to the span `K`, since
-`⟪vₖ, g − p⟫ = 0`, and `‖g‖² − b* A⁻¹ b = ‖g − p‖²`, which is `dist(g, K)²` by
-`Submodule.norm_starProjection_eq_infDist` applied to `Kᗮ`.
+*Proof route.* Gram determinant and distance (proved in `Suggested.lean`): with `K` the span of
+the `vₖ`, which is finite-dimensional and so has an orthogonal projection,
+`Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection` with a single extra vector gives
+`det G(v₀, …, vₙ₋₁, g) = det G(v₀, …, vₙ₋₁) · ‖P_{Kᗮ} g‖²`, and
+`P_{Kᗮ} g = g − P_K g` has norm `dist(g, K)` by `Submodule.dist_starProjection_eq_infDist`.
 
 Exact distance: in `L²[0, 1]`, `⟨x^α, x^β⟩ = 1/(α + β + 1)` for `α, β > −1/2` (Mathlib
 `integral_rpow`), so the Gram matrix of powers is a Cauchy matrix with `aᵢ = λᵢ + 1/2` and
@@ -538,9 +537,9 @@ Exact distance: in `L²[0, 1]`, `⟨x^α, x^β⟩ = 1/(α + β + 1)` for `α, β
 determinants of `x^λ₀, …, x^λₙ₋₁, x^q` and `x^λ₀, …, x^λₙ₋₁`; evaluate both by 5.1 and cancel.
 If `q` equals some `λₖ` both sides are `0`.
 
-*Needs:* 5.1; Mathlib `Matrix.gram`, `Matrix.det_gram_ne_zero_iff_linearIndependent`,
-`Matrix.fromBlocks`, `Matrix.det_fromBlocks₁₁`, `Submodule.norm_starProjection_eq_infDist`,
-`integral_rpow`.
+*Needs:* 5.1; Tau Ceti `Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`; Mathlib
+`Matrix.gram`, `Submodule.starProjection_orthogonal_val`,
+`Submodule.dist_starProjection_eq_infDist`, `integral_rpow`.
 
 ### 5.3 The full Müntz theorem in `L²[0, 1]`
 
@@ -721,8 +720,9 @@ Owned here:
   the monotone decrease for convex functions (Layer 3);
 - Voronovskaya's theorem in pointwise, uniform and quantitative form, the localization principle,
   the converse for convexity and the saturation theorem (Layer 4);
-- Cauchy's determinant, the Gram-determinant formula for the distance to a span, the exact `L²`
-  distance from a power to a span of powers and the full `L²` Müntz theorem (Layer 5);
+- Cauchy's determinant, the Gram-determinant formula for the distance to a span (its proof from
+  Tau Ceti is given in `Suggested.lean`), the exact `L²` distance from a power to a span of powers
+  and the full `L²` Müntz theorem (Layer 5);
 - Golitschek's estimate, the Müntz–Szász theorem in `C[0, 1]` and `Lᵖ[0, 1]` and the
   Clarkson–Erdős theorem (Layer 6).
 
@@ -731,6 +731,9 @@ Owned here:
 - Formalized in Mathlib and consumed, not restated: the Bernstein basis and its sums, uniform
   convergence of `bernsteinApproximation`, Weierstrass' and Stone–Weierstrass' theorems,
   Descartes' rule of signs, Gram matrices.
+- Formalized in Tau Ceti and consumed, not restated: the Gram determinant of a family completed
+  by further vectors, `Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection` (*From Tau Ceti*
+  below), of which the first headline of 5.2 is the one-vector case.
 - [PolynomialInterpolationAndBestApproximation][PIBA] owns the modulus of continuity and its
   scaling inequality (§5.1), Jackson's theorem (§5.2) and Popoviciu's rate
   `‖Bₙ f − f‖ ≤ (3/2) ω(f, 1/√n)` (§5.3). The bound `(5/4) ω(f, 1/√n)` of the Checks of Layer 1
@@ -767,11 +770,10 @@ Owned here:
 - `ConvexOn.map_sum_le`, `StrictConvexOn.map_sum_lt` (`Mathlib/Analysis/Convex/Jensen.lean`),
   `convexOn_of_deriv2_nonneg`. Used in §§3.1, 3.3.
 - `taylor_mean_remainder_lagrange` (`Mathlib/Analysis/Calculus/Taylor.lean`). Used in §4.2.
-- `Matrix.gram`, `Matrix.det_gram_ne_zero_iff_linearIndependent`
-  (`Mathlib/Analysis/InnerProductSpace/GramMatrix.lean`), `Matrix.fromBlocks`,
-  `Matrix.det_fromBlocks₁₁` (`Mathlib/LinearAlgebra/Matrix/SchurComplement.lean`),
-  `Submodule.norm_starProjection_eq_infDist`
-  (`Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean`). Used in §5.2.
+- `Matrix.gram` (`Mathlib/Analysis/InnerProductSpace/GramMatrix.lean`),
+  `Submodule.starProjection_orthogonal_val`, `Submodule.dist_starProjection_eq_infDist`
+  (`Mathlib/Analysis/InnerProductSpace/Projection/Basic.lean`): `P_{Kᗮ} g = g − P_K g` and
+  `dist(g, P_K g) = dist(g, K)`. Used in §5.2.
 - `integral_rpow` (`Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean`):
   `∫ₐᵇ x^r = (b^(r+1) − a^(r+1))/(r + 1)` for `r > −1`. Used in §§5.2, 6.1.
 - `MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le`
@@ -783,7 +785,10 @@ Owned here:
 
 ### From Tau Ceti
 
-- None.
+- `Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`
+  (`TauCeti/Analysis/InnerProductSpace/Gram/Projection.lean`, imported by `Suggested.lean`): for
+  finite families `u`, `v` in an inner product space over `ℝ` or `ℂ` and a submodule `W` with an
+  orthogonal projection spanned by `u`, `det G(u, v) = det G(u) · det G(P_{Wᗮ} v)`. Used in §5.2.
 
 ### From other roadmaps
 

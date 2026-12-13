@@ -1,20 +1,21 @@
 module
 
 public import Mathlib
+public import TauCeti.Analysis.InnerProductSpace.Gram.Projection
 
 /-!
 # Positive operators and Müntz theorems: target signatures
 
 This file is not the roadmap: the roadmap is `README.md`, and this file is not an exhaustive
-checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry`, the
-headlines of the README that carry a Lean name, each with every conclusion the README attaches
-to it, together with the definitions their statements need. The README's targets in prose are
-of the same standing, stated there with their locators or proof routes, and are not stated
-here: the continuity of positive maps and their norm (1.1), Korovkin's theorem on
-compact subsets of `ℝᵈ` (1.2), the tail bound of the Bernstein weights (2.1), the Taylor
-expansion of `Bₙ f` in forward differences (2.2), the pointwise form of simultaneous
-approximation (2.3), preservation of monotonicity of order `k` (3.1), and the uniform form of
-Voronovskaya's theorem and the localization principle (4.1).
+checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sorry` but one
+whose proof is given (5.2), the headlines of the README that carry a Lean name, each with every
+conclusion the README attaches to it, together with the definitions their statements need.
+The README's targets in prose are of the same standing, stated there with their locators or
+proof routes, and are not stated here: the continuity of positive maps and their norm (1.1),
+Korovkin's theorem on compact subsets of `ℝᵈ` (1.2), the tail bound of the Bernstein weights
+(2.1), the Taylor expansion of `Bₙ f` in forward differences (2.2), the pointwise form of
+simultaneous approximation (2.3), preservation of monotonicity of order `k` (3.1), and the
+uniform form of Voronovskaya's theorem and the localization principle (4.1).
 
 The conventions of the README are used throughout. Positive operators are Mathlib's positive
 linear maps `C(X, ℝ) →ₚ[ℝ] C(Y, ℝ)`; convergence of operators is convergence along an arbitrary
@@ -25,8 +26,10 @@ Mathlib's `bernsteinPolynomial` and the values `f (k / n)`; with Lean's `k / 0 =
 `Real.rpow`, and `L²` and `Lᵖ` statements on `[0, 1]` use `eLpNorm` for the restricted Lebesgue
 measure, so that no element of `Lp` has to be built. The modulus of continuity is a verbatim
 local copy of the definition of PolynomialInterpolationAndBestApproximation §5.1. The definitions
-carry no `sorry`. The implementation namespace of the README is `TauCeti`; the prototypes live in
-this roadmap's namespace.
+carry no `sorry`. The first headline of 5.2, `det_gram_sumElim_eq_mul_infDist_sq`, is the
+one-vector case of Tau Ceti's `Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`; it is a
+target whose proof is given here, to be moved as it stands. The implementation namespace of the
+README is `TauCeti`; the prototypes live in this roadmap's namespace.
 -/
 
 @[expose] public section
@@ -82,8 +85,8 @@ theorem tendsto_iff_tendsto_one_id_sq {a b : ℝ} {α : Type*} {l : Filter α}
     (L : α → C(Icc a b, ℝ) →ₚ[ℝ] C(Icc a b, ℝ)) :
     (∀ f, Tendsto (fun n ↦ L n f) l (𝓝 f)) ↔
       Tendsto (fun n ↦ L n 1) l (𝓝 1) ∧
-      Tendsto (fun n ↦ L n ⟨fun x ↦ (x : ℝ), continuous_subtype_val⟩) l
-        (𝓝 ⟨fun x ↦ (x : ℝ), continuous_subtype_val⟩) ∧
+      Tendsto (fun n ↦ L n ⟨fun x ↦ (x : ℝ), continuous_subtypeVal⟩) l
+        (𝓝 ⟨fun x ↦ (x : ℝ), continuous_subtypeVal⟩) ∧
       Tendsto (fun n ↦ L n ⟨fun x ↦ (x : ℝ) ^ 2, by fun_prop⟩) l
         (𝓝 ⟨fun x ↦ (x : ℝ) ^ 2, by fun_prop⟩) := by
   sorry
@@ -291,13 +294,23 @@ theorem det_cauchy {K : Type*} [Field K] {n : ℕ} (a b : Fin n → K)
 
 /-- 5.2 The Gram determinant of a family completed by one vector is the Gram determinant of the
 family times the squared distance of that vector to the span of the family (DeVore–Lorentz,
-Chapter 11, Proposition 5.3, in product form; for a dependent family both sides are `0`). -/
+Chapter 11, Proposition 5.3, in product form; for a dependent family both sides are `0`). The
+one-vector case of Tau Ceti's `Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection`; the proof
+is given. -/
 theorem det_gram_sumElim_eq_mul_infDist_sq {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [InnerProductSpace 𝕜 E] {n : ℕ} (v : Fin n → E) (g : E) :
     (Matrix.gram 𝕜 (Sum.elim v fun _ : Unit ↦ g)).det =
       (Matrix.gram 𝕜 v).det *
         ((Metric.infDist g (Submodule.span 𝕜 (Set.range v) : Set E) ^ 2 : ℝ) : 𝕜) := by
-  sorry
+  have : FiniteDimensional 𝕜 (Submodule.span 𝕜 (Set.range v)) :=
+    FiniteDimensional.span_of_finite 𝕜 (Set.finite_range v)
+  rw [Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection v (fun _ : Unit ↦ g) rfl]
+  congr 1
+  rw [Matrix.det_unique, Matrix.gram_apply, inner_self_eq_norm_sq_to_K,
+    Submodule.starProjection_orthogonal_val, ← dist_eq_norm,
+    Submodule.dist_starProjection_eq_infDist]
+  push_cast
+  rfl
 
 /-- 5.2 The `L²[0, 1]` distance from `xᑫ` to the span of distinct powers `x^λₖ`, all exponents
 greater than `-1/2` (DeVore–Lorentz, Chapter 11, Theorem 5.4):
@@ -343,7 +356,7 @@ theorem dense_span_one_rpow_iff {lam : ℕ → ℝ} (hinj : Function.Injective l
     (hδ : 0 < δ) (hlam : ∀ k, δ ≤ lam k) :
     Dense (Submodule.span ℝ (insert 1 (Set.range fun k ↦
         (⟨fun x : Icc (0 : ℝ) 1 ↦ (x : ℝ) ^ lam k,
-          (Real.continuous_rpow_const (hδ.le.trans (hlam k))).comp continuous_subtype_val⟩ :
+          (Real.continuous_rpow_const (hδ.le.trans (hlam k))).comp continuous_subtypeVal⟩ :
             C(Icc (0 : ℝ) 1, ℝ)))) : Set C(Icc (0 : ℝ) 1, ℝ)) ↔
       ¬ Summable (fun k ↦ 1 / lam k) := by
   sorry
@@ -418,10 +431,9 @@ end MuntzUniform
 #check @Matrix.det_updateRow_add_smul_self
 #check @Matrix.det_fromBlocks_zero₂₁
 #check @Matrix.gram
-#check @Matrix.det_gram_ne_zero_iff_linearIndependent
-#check @Matrix.fromBlocks
-#check @Matrix.det_fromBlocks₁₁
-#check @Submodule.norm_starProjection_eq_infDist
+#check @Matrix.det_gram_sumElim_eq_mul_det_gram_starProjection
+#check @Submodule.starProjection_orthogonal_val
+#check @Submodule.dist_starProjection_eq_infDist
 #check @integral_rpow
 #check @polynomialFunctions_closure_eq_top
 #check @MeasureTheory.MemLp.exists_hasCompactSupport_eLpNorm_sub_le
