@@ -149,19 +149,11 @@ Weierstrass presentation, including derived base change with its stated
 flatness hypotheses. Construct local cohomology with support, its
 localization triangle and long exact sequence. These are stack targets
 here; the scheme/algebraic-space site and cohomology suppliers do not
-already give them. Construct the compactified stack's coherent trace
-and derived duality comparisons needed in E4. After inverting 6 identify
-the dualizing line as ω^(−10) with cohomological shift 1 and prove the
-perfect pairing of finitely generated projective ℤ[1/6]-modules
-`H⁰(ω^k)⊗H¹(ω^(−10−k))→H¹(ω^(−10))≃ℤ[1/6]`.
-Integrally construct the
-presentation resolutions and retain all higher stabilizer cohomology
-and derived torsion terms in the trace/duality comparison; do not replace
-them with a perfect H⁰/H¹ pairing or a cohomological-dimension-one claim.
+already give them.
 
 *Needs:* SchemeAndStackFoundations §§1.18–1.22's descent and quasi-coherent
 modules; SchemeAndStackFoundations §4.15's stable genus-one stack; E1.1's moduli comparison.
-The site, cohomology and duality constructions use the atlas/cobar route
+The site and cohomology constructions use the atlas/cobar route
 of Goerss §3 and CDvN §4.1, with the integral stabilizers retained.
 
 **Checks.**
@@ -176,10 +168,6 @@ of Goerss §3 and CDvN §4.1, with the integral stabilizers retained.
   complement is the identity; with full support it is the original
   complex and the complement contributes zero. These give respectively
   the triangles 0→C→C and C→C→0.
-- Away from 6, H⁰(O)=ℤ[1/6] pairs with H¹(ω⁻¹⁰)=ℤ[1/6] by 1⊗1↦1.
-  H¹(O)=0 there; replacing ω⁻¹⁰ by O makes this pairing zero.
-  For a trivial C₂-action on ℤ, H²(C₂,ℤ)=ℤ/2, so integral stabilizer
-  cohomology cannot be discarded by copying that dimension-one formula.
 
 Consume the Weierstrass change-of-variable group and discriminant-open
 presentation. Prove this is a smooth atlas, its groupoid presentation and
@@ -268,7 +256,7 @@ the Hartogs comparison on H⁰(ω^k) before computing those sections.
 cohomology and Hodge line; ModularCurves' Weierstrass presentation;
 Mathlib `WeierstrassCurve.variableChange_def`, `VariableChange.mapHom`
 and `map_variableChange`. The cubic presentation and its invariant ring
-follow Bauer §3 and Goerss §3.1.
+follow Bauer §3 and Goerss §1.3.
 
 **Checks.**
 - For u=v=1, C=(1,1,0,0) and C′=(1,0,1,0), CC′=(1,1,1,1),
@@ -350,6 +338,30 @@ The modular-form predicate and coefficient weights have the following API:
 - The weights of a₁a₃ and a₄ both equal 4, while a₆ has weight 6;
   an unweighted total-degree convention would give 2,1,1.
 
+Construct the compactified stack's coherent trace
+and derived duality comparisons needed in E4. After inverting 6 identify
+the dualizing line as ω^(−10) with cohomological shift 1 and prove the
+perfect pairing of finitely generated projective ℤ[1/6]-modules
+`H⁰(ω^k)⊗H¹(ω^(−10−k))→H¹(ω^(−10))≃ℤ[1/6]`.
+Integrally construct the
+presentation resolutions and retain all higher stabilizer cohomology
+and derived torsion terms in the trace/duality comparison; do not replace
+them with a perfect H⁰/H¹ pairing or a cohomological-dimension-one claim.
+
+*Needs:* SchemeAndStackFoundations §4.15's proper stable genus-one stack;
+E1.2's stack cohomology and Hodge line; E1.3's cubic groupoid
+and compactified locus; the ℤ[1/6] presentation above. The duality
+constructions use the cobar complex of the cubic Hopf algebroid (CDvN §4.1),
+with the integral stabilizers retained; after inverting 6 the compactified
+stack is the weighted projective stack in c₄ and c₆, of weights 4 and 6
+(Goerss §4.6).
+
+**Checks.**
+- Away from 6, H⁰(O)=ℤ[1/6] pairs with H¹(ω⁻¹⁰)=ℤ[1/6] by 1⊗1↦1.
+  H¹(O)=0 there; replacing ω⁻¹⁰ by O makes this pairing zero.
+  For a trivial C₂-action on ℤ, H²(C₂,ℤ)=ℤ/2, so integral stabilizer
+  cohomology cannot be discarded by copying that dimension-one formula.
+
 ### 1.5 Tate curve and formal deformations (E1.5)
 
 Construct the formal generalized Tate 1-gon over ℤ[[q]], its canonical
@@ -407,7 +419,7 @@ complex uniformization theorem.
 
 *Needs:* E1.4's integral invariant-ring calculation and E1.2's Hodge descent;
 ModularForms' level-one q-expansion theory; E1.5's Tate construction
-for the comparison route (Goerss §3.1).
+for the comparison route (Goerss §§1.3–1.4).
 
 **Checks.**
 - The weight-zero constant 1 maps to the analytic constant 1; c₄ has
@@ -1536,6 +1548,14 @@ The units and Thom constructions have the following API:
 - A trivial spherical fibration over S¹ has Thom spectrum Σ^∞_+S¹
   with cells in degrees 0 and 1; the point has only the degree-0 cell.
   Omitting the disjoint basepoint loses the Thom unit.
+- BString=BO⟨8⟩→BO is an isomorphism on π_i for i≥8 and kills
+  π₁BO=ℤ/2, π₂BO=ℤ/2 and π₄BO=ℤ, the only nonzero homotopy of BO below
+  degree 8, while BSpin=BO⟨4⟩ keeps π₄. Accordingly the unit S→MString is
+  an isomorphism on π_i for i≤6 and onto on π₇, so π₃MString≅ℤ/24 and
+  π₄MString=0, whereas π₄MSpin≅ℤ: the Spin cover is the wrong input.
+- bstring=τ_(≥8)ko≃Σ⁸ko has π₈=ℤ, π₉=π₁₀=ℤ/2, π₁₁=0 and π₁₂=ℤ; its
+  complex analogue Σ⁸ku has π₉=0 and π₁₀=ℤ, so π₉BString=π₈O=ℤ/2 forces
+  the real theory.
 
 ### 5.2 The Ando–Hopkins–Rezk orientation and the Witten genus (E5.2)
 
@@ -1581,14 +1601,6 @@ MString→tmf→KO[[q]], and the comparison with G5.5-ABS's orientation after
 the constant-term map KO[[q]]→KO, q↦0 (Ando–Hopkins–Rezk Theorem 6.1).
 
 **Checks.**
-- BString=BO⟨8⟩→BO is an isomorphism on π_i for i≥8 and kills
-  π₁BO=ℤ/2, π₂BO=ℤ/2 and π₄BO=ℤ, the only nonzero homotopy of BO below
-  degree 8, while BSpin=BO⟨4⟩ keeps π₄. Accordingly the unit S→MString is
-  an isomorphism on π_i for i≤6 and onto on π₇, so π₃MString≅ℤ/24 and
-  π₄MString=0, whereas π₄MSpin≅ℤ: the Spin cover is the wrong input.
-- bstring=τ_(≥8)ko≃Σ⁸ko has π₈=ℤ, π₉=π₁₀=ℤ/2, π₁₁=0 and π₁₂=ℤ; its
-  complex analogue Σ⁸ku has π₉=0 and π₁₀=ℤ, so π₉BString=π₈O=ℤ/2 forces
-  the real theory.
 - At q=0 the Hirzebruch series x/σ(eˣ,0)=x/(e^(x/2)−e^(−x/2)) has
   logarithm −Σ_(k≥1)B_(2k)x^(2k)/(2k·(2k)!): its x⁴/4! coefficient is
   −B₄/4=1/120=2G₄(0), while log(σ(eˣ,0)/x) has −1/120 there. The
