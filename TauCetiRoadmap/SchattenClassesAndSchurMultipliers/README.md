@@ -400,7 +400,7 @@ Prove, for linear maps `T : S₂(H) → S₂(K)` and the norms of §1.4:
   the bound read in `[0, ∞]` would give `1 ≤ 0^{1/2} ∞^{1/2} = 0`; the interpolation law asserts
   nothing here because `‖T‖₂ = ∞`.
 
-*Needs:* §1.1–§1.4; Mathlib `lp`, `CStarMatrix`; VonNeumannAlgebras V2 (completed Hilbert tensor
+*Needs:* §1.1–§1.4; Mathlib `lp`, `CStarMatrix`; VonNeumannAlgebras Layer 2 (completed Hilbert tensor
 products); CStarAlgebras C1.6, C3.2; NoncommutativeIntegration §2.6.
 
 ### Examples

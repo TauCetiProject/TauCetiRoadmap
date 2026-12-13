@@ -131,7 +131,7 @@ adapters that StochasticCalculus does not state:
   not, from the covariance of S1.2 and the bilinearity of S4.3;
 - the integrand classes for matrix noise: StochasticCalculus' predictable classes with
   Hilbert–Schmidt norms, localized at collision and exit times.
-*Needs:* StochasticCalculus S1.2–S1.3, S3.2–S3.4, S4.1–S4.3, S5.1, S5.5, S9.1–S9.3.
+*Needs:* StochasticCalculus §§1.2–1.3, §§3.2–3.4, §§4.1–4.3, §5.1, §5.5, §§9.1–9.3.
 
 **Checks.**
 

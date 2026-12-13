@@ -450,7 +450,7 @@ Prove: let `ℓ` be a prime and `R` a finite field of characteristic different f
 - `ℓ = 3` over `R = 𝔽₂` is admissible: `3` is invertible on every `𝔽₂`-scheme, and for `X = ℙ¹ × ℙ¹` over `𝔽₂`, `d = 2`, the statement is detection of `H³(𝔽₂(s, t), ℤ/3(2))` at the codimension-one points of `X`; this is the case 1.5 uses in characteristic two.
 - Over a finite base the sections must be allowed in unbounded degree: for every degree bound `e` there is a smooth projective geometrically integral surface in `ℙ³` over `𝔽_q` whose intersection with every hypersurface over `𝔽_q` of degree at most `e` fails to be a smooth curve (Poonen 2004, Theorem 3.1, p. 9). So sections of bounded degree over `𝔽_q`, hyperplane sections in particular, do not supply the input, and Kerz–Saito take a sufficiently large power `L^{⊗N}`.
 
-*Needs:* 1.1, 1.1a (the étale homology over `R` and the identification of its niveau row with Kato's complex); AdicCoefficientsAndComparisonsPartII §PA.6.8; DeligneWeightsAndPurity §§7.12, 7.15; KTheoryFiniteLocalFields §3.0a; LefschetzPencilsAndVanishingCycles §3.5 and gap:snc-bertini-over-base; SchemeAndStackFoundations §2.15.
+*Needs:* 1.1, 1.1a (the étale homology over `R` and the identification of its niveau row with Kato's complex); AdicCoefficientsAndComparisonsPartII §6.8; DeligneWeightsAndPurity §§7.12, 7.15; KTheoryFiniteLocalFields §3.0a; LefschetzPencilsAndVanishingCycles §3.5 and gap:snc-bertini-over-base; SchemeAndStackFoundations §2.15.
 
 ### 1.3a The `p`-primary étale homology over a finite field
 
@@ -482,7 +482,7 @@ Prove: let `k` be a field of characteristic `p > 0` that is differentially finit
 - Regular input. If `Z` is regular, `Σ` is empty and the identity of `Z` satisfies the conclusion, with the empty divisor; for `Z = ℙ³` over `𝔽₂` this is the model `ℙ³` of the Check of 1.4 for `𝔽₂(s, t, u)`. A formulation that demanded a nonempty exceptional divisor would fail here.
 - Differential finiteness. A finitely generated field `k` of characteristic `p` is differentially finite over `𝔽_p`, since `Ω¹_{k/𝔽_p}` is spanned by the differentials of finitely many generators: it is zero for `k = 𝔽₂`, the case 1.4 uses, and the line `k·ds` for `k = 𝔽₂(s)`. The field `𝔽₂(t₁, t₂, …)` in countably many variables is differentially finite over no perfect subfield: its only perfect subfield is `𝔽₂`, because a nonconstant element is a `2ⁿ`-th power for only finitely many `n`, and the `dt_i` are linearly independent in `Ω¹` over `𝔽₂`. The theorem makes no claim over it.
 
-*Needs:* AdicCoefficientsAndComparisonsPartII §PA.0.11 (resolution in dimension two, an input of the route).
+*Needs:* AdicCoefficientsAndComparisonsPartII §0.11 (resolution in dimension two, an input of the route).
 
 ### 1.4 The principle in characteristic two
 
@@ -503,7 +503,7 @@ The model exists for `d ≤ 3` without any hypothesis: for `d = 1` it is the smo
 - The first alternative of Kerz–Saito's Theorem 8.1 is unavailable here: `ℓ = 2` is not invertible on `Spec 𝔽₂`, so the projective alternative is the one used, and `X` must be projective, not merely proper.
 - `d = 4`: for `𝔽₂(s, t, u, v)` the model `X = ℙ⁴` is projective and Kerz–Saito's second alternative still applies (`a = 4`, condition `(G)_{2,2}` by Cossart–Jannsen–Saito), so detection holds there without `RS(𝔽₂)`; for a general `K` of dimension four the existence of a smooth projective model is exactly where `RS(𝔽₂)` enters.
 
-*Needs:* 1.1; 1.3a (the `2`-primary homology over `𝔽₂`, its Kato complex, level, weights, pullbacks and Lefschetz condition, for both ranges of `d`); QuadraticFormInvariantsPartII §3.1 (Kato's group); KTheoryFiniteLocalFields §3.0 (logarithmic forms and the Bloch–Gabber–Kato isomorphism); AdicCoefficientsAndComparisonsPartII §PA.0.11 (for `d = 2`); 1.3b (for `d = 3`). For `d ≤ 3`: LefschetzPencilsAndVanishingCycles §3.5 and gap:snc-bertini-over-base (sections over `𝔽₂` itself); AdicCoefficientsAndComparisonsPartII §PA.0.12 and gap:embedded-resolution-dimension-two (condition `(G)`). For `d > 3`: SchemeAndStackFoundations §4.13 (Bertini smoothness over an infinite field, applied over the infinite pro-`p` extensions of the base).
+*Needs:* 1.1; 1.3a (the `2`-primary homology over `𝔽₂`, its Kato complex, level, weights, pullbacks and Lefschetz condition, for both ranges of `d`); QuadraticFormInvariantsPartII §3.1 (Kato's group); KTheoryFiniteLocalFields §3.0 (logarithmic forms and the Bloch–Gabber–Kato isomorphism); AdicCoefficientsAndComparisonsPartII §0.11 (for `d = 2`); 1.3b (for `d = 3`). For `d ≤ 3`: LefschetzPencilsAndVanishingCycles §3.5 and gap:snc-bertini-over-base (sections over `𝔽₂` itself); AdicCoefficientsAndComparisonsPartII §0.12 and gap:embedded-resolution-dimension-two (condition `(G)`). For `d > 3`: SchemeAndStackFoundations §4.13 (Bertini smoothness over an infinite field, applied over the infinite pro-`p` extensions of the base).
 
 ### 1.5 Kato's two-dimensional principle
 
@@ -527,7 +527,7 @@ When `k` is a global function field, `n` is invertible on `𝒳`, and the whole 
 - The dyadic hypothesis of (a) holds for the classes of 5.5. For `k = ℚ(i)` the only dyadic place is `𝔭 = (1 + i)`, with `v_𝔭(2) = 2`. When `V_δ ⊆ U_f` every `β ∈ H_δ` has `v_𝔭(β − 1) > 2 v_𝔭(4) = 8`, while Hensel's lemma makes `β` a square in the henselization as soon as `v_𝔭(β − 1) > 2 v_𝔭(2) = 4`; so `α ∪ β` and `f ∪ α ∪ β` vanish over `K k_𝔭`.
 - For `x ∈ 𝒳₁` horizontal, `κ(x)` is a global field and `H²(κ(x), ℤ/n(1)) = Br(κ(x))[n]`; for `x` vertical, `κ(x)` is a global function field over a residue field of `k`.
 
-*Needs:* 1.1, 1.1a (Kato's complex on the regular local scheme at `x₀`), 1.2, 1.3; KTheoryFiniteLocalFields §3.0 (residues under unramified extensions); AdicCoefficientsAndComparisonsPartII §PA.0.11 (the regular model).
+*Needs:* 1.1, 1.1a (Kato's complex on the regular local scheme at `x₀`), 1.2, 1.3; KTheoryFiniteLocalFields §3.0 (residues under unramified extensions); AdicCoefficientsAndComparisonsPartII §0.11 (the regular model).
 
 ### 1.6 Symbols, cyclic algebras and reduced norms
 
@@ -710,7 +710,7 @@ Prove: if `q_a` is anisotropic over `K` and `k₁`-nice for a global subfield `k
 - In characteristic two with `d = 3`, for instance `K = 𝔽₂(s, t, u)`, no resolution hypothesis is used.
 - An alteration of even degree, such as a base change to a ramified quadratic extension of `k₁,v`, can kill `e(q_a)`; the odd degree is what keeps restriction injective.
 
-*Needs:* 1.1, 1.2, 1.3, 1.4, 2.1; AdicCoefficientsAndComparisonsPartII §PA.6.10; LocalFieldsRamificationPartII §§1.1, 1.3; QuadraticFormInvariantsPartII §5.7.
+*Needs:* 1.1, 1.2, 1.3, 1.4, 2.1; AdicCoefficientsAndComparisonsPartII §6.10; LocalFieldsRamificationPartII §§1.1, 1.3; QuadraticFormInvariantsPartII §5.7.
 
 ### 3.2 Parity and bad-place exclusion
 
@@ -1018,7 +1018,7 @@ Prove: for every geometric prime divisor `v` of a finitely generated field `K` w
 - The base field must lie in `K`. For `K = 𝔽₂(s, t)` the constant field is `𝔽₂`, while `𝔽₄(s)` contains a root of `X² + X + 1`, which has none in `K`; a fibration found only over `𝔽₄` therefore gives a base field outside `K`. Geometric nonemptiness does not give rational points: `𝔸¹_{𝔽₂} ∖ {0, 1}` has no `𝔽₂`-point and two `𝔽₄`-points, the two roots of `X² + X + 1`.
 - Over `𝔽₂(s)` the curve `y² = x³ + s` is regular (at the point `x = 0`, `y² = s` the maximal ideal is generated by `x`, since `y² + s = x³`) but not smooth there (over `𝔽₂(√s)` it becomes the cusp `(y + √s)² = x³`); smoothness is a genuine condition on the choice of `k₁`.
 
-*Needs:* 0.2, 0.15, 2.5; LefschetzPencilsAndVanishingCycles §3.5 and gap:finite-field-divisor-adapted-fibration; AdicCoefficientsAndComparisonsPartII §PA.0.11; AlgebraicCurves Layer 12.
+*Needs:* 0.2, 0.15, 2.5; LefschetzPencilsAndVanishingCycles §3.5 and gap:finite-field-divisor-adapted-fibration; AdicCoefficientsAndComparisonsPartII §0.11; AlgebraicCurves Layer 12.
 
 ### 5.5 The low-dimensional shifted-ring construction
 
