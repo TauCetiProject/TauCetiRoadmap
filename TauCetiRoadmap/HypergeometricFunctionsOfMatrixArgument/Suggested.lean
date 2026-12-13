@@ -27,7 +27,11 @@ Parameters are multisets of complex numbers, as in Mathlib's `Complex.regularize
 Ceti's `Complex.generalizedHypergeometric`. The series `pfq` and `pfqTwo` are `tsum`s over
 partitions coded as antitone vectors `κ : Fin m → ℕ`; every theorem that evaluates one carries
 hypotheses (`Admissible`, `PFQRegion`, `PFQRegion₂`) under which the series converges absolutely,
-so that no statement rests on the junk value of a divergent sum.
+so that no statement rests on the junk value of a divergent sum. Three statements need less, since
+the terms they discard vanish exactly whatever the weights are: the terminating sum
+`pfq_eq_sum_of_neg_nat` (a zero factor of `[−N]_κ`), the padding `pfq_padZero` (a zero zonal
+polynomial) and the rank-one reduction `pfq_rankOne`, which assumes only that the one-row weights
+`(b)_k` do not vanish (every term with two or more rows has a zero zonal polynomial).
 
 Every theorem is a target with a `sorry` proof.
 -/
@@ -298,15 +302,15 @@ theorem hgWeight_addBox {n : ℕ} (θ : ℝ) (A B : Multiset ℂ) (κ : Fin n �
           (B.map fun b => b + (κ i : ℂ) - ((θ * (i : ℕ) : ℝ) : ℂ)).prod := by
   sorry
 
-section Haar
-
-variable [MeasurableSpace 𝕜] [BorelSpace 𝕜]
-
 /-- `Σ_(|κ| = k) [a]_κ C_κ(I) = (m a)_k` (1.3). -/
-theorem sum_shiftedFactorial_zonalAtOne (a : ℂ) (k : ℕ) :
+theorem sum_shiftedFactorial_zonalAtOne (𝕜 : Type*) [RCLike 𝕜] (m : ℕ) (a : ℂ) (k : ℕ) :
     ∑ κ ∈ shapes m k, shiftedFactorial (theta 𝕜) a κ * (zonalAtOne (jackParam 𝕜) κ : ℂ) =
       (ascPochhammer ℂ k).eval ((m : ℂ) * a) := by
   sorry
+
+section Haar
+
+variable [MeasurableSpace 𝕜] [BorelSpace 𝕜]
 
 /-! ## Layer 2: the series -/
 
@@ -326,11 +330,10 @@ theorem tendstoLocallyUniformlyOn_partialPFQ {A B : Multiset ℂ}
       ContinuousOn (pfq 𝕜 A B) {X : Herm 𝕜 m | PFQRegion A B X} := by
   sorry
 
-/-- Outside the region the series diverges at positive semidefinite arguments: for `p ≥ q + 2`
-at every nonzero `X`, for `p = q + 1` when the largest eigenvalue exceeds `1` (2.1). -/
+/-- Outside the region the series diverges: for `p ≥ q + 2` at every nonzero `X`, for
+`p = q + 1` when the spectral radius of `X` exceeds `1` (2.1). -/
 theorem not_summable_pfqTerm {A B : Multiset ℂ} (hA : ∀ a ∈ A, ∀ n : ℕ, a ≠ -(n : ℂ))
     (hB : Admissible (theta 𝕜) m B) {X : Herm 𝕜 m}
-    (hX : (X : Matrix (Fin m) (Fin m) 𝕜).PosSemidef)
     (h : (Multiset.card B + 2 ≤ Multiset.card A ∧ X ≠ 0) ∨
       (Multiset.card A = Multiset.card B + 1 ∧ ¬ SpecBound X 1)) :
     ¬ Summable fun κ : {κ : Fin m → ℕ // Antitone κ} => pfqTerm 𝕜 A B κ.1 X := by
@@ -356,7 +359,9 @@ theorem pfq_padZero (A B : Multiset ℂ) (X : Herm 𝕜 m) :
     pfq 𝕜 A B (padZero X) = pfq 𝕜 A B X := by
   sorry
 
-/-- At a rank-one diagonal matrix the series is the scalar `pFq` (2.3). -/
+/-- At a rank-one diagonal matrix the series is the scalar `pFq` (2.3). Admissibility is not
+assumed: every term with two or more rows has the factor `C_κ(diag(x, 0, …, 0)) = 0`, whatever the
+value of its weight. -/
 theorem pfq_rankOne {A B : Multiset ℂ} (hB : ∀ b ∈ B, ∀ n : ℕ, b ≠ -(n : ℂ)) {x : ℝ}
     (hx : Multiset.card A ≤ Multiset.card B ∨
       (Multiset.card A = Multiset.card B + 1 ∧ |x| < 1)) :

@@ -8,10 +8,9 @@ upper parameters `A` divided by those of the lower parameters `B`. It fixes when
 parameters are admissible and how the coefficients change when a box is added to a partition. The
 series converges absolutely for every self-adjoint `X` when `p ≤ q`, for spectral radius less than
 `1` when `p = q + 1`, and at no nonzero argument when `p > q + 1` unless it terminates; it
-diverges outside these
-regions at positive semidefinite arguments, its partial sums converge locally uniformly inside,
-and it is stable under bordering the matrix with zeros, so that at rank one it is the scalar `pFq`.
-A terminating series is a finite sum at every self-adjoint argument. The function of two
+diverges outside these regions, its partial sums converge locally uniformly inside, and it is
+stable under bordering the matrix with zeros, so that at rank one it is the scalar `pFq`. A
+terminating series is a finite sum at every self-adjoint argument. The function of two
 arguments `pFq(A; B; X, Y)` is the compact average of `pFq(A; B; X^(1/2) k Y kᴴ X^(1/2))`, and the
 orbital integral `∫_K exp(tr(X k Y kᴴ)) dk` is its `₀F₀` for all self-adjoint `X` and `Y`. The
 Laplace transform raises `(p, q)` to `(p + 1, q)`, the beta transform raises it to
@@ -85,8 +84,12 @@ The layers are in build order: each layer needs only earlier layers and the supp
   `PFQRegion₂ A B X Y` says that the series terminates, or `p ≤ q`, or `p = q + 1` and
   `SpecBound X r`, `SpecBound Y s` with `r s < 1`. Every theorem that evaluates `pfq` or `pfqTwo`
   assumes that the lower parameters are admissible and that the argument lies in its region, so
-  that the `tsum` is an absolutely convergent sum and not the junk value of a divergent one; the
-  terminating and padding statements need no hypothesis, since their terms vanish exactly.
+  that the `tsum` is an absolutely convergent sum and not the junk value of a divergent one. Three
+  statements need less, because the terms they discard vanish exactly whatever the value of the
+  weight: the terminating and padding statements need no hypothesis, and the rank-one statement
+  of 2.3 assumes only that no lower parameter is a nonpositive integer (the one-row weights
+  `(b)_k` do not vanish, and every term with two or more rows has the factor
+  `C_κ(diag(x, 0, …, 0)) = 0`).
 - **Bordering and diagonals.** `padZero X` is `diag(X, 0)` of size `m + 1`.
   `TauCeti.selfAdjointDiagonal x` is the diagonal matrix with real entries `x`.
 - **Scalar functions.** `Complex.generalizedHypergeometric A B z` is Tau Ceti's scalar
@@ -125,7 +128,7 @@ of every `κ` containing it.
   `(1, 1)` is the first shape with a zero factor.
 - `θ = 1/2`, `m = 1`, `b = 1/2`: admissible, since only `i = 0` counts.
 - `θ = 1`, `m = 2`: `b = 1/2` and `b = −1/2` are admissible; `b = 1` is not (`b − θ = 0`), and
-  `[1]_(1,1) = 1 · 0 = 0` (`notes/check_exact.py`).
+  `[1]_(1,1) = 1 · 0 = 0`.
 - Negative control: the test `b ∉ {0, −1, −2, …}` alone, the scalar condition, accepts `b = 1/2`
   at `θ = 1/2`, `m = 2`, where `[b]_(1,1) = 0`.
 
@@ -149,7 +152,7 @@ stated in prose.
 **Checks.**
 - `θ = 1/2`, `A = {7/3, −2}`, `B = {5/2}`, `κ = (2, 1, 0)`: `hgWeight = −110/27`; the update gives
   `935/162` at `(2, 2, 0)` and `880/81` at `(2, 1, 1)`, equal to direct evaluation, and `0` at
-  `(3, 1, 0)` through the factor `−2 + 2` (`notes/check_exact.py`).
+  `(3, 1, 0)` through the factor `−2 + 2`.
 - `m = 1`: the update is the scalar ratio `∏ (a + k)/∏ (b + k)` of Mathlib's
   `Complex.regularizedHGFunCoeff_add_one` without the factor `1/(k + 1)`, which here sits in
   `1/|κ|!`.
@@ -180,7 +183,7 @@ coefficients of `t^k` with the binomial series of `(1 − t)^(−m a)`
 **Checks.**
 - Counts (prose remark) for `k ≤ 12`: `m = 2`: `1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7`; `m = 3`:
   `1, 1, 2, 3, 4, 5, 7, 8, 10, 12, 14, 16, 19`; `m = 4` ends with `34`, and `m = 12` gives
-  `p(12) = 77`; all equal the series coefficients (`notes/check_exact.py`).
+  `p(12) = 77`; all equal the series coefficients.
 - Degree sums, `a = 7/3`, `m ∈ {2, 3}`, both fields, `k ≤ 6`: equal to `(m a)_k`, exactly.
 - Negative control: without the factor `C_κ(I)`, at `k = 3`, `m = 2`, `θ = 1/2`,
   `Σ_(|κ|=3) [a]_κ/3! = 1295/162`, against `(14/3)_3/3! = 2380/81`.
@@ -196,43 +199,49 @@ coefficients of `t^k` with the binomial series of `(1 − t)^(−m a)`
 - **Locally uniform convergence** (`tendstoLocallyUniformlyOn_partialPFQ`): the set of `X` with
   `PFQRegion A B X` is open, the partial sums `partialPFQ 𝕜 N A B` converge to `pfq 𝕜 A B` locally
   uniformly on it, and `pfq 𝕜 A B` is continuous there.
-- **Divergence** (`not_summable_pfqTerm`): if no upper parameter is a nonpositive integer, `B` is
-  admissible and `X` is positive semidefinite, the series diverges when `p ≥ q + 2` and `X ≠ 0`, and
-  when `p = q + 1` and the largest eigenvalue of `X` exceeds `1` (Muirhead, p. 259;
-  Gross–Richards, Theorem 6.3 (2)–(3), p. 804, and 6.9, p. 808, where both statements for the
-  case `p ≥ q + 2` are printed as `p > q`; the comparison series of 6.9 gives `p > q + 1`).
-
-In prose, with the same hypotheses on the parameters: the series also diverges at indefinite `X`
-with spectral radius greater than `1` when `p = q + 1`, and at every `X ≠ 0` when `p ≥ q + 2`
-(Gross–Richards, Theorem 6.3, p. 804, with the same reading of `p > q`). The one-row terms again do
-not tend to `0`: the generating function `Σ_k (θ)_k C_(k)(X) t^k/k! = ∏ᵢ (1 − xᵢ t)^(−θ)`
-(`notes/check_onerow_genfun.py`) has radius of convergence exactly `1/ρ`, so
-`(θ)_k |C_(k)(X)|/k! ≥ (ρ − ε)^k` along a subsequence (Cauchy–Hadamard), and `(θ)_k/k!` is of
-polynomial size.
+- **Divergence** (`not_summable_pfqTerm`): if no upper parameter is a nonpositive integer and `B` is
+  admissible, the series diverges at every self-adjoint `X ≠ 0` when `p ≥ q + 2`, and at every
+  self-adjoint `X` with spectral radius greater than `1` when `p = q + 1`, semidefinite or not
+  (Muirhead, p. 259; Gross–Richards, Theorem 6.3 (2)–(3), p. 804, and 6.9, p. 808, where both
+  statements for the case `p ≥ q + 2` are printed as `p > q`; the comparison series of 6.9 gives
+  `p > q + 1`). For self-adjoint `X`, `¬ SpecBound X 1` says that the spectral radius exceeds `1`.
 
 *Proof route.* The route differs from that of Gross–Richards §§6.4–6.11: here the bound of
 ZonalPolynomialsOfMatrixArgument §3.3 and the degree sums of 1.3 give the region directly. Reduce to
 the eigenvalues `x` by `K`-invariance; `ρ = max |xᵢ|`. §3.3 gives `|C_κ(X)| ≤ C_κ(I) ρ^|κ|`, and
 `Σ_(|κ|=k) C_κ(I) = m^k` (trace normalization at `I`). With `c = |a| + 2θ(m − 1)` every factor obeys
-`|a − θ i + j| ≤ c − θ i + j`, so `|[a]_κ| ≤ [c]_κ`. For admissible `b` the factors `b − θ i + j`
-are nonzero and of modulus at least `(j + 1)/2` for `j` large, so `1/|[b]_κ| ≤ P(|κ|)/[c′]_κ` with a
-polynomial `P` and a real `c′ > θ(m − 1)`; each ratio `[c]_κ/[c′]_κ` is at most polynomial in `|κ|`,
-and `[c′]_κ ≥ |κ|!/M^|κ|` for a constant `M` (each factor is at least a fixed multiple of `j + 1`).
-Pair each upper parameter with a lower one. For `p ≤ q` the `q − p` unpaired lower parameters
-contribute at most `(M^k/k!)^(q−p)`, and the degree-`k` terms sum to at most
-`P(k) (M^k/k!)^(q−p) (m ρ)^k/k!`, summable for every `ρ`. For `p = q + 1` the unpaired upper
-parameter contributes `[c]_κ`, and 1.3 gives `Σ_(|κ|=k) [c]_κ C_κ(I) ρ^k/k! = (m c)_k ρ^k/k!`, so
-the degree-`k` terms sum to at most `P(k) (m c)_k ρ^k/k!`, summable for `ρ < 1`. These bounds are
-uniform on `SpecBound X r` for fixed `r`, which gives locally uniform convergence by the Weierstrass
-test (`tendstoUniformlyOn_tsum`) and continuity of the limit from the continuity of each `C_κ`.
-Openness: `SpecBound X r` for some `r < 1` is the open condition `ρ(X) < 1`. Divergence: for the
-one-row partition `(k)`, `C_(k)(X) = P_(k)(x)` is monic in `x₁^k` with nonnegative coefficients
-(ZonalPolynomialsOfMatrixArgument §4.1 and the nonnegative monomial coefficients of
-JackIntegralTransforms §1.1a), so `C_(k)(X) ≥ λ_max^k` at semidefinite `X`, and `[a]_(k) = (a)_k`.
-The terms `∏(a)_k/∏(b)_k · λ_max^k/k!` do not tend to `0`.
+`|a − θ i + j| ≤ c − θ i + j`, so `|[a]_κ| ≤ [c]_κ`. Lower parameters are compared with
+`[c′]_κ`, `c′ = r + 1`, `r = θ(m − 1)`, factor by factor, using `c′ − θ i + j ≥ 1 + j`. For an
+admissible `b` with `|b| ≤ β` and `j ≥ J = ⌈β + r⌉ + 1`, `|b − θ i + j| ≥ j − β − r ≥ 1`, so
+`(c′ − θ i + j)/|b − θ i + j| ≤ 1 + (c′ + β + r)/(j − β − r)`, and the product over
+`J ≤ j < κᵢ` is at most `C (1 + κᵢ)^(c′+β+r)` (compare `Σ 1/(j − β − r)` with `log(1 + κᵢ)`);
+each of the at most `m J` factors with `j < J` is nonzero by admissibility, so their ratios are
+bounded by a constant. Hence `[c′]_κ ≤ P(|κ|) |[b]_κ|` with `P(k) = C′ (1 + k)^(m(c′+β+r))`. A
+lower bound `|b − θ i + j| ≥ (j + 1)/2` alone would leave a factor `2^|κ|` here. In the same way
+each ratio `[c]_κ/[c′]_κ` is at most `(e (1 + |κ|))^(m|c − c′|)`, and
+`[c′]_κ ≥ ∏ᵢ κᵢ! ≥ |κ|!/m^|κ|`. Pair each upper parameter with a lower one. For `p ≤ q` the
+`q − p` unpaired lower parameters contribute at most `(m^k/k!)^(q−p)`, and the degree-`k` terms sum
+to at most `P̃(k) (m^k/k!)^(q−p) (m ρ)^k/k!`, summable for every `ρ`. For `p = q + 1` the unpaired
+upper parameter contributes `[c]_κ`, and 1.3 gives
+`Σ_(|κ|=k) [c]_κ C_κ(I) ρ^k/k! = (m c)_k ρ^k/k!`, so the degree-`k` terms sum to at most
+`P̃(k) (m c)_k ρ^k/k!`, summable for `ρ < 1`; here `P̃` is a polynomial. These bounds are uniform on
+`SpecBound X r` for fixed `r`, which gives locally uniform convergence by the Weierstrass test
+(`tendstoUniformlyOn_tsum`) and continuity of the limit from the continuity of each `C_κ`.
+Openness: `SpecBound X r` for some `r < 1` is the open condition `ρ(X) < 1`. Divergence: the
+one-row terms are unbounded. At `a = θ` every `[θ]_κ` with two or more rows has the factor
+`θ − θ · 1 + 0 = 0`, so the binomial series of ZonalPolynomialsOfMatrixArgument §5.3 at `t X`
+reads `Σ_k d_k t^k = ∏ᵢ (1 − xᵢ t)^(−θ)` with `d_k = (θ)_k C_(k)(X)/k!`, for `|t| ρ < 1`. As real
+`t → 1/xᵢ` with `|xᵢ| = ρ > 0`, the right side tends to `+∞` (the factors with `xⱼ = xᵢ` blow up and
+the others tend to `1 − xⱼ/xᵢ > 0`). If `|d_k| ≤ C s^k` for all `k` with some `s < ρ`, the left
+side would stay below `C/(1 − s/ρ)`; so `|d_k| > s^k` for infinitely many `k`, for every `s < ρ`.
+Since no `a ∈ A` and no `b ∈ B` is a nonpositive integer, `|(a)_k/(b)_k| ≥ c k^(−N)` for constants
+`c > 0`, `N`, and `[a]_(k) = (a)_k`; so the one-row term
+`∏(a)_k/∏(b)_k · d_k/(θ)_k` has modulus at least `c′ k^(−N′) ((k − 1)!)^(p−q−1) s^k` along a
+subsequence, which is unbounded for `s > 1` when `p = q + 1` and for every `s > 0` when
+`p ≥ q + 2`. The one-row partitions are infinitely many distinct indices, so the family is not
+summable.
 
-*Needs:* 1.3; ZonalPolynomialsOfMatrixArgument §§3.3, 4.1, 4.2;
-[JackIntegralTransforms](../JackIntegralTransforms/README.md) §1.1a; Mathlib
+*Needs:* 1.3; ZonalPolynomialsOfMatrixArgument §§3.3, 4.2, 5.3; Mathlib
 `Summable.of_norm_bounded`, `tendstoUniformlyOn_tsum`, `Matrix.IsHermitian.eigenvalues`.
 
 **Checks.**
@@ -246,19 +255,32 @@ The terms `∏(a)_k/∏(b)_k · λ_max^k/k!` do not tend to `0`.
   `r < 1`); with `A = {−2, 1.3}` it holds at every `X` (termination).
 - `₂F₁(0.7, 1.3; 2.1; diag(0.8, −0.6))`, `m = 2`: partial sums through `|κ| = 20, 30, 40, 50, 60`
   are `1.4505510, 1.4513263, 1.4513834, 1.4513881, 1.4513885` (`ℝ`) and
-  `1.4050203, 1.4056800, 1.4057286, 1.4057325, 1.4057328` (`ℂ`), converging
-  (`notes/check_series.py`).
+  `1.4050203, 1.4056800, 1.4057286, 1.4057325, 1.4057328` (`ℂ`), converging.
 - Divergence, `m = 2`, `₂F₁(0.7, 1.3; 2.1; ·)`: the one-row terms at `diag(1.2, 0.3)` grow,
   `0.47, 1.4, 26, 640` at `k = 10, 20, 40, 60` (`ℝ`); at `diag(0.9, 0.5)` they decay,
   `3.5·10⁻², 5.9·10⁻³, 3.4·10⁻⁴, 2.6·10⁻⁵`.
 - `p ≥ q + 2`, `₃F₁(0.7, 1.3, 0.4; 2.1; diag(0.1, 0))`: the one-row terms are `2.6·10⁻⁶`,
   `5.7·10⁻⁵`, `6.1·10⁴`, `3.1·10¹⁸` at `k = 10, 20, 40, 60`, in both fields.
-- Lower bound: `C_(k)(diag(1.2, 0.3))/1.2^k` is `1.18, 1.16, 1.16` (`ℝ`) and `1.33, 1.33, 1.33`
-  (`ℂ`) at `k = 5, 20, 60`, at least `1`.
+- Indefinite arguments, `m = 2`, `₂F₁(0.7, 1.3; 2.1; ·)`, one-row terms at
+  `k = 10, 20, 40, 60, 120`: at `diag(1.2, −0.5)` they are `0.33, 1.0, 19, 460, 1.2·10⁷` (`ℝ`) and
+  `0.28, 0.86, 16, 390, 1.0·10⁷` (`ℂ`); at `diag(1.1, −1.1)`, where the odd ones vanish,
+  `0.23, 0.30, 0.97, 4.2, 600` (`ℝ`) and `0.17, 0.21, 0.69, 3.0, 430` (`ℂ`); at
+  `diag(0.9, −0.5)`, inside the region, they decay to `1.2·10⁻⁸` (`ℝ`) and `9.5·10⁻⁹` (`ℂ`).
+- `₃F₁(0.7, 1.3, 0.4; 2.1; diag(0.1, −0.1))`: the one-row terms at `k = 40, 60, 120` are
+  `8.6·10⁴, 4.4·10¹⁸, 1.1·10⁷⁵` (`ℝ`) and `6.1·10⁴, 3.1·10¹⁸, 7.8·10⁷⁴` (`ℂ`).
+- The factor-by-factor comparison: for `m = 2` and `b ∈ {0.25, −1.3 + 0.4i, −2.7}`,
+  `log([c′]_κ/|[b]_κ|)/log(1 + |κ|)` at `|κ| = 50, …, 800` stays below the route's exponent
+  `m(c′ + β + r)` for one row and for two equal rows, in both fields; the largest values,
+  `7.48` against `9.4` (`ℝ`) and `8.20` against `11.4` (`ℂ`), are at `b = −2.7` with two rows of
+  length `400`, and tend to `2(c′ − b)`, that is `8.4` and `9.4`. The one-row factor
+  `∏_(j<400) (c′ + j)/((j + 1)/2)` of the bound `(j + 1)/2` is `2^400` times `22.6` (`ℝ`) and
+  `401` (`ℂ`).
+- The one-row generating function `Σ_k (θ)_k C_(k)(x) t^k/k! = ∏ᵢ (1 − xᵢ t)^(−θ)`: at
+  `x = (3/7, −2)`, coefficients through `t⁵` agree exactly in both fields.
 - Negative control: a series whose upper parameter `1/2` is not a nonpositive integer does not
   terminate even though `[1/2]_κ = 0` for every `κ` with two rows at `θ = 1/2`, `m = 2`:
   `₁F₀(1/2; diag(0.5, −0.3))` sums its one-row terms to `1.24034735`, which is
-  `Δ(I − X)^(−1/2)` (`notes/check_fk_halfint.out`).
+  `Δ(I − X)^(−1/2)`.
 
 ### 2.2 Grouping by degree and elementary values
 
@@ -284,7 +306,7 @@ with `hgWeight = 1`, `C_0 = 1`; the degree-`1` group is `κ = (1, 0, …)` with 
 
 **Checks.**
 - Degree one, `A = {0.7, 1.3}`, `B = {2.1}`, `X = diag(0.8, −0.6)`: `0.0866667` in both fields,
-  equal to `0.7 · 1.3/2.1 · 0.2` (`notes/check_series.py`).
+  equal to `0.7 · 1.3/2.1 · 0.2`.
 - `₀F₀(diag(0.8, −0.6))` through `|κ| = 60` is `1.22140276`, equal to `e^0.2`, in both fields.
 - `₁F₀(0.7; 0.45 I)`, `m = 2`: `2.30936317` in both fields, equal to `(0.55)^(−1.4)`.
 - Negative control: `₂F₁(0.7, 1.3; 2.1; 0.45 I)` is `1.64848` (`ℝ`) and `1.67546` (`ℂ`), not the
@@ -319,11 +341,10 @@ the stated cases.
 
 **Checks.**
 - `C^(3)(x, 0) = C^(2)(x)` for all `|κ| ≤ 6`, `x = (3/7, −2)`, both fields, exactly; at
-  `x = (−5/3, 0, 0)` and `|κ| = 4` only `(4)` survives, with value `625/81 = (−5/3)^4`
-  (`notes/check_exact.py`).
+  `x = (−5/3, 0, 0)` and `|κ| = 4` only `(4)` survives, with value `625/81 = (−5/3)^4`.
 - Rank one, `m = 2` and `3`, both fields: `₁F₁(0.7; 2.3; 2.5) = 2.67958258`,
   `₂F₁(0.7, 1.3; 2.1; −0.8) = 0.76533540`, `₀F₁(; 1.6; −3) = −0.04963147`, equal to mpmath's scalar
-  values (`notes/check_series.py`; at `m = 3` the `₂F₁` partial sum through `|κ| = 40` is off by
+  values (at `m = 3` the `₂F₁` partial sum through `|κ| = 40` is off by
   `9·10⁻⁷`, the truncation error at `|x| = 0.8`).
 - Negative control: at rank two, `₁F₁(0.7; 2.3; diag(2.5, 0.4)) = 2.97785` (`ℝ`), not the scalar
   value `3.28088` at the trace `2.9`.
@@ -381,7 +402,7 @@ ZonalPolynomialsOfMatrixArgument §5.1 to each term.
 - `m = 2`, exact quadrature over `K` (96 angles for `ℝ`, `96 × 96` Gauss–Legendre and angle nodes
   for `ℂ`), `₁F₁(0.7; 2.3; ·)`: `X = [[2, 1], [1, 2]]`, `Y = diag(1, −2)` (`ℝ`) and
   `X = [[2, 1 + i], [1 − i, 3]]`, `Y = [[1, i], [−i, −2]]` (`ℂ`): average and `pfqTwo` are
-  `1.14718195` (`ℝ`) and `2.69422830` (`ℂ`), agreeing to `10⁻¹⁴` (`notes/check_integrals.py`).
+  `1.14718195` (`ℝ`) and `2.69422830` (`ℂ`), agreeing to `10⁻¹⁴`.
 - `₂F₁(0.7, 1.3; 2.1; ·)` at `X = [[0.5, 0.2], [0.2, 0.4]]`, `Y = diag(1, −0.8)` (`ℝ`,
   `ρ(X) ρ(Y) = 0.656`) and `X = [[0.5, 0.2i], [−0.2i, 0.4]]`, `Y = [[0.6, 0.3], [0.3, −0.7]]` (`ℂ`,
   `ρ(X) ρ(Y) = 0.503`): `1.12848283` and `1.01297093` on both sides.
@@ -418,7 +439,7 @@ polynomials agree on the open cone, hence everywhere (`MvPolynomial.funext_set` 
 **Checks.**
 - `m = 2`, exact quadrature: `X = diag(1, −2)`, `Y = [[0.5, 0.7], [0.7, 1]]` (`ℝ`); and
   `X = [[1, i], [−i, −2]]`, `Y = [[0.5, 1 − i], [1 + i, 1]]` (`ℂ`): integral and series are
-  `1.26933758` (`ℝ`) and `8.08868134` (`ℂ`) (`notes/check_integrals.py`).
+  `1.26933758` (`ℝ`) and `8.08868134` (`ℂ`).
 - `ℂ`, the same pair: the determinant of RandomMatrices §5.4 with `c₂ = 1` is `8.08868134`.
 - Negative control: the determinant formula is special to `ℂ`; at the real pair it gives
   `0.97353`, against the real integral `1.26934`.
@@ -461,17 +482,15 @@ terminating case is a finite sum.
   `S = [[1.5, 0.3i], [−0.3i, 1]]` and `X` complex Wishart with `n = 3` and covariance `S⁻¹` over
   `ℂ`, `a = 3`), `₀F₁(; 1.7; ·)`, indefinite `Y = [[0.8, 0.2], [0.2, −1.1]]`: the mean of
   `₀F₁(; 1.7; X^(1/2) Y X^(1/2))` is `0.2124 ± 0.0020` against
-  `₁F₁(a; 1.7; S^(−1/2) Y S^(−1/2)) = 0.2106` (`ℝ`), and `−0.1021 ± 0.0024` against `−0.1012` (`ℂ`)
-  (`notes/check_integrals.py`).
+  `₁F₁(a; 1.7; S^(−1/2) Y S^(−1/2)) = 0.2106` (`ℝ`), and `−0.1021 ± 0.0024` against `−0.1012` (`ℂ`).
 - `p = q = 0`, `Y = [[0.6, 0.1], [0.1, 0.3]]` below `S`: `E etr(X Y) = Δ(I − S⁻¹ Y)^(−a)`:
   `8.73 ± 0.06` against `8.829` (`ℝ`, `1.8σ`) and `19.01 ± 0.35` against `18.829` (`ℂ`).
 - `p = q = 1`, `−Y = [[0.3, 0.05], [0.05, 0.15]]` positive semidefinite, same `X` and `a`: the
   mean of `₁F₁(0.7; 1.3; X^(1/2) Y X^(1/2))` is `0.64989 ± 0.00037` against
   `₂F₁(a, 0.7; 1.3; S^(−1/2) Y S^(−1/2)) = 0.64963` (`ℝ`) and `0.56177 ± 0.00043` against
   `0.56165` (`ℂ`); `p = q = 0`, `Y = −[[1, 0.2], [0.2, 0.5]]`: `0.10313 ± 0.00034` against
-  `Δ(I − S⁻¹ Y)^(−a) = 0.10301` (`ℝ`) and `0.05892 ± 0.00024` against `0.05909` (`ℂ`)
-  (`notes/check_review1.py`).
-- Negative control: dropping the new parameter `a` (the value `₀F₁(; 1.7; S^(−1/2) Y S^(−1/2))`)
+  `Δ(I − S⁻¹ Y)^(−a) = 0.10301` (`ℝ`) and `0.05892 ± 0.00024` against `0.05909` (`ℂ`).
+- Negative control: dropping the parameter `a` (the value `₀F₁(; 1.7; S^(−1/2) Y S^(−1/2))`)
   gives `0.5467` (`ℝ`) and `0.5129` (`ℂ`), far outside the errors; in the `−Y` check it gives
   `0.82888` (`ℝ`) and `0.81284` (`ℂ`).
 
@@ -496,7 +515,7 @@ coefficient. `a + b` is admissible because `Re(a + b) > 2θ(m − 1)`.
   Wisharts, `a = 2`, `b = 3` in both fields), `₁F₁(0.7; 1.9; ·)`,
   `Y = [[1.5, 0.4], [0.4, −2]]` (`ℝ`), `[[1.5, 0.4i], [−0.4i, −2]]` (`ℂ`): the mean is
   `1.00256 ± 0.00062` against `₂F₂(0.7, a; 1.9, a + b; Y) = 1.00212` (`ℝ`) and
-  `1.01395 ± 0.00067` against `1.01319` (`ℂ`) (`notes/check_integrals.py`).
+  `1.01395 ± 0.00067` against `1.01319` (`ℂ`).
 - Negative control: the lower parameter `b` in place of `a + b` gives `1.05807` (`ℝ`) and
   `1.10948` (`ℂ`).
 
@@ -518,10 +537,9 @@ on the cone, and summable by 2.1 for the `(p + 1, q)` series.
 **Checks.**
 - `m = 2`, Wishart Monte Carlo as in 4.1, `₀F₁(; 1.7; X, Y)` with `Y = [[0.8, 0.2], [0.2, −1.1]]`:
   the mean is `0.5754 ± 0.0018` against `₁F₁(a; 1.7; S⁻¹, Y) = 0.5740` (`ℝ`) and
-  `0.0844 ± 0.0026` against `0.0842` (`ℂ`) (`notes/check_integrals.py`).
+  `0.0844 ± 0.0026` against `0.0842` (`ℂ`).
 - `Y = I`: 4.3 reduces to 4.1 with `Y = I`.
-- Negative control: `S` in place of `S⁻¹` gives `0.3670` (`ℝ`) and `−0.4842` (`ℂ`)
-  (`notes/check_controls.py`).
+- Negative control: `S` in place of `S⁻¹` gives `0.3670` (`ℝ`) and `−0.4842` (`ℂ`).
 
 ### 4.4 Confluence
 
@@ -550,7 +568,7 @@ theorem) gives the locally uniform limits.
 **Checks.**
 - `m = 2`, `X = diag(1.7, −0.9)`, `₂F₁(0.7, c; 1.9; X/c)` at `c = 10, 100, 1000`:
   `1.7302, 1.6429, 1.6353` against `₁F₁(0.7; 1.9; X) = 1.6344` (`ℝ`); `1.8654, 1.7902, 1.7838`
-  against `1.7830` (`ℂ`) (`notes/check_series.py`).
+  against `1.7830` (`ℂ`).
 - Lower, `X = diag(0.6, −0.5)`, `₁F₁(0.7; c; c X)`: `1.3341, 1.4140, 1.4281` (`ℝ`) and
   `1.3510, 1.4163, 1.4284` (`ℂ`) against `₁F₀(0.7; X) = 1.4298620`.
 - `m = 1`: the scalar confluence limits of SpecialFunctionsGeneralizedHypergeometric §2.1.
@@ -560,13 +578,15 @@ theorem) gives the locally uniform limits.
 ### 4.5 The terminating Gauss sum
 
 - **Terminating Gauss sum** (`pfq_neg_nat_at_one`): for every natural `N`, complex `b` and
-  admissible `c`, `₂F₁(−N, b; c; I) = [c − b]_(N^m)/[c]_(N^m)`.
+  admissible `c`, `₂F₁(−N, b; c; I) = [c − b]_(N^m)/[c]_(N^m)` (Forrester, (13.14), p. 594, at
+  `a = −N`, in eigenvalue form with `j/α = θ j`; there under the conditions of its Selberg-integral
+  derivation, here for every complex `b` and admissible `c`).
 
 This is an identity of rational functions of `b` and `c`; no inequality on the parameters is
 needed. 4.2 contains the Euler integral of `₂F₁` on the spectral ball (Muirhead, Theorem 7.4.2,
 (5), p. 264); the non-terminating Gauss sum at `I` and the continuation of `₂F₁` beyond the ball
-belong to a companion roadmap on the Gauss and confluent functions of matrix argument, and are not
-used.
+by its Euler integral are GaussAndConfluentFunctionsOfMatrixArgument §2.1 and Layer 1, and are not
+used here.
 
 *Proof route.* First let `b` and `c − b` satisfy `Re b, Re(c − b) > θ(m − 1)`. The finite form of
 the binomial series (ZonalPolynomialsOfMatrixArgument §5.3) is `₁F₀(−N; U) = Δ(I − U)^N` for
@@ -591,14 +611,14 @@ GammaBetaAndLaplaceIntegralsOnMatrixCones §§3.1 (the one-step gamma recurrence
 **Checks.**
 - `b = 7/3`, `c = 17/5`, `m ∈ {1, 2, 3}`, `N ≤ 3` (`N ≤ 2` at `m = 3`), both fields: the finite sum
   equals `[c − b]_(N^m)/[c]_(N^m)` exactly; for example `16/261` (`ℝ`) and `4/459` (`ℂ`) at
-  `m = 2`, `N = 1` (`notes/check_exact.py`).
+  `m = 2`, `N = 1`.
 - Outside the beta range, `c = −3/4`, `m = 2`, `N = 2`: `−246605/243` (`ℝ`) and `−239575/729`
   (`ℂ`) on both sides.
 - `m = 1`: the Chu–Vandermonde sum `₂F₁(−N, b; c; 1) = (c − b)_N/(c)_N`.
 - Iterated gamma recurrence: `Γ_m(s + N)/Γ_m(s)` equals `[s]_(N^m)`: `40.4012345679` at `θ = 1/2`,
   `m = 2`, `s = 7/3`, `N = 2` (exactly `6545/162`), `24.1975308642` at `θ = 1`, and `12403.125` at
   `θ = 1/2`, `m = 3`, `s = 5/2`, `N = 3`; the control `(s)_N^m` without the shifts `−θ j` gives
-  `60.4938271605` and `61046.6308594` (`notes/check_review1.py`).
+  `60.4938271605` and `61046.6308594`.
 - Negative control: the product `((c − b)_N/(c)_N)^m` of scalar sums gives `256/2601` at `m = 2`,
   `N = 1`, against `16/261` (`ℝ`) and `4/459` (`ℂ`).
 
@@ -633,7 +653,7 @@ its beta numbers and the staircase `j ↦ card σ − 1 − j`. The adapter send
 `TauCeti.alternant` and the bialternant formula.
 
 **Checks.**
-- `m = 3`, `x = (3/7, −2, 5/3)`, all `|κ| ≤ 4`: exact (`notes/check_exact.py`).
+- `m = 3`, `x = (3/7, −2, 5/3)`, all `|κ| ≤ 4`: exact.
 - `κ = (2, 1)`, `m = 3`: `H = 3`, `C_(2,1)(I₃) = 16 = 3! · 8/3`, `s_(2,1)(1³) = 8`.
 - Negative control: the real zonal polynomial (`α = 2`) fails, `19914752/194481` against
   `14945788/194481` at `κ = (2)`.
@@ -650,7 +670,7 @@ extension gives `pFq` itself, stated in prose.
 
 *Proof route.* Write `lᵢ = κᵢ + m − 1 − i` (zero-based `i`), a strictly decreasing sequence of
 naturals; `κ ↦ l` is a bijection from partitions with at most `m` parts onto such sequences. The
-formulas used, each a lemma of this section (`notes/check_det_route.py` verifies (b)–(d) exactly for
+formulas used, each a lemma of this section ((b)–(d) were verified in exact arithmetic for
 `m ≤ 4`, `|κ| ≤ 6`):
 
 - (a) the term: by 5.1, `C_κ(diag x) a_δ(x)/|κ|! = a_l(x)/H_κ` with `a_l(x) = det(xᵢ^(lⱼ))`;
@@ -697,26 +717,24 @@ and `Complex.generalizedHypergeometric`.
 **Checks.**
 - `m = 2`, `x = (0.3, −0.45)`, and `m = 3`, `x = (0.2, 0.5, −0.4)`: both sides agree for
   `(A; B)` in `(;)`, `(0.7;)`, `(0.7; 2.3)`, `(0.7, 1.4; 2.3)`, `(; 2.3)`, `(0.7; 2.3, 3.1)` and
-  `(−2; 2.3)`, to `10⁻¹⁵` at `m = 2` and to truncation error `3·10⁻⁹` at `m = 3`
-  (`notes/check_series.py`, `notes/explore_det.py`).
+  `(−2; 2.3)`, to `10⁻¹⁵` at `m = 2` and to truncation error `3·10⁻⁹` at `m = 3`.
 - `m = 2`, `x = (0.3, −0.45)`, `₁F₁(0.7; 2.3; ·)`: `det(xᵢ^(m−1−j)) · pFq = 0.72794141` on both
   sides (`a_δ(x) = 0.75`, `pFq = 0.97058855`).
 - Negative control: unshifted parameters in every column give the right side `0.72319`; the real
   zonal series (`θ = 1/2`) gives the left side `0.72491`.
 - Negative control for (d): the unshifted column coefficients `(A)_n/(B)_n/n!` give a different
-  determinant in 161 of the cases of `notes/check_det_route.py`.
+  determinant in 161 of the cases of that exact verification (`m ≤ 4`, `|κ| ≤ 6`).
 
 ## Downstream consumers
 
-- A companion roadmap on the Gauss and confluent functions of matrix argument uses the series
-  (Layer 2), the averaging identity (3.1), the Laplace and beta recurrences (4.1, 4.2), the
-  confluence limits (4.4) and the terminating Gauss sum (4.5) for Euler integrals, Kummer and Pfaff
-  transformations, the Gauss sum at the identity and the radial systems.
-- A companion roadmap on Bessel functions of matrix argument uses the `₀F₁` series and the
-  two-argument functions (Layers 2–3) and the Laplace recurrences (4.1, 4.3).
-- A companion roadmap on matrix-variate distributions and latent roots uses the two-argument
-  functions (3.1), the orbital integral (3.2), the Laplace recurrences (4.1, 4.3) and the
-  determinant formula (5.2) for noncentral and latent-root densities.
+- GaussAndConfluentFunctionsOfMatrixArgument uses the degree sums (1.3), the series (2.1–2.3), the
+  Laplace and beta recurrences (4.1, 4.2) and the confluence limits (4.4) for Euler integrals,
+  Kummer and Pfaff transformations, the Gauss sum at the identity and the radial systems.
+- Bessel functions of matrix argument, a subject outside this roadmap, rest on the `₀F₁` series and
+  the two-argument functions (Layers 2–3) and the Laplace recurrences (4.1, 4.3).
+- Matrix-variate distributions and latent roots, a subject outside this roadmap, rest on the
+  two-argument functions (3.1), the orbital integral (3.2), the Laplace recurrences (4.1, 4.3) and
+  the determinant formula (5.2) for noncentral and latent-root densities.
 
 ## Scope and ownership
 
@@ -751,10 +769,9 @@ form of the complex zonal polynomials and the determinant formula (Layer 5).
   here they are consumed for `m = 1` and in 2.3 and 5.2.
 - The gamma and beta integrals of the cone are GammaBetaAndLaplaceIntegralsOnMatrixCones.
 - The Gauss and confluent functions of matrix argument beyond 4.2 and 4.5 (the continuation of the
-  Euler integrals beyond the spectral ball, Kummer, Pfaff
-  and Euler transformations, the Gauss sum at `I`, second-kind functions, radial systems), Bessel
-  functions of matrix argument and matrix-variate distributions belong to the companion roadmaps of
-  *Downstream consumers*.
+  Euler integrals beyond the spectral ball, Kummer, Pfaff and Euler transformations, the Gauss sum
+  at `I`, second-kind functions, radial systems) are GaussAndConfluentFunctionsOfMatrixArgument.
+  Bessel functions of matrix argument and matrix-variate distributions are outside this roadmap.
 - Euclidean Jordan algebras and their symmetric cones are EuclideanJordanAlgebras; the series of
   an abstract symmetric cone are not owned here (see *Beyond*).
 
@@ -808,19 +825,18 @@ form of the complex zonal polynomials and the determinant formula (Layer 5).
 - *Conventions*: partitions, hooks, `C_κ(I)`, the shifted factorial, `sqrtConj` and the zonal
   polynomials (verbatim copies).
 - §3.3: `|Φ_κ(X)| ≤ c^|κ|` for `−cI ≤ X ≤ cI` (2.1, 3.1, 4.3).
-- §4.1: identification with Jack polynomials at `α = 1/θ` (2.1, 2.3), and the remark in
+- §4.1: identification with Jack polynomials at `α = 1/θ` (2.3), and the remark in
   *Conventions* and after §4.1 that for `𝕜 = ℂ`, `C_κ = |κ|! s_κ/H_κ` (5.1).
 - §4.2: trace normalization, positivity on semidefinite matrices and the exponential expansion
   (2.1, 2.2, 4.1, 4.3).
 - §5.1: the averaging identity with `X` semidefinite and `Y` self-adjoint (3.1).
-- §5.3: the binomial series and its finite form (1.3, 2.2, 4.5).
+- §5.3: the binomial series and its finite form (1.3, 2.1, 2.2, 4.5).
 - §5.4: the Laplace integral with a free self-adjoint argument (4.1, 4.3).
 - §5.5: the beta integral with a free self-adjoint argument (4.2).
 - §6.2: the branching rule for zonal polynomials (2.3).
 
 ### From [JackIntegralTransforms](../JackIntegralTransforms/README.md)
 
-- §1.1a: the nonnegativity of the monomial coefficients of `P_λ` (2.1).
 - §1.2: the kernel `J_k` and the `₁F₀` series in eigenvalue form (prose of 2.2 and 3.2).
 
 ### From [RandomMatrices](../RandomMatrices/README.md)
