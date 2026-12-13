@@ -256,9 +256,11 @@ so are potentially crystalline by the character criterion of PadicHodgeTheory §
 §3.3: finite extensions detect the de Rham property), and the stalk, a direct summand of its
 coefficient extension viewed over `ℚ_ℓ`, is de Rham (its §3.1). Each geometric connected component
 of the canonical model is geometrically connected over a finite extension `E′` of `E` and contains a
-special point, so the one-point rigidity of gap:derham-local-system-cohomology makes `𝕍_ℓ` a de Rham
-lisse sheaf on each component at each place of `E′` above `ℓ`. The étale cohomology of a component
-with coefficients in `𝕍_ℓ` is that of its analytification, by Huber's proper algebraic comparison
+special point, so the one-point rigidity of HeckeStacksAndLocalShtukas §HS2.19, item 3, applied with
+`p = ℓ` to the `GL_N(ℤ_ℓ)`-torsor of frames of a stable lattice of rank `N` over the base change of the
+component to the completion of `E′` at a place above `ℓ` (connected, and smooth over `ℚ_ℓ`), makes
+`𝕍_ℓ` a de Rham lisse sheaf on each component at each place of `E′` above `ℓ`. The étale cohomology
+of a component with coefficients in `𝕍_ℓ` is that of its analytification, by Huber's proper algebraic comparison
 (ClassicalAdicEtaleCohomology §8.2) applied to the `ℓ`-power torsion quotients of a stable lattice
 and passed to the limit; the filtered comparison of PadicHodgeTheory §7.2 then makes it de Rham, and
 finite induction (PadicHodgeTheory §3.3) makes `H^i_et(Sh_K ⊗_E ℚ̄, 𝕍_ℓ)` de Rham.
@@ -385,7 +387,7 @@ AutomorphicFormsOnReductiveGroups §§7.4, 7.6 (the definite case);
 ShimuraData §§3.1, 3.3, 4.3, 4.9; ComplexKahlerGeometry §K6.1 and
 gap:vhs-hodge-decomposition; ShimuraVarieties §§4.3, 6.7, 8.1; ComplexComparisonPartII §C6.6;
 EtaleCohomologyFoundations §§F.2.1–F.2.2, F.3; ClassicalAdicEtaleCohomology §8.2; PadicHodgeTheory
-§§3.1, 3.3, 3.6, 7.2 and gap:derham-local-system-cohomology; MotivesAndAlgebraicCycles §7.15.
+§§3.1, 3.3, 3.6, 7.2; HeckeStacksAndLocalShtukas §HS2.19; MotivesAndAlgebraicCycles §7.15.
 
 ### 0.3 Pullback and normalized trace along morphisms of Shimura data
 
@@ -621,8 +623,8 @@ ArithmeticLocallySymmetricSpaces gap:shimura-matsushima-comparison; AutomorphicS
 ShimuraData §§3.1, 3.3, 4.3, 4.9; ShimuraVarieties §§1.3, 1.6, 4.3, 6.7, 8.1, 8.3, 8.5; AdelicAlgebraicGroups
 §§3.4, 4.3; AlgebraicTopology §§2.6, 5.3; ComplexKahlerGeometry §K6.1 and gap:vhs-hodge-decomposition;
 ComplexComparisonPartII §C6.6; EtaleCohomologyFoundations §§0.8, F.2.1–F.2.2, F.3;
-ClassicalAdicEtaleCohomology §8.2; PadicHodgeTheory §§3.1, 3.3, 3.6, 7.2 and
-gap:derham-local-system-cohomology; ClassFieldTheory Layer 10; AutomorphicFormsOnReductiveGroups
+ClassicalAdicEtaleCohomology §8.2; PadicHodgeTheory §§3.1, 3.3, 3.6, 7.2;
+HeckeStacksAndLocalShtukas §HS2.19; ClassFieldTheory Layer 10; AutomorphicFormsOnReductiveGroups
 §§2.6, 5.4, 7.4, 7.6; Tau Ceti `TauCeti.Hodge`, `TauCeti.symPowerRep`, `TauCeti.brauerCohomologyEquiv`.
 
 ## Layer 1: the Hermitian exterior construction
@@ -2702,7 +2704,9 @@ It leaves the following to the named roadmaps and does not state them again.
   analytification, for torsion coefficients, is ClassicalAdicEtaleCohomology §8.2. Admissible
   representations and their stability under subobjects and quotients are PadicHodgeTheory §3.1;
   de Rham representations are its §3.3, the character criterion with coefficients its §3.6, and the
-  de Rham comparison for lisse coefficients on proper smooth adic spaces its §7.2; Tate's
+  de Rham comparison for lisse coefficients on proper smooth adic spaces its §7.2; the rigidity of
+  the de Rham property of a torsor from one classical point is HeckeStacksAndLocalShtukas §HS2.19,
+  item 3; Tate's
   computation of `H¹(G_K, ℂ_p)` is PadicPeriodRings §1.9; the unramified and Bloch–Kato finite local
   conditions are SelmerIwasawaCohomology §§2.7 and 4.9, and the Bloch–Kato subgroup `H¹_g` of de Rham
   classes is AnabelianGeometryAndNonabelianChabauty §4.6.
@@ -3108,11 +3112,16 @@ PadicPeriodRings §1.9 (`H¹(G_K, ℂ_p)` is spanned by `log χ`).
 SelmerIwasawaCohomology §2.7 the unramified condition and §4.9 the Bloch–Kato local condition `H¹_f`,
 with `H¹_f(K, ℚ_p) = H¹_ur(K, ℚ_p)` for the trivial representation.
 
-What PadicHodgeTheory must provide (gap:derham-local-system-cohomology): a lisse `ℚ_p`-sheaf `𝕃` on a
-geometrically connected smooth variety over a finite extension `K` of `ℚ_p` whose stalk at one
-classical point `x`, defined over a finite extension `K′` of `K`, is a de Rham representation of
-`G_{K′}` is de Rham in the sense of §7.2 (the de Rham input of IP23, Remark 11.10, p. 90). That
-subquotients of de Rham representations are de Rham is §3.1 for `B = B_dR`, consumed from there.
+That subquotients of de Rham representations are de Rham is §3.1 for `B = B_dR`, consumed from there.
+
+### From TauCetiRoadmap.HeckeStacksAndLocalShtukas
+
+§HS2.19, item 3, the one-point rigidity: for a connected reductive `G` over `ℚ_p`, a quasi-parahoric
+model `𝒢` and a minuscule `μ` with local reflex field `E`, a pro-étale `𝒢(ℤ_p)`-torsor over a connected
+smooth `E`-scheme that is de Rham at one classical point is de Rham, de Rham torsors being defined by
+the de Rham lisse sheaves of PadicHodgeTheory Layer 7. Used in §0.2 with `p = ℓ`, `G = GL_N` and
+`𝒢 = GL_N` over `ℤ_ℓ`, split, so that every local reflex field is `ℚ_ℓ`, for the frames of a stable
+lattice of `𝕍_ℓ` (the de Rham input of IP23, Remark 11.10, p. 90).
 
 ### From TauCetiRoadmap.AnabelianGeometryAndNonabelianChabauty
 
