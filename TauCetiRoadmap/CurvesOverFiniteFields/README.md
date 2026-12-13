@@ -807,7 +807,7 @@ FunctionFieldArithmetic §5.3 at `g = 1` gives `L_F = 1 − a T + q T²` with `a
 is also `Place.degreeOneEquivDegreeZeroClassGroup` (the degree-one places are in bijection with
 `Cl⁰(F)`), and that bijection is the honest reason, independent of `L_F(1) = h_F`.
 
-*Needs:* §§2.1–2.2; FunctionFieldArithmetic §5.3; Tau Ceti `Place.degreeOneEquivDegreeZeroClassGroup`; EllipticCurves Layer 3.
+*Needs:* §§2.1–2.2; FunctionFieldArithmetic §5.3; Tau Ceti `Place.degreeOneEquivDegreeZeroClassGroup`; EllipticCurves §3.5.
 
 ### Examples
 
@@ -955,7 +955,7 @@ elliptic function field over `k` with exact constants whose places of degree one
 (AlgebraicCurves Layer 10(i)–(iii)), so FunctionFieldArithmetic Layer 5 and every
 statement of Layers 2–3 apply to `W`;
 in particular the ordinary/supersingular dichotomy of [EllipticCurves](../EllipticCurves/README.md)
-Layer 3 (`IsSupersingular E ↔ ringChar F ∣ frobeniusTrace E`, on Tau Ceti's
+§3.3 (`IsSupersingular E ↔ ringChar F ∣ frobeniusTrace E`, on Tau Ceti's
 `WeierstrassCurve.IsSupersingular p W`: no nonzero `p`-torsion over the algebraic closure) agrees
 with 1.6's `IsSupersingular q P_E` for `P_E = T² − aT + q` whenever `q = p` or `q = p²`
 (`isSupersingular_iff_isSupersingular_weilPolynomial`): both predicates are `p ∣ a`, the second
