@@ -2049,9 +2049,10 @@ a general translation multiplier cannot be extended rotation-covariantly here. P
 
 *Needs:* Layer 5 (the classification of genuine representations by orbits and stabilizers); Layer 4 (the
 systems-of-imprimitivity comparison and the transport of the projective sector); P.3 (the locally
-continuous circle-extension classification); P.4 (`H²_lc(SO(3),𝕋)≅ℤ/2` with its SU(2) pushout, and
-the smoothing and Whitehead lemmas); CompactGroups (the spin and circle-character labels of SO(3),
-SU(2) and their circle subgroups).
+continuous circle-extension classification); P.4 (`H²_lc(SO(3),𝕋)≅ℤ/2` with its SU(2) pushout, the
+smoothing and Whitehead lemmas, and the integration isomorphism for simply connected groups);
+CompactGroups (the spin labels of SU(2) and the circle characters; the SO(3) labels by the descent
+proved here).
 
 ### M3.2 The spatially localized Euclidean model
 
@@ -2123,8 +2124,8 @@ where T,S are spatial/time translation generators, prove the mass extension
 is nonsplit and fix its normalization.
 
 *Needs:* P.3 (the locally continuous extension convention and extension construction); P.4 (local-exponent
-smoothing, the smooth Lie-extension comparison, the Whitehead lemmas and the SO(3) spin circle
-extension); Layer 4 (the induced representation and the group, topology, section and representation
+smoothing, the smooth Lie-extension comparison, the integration isomorphism for simply connected
+groups, the Whitehead lemmas and the SO(3) spin circle extension); Layer 4 (the induced representation and the group, topology, section and representation
 comparisons).
 
 ### M3.4 Full genuine irreducible classification
