@@ -367,9 +367,9 @@ then the recursion theorem gives a total computable `G` with `G(a) = F(a, G ↾ 
 Define notation addition `+_O` (Sacks I.3.3) by the recursion theorem: `a +_O 1 = a`,
 `a +_O 2^b = 2^(a +_O b)` for `b ≥ 1`, `a +_O 3·5^e = 3·5^{e'}` with
 `φ^∅_{e'}(n) = a +_O φ^∅_e(n)`,
-and `a +_O b = 7` when `b` has none of these shapes. The fallback `7` is a fixed positive code of
-none of the three shapes, so it is not a notation, and no clause can produce the zero notation `1`
-from a malformed operand. Prove that `+_O` is total computable and, for `a ∈ O`:
+and `a +_O b = 7` when `b` has none of these shapes, as in Sacks I.3.3. The fallback `7` is a fixed
+positive code of none of the three shapes, so it is not a notation, and no clause can produce the
+zero notation `1` from a malformed operand. Prove that `+_O` is total computable and, for `a ∈ O`:
 
 - for `b ∈ O`, `|a +_O b| = |a| + |b|`, and `a <* a +_O b` when `b ≠ 1`;
 - *injectivity*: for `x, y ∈ O`, `a +_O x = a +_O y` implies `x = y`;
@@ -1427,7 +1427,7 @@ Outside this roadmap:
 | Section | Source |
 |---|---|
 | §§1.3–1.4 Kleene normal form, completeness | Montalbán IV.5–IV.8, I.30 |
-| §§2.1–2.2 notations, `<*` | Astor et al., section 2.3; Sacks I.2.1–I.2.3 |
+| §§2.1–2.2 notations, `<*` | Astor et al., section 2.3 (p. 4); Sacks I.2.1–I.2.3 |
 | §1.5 recursive presentations | Moschovakis DST 3B, 3D.14 |
 | §2.3 transfinite recursion, `+_O` | Sacks I.3.1–I.3.3 |
 | §2.4 `ω₁ᶜᵏ` | Moschovakis survey §2A, Thm 2A.1; Marks Ex. 1.31 |
@@ -1456,19 +1456,20 @@ Outside this roadmap:
 | §8.3 Baire property | Moschovakis DST 2H.5 |
 | §8.4 coanalytic Silver | Marks Thm 3.24 and section 3.5 |
 | §§9.1–9.2 computable infinitary logic | Montalbán III.1–III.7, V.1, V.5–V.9, V.16 |
-| §9.3 Barwise–Kreisel | Marker 11.8–11.9; Montalbán Obs. III.4, VI.22–VI.23 |
+| §9.3 Barwise–Kreisel | Marker Lemma 11.8, Cor. 11.9 (p. 137); Montalbán Obs. III.4, VI.22–VI.23 |
 | §9.4 effective Nadel bound | Montalbán VI.17, VI.19; Nadel 1974 |
 | §9.5 Harrison sharpness | Montalbán Lemma VI.9 (for his Scott rank) |
 | §9.6 rank comparison | Montalbán Def. II.16, Lemma VI.9, Cor. VI.19 |
 
 - E. P. Astor, D. D. Dzhafarov, A. Montalbán, R. Solomon and L. B. Westrick, "The determined
   property of Baire in reverse math", arXiv 1809.03940v3, section 2.3.
-- D. Marker, *Math 512 notes: infinitary logic and descriptive set theory*, University of
-  Illinois at Chicago, 2013.
+- D. Marker, *Lectures on Infinitary Model Theory*, Math 512 lecture notes, University of
+  Illinois at Chicago, Fall 2013.
 - A. Marks, *Effective descriptive set theory* (lecture notes, 2024-08-21).
 - A. Montalbán, *Computable Structure Theory: Beyond the Arithmetic* (draft, 2025-04-22).
 - Y. N. Moschovakis, *Descriptive Set Theory*, 2nd edition, AMS, 2009: 2H.5, 3B, 3D.14.
 - Y. N. Moschovakis, "Hyperarithmetical sets" (survey, author's version of 2016-11-09).
 - M. Nadel, "Scott sentences and admissible sets", *Annals of Mathematical Logic* 7 (1974),
   267–294.
-- G. E. Sacks, *Higher Recursion Theory*, Springer, 1990.
+- G. E. Sacks, *Higher Recursion Theory*, Springer, 1990 (reissued by Cambridge University
+  Press), Chapter I, sections 2–3.
