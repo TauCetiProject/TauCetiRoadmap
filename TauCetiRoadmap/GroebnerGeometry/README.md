@@ -367,29 +367,24 @@ with extension, and the standard monomials of `I` and of its extension agree; an
 ideal of the extension of `I` is the extension of `weightInitialIdeal w I`. *Needs:* §§1.5, 1.9;
 Tau Ceti `TauCeti/RingTheory/MvPolynomial/Groebner/Map.lean`.
 
-### 1.11 Executable division by a supplied Gröbner basis
+### 1.11 Leading-term reduction and division chains
 
-Over a field with decidable coefficient equality, present a polynomial by a list of pairs
-`(a, c)` with `a : Fin n → ℕ`, sorted in strictly descending order for a supplied
-executable comparison agreeing with the monomial order, and with `c ≠ 0`. Interpret
-the list in `MvPolynomial (Fin n) K` by summing the monomials. Implement the subtraction
-of a monomial multiple by shifting the exponents and scaling the coefficients, then
-merging the sorted lists and dropping zero coefficients. Prove that this operation
-preserves the representation invariant and gives the corresponding polynomial.
+Let `R` be a commutative ring, `σ` a finite type of variables, `m` a monomial order,
+and `G ⊆ MvPolynomial σ R` a finite set of nonzero monic polynomials. A division step on
+a pair of polynomials `(p,r)` is defined for `p ≠ 0`. Write `c x^a` for its leading
+term. For any `g ∈ G` with leading exponent `b ≤ a` componentwise, the step replaces
+`(p,r)` by `(p − c x^(a−b) g,r)`. If there is no such divisor, the step replaces
+it by `(p − c x^a,r + c x^a)`.
 
-Take a list `G` of such nonzero monic polynomials. At each division step inspect the greatest
-monomial `x^a` with nonzero coefficient in the pending dividend. If some `g ∈ G` has leading
-exponent `b ≤ a` componentwise, subtract the corresponding multiple of the first such
-`g`. Otherwise move that term to the remainder. Show termination by the strict decrease
-of the greatest pending exponent in the monomial order, treating the zero pending dividend
-as the terminal case.
-
-Prove that the result satisfies `MonomialOrder.IsRemainder` for the set underlying `G`.
-Keep the accumulated division representation in the correctness invariant so it gives the
-degree bound as well as equality and the support condition. If `G` is a Gröbner basis of
-`I`, prove that the result equals `IsGroebnerBasis.normalForm`. In particular the reductions
-of `1`, of any product of standard monomials, and of any input polynomial give its
-coordinates in `IsGroebnerBasis.basisQuotient` by reading coefficients of standard monomials.
+Prove that every step strictly decreases the `withBotDegree` of `p` in the monomial
+order, so the step relation is well founded. Every maximal chain from `(f,0)` ends at
+`(0,r)` with `MonomialOrder.IsRemainder m f G r`, for every choice of divisor.
+For the division-representation part of this statement, accumulate the multiples of
+each divisor and prove the degree bounds at every step. For the support condition,
+each term transferred to `r` is indivisible by the leading monomials of `G`.
+When `G` is a Gröbner basis of `I`, §1.2 identifies all terminal remainders with
+the normal form and its standard-monomial coefficients with the quotient
+coordinates of `f`.
 
 *Needs:* §§1.1–1.2; Mathlib `MonomialOrder`, `MvPolynomial` and finite-support arithmetic;
 Tau Ceti `MonomialOrder.IsGroebnerBasis.isRemainder_iff_eq_normalForm` and
@@ -397,9 +392,10 @@ Tau Ceti `MonomialOrder.IsGroebnerBasis.isRemainder_iff_eq_normalForm` and
 
 **Checks.**
 
-- In lexicographic order `x > y`, dividing `x³ + y` by `[x² − y, y² − 1]` yields `xy + y`.
+- In lexicographic order `x > y`, dividing `x³ + y` by `{x² − y, y² − 1}` yields `xy + y`.
   The pending leading term `xy` has no divisor and is moved to the remainder.
-- Division by `[1]` gives zero, and division by the empty list returns the dividend.
+- Over `ℤ`, dividing `2x³` by `{x² − y}` gives `2xy`.
+- Division by `{1}` gives zero, and division by the empty set returns the dividend.
 
 ### Examples
 

@@ -1,24 +1,28 @@
 import Mathlib
 import TauCeti.Geometry.RealAlgebraic.SignDetermination.Moments
-import TauCeti.LinearAlgebra.Matrix.Echelon.RowReduce
-import TauCeti.RingTheory.MvPolynomial.Groebner.NormalForm
 import TauCeti.RingTheory.MvPolynomial.ZeroLocus
 
 /-!
 # Multivariate sign determination: suggested signatures
 
-The roadmap is `README.md`. This file suggests Lean forms for selected targets and is not an
-exhaustive checklist. The `sorry` bodies mark proposed definitions and theorems.
+The roadmap is `README.md`. These selected statements are suggested forms and do not
+exhaust the roadmap. They cover the quotient-coordinate formulas, the weighted Hermite matrix,
+the Tarski query and its point-counting formula, and the finite-sample moment identity.
+
+The adapted-row refinement, the `1 + 2sr` query bound, and invariance under changes of basis
+and real closed extension are specified in the README. The univariate comparison there
+uses the Hermite matrix specified by RealRootCountingAndIsolation §4.1.
 -/
 
 namespace TauCetiRoadmap.MultivariateSignDetermination
 
-/-- The Hermite matrix of multiplication by a weight in a finite algebra. For a polynomial
-quotient, use the class of the test polynomial as the weight. -/
+/-- The Hermite matrix of the trace pairing weighted by an element of a finite algebra.
+For a polynomial quotient, the weight is the class of the test polynomial. -/
 noncomputable def weightedHermiteMatrix {K A ι : Type*} [Field K] [CommRing A] [Algebra K A]
     [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K A) (h : A) : Matrix ι ι K :=
   Algebra.traceMatrix K b * Algebra.leftMulMatrix b h
 
+/-- Each basis entry is the trace of multiplication by the weight and the two basis elements. -/
 theorem weightedHermiteMatrix_apply {K A ι : Type*} [Field K] [CommRing A] [Algebra K A]
     [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K A) (h : A) (i j : ι) :
     weightedHermiteMatrix b h i j = Algebra.trace K A (h * b i * b j) := by
@@ -27,7 +31,7 @@ theorem weightedHermiteMatrix_apply {K A ι : Type*} [Field K] [CommRing A] [Alg
   simpa [weightedHermiteMatrix, Matrix.mul_apply, Matrix.mulVec, dotProduct,
     Algebra.leftMulMatrix_eq_repr_mul] using entry
 
-/-- Coordinates of the unit and the multiplication table in a basis indexed by `Fin n`. -/
+/-- Coordinates of the unit and the products of basis vectors indexed by `Fin n`. -/
 structure MultiplicationTable (K : Type*) (n : ℕ) where
   unit : Fin n → K
   product : Fin n → Fin n → Fin n → K
@@ -36,40 +40,60 @@ namespace MultiplicationTable
 
 variable {K A : Type*} {n : ℕ}
 
+/-- A table represents a basis when its unit vector and structure constants
+are the coordinates of the unit and of the corresponding basis products. -/
 def Represents [Field K] [CommRing A] [Algebra K A]
     (t : MultiplicationTable K n) (b : Module.Basis (Fin n) K A) : Prop :=
   (∀ k, t.unit k = b.repr 1 k) ∧
     ∀ i j k, t.product i j k = b.repr (b i * b j) k
 
+/-- The product of two coordinate vectors by bilinear expansion in the table. -/
 def mulCoords [CommSemiring K] (t : MultiplicationTable K n)
     (v w : Fin n → K) (k : Fin n) : K :=
   ∑ i, ∑ j, v i * w j * t.product i j k
 
+/-- On a represented table, coordinate multiplication is multiplication in the algebra. -/
+theorem mulCoords_eq_repr_mul [Field K] [CommRing A] [Algebra K A]
+    (t : MultiplicationTable K n) (b : Module.Basis (Fin n) K A) (ht : t.Represents b)
+    (x y : A) (k : Fin n) :
+    t.mulCoords (fun i => b.repr x i) (fun j => b.repr y j) k = b.repr (x * y) k := by
+  sorry
+
+/-- The `j`-th column is the coordinate product of the weight with the `j`-th basis vector. -/
 def leftMulMatrix [CommSemiring K] (t : MultiplicationTable K n) (v : Fin n → K) :
     Matrix (Fin n) (Fin n) K :=
   Matrix.of fun k j => ∑ i, v i * t.product i j k
 
-/-- Compute the weighted trace matrix from quotient coordinates. -/
-def computeHermiteMatrix [CommSemiring K] (t : MultiplicationTable K n) (v : Fin n → K) :
+/-- The multiplication matrix from structure constants represents the left multiplication map. -/
+theorem leftMulMatrix_eq [Field K] [CommRing A] [Algebra K A]
+    (t : MultiplicationTable K n) (b : Module.Basis (Fin n) K A) (ht : t.Represents b) (h : A) :
+    t.leftMulMatrix (fun i => b.repr h i) = Algebra.leftMulMatrix b h := by
+  sorry
+
+/-- The weighted Hermite matrix expressed as a contraction of the multiplication table. -/
+def hermiteMatrix [CommSemiring K] (t : MultiplicationTable K n) (v : Fin n → K) :
     Matrix (Fin n) (Fin n) K :=
   let traceBasis (k : Fin n) := ∑ j, t.product k j j
   let unitGram (i j : Fin n) := ∑ k, t.product i j k * traceBasis k
   let weightedTrace (k : Fin n) := ∑ i, v i * unitGram i k
   Matrix.of fun i j => ∑ k, t.product i j k * weightedTrace k
 
-theorem computeHermiteMatrix_eq_weightedHermiteMatrix
-    [Field K] [CommRing A] [Algebra K A]
+/-- The table contraction is the matrix of the weighted trace pairing in the represented basis. -/
+theorem hermiteMatrix_eq_weightedHermiteMatrix [Field K] [CommRing A] [Algebra K A]
     (t : MultiplicationTable K n) (b : Module.Basis (Fin n) K A) (ht : t.Represents b)
     (h : A) :
-    t.computeHermiteMatrix (fun k => b.repr h k) = weightedHermiteMatrix b h := by
+    t.hermiteMatrix (fun k => b.repr h k) = weightedHermiteMatrix b h := by
   sorry
 
-/-- The procedure in RealRootCountingAndIsolation computes this from characteristic
-polynomial coefficients by Descartes' rule. -/
-def tarskiQuery [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (t : MultiplicationTable K n) (v : Fin n → K) : ℤ := by
-  sorry
+/-- The query given by the sign variations of the Hermite characteristic polynomial
+and its reflection. -/
+noncomputable def tarskiQuery [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    (t : MultiplicationTable K n) (v : Fin n → K) : ℤ :=
+  let p := (t.hermiteMatrix v).charpoly
+  (p.signVariations : ℤ) - (p.comp (-Polynomial.X)).signVariations
 
+/-- The Hermite query sums the signs of the weighting element under algebra maps
+into an ordered real closed extension. -/
 theorem tarskiQuery_eq_sum [Field K] [LinearOrder K] [IsStrictOrderedRing K]
     [CommRing A] [Algebra K A] {R : Type*} [Field R] [LinearOrder R]
     [IsStrictOrderedRing R] [IsRealClosed R] [Algebra K R]
@@ -80,70 +104,35 @@ theorem tarskiQuery_eq_sum [Field K] [LinearOrder K] [IsStrictOrderedRing K]
       ∑ φ : A →ₐ[K] R, (SignType.sign (φ h) : ℤ) := by
   sorry
 
+/-- For a finite polynomial quotient the Hermite query sums the signs on the distinct
+points of the real zero locus. -/
+theorem tarskiQuery_eq_sum_zeroLocus {K R : Type*} {n N : ℕ}
+    [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Field R] [LinearOrder R]
+    [IsStrictOrderedRing R] [IsRealClosed R] [Algebra K R]
+    (hKR : StrictMono (algebraMap K R)) (I : Ideal (MvPolynomial (Fin n) K))
+    (b : Module.Basis (Fin N) K (MvPolynomial (Fin n) K ⧸ I))
+    (t : MultiplicationTable K N) (ht : t.Represents b) (g : MvPolynomial (Fin n) K)
+    [Fintype (MvPolynomial.zeroLocus R I)] :
+    t.tarskiQuery (fun k => b.repr (Ideal.Quotient.mk I g) k) =
+      ∑ a : MvPolynomial.zeroLocus R I, (SignType.sign (MvPolynomial.aeval a.val g) : ℤ) := by
+  sorry
+
 end MultiplicationTable
 
 open scoped Matrix
 
-/-- Read the last column of the reduced augmented system when every coefficient
-column is a pivot. -/
-def solveMomentSystem {n : ℕ} (a : Matrix (Fin n) (Fin n) ℚ)
-    (rhs : Fin n → ℚ) : Option (Fin n → ℚ) :=
-  let rows := TauCeti.rowReduce (List.ofFn fun i : Fin n => Fin.snoc (a i) (rhs i))
-  if h : rows.map Prod.fst = (List.finRange n).map Fin.castSucc then
-    have hlen : rows.length = n := by
-      simpa using congrArg List.length h
-    some fun j => (rows.get (Fin.cast hlen.symm j)).2 (Fin.last n)
-  else none
-
-theorem solveMomentSystem_eq_some {n : ℕ} (a : Matrix (Fin n) (Fin n) ℚ)
-    (ha : IsUnit a.det) (rhs x : Fin n → ℚ) (hx : a *ᵥ x = rhs) :
-    solveMomentSystem a rhs = some x := by
+/-- Query rows yield the sign moments by multiplying the candidate sign matrix by
+the vector of counts, provided every sample sign vector occurs among the distinct columns. -/
+theorem signMomentMatrix_mulVec {B R S C E : Type*} {s : ℕ}
+    [CommMonoid B] [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    [Fintype S] [Fintype C]
+    (ev : S → B →* R) (q : Fin s → B)
+    (columns : C → Fin s → SignType) (rows : E → Fin s → Fin 3)
+    (hinj : Function.Injective columns)
+    (cover : ∀ a : S, ∃ c, columns c = fun j => SignType.sign (ev a (q j))) :
+    (Matrix.of fun e c => ∏ j, (columns c j : ℚ) ^ (rows e j).val) *ᵥ
+        (fun c => (Function.occCount (fun a j => SignType.sign (ev a (q j))) (columns c) : ℚ)) =
+      fun e => ∑ a : S, (SignType.sign (ev a (∏ j, q j ^ (rows e j).val)) : ℚ) := by
   sorry
-
-abbrev CountTable (s : ℕ) := List ((Fin s → SignType) × ℕ)
-
-/-- Explicit unit and multiplication allow the same recursion to use quotient coordinates.
-Use `solveMomentSystem` for the count update and the pivot columns from `TauCeti.rowReduce`
-on the restricted transpose to select the next query rows. An exact oracle always yields
-`some` table. -/
-def determineCounts {B : Type*} {s : ℕ} (unit : B) (mul : B → B → B)
-    (query : B → ℤ) (q : Fin s → B) : Option (CountTable s) := by
-  sorry
-
-theorem determineCounts_correct {B S R : Type*} {s : ℕ} [Fintype S]
-    [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-    (unit : B) (mul : B → B → B) (query : B → ℤ) (q : Fin s → B)
-    (ev : S → B → R) (ev_unit : ∀ a, ev a unit = 1)
-    (ev_mul : ∀ a x y, ev a (mul x y) = ev a x * ev a y)
-    (query_exact : ∀ h, query h = ∑ a : S, (SignType.sign (ev a h) : ℤ)) :
-    ∃ table, determineCounts unit mul query q = some table ∧
-      (table.map Prod.fst).Nodup ∧ ∀ σ k, (σ, k) ∈ table ↔
-        0 < k ∧ k = Function.occCount (fun a j => SignType.sign (ev a (q j))) σ := by
-  sorry
-
-theorem determineCounts_zeroLocus {K R : Type*} {n N s : ℕ}
-    [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Field R] [LinearOrder R]
-    [IsStrictOrderedRing R] [IsRealClosed R] [Algebra K R]
-    (hKR : StrictMono (algebraMap K R))
-    (I : Ideal (MvPolynomial (Fin n) K))
-    (b : Module.Basis (Fin N) K (MvPolynomial (Fin n) K ⧸ I))
-    (t : MultiplicationTable K N) (ht : t.Represents b)
-    (q : Fin s → MvPolynomial (Fin n) K) :
-    ∃ table, determineCounts t.unit t.mulCoords t.tarskiQuery
-        (fun j k => b.repr (Ideal.Quotient.mk I (q j)) k) = some table ∧
-      (table.map Prod.fst).Nodup ∧ ∀ σ k, (σ, k) ∈ table ↔
-        0 < k ∧ k = {a ∈ MvPolynomial.zeroLocus R I |
-          ∀ j, SignType.sign (MvPolynomial.aeval a (q j)) = σ j}.ncard := by
-  sorry
-
-/-- The standard-monomial basis already in Tau Ceti is the semantic specification of
-the basis computed by the finite exponent-box enumeration. -/
-noncomputable def standardBasis {K : Type*} {n N : ℕ} [Field K]
-    {m : MonomialOrder (Fin n)} {I : Ideal (MvPolynomial (Fin n) K)}
-    {G : Set (MvPolynomial (Fin n) K)} (hG : m.IsGroebnerBasis G I)
-    (enumeration : m.standardMonomials I ≃ Fin N) :
-    Module.Basis (Fin N) K (MvPolynomial (Fin n) K ⧸ I) :=
-  (hG.basisQuotient fun _ _ hg => isUnit_iff_ne_zero.mpr (m.leadingCoeff_ne_zero_iff.mpr hg)).reindex
-    enumeration
 
 end TauCetiRoadmap.MultivariateSignDetermination
