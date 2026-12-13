@@ -54,7 +54,9 @@ The integer interval API has the following laws (AKY §2.1, p.7; §3.1, p.15).
 - Translating `[2,4]` by −1 gives `[1,3]`, and preserves its length 3. Shortening this result and translating the shortening `[2,3]` by −1 both give `[1,2]`; for `[3,3]` both orders give `none`. The opposite shift sign fails.
 - Inclusion holds from `[1,1]` to `[0,2]` and fails in the reverse direction; `[3,3]` is not included in `[0,2]`. The interval `[0,2]` has length 3 and shortens to `[0,1]`. A singleton has length 1, and a reversed endpoint pair is not an interval.
 
-*Needs:* Mathlib’s `NonemptyInterval` API in the exact supplier contract, integer arithmetic and finite interval supports; the supplier’s interval blocks give the interpretation used in Layer 1.
+The supplier’s interval blocks give these intervals the interpretation used by Layer 1.
+
+*Needs:* Mathlib’s `NonemptyInterval` API in the exact supplier contract, integer arithmetic and finite interval supports.
 
 ### 0.2 Multisegments and right truncation
 
@@ -158,7 +160,9 @@ Construct the *finite-window equivalence*: for integers u≤v, the category of f
 - E₂₁ on grades 0 and 1 gives the increasing path arrow with value 1; the decreasing orientation instead uses E₁₂.
 - Enlarging [0,1] to [−1,2] and restricting back recovers both arrow and morphism, with zero boundary maps. A wraparound arrow fails.
 
-*Needs:* §1.2’s pair definition, Tau Ceti’s `TauCeti.QuiverRep` and QuiverRepresentations Layer 1; this equivalence precedes the interval type in §1.3.
+This equivalence is consumed by the interval type of §1.3.
+
+*Needs:* §1.2’s pair definition, Tau Ceti’s `TauCeti.QuiverRep` and QuiverRepresentations Layer 1.
 
 ### 1.3 Standard interval pairs
 
@@ -845,7 +849,7 @@ SmoothRepresentationsOfLocalGroups, SR.5.2–SR.5.3, owns smooth GLₙ represent
 
 General Aubert duality, local Langlands, conductor tuples, and the unipotent newform induction are outside this roadmap; its representation input is precisely the SmoothRepresentationsOfLocalGroups contract above. The rank theorem here concerns adjacent degrees only. The full Knight–Zelevinsky formula for higher powers, Fourier transforms, canonical bases, and variants over finite fields are outside the scope.
 
-General homogeneity belongs to Tau Ceti’s `TauCeti.LinearMap.IsHomogeneous` and `TauCeti.LinearMap.homogeneousSubmodule`, in `TauCeti/LinearAlgebra/Graded/LinearMap`. The coordinate abbreviation `Homogeneous` specializes that predicate to `Space.grade`; no general degree calculus is built here. Tau Ceti’s `Module.End.exists_pow_apply_eq_zero_of_forall_mem_support_lt`, in `TauCeti/LinearAlgebra/End/LocallyNilpotent`, supplies pointwise local nilpotence for a map strictly lowering a well-founded basis weight. The finite-support pair target here requires a single exponent killing the whole map, in both directions, rather than another local nilpotence theorem.
+General homogeneity belongs to Tau Ceti’s `LinearMap.IsHomogeneous` and `LinearMap.homogeneousSubmodule`, in `TauCeti/LinearAlgebra/Graded/LinearMap`. The coordinate abbreviation `Homogeneous` specializes that predicate to `Space.grade`; no general degree calculus is built here. Tau Ceti’s `Module.End.exists_pow_apply_eq_zero_of_forall_mem_support_lt`, in `TauCeti/LinearAlgebra/End/LocallyNilpotent`, supplies pointwise local nilpotence for a map strictly lowering a well-founded basis weight. The finite-support pair target here requires a single exponent killing the whole map, in both directions, rather than another local nilpotence theorem.
 
 For geometric foundations, reuse the algebraic-group and scheme APIs rather than introduce a second general theory. In particular, Tau Ceti’s `TauCeti.isLocallyClosed_orbit_of_isConstructible`, in `TauCeti/Topology/Algebra/MulAction/Orbit`, supplies local closedness for a constructible orbit in a Noetherian space acted on by homeomorphisms. Its hypothesis still requires a constructibility proof for the graded conjugation action. The Hopf-ideal conormal API concerns closed subgroups at the identity; it is distinct from the orbit conormal bundle needed here. The scoped orbit, incidence, dimension, and fibre comparisons in §2.7 specify the additional geometric interface.
 
@@ -879,7 +883,7 @@ The baseline is Mathlib `6b7abb3c7686292736be2955bd3eb9ebf63b456a`. The followin
 
 At Tau Ceti `a91d3aafa8cd3e6bc33dfde0d7677ed0f1625039`, `TauCeti.QuiverRep`, in `TauCeti/RepresentationTheory/Quiver/Representation/Basic`, is the functor category `CategoryTheory.Paths Q ⥤ ModuleCat k`. Restrict an integer-graded operator to a finite support window and assign its degree-a space to vertex a. Arrows act in the increasing direction for VN and the decreasing direction for WL.
 
-At the same pin, `TauCeti.LinearMap.IsHomogeneous` supplies the degree condition, and `isHomogeneous_def` identifies it with the explicit condition on all homogeneous vectors. Its zero, addition, scalar, and composition API supplies the corresponding closure facts. `homogeneousSubmodule` gives the fixed-degree submodule; the opposite centralizer additionally imposes commutation. This declaration is used directly in the acceptance signatures.
+At the same pin, `LinearMap.IsHomogeneous` supplies the degree condition, and `isHomogeneous_def` identifies it with the explicit condition on all homogeneous vectors. Its zero, addition, scalar, and composition API supplies the corresponding closure facts. `homogeneousSubmodule` gives the fixed-degree submodule; the opposite centralizer additionally imposes commutation. This declaration is used directly in the acceptance signatures.
 
 Tau Ceti also supplies these interfaces directly. `TauCeti.quiverRepEquivalence`, in `TauCeti/RepresentationTheory/Quiver/Representation/AsModule`, applies to a finite vertex quiver over a field and identifies `TauCeti.QuiverRep k Q` with `ModuleCat (TauCeti.pathAlgebra k Q)`, that is, with **left** path-algebra modules: a path p from a to b acts by `M.map p` from the a-component to the b-component, so a later arrow multiplies on the left.
 

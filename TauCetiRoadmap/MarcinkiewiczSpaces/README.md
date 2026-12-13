@@ -560,7 +560,7 @@ and measure-preserving maps, and its separability comparison with Mathlib's `IsS
 
 Use `ContinuousLinearMap.IsWeaklyCompact` and Gantmacher's theorem
 `ContinuousLinearMap.isWeaklyCompact_precomp_iff` from
-`TauCeti.Analysis.Normed.Operator.WeaklyCompact`. Use the Eberlein–Šmulian theorem in
+`TauCeti.Analysis.Normed.Operator.WeaklyCompact.Basic`. Use the Eberlein–Šmulian theorem in
 `TauCeti.Analysis.Normed.Module.WeakSpace.EberleinSmulian`.
 Use `TauCeti.exists_isWeaklyCompact_apply_eq` from
 `TauCeti.Analysis.Normed.Operator.WeaklyCompact.ZeroAtInfty` for the implication from

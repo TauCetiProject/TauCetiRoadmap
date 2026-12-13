@@ -1,6 +1,7 @@
 module
 
 import Mathlib
+import TauCeti.NumberTheory.Height.House
 
 /-!
 # Linear forms in logarithms, over `ℂ` and `ℂ_p`: target signatures
@@ -23,8 +24,10 @@ analytic. Series in one variable over an ultrametric field (Layer 8) are Mathlib
 evaluated with `FormalMultilinearSeries.ofScalarsSum`. The steps of the proofs of 5.7 and 8.10
 (5.1–5.6 and 8.6–8.9) are specified in `README.md` and have no Lean form here. Every
 target name that `README.md` uses is declared here, and the Mathlib declarations it cites in these
-namespaces are pinned by `#check` below. The targets elaborate against the pinned Mathlib and are
-stated with `sorry` (allowed in this human-owned roadmap library).
+namespaces are pinned by `#check` below, with the Tau Ceti theorem that realises 3.1,
+`NumberField.one_le_norm_mul_house_pow`, which is not restated. The targets elaborate against the
+pinned Mathlib and Tau Ceti and are stated with `sorry` (allowed in this human-owned roadmap
+library).
 -/
 
 open scoped NNReal
@@ -60,6 +63,10 @@ open scoped NNReal
 #check @Polynomial.gaussNorm_mul
 #check @Polynomial.factorial_smul_hasseDeriv
 #check @Polynomial.degreeLTEquiv
+
+-- The Tau Ceti theorem that realises 3.1 (Liouville's inequality).
+
+#check @NumberField.one_le_norm_mul_house_pow
 
 namespace TauCetiRoadmap.LinearFormsInLogarithms
 
@@ -284,12 +291,6 @@ section Layer3
 open _root_.NumberField
 
 variable {K : Type*} [Field K] [NumberField K]
-
-/-- **Layer 3.1, Liouville's inequality** for a nonzero algebraic integer. -/
-theorem NumberField.one_le_norm_embedding_mul_house_pow {α : K} (hint : IsIntegral ℤ α)
-    (hα : α ≠ 0) (σ : K →+* ℂ) :
-    1 ≤ ‖σ α‖ * house α ^ (Module.finrank ℚ K - 1) :=
-  sorry
 
 /-- **Layer 3.2, Liouville's inequality for a number of known size**: `δ ^ a * α` is a nonzero
 algebraic integer of house at most `H`. -/

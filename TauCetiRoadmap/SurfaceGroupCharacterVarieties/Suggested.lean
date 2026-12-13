@@ -25,6 +25,22 @@ groups, as `TauCeti.ContinuousOut`, which for the discrete topology is `Out(Γ)`
 §4.2).
 
 Headline theorems stated here:
+* the `SL₂` trace identities over every commutative ring: `tr A⁻¹ = (det A)⁻¹ tr A` in `GL₂`, the
+  trace of the surface-group commutator, the three-generator Fricke relation, `Aⁿ` and `tr Aⁿ`
+  through Mathlib's Chebyshev polynomials `S`, `C` and `T`, the trace polynomials of words
+  (Fricke–Vogt, Horowitz), the adjoint trace on `𝔰𝔩₂` and the squared trace on `PGL₂`, the
+  double-twist identities, and commutator traces in centralizers; the Fricke–Klein relation as
+  the generator of the relations among the seven traces of the generic triple in `O(SL₂³)`, over
+  every commutative ring; and over every infinite field the Fricke–Klein presentation of the
+  invariants of triples, read on the points of `SL₂³` (Layer 0; for scheme invariants over every
+  commutative ring the generation half is SchurWeyl §10.10 at `m = 3`, restricted to `SL₂³` along
+  §10.8 item 4, and is not restated); the `n = 2` cases of the general theory (the trace of the adjoint
+  action on `M₂`, the centralizer of a matrix with invertible discriminant) are SchurWeyl's and
+  are not restated; the Fricke identity itself is Tau Ceti's
+  `Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`, and Cayley–Hamilton
+  `A + A⁻¹ = tr A · 1` in `SL₂` with its consequences `tr A⁻¹ = tr A` and
+  `tr(AB) + tr(A⁻¹B) = tr A tr B` are immediate from Tau Ceti's
+  `Matrix.adjugate_fin_two_eq_trace_smul_one_sub`, so neither is restated;
 * the outer action of `Out(Γ)` on `Hom(Γ, H)` exists exactly when every homomorphism has
   commutative image (Layer 1.3);
 * homeomorphisms and ambient isotopies of `X ∖ P` extend uniquely over the punctures (Layer 2.2);
@@ -77,6 +93,252 @@ Headline theorems not statable at the pins:
 namespace TauCetiRoadmap.SurfaceGroupCharacterVarieties
 
 open Topology Filter TauCeti
+
+/-! ## Layer 0: SL₂ trace identities -/
+
+section Layer0
+
+open Matrix Polynomial Polynomial.Chebyshev
+open scoped MatrixGroups commutatorElement
+
+variable {R : Type*} [CommRing R]
+
+/-- The trace of an element of `SL(2, R)`, the trace of its underlying matrix. -/
+abbrev trSL (A : SL(2, R)) : R := (A : Matrix (Fin 2) (Fin 2) R).trace
+
+/-- Layer 0.1, for `GL₂`: `tr A⁻¹ = (det A)⁻¹ tr A`. -/
+theorem trace_inv_GL (A : GL (Fin 2) R) :
+    ((A⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).trace =
+      ((Matrix.GeneralLinearGroup.det A)⁻¹ : Rˣ) * (A : Matrix (Fin 2) (Fin 2) R).trace := by
+  sorry
+
+/-- Layer 0.2: the commutator `A⁻¹ B⁻¹ A B` of the surface-group relator has the Fricke trace
+`κ(tr A, tr B, tr AB)`. The commutator `A B A⁻¹ B⁻¹` is Tau Ceti's
+`Matrix.SpecialLinearGroup.trace_commutatorElement_fin_two`. -/
+theorem trSL_inv_mul_inv_mul_mul (A B : SL(2, R)) :
+    trSL (A⁻¹ * B⁻¹ * A * B) =
+      trSL A ^ 2 + trSL B ^ 2 + trSL (A * B) ^ 2 - trSL A * trSL B * trSL (A * B) - 2 := by
+  sorry
+
+/-- **The three-generator Fricke relation, sum** (Layer 0.3):
+`tr ABC + tr ACB = tr A tr BC + tr B tr AC + tr C tr AB − tr A tr B tr C`. -/
+theorem trSL_mul_mul_add_trSL_mul_mul (A B C : SL(2, R)) :
+    trSL (A * B * C) + trSL (A * C * B) =
+      trSL A * trSL (B * C) + trSL B * trSL (A * C) + trSL C * trSL (A * B) -
+        trSL A * trSL B * trSL C := by
+  sorry
+
+/-- **The three-generator Fricke relation, product** (Layer 0.3). With `x, y, z` the traces of
+`A, B, C` and `u, v, w` those of `AB, BC, AC`,
+`tr ABC · tr ACB = x² + y² + z² + u² + v² + w² − xyu − yzv − xzw + uvw − 4`. -/
+theorem trSL_mul_mul_mul_trSL_mul_mul (A B C : SL(2, R)) :
+    trSL (A * B * C) * trSL (A * C * B) =
+      trSL A ^ 2 + trSL B ^ 2 + trSL C ^ 2 + trSL (A * B) ^ 2 + trSL (B * C) ^ 2 +
+          trSL (A * C) ^ 2 - trSL A * trSL B * trSL (A * B) -
+          trSL B * trSL C * trSL (B * C) - trSL A * trSL C * trSL (A * C) +
+          trSL (A * B) * trSL (B * C) * trSL (A * C) - 4 := by
+  sorry
+
+/-- The seven trace coordinates `(x₁, x₂, x₃, x₁₂, x₁₃, x₂₃, x₁₂₃) =
+(tr A, tr B, tr C, tr AB, tr AC, tr BC, tr ABC)` of a triple in `SL₂` (Layer 0.3). -/
+def tripleTraceCoords (A B C : SL(2, R)) : Fin 7 → R :=
+  ![trSL A, trSL B, trSL C, trSL (A * B), trSL (A * C), trSL (B * C), trSL (A * B * C)]
+
+/-- The Fricke–Klein polynomial `x₁₂₃² − P x₁₂₃ + Q` in the seven coordinates, in the order of
+`tripleTraceCoords`, with `P = x₁ x₂₃ + x₂ x₁₃ + x₃ x₁₂ − x₁ x₂ x₃` and
+`Q = x₁² + x₂² + x₃² + x₁₂² + x₁₃² + x₂₃² − x₁ x₂ x₁₂ − x₂ x₃ x₂₃ − x₁ x₃ x₁₃ + x₁₂ x₁₃ x₂₃ − 4`
+(Layer 0.3). -/
+noncomputable def frickeKlein (R : Type*) [CommRing R] : MvPolynomial (Fin 7) R :=
+  let x : Fin 7 → MvPolynomial (Fin 7) R := MvPolynomial.X
+  x 6 ^ 2 - (x 0 * x 5 + x 1 * x 4 + x 2 * x 3 - x 0 * x 1 * x 2) * x 6 +
+    (x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 - x 0 * x 1 * x 3 -
+      x 1 * x 2 * x 5 - x 0 * x 2 * x 4 + x 3 * x 4 * x 5 - 4)
+
+/-- **The seven traces generate the invariants of triples** (Layer 0.3; over `ℂ`,
+Goldman2009, §1 and §5.1): over an infinite field `K`, a polynomial in the twelve
+entries of a triple of `2 × 2` matrices whose values on `SL₂(K)³` are invariant under simultaneous
+conjugation by `SL₂(K)` agrees on `SL₂(K)³` with a polynomial in the seven trace coordinates. -/
+theorem exists_eval_eq_eval_tripleTraceCoords {K : Type*} [Field K] [Infinite K]
+    (f : MvPolynomial (Fin 3 × Fin 2 × Fin 2) K)
+    (hf : ∀ (g : SL(2, K)) (A : Fin 3 → SL(2, K)),
+      MvPolynomial.eval
+          (fun p => ((g * A p.1 * g⁻¹ : SL(2, K)) : Matrix (Fin 2) (Fin 2) K) p.2.1 p.2.2) f =
+        MvPolynomial.eval (fun p => (A p.1 : Matrix (Fin 2) (Fin 2) K) p.2.1 p.2.2) f) :
+    ∃ P : MvPolynomial (Fin 7) K, ∀ A : Fin 3 → SL(2, K),
+      MvPolynomial.eval (fun p => (A p.1 : Matrix (Fin 2) (Fin 2) K) p.2.1 p.2.2) f =
+        MvPolynomial.eval (tripleTraceCoords (A 0) (A 1) (A 2)) P := by
+  sorry
+
+/-- **The Fricke–Klein relation generates the relations among the seven traces** (Layer 0.3;
+over `ℂ`, Goldman2009, §1 and §5.1): over an infinite field `K`, a polynomial in seven
+variables vanishes at the trace coordinates of every triple in `SL₂(K)` exactly when the
+Fricke–Klein polynomial divides it. -/
+theorem frickeKlein_dvd_iff {K : Type*} [Field K] [Infinite K] (P : MvPolynomial (Fin 7) K) :
+    frickeKlein K ∣ P ↔
+      ∀ A B C : SL(2, K), MvPolynomial.eval (tripleTraceCoords A B C) P = 0 := by
+  sorry
+
+/-- The generic triple of `2 × 2` matrices over `R`: the entry `(j, k)` of the `i`-th matrix is
+the variable `(i, j, k)` (Layer 0.3; SchurWeyl Layer 10's generic tuple at `m = 3`, `n = 2`). -/
+noncomputable def genericTriple (R : Type*) [CommRing R] (i : Fin 3) :
+    Matrix (Fin 2) (Fin 2) (MvPolynomial (Fin 3 × Fin 2 × Fin 2) R) :=
+  Matrix.of fun j k => MvPolynomial.X (i, j, k)
+
+/-- The seven trace polynomials of the generic triple, in the order of `tripleTraceCoords`
+(Layer 0.3). -/
+noncomputable def tripleTracePolys (R : Type*) [CommRing R] :
+    Fin 7 → MvPolynomial (Fin 3 × Fin 2 × Fin 2) R :=
+  let X := genericTriple R
+  ![(X 0).trace, (X 1).trace, (X 2).trace, (X 0 * X 1).trace, (X 0 * X 2).trace,
+    (X 1 * X 2).trace, (X 0 * X 1 * X 2).trace]
+
+/-- The ideal of `SL₂³` in the twelve entries: generated by `det X_i − 1` (Layer 0.3; SchurWeyl
+Layer 10's ideal of `SL_n^m` at `m = 3`, `n = 2`). -/
+noncomputable def tripleDetOneIdeal (R : Type*) [CommRing R] :
+    Ideal (MvPolynomial (Fin 3 × Fin 2 × Fin 2) R) :=
+  Ideal.span (Set.range fun i => (genericTriple R i).det - 1)
+
+/-- **The Fricke–Klein relation generates the relations over every commutative ring**
+(Layer 0.3): the kernel of the map from the polynomial ring in seven variables to
+`O(SL₂³) = R[M₂³]/(det X_i − 1)` sending the variables to the seven trace polynomials of the
+generic triple is the ideal generated by the Fricke–Klein polynomial. -/
+theorem ker_tripleTracePolys_eq_span_frickeKlein (R : Type*) [CommRing R] :
+    RingHom.ker ((Ideal.Quotient.mk (tripleDetOneIdeal R)).comp
+        (MvPolynomial.aeval (tripleTracePolys R)).toRingHom) =
+      Ideal.span {frickeKlein R} := by
+  sorry
+
+/-- **Powers through Chebyshev polynomials** (Layer 0.4): for every `n : ℤ`,
+`Aⁿ = S_{n-1}(tr A) A − S_{n-2}(tr A) 1`, with Mathlib's rescaled Chebyshev polynomials `S`
+(`S_n(2 cos θ) sin θ = sin (n + 1)θ`). -/
+theorem coe_zpow_eq_chebyshevS (A : SL(2, R)) (n : ℤ) :
+    ((A ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
+      (S R (n - 1)).eval (trSL A) • (A : Matrix (Fin 2) (Fin 2) R) -
+        (S R (n - 2)).eval (trSL A) • (1 : Matrix (Fin 2) (Fin 2) R) := by
+  sorry
+
+/-- Layer 0.4: `tr Aⁿ = C_n(tr A)` for every `n : ℤ`, with Mathlib's `C`
+(`C_n(2 cos θ) = 2 cos nθ`). -/
+theorem trSL_zpow_eq_chebyshevC (A : SL(2, R)) (n : ℤ) :
+    trSL (A ^ n) = (C R n).eval (trSL A) := by
+  sorry
+
+/-- Layer 0.4: when `2` is invertible, `tr Aⁿ = 2 T_n(tr A / 2)`. -/
+theorem trSL_zpow_eq_two_mul_chebyshevT [Invertible (2 : R)] (A : SL(2, R)) (n : ℤ) :
+    trSL (A ^ n) = 2 * (T R n).eval (⅟2 * trSL A) := by
+  sorry
+
+/-- **Fricke–Vogt for two generators** (Layer 0.5): the trace of every word in two elements of
+`SL₂` is a unique integer polynomial in `tr A`, `tr B`, `tr AB`, uniformly in the ring. -/
+theorem existsUnique_tracePolynomial_two (w : FreeGroup (Fin 2)) :
+    ∃! P : MvPolynomial (Fin 3) ℤ, ∀ (S : Type) [CommRing S] (A B : SL(2, S)),
+      trSL (FreeGroup.lift ![A, B] w) = MvPolynomial.aeval ![trSL A, trSL B, trSL (A * B)] P := by
+  sorry
+
+/-- The product `γ_{i₁} ⋯ γ_{i_k}`, `i₁ < ⋯ < i_k`, of the elements of `SL₂` indexed by a finite
+set of indices. -/
+def orderedProd {n : ℕ} (A : Fin n → SL(2, R)) (I : Finset (Fin n)) : SL(2, R) :=
+  ((I.sort (· ≤ ·)).map A).prod
+
+/-- **Horowitz's theorem** (Layer 0.5): the trace of every word in `n` elements of `SL₂` is an
+integer polynomial in the traces of the products of distinct elements in increasing order. -/
+theorem exists_tracePolynomial (n : ℕ) (w : FreeGroup (Fin n)) :
+    ∃ P : MvPolynomial (Finset (Fin n)) ℤ, ∀ (S : Type) [CommRing S] (A : Fin n → SL(2, S)),
+      trSL (FreeGroup.lift A w) = MvPolynomial.aeval (fun I => trSL (orderedProd A I)) P := by
+  sorry
+
+/-- **Vogt's theorem** (Layer 0.5): up to a power of `2`, the trace of every word in `n` elements of
+`SL₂` is an integer polynomial in the traces of the ordered products of at most three of them. -/
+theorem exists_two_pow_mul_tracePolynomial_three (n : ℕ) (w : FreeGroup (Fin n)) :
+    ∃ (k : ℕ) (Q : MvPolynomial {I : Finset (Fin n) // I.card ≤ 3} ℤ),
+      ∀ (S : Type) [CommRing S] (A : Fin n → SL(2, S)),
+        2 ^ k * trSL (FreeGroup.lift A w) =
+          MvPolynomial.aeval (fun I => trSL (orderedProd A I.1)) Q := by
+  sorry
+
+/-- Conjugation `X ↦ A X A⁻¹` by `A ∈ GL₂(R)` as an `R`-linear endomorphism of `M₂(R)`. -/
+def conjLinear (A : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R →ₗ[R] Matrix (Fin 2) (Fin 2) R :=
+  LinearMap.mulLeft R (A : Matrix (Fin 2) (Fin 2) R) ∘ₗ
+    LinearMap.mulRight R ((A⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R)
+
+/-- **The adjoint trace** (Layer 0.6): conjugation by `A ∈ GL₂(R)` preserves
+`𝔰𝔩₂(R) = ker tr`, and its trace there is `tr(A)² (det A)⁻¹ − 1`. -/
+theorem exists_trace_conjLinear_sl (A : GL (Fin 2) R) :
+    ∃ f : LinearMap.ker (Matrix.traceLinearMap (Fin 2) R R) →ₗ[R]
+        LinearMap.ker (Matrix.traceLinearMap (Fin 2) R R),
+      (∀ X, (f X : Matrix (Fin 2) (Fin 2) R) = conjLinear A X) ∧
+        LinearMap.trace R _ f =
+          (A : Matrix (Fin 2) (Fin 2) R).trace ^ 2 *
+            ((Matrix.GeneralLinearGroup.det A)⁻¹ : Rˣ) - 1 := by
+  sorry
+
+/-- **The squared trace on `PGL₂`** (Layer 0.6): `tr(A)² (det A)⁻¹` is invariant under scalars and
+so is a function on `PGL₂(R)`. -/
+theorem exists_squaredTrace_PGL :
+    ∃ τ : PGL(2, R) → R, ∀ A : GL (Fin 2) R,
+      τ (Matrix.ProjGenLinGroup.mk A) =
+        (A : Matrix (Fin 2) (Fin 2) R).trace ^ 2 * ((Matrix.GeneralLinearGroup.det A)⁻¹ : Rˣ) := by
+  sorry
+
+/-- **Commutator traces in a centralizer** (Layer 0.8): for `a, g, l ∈ SL₂(R)` with
+`l = α + β g`, `tr⁅a, l⁆ = 2 + β² (x² + y² + c² − c x y − 4)`, where `x = tr a`, `y = tr(a g)` and
+`c = tr g`. When `tr(g)² − 4` is a unit, every `l` commuting with `g` has this form (SchurWeyl
+§10.11). -/
+theorem trSL_commutatorElement_of_eq_add_smul (a g l : SL(2, R)) (α β : R)
+    (h : (l : Matrix (Fin 2) (Fin 2) R) = α • 1 + β • (g : Matrix (Fin 2) (Fin 2) R)) :
+    trSL ⁅a, l⁆ = 2 + β ^ 2 * (trSL a ^ 2 + trSL (a * g) ^ 2 + trSL g ^ 2 -
+      trSL g * trSL a * trSL (a * g) - 4) := by
+  sorry
+
+/-- The double-twist element `W_k`: with `m = ⌊k/2⌋` (Lean's `k / 2`), `(v u⁻¹)ᵐ (v⁻¹ u)ᵐ` for even
+`k` and `(v u⁻¹)ᵐ v u (v⁻¹ u)ᵐ` for odd `k`, the image of the word `w_k` of
+MacasiebPetersenVanLuijk2011, equation (5), under `a ↦ v`, `b ↦ u`. -/
+def doubleTwistElem (u v : SL(2, R)) (k : ℤ) : SL(2, R) :=
+  if k % 2 = 0 then (v * u⁻¹) ^ (k / 2) * (v⁻¹ * u) ^ (k / 2)
+  else (v * u⁻¹) ^ (k / 2) * (v * u) * (v⁻¹ * u) ^ (k / 2)
+
+/-- The polynomials `Φ_k` of MacasiebPetersenVanLuijk2011, Definition 3.2, in Mathlib's
+normalization: `Φ_{2j} = S_{j−1}` and `Φ_{2j−1} = S_{j−1} − S_{j−2}`. -/
+noncomputable def doubleTwistPhi (R : Type*) [CommRing R] (k : ℤ) : R[X] :=
+  if k % 2 = 0 then S R (k / 2 - 1) else S R (k / 2) - S R (k / 2 - 1)
+
+/-- **The double-twist trace identity** (Layer 0.7): for `u, v ∈ SL₂` with `tr u = tr v = c`,
+`t = tr(u v⁻¹)` and every `k : ℤ`, `tr W_k = 2 + Φ_{−k}(t) Ψ_k(t) (c² − 2 − t)` with
+`Ψ_k = Φ_{k+1} − Φ_{k−1}` (MacasiebPetersenVanLuijk2011, Lemma 3.6); at `k = 4` this is
+`tr W_4 = 2 + t² (t − 2)(t + 2 − c²)`. -/
+theorem trSL_doubleTwist (u v : SL(2, R)) (h : trSL u = trSL v) (k : ℤ) :
+    let t := trSL (u * v⁻¹)
+    trSL (doubleTwistElem u v k) = 2 + (doubleTwistPhi R (-k)).eval t *
+      ((doubleTwistPhi R (k + 1)).eval t - (doubleTwistPhi R (k - 1)).eval t) *
+        (trSL u ^ 2 - 2 - t) := by
+  sorry
+
+/-- **The double-twist commutation identity** (Layer 0.7): with `c, t, W_k` as in
+`trSL_doubleTwist`, `W_k u − v W_k = q_k (u − v)` with `q_k = 1 − Φ_{−k}(t) Φ_{k−1}(t) (c² − 2 − t)`.
+In Riley's normal form `q_k` is the generator `F_{k,1}` of the ideal of
+MacasiebPetersenVanLuijk2011, Proposition 3.7, at `n = 1`. -/
+theorem doubleTwist_mul_sub_mul (u v : SL(2, R)) (h : trSL u = trSL v) (k : ℤ) :
+    let w := doubleTwistElem u v k
+    let t := trSL (u * v⁻¹)
+    (w : Matrix (Fin 2) (Fin 2) R) * u - v * w =
+      (1 - (doubleTwistPhi R (-k)).eval t * (doubleTwistPhi R (k - 1)).eval t *
+          (trSL u ^ 2 - 2 - t)) • ((u : Matrix (Fin 2) (Fin 2) R) - v) := by
+  sorry
+
+/-- Layer 0.7, powers: with `s_k = tr W_k` and `q_k` as in `doubleTwist_mul_sub_mul`,
+`W_kⁿ u − v W_kⁿ = (S_{n−1}(s_k) q_k − S_{n−2}(s_k)) (u − v)` for every `n : ℤ`. -/
+theorem doubleTwist_zpow_mul_sub_mul (u v : SL(2, R)) (h : trSL u = trSL v) (k n : ℤ) :
+    let w := doubleTwistElem u v k
+    let t := trSL (u * v⁻¹)
+    let q := 1 - (doubleTwistPhi R (-k)).eval t * (doubleTwistPhi R (k - 1)).eval t *
+      (trSL u ^ 2 - 2 - t)
+    ((w ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) * (u : Matrix (Fin 2) (Fin 2) R) -
+        (v : Matrix (Fin 2) (Fin 2) R) * ((w ^ n : SL(2, R)) : Matrix (Fin 2) (Fin 2) R) =
+      ((S R (n - 1)).eval (trSL w) * q - (S R (n - 2)).eval (trSL w)) •
+        ((u : Matrix (Fin 2) (Fin 2) R) - v) := by
+  sorry
+
+end Layer0
 
 /-! ## Layer 1: Outer automorphisms and conjugacy classes of homomorphisms -/
 
@@ -155,8 +417,8 @@ theorem exists_outerAction (X : Type*) [TopologicalSpace X] [PathConnectedSpace 
           Ψ f = QuotientGroup.mk φ ∧
             ∀ γ : FundamentalGroup X x, φ γ =
               (FundamentalGroup.fundamentalGroupMulEquivOfPath δ).symm
-                (FundamentalGroup.map (f : C(X, X)) x γ)) ∧
-        ∀ f : X ≃ₜ X, AmbientIsotopic (ContinuousMap.id X) (f : C(X, X)) → Ψ f = 1 := by
+                (FundamentalGroup.map f.toContinuousMap x γ)) ∧
+        ∀ f : X ≃ₜ X, AmbientIsotopic (ContinuousMap.id X) f.toContinuousMap → Ψ f = 1 := by
   sorry
 
 end Layer3

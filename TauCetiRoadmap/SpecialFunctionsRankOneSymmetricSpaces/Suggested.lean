@@ -406,7 +406,7 @@ theorem exists_jacobiTransform_linearIsometryEquiv (α β : ℝ) (hα : -1 < α)
           U (hf.toLp f) = hf'.toLp _ := by
   sorry
 
-/-- README 1.3. **Discrete terms**: for real `α > −1` and `|β| > α + 1`, with
+/-- README 1.4. **Discrete terms**: for real `α > −1` and `|β| > α + 1`, with
 `λ_j = i(|β| − α − 1 − 2j)` for the `j ∈ ℕ` with `|β| − α − 1 − 2j > 0` (these are the
 `j < ⌈(|β| − α − 1)/2⌉`) and `d(λ_j) = (∫₀^∞ φ_{λ_j}² Δ dt)⁻¹`,
 `f(t) = (2π)⁻¹ ∫₀^∞ f̃(λ) φ_λ(t) |c(λ)|⁻² dλ + Σ_j d(λ_j) f̃(λ_j) φ_{λ_j}(t)` for smooth even

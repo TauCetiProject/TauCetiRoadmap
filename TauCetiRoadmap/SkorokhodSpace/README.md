@@ -960,7 +960,8 @@ transfer uses that `ofContinuous` is a closed embedding.
 continuous, so by 2.6 it suffices that `restrictUnit t` of the step path, `s ↦ n^{-1/2} S_{⌊nts⌋}`,
 converges for every `t > 0`. With `m = ⌊nt⌋` it differs from `t^{1/2} m^{-1/2} S_{⌊ms⌋}` by at
 most `n^{-1/2} max_{j≤nt+1} |ω_j| + |n^{-1/2} − (t/m)^{1/2}| max_{j≤nt} |S_j|`, which tends to `0` in
-probability (by Kolmogorov's inequality the second maximum is of order `√n` in probability); by
+probability (by Doob's maximal inequality for the nonnegative submartingale `S_j²`, Mathlib's
+`MeasureTheory.maximal_ineq`, the second maximum is of order `√n` in probability); by
 (a) along `m` and Brownian scaling (StochasticCalculus §1.2) the limit is `σ(B_{ts})_{s≤1}`.
 
 **Checks.**
@@ -975,13 +976,14 @@ probability (by Kolmogorov's inequality the second maximum is of order `√n` in
   counts, and for `n = 1` and `T = 1/2` no index counts and the largest jump is `0`.
 
 *Needs:* 1.3, 2.1, 2.6, 4.1; StochasticCalculus §1.2 and §1.5; MathematicalStatisticsAsymptotic
-1.1; Mathlib `ProbabilityTheory.IsBrownianReal`, `MeasureTheory.Measure.infinitePi`.
+1.1; Mathlib `ProbabilityTheory.IsBrownianReal`, `MeasureTheory.Measure.infinitePi`,
+`MeasureTheory.maximal_ineq`.
 
 ### 4.3 Skorokhod's theorem for random walks
 
 Let `ρ_n` be laws on `ℝ` and `k_n → ∞` integers such that the sum of `k_n` independent draws from
 `ρ_n` converges in law to `ν`, and let `X^n` be the step path of the walk with steps of law `ρ_n`
-at speed `k_n`, `t ↦ S_{⌊k_n t⌋}`. Prove three statements, none of which presupposes a law on
+at speed `k_n`, `t ↦ S_{⌊k_n t⌋}`. Prove four statements, none of which presupposes a law on
 `D` with time-one law `ν`:
 
 - `isTightMeasureSet_stepPath_levy`: the laws of the `X^n` are tight in `D([0,∞);ℝ)`;
@@ -989,6 +991,9 @@ at speed `k_n`, `t ↦ S_{⌊k_n t⌋}`. Prove three statements, none of which p
   probability space) with `X_1 ∼ ν` and every finite set `J` of times, `(X^n_t)_{t∈J}` converges in
   law to `(X_t)_{t∈J}`; such an `X` exists once `ν` is known to be infinitely divisible
   (`exists_isLevyProcessInLaw_map_one_eq`, below);
+- `isInfinitesimalArray_of_tendstoInDistribution_iid`: the i.i.d. rows form an infinitesimal array
+  in the sense of InfinitelyDivisibleLawsAndTriangularArrays §5.1, that is, `ρ_n → δ_0` (Kallenberg,
+  Lemma 7.3, p. 149; for bounded `k_n` it fails, as the supplier contract below shows);
 - `tendstoInDistribution_stepPath_levy`: `ν` is infinitely divisible, and `X^n` converges in law
   in `D([0,∞);ℝ)` to every law `Q` on `D` under which the coordinate process is a Lévy process
   with law `ν` at time `1`; 4.4 shows, from the first two statements, that exactly one such `Q`
@@ -1011,10 +1016,9 @@ exponents and triplet predicates in the proof.
 
 Route:
 
-1. The rows are infinitesimal (InfinitelyDivisibleLawsAndTriangularArrays, Examples of Layer 4,
-   for i.i.d. rows of lengths `k_n → ∞` with converging sums; the hypothesis `hk` supplies the
-   growth), so `ν` is infinitely divisible by its §5.2
-   (`isInfinitelyDivisible_of_tendstoInDistribution`), with a triplet `T` of exponent `ψ` (§3.2);
+1. The rows are infinitesimal (`isInfinitesimalArray_of_tendstoInDistribution_iid`, above), so `ν`
+   is infinitely divisible by InfinitelyDivisibleLawsAndTriangularArrays §5.2
+   (`isInfinitelyDivisible_of_tendstoInDistribution`), with a triplet `T` of exponent `ψ` (its §3.2);
    LevyProcesses 1.2 gives the characteristic functions at each time for a process with triplet
    `T`.
 2. Marginals (`tendstoInDistribution_stepPath_eval_levy`). Only countably many levels `c > 0` have
@@ -1054,8 +1058,8 @@ Route:
   converge trivially, to a law that is not infinitely divisible (it has bounded support and is not
   a point mass, InfinitelyDivisibleLawsAndTriangularArrays §2.4).
 
-*Needs:* 2.1, 2.6, 2.7, 4.1; InfinitelyDivisibleLawsAndTriangularArrays §§3.1, 3.2, 3.3, 5.2,
-5.3 and the Examples of Layer 4; LevyProcesses 1.1, 1.2 and 1.4; Mathlib
+*Needs:* 2.1, 2.6, 2.7, 4.1; InfinitelyDivisibleLawsAndTriangularArrays §§3.1, 3.2, 3.3, 5.1,
+5.2 and 5.3; LevyProcesses 1.1, 1.2 and 1.4; Mathlib
 `MeasureTheory.Measure.infinitePi`, `MeasureTheory.Measure.pi`, `MeasureTheory.Measure.ext_of_charFun`.
 
 ### 4.4 Lévy processes as laws on `D`
@@ -1180,8 +1184,8 @@ squares tend to `0` in probability (A78, (9)–(10)), so MartingaleCentralLimitT
 ### Dependencies
 
 Layers 1–3; StochasticCalculus §§1.2, 1.5 (4.2); LevyProcesses 1.1–1.4 (4.3, 4.4);
-InfinitelyDivisibleLawsAndTriangularArrays §§2.1, 3.1, 3.2, 3.3, 5.2, 5.3, 7.3 and the Examples of
-its Layer 4 (4.3–4.5); MartingaleCentralLimitTheorem 1.1, 1.3 (4.6);
+InfinitelyDivisibleLawsAndTriangularArrays §§2.1, 3.1, 3.2, 3.3, 5.1, 5.2, 5.3, 7.3 (4.3–4.5);
+MartingaleCentralLimitTheorem 1.1, 1.3 (4.6);
 MathematicalStatisticsAsymptotic 1.1 (4.1, 4.2); Mathlib product measures, characteristic
 functions, Cramér–Wold, `IsBrownianReal` and Prokhorov's theorem. The Checks of 4.3 also cite
 InfinitelyDivisibleLawsAndTriangularArrays §2.4. The first example
@@ -1345,7 +1349,7 @@ theorem (S57, §5, p. 169).
   space).
 - The triplet: LevyProcesses' `Suggested.lean` states 1.2–1.4 with a verbatim local copy of
   InfinitelyDivisibleLawsAndTriangularArrays' `LevyTriplet`, `LevyTriplet.exponent` and
-  `HasLevyTriplet`. In the prototype, `levyTripletCopy` converts between the two types (4.3).
+  `HasLevyTriplet`. In `Suggested.lean`, `levyTripletCopy` converts between the two types (4.3).
 - 5.1: `IsLevyProcessInLaw.strongMarkov` (Checks of 2.7 only).
 
 ### From TauCetiRoadmap.InfinitelyDivisibleLawsAndTriangularArrays
@@ -1365,10 +1369,11 @@ theorem (S57, §5, p. 169).
   convergence of the summed laws away from `0`, of the summed truncated variances to `truncVar`
   and of the summed truncated means to the drift), with `LevyTriplet.truncVar` and `truncOne`.
 - §7.3: `IsInDomainOfAttraction`.
-- The Examples of Layer 4: for i.i.d. rows of lengths `kₙ → ∞` whose sums converge,
-  infinitesimality follows from tightness of the row sums (Kallenberg, Lemma 7.3, p. 149, for i.i.d.
-  arrays, whose row lengths tend to infinity by the definition on p. 148). The growth of `kₙ` is needed: with one Bernoulli(`½`) draw in every row the
-  sums have a constant, tight law, yet the entries are not infinitesimal.
+- §5.1: `IsInfinitesimalArray`. 4.3 states as a target that i.i.d. rows of lengths `kₙ → ∞` whose
+  sums converge are infinitesimal (Kallenberg, Lemma 7.3, p. 149, for i.i.d. arrays, whose row
+  lengths tend to infinity by the definition on p. 148); that roadmap's Examples of Layer 4 mention
+  the fact. The growth of `kₙ` is needed: with one Bernoulli(`½`) draw in every row the sums have a
+  constant, tight law, yet the entries are not infinitesimal.
 
 ### From TauCetiRoadmap.MartingaleCentralLimitTheorem
 

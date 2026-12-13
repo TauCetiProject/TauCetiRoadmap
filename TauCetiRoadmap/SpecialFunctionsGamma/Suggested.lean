@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.SpecialFunctions.Beta
+public import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 public import TauCeti.MeasureTheory.Integral.Gamma
 public import TauCeti.Analysis.Contour.WorkedExamples.HalfDisc.SineIntegral
 public import TauCeti.Probability.Distributions.Dirichlet.Density
