@@ -35,6 +35,7 @@ body:
         - AffineHeckePolynomialRepresentations
         - AffineLieAlgebras
         - AffineMorseLefschetz
+        - AgeingClassesAndCoherentSystems
         - AlgebraicCircuitsAndValiantsClasses
         - AlgebraicCurves
         - AlgebraicKTheory
@@ -154,7 +155,9 @@ body:
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
         - CharacteristicPolynomialsAndStarComplements
+        - CharacterizationsOfTheNormalLaw
         - ChebyshevSeriesAndRationalApproximation
+        - ChernoffBoundsForBoundedSums
         - ChevalleyGroups
         - ChromaticHomotopyTheory
         - CircleMethodThreePrimes
@@ -218,11 +221,14 @@ body:
         - ConvexLifting
         - ConvolutionLayersAdjointsAndSpectra
         - CooperativeGames
+        - CopulasAndDependenceBounds
+        - CountableMarkovChainErgodicTheoremAndCLT
         - CountableModelCounting
         - CountableStructureSpaces
         - CountableStructureSpacesPartII
         - CountingBundlesAndHallAlgebrasOfCurves
         - CouplingFromThePast
+        - CoverTimeBoundsByEffectiveResistance
         - CriticalDispersiveScattering
         - CrystallineCohomology
         - CrystallineCohomologyPartII
@@ -261,6 +267,7 @@ body:
         - DifferentialGeometry
         - DiffusionODESamplerGuarantee
         - DiffusionReverseStepKLBound
+        - DimensionOfBrownianPaths
         - DimerModelsAndLozengeTilings
         - DiophantineApproximationAndTranscendence
         - DiophantineApproximationAndTranscendencePartII
@@ -405,6 +412,7 @@ body:
         - GaussianIsoperimetryAndClusters
         - GaussianLinearModels
         - GaussianMarkovRandomFieldsAndTheSPDELink
+        - GaussianTailsAndOrthantProbabilities
         - GeneralAlgebraicKTheory
         - GeneralAlgebraicKTheoryPartII
         - GeneralEllipticBoundaryProblems
@@ -578,6 +586,7 @@ body:
         - LieGroupoidsPoisson
         - LieGroupsPartII
         - LieHighestWeightPartII
+        - LindleyRecursionAndQueueRuinDuality
         - LineSystemsAndSwitching
         - LinearAlgebraMethodInCombinatorics
         - LinearAutoencodersAndPCA
@@ -650,6 +659,7 @@ body:
         - MeansMajorizationAndDiscreteInequalities
         - MetaplecticAutomorphicForms
         - MetaplecticAutomorphicFormsPartII
+        - MetastabilityAndCapacitiesOfMarkovChains
         - MinimumCostFlowsAndWeightedBipartiteMatching
         - MixedAndNonconformingFiniteElements
         - MixedHodgeModulesAndIrregularHodgeTheory
@@ -710,9 +720,11 @@ body:
         - NonlinearStabilityOfTimeSteppingSchemes
         - NonnegativePolynomialsAndSumsOfSquares
         - NonordinaryCMSpecialValues
+        - NormalAndPoissonApproximationForDependentSums
         - NumberFieldEnumeration
         - OcneanuRigidity
         - OddOrderTheorem
+        - OddsTheoremAndSecretaryVariants
         - OneStepMethodsForODEs
         - OnlineConvexOptimization
         - OnlineLearningAndLittlestoneDimension
@@ -756,8 +768,10 @@ body:
         - ParabolicAndSpectralGalerkinMethods
         - ParametricApproximationAndModelReduction
         - PartitionFunctionAsymptotics
+        - PatternRacesAndPenneysGame
         - PeckOrdersAndGaussianUnimodality
         - PerfectAndChordalGraphs
+        - PerfectSamplingAndMixingTimes
         - PerfectoidQuotients
         - PerfectoidQuotientsPartII
         - PerfectoidShimuraVarieties
@@ -796,6 +810,7 @@ body:
         - PotentialAutomorphyInfrastructurePartII
         - PotentialGamesAndPriceOfAnarchy
         - PotentialModularityAndCompatibleSystems
+        - PowerSpectraAndWienerKhinchin
         - PresentationsOfMonoidalCategories
         - PrimitiveGroupSocles
         - PrimitivePrimeDivisors
@@ -850,6 +865,7 @@ body:
         - RandomGraphs
         - RandomMatrices
         - RandomProjectionsAndSketching
+        - RandomTelegraphProcess
         - RandomTessellations
         - RandomWalkFluctuationTheory
         - RandomWalksOnFiniteGroups
@@ -866,6 +882,7 @@ body:
         - RealSemisimpleLieGroups
         - RealSurfacePeriodIndex
         - RealVariableHarmonicAnalysis
+        - RealZerosOfRandomPolynomials
         - ReductiveGroups
         - ReductiveGroupsPartII
         - ReductiveGroupsPartIII
@@ -898,6 +915,7 @@ body:
         - RuinTheory
         - RungeKuttaOrderTheoryAndBSeries
         - RungePhenomenonAndLebesgueConstants
+        - RuntimeAnalysisOfEvolutionaryAlgorithms
         - SNumbers
         - SamplingAndDiscreteFourierAnalysis
         - SatisfiabilityComplexity
@@ -933,6 +951,7 @@ body:
         - ShimuraVarieties
         - ShimuraVarietiesPartII
         - ShortGRH
+        - ShotNoiseAndCampbellTheorem
         - SidonSetsAndLinearEquations
         - SiegelModularForms
         - SieveMethodsAndPrimePatterns
@@ -951,6 +970,7 @@ body:
         - SolidAnalyticRings
         - SolitaryWavesAndBlowUp
         - SpanningTreesAndShortestPaths
+        - SpatialCoxAndClusterProcesses
         - SpatialLinearPredictionAndLikelihood
         - SpatialPointProcessFoundations
         - SpecialFunctionsAffineHeisenbergGroups
@@ -998,6 +1018,7 @@ body:
         - StableLevyTrees
         - StableLocalLimitTheorems
         - StablePeriodicCurved
+        - StablePopulationTheory
         - StableReduction
         - StableReductionPartII
         - StableRegularity
