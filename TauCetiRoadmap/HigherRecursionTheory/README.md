@@ -1036,8 +1036,9 @@ Prove (Moschovakis, *Descriptive Set Theory*, 2H.5): an analytic subset of a Pol
 Baire property, and hence so does a coanalytic one. Write `A = π[F]` for a closed
 `F ⊆ X × (ℕ → ℕ)` and `A_s = π[F ∩ (X × N_s)]`, so that `A_s = ⋃ᵢ A_{s⌢i}`.
 
-First prove the *envelope lemma*, for an arbitrary `B ⊆ X` and a countable base of `X`: let `U`
-be the union of the basic open sets `V` with `B ∩ V` meagre, and `B^* = (X ∖ U) ∪ (B ∩ U)`. Then:
+First prove the *envelope lemma* (compare Moschovakis, *Descriptive Set Theory*, 2H.4), for an
+arbitrary `B ⊆ X` and a countable base of `X`: let `U` be the union of the basic open sets `V`
+with `B ∩ V` meagre, and `B^* = (X ∖ U) ∪ (B ∩ U)`. Then:
 
 - `B ∩ U` is meagre, as a countable union of the meagre sets `B ∩ V`; so `B^*` has the Baire
   property, as a closed set together with a meagre one, and `B ⊆ B^*`;
@@ -1453,7 +1454,7 @@ Outside this roadmap:
 | §§7.1–7.2 Harrison orders | Marks Lemma 2.9, Thm 2.10; Marker 10.17; Montalbán VI.6 |
 | §§7.3–7.4 classification | Montalbán VI.7, VI.11; Marker 11.12 |
 | §§8.1–8.2 Gandy–Harrington | Marks Def. 3.8, Ex. 3.9, 3.16, 3.30 |
-| §8.3 Baire property | Moschovakis DST 2H.5 |
+| §8.3 Baire property | Moschovakis DST 2H.4, 2H.5 |
 | §8.4 coanalytic Silver | Marks Thm 3.24 and section 3.5 |
 | §§9.1–9.2 computable infinitary logic | Montalbán III.1–III.7, V.1, V.5–V.9, V.16 |
 | §9.3 Barwise–Kreisel | Marker Lemma 11.8, Cor. 11.9 (p. 137); Montalbán Obs. III.4, VI.22–VI.23 |
@@ -1467,7 +1468,7 @@ Outside this roadmap:
   Illinois at Chicago, Fall 2013.
 - A. Marks, *Effective descriptive set theory* (lecture notes, 2024-08-21).
 - A. Montalbán, *Computable Structure Theory: Beyond the Arithmetic* (draft, 2025-04-22).
-- Y. N. Moschovakis, *Descriptive Set Theory*, 2nd edition, AMS, 2009: 2H.5, 3B, 3D.14.
+- Y. N. Moschovakis, *Descriptive Set Theory*, 2nd edition, AMS, 2009: 2H.4, 2H.5, 3B, 3D.14.
 - Y. N. Moschovakis, "Hyperarithmetical sets" (survey, author's version of 2016-11-09).
 - M. Nadel, "Scott sentences and admissible sets", *Annals of Mathematical Logic* 7 (1974),
   267–294.
