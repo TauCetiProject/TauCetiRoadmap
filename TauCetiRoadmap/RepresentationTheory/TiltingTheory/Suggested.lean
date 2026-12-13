@@ -4,7 +4,7 @@ public import Mathlib
 public import TauCeti.Algebra.Homology.DerivedCategory.Bounded.Basic
 public import TauCeti.CategoryTheory.AlmostSplit.Basic
 public import TauCeti.CategoryTheory.Exact.ExtOrthogonal
-import TauCeti.Algebra.Module.LinearMap.Finite
+import TauCeti.RingTheory.Noetherian.LinearMap
 
 /-!
 # Tilting theory: target signatures
@@ -208,7 +208,7 @@ theorem isNoetherianRing_opEnd (R : Type u) [CommRing R] [IsArtinianRing R]
   change IsNoetherianRing (Module.End A T.obj)ᵐᵒᵖ
   let : Module.Finite A T.obj := T.property
   let : Module.Finite R T.obj := Module.Finite.trans A T.obj
-  let : Module.Finite R (Module.End A T.obj) := .linearMap_of_isNoetherian
+  let : Module.Finite R (Module.End A T.obj) := inferInstance
   exact IsNoetherianRing.of_finite R _
 
 /-- T3.3: the bounded triangle equivalence in the tensor direction carries the regular

@@ -431,7 +431,7 @@ Mathlib has no Ostrowski numeration, no Denjoy–Koksma inequality and no discre
 
 ### From Tau Ceti
 
-In `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions.lean`, which is in Tau Ceti
+In `TauCeti/NumberTheory/DiophantineApproximation/ContinuedFractions/Basic.lean`, which is in Tau Ceti
 at the roadmap's pin:
 
 - `Real.den_convergent`, `Real.abs_sub_convergent_le` (`|ξ − ξ.convergent n| ≤ 1/(q_n q_{n+1})`,
