@@ -641,7 +641,7 @@ The generic tensor/equivariantization constructions of 0.1–0.4 precede these
 conditional VOA applications. Sources: HKL 3.2 proof, (3.13)–(3.17),
 Remark 3.3 and Theorems 3.4–3.5.
 
-**Owned superalgebra and twisted-field carriers.** Layer 4 owns the following definitions and the comparisons with the VOA supplier's Layer 1 module carriers and Layers 7–9 tensor/analytic structure. They are targets on actual objects and fields, not assumed external types. Following McRae, arXiv:1910.13226, Definitions 4.1, 4.3 and 4.6, define a vertex operator superalgebra A as a superspace A=A₀⊕A₁ with a compatible half-integer conformal grading A=⊕_(r∈½ℤ) A_(r), finite-dimensional weight pieces and vanishing pieces for sufficiently negative r, an even field Y(a,x)b=Σ_(n∈ℤ) a_n b x^(−n−1), and even vacuum 1∈A_(0) and conformal vector ω∈A_(2). Require lower truncation Y(a,x)b∈A((x)), vacuum and creation, the all-state super Jacobi identity with sign (−1)^(|a||b|), the Virasoro relations with central charge c and L(0)-weight decomposition, and the L(−1)-derivative identity. Parity and conformal weight are distinct compatible gradings: do not impose A_i=⊕_(r∈i/2+ℤ) A_(r). Define the parity automorphism P_A=id_(A₀)⊕(−id_(A₁)). An automorphism preserves parity, vacuum, conformal vector and every field coefficient; it therefore preserves conformal weights.
+**Owned superalgebra and twisted-field carriers.** Layer 4 owns the following definitions and the comparisons with the VOA supplier's Layer 1 module carriers and Layers 7–9 tensor/analytic structure. They are targets on actual objects and fields, not assumed external types. The vertex operator superalgebra and g-twisted-module definitions belong with the Layer 0 and Layer 1 definitions of VertexOperatorAlgebrasAndTensorCategories; this Layer 4 specifies and owns their construction and comparisons for the present route. Following McRae, arXiv:1910.13226, Definitions 4.1, 4.3 and 4.6, define a vertex operator superalgebra A as a superspace A=A₀⊕A₁ with a compatible half-integer conformal grading A=⊕_(r∈½ℤ) A_(r), finite-dimensional weight pieces and vanishing pieces for sufficiently negative r, an even field Y(a,x)b=Σ_(n∈ℤ) a_n b x^(−n−1), and even vacuum 1∈A_(0) and conformal vector ω∈A_(2). Require lower truncation Y(a,x)b∈A((x)), vacuum and creation, the all-state super Jacobi identity with sign (−1)^(|a||b|), the Virasoro relations with central charge c and L(0)-weight decomposition, and the L(−1)-derivative identity. Parity and conformal weight are distinct compatible gradings: do not impose A_i=⊕_(r∈i/2+ℤ) A_(r). Define the parity automorphism P_A=id_(A₀)⊕(−id_(A₁)). An automorphism preserves parity, vacuum, conformal vector and every field coefficient; it therefore preserves conformal weights.
 
 For every finite-order such automorphism g, choose the source logarithm η with exp(2πiη)=g: on the eigenspace with eigenvalue exp(2πiα), take the unique 0≤α<1, with α∈(1/N)ℤ when g^N=id. Define a strongly-graded generalized g-twisted A-module W to be a complex-weight-graded superspace W=⊕_(h∈ℂ) W_[h], compatible with parity, with an even field
 
@@ -976,8 +976,10 @@ Use existing Representation and group algebra APIs for Rep_k(G).
   The selected route retains real h_a+ℤ weight supports and its exact
   three-variable convergence premise.
 - [McRae] R. McRae, *Twisted modules and G-equivariantization in
-  logarithmic conformal field theory*, arXiv:1910.13226:
-  Assumption 3.1, Theorems 3.3, 4.14–4.15 and 4.17, Remark 4.16.
+  logarithmic conformal field theory*, arXiv:1910.13226v2:
+  §§2.1 and 2.3, Definitions 2.1, 2.3, 2.6, 4.1, 4.3 and 4.6;
+  Assumption 3.1, Theorems 3.3, 4.14–4.15 and 4.17,
+  Propositions 4.11 and 4.13, and Remark 4.16.
 - [McRae compact] R. McRae, *On the tensor structure of modules for compact
   orbifold vertex operator algebras*, arXiv:1810.00747v5:
   Assumptions 3.1/4.2, Theorem 3.2, Corollary 4.8, Proposition 4.15.
