@@ -5,7 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import Mathlib
 import TauCeti.LinearAlgebra.Basis.Filtration
 import TauCeti.Algebra.Lie.LowerCentralSeries
-import TauCeti.Algebra.Lie.Heisenberg
+import TauCeti.Algebra.Lie.Heisenberg.Basic
 
 /-!
 # Heights, filtrations and adapted bases of nilpotent Lie algebras: target signatures

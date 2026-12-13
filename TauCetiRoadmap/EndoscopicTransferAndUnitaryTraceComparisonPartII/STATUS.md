@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"EndoscopicTransferAndUnitaryTraceComparisonPartII","to_sha":"b8a530d2d3fb062f4c05a3e895534b31f477cb63","ts":"2026-12-12T23:08:36Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"split carrier, unitary descent of invariants, regular semisimplicity and torus stabilizer, scheme-level torsor and kernel isomorphism, fibre integration and orbital integrals (0.6-0.9)","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"}],"readme_sha":"15af9c9c6faa2a34ce34f572fa0d4675bc7590f4826d86249d3d85a1f890eedc","roadmap":"EndoscopicTransferAndUnitaryTraceComparisonPartII","to_sha":"b8a530d2d3fb062f4c05a3e895534b31f477cb63"}-->
+# Status: EndoscopicTransferAndUnitaryTraceComparisonPartII
+
+This file documents the status of the EndoscopicTransferAndUnitaryTraceComparisonPartII roadmap up until `b8a530d` (2026-12-12T23:08:36Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Only Layer 0 has begun. Its algebraic part is now largely in place: the off-diagonal representation, the two contractions, the invariant computation in split coordinates, the block characteristic polynomial identity, and the contraction torsor with its stabilizer comparison on points. Regular semisimplicity, the descent of the invariant quotients, fibre integration and orbital integrals are not done, and nothing has landed for Layers 1–5.
+
+### Named results
+
+- **The block characteristic polynomial identity** — when W₁ and W₂ have equal dimension, the off-diagonal block δ(X) = [[0, X], [−X^τ, 0]] has characteristic polynomial charpoly r₁(X)(T²) ([`charpoly_offDiagonalBlock`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/FriedbergJacquet/Charpoly.html#TauCeti.FriedbergJacquet.charpoly_offDiagonalBlock)); away from characteristic 2 it follows that δ(X) has separable characteristic polynomial exactly when r₁(X) does and is invertible ([`separable_charpoly_offDiagonalBlock_iff`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/FriedbergJacquet/Charpoly.html#TauCeti.FriedbergJacquet.separable_charpoly_offDiagonalBlock_iff)).
+- **The contraction torsor** — for invertible X, the orbit map u ↦ Xu is a bijection from U(W₂) onto the invertible maps with the same contraction, so U(W₂) acts freely and transitively on each fibre of r₁ over the invertible locus ([`leftContractionFiberEquiv`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/FriedbergJacquet/ContractionTorsor.html#TauCeti.FriedbergJacquet.leftContractionFiberEquiv)).
+- **The image of the contraction** — an invertible self-adjoint y = −a⁻¹ is r₁ of an invertible map exactly when h₁ twisted by a is equivalent to h₂, which is the description of Ω(W₁, W₂) in §0.5 ([`exists_leftContraction_eq_neg_symm_iff_equivalent`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/FriedbergJacquet/ContractionTorsor.html#TauCeti.FriedbergJacquet.exists_leftContraction_eq_neg_symm_iff_equivalent)).
+- **Stabilizers are centralizers** — projection to the first factor identifies the stabilizer H_X of an invertible X in U(W₁) × U(W₂) with the centralizer of r₁(X) in U(W₁), with inverse t ↦ (t, X⁻¹tX) ([`stabilizerEquivStabilizerLeftContraction`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/FriedbergJacquet/ContractionTorsor.html#TauCeti.FriedbergJacquet.stabilizerEquivStabilizerLeftContraction)).
+- **The invariant quotient in split coordinates** — over an infinite field, a polynomial function on pairs (A, B) is invariant under (g, h)·(A, B) = (gAh⁻¹, hBg⁻¹) exactly when it is the pullback along −AB of a conjugation invariant ([`mem_invariants_iff_exists_contractionPullback`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/FriedbergJacquet/SplitInvariants.html#TauCeti.FriedbergJacquet.Split.mem_invariants_iff_exists_contractionPullback)).
+
+### Notable definitions and infrastructure
+
+- **The adjoint between two hermitian spaces**: [`signedHermitianHomAdjoint`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/SesquilinearForm/SignedHermitianSpace/Basic.html#TauCeti.signedHermitianHomAdjoint) gives X^τ for X between different signed hermitian spaces. Every contraction formula depends on it.
+- **The signed contractions**: [`leftContraction`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/FriedbergJacquet/SymmetricRepresentation.html#TauCeti.FriedbergJacquet.leftContraction) is r₁ and [`rightContraction`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/FriedbergJacquet/SymmetricRepresentation.html#TauCeti.FriedbergJacquet.rightContraction) is r₂, self-adjoint, with the equivariance laws of §0.2 and δ(X)² = diag(r₁(X), r₂(X)). They are the bridge every later layer crosses.
+- **The twist of a hermitian form**: [`twist`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/SesquilinearForm/SignedHermitianSpace/Twist.html#TauCeti.SignedHermitianSpace.twist) replaces h by (v, w) ↦ h(v, aw) for self-adjoint invertible a. It is what lets the image Ω(W₁, W₂) be stated as an isometry condition on forms.
+
+### Roadmap coverage
+
+Layer 0 is partial. §§0.1–0.2 are in place for signed hermitian spaces, but the split carrier for E = F × F from MetaplecticAutomorphicForms does not appear in the tree. §0.3 is done in split coordinates over an infinite field; the descent to the unitary groups and the identification of the conjugation quotient with characteristic-polynomial coefficients are not. §0.4 has the characteristic polynomial identity and the separability criterion, but no definition of regular semisimple orbits, no equivalence with r₁(X) being regular semisimple and invertible, and no rank-n stabilizer torus. §0.5 is done on F-points (free transitive fibres, the image Ω, the stabilizer isomorphism); the torsor as a morphism of F-varieties and the kernel isomorphism D(H_X, U(W₁) × U(W₂); F) ≅ D(T_r₁(X), U(W₁); F) are not. §§0.6–0.9 are untouched. Layers 1–5 are untouched: the tree holds nothing for relative endoscopic data, the Hermitian spherical module, Hironaka's transform or the fundamental lemmas.
+
+## The frontier
+
+- **Regular semisimplicity (§0.4)**: define closed regular orbits and prove that X is regular semisimple exactly when r₁(X) is invertible and regular semisimple, with a rank-n torus as stabilizer. The separability criterion supplies the invertibility half; the rest needs EndoscopicTransferAndUnitaryTraceComparison §1.17.
+- **The kernel isomorphism (§0.5)**: for regular semisimple X, transport D(H_X, U(W₁) × U(W₂); F) to D(T_r₁(X), U(W₁); F) through the stabilizer isomorphism, compatibly with inv and with rational orbits in a stable class. It waits on regular semisimplicity.
+- **Descent of the invariant quotients (§0.3)**: carry the split-coordinate computation down to U(W₁) × U(W₂) and identify the quotient with the nonleading coefficients of charpoly r₁(X). This needs SchemeAndStackFoundations §1.24 and EndoscopicTransferAndUnitaryTraceComparison §3.3.
+- **Fibre integration and orbital integrals (§§0.6–0.9)**: local analytic sections, the pushforward r_!, relative orbital integrals and RO(f, X) = Orb(r_!f, r₁(X)). These need the quotient measures of AdelicAlgebraicGroups §2.2 and the analytic charts of ReductiveGroupsPartII.
+- **The split carrier (§0.1)**: the E = F × F model, where the adjoint exchanges (A, B) and (B, A), is not visible yet. Layer 1 needs it wherever the étale setting includes the split algebra.

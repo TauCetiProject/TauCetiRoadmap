@@ -11,7 +11,7 @@ import Mathlib.Algebra.ContinuedFractions.Computation.Basic
 import Mathlib.NumberTheory.DiophantineApproximation.Basic
 import Mathlib.Algebra.Order.Floor.Ring
 import TauCeti.NumberTheory.DiophantineApproximation.BadlyApproximable
-import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions
+import TauCeti.NumberTheory.DiophantineApproximation.ContinuedFractions.Basic
 
 /-!
 # Discrepancy of irrational rotations: target signatures

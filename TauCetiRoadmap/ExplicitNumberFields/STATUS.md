@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"ExplicitNumberFields","to_sha":"b8a530d2d3fb062f4c05a3e895534b31f477cb63","ts":"2026-12-12T23:08:36Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"class-number lemma h ≤ Σ τ_n(m) for admissible b; Π_K(S), Λ_S and the Euler-factor identification; 0.4, 0.4a, 0.5, 0.6","state":"partial"},{"id":"Layer 1","remaining":"Rademacher's convexity bound for ζ_K and the explicit digamma and trigamma series remainder bounds","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"e94b44c65543c48b5b889b8fef725e41de643d0971971ab3e91d85733b507b98","roadmap":"ExplicitNumberFields","to_sha":"b8a530d2d3fb062f4c05a3e895534b31f477cb63"}-->
+# Status: ExplicitNumberFields
+
+This file documents the status of the ExplicitNumberFields roadmap up until `b8a530d` (2026-12-12T23:08:36Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** All of the work so far is in Layer 0, plus one ingredient of Layer 1. In Layer 0, the Minkowski constant and the real Minkowski bound (0.1) are done, as are the Nicolas–Tenenbaum bound (0.3) and the pointwise bounds on local Euler factors (0.2). Still missing there are the class-number lemma in its divisor-sum form, the Euler-factor products, and everything from 0.4 onward. Searches of the documentation find none of the named targets of Layers 2–7.
+
+### Named results
+
+- **Minkowski's bound for ideal classes** — every ideal class contains a nonzero integral ideal of norm at most b_K = μ_K √d ([`exists_ideal_of_absNorm_le_minkowskiClassBound`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/ClassNumber/Minkowski.html#ClassGroup.exists_ideal_of_absNorm_le_minkowskiClassBound)), and 1 ≤ b_K ≤ √d ([`minkowskiClassBound_le_sqrt_abs_discr`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/ClassNumber/Minkowski.html#TauCeti.NumberField.minkowskiClassBound_le_sqrt_abs_discr)), so √d is an admissible bound.
+- **Minkowski's bound as an ideal count** — the class number is at most the number of nonzero integral ideals of norm at most x, for every x ≥ b_K ([`classNumber_le_card_idealsLE`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/ClassNumber/Minkowski.html#TauCeti.NumberField.classNumber_le_card_idealsLE)).
+- **The Nicolas–Tenenbaum bound** — for real x ≥ 1, Σ_{m ≤ x} τ_{k+1}(m) ≤ (x/k!)(log x + k)^k, in exactly the form 0.3 asks for ([`sum_Ioc_zeta_pow_le_div_factorial_mul_log_add_pow`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ArithmeticFunction/DivisorBounds.html#ArithmeticFunction.sum_Ioc_zeta_pow_le_div_factorial_mul_log_add_pow)).
+- **The local Euler-factor bound** — at a rational prime, Π_K(p) ≤ (p/(p−1))ⁿ ([`localEulerFactorAtOne_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/LocalEulerFactor/Bounds.html#TauCeti.NumberField.localEulerFactorAtOne_le)), with equality exactly at completely split primes ([`localEulerFactorAtOne_eq_pow_iff`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/LocalEulerFactor/Bounds.html#TauCeti.NumberField.localEulerFactorAtOne_eq_pow_iff)).
+- **Minkowski's generation theorem** — the classes of prime ideals of norm at most any B ≥ b_K generate the class group ([`closure_classGroupMk_image_absNorm_le_eq_top`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/ClassNumber/Minkowski.html#TauCeti.NumberField.closure_classGroupMk_image_absNorm_le_eq_top)).
+
+### Notable definitions and infrastructure
+
+- **The Minkowski constant and the real Minkowski bound** — μ_K = (4/π)^{r₂} n!/nⁿ ([`minkowskiConstant`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/ClassNumber/Minkowski.html#TauCeti.NumberField.minkowskiConstant)) and b_K = μ_K √d ([`minkowskiClassBound`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/ClassNumber/Minkowski.html#TauCeti.NumberField.minkowskiClassBound)). Because μ_K ≤ 1, Layer 5 can replace b_K by √d.
+- **The local Euler factor at s = 1** — Π_K(p), the product of (1 − N𝔭⁻¹)⁻¹ over the height-one primes containing p ([`localEulerFactorAtOne`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/LocalEulerFactor/Basic.html#TauCeti.NumberField.localEulerFactorAtOne)). It now has its lower bound 1, its values over ℚ and at split and inert primes, and the 2-adic normalisation Π_K(2)/2ⁿ ≤ 1. Louboutin's residue bounds in Layer 3 use these values, notably the factor at 2.
+
+### Roadmap coverage
+
+Layer 0 is partial. Sub-layer 0.1 is done. In 0.2, the single-prime statements are done except the inert criterion at 2; the products Π_K(S) and Λ_S and the identification with ζ_K's Euler factor are not there. In 0.3, the Nicolas–Tenenbaum bound is done, but the class-number lemma exists only in its ideal-count form at b ≥ b_K. Nothing was found for the CM-field character and relative class number (0.4), the continued Euler product of an abelian field (0.4a), the predicates of 0.5, or the least primitive roots g(m) and ĝ(m) of 0.6. Layer 1 is partial only in a narrow sense. The tree has Gauss's series for ψ and ψ′ ([`hasSum_gaussSeries`](https://taucetiproject.org/docs/TauCeti/Analysis/SpecialFunctions/Gamma/GaussSeries.html#Complex.hasSum_gaussSeries) among them), which are the series identities of 1.1a. It does not have the explicit remainder bounds or Rademacher's convexity bound for ζ_K. Layers 2–7 are untouched: searches for Widmer's and Debaene's counts, Friedman's and Stark's residue bounds, Bordellès' bound, least primitive roots and the Garcia–Lee Mertens theorems found nothing.
+
+## The frontier
+
+- **The class-number lemma in divisor-sum form** — h_K ≤ Σ_{m ≤ b} τ_n(m) for every admissible b. The injection into ideals of norm at most b has to be restated for an arbitrary admissible b. The coefficient bound a_K(m) ≤ τ_n(m) of AnalyticNumberTheoryPartI §2.15a is not in the tree; only the weaker a_K(m) ≤ τ(m)ⁿ is ([`dedekindZetaCoeff_le_card_divisors_pow`](https://taucetiproject.org/docs/TauCeti/NumberTheory/EffectiveBounds/IdealCount/NormFiber.html#TauCeti.dedekindZetaCoeff_le_card_divisors_pow)).
+- **Bordellès' regulator-free bound** — h_K ≤ (2^{n−1}/(n−1)!) √d (log d)^{n−1} in 5.3. With the lemma above at b = √d, the other inputs are in place: the Nicolas–Tenenbaum bound, b_K ≤ √d, and Mathlib's `abs_discr_ge'`.
+- **The rest of the local Euler factors** — the inert criterion at 2, the products Π_K(S) and Λ_S with their lower bound 1, and the identification of Π_K(p) with ζ_K's Euler factor at s = 1. The last one needs the Euler product of LFunctions Layer 3.
+- **Layer 1** — the explicit remainders |ψ(z) − D_N(z)| ≤ |z − 1|/(N − 1 + a) and |ψ′(z) − T_N(z)| ≤ 1/(N − 1 + a), and Rademacher's bound as the instance of ExplicitZetaBounds §3.2 at `dedekindZetaData K`.
+- **The rest of Layer 0** — η_K, `relativeClassNumber` with h_{K⁺} ∣ h_K, and the relative class-number formula, which need ClassFieldTheory Layer 13's Hilbert class field. The predicates of 0.5 and the least primitive roots of 0.6 need only definitions; 0.6 can reuse Tau Ceti's least primitive root modulo p².

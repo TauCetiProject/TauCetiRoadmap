@@ -1,0 +1,12 @@
+# Progress log: AnalyticCombinatoricsSingularityAnalysis
+
+An append-only record of what landed on the AnalyticCombinatoricsSingularityAnalysis roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"aed4a87485120c754df0cf876e36839b6a9bf601","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#14078"],"roadmap":"AnalyticCombinatoricsSingularityAnalysis","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+## AnalyticCombinatoricsSingularityAnalysis: 2026-12-08 to 2026-12-08 (`aed4a87` to `d5573ad`)
+
+The roadmap's first layer is in place. A single pull request (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/14078) defines the Δ-domain [`deltaDomain`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.deltaDomain). It is the disc of radius `R` with a closed sector of half-opening `φ` cut out at the vertex `1`, as in Flajolet–Sedgewick's Definition VI.1. The pull request also defines its rotated and rescaled copy at a point `ζ`, [`deltaDomainAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.deltaDomainAt). The headline is [the basic geometry of Δ-domains](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.deltaDomain_basic): for `0 ≤ φ ≤ π/2` and `R ≥ 1`, `Δ(φ, R)` is open, star-shaped about `0`, contains the open unit disc and has `1` in its closure. That is exactly the statement the roadmap asks for.
+
+Around it sits the API that the later contour arguments will need. There is monotonicity in the angle and the radius, and a description of membership as a strict inequality against a closed cone, which makes openness a matter of continuity. The degenerate cases are recorded explicitly: the domain is empty once `φ ≥ π`, and for negative `φ` it is a punctured disc that is not star-shaped. The translation between the domain at `ζ` and the domain at `1` is set up too, through [`mul_mem_deltaDomainAt_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.mul_mem_deltaDomainAt_iff), and that rescaling is how a function on one is moved to the other. No work on the standard scale, the transfer theorems or Hayman's method has started yet.

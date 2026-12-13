@@ -1,15 +1,15 @@
-<!--tauceti-status:v1 {"roadmap":"HopfRinow","to_sha":"aa6e43e14b2556add36c8149e543f059a45926d3","ts":"2026-11-13T23:20:12Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"}],"readme_sha":"8e6b010eab9c03760610b1d366e816d1e1aabbee9a8c045d599e352ec581c6d1","roadmap":"HopfRinow","to_sha":"aa6e43e14b2556add36c8149e543f059a45926d3"}-->
+<!--tauceti-status:v1 {"roadmap":"HopfRinow","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2","ts":"2026-12-06T15:09:54Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"}],"readme_sha":"8e6b010eab9c03760610b1d366e816d1e1aabbee9a8c045d599e352ec581c6d1","roadmap":"HopfRinow","to_sha":"742227b84b65fb35df3f828fd5a8566f4ad4efd2"}-->
 # Status: HopfRinow
 
-This file documents the status of the HopfRinow roadmap up until `aa6e43e` (2026-11-13T23:20:12Z). There may have been subsequent updates.
+This file documents the status of the HopfRinow roadmap up until `742227b` (2026-12-06T15:09:54Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** All five layers and both worked examples are complete, including the Hopf–Rinow equivalence and the nondegenerate Levi-Civita theory for metric families. No required layer remains partial or untouched; the full smoothness theorem for bare metric isometries remains outside the completed specification.
+**At a glance.** All five layers and both worked examples are complete, including the Hopf–Rinow equivalence and the nondegenerate Levi-Civita theory for metric families. Nothing the roadmap requires is partial or untouched; the only open item is a Myers–Steenrod smoothness theorem for bare metric isometries, which the README places outside its scope.
 
 ### Named results
 
@@ -23,12 +23,13 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 - The **nondegenerate Levi-Civita connection** covers indefinite signatures: the Koszul construction is torsion-free, metric compatible, unique and smooth, with naturality and restriction to open submanifolds ([`TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/VectorBundle/CovariantDerivative/LeviCivita/Nondegenerate/Existence.html#TauCeti.Manifold.ContMDiffNondegenerateMetric.leviCivitaConnection)).
 - The **exponential map** comes from maximal geodesics of the smooth spray; its open star-shaped domain and local inverse provide normal coordinates ([`TauCeti.Manifold.riemannianExp`](https://taucetiproject.github.io/TauCeti/docs/TauCeti/Geometry/Manifold/Riemannian/Geodesic/Exponential.html#TauCeti.Manifold.riemannianExp)).
-- **Compact confinement of integral curves** gives existence for all time, extending the completeness machinery beyond the geodesic spray to general flows ([`maximalIntegralCurveInterval_eq_univ_of_isCompact_of_mapsTo`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/IntegralCurve/Maximal.html#maximalIntegralCurveInterval_eq_univ_of_isCompact_of_mapsTo)).
+- The **velocity of a curve within a parameter set** is the section through which the geodesic predicate is stated; it reduces to the ordinary derivative within the set for curves in a normed space and obeys chain rules, so velocity arguments can be moved between charts and model spaces ([`TauCeti.Manifold.curveVelocityWithin`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/MFDeriv/Curve.html#TauCeti.Manifold.curveVelocityWithin)).
 
 ### Roadmap coverage
 
-**Layers 0–4 are done.** Layer 0 reconciles piecewise-C¹ and C¹ distance, including corner smoothing, open-submanifold restriction, regular arc-length reparametrization and length limits. Layer 1 supplies the spray, smooth flow, maximal intervals and exponential map, together with the nondegenerate connection's existence, uniqueness, regularity, restriction, naturality, joint family regularity and parameter-curve variation formula. Layer 2 supplies normal neighbourhoods, the Gauss lemma, minimizing rigidity and energy criticality. Layer 3 proves the full equivalence and existence of minimizing segments. Layer 4 supplies the compactness corollary, metric length/geodesic-space interfaces and transport by smooth Riemannian isometries. The Euclidean and incomplete open-unit-ball examples are established.
+**Layers 0–4 are done.** Layer 0 reconciles piecewise-C¹ and C¹ distance, including corner smoothing, open-submanifold restriction, regular arc-length reparametrization and length limits. Layer 1 supplies the spray, smooth flow, maximal intervals and exponential map, together with the nondegenerate connection's existence, uniqueness, regularity, restriction, naturality, joint family regularity and parameter-curve variation formula. Layer 2 supplies normal neighbourhoods, the Gauss lemma, minimizing rigidity and energy criticality. Layer 3 proves the full equivalence and existence of minimizing segments. Layer 4 supplies the compactness corollary, metric length/geodesic-space interfaces, geodesic rays on complete noncompact manifolds and transport by smooth Riemannian isometries. The Euclidean and incomplete open-unit-ball examples are established.
 
 ## The frontier
 
-- **Myers–Steenrod smoothness** — a distance-preserving bijection has not been shown here to be a smooth Riemannian isometry; this is a separate milestone beyond the README's requirements, although radial transport is available for minimizing segments into a complete target, subject to a target normal-neighbourhood bound ([`Isometry.apply_riemannianExp_smul`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Isometry/Radial.html#Isometry.apply_riemannianExp_smul)).
+- **Myers–Steenrod smoothness** — a distance-preserving bijection has not been shown here to be a smooth Riemannian isometry; the README names this as a separate milestone beyond its requirements. Radial transport is available for minimizing segments into a complete target, subject to a target normal-neighbourhood bound ([`Isometry.apply_riemannianExp_smul`](https://taucetiproject.org/docs/TauCeti/Geometry/Manifold/Riemannian/Isometry/Radial.html#Isometry.apply_riemannianExp_smul)).
+- **First variation of length at singular curves** — the length formula is proved only for a C² family whose central curve has nonzero velocity throughout the interval; curves with stationary points are not covered.
