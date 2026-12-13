@@ -1366,8 +1366,10 @@ reviewers, can act on it without guessing.
   included), quantum computing, mathematical biology, finance and insurance, economics and game
   theory, theoretical computer science, machine learning, statistics (spatial statistics included),
   continuous optimization and control, sampling algorithms, queueing and reliability, coding and
-  information theory, or music theory leaves the key out. Workers that choose a roadmap for
-  themselves choose among the core ones unless their operator asks for all of them; a worker
+  information theory, or music theory leaves the key out; it never says `core = false`. The area is
+  what the roadmap builds, not its topic class: a `math.PR` roadmap on queues leaves the key out,
+  and a `math.OC` roadmap on optimal transport or convex duality has it. Workers that choose a
+  roadmap for themselves choose among the core ones unless their operator asks for all; a worker
   pinned to a roadmap, or given a target list or umbrella that names it, works on it either way.
 - **Name its facades, once they are settled.** The same file may list the TauCeti modules a reader
   imports to get the roadmap's results:
