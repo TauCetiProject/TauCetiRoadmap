@@ -1360,12 +1360,15 @@ reviewers, can act on it without guessing.
   core = true
   ```
 
-  The core areas are those of pure mathematics: algebra, number theory, geometry, topology,
-  analysis, probability, combinatorics and logic. A roadmap in mathematical physics, mathematical
-  biology, finance, economics and game theory, theoretical computer science, machine learning or
-  music theory leaves the key out. Workers that choose a roadmap for themselves choose among the core
-  ones unless their operator asks for all of them; a worker pinned to a roadmap, or given a target
-  list or umbrella that names it, works on it either way.
+  The core areas are algebra, number theory, geometry, topology, analysis, probability,
+  combinatorics and logic, together with numerical analysis, approximation theory and combinatorial
+  optimization. A roadmap in mathematical physics (lattice models of statistical mechanics
+  included), quantum computing, mathematical biology, finance and insurance, economics and game
+  theory, theoretical computer science, machine learning, statistics (spatial statistics included),
+  continuous optimization and control, sampling algorithms, queueing and reliability, coding and
+  information theory, or music theory leaves the key out. Workers that choose a roadmap for
+  themselves choose among the core ones unless their operator asks for all of them; a worker
+  pinned to a roadmap, or given a target list or umbrella that names it, works on it either way.
 - **Name its facades, once they are settled.** The same file may list the TauCeti modules a reader
   imports to get the roadmap's results:
 
