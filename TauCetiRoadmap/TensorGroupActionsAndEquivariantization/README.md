@@ -675,6 +675,44 @@ supplier, with the full conditions above; 0.1 for coherent actions. Compare
 Layer 3's structural diagrams without importing its fusion hypotheses:
 construct the ordinary pure-even crossed carrier for this supplied C. Full
 supercategory constructions retain their separate TannakianCategories owner.
+For the marked-image producer used here, record McRae, *On the tensor
+structure of modules for compact orbifold vertex operator algebras*,
+arXiv:1810.00747v5, Assumptions 3.1/4.2, Theorem 3.2, Proposition 3.5,
+Corollary 4.8 and Proposition 4.15. In the ordinary pure-even finite-Γ
+specialization, construct Φ(M)=(M⊗A)^Γ on finite-dimensional Γ-modules,
+with Φ(f) induced by f⊗id and Aχ≅Φ(Mχ*). The isotypic decomposition is
+A≅⊕χ Mχ⊗Aχ, with nonzero pairwise distinct simple A^Γ-modules Aχ.
+Compare the actual P(z)-intertwining maps induced by A's fields and the
+natural tensor comparison J:Φ(M₁)⊠Φ(M₂)→Φ(M₁⊗M₂), its unit comparison,
+branches, parallel transport, associativity and braiding. Prove J is an
+isomorphism before asserting that the full finite-sum image C_A is tensor
+closed or transporting rigidity and the ribbon structure to that image.
+
+Assumption 4.2 of this source requires a grading-restricted generalized
+ambient category; the given strongly-graded category above retains its
+full scope. Supply the actual Φ/isotypic morphisms in C and I_f as C's
+P(z)-intertwining maps, with the same completions, evaluations and branches.
+Equality on HLZ tensor-product generators must determine these morphisms.
+For that broader carrier, compare the same P(z) universal maps and analytic
+identities, and prove the corresponding J theorem in that category. The source's Proposition 4.3 proves epimorphy using the
+finite semisimple target Φ(M₁⊗M₂), Proposition 3.6 and the actual image
+factorization. Theorem 4.7 uses K=ker J, source representation duals,
+J's unit/associativity identities and right-exact tensoring by K to prove
+monomorphy. These are explicit comparison targets; inclusion of A alone
+does not apply the narrower ambient-category theorem as a black box.
+
+For finite Γ, A belongs to C_A by its finite isotypic decomposition.
+Transport θ_A=id and dim(A)=Σχ dim(Mχ)dim(Mχ*)=|Γ| in that marked ribbon
+image before using KO Lemma 1.20 there. Compare ε_Aι_A=id,
+ι_Aε_A=|Γ|⁻¹Σγ, the evaluation ε_Aμ_A and the coevaluation's two triangles;
+then compare μ_Acoev_A=|Γ|ι_A with the projection inputs of the crossed
+source. A's ordinary integer grading supplies the stated twist comparison.
+The actual simple-A-module comparison and the normalized pairing remain
+required. Neither the full given C nor its arbitrary modules acquire
+rigidity from this construction. For an infinite compact group, A need
+not belong to the finite-sum image and the finite formula is not asserted.
+Keep the super parity/twist comparison at its original separate owner.
+
 No rigidity or semisimplicity
 of all C is required for this source route. Its categorical Theorem 3.3
 nevertheless requires A's normalized self-duality, dimension |Γ| and
@@ -895,3 +933,6 @@ Use existing Representation and group algebra APIs for Rep_k(G).
 - [McRae] R. McRae, *Twisted modules and G-equivariantization in
   logarithmic conformal field theory*, arXiv:1910.13226:
   Assumption 3.1, Theorems 3.3, 4.14–4.15 and 4.17, Remark 4.16.
+- [McRae compact] R. McRae, *On the tensor structure of modules for compact
+  orbifold vertex operator algebras*, arXiv:1810.00747v5:
+  Assumptions 3.1/4.2, Theorem 3.2, Corollary 4.8, Proposition 4.15.
