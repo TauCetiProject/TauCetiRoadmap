@@ -278,8 +278,8 @@ Neither supplies a target here.
 
 ## References
 
-- [H] Adam Henriksson, [*Algebraic entries of exponential matrices and consecutive layers of the cube*](https://zenodo.org/records/25137754),
-  preprint v1, 12 December 2026, `Exponentials-v1.pdf`. Sections 1–2 specify
+- [H] Adam Henriksson, [*Algebraic entries of exponential matrices and consecutive layers of the cube*](https://zenodo.org/records/25138461),
+  Zenodo record v2, 12 December 2026. Sections 1–2 specify
   the pattern problem. Theorem 3.1 and Lemma 3.2 give the extremal estimate
   and entropy inequalities. The preprint credits GPT-6.3 Astra for the main
   AI contributions to the proof.
