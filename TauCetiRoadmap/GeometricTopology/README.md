@@ -3737,7 +3737,7 @@ presentations is false in this normalization and is not a target.
 **Checks.**
 
 - *The `+t` term.* For `σ₁σ₂` (`e = 2`, `Δ = 1`) the three-strand formula gives
-  `t(t + t⁻¹ + 1 + t² − (1 + t + t²)) = 1`, the unknot; without `+t` it gives `0` (by
+  `t(t + t⁻¹ + 1 + t² − (1 + t + t²)) = 1`, the unknot; without `+t` it gives `1 − t²` (by
   evaluation).
 - *Squier minors.* The leading principal minors are `1, 1/2` for three strands at `t = i`
   and `1, (√5 − 1)/2, √5 − 2` for four strands at `ζ` (by evaluation).
@@ -10823,7 +10823,7 @@ This roadmap leaves the following to other roadmaps.
   `p, q ≥ 1`, which 4.8.3 consumes as stated, is CombinatorialHeegaardFloer's: its end goal v1,
   through Lane G, items 7 (`|τ(K)| ≤ u(K)` and `τ(T(p, q))`) and 10 (`|τ(K)| ≤ g_s(K)`), carried
   to Layer 4's knots by its Lane K. That roadmap consumes this one, so it is not a supplier here.
-- **The Kirby–Siebenmann theorem** belongs to the TOP/PL comparison of GeometricTopology, Part II:
+- **The Kirby–Siebenmann theorem** lies outside this roadmap and outside GeometricTopology, Part II:
   a closed topological manifold `M` of dimension at least five has a PL structure exactly when its
   class `ks(M) ∈ H⁴(M; ℤ/2)` vanishes, the PL structures up to concordance then forming a torsor
   under `H³(M; ℤ/2)` (Kirby–Siebenmann, *Foundational Essays*, Essays IV and V). Its statement
@@ -10831,9 +10831,9 @@ This roadmap leaves the following to other roadmaps.
   and `BPL` and the obstruction to lifting the classifying map, which exist neither at the pins
   nor in any roadmap this one cites. This roadmap states the comparison of structures that needs
   no obstruction class (Layers 1.6, 11.2 and 11.3: dimension at most three, through Moise's
-  theorem); Part II, which consumes those layers, builds the
-  stable tangent microbundle, `BTOP` and `BPL` and owns the Kirby–Siebenmann theorem, and that is
-  where FourManifolds' contract `gap:tangent-microbundle-stable-classifier` is addressed.
+  theorem); Part II does not take up topological microbundles, the Kirby–Siebenmann obstruction
+  or the TOP/PL comparison, so FourManifolds' contract
+  `gap:tangent-microbundle-stable-classifier`, addressed to this roadmap, is met by neither.
 - **Heegaard diagrams and surfaces.** Heegaard diagrams of closed `3`-manifolds (the attaching
   circles of complete disc systems on both sides), their handleslide, isotopy and stabilization
   moves and the connectivity of disc systems under slides are HeegaardFloer's (its §6.1) and
