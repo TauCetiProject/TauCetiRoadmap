@@ -23,15 +23,19 @@ Thom-class predicate `TauCeti.IsThomClass`, the Euler class
 `TauCeti.eulerClass` with its naturality and its vanishing on a bundle with a
 nowhere-zero section, bundle orientations `TauCeti.VectorBundleOrientation`,
 the orientation double cover and its sign local system
-`TauCeti.VectorBundleOrientationCover.signLocalSystem`, the existence of a
-Thom class of an oriented bundle over a compact base
-(`TauCeti.VectorBundleOrientation.exists_isThomClass`), and the vanishing of
+`TauCeti.VectorBundleOrientationCover.signLocalSystem`, and the vanishing of
 the relative cohomology of the Thom pair below the rank together with the
 unique gluing of compatible top-degree classes over an arbitrary trivializing
 cover (`TauCeti.existsUnique_singularCohomology_thomPairOver_iUnion`), over an
-arbitrary base. Stated here, on those carriers, are the headline of C2.1,
-existence and uniqueness of the Thom class of an oriented real vector bundle
-over an arbitrary base, prescribed on every fibre by the orientation, and the
+arbitrary base. It also proves the headline of C2.1 over an arbitrary base:
+for an orientation `o` of the bundle, an orientation `ω` of the model fibre `F`
+and a class `g` of `Hʳ(F, F ∖ {0}; R, M)`, `r = dim F`, with `R` projective, exactly one
+class of `Hʳ(E, E₀; R, M)` restricts on every fibre to the pull-back of `g` along the linear
+trivializations carrying `o` to `ω`, and to its negative along those carrying `o` to `-ω`
+(`TauCeti.VectorBundleOrientation.existsUnique_singularCohomology_thomPair_fiber`),
+and every oriented bundle has a Thom class with any commutative coefficient ring
+(`TauCeti.VectorBundleOrientation.exists_isThomClass`). These are cited in the
+README, not restated here. Stated here, on those carriers, is the
 headline of C2.2, the Euler class as the primary obstruction: over a CW
 complex of dimension at most the rank `n ≥ 2`, an integral Euler class
 vanishes exactly when a nowhere-zero section exists.
@@ -141,53 +145,10 @@ universe w
 
 section Bundle
 
-/-! ## C2.1: the Thom class of an oriented bundle over an arbitrary base -/
-
 variable {B : Type w} [TopologicalSpace B] {F : Type w} [NormedAddCommGroup F]
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {E : B → Type w}
   [TopologicalSpace (TotalSpace F E)] [∀ b, AddCommMonoid (E b)] [∀ b, Module ℝ (E b)]
   [∀ b, TopologicalSpace (E b)] [FiberBundle F E] [VectorBundle ℝ F E]
-  {ι : Type*} [Fintype ι]
-
-/-- **The Thom class of an oriented bundle over an arbitrary base** (Milnor–Stasheff,
-Theorem 10.4, existence and uniqueness; the base is arbitrary, by the directed-union
-argument of the proof). Let `o` be an orientation of a real vector bundle `E → B` with
-fibres of dimension `r = card ι`, `ω` an orientation of the model fibre `F`, and
-`g ∈ Hʳ(F, F ∖ {0}; R, M)` with `R` projective. There is exactly one class of
-`Hʳ(E, E₀; R, M)` whose restriction to the fibre pair `(E_b, E_b ∖ {0})` is the pull-back of
-`g` along every linear trivialization carrying `o b` to `ω`, and the negative of that
-pull-back along every linear trivialization carrying `o b` to `-ω`. The pinned
-`TauCeti.VectorBundleOrientation.exists_singularCohomology_thomPair_fiber` is the existence
-half over a compact base. -/
-theorem existsUnique_singularCohomology_thomPair_fiber {K : Type*} [CommRing K]
-    {R M : ModuleCat.{w} K} [Module.Projective K R]
-    (hι : Fintype.card ι = finrank ℝ F) (o : TauCeti.VectorBundleOrientation F E ι)
-    (ω : Orientation ℝ F ι)
-    (g : (TopPair.ofSubset (X := TopCat.of F) ({0}ᶜ : Set F)).singularCohomology R K M
-      (finrank ℝ F)) :
-    ∃! u : (TauCeti.thomPair F E).singularCohomology R K M (finrank ℝ F),
-      (∀ (e : Trivialization F (π F E)) [e.IsLinear ℝ] (b : B) (hb : b ∈ e.baseSet),
-        e.mapOrientation ι hb (o b) = ω →
-          TopPair.singularCohomologyMap (TauCeti.fiberThomPairMap F E b) _ u =
-            TopPair.singularCohomologyMap
-              (e.continuousLinearEquivAt ℝ b hb).complZeroPairIso.hom _ g) ∧
-      ∀ (e : Trivialization F (π F E)) [e.IsLinear ℝ] (b : B) (hb : b ∈ e.baseSet),
-        e.mapOrientation ι hb (o b) = -ω →
-          TopPair.singularCohomologyMap (TauCeti.fiberThomPairMap F E b) _ u =
-            -TopPair.singularCohomologyMap
-              (e.continuousLinearEquivAt ℝ b hb).complZeroPairIso.hom _ g := by
-  sorry
-
-/-- **Every oriented real vector bundle has a Thom class**, over an arbitrary base and with
-coefficients in any commutative ring `K`, integral coefficients included: a class of
-`Hʳ(E, E₀; K, K)`, `r = dim F`, restricting to a generator of `Hʳ(E_b, E_b ∖ {0}; K, K) ≅ K`
-on every fibre (Milnor–Stasheff, Theorem 10.4). The pinned
-`TauCeti.VectorBundleOrientation.exists_isThomClass` is the case of a compact base. -/
-theorem exists_isThomClass_of_orientation (hι : Fintype.card ι = finrank ℝ F)
-    (o : TauCeti.VectorBundleOrientation F E ι) (K : Type w) [CommRing K] :
-    ∃ u : (TauCeti.thomPair F E).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K)
-      (finrank ℝ F), TauCeti.IsThomClass F E u := by
-  sorry
 
 /-! ## C2.2: the Euler class as the primary obstruction -/
 

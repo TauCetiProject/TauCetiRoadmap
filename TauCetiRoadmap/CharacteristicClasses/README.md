@@ -1096,8 +1096,8 @@ uniqueness `singularCohomology_thomPairOver_biUnion_ext`, the directed-union
 gluing `TauCeti.existsUnique_singularCohomology_thomPairOver_iUnion` over an
 arbitrary trivializing cover (`MayerVietoris/Basic.lean`,
 `MayerVietoris/DirectedUnion.lean`), pullback of Thom classes along fibrewise
-isomorphisms `TauCeti.IsThomClass.pullback`, the compact-base existence
-`TauCeti.VectorBundleOrientation.exists_isThomClass` for an oriented bundle
+isomorphisms `TauCeti.IsThomClass.pullback`, the existence over an arbitrary
+base `TauCeti.VectorBundleOrientation.exists_isThomClass` for an oriented bundle
 with any commutative coefficient ring, and the mod2 existence over an
 arbitrary base `TauCeti.exists_isThomClass_of_two_eq_zero` without an
 orientation for a commutative coefficient ring in which 2=0
@@ -1108,13 +1108,14 @@ orientation o of E and an orientation ω of the model fibre F determine, for
 every class g of `H^n(F,F∖0;R,M)`, exactly one class of `H^n(E,E∖0;R,M)`
 whose restriction to each fibre pair is the pull-back of g along every
 linear trivialization carrying o to ω, and the negative of that pull-back
-along every linear trivialization carrying o to −ω
-(`existsUnique_singularCohomology_thomPair_fiber`, read through the pinned
-`Bundle.Trivialization.mapOrientation`); a generator g gives the Thom class
+along every linear trivialization carrying o to −ω (realized by the pinned
+`TauCeti.VectorBundleOrientation.existsUnique_singularCohomology_thomPair_fiber`,
+read through the pinned `Bundle.Trivialization.mapOrientation`); a generator g gives the Thom class
 of the orientation. Prove that every
 oriented bundle has a Thom class with any commutative coefficient ring
-(`exists_isThomClass_of_orientation`), by the directed-union gluing of the
-local classes of the compact-base proof (Milnor–Stasheff Thm 10.4,
+(realized by the pinned `TauCeti.VectorBundleOrientation.exists_isThomClass`
+consumed above), by the directed-union gluing of the classes over finite
+unions of trivializing open sets (Milnor–Stasheff Thm 10.4,
 existence and uniqueness); extend the mod2 existence to an arbitrary base
 the same way (realized by the pinned `TauCeti.exists_isThomClass_of_two_eq_zero`
 consumed above). Prove coefficient naturality and the Thom module
