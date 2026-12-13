@@ -785,7 +785,7 @@ expounds the symmetric-type case.
   `εᵢ(L″) = m` §4.3 makes it nonzero only for `L″ ≅ L`, where it is `1` by absolute
   irreducibility. Check (`A₂`, `ν = 2αᵢ + αⱼ`): for `L` with `εᵢ(L) = 1`, `L′ = L(ij)`,
   `Ind(P(ij) ⊠ P(i)) = P(iji) ≅ P(i^(2)j) ⊕ P(ji^(2))`, the second summand covering a simple
-  with `εᵢ = 2`. *Needs:* §4.2, §4.3, 5.1, Layer 3 (Frobenius reciprocity).
+  with `εᵢ = 2`. *Needs:* §4.2, §4.3, 5.1, §3.1 (Frobenius reciprocity).
 - Consequences: the number of self-dual graded simples of `R(ν)` is `dim f_ν`; `_𝒜f` is free over
   `𝒜` with `ℚ(q) ⊗ _𝒜f = f`. Let `_𝒜f* = ⊕_ν Hom_𝒜(_𝒜f_ν, 𝒜)`, an algebra under the product dual to
   `r`. Through the `𝒜`-bilinear pairing `([P], [M]) = gdim(P^ω ⊗_R M)`, which agrees with the
