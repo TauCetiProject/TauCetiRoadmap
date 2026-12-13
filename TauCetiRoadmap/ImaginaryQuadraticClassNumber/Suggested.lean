@@ -1,4 +1,3 @@
-import Mathlib
 import TauCeti.NumberTheory.ClassNumberOne.HeegnerNumbers
 import TauCeti.NumberTheory.NumberField.Global.Orders.Discriminant
 import TauCeti.NumberTheory.NumberField.Global.Orders.Picard

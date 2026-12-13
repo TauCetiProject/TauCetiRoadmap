@@ -1,0 +1,14 @@
+# Progress log: LinearQuadraticControl
+
+An append-only record of what landed on the LinearQuadraticControl roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"8773f0119e13517d83783a8a91497346e9e6190e","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#13524"],"roadmap":"LinearQuadraticControl","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+## LinearQuadraticControl: 2026-12-08 to 2026-12-08 (`8773f01` to `d5573ad`)
+
+The whole first layer of the roadmap landed in a single pull request (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/13524): the finite-horizon linear-quadratic regulator for time-varying discrete-time systems. The [least-cost theorem](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/Regulator.html#TauCeti.isLeast_lqCost) says that when the state and terminal weights are symmetric and every `R(k) + B(k)ᵀ P(k+1) B(k)` is positive definite, the least cost from `x₀` is `x₀ᵀ P(0) x₀`, where `P` comes from the backward Riccati recursion. Its companion, the [characterization of optimal inputs](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/Regulator.html#TauCeti.lqrCost_eq_iff), says an input attains that cost exactly when it is the regulator state feedback at every step. As the roadmap intends, the weights need no sign condition beyond these hypotheses.
+
+The proof follows the roadmap's route. A one-step [completion of the square](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/Regulator.html#Matrix.dotProduct_mulVec_add_eq_riccatiMap_add) is summed over the horizon to give the [cost as a sum of squares](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/Regulator.html#TauCeti.lqrCost_eq_add_sum): `x₀ᵀ P(0) x₀` plus the deviations from the feedback, each weighted by `R(k) + B(k)ᵀ P(k+1) B(k)`. Around this sit the definitions of the time-varying state, the cost, the [cost-to-go matrices](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/Regulator.html#TauCeti.valueMatrix) and the [regulator gain](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/Control/Regulator.html#Matrix.lqrGain). The gain is identified with the transposed Kalman gain of the dual problem. Positivity propagates backwards: semidefinite weights give semidefinite cost-to-go matrices, and a definite `R` then gives the definiteness the main theorem assumes. With constant coefficients, the cost-to-go matrices are iterates of the control Riccati map.
+
+The cost is named `lqrCost`, not the README's `lqCost`. The declaration list does not show whether the README's scalar worked examples were formalized. Layers 2 to 5 have nothing yet: stabilizability, the algebraic Riccati equation and the steady-state filter.
