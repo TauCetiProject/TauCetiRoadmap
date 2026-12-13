@@ -2377,8 +2377,8 @@ factor `1 − T` of §8.2 adds the slope `0`, and the polygon with slopes `0, 2,
   valuations `0, 0, 2, 6`, equal to `n(n − 1)`.
 
 *Needs:* §§6.6, 8.2–8.4, 9.1, 10.3, 11.1; ArithmeticGaloisRepresentations §§2.5–2.7, 3.3, 5.3;
-ModularityAndLanglandsExtensions §§2.42–2.43, 2.49; AutomorphicGaloisRepresentationsPartII Layers
-AG2.5–AG2.6; PadicHodgeTheory §§3.2, 5.3; NoncommutativeAndEquivariantIwasawa §F.6.3;
+ModularityAndLanglandsExtensions §§2.42–2.43, 2.49; AutomorphicGaloisRepresentationsPartII Layer
+AG2.5 and §AG2.6.27; PadicHodgeTheory §§3.2, 5.3; NoncommutativeAndEquivariantIwasawa §F.6.3;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.3.2–R07.3.3.
 
 ### 11.3 The odd root number
@@ -3015,14 +3015,14 @@ keeps the reductive-group Bessel constructions and the `F`-isocrystal companion 
   systems over a totally real field, one finite totally real Galois extension makes every polarized
   constituent cuspidal automorphic; §2.43: for an extremely regular polarizable cuspidal
   representation the attached `ℓ`-adic representations are irreducible for a set of `ℓ` of density
-  one, which discharges the premise `ExtremelyRegularIrreducibility n` of
-  AutomorphicGaloisRepresentationsPartII Layer AG2.6 for every `n ≥ 2`; §2.49: such systems are
+  one, which discharges the premise `ExtremelyRegularIrreducibility n`, defined in
+  AutomorphicGaloisRepresentationsPartII §AG2.6.6, for every `n ≥ 2`; §2.49: such systems are
   strictly pure and their completed `L`-functions continue meromorphically with
   `Λ(R, s) = ε(R, s)Λ(R^∨, 1 − s)`.
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII
 
-- Layer AG2.6, totally real polarized coefficient-prime descent: for a regular algebraic essentially
+- §AG2.6.27, totally real polarized coefficient-prime descent: for a regular algebraic essentially
   self-dual cuspidal representation `π` of `GL_n` over a totally real field `F′`, `n ≥ 2` under the
   premise `ExtremelyRegularIrreducibility n`, and every place `v` of `F′` above the coefficient prime
   `ℓ`, the attached `ℓ`-adic representation is de Rham at `v` and
