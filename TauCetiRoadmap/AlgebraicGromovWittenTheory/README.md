@@ -956,8 +956,10 @@ Under field extension with a finer curve lattice, apply the continuous ring map
 back from the ground field, identify the resulting product with the base change of
 the product above, by §4.5 and flat base change for proper pushforward.
 
-Source: Fulton–Pandharipande §10, (65)–(66), p. 47, with the divisor
-parameters set to zero to obtain the three-point product over `Λ_X`.
+Source: Fulton–Pandharipande §10, (65)–(66), p. 47. Equation (65) restricts
+the parameters to the unit and divisor directions. Equation (66) retains the
+divisor parameters through `q_i = e^{y_i}`. Interpret its monomial
+`∏ᵢ q_i^{∫_β T_i}` as `Q^β` for the three-point product over `Λ_X`.
 
 **API.**
 
