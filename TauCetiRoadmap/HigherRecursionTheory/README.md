@@ -1008,7 +1008,8 @@ The bound is proved in Tau Ceti's rank directly, with no comparison to Montalbá
 `TauCeti.BFEquiv`, `TauCeti.orbitStable`, `TauCeti.orbitRank`, `TauCeti.internalScottRank`,
 `TauCeti.mem_orbitStable_iff_of_countable`, `TauCeti.orbitRank_le`,
 `TauCeti.internalScottRank_le_iff`, `TauCeti.IsTupleBFSystem`,
-`TauCeti.IsTupleBFSystem.exists_equiv_comp_eq`; §§1.2, 2.3, 3.1–3.3, 4.2, 7.4.
+`TauCeti.IsTupleBFSystem.exists_equiv_comp_eq`; §§1.2, 2.3, 3.1–3.3, 4.2, 7.4, and the computable
+presentation of §9.1.
 
 **Checks.**
 
