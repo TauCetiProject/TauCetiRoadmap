@@ -124,8 +124,8 @@ Section anchors that other roadmaps link to resolve as follows:
   `#the-smoothing-and-triangulation-comparison`, the section *The smoothing-and-triangulation
   comparison*: its item 1 (smooth triangulations, smooth implies PL) → Layer 11.3; its
   item 2 (PL implies Top) → Layer 1.6, through `TauCeti.PLGroupoid_le_continuousGroupoid`;
-  its item 3 (the Kirby–Siebenmann obstruction and the TOP/PL comparison) → GeometricTopology,
-  Part II.
+  its item 3 (the Kirby–Siebenmann obstruction and the TOP/PL comparison) lies outside this
+  roadmap and outside GeometricTopology, Part II (Scope and ownership, below).
 
 ## Conventions
 
@@ -702,8 +702,8 @@ PL collars produces a PL manifold, parallel to Layer 1.3.
 - *Exotic PL tori.* The five-torus `T⁵` carries PL structures that are not PL homeomorphic
   (Kirby–Siebenmann, *Foundational Essays*, Essay V): one topological manifold with two PL
   structures, so the forgetful map from PL-homeomorphism classes to homeomorphism classes is not
-  injective in dimension five. That obstruction theory is GeometricTopology, Part II's, and no
-  item of this roadmap rests on it.
+  injective in dimension five. That obstruction theory lies outside this roadmap and outside
+  GeometricTopology, Part II, and no item of this roadmap rests on it.
 
 *Needs:* Tau Ceti `TauCeti.PLGroupoid`, `TauCeti.IsPLOn`, `TauCeti.IsPiecewiseAffineOn`,
 `TauCeti.IsPLMap`, `TauCeti.IsPLOn.isPiecewiseAffineOn_of_isCompact`,
@@ -1194,7 +1194,8 @@ cases `n + 1 ≤ 3`.
   (Layer 11.2.1) and Moise's (Layer 11.2). In dimensions `n + 1 ≥ 5` the route is Kirby's torus
   trick through the stable homeomorphism theorem, with the companion notion of a locally flat
   submanifold with a topological normal bundle (Kirby–Siebenmann, *Foundational Essays*,
-  Essay IV); both are GeometricTopology, Part II's. *Needs:* Tau Ceti `TauCeti.filledHull`;
+  Essay IV); both lie outside this roadmap and outside GeometricTopology, Part II. *Needs:*
+  Tau Ceti `TauCeti.filledHull`;
   Mathlib `Homeomorph`, `Metric.sphere`; Layer 2.1 (bicollars of locally flat spheres).
 
 **Checks.**
@@ -1237,7 +1238,7 @@ Also Layer 1.1 for the boundary manifold and Layer 1.6 for PL maps; Tau Ceti's s
 polygonal local flatness, two-sided bicollaring, collar theorem and `TauCeti.filledHull`;
 Mathlib's `Topology.IsEmbedding` API; Tau Ceti's van Kampen theorem for the trefoil group. The
 high-dimensional route of the annulus theorem, Kirby's stable homeomorphism theorem and
-Kirby–Siebenmann normal bundles, is GeometricTopology, Part II's.
+Kirby–Siebenmann normal bundles, lies outside this roadmap and outside GeometricTopology, Part II.
 
 ## Layer 3: diffeomorphism groups
 
@@ -7524,7 +7525,8 @@ interior edges and triangles of `Δ` are the unknotted pairs `(S², S⁰)` and `
 locally flat at every interior point that is not a vertex, and at an interior vertex `v` the
 link pair is a PL knot `(S³, K_v)`. Its other half, smoothing a locally flat PL surface in a
 smooth `4`-manifold away from finitely many cone points, is four-dimensional smoothing theory,
-whose proof is GeometricTopology, Part II's. Assuming the input, the reduction gives Levine's
+whose proof lies outside this roadmap and outside GeometricTopology, Part II. Assuming the input,
+the reduction gives Levine's
 Proposition 1.3 as he states it: `J_P` bounds no PL disc in any smooth rational homology
 `4`-ball with boundary `Y_P`.
 
@@ -10065,8 +10067,8 @@ The theorems of this section carry the dimension bound `n ≤ 3`, and nothing is
 four-manifolds: in dimension four the existence statement of the PL form fails (the Check on the
 `E₈` manifold below). In dimension at least five the existence and the number of PL structures on
 a closed topological manifold are governed by the Kirby–Siebenmann obstruction, whose carriers (the
-stable tangent microbundle, `BTOP`, `BPL`) and theory are GeometricTopology, Part II's; they are no
-input of this layer.
+stable tangent microbundle, `BTOP`, `BPL`) and theory lie outside this roadmap and outside
+GeometricTopology, Part II; they are no input of this layer.
 
 **Checks.**
 - *Dimension four is excluded.* `ℝ⁴` has uncountably many smooth structures and the `E₈` manifold
@@ -10097,8 +10099,9 @@ input of this layer.
   fails in dimension four, and the dimension bound `n ≤ 3` is not removable.
 - *The five-torus.* `T⁵` carries PL structures that are not PL homeomorphic (Kirby–Siebenmann,
   *Foundational Essays*, Essay V), so a uniqueness statement in all dimensions would be false: the
-  dimension bound of the PL form is not removable, and the dimension-five phenomenon is the
-  obstruction theory of GeometricTopology, Part II, not a target here.
+  dimension bound of the PL form is not removable, and the dimension-five phenomenon belongs to
+  the Kirby–Siebenmann obstruction theory, which lies outside this roadmap and outside
+  GeometricTopology, Part II.
 - *Spheres.* `|∂Δⁿ⁺¹| ≃ₜ Sⁿ` natively
   (`AbstractSimplicialComplex.realizationStandardSuccSimplexBoundaryHomeomorphSphere`), so `Sⁿ` is
   triangulable with `n + 2` vertices; `S⁰` is two points (`n = 0`), and the formula `S^{n−1}` for
@@ -10252,12 +10255,14 @@ manifold.
   `5`-manifold triangulable without PL structure, and closed PL manifolds without smooth
   structure exist from dimension `8` on (Manolescu, *Lectures on the triangulation conjecture*,
   arXiv 1607.08163, §2, the diagram at its end). That `E8 × S¹` is triangulable is the
-  Galewski–Stern–Matumoto criterion, part of GeometricTopology, Part II's TOP/PL comparison.
+  Galewski–Stern–Matumoto criterion, part of the TOP/PL comparison, which lies outside this
+  roadmap and outside GeometricTopology, Part II.
 - Recognizing a combinatorial sphere is undecidable in dimension at least five (Novikov).
 - Triangulable, combinatorially triangulable (PL) and smoothable are distinct predicates with
   implications only in one direction (this subsection gives smooth to PL, Layer 1.6 gives PL to
   topological). The Hauptvermutung fails for topological manifolds (Kirby–Siebenmann,
-  *Foundational Essays*, Essay IV, part of GeometricTopology, Part II's TOP/PL comparison); a
+  *Foundational Essays*, Essay IV, part of the TOP/PL comparison, which lies outside this roadmap
+  and outside GeometricTopology, Part II); a
   triangulation of a manifold need not be combinatorial (the double suspension of a homology
   sphere, Edwards and Cannon, as recorded in Kirby–Siebenmann; Check below); and the undecidability
   of recognizing combinatorial spheres is also in Volodin–Kuznetsov–Fomenko.
@@ -10349,7 +10354,8 @@ nothing (Layer 11.2, Checks).
   (Casson), a theorem of four-manifold topology that this roadmap does not state, so
   `TauCeti.TriangulationConjecture 4` is false although neither headline covers `n = 4`.
 - *PL versus triangulable.* A non-triangulable closed manifold is in particular not a PL
-  manifold; the converse direction is the Kirby–Siebenmann theory of GeometricTopology, Part II.
+  manifold; the converse direction is Kirby–Siebenmann theory, which lies outside this roadmap
+  and outside GeometricTopology, Part II.
 - *All dimensions at once.* Manolescu's manifolds exist in every dimension `n ≥ 5`; the statement
   `∃ M` in dimension `5` alone is the case `n = 5` and does not by itself give dimension `6`, so
   the quantified form `∀ n ≥ 5, ∃ M` is the theorem.
@@ -10434,7 +10440,8 @@ Also Mathlib's simplicial-set realization and compactly generated spaces; the na
 product, cellular-chain, finite-CW-type and connected-manifold declarations of the supplier
 contracts; Layer 1.6 (the PL groupoid and its forgetful
 map) for the PL form of Moise's theorem. The
-Kirby–Siebenmann obstruction theory is GeometricTopology, Part II's and is no input of this layer.
+Kirby–Siebenmann obstruction theory lies outside this roadmap and outside GeometricTopology,
+Part II, and is no input of this layer.
 
 ## Downstream consumers
 
@@ -10540,7 +10547,7 @@ This roadmap owns the following, by layer.
   compact boundaries (Layer 2.1), and it names
   the topological normal bundles of locally flat submanifolds (Kirby–Siebenmann, *Foundational
   Essays*, Essay IV) as the input of the high-dimensional proof of the annulus theorem, which
-  GeometricTopology, Part II builds.
+  lies outside this roadmap and outside GeometricTopology, Part II.
 - **Layer 3.** The comparison of the weak topology on `Diff(M)` with the Whitney and
   compact-open topologies, the restriction fibration, isotopy extension for continuous families
   and relative to an open set, the disc theorem for balls with different centres, the classical
@@ -10786,12 +10793,8 @@ This roadmap leaves the following to other roadmaps.
   Mostow–Prasad rigidity), the Gordon–Luecke theorem with its
   corollary on `S³` fillings (from Layers 5 and 8.1), and the JSJ theorem, including its
   compact torus-boundary relative extension stated in Layer 8.5.1 (from Layers 8.1–8.4 and
-  11.2). It also owns the developments that consume roadmaps downstream of this one: the torus
-  trick and the high-dimensional proof of the annulus theorem (surgery on homotopy tori and
-  the Kirby–Siebenmann obstruction), topological microbundles, the TOP/PL
-  comparison and the smoothing theory beyond dimension three, including the smoothing of
-  collared PL discs in smooth `4`-manifolds to discs with conical singularities stated in
-  Layer 6.4; the Lee deformation of Khovanov
+  11.2). It also owns the developments that consume roadmaps downstream of this one: the Lee
+  deformation of Khovanov
   homology and Rasmussen's invariant with the Conway-knot and zero-shake-genus applications
   (Piccirillo, *The Conway knot is not slice*, Proposition 1.4 and Theorem 1.5; Kirby's Problem
   1.41 for the shake genus);
@@ -10831,8 +10834,9 @@ This roadmap leaves the following to other roadmaps.
   and `BPL` and the obstruction to lifting the classifying map, which exist neither at the pins
   nor in any roadmap this one cites. This roadmap states the comparison of structures that needs
   no obstruction class (Layers 1.6, 11.2 and 11.3: dimension at most three, through Moise's
-  theorem); Part II does not take up topological microbundles, the Kirby–Siebenmann obstruction
-  or the TOP/PL comparison, so FourManifolds' contract
+  theorem); Part II does not take up the torus trick, topological microbundles, the
+  Kirby–Siebenmann obstruction, the TOP/PL comparison or the smoothing of PL discs in smooth
+  `4`-manifolds, so FourManifolds' contract
   `gap:tangent-microbundle-stable-classifier`, addressed to this roadmap, is met by neither.
 - **Heegaard diagrams and surfaces.** Heegaard diagrams of closed `3`-manifolds (the attaching
   circles of complete disc systems on both sides), their handleslide, isotopy and stabilization

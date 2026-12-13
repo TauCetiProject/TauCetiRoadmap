@@ -54,8 +54,9 @@ form (Layer 5.3) and on complements (Layer 8.1), the JSJ theorem (Layer 8.5), an
 Euler class inequality on irreducible manifolds and Yazdi's theorem (Layer 10.3) are
 GeometricTopology, Part II's, which starts from these statements; the closed hyperbolic form of
 Thurston's inequality is deduced here from the irreducible one (Layers 7.3 and 10.3). The annulus
-theorem is proved here in dimension at most three; its higher-dimensional proof is
-GeometricTopology, Part II's, and its four-dimensional proof is FourManifolds'. Geometrization,
+theorem is proved here in dimension at most three; its proof in dimension at least five lies
+outside this roadmap and outside GeometricTopology, Part II, and its four-dimensional proof is
+FourManifolds'. Geometrization,
 the Poincaré conjecture in its topological form, Freedman's theorem, Watanabe's
 theorem, Agol's theorems (the virtual Haken theorem in its aspherical and its hyperbolic form) and
 Manolescu's theorem in both its forms are stated here as the end
