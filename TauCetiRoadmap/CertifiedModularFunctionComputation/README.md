@@ -709,6 +709,15 @@ series value `H(q)=Σ_(n≥0)(c_n:ℂ)q^n` and its complete HasSum for |q|≤ρ.
 H is an ordinary complex function on that proved domain, not a second
 automorphic carrier or a total-tsum assertion outside convergence.
 
+Reuse `PowerSeries.evalAt_eq_ofScalarsSum` to identify this same H with
+`p.sum`, where `p=FormalMultilinearSeries.ofScalars ℂ (n↦(c_n:ℂ))`.
+Coefficient-norm summability gives `ρ≤p.radius`; the native
+`p.hasFPowerSeriesOnBall` and `p.analyticOnNhd` give the actual power series
+at0 and analyticity on |q|<ρ, with its same all-n Taylor coefficients.
+Boundary HasSum still uses the supplied absolute summability atρ. These
+reuse existing scalar-series/analytic-sum and native EvalAt/Taylor suppliers;
+§4.2's actual-function and local-vs-global comparison inputs are retained.
+
 For every finite set S of **positive** integers, let
 `P_S(q)=Π_(m∈S)(1−q^m)^(-b_m)`. The denominators are nonzero for |q|≤ρ;
 b_m=0 gives1 and the empty product is1. Compare the finite formal inverse
@@ -952,6 +961,50 @@ at N=0. Prove C(0)=1 and every coefficient is a natural number. This is the
 headline `natural_coefficients_of_colored_euler_product` in `Suggested.lean`;
 its finite-prefix identities specify the same formal Euler product, without
 introducing a second infinite-product construction or an analytic realization.
+
+#### Same-object complex-prefix arithmetic bridge
+
+The integer-series theorem above does not assume an arbitrary complex
+coefficient has an integral preimage. Add the following consumer statement.
+Let E_b∈ℤ⟦X⟧ be the same stabilized colored Euler series and let
+D_(b,N)=Π_(m=1..N)(1−X^m)^(b_m). For arbitrary A∈ℂ⟦X⟧, assume
+
+`coeff_n(A · map(ℤ→ℂ,D_(b,N))) = [n=0]`
+
+for every N∈ℕ and every n≤N. Prove
+
+`A=map(ℤ→ℂ,E_b)`.
+
+Hence every coefficient of A is the complex image of a natural number,
+including constant coefficient1. This is a conclusion about A; integrality
+of its coefficients is not an input. It requires neither analytic convergence
+nor an order on ℂ. Strict positivity still requires the independent occupation
+witness above.
+
+For the proof, map E_b's supplied prefix equations into ℂ and use strong
+induction on n. At N=n, subtract the two degree-n Cauchy-product equations.
+All antidiagonal terms with first index<n vanish by induction; the unique
+(n,0) term is coeff_n(A)−coeff_n(map(E_b)), because D_(b,n)(0)=1.
+This proves the equality at n, including n=0, and power-series extensionality
+finishes. Derive the denominator's constant coefficient directly from its
+finite-product definition; a private implementation lemma is not an exported
+supplier. Scalar mapping then transports the natural witness of E_b.
+
+For an actual normalized native Laurent series, bind A to that exact series
+and independently prove these all-N equations for the same function, gauge,
+width and coefficient indices. This proves all-index arithmetic once the
+prefix provider is supplied; it does not construct that provider for every
+input. Equations only through one finite N yield only the corresponding
+finite prefix. When the equations concern a separately constructed integer
+series instead, §4.2's actual-function comparison remains necessary.
+
+The complex-prefix induction and same-actual normalized-series binding are
+consumer adapters here; the original formal-product ownership and all-N
+scope are retained.
+
+*Needs:* the preceding stabilized E_b and its finite-prefix identities;
+Mathlib coefficient mapping, finite Cauchy products, natural casts and
+power-series extensionality.
 
 Equivalently, coefficient n counts the finite set of tuples of nonnegative
 occupations of colors `(m,c)`, m<=n and c<b_m, whose weighted total is n.
