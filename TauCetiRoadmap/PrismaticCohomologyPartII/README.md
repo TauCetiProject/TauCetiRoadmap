@@ -710,7 +710,7 @@ For bounded prisms define `FormalQCoh(Spf A)=D_(p,I)-comp(A)` and identify it wi
 
 **Proof route.** Establish affine enhanced faithfully flat descent using module descent and convergent truncation towers, then take the monoidal pointwise limits (SAG Proposition 6.2.3.1, p.492). Tensor associativity and completion prove the affine formulas; completed faithfully flat descent gives the formal Čech descriptions. Duality gives the projection formula for dualizable coefficients.
 
-*Needs:* EnhancedDerivedSheaves §§E0.4, E2.6–E2.7, E5:abstract.2–E5:abstract.4; DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §1.22; SchemeAndStackFoundations §§1.1, 1.18, 1.21; AlgebraicVectorBundles §§L0A–L0B for ordinary module/sheaf conventions.
+*Needs:* EnhancedDerivedSheaves §§E0.4, E2.6–E2.7, E5:abstract.2–E5:abstract.4; DerivedModuleAlgebra §§1.1–1.9; DerivedDeRhamCohomology §1.22; SchemeAndStackFoundations §§1.1, 1.18, 1.21; AlgebraicVectorBundles Layers 1–2 for ordinary module/sheaf conventions.
 
 ### 4.1 The absolute prismatic site of a p-adic formal scheme
 
