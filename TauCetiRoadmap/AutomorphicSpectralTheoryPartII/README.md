@@ -1,6 +1,6 @@
 # Roadmap: automorphic spectral theory and trace distributions, part II
 
-**Summary.** Relative period comparisons, as for the Gan–Gross–Prasad conjecture, use adelic test functions that discard all the automorphic spectrum except the part attached to a chosen representation. Beuzart-Plessis, Liu, Zhang and Zhu build them from Schwartz multipliers on the real group and Hecke operators at the finite places. This roadmap develops that method for a connected reductive group G over a number field F, with complex coefficients throughout. For the analysis on automorphic quotients it follows Beuzart-Plessis, Chaudouard and Zydor.
+**Summary.** Relative period comparisons, as for the Gan–Gross–Prasad conjecture, use adelic test functions that discard all the automorphic spectrum except the part attached to a chosen representation. Beuzart-Plessis, Liu, Zhang and Zhu build them from Schwartz multipliers on the real group and Hecke operators at the finite places. This roadmap develops that method for a connected reductive group G over a number field F, with complex coefficients throughout. For the analysis on automorphic quotients it uses the weighted spaces of Beuzart-Plessis, Chaudouard and Zydor.
 
 The analysis begins in one complex variable. Say that a countable set Λ⊂ℂ has rank at most p if the sum of |λ|^−(p+1) over its nonzero points converges. For such Λ, the canonical product of genus p over Λ converges locally uniformly to an entire function whose zeros are exactly the points of Λ, all simple. The roadmap takes this from AnalyticNumberTheoryPartI and adds the bound exp(C(1+|z|)^(p+1)) for some C>0. Two interpolation theorems in ℂⁿ come next. First, for an entire function Ψ of finite order and a polynomial q, some entire ν vanishes exactly where Ψ(q(z))=0 and decays rapidly on vertical strips: for every r, (1+‖z‖)^r|ν(z)| is bounded on each strip ‖Re z‖≤M. Second, for an affine lattice a+ℤb₁+…+ℤb_k with complex-linearly independent b_i and a finite set A, some such ν vanishes at every lattice point outside A and at no point of A.
 
@@ -309,16 +309,18 @@ A proof route is as follows. Use Taylor polynomials for compact-open density and
 
 ### 0.11 Pullback of sharp symbols along Weyl-compatible linear maps
 
-Restriction of sharp archimedean symbols along a linear map of Cartan duals that sends Weyl orbits into Weyl orbits, and composition with a linear section of such a map.
+Restriction of sharp archimedean symbols along an injective linear map of Cartan duals that is compatible with the real-form involutions, their shifted lattices and the Weyl orbits.
 
-Let `(h₁, W₁)` and `(h₂, W₂)` be the complexified Cartan duals with Weyl groups of two real forms as in §0.4, and `ι : h₁* → h₂*` an injective complex-linear map, compatible with the real structures and lattice strips, that sends every `W₁`-orbit into a `W₂`-orbit. Prove that pulling back along `ι` sends the sharp symbols of §0.7, and their Weyl-invariant sharp seeds, on `h₂*` to sharp symbols and Weyl-invariant sharp seeds on `h₁*`, with seminorm estimates uniform in the strip parameters; and that for a linear section `κ` of `ι` on its image, composition with `κ` sends sharp symbols on `h₁*` to functions on the image of `ι` with the same estimates. The same statements hold for the moderate symbols of §0.5. (BPLZZ §4.3, proof of Lemma 4.12, p. 37.)
+Let `(h₁, W₁, θ₁)` and `(h₂, W₂, θ₂)` be the Cartan duals, Weyl groups and real-form sets of two real forms as in §0.4, and `ι : h₁* → h₂*` an injective real-linear map with complexification `ι_ℂ`, such that every `W₁`-orbit is sent into a `W₂`-orbit and, for each `ϑ₁ ∈ θ₁`, some `ϑ₂ ∈ θ₂` satisfies `ι∘ϑ₁ = ϑ₂∘ι` and `ι(Y_{ϑ₁}) ⊂ Y_{ϑ₂}`. Prove that `μ ↦ μ∘ι_ℂ` sends the sharp symbols of §0.7 on `h₂*` to sharp symbols on `h₁*`, with `p_{ϑ₁,M,r}(μ∘ι_ℂ) ≤ C p_{ϑ₂,‖ι‖M,r}(μ)` for every such pair and for `ϑ₁ = ϑ₂ = 1`, where `C` depends only on `ι` and `r`; that it sends `W₂`-invariant symbols to `W₁`-invariant ones; and that a Weyl-invariant sharp seed nonzero at `ι_ℂ(a)` (§0.8) pulls back to one nonzero at `a`. For the moderate symbols `M` of §0.5 neither injectivity nor the condition on involutions and lattices is needed, and composition with a linear retraction `ℓ : h₂* → h₁*` of `ι` that sends every `W₂`-orbit into a `W₁`-orbit gives moderate Weyl-invariant symbols on `h₂*` (§0.5, pullback along Cartan maps; BPLZZ §4.3, proof of Lemma 4.12, p. 37), which need not be sharp.
 
-A proof route is as follows. A linear map changes the strip seminorms of §§0.5 and 0.7 by constants depending on its norm, because `‖Re ι(α)‖` and `‖ι(α)‖` are bounded above and below by multiples of `‖Re α‖` and `‖α‖` for injective `ι`; the Weyl condition makes the pullback of an invariant function invariant.
+A proof route is as follows. Since `ι_ℂ` commutes with complex conjugation and `ι∘ϑ₁ = ϑ₂∘ι`, it maps `h₁*ϑ₁,ℂ` into `h₂*ϑ₂,ℂ` and the strip `‖Re α‖ ≤ M` into the strip of width `‖ι‖M`, and by hypothesis `Y_{ϑ₁}` into `Y_{ϑ₂}`; injectivity gives `c‖x‖ ≤ ‖ι(x)‖ ≤ ‖ι‖‖x‖` with `c > 0`, which compares the weights `(1+‖·‖)^r` for either sign of `r`. If `μ∘ι_ℂ` is not identically zero on `h₁*ϑ₁,ℂ + ϖ`, then `μ` is not identically zero on `h₂*ϑ₂,ℂ + ι(ϖ)`, so `ι(ϖ)` lies in a finite set and, `ι` being injective, so does `ϖ`. The orbit condition makes the pullback of an invariant function invariant.
 
 **Checks.**
 
-- For the diagonal embedding `h* → h* × h*`, `λ ↦ (λ, λ)`, with `W₂ = W × W`, the pullback of `μ₁ ⊗ μ₂` is `μ₁μ₂`, a product of sharp symbols, hence sharp.
-- Injectivity is needed: the zero map pulls a sharp seed `μ` with `μ(0) ≠ 0` back to the constant `μ(0)`, which is not sharp when some `Y_ϑ` is infinite (§0.7).
+- For the diagonal embedding `h* → h* × h*`, `λ ↦ (λ, λ)`, with `W₂ = W × W` and `ϑ₂ = (ϑ, ϑ)`, the pullback of `μ₁ ⊗ μ₂` is `μ₁μ₂`, a product of sharp symbols, hence sharp.
+- Injectivity is needed: the zero map into a split torus satisfies the other hypotheses and pulls a sharp seed `μ` with `μ(0) ≠ 0` back to the constant `μ(0)`, which is not sharp when some `Y_{ϑ₁}` is infinite (§0.7).
+- Both halves of the condition on involutions and lattices are needed. The identity of `ℂ²`, from the datum of `U(1) × G_m` with `G_m` split (`ϑ₁ = (−1, 1)`, `Y = ℤ × {0}`) to that of `U(1) × U(1)` (`ϑ₂ = (−1, −1)`, `Y = ℤ²`), keeps the lattices but does not intertwine the involutions: `exp(a² + b²)sin(πb)` is bounded on vertical strips and vanishes at every point of `ℤ²`, so it is sharp, while its restriction `t ↦ exp(k² + t²)sin(πt)` to `{k} × ℂ` is nonzero for every integer `k`. The map `z ↦ z/2` of `U(1)` commutes with `−1` but sends `ℤ` onto `½ℤ ⊄ ℤ`, and pulls the damped `exp(z²)sin(πz)/(πz)` of the Examples below, which is sharp, back to a function with value `exp((2n+1)²/4)(−1)ⁿ/(π(n+½)) ≠ 0` at every odd integer `2n+1`, not sharp.
+- Composition with a retraction need not be sharp: for the diagonal `z ↦ (z, z)` of `U(1)` into `U(1) × U(1)` and its retraction `ℓ(a, b) = (a+b)/2`, the same damped function composed with `ℓ` has value 1 at every lattice point `(n, −n)`.
 
 *Needs:* §§0.4, 0.5 and 0.7.
 
@@ -504,7 +506,7 @@ The defining construction has the following API.
 
 - Equivalent weights give the same L² carrier with equivalent Hilbert norms and the same smooth-vector topology.
 
-A proof route is as follows. Follow Lemma 2.4.3.1: apply compact generation only to the connected positive real split torus A₀∞, obtaining exponential control in its logarithmic coordinates. Reduce general translations by Iwasawa decomposition, compact representatives for the unipotent quotient and the Siegel covering, then compare these coordinates with the adelic height. No compact generation of G(𝔸) is assumed. Take the proper quotient height and its polynomial comparison with the group height on Siegel sets from AdelicAlgebraicGroups §3.9; no new group-height carrier is defined here.
+A proof route is as follows. Use the argument of BPCZ Lemma 2.4.3.1: apply compact generation only to the connected positive real split torus A₀∞, obtaining exponential control in its logarithmic coordinates. Reduce general translations by Iwasawa decomposition, compact representatives for the unipotent quotient and the Siegel covering, then compare these coordinates with the adelic height. No compact generation of G(𝔸) is assumed. Take the proper quotient height and its polynomial comparison with the group height on Siegel sets from AdelicAlgebraicGroups §3.9; no new group-height carrier is defined here.
 
 *Needs:* AdelicAlgebraicGroups §§3.1, 3.4–3.6; AdelicAlgebraicGroups §3.9 (parabolic-quotient-height).
 
@@ -1419,7 +1421,7 @@ Layers 0–3; AdelicAlgebraicGroups §§2.1–2.3, 4.6–4.7, 4.15; AutomorphicS
 
 ### 5.1 Normalized isolation of the components where a character occurs
 
-Occurrence of a T-character in a cuspidal datum, mixed T-multipliers annihilating each component where it does not occur, and the T-multiplier with value 1 at χ whose range lies in the sum of the components where χ occurs. Sections 5.4, 5.6 and 5.7 use §5.3, and §5.7 also uses §5.1.
+Occurrence of a T-character in a cuspidal datum, mixed T-multipliers annihilating each component where it does not occur, and the T-multiplier with value 1 at χ whose range lies in the sum of the components where χ occurs. Sections 5.4 and 5.6–5.8 use §5.3, and §5.7 also uses §5.1.
 
 A T-character χ occurs in a normalized cuspidal datum (M,σ) if there is one complex parameter s∈(a_M^G)ℂ* for which the induced infinitesimal character equals χ∞ and, for every finite v outside T, the spherical constituent of the normalized induction I_P^G(σ_s,v) has character χ_v. The same parameter must work at all these places. This property descends to the Weyl-and-twist equivalence classes of §2.15a. Denote the resulting set by D(G,ω)_χ. Occurrence is stronger than the almost-everywhere finite-place condition in CAP. (BPLZZ §3.4, Definition 3.16, p.28).
 
@@ -1549,14 +1551,14 @@ A proof route is as follows. Obtain the refined decomposition by splitting the d
 
 ### 5.8 Isolation of one cuspidal-support component of a product of general linear groups
 
-For `G = ∏_i Res_{F_i/F} GL_{n_i}` over a number field `F` and an irreducible admissible π that is a constituent of the normalized induction of a cuspidal representation σ of a Levi subgroup M, with unitary automorphic central character, there is a normalized multiplier preserving π(f) whose range on the central-character `L²` space lies in the single cuspidal-support component of §2.15a attached to `(M, σ)`, for every fixed-`K` Schwartz `f`. In particular this holds for `Res_{E/F}(GL_n × GL_{n+1})`. (BPLZZ Theorem 1.3, pp. 2–3.)
+For `G = ∏_i Res_{F_i/F} GL_{n_i}` over a number field `F` and an irreducible admissible π that is a constituent of the normalized induction of a cuspidal representation σ of a Levi subgroup M, with unitary automorphic central character, there is a normalized multiplier preserving π(f) whose range on the central-character `L²` space lies in the single cuspidal-support component of §2.15a attached to `(M, σ)`, for every fixed-`K` Schwartz `f`. In particular this holds for `Res_{E/F}(GL_n × GL_{n+1})`. (For one factor, BPLZZ Theorem 1.3, pp. 2–3; the product case by the route below.)
 
 A proof route is as follows. A Levi subgroup, a cuspidal datum and a `T`-character of the product are tuples of those of the factors, and occurrence of a `T`-character in a cuspidal datum of the product is occurrence factor by factor; isobaric strong multiplicity one (AutomorphicLFunctionsAndLocalFactors AL.3.7.2) applied to each factor shows that the occurrence set is the single equivalence class of `(M, σ)`, and §5.3 then gives the multiplier, as in §5.6.
 
 **Checks.**
 
 - For one factor the statement is §5.6.
-- For `GL₁ × GL₁` over `ℚ` the cuspidal data are pairs of Hecke characters and the component is the line of `χ₁ ⊗ χ₂`; two pairs that differ by a nontrivial unramified twist `|·|^{it}` in one factor have different `T`-characters, so the occurrence set is a single class.
+- For `GL₂ × GL₂` with `M` the product of the diagonal tori and the central character fixed, let the second factor carry unramified characters with values `i` and `−i`, or 1 and 1, at a place outside `T`. The central value is 1 in both, so the fixed central character does not separate them, while the Satake polynomials `(1−iT)(1+iT) = 1+T²` and `(1−T)² = 1−2T+T²` do; exchanging the two characters of one factor is a Weyl conjugation and leaves its polynomial unchanged.
 
 *Needs:* §§5.3, 5.6 and 2.15a; AutomorphicLFunctionsAndLocalFactors AL.3.7.2, Strong multiplicity one for isobaric sums.
 
@@ -1566,7 +1568,7 @@ For a full-group unwanted datum with the same infinitesimal character, choose a 
 
 ### Dependencies
 
-Layer 4 and the earlier symbol and Schwartz-action layers; AutomorphicSpectralTheory §§1.6–1.10 and Layer 4; SmoothRepresentationsOfLocalGroups SR.4; AutomorphicLFunctionsAndLocalFactors AL.R.4 and AL.3.7.2 only for §5.6.
+Layer 4 and the earlier symbol and Schwartz-action layers; AutomorphicSpectralTheory §§1.6–1.10 and Layer 4; SmoothRepresentationsOfLocalGroups SR.4; AutomorphicLFunctionsAndLocalFactors AL.R.4 and AL.3.7.2 only for §§5.6 and 5.8.
 
 ## Downstream consumers
 
@@ -1588,7 +1590,7 @@ AdelicAlgebraicGroups §§2.1–2.3, 3.1, 3.4–3.6 and 3.9 owns heights, quotie
 
 ReductiveGroups Layer 7 and LieGroups Layer 7 own the group root datum and real descent. The finite involution coset and its shifted spectral lattices in §0.4 specialize those structures. NoncommutativeGeometry N1 owns completed projective tensor products. LocallyConvexDuality §§5.1–5.2 owns the completed injective tensor product and Grothendieck's identification of the projective and injective completions on nuclear spaces; §2.15 applies it only to separate points in its tensor holomorphy criterion. OperatorTheory/SelfAdjointSpectralTheory Parts A–E owns generic spectral calculus; OperatorTheory/OperatorIdeals OI-B32–OI-B41, OI-B84 and Part C owns Hilbert–Schmidt and trace-class tools. BanachSpaceTheory B4 owns the nuclear Banach-operator carrier and its isometric Hilbert trace-class comparison. PDE Lane A owns local Sobolev analysis, and PseudodifferentialOperators Layer 6 owns elliptic parametrices. The quotient nuclear inclusions and spectral realizations here differ by their automorphic weight and support estimates.
 
-AnalyticNumberTheoryPartI §0.15, **Weierstrass primary factors and locally uniform products**, owns the elementary factors, locally uniform product construction and exact zero divisor, and GlobalHolomorphicFunctions §1.1 owns their derivative identities. Here §0.2 adds the fixed-genus finite-rank global growth bound, including rank zero and an origin factor. The native formulas in Suggested.lean spell the supplied product for this acceptance test. ZerosOfLFunctions, standing **finite order** convention and Layer 5.1–5.6, owns order bounds and genus-one Hadamard theory; the predicate in §0.2 is only the existential integral global-bound specialization needed for interpolation. ModularCurvesPartII §1.4a, **Lattice sigma function**, owns the rank-two period-lattice sigma specialization. No Hadamard factorization or elliptic sigma theory is developed here.
+AnalyticNumberTheoryPartI §0.15, **Weierstrass primary factors and locally uniform products**, owns the elementary factors, locally uniform product construction and exact zero divisor, and GlobalHolomorphicFunctions §1.1 owns their derivative identities. Here §0.2 adds the fixed-genus finite-rank global growth bound, including rank zero and an origin factor. The native formulas in Suggested.lean spell the supplied product for this acceptance test. ZerosOfLFunctions, standing **finite order** convention and Layer 5.1–5.6, owns order bounds and genus-one Hadamard theory; the predicate in §0.2 is only the existential integral global-bound specialization needed for interpolation. ModularCurvesPartII §1.4a, **Sigma, quasi-periods and the oriented Legendre relation**, owns the rank-two period-lattice sigma specialization. No Hadamard factorization or elliptic sigma theory is developed here.
 
 Mathlib supplies Euclidean Schwartz functions, entire holomorphy, exponential and polynomial evaluation, unordered sums/products, almost-everywhere Lp classes and algebraic centroids. Their generic definitions are not targets here. CongruenceSpectralGap Layers 0–5 (from the congruence quotient and positive spectrum to the parameter bound and congruence gap) owns the congruence Laplacian gap, including its continuous threshold and curvature normalization; no target here uses that gap. Its Luo–Rudnick–Sarnak bound (§5.1) is the O(m)-spherical case over ℚ of the archimedean parameter bound that §3.6a proves for every number field and archimedean type. GanGrossPrasadUnitaryGroups §§6.3–6.4 owns relative period applications and trace comparison, and its §6.3a owns the theorem that base-change-compatible multipliers preserve matching and smooth transfer (BPLZZ §4.2, Proposition 4.8, pp.34–35); §4.3 here supplies the scalar multiplier action that theorem uses. Harmonic analysis on reductive groups over nonarchimedean local fields (Plancherel inversion, tempered matrix-coefficient bounds, smoothing traces, Harish-Chandra descent, Schwartz germs and Fourier-averaging extensions) is outside this roadmap. Harish-Chandra's real Plancherel decomposition, used in §§1.2 and 1.6, is the AutomorphicFormsOnReductiveGroups contract real-plancherel-decomposition below, the same request with the same owner as in GanGrossPrasadUnitaryGroups.
 
@@ -1704,7 +1706,7 @@ Consume AnalyticNumberTheoryPartI §0.15, **Weierstrass primary factors and loca
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-Consume AL.R.4, **GLₙ isobaric sums**, for normalized isobaric construction, and AL.3.7.2, **Strong multiplicity one for isobaric sums**, for uniqueness, including arbitrary unramified norm twists and multiplicities of cuspidal constituents. Equality at almost all unramified places identifies the inducing multiset in §5.6, not an arbitrary irreducible constituent of an induction.
+Consume AL.R.4, **GLₙ isobaric sums**, for normalized isobaric construction, and AL.3.7.2, **Strong multiplicity one for isobaric sums**, for uniqueness, including arbitrary unramified norm twists and multiplicities of cuspidal constituents. Equality at almost all unramified places identifies the inducing multiset in §§5.6 and 5.8, not an arbitrary irreducible constituent of an induction.
 
 ### From TauCetiRoadmap.SpectralManifolds
 
