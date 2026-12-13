@@ -742,8 +742,7 @@ finitely many morphisms from geometrically reduced `k`-schemes of finite type. L
 - The `f_i` all factor through a smallest closed subgroup `H ⊆ G`, the subgroup they *generate*.
   It is the closure of the union of the images of all the `f_n`, with its reduced structure. `H` is
   smooth, its formation commutes with field extension, and it is connected when every `X_i` is
-  geometrically connected with a point mapped to `1` (Mil15, Prop. 2.24–2.29 and the proof of
-  2.24).
+  geometrically connected with a point mapped to `1` (Mil15, Prop. 2.24–2.29).
 - If the family is nonempty and every `X_i` is geometrically connected with a point mapped to `1`,
   then `f_n : Xⁿ → H` is surjective, hence schematically dominant, for every large `n`. Route: over
   `k̄`, for an irreducible component `C` of some `X_i` and `c ∈ C(k̄)`, the maps
