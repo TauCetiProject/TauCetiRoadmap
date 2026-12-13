@@ -159,9 +159,10 @@ root of unity. Do not drop the lift's scalar normalization.
 
 Export the actual finite-quotient representation, the exact level, embedded
 cyclotomic entry witnesses, signed permutations and the square-action law
-to ModularRepresentationCertificates. QuasiHopfAlgebrasAndTwists §4.3
-and QuantumGroupModularData §§4.1–4.2 own their categorical and
-normalization specializations; this roadmap supplies the general theorem.
+to ModularRepresentationCertificates. QuasiHopfAlgebrasAndTwists and
+QuantumGroupModularData retain ownership of their categorical and
+normalization specializations as downstream applications, rather than
+construction suppliers. This roadmap supplies the general theorem.
 ModularDataClassificationCertificates §2.1 owns its twelve-lift bookkeeping.
 An application there must independently match a genuine categorical datum
 and check its remaining admissibility clauses. These four conclusions
