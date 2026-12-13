@@ -7,14 +7,13 @@ field** under the Cartier isomorphism: `T` is an `𝔽_p`-scheme, `S → T` is s
 proper smooth with finite locally free Hodge cohomology compatible with every base change, and
 with its Hodge-to-de Rham spectral sequence degenerating at `E_1`. These are the `(LFBS)` and
 `(HdR)` hypotheses defined below. Further targets
-give Hasse–Witt operations, de Rham `F`-zips, equivariant refinements and vanishing-order bounds for
-Picard–Fuchs equations.
+give Hasse–Witt operations, de Rham `F`-zips and equivariant refinements.
 
 The closest interfaces are *DerivedDeRhamCohomology* (ordinary affine de Rham and Cartier),
 *CrystallineCohomology* (affine connection carriers), *PCurvature* (`p`-curvature and Cartier
-descent), and *ComplexComparisonPartII* (proper coherent GAGA and the shared characteristic-zero
-Gauss–Manin interface for its relative comparisons). Exact contracts and ownership are listed after
-the specification.
+descent), and *ComplexComparisonPartII* (the relative Hodge degeneration theorem over `ℚ`-schemes
+and the shared characteristic-zero Gauss–Manin interface for its relative comparisons). Exact
+contracts and ownership are listed after the specification.
 
 Layer 0 gives the scheme realization, exterior complexes, Koszul filtration and derivation calculus.
 Layer 1 globalizes the connection and `p`-curvature interfaces. Layers 2–4 construct
@@ -66,7 +65,7 @@ Every definition and theorem in this roadmap uses the following fixed convention
      for `i ∈ ℤ` (with `Ω^{≥ i}_{X/S} = Ω^•_{X/S}` for `i ≤ 0`).
    * When `S` has prime characteristic `p > 0` and `π : X → S` is smooth and qcqs, the **conjugate
      filtration** is the decreasing filtration defined by canonical truncation `τ_{≤ m − i}` on
-     `F_{X/S,*}Ω^•_{X/S}` ([Kat72, §2.2.2, §2.3], [Ren26, §2.2]):
+     `F_{X/S,*}Ω^•_{X/S}` ([Kat72, §2.2.2, §2.3]):
      `F^i_{conj} ℋ^m_{dR}(X/S) := Im(ℝ^m π^{(p)}_*(τ_{≤ m − i}(F_{X/S,*}Ω^•_{X/S})) → ℝ^m
      π^{(p)}_*(F_{X/S,*}Ω^•_{X/S}) ≃ ℋ^m_{dR}(X/S)),`
      satisfying `F^i_{conj} = ℋ^m_{dR}(X/S)` for `i ≤ 0` and `F^i_{conj} = 0` for `i ≥ m + 1`. Its
@@ -86,8 +85,8 @@ Every definition and theorem in this roadmap uses the following fixed convention
      Deligne's nilpotence bound) hold without them.
    * **Base hypotheses.** In §2.4(3), the identification `conjE_2^{a, b} ≃ F^*_{abs, S} R^a
      π_*Ω^b_{X/S}` requires flatness of `F_{abs, S}` or base-change compatibility of Hodge
-     cohomology. In §5.3(2) and §5.4(2), pulling vanishing or vanishing orders back across
-     `F^*_{abs, S}` requires the base to be reduced.
+     cohomology. In §5.3(2), pulling vanishing back across `F^*_{abs, S}` requires the base
+     to be reduced.
 6. **Universal minus sign in Katz's `p`-curvature formula.** With the Yoneda and left-form
    conventions above, `θ^j= gr^j_{F_{Hdg}}∇_{GM}` equals the Kodaira–Spencer cup-product ([Kat72,
    Proposition 1.4.1.7]). The square in §5.2 uses `−F^*_{abs,S}(θ^j)` in every degree. The relative
@@ -95,8 +94,7 @@ Every definition and theorem in this roadmap uses the following fixed convention
    with the corrected sign. [LL25, Theorem 4.2.1] (citing [Kat72, Theorem 3.2]) writes this minus
    normalization for a smooth projective family over a characteristic-`p` field; it is a sign
    reference, not a source for the full relative generality. Compare [Kat72, (3.4.1.5), (3.5.0.3)]. The printed factor `(−1)^{b+1}` in [Kat72, Theorem 3.2] does not give this
-   square for odd `b`. [Ren26, Lemma 2.23, footnote 1] records the correction, and [Bar26, Remark
-   1.11] is a corroborating sign notice.
+   square for odd `b`. [Bar26, Remark 1.11] is a corroborating sign notice.
 
 ---
 
@@ -172,7 +170,7 @@ SchemeAndStackFoundations §§2.1–2.2, 2.5–2.6.
     (1.0.3.6)]).
   * Künneth decomposition on fiber products: for `X, Y` over `S`, `Ω^n_{(X ×_S Y)/S} ≃ ⊕_{a+b=n}
     pr_1^*Ω^a_{X/S} ⊗_{𝒪_{X ×_S Y}} pr_2^*Ω^b_{Y/S}` with `d(pr_1^*α ∧ pr_2^*β) = pr_1^*(dα) ∧
-    pr_2^*β + (−1)^a pr_1^*α ∧ pr_2^*(dβ)` ([Ren26, (2.18.1)]).
+    pr_2^*β + (−1)^a pr_1^*α ∧ pr_2^*(dβ)` ([SP, Tag 0FMA]).
   * Smoothness properties: if `π : X → S` is smooth of relative dimension `d`
     (`SmoothOfRelativeDimension d π`), then `Ω^q_{X/S}` is finite locally free of rank `binom(d, q)`
     for `0 ≤ q ≤ d` and `Ω^q_{X/S} = 0` for `q > d`; on an affine chart étale over `𝔸^d_S` with
@@ -232,7 +230,7 @@ DerivedDeRhamCohomology §§2.12, 2.19–2.21; SchemeAndStackFoundations §2.18.
 
 * **Definitions & Statements:**
   1. **Cotangent and tangent exact sequences for smooth morphisms ([KO68, §2], [Kat72, (1.1.1)],
-     [Ren26, (5.8.1)], [SP, Tag 02K4]):** Let `X —π→ S —g→ T` be morphisms of schemes with `π`
+     [SP, Tag 02K4]):** Let `X —π→ S —g→ T` be morphisms of schemes with `π`
      smooth. Then the canonical sequence of `𝒪_X`-modules
      `0 → π^*Ω^1_{S/T} → Ω^1_{X/T} → Ω^1_{X/S} → 0`
      is short exact and locally split (since `Ω^1_{X/S}` is finite locally free). If `g : S → T` is
@@ -268,23 +266,32 @@ DerivedDeRhamCohomology §§2.12, 2.19–2.21; SchemeAndStackFoundations §2.18.
     ≠ 2`), `π^*Ω^1_{k[t]/k} → Ω^1_{X/k}` sends `dt ↦ 2x dx` and fails to be locally split at `x = t
     = 0`, while in characteristic `2` for `x^2 − t = 0` it sends `dt ↦ 0` and fails to be injective.
 
-### 0.4 Jacobson–Deligne and Hochschild characteristic-`p` derivation identities
+### 0.4 Hochschild's identity, with the cited Jacobson and Deligne identities
 
-* **Statements:** Let `p` be a prime number, let `B` be a commutative `𝔽_p`-algebra, let `D ∈
-  Der_{𝔽_p}(B, B)`, and let `x, g ∈ B`. Write `mul_b ∈ End_{𝔽_p}(B)` for multiplication by `b ∈ B`.
+Let `p` be a prime number, let `B` be a commutative `𝔽_p`-algebra, let `D ∈ Der_{𝔽_p}(B, B)`, and
+let `x, g ∈ B`. Write `mul_b ∈ End_{𝔽_p}(B)` for multiplication by `b ∈ B`.
+
+* **Cited from Tau Ceti (not targets here):**
   1. **Jacobson linear differential operator identity ([Kat72, (7.1.2.3)]):**
      `(D + mul_g)^p = D^p + mul_{D^{p−1}(g)} + mul_{g^p} in End_{𝔽_p}(B).`
+     This is `Derivation.add_mulLeft_pow_char`
+     (`TauCeti/RingTheory/Derivation/PCurvature/RankOne.lean`), owned by *PCurvature* §1.4.
   2. **Deligne's `p`-th power scaling identity ([Kat70, Proposition 5.3], corrected by
      [Kat70Err]):**
-     `(gD)^p=g^pD^p−g D^{p−1}(g^{p−1})D=g^pD^p+(gD)^{p−1}(g)D in End_{𝔽_p}(B).`
-     The powers denote compositions of additive operators. The two coefficient expressions agree by
-     extending `D` to `B[t]` with `D(t)=1` and applying the corrected identity to `t`.
+     `(gD)^p=g^pD^p+(gD)^{p−1}(g)D in End_{𝔽_p}(B).`
+     This is `Derivation.pPow_smul` (`TauCeti/RingTheory/Derivation/PPow.lean`), owned by
+     *PCurvature* §0.3. The powers denote compositions of additive operators.
+     **Remark.** The coefficient can be rewritten as `(gD)^{p−1}(g) = −g D^{p−1}(g^{p−1})`, by
+     extending `D` to `B[t]` with `D(t)=1` and applying the identity to `t`.
+
+* **Statement:**
   3. **Hochschild's identity ([Kat72, (3.5.2.6)]):**
      `D^{p−1}(x^{p−1} D(x)) − x^{p−1} D^p(x) = −(D(x))^p in B.`
      In particular, if `x ∈ B^×`, dividing by `x^p` yields `D^{p−1}(x^{−1} D(x)) − x^{−1} D^p(x) =
      −(x^{−1} D(x))^p` ([Kat72, (3.5.2.4)]).
 
-*Needs:* Mathlib `Derivation`, `CharP`.
+*Needs:* Mathlib `Derivation`, `CharP`; Tau Ceti `Derivation.add_mulLeft_pow_char`,
+`Derivation.pPow_smul` (PCurvature §§0.3, 1.4).
 
 **Check.** Over `𝔽_3[x]` with `D=∂_x` and `g=x`, `(xD)^3=xD` and `−xD^2(x^2)D=xD`.
 
@@ -484,7 +491,8 @@ SchemeAndStackFoundations §§0.8, 0.29.
      * `C_{S/T}([ω]) = σ_{S/T}^*(ω)` in `Γ(S^{(p)}, Ω^1_{S^{(p)}/T})`;
      * `ω` is Zariski-locally logarithmic on `S` (locally of the form `u^{−1} du` for `u ∈ 𝒪_S^×`).
 
-*Needs:* §0.4, §1.2, §2.2.
+*Needs:* §0.4, §1.2, §2.2; Tau Ceti `Derivation.add_mulLeft_pow_char`, `Derivation.pPow_smul`
+(PCurvature §§0.3, 1.4).
 
 ### 2.4 Canonical truncation, conjugate filtration, and the conjugate spectral sequence
 
@@ -543,7 +551,7 @@ SchemeAndStackFoundations §§0.8, 0.29.
      hypercohomology spectral sequence of §0.0 ([SP, Tag 0FL6]). For ordinary affine-cover
      computations require affine finite intersections. Prove coherence when `S` is locally
      Noetherian and `π` is proper and locally of finite presentation.
-  3. **Flat base change ([Ren26, Lemma 2.18(1)], [SP, Tag 02KH]):** If `π : X → S` is qcqs and
+  3. **Flat base change ([SP, Tag 02KH]):** If `π : X → S` is qcqs and
      locally of finite type, and `u : S' → S` is flat with base change `π' : X' := X ×_S S' → S'`,
      then for all `m ≥ 0` and `i ∈ ℤ` the canonical base-change maps
      `u^*ℝ^m π_*Ω^{≥ i}_{X/S} ≅ ℝ^m π'_*Ω^{≥ i}_{X'/S'} and u^* F^i_{Hdg}ℋ^m_{dR}(X/S) ≅
@@ -579,7 +587,7 @@ SchemeAndStackFoundations §§0.8, 0.29.
        ℋ^r(Ω^•_{S/T}(ℋ^m_{dR}(X/S), ∇_{GM}))`).
      * **Cup-product compatibility ([KO68, Theorem 1]):** Cup product `∪ : ℋ^m_{dR}(X/S) ⊗_{𝒪_S}
        ℋ^n_{dR}(X/S) → ℋ^{m+n}_{dR}(X/S)` is a morphism in `MIC(S/T)`.
-     * **Functoriality and base change ([KO68, §2], [Ren26, Lemma 2.18(2)]):** Pullback along any
+     * **Functoriality and base change ([KO68, §2]):** Pullback along any
        `S`-morphism `f : X_1 → X_2` of smooth qcqs `S`-schemes is a morphism `f^* :
        (ℋ^m_{dR}(X_2/S), ∇_{GM}) → (ℋ^m_{dR}(X_1/S), ∇_{GM})` in `MIC(S/T)`; formation of
        `(ℋ^m_{dR}(X/S), ∇_{GM})` commutes with flat base change `(S', T') → (S, T)` with `S'/T'`
@@ -625,8 +633,8 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
 
 * **Definitions & Statements:** Let `X —π→ S —g→ T` be morphisms of schemes with `π` smooth and
   qcqs, and `g` smooth.
-  1. **Kodaira–Spencer class and map ([Kat72, (1.1.1)–(1.1.3), Proposition 1.3.1, Corollary 1.3.2],
-     [Ren26, 5.8]):**
+  1. **Kodaira–Spencer class and map ([Kat72, (1.1.1)–(1.1.3), Proposition 1.3.1, Corollary
+     1.3.2]):**
      * Define the **Kodaira–Spencer class** `ρ_π ∈ Ext^1_{𝒪_X}(Ω^1_{X/S}, π^*Ω^1_{S/T}) ≃ H^1(X,
        T_{X/S} ⊗_{𝒪_X} π^*Ω^1_{S/T})` as the Yoneda extension class of `0 → π^*Ω^1_{S/T} → Ω^1_{X/T}
        → Ω^1_{X/S} → 0`, and the **Kodaira–Spencer morphism** `KS_π : T_{S/T} → R^1 π_* T_{X/S}`
@@ -638,13 +646,10 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
        Ω^1_{S/T} ⊗_{𝒪_S} R^{q+1}π_*Ω^{b−1}_{X/S}` of `0 → π^*Ω^1_{S/T} ⊗ Ω^{b−1}_{X/S} →
        K^0/K^2(Ω^b_{X/T}) → Ω^b_{X/S} → 0` is given by cup-product with `ρ_π` ([Kat72, Corollary
        1.3.2]).
-     * Prove compatibility of `KS_π` with flat base change on `S` and vanishing of `KS_π` on
-       constant families `Y ×_T S → S` ([Ren26, Corollary 5.12 proof]).
-  2. **Griffiths transversality ([Kat72, Proposition 1.4.1.6], [Ren26, Lemma 2.17(1)]):** For all `m
+  2. **Griffiths transversality ([Kat72, Proposition 1.4.1.6]):** For all `m
      ≥ 0` and `i ∈ ℤ`,
      `∇_{GM}(F^i_{Hdg} ℋ^m_{dR}(X/S)) ⊆ Ω^1_{S/T} ⊗_{𝒪_S} F^{i−1}_{Hdg} ℋ^m_{dR}(X/S).`
-  3. **Graded Gauss–Manin Higgs field ([Kat72, Proposition 1.4.1.7, Corollary 1.4.1.9], [Ren26,
-     Definition 2.21]):**
+  3. **Graded Gauss–Manin Higgs field ([Kat72, Proposition 1.4.1.7, Corollary 1.4.1.9]):**
      * Griffiths transversality induces an `𝒪_S`-linear map, the **Higgs field** of `ℋ^m_{dR}(X/S)`,
        `θ = ⊕_{i ∈ ℤ} θ^i : ⊕_{i ∈ ℤ} gr^i_{F_{Hdg}} ℋ^m_{dR}(X/S) → Ω^1_{S/T} ⊗_{𝒪_S} ⊕_{i ∈ ℤ}
        gr^{i−1}_{F_{Hdg}} ℋ^m_{dR}(X/S),`
@@ -676,8 +681,7 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
 ### 4.1 `E_1`-degeneration equivalences, Katz's base-change tautology, and generic spreading-out
 
 * **Statements:**
-  1. **Filtered-complex `E_1`-degeneration equivalences ([Del71, Proposition 1.3.2], [Ren26, Lemma
-     2.19, Corollary 2.20]):**
+  1. **Filtered-complex `E_1`-degeneration equivalences ([Del71, Proposition 1.3.2]):**
      * For any complex `K^•` in an abelian category with a finite decreasing filtration `F^• K^•`,
        the spectral sequence `E_1^{i, j} = H^{i+j}(gr^i_F K^•) ⇒ H^{i+j}(K^•)` degenerates at `E_1`
        if and only if `H^m(F^i K^•) → H^m(K^•)` is a monomorphism for all `i, m`, if and only if `0
@@ -700,37 +704,14 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
        ℋ^m_{dR}(X/S) ≅ R^{m−i}π_*Ω^i_{X/S}` (so `F^{m+1}_{Hdg} ℋ^m_{dR}(X/S) = 0`), and
      * `(LFBS)`, `(HdR)`, and the formation of `(ℋ^m_{dR}(X/S), F^•_{Hdg})` commute with arbitrary
        base change `u : S' → S`.
-  3. **Characteristic-`0` projective degeneration and generic spreading out.** Prove the following
-     specialization of [Del68, Théorème 5.5(i)(ii)]: for a smooth projective morphism over a
-     `ℚ`-scheme, `(LFBS)` and `(HdR)` hold. The following comparison and reduction lemmas are part
-     of this target, in the bounded-below realization of §0.0:
-     * For a smooth projective variety over a characteristic-`0` field, descend to a finitely
-       generated subfield, embed it in `ℂ`, and construct the bounded filtered algebraic-to-analytic
-       de Rham comparison. Use the proper coherent GAGA comparison on each `Ω^a`, and the universal
-       derivation to show that the induced maps of complexes commute with `d` as base-linear maps.
-       Prove scalar-extension compatibility and descent by faithful field extension. A projective
-       embedding makes the analytification compact Kähler; apply *ComplexKahlerGeometry* §§6.3, 8.1
-       to get field-level `E_1` degeneration ([Del68, §5.2, pp. 120–121]). This target includes the
-       specialization and filtered comparison; it does not apply coherent GAGA to a non-`𝒪_X`-linear
-       differential.
-     * For a finite-dimensional local `ℂ`-algebra `A` with maximal ideal `𝔪` and residue-field
-       identification `A/𝔪 ≃ ℂ` and a smooth projective `Y/A`, prove that the analytic relative de
-       Rham complex resolves the constant sheaf `A` by reduction through the maximal-ideal
-       filtration ([Del68, Lemma 5.5.3]). Compare the filtered algebraic and analytic complexes by
-       the preceding termwise construction. Establish the length inequalities (5.5.4)–(5.5.7):
-       field-level degeneration forces equality, and [Del68, (3.5.1)] then gives freeness of each
-       Hodge cohomology module and degeneration over `A`.
-     * Prove finite-presentation descent, reduction to Artinian quotients of completed local
-       Noetherian characteristic-`0` bases, and the formal-functions and cohomology/base-change
-       comparisons used in [Del68, proof of Théorème 5.5, pp. 123–125]. Deduce `(LFBS)` and `(HdR)`
-       for the stated arbitrary `ℚ`-base by approximation and faithful flatness of completion. These
-       relative reductions are targets here; field-level degeneration alone is not being used as a
-       substitute for them.
+  3. **Generic spreading out.** For a smooth proper morphism over a `ℚ`-scheme, `(LFBS)` and
+     `(HdR)` hold by *ComplexComparisonPartII* §C5.3, `relativeHodgeBundles` ([Del68, Théorème
+     5.5(i)(ii)]); that theorem is cited here, not planned again.
      Using this input and the cohomology-and-base-change and generic-flatness results identified in
      the supplier contracts, prove: let `R` be a finitely generated `ℤ`-algebra that is a
      characteristic-`0` integral domain, let `S` be a smooth `R`-scheme of finite type, and let `π:X
      → S` be smooth and projective. There exists `0≠ a∈ R` such that after base change to `R[1/a]`
-     the following hold ([Kat72, (5.0.1)], [Ren26, Lemma 2.25]):
+     the following hold ([Kat72, (5.0.1)]):
      * `R[1/a]` is smooth over `ℤ`;
      * `(LFBS)` holds for `π_{R[1/a]}`;
      * `(HdR)` holds for `π_{R[1/a]}` and for every fiber `π_{κ(𝔭)} : X_{κ(𝔭)} → S_{κ(𝔭)}` over `𝔭 ∈
@@ -740,7 +721,7 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
        `ℋ^m_{dR}(X_{κ(𝔭)}/S_{κ(𝔭)})`.
 
 *Needs:* §0.0, §3.1; SchemeAndStackFoundations §§0.8–0.9, 2.6, 4.9, 4.12; JacobianChallenge
-§§C.1–C.2; ComplexKahlerGeometry §§6.3, 8.1; ComplexComparisonPartII §§C1.9, C5.2.
+§§C.1–C.2; ComplexComparisonPartII §C5.3.
 
 * **Degeneration check:** For `K=[k —1→ k]` in degrees `0,1` with its stupid decreasing filtration,
   `E_1^{0,0}=E_1^{1,0}=k` and `d_1=1`. Also `H^1(F^1K)=k → H^1(K)=0` is not injective. This tests
@@ -749,8 +730,8 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
 
 ### 4.2 `E_2`-degeneration and base change of the conjugate spectral sequence
 
-* **Theorem ([Kat72, Proposition 2.3.2, Corollary 2.3.2.16], [Wed08, (1.11)], [Ren26, Lemma
-  2.24]):** Let `S` be an `𝔽_p`-scheme and let `π : X → S` be a proper smooth morphism satisfying
+* **Theorem ([Kat72, Proposition 2.3.2, Corollary 2.3.2.16], [Wed08, (1.11)]):** Let `S` be an
+  `𝔽_p`-scheme and let `π : X → S` be a proper smooth morphism satisfying
   `(LFBS)` and `(HdR)`. Then:
   1. The conjugate spectral sequence `conjE_2^{a, b} ≃ F^*_{abs, S} R^a π_*Ω^b_{X/S} ⇒
      ℋ^{a+b}_{dR}(X/S)` degenerates at `E_2`.
@@ -766,7 +747,7 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
 
 ### 4.3 Horizontality of `F^•_{conj}`, vanishing of graded `p`-curvature, and Deligne–Katz nilpotence bound
 
-* **Theorem ([Kat72, (2.3.0), (3.1.1)–(3.1.3)], [Kat70, Corollary 7.5], [Ren26, Lemma 2.17(2)]):**
+* **Theorem ([Kat72, (2.3.0), (3.1.1)–(3.1.3)], [Kat70, Corollary 7.5]):**
   Let `X —π→ S —g→ T` be smooth morphisms of `𝔽_p`-schemes with `π` qcqs. Then:
   1. **Horizontality of the conjugate spectral sequence:** For every `r ≥ 2`, the terms `conjE_r^{a,
      b}` carry canonical integrable `T`-connections making `d_r` horizontal and inducing `∇_{GM}` on
@@ -822,7 +803,7 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
        making [Kat72, (2.3.4.2.4)] commute, and prove that `F^{m−i−1}_{conj} ⊕ F^{i+2}_{Hdg} ≅
        ℋ^m_{dR}(X/S)` if and only if `HW_m(i+1)` is an isomorphism.
   2. **De Rham `F`-zips and ordinarity, in Wedhorn's convention ([Wed08, Definitions 1.7, 1.12,
-     1.13], [Ren26, Definitions 3.1–3.2, Example 3.3, Lemma 3.6]):**
+     1.13]):**
      * Define an `F`-zip over an `𝔽_p`-scheme `S` to be a tuple `(ℳ,C^•,D_•,φ_•)`, where `ℳ` is
        finite locally free, `C^•` is a descending filtration of `F^*_{abs,S}ℳ`, `D_•` is an
        ascending filtration of `ℳ`, both are locally finite, exhaustive and separated by locally
@@ -839,10 +820,9 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
      * Call an `F`-zip `(ℳ, C^•, D_•, φ_•)` over `S` to be **ordinary** if `F^*_{abs, S}(D_{i−1}) ⊕
        C^i ≅ F^*_{abs, S}(ℳ)` for all `i ∈ ℤ`. Prove that over `S = Spec k` with `k` a **perfect**
        field of characteristic `p > 0`, ordinarity of the de Rham `F`-zip implies opposite-flag
-       transversality before Frobenius pullback:
+       transversality before Frobenius pullback ([Wed08, Introduction, Definition 1.12]):
        `F^i_{Hdg} H^m_{dR}(X/k) ⊕ F^{m−i+1}_{conj} H^m_{dR}(X/k) = H^m_{dR}(X/k) (∀ i ∈ ℤ),`
-       in particular `F^i_{Hdg} H^m_{dR}(X/k) ∩ F^{m−i+1}_{conj} H^m_{dR}(X/k) = 0` ([Ren26, Lemma
-       3.6]).
+       in particular `F^i_{Hdg} H^m_{dR}(X/k) ∩ F^{m−i+1}_{conj} H^m_{dR}(X/k) = 0`.
 
 *Needs:* §4.2.
 
@@ -872,7 +852,8 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
      (interpreting `Ω^{−1}_{B/R} := 0`, so for `b = 1` the left-hand side is identically `0` in `B`
      by Hochschild's identity §0.4).
 
-*Needs:* §0.2, §0.4, §2.2, §3.3.
+*Needs:* §0.2, §0.4, §2.2, §3.3; Tau Ceti `Derivation.add_mulLeft_pow_char`,
+`Derivation.pPow_smul` (PCurvature §§0.3, 1.4).
 
 ### 5.2 Katz's `p`-curvature formula
 
@@ -967,64 +948,6 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
 
 *Needs:* §3.4, §5.2.
 
-### 5.4 Vanishing-order transfer and `p`-curvature bounds for `g`-integral formal horizontal sections
-
-* **Definitions & Statements:**
-  1. **Order of vanishing along a section ([Ren26, Definition 2.22]):** For a smooth morphism `S →
-     Spec R`, a section `s ∈ S(R)` with ideal sheaf `ℐ_s := ker(𝒪_S → s_*𝒪_{Spec R})`, an integer `N
-     ≥ 0` (setting `ℐ_s^m := 𝒪_S` for `m ≤ 0`), and a quasi-coherent `𝒪_S`-module `ℰ`, say that a
-     local section `w ∈ ℰ(U)` **vanishes to order `N` along `s`** on `U` if `w ∈ (ℐ_s^N ℰ)(U)`, and
-     that an `𝒪_S`-linear map `α : ℰ_1 → ℰ_2` vanishes to order `N` along `s` on `U` if `α(ℰ_1|_U) ⊆
-     (ℐ_s^N ℰ_2)|_U`.
-  2. **Frobenius order lemma and vanishing-order transfer.** First prove: locally along a section of
-     a smooth morphism over a reduced `𝔽_p`-algebra, `a^p ∈ℐ_s^N` implies `a∈ℐ_s^{⌈N/p⌉}`. Work in
-     neighborhoods on which the section is a closed immersion. The associated graded algebra is
-     `Sym(ℐ_s/ℐ_s^2)`, locally a polynomial algebra over the reduced base; a nonzero leading form in
-     degree `r` has nonzero `p`-th power in degree `pr`. At a point over a field use the maximal
-     ideal of the regular local ring `𝒪_{S,s}` and its polynomial associated graded.
-     Apply this coefficientwise to the Frobenius pullback of a map of finite locally free sheaves
-     and the square in §5.2: let `R` be reduced of characteristic `p`, `S/R` smooth with a section
-     `s∈ S(R)`, and `π:X → S` proper smooth satisfying `(LFBS)` and `(HdR)`. For `n=q+j`, if
-     `gr^q_{F_{conj}}ψ_p` vanishes to order `N` along `s` near its image, then `θ^j` vanishes to
-     order `⌈N/p⌉` there. The local-stalk statement also holds at any point over a field. This is a
-     deduction from §5.2 and the order lemma; [Ren26, Lemma 2.23] states the weaker floor bound, and
-     [LL25, §4.3, proof of Theorem 4.1.1] uses the corresponding transfer.
-
-  3. **`g`-integral and `ω(p)`-integral formal horizontal sections and their `p`-curvature estimate
-     ([LL25, §2.2], [Ren26, Definitions 2.5–2.8, Lemmas 2.7, 2.11, 2.12, 2.15]):**
-     * Let `R` be an integral domain of characteristic `0` with fraction field `K = Frac(R)`, let `S
-       = Spec A` be a smooth affine `R`-scheme with a section `s ∈ S(R)` whose ideal `I_s ⊂ A` is
-       generated by a regular sequence `x_1, …, x_d` with `I_s`-adic completion `Â_{I_s} ≃ R[[x_1,
-       …, x_d]]`, and let `(ℰ, ∇)` be an integrable `R`-connection on a finite free `A`-module `M =
-       ⊕_{i=1}^r A e_i`.
-     * Prove existence and uniqueness of the **formal horizontal section** `ṽ_K = Σ_{i=1}^r f_i e_i
-       ∈ M ⊗_A K[[x_1, …, x_d]]` satisfying `∇̂(ṽ_K) = 0` and `f_i(0) = v_i ∈ K` for any initial
-       value `v_K = Σ_{i=1}^r v_i e_i(s_K)` ([Bos01, §3.4.1], [LL25, Proposition 2.2.1], [Ren26,
-       Definition 2.5]).
-     * For a function `g : {primes} → ℕ` and `v = Σ_{i=1}^r v_i e_i(s)` with `v_i ∈ R`, define
-       `ṽ_K` to be **`g`-integral** if for every `1 ≤ i ≤ r` and every multi-index `α ∈ ℕ^d`, the
-       coefficient of `x^α` in `f_i ∈ K[[x_1, …, x_d]]` lies in `R_{|α|} := R[1/q | q prime, |α| ≥
-       g(q) + 1] ⊆ K`, and **`ω(p)`-integral** if it is `g`-integral for some `g` with `lim_{p → ∞}
-       g(p)/p = ∞` ([Ren26, (2.6.4)–(2.6.5), Definition 2.8]; prove equivalence with the
-       completed-subring definition of [LL25, Definition 2.2.5] up to replacing `g` by `⌊g / 2⌋`,
-       [Ren26, Lemma 2.7, Remark 2.9], and prove that integrality over `R[1/N][[x_1, …, x_d]]`
-       implies `ω(p)`-integrality, [Ren26, Lemma 2.12]).
-     * **Mod-`𝔭` `p`-curvature vanishing estimate ([Ren26, Lemma 2.15]):** Suppose `ṽ_K` is
-       `g`-integral, and let `𝔭 ⊂ R` be a prime ideal whose residue field `κ(𝔭) = Frac(R/𝔭)` has
-       characteristic `p > 0` (e.g. any maximal ideal of `R` when `R` is finitely generated over
-       `ℤ`). Write `ṽ_{R_𝔭} := Σ_{i=1}^r f_i^{< g(p)} e_i ∈ M ⊗_R R_𝔭` for the truncation to total
-       degree `< g(p)`, and `w̄ ∈ M ⊗_R κ(𝔭)` for any lift modulo `I_{s, κ(𝔭)}^{g(p)}` of its
-       reduction modulo `𝔭` (note `w̄(s_{κ(𝔭)}) = v̄` whenever `g(p) ≥ 1`). Then for every
-       derivation `∂ ∈ Der_{κ(𝔭)}(A ⊗_R κ(𝔭), A ⊗_R κ(𝔭))`,
-       `ψ_p(∂)(w̄) ∈ I_{s, κ(𝔭)}^{g(p) − p} · (M ⊗_R κ(𝔭)).`
-
-*Needs:* §1.2, §4.1, §5.2; Mathlib `MvPowerSeries`, `AdicCompletion`.
-
-**Check (reducedness).** Reducedness of `R` cannot be dropped when `s ∈ S(R)` is a section over a
-general `𝔽_p`-algebra: over `R = 𝔽_p[ε]/(ε^2)` with `S = 𝔸^1_R = Spec R[x]` and `ℐ_s = (x)`, a
-multiplication coefficient `ε ∈ R[x]` satisfies `ε^p = 0 ∈ ℐ_s^N` for every `N ≥ 1`, while `ε ∉
-ℐ_s^1`.
-
 ---
 
 ## Provenance: existing formalizations outside Tau Ceti
@@ -1059,7 +982,8 @@ the affine interfaces cited below.
 * *DerivedDeRhamCohomology* owns the ordinary affine de Rham DGA, classical affine Cartier theorem,
   cotangent/derived de Rham constructions, and base-linear derived-sheaf adapter. Here §§0.0–0.1 and
   §2.2 give the bounded-below scheme realization and the indicated comparisons. The
-  characteristic-`0` degeneration and spreading theorem is a target of §4.1.
+  characteristic-`0` degeneration theorem is cited from *ComplexComparisonPartII* §C5.3; its
+  generic spreading out over `R[1/a]` is a target of §4.1.
 * *CrystallineCohomology* and *FormalConnectionsOpers* own the affine connection carriers and
   evaluation APIs. *PCurvature* owns affine `p`-curvature, tensor/dual laws, nilpotence and Cartier
   descent. Layer 1 globalizes those interfaces and compares their exterior-complex and left-form
@@ -1068,16 +992,18 @@ the affine interfaces cited below.
   *CrystallineCohomology* and its second part. All morphisms `X → S` here are without a boundary
   divisor. Logarithmic extensions and crystalline lifts are outside this roadmap.
 * *ComplexComparisonPartII* §C5.2 retains its characteristic-zero `GaussManin` and
-  `artinDeRhamBetti` interfaces. Section 3.2 extends the shared algebraic connection construction,
-  and §4.1 compares its Artinian realization with that canonical comparison on their common domain.
-  Both roadmaps use the same carriers and defining maps.
+  `artinDeRhamBetti` interfaces, and §C5.3 owns `relativeHodgeBundles`, the relative Hodge
+  degeneration theorem for smooth proper morphisms over `ℚ`-schemes, which §4.1 cites. Section 3.2
+  extends the shared algebraic connection construction. Both roadmaps use the same carriers and
+  defining maps.
 * *PELModuli* §M2.10 defines the same Kodaira–Spencer extension class of a smooth morphism and
   specializes it to abelian schemes and their moduli. Section 3.4 constructs the class and map for
   an arbitrary smooth qcqs morphism over a smooth base, with no moduli or abelian-scheme input; the
   two definitions are the same Yoneda class, and the abelian-scheme specialization and the moduli
   isomorphism stay with *PELModuli*.
 * Transcendental mixed Hodge structures and geometric moduli stay with their owning roadmaps. The
-  characteristic-`0` degeneration theorem and its reductions are targets of §4.1. Specific `K3` and
+  characteristic-`0` degeneration theorem and its reductions stay with *ComplexComparisonPartII*
+  §C5.3. Specific `K3` and
   moduli applications are downstream consumers, rather than extra targets here.
 
 ## Exact supplier contracts
@@ -1092,7 +1018,8 @@ universal property. Use §3.6 for the classical smooth Cartier theorem over an a
 §0.3 from the cotangent sequence and exterior algebra. Use §5.8's `baseLinearSheafDerived`,
 `baseLinearFilteredDerived`, realization and cup-product maps on sheaves of inverse-image base-ring
 modules; §0.0 proves the bounded-below comparison and the specified exactness and spectral-sequence
-laws. Import neither a global characteristic-`0` Hodge-degeneration theorem nor an identification of
+laws. Import from it neither a global characteristic-`0` Hodge-degeneration theorem (cited from
+*ComplexComparisonPartII* §C5.3) nor an identification of
 an uncompleted ordinary complex with an arbitrary completed derived de Rham object.
 
 ### From EnhancedDerivedSheaves
@@ -1117,9 +1044,10 @@ flasque/module-sheaf resolutions; §2.6 for qcqs quasi-coherent higher direct im
 change and cohomological bounds. Use §2.18 for quasi-coherent cotangent/exterior-power objects and
 projection/base-change operations on their `𝒪_X`-linear graded pieces; §4.9 for
 `theorem_on_formal_functions` and its local completion comparison; §4.12 for `generic_flatness`. The
-non-`𝒪_X`-linear full de Rham differential uses §0.0. The filtered-complex and
-differential-compatible specializations needed in §4.1 are targets there, using these inputs and the
-coherent-cohomology contracts below.
+non-`𝒪_X`-linear full de Rham differential uses §0.0. The filtered-complex specializations and the
+generic spreading out needed in §4.1 are targets there, using these inputs and the
+coherent-cohomology contracts below; the characteristic-`0` degeneration theorem itself is cited
+from *ComplexComparisonPartII* §C5.3.
 
 ### From JacobianChallenge
 
@@ -1158,24 +1086,24 @@ comparisons. Layer 1 globalizes the affine statements and proves independence of
 agreement of the resulting sheaf maps. All uses of additivity assume integrability, and all
 transposes through tangent/cotangent duality use smoothness.
 
-### From ComplexKahlerGeometry
-
-Use [ComplexKahlerGeometry §6.3 (K6.1),
-§8.1](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexKahlerGeometry/README.md)
-for compact-Kähler Hodge theory and `E_1` degeneration of the analytic Frölicher spectral sequence.
-In §4.1 it is applied only to analytifications of projective varieties.
-
 ### From ComplexComparisonPartII
 
-Use [§C1.9](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md),
-`properSchemeGagaPushforward` and `properSchemeGagaEquivalence`, for proper coherent GAGA. The
-bounded differential-complex and Artinian-base comparisons, and the relative algebraic degeneration
-theorem, are targets of §4.1. The `GaussManin` target in §C5.2 is the shared characteristic-zero
-specialization identified in §3.2 by its defining connecting map, and `artinDeRhamBetti` is the
-canonical comparison on the Artinian complex bases used in §4.1. On these common domains prove
-agreement of the constructions and retain one shared interface; §4.1's algebraic degeneration and
-reduction proof remains a target here. The relative analytic comparisons stay in
-*ComplexComparisonPartII*.
+Use [§C5.3](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ComplexComparisonPartII/README.md),
+`relativeHodgeBundles`, for `(LFBS)` and `(HdR)` of a smooth proper morphism over a `ℚ`-scheme:
+each `R^q π_*Ω^p_{X/S}` is finite locally free and commutes with base change, and the
+Hodge-to-de Rham spectral sequence degenerates at `E_1`. Section 4.1(3) cites it and proves only
+the generic spreading out over `R[1/a]`. The `GaussManin` target in §C5.2 is the shared
+characteristic-zero specialization identified in §3.2 by its defining connecting map; on their
+common domain prove agreement of the constructions and retain one shared interface. The relative
+analytic comparisons stay in *ComplexComparisonPartII*.
+
+### From Tau Ceti
+
+Use `Derivation.add_mulLeft_pow_char` (`TauCeti/RingTheory/Derivation/PCurvature/RankOne.lean`,
+*PCurvature* §1.4) for Jacobson's identity `(D + mul_g)^p = D^p + mul_{D^{p−1}(g)} + mul_{g^p}`,
+and `Derivation.pPow_smul` (`TauCeti/RingTheory/Derivation/PPow.lean`, *PCurvature* §0.3) for
+Deligne's identity `(gD)^p = g^pD^p + (gD)^{p−1}(g)D`. Section 0.4 cites both and states only
+Hochschild's identity as a target.
 
 ### From Mathlib
 
@@ -1196,9 +1124,6 @@ reduction proof remains a target here. The relative analytic comparisons stay in
 
 * **[Bar26]** M. Barz, *Non-abelian `p`-curvature and a non-abelian Katz's formula*,
   [arXiv:2604.20054v1](https://arxiv.org/abs/2604.20054v1).
-* **[Bos01]** J.-B. Bost, *Algebraic leaves of algebraic foliations over number fields*, Publ. Math.
-  Inst. Hautes Études Sci. **93** (2001), 161–221.
-  [Source](https://www.numdam.org/item/PMIHES_2001__93__161_0/).
 * **[Del68]** P. Deligne, *Théorème de Lefschetz et critères de dégénérescence de suites
   spectrales*, Publ. Math. Inst. Hautes Études Sci. **35** (1968), 107–126.
   [Source](https://www.numdam.org/item/PMIHES_1968__35__107_0/).
@@ -1220,8 +1145,6 @@ reduction proof remains a target here. The relative analytic comparisons stay in
   [Source](https://web.math.princeton.edu/~nmk/old/algsoln.pdf).
 * **[LL25]** Y. H. J. Lam and D. Litt, *Algebraicity and integrality of solutions to differential
   equations*, [arXiv:2501.13175v1](https://arxiv.org/abs/2501.13175v1).
-* **[Ren26]** F. Ren, *`K3` Picard–Fuchs equations with initial conditions in the Hodge line*,
-  [arXiv:2611.31120v1](https://arxiv.org/abs/2611.31120v1).
 * **[SP]** The Stacks Project Authors, *Stacks Project*, [Stacks
   Project](https://stacks.math.columbia.edu).
 * **[Stx]** AxiomMath, *The Stacks Project in Lean*, Lean 4 formalization at commit
