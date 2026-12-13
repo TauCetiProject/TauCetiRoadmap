@@ -114,6 +114,35 @@ non-root-of-unity case to further inputs; they are not proofs of that
 extension here. In particular, q=2, positive characteristic and the
 full reductive/torus root datum retain the stated supplier contracts.
 
+An additional primary source for the original generic suppliers is
+Tanisaki [Tan], Theorems 5.4–5.6, printed p. 17. His §3, pp. 9–10,
+specializes the localized integral form
+`Ã=ℤ[q,q⁻¹,(qⁿ−1)⁻¹ : n>0]` to an arbitrary field with a parameter z
+of infinite order. Theorem 5.4 proves nondegeneracy of the Drinfeld
+pairing, Theorem 5.5 gives the character of every integrable
+highest-weight module, and Theorem 5.6 decomposes every object of
+`O^int(U_z)` into the modules `V_z(λ)`, for `λ∈P⁺`. The modified radical
+quotient used earlier in the paper is identified with the original
+algebra before these statements. These results supply an arbitrary-field,
+non-root-of-unity source route, retaining the actual comparisons of 0.1
+and the named highest-weight suppliers rather than a second theory here.
+
+For the finite-type root datum, compare `h=Y⊗ℚ`, `h_ℤ=Y`,
+`t_i=d_i h_i` and `P=X`, retaining central and torus weights. After the
+actual algebra and weight-action comparison of 0.1, a finite-dimensional
+type-1 module has finite weight support, hence the support and finite
+weight-piece conditions of Tanisaki's category O. Root operators shift
+weights by ±α_i and are locally nilpotent on this finite support;
+invertible quantum factorials give the required divided-power
+integrability. Prove this transport into `O^int(U_z)` and identify the
+supplied highest-weight modules. Theorem 5.6 then gives only finitely
+many nonzero summands for each finite-dimensional object, without making
+the set of dominant labels finite. Its proof refers to Lusztig §6.2;
+that transitive argument and the actual-model adapters remain supplier
+obligations. This character/semisimplicity route does not prove the
+fractional-power braiding or tensor/dual comparisons. For pure torus
+data, use the supplied type-1 weight decomposition directly.
+
 ## Layer 1: operator and pivotal comparisons
 
 ### 1.1 The locally finite R action
@@ -378,6 +407,15 @@ to infinite-dimensional `U_q`; no restricted-dual supplier is presumed.
   through the quantum-group suppliers.
   The arbitrary-field reconstruction uses NonsymmetricTannakaReconstruction
   §§1.1 and 3.2 and the split-density proof in Layer 2.
+- [Tan] T. Tanisaki, *Characters of integrable highest weight modules over
+  a quantum group*, arXiv:1506.00826v3, 25 September 2016,
+  §§3–5, printed pp. 9–17, especially Theorems 5.4–5.6;
+  https://arxiv.org/abs/1506.00826v3.
+  The arbitrary-field/non-root-of-unity statements use the displayed
+  localized integral specialization and category `O^int(U_z)`. Actual
+  finite-type model transport is required; Theorem 5.6's reference to
+  Lusztig §6.2 is a transitive proof input, not an independently verified
+  proof or a new braided equivalence.
 - G. Lusztig, *Introduction to Quantum Groups*, Birkhäuser, 1993,
   Chapter 4 and §24.1.6, as consumed by the quantum-group suppliers;
   no additional Lusztig theorem is a premise of this roadmap.
