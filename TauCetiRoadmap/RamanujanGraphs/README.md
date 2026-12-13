@@ -770,7 +770,7 @@ Euler product of the zeta function; algorithms for finding good signings.
 
 ### From Tau Ceti
 
-- `TauCeti/Analysis/Matrix/SpectralMeasure.lean`: `Matrix.spectralMeasure` (`[Nonempty n]`, a
+- `TauCeti/Analysis/Matrix/SpectralMeasure/Basic.lean`: `Matrix.spectralMeasure` (`[Nonempty n]`, a
   Hermitian matrix; a `ProbabilityMeasure ℝ`), `Matrix.integral_spectralMeasure`. Imported by
   `Suggested.lean`.
 - `TauCeti/Analysis/Matrix/Spectrum.lean`: `Matrix.IsHermitian.trace_pow_eq_sum_eigenvalues_pow`.

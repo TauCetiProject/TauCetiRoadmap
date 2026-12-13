@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"EllipticCurveModularityPartII","to_sha":"7b8485ad8edc8ff2f9cb318fdef0573ad2cc3e0f","ts":"2026-12-13T02:42:15Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"§1.3 dimension_comparison (martinValue = g⁺(N)), after which §1.4 for g⁺ follows from the proved arithmetic bound","state":"partial"},{"id":"Layer 2","remaining":"§2.2 deletionLevel and removed_prime_bound; §2.0 carriers GeometricTorsion/torsionModule not found by those names","state":"partial"},{"id":"Layer 3","remaining":"§3.2 integrality above F♯, §3.3 Kraus's rational comparison, §3.4 realization at the deletion level","state":"partial"},{"id":"Layer 4","remaining":"everything except the §4.5 matrix selection: local filters, integral Sturm congruence, point-count transfer, two-isogeny repair, §4.7","state":"partial"},{"id":"Layer 5","remaining":"Mazur–Kenku isogeny degrees, 2ℓ/4ℓ exclusion, irreducibility theorems §§5.4–5.5, realization §5.6","state":"partial"},{"id":"Layer 6","state":"untouched"}],"readme_sha":"9e618ac0e7566b7606ff704ce8abf2beacc962408a10598a1e810e4d0c47ebf1","roadmap":"EllipticCurveModularityPartII","to_sha":"7b8485ad8edc8ff2f9cb318fdef0573ad2cc3e0f"}-->
+# Status: EllipticCurveModularityPartII
+
+This file documents the status of the EllipticCurveModularityPartII roadmap up until `7b8485a` (2026-12-13T02:42:15Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Kraus's thresholds are defined, and Martin's bound with its equality cases is proved for the arithmetic expression, but not yet for the actual newspace dimension. Layers 3, 4 and 5 each have their first milestone: Kraus's rationality lemma, the mod-4 matrix selection, and the rational two-torsion predicates. The removed-prime bound, every realization theorem, the Mazur–Kenku classification and all of Layer 6 have not begun.
+
+### Named results
+
+- **Kraus's rationality lemma**: a trivial-character newform of level N whose coefficients are integers at the primes q ≤ μ(N)/6 (in weight two) has all its coefficients integral. ([`rationality_of_small_prime_coefficients`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/Rationality.html#HeckeRing.GL2.Newform.rationality_of_small_prime_coefficients))
+- **Martin's bound for the arithmetic expression**: 12·martinValue(N) ≤ N + 1 for every N, with [equality exactly at N = 35 and at primes N ≡ 11 mod 12](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/MartinValue.html#TauCeti.twelve_mul_martinValue_eq_add_one_iff). It becomes Martin's theorem on g⁺(N) once the dimension comparison lands. ([`twelve_mul_martinValue_le`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/MartinValue.html#TauCeti.twelve_mul_martinValue_le))
+- **Kraus's thresholds lie below Bennett and Siksek's**: H♯(N) ≤ max(F, G) at every positive level, so at level 11 the threshold is 13 + 4√3 instead of 169. ([`sharpH_le_max`](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/KrausThreshold.html#TauCeti.sharpH_le_max))
+- **The congruence norm bound**: a nonzero algebraic integer in an ideal above ℓ has norm at least ℓ in absolute value. Its full docstring also gives the matching upper bound B^d from bounds on all conjugates. ([`Ideal.norm_bound`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Ideal/CongruenceBound.html#Ideal.norm_bound))
+- **The mod-4 Borel selection**: suppose a representation into GL₂(ℤ/4ℤ) fixes 2e₁, has det(1 − ρg) = 0 throughout and has an element with odd upper-right entry. Then it lands in the upper-triangular matrices. This is the matrix step of Kraus's two-isogeny repair. ([`apply_mem_GL2Borel_of_odd`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ModFourBorel.html#MonoidHom.apply_mem_GL2Borel_of_odd))
+
+### Notable definitions and infrastructure
+
+- **Kraus's thresholds** [F♯](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/KrausThreshold.html#TauCeti.sharpF), [G♯](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/KrausThreshold.html#TauCeti.sharpG) and [H♯](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/KrausThreshold.html#TauCeti.sharpH) are built from the native Γ₀ index and the actual [newspace dimension g⁺(N)](https://taucetiproject.org/docs/TauCeti/NumberTheory/ModularForms/Newforms/Dimension.html#TauCeti.newDimension). They are the hypotheses of every realization theorem in Layers 3–5.
+- **Rational two-torsion**: [`FullRationalTwo`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/TwoTorsion.html#WeierstrassCurve.FullRationalTwo) and [`RationalTwo`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/TwoTorsion.html#WeierstrassCurve.RationalTwo) are read off the two-division cubic. E(F)[2] has 1, 2 or 4 elements, and away from characteristic 2 full two-torsion is the cubic splitting. These are the hypotheses of the uniform irreducibility theorems.
+- **The mod n Galois representation** [`torsionGaloisRepresentation`](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/EllipticCurve/Affine/Point/Galois/Representation.html#WeierstrassCurve.torsionGaloisRepresentation) reads the Galois action on n-torsion as a ZMod n-linear representation, with no choice of basis.
+
+### Roadmap coverage
+
+Layer 1 is done except for §1.3, the identification of `martinValue` with g⁺(N), and §1.4 for g⁺(N) itself. The arithmetic form of §1.4, including its equality cases, is proved. Layer 2 is partial. §2.0's representation exists as `torsionGaloisRepresentation`, though no declarations named `GeometricTorsion` or `torsionModule` for E(ℚ̄) were found. §2.1 is in place. §2.2 has its inputs, the algorithmic conductor and the minimal discriminant ideal, but there is no `deletionLevel` and no removed-prime bound. Layer 3 is partial: §3.1 is proved, §§3.2–3.4 are not. Layer 4 is partial: only the §4.5 matrix selection is proved. Layer 5 is partial: only the §5.1 predicates are in place. Mazur–Kenku, the 2ℓ/4ℓ exclusion and the irreducibility theorems are absent. Layer 6 is untouched.
+
+## The frontier
+
+- **Martin's dimension comparison (§1.3)**: prove that `martinValue N` equals g⁺(N) for N > 0. Martin's bound on newforms (§1.4) then follows at once from `twelve_mul_martinValue_le`. This needs the old/new decomposition and the exact dimension formulas of ModularForms §10C.
+- **Deletion level and the removed-prime bound (§2.2)**: define M₀ from `algorithmicConductor` and `minimalDiscriminantIdeal`, then prove ℓ ≤ (√p + 1)^((M₀+1)/6). This needs §1.4, the deletion-level-lowering contract and Ogg's formula.
+- **Integrality above F♯ (§3.2)**: show that the small prime coefficients are integers once ℓ > F♯(N), so that Kraus's lemma applies. It needs the optimized-weight-two-lift and residual-conductor contracts. The norm bound it uses is present.
+- **Integral Sturm congruence (§4.2)**: a congruence modulo an arbitrary ideal of O_K, at any weight and character, through the Sturm bound. No such statement was found. It is the entry point to the point-count recognition of §4.3.
+- **Prime and composite isogeny degrees (§§5.0a–5.0b)**: Mazur's and Kenku's classifications, on which the irreducibility theorems §§5.4–5.5 depend. Nothing has begun, and they need EisensteinIdealAndRationalTorsion and ModularCurvesPartII.

@@ -16,10 +16,12 @@ The following are not stated here.
   `Suggested.lean` (`LFunction_ne_zero_of_one_half_lt_re`,
   `meromorphicOrderAt_LFunction_nonpos_of_one_half_lt_re`, `re_eq_half_of_LFunction_eq_zero`,
   `riemannHypothesis`); stating them again here would plan them twice.
-* Colengths, heights and twisted lattices (Layer 1), the parameters and the field (Layer 2),
-  admissible data and their existence (Layer 3) and the prime sums (Layer 4). These are statable
-  with Mathlib's number fields and lattices, but as long structures whose fields are fixed by the
-  README; no signature is given for them in this file.
+* The bounds for quotients of modules with the determinant criterion, heights and twisted
+  lattices (Layer 1), the parameters and the field (Layer 2), admissible data and their
+  existence (Layer 3) and the prime sums (Layer 4). No signature is given for them in this
+  file: the bounds of 1.1 are statable with Tau Ceti's zeroth Fitting ideal
+  `TauCeti.fittingIdeal`, the rest with Mathlib's number fields and lattices as long
+  structures whose fields are fixed by the README.
 * Theorems A and B (5.3, 5.4) and the main inequality (6.1), and with it 6.2 (a): they are
   statements about admissible data and about automorphic forms on definite unitary groups of
   Hermitian spaces over the CM field of the data, their theta lifts and Poincaré maps. Neither

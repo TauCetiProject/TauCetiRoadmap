@@ -99,13 +99,16 @@ in every degree k (both sides vanish for `k > dim E`; for k = 0 both are `|φ ![
 orthonormal frame has `‖v₁∧⋯∧v_k‖ = 1`, so Tau Ceti's linear calibration inequality
 `ContinuousAlternatingMap.le_opNorm_mul_norm_ιMulti` bounds the supremum by the norm; conversely,
 by Tau Ceti's simple-vector characterization `ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`
-it suffices that `|φ v| ≤ comass(φ)·‖v₁∧⋯∧v_k‖` for every frame v, which is the comass form of
-1.2, proved from the definition of comass alone. Consume the native norm's triangle inequality,
-homogeneity, definiteness and normed-space structure through this equality; no competing norm is
-installed (Harvey–Lawson 1982, II.(3.1), p. 56, uncertified; McLean1998, line 27).
+it suffices that `|φ v| ≤ comass(φ)·‖v₁∧⋯∧v_k‖` for every frame v, the comass form. Prove the
+comass form from the orthonormal-frame definition of comass alone: for a linearly independent
+frame write it in an orthonormal basis b of its span, so that `φ v = φ(b)·det_b(v)` with
+`|det_b(v)| = ‖v₁∧⋯∧v_k‖` and `|φ(b)| ≤ comass(φ)`, and a dependent frame gives zero on both
+sides. Consume the native norm's triangle inequality, homogeneity, definiteness and normed-space
+structure through this equality; no competing norm is installed (Harvey–Lawson 1982, II.(3.1),
+p. 56, uncertified; McLean1998, line 27).
 *Needs:* Mathlib `ContinuousAlternatingMap.norm_def`, `ContinuousAlternatingMap.norm_constOfIsEmpty`;
 Tau Ceti `ContinuousAlternatingMap.le_opNorm_mul_norm_ιMulti`,
-`ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`; the comass form of 1.2.
+`ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`, `exteriorPower.norm_ιMulti_sq`.
 
 - On a finite-dimensional E, the frames `Fin k → E` that are orthonormal form a compact subset; the
   evaluation `v ↦ φ v` is continuous on it; for `k ≤ dim E` the comass is attained; comass is finite.
@@ -136,18 +139,15 @@ The k-dimensional volume of the parallelepiped spanned by a frame `v : Fin k →
 vanish, is Tau Ceti's `ContinuousAlternatingMap.le_opNorm_mul_norm_ιMulti`, and the
 characterization `‖φ‖ ≤ C ⇔ ∀ v, |φ v| ≤ C·‖v₁∧⋯∧v_k‖` is
 `ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti` (Harvey–Lawson 1982, Lemma II.3.5,
-p. 57, uncertified). Two targets remain. Prove the comass form `|φ v| ≤ comass(φ)·‖v₁∧⋯∧v_k‖` from
-the orthonormal-frame definition of comass of 1.1 alone: for a linearly independent frame write it
-in an orthonormal basis b of its span, so that `φ v = φ(b)·det_b(v)` with
-`|det_b(v)| = ‖v₁∧⋯∧v_k‖` and `|φ(b)| ≤ comass(φ)`, and a dependent frame gives zero on both sides;
-this is the input of 1.1. Prove the norm-determinant identity
+p. 57, uncertified); its comass form `|φ v| ≤ comass(φ)·‖v₁∧⋯∧v_k‖` is proved in 1.1. One
+target remains. Prove the norm-determinant identity
 `LinearMap.normDet L = ‖L e₁ ∧ ⋯ ∧ L e_k‖` for every linear `L : ℝᵏ → E`, from
 `LinearMap.normDet_sq_eq_det_gram` and `exteriorPower.norm_ιMulti_sq`, so that the inequality
 reads `|φ(L e₁,…,L e_k)| ≤ ‖φ‖·LinearMap.normDet L`, the form in which 2.3 measures the mass of a
 parametrized simplex.
 *Needs:* Tau Ceti `exteriorPower.norm_ιMulti_sq`, `exteriorPower.norm_ιMulti_le_prod_norm`,
 `ContinuousAlternatingMap.le_opNorm_mul_norm_ιMulti`; Mathlib `LinearMap.normDet`,
-`LinearMap.normDet_sq_eq_det_gram`; the definition of comass (1.1).
+`LinearMap.normDet_sq_eq_det_gram`.
 
 - The volume `‖v₁∧⋯∧v_k‖` vanishes exactly when v is linearly dependent
   (`Matrix.det_gram_ne_zero_iff_linearIndependent`); the empty frame has volume 1.

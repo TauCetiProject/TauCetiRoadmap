@@ -1,0 +1,14 @@
+# Progress log: CommunicationComplexity
+
+An append-only record of what landed on the CommunicationComplexity roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"d65beed6300268588daff92099eb2bf75a195bb3","prs":[55442],"roadmap":"CommunicationComplexity","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+## CommunicationComplexity: 2026-12-08 to 2026-12-08 (`d65beed` to `d5573ad`)
+
+The roadmap's first contribution lays down the deterministic two-party model and proves the first lower bound, the partition bound [`partitionNumber_le_two_pow_commComplexity`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/PartitionNumber.html#TauCeti.CommunicationComplexity.partitionNumber_le_two_pow_commComplexity): the least number χ(f) of monochromatic rectangles that partition X × Y is at most 2^D(f) (TauCeti#55442). A [protocol](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Basic.html#TauCeti.CommunicationComplexity.Protocol) is a binary tree whose nodes belong to Alice or Bob, and the [communication complexity](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Basic.html#TauCeti.CommunicationComplexity.commComplexity) D(f) is the least depth of a protocol computing f. The [trivial upper bound](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Basic.html#TauCeti.CommunicationComplexity.commComplexity_le) ⌈log₂ |X|⌉ + 1 holds, with its mirror image for Bob, and D(f) is unchanged when the players swap roles.
+
+The bound rests on the rectangle property, [`transcript_eq_of_transcript_eq`](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Transcript.html#TauCeti.CommunicationComplexity.Protocol.transcript_eq_of_transcript_eq): if (x, y) and (x′, y′) produce the same transcript, so does (x, y′). From it, the leaves of a protocol of depth d [partition the inputs](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/Rectangle.html#TauCeti.CommunicationComplexity.Protocol.exists_finpartition_isMonoRectangle) into at most 2^d rectangles on which the output is constant. The rest of the work is the API for evaluation, depth and role-swapping, and the fact that the [partition number](https://taucetiproject.org/docs/TauCeti/Combinatorics/CommunicationComplexity/PartitionNumber.html#TauCeti.CommunicationComplexity.partitionNumber) is attained and at most |X| · |Y|.
+
+That completes the roadmap's first layer and the first step of the second. The rank and fooling-set bounds, the exact values for equality and disjointness, and the discrepancy and inner-product layers have not begun.
