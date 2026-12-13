@@ -935,7 +935,7 @@ A proof proceeds as follows.
 - Worked example: for the weight-two newform f of level 11 and `p = 5` (good ordinary), `Ĥ^1(κ(K_1^Em(11)^p))_E[λ_f]_{l.alg} ≅ V_f ⊗ π_p^gen(ρ_f)` where π_p^gen(ρ_f) is the κ-pullback of the source unramified principal series. The Galois Frobenius parameters, not the raw Satake labels after κ, are the roots of `X^2 − a_5(f)X + 5`, `a_5(f) = 1`, and the Hecke operator `A_ℓ` acts on it by `a_ℓ(f)` for ℓ ∤ 55 in the normalisation of ModularCurvesPartII §10.4.
 - Non-example: an eigensystem of a weight-one form does not occur in the locally algebraic vectors, although it occurs in `Ĥ^1` as a promodular eigensystem (EM-PAMQ Remark 7.3.14).
 
-*Needs:* §1.1; §1.2; §2.1; ModularCurvesPartII §14.5 (weight two shimura isomorphism); ModularCurvesPartII §§10.3–10.4 (analytic comparison of correspondences); AutomorphicGaloisRepresentations §1.5 (lambda adic representation of a weight k eigenform); AutomorphicGaloisRepresentations §4.3 (hecke versus langlands normalization and local global compatibility); IntegralHeckeAndGaloisDeterminants IHG.3 (rank-two modular normalization); `mathlib:CuspForm`; `mathlib:ModularForm.`
+*Needs:* §1.1; §1.2; §2.1; ModularCurvesPartII §14.5 (weight two shimura isomorphism); ModularCurvesPartII §§10.3–10.4 (analytic comparison of correspondences); AutomorphicGaloisRepresentations §1.5 (lambda adic representation of a weight k eigenform); AutomorphicGaloisRepresentations §4.3 (hecke versus langlands normalization and local global compatibility); IntegralHeckeAndGaloisDeterminants §3a.1 (rank-two modular normalization); `mathlib:CuspForm`; `mathlib:ModularForm.`
 
 EM-PAMQ, Definitions 7.3.1–7.3.5, Remark 7.3.14, Definition 7.3.15, Proposition 7.3.17, Remark 7.3.18, pp. 65–69: Systems of Hecke eigenvalues, Eisenstein systems, promodularity, and the existence and oddness of the Galois representation attached to a promodular eigensystem.
 
@@ -1141,7 +1141,7 @@ A proof proceeds as follows.
 - For `K^p = K_1(N)^p` and m attached to a residually irreducible newform of level N and weight 2, `T(K^p)_m` surjects onto the weight-two Hecke algebra `T(K_1(N))_m` acting on `H^1(Y_μ(N), O)_m`.
 - For ρ̄ the mod 3 representation of the newform of level 11, the level `K_0(11)` away from {3, 11} is allowable.
 
-*Needs:* CompletedCohomologyPartII §8.10 (completed hecke algebra); CompletedCohomologyPartII §8.11 (completed semilocal product); CompletedCohomologyPartII §8.12 (residual hecke projector); CompletedCohomologyPartII §8.15 (derived cohomological residual comparison); §1.1; §1.2; ModularCurvesPartII §14.15 (integral Hecke realization); ModularCurvesPartII §14.7 (hecke twisted self adjoint); ModularCurvesPartII §14.6 (cup product petersson); IntegralHeckeAndGaloisDeterminants IHG.0–IHG.1; `mathlib:RingCat.sectionsSubring`; `mathlib:IsLocalRing`; `mathlib:IsNoetherianRing.`
+*Needs:* CompletedCohomologyPartII §8.10 (completed hecke algebra); CompletedCohomologyPartII §8.11 (completed semilocal product); CompletedCohomologyPartII §8.12 (residual hecke projector); CompletedCohomologyPartII §8.15 (derived cohomological residual comparison); §1.1; §1.2; ModularCurvesPartII §14.15 (integral Hecke realization); ModularCurvesPartII §14.7 (hecke twisted self adjoint); ModularCurvesPartII §14.6 (cup product petersson); IntegralHeckeAndGaloisDeterminants Layers 0–1; `mathlib:RingCat.sectionsSubring`; `mathlib:IsLocalRing`; `mathlib:IsNoetherianRing.`
 
 EM11, §5.2, Definition 5.2.1 and footnote 12, p. 46; Definitions 5.2.2, 5.2.5, Remark 5.2.3, Lemma 5.2.4, pp. 47–48: The completed Hecke algebra `T(K^p)` and its properties (faithful, reduced, compact, a finite product of complete local algebras); allowable levels for ρ̄, the local factors `T(K_{Σ_0})_ρ̄` and their limit `T_{ρ̄,Σ}`, a complete local noetherian O-algebra.
 
@@ -1189,7 +1189,7 @@ A proof proceeds as follows.
 - At a classical point 𝔭 attached to a newform f, `ρ(𝔭) ≅ V_f` in the normalisation of §2.5.
 - Non-example: for ρ̄ `= 1 ⊕` ε̄ there is no `GL_2(T_m)-valued` representation with the given traces in general; only the determinant exists.
 
-*Needs:* §3.1 (profinite construction and finite Artinian factors only); AutomorphicGaloisRepresentations §6.8 (geometric hecke determinant); AutomorphicGaloisRepresentations §6.9 (determinants and representability over a hecke algebra); AutomorphicGaloisRepresentations §6.10 (hecke algebra representation quaternionic); IntegralHeckeAndGaloisDeterminants IHG.0–IHG.1 (laws and reconstruction); IntegralHeckeAndGaloisDeterminants §4.2 (compatible inverse-limit interpolation); ArithmeticGaloisRepresentations §5.10 (GaloisRep.carayol_conj_of_trace_eq); `mathlib:Matrix.GeneralLinearGroup`; `mathlib:Field.absoluteGaloisGroup.`
+*Needs:* §3.1 (profinite construction and finite Artinian factors only); AutomorphicGaloisRepresentations §6.8 (geometric hecke determinant); AutomorphicGaloisRepresentations §6.9 (determinants and representability over a hecke algebra); AutomorphicGaloisRepresentations §6.10 (hecke algebra representation quaternionic); IntegralHeckeAndGaloisDeterminants Layers 0–1 (laws and reconstruction); IntegralHeckeAndGaloisDeterminants §4.2 (compatible inverse-limit interpolation); ArithmeticGaloisRepresentations §5.10 (GaloisRep.carayol_conj_of_trace_eq); `mathlib:Matrix.GeneralLinearGroup`; `mathlib:Field.absoluteGaloisGroup.`
 
 EM11, §5.2 before Lemma 5.2.4, p. 47; Definitions 5.2.7 and 5.2.9, pp. 48–49: Construction of the deformation `ρ(K_{Σ_0})` of ρ̄ over `T(K_{Σ_0})_ρ̄` as a limit of Carayol’s finite-level deformations, the representation `ρ^m_Σ` over `T_{ρ̄,Σ}`, and the specialisations ρ(𝔭)°, ρ(𝔭).
 
@@ -1222,7 +1222,7 @@ The quotient of a complete Noetherian local universal ring is Noetherian. A cont
 - Under Böckle’s hypotheses `φ_Σ` is an isomorphism (§6.2).
 - At a classical point 𝔭 of `T_{ρ̄,Σ}` the composite `R_{ρ̄,Σ} → κ(𝔭)` classifies ρ(𝔭).
 
-*Needs:* §3.2; §3.1; LocalGaloisDeformationRings §F.2.5 (universal deformation ring); LocalGaloisDeformationRings §§F.2.4–F.2.5 (chosen continuous universal lift); LocalGaloisDeformationRings §§F.1.9–F.1.10, F.2.8, F.2.11 (continuous determinant deformations); IntegralHeckeAndGaloisDeterminants IHG.0–IHG.1; AutomorphicGaloisRepresentations §4.4 (all hilbert local global compatibility).
+*Needs:* §3.2; §3.1; LocalGaloisDeformationRings §F.2.5 (universal deformation ring); LocalGaloisDeformationRings §§F.2.4–F.2.5 (chosen continuous universal lift); LocalGaloisDeformationRings §§F.1.9–F.1.10, F.2.8, F.2.11 (continuous determinant deformations); IntegralHeckeAndGaloisDeterminants Layers 0–1; AutomorphicGaloisRepresentations §4.4 (all hilbert local global compatibility).
 
 EM11, §5.2 after Remark 5.2.3, p. 47; (5.2.6) and the paragraph after Definition 5.2.5, p. 48: The universal deformation ring `R_{ρ̄,Σ}` is topologically generated by traces of Frobenius; `φ(K_{Σ_0})` is surjective; passing to the limit gives `φ_Σ`: `R_{ρ̄,Σ} → T_{ρ̄,Σ}`.
 
@@ -1450,7 +1450,7 @@ A proof proceeds as follows.
 - Pro-modularity is stable under specialisation: if q is pro-modular and `q ⊆ q′` then q′ is pro-modular.
 - Non-example: a prime of `R^{ps}` not containing the kernel, e.g. a characteristic-zero point whose pseudo-representation is not congruent to an automorphic one at the level, is not pro-modular even if its residual pseudo-representation is `1 +` χ̄.
 
-*Needs:* §3.7a; §3.7; §3.3; §3.2; IntegralHeckeAndGaloisDeterminants IHG.0–IHG.1; `mathlib:PrimeSpectrum.zeroLocus`; `mathlib:RingHom.ker.`
+*Needs:* §3.7a; §3.7; §3.3; §3.2; IntegralHeckeAndGaloisDeterminants Layers 0–1; `mathlib:PrimeSpectrum.zeroLocus`; `mathlib:RingHom.ker.`
 
 PAN, §4.1, Assumption and 4.1.3, pp. 38–39: Pan’s setup for the residually reducible case: the Eisenstein maximal ideal of the variant Hecke algebra, the pseudo-representation `T_m` with determinant χ, the surjection `R^{ps} → T_m` factoring through `R^{ps,{ξ_v}}`, and the definition of pro-modular primes.
 
@@ -1961,7 +1961,7 @@ A proof proceeds as follows.
 - For `ρ̄_m|G_{F_v}` absolutely irreducible at every v | p, each `B_{m,v}` contains a single supersingular representation and `E_{B_m}` is commutative, equal to `R_p^{ps}`.
 - m/mm is finite-dimensional over k (Pan Corollary 3.5.11 proof).
 
-*Needs:* §1.6; §1.7; §3.7; §3.2; PadicLocalLanglandsForGL2Qp §§2.2–2.3 and 5.1 (blocks); PadicLocalLanglandsForGL2Qp §§5.6, 5.12 (block-centre map and full Weil–Deligne type identification); §0.4 (product blocks); IntegralHeckeAndGaloisDeterminants IHG.0–IHG.1.
+*Needs:* §1.6; §1.7; §3.7; §3.2; PadicLocalLanglandsForGL2Qp §§2.2–2.3 and 5.1 (blocks); PadicLocalLanglandsForGL2Qp §§5.6, 5.12 (block-centre map and full Weil–Deligne type identification); §0.4 (product blocks); IntegralHeckeAndGaloisDeterminants Layers 0–1.
 
 PAN, Notation, p. 6; §3.4, Theorems 3.4.5–3.4.6, Lemmas 3.4.10–3.4.11, Corollary 3.4.12, pp. 26–28: Paškūnas’s blocks, projective envelopes and their endomorphism rings for `GL_2(ℚ_p)`, and the product version for `D_p^× =` ∏ `GL_2(ℚ_p)` with a finite central map from `R_p^{ps}`; no general integral centre isomorphism is asserted.
 
@@ -2333,7 +2333,7 @@ A proof proceeds as follows.
 - Corollary 4.1.8 is the input of GL2ModularityLifting §§10.1–10.6 (nice prime component bridge) (input CC4).
 - Non-example: for a one-dimensional prime with ρ(q)° residually split (condition (iii) fails), Pan’s local analysis at the constant lift does not apply.
 
-*Needs:* §3.8; §4.11; §4.10; §5.5; GL2ModularityLifting §10.1 (Pan’s nice Hecke prime); LocalGaloisDeformationRings §8.5 (ordinary pcris lifts reducible); DeformationAndDerivedPatchingAlgebra §§6.1, 6.4 (nearly faithful and component support conclusions); IntegralHeckeAndGaloisDeterminants IHG.0–IHG.1; `mathlib:IsNilpotent`; `mathlib:RingHom.ker.`
+*Needs:* §3.8; §4.11; §4.10; §5.5; GL2ModularityLifting §10.1 (Pan’s nice Hecke prime); LocalGaloisDeformationRings §8.5 (ordinary pcris lifts reducible); DeformationAndDerivedPatchingAlgebra §§6.1, 6.4 (nearly faithful and component support conclusions); IntegralHeckeAndGaloisDeterminants Layers 0–1; `mathlib:IsNilpotent`; `mathlib:RingHom.ker.`
 
 PAN, Definition 4.1.4, Remarks 4.1.5–4.1.6, Theorem 4.1.7, Corollary 4.1.8, p. 39: Nice primes of `T_m`, nilpotence of the kernel of `(R^{ps,{ξ_v}})_{q^{ps}} → T_q` at a nice prime, and automorphy of de Rham points on a component through a nice prime.
 

@@ -581,7 +581,7 @@ V(2) has weights 2,0,−2 and dimension 3; the d=2 monomial xy has norm squared 
   for the smooth reading, finite-dimensional biduality and the derivative of a polynomial
   function over ℝ.
   The noncommutative Rees carrier is distinct from the commutative
-  weight-Rees families of GroebnerGeometry G4.
+  weight-Rees families of GroebnerGeometry Layer 4.
 
   Acceptance cases include abelian `L` (the constant commutative family),
   the two-dimensional algebra `[x,y]=y`, and `sl₂` with

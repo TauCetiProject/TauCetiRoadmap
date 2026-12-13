@@ -498,27 +498,20 @@ semicontinuity. Differentiability on `ℝ` is Mathlib's `deriv_cgf` on the inter
 
 *Needs:* Tau Ceti `fenchelConjugate`; Mathlib `cgf`, `integrableExpSet`, `deriv_cgf`.
 
-### 4.2 Chernoff's bound and the tail limit
+### 4.2 Chernoff's bound
 
 - **Chernoff's bound** (`log_sampleMeanLaw_Ici_le`): for an integrable law `ν` on `ℝ` and
   `x ≥ ∫ y dν`, the mean of `n + 1` observations satisfies
   `(n+1)⁻¹ log P(X̄ ≥ x) ≤ -legendreRate (logMGF ν) x` for every `n` (Dembo–Zeitouni,
   (2.2.11)–(2.2.12), p. 30; Kallenberg, Theorem 24.3, p. 532, proof; Klenke, Theorem 23.3, p. 590).
-- **Cramér–Chernoff limit** (`tendsto_log_sampleMeanLaw_Ici`): under the same hypotheses,
-  `(n+1)⁻¹ log P(X̄ ≥ x) → -legendreRate (logMGF ν) x` (Kallenberg, Theorem 24.3, p. 532).
 
 *Proof route.* For `λ > 0`, Markov's inequality and independence give
 `P(X̄ ≥ x) ≤ exp (-(n+1)(λ x - Λ(λ)))` (Mathlib `measure_ge_le_exp_mul_mgf`,
 `iIndepFun.mgf_sum` where the moment is finite, and trivially where it is `⊤`). For `λ ≤ 0`,
 Jensen gives `λ x - Λ(λ) ≤ λ (x - m) ≤ 0`, so the supremum over `λ > 0` together with `0` is the
-whole transform. Let `M ≤ ∞` be the essential supremum of `ν`. For `x < M`, the lower bound of
-4.3 on the open set `(x, ∞)` gives `liminf ≥ -inf_{y > x} legendreRate (logMGF ν) y`, which is
-`-legendreRate (logMGF ν) x` because the transform is finite, convex and nondecreasing on
-`[m, M)`, hence right-continuous there. For `x = M` finite, `P(X̄ ≥ M) = ν{M}^(n+1)` exactly and
-the transform at `M` is `-log ν{M}`; for `x > M`, `P(X̄ ≥ x) = 0` for every `n` and the transform
-is `⊤`.
+whole transform.
 
-*Needs:* 4.1, 4.3 for the limit; Mathlib `measure_ge_le_exp_mul_mgf`, `iIndepFun.mgf_sum`.
+*Needs:* 4.1; Mathlib `measure_ge_le_exp_mul_mgf`, `iIndepFun.mgf_sum`.
 
 ### 4.3 Cramér's theorem on the real line
 
@@ -594,6 +587,21 @@ converging rates; tilt by `η` as in 4.3. Equivalently, 4.4 is the instance of 5
 - `sampleMeanLaw` and Chernoff at `n = 0`: for the fair coin and `x = 1`,
   `P(X̄ ≥ 1) = 1/2 = exp (-log 2)`, so 4.2 holds with equality.
 
+### 4.5 The Cramér–Chernoff tail limit
+
+- **Cramér–Chernoff limit** (`tendsto_log_sampleMeanLaw_Ici`): for an integrable law `ν` on `ℝ`
+  and `x ≥ ∫ y dν`, `(n+1)⁻¹ log P(X̄ ≥ x) → -legendreRate (logMGF ν) x` (Kallenberg,
+  Theorem 24.3, p. 532).
+
+*Proof route.* The upper bound is 4.2. Let `M ≤ ∞` be the essential supremum of `ν`. For `x < M`,
+the lower bound of 4.3 on the open set `(x, ∞)` gives `liminf ≥ -inf_{y > x} legendreRate (logMGF ν)
+y`, which is `-legendreRate (logMGF ν) x` because the transform is finite, convex and nondecreasing
+on `[m, M)`, hence right-continuous there. For `x = M` finite, `P(X̄ ≥ M) = ν{M}^(n+1)` exactly and
+the transform at `M` is `-log ν{M}`; for `x > M`, `P(X̄ ≥ x) = 0` for every `n` and the transform is
+`⊤`.
+
+*Needs:* 4.1, 4.2 (bound), 4.3 (lower bound).
+
 ### Examples
 
 - Fair coin: the means of `n + 1` fair `{0, 1}` coins have
@@ -607,7 +615,7 @@ converging rates; tilt by `η` as in 4.3. Equivalently, 4.4 is the instance of 5
 
 ### Dependencies
 
-4.1 → 4.2 (bound) → 4.3 → 4.2 (limit); 4.4 needs 1.5, 2.1, 4.1, 4.3.
+4.1 → 4.2 (bound) → 4.3 → 4.5 (limit); 4.4 needs 1.5, 2.1, 4.1, 4.3.
 
 ## Layer 5: the Gärtner–Ellis theorem
 

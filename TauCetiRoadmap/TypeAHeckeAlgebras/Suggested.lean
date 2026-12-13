@@ -36,7 +36,7 @@ The headlines stated here are:
 * Wenzl's classification of the positive Markov traces at unit-circle parameters (README §3.7);
 * the atomic models: at a real parameter with `Q ≠ 1` every positive Markov trace is, on the image
   of every braid, a product-state trace of the signed checked R-matrix representation on words in
-  a countable weighted alphabet of positive and negative letters (README §3.14).
+  a countable weighted alphabet of positive and negative letters (README §§3.14–3.15).
 
 The other headline theorems are not statable at the pins, and nothing is stated in their place:
 

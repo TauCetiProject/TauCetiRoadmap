@@ -347,7 +347,7 @@ theorem log_sampleMeanLaw_Ici_le (ν : Measure ℝ) [IsProbabilityMeasure ν] (h
     ((((n + 1 : ℕ) : ℝ)⁻¹ : ℝ) : EReal) * ENNReal.log (sampleMeanLaw ν n (Ici x)) ≤
       -(legendreRate (logMGF ν) x : EReal) := sorry
 
-/-- **4.2** The Cramér–Chernoff limit for upper tails. -/
+/-- **4.5** The Cramér–Chernoff limit for upper tails. -/
 theorem tendsto_log_sampleMeanLaw_Ici (ν : Measure ℝ) [IsProbabilityMeasure ν]
     (hν : Integrable id ν) {x : ℝ} (hx : ∫ y, y ∂ν ≤ x) :
     Tendsto (fun n ↦ ((((n + 1 : ℕ) : ℝ)⁻¹ : ℝ) : EReal) *

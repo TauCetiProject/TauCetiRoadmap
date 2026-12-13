@@ -250,7 +250,7 @@ For m = 1 put `C^δ_1 = B^δ_t`, the quadratic twist of `B_t ⊗_k L` by δ. Pro
 
 ([LeHung26](#references), §3.2, (9) and Lemma 3.2 with proof, p.6.)
 
-*Needs:* §1.1; EllipticCurveModularityImaginaryQuadratic §§1.1–1.3; ModularCurves §0E;
+*Needs:* §1.1; EllipticCurveModularityImaginaryQuadratic §§1.1–1.3; ModularCurves §0.5;
 EllipticCurves Layer 5; Tau Ceti `WeierstrassCurve.quadraticTwist`; JacobianChallenge Layers D–F.
 
 **API.**
@@ -756,7 +756,7 @@ preimages in `Y(K)` and infinitely many parameters t give infinitely many j-inva
 ([FLHS15](#references), Lemma 6.1 and its proof, p.10.)
 
 *Needs:* EllipticCurveModularityImaginaryQuadratic §0.2 `fixed_pairing_twist` and
-`fixed_pairing_twist_rational`; ModularCurves Layers 3 and 5B (level structures and the
+`fixed_pairing_twist_rational`; ModularCurves Layers 0.8, 3.2, 4.1–4.3 and 5.2 (level structures and the
 Chinese-remainder splitting of full level 15); ModularCurvesPartII §4.10
 `fixedPairingGeometricConnectedness`; InverseGaloisAndArithmeticFundamentalGroups IG.2.4, IG.2.6
 and IG.2.7; ArithmeticGaloisRepresentations §6.2; for the statement, Mathlib
@@ -916,7 +916,7 @@ lowering of the level. GL2AutomorphicRepresentationsAndTransfer R17.5.8, R17.5.1
 supply the parallel-weight-one form over a soluble extension (GL2ModularityLifting §5.3), from
 which §2.4 passes to parallel weight two through Wiles' ordinary Λ-adic families, which include
 weight one, and descends by PotentialAutomorphyInfrastructure §2.3.
-EllipticCurveModularityImaginaryQuadratic §0.2, ModularCurves Layers 3 and 5B, ModularCurvesPartII §4.10 and
+EllipticCurveModularityImaginaryQuadratic §0.2, ModularCurves Layers 0.8, 3.2, 4.1–4.3 and 5.2, ModularCurvesPartII §4.10 and
 InverseGaloisAndArithmeticFundamentalGroups IG.2 supply the switch curve, with the local
 conditions of IG.2.7 in §2.5. AutomorphicGaloisRepresentations §§3.10 and 3.14,
 ArithmeticGaloisRepresentations §5.3 and PotentialModularityAndCompatibleSystems §§1.1 and 1.6

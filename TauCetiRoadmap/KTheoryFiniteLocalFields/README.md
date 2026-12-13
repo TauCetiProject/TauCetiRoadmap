@@ -144,7 +144,7 @@ Use C₂'s representation ring to distinguish compact augmentation kernel from d
 
 ### Dependencies
 
-The supplied represented KU, Bott periodicity, finite-group completion and finite-field comparison; EllipticCohomology E2.1–E2.2's height-one spectrum, stabilizer action and cooperations; BordismFormalGroups F6.1's Bousfield localization; general spectra, Milnor sequences, cohomology and classifying-space foundations. Sections 0.1–0.3 precede the finite-field refinements; §§0.4–0.5 are used only for §6.12's local homotopy type. Representation induction supplies the module calculations in §0.5; stable finite-cover transfers are constructed there; its two completion comparisons are targets there.
+The supplied represented KU, Bott periodicity, finite-group completion and finite-field comparison; EllipticCohomology Layer 2 items 1–2's height-one spectrum, stabilizer action and cooperations; BordismFormalGroups F6.1's Bousfield localization; general spectra, Milnor sequences, cohomology and classifying-space foundations. Sections 0.1–0.3 precede the finite-field refinements; §§0.4–0.5 are used only for §6.12's local homotopy type. Representation induction supplies the module calculations in §0.5; stable finite-cover transfers are constructed there; its two completion comparisons are targets there.
 
 ## Layer 1: finite fields over the supplied Brauer–Quillen comparison
 
@@ -621,7 +621,7 @@ Layer 2, §§3.0–3.0a's Milnor residues, norms, differential symbols and motiv
 - For the weight-j complex line ℂ(j), its C_(p^a)-fixed dimension is one if p^a divides j and zero otherwise; geometric fixed points of its representation sphere use this fixed subspace.
 - For trivial-action Hℤ, homotopy fixed points and Tate have π₀ equal to ℤ and ℤ/p respectively. They cannot be identified with one another.
 
-*Needs:* GeneralizedCohomology G2's spectra, stable model structures and derived smash, finite/circle representations and classifying spaces, and BordismFormalGroups §F6.5's finite-group Tate functor, also consumed by AInfCohomology §AI.7.2.
+*Needs:* GeneralizedCohomology Layer 2's spectra, stable model structures and derived smash, finite/circle representations and classifying spaces, and BordismFormalGroups §F6.5's finite-group Tate functor, also consumed by AInfCohomology §AI.7.2.
 
 **Cyclic homology foundations.** Use DGAInfinity Layer 8's derived Hochschild chains over the specified base, their normalized comparison and derived Morita invariance, for ordinary algebras viewed as DG algebras in degree zero. Construct the cyclic structure on these chains, the Connes mixed complex, cyclic, negative cyclic and periodic homology and the SBI sequence. Prove functoriality, relative fibres, products and the HKR comparison HHₙ(A/k)≃Ωⁿ_(A/k) for smooth commutative k-algebras, with the characteristic-zero de Rham comparison for cyclic homology. Keep absolute HH over ℤ distinct from HH over a coefficient field (K-book Open Problem V.4.2.2 p.401; Hesselholt05 §3, Proposition 7 p.22 and Theorem 10 p.28).
 
@@ -917,9 +917,9 @@ by the image of ω ↦ (p^(n−1)ω,−dω). The API includes the two structure 
 - Over ℤₚ in length two, hW₂ω¹ has the expected extension by ω⁰/p, so dropping the first summand loses the orbit contribution.
 - For R = 𝔽p[x,y] with trivial log structure, W₁Ω² contains the nonzero p-torsion class dx∧dy. Unique divisibility would fail; the DVR hypothesis on that conclusion is essential.
 
-### 5.6 A basis for log-Witt forms modulo p
+### 5.6 Spanning relations for log-Witt forms modulo p
 
-For the DVR of §5.2 at odd p, prove Wₙω*/p is concentrated in degrees zero and one, both of k-dimension ne. Set r(i) = v_p(i−pe/(p−1)) for 0 ≤ i < e; this argument is nonzero, so its p-adic valuation is finite. A degree-one basis consists of Vπ^s(π^i dlog π) when s ≤ r(i), and dVπ^s(π^i) when s > r(i), with 0 ≤ s < n. Prove the complementary vanishing statements and, with r=r(i)<n,
+For the DVR of §5.2 at odd p, prove Wₙω*/p is concentrated in degrees zero and one. Set r(i) = v_p(i−pe/(p−1)) for 0 ≤ i < e; this argument is nonzero, so its p-adic valuation is finite. Prove that degree one is spanned by Vπ^s(π^i dlog π) when s ≤ r(i), and dVπ^s(π^i) when s > r(i), with 0 ≤ s < n. Prove the complementary vanishing statements and, with r=r(i)<n,
 
 ```text
 dVπ^r(π^i) = p^(−r)(i−pe/(p−1)) Vπ^r(π^i dlog π).
@@ -933,11 +933,10 @@ s=0:   dVπ^t(π^(p^t i+j)) − i Vπ^t(π^(p^t i+j)dlog π),
 s≥t:    j Vπ^s(θ(π)^(p^(s−t)B_t) π^(i+p^(s−t)j)dlog π).
 ```
 
-The overlapping cases agree. Products with Vπ^t(π^j dlog π) are Vπ^t(π^(p^t i+j)dlog π) if s = 0, Vπ^s(π^(i+p^s j)dlog π) if t = 0, and zero if s,t > 0. Reduce large exponents using §5.3 (HM03 Proposition 3.4.1 pp.58–59). The linear independence here ultimately uses §5.14's TR dimension computation; first establish the spanning relations without it, then return to independence. *Needs:* §§5.3–5.5 and, for the final dimension, §5.14. This ordering avoids assuming the desired basis to prove that same dimension.
+The overlapping cases agree. Products with Vπ^t(π^j dlog π) are Vπ^t(π^(p^t i+j)dlog π) if s = 0, Vπ^s(π^(i+p^s j)dlog π) if t = 0, and zero if s,t > 0. Reduce large exponents using §5.3 (HM03 Proposition 3.4.1 pp.58–59). These are spanning relations, established independently of §5.14's TR dimension computation; §5.18 uses them to prove linear independence. *Needs:* §§5.3–5.5.
 
 **Checks.**
 
-- At n=1 the degree-zero and degree-one spaces each have dimension e, while degree two is zero. Confusing integral forms with their mod-p quotient would fail the last assertion.
 - For p=3,e=1 the sole exponent i=0 has r(0)=1; level s=1 uses Vπ(dlog π), whereas s=2 uses dVπ²(1). Replacing the cutoff s≤r(i) by s<r(i) chooses the wrong generator at s=1.
 - For p=3,e=1,s=t=1,i=j=0, both overlapping formulas give zero for Vπ(1)dVπ(1). At s=t=0 the two expressions give jπ^(i+j)dlog π. Omitting the −i term in the first expression would fail this degree-zero-level calculation.
 
@@ -996,7 +995,7 @@ Prove first the low-degree short exact sequence and unique divisibility of TRⁿ
 ∂κ = dV(1) − V(dlog(−p))
 ```
 
-of Addendum 3.3.9 pp.56–57 without using the all-level Frobenius-surjectivity theorem of §5.14. Use it in the Tate induction in §§5.12–5.13; then return to prove, for all n, 0→hTRⁿ_i→TRⁿ_i→TRⁿ⁻¹_i→0 for i ≤ 1, unique divisibility of TRⁿ₂(A|K;p) and TRⁿ₂(A;p), and Wₙω^q ≃ TRⁿ_q for q ≤ 2, rationally in every degree (HM03 Proposition 3.3.6, Addendum 3.3.7 and Theorem 3.3.8 pp.53–56; Lemma 5.6.1 p.95). *Needs:* §§5.5,5.7–5.9, the orbit spectral sequence and Layer 4 localization. The all-level conclusion is proved in §5.14, after Frobenius surjectivity has an independent proof.
+of Addendum 3.3.9 pp.56–57 independently of the all-level Frobenius-surjectivity theorem of §5.14. The Tate induction in §§5.12–5.13 uses it, and §5.19 uses it for the all-level statements. *Needs:* §§5.5,5.7–5.9, the orbit spectral sequence and Layer 4 localization.
 
 **Checks.**
 
@@ -1085,7 +1084,7 @@ In the unramified case obtain the successive nonzero differentials on t^(p^(v−
 
 ### 5.14 Bott multiplication and the pro-Witt comparison
 
-Deduce integral surjectivity of F:TRⁿ_(2i+1)(A|K;p)→TRⁿ⁻¹_(2i+1)(A|K;p), for i ≥ 0, n ≥ 2, from the Tate calculation. This completes the all-level argument of §5.10. If μ_p ⊂ K or K = K₀, prove dim_k TRⁿ_q(A|K;p,ℤ/p) = ne for every q ≥ 0 (HM03 Lemma 5.6.1 pp.95–96 and Proposition 6.1.1 p.97).
+Deduce integral surjectivity of F:TRⁿ_(2i+1)(A|K;p)→TRⁿ⁻¹_(2i+1)(A|K;p), for i ≥ 0, n ≥ 2, from the Tate calculation; §5.19 uses it to complete the all-level argument begun in §5.10. If μ_p ⊂ K or K = K₀, prove dim_k TRⁿ_q(A|K;p,ℤ/p) = ne for every q ≥ 0 (HM03 Lemma 5.6.1 pp.95–96 and Proposition 6.1.1 p.97).
 
 For μ_p ⊂ K, compute Bott multiplication on the final-page basis. If r+e/(p−1) = a′e+r′, 0 ≤ r′ < e, multiplication by b sends the monomial τ^aπ^rα^d(dlog π)^δ to a nonzero unit times
 
@@ -1249,6 +1248,18 @@ These groups are uniquely divisible and the relative spectrum admits its rationa
 - For A[ε] in characteristic zero, K₁ relative is A and K₂ relative is Ω¹_A.
 - For λ = 0, the inequality with ℓ_(−1) = ∞ preserves every nonnegative σ exponent.
 - For e prime to p the first map is eV⁰ on its indicated weight summands, not multiplication by p.
+
+### 5.18 Bases for log-Witt forms modulo p
+
+For the DVR of §5.2 at odd p, prove that the degree-one spanning family of §5.6, Vπ^s(π^i dlog π) when s ≤ r(i) and dVπ^s(π^i) when s > r(i), with 0 ≤ s < n, is linearly independent, so it is a basis, and that the degree-zero and degree-one parts of Wₙω*/p both have k-dimension ne. The spanning relations of §5.6 bound the dimension above; independence uses §5.14's TR dimension computation. This ordering avoids assuming the desired basis to prove that same dimension (HM03 Proposition 3.4.1 pp.58–59). *Needs:* §5.6, §5.14.
+
+**Checks.**
+
+- At n=1 the degree-zero and degree-one spaces each have dimension e, while degree two is zero. Confusing integral forms with their mod-p quotient would fail the last assertion.
+
+### 5.19 Low-degree TR at every level
+
+Prove, for all n, 0→hTRⁿ_i→TRⁿ_i→TRⁿ⁻¹_i→0 for i ≤ 1, unique divisibility of TRⁿ₂(A|K;p) and TRⁿ₂(A;p), and Wₙω^q ≃ TRⁿ_q for q ≤ 2, rationally in every degree. The argument of §5.10 for n ≤ 3 extends to all n once §5.14 has deduced integral surjectivity of F from the Tate calculation, independently of the all-level statements (HM03 Proposition 3.3.6, Addendum 3.3.7 and Theorem 3.3.8 pp.53–56; Lemma 5.6.1 p.95). *Needs:* §5.10, §5.14.
 
 ### Examples
 
@@ -1461,7 +1472,7 @@ The first kernel summand is a ℚ-vector space. The first cokernel term is a ℚ
 
 Prove an independent positive-characteristic cardinality argument. For finite k, E = k((t)) is uncountable, while an algebraic extension of a rational function field on a countable set over k is countable. Thus any transcendence basis B of E/k is uncountable. Put F = k(B). Fix distinct a₁,…,a_r ∈ B, r ≥ 0. Iterated discrete residues, in the last-slot normalization, define integer-valued maps on K^M_(r+1)(F) that separate the symbols {a₁,…,a_r,b_j}, j ∈ B∖{a₁,…,a_r}. Specify the order of the valuations so that each matching symbol has residue +1. If an integral relation becomes zero over E, its finite presentation descends to a finite intermediate extension F⊂L⊂E. Transfer back to F multiplies it by [L:F], with no separability assumption. Applying the separating maps proves every coefficient zero. Hence algebraic Milnor K_n(E) contains an uncountable independent family for every n ≥ 1. This uses actual Milnor K-theory, not its topological quotient (K-book III.7.3 p.246, III.7.5.3 p.248, and III.7.6.1 discussion p.249).
 
-**Diagonal Milnor-valued Chern map.** For every field F and n≥1 construct c_(n,n):Kₙ(F)→Hⁿ(F,ℤ(n))≃Kₙᴹ(F) from the integral motivic Chern classes, with field-map naturality and the product formula. The motivic Chern theory is SchemeKTheoryOperations §7.3a's construction applied to §3.0a's complexes; this section proves that they form a theory satisfying its two conditions. Take 𝒱 to be the smooth F-schemes of finite type, Γ(i)=ℤ(i) with §3.0a's products, and c₁ the identification O^×[−1]≃ℤ(1), under which a unit has its class in CH¹(X,1) and a line bundle its divisor class in CH¹(X)=H²(X,ℤ(1)); prove this identification on smooth F-schemes (over perfect fields it is MVW Corollary 4.2 p.25 transported by Theorem 19.1 p.159). Prove the projective bundle condition from §3.0a's closed-open triangle and affine homotopy invariance along the stratification of Pⁿ_X by affine spaces, with ξ the hyperplane class. Prove the divisor condition by §7.3a's Gysin criterion, with ι_* the proper pushforward along the divisor, ι_*1 the class of D and §3.0a's projection identity. Then c_(n,n) is §7.3a's class at X=Spec F, natural in field maps by the uniqueness in its T1, with the product formula of its T6. Prove that its composite with the symbol map Kₙᴹ(F)→Kₙ(F) is multiplication by (−1)^(n−1)(n−1)!: by T5, c_(1,1) is the identification K₁(F)=F×=H¹(F,ℤ(1)), and T6 gives the factor on products of units (K-book V.11.11–11.14 pp.457–459, especially Lemma V.11.13 p.458). *Needs:* SchemeKTheoryOperations §7.3a (T1–T3, T5–T6), §3.0a's shared integral cycle complexes with their products, proper pushforward, localization, homotopy invariance and projection identities, §3.0a's motivic identification of their diagonal with the common Milnor carrier, and the supplied Quillen K-theory.
+**Diagonal Milnor-valued Chern map.** For every field F and n≥1 construct c_(n,n):Kₙ(F)→Hⁿ(F,ℤ(n))≃Kₙᴹ(F) from the integral motivic Chern classes, with field-map naturality and the product formula. The motivic Chern theory is SchemeKTheoryOperations §7.3a's construction applied to §3.0a's complexes; this section proves that they form a theory satisfying its two conditions. Take 𝒱 to be the smooth F-schemes of finite type, Γ(i)=ℤ(i) with §3.0a's products, and c₁ the identification O^×[−1]≃ℤ(1), under which a unit has its class in CH¹(X,1) and a line bundle its divisor class in CH¹(X)=H²(X,ℤ(1)); prove this identification on smooth F-schemes (over perfect fields it is MVW Corollary 4.2 p.25 transported by Theorem 19.1 p.159). Prove the projective bundle condition from §3.0a's closed-open triangle and affine homotopy invariance along the stratification of Pⁿ_X by affine spaces, with ξ the hyperplane class. Prove the divisor condition by §7.3a's Gysin criterion, with ι_* the proper pushforward along the divisor, ι_*1 the class of D and §3.0a's projection identity. Then c_(n,n) is §7.3a's class at X=Spec F, natural in field maps by the uniqueness in its T1, with the product formula of its T6. Prove that its composite with the symbol map Kₙᴹ(F)→Kₙ(F) is multiplication by (−1)^(n−1)(n−1)!: by T5, c_(1,1) is the identification K₁(F)=F×=H¹(F,ℤ(1)), and T6 gives the factor on products of units (K-book V.11.11–11.14 pp.457–459, especially Lemma V.11.13 p.458). *Needs:* SchemeKTheoryOperations §7.3a (T1–T3, T5–T6); §3.0a's shared integral cycle complexes with their products, proper pushforward, localization, homotopy invariance and projection identities, §3.0a's motivic identification of their diagonal with the common Milnor carrier, and the supplied Quillen K-theory.
 
 **Checks.**
 

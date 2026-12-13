@@ -498,8 +498,7 @@ fibrewise wedge on sections of `Alt^•(E)` for every finite-rank bundle `E`, fr
 `(d_A ω)(a₀,…,a_k) = Σ_i (−1)^i ρ(a_i)(ω(a₀,…,â_i,…,a_k)) + Σ_{i<j} (−1)^{i+j} ω([a_i,a_j], a₀,…,â_i,…,â_j,…,a_k)`,
 the remaining arguments in the second sum in their original order. Prove smoothness, alternation,
 `C∞`-multilinearity, the Leibniz rule and `d_A² = 0` in every degree, then contraction, Lie
-derivative and the Cartan identities. **G1.3b**, after §G1.2: pullback of cochains along a morphism
-is a chain map, functorially, with the induced map on cohomology.
+derivative and the Cartan identities. Pullback of cochains along a morphism of §G1.2 is §G1.7.
 
 Separately construct the all-degree Chevalley–Eilenberg complex of a finite-dimensional real Lie
 algebra `L` with coefficients in a module `V` with `[LieRingModule L V] [LieModule ℝ L V]`:
@@ -536,7 +535,7 @@ claims no generic complex for arbitrary coefficient rings or formal Lie–Rineha
   `dx`; the degree-zero cocycles on a connected open set are still exactly the constants.
 
 *Needs:* §G1.1; DifferentialGeometry 0.1, 0.2; Mathlib `LieModule.Cohomology.oneCochain`,
-`twoCochain`, `d₁₂`, `d₂₃`, `TrivialLieModule`, `TrivialLieModule.equiv`; §G1.3b additionally §G1.2.
+`twoCochain`, `d₁₂`, `d₂₃`, `TrivialLieModule`, `TrivialLieModule.equiv`.
 
 ### G1.4 Tangent, involutive, zero-anchor and transformation algebroids
 
@@ -571,9 +570,8 @@ Layer 3 (`InfinitesimalAction` sign `(⁅Z,Z'⁆)_M = −[Z_M,Z'_M]`).
 Prove that the kernel of the anchor in each fibre is a Lie algebra, with the bracket of extensions
 independent of the extensions chosen. Construct the smooth Lie-algebra-bundle structure on every
 open set where the anchor rank is locally constant, and on the pullback to each embedded
-submanifold on which that rank is constant; along each orbit (§G2.4) use its immersed structure for
-the isotropy bundle and the exact sequence `0 → 𝔤_L → A|_L → TL → 0`. Fibres `A_x` on which the
-anchor does not vanish are not Lie algebras.
+submanifold on which that rank is constant. The isotropy bundle along an orbit is §G2.6. Fibres
+`A_x` on which the anchor does not vanish are not Lie algebras.
 
 **Checks.**
 
@@ -586,7 +584,7 @@ anchor does not vanish are not Lie algebras.
   isotropy at `x ≠ 0` is the one-dimensional rotation algebra about `x` and at `0` it is all of
   `𝔰𝔬(3)`; the rank is constant on `ℝ³ ∖ {0}` and jumps at `0`.
 
-*Needs:* §G1.1, §G0.1 (subbundles); §G2.4 for the orbit case.
+*Needs:* §G1.1, §G0.1 (subbundles).
 
 ### G1.6 Complex Lie algebroids and the involutivity equivalence
 
@@ -617,8 +615,15 @@ ComplexKahlerGeometry's.
   `(u + iv)·s = u·s − v·(Js)` would make `i·(i·s) = −s` as well but would turn ℂ-linear maps into
   antilinear ones, which the kernel API detects on `s ↦ Js`.
 
-*Needs:* §G1.1, §G0.1 (subbundle API); SmoothBundlesConnections B2 (complexification);
+*Needs:* §G1.1, §G0.1 (subbundle API); SmoothBundlesConnections Layer 2 (complexification);
 PseudodifferentialOperators P1.0 (complex section modules).
+
+### G1.7 Pullback of algebroid cochains
+
+Prove that pullback of the cochains of §G1.3a along a Lie algebroid morphism of §G1.2 is a chain
+map, functorially, with the induced map on cohomology.
+
+*Needs:* §G1.2, §G1.3a.
 
 ### Examples
 
@@ -629,7 +634,7 @@ rank-two subbundle of `Tℝ³`.
 ### Dependencies
 
 Layer 0 for subbundles and bracket naturality; PseudodifferentialOperators P1.0;
-DifferentialGeometry 0.1, 0.2 and Layer 4; SmoothBundlesConnections B1.0 and B2; Mathlib's Lie
+DifferentialGeometry 0.1, 0.2 and Layer 4; SmoothBundlesConnections B1.0 and Layer 2; Mathlib's Lie
 and Lie–Rinehart classes and low-degree Lie cohomology.
 
 ## Layer 2: Differentiation, orbits and representations (G2)
@@ -788,6 +793,14 @@ Integration over source-simply-connected integrations is §G5.4.
   on `E → M` are global trivialisations of `E` (§G3.2).
 
 *Needs:* §G1.1, §G1.3a, §G2.1; Mathlib `ContMDiffVectorBundle`.
+
+### G2.6 Isotropy bundles along orbits
+
+Along each orbit `L` of §G2.4 use its immersed structure to give the isotropy algebras of §G1.5 a
+smooth Lie-algebra-bundle structure over `L`, and prove the exact sequence
+`0 → 𝔤_L → A|_L → TL → 0`.
+
+*Needs:* §G1.5, §G2.4.
 
 ### Examples
 
@@ -1028,7 +1041,7 @@ instances on smooth functions through Mathlib's Lie and derivation classes.
 - Linear Lie–Poisson `{ℓ_ξ,ℓ_η} = ℓ_{[ξ,η]}` on `𝔤*` satisfies Jacobi exactly because the Lie
   algebra bracket does (§G4.6A).
 
-*Needs:* §G1.3a (fibrewise wedge); DifferentialGeometry 0.1, 0.2; SmoothBundlesConnections B2
+*Needs:* §G1.3a (fibrewise wedge); DifferentialGeometry 0.1, 0.2; SmoothBundlesConnections Layer 2
 (exterior powers); Mathlib `VectorField.mlieBracket`, `Derivation`, `LieRing`, `LieAlgebra`.
 
 ### G4.2 Poisson maps, the symplectic case and the legacy adapter
@@ -1076,7 +1089,7 @@ is the only input HamiltonianReduction R1 takes from this roadmap for these pred
 
 *Needs:* §G4.1; HamiltonianSystems Layer 1 (`IsHamiltonianVectorField`, `poissonBracket`,
 `IsSymplectic`); DifferentialGeometry 0.4 (`legacySmoothTwoFormEquiv`, evaluation law,
-`legacySmoothTwoFormEquiv_isClosed_iff`); CotangentLagrangian C1 (`ω = −dθ`); Tau Ceti
+`legacySmoothTwoFormEquiv_isClosed_iff`); CotangentLagrangian Layer 1 (`ω = −dθ`); Tau Ceti
 `SmoothTwoForm`.
 
 ### G4.3 The Hamiltonian homomorphism on a Poisson manifold
@@ -1263,7 +1276,7 @@ rank-varying plane; the two-leaf coadjoint orbit of a disconnected group.
 ### Dependencies
 
 Layers 1 and 2; DifferentialGeometry 0.1, 0.2, 0.4 and Layers 1, 3, 4, 6; SmoothBundlesConnections
-B2; HamiltonianSystems Layer 1; CotangentLagrangian C1; LieGroups Layer 1.
+B2; HamiltonianSystems Layer 1; CotangentLagrangian Layer 1; LieGroups Layer 1.
 
 ## Layer 5: Integration and the monodromy obstruction (G5)
 
@@ -1402,8 +1415,8 @@ makes sense when the isotropy rank changes.
   instead of `SU(2)` would give `2πℤ·ξ`, half the group. At `0` the isotropy is `𝔰𝔬(3)` with
   trivial centre and `N_0 = 0`.
 
-*Needs:* §G5.1, §G5.2, §G1.5, §G2.4; LieGroups Layer 5 (simply connected covers); AlgebraicTopology
-Stage 1.
+*Needs:* §G5.1, §G5.2, §G1.5, §G2.4, §G2.6; LieGroups Layer 5 (simply connected covers);
+AlgebraicTopology Stage 1.
 
 ### G5.4 Lie II, uniqueness and integration of representations
 
@@ -1526,7 +1539,7 @@ so `r = 0` and `A_η` is not integrable (Crainic–Fernandes 2003, Examples 3.7 
   `M = S²` alone with `∫a = 1` the group is `ℤ` and `A_η` integrates to a prequantum circle bundle
   groupoid.
 
-*Needs:* §G5.1, §G5.2, §G5.3, §G5.5, §G2.4; DifferentialGeometry 8.3, 10.3–10.4, Layer 5
+*Needs:* §G5.1, §G5.2, §G5.3, §G5.5, §G2.4; DifferentialGeometry 8.3, 10.3, Layer 5
 (Stokes); Mathlib degree and orientation facts for the sphere.
 
 ### Examples
@@ -1570,7 +1583,7 @@ convention, and verify anchor and bracket.
   `dx ∧ d(p₁ + p₂) = dx ∧ dp₁ + dx ∧ dp₂`.
 - The unit groupoid of `M` with any two-form fails `dim Γ = 2 dim M` unless `dim M = 0`.
 
-*Needs:* §G0.2, §G2.1, §G4.2, §G4.4; DifferentialGeometry Layer 1; CotangentLagrangian C1.
+*Needs:* §G0.2, §G2.1, §G4.2, §G4.4; DifferentialGeometry Layer 1; CotangentLagrangian Layer 1.
 
 ### G6.2 Tangent and cotangent groupoids
 
@@ -1603,7 +1616,7 @@ on `A*`.
 - The sign in `s̃` is forced: with `s̃(α,β) = +β` the pair-groupoid product would not satisfy
   `λ(dm(v,w)) = α(v) + β(w)` (the `v_y` terms `β₁(v_y) + α₂(v_y)` would not cancel).
 
-*Needs:* §G0.2, §G2.1, §G4.6A, §G6.1; CotangentLagrangian C1.
+*Needs:* §G0.2, §G2.1, §G4.6A, §G6.1; CotangentLagrangian Layer 1.
 
 ### G6.3 The cotangent groupoid of a Lie group
 
@@ -1632,7 +1645,7 @@ and target and reverse the base sign; prove the distinction by the raw right-inv
 - `T*SO(3) ⇉ 𝔰𝔬(3)*` has isotropy `S¹` at `ν ≠ 0` and `SO(3)` at `0`; its source fibres are
   `SO(3)`, not simply connected, so `T*SU(2)` is the source-simply-connected integration.
 
-*Needs:* §G2.2, §G4.6A, §G6.2; LieGroups Layers 0–1; CotangentLagrangian C1.
+*Needs:* §G2.2, §G4.6A, §G6.2; LieGroups Layers 0–1; CotangentLagrangian Layer 1.
 
 ### G6.4 The symplectic integration theorem
 
@@ -1688,7 +1701,7 @@ source-simply-connected exactly for connected simply connected `G`.
 - `𝔤*` with positive Lie–Poisson: `Σ(𝔤*) = T*G̃ ⇉ 𝔤*` with `Ω = ω_can` (§G6.3), and
   `T*SO(3) ⇉ 𝔰𝔬(3)*` is a symplectic integration that is not source-simply-connected.
 
-*Needs:* §G4.4, §G4.6A, §G5.4, §G5.5, §G6.1, §G6.2, §G6.3; CotangentLagrangian C1;
+*Needs:* §G4.4, §G4.6A, §G5.4, §G5.5, §G6.1, §G6.2, §G6.3; CotangentLagrangian Layer 1;
 DifferentialGeometry Layer 1.
 
 ### Examples
@@ -1740,7 +1753,7 @@ hold on the fibre product, not on `Γ × P`.
   and at a unit `Ω(a,w) = Ω(a, du(dt w))` since `ker ds` and `ker dt` are `Ω`-orthogonal, which is
   again `−t*(σ_Ω(a))(w)`.
 
-*Needs:* §G3.1, §G6.1, §G6.2; DifferentialGeometry Layer 1; CotangentLagrangian C1.
+*Needs:* §G3.1, §G6.1, §G6.2; DifferentialGeometry Layer 1; CotangentLagrangian Layer 1.
 
 ### G7.2 The isotropy quotient of a level and the kernel of the restricted form
 
@@ -1911,7 +1924,7 @@ construction.
 ## Scope and ownership
 
 The layers are numbered G0–G7 and the targets §Gk.n; other roadmaps cite them by these labels.
-The sub-items §G1.3a/§G1.3b, §G4.2a and §G4.6A/§G4.6B are targets of their own inside §G1.3,
+The sub-items §G1.3a, §G4.2a and §G4.6A/§G4.6B are targets of their own inside §G1.3,
 §G4.2 and §G4.6.
 
 This roadmap owns: the topological groupoid layer (total-arrow and composable-pair topology,
