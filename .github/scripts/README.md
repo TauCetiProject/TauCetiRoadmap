@@ -82,6 +82,60 @@ because the progress tooling identifies the specification a coverage assessment
 was made against by a hash of the README (`readme_sha`); a README edit that only
 changed the topic would mark that assessment as out of date.
 
+## `roadmap_ids.py`
+
+A roadmap's id is the `id` of its `metadata.toml`, or else its directory's name,
+and it stays the same when the roadmap is archived to `Completed/`. Ids are
+unique across `TauCetiRoadmap/` and `Completed/`, so a new roadmap cannot take
+the id of an archived one. The module resolves a reference to a roadmap (an id,
+a directory name, or a path such as `Completed/IntegralLattices`) to the one
+roadmap it names, and reports a bare word that names two roadmaps, such as an
+active roadmap's id that is also an archived roadmap's directory name, as
+ambiguous. `gen_goals.py` resolves the roots of goal files with it.
+
+- `python3 .github/scripts/roadmap_ids.py` exits non-zero, listing every
+  problem, if two roadmaps share an id or an `id` is not a letter followed by
+  letters and digits.
+
+It runs in the `build` job of [`ci.yml`](../workflows/ci.yml), after
+`test_roadmap_ids.py`.
+
+## `gen_goals.py`
+
+A goal `goals/NAME.toml` names root sections, or whole roadmaps, and layers to
+leave out; [`goals/README.md`](../../goals/README.md) gives the format. The
+script writes `goals/NAME-items.md`, every unit the roots need, read from the
+READMEs as `gen_umbrella.py` reads them (it imports that module), in the item
+format of a target list but without its marker, so the worker does not take
+work from it. Roots resolve through `roadmap_ids.py`; a root in `Completed/`,
+or a section of one that an item cites, gives items marked done. Its module docstring is the specification.
+
+Goals read three things the umbrellas do not: a list joined by `or` on a
+`*Needs:*` line is a choice of route, which holds the section and creates no
+need; a reference read as a need that resolves to nothing holds the section,
+among them a section an archived roadmap does not define and a roadmap that
+does not exist (a name with the `TauCetiRoadmap.` prefix, or a CamelCase name
+that the README does not use as a source, right before a sign and a number in
+a statement of dependency, or a name an earlier commit given to the reader had);
+and a layer with sections whose own text states needs is an item for that
+text. Their work is ordered on the stated graph less the edges
+`goals/cycle-exceptions.toml` sets aside, one reviewed list for every goal.
+
+- `python3 .github/scripts/gen_goals.py` exits non-zero if a goal does not
+  resolve, a cycle among a goal's items is not set aside, an exception is not
+  a stated dependency, or an items file or `goals/DIAGNOSTICS.md` is stale;
+  `--fix` writes them; `--stats` prints counts; `--graph FILE` writes the
+  stated graph of every roadmap as JSON (units, edges with their places,
+  holds, edges set aside, the cycles left, unresolved references);
+  `--items FILE` prints the items file of a goal file kept anywhere, such as
+  the example in `goals/README.md`, and writes nothing.
+
+[`goals.yml`](../workflows/goals.yml) runs `test_gen_goals.py` and the check on
+pull requests that touch them and uploads the graph as an artifact, and
+`sync-main.yml` regenerates the goals' files on `main` with the umbrellas. A
+goal of two sections takes about two seconds; `stated_graph`, the dependencies
+of every unit of the checkout, about forty-five.
+
 ## `gen_umbrella.py`
 
 An umbrella `umbrellas/NAME.toml` names the roadmap areas that one goal needs; the
@@ -89,15 +143,33 @@ library worker reads it for `tauceti work --roadmap-only NAME`. Its target list
 `umbrellas/NAME-targets.md` breaks the goal into items, each naming the items it
 needs, for the worker's `--roadmap-targets`. The worker's documentation
 (`docs/umbrellas.md`, `docs/target-lists.md`) defines both formats. With
-`--roadmap-only NAME` alone the worker draws from the members, and the root's
-area has no `sections`, so all of it is in scope; the work keeps to the items of
-the target list only with the list as well:
+`--roadmap-only NAME` alone the worker draws a member and authors in it,
+preferring the targets of its `sections`; the root's area has no `sections`, so
+all of it is in scope, and `exclude_layers` (below) keeps nothing out of it. The
+target list alone keeps new authoring to its items:
+
+    tauceti work --roadmap-targets umbrellas/NAME-targets.md
+
+A round takes an open item of the list whose needs are done, from any area of
+the list outside `--roadmap-skip` when nothing else restricts the areas (no
+`--roadmap-only`, by flag, environment or `workers.toml`), and when the list
+offers none it authors nothing. Adding the umbrella
 
     tauceti work --roadmap-only NAME --roadmap-targets umbrellas/NAME-targets.md
 
-This is the invocation that honours `exclude_layers` (below), and the generated
-umbrella file names it in its header. Both files are generated from the
-roadmaps' READMEs:
+takes the items only from the members that exist as roadmap areas, scopes the
+maintenance of open pull requests (rebase, fix-ci, fix, review) to the members,
+as `--roadmap-only` does to an area (pull requests of no roadmap area stay
+shared, as in any scope), and names the umbrella and its description in the
+agent's prompt. The generated umbrella file names both invocations in its
+header.
+
+Finishing the target list establishes the goal. It need not complete every
+roadmap of the members: a unit of a member that the goal does not need, such as
+one of a layer that `exclude_layers` sets outside the goal, is no item of the
+list.
+
+Both files are generated from the roadmaps' READMEs:
 
 - The goal is every section of the roadmaps under `TauCetiRoadmap/<root>/`,
   where `root` is set in the umbrella file, and, transitively, everything they
@@ -129,9 +201,18 @@ roadmaps' READMEs:
   layer headings of one level from one end to the other, in README order. No unit carries a lettered
   id, so a reference to one needs nothing, unless the layer is excluded
   (`exclude_layers`, below). A section without such a line needs
-  what the `### Dependencies` subsection of its layer cites. Nothing else in a
+  what the `### Dependencies` subsection of its layer names in the clauses
+  about it: a clause that names sections of the layer by `§` or `Section` is
+  about those (`§§2.1–2.3 use Layers 0–1`), one that names none about those of
+  the clause before it in its sentence, or else about every section; a clause
+  that names the layer's sections in more than one list (`§2.4 uses §2.1`)
+  holds them, written `[~]` with a `held:` clause unless the list records
+  `[x]` or `[~]`. Nothing else in a
   README (statements, checks, examples, remarks) creates a dependency, nor does
-  a fenced code block inside such a line or subsection. Within
+  a fenced code block inside such a line or subsection. A fence counts only at
+  the start of its line after at most three spaces: a block fenced further in,
+  as in a nested list item, or behind a list marker or a quote mark is read as
+  text, as if it had no fences. Within
   those statements a reference creates no need when a negation governs it
   (`no Layer 6 input`, `Layer 0 is not needed`) or a cue names it a consumer
   (`§4.5 consumes it`, `used by §4.4`); a cue acts only on the reference it
@@ -232,8 +313,13 @@ The check is a lint
 and not a proof. It reads English by rules of thumb and is known to err in both
 directions: some ways of writing a dependency on an excluded unit pass, and some
 statements that name no excluded unit fail. It is there to catch the ordinary
-ways such a dependency gets written. A statement it reports should be reworded,
-and a dependency that matters should be written in a plain form: a `*Needs:*`
+ways such a dependency gets written. A need it reports that is real is recorded
+by writing it in a plain form, so that the reader reads it as a need; taking a
+title out of `exclude_layers` does not record the need, and it lifts only that
+title's exclusion in the root's roadmaps: a layer of that title inside another
+layer that is still excluded stays outside the goal. A need stated in error is
+corrected instead: reword the statement so that it names no excluded unit, or
+negate the reference in the plain form. The plain form is a `*Needs:*`
 label that opens its line, each reference with its own sign and, for another
 roadmap, that roadmap's name (`§8.1`, `Layer 8`, `Name §8.1`, `Name Layer 8`),
 and a negation in lower case after the label (`no Layer 8 input`, `Layer 8 is
@@ -306,8 +392,8 @@ excluded layer it is a warning, as above.
 Known limits of the warnings inside an excluded layer:
 
 - a statement there that no unit of the goal reads is not looked at at all: a
-  layer's own `*Needs:*` line or `Dependencies` subsection when its sections in
-  the goal have lines of their own, the statements of an outer excluded layer
+  layer's own `*Needs:*` line when its sections in the goal have lines of
+  their own, the statements of an outer excluded layer
   when only a unit of a layer nested in it is in the goal, the lines of a layer
   nested in it none of whose sections is in the goal;
 - a warning does not know what the reader ignores: an unread name of the

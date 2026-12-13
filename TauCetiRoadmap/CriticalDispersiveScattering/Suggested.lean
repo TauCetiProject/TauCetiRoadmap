@@ -40,9 +40,10 @@ Stated here:
 * `exists_isH1SolutionOn_not_scattersInH1_of_isCubicGroundState` and
   `exists_ae_eq_groundStateW_not_scatters`: solutions on the thresholds that do not scatter,
   `e^{it}Q`, and `W` and `(W, 0)` for `d = 5`;
-* `lintegral_rpow_four_le_of_defocusing`, `exists_isH1SolutionOn_scattersInH1_of_defocusing` and
-  `exists_isNLSSolutionOn_scattersInSobolev`: the interaction Morawetz estimate and the defocusing
-  theorems on `ℝ³`.
+* `lintegral_rpow_four_le_of_defocusing`, `exists_isH1SolutionOn_scattersInH1_of_defocusing`,
+  `exists_isNLSSolutionOn_scattersInSobolev` (§10.4, `4/5 < s < 1`) and
+  `exists_isNLSSolutionOn_scattersInSobolev_of_five_div_seven_lt` (§11.4, `5/7 < s < 1`): the
+  interaction Morawetz estimate and the defocusing theorems on `ℝ³`.
 
 Stated in the README only:
 * the bounds `M(δ₀)` of §9.1 and §9.2, which depend only on `d` and `δ₀`, and their degeneration
@@ -230,6 +231,16 @@ theorem exists_isH1SolutionOn_scattersInH1_of_defocusing (hd : finrank ℝ E = 3
 global solution of the defocusing cubic equation that stays in `Hˢ` and scatters in `Hˢ`. -/
 theorem exists_isNLSSolutionOn_scattersInSobolev (hd : finrank ℝ E = 3) {s : ℝ}
     (hs : 4 / 5 < s) (hs₁ : s < 1) {u₀ : Lp ℂ 2 (volume : Measure E)}
+    (hu₀ : sobolevNormSq s u₀ ≠ ⊤) :
+    ∃ u : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = u₀ ∧ IsNLSSolutionOn 1 2 univ u ∧
+      (∀ t, sobolevNormSq s (u t) ≠ ⊤) ∧ Continuous (fun t ↦ (sobolevNormSq s (u t)).toReal) ∧
+      ScattersInSobolev s atTop u ∧ ScattersInSobolev s atBot u := by
+  sorry
+
+/-- **Dodson**: for `5/7 < s < 1`, every datum in `Hˢ(ℝ³)` has a global solution of the defocusing
+cubic equation that stays in `Hˢ` and scatters in `Hˢ`. -/
+theorem exists_isNLSSolutionOn_scattersInSobolev_of_five_div_seven_lt (hd : finrank ℝ E = 3)
+    {s : ℝ} (hs : 5 / 7 < s) (hs₁ : s < 1) {u₀ : Lp ℂ 2 (volume : Measure E)}
     (hu₀ : sobolevNormSq s u₀ ≠ ⊤) :
     ∃ u : ℝ → Lp ℂ 2 (volume : Measure E), u 0 = u₀ ∧ IsNLSSolutionOn 1 2 univ u ∧
       (∀ t, sobolevNormSq s (u t) ≠ ⊤) ∧ Continuous (fun t ↦ (sobolevNormSq s (u t)).toReal) ∧

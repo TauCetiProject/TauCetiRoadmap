@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.PDE.HopfLax
+public import TauCeti.Analysis.PDE.HopfLax.Basic
 public import TauCeti.Analysis.Convex.Superlinear
 
 /-!
