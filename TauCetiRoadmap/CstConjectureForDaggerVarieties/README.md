@@ -628,7 +628,7 @@ A proof route uses the following steps. First discard the connected components o
 
 - For Z=∅ the result is the proper case. For Z=X the complement is empty and every cohomology group is 0. A singular or nonreduced boundary has the same complement as its reduced support, while the resolution input must still cover the proper rigid pair.
 
-*Needs:* §3.1; §1.4, surjectivity induction; §2.7, acyclicity from bicartesian squares; PadicHodgeTheory §2.7, Analytic log resolution, through the proper-pair-resolution-over-c contract; the exact logarithmic sequence of the proper-log-period-sequence contract and its identification of HK and unfiltered de Rham cohomology of U with those of the proper log pair, whose finiteness gives smallness.
+*Needs:* §3.1; §1.4, surjectivity induction; §2.7, acyclicity from bicartesian squares; PadicHodgeTheory §2.7, Analytic log resolution; the exact logarithmic sequence of the proper-log-period-sequence contract and its identification of HK and unfiltered de Rham cohomology of U with those of the proper log pair, whose finiteness gives smallness.
 
 **3.5 The logarithmic and naive filtration discrepancy.** With U=X′∖D a resolved almost proper pair and i≤r, the two-term complexes [Hⁱ_ét(U,Q_p(r))→H̃ⁱ_proét(U,Q_p(r))] and [Hⁱ(FʳRΓ_dR(X′ with log D/B_dR⁺))→H̃ⁱ(FʳRΓ_dR(U/B_dR⁺))] are naturally isomorphic in the derived/left-heart realization. These are complexes with maps; no equality of ordinary quotient vector spaces without strictness is inferred.
 
@@ -688,7 +688,7 @@ A point and a dagger disc have nonnegative de Rham slopes. The product of two an
 
 ### Dependencies
 
-Layers 0–2 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; AdicSpacesPartIV F1.11–F1.12 and F1.16; CohomologyComparisons §§4.8–4.11; PadicHodgeTheory §2.7; algebraic-comparison-over-c, analytic-hk-gaga, proper-log-period-sequence, dagger-analytic-complexes, dagger-de-rham-finiteness-over-c, dagger-kunneth-over-c, proper-pair-resolution-over-c and geometric-finiteness-tubes contracts.
+Layers 0–2 using §§2.1–2.7, without the splitting and reasonableness branch §§2.8–2.10; AdicSpacesPartIV F1.11–F1.12 and F1.16; CohomologyComparisons §§4.8–4.11; PadicHodgeTheory §2.7; algebraic-comparison-over-c, analytic-hk-gaga, proper-log-period-sequence, dagger-analytic-complexes, dagger-de-rham-finiteness-over-c, dagger-kunneth-over-c and geometric-finiteness-tubes contracts.
 
 ## Layer 4: inverse limits and proper times Stein
 
@@ -991,9 +991,7 @@ What AdicSpacesPartIV must provide (gap:geometric-finiteness-tubes): Provide, fo
 
 §§0.2–0.5 supplies the geometric rational periods, their embeddings, t, Frobenius and N(u)=−1; §§3.3–3.7 and 5.2 supplies Fontaine's functors, finite (φ,N,G_K)-modules, weak admissibility, the semistable fundamental complex in its stated range. The acyclic smooth-Galois reconstruction and the shrinking of filtrations of acyclic modules are §0.10 and §0.4 above, built on these sections (CN25 Lemmas 5.3–5.4, Theorem 5.8 and Corollaries 5.9–5.10, pp. 32–35). Smooth Galois Hom is the union of continuous Hom equivariant for G_L over finite extensions L/K, with its natural semilinear descent action. The Hodge filtration is the decreasing convolution filtration and its dual is annihilator in degree 1−j. Its finite-K results alone are not an assertion over every discretely valued K.
 
-§2.7, Primitive comparison and integral finiteness, supplies its Analytic log resolution target: for a reduced proper rigid X/C and a dense smooth Zariski open U it constructs a proper morphism Y→X, isomorphic over U, with Y smooth proper and reduced boundary Y∖U a strict normal crossings divisor. Its standing C is the completion of an algebraic closure of a finite extension of Q_p; the contract below extends it to the present C.
-
-What PadicHodgeTheory must provide (gap:proper-pair-resolution-over-c): Provide the analytic log-resolution morphism of PadicHodgeTheory §2.7 over C, the completion of an algebraic closure of any complete discretely valued K of characteristic zero with perfect countable residue field, in particular for a smooth proper rigid X over C and the complement U of a nowhere dense closed analytic subspace Z, giving a proper surjective Y→X from a smooth proper rigid space, isomorphic over U, whose reduced inverse image of Z is a strict normal crossings divisor.
+§2.7, Primitive comparison and integral finiteness, supplies its Analytic log resolution target: for a reduced proper rigid X/C and a dense smooth Zariski open U it constructs a proper morphism Y→X, isomorphic over U, with Y smooth proper and reduced boundary Y∖U a strict normal crossings divisor. Its C is the completion of an algebraic closure of a complete discretely valued field of mixed characteristic with perfect residue field, which includes the present C. §3.4 applies it to a smooth proper X and the complement U of a nowhere dense closed analytic subspace Z: U is dense, smooth and Zariski open, the reduced inverse image of Z is the reduced boundary Y∖U, and Y→X is surjective, since its image is closed and contains U.
 
 ### From TauCetiRoadmap.VectorBundlesAndIsocrystals
 
