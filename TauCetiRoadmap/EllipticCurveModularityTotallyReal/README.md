@@ -157,7 +157,7 @@ define the **real cyclotomic data** `(M, L, δ)` of `(k, n)`: `M = k(μ_n)`, `L 
   `L = maximalRealSubfield M`, and `δ(c) = −1` for every complex conjugation `c ∈ G_L`.
 - If k is totally real and ℓ is an odd prime dividing n, then `L(μ_ℓ) = M`.
 
-The fourth item, the headline of this section, is `realCyclotomic_isCMField` in `Suggested.lean`:
+The fourth item, the headline of this section, reads as follows on Mathlib's carriers:
 for a totally real number field k, a number field M with `IsCyclotomicExtension {n} k M` and
 `n > 2`, and a primitive n-th root of unity ζ in M, the field M satisfies `NumberField.IsCMField`
 and the intermediate field `IntermediateField.adjoin k {ζ + ζ⁻¹}`, viewed as a subfield of M, is
@@ -165,15 +165,17 @@ and the intermediate field `IntermediateField.adjoin k {ζ + ζ⁻¹}`, viewed a
 totally complex and quadratic over its maximal real subfield, which is totally real, so L is
 totally real, `[M:L] = 2`, and every complex conjugation restricts to the nontrivial element of
 `Gal(M/L)`, where `δ(c) = −1`. Over k = ℚ the first half is Mathlib's
-`IsCyclotomicExtension.Rat.isCMField`; the relative statement over an arbitrary totally real base
-is proved here. The route: every complex embedding sends ζ to a nonreal root of unity, so M is
-totally complex; it sends `ζ + ζ⁻¹` and k into ℝ, so L is totally real; ζ is a root of
-`X² − (ζ + ζ⁻¹)X + 1` over L and lies outside L, so `[M:L] = 2`; and
+`IsCyclotomicExtension.Rat.isCMField`; over an arbitrary totally real base the pinned Tau Ceti
+proves both halves, by the two theorems named below. The route: every complex embedding sends ζ
+to a nonreal root of unity, so M is totally complex; it sends `ζ + ζ⁻¹` and k into ℝ, so L is
+totally real; ζ is a root of `X² − (ζ + ζ⁻¹)X + 1` over L and lies outside L, so `[M:L] = 2`; and
 `NumberField.CMExtension.eq_maximalRealSubfield` with `NumberField.IsCMField.ofCMExtension`
 conclude.
 
 ([LeHung26](#references), §3.2, p.6, for `n = 3p` over a totally real base; the
 statements for general n and k are the elementary extension proved here.)
+
+*In Tau Ceti:* `IsCyclotomicExtension.isCMField`, `IsPrimitiveRoot.toSubfield_adjoin_add_inv_eq_maximalRealSubfield`.
 
 *Needs:* Mathlib `NumberField.IsTotallyReal`, `NumberField.IsTotallyComplex`,
 `NumberField.maximalRealSubfield`, `NumberField.IsCMField.ofCMExtension`,
@@ -1377,8 +1379,9 @@ the elliptic Tate representation, its cyclotomic determinant, quadratic twists, 
 `TauCeti.Isogeny.weilPairing` with its Galois equivariance
 `WeierstrassCurve.weilPairing_torsionGaloisAction`, and two-element bases of N-torsion over
 `ZMod N` (`WeierstrassCurve.nonempty_basis_torsionBy`). Two headline results are statable on these
-carriers and are stated there: the totally real case of the field statement of §1.1,
-`realCyclotomic_isCMField`, and the 3–5 switch of §2.3, `three_five_switch`, which quantifies over
+carriers. The totally real case of the field statement of §1.1 is not restated there: the pinned
+Tau Ceti proves it, and the module docstring names the two theorems (§1.1). The 3–5 switch of
+§2.3 is stated there, `three_five_switch`, which quantifies over
 elliptic Weierstrass curves over a number field, additive isomorphisms of geometric five-torsion
 commuting with the Galois actions and preserving the Weil pairing, and the matrices of the Galois
 action on three-torsion in every basis, and concludes that a set of j-invariants is infinite.
@@ -1406,9 +1409,9 @@ K/E quadratic and K totally complex as the maximal real subfield
 (`Mathlib/NumberTheory/Cyclotomic/Basic.lean`) and `IsCyclotomicExtension.Rat.isCMField`
 (nontrivial cyclotomic extensions of ℚ are CM); `IsPrimitiveRoot`
 (`Mathlib/RingTheory/RootsOfUnity/PrimitiveRoots.lean`) and `IntermediateField.adjoin`
-(`Mathlib/FieldTheory/IntermediateField/Adjoin/Defs.lean`). These carry the statement
-`realCyclotomic_isCMField` of §1.1 and its Checks; the relative statements of §1.1 over an
-arbitrary base are proved here. `WeierstrassCurve`, `WeierstrassCurve.IsElliptic` (invertible
+(`Mathlib/FieldTheory/IntermediateField/Adjoin/Defs.lean`). These carry the totally real statement
+of §1.1 and its Checks; Tau Ceti proves that statement over an arbitrary totally real base (§1.1
+names the two theorems). `WeierstrassCurve`, `WeierstrassCurve.IsElliptic` (invertible
 discriminant) and `WeierstrassCurve.j`, defined as `Δ⁻¹c₄³`
 (`Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.lean`), together with `AlgebraicClosure`
 (`Mathlib/FieldTheory/IsAlgClosed/AlgebraicClosure.lean`), `Module.Basis` and its coordinate
