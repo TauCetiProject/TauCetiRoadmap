@@ -292,14 +292,13 @@ inputs for intertwiner products and iterates. The four-block formula alone
 does not give an unconditional VOA extension.
 
 
-The associativity source denoted [H2] in Huang is q-alg/9505019,
-Theorems 16.2–16.3 (manuscript pp.43–51), under rationality, real-graded
+The associativity source denoted [H2] in Huang is q-alg/9505019v1,
+Theorems 16.2–16.3 (manuscript pp. 44–52), under rationality, real-graded
 irreducibles, the finitely generated lower-truncated generalized-module
 condition, and convergence and extension for products or iterates.
-The Virasoro source [H3] is q-alg/9505020, Theorem 3.5, Proposition 3.7
-and Theorem 3.8 (manuscript pp.17–19). Its §6 and §7 reproduced OCR proof
-text has been read; this is not a verified PDF/journal-page dictionary
-or qualification of all cited external proofs.
+The Virasoro source [H3] is q-alg/9505020v1, Theorem 3.5, Proposition 3.7
+and Theorem 3.8 (manuscript pp. 18–20). Retain the specific convergence and finite-factor
+proof obligations below.
 
 For the §6 convergence supplier, retain the minimal-model singular-vector
 and BPZ inputs, regular-singular continuation, and the all-state weight
@@ -324,8 +323,9 @@ Section 7 displays the m=2 finite-generation argument; its
 FHL 4.7.4 decomposition and Dong–Mason/Li spanning inputs, the finite
 fixed-weight count and the general finite-factor induction remain explicit
 suppliers. These source steps do not prove all-state Jacobi, simplicity,
-or the actual four-sector frame comparison. External FHL/FLM inputs
-remain unqualified where their full proofs have not been read.
+or the actual four-sector frame comparison. The external FHL/FLM decomposition, spanning and construction
+inputs remain independent proof obligations.
+
 The full twisted module has ground weight 3/2, and the chosen lift of θ
 multiplies a vector with k oscillators by (−1)^(k+1). Hence T⁺ is integrally
 graded with lowest weight 2. The full four-sector A/B fields use the branch
@@ -498,7 +498,7 @@ supply actual all-mode isomorphisms ι_T:T⁺≃(T⁺)′ and
 with evaluation conventions ι_T(s)(v)=⟨v,s⟩_T and
 ι_U(v)(u)=⟨u,v⟩_U. Prove B=ι_U⁻¹ A_(−1)(Ω₀(Y_T))(·,x)ι_T
 by transporting the L(−1)/L(1) adjoint relation and the exact branch.
-The resulting pairing is the one in Huang p.10: pair
+The resulting pairing is the one in Huang p. 10: pair
 Y_T(u,−x⁻¹)exp(xL(1))(−x²)^(−L(0))t against
 exp(x⁻¹L(1))s. The last exponential acts on the second input s.
 Retain the full twisted-sector branch before the integer-graded
@@ -508,9 +508,7 @@ four-block locality/Jacobi, simplicity or an analytic trace identity.
 
 *Source/Needs:* HLZ II, 1012.4196v2 (11 May 2012), equations
 (3.76)–(3.88), Propositions 3.44 and 3.46 and Remarks 3.45/3.47,
-printed/PDF pp.27–37. The complete selected proofs were read in the
-existing pinned text; no new PDF download or whole-paper proof audit
-is claimed. The source explicitly supplies the logarithmic extensions
+pp. 27–37. The source supplies the logarithmic extensions
 of the FHL ordinary transformations. Reuse 1.3/1.3a–b restricted
 duals, 1.6a–b full fields/coefficients, and the formal exponential,
 branch and finite-support dictionaries; 0.3e owns its actual A/B
@@ -3767,6 +3765,9 @@ canonical carrier, coefficient, chart and analytic comparisons. The source
 result alone does not discharge those canonical construction targets.
 
 ## References
+
+- Y.-Z. Huang, “A theory of tensor products for module categories for a vertex operator algebra, IV,” Journal of Pure and Applied Algebra 100 (1995), 173–216; arXiv q-alg/9505019v1 (17 May 1995), Theorems 16.2–16.3, manuscript pp. 44–52.
+- Y.-Z. Huang, “Virasoro vertex operator algebras, the (nonmeromorphic) operator product expansion and the tensor product theory,” Journal of Algebra 182 (1996), 201–234; arXiv q-alg/9505020v1 (17 May 1995), Theorem 3.5, Proposition 3.7 and Theorem 3.8, manuscript pp. 18–20.
 
 - Huang, *Cofiniteness conditions, projective covers and the logarithmic
   tensor product theory*, [0712.4109v1](https://arxiv.org/abs/0712.4109v1),
