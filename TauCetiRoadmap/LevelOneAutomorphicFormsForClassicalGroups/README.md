@@ -1188,9 +1188,9 @@ three with weights `0, ±(k − 1)`, the adjoint `Sym²Δ_{k−1}` of an ellipti
 
 ### Dependencies
 
-ModularityAndLanglandsExtensions §§3.4, 3.8, 3.15, 3.17, 3.20–3.22, 3.33 and 3.34 with its standing
-premises; AutomorphicFormsOnReductiveGroups §§2.2, 2.4, 6.7–6.9; AutomorphicSpectralTheory §§4.4–4.5, 6.19;
-Layer 1.
+ModularityAndLanglandsExtensions §§3.4, 3.8, 3.17, 3.20–3.22, 3.33 and 3.34 with its standing
+premises; EndoscopicTransferAndUnitaryTraceComparison §11.0g; AutomorphicFormsOnReductiveGroups
+§§2.2, 2.4, 6.7–6.9; AutomorphicSpectralTheory §§4.4–4.5, 6.19; Layer 1.
 
 ## Layer 4: geometric torsion classes and exact mass recovery
 
@@ -2916,11 +2916,14 @@ It leaves to named roadmaps, by section:
   cuspidality criterion, Euler–Poincaré functions and Arthur's `L²`-Lefschetz trace formula:
   AutomorphicSpectralTheory §§4.4, 4.5, 4.10, 6.9, 6.17, 6.19 and 6.20.
 - Global Arthur parameters, component groups, the epsilon character, the root numbers of self-dual
-  cuspidal pairs of the same type, local Arthur packets, the multiplicity formula, Adams–Johnson
+  cuspidal pairs of the same type, the multiplicity formula, Adams–Johnson
   packets and the Mœglin–Renard description of packets with a
   scalar unitary lowest-weight module and of the packet character of that module, together with the
   standing premises under which they are stated: ModularityAndLanglandsExtensions, Exact supplier
-  contracts, and §§3.4, 3.8, 3.15, 3.17, 3.20, 3.21, 3.22, 3.33 and 3.34.
+  contracts, and §§3.4, 3.8, 3.17, 3.20, 3.21, 3.22, 3.33 and 3.34.
+- Local Arthur packets of split symplectic and quasi-split special orthogonal groups over a
+  characteristic-zero local field, with their pairings: EndoscopicTransferAndUnitaryTraceComparison
+  §11.0g.
 - Classical automorphic forms on Shimura varieties, their cusp forms, Hecke operators and
   Fourier–Jacobi expansions: AutomorphicBundles §§11.1, 11.2, 11.9, 11.16, 12.10, 12.11, 12.13 and
   12.15.
@@ -3120,8 +3123,8 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
   of the same type (both orthogonal or both symplectic), the global root number `ε(1/2, π × π′)`
   equals `1` (Arthur, Theorem 1.5.3(b)).
 - §3.8: discrete global Arthur parameters `ψ = ⊞ π_i[d_i]` of `Sp_{2n}`, `SO_{2n+1}` and `SO_{2n}`,
-  their component groups `S_ψ` and the epsilon character `ε_ψ`. §3.15: local Arthur packets with
-  their pairings, under a fixed Whittaker datum. §3.17: Arthur's multiplicity formula. §§3.20–3.21:
+  their component groups `S_ψ` and the epsilon character `ε_ψ`. §3.17: Arthur's multiplicity
+  formula, with the packets of unbounded localizations. §§3.20–3.21:
   Adams–Johnson parameters and the identification of real Arthur packets of cohomological
   parameters with Adams–Johnson packets. §3.22: the Mœglin–Renard criterion for a scalar unitary
   lowest-weight module of `Sp_{2g}(ℝ)` to lie in a real Arthur packet, with multiplicity one.
@@ -3129,6 +3132,12 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
   of the two classes of Whittaker datum, the value on every block of `ψ` of the packet character of the
   contragredient `π_g(k)^∗`, the lowest-weight module `ρ_k^{(g)}` here (MR18 Proposition 18.3 and
   Remarque 18.4, p. 46).
+
+### From TauCetiRoadmap.EndoscopicTransferAndUnitaryTraceComparison
+
+- §11.0g: for a split symplectic or quasi-split special orthogonal group over a characteristic-zero
+  local field, the local Arthur packets (for even orthogonal groups, modulo the outer automorphism)
+  and their pairings with the component group `S_ψ`, defined by the endoscopic character relations.
 
 ### From TauCetiRoadmap.AutomorphicBundles
 
