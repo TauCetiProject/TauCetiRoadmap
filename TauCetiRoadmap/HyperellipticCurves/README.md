@@ -1539,7 +1539,7 @@ even and twice a square otherwise (Poonen–Stoll 1999 §8: the Cassels–Tate p
 [heights roadmap](../HeightsRationalPointsAndObstructions/README.md) §3.17a and its parity
 statement §3.18c); the LMFDB's
 `has_square_sha` is the parity of the deficient-place count, defined here unconditionally.
-*Needs:* 4.6; heights roadmap §3.17a, §3.18c.
+*Needs:* 4.6; HeightsRationalPointsAndObstructions §3.17a, §3.18c.
 
 
 The API includes:
@@ -1914,8 +1914,8 @@ is nonzero. Under `SerreC9 J 1` and holomorphy at 1, the **BSD quotient**
 formula defines from the heights roadmap's regulator and torsion (§1.7–1.8, §1.18) and the
 Tamagawa product of 5.6. The LMFDB's `real_period` and `analytic_sha` are these numbers; which
 curves have the hypothesis as a theorem (`hasse_weil_proved`) is data, not mathematics owned here.
-*Needs:* 5.3, 5.4, 5.6; Néron models §1.9, §1.11, §5.6; heights roadmap §1.7–1.8, §1.18;
-periods roadmap PS.1.1, PS.1.8, PS.3.3; Mathlib `LSeries`.
+*Needs:* 5.3, 5.4, 5.6; Néron models §1.9, §1.11, §5.6; HeightsRationalPointsAndObstructions §1.7–1.8, §1.18;
+PeriodsAndSpecialValues PS.1.1, PS.1.8, PS.3.3; Mathlib `LSeries`.
 
 ### Examples
 
