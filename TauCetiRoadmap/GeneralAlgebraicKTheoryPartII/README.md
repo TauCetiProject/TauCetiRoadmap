@@ -1135,20 +1135,20 @@ A proof route is as follows. For each prime q, B⊗Hℚ=0 gives K(0)-acyclicity 
 
 ### 4.35 Nonpositive nilpotent invariance
 
-For a discrete unital ring A and nilpotent two-sided ideal I, Kⱼ(A)→Kⱼ(A/I) is an isomorphism for every j≤0. This is the Bass induction extending K₀ nilinvariance, whose owner remains KTheoryLowDegrees §§1.1–1.3; no positive-degree integral nilinvariance is asserted.
+For a discrete unital ring A and nilpotent two-sided ideal I, Kⱼ(A)→Kⱼ(A/I) is an isomorphism for every j≤0. This is the Bass induction extending K₀ nilinvariance, whose owner is NoncommutativeAndEquivariantIwasawa §2.1; no positive-degree integral nilinvariance is asserted.
 
 Throughout this target, A is discrete unital; I is a nilpotent two-sided ideal; j≤0.
 
 (lmmt line 858, Example 4.8, p.1029.)
 
-A proof route is as follows. Use the imported lifting of idempotents/projectives modulo nilpotent ideals to compare K₀. Apply Bass’s polynomial/Laurent fundamental sequence to A and A/I; their extended ideals remain nilpotent. Induct down all negative degrees and compare the actual quotient-induced maps.
+A proof route is as follows. Use the imported lifting of idempotents/projectives modulo nilpotent ideals (NoncommutativeAndEquivariantIwasawa §2.1) to compare K₀. Apply Bass’s polynomial/Laurent fundamental sequence to A and A/I; their extended ideals remain nilpotent. Induct down all negative degrees and compare the actual quotient-induced maps.
 
 **Checks.**
 
 - For Z/p^r→𝔽_p all negative groups vanish and K₀ identifies with Z.
 - A = ℤ/4,ℤ/9; j=0,−1; I=0: K₀=ℤ→ℤ=id; K₋₁=0→0; zero ideal quotient=id.
 
-*Needs:* KTheoryLowDegrees §§1.1–1.3 and 13.1; GeneralAlgebraicKTheory §§3.12–3.14, 6.9, 6.19, 7.1–7.7, 9.8–9.17, 10.1–10.13 and 11.15–11.16.
+*Needs:* KTheoryLowDegrees §§1.1–1.3 and 13.1; NoncommutativeAndEquivariantIwasawa §2.1 (K₀ is insensitive to complete ideals); GeneralAlgebraicKTheory §§3.12–3.14, 6.9, 6.19, 7.1–7.7, 9.8–9.17, 10.1–10.13 and 11.15–11.16.
 
 ### 4.36 Continuous Witt operations on NK
 
@@ -1357,7 +1357,7 @@ At p=2, H𝔽₃ distinguishes global p-inversion from rationalization: the two 
 
 ### Dependencies
 
-AlgebraicTopology Stages 4 and 8; AlgebraicTopology Stage 2 and Stage 5 item 1; BordismFormalGroups F1–F3; BordismFormalGroups F6.1; BordismFormalGroups F6.2; BordismFormalGroups F6.2–F6.3; BordismFormalGroups F6.4; DGFloer Layer 1 item 2 and Layer 2 items 1–2; EllipticCohomology E1–E4 and E6, with the spectral comparisons in the supplier contract; EllipticCohomology E2, with item 6 (Morava E-theory at every finite height); EllipticCohomology E5, with the stable J-homomorphism; EllipticCohomology E5 item 1 (R-lines and BGL₁R), item 2 (Thom R-modules) and item 3 (multiplicative Thom R-modules); EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; GeneralAlgebraicKTheory §§3.12–3.14, 6.9, 6.19, 7.1–7.7, 9.8–9.17, 10.1–10.13 and 11.15–11.16; GeneralizedCohomology G2 and G5.1; GeneralizedCohomology G5.4 and TopologicalKTheory T7.1; KTheoryFiniteLocalFields §0.4 (Height-one localization and realization); KTheoryFiniteLocalFields §§1.1–1.6 and 6.5a; KTheoryLowDegrees §§1.1–1.3 and 13.1; Layer 0; Layer 1; Layer 2; ModularCurves §7E (p-divisible groups and formal heights); QWittVectors §§1.1–1.6; RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; RefinedTraceMethods §4.18, Truncating invariants: nil-invariance and excision; RefinedTraceMethods §4.9 and EnhancedDerivedSheaves E5:abstract.2 and E5:presentability.1–2; RefinedTraceMethods §4.9, Connective K-theory of small stable ∞-categories; RefinedTraceMethods §4.9, Nonconnective K-theory by the suspension construction; RefinedTraceMethods §§2.1–2.5; SchemeKTheoryOperations §§1.1–2.7, 3.1–3.5, 4.1–4.3, 4.12 and 5.2–5.9; StableHomotopyKTheory Layers 3–7; StableHomotopyKTheoryPartII §§4.4–4.5.
+AlgebraicTopology Stages 4 and 8; AlgebraicTopology Stage 2 and Stage 5 item 1; BordismFormalGroups F1–F3; BordismFormalGroups F6.1; BordismFormalGroups F6.2; BordismFormalGroups F6.2–F6.3; BordismFormalGroups F6.4; DGFloer Layer 1 item 2 and Layer 2 items 1–2; EllipticCohomology E1–E4 and E6, with the spectral comparisons in the supplier contract; EllipticCohomology E2, with item 6 (Morava E-theory at every finite height); EllipticCohomology E5, with the stable J-homomorphism; EllipticCohomology E5 item 1 (R-lines and BGL₁R), item 2 (Thom R-modules) and item 3 (multiplicative Thom R-modules); EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; GeneralAlgebraicKTheory §§3.12–3.14, 6.9, 6.19, 7.1–7.7, 9.8–9.17, 10.1–10.13 and 11.15–11.16; GeneralizedCohomology G2 and G5.1; GeneralizedCohomology G5.4 and TopologicalKTheory T7.1; KTheoryFiniteLocalFields §0.4 (Height-one localization and realization); KTheoryFiniteLocalFields §§1.1–1.6 and 6.5a; KTheoryLowDegrees §§1.1–1.3 and 13.1; NoncommutativeAndEquivariantIwasawa §2.1; Layer 0; Layer 1; Layer 2; ModularCurves §7E (p-divisible groups and formal heights); QWittVectors §§1.1–1.6; RefinedTraceMethods §4.10 and GeneralAlgebraicKTheory §§7.1–7.7; RefinedTraceMethods §4.18, Truncating invariants: nil-invariance and excision; RefinedTraceMethods §4.9 and EnhancedDerivedSheaves E5:abstract.2 and E5:presentability.1–2; RefinedTraceMethods §4.9, Connective K-theory of small stable ∞-categories; RefinedTraceMethods §4.9, Nonconnective K-theory by the suspension construction; RefinedTraceMethods §§2.1–2.5; SchemeKTheoryOperations §§1.1–2.7, 3.1–3.5, 4.1–4.3, 4.12 and 5.2–5.9; StableHomotopyKTheory Layers 3–7; StableHomotopyKTheoryPartII §§4.4–4.5.
 
 ## Layer 5: Trace comparison, purity and high-height structure
 
@@ -2132,7 +2132,7 @@ Throughout this target, ring inputs are discrete; scheme inputs are qcqs and eva
 
 (lmmt line 1065, Corollary 4.24, p.1033; lt line 1197, Theorem 3.3, p.29; lt line 1491, Theorem A.2 and proof, manuscript pp.35–37.)
 
-A proof route is as follows. Every connective Hℤ-algebra is K(1)-acyclic as an Hℤ-module. Thus §9.1 makes L_K(1)K globally truncating on connective Hℤ-algebras. Apply the Hℤ-linear correction-algebra construction and truncating excision to ordinary ring squares; the nilinvariance proof uses Hℤ-linear auxiliary rings in the same domain (lt line 1201, Remark 3.4 and Corollary 3.5, manuscript pp.29–30). No truncation assertion on arbitrary connective ring spectra is used. Use the perfect-complex extension and Nisnevich descent, then Land–Tamme’s truncating-invariant blowup argument with the noetherian approximation/pro-descent input supplied by scheme K-theory.
+A proof route is as follows. Every connective Hℤ-algebra is K(1)-acyclic as an Hℤ-module. Thus §9.1 makes L_K(1)K globally truncating on connective Hℤ-algebras. Apply the Hℤ-linear correction-algebra construction and truncating excision to ordinary ring squares; the nilinvariance proof uses Hℤ-linear auxiliary rings in the same domain (lt line 1201, Remark 3.4 and Corollary 3.5, manuscript pp.29–30). No truncation assertion on arbitrary connective ring spectra is used. Use the perfect-complex extension and Nisnevich descent, then Land–Tamme’s truncating-invariant blowup argument with the noetherian approximation of SchemeAndStackFoundations §0.9 and the blowup inputs supplied by scheme K-theory.
 
 **Checks.**
 
@@ -2141,7 +2141,7 @@ A proof route is as follows. Every connective Hℤ-algebra is K(1)-acyclic as an
 
 - The connective Hℤ-algebra Hℤ⊕ΣHℤ has π₁=ℤ but K(1)-local underlying spectrum zero, since it is an Hℤ-module. This tests the nondiscrete auxiliary domain in the excision proof; it does not declare L_K(1)K truncating on all connective E₁-rings.
 
-*Needs:* §9.1 (Height-one truncation and p-inversion); §2.2 (Excision and nilinvariance for truncating invariants); SchemeKTheoryOperations §§1.1–2.7, 3.1–3.5, 4.1–4.3, 4.12 and 5.2–5.9; gap:localizing-nisnevich-descent; gap:localizing-derived-blowup; gap:abstract-blowup-noetherian-approximation; gap:abstract-blowup-platification-domination.
+*Needs:* §9.1 (Height-one truncation and p-inversion); §2.2 (Excision and nilinvariance for truncating invariants); SchemeKTheoryOperations §§1.1–2.7, 3.1–3.5, 4.1–4.3, 4.12 and 5.2–5.9; gap:localizing-nisnevich-descent; gap:localizing-derived-blowup; SchemeAndStackFoundations §0.9 (noetherian approximation, with the descent of finitely presented schemes and morphisms and of their properties to a finite stage); gap:abstract-blowup-platification-domination.
 
 ### 9.3 Flat and smooth spectral affine lines
 
@@ -2245,7 +2245,7 @@ The singular ring 𝔽_p[ε]/ε² has the nonconstant polynomial unit 1+εx in N
 
 ### Dependencies
 
-EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; Layer 2; Layer 4; Layer 5; Layer 6; RefinedTraceMethods §4.9 and EnhancedDerivedSheaves E5:abstract.2 and E5:presentability.1–2; RefinedTraceMethods §4.9, Localizing and truncating small-category invariants; RefinedTraceMethods §§2.6, 2.9–2.10, 4.11 and 4.17; SchemeKTheoryOperations §§1.1–2.7, 3.1–3.5, 4.1–4.3, 4.12 and 5.2–5.9.
+EnhancedDerivedSheaves E0.4, E5:abstract.1–4 and E5:presentability.1–3; Layer 2; Layer 4; Layer 5; Layer 6; RefinedTraceMethods §4.9 and EnhancedDerivedSheaves E5:abstract.2 and E5:presentability.1–2; RefinedTraceMethods §4.9, Localizing and truncating small-category invariants; RefinedTraceMethods §§2.6, 2.9–2.10, 4.11 and 4.17; SchemeKTheoryOperations §§1.1–2.7, 3.1–3.5, 4.1–4.3, 4.12 and 5.2–5.9; SchemeAndStackFoundations §0.9.
 
 ## Downstream consumers
 
@@ -2472,9 +2472,11 @@ Consume §0.65's equivalence between perfect p-complete δ-rings and perfect �
 
 ### From TauCetiRoadmap.KTheoryLowDegrees
 
-What KTheoryLowDegrees must provide (gap:nilpotent-kzero): Prove that quotient by any nilpotent two-sided ideal of a unital ring induces an isomorphism on projective K₀ by lifting idempotents and their stable isomorphisms.
+Consume §§1.1–1.3's projective K₀ and its quotient-induced comparison.
 
-Consume §§1.1–1.3's projective K₀ and its quotient-induced comparison, extended as specified below. The nilpotent lifting theorem concerns arbitrary two-sided ideals; no commutativity or regularity of the coefficient ring is added. Only its degree-zero part is imported; the Bass induction to negative degrees is a target here.
+### From TauCetiRoadmap.NoncommutativeAndEquivariantIwasawa
+
+Consume §2.1: for a two-sided ideal I of a ring R such that R is I-adically complete and separated and I lies in the Jacobson radical of R, the quotient map induces an isomorphism K₀(R)→K₀(R/I). §4.35 applies it to a nilpotent two-sided ideal I of a unital ring A, with no commutativity or regularity added: if Iⁿ=0 the I-adic filtration of A reaches zero, so A is I-adically complete and separated, and for x∈I and a∈A the element ax of I is nilpotent, so 1−ax is a unit and x lies in the Jacobson radical. Only this degree-zero comparison is imported; the Bass induction to negative degrees is a target here.
 
 ### From TauCetiRoadmap.KTheoryFiniteLocalFields
 
@@ -2510,11 +2512,13 @@ What SchemeKTheoryOperations must provide (gap:localizing-nisnevich-descent): §
 
 What SchemeKTheoryOperations must provide (gap:localizing-derived-blowup): §5.7: Prove that every localizing invariant of perfect categories carries the derived blowup square associated to a finite sequence in a commutative ring to a pullback square (Land–Tamme Lemma A.1(iii)).
 
-What SchemeKTheoryOperations must provide (gap:abstract-blowup-noetherian-approximation): §5.7: Prove that an abstract blowup square of qcqs schemes with finitely presented proper modification and finitely presented center is pulled back from such a square of noetherian schemes.
-
 What SchemeKTheoryOperations must provide (gap:abstract-blowup-platification-domination): §5.7: For a proper modification of noetherian schemes that is an isomorphism on a schematically dense open U, prove domination by a blowup with center supported in the complement of U.
 
 Consume §§1.1–2.7's Perf(X), enhanced scheme K and continuity comparisons, §§3.1–3.5's localization, §§4.1–4.3 and 4.12's Nisnevich squares and descent, and §§5.2–5.9's ordinary homotopy invariance, Bass spectrum and regular blowups. The cdh extension below concerns qcqs schemes and finitely presented abstract blowup data. The KH carrier and relative Karoubi–Villamayor comparison are stated as supplier contracts above, as a precise extension rather than an inference from its regular-ring A¹ theorem.
+
+### From TauCetiRoadmap.SchemeAndStackFoundations
+
+Consume §0.9's noetherian approximation: every qcqs scheme is the limit of a cofiltered system, with affine transition maps, of schemes of finite presentation over ℤ, and over such a limit of qcqs schemes every scheme of finite presentation and every morphism between two of them descends to a finite stage, and after enlarging the stage it is proper, a closed immersion or an isomorphism if it is so over the limit. §9.2 uses it in this form: an abstract blowup square of qcqs schemes with finitely presented proper modification and finitely presented center is pulled back from such a square of noetherian schemes. Write X as such a limit and descend the modification and the center to a stage X_i, where they are proper and a closed immersion. The complement U of the center is the limit of the complements U_j of the descended centers at the later stages j, which are qcqs. The restriction of the descended modification over U_i becomes, after base change to U, the restriction of the given modification over U, which is an isomorphism; so its base change to some U_j is an isomorphism. The square at that stage j is an abstract blowup square of noetherian schemes whose pullback to X is the given one.
 
 ## References
 
