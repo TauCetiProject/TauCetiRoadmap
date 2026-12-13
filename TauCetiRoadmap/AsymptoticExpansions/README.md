@@ -5,10 +5,10 @@ their behaviour as a variable tends to a limit. An asymptotic expansion describe
 partial sums approximate the function with errors of ever smaller order. This roadmap builds the
 general methods for finding such expansions, those of Chapter 2 of the NIST *Digital Library of
 Mathematical Functions* (DLMF §§2.1–2.10; see [References](#references)), for arbitrary functions
-under explicit hypotheses. Layer 4 adds two statements of DLMF §1.14(iii): if `e^{−σt} f` is
-integrable on `(0, ∞)`, the values of its Laplace integral at the points `σ + nb` (`n ∈ ℕ`, `b > 0`)
-determine `f` almost everywhere (Lerch), and the Laplace integral of the convolution `f ∗ g` is the
-product of the two Laplace integrals on `Re z ≥ σ`.
+under explicit hypotheses. Layer 4 adds Lerch's uniqueness theorem and the convolution theorem of
+DLMF §1.14(iii): if `e^{−σt} f` is integrable on `(0, ∞)`, the values of its Laplace integral at the
+points `σ + nb` (`n ∈ ℕ`, `b > 0`) determine `f` almost everywhere, and the Laplace integral of the
+convolution `f ∗ g` is the product of the two Laplace integrals on `Re z ≥ σ`.
 
 Throughout the roadmap, `f` has the expansion `∑ a_n φ_n` along a filter when, for every `N`,
 `f − ∑_{n<N} a_n φ_n` is `O(φ_N)`. When each `φ_{n+1}` is `o(φ_n)`, the `φ_n` form an asymptotic
@@ -45,7 +45,10 @@ of a real phase `φ` and `A` is smooth with compact support on which `x₀` is t
 then `∫ e^{iλφ} A ∼ e^{iλφ(x₀)} (2π/λ)^{m/2} |det H|^{−1/2} e^{iπ sgn H/4} A(x₀)` (§6.4). The
 coefficients of both full expansions are given by one formula, evaluated at two values of a
 parameter, and the stationary-phase remainder is bounded uniformly in finitely many derivatives of
-`A`.
+`A`. The quadratic phase and the leading term of stationary phase are those of
+[DispersiveHarmonicAnalysis][dha-10], which this roadmap consumes for the quadratic phase; what it
+adds is the explicit higher coefficients, the remainder uniform in the amplitude, and their versions
+with parameters.
 
 For `w″ = (f + g) w`, with `f` positive and `C²` and `g` continuous on an interval, the
 Liouville–Green theorem gives solutions `f^{−1/4} exp(±∫ f^{1/2}) (1 + ε)` with
@@ -265,8 +268,48 @@ For every `a : ℕ → ℂ` and every `θ ∈ (0, π)` there is `f`, holomorphic
 whose Poincaré expansion along `cobounded ℂ ⊓ 𝓟 {|ph z| ≤ θ}` is `∑ a_s z^{−s}`
 (`exists_hasAsymptoticExpansion_sector`); and the same on the positive real axis. Two such
 functions differ by a function with the zero expansion, and nonzero such functions exist (2.1.17).
+Tau Ceti proves these statements for complex coefficients in
+`TauCeti/Analysis/Asymptotics/BorelRitt.lean` (`Asymptotics.exists_hasAsymptoticExpansion_sector`,
+for `θ ≤ π`).
 
-*Needs:* 1.3; Mathlib `Complex.exp` and the principal `Complex.cpow`.
+**Borel–Ritt for coefficients in a complete normed space**
+(`exists_hasAsymptoticExpansion_sector_of_complete`). Let `E` be a complete normed space over `ℂ`.
+For every `a : ℕ → E` and every `θ ∈ (0, π)` there is `f : ℂ → E`, holomorphic on
+`{1 < |z|, |ph z| < θ}`, whose Poincaré expansion along `cobounded ℂ ⊓ 𝓟 {|ph z| ≤ θ}` is
+`∑ a_s z^{−s}`. Route: Tau Ceti's construction with `‖a_s‖` in place of `|a_s|`,
+`f(z) = a₀ + ∑_{s≥1} a_s z^{−s} (1 − exp(−b_s z^{1/4}))` with `b_s = ((1 + ‖a_s‖) 2^s)⁻¹` and the
+principal fourth root. For `|z| ≥ 1` and `s ≥ 1` the `s`-th term has norm at most `2^{−s}`, because
+`|1 − e^{−u}| ≤ |u|` for `Re u ≥ 0` and `Re z^{1/4} ≥ 0`, so the series converges absolutely and
+locally uniformly in the complete space `E`, and its sum is holomorphic (Mathlib's
+`TendstoLocallyUniformlyOn.differentiableOn` for Banach-valued maps). The cone bound
+`Re z^{1/4} ≥ cos(π/4) |z|^{1/4}` makes each `exp(−b_s z^{1/4})` decay faster than every power of
+`z⁻¹` along `cobounded ℂ`, and the remainder estimates of Tau Ceti's proof hold with norms in `E`.
+The case `E = ℂ` is Tau Ceti's theorem. IrregularSingularitiesOfLinearSystems §2.3 applies the
+statement with `E` a space of bounded holomorphic functions of a parameter, which gives an expansion
+uniform in the parameter.
+
+**Checks.**
+
+- `E = ℂ`: the statement is the complex Borel–Ritt theorem above, Tau Ceti's
+  `Asymptotics.exists_hasAsymptoticExpansion_sector` restricted to `0 < θ < π`.
+- For `E` the space of bounded continuous functions on `[0, 1]` with the sup norm and
+  `a_s(p) = s! p^s`, `‖a_s‖ = s!`, so the weights `b_s = ((1 + s!) 2^s)⁻¹` do not depend on `p`.
+  Evaluation at `p` has norm `1`, so it turns `f` into a complex function with the expansion
+  `∑ s! p^s z^{−s}` and the same remainder constants for every `p ∈ [0, 1]`: the uniformity in the
+  parameter that IrregularSingularitiesOfLinearSystems §2.3 uses.
+- For `|z| ≥ 1` and `s ≥ 1`, the bound `‖a_s‖ |z|^{−s} b_s |z^{1/4}| ≤ 2^{−s}` holds whatever the
+  size of `a_s`: for `a_s = s!` in `E = ℂ` and `s = 10`, `z = 1` it is
+  `10! / ((1 + 10!) 2^{10}) < 2^{−10}`.
+- Completeness cannot be dropped. Let `E = ℂ[X]` with the norm `‖∑ c_k X^k‖ = ∑ |c_k|`, which is
+  not complete, and `a_s = X^s`. If `f` were holomorphic on the sector `S` with this expansion, its
+  `k`-th coefficient `f_k` (a continuous linear functional of `f`) would be holomorphic on `S` with
+  the expansion `z^{−k}`, so `f_k ≠ 0`. The closed sets `{z ∈ S : f_k(z) = 0 for all k > d}` cover
+  `S`, since each `f(z)` is a polynomial; by Baire one of them has interior, so some `f_{d+1}`
+  vanishes on an open subset of the connected set `S` and hence on `S`, a contradiction.
+
+*Needs:* 1.3; Mathlib `Complex.exp`, the principal `Complex.cpow` and
+`TendstoLocallyUniformlyOn.differentiableOn`; Tau Ceti
+`Asymptotics.exists_hasAsymptoticExpansion_sector`.
 
 ### Examples
 
@@ -490,7 +533,10 @@ DLMF 2.4.2–2.4.5.
 
 ### 4.4a Uniqueness, convolution and inversion at jumps
 
-DLMF §1.14(iii). Throughout, `f, g : ℝ → ℂ` and `σ ∈ ℝ`, with `t ↦ e^{−σt} f(t)` and
+DLMF 1.14.28, 1.14.30–1.14.31 and the uniqueness statement of §1.14(iii), which are for piecewise
+continuous functions of exponential growth (the uniqueness for continuous ones); Lerch's theorem,
+the rule for integrals and the inversion at jumps are taken from Arendt–Batty–Hieber–Neubrander and
+Cohen. Throughout, `f, g : ℝ → ℂ` and `σ ∈ ℝ`, with `t ↦ e^{−σt} f(t)` and
 `t ↦ e^{−σt} g(t)` integrable on `(0, ∞)`, and `F(z) = ∫₀^∞ e^{−zt} f(t) dt`,
 `G(z) = ∫₀^∞ e^{−zt} g(t) dt`, which converge absolutely for `Re z ≥ σ`. Only the values of `f`
 and `g` on `(0, ∞)` enter.
@@ -1010,31 +1056,25 @@ The `b`-terms come from repeated integration by parts,
 
 ### 6.3 The quadratic phase
 
-**Quadratic phase with a Schwartz amplitude** (`isBigO_integral_fresnel_quadratic_sub`). Let `Q` be
-a real symmetric matrix with `det Q ≠ 0`, `u` a Schwartz function on `ℝ^m` (Mathlib `SchwartzMap`)
-and `k ∈ ℕ`. Then, as `λ → +∞`,
+**The quadratic phase on `ℝ^m`.** The expansion of `∫ e^{iλ xᵀQx/2} u(x) dx` for a real symmetric
+`Q` with `det Q ≠ 0` and a Schwartz function `u` is [DispersiveHarmonicAnalysis §10.1][dha-101],
+stated there on a finite-dimensional inner product space `E` with an explicit remainder; this
+roadmap consumes it and does not restate it. On `ℝ^m = Fin m → ℝ` it reads, for every `k ∈ ℕ`, as
+`λ → +∞`,
 
 ```text
 ∫ e^{iλ xᵀQx/2} u(x) dx = (2π/λ)^{m/2} |det Q|^{−1/2} e^{iπ sgn Q/4}
                            · ∑_{j<k} λ^{−j} ((i/2)^j/j!) (quadDiffOp (Q⁻¹))^j u (0) + O(λ^{−m/2−k}),
 ```
 
-with `sgn Q = Matrix.signature Q` (5.6). Hörmander, Lemma 7.7.3 (p. 218); Zworski, Theorem 3.13 (p.
-46); Grigis–Sjöstrand, (2.4)–(2.6) (p. 21). The integral converges absolutely, since `u` is
-integrable. Route: an orthogonal `O` diagonalizes `Q` (`Matrix.IsHermitian.spectral_theorem`), so it
-suffices to treat `Q = diag(q₁, …, q_m)`, `qᵢ ≠ 0`. For `ε > 0` the damped Gaussian
-`e^{−ε|x|²/2 + iλxᵀQx/2}` has Fourier transform given by Mathlib's
-`GaussianFourier.integral_cexp_neg_sum_mul_add` with `bᵢ = (ε − iλqᵢ)/2`, `Re bᵢ > 0`; letting
-`ε → 0` gives the Fourier transform of `e^{iλxᵀQx/2}` as a tempered function,
-`(2π/λ)^{m/2} |det Q|^{−1/2} e^{iπ sgn Q/4} e^{−i ξᵀQ⁻¹ξ/(2λ)}`, the principal square roots of
-`(−iλqᵢ)^{−1}` producing the factors `e^{±iπ/4}`. Parseval (`SchwartzMap.integral_fourier_smul_eq`)
-writes the integral as an integral of `û` against this, and Taylor's formula for `e^{−iξᵀQ⁻¹ξ/(2λ)}`
-to order `k` in `1/λ`, with remainder bounded by `(‖Q⁻¹‖/2)^k |ξ|^{2k} λ^{−k}/k!`, gives the sum,
-`∫ (ξᵀQ⁻¹ξ)^j û(ξ) dξ` being `(2π)^m (−quadDiffOp (Q⁻¹))^j u (0)` up to Mathlib's normalization of
-`𝓕`. Mathlib's Fourier transform of Schwartz functions needs an inner product space, which
-`Fin m → ℝ` with the sup norm is not: the integral is first moved to `EuclideanSpace ℝ (Fin m)` by
-the measure-preserving equivalence of `EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp`,
-composing `u` with the continuous linear equivalence, which keeps it a Schwartz function.
+with `sgn Q = Matrix.signature Q` (5.6): §10.1 with `E = EuclideanSpace ℝ (Fin m)`, the
+self-adjoint map of `Q`, `t = λ` and `N = k`, whose operator `Δ_Q` is `quadDiffOp (Q⁻¹)` in the
+standard basis and whose remainder `R_k(λ)` is `O(λ^{−k})` because `∫ |ξ|^{2k} |û(ξ)| dξ` is finite.
+The integral is moved between `Fin m → ℝ` and `EuclideanSpace ℝ (Fin m)` by the
+measure-preserving equivalence `EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp`,
+composing `u` with the continuous linear equivalence, which keeps it a Schwartz function. 6.4 uses
+this form. Sources: Hörmander, Lemma 7.7.3 (p. 218); Zworski, Theorem 3.13 (p. 46);
+Grigis–Sjöstrand, (2.4)–(2.6) (p. 21).
 
 **Weighted integration by parts** (`exists_norm_integral_cexp_I_mul_le`). Let `X ⊆ ℝ^m` be open,
 `K ⊆ X` compact, `k ∈ ℕ` and `B ∈ ℝ`. There is `C` such that for every real `f`, `C^{k+1}` on `X`
@@ -1049,12 +1089,19 @@ Hörmander, Theorem 7.7.1 (p. 216), in the form (7.7.1)′, for real `f`: there 
 `C ω^{−k} ∑_{|α|≤k} sup |D^α u| |f′|^{|α|−2k}`, which is at most a constant times `S ω^{−k}` under
 the hypothesis here. Route: Hörmander's proof, integration by parts with the operator
 `|f′|^{−2} ∑ ∂ⱼf ∂ⱼ /(iω)` (Hörmander, p. 216), which needs no lower bound on `|f′|` because the
-hypothesis makes `u` vanish to matching order where `f′` does. When `|f′| ≥ ε` on `K` it is the
-non-stationary phase bound of QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i),
-applied to the imaginary phase `iωf`, which this subsection consumes for the part of 6.4 away from
-the critical point; the weighted form is what the remainder estimate of 6.4 uses near it.
+hypothesis makes `u` vanish to matching order where `f′` does. When `|f′| ≥ ε` on `K` it is Tau
+Ceti's non-stationary phase bound `TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower`
+(`TauCeti/Analysis/Fourier/StationaryPhase/AwayFromCritical.lean`) with `N = k` and `s = 1/ω`,
+applied after replacing `f` by `θf`, where `θ` is smooth, equal to `1` near `K` and supported in `X`
+(that bound asks for a phase that is `C^{k+1}` on all of `ℝ^m`); its constant depends only on `K`,
+`k`, `ε` and the bound for the derivatives of the phase on `K`, and is linear in the bound
+`S max(1, B)^{2k}` for the derivatives of `u`. The part of 6.4 away from the critical point uses
+that bound; the weighted form is what the remainder estimate of 6.4 uses near it.
 
 **Checks.**
+
+The first five Checks test the quadratic phase in the form on `ℝ^m` above (the conventions of
+`quadDiffOp` and `Matrix.signature` that 6.4 uses); the last two test weighted integration by parts.
 
 - `m = 2`, `u(x) = e^{−|x|²/2}`, `Q = diag(1, −1)`: the integral is exactly `2π/√(1 + λ²)`, and
   the leading term is `2π/λ`, with `sgn Q = 0` and no phase factor.
@@ -1079,11 +1126,9 @@ the critical point; the weighted form is what the remainder estimate of 6.4 uses
   `S = 16 max_{j≤1} sup ‖D^j u‖` the hypothesis holds while `Re ∫ e^{ix/4} u ≥ cos(1/8) ∫ u > 0` at
   `ω = 1`, which `C ≤ 0` contradicts.
 
-*Needs:* 5.6, 5.7; Tau Ceti `Matrix.signature`; Mathlib `SchwartzMap`,
-`GaussianFourier.integral_cexp_neg_sum_mul_add`, `SchwartzMap.integral_fourier_smul_eq`,
-`EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp` and
-`Matrix.IsHermitian.spectral_theorem`;
-QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i).
+*Needs:* 5.6; DispersiveHarmonicAnalysis §10.1; Tau Ceti `Matrix.signature` and
+`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower`; Mathlib `SchwartzMap`,
+`EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp` and `ContDiffBump`.
 
 ### 6.4 Stationary phase at a nondegenerate critical point
 
@@ -1106,7 +1151,9 @@ with `det H ≠ 0`, `H = hessianMatrix φ x₀`, such that `∇φ ≠ 0` on `K �
   `criticalPointCoeff ζ φ A x₀ 0 = A(x₀)` (5.6), as in Zworski, (3.5.10). The count `2k + m + 1` is
   Zworski's, chosen for one statement valid in every dimension; for even `m` Hörmander's theorem
   gives the same remainder with `2k + m` derivatives.
-- **The expansion.** For a fixed such `A`, as `λ → +∞`, in the sense of `HasAsymptoticExpansion`,
+- **The expansion.** For a fixed such `A`, as `λ → +∞`, in the sense of `HasAsymptoticExpansion`
+  (it identifies the coefficients `c_j`, given there only as determined by finitely many
+  derivatives at `x₀`, of the expansion of DispersiveHarmonicAnalysis §10.2),
 
   ```text
   e^{−iλφ(x₀)} ∫ e^{iλφ} A
@@ -1116,19 +1163,26 @@ with `det H ≠ 0`, `H = hessianMatrix φ x₀`, such that `∇φ ≠ 0` on `K �
   a corollary of the remainder estimate with `S` fixed (Hörmander, (7.7.12), p. 220).
 
 Route of the remainder estimate. A partition of unity separates a small ball around `x₀` from the
-rest of `K`, where `|∇φ| ≥ ε` and the non-stationary phase bound (6.3, via
-QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i)) gives `O(λ^{−N})` for every `N`,
-with constants linear in the `C^N` norm of `A`. Near `x₀`, Hörmander's interpolation gives the
-formula: as in 5.9, with `φ_s = φ(x₀) + ½ (x − x₀)ᵀH(x − x₀) + s g`, the bound on `I^{(2k)}(s)`
+rest of `K`, where `|∇φ| ≥ ε`. There Tau Ceti's
+`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower` (as in 6.3: applied to `θφ`, with `θ`
+smooth, equal to `1` near the rest of `K` and supported in `U`, and `s = 1/λ`) gives `C S λ^{−N}`
+for every `N ≤ 2k + m + 1`, with `C` independent of `A`. Near `x₀`, Hörmander's interpolation gives
+the formula: as in 5.9, with `φ_s = φ(x₀) + ½ (x − x₀)ᵀH(x − x₀) + s g`, the bound on `I^{(2k)}(s)`
 comes from weighted integration by parts (6.3) with `u = A g^{2k}`, which vanishes to order `6k` at
 `x₀` while `|∇φ_s| ≥ c|x − x₀|` there, and the Taylor coefficients in `s` are evaluated by the
-quadratic phase of 6.3, which produces `criticalPointCoeff i`. This is Hörmander's Theorem 7.7.5,
-with remainder `ω^{−k}` from `2k` derivatives; to reach `λ^{−m/2−k}` apply it at order
-`k′ = k + ⌈m/2⌉` and bound the terms `k ≤ j < k′` by `C S λ^{−m/2−j}`, which uses `2k′ ≤ 2k + m + 1`
-derivatives. Zworski's route, the Morse lemma in integral form (5.8) with `G(t) = e^{iλt}` and the
-quadratic phase of 6.3 for the amplitude `(A ∘ ψ⁻¹) J` cut off to a Schwartz function, gives the
-existence of an expansion and its leading term (`J(0) = 1`), but not the formula for the higher
-coefficients.
+quadratic phase (DispersiveHarmonicAnalysis §10.1, in the form of 6.3), which produces
+`criticalPointCoeff i`. This is Hörmander's Theorem 7.7.5, with remainder `ω^{−k}` from `2k`
+derivatives; to reach `λ^{−m/2−k}` apply it at order `k′ = k + ⌈m/2⌉` and bound the terms
+`k ≤ j < k′` by `C S λ^{−m/2−j}`, which uses `2k′ ≤ 2k + m + 1` derivatives. Zworski's route, the
+Morse lemma in integral form (5.8) with `G(t) = e^{iλt}` and the quadratic phase for the amplitude
+`(A ∘ ψ⁻¹) J` cut off to a Schwartz function, gives the existence of an expansion and its leading
+term (`J(0) = 1`), but not the formula for the higher coefficients; it is the route of
+DispersiveHarmonicAnalysis §10.2.
+
+The case `k = 1` of the remainder estimate is the leading term of stationary phase,
+DispersiveHarmonicAnalysis §10.2, on `ℝ^m` and with a constant linear in `S` and uniform over the
+amplitudes supported in `K`; that section keeps the leading term on a general inner product space,
+and this subsection adds the higher coefficients and the uniformity in the amplitude.
 
 **Checks.**
 
@@ -1145,8 +1199,8 @@ coefficients.
 - Nondegeneracy cannot be dropped: `φ(x) = x³` at `x₀ = 0` gives an integral of order `λ^{−1/3}`,
   not `λ^{−1/2}`.
 
-*Needs:* 5.6, 5.8, 6.3; 1.1; Tau Ceti `Matrix.signature`; Mathlib `ContDiffBump`;
-QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i).
+*Needs:* 5.6, 5.8, 6.3; 1.1; DispersiveHarmonicAnalysis §10.1; Tau Ceti `Matrix.signature` and
+`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower`; Mathlib `ContDiffBump`.
 
 ### 6.5 Stationary phase with parameters
 
@@ -1174,7 +1228,10 @@ rest: the continued point is nondegenerate and its Morse index is locally consta
 signature `σ` is constant on `Y`, after shrinking `Y` (5.6). Hörmander's proof of Theorem 7.7.5
 is uniform in `y`, because every constant in it depends only on bounds for finitely many
 derivatives of `φ` and on a lower bound for `|det ∂ₓ²φ|`; the constant of weighted integration by
-parts (6.3) is uniform in the phase for this reason.
+parts (6.3) is uniform in the phase for this reason, and so is that of Tau Ceti's
+`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower` away from `xc(y)`.
+DispersiveHarmonicAnalysis §10.2 states the leading term uniformly in parameters; this subsection
+adds the higher coefficients and the uniformity in the amplitude.
 
 **Checks.**
 
@@ -1189,7 +1246,8 @@ parts (6.3) is uniform in the phase for this reason.
 
 *Needs:* 5.6, 6.3, 6.4; Tau Ceti `TauCeti.exists_vertical_critical_section_of_contDiffOn`,
 `TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`,
-`TauCeti.morseIndex` and `Matrix.signature`.
+`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower`, `TauCeti.morseIndex` and
+`Matrix.signature`.
 
 ### Examples
 
@@ -1209,10 +1267,10 @@ parts (6.3) is uniform in the phase for this reason.
 3.2, 3.3, 4.1, 5.1 and 5.2; Mathlib `descPochhammer`, integration by parts and change of
 variables on intervals.
 
-6.3–6.5: 1.1, 5.6–5.8; non-stationary phase from
-QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i); Tau Ceti `Matrix.signature` and the
-critical-point continuation and critical section; Mathlib `SchwartzMap` and its Fourier
-transform.
+6.3–6.5: 1.1, 5.6 and 5.8; the quadratic phase of DispersiveHarmonicAnalysis §10.1; Tau Ceti's
+non-stationary phase bound away from critical points, `Matrix.signature`, and the critical-point
+continuation and critical section; Mathlib `SchwartzMap` and the measure-preserving equivalence
+with `EuclideanSpace ℝ (Fin m)`.
 
 ## Layer 7: coalescing critical points
 
@@ -1948,6 +2006,8 @@ lemma; ZerosOfLFunctions §1.2 for 13.5.
 - **SpecialFunctionsEiLiErfIncompleteGamma** (DLMF Chapters 6–8) consumes Layers 1–5, the Mellin
   tools of 8.1, 8.2, 8.6 and 8.7, and the difference equations of 12.1, and owns the identity
   2.5.49 and the generalized exponential integral of §2.11(ii).
+- **DispersiveHarmonicAnalysis** consumes the Fourier analogue of Watson's lemma (6.1) for the
+  Fourier decay of the sphere (its §5.2).
 - Any special-function roadmap states its expansions through `HasAsymptoticExpansion` and takes
   its general methods from the layers here rather than restating them.
 
@@ -1984,8 +2044,10 @@ named.
   multivariate Laplace limit under a uniform majorant and stationary phase for holomorphic phases
   on `ℂ^n` (RiemannHypothesisForDirichletLFunctions/PositivityOfDirichletSeriesWithKernels §§7.1
   and 8.1), `p`-adic stationary phase (the same roadmap, §8.2), oscillatory integrals defined by
-  regularization (PseudodifferentialOperators §3.1), and non-stationary phase with `L¹` norms
-  (QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i), consumed by 6.3 and 6.4).
+  regularization (PseudodifferentialOperators §3.1), non-stationary phase with `L¹` norms
+  (QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.1, item 1.3(i)), and the quadratic
+  phase on a finite-dimensional inner product space with the leading term of stationary phase and
+  its uniform version (DispersiveHarmonicAnalysis §§10.1–10.2, of which 6.3 consumes §10.1).
   Degenerate critical points, Newton polyhedra and oscillation indices, and the decay of Fourier
   transforms of surface measures, are outside this roadmap.
 
@@ -2030,7 +2092,8 @@ The roadmap is complete when Tau Ceti proves all of the following.
    `HasAsymptoticExpansion` with their API; Poincaré expansions at infinity and at a finite point;
    the characterization DLMF 2.1.15; uniform and generalized expansions; the algebra of asymptotic
    power series; integration (2.1.11–2.1.12) and Ritt's differentiation theorem; the Borel–Ritt
-   existence theorem in sectors; the examples 2.1.4–2.1.9 and 2.1.17.
+   existence theorem in sectors, also for coefficients in a complete normed space; the examples
+   2.1.4–2.1.9 and 2.1.17.
 2. **Transcendental equations** (DLMF 2.2.1–2.2.8), including Lagrange's reversion formula.
 3. **Laplace and Fourier integrals of a real variable** (DLMF 2.3.1–2.3.12, with the example
    2.11.1–2.11.3).
@@ -2039,8 +2102,9 @@ The roadmap is complete when Tau Ceti proves all of the following.
 5. **Laplace's method and saddle points** (DLMF 2.3.13–2.3.18 and 2.4.10–2.4.16).
    **Laplace's method in several variables** at a nondegenerate interior minimum (5.6–5.9).
 6. **Stationary phase** (DLMF 2.3.19–2.3.23).
-   **Stationary phase in several variables** at a nondegenerate critical point, with parameters
-   (6.3–6.5).
+   **Stationary phase in several variables** at a nondegenerate critical point: the higher
+   coefficients and the remainder uniform in the amplitude, with parameters (6.4–6.5), and weighted
+   integration by parts (6.3).
 7. **Coalescing critical points** (DLMF 2.3.24–2.3.33 and 2.4.17–2.4.20): Bleistein's change of
    variables, the uniform remainder bound and the uniform expansion 2.3.32 under the hypotheses
    of 7.2, and the local cubic normal form.
@@ -2055,9 +2119,10 @@ The roadmap is complete when Tau Ceti proves all of the following.
 
 The numbers are those of the layers above, and `k.n` names subsection `n` of Layer `k`.
 
-Item 4 includes 4.4a, which takes from DLMF §1.14(iii) Lerch's uniqueness theorem, the
-convolution theorem, the rules for integrals and for derivatives with jumps (DLMF 1.14.28), and
-the inversion integral at jumps. For 4.4a this roadmap consumes the rule for derivatives of
+Item 4 includes 4.4a, which takes from DLMF §1.14(iii) the convolution theorem and the rule for
+derivatives with jumps (DLMF 1.14.28), and adds Lerch's uniqueness theorem, the rule for integrals
+and the inversion integral at jumps, which that section states only for continuous functions or not
+at all. For 4.4a this roadmap consumes the rule for derivatives of
 ArithmeticDirichletSeriesPartII §0.1a and the pointwise inversion of AnalyticNumberTheoryPartIII
 §7.3. Uniqueness and convolution are stated here because they complete the one-sided Laplace
 transform of Layer 4 (Watson's lemma, inverse transforms and Haar's method) for arbitrary
@@ -2082,7 +2147,7 @@ which the layers need and which neither Mathlib nor Tau Ceti provides:
 | The exponential Mellin inversion `∫_ℝ Γ(c + iy) w^{−c−iy} dy = 2π e^{−w}` | 8.7 |
 | The Hessian matrix on `Fin m → ℝ`, the operator `quadDiffOp` and the coefficients `criticalPointCoeff` | 5.6 |
 | The Gaussian integral `∫ exp(−½ xᵀHx + cᵀx) dx = (2π)^{m/2} (det H)^{−1/2} exp(½ cᵀH⁻¹c)` with a complex linear term `c ∈ ℂ^m` (the case `c ∈ iℝ^m` is Mathlib's characteristic function with Tau Ceti's Gaussian density, and `c ∈ ℝ^m` is Tau Ceti's moment generating function) | 5.7 |
-| The expansion of `∫ e^{iλxᵀQx/2} u` for Schwartz `u`, and weighted integration by parts against a real phase | 6.3 |
+| Weighted integration by parts against a real phase whose gradient may vanish | 6.3 |
 
 These are general tools, and this roadmap is their only owner: the special-function roadmaps
 consume them (see [Downstream consumers](#downstream-consumers)).
@@ -2127,6 +2192,10 @@ consume them (see [Downstream consumers](#downstream-consumers)).
   [Exact supplier contracts](#exact-supplier-contracts)), and the material on integrals over `ℝ^m`
   listed in [Excluded material](#excluded-material) under its owners. The integrals over `ℝ^m` of
   5.7–5.9 and 6.3–6.5 are Lebesgue integrals.
+- The quadratic phase and the leading term of stationary phase, with its uniform version and the
+  existence of the full expansion: [DispersiveHarmonicAnalysis §§10.1–10.2][dha-10].
+
+[dha-10]: ../DispersiveHarmonicAnalysis/README.md#layer-10-stationary-phase-and-curved-hypersurfaces
 
 [Excluded material](#excluded-material) lists these with their owners.
 
@@ -2136,22 +2205,35 @@ explicit hypotheses; it consumes the Gamma asymptotics of ZerosOfLFunctions and 
 theory of ContourIntegration, and it excludes expansions of named special functions, uniform
 expansions in special functions, and the remainder and Stokes-phenomenon theory of §2.11.
 
-Laplace's method and stationary phase in several variables at nondegenerate critical points
-(5.6–5.9 and 6.3–6.5) are part of the general methods owned here; for them the roadmap also
-consumes the non-stationary phase bound of QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups
-§1.3(i), Tau Ceti's Morse lemma and matrix signature, and the Gaussian laws of Mathlib and Tau Ceti.
-Neither 6.4 nor RiemannHypothesisForDirichletLFunctions/PositivityOfDirichletSeriesWithKernels
-§8.1(c) contains the other: §8.1(c) is the leading term for phases `Re(βg)` with `g` holomorphic
-on `ℂ^n`, uniform in `g`, with Banach-valued amplitudes and `2n + 2` derivatives, while 6.4 at
-`k = 1` and `m = 2n` covers those phases (signature `0`) with `2n + 3` derivatives, scalar
-amplitudes, no uniformity in the phase and every real phase of any signature. Likewise the leading
-term of 5.9 and the normalized Laplace limit of §7.1 of that roadmap (Tau Ceti's
-`TauCeti.laplaceMethod_multivariate`), which has an integer parameter and a global majorant, are
-independent statements. Tau Ceti's non-stationary phase bounds in
-`TauCeti/Analysis/Fourier/NonstationaryPhase/` (for instance
-`TauCeti.exists_forall_abs_pow_mul_norm_integral_le`) have constants depending on the amplitude;
-6.3 and 6.4 need constants linear in finitely many derivative norms of it, and consume
-QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.3(i) for them.
+Laplace's method and stationary phase in several variables at nondegenerate critical points (5.6–5.9
+and 6.3–6.5) are part of the general methods owned here, with one boundary.
+[DispersiveHarmonicAnalysis][dha-10] §10.1 states the quadratic phase on a finite-dimensional inner
+product space, with an explicit remainder, and §10.2 the leading term of stationary phase with
+remainder `O(t^{−d/2−1})` for a fixed amplitude, the existence of the full expansion with
+coefficients determined by finitely many derivatives at the critical point, and the leading term
+uniformly in parameters. 6.3 consumes §10.1 in coordinates and does not restate it. 6.4 and 6.5 add
+what §10.2 does not state: the coefficients `criticalPointCoeff i` of every order, a remainder
+`C S λ^{−m/2−k}` linear in a bound `S` for `2k + m + 1` derivatives of the amplitude and uniform
+over amplitudes supported in a fixed compact set, and the same with parameters; the case `k = 1` of
+6.4 on `ℝ^m` implies the leading-term bound of §10.2 there, which stays that roadmap's. Weighted
+integration by parts (6.3) is not in §10. The needs form no cycle: DispersiveHarmonicAnalysis §5.2
+consumes 6.1, and its §§10.1–10.2 rest only on Mathlib and Tau Ceti. For the material in several
+variables the roadmap also consumes Tau Ceti's non-stationary phase bound
+`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower`, Morse lemma and matrix signature, and
+the Gaussian laws of Mathlib and Tau Ceti. Neither 6.4 nor
+RiemannHypothesisForDirichletLFunctions/PositivityOfDirichletSeriesWithKernels §8.1(c) contains the
+other: §8.1(c) is the leading term for phases `Re(βg)` with `g` holomorphic on `ℂ^n`, uniform in
+`g`, with Banach-valued amplitudes and `2n + 2` derivatives (Tau Ceti's
+`TauCeti.stationaryPhase_leadingTerm`), while 6.4 at `k = 1` and `m = 2n` covers those phases
+(signature `0`) with `2n + 3` derivatives, scalar amplitudes, no uniformity in the phase and every
+real phase of any signature. Likewise the leading term of 5.9 and the normalized Laplace limit of
+§7.1 of that roadmap (Tau Ceti's `TauCeti.laplaceMethod_multivariate`), which has an integer
+parameter and a global majorant, are independent statements. Tau Ceti's non-stationary phase bounds
+in `TauCeti/Analysis/Fourier/NonstationaryPhase/` (for instance
+`TauCeti.exists_forall_abs_pow_mul_norm_integral_le`) have constants depending on the amplitude; the
+bound in `TauCeti/Analysis/Fourier/StationaryPhase/AwayFromCritical.lean` named above has a constant
+linear in a bound for finitely many derivatives of the amplitude and uniform over phases with
+bounded derivatives, which is what 6.3–6.5 need.
 
 ## Exact supplier contracts
 
@@ -2193,15 +2275,17 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   inversion, with limit `g(u₀)`, is Tau Ceti's `TauCeti.tendsto_truncated_laplaceInv_of_dini`
   (`TauCeti/Analysis/LaplaceTransform/Dini.lean`); 4.4a cites it for 4.4.
 
-### From [QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups §1.1, item 1.3][qom-13]
+### From [DispersiveHarmonicAnalysis §10.1][dha-101]
 
-[qom-13]: ../QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups/README.md#11-the-star-product-expansion
+[dha-101]: ../DispersiveHarmonicAnalysis/README.md#101-quadratic-phases
 
-- **Non-stationary phase** (§1.3(i)): for an imaginary-valued smooth phase `φ` on a fixed open set
-  with `|∇φ| ≥ ε > 0` near the compact support of the amplitude `f` and bounded derivatives up to
-  order `N + 1`, `∫ f e^{tφ} = O(t^{−N} ∑_{|α|≤N} ‖∂^α f‖_{L¹})`, with constants controlled by `ε`
-  and the derivative bounds. 6.3 and 6.4 apply it with `tφ = iλφ` for real `φ`, away from the
-  critical point.
+- **The quadratic phase**: for a self-adjoint invertible linear map `Q` of a finite-dimensional
+  real inner product space `E` of dimension `d`, a Schwartz function `a` on `E`, `t > 0` and
+  `N ≥ 0`, `∫ e^{it⟨Qx, x⟩/2} a(x) dx` is
+  `(2π/t)^{d/2} |det Q|^{−1/2} e^{iπ sgn Q/4} (∑_{j<N} (j!)⁻¹ (i/(2t))^j (Δ_Q^j a)(0) + R_N(t))`,
+  with `Δ_Q = ∑_{k,l} q_{kl} ∂_k ∂_l` for the matrix `(q_{kl})` of `Q⁻¹` in orthonormal coordinates
+  and `|R_N(t)| ≤ (N!)⁻¹ (2π² ‖Q⁻¹‖/t)^N ∫ |ξ|^{2N} |â(ξ)| dξ`. 6.3 transports it to `Fin m → ℝ`,
+  and 6.4 evaluates with it the Taylor coefficients of Hörmander's interpolation.
 
 ### From Tau Ceti
 
@@ -2257,6 +2341,14 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   `TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`: for a `C³`
   family with a nondegenerate critical point it gives a `C²` branch of critical points, locally the
   only one, nondegenerate, with locally constant Morse index.
+- `TauCeti/Analysis/Fourier/StationaryPhase/AwayFromCritical.lean` has the non-stationary phase
+  bound `TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower`: for a compact `K` in a
+  finite-dimensional real normed space, `N ∈ ℕ`, `δ > 0` and `M`, there is `C ≥ 0` such that
+  `‖∫ e^{iφ(x)/s} a(x) dx‖ ≤ C S |s|^N` for every `s ≠ 0`, every phase `φ` that is `C^{N+1}` on the
+  whole space with `δ ≤ ‖Dφ‖` on `K` and derivatives of orders `1` to `N + 1` bounded by `M` on
+  `K`, and every `C^N` amplitude `a` (with values in a complex normed space) vanishing off `K`
+  whose derivatives of order at most `N` are bounded by `S ≥ 0` on `K`. 6.3–6.5 apply it with
+  `s = 1/λ` away from the critical point, after a cutoff extends the phase from its open domain.
 - `TauCeti/LinearAlgebra/Matrix/Signature.lean` defines the signature of a square matrix,
   `Matrix.signature A = sigPos A.toQuadraticForm' − sigNeg A.toQuadraticForm'`
   (`Matrix.signature_def`), with `Matrix.signature_diagonal`, `Matrix.signature_neg`,
@@ -2299,8 +2391,7 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
   `Matrix.toQuadraticForm'`, `Matrix.PosDef`, `Matrix.IsHermitian.spectral_theorem`,
   `LinearMap.BilinForm.nondegenerate_iff_det_ne_zero` and `LinearMap.BilinForm.toMatrix'_apply`;
   the symmetry of second derivatives `ContDiffAt.isSymmSndFDerivAt`.
-- Schwartz functions `SchwartzMap` with their Fourier transform and
-  `SchwartzMap.integral_fourier_smul_eq`; the change of variables formula
+- Schwartz functions `SchwartzMap`; the change of variables formula
   `MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul` and, for linear maps,
   `MeasureTheory.Measure.map_linearMap_addHaar_eq_smul_addHaar`; dominated convergence along a
   filter, `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`; Taylor's formula with

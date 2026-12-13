@@ -3,18 +3,9 @@ module
 public import Mathlib
 public import TauCeti.Analysis.Complex.Laurent.Basic
 public import TauCeti.Analysis.Calculus.Morse.Basic
-public import TauCeti.Analysis.Calculus.Morse.CriticalPointContinuation
 public import TauCeti.Analysis.Calculus.Morse.Index
-public import TauCeti.Analysis.Calculus.Morse.LocalNormalForm
 public import TauCeti.Analysis.Contour.Residue.Basic
-public import TauCeti.Analysis.Asymptotics.LaplaceMethod.Multivariate
-public import TauCeti.Analysis.Fourier.NonstationaryPhase.Parametric
-public import TauCeti.Analysis.LaplaceTransform.Basic
-public import TauCeti.Analysis.LaplaceTransform.Dini
-public import TauCeti.Probability.Moments.LaplaceDeterminacy.Basic
 public import TauCeti.LinearAlgebra.Matrix.Signature
-public import TauCeti.Probability.Distributions.Gaussian.Density
-public import TauCeti.Probability.Distributions.Gaussian.Transforms
 
 /-!
 # Asymptotic expansions: suggested target signatures
@@ -33,7 +24,34 @@ ArithmeticDirichletSeriesPartII §0.1a, Tau Ceti's `TauCeti.hasLaplace_deriv_of_
 In several variables, the quadratic model of Laplace's method (5.7) is the case `U = ℝ^m`,
 `φ = xᵀHx/2` of 5.9, the Morse lemma in integral form (5.8) is a change of variables in Tau
 Ceti's Morse chart, and the expansion form of 6.4 follows from its remainder estimate; the
-README states these three in words.
+README states these three in words. The quadratic phase that 6.3 transports to `Fin m → ℝ` is
+DispersiveHarmonicAnalysis §10.1, consumed and not restated.
+
+Tau Ceti declarations that the README cites but that no statement here uses are not imported;
+they are cited by module path:
+`TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq`
+(`TauCeti/Probability/Moments/LaplaceDeterminacy/Basic.lean`); `TauCeti.HasLaplace` and
+`TauCeti.hasLaplace_deriv_of_primitive` (`TauCeti/Analysis/LaplaceTransform/Basic.lean`);
+`TauCeti.tendsto_truncated_laplaceInv_of_dini` (`TauCeti/Analysis/LaplaceTransform/Dini.lean`);
+`TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn`
+(`TauCeti/Analysis/Calculus/Morse/LocalNormalForm.lean`);
+`TauCeti.exists_vertical_critical_section_of_contDiffOn` and
+`TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation`
+(`TauCeti/Analysis/Calculus/Morse/CriticalPointContinuation.lean`);
+`TauCeti.exists_norm_integral_oscillation_le_of_fderiv_lower`
+(`TauCeti/Analysis/Fourier/StationaryPhase/AwayFromCritical.lean`);
+`TauCeti.Probability.multivariateGaussian_eq_withDensity`,
+`TauCeti.Probability.multivariateGaussianPDF` and
+`TauCeti.Probability.mgf_inner_multivariateGaussian`
+(`TauCeti/Probability/Distributions/Gaussian/`); and the neighbours named in the README's scope,
+`TauCeti.laplaceMethod_multivariate`
+(`TauCeti/Analysis/Asymptotics/LaplaceMethod/Multivariate.lean`),
+`TauCeti.exists_forall_abs_pow_mul_norm_integral_le`
+(`TauCeti/Analysis/Fourier/NonstationaryPhase/Parametric.lean`) and
+`TauCeti.stationaryPhase_leadingTerm`
+(`TauCeti/Analysis/Fourier/StationaryPhase/LeadingTerm.lean`). The complex Borel–Ritt theorem of
+1.6 is `Asymptotics.exists_hasAsymptoticExpansion_sector`
+(`TauCeti/Analysis/Asymptotics/BorelRitt.lean`).
 
 The definitions have real bodies. The scale functions are named `phi`, because `φ` is
 Mathlib's scoped notation for Euler's totient. Every theorem is stated with `sorry`.
@@ -145,6 +163,18 @@ theorem exists_hasAsymptoticExpansion_sector (a : ℕ → ℂ) {θ : ℝ} (hθ :
         (fun n z => (z ^ n)⁻¹) a f :=
   sorry
 
+/-- **1.6** Borel–Ritt for coefficients in a complete normed space `E` over `ℂ`: Tau Ceti's
+construction with `‖aₛ‖` in place of `|aₛ|`. With `E` a space of bounded holomorphic functions of a
+parameter it gives expansions uniform in the parameter. -/
+theorem exists_hasAsymptoticExpansion_sector_of_complete {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [CompleteSpace E] (a : ℕ → E) {θ : ℝ} (hθ : 0 < θ) (hθπ : θ < π) :
+    ∃ f : ℂ → E, DifferentiableOn ℂ f {z | 1 < ‖z‖ ∧ |arg z| < θ} ∧
+      HasAsymptoticExpansion (Bornology.cobounded ℂ ⊓ 𝓟 {z | |arg z| ≤ θ})
+        (fun n z => (z ^ n)⁻¹) a f :=
+  sorry
+
+#check @TendstoLocallyUniformlyOn.differentiableOn
+
 /-! ## Layer 2: transcendental equations -/
 
 /-- **2.3** The reversion coefficients of DLMF 2.2.8: `F₀ = f₀` and, for `s ≥ 1`, `s F_s` is
@@ -251,12 +281,8 @@ theorem ae_eq_of_integral_exp_mul_eq {f g : ℝ → ℂ} {σ b : ℝ} (hb : 0 < 
     f =ᵐ[volume.restrict (Ioi 0)] g :=
   sorry
 
-/-! Supplier contracts of 4.4a. -/
+/-! Mathlib supplier names cited by 4.4a. -/
 
-#check @TauCeti.Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq
-#check @TauCeti.HasLaplace
-#check @TauCeti.hasLaplace_deriv_of_primitive
-#check @TauCeti.tendsto_truncated_laplaceInv_of_dini
 #check @MeasureTheory.convolution
 #check @MeasureTheory.Integrable.integrable_convolution
 #check @MeasureTheory.integral_convolution
@@ -499,24 +525,9 @@ theorem hasAsymptoticExpansion_stationaryPhase {p : ℝ → ℝ} {q : ℝ → �
 
 section SeveralVariables
 
-open scoped SchwartzMap
-
 open Matrix
 
 variable {m : ℕ}
-
-/-- **6.3** The quadratic phase (Hörmander, Lemma 7.7.3; Zworski, Theorem 3.13): for a real
-symmetric nonsingular `Q` and a Schwartz amplitude, the expansion of
-`∫ e^{iλ xᵀQx/2} u(x) dx` with the factor `e^{iπ sgn Q/4}`. -/
-theorem isBigO_integral_fresnel_quadratic_sub {Q : Matrix (Fin m) (Fin m) ℝ} (hQ : Q.IsSymm)
-    (hdet : Q.det ≠ 0) (u : 𝓢(Fin m → ℝ, ℂ)) (k : ℕ) :
-    (fun lam : ℝ => (∫ x : Fin m → ℝ, cexp (((lam * (x ⬝ᵥ (Q *ᵥ x)) / 2 : ℝ) : ℂ) * I) * u x) -
-        (((2 * π / lam) ^ ((m : ℝ) / 2) * |Q.det| ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
-          cexp (π * I * Matrix.signature Q / 4) *
-          ∑ j ∈ range k, (lam : ℂ)⁻¹ ^ j * ((I / 2) ^ j / (j ! : ℂ)) *
-            (quadDiffOp (Q⁻¹.map ((↑) : ℝ → ℂ)))^[j] (⇑u) 0)
-      =O[atTop] fun lam : ℝ => lam ^ (-((m : ℝ) / 2 + k)) :=
-  sorry
 
 /-- **6.3** Integration by parts against a real phase whose gradient may vanish, the amplitude
 vanishing to matching order there (Hörmander, Theorem 7.7.1, (7.7.1)′). The constant is uniform
@@ -579,7 +590,7 @@ theorem exists_stationaryPhase_parametric {p : ℕ} {phi : (Fin m → ℝ) × (F
 
 end SeveralVariables
 
-/-! Supplier names cited by 5.6–5.9 and 6.3–6.5. -/
+/-! Supplier names cited by 5.6–5.9 and 6.3–6.5 from the imported modules. -/
 
 #check @TauCeti.IsNondegenerateCriticalPoint
 #check @TauCeti.isNondegenerateCriticalPoint_iff_separatingLeft
@@ -596,7 +607,6 @@ end SeveralVariables
 #check @TauCeti.hessianQuadraticForm_comp
 #check @TauCeti.morseIndex
 #check @TauCeti.morseIndex_def
-#check @TauCeti.IsNondegenerateCriticalPoint.exists_morse_chart_of_contDiffOn
 #check @sigPos
 #check @sigNeg
 #check @Matrix.toQuadraticForm'
@@ -610,10 +620,7 @@ end SeveralVariables
 #check @MeasureTheory.tendsto_integral_filter_of_dominated_convergence
 #check @map_add_eq_sum_add_integral_iteratedFDeriv
 #check @SchwartzMap
-#check @SchwartzMap.integral_fourier_smul_eq
 #check @ContDiffBump
-#check @TauCeti.exists_vertical_critical_section_of_contDiffOn
-#check @TauCeti.IsNondegenerateCriticalPoint.exists_contDiffAt_criticalPoint_continuation
 #check @Matrix.signature
 #check @Matrix.signature_def
 #check @Matrix.signature_diagonal
@@ -621,13 +628,8 @@ end SeveralVariables
 #check @Matrix.signature_add_transpose
 #check @LinearMap.BilinForm.toMatrix'_apply
 #check @ProbabilityTheory.charFun_multivariateGaussian
-#check @TauCeti.Probability.multivariateGaussian_eq_withDensity
-#check @TauCeti.Probability.multivariateGaussianPDF
-#check @TauCeti.Probability.mgf_inner_multivariateGaussian
 #check @PiLp.volume_preserving_ofLp
 #check @EuclideanSpace.volume_preserving_symm_measurableEquiv_toLp
-#check @TauCeti.laplaceMethod_multivariate
-#check @TauCeti.exists_forall_abs_pow_mul_norm_integral_le
 
 /-! ## Layer 7: coalescing critical points -/
 
