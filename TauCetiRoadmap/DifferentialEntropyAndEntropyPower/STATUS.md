@@ -1,0 +1,37 @@
+<!--tauceti-status:v1 {"roadmap":"DifferentialEntropyAndEntropyPower","to_sha":"68e6e891de3ec36fdda9d845a25db1ced3d7e907","ts":"2026-12-05T22:30:39Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the general affine rule with log |det A| (1.2), the Gaussian divergence identity and maximum (1.3), and h(μ ∗ ν) ≥ max(h(μ), h(ν)) (1.4)","state":"partial"},{"id":"Layer 2","remaining":"de Bruijn's identity (2.2) and the small- and large-time limits of the entropy along the heat flow (2.3)","state":"partial"},{"id":"Layer 3","remaining":"the score of a sum, the weighted Fisher information inequality, and Stam's inequality","state":"untouched"},{"id":"Layer 4","remaining":"Lieb's form (4.1) and the entropy power inequality (4.2)","state":"untouched"}],"readme_sha":"2018546ccc2d5ed2aa3b3c40995aed900c1b56510b07a4cba1fd18da6bb3343c","roadmap":"DifferentialEntropyAndEntropyPower","to_sha":"68e6e891de3ec36fdda9d845a25db1ced3d7e907"}-->
+# Status: DifferentialEntropyAndEntropyPower
+
+This file documents the status of the DifferentialEntropyAndEntropyPower roadmap up until `68e6e89` (2026-12-05T22:30:39Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Both basic objects are defined: the differential entropy, and the Fisher information of a smoothed density. The facts about the Fisher information of Gaussian-smoothed laws (item 2.1) are complete. Layer 1 has its definition and its invariance under translations and volume-preserving maps, but not the general affine rule, the Gaussian maximum, or monotonicity under convolution. None of the four headline theorems (the Gaussian maximum, de Bruijn's identity, Stam's inequality and the entropy power inequality) has been started.
+
+### Named results
+
+- **Translation invariance of differential entropy** — translating a law leaves its differential entropy unchanged, with no finiteness assumption, so the values ±∞ are covered (Polyanskiy–Wu, Theorem 2.7(b)): [`differentialEntropy_map_add_right`](https://taucetiproject.org/docs/TauCeti/InformationTheory/DifferentialEntropy/Basic.html#TauCeti.differentialEntropy_map_add_right). The same holds for any [measurable equivalence that preserves volume](https://taucetiproject.org/docs/TauCeti/InformationTheory/DifferentialEntropy/Basic.html#TauCeti.differentialEntropy_map_of_measurePreserving).
+- **Fisher information of a smoothed Gaussian** — if X ∼ N(m, S) and s ≠ 0, then X + sZ has Fisher information trace (S + s²·1)⁻¹, and for a point mass this is n/s²: [`locationFisherInformation_smoothedDensity_multivariateGaussian`](https://taucetiproject.org/docs/TauCeti/InformationTheory/FisherInformation/SmoothedDensity.html#TauCeti.locationFisherInformation_smoothedDensity_multivariateGaussian).
+- **Score form of the Fisher information along the heat flow** — the Fisher information of the density of X + sZ is the second moment of its score under the smoothed law, which is the form that de Bruijn's identity and Stam's argument consume: [`locationFisherInformation_smoothedDensity_eq_lintegral_conv`](https://taucetiproject.org/docs/TauCeti/InformationTheory/FisherInformation/SmoothedDensity.html#TauCeti.locationFisherInformation_smoothedDensity_eq_lintegral_conv).
+- **Scaling of the Fisher information** — rescaling both the law and the noise by a ≠ 0 multiplies the Fisher information of the observation by a⁻², which is the step Layer 4 needs to rebalance Stam's inequality: [`locationFisherInformation_smoothedDensity_map_smul`](https://taucetiproject.org/docs/TauCeti/InformationTheory/FisherInformation/SmoothedDensity.html#TauCeti.locationFisherInformation_smoothedDensity_map_smul).
+
+### Notable definitions and infrastructure
+
+- **Differential entropy** — [`differentialEntropy`](https://taucetiproject.org/docs/TauCeti/InformationTheory/DifferentialEntropy/Basic.html#TauCeti.differentialEntropy) is defined as the negative of the Boltzmann entropy against Lebesgue measure, with values in the extended reals. Every formula and finiteness criterion for the Boltzmann entropy therefore carries over directly.
+- **Location Fisher information** — [`locationFisherInformation`](https://taucetiproject.org/docs/TauCeti/InformationTheory/FisherInformation/Basic.html#TauCeti.locationFisherInformation), J(p) = ∫ ‖∇p‖²/p in [0, ∞]. It comes with its [score form](https://taucetiproject.org/docs/TauCeti/InformationTheory/FisherInformation/Basic.html#TauCeti.locationFisherInformation_eq_lintegral_gradient_log), homogeneity and a dilation rule. This is the roadmap's `fisherInformation` under a more specific name.
+- **Gaussian calculus for smoothing** — the [gradient of the log-density](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Gaussian/Density.html#TauCeti.Probability.hasGradientAt_log_multivariateGaussianPDFReal) of a nondegenerate Gaussian, and the identification of the [convolution μ ∗ N(0, s²·1)](https://taucetiproject.org/docs/TauCeti/Probability/DenoisingDiffusion/SmoothedDensity.html#TauCeti.Probability.conv_multivariateGaussian_eq_withDensity_smoothedDensity) with Lebesgue measure weighted by the smoothed density. Together these let heat-flow statements be made about convolutions of laws.
+
+### Roadmap coverage
+
+Layer 1 is partial. Item 1.1, the definition, is done. In 1.2, translations and volume-preserving equivalences are handled, but the affine rule with the log |det A| term is missing, and so is its scaling consequence h(aX) = h(X) + d log |a|. Items 1.3 (the divergence from a Gaussian and the Gaussian maximum) and 1.4 (adding an independent variable does not decrease entropy) are untouched. Layer 2 is partial: item 2.1 is done, while de Bruijn's identity (2.2) and the limits of the entropy at the two ends of the heat flow (2.3) are untouched. Layers 3 (Stam's inequality) and 4 (Lieb's form and the entropy power inequality) are untouched.
+
+## The frontier
+
+- **Affine change of variables (1.2)** — what remains is the general invertible linear map, which adds log |det A| to the entropy, together with the scaling rule and the corresponding a² factor for the entropy power. The README names Tau Ceti's transport of densities under affine maps as the route.
+- **Entropy grows under convolution (1.4)** — h(μ ∗ ν) ≥ max(h(μ), h(ν)) for laws with finite second moments. The only part of 1.2 this route needs is translation invariance, which is now available, so the item is unblocked. It also needs the chain rule for the divergence.
+- **Gaussian maximum entropy (1.3)** — the identity for the divergence from N(m, S) with a general positive definite S, and then the bound h ≤ ½ log((2πe)^d det Σ) with its equality case. The route goes through Tau Ceti's change of reference to a tilted measure. Item 2.3 depends on it.
+- **De Bruijn's identity (2.2)** — now that 2.1 is done, this is the next step in Layer 2. It also needs 1.4 and the heat equation for the smoothed density, which comes from ScoreBasedDiffusion 1.2. The README describes that roadmap as open and not yet on main, so it is a real external blocker.
+- **Stam's inequality (Layer 3)** — the score of a sum (3.1) depends only on 2.1 and the DenoisingDiffusion smoothed density, so the weighted inequality 3.2 and Stam's inequality 3.3 could be developed before de Bruijn's identity is finished. The entropy power inequality (Layer 4) needs 2.2, 2.3 and 3.2.

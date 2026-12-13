@@ -5,7 +5,7 @@ public import TauCeti.Analysis.Normed.Field.WeaklyStable
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.FractionField
 public import TauCeti.RingTheory.Affinoid.PowerBounded
 public import TauCeti.RingTheory.Affinoid.TopologicallyFiniteType
-public import TauCeti.RingTheory.Affinoid.Subdomain.Rational
+public import TauCeti.RingTheory.Affinoid.Subdomain.Rational.Basic
 public import TauCeti.RingTheory.Japanese
 public import TauCeti.RingTheory.RegularLocalRing.GRing
 public import TauCeti.RingTheory.RegularLocalRing.Locus

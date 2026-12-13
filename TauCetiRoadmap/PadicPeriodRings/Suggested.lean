@@ -11,16 +11,18 @@ Each theorem below is a target with `sorry`.
 
 The statements cover procyclic H¹ (§0.1), joint continuity of the completed Galois
 action (§1.1), Ax–Sen–Tate (§1.2), almost trace
-surjectivity (§§1.3, 2), the full Tate–Sen H⁰ and H¹ twist calculation and character criterion (§§1.4, 2),
-the de Rham discrete valuation ring and field (§§1.5, 4.1), and the algebraic and
-completed principal divided-power universal properties (§3).
+surjectivity (§§1.5–1.6, 2.6–2.7), the full Tate–Sen H⁰ and H¹ twist calculation and character criterion (§§1.7–1.9, 2.8),
+the de Rham discrete valuation ring and field (§§3.1–3.3), and the algebraic and
+completed principal divided-power universal properties (Layer 4).
 
-README §4.3 defines crystallinity by bijectivity of the algebraic crystalline
-comparison map for any ℚ_p-vector space with a linear Galois action. It needs
+README §7.3 defines crystallinity, semistability and the de Rham predicate by bijectivity of their respective algebraic period
+comparison maps for any ℚ_p-vector space with a linear Galois action. These definitions need
 neither finite ℚ_p-dimension nor a chosen additional coefficient field.
-Dimension equality characterizes it on the finite-dimensional continuous domain.
-These period-carrier signatures are not yet statable at the pins.
+Dimension equality characterizes them on the finite-dimensional continuous domain.
+The general implications crystalline ⇒ semistable ⇒ de Rham are proved there by scalar extension and injective comparison maps, without a dimension count. These period-carrier signatures are not yet statable at the pins.
 
+Every main field-period target uses complete discretely valued mixed-characteristic K with perfect residue field. When a valued embedding K → ℂ_p is specified, completion of an algebraic closure identifies C_K with Mathlib’s PadicComplex p; this includes finite K/ℚ_p and Frac W(F̄_p).
+The intermediate-field signatures below remain illustrative finite-base specializations, not the full scope of §§1.1–1.2.
 For general K, use a normed algebraic closure L and Mathlib's `UniformSpace.Completion L`.
 Mathlib's spectral norm supplies such an L. The valuation ring of K is a complete
 mixed-characteristic discrete valuation ring with arbitrary perfect residue field;
@@ -30,21 +32,21 @@ envelope is an actual subalgebra of `Localization.Away (p : A)` for a regular pa
 (p, ξ) in a ℤ_p-algebra A; its completion is Mathlib's `AdicCompletion`.
 
 Inertia in the character criterion is the concrete set of algebraic automorphisms
-acting trivially on the residue field. Completed unramified descent of §2 needs
+acting trivially on the residue field. Completed unramified descent of §2.5 needs
 the completed maximal unramified extension with its residue-Galois action over an
 arbitrary perfect residue field, which the roadmap consumes from
 RamificationOfCompleteDiscretelyValuedFields §4a.3 (README §0.3); the pinned local-field ramification and reciprocity declarations require
 a finite residue field. Sen break-spacing needs the general-base absolute upper
 ramification filtration and the proalgebraic unit group consumed there, and the
-fundamental group of that unit group built in §2. These objects are absent at the pins,
+fundamental group of that unit group built in §1.3, with base-change comparison in §2.3. These objects are absent at the pins,
 so these statements are not included.
 
-The regular-pair statements of §3 do not identify the perfectoid Fontaine kernel
+The regular-pair statements of §§4.1–4.2 do not identify the perfectoid Fontaine kernel
 or construct the crystalline θ map and logarithm. The canonical de Rham topology, Tate period t and
 Galois action on the de Rham rings are absent at the pins. Consequently their
 quotient, graded-piece and topological comparison statements are not stated here.
 The crystalline and semistable carriers with Frobenius, monodromy and Galois actions
-are also absent. Thus §§4.1–4.3's embeddings, invariant functors, N = 0 comparison,
+are also absent. Thus Layers 5–7's embeddings, invariant functors, N = 0 comparison,
 fixed fields, regularity and fundamental exact sequence cannot yet be stated on
 their intended objects.
 -/
@@ -155,14 +157,14 @@ variable (p : ℕ) [Fact p.Prime]
     [CharP (IsLocalRing.ResidueField (NormedField.toValued (K := K)).v.valuationSubring) p]
     [PerfectRing (IsLocalRing.ResidueField (NormedField.toValued (K := K)).v.valuationSubring) p]
 
-/-- §§1.3, 2: the uncompleted integral trace image contains the maximal ideal of
+/-- §§1.5–1.6, 2.6–2.7: the uncompleted integral trace image contains the maximal ideal of
 K(μ_{p^∞}), for every finite extension, including non-Galois extensions. -/
 theorem tate_almostEtale (M : IntermediateField (cyclotomicTower p K L) L)
     [FiniteDimensional (cyclotomicTower p K L) M]
     (a : cyclotomicTower p K L) (ha : ‖a‖ < 1) :
     ∃ x : M, ‖x‖ ≤ 1 ∧ Algebra.trace (cyclotomicTower p K L) M x = a := sorry
 
-/-- §§1.4, 2: the completed-field invariants are K in twist zero and vanish in
+/-- §§1.7–1.9, 2.8: the completed-field invariants are K in twist zero and vanish in
 every nonzero Tate twist. -/
 theorem tateSen_H0 (i : ℤ) (x : UniformSpace.Completion L) :
     (∀ g : L ≃ₐ[K] L,
@@ -171,7 +173,7 @@ theorem tateSen_H0 (i : ℤ) (x : UniformSpace.Completion L) :
         completedGaloisAction g x = x) ↔
       if i = 0 then ∃ k : K, x = algebraMap K (UniformSpace.Completion L) k else x = 0 := sorry
 
-/-- §§1.4, 2: continuous H¹ vanishes in every nonzero twist; in twist zero,
+/-- §§1.7–1.9, 2.8: continuous H¹ vanishes in every nonzero twist; in twist zero,
 every cocycle has a unique K-multiple of log χ modulo coboundaries. -/
 theorem tateSen_H1 (i : ℤ)
     (c : (L ≃ₐ[K] L) → UniformSpace.Completion L) (hc : Continuous c)
@@ -191,7 +193,7 @@ theorem tateSen_H1 (i : ℤ)
             (((cyclotomicCharacter L p g.toRingEquiv ^ i : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) *
           completedGaloisAction g b - b := sorry
 
-/-- §2: character twists have one-dimensional H⁰ and H¹ exactly when their inertia
+/-- §2.8: character twists have one-dimensional H⁰ and H¹ exactly when their inertia
 image is finite; both vanish for infinite inertia image. In the finite case the
 H¹ generator is an invariant period times log χ. -/
 theorem tateSen_character
@@ -228,23 +230,34 @@ variable (p : ℕ) [Fact p.Prime]
     [IsAlgClosed C] [NormedAlgebra ℚ_[p] C] (R : ValuationSubring C)
     [Fact ¬IsUnit (p : R)] [IsAdicComplete (Ideal.span {(p : R)}) R]
 
-/-- §§1.5, 4.1: the native de Rham plus ring is a discrete valuation domain over
+/-- §§3.1–3.3: the native de Rham plus ring is a discrete valuation domain over
 any complete algebraically closed p-adic field, with its valuation ring R. -/
 theorem bDeRhamPlus_isDiscreteValuationRing (hR : ∀ x : C, x ∈ R ↔ ‖x‖ ≤ 1) :
     ∃ h : IsDomain (BDeRhamPlus R p),
       @IsDiscreteValuationRing (BDeRhamPlus R p) _ h := sorry
 
-/-- §§1.5, 4.1: the native de Rham localization is a field. -/
+/-- §§3.1–3.3: the native de Rham localization is a field. -/
 theorem bDeRham_isField (hR : ∀ x : C, x ∈ R ↔ ‖x‖ ≤ 1) :
     @IsField (BDeRham R p) (by unfold BDeRham; infer_instance) := sorry
 
 end DeRham
 
-/-! ## The principal Fontaine envelope -/
+/-! ## The principal Fontaine envelope
+
+The following pinned prototypes describe the existing general principal constructions
+`TauCeti.periodPDEnvelope` and `TauCeti.periodPDEnvelopeCompletion`.
+README Layer 4 requires generator-independent Fontaine carriers defined from the theta-kernel
+ideal, with these principal constructions retained as presentations for every generator.
+The public `Perfectoid.ACris`, `BCrisPlus`, `AMax` and `BMaxPlus` do not select a generator;
+period-ring interfaces use those canonical carriers and their presentation comparisons.
+`Perfectoid.BCris` and `Perfectoid.BMax` invert all nonzero elements of the canonical
+cyclotomic period line; localization at a chosen t is only a presentation.
+
+-/
 
 section Envelope
 
-/-- §3: the A-subalgebra of A[1/p] generated by all positive ξⁿ/n!, for a ℤ_p-algebra A;
+/-- Layer 4: the A-subalgebra of A[1/p] generated by all positive ξⁿ/n!, for a ℤ_p-algebra A;
 there every factorial is a unit of A[1/p]. -/
 def periodPDEnvelope (p : ℕ) [Fact p.Prime] (A : Type*) [CommRing A] [Algebra ℤ_[p] A]
     (ξ : A) : Subalgebra A (Localization.Away (p : A)) :=
@@ -266,7 +279,7 @@ def periodPDEnvelope_ideal (p : ℕ) [Fact p.Prime] (A : Type*) [CommRing A] [Al
 
 variable (p : ℕ) [Fact p.Prime] (A : Type*) [CommRing A] [Algebra ℤ_[p] A]
 
-/-- §3: the regular-pair subalgebra carries base-compatible divided powers and
+/-- Layer 4: the regular-pair subalgebra carries base-compatible divided powers and
 is initial among divided-power targets receiving ξ in their divided-power ideal. -/
 theorem periodPDEnvelope_universal (ξ : A)
     (hp : IsSMulRegular A (p : A))
@@ -282,12 +295,12 @@ theorem periodPDEnvelope_universal (ξ : A)
             g.comp (algebraMap A (periodPDEnvelope p A ξ)) = f.toRingHom ∧
               DividedPowers.IsDPMorphism γ δ g := sorry
 
-/-- §3: the separated p-adic completion of the explicit principal envelope. -/
+/-- Layer 4: the separated p-adic completion of the explicit principal envelope. -/
 abbrev periodPDEnvelopeCompletion (p : ℕ) [Fact p.Prime] (A : Type*) [CommRing A]
     [Algebra ℤ_[p] A] (ξ : A) :=
   AdicCompletion (Ideal.span {(p : periodPDEnvelope p A ξ)}) (periodPDEnvelope p A ξ)
 
-/-- §3: every base-compatible divided-power map has a unique extension to the
+/-- Layer 4: every base-compatible divided-power map has a unique extension to the
 completed envelope when the target is p-adically complete and separated. -/
 theorem periodPDEnvelope_complete_universal (ξ : A)
     (hp : IsSMulRegular A (p : A))

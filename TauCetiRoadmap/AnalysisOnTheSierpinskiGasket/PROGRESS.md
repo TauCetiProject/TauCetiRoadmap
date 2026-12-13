@@ -1,0 +1,12 @@
+# Progress log: AnalysisOnTheSierpinskiGasket
+
+An append-only record of what landed on the AnalysisOnTheSierpinskiGasket roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"10dc453d7ae5f9c52c8c2b4c3811e89921e1ab0e","prs":[53102],"roadmap":"AnalysisOnTheSierpinskiGasket","to_sha":"2b41f506460301a641a6ce8dd3942d3624351092"}-->
+## AnalysisOnTheSierpinskiGasket: 2026-12-04 to 2026-12-05 (`10dc453` to `2b41f50`)
+
+The roadmap's first code lays down the plane geometry its Layer 1 starts from (TauCeti#53102): the three [corners](https://taucetiproject.org/docs/TauCeti/Analysis/SierpinskiGasket/Basic.html#TauCeti.SierpinskiGasket.corner) `(0, 0)`, `(1, 0)` and `(1/2, √3/2)` of the unit equilateral triangle in the [Euclidean plane](https://taucetiproject.org/docs/TauCeti/Analysis/SierpinskiGasket/Basic.html#TauCeti.SierpinskiGasket.Plane), and the [cell maps](https://taucetiproject.org/docs/TauCeti/Analysis/SierpinskiGasket/Basic.html#TauCeti.SierpinskiGasket.cellMap) `Fᵢ x = midpoint(pᵢ, x)` whose attractor is the gasket. Their elementary properties are proved: each map [fixes its own corner](https://taucetiproject.org/docs/TauCeti/Analysis/SierpinskiGasket/Basic.html#TauCeti.SierpinskiGasket.isFixedPt_cellMap), [halves distances](https://taucetiproject.org/docs/TauCeti/Analysis/SierpinskiGasket/Basic.html#TauCeti.SierpinskiGasket.dist_cellMap) and so is [Lipschitz with constant 1/2](https://taucetiproject.org/docs/TauCeti/Analysis/SierpinskiGasket/Basic.html#TauCeti.SierpinskiGasket.lipschitzWith_cellMap), is [injective](https://taucetiproject.org/docs/TauCeti/Analysis/SierpinskiGasket/Basic.html#TauCeti.SierpinskiGasket.cellMap_injective), and `Fᵢ pⱼ = Fⱼ pᵢ` is [the midpoint of the side joining the two corners](https://taucetiproject.org/docs/TauCeti/Analysis/SierpinskiGasket/Basic.html#TauCeti.SierpinskiGasket.cellMap_corner_comm), the identity behind neighbouring cells sharing a junction point.
+
+That is all of it so far. The maps are not yet packaged as an iterated function system, and words, the vertex and edge sets of the level graphs, the density of the vertices in the gasket and the level networks are still to come. The energies, harmonic functions, effective resistance and Laplacian of Layers 2 to 5 have not begun.

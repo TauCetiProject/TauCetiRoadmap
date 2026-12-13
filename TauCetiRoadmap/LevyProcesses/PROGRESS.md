@@ -1,0 +1,14 @@
+# Progress log: LevyProcesses
+
+An append-only record of what landed on the LevyProcesses roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"2f62900f62ba386c8056b2ab15a0229b48c42e9e","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#11191"],"roadmap":"LevyProcesses","to_sha":"2b41f506460301a641a6ce8dd3942d3624351092"}-->
+## LevyProcesses: 2026-12-05 to 2026-12-05 (`2f62900` to `2b41f50`)
+
+The Lévy processes roadmap has started, with its two definitions and the first theorem about laws. A [Lévy process in law](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Basic.html#TauCeti.IsLevyProcessInLaw) is Sato's notion: measurable coordinates, a start at zero, independent and stationary increments, and continuity in probability. A [Lévy process](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Basic.html#TauCeti.IsLevyProcess) also has almost surely càdlàg paths. As a first check, [Brownian motion is a Lévy process](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/Basic.html#TauCeti.IsLevyProcess.of_isBrownianReal) and pre-Brownian motion is a Lévy process in law (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/11191).
+
+The headline is [the law at time t](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/CharFun.html#TauCeti.IsLevyProcessInLaw.charFun_map_eq_cexp_mul_distLog): the characteristic function of `X_t` is `exp(t·L)`, where `L` is the distinguished logarithm of the characteristic function of `X_1`. The proof follows the roadmap's route. Characteristic functions [multiply along time](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/CharFun.html#TauCeti.IsLevyProcessInLaw.charFun_map_add), have no zeros and [vary continuously in t](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/CharFun.html#TauCeti.IsLevyProcessInLaw.continuous_charFun_map), and a small topological lemma, [the density of ℚ≥0 in ℝ≥0](https://taucetiproject.org/docs/TauCeti/Topology/Instances/NNRat.html#NNRat.denseRange_cast_nnreal), extends the identity from rational to real times. It follows that [the law of `X_1` determines the law of `X_t`](https://taucetiproject.org/docs/TauCeti/Probability/LevyProcesses/CharFun.html#TauCeti.IsLevyProcessInLaw.map_eval_eq) for every `t`, for two processes on any two spaces.
+
+Layer 1 is not finished. The theorem is stated through the distinguished logarithm, not through a Lévy triplet, so the roadmap's form `exp(tψ)` for a triplet of the law of `X_1` is not yet in place. Uniqueness covers the laws at single times, not the finite-dimensional or path laws. Existence on path space, the Poisson and drift checks and the example separating the two notions have not landed, and Layers 2–5 have not begun.

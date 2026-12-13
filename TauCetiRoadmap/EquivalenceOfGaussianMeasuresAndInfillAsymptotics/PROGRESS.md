@@ -1,0 +1,12 @@
+# Progress log: EquivalenceOfGaussianMeasuresAndInfillAsymptotics
+
+An append-only record of what landed on the EquivalenceOfGaussianMeasuresAndInfillAsymptotics roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"ea19ebb924951f75e490c01f5a3902486b3c856b","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#14151"],"roadmap":"EquivalenceOfGaussianMeasuresAndInfillAsymptotics","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+## EquivalenceOfGaussianMeasuresAndInfillAsymptotics: 2026-12-08 to 2026-12-08 (`ea19ebb` to `d5573ad`)
+
+The roadmap's first work is microergodicity, subsection 3.1 of the Layer 3 lane (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/14151). A function of the parameter of a family of laws is [microergodic](https://taucetiproject.org/docs/TauCeti/Statistics/Spatial/Infill/Microergodic.html#TauCeti.IsMicroergodic) when parameters where it takes different values give mutually singular laws. The headline is [no consistency under absolute continuity](https://taucetiproject.org/docs/TauCeti/Statistics/Spatial/Infill/Microergodic.html#TauCeti.not_consistent_of_absolutelyContinuous): if one law is nonzero and absolutely continuous with respect to another, no estimator converges in measure to two different values under the two laws. It is proved along any countably generated filter, not only for sequences, and it asks only that the law be nonzero, not that it be a probability measure, so it is slightly more general than the README's statement. The converse direction also landed, though the roadmap did not ask for it: [consistency implies microergodicity](https://taucetiproject.org/docs/TauCeti/Statistics/Spatial/Infill/Microergodic.html#TauCeti.isMicroergodic_of_tendstoInMeasure).
+
+Both rest on a general measure-theory lemma: [a family converging in measure to different limits under two measures separates them](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Function/ConvergenceInMeasure.html#MeasureTheory.TendstoInMeasure.mutuallySingular). A few basic facts round out the API, including that constants are microergodic vacuously and that microergodicity is preserved under composition. None of this involves Gaussian measures yet. The quadratic variation, the Feldman–Hájek dichotomy and everything that uses them have not started.
