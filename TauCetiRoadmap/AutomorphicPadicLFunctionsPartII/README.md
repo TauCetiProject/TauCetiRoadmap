@@ -1328,7 +1328,7 @@ Consume §1.4 for the largest subfield E_L of L that is totally real or CM, whic
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII
 
-Consume AG2.0, “The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character”, at l=p, with ι:Qbar_p≃ℂ compatible with the fixed embeddings of algebraic numbers into ℂ and ℂ_p. AG2.0 normalizes local Artin maps geometrically. The continuous character of G_f used in §§8.3–8.5, which takes the value χ(v) at the arithmetic Frobenius of a prime v∤pf, is therefore r_(p,ι)(χ)⁻¹. Through the explicit formula of AG2.0 at p and the ideal-theoretic local-unit inclusion it satisfies χ(q_f(u))=χ_fin(u)u^(β−α), with χ_fin the inverse of the p-component of χ on local units, as in §8.1.
+Consume §AG2.0.4, “The `l`-adic character `r_{l,ι}(χ)` of an algebraic Hecke character”, at l=p, with ι:Qbar_p≃ℂ compatible with the fixed embeddings of algebraic numbers into ℂ and ℂ_p. §AG2.0.4 normalizes local Artin maps geometrically. The continuous character of G_f used in §§8.3–8.5, which takes the value χ(v) at the arithmetic Frobenius of a prime v∤pf, is therefore r_(p,ι)(χ)⁻¹. Through the explicit formula of §AG2.0.4 at p and the ideal-theoretic local-unit inclusion it satisfies χ(q_f(u))=χ_fin(u)u^(β−α), with χ_fin the inverse of the p-component of χ on local units, as in §8.1.
 
 ### From TauCetiRoadmap.AbelianSchemesAndArithmeticModuliPartII
 
