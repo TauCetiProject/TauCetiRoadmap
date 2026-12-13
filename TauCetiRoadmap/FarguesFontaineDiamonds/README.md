@@ -251,7 +251,7 @@ Checks: The map on `[x]` is `f(x)^♯`, not an additive sharp map. Invertibility
 
 Construct the affinoid untilt-product bijection. For every affinoid characteristic-`p` perfectoid `T`, construct `α_T:Y^◇(T) ≃ Hom_Perf(T,S) × Spd(ℚ_p)(T)`. The forward map sends the isomorphism class of `((T^♯,ι),h:T^♯→Y)` to (the tilted `O_F`-map recovered by the bounded Witt–`θ` correspondence, `(T^♯,ι)` with its induced `ℚ_p` structure). The inverse composes `W(f)` with `θ` and factors through the actual open `Y`. This respects isomorphisms of marked untilts.
 
-*Needs:* §F1.1; DiamondsAndVStacks, Layer D6 (spd of a tate pair); DiamondsAndVStacks, Layer D6 (gluing and the diamond functor); PerfectoidSpaces, §P1.22 (marked untilt).
+*Needs:* §F1.1; DiamondsAndVStacks, §D6.1 (spd of a tate pair); DiamondsAndVStacks, §D6.4 (gluing and the diamond functor); PerfectoidSpaces, §P1.22 (marked untilt).
 
 Construct the two functions from the preceding theorem; retain the untilt marking throughout. Use equality of bounded ring maps and the supplier’s morphism/affinoid dictionary to verify both composites.
 
@@ -281,7 +281,7 @@ The API is used by FS II.1.2 and II.1.17 to build the fixed-field product formul
 
 Prove naturality of the point bijections: For every morphism `g:T′→T` of characteristic-`p` perfectoid test spaces, `α_T′(g^*z)=(f∘g,g^*u)` when `α_T(z)=(f,u)`. This includes rational restrictions and arbitrary test spaces after gluing. Untilts are pulled back in the perfectoid slice category, with the induced marking. The affinoid formulas agree on overlaps and are invariant under isomorphic presentations of the untilt.
 
-*Needs:* §F1.2; PerfectoidSpaces, §P2.12 (tilting slice equivalence); PerfectoidSpaces, §P2.11 (perfectoid spaces and glued tilting); DiamondsAndVStacks, Layer D6 (untilt descent along v covers).
+*Needs:* §F1.2; PerfectoidSpaces, §P2.12 (tilting slice equivalence); PerfectoidSpaces, §P2.11 (perfectoid spaces and glued tilting); DiamondsAndVStacks, §D6.2 (untilt descent along v covers).
 
 Use functoriality of Witt maps and `θ` in the plus-ring dictionary. Pull back the marked untilt via the supplier slice equivalence; do not assert arbitrary adic fibre products are perfectoid. Check on affinoid covers of both tests, then apply sheaf descent to equality of maps.
 
@@ -293,7 +293,7 @@ Checks: Restriction to a rational subspace commutes with both directions.
 
 Construct the diamond product isomorphism. Glue the `α_T` into a natural isomorphism of `v`-sheaves `α_F:Y^◇ ≅ S × Spd(ℚ_p)`, and regard it as an isomorphism of locally spatial diamonds. Its component on an arbitrary `T` is obtained by affinoid restriction and gluing of the bounded formulas. The locally spatial structures are those supplied by D6 and the representable/`Spd` factors.
 
-*Needs:* §F1.3; DiamondsAndVStacks, Layer D6 (etale site comparison); DiamondsAndVStacks, Layer D6 (spd is a spatial diamond).
+*Needs:* §F1.3; DiamondsAndVStacks, §D6.5 (etale site comparison); DiamondsAndVStacks, §D6.3 (spd is a spatial diamond).
 
 Natural inverse point bijections give a natural isomorphism on an affinoid basis. Use the supplied `v`-sheaf property on both sides to extend the isomorphism; apply Yoneda, then retain the supplied local spatiality.
 
@@ -374,7 +374,7 @@ Checks: The `n=0` summand is the diagonal. Composing the `n` and `m` graphs give
 
 Prove the diamond Frobenius graph relation: The same graph maps give an isomorphism `⨿_ℤ Y^◇ ≅ Y^◇×_{X^◇}Y^◇` of `v`-sheaves. Source and target are `(y,n)↦y` and `(y,n)↦φ_Y^{◇,n}(y)`; the diagonal, inverse and composition have labels `0,−n,n+m`.
 
-*Needs:* §F2.2; DiamondsAndVStacks, Layer D6 (gluing and the diamond functor).
+*Needs:* §F2.2; DiamondsAndVStacks, §D6.4 (gluing and the diamond functor).
 
 Apply D6’s fibre-product and open-restriction comparisons on every wandering-chart pullback. Identify a disjoint union via the locally constant component label on tests, then glue. This argument proves this coproduct comparison locally; it uses no unrestricted colimit-preservation claim.
 
@@ -386,7 +386,7 @@ Checks: A nonconnected test may have a locally constant integer label, rather th
 
 Prove the local-isomorphism cover: `q^◇:Y^◇→X^◇` is a surjective étale morphism and hence a cover for the `v`-topology. It restricts to isomorphisms `U_n^◇→q(U_n)^◇` and `V_n^◇→q(V_n)^◇`; `q(U₀)^◇` and `q(V₀)^◇` cover `X^◇`.
 
-*Needs:* F0, the chart-morphism interface; AdicSpaces, Layer 6; DiamondsAndVStacks, Layer D6 (etale site comparison); DiamondsAndVStacks, Layer D6 (gluing and the diamond functor).
+*Needs:* F0, the chart-morphism interface; AdicSpaces, Layer 6; DiamondsAndVStacks, §D6.5 (etale site comparison); DiamondsAndVStacks, §D6.4 (gluing and the diamond functor).
 
 Use the two wandering-window families and the local chart isomorphisms. Their images cover the adic `X`; D6 identifies the underlying spaces and open subdiamonds, and transports the covering family.
 
@@ -434,7 +434,7 @@ The API is used by FS II.1.17 to describe the diamond of the existing curve; F3 
 
 Prove local spatiality, qcqs and choice independence: `X^◇` and `Q_F` are locally spatial and qcqs. Their underlying spaces agree with the adic quotient. Prove qcqs from the finite affinoid cover `q(U₀),q(V₀)` and quasi-compact intersections computed by finitely many translates between bounded-radius intervals. `β_F` is compatible with the AdicSpaces construction’s `ϖ`-change isomorphisms and independent of wandering-window choices.
 
-*Needs:* §§F2.2, F2.6; AdicSpaces §6.4 (canonical choice transport); DiamondsAndVStacks, Layer D6 (etale site comparison); AdicSpaces, Layer 6.
+*Needs:* §§F2.2, F2.6; AdicSpaces §6.4 (canonical choice transport); DiamondsAndVStacks, §D6.5 (etale site comparison); AdicSpaces, Layer 6.
 
 Use D6 for local spatiality and the topology comparison. For any two bounded-radius windows only finitely many `φ`-translates can meet; overlaps are finite unions of rational interval intersections and hence quasi-compact. Transfer the two-chart qcqs proof. Compare two `β` maps after `q`, where the bounded point formula is choice independent, and use uniqueness.
 
@@ -464,7 +464,7 @@ This stage is the geometric endpoint of viewing the AdicSpaces construction's cu
 
 Prove chart restriction of the site equivalence: For each wandering chart `W⊂Y` on which `q` is an isomorphism onto an open of `X`, the restriction/pullback functors on the two étale sites commute with `η` through the D6 open comparison and `α_F`. The induced square is a natural isomorphism, coherent for nested charts and for overlaps. Under `β_F` it is the restriction of the quotient presentation.
 
-*Needs:* DiamondsAndVStacks §D6.5 (the étale-site comparison); §F2.6; DiamondsAndVStacks, Layer D6 (gluing and the diamond functor).
+*Needs:* DiamondsAndVStacks §D6.5 (the étale-site comparison); §F2.6; DiamondsAndVStacks, §D6.4 (gluing and the diamond functor).
 
 Compute on an étale object by the fibre-product comparison. Use D6 functoriality for inclusions and the defining `β` square to identify restriction on all overlaps; coherence follows from the same canonical product comparison.
 
@@ -876,7 +876,7 @@ Checks: On constant `Λ` in degree zero the degree-zero comparison sends a secti
 
 Prove pullback and tensor compatibility: For inclusions of imported rational and wandering charts, the completed derived comparison commutes with pullback via the coherent square of F3. For discrete coefficients use the derived tensor product of §C3.8 on the diamond side, symmetric monoidal with unit `Λ`, and its transport along `E_Λ` on the left-completed adic-site side; prove that `E_Λ` is symmetric monoidal. For ordinary site complexes `A` and `B`, left completion of their ordinary derived tensor identifies with the transported tensor of their left completions. Adic coefficients use the derived `I`-completed tensor of L0. These natural isomorphisms agree on nested restrictions, associativity and units; tensor compatibility does not assert that a general inverse limit commutes with ordinary tensor.
 
-*Needs:* §F5.1; F3, chart restriction of the site equivalence; DiamondEtaleCohomology §C3.8 (the derived tensor product on `D_et`, with unit `Λ_Y`), §C3.11 (coefficient reduction); EnhancedDerivedSheaves §E3.4 (ringed-site coherence); AdicCoefficientsAndComparisons, Layer L0 (completed tensor).
+*Needs:* §F5.1; F3, chart restriction of the site equivalence; DiamondEtaleCohomology §C3.8 (the derived tensor product on `D_et`, with unit `Λ_Y`), §C3.11 (coefficient reduction); EnhancedDerivedSheaves §E3.4 (ringed-site coherence); AdicCoefficientsAndComparisons, §L0.3 (completed tensor).
 
 Enhance the sheaf-level chart square and its associators. Use the exact monoidal site equivalence and §C3.8's restriction of ordinary `v`-derived tensor. Relate the ordinary site-derived tensor to this structure by the completion comparison of ECD Proposition 14.15 and Lemma 17.7; retain the associativity, symmetry and unit maps. Use §C3.11 for coefficient-reduction transformations.
 
