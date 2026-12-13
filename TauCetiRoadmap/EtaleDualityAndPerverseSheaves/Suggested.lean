@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.LinearAlgebra.Graded.FrobeniusDuality
 
 /-!
 # Étale duality, perverse decomposition and local traces: target signatures
@@ -105,16 +106,8 @@ section GradedReciprocity
 
 variable {E : Type u} [Field E]
 
-/-- The bounded Euler sum uses integer degrees, with no truncated natural subtraction. -/
-def gradedEulerChar (d : ℕ) (b : ℤ → ℕ) : ℤ :=
-  ∑ i ∈ Finset.Icc (0 : ℤ) (2 * (d : ℤ)), (-1 : ℤ) ^ i.toNat * (b i : ℤ)
-
 variable (H : ℤ → Type v) [∀ i, AddCommGroup (H i)] [∀ i, Module E (H i)]
   [∀ i, FiniteDimensional E (H i)]
-
-/-- The alternating product of Frobenius determinants, in the unit group. -/
-def gradedDelta (d : ℕ) (F : ∀ i, H i ≃ₗ[E] H i) : Eˣ :=
-  ∏ i ∈ Finset.Icc (0 : ℤ) (2 * (d : ℤ)), LinearEquiv.det (F i) ^ ((-1 : ℤ) ^ i.toNat)
 
 /-- The Frobenius polynomial `det(1 - t F)`, using the reverse of the characteristic
 polynomial of an automorphism. -/
@@ -124,7 +117,8 @@ def frobPoly {V : Type*} [AddCommGroup V] [Module E V] [FiniteDimensional E V]
 
 /-- §8.2: perfect complementary pairings with the Poincaré multiplier and Koszul sign
 imply reciprocal Frobenius polynomials, the middle determinant signs, and `Δ² = q^(dχ)`.
-Complementary integer degrees are indexed by the relation `i + j = 2d`. -/
+Complementary integer degrees are indexed by the relation `i + j = 2d`; `Δ` and `χ` are Tau Ceti's
+`TauCeti.gradedDelta` and `TauCeti.gradedEulerChar` over the degrees `0 ≤ i ≤ 2d`. -/
 theorem poincareReciprocityExport [CharZero E] (d : ℕ) (q : Eˣ)
     (F : ∀ i, H i ≃ₗ[E] H i)
     (B : ∀ i j : ℤ, i + j = 2 * (d : ℤ) → H i →ₗ[E] H j →ₗ[E] E)
@@ -150,9 +144,9 @@ theorem poincareReciprocityExport [CharZero E] (d : ℕ) (q : Eˣ)
         (-1) ^ (Module.finrank E (H d) - Module.finrank E
           (Module.End.maxGenEigenspace (F d).toLinearMap ((q : E) ^ (d / 2)))) *
           (q : E) ^ ((d / 2) * Module.finrank E (H d))) ∧
-    gradedDelta H d F ^ 2 =
-      q ^ ((d : ℤ) * gradedEulerChar d (fun i => Module.finrank E (H i))) ∧
-    Even ((d : ℤ) * gradedEulerChar d (fun i => Module.finrank E (H i))) := by
+    TauCeti.gradedDelta H d F ^ 2 =
+      q ^ ((d : ℤ) * TauCeti.gradedEulerChar d (fun i => Module.finrank E (H i))) ∧
+    Even ((d : ℤ) * TauCeti.gradedEulerChar d (fun i => Module.finrank E (H i))) := by
   sorry
 
 end GradedReciprocity

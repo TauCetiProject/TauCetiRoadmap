@@ -7699,11 +7699,11 @@ The interface consists of the following maps and identities.
 
 - `b_i = b_{2d−i}` for `0 ≤ i ≤ 2d`.
 
-- `χ := Σ_{i ≤ 2d} (−1)^i b_i ∈ ℤ` (`gradedEulerChar`).
+- `χ := Σ_{i ≤ 2d} (−1)^i b_i ∈ ℤ` (`TauCeti.gradedEulerChar`).
 
 - `P_i(t) := det(1 − t F_i)`, the reverse of the characteristic polynomial of `F_i` (`frobPoly`).
 
-- `Δ := ∏_{i ≤ 2d} det(F_i)^{(−1)^i} ∈ E^×` (`gradedDelta`).
+- `Δ := ∏_{i ≤ 2d} det(F_i)^{(−1)^i} ∈ E^×` (`TauCeti.gradedDelta`).
 
 - `⟨x, y⟩_d = (−1)^d ⟨y, x⟩_d` on `H^d`.
 
@@ -7759,7 +7759,7 @@ Frobenius-equivariant isomorphism `a^!ℚ_ℓ ≅ ℚ_ℓ(d)[2d]` (homology mani
 an integer because `b_d` is even. For even `d` use `(d/2)·b_d`; writing `d·(b_d/2)` would be incorrect when `b_d` is
 odd.
 
-Name the resulting statement `poincareReciprocityExport`. In `Suggested.lean`, `poincareReciprocityExport` states polynomial reciprocity in the rational-function field, complementary determinant products, both middle-degree sign formulas, `Δ² = q^{dχ}` and evenness of `dχ`. Its definitions `gradedEulerChar` and `gradedDelta` take the finite sum and alternating unit-group product over the integer interval `0 ≤ i ≤ 2d`. Give these numerical expressions invariance under degreewise linear equivalence, additivity of the Euler sum and multiplicativity of the determinant product under direct sums. The definition `frobPoly` is the reversed characteristic polynomial of an automorphism. The statement retains the specified perfect pairings, Koszul sign and multiplier without a semisimplicity assumption.
+Name the resulting statement `poincareReciprocityExport`. In `Suggested.lean`, `poincareReciprocityExport` states polynomial reciprocity in the rational-function field, complementary determinant products, both middle-degree sign formulas, `Δ² = q^{dχ}` and evenness of `dχ`. It uses Tau Ceti's `TauCeti.gradedEulerChar` and `TauCeti.gradedDelta`, the finite sum and alternating unit-group product over the integer interval `0 ≤ i ≤ 2d`. Give these numerical expressions invariance under degreewise linear equivalence, additivity of the Euler sum and multiplicativity of the determinant product under direct sums. The definition `frobPoly` is the reversed characteristic polynomial of an automorphism. The statement retains the specified perfect pairings, Koszul sign and multiplier without a semisimplicity assumption.
 
 *In Tau Ceti:* (a) `TauCeti.GradedFrobeniusDuality.finrank_eq`; (b) `TauCeti.GradedFrobeniusDuality.C_det_mul_reverse_charpoly`; (c) `TauCeti.GradedFrobeniusDuality.det_mul_det`; in (d), the evenness of `b_d` for odd `d`, `TauCeti.GradedFrobeniusDuality.even_finrank_self`; (e) `TauCeti.GradedFrobeniusDuality.gradedDelta_sq`, `TauCeti.GradedFrobeniusDuality.even_mul_gradedEulerChar`; the invariance and multiplicativity of `Δ` and the additivity of `χ`, `TauCeti.gradedDelta_conj`, `TauCeti.gradedDelta_prodCongr`, `TauCeti.gradedEulerChar_add`.
 
@@ -7787,7 +7787,7 @@ Use [Deligne-WeilI-1974] (2.4) and (2.6), pp. 281–282; [Milne-LEC] Remark 27.1
 
 - A smooth quadric surface over `𝔽_q (d = 2)` whose two rulings are swapped by Frobenius: `F` on `H² = ℚ_ℓ(−1)²` has eigenvalues `q` and `−q`, `m_− = 1`, so `det(F₂) = −q²`, the sign that the split quadric (eigenvalue `q` twice) does not have.
 
-- Identity Frobenius in every degree gives `gradedDelta = 1`, including zero-dimensional vector spaces; a one-dimensional degree-one factor with determinant a contributes `a⁻¹`, fixing the alternating sign.
+- Identity Frobenius in every degree gives `Δ = 1`, including zero-dimensional vector spaces; a one-dimensional degree-one factor with determinant a contributes `a⁻¹`, fixing the alternating sign.
 
 - For the numerical definitions alone, zero Betti numbers give `χ = 0` and three rank-one degrees 0,1,2 give `χ = 1`. Scalar automorphisms 2,3,5 on those three degrees give `Δ = 2·3⁻¹·5 = 10/3`. For `d = 0` and a single rank-one space with automorphism `q`, `Δ = q`. These test the actual alternating product and its endpoints; the arbitrary scalar triple is not claimed to satisfy Poincaré duality.
 
