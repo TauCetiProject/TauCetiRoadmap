@@ -463,9 +463,9 @@ in Yρ̄ to form the completion; finite separable frame extensions are smooth,
 so normalization commutes with this base change. (AKT §9, paragraph preceding
 Lemma 9.7 and its proof, p.75; Stacks Tag 03GV.)
 
-*Needs:* ModularCurves §5C and ModularCurvesPartII §5.14, EllipticCurves Layer 2; Mathlib
+*Needs:* ModularCurves §5.3 and ModularCurvesPartII §5.14, EllipticCurves Layer 2; Mathlib
 `AlgebraicGeometry.Scheme.Hom.normalizationPullback` and its smooth-base-change
-isomorphism; ModularCurves §0E and ModularCurvesPartII §5.13.
+isomorphism; ModularCurves §0.5 and ModularCurvesPartII §5.13.
 
 **Checks.**
 
@@ -486,7 +486,7 @@ its level-three analogue. This supplies rationality without assuming a global
 point or deducing one from geometric genus zero. (AKT, proof of Lemma 9.7,
 p.75; Shepherd-Barron–Taylor, Lemma 1.1 and proof, author p.3.)
 
-*Needs:* §0.2 `fixed_pairing_twist`; ModularCurves §0E (effective descent);
+*Needs:* §0.2 `fixed_pairing_twist`; ModularCurves §0.5 (effective descent);
 the SL₂ lift and cocycle-trivialization argument of the cited proof, included
 in this target.
 
@@ -512,7 +512,7 @@ K-subgroups in PSp(A[2]), PSp(E[2]). If ΔA/ΔE is a cube, prove
 X_A/V_A≅X/V_E; if it is a square, prove X/C_A≅X_E/C_E, with the quotient
 maps extended to the completions. (AKT, Lemmas 9.5–9.6, pp.74–75.)
 
-*Needs:* ModularCurves §0E and §5C for descent and the paired frame
+*Needs:* ModularCurves §0.5 and §5.3 for descent and the paired frame
 construction; ModularCurvesPartII §5.13 for the compactified full-level-six
 carrier; EllipticCurves Layer 2; the genus-one calculation and quotient comparisons
 of AKT Lemmas 9.5–9.6, included in this target.
@@ -549,7 +549,7 @@ the avoidance field and every place over the generic witness. A sixth-power
 discriminant class retains the square and cube conditions simultaneously;
 replacing it by a twelfth-power class is not the specified coupling.
 
-*Needs:* §0.2 `mixed_fixed_pairing_twist_six`; ModularCurves §5C;
+*Needs:* §0.2 `mixed_fixed_pairing_twist_six`; ModularCurves §5.3;
 ModularCurvesPartII §5.14; JacobianChallenge Layers B and D;
 Mathlib `groupCohomology.H1ofAutOnUnitsUnique`.
 

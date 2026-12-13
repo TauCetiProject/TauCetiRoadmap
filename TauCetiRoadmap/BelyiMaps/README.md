@@ -311,7 +311,7 @@ definition, Weil descent, and `trueOrbitSize`.
 4.6            the normality criterion                      6.5
 ```
 
-and nothing else; UniversalCovers; AlgebraicTopology Stage 1; ConformalMapping L0;
+and nothing else; UniversalCovers; AlgebraicTopology Stage 1; ConformalMapping Layer 0;
 ComplexManifolds; FuchsianOrbifolds Layer 5; ModularForms §10B; AlgebraicCurves. ⚠ `4.6` belongs on this list: Layer 6.5 classifies regular covers by
 normality of the point stabilizer, which is Layer 4.6's criterion, so section B is not
 independent of Layer 4.
@@ -574,7 +574,7 @@ prose in their roadmap, and no supplier's object has a local copy here.
 | 6.3 | UniversalCovers milestone 8 | the pointed and unpointed subgroup correspondences, and sheet number as index | `TauCeti.UniversalCover.existsUnique_subgroup_homeomorph_subgroupQuotient`, `TauCeti.UniversalCover.exists_homeomorph_subgroupQuotient_comp_eq_iff_exists_eq_map_conj`, `IsCoveringMap.stabilizer_eq_range`, `IsCoveringMap.card_fiber_eq_index` |
 | 6.4 | UniversalCovers milestones 4, 5 | deck groups, and deck group of the universal cover `≃* (π₁)ᵐᵒᵖ` | Mathlib's `deck p : Subgroup (E ≃ₜ E)`; `TauCeti.UniversalCover.deckFundamentalGroupEquiv x₀ : deck proj ≃* (FundamentalGroup X x₀)ᵐᵒᵖ`, and for any regular simply connected cover `TauCeti.Deck.IsRegular.deckFundamentalGroupEquiv` |
 | 6.5 | UniversalCovers milestone 8 | regular covers, and the deck groups `N(H)/H` and `π₁/H` | `TauCeti.Deck.isRegular_iff_fiber_isPretransitive`, `TauCeti.UniversalCover.isRegular_subgroupQuotientProj_iff_normal`, `TauCeti.UniversalCover.deckSubgroupQuotientProjEquiv`, `TauCeti.UniversalCover.deckSubgroupQuotientProjEquivOfNormal` |
-| 8.2 | ConformalMapping L0 | the local degree of a holomorphic map | `TauCeti.exists_localDegree`, and the holomorphic branch-root extraction beside it |
+| 8.2 | ConformalMapping Layer 0 | the local degree of a holomorphic map | `TauCeti.exists_localDegree`, and the holomorphic branch-root extraction beside it |
 | 8.1–8.3 | ComplexManifolds; FuchsianOrbifolds Layer 5 | the Riemann sphere as a complex manifold, finite holomorphic maps, local multiplicity, degree, branch values, Riemann–Hurwitz | `OnePoint.instChartedSpace` and the `IsManifold 𝓘(ℂ) ω (OnePoint ℂ)` instance, `TauCeti.RiemannSurface.FiniteHolomorphicMap`, `TauCeti.RiemannSurface.localMultiplicity`, `TauCeti.RiemannSurface.degree`, `TauCeti.RiemannSurface.degree_eq_fiber_sum`, `TauCeti.RiemannSurface.FiniteHolomorphicMap.branchValues`; Riemann–Hurwitz is FuchsianOrbifolds Layer 5 item 3, with no Tau Ceti declaration at the pin |
 | 9.2–9.4, 10.7, 11.4 | ModularForms §10B | analytic cohomology, analytic Riemann–Roch, Serre duality, equality of analytic and topological genus | prose milestones of that roadmap; no Tau Ceti declaration at the pin |
 | 9.1, 9.4, 9.6 | `AlgebraicCurves` Layers 0, 1 | function fields, places, and divisors | `TauCeti.IsFunctionField`, Mathlib's `IsIntegrallyClosedIn`, `TauCeti.Place`, `TauCeti.Divisor` |
@@ -3098,7 +3098,7 @@ there are charts at `x` and at `f x` in which `f` is `w ↦ w^e`, with `e ≥ 1`
 
 Route, in proof order: in charts, the pin's `analyticOrderAt` gives the order of vanishing
 of `f(·) − f(x)`, finite because `f` is nonconstant and the surface is connected (the
-identity theorem); ConformalMapping L0's local-degree statement `TauCeti.exists_localDegree`
+identity theorem); ConformalMapping Layer 0's local-degree statement `TauCeti.exists_localDegree`
 and its holomorphic root extraction produce a chart in which the map is exactly `w^e`.
 
 **New object: `ramificationIndex`.** Basic API: the definition and its
@@ -3117,7 +3117,7 @@ the multiplicity exceeds `1`.
 cardinality is the **sum** of the indices over the fiber, and equals `e` only locally, near
 `x`. The distinction is exactly what makes 8.3's degree statement a theorem.
 
-*Prerequisites:* Layer 8.1; ConformalMapping L0 (`TauCeti.exists_localDegree`, branch
+*Prerequisites:* Layer 8.1; ConformalMapping Layer 0 (`TauCeti.exists_localDegree`, branch
 roots); Mathlib `analyticOrderAt`, `MeromorphicNFAt`, the identity theorem.
 
 *Tau Ceti:* `ramificationIndex` is FuchsianOrbifolds Layer 5's local multiplicity

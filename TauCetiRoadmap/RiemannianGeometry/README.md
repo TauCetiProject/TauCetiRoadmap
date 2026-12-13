@@ -515,7 +515,7 @@ recovers s′+as, fixing the supplier convention.
 
 ### Dependencies
 
-R1 connection algebra uses HopfRinow Layer 0, SmoothBundlesConnections B2–B5,
+R1 connection algebra uses HopfRinow Layer 0, SmoothBundlesConnections Layers 2–5,
 finite-dimensional tensor algebra and Tau Ceti's curvature identities, parallel
 curvature, constant-scaling, product and warped-product connection theorems. Its
 homogeneous metrics use LieGroups
@@ -2353,7 +2353,7 @@ The normal-connection API comprises:
   and the derivative of ⟨n₁,n₂⟩ is 1−1=0.
 
 *Needs:* R1 curvature and tensor connections; R5a smooth normal comparison;
-SmoothBundlesConnections B2–B4; Tau Ceti's Gauss formula for a flat ambient
+SmoothBundlesConnections Layers 2–4; Tau Ceti's Gauss formula for a flat ambient
 (supplier contract).
 
 #### R5a.1. Orientation-free C² relative volume
@@ -2861,7 +2861,7 @@ minus c.
 
 *Needs:* R5b (the Dirichlet realization for (E,∇,K)); ComplexKahlerGeometry
 K5a (closed case); PDE A4, A6 and E20; PseudodifferentialOperators P1.0 (the
-connection Laplacian); SmoothBundlesConnections B2–B4; Tau Ceti
+connection Laplacian); SmoothBundlesConnections Layers 2–4; Tau Ceti
 `TauCeti.Manifold.laplaceBeltrami`,
 `TauCeti.Manifold.laplaceBeltrami_eq_sum_hessian` and
 `IsCoercive.formSolutionOperator`.
@@ -3110,7 +3110,7 @@ geodesic residual −1; the actual turning geodesic has r″=1/5.
 
 ### Dependencies
 
-R5a uses R1, SmoothBundlesConnections B2–B4 and GeometricTopology Layer 1.
+R5a uses R1, SmoothBundlesConnections Layers 2–4 and GeometricTopology Layer 1.
 R5a.1 uses DifferentialGeometry Layer 12 densities; R5a.2 and R5b use R5a.1.
 R5a.3 additionally uses R2, R3, R4.3 and HopfRinow. R5b consumes PDE's Sobolev, trace and
 boundary estimates and Tau Ceti's Lax–Milgram solution operator
@@ -3118,14 +3118,14 @@ boundary estimates and Tau Ceti's Lax–Milgram solution operator
 normal Jacobi operator, principal symbol and formal self-adjointness use
 PseudodifferentialOperators P1.0's operator, symbol and formal-adjoint carriers.
 R5b's Dirichlet realization is stated for a bundle with a metric connection of
-SmoothBundlesConnections B2–B4 and for P1.0's connection Laplacian.
+SmoothBundlesConnections Layers 2–4 and for P1.0's connection Laplacian.
 R5c uses R5b's Dirichlet realization with its PDE and Tau Ceti inputs, PDE
 A3, A4 and A6, C13's strong maximum principle and E20's global regularity,
 ComplexKahlerGeometry K5a on closed manifolds and its Seeley extension across a
 boundary, VariationalMethods 3.1 and
 4.1–4.4 for the ordered eigenvalues and the min–max principle,
 PseudodifferentialOperators
-P1.0's connection Laplacian, SmoothBundlesConnections B2–B4, GeometricTopology
+P1.0's connection Laplacian, SmoothBundlesConnections Layers 2–4, GeometricTopology
 Layer 1's tubular neighbourhoods, collars (§1.1) and gluing along the boundary
 (§1.3), and Tau Ceti's Laplace–Beltrami
 operator,
@@ -3828,7 +3828,7 @@ may choose g=0 and both the approximation error and derivative bound are zero.
 ### Dependencies
 
 R7 uses R1 tensor curvature, DifferentialGeometry exterior calculus and
-integration, SmoothBundlesConnections B2–B4, PseudodifferentialOperators P1.0
+integration, SmoothBundlesConnections Layers 2–4, PseudodifferentialOperators P1.0
 and ComplexKahlerGeometry K5a; its vanishing theorems are stated on Tau Ceti's
 de Rham cohomology and curvature endomorphism. The scalar local identity precedes the global
 analytic realization. R7.8 uses Mathlib real Lipschitz extension and owns

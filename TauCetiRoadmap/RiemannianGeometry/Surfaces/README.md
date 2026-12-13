@@ -443,7 +443,7 @@ name: `integral_curvature_add_integral_geodesicCurvature_add_sum_exteriorAngle_e
 - Negative control for the conormal: with the outward conormal the unit disk gives
   `−2π ≠ 2π`.
 
-*Needs:* 3.1; DifferentialGeometry 5.3–5.5 and 12.4; R1's curvature of a surface;
+*Needs:* 3.1; DifferentialGeometry 5.3–5.5b and 12.4; R1's curvature of a surface;
 `TauCeti.Manifold.Orientation`, `Orientation.rightAngleRotation`, `Orientation.oangle`.
 
 ### Examples
