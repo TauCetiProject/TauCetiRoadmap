@@ -1085,7 +1085,7 @@ The semistable regular target ℤ_p⟦T,V⟧/(TV−p) tests ramification and coe
 
 ### Dependencies
 
-Internal statements and proof routes use Layer 0, Layer 4, Layer 6. External inputs: PerfectoidSpacesPartII §RA.5 (pure map); DeformationAndDerivedPatchingAlgebra §1.10 (strict Cohen rings and compatible coefficient lifting); Mathlib `AdicCompletion`; Mathlib `Ideal.iInf_pow_eq_bot_of_isLocalRing`; PerfectoidSpacesPartII §RA.3 (perfectoid riemann extension); PerfectoidSpacesPartII §RA.5 (kummer almost faithful flatness); DeformationAndDerivedPatchingAlgebra §§1.9–1.15; Mathlib `RingTheory.Sequence.IsRegular`; Mathlib `IsRegularLocalRing`; SchemeAndStackFoundations §0.17; PerfectoidSpaces §P0 (almost algebra lower shriek shriek).
+Internal statements and proof routes use Layer 0, Layer 4, Layer 6. External inputs: PerfectoidSpacesPartII §RA.5 (pure map); DeformationAndDerivedPatchingAlgebra §1.10 (strict Cohen rings and compatible coefficient lifting); Mathlib `AdicCompletion`; Mathlib `Ideal.iInf_pow_eq_bot_of_isLocalRing`; PerfectoidSpacesPartII §RA.3 (perfectoid riemann extension); PerfectoidSpacesPartII §RA.5 (kummer almost faithful flatness); PerfectoidSpacesPartII §5.4 (normalized kummer tower); PerfectoidSpacesPartII §5.11 (flat integral model); DeformationAndDerivedPatchingAlgebra §§1.9–1.15; Mathlib `RingTheory.Sequence.IsRegular`; Mathlib `IsRegularLocalRing`; SchemeAndStackFoundations §0.17; PerfectoidSpaces §P0 (almost algebra lower shriek shriek).
 
 
 ## Layer 7: The derived direct summand theorem
