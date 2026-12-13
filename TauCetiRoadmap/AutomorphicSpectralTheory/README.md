@@ -574,6 +574,8 @@ Prove the following API statements.
 
 *Needs:* `Complex.regularizedHGFun`; `Complex.betaIntegral_eq_Gamma_mul_div`; `hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
 
+*In Tau Ceti:* `Complex.legendreQ`, `Complex.legendreQ_eq_regularizedGaussHGFun`, `Complex.legendreQ_ode`, `Complex.legendreQ_zero`, `Complex.legendreQ_one`, `Complex.add_one_mul_legendreQ_add_one`.
+
 
 ### 0.36 Asymptotics of `Q_{s−1}`
 
@@ -601,6 +603,8 @@ Prove the following API statements.
 ([GZ86], Chapter II, §2, (2.4), (2.9), pp. 238–239.)
 
 *Needs:* §0.35; `UpperHalfPlane.cosh_dist`; `UpperHalfPlane.tanh_half_dist`.
+
+*In Tau Ceti:* `TauCeti.UpperHalfPlane.pointPairInvariant`, `TauCeti.UpperHalfPlane.pointPairInvariant_eq_legendreQ`, `TauCeti.UpperHalfPlane.pointPairInvariant_smul`, `TauCeti.UpperHalfPlane.pointPairInvariant_comm`, `TauCeti.UpperHalfPlane.pointPairInvariant_one`, `TauCeti.UpperHalfPlane.hyperbolicLaplacian_pointPairInvariant_left`, `TauCeti.UpperHalfPlane.hyperbolicLaplacian_pointPairInvariant_right`.
 
 
 ### 0.38 Asymptotics of the Legendre function `Q_{s−1}(t)` as `t ↘ 1`
@@ -3777,7 +3781,7 @@ ArithmeticGaloisDuality §§R02.3.0d, R02.4.5a–R02.4.5b and R02.4.6 supply fin
 
 ### From Mathlib
 
-The statements are expressed against Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and Tau Ceti `2fd255d997f47c0b5d834ee416c7015d55444ce5`. The declarations in `Suggested.lean` are `analytic_fredholm` and `Modular.green_kernel_continuation`, with the definitions `SpecialFunctions.legendre_q`, `SpecialFunctions.point_pair_invariant` and `Modular.automorphic_green`. Other target names specify the library to be built. Library notions remain native: `Lp`, `HilbertBasis`, `LinearPMap`, `ContinuousLinearMap`, `SchwartzMap`, `TestFunction`, `HomologicalComplex`, `AnalyticOnNhd` and `MeromorphicOn`.
+The statements are expressed against the pinned Mathlib and Tau Ceti. The declarations in `Suggested.lean` are `analytic_fredholm` and `Modular.green_kernel_continuation`, with the definition `Modular.automorphic_green`, the `Γ₀(N)`-sum of Tau Ceti's point-pair invariant `TauCeti.UpperHalfPlane.pointPairInvariant` (§0.37). Other target names specify the library to be built. Library notions remain native: `Lp`, `HilbertBasis`, `LinearPMap`, `ContinuousLinearMap`, `SchwartzMap`, `TestFunction`, `HomologicalComplex`, `AnalyticOnNhd` and `MeromorphicOn`.
 
 - `MeasureTheory.L2.inner_def` gives the conjugate-first scalar `L²` pairing. `MeasureTheory.integral_prod` and `MeasureTheory.integral_tsum` supply Fubini and summation under their integrability hypotheses; they do not justify a formally divergent spectral integral.
 - `hasFDerivAt_integral_of_dominated_of_fderiv_le` and `hasDerivAt_integral_of_dominated_loc_of_deriv_le` supply differentiated integrals with local domination. `WithSeminorms.banach_steinhaus` supplies equicontinuity on barrelled spaces, rather than a nuclear LF construction.

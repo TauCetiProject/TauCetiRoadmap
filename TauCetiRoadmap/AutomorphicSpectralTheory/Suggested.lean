@@ -1,4 +1,5 @@
 import Mathlib
+import TauCeti.Analysis.Complex.UpperHalfPlane.Laplacian.PointPair
 
 /-!
 # Automorphic spectral theory: target signatures
@@ -9,9 +10,9 @@ import Mathlib
 The statements are analytic Fredholm continuation (§0.16) and continuation of the level-N
 automorphic Green kernel with its residue (§2.24). The completed full modular Eisenstein
 series, with its continuation, functional equation and residues, is AnalyticNumberTheoryPartI
-§2.1b. The scalar series and kernels below are defined on Mathlib's upper half-plane, using
-its congruence subgroups, complex powers, sums and integrals. Their defining expressions are
-used only in the convergence regions specified in the theorem statements.
+§2.1b. The Green sum below is defined on Mathlib's upper half-plane, using its congruence
+subgroups and sums, from Tau Ceti's point-pair invariant (§§0.35, 0.37). Its defining
+expression is used only in the convergence region specified in the theorem statement.
 
 The general reductive Eisenstein continuation and Hecke comparison (§§1.15a–1.15c),
 Maass–Selberg identities (Layer 3), spectral completeness and residual classification
@@ -55,28 +56,16 @@ theorem analytic_fredholm {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
           ∀ᶠ w in 𝓝[≠] z,
             R w = g w + ∑ j, (((w - z) ^ (j.val + 1))⁻¹ • A j) := by sorry
 
-namespace SpecialFunctions
-
-/-- The convergent integral for `Q_{s−1}(t)` when `0 < re s` and `1 < t` (§0.35). -/
-def legendre_q (s : ℂ) (t : ℝ) : ℂ :=
-  ∫ u in Set.Ioi (0 : ℝ),
-    ((t + Real.sqrt (t ^ 2 - 1) * Real.cosh u : ℝ) : ℂ) ^ (-s)
-
-/-- The Green seed `−2 Q_{s−1}(cosh dist(z,z'))`, used off the diagonal (§0.37). -/
-def point_pair_invariant (s : ℂ) (z z' : UpperHalfPlane) : ℂ :=
-  -2 * legendre_q s (1 + ‖(z : ℂ) - (z' : ℂ)‖ ^ 2 / (2 * z.im * z'.im))
-
-end SpecialFunctions
-
 /-! ## Layer 2: Meromorphic continuation, local normalization and residues -/
 
 namespace Modular
 
-/-- The level-N Green sum in `1 < re s`, off the orbit diagonal (§2.25).
+/-- The level-N Green sum in `1 < re s`, off the orbit diagonal (§2.25), of the point-pair
+invariant `g_s(z, z') = −2 Q_{s−1}(cosh d(z, z'))` (§0.37).
 Summing over Γ₀(N) and dividing by two counts each effective projective element once. -/
 def automorphic_green (N : ℕ) (z z' : UpperHalfPlane) (s : ℂ) : ℂ :=
   1 / 2 * ∑' γ : CongruenceSubgroup.Gamma0 N,
-    SpecialFunctions.point_pair_invariant s z
+    TauCeti.UpperHalfPlane.pointPairInvariant s z
       ((γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) • z')
 
 /-- The level-N Green kernel continues near one with the constant simple-pole residue
