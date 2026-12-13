@@ -10006,7 +10006,7 @@ with separatedness of its image under `r_K`; no discrete-valuation assumption is
 and identifies the supplier's Kiehl properness with quasi-compactness and the locally owned
 `IsPartiallyProper` predicate. The bridge `RigidSpace.IsInner` is the supplier's
 relative-compactness relation `U ⋐_Y V` (RigidAnalyticGeometry §6.3, with affinoid `U ⊆ V`
-over an affinoid base); `RigidSpace.IsQuasiCompact` is its §6.3 predicate, requiring a
+over an affinoid base); `RigidSpace.IsQuasiCompact` is the predicate of RigidAnalyticGeometry §6.3, requiring a
 finite admissible affinoid cover over each affinoid target open. Neither is a second local
 construction.
 
@@ -10296,7 +10296,7 @@ identifies `E^ad` with `E^ad/E[n]^ad`; for `E` with a `K`-rational subgroup `C` 
 characteristic `p` with `C = ker(Frobenius)` the quotient map is the analytified relative
 Frobenius, finite flat of degree `p` and purely inseparable. *Needs:*
 *analytification-group-objects*; *analytification-finite*; *analytification-surjective*;
-*analytification-fibre-products*; *finite-locally-free-quotient*; ModularCurves layer 2B (the
+*analytification-fibre-products*; *finite-locally-free-quotient*; ModularCurves layer 2.2 (the
 quotient of an elliptic curve by a finite locally free subgroup); Tau Ceti
 `TauCeti.AlgebraicGeometry.AbelianVariety`, `TauCeti.AlgebraicGeometry.AbelianVariety.isIsogeny_iff`.
 Lean: README target.

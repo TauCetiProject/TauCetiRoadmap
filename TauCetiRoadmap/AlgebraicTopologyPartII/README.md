@@ -857,7 +857,7 @@ A proof can proceed as follows. Identify the normal bundle of X(ℝ)⊂X(ℂ) wi
 - The Klein bottle has nonzero w₁ but deg w₁²=0=χ mod 2. In the connected-sum-of-two-projective-planes basis, the pairing is diag(1,1) and w₁=(1,1), whose square is 1+1=0. For RP² the corresponding matrix is (1), giving square 1; for the torus it is the alternating matrix [[0,1],[1,0]], with characteristic element 0.
 - A closed disk has w₁=0 and χ=1; it has boundary and is excluded from the surface evaluation theorem.
 
-*Needs:* TauCetiRoadmap.CharacteristicClasses §§C2.3 and C3.2; TauCetiRoadmap.TangentialBordism §B4 item 3; §9.2; TauCetiRoadmap.MotivesAndAlgebraicCycles §7.6b (gap:steenrod-conjugated-real-pushforward); TauCetiRoadmap.AlgebraicTopology Stage 6; TauCetiRoadmap.AlgebraicTopology Stage 7; TauCetiRoadmap.GeometricTopology Layer 1.
+*Needs:* TauCetiRoadmap.CharacteristicClasses §§C2.3 and C3.2; TauCetiRoadmap.TangentialBordism §4.3; §9.2; TauCetiRoadmap.MotivesAndAlgebraicCycles §7.6b (gap:steenrod-conjugated-real-pushforward); TauCetiRoadmap.AlgebraicTopology Stage 6; TauCetiRoadmap.AlgebraicTopology Stage 7; TauCetiRoadmap.GeometricTopology Layer 1.
 
 ### 12.2 Transverse mod-two surface loops
 
@@ -924,7 +924,7 @@ A proof can proceed as follows. Rational averaging identifies equivariant rank w
 - This determines rank only; it does not assert that integral H_G³ is torsion free.
 - The alternating even traces are 1−1+1−1=0. Fixed-point-free Lefschetz gives −Tr(σ∣H³)=0. With a+b=60 and a−b=0, the invariant and anti-invariant dimensions both equal 30. This calculation gives no information about integral 2-torsion. Over ℝ, x₀⁴+⋯+x₄⁴=0 is a smooth real-empty quartic, so this also witnesses the ordinary closed-manifold specialization; the same equation is real-empty over every real closed field.
 
-*Needs:* TauCetiRoadmap.MotivesAndAlgebraicCycles §7.6a; TauCetiRoadmap.AlgebraicTopology Stage 7; §7.2; TauCetiRoadmap.EtaleDualityAndPerverseSheaves §4.7; the semialgebraic fixed-point trace contract of MotivesAndAlgebraicCycles §7.6b; TauCetiRoadmap.MorseNovikov N6 for the ℝ specialization.
+*Needs:* TauCetiRoadmap.MotivesAndAlgebraicCycles §7.6a; TauCetiRoadmap.AlgebraicTopology Stage 7; §7.2; TauCetiRoadmap.EtaleDualityAndPerverseSheaves §4.7; the semialgebraic fixed-point trace contract of MotivesAndAlgebraicCycles §7.6b; TauCetiRoadmap.MorseNovikov Layer 6 for the ℝ specialization.
 
 ### Examples
 
@@ -1144,7 +1144,7 @@ A proof can proceed as follows. The critical points of f form a closed set, sinc
 - On ℝ with f(x)=x², σ_M(x)=−x and σ_B the identity, b=1 is a regular value with fibre {−1,1}, and σ_M swaps its two points. Over U=(0,∞) the trivialization h(x)=(x²,x/|x|) satisfies h(−x)=(x²,−x/|x|), so it commutes with the swap as required. The critical value 0 has fibre one point, while the fibres over c>0 have two points and those over c<0 are empty, so no trivialization exists near 0 and regularity at b cannot be dropped. At b=−1 the fibre is empty, and h is the empty map over U=(−∞,0).
 - Averaging the complement is needed: on ℝ×S¹→ℝ with σ_M(x,z)=(x,z̄), the complement spanned by ∂_x+∂_θ has vertical projection u∂_x+v∂_θ↦(v−u)∂_θ, its σ_M-transform is u∂_x+v∂_θ↦(v+u)∂_θ, and the average u∂_x+v∂_θ↦v∂_θ has kernel spanned by ∂_x, whose transport commutes with σ_M; transport along ∂_x+∂_θ rotates the circle and does not.
 
-*Needs:* TauCetiRoadmap.GeometricTopology Layer 1; TauCetiRoadmap.AlgebraicTopology Stage 5; TauCetiRoadmap.SmoothBundlesConnections §B1 item 5; TauCetiRoadmap.DifferentialGeometry Layer 3; Tau Ceti `TauCeti.IsRegularValue` and `TauCeti.regularFiberChartedSpace`; Mathlib `Manifold.IsSmoothEmbedding`, `Bundle.Trivialization`, `ContMDiffOn`, `IsProperMap` and `finrank_euclideanSpace_fin`.
+*Needs:* TauCetiRoadmap.GeometricTopology Layer 1; TauCetiRoadmap.AlgebraicTopology Stage 5; TauCetiRoadmap.SmoothBundlesConnections §B1.5; TauCetiRoadmap.DifferentialGeometry Layer 3; Tau Ceti `TauCeti.IsRegularValue` and `TauCeti.regularFiberChartedSpace`; Mathlib `Manifold.IsSmoothEmbedding`, `Bundle.Trivialization`, `ContMDiffOn`, `IsProperMap` and `finrank_euclideanSpace_fin`.
 
 ### 16.1a Smooth stratified spaces, the incidence order and Whitney's condition (b)
 
