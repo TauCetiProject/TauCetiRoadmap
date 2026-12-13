@@ -418,10 +418,18 @@ over `W_∞`, specialising to `H_G = H_G(V_0)_{𝔪_G}` and to `H_D` (quaternion
 localised at `𝔪_D`), and a morphism `P_∞ → R_∞` compatible with `P → R` (nt21b Proposition 2.6,
 p. 13; Lemma 2.7, p. 14; proof, pp. 14–17).
 
-*Proof sketch.* Lemma 2.7: Chebotarev and the vanishing of `H¹(PSL_2(𝔽_{p^a}), ad⁰)` give
-Taylor–Wiles primes with `Frob_v` regular for `Sym^{n−1}` (`(α/β)^i ≠ 1` for `i < n`), as in
-GlobalGaloisDeformations §5.7 with the stronger distinctness condition (GlobalGaloisDeformations
-Layer G7, supplier contracts). Patch the modules of §9.4 and the quaternionic modules
+*Proof sketch.* Lemma 2.7: by the Chebotarev selection of GlobalGaloisDeformations §5.6 it is
+enough that every non-zero class `φ ∈ H¹(F_S/F, ad⁰ r̄(1))` satisfy `φ(σ) ∉ (σ − 1) ad⁰ r̄(1)` for
+some `σ ∈ G_{K(ζ_{p^N})}` with `(α/β)^i ≠ 1` for `1 ≤ i < n`, `α`, `β` the eigenvalues of `r̄(σ)`
+(nt21b, proof of Lemma 2.7, p. 14). Let `L` be the compositum of `K` and the field cut out by
+`Proj r̄`. Since `H⁰` and `H¹` of `SL_2(𝔽_{p^a})` with coefficients in `ad⁰` vanish for odd `p^a > 5`
+(ArithmeticGaloisRepresentations §7.7), inflation–restriction (ArithmeticGaloisDuality §R02.2.2)
+makes `φ|_{G_{L(ζ_{p^N})}}` a non-zero equivariant homomorphism, whose image spans the absolutely
+irreducible `ad⁰ r̄(1)`. The perfect group
+`PSL_2(𝔽_{p^a})` lies in `Proj r̄(G_{K(ζ_{p^N})})`; take `σ` there with `Proj r̄(σ)` the image of
+`diag(t, t^{−1})`, `t` a generator of `𝔽_{p^a}^×`, so that `α/β = t^{±2}` has order `(p^a − 1)/2 ≥ n`,
+as `p^a > 2n − 1` is odd. If `φ(σ) ∈ (σ − 1) ad⁰ r̄(1)`, replace `σ` by `τσ` with
+`τ ∈ G_{L(ζ_{p^N})}` and `φ(τ)` outside it. Patch the modules of §9.4 and the quaternionic modules
 (GL2ModularityLifting Layers 2–3) simultaneously over the framed rings
 (DeformationAndDerivedPatchingAlgebra §5.6), with a uniform bound on the generators of `P_N`.
 
@@ -435,7 +443,8 @@ Layer G7, supplier contracts). Patch the modules of §9.4 and the quaternionic m
   the setting.
 
 *Needs:* §§9.3, 9.4; GL2ModularityLifting Layers 2–3; DeformationAndDerivedPatchingAlgebra §5.6;
-GlobalGaloisDeformations §5.7 (gap:tensor-taylor-wiles-primes); Chebotarev Layer 10.
+GlobalGaloisDeformations §5.6; ArithmeticGaloisRepresentations §7.7; ArithmeticGaloisDuality §R02.2.2;
+Chebotarev Layer 10.
 
 ### 9.6 Patching for symmetric powers, p = 2
 
@@ -451,19 +460,24 @@ the maximal abelian pro-`2` extension of `F` unramified outside `Q` and `(S ∪ 
 `Sp R_∞ → Sp P_∞` equivariant and lifting to `H_{G,∞}` (nt21b Proposition 2.8, p. 17; Lemma 2.9, p. 18;
 proof, pp. 18–19).
 
-*Proof sketch.* Lemma 2.9: the dyadic Taylor–Wiles sets (GlobalGaloisDeformations §§5.3–5.4) with the
-stronger distinctness condition (GlobalGaloisDeformations Layer G7, supplier contracts). Patch as in
-GL2ModularityLifting §§6.1, 6.6, 6.7: import the compatible free action chunks detecting
-Artinian stabilizers, their free patched action and determinant-fibre comparison. Retain the
-quadratic twists from `Θ_Q`, the twisting characters of §9.4 on the unitary side, and their
-compatible actions on the pseudodeformation ring and both modules through
-DeformationAndDerivedPatchingAlgebra (gap:formal-torus-patching).
+*Proof sketch.* Lemma 2.9: the dyadic Taylor–Wiles sets of GlobalGaloisDeformations §§5.3–5.4, with
+each auxiliary Frobenius, chosen by Chebotarev in their construction, taken so that `Proj r̄(Frob_v)`
+is the image of `diag(t, t^{−1})` for a generator `t` of `𝔽_{2^a}^×`; then `α/β = t^{±2}` has order
+`2^a − 1 ≥ n`. Such elements exist over `KF̃_n`, `F̃_n` the Kummer extension of §5.3 there, because
+`KF̃_n/F` is soluble and the perfect group `SL_2(𝔽_{2^a})`, `2^a > 5`, therefore lies in
+`Proj r̄(G_{KF̃_n})` (nt21b, proof of Lemma 2.9, p. 19). Patch as in GL2ModularityLifting §§6.1,
+6.6, 6.7: import the compatible free action chunks detecting Artinian stabilizers, their free
+patched action and determinant-fibre comparison. Retain the quadratic twists from `Θ_Q`, the twisting characters of §9.4 on the unitary
+side, and their compatible actions on `P_N` and on both finite-level modules as further decorations
+of the finite-level data: they take finitely many values at each cutoff, so the finite decorated
+choice of DeformationAndDerivedPatchingAlgebra §§5.2–5.3 keeps them, and §5.4 there carries them to
+`P_∞`, `H_{D,∞}` and `H_{G,∞}` (nt21b p. 19, after kw09 Proposition 9.3).
 
 **Checks.**
 
 - For `γ = 0` there is no twisting action and `R′_∞ = R_∞`.
 - The free rank-two patched action, quotient and torsor are imported; the simultaneous
-  actions on `P_∞` and both modules and component transitivity are the additional input. In rank one,
+  actions on `P_∞` and both modules and component transitivity are proved here and in §9.7. In rank one,
   squaring on `Ĝ_m` is `1 + x ↦ (1 + x)²`, that is `y = 2x + x²`: finite flat of degree `2` at `p = 2` and an
   invertible substitution at odd `p` (GlobalGaloisDeformations §4.11). This degree computation alone
   supplies neither the action on `H_{D,∞}`, `H_{G,∞}` nor the transitivity on components of `Spec R_∞`.
@@ -478,9 +492,8 @@ DeformationAndDerivedPatchingAlgebra (gap:formal-torus-patching).
 - The quadratic `θ_χ` of §9.4 is what lets `Ĝ_m^γ[2]` act on `H_{G,∞}`; for odd `n` no such twisting
   is needed on the unitary side.
 
-*Needs:* §§9.3, 9.4; GL2ModularityLifting §§6.1, 6.6, 6.7; GlobalGaloisDeformations §§4.6, 4.11, 5.3–5.4
-(gap:tensor-taylor-wiles-primes); DeformationAndDerivedPatchingAlgebra §5.4
-(gap:formal-torus-patching); ArithmeticGaloisDuality §R02.3.5.
+*Needs:* §§9.3, 9.4; GL2ModularityLifting §§6.1, 6.6, 6.7; GlobalGaloisDeformations §§4.6, 4.11, 5.3–5.4;
+DeformationAndDerivedPatchingAlgebra §§5.2–5.4; ArithmeticGaloisDuality §R02.3.5.
 
 ### 9.7 Regularity of P at an automorphic point transfers automorphy
 
@@ -520,8 +533,14 @@ irreducibly in characteristic zero and contains `Sym^{n−1} diag(a, a^{−1})`,
 the characteristic polynomial of every element of the image splits (possible because `E` has only
 finitely many extensions of degree at most `n`), the criterion of ArithmeticGaloisRepresentations
 §7.10 makes the image enormous. Cohen–Macaulay modules finite free over `W_∞` have full-dimensional support
-components (DeformationAndDerivedPatchingAlgebra §§5.5, 6.1, 6.7). The dyadic case uses the torsor of
-GlobalGaloisDeformations §4.11 and the component transitivity of the formal-torus contract.
+components (DeformationAndDerivedPatchingAlgebra §§5.5, 6.1, 6.7). In the dyadic case the ring
+`R_∞^{inv}` of `Ĝ_m^γ`-invariants is a subring of the `𝒪`-flat domain `R′_∞ ≅ R^{loc}[[X]]` (`R^{loc}`
+is one, nt21b p. 7), hence an `𝒪`-flat domain, and `R_∞` is finite flat over it by the torsor of
+GlobalGaloisDeformations §4.11, hence `𝒪`-flat: the components of `Spec R_∞` are those of
+`Spec R_∞[1/2]`, and their generic points are the points over the generic point of `Spec R_∞^{inv}`.
+After inverting `2`, `Ĝ_m^γ[2]` is the constant group `{±1}^γ = Ĝ_m^γ[2](𝒪)` and the torsor is
+Galois, so this group permutes those points transitively (nt21b p. 18); the supports of `H_{D,∞}` and
+`H_{G,∞}` are stable under it (DeformationAndDerivedPatchingAlgebra §6.1).
 
 **Checks.**
 
@@ -543,7 +562,7 @@ GlobalGaloisDeformations §4.11 and the component transitivity of the formal-tor
 *Needs:* §§9.5, 9.6; §9.1; PotentialAutomorphyInfrastructurePartII Layer 9 ("The pseudodeformation ring is
 its residue field at an automorphic point"); ModularityAndLanglandsExtensions §4.1;
 ArithmeticGaloisRepresentations §§7.6, 7.10; PadicHodgeTheory §4.4; GlobalGaloisDeformations §4.11;
-DeformationAndDerivedPatchingAlgebra §§5.5, 5.6, 6.1, 6.7 (gap:formal-torus-patching).
+DeformationAndDerivedPatchingAlgebra §§5.5, 5.6, 6.1, 6.7.
 
 ### Examples
 
@@ -559,11 +578,11 @@ ModularityAndLanglandsExtensions §§0.2, 1.7; PotentialAutomorphyInfrastructure
 4, 9; AutomorphicFormsOnReductiveGroups §§7.4–7.5; OrdinaryAutomorphicFormsAndModularityLiftingPartII
 §§2.1, 2.3; SmoothRepresentationsOfLocalGroups SR.1.5, SR.2.3, SR.3.4;
 PotentialAutomorphyInfrastructure §2.5;
-PotentialModularityAndCompatibleSystems §2.16; GlobalGaloisDeformations §§4.6, 4.11, 5.3–5.5, 5.7, 8.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory
+PotentialModularityAndCompatibleSystems §2.16; GlobalGaloisDeformations §§4.6, 4.11, 5.3–5.6, 8.5; FiniteFlatGroupsAndIntegralPadicHodgeTheory
 Layer R07.4; LocalGaloisDeformationRings §8.14; IntegralHeckeAndGaloisDeterminants §§1.4, 4.1;
-GL2ModularityLifting Layers 2, 3, 6; DeformationAndDerivedPatchingAlgebra §§5.4, 5.5, 5.6, 6.1, 6.7;
+GL2ModularityLifting Layers 2, 3, 6; DeformationAndDerivedPatchingAlgebra §§5.2–5.6, 6.1, 6.7;
 EndoscopicTransferAndUnitaryTraceComparison §§6.24, 6.29; ArithmeticGaloisRepresentations §§7.1,
-7.6, 7.10; PadicHodgeTheory §§3.1–3.2, 4.4; ArithmeticGaloisDuality §R02.3.5; Chebotarev Layer 10.
+7.6, 7.7, 7.10; PadicHodgeTheory §§3.1–3.2, 4.4; ArithmeticGaloisDuality §§R02.2.2, R02.3.5; Chebotarev Layer 10.
 
 ## Layer 11: the untwisted tensor product `r_π ⊗ Sym^{r−1} r_σ`
 
@@ -1373,7 +1392,7 @@ only for an integer `q ≥ 0`).
 
 *Proof sketch.* As §§9.5–9.6, patching the quaternionic modules for `r̄` (GL2ModularityLifting Layers
 2–3, 6) and the unitary modules of §12.4 simultaneously, with the Taylor–Wiles data of §12.3
-(DeformationAndDerivedPatchingAlgebra §5.6 and the formal-torus contract for `p = 2`); the rank `2r` of
+(DeformationAndDerivedPatchingAlgebra §5.6; for `p = 2` the decorated patching of §9.6); the rank `2r` of
 the pseudocharacter side enters only through `P`, the data and the unitary module. This step does not
 follow from §12.5.
 
@@ -1387,7 +1406,7 @@ follow from §12.5.
   would give `γ = 2 − 3 + 0 = −1` for `q = 0`, which is why the bound on `q` is part of the statement.
 
 *Needs:* §§9.5, 9.6, 12.3, 12.4; GL2ModularityLifting Layers 2, 3, 6; DeformationAndDerivedPatchingAlgebra
-§5.6 (gap:formal-torus-patching); GlobalGaloisDeformations §4.11.
+§§5.2–5.4, 5.6; GlobalGaloisDeformations §4.11.
 
 ### 12.7 Functoriality lifting for a tensor with one factor fixed (Newton–Thorne 2026 Theorem 4.1)
 
@@ -1445,7 +1464,7 @@ SmoothRepresentationsOfLocalGroups SR.1.5, SR.2.3, SR.3.4; PotentialAutomorphyIn
 PotentialModularityAndCompatibleSystems §2.16; GlobalGaloisDeformations §§4.11, 8.5;
 LocalGaloisDeformationRings §§8.12, 8.14;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory Layer R07.4; IntegralHeckeAndGaloisDeterminants §§1.4, 4.1;
-GL2ModularityLifting Layers 2, 3, 6; DeformationAndDerivedPatchingAlgebra §5.6;
+GL2ModularityLifting Layers 2, 3, 6; DeformationAndDerivedPatchingAlgebra §§5.2–5.4, 5.6;
 EndoscopicTransferAndUnitaryTraceComparison §6.29; ArithmeticGaloisRepresentations §§7.6, 7.10;
 PadicHodgeTheory §§3.1–3.2, 4.4; ModularityAndLanglandsExtensions §§0.2, 4.1.
 
@@ -2488,21 +2507,21 @@ Layer G7: §8.1 (polarized deformation problems), §8.5 (Taylor–Wiles places i
 diamond action); §§5.3–5.4
 (linear disjointness for dyadic auxiliary primes; dyadic Taylor–Wiles sets and their generator
 counts), §5.5 (inertia at Taylor–Wiles places and the `Δ_Q`-module structure of the framed and trace
-rings), §5.7 (Taylor–Wiles primes for odd `p` in rank two); §4.6 (quotients of complete local
+rings), §5.6 (Chebotarev selection of auxiliary primes jointly detecting the classes of a dual Selmer
+group); §4.6 (quotients of complete local
 functors by free actions of formally smooth group functors, with formally smooth quotient map) and
 §4.11 (for a free `Ĝ_m^γ`-action on `Sp R′` and a map `d` to `Ĝ_m^γ` with `d(λx) = λ²d(x)`, the fibre
 `Sp R = d^{−1}(1)` is a `Ĝ_m^γ[2]`-torsor over `Sp (R′)^{Ĝ_m^γ}`, finite flat of degree `2^γ` at `p = 2`).
 
-What GlobalGaloisDeformations must provide (gap:tensor-taylor-wiles-primes): in Layer G7, the Taylor–Wiles prime selection of Newton–Thorne 2026 §4 (nt26 pp. 29–30; Propositions 4.8–4.9, pp. 34–36): from rank-two large residual image and a perfect subgroup of the rank-`2r` tensor image containing an element with `2r` distinct eigenvalues, arbitrarily deep places `q_v ≡ 1 mod p^N` at which the tensor Frobenius has `2r` distinct ordered eigenvalues and which control the rank-two dual Selmer group, for simultaneous patching; together with Newton–Thorne II Lemmas 2.7 and 2.9 (nt21b pp. 14, 18) under `p^a > max(5, 2n − 1)`, including `p = 2`.
+What GlobalGaloisDeformations must provide (gap:tensor-taylor-wiles-primes): in Layer G7, the Taylor–Wiles prime selection of Newton–Thorne 2026 §4 (nt26 pp. 29–30; Propositions 4.8–4.9, pp. 34–36): from rank-two large residual image and a perfect subgroup of the rank-`2r` tensor image containing an element with `2r` distinct eigenvalues, arbitrarily deep places `q_v ≡ 1 mod p^N` at which the tensor Frobenius has `2r` distinct ordered eigenvalues and which control the rank-two dual Selmer group, for simultaneous patching.
 
 ### From TauCetiRoadmap.DeformationAndDerivedPatchingAlgebra
 
-§5.4 (the limit presentation and its actions), §5.6 (patching a ring and a based free module), §5.5
+§5.2 (finite decorated data), §5.3 (cofinal cutoffs and diagonal extraction), §5.4 (the limit
+presentation and its actions), §5.6 (patching a ring and a based free module), §5.5
 (numerical depth), §6.1 (near faithfulness on native support, and support invariance under a group
 action transitive on minimal primes), §6.6 (connectedness dimension and arithmetic rank), §6.7 (generic and special
 components).
-
-What DeformationAndDerivedPatchingAlgebra must provide (gap:formal-torus-patching): in §5.4 and Layer 6, extend the rank-two free patched torus action of GL2ModularityLifting §§6.1, 6.6 and its determinant-one fibre and torsor of §6.7 and GlobalGaloisDeformations §4.11 to simultaneous patching with the pseudodeformation rings and both modules in Newton–Thorne II Proposition 2.8 and Newton–Thorne 2026 Proposition 4.9 (kw09 Proposition 9.3): assume the supplied compatible free action chunks on cofinal Artinian truncations of `Sp R′_N`, detecting every stabilizer on an Artinian test algebra, square-equivariant determinant maps whose fibre comparison kernels tend to zero, compatible `Ĝ_m^γ[2]`-actions on `Sp P_N` making `Sp R_N → Sp P_N` equivariant, and semilinear `Ĝ_m^γ[2](𝒪)`-actions on both finite-level modules commuting with their scalar and transition maps; retain these actions on `P_∞`, `H_{D,∞}` and `H_{G,∞}` in the simultaneous limit, and prove that if `R′_∞` is an `𝒪`-flat domain then `{±1}^γ` acts transitively on the irreducible components of `Spec R_∞`; the free rank-two action and its torsor are supplied inputs, not conclusions from square-equivariance alone.
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
@@ -2554,7 +2573,9 @@ argument), §10.10 (prescribed-type local-to-global lifting in weight two, `p` o
 ### From TauCetiRoadmap.ArithmeticGaloisRepresentations
 
 §4.4 (Dickson's classification and its consequences for residual images), §7.1 (continuous
-symmetric, exterior and tensor powers), §7.6 (Zariski closures, monodromy groups, Goursat), §7.8
+symmetric, exterior and tensor powers), §7.6 (Zariski closures, monodromy groups, Goursat), §7.7
+(`H⁰` and `H¹` of `SL_2(𝔽)` with coefficients in `ad⁰` vanish for `𝔽` finite of odd characteristic and
+`#𝔽 ≠ 5`), §7.8
 (Clebsch–Gordan and Pieri in characteristic `p`), §7.9 (adequate subgroups, the threshold `a₀(p)`,
 and adequacy of `Sym^{n−1}` of a finite image containing `SL_2(𝔽_t)` when `t ≥ 2n + 2`, its
 symmetric-power clause (3); `t ∣ n` excludes adequacy), §7.10 (enormous images, with its hypothesis
@@ -2562,7 +2583,8 @@ that every characteristic polynomial splits over the coefficient field).
 
 ### From TauCetiRoadmap.ArithmeticGaloisDuality
 
-§R02.3.5: exponent-two ramification fields `F(S)`; one new ramified prime and quadratic
+§R02.2.2 (the inflation–restriction–transgression sequence for profinite groups); §R02.3.5:
+exponent-two ramification fields `F(S)`; one new ramified prime and quadratic
 reciprocity (Newton–Thorne 2026 Lemma 5.3, with the symmetric splitting criterion); the antiunit
 class-field rank `d₀` and Maire's lower bound.
 
