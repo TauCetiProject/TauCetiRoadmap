@@ -18,7 +18,7 @@ Tau Ceti supplies graded modules, internal shifts, graded Hom decomposition and 
 
 ### 0.1 Graded finiteness and total Hom
 
-A graded space is Laurentian if its pieces are finite dimensional and vanish in all sufficiently negative degrees. Let `H` be Laurentian and left Noetherian. Prove that the ascending chain condition on graded left ideals suffices by taking highest homogeneous parts and reducing the degree using the lower bound. Prove that `H-gmod` is abelian, that its objects are Laurentian and that they admit finite graded presentations. Obtain separated descending filtrations with finite-length quotients by taking the submodule generated in degrees at least `n` and bounding how far multiplication can lower degrees.
+A graded space is Laurentian (`LaurentianPieces` for an algebra) if its pieces are finite dimensional and vanish in all sufficiently negative degrees. Let `H` be Laurentian and left Noetherian. Prove that the ascending chain condition on graded left ideals suffices by taking highest homogeneous parts and reducing the degree using the lower bound. Prove that `H-gmod` is abelian, that its objects are Laurentian and that they admit finite graded presentations. Obtain separated descending filtrations with finite-length quotients by taking the submodule generated in degrees at least `n` and bounding how far multiplication can lower degrees.
 
 For a finitely generated source identify total Hom with ordinary module maps. Compose `f : qᵃM → N` and `g : qᵇN → U` as `g ∘ qᵇf`. Prove compatibility with the decomposition, units and associativity, including the coherence of shifts. Construct total graded endomorphism algebras and their opposite right actions. [K, §§2.1–2.2.]
 
@@ -26,7 +26,7 @@ For a finitely generated source identify total Hom with ordinary module maps. Co
 
 ### 0.2 Simple orbits and projective covers
 
-Deduce graded semiperfectness from finite dimensionality of `H₀`. Prove that simples are finite dimensional, that they are uniquely indexed by pairs `(a,π)` with representative `qᵃL(π)`, and that the shift has no nonzero period on a simple. Construct covers and decompose the regular module into a finite sum of shifts of the `P(π)`, with each orbit represented. Prove graded Nakayama and construct resolutions by finite sums of shifted covers. [K, Lemmas 2.2 and 2.6–2.8.]
+Deduce graded semiperfectness from finite dimensionality of `H₀`. Prove that simples are finite dimensional, that they are uniquely indexed by pairs `(a,π)` with representative `qᵃL(π)`, and that the shift has no nonzero period on a simple. Construct covers and decompose the regular module into a finite sum of shifts of the `P(π)`, with each orbit represented. Prove graded Nakayama and construct resolutions by finite sums of shifted covers. [K, Lemmas 2.2 and 2.6–2.7.] The predicate `SimpleLabels` records exhaustion, simplicity and uniqueness of the label and shift.
 
 *Needs:* §0.1; Tau Ceti graded projectives and exhaustive graded simple families; Mathlib finite-dimensional algebras and idempotents.
 
@@ -34,7 +34,7 @@ Deduce graded semiperfectness from finite dimensionality of `H₀`. Prove that s
 
 Use a graded `𝕜`-linear abelian category with a shift autoequivalence and the simple indexing of §0.2. Require each object `V` to be Noetherian with a sequence `V = V₀ ⊇ V₁ ⊇ ⋯` of zero intersection and finite-length quotients `V/Vᵢ`. Require projective covers of the simple representatives and Laurentian `Hom(P(π),P(σ))`. Verify these axioms for `H-gmod`.
 
-Define support by `π ∈ supp V` exactly when `Hom(P(π),V) ≠ 0`. Identify this with occurrence as a simple subquotient up to shift, prove additivity of support by union in short exact sequences and detect zero objects. For a separated descending sequence prove eventual vanishing of maps from any fixed shifted cover to the tail. Express separation by the condition that a morphism factoring through every stage is zero. This avoids presupposing infinite limits in the finitely generated category. Produce finite presentations by shifts of `P = ⨁_π P(π)`. Prove that `End(P)ᵒᵖ` is left Noetherian Laurentian and that `Hom(P,−)` is a graded equivalence onto its finitely generated graded left modules. [K, §3.1, Theorem 3.9.]
+Define support (`OnSupport`) by `π ∈ supp V` exactly when `Hom(P(π),V) ≠ 0`. Identify this with occurrence as a simple subquotient up to shift, prove additivity of support by union in short exact sequences and detect zero objects. For a separated descending sequence prove eventual vanishing of maps from any fixed shifted cover to the tail. Express separation by the condition that a morphism factoring through every stage is zero. This avoids presupposing infinite limits in the finitely generated category. Produce finite presentations by shifts of `P = ⨁_π P(π)`. Prove that `End(P)ᵒᵖ` is left Noetherian Laurentian and that `Hom(P,−)` is a graded equivalence onto its finitely generated graded left modules. [K, §3.1, Theorem 3.9.]
 
 *Needs:* §§0.1–0.2; Mathlib abelian categories, projective generators and equivalences.
 
@@ -42,7 +42,7 @@ Define support by `π ∈ supp V` exactly when `Hom(P(π),V) ≠ 0`. Identify th
 
 ### 1.1 Traces and proper quotients
 
-For `Σ ⊆ Π` let `O^Σ M` be the sum of the images of all maps `qᵃP(σ) → M` with `σ ∉ Σ`. Prove that `Q_Σ M = M/O^Σ M` is the largest quotient supported on `Σ` and that supported objects form a Serre subcategory `𝒞(Σ)`. In the module realization show that `O^Σ H` is two-sided and `O^Σ M = (O^Σ H)M`. Identify the quotient algebra’s module category with `𝒞(Σ)`. Prove that surviving projective covers are `Q_Σ P(π)` and that nested truncations compose.
+For `Σ ⊆ Π` let `O^Σ M` (`excludedTrace` on underlying modules) be the sum of the images of all maps `qᵃP(σ) → M` with `σ ∉ Σ`. The check `excludedTrace_le_iff` tests containment of all shifted images. Prove that `Q_Σ M = M/O^Σ M` is the largest quotient supported on `Σ` and that supported objects form a Serre subcategory `𝒞(Σ)`. In the module realization show that `O^Σ H` is two-sided and `O^Σ M = (O^Σ H)M`. Identify the quotient algebra’s module category with `𝒞(Σ)`. Prove that surviving projective covers are `Q_Σ P(π)` and that nested truncations compose.
 
 For `ξ = ρ(π)` define
 
@@ -55,7 +55,7 @@ Prove that both have head `L(π)`, that `Δ(π)` is its projective cover in `�
 
 ### 1.2 The kernel axiom and reordering
 
-Require each `K(π)` to have a flag by shifts of `Δ(σ)` with `π < σ`. Prove that this agrees with the separated descending formulation of [K, Definition 5.1, Lemmas 5.10 and 5.12]. First show that nonzero total `Ext¹(Δ(π),X)` forces some `σ > π` in `supp X`. In each finite prefix of a separated standard filtration move the factors of a minimal stratum to the quotient end. Within that stratum all extensions split. Bound the number of such factors uniformly by the sum of the finite dimensions of total Hom from the original module to the corresponding simples. Induct on the remaining strata.
+Require each `K(π)` to have a flag by shifts of `Δ(σ)` with `π < σ`. In `StandardPresentations` the kernel of the quotient map has a finite flag (`hasFiniteFlag`) with factors satisfying `HigherShiftedStandard`. The flag uses the S0.3 convention on native filtrations. Prove that this agrees with the separated descending formulation of [K, Definition 5.1, Lemmas 5.10 and 5.12]. First show that nonzero total `Ext¹(Δ(π),X)` forces some `σ > π` in `supp X`. In each finite prefix of a separated standard filtration move the factors of a minimal stratum to the quotient end. Within that stratum all extensions split. Bound the number of such factors uniformly by the sum of the finite dimensions of total Hom from the original module to the corresponding simples. Induct on the remaining strata.
 
 For finite flags deduce that adjacent factors can be exchanged whenever the intervening extension splits. Gather the factors in a maximal stratum into a submodule. Prove that it is the trace from that stratum and a direct sum of shifted standards, with quotient flagged by the remaining factors. Apply this to the covers and the regular module. [K, §§5.3–5.4.]
 
@@ -78,7 +78,7 @@ Prove that weak standardization exists for the finite label set. Using the regul
 
 Take singleton strata and a class `𝔅` of connected algebras, with `B_{<0}=0` and `B₀=𝕜`. A weak `𝔅`-highest weight structure requires `𝔅`-stratification and the finite generation of §1.3. A `𝔅`-highest weight structure requires the right Hom modules there to be graded free of finite rank. Allow different shifts of the free generators. Prove equivalence with right freeness of `Δ(π)` over `B_π = End(Δ(π))ᵒᵖ`, using graded Nakayama for finite graded projectives. Identify the weak and full highest weight conditions with standard and proper stratification respectively. For the flat-to-free step lift a homogeneous basis modulo the positive ideal. Flatness makes the kernel of the resulting free cover vanish modulo that ideal, and boundedness below forces the kernel to vanish. [K, Definition 5.2 and Proposition 5.5.]
 
-For **affine** highest weight take nonzero homogeneous quotients of polynomial algebras with finitely many positive-degree variables. Equivalently the weight algebras are connected, commutative and of finite type. For **polynomial** highest weight require polynomial algebras themselves. Neither condition requires `H` to be connected or commutative.
+For **affine** highest weight take nonzero homogeneous quotients of polynomial algebras with finitely many positive-degree variables. Equivalently the weight algebras are connected, commutative and of finite type. For a nonzero graded commutative algebra, `AffineWeightPieces` records the degree and finite-type conditions. For **polynomial** highest weight require polynomial algebras themselves. Neither condition requires `H` to be connected or commutative.
 
 Deduce `End(L(π)) ≅ 𝕜` from the connected weight algebra by lifting endomorphisms of the head in the truncated category. In the weak case prove `Δ̄(π) ≅ Δ(π)/Δ(π)(B_π)_{>0}` and finite length of `Δ̄(π)`. In the free case identify the layers of the positive-ideal power filtration with graded sums of shifts of `Δ̄(π)` by tensoring over `B_π`. [K, Propositions 5.6–5.7.]
 
@@ -94,13 +94,13 @@ Work in the current graded quotient `A` of `H`. For a nonzero graded two-sided i
 2. as a left module `J` is a finite sum of shifts of covers from a nonempty block `X`, every label of `X` occurring,
 3. for `P_X = ⨁_{π∈X} P(π)` the algebra `B_X = End_A(P_X)ᵒᵖ` belongs to `𝔅`.
 
-These are the `𝔅`-stratifying conditions. Use the simple representatives of `H` that survive in `A` and their covers in `A`. This choice matters for a block with several labels. For a standardly stratifying step require also that `P_X` be finitely generated over `B_X` on the right. For a properly stratifying step require finite generation and right flatness. Multiplicities in `J` enter only the decomposition in (2). Prove that a projective ideal satisfies (1) exactly when `J²=J`, equivalently `J=AeA` for a degree-zero idempotent `e`. Identify the labels killed by passage to `A/J` with `X`. [K, Definition 6.1 and Lemma 6.5.]
+These are the `𝔅`-stratifying conditions. `StratifyingLeftTests` records (1) and (2) for the ideal and quotient in this step. Use the simple representatives of `H` that survive in `A` and their covers in `A`. This choice matters for a block with several labels. For a standardly stratifying step require also that `P_X` be finitely generated over `B_X` on the right. For a properly stratifying step require finite generation and right flatness. Multiplicities in `J` enter only the decomposition in (2). Prove that a projective ideal satisfies (1) exactly when `J²=J`, equivalently `J=AeA` for a degree-zero idempotent `e`. Identify the labels killed by passage to `A/J` with `X`. [K, Definition 6.1 and Lemmas 2.8 and 6.5.]
 
 *Needs:* §§0.2, 1.1, 1.3; Mathlib homogeneous ideals and graded quotients; Tau Ceti idempotent corners.
 
 ### 2.2 Heredity ideals and primitive corners
 
-For a connected class and a singleton block `X={π}`, a weak heredity step is a standardly stratifying step. A heredity step is a properly stratifying step. Prove that its right condition is graded freeness of finite rank for `P(π)` over `B_X`. For both versions choose `e` primitive with `Ae` a shift of `P(π)`. Prove `J=AeA`, `eAe ≅ B_X` and that multiplication induces a graded bimodule isomorphism `Ae ⊗_{eAe} eA ≅ J`. Account for the opposite shifts on the two tensor factors. [K, Definition 6.2, Remark 6.3 and Lemma 6.6.]
+For a connected class and a singleton block `X={π}`, a weak heredity step is a standardly stratifying step. `HeredityLeftTests` specializes §2.1(1)–(2) to shifts of one cover. A heredity step is a properly stratifying step. Prove that its right condition is graded freeness of finite rank for `P(π)` over `B_X`. For both versions choose `e` primitive with `Ae` a shift of `P(π)`. Prove `J=AeA`, `eAe ≅ B_X` and that multiplication induces a graded bimodule isomorphism `Ae ⊗_{eAe} eA ≅ J`. Account for the opposite shifts on the two tensor factors. [K, Definition 6.2, Remark 6.3 and Lemma 6.6.]
 
 Use these conditions with the affine or polynomial classes of §1.4. In particular, for affine heredity the primitive corner must be graded affine even when the endomorphism algebra of the entire ideal is a matrix algebra.
 
@@ -130,7 +130,7 @@ Here the input is a family of objects, before any algebra or stratum has been co
 
 - `B_σ = End(Θ(σ))ᵒᵖ` is connected, commutative and of finite type as in §1.4.
 - Total `Hom(Θ(π),Θ(σ))` and `Ext¹(Θ(π),Θ(σ))` are finitely generated graded right `B_σ`-modules via postcomposition and pushout at the **target**.
-- Nonzero total Hom requires `π ≤ σ`. Nonzero total Ext¹ requires `π < σ`. These conditions test all shifts.
+- Nonzero total Hom requires `π ≤ σ`. Nonzero total Ext¹ requires `π < σ`. `DirectedFamily` tests these two implications in every shift.
 
 Give the category `Fil(Θ)` of finite flags by shifts of the family its inherited exact structure. Prove that shifted factors are indecomposable and pairwise nonisomorphic for different label-shift pairs. Prove uniqueness of flag multiplicities and closure under summands. Move the factors of a maximal label to a subobject using the Ext condition. This direct sum of shifts is intrinsic as the trace from that label, since no map from it reaches the other factors. Restrict idempotents to the trace and pass to the quotient. Summands of the trace correspond to finite graded projectives over the connected weight algebra and are graded free. Induct on the remaining labels.
 
@@ -148,7 +148,7 @@ Put `P=⨁_π P_Θ(π)`, `H=End(P)ᵒᵖ`, `F=Hom(P,−)` and `Δ(π)=FΘ(π)`. 
 
 For each `σ` consider maps `u:Q → Θ(σ)` where `Q` is a finite sum of shifts of the relative projectives. Put `u ≼ v` if `u` factors through `v` by a degree-zero map. Prove equivalence of the following conditions.
 
-1. Every ascending sequence for `≼` stabilizes up to mutual factorization, for each `σ`.
+1. For each `σ`, every ascending sequence for `≼` stabilizes up to mutual factorization (`FactorizationACC`, with domains satisfying `IsShiftedProjectiveSum`).
 2. Each `Δ(σ)` is a Noetherian graded left `H`-module.
 3. `H` is left Noetherian.
 
@@ -240,7 +240,7 @@ For **finite-length** `V`, prove that a finite proper-costandard flag is equival
 
 Let `τ` be a degree-preserving `𝕜`-linear anti-involution of `H`. On modules with finite-dimensional graded pieces take `D(M)_d = Hom_𝕜(M_{−d},𝕜)` with `(hf)(m)=f(τ(h)m)`. Prove exact contravariant duality, evaluation into the double dual and `D(qᵃM) ≅ q^{−a}D(M)`. The dual of an infinite-dimensional finitely generated object can lie outside `H-gmod`.
 
-Assume `τ` is **balanced**, meaning `DL(π) ≅ q^{2r_π}L(π)` for some integer `r_π` for every label. Replace each representative by `q^{r_π}L(π)`, shift the corresponding covers and trace quotients accordingly, and prove self-duality and uniqueness of the normalized shifts. Make this choice before specifying the graded stratum algebras. For a stratification as in §4.2 prove `DΔ̄(σ) ≅ ∇̄(σ)`. First identify `DP(σ)` with the ambient graded injective hull by graded coinduction and essentiality. Dualize the maximal proper-standard quotient inside it. Prove maximality of this submodule by dualizing the finite-length proper costandard back into the quotient problem of §1.1.
+Assume `τ` is **balanced** (`BalancedOn`), meaning `DL(π) ≅ q^{2r_π}L(π)` for some integer `r_π` for every label. Replace each representative by `q^{r_π}L(π)`, shift the corresponding covers and trace quotients accordingly, and prove self-duality and uniqueness of the normalized shifts. The sign check `normalizeDual` uses `−r_π + 2r_π = r_π`. Make this choice before specifying the graded stratum algebras. For a stratification as in §4.2 prove `DΔ̄(σ) ≅ ∇̄(σ)`. First identify `DP(σ)` with the ambient graded injective hull by graded coinduction and essentiality. Dualize the maximal proper-standard quotient inside it. Prove maximality of this submodule by dualizing the finite-length proper costandard back into the quotient problem of §1.1.
 
 The dual reverses all composition shifts. Show coefficientwise that `[∇̄(σ):L(π)]_{q⁻¹} = [Δ̄(σ):L(π)]_q`. Deduce `(P(π):Δ(σ))_q = [Δ̄(σ):L(π)]_q` from §4.2. [K, §9.1, (9.1)–(9.2).]
 
@@ -258,7 +258,7 @@ Fix `ρ` as a partition, the simple representatives and a `𝔅`-stratification.
 
 `(ρ(π),ρ(σ))` for `π ∈ supp Δ(σ) ∪ supp ∇̄(σ)`.
 
-Prove that the resulting relation `≤_ess` is a partial order contained in the given order. Use §4.2 to replace the proper-costandard condition by occurrence of some shift of `Δ(σ)` in a standard flag of `P(π)`.
+In `affineEssentialLE` project each support pair to `Ξ` **before** taking the closure. Successive pairs may use different labels in the shared stratum. Bound both supports by the given order and use `affineEssentialLE_le` to check the bound on the closure. Deduce that `≤_ess` is a partial order. Use §4.2 to replace the proper-costandard condition by occurrence of some shift of `Δ(σ)` in a standard flag of `P(π)`.
 
 For any partial order `≼` containing `≤_ess`, show that the excluded trace in `P(π)` for `≼` is still `K(π)`. The trace lands in `K(π)` since all labels supporting `Δ(π)` are retained. For the other, every factor of the old kernel flag has stratum strictly above `ρ(π)` for `≼` by reciprocity. Lift the shifted projective cover of each factor into the corresponding flag stage. Prove that their images generate the kernel. The same presentations then verify stratification and all specified right conditions. In particular `≤_ess` itself realizes the original family. Prove that its pullback to the labels has exactly the prescribed equivalence classes.
 
@@ -284,7 +284,7 @@ In this layer require polynomial highest weight in the sense of §1.4. This is t
 
 ### 6.1 Separated proper-costandard filtrations
 
-For `V ∈ H-gmod`, allow `V = V₀ ⊇ V₁ ⊇ ⋯` with zero intersection and nonzero successive factors shifted proper costandards. Prove that such a filtration exists exactly when `Ext¹(Δ(π),V) = 0` for all `π`. In particular prove vanishing in higher degrees by the kernel flags. On finite-length objects compare with §4.3.
+For `V ∈ H-gmod`, allow `V = V₀ ⊇ V₁ ⊇ ⋯` with zero intersection and each nonzero successive factor a shifted proper costandard. In `SeparatedFlag` equal adjacent stages are allowed, so a finite filtration can end in a stationary zero tail. Prove that such a filtration exists exactly when `Ext¹(Δ(π),V) = 0` for all `π`. In particular prove vanishing in higher degrees by the kernel flags. On finite-length objects compare with §4.3.
 
 In the forward implication prove that the degree-zero Ext groups in each fixed shift and degree can be computed on sufficiently long finite quotients. Use finite projective terms and eventual degreewise vanishing of the tails. For the converse refine a separated filtration with finite-length quotients into simple steps. For each saturated subset `S` construct descending stages with successive finite proper-costandard flags outside `S` whose images in each fixed finite quotient eventually have support in `S`. Remove one maximal label of `S` at a time, using truncation and the finite flag criterion. Ensure stabilization of each constructed stage. At `S = ∅` deduce separation from eventual zero image in each finite quotient, then refine the finite flags. [F, Lemmas 2.3 and 3.4 and Theorem 3.2.]
 
@@ -292,13 +292,19 @@ In the forward implication prove that the degree-zero Ext groups in each fixed s
 
 ### 6.2 Indecomposable tilting modules
 
-A tilting module has a finite standard flag and a separated proper-costandard filtration. Assume there is a central nonnegatively graded subalgebra `Z ⊆ H` with `Z₀=𝕜` and `H` finite as a `Z`-module, property (♠) of [F, §3.2]. Prove that total Ext between finitely generated graded modules is finite over `Z` in each cohomological degree.
+A tilting module (`AffineTilting`) is a finitely generated graded module with a finite standard flag and a separated proper-costandard filtration. Assume there is a central nonnegatively graded subalgebra `Z ⊆ H` with `Z₀=𝕜` and `H` finite as a `Z`-module, property (♠) of [F, §3.2]. Derive Noetherianity of `Z` as follows.
+
+1. Put `Z₊ = ⨁_{d>0} Z_d`. By left Noetherianity of `H`, finitely many homogeneous `z₁,…,z_r ∈ Z₊` generate `HZ₊` as a left ideal. The quotient `H/HZ₊` is finite-dimensional over `Z/Z₊ = 𝕜`.
+2. Lift a homogeneous basis of the quotient to `H`. Show that these lifts generate `H` over `R = 𝕜[z₁,…,z_r]` by induction from the Laurentian lower bound. After subtracting a linear combination of lifts of degree `d`, the remainder in degree `d` is a sum `Σᵢ hᵢ zᵢ` with `deg hᵢ = d − deg zᵢ < d` for each nonzero term. Use centrality to move `zᵢ` past the coefficients.
+3. The Hilbert basis theorem makes `R` Noetherian. As an `R`-submodule of the finite `R`-module `H`, the algebra `Z` is finite over `R` and hence Noetherian.
+
+For `U,V ∈ H-gmod` resolve `U` by finitely generated graded projectives `Pᵢ`. Each total `Hom_H(Pᵢ,V)` is a graded `Z`-linear summand of a finite sum of shifts of `V`, hence finite over `Z`. The differentials are `Z`-linear, so their kernels and images are finite over `Z`. Deduce that total `Extⁱ_H(U,V)` is finite over `Z` in every cohomological degree.
 
 Starting with `Δ(π)`, process labels below `π` from larger to smaller. For a current module `V` take homogeneous `Z`-generators of `Ext¹(Δ(σ),V)` and use them to form an extension `0 → V → V′ → ⨁ⱼ q^{aⱼ}Δ(σ) → 0`. Show the connecting map hits those generators and their `Z`-multiples. New obstructions can arise only at strictly smaller labels. Split off the indecomposable summand containing the unique highest standard. Prove that it admits an inclusion `Δ(π) ↪ T(π)` with a standard-filtered cokernel on strictly smaller labels.
 
 Prove uniqueness with this normalization, locality of `end(T(π))` with residue field `𝕜`, and decomposition of every tilting module into a finite sum of shifts of the `T(π)`. Use lifting across lower flags, the degree-zero endomorphism rings and graded Krull–Schmidt. [F, Definition 3.1, Lemma 3.5 and Theorem 3.6.]
 
-*Needs:* §§1.2, 3.2, 4.2–4.3, 6.1; Mathlib central subalgebras, finite modules and decomposition of objects.
+*Needs:* §§0.1–0.2, 1.2, 3.2, 4.2–4.3, 6.1; Mathlib central subalgebras, the Hilbert basis theorem, Noetherian modules and decomposition of objects.
 
 ### 6.3 Coresolutions and bounded complexes
 
@@ -345,9 +351,9 @@ Take the path algebra with vertices `1,2`, a loop `t` at `2`, an arrow `x : 2 �
 
 ### 7.4 Several simples in a single stratum
 
-For the path algebra `H = 𝕜(1 → 2)` in degree zero take one stratum containing both vertices and `𝔅` the class of all left Noetherian Laurentian algebras. Compute `Δ(π)=P(π)`, `Δ̄(π)=∇̄(π)=L(π)` and `B_ξ ≅ H` for the unshifted representatives. The stratum projection and standardization are equivalences. Show that the one-step chain is properly stratifying and that its sole block cannot be an affine heredity step. Refine to `1 < 2` and compute the resulting two polynomial steps and changed standards.
+For the path algebra `H = 𝕜(1 → 2)` in degree zero take one stratum containing both vertices and `𝔅` the class of all left Noetherian Laurentian algebras. Compute `Δ(π)=P(π)`, `Δ̄(π)=∇̄(π)=L(π)` and `B_ξ ≅ H` for the unshifted representatives. The stratum projection and standardization are equivalences. Show that the one-step chain is properly stratifying and that its sole block cannot be an affine heredity step. Check §5.1 on this partition. With right-to-left path composition the arrow gives `L(2)` in `Δ(1)`, yet both labels project to the same stratum. The essential order on `Ξ` is the one-point order. Refine to `1 < 2` and compute the resulting two polynomial steps and changed standards.
 
-*Needs:* §§1.3–1.4, 2.1–2.4, 4.1; Mathlib path algebras or triangular matrices.
+*Needs:* §§1.3–1.4, 2.1–2.4, 4.1, 5.1; Mathlib path algebras or triangular matrices.
 
 ### 7.5 Target finiteness and left ideals
 
@@ -377,7 +383,7 @@ Affine cellularity, exact Borel subalgebras, general Koszul duality, completions
 
 ### From Mathlib
 
-Use `GradedAlgebra`, homogeneous ideals, finite-type algebras, finite projectives, subobjects, filtrations, Serre localizations at `isoModSerre`, adjunctions, Ext, Laurent polynomials, complexes and derived categories. Prove the graded realization, comparison with the module quotient, graded Hilbert syzygy for the stated degrees, internal-shift comparisons and bounded tilting equivalence here. Use a full subcategory on cohomologically bounded objects where necessary.
+Use `GradedAlgebra`, homogeneous ideals, finite-type algebras, the Hilbert basis theorem, Noetherian modules, finite projectives, subobjects, filtrations, Serre localizations at `isoModSerre`, adjunctions, Ext, Laurent polynomials, complexes and derived categories. Prove the graded realization, comparison with the module quotient, graded Hilbert syzygy for the stated degrees, internal-shift comparisons and bounded tilting equivalence here. Use a full subcategory on cohomologically bounded objects where necessary.
 
 ### From Tau Ceti
 
@@ -391,9 +397,9 @@ Use the existing graded projectivity and injectivity results where applicable. P
 
 ### From StratifiedAlgebras
 
-[StratifiedAlgebras](../StratifiedAlgebras/README.md) S0.2–S0.4 supplies the trace comparison in the ungraded setting, native finite flags and finite-length support. Use `hasFiniteFlag` with a shifted family. Supply the graded trace, arbitrary-length support and separated filtrations here. Instantiate the closure `essentialLE` and its order bounds from S4.1 with both graded supports. Use S4.4 as the finite comparison with a fixed partition. Prove the graded assertions of Layer 5 independently of the Artin hypotheses.
+[StratifiedAlgebras](../StratifiedAlgebras/README.md) S0.2–S0.4 supplies the trace comparison in the ungraded setting, native finite flags and finite-length support. The local `hasFiniteFlag` uses the same filtration convention with a shifted family. Supply the graded trace, arbitrary-length support and separated filtrations here. Compare the closure on strata with S4.4 for a fixed partition. For singleton strata this specializes to the closure of S4.1 with the two graded supports. Prove the graded assertions of Layer 5 independently of the Artin hypotheses.
 
 ## References
 
 - **[K]** A. S. Kleshchev, *Affine highest weight categories and affine quasihereditary algebras*, Proceedings of the London Mathematical Society (3) 110 (2015), 841–882. [DOI](https://doi.org/10.1112/plms/pdv004). Numbering follows [arXiv:1405.3328v2](https://arxiv.org/pdf/1405.3328v2), especially Theorem 3.9, Definitions 5.1–5.2, Definitions 6.1–6.2 and 6.4, Remark 6.3, Theorem 6.7, Corollary 6.8, §§7.1–7.4, §8 and §9.1. For Theorem 8.3 see §§2.5–2.7 and 7.5 above.
-- **[F]** R. Fujita, *Tilting modules of affine quasi-hereditary algebras*. [arXiv:1610.02621v2](https://arxiv.org/pdf/1610.02621v2), especially Definition 2.4, Remark 2.5, Theorems 3.2, 3.6 and 3.9, Proposition 3.7 and Lemmas 3.4–3.5, 3.8 and 3.10.
+- **[F]** R. Fujita, *Tilting modules of affine quasi-hereditary algebras*, Advances in Mathematics 324 (2018), 241–266. [DOI](https://doi.org/10.1016/j.aim.2017.11.013). Numbering follows [arXiv:1610.02621v2](https://arxiv.org/pdf/1610.02621v2), especially Definition 2.4, Remark 2.5, Theorems 3.2, 3.6 and 3.9, Proposition 3.7 and Lemmas 3.4–3.5, 3.8 and 3.10.

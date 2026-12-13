@@ -1,33 +1,55 @@
-import TauCeti.Algebra.Category.GradedModuleCat.Abelian
-import TauCeti.Algebra.Category.GradedModuleCat.SimpleFamily
-import TauCetiRoadmap.RepresentationTheory.StratifiedAlgebras.Suggested
+module
+
+public import Mathlib.CategoryTheory.Filtration.Basic
+public import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
+public import Mathlib.RingTheory.FiniteType
+public import TauCeti.Algebra.Category.GradedModuleCat.Abelian
+public import TauCeti.Algebra.Category.GradedModuleCat.SimpleFamily
+
+@[expose] public section
 
 /-!
 # Affine highest weight categories and affine quasihereditary algebras
 
 **This file is not the roadmap and is not exhaustive.** `README.md` is definitive.
 
-The prototypes use the graded module category, its explicit shifts and the finite
-flags of StratifiedAlgebras. The trace below is its underlying submodule. The
-quotient construction still needs its induced grading and its comparison with
-the Serre quotient. To state the full chain criterion one needs multiplication
-on total graded endomorphisms, the right action on a stratum generator and
-transport to the graded quotient algebra at each step. The left tests alone
-do not express the right flatness or freeness conditions. The order uses support
-in all degrees. The flag definitions separate finite standard flags from
-separated, possibly infinite, proper-costandard filtrations. The reconstruction in
-§§2.5–2.7 needs the right pushout action on total Ext and the relative projective
-presentations. The factorization test takes the resulting projective family as input.
-For §4.4 we check normalization given the shift and duality isomorphisms. The
-graded coinduction and support comparison remain targets of the README.
+The trace here is an underlying submodule. Its induced grading and the comparison
+with Serre truncation are still needed. The following targets require more data.
+
+* §§2.1–2.4 need multiplication on total graded endomorphisms, right actions of
+  weight algebras and transport to successive graded quotient algebras.
+* §§2.5–2.7 need the right pushout action on total Ext and relative projective
+  presentations. The factorization test takes the projective family as input.
+* §3.3 needs the graded weight algebras, flatness of standards over them and the
+  graded homological dimensions for these algebras and for H-gmod.
+* §4.2 needs proper costandards inside graded injective hulls and graded
+  composition and flag multiplicities. §4.4 also needs graded coinduction.
+* §6.2 needs the polynomial weight algebras, graded freeness of standards over them,
+  the finite central extension and the actual labelled proper costandards.
+* §6.4 needs these structures on both sides and exact functors with coherent
+  shift isomorphisms identifying the two prescribed families.
 -/
 
 namespace TauCetiRoadmap.RepresentationTheory.AffineHighestWeightCategories
 
 open CategoryTheory CategoryTheory.Limits
-open TauCetiRoadmap.RepresentationTheory.StratifiedAlgebras
 
 universe u v w
+
+section FiniteFlags
+
+open CategoryTheory CategoryTheory.Limits
+
+variable {C : Type u} [Category.{v} C] [Abelian C]
+
+/-- The finite flags used below, with one prescribed factor per step and length zero allowed. -/
+def hasFiniteFlag (Q : ObjectProperty C) : ObjectProperty C :=
+  fun M => ∃ (n : ℕ) (F : Filtration M (Fin (n + 1))),
+    IsZero (F.obj 0) ∧ IsIso (F.ι.app (Fin.last n)) ∧
+      ∀ i : Fin n, Q (cokernel (F.diagram.map
+        (homOfLE (show i.castSucc ≤ i.succ from Nat.le_succ i.val))))
+
+end FiniteFlags
 
 variable {k H : Type u} [Field k] [Ring H] [Algebra k H]
 
@@ -58,7 +80,7 @@ def OnSupport (M : TauCeti.GradedModuleCat.{u} 𝒜) (i : ι) : Prop :=
 def excludedTrace (allowed : Set ι) (M : TauCeti.GradedModuleCat.{u} 𝒜) : Submodule H M :=
   ⨆ i ∉ allowed, ⨆ d : ℤ, ⨆ f : (P i).shiftObj d ⟶ M, LinearMap.range f.hom
 
-/-- A submodule contains this trace precisely when it contains every shifted image. -/
+/-- §1.1. A check that the trace accounts for every excluded shifted image. -/
 theorem excludedTrace_le_iff (allowed : Set ι) (M : TauCeti.GradedModuleCat.{u} 𝒜)
     (N : Submodule H M) :
     excludedTrace P allowed M ≤ N ↔
@@ -92,23 +114,26 @@ def HeredityLeftTests (J Y Q : TauCeti.GradedModuleCat.{u} 𝒜) : Prop :=
     ∃ n : ℕ, 0 < n ∧ ∃ a : Fin n → ℤ,
       Nonempty (J ≅ TauCeti.GradedModuleCat.directSumObj (fun j => Q.shiftObj (a j)))
 
-/-- §4.2. The degree convention used in graded reciprocity. -/
-example (M : TauCeti.GradedModuleCat.{u} 𝒜) (d p : ℤ) (x : M) :
-    x ∈ (M.shiftObj d).grading.piece p ↔ x ∈ M.grading.piece (p - d) :=
-  M.mem_shiftObj_piece_iff d p x
-
 variable (Δ properNabla : ι → TauCeti.GradedModuleCat.{u} 𝒜)
 
-/-- §5.1. Instantiate the finite theory's closure with total graded supports. -/
-def affineEssentialLE : ι → ι → Prop :=
-  essentialLE (fun i j => OnSupport P (Δ j) i) (fun i j => OnSupport P (properNabla j) i)
+/-- §5.1. Project support pairs to strata before closing under transitivity.
+Consecutive steps may use distinct representatives of the intermediate stratum. -/
+def affineEssentialLE (ρ : ι → Ξ) : Ξ → Ξ → Prop :=
+  Relation.ReflTransGen fun ξ η => ∃ i j, ρ i = ξ ∧ ρ j = η ∧
+    (OnSupport P (Δ j) i ∨ OnSupport P (properNabla j) i)
 
-/-- The support bounds proved for the labelled objects control their entire closure. -/
-theorem affineEssentialLE_le [PartialOrder ι]
-    (hΔ : ∀ i j, OnSupport P (Δ j) i → i ≤ j)
-    (hN : ∀ i j, OnSupport P (properNabla j) i → i ≤ j)
-    {i j : ι} (h : affineEssentialLE P Δ properNabla i j) : i ≤ j :=
-  essentialLE_le _ _ hΔ hN h
+/-- §5.1. Check that the support bounds on strata control the entire closure. -/
+theorem affineEssentialLE_le [PartialOrder Ξ] (ρ : ι → Ξ)
+    (hΔ : ∀ i j, OnSupport P (Δ j) i → ρ i ≤ ρ j)
+    (hN : ∀ i j, OnSupport P (properNabla j) i → ρ i ≤ ρ j)
+    {ξ η : Ξ} (h : affineEssentialLE P Δ properNabla ρ ξ η) : ξ ≤ η := by
+  induction h with
+  | refl => exact le_rfl
+  | tail _ step ih =>
+    obtain ⟨i, j, hi, hj, hij⟩ := step
+    apply ih.trans
+    rw [← hi, ← hj]
+    exact hij.elim (hΔ i j) (hN i j)
 
 /-- §6.1. Permit a stationary tail, so a finite filtration is included. -/
 structure SeparatedFlag (F : ι → TauCeti.GradedModuleCat.{u} 𝒜)
@@ -165,7 +190,7 @@ variable {D : Type u} [Category.{v} D] (q : ℤ → D ⥤ D) (dual : Dᵒᵖ ⥤
 def BalancedOn (L : ι → D) : Prop :=
   ∀ i, ∃ r : ℤ, Nonempty (dual.obj (Opposite.op (L i)) ≅ (q (2 * r)).obj (L i))
 
-/-- The sign of the normalizing shift follows from shift reversal and composition. -/
+/-- §4.4. A sign check for the normalizing shift, given reversal and composition. -/
 def normalizeDual (rev : ∀ (a : ℤ) (X : D),
       dual.obj (Opposite.op ((q a).obj X)) ≅ (q (-a)).obj (dual.obj (Opposite.op X)))
     (mul : ∀ (a b : ℤ) (X : D), (q a).obj ((q b).obj X) ≅ (q (a + b)).obj X)
