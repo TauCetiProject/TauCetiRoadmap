@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.NumberTheory.Padics.Complex
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.SimpleRing.Principal
 public import TauCeti.Algebra.Polynomial.CriticalValues
@@ -10,7 +11,7 @@ public import TauCeti.NumberTheory.AbcConjecture
 # Truncated counting and the abc conjecture: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the three
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the four
 definitions they need, each with a real body. It is not an exhaustive checklist: the README's
 routes, remarks and Checks are not restated.
 
@@ -20,7 +21,9 @@ with `X 0` and `X 1` for `X` and `Y`, evaluated at `![s, t]`; a form is squarefr
 its image in `MvPolynomial (Fin 2) ℚ` is squarefree. The height of a coprime pair `(s, t)` is
 `Real.log (max |s| |t|)`, written with `Int.natAbs`, and radicals are Mathlib's
 `UniqueFactorizationMonoid.radical` on `ℕ`, with junk value `radical 0 = 1`. Critical values of a
-polynomial are Tau Ceti's `Polynomial.criticalValues`.
+polynomial are Tau Ceti's `Polynomial.criticalValues`. An algebraic closure of `ℚ_p` is
+Mathlib's `PadicAlgCl p`; a prime is indexed by `p : Nat.Primes`, and the instance
+`Fact p.1.Prime` is passed explicitly as `⟨p.2⟩`.
 
 Every numbered theorem of the README is stated. No definition is copied from another roadmap.
 -/
@@ -116,8 +119,8 @@ theorem abcConjecture_iff_exists_abcConjectureWithError :
   sorry
 
 /-- **3.2.** If `m ∈ ℤ[x]` is nonzero with `m α = 0`, then the value `t ^ e m (s / t)` of its
-homogenization satisfies `log |t ^ e m (s / t)| ≤ e h (s, t) - λ (s / t, α) + K` for `t ≠ 0`,
-with `λ (x, α) = max (0, -log |x - α|)`. -/
+homogenization satisfies `log |t ^ e m (s / t)| ≤ e h (s, t) - λ_∞ (s / t, α) + K` for `t ≠ 0`,
+with `λ_∞ (x, α) = max (0, -log |x - α|)`. -/
 theorem exists_log_norm_homogenized_le {α : ℂ} {m : Polynomial ℤ} (hm : m ≠ 0)
     (hα : Polynomial.aeval α m = 0) :
     ∃ K : ℝ, ∀ s t : ℤ, t ≠ 0 →
@@ -126,13 +129,34 @@ theorem exists_log_norm_homogenized_le {α : ℂ} {m : Polynomial ℤ} (hm : m �
           max 0 (-Real.log ‖(s : ℂ) / t - α‖) + K := by
   sorry
 
+/-- **3.2.** The `p`-adic closeness `λ_p (x, α) = max (0, -log |x - α|_p)` of a rational `x`
+to a point `α` of an algebraic closure of `ℚ_p`, whose norm extends the `p`-adic norm. Its value
+at `x = α` is `0`. -/
+def padicCloseness (p : Nat.Primes) (x : ℚ) (α : @PadicAlgCl p.1 ⟨p.2⟩) : ℝ :=
+  max 0 (-Real.log ‖(x : @PadicAlgCl p.1 ⟨p.2⟩) - α‖)
+
+/-- **3.2.** If `m ∈ ℤ[x]` is nonzero and vanishes at a point `α` of an algebraic closure of
+`ℚ_p`, then the value `t ^ e m (s / t)` of its homogenization satisfies
+`log |t ^ e m (s / t)|_p ≤ -λ_p (s / t, α) + K` for `t ≠ 0`. -/
+theorem exists_log_norm_homogenized_le_padic {p : Nat.Primes} {α : @PadicAlgCl p.1 ⟨p.2⟩}
+    {m : Polynomial ℤ} (hm : m ≠ 0) (hα : Polynomial.aeval α m = 0) :
+    ∃ K : ℝ, ∀ s t : ℤ, t ≠ 0 →
+      Real.log ‖(t : @PadicAlgCl p.1 ⟨p.2⟩) ^ m.natDegree *
+          Polynomial.aeval ((s : @PadicAlgCl p.1 ⟨p.2⟩) / t) m‖ ≤
+        -padicCloseness p (s / t : ℚ) α + K := by
+  sorry
+
 /-- **3.3. Roth's inequality with a type.** If the abc conjecture holds with a nondecreasing
-error function `ψ`, every algebraic `α ∈ ℂ` has constants `d`, `K` with
-`λ (s / t, α) ≤ 2 h (s, t) + ψ (d h (s, t)) + K` at every reduced fraction `s / t ≠ α`. -/
+error function `ψ`, then for an algebraic `β ∈ ℂ`, a finite set `S` of primes and points `α p`
+of algebraic closures of `ℚ_p`, algebraic over `ℚ`, there are constants `d`, `K` with
+`λ_∞ (s / t, β) + ∑ p ∈ S, λ_p (s / t, α p) ≤ 2 h (s, t) + ψ (d h (s, t)) + K` at every reduced
+fraction `s / t` other than `β` and the `α p`, `p ∈ S`. -/
 theorem exists_type_of_abcConjectureWithError {ψ : ℝ → ℝ} (hψ : Monotone ψ)
-    (habc : AbcConjectureWithError ψ) {α : ℂ} (hα : IsAlgebraic ℚ α) :
-    ∃ (d : ℕ) (K : ℝ), ∀ s t : ℤ, 0 < t → IsCoprime s t → (s : ℂ) / t ≠ α →
-      max 0 (-Real.log ‖(s : ℂ) / t - α‖) ≤
+    (habc : AbcConjectureWithError ψ) (S : Finset Nat.Primes) {β : ℂ} (hβ : IsAlgebraic ℚ β)
+    (α : ∀ p : Nat.Primes, @PadicAlgCl p.1 ⟨p.2⟩) (hα : ∀ p ∈ S, IsAlgebraic ℚ (α p)) :
+    ∃ (d : ℕ) (K : ℝ), ∀ s t : ℤ, 0 < t → IsCoprime s t → (s : ℂ) / t ≠ β →
+      (∀ p ∈ S, ((s / t : ℚ) : @PadicAlgCl p.1 ⟨p.2⟩) ≠ α p) →
+      max 0 (-Real.log ‖(s : ℂ) / t - β‖) + ∑ p ∈ S, padicCloseness p (s / t : ℚ) (α p) ≤
         2 * Real.log ((max s.natAbs t.natAbs : ℕ) : ℝ) +
           ψ (d * Real.log ((max s.natAbs t.natAbs : ℕ) : ℝ)) + K := by
   sorry

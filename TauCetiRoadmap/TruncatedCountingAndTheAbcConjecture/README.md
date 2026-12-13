@@ -21,21 +21,23 @@ For a binary form `F` with integer coefficients, of degree `r`, and coprime inte
   any given finite union of hyperplanes.
 - *Roth's inequality with a type.* If every coprime triple of nonzero integers obeys
   `log max(|a|, |b|, |c|) ≤ log rad(abc) + ψ(log max(|a|, |b|, |c|))` for a nondecreasing `ψ`,
-  then every algebraic `α ∈ ℂ` admits constants `d` and `K` with
-  `−log |s/t − α| ≤ 2 h(s, t) + ψ(d h(s, t)) + K` at every reduced fraction `s/t ≠ α`.
+  then for every algebraic `β ∈ ℂ`, finite set `S` of primes and points `α_p ∈ ℚ̄_p`
+  algebraic over `ℚ`, there are constants `d` and `K` with
+  `λ_∞(s/t, β) + Σ_(p ∈ S) λ_p(s/t, α_p) ≤ 2 h(s, t) + ψ(d h(s, t)) + K` at every reduced
+  fraction `s/t` other than `β` and the `α_p`, where `λ_v(x, γ) = max(0, −log |x − γ|_v)`.
 
 Two facts about Belyi polynomials carry the proofs of Langevin's theorem and of Roth's
 inequality with a type: such a polynomial attains the Mason–Stothers bound with equality, and
 its homogenization turns every separable form into integral abc triples whose radical is
 controlled by the form. The roadmap builds on Tau Ceti's statement of the abc conjecture, on the
-polynomial Belyi maps of BelyiMaps, implemented in Tau Ceti, on the comparison of heights under
-forms of HeightsRationalPointsAndObstructions, also implemented in Tau Ceti, and on Mathlib's
-heights of rational points.
+polynomial Belyi maps of BelyiMaps and the comparison of heights under forms of
+HeightsRationalPointsAndObstructions, both implemented in Tau Ceti, and on Mathlib's heights of
+rational points and algebraic closures of `ℚ_p`.
 
 Layer 1 builds the Belyi polynomials and their integral triples. Layer 2 defines the truncated
 counting function of a form, proves the equivalences around it and gives the Brownawell–Masser
-example. Layer 3 treats error functions for the abc conjecture and the type of an algebraic
-number.
+example. Layer 3 treats error functions for the abc conjecture and the type of algebraic
+points at finitely many places of `ℚ`.
 
 ## Conventions
 
@@ -60,8 +62,12 @@ number.
   `q′` in `L` (Tau Ceti's `Polynomial.criticalValues`). For a constant `q` there are none.
 - `L(P)` is the sum of the absolute values of the coefficients of an integer polynomial `P`; for
   a form `P` of degree `e`, `|P(s, t)| ≤ L(P) max(|s|, |t|)^e`.
-- For `α ∈ ℂ` and a rational `x`, `λ(x, α) = max(0, −log |x − α|)`, the closeness of `x` to `α`;
-  at `x = α` Lean's `log 0 = 0` makes it `0`, and statements exclude `x = α` where it matters.
+- For `α ∈ ℂ` and a rational `x`, `λ_∞(x, α) = max(0, −log |x − α|)`. For a prime `p`, `ℚ̄_p`
+  is Mathlib's `PadicAlgCl p`, an algebraic closure of `ℚ_p` whose norm `|·|_p` extends the
+  `p`-adic norm, so `|p|_p = 1/p`; for `α ∈ ℚ̄_p`, `λ_p(x, α) = max(0, −log |x − α|_p)`. These
+  are the closeness of `x` to `α` at `∞` and at `p` (van Frankenhuysen, §2.2, p. 49, where
+  `v_p(x) = −ord_p(x) log p`, and p. 55). At `x = α` Lean's `log 0 = 0` makes either one `0`,
+  and statements exclude `x = α` where it matters.
 
 ## Layer 1: Belyi polynomials and their integral triples
 
@@ -111,7 +117,7 @@ Lemme 1.9 and the degree count of §1.4; Langevin, Théorème 8). The forms `A` 
 common zero in `ℚ̄² ∖ {0}`: a common zero has `Y = 0`, and then `A(X, 0) = A(1, 0) X^d = 0`
 forces `X = 0`.
 
-*Needs:* §1.1; BelyiMaps §10.3; Tau Ceti
+*Needs:* §1.1; Tau Ceti
 `TauCeti.exists_polynomial_aeval_mem_criticalValues_subset`; Mathlib
 `MvPolynomial.IsHomogeneous`, `UniqueFactorizationMonoid.radical`, `Polynomial.IsPrimitive`.
 
@@ -162,12 +168,11 @@ forces `X = 0`.
 
 The Check of §1.2 with `r = 3` gives the triple `(−s, s + t, t)`, with which the route of §2.3
 reduces to that of §2.2 (Layer 2 examples); the Check with `r = 2` gives the triples of the Layer 3
-example for `α = √2`.
+example for `β = √2`.
 
 ### Dependencies
 
-§1.1 uses Tau Ceti and Mathlib only. §1.2 uses §1.1, BelyiMaps §10.3 and Tau Ceti's polynomial
-Belyification.
+§1.1 uses Tau Ceti and Mathlib only. §1.2 uses §1.1 and Tau Ceti's polynomial Belyification.
 
 ## Layer 2: truncated counting functions of binary forms
 
@@ -343,72 +348,132 @@ inequality holds term by term, hence for `ψ`. For `h > 0`, `0 ≤ ψ(h)/h ≤ 3
 
 ### 3.2 Distance to a root and the value of a form
 
-Let `α ∈ ℂ` and let `m ∈ ℤ[x]` be nonzero with `m(α) = 0`, of degree `e`. There is `K` such that
-for all integers `s` and `t ≠ 0`,
-`log |t^e m(s/t)| ≤ e log max(|s|, |t|) − λ(s/t, α) + K`
-(`exists_log_norm_homogenized_le`; van Frankenhuysen, Lemma 6.2 (i), p. 64, stated there for
-the minimal polynomial and coprime `s, t`; neither restriction is used by the proof).
-`t^e m(s/t)` is the value at `(s, t)` of the homogenization of `m`.
+Let `m ∈ ℤ[x]` be nonzero of degree `e`. For integers `s` and `t ≠ 0`, `t^e m(s/t)` is the
+value at `(s, t)` of the homogenization of `m`, an integer.
 
-*Needs:* Mathlib `Polynomial.eval`, `IsCompact.exists_bound_of_continuousOn`.
+- *At infinity.* If `α ∈ ℂ` and `m(α) = 0`, there is `K` such that for all integers `s` and
+  `t ≠ 0`, `log |t^e m(s/t)| ≤ e log max(|s|, |t|) − λ_∞(s/t, α) + K`
+  (`exists_log_norm_homogenized_le`; van Frankenhuysen, Lemma 6.2 (i), p. 64).
+- *At a prime.* Define `padicCloseness p x α = λ_p(x, α)` for a prime `p`, a rational `x` and
+  `α ∈ ℚ̄_p`. If `α ∈ ℚ̄_p` and `m(α) = 0`, there is `K` such that for all integers `s` and
+  `t ≠ 0`, `log |t^e m(s/t)|_p ≤ −λ_p(s/t, α) + K` (`exists_log_norm_homogenized_le_padic`;
+  van Frankenhuysen, Lemma 6.2 (ii), p. 64).
+
+The source states both for the minimal polynomial and coprime `s, t`; neither restriction is
+used by the proofs.
+
+*Needs:* Mathlib `Polynomial.eval`, `IsCompact.exists_bound_of_continuousOn`, `PadicAlgCl`,
+`PadicAlgCl.isNonarchimedean`, `PadicAlgCl.norm_extends`, `Padic.eq_padicNorm`,
+`Padic.norm_int_le_one`.
 
 **Checks.**
 - `α = √2`, `m = x² − 2`, `(s, t) = (3, 2)`: the left side is `log |9 − 8| = 0`,
-  `λ = −log(3/2 − √2) ≈ 2.4559` and `2 log 3 ≈ 2.1972`, so `K ≥ 0.258` is forced.
+  `λ_∞ = −log(3/2 − √2) ≈ 2.4559` and `2 log 3 ≈ 2.1972`, so `K ≥ 0.258` is forced.
 - At `s/t = α` (rational `α = 1/2`, `m = 2x − 1`, `(s, t) = (1, 2)`) both `log |0|` and
-  `λ(α, α)` take the junk value `0`, and the inequality holds for `K ≥ 0`.
+  `λ_∞(α, α)` take the junk value `0`, and the inequality holds for `K ≥ 0`.
+- `p = 7`, `m = x² − 2`, `α ∈ ℚ̄₇` the square root of `2` in `ℚ₇` with `α ≡ 3 (mod 7)`,
+  `(s, t) = (3, 1)`: `|9 − 2|₇ = 1/7`, so the left side is `−log 7`. As
+  `(3 − α)(3 + α) = 7` and `3 + α ≡ 6 (mod 7)` is a unit, `|3 − α|₇ = 1/7` and
+  `λ₇(3, α) = log 7`: the two sides agree at `K = 0`.
 
-*Route (proved here).* Put `x = s/t`; then `|t| ≥ 1` and `h = log max(|s|, |t|) ≥ log |t| ≥ 0`.
-If `|x − α| ≥ 1`, then `λ = 0` and `|t^e m(x)| ≤ L(m) max(|s|, |t|)^e`. If `|x − α| < 1`, write
-`m = (x − α) P(x)` in `ℂ[x]`; on the disc `|z| ≤ |α| + 1` the continuous `|P|` is bounded by
-some `M`. When `m(x) ≠ 0`,
-`log |t^e m(x)| = e log |t| + log |x − α| + log |P(x)| ≤ e h − λ(x, α) + log max(M, 1)`. When
-`m(x) = 0` the left side is `0`: either `x = α` and `λ = 0`, or `x` is another root `β` of `m`
-and `λ ≤ Λ`, the largest `max(0, −log |β − α|)` over the roots `β ≠ α`. The constant
+*Route at infinity (proved here).* Put `x = s/t`; then `|t| ≥ 1` and
+`h = log max(|s|, |t|) ≥ log |t| ≥ 0`. If `|x − α| ≥ 1`, then `λ_∞ = 0` and
+`|t^e m(x)| ≤ L(m) max(|s|, |t|)^e`. If `|x − α| < 1`, write `m = (x − α) P(x)` in `ℂ[x]`; on
+the disc `|z| ≤ |α| + 1` the continuous `|P|` is bounded by some `M`. When `m(x) ≠ 0`,
+`log |t^e m(x)| = e log |t| + log |x − α| + log |P(x)| ≤ e h − λ_∞(x, α) + log max(M, 1)`. When
+`m(x) = 0` the left side is `0`: either `x = α` and `λ_∞ = 0`, or `x` is another root `γ` of
+`m` and `λ_∞ ≤ Λ`, the largest `max(0, −log |γ − α|)` over the roots `γ ≠ α`. The constant
 `K = max(log L(m), log max(M, 1), Λ)` works in all cases.
+
+*Route at a prime (proved here).* Put `x = s/t` and `n = t^e m(x)`, an integer, so
+`|n|_p ≤ 1`, and `|t|_p ≤ 1`, also when `p` divides `t`. If `|x − α|_p ≥ 1`, then `λ_p = 0`
+and `log |n|_p ≤ 0`, also when `n = 0`, where the left side is `log 0 = 0`. If
+`|x − α|_p < 1`, then `|x|_p ≤ max(|α|_p, 1) = R` by the ultrametric inequality. Write
+`m = (x − α) P(x)` in `ℚ̄_p[x]` and let `M ≥ 1` bound `|P_i|_p R^i` for every coefficient
+`P_i` of `P`; the ultrametric inequality gives `|P(z)|_p ≤ M` for `|z|_p ≤ R`. When
+`m(x) ≠ 0`, `log |n|_p = e log |t|_p + log |x − α|_p + log |P(x)|_p ≤ −λ_p(x, α) + log M`.
+When `m(x) = 0`, `n = 0` and the left side is `0`: either `x = α` and `λ_p = 0`, or `x` is
+another rational root `γ` of `m` and `λ_p ≤ Λ_p`, the largest `λ_p(γ, α)` over the rational
+roots `γ ≠ α` of `m`. The constant `K = max(log M, Λ_p)` works in all cases.
 
 ### 3.3 Roth's inequality with a type
 
-Let `ψ` be nondecreasing with `AbcConjectureWithError ψ`, and let `α ∈ ℂ` be algebraic over `ℚ`.
-There are an integer `d` and a real `K` such that
-`λ(s/t, α) ≤ 2 h(s, t) + ψ(d h(s, t)) + K` for all coprime `s, t` with `t > 0` and `s/t ≠ α`
-(`exists_type_of_abcConjectureWithError`; van Frankenhuysen, Theorem 4.3, p. 56, with the proof
-of §6.4, pp. 61–63, for the place at infinity). Taking `ψ` from §3.1 gives, under the abc
-conjecture, `λ(s/t, α) ≤ (2 + ε) h + K_ε` for every `ε > 0`: Roth's inequality, which Tau Ceti
-proves unconditionally for real `α`.
+Let `ψ` be nondecreasing with `AbcConjectureWithError ψ`. Let `β ∈ ℂ` be algebraic over `ℚ`,
+let `S` be a finite set of primes, and for each `p ∈ S` let `α_p ∈ ℚ̄_p` be algebraic over
+`ℚ`. There are an integer `d` and a real `K` such that
+`λ_∞(s/t, β) + Σ_(p ∈ S) λ_p(s/t, α_p) ≤ 2 h(s, t) + ψ(d h(s, t)) + K` for all coprime
+`s, t` with `t > 0`, `s/t ≠ β` and `s/t ≠ α_p` for every `p ∈ S`
+(`exists_type_of_abcConjectureWithError`; van Frankenhuysen, Theorem 4.3, p. 56, with the
+proof of §6.4, pp. 61–63). The case `S = ∅` is the inequality at the place at infinity alone.
+Taking `ψ` from §3.1 gives, under the abc conjecture, the bound `(2 + ε) h + K_ε` for the
+left side for every `ε > 0`: Roth's theorem with finitely many places (van Frankenhuysen,
+Theorem 4.2, p. 56), which Tau Ceti proves unconditionally for real `β` and `S = ∅`.
+
+Theorem 4.3 is the same inequality, with the same closeness, normalisation and height, stated
+for every rational `x` (its closeness is infinite at `x = β` or `x = α_p`), and with three
+differences. Its hypothesis (2.6) bounds `max(H − log rad(abc), 0)` by `ψ(H)`, which implies
+`AbcConjectureWithError ψ`, and its `ψ` is introduced (p. 52) as the minimum over `ε > 0` of
+the nondecreasing functions `εh + K(ε)`, so it is nondecreasing. Its set of places need not
+contain the place at infinity, a case covered here by a non-real `β`, since every closeness is
+`≥ 0`. It allows the point `∞` at a place, which is not stated here (Scope).
 
 *Needs:* §§1.2, 3.1, 3.2; Tau Ceti `Height.exists_logHeight_eval_ge_of_zeroLocus`; Mathlib
-`Rat.logHeight_eq_max_abs_of_gcd_eq_one`, `Height.mulHeight_smul_eq_mulHeight`, `minpoly`.
+`Rat.logHeight_eq_max_abs_of_gcd_eq_one`, `Height.mulHeight_smul_eq_mulHeight`, `minpoly`,
+`PadicAlgCl`.
 
 **Checks.**
-- `α = √2`: the convergents `3/2`, `7/5`, `17/12` have `λ ≈ 2.456, 4.254, 6.010` against
-  `2h ≈ 2.197, 3.892, 5.666`; the difference stays bounded, as Liouville's inequality for a
-  quadratic number already shows.
+- `β = √2`, `S = ∅`: the convergents `3/2`, `7/5`, `17/12` have `λ_∞ ≈ 2.456, 4.254, 6.010`
+  against `2h ≈ 2.197, 3.892, 5.666`; the difference stays bounded, as Liouville's inequality
+  for a quadratic number already shows.
+- `β = √2`, `S = {7}`, `α₇` the square root of `2` in `ℚ₇` with `α₇ ≡ 3 (mod 7)`. Write
+  `(3 + √2)^k = s_k + t_k √2`, so `s_k² − 2 t_k² = 7^k`: `(3, 1)`, `(11, 6)`, `(45, 29)`, ….
+  In `ℚ₇`, `s_k − t_k α₇ = (3 − α₇)^k` has valuation `k`, and `7` divides neither `s_k` nor
+  `t_k`, so `λ₇ = k log 7`, while `|s_k/t_k − √2| = 7^k/(t_k(s_k + t_k √2))`. For `k ≥ 2`
+  the left side is `log(t_k(s_k + t_k √2))`; its excess over `2h = 2 log s_k` is
+  `≈ −0.034, 0.208, 0.297` at `k = 2, 3, 4` and tends to `log √2 ≈ 0.347`, while `λ_∞` alone
+  is `2h − k log 7 + O(1)`: the `p`-adic terms, weighted by `log p`, carry the left side up to
+  `2h`.
 
-*Route (proved here).* Let `m ∈ ℤ[x]` be the primitive minimal polynomial of `α`, of degree
-`e ≥ 1`, and `F = Y^e m(X/Y)`, a form of degree `e`, irreducible and hence squarefree over `ℚ`.
-Take `d₀, A, B, D, G` from §1.2 for `F`; `G` has degree `d₀ + 2 − e`.
-1. *Exceptional points.* The coprime `(s, t)` with `t > 0` and `A(s, t) B(s, t) G(s, t) = 0` are
-   finitely many. Off them, `F(s, t) = t^e m(s/t) ≠ 0` when `s/t ≠ α`: a rational root of the
-   irreducible `m` is `α` itself.
+*Route (proved here).* For `γ` algebraic over `ℚ`, in `ℂ` or in some `ℚ̄_p`, let `m_γ ∈ ℤ[x]`
+be its minimal polynomial over `ℚ` made primitive with positive leading coefficient. Let `m` be
+the product of the distinct polynomials among `m_β` and the `m_(α_p)`, `p ∈ S`, of degree
+`e ≥ 1` (two points with the same minimal polynomial give one factor). Its factors are
+irreducible and pairwise non-associate, so `m` is squarefree over `ℚ`; `m(β) = 0` in `ℂ` and
+`m(α_p) = 0` in `ℚ̄_p` for every `p ∈ S`. Let `F = Y^e m(X/Y)`, a form of degree `e`,
+squarefree over `ℚ` with `F(1, 0) ≠ 0`. Take `d₀, A, B, D, G` from §1.2 for `F`; `G` has
+degree `d₀ + 2 − e`. Write `x = s/t`.
+1. *Exceptional points.* The coprime `(s, t)` with `t > 0` and `A(s, t) B(s, t) G(s, t) = 0`
+   are finitely many. Off them, `F(s, t) = t^e m(x) ≠ 0`: a rational root of `m` is the root
+   of a linear factor `m_γ`, so it equals `γ`, which is `β` or some `α_p` with `p ∈ S`, and
+   these are excluded.
 2. *The triple and its height.* As in §2.3, steps 2–3, `a = A(s, t)/g`, `b = B(s, t)/g`,
    `c = D t^(d₀)/g` is a nonzero coprime triple with `d₀ h − K₀ ≤ H(a, b, c)`; and
    `H(a, b, c) ≤ d₀ h + K₁` with `K₁ = log max(L(A), L(B), |D|) ≥ 0`.
-3. *Radical.* As in §2.3, step 4, `log rad(abc) ≤ log |F(s, t)| + log |G(s, t)|`, and §3.2 for
-   `m` together with `|G(s, t)| ≤ L(G) max(|s|, |t|)^(d₀+2−e)` gives
-   `log rad(abc) ≤ (d₀ + 2) h − λ(s/t, α) + K₂`.
+3. *Radical.* Put `n = F(s, t) G(s, t) ≠ 0`. As in §2.3, step 4, `rad(abc) ≤ rad(n)`. For a
+   nonzero integer `n`, `rad(n) ≤ |n| ∏_(p ∈ S) p |n|_p`: indeed `rad(n)/|n|` is the product
+   of `p^(1 − v_p(n))` over the primes `p` dividing `n`, each factor with `p ∉ S` is at most
+   `1`, and each `p ∈ S` not dividing `n` contributes `p |n|_p = p ≥ 1` on the right. (At
+   `n = 0` this fails, as `rad(0) = 1`.) So `log rad(abc)` is at most
+   `log |F(s, t)| + log |G(s, t)| + Σ_(p ∈ S) (log p + log |F(s, t)|_p + log |G(s, t)|_p)`.
+   §3.2 at infinity for `m` and `β` gives `log |F(s, t)| ≤ e h − λ_∞(x, β) + K_∞`; §3.2 at `p`
+   for `m` and `α_p` gives `log |F(s, t)|_p ≤ −λ_p(x, α_p) + K_p`; and
+   `|G(s, t)| ≤ L(G) max(|s|, |t|)^(d₀+2−e)`, `|G(s, t)|_p ≤ 1`. Hence
+   `log rad(abc) ≤ (d₀ + 2) h − λ_∞(x, β) − Σ_(p ∈ S) λ_p(x, α_p) + K₂`, with
+   `K₂ = K_∞ + log L(G) + Σ_(p ∈ S) (log p + K_p)`.
 4. *Error function.* `AbcConjectureWithError ψ` and monotonicity give
-   `H(a, b, c) ≤ log rad(abc) + ψ(d₀ h + K₁)`, so
-   `λ(s/t, α) ≤ 2h + ψ(d₀ h + K₁) + K₀ + K₂`.
+   `H(a, b, c) ≤ log rad(abc) + ψ(d₀ h + K₁)`, so with step 2 the left side of the claim is at
+   most `2h + ψ(d₀ h + K₁) + K₀ + K₂`.
 5. *The constant `d`.* Put `d = d₀ + 1`. When `h ≥ K₁`, `d₀ h + K₁ ≤ d h`, so
    `ψ(d₀ h + K₁) ≤ ψ(d h)`. The coprime pairs with `t > 0` and `h < K₁` are finitely many, as
-   are the exceptional points; on these `λ` is finite since `s/t ≠ α`, and `ψ(d h) ≥ ψ(0)` since
-   `h ≥ 0`. Enlarging the constant to cover them gives `K`.
+   are the exceptional points; on these the left side takes finitely many values, and
+   `ψ(d h) ≥ ψ(0)` since `h ≥ 0`. Enlarging the constant to cover them gives `K`. So `d`
+   depends only on `β` and the `α_p`, through `F` and §1.2, and `K` also on `ψ`.
 
 ### Examples
 
-For `α = √2`, `F = X² − 2Y²` and the triple of §1.2 is `A = 2Y² − X²`, `B = X²`, `D = 2`, so the
-abc triples of the route are `(2t² − s², s², 2t²)` divided by their gcd.
+For `β = √2`, `F = X² − 2Y²` and the triple of §1.2 is `A = 2Y² − X²`, `B = X²`, `D = 2`, so the
+abc triples of the route are `(2t² − s², s², 2t²)` divided by their gcd. The same triples serve
+for `S = {7}` and the `7`-adic square root of `2`, which has the same minimal polynomial.
 
 ### Dependencies
 
@@ -420,8 +485,9 @@ Tau Ceti's height comparison.
 **Owned here.** The equality case of Mason–Stothers for Belyi polynomials (§1.1); the Belyi
 triple of a separable form (§1.2); the truncated counting function of a binary form and the
 Form-abc inequality (§2.1); the three-point equivalence (§2.2); Langevin's theorem (§2.3); the
-Brownawell–Masser example (§2.4); the abc conjecture with an error function (§3.1); the distance
-lemma (§3.2); Roth's inequality with a type (§3.3).
+Brownawell–Masser example (§2.4); the abc conjecture with an error function (§3.1); the
+`p`-adic closeness and the distance lemmas at infinity and at a prime (§3.2); Roth's inequality
+with a type at finitely many places (§3.3).
 
 **Stated elsewhere and used.** The abc conjecture, its form for positive integers and its
 finiteness form are Tau Ceti's `TauCeti.AbcConjecture`, `TauCeti.abcConjecture_iff_nat` and
@@ -435,15 +501,15 @@ PolynomialRemainderSequencesAndResultants §5.1. Roth's theorem for real algebra
 Tau Ceti's `IsAlgebraic.finite_setOfPred_abs_sub_le_mulHeight₁_rpow_neg`.
 
 **Not treated here.** Vojta's general conjecture, in its untruncated form, is stated by
-HeightsRationalPointsAndObstructions §6.5. The Frey curve and the passage between the abc and
-Szpiro conjectures belong to EllipticCurves, Layer 8, and to Tau Ceti. Mordell's conjecture is
-stated unconditionally by HeightsRationalPointsAndObstructions §§4.6 and 6.4; its deduction
-from the abc conjecture over number fields needs heights on curves and the abc conjecture over
-number fields, neither of which is stated here. The places of Theorem 4.3 of van Frankenhuysen
-other than the archimedean one are left out: the sum over a finite set of primes `p` of the
-closeness to points of `ℚ̄_p` has no carrier at the pins that avoids a local instance
-`Fact p.Prime` for each index, so §3.3 keeps the place at infinity, the case written out on
-pp. 62–63 of the source.
+HeightsRationalPointsAndObstructions §6.5. The Frey curve and the passage between the abc and Szpiro
+conjectures belong to EllipticCurves, Layer 8, and to Tau Ceti. Mordell's conjecture is stated
+unconditionally by HeightsRationalPointsAndObstructions §§4.6 and 6.4; its deduction from the abc
+conjecture over number fields needs heights on curves and the abc conjecture over number fields,
+neither of which is stated here. Theorem 4.3 of van Frankenhuysen also allows the point `∞` at a
+place. The change of variable `x ↦ 1/(x − c)`, for an integer `c` different from the rational points
+among `β` and the `α_p`, sends `∞` to `0`, sends reduced fractions other than `c` to reduced
+fractions, and changes the height and each closeness by bounded amounts; so those cases follow from
+§3.3 with a larger `d`, and are not stated separately.
 
 **Prior formalization.** A search of public Lean repositories found no formalization of the
 targets here. Neighbouring work, none of it a dependency: the explicit forms of the abc
@@ -472,6 +538,13 @@ at commit `704d409a167f1834d9c4b31e8c03bba27373ed83`.
   tuple by a nonzero scalar does not change its height. Used in §§2.3, 3.3.
 - `Int.emultiplicity_pow_sub_pow` (`Mathlib/NumberTheory/Multiplicity.lean`): lifting the
   exponent at an odd prime. Used in a Check of §3.1.
+- `PadicAlgCl`, `PadicAlgCl.norm_extends` and `PadicAlgCl.isNonarchimedean`
+  (`Mathlib/NumberTheory/Padics/Complex.lean`): for `[Fact p.Prime]`, an algebraic closure of
+  `ℚ_p` with a norm extending the norm of `ℚ_p`, and that norm is ultrametric. Used in §§3.2,
+  3.3.
+- `Padic.eq_padicNorm` and `Padic.norm_int_le_one`
+  (`Mathlib/NumberTheory/Padics/PadicNumbers.lean`): the norm of a rational in `ℚ_p` is its
+  `p`-adic norm, and integers have norm at most `1`. Used in §3.2.
 
 ### From Tau Ceti
 
@@ -494,11 +567,18 @@ at commit `704d409a167f1834d9c4b31e8c03bba27373ed83`.
 
 - §10.3, polynomial Belyification over `ℚ`: every finite `S ⊂ ℙ¹(ℚ̄)` containing `∞` is sent
   into `{0, 1, ∞}` by a nonconstant `q ∈ ℚ[x]` whose branch values lie in `{0, 1, ∞}`. Used in
-  §1.2, through its Tau Ceti implementation above.
+  §1.2 only through its Tau Ceti implementation above, which the *Needs:* line names.
+
+### From TauCetiRoadmap.HeightsRationalPointsAndObstructions
+
+- §0.15, morphisms to projective space: forms of degree `d` without common zero give
+  `h(f(x)) = d h(x) + O(1)`. Used in §§2.3, 3.3 only through its Tau Ceti implementation
+  `Height.exists_logHeight_eval_ge_of_zeroLocus` above, which the *Needs:* lines name.
 
 ## References
 
-- N. Billerey, *Une forme générale de la conjecture abc*, note, 6 August 2009, Proposition 1.2,
+- N. Billerey, with the help of M. Pégourié-Gonnard, *Une forme générale de la conjecture abc*,
+  note, 6 August 2009, Proposition 1.2,
   Proposition 1.7, Lemmes 1.6, 1.8, 1.9;
   [author's page](https://lmbp.uca.fr/~billerey/Miscellaneous/abc_formes_homogenes.pdf).
 - W. D. Brownawell and D. W. Masser, *Vanishing sums in function fields*, Math. Proc. Cambridge
@@ -510,7 +590,7 @@ at commit `704d409a167f1834d9c4b31e8c03bba27373ed83`.
   formes de la conjecture (abc)*, J. Théor. Nombres Bordeaux 11 (1999), 91–109, §2 and §4,
   Théorème 8; [Numdam](https://www.numdam.org/item/JTNB_1999__11_1_91_0).
 - M. van Frankenhuysen, *The ABC conjecture implies Roth's theorem and Mordell's conjecture*,
-  Matemática Contemporânea 16 (1999), 45–72, §2.4, Theorem 4.3, §6.4, Lemma 6.2;
+  Matemática Contemporânea 16 (1999), 45–72, §§2.2, 2.4, Theorems 4.2–4.3, §6.4, Lemma 6.2;
   [journal archive](https://mat.unb.br/~matcont/16_4.pdf).
 - P. Vojta, *Diophantine approximation and Nevanlinna theory*, in *Arithmetic Geometry*
   (Cetraro, 2007), Lecture Notes in Mathematics 2009, Springer, 2011, Definition 22.4,
