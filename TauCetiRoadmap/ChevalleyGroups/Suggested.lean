@@ -75,7 +75,7 @@ Not statable at the pins, so not stated here:
   lattice and a weight basis, with a torus whose character lattice is `Λ(D)`, and neither is at the
   pins; only its case from `G_sc(t)` to the Geck carrier is stated here;
 * the exceptional isogenies as morphisms of `𝔽_p`-group schemes (`README.md`, Layer 7): the
-  statement there is that ReductiveGroups §9B's endomorphism of `G_sc(t)` over `𝔽_p` agrees on
+  statement there is that ReductiveGroups §9B.9's endomorphism of `G_sc(t)` over `𝔽_p` agrees on
   points with the endomorphism of §5.4, and the pins define neither map on this carrier; §5.4 is
   stated here only as the existence of such an endomorphism.
 -/

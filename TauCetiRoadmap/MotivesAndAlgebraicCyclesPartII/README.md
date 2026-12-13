@@ -149,7 +149,7 @@ Prove that the arc-topos, the category of sheaves of sets on the arc-site, satis
 
 Route: by the finite-subfamily criterion of §0.2, an epimorphism is detected after passing to geometric Banach points; lift a countable tower of covers successively along field extensions and complete the union of the resulting tower of fields, which gives a simultaneous lift. The Postnikov consequence is the theorem that a replete topos has a Postnikov complete hypercomplete ∞-topos; left completeness of the derived category of abelian sheaves (EnhancedDerivedSheaves §E2.3) does not give the space-valued statement.
 
-*Needs:* §§0.2, 0.5; Tau Ceti `TauCeti.IsReplete`; EnhancedDerivedSheaves §§E2.1, E2.3, E2.7 and the replete Postnikov theorem (gap:replete-postnikov).
+*Needs:* §§0.2, 0.5; Tau Ceti `TauCeti.IsReplete`; EnhancedDerivedSheaves §§E2.1, E2.3, E2.7 and E2.9 (the replete Postnikov theorem).
 
 ### 0.8 Affine spaces, schemes and analytic spaces as arc-stacks
 
@@ -185,7 +185,7 @@ Let `A = ℂ × ℂ` with the maximum norm. Its spectrum consists of two points,
 
 ### Dependencies
 
-TropicalAndBerkovichArithmetic Layers 0–1; EnhancedDerivedSheaves §§E2.1–E2.7, E3.4, E5:presentability.4; PerfectoidSpaces §P2.13; DiamondsAndVStacks §§D0.23, D2.7; Mathlib `CategoryTheory.GrothendieckTopology`, `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.LocallyOfFinitePresentation`, `AlgebraicGeometry.Proj`; Tau Ceti `TauCeti.SymmetricAlgebra.projToSpec`, `TauCeti.AlgebraicGeometry.projectiveLine`, `TauCeti.puncturedAffineSpace`, `TauCeti.IsReplete`; gap replete-postnikov.
+TropicalAndBerkovichArithmetic Layers 0–1; EnhancedDerivedSheaves §§E2.1–E2.7, E2.9, E3.4, E5:presentability.4; PerfectoidSpaces §P2.13; DiamondsAndVStacks §§D0.23, D2.7; Mathlib `CategoryTheory.GrothendieckTopology`, `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.LocallyOfFinitePresentation`, `AlgebraicGeometry.Proj`; Tau Ceti `TauCeti.SymmetricAlgebra.projToSpec`, `TauCeti.AlgebraicGeometry.projectiveLine`, `TauCeti.puncturedAffineSpace`, `TauCeti.IsReplete`.
 
 ## Layer 1: Finitary sheaves and proper base change
 
@@ -1485,7 +1485,7 @@ AlgebraicKTheory §4.3 (`HasCoveringDimensionLE X d`: every open cover of the to
 
 §E0.4 (stable ∞-categories), §E1.3 (the enhanced derived category of module sheaves on a site), §E2.1–E2.3 (replete topoi, derived limits, Postnikov completion and left completeness), §E2.4 (`postnikov_converges_of_finiteDimension`), §E2.6 (hypercovers and descent), §E2.7 (`spaceSheaves`, `hypercompleteSpaceSheaves`, `spacePostnikovTower`), §E3.2 (representability, adjoints and accessible localizations), §E3.4 (`cutoffRightAdjoint_compat`, `ringedDiagramDerived`, `coherentMate`), §E5:abstract.1–5 (symmetric monoidal ∞-categories, algebras and modules, monoidal localizations, stable monoidal structures and the small Verdier quotient, `barrBeckLurie`), §E5:presentability.2 (`presentableTensor`, `categoricalModuleBaseChange`, `tensorInversion`, `spectra`), §E5:presentability.3 (`indVerdierLocalization`), §E5:presentability.4 (`IsCompactMorphism`, `IsDualizablePresentable`, `dualizable_filteredColimit`, `IsTraceClass`, `IsRigid`), Layer E5:descent (`IsDescendable`, `moduleDescent`), §E5:animation.1 (`nonabelianDerived`, `animationExtension`).
 
-What EnhancedDerivedSheaves must provide (gap:replete-postnikov): for a replete topos (one satisfying Tau Ceti's `TauCeti.IsReplete`), the hypercomplete ∞-topos of sheaves of spaces on it is Postnikov complete (§E2.7).
+§E2.9 (`IsReplete.spacePostnikovComplete`) supplies that for a replete topos (one satisfying Tau Ceti's `TauCeti.IsReplete`) the hypercomplete ∞-topos of sheaves of spaces on it (§E2.7) is Postnikov complete.
 
 What EnhancedDerivedSheaves must provide (gap:compact-hausdorff-dimension): for a compact Hausdorff space of covering dimension at most `d` (AlgebraicKTheory §4.3), the sheaf cohomology of every abelian sheaf vanishes above degree `d` and the ∞-topos of sheaves of spaces is Postnikov complete (§E2.4).
 

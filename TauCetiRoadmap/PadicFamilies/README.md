@@ -972,7 +972,7 @@ For a normalized ordinary eigenform `f`, the specialization of its `Λ`-adic `q`
 
 ### Dependencies
 
-Layer 0a provides the ordinary projector, exactness and compact module operations. `IntegralIwasawaTheory`, §9.0, supplies the shared rational ordinary towers, `rationalOrdinaryControl` and normalized ordinary Eisenstein family; §§5.0 and 6.3 supply the canonical analytic normalization. Sections 0.7–0.13 transport those maps, retain the independent weight-two rank proof and compare the broader character families. Classical forms and full Hecke eigenproperties come from `ModularForms`, Layers 4 and 8G, and the existing Tau Ceti classical carriers. `ModularCurvesPartII`, §§3–5, 7, 13–17, supplies the ordinary elliptic geometry, cohomology and `q`-expansion comparisons; the Igusa and weight-two rank comparisons are targets here. `PadicMeasuresIwasawaAlgebras`, §§1 and 5.2, supplies `Λ`, its complete topology and topological Nakayama; `DirichletPadicLFunctions`, §§1.6 and 5.4–5.9, supplies the full-character arithmetic Eisenstein constants, measures and interpolation used by §0.12. The compact Nakayama argument uses the completeness and finite-residue hypotheses stated in §0.16.
+Layer 0a provides the ordinary projector, exactness and compact module operations. `IntegralIwasawaTheory`, §9.0, supplies the shared rational ordinary towers, `rationalOrdinaryControl` and normalized ordinary Eisenstein family; IntegralIwasawaTheory §§5.0 and 6.3 supply the canonical analytic normalization. Sections 0.7–0.13 transport those maps, retain the independent weight-two rank proof and compare the broader character families. Classical forms and full Hecke eigenproperties come from `ModularForms`, Layer 4 and §8.2, and the existing Tau Ceti classical carriers. `ModularCurvesPartII`, §§3–5, 7, 13–17, supplies the ordinary elliptic geometry, cohomology and `q`-expansion comparisons; the Igusa and weight-two rank comparisons are targets here. `PadicMeasuresIwasawaAlgebras`, §§1 and 5.2, supplies `Λ`, its complete topology and topological Nakayama; `DirichletPadicLFunctions`, §§1.6 and 5.4–5.9, supplies the full-character arithmetic Eisenstein constants, measures and interpolation used by §0.12. The compact Nakayama argument uses the completeness and finite-residue hypotheses stated in §0.16.
 
 ## Layer 1: Integral period modules and family measures
 
@@ -1180,7 +1180,7 @@ Use `SerreWeightAndLevelOptimisation` §2.13 for tame-conductor descent and its 
 - If the local representation is split unramified with two distinct characters, interchanging the quotient changes the prescribed residual `U_p` eigenvalue. A witness for one ordering does not discharge the other.
 - At `p=3` the coefficient field and characteristic-zero character may change while the residual identification and ordered ordinary quotient remain fixed.
 
-*Needs:* `SerreWeightAndLevelOptimisation`, §§2.13, 3.1, 3.5–3.7 and Layer 4; `AlgebraicModularFormsAndSerreWeights`, R15.5 (eigenvalue lifting); `ModularForms`, Layer 4.
+*Needs:* `SerreWeightAndLevelOptimisation`, §§2.13, 3.1, 3.5–3.7 and Layer 4; `AlgebraicModularFormsAndSerreWeights`, Layer 5 (eigenvalue lifting); `ModularForms`, Layer 4.
 
 ### 1.9 The reduced Hida algebra `T_Σ` of a residual representation and its branches
 
@@ -1959,7 +1959,7 @@ Construct the preferred Eisenstein representation as the extension `0→χ₁→
 - At each good prime `ℓ`, its trace is `χ₁(Frob_ℓ)+χ₂(Frob_ℓ)=a_ℓ(f)` and its determinant is their product; these identities alone do not determine the extension.
 - Distinct `α,β` give two different Frobenius lines. Their existence does not split the filtered crystalline representation, and global nonsplitting does not preclude local splitting.
 
-This uses `AlgebraicModularFormsAndSerreWeights`, §R15.5A.2; `SelmerIwasawaCohomology`, §§2.2 and 4.9–4.12; `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.P2–R07.P5.
+This uses `AlgebraicModularFormsAndSerreWeights`, §6.2; `SelmerIwasawaCohomology`, §§2.2 and 4.9–4.12; `FiniteFlatGroupsAndIntegralPadicHodgeTheory`, §§R07.P2–R07.P5.
 
 **3.1 Critical-slope, critical and `θ`-critical refinements.** For cuspidal forms use the supplied criticality and theta-criticality predicates of `ModularSymbolsPadicLFunctions`, §3.0, transported through §2.7a and the forms comparison of §2.10. The predicates below extend those carriers to the stated Eisenstein domain.
 
@@ -2993,7 +2993,7 @@ The shared complex algebra used in §0a.0 has the following suppliers.
 
 ### From modular and Galois roadmaps
 
-AlgebraicModularFormsAndSerreWeights §R15.5A.2 supplies the classical
+AlgebraicModularFormsAndSerreWeights §6.2 supplies the classical
 higher-weight Galois attachment used in §3.0. Its R15.5 supplies the
 eigenvalue lifting used in §1.8a.
 

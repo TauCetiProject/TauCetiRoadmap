@@ -161,7 +161,7 @@ K2SymbolsBrauer §§6.4, 6.7–6.9.
 ### 0.1 Rational auxiliary independence
 
 For `N ≥ 3` work on the fine full-level curve over `ℤ[1/N]` with universal ordered
-basis `(e₁,e₂)` (`ModularCurves` §5B) and a nonzero torsion pair `(α,β)` of order
+basis `(e₁,e₂)` (`ModularCurves` §5.2) and a nonzero torsion pair `(α,β)` of order
 dividing N, written `(α,β) = (a/N, b/N)` with `a, b ∈ ℤ/N`. For c ≥ 2 prime to six and to
 the order of `(α,β)`, the smoothed unit `c-g_(α,β)` is the pullback of the normalized theta
 unit `c-θ` of §0.0 along the torsion section `ae₁ + be₂` (Kato 1.4, pp. 122–123), which is well defined
@@ -224,7 +224,7 @@ consequence of the linear formula.
   rejects it (the constant has order 0, the `c = 5` level-four unit order `−4`).
 
 *Needs:* §0.0 (theta unit, its uniqueness, smoothed Siegel
-units); `ModularCurves` §§2A, 5B; `ModularCurvesPartII` §§3.14, 8.1–8.5; Mathlib
+units); `ModularCurves` §§2.1, 5.2; `ModularCurvesPartII` §§3.14, 8.1–8.5; Mathlib
 `Units.map` and ℚ-module operations.
 
 ### 0.2 Galois action and two-coordinate distribution
@@ -265,7 +265,7 @@ second-coordinate roots only.
 - `A = 1` gives the one-element fiber; `A = 0` is excluded, its fiber not being
   the finite isogeny fiber of the theorem.
 
-*Needs:* 0.1; §0.0; `ModularCurves` §5B;
+*Needs:* 0.1; §0.0; `ModularCurves` §5.2;
 `ModularCurvesPartII` §§5.12, 5.15.
 
 ### 0.3 Analytic product, cusp order and integral descent
@@ -375,7 +375,7 @@ square in the product exponent.
 
 ### Dependencies
 
-§0.0; `ModularCurves` §§2A, 5B; `ModularCurvesPartII` §§3.14–3.15,
+§0.0; `ModularCurves` §§2.1, 5.2; `ModularCurvesPartII` §§3.14–3.15,
 4.5, 4.8, 5.8(c), 5.11–5.12, 5.15, 6.1–6.2, 8.1–8.5, 9.1. Mathlib units, matrices,
 ℚ-modules and the upper half-plane.
 
@@ -1782,7 +1782,7 @@ with coefficients in `(ℤ/4)²`, so the vanishing is not used there); and `E(�
 (Rubin Corollary III.5.6 and its proof, p. 49).
 
 Both image assertions are read on the cyclotomic kernel through the Weil pairing
-(`ModularCurves` §2E), which identifies `det ρ_(E,p)` with the cyclotomic character, so
+(`ModularCurves` §2.5), which identifies `det ρ_(E,p)` with the cyclotomic character, so
 `G_(ℚ(μ_(p^∞))) = ρ_(E,p)^(−1)(SL₂(ℤ_p))`: the openness at p says that the image of the
 cyclotomic kernel is open in `SL₂(ℤ_p)`, and the surjectivity says that it is all of
 `SL₂(ℤ_p)` for all but finitely many p. The modularity theorem attaches E to a weight-two
@@ -1807,7 +1807,7 @@ then clause (1) of ribetMomoseOpenImage and integralImage_almostAll (4.1) at the
   integer multiplications of degree one, so the non-CM hypothesis fails as it must.
 
 *Needs:* §4.1; `NoncommutativeAndEquivariantIwasawa` §4.0;
-`ModularCurves` §2E; `EllipticCurves` Layers 4 and 6; `EllipticCurveModularity` R29.4–R29.6.
+`ModularCurves` §2.5; `EllipticCurves` Layers 4 and 6; `EllipticCurveModularity` R29.4–R29.6.
 
 ### Examples
 
@@ -1827,7 +1827,7 @@ Layer 2; §4.2b; `AutomorphicGaloisRepresentations` §§1.5–1.6, 4.8,
 `GL2AutomorphicRepresentationsAndTransfer` §R16.5.3; `EulerSystemsAndKolyvaginSystems` §§2.5, 8.2–8.3,
 8.6–8.7, 8.16, 8.37–8.38; `SelmerIwasawaCohomology` §§3.0–3.2, 3.5–3.7, 3.13, 3.15;
 `ArithmeticGaloisDuality` §§R02.1.2, R02.4.2–R02.4.4; `PadicMeasuresIwasawaAlgebras`
-§§4.1–4.3; `ModularCurves` §2E; `EllipticCurves` Layers 4 and 6;
+§§4.1–4.3; `ModularCurves` §2.5; `EllipticCurves` Layers 4 and 6;
 `NoncommutativeAndEquivariantIwasawa` §4.0.
 
 ## Layer 5: canonical zeta morphisms
@@ -3256,10 +3256,10 @@ the diamond law for v_ζ after adjoining ζ, used with ModularForms §10D
 in §3.3’s descent calculation.
 
 From `ModularCurves`: relative effective Cartier divisors (§0A), multiplication
-maps as finite locally free isogenies with their degree (§2A), Picard duality
-(§2D), the integral Weil pairing with Cartier–Nishi duality (§2E), and the fine
+maps as finite locally free isogenies with their degree (§2.1), Picard duality
+(§2.4), the integral Weil pairing with Cartier–Nishi duality (§2.5), and the fine
 full-level moduli `Y_full(N)` over `ℤ[1/N]` for `N ≥ 3` with its determinant map
-(§5B). From `ModularCurvesPartII`: analytic uniformization of full and
+(§5.2). From `ModularCurvesPartII`: analytic uniformization of full and
 congruence levels and its compatibility with level maps, classical left multiplication and adjugate right
 actions on the column frame `(τ/N,1/N)ᵗ`
 (§§3.13–3.14, 4.5); finite locally free level maps, the normalizer action and
