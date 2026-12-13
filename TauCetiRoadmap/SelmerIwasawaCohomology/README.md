@@ -1872,7 +1872,7 @@ Prove this as follows. `D\G_K/G_F↔S` by `DgG_F↦g^{−1}Q₀`. Partition loca
 
 This is how infinite-level local conditions are defined: as limits of semilocal conditions, not as conditions over a 'completion' of `K_∞`.
 
-*Needs:* §3.1 (Iwasawa cohomology); ArithmeticGaloisDuality §R02.2.3 (*Restriction and corestriction descent for finite index*); TauCetiRoadmap.ProfiniteCohomology Layer 7 (closed-subgroup coinduction); Layer 10 (all-degree Shapiro); Tau Ceti `TauCeti.ContinuousCohomology.shapiroIso`.
+*Needs:* §3.1 (Iwasawa cohomology); ArithmeticGaloisDuality §R02.2.3 (*Restriction and corestriction descent for finite index*); TauCetiRoadmap.ProfiniteCohomology Layer 7 (closed-subgroup coinduction); ProfiniteCohomology Layer 10 (all-degree Shapiro); Tau Ceti `TauCeti.ContinuousCohomology.shapiroIso`.
 
 ### 3.7 Twisting Iwasawa cohomology
 
