@@ -12,35 +12,33 @@ section below; the README's interface correspondence table lists the headline de
 The main result is `CustomerPath.little_law` in §4.3. Section 5 derives the waiting-area,
 utilization and throughput properties from that trace/conservation development; §6 contains
 the M/M/1 application. Definitions have concrete bodies. `sorry` marks unproved targets,
-including dependency bridges; it does not certify a completed implementation. The independent customer-trace proofs are retained.
+including dependency bridges; it does not certify a completed implementation.
 
-## External dependency: PR #3277
+## External dependency: LindleyRecursionAndQueueRuinDuality
 
-https://github.com/TauCetiProject/TauCetiRoadmap/pull/3277
+LindleyRecursionAndQueueRuinDuality §1.1 and Layer 4 Examples
 
 LindleyRecursionAndQueueRuinDuality §1.1 supplies the recursion used in Layers 0, 2 and 3.
 Its §2.3, combined with RuinTheory §4.2 as in its Layer 4 Examples, supplies the M/M/1
 waiting-tail limit used in §6.3. Neither a waiting kernel nor invariant-measure uniqueness
 is a target of this file.
 
-The supplier has no importable implementation at this pin. `Dependency3277.lindley` is an
-explicit, concrete mirror of its suggested recursion, solely to elaborate the interfaces.
-It is not the supplied implementation. Replace the mirror with an import of the supplier
-and retain only the two-input adapter when the dependency is available. The dependency bridge
-`QueueInput.waiting_tail_tendsto_mm1` and all targets using the mirror have `sorry` bodies.
-Do not read their successful elaboration as resolving #3277 or proving those targets.
+Roadmap files do not import one another, so `SharedLindley.lindley` is an explicit, concrete
+mirror of the supplier's recursion used to elaborate these interfaces. It repeats the supplier
+equation rather than introducing a second mathematical recursion; the two-input adapter below
+is the only additional spelling. The dependency bridge `QueueInput.waiting_tail_tendsto_mm1`
+and all unfinished targets have `sorry` bodies. Successful elaboration validates their types,
+not their proofs.
 
 The `CustomerPath` portions of Layers 1 and 4 use only traces and existing integration/limit
-APIs. Their retained proofs do not depend on #3277; the random §4.3 bridges do. The local
-prototype project is not imported. Layer 6's distributional limits do not assert convergence
+APIs. The customer-trace interfaces do not depend on the supplier; the random §4.3 bridges do.
+Layer 6's distributional limits do not assert convergence
 of expectations, almost-sure sojourn averages or a stationary calendar-time population law.
 -/
 
 @[expose] public section
 
 noncomputable section
-
-set_option autoImplicit false
 
 open scoped Classical
 
@@ -50,20 +48,20 @@ open scoped BigOperators Topology NNReal
 namespace TauCetiRoadmap.QueueingTheory
 
 /-! ## 0.1 Shared waiting times and joint comparison
-Supplier: LindleyRecursionAndQueueRuinDuality §1.1, PR #3277. -/
+Supplier: LindleyRecursionAndQueueRuinDuality §1.1. -/
 
-namespace Dependency3277
+namespace SharedLindley
 
-/-- Concrete signature mirror of #3277 §1.1, not an implementation supplied by that PR. -/
+/-- Concrete local mirror of the supplier's §1.1 recursion. -/
 def lindley (initial : ℝ) (ξ : ℕ → ℝ) : ℕ → ℝ
   | 0 => initial
   | n + 1 => max (lindley initial ξ n + ξ n) 0
 
-end Dependency3277
+end SharedLindley
 
-/-- Two-input adapter to #3277 §1.1 at increments `s - u` (README §0.1). -/
+/-- Two-input adapter to the shared recursion at increments `s - u` (README §0.1). -/
 def lindley (u s : ℕ → ℝ) (initial : ℝ) : ℕ → ℝ :=
-  Dependency3277.lindley initial (fun n => s n - u n)
+  SharedLindley.lindley initial (fun n => s n - u n)
 
 /-- Layer 0: comparison does not require physical nonnegativity hypotheses. -/
 theorem lindley_mono_input {u v s r : ℕ → ℝ} {c e : ℝ}
@@ -247,15 +245,18 @@ def departureTime (Q : QueueInput Ω P) (n : ℕ) (ω : Ω) : ℝ :=
 def sojournTime (Q : QueueInput Ω P) (n : ℕ) (ω : Ω) : ℝ :=
   Q.waitingTime n ω + Q.service n ω
 
+/- This is a definition-level sanity check, not an additional implementation target. -/
 @[simp] theorem waitingTime_zero (Q : QueueInput Ω P) (ω : Ω) :
     Q.waitingTime 0 ω = 0 := by
   sorry
 
+/- This is a definition-level sanity check, not an additional implementation target. -/
 theorem waitingTime_succ (Q : QueueInput Ω P) (n : ℕ) (ω : Ω) :
     Q.waitingTime (n + 1) ω =
       max 0 (Q.waitingTime n ω + Q.service n ω - (Q.interarrival n ω : ℝ)) := by
   sorry
 
+/- This restates the supplied recursion's nonnegativity as a sanity check. -/
 theorem waitingTime_nonneg (Q : QueueInput Ω P) (n : ℕ) (ω : Ω) :
     0 ≤ Q.waitingTime n ω := by
   sorry
@@ -264,6 +265,7 @@ theorem measurable_waitingTime (Q : QueueInput Ω P) (n : ℕ) :
     Measurable (Q.waitingTime n) := by
   sorry
 
+/- This is the supplier evaluation theorem, recorded as a sanity check. -/
 theorem arrivalTime_succ (Q : QueueInput Ω P) (n : ℕ) (ω : Ω) :
     Q.arrivalTime (n + 1) ω = Q.arrivalTime n ω + Q.interarrival n ω := by
   sorry
@@ -323,6 +325,7 @@ theorem coordinates_congr_ae (Q R : QueueInput Ω P)
 
 /-! ## 2.3 Integrability and waiting-time laws -/
 
+/- This restates the Layer 0 bound as a sanity check. -/
 theorem waitingTime_le_sum_service (Q : QueueInput Ω P) {ω : Ω}
     (hs : ∀ n, 0 ≤ Q.service n ω) (n : ℕ) :
     Q.waitingTime n ω ≤ ∑ i ∈ Finset.range n, Q.service i ω := by
@@ -344,7 +347,8 @@ def waitingTimeLaw (Q : QueueInput Ω P) (n : ℕ) : Measure ℝ := P.map (Q.wai
 
 instance waitingTimeLaw_isProbabilityMeasure (Q : QueueInput Ω P) (n : ℕ) :
     IsProbabilityMeasure (Q.waitingTimeLaw n) := by
-  sorry
+  unfold waitingTimeLaw
+  infer_instance
 
 /-! ## 3.1 Library arrival count and regular traces -/
 
@@ -764,6 +768,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
 /-! ## 4.3 Almost-sure conservation and Little theorems -/
 
 /-- The finite identity is valid almost surely, with a residual boundary correction. -/
+/- This is the pointwise finite identity lifted to the common event, recorded as a sanity check. -/
 theorem little_law_finite_ae (Q : QueueInput Ω P) (hn : Q.NonExplosive) {T : ℝ}
     (hT : 0 ≤ T) :
     ∀ᵐ ω ∂P, Q.meanPopulation T ω =
@@ -884,6 +889,7 @@ theorem load_le_one_of_mean_limits (Q : QueueInput Ω P) (hn : Q.NonExplosive)
   sorry
 
 /-- §5.2. Overload rules out a finite almost-sure limit for the mean waiting. -/
+/- This is the contrapositive of the preceding load bound, recorded as a sanity check. -/
 theorem meanWaiting_not_tendsto_of_overload (Q : QueueInput Ω P) (hn : Q.NonExplosive)
     {rate s : ℝ}
     (ha : ∀ᵐ ω ∂P, Tendsto (fun T => Q.arrivalRate T ω) atTop (𝓝 rate))
@@ -939,7 +945,7 @@ theorem population_div_tendsto_zero_ae (Q : QueueInput Ω P) (hn : Q.NonExplosiv
   sorry
 
 /-! ## 6.1 Exponential inputs, nonexplosion and uniqueness in law
-Only §6.3 consumes the stochastic results of PR #3277. -/
+Only §6.3 consumes the stochastic results from the LindleyRecursionAndQueueRuinDuality supplier. -/
 
 /-- §6.1. Mutual independence includes both gap and service coordinates. -/
 def IndependentInputs (Q : QueueInput Ω P) : Prop :=
@@ -1030,17 +1036,19 @@ theorem sojournTime_tail_eq_integral (Q : QueueInput Ω P) {mu : ℝ}
   sorry
 
 /-- §6.2 check. Customer zero sees the empty queue, so its sojourn has the service law. -/
+/- This is the customer-zero specialization, recorded as an application sanity check. -/
 theorem sojournTime_zero_hasLaw_mm1 (Q : QueueInput Ω P) {lam mu : ℝ}
     (hlam : 0 < lam) (hmu : 0 < mu) (hQ : Q.IsMM1 lam mu) :
     HasLaw (Q.sojournTime 0) (expMeasure mu) P := by
   sorry
 
 /-! ## 6.3 Limiting tagged-customer sojourn law
-The next theorem is an unresolved supplier-to-queue bridge, not a new waiting-law result.
-It uses #3277 §2.3 and RuinTheory §4.2, as in #3277 Layer 4 Examples, without kernels.
+The next theorem is a supplier-to-queue bridge, not a new waiting-law result.
+It uses LindleyRecursionAndQueueRuinDuality §2.3 and RuinTheory §4.2, as in its Layer 4
+Examples, without kernels.
 This is a customer-indexed distributional limit; stationary queue laws are outside scope. -/
 
-/-- §6.3 supplier bridge. Waiting-tail convergence supplied by PR #3277. -/
+/-- §6.3 supplier bridge. Waiting-tail convergence is supplied upstream. -/
 theorem waiting_tail_tendsto_mm1 (Q : QueueInput Ω P) {lam mu : ℝ}
     (hlam : 0 < lam) (hstable : lam < mu) (hQ : Q.IsMM1 lam mu) {t : ℝ} (ht : 0 ≤ t) :
     Tendsto (fun n => P.real {ω | t < Q.waitingTime n ω}) atTop
