@@ -2251,7 +2251,7 @@ Compare the two-affine Cech complex with the flat-module Beauville-Laszlo sequen
 
 ### 6.14 Vector bundles on the relative curve are relative B-pairs (Kedlaya-Liu 8.9.6(b),(c))
 
-Consume PadicHodgeTheory §7.5, `RelativeBPair`, its finite-projective patching and exact tensor equivalence between unramified chartwise bundles and relative `B`-pairs. Retain the hypotheses of §6.11, with triples of finite projective modules over `R₁,R₂,R₃` from §6.12. Prove compatibility of relative B-pairs with modifications: under VectorBundlesAndIsocrystals §3.1 GAGA and §6.12’s period comparison, the supplied triple equivalence agrees with the all-`E` meromorphic modification gluing of §§6.7–6.9. This comparison includes arrows, tensor products, short exact sequences and pullback.
+Consume PadicHodgeTheory §7.5, its relative `B`-pairs, finite-projective patching and exact tensor equivalence between unramified chartwise bundles and relative `B`-pairs. Retain the hypotheses of §6.11, with triples of finite projective modules over `R₁,R₂,R₃` from §6.12. Prove compatibility of relative B-pairs with modifications: under VectorBundlesAndIsocrystals §3.1 GAGA and §6.12’s period comparison, the supplied triple equivalence agrees with the all-`E` meromorphic modification gluing of §§6.7–6.9. This comparison includes arrows, tensor products, short exact sequences and pullback.
 
 **Checks.**
 
@@ -2261,7 +2261,7 @@ Consume PadicHodgeTheory §7.5, `RelativeBPair`, its finite-projective patching 
 
 ([KL I](https://arxiv.org/abs/1301.0792) Theorem 8.9.6(b),(c), p. 188; [Caraiani–Scholze](https://arxiv.org/abs/1511.02418v1) Theorem 3.5.1, printed p. 33.)
 
-*Needs:* PadicHodgeTheory §7.5/RelativeBPair; [§6.12](#612-the-relative-period-rings-b_ea-b_dra-b_dra-kedlaya-liu-894); [§6.7](#67-beauville-laszlo-gluing-on-the-relative-curve-modifications-are-b-lattices); [§6.9](#69-the-gluing-is-an-exact-tensor-equivalence-and-commutes-with-base-change); VectorBundlesAndIsocrystals §3.1, “GAGA for the relative schematic curve”.
+*Needs:* PadicHodgeTheory §7.5 (relative `B`-pairs); [§6.12](#612-the-relative-period-rings-b_ea-b_dra-b_dra-kedlaya-liu-894); [§6.7](#67-beauville-laszlo-gluing-on-the-relative-curve-modifications-are-b-lattices); [§6.9](#69-the-gluing-is-an-exact-tensor-equivalence-and-commutes-with-base-change); VectorBundlesAndIsocrystals §3.1, “GAGA for the relative schematic curve”.
 
 ### 6.14a No-leg shtukas and normalized tail recovery
 
@@ -2277,7 +2277,7 @@ For `E=ℚ_p` and `C/ℚ_p` complete algebraically closed perfectoid, consume AI
 
 ([SW](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf) Proposition 12.3.5, printed p. 104; Corollary 12.4.1, printed p. 105.)
 
-*Needs:* AInfCohomology §AI.2.3, `AInf.Yan` and `AInf.integral_robba_frobenius_descent`; [§0.18](#018-integral-relative-period-domain); VectorBundlesAndIsocrystals §6.5, “Integral Frobenius and local-system comparison”; AdicSpacesPartIII R3.5.
+*Needs:* AInfCohomology §AI.2.3, *Boundary neighbourhoods and section rings of Y^an* and *Integral Robba Frobenius descent and no-leg shtukas*; [§0.18](#018-integral-relative-period-domain); VectorBundlesAndIsocrystals §6.5, “Integral Frobenius and local-system comparison”; AdicSpacesPartIII R3.5.
 
 ### 6.15 Lattices (T, Ξ) and modifications of trivial bundles (Scholze-Weinstein 12.4.6, 14.1.1)
 
@@ -2359,7 +2359,7 @@ Layers 0, 2, 3, 4, 5; AdicSpacesPartIII, R3.2/glueing-square; Mathlib TensorProd
 
 ### 7.0 Scheme and integral adic torsor comparison
 
-Prove the torsor–tensor dictionary. For a flat affine linear group scheme `G` over `O_E` (or a linear algebraic group over `E`) and a scheme over that base, geometric `G`-torsors, fppf `G`-torsors and exact tensor functors from finite-free representations to finite locally free modules are equivalent. For smooth `G` the torsors are étale locally trivial. Extend the `ℤ_p` scheme and analytic sousperfectoid dictionaries of VectorBundlesAndIsocrystals §6.7, “Integral group torsors and Frobenius”, to `O_E`, compatible with restrictions, base change and extension of structure group. This coefficient extension covers `𝒴` and the opens of the dotted product with `Spa O_E` used in §7.2. It is proved before modification gluing. Over `E` consume ReductiveGroups Layer 1's reconstruction and Tau Ceti's tensor-automorphism comparison; consume PadicHodgeTheory §5.5, `tensorIsomTorsor`, its two actions and inverse tensor descent over `E`-algebras, and glue these affine scheme comparisons. The integral extension uses finite-free `O_E` representations and reconstruction through the coordinate Hopf algebra, rather than field-valued semisimplicity.
+Prove the torsor–tensor dictionary. For a flat affine linear group scheme `G` over `O_E` (or a linear algebraic group over `E`) and a scheme over that base, geometric `G`-torsors, fppf `G`-torsors and exact tensor functors from finite-free representations to finite locally free modules are equivalent. For smooth `G` the torsors are étale locally trivial. Extend the `ℤ_p` scheme and analytic sousperfectoid dictionaries of VectorBundlesAndIsocrystals §6.7, “Integral group torsors and Frobenius”, to `O_E`, compatible with restrictions, base change and extension of structure group. This coefficient extension covers `𝒴` and the opens of the dotted product with `Spa O_E` used in §7.2. It is proved before modification gluing. Over `E` consume ReductiveGroups Layer 1's reconstruction and Tau Ceti's tensor-automorphism comparison; consume PadicHodgeTheory §5.5's tensor-isomorphism torsor, its two actions and inverse tensor descent over `E`-algebras, and glue these affine scheme comparisons. The integral extension uses finite-free `O_E` representations and reconstruction through the coordinate Hopf algebra, rather than field-valued semisimplicity.
 
 The API comprises associated bundles, tensor-isomorphism torsors, the three comparison functors and their inverse isomorphisms, pullback and change of structure group. Prove the faithful tensor-generator and closed-immersion restriction/subquotient criteria over `E`: faithful `V` has generator `V⊕V∨`. No such field criterion is applied to `O_E` without its integral proof.
 
@@ -2372,7 +2372,7 @@ The API comprises associated bundles, tensor-isomorphism torsors, the three comp
 
 ([SW](https://www.math.uni-bonn.de/people/scholze/Berkeley.pdf) Theorems 19.5.1–19.5.2, printed pp. 178–180; [FS](https://people.mpim-bonn.mpg.de/scholze/Geometrization.pdf) Definition/Proposition III.1.1 and coefficient-extension footnote, printed p. 88; [Deligne–Milne](https://www.jmilne.org/math/xnotes/tc2018.pdf) Propositions 2.20(b), 2.21(b), pp. 25–26.)
 
-*Needs:* PadicHodgeTheory §5.5/tensorIsomTorsor; ReductiveGroups Layer 1; SchemeAndStackFoundations §§1.15 and 2.3; VectorBundlesAndIsocrystals §6.7, “Integral group torsors and Frobenius”; DiamondsAndVStacks §D2.9/vector-bundles-across-pro-etale-and-v-sites; PerfectoidSpaces P3.17a.1–P3.17a.4; `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor`.
+*Needs:* PadicHodgeTheory §5.5, *Finite-type tensor-torsor comparison*; ReductiveGroups Layer 1; SchemeAndStackFoundations §§1.15 and 2.3; VectorBundlesAndIsocrystals §6.7, “Integral group torsors and Frobenius”; DiamondsAndVStacks §D2.9/vector-bundles-across-pro-etale-and-v-sites; PerfectoidSpaces P3.17a.1–P3.17a.4; `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor`.
 
 ### 7.1 Modifications of G-bundles at a relative Cartier divisor
 
@@ -2695,7 +2695,7 @@ PadicHodgeTheory §0.2, `bdRPlusAffinoid` and `filAffinoid`, supplies the mixed-
 
 VectorBundlesAndIsocrystals Layer 2, “The exact tensor isocrystal-to-bundle functor”, supplies the exact tensor arbitrary-rank isocrystal functor for perfectoid bases over the fixed `𝔽̄_q` with its coefficient embedding, compatible with multiplier `π^(−n)`; the standard cyclic bundles alone descend over `𝔽_q`. Its Layer 2 target “Annular Frobenius descent for bundles” supplies the Frobenius-bundle carrier; §1.18 proves the passage from generation on every compact interval to global sections over `R̃^∞` (KL I Lemma 6.1.4). Layer 3 supplies FS Theorem II.2.6, `U=X_S`, the global `Proj` map and tautological twists, the algebraic Cartier section and affine complement of KL I Lemma 8.9.3, and the two-affine cover for `B`-pair cohomology. Layer 5's FS Proposition II.1.21/Fargues Proposition 2.18 moduli properties require the late proper-base-change and smoothness inputs; they are not early curve prerequisites.
 
-VectorBundlesAndIsocrystals §6.5's “Integral Frobenius and local-system comparison” foundation supplies SW Theorem 12.3.4 independently of the gluing here. AInfCohomology §AI.2.3, `AInf.Yan` and `AInf.integral_robba_frobenius_descent`, supplies SW Proposition 12.3.5, p. 104: localization at the characteristic-`p` endpoint `x_{C♭}`, where `p=0` and `[ϖ]≠0`, identifies no-leg shtukas on `Y_[0,∞)` with integral Robba `φ`-modules. Section 6.14a proves SW Corollary 12.4.1, p. 105: the unique normalized `φ⁻¹`-equivariant meromorphic comparison from a one-leg shtuka with leg at `φ⁻¹(x_C)` to its no-leg model, inducing the prescribed identification at `x_{C♭}`, away from the forward orbit of `x_C`; its completed comparison determines the lattice and agrees with the specified-lattice recovery of AInfCohomology §AI.2.3, `BKF.reconstruct_modification`. Both comparisons include morphisms and scalar extension. Downstream shtuka moduli are not its foundation.
+VectorBundlesAndIsocrystals §6.5's “Integral Frobenius and local-system comparison” foundation supplies SW Theorem 12.3.4 independently of the gluing here. AInfCohomology §AI.2.3, *Boundary neighbourhoods and section rings of Y^an* and *Integral Robba Frobenius descent and no-leg shtukas*, supplies SW Proposition 12.3.5, p. 104: localization at the characteristic-`p` endpoint `x_{C♭}`, where `p=0` and `[ϖ]≠0`, identifies no-leg shtukas on `Y_[0,∞)` with integral Robba `φ`-modules. Section 6.14a proves SW Corollary 12.4.1, p. 105: the unique normalized `φ⁻¹`-equivariant meromorphic comparison from a one-leg shtuka with leg at `φ⁻¹(x_C)` to its no-leg model, inducing the prescribed identification at `x_{C♭}`, away from the forward orbit of `x_C`; its completed comparison determines the lattice and agrees with the specified-lattice recovery of AInfCohomology §AI.2.3, *Analytic reconstruction of a finite free BKF module*. Both comparisons include morphisms and scalar extension. Downstream shtuka moduli are not its foundation.
 
 ### Representation and torsor inputs
 
