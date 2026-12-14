@@ -233,7 +233,7 @@ prime-to-`p` torsion adapter); PhiGammaModulesAndIwasawaCohomology §6.4 (Berger
   Hodge–Tate weight at `emb_0` is `k_1`, `HT_1 = {k_1}`, `HT_0 = {k_0}`, and `φ_i^*N̄_{i−1} = X^{k_i}N̄_i`. For
   `(k_0, k_1) = (5, 0)` reading the height of `φ` into the factor `i` off the weight at `emb_i` would exchange the two
   heights. With `F = ℚ_p` or parallel weights the two labellings agree, so these cases cannot tell them apart.
-- `T = ℤ_p(−1)`, `F = ℚ_p`, `n = πe_{−1}` (PhiGammaModulesAndIwasawaCohomology §6.0): `π` does not vanish at `ζ_p − 1`, so `ι_1(n)` is a unit multiple of
+- `T = ℤ_p(−1)`, `F = ℚ_p`, `n = πe_{−1}` (PhiGammaModulesAndIwasawaCohomology §6.4a): `π` does not vanish at `ζ_p − 1`, so `ι_1(n)` is a unit multiple of
   `e_{−1} = t^{−1}·(te_{−1})`, and `te_{−1}` spans `D_dR = Fil¹D_dR`. The image is `t^{−1}F_1[[t]] ⊗ D_dR`, which is
   `Fil⁰(F_1((t)) ⊗ D_dR)`; the unfiltered lattice `F_1[[t]] ⊗ D_dR` of PhiGammaModulesAndIwasawaCohomology §5.6a is a different one.
 - (*`t` must be inverted*) In the same example, with `d := te_{−1}` spanning `D_cris(V)`, the Wach generator is `πe_{−1} = (π/t)·d`, and
