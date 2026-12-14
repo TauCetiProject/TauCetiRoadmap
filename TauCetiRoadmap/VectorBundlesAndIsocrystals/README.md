@@ -1555,7 +1555,7 @@ The curvature-zero BC category is closed under kernels and cokernels of its morp
 
 ([CN (author copy)][CN-author], Corollary 3.18, p. 18.)
 
-*Needs:* [Curvature-zero finite-length modules](#curvature-zero-finite-length-modules); [Banach–Colmez morphism calculus](#banachcolmez-morphism-calculus); PadicHodgeTheory §§0.2–0.5 and 2.2, with the period-functor extension specified in [Sympathetic Vector Spaces](#sympathetic-vector-spaces).
+*Needs:* [Curvature-zero finite-length modules](#curvature-zero-finite-length-modules); [Banach–Colmez morphism calculus](#banachcolmez-morphism-calculus); [Bounded period targets of BC maps](#bounded-period-targets-of-bc-maps); PadicHodgeTheory §§0.2–0.5 and 2.2, with the period-functor extension specified in [Sympathetic Vector Spaces](#sympathetic-vector-spaces).
 
 #### Curvature and HN support
 
@@ -1663,7 +1663,7 @@ The constant sheaf on two connected components has sections `E²`. The complex `
 
 ### Dependencies
 
-*Needs:* Layers 1–3; the family HN and local-system targets of §6.1 for general two-term geometry; PerfectoidSpaces; DiamondsAndVStacks D3–D6; DiamondEtaleCohomology C4; DiamondSixOperations S4–S5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.25–R07.2.28; PadicHodgeTheory §§0.2–0.5, 2.2 and 3.5; AdicEtaleGeometry Layer A1; SchemeAndStackFoundations §2.18. *Countable inverse systems of BC objects* also needs LocallyAnalyticDistributions §§0.0 and 0.2.
+*Needs:* Layers 0–4; the family HN and local-system targets of §6.1 for general two-term geometry; PerfectoidSpaces; DiamondsAndVStacks D3–D6; DiamondEtaleCohomology C4; DiamondSixOperations S4–S5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.25–R07.2.28; PadicHodgeTheory §§0.2–0.5, 2.2 and 3.5; AdicEtaleGeometry Layer A1; SchemeAndStackFoundations §2.18. *Countable inverse systems of BC objects* also needs LocallyAnalyticDistributions §§0.0 and 0.2.
 
 ## Layer 6: Families, pure models and local systems
 
