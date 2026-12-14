@@ -53,7 +53,8 @@ The following statements in the roadmap need geometric constructions beyond thes
 
 * Rosenlicht's partitions (§1.3) use geometric quotients of action groupoids.
 * Sumihiro's theorem (§3.0) needs linearised embeddings and invariant affine torus charts.
-* Vinberg's affine torus theorem (§3.1) uses the weight spaces of the coordinate ring.
+* The torus theorem (§3.1) passes from weight spaces on affine charts to arbitrary
+  irreducible torus varieties by equivariant normalisation and an invariant open cover.
 * Knop's comparison (§3.2) uses Sumihiro's equivariant embeddings and the characters
   of rational semi-invariants.
 * Vinberg's theorem (§3.3) needs a Borel subgroup and its unipotent radical acting
