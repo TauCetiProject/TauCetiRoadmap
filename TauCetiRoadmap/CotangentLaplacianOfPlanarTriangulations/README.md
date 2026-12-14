@@ -12,24 +12,27 @@ facts that tie this energy to the angles of `T` and to Delaunay triangulations.
   `∫ ⟪∇g, ∇k⟫ = ∑_a h(a) (L f)(a)` for the cotangent Laplacian `L`.
 - **Weights and Delaunay triangulations.** `T` is a Delaunay triangulation exactly when every edge
   shared by two triangles has a nonnegative weight; weights of edges on the boundary of the
-  convex hull may be negative in a Delaunay triangulation.
+  convex hull may be negative in a Delaunay triangulation. All Delaunay triangulations of `V` have
+  the same weights, also when four points of `V` lie on a circle with no point of `V` strictly
+  inside.
 - **Rippa's theorem.** Flipping an edge so that the new edge is locally Delaunay does not raise the
-  energy; an exact identity gives the change. So for every `f` some Delaunay triangulation
-  minimises the energy over all triangulations, and when no four points of `V` lie on an empty
-  circle the Delaunay triangulation does.
+  energy; an exact identity gives the change. So for every `f` every Delaunay triangulation
+  minimises the energy over all triangulations.
 - **Musin's harmonic index.** `∑_t (sum of squared sides of t)/(area of t)` equals four times the
   sum of the energies of the interpolated indicator functions of the points; every Lawson flip
-  lowers it strictly, and for `V` without four points on an empty circle the Delaunay
-  triangulation has the strictly smallest harmonic index.
+  lowers it strictly, and every Delaunay triangulation has the smallest harmonic index, strictly
+  smaller than that of every triangulation that is not Delaunay.
 
 The roadmap DelaunayTriangulations supplies the triangulations, Delaunay and locally Delaunay
 edges, flips, the existence of triangulations, the Delaunay lemma, the flip lemma, termination of
-Lawson flips and the uniqueness of Delaunay triangulations; this roadmap adds the analytic side.
+Lawson flips and the presence of strongly Delaunay edges in every Delaunay triangulation; this
+roadmap adds the analytic side.
 The integrals use Mathlib's volume of a finite-dimensional inner product space and its Fréchet
 derivative and gradient.
 
 Layer 0 fixes the objects. Layer 1 proves the cotangent formulas. Layer 2 relates the sign of the
-weights to Delaunay edges. Layer 3 proves the chord criterion, the flip identity and Rippa's
+weights to Delaunay edges and shows that the weights do not depend on the Delaunay triangulation.
+Layer 3 proves the chord criterion, the flip identity and Rippa's
 theorem. Layer 4 treats the harmonic index.
 
 ## Conventions
@@ -67,8 +70,8 @@ theorem. Layer 4 treats the harmonic index.
   over the area; the area is the volume of the convex hull of `t`.
 - **Hinges.** For a flip of `{a, b}` to `{c, d}`, the point `x₀` is the crossing of the open
   segments `(a, b)` and `(c, d)`, and `r_p = dist x₀ p` for `p ∈ {a, b, c, d}`.
-- **Genericity.** "No four points of `V` on an empty circle" means: no four-point subset of `V` is
-  Delaunay with respect to `V` (as in DelaunayTriangulations §2.6).
+- **Empty circles.** "Four points of `V` on an empty circle" means a four-point subset of `V` that
+  is Delaunay with respect to `V`.
 
 ## Layer 0: definitions
 
@@ -282,8 +285,9 @@ and one with `σ < 0` exactly when `t < φ(x)`. Hence (iii) holds iff some `t` h
 
 **Theorem** (`isDelaunayTriangulation_iff_cotWeight_nonneg`). In a Euclidean plane, a
 triangulation `T` of `V` is a Delaunay triangulation if and only if `w(a, b) ≥ 0` whenever
-`{a, b, c}` and `{a, b, d}` are triangles of `T` with `c ≠ d`. (Bobenko–Springborn,
-Proposition 17, for surfaces with the interior edges; proved here.)
+`{a, b, c}` and `{a, b, d}` are triangles of `T` with `c ≠ d`. (Bobenko–Springborn's
+Proposition 17 states this for surfaces and for all weights; it holds for the weights of interior
+edges only, see the first Check. Proved here.)
 
 The restriction to edges of two triangles is needed: weights of boundary edges can be negative in a
 Delaunay triangulation (Check below).
@@ -307,10 +311,87 @@ is equivalent to `T` being Delaunay by the Delaunay lemma (DelaunayTriangulation
 - The kite `V = {(0,0), (4,0), (2,1), (2,−1)}` with diagonal `{(0,0), (4,0)}` has interior weight
   `−3/4` (the first Check of 2.2) and is not Delaunay; the other diagonal has weight `3/4`.
 
+### 2.4 Delaunay triangulations have the same weights
+
+**Theorem** (`cotWeight_eq_of_isDelaunayTriangulation`). In a Euclidean plane, if `D` and `D'` are
+Delaunay triangulations of `V`, then `w_D(a, b) = w_{D'}(a, b)` for all points `a`, `b`. Hence,
+by 1.3, piecewise linear interpolants of the same `f` on `D` and on `D'` have the same energy.
+No hypothesis on cocircular points is needed. (Bobenko–Springborn, Definition 16 and the remark
+after it, through the Delaunay tessellation; proved here by another argument.)
+
+*Needs:* §0.1, §0.4, §2.1, §2.3; DelaunayTriangulations §1.3; Mathlib
+`Geometry.SimplicialComplex.convexHull_inter_convexHull`, `Geometry.SimplicialComplex.down_closed`,
+`Geometry.SimplicialComplex.indep`, `Set.Finite.isClosed_convexHull`.
+
+*Route (proved here).* Both weights are `0` when `a = b` (for `c ≠ a`, `∠ a c a = 0` and
+`cot 0 = 0`) and when `a` or `b` is not in `V` (the triangles of `triangles V T` are subsets of
+`V`). Let `a ≠ b` lie in `V`. Let `m` be their midpoint, `h = ‖a − m‖ > 0`, `n` a unit vector
+orthogonal to `b − a`, `σ(x) = ⟪x − m, n⟫`, and `φ(x) = (‖x − m‖² − h²)/(2σ(x))` when
+`σ(x) ≠ 0`. A circle through `a` and `b` has its centre on the perpendicular bisector `m + ℝ n`
+(`E` is a plane), so it is the circle `C_t` with centre `m + t n` and radius `√(h² + t²)`, and
+`‖x − m − t n‖² − (h² + t²) = ‖x − m‖² − h² − 2tσ(x)`, which is `2σ(x)(φ(x) − t)` when
+`σ(x) ≠ 0`. Since `⟪a − x, b − x⟫ = ‖x − m‖² − h²` and
+`‖a − x‖ ‖b − x‖ sin ∠ a x b = 2h |σ(x)|` (twice the area of the triangle `a x b`),
+`cot ∠ a x b = φ(x)/h` when `σ(x) > 0` and `−φ(x)/h` when `σ(x) < 0`.
+For a sign `s ∈ {+, −}` let `V_s` be the set of `x ∈ V` with `s σ(x) > 0`, call the
+side `s` occupied when `V_s ≠ ∅`, and let then `μ_s` be the least value of `cot ∠ a x b` over
+`x ∈ V_s`. Put `Ω = (1/2) ∑ μ_s` over the occupied sides; it depends on `V`, `a` and `b` only.
+Let `T` be a Delaunay triangulation of `V`.
+
+(a) *A triangle has the least cotangent of its side.* Let `{a, b, c}` be a triangle of `T` with
+`c ∈ V_s`. It is Delaunay with respect to `V`; its sphere passes through `a` and `b`, so it is
+some `C_t`, and through `c`, so `t = φ(c)`. No `x ∈ V_s` is strictly inside it:
+`2σ(x)(φ(x) − φ(c)) ≥ 0`. For `s = +` this is `φ(x) ≥ φ(c)`, for `s = −` it is `φ(x) ≤ φ(c)`;
+in both cases `cot ∠ a x b ≥ cot ∠ a c b`. So `cot ∠ a c b = μ_s`.
+
+(b) *An edge has a triangle on each occupied side.* Let `{a, b}` be a face of `T` and `v ∈ V_s`.
+The points `x_k = m + (v − m)/k`, `k ≥ 1`, lie in `conv V = T.space` and have
+`s σ(x_k) = s σ(v)/k > 0`. As `T` has finitely many faces, one face `ρ` has infinitely many
+`x_k` in its hull, which is closed (`Set.Finite.isClosed_convexHull`), so
+`m ∈ conv ρ ∩ conv {a, b} = conv (ρ ∩ {a, b})` (`convexHull_inter_convexHull`). The midpoint
+`m` is not in the hull of `∅`, `{a}` or `{b}`, so `{a, b} ⊆ ρ`. As `σ` is affine and
+`s σ(x_k) > 0` for a point of `conv ρ`, some `c ∈ ρ` has `s σ(c) > 0`. The set `ρ` is affinely
+independent (`indep`) in a plane, so it has at most three points: `ρ = {a, b, c}` is a triangle of
+`T` with `c ∈ V_s`.
+
+(c) *The weight.* If `{a, b}` is not a face of `T`, no face contains `a` and `b` (`down_closed`)
+and `w_T(a, b) = 0`. If it is a face, the third point of a triangle of `T` containing `a` and `b`
+is off the line `ab` (affine independence), so it lies in `V₊` or in `V₋`; two such triangles
+with different third points lie on opposite sides (2.1), and each occupied side has one (b). By
+(a), `w_T(a, b) = Ω`. So `w_T(a, b)` is `Ω` when `{a, b}` is a face of `T` and `0` otherwise.
+
+(d) *An edge with `Ω ≠ 0` is strongly Delaunay.* Let `{a, b}` be a face of `T` with `Ω ≠ 0`. A
+point `x ∈ V` on the line `ab` other than `a`, `b` is not in the segment `[a, b]` (else
+`x ∈ conv {x} ∩ conv {a, b} = conv ({x} ∩ {a, b}) = ∅`), so `‖x − m‖ > h` and `x` is strictly
+outside every `C_t`. If both sides are occupied, (b) gives triangles `{a, b, c}`, `{a, b, d}` of
+`T` with `c ∈ V₊`, `d ∈ V₋`, and 2.3 gives `Ω = w_T(a, b) ≥ 0`, so `Ω > 0`. Since
+`μ₊ = min_{V₊} φ/h` and `μ₋ = −max_{V₋} φ/h`, this says `max_{V₋} φ < min_{V₊} φ`; take `t`
+strictly between. If only `V₊` is occupied take `t < min_{V₊} φ`, and if only `V₋`,
+`t > max_{V₋} φ`. In each case `2σ(x)(φ(x) − t) > 0` for every `x ∈ V₊ ∪ V₋`, so `C_t` passes
+through `a` and `b` and its closed disc contains no other point of `V`: `{a, b}` is strongly
+Delaunay with respect to `V` (DelaunayTriangulations §0.2). If no side is occupied, `Ω = 0`.
+
+(e) *Conclusion.* If `Ω = 0`, both weights are `0` by (c). If `Ω ≠ 0` and `{a, b}` is a face of
+`D`, it is strongly Delaunay by (d), nonempty and affinely independent (`a ≠ b`), so it is a face
+of `D'` (DelaunayTriangulations §1.3); by symmetry `{a, b}` is a face of both or of neither, and
+(c) gives the same weight.
+
+**Checks.**
+- `V = {(0,0), (2,0), (2,2), (0,2), (3,1)}`: the four corners of the square lie on a circle with
+  no point of `V` inside, and the two Delaunay triangulations are the two diagonals of the square
+  together with the triangle `{(2,0), (2,2), (3,1)}`. Both give weight `1/2` to the four sides of
+  the square (on `{(2,0), (2,2)}`: `(cot (π/4) + cot (π/2))/2`) and to `{(2,0), (3,1)}`,
+  `{(2,2), (3,1)}`, and `0` to every other pair, the diagonal of each having opposite angles
+  `π/2`.
+- The hypothesis that `T` is Delaunay is needed: the triangulation of the same `V` with triangles
+  `{(0,0), (2,0), (3,1)}`, `{(0,0), (3,1), (2,2)}`, `{(0,0), (2,2), (0,2)}` gives the edge
+  `{(0,0), (3,1)}` weight `−1/2` (opposite angles with cotangents `−1` at `(2,0)` and `0` at
+  `(2,2)`).
+
 ### Dependencies
 
 §2.1 uses Mathlib only; §2.2 uses §0.1; §2.3 uses §0.1, §0.4, §§2.1–2.2 and
-DelaunayTriangulations §2.2.
+DelaunayTriangulations §2.2; §2.4 uses §0.1, §0.4, §2.1, §2.3 and DelaunayTriangulations §1.3.
 
 ## Layer 3: Rippa's theorem
 
@@ -451,26 +532,34 @@ minimiser. These are Lawson flips, so by DelaunayTriangulations §2.4 there are 
 
 ### 3.5 The Delaunay triangulation minimises the energy
 
-**Theorem** (`dirichletEnergy_le_of_isDelaunayTriangulation`). In a Euclidean plane, if no four
-points of `V` lie on an empty circle and `D` is a Delaunay triangulation of `V`, then
-`E(g_D) ≤ E(g_T)` for every triangulation `T` of `V` and every `f`.
+**Theorem** (`dirichletEnergy_le_of_isDelaunayTriangulation`). In a Euclidean plane, if `D` is a
+Delaunay triangulation of `V`, then `E(g_D) ≤ E(g_T)` for every triangulation `T` of `V`, every
+`f` and all piecewise linear interpolants `g_D`, `g_T` of `f` on `D`, `T`. (Bobenko–Springborn,
+after Rippa's Theorem in §2; Glickenstein, Theorem 30.)
 
-*Needs:* §3.4; DelaunayTriangulations §2.6.
+*Needs:* §1.3, §2.4, §3.4; Tau Ceti
+`Geometry.SimplicialComplex.exists_continuousOn_simplexwise_affine`.
 
-*Route (proved here).* By 3.4 some Delaunay triangulation is a minimiser; by
-DelaunayTriangulations §2.6 it is `D`.
+*Route (proved here).* By 3.4 some Delaunay triangulation `D₀` of `V` has `E(g₀) ≤ E(g_T)` for
+every piecewise linear interpolant `g₀` of `f` on `D₀`, and one exists (Tau Ceti's
+`Geometry.SimplicialComplex.exists_continuousOn_simplexwise_affine`, the faces being finitely
+many). By 1.3, `E(g_D)` and `E(g₀)` are `(1/2) ∑_{a, b ∈ V} w(a, b) (f a − f b)²` for the weights
+of `D` and of `D₀`, which agree by 2.4. So `E(g_D) = E(g₀) ≤ E(g_T)`.
 
 **Checks.**
 - Convex pentagon `V = {(0,0), (4,0), (5,3), (2,5), (−1,3)}`: the only four concyclic points are
   those other than `(2,5)`, on the circle with centre `(2, 7/3)` and squared radius `85/9`, which
-  has `(2,5)` strictly inside, so no four points lie on an empty circle. The five triangulations
-  are the fans from the vertices, and only the fan from `(2,5)` is Delaunay. For `f` the
-  indicator of `(0,0)`, that fan has the least energy among the five.
+  has `(2,5)` strictly inside. The five triangulations are the fans from the vertices, and only
+  the fan from `(2,5)` is Delaunay. For `f` the indicator of `(0,0)`, that fan has the least
+  energy among the five.
+- `V = {(5,0), (3,4), (−3,4), (−4,−3), (0,−5)}`, five points on the circle of radius `5` about
+  the origin: the five triangulations are the fans from the vertices, all Delaunay, and they
+  have the same energy for every `f`.
 
 ### Dependencies
 
 §3.1 uses §0.1; §3.2 uses §0.1, §1.1 and §1.3; §3.3 uses §§2.1, 3.1–3.2; §3.4 uses §3.3,
-DelaunayTriangulations §§2.1–2.4 and Tau Ceti; §3.5 uses §3.4 and DelaunayTriangulations §2.6.
+DelaunayTriangulations §§2.1–2.4 and Tau Ceti; §3.5 uses §1.3, §2.4, §3.4 and Tau Ceti.
 
 ## Layer 4: the harmonic index
 
@@ -524,42 +613,56 @@ many), the difference of harmonic indices is
 
 ### 4.3 The Delaunay triangulation minimises the harmonic index
 
-**Theorem** (`harmonicIndex_lt_of_ne`). In a Euclidean plane, if no four points of `V` lie on an
-empty circle, `D` is a Delaunay triangulation of `V` and `T ≠ D` a triangulation of `V`, then
-`harmonicIndex V D < harmonicIndex V T`. (Bobenko–Springborn, Theorem 15; proved here.)
+**Theorem** (`harmonicIndex_le_of_isDelaunayTriangulation`). In a Euclidean plane, if `D` is a
+Delaunay triangulation of `V` and `T` a triangulation of `V`, then
+`harmonicIndex V D ≤ harmonicIndex V T`, and the inequality is strict when `T` is not a Delaunay
+triangulation. (Bobenko–Springborn, Theorem 15; proved here.)
 
-*Needs:* §4.2; DelaunayTriangulations §§2.2–2.4, 2.6.
+*Needs:* §1.3, §2.4, §§4.1–4.2; DelaunayTriangulations §§2.2–2.4; Tau Ceti
+`Geometry.SimplicialComplex.exists_continuousOn_simplexwise_affine`.
 
-*Route.* By DelaunayTriangulations §2.6, `T` is not Delaunay. Run Lawson flips from `T` as in 3.4
-(DelaunayTriangulations §§2.2–2.3); by §2.4 of that roadmap they stop at a Delaunay
-triangulation, which is `D` by §2.6. There is at least one flip, and each lowers the harmonic index
-strictly (4.2).
+*Route.* For a triangulation `T` of `V` take piecewise linear interpolants `g_x` on `T` of the
+indicators `1_x` of the points `x ∈ V` (Tau Ceti's
+`Geometry.SimplicialComplex.exists_continuousOn_simplexwise_affine`). By 4.1 and 1.3,
+`harmonicIndex V T = 2 ∑_{x ∈ V} ∑_{a, b ∈ V} w(a, b) (1_x(a) − 1_x(b))²`, which depends on the
+weights of `T` only; by 2.4 all Delaunay triangulations of `V` have the same harmonic index. If
+`T` is Delaunay this gives equality. Otherwise, by DelaunayTriangulations §2.2 some edge `{a, b}`
+of `T` is not locally Delaunay, so it lies in two distinct triangles `{a, b, c}`, `{a, b, d}`,
+`c ≠ d`, and DelaunayTriangulations §2.3 gives a triangulation `T₁` of `V` with
+`IsFlip T T₁ a b c d`: a Lawson flip. Repeat while the triangulation is not Delaunay; by
+DelaunayTriangulations §2.4 this stops after at most `(#V).choose 2` flips, at a Delaunay
+triangulation `D₀`. There is at least one flip, and each lowers the harmonic index strictly
+(4.2), so `harmonicIndex V D = harmonicIndex V D₀ < harmonicIndex V T`.
 
 **Checks.**
 - The pentagon of 3.5: the fan from `(2,5)` has harmonic index `1447/55`; the other fans have
   `302/11` (twice) and `263/9` (twice), all larger.
-- The genericity hypothesis is needed: for the unit square both triangulations are Delaunay and
-  both have harmonic index `16`.
+- The set of 2.4, `V = {(0,0), (2,0), (2,2), (0,2), (3,1)}`: the two Delaunay triangulations have
+  harmonic index `24`, the other three `34`, `40` and `34`.
+- Strictness needs `T` not Delaunay: for the unit square both triangulations are Delaunay and both
+  have harmonic index `16`.
 
 ### Dependencies
 
 §4.1 uses §1.3 and §0.5; §4.2 uses §§2.1, 3.1–3.2, 4.1, DelaunayTriangulations §2.3 and Tau Ceti;
-§4.3 uses §4.2 and DelaunayTriangulations §§2.2–2.4, 2.6.
+§4.3 uses §1.3, §2.4, §§4.1–4.2, DelaunayTriangulations §§2.2–2.4 and Tau Ceti.
 
 ## Scope and ownership
 
 **Owned here.** Piecewise linear interpolants on geometric simplicial complexes, the Dirichlet
 energy, the cotangent weights, the cotangent Laplacian and the harmonic index of a planar
 triangulation (Layer 0); the cotangent formulas (Layer 1); the hinge lemma, the sign lemma and
-the characterisation of Delaunay triangulations by weights (Layer 2); the chord criterion, the
+the characterisation of Delaunay triangulations by weights and the independence of the weights
+from the Delaunay triangulation (Layer 2); the chord criterion, the
 flip identity, Rippa's theorem and the energy minimality of Delaunay triangulations (Layer 3);
 the harmonic index statements (Layer 4).
 
 **Stated by DelaunayTriangulations.** Triangulations, Delaunay sets, Delaunay and locally Delaunay
-triangulations, flips and Lawson flips (§§0.1–0.6, copied here byte for byte and to be replaced by
-those declarations); the Delaunay lemma (§2.2), the flip lemma (§2.3), the termination of Lawson
-flips (§2.4), the existence of triangulations (§2.1) and the uniqueness of Delaunay
-triangulations (§2.6). This roadmap uses them and restates none of them.
+triangulations, flips and Lawson flips (§§0.1–0.6; the definitions are those of
+DelaunayTriangulations, repeated so that the statements elaborate); strongly Delaunay sets
+(§0.2) and their presence in every Delaunay triangulation (§1.3); the Delaunay lemma (§2.2), the
+flip lemma (§2.3), the termination of Lawson flips (§2.4) and the existence of triangulations
+(§2.1). This roadmap uses them and restates none of them.
 
 **From the library.** Measures, integrals, derivatives and gradients on inner product spaces,
 angles, circumspheres and simplicial complexes are Mathlib's. The existence of piecewise linear
@@ -573,10 +676,9 @@ smooth one; 0.3 is the flat energy, with the same normalisation (no factor `1/2`
 
 **Carriers and generality.** Everything is planar except 2.2 and 3.1 (any real inner product
 space, where the four points lie in a plane). The sources work on piecewise flat
-surfaces; the plane is the setting of the supplier roadmap. 3.5 and 4.3 assume that no four points
-lie on an empty circle; without it, 3.4 still gives a Delaunay minimiser, and the statement that
-every Delaunay triangulation is a minimiser would need the flip-connectivity of the triangulations
-of a cocircular polygon, which is not treated here.
+surfaces; the plane is the setting of the supplier roadmap. No statement assumes that no four
+points lie on an empty circle: 2.4 makes the minimality statements 3.5 and 4.3 hold for every
+Delaunay triangulation.
 
 **Not treated.** Discrete maximum principles and Dirichlet problems for the cotangent Laplacian
 (the weights of boundary edges can be negative, 2.3, Check); the P1 finite element method beyond
@@ -612,14 +714,15 @@ statements.
 
 ### From Mathlib
 
-- `measureSpaceOfInnerProductSpace` (`Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean`):
+- `measureSpaceOfInnerProductSpace` (`Mathlib/MeasureTheory/Measure/Haar/OfBasis.lean`):
   the volume of a finite-dimensional inner product space.
 - `fderiv`, `gradient` (`Mathlib/Analysis/Calculus/Gradient/Basic.lean`, needs `CompleteSpace`),
   `InnerProductSpace.toDual` (`Mathlib/Analysis/InnerProductSpace/Dual.lean`),
   `ContinuousLinearMap.fderiv`, `fderiv_add_const`.
 - `MeasureTheory.setIntegral_const`; `MeasureTheory.Measure.addHaar_image_linearMap`
   (`μ (f '' s) = |det f| μ s`); `MeasureTheory.Measure.addHaar_affineSubspace` (a proper affine
-  subspace is null); `Convex.addHaar_frontier` (the frontier of a convex set is null).
+  subspace is null); `Convex.addHaar_frontier` (the frontier of a convex set is null);
+  `Set.Finite.isClosed_convexHull` (the convex hull of a finite set is closed).
 - `Geometry.SimplicialComplex.convexHull_inter_convexHull`, `.down_closed`, `.indep`, `.ext`
   (`Mathlib/Analysis/Convex/SimplicialComplex/Basic.lean`).
 - `EuclideanGeometry.angle`, `EuclideanGeometry.angle_comm`, `EuclideanGeometry.law_cos`;
@@ -639,7 +742,11 @@ statements.
 ### From TauCetiRoadmap.DelaunayTriangulations
 
 - §§0.1–0.6: `IsTriangulation`, `IsDelaunay`, `IsDelaunayTriangulation`, `IsLocallyDelaunay`,
-  `IsFlip`, `IsLawsonFlip`, `triangles` (copied).
+  `IsFlip`, `IsLawsonFlip`, `triangles` (repeated so that the statements elaborate); §0.2
+  `TauCetiRoadmap.DelaunayTriangulations.IsStronglyDelaunay`: some sphere passes through the
+  points of the set and the only points of `V` in its closed ball are those of the set.
+- §1.3 `TauCetiRoadmap.DelaunayTriangulations.mem_faces_of_isStronglyDelaunay`: every Delaunay
+  triangulation of `V` contains every nonempty, affinely independent, strongly Delaunay set.
 - §2.1 `TauCetiRoadmap.DelaunayTriangulations.exists_isTriangulation`:
   every finite set has a triangulation.
 - §2.2 `TauCetiRoadmap.DelaunayTriangulations.isDelaunayTriangulation_tfae`:
@@ -652,9 +759,6 @@ statements.
 - §2.4 `TauCetiRoadmap.DelaunayTriangulations.lawsonFlip_chain_length_le`:
   a chain of `m` Lawson flips from a triangulation of `V` has
   `m ≤ (#V).choose 2`.
-- §2.6 `TauCetiRoadmap.DelaunayTriangulations.eq_of_isDelaunayTriangulation`:
-  if no four-point subset of `V` is Delaunay, two Delaunay
-  triangulations of `V` are equal.
 
 ## References
 

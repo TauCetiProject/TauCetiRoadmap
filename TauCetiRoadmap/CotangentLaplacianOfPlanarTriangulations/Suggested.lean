@@ -18,17 +18,19 @@ containing both, of the cotangents of the angles opposite them.
 The headlines are: the cotangent formula for the energy (`dirichletEnergy_eq_sum_cotWeight`) and
 its bilinear form (`integral_inner_gradient_eq_sum_mul_cotLaplacian`); the characterisation of
 Delaunay triangulations by nonnegative interior weights
-(`isDelaunayTriangulation_iff_cotWeight_nonneg`); the flip comparison identity
-(`dirichletEnergy_sub_dirichletEnergy_of_isFlip`); Rippa's theorem, that flipping to a locally
+(`isDelaunayTriangulation_iff_cotWeight_nonneg`); the equality of the weights of any two
+Delaunay triangulations of the same set (`cotWeight_eq_of_isDelaunayTriangulation`); the flip
+comparison identity (`dirichletEnergy_sub_dirichletEnergy_of_isFlip`); Rippa's theorem, that flipping to a locally
 Delaunay edge does not raise the energy (`dirichletEnergy_le_of_isFlip`), so that the energy is
-least at a Delaunay triangulation (`exists_isDelaunayTriangulation_dirichletEnergy_le`,
-`dirichletEnergy_le_of_isDelaunayTriangulation`); and the strict minimality of Musin's harmonic
-index at the Delaunay triangulation (`harmonicIndex_lt_of_ne`). Every headline theorem of the
+least at every Delaunay triangulation (`exists_isDelaunayTriangulation_dirichletEnergy_le`,
+`dirichletEnergy_le_of_isDelaunayTriangulation`); and the minimality of Musin's harmonic index at
+every Delaunay triangulation, strict against triangulations that are not Delaunay
+(`harmonicIndex_le_of_isDelaunayTriangulation`). Every headline theorem of the
 roadmap is statable at the pins and is stated here.
 
 The definitions `IsTriangulation`, `IsDelaunay`, `IsDelaunayTriangulation`, `IsLocallyDelaunay`,
-`IsFlip`, `IsLawsonFlip` and `triangles` are copies of the declarations of the same names of the
-roadmap DelaunayTriangulations (§§0.1–0.6), byte for byte, and are to be replaced by them.
+`IsFlip`, `IsLawsonFlip` and `triangles` are the declarations of the same names of the roadmap
+DelaunayTriangulations (§§0.1–0.6), repeated verbatim so that the statements elaborate.
 -/
 
 noncomputable section
@@ -44,9 +46,9 @@ section Triangulations
 
 variable {F : Type*} [AddCommGroup F] [Module ℝ F]
 
-/-- 0.1 Copy of `IsTriangulation` of the roadmap DelaunayTriangulations (§0.1), to be replaced by
-that declaration. A triangulation of a finite point set `V`: a simplicial complex whose vertex set
-is `V` and whose underlying space is the convex hull of `V`. -/
+/-- 0.1 `IsTriangulation` of the roadmap DelaunayTriangulations (§0.1), repeated so that the
+statements elaborate. A triangulation of a finite point set `V`: a simplicial complex whose vertex
+set is `V` and whose underlying space is the convex hull of `V`. -/
 structure IsTriangulation (T : SimplicialComplex ℝ F) (V : Finset F) : Prop where
   vertices_eq : T.vertices = (V : Set F)
   space_eq : T.space = convexHull ℝ (V : Set F)
@@ -57,41 +59,41 @@ section Delaunay
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [DecidableEq E]
 
-/-- 0.1 Copy of `IsDelaunay` of the roadmap DelaunayTriangulations (§0.2), to be replaced by that
-declaration. A finite set `σ ⊆ V` is Delaunay with respect to `V` when some sphere passes through
+/-- 0.1 `IsDelaunay` of the roadmap DelaunayTriangulations (§0.2), repeated so that the statements
+elaborate. A finite set `σ ⊆ V` is Delaunay with respect to `V` when some sphere passes through
 every point of `σ` and its open ball contains no point of `V`. -/
 def IsDelaunay (V σ : Finset E) : Prop :=
   σ ⊆ V ∧ ∃ s : EuclideanGeometry.Sphere E, (σ : Set E) ⊆ Metric.sphere s.center s.radius ∧
     Disjoint (Metric.ball s.center s.radius) (V : Set E)
 
-/-- 0.1 Copy of `IsDelaunayTriangulation` of the roadmap DelaunayTriangulations (§0.3), to be
-replaced by that declaration. A triangulation of `V` all of whose faces are Delaunay. -/
+/-- 0.1 `IsDelaunayTriangulation` of the roadmap DelaunayTriangulations (§0.3), repeated so that the
+statements elaborate. A triangulation of `V` all of whose faces are Delaunay. -/
 def IsDelaunayTriangulation (T : SimplicialComplex ℝ E) (V : Finset E) : Prop :=
   IsTriangulation T V ∧ ∀ σ ∈ T.faces, IsDelaunay V σ
 
-/-- 0.1 Copy of `IsLocallyDelaunay` of the roadmap DelaunayTriangulations (§0.4), to be replaced
-by that declaration. For any two distinct triangles `t₁`, `t₂` of `T` containing `e`, `e` is
+/-- 0.1 `IsLocallyDelaunay` of the roadmap DelaunayTriangulations (§0.4), repeated so that the
+statements elaborate. For any two distinct triangles `t₁`, `t₂` of `T` containing `e`, `e` is
 Delaunay with respect to the vertices of `t₁ ∪ t₂`. -/
 def IsLocallyDelaunay (T : SimplicialComplex ℝ E) (e : Finset E) : Prop :=
   ∀ t₁ ∈ T.faces, ∀ t₂ ∈ T.faces, t₁.card = 3 → t₂.card = 3 → e ⊆ t₁ → e ⊆ t₂ → t₁ ≠ t₂ →
     IsDelaunay (t₁ ∪ t₂) e
 
-/-- 0.1 Copy of `IsFlip` of the roadmap DelaunayTriangulations (§0.5), to be replaced by that
-declaration. `T'` arises from `T` by replacing the triangles `{a, b, c}`, `{a, b, d}` and the edge
+/-- 0.1 `IsFlip` of the roadmap DelaunayTriangulations (§0.5), repeated so that the statements
+elaborate. `T'` arises from `T` by replacing the triangles `{a, b, c}`, `{a, b, d}` and the edge
 `{a, b}` by `{a, c, d}`, `{b, c, d}` and `{c, d}`. -/
 def IsFlip (T T' : SimplicialComplex ℝ E) (a b c d : E) : Prop :=
   ({a, b, c} : Finset E) ∈ T.faces ∧ ({a, b, d} : Finset E) ∈ T.faces ∧
     ({a, b, c} : Finset E).card = 3 ∧ ({a, b, d} : Finset E).card = 3 ∧ c ≠ d ∧
     T'.faces = (T.faces \ {{a, b}, {a, b, c}, {a, b, d}}) ∪ {{c, d}, {a, c, d}, {b, c, d}}
 
-/-- 0.1 Copy of `IsLawsonFlip` of the roadmap DelaunayTriangulations (§0.5), to be replaced by
-that declaration. The flip of an edge that is not locally Delaunay. -/
+/-- 0.1 `IsLawsonFlip` of the roadmap DelaunayTriangulations (§0.5), repeated so that the statements
+elaborate. The flip of an edge that is not locally Delaunay. -/
 def IsLawsonFlip (T T' : SimplicialComplex ℝ E) : Prop :=
   ∃ a b c d : E, IsFlip T T' a b c d ∧ ¬ IsLocallyDelaunay T {a, b}
 
 open Classical in
-/-- 0.1 Copy of `triangles` of the roadmap DelaunayTriangulations (§0.6), to be replaced by that
-declaration. The triangles of `T` with vertices in `V`. -/
+/-- 0.1 `triangles` of the roadmap DelaunayTriangulations (§0.6), repeated so that the statements
+elaborate. The triangles of `T` with vertices in `V`. -/
 def triangles (V : Finset E) (T : SimplicialComplex ℝ E) : Finset (Finset E) :=
   V.powerset.filter fun t => t ∈ T.faces ∧ t.card = 3
 
@@ -220,6 +222,14 @@ theorem isDelaunayTriangulation_iff_cotWeight_nonneg (hE : Module.finrank ℝ E 
           0 ≤ cotWeight V T a b := by
   sorry
 
+/-- 2.4 In a Euclidean plane, any two Delaunay triangulations of `V` have the same cotangent
+weights, with no hypothesis on cocircular points of `V`. -/
+theorem cotWeight_eq_of_isDelaunayTriangulation (hE : Module.finrank ℝ E = 2) {V : Finset E}
+    {D D' : SimplicialComplex ℝ E} (hD : IsDelaunayTriangulation D V)
+    (hD' : IsDelaunayTriangulation D' V) :
+    cotWeight V D = cotWeight V D' := by
+  sorry
+
 end LayerTwo
 
 /-! ## Layer 3: Rippa's theorem -/
@@ -276,13 +286,12 @@ theorem exists_isDelaunayTriangulation_dirichletEnergy_le (hE : Module.finrank �
             dirichletEnergy (convexHull ℝ (V : Set E)) gT := by
   sorry
 
-/-- 3.5 If no four points of `V` lie on a common sphere whose open ball contains no point of `V`,
-the Delaunay triangulation minimises the energy of the piecewise linear interpolant of every
-`f`. -/
+/-- 3.5 In a Euclidean plane, every Delaunay triangulation of `V` minimises the energy of the
+piecewise linear interpolant of every `f` over all triangulations of `V`. -/
 theorem dirichletEnergy_le_of_isDelaunayTriangulation (hE : Module.finrank ℝ E = 2)
     {V : Finset E} {D T : SimplicialComplex ℝ E} (hD : IsDelaunayTriangulation D V)
-    (hT : IsTriangulation T V) (hgen : ∀ q ⊆ V, q.card = 4 → ¬ IsDelaunay V q)
-    {f gD gT : E → ℝ} (hgD : IsPLInterpolant D f gD) (hgT : IsPLInterpolant T f gT) :
+    (hT : IsTriangulation T V) {f gD gT : E → ℝ} (hgD : IsPLInterpolant D f gD)
+    (hgT : IsPLInterpolant T f gT) :
     dirichletEnergy (convexHull ℝ (V : Set E)) gD ≤
       dirichletEnergy (convexHull ℝ (V : Set E)) gT := by
   sorry
@@ -310,13 +319,13 @@ theorem harmonicIndex_lt_of_isLawsonFlip (hE : Module.finrank ℝ E = 2) {V : Fi
     harmonicIndex V T' < harmonicIndex V T := by
   sorry
 
-/-- 4.3 If no four points of `V` lie on a common sphere whose open ball contains no point of `V`,
-the harmonic index of the Delaunay triangulation is smaller than that of every other
-triangulation of `V`. -/
-theorem harmonicIndex_lt_of_ne (hE : Module.finrank ℝ E = 2) {V : Finset E}
-    {D T : SimplicialComplex ℝ E} (hD : IsDelaunayTriangulation D V) (hT : IsTriangulation T V)
-    (hgen : ∀ q ⊆ V, q.card = 4 → ¬ IsDelaunay V q) (hne : T ≠ D) :
-    harmonicIndex V D < harmonicIndex V T := by
+/-- 4.3 In a Euclidean plane, the harmonic index of a Delaunay triangulation of `V` is at most
+that of every triangulation `T` of `V`, and strictly smaller when `T` is not Delaunay. -/
+theorem harmonicIndex_le_of_isDelaunayTriangulation (hE : Module.finrank ℝ E = 2)
+    {V : Finset E} {D T : SimplicialComplex ℝ E} (hD : IsDelaunayTriangulation D V)
+    (hT : IsTriangulation T V) :
+    harmonicIndex V D ≤ harmonicIndex V T ∧
+      (¬ IsDelaunayTriangulation T V → harmonicIndex V D < harmonicIndex V T) := by
   sorry
 
 end LayerFour
