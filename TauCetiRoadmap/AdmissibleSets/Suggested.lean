@@ -117,10 +117,11 @@ theorem realize_foundationSchema {M : Type} [Language.set.Structure M] [Finite �
 
 end KP
 
-/-- §0.2: an **admissible set** is a transitive set satisfying `KP` with its inherited membership
-(Barwise §II.1). -/
+/-- §0.2: an **admissible set** is a nonempty transitive set satisfying `KP` with its inherited
+membership (Barwise §II.1). Nonemptiness is explicit because the empty structure satisfies every
+axiom of `KP`; for a transitive set it is equivalent to `∅ ∈ A`. -/
 def IsAdmissible (A : ZFSet.{0}) : Prop :=
-  A.IsTransitive ∧ A ⊨ KP.theory
+  A.IsTransitive ∧ A ⊨ KP.theory ∧ ∅ ∈ A
 
 /-- §0.3: the ordinal of a set, the least ordinal whose von Neumann set is not an element. For a
 transitive set this is the order type of its ordinals (Barwise's `o(A)`). -/
