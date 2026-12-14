@@ -94,7 +94,7 @@ of the downstream Hecke functional-equation constants and higher-rank local cons
 ReductiveGroupsPartII RG2.5.2 → §2.9's L-parameters. PadicPeriodRings §§7.2–7.3 → §2.10's
 conditions at the places above `ℓ`; with NoncommutativeAndEquivariantIwasawa §F.6.3 → §5.13a's
 geometric representations; §§2.10 and 5.13a → the downstream PadicHodgeTheory §3.8's stability of
-these conditions under tensor operations and finite restriction.
+these conditions under tensor operations, and of §5.13a's under finite restriction.
 Section 7.12 consumes CFSGBasicProperties T2 after constructing the valid matrix comparison. Section 7.6's Tate
 vanishing uses ClassFieldTheory Layers 5, 10–12 and its own idelic torsion-character extension;
 ArithmeticGaloisDuality consumes that vanishing.
@@ -1091,6 +1091,8 @@ that source and is not derived here.
 
 ### 1.18 Half-integral Tate twists
 
+The definitions and statements of this section are derived from what their *Needs:* lines cite.
+
 **Square roots of the cyclotomic character.** Let `F` be a field, `ℓ` a prime and `A` a topological
 `ℤ_ℓ`-algebra. A square root of `χ_ℓ` is a continuous character `ψ : G_F → A^×` with `ψ² = χ_ℓ`
 (§1.2's *cyclotomicPow* `ℓ 1`). It is data: the Lean carries `ψ` with the hypothesis
@@ -1145,6 +1147,11 @@ and that `[V] ↦ [V^∨]` is a ring involution. For `x = [V] − [W]` and `g �
 `dim V = dim W`, and then Brauer–Nesbitt (§1.8) gives `V^ss ≅ W^ss`. *Needs:* §§1.1–1.2 and
 1.7–1.8; Tau Ceti `jordanHolderMultiplicity`, `jordanHolderMultiplicity_eq_add_of_exact`; Mathlib
 `FreeAddCommGroup`.
+
+Deligne 1973, 1.1, p. 507, defines this ring, with the same basis and product, for an abstract
+group without continuity conditions. For `k = ℂ` and `Γ = G_F`, `F` a field, every continuous
+finite-dimensional representation has finite image, and `[V] ↦ [V]` identifies `R_ℂ(G_F)` as a ring
+with the Grothendieck ring *VirtualArtinRep* `F` of the downstream ArtinRepresentations §1.6.
 
 **The decomposition map.** For `E/ℚ_ℓ` finite, define *ContinuousRep.decompositionMap*
 `d : R_E(Γ) → R_{k_E}(Γ)` on the basis by `d[T] = [Λ_T/ϖΛ_T]` for any integral model `Λ_T` of `T`
@@ -2221,7 +2228,8 @@ GlobalNumberFields Layers 9–10 (idele-class characters); Mathlib's Galois theo
 **Group-valued ramification predicates.** For a group `H` and a homomorphism `ρ` from `G_K` or from
 `W_K` to `H`, define *GaloisRep.IsUnramifiedHom* `ρ`, that `ρ(I_K) = 1`, and
 *GaloisRep.IsTamelyRamifiedHom* `ρ`, that `ρ(P_K) = 1`, with `P_K ⊆ I_K ⊆ W_K` through
-ClassFieldTheory Layer 9's open inertia embedding; on `G_K` the Lean reads them as
+ClassFieldTheory Layer 9's open inertia embedding (Deligne 1973, 2.3, p. 523, for linear
+representations of `W_K`); on `G_K` the Lean reads them as
 `inertiaSubgroup K ≤ ρ.ker` and `wildInertiaSubgroup K ≤ ρ.ker`, and on `W_K` through that
 embedding. A `ρ` that is not unramified is ramified, and one that is not
 tamely ramified is wildly ramified. For a number field `F` and `ρ : G_F → H`, define
@@ -2258,6 +2266,8 @@ Frobenius, `Gal(K^ur/K) ≅ Ẑ`).
   that vanishes at `Φ`, as the trivial one does.
 
 ### 2.9 Ramification of L-parameters
+
+The definitions and statements of this section are derived from what their *Needs:* lines cite.
 
 **Ramification of L-parameters.** Let `G` be a connected reductive group over `K`, `R` a commutative
 ring and `^LG(R) = Ĝ(R) ⋊ Γ` its L-group in the finite Galois, Galois or Weil form of
@@ -2297,6 +2307,7 @@ At a place above `ℓ` the local condition is Fontaine's semistability of PadicP
 prime of that roadmap being `ℓ`; its potential form, with the period module `D_pst`, is
 NoncommutativeAndEquivariantIwasawa §F.6.4's. This section states the global conditions, which also
 constrain inertia at the places not above `ℓ`.
+The definitions and statements of this section are derived from what their *Needs:* lines cite.
 
 **Semistability at every place.** Let `E` be a finite extension of `ℚ_ℓ` or `ℚ̄_ℓ` and `ρ` a
 continuous representation of `G_F` on a finite-dimensional `E`-space `V`. For a finite place `v`,
@@ -3812,6 +3823,8 @@ and not on the embeddings at the places above `ℓ`; and it is invariant under c
 along `E ⊆ E'`. Prove finally that `ρ` is geometric iff its ramification set is finite and it is
 potentially semistable in the sense of §2.10, by NoncommutativeAndEquivariantIwasawa §F.6.3's
 `deRham_iff_potentiallySemistable` at the places above `ℓ` and §2.10's local criterion.
+Khare–Wintenberger 2009 (I), §5.1, p. 7, define geometric representations by this last form, with
+potential semistability asked only at the places above `ℓ`, equivalent by §2.10's local criterion.
 *Needs:* §§1.5, 2.1, 2.2, 2.3 and 2.10; PadicPeriodRings §§7.2–7.3;
 NoncommutativeAndEquivariantIwasawa §F.6.3; ReductiveGroups Layer 1.
 
@@ -5868,7 +5881,8 @@ injectivity of their comparison maps and the stable period lines its §7.2's, an
 monodromy theorem and the period module `D_pst` of a potentially semistable representation
 NoncommutativeAndEquivariantIwasawa §§F.6.3–F.6.4's; §§2.10 and 5.13a impose them at the places
 above `ℓ`, and the downstream PadicHodgeTheory §3.8 proves the stability of these global conditions
-under tensor operations and finite restriction. The L-group is ReductiveGroupsPartII RG2.5.2's; §2.9
+under tensor operations, and of §5.13a's under finite restriction, which §2.10 proves itself for
+semistability. The L-group is ReductiveGroupsPartII RG2.5.2's; §2.9
 owns the ramification conditions on L-parameters.
 Section 2.7 owns arithmetic character constants defined by finite Gauss sums, the
 standard-test-function evaluations, the finite-sum root-number product formula and the
