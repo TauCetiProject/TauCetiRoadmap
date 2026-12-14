@@ -37,9 +37,9 @@ Layer 6, the two-sided transform is
 [ProbabilisticAndMetricNumberTheoryPartII](../ProbabilisticAndMetricNumberTheoryPartII/README.md)
 §2.5, and Watson's lemma and the complex Gamma integral are
 [AsymptoticExpansions](../AsymptoticExpansions/README.md) Layers 3–4, which treats absolutely
-convergent Laplace integrals only. The abscissae, the half-plane theory and the operational rules
-pass to the companion roadmaps on Abelian and Tauberian theorems for Laplace integrals, on the
-Stieltjes transform and on the Kontorovich–Lebedev transform (see *Downstream consumers*).
+convergent Laplace integrals only. The abscissae, the half-plane theory, the operational rules and
+uniqueness pass to AbelianAndTauberianTheoremsForLaplaceIntegrals and StieltjesTransform (see
+*Downstream consumers*).
 
 ## How to read the build
 
@@ -61,8 +61,12 @@ The layers are in build order: each layer needs only earlier layers and the supp
 
 - **Values.** `E` is a complex Banach space (`NormedAddCommGroup E`, `NormedSpace ℂ E`,
   `CompleteSpace E`), with the real structure obtained by restricting scalars. Completeness is
-  needed because the Bochner integral is `0` on a space that is not complete. Sections 4.1–4.3,
-  5.1 and Layer 6 are stated for `f : ℝ → ℂ`; the rest for `E`-valued `f`.
+  needed because the Bochner integral is `0` on a space that is not complete. The integrated
+  inversion formula 4.1, the Parseval formula 5.1 and the pairs of Layer 6 are stated for
+  `f : ℝ → ℂ`, as are the nonnegative case and Doetsch's example in 1.3 and the absolutely
+  convergent factor `f₁` of 3.4; the rest is stated for `E`-valued `f`. The uniqueness corollary
+  of 4.1, the support theorem 4.2 and inversion by residues 4.3 are `E`-valued and reduce to the
+  scalar case by continuous linear functionals.
 - **The integrand** is `Complex.exp (-s * t) • f t`, the form of Tau Ceti's `TauCeti.HasLaplace`.
   Only the values of `f` on `[0, ∞)` enter.
 - **The improper transform.** `HasImproperLaplace f s F` says that `f` is locally integrable on
@@ -71,9 +75,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   is needed: the interval integrals of `t ↦ 1/t` are all the junk value `0`. `improperLaplace f s`
   is the limit of the truncated integrals (`limUnder`); its value where the integral diverges is
   unspecified, and no statement uses it there (`HasImproperLaplace.improperLaplace_eq` gives the
-  value at a point of convergence; it is proved in `Suggested.lean` and is to be moved as it
-  stands). The names differ from Tau Ceti's `TauCeti.HasLaplace`, which is the absolutely
-  convergent transform as a Bochner integral.
+  value at a point of convergence, with its proof in `Suggested.lean`). The names differ from Tau
+  Ceti's `TauCeti.HasLaplace`, which is the absolutely convergent transform as a Bochner integral.
 - **Abscissae and growth bounds** are infima in `EReal` over sets of reals:
   `laplaceAbscissaOfConv f` over the real `x` at which the improper integral converges,
   `laplaceAbscissaOfAbsConv f` over the real `x` at which `e^{−xt} f(t)` is integrable on
@@ -127,8 +130,9 @@ Bochner integral with the limit `F`.
   are `T`, and the value is unspecified.
 - `improperLaplace`, `sin t / t` at `s = 0`: the value is `π/2`, while the Bochner integral of the
   non-integrable function `sin t / t` on `(0, ∞)` is the junk value `0`.
-- `ImproperLaplaceConvergent`, `t ↦ e^{t²}`: false at every `s`, since `e^{−st + t²}` is
-  unbounded on every half-line.
+- `ImproperLaplaceConvergent`, `t ↦ e^{t²}`: false at every `s`, by 1.4: the primitive
+  `Φ(t) = ∫₀^t e^{u²} du ≥ e^{(t−1)²}` for `t ≥ 1` has no limit and grows faster than every
+  exponential, so `σ_c = ω(Φ) = ⊤`.
 - `ImproperLaplaceConvergent`, `(1 + t)^{−1}`: true at `s = i`.
 - `ImproperLaplaceConvergent`, `(1 + t)^{−1}`: false at `s = 0`.
 - Negative control: by the two Checks above, on the line `Re s = σ_c = 0` convergence is not
@@ -191,7 +195,7 @@ on the interval of `n` substitute `eᵗ = log v` to get the block
 `I_n(x) = ∫_n^{n+1} (log v)^{−x−1} v^{−1/2} dv`; for every real `x` the blocks decrease to `0`
 from some `n` on, so the alternating series converges (Leibniz), and between the endpoints
 `log log n` the truncated integral lies between consecutive partial sums. Absolute divergence:
-`e^{−xt} exp(eᵗ/2)` is unbounded for every real `x`, and on the block of `n` it is at least
+on the block of `n` the function `e^{−xt} exp(eᵗ/2)` is at least
 `min((log n)^{−x}, (log(n + 1))^{−x}) n^{1/2}` while the block has length about `1/(n log n)`,
 so the sum of the blocks diverges.
 
@@ -296,9 +300,10 @@ truncated integrals of `(−t)ⁿ f(t)`.
   Theorem 23.2 and its Supplement, p. 141).
 - **Absolutely convergent transforms** (prose corollary): if `e^{−x₀t} f(t)` is integrable, the
   transform tends to `0` as `|s| → ∞` in the whole half-plane `Re s ≥ x₀` (Doetsch,
-  Theorem 23.6, p. 145, and Theorem 23.7, p. 146). Route: the decay theorem of the module
-  `TauCeti/Analysis/LaplaceTransform/Decay.lean` of the pinned Tau Ceti, for `f` integrable on
-  `[0, ∞)`, applied to `e^{−x₀t} f(t)` and shifted by `x₀`.
+  Theorem 23.6, p. 145, and Theorem 23.7, p. 146). Route: Tau Ceti's decay theorem
+  `TauCeti.tendsto_integral_Ici_smul_cexp_neg_mul_cocompact` (for `g` integrable on `[0, ∞)`,
+  `∫_{[0,∞)} e^{−zt} g(t) dt → 0` along `cocompact ℂ ⊓ 𝓟 {z | 0 ≤ Re z}`), applied to
+  `g(t) = e^{−x₀t} f(t)` and shifted by `x₀`.
 - **Polynomials** (prose corollary): a polynomial that agrees with the transform on a right
   half-plane is `0`. Route: the sector limit along the positive real axis.
 
@@ -311,8 +316,8 @@ piece on `[T₂, ∞)` is close to `F(s₁) e^{−(s−s₁)T₂}` with an error
 `0` as `Re s → ∞`. A sector with vertex `z₀` lies, beyond some abscissa, inside a sector with
 vertex at a point of convergence and a slightly larger opening (the Supplement).
 
-*Needs:* 1.2, 1.3; Tau Ceti `TauCeti/Analysis/LaplaceTransform/Decay.lean`: the decay theorem (for
-the decay corollary).
+*Needs:* 1.2, 1.3; Tau Ceti `TauCeti.tendsto_integral_Ici_smul_cexp_neg_mul_cocompact` (for the
+decay corollary).
 
 **Checks.**
 - `f = 1`: `1/s → 0` in every sector, and also along `Re s = 1`.
@@ -333,10 +338,12 @@ the decay corollary).
 *Proof route* (Doetsch, p. 147). In the sector `|arg(s − s₁)| ≤ π/6` with `s₁ = Re s₀ + ε/2`
 the transform is bounded by 2.1. In the rest of the half-plane use 1.2 at `s₁`:
 `F(s) = (s − s₁) ∫₀^∞ e^{−(s−s₁)t} φ(t) dt`; the integral is an absolutely convergent transform
-of a bounded function, which tends to `0` as `|Im s| → ∞` uniformly for `Re s ≥ Re s₀ + ε` by the
-Riemann–Lebesgue argument of 2.1 (the decay theorem of Tau Ceti), and `|s − s₁| ≤ C |Im s|` there.
+of a bounded function, which tends to `0` as `|Im s| → ∞` uniformly for `Re s ≥ Re s₀ + ε`: Tau
+Ceti's `TauCeti.tendsto_integral_Ici_smul_cexp_neg_mul_cocompact`, applied to the integrable
+function `e^{−εt/2} φ(t)`, gives the limit `0` along `cocompact ℂ` in the closed half-plane
+`Re(s − s₁) ≥ ε/2`, which is that uniformity; and `|s − s₁| ≤ C |Im s|` there.
 
-*Needs:* 1.2, 2.1; Tau Ceti `TauCeti/Analysis/LaplaceTransform/Decay.lean`: the decay theorem.
+*Needs:* 1.2, 2.1; Tau Ceti `TauCeti.tendsto_integral_Ici_smul_cexp_neg_mul_cocompact`.
 
 **Checks.**
 - `f = 1`: `|1/s| ≤ 1/|Im s|`, far below `η |Im s|`.
@@ -426,8 +433,8 @@ constant gives the rule at `x₀` and, by 1.3, on `Re s > x₀`. Induct on `n`, 
 [ArithmeticDirichletSeriesPartII §0.1a](../ArithmeticDirichletSeriesPartII/README.md), Tau Ceti's
 `TauCeti.hasLaplace_deriv_of_primitive`.
 
-*Needs:* 1.3, 3.2; Tau Ceti `TauCeti/Analysis/LaplaceTransform/Elementary.lean`: the transform of a
-constant; ArithmeticDirichletSeriesPartII §0.1a (for comparison only).
+*Needs:* 1.3, 3.2; Tau Ceti `TauCeti.hasLaplace_const` (the transform of a constant);
+ArithmeticDirichletSeriesPartII §0.1a (for comparison only).
 
 **Checks.**
 - `n = 1`, `g 0 = cos`, `g 1 = −sin`, `x₀ = 1`: `−1/2 = 1 · 1/2 − 1`.
@@ -470,10 +477,15 @@ part tends to `F₁ F₂` and the second to `0` by dominated convergence, since 
   integral of `f : ℝ → ℂ` converges at a real `x₀ ≥ 0` and `x > x₀`, then
   `(2π)⁻¹ ∫_{−T}^{T} e^{(x+iy)t} F(x + iy)/(x + iy) dy` tends to `∫₀^t f` for `t ≥ 0` and to `0`
   for `t < 0` (Doetsch, Theorem 27.1, p. 179).
-- **Uniqueness** (prose corollary): if two improper transforms agree on a half-plane `Re s > x₁`,
-  the functions agree almost everywhere on `(0, ∞)`. Route: integrated inversion on a line
-  `Re s = x > max(x₁, 0)` gives `∫₀^t f = ∫₀^t g` for every `t`, and then Mathlib's
-  `MeasureTheory.ae_eq_zero_of_forall_setIntegral_eq_of_sigmaFinite` applied on intervals.
+- **Uniqueness** (prose corollary): if the improper transforms of `f, g : ℝ → E` converge and
+  agree on a half-plane `Re s > x₁`, then `f = g` almost everywhere on `(0, ∞)`. Route: for each
+  continuous linear functional `ℓ` on `E`, `ℓ ∘ f` has improper transform `ℓ ∘ 𝓛f` wherever `f`
+  converges (`ℓ` commutes with interval integrals, `ContinuousLinearMap.intervalIntegral_comp_comm`,
+  and with limits). Integrated inversion for `ℓ ∘ f` and `ℓ ∘ g` on a line `Re s = x > max(x₁, 0)`
+  gives `ℓ(∫₀^t f) = ℓ(∫₀^t g)` for every `t`, so `∫₀^t f = ∫₀^t g` for every `t`, since the dual
+  separates points (`SeparatingDual.eq_iff_forall_dual_eq`); then Mathlib's
+  `MeasureTheory.ae_eq_zero_of_forall_setIntegral_eq_of_sigmaFinite` applied on intervals. The
+  exceptional null set does not depend on `ℓ`, because the argument passes through the primitives.
 
 *Proof route* (Doetsch, p. 179). Let `Φ(t) = ∫₀^t f` for `t ≥ 0` and `Φ = 0` for `t < 0`.
 By 1.4, `σ_c ≤ x₀` gives `Φ = O(e^{x′t})` for every `x′ > x₀` (with `x′ > 0`), so `e^{−xt} Φ(t)`
@@ -485,6 +497,7 @@ Laplace form, applied to `Φ` with `c = x` and `u₀ = t`, gives the limit
 `(Φ(t⁻) + Φ(t⁺))/2 = Φ(t)`.
 
 *Needs:* 1.3, 1.4, 3.2; AnalyticNumberTheoryPartIII §7.3; Mathlib
+`ContinuousLinearMap.intervalIntegral_comp_comm`, `SeparatingDual.eq_iff_forall_dual_eq`,
 `MeasureTheory.ae_eq_zero_of_forall_setIntegral_eq_of_sigmaFinite` (for the corollary).
 
 **Checks.**
@@ -501,13 +514,14 @@ Laplace form, applied to `Φ` with `c = x` and `u₀ = t`, gives the limit
 ### 4.2 Functions vanishing on a half-line
 
 - **Support in `[0, h]`** (`ae_eq_zero_Ioi_iff_exists_entire`): let the improper integral of
-  `f : ℝ → ℂ` converge at some `s₀` and let `h ≥ 0`. Then `f = 0` a.e. on `(h, ∞)` if and only if
-  there are an entire `G` equal to `improperLaplace f` on `Re s > σ_c` and a constant `C` with
-  `‖G(x + iy)‖ ≤ C` and `‖G(−x + iy)‖ ≤ C e^{hx}` for all `x ≥ 0` and real `y` (Doetsch,
+  `f : ℝ → E` converge at some `s₀` and let `h ≥ 0`. Then `f = 0` a.e. on `(h, ∞)` if and only if
+  there are an entire `G : ℂ → E` equal to `improperLaplace f` on `Re s > σ_c` and a constant `C`
+  with `‖G(x + iy)‖ ≤ C` and `‖G(−x + iy)‖ ≤ C e^{hx}` for all `x ≥ 0` and real `y` (Doetsch,
   Theorem 27.3, p. 181).
 
-*Proof route* (Doetsch, pp. 181–183). Necessity: `G(s) = ∫₀^h e^{−st} f(t) dt` is entire (1.5,
-compact support) with the two bounds by `|e^{−st}| ≤ 1` and `≤ e^{hx}`. Sufficiency: take a real
+*Proof route* (Doetsch, pp. 181–183, for scalar `f`). Necessity: `G(s) = ∫₀^h e^{−st} f(t) dt` is
+entire (1.5, compact support) with the two bounds by `|e^{−st}| ≤ 1` and `≤ e^{hx}`. Sufficiency,
+first for `E = ℂ`: take a real
 `x₀ ≥ 0` of convergence (1.3) and `x > x₀`; by 4.1, `∫₀^t f` is the limit of the truncated
 Bromwich integrals of `G(s)/s`. Close the segment `[x − iω, x + iω]` by horizontal segments and the
 left semicircle of radius `ω` about `0`; Cauchy's theorem gives `G(0)` for the closed contour. For
@@ -515,9 +529,14 @@ left semicircle of radius `ω` about `0`; Cauchy's theorem gives `G(0)` for the 
 `C e^{tx}/ω`, so they are `O(1/ω)`; on the semicircle Jordan's inequality
 `sin φ ≥ 2φ/π` bounds the integral by `π C / ((t − h) ω)` (Doetsch, (5) and (6), pp. 182–183); so
 `∫₀^t f = G(0)` for every `t > h`; hence `∫_h^t f = 0` for `t > h`, and `f = 0` a.e. on `(h, ∞)`
-by the uniqueness of 4.1.
+by the uniqueness of 4.1. For `E`-valued `f` and a continuous linear functional `ℓ`, `ℓ ∘ G` is
+entire with the two bounds (constant `‖ℓ‖ C`) and equals the transform of `ℓ ∘ f` on
+`Re s > σ_c(f)`, hence on `Re s > σ_c(ℓ ∘ f)` by the identity theorem (both sides are holomorphic
+there by 1.5); the scalar case gives `ℓ(∫_h^t f) = 0` for all `t > h` and all `ℓ`, so
+`∫_h^t f = 0`, and `f = 0` a.e. on `(h, ∞)` as before.
 
-*Needs:* 1.3, 1.5, 4.1; Mathlib
+*Needs:* 1.3, 1.5, 4.1; Mathlib `SeparatingDual.eq_iff_forall_dual_eq`,
+`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`,
 `Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable`,
 `Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`,
 `PhragmenLindelof.right_half_plane_of_tendsto_zero_on_real` (an alternative route through
@@ -533,7 +552,7 @@ Phragmén–Lindelöf and Liouville for the function `e^{hs}(G(s) − ∫₀^h e
 
 ### 4.3 Inversion by residues
 
-- **Residue form** (`eq_sum_circleIntegral_of_hasLaplace`): let `f : ℝ → ℂ` have absolutely
+- **Residue form** (`eq_sum_circleIntegral_of_hasLaplace`): let `f : ℝ → E` have absolutely
   convergent transform `F(s)` on `Re s > x₀`; let `F` extend holomorphically to the complement of
   a finite set `Z`, with `‖F(s)‖ ≤ M ‖s‖^{−p}` for `‖s‖ ≥ R` and some `p > 0`. If `t > 0`, `f` is
   continuous at `t` and of bounded variation on `[t − δ, t + δ]` with `0 < δ < t`, then
@@ -552,11 +571,18 @@ inequality bounds `∫ |e^{ts}| |ds|` over the left part by `π/t`, so the arc c
 `O(ρ_T^{−p})`, and the two short pieces right of the imaginary axis contribute
 `O(e^{xt} ρ_T^{−p})`. Cauchy's theorem for the region inside the closed curve minus the small
 discs (Mathlib's rectangle and circle forms) turns the closed integral into the sum of the circle
-integrals.
+integrals. This is the scalar case. For `E`-valued `f`, apply it to `ℓ ∘ f` and `ℓ ∘ F` for each
+continuous linear functional `ℓ`: absolute convergence passes by Tau Ceti's
+`ContinuousLinearMap.hasLaplace`, holomorphy and the bound (with `‖ℓ‖ M`) pass directly,
+continuity at `t` and bounded variation pass because `ℓ` is Lipschitz
+(`LipschitzOnWith.comp_boundedVariationOn`), and `ℓ` commutes with the circle integrals
+(`ContinuousLinearMap.intervalIntegral_comp_comm`); the dual separates points.
 
-*Needs:* AnalyticNumberTheoryPartIII §7.3; Mathlib
+*Needs:* AnalyticNumberTheoryPartIII §7.3; Tau Ceti `ContinuousLinearMap.hasLaplace`; Mathlib
 `Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable`,
-`Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`.
+`Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`,
+`LipschitzOnWith.comp_boundedVariationOn`, `ContinuousLinearMap.intervalIntegral_comp_comm`,
+`SeparatingDual.eq_iff_forall_dual_eq`.
 
 **Checks.**
 - `F(s) = 1/(s(s − a))`, `a = 1/2`, `p = 2`, `t = 1`, `r = 1/10`: the circle integrals are `−2`
@@ -585,8 +611,10 @@ density `ρ_k(u) = (k/t)^{k+1} u^k e^{−ku/t}/k!`, an approximate identity at `
 `t/√k`. For bounded continuous `f` this is the standard approximate-identity estimate. In general
 fix `ω > max(σ_c, 0)`, so that `Φ = ∫₀^· f` is `O(e^{ωu})` by 1.4, and for `k > ωt` integrate by
 parts against `G(u) = ∫_t^u (f − f(t))`, which is `o(|u − t|)` at the Lebesgue point; the boundary
-terms vanish and the remaining integral is split near and away from `t`. The Lipschitz case is in
-the pinned Tau Ceti (module `TauCeti/Analysis/LaplaceTransform/PostWidder.lean`).
+terms vanish and the remaining integral is split near and away from `t`. For `f` Lipschitz on
+`(0, ∞)` with absolutely convergent transform, Tau Ceti's
+`TauCeti.norm_smul_iteratedDeriv_sub_le_of_hasLaplace` bounds the error at `(k + 1)/a` by
+`K √(k + 1)/a`.
 
 *Needs:* 1.4, 1.5; Mathlib `IsUnifLocDoublingMeasure.ae_tendsto_average_norm_sub` (for the
 corollary).
@@ -624,9 +652,9 @@ corollary).
 `g = 1_{(0,∞)} e^{−xt} f` is in `L¹ ∩ L²`, `F(x + 2πiξ) = 𝓕g(ξ)`, and Plancherel for
 `L¹ ∩ L²` (the Tau Ceti theorem named above) gives the identity.
 
-*Needs:* 1.1; Tau Ceti `TauCeti/Analysis/Fourier/LpSpace.lean`: Plancherel on `L¹ ∩ L²`; Tau Ceti
-`TauCeti/Analysis/LaplaceTransform/Fourier.lean`: the transform on a line as a Fourier transform;
-ProbabilisticAndMetricNumberTheoryPartII §2.5 (for the two-sided corollary).
+*Needs:* 1.1; Tau Ceti `MeasureTheory.Integrable.eLpNorm_fourier_two_eq` (Plancherel on
+`L¹ ∩ L²`), `TauCeti.HasLaplace.fourierIntegral_probChar_eq` (the transform on a line as a Fourier
+integral); ProbabilisticAndMetricNumberTheoryPartII §2.5 (for the two-sided corollary).
 
 **Checks.**
 - `f = e^{−t}`, `x = 0`: `∫₀^∞ e^{−2t} dt = 1/2` and `∫ dξ/(1 + 4π²ξ²) = 1/2` (mpmath).
@@ -651,12 +679,11 @@ forms follow from the bridge of 1.1.
   `cosh(at) = cos(iat)`, and `|Im(ia)| = |Re a|`.
 
 *Proof route.* `sin(at) = (e^{iat} − e^{−iat})/(2i)`; the exponential pair `1/(s − w)` for
-`Re s > Re w` (Tau Ceti's exponential pair, `TauCeti/Analysis/LaplaceTransform/Elementary.lean`) at
-`w = ±ia`, linearity (the additivity of ArithmeticDirichletSeriesPartII §0.1), and
+`Re s > Re w` (Tau Ceti's exponential pair `TauCeti.hasLaplace_cexp_mul`) at `w = ±ia`, linearity
+(the additivity of ArithmeticDirichletSeriesPartII §0.1), and
 `1/(s − ia) − 1/(s + ia) = 2ia/(s² + a²)`.
 
-*Needs:* ArithmeticDirichletSeriesPartII §0.1; Tau Ceti
-`TauCeti/Analysis/LaplaceTransform/Elementary.lean`: the exponential pair.
+*Needs:* ArithmeticDirichletSeriesPartII §0.1; Tau Ceti `TauCeti.hasLaplace_cexp_mul`.
 
 **Checks.**
 - `a = 0.7 + 0.3i`, `s = 1.5 + 0.8i`: numerical integration and `a/(s² + a²)` agree to 50
@@ -674,11 +701,11 @@ in AsymptoticExpansions §4.1.
 - **Powers times logarithms at complex rate**: for `Re ν > −1` and `Re s > 0`, the transform of
   `t^ν log t` is `Γ(ν + 1) s^{−ν−1} (ψ(ν + 1) − log s)` with principal powers and logarithm
   (Oberhettinger–Badii, 6.37, p. 53). Route: at real `s > 0` this is Tau Ceti's logarithmic Gamma
-  moment (`TauCeti/Analysis/SpecialFunctions/Gamma/IntegralComplexRate.lean`),
+  moment `Complex.integral_cpow_mul_log_mul_exp_neg_mul_Ioi`,
   `∫₀^∞ t^{z−1} log t e^{−xt} dt = (Γ′(z) − Γ(z) log x) x^{−z}` at `z = ν + 1`, with `Γ′ = Γψ`; both
-  sides are holomorphic in `s` on `Re s > 0` (the left by the integrability of `t^ν log t e^{−st}`
-  in the same module and `TauCeti.differentiableOn_of_hasLaplace_re_gt`), so they agree there by the
-  identity theorem.
+  sides are holomorphic in `s` on `Re s > 0` (the left by the integrability of `t^ν log t e^{−st}`,
+  `Complex.integrableOn_cpow_mul_log_pow_mul_exp_neg_mul_Ioi`, and
+  `TauCeti.differentiableOn_of_hasLaplace_re_gt`), so they agree there by the identity theorem.
 - **The logarithm**: the transform of `log t` is `−(γ + log s)/s` for `Re s > 0`, with Euler's
   constant `γ` (Oberhettinger–Badii, 6.37, p. 53, with their exponent `v = 1`; Doetsch, table
   no. 37, p. 320; Schiff, (2.6), p. 44). Route: `ν = 0`, `Γ(1) = 1` and `ψ(1) = −γ` (Mathlib
@@ -689,9 +716,9 @@ in AsymptoticExpansions §4.1.
   [AsymptoticExpansions §4.1](../AsymptoticExpansions/README.md) with Tau Ceti's damping rule
   `TauCeti.hasLaplace_cexp_mul_smul_iff`.
 
-*Needs:* AsymptoticExpansions §4.1; Tau Ceti
-`TauCeti/Analysis/SpecialFunctions/Gamma/IntegralComplexRate.lean`: the logarithmic Gamma moment at
-real rate and its integrability; Tau Ceti `TauCeti.differentiableOn_of_hasLaplace_re_gt`,
+*Needs:* AsymptoticExpansions §4.1; Tau Ceti `Complex.integral_cpow_mul_log_mul_exp_neg_mul_Ioi`,
+`Complex.integrableOn_cpow_mul_log_pow_mul_exp_neg_mul_Ioi`,
+`TauCeti.differentiableOn_of_hasLaplace_re_gt`,
 `TauCeti.hasLaplace_cexp_mul_smul_iff`; Mathlib `Complex.digamma`, `Complex.digamma_one`.
 
 **Checks.**
@@ -711,8 +738,7 @@ real rate and its integrability; Tau Ceti `TauCeti.differentiableOn_of_hasLaplac
 *Proof route.* Expand `Lₙ(t) = ∑_k (−1)ᵏ C(n, k) tᵏ/k!`, use `𝓛[tᵏ](s) = k!/s^{k+1}`, and sum:
 `∑_k C(n, k) (−1)ᵏ s^{n−k}/s^{n+1} = (s − 1)ⁿ/s^{n+1}`.
 
-*Needs:* Tau Ceti `Polynomial.laguerre`; Tau Ceti
-`TauCeti/Analysis/LaplaceTransform/Elementary.lean`: the power pair.
+*Needs:* Tau Ceti `Polynomial.laguerre`, `TauCeti.hasLaplace_pow` (the power pair).
 
 **Checks.**
 - `n = 0, 1, 2, 5` at `s = 2`: `1/2, 1/4, 1/8, 1/64`, matched by numerical integration
@@ -723,15 +749,13 @@ real rate and its integrability; Tau Ceti `TauCeti.differentiableOn_of_hasLaplac
 
 ## Downstream consumers
 
-- A companion roadmap on Abelian and Tauberian theorems for Laplace integrals uses the improper
-  transform and its abscissae (1.1–1.4), the representation through the primitive (1.2), the
-  sector decay (2.1) and the integration rule (3.2) for the conditional and function forms of the
-  initial- and final-value theorems.
-- A companion roadmap on the Stieltjes transform uses the improper transform (1.1), holomorphy
-  and the derivatives (1.5) and the Post–Widder formula (4.4), since the Stieltjes transform is an
-  iterated Laplace transform.
-- A companion roadmap on the Kontorovich–Lebedev transform uses the pairs of Layer 6 and the
-  absolute half-plane of 1.3.
+- AbelianAndTauberianTheoremsForLaplaceIntegrals uses the improper transform, its abscissae and
+  holomorphy (1.1–1.5), the sector decay (2.1), the operational rules (3.1–3.4) and the support
+  theorem 4.2 at `h = 0`, for `E`-valued functions, for the conditional and function forms of the
+  initial- and final-value theorems and for the Widder isometry.
+- StieltjesTransform uses the improper transform (1.1), the representation through the primitive
+  (1.2), the growth characterization (1.4), holomorphy (1.5) and the uniqueness corollary of 4.1,
+  since the Stieltjes transform is an iterated Laplace transform.
 
 ## Scope and ownership
 
@@ -745,7 +769,8 @@ characterization (1.4), holomorphy and the derivatives of the improper transform
 sectors and the `o(|y|)` bound (2.1–2.2), the four substitution rules for the improper transform
 (3.1), integration and differentiation of the original under conditional convergence (3.2–3.3),
 the extended convolution theorem (3.4), the integrated inversion formula and the conditional
-uniqueness corollary (4.1), the support theorem (4.2), inversion by residues (4.3), the Post–Widder
+uniqueness corollary for `E`-valued functions (4.1), the support theorem (4.2) and inversion by
+residues (4.3) for `E`-valued functions, the Post–Widder
 formula (4.4), the one-sided Parseval formula (5.1), and the pairs of Layer 6.
 
 **Not owned here.**
@@ -756,9 +781,9 @@ formula (4.4), the one-sided Parseval formula (5.1), and the pairs of Layer 6.
   open half-planes and the derivatives of the transform are in Tau Ceti only. This roadmap
   consumes them and adds the improper forms.
 - The elementary pairs at real rate and the Gamma moments are in the pinned Tau Ceti: the
-  exponential and power pairs (`TauCeti/Analysis/LaplaceTransform/Elementary.lean`), the sine pair
-  at real rate (`TauCeti/MeasureTheory/Integral/RpowLaplace.lean`), and the logarithmic Gamma moment
-  at real rate (`TauCeti/Analysis/SpecialFunctions/Gamma/IntegralComplexRate.lean`), whose case of
+  exponential and power pairs (`TauCeti.hasLaplace_cexp_mul`, `TauCeti.hasLaplace_pow`), the sine
+  pair at real rate (`TauCeti.integral_Ioi_exp_neg_mul_mul_sin`), and the logarithmic Gamma moment
+  at real rate (`Complex.integral_cpow_mul_log_mul_exp_neg_mul_Ioi`), whose case of
   rate `1` is the integral for `Γ′` of [SpecialFunctionsGamma](../SpecialFunctionsGamma/README.md)
   §3.4 (DLMF 5.9.19). Layer 6 consumes them and owns only the complex-rate and complex-parameter
   forms.
@@ -779,20 +804,18 @@ formula (4.4), the one-sided Parseval formula (5.1), and the pairs of Layer 6.
   and 4.3; its Dini-point form is in the pinned Tau Ceti.
 - Watson's lemma, the complex Gamma integral and inverse Laplace transforms in the absolutely
   convergent setting are [AsymptoticExpansions](../AsymptoticExpansions/README.md) §§3.3, 4.1, 4.2
-  and 4.4, which excludes conditionally convergent Laplace integrals. The revision
-  *AsymptoticExpansions: Lerch's theorem (§4.4a), and Laplace's method and stationary phase in
-  several variables (§§5.6–5.9, 6.3–6.5)* has a §4.4a with Lerch's uniqueness
-  theorem on arithmetic progressions, the convolution theorem and the integration rule for
+  and 4.4, which excludes conditionally convergent Laplace integrals. The extension of
+  AsymptoticExpansions by Lerch's theorem, its §4.4a, has Lerch's uniqueness theorem on
+  arithmetic progressions, the convolution theorem and the integration rule for
   absolutely convergent transforms, the rule for derivatives with jumps, uniqueness on
   half-planes for absolutely convergent transforms, and inversion at jumps. This roadmap does not
   use it: its conditional uniqueness (4.1) and support theorem (4.2) go through the integrated
   inversion formula, and its integration and convolution rules (3.2, 3.4) are the conditional
   forms.
-- The open pull request *Add Dunkl–Laplace injectivity and inversion interfaces*, which revises
-  JackIntegralTransforms, states a pointwise Post–Widder theorem for bounded `f` continuous at the
-  point, whose case `n = 1` is a special case of 4.4.
-- Abelian and Tauberian theorems for Laplace integrals, the Mellin transform, and the Stieltjes
-  transform belong to companion roadmaps (see *Downstream consumers*).
+- Abelian and Tauberian theorems for Laplace integrals are
+  AbelianAndTauberianTheoremsForLaplaceIntegrals, the Mellin transform is
+  MellinTransformOnWeightedSpaces, and the Stieltjes transform is StieltjesTransform (see
+  *Downstream consumers*). The Kontorovich–Lebedev transform is outside this roadmap.
 
 ## Exact supplier contracts
 
@@ -809,6 +832,10 @@ formula (4.4), the one-sided Parseval formula (5.1), and the pairs of Layer 6.
   convolution and its integral (3.4).
 - `MeasureTheory.ae_eq_zero_of_forall_setIntegral_eq_of_sigmaFinite`: a function with vanishing
   integrals over all measurable sets of finite measure vanishes a.e. (4.1, 4.2).
+- `ContinuousLinearMap.intervalIntegral_comp_comm`, `SeparatingDual.eq_iff_forall_dual_eq`,
+  `LipschitzOnWith.comp_boundedVariationOn`: continuous linear functionals commute with interval
+  integrals, separate points, and preserve bounded variation (4.1, 4.2, 4.3).
+- `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`: the identity theorem (4.2).
 - `Complex.integral_boundary_rect_eq_zero_of_differentiable_on_off_countable`,
   `Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`,
   `PhragmenLindelof.right_half_plane_of_tendsto_zero_on_real`: Cauchy's theorem for rectangles
@@ -828,16 +855,30 @@ formula (4.4), the one-sided Parseval formula (5.1), and the pairs of Layer 6.
   `TauCeti.HasLaplace.indicator_Ici_comp_sub_right`: dilation, damping and delay of the absolutely
   convergent transform (3.1, 3.4, 6.2).
 - `TauCeti.hasLaplace_deriv_of_primitive`: the transform of a derivative (3.3, for comparison).
-- `TauCeti/Analysis/LaplaceTransform/Elementary.lean`: the transforms of `1`, of `e^{wt}` for
-  `Re w < Re s`, and of `tᵏ` (3.3, 6.1, 6.3).
-- `TauCeti/Analysis/LaplaceTransform/Decay.lean`: the absolutely convergent transform tends to `0`
-  as `|Im s| → ∞` on a line (2.1, 2.2).
-- `TauCeti/Analysis/LaplaceTransform/Fourier.lean`: the transform on a vertical line as a Fourier
-  transform (5.1).
-- `TauCeti/Analysis/Fourier/LpSpace.lean`: Plancherel on `L¹ ∩ L²` (5.1).
-- `TauCeti/Analysis/SpecialFunctions/Gamma/IntegralComplexRate.lean`: for `Re z > 0` and real
+- `ContinuousLinearMap.hasLaplace`: continuous linear maps commute with the absolutely
+  convergent transform (4.3).
+- `TauCeti.hasLaplace_const`, `TauCeti.hasLaplace_cexp_mul`, `TauCeti.hasLaplace_pow`
+  (`TauCeti/Analysis/LaplaceTransform/Elementary.lean`): the transforms of a constant, of `e^{wt}`
+  for `Re w < Re s`, and of `tᵏ` for `Re s > 0` (3.3, 6.1, 6.3).
+- `TauCeti.tendsto_integral_Ici_smul_cexp_neg_mul_cocompact`
+  (`TauCeti/Analysis/LaplaceTransform/Decay.lean`): for `g` integrable on `[0, ∞)`,
+  `∫_{[0,∞)} e^{−zt} g(t) dt → 0` along `cocompact ℂ ⊓ 𝓟 {z | 0 ≤ Re z}`, that is, as `|z| → ∞` in
+  the closed right half-plane (2.1, 2.2).
+- `TauCeti.norm_smul_iteratedDeriv_sub_le_of_hasLaplace`
+  (`TauCeti/Analysis/LaplaceTransform/PostWidder.lean`): the Post–Widder error bound for Lipschitz
+  `f` (4.4, for comparison).
+- `TauCeti.HasLaplace.fourierIntegral_probChar_eq`
+  (`TauCeti/Analysis/LaplaceTransform/Fourier.lean`): the transform at `s + iy` is the Fourier
+  integral at `y` of `e^{−st} f(t)` (5.1).
+- `MeasureTheory.Integrable.eLpNorm_fourier_two_eq` (`TauCeti/Analysis/Fourier/LpSpace.lean`):
+  Plancherel on `L¹ ∩ L²` (5.1).
+- `Complex.integral_cpow_mul_log_mul_exp_neg_mul_Ioi`,
+  `Complex.integrableOn_cpow_mul_log_pow_mul_exp_neg_mul_Ioi`
+  (`TauCeti/Analysis/SpecialFunctions/Gamma/IntegralComplexRate.lean`): for `Re z > 0` and real
   `x > 0`, `∫₀^∞ t^{z−1} log t e^{−xt} dt = (Γ′(z) − Γ(z) log x) x^{−z}`, and the integrability
   of `t^{z} (log t)ᵏ e^{−wt}` on `(0, ∞)` for `Re z > −1`, `Re w > 0` (6.2).
+- `TauCeti.integral_Ioi_exp_neg_mul_mul_sin` (`TauCeti/MeasureTheory/Integral/RpowLaplace.lean`):
+  the sine pair at real rate (Layer 6, for comparison).
 - `Polynomial.laguerre` (`TauCeti/RingTheory/Polynomial/Laguerre/Basic.lean`): the generalized
   Laguerre polynomials (6.3).
 
@@ -873,12 +914,16 @@ formula (4.4), the one-sided Parseval formula (5.1), and the pairs of Layer 6.
   inversion formula (cited by title).
 - Inversion by residues for meromorphic `F` with infinitely many poles (Doetsch, §26, (3),
   p. 171, under his hypotheses H1 and H2); 4.3 is the case of finitely many poles.
-- Vector-valued inversion by residues and the inversion theorems of Layer 4 for `E`-valued
-  functions beyond Post–Widder; the reduction by continuous linear functionals needs separability
-  arguments that the scalar statements avoid.
+- The integrated inversion formula 4.1 for `E`-valued `f`: continuous linear functionals give
+  only weak convergence of the truncated Bromwich integrals, and the scalar supplier of
+  AnalyticNumberTheoryPartIII §7.3 does not give norm convergence. Arendt–Batty–Hieber–Neubrander,
+  Theorem 2.3.4, p. 75, with the remark on `Lip_ω` in §2.4, p. 79, is the `E`-valued complex
+  inversion formula for the Laplace–Stieltjes transform of a function `G` with
+  `‖G(t + h) − G(t)‖ ≤ M ∫_t^{t+h} e^{ωr} dr`; it covers `f` with `‖f(t)‖ ≤ M e^{ωt}`, not the
+  conditionally convergent case.
 - The asymptotic theory of conditionally convergent Laplace integrals (Watson's lemma under
-  conditional convergence), which AsymptoticExpansions excludes and the companion roadmap on
-  Abelian theorems takes up in its conditional forms.
+  conditional convergence), which AsymptoticExpansions excludes and
+  AbelianAndTauberianTheoremsForLaplaceIntegrals takes up in its conditional forms.
 
 ## Prior formalization
 
@@ -888,8 +933,9 @@ The Lean project [lean-SFIT](https://github.com/bjbraams/lean-SFIT) (Apache 2.0)
 
 - 1.2: `SFIT/Laplace/Basic/Primitive.lean` (the representation through the primitive).
 - 1.3: `SFIT/Laplace/Basic/Abscissa.lean` (the half-plane of convergence, `σ_c ≤ σ_a` and the
-  nonnegative case); `SFIT/Laplace/HalfPlane.lean` (the Checks for `(1 + t)^{−1}` and
-  `(1 + t²)^{−1}`); `SFIT/Laplace/ExpSinExp.lean` (the abscissa of `eᵗ sin(eᵗ)`).
+  nonnegative case); `SFIT/Laplace/HalfPlane.lean` (the Checks for `(1 + t)^{−1}`, and
+  absolute convergence for `(1 + t²)^{−1}` on the imaginary axis);
+  `SFIT/Laplace/ExpSinExp.lean` (the abscissa of `eᵗ sin(eᵗ)`).
 - 1.5: `SFIT/Laplace/Analyticity.lean` (holomorphy on `Re s > σ_c`, and the compact-support
   corollary).
 - 2.1–2.2: `SFIT/Laplace/Growth.lean` (sector decay, the decay of absolutely convergent

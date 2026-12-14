@@ -25,8 +25,12 @@ and the exponential growth bound are infima in `EReal` over sets of reals, so th
 The pairs of Layer 6 are stated for the absolutely convergent transform `TauCeti.HasLaplace`,
 which is the stronger statement; their improper forms follow from the bridge.
 
-`HasImproperLaplace.improperLaplace_eq` is proved here and is to be moved as it stands. Every
-other theorem is a target with a `sorry` proof.
+`HasImproperLaplace.improperLaplace_eq` is proved here. Every other theorem is a target with a
+`sorry` proof.
+
+The uniqueness corollary of 4.1, the support theorem 4.2 and inversion by residues 4.3 are stated
+for `E`-valued functions; they reduce to the scalar case by continuous linear functionals. The
+integrated inversion formula 4.1, the Parseval formula 5.1 and the pairs of Layer 6 are scalar.
 
 The prose corollaries of the README, one clause each, and why each is prose:
 * 1.3, absolute convergence on `Re s ≥ Re s₀`: Tau Ceti's `integrableOn_of_re_le` and the
@@ -37,7 +41,8 @@ The prose corollaries of the README, one clause each, and why each is prose:
 * 2.1, a polynomial equal to a transform is `0`: the sector limit on the real axis;
 * 3.2, `o(e^{Re(s) t})` growth of the primitive and absolute convergence to the right: steps of
   the route of `HasImproperLaplace.primitive`;
-* 4.1, uniqueness from equality on a half-plane: integrated inversion and Mathlib;
+* 4.1, uniqueness from equality on a half-plane, for `E`-valued functions: integrated inversion
+  applied after continuous linear functionals, and Mathlib;
 * 4.4, Post–Widder almost everywhere: Lebesgue differentiation;
 * 5.1, two-sided Parseval: Tau Ceti's Plancherel theorem after damping;
 * 6.1, `sinh` and `cosh`: the substitution `a ↦ ia`;
@@ -209,7 +214,9 @@ theorem hasImproperLaplace_neg_pow_smul_iteratedDeriv {f : ℝ → E} {s : ℂ}
 
 /-- **2.1, decay in sectors** (Doetsch, Theorem 23.2 with its Supplement). If the improper
 transform converges somewhere, it tends to `0` as `|s| → ∞` in every sector
-`δ |s - z₀| ≤ Re (s - z₀)`, `δ > 0`, with arbitrary vertex `z₀`. -/
+`δ |s - z₀| ≤ Re (s - z₀)`, `δ > 0`, with arbitrary vertex `z₀`. The absolutely convergent case
+in a closed half-plane is Tau Ceti's `TauCeti.tendsto_integral_Ici_smul_cexp_neg_mul_cocompact`
+(module `TauCeti.Analysis.LaplaceTransform.Decay`). -/
 theorem ImproperLaplaceConvergent.tendsto_improperLaplace_sector {f : ℝ → E} {s₀ : ℂ}
     (hf : ImproperLaplaceConvergent f s₀) (z₀ : ℂ) {δ : ℝ} (hδ : 0 < δ) :
     Tendsto (improperLaplace f) (cocompact ℂ ⊓ 𝓟 {s : ℂ | δ * ‖s - z₀‖ ≤ (s - z₀).re})
@@ -219,7 +226,8 @@ theorem ImproperLaplaceConvergent.tendsto_improperLaplace_sector {f : ℝ → E}
 /-! ### 2.2 Growth on vertical lines -/
 
 /-- **2.2, growth on vertical lines** (Doetsch, Theorem 23.8). If the improper transform
-converges at `s₀`, then `𝓛f(x + iy) = o(|y|)` as `|y| → ∞`, uniformly in `x ≥ Re s₀ + ε`. -/
+converges at `s₀`, then `𝓛f(x + iy) = o(|y|)` as `|y| → ∞`, uniformly in `x ≥ Re s₀ + ε`. The
+route uses `TauCeti.tendsto_integral_Ici_smul_cexp_neg_mul_cocompact` for the uniformity. -/
 theorem ImproperLaplaceConvergent.norm_improperLaplace_le_mul_abs_im {f : ℝ → E} {s₀ : ℂ}
     (hf : ImproperLaplaceConvergent f s₀) {ε η : ℝ} (hε : 0 < ε) (hη : 0 < η) :
     ∃ Y : ℝ, ∀ s : ℂ, s₀.re + ε ≤ s.re → Y ≤ |s.im| → ‖improperLaplace f s‖ ≤ η * |s.im| :=
@@ -278,7 +286,8 @@ theorem HasImproperLaplace.primitive {f : ℝ → E} {s : ℂ} {F : E}
 `g k t = g k u + ∫_u^t g (k+1)` for `0 < u ≤ t` and `k < n`, and let the improper transform of
 `g n` converge at a real `x₀ > 0`. Then the limits `c k = g k (0+)` exist for `k < n`, the
 improper transform of `g 0` converges at `x₀` and on `Re s > x₀`, and there
-`𝓛(g n)(s) = sⁿ 𝓛(g 0)(s) - ∑_{k<n} s^{n-1-k} c k`. -/
+`𝓛(g n)(s) = sⁿ 𝓛(g 0)(s) - ∑_{k<n} s^{n-1-k} c k`. The route uses the transform of a constant,
+Tau Ceti's `TauCeti.hasLaplace_const` (module `TauCeti.Analysis.LaplaceTransform.Elementary`). -/
 theorem improperLaplace_eq_pow_smul_sub_sum {n : ℕ} {g : ℕ → ℝ → E} {x₀ : ℝ} (hx₀ : 0 < x₀)
     (hg : ∀ k < n, ∀ u t : ℝ, 0 < u → u ≤ t → g k t = g k u + ∫ τ in u..t, g (k + 1) τ)
     (hn : ImproperLaplaceConvergent (g n) x₀) :
@@ -325,14 +334,15 @@ theorem ImproperLaplaceConvergent.tendsto_bromwich_div {f : ℝ → ℂ} {x₀ x
 
 /-! ### 4.2 Functions vanishing on a half-line -/
 
-/-- **4.2, functions vanishing on a half-line** (Doetsch, Theorem 27.3). Let the improper
-transform of `f` converge somewhere and `h ≥ 0`. Then `f = 0` a.e. on `(h, ∞)` if and only if
+/-- **4.2, functions vanishing on a half-line** (Doetsch, Theorem 27.3, for scalar `f`; the
+`E`-valued case by continuous linear functionals). Let the improper transform of `f` converge
+somewhere and `h ≥ 0`. Then `f = 0` a.e. on `(h, ∞)` if and only if
 there is an entire `G` equal to the improper transform on `Re s > σ_c` with `‖G(x + iy)‖ ≤ C` and
 `‖G(-x + iy)‖ ≤ C e^{hx}` for `x ≥ 0`. -/
-theorem ae_eq_zero_Ioi_iff_exists_entire {f : ℝ → ℂ} {s₀ : ℂ} {h : ℝ} (hh : 0 ≤ h)
+theorem ae_eq_zero_Ioi_iff_exists_entire {f : ℝ → E} {s₀ : ℂ} {h : ℝ} (hh : 0 ≤ h)
     (hf : ImproperLaplaceConvergent f s₀) :
     (∀ᵐ t ∂(volume.restrict (Ioi h)), f t = 0) ↔
-      ∃ G : ℂ → ℂ, Differentiable ℂ G ∧
+      ∃ G : ℂ → E, Differentiable ℂ G ∧
         (∀ s : ℂ, laplaceAbscissaOfConv f < (s.re : EReal) → G s = improperLaplace f s) ∧
         ∃ C : ℝ, ∀ x : ℝ, 0 ≤ x → ∀ y : ℝ,
           ‖G (x + y * Complex.I)‖ ≤ C ∧ ‖G (-x + y * Complex.I)‖ ≤ C * Real.exp (h * x) :=
@@ -343,29 +353,37 @@ theorem ae_eq_zero_Ioi_iff_exists_entire {f : ℝ → ℂ} {s₀ : ℂ} {h : ℝ
 
 /-! ### 4.3 The residue form of the inversion formula -/
 
-/-- **4.3, inversion by residues** (Schiff, Theorem 4.3; Doetsch, Theorem 24.4). Let the
+/-- **4.3, inversion by residues** (Schiff, Theorem 4.3; Doetsch, Theorem 24.4; for scalar `f`,
+the `E`-valued case by continuous linear functionals). Let the
 transform of `f` converge absolutely on `Re s > x₀`, with values `F s`; let `F` be holomorphic
 off a finite set `Z`, with `‖F s‖ ≤ M ‖s‖^{-p}` for `‖s‖ ≥ R` and some `p > 0`. At a point
 `t > 0` where `f` is continuous and of bounded variation nearby, `f(t)` is the sum over `Z` of
 the residues of `e^{ts} F(s)`, written as circle integrals of radius `r`. -/
-theorem eq_sum_circleIntegral_of_hasLaplace {f : ℝ → ℂ} {F : ℂ → ℂ} {Z : Finset ℂ}
+theorem eq_sum_circleIntegral_of_hasLaplace {f : ℝ → E} {F : ℂ → E} {Z : Finset ℂ}
     {x₀ p M R r t δ : ℝ} (hf : ∀ s : ℂ, x₀ < s.re → TauCeti.HasLaplace f s (F s))
     (hF : DifferentiableOn ℂ F (↑Z)ᶜ) (hp : 0 < p)
     (hM : ∀ s : ℂ, R ≤ ‖s‖ → ‖F s‖ ≤ M * ‖s‖ ^ (-p)) (hr : 0 < r)
     (hZ : (Z : Set ℂ).PairwiseDisjoint fun w ↦ Metric.closedBall w r) (ht : 0 < t)
     (hδ : 0 < δ) (hδt : δ < t) (hfc : ContinuousAt f t)
     (hbv : BoundedVariationOn f (Icc (t - δ) (t + δ))) :
-    f t = ∑ w ∈ Z, (2 * π * Complex.I)⁻¹ * ∮ u in C(w, r), Complex.exp (t * u) * F u :=
+    f t = ∑ w ∈ Z, (2 * π * Complex.I)⁻¹ • ∮ u in C(w, r), Complex.exp (t * u) • F u :=
   sorry
 
 #check @Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable
+#check @ContinuousLinearMap.hasLaplace
+#check @ContinuousLinearMap.intervalIntegral_comp_comm
+#check @SeparatingDual.eq_iff_forall_dual_eq
+#check @LipschitzOnWith.comp_boundedVariationOn
+#check @AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
 
 /-! ### 4.4 Real inversion (Post–Widder) -/
 
 /-- **4.4, the Post–Widder formula** (ABHN, Theorem 1.7.7). If the improper transform of `f`
 converges somewhere, then at every Lebesgue point `t > 0` of `f`,
 `f(t) = lim_k (-1)ᵏ/k! (k/t)^{k+1} F⁽ᵏ⁾(k/t)`, with `F` the transform restricted to real
-arguments. -/
+arguments. For Lipschitz `f` with absolutely convergent transform, Tau Ceti's
+`TauCeti.norm_smul_iteratedDeriv_sub_le_of_hasLaplace` (module
+`TauCeti.Analysis.LaplaceTransform.PostWidder`) bounds the error. -/
 theorem ImproperLaplaceConvergent.tendsto_postWidder {f : ℝ → E} {s₀ : ℂ}
     (hf : ImproperLaplaceConvergent f s₀) {t : ℝ} (ht : 0 < t)
     (hleb : Tendsto (fun h : ℝ ↦ h⁻¹ * ∫ u in t..t + h, ‖f u - f t‖) (𝓝[≠] 0) (𝓝 0)) :
@@ -381,7 +399,10 @@ theorem ImproperLaplaceConvergent.tendsto_postWidder {f : ℝ → E} {s₀ : ℂ
 /-- **5.1, the one-sided Parseval formula** (Doetsch, Theorems 31.7 and 31.8). If `f` is a.e.
 strongly measurable on `(0, ∞)` and `e^{-2x₂t} |f(t)|²` is integrable there, then for `x > x₂`
 the transform converges absolutely on the line `Re s = x`, its squared modulus is integrable
-along the line, and `∫₀^∞ e^{-2xt} |f(t)|² dt = ∫_ℝ |F(x + 2πiξ)|² dξ`. -/
+along the line, and `∫₀^∞ e^{-2xt} |f(t)|² dt = ∫_ℝ |F(x + 2πiξ)|² dξ`. The route is Tau Ceti's
+`TauCeti.HasLaplace.fourierIntegral_probChar_eq` (module
+`TauCeti.Analysis.LaplaceTransform.Fourier`) and Plancherel on `L¹ ∩ L²`,
+`MeasureTheory.Integrable.eLpNorm_fourier_two_eq` (module `TauCeti.Analysis.Fourier.LpSpace`). -/
 theorem integral_norm_sq_laplace {f : ℝ → ℂ} {x₂ x : ℝ}
     (hm : AEStronglyMeasurable f (volume.restrict (Ioi 0)))
     (h : IntegrableOn (fun t : ℝ ↦ Real.exp (-2 * x₂ * t) * ‖f t‖ ^ 2) (Ioi 0)) (hx : x₂ < x) :
@@ -392,7 +413,10 @@ theorem integral_norm_sq_laplace {f : ℝ → ℂ} {x₂ x : ℝ}
 
 /-! ## Layer 6: elementary pairs -/
 
-/-- **6.1, the sine pair** (Oberhettinger–Badii, 7.1). -/
+/-- **6.1, the sine pair** (Oberhettinger–Badii, 7.1). The route is the exponential pair, Tau
+Ceti's `TauCeti.hasLaplace_cexp_mul` (module `TauCeti.Analysis.LaplaceTransform.Elementary`); the
+real-rate sine integral is Tau Ceti's `TauCeti.integral_Ioi_exp_neg_mul_mul_sin` (module
+`TauCeti.MeasureTheory.Integral.RpowLaplace`). -/
 theorem hasLaplace_sin {a s : ℂ} (hs : |a.im| < s.re) :
     TauCeti.HasLaplace (fun t : ℝ ↦ Complex.sin (a * t)) s (a / (s ^ 2 + a ^ 2)) :=
   sorry
@@ -403,13 +427,16 @@ theorem hasLaplace_cos {a s : ℂ} (hs : |a.im| < s.re) :
   sorry
 
 /-! The logarithmic pairs of 6.2 are prose corollaries of Tau Ceti's logarithmic Gamma moment
-(see the module docstring); `Complex.digamma` is `Γ′/Γ`. -/
+`Complex.integral_cpow_mul_log_mul_exp_neg_mul_Ioi` and the integrability
+`Complex.integrableOn_cpow_mul_log_pow_mul_exp_neg_mul_Ioi` (module
+`TauCeti.Analysis.SpecialFunctions.Gamma.IntegralComplexRate`); `Complex.digamma` is `Γ′/Γ`. -/
 
 #check @Complex.digamma
 #check @Complex.digamma_one
 
 /-- **6.3, the Laguerre pair** (Doetsch, table no. 25; Oberhettinger–Badii, 11.40): the
-transform of the Laguerre polynomial `Lₙ` is `(s - 1)ⁿ / s^{n+1}` for `Re s > 0`. -/
+transform of the Laguerre polynomial `Lₙ` is `(s - 1)ⁿ / s^{n+1}` for `Re s > 0`. The route uses
+the power pair, Tau Ceti's `TauCeti.hasLaplace_pow`. -/
 theorem hasLaplace_laguerre (n : ℕ) {s : ℂ} (hs : 0 < s.re) :
     TauCeti.HasLaplace (fun t : ℝ ↦ (Polynomial.laguerre (0 : ℂ) n).eval (t : ℂ)) s
       ((s - 1) ^ n / s ^ (n + 1)) :=
