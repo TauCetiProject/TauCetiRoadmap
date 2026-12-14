@@ -452,9 +452,10 @@ continuous by [CEK, Proposition 10].
 Prove [Kla14, Proposition 2.1]: let `(ψ_l)` and `ψ` be finite convex functions on `E`, centred
 (`∫ e^{−ψ} = 1` and `∫ x e^{−ψ} dx = 0`, and likewise for each `ψ_l`), whose moment measures are
 supported in a fixed compact set; then `ψ_l → ψ` pointwise if and only if their moment measures
-converge weakly. Deduce, by convexity (pointwise convergence of finite convex functions gives
-convergence of the gradients where the limit is differentiable [Roc, Theorem 25.7]), that then
-`∇ψ_l → ∇ψ` at every point of differentiability of `ψ`.
+converge weakly. Deduce, by convexity, that then at every point `x` where `ψ` is differentiable,
+every choice of subgradients `y_l ∈ ∂ψ_l(x)` converges to `∇ψ(x)`, in particular `∇ψ_l(x) → ∇ψ(x)`
+whenever these exist: for finite convex functions converging pointwise, `∂ψ_l(x)` eventually lies
+in any neighbourhood of `∂ψ(x) = {∇ψ(x)}` [Roc, Theorem 24.5].
 
 *Needs:* §5.2.
 
