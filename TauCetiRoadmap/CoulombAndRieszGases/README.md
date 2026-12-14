@@ -752,7 +752,7 @@ radius `r` contained in `Σ` and of one contained in the closure of `Σᶜ`), an
 `ζ(x) ≥ α min(dist(x, Σ)², 1)` ([S, (2.5.22)]). Let `μ_θ` be the thermal equilibrium measure (§1.3),
 identified with its density, and `c_θ` its constant. Prove ([S, Theorem 2.2], p. 55; [AS22, Theorem
 1 and Remark 1.1]): there is `C` depending only on `V` and `d` such that for every `θ > 2` and
-`x ∈ ℝ^d`:
+`x ∈ ℝ^d` (except in the expansion, whose constants also depend on `m`):
 
 - **Tails** (`IsThermalEquilibrium.density_le_exp`): `0 < μ_θ(x) ≤ min(C, Ce^{−θ(V(x) − C)})` for
   `d ≥ 3`, and `≤ min(C, Ce^{−θ(V(x) − log max(1, |x|) − C)})` for `d = 2` ([S, (2.5.23)]; the
@@ -775,20 +775,20 @@ identified with its density, and `c_θ` its constant. Prove ([S, Theorem 2.2], p
   `f_{k+1} = |S^{d−1}|⁻¹ΔV + (θ|S^{d−1}|)⁻¹Δ log f_k`; then `f_k ∈ C^{2(m−k−1),γ}(Σ)`, and for every
   even `n ≤ 2m − 4`, every `0 ≤ γ′ ≤ γ`, every `θ` large enough depending on `m`, and every `x ∈ Σ`,
   with `dist(x, ∂Σ) ≥ Kθ^{−1/2}`, where `K ≥ 2` depends only on `V`, `d` and `m`, the derivatives of
-  order at most `n` of `μ_θ − f_{m−2−n/2}` at `x` and the `γ′`-Hölder seminorm of its derivatives
-  of order `n` on `B(x, θ^{−1/2})` are bounded by
-  `Cθ^{(n+γ′)/2}exp(−C log²(θdist(x, ∂Σ)²)) + Cθ^{1+n−m+γ′/2}` ([S, (2.5.30)–(2.5.31)]; [AS22,
-  Proposition 6.1], whose printed form (2.5.31), (1.29), (6.4) puts this `x`-dependent bound on a
-  norm over `Σ`: it is read at `x`, the form in which [AS22, §6] proves it by local Schauder
-  estimates, iterating down to the scale `θ^{−1/2}` inside the droplet ([AS22, (6.7)–(6.11)]), and
-  gives back the uniform bounds (2.5.33) on `{x ∈ Σ | dist(x, ∂Σ) ≥ θ^{ε−1/2}}`). The restriction
-  is needed: for `d = 2`, `V = |x|²/2` and `|x| = 1 − 1/θ`, `θdist² = 1/θ` and the bound tends to
-  `0`, while `μ_θ(x) ≤ e^{−a²/16}/π` for some `a > 0` and large `θ` (Newton's formula for the
-  radial `log μ_θ` and the mass `≳ θ^{−1/2}` that the potential bound leaves in
-  `{1 ≤ |x| ≤ 1 + θ^{−1/2}}`); in
-  particular, for `m ≥ 3` (take `m = 3`, `n = γ′ = 0`),
-  `μ_θ = |S^{d−1}|⁻¹ΔV + (θ|S^{d−1}|)⁻¹Δ log(|S^{d−1}|⁻¹ΔV) + O(θ⁻²)` well inside `Σ`
-  ([S, (2.5.32)]). For `m = 2` the estimate controls only `μ_θ − f₀`, at order `θ⁻¹`.
+  order at most `n` of `μ_θ − f_{m−2−n/2}` at `x` and the `γ′`-Hölder seminorm of its derivatives of
+  order `n` on `B(x, θ^{−1/2})` are bounded by
+  `C_mθ^{(n+γ′)/2}exp(−c_m log²(θdist(x, ∂Σ)²)) + C_mθ^{1+n−m+γ′/2}`, with positive constants
+  `C_m, c_m` depending only on `V`, `d` and `m`, and not uniform in `m` ([S, (2.5.30)–(2.5.31)];
+  [AS22, (6.11) and Proposition 6.1], whose printed form (2.5.31), (1.29), (6.4) puts this
+  `x`-dependent bound on a norm over `Σ`: it is read at `x`, the form in which [AS22, §6] proves it
+  by local Schauder estimates, iterating down to the scale `θ^{−1/2}` inside the droplet ([AS22,
+  (6.7)–(6.11)]), and gives back the uniform bounds (2.5.33) on
+  `{x ∈ Σ | dist(x, ∂Σ) ≥ θ^{ε−1/2}}`). The restriction is needed: for `d = 2`, `V = |x|²/2` and
+  `|x| = 1 − 1/θ`, `θdist² = 1/θ` and the bound tends to `0`, while `μ_θ(x) ≤ e^{−a²/16}/π` for some
+  `a > 0` and large `θ` (Newton's formula for the radial `log μ_θ` and the mass `≳ θ^{−1/2}` that
+  the potential bound leaves in `{1 ≤ |x| ≤ 1 + θ^{−1/2}}`); in particular, for `m ≥ 3` (take
+  `m = 3`, `n = γ′ = 0`), `μ_θ = |S^{d−1}|⁻¹ΔV + (θ|S^{d−1}|)⁻¹Δ log(|S^{d−1}|⁻¹ΔV) + O(θ⁻²)` well
+  inside `Σ` ([S, (2.5.32)]). For `m = 2` the estimate controls only `μ_θ − f₀`, at order `θ⁻¹`.
 
 *Proof route.* [AS22]'s, by maximum principles and elliptic regularity, without energy estimates.
 The Euler–Lagrange equation of §1.3 gives `Δ log μ_θ = θ(|S^{d−1}|μ_θ − ΔV)`. A comparison principle
