@@ -567,10 +567,10 @@ Prove (proved here unless cited):
   rays at angle `1`, is not a length space: `[1, a]` and `[1, b]` are at distance
   `2 sin(1/2) ≈ 0.959`, while every curve between them passes through `o` and has length at least
   `2`.
-- Connectedness is needed in the smooth comparison: let `Z` be two disjoint unit circles, with the
-  Riemannian distance on each and distance `π` between them. Points at radius `1` over different
-  circles are at cone distance `2` but at infinite Riemannian distance in the smooth cone, whose
-  positive-radius part is disconnected.
+- The hypothesis that the distance of `Z` is its Riemannian distance cannot be weakened to holding
+  on each component: let `Z` be two disjoint unit circles, with the Riemannian distance on each and
+  distance `π` between them. Points at radius `1` over different circles are at cone distance `2`
+  but at infinite Riemannian distance in the smooth cone, whose positive-radius part is disconnected.
 
 ### 3.3 Cones with Euclidean factors
 
