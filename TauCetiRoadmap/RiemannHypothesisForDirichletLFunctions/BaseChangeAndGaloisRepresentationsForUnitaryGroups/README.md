@@ -1036,7 +1036,7 @@ proved in `Development/AutomorphicArithmetic/Foundations/BaseChangeIdentities/De
 exactly the factor of `P_w(BC(Π)_w; X)` contributed by that block of the Speh segment; assembly and the Satake
 identity at unramified places as in AutomorphicGaloisRepresentationsPartII AG2.2's discrete assembly, the definite group replacing the quasi-split one of [HLTT].
 
-*Needs:* 14.1; AutomorphicGaloisRepresentationsPartII AG2.2 (twisting; the assembly pattern), AutomorphicGaloisRepresentationsPartII AG2.3, AutomorphicGaloisRepresentationsPartII §AG2.5.1 *Comparison of
+*Needs:* 14.1; AutomorphicGaloisRepresentationsPartII AG2.2 (twisting; the assembly pattern), AutomorphicGaloisRepresentationsPartII AG2.3, AutomorphicGaloisRepresentationsPartII §AG2.0.8 *A Galois representation attached to `π` at the good places* (uniqueness), AutomorphicGaloisRepresentationsPartII §AG2.5.1 *Comparison of
 the early polynomial with normalized local Langlands*, AutomorphicGaloisRepresentationsPartII §AG2.6.3 *Polarized admissibility at the
 coefficient prime*; EndoscopicTransferAndUnitaryTraceComparison §6.29; AutomorphicFormsOnReductiveGroups
 §§7.4–7.5 (automorphic forms on groups compact at infinity).
