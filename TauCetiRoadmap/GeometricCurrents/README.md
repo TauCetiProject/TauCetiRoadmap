@@ -860,6 +860,8 @@ A and B by real currents of locally finite mass gives the real local flat semino
 that F_K and F_W^loc are group seminorms (subadditive, symmetric and zero at 0), monotone
 in K and W, that `F_K(∂T) ≤ F_K(T)` and `F_W^loc(∂T) ≤ F_W^loc(T)`, that F_K^loc ≤ F_K on
 chains supported in K, and that F_M and F_M^loc agree on 𝐅_k(M) when M is compact.
+For U = ℝⁿ, 𝐅_(k,K)(U) and F_K are the integral flat chains and the flat norm of
+Marchese–Stuvard (§2.3, (2.2)–(2.3)).
 
 *Needs:* G1, G2, G4a.
 
@@ -915,7 +917,9 @@ G2's oriented simplex currents is a chain map into currents that preserves mass 
 and does not increase flat norms, F_(ℝⁿ)^loc ≤ F with G4c's integral or real seminorm; by
 G4c's test-form bound it extends continuously to flat chains, with values in currents.
 The identification of flat ℤ-chains with G4a's integral flat completion is not a target
-of this roadmap.
+of this roadmap. The polyhedral chains with their mass and the flat norm are those of White
+(*Rectifiability of flat chains*, §1.1, p. 168), where the completion over all of ℝⁿ is
+recorded as Fleming's definition of the flat chains.
 
 *Needs:* G2, G4c; Mathlib `Affine.Simplex` and `MeasureTheory.Measure.euclideanHausdorffMeasure`.
 
@@ -978,7 +982,9 @@ reduced representative R₀ of every integer-rectifiable current R in U, of fini
 compact support or not, again with R − R₀ = pQ and Q integer rectifiable in U. In ℝⁿ, lifting the
 coefficients of a polyhedral ℤ/p-chain P (G4d) to integers gives integer polyhedral chains P̃, all
 congruent modulo p; the identification of G4d's flat ℤ/p-chains with flat chains modulo p
-is not a target of this roadmap.
+is not a target of this roadmap. For U = ℝⁿ the congruence, the flat chains and the mass
+modulo p above are those of Marchese–Stuvard (§3.1, (3.1), and §3.2, (3.3)); their §3.3 takes reduced
+multiplicities in (−p/2, p/2] and records `M^p(T) = M(R₀)` as (3.7).
 
 *Needs:* G1, G2, G4c, G4d.
 
@@ -1010,7 +1016,8 @@ same one when F_K^(p,loc)(R − R′) = 0 for every compact K ⊆ U. For integer
 currents R, R′ of finite mass with compact support this agrees with G4e's congruence: G4e's
 comparison applied to R − R′ and 0 makes the reduced representative of R − R′ zero, so
 R − R′ = pQ with Q integer rectifiable, and F_K^p(R − R′) = 0 for a compact K containing
-the supports.
+the supports. For U = ℝⁿ, 𝐑_k^p(U) and 𝐈_k^p(U) are the rectifiable and integral currents
+modulo p of Marchese–Stuvard (§3.3, (3.5) and the definition after Theorem 3.2).
 
 *Needs:* G2, G4e.
 
@@ -1039,6 +1046,8 @@ intersection of the supports of its representatives. It is closed and contained 
 support of every representative. Prove that spt^p ∂T ⊆ spt^p T and that spt^p T = spt R₀
 for a reduced representative R₀ (G4e) when T is rectifiable modulo p: a representative S
 vanishes on an open V disjoint from spt S, so G4e's comparison on V gives ‖R₀‖(V) = 0.
+For U = ℝⁿ this is the support modulo p of Marchese–Stuvard (§3.2, (3.4)), and
+spt^p T = spt R₀ is part of their (3.7).
 
 *Needs:* G1, G4e, G4f.
 
@@ -1065,7 +1074,8 @@ continuous for the flat topologies. For G = ℤ these are the cycles and boundar
 complex of compactly supported integral currents on M; for G = ℤ/2 and k = dim M − 1 they
 are the mod-two hypersurface cycles. When M is isometrically embedded in ℝᴺ, G3's
 intrinsic-versus-supported comparison identifies 𝐈_k(M; ℤ) with the integral currents of
-ℝᴺ supported in M.
+ℝᴺ supported in M. Compare, for G = ℤ/2 and M isometrically embedded in a Euclidean space,
+the mod 2 cycle spaces with their flat and mass topologies of Marques–Neves (§2.1).
 
 *Needs:* G3, G4c, G4e, G4f.
 
@@ -1122,7 +1132,9 @@ current of such a T is a tangent current and a locally integral current. G4c's t
 and the fourth Check below show that weak convergence alone does not give locally flat
 convergence. G6.2 constructs the tangent cones of locally minimizing currents at interior
 points of a Riemannian manifold in its blow-up coordinates; in Euclidean space they are
-tangent cones in this sense.
+tangent cones in this sense. Compare, for currents area minimizing modulo p, the blow-ups
+(Definition 7.2) and the tangent cones modulo p (Corollary 7.3) of
+De Lellis–Hirsch–Marchese–Stuvard, also with no factor r^(−k).
 
 *Needs:* G2, G4a, G4b, G4c, G4e, G4f.
 
@@ -1188,6 +1200,10 @@ cone modulo p (G4i). Prove:
   x₀ when they hold about 0, every blow-down limit is a locally integral current, so the
   blow-down limits and the tangent cones at infinity do not depend on the centre.
 
+Compare Simon's tangent cones at ∞, which are varifold limits, of a complete minimal
+hypersurface of finite density at ∞ (*A Liouville-type theorem for stable minimal
+hypersurfaces*, 1.9 and Lemma 2.9 with its proof, pp. 3 and 6).
+
 *Needs:* G1, G2, G4b, G4c, G4e, G4f, G4i.
 
 Checks:
@@ -1227,7 +1243,10 @@ with the opposite orientation. Uniqueness of the tangent cone is not asked, and 
 definition asks no minimality of T. Prove that reg^r T is open in spt T, that
 `sing^r T ⊆ sing^(r′) T` and `Sing_f^r T ⊆ Sing_f^(r′) T` for r ≤ r′, and that a locally
 integral T is, near each point of reg^∞ T, a nonzero integer multiple of the integration
-current of spt T with a local orientation, by G2's integral constancy.
+current of spt T with a local orientation, by G2's integral constancy. Compare, for currents
+area minimizing modulo p, the regular and singular points of De Lellis–Hirsch–Marchese–Stuvard
+(Definition 1.3) and their flat singular points (Conjecture 1.5), whose flat tangent cones
+are Q[[π]] with Q ∈ ℤ ∩ [−p/2, p/2] (Corollary 7.3(v)).
 
 *Needs:* G1, G2, G4e, G4f, G4g, G4i.
 
@@ -1625,7 +1644,10 @@ for every ε ∈ (0,1) and every compactly supported integral n-current S on ℝ
 ∂S = ∂(C⌞B₁) and spt S ∩ B_ε = ∅. Here C⌞B₁ is G1's Borel restriction, and its boundary
 is G2's slice of C by |x| at 1, an integral current because the slices of the cone at all
 radii are dilates of one another and G2 makes almost all of them integral. The
-competitors carry integer multiplicities and orientations, as C does.
+competitors carry integer multiplicities and orientations, as C does. Simon (*A
+Liouville-type theorem for stable minimal hypersurfaces*, 1.12, p. 4) states the corresponding
+condition for a cone with an isolated singularity, with smooth competitors in B₁ ∖ B_ρ for
+ρ ∈ (0, 1/2].
 
 *Needs:* G1, G2, G4i, G5.
 
@@ -1672,7 +1694,9 @@ R₀: the image of ‖T‖^p = |θ₀| Hᵏ⌞Γ on G6.1's unoriented Grassmann 
 x ↦ (x, Tan_k(Γ, x)), with integer multiplicity |θ₀| ≤ p/2 and weight ‖T‖^p. Prove that it
 does not depend on the choice of R₀, by G4e's comparison of reduced representatives; it
 forgets orientation, and for p = 2 its multiplicity is one on the set where the
-multiplicity of a representative is odd.
+multiplicity of a representative is odd. For currents in a Euclidean space it is the varifold
+v(R₀) of De Lellis–Hirsch–Marchese–Stuvard (§3), R₀ being a representative modulo p in the
+sense of their (4.1).
 
 *Needs:* G4e, G4f, G6.1.
 
@@ -1782,12 +1806,12 @@ fiber products and all boundary identities. The cascade route is a distinct
 comparison and does not discharge those current formulas.
 
 [PositiveMass §3.1](../PositiveMass/README.md) constructs the compact stable-slice
-torus obstruction using G3, G3a, G4–G4b and G5–G7 and R5b's full-scalar stability.
+torus obstruction using G3, G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7 and R5b's full-scalar stability.
 PositiveMass §3.2 owns the harmonic end capping/Kelvin transform and concave truncation, the
 degree-one map to a torus and its compact positive-scalar-curvature contradiction.
 PositiveMass §3.3, independent of §3.2, constructs the coordinate-plane Plateau problems and
 confining barriers, AE asymptotics, induced end/mass estimates and the n=3
-logarithmic cutoff, applying G3, G3a, G4–G4b and G5–G7 and G7's sheeting interface. GC supplies the
+logarithmic cutoff, applying G3, G3a, G4–G4b, G5, G6.1–G6.5, G6.6 and G7 and G7's sheeting interface. GC supplies the
 stated current and regularity interfaces, not these end or compactification
 constructions. Yamabe Y7's low-dimensional lane consumes the corresponding
 nonspin positive-mass result; its LCF lane uses the separate spin theorem. Their own
@@ -1880,7 +1904,7 @@ maps and carriers, not just abstract isomorphic groups.
   Definitions 2.2–2.6, 3.1, 3.4 and 4.2, Example 3.2, Lemma 2.9 with the remark after it,
   and Theorem 8.6: metric currents, their mass, normal, integer-rectifiable and integral
   classes, and the hypothesis on cardinals that G3b does not make (G3b–G3c); numbered as
-  in the preprint dated 21 February 2000. This roadmap's primary carrier is the classical manifold test-form dual; any
+  in MPI MiS preprint 21/2000 (8 March 2000). This roadmap's primary carrier is the classical manifold test-form dual; any
   metric-functional model used in a proof must be compared to that same carrier.
 - C. Riedweg and D. Schäppi, [*Singular (Lipschitz) homology and homology of integral
   currents*](https://arxiv.org/abs/0902.3831); A. Mitsuishi,
@@ -1890,6 +1914,25 @@ maps and carriers, not just abstract isomorphic groups.
 - E. Leuzinger and R. Young, [*Filling functions of arithmetic groups*](https://arxiv.org/abs/1710.00732v1),
   §2.4, pp. 15–17: Lipschitz chains, their mass and filling volume functions; page
   locators are to this arXiv version.
+- B. White, [*Rectifiability of flat chains*](https://arxiv.org/abs/math/9907209), Ann. of
+  Math. (2) 150 (1999), 165–184, §1.1, p. 168: normed coefficient groups, polyhedral chains,
+  their mass, the flat norm and flat chains (G4d).
+- A. Marchese and S. Stuvard, [*On the structure of flat chains modulo p*](https://arxiv.org/abs/1607.05138v2),
+  Adv. Calc. Var. 11 (2018), 309–323, §2.3, (2.2)–(2.3), and §§3.1–3.3, (3.1)–(3.7): integral
+  flat chains and the flat norm; congruence, flat chains, mass, support, representatives, and
+  rectifiable and integral currents modulo p (G4c, G4e–G4g); numbered as in arXiv v2.
+- C. De Lellis, J. Hirsch, A. Marchese and S. Stuvard, [*Regularity of area minimizing
+  currents mod p*](https://arxiv.org/abs/1909.05172v3), Geom. Funct. Anal. 30 (2020),
+  1224–1336, Definitions 1.3 and 7.2, Conjecture 1.5, Corollary 7.3, §3 and (4.1): regular,
+  singular and flat singular points, blow-ups and tangent cones modulo p, and the varifold
+  of a representative modulo p (G4i, G4k, G6.7); numbered as in arXiv v3.
+- F. C. Marques and A. Neves, [*Existence of infinitely many minimal hypersurfaces in
+  positive Ricci curvature*](https://arxiv.org/abs/1311.6501v2), Invent. Math. 209 (2017),
+  577–616, §2.1: mod 2 cycle spaces with the flat and the mass topologies (G4h); numbered as
+  in arXiv v2.
+- L. Simon, [*A Liouville-type theorem for stable minimal hypersurfaces*](https://arxiv.org/abs/2101.06404v2),
+  Ars Inveniendi Analytica (2021), Paper No. 5, 1.9, 1.12 and Lemma 2.9, pp. 3–6: finite
+  density at ∞, strictly minimizing cones and tangent cones at ∞ (G4j, G6.5a).
 - E. Bombieri, E. De Giorgi and E. Giusti, [*Minimal cones and the Bernstein
   problem*](https://eudml.org/doc/141966), Invent. Math. 7 (1969), 243–268,
   Theorem A, p. 244: for m≥4 the region `{|x|² > |y|²}` of ℝᵐ×ℝᵐ minimizes perimeter
