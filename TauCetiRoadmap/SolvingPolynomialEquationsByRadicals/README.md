@@ -305,9 +305,10 @@ of the two statements below is the passage to every abelian extension of exponen
 not assumed to lie in a Kummer field (through 3.1), and to subgroups `B` of infinite index over
 `F^{×n}`; the route for inclusions uses the Tau Ceti degree formulas.
 
-- **Inclusions** (`kummerField_le_kummerField_iff`): for subgroups `B, B'` of `F^×` containing
-  `F^{×n}`, `F(B^{1/n}) ⊆ F(B'^{1/n})` exactly when `B ⊆ B'` (Lang, Chapter VI, Theorem 8.2,
-  p. 295). In particular `B ↦ F(B^{1/n})` is injective on these subgroups.
+- **Inclusions** (`kummerField_le_kummerField_iff`): for subgroups `B, B'` of `F^×` with
+  `F^{×n} ⊆ B'`, `F(B^{1/n}) ⊆ F(B'^{1/n})` exactly when `B ⊆ B'` (Lang, Chapter VI, Theorem 8.2,
+  p. 295, for `B` and `B'` both containing `F^{×n}`; the route uses no hypothesis on `B`). In
+  particular `B ↦ F(B^{1/n})` is injective on the subgroups containing `F^{×n}`.
 - **Image** (`exists_eq_kummerField_iff`): an intermediate field `L` of `Ω/F`, finite or not, is
   `F(B^{1/n})` for some `F^{×n} ⊆ B ⊆ F^×` exactly when `L/F` is abelian (`IsAbelianGalois F L`)
   and its Galois group has exponent dividing `n` (Lang, Chapter VI, Theorem 8.2, p. 295).
@@ -336,8 +337,9 @@ then `xⁿ ∈ B`, so `x ∈ F(B^{1/n})` and `M ⊆ F(B^{1/n})`.
 - `B = ⟨2, 8⟩ ℚ^{×2} = ⟨2⟩ ℚ^{×2}` gives `ℚ(√2)` of degree `2`: the correspondence sees the
   subgroup, not its generators.
 - The whole group `B = F^×` corresponds to the maximal abelian extension of exponent dividing `n`.
-- Negative control: without the hypothesis `F^{×n} ⊆ B` injectivity fails: `B = ⟨2⟩` and
-  `B' = ⟨2, 9⟩` (as subgroups of `ℚ^×`) give the same field `ℚ(√2)` for `n = 2`, since `√9 ∈ ℚ`.
+- Negative control: without the hypothesis `F^{×n} ⊆ B'` the inclusion is not reflected:
+  `⟨2⟩` and `⟨2, 9⟩` (as subgroups of `ℚ^×`) give the same field `ℚ(√2)` for `n = 2`, since
+  `√9 ∈ ℚ`, so `B = ⟨2, 9⟩` and `B' = ⟨2⟩` have `F(B^{1/2}) ⊆ F(B'^{1/2})` but `B ⊄ B'`.
 
 ### 3.3 The Galois group and the Kummer pairing
 
@@ -494,8 +496,8 @@ are proved in `Suggested.lean`.
 *Needs:* Tau Ceti `MvPolynomial.algebraicIndependent_esymm`.
 
 Over every commutative ring `R`, `s₁, …, sₙ ∈ R[t₁, …, tₙ]` are algebraically independent
-(Stewart, Lemma 18.13, p. 210; Milne, footnote 6, p. 81). This is Tau Ceti's
-`MvPolynomial.algebraicIndependent_esymm`
+(Stewart, Lemma 18.13, p. 210, over a field; Milne, footnote 6, p. 81, over a field). This is
+Tau Ceti's `MvPolynomial.algebraicIndependent_esymm`
 (`TauCeti/RingTheory/MvPolynomial/Symmetric/FundamentalTheorem.lean`, for `n` elementary
 symmetric polynomials in at least `n` variables), proved there from Mathlib's
 `MvPolynomial.esymmAlgHom_injective` (the fundamental theorem of symmetric polynomials) through
@@ -788,9 +790,9 @@ concludes.
 
 ### 6.4 The theorem of Gauss and Wantzel
 
-*Needs:* 6.2, 6.3; Mathlib `IsCyclotomicExtension.finrank`, `Polynomial.cyclotomic.irreducible_rat`,
-`Nat.pow_of_pow_add_prime`, `Nat.fermatNumber`, the multiplicativity of the totient and its value
-at prime powers.
+*Needs:* 6.1, 6.2, 6.3; Mathlib `IsCyclotomicExtension.finrank`,
+`Polynomial.cyclotomic.irreducible_rat`, `Nat.pow_of_pow_add_prime`, `Nat.fermatNumber`, the
+multiplicativity of the totient and its value at prime powers.
 
 - **Algebraic form** (`exp_mem_constructibleField_iff_totient`): for `n ≠ 0`,
   `e^{2πi/n} ∈ constructibleField` exactly when `φ(n)` is a power of `2`.
@@ -829,7 +831,7 @@ If `φ(n) = 2ᵏ`, 6.3 applies; conversely the degree of a constructible number 
 
 ### Dependencies
 
-6.2 uses 6.1, 6.3 uses 6.2, 6.4 uses 6.2 and 6.3; Mathlib cyclotomic fields and Sylow theory.
+6.2 uses 6.1, 6.3 uses 6.2, 6.4 uses 6.1, 6.2 and 6.3; Mathlib cyclotomic fields and Sylow theory.
 
 ## Layer 7: densities of factorization patterns
 
