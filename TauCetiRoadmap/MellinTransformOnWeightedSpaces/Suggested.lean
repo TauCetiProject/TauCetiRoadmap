@@ -19,7 +19,7 @@ stated as limits of truncated integrals, never as Bochner integrals.
 
 The Mellin convolution is Tau Ceti's `TauCeti.mellinConv`, residues are Tau Ceti's
 `TauCeti.Contour.residue`, and asymptotic expansions are Tau Ceti's
-`Asymptotics.HasAsymptoticExpansion`. The file ends with a catalogue of the supplier
+`Asymptotics.HasAsymptoticExpansion`. The file ends with `#check` lines for the supplier
 declarations the README names.
 
 Two headlines of 1.1, `mellinConvergent_iff_mellinWeightedENorm_lt_top` and
@@ -27,9 +27,8 @@ Two headlines of 1.1, `mellinConvergent_iff_mellinWeightedENorm_lt_top` and
 the bound of a Bochner integral by the lower integral of the norm); they are kept as the interface
 the rest of the roadmap cites.
 
-Prose targets of the README, not stated here: the one-sided Hilbert multiplier of 5.1 (its
-`L²` operator is a limit of truncations with no carrier at the pins); the transform off the line in
-2.2, the mirror of 8.1 at `∞` and polarization in 4.1 (one-step corollaries of stated headlines);
+Prose targets of the README, not stated here: the kernel `1/(x - t)` in 5.1, the mirror of 8.1
+at `∞` and polarization in 4.1 (one-step corollaries of stated headlines);
 the Plancherel identity and the inverse property on all of `X²_c` in 4.2 (consumed from
 SpecialFunctionsAffineHeisenbergGroups §1.1 after multiplication by `x^c`); the instances of 5.1
 (substitutions of supplier values into `tendsto_mellin_integral_kernel_mul`).
@@ -62,7 +61,8 @@ theorem eNorm_mellin_le_mellinWeightedENorm (f : ℝ → E) (s : ℂ) :
     ‖mellin f s‖ₑ ≤ mellinWeightedENorm s.re f := by
   sorry
 
-/-- README 1.2. Holomorphy on the open strip and the logarithm rule for all derivatives. -/
+/-- README 1.2. Holomorphy on the open strip (ProbabilisticAndMetricNumberTheoryPartII §2.5 in
+Mellin form) and the logarithm rule for all derivatives. -/
 theorem iteratedDeriv_mellin {f : ℝ → E} {a b : ℝ} (hf : ∀ σ ∈ Ioo a b, MellinConvergent f σ) :
     DifferentiableOn ℂ (mellin f) {s | s.re ∈ Ioo a b} ∧
       ∀ (r : ℕ) (s : ℂ), s.re ∈ Ioo a b →
@@ -97,9 +97,7 @@ theorem isBigO_mellin_of_differentiableOn_sector {f : ℝ → ℂ} {F : ℂ → 
 /-- README 2.1. The derivative rule for locally absolutely continuous `f`. -/
 theorem mellin_mul_deriv_of_absolutelyContinuous {f : ℝ → ℂ} {s : ℂ}
     (hf : MellinConvergent f s) (hf' : MellinConvergent (fun x => (x : ℂ) * deriv f x) s)
-    (hac : ∀ a b : ℝ, 0 < a → a ≤ b → AbsolutelyContinuousOnInterval f a b)
-    (h0 : Tendsto (fun x : ℝ => x ^ s.re * ‖f x‖) (𝓝[>] 0) (𝓝 0))
-    (hinf : Tendsto (fun x : ℝ => x ^ s.re * ‖f x‖) atTop (𝓝 0)) :
+    (hac : ∀ a b : ℝ, 0 < a → a ≤ b → AbsolutelyContinuousOnInterval f a b) :
     mellin (fun x => (x : ℂ) * deriv f x) s = -s * mellin f s := by
   sorry
 
@@ -108,11 +106,7 @@ theorem mellin_iteratedDeriv {f : ℝ → ℂ} {n : ℕ} {s : ℂ}
     (hf : ContDiffOn ℝ (n - 1 : ℕ) f (Ioi 0))
     (hac : ∀ a b : ℝ, 0 < a → a ≤ b →
       AbsolutelyContinuousOnInterval (iteratedDeriv (n - 1) f) a b)
-    (hconv : ∀ k ≤ n, MellinConvergent (iteratedDeriv k f) (s - n + k))
-    (h0 : ∀ k < n, Tendsto (fun x : ℝ => x ^ (s.re - k - 1) * ‖iteratedDeriv (n - k - 1) f x‖)
-      (𝓝[>] 0) (𝓝 0))
-    (hinf : ∀ k < n, Tendsto (fun x : ℝ => x ^ (s.re - k - 1) * ‖iteratedDeriv (n - k - 1) f x‖)
-      atTop (𝓝 0)) :
+    (hconv : ∀ k ≤ n, MellinConvergent (iteratedDeriv k f) (s - n + k)) :
     mellin (iteratedDeriv n f) s =
       (-1) ^ n * (∏ j ∈ Finset.range n, (s - (j + 1))) * mellin f (s - n) := by
   sorry
@@ -135,11 +129,14 @@ structure MemMellinSobolev (r : ℕ) (c : ℝ) (g : ℝ → ℂ) : Prop where
   mellinConvergent : MellinConvergent g c
   mellinConvergent_iterate : MellinConvergent ((mellinDeriv c)^[r] g) c
 
-/-- README 2.2. The Mellin derivative on its own line, with the intermediate memberships. -/
+/-- README 2.2. The Mellin derivative with the intermediate memberships, on its own line and off
+it. -/
 theorem mellin_iterate_mellinDeriv {r : ℕ} {c : ℝ} {g : ℝ → ℂ} (hg : MemMellinSobolev r c g) :
     (∀ k ≤ r, MellinConvergent ((mellinDeriv c)^[k] g) c) ∧
-      ∀ τ : ℝ, mellin ((mellinDeriv c)^[r] g) (c + τ * I) =
-        (-(τ * I)) ^ r * mellin g (c + τ * I) := by
+      (∀ τ : ℝ, mellin ((mellinDeriv c)^[r] g) (c + τ * I) =
+        (-(τ * I)) ^ r * mellin g (c + τ * I)) ∧
+      ∀ c' τ : ℝ, mellin ((mellinDeriv c')^[r] g) (c + τ * I) =
+        ((c' : ℂ) - c - τ * I) ^ r * mellin g (c + τ * I) := by
   sorry
 
 /-! ## Layer 3: inversion and uniqueness -/
@@ -202,12 +199,14 @@ theorem exists_tendsto_eLpNorm_mellinInv_truncate {G : ℝ → ℂ} {c : ℝ}
         2 (mellinL2Measure c)) atTop (𝓝 0) := by
   sorry
 
-/-- README 4.3. The convolution theorem for `f ∈ X²_c` and `g ∈ X_c`. -/
+/-- README 4.3. The convolution theorem and the norm bound for `f ∈ X²_c` and `g ∈ X_c`. -/
 theorem mellinConv_memLp_and_tendsto {f g : ℝ → ℂ} {c : ℝ} {F : ℝ → ℂ}
     (hf₂ : MemLp f 2 (mellinL2Measure c)) (hg : MellinConvergent g c)
     (hF : Tendsto (fun ρ : ℝ => eLpNorm
       (fun τ : ℝ => mellin ((Icc ρ⁻¹ ρ).indicator f) (c + τ * I) - F τ) 2 volume) atTop (𝓝 0)) :
     MemLp (TauCeti.mellinConv f g) 2 (mellinL2Measure c) ∧
+      eLpNorm (TauCeti.mellinConv f g) 2 (mellinL2Measure c) ≤
+        eLpNorm f 2 (mellinL2Measure c) * mellinWeightedENorm c g ∧
       Tendsto (fun ρ : ℝ => eLpNorm
         (fun τ : ℝ => mellin ((Icc ρ⁻¹ ρ).indicator (TauCeti.mellinConv f g)) (c + τ * I) -
           F τ * mellin g (c + τ * I)) 2 volume) atTop (𝓝 0) := by
@@ -227,6 +226,23 @@ theorem tendsto_mellin_integral_kernel_mul {h f : ℝ → ℂ} {H s : ℂ}
     Tendsto (fun R : ℝ => ∫ x in (0 : ℝ)..R,
         (x : ℂ) ^ (s - 1) * ∫ t in Ioi 0, h (x * t) * f t) atTop
       (𝓝 (H * mellin f (1 - s))) := by
+  sorry
+
+/-- README 5.1. The one-sided Hilbert transform `p.v. ∫₀^∞ f(t) / (t - x) dt` on `X²_σ`,
+`0 < σ < 1`: the truncated operators `f ⋆ k_ε`, with `k_ε(u) = (1 - u)⁻¹` off `[1 - ε, 1 + ε]`,
+converge in `X²_σ`, and the limit has Mellin multiplier `π cot(πs)` on the line. -/
+theorem exists_tendsto_eLpNorm_mellinConv_pvKernel {f F : ℝ → ℂ} {σ : ℝ} (hσ₀ : 0 < σ)
+    (hσ₁ : σ < 1) (hf₂ : MemLp f 2 (mellinL2Measure σ))
+    (hF : Tendsto (fun ρ : ℝ => eLpNorm
+      (fun τ : ℝ => mellin ((Icc ρ⁻¹ ρ).indicator f) (σ + τ * I) - F τ) 2 volume) atTop (𝓝 0)) :
+    ∃ Hf : ℝ → ℂ, MemLp Hf 2 (mellinL2Measure σ) ∧
+      Tendsto (fun ε : ℝ => eLpNorm (fun x : ℝ =>
+          TauCeti.mellinConv f ((Icc (1 - ε) (1 + ε))ᶜ.indicator fun u : ℝ => (1 - (u : ℂ))⁻¹) x -
+            Hf x) 2 (mellinL2Measure σ)) (𝓝[>] 0) (𝓝 0) ∧
+      Tendsto (fun ρ : ℝ => eLpNorm (fun τ : ℝ =>
+          mellin ((Icc ρ⁻¹ ρ).indicator Hf) (σ + τ * I) -
+            Real.pi * Complex.cos (Real.pi * (σ + τ * I)) / Complex.sin (Real.pi * (σ + τ * I)) *
+              F τ) 2 volume) atTop (𝓝 0) := by
   sorry
 
 /-- README 5.2. The principal-value pair `(1 - x)⁻¹ ↦ π cot(πs)` on `0 < Re s < 1`. -/
@@ -338,7 +354,7 @@ theorem residue_cpow_neg_mul_eq {F : ℂ → ℂ} {p : ℂ} (hF : MeromorphicAt 
 
 end TauCetiRoadmap.MellinTransformOnWeightedSpaces
 
-/-! ## Catalogue of supplier declarations named in the README -/
+-- Supplier declarations named in the README.
 
 #check @mellin
 #check @MellinConvergent

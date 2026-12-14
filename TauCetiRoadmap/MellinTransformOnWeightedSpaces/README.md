@@ -4,18 +4,20 @@
 power, so it diagonalizes `x d/dx`, Mellin convolutions and lattice sums `Σ f(nx)`. On the
 weighted spaces `X_c` of functions integrable against `x^{c−1} dx` this roadmap proves:
 
-- for `f ∈ X_c` on a strip `a < Re s < b`, the transform is holomorphic, its derivatives are the
-  transforms of `(log x)^r f`, it tends to `0` on vertical lines uniformly on closed substrips, and
+- for `f ∈ X_c` on a strip `a < Re s < b`, the derivatives of the transform are the transforms of
+  `(log x)^r f`, it tends to `0` on vertical lines uniformly on closed substrips, and
   it decays exponentially when `f` extends holomorphically to a sector;
-- the rules `x f' ↦ −s F(s)` for locally absolutely continuous `f` with vanishing boundary terms,
-  the rule for `f^{(n)}`, the integral rule for `Re s < 0`, and the multiplier `(c − ν − τi)^r` of
-  the Mellin derivative on Mellin–Sobolev spaces;
+- the rules `x f' ↦ −s F(s)` for locally absolutely continuous `f` with `f, x f' ∈ X_{Re s}`,
+  the rule for `f^{(n)}`, the integral rule for `Re s < 0`, and the multipliers of the Mellin
+  derivative `Θ_{c′}` on the Mellin–Sobolev space of the line `Re s = c`: `(−τi)^r` for `c′ = c`
+  and `(c′ − c − τi)^r` in general;
 - inversion almost everywhere when the transform is integrable on a line, uniqueness from a set
   with an accumulation point, and inversion from the transform side for holomorphic transforms
   integrable on lines and decaying uniformly on substrips;
 - Plancherel's identity on `X_c ∩ X²_c`, the transform and its inverse on `X²_c` as limits in mean
-  of truncations, and the convolution theorem for `X²_c ⋆ X_c`;
-- the transform of `∫ h(xt) f(t) dt` for kernels with bounded improper Mellin integrals, and three
+  of truncations, and the convolution theorem and norm bound for `X²_c ⋆ X_c`;
+- the transform of `∫ h(xt) f(t) dt` for kernels with bounded improper Mellin integrals, the
+  one-sided Hilbert transform on `X²_σ`, `0 < σ < 1`, with multiplier `π cot(πs)`, and three
   pairs (`(1 − x)⁻¹` as a principal value, `log(1 + x)`, `log|1 − x|`);
 - Müntz's formula `ζ(s) F(s) = ∫ x^{s−1}(Σ f(nx) − F(1)/x) dx` on `0 < Re s < 1` for `f` of
   bounded variation decaying faster than `1/x`, and the continued Bose and Fermi pairs;
@@ -32,10 +34,12 @@ principal-value inversion and the Mellin convolution of
 [AnalyticNumberTheoryPartIII](../AnalyticNumberTheoryPartIII/README.md), the unitary
 Mellin–Plancherel map on `L²(dx/x)` of
 [SpecialFunctionsAffineHeisenbergGroups](../SpecialFunctionsAffineHeisenbergGroups/README.md),
-and the oscillatory and Cauchy–Saalschütz integrals of
-[SpecialFunctionsGamma](../SpecialFunctionsGamma/README.md). Companion roadmaps on Mellin–Barnes
-integrals, the Hilbert transform, fractional integrals and the Stieltjes, Hankel and
-Kontorovich–Lebedev transforms build on it.
+the oscillatory and Cauchy–Saalschütz integrals of
+[SpecialFunctionsGamma](../SpecialFunctionsGamma/README.md), and the holomorphy of two-sided
+Laplace transforms on strips of
+[ProbabilisticAndMetricNumberTheoryPartII](../ProbabilisticAndMetricNumberTheoryPartII/README.md).
+MellinBarnesIntegralsMeijerGAndFoxH, FractionalIntegralsAndAbelIntegralEquations,
+StieltjesTransform and FourierCosineSineAndHankelTransforms build on it.
 
 ## How to read the build
 
@@ -122,10 +126,19 @@ Lemmas 3.1–3.2, p. 85.
 `a < Re s < b`, and for every `r ∈ ℕ` and `s` in the strip `(log x)^r f ∈ X_{Re s}` and
 `(mellin f)^{(r)}(s) = mellin ((log x)^r f) s`.
 
+Holomorphy is
+[ProbabilisticAndMetricNumberTheoryPartII](../ProbabilisticAndMetricNumberTheoryPartII/README.md)
+§2.5 in Mellin form and is consumed (for complete `E`; otherwise every Bochner integral is `0`):
+with `φ(t) = f(eᵗ)`, its Mellin adapter identifies the two-sided Laplace transform of `φ` at `s`
+with `mellin f (−s)`, and its holomorphy bullet applies on `−b < Re s < −a`, since for
+`[c, d] ⊂ (−b, −a)` the supremum `sup_{σ∈[c,d]} e^{−σt} ‖φ(t)‖` is at most
+`(e^{−ct} + e^{−dt}) ‖φ(t)‖`, whose integral is `‖f‖_{X_{−c}} + ‖f‖_{X_{−d}} < ∞`. Owned here are
+the memberships of `(log x)^r f` and the logarithm rule for all derivatives (Mathlib's
+`mellin_differentiableAt_of_isBigO_rpow` treats power bounds at both ends, which do not cover a bare
+`f ∈ X_(a,b)`).
+
 Route: on a compact subset of the strip, `|log x|^r x^{σ−1}` is dominated by
-`C(x^{a'−1} + x^{b'−1})` for `a < a' < σ < b' < b`; differentiate under the integral sign
-(Mathlib's `mellin_differentiableAt_of_isBigO_rpow` treats the case of power bounds at both ends,
-which does not cover a bare `f ∈ X_(a,b)`).
+`C(x^{a'−1} + x^{b'−1})` for `a < a' < σ < b' < b`; differentiate under the integral sign.
 
 **Uniform Riemann–Lebesgue lemma** (`tendstoUniformlyOn_mellin_vertical`). If `f ∈ X_(a,b)` and
 `[α, β] ⊆ (a, b)`, then `mellin f (σ + τi) → 0` as `|τ| → ∞`, uniformly in `σ ∈ [α, β]`.
@@ -159,9 +172,9 @@ rectangle theorem `integral_boundary_rect_eq_zero_of_differentiableOn` applied t
 - Negative control: `1_(0,1]` is not the restriction of a function holomorphic in a sector, and
   its transform `1/s` decays only like `1/|τ|` (`|1/(1/2 + 5i)| ≈ 0.19901`).
 
-*Needs:* 1.1; Mathlib `mellin`, `mellin_differentiableAt_of_isBigO_rpow`,
-`integral_boundary_rect_eq_zero_of_differentiableOn`. (The second Check compares with the Gamma
-rate of ZerosOfLFunctions §1.3.)
+*Needs:* 1.1; ProbabilisticAndMetricNumberTheoryPartII §2.5 (holomorphy on strips and the Mellin
+adapter); Mathlib `mellin`, `integral_boundary_rect_eq_zero_of_differentiableOn`. (The second Check
+compares with the Gamma rate of ZerosOfLFunctions §1.3.)
 
 ## Layer 2: Operational rules
 
@@ -171,18 +184,25 @@ Sources: Paris–Kaminski (3.1.7)–(3.1.9), p. 81; BBMS Proposition 6.8, pp. 12
 6.10, p. 130; Oberhettinger, Introduction, relations (a)–(i), pp. 2–4.
 
 **Derivative rule** (`mellin_mul_deriv_of_absolutelyContinuous`). Let `f` be absolutely continuous
-on every compact interval of `(0, ∞)`, with `f ∈ X_{Re s}`, `x f'(x) ∈ X_{Re s}` and
-`x^{Re s} f(x) → 0` as `x → 0⁺` and as `x → ∞`. Then `mellin (x f') s = −s mellin f s`.
+on every compact interval of `(0, ∞)`, with `f ∈ X_{Re s}` and `x f'(x) ∈ X_{Re s}`. Then
+`mellin (x f') s = −s mellin f s`.
 
 **Derivative rule of order `n`** (`mellin_iteratedDeriv`). Let `f` be `C^{n−1}` on `(0, ∞)` with
-`f^{(n−1)}` locally absolutely continuous, `f^{(k)} ∈ X_{Re s − n + k}` for `0 ≤ k ≤ n`, and
-`x^{Re s − k − 1} f^{(n−k−1)}(x) → 0` at `0⁺` and at `∞` for `k < n`. Then
+`f^{(n−1)}` locally absolutely continuous and `f^{(k)} ∈ X_{Re s − n + k}` for `0 ≤ k ≤ n`. Then
 `mellin f^{(n)} s = (−1)^n (s − 1)(s − 2)⋯(s − n) mellin f (s − n)`.
+
+The boundary terms need no hypothesis: they vanish by the memberships. For the first rule,
+`g(x) = x^s f(x)` is locally absolutely continuous with `g′ = s x^{s−1} f + x^{s−1}(x f′)`, which is
+integrable on `(0, ∞)` by the two memberships, so `g` has limits at `0⁺` and at `∞`; and since
+`∫₀^∞ |g(x)| dx/x = ‖f‖_{X_{Re s}} < ∞`, both limits are `0`. In the rule of order `n` the same
+argument applies at step `k < n` to `g = x^{s−k−1} f^{(n−k−1)}`, with the memberships of
+`f^{(n−k−1)}` and `f^{(n−k)}`.
 
 **Integral rule** (`hasMellin_integral_zero_left`). If `Re s < 0` and `f ∈ X_{Re s + 1}`, then
 `x ↦ ∫₀^x f` lies in `X_{Re s}` and its transform is `−mellin f (s + 1)/s`.
 
-Route: integrate by parts on `[ε, R]` and let `ε → 0`, `R → ∞` (derivative rules); for the
+Route: integrate by parts on `[ε, R]` and let `ε → 0`, `R → ∞`, the boundary terms vanishing as
+above (derivative rules); for the
 integral rule apply Tonelli to `x^{s−1} ∫₀^x f = ∫₀^∞ f(t) x^{s−1} 1_{t<x}` and integrate in `x`
 first. The dilation rule `mellin (f(hx)) s = h^{−s} mellin f s` (Mathlib's
 `mellin_comp_mul_left`), the power rule `mellin (x^a f) s = mellin f (s + a)`
@@ -194,8 +214,8 @@ the rule for `f(x^a)` (`mellin_comp_rpow`) are Mathlib's. The Mellin translation
 The boundary between this roadmap and
 [SpecialFunctionsAffineHeisenbergGroups](../SpecialFunctionsAffineHeisenbergGroups/README.md)
 §1.1: there the derivative rule is owned for `C¹` functions with compact support in `(0, ∞)`;
-here it is owned for locally absolutely continuous functions with the stated boundary limits,
-which that case satisfies. Tau Ceti has the iterated rule for smooth functions whose derivatives
+here it is owned for locally absolutely continuous functions with the two memberships, which that
+case satisfies. Tau Ceti has the iterated rule for smooth functions whose derivatives
 decay exponentially (`TauCeti/Analysis/MellinTransform/NormalizedContinuation.lean`), another
 special case of the rule owned here.
 
@@ -228,17 +248,18 @@ Theorem 6.14, p. 132, and Theorem 6.15, p. 133.
 absolutely continuous on every compact interval of `(0, ∞)`, and `g` and `Θ_c^r g` lie in `X_c`.
 This is the class of the regular representative of BBMS's `W^{r,1}_c`.
 
-**On the line** (`mellin_iterate_mellinDeriv`). If `g ∈ W^{r,1}_c`, then `Θ_c^k g ∈ X_c` for
-every `k ≤ r`, and `mellin (Θ_c^r g) (c + τi) = (−τi)^r mellin g (c + τi)` for every real `τ`.
+**Mellin derivative on and off the line** (`mellin_iterate_mellinDeriv`). If `g ∈ W^{r,1}_c`,
+then `Θ_c^k g ∈ X_c` for every `k ≤ r`; on the line, for every real `τ`,
+`mellin (Θ_c^r g) (c + τi) = (−τi)^r mellin g (c + τi)`; and off it, for every real `c′` and `τ`,
+`mellin (Θ_{c′}^r g) (c + τi) = (c′ − c − τi)^r mellin g (c + τi)`.
 
-Route: the intermediate memberships are the content (BBMS Theorem 6.14); the identity at `r = 1`
-is 2.1's derivative rule with `s = c + τi`, plus `mellin (c g) = c mellin g`; induct on `r`.
-
-Off the line, as a corollary stated here and not separately: if `g ∈ W^{r,1}_ν`, then for every
-real `c`, `mellin (Θ_c^r g) (ν + τi) = (c − ν − τi)^r mellin g (ν + τi)`. Write
-`Θ_c = Θ_ν + (c − ν)`, expand `Θ_c^r g = Σ_j C(r, j)(c − ν)^{r−j} Θ_ν^j g` almost everywhere, and
-apply the theorem on the line at `ν` to each term. BBMS Theorem 6.15 assumes `g ∈ W^{r,1}_{c'}`
-for all `c'` in an interval containing `c` and `ν`; membership at `ν` suffices.
+Route: the intermediate memberships are the content (BBMS Theorem 6.14); the identity on the line
+at `r = 1` is 2.1's derivative rule with `s = c + τi`, plus `mellin (c g) = c mellin g`; induct on
+`r`. Off the line, write `Θ_{c′} = Θ_c + (c′ − c)`, expand
+`Θ_{c′}^r g = Σ_j C(r, j)(c′ − c)^{r−j} Θ_c^j g` almost everywhere on `(0, ∞)` (the derivatives
+of the `Θ_c^j g`, `j < r`, exist almost everywhere), and apply the identity on the line to each
+term. BBMS Theorem 6.15 assumes `g ∈ W^{r,1}_{c″}` for all `c″` in an interval containing `c` and
+`c′`; membership at `c` suffices.
 
 **Checks.**
 
@@ -247,8 +268,8 @@ for all `c'` in an interval containing `c` and `ν`; membership at `ν` suffices
   `(−2i) Γ(1 + 2i)`.
 - `Θ₁² e^{−x} = (x² − 3x + 1) e^{−x}`, with transform `−0.60762 − 0.07922i` at `1 + 2i`, equal to
   `(−2i)² Γ(1 + 2i)`.
-- Off the line, `c = 1`, `ν = 2`, `τ = 1`: `mellin (Θ₁ e^{−x}) (2 + i) = Γ(2 + i) − Γ(3 + i)` and
-  `(1 − 2 − i) Γ(2 + i)` agree, `−0.30990 − 0.99603i`. Negative control: the on-line multiplier
+- Off the line, `c′ = 1`, `c = 2`, `τ = 1`: `mellin (Θ₁ e^{−x}) (2 + i) = Γ(2 + i) − Γ(3 + i)`
+  and `(1 − 2 − i) Γ(2 + i)` agree, `−0.30990 − 0.99603i`. Negative control: the on-line multiplier
   `−τi` gives `0.34307 − 0.65297i` there.
 - `e^{−x} ∈ W^{r,1}_c` for every `r` and `c > 0`; `1_(0,1] ∉ W^{1,1}_c`, since it is not absolutely
   continuous near `1`. BBMS's spaces have `r ≥ 1`; at `r = 0` the structure asks for `g ∈ X_c`
@@ -302,7 +323,8 @@ uniqueness on one line.
 ### 3.2 Inversion from the transform side
 
 Sources: Sneddon §4-3, Theorem, p. 273; Bertrand–Bertrand–Ovarlez in Poularikas, (12.18) and
-Theorem 12.1, p. 12-3; Oberhettinger, Introduction, p. 2.
+Theorem 12.1, p. 12-3 (under the bound `|F(s)| ≤ K|s|^{−2}` on the strip, which implies the
+integrability and uniform decay assumed here); Oberhettinger, Introduction, p. 2.
 
 **Transform-side inversion** (`hasMellin_mellinInv`). Let `F` be holomorphic on `a < Re s < b`,
 with `F(σ + τi) → 0` as `|τ| → ∞` uniformly on closed substrips and `τ ↦ F(σ + τi)` integrable for
@@ -414,11 +436,13 @@ EllipticProblemsOnNonsmoothDomains §5.2.
 Sources: BBMS Proposition 7.6, p. 205, and Theorem 6.12, p. 131.
 
 **Convolution** (`mellinConv_memLp_and_tendsto`). If `f ∈ X²_c`, `g ∈ X_c`, and the truncated
-transforms of `f` converge in `L²` to `F` (4.2), then `f ⋆ g ∈ X²_c` and the truncated transforms
-of `f ⋆ g` converge in `L²` to `F · mellin g (c + ·i)`.
+transforms of `f` converge in `L²` to `F` (4.2), then `f ⋆ g ∈ X²_c` with
+`‖f ⋆ g‖_{X²_c} ≤ ‖f‖_{X²_c} ‖g‖_{X_c}`, and the truncated transforms of `f ⋆ g` converge in `L²`
+to `F · mellin g (c + ·i)`.
 
 Route: Young's inequality for the group `(0, ∞)` with Haar measure `dx/x`, after multiplying by
-`x^c`, gives `‖f ⋆ g‖_{X²_c} ≤ ‖f‖_{X²_c} ‖g‖_{X_c}`; on `X_c ∩ X²_c` the identity is Tau Ceti's
+`x^c` (`x^c (f ⋆ g) = (x^c f) ⋆ (x^c g)`, and the two norms are those of `L²(dx/x)` and
+`L¹(dx/x)`), gives the bound; on `X_c ∩ X²_c` the identity is Tau Ceti's
 convolution theorem `TauCeti.hasMellin_mellinConv`, and density with the bound concludes. The
 convolution theorem on `X_c` is Tau Ceti's and
 [AnalyticNumberTheoryPartIII](../AnalyticNumberTheoryPartIII/README.md) §9.1, and the commutation
@@ -428,6 +452,10 @@ convolution theorem on `X_c` is Tau Ceti's and
 
 - `e^{−x} ⋆ 1_(0,1] = E₁`, the exponential integral: at `x = 1` both sides are `0.2193839`, and
   `mellin E₁ s = Γ(s)/s` at `s = 0.7 + 0.5i` (`0.481414 − 1.005094i`).
+- The bound for `f = e^{−x}`, `g = 1_(0,1]` at `c = 1/2`:
+  `‖E₁‖_{X²_{1/2}} = (2 log 2)^{1/2} ≈ 1.17741`, against
+  `‖e^{−x}‖_{X²_{1/2}} ‖1_(0,1]‖_{X_{1/2}} = 2^{−1/2} · 2 ≈ 1.41421`; at `c = 1` the two sides
+  are `0.43949` and `(1/4)^{1/2} · 1 = 0.5`.
 - The bound is in the norms of `X²_c` and `X_c`; with `g ∈ X²_c` only, `f ⋆ g` need not be in
   `X²_c` (for `c = 1/2`, `f = g = 1_[1,∞) x^{−1/2}(1 + log x)^{−3/4}` gives
   `(f ⋆ g)(x) ≍ x^{−1/2}(log x)^{−1/2}` for large `x`, not in `X²_{1/2}`).
@@ -466,14 +494,26 @@ combines the two. The Hankel kernel `J_ν` takes `H` from
 transform (`h = e^{−x}`, `H = Γ(s)`) and the Stieltjes transform (`f ↦ ∫ f(t)/(x + t) dt`, with
 `π/sin(πs)`) are absolutely convergent and need only Tonelli and Tau Ceti's pairs.
 
-The one-sided Hilbert transform on the half-line, `p.v. ∫₀^∞ f(t)/(t − x) dt`, has Mellin
-multiplier `π cot(πs)` on `X²_σ`, `0 < σ < 1`: it is the limit in `X²_σ` of the truncated
-operators, and on the transform side multiplication by `π cot(π(σ + τi))`. With the kernel
-`1/(x − t)` the multiplier is `−π cot(πs)`. Route: the operator is the Mellin convolution
-`∫ f(y) k(x/y) dy/y` with the principal-value kernel `k(u) = (1 − u)⁻¹` of 5.2; 4.3 applies to the
-truncated kernels, and AnalyticNumberTheoryPartIII §7.2's uniform bounds for truncated Dirichlet
-integrals bound their transforms uniformly. Its almost-everywhere existence belongs to a companion
-roadmap on the Hilbert transform on the line.
+**One-sided Hilbert transform** (`exists_tendsto_eLpNorm_mellinConv_pvKernel`). Let `0 < σ < 1`,
+`f ∈ X²_σ`, and let the truncated transforms of `f` converge in `L²` to `F` (4.2). Let
+`k_ε(u) = (1 − u)⁻¹` for `u ∉ [1 − ε, 1 + ε]` and `0` otherwise, so that
+`(f ⋆ k_ε)(x) = ∫ f(t)/(t − x) dt` over `t > 0` with `x/t ∉ [1 − ε, 1 + ε]`. Then as `ε → 0⁺`
+the truncated operators `f ⋆ k_ε` converge in `X²_σ` to some `H f ∈ X²_σ`, and the truncated
+transforms of `H f` converge in `L²` to `π cot(π(σ + τi)) F(τ)`: the half-line operator
+`p.v. ∫₀^∞ f(t)/(t − x) dt` has Mellin multiplier `π cot(πs)` on `X²_σ`. With the kernel
+`1/(x − t)` the multiplier is `−π cot(πs)` (stated here and not separately).
+
+Route: for `0 < ε < 1`, `k_ε ∈ X_σ` (`u^{σ−1}/|1 − u|` is integrable at `0` and at `∞` for
+`0 < σ < 1`), so 4.3 gives `f ⋆ k_ε ∈ X²_σ` with truncated transforms converging to
+`F · mellin k_ε (σ + ·i)`. The transform `mellin k_ε (σ + τi)` is the truncated integral of 5.2's
+principal-value pair, which tends to `π cot(π(σ + τi))` as `ε → 0⁺`, and
+AnalyticNumberTheoryPartIII §7.2's uniform bounds for truncated Dirichlet integrals bound it
+uniformly in `τ` and `ε`. Dominated convergence on the transform side and the isometry of 4.2 make
+`f ⋆ k_ε` a Cauchy family in `X²_σ`, and its limit has the stated transform. Almost-everywhere
+existence of the principal value is not stated here; it follows by localization from the
+almost-everywhere convergence of the Hilbert truncations for `Lᵖ` inputs in
+[HilbertTransformAndLittlewoodPaleyTheory](../HilbertTransformAndLittlewoodPaleyTheory/README.md)
+§1.2, the part of the integral away from `x` converging absolutely.
 
 **Checks.**
 
@@ -484,15 +524,17 @@ roadmap on the Hilbert transform on the line.
   the transform of `x/(1 + x²)` is `1.583124 + 0.505171i`, the same value.
 - Negative control: for `f(t) = t/(1 + t²)` the double-integrability hypothesis fails
   (`∫₀^∞ |sin(xt)| t/(1 + t²) dt = ∞`), and the sine instance does not apply as stated.
-- Hilbert multiplier: for `f(t) = 1/(1 + t)`, `p.v. ∫₀^∞ f(t)/(t − x) dt = −log x/(1 + x)`
-  (`−0.2746531` at `x = 3`), whose transform `π² cos(πs)/sin²(πs)` is `π cot(πs)` times
-  `mellin f s = π/sin(πs)`. Negative control: the kernel `1/(x − t)` changes the sign.
+- Hilbert multiplier: for `f(t) = 1/(1 + t)` (in `X²_σ` for `0 < σ < 1`),
+  `p.v. ∫₀^∞ f(t)/(t − x) dt = −log x/(1 + x)` (`−0.2746531` at `x = 3`), whose transform
+  `π² cos(πs)/sin²(πs)` is `π cot(πs)` times `mellin f s = π/sin(πs)`. Negative control: the kernel
+  `1/(x − t)` changes the sign.
 - BMS Appendix I, relation 8, p. 558, has the kernel `1/(t − x)` and prints the multiplier as
   `Γ(s)Γ(1 − s)/(Γ(s + 1/2)Γ(1/2 − s)) = cos(sπ)`. The quotient of Gamma functions is `cot(πs)`,
   not `cos(sπ)`, and both forms lack the factor `π`: the multiplier is `π cot(πs)`.
 
-*Needs:* 1.1, 2.1, 4.3, 5.2; AsymptoticExpansions §8.1; SpecialFunctionsGamma §3.2;
-SpecialFunctionsBessel §11.2; AnalyticNumberTheoryPartIII §7.2.
+*Needs:* 1.1, 2.1, 4.2–4.3, 5.2; AsymptoticExpansions §8.1; SpecialFunctionsGamma §3.2;
+SpecialFunctionsBessel §11.2; AnalyticNumberTheoryPartIII §7.2. (The remark on almost-everywhere
+existence cites HilbertTransformAndLittlewoodPaleyTheory §1.2.)
 
 ### 5.2 Three pairs with logarithms and a principal value
 
@@ -510,8 +552,8 @@ in `X_{Re s}` and its transform is `π cos(πs)/(s sin(πs))`.
 
 Route for the principal value: subtract `x^{s−1}` near `1`, where `(x^{s−1} − 1)/(1 − x)` is
 bounded, and use `π/sin(πs)` for `1/(1 + x)` with the reflection `x ↦ 1/x`. Route for
-`log(1 + x)`: apply 2.1, whose hypotheses hold on `−1 < Re s < 0` (`log(1 + x)` is smooth,
-`x^{Re s} log(1 + x) → 0` at both ends); `x · (log(1 + x))' = x/(1 + x)` has transform
+`log(1 + x)`: apply 2.1, whose hypotheses hold on `−1 < Re s < 0` (`log(1 + x)` is smooth, and
+`log(1 + x)` and `x/(1 + x)` lie in `X_{Re s}`); `x · (log(1 + x))' = x/(1 + x)` has transform
 `π/sin(π(s + 1)) = −π/sin(πs)`, so `mellin (log(1 + x)) s = π/(s sin(πs))`. Route for
 `log|1 − x|`: 2.1 does not apply across `x = 1`, where the function is unbounded. Integrate by
 parts separately on `(0, 1 − ε]` and `[1 + ε, ∞)`: the end terms at `0` and `∞` vanish on
@@ -545,7 +587,8 @@ SpecialFunctionsBessel §§11.2, 11.4; SpecialFunctionsHypergeometric §6.3.
 ### 6.1 Müntz's formula
 
 Sources: Paris–Kaminski (4.1.1)–(4.1.4), p. 118, and (4.1.11), p. 120; Sneddon (4-7-6), p. 284;
-Bertrand–Bertrand–Ovarlez in Poularikas, (12.161)–(12.165), p. 12-16.
+Bertrand–Bertrand–Ovarlez in Poularikas, (12.161)–(12.165), p. 12-16 (the harmonic-sum rule
+only).
 
 The harmonic-sum rule `mellin (Σ λ_k f(μ_k x)) s = (Σ λ_k μ_k^{−s}) mellin f s`, under absolute
 convergence of `Σ |λ_k| μ_k^{−Re s}`, is Tau Ceti's
@@ -644,7 +687,8 @@ the transform.
 - Negative control: `φ(z) = sin(πz)` has `φ(k) = 0`, so the series gives `F = 0`, while
   `π φ(−s)/sin(πs) = −π`. Here `|φ(z)| ≍ e^{π|Im z|}`, so `A = π` and the hypothesis `A < π` fails.
 
-*Needs:* 1.2, 3.2; AsymptoticExpansions §§8.2, 8.6.
+*Needs:* 1.2, 3.2; AsymptoticExpansions §8.2. (The first Check uses the two-sided rate for `Γ` of
+ZerosOfLFunctions §1.3.)
 
 ## Layer 8: Singular expansions and the asymptotics of inverse transforms
 
@@ -659,14 +703,14 @@ owns the logarithmic case.
 
 **Continuation with logarithms** (`exists_meromorphic_mellin_continuation`). Let `f` be locally
 integrable on `(0, ∞)`, `f(x) = O(x^{−b'})` at `∞` for every `b' < b`, and
-`f(x) ∼ Σ A_k x^{a_k} (log x)^{n_k}` as `x → 0⁺` (an `Asymptotics.HasAsymptoticExpansion` with
-these scale functions), with `Re a_k` non-decreasing to `∞` and `−Re a_0 < b`. Then there is `G`,
-meromorphic on `Re s < b`, equal to `mellin f` on `−Re a_0 < Re s < b` and holomorphic off the
+`f(x) ∼ Σ A_k x^{a_k} (log x)^{n_k}` as `x → 0⁺` (an `Asymptotics.HasAsymptoticExpansion` with these
+scale functions), with `Re a_k` non-decreasing to `∞` and `−Re a_0 < b`. Among terms with equal
+`Re a_k` the expansion fixes the order: higher powers of the logarithm come first. Then there is
+`G`, meromorphic on `Re s < b`, equal to `mellin f` on `−Re a_0 < Re s < b` and holomorphic off the
 points `−a_k`, such that for every `N`, on `−Re a_N < Re s < b` off the poles,
 `G(s) = mellin (1_(0,1] (f − Σ_{k<N} A_k x^{a_k} (log x)^{n_k})) s` plus
-`Σ_{k<N} A_k (−1)^{n_k} n_k!/(s + a_k)^{n_k+1}` plus `mellin (1_(1,∞) f) s`.
-The middle sum displays the principal parts: a term `x^{a}(log x)^{n}` gives a pole of order
-`n + 1` at `−a`.
+`Σ_{k<N} A_k (−1)^{n_k} n_k!/(s + a_k)^{n_k+1}` plus `mellin (1_(1,∞) f) s`. The middle sum displays
+the principal parts: a term `x^{a}(log x)^{n}` gives a pole of order `n + 1` at `−a`.
 
 Route: `∫₀¹ x^{s+a−1}(log x)^n dx = (−1)^n n!/(s + a)^{n+1}` for `Re(s + a) > 0` (Tau Ceti's
 power-log integral after `x ↦ 1/x`); the first term converges on `−Re a_N < Re s` by the expansion,
@@ -681,7 +725,9 @@ stated here and not separately: `f(1/x) ∼ Σ (−1)^{m_k} B_k x^{b_k}(log x)^{
   `s = −1/2` the formula with `N = 1` gives `−0.1293536 = Γ'(−1/2)`; the principal part `−1/s²`
   with the sign `(−1)^{n_k}` dropped gives `7.8706464`.
 - `f = (1 + log x) e^{−x}`: `mellin f = Γ + Γ'`, whose Laurent expansion at `0` is
-  `−1/s² + 1/s + ⋯`, with a double pole from the logarithmic term and residue `1` from `A_0 = 1`.
+  `−1/s² + 1/s + ⋯`. The expansion lists `log x` (`k = 0`, `A_0 = 1`, `n_0 = 1`) before `1`
+  (`k = 1`, `A_1 = 1`, `n_1 = 0`), since `f = O(1)` fails at `0⁺`; the double pole comes from
+  `A_0` and the residue `1` from `A_1`.
 - Mirror at `∞`, odd power of the logarithm: `f = 1_(1,∞) x^{−2} log x` (`B_0 = 1`, `b_0 = 2`,
   `m_0 = 1`) has `mellin f s = ∫₀^∞ u e^{(s−2)u} du = 1/(2 − s)²` on `Re s < 2`, coefficient `+1`
   at `(s − 2)^{−2}`, as `(−1)^{m_0+1} = 1` gives; at `s = 1.9` the value is `100`. A principal part
@@ -738,27 +784,31 @@ of `F`.
 
 ## Downstream consumers
 
-- A companion roadmap on Mellin–Barnes integrals and the Meijer `G` and Fox `H` functions uses
-  Layers 1, 3 and 8.
-- A companion roadmap on the Hilbert transform on the line takes the one-sided Hilbert multiplier
-  of 5.1.
-- Companion roadmaps on fractional integrals and on the Stieltjes, Hankel and Kontorovich–Lebedev
-  transforms use the operational rules of Layer 2, the `L²` theory of Layer 4 and the product
-  kernels of 5.1.
+- MellinBarnesIntegralsMeijerGAndFoxH consumes only the transform-side inversion of 3.2; it names
+  8.2 and Müntz's formula of 6.1 as neighbouring results without using them.
+- FractionalIntegralsAndAbelIntegralEquations uses the spaces `X_c` of 1.1 and the convolution
+  theorem with its norm bound of 4.3 (and the integral rule of 2.1 in a Check).
+- StieltjesTransform takes the Mellin form of the Stieltjes kernel and the one-sided Hilbert
+  multiplier from 5.1–5.2.
+- FourierCosineSineAndHankelTransforms uses the polarized Plancherel identity of 4.1 and the
+  product kernels of 5.1.
+- The Mellin form of the Kontorovich–Lebedev transform on `L_{ν,2}` rests on the transform on
+  `X²_c` of 4.2.
 
 ## Scope and ownership
 
-Owned here: the weighted norm, its finiteness criterion and the bound on a line (1.1); holomorphy
-with derivatives on a bare strip, uniform decay and sectorial decay (1.2); the derivative rules for
-locally absolutely continuous functions and the integral rule (2.1); the Mellin derivative and
-Mellin–Sobolev spaces (2.2); inversion almost everywhere, uniqueness from an accumulation point and
-transform-side inversion (3.1–3.2); the `L²` identity with the Lebesgue-integral transform on
-`X_c ∩ X²_c`, the identification of the transform and its inverse on `X²_c` with limits in mean of
-truncations, and the `X²_c ⋆ X_c` convolution (4.1–4.3); improper product kernels, the three pairs
-of 5.2 and the one-sided Hilbert multiplier as a prose target (5.1–5.2); Müntz's formula, the
-continued Bose pairs and the Fermi pair (6.1–6.2); Ramanujan's master theorem (7.1); continuation
-with logarithmic terms and the asymptotics of inverse transforms with an improper far line
-(8.1–8.2).
+Owned here: the weighted norm, its finiteness criterion and the bound on a line (1.1); the
+derivatives on a bare strip (logarithm rule), uniform decay and sectorial decay (1.2), holomorphy
+being ProbabilisticAndMetricNumberTheoryPartII §2.5 in Mellin form; the derivative rules for locally
+absolutely continuous functions and the integral rule (2.1); the Mellin derivative and
+Mellin–Sobolev spaces, on and off the line (2.2); inversion almost everywhere, uniqueness from an
+accumulation point and transform-side inversion (3.1–3.2); the `L²` identity with the
+Lebesgue-integral transform on `X_c ∩ X²_c`, the identification of the transform and its inverse on
+`X²_c` with limits in mean of truncations, and the `X²_c ⋆ X_c` convolution with its norm bound
+(4.1–4.3); improper product kernels, the one-sided Hilbert transform on `X²_σ` and the three pairs
+of 5.2 (5.1–5.2); Müntz's formula, the continued Bose pairs and the Fermi pair (6.1–6.2);
+Ramanujan's master theorem (7.1); continuation with logarithmic terms and the asymptotics of inverse
+transforms with an improper far line (8.1–8.2).
 
 Consumed and not restated: Mathlib's transform, inverse transform, dilation, power and reflection
 rules and inversion at continuity points; Tau Ceti's strip convexity and strip bound, logarithmic
@@ -766,14 +816,17 @@ substitution, uniqueness on one line, `L¹` Fourier inversion and `L¹ ∩ L²` 
 harmonic sums, Bose pair, power-log integral, Mellin convolution and its transform, the line case of
 transform-side inversion, the line shift and `o(x^{−β})` bound for an integrable far line, and the
 continued transforms without logarithms; the Parseval formula, line shifting under absolute
-integrability, continued transforms without logarithms and the Gamma bounds of AsymptoticExpansions
-§§8.1–8.3 and 8.6; principal-value inversion and the Mellin convolution API of
-AnalyticNumberTheoryPartIII §§7.3 and 9.1; the unitary map on `L²(dx/x)` (with its Plancherel
+integrability and continued transforms without logarithms of AsymptoticExpansions §§8.1–8.3;
+holomorphy of two-sided Laplace transforms on strips and its Mellin adapter of
+ProbabilisticAndMetricNumberTheoryPartII §2.5; principal-value inversion and the Mellin convolution
+API of AnalyticNumberTheoryPartIII §§7.3 and 9.1; the unitary map on `L²(dx/x)` (with its Plancherel
 identity and surjectivity, moved to every weight `c` in 4.2) and the derivative rule for compactly
 supported `C¹` functions of SpecialFunctionsAffineHeisenbergGroups §1.1; the smooth weighted
 Plancherel identity and its closure of EllipticProblemsOnNonsmoothDomains §5.2; the special-function
 pairs of SpecialFunctionsGamma §§3.1–3.2, SpecialFunctionsBessel §§11.2 and 11.4,
-SpecialFunctionsHypergeometric §6.3 and SpecialFunctionsTheta §3.3.
+SpecialFunctionsHypergeometric §6.3 and SpecialFunctionsTheta §3.3. Not owned here: the
+almost-everywhere existence of the one-sided Hilbert transform as a principal value, which follows
+from HilbertTransformAndLittlewoodPaleyTheory §1.2 by localization.
 
 ## Exact supplier contracts
 
@@ -816,11 +869,18 @@ SpecialFunctionsHypergeometric §6.3 and SpecialFunctionsTheta §3.3.
   decay on the strip.
 - §8.3: continued transforms from power expansions without logarithms, strictly increasing
   exponents.
-- §8.6: bounds for `Γ` on vertical strips.
+
+### From ProbabilisticAndMetricNumberTheoryPartII
+
+- §2.5: for `f : ℝ → V` (`V` a complex Banach space), holomorphy of the two-sided Laplace
+  transform on `a < Re s < b` when `t ↦ sup_{σ∈[c,d]} e^{−σt} ‖f(t)‖` is integrable for each compact
+  `[c, d] ⊂ (a, b)`; and the Mellin adapter: with `g(u) = f(log u)`, the two-sided transform of `f`
+  at `s` converges to `z` exactly when `MellinConvergent g (−s)` and `mellin g (−s) = z`.
 
 ### From AnalyticNumberTheoryPartIII
 
-- §7.2: the uniform bound on truncated Dirichlet integrals.
+- §7.2: the uniform bound on truncated Dirichlet integrals (route of the one-sided Hilbert
+  transform in 5.1).
 - §7.3: principal-value Mellin inversion at points of bounded variation and at Dini points.
 - §9.1: the Mellin convolution and its transform under absolute convergence.
 
@@ -834,6 +894,12 @@ SpecialFunctionsHypergeometric §6.3 and SpecialFunctionsTheta §3.3.
 
 - §5.2: the weighted Plancherel identity for smooth compactly supported, Hilbert-valued functions
   and its closure.
+
+### From HilbertTransformAndLittlewoodPaleyTheory
+
+- §1.2: for UMD targets, in particular `ℂ`, the truncations `π⁻¹ ∫_{ε<|t|<R} f(x − t) dt/t` of
+  `f ∈ Lᵖ` converge in `Lᵖ` and almost everywhere (the remark on almost-everywhere existence in 5.1
+  only).
 
 ### From SpecialFunctionsGamma
 
@@ -856,7 +922,7 @@ SpecialFunctionsHypergeometric §6.3 and SpecialFunctionsTheta §3.3.
 ### From ZerosOfLFunctions
 
 - §1.3: `log|Γ(σ + it)| = (σ − 1/2) log|t| − π|t|/2 + log(2π)/2 + O(1/|t|)` uniformly on compact
-  `σ`-intervals (Checks of 1.2).
+  `σ`-intervals (Checks of 1.2 and 7.1).
 
 ## Beyond this roadmap
 
@@ -870,17 +936,16 @@ SpecialFunctionsHypergeometric §6.3 and SpecialFunctionsTheta §3.3.
 
 ## Prior formalization
 
-- **lean-SFIT** (commit `33d8c89`, module paths under `SFIT/Mellin/`), proved without `sorry`
-  in the declaration and the results it uses (read, not built; its lean-DLMF dependency checked at
-  `0347ccb2`): 1.1 in `Basic/WeightedNorm.lean`; 1.2 in `Analytic.lean` and `RayRotation.lean`
-  (sectorial decay as two theorems); 2.1 in `Operational.lean`; the definitions of 2.2 in
-  `Basic/MellinDeriv.lean`; inversion almost everywhere and uniqueness of 3.1 in
-  `Inversion.lean`; the identity of 4.1 in `Plancherel.lean`; product kernels of 5.1 and the
-  cosine and sine instances (with an extra hypothesis `f ∈ X_1`) in `Relations.lean`; the
-  power-log pair in `Pairs.lean`; the Fermi pair and the harmonic sums of 6.1–6.2 in
-  `Dirichlet.lean`; the master theorem of 7.1 in `Ramanujan.lean`. Stated with `sorry` there: the
-  theorems of 2.2, 3.2 and 4.2, `log|1 − x|`, Müntz's formula, the two continued Bose pairs, and
-  8.1–8.2. lean-SFIT has no counterpart of 4.3.
+- **lean-SFIT** (commit `33d8c89`, module paths under `SFIT/Mellin/`, with lean-DLMF at `0347ccb2`),
+  proved without `sorry` in the declaration and the results it uses: 1.1 in
+  `Basic/WeightedNorm.lean`; 1.2 in `Analytic.lean` and `RayRotation.lean` (sectorial decay as two
+  theorems); 2.1 in `Operational.lean`; the definitions of 2.2 in `Basic/MellinDeriv.lean`;
+  inversion almost everywhere and uniqueness of 3.1 in `Inversion.lean`; the identity of 4.1 in
+  `Plancherel.lean`; product kernels of 5.1 and the cosine and sine instances (with an extra
+  hypothesis `f ∈ X_1`) in `Relations.lean`; the power-log pair in `Pairs.lean`; the Fermi pair and
+  the harmonic sums of 6.1–6.2 in `Dirichlet.lean`; the master theorem of 7.1 in `Ramanujan.lean`.
+  Stated with `sorry` there: the theorems of 2.2, 3.2 and 4.2, `log|1 − x|`, Müntz's formula, the
+  two continued Bose pairs, and 8.1–8.2. lean-SFIT has no counterpart of 4.3.
 - **lean-DLMF** (commit `0347ccb2`): holomorphy on the strip, the Riemann–Lebesgue limit and
   principal-value Mellin inversion in
   `DLMF/AlgebraicAnalytic/Transforms/MellinHilbertStieltjes.lean`; the principal-value pair
