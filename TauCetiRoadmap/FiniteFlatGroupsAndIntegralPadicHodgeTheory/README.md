@@ -2315,7 +2315,10 @@ fppf sheaves whose kernel is represented by a finite locally free group scheme o
 of `Hom⁰_S(G, H)` such that every point of `S` has an open neighbourhood `U` and an integer `n ≥ 0`
 with `p^n·ρ|_U` an isogeny over `U`; its height is `ht(ρ) = ht(p^n·ρ|_U) − n·h(G)` on `U`. For a
 ring `O` and ring homomorphisms `i_G : O → End_S(G)` and `i_H : O → End_S(H)`, `ρ` is
-**`O`-linear** if `ρ ∘ i_G(a) = i_H(a) ∘ ρ` for every `a ∈ O`.
+**`O`-linear** if `ρ ∘ i_G(a) = i_H(a) ∘ ρ` for every `a ∈ O`. Over schemes on which `p` is
+locally nilpotent these are the quasi-homomorphisms, quasi-isogenies and heights of Kim, who takes
+the quasi-isogenies to be the invertible sections of `Hom⁰`, which the last statement below shows
+to be the same (Kim, *Rapoport–Zink spaces of Hodge type*, Definition 2.3.1, pp. 8–9, arXiv `v6`).
 
 Prove:
 
@@ -2366,10 +2369,11 @@ in `Hom⁰`, then locally `ρ = p^{−a}·f` and `σ = p^{−b}·g` with `g ∘ 
 A quasi-isogeny over a closed subscheme `S₀ ⊆ S`, such as the subscheme `S/p` cut out by `p` or a
 special fibre, is a quasi-isogeny `G_{S₀} → H_{S₀}` of the base changes; the framing
 quasi-isogenies of Rapoport–Zink moduli problems are of this kind, and §R07.2.26 lifts them uniquely
-along nilpotent thickenings of affine bases, the lift being invertible in `Hom⁰` and hence a
-quasi-isogeny. For abelian schemes the corresponding categories are AbelianSchemesAndArithmeticModuli
-§A6.26 and PELModuli §M1.1. The relative height of an `O_K`-linear quasi-isogeny of strict
-`O_K`-modules is that of HilbertModularVarietiesAndShimuraCurves §R18.5.4.
+along nilpotent thickenings of affine bases on which `p` is nilpotent, the lift being invertible in
+`Hom⁰` and hence a quasi-isogeny. For abelian schemes the corresponding categories are
+AbelianSchemesAndArithmeticModuli §A6.26 and PELModuli §M1.1. The relative height of an
+`O_K`-linear quasi-isogeny of strict `O_K`-modules is that of HilbertModularVarietiesAndShimuraCurves
+§R18.5.4.
 
 *Needs:* §R07.1.5; §R07.1.6; §R07.1.7; TauCetiRoadmap.ModularCurves Layers 0.2, 0.3 and 0.10
 (finite locally free groups, Deligne's theorem, Cartier duality and quotients); Tau Ceti
@@ -2466,21 +2470,19 @@ homomorphisms respecting the extra structure. The pairings `e^λ_n`, the
 alternating property and the truncated groups use the Cartier pairing and belong to Cartier
 duality only.
 
-The relative dual `X ↦ X^∨` of the biformal strict formal `O`-modules of PELModuliPartII §0.1,
-with its biduality, is such a duality on these modules with their `O`-action (PELModuliPartII
-§0.1). For it these definitions give the relative quasi-polarisations `λ : X → X^∨` with
-`λ^∨ = −λ`, of which the isogenies are the polarisations of that section and the isomorphisms its
-principal polarisations, the multipliers of `O`-linear quasi-isogenies between them, and their
-Rosati involutions and adjoints on `O`-linear quasi-homomorphisms. As this duality is `O`-linear on
-`Hom` groups, its multipliers may also be locally constant functions `c : S → K^×`, `K` the
-fraction field of `O`, acting through the `O`-action extended to `ι : K → End⁰_S(X)` (for a
-uniformizer `π`, `ι(π)` is invertible in `End⁰_S(X)`, a power of `π` being `p` times a unit of
-`O`) by `c·λ = λ ∘ ι(c)`.
-Then `λ ∘ ι(c)` is again a relative quasi-polarisation, `λ` being `O`-linear; a multiplier with
-values in `O^×` is preservation up to a unit of `O`; and the statements above hold for these
-multipliers on `O`-linear quasi-homomorphisms, with `c` read as `ι(c)`. For abelian schemes with
-their dual abelian schemes the Rosati involutions and polarised adjoints are
-AbelianSchemesAndArithmeticModuli §A6.43.
+Let `K` be a finite extension of `ℚ_p` with ring of integers `O`, and let such a duality be given
+on a class whose objects `X` carry ring homomorphisms `ι_X : O → End_S(X)`, whose morphisms are
+the `O`-linear homomorphisms, and on whose `Hom` groups the duality is `O`-linear, so that
+`ι_X(a)^D = ι_{X^D}(a)` for `a ∈ O`. As `K = O ⊗_ℤ ℚ`, `ι_X` extends `ℚ`-linearly to
+`ι_X : K → End⁰_S(X)`, and `ι_X(c)` is invertible for `c ∈ K^×`. The multipliers may then also be
+the locally constant functions `c : S → K^×`, acting by `c·λ = λ ∘ ι_X(c)`. Prove: `λ ∘ ι_X(c)` is
+again a quasi-polarisation; a multiplier with values in `O^×` is preservation up to a unit of `O`;
+and the statements of the list above hold for these multipliers on `O`-linear quasi-homomorphisms,
+with `c` read as `ι(c)`: the Rosati involution of `λ ∘ ι_X(c)` is that of `λ`, and an `O`-linear
+quasi-isogeny `ρ : G₀ → G` respects the quasi-polarisations with multiplier `c` exactly when
+`ρ^† ∘ ρ = ι_{G₀}(c)`. PELModuliPartII §0.1 applies this to the relative dual of its biformal
+strict formal `O`-modules. For abelian schemes with their dual abelian schemes the Rosati
+involutions and polarised adjoints are AbelianSchemesAndArithmeticModuli §A6.43.
 
 *Construction.* Anti-multiplicativity is the contravariance of duality, and `a^{††} = a` follows from
 the naturality of `κ` and `λ^D = −λ`, the two signs cancelling. For the pairings, the Cartier pairing
@@ -2490,7 +2492,10 @@ and `n` exactly when `λ^D ∘ κ_G = −λ`; the same computation holds for a t
 `λ_n` of a polarisation satisfy `λ_{n+1} ∘ i_n = j_n^D ∘ λ_n`, `i_n : G_n → G_{n+1}` being the
 inclusion, so `⟨x′, λ_{n+1}(i_n y)⟩_{n+1} = ⟨j_n x′, λ_n(y)⟩_n`; for `y = j_n y′` this is
 `e^λ_n(j_n x′, j_n y′) = e^λ_{n+1}(x′, p·y′) = e^λ_{n+1}(x′, y′)^p`, as `i_n ∘ j_n = p`. The
-hermitian identities are anti-multiplicativity applied to composites.
+hermitian identities are anti-multiplicativity applied to composites. For a multiplier
+`c : S → K^×`, `(λ ∘ ι_X(c))^D ∘ κ_X = ι_{X^D}(c) ∘ λ^D ∘ κ_X = −ι_{X^D}(c) ∘ λ = −λ ∘ ι_X(c)`,
+`λ` being `O`-linear; and `ι(c)` commutes with every `O`-linear quasi-homomorphism, so it cancels
+from `(λ ∘ ι(c))^{−1} ∘ a^D ∘ λ ∘ ι(c) = ι(c)^{−1} ∘ a^† ∘ ι(c)`.
 
 *Needs:* §R07.1.7; §R07.1.42; AbelianSchemesAndArithmeticModuli §A4.5a (`TruncatedBT` and its
 Cartier dual); TauCetiRoadmap.ModularCurves Layer 0.2 (the Cartier pairing).
@@ -2530,20 +2535,23 @@ Cartier dual); TauCetiRoadmap.ModularCurves Layer 0.2 (the Cartier pairing).
 
 ### R07.1.44 The Lie module of a `p`-divisible group over a base
 
-Define `BarsottiTate.lie` and `BarsottiTate.coLie`. Let `S` be a scheme on which `p` is locally
-nilpotent and `G` a `p`-divisible group over `S`. On an open `U ⊆ S` with `p^n O_U = 0` put
-`Lie(G)|_U = t_{G_n}`, the tangent module `H⁰(ℓ̌_{G_n}) = Hom_{O_U}(ω_{G_n}, O_U)` of §R07.1.11,
-whose sections over an affine `U`-scheme `T` are `ker(G_n(T[ε]) → G_n(T))`, with
-`T[ε] = T ×_ℤ Spec ℤ[ε]/(ε²)`. For `m ≥ n` the inclusion `G_n ⊆ G_m` induces an isomorphism
-`t_{G_n} ≅ t_{G_m}` on `U`, so these modules glue to the **Lie module** `Lie(G)`. Its sections over an
-affine `S`-scheme `T` are `ker(G(T[ε]) → G(T))`, and `ω_G = Lie(G)^∨` is `ω_{G_n}` on `U`. A
-homomorphism `f : G → H` induces the `O_S`-linear map `Lie(f) : Lie(G) → Lie(H)`. Over a
-`p`-adically complete ring `R`, put `Lie(G) = lim_n Lie(G ⊗_R R/p^n)` and `ω_G = Lie(G)^∨`.
+Define `BarsottiTate.lie`. Let `S` be a scheme on which `p` is locally nilpotent and `G` a
+`p`-divisible group over `S`, and let `ω_G` be its module of invariant differentials of
+AbelianSchemesAndArithmeticModuli §A4.CR.7.2: on an open `U ⊆ S` with `p^n O_U = 0` it is
+`ω_{G_m}` for every `m ≥ n`, and it is locally free of finite rank. The **Lie module** is its dual
+`Lie(G) = Hom_{O_S}(ω_G, O_S)`, locally free of finite rank. On `U` it is the tangent module
+`t_{G_n} = H⁰(ℓ̌_{G_n}) = Hom_{O_U}(ω_{G_n}, O_U)` of §R07.1.11, whose sections over an affine
+`U`-scheme `T` are `ker(G_n(T[ε]) → G_n(T))`, with `T[ε] = T ×_ℤ Spec ℤ[ε]/(ε²)`; for `m ≥ n` the
+inclusion `G_n ⊆ G_m` induces `t_{G_n} ≅ t_{G_m}`, the dual of the identification
+`ω_{G_m} = ω_{G_n}` of §A4.CR.7.2. Its sections over an affine `S`-scheme `T` are
+`ker(G(T[ε]) → G(T))`. A homomorphism `f : G → H` induces the `O_S`-linear map
+`Lie(f) : Lie(G) → Lie(H)`, the dual of the pullback `ω_H → ω_G`. Over a `p`-adically complete
+ring `R`, put `Lie(G) = lim_n Lie(G ⊗_R R/p^n)` and `ω_G = Lie(G)^∨`.
 
 Prove:
 
-- `Lie(G)` is locally free of finite rank, its rank at `s ∈ S` is the dimension of the fibre
-  `G_{κ(s)}` (§R07.1.14), and its formation commutes with base change along every `S′ → S`.
+- The rank of `Lie(G)` at `s ∈ S` is the dimension of the fibre `G_{κ(s)}` (§R07.1.14), and the
+  formation of `ω_G` and `Lie(G)` commutes with base change along every `S′ → S`.
 - `Lie` is additive and functorial, with `Lie(z·f) = z·Lie(f)` for `z ∈ ℤ_p`. So
   `End_S(G) → End_{O_S}(Lie(G))` is a ring homomorphism, and a ring homomorphism `O → End_S(G)` makes
   `Lie(G)` a module over `O ⊗_ℤ O_S`.
@@ -2558,13 +2566,14 @@ For a strict action of `O_K` in the sense of HilbertModularVarietiesAndShimuraCu
 bracket. The Lie algebra of a group scheme, with its bracket and adjoint action, belongs to
 ReductiveGroups Layer 2 and JetSchemesAndArcSpaces §5.2, and that of an abelian scheme is
 AbelianSchemesAndArithmeticModuli §A1.3, compared with `Lie(A[p^∞])` in the Checks. The Hodge
-sequence `0 → ω_G → D(G)_S → Lie(G^D) → 0` of AbelianSchemesAndArithmeticModuli §A4.CR.7.2 is
-formed with these modules.
+sequence `0 → ω_G → D(G)_S → Lie(G^D) → 0` of AbelianSchemesAndArithmeticModuli §A4.CR.7.2 uses
+that section's own `ω_G` and `Lie(G^D)`, which this section equips with fibre ranks, base change
+and functoriality and extends to `p`-adically complete bases.
 
 *Construction.* On `U`, `G_n` is a `BT_n` (AbelianSchemesAndArithmeticModuli §A4.5a) over a base
 with `p^n = 0`, so §R07.1.11 `(i)` makes `ω_{G_n}` locally free of rank `dim G`, and `t_{G_n}` is its
 dual. The group law of `ker(G_m(T[ε]) → G_m(T))` is the addition of an `O(T)`-module, so `p^n` kills
-this group and it lies in `G_n(T[ε])`; this gives the independence of `n` and the gluing. Base
+this group and it lies in `G_n(T[ε])`; this gives the sections of `Lie(G)` over `T`. Base
 change holds because the invariant differentials of a finite locally free group commute with base
 change. `Lie` of the étale quotient is zero and `Lie` is left exact, being a kernel of groups of
 points, which gives the henselian statement. Over `R`, a compatible system of finite projective
@@ -2574,7 +2583,8 @@ and `Lie([p^n]) = p^n = 0` modulo `p^n` identifies the two Lie modules.
 
 *Needs:* §R07.1.5; §R07.1.6; §R07.1.9; §R07.1.11; §R07.1.13; §R07.1.14;
 AbelianSchemesAndArithmeticModuli §A4.5a (`BarsottiTate.truncation` with values in `TruncatedBT`);
-Mathlib `IsAdicComplete`; Mathlib `Module.Projective`.
+AbelianSchemesAndArithmeticModuli §A4.CR.7.2 (`ω_G` of a Barsotti–Tate group, its independence of
+the level and its local freeness); Mathlib `IsAdicComplete`; Mathlib `Module.Projective`.
 
 **Checks.**
 
@@ -2611,8 +2621,8 @@ constant and diagonalizable groups; Tau Ceti's fibrewise flatness criterion
 `Module.Flat.of_flat_fiber` and `Module.Flat.of_faithfullyFlat_of_flat`;
 TauCetiRoadmap.ModularCurves Layers 0B, `0C, 0D, 0E`, 0.10, `2B` and `7E`;
 TauCetiRoadmap.LocalFieldsRamification Layers 3 and `4`; TauCetiRoadmap.ClassFieldTheory Layers 7
-and `11`; GlobalNumberFields Layers 9–10; AbelianSchemesAndArithmeticModuli §§A4.5, A4.5a and
-Layer A3; DerivedModuleAlgebra §0.4; SchemeAndStackFoundations §§0.29 and 4.1;
+and `11`; GlobalNumberFields Layers 9–10; AbelianSchemesAndArithmeticModuli §§A4.5, A4.5a,
+A4.CR.7.2 and Layer A3; DerivedModuleAlgebra §0.4; SchemeAndStackFoundations §§0.29 and 4.1;
 TauCetiRoadmap.PadicLocalLanglandsForGL2Qp §0.2 (labelled Sen operators and the local-algebraicity
 criterion) and §0.3 (finite-residue fundamental characters);
 EtaleCohomologyFoundations §F.0.2 (`VanishingCycles.finiteEtaleGaloisCategory`);
@@ -4436,6 +4446,12 @@ in `D^⊗` is a morphism of crystals `t = (t_j)_j : 𝟙 → D^⊗` such that
   crystals with `ℚ`;
 - (Hodge filtration) its evaluation `t_S ∈ Γ(S, D^⊗_S)` lies in `Fil⁰`.
 
+Hamacher defines crystalline Tate tensors over formally smooth schemes of characteristic `p` by
+Frobenius invariance alone, which there already places `t_S` in `Fil⁰`; over every scheme of
+characteristic `p`, as here, the Hodge-filtration condition is imposed (Hamacher, *The almost
+product structure of Newton strata in the deformation space of a Barsotti–Tate group with
+crystalline Tate tensors*, Definition 2.8 and Remark 2.9, p. 6, arXiv `v3`).
+
 Let `S ⊆ S̃` be a divided-power thickening that is an object of the base-compatible site of
 AbelianSchemesAndArithmeticModuli §A4.CR.7.2, for instance `S = V(p)` in a scheme `S̃` on which `p`
 is locally nilpotent, with the canonical divided powers of `pO_{S̃}` (for every `p`), and let `G̃`
@@ -4450,7 +4466,9 @@ every object `(U, T)` of the big base-compatible crystalline site of `S` (§A4.C
 any `S`-scheme and not only an open of `S`, there are, locally on `T` for the fppf topology,
 `O_T`-linear isomorphisms `D_T ≅ Λ ⊗_{ℤ_p} O_T` carrying every `t_{α,T}` to `s_α ⊗ 1`;
 equivalently, these isomorphisms form a `𝒢`-torsor on the big fppf site of `T`
-(SchemeAndStackFoundations §2.3). Prove: the crystalline Tate tensors in a fixed `D^⊗` form a
+(SchemeAndStackFoundations §2.3). Over formally smooth bases this is Hamacher's condition, which
+his Remark 2.11 compares with the conditions Kim imposes (Hamacher, Definition 2.10 and Remark 2.11,
+p. 7, arXiv `v3`). Prove: the crystalline Tate tensors in a fixed `D^⊗` form a
 `ℤ_p`-submodule, and tensor products of crystalline Tate tensors are crystalline Tate tensors; for
 `a ∈ End_S(G)`, `D(a)` is a crystalline Tate tensor in `D ⊗ D^∨ = End(D)`; pullback along every
 morphism `S′ → S` carries crystalline Tate tensors to crystalline Tate tensors and families of type
@@ -9553,7 +9571,8 @@ Cartier duality and for every duality with the properties listed in §R07.1.43, 
 pairing, the connected–étale sequence over a henselian local base, exact-sequence and coLie
 recognition on the supplied truncated Barsotti–Tate carrier, formal Lie groups and the Serre–Tate
 equivalence with connected `p`-divisible groups, dimension and the identity `dim G + dim G^D = h`,
-the Lie module over bases on which `p` is locally nilpotent and over `p`-adically complete bases,
+the Lie module, the dual of the module `ω_G` of AbelianSchemesAndArithmeticModuli §A4.CR.7.2, with
+its fibre ranks, base change and functoriality, and over `p`-adically complete bases,
 discriminants, invariant differentials and
 Raynaud's absolute different, Tate's Hodge–Tate decomposition, closures of
 generic subgroups and Tate's generic-fibre theorem. Finite flat models over Dedekind bases:
@@ -9904,7 +9923,8 @@ laws) with `FormalGroup.IsComm`.
   `D(μ_{p^∞}) = (W(k), pσ)`, and Grothendieck–Messing (lifts of `G₀` along a locally PD-nilpotent
   thickening on which `p` is locally nilpotent correspond to lifts of the Hodge filtration). Its
   evaluations on the base-compatible site, the Hodge filtration `ω_G ⊆ D(G)_S` and the Hodge
-  filtrations of `p`-divisible groups over the thickenings of that site are consumed by §R07.2.30.
+  filtrations of `p`-divisible groups over the thickenings of that site are consumed by §R07.2.30,
+  and its module `ω_G`, with its independence of the level and its local freeness, by §R07.1.44.
 - **CrystallineCohomology.** §§CR.1.2–CR.1.3 supply crystals, isocrystals and `F`-crystals with
   their connections and stratifications, consumed by §R07.2.27; §CR.1.2's tensor products and
   duals of crystals in finite locally free modules, with `Hom` of crystals tensored with `ℚ` as
@@ -10111,12 +10131,19 @@ height-one realization, including all groups at `p = 2`, is §R07.4.20.
   <https://www.numdam.org/item/ASENS_1982_4_15_4_547_0/>
 - **Gee 2011.** Toby Gee, *Automorphic lifts of prescribed types*, Math. Ann. 350 (2011).
   <https://arxiv.org/abs/0810.1877v2>
+- **Hamacher 2017.** Paul Hamacher, *The almost product structure of Newton strata in the
+  deformation space of a Barsotti–Tate group with crystalline Tate tensors*, Math. Z. 287 (2017);
+  arXiv:1601.03131v3, whose numbering and printed pages are cited.
+  <https://arxiv.org/abs/1601.03131v3>
 - **Kedlaya 2004.** Kiran S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004),
   93–184; arXiv:math/0110124. <https://arxiv.org/abs/math/0110124>
 - **Kedlaya 2005.** Kiran S. Kedlaya, *Slope filtrations revisited*, Doc. Math. 10 (2005), 447–525;
   arXiv:math/0504204 (locators use the arXiv pagination). <https://arxiv.org/abs/math/0504204>
 - **Kim 2012.** Wansu Kim, *The classification of p-divisible groups over 2-adic discrete valuation
   rings*, arXiv:1007.1904v3. <https://arxiv.org/abs/1007.1904v3>
+- **Kim, Rapoport–Zink spaces of Hodge type.** Wansu Kim, *Rapoport–Zink spaces of Hodge type*,
+  arXiv:1308.5537v6, whose numbering and printed pages are cited.
+  <https://arxiv.org/abs/1308.5537v6>
 - **Kisin 2006.** Mark Kisin, *Crystalline representations and F-crystals*, Algebraic Geometry and
   Number Theory (in honour of V. Drinfeld's 50th birthday), Progr. Math. 253, Birkhäuser, 2006, pp.
   459–496. Page numbers refer to the author's version at
