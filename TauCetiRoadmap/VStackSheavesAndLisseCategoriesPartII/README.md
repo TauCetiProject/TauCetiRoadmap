@@ -1245,8 +1245,8 @@ In the sources it enters as follows: comparison of scheme and v-sheaf local term
 
 *Proof sketch.*
 
-1. (−)^♢ commutes with finite limits and has the stated representability (AdicCoefficientsAndComparisons L1 (*L1/char-p-scheme-diamond-and-comparison-functor*)).
-2. c_X^* is fully faithful and symmetric monoidal, compatible with f^* and Rf_! (AdicCoefficientsAndComparisons §L3.2, *L3/rf-shriek-comparison-27-4*, *L3/commutation-and-adjoints-27-1-27-3*), and the comparisons for RHom and Rf^! are the adjoint transformations (L3/internal-Hom-right-adjoint).
+1. (−)^♢ commutes with finite limits and has the stated representability (AdicCoefficientsAndComparisons §§L1.1, L3.5).
+2. c_X^* is fully faithful and symmetric monoidal, compatible with f^* and Rf_! (AdicCoefficientsAndComparisons §§L3.2, L3.5, L3.1), and the comparisons for RHom and Rf^! are the adjoint transformations (AdicCoefficientsAndComparisons §L3.3).
 3. u^♢ is the image of u under Hom(c₁^*F, Rc₂^!F) → Hom(c_C^*c₁^*F, c_C^*Rc₂^!F) → Hom(c₁^(♢*)c_X^*F, Rc₂^(♢!)c_X^*F); compatibility with composition and tensor products follows from the compatibility of c^* with base change (HKW22 §5.3, p. 49).
 
 **Checks.**
