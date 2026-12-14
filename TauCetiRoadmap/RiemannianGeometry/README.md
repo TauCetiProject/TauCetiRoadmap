@@ -1908,7 +1908,7 @@ Supply annulus/restricted-polar versions, the small-ball limit 1, measure-zero c
 
 For every smooth positive-definite Riemannian metric g on the standard smooth S², construct three distinct nonconstant embedded closed geodesic images. Identify all changes of parametrization and reversal, so neither a multiple traversal nor an orientation change gives another image. Allow degenerate closed geodesics and nonisolated geodesic families. Transport the theorem along an actual smooth diffeomorphism to an abstract smooth two-sphere: the headline `three_simple_closed_geodesics` takes any smooth manifold diffeomorphic to the standard two-sphere with any smooth Riemannian metric and produces three periodic geodesics, each injective on one period, with pairwise distinct images (the Lyusternik–Shnirel'man theorem as stated and proved in Taimanov, Izv. RAN Ser. Mat. 56:3 (1992), 605–635, abstract; English translation Russian Acad. Sci. Izv. Math. 40:3 (1993), 565–590). Construct the following curve-space, finite-family and relative-homology APIs before the multiplicity theorem.
 
-*Needs:* R4.6 (injectivity radius, short geodesics), R3 (geodesic ODE, second variation), ConformalMapping (Completed) L3/L5, GeometricMeasureTheory Layers 1, 3–6, Isoperimetry Layer 3/I6, CharacteristicClasses C1.5/C2/C3, AlgebraicTopology Stage 6, DifferentialGeometry 5.6, Mathlib `Besicovitch.exist_disjoint_covering_families`.
+*Needs:* R4.6 (injectivity radius, short geodesics), R3 (geodesic ODE, second variation), ConformalMapping (Completed) L3/L5, GeometricMeasureTheory Layers 1, 3–6 and §7.1–§7.3, Isoperimetry Layer 3/I6, CharacteristicClasses C1.5/C2/C3, AlgebraicTopology Stage 6, DifferentialGeometry 5.6, Mathlib `Besicovitch.exist_disjoint_covering_families`.
 
 Notation in this section is scoped. V is the curve-image/point space and A its point locus; V_space denotes the spacing balls. The width c, contact component c_contact, selected-side area A_side, annulus area A_ann, graph coefficient A_par and graph error E_diff have separate meanings. Use B_len for a length ceiling, a_cover for the component-cover class, a_cut for the positive clock cutoff, a_diff for diffusion, L_min for a positive length floor, K_gauss for Gaussian curvature, K_c for the critical image set and K_image for a compact parameter image. Q_disk is the Thom disk bundle, Q_graph the graph curvature expression and Q_low the low-length sublevel. The round ambient chord is D_ch; the arbitrary-metric sine comparison is ψ_CA, its ratio is β_CA and the family-clock cutoff is χ_clock; inside code spans Greek letters are spelled out by name. The endpoint labels are A_endpt,B_endpt; the normal-graph metric bounds G_min,v_max are positive numerical box constants, while g₀ is the round metric. Defect scale η_def, V-neighborhood radius η_V, spacing radius C_space, local ε allowances and their declared time windows are fixed in the clause using them.
 
@@ -2062,7 +2062,7 @@ For a smooth moving Jordan disk establish the signed moving-boundary formula `A_
 
 Construct the round circular-singularity theorem by a small-length closed-curve distance comparison. For an embedded round flow extinct at (p,T), enter once L≤L_*<2π. The spherical distance of a pair is at most its shorter arc l≤L/2<π, so antipodal pairs are excluded and m≠0. Use the exact ambient chord `D_ch=|X(y)−X(x)|` in ℝ³ and `ψ(L,l)=(L/π)sin(πl/L)`, where l is the shorter arclength. Prove that a positive constant `0<β≤1` with D_ch≥βψ initially retains this inequality for all later times before T; equivalently the minimum D_ch/ψ is nondecreasing. Include the continuous diagonal value 1, the two half-arc branches at l=L/2 and a strict ε first-contact barrier. The exact ambient equation is `X_t=κ_e+X`; the measure/subarc equations are `L′=−∫|κ_e|²ds+L` and `l′=−∫_arc|κ_e|²ds+l`. Homogeneity `Lψ_L+lψ_l=ψ` cancels the pure homothety contribution in D_ch/ψ. At contact set θ=πl/L, `w=(Y−X)/D_ch`, `m=(X+Y)/2` and `c_contact=β cosθ`. The sphere and first-variation identities give `T_x·w=T_y·w=c_contact`, `T_x·m=Dc/2`, `T_y·m=−Dc/2` and `c²≤|m|²`. Resolve the remaining tangent components in the line orthogonal to span(X,Y). For equal residual signs the (+,+) second variation gives `D_t≥D_ch(1−c²/|m|²)≥0`, while ψ_t≤0. For opposite residual signs the (+,−) variation gives `D_t≥D_ch−4βπ²ψ/L²`. Own the ambient-ℝ³ closed Fenchel inequality `∫|κ_e|ds≥2π` and the endpoint-tangent turning bound on the selected arc, followed by Cauchy–Schwarz: `∫_arc|κ_e|²ds≥4(acos c_contact)²/l≥4π²l/L²` and `∫|κ_e|²ds≥4π²/L`. Hence the corresponding geodesic-curvature energies are at least `(4π²/L²−1)l` and `(4π²/L²−1)L`. Since ψ_L,ψ_l≥0 on θ∈[0,π/2], `−ψ_t≥(4π²/L²−1)ψ`, making `(D_ch−βψ)_t≥0` in the opposite-sign case too. Construct the finite-dimensional first/second-variation, turning and Fenchel lemmas with their regular-closed/arc hypotheses, then apply the strict barrier argument. This exact spherical calculation yields the scale-independent bound `D_ch≥(2β/π)l` while L→0.
 
-Construct two distinct isoperimetric outputs. For the extinction application, once the selected shrinking side lies in a fixed small normal ball, compare its metric area and boundary length with their Euclidean chart values and consume [Isoperimetry I3/I6](../Isoperimetry/README.md#i6--full-planar-jordan-theorem-and-compatibility). This proves a uniform weak estimate `L²≥c_iso A_side` for small selected-side area. The side inside that chart is identified by Jordan separation and A_side→0. Retain the sharp spherical theorem `L²≥A_side(4π−A_side)` for every rectifiable round Jordan image as a separate utility. Consume [GeometricMeasureTheory G3–G5](../GeometricMeasureTheory/README.md#g3--distributional-bv-and-variation-measures) for derivative measures, BV compactness and perimeter lower semicontinuity in Euclidean charts. Construct the smooth-chart/pullback and partition-of-unity comparisons for spherical finite-perimeter sets here. Finite-perimeter sets of the round sphere and their perimeter measures are those of GeometricMeasureTheory §7.1–§7.3, whose *Charts* statement gives their description in Euclidean charts. Build spherical two-point polarization of finite-perimeter sets, prove area preservation and perimeter nonincrease, and use BV compactness and a sequence of polarizations toward a fixed pole to obtain a spherical cap of the same area. Transfer the perimeter comparison to rectifiable Jordan boundaries and compute the cap area/length. Use complements for areas above 2π. This spherical symmetrization and its limit/normalization are owned here; the planar supplier supplies the local weak estimate.
+Construct two distinct isoperimetric outputs. For the extinction application, once the selected shrinking side lies in a fixed small normal ball, compare its metric area and boundary length with their Euclidean chart values and consume [Isoperimetry I3/I6](../Isoperimetry/README.md#i6--full-planar-jordan-theorem-and-compatibility). This proves a uniform weak estimate `L²≥c_iso A_side` for small selected-side area. The side inside that chart is identified by Jordan separation and A_side→0. Retain the sharp spherical theorem `L²≥A_side(4π−A_side)` for every rectifiable round Jordan image as a separate utility. Consume [GeometricMeasureTheory G3–G5](../GeometricMeasureTheory/README.md#g3--distributional-bv-and-variation-measures) for derivative measures, BV compactness and perimeter lower semicontinuity in Euclidean charts. Finite-perimeter sets of the round sphere and their perimeter measures are those of GeometricMeasureTheory §7.1–§7.3; consume the *Charts* statement of §7.3, whose perimeter measure is glued from chart measures over a countable atlas, for their comparison with Euclidean finite-perimeter sets in charts. From it obtain here the compactness in L¹ of spherical sets of bounded perimeter, by the Euclidean BV compactness on finitely many charts of S², and the lower semicontinuity in L¹ of the spherical perimeter, which by §7.1 is a supremum of functionals continuous in L¹. Build spherical two-point polarization of finite-perimeter sets, prove area preservation and perimeter nonincrease, and use BV compactness and a sequence of polarizations toward a fixed pole to obtain a spherical cap of the same area. Transfer the perimeter comparison to rectifiable Jordan boundaries and compute the cap area/length. Use complements for areas above 2π. This spherical symmetrization and its limit/normalization are owned here; the planar supplier supplies the local weak estimate.
 
 Use the closed comparison to exclude Type II at round extinction. The selected shrinking side satisfies `A_side(t)=2π(1−exp(t−T))`; the local weak estimate gives `L(t)²≥c_len(T−t)` on a terminal interval. Hamilton selection with `λ_i²(T−t_i)→∞` then has λ_iL(t_i)→∞. Prove the round application of the conditional mass and tangent theorems in R4.9.6b: the closed comparison gives linear local mass, proper arclength exhaustion and multiplicity-one pointed limits; the periodic total-curvature identity on the finite physical interval gives the finite sign-loss budget. The shared eternal-selection and disjoint-window theorem yields a proper noncompact strictly convex eternal planar limit. Its attained-maximum Harnack equality and translator classification give a grim reaper, contradicting the scale-independent closed comparison. Thus `sup_(t<T)(T−t)||k||∞²<∞`. The positive-length-floor closed application in R4.9.6b supplies the separate arbitrary-metric nonpoint exclusion.
 
@@ -2701,9 +2701,11 @@ bijective local diffeomorphism exp is a diffeomorphism).
 
 Let f:Σ→N be a smooth immersion of a boundaryless manifold Σ of dimension n−1
 in a Riemannian manifold N of dimension n≥1. It need not be injective, Σ need
-not be compact and f(Σ) need not be closed. Its normal bundle `ν_f` (R5a) is a
-line bundle with the induced fibre metric. Call f *two-sided* when `ν_f` has a
-*unit normal field* ν, a smooth section of norm one, and *one-sided*
+not be compact and f(Σ) need not be closed. Its normal bundle `ν_f` (R5a), with
+fibres Tau Ceti's `TauCeti.orthogonalNormalSpace` of f, is a line bundle with
+the induced fibre metric. Call f *two-sided* when `ν_f` has a *unit normal
+field* ν, a smooth section of norm one, Tau Ceti's
+`TauCeti.IsTwoSidedHypersurface` of f in regularity ∞, and *one-sided*
 otherwise. The *two-sided double cover* of f is π:S(ν_f)→Σ, where S(ν_f), the
 *unit normal double cover*, is the set of unit vectors of `ν_f`, with the deck
 involution τ(u)=−u, the lifted immersion f̃=f∘π and its *tautological unit
@@ -2717,7 +2719,9 @@ Prove:
   Ceti's `TauCeti.sphereBundle` of `ν_f`, with π its `TauCeti.sphereBundleProj`
   and τ its `TauCeti.sphereBundleNeg`. Since `ν_f` has rank one and its fibre
   norm is continuous on the total space, π is a covering map
-  (`TauCeti.isCoveringMap_sphereBundleProj`) with two points in each fibre
+  (`TauCeti.isCoveringMap_sphereBundleProj`, for the normal bundle of f
+  `TauCeti.isCoveringMap_sphereBundleProj_orthogonalNormalSpace`) with two
+  points in each fibre
   (`TauCeti.natCard_sphereBundleProj_preimage_singleton`), and
   `TauCeti.sphereBundleOrientationHomeomorph`, sending a unit vector to the
   orientation of its fibre for which it is a positive basis, is a homeomorphism
@@ -2729,25 +2733,37 @@ Prove:
 - f̃ is an immersion whose normal space at u is the fibre of `ν_f` at π(u), so
   ν̃ is a unit normal field along f̃ and f̃ is two-sided; τ reverses it,
   ν̃∘τ=−ν̃. For the metrics induced from N, π is a local isometry.
-- f is two-sided exactly when π has a continuous section, a continuous unit
-  normal field being smooth because it is locally plus or minus a smooth one.
-  That π has a continuous section exactly when `ν_f` is orientable, and that
-  for connected Σ, S(ν_f) is connected exactly when `ν_f` is not orientable, are
-  Tau Ceti's
+- f is two-sided exactly when it has a continuous unit normal field, which is
+  locally plus or minus a smooth one; exactly when `ν_f` is orientable; and
+  exactly when π has a continuous section. For connected Σ, f is one-sided
+  exactly when S(ν_f) is connected. These are Tau Ceti's
+  `TauCeti.isTwoSidedHypersurface_iff_exists_continuous`,
+  `TauCeti.isTwoSidedHypersurface_iff_nonempty_vectorBundleOrientation`,
+  `TauCeti.isTwoSidedHypersurface_iff_exists_section_sphereBundle` and
+  `TauCeti.not_isTwoSidedHypersurface_iff_connectedSpace_sphereBundle`,
+  consumed here; the last two rest on the criteria
   `TauCeti.nonempty_vectorBundleOrientation_iff_exists_section_sphereBundle` and
-  `TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_sphereBundle`,
-  consumed here; so for connected Σ, f is one-sided exactly when S(ν_f) is
-  connected.
+  `TauCeti.nonempty_vectorBundleOrientation_iff_not_connectedSpace_sphereBundle`
+  for a line bundle.
 - Sections of `ν_f` of class C^k, k≤∞, are the functions ψ on S(ν_f) of class
   C^k with ψ∘τ=−ψ, through s(π(u))=ψ(u)u. For k=0 this is Tau Ceti's linear
-  equivalence `TauCeti.VectorBundle.continuousSectionsOddSphereFunctionsLinearEquiv`,
+  equivalence `TauCeti.normalSectionsOddSphereFunctionsLinearEquiv`, the case
+  of `ν_f` of `TauCeti.VectorBundle.continuousSectionsOddSphereFunctionsLinearEquiv`,
   consumed here, and R5a.4 owns k≥1. For a unit normal field ν the section
   φν corresponds to ψ(u)=φ(π(u))⟨u,ν(π(u))⟩, and functions on Σ are the
   τ-invariant functions on S(ν_f). This is the double cover of R5b's deck-odd
   description of one-sided hypersurfaces. For n=1, Σ is discrete and every f is
-  two-sided.
+  two-sided (`TauCeti.isTwoSidedHypersurface_of_subsingleton`).
 
 *Needs:* R5a (the normal bundle of an immersion and its fibre metric); Tau Ceti
+`TauCeti.orthogonalNormalSpace`, `TauCeti.IsTwoSidedHypersurface`,
+`TauCeti.isTwoSidedHypersurface_iff_exists_continuous`,
+`TauCeti.isTwoSidedHypersurface_iff_nonempty_vectorBundleOrientation`,
+`TauCeti.isTwoSidedHypersurface_iff_exists_section_sphereBundle`,
+`TauCeti.not_isTwoSidedHypersurface_iff_connectedSpace_sphereBundle`,
+`TauCeti.isTwoSidedHypersurface_of_subsingleton`,
+`TauCeti.isCoveringMap_sphereBundleProj_orthogonalNormalSpace`,
+`TauCeti.normalSectionsOddSphereFunctionsLinearEquiv`,
 `TauCeti.sphereBundle`, `TauCeti.sphereBundleProj`, `TauCeti.sphereBundleNeg`,
 `TauCeti.isCoveringMap_sphereBundleProj`,
 `TauCeti.natCard_sphereBundleProj_preimage_singleton`,
@@ -2889,7 +2905,8 @@ contract).
 ### R5b. General normal second variation and hypersurface stability
 
 This item consumes R5a's immersion geometry, R5a.1's orientation-free
-C² relative-volume lemma and R5a.2's first variation. CalibratedGeometry C3
+C² relative-volume lemma, R5a.2's first variation and R5a.4's two-sided
+double cover. CalibratedGeometry C3
 also consumes R5a.1; R5b has no CalibratedGeometry input. No current,
 minimizing-regularity or positive-mass theorem is an input here.
 
@@ -3411,11 +3428,13 @@ Prove:
   lie in its domain W²,²∩W¹,²₀, by PDE A6's trace kernel, and its
   eigensections are smooth up to the boundary (R5c).
 
-*Needs:* R5a.2 (minimal cones); R5a.4 (two-sided immersions and the two-sided
-double cover); R5b (the
+*Needs:* R2 (Jacobi fields along a geodesic); R5a.2 (minimal cones); R5a.4
+(two-sided immersions and the two-sided double cover); R5b (the
 normal and hypersurface Jacobi operators, the second-variation form and the
 Dirichlet realization); R5c (regularity at every order, the closed-case
-realization and its eigenvalue list); PDE A6 (the trace kernel).
+realization and its eigenvalue list); PDE A6 (the trace kernel); for the first
+Check only, R8.1 and R8.2 (the eigenvalue 2 of Δ⁺ on the unit S² and its
+multiplicity 3), Layer 8 coming later in the build.
 
 **Checks.**
 
@@ -3476,6 +3495,12 @@ on ∂D, both those of DifferentialGeometry 12.5 on D̄, and `∂_νf=df(ν)`. A
   the infimum over the (j+1)-dimensional subspaces E of C^∞(D̄) on which
   restriction to ∂D is injective, so that every denominator is positive; it is
   +∞ when there is no such E.
+
+Girouard–Polterovich (arXiv:1411.6567v1) state the Steklov problem as (1.1.1),
+its weighted form as (1.2.1) and the Dirichlet-to-Neumann operator in §1.2, on
+compact manifolds of dimension at least 2; for ρ≡1, their (4.1.1) is the
+scaling below for Euclidean domains, and the formula after (4.1.2), taken over
+H¹, is the σ₁ formula below.
 
 Prove:
 
@@ -3541,7 +3566,8 @@ boundary charts); Tau Ceti `TauCeti.Manifold.laplaceBeltrami`,
 
 - Unit disc, ρ≡1: r^k cos kθ and r^k sin kθ are harmonic with ∂_ν=∂_r equal to
   k times themselves on the circle, so every integer k≥0 is a Steklov
-  eigenvalue. For f=x, ∫_D|df|²=π and ∫_(∂D)f²ds=π, so its quotient is 1=σ and
+  eigenvalue (Girouard–Polterovich, Example 1.3.1). For f=x, ∫_D|df|²=π and
+  ∫_(∂D)f²ds=π, so its quotient is 1=σ and
   σ₁≤1 by the σ₁ formula; with ∫_D f²=π/4 in the denominator, the Neumann
   quotient, it would be 4.
 - An interval D=(0,ℓ)⊂ℝ, m=1, ρ≡1: ∂D={0,ℓ} with counting measure and
@@ -3590,7 +3616,8 @@ Layer 1's tubular neighbourhoods, collars (§1.1) and gluing along the boundary
 (§1.3), and Tau Ceti's Laplace–Beltrami
 operator,
 Green identities, Sobolev truncation and extension by zero.
-R5d uses R5a.2, R5a.4, R5b, R5c and PDE A6's trace kernel. R5e uses R5c's
+R5d uses R2, R5a.2, R5a.4, R5b, R5c and PDE A6's trace kernel, and its
+first Check uses R8.1–R8.2. R5e uses R5c's
 defining functions and scalar Dirichlet problem, Tau Ceti's regular sublevels,
 DifferentialGeometry 12.5's outward unit normal, boundary measure and
 divergence theorem, and PDE A6's bounded trace and Rellich compactness.
@@ -4009,17 +4036,22 @@ hypothesis, and need not be compact. No orientation of M or
 `TauCeti.SmoothEmbedding.NormalSpace`, identified by R5a with the orthogonal
 complement `ν_f`) is a line bundle with the induced fibre metric. Call f
 *two-sided* when it has a unit normal field ν, a smooth section of `ν_f` of
-norm one, as R5b supposes, and *one-sided* otherwise, as R5a.4 does for every
+norm one (Tau Ceti's `TauCeti.IsTwoSidedHypersurface`), as R5b supposes, and
+*one-sided* otherwise, as R5a.4 does for every
 immersion. The unit vectors of `ν_f` form the *unit normal double cover*
 `S(ν_f)→Σ`, with deck involution u↦−u: R5a.4's two-sided double cover, of which
 this is the case of a closed embedded hypersurface. By R5a.4, `S(ν_f)→Σ` is a
 two-sheeted covering, homeomorphic over Σ to Tau Ceti's
 `TauCeti.VectorBundleOrientationCover` of `ν_f`; f is two-sided exactly when
-this covering has a continuous section, equivalently when `ν_f` is orientable;
-for connected Σ, f is one-sided exactly when `S(ν_f)` is connected; and
+this covering has a continuous section, equivalently when `ν_f` is orientable
+(`TauCeti.isTwoSidedHypersurface_iff_exists_section_sphereBundle`,
+`TauCeti.isTwoSidedHypersurface_iff_nonempty_vectorBundleOrientation`);
+for connected Σ, f is one-sided exactly when `S(ν_f)` is connected
+(`TauCeti.not_isTwoSidedHypersurface_iff_connectedSpace_sphereBundle`); and
 sections of `ν_f` are the functions ψ on `S(ν_f)` with ψ(−u)=−ψ(u), through
 s(x)=ψ(u)u for u over x, the double cover of R5b's deck-odd description. For
-n=1, Σ is discrete and every f is two-sided.
+n=1, Σ is discrete and every f is two-sided
+(`TauCeti.isTwoSidedHypersurface_of_subsingleton`).
 
 **Separation.** Let M be connected, Σ compact and connected, and f two-sided
 with unit normal ν. Construct the *normal collar* `c_ν:Σ×(−ε,ε)→M`,
@@ -4264,7 +4296,13 @@ with their own proofs; R7.9 consumes neither.
 `TauCeti.SmoothEmbedding.exists_isClosedEmbedding_normalExp_disc` and
 `TauCeti.SmoothEmbedding.exists_diffeomorph_normalBundle_riemannian_subset`
 (`Geometry/Manifold/TubularNeighborhood/Riemannian/`); R5a's normal bundle;
-R5a.4 (the two-sided double cover); Tau Ceti `TauCeti.IsBicollar`
+R5a.4 (the two-sided double cover) with Tau Ceti
+`TauCeti.IsTwoSidedHypersurface`,
+`TauCeti.isTwoSidedHypersurface_iff_exists_section_sphereBundle`,
+`TauCeti.isTwoSidedHypersurface_iff_nonempty_vectorBundleOrientation`,
+`TauCeti.not_isTwoSidedHypersurface_iff_connectedSpace_sphereBundle` and
+`TauCeti.isTwoSidedHypersurface_of_subsingleton`
+(`Geometry/Manifold/Riemannian/Immersion/TwoSided.lean`); Tau Ceti `TauCeti.IsBicollar`
 (`Geometry/Manifold/LocallyFlat/Bicollar.lean`);
 DifferentialGeometry 6.1 and 6.3 through Tau Ceti `TauCeti.deRhamCohomology`,
 `TauCeti.periodHom` and `TauCeti.mem_exactForms_one_iff_periodHom_eq_zero`
@@ -4644,9 +4682,11 @@ with strict domain monotonicity, and the scalar Dirichlet problem; on closed
 manifolds it consumes K5a's spectral decomposition,
 and for the ordered eigenvalues and the min–max principle
 [VariationalMethods](../VariationalMethods/README.md) 3.1 and 4.1–4.4.
-R5a.4 owns one- and two-sidedness of hypersurface immersions and their two-sided
-double cover, of which R7.9's unit normal double cover of a closed embedded
-hypersurface is a case. R5a.5 owns normal graphs over immersions and the C^k
+R5a.4 owns the two-sided double cover of a hypersurface immersion as a smooth
+covering, with its lifted immersion and the C^k description of normal sections
+for k≥1, of which R7.9's unit normal double cover of a closed embedded
+hypersurface is a case; two-sidedness itself and its continuous criteria are
+Tau Ceti's. R5a.5 owns normal graphs over immersions and the C^k
 sizes and smallness of their normal sections, R5d the Jacobi
 fields of a minimal immersion, the solutions of R5b's normal Jacobi equation, and
 R5e weighted Steklov eigenvalues with the Dirichlet-to-Neumann map. R4.10 owns
@@ -4702,8 +4742,11 @@ fundamental form and shape operator of a parametrization in a Euclidean space
 (R5a.2); the unit sphere bundle of a line bundle with continuous fibre norm, its
 covering projection, its homeomorphism with the orientation double cover, the
 orientability criteria read on it and the continuous sections as odd continuous
-functions on it (R5a.4); the manifold-with-boundary structure of a regular
-sublevel, the smoothness and invertible differential of its inclusion and its
+functions on it, and for an immersion of codimension one its normal spaces,
+two-sidedness and its criteria by a continuous unit normal field, by
+orientability of the normal bundle and by a section or the connectedness of
+the unit normal double cover (R5a.4, R7.9); the manifold-with-boundary
+structure of a regular sublevel, the smoothness and invertible differential of its inclusion and its
 outward vectors (R5e); pullback metrics along immersions, the smooth atlas of the
 based-path universal cover with its local-diffeomorphism projection, the bijection
 of its basepoint fibre with the fundamental group and the finiteness of the
@@ -5413,6 +5456,29 @@ connected; and, for fibres with inner products,
 (`OddSections.lean`), the linear equivalence between the continuous sections s
 of E and the continuous functions g on the unit sphere bundle with g(−v)=−g(v),
 s giving g(v)=⟨s(π(v)),v⟩ and g giving the section with value g(v)v at π(v).
+For R5a.4 and R7.9, for a map f:M→N into a manifold with a Riemannian metric:
+`TauCeti.orthogonalNormalSpace` in
+`TauCeti/Geometry/Manifold/Riemannian/Immersion/Normal/Bundle.lean`, the
+orthogonal complement of the range of the differential of f at x, indexed by
+x; and, in `TauCeti/Geometry/Manifold/Riemannian/Immersion/TwoSided.lean`,
+`TauCeti.IsTwoSidedHypersurface`, f has a C^k field of unit vectors in these
+normal spaces. For f a C^n immersion of codimension one into a
+finite-dimensional C^(m+1) manifold N with a C^m metric, m+1≤n:
+`TauCeti.isTwoSidedHypersurface_iff_exists_continuous`, f is two-sided in
+regularity m exactly when it has a continuous unit normal field;
+`TauCeti.isTwoSidedHypersurface_iff_nonempty_vectorBundleOrientation`, exactly
+when its normal bundle is orientable; and, with M and the model of N in one
+universe, `TauCeti.isCoveringMap_sphereBundleProj_orthogonalNormalSpace`, the
+unit sphere bundle of the normal bundle is a covering of M;
+`TauCeti.isTwoSidedHypersurface_iff_exists_section_sphereBundle`, f is two-sided
+exactly when that covering has a continuous section;
+`TauCeti.not_isTwoSidedHypersurface_iff_connectedSpace_sphereBundle`, for
+connected M, f is one-sided exactly when the unit sphere bundle is connected;
+and `TauCeti.normalSectionsOddSphereFunctionsLinearEquiv`, the continuous normal
+fields correspond linearly to the continuous odd functions on it.
+`TauCeti.isTwoSidedHypersurface_of_subsingleton`: every map from a
+zero-dimensional manifold into a positive-dimensional manifold with a
+Riemannian metric is two-sided in every regularity.
 `TauCeti.SmoothEmbedding.ofIsSmoothEmbedding` in
 `TauCeti/Geometry/Manifold/SmoothEmbedding/Basic.lean` bundles a map satisfying
 Mathlib's `Manifold.IsSmoothEmbedding` as a `TauCeti.SmoothEmbedding`, the
@@ -5574,7 +5640,7 @@ The following contracts specify each supplier and section consumed.
   projective examples, after the early G4.0b smooth carriers.
 - [CharacteristicClasses C2.0](../CharacteristicClasses/README.md): relative
   bundle disc/sphere CW models and disc-attachment comparison consumed by R3.
-- [ConformalMapping L3/L5](../../Completed/ConformalMapping/README.md) supplies the Riemann map/closed-disc Jordan correspondence and plane separation/filled-hull floor. [GeometricMeasureTheory G1/G6](../GeometricMeasureTheory/README.md) and [DifferentialGeometry 5.6](../DifferentialGeometry/README.md) supply rectifiable length/arclength, Jordan index, proximity/reparametrization and trace-area-zero comparisons. [GeometricMeasureTheory G3–G5](../GeometricMeasureTheory/README.md#g3--distributional-bv-and-variation-measures) supplies the generic BV/variation/perimeter floor; R4.9 constructs its spherical chart comparisons and symmetrization applications. R4.9 constructs the spherical component-cover, annular, round-regularization and finite-family shortening applications. [Isoperimetry I3/I6](../Isoperimetry/README.md#i6--full-planar-jordan-theorem-and-compatibility) supplies the Euclidean Jordan inequality for the normal-chart weak small-area application; R4.9 owns spherical symmetrization and the sharp spherical utility.
+- [ConformalMapping L3/L5](../../Completed/ConformalMapping/README.md) supplies the Riemann map/closed-disc Jordan correspondence and plane separation/filled-hull floor. [GeometricMeasureTheory G1/G6](../GeometricMeasureTheory/README.md) and [DifferentialGeometry 5.6](../DifferentialGeometry/README.md) supply rectifiable length/arclength, Jordan index, proximity/reparametrization and trace-area-zero comparisons. [GeometricMeasureTheory G3–G5](../GeometricMeasureTheory/README.md#g3--distributional-bv-and-variation-measures) supplies the generic BV/variation/perimeter floor, and [GeometricMeasureTheory §7.1–§7.3](../GeometricMeasureTheory/README.md) the finite-perimeter sets of the round sphere, their perimeter measures and, by the *Charts* statement of §7.3, their comparison with Euclidean ones in charts; R4.9 constructs from these the spherical compactness and lower semicontinuity it uses and its symmetrization applications. R4.9 constructs the spherical component-cover, annular, round-regularization and finite-family shortening applications. [Isoperimetry I3/I6](../Isoperimetry/README.md#i6--full-planar-jordan-theorem-and-compatibility) supplies the Euclidean Jordan inequality for the normal-chart weak small-area application; R4.9 owns spherical symmetrization and the sharp spherical utility.
 - [CharacteristicClasses C1.5/C2/C3](../CharacteristicClasses/README.md) supplies the ordinary finite RP²/cup/Thom comparisons used on the tautological disk bundle in R4.9; [AlgebraicTopology Stage 6](../AlgebraicTopology/README.md) supplies its absolute cup/relative cap, singular small-chain and homotopy APIs. R4.9 owns the direct relative cover cocycle on its curve space and the particular finite cycle/cap-localization adapters.
 - Native Mathlib `Besicovitch.exist_disjoint_covering_families` and its finite-dimensional normed-real-space instance supply disjoint closed-ball color families and open-ball covering for R4.9's finite geometric parameter cutoffs. R4.9 constructs the finite extraction, cutoffs and geometric-operator estimates. Its principal shortening route is length-controlled round regularization followed by the actual-metric smooth flow, with its own finite-time blowup, local exit-cost and family-stopping applications.
 - [SpinGeometry G1.2/G2.2/G3.4](../SpinGeometry/README.md): the finite Clifford
@@ -5816,3 +5882,8 @@ suspension-map comparison for sphere Freudenthal connectivity.
   second edition (2001), electronic version of 17 July 2020, Proposition 5.5,
   p. 76, and Theorem 5.7, p. 77: unique finite harmonic decomposition
   of a homogeneous polynomial, over real or complex coefficients.
+- A. Girouard and I. Polterovich, [*Spectral geometry of the Steklov problem*](https://arxiv.org/abs/1411.6567v1),
+  arXiv:1411.6567v1 (2014), cited in the numbering of that version: the Steklov
+  problem (1.1.1), p. 1, its weighted form (1.2.1), p. 3, the Dirichlet-to-Neumann
+  operator, §1.2, pp. 1–2, the eigenvalues of the unit disc, Example 1.3.1, p. 3, the
+  scaling (4.1.1) and the formula for σ₁ after (4.1.2), p. 9, used by R5e.
