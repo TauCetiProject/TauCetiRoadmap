@@ -71,7 +71,10 @@ The following headline families are not statable at the pins:
   completion, completed tensor and coherent coefficient-system categories.
 * Layers E5:abstract, E5:presentability and E5:descent: Barr–Beck–Lurie, Ind comparisons,
   dualizability and descendable module descent lack the supplied operadic/module categories,
-  higher Ind and presentable-category tensor products.
+  higher Ind and presentable-category tensor products. The bar and cobar resolutions of an
+  adjunction and their stable layers lack colimits and limits inside a quasicategory (geometric
+  realizations and totalizations) and the stability predicate, which E0.4 takes from
+  BordismFormalGroups F6.5.
 * Layers E5:animation and E5:cotangent-export: animation, Frobenius, Witt vectors and cotangent
   comparisons lack animated rings, their modules and their coherent cotangent and power functors.
 * Layer E5:spectra-comparison: Eilenberg–Mac Lane module and concrete-spectrum comparisons
