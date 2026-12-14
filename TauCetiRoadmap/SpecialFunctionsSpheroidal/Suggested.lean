@@ -1,9 +1,6 @@
 module
 
 public import Mathlib
-public import TauCeti.Analysis.Analytic.Inverse
-public import TauCeti.Analysis.InnerProductSpace.Spectrum
-public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Columns
 public import TauCeti.Analysis.SpecialFunctions.Bessel.Spherical
 public import TauCeti.Analysis.SpecialFunctions.Hypergeometric.EulerIntegral.Basic
 
@@ -563,9 +560,6 @@ theorem ferrersRecA_neg (m n : ℕ) (hmn : m ≤ n) (c2 : ℝ) :
 
 /-! ## Library declarations consumed -/
 
-#check @AnalyticAt.exists_analyticAt_eventually_eq_zero_iff
-#check @ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector
-#check @ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top
 #check @HilbertBasis.mkOfOrthogonalEqBot
 #check @Complex.regularizedHGFun
 #check @Complex.sphericalBesselJ

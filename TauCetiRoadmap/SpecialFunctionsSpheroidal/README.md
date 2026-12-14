@@ -32,9 +32,9 @@ see [References](#references).
 Neither Mathlib nor Tau Ceti has any of this theory. Mathlib has the Laplacian
 `Laplacian.laplacian`, interval integrals, `HilbertBasis` and the regularized `₀F₁`
 `Complex.regularizedHGFun`. Tau Ceti has the spectral theorem for compact self-adjoint operators
-(`ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`), the compactness of
+(ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector), the compactness of
 Hilbert–Schmidt operators, the analytic implicit root theorem
-(`AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`), Abel's identity for equations in
+(AnalyticAt.exists_analyticAt_eventually_eq_zero_iff), Abel's identity for equations in
 Sturm–Liouville form (`TauCeti/Analysis/ODE/Wronskian.lean`), Euler's integral
 `Complex.eulerIntegral` under the Ferrers functions, and the spherical Bessel functions
 `Complex.sphericalBesselJ` and `Complex.sphericalBesselY` from which the radial functions are
@@ -383,7 +383,8 @@ is no cycle.
   at `1`, and `F_0(2, 0) ≠ 0` while `F_1(2, 0) = 0`.
 
 *Needs:* AsymptoticExpansions §10.3 (applied, with the parameters carried along); Tau Ceti
-`TauCeti/Analysis/ODE/Wronskian.lean` (Abel's identity).
+`TauCeti/Analysis/ODE/Wronskian.lean` (Abel's identity,
+TauCeti.mul_wronskian_eq_of_sturmLiouville).
 
 ### Dependencies
 
@@ -417,8 +418,8 @@ entire solution is even or odd, hence a multiple of `factorSeries m λ γ² j` f
 `1 − x²` (from the recurrences of SpecialFunctionsLegendre 1.4 for `x 𝖯^m_N`). For
 `c > |γ²| ‖M‖ + 1`, `(T + c)⁻¹ = (D + c)⁻¹ (I − γ² M (D + c)⁻¹)⁻¹` is compact (the diagonal
 `(D + c)⁻¹` is Hilbert–Schmidt, since `∑ (N(N + 1) + c)⁻² < ∞`; Tau Ceti's
-`ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top`), self-adjoint and
-injective, so Tau Ceti's `ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector` gives a
+ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top), self-adjoint and
+injective, so Tau Ceti's ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector gives a
 Hilbert basis of eigenvectors of `(T + c)⁻¹`; its eigenvalues `ρ_i` over this orthonormal family
 tend to `0` (compactness), are nonzero (injectivity) and are infinitely many (`L²(−1, 1)` is
 infinite-dimensional and the eigenspaces are one-dimensional by (a)), so the eigenvalues
@@ -465,9 +466,10 @@ the parity proved here.
 
 *Needs:* SpecialFunctionsLegendre 1.4, 2.1, 2.4; SpecialFunctionsMathieu Conventions (`nthLeast`);
 AsymptoticExpansions §10.3; 3.2 (for step (g)); Tau Ceti's
-`ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`,
-`ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top` and
-`TauCeti/Analysis/ODE/Wronskian.lean` (Abel's identity).
+ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector,
+ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top and
+`TauCeti/Analysis/ODE/Wronskian.lean` (Abel's identity,
+TauCeti.mul_wronskian_eq_of_sturmLiouville).
 
 ### 3.2 The values at `γ² = 0`
 
@@ -494,7 +496,7 @@ AsymptoticExpansions §10.3; 3.2 (for step (g)); Tau Ceti's
   (`hasDerivAt_spheroidalEigenvalue`). Route: the function `F_j(λ, γ²)` of 2.4 is entire in
   `(λ, γ²)` and vanishes exactly on the eigenvalues of parity `j`; `∂F_j/∂λ ≠ 0` there by the Green
   identity for `∂g/∂λ` (with `∂h/∂λ` from 2.4), so Tau Ceti's
-  `AnalyticAt.exists_analyticAt_eventually_eq_zero_iff` gives an analytic branch through each
+  AnalyticAt.exists_analyticAt_eventually_eq_zero_iff gives an analytic branch through each
   eigenvalue, and near that eigenvalue the zero set of `F_j` is the graph of the branch; since
   `λ^m_n` is continuous (3.1, Lipschitz) and lies in that zero set (parity, 3.1), it coincides with
   the branch near each point, so it is real analytic. The derivative is the Hellmann–Feynman formula
@@ -535,7 +537,7 @@ AsymptoticExpansions §10.3; 3.2 (for step (g)); Tau Ceti's
   oblate case `λ^m_n` decreases, so the bounds reverse with the sign of `γ²`.
 
 *Needs:* AsymptoticExpansions §10.3; Tau Ceti's
-`AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`; Mathlib's
+AnalyticAt.exists_analyticAt_eventually_eq_zero_iff; Mathlib's
 `intervalIntegral.integral_mul_deriv_eq_deriv_mul`.
 
 ### 3.4 The Taylor coefficients at `γ² = 0`
@@ -898,7 +900,7 @@ SpecialFunctionsBessel 3.1, 3.2.
   factor `1 − z⁻²`) differs from `1` by `z⁻²`.
 
 *Needs:* SpecialFunctionsBessel 3.2; Tau Ceti `TauCeti/Analysis/ODE/Wronskian.lean` (Abel's
-identity); 6.1 and 6.4.
+identity, TauCeti.mul_wronskian_eq_of_sturmLiouville); 6.1 and 6.4.
 
 ### 6.4 Behaviour at infinity
 
@@ -1113,13 +1115,14 @@ statements to prove; they test the conventions on explicit values.
 
 **Inputs.** Cases of the targets that Mathlib or Tau Ceti already proves are inputs, not targets:
 - the Hilbert basis of eigenvectors of a compact self-adjoint operator: Tau Ceti's
-  `ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`, consumed in 3.1 and 4.3;
+  ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector, consumed in 3.1 and 4.3;
 - compactness of Hilbert–Schmidt operators: Tau Ceti's
-  `ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top`, consumed in 3.1;
+  ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top, consumed in 3.1;
 - the analytic implicit root theorem: Tau Ceti's
-  `AnalyticAt.exists_analyticAt_eventually_eq_zero_iff`, consumed in 3.3;
-- Abel's identity for an equation in Sturm–Liouville form `p f″ + p′ f′ + q f = 0`: Tau Ceti's,
-  in `TauCeti/Analysis/ODE/Wronskian.lean`, consumed in 2.4, 3.1 and 6.3;
+  AnalyticAt.exists_analyticAt_eventually_eq_zero_iff, consumed in 3.3;
+- Abel's identity for an equation in Sturm–Liouville form `p f″ + p′ f′ + q f = 0`: Tau Ceti's
+  TauCeti.mul_wronskian_eq_of_sturmLiouville (constancy of `p (f g′ − f′ g)` on an open
+  preconnected set), in `TauCeti/Analysis/ODE/Wronskian.lean`, consumed in 2.4, 3.1 and 6.3;
 - the construction of a Hilbert basis from a complete orthonormal family: Mathlib's
   `HilbertBasis.mkOfOrthogonalEqBot`, consumed in 4.3;
 - integration by parts on an interval: Mathlib's
@@ -1181,14 +1184,15 @@ SamplingAndDiscreteFourierAnalysis.
 
 ### From Tau Ceti
 
-- `ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector`
+- ContinuousLinearMap.exists_hilbertBasis_forall_hasEigenvector
   (`TauCeti/Analysis/InnerProductSpace/Spectrum.lean`), used in 3.1 and 4.3.
-- `ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top`
+- ContinuousLinearMap.isCompactOperator_of_hilbertSchmidtEnergy_ne_top
   (`TauCeti/Analysis/InnerProductSpace/HilbertSchmidt/Columns.lean`), used in 3.1.
-- `AnalyticAt.exists_analyticAt_eventually_eq_zero_iff` (`TauCeti/Analysis/Analytic/Inverse.lean`),
+- AnalyticAt.exists_analyticAt_eventually_eq_zero_iff (`TauCeti/Analysis/Analytic/Inverse.lean`),
   used in 3.3.
-- Abel's identity for `p f″ + p′ f′ + q f = 0` on an open preconnected set
-  (`TauCeti/Analysis/ODE/Wronskian.lean`), used in 2.4, 3.1 and 6.3.
+- Abel's identity for `p f″ + p′ f′ + q f = 0` on an open preconnected set,
+  TauCeti.mul_wronskian_eq_of_sturmLiouville (`TauCeti/Analysis/ODE/Wronskian.lean`), used in
+  2.4, 3.1 and 6.3.
 - `Complex.sphericalBesselJ`, `Complex.sphericalBesselY`
   (`TauCeti/Analysis/SpecialFunctions/Bessel/Spherical.lean`), in the definition of the radial
   functions (6.1) and in 5.1.
