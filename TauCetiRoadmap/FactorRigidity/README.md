@@ -79,7 +79,8 @@ multiplicative copy of `ℤ²` by `G`. A positive-definite function satisfies
 `Σᵢⱼ conj(cᵢ) cⱼ φ(gᵢ⁻¹gⱼ) ≥ 0`, so `g ↦ ⟨ξ, π(g)ξ⟩` is positive definite for a unitary
 representation `π`. Left translation of functions is `(L_g f)(x)=f(g⁻¹x)`.
 
-Measured actions are actions of countable discrete groups on standard probability spaces; freeness
+Measured actions are actions of countable discrete groups on standard probability spaces in the
+sense of ClassicalErgodicTheory §0.9, atoms allowed; freeness
 means essential freeness, and ergodicity and isomorphisms are modulo null sets. The amplification
 `M^t` of a II₁ factor uses matrix corners with unnormalized amplification trace `t`.
 
@@ -380,7 +381,8 @@ and its corner, commutant and inclusion comparisons.
 - `L(F₂)` is full and `R` is not: `R` has nontrivial central sequences (VonNeumannAlgebras §V12).
 
 *Needs:* §3.1; VonNeumannAlgebras Layers 8, 12; OperatorAlgebraDynamics §D2 (P₂ criterion and its
-converse); AmenableGroups Layer 5 (Følner criteria).
+converse); AmenableGroups Layer 5 (Følner criteria); ClassicalErgodicTheory §0.9 (standard
+probability spaces).
 
 ### Examples
 
@@ -601,7 +603,8 @@ convolution representation of the untwisted algebra `L(R)` from §V11's measured
 - The restriction construction on the full relation on two points with `t = 1/2` gives the trivial
   relation on one point, matching the corner `pM₂(ℂ)p = ℂ` with `τ(p) = 1/2`.
 
-*Needs:* §6.1; VonNeumannAlgebras Layers 4, 8, 11.
+*Needs:* §6.1; VonNeumannAlgebras Layers 4, 8, 11; ClassicalErgodicTheory §0.9 (standard probability
+spaces).
 
 ### Examples
 
@@ -646,7 +649,8 @@ define cost `Σᵢ μ(dom φ_i)` and `C(R)` its infimum over generating graphing
 - For `R` of cost `2` and `t = 1/2`, `C(R^t) = 1 + 2 = 3`; the formula `C(R^t) = C(R)/t` would give
   `4`.
 
-*Needs:* Layer 6.2; VonNeumannAlgebras Layer 11 (hyperfinite relations).
+*Needs:* Layer 6.2; VonNeumannAlgebras Layer 11 (hyperfinite relations); ClassicalErgodicTheory
+§0.9 (standard probability spaces).
 
 ### 7.2 Fundamental groups
 
@@ -788,7 +792,7 @@ a maximal family of orthogonal corner partial isometries to obtain the absorptio
   second tensor factor at one coordinate satisfies `Ax = xA ⊆ xM` without lying in `M`.
 
 *Needs:* §§8.1–8.2; Layer 5; VonNeumannAlgebras Layer 8 (`V8.BernoulliArbitraryDiscrete`, crossed
-products).
+products); ClassicalErgodicTheory §0.9 (standard probability spaces).
 
 ### 8.4 Popa's absorption theorem
 
@@ -819,7 +823,7 @@ hypotheses above hold without ergodicity of `H ↷ X`.
 - The ICC hypothesis on `Λ` is needed for the factorial conclusion: for `Λ` with finite radical,
   Theorem 4.4(i) gives conjugacy only into corners `L(Λ)p` by central projections.
 
-*Needs:* §8.3; Layers 3.3, 5.
+*Needs:* §8.3; Layers 3.3, 5; ClassicalErgodicTheory §0.9 (standard probability spaces).
 
 ### Examples
 
@@ -869,7 +873,8 @@ recovered map is an action conjugacy with the character twist above.
 - For `t = 1/2` there is no isomorphism at all: the Bernoulli factor of `ℤ²⋊SL₂(ℤ)` is not
   isomorphic to its corner of trace `1/2`.
 
-*Needs:* Layers 5, 8; VonNeumannAlgebras Layers 8, 12.
+*Needs:* Layers 5, 8; VonNeumannAlgebras Layers 8, 12; ClassicalErgodicTheory §0.9 (standard
+probability spaces).
 
 ### 9.2 Consequences
 
@@ -999,7 +1004,8 @@ It leaves to named roadmaps:
 - covariant representations, regular representations and the P₂ amenability criterion:
   OperatorAlgebraDynamics §§D1–D2;
 - invariant means, the free-group obstruction and Følner theory for discrete groups:
-  AmenableGroups Layers 1–5.
+  AmenableGroups Layers 1–5;
+- standard probability spaces: ClassicalErgodicTheory §0.9.
 
 Hausdorff topological groupoid C*-algebras stay in OperatorAlgebraDynamics. General cocycle
 superrigidity, the realization of all possible fundamental groups, general amalgamated
@@ -1019,6 +1025,7 @@ this roadmap.
 | FreeProbability | §F3: reduced free products of tracial algebras and the reduced-word decomposition of their `L²`; §F4: amalgamated free products and their expectations. |
 | OperatorAlgebraDynamics | §D1: covariant representations on `ContRepresentation`; §D2: the regular representation, the P₂ amenability criterion and its converse to an invariant mean. |
 | AmenableGroups | Layers 1–2: invariant means `Mean`, `Amenable`, and its topology-free discrete form; Layer 3: nonamenability of `F₂` and of every group containing it; Layers 4–5: closure properties and Følner criteria. Under the discrete topology `Amenable G` is the predicate `IsAmenableDiscrete G` of this roadmap. |
+| ClassicalErgodicTheory | §0.9: standard probability spaces, the probabilities whose completion is isomorphic modulo null sets to that of a probability on a standard Borel space, atoms allowed, and among them the atomless ones, those whose completion is isomorphic modulo null sets to that of Lebesgue measure on the unit interval. |
 
 ## References
 

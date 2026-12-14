@@ -3740,7 +3740,8 @@ isomorphism
 where `[x]` ranges over `L^F\S(L,M)^F/M^F`. The intermediate functors use the finite-point
 parabolic, Levi, and unipotent-radical intersections from Layer 7b. Prove naturality and
 compatibility with the pinned conjugation convention. This supplies parabolic Mackey from explicit bisets.
-(Dudas–Michel, Theorem 9.6, p. 37, and Lemmas 9.9–9.11, pp. 38–39.) *Needs:* Layers 7a–7c.
+(Dudas–Michel, Theorem 9.6, p. 37, and Lemmas 9.9–9.11, pp. 38–39.) *Needs:* Layers 7a–7c;
+ArithmeticDynamics §§5.36a, 5.36b (bisets and their tensor product, `X ×_H Y` here).
 
 ### Examples
 
@@ -3769,7 +3770,7 @@ compatibility with the pinned conjugation convention. This supplies parabolic Ma
 
 ### Dependencies
 
-Layers 7a–7c; Dudas–Michel §9.
+Layers 7a–7c; Dudas–Michel §9; ArithmeticDynamics §§5.36a, 5.36b.
 
 ## Layer 7e: common-Levi independence
 

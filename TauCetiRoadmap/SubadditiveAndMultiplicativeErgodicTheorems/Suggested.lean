@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import TauCeti.Probability.Process.PathLaw.Basic
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
+public import TauCeti.MeasureTheory.Group.Convolution.Power
 
 /-!
 # Subadditive and multiplicative ergodic theorems: target signatures
@@ -565,5 +566,27 @@ is pinned here: the supplier contracts and the names its proof routes and prose 
 #check @Projectivization.instTopologicalSpace
 #check @Projectivization.map
 #check @borel
+#check @ENNReal.log
+#check @mfderiv
+#check @Diffeomorph
+#check @Bundle.ContinuousRiemannianMetric
+#check @Bundle.RiemannianBundle
+#check @Flow
+#check @Manifold.riemannianEDist
+#check @UnitAddCircle
+#check @lp
+#check @spectrum
+#check @Matrix.toEuclideanLin
+#check @MeasurableSMul₂
+#check @ContinuousSMul.measurableSMul₂
+#check @MeasureTheory.Measure.mconv
+#check @MeasureTheory.Measure.mconv_assoc
+#check @MeasureTheory.Measure.bind
+#check @ProbabilityTheory.Kernel.Invariant
+#check @MeasureTheory.Measure.mconvolutionPower
+#check @MeasureTheory.Measure.mconvolutionPower_succ'
+#check @dist
+#check @DirectSum.IsInternal
+#check @EReal
 
 end TauCetiRoadmap.SubadditiveAndMultiplicativeErgodicTheorems

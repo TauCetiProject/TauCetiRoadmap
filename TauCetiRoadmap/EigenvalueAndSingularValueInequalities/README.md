@@ -673,9 +673,10 @@ PerfectAndChordalGraphs, Sections 1.1, 1.3 and 1.4. Independent of Layers 1–6.
 
 ## Downstream consumers
 
-- SubadditiveAndMultiplicativeErgodicTheorems consumes 2.4: the norm of exterior powers as a
-  product of singular values, and their submultiplicativity, are the input to the Oseledets
-  theorem.
+- SubadditiveAndMultiplicativeErgodicTheorems consumes 2.4 and 5.2: the norm of exterior powers
+  as a product of singular values, and their submultiplicativity, are the input to the Oseledets
+  theorem, and Horn's product inequality over `ℂ` gives the partial exponents of one-frequency
+  cocycles.
 - TraceInequalitiesAndQuantumEntropy consumes 1.1 and 3.3.
 - MeansMajorizationAndDiscreteInequalities lists Lidskii's theorem and matrix majorization as
   beyond its scope; Layers 3 and 4 are where Lidskii's majorization and its norm forms are built.
