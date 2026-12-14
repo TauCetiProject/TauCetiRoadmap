@@ -12,7 +12,7 @@ Layer 1 constructs conditional expectations, including on infinite measures. Lay
 
 On ℝᵈ, `d ≥ 1`, use Lebesgue measure and the character `exp(−2πi x·ξ)`. The torus has total mass one and the lattice has counting measure. Write `φ ⊗ x` for the a.e. class of `s ↦ φ(s)x`. A norm upper bound applies to every target, including the zero space. A lower bound obtained by testing on a unit vector assumes a nonzero target.
 
-`Suggested.lean` uses the manifest versions of Tau Ceti (`2fd255d9`) and Mathlib (`1b1ccf4b`). The Lean blocks in §§3.3, 6.2 and 6.3 use Tau Ceti’s interpolation spaces, `HasRNP` and `MemW1pLoc` at `e3093e52`. Later Tau Ceti citations include the radial retraction and weighted maximal estimates at `0071c048`, uniform p-integrability and open-set test-function density at `cb57937e`, and support-controlled smoothing and integration against vector measures at `f6a70c1b`. [Suggested.lean](Suggested.lean) · [Roadmap manifest](../../lake-manifest.json)
+`Suggested.lean` uses Tau Ceti’s real and complex interpolation spaces and its Fourier type bound. The roadmap manifest records the versions of Tau Ceti and Mathlib used to build the file. [Suggested.lean](Suggested.lean) · [Roadmap manifest](../../lake-manifest.json)
 
 ## Layer 1: Relative conditional expectations
 
@@ -708,11 +708,13 @@ For the ℓʳ fibre, mixed-norm Minkowski with scalar Hausdorff–Young gives th
 
 > `(X₀,X₁)_(θ,p) ↪ [X₀,X₁]_θ ↪ (X₀,X₁)_(θ,p′)`.
 
-Both maps preserve the element of `X₀+X₁`. The real spaces use the K-method with measure `dt/t`. For the first inclusion, truncate a second mean representation u and form `f(z)=∫ t^(z−θ)u(t) dt/t`. In the logarithmic variable the two boundary traces are Fourier transforms. The endpoint Fourier bounds and the strip estimate make the truncated values Cauchy in the complex norm. For the other inclusion, start with an intersection-valued strip function from the dense elementary class and multiply by `exp(z²−θ²)`. Fourier inversion on the line through θ represents its value at θ. Shifting that integral to each boundary gives the two weighted bounds for a second mean representation at `p₀′,p₁′`. Apply §3.3, swapping endpoints and replacing θ by `1−θ` when needed. [Strip estimates][STRIP] · [Elementary strip functions][ELEMENTARY]
+Both maps preserve the element of `X₀+X₁`. The real spaces use the K-method with measure `dt/t`. [Peetre, Théorème 3.1, p. 22][PEETRE]
 
-Taking `p₀=p₁=1` gives the inclusions with real exponents 1 and ∞ for every complex Banach couple. Hilbert endpoints have Fourier type 2, so the two maps identify `(H₀,H₁)_(θ,2)` with `[H₀,H₁]_θ` with equivalent norms. On the constant scalar couple at `θ=1/2` the K-norm is `√2 |x|` and the complex norm is `|x|`. [Endpoint Fourier bounds][FTBOUND] · [K-method normalization][K]
+For the first inclusion, truncate a second mean representation u and form `f(z)=∫ t^(z−θ)u(t) dt/t`. In the logarithmic variable the two boundary traces are Fourier transforms. The endpoint Fourier bounds and the strip estimate make the truncated values Cauchy in the complex norm. For the other inclusion, start with an intersection-valued strip function from the dense elementary class and multiply by `exp(z²−θ²)`. Fourier inversion on the line through θ represents its value at θ. Shifting that integral to each boundary gives the two weighted bounds for a second mean representation at `p₀′,p₁′`. Apply §3.3, swapping endpoints and replacing θ by `1−θ` when needed. [Strip estimates][STRIP] · [Elementary strip functions][ELEMENTARY]
 
-*Needs:* §3.2, §3.3, §7.1, §7.2; NoncommutativeIntegration §2.7; Mathlib Banach-valued Fourier inversion on Schwartz functions.
+Taking `p₀=p₁=1` gives the inclusions with real exponents 1 and ∞ for every complex Banach couple, as in Peetre’s (3.1). Hilbert endpoints have Fourier type 2, so the two maps identify `(H₀,H₁)_(θ,2)` with `[H₀,H₁]_θ` with equivalent norms. On the constant scalar couple at `θ=1/2` the K-norm is `√2 |x|` and the complex norm is `|x|`. [Endpoint Fourier bounds][FTBOUND] · [K-method normalization][K]
+
+*Needs:* §3.2, §3.3, §7.1, §7.2; NoncommutativeIntegration §§2.3–2.4 and §2.7 for the complex space, the K-method space and the strip boundary estimate; Mathlib Banach-valued Fourier inversion on Schwartz functions.
 
 ## Scope and ownership
 
@@ -770,6 +772,7 @@ Use §2.1’s finite real conditional expectation on a probability space for a v
 - W. Arendt and M. Kreuter, *Mapping theorems for Sobolev spaces of vector-valued functions*, Theorems 2.2 and 2.5 on the difference-quotient criterion and the Radon–Nikodým property. [Paper](https://arxiv.org/pdf/1611.06161#page=3)
 - T. H. McNicholl, *Continuous logic and embeddings of Lebesgue spaces*, Theorems 1.2 and 2.3 on isometric embeddings of `L^q` and `ℓ^q` into Lᵖ for `1 ≤ p ≤ q ≤ 2`, over ℝ or ℂ. [Paper][STABLEEMB]
 - J.-L. Lions and J. Peetre, *Sur une classe d’espaces d’interpolation*, Chapter I, on the mean spaces in §3.3. [Original paper][MEAN]
+- J. Peetre, *Sur la transformation de Fourier des fonctions à valeurs vectorielles*, Rend. Sem. Mat. Univ. Padova 42 (1969), 15–26. Théorème 3.1, p. 22, gives the two embeddings in §7.3. [Original paper][PEETRE]
 - D. Gijswijt and J. van Neerven, *The paper “On the constant in a transference inequality for the vector-valued Fourier transform” revisited*, on the minimum used in §7.2. [Paper][SINCMIN]
 
 | Roadmap topic | Source in *Analysis in Banach Spaces I* |
@@ -788,6 +791,7 @@ Use §2.1’s finite real conditional expectation on a probability space for a v
 [BAN]: ../BanachSpaceTheory/README.md
 [NC]: ../NoncommutativeIntegration/README.md
 [STRIP]: ../NoncommutativeIntegration/README.md#27-the-strip-poisson-formula-and-boundary-estimates
+[PEETRE]: https://www.numdam.org/item/RSMUP_1969__42__15_0.pdf#page=9
 [ELEMENTARY]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Normed/Interpolation/ComplexMethod/Density.lean#L374
 [FTBOUND]: https://github.com/TauCetiProject/TauCeti/blob/f98bd9c3c208db35fc8f57a4d28b8c152fb83008/TauCeti/Analysis/Fourier/FourierType/Basic.lean
 [PDE]: ../PDE/README.md
