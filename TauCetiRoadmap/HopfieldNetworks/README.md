@@ -17,7 +17,7 @@ roadmap are these.
   update is eventually periodic with period `1` or `2`.
 - *Hebbian storage.* For `p` pairwise orthogonal `±1` patterns on `n` units, the Hebbian weights
   `Σ_μ ξ^μ ξ^μᵀ − p I` and zero thresholds, a configuration within Hamming distance `d` of a
-  pattern with `p(2d + 1) < n` is sent to that pattern by one synchronous update, and every unit
+  pattern with `p(2d + 1) ≤ n` is sent to that pattern by one synchronous update, and every unit
   updated asynchronously takes the pattern's value.
 - *Modern Hopfield networks.* For `β > 0` the update lowers the energy
   `−β⁻¹ log Σ_j exp(β ⟪x_j, ξ⟫) + ½‖ξ‖² + const` by at least `½‖f(ξ) − ξ‖²`; the iterates have
@@ -28,12 +28,13 @@ roadmap are these.
   point within distance `r` of `x_i`, which attracts that whole ball.
 
 The Hopfield energy is an Ising energy: the roadmap takes the spins and the Ising energy of
-QuantumOptimization (quadratic binary optimization and Ising energies) and adds the dynamics.
-Mathlib supplies Hamming distance, Jensen's inequality, the mean value inequality, compactness of
-convex hulls of finite sets and the contraction mapping theorem, and Tau Ceti the bound of a
-log-sum-exp by its largest term. The stochastic version of the
-binary dynamics is the Glauber dynamics of MarkovChainMixing, applied to the Gibbs law of the
-energy with a uniformly random unit updated, and is not restated.
+Tau Ceti (the objects of QuantumOptimization, quadratic binary optimization and Ising energies)
+and adds the dynamics. Mathlib supplies Hamming distance, Jensen's inequality, the mean value
+inequality, compactness of convex hulls of finite sets and the contraction mapping theorem, and
+Tau Ceti the soft maximum (log-sum-exp) with its derivative and its bound by the largest term.
+The stochastic version of the binary dynamics is the Glauber dynamics of MarkovChainMixing,
+applied to the Gibbs law of the energy with a uniformly random unit updated, and is not
+restated.
 
 Layers 1 and 2 prove energy descent and asynchronous convergence, Layer 3 the period-two theorem
 and Layer 4 Hebbian storage, using the definitions of Layers 1 to 3. Layer 5, the modern network,
@@ -44,13 +45,14 @@ uses no other layer.
 - **Units and configurations.** The units form a finite type `ι` (`[Fintype ι]`, and
   `[DecidableEq ι]` where a single unit is updated or the Hebbian diagonal is written); `n` is
   `Fintype.card ι`. A configuration is `x : ι → Bool`. Its spins are `spin x i`, equal to `−1`
-  when `x i` is true and to `1` otherwise; this is the convention of QuantumOptimization 1.1,
-  whose definitions `spin` and `ising` are copied verbatim. A pattern is a configuration.
+  when `x i` is true and to `1` otherwise: Tau Ceti's `TauCeti.spin`, the spin of
+  QuantumOptimization 1.1. A pattern is a configuration.
 - **Weights and thresholds.** Weights are an arbitrary real matrix `W : Matrix ι ι ℝ` and
   thresholds `θ : ι → ℝ`. Symmetry (Mathlib's `W.IsSymm`) and the sign of the diagonal are
   hypotheses where they are needed, never part of a definition. The local field is
   `localField W θ x i = Σ_j W i j · spin x j + θ i`, diagonal term included.
-- **Energy.** `hopfieldEnergy W θ x` is `ising (−½ W) (−θ) x`, that is
+- **Energy.** `hopfieldEnergy W θ x` is `ising (−½ W) (−θ) x`, with Tau Ceti's Ising energy
+  `TauCeti.ising`, that is
   `−½ Σ_i Σ_j W i j s_i s_j − Σ_i θ i s_i` summed over all ordered pairs. Since `s_i² = 1` the
   diagonal contributes the constant `−½ Σ_i W i i`.
 - **Schedules.** An asynchronous schedule is a sequence `u : ℕ → ι` of units: at time `t` the
@@ -59,8 +61,9 @@ uses no other layer.
 - **Modern networks.** `E` is a real inner product space (`[NormedAddCommGroup E]
   [InnerProductSpace ℝ E]`), with no completeness or dimension hypothesis; the stored patterns
   are `X : Fin N → E` and `β : ℝ` is the inverse temperature. The sources work in `ℝᵈ`; every
-  statement and route here holds verbatim in any real inner product space, because the iterates
-  stay in the convex hull of the patterns, which is compact. Junk values are those of Mathlib:
+  statement and route here holds verbatim in any real inner product space, because for `N ≥ 1`
+  the iterates lie, from the first update on, in the convex hull of the patterns, which is
+  compact (for `N = 0` the update is `0`). Junk values are those of Mathlib:
   `0⁻¹ = 0`, `log 0 = 0`, an empty sum is `0`.
 
 ### Design note: the update and its tie rule
@@ -73,8 +76,8 @@ The objects below are fixed before any target; every target uses them unchanged.
   `IsStableState W θ x` says that no single-unit update changes `x`, that is, for every unit the
   field is `0` or has the sign of its spin.
 - **Why "keep on a tie".** With this rule an update that changes `x` flips unit `i` only when
-  `s_i h_i < 0`, and the energy then changes by exactly `2 s_i h_i − 2 W i i`, which is negative
-  when `W i i ≥ 0`. MacKay (§42.2, eq. (42.2)) instead sends a zero field to `+1`.
+  `s_i h_i < 0`, and for symmetric `W` the energy then changes by exactly `2 s_i h_i − 2 W i i`,
+  which is negative when `W i i ≥ 0`. MacKay (§42.2, eq. (42.2)) instead sends a zero field to `+1`.
 - **The tie rule also covers synchronous updates.** Keeping the state on a tie is the tie-free
   rule for the weights `W + εI` once `0 < ε` is below every nonzero `|h_i(x)|`, so no statement
   needs a hypothesis that fields never vanish.
@@ -96,12 +99,14 @@ The objects below are fixed before any target; every target uses them unchanged.
 
 ### 1.1 Local field and energy
 
-Define `localField W θ x i`, `hopfieldEnergy W θ x`, and, copied from QuantumOptimization 1.1,
-`spin` and `ising`, as in the Conventions. A step of the route of 1.3:
+Define `localField W θ x i` and `hopfieldEnergy W θ x` as in the Conventions, on Tau Ceti's
+spins and Ising energy. A step of the route of 1.3:
 
 - Flipping unit `i` of `x` (all other units fixed) changes the energy by
   `2 s_i h_i(x) − 2 W i i` when `W` is symmetric, where `s_i` and `h_i(x)` are computed before
   the flip.
+
+*Needs:* Tau Ceti `TauCeti.spin`, `TauCeti.ising`.
 
 **Checks.**
 
@@ -119,6 +124,8 @@ route of 2.2:
 - A configuration is stable if and only if, for every unit, its field is `0` or has the sign of
   its spin.
 
+*Needs:* §1.1.
+
 **Checks.** See the design note; and with `W = 0` every configuration is stable exactly when
 `θ = 0`.
 
@@ -130,10 +137,10 @@ of `asyncUpdate W θ i x` is strictly smaller than that of `x`. Route: the updat
 only by flipping unit `i` when `s_i h_i(x) < 0`, and by 1.1 the energy then changes by
 `2 s_i h_i(x) − 2 W i i < 0`. Consequently a global minimizer of the energy over the finitely
 many configurations is stable. (Proved here. The energy argument is attributed to Hopfield
-(1982), named only: his paper was not consulted; Ramsauer et al., p. 2, cite it for the binary
-network. MacKay §42.4, pp. 507–508, explains the convergence of the continuous network through a
-Lyapunov function and names symmetric connections and asynchronous updates as what it needs.)
-*Needs:* 1.1; Mathlib `Matrix.IsSymm.apply`.
+(1982); Ramsauer et al., p. 2, cite it for the binary network. MacKay §42.4, pp. 507–508,
+explains the convergence of the continuous network through a Lyapunov function and names
+symmetric connections and asynchronous updates as what it needs.)
+*Needs:* §1.1, §1.2; Mathlib `Matrix.IsSymm.apply`.
 
 **Checks.**
 
@@ -154,7 +161,8 @@ Lyapunov function and names symmetric connections and asynchronous updates as wh
 
 ### Dependencies
 
-- QuantumOptimization 1.1 (`spin`, `ising`, copied); Mathlib's matrices.
+- §1.1 uses Tau Ceti's spins and Ising energy; §1.2 uses §1.1; §1.3 uses §§1.1–1.2 and
+  Mathlib's symmetric matrices.
 
 ## Layer 2: asynchronous dynamics
 
@@ -167,7 +175,7 @@ nonnegative diagonal, then for every `θ`, schedule `u` and initial `x`, the set
 elements. Route: list the change times `t₁ < t₂ < …`; by 1.3 the energies of `x(t₁)`,
 `x(t₁ + 1)`, `x(t₂ + 1)`, … strictly decrease, so these configurations are pairwise distinct;
 there are at most `2ⁿ` configurations, so there are at most `2ⁿ − 1` change times, and in
-particular finitely many. (Proved here.) *Needs:* 1.3; Mathlib `Set.ncard` and the cardinality
+particular finitely many. (Proved here.) *Needs:* §1.3; Mathlib `Set.ncard` and the cardinality
 `2ⁿ` of `ι → Bool`.
 
 **Checks.**
@@ -196,7 +204,7 @@ Prove (`exists_isStableState_asyncTraj`) that if `W` is symmetric with nonnegati
 the schedule `u` is fair, then for every `θ` and `x` there is a time `T` such that the trajectory is
 constant from `T` on and `asyncTraj W θ u x T` is stable. Route: by 2.1 there is a `T` after
 which nothing changes; for a unit `i`, fairness gives `t ≥ T` with `u t = i`, and
-`asyncUpdate W θ i (x T) = x (t + 1) = x T`. (Proved here.) *Needs:* 2.1, 1.2.
+`asyncUpdate W θ i (x T) = x (t + 1) = x T`. (Proved here.) *Needs:* §1.2, §2.1.
 
 **Checks.**
 
@@ -216,7 +224,7 @@ which nothing changes; for a unit `i`, fairness gives `t ≥ T` with `u t = i`, 
 
 ### Dependencies
 
-- Layer 1.
+- §2.1 uses §1.3; §2.2 uses §1.2 and §2.1.
 
 ## Layer 3: synchronous dynamics
 
@@ -234,8 +242,7 @@ of `W'` gives `L(t + 1) − L(t) = −Σ_i (s_i(x(t + 1)) − s_i(x(t − 1))) h
 `0` or `2 |h'_i(x(t))| > 0`, the latter exactly for the units where `x(t + 1)` and `x(t − 1)`
 differ. So `L` is nonincreasing and drops whenever `x(t + 1) ≠ x(t − 1)`; it takes finitely many
 values, so `x(t + 1) = x(t − 1)` from some time on. (Proved here. The theorem is attributed to
-Goles and coauthors, named only: no paper of theirs was consulted, so the hypotheses above are
-not compared with a published statement.) *Needs:* 1.1, 1.2.
+Goles and Olivos (1980).) *Needs:* §1.1, §1.2.
 
 **Checks.**
 
@@ -245,7 +252,7 @@ not compared with a published statement.) *Needs:* 1.1, 1.2.
 - *Symmetry is needed.* Three units with `W 2 1 = W 3 2 = W 1 3 = 1`, all other entries `0`,
   `θ = 0`: every field is `±1`, the update rotates the spins, and spins `(1, −1, −1)` have period
   `3`.
-- No diagonal condition: one unit with `W = (−1)` has period `2`.
+- No diagonal condition: one unit with `W = (−1)` and `θ = 0` has period `2`.
 - Brute force: symmetric matrices with entries in `{−2, …, 2}` and `θ ∈ {−1, 0, 1}ⁿ` for
   `n ≤ 3`, and zero-diagonal ones with entries in `{−1, 0, 1}` and `θ ∈ {0, (1, 0, 0, 0)}` for
   `n = 4`: every orbit has eventual period `1` or `2`, with and without vanishing fields.
@@ -257,7 +264,7 @@ not compared with a published statement.) *Needs:* 1.1, 1.2.
 
 ### Dependencies
 
-- Layer 1 (1.1 and 1.2 only).
+- §3.1 uses §§1.1–1.2.
 
 ## Layer 4: Hebbian storage
 
@@ -275,7 +282,7 @@ configuration `x` at Hamming distance `d` from `ξ ν` and every unit `i`, with 
 `⟪σ^ν, s⟫ = n − 2d`, and for `μ ≠ ν`, orthogonality gives `⟪σ^μ, s⟫ = −2 Σ_{j ∈ D} σ^μ_j σ^ν_j`
 over the `d` units `D` where `x` and `ξ ν` differ, so `|⟪σ^μ, s⟫| ≤ 2d`. Multiply by `σ^ν_i` and
 bound the `p − 1` cross terms by `2d` each and `−p σ^ν_i s_i` by `−p`. (Proved here.)
-*Needs:* 1.1; Mathlib `hammingDist`.
+*Needs:* §1.1; Mathlib `hammingDist`.
 
 **Checks.**
 
@@ -290,15 +297,21 @@ bound the `p − 1` cross terms by `2d` each and `−p σ^ν_i s_i` by `−p`. (
 ### 4.2 Retrieval in a Hamming ball
 
 Prove (`hebb_retrieval`) that for pairwise orthogonal patterns, zero thresholds, a pattern
-`ξ ν`, a configuration `x` with `hammingDist x (ξ ν) ≤ d` and `p (2d + 1) < n`: one synchronous
+`ξ ν`, a configuration `x` with `hammingDist x (ξ ν) ≤ d` and `p (2d + 1) ≤ n`: one synchronous
 update sends `x` to `ξ ν`, and for every schedule `u`, every time `t` and every unit `i` that
 occurs among `u 0, …, u (t − 1)`, the asynchronous trajectory satisfies
-`asyncTraj (hebb ξ) 0 u x t i = ξ ν i`.
-Route: by 4.1 every field at a configuration within distance `d` of `ξ ν` is nonzero with the
-sign of `ξ ν`, so a synchronous update returns `ξ ν`, and each asynchronous update sets its unit
-to the value of `ξ ν` and does not increase the distance; induct on `t`. With `d = 0` this says
-that every stored pattern is stable when `p < n`. (Proved here.) *Needs:* 4.1, 2.1 (the
-trajectory), 3.1 (the synchronous update).
+`asyncTraj (hebb ξ) 0 u x t i = ξ ν i`. The trajectory is that of 2.1 and the synchronous
+update that of 3.1.
+Route: let `y` be a configuration with `hammingDist y (ξ ν) ≤ d`. At a unit `i` where `y` agrees
+with `ξ ν`, 4.1 gives `σ^ν_i h_i(y) ≥ n − p(2d + 1) ≥ 0`, so the field is `0` or has the sign
+of `ξ ν`, and the unit keeps the value of `ξ ν`. At a unit `i` where `y` differs from `ξ ν`,
+correcting unit `i` gives a configuration `y'` at distance at most `d − 1` with the same field
+at `i` (the diagonal of `hebb ξ` is zero), and 4.1 at `y'` gives
+`σ^ν_i h_i(y) ≥ n − p(2d − 1) ≥ 2p > 0` (`p ≥ 1` since `ξ ν` exists), so the unit takes the
+value of `ξ ν`. Hence a synchronous update returns `ξ ν`, and each asynchronous update sets its
+unit to the value of `ξ ν` and does not increase the distance; induct on `t`. With `d = 0` this
+says that every stored pattern is stable when `p ≤ n`. (Proved here.)
+*Needs:* §2.1, §3.1, §4.1.
 
 **Checks.**
 
@@ -307,20 +320,24 @@ trajectory), 3.1 (the synchronous update).
   `(3, 3, 3, 1)`, so unit 4 flips and the stored pattern is not stable. The same configuration
   refutes 4.1 without orthogonality: there `d = 0` and the margin `4 − 3 = 1` exceeds
   `spin · field = −1` at unit 4.
-- *The condition `p (2d + 1) < n` is needed.* With `p = n = 4` (all rows of the Hadamard matrix of
+- *The condition `p (2d + 1) ≤ n` is needed.* With `p = n = 4` (all rows of the Hadamard matrix of
   order 4) the weights vanish (Check of 4.1), every field is `0`, and a configuration at distance
   `1` from a pattern is left unchanged by the synchronous update.
-- The exhaustive search of 4.1 confirms, for every case with `p (2d + 1) < n`, the synchronous
-  retrieval and the single-unit statement.
+- The exhaustive search of 4.1 confirms, for every case with `p (2d + 1) ≤ n`, the synchronous
+  retrieval and that each single-unit update sets its unit to the pattern's value without
+  increasing the distance. So do all pairs of orthogonal patterns on `6` units and all
+  configurations, and every four rows of the Paley Hadamard matrix of order `12` with the
+  configurations within distance `1` of a pattern: there `p (2d + 1) = n` at `d = 1`, and fields
+  vanish.
 
 ### Examples
 
-- `n = 8`, two orthogonal rows of the Hadamard matrix: `p (2d + 1) < 8` allows `d = 1`, so every
+- `n = 8`, two orthogonal rows of the Hadamard matrix: `p (2d + 1) ≤ 8` allows `d = 1`, so every
   configuration at distance `1` from a stored pattern is corrected in one synchronous step.
 
 ### Dependencies
 
-- Layers 1, 2 and 3 (the definitions of the trajectory and of the synchronous update).
+- §4.1 uses §1.1; §4.2 uses §4.1, §2.1 (the trajectory) and §3.1 (the synchronous update).
 
 ## Layer 5: the modern Hopfield network
 
@@ -335,11 +352,14 @@ The following two facts are steps of the routes of 5.3–5.6, not separate targe
 
 - For `N ≥ 1` and `β > 0`, `½(‖ξ‖ − M)² ≤ modernEnergy X β ξ`, because the log-sum-exp term is
   at most `max_j ⟪X j, ξ⟫ + β⁻¹ log N ≤ M‖ξ‖ + β⁻¹ log N`; in particular the energy is
-  nonnegative (Ramsauer et al., Lemma A1, eq. (16), p. 14). The bound of the log-sum-exp by its
-  largest term is Tau Ceti's `Finset.log_sum_exp_eq_add_log_sum_exp_sub` with
-  `Finset.sum_exp_sub_sup'_le_card`.
+  nonnegative (Ramsauer et al., Lemma A1, eq. (16), p. 14). The log-sum-exp term is Tau Ceti's
+  soft maximum `TauCeti.softMaximum β` at the vector `(⟪X j, ξ⟫)_j` of
+  `EuclideanSpace ℝ (Fin N)`, and its bound by the largest term is
+  `TauCeti.softMaximum_le_sup'_add_log_card_div`.
 - `modernUpdate X β ξ` lies in the convex hull of the patterns for `N ≥ 1`, and is `0` for
   `N = 0`.
+
+*Needs:* Tau Ceti `TauCeti.softMaximum`, `TauCeti.softMaximum_le_sup'_add_log_card_div`.
 
 **Checks.**
 
@@ -352,9 +372,12 @@ The following two facts are steps of the routes of 5.3–5.6, not separate targe
 Prove (`hasFDerivAt_modernEnergy`) that for `β ≠ 0` the energy is differentiable at every `ξ`
 with derivative `v ↦ ⟪ξ − modernUpdate X β ξ, v⟫`, so that the fixed points of the update are
 exactly the stationary points of the energy (Ramsauer et al., eqs. (36)–(40), p. 16: the update
-is the gradient of the log-sum-exp term). Route: the chain rule, with the positive sum of
-exponentials for `N ≥ 1`; for `N = 0` the energy is `‖ξ‖²/2` and the update is `0`.
-*Needs:* 5.1; Mathlib `HasFDerivAt.log`.
+is the gradient of the log-sum-exp term). Route: the log-sum-exp term is the soft maximum at
+`(⟪X j, ξ⟫)_j`, a continuous linear function of `ξ`; for `β ≠ 0` the derivative of the soft
+maximum is the sum of the coordinate projections weighted by the `p_j`
+(`TauCeti.hasFDerivAt_softMaximum`, which includes `N = 0`), so by the chain rule the term has
+derivative `v ↦ Σ_j p_j ⟪X j, v⟫ = ⟪f ξ, v⟫`, and `‖ξ‖²/2` has derivative `⟪ξ, ·⟫`.
+*Needs:* §5.1; Tau Ceti `TauCeti.hasFDerivAt_softMaximum`.
 
 **Checks.**
 
@@ -374,15 +397,16 @@ concave–convex procedure; the quadratic gain is proved here). Route: write
 Jensen's inequality for `exp` with the weights `p_j` at `ξ` gives
 `ψ(η) − ψ(ξ) = β⁻¹ log Σ_j p_j exp(β ⟪X j, η − ξ⟫) ≥ ⟪f ξ, η − ξ⟫` for every `η`. Hence
 `E(η) ≤ E(ξ) − ⟪f ξ, η − ξ⟫ + ‖η‖²/2 − ‖ξ‖²/2`, and at `η = f ξ` the right side is
-`E(ξ) − ‖f ξ − ξ‖²/2`. For `N = 0` both sides are computed directly. *Needs:* 5.1; Mathlib
+`E(ξ) − ‖f ξ − ξ‖²/2`. For `N = 0` both sides are computed directly. *Needs:* §5.1; Mathlib
 `ConvexOn.map_sum_le`, `convexOn_exp`.
 
 **Checks.**
 
 - *`β > 0` is needed.* Patterns `1, −1` in `ℝ`, `β = −1`: the energy is
   `E(η) = log cosh η + η²/2 + ½ ≥ ½`. At `ξ = 1`, `E(1) = log cosh 1 + 1 < 3/2` because
-  `log cosh y < y²/2` for `y ≠ 0`, while `f(1) = −tanh 1` and `E(f(1)) + ½(1 + tanh 1)² ≥ ½ + ½(1 + tanh 1)²`,
-  which exceeds `3/2` because `tanh 1 = (e² − 1)/(e² + 1) > √2 − 1` (equivalently `e² > √2 + 1`).
+  `log cosh y < y²/2` for `y ≠ 0`, while `f(1) = −tanh 1` and
+  `E(f(1)) + ½(1 + tanh 1)² ≥ ½ + ½(1 + tanh 1)²`, which exceeds `3/2` because
+  `tanh 1 = (e² − 1)/(e² + 1) > √2 − 1` (equivalently `e² > √2 + 1`).
   At `β = 0`, `ξ = 0` and the patterns `1, 0`: the left side is `⅛ + ⅛ + ½` and the right side
   `½`.
 - *The factor `½` is sharp.* For one pattern `x` (`N = 1`) the update is constant equal to `x`, the
@@ -413,7 +437,7 @@ statement, a nonempty connected subset of a finite set of a Hausdorff space is a
 `z`, and a sequence eventually in a compact set with the unique cluster point `z` converges to
 `z`. For `N = 0`, `f = 0` and the iterates are `0` from `t = 1` on. (The paper's proof cites
 Sriperumbudur–Lanckriet and Meyer; the route here is self-contained and proved here.)
-*Needs:* 5.1, 5.3; Mathlib `Set.Finite.isCompact_convexHull`, `IsCompact.exists_mapClusterPt`,
+*Needs:* §5.1, §5.3; Mathlib `Set.Finite.isCompact_convexHull`, `IsCompact.exists_mapClusterPt`,
 `IsCompact.tendsto_nhds_of_unique_mapClusterPt`.
 
 **Checks.**
@@ -430,13 +454,14 @@ Sriperumbudur–Lanckriet and Meyer; the route here is self-contained and proved
 
 Prove (`norm_modernUpdate_sub_le`) that if `β ≥ 0`, `‖X j‖ ≤ M` for every `j`, and
 `Δ ≤ ⟪X i, X i⟫ − ⟪X i, X j⟫` for every `j ≠ i`, then for every state `ξ`
-`‖f ξ − X i‖ ≤ 2 (N − 1) M exp(−β (Δ − 2M ‖ξ − X i‖))`. The largest admissible `Δ` is the
-separation `Δ_i` of Ramsauer et al., eq. (5), p. 4. Route: `f ξ − X i = Σ_(j ≠ i) p_j (X j − X i)`
-with `‖X j − X i‖ ≤ 2M`, and `p_j ≤ p_j/p_i = exp(β ⟪X j − X i, ξ⟫)` where
+`‖f ξ − X i‖ ≤ 2 (N − 1) M exp(−β (Δ − 2M ‖ξ − X i‖))`. For `N ≥ 2` the largest admissible `Δ`
+is the separation `Δ_i` of Ramsauer et al., eq. (5), p. 4; for `N = 1` every `Δ` is admissible
+and both sides are `0`. Route: `f ξ − X i = Σ_(j ≠ i) p_j (X j − X i)` with `‖X j − X i‖ ≤ 2M`,
+and `p_j ≤ p_j/p_i = exp(β ⟪X j − X i, ξ⟫)` where
 `⟪X j − X i, ξ⟫ = ⟪X j − X i, X i⟫ + ⟪X j − X i, ξ − X i⟫ ≤ −Δ + 2M ‖ξ − X i‖`; multiply by
 `β ≥ 0`. (Ramsauer et al., Theorem 5, eq. (8), p. 4, proof as Theorem A9, p. 57, with
 `max{‖ξ − X i‖, ‖x*_i − X i‖}` in the exponent; the form here has `‖ξ − X i‖` alone, implies
-that one, and is proved here.) *Needs:* 5.1.
+that one, and is proved here.) *Needs:* §5.1.
 
 **Checks.**
 
@@ -452,11 +477,14 @@ Prove (`exists_unique_fixedPoint_closedBall`) that under the hypotheses of 5.5, 
 `ε = exp(−β (Δ − 2Mr))` and `L = 4 β M² (N − 1) ε`, if `2 (N − 1) M ε ≤ r` and `L < 1`, then
 the update has exactly one fixed point `z` in the closed ball `B` of radius `r` about `X i`,
 `‖f ξ − z‖ ≤ L ‖ξ − z‖` for every `ξ ∈ B`, and `f^[t] ξ → z` for every `ξ ∈ B`. This is the
-first condition of the notion of a stored pattern of Ramsauer et al., Definition 1, p. 4 (the
-definition also asks the balls about distinct patterns to be disjoint, which is not part of the
-statement here), and a variant of their
-Theorem 4, eqs. (6)–(7), p. 4 (Theorem A8, p. 56), with the constant `4 β M² (N − 1)` in place
-of `2 β N M² (N − 1)` and the radius `r` in the exponent.
+first condition of the notion of a stored pattern of Ramsauer et al., Definition 1, p. 4, and a
+variant of their Theorem 4, eqs. (6)–(7), p. 4 (Theorem A8, p. 56), with the constant
+`4 β M² (N − 1)` in place of `2 β N M² (N − 1)` and the radius `r` in the exponent. The
+definition also asks the balls about distinct patterns to be disjoint. This follows when the
+hypotheses hold at every index with the same `β, M, Δ, r` and `2r² < Δ`: adding the separation
+inequalities at `i` (against `j`) and at `j` (against `i`) gives `‖X i − X j‖² ≥ 2Δ > 4r²` for
+`i ≠ j`, so the closed balls of radius `r` are pairwise disjoint and their fixed points are
+distinct.
 
 Route (proved here). The hypothesis forces `r ≥ 0`. By 5.5, monotone in `‖ξ − X i‖` because
 `β, M ≥ 0`, `f` maps `B` into `B`, and into `K = B ∩ conv(X)`, which is compact, hence complete,
@@ -466,7 +494,7 @@ and contains `f(X i)`. The derivative of `f` at `ξ` is
 at most the second moment about any point, and `p_j ≤ ε` for `j ≠ i` as in 5.5). The mean value
 inequality on the convex set `B` makes `f` `L`-Lipschitz there; the contraction mapping theorem
 on `K` gives the fixed point, which is unique in `B` because every fixed point in `B` lies in
-`f(B) ⊆ K`, and `‖f^[t] ξ − z‖ ≤ Lᵗ ‖ξ − z‖`. *Needs:* 5.1, 5.5; Mathlib
+`f(B) ⊆ K`, and `‖f^[t] ξ − z‖ ≤ Lᵗ ‖ξ − z‖`. *Needs:* §5.1, §5.5; Mathlib
 `Convex.norm_image_sub_le_of_norm_hasFDerivWithin_le`, `ContractingWith.exists_fixedPoint'`,
 `IsCompact.isComplete`, `Set.Finite.isCompact_convexHull`.
 
@@ -478,7 +506,8 @@ on `K` gives the fixed point, which is unique in `B` because every fixed point i
   at `ξ = 0.8`, where it is `3 sech² 2.4 < 12 e^(−4.8) = L`, since `sech² y < 4e^(−2y)`.
 - Ten orthonormal patterns in `ℝ¹⁰` (`M = 1`, `Δ = 1`), `β = 10`, `r = 0.1`: `ε = e^(−8)`,
   `18ε ≤ 0.1` and `L = 360ε < 1` (both because `e⁸ > 360`); by 5.5 at the fixed point `z`, which
-  lies in the ball, `‖z − X 1‖ ≤ 18 e^(−8)`.
+  lies in the ball, `‖z − X 1‖ ≤ 18 e^(−8)`. The hypotheses hold at every index and
+  `2r² = 0.02 < 1 = Δ`, so the ten fixed points are distinct.
 - *The condition `2 (N − 1) M ε ≤ r` is needed.* Patterns `1, −1` in `ℝ`, `β = 3`, `r = 0`:
   `L = 12e^(−6) < 1` but `2e^(−6) > 0`, and the ball `{1}` contains no fixed point, since
   `f(1) = tanh 3 ≠ 1`.
@@ -494,8 +523,9 @@ on `K` gives the fixed point, which is unique in `B` because every fixed point i
 
 ### Dependencies
 
-- Mathlib's inner product spaces, convexity, mean value inequality and contraction mapping
-  theorem; Tau Ceti's log-sum-exp bound (5.1). No other layer.
+- §§5.2–5.6 use §5.1; §5.4 uses §5.3 and §5.6 uses §5.5; Tau Ceti's soft maximum (§§5.1–5.2);
+  Mathlib's inner product spaces, convexity, mean value inequality and contraction mapping
+  theorem. No other layer.
 
 ## Scope and ownership
 
@@ -507,20 +537,22 @@ convergence of the iterates, one-step retrieval and the stored-pattern theorem.
 
 Energy descent, convergence under fair schedules and the stability of orthogonal Hebbian patterns
 are already proved, in a different setting, in the published formalization of Cipollina,
-Karatarakis and Wiedijk (*Prior formalization* below), which an implementer may reuse or adapt.
+Karatarakis and Wiedijk (*Prior formalization* below).
 
 Stated by other roadmaps:
 
-- QuantumOptimization 1.1 owns configurations of spins and the Ising energy `ising`; this roadmap
-  copies `spin` and `ising` verbatim, defines the Hopfield energy as the Ising energy with
-  couplings `−W/2` and fields `−θ`, and depends on that roadmap. Its reductions between quadratic
-  pseudo-Boolean functions, Ising energies and cuts are not used.
-- MarkovChainMixing 6.1 owns the Glauber dynamics of a measure on configurations (a site chosen
-  uniformly at random is resampled from its conditional law) and its reversibility, and
-  SimulatedAnnealing 3.1 owns the Gibbs measures `gibbs U β ∝ exp(−βU)` of an energy on a finite
-  set. The stochastic Hopfield network at inverse temperature `β`, with the unit to update chosen
-  uniformly at random, is the Glauber dynamics of the Gibbs measure of the Hopfield energy, so it
-  is not restated; this roadmap depends on neither roadmap.
+- QuantumOptimization 1.1 states configurations of spins and the Ising energy, which are in
+  Tau Ceti as `TauCeti.spin` and `TauCeti.ising`; this roadmap uses them and defines the Hopfield
+  energy as the Ising energy with couplings `−W/2` and fields `−θ`. The reductions of
+  QuantumOptimization between quadratic pseudo-Boolean functions, Ising energies and cuts are not
+  used.
+- MarkovChainMixing 6.1 states the Glauber dynamics of a measure on configurations (a site chosen
+  uniformly at random is resampled from its conditional law) and its reversibility, which are in
+  Tau Ceti as `MeasureTheory.Measure.glauber` and `MeasureTheory.Measure.isReversible_glauber`,
+  and SimulatedAnnealing 3.1 states the Gibbs measures `gibbs U β ∝ exp(−βU)` of an energy on a
+  finite set, Tau Ceti's `TauCeti.gibbs`. The stochastic Hopfield network at inverse temperature
+  `β`, with the unit to update chosen uniformly at random, is the Glauber dynamics of the Gibbs
+  measure of the Hopfield energy, so it is not restated; this roadmap uses neither.
 - PotentialGamesAndPriceOfAnarchy 1.2 owns improvement paths and the finite improvement property
   of finite games (`hasFiniteImprovementProperty_iff`). With the units as players, each with the
   two states as strategies and the energy as its cost, the energy is an exact potential, and for
@@ -549,16 +581,15 @@ rule, the continuous-time continuous Hopfield network, the metastable states of 
 network, attention layers and every algorithm, program and running time.
 
 **Prior formalization.** Binary Hopfield networks were formalized in Lean 4 before this roadmap,
-which should have said so from the start. Its drafting did not use these developments: `spin` and
-`ising` come from QuantumOptimization. Some shapes coincide all the same: the update with
-the keep-on-tie rule and the predicate IsStableState match NeuralNetworks' updateState and
-isFixedPoint, and the trajectory asyncTraj and fairness match HNBM's seqStates and fair.
+independently of it. Some shapes coincide: the update with the keep-on-tie rule and the
+predicate IsStableState match NeuralNetworks' updateState and isFixedPoint, and the trajectory
+asyncTraj and fairness match HNBM's seqStates and fair.
 
 - M. Cipollina, M. Karatarakis and F. Wiedijk, *Formalized Hopfield Networks and Boltzmann
   Machines*, LPAR-26, EPiC Series in Computing 112 (2026), 250–270, doi:10.29007/25fj, and
   arXiv:2512.07766. Its repository, [mkaratarakis/HNBM](https://github.com/mkaratarakis/HNBM)
-  (MIT licence file, Apache-2.0 file headers), was read at commit a9a7755, the commit the paper
-  links to. No file imported by its `HopfieldNet` root contains `sorry` or an axiom. Earlier
+  (MIT licence file, Apache-2.0 file headers), at commit a9a7755, the commit the paper links
+  to. No file imported by its `HopfieldNet` root contains `sorry` or an axiom. Earlier
   versions of the same development are mkaratarakis/HopfieldNet and its fork
   or4nge19/HopfieldNet2.
 - [or4nge19/NeuralNetworks](https://github.com/or4nge19/NeuralNetworks) by M. Cipollina
@@ -599,15 +630,28 @@ Not there: the bound `2ⁿ − 1` of 2.1, the period-two theorem of 3.1 (NeuralN
 synchronous update in `Hopfield/Biased.lean` but proves nothing about it), the alignment margin
 of 4.1 and retrieval within Hamming distance `d ≥ 1` of 4.2, and all of Layer 5. In
 [or4nge19/HopfieldNet](https://github.com/or4nge19/HopfieldNet) (commit b21acdc),
-`Papers/Hopfield82/ContentAddressableMemory.lean` states retrieval from a Hamming ball
+`HopfieldNet/Papers/Hopfield82/ContentAddressableMemory.lean` states retrieval from a Hamming ball
 (error_correction_guarantee) but takes it from a field of the structure it is stated for. For
 Layer 5, or4nge19's [SpinGlass](https://github.com/or4nge19/SpinGlass) (Apache-2.0, commit
-dc1d382) proves the derivative of log-sum-exp and its convexity on `EuclideanSpace ℝ ι`
-(`Common/Mathlib/Analysis/SpecialFunctions/LogSumExp.lean`, hasFDerivAt_logSumExp;
-`LogSumExpConvex.lean`, convexOn_log_sum_exp), steps of 5.2 and 5.3; its `SpinGlass/Hopfield*`
-files treat the Hopfield model of Talagrand's book, which is outside this roadmap. M. Cipollina
-has stated on this pull request that Ramsauer et al. have been formalized, with computable reals,
-in work kept private until publication; that work could not be checked here.
+dc1d382) proves the derivative of log-sum-exp on `EuclideanSpace ℝ ι`
+(`Common/Mathlib/Analysis/SpecialFunctions/LogSumExp.lean`, hasFDerivAt_logSumExp) and its
+convexity on `α → ℝ` (`LogSumExpConvex.lean`, convexOn_log_sum_exp), steps of 5.2 and 5.3; its
+`SpinGlass/Hopfield*` files treat the Hopfield model of Talagrand's book, which is outside this
+roadmap.
+
+Two developments by B. Cassie, whose Lean files contain no `sorry`:
+
+- [velvetmonkey/hopfield-lean](https://github.com/velvetmonkey/hopfield-lean) (MIT, commit
+  38d296f): states are maps `Fin N → ℝ` with values `±1`, the weights are symmetric with zero
+  diagonal, the tie rule is this roadmap's and the threshold is subtracted from the field.
+  `Hopfield/Energy.lean`, energy_strict_descent, is 1.3 in that setting, and
+  `Hopfield/Convergence.lean`, convergence (no infinite sequence of changing updates), is the
+  finiteness part of 2.1.
+- [velvetmonkey/modern-hopfield-lean](https://github.com/velvetmonkey/modern-hopfield-lean) (MIT,
+  commit 1550400): patterns and states in coordinates `Fin N → ℝ`, `β > 0`, at least one pattern
+  and an arbitrary constant in the energy. `ModernHopfield/EnergyDescent.lean`, energy_descent,
+  is `E(f ξ) ≤ E(ξ)`, 5.3 without the quadratic gain, and `ModernHopfield/Convergence.lean`,
+  energy_sequence_converges, is the convergence of the energies in 5.4.
 
 ## Exact supplier contracts
 
@@ -620,8 +664,6 @@ in work kept private until publication; that work could not be checked here.
 - `Mathlib/Analysis/Convex/Jensen.lean`: `ConvexOn.map_sum_le` (Jensen's inequality for finite
   convex combinations); `Mathlib/Analysis/Convex/SpecificFunctions/Basic.lean`: `convexOn_exp`.
   Used in 5.3.
-- `Mathlib/Analysis/SpecialFunctions/Log/Deriv.lean`: `HasFDerivAt.log` (at a point where the
-  argument is nonzero). Used in 5.2.
 - `Mathlib/Analysis/Convex/Topology.lean`: `Set.Finite.isCompact_convexHull` (the convex hull of
   a finite set in a topological vector space over `ℝ` is compact). Used in 5.4 and 5.6.
 - `Mathlib/Topology/Compactness/Compact.lean`: `IsCompact.exists_mapClusterPt` (a sequence in a
@@ -637,16 +679,16 @@ in work kept private until publication; that work could not be checked here.
 
 ### From Tau Ceti
 
-- `TauCeti/Analysis/SpecialFunctions/Log/SumExp.lean`: `Finset.log_sum_exp_eq_add_log_sum_exp_sub`
-  (a finite log-sum-exp is unchanged by shifting every exponent by a constant `c` and adding `c`
-  back) and `Finset.sum_exp_sub_sup'_le_card` (after shifting by the largest exponent the sum of
-  exponentials is at most the number of terms). Used in the energy bound of 5.1.
-
-### From TauCetiRoadmap.QuantumOptimization
-
-- 1.1: `spin x i` (`−1` if `x i` is true, `1` otherwise) and
-  `ising J h x = Σ_i Σ_j J i j · spin x i · spin x j + Σ_i h i · spin x i` on a finite type of
-  variables, copied verbatim. Used throughout Layers 1–4.
+- `TauCeti/Combinatorics/Optimization/QuadraticBinary/Basic.lean`: `TauCeti.spin` (`spin x i`
+  is `−1` if `x i` is true, `1` otherwise) and `TauCeti.ising`
+  (`ising J h x = Σ_i Σ_j J i j · spin x i · spin x j + Σ_i h i · spin x i` on a finite type of
+  variables). Used throughout Layers 1–4.
+- `TauCeti/Analysis/SpecialFunctions/Log/SoftMaximum.lean`: `TauCeti.softMaximum`
+  (`softMaximum β y = log(Σ_j exp(β y_j))/β` for `y` in `EuclideanSpace ℝ ι`, `ι` a finite type);
+  `TauCeti.hasFDerivAt_softMaximum` (for `β ≠ 0`, the derivative at `y` is the sum of the
+  coordinate projections weighted by `exp(β y_j)/Σ_k exp(β y_k)`, for every finite `ι`, empty
+  included); `TauCeti.softMaximum_le_sup'_add_log_card_div` (for nonempty `ι` and `β ≠ 0`,
+  `softMaximum β y ≤ max_j y_j + log(card ι)/β`). Used in 5.1 and 5.2.
 
 ## References
 
@@ -661,8 +703,9 @@ in work kept private until publication; that work could not be checked here.
   solutions to Exercises 42.3 and 42.4, pp. 520–521 (printed page numbers).
 - J. J. Hopfield, *Neural networks and physical systems with emergent collective computational
   abilities*, Proceedings of the National Academy of Sciences 79 (1982), no. 8, 2554–2558,
-  doi:10.1073/pnas.79.8.2554 (bibliographic data from the DOI registry). Named only, not
-  consulted: the attribution of the energy argument in 1.3. Ramsauer et al., p. 2, cite it for
+  doi:10.1073/pnas.79.8.2554 (bibliographic data from the DOI registry). Named only: the
+  attribution of the energy argument in 1.3. Ramsauer et al., p. 2, cite it for
   the binary network.
-- Named only, with no paper consulted: E. Goles and coauthors, for the period-two theorem of 3.1
-  (synchronous threshold networks with symmetric weights).
+- E. Goles and J. Olivos, *Periodic behaviour of generalized threshold functions*, Discrete
+  Mathematics 30 (1980), no. 2, 187–189, doi:10.1016/0012-365X(80)90121-1 (bibliographic data
+  from the DOI registry). Named only: the attribution of the period-two theorem in 3.1.

@@ -1,13 +1,14 @@
 import Mathlib
+import TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic
 
 /-!
 # Hopfield networks: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 headline theorems against the pinned Mathlib, each with `sorry`, together with the definitions
-they need; every definition has a real body. `spin` and `ising` are verbatim copies of the
-definitions of QuantumOptimization 1.1, a roadmap this one depends on and whose Lean file cannot
-be imported. Every headline theorem of the README is statable at the pins and is stated here.
+they need; every definition has a real body. The spins and the Ising energy are Tau Ceti's
+`TauCeti.spin` and `TauCeti.ising`. Every headline theorem of the README is statable at the pins
+and is stated here.
 The README's remaining targets, API lists and Checks are not restated.
 
 Configurations are `x : ι → Bool` with spins `spin x i ∈ {1, −1}`, `spin x i = −1` exactly when
@@ -18,6 +19,7 @@ its state.
 noncomputable section
 
 open Filter Topology Finset
+open TauCeti (spin ising)
 
 namespace TauCetiRoadmap.HopfieldNetworks
 
@@ -26,15 +28,6 @@ namespace TauCetiRoadmap.HopfieldNetworks
 section Classical
 
 variable {ι : Type*} [Fintype ι]
-
-/-- 1.1 (copied verbatim from QuantumOptimization 1.1): the spin of unit `i` in the
-configuration `x`: `−1` if `x i` is true and `1` otherwise. -/
-def spin (x : ι → Bool) (i : ι) : ℝ := if x i then -1 else 1
-
-/-- 1.1 (copied verbatim from QuantumOptimization 1.1): the Ising energy with couplings `J`,
-summed over all ordered pairs, and fields `h`. -/
-def ising (J : Matrix ι ι ℝ) (h : ι → ℝ) (x : ι → Bool) : ℝ :=
-  ∑ i, ∑ j, J i j * spin x i * spin x j + ∑ i, h i * spin x i
 
 /-- 1.1: the local field `h_i(x) = Σ_j W i j · s_j + θ i` of unit `i` in the configuration `x`
 for the weights `W` and the thresholds `θ`. -/
@@ -125,12 +118,12 @@ theorem le_spin_mul_localField_hebb [DecidableEq ι] {p : ℕ} {ξ : Fin p → �
   sorry
 
 /-- 4.2: retrieval. For pairwise orthogonal patterns, zero thresholds and a configuration `x`
-within Hamming distance `d` of `ξ ν`, if `p (2 d + 1) < n` then one synchronous update returns
+within Hamming distance `d` of `ξ ν`, if `p (2 d + 1) ≤ n` then one synchronous update returns
 `ξ ν`, and along every schedule each unit that has been updated agrees with `ξ ν`. -/
 theorem hebb_retrieval [DecidableEq ι] {p : ℕ} {ξ : Fin p → ι → Bool}
     (hξ : Pairwise fun μ ν ↦ ∑ i, spin (ξ μ) i * spin (ξ ν) i = 0) (ν : Fin p)
     (x : ι → Bool) (d : ℕ) (hd : hammingDist x (ξ ν) ≤ d)
-    (hn : p * (2 * d + 1) < Fintype.card ι) :
+    (hn : p * (2 * d + 1) ≤ Fintype.card ι) :
     syncUpdate (hebb ξ) 0 x = ξ ν ∧
       ∀ (u : ℕ → ι) (t : ℕ) (i : ι), (∃ s < t, u s = i) → asyncTraj (hebb ξ) 0 u x t i = ξ ν i :=
   sorry
