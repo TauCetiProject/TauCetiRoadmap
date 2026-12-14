@@ -333,8 +333,8 @@ Tau Ceti `TauCeti/Analysis/Distribution/SchwartzSpace/SingularWeight.lean`,
   Schwartz `φ` and every `x`, the function `p.v. 1/x ∗ φ` of 1.3 has the value
   `∫_0^∞ (φ(x − t) − φ(x + t))/t dt` at `x`, and it is the limit as `ε → 0⁺` of
   `∫_{|x−y| ≥ ε} φ(y)/(x − y) dy`. So the Hilbert transform of a Schwartz function is
-  `H φ = π⁻¹ (p.v. 1/x ∗ φ)`, the odd-difference form of the companion roadmap on the Hilbert
-  transform on the line (Grafakos, (5.1.3) and (5.1.4), p. 314, where `H φ = W₀ ∗ φ`).
+  `H φ = π⁻¹ (p.v. 1/x ∗ φ)`, the odd-difference form of HilbertTransformOnTheLine §1.1
+  (Grafakos, (5.1.3) and (5.1.4), p. 314, where `H φ = W₀ ∗ φ`).
 
 *Proof route.* By definition `p.v. 1/x (φ) = −∫ log |x| φ′(x) dx`. Integration by parts on
 `[ε, ∞)` and `(−∞, −ε]` gives `∫_{|x|≥ε} φ(x)/x dx + log ε (φ(ε) − φ(−ε))`, and the boundary term
@@ -477,7 +477,7 @@ polynomially on `ℝⁿ`.
 - **The theorem** (`exists_dsupport_subset_Icc_fourier_eq_iff`): for `R ≥ 0` and `F` entire, `F`
   restricted to `ℝ` is the transform of a tempered distribution supported in `[−R, R]` if and only
   if `|F(ζ)| ≤ C (1 + |ζ|)^N e^{2πR|Im ζ|}` on `ℂ` for some `C` and `N` (Zayed, Theorem 12.28,
-  p. 253, for `R > 0` in the form of the next bullet).
+  p. 253, for `R > 0` in the form stated at the end of the polynomial case below).
 - **Phragmén–Lindelöf, bounded case** (consumed): an entire `F` of exponential type at most `τ`
   with `|F(x)| ≤ C` on `ℝ` satisfies `|F(ζ)| ≤ C e^{τ|Im ζ|}` on `ℂ`. In Tau Ceti this is
   `TauCeti.PhragmenLindelof.norm_le_mul_exp_abs_im_of_forall_pos_norm_le_exp`;
@@ -634,9 +634,10 @@ Tau Ceti `SchwartzMap.tsum_eq_tsum_dual_fourier`) at `v = 0` for `𝓕 φ` gives
 
 No roadmap on main consumes this roadmap. Its natural consumers are:
 
-- a companion roadmap on the Hilbert transform on the line, whose principal-value transform of a
-  Schwartz function is identified here with convolution by `π⁻¹ p.v. 1/x`
-  (`schwartzConvolution_principalValueInv_apply`, 3.1);
+- HilbertTransformOnTheLine and ConjugateFunctionAndFiniteHilbertTransform, which leave to 3.1 the
+  identification of the principal-value transform of a Schwartz function with convolution by
+  `π⁻¹ p.v. 1/x` (`schwartzConvolution_principalValueInv_apply`), and RadonTransform, which leaves
+  to 2.3 the Riesz family; none of the three uses them in a route;
 - roadmaps on Riesz potentials and fractional Laplacians of complex order on `ℝⁿ`, through the
   Riesz family of 2.3.
 
@@ -671,16 +672,23 @@ this roadmap.
   (`TauCeti/Analysis/Distribution/WaveFrontSet/`) gives the real-variable half of 4.1.
 - The Fourier transform of `|x|^{α−n}` for real `0 < α < n`, in weak form on Schwartz functions, is
   RieszPotentialTheory §1.2; 2.3 continues it to the Riesz family for every complex `z`. The
-  Riesz distributions of Lorentzian geometry (the roadmap of the pull request *Add
-  WaveEquationsOnLorentzianManifolds roadmap …*) and the Riesz distributions on symmetric cones
-  (the roadmap of the pull request *Add roadmap: Special Functions of Matrix Argument: Riesz
-  Distributions and Fractional Integrals*) are different objects with the same name.
+  Riesz distributions of Lorentzian geometry (WaveEquationsOnLorentzianManifolds) and the Riesz
+  distributions on symmetric cones (RieszDistributionsAndFractionalIntegralsOnMatrixCones) are
+  different objects with the same name.
+- Homogeneous distributions of complex degree on compactly supported tests, with the convention
+  `u(φ(λ ·)) = λ^{−n−a} u(φ)` (the convention of 2.2), and the meromorphic family `t₊^ν` on the
+  line with its residues `(−1)^k δ^{(k)}/k!` at `ν = −1 − k`, are
+  [RelativisticQuantumFieldTheory](../RelativisticQuantumFieldTheory/README.md) §6.7. The Fourier
+  quadratic form of the planar kernel `|z|^{−2+2s}`, whose constant is that of the *Powers* bullet
+  of 2.3 at `n = 2`, `α = 2 − 2s`, is [NoncompactQuantumSymmetry][nqs] M4.Riesz. Their carriers
+  are compactly supported tests and a planar quadratic form; 2.2 and 2.3 work with tempered
+  distributions on `V`, and nothing is owned twice.
 - The Hilbert transform as an operator, with symbol `−i sgn ξ` on inverse transforms of `L¹`, is
   HilbertTransformAndLittlewoodPaleyTheory §2.2. In Tau Ceti, the Riesz transform
   in dimension one is the Hilbert transform on `L²(ℝ)`, with symbol
   `−i sgn ξ`, the isometry property and the kernel `1/(πx)`
   (`TauCeti/Analysis/Fourier/RieszTransform/Hilbert.lean`). The principal-value transform on the
-  line, with its `Lᵖ` theory, belongs to a companion roadmap on the Hilbert transform on the line.
+  line, with its `Lᵖ` theory, is HilbertTransformOnTheLine (Layers 1 and 3).
   Layer 3 owns the distribution `p.v. 1/x`, its transform and the identity
   `H φ = π⁻¹ (p.v. 1/x ∗ φ)` for Schwartz `φ`.
 - The `L²` Paley–Wiener theorems on the line, for a half-line (Hardy space) and for a finite
@@ -799,8 +807,10 @@ this roadmap.
   distributions `W_Ω` of Grafakos, (2.4.12), p. 140) and the smoothness of the transform of a
   homogeneous function smooth away from the origin (Grafakos, Propositions 2.4.7 and 2.4.8,
   pp. 140–141); they are the kernels of the Calderón–Zygmund theory.
-- The distributions `x₊^λ` on the line, with their poles at the negative integers and the
-  normalized family `x₊^λ/Γ(λ + 1)`; 2.3 treats only the radial powers `|x|^z`.
+- The distributions `x₊^λ` on the line as tempered distributions, with their poles at the negative
+  integers and the normalized family `x₊^λ/Γ(λ + 1)`; 2.3 treats only the radial powers `|x|^z`.
+  On compactly supported tests the family `t₊^ν` and its residues are
+  [RelativisticQuantumFieldTheory](../RelativisticQuantumFieldTheory/README.md) §6.7.
 - Poisson summation for measures that are not lattice combs (quasicrystals and Fourier
   quasicrystals).
 
@@ -840,3 +850,4 @@ The locators refer to these editions; page numbers are printed page numbers.
 - A. I. Zayed, *Handbook of Function and Generalized Function Transformations*, CRC Press, 1996.
 
 [dirac]: ../DiracScatteringAndNonlinearFourierTransform/README.md
+[nqs]: ../NoncompactQuantumSymmetry/README.md

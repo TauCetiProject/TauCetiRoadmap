@@ -32,10 +32,9 @@ The headline theorems are `fourier_translate`, `fourier_smulLeftCLM_exp_inner`,
 `hasTemperateGrowth_latticeMeasure`, `diracComb_apply` and `fourier_diracComb`; each has a `sorry`
 proof. The definitions `dilationEquiv`, `translate`, `reflect`, `dilate`, `IsHomogeneous`,
 `HasExponentialTypeLE`, `ofIntegrableWeighted`, `rieszFun`, `rieszDistribution`,
-`principalValueInv`, `latticeMeasure` and `diracComb` are owned here and complete; the first six,
-with the temperate-growth lemmas they use, are copied from lean-SFIT (`SFIT/Fourier/Basic/`). The
+`principalValueInv`, `latticeMeasure` and `diracComb` are owned here and complete. The
 lemmas `reflect_eq`, `dilate_eq`, `ofIntegrableWeighted_apply` and
-`norm_le_mul_exp_of_hasExponentialTypeLE_of_bounded` are proved here, to be moved as they stand;
+`norm_le_mul_exp_of_hasExponentialTypeLE_of_bounded` are proved;
 the first two identify `reflect` and `dilate` with Tau Ceti's pullbacks along linear equivalences,
 whose Fourier rules (`TemperedDistribution.fourier_compCLMOfContinuousLinearEquiv` and
 `TemperedDistribution.fourier_compCLMOfContinuousLinearEquiv_eq_smul`) the README consumes as the
@@ -70,28 +69,23 @@ section Operations
 
 variable {V F : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- Subtraction of a fixed vector has temperate growth. Copied from
-`SFIT/Fourier/Basic/Distribution.lean`. -/
+/-- Subtraction of a fixed vector has temperate growth. -/
 theorem hasTemperateGrowth_sub_const (y : V) : (fun x : V => x - y).HasTemperateGrowth :=
   (ContinuousLinearMap.id ℝ V).hasTemperateGrowth.sub (.const y)
 
-/-- Translation by a fixed vector has temperate growth. Copied from
-`SFIT/Fourier/Basic/Distribution.lean`. -/
+/-- Translation by a fixed vector has temperate growth. -/
 theorem hasTemperateGrowth_add_const (y : V) : (fun x : V => x + y).HasTemperateGrowth :=
   (ContinuousLinearMap.id ℝ V).hasTemperateGrowth.add (.const y)
 
-/-- Reflection through the origin has temperate growth. Copied from
-`SFIT/Fourier/Basic/Distribution.lean`. -/
+/-- Reflection through the origin has temperate growth. -/
 theorem hasTemperateGrowth_neg : (fun x : V => -x).HasTemperateGrowth :=
   (-ContinuousLinearMap.id ℝ V).hasTemperateGrowth
 
-/-- Scalar dilation has temperate growth, including at scale zero. Copied from
-`SFIT/Fourier/Basic/Distribution.lean`. -/
+/-- Scalar dilation has temperate growth, including at scale zero. -/
 theorem hasTemperateGrowth_const_smul (a : ℝ) : (fun x : V => a • x).HasTemperateGrowth :=
   (a • ContinuousLinearMap.id ℝ V).hasTemperateGrowth
 
-/-- The dilation `x ↦ a x` of `V` as a bijection, for `a ≠ 0` (README §1.1). Copied from
-`SFIT/Fourier/Basic/Distribution.lean`. -/
+/-- The dilation `x ↦ a x` of `V` as a bijection, for `a ≠ 0` (README §1.1). -/
 def dilationEquiv {a : ℝ} (ha : a ≠ 0) : V ≃ V :=
   (LinearEquiv.smulOfNeZero ℝ V a ha).toEquiv
 
@@ -100,27 +94,25 @@ variable [AddCommGroup F] [Module ℂ F] [TopologicalSpace F] [IsTopologicalAddG
 
 variable (F) in
 /-- **Translation of tempered distributions** `τ_y u = u(· − y)` (README §1.1), the pullback along
-`x ↦ x − y`: `(τ_y u)(φ) = u(φ(· + y))`. Copied from `SFIT/Fourier/Basic/Distribution.lean`. -/
+`x ↦ x − y`: `(τ_y u)(φ) = u(φ(· + y))`. -/
 def translate (y : V) : 𝓢'(V, F) →L[ℂ] 𝓢'(V, F) :=
   TemperedDistribution.compCLM F (Equiv.subRight y) (hasTemperateGrowth_sub_const y)
     (hasTemperateGrowth_add_const y)
 
 variable (F) in
 /-- **Reflection of tempered distributions** `ũ = u(−·)` (README §1.1), the pullback along
-`x ↦ −x`. Copied from `SFIT/Fourier/Basic/Distribution.lean`. -/
+`x ↦ −x`. -/
 def reflect : 𝓢'(V, F) →L[ℂ] 𝓢'(V, F) :=
   TemperedDistribution.compCLM F (Equiv.neg V) hasTemperateGrowth_neg hasTemperateGrowth_neg
 
 variable (F) in
 /-- **Dilation of tempered distributions** `u ↦ u(a ·)` for real `a ≠ 0` (README §1.1), the
-pullback along `x ↦ a x`: `u(a ·)(φ) = |a|^{−n} u(φ(a⁻¹ ·))`, `n = dim V`. Copied from
-`SFIT/Fourier/Basic/Distribution.lean`. -/
+pullback along `x ↦ a x`: `u(a ·)(φ) = |a|^{−n} u(φ(a⁻¹ ·))`, `n = dim V`. -/
 def dilate {a : ℝ} (ha : a ≠ 0) : 𝓢'(V, F) →L[ℂ] 𝓢'(V, F) :=
   TemperedDistribution.compCLM F (dilationEquiv ha) (hasTemperateGrowth_const_smul a)
     (hasTemperateGrowth_const_smul a⁻¹)
 
-/-- **Homogeneity of degree `γ`** (README §2.2): `u(a ·) = a^γ u` for every `a > 0`. Copied from
-`SFIT/Fourier/Basic/Distribution.lean`. -/
+/-- **Homogeneity of degree `γ`** (README §2.2): `u(a ·) = a^γ u` for every `a > 0`. -/
 def IsHomogeneous (u : 𝓢'(V, F)) (γ : ℂ) : Prop :=
   ∀ (a : ℝ) (ha : 0 < a), dilate F ha.ne' u = ((a : ℂ) ^ γ) • u
 
@@ -149,16 +141,14 @@ theorem fourier_smulLeftCLM_exp_inner (y : V) (u : 𝓢'(V, F)) :
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 /-- `reflect` is Tau Ceti's pullback along the linear isometry `x ↦ −x` (README §1.2), so its
-Fourier rule is `TemperedDistribution.fourier_compCLMOfContinuousLinearEquiv`. Proved here; to be
-moved as it stands. -/
+Fourier rule is `TemperedDistribution.fourier_compCLMOfContinuousLinearEquiv`. -/
 theorem reflect_eq : reflect F = compCLMOfContinuousLinearEquiv F
     (LinearIsometryEquiv.neg ℝ (E := V)).toContinuousLinearEquiv := by
   rw [← compCLM_toEquiv]; rfl
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
 /-- `dilate` is Tau Ceti's pullback along the linear equivalence `x ↦ a x` (README §1.2), so its
-Fourier rule is `TemperedDistribution.fourier_compCLMOfContinuousLinearEquiv_eq_smul`. Proved here;
-to be moved as it stands. -/
+Fourier rule is `TemperedDistribution.fourier_compCLMOfContinuousLinearEquiv_eq_smul`. -/
 theorem dilate_eq {a : ℝ} (ha : a ≠ 0) : dilate F ha = compCLMOfContinuousLinearEquiv F
     (ContinuousLinearEquiv.smulLeft (Units.mk0 a ha) : V ≃L[ℝ] V) := by
   rw [← compCLM_toEquiv]; rfl
@@ -200,7 +190,7 @@ def ofIntegrableWeighted (g : V → F) (k : ℕ) : 𝓢'(V, F) :=
   else 0
 
 /-- **Pairing** (README §2.1): if `(1 + |x|²)^{−k} g` is integrable, the distribution
-`ofIntegrableWeighted g k` acts by `φ ↦ ∫ φ(x) g(x) dx`. Proved here; to be moved as it stands. -/
+`ofIntegrableWeighted g k` acts by `φ ↦ ∫ φ(x) g(x) dx`. -/
 theorem ofIntegrableWeighted_apply {g : V → F} {k : ℕ}
     (hg : Integrable (fun x => ((1 + ‖x‖ ^ 2) ^ k)⁻¹ • g x)) (φ : 𝓢(V, ℂ)) :
     ofIntegrableWeighted g k φ = ∫ x, φ x • g x := by
@@ -359,14 +349,14 @@ theorem exists_differentiable_fourier_of_isCompact_dsupport {ι : Type*} [Fintyp
 /-! ### 4.2 The Paley–Wiener–Schwartz theorem on the line -/
 
 /-- **Exponential type at most `τ`** (README §4.2): for every `ε > 0` there is `C` with
-`‖F z‖ ≤ C e^{(τ + ε)|z|}` for all `z`. Copied from `SFIT/Fourier/Basic/ExponentialType.lean`. -/
+`‖F z‖ ≤ C e^{(τ + ε)|z|}` for all `z`. -/
 def HasExponentialTypeLE {E : Type*} [NormedAddCommGroup E] (F : ℂ → E) (τ : ℝ) : Prop :=
   ∀ ε > 0, ∃ C : ℝ, ∀ z : ℂ, ‖F z‖ ≤ C * Real.exp ((τ + ε) * ‖z‖)
 
 /-- **The bounded case** (README §4.2): an entire function of exponential type at most `τ` that is
 bounded by `C` on `ℝ` satisfies `|F(ζ)| ≤ C e^{τ|Im ζ|}`. This is Tau Ceti's
 `TauCeti.PhragmenLindelof.norm_le_mul_exp_abs_im_of_forall_pos_norm_le_exp` in the notation of
-`HasExponentialTypeLE`. Proved here; to be moved as it stands. -/
+`HasExponentialTypeLE`. -/
 theorem norm_le_mul_exp_of_hasExponentialTypeLE_of_bounded {τ C : ℝ} {F : ℂ → ℂ}
     (hF : Differentiable ℂ F) (hτ : HasExponentialTypeLE F τ) (hC : ∀ x : ℝ, ‖F x‖ ≤ C) (z : ℂ) :
     ‖F z‖ ≤ C * Real.exp (τ * |z.im|) :=
