@@ -22,6 +22,7 @@ The headline theorems are `integrableOn_inv_sub_smul_of_memLp`,
 `hasHilbertTransformAt_iff_of_even`, `hasHilbertTransformAt_iff_of_odd`,
 `exists_mul_volume_lt_maximalHilbertTransform_le`, `ae_hasHilbertTransformAt_of_integrable`,
 `hilbertTransform_ae_eq_rieszTransform`, `im_upperHalfPlaneSchwarzIntegralFunNormalized`,
+`convolution_eq_integral_fourier_mul_fourier`, `fourier_mul_eq_integral_fourier_mul_fourier`,
 `tendsto_eLpNorm_conjugatePoisson_sub_hilbertTruncated`,
 `ae_tendsto_conjugatePoisson_hilbertTransform`, `hasHilbertTransformAt_cauchyPDFReal`,
 `fourier_conjugatePoissonKernel`, `hasHilbertTransformAt_abs_rpow_neg`,
@@ -41,9 +42,11 @@ The prose headlines of the README, and why each is prose: the Schwartz case of 1
 of order one); weak type `(1, 1)` of `H` (`|H f| ≤ H^* f`); the `L²` multiplier, isometry, square
 and adjoint (Tau Ceti lemmas read through `hilbertTransform_ae_eq_rieszTransform`); holomorphy and
 real part of the Cauchy integral for `p > 1` (Tau Ceti's Schwarz integral plus a constant); the
-boundary values and the conjugate semigroup (one step from 2.1); the elementary bounds `2p` and
-`2p/(p - 1)` (inequalities for `pichoridesConstant`); Parseval's formula (skew-symmetry and
-inversion); the infinite multiplicity of `±i` (the eigenbasis); the reflection refinement of the
+boundary values and the conjugate semigroup (one step each from the other statements of 2.1); the
+elementary bounds `2p` and `2p/(p - 1)` (inequalities for `pichoridesConstant`); Parseval's formula
+(skew-symmetry and inversion); the infinite multiplicity of `±i` (the eigenbasis); the symbol of an
+operator commuting with translations (a step of the route to
+`exists_eq_add_hilbertTransform_of_commute`, stated for that use); the reflection refinement of the
 uniqueness theorem and the product of eigenfunctions (one line each). The consumed bullets (M.
 Riesz's theorem, `Lᵖ` convergence and almost everywhere existence for `p > 1`; the `L¹` and `L^∞`
 endpoints; the holomorphic-extension condition; the Riesz projections) are not stated here.
@@ -191,6 +194,26 @@ theorem fourier_conjugatePoissonKernel {y : ℝ≥0} (hy : 0 < y) :
         fun ξ => -I * Real.sign ξ * cexp (-(2 * π * y * |ξ|)) := by
   sorry
 
+/-- **The convolution of two `L²` functions on the Fourier side** (README §2.1): for
+`f, g ∈ L²`, `(f ∗ g)(x) = ∫ 𝓕 f(ξ) 𝓕 g(ξ) e^{2πixξ} dξ` at every `x`, with `𝓕` the unitary
+transform on `L²`. -/
+theorem convolution_eq_integral_fourier_mul_fourier {f g : ℝ → ℂ} (hf : MemLp f 2)
+    (hg : MemLp g 2) (x : ℝ) :
+    ∫ t, f t * g (x - t) =
+      ∫ ξ, Lp.fourierTransformₗᵢ ℝ ℂ (hf.toLp f) ξ * Lp.fourierTransformₗᵢ ℝ ℂ (hg.toLp g) ξ *
+        cexp (2 * π * I * x * ξ) := by
+  sorry
+
+/-- **The transform of a product of two `L²` functions** (README §2.1): for `f, g ∈ L²`, the
+integral transform of the integrable `f g` is `𝓕(f g)(ξ) = ∫ 𝓕 f(η) 𝓕 g(ξ - η) dη` at every `ξ`,
+with `𝓕 f`, `𝓕 g` the unitary transforms on `L²`. -/
+theorem fourier_mul_eq_integral_fourier_mul_fourier {f g : ℝ → ℂ} (hf : MemLp f 2)
+    (hg : MemLp g 2) (ξ : ℝ) :
+    𝓕 (fun x => f x * g x) ξ =
+      ∫ η, Lp.fourierTransformₗᵢ ℝ ℂ (hf.toLp f) η *
+        Lp.fourierTransformₗᵢ ℝ ℂ (hg.toLp g) (ξ - η) := by
+  sorry
+
 /-! ## Layer 3: `Lᵖ` theory -/
 
 /-! ### 3.1 M. Riesz's theorem with Pichorides' constant -/
@@ -327,9 +350,8 @@ theorem exists_eq_add_hilbertTransform_of_commute {p : ℝ≥0∞} [Fact (1 ≤ 
 
 /-! ### 5.2 Moments and convolution -/
 
-/-- **The moment formula** (README §5.2). -/
-theorem HasHilbertTransformAt.pow_mul {f : ℝ → ℂ} {p : ℝ≥0∞} (hp : 1 ≤ p) (hp' : p ≠ ∞)
-    {n : ℕ} (hfn : MemLp (fun t : ℝ => (t : ℂ) ^ n * f t) p)
+/-- **The moment formula** (README §5.2): no integrability of `t^n f` itself is assumed. -/
+theorem HasHilbertTransformAt.pow_mul {f : ℝ → ℂ} {n : ℕ}
     (hmom : ∀ m < n, Integrable fun t : ℝ => (t : ℂ) ^ m * f t) {x : ℝ} {L : ℂ}
     (h : HasHilbertTransformAt f L x) :
     HasHilbertTransformAt (fun t : ℝ => (t : ℂ) ^ n * f t)
@@ -384,5 +406,6 @@ theorem hasHilbertTransformAt_mul_hilbertTransform (f : 𝓢(ℝ, ℝ)) (x : ℝ
 #check @TauCeti.not_exists_eLpNorm_top_rieszTransform_real_le
 #check @TauCeti.HasStandardKernel.exists_mul_volume_lt_enorm_le
 #check @TauCeti.hasStandardKernel_rieszTransform
+#check @TauCeti.coeFn_fourier_convolutionLp
 
 end TauCetiRoadmap.HilbertTransformOnTheLine

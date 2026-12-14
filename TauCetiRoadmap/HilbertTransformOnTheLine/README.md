@@ -27,14 +27,14 @@ as the scalar case of the UMD theory, and the symbol of the principal value from
 
 ## How to read the build
 
-Layer 1 is the principal value: the truncations, existence at Hölder points (1.1), the affine
-rules and parity (1.2), the maximal truncation with almost everywhere existence and the consumed
-`Lᵖ` theory of M. Riesz (1.3), and the bridge to Tau Ceti's `L²` operator (1.4). Layer 2 is the
-Cauchy integral of an `Lᵖ` function and the Poisson and conjugate Poisson kernels (2.1). Layer 3
-is the `Lᵖ` theory: Pichorides' constant (3.1), duality, inversion and the maximal inequality
-(3.2), the distribution of `H 1_E` (3.3) and Kober's theorem (3.4). Layer 4 is conjugate pairs
-(4.1) and the eigenbasis and spectrum (4.2). Layer 5 is the algebra: uniqueness under
-translations and dilations (5.1), moments and convolution (5.2), and the product identities
+Layer 1 is the principal value: the truncations, existence at Hölder points (1.1), the affine rules
+and parity (1.2), the maximal truncation with almost everywhere existence and the consumed `Lᵖ`
+theory of M. Riesz (1.3), and the bridge to Tau Ceti's `L²` operator (1.4). Layer 2 is the Cauchy
+integral of an `Lᵖ` function, the Poisson and conjugate Poisson kernels and the convolution theorems
+on `L²` (2.1). Layer 3 is the `Lᵖ` theory: Pichorides' constant (3.1), duality, inversion and the
+maximal inequality (3.2), the distribution of `H 1_E` (3.3) and Kober's theorem (3.4). Layer 4 is
+conjugate pairs (4.1) and the eigenbasis and spectrum (4.2). Layer 5 is the algebra: uniqueness
+under translations and dilations (5.1), moments and convolution (5.2), and the product identities
 (5.3).
 
 The layers are in build order: each layer needs only earlier layers and the suppliers. Within
@@ -240,12 +240,18 @@ Define `conjugatePoissonKernel y x = π⁻¹ x/(x² + y²)` (Grafakos (5.1.17), 
   `ae_tendsto_conjugatePoisson_hilbertTransform`). For real `f ∈ Lᵖ`, `1 ≤ p < ∞`,
   `f ∗ Q_y − H^{(y)} f → 0` in `Lᵖ` as `y → 0⁺`; for complex `f ∈ Lᵖ`, `f ∗ Q_y → H f` almost
   everywhere (Grafakos, Theorem 5.1.5, p. 318). Route: `Q_y − (π x)⁻¹ 1_{|x| > y}` is
-  `y⁻¹ ψ(x/y)` for an integrable `ψ` of integral `0`, dominated by a radially decreasing
-  integrable function; the approximate-identity theorem gives `Lᵖ` and almost everywhere
-  convergence to `0`, and 1.3 gives the almost everywhere limit of the truncations (for
+  `y⁻¹ ψ(x/y)` with `ψ(x) = π⁻¹ (x/(x² + 1) − x⁻¹ 1_{|x| > 1})`, which is odd, so of integral
+  `0`, and satisfies `|ψ| ≤ Φ` for the integrable radially decreasing
+  `Φ(x) = π⁻¹ min(1/2, |x|⁻³)`. The `Lᵖ` mollification theorem of
+  [BochnerSpaces](../BochnerSpaces/README.md) §5.2, which allows kernels of arbitrary support and
+  sign, gives the `Lᵖ` convergence to `(∫ ψ) f = 0`; the approximate-identity theorem of
+  [OperatorsOnBochnerSpaces](../OperatorsOnBochnerSpaces/README.md) §5.1 for kernels with such a
+  majorant gives convergence to `0` at every Lebesgue point of `f`, where the maximal function of
+  `f ∈ Lᵖ` is finite; and 1.3 gives the almost everywhere limit of the truncations (for
   `1 < p < ∞`, the consumed bullet there).
-- **Boundary values.** With the Poisson approximate identity, `P_y ∗ f + i Q_y ∗ f → f + i H f`
-  almost everywhere; one line from the previous bullet.
+- **Boundary values.** `P_y ∗ f + i Q_y ∗ f → f + i H f` almost everywhere: OperatorsOnBochnerSpaces
+  §5.1 applied to `P_y(x) = y⁻¹ P_1(x/y)`, itself radially decreasing and of integral `1`, and the
+  previous bullet; one line.
 - **`H P_y = Q_y`** (`hasHilbertTransformAt_cauchyPDFReal`), at every point (Grafakos,
   Exercise 5.1.8, p. 331). Route: residues, or the partial fractions
   `y/((x − t)(t² + y²))`.
@@ -253,13 +259,26 @@ Define `conjugatePoissonKernel y x = π⁻¹ x/(x² + y²)` (Grafakos (5.1.17), 
   `𝓕 Q_y = −i sign ξ e^{−2πy|ξ|}` almost everywhere (Grafakos, Exercise 5.1.8, p. 331): the
   bridge 1.4 applied to `H P_y = Q_y`, with `𝓕 P_y = e^{−2πy|ξ|}` from Tau Ceti's module
   `Complex/UpperHalfPlane/Poisson/Fourier`.
-- **Semigroup.** `Q_y ∗ P_s = Q_{y+s}` and `Q_y ∗ Q_s = −P_{y+s}`: the products of the Fourier
-  transforms, `e^{−2π(y+s)|ξ|}` times `−i sign ξ` and `(−i sign ξ)²`, and Mathlib's convolution
-  theorem.
+- **Convolution theorems on `L²`** (`convolution_eq_integral_fourier_mul_fourier`,
+  `fourier_mul_eq_integral_fourier_mul_fourier`). For `f, g ∈ L²(ℝ; ℂ)`, with `𝓕` the unitary
+  transform on `L²`: `(f ∗ g)(x) = ∫ 𝓕 f(ξ) 𝓕 g(ξ) e^{2πixξ} dξ` at every `x`, and
+  `𝓕(f g)(ξ) = ∫ 𝓕 f(η) 𝓕 g(ξ − η) dη` at every `ξ`, the integral transform of the integrable
+  `f g` on the left. Route: each side is an inner product in `L²`, `⟨f, conj g(x − ·)⟩` and
+  `⟨f, conj g · e^{2πiξ·}⟩`, and Plancherel's theorem (`Lp.fourierTransformₗᵢ` is unitary)
+  carries it to the Fourier side, where translation and modulation exchange roles. Mathlib's
+  convolution theorem assumes both factors integrable; for an integrable real kernel and an `L²`
+  function the identity `𝓕(k ∗ f) = 𝓕 k · 𝓕 f` is Tau Ceti's
+  `TauCeti.coeFn_fourier_convolutionLp`.
+- **Semigroup.** `Q_y ∗ P_s = Q_{y+s}` and `Q_y ∗ Q_s = −P_{y+s}` at every point, for `y, s > 0`:
+  the first convolution theorem above with the products of the transforms,
+  `e^{−2π(y+s)|ξ|}` times `−i sign ξ` and `(−i sign ξ)²`, and Fourier inversion of
+  `e^{−2π(y+s)|ξ|}`.
 
-*Needs:* 1.1–1.4; Tau Ceti `Complex/UpperHalfPlane/Poisson/Function` (Schwarz integral) and
-`Complex/UpperHalfPlane/Poisson/Fourier`; Mathlib's approximate identities and
-`ProbabilityTheory.cauchyPDFReal`.
+*Needs:* 1.1–1.4; [BochnerSpaces](../BochnerSpaces/README.md) §5.2;
+[OperatorsOnBochnerSpaces](../OperatorsOnBochnerSpaces/README.md) §5.1; Tau Ceti
+`Complex/UpperHalfPlane/Poisson/Function` (Schwarz integral),
+`Complex/UpperHalfPlane/Poisson/Fourier` and `Fourier/L2Multiplier/Basic`; Mathlib's
+`Lp.fourierTransformₗᵢ` and `ProbabilityTheory.cauchyPDFReal`.
 
 **Checks.**
 
@@ -268,6 +287,11 @@ Define `conjugatePoissonKernel y x = π⁻¹ x/(x² + y²)` (Grafakos (5.1.17), 
 - `Q_y` at `y = 0` is the Hilbert kernel `1/(πx)`, and `conjugatePoissonKernel y 0 = 0`.
 - *Negative control.* The kernel of the opposite convention, `−Q_y`, gives `−0.1273240` at
   `x = 2`, against the quadrature value `0.1273240` of `H P_1 (2)`.
+- Semigroup at `x = 0.7` by quadrature of the convolutions: `(Q_1 ∗ Q_1)(0.7) = −0.1417861`,
+  which is `−P_2(0.7)` and the Fourier-side integral `−2 ∫_0^∞ e^{−4πξ} cos(1.4πξ) dξ`; and
+  `(Q_1 ∗ P_1)(0.7) = 0.0496251 = Q_2(0.7)`.
+- *Negative control (symbol squared).* Dropping the factor `(−i sign ξ)² = −1` in the first
+  convolution theorem gives `Q_1 ∗ Q_1 = P_2`, `+0.1417861` at `x = 0.7`.
 
 ## Layer 3: `Lᵖ` theory
 
@@ -347,9 +371,12 @@ density with M. Riesz's theorem (1.3) and Hölder's inequality.
   `C` with `‖H^* f‖_p ≤ C max(p, (p − 1)^{−2}) ‖f‖_p` for `1 < p < ∞` (Grafakos,
   Theorem 5.1.12, p. 323). Route: by the previous bullet and the comparison of `f ∗ Q_ε` with
   `H^{(ε)} f` (Grafakos (5.1.35), p. 323), `H^* f` is bounded by maximal functions of `H f` and
-  `f`; then 3.1 and the Hardy–Littlewood maximal inequality.
+  `f`: the bound `sup_ε ∫ |φ_ε(y)| |g(x − y)| dy ≤ ‖Φ‖₁ M g(x)` of OperatorsOnBochnerSpaces §5.1,
+  applied to `P_1` and to the kernel `ψ` of 2.1 with their majorants; then 3.1 and the
+  Hardy–Littlewood maximal inequality.
 
-*Needs:* 1.3, 1.4, 2.1, 3.1; the Hardy–Littlewood maximal inequality of
+*Needs:* 1.3, 1.4, 2.1, 3.1; [OperatorsOnBochnerSpaces](../OperatorsOnBochnerSpaces/README.md)
+§5.1; the Hardy–Littlewood maximal inequality of
 [RealVariableHarmonicAnalysis](../RealVariableHarmonicAnalysis/README.md) §1.2.
 
 **Checks.**
@@ -408,9 +435,8 @@ density with M. Riesz's theorem (1.3) and Hölder's inequality.
 - `f = P_1 − P_2` has mean `0`, and `H f = Q_1 − Q_2` is integrable: `∫ |Q_1 − Q_2| = 0.4412712`.
 - Pitt's `f` has mean `0`: `∫_0^{1/2} dx/(x log² x) = 1/log 2` exactly, and the constant part
   contributes `−(2/log 2)(1/2)`.
-- *Negative control.* `1_{[0,1]}` is integrable with mean `1`; its transform decays like
-  `1/(πx)` (1.4) and is not integrable, so the conclusion `∫ f = 0` cannot be dropped from the
-  hypotheses' consequences.
+- `1_{[0,1]}` is integrable with mean `1`, and its transform decays like `1/(πx)` (1.4) and is
+  not integrable, as Kober's theorem requires of a function of non-zero mean.
 
 ## Layer 4: conjugate pairs and eigenfunctions
 
@@ -457,8 +483,8 @@ Let `φ_n(x) = (1 + ix)^n/(1 − ix)^{n+1}`, `n ∈ ℤ` (King (4.328)–(4.344)
 - **Eigenfunctions** (`hasHilbertTransformAt_cayley`). `H φ_n = −i φ_n` for `n ≥ 0` and
   `H φ_n = i φ_n` for `n < 0`, at every point. Route: `φ_n` for `n ≥ 0` is the boundary value of
   `(1 + iz)^n/(1 − iz)^{n+1}`, holomorphic in the upper half-plane with decay `|z|^{−1}`, so 4.1
-  applies pointwise through partial fractions in `1/(x + i)`; `φ_{−n−1} = \overline{φ_n}`
-  conjugates the eigenvalue.
+  applies pointwise through partial fractions in `1/(x + i)`; `φ_{−n−1} = conj φ_n` conjugates
+  the eigenvalue.
 - **Basis** (`exists_orthonormal_cayley`). The functions `π^{−1/2} φ_n` form a Hilbert basis of
   `L²(ℝ)` (King, p. 197, after Higgins). Route: the Cayley transform `x ↦ (x − i)/(x + i)`
   carries `L²(ℝ, dx/(π(1 + x²)))` unitarily onto `L²` of the circle and `φ_n` to
@@ -485,21 +511,36 @@ Let `φ_n(x) = (1 + ix)^n/(1 − ix)^{n+1}`, `n ∈ ℤ` (King (4.328)–(4.344)
 
 ### 5.1 Operators commuting with translations and dilations
 
+- **Operators commuting with translations are multipliers.** A bounded operator `T` on `Lᵖ(ℝ)`,
+  `1 < p < ∞`, that commutes with translations has a symbol `m ∈ L^∞` with `‖m‖_∞ ≤ ‖T‖` such
+  that for every `f ∈ L² ∩ Lᵖ`, `T f ∈ L²` and `𝓕(T f) = m · 𝓕 f` almost everywhere (Grafakos,
+  Theorem 2.5.2, p. 146, and Theorem 2.5.10, p. 154, in dimension one). Route: `T` commutes with
+  convolution by integrable functions (an `Lᵖ`-valued Bochner integral of translates). For
+  Schwartz `f, g`, `∫ T f · g = ∫ f · R T R g` with `R` the reflection, since both are the value at
+  `0` of the continuous function `T f ∗ R g = f ∗ T(R g)`; so `T` is bounded on Schwartz functions
+  in the `L^{p'}` norm with the same constant, and the Riesz–Thorin theorem of Tau Ceti (module
+  `Normed/Interpolation/ComplexMethod/RieszThorin`, at `θ = 1/2`) gives
+  `‖T f‖₂ ≤ ‖T‖ ‖f‖₂`. With a real Gaussian `γ` and real Schwartz `φ`,
+  `T(φ ∗ γ) = (T φ) ∗ γ = φ ∗ T γ`, and `TauCeti.coeFn_fourier_convolutionLp` turns this into
+  `𝓕(T φ) 𝓕 γ = 𝓕 φ 𝓕(T γ)`, which extends to complex `φ` by linearity; so
+  `m = 𝓕(T γ)/𝓕 γ`, and `‖m 𝓕 φ‖₂ ≤ ‖T‖ ‖𝓕 φ‖₂` for all Schwartz `φ` gives `‖m‖_∞ ≤ ‖T‖`.
 - **Uniqueness** (`exists_eq_add_hilbertTransform_of_commute`). A bounded operator `T` on `Lᵖ`,
   `1 < p < ∞`, that commutes with translations and positive dilations is `c I + d H` for
-  constants `c, d` (King (4.82), p. 157). Route:
-  `T` commutes with translations, so it is convolution with a tempered distribution whose Fourier
-  transform `m` is bounded (Grafakos, Theorem 2.5.2, p. 146, and Theorem 2.5.10, p. 154);
-  dilation invariance makes `m` homogeneous of degree `0`, so constant on each half-line.
+  constants `c, d` (King (4.82), p. 157). Route: by the previous bullet `T` is the multiplier
+  with a bounded symbol `m` on `L² ∩ Lᵖ`; dilation invariance makes `m` homogeneous of degree
+  `0`, so constant on each half-line, and `T = c I + d H` on `L² ∩ Lᵖ` by 1.4; extend by density
+  with 1.3.
 - **With reflection.** If `T` also anticommutes with `f ↦ f(−·)`, then `c = 0` and `T` is a
   multiple of `H` (King (4.104)–(4.110), p. 160; Grafakos, Exercise 5.1.11(a), p. 332, on `L²`);
   one line from the theorem.
 
-*Needs:* 1.3, 1.4; Mathlib's `𝓕` on `L²`; the multiplier description of translation-invariant
-operators (Grafakos, Theorem 2.5.2, p. 146), proved here for the dimension one case at hand.
+*Needs:* 1.3, 1.4; Mathlib's `𝓕` on `L²` and Bochner integrals in `Lᵖ`; Tau Ceti
+`Fourier/L2Multiplier/Basic` and `Normed/Interpolation/ComplexMethod/RieszThorin`.
 
 **Checks.**
 
+- The translation `f ↦ f(· − a)` has symbol `m(ξ) = e^{−2πiaξ}`, with `‖m‖_∞ = 1`, its norm on
+  every `Lᵖ`; `H` has symbol `−i sign ξ`, with `‖m‖_∞ = 1 ≤ A_p` (3.1).
 - `T = H` and `T = I` satisfy the hypotheses, with `(c, d) = (0, 1)` and `(1, 0)`.
 - `T = P₊ = ½(I + iH)` gives `(c, d) = (1/2, i/2)`.
 - *Negative control.* The reflection `f ↦ f(−·)` commutes with positive dilations but not with
@@ -508,9 +549,12 @@ operators (Grafakos, Theorem 2.5.2, p. 146), proved here for the dimension one c
 ### 5.2 Moments and convolution
 
 - **The moment formula** (`HasHilbertTransformAt.pow_mul`). If `H f` exists at `x` with value
-  `L`, `t^n f ∈ Lᵖ` for some `1 ≤ p < ∞` and the moments `∫ t^m f`, `m < n`, converge, then
+  `L` and `t^m f` is integrable for every `m < n`, then
   `H(t^n f)(x) = x^n L − π⁻¹ Σ_{k<n} x^k ∫ t^{n−1−k} f(t) dt` (King (4.111), p. 160, and (4.113),
-  p. 161). Route: `(x^n − t^n)/(x − t) = Σ_k x^k t^{n−1−k}` in the truncated integrals.
+  p. 161). Route: `(x^n − t^n)/(x − t) = Σ_k x^k t^{n−1−k}` in the truncated integrals. No
+  integrability of `t^n f` itself is needed: for `n ≥ 1`, on `{ε < |x − t|}` the integrand
+  `t^n f(t)/(x − t)` is `t^{n−1} f(t)` times `t/(x − t)`, and `|t/(x − t)| ≤ 1 + |x|/ε`; for
+  `n = 0` the conclusion is the hypothesis.
 - **Convolution** (`hilbertTransform_convolution_ae`). For `f ∈ Lᵖ`, `1 < p < ∞`, and `h ∈ L¹`,
   `H(f ∗ h) = (H f) ∗ h` almost everywhere (King (4.157), p. 168). Route: the identity holds for
   the truncations by Fubini; pass to the limit in `Lᵖ` (1.3), with Young's inequality.
@@ -529,20 +573,24 @@ operators (Grafakos, Theorem 2.5.2, p. 146), proved here for the dimension one c
 - **Bedrosian's theorem** (`hilbertTransform_mul_of_fourier_support`). For `f, g ∈ L²` and
   `a > 0` with `𝓕 f = 0` a.e. on `|ξ| > a` and `𝓕 g = 0` a.e. on `|ξ| < a`,
   `H(f g) = f · H g` almost everywhere (King (4.257), p. 184; King uses angular frequency). Route:
-  `𝓕(fg) = 𝓕 f ∗ 𝓕 g`, and on the support of each product term the sign of `ξ` is that of the
-  `g`-frequency.
+  `𝓕 f` has compact support, so it is integrable and `f` is bounded; hence `f g` and `f · H g` lie
+  in `L¹ ∩ L²`. By the second convolution theorem of 2.1, `𝓕(f g) = 𝓕 f ∗ 𝓕 g` and
+  `𝓕(f · H g) = 𝓕 f ∗ (−i sign · 𝓕 g)`; on the support of `𝓕 f(η) 𝓕 g(ξ − η)` the sign of `ξ` is
+  that of `ξ − η`, so the second is `−i sign ξ · 𝓕(f g)`, and 1.4 concludes.
 - **Tricomi's identity** (`hilbertTransform_tricomi`). For `f ∈ L^{p₁}`, `g ∈ L^{p₂}`, `p₁, p₂ > 1`
   and `1/p₁ + 1/p₂ < 1`, `H(f H g + g H f) = H f · H g − f g` almost everywhere (King
-  (4.269)–(4.270), p. 187). Route: for `L²` data with `F = f + iHf` and `G = g + iHg` in the
-  range of `P₊` (4.1), the product `F G` is again in the range of `P₊`; take imaginary parts and
-  extend by density with 3.1 and Hölder's inequality.
+  (4.269)–(4.270), p. 187). Route: for real Schwartz `f, g`, `F = f + iHf` and `G = g + iHg` are
+  bounded, lie in `L²` and have transforms vanishing on `(−∞, 0)` (1.4, 4.1); so `F G ∈ L²`, and
+  by the second convolution theorem of 2.1 its transform `𝓕 F ∗ 𝓕 G` also vanishes there. The
+  second condition of 4.1 for `F G`, `Re(F G) = −H(Im(F G))`, is the identity. Complex `f, g`
+  follow by bilinearity, and general `f, g` by density with 3.1 and Hölder's inequality.
 - **Products of eigenfunctions.** If `H f = α f` and `H g = β g` with `α + β ≠ 0`, then
   `H(f g) = (αβ − 1)/(α + β) f g`; one line from Tricomi's identity (King (4.350), p. 199).
 - **Cotlar's identity** (`hasHilbertTransformAt_mul_hilbertTransform`). For real Schwartz `f`,
   `(H f)² = f² + 2 H(f H f)` at every point (Grafakos (5.1.23), p. 320): Tricomi's identity with
   `g = f`, read pointwise.
 
-*Needs:* 3.1, 4.1; the convolution theorem for `𝓕`.
+*Needs:* 1.4, 2.1 (the convolution theorems on `L²`), 3.1, 4.1; Mathlib's Fourier inversion.
 
 **Checks.**
 
@@ -556,8 +604,12 @@ operators (Grafakos, Theorem 2.5.2, p. 146), proved here for the dimension one c
 
 ## Downstream consumers
 
-- A companion roadmap on the conjugate function on the circle and the finite Hilbert transform
-  uses the line theory as its model and transfers the constant of 3.1.
+- ConjugateFunctionAndFiniteHilbertTransform copies the definitions of 1.1 and uses the line
+  theory (§§1.1–1.3, 2.1, 3.1–3.2, 4.2, 5.2–5.3) for the conjugate function on the circle, the
+  table of pairs and the finite Hilbert transform; it transfers the constant of 3.1.
+- StieltjesTransform copies the definitions of 1.1.
+- RadonTransform uses the Schwartz case of 1.1 and the bridge 1.4 for the inversion formula in
+  even dimension.
 - Analytic signals, envelope and instantaneous phase in signal processing (Bedrosian, 5.3).
 
 ## Scope and ownership
@@ -571,7 +623,12 @@ operators (Grafakos, Theorem 2.5.2, p. 146), proved here for the dimension one c
 - Tau Ceti: the `L²` operator `TauCeti.rieszTransform ℂ 1` with its symbol, isometry, square,
   adjoint, kernel and `Lᵖ` bound; the endpoint failures on `L¹` and `L^∞`; the weak type bound of
   the `L²` operator on `L¹`; the Riesz projection; the half-plane Poisson kernel, its Fourier
-  transform and its Schwarz integral.
+  transform and its Schwarz integral; the transform of the convolution of an integrable real
+  kernel with an `L²` function; the Riesz–Thorin theorem.
+- [BochnerSpaces](../BochnerSpaces/README.md) §5.2 and
+  [OperatorsOnBochnerSpaces](../OperatorsOnBochnerSpaces/README.md) §5.1: approximate identities
+  in `Lᵖ` for every integrable kernel, and at Lebesgue points for kernels with an integrable
+  radially decreasing majorant, with the maximal bound.
 - [RealVariableHarmonicAnalysis](../RealVariableHarmonicAnalysis/README.md): Calderón–Zygmund
   decomposition and weak type `(1, 1)` of singular integrals (§1.4), the Riesz-transform
   characterization of `H¹` (§3.2), Cotlar's inequality (§8.1), and the Cauchy integral on
@@ -588,23 +645,25 @@ operators (Grafakos, Theorem 2.5.2, p. 146), proved here for the dimension one c
 - [DiracScatteringAndNonlinearFourierTransform][DSNFT]
   §2.6: Hardy spaces of the half-plane and their Paley–Wiener description.
 
-**Boundaries with companion roadmaps.** The conjugate function on the circle, the finite Hilbert
-transform on an interval and the airfoil equation belong to a companion roadmap on the conjugate
-function and the finite Hilbert transform. Principal value as a tempered distribution, its Fourier
-transform, and the identity `H φ = π⁻¹ (p.v. 1/x) ∗ φ` for Schwartz `φ` belong to
-TemperedDistributionsHomogeneousAndPrincipalValue; they are not stated here, and no route here uses
-them. Tables of elementary and special-function pairs (trigonometric, Gaussian, Bessel, Struve) are
-the companion's on the conjugate function, which also owns the symmetric doubly truncated limit in
-which `H cos = sin` holds.
+**Boundaries with neighbouring roadmaps.** The conjugate function on the circle, the finite
+Hilbert transform on an interval, the airfoil equation and the tables of elementary and
+special-function pairs on the line (trigonometric, Gaussian, Bessel, Struve) are
+ConjugateFunctionAndFiniteHilbertTransform's. The doubly truncated principal value
+`π⁻¹ ∫_{ε<|t|<R} f(x − t) dt/t`, with `ε → 0` and `R → ∞` independently, is
+[HilbertTransformAndLittlewoodPaleyTheory][HTLP] §1.2's; it is the limit in which `H cos = sin`
+holds, since the single truncations of `cos` are not integrable. Principal value as a tempered
+distribution, its Fourier transform, and the identity `H φ = π⁻¹ (p.v. 1/x) ∗ φ` for Schwartz `φ`
+belong to TemperedDistributionsHomogeneousAndPrincipalValue; they are not stated here, and no
+route here uses them.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
 - `ProbabilityTheory.cauchyPDFReal` (the Poisson kernel `P_y`), Hölder's inequality in `eLpNorm`
-  form, `HolderOnWith`, `Lp.fourierTransformₗᵢ`, `spectrum`, `Orthonormal`, the Fourier basis of
-  the circle, the reflection formula of the Gamma function, `Real.tan`, `Real.cot`,
-  `SchwartzMap`.
+  form, `HolderOnWith`, `Lp.fourierTransformₗᵢ` (Plancherel's theorem), Fourier inversion,
+  `spectrum`, `Orthonormal`, the Fourier basis of the circle, the reflection formula of the Gamma
+  function, `Real.tan`, `Real.cot`, `SchwartzMap`.
 
 ### From Tau Ceti
 
@@ -628,9 +687,14 @@ which `H cos = sin` holds.
   `TauCeti.upperHalfPlaneSchwarzIntegralFunNormalized_sub_upperHalfPlaneSchwarzIntegralFun`.
 - `Complex/UpperHalfPlane/Poisson/Fourier`: the Fourier transform `e^{−2πy|ξ|}` of the
   half-plane Poisson kernel at height `y`.
+- `Fourier/L2Multiplier/Basic`: `TauCeti.coeFn_fourier_convolutionLp`, the transform of the
+  convolution of an integrable real kernel with an `L²` function (2.1, 5.1).
+- `Normed/Interpolation/ComplexMethod/RieszThorin`: the Riesz–Thorin theorem for operators on
+  Lebesgue spaces (5.1).
 
 ### From [RealVariableHarmonicAnalysis](../RealVariableHarmonicAnalysis/README.md)
 
+- §1.2: the Hardy–Littlewood maximal inequality, for 1.3 and 3.2.
 - §1.4: weak type `(1, 1)` of Calderón–Zygmund operators, for the maximal bound of 1.3.
 - §8.1: Cotlar's inequality for the maximal truncation of operators with standard kernels.
 
@@ -641,6 +705,18 @@ which `H cos = sin` holds.
   `Lᵖ` and almost everywhere to a limit bounded in `Lᵖ`.
 - §2.2: the principal value on inverse Fourier transforms of integrable functions is the
   multiplier `−i sign ξ`, for the bridge 1.4.
+
+### From [BochnerSpaces](../BochnerSpaces/README.md)
+
+- §5.2: for every integrable kernel `k`, of arbitrary support, and `1 ≤ p < ∞`,
+  `k_ε ∗ f → (∫ k) f` in `Lᵖ` as `ε → 0⁺`, with `k_ε(x) = ε⁻¹ k(x/ε)` (2.1).
+
+### From [OperatorsOnBochnerSpaces](../OperatorsOnBochnerSpaces/README.md)
+
+- §5.1: if `|φ| ≤ Φ` for an integrable, nonnegative, radially decreasing `Φ`, then
+  `sup_ε ∫ |φ_ε(y)| |f(x − y)| dy ≤ ‖Φ‖₁ M f(x)` at every `x`, and `φ_ε ∗ f → (∫ φ) f(x)` at
+  every Lebesgue point `x` of `f` with `M f(x) < ∞`, which for `f ∈ Lᵖ` is every Lebesgue point
+  (2.1, 3.2).
 
 ### From [DiracScatteringAndNonlinearFourierTransform][DSNFT]
 
@@ -654,7 +730,8 @@ which `H cos = sin` holds.
   conformal invariance of planar Brownian motion, which no roadmap owns.
 - **The Poincaré–Bertrand formula in `Lᵖ`.** Interchanging two principal-value integrations at
   the cost of `−φ₁ φ₂` (King (4.19), p. 148) needs the theory of iterated singular integrals on
-  products; its finite-interval form belongs with the finite Hilbert transform.
+  products, which no roadmap owns; ConjugateFunctionAndFiniteHilbertTransform does not state the
+  form on an interval either.
 - **Hille–Tamarkin.** If `f` and `H f` are integrable then `H(H f) = −f` (King, (4.428)–(4.429),
   p. 211). The
   sources state it without proof, and the known proofs pass through the boundary theory of the
@@ -664,13 +741,13 @@ which `H cos = sin` holds.
 
 - **lean-SFIT** (commit `33d8c89`) proves without `sorry`, in `SFIT/Hilbert/`:
   `Basic/PrincipalValue` (the definitions of 1.1, linearity, translation, positive dilation and
-  reflection, one direction each), `Basic/Kernels` (the same `conjugatePoissonKernel`),
-  `Pointwise` (the Hölder and Schwartz cases of 1.1), `Algebra` (the parity rules of 1.2), `L2`
-  (almost everywhere existence on `Lᵖ`, `1 ≤ p < ∞`, and the bridge of 1.4), `Lp` (M. Riesz's
-  theorem, Pichorides' bound of 3.1 and the elementary bounds), `Poisson` (the Cauchy integral,
-  `H P_y = Q_y`, `𝓕 Q_y` and the almost everywhere limit of 2.1), and `Cayley` (the
-  eigenfunctions of 4.2). The remaining headlines are stated there with `sorry`. This is a
-  per-declaration scan; `#print axioms` has not been run on these declarations.
+  reflection, one direction each, and the moment formula of 5.2 without a hypothesis on `t^n f`),
+  `Basic/Kernels` (the same `conjugatePoissonKernel`), `Pointwise` (the Hölder and Schwartz cases
+  of 1.1), `Algebra` (the parity rules of 1.2), `L2` (almost everywhere existence on `Lᵖ`,
+  `1 ≤ p < ∞`, and the bridge of 1.4), `Lp` (the `Lᵖ` bound with Pichorides' constant of 3.1 and
+  the elementary bounds), `Poisson` (the Cauchy integral, `H P_y = Q_y`, `𝓕 Q_y` and the almost
+  everywhere limit of 2.1), and `Cayley` (the eigenfunctions of 4.2). Most of the other headlines
+  are stated there with `sorry`, among them the `Lᵖ` convergence of the truncations.
 - **lean-DLMF** (commit `6f46232b`) proves, with the opposite sign of the kernel, almost
   everywhere existence on `Lᵖ`, `1 ≤ p < ∞`, the bridge to Tau Ceti's operator, the bound with
   Pichorides' constant (in the form `∫ |H f|^p ≤ A_p^p ∫ |f|^p`, with a definition of the
