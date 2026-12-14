@@ -204,15 +204,17 @@ For `1 ≤ p < q ≤ ∞`, `1/r = 1/p − 1/q`, `σ : Fin m → ℝ` with `|σ|`
   `aₙ(diagOp p ∞ σ) = (∑_{k ≥ n} |σ_k|^p)^(1/p)` (same theorem with source exponent `∞`).
 
 *Proof route.* Upper bounds: truncation `diag(σ₀, …, σ_{n-1}, 0, …)` has rank `n` and error
-`‖diag(0, …, σ_n, …)‖`, which is the tail norm by Hölder's inequality with `1/p = 1/r + 1/q`;
-this bounds `aₙ`, hence `dₙ` and `cₙ` (`ContinuousLinearMap.kolmogorovNumber_le_singularValue`,
-`ContinuousLinearMap.gelfandNumber_le_singularValue`). Lower bounds (Pinkus): by the duality
-2.4 and Pinkus's Lemma 2.3, every `n`-codimensional subspace contains a sign-like vector with at
-most `n` coordinates off `±1`, and Lemma 2.4 turns it into the lower bound for `dⁿ`; the bound for
-`dₙ` is the dual statement through 2.4. The approximation numbers for `q < ∞` are SNumbers
-SN-E05; the case `q = ∞` is the same argument.
+`‖diag(0, …, σ_n, …)‖`, which is the tail norm by Hölder's inequality with `1/p = 1/r + 1/q`; this
+bounds `aₙ`, hence `dₙ` and `cₙ` (`ContinuousLinearMap.kolmogorovNumber_le_singularValue`,
+`ContinuousLinearMap.gelfandNumber_le_singularValue`). Lower bounds (Pinkus): by the duality 2.4 and
+Pinkus's Lemma 2.3, every `n`-codimensional subspace contains a sign-like vector with at most `n`
+coordinates off `±1` (the flat vector of SNumbers SN-C20: a subspace of dimension `d` contains a
+vector with all coordinates in `[−1, 1]` and at least `d` of them equal to `±1`), and Lemma 2.4
+turns it into the lower bound for `dⁿ`; the bound for `dₙ` is the dual statement through 2.4. The
+approximation numbers for `q < ∞` are SNumbers SN-E05; the case `q = ∞` is the same argument.
 
-*Needs:* §2.4; SNumbers SN-E05; Tau Ceti `ContinuousLinearMap.kolmogorovNumber_le_singularValue`,
+*Needs:* §2.4; SNumbers SN-C20 (the flat vector), SN-E05; Tau Ceti
+`ContinuousLinearMap.kolmogorovNumber_le_singularValue`,
 `ContinuousLinearMap.gelfandNumber_le_singularValue`; Mathlib Hölder's inequality
 `Real.inner_le_Lp_mul_Lq`.
 
@@ -226,15 +228,20 @@ SN-E05; the case `q = ∞` is the same argument.
 - Target in prose: for `σ = 1`, `dₙ = aₙ = ((M − n)/M)^(1/2)` (Pinkus 1985, Chapter VI,
   Corollary 2.11, p. 211); the maximum is attained at `r = M`.
 
-*Proof route.* Pinkus's Lemma 2.8 (Horn's lemma on diagonals of projections): numbers
-`0 ≤ λ_k ≤ 1` with sum `n` are the diagonal of a rank-`n` orthogonal projection. For a subspace
-`V` of dimension `n` with projection `P`, the distance of `σ_k e_k` to `V` is
-`σ_k (1 − P_kk)^(1/2)`, and `dₙ` is the minimum of `max_k σ_k (1 − λ_k)^(1/2)` over admissible
-diagonals `λ`, a convex problem whose optimum is the stated maximum.
+*Proof route.* Pinkus's Lemma 2.8 (Horn's lemma on diagonals of projections): numbers `0 ≤ λ_k ≤ 1`
+with sum `n` are the diagonal of a rank-`n` orthogonal projection. This is the Schur–Horn theorem of
+Tau Ceti, `LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_iff`, applied to a
+rank-`n` projection, whose spectrum is `n` ones and `M − n` zeros: such `λ` is majorized by it,
+since its `j` largest entries sum to at most `min(j, n)`; conjugating by the change of orthonormal
+basis gives the projection with diagonal `λ` in the standard basis. For a subspace `V` of dimension
+`n` with projection `P`, the distance of `σ_k e_k` to `V` is `σ_k (1 − P_kk)^(1/2)`, and `dₙ` is the
+minimum of `max_k σ_k (1 − λ_k)^(1/2)` over admissible diagonals `λ`, a convex problem whose optimum
+is the stated maximum.
 
 *Needs:* §2.3 (for the approximation numbers); Tau Ceti
-`ContinuousLinearMap.kolmogorovNumber_eq_iInf_sSup_infNndist`; Mathlib `Matrix.PosSemidef`,
-orthogonal projections.
+`ContinuousLinearMap.kolmogorovNumber_eq_iInf_sSup_infNndist`,
+`LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_iff`; Mathlib
+`Matrix.PosSemidef`, orthogonal projections.
 
 ### 2.3 Linear widths from ℓ₁ᴹ
 
@@ -531,8 +538,8 @@ sieve bound of 4.1, and on the others `∏ (1 + k_j²)^(1/2)` is between `∏ ma
 
 - `hyperbolicCross`: `Γ₂(1)` has `9` points (all `k ∈ {−1, 0, 1}²`); the variant
   `∏ (1 + |k_j|) ≤ N` of Dũng–Temlyakov–Ullrich's `Γ̃(N, d)` (p. 175) has `1` (negative control).
-- `hyperbolicCross`: `Γ_d(0)` is empty, `#Γ₁(N) = 2N + 1`, and `#Γ₂(N)` for `N = 1, …, 6` is
-  `9, 21, 33, 49, 61, 81`.
+- `hyperbolicCross`: `Γ_d(0)` is empty, `#Γ₁(N) = 2N + 1` for `N ≥ 1`, and `#Γ₂(N)` for
+  `N = 1, …, 6` is `9, 21, 33, 49, 61, 81`.
 - `hyperbolicCross`: the decomposition 4.1 agrees with brute force for `d ≤ 3` and `N ≤ 12`.
 - 4.1 upper bound: for `d ≤ 4` and `N ≤ 200000` the ratio to `3ᵈ N (1 + log N)^(d−1)` is at most
   `1`, with equality at `N = 1` where `#Γ_d(1) = 3ᵈ`.
@@ -596,6 +603,9 @@ listed, `matrixCLM`, the multipliers and symbols, and `hyperbolicCross`.
 
 - SN-E04: the definition of `diagOp`, copied verbatim.
 - SN-C13: `dₙ(T') = cₙ(T)` (2.4).
+- SN-C20: in its proof, the flat vector: every subspace of dimension `d` contains a vector whose
+  coordinates all have modulus at most `1`, at least `d` of them modulus `1` (`±1` over `ℝ`)
+  (Pietsch 1974, Lemma 7.1), as SN-E05 uses it (2.1).
 - SN-E05: approximation numbers of diagonal maps into a smaller target exponent (2.1).
 
 The other SNumbers targets this roadmap uses are at the pinned Tau Ceti and are consumed from
@@ -662,6 +672,10 @@ cited by module path.
   isometric isomorphisms (2.3, 3.0).
 - `TauCeti.coveringNumber_le_of_subset_closedBall`
   (`TauCeti/Analysis/Normed/Module/CoveringNumber.lean`): the volumetric covering bound (1.4).
+- `LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_iff`
+  (`TauCeti/Analysis/InnerProductSpace/SchurHorn.lean`): the Schur–Horn theorem in majorization
+  form, a real tuple is the diagonal of a symmetric operator in some orthonormal basis exactly when
+  the spectrum majorizes it (2.2, Horn's lemma).
 - `TauCeti.CircleSobolev` and `TauCeti.CircleSobolev.inclusion`
   (`TauCeti/Analysis/Sobolev/Circle/Basic.lean`): named in Conventions and a Check only.
 
@@ -669,7 +683,9 @@ cited by module path.
 
 - `UnitAddTorus.mFourierBasis`, `UnitAddTorus.mFourierBasis_repr`, `Matrix.toLpLin`,
   `exists_dual_vector`, `Equiv.tsum_eq`, `lpPiLpₗᵢ`, `ENNReal.HolderConjugate`,
-  `ZLattice.covolume.tendsto_card_le_div'`, `EuclideanSpace.volume_ball`.
+  `ZLattice.covolume.tendsto_card_le_div'`, `EuclideanSpace.volume_ball`,
+  `Real.inner_le_Lp_mul_Lq` (2.1, 2.4), `Matrix.PosSemidef` (2.2), `Fintype.card_piFinset` and
+  `Int.card_Icc` (3.2).
 
 ## Beyond this roadmap
 

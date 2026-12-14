@@ -35,8 +35,9 @@ and `ℝ≥0`-valued. The finite-dimensional maps of Layer 2 act between the spa
 while the copied `diagOp p q σ` keeps the SNumbers order (target `p`, source `q`). The function
 classes of Layers 3 and 4 are Fourier multipliers on `L²` of the torus `UnitAddTorus (Fin d)`.
 
-The routes of the README also use these Tau Ceti results, cited there by module path and not
-imported here: `ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`,
+The routes of the README also use these Tau Ceti results, which no statement below needs; some of
+them are declared in the modules imported above, the others are cited by module path:
+`ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`,
 `ContinuousLinearMap.kolmogorovNumber_le_singularValue`,
 `ContinuousLinearMap.gelfandNumber_le_singularValue`,
 `ContinuousLinearMap.kolmogorovNumber_comp_comp_le`,
@@ -46,8 +47,9 @@ imported here: `ContinuousLinearMap.singularValue_comp_linearIsometryEquiv`,
 `ContinuousLinearMap.singularValue_le_two_mul_entropyNumber`,
 `ContinuousLinearMap.one_half_le_entropyNumber_id`, `ContinuousLinearMap.entropyNumber_le_nnnorm`,
 `ContinuousLinearMap.isCompactOperator_iff_tendsto_entropyNumber`,
-`TauCeti.coveringNumber_le_of_subset_closedBall`, and the circle Sobolev spaces
-`TauCeti.CircleSobolev` with `TauCeti.CircleSobolev.inclusion`.
+`TauCeti.coveringNumber_le_of_subset_closedBall`, the Schur–Horn theorem
+`LinearMap.IsSymmetric.exists_orthonormalBasis_re_inner_apply_self_eq_iff`, and the circle Sobolev
+spaces `TauCeti.CircleSobolev` with `TauCeti.CircleSobolev.inclusion`.
 -/
 
 @[expose] public section
