@@ -660,7 +660,7 @@ representative in `[−M/2, M/2)`.
   A prose step.
 - **The divisor bound of Landau and Mignotte.** If `f = g q` in `ℤ[X]` with `f ≠ 0`, then every
   coefficient `c` of `g` satisfies `|c| ≤ 2^(deg f) ‖f‖₂`, hence
-  `|lc(q) · c| ≤ |lc(f)| · 2^(deg f) ‖f‖₂` (open account: Klüners, Theorem 1, p. 2). A prose step
+  `|lc(q) · c| ≤ |lc(f)| · 2^(deg f) ‖f‖₂` (open account: Klüners, Theorem 1, p. 3). A prose step
   from the two Mathlib inequalities for the Mahler measure: Landau's inequality and the binomial
   bound for the coefficients of a factor. Tau Ceti's Gelfond bound
   `Polynomial.prod_supNorm_le_two_pow_mul_supNorm_prod` for the largest coefficients of the factors
@@ -1429,7 +1429,7 @@ Open-access accounts:
   reduced basis, (2.7) and (2.13), pp. 527–528 (7.3).
 - J. Klüners, The van Hoeij algorithm for factoring polynomials, survey chapter, author's version
   at [Paderborn][Klueners]. Covers Layer 5: the Zassenhaus algorithm for monic squarefree `f`
-  with `p ∤ disc(f)`, Hensel lifting, the coefficient bound (Theorem 1, p. 2) and balanced
+  with `p ∤ disc(f)`, Hensel lifting, the coefficient bound (Theorem 1, p. 3) and balanced
   residues, §2, pp. 2–3 (5.1, 5.2); and the polynomials of degree `2^ℓ` with Galois group
   `(ℤ/2)^ℓ` that have at least `n/2` factors modulo every prime, p. 3 (5.3).
 - F. Winkler, *Computer Algebra*, lecture notes, chapter 5 "Factorization", RISC Linz, 2012, at
