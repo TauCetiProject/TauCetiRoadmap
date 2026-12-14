@@ -163,6 +163,7 @@ body:
         - ChevalleyGroups
         - ChromaticHomotopyTheory
         - CircleMethodThreePrimes
+        - CircularDataInference
         - ClassFieldTheory
         - ClassicalAdicEtaleCohomology
         - ClassicalAdicEtaleCohomologyPartII
@@ -225,6 +226,7 @@ body:
         - ConvolutionLayersAdjointsAndSpectra
         - CooperativeGames
         - CopulasAndDependenceBounds
+        - CoulombAndRieszGases
         - CountableMarkovChainErgodicTheoremAndCLT
         - CountableModelCounting
         - CountableStructureSpaces
@@ -452,12 +454,14 @@ body:
         - GowersUniformityNorms
         - GraphColouring
         - GraphConnectivityAndFlows
+        - GraphManifolds
         - GraphReconstruction
         - GraphSearchStructure
         - GraphSpectra
         - GraphSymmetryAndCayleyGraphs
         - GraphicalModelsAndConditionalIndependence
         - GraphsOfSpaces
+        - GroebnerEliminationAndBezout
         - GroebnerGeometry
         - GromovHausdorffProkhorov
         - GromovWittenTheory
@@ -466,6 +470,7 @@ body:
         - GrothendieckEulerForms
         - GroupActionsOnRiemannSurfaces
         - GroupSchemesOverABase
+        - GrowthFragmentations
         - HabiroCohomologyFoundations
         - HabiroCohomologyFoundationsPartII
         - HabiroCyclotomicCompletions
@@ -510,6 +515,7 @@ body:
         - HopfologicalAlgebra
         - HorosphericalHomogeneousSpaces
         - HyperbolicDynamicsAndThermodynamicFormalism
+        - HyperbolicSystemsOfConservationLaws
         - HyperellipticCurves
         - Hyperfunctions
         - HypergeometricMotives
@@ -544,6 +550,7 @@ body:
         - InverseGaloisAndArithmeticFundamentalGroups
         - InverseGaloisAndArithmeticFundamentalGroupsPartII
         - IrreducibilityCriteriaAndPrimeDivisors
+        - IrregularSingularitiesOfLinearSystems
         - Isoperimetry
         - IterativeMethodsForLinearSystems
         - JackIntegralTransforms
@@ -718,6 +725,7 @@ body:
         - NilpotentOrbits
         - NonabelianLevelStructures
         - NonabsoluteIntegration
+        - NoncentralQuadraticFormsAndGeneralizedCochran
         - NoncommutativeAndEquivariantIwasawa
         - NoncommutativeFlatness
         - NoncommutativeGeometry
@@ -825,6 +833,7 @@ body:
         - PotentialModularityAndCompatibleSystems
         - PowerSpectraAndWienerKhinchin
         - PresentationsOfMonoidalCategories
+        - PrimeProductIntervals
         - PrimitiveGroupSocles
         - PrimitivePrimeDivisors
         - PrincipalPartsOfVectorValuedModularForms
@@ -851,6 +860,7 @@ body:
         - QuadraticCharactersAndReduction
         - QuadraticFormInvariants
         - QuadraticFormInvariantsPartII
+        - QuadraticFormsAndMultivariateTests
         - QuadraticMajoranaHamiltonians
         - QuadratureRulesAndPeanoKernels
         - QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups
@@ -1065,6 +1075,7 @@ body:
         - SupportVectorMachines
         - SurfaceBundlesAndMappingClassGroupsOfSpheres
         - SurfaceGroupCharacterVarieties
+        - SurfacesInFourManifolds
         - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
         - SymmetricFunctions
@@ -1075,6 +1086,7 @@ body:
         - SymplecticGeometry
         - SymplecticReidemeisterTorsionModSquares
         - TangentialBordism
+        - TannakianCategories
         - TauberianBoundaryConvergence
         - TaubesGromov
         - TeichmullerGeometry
@@ -1106,10 +1118,12 @@ body:
         - TropicalAndBerkovichArithmetic
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
+        - TwoKacMoodyAlgebras
         - TypeAHeckeAlgebras
         - TypeTwoComputability
         - UMDSpaces
         - UniformInfinitePlanarTriangulation
+        - UniformQuantifierEliminationForRealClosedFields
         - UniformSpanningTreesAndTransferCurrents
         - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
@@ -1125,11 +1139,13 @@ body:
         - VirtualFundamentalClass
         - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
+        - WaveEquationsOnLorentzianManifolds
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion
         - WellQuasiOrdersAndKruskal
         - WienerChaosAndMalliavinCalculus
+        - WilksLambdaAndMANOVA
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
         - YoungIntegrationAndRoughPaths
