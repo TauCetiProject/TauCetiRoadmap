@@ -1533,9 +1533,10 @@ Owned here:
   truncation. Its synopsis entries 10.7 (Kingman), 10.40 (Furstenberg–Kesten) and
   10.41 (Oseledets) are targets here; the `EReal` forms of 2.3 and 2.5 and all of Layers 3–7 are
   not formalized there.
-- **Mathlib.** The maximal ergodic theorem and the pointwise ergodic theorem for normed spaces
-  have been developed for Mathlib (pull requests #34031 and #42078); no Mathlib development treats
-  subadditive processes or Lyapunov exponents.
+- **Mathlib.** The pinned Mathlib proves the maximal ergodic theorem for a measure-preserving map,
+  for integrable real functions and, for a finite measure, in weak-type form for integrable
+  normed-space-valued ones (`Mathlib/Dynamics/BirkhoffSum/Maximal.lean`), but not the pointwise
+  ergodic theorem; no Mathlib development treats subadditive processes or Lyapunov exponents.
 
 ## References
 
