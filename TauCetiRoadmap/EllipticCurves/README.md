@@ -44,7 +44,7 @@ over ℚ, have the same quotient. On the isogenous curves 11.a2 and 11.a3 the fa
 ∏ c_p / #E(ℚ)_tors² is 1/5 and 1/25, but times Ω it is 0.25384 on both. The conjecture itself is
 only stated, assuming a suitable analytic continuation of L(E, s).
 
-Tau Ceti already proves the first two theorems; a companion Lean file states the last two.
+Tau Ceti already proves the first three theorems; a companion Lean file states the last.
 
 Besides Mathlib, the roadmap builds on [AlgebraicCurves](../AlgebraicCurves/README.md). That
 roadmap supplies the places of a function field, the local rings of a Weierstrass curve, and the
@@ -1225,8 +1225,8 @@ number.
   a group isomorphism `L^× / q^ℤ ≅ E_q(L)`, compatible in `L` and Galois-equivariant, with
   the subgroup `q^ℤ`, the uniformisation map, its kernel and surjectivity all named
   milestones. Tau Ceti has the map `TauCeti.tateUniformization`, its injectivity and its Galois
-  equivariance; that it is a bijective homomorphism over every such `K` (each finite extension
-  `L` is again one) is `tateUniformization_bijective_and_map_mul` in `Suggested.lean`. The
+  equivariance, and proves it a bijective homomorphism over every such `K` (each finite extension
+  `L` is again one): *In Tau Ceti:* `TauCeti.tateUniformization_bijective`, `TauCeti.tateUniformization_mul`. The
   coefficients are explicit `q`-series **defined over `ℤ⟦q⟧` first**:
   `a₄ = −5s₃(q)` and, for `a₆`, the series `−(5s₃ + 7s₅)/12` — where the divisibility of the
   numerator's coefficients by `12` is a **theorem** (so the division happens in `ℤ⟦q⟧`, and
@@ -1985,8 +1985,8 @@ subgroup.
   a computed fact about the existing definition, not a convention to be made here), the
   discriminant form — `x, y ∈ ℤ` and `y = 0` or `y² ∣ Δ` (Tau Ceti's `WeierstrassCurve.lutz_nagell`;
   AEC VIII.7), weaker by the factor `16` than the classical `y² ∣ 4A³ + 27B²`. The classical
-  form is the sharper target of this layer (`sq_dvd_four_mul_cube_add_of_isOfFinAddOrder` in
-  `Suggested.lean`), from the same integrality argument: for `P = (x, y)` with `y ≠ 0`, the
+  form is the sharper target of this layer (*In Tau Ceti:* `WeierstrassCurve.lutz_nagell_sharp`,
+  `DivisionPolynomial/ShortNagellLutz.lean`), from the same integrality argument: for `P = (x, y)` with `y ≠ 0`, the
   abscissa of `2P` is integral, and `y²` then divides `−(4A³ + 27B²)`, the discriminant of the
   cubic `x³ + Ax + B`. Route:
   division polynomials (⚠ *mathlib-track*: the division-polynomial material being upstreamed
@@ -2120,13 +2120,14 @@ of §Layer 7; the canonical height is its own later milestone, consumed by the r
   transfer of Sha finiteness across an isogeny; and the transformation of the regulator,
   periods, Tamagawa numbers, and torsion under isogeny. For the *truth of BSD* to be
   isogeny-invariant one must also prove that isogenous curves have the **same local Euler
-  factors**, hence the same `L`-function (`LFunction_eq_of_isogeny` in `Suggested.lean`, over any
+  factors**, hence the same `L`-function (over any
   number field; Milne, ADT I.7.1(a) and its proof, for the factors at the primes of good
   reduction). At a prime of bad reduction the factor is read off the reduction type of the minimal
   model — split multiplicative, nonsplit multiplicative, additive — and its invariance under
   isogeny is a milestone of this layer, extending Tau Ceti's
   `TauCeti.Isogeny.localPolynomial_eq_of_hasPotentialGoodReduction` to potentially multiplicative
-  reduction. The quotient's target is fixed and
+  reduction. *In Tau Ceti:* `TauCeti.Isogeny.localEulerFactor_eq_of_localField` (every reduction type),
+  `TauCeti.Isogeny.LFunction_eq` (`LFunction/Isogeny.lean`). The quotient's target is fixed and
   pinned to **`K = ℚ`**: the milestone is the full quotient, period included — the period-free
   part is not isogeny-invariant, so it would gut Cassels' theorem — with
   the real period of the **global minimal** Weierstrass equation. Two prerequisites, each an
@@ -2150,8 +2151,8 @@ of §Layer 7; the canonical height is its own later milestone, consumed by the r
   `ω` (Layer 1), minimality and the `c_p` (Layer 4), the regulator (Layer 6), `Ш` (this
   layer). ⚠ Over a general number field there is no global minimal model in general, and the honest
   general-`K` period is defined through complex uniformisation on `ℂ/Λ` (J. Cremona) —
-  exactly the material this roadmap excludes; the general-`K` BSD quotient
-  therefore belongs to the complex-analytic successor roadmap (where Mathlib's `℘`-function
+  exactly the material this roadmap excludes, which ModularCurvesPartII §1.2 states; the general-`K`
+  period and BSD factor therefore belong to EllipticCurvePeriodsAndModularParametrizations §§2.5 and 3.6 (where Mathlib's `℘`-function
   is ready for it). The choice of `ℚ` is forced, not aesthetic: the elementary period needs
   every infinite place real (a complex place makes the local period a genuinely
   two-dimensional integral) and the unit group `{±1}` (with infinite units only the
@@ -2514,7 +2515,7 @@ scheme-facing story above, including the comparison of these isogenies with sche
 Modular curves, moduli, and the representability questions around them are a separate project.
 **Complex uniformisation** `ℂ/Λ ≅ E(ℂ)` is left out: its honest form is analytic, not
 arithmetic — it needs a complex-manifold structure on `E(ℂ)`, a substantial and orthogonal
-development — and belongs on a dedicated complex-analytic roadmap. The **Birch–Swinnerton-Dyer
+development — and ModularCurvesPartII §1.2 states it. The **Birch–Swinnerton-Dyer
 conjecture** is not proved here, and its unconditional *statement* needs the analytic
 continuation of `L(E, s)`, which Mathlib does not have; rather than rule it out on those
 grounds, §Layer 7 carries a **statement-only milestone**: full BSD over `ℚ` with the analytic
@@ -2580,7 +2581,9 @@ and `Suggested.lean` does not restate them (files relative to `TauCeti/Algebraic
   `WeierstrassCurve.hasPotentialGoodReduction_iff_finite_image_tateModuleGaloisRepresentation`
   (`TateModule/PotentialGoodReduction.lean`); the Tate uniformisation map
   `TauCeti.tateUniformization` (`TateCurve/Uniformization.lean`), its injectivity
-  `TauCeti.tateUniformization_injective` (`TateCurve/Injectivity.lean`), its Galois equivariance
+  `TauCeti.tateUniformization_injective` (`TateCurve/Injectivity.lean`), its bijectivity and additivity
+  `TauCeti.tateUniformization_bijective` (`TateCurve/Surjectivity.lean`) and
+  `TauCeti.tateUniformization_mul` (`TateCurve/Homomorphism.lean`), its Galois equivariance
   `TauCeti.map_algEquiv_tateUniformizationBaseChange` (`TateCurve/Galois.lean`), and the split
   multiplicative reduction of the Tate curve over a discrete valuation ring,
   `TauCeti.hasSplitMultiplicativeReduction_tateCurveAt` (`TateCurve/Reduction.lean`).
@@ -2603,11 +2606,11 @@ and `Suggested.lean` does not restate them (files relative to `TauCeti/Algebraic
   `WeierstrassCurve.exists_quadraticTwist_hasSplitMultiplicativeReduction`
   (`QuadraticTwist/SplitMultiplicative.lean`).
 - Layer 6: `WeierstrassCurve.Affine.fg_point_of_numberField` (`MordellWeil/FinitelyGenerated.lean`);
-  `WeierstrassCurve.lutz_nagell` (`DivisionPolynomial/ShortNagellLutz.lean`); the canonical height
+  `WeierstrassCurve.lutz_nagell` and `WeierstrassCurve.lutz_nagell_sharp` (`DivisionPolynomial/ShortNagellLutz.lean`); the canonical height
   `WeierstrassCurve.Affine.Point.canonicalHeight` (`CanonicalHeight/Basic.lean`); the regulator
   `WeierstrassCurve.Affine.regulator` (`MordellWeil/Regulator/Basic.lean`).
 - Layer 7: `WeierstrassCurve.sha` (`GaloisCohomology/Selmer/NumberField.lean`);
-  `WeierstrassCurve.finite_selmerGroup` (`GaloisCohomology/Selmer/Finite.lean`); the quotient
+  `WeierstrassCurve.finite_selmerGroup` (`GaloisCohomology/Selmer/Finite.lean`); `TauCeti.Isogeny.LFunction_eq` (`LFunction/Isogeny.lean`); the quotient
   `WeierstrassCurve.bsdQuotient` (`BirchSwinnertonDyer/Quotient.lean`) and the statement
   `TauCeti.BirchSwinnertonDyerConjecture` (`BirchSwinnertonDyer/Statement.lean`).
 - Layer 8, in the namespace `WeierstrassCurve`: `IsMinimalPairNF`, `MinimalPairModel`,
@@ -2617,10 +2620,8 @@ and `Suggested.lean` does not restate them (files relative to `TauCeti/Algebraic
   (`FreyCurve/Basic.lean`), `TauCeti.AlgorithmicSzpiroConjecture` (`Szpiro.lean`) and
   `TauCeti.AlgorithmicSzpiroConjecture.asymptoticFermat` (`FreyCurve/Szpiro.lean`).
 
-The headline theorems the pinned Tau Ceti does not prove are Tate's uniformisation of §Layer 4
-(the uniformisation map is a bijective homomorphism), the classical Nagell–Lutz bound of §Layer 6
-and, in §Layer 7, the equality of the `L`-functions of isogenous curves and Cassels' theorem;
-`Suggested.lean` states these four.
+The one headline theorem the pinned Tau Ceti does not prove is Cassels' theorem of §Layer 7;
+`Suggested.lean` states it.
 
 ## Exact supplier contracts
 
@@ -2676,7 +2677,7 @@ This is the foundation the roadmap builds on; it is consumed, not rebuilt.
   consumed by Layer 7 with the coefficient module forced discrete, as fixed at the head of that
   layer. (Mathlib's Weierstrass
   `℘`-function exists but is not consumed anywhere on this roadmap — complex uniformisation
-  is out of scope; the complex-analytic successor roadmap is where it becomes relevant.)
+  is out of scope, and ModularCurvesPartII §1.2 states it through the lattice Weierstrass model of `℘` in its §1.1.)
 
 What is *not* here is the roadmap: places and the divisor calculus, isogenies and the dual, the
 Weil pairing and the Tate module, the finiteness
@@ -2685,19 +2686,12 @@ the Tate curve, the twists, the Mordell–Weil theorem, and Selmer/Sha.
 
 ### From Tau Ceti
 
-The four headline theorems the pinned Tau Ceti does not prove are stated against its objects:
-the uniformisation map `TauCeti.tateUniformization` (`TateCurve/Uniformization.lean`) for
-Layer 4's Tate uniformisation; the short model `WeierstrassCurve.shortCurve`
-(`ShortWeierstrass.lean`) for Layer 6's classical Nagell–Lutz bound, which sharpens the
-discriminant form `WeierstrassCurve.lutz_nagell` (`DivisionPolynomial/ShortNagellLutz.lean`) by
-the same integrality; and `TauCeti.Isogeny`,
+The one headline theorem the pinned Tau Ceti does not prove is stated against its objects
+`TauCeti.Isogeny`,
 `WeierstrassCurve.sha` and `WeierstrassCurve.bsdQuotient`, whose period factor is
 `WeierstrassCurve.minimalRealPeriod` (`MinimalModel/RealPeriod.lean`), for Cassels' theorem in
 Layer 7, which also consumes the transfer of `Ш` finiteness across an isogeny,
-`TauCeti.Isogeny.Hom.finite_sha_iff` (`GaloisCohomology/Isogeny/Sha.lean`); the equality of
-`L`-functions is stated for Mathlib's `WeierstrassCurve.LFunction` and extends Tau Ceti's
-`TauCeti.Isogeny.localPolynomial_eq_of_hasPotentialGoodReduction` (`TateModule/Isogeny.lean`)
-to every prime. Files are relative
+`TauCeti.Isogeny.Hom.finite_sha_iff` (`GaloisCohomology/Isogeny/Sha.lean`). Files are relative
 to `TauCeti/AlgebraicGeometry/EllipticCurve/`; the rest of this roadmap's Tau Ceti development is
 listed in §Scope and ownership.
 
