@@ -1196,7 +1196,7 @@ one of them by the diffeomorphism and point-pushing results of §0.1. The chart 
 form a second-countable complex manifold B, their countable disjoint union. Neither an equality
 of chart and quotient topologies nor a finite atlas is a premise of this selection; the quotient,
 chart and Deligne–Mumford topologies are compared in Layer 6, after the arrow groupoid exists.
-*Needs:* §5.1, §5.2, §0.1.
+*Needs:* §5.1, §5.2, §§0.1a–0.1f.
 
 ### 5.4 The arrow space
 
@@ -1684,7 +1684,7 @@ smooth and that source and target are local diffeomorphisms, and transport prope
 countability to the retained-arrow carrier of Orbifolds O1. Holomorphic transition arrows
 preserve the complex orientation; keep the full ineffective stabilizers. This is an instance of
 the independently developed generic theory, not an input to Layers 0–7.
-*Needs:* Layer 5, §6.3, §6.4; Orbifolds O1.
+*Needs:* Layer 5, §6.3, §6.4; Orbifolds Layer 1.
 
 ### 8.2 Coarse topology and the weighted pairing
 
@@ -1699,7 +1699,7 @@ of the moduli of maps; a bare pushforward in coarse homology is not the cohomolo
 operation. In particular a generic ineffective isotropy of order two contributes one half of the
 ordinary coarse fundamental class. Keep the rational and real coefficient comparisons distinct,
 with their finite-order invertibility assumptions.
-*Needs:* §8.1; Orbifolds O3, O4, O5.
+*Needs:* §8.1; Orbifolds Layer 3, Layer 4, Layer 5.
 
 ### 8.3 Low-genus moduli and test families
 

@@ -251,7 +251,7 @@ For m = 1 put `C^δ_1 = B^δ_t`, the quadratic twist of `B_t ⊗_k L` by δ. Pro
 ([LeHung26](#references), §3.2, (9) and Lemma 3.2 with proof, p.6, LeHung26 lines 237–240 and
 line 245.)
 
-*Needs:* §1.1; EllipticCurveModularityImaginaryQuadratic §§1.1–1.3; ModularCurves §0E;
+*Needs:* §1.1; EllipticCurveModularityImaginaryQuadratic §§1.1–1.3; ModularCurves §0.5;
 EllipticCurves Layer 5; Tau Ceti `WeierstrassCurve.quadraticTwist`; JacobianChallenge Layers D–F.
 
 **API.**
@@ -459,7 +459,8 @@ line 571.)
 
 *Needs:* §§1.2–1.4; EllipticCurveModularityImaginaryQuadratic §3.1
 `integral_regular_module_etale`, §4.3 `characterLattice θ`, §4.4 `prime_switch_congruences`;
-ArithmeticGaloisRepresentations Layer 1.
+ArithmeticGaloisRepresentations §§1.2, 1.5, 1.6, 1.7 and 1.9 (coefficient extension and
+coefficient fields, lattices, semisimplification, reduction and its independence of the lattice).
 
 **API.**
 
@@ -624,7 +625,8 @@ Théorème 3.2.2, pp.36–37, BD14 line 2144.)
 
 *Needs:* GL2ModularityLifting, Layer 5, the Breuil–Diamond weight-two lifting theorem required
 above (gap:totally-real-weight-two-lifting); NeronModelsAndSemistableAbelianVarieties §§3.10,
-5.1, 5.3 and 6.10; AbelianSchemesAndArithmeticModuli A6; AutomorphicGaloisRepresentations §3.10.
+5.1, 5.3 and 6.10; AbelianSchemesAndArithmeticModuli §§A6.2 and A6.22 (Tate realizations of
+homomorphisms, coefficient endomorphism algebras); AutomorphicGaloisRepresentations §3.10.
 
 **Checks.**
 
@@ -686,7 +688,7 @@ preimages in `Y(K)` and infinitely many parameters t give infinitely many j-inva
 ([FLHS15](#references), Lemma 6.1 and its proof, p.10, FLHS15 line 421 and lines 430–452.)
 
 *Needs:* EllipticCurveModularityImaginaryQuadratic §0.2 `fixed_pairing_twist` and
-`fixed_pairing_twist_rational`; ModularCurves Layers 3 and 5B (level structures and the
+`fixed_pairing_twist_rational`; ModularCurves Layers 0.8, 3.2, 4.1–4.3 and 5.2 (level structures and the
 Chinese-remainder splitting of full level 15); ModularCurvesPartII §4.10
 `fixedPairingGeometricConnectedness`; InverseGaloisAndArithmeticFundamentalGroups IG.2.4, IG.2.6
 and IG.2.7; ArithmeticGaloisRepresentations §6.2; for the statement, Mathlib
@@ -1043,7 +1045,8 @@ pp.27–28, OpenAI26 lines 1200–1215.)
 endomorphisms required above (gap:cm-elliptic-endomorphism-field);
 ComplexMultiplicationAndExplicitReciprocity §4.1 (the Hecke character over KT and the Tate-module
 components); ShimuraVarieties §5.3; EllipticCurves Layer 0.5 (the action of `G_K` on
-`End(E_K̄)`); AbelianSchemesAndArithmeticModuli A6; AutomorphicGaloisRepresentations §§3.10 and 3.13;
+`End(E_K̄)`); AbelianSchemesAndArithmeticModuli §§A6.2 and A6.22 (the action of `T ⊗ ℚ̄_ℓ` on the
+Tate module); AutomorphicGaloisRepresentations §§3.10 and 3.13;
 AutomorphicGaloisRepresentationsPartII AG2.0;
 GL2AutomorphicRepresentationsAndTransfer R16.2.13 and R17.4.16; ArithmeticGaloisRepresentations
 §5.3; §4.2.
