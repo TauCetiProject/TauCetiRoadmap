@@ -397,7 +397,7 @@ base, supplied by AbelianSchemesAndArithmeticModuli A1.8 (Weil's extension theor
 followed by 1.4. Define `GoodReduction` of `A` at a closed point
 `s` as the existence of an abelian scheme over the local ring at `s` with generic fibre
 `A`; it is not the equation-level predicate of EllipticCurves, and 6.5 proves the comparison.
-*Needs:* 1.4; AbelianSchemesAndArithmeticModuli A0.1–A1.2 (abelian schemes, pointed
+*Needs:* 1.4; AbelianSchemesAndArithmeticModuli A0.1–A0.3, A1.1–A1.2 (abelian schemes, pointed
 rigidity), A1.8 (Weil extension over a connected Dedekind base).
 
 *Lean:* `HasGoodModel` in `Suggested.lean` is this predicate over a discrete valuation ring,

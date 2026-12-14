@@ -3062,14 +3062,15 @@ then by Zarhin's trick (PadicDifferentialEquationsAndRigidCohomology §RD.5.116)
 polarizations; all sections of `ω^{⊗n}` are then zero or nowhere zero, so the theta constants are
 constant and `G` has potentially good reduction everywhere and constant moduli ([FC], Chapter V,
 Proposition 2.2, pp. 149–150; Moret-Bailly, *Pinceaux*, Chapter XI, Theorem 4.5, pp. 235–236,
-especially (v bis) implies (iv), with Proposition 4.4). Here isotrivial means constant after a
-finite étale cover. The determinant of the torus character local system has finite sign monodromy,
+especially (v bis) implies (iv), with Proposition 4.4). Here isotrivial is
+AbelianSchemesAndArithmeticModuli A1.6a's isotriviality over the base field: constant after a finite
+étale cover. The determinant of the torus character local system has finite sign monodromy,
 so its square is trivial; the torus Hodge line itself need not be trivial. On principal Siegel data
 use ArakelovGeometryAndAbelianHeights §5.0b and identify this interface with its supplied
 specialization. Apply the trick on the polarized abelian locus, with its étale-local polarization
 hypotheses; use 6.8 to extend the resulting homomorphisms and identities across the boundary.
 *Needs:* 6.8; PadicDifferentialEquationsAndRigidCohomology §RD.5.116;
-ArakelovGeometryAndAbelianHeights §5.0b; 6.2, 7.32; AbelianSchemesAndArithmeticModuli A2.5, A3.6;
+ArakelovGeometryAndAbelianHeights §5.0b; 6.2, 7.32; AbelianSchemesAndArithmeticModuli A1.6a, A2.5, A3.6;
 NeronModelsAndSemistableAbelianVarieties §§1.8 and 1.9 (good reduction, abelian-scheme models over
 Dedekind bases).
 

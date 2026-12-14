@@ -11431,8 +11431,9 @@ These finiteness, trace and comparison steps are proof obligations of this targe
 Theorem 1.2.1, §4 (frames and overconvergent cohomology), §9.1 (smooth-case finiteness);
 [Grosse-Klönne, *Frobenius and monodromy operators in rigid analysis, and Drinfel’d’s symmetric
 space*](https://arxiv.org/abs/1408.3346v1), §1.5 and proof of Theorem 5.3, pp.28–29.)
-*Needs:* AdicSpacesPartIV F1.5 (*The Monsky–Washnitzer weak completion*), F1.7 (*Dagger spaces*)
-and F1.8–F1.10 (dagger de Rham complexes and proper comparison, without F1.11 finiteness);
+*Needs:* AdicSpacesPartIV F1.5 (*The Monsky–Washnitzer weak completion*), F1.7 (*Dagger spaces*),
+F1.8–F1.10 (dagger de Rham complexes and proper comparison, without F1.11 finiteness) and F1.17–F1.18
+(weak formal schemes, their dagger generic fibres and tubes);
 AdicSpacesPartIII Layer R2 (tubes); *Crystalline cohomology from an embedding* (Layer CR.2);
 *Proper smooth crystalline perfectness and reductions* (Layer CR.3);
 SchemeAndStackFoundations Layer 4 (alterations); EnhancedDerivedSheaves Layer E2 (descent).
@@ -11501,8 +11502,9 @@ operators in rigid analysis, and Drinfel’d’s symmetric space*](https://arxiv
 Notations, p.6; §1.1, p.7; §§5.1–5.2, pp.26–28, spectral sequence (4); Theorem 5.3, p.28;
 §5.4 and Proposition 5.5, pp.28–29; §3.11, p.18).
 *Needs:* *Rigid cohomology of smooth strata*;
-AdicSpacesPartIV F1.7 (*Dagger spaces*) and F1.5 (*The Monsky–Washnitzer weak
-completion*); AdicSpacesPartIII Layer R2 (*Specialisation, tubes and rig-points*); *Log de Rham
+AdicSpacesPartIV F1.7 (*Dagger spaces*), F1.5 (*The Monsky–Washnitzer weak
+completion*) and F1.17–F1.18 (weak formal schemes, their dagger generic fibres and tubes);
+AdicSpacesPartIII Layer R2 (*Specialisation, tubes and rig-points*); *Log de Rham
 complexes* (Layer CR.5); *Integral Hyodo–Kato complexes*; *Hyodo–Kato monodromy*.
 
 **Checks.**

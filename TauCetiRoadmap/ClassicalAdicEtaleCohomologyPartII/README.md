@@ -1147,7 +1147,7 @@ The result is scoped to Zariski-constructible locally bounded complexes; it is n
 
 ### 7.7 Proper constant cohomology sheaves on smooth rigid bases
 
-Let K be complete algebraically closed over ℚ_p, g:Z→Spa K proper rigid, n≥1 and m≥0. On the big étale site of smooth rigid K-spaces, Rᵐg_ét,*(ℤ/n) is canonically the constant sheaf associated to Hᵐ_ét(Z,ℤ/n). Equivalently for a smooth Y/K the proper base-change sheaf on Y is the pullback of that finite module. This is a statement about sheaves, not equality of Hᵐ(Z×Y,ℤ/n) with Hᵐ(Z,ℤ/n) for all Y. (H §2.6, Proposition 2.18 and proof, p. 279; H line 802.)
+Let K be complete algebraically closed over ℚ_p, g:Z→Spa K proper rigid, n≥1 and m≥0. On the big étale site of smooth rigid K-spaces (AdicSpacesPartIV §R4.4a), Rᵐg_ét,*(ℤ/n) is canonically the constant sheaf associated to Hᵐ_ét(Z,ℤ/n). Equivalently for a smooth Y/K the proper base-change sheaf on Y is the pullback of that finite module. This is a statement about sheaves, not equality of Hᵐ(Z×Y,ℤ/n) with Hᵐ(Z,ℤ/n) for all Y. (H §2.6, Proposition 2.18 and proof, p. 279; H line 802.)
 
 One proof route is as follows. Apply all-torsion proper base change to Z×Y→Y for every smooth rigid Y. Over algebraically closed K the small étale sheaf Rᵐg_*(ℤ/n) on Spa K is the constant module Hᵐ(Z,ℤ/n). Pull back to Y and glue naturally in Y on the big étale site. Without algebraic closedness the correct base sheaf carries its Galois action.
 
@@ -1159,7 +1159,7 @@ For Y with its own nonzero higher cohomology, the product cohomology need not be
 - For Z two points, the degree-zero sheaf is constant Λ².
 - For Z a point and Y=ℙ¹, the sheaf in degree 2 is zero although H²(Z×Y,Λ)=Λ(−1); sheaf constancy does not assert equality of product cohomology.
 
-*Needs:* §7.6; §7.4; ClassicalAdicEtaleCohomology §§1.1–1.4 (étale and pro-étale coefficients).
+*Needs:* §7.6; §7.4; ClassicalAdicEtaleCohomology §§1.1–1.4 (étale and pro-étale coefficients); AdicSpacesPartIV §R4.4a (the big smooth étale site).
 
 ### Examples
 

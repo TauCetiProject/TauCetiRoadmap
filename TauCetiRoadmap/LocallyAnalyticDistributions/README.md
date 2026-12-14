@@ -382,8 +382,8 @@ Theorem 3.4, §3.6 and Corollary 3.7, pp.16–17; §3.11, pp.18–19 for proper 
 *Needs:* CrystallineCohomology §CR.6.5 (*Log rigid Hyodo–Kato cohomology*, *Proper log rigid and
 crystalline Hyodo–Kato cohomology*) and §CR.6.2 (*Uniformizer-dependent Hyodo–Kato maps*, only
 for the proper compatibility); AdicSpacesPartIV F1.5 (*The Monsky–Washnitzer weak completion*),
-F1.7 (*Dagger spaces*) and F1.11 (*Finiteness of de Rham cohomology of tubes in a quasi-compact
-strictly semistable formal scheme*).
+F1.7 (*Dagger spaces*), F1.11 (*Finiteness of de Rham cohomology of tubes in a quasi-compact
+strictly semistable formal scheme*) and F1.17–F1.18 (weak formal schemes and their dagger generic fibres).
 
 **Checks.**
 
@@ -437,8 +437,8 @@ curve Hyodo–Kato cohomology, pp.10–12.)
 
 *Needs:* CrystallineCohomology §CR.6.5 (*Proper log rigid and crystalline Hyodo–Kato cohomology* and
 *Log rigid Hyodo–Kato cohomology*); AdicSpacesPartIV F1.5 (*The Monsky–Washnitzer weak completion*),
-F1.7 (*Dagger spaces*) and F1.11 (*Finiteness of de Rham cohomology of tubes in a quasi-compact
-strictly semistable formal scheme*); §0.0 (*Locally convex limits* and *Projective tensor and
+F1.7 (*Dagger spaces*), F1.11 (*Finiteness of de Rham cohomology of tubes in a quasi-compact
+strictly semistable formal scheme*) and F1.17–F1.18 (weak formal schemes and their dagger generic fibres); §0.0 (*Locally convex limits* and *Projective tensor and
 separated completion*); §0.2 (the finite-dimensional Mittag–Leffler cohomology comparison and
 *Strict sequences and three-space properties*); Mathlib `ModuleCat`.
 

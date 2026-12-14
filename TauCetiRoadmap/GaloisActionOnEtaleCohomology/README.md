@@ -308,6 +308,8 @@ Let `X` be a rigid `K`-space, `ℓ` a prime and `j ∈ ℤ`, with `j = 0` if `�
 - the naive group `H^i(X_C, ℤ_ℓ(j)) := lim_n H^i(X_C, ℤ/ℓ^n(j))`, with the inverse-limit topology of the discrete groups `H^i(X_C, ℤ/ℓ^n(j))`, the `ℤ_ℓ`-module structure through the quotients `ℤ/ℓ^n`, and the action `lim_n ρ`;
 - the continuous group `H^i_cont(X_C, ℤ_ℓ(j)) := H^i(X_C, Rlim_n (T_j)_C) = H^i(Rlim_n RΓ(X_C, ℤ/ℓ^n(j)))` (EnhancedDerivedSheaves §0.3 `ClassicalDerived.inverseLimits`; derived global sections commute with derived limits), with the action `(σ_X)^♮` of §1.1 applied to `Rlim_n (T_j)_C` and the isomorphisms `σ_X^{-1} Rlim_n (T_j)_C ≅ Rlim_n σ_X^{-1}(T_j)_C ≅ Rlim_n (T_j)_C` (`σ_X^{-1}` is an equivalence of topoi, so commutes with derived limits; the second map is `Rlim` of the levelwise `c_σ`).
 
+The continuous group is `H^i_cont(X_C, ℤ_ℓ(j))` of ClassicalAdicEtaleCohomology §1.11 for the rigid space `X_C`.
+
 Prove the following.
 
 - `lim_n ρ` and the action on `H^i_cont` are left actions by `ℤ_ℓ`-linear automorphisms.
@@ -323,7 +325,7 @@ Prove the following.
 - The Milnor term is not zero in general: the tower of groups `⋯ → ℤ → ℤ → ℤ` with multiplication-by-`ℓ` maps has `lim = 0` and `lim¹ = ℤ_ℓ/ℤ ≠ 0`, so the naive and continuous constructions differ for general towers; for towers of finite groups (the case of §4.3) `lim¹ = 0`.
 - For `ℓ = char K = p` and `X` the closed unit disc, `H¹(X_C, ℤ/p) = C⟨T⟩/{g^p − g}` (Artin–Schreier) is defined and infinite; no twist `ℤ/p(1)` is defined.
 
-*Needs:* §§1.1–1.3; ClassicalAdicEtaleCohomology §§1.3, 1.4; EnhancedDerivedSheaves §0.3 (`ClassicalDerived.inverseLimits` and its Milnor sequence); Tau Ceti `TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne`, `TauCeti.ModuleTower.isMittagLeffler_of_isArtinian`, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`.
+*Needs:* §§1.1–1.3; ClassicalAdicEtaleCohomology §§1.3, 1.4, 1.11; EnhancedDerivedSheaves §0.3 (`ClassicalDerived.inverseLimits` and its Milnor sequence); Tau Ceti `TauCeti.ModuleTower.lim`, `TauCeti.ModuleTower.limOne`, `TauCeti.ModuleTower.isMittagLeffler_of_isArtinian`, `TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`.
 
 ### 3.2 Continuity of the ℓ-adic action
 

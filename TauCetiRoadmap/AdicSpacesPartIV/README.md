@@ -161,7 +161,7 @@ openness of smooth morphisms used here.
 
 ## Layer R4: étale and pro-étale sites
 
-This layer builds on layers AdicSpacesPartII R0 and AdicSpacesPartII R1 and on AdicEtaleGeometry layer A1. It carries the étale and
+This layer builds on layers AdicSpacesPartII R0 and AdicSpacesPartII R1 and on AdicEtaleGeometry layer A1, and its sections R4.4b and R4.10 also on AdicSpacesPartIII layers F0, R2 and R3. It carries the étale and
 pro-étale sites of AdicEtaleGeometry layer A1 onto the carriers of layers AdicSpacesPartII R0 and AdicSpacesPartII R1 — the locally
 noetherian analytic adic spaces, among them `r(X_rig)` for a rigid analytic variety and `X^ad` for a
 scheme locally of finite type over a complete nonarchimedean field — and proves on them what the
@@ -175,7 +175,10 @@ use of AdicEtaleGeometry A2.6a's morphism of sites `λ_X : X^ad_ét → X_ét`; 
 of a smooth adic space with a strict normal crossings divisor, the
 analytification of algebraic strict normal crossings pairs, and the restriction of the étale and
 pro-étale sites of a smooth pair to the complement of its boundary with the functors `j^{-1}`, `j_*`
-and `j_!`. The adic sites are supplied by A1; the rigid étale site is defined here,
+and `j_!`; the big smooth étale site of a rigid space and the rigid Picard functor of a proper rigid
+space; and the pre-adic generic fibres of formal schemes over `Spf O_K`. The small étale and
+pro-étale sites of adic spaces are supplied by A1; the rigid étale site and the big smooth étale
+site are defined here,
 and no derived cohomology is defined; comparison
 theorems for cohomology and the derived functors of `j_!` and `j_*` belong to the
 étale-cohomology roadmaps that import this one.
@@ -423,6 +426,90 @@ specified admissible open, so images extending outside that open do not satisfy 
   surjective over `Sp K`, whose nonempty whole space is quasi-compact.
 - Two identity maps to the same rigid space
   form a strongly surjective family; the covering condition does not require disjoint images.
+
+### R4.4a the big smooth étale site
+
+**The big smooth étale site of a rigid space.** (*smooth-big-etale-site*) Let `X` be an adic space
+locally of finite type over `Spa(K, K°)` (a rigid space over `K` through
+*rigid-adic-comparison-functor*), in the universe `u`. Let `SmRig_{/X}` be the category of adic spaces
+`T` in `u` with a smooth morphism `T → X` (AdicSpacesPartII R0, *smooth-morphism*), with all morphisms
+over `X`, and call a family `(T_i → T)_i` of its morphisms a covering if every `T_i → T` is étale and
+the family is jointly surjective. Prove: (a) for an étale `T′ → T` and any morphism `S → T` of
+`SmRig_{/X}`, the fibre product `T′ ×_T S` exists (*fibre-products-existence*, case (a)), is étale
+over `S` (*smooth-etale-base-change*) and smooth over `X` (*etale-smooth-composition*), and base
+change keeps families jointly surjective (*fibre-product-points*); so the coverings form a
+precoverage (Mathlib `CategoryTheory.Precoverage`) that contains the isomorphisms, has the
+pullbacks of its covering families along every morphism and is stable under base change and
+composition (`Precoverage.HasIsos`, `Precoverage.HasPullbacks`, `Precoverage.IsStableUnderBaseChange`,
+`Precoverage.IsStableUnderComposition`), and the Grothendieck topology it generates
+(`Precoverage.toGrothendieck`), whose covering sieves are the sieves containing a covering family
+(`Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition`), defines the big smooth étale
+site `SmRig_{/X,ét}`; Mathlib's `CategoryTheory.Pretopology` assumes all fibre products, and only
+the fibre products of (a) are available here; (b) the small étale site `X_ét` of
+*etale-site-on-analytic-carriers* is the full subcategory of étale `X`-spaces with the induced
+topology, and its inclusion is continuous and cocontinuous (Mathlib
+`CategoryTheory.Functor.IsContinuous`, `CategoryTheory.Functor.IsCocontinuous`), so restriction of
+sheaves to `X_ét` is exact and commutes with sheafification. Sheaves on `SmRig_{/X,ét}` take values
+in categories of universe `u+1`, such as `Type (u+1)` and `AddCommGrpCat.{u+1}`, where
+sheafification exists, as for the big sites of schemes. For `X = Spa(K, K°)` this is the site
+`SmRig_{K,ét}` of smooth rigid spaces over `K`.
+
+*Needs:* §R4.1 (*etale-site-on-analytic-carriers*); AdicSpacesPartII §R0.7
+(*fibre-products-existence*, *fibre-product-points*); AdicSpacesPartII §R0.16 (*smooth-morphism*,
+*etale-smooth-composition*); AdicSpacesPartII §R0.17 (*smooth-etale-base-change*); AdicSpacesPartII
+§R1.7 (*rigid-adic-comparison-functor*); Mathlib `CategoryTheory.Precoverage`,
+`CategoryTheory.Precoverage.toGrothendieck`,
+`CategoryTheory.Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition`,
+`CategoryTheory.Functor.IsContinuous`,
+`CategoryTheory.Functor.IsCocontinuous`, `CategoryTheory.presheafToSheaf`.
+
+**Checks.**
+
+- For `X = ∅` the category `SmRig_{/X}` has, up to isomorphism, the single object `∅`, covered by the
+  empty family.
+- For `K` not separably closed and a finite separable extension `L/K` of degree `> 1`, the single
+  finite étale surjection `Spa(L, L°) → Spa(K, K°)` is a covering family without a section (a
+  section would be a `K`-algebra map `L → K`), so the sieve it generates is covering and not
+  maximal. For the topology generated by the open coverings, every covering family of the one-point
+  space `Spa(K, K°)` contains an isomorphism, so its only covering sieve is the maximal one: the
+  étale topology is strictly finer than the open one.
+- For `K` algebraically closed every étale `Spa(K, K°)`-space is a disjoint union of copies of
+  `Spa(K, K°)`, so every covering family of `Spa(K, K°)` has a member with a section and every
+  covering sieve of `Spa(K, K°)` is maximal: sheafification does not change the value of a presheaf
+  at `Spa(K, K°)`.
+
+### R4.4b the rigid Picard functor
+
+**The rigid Picard functor of a proper rigid space.** (*rigid-picard-functor*) Let `Y` be an adic
+space proper over `Spa(K, K°)` (AdicSpacesPartII R0, *universally-closed-and-proper-morphism*), not
+necessarily reduced. For an adic space `Z`, `Pic(Z)` is the group of isomorphism classes of vector
+bundles of rank one on `Z` (AdicSpacesPartIII R3.5, *locally-free-sheaf*) under tensor product,
+contravariant in `Z` by pullback. For `T` in `SmRig_K := SmRig_{/Spa(K, K°)}` (*smooth-big-etale-site*)
+the product `Y × T := Y ×_{Spa(K, K°)} T` exists (*fibre-products-existence*, case (a)). The rigid
+Picard functor `Pic_Y` is the sheaf of abelian groups on `SmRig_{K,ét}` associated with the presheaf
+`T ↦ Pic(Y × T)/pr_T^*Pic(T)`. Prove: (a) the sheaf associated with `T ↦ Pic(T)` is zero, since a
+vector bundle of rank one is trivial on an open covering, so `Pic_Y` is also the sheaf associated with
+`T ↦ Pic(Y × T)`; (b) `Pic_Y` is contravariant in `Y` for morphisms of proper `K`-spaces, and the
+maps `Pic(Y × T) → Pic_Y(T)` are natural in `T` and `Y`. `Pic_Y` is representable if there are a
+smooth rigid group `G` over `K` (a group object of `SmRig_K`) and an isomorphism of presheaves of
+groups `Hom_K(−, G) ≅ Pic_Y` on `SmRig_K`; then `G` is unique up to unique isomorphism, by the Yoneda
+lemma in `SmRig_K`, and is the rigid Picard variety of `Y`. The algebraic counterpart is the fppf
+Picard sheaf of JacobianChallenge §§D.1–D.2.
+
+*Needs:* §R4.4a (*smooth-big-etale-site*); AdicSpacesPartII §R0.7 (*fibre-products-existence*);
+AdicSpacesPartII §R0.10 (*universally-closed-and-proper-morphism*); AdicSpacesPartII §R1.3
+(*analytification-functor*); AdicSpacesPartIII §R3.1 (*tate-acyclicity-finite-modules*);
+AdicSpacesPartIII §R3.5 (*locally-free-sheaf*); Mathlib `CategoryTheory.presheafToSheaf`.
+
+**Checks.**
+
+- For `Y = Spa(K, K°)`, `Y × T = T`, the presheaf is zero and `Pic_Y = 0`.
+- For `K` algebraically closed, `Pic_Y(Spa(K, K°)) = Pic(Y)`, since sheafification does not change
+  the value at `Spa(K, K°)` (*smooth-big-etale-site*) and `Pic(Spa(K, K°)) = 0`; for the projective
+  line `Y = P^{1,ad}_K` this group is `ℤ`, generated by the class of `O(1)`.
+- For the nonreduced point `Y = Spa(K[ε]/(ε²), K° + Kε)`, `𝒪_{Y×T} = 𝒪_T[ε]` and its units split as
+  `𝒪_T^× × (1 + ε𝒪_T)` with `1 + ε𝒪_T ≅ 𝒪_T`, so the presheaf value at `T` is `H¹(T, 𝒪_T)`. It
+  vanishes on affinoid `T` (Tate acyclicity), so its sheafification is zero and `Pic_Y = 0`.
 
 ### R4.6 geometric points and pullback
 
@@ -1352,7 +1439,14 @@ Mathlib `CategoryTheory.GrothendieckTopology` with `over`, `overPullback` and `P
 `sheafEquiv`, `inducedTopology`, `sheafInducedTopologyEquivOfIsCoverDense`,
 `AlgebraicGeometry.Etale`, `AlgebraicGeometry.Scheme.Etale`,
 `AlgebraicGeometry.Scheme.smallEtaleTopology`, `AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff`
-and `AlgebraicGeometry.Scheme.proetaleTopology` (as a non-example). The étale-cohomology roadmaps and DiamondsAndVStacks
+and `AlgebraicGeometry.Scheme.proetaleTopology` (as a non-example). §R4.10 uses
+AdicSpacesPartIII §§F0.2–F0.3 and §§R2.2–R2.3 (formal schemes, type (S) and Huber's generic
+fibre `d`) and AdicEtaleGeometry §A1.16 (Yoneda-adic spaces, their rational localisations, open
+immersions, underlying spaces and analytic points, and the adic spaces among them); §§R4.4a–R4.4b
+use AdicSpacesPartII §§R0.10 and R1.3 (proper morphisms, analytification), AdicSpacesPartIII
+§§R3.1 and R3.5 (Tate acyclicity, vector bundles) and Mathlib `CategoryTheory.Precoverage`,
+`CategoryTheory.Functor.IsCocontinuous` and `CategoryTheory.presheafToSheaf`. The
+étale-cohomology roadmaps and DiamondsAndVStacks
 are consumers and owners of neighbouring material, not inputs.
 
 ### R4.9 affinoid equations for adic realization
@@ -1373,6 +1467,59 @@ of `Sp k` have exactly one point, with their comparison isomorphism
 (Huber96 Def. 1.1.3, p. 39, and (1.1.11), pp. 42–43). The zero algebra gives
 the empty space for both. The disc is distinguished from the point by its nontrivial
 point set, for both.
+
+### R4.10 pre-adic generic fibres of formal schemes
+
+**The pre-adic generic fibre of a formal scheme over `Spf O_K`.** (*pre-adic-generic-fibre*) Let
+`K`, `O_K` and the pseudouniformiser `ϖ` be as in the Conventions, and let `𝔛` be a formal scheme
+(AdicSpacesPartIII F0, *locally-noetherian-formal-scheme*: locally `Spf A` for an adic ring `A` with
+a finitely generated ideal of definition) with a morphism `𝔛 → Spf O_K`; `𝔛` need not be of type
+(S), noetherian or `ϖ`-adic, and no sheafiness is assumed. For an affine open `Spf A ⊆ 𝔛`, `(A, A)`
+is a complete Huber pair and `Spa^Y(A, A)` its Yoneda-adic space (AdicEtaleGeometry A1.16,
+*generalized-adic-presentation*); a basic open `Spf A_{f}` of `Spf A` (AdicSpacesPartIII F0,
+*formal-spectrum*) corresponds to the rational open `{|f| ≥ 1}` of `Spa(A, A)`, and along these open
+immersions (AdicEtaleGeometry A1.16, *yoneda-adic-open-immersions*) the `Spa^Y(A, A)` glue to a
+Yoneda-adic space `t(𝔛)`, with the continuous specialisation map `λ: |t(𝔛)| → |𝔛|`,
+`λ(x) = {a ∈ A : |a(x)| < 1}` on `Spa(A, A)`. The pre-adic generic fibre `𝔛_η` is the open
+Yoneda-adic subspace of `t(𝔛)` on `{x : |ϖ(x)| ≠ 0}`, with the restriction of `λ`. It does not
+depend on `ϖ`, and it is analytic: on a chart `Spf A` with an ideal of definition
+`(ϖ, f_1, …, f_r)`, which always exists, it is the increasing union over `n` of the rational opens
+`{|f_1|ⁿ, …, |f_r|ⁿ ≤ |ϖ| ≠ 0}`, whose rings are Tate. Prove: (a) the gluing is well defined,
+`𝔛 ↦ t(𝔛)` is a functor from formal schemes over `Spf O_K`, with all morphisms over `Spf O_K`, to
+Yoneda-adic spaces over `Spa^Y(O_K, O_K)`, and `𝔛 ↦ 𝔛_η` is a functor from the same formal schemes
+to analytic Yoneda-adic spaces over `Spa^Y(K, O_K)`, with `λ` natural; (b) an open formal subscheme
+`𝔘 ⊆ 𝔛` gives the open subspace `𝔘_η = λ⁻¹(𝔘)`; (c) if `𝔛` is `ϖ`-adic, `𝔛_η` is glued from the
+`Spa^Y(Â_η, Â_η⁺)`, where `(Â_η, Â_η⁺)` is the completion of `(A[1/ϖ], A⁺)` for the topology in
+which the image of `A` is open and carries its `ϖ`-adic topology, and `A⁺` is the integral closure
+of that image in `A[1/ϖ]`; (d) if `𝔛` is of type (S) (AdicSpacesPartIII R2,
+*formal-schemes-of-type-S*), `𝔛_η` is the Yoneda-adic space (AdicEtaleGeometry A1.16,
+*adic-spaces-in-yoneda-adic-spaces*) of the open subspace `{|ϖ| ≠ 0}` of Huber's `d(𝔛)`
+(AdicSpacesPartIII R2.3, *generic-fibre-functor-d*), which is all of `d(𝔛)` when `𝔛` is `ϖ`-adic.
+The étale site of `𝔛_η` is the Kedlaya–Liu site of AdicEtaleGeometry A1.9
+(*etale-site-generalized*); its cohomology is formed in ClassicalAdicEtaleCohomology §1.11.
+
+*Needs:* AdicSpacesPartIII §F0.2 (*formal-spectrum*); AdicSpacesPartIII §F0.3
+(*locally-noetherian-formal-scheme*); AdicSpacesPartIII §R2.2 (*formal-schemes-of-type-S*);
+AdicSpacesPartIII §R2.3 (*generic-fibre-functor-d*); AdicEtaleGeometry §A1.16
+(*huber-pair-rational-site*, *generalized-adic-presentation*, *yoneda-adic-open-immersions*,
+*yoneda-adic-ind-ringed-description*, *adic-spaces-in-yoneda-adic-spaces*,
+*yoneda-adic-analytic-tate-local*); Tau Ceti `TauCeti.ValuationSpectrum.spa`,
+`TauCeti.ValuationSpectrum.rationalSubset`; Mathlib `integralClosure`.
+
+**Checks.**
+
+- `𝔛 = Spf ℤ_p⟨T⟩` over `Spf ℤ_p`: `𝔛_η = Spa^Y(ℚ_p⟨T⟩, ℤ_p⟨T⟩)`, the Yoneda-adic space of the
+  closed unit disc `d(𝔛)`.
+- `𝔛 = Spf O_C⟨T^{1/p^∞}⟩`, the `p`-adic completion of `O_C[T^{1/p^∞}]` for `C` a completed algebraic
+  closure of `ℚ_p`, is not of type (S): the ring is not noetherian (it surjects onto `O_C` by
+  `T ↦ 0`) and `C⟨T^{1/p^∞}⟩` is not noetherian (the chain `(T) ⊊ (T^{1/p}) ⊊ ⋯` does not stop),
+  and the same two facts hold for every affine open containing the point `T = 0` of the special
+  fibre. Its pre-adic generic fibre is `Spa^Y(C⟨T^{1/p^∞}⟩, O_C⟨T^{1/p^∞}⟩)`, the perfectoid closed
+  disc: `O_C⟨T^{1/p^∞}⟩` is the ring of power-bounded elements, hence integrally closed.
+- `𝔛 = Spf ℤ_p[[T]]` with the `(p, T)`-adic topology: `𝔛_η` is the open unit disc over `ℚ_p`, the
+  union of the discs `{|T|ⁿ ≤ |p|}`, which is not quasi-compact. It is strictly smaller than
+  `d(𝔛) = t(𝔛)_a`, which also contains the analytic point given by `ℤ_p[[T]] → 𝔽_p((T))` with its
+  `T`-adic valuation, where `|p| = 0`: the generic fibre over `K` is not the analytic locus.
 
 ## Layer R5: families and sousperfectoid spaces
 
@@ -2572,9 +2719,9 @@ approximation theorem only, AdicEtaleGeometry A1.0.4). It develops Grosse-Klönn
 overconvergent structure sheaf and their de Rham cohomology. It constructs the overconvergent Tate algebras and their
 Weierstrass theory; dagger algebras with the comparison to their completions, approximation and
 finiteness statements; fringe presentations and the fringe topology; dagger tensor products and
-rational localisation; weak completions and algebras of Monsky–Washnitzer type; affinoid dagger
-spaces, Tate acyclicity and the G-topology; dagger spaces, coherent modules and strict
-neighbourhoods; the dagger–rigid comparison; differentials and the overconvergent de Rham complex;
+rational localisation; weak completions and algebras of Monsky–Washnitzer type; weak formal
+schemes and their dagger generic fibres; affinoid dagger spaces, Tate acyclicity and the
+G-topology; dagger spaces, coherent modules and strict neighbourhoods; the dagger–rigid comparison; differentials and the overconvergent de Rham complex;
 the differential operators, derived de Rham functor, direct images and algebraic local cohomology
 used for supported cohomology; supports, compact support and duality; finiteness (Grosse-Klönne's
 Theorems A and C) and Künneth, the finiteness statements carrying finiteness of Monsky–Washnitzer
@@ -2592,8 +2739,9 @@ use completeness. `Omega`, `Omega.d` and the canonical map from Mathlib's Kähle
 `Omega` are defined for arbitrary commutative
 base algebras, with finiteness asserted for dagger algebras. The degree-growth weak completion
 is defined for any parameter `π ∈ O_K`; assertions requiring a uniformiser state `Irreducible π`.
-Outside F1.5, `π ∈ K` denotes a fixed element with `0 < |π| < 1` (a uniformiser when `K` is
-discretely valued); in F1.5 it is the uniformiser of the complete discrete valuation ring `O_K`.
+Outside F1.5, F1.17 and F1.18, `π ∈ K` denotes a fixed element with `0 < |π| < 1` (a uniformiser
+when `K` is discretely valued); in those sections it is the uniformiser of the complete discrete
+valuation ring `O_K`.
 
 ### F1.1 overconvergent power series
 
@@ -6167,6 +6315,90 @@ a model with a nonzero section killed by `π` is excluded.
 The empty model has no generic points, a nonempty fibre where `π` maps to zero is
 excluded, and the generic fibre of an affine formal model is affinoid.
 
+### F1.17 weak formal schemes
+
+**Weak formal schemes, their reductions and their completions.** (*weak-formal-scheme*) Let `O_K` be a
+complete discrete valuation ring with uniformiser `π`, residue field `k = O_K/π` and fraction field
+`K`. For a weakly complete finitely generated `O_K`-algebra `A = O_K⟨Y_1, …, Y_n⟩†/J`
+(*weak-completion-universal-property*) and `f ∈ A`, the weakly complete localisation is
+`A_f^† := O_K⟨Y_1, …, Y_n, T⟩†/(J, fT − 1)`. By *weak-completion-universal-property* (b), `A → A_f^†`
+is universal among maps from `A` to weakly complete finitely generated `O_K`-algebras in which `f`
+becomes a unit, so `A_f^†` does not depend on the presentation, and since
+`O_K⟨Y_1, …, Y_n, T⟩†/π^m = (O_K/π^m)[Y_1, …, Y_n, T]` (*integral-overconvergent-tate-algebra*),
+`A_f^†/π^m = (A/π^m)[1/f]` for `m ≥ 1`. Since `π` lies in the Jacobson radical of every weakly
+complete finitely generated algebra (*integral-overconvergent-tate-algebra*), an element of such an
+algebra is a unit as soon as its image modulo `π` is one, so `A_f^†` depends only on the open set
+`D(f̄)` of `Spec(A/π)`. The weak formal spectrum `Spwf(A)` is the space `|Spec(A/π)|` with the sheaf
+of `O_K`-algebras given on the basic open sets by `D(f̄) ↦ A_f^†`. A weak formal scheme over `O_K` is
+a locally ringed space with a sheaf of `O_K`-algebras that is locally isomorphic to `Spwf(A)` for
+weakly complete finitely generated `A`; morphisms are the morphisms of locally ringed spaces whose
+maps of sheaves are `O_K`-linear. A weak formal scheme is thus locally of finite type over `O_K` by
+definition. For a weak formal scheme `𝔛` and `m ≥ 1`, `𝔛_m := (|𝔛|, O_𝔛/π^m)` is a scheme locally of
+finite type over `O_K/π^m`, the special fibre is `𝔛_k := 𝔛_1`, and the completion `𝔛̂` is the formal
+scheme glued from the `Spf Â` of the affine opens `Spwf(A)`, with `|𝔛̂| = |𝔛|`. `𝔛` is flat if `O_𝔛`
+has no `π`-torsion, and equidimensional of dimension `d` if every irreducible component of `𝔛_k` has
+dimension `d`; a morphism `𝔛 → 𝔜` is étale if every `𝔛_m → 𝔜_m` is étale (Mathlib
+`AlgebraicGeometry.Etale`). Prove: (a) `D(f̄) ↦ A_f^†` is a sheaf on the basic open sets, with
+`Γ(Spwf(A), O) = A` and local stalks; (b) `Hom(Spwf(B), Spwf(A)) = Hom_{O_K}(A, B)`, so `Spwf` is
+an anti-equivalence from weakly complete finitely generated `O_K`-algebras to affine weak formal
+schemes; (c) `Spwf(A)_m = Spec(A/π^m)` and `Spwf(A)^ = Spf Â` (by the same reduction, `Â` being
+the `π`-adic completion of `A`), so that `𝔛_m` and `𝔛̂` are well defined and functorial; (d) open
+subsets of `|𝔛|` are weak formal schemes, and `Spwf(A_f^†)` is the open subscheme `D(f̄)` of `Spwf(A)`.
+
+*Needs:* §F1.5 (*integral-overconvergent-tate-algebra*, *weak-completion*,
+*weak-completion-universal-property*); AdicSpacesPartIII §F0.2
+(*formal-spectrum*); AdicSpacesPartIII §F0.3 (*locally-noetherian-formal-scheme*); Mathlib
+`AlgebraicGeometry.LocallyRingedSpace`, `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.Etale`.
+
+**Checks.**
+
+- `Spwf(O_K)` is one point with ring `O_K`, and `Spwf(O_K)_m = Spec(O_K/π^m)`.
+- `Spwf(O_K⟨X⟩†)` has special fibre `A¹_k`, since `O_K⟨X⟩†/π = k[X]`
+  (*integral-overconvergent-tate-algebra*).
+- For `A = O_K⟨X⟩†` and `f = X`, `X − π = X(1 − πT)` is a unit of `A_X^† = O_K⟨X, T⟩†/(XT − 1)`
+  but not of the algebraic localisation `A[1/X]`, which maps to `K` by `X ↦ π`, sending `X − π` to
+  `0`: the structure sheaf uses weakly complete localisations, not `A[1/f]`. Replacing `X` by the
+  other lift `X + π` of `X̄` gives the same algebra.
+
+### F1.18 dagger generic fibres of weak formal schemes
+
+**The dagger generic fibre of a weak formal scheme.** (*dagger-generic-fibre*) Let `O_K` be a complete
+discrete valuation ring with uniformiser `π` and fraction field `K`, and `𝔛` a weak formal scheme
+over `O_K` (*weak-formal-scheme*); its space is locally noetherian, so `𝔛` is quasi-separated, as
+*dagger-space* requires. For an affine open `Spwf(A) ⊆ 𝔛` with `A = O_K⟨Y_1, …, Y_n⟩†/J`,
+`A_K := A ⊗_{O_K} K = W_n/JW_n` is a `K`-dagger algebra with completion
+`Â ⊗_{O_K} K` (*weak-completion-generic-fibre*, *dagger-completion-comparison*), and for `f ∈ A`,
+`A_f^† ⊗_{O_K} K` is the Laurent localisation `A_K⟨f^{−1}⟩†` (*dagger-rational-localisation*), the
+dagger algebra of the rational subdomain `{|f| ≥ 1}` of `Sp(A_K)`. The dagger generic fibre `𝔛_K` is
+the `K`-dagger space (*dagger-space*) glued from the affinoid dagger spaces `Sp(A_K)` along the
+Laurent domains `Sp(A_K⟨f^{−1}⟩†)`: its rigid space is Raynaud's generic fibre of the completion
+`𝔛̂` (AdicSpacesPartIII R2.3, *raynaud-generic-fibre*), and its overconvergent structure sheaf is,
+on the affinoid `Sp(Â ⊗ K)` over `Spwf(A)`, the dagger structure of `A_K`; these structures agree on
+the Laurent domains over the `D(f̄)`, because a subdomain of `{|f| ≥ 1}` rational in it is rational in
+`Sp(Â ⊗ K)`. The specialisation map `sp: |𝔛_K| → |𝔛|` is that of `𝔛̂` (AdicSpacesPartIII R2.4,
+*specialisation-map*), and for a locally closed `Z ⊆ |𝔛_k|` the dagger tube `]Z[^†` is the open dagger
+subspace of `𝔛_K` on the tube `]Z[` of `𝔛̂` (AdicSpacesPartIII R2.4, *tube*). Prove: (a) the gluing
+is well defined and `𝔛 ↦ 𝔛_K` is a functor from weak formal schemes over `O_K` to
+`K`-dagger spaces, with `Spwf(A)_K = Sp(A_K)`; (b) `(𝔛_K)'` is Raynaud's generic fibre of `𝔛̂`
+(*dagger-to-rigid-functor*), compatibly with morphisms; (c) an open weak formal subscheme `𝔘 ⊆ 𝔛`
+gives the open dagger subspace `𝔘_K = ]𝔘_k[^†`; (d) `π`-torsion is invisible: `𝔛_K` depends only on
+the quotient of `O_𝔛` by its `π`-power torsion.
+
+*Needs:* §F1.17 (*weak-formal-scheme*); §F1.5 (*weak-completion-generic-fibre*); §F1.4
+(*dagger-rational-localisation*); §F1.2 (*dagger-completion-comparison*); §F1.7 (*dagger-space*);
+§F1.8 (*dagger-to-rigid-functor*); AdicSpacesPartIII §R2.3 (*raynaud-generic-fibre*);
+AdicSpacesPartIII §R2.4 (*specialisation-map*, *tube*).
+
+**Checks.**
+
+- `Spwf(O_K)_K = Sp(K)`, one point.
+- `Spwf(O_K⟨X⟩†)_K` is the closed dagger disc `Sp(K⟨X⟩†)`, whose rigid space is the closed unit
+  disc, and the tube of the origin of `A¹_k` is the open unit disc `{|X| < 1}`.
+- For `A = O_K⟨X, Y⟩†/(XY − π)`, the special fibre is the union of the two axes of `A²_k`, and the
+  dagger generic fibre is the dagger annulus `{|π| ≤ |X| ≤ 1}`.
+- `Spwf(k)` (with `k = O_K/π`, weakly complete finitely generated but not flat) has empty dagger
+  generic fibre.
+
 ### Examples
 
 The worked examples of this layer are the checks above together with the following.
@@ -6242,7 +6474,8 @@ only (strict neighbourhoods of tubes in frames, the compact-support complex of a
 MW-type trace, finiteness of rigid cohomology). Mathlib supplies `MvPowerSeries.IsRestricted`,
 `Module.Finite`, `Module.Projective`, `Module.Free`, `KaehlerDifferential`, `KaehlerDifferential.D`,
 `Derivation`, `ExteriorAlgebra.exteriorPower`, `CochainComplex`, `Algebra.trace`, `IsRegularRing`,
-`IsNoetherianRing`, `Algebra.FormallySmooth`, `AlgebraicGeometry.Scheme`. Tau Ceti supplies
+`IsNoetherianRing`, `Algebra.FormallySmooth`, `AlgebraicGeometry.Scheme`, and for weak formal
+schemes `AlgebraicGeometry.LocallyRingedSpace` and `AlgebraicGeometry.Etale`. Tau Ceti supplies
 `LinearMap.isStrictMap_of_module_finite`, `restrictedMvPowerSeriesCompletion`, the rational
 localisation and rational subsets of `(K⟨X⟩, K°⟨X⟩)`. Huber96 5.6 supplies the compactly supported
 direct image, defined here in *dagger-d-module-direct-image*. F1.6 owns the finite
@@ -6250,6 +6483,10 @@ rational Runge covering theorem *rigid-locally-closed-immersion-runge*
 (BGR 7.3.5/1; Bosch 1.8/10) on the classical affinoid carriers supplied by
 RigidAnalyticGeometry §1.4 and Layers 3–4 through AdicSpacesPartII's R0.9 bridge, and its use in
 *dagger-affinoid-subdomain-completion*.
+
+§F1.17 uses AdicSpacesPartIII §§F0.2–F0.3 (formal spectra and formal schemes, *formal-spectrum*,
+*locally-noetherian-formal-scheme*); §F1.18 uses AdicSpacesPartIII §§R2.3–R2.4 (Raynaud's generic
+fibre, the specialisation map and tubes, *raynaud-generic-fibre*, *specialisation-map*, *tube*).
 
 Two inputs are explicit hypotheses of the statements that use them rather than dependencies:
 (MWF), the finiteness of Monsky–Washnitzer cohomology of smooth affine schemes over the residue
@@ -6309,7 +6546,11 @@ The roadmap owns, layer by layer:
   carriers, the compatibility of `f_proét` with the point morphisms, the rigid comparison, the
   smooth pairs with their intrinsic characterisation, the
   analytification of strict normal crossings pairs and the restriction to a boundary complement.
-  R4 builds no second site.
+  R4 builds no second small étale site of an adic space: the rigid étale site of §R4.4 is the site
+  of the rigid variety, with the same topos, and the big smooth étale site of §R4.4a contains the
+  small one as a full subsite. R4 also owns the pre-adic generic fibres of formal schemes outside
+  type (S) (§R4.10), the big smooth étale site of a rigid space (§R4.4a) and the rigid Picard
+  functor of a proper rigid space (§R4.4b).
 - R5: products of perfectoid spaces with smooth rigid spaces and their tilde-limit presentations,
   coefficient algebras and coefficient sheaves of `p`-adic families, with Kiehl's theorem for
   finite free coefficient algebras and projectivity of locally projective localised modules.
@@ -6321,7 +6562,8 @@ The roadmap owns, layer by layer:
   owns covering reduction on a stable basis and A1.6a owns its vector-bundle equivalence.
 - F1: overconvergent power series, dagger algebras, fringe presentations and the fringe topology,
   tensor products and rational localisation, weak completions and algebras of Monsky–Washnitzer
-  type, affinoid dagger spaces, dagger spaces with coherent modules and strict neighbourhoods, the
+  type, weak formal schemes and their dagger generic fibres, affinoid dagger spaces, dagger spaces
+  with coherent modules and strict neighbourhoods, the
   dagger–rigid comparison, differentials and the overconvergent de Rham complex, the differential
   operators, derived de Rham functor, direct images and algebraic local cohomology that its
   supported cohomology uses, supports, compact support and duality, the logarithmic and
@@ -6404,6 +6646,10 @@ not use F1.11.
 | `AlgebraicGeometry.Scheme.smallEtaleTopology`, `AlgebraicGeometry.Scheme.ofArrows_mem_smallEtaleTopology_iff` | `Mathlib/AlgebraicGeometry/Sites/Etale.lean` | The scheme small étale site and its jointly surjective covering families. |
 | `AlgebraicGeometry.Scheme.Etale`, `AlgebraicGeometry.Etale` | `Mathlib/AlgebraicGeometry/Morphisms/Etale.lean` | The scheme category and morphism class used before analytification. |
 | `AlgebraicGeometry.Scheme.proetaleTopology` | `Mathlib/AlgebraicGeometry/Sites/Proetale.lean` | A topology on schemes; it is distinct from the corrected site of pro-objects of étale adic spaces. |
+| `CategoryTheory.Precoverage` with `Precoverage.HasIsos`, `Precoverage.HasPullbacks`, `Precoverage.IsStableUnderBaseChange`, `Precoverage.IsStableUnderComposition`; `CategoryTheory.Precoverage.toGrothendieck`, `CategoryTheory.Precoverage.mem_toGrothendieck_iff_of_isStableUnderComposition` | `Mathlib/CategoryTheory/Sites/Precoverage.lean`; `Mathlib/CategoryTheory/Sites/PrecoverageToGrothendieck.lean` | The étale coverings of the big smooth étale site of R4.4a form a precoverage with these four properties and generate its topology, whose covering sieves are those containing a covering family; `CategoryTheory.Pretopology`, which assumes all fibre products, is not used. |
+| `CategoryTheory.Functor.IsCocontinuous` | `Mathlib/CategoryTheory/Sites/CoverLifting.lean` | The inclusion of the small étale site into the big smooth étale site (R4.4a) is cocontinuous. |
+| `CategoryTheory.presheafToSheaf` | `Mathlib/CategoryTheory/Sites/Sheafification.lean` | Sheafification on the big smooth étale site, defining the rigid Picard functor (R4.4b). |
+| `TauCeti.ValuationSpectrum.spa`, `TauCeti.ValuationSpectrum.rationalSubset`; `integralClosure` | `TauCeti/AlgebraicGeometry/AdicSpace/Spa/Basic.lean`; `TauCeti/AlgebraicGeometry/AdicSpace/Spa/RationalSubset/Basic.lean`; `Mathlib/RingTheory/IntegralClosure/Algebra/Basic.lean` | The spectra `Spa(A, A)` of the affine charts of a formal scheme, the rational opens `{|f| ≥ 1}` and `{|fᵢ|ⁿ ≤ |ϖ| ≠ 0}`, and the plus ring of the `ϖ`-adic charts of R4.10. |
 
 | R5 supplier | Exact file | Contract used |
 |---|---|---|
@@ -6437,6 +6683,8 @@ not use F1.11.
 | `Seminorm` | `Mathlib/Analysis/Normed/Module/Seminorm/Basic.lean` | Subadditive homogeneous real seminorms. F1 imposes the ultrametric inequality and stagewise continuity to construct the nonarchimedean locally convex topology. |
 | `MvPowerSeries.rename` | `Mathlib/RingTheory/MvPowerSeries/Rename.lean` | Algebra homomorphism renaming variables by a map with finite fibres; F1 uses the two finite block inclusions to write the tensor relation ideal. |
 | `exteriorPower.instFinite` | `Mathlib/LinearAlgebra/ExteriorPower/Basis.lean` | Exterior powers of finite modules are finite, so the module fringe topology applies in every de Rham degree. |
+| `AlgebraicGeometry.LocallyRingedSpace` | `Mathlib/Geometry/RingedSpace/LocallyRingedSpace.lean` | Weak formal schemes (F1.17) are locally ringed spaces locally isomorphic to `Spwf(A)`. |
+| `AlgebraicGeometry.Etale` | `Mathlib/AlgebraicGeometry/Morphisms/Etale.lean` | A morphism of weak formal schemes is étale when its reductions modulo every `π^m` are (F1.17). |
 
 
 
@@ -6456,6 +6704,12 @@ AdicEtaleGeometry A1.6 owns *etale-site* and *slice-site*; A1.10–A1.12 supplie
 It also supplies the strongly sheafy predicate (*strongly-sheafy-huber-pair*),
 the structure sheaf (*etale-structure-sheaf*), *basis-comparison* and
 *etale-covering-reduction* consumed by R5.
+A1.16 supplies the rational localisations of complete Huber pairs (*huber-pair-rational-site*),
+Yoneda-adic spaces (*generalized-adic-presentation*), their open immersions
+(*yoneda-adic-open-immersions*), underlying spaces (*yoneda-adic-ind-ringed-description*) and
+analytic points (*yoneda-adic-analytic-tate-local*), and the full embedding of adic spaces
+(*adic-spaces-in-yoneda-adic-spaces*), consumed by R4.10; the pre-adic generic fibres built there
+carry A1.9's Kedlaya–Liu étale site (*etale-site-generalized*).
 AdicEtaleGeometry A1.6a supplies [*stable-basis-etale-vector-bundles*](../AdicEtaleGeometry/README.md#a16a-vector-bundles-on-a-stable-étale-basis) (AdicEtaleGeometry §A1.6a) and A2.6a supplies
 [*analytification-etale-site*](../AdicEtaleGeometry/README.md#a26a-analytification-and-the-étale-site) (AdicEtaleGeometry §A2.6a). A1.0.4 supplies Elkik's approximation theorem for F1.
 
@@ -6562,6 +6816,7 @@ supplies `Formal.DeJong.semistable_alteration_theorem` for F1.
 | R1.7 *proper-separated-comparisons* | `TauCetiRoadmap/AdicSpacesPartII/README.md` | Huber96, Remark 1.3.19, with the discrete-valuation caveat kept in the converse. |
 | R1.7 *rigid-adic-etale-comparison* (smooth, étale and unramified morphisms under `r`) | `TauCetiRoadmap/AdicSpacesPartII/README.md` | Huber96, Proposition 1.7.11(ii), pp. 89–90: smoothness agrees with the admissible affinoid étale-chart definition on rigid spaces. |
 | RigidAnalyticGeometry Layers 3–4 (injective restriction for a domain and a nonempty affinoid subdomain), read through AdicSpacesPartII's R0.9 carrier bridge (R1.9) | `TauCetiRoadmap/RigidAnalyticGeometry/README.md`; `TauCetiRoadmap/AdicSpacesPartII/README.md` | for a `K`-affinoid integral domain `A` and a nonempty affinoid subdomain `U ⊆ Max A`, restriction `A → A_U` is injective. |
+| R0.10 *universally-closed-and-proper-morphism* | `TauCetiRoadmap/AdicSpacesPartII/README.md` | Proper adic spaces over `Spa(K, K°)`, the spaces whose rigid Picard functor R4.4b defines. |
 
 ### From the student roadmaps
 
@@ -6612,6 +6867,10 @@ theorem used in the dagger-completion comparison (BGR 7.3.5/1; Bosch 1.8/10).
 | R3.6 *sheaf-of-continuous-differentials* | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | The coherent sheaf representing continuous relative derivations, its universal derivation and its comparison with affinoid continuous differentials. |
 | R3.6 *kiehl-proper-mapping-theorem*, *proper-affinoid-cohomology-finite*, *proper-cohomology-affinoid-subdomain* | `TauCetiRoadmap/AdicSpacesPartIII/README.md`; RigidAnalyticGeometry §7.4 (the classical specialisation of these Part III supplier contracts) | Coherence and finite cohomology for proper rigid maps, and the canonical algebraic tensor comparison for restriction to an affinoid subdomain. F1.10's *dagger-projection-fringe-comparison* uses these on the rigid product stages and owns the passage to dagger cohomology and the overconvergence of the trace. |
 | R3.7 *proper-gaga* (the comparison of coherent higher direct images) and R3.3 *coherent-sheaf-operations* (kernels, cokernels and extensions of coherent sheaves) | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | For proper scheme maps over a strongly noetherian Tate affinoid, the canonical comparison of coherent higher direct images is an isomorphism. |
+| F0.2 *formal-spectrum*, F0.3 *locally-noetherian-formal-scheme* | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | Formal schemes of finite ideal type as locally ringed spaces locally `Spf A`, with basic opens `Spf A_{f}`; R4.10 forms their pre-adic generic fibres and F1.17 their weak analogues. |
+| R2.2 *formal-schemes-of-type-S*, R2.3 *generic-fibre-functor-d* | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | Huber's generic fibre `d` on type-(S) formal schemes, with which the pre-adic generic fibre of R4.10 agrees on `{|ϖ| ≠ 0}`. |
+| R2.3 *raynaud-generic-fibre*, R2.4 *specialisation-map* and *tube* | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | Raynaud's generic fibre glued from `Sp(A_K)` along Laurent domains, the specialisation map and tubes; the rigid space, specialisation and tubes of the dagger generic fibre of F1.18. |
+| R3.5 *locally-free-sheaf* (vector bundles on adic spaces, tensor product and pullback) | `TauCetiRoadmap/AdicSpacesPartIII/README.md` | Vector bundles of rank one and their pullbacks define the Picard groups of R4.4b. |
 
 
 The formal supplier contracts are AdicSpacesPartIII's, on its formal-scheme and
