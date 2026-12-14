@@ -731,7 +731,7 @@ end Viscosity
 #check @Matrix.PosDef
 #check @Matrix.IsHermitian.eigenvalues₀
 #check @Matrix.isHermitian_add_transpose_self
-#check @IsStarNormal.spectralRadius_eq_nnnorm
+#check @IsStarNormal.spectralRadius_eq_nnNorm
 #check @LinearMap.singularValues
 #check @LinearMap.singularValues_antitone
 #check @spectrum.isCompact
