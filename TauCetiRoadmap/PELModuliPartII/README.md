@@ -47,15 +47,15 @@ closed part of the basic locus; reaching all of it needs a disjoint union over f
 Hasse hypothesis.
 
 Over an imaginary quadratic field of odd discriminant, at the level of a self-dual lattice and at
-every prime of the field, the ramified ones included, the wedge model and its Krämer enhancement
-have canonical toroidal compactifications, proper and flat over the ring of integers of the field,
+every prime of the field, the ramified ones included, the model defined by Pappas's wedge condition
+at the ramified primes and its Krämer enhancement have canonical toroidal compactifications, proper and flat over the ring of integers of the field,
 whose boundary is a divisor, smooth and proper over that ring. Each boundary chart is the total
 space of a line bundle over an abelian scheme, so no cone system is chosen.
 
 Besides the generic and CM moduli of PELModuli, the roadmap uses Grothendieck–Messing and Serre–Tate
 theory from AbelianSchemesAndArithmeticModuli, and the quasi-projectivity and properness of PEL
-moduli, the degeneration theory of abelian schemes and the gluing of boundary charts from
-ShimuraCompactifications. SelmerIwasawaCohomologyPartII studies the special fibres of
+moduli and the degeneration theory of abelian schemes from ShimuraCompactifications, whose gluing
+of boundary charts Layer 10 repeats at the ramified primes. SelmerIwasawaCohomologyPartII studies the special fibres of
 these models.
 
 The layers run from the local theory (Layers 0–5) through the global data (Layer 6) and the integral
@@ -78,7 +78,8 @@ RSZ, exotic and Krämer integral models and transfers the local geometry of Laye
 the local-model diagram; Layer 8 builds the neat models of LTXZZ22 and the mixed isogeny model. Layer 9
 uniformizes the basic loci of the models of Layers 7–8 by the local spaces of Layers 1–5. Layer 10
 compactifies the models of §§7.10–7.11 over an imaginary quadratic field, with the degeneration
-theory and the gluing method of ShimuraCompactifications. Each target's
+theory of ShimuraCompactifications, whose gluing of boundary charts it repeats at the ramified
+primes. Each target's
 *Needs:* line lists what its statement and its route use, item by item.
 
 ## Conventions
@@ -1419,7 +1420,7 @@ Under LZ22’s global lattice conditions: at 2 the CM extension is unramified; i
 
 ### 7.11 Wedge and Krämer models over an imaginary quadratic field
 
-Let F⁺=ℚ and F an imaginary quadratic field of odd discriminant −D, with δ=√−D and O_F=ℤ[π], so that the reflex field is F and the hypotheses of §§7.4 and 7.10 hold at every prime; let n≥2, let the CM factor be principally polarized (a=ℤ in §6.6, where M₀=M₀^ℤ has a single class ξ), let Λ_v be self-dual at every finite place v, and let the level be the stabilizer of Λ̂=∏_vΛ_v (§6.7). Let N_Pap be the stack over O_F of triples (A,i,λ) of an abelian scheme A of relative dimension n, an action i:O_F→End(A) under which i(a) has characteristic polynomial (T−a)^(n−1)(T−ā) on Lie A for every a∈O_F and which satisfies the wedge equations of §7.4 at the primes dividing D, and a principal polarization λ whose Rosati involution induces conjugation on O_F; let N_Kra→N_Pap be the stack of the quadruples (A,i,λ,P) with P⊂Lie A as in §7.4. Let M_Pap be the global model of §7.10 over O_F for these data, with the wedge equations of §7.4 at the primes dividing D, let M_Kra→M_Pap be its Krämer enhancement (§7.4), and let Sing⊂M_Pap be the reduced closed substack of the points at which M_Pap→Spec O_F is not smooth. Prove:
+Let F⁺=ℚ and F an imaginary quadratic field of odd discriminant −D, with δ=√−D and O_F=ℤ[π], so that the reflex field is F and the hypotheses of §§7.4 and 7.10 hold at every prime; let n≥2, let the CM factor be principally polarized (a=ℤ in §6.6, where M₀=M₀^ℤ has a single class ξ), let Λ_v be self-dual at every finite place v, and let the level be the stabilizer of Λ̂=∏_vΛ_v (§6.7), and Λ=V∩Λ̂. Let N_Pap be the stack over O_F of triples (A,i,λ) of an abelian scheme A of relative dimension n, an action i:O_F→End(A) under which i(x) has characteristic polynomial (T−x)^(n−1)(T−x̄) on Lie A for every x∈O_F and which satisfies the wedge equations of §7.4 at the primes dividing D, and a principal polarization λ whose Rosati involution induces conjugation on O_F; let N_Kra→N_Pap be the stack of the quadruples (A,i,λ,P) with P⊂Lie A as in §7.4. Let M_Pap be the global model of §7.10 over O_F for these data, with the wedge equations of §7.4 at the primes dividing D, let M_Kra→M_Pap be its Krämer enhancement (§7.4), and let Sing⊂M_Pap be the reduced closed substack of the points at which M_Pap→Spec O_F is not smooth. Prove:
 
 (a) M_Pap is the open and closed substack of M₀×_{O_F}N_Pap of the pairs (A₀,A) such that, at every geometric point and for every prime ℓ different from its characteristic, Hom_{O_F}(T_ℓA₀,T_ℓA) with the form h of §6.7 is isometric to Λ⊗ℤ_ℓ; it is the Zariski closure of its generic fibre in M₀×_{O_F}N_Pap, and M_Kra is its inverse image in M₀×_{O_F}N_Kra.
 
@@ -1861,13 +1862,12 @@ Standing hypotheses of the layer:
 
 ### 10.1 Boundary data of unitary cusp labels
 
-Define `UnitaryBoundaryChart` (suggested home `TauCeti/Geometry/Shimura/Unitary/BoundaryChart`),
-under (10-a). A cusp label representative is a pair `Φ = (R, g)` of a parabolic subgroup `R ⊆ G`
+Define, under (10-a), the boundary data of the cusp labels. A cusp label representative is a pair `Φ = (R, g)` of a parabolic subgroup `R ⊆ G`
 and `g ∈ G(𝔸_f)`; it is proper when `R` is the stabilizer of an isotropic `F`-line `J ⊂ W`, and
 improper when `R = G`. Put `Q_Φ = G` when `R = G`; for proper `Φ` let `Q_Φ ⊆ R` be the normal
 subgroup of the elements acting on `W₀`, `J`, `J^⊥/J` and `W/J^⊥` through `a`, `aā`, `a` and `1`
 for a point `a` of `Res_{F/ℚ} G_m` (BHKRY20, (3.1.1), p. 41). Two representatives are
-`K`-equivalent when `(R′, g′) = (γRγ⁻¹, γrgk)` with `γ ∈ G(ℚ)`, `r ∈ Q_Φ(𝔸_f)` and `k ∈ K`; a
+`K`-equivalent when `(R′, g′) = (βRβ⁻¹, βrgk)` with `β ∈ G(ℚ)`, `r ∈ Q_Φ(𝔸_f)` and `k ∈ K`; a
 cusp label is a `K`-equivalence class, and the improper representatives form one class. For a
 proper `Φ` put `g𝔞 = W ∩ g𝔞̂` and `g𝔞₀ = W₀ ∩ g𝔞̂₀`, self-dual once `h_W` and `h₀` are divided by
 the same positive rational number. The filtration `0 ⊂ J ⊂ J^⊥ ⊂ W` gives the rank-one projective
@@ -1908,7 +1908,8 @@ Prove: (a) `Sym_Φ` is free of rank one over `ℤ`, because `D` is odd; (b) `L_0
 are positive definite self-dual hermitian `O_F`-lattices of rank `n − 2`; (c) two proper
 representatives are `K`-equivalent exactly when their lattices `L_0` are isometric and their
 modules `𝔫` isomorphic, and `Δ_Φ` is isomorphic to the finite group
-`(R(ℚ) ∩ Q_Φ(𝔸_f)·(gKg⁻¹ ∩ R(𝔸_f)))/Q_Φ(ℚ)`; (d) `(A₀, B, ϱ) ↦ Hom_{O_F}(𝔫, A₀)` is an
+`(R(ℚ) ∩ Q_Φ(𝔸_f)·(gKg⁻¹ ∩ R(𝔸_f)))/Q_Φ(ℚ)`; (d) `(A₀, B, ϱ) ↦ Hom_{O_F}(𝔫, A₀)`, polarized as `A₀ ⊗_{O_F} 𝔫^*` by `λ_{A₀⊗𝔫^*}` for
+`𝔫^* = Hom_{O_F}(𝔫, O_F)` with its positive definite self-dual form, is an
 isomorphism `A_Φ ≅ M₀`, which, `E` being the universal object of `M₀`, identifies `B_Φ` with the
 Serre tensor `E ⊗_{O_F} L_0(Φ)`, `L_Φ` with `Q_{E⊗L_0(Φ)}` and `ω_Φ` with
 `𝔡·(Lie E)^∨ ⊆ (Lie E)^∨`; hence `A_Φ` is finite étale over `O_F` and `B_Φ` is an abelian scheme
@@ -1916,11 +1917,13 @@ of relative dimension `n − 2` over it; (e) `λ_{E⊗L}` is well defined, and i
 polarization whose Rosati involution induces conjugation on `O_F` (BHKRY20, Definitions
 3.1.1–3.1.2, (3.1.1)–(3.1.5), Remark 3.1.3 and Lemma 3.1.4, pp. 41–43; §3.3 and Remark 3.3.2,
 pp. 44–45; §3.4, (3.4.3) and Proposition 3.4.4, pp. 47–48; §3.5 and Proposition 3.5.1,
-pp. 51–52; How15, §2.4, pp. 13–14). The route splits `g𝔞 = 𝔪 ⊕ gr ⊕ 𝔫` with isotropic outer summands
+pp. 51–52; How15, §2.4, pp. 13–14).
+
+*Route.* The route splits `g𝔞 = 𝔪 ⊕ gr ⊕ 𝔫` with isotropic outer summands
 orthogonal to `gr`, which is possible because `D` is odd (How15, Proposition 2.6.3, pp. 17–18),
 and reads (b) and (c) off the splitting; it proves (a) by writing out the relations on a `ℤ`-basis
-of `𝔫`, and (d) by the inverse `E ↦ (A₀, Hom_{O_F}(Λ_0(Φ), A₀), ϱ)` with `A₀ = E ⊗_{O_F} 𝔫`,
-`ϱ` tautological and `B` polarized by `λ_{A₀⊗L_0(Φ)}` through
+of `𝔫`, and (d) by the inverse `E ↦ (A₀, Hom_{O_F}(Λ_0(Φ), A₀), ϱ)` with `A₀ = E ⊗_{O_F} 𝔫`
+polarized by `λ_{E⊗𝔫}`, `ϱ` tautological and `B` polarized by `λ_{A₀⊗L_0(Φ)}` through
 `A₀ ⊗_{O_F} L_0(Φ) ≅ Hom_{O_F}(Λ_0(Φ), A₀)`, `a ⊗ x ↦ h_Λ(·, x^∨)a`, `h_Λ` being the form of
 `Λ_0(Φ)`; following the Poincaré bundles of `B`, `A₀` and `E` through these isomorphisms carries
 `L_Φ` to `Q_{E⊗L_0(Φ)}`. For (e) the recipe is balanced, because `h` is linear in its first
@@ -1928,7 +1931,7 @@ variable and `P_E(xa, b) ≅ P_E(a, x̄b)`, so it defines a biextension and a ho
 it is symmetric because `h` is hermitian, positive because `h` is positive definite, and an
 isomorphism because `L` is self-dual, as a splitting `L ⊕ L′ ≅ O_F^m` shows.
 
-*Needs:* §6.6; ShimuraCompactifications §§0.8 and 0.21; AbelianSchemesAndArithmeticModuli §§A1.3,
+*Needs:* §§6.1 and 6.6; ShimuraCompactifications §§0.8 and 0.21; AbelianSchemesAndArithmeticModuli §§A1.3,
 A1.3a, A2.2, A2.3, A2.5, A3.9 and A4.7a; GeometryOfNumbersAndQuadraticArithmetic §2.7;
 SchemeAndStackFoundations §1.19.
 
@@ -1952,8 +1955,7 @@ SchemeAndStackFoundations §1.19.
 
 ### 10.2 Canonical toroidal compactifications of the wedge and Krämer models
 
-Construct `UnitaryToroidalModel` (suggested home `TauCeti/Geometry/Shimura/Unitary/Toroidal`):
-under (10-a) and (10-b), for `□ ∈ {Pap, Kra}`, the canonical toroidal compactification
+Construct, under (10-a) and (10-b) and for `□ ∈ {Pap, Kra}`, the canonical toroidal compactification
 `M_□ ⊆ M_□*`, an open immersion into a separated Deligne–Mumford stack over `O_F`, with a
 stratification `M_□* = ⊔_Φ M_□*(Φ)` by locally closed substacks indexed by the cusp labels of §10.1,
 the open model being the stratum of the improper label. Prove:
@@ -1970,12 +1972,12 @@ extends to an isomorphism `Δ_Φ∖(C*_Φ)^∧ ≅ (M_□*)^∧` from the comple
 the completion of `M_□*` along `M_□*(Φ)`; (e) `M_Kra → M_Pap` extends uniquely to a
 stratum-preserving morphism `M_Kra* → M_Pap*`, compatible with (d), which restricts to an
 isomorphism `M_Kra* ∖ Exc ≅ M_Pap* ∖ Sing`; `Sing` and `Exc` are closed in the compactifications
-and do not meet the boundary; (f) `A` with its `O_F`-action extends to a semi-abelian scheme `G`
+and do not meet the boundary; (f) `A` with its `O_F`-action extends to a semi-abelian scheme `𝒢`
 over `M_□*`, which at a geometric point of the boundary is an extension of a principally polarized
 abelian variety with `O_F`-action of signature `(n − 2, 0)` by a torus whose character group is a
-projective `O_F`-module of rank one, and `P` extends to a subsheaf `P ⊂ Lie G` on `M_Kra*`
+projective `O_F`-module of rank one, and `P` extends to a subsheaf `P ⊂ Lie 𝒢` on `M_Kra*`
 satisfying Krämer's conditions: a local direct summand of rank `n − 1` on which `O_F` acts through
-the structure map, acting on `Lie G/P` through its conjugate; (g) the line bundle
+the structure map, acting on `Lie 𝒢/P` through its conjugate; (g) the line bundle
 `ω = (Lie A₀ ⊗ Lie A/P)^∨` of `M_Kra` extends uniquely to `M_Kra*` so that (d) identifies it with
 the pullback of `ω_Φ`; a line bundle `Ω` on `M_Pap` with an isomorphism `Ω ≅ ω^{⊗2}` over
 `M_Pap ∖ Sing = M_Kra ∖ Exc` extends uniquely to `M_Pap*` with the isomorphism extended over
@@ -1988,11 +1990,13 @@ rational sections of `Ω^{⊗k}` on `M_Pap*` with coefficients in
 `H⁰(B_Φ, ω_Φ^{⊗2k} ⊗ L_Φ^{⊗ℓ})`; (i) over `ℂ`: for proper `Φ` let `𝒟_Φ ⊇ 𝒟` be the set of
 `F`-stable real planes `y ⊂ W ⊗_ℚ ℝ` with `W ⊗_ℚ ℝ = (J^⊥ ⊗_ℚ ℝ) ⊕ y`, a complex manifold
 through `y ↦ y_F`, the line of `y ⊗_ℝ ℂ` on which `F` acts through `F ⊂ ℂ`, and put
-`K_Φ = gKg⁻¹ ∩ Q_Φ(𝔸_f)`; then `C_Φ(ℂ)` is isomorphic to `Q_Φ(ℚ)∖𝒟_Φ × Q_Φ(𝔸_f)/K_Φ`,
-compatibly with `Δ_Φ`, which acts on the right through `R(ℚ) ∩ Q_Φ(𝔸_f)·(gKg⁻¹ ∩ R(𝔸_f))` on
-both factors, and with `ω_Φ`, which becomes the line bundle with fibre `Hom_ℂ(W₀ ⊗_F ℂ, y_F)` at
-`y`; and for a `Δ_Φ`-stable open neighbourhood `U` of `B_Φ(ℂ)` in `C*_Φ(ℂ)`, small enough that
-`U ∩ C_Φ(ℂ)` lies in the image of `𝒟 × Q_Φ(𝔸_f)`, the map `(y, h) ↦ (y, hg)` from there to
+`K_Φ = gKg⁻¹ ∩ Q_Φ(𝔸_f)` and `K̃_Φ = gKg⁻¹ ∩ R(𝔸_f)`; then `C_Φ(ℂ)` is isomorphic to
+`Q_Φ(ℚ)∖𝒟_Φ × Q_Φ(𝔸_f)/K_Φ ≅ Q_Φ(ℚ)∖𝒟_Φ × Q_Φ(𝔸_f)·K̃_Φ/K̃_Φ`, compatibly with `Δ_Φ`, which acts
+through the diagonal left action of `R(ℚ) ∩ Q_Φ(𝔸_f)·K̃_Φ` on `𝒟_Φ × Q_Φ(𝔸_f)·K̃_Φ`, and with
+`ω_Φ`, which becomes the line bundle with fibre `Hom_ℂ(W₀ ⊗_F ℂ, y_F)` at `y`; and, under this
+isomorphism, there is a `Δ_Φ`-stable open neighbourhood `U` of `B_Φ(ℂ)` in `C*_Φ(ℂ)`, meeting
+every fibre of `C*_Φ(ℂ) → B_Φ(ℂ)` in a disc about the zero section and with `U ∩ C_Φ(ℂ)` in the
+image of `𝒟 × Q_Φ(𝔸_f)`, such that the map `(y, r) ↦ (y, rg)` from `U ∩ C_Φ(ℂ)` to
 `M_□(ℂ) = G(ℚ)∖𝒟 × G(𝔸_f)/K` extends to an isomorphism of `Δ_Φ∖U` onto an open neighbourhood of
 `M_□*(Φ)(ℂ)` in `M_□*(ℂ)` whose completion along `B_Φ(ℂ)` is (d) over `ℂ`; so the coefficients
 `FJ_ℓ(ψ)` of (h) of a section `ψ` over `ℂ` are those of its expansion `ψ = Σ_{ℓ≥0} FJ_ℓ(ψ)·q^ℓ`,
@@ -2000,9 +2004,13 @@ convergent on `U` (How15, Theorem 2.5.2, p. 16, Definition 2.6.1 and Proposition
 pp. 16–18, and §3.3, pp. 26–28; BHKRY20, §1.1, p. 3; §3.2 and Proposition 3.3.3, pp. 43–46;
 Proposition 3.5.1, p. 52; Theorem 3.7.1 and Remark 3.7.2, pp. 55–57; §3.8 and Remark 3.8.1,
 pp. 57–58; §3.9, pp. 58–66; proofs of Proposition 6.4.1, Lemmas 6.4.2–6.4.3 and Proposition
-6.5.2, pp. 88–93).
+6.5.2, pp. 88–93). In (i) the complex points of `C_Φ`, `C*_Φ`, `M_□` and `M_□*` carry the analytic
+structure of an étale atlas modulo its étale relation (ComplexComparisonPartII §C0.7), a double
+quotient that of ShimuraVarieties §0.5; an isomorphism of such quotients is one that lifts to the
+atlases compatibly with the relations, and a section of `ω^{⊗k}` or of `ω_Φ^{⊗k} ⊗ L_Φ^{⊗ℓ}` over
+an open subset is an invariant section over its preimage in `𝒟`, in `𝒟_Φ` or in the atlas.
 
-The route is Howard's. For each rank-one projective `O_F`-module `𝔫`, the line bundles `L(χ)` of
+*Route.* The route is Howard's. For each rank-one projective `O_F`-module `𝔫`, the line bundles `L(χ)` of
 §10.1 over `Hom_{O_F}(𝔫, B)`, `B` running over the moduli of principally polarized `O_F`-abelian
 schemes of signature `(n − 2, 0)` (finite étale over `O_F` by the deformation argument of How15
 Proposition 2.1.2, p. 7), give tautological degeneration data on the total space of `L_Φ^{−1}`,
@@ -2029,25 +2037,34 @@ for `n ≥ 3` each connected component of the complex fibre
 is a noncompact arithmetic quotient, `V` being isotropic, so its closure meets the boundary, and
 by (a), (b) and Zariski's connectedness theorem every irreducible component of a fibre of
 `M_Pap*` meets it. For (i), a point of `C_Φ(ℂ)` is the 1-motive `𝔫 → 𝔹` of the degeneration
-datum of (d), with `A₀` and `ϱ`; its mixed Hodge structure, with weight filtration
-`0 ⊂ J ⊂ J^⊥ ⊂ W`, and that of `A₀` have Hodge filtrations given by a point of `𝒟_Φ`, which
-gives the isomorphism, and following `ω_Φ` through it gives its fibre (BHKRY20, proofs of
-Propositions 3.3.3 and 3.5.1); over `ℂ` Mumford's construction of ShimuraCompactifications §6.5 on the tautological data is
-the analytic quotient of the torus extension by the image of `𝔫`, convergent near the zero
-section, and in Howard's coordinates `U` is a punctured disc bundle in `q` over `B_Φ(ℂ)`, glued to
-`M_□(ℂ)` by `(y, h) ↦ (y, hg)` (How15, §3.3).
+datum of (d), with `A₀` and `ϱ`. Its Hodge realization, with the recovery of the 1-motive from
+it, is the input gap:complex-one-motive-realization; an isomorphism of that realization with `g𝔞`
+respecting the weight filtrations, `0 ⊂ J ⊂ J^⊥ ⊂ W` on `g𝔞`, and the polarizations turns its
+Hodge filtration and that of `A₀` into a point of `𝒟_Φ`, which gives the isomorphism, and
+following `ω_Φ` through it gives its fibre (BHKRY20, proofs of Propositions 3.3.3 and 3.5.1);
+over `ℂ` Mumford's construction of ShimuraCompactifications §6.5 on the tautological data is the
+analytic quotient of the torus extension by the image of `𝔫`, convergent near the zero section,
+and in Howard's coordinates `U ∩ C_Φ(ℂ)` is, for a small enough radius, a punctured disc bundle in
+`q`, on which `(y, r) ↦ (y, rg)` is an open immersion modulo `Δ_Φ` (How15, §3.3, p. 28).
 
-The API: `UnitaryToroidalModel.openImmersion`; `.proper`; `.boundaryStratum` (the strata of (c)
-and their components over `ℂ`); `.formalBoundary` (the isomorphism of (d)); `.toPappas` (the
-morphism of (e)); `.semiAbelian`; `.hodgeLine` (the extensions of (g)); `.fourierJacobi` (the
-expansion of (h), linear in `ψ`); `.analyticBoundary` (the comparison of (i)).
+**API.**
+
+- The open immersion `M_□ ⊆ M_□*`, with properness and flatness (a).
+- The strata and their components over `ℂ` (c).
+- The isomorphism of formal completions (d).
+- The morphism `M_Kra* → M_Pap*` (e).
+- The semi-abelian scheme `𝒢` and the filtration `P` (f).
+- The extensions of `ω` and `Ω` (g).
+- The Fourier–Jacobi expansion of (h), linear in `ψ`.
+- The analytic boundary chart of (i).
 
 *Needs:* §§6.1, 6.6, 7.4, 7.8, 7.10, 7.11 and 10.1; ShimuraCompactifications §§6.1, 6.4, 6.5, 6.6
 and 6.8; PELModuli §M2.10; ShimuraVarieties §§0.5 and 5.10; AdelicAlgebraicGroups §3.4;
 AlgebraicModuliForArithmeticGeometry Layer 6; NeronModelsAndSemistableAbelianVarieties §3.10;
 ComplexComparisonPartII §§C0.3, C0.4 and C0.7; SchemeAndStackFoundations §§1.14, 1.19, 1.20,
 1.21, 4.8 and 4.9 (étale groupoids, Deligne–Mumford stacks, properties of morphisms of stacks,
-quotient stacks, formal completion and Stein factorisation); Tau Ceti mixed Hodge structures.
+quotient stacks, formal completion and Stein factorisation); Tau Ceti
+`TauCeti.Hodge.MixedHodgeStructure`; gap:complex-one-motive-realization.
 
 **Checks.**
 
@@ -2084,6 +2101,8 @@ ShimuraVarieties §§0.5 and 5.10; AdelicAlgebraicGroups §3.4; AbelianSchemesAn
 AlgebraicModuliForArithmeticGeometry Layer 6; NeronModelsAndSemistableAbelianVarieties §3.10;
 ComplexComparisonPartII §§C0.3, C0.4 and C0.7; SchemeAndStackFoundations §§1.14, 1.19, 1.20, 1.21,
 4.8 and 4.9.
+
+Supplier contracts: gap:complex-one-motive-realization (see Exact supplier contracts).
 
 ## Downstream consumers
 
@@ -2207,8 +2226,10 @@ It leaves to other roadmaps, by section:
   principal polarization of the Serre tensor of a CM elliptic curve by a self-dual hermitian lattice.
   Reduction theory of arithmetic quotients is AdelicAlgebraicGroups §3.4, semistable reduction
   NeronModelsAndSemistableAbelianVarieties §3.10, Artin approximation
-  AlgebraicModuliForArithmeticGeometry Layer 6, and complex analytic spaces, holomorphic bundles and
-  analytification ComplexComparisonPartII Layer C0.
+  AlgebraicModuliForArithmeticGeometry Layer 6, and holomorphic vector bundles and coherent
+  analytification, on schemes and on algebraic spaces, ComplexComparisonPartII §§C0.3, C0.4 and C0.7.
+  The Hodge realization of a complex 1-motive, with its equivalence with mixed Hodge structures, is
+  the contract gap:complex-one-motive-realization.
 
 The special-fibre geometry built on the models of Layers 7 and 8 — the basic isogeny correspondence
 of LTXZZ22 Theorem 4.3.5, the balloon, ground and link strata, link cohomology, the semistable
@@ -2284,6 +2305,12 @@ The declarations consumed, with what is assumed of them:
   no morphism of formal schemes and no formal smoothness, so the framed moduli of Layers 1–5 and
   the completions and quotients of Layer 9 are README targets whose carriers Tau Ceti does not yet
   have, and no target consumes these two declarations.
+- `TauCeti.Hodge.MixedHodgeStructure` (`TauCeti/Geometry/Hodge/Mixed/Basic.lean`): a mixed Hodge
+  structure on an integral module, an increasing rational weight filtration and a decreasing complex
+  Hodge filtration inducing a pure Hodge structure of weight k on the k-th graded piece. It is the
+  carrier of the Hodge realization in the route of §10.2(i), with weight filtration
+  `0 ⊂ J ⊂ J^⊥ ⊂ W`; the Hodge realization of a 1-motive is not supplied
+  (gap:complex-one-motive-realization).
 
 ### From TauCetiRoadmap.PELModuli
 
@@ -2426,6 +2453,8 @@ derived group is anisotropic), used in §10.2.
 
 §§C0.3, C0.4 and C0.7 (holomorphic vector bundles, coherent analytification and the analytification
 of algebraic spaces), used in §10.2(i).
+
+What ComplexComparisonPartII must provide (gap:complex-one-motive-realization): For a complex 1-motive u : Y → G, Y a free abelian group of finite rank and G an extension of a complex abelian variety by a complex torus, construct its Hodge realization H = {(x, y) ∈ Lie G × Y : exp x = u(y)}, with weight filtration W₋₂H the first homology of the torus, W₋₁H = H₁(G(ℂ), ℤ), the pairs (x, 0) with exp x = 0, and W₀H = H, and Hodge filtration F⁰ = ker(H ⊗ ℂ → Lie G): a torsion-free integral mixed Hodge structure of types (−1, −1), (−1, 0), (0, −1) and (0, 0) whose graded piece of weight −1 is polarizable. Prove that this is an equivalence from complex 1-motives onto such mixed Hodge structures, G(ℂ) being recovered as the quotient of W₋₁H ⊗ ℂ by its Hodge filtration and by W₋₁H and u from H → (H ⊗ ℂ)/F⁰, compatibly with duality and polarizations and with holomorphic families over a complex manifold (BHKRY20, proof of Proposition 3.3.3, p. 46, which applies Deligne's equivalence of complex 1-motives with these mixed Hodge structures).
 
 ### From TauCetiRoadmap.ShimuraCompactifications
 
