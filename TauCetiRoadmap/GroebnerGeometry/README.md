@@ -397,6 +397,26 @@ Tau Ceti `MonomialOrder.IsGroebnerBasis.isRemainder_iff_eq_normalForm` and
 - Over `ℤ` in the same lexicographic order, dividing `2x³` by `{x² − y}` gives `2xy`.
 - Division by `{1}` gives zero, and division by the empty set returns the dividend.
 
+### 1.12 Base change for monic Gröbner bases
+
+Let `φ : R →+* S` be a map of commutative rings with `S` nontrivial. If `G` is a Gröbner basis
+of `I` and every nonzero member of `G` is monic, its coefficientwise image is a Gröbner basis
+of the extended ideal. The nonzero basis elements retain their leading exponents, the standard
+monomials agree, and normal form commutes with the coefficient map. A reduced Gröbner basis
+maps to a reduced Gröbner basis. For a monic polynomial the coefficient at the leading exponent
+remains one and the support can only shrink. For the basis assertion, extend the standard-monomial
+basis of the quotient along `φ`, using the polynomial quotient base-change isomorphism. Division
+by the images of the basis elements produces a remainder supported on those standard monomials.
+In the extended ideal that remainder must vanish by linear independence. This also identifies
+the normal form after base change.
+
+*Needs:* §§1.1–1.2, §1.5; Mathlib tensor product of a basis;
+Tau Ceti `Ideal.tensorQuotientMvPolynomialEquiv`.
+
+**Check.** The reduced Gröbner basis `{x + y}` for lexicographic order `x > y` over `ℤ`
+specializes to the reduced basis `{x + y}` over `𝔽₂`. The polynomial `2x + y` has a nonunit
+leading coefficient over `ℤ`, and its leading exponent changes under the same map.
+
 ### Examples
 
 The reduced basis `{x − y, y² − 1}` of §1.4; the standard monomials of `(x² − y)` for two orders
@@ -1374,6 +1394,9 @@ prove.
 
 Left to other roadmaps:
 
+- Parameter strata and the specialization of polynomial families over them belong to
+  [ComprehensiveGroebnerSystemsAndCovers](../ComprehensiveGroebnerSystemsAndCovers/README.md).
+  They use the monic change-of-coefficients theorem in §1.12.
 - Identifications with Grassmannian and flag schemes, comparisons of sections and geometric Schubert
   ideals are SchubertGeometry's (Layer 6); they consume the polynomial results of Layer 5. No
   identification of a scheme with a homogeneous space is an input to this roadmap, and no Schubert or
