@@ -170,6 +170,8 @@ Its API is stated for a representation of P on a Hausdorff topological L-vector 
 - A P-equivariant L-linear map, in particular a continuous G-map, carries P-finite vectors to P-finite vectors and infinite-slope vectors to infinite-slope vectors.
 - Let v ∈ Π^P-fin with (u(pⁿ)−1)^k v = 0. For every b ∈ ℚ_p, (1−u(b))^k v lies in Π_c^P-fin: for every m ≥ −v_p(b) and N ≥ max(1, m+n), (Σ_(i=0)^(p^N−1) u(i))^k diag(p^m,1)(1−u(b))^k v = 0 (DLB17, Remarque 7.5, lines 1500–1519). The route: diag(p^m,1) conjugates u(b) to u(c) with c = p^m b ∈ ℤ_p and carries v to a vector killed by (u(p^N)−1)^k; writing c = c₀+p^N c₁ with c₀ ∈ ℤ, the identity (Σ_(i<p^N) u(i))(1−u(1)) = 1−u(p^N) and the expansion of u(p^N c₁) above make Σ_(i<p^N) u(i)·(1−u(c)) a multiple of u(p^N)−1 on the span of the u(i)(u(p^N)−1)^j diag(p^m,1)v, i ∈ ℤ, j < k, so its k-th power is zero there.
 
+*In Tau Ceti:* `Representation.mirabolicFinite`, `Representation.infiniteSlope`, `Representation.compactMirabolicFinite`, `Representation.mem_compactMirabolicFinite_iff`, `Representation.apply_mem_mirabolicFinite`, `Representation.apply_mem_compactMirabolicFinite`, `Representation.IntertwiningMap.apply_mem_mirabolicFinite`, `Representation.IntertwiningMap.apply_mem_infiniteSlope`, `Representation.sum_pow_apply_padicPhi_zpow_one_sub_pow_eq_zero`, `Representation.one_sub_pow_apply_mem_compactMirabolicFinite`, `Representation.infiniteSlope_trivial`, with P realised as the affine group of ℚ_p.
+
 **Checks.**
 
 - The zero vector satisfies both conditions.
@@ -189,6 +191,8 @@ Its API:
 - LP_c ⊂ LP is a P-stable inclusion. It is not surjective as soon as X ≠ 0.
 - A Γ-equivariant map X → X′ commuting with t induces a P-equivariant map on LP and LP_c.
 - The formula defines a left action of P.
+
+*In Tau Ceti:* `Representation.kirillovFunctions`, `Representation.compactKirillovFunctions`, `Representation.ext_of_mem_kirillovFunctions`, `Representation.compactKirillovFunctionsEquiv`, `Representation.compactKirillovFunctions_lt_kirillovFunctions`, `Representation.kirillovAction`, `Representation.kirillovSubrep`, `Representation.compactKirillovSubrep`, `Representation.compactKirillovSubrep_le_kirillovSubrep`, `Representation.kirillovMap`, `Representation.compactKirillovMap`, for any L-linear action of Γ on X and any compatible action of the additive group of ℚ_p; the action b ↦ ε(b)e^(tb) of the formula above is `AddChar.kirillovTwist`, with its compatibility `AddChar.apply_kirillovTwist_apply`.
 
 **Checks.**
 
@@ -525,6 +529,8 @@ Its API:
 ### 4.3 Extension of a partial operator with prescribed spectrum
 
 Let E be a d-dimensional L-vector space, S ⊂ E a subspace and A: S → E an L-linear map such that the only subspace T ⊂ S with A(T) ⊂ T is T = 0. Prove that for any d pairwise distinct λ₁,…,λ_d ∈ L there is an endomorphism B of E extending A that has an eigenbasis e₁,…,e_d with Be_i = λ_ie_i (CDN20, Lemme 2.18, line 1171). No algebraic closure of L is assumed. The route inducts on d along a maximal A-chain s, As, A²s, … inside S, whose iterates up to the first exit from S are linearly independent. It completes the companion block with the coefficients of ∏(X−λ_i), which alternate in sign. The proof must establish that the complementary partial operator again has no nonzero invariant subspace before the induction applies; the source omits this step. The source prints all-positive companion coefficients (source correction E13).
+
+*In Tau Ceti:* `LinearPMap.exists_extend_eigenbasis`.
 
 **Checks.**
 
@@ -938,6 +944,8 @@ Let A be a field, or a principal ideal domain with infinitely many maximal ideal
 
 The same statement and route hold for an A-algebra E that is finite as an A-module, acting A-linearly on V and W and commuting with G_ℚ_p, when the specialisations are isomorphic and absolutely irreducible as modules over (κ(x)⊗_A E)[G_ℚ_p]: replace A[G_ℚ_p] by E[G_ℚ_p] throughout, and compare the traces of the A-linear maps e∘g, e ∈ E and g ∈ G_ℚ_p, which span the image of E[G_ℚ_p].
 
+*In Tau Ceti:* `Representation.nonempty_equiv_of_nonempty_equiv_baseChange_residueField`, for one principal ideal domain with zero Jacobson radical (a field, or one with infinitely many maximal ideals), finite free modules and any monoid in place of G_ℚ_p, with the steps `Representation.isAbsolutelyIrreducible_baseChange_of_baseChange`, `Representation.trace_eq_of_nonempty_equiv_baseChange_residueField`, `Representation.IntertwiningMap.exists_eq_smul_and_baseChange_ne_zero` and `Representation.IntertwiningMap.nonempty_equiv_of_baseChange_ne_zero`. The variant with E is its case of the monoid G_ℚ_p × E acting by (g, e) ↦ e∘g; the reduction of a finite product to its factors is not there.
+
 **Checks.**
 
 - Over a discrete valuation ring O there is only one closed point. Let ρ have absolutely irreducible reduction, and let χ be the unramified character with χ(p) = 1+p. Then V = ρ and W = ρ⊗χ have isomorphic absolutely irreducible reductions, since 1+p ≡ 1 modulo p, but different determinants, since χ(p)² = (1+p)² ≠ 1, so they are not isomorphic. The trace step fails, and the hypothesis of infinitely many maximal ideals is needed. Nontriviality of χ and congruence to 1 do not suffice for this: at p = 2 the unramified quadratic character χ₀ has χ₀(2) = −1 ≡ 1 modulo 2, and ρ⊗χ₀ ≅ ρ for every ρ induced from G_(ℚ_4), since χ₀ is trivial on G_(ℚ_4); inducing a character whose reduction has order 3 on inertia gives such a ρ with absolutely irreducible reduction.
@@ -1225,7 +1233,7 @@ The tower, its period maps, commuting actions, Weil descent and central quotient
 
 ### From Tau Ceti
 
-Nothing is consumed from the pinned Tau Ceti. It has no carrier for the Drinfeld half-plane or its covers, p-adic Kirillov models, Robba rings, rigid analytic spaces, or locally analytic or Banach representations; its Drinfeld level structures concern elliptic curves and its Kirillov form concerns coadjoint orbits of Lie algebras. None of the headline theorems is statable at these pins; `Suggested.lean` names each one and what it lacks.
+No supplier statement is taken from the pinned Tau Ceti. It realises the items of §§1.3, 1.4 and 4.3 above, and that of §6.3 for one principal ideal domain, whose *In Tau Ceti:* lines name the declarations. It has the Robba ring (`TauCeti.RobbaRing`) but no (φ,Γ)-modules over it, and Banach representations of a topological monoid (`TauCeti.BanachRep`) but not admissible unitary ones; it has no P-finite Kirillov model of a representation of G (§1.5), no locally analytic representations and no carrier for the Drinfeld half-plane or its covers. Its Drinfeld level structures concern elliptic curves and its Kirillov form concerns coadjoint orbits of Lie algebras. None of the headline theorems is statable at these pins; `Suggested.lean` names each one and what it lacks.
 
 ### From TauCetiRoadmap.PadicLocalLanglandsForGL2Qp
 

@@ -44,8 +44,8 @@ headline theorem, and the carrier it lacks, is listed below; the README states e
   the carriers above, completed cohomology of definite quaternion algebras and the
   Čerednik–Drinfeld uniformisation of Shimura curves.
 * The topological irreducibility of `Π(π,0)` (README §2.3) and Colmez's weight change (README
-  §2.4). They lack locally analytic representations of `GL₂(ℚ_p)` on spaces of compact type, the
-  Robba ring with its `(φ,Γ)`-modules and the sheaf `Δ ⊠ ℙ¹(ℚ_p)`.
+  §2.4). They lack locally analytic representations of `GL₂(ℚ_p)` on spaces of compact type,
+  `(φ,Γ)`-modules over the Robba ring and the sheaf `Δ ⊠ ℙ¹(ℚ_p)`.
 * The weighted realisation and BGG row (README §7.2). Here and in the bullets on README §§7.4 and
   7.6, `π` is a supercuspidal representation of `GL₂(ℚ_p)` with trivial central character,
   `ρ = JL(π)`, `r ≥ 1` is such that `ρ` is trivial on `1 + p^r O_D`, and `V` is in the family of
@@ -74,10 +74,13 @@ headline theorem, and the carrier it lacks, is listed below; the README states e
 
 The pinned Mathlib has the de Rham period rings `BDeRhamPlus` and `BDeRham` of a perfectoid ring
 of integers and the linear-algebra and locally convex carriers the README cites, but none of the
-carriers named above; the pinned Tau Ceti has none of them either. The extension lemma for a
-partial operator with prescribed spectrum (README §4.3) and the rigidity of representations over
-principal ideal domains (README §6.3) are statable at the pins, but they are steps of the routes,
-not headline theorems, and the README states them.
+carriers named above. The pinned Tau Ceti has the Robba ring but no `(φ,Γ)`-modules over it,
+Banach representations of a topological monoid but not admissible unitary ones, and the
+distribution algebra of `ℤ_p` but not that of `ℤ_p^×`; it has none of the other carriers named
+above. It proves the statements on `P`-finite vectors and Kirillov function spaces (README
+§§1.3–1.4), the extension lemma for a partial operator with prescribed spectrum (README §4.3) and
+the rigidity of representations over one principal ideal domain (README §6.3); these are steps of
+the routes, not headline theorems, and the README names the declarations.
 -/
 
 namespace TauCetiRoadmap.PadicLocalLanglandsForGL2QpPartII
