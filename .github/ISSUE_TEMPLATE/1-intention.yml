@@ -167,6 +167,7 @@ body:
         - ChevalleyGroups
         - ChromaticHomotopyTheory
         - CircleMethodThreePrimes
+        - CircularDataInference
         - ClassFieldTheory
         - ClassicalAdicEtaleCohomology
         - ClassicalAdicEtaleCohomologyPartII
@@ -456,6 +457,7 @@ body:
         - GowersUniformityNorms
         - GraphColouring
         - GraphConnectivityAndFlows
+        - GraphManifolds
         - GraphReconstruction
         - GraphSearchStructure
         - GraphSpectra
@@ -722,6 +724,7 @@ body:
         - NilpotentOrbits
         - NonabelianLevelStructures
         - NonabsoluteIntegration
+        - NoncentralQuadraticFormsAndGeneralizedCochran
         - NoncommutativeAndEquivariantIwasawa
         - NoncommutativeFlatness
         - NoncommutativeGeometry
@@ -829,6 +832,7 @@ body:
         - PotentialModularityAndCompatibleSystems
         - PowerSpectraAndWienerKhinchin
         - PresentationsOfMonoidalCategories
+        - PrimeProductIntervals
         - PrimitiveGroupSocles
         - PrimitivePrimeDivisors
         - PrincipalPartsOfVectorValuedModularForms
@@ -855,6 +859,7 @@ body:
         - QuadraticCharactersAndReduction
         - QuadraticFormInvariants
         - QuadraticFormInvariantsPartII
+        - QuadraticFormsAndMultivariateTests
         - QuadraticMajoranaHamiltonians
         - QuadratureRulesAndPeanoKernels
         - QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups
@@ -1069,6 +1074,7 @@ body:
         - SupportVectorMachines
         - SurfaceBundlesAndMappingClassGroupsOfSpheres
         - SurfaceGroupCharacterVarieties
+        - SurfacesInFourManifolds
         - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
         - SymmetricFunctions
@@ -1079,6 +1085,7 @@ body:
         - SymplecticGeometry
         - SymplecticReidemeisterTorsionModSquares
         - TangentialBordism
+        - TannakianCategories
         - TauberianBoundaryConvergence
         - TaubesGromov
         - TeichmullerGeometry
@@ -1110,10 +1117,12 @@ body:
         - TropicalAndBerkovichArithmetic
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
+        - TwoKacMoodyAlgebras
         - TypeAHeckeAlgebras
         - TypeTwoComputability
         - UMDSpaces
         - UniformInfinitePlanarTriangulation
+        - UniformQuantifierEliminationForRealClosedFields
         - UniformSpanningTreesAndTransferCurrents
         - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
@@ -1134,6 +1143,7 @@ body:
         - WeilPositivityAndLiCriterion
         - WellQuasiOrdersAndKruskal
         - WienerChaosAndMalliavinCalculus
+        - WilksLambdaAndMANOVA
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
         - YoungIntegrationAndRoughPaths
