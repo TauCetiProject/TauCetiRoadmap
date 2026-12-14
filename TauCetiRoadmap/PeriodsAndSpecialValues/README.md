@@ -453,6 +453,32 @@ The interface includes the following facts.
 
 *Needs:* Layer PS.1.7; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1 (cohomological formula from the trace formula); EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6 (geometric Poincaré duality and Galois equivariance); MotivesAndAlgebraicCycles MC.2 (realization compatibility).
 
+### PS.1.9 Hecke motives of algebraic Hecke characters
+
+Let F be a number field and χ an algebraic Hecke character of F of conductor f with values in a number field E (GlobalNumberFields Layers 9–10). Through the fixed embedding of algebraic numbers into ℂ, which fixes every σ : F → ℂ together with the coefficient embedding τ : E → ℂ, write its ideal infinity type as μ : Hom(F, ℂ) → ℤ, so that χ((a)) = ∏_σ σ(a)^(μ(σ)) for every a ∈ F^× with a ≡ 1 mod^× f that is positive at every real place of F; the norm character N_F, a ↦ Na, has μ = 1 at every σ. Construct the Hecke motive M(χ): a motive over F with coefficients in E, of rank one, built from the motives h¹ of abelian varieties with complex multiplication and of finite étale F-schemes by duals, Tate twists, tensor products over E and direct factors cut out by idempotent absolute Hodge cycles, such that for every finite place λ of E and every finite place v of F prime to f and to the residue characteristic of λ, the λ-adic realization of M(χ) is unramified at v and geometric Frobenius at v acts on it by χ(v). Prove that M(χ) is unique up to isomorphism among such motives. PS.0.1–PS.0.4 use only realizations and their comparison, so they apply to M(χ) and to its restriction of scalars Res_(F/ℚ)M(χ), the motive over ℚ with coefficients in E and rank [F:ℚ] obtained by viewing the defining F-schemes as ℚ-schemes. For F = ℚ and χ of finite order, M(χ) is the motive A_χ of PS.1.5.
+
+To prove this, choose a finite extension F′ of F, Galois over ℚ, over which abelian varieties with complex multiplication by the maximal CM subfield of F′, of each of its CM types, have models with all their endomorphisms (ShimuraVarieties §§5.3 and 5.5). The infinity types of their characters ψ_A (ComplexMultiplicationAndExplicitReciprocity §4.1) generate those of the algebraic Hecke characters of F′ (GlobalNumberFields Layer 10), so χ∘N_(F′/F) is a product of characters ψ_A^(±1) and of a finite-order character, and the tensor product of the corresponding coefficient components of the h¹(A) with an Artin motive (MotivesAndAlgebraicCycles §6.10) has the required realizations over F′, with coefficients in a finite extension of E. Morphisms between motives so built are absolute Hodge classes (ShimuraVarieties §7.0i); with the main theorem of complex multiplication (ShimuraVarieties §5.10) they are the representations of the Taniyama extension of ShimuraVarieties §7.0b, on which χ defines a character with values in Res_(E/ℚ)𝔾_m, and M(χ) descends along it to F and to E. For uniqueness, a rank-one motive of this kind whose λ-adic realization is trivial has Betti realizations of Hodge type (0, 0) by the Shimura–Taniyama formula (ShimuraVarieties §5.8); they consist of absolute Hodge classes fixed by G_F, so the motive is the unit. The identities below follow from the corresponding identities of λ-adic characters and of infinity types.
+
+The interface includes the following facts.
+
+- Each Betti realization H_σ(M(χ)) is a one-dimensional E-vector space, and H_σ(M(χ)) ⊗_(E,τ) ℂ has Hodge type (μ(σ), μ(c∘σ)), with c complex conjugation; the de Rham realization is free of rank one over F ⊗_ℚ E.
+- For ι : ℚbar_ℓ ≅ ℂ, the λ-adic realization at the place λ of E induced by ι⁻¹∘τ, extended to ℚbar_ℓ, is the character r_(ℓ,ι) of the idelic character of χ (AutomorphicGaloisRepresentationsPartII §AG2.0.4, whose Artin map sends uniformizers to geometric Frobenius elements); the finite L-function of M(χ) is the Hecke L-function L(χ, s).
+- M(χ) ⊗_E M(χ′) ≅ M(χχ′), M(χ⁻¹) ≅ M(χ)^∨, and M of the trivial character is the unit motive of F with coefficients in E; by PS.0.3 the period classes of tensor products multiply.
+- M(χN_F^n) ≅ M(χ)(−n) for every integer n; in particular M(N_F) is the Tate motive ℚ(−1) over F with coefficients in E.
+- If μ = 0 then χ has finite order and M(χ) is the Artin motive on which G_F acts through r_(ℓ,ι)(χ); its comparison is defined over ℚbar, so the period class of Res_(F/ℚ)M(χ) and, where PS.0.4 defines them, its plus and minus periods have representatives in (ℚbar ⊗_ℚ E)^×.
+- For a finite extension F′/F, M(χ∘N_(F′/F)) ≅ M(χ)_(F′), and χ∘N_(F′/F) has infinity type σ′ ↦ μ(σ′|_F).
+- The Betti realization of Res_(F/ℚ)M(χ) is ⊕_σ H_σ(M(χ)), on which F∞ maps H_σ(M(χ)) to H_(c∘σ)(M(χ)); its de Rham realization is that of M(χ) viewed over ℚ, and its finite L-function is L(χ, s). For F ⊇ K and a motive N over K, Res_(F/ℚ)(N_F) ≅ Res_(K/ℚ)(N ⊗ Res_(F/K)𝟙), with Res_(F/K)𝟙 the Artin motive of Spec F over K.
+- If A/F is an abelian variety with a CM field T ⊂ End⁰_F(A) of degree 2 dim A and ψ_A is its Hecke character, then h¹(A), with T acting by pullback, is M(ψ_A) with coefficients in T: its Betti realization at σ is H¹(A_σ(ℂ), ℚ), its de Rham realization is H¹_dR(A/F), and for τ : T → ℂ the (σ, τ)-component of the comparison is integration of a τ-eigenclass of H¹_dR(A/F) ⊗_(F,σ) ℂ over a T-basis of H₁(A_σ(ℂ), ℚ).
+
+**Checks.**
+
+- Over ℚ, M(N_ℚ) is ℚ(−1): geometric Frobenius at p acts by p and the Hodge type is (1, 1), as in PS.0.5. Letting arithmetic Frobenius act by χ(v) instead gives ℚ(1), of type (−1, −1).
+- For the curve C : y² = x³ − x over K = ℚ(i), with [i](x, y) = (−x, iy), K acting on h¹(C) by pullback and ψ the character of ComplexMultiplicationAndExplicitReciprocity §4.1, ψ((λ)) = λ for λ ≡ 1 mod (2 + 2i), so μ(σ) = 1 and μ(c∘σ) = 0 at the inclusion σ. Since the pullback of dx/y by [i] is i·dx/y, the line H_σ ⊗_(K,σ) ℂ is H^(1,0), of type (1, 0); the conjugate character λ ↦ λ̄ has type (0, 1) there. Geometric Frobenius at (−1 + 2i) acts by −1 + 2i, and 5 + 1 − Tr(−1 + 2i) = 8 = #C(𝔽₅).
+- The quadratic character of ℚ of conductor 4 has μ = 0, and M(χ) is the sign line of h⁰(Spec ℚ(i)): F∞ acts on it by −1, and integration sends i ∈ ℚ(i) = H⁰_dR to the function (i, −i) on the two embeddings, which is i times a basis of that line, so its comparison period is i up to ℚ^×, algebraic, whereas ℚ(−1) has period (2πi)^(−1).
+- For F = E = ℚ(i) and χ((λ)) = λ⁻⁴, Res_(F/ℚ)M(χ) has rank two over E with Hodge types (−4, 0) and (0, −4), so by PS.1.3 its critical integers are −3, −2, −1 and 0.
+
+*Needs:* Layers PS.0.1–PS.0.5, PS.1.3 and PS.1.5; GlobalNumberFields Layers 9–10 (algebraic Hecke characters, conductors and infinity types); ComplexMultiplicationAndExplicitReciprocity §4.1 (the Hecke character of a CM abelian variety and its Frobenius); ShimuraVarieties §§5.3, 5.5, 5.8 and 5.10 (CM abelian varieties, their number-field models, the Shimura–Taniyama formula and the main theorem of complex multiplication), §7.0b (the Taniyama extension) and §7.0i (absolute Hodge tensors on abelian varieties); AutomorphicGaloisRepresentationsPartII §AG2.0.4 (the ℓ-adic character of an algebraic Hecke character); MotivesAndAlgebraicCycles Layer 1 (projectors), §6.10 (Artin motives) and MC.2 (realizations).
+
 ### Examples
 
 - the real Gamma regularity condition holds at 1, −1 and 2 and fails at 0 and −2; the unit-motive criticality condition holds at 2 and −1 and fails at 0 and 1.
@@ -462,7 +488,7 @@ The interface includes the following facts.
 
 ### Dependencies
 
-Layer PS.0; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5; DirichletPadicLFunctions L0; MotivesAndAlgebraicCycles Layer 1, MC.2 and §6.10; ModularCurvesPartII §§14.1–14.4a, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; TauCetiRoadmap ModularForms Layer 8; Mathlib `Complex.Gammaℝ`, `Complex.Gammaℂ`, riemannZeta, DirichletCharacter.completedLFunction; SmallRamificationAndAbelianVarietyBaseCases §5.0d; AutomorphicGaloisRepresentationsPartII §AG2.P.4, ‘Arbitrary-rank compatible data and operations’; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; EllipticIntegrals Milestones 1 and 3.
+Layer PS.0; ArithmeticGaloisRepresentations §§2.4–2.6, §3.3; AutomorphicLFunctionsAndLocalFactors AL.1, AL.3, AL.4, AL.5; DirichletPadicLFunctions L0; MotivesAndAlgebraicCycles Layer 1, MC.2 and §6.10; ModularCurvesPartII §§14.1–14.4a, 16.1–16.4; AlgebraicModularFormsAndSerreWeights §6.1; WeightsInEtaleCohomology §§5.2, 5.5; NeronModelsAndSemistableAbelianVarieties §6.10; WeilConjectures WC.1–WC.2; EtaleDualityAndPerverseSheaves Layer 0, §§0.5–0.6; TauCetiRoadmap ModularForms Layer 8; Mathlib `Complex.Gammaℝ`, `Complex.Gammaℂ`, riemannZeta, DirichletCharacter.completedLFunction; SmallRamificationAndAbelianVarietyBaseCases §5.0d; AutomorphicGaloisRepresentationsPartII §AG2.P.4, ‘Arbitrary-rank compatible data and operations’; PotentialModularityAndCompatibleSystems §§1.6–1.7, 1.15; EllipticIntegrals Milestones 1 and 3. PS.1.9 also uses GlobalNumberFields Layers 9–10, ComplexMultiplicationAndExplicitReciprocity §4.1, ShimuraVarieties §§5.3, 5.5, 5.8, 5.10, 7.0b and 7.0i, and AutomorphicGaloisRepresentationsPartII §AG2.0.4.
 
 ## Layer PS.2: formal periods and the evaluation comparison
 
@@ -2594,6 +2620,22 @@ The principal classical polylogarithm Li_n, equal to its series on the open unit
 ### ColemanIntegration L1.12 and AnabelianGeometryAndNonabelianChabauty NC.2
 
 ColemanIntegration L1.12 supplies `WordAlgebra`, its word basis, shuffle multiplication with multiplicities, associativity, commutativity, length filtration and coefficient base change. For the pure two-letter algebra use A=ℚ, Ω=0 and zero forms and derivation; for iterated integrals use the given differential forms. AnabelianGeometryAndNonabelianChabauty §2.0 ‘Word algebra and shuffle coordinates’ supplies `wordShuffleDuality`, its all-cut deconcatenation and finite-word/augmentation-quotient pairing; §2.4 uses precisely the finite coefficient subcoalgebras. Layer NC.2 supplies the generic unipotent de Rham and étale groupoid (PS.9.10). PS.9.2 transports the two-letter basis through Bool≃Fin 2 and constructs only the index-specific subalgebras and stuffle structure.
+
+### GlobalNumberFields Layers 9–10
+
+Algebraic Hecke characters with their conductors and ideal infinity types, to which PS.1.9 attaches motives.
+
+### ComplexMultiplicationAndExplicitReciprocity §4.1
+
+The algebraic Hecke character ψ_A of an abelian variety with complex multiplication and its Frobenius values, used in PS.1.9.
+
+### ShimuraVarieties §§5.3, 5.5, 5.8, 5.10, 7.0b and 7.0i
+
+CM abelian varieties with their algebra action and number-field models (§§5.3, 5.5), the Shimura–Taniyama formula (§5.8), the main theorem of complex multiplication (§5.10), the Taniyama extension (§7.0b) and absolute Hodge tensors on abelian varieties (§7.0i), used in PS.1.9.
+
+### AutomorphicGaloisRepresentationsPartII §AG2.0.4
+
+The ℓ-adic character r_(ℓ,ι)(χ) of an algebraic Hecke character, with the Artin map sending uniformizers to geometric Frobenius elements, used in PS.1.9.
 
 ## References
 
