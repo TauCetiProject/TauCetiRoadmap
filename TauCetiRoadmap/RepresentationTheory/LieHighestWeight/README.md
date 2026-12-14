@@ -1509,7 +1509,7 @@ the stated scalar extension; “formally real” is never asserted over algebrai
   Baez §4.1, Theorem 4, p. 37 concerns the compact real derivations instead;
   their 7-dimensional imaginary module is discussed immediately after that theorem.
 
-*Needs:* Layer 7's normalized presentation; Tau Ceti `TauCeti.derivationLieAlgebra`,
+*Needs:* §7.1's normalized presentation; Tau Ceti `TauCeti.derivationLieAlgebra`,
 `TauCeti.Octonion.imaginaryLieSubmodule`, `TauCeti.Octonion.cartanSubalgebra`,
 `TauCeti.Octonion.lieBasis`, `TauCeti.Octonion.g₂ToDerivationLieAlgebra` and
 `TauCeti.Octonion.g₂ToDerivationLieAlgebra_surjective`; Mathlib `LieAlgebra.g₂`.
@@ -1545,9 +1545,9 @@ the stated scalar extension; “formally real” is never asserted over algebrai
   its irreducibility is a model-specific target using the split root action.
   Use the native cyclic determinant and cubic/trace identities from the
   supplier contract. The extra comparison preserves this actual determinant
-  under the Hermitian-matrix/doubling equivalence, with the scalar-extension
-  comparison specified in the compact track below (Baez §3.4, p. 32;
-  Schafer, 1961 notes, Chapter IV, equations (39)–(42′), pp. 40–41).
+  under the Hermitian-matrix/doubling equivalence (Baez §3.4, p. 32;
+  Schafer, 1961 notes, Chapter IV, equations (39)–(42′), pp. 40–41); the
+  scalar-extension comparison is §8.5's target and is not used here.
 
   **Checks of the imported determinant.**
 
@@ -1562,7 +1562,7 @@ the stated scalar extension; “formally real” is never asserted over algebrai
   Over ℝ this native carrier remains split. The separate division-octonion
   construction below supplies the formally real compact Albert carrier.
 
-*Needs:* §8.1's octonion comparison; Layer 7's normalized presentation; Tau Ceti
+*Needs:* §8.1's octonion comparison; §7.1's normalized presentation; Tau Ceti
 `TauCeti.AlbertAlgebra` with its trace, cyclic determinant and
 `TauCeti.AlbertAlgebra.finrank_traceZeroLieSubmodule`, `TauCeti.derivationLieAlgebra`,
 `TauCeti.F4ShortRoot.serreRepresentation` and
@@ -1691,7 +1691,7 @@ classification is used.
   form, and its native derivation Lie algebra with bracket and trace-zero
   representation. These generic algebra APIs precede classification. The
   complexification/type identification follows this algebraic sublane and
-  Layer 8's split-F₄ theorem. Construct the real tensor products
+  §8.3's split-F₄ theorem. Construct the real tensor products
   `ℂ ⊗[ℝ] TauCeti.DivisionOctonionReal` and
   `ℂ ⊗[ℝ] J`. The complex-linear extension of positive real
   conjugation sends `z⊗x` to `z⊗Star.star x`, fixing the complex coefficient;
@@ -1719,7 +1719,7 @@ classification is used.
   finite-dimensional Leibniz-equation kernels and flat scalar extension,
   including bracket preservation. Consume native
   `TauCeti.derivationLieAlgebraCongr` on the preceding multiplicative
-  linear equivalence, then Layer 8's split Albert identification, to
+  linear equivalence, then §8.3's split Albert identification, to
   identify the complexified derivation algebra with the split
   type-F4 complex Lie algebra. Derive dimension 52 and zero real centre of the
   real derivation algebra by faithful
@@ -1825,7 +1825,7 @@ classification is used.
   its bracket equation and compatibility with composition of scalar extensions.
   For the product-preserving equivalence e:C_A→A_split, use native
   TauCeti.derivationLieAlgebraCongr, whose evaluation is D↦e∘D∘e⁻¹.
-  The final map to the split Serre algebra is the composite with Layer 8's
+  The final map to the split Serre algebra is the composite with §8.3's
   identification; its inverse and bracket law are the composite ones.
 
   **Checks for derivation base change.** In the scalar-matrix Jordan subalgebra
@@ -1856,7 +1856,9 @@ classification is used.
   change; the product-preserving equivalence for transport; §8.3's split F₄
   identification only for the final type comparison.
 
-*Needs:* §8.4's division octonions; native `TauCeti.AlbertAlgebra` layout, `TauCeti.Octonion`,
+*Needs:* §8.4's division octonions, their complexification `exists_complexified_divisionOctonion_equiv`
+for the octonion comparison above and §8.4's finite-dimensional Leibniz-kernel base change;
+native `TauCeti.AlbertAlgebra` layout, `TauCeti.Octonion`,
 `TauCeti.derivationLieAlgebra` and `TauCeti.derivationLieAlgebraCongr`;
 Mathlib `Algebra.TensorProduct` and `QuadraticForm.baseChange`; §8.3's
 split F₄ identification for the complexified compact Albert derivation algebra.
@@ -1961,7 +1963,7 @@ split F₄ identification for the complexified compact Albert derivation algebra
 
 *Needs:* §§8.1–8.3 for the split composition and Albert algebras and the G₂/F₄ derivation
 models; §§8.4–8.5 for the compact derivations in the checks and the Leibniz-kernel scalar
-extension; Layer 7 (`serreLift_injective_of_base` and the presentation isomorphism);
+extension; §7.1 (`serreLift_injective_of_base` and the presentation isomorphism);
 RootSystems Layers 1–6; Tau Ceti `TauCeti.finrank_prod_sl_exteriorPower_dual`,
 `TauCeti.E6Minuscule`, `TauCeti.E7Minuscule`, `TauCeti.DynkinType.lieAlgebraBaseChange`,
 `TauCeti.DynkinType.hasCartanType_baseChange`, `TauCeti.exists_isSerreSystem_of_base` and
@@ -2568,7 +2570,7 @@ the finite identities exported here do not depend on those constructions.
 Layer 9's reductive enveloping-product and center-factor constructions consume the native product/abelian/tensor-centralizer APIs and the existing early reductive splitting. Its HC and invariant-polynomial refinements consume Layer 7. None consumes an algebraic group, Borel–Weil or characteristic-class cohomology.
 
 ChevalleyGroups C2 specializes the split Serre presentation of §7.1 to the pinned rational
-split Lie algebras of the Dynkin types; Layer 8's dimension route runs over every
+split Lie algebras of the Dynkin types; §8.6's dimension route runs over every
 characteristic-zero field directly and does not use that specialization.
 
 Layer 10 consumes the native affine and extended affine Weyl groups, the fundamental alcove and the coweight lattice, the native integral-weight predicates, and RootSystems Layers 1–6 for finite root geometry and the based classification. It uses no Lie group and no period lattice. LieGroups Layer 7 consumes the split Serre presentation of §7.1; the compact-group applications named in Scope and ownership follow LieGroups and are not targets of this roadmap.
@@ -3126,7 +3128,7 @@ estimate is needed for that finite sum.
   representation of the presented algebra of `CartanMatrix.F₄ᵀ`, and
   `TauCeti.F4ShortRoot.serreRepresentationBaseChange`, in `F4/ShortRoot/Represented/Serre.lean`,
   its version over every commutative ring. The E₇ counterpart is `TauCeti.E7Minuscule`
-  (Layer 8). None of them identifies a constructed model.
+  (§8.6). None of them identifies a constructed model.
 - `TauCeti.Octonion K`, its norm and trace, and
   `TauCeti.Octonion.finrank_derivationLieAlgebra`, in
   `TauCeti/Algebra/Octonion/Basic.lean` and `Derivation.lean`, supply the split
@@ -3244,7 +3246,7 @@ estimate is needed for that finite sum.
   and trace over a commutative ring, positivity and inverses over a linearly ordered field,
   and the real division octonions. The pin has no Moufang identity on this carrier (it has
   them on the split `TauCeti.Octonion`, `TauCeti.Octonion.moufang_left`), no normed structure,
-  no imaginary part or cross product and no statement about its derivations; those are Layer 8
+  no imaginary part or cross product and no statement about its derivations; those are §8.4
   targets.
 - `RootPairing.coweightLattice`, `RootPairing.toDualRootSpan`,
   `RootPairing.toDualRootSpan_injective` and `RootPairing.finite_quotient_corootSpan_map`, in
@@ -3437,10 +3439,10 @@ and the translation by ρ, not the interpolation-and-averaging construction.
   for Cayley–Dickson conventions and §3.4, p. 32 for the Albert determinant;
   §4.1, Theorem 4, p. 37 and §4.2, Theorem 5, p. 41 for compact G₂/F₄;
   §§4.3–4.5, pp. 42–48, Theorems 6–7, for magic-square E₆/E₇ and
-  the Freudenthal 56-dimensional carrier. The split-field route is stated in Layer 8.
+  the Freudenthal 56-dimensional carrier. The split-field route is stated in §8.6.
 - J. M. Landsberg and L. Manivel, *The projective geometry of Freudenthal’s magic square*,
   arXiv:math/9908039v1 (1999), §1.1, p. 2, for the complex Freudenthal–Tits construction
-  cited in Layer 8. This background does not supply the arbitrary-field bracket comparisons
+  cited in §8.6. This background does not supply the arbitrary-field bracket comparisons
   of Layer 8.
 - R. Goodman, N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255 (2009),
   highest-weight theory for `gl_n` and the classical groups, the trace-form Casimir, isotypic
