@@ -1398,7 +1398,7 @@ in the identification when transporting a factor diffeomorphism.
 Induct on the finite assembly while keeping smooth identifications of untouched
 components. Connectedness and nonemptiness give one final sphere.
 
-Assemble `poincare_3d_smooth` with exactly the hypotheses displayed in
+Assemble `nonempty_diffeomorph_sphere_three` with exactly the hypotheses displayed in
 `Suggested.lean`. Choose the initial metric and normalized scale, construct the
 budget-compatible flow, prove its extinction, reconstruct it and classify its
 factors. Quantify over the closed simply connected smooth manifold in the
@@ -1532,7 +1532,7 @@ comparison, item 1. Target 15.1 consumes 14.1.
 Transport compactness, Hausdorffness, connectedness and simple connectedness
 through the target 14.1 identification. Apply Layer 13 to the resulting smooth
 manifold and forget the smooth structure of its diffeomorphism to obtain
-`poincare_3d_topological`, the exact topological `Homeomorph` endpoint in
+`nonempty_homeomorph_sphere_three`, the exact topological `Homeomorph` endpoint in
 `Suggested.lean`. A new atlas on the same topological carrier preserves
 these properties. Expose the general
 homeomorphism/diffeomorphism transport lemmas used in this assembly.
@@ -1585,7 +1585,7 @@ Mathlib's existing predicate
 `ContinuousMap.HomotopyEquiv.NonemptyDiffeomorphSphere M 3`. It quantifies over
 all compatible smooth atlases and assumes neither compactness nor simple
 connectedness as an extra input. Apply 15.1 in the topological presentation to
-prove `poincare_3d_topological_homotopyEquiv` from `Suggested.lean`, the
+prove `nonempty_homeomorph_sphere_three_of_homotopyEquiv` from `Suggested.lean`, the
 dimension-three case of the wanted contract
 `ContinuousMap.HomotopyEquiv.nonempty_homeomorph_sphere` in
 `Wanted/Geometry/Manifold/PoincareConjecture.lean`.
