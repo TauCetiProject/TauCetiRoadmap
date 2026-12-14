@@ -907,7 +907,7 @@ subgroup `Sp_{2g}(ℤ_p)`, contains exactly one member with a nonzero `Sp_{2g}(�
 that member has trivial packet character (Tai17 Lemma 4.1.1, p. 305); the whole local packet need not
 be a singleton. Local multiplicity one is used only in the holomorphic cases of §§3.5 and 3.8.
 
-*Needs:* §3.2; ModularityAndLanglandsExtensions §§3.15 and 3.17 with its standing premises.
+*Needs:* §3.2; EndoscopicTransferAndUnitaryTraceComparison §11.0g; ModularityAndLanglandsExtensions §3.17 with its standing premises.
 
 **Checks.**
 
@@ -1351,8 +1351,8 @@ unit class; §4.6 then gives even valuations.
   `GL_n(R)`.
 - `spinor_charpoly_obstruction` uses all primes, `p = 2` included.
 
-*Needs:* §4.6; GeometryOfNumbersAndQuadraticArithmetic §2.4.2 for `p` odd and the unit property
-requested there (gap:integral-spinor-norm-units) for `p = 2`; Mathlib `Matrix.toQuadraticForm'`,
+*Needs:* §4.6; GeometryOfNumbersAndQuadraticArithmetic §2.4.2 for `p` odd and
+GeometryOfNumbersAndQuadraticArithmetic §2.10 for `p = 2`; Mathlib `Matrix.toQuadraticForm'`,
 `Matrix.charpoly`, `PadicInt`.
 
 **Checks.**
@@ -1597,8 +1597,9 @@ For `SO₃` the recovered masses give
 
 AutomorphicSpectralTheory §§6.9, 6.17, 6.19–6.20; SymplecticReidemeisterTorsionModSquares §4.1;
 OrthogonalSpinGroups Layer 1 and Tau Ceti's `CliffordAlgebra.orthogonalSpinorNorm`;
-GeometryOfNumbersAndQuadraticArithmetic §2.4; LieHighestWeight Layer 6; ClassicalGroups Layers 4–5;
-Mathlib's level-one dimension formula, characteristic polynomials and `p`-adic integers; Layers 1–3.
+GeometryOfNumbersAndQuadraticArithmetic §§2.4, 2.10; LieHighestWeight Layer 6; ClassicalGroups
+Layers 4–5; Mathlib's level-one dimension formula, characteristic polynomials and `p`-adic integers;
+Layers 1–3.
 
 ## Layer 5: cuspidal classifications through motivic weight twenty-four
 
@@ -2597,7 +2598,7 @@ product (CT19a Definition 1.5).
 - The `N`-invariants of `⋀^g ℚ^Ω` are `ℚσ_C` for `g ∈ {0, 8, 12, 16, 24}` and `0` otherwise (CT19a
   Proposition 1.4, proof).
 
-*Needs:* §8.3; AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1; CFSGBasicProperties P2-L;
+*Needs:* §8.3; AlgebraicCodingTheory Layer 5; SporadicOrders Layer 1; CFSGBasicProperties Layer 8;
 Rank24LatticeConstructions Layer 6; `TauCeti.BinaryGolay.code`, `TauCeti.BinaryGolay.weightEnumerator_code`, `TauCeti.leechLattice`.
 
 **Checks.**
@@ -2645,7 +2646,7 @@ The definition is a submodule: invariance is preserved by sums and scalar multip
 - The invariant forms for `L` and for an isometric lattice correspond under the isometry.
 - Every element of `O(Leech)` has determinant `1`, the case `g = 24`.
 
-*Needs:* §§6.6–6.7, 8.4; CFSGBasicProperties P2-L (gap:conway-group-average-charpoly);
+*Needs:* §§6.6–6.7, 8.4; CFSGBasicProperties Layer 8 (gap:conway-group-average-charpoly);
 OrthogonalTamagawaAndLatticeMass §4.2; Rank24LatticeConstructions Layer 6; `TauCeti.IntegralLattice`,
 `TauCeti.IntegralLattice.Isometry`, `TauCeti.IntegralLattice.vectorsOfNorm`, `TauCeti.leechLattice`;
 Mathlib `AlternatingMap`.
@@ -2919,7 +2920,7 @@ It leaves to named roadmaps, by section:
 - Classes of even unimodular lattices of ranks 16 and 24, the uniqueness of the rootless rank-24
   class, the mass of even unimodular lattices and automorphism orders: OrthogonalTamagawaAndLatticeMass
   §§3.1, 4.1 and 4.2. Genus theory and integral spinor norms: GeometryOfNumbersAndQuadraticArithmetic
-  §2.4.
+  §§2.4 and 2.10.
 - The closed formulas and rational enclosures of the eight explicit-formula scalars, rational Gram
   witnesses, the multiplicity lift and ellipsoid covers:
   ComputationalNumberTheory §§4.17, 4.17a, 4.18, 4.26 and 4.29–4.34, and §5.1 for the
@@ -3166,10 +3167,9 @@ arithmetic subgroup and holomorphic weight are SiegelModularForms'.
   `R^× K^{×2}`. For `p` odd a regular quadratic form on `ℤ_pⁿ` is unimodular for its polar form
   (`det(c + cᵀ) = ±1` or `±2`, a unit), and in rank one `SO(q)` is trivial, so §2.4.2 supplies the
   odd primes of §4.7.
-- What GeometryOfNumbersAndQuadraticArithmetic must provide (gap:integral-spinor-norm-units): for
-  `p = 2` and every regular quadratic form `q` on `ℤ₂ⁿ` (nondegenerate, or of odd rank with unit
-  half-discriminant), the spinor norm of every element of `SO(q)(ℤ₂)` lies in the image of `ℤ₂^×`
-  in `ℚ₂^×/ℚ₂^{×2}`, proved by lifting to `GSpin(q)(ℤ₂)`.
+- §2.10: for `p = 2` and every regular quadratic form `q` on `ℤ₂ⁿ` (nondegenerate, or of odd rank
+  with unit half-discriminant), the spinor norm of every element of `SO(q)(ℤ₂)` lies in the image of
+  `ℤ₂^×` in `ℚ₂^×/ℚ₂^{×2}`, proved by lifting to `GSpin(q)(ℤ₂)`.
 
 ### From TauCetiRoadmap.OrthogonalTamagawaAndLatticeMass
 
