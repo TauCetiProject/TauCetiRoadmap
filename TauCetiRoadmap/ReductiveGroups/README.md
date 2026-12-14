@@ -395,14 +395,13 @@ prove them equivalent** rather than committing.
   `PseudoReductive/Basic.lean` defines `TauCeti.pseudoReductiveCommHopfAlgProperty` (smooth,
   geometrically connected, with trivial `k`-unipotent radical) over every field and proves
   `TauCeti.reductiveCommHopfAlgProperty.pseudoReductive` (reductive implies pseudo-reductive),
-  `TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive` (equality over an algebraically
-  closed field), `TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`
+  `TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive` (equality over a perfect
+  field), `TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`
   (for smooth geometrically connected `G` over any field, `G/R_(u,k)(G)` is pseudo-reductive),
-  `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over an
-  algebraically closed field the same quotient is reductive) and
+  `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over a
+  perfect field the same quotient is reductive) and
   `TauCeti.AdditiveGroup.not_pseudoReductiveCommHopfAlgProperty_coordinateHopfAlgebra` (`𝔾_a` is
-  not pseudo-reductive). Its module states that equality of the two notions over perfect fields
-  is not proved there. `Solvable/LinearlyReductive.lean` proves
+  not pseudo-reductive). `Solvable/LinearlyReductive.lean` proves
   `TauCeti.linearlyReductiveCommHopfAlgProperty_iff_torus_of_isSolvable`: over an algebraically
   closed field, in every characteristic, a reduced connected group of finite type with solvable
   rational points is linearly reductive exactly when it is a torus;
@@ -417,9 +416,10 @@ prove them equivalent** rather than committing.
   `TauCeti.Algebra.WeilRestriction.instSmooth` and
   `TauCeti.Algebra.WeilRestriction.instIsCocomm` make it smooth and commutative; and
   `TauCeti.Algebra.WeilRestriction.geometricallyConnectedCommHopfAlgProperty_multiplicativeGroup`
-  makes it geometrically connected when `A` is a field and `B` finite-dimensional. Neither
-  pseudo-reductivity nor the failure of reductivity of `Res_(K/k) 𝔾_m` for purely inseparable
-  `K/k` is proved there.
+  makes it geometrically connected when `A` is a field and `B` finite-dimensional.
+  `Algebra/AlgebraicGroup/MultiplicativeGroup/WeilRestriction/PseudoReductive.lean` proves
+  `Res_(K/k) 𝔾_m` pseudo-reductive for every finite `K/k` and not reductive for nontrivial
+  purely inseparable `K/k` (9D.9).
 - **Unipotent matrix groups: exponential, logarithm and contractibility.**
   `Algebra/AlgebraicGroup/GeneralLinear/Unipotent/` treats a closed subgroup `H ⊆ GLₙ` cut out by
   a Hopf ideal `I` over a commutative `ℚ`-algebra `R`, with no smoothness, connectedness or
@@ -1822,12 +1822,15 @@ has reduced source and is trivial, and the centre contains every central closed 
 of the morphism `g ↦ gng⁻¹`, is a closed subgroup, and a dual-number point `1 + εX` lies in it
 exactly when `Ad(n)X = X`; so `Lie C_G(n) = Lie G`. Being smooth by Cartier's theorem, `C_G(n)` has
 dimension `dim Lie G = dim G` (Layer 2), so it is all of `G`, which is smooth and connected, hence
-irreducible (§3.5), and `n` is central.
+geometrically connected (§3.5) and irreducible
+(`TauCeti.geometricallyConnectedCommHopfAlgProperty.irreducibleSpace`), and `n` is central.
 
 *Needs:* Layer 2's `Ad`, acting on points as the differential of conjugation, and the equality of
 tangent and group dimension for smooth groups; §3.1's scheme kernels and closed subgroups; §3.5 for
-connectedness; Cartier's theorem `TauCeti.smoothCommHopfAlgProperty_of_charZero` and the pinned
-centre (supplier contracts, *Native tangent and smoothness interfaces* and *Native group-scheme
+geometric connectedness; the pinned irreducibility of a geometrically connected group
+`TauCeti.geometricallyConnectedCommHopfAlgProperty.irreducibleSpace`; Cartier's theorem
+`TauCeti.smoothCommHopfAlgProperty_of_charZero` and the pinned centre (supplier contracts,
+*Native tangent and smoothness interfaces* and *Native group-scheme
 dictionaries, Jordan decomposition and tori*), with
 `TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_centerDefiningIdeal` and
 `TauCeti.CommHopfAlgCat.centerDefiningIdeal_le_iff`.
@@ -2539,7 +2542,7 @@ Lie–Kolchin theorem (supplier contracts) for the converse of the character cri
   change holds (`TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_baseChange_le`).
   For a smooth connected G over a perfect field k, compare the native k-unipotent radical with
   the geometric radical: the base change of its closed inclusion to k̄ identifies with the
-  native radical inclusion of G over k̄. Over k̄ the represented quotient G/R_u(G)
+  native radical inclusion of G over k̄. Over a perfect field the represented quotient G/R_u(G)
   is reductive and over every field the quotient by the k-radical is pseudo-reductive,
   both pinned (`TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical`,
   `TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`). Prove that
@@ -2548,6 +2551,8 @@ Lie–Kolchin theorem (supplier contracts) for the converse of the character cri
   with arbitrary extension of k (Milne, Remark 17.94(a), p. 382, and
   Propositions 19.9 and 19.11, pp. 399–400). Over an imperfect field the radical of G over k̄ need not descend;
   Layer 9D treats the native k-radical and the pseudo-reductive distinction.
+
+*In Tau Ceti:* `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal` (the `k`-unipotent radical of every finite-type group commutes with every separable algebraic extension, so over a perfect `k` its base change to `k̄` is the geometric radical) and `TauCeti.FiniteTypeCommHopfAlgCat.reductive_coinvariants_unipotentRadical` (over a perfect field `G/R_u(G)` is reductive).
 
 *Needs:* the native radical and its maximality; the pinned quotient theorems; §5.1;
 Layer 3's normal quotients; Layer 0's base-change comparisons.
@@ -2573,6 +2578,8 @@ Layer 3's normal quotients; Layer 0's base-change comparisons.
   torus and that `G_u` commutes with extension of `k` (Milne, Theorem 16.33(a)–(c),
   pp. 335–336), by the base-change comparison of §5.2, since a torus over `k` is a
   group that becomes a split torus over `k̄`.
+
+*In Tau Ceti:* `TauCeti.geometricallySolvablePointsCommHopfAlgProperty.iff_exists_derivedSeriesDefiningIdeal_eq_augmentation` (the derived-series comparison over `k̄`, for reduced finite-type groups), `TauCeti.FiniteTypeCommHopfAlgCat.isIso_productMapOfNormal_unipotentRadical_of_torus` (`G = G_u ⋊ T` over `k̄`, for reduced connected `G` and a torus `T` whose Lie algebra is at least as large as that of `G/G_u`), `TauCeti.FiniteTypeCommHopfAlgCat.torus_coinvariants_unipotentRadical_of_perfectField` and `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_perfectField` (over a perfect field, for smooth geometrically connected `G` with solvable geometric points, `G/G_u` is a torus and `G_u` commutes with every extension of `k`), and `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal_of_torus` (over any field, `G_u` of a smooth `G` commutes with every extension once `G/G_u` is a torus); the conjugacy clause of Milne, Theorem 16.33(d), is not among them.
 
 *Needs:* §5.1; the pinned Lie–Kolchin theorem and torus quotient; Layer 1's embedding
 theorem; Layer 4's tori; Layer 3's quotients; for the perfect-field case, §5.2.
@@ -2714,7 +2721,7 @@ that `G/R(G)`, with its represented quotient map, is semisimple (Milne, Proposit
 `TauCeti.FiniteTypeCommHopfAlgCat.semisimple_coinvariants_solvableRadical`, as §5.2 does for
 `R_u`. Prove that over a perfect field the radical is `(Z(G)_red)°`, and over an arbitrary
 field the descent of the geometric central torus. Prove that descent, rather than assuming
-reduction over an imperfect field commutes with base change (Milne, §19.a, p. 400, and
+reduction over an imperfect field commutes with base change (Milne, §19.b, p. 400, and
 Corollary 17.62(b)–(c), pp. 372–373). Prove that `G = R(G)·G_der`, the multiplication map
 `R(G) × G_der → G` being a central isogeny, and that `Z(G)` is of multiplicative
 type (Conrad, Reductive Group Schemes, Theorem 3.3.4, p. 98, over a field).
@@ -5822,7 +5829,7 @@ For any field k, the basic theory
 is pinned and consumed (supplier contracts): the native k-unipotent radical with its
 isomorphism transport, the predicate `TauCeti.pseudoReductiveCommHopfAlgProperty` (smooth,
 geometrically connected, trivial k-unipotent radical), reductive implies pseudo-reductive
-(`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`), equality over an algebraically closed
+(`TauCeti.reductiveCommHopfAlgProperty.pseudoReductive`), equality over a perfect
 field (`TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive`), pseudo-reductivity of the
 represented quotient `G/R_(u,k)(G)` of a smooth geometrically connected `G`
 (`TauCeti.FiniteTypeCommHopfAlgCat.pseudoReductive_coinvariants_unipotentRadical`), and the
@@ -5861,6 +5868,8 @@ compatibility of the `k`-split unipotent radical with separable extensions; Conr
 separable-extension compatibility of `R_(u,k)`; Milne, 6.47 and 6.48, p. 136, for a
 pseudo-reductive group that is not reductive and whose geometric unipotent radical is not
 defined over `k`.)
+
+*In Tau Ceti:* `TauCeti.pseudoReductiveCommHopfAlgProperty_iff_reductive` (equality over a perfect field); `TauCeti.FiniteTypeCommHopfAlgCat.baseChangeHopfIdeal_unipotentRadicalDefiningIdeal`, `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalBaseChangeIso` and `TauCeti.pseudoReductiveCommHopfAlgProperty.baseChange_iff` (along every separable algebraic extension the `k`-unipotent radical commutes with base change, with its isomorphism, and pseudo-reductivity is preserved and reflected); `TauCeti.FiniteTypeCommHopfAlgCat.unipotentRadicalDefiningIdeal_baseChange_le` (the inclusion along an arbitrary extension); `TauCeti.Algebra.WeilRestriction.pseudoReductive_multiplicativeGroup` and `TauCeti.Algebra.WeilRestriction.not_reductive_multiplicativeGroup_of_isPurelyInseparable` (`Res_(K/k) 𝔾_m` is pseudo-reductive for every finite `K/k` and not reductive for nontrivial purely inseparable `K/k`).
 
 *Needs:* the pinned pseudo-reductive theory
 and Weil restriction of `𝔾_m`; §5.2's radical comparison; Layer 0's Hopf dictionary.
