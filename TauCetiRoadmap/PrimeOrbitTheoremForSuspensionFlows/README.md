@@ -112,8 +112,8 @@ return to the base. (Proved here: definitions.)
 - `flowDet A r s = det(1 − M(s))`, an entire function of `s`.
 - `roofEntropy A r = sInf {σ : ℝ | ρ(M(σ)) ≤ 1}`.
 
-(Proved here: definitions.) PP, Prop. 6.1, identifies `h` with the topological entropy of the
-flow; that identification is neither stated nor used here.
+(Proved here: definitions.) For irreducible `A`, PP, Prop. 6.1, identifies `h` with the
+topological entropy of the flow; that identification is neither stated nor used here.
 
 *Needs:* Mathlib `spectralRadius`, `Matrix.det`.
 
@@ -130,8 +130,8 @@ flow; that identification is neither stated nor used here.
 ### 0.4 Lattice and non-lattice roofs
 
 `PeriodicSumsIn A r a`, `IsNonLattice A r` and `IsLatticeSpan A r a` are as in the Conventions.
-(Proved here: definitions.) PP, Prop. 5.2 and Prop. 6.2, show that for a locally constant roof
-the suspension flow is weak-mixing exactly when the roof is non-lattice.
+(Proved here: definitions.) PP, Prop. 5.2 and Prop. 6.2, show that for irreducible `A` and a
+locally constant roof the suspension flow is weak-mixing exactly when the roof is non-lattice.
 
 *Needs:* §0.1.
 
@@ -238,7 +238,8 @@ part, so `h ≥ 0`.
 ### 2.2 The entropy of an irreducible relation
 
 **`roofEntropy_spec`.** Let `A` be irreducible on a nonempty alphabet and `r > 0`. Then
-`ρ(M(h)) = 1`; for real `σ`, `ρ(M(σ)) < 1` exactly when `σ > h`; and `h > 0` exactly when some
+`ρ(M(h)) = 1`; for real `σ`, `ρ(M(σ)) < 1` exactly when `σ > h` and `ρ(M(σ)) > 1` exactly when
+`σ < h`, so `h` is the only real `σ` with `ρ(M(σ)) = 1`; and `h > 0` exactly when some
 symbol has two successors (PP, Prop. 6.1, in the language of pressure: `h` is the unique zero of
 `c ↦ P(−cr)`).
 
@@ -259,11 +260,11 @@ of `A`, hence irreducible, with Perron root `p(σ) > 0` and `ρ(M(σ)) = p(σ)`.
 `e^{−δR} M(σ) ≤ M(σ + δ) ≤ e^{−δ r₀} M(σ)` entrywise, so
 `e^{−δR} p(σ) ≤ p(σ + δ) ≤ e^{−δ r₀} p(σ)`: `log p` is continuous, strictly decreasing, and tends
 to `−∞` at `+∞` and to `+∞` at `−∞`. It has a unique zero `h*`; `S = [h*, ∞)` and `h = h*`. So
-`p(h) = 1` and `p(σ) < 1` exactly for `σ > h`. If some `i` has two successors, the matrix `B′` of
-a simple cycle (§2.1) satisfies `B′ ≤ M(0)`, `B′ ≠ M(0)` (it has at most one successor per
-symbol), and by the strict comparison for the irreducible `M(0)`, `p(0) > ρ(B′) ≥ 1 = p(h)`, so
-`h > 0`. If every symbol has exactly one successor, `M(0)` has row sums `1`, the positive vector
-`1` is an eigenvector for `1`, `p(0) = 1` and `h = 0`.
+`p(h) = 1`, `p(σ) < 1` exactly for `σ > h`, and `p(σ) > 1` exactly for `σ < h`. If some `i`
+has two successors, the matrix `B′` of a simple cycle (§2.1) satisfies `B′ ≤ M(0)`, `B′ ≠ M(0)`
+(it has at most one successor per symbol), and by the strict comparison for the irreducible
+`M(0)`, `p(0) > ρ(B′) ≥ 1 = p(h)`, so `h > 0`. If every symbol has exactly one successor, `M(0)`
+has row sums `1`, the positive vector `1` is an eigenvector for `1`, `p(0) = 1` and `h = 0`.
 
 ### 2.3 The zeta function is the reciprocal of a determinant
 
@@ -639,10 +640,9 @@ variable `z` of a real matrix family, not the zero in `s` of §3.1. Pinned Tau C
 zeta function of the closed words of a full shift as a formal Novikov series
 (`TauCeti.NovikovSeries.orbitZeta_shift_mul_one_sub_pow_eq_one`,
 `TauCeti/RingTheory/NovikovSeries/OrbitZeta/ReturnWord.lean`), with exponents depending on one
-letter; it is not a function of a complex `s` and has no transition relation. No public Lean
-development proves the
-determinant formula of a flow zeta function, a prime orbit theorem for suspension flows or the
-lattice counts.
+letter; it is not a function of a complex `s` and has no transition relation. At the commits
+cited above, no public Lean development proves the determinant formula of a flow zeta
+function, a prime orbit theorem for suspension flows or the lattice counts.
 
 ## Exact supplier contracts
 

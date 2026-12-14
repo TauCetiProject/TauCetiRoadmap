@@ -134,14 +134,15 @@ theorem roofEntropy_nonneg_and_spectralRadius_lt_one {α : Type*} [Fintype α]
       ∀ σ : ℝ, roofEntropy A r < σ → spectralRadius ℂ (weightedMatrix A r σ) < 1 := by
   sorry
 
-/-- 2.2. For irreducible `A` and `r > 0` on admissible pairs, `h` is the unique real number with
-`ρ(M(h)) = 1`, `ρ(M(σ)) < 1` exactly for `σ > h`, and `h > 0` exactly when some symbol has two
-successors. -/
+/-- 2.2. For irreducible `A` and `r > 0` on admissible pairs: `ρ(M(h)) = 1`, `ρ(M(σ)) < 1`
+exactly for `σ > h` and `ρ(M(σ)) > 1` exactly for `σ < h` (so `h` is the only real `σ` with
+`ρ(M(σ)) = 1`), and `h > 0` exactly when some symbol has two successors. -/
 theorem roofEntropy_spec {α : Type*} [Fintype α] [Nonempty α]
     {A : α → α → Bool} {r : α → α → ℝ} (hA : (sftTransitionMatrix ℝ A).IsIrreducible)
     (hr : ∀ i j, A i j = true → 0 < r i j) :
     spectralRadius ℂ (weightedMatrix A r (roofEntropy A r)) = 1 ∧
       (∀ σ : ℝ, spectralRadius ℂ (weightedMatrix A r σ) < 1 ↔ roofEntropy A r < σ) ∧
+      (∀ σ : ℝ, 1 < spectralRadius ℂ (weightedMatrix A r σ) ↔ σ < roofEntropy A r) ∧
       (0 < roofEntropy A r ↔ ∃ i j k, j ≠ k ∧ A i j = true ∧ A i k = true) := by
   sorry
 
