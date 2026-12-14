@@ -13,7 +13,7 @@ import TauCeti.Topology.Algebra.UnitaryGroup
 **This file is not the roadmap.** The roadmap is `README.md`; this file states the headlines of
 the roadmap that carry a Lean name, each with every conclusion the README attaches to it, with
 `sorry` proofs and the definitions needed to state them. It is not an exhaustive acceptance test:
-the other headlines of the README are targets of the same standing, stated in prose.
+the corollaries the README states in prose are targets of the same standing.
 
 The field is a variable `𝕜` with `[RCLike 𝕜]`, so every statement covers real symmetric
 (`𝕜 = ℝ`) and complex Hermitian (`𝕜 = ℂ`) matrices at once. The carrier is Tau Ceti's
@@ -157,7 +157,7 @@ def detPow {𝕜 : Type*} [RCLike 𝕜] {m : ℕ} (X : Herm 𝕜 m) (a : ℂ) : 
 def pairing {𝕜 : Type*} [RCLike 𝕜] {m : ℕ} (S X : Herm 𝕜 m) : ℝ :=
   RCLike.re ((S : Matrix (Fin m) (Fin m) 𝕜) * X).trace
 
-/-- `etr(−X) = exp(−tr X)`. -/
+/-- `etr X` is `exp(−tr X)` (Muirhead writes `etr(−X)` for this). -/
 def etr {𝕜 : Type*} [RCLike 𝕜] {m : ℕ} (X : Herm 𝕜 m) : ℝ :=
   Real.exp (-RCLike.re (X : Matrix (Fin m) (Fin m) 𝕜).trace)
 

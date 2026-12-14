@@ -28,10 +28,10 @@ frames, rank and the quadratic representation of
 [EuclideanJordanAlgebras](../EuclideanJordanAlgebras/README.md). The eigenvalue forms of the gamma
 and Laplace integrals for a general Jack parameter belong to
 [JackIntegralTransforms](../JackIntegralTransforms/README.md). The gamma and beta functions,
-the Laplace transform and the convolution theorem pass to the roadmaps
+the polar coordinates, the Laplace transform and the convolution theorem pass to the roadmaps
 RieszDistributionsAndFractionalIntegralsOnMatrixCones, ZonalPolynomialsOfMatrixArgument,
-HypergeometricFunctionsOfMatrixArgument and GaussAndConfluentFunctionsOfMatrixArgument (see
-*Downstream consumers*).
+HypergeometricFunctionsOfMatrixArgument, GaussAndConfluentFunctionsOfMatrixArgument and
+BesselFunctionsOfMatrixArgumentAndHankelTransforms (see *Downstream consumers*).
 
 ## How to read the build
 
@@ -98,8 +98,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   `X ↦ ∫_(0<Y<X) f(X − Y) g(Y) dY`.
 - **Junk values.** Changes of variables are stated with `∫⁻` for functions to `ℝ≥0∞`, so no
   integrability hypothesis is needed. Bochner integrals are evaluated only under hypotheses that
-  make them absolutely convergent, and `integrable_vectorPower_iff` and `integral_vectorBeta`
-  state integrability as a conjunct.
+  make them absolutely convergent: `integral_vectorBeta` states integrability as a conjunct, and
+  `integrable_vectorPower_iff` characterizes it.
 - **Proved statements.** `coordVolume_real`, `coordVolume_complex` and `coneGamma_real` are
   targets whose proofs are given in `Suggested.lean`, to be moved as they stand; they are named
   as API of the owned definitions. `charpoly_sqrtConj_swap` (three rewrites with Mathlib's
@@ -107,9 +107,8 @@ The layers are in build order: each layer needs only earlier layers and the supp
   (`Complex.Gamma_add_one` under a product) are sanity checks, proved in `Suggested.lean` and not
   counted as headlines; they are kept because the consumers of 1.2 and 3.1 cite them.
 - **Coverage.** `Suggested.lean` states the headlines that carry a Lean name, each with every
-  conclusion attached to it here; it is not an exhaustive acceptance test, and the other
-  headlines (the corollaries named in the text) are targets of the same standing, stated in
-  prose.
+  conclusion attached to it here; it is not an exhaustive acceptance test, and the corollaries
+  stated in prose are targets of the same standing.
 
 ## Layer 1: the determinant law, product arguments and generalized powers
 
@@ -122,7 +121,7 @@ with multiplicity, which for `x = Σᵢ aᵢ pᵢ` with a Jordan frame `p` is `�
 below read it off frames, so that they need no copy of a determinant.
 
 The section is a statement about every Euclidean Jordan algebra and extends
-EuclideanJordanAlgebras Layer 6, whose §§2.4, 3.1, 6.1 and 6.2 supply every input. No later
+EuclideanJordanAlgebras Layer 6; that roadmap's §§2.4, 3.1, 6.1 and 6.2 supply every input. No later
 section of this roadmap consumes it: the Jacobians of Layer 2 come from Tau Ceti's determinant
 lemmas for congruence, and 1.1 is the conceptual source of their exponent `h`.
 
@@ -685,7 +684,9 @@ is continuity of the extended function there.
 `{w : S + (Re w) T > 0}` (4.1), and they agree on its real points by the first statement with `s`
 constant, since there `exp(−a tubeLogDet(S + wT)) = Δ(S + wT)^(−a)`. The identity theorem
 `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq` gives agreement at `w = i`. Over `ℝ` at
-`T = 0` and real `a`, the statement is StandardDistributions §6.3 up to the scale of the measure.
+`T = 0` and real `a`, the statement is the scaled gamma integral of StandardDistributions §6.3,
+against the same measure, whose weight `exp(−tr(R⁻¹ A))` and value `Δ(R)^a Γ_m(a)` are the case
+`S = R⁻¹`.
 
 *Needs:* 1.3, 2.2, 3.1, 4.1; StandardDistributions §6.3; Mathlib `Convex.isPreconnected`,
 `AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq`.
@@ -742,11 +743,14 @@ and of the transform, and `e^(−tr(Z(Y + W))) = e^(−tr(Z Y)) e^(−tr(Z W))` 
   measure (2.2), the gamma and beta integrals (3.1–3.3), and the Laplace transform with its
   uniqueness and the transforms of powers (4.1, 4.3) for Euler integrals and Laplace
   representations.
-- Work on Bessel functions of matrix argument and Hankel transforms can use the Laplace transform
-  and its inversion (4.1–4.3) and the polar coordinates (3.5); work on matrix-variate
-  distributions and latent roots can use the Jacobians (2.2, 2.3), the spectral coordinates
-  (2.4, 2.5), the beta and Dirichlet integrals and the polar coordinates (3.2–3.5) and the
-  Laplace transform of powers (4.3) for matrix beta, Wishart and Dirichlet laws in both fields.
+- BesselFunctionsOfMatrixArgumentAndHankelTransforms uses the invariant measure (2.2), the gamma
+  integral (3.1), the polar coordinates (3.5), the uniqueness of the Laplace transform (4.1) and
+  the transforms of powers (4.3) for the Laplace characterization of the Bessel functions, the
+  second kind, the frame integrals and the Hankel transform.
+- Work on matrix-variate distributions and latent roots can use the Jacobians (2.2, 2.3), the
+  spectral coordinates (2.4, 2.5), the beta and Dirichlet integrals and the polar coordinates
+  (3.2–3.5) and the Laplace transform of powers (4.3) for matrix beta, Wishart and Dirichlet laws
+  in both fields.
 
 ## Scope and ownership
 
@@ -801,8 +805,9 @@ holomorphy, uniqueness, inversion, transforms of powers and convolution (Layer 4
   RieszDistributionsAndFractionalIntegralsOnMatrixCones; zonal polynomials and their integrals
   are ZonalPolynomialsOfMatrixArgument; the series `pFq` of matrix argument are
   HypergeometricFunctionsOfMatrixArgument, and the Gauss and confluent functions are
-  GaussAndConfluentFunctionsOfMatrixArgument. Bessel functions of matrix argument, Hankel
-  transforms and matrix-variate distributions are outside this roadmap.
+  GaussAndConfluentFunctionsOfMatrixArgument; Bessel functions of matrix argument and Hankel
+  transforms are BesselFunctionsOfMatrixArgumentAndHankelTransforms. Matrix-variate distributions
+  are outside this roadmap.
 
 ## Exact supplier contracts
 
