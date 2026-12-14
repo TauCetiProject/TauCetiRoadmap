@@ -1279,10 +1279,10 @@ Lemma 63.8.6 (Tag 0F7G), and Lemma 59.91.12 (Tag 0DDE).
 
 #### L2.11 Larger coefficients and unbounded complexes for the qcqs support (`L2/coefficient-and-unbounded-extension`)
 
-The direct image with proper support of `L2/scheme-support-extension` extends to coefficient
-rings killed by an integer invertible on the schemes without any finiteness condition on the
-modules, to bounded-below complexes and to left-completed unbounded complexes, and to regular
-adic coefficients, with restriction comparisons to the supplied conditional unbounded and
+The direct image with proper support of `L2/scheme-support-extension` extends to left-completed
+unbounded complexes over coefficient rings killed by an integer invertible on the schemes,
+without any finiteness condition on the modules, and to regular adic coefficients, with
+restriction comparisons to the supplied conditional unbounded and
 normalized adic operations on their full proved domains. The regular-adic extension is
 constructed after `L1/scheme-adic-category`, through the limit over `Λ/Iⁿ`, and commutes with
 reduction. The proof needs a locally
@@ -1318,7 +1318,7 @@ subcategories carry the corresponding amplitude bounds. EnhancedDerivedSheaves
 
 - `SchemeSupport.adic` (compatibility): for adic coefficients, reduction modulo `Iⁿ` identifies the adic `Rf_!` (`SchemeSupport.extendAdic`) with the finite-level one (`coefficientExtension` for `Λ/Iⁿ`).
 - `SchemeSupport.restrictUnbounded` (restriction and uniqueness): on **every** separated
-  finitely presented qcqs map and coefficient domain where §0.8's conditional unbounded
+  finite-type map of qcqs schemes and coefficient domain where §0.8's conditional unbounded
   operation and this extension are both defined, identify `coefficientExtension` with that
   supplied operation. Carry its finite-amplitude and colimit hypotheses, and compare after
   passage to the left completion when required. The equivalence extends the bounded-below
