@@ -594,9 +594,10 @@ Stated by other roadmaps and not restated here:
 Already in the libraries and therefore not targets: the continuity of the matrix inverse at an
 invertible matrix (`continuousAt_matrix_inv`), the closedness of the positive semidefinite cone
 (`isClosed_setOfPred_posSemidef`), and the invariance of the spectrum and of the rank under
-transposition (`Matrix.spectrum_transpose`, `Matrix.rank_transpose`), in Mathlib. Neither Mathlib
-nor Tau Ceti has a Riccati equation of control or filtering, stabilizability or detectability at
-the pins.
+transposition (`Matrix.spectrum_transpose`, `Matrix.rank_transpose`), in Mathlib. Tau Ceti has
+the Riccati map of KalmanFiltering 1.1 with its positivity and monotonicity (listed below), but
+neither Mathlib nor Tau Ceti has the algebraic Riccati equation of control or filtering,
+stabilizability or detectability at the pins.
 
 Not treated here: continuous-time linear-quadratic control, the Riccati differential equation and
 the continuous-time algebraic Riccati equation; the Hamiltonian matrix and its invariant subspaces;
@@ -640,7 +641,14 @@ equations.
 
 ### From Tau Ceti
 
-Nothing from Tau Ceti is used.
+- `TauCeti/LinearAlgebra/Matrix/Control/Riccati.lean`: `Matrix.innovationCov`,
+  `Matrix.kalmanGain`, `Matrix.measurementUpdate`, `Matrix.timeUpdate` and `Matrix.riccatiMap`,
+  the maps of KalmanFiltering 1.1 with the same bodies, which `Suggested.lean` copies;
+  `Matrix.PosSemidef.riccatiMap` (if `P`, `Q` and `R` are positive semidefinite, so is
+  `riccatiMap A C Q R P`, for every `A` and `C`) and `Matrix.riccatiMap_sub_posSemidef` (if `R` is
+  positive definite and `P` and `P' − P` are positive semidefinite, so is
+  `riccatiMap A C Q R P' − riccatiMap A C Q R P`). These are KalmanFiltering 1.1, 1.3 and 1.4 as
+  the library states them, used where those are.
 
 ### From TauCetiRoadmap.KalmanFiltering
 
