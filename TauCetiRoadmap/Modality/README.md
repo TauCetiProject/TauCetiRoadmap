@@ -4,7 +4,7 @@
 
 For SL₃ acting on pairs of vectors in its natural module, independent pairs form one open orbit. Nonzero dependent pairs carry a projective line of orbits. Vinberg’s example has generic orbit codimension zero and modality one. For connected reductive groups acting on irreducible varieties in characteristic zero, Akhiezer identifies the general Borel orbit codimension with the largest group modality among equivariantly birational models. Popov classifies the connected affine groups for which the general orbit always suffices.
 
-For a finite connected loopless quiver, Kac’s indecomposables of positive-root dimension α depend on `1 − q(α)` parameters, with one top-dimensional family. Here q is the Tits form. Sum these counts over the canonical decomposition to get the generic orbit codimension. Maximise over all root partitions to get the modality. Over ℂ, Soibelman identifies modality with the dimension of inertia of the quotient stack.
+For a finite connected loopless quiver, Kac’s indecomposables of positive-root dimension α depend on `1 − q(α)` parameters, with one top-dimensional family. Here q is the Tits form. Sum these counts over the canonical decomposition to get the generic orbit codimension. Maximise over all root partitions to get the modality. For a group action over an algebraically closed field, Soibelman’s description recovers modality as the dimension of the inertia stack of the quotient.
 
 For a finite-dimensional algebra over an algebraically closed field, the number of parameters for all n-dimensional modules is upper semicontinuous in the algebra law. Tame families give at most n parameters. A wild embedding of rank c gives at least n² + 1 in dimension cn. The three-loop algebra with radical square zero exhibits the quadratic bound even when the module variety and the group have equal dimension.
 
@@ -14,7 +14,7 @@ Layers 0–2 define modality, count top-dimensional families and compare paramet
 
 ## Conventions
 
-- The ground field 𝕜 is algebraically closed unless specified. A variety is a reduced separated scheme of finite type over 𝕜, possibly reducible. Groups are affine algebraic groups, smooth and of finite type. Actions are algebraic left actions. Sections 3.1–3.5 assume characteristic zero. Section 3.6 allows arbitrary characteristic. Section 5.1 uses finite fields, and Layer 8 uses ℂ.
+- The ground field 𝕜 is algebraically closed unless specified. A variety is a reduced separated scheme of finite type over 𝕜, possibly reducible. Groups are affine algebraic groups, smooth and of finite type. Actions are algebraic left actions. Only §§3.4–3.5 require characteristic zero. Section 5.1 uses finite fields.
 - Use the full schemes for deformation and tangent spaces in §§7.1–7.2. Write X for a variety and also for its classical points when taking orbits. A constructible locus is the trace on X(𝕜) of a constructible subset of the scheme. Its dimension is the Krull dimension of its closure in X. For the empty set use −∞, with −∞ absorbing under addition. Take maxima over nonempty pieces, with the empty maximum equal to −∞.
 - Write `X(d)` for the locus of orbit dimension d and `X_s` for the locus of stabiliser dimension s. Write `dim_G Y` for modality, also called the number of parameters. The ambient action matters. Use `gen_G X` for the codimension of a general orbit in irreducible X. A geometric quotient, a rational quotient, an affine invariant-theory quotient `X//G` and a stack `[X/G]` have different roles.
 - A quiver arrow i → j acts from the space at i to the space at j. In module language we use left modules and the path product in which the right-hand path is traversed first. All representations under consideration are finite-dimensional. Layer 5 and §8.3 use loopless quivers with arbitrary orientations and parallel arrows. Quivers with relations in §§6.4–6.5 may have loops.
@@ -68,7 +68,9 @@ Sources are [F, Lemma 2.3.1] for connected groups and [P21, §3, (4)–(7)] for 
 
 ### 1.3 Rosenlicht partitions and Kac’s definition
 
-Construct a geometric quotient on a dense invariant open of an irreducible variety for any G. Use an invariant surjective morphism whose fibres on geometric points are exactly the orbits. Require the quotient topology and require that regular functions on each open are the invariant regular functions on its preimage. Include Rosenlicht’s rational quotient theorem, with function field `𝕜(X)ᴳ` and dimension `gen_G X = dim X − max_x dim G·x`.
+Prove Rosenlicht’s theorem for an irreducible G-variety X. On a dense invariant open U construct a geometric quotient `f : U → D` with function field `𝕜(X)ᴳ` and dimension `gen_G X = dim X − max_x dim G·x`. Use `IsGeometricQuotient` of SchemeAndStackFoundations §1.17 for the action groupoid. The invariant surjection f must be universally submersive, `G × U → U ×_D U` must be surjective on underlying points and `O_D → (f_* O_U)ᴳ` must be an isomorphism on the small étale site [Stacks, 04AE].
+
+Starting with the rational quotient separating geometric orbits, shrink D and take its preimage so that f is flat and finitely presented, hence universally open [Stacks, 052A, 01UA]. An invariant regular function descends rationally by the function field equality. Faithful flatness detects its regularity. Pass the equaliser defining invariant sections to étale charts by flat base change [Stacks, 02KH].
 
 For an invariant constructible Y obtain a finite disjoint partition into invariant locally closed Yⱼ carrying geometric quotients `pⱼ : Yⱼ → Dⱼ`. Use Rosenlicht’s theorem for the action on the closures and Noetherian induction, removing intersections of distinct components first. For components permuted by G, take the stabiliser of a representative component and transport its open quotient to the union of the translates. On each quotient, stratify by fibre dimension. Compare Kac’s definition with the stratum formula
 
@@ -78,11 +80,11 @@ In particular the maximum is independent of the partition. For nonempty Y this p
 
 Sources are [Ros], [K80, §2.2, p. 71, between Lemmas 2.4 and 2.5], [GN, §2 and Proposition A.2] and [P21, §3, (2)–(4)]. In characteristic zero see also [PV, Theorem 2.3 and its corollary, Theorem 4.4].
 
-*Needs:* §§0.1–0.2, §1.1; Mathlib function fields of integral schemes; ReductiveGroups §3.5.
+*Needs:* §§0.1–0.2, §1.1; Mathlib function fields of integral schemes; ReductiveGroups §3.5; SchemeAndStackFoundations §§0.1, 1.17, 4.12.
 
 ### 1.4 Sheets and generic modality
 
-Let G be connected. A family of orbits in X is an irreducible locally closed invariant subset of constant orbit dimension. A sheet is a maximal such family. Prove that the sheets are the irreducible components of the X(d), hence finite in number. They can intersect. The modality is the maximum of `dim F − d` over sheets F ⊆ X(d). Equivalently,
+Let G be connected. For disconnected G use G° as in §1.2 [P18, footnote 1]. A family of orbits in X is an irreducible locally closed invariant subset of constant orbit dimension. A sheet is a maximal such family. Prove that the sheets are the irreducible components of the X(d), hence finite in number. They can intersect. The modality is the maximum of `dim F − d` over sheets F ⊆ X(d). Equivalently,
 
     dim_G X = max_Z trdeg_𝕜 𝕜(Z)ᴳ,
 
@@ -155,25 +157,38 @@ Let Y be a nonempty invariant constructible subset of X. Prove the two estimates
 
 ## Layer 3: Generic orbits, complexity and modality-regular actions
 
-All acting groups here are connected. In §§3.1–3.5 the characteristic is zero. In §§3.2–3.5, G is reductive. Write B for a Borel subgroup and U for its unipotent radical.
+All acting groups here are connected. Sections 3.4–3.5 assume characteristic zero. In §§3.2–3.5, G is reductive. Write B for a Borel subgroup and U for its unipotent radical.
+
+### 3.0 Sumihiro’s invariant open neighbourhoods
+
+Let H be a connected linear algebraic group acting on a normal variety X over 𝕜 in any characteristic. Prove both forms of Sumihiro’s theorem [Su, Theorem 1, Lemma 8 and Corollary 2], [Kn93, Theorem 2.1].
+
+1. Every point has an H-invariant quasi-projective open neighbourhood admitting an H-equivariant locally closed immersion into ℙ(V) for a finite-dimensional rational H-module V. Establish the invariant open cover and the linearisation of a positive power of an ample line bundle on each such open. Choose a finite-dimensional H-stable space of sections giving the immersion.
+2. If H is a torus, every point has an H-invariant affine open neighbourhood. In a projective embedding of the chart, choose a homogeneous equation vanishing on the boundary in its closure and nonzero at the point. A weight component still has these properties. Its nonvanishing locus in the closure is the required affine open.
+
+For an irreducible H-variety lift the action to its finite normalisation using normality of the product with H. The closure of an embedded nonempty chart of the normalisation gives a projective H-variety equivariantly birational to the original variety.
+
+*Needs:* ReductiveGroups Layer 1; ReductiveGroups §§4.2–4.3; Tau Ceti finite normalisation; Mathlib normal schemes, line bundles, graded rings and projective schemes.
 
 ### 3.1 The torus case
 
-Prove Vinberg’s torus theorem. For an irreducible affine T-variety X with T a torus, `dim_T X = gen_T X`. For an effective action this is `dim X − dim T`. Include the fixed-locus bound `dim Xᵀ ≤ dim X − dim T` for effective actions. The zero-weight part of a regular function separating two fixed points still separates them. Use invariant functions and the rational invariant field to bound the dimension of the fixed locus. Decompose a finite-dimensional T-stable generating subspace of the coordinate ring into weight spaces. Each stabiliser is the intersection of the kernels of weights whose eigenfunctions have nonzero value at the point. Apply the bound to the identity components of these stabilisers. See [V, §2, Proposition 1 and Lemma 1].
+Prove Vinberg’s torus theorem. For an irreducible affine T-variety X with T a torus, `dim_T X = gen_T X`. For an effective action this is `dim X − dim T`. Include the fixed-locus bound `dim Xᵀ ≤ dim X − dim T` for effective actions. The zero-weight part of a regular function separating two fixed points still separates them. Use invariant functions and the rational invariant field to bound the dimension of the fixed locus. Decompose a finite-dimensional T-stable generating subspace of the coordinate ring into weight spaces. Each stabiliser is the intersection of the kernels of weights whose eigenfunctions have nonzero value at the point. Apply the bound to the reduced identity components of these stabilisers. See [V, §2, Proposition 1 and Lemma 1] in characteristic zero and [P21, Lemma 4] in arbitrary characteristic.
 
 *Needs:* §§1.1–1.4; ReductiveGroups §§4.2–4.3; ReductiveGroups Layer 1.
 
 ### 3.2 Complexity along invariant subvarieties
 
-For an irreducible B-variety Z define c(Z) as `gen_B Z` and r(Z) as the rank of the group of characters of B occurring in nonzero rational semi-invariants on Z. Establish the following parts of [Kn, §2, Lemma 2.1, Theorems 2.2–2.3 and Corollary 2.4].
+Let p be the characteristic exponent of 𝕜, with p = 1 in characteristic zero. For an irreducible B-variety Z put `c(Z) = gen_B Z`. Write Λ(Z) for the group of characters of B occurring in nonzero rational semi-invariants on Z and r(Z) for its rank. Establish the following parts of [Kn, §2, Lemma 2.1, Theorems 2.2–2.3 and Corollary 2.4].
 
 1. `gen_U Z = c(Z) + r(Z)`. Compute with the rational quotient by U and the induced torus action.
-2. For an irreducible G-variety X and an irreducible closed G-stable Z ⊆ X, prove `c(Z) ≤ c(X)` and `r(Z) ≤ r(X)`. Include the reduction by equivariant normalisation and invariant quasi-projective charts, and the lifting of rational B-semi-invariants from Z in a projective embedding in characteristic zero, as in the proof of [Kn, Theorem 2.2]. Apply Lie–Kolchin to the space of admissible homogeneous denominators. Lift the numerator and denominator of the required weights in the same degree along a G-equivariant splitting. Under a finite extension of function fields the norm multiplies the weight by the field degree, preserving the rank comparison.
-3. For an irreducible closed B-stable Z ⊆ X and a minimal parabolic P properly containing B, form the associated bundle P ×ᴮ Z → P/B with relation `(p,z) ∼ (pb,b⁻¹z)`. Construct its proper map to X by multiplication. Its image PZ is closed and irreducible. If PZ ≠ Z the image has dimension dim Z + 1 and the map to it is generically finite. Prove `c(Z) ≤ c(PZ)` and `r(Z) ≤ r(PZ)` using the open Bruhat cell as in [Kn, Theorem 2.3]. At the nontrivial Weyl representative wB, the subgroup B ∩ wBw⁻¹ still contains the maximal torus. On the open cell extend each B-semi-invariant of weight χ on Z to a rational B-semi-invariant of reflected weight wχ on the bundle. Check the transition using B ∩ wBw⁻¹. Apply the field norm for the generically finite map to PZ. This multiplies the reflected weights by the same positive degree and preserves their rank. Iterate to reach GZ.
+2. For an irreducible G-variety X and an irreducible closed G-stable Z ⊆ X, prove `c(Z) ≤ c(X)` and `Λ(Z)[1/p] ⊆ Λ(X)[1/p]`, hence `r(Z) ≤ r(X)`. Choose a component over Z dominating Z in the normalisation of X. Pull a rational B-semi-invariant f on Z back to that component and take a chart of §3.0 meeting it. In the projective closures express the pullback as a ratio of homogeneous B-eigenvectors of the same degree, using Lie–Kolchin on the admissible denominators. Lift both after raising them to a common power `q = p^e`. The ratio on X has weight qχ if f has weight χ. For weight zero, algebraically independent functions remain independent after taking powers, so their lifts are independent too.
+3. For an irreducible closed B-stable Z ⊆ X and a minimal parabolic P properly containing B, form the associated bundle P ×ᴮ Z → P/B with relation `(p,z) ∼ (pb,b⁻¹z)`. Construct its proper map to X by multiplication. Its image PZ is closed and irreducible. If PZ ≠ Z the image has dimension dim Z + 1 and the map to it is generically finite. Prove `c(Z) ≤ c(PZ)` and `r(Z) ≤ r(PZ)` using the open Bruhat cell as in [Kn, Theorem 2.3]. At the nontrivial Weyl representative wB, the subgroup B ∩ wBw⁻¹ still contains the maximal torus. By §2.2 the generically finite map preserves general B-orbit codimension. On the open cell this codimension equals the general orbit codimension for B ∩ wBw⁻¹ on wZ, at least c(Z). Extend each B-semi-invariant of weight χ on Z to a rational B-semi-invariant of reflected weight wχ on the bundle. Check the transition using B ∩ wBw⁻¹. Apply the field norm for the generically finite map to PZ. This multiplies the reflected weights by the same positive degree and preserves their rank. Iterate to reach GZ.
 
-The reduction in item 2 includes the equivariant form of Sumihiro’s theorem for normal varieties under a connected linear algebraic group [Su]. In item 3 the two standard charts of P/B ≅ ℙ¹ give the associated bundle. Include the action on the charts and the transition map induced by B.
+For item 2 prove the affine lifting lemma [Kn93, Theorem 2.2(2)–(3)] on the cones. For a surjection A → D of commutative rational G-algebras, prove that some p-power of each U-invariant in D lifts to a U-invariant in A. Identify `Aᵁ` with `(A ⊗ 𝕜[G]ᵁ)ᴳ` by evaluation at the identity, using right U-invariants on G and left translation by G. Do the same for D. Choose a finite-dimensional G-submodule mapping onto the line of a nonzero invariant in the target. In the dual module, separate the corresponding fixed vector v from zero by a homogeneous invariant F of positive degree d with F(v) = 1. In positive characteristic write d = mq with q the p-part of d. The coefficient of `t^(d−q)` in `F(x + tv)` has degree q and takes the nonzero value m at v. Rescale to lift the q-th power. Project to the required torus weight and homogeneous degree. In characteristic zero take q = 1 by a G-equivariant splitting in each degree.
 
-*Needs:* §§1.3–1.4, §2.2; ReductiveGroups §§6.1–6.2, §§7.1–7.4; ReductiveGroups Layer 1; ReductiveGroups Layer 5; ReductiveGroups Layer 7C; Mathlib normalisation and projective schemes.
+In item 3 the two standard charts of P/B ≅ ℙ¹ give the associated bundle. Include the action on the charts and the transition map induced by B.
+
+*Needs:* §§1.3–1.4, §2.2, §3.0; ReductiveGroups §§4.2–4.3, 6.1–6.2, 7.1–7.4; ReductiveGroups Layer 1; ReductiveGroups Layer 5; ReductiveGroups Layer 7C; ArithmeticGaloisRepresentations §1.11; Mathlib normalisation and projective schemes.
 
 ### 3.3 Vinberg’s theorem
 
@@ -181,7 +196,7 @@ For an irreducible G-variety X and H equal to B or U, prove
 
     dim_H X = gen_H X = trdeg_𝕜 𝕜(X)ᴴ.
 
-In particular, an open B-orbit implies finitely many B-orbits. The action of H here is the restriction of the given G-action. For H = U pass from an irreducible closed U-stable Y to the closure of BY. The general U-orbit dimension is unchanged because B normalises U and BY is dense in its closure. Apply the two bounds of §3.2 to the B-stable closure. See [V, Theorems 1–3] and [Kn, Corollaries 2.4–2.6].
+In particular, an open B-orbit implies finitely many B-orbits. The action of H here is the restriction of the given G-action. For H = U pass from an irreducible closed U-stable Y to the closure of BY. The general U-orbit dimension is unchanged because B normalises U and BY is dense in its closure. Apply the two bounds of §3.2 to the B-stable closure. See [V, Theorems 1–3] in characteristic zero and [Kn, Corollaries 2.4–2.6] in arbitrary characteristic.
 
 *Needs:* §§1.2–1.4, §3.2.
 
@@ -215,13 +230,13 @@ For irreducible X set c_G(X) = gen_B X. Prove Akhiezer’s theorem [Akh, (1) and
 
 Here X′ runs over irreducible G-varieties G-equivariantly birational to X. Express the last equality as an upper bound for every such X′ and existence of one attaining equality. Restriction to B can only increase the modality, by the invariant-field description on each G-stable subvariety. Apply §3.3 and birational invariance of the field of rational B-invariants.
 
-For attainment let m = c_G(X). The case m = 0 follows from the bound. Otherwise use Sumihiro’s theorem to take an equivariantly embedded projective model. Choose a transcendence basis f₁,…,fₘ of the field of rational B-invariants. In the homogeneous coordinate ring find a common denominator s₀ which is a B-eigenvector by Lie–Kolchin. The sections sᵢ = fᵢs₀ have the same weight as s₀. By complete reducibility each is the image of the same highest weight vector h in a simple module W under a G-map into that homogeneous degree.
+For attainment let m = c_G(X). The case m = 0 follows from the bound. Otherwise take the projective model from §3.0. Choose a transcendence basis f₁,…,fₘ of the field of rational B-invariants. In the homogeneous coordinate ring find a common denominator s₀ which is a B-eigenvector by Lie–Kolchin. The sections sᵢ = fᵢs₀ have the same weight as s₀. By complete reducibility each is the image of the same highest weight vector h in a simple module W under a G-map into that homogeneous degree.
 
 Use evaluation of the m + 1 copies of W to construct a G-equivariant rational map to the projectivisation of the direct sum of m + 1 copies of W*. Take its graph closure over the projective model. Choose a regular dominant cocharacter. The line in W* dual to the highest weight space has strictly smallest weight for this cocharacter. Taking the limit at zero over points with s₀ ≠ 0 gives points on the Segre locus ℙ(W*) × ℙᵐ with second coordinate [1:f₁:…:fₘ]. Include this weight calculation and the closed Segre embedding. A G-stable component of the inverse image of that locus dominates ℙᵐ, on which G acts trivially. Apply §2.2 to obtain at least m parameters there.
 
 For an irreducible quasi-affine SL₂-variety X prove `dim_G X = gen_G X` [P18, Theorem 2.5]. Bound the fixed locus by separation of closed orbits in an equivariant affine closure. Every one-dimensional homogeneous space of SL₂ is projective, so positive-dimensional orbits here have dimension two or three. A nonregular sheet of two-dimensional orbits has codimension at least one, compensating for the drop from three. This gives a counterpart to the SL₃ example in §3.4.
 
-*Needs:* §§1.3–1.4, §2.2, §§3.2–3.4; ReductiveGroups Layer 5; ReductiveGroups §§4.2–4.3, 6.2, 7.2, 10A, 10B; Mathlib projective schemes and rational maps.
+*Needs:* §§1.3–1.4, §2.2, §3.0, §§3.2–3.4; ReductiveGroups Layer 5; ReductiveGroups §§4.2–4.3, 6.2, 7.2, 10A, 10B; Mathlib projective schemes and rational maps.
 
 ### 3.6 Popov’s classification
 
@@ -231,13 +246,13 @@ Over an algebraically closed field of arbitrary characteristic let G be connecte
 2. The closure of every orbit in every G-variety contains only finitely many orbits.
 3. G is a torus T or is isomorphic to T × 𝔾ₐ, allowing T to be trivial.
 
-For the implication from 1 to 2 apply §1.2 to the orbit closure, which has an open orbit. For necessity use [P21, §5]. Show that the finite-orbit condition on orbit closures passes to quotient groups and to connected closed subgroups H. For the latter, construct the homogeneous variety G/H and the induced variety G ×ᴴ Y for the quasi-projective H-models used in the proof. Include representability by using an equivariant projective embedding and descent of its linearisation. Identify G-orbits on the induced variety with H-orbits on Y.
+For the implication from 1 to 2 apply §1.2 to the orbit closure, which has an open orbit. For necessity use [P21, §5]. Show that the finite-orbit condition on orbit closures passes to quotient groups and to connected closed subgroups H. For the latter, normalise an H-orbit closure with infinitely many orbits. By §3.0 and quasi-compactness some H-invariant quasi-projective chart still has infinitely many orbits and an open orbit. Construct the homogeneous variety G/H and the induced variety G ×ᴴ Y for the quasi-projective H-models used in the proof. Include representability by using an equivariant projective embedding and descent of its linearisation. Identify G-orbits on the induced variety with H-orbits on Y.
 
 Exhibit open orbits with infinitely many boundary orbits for nontrivial actions of a one-dimensional torus on 𝔾ₐ by semidirect product, and for two-dimensional connected unipotent groups. In positive characteristic include the polynomial central extension and the projective orbit closure with a fixed line in [P21, Proposition 2, (10)–(32)]. Use a root subgroup and a torus to exclude a nontrivial semisimple part of the reductive quotient. Use a connected unipotent filtration to bound the unipotent radical by dimension one. In the remaining solvable case split off a maximal torus and show that its action on the radical is trivial.
 
-For sufficiency follow [P21, §§6–7]. Pass to the normalisation and the effective action. Use Sumihiro’s invariant affine torus charts in arbitrary characteristic [Su]. On each chart the torus is linearly reductive. Apply finite generation and ideal contraction for its coaction and use projection to weight zero to separate disjoint invariant closed subsets. Each quotient fibre has a unique closed orbit. Prove torus regularity using the weight spaces [P21, Lemma 4]. For T × 𝔾ₐ use Jordan decomposition on classical points to split each stabiliser into its torus and additive parts. Deduce finiteness of the general stabiliser for the effective action. Refine torus sheets by the dimensions zero and one of the additive-group orbits. A violation forces a 𝔾ₐ-fixed piece C attaining the full torus modality. For S the reduced identity component of the kernel of T on C, use an S-stable affine chart meeting C. Show that the quotient by S has general fibre dimension dim S and that the intersection of C with the chart dominates it. The finitely many full-dimensional S-orbits whose closures contain a given general fixed point of C are preserved by 𝔾ₐ. Derive a contradiction with finiteness of the general G-stabiliser.
+For sufficiency follow [P21, §§6–7]. Pass to the normalisation and the effective action. Use the invariant affine torus charts of §3.0. On each chart the torus is linearly reductive. Apply finite generation and ideal contraction for its coaction and use projection to weight zero to separate disjoint invariant closed subsets. Each quotient fibre has a unique closed orbit. Apply §3.1 on each chart and compare their general orbit dimensions. For T × 𝔾ₐ use Jordan decomposition on classical points to split each stabiliser into its torus and additive parts. Deduce finiteness of the general stabiliser for the effective action. Refine torus sheets by the dimensions zero and one of the additive-group orbits. A violation forces a 𝔾ₐ-fixed piece C attaining the full torus modality. For S the reduced identity component of the kernel of T on C, use an S-stable affine chart meeting C. Show that the quotient by S has general fibre dimension dim S and that the intersection of C with the chart dominates it. The finitely many full-dimensional S-orbits whose closures contain a given general fixed point of C are preserved by 𝔾ₐ. Derive a contradiction with finiteness of the general G-stabiliser.
 
-*Needs:* §§1.2–1.4, §2.2; ReductiveGroups §§3.1, 3.3, 3.5, 4.1–4.3, 6.1, 7.1–7.2; ReductiveGroups Layer 5; SchemeAndStackFoundations §§1.13, 1.15–1.16; Tau Ceti linearly reductive coactions and coinvariants; Mathlib normalisation and projective schemes.
+*Needs:* §§1.2–1.4, §2.2, §3.0, §3.1; ReductiveGroups §§3.1, 3.3, 3.5, 4.1–4.3, 6.1, 7.1–7.2; ReductiveGroups Layer 5; SchemeAndStackFoundations §§1.13, 1.15–1.16; Tau Ceti linearly reductive coactions and coinvariants; Mathlib normalisation and projective schemes.
 
 ## Layer 4: Representation varieties and change of basis
 
@@ -291,7 +306,7 @@ For this step work over a finite field 𝔽_t. Let A_α(tᵐ) count isomorphism 
 Include the following steps from Kac’s proof.
 
 1. For orientation invariance, count fixed tuples under change of basis and pass from all representations to indecomposables by Krull–Schmidt. Relate indecomposables to Frobenius orbits of absolutely indecomposables over finite extensions [K80, §3, proof of Theorem 1′, Lemmas 3.1–3.4]. For a Frobenius-stable isomorphism class descend a representative by Lang’s theorem at each vertex. For uniqueness restrict an isomorphism over an extension of degree d back to the base field and cancel the d-fold sums by Krull–Schmidt.
-2. After changing orientation to make a vertex a sink, apply reflection away from the sink simple. Prove compatibility with field extension on kernels and cokernels. Reduce to the simple vectors and the fundamental region. In the isotropic case restrict to the affine support and choose an acyclic orientation [K80, §2, Lemmas 2.5, 2.8 and 2.13]. For the primitive null root δ and r ≥ 1, obtain the asymptotic from the affine count `A_{rδ}(u) = u + |supp δ| − 1` over 𝔽_u [Hen, Theorem 4.4(2)].
+2. After changing orientation to make a vertex a sink, apply reflection away from the sink simple. Prove compatibility with field extension on kernels and cokernels. Reduce to the simple vectors and the fundamental region. In the isotropic case restrict to the affine support and choose an acyclic orientation [K80, §2, Lemmas 2.5, 2.8 and 2.13]. For the primitive null root δ and r ≥ 1, prove `A_{rδ}(u) = u + |supp δ| − 1` over 𝔽_u [Hen, Theorem 4.4(2)]. Show that all indecomposables of this dimension are regular and classify them in tubes indexed by closed points of ℙ¹ [Hen, Theorems 2.5 and 2.12, Figure 1]. Those over points of degree greater than one split over the algebraic closure. Over each rational point a tube of rank h contributes h absolutely indecomposable classes of dimension rδ, one of quasi-length rh for each simple regular socle. Sum over the u + 1 rational points using `∑(h − 1) = |supp δ| − 2`.
 3. In the non-isotropic fundamental region use [K82, Theorem A(e), §3, (4)–(8) and Lemmas 1–2]. The nonempty open set of tuples with maximal orbit dimension consists of absolutely indecomposable tuples by Theorem A(e) of [K82]. Bound its complement using a nonzero maximal minor of the Hom differential. Thus the proportion of absolutely indecomposable tuples tends to one. In Burnside’s formula on those tuples divide out the diagonal scalars. The identity contribution is asymptotic to u raised to the power p(α) over 𝔽_u. Each automorphism of such a tuple has a single eigenvalue over the algebraic closure, fixed by Frobenius. Thus only scalar multiples of unipotents can fix such a tuple. For partitions λ and ν the intertwiner dimension is `∑ᵢⱼ min(λᵢ,νⱼ) = ∑ₗ λ′ₗν′ₗ`. Set ν = λ for the centraliser. Prove Kac’s strict estimate for nonidentity unipotents in the scalar quotient, so that only the identity term contributes to the leading asymptotic.
 
 *Needs:* §4.2; QuiverRepresentations §§2.1, 4.2; Tau Ceti Tits form, vertex reflections and Lang’s theorem for general linear groups; Mathlib finite fields, finite group actions, partitions and linear algebra.
@@ -302,7 +317,7 @@ Return to an algebraically closed field. Prove [K82, Theorem B(a–c) and Theore
 
     dim_{G(α)} I(α) = μ_α = 1 − q(α),        t_{G(α)}(I(α)) = r_α = 1.
 
-The multiplicity counts top-dimensional families of isomorphism classes as in §1.5. This allows lower-dimensional families and makes no assertion of irreducibility of I(α). The first number is also the degree of the counting polynomial [K83, §1.15, as recalled in CB13, §2].
+The multiplicity counts top-dimensional families of isomorphism classes as in §1.5. This allows lower-dimensional families and makes no assertion of irreducibility of I(α). The first number is also the degree of the counting polynomial. See [K82, §3, Remark 5, p. 149] and [CB13, §2, p. 444], which cites [K83, §1.15].
 
 Include the passage from finite fields to geometry [K80, §§2–3, K82, (2)–(3)]. In the integral matrix model remove the images of all maps sending a block sum and a change of basis to the resulting representation, as in §4.2. Its rational points over a finite field are the absolutely indecomposable representations. Let C_s be its nonempty endomorphism-dimension strata, with dimensions e_s and numbers of top components a_s. Put g = dim G(α).
 
@@ -346,9 +361,11 @@ See [K82, §4, (9)–(10), Propositions 3(a), 4(a) and Corollary 1], [CB, Lemma 
 
 ### 5.5 The moment map and its fibres
 
-Keep R and G as in §5.4. For each arrow a add an independent reverse arrow. Write xₐ for the original matrix and yₐ for the reverse matrix. Identify the reverse-arrow space with the dual of R by trace. Define the moment map of the doubled space at vertex i by
+Keep R and G as in §5.4. On `Quiver.Symmetrify Q` form the representation M with standard vertex spaces `𝕜^αᵢ` and independent matrices xₐ and yₐ for each original arrow a and its formal reverse. Identify the reverse-arrow space with the dual of R by trace. Use `TauCeti.QuiverRep.momentMap`. Prove that the matrix of `TauCeti.QuiverRep.momentMap 𝕜 M i` in the standard basis is
 
     μᵢ(x,y) = ∑_{a:j→i} xₐ yₐ − ∑_{a:i→j} yₐ xₐ.
+
+Use `momentMap_def` and the matrix rule for composition. For arrow types in a lower universe, use `ULift` to meet the `Quiver.{w + 1}` hypothesis and reindex the finite sums along the canonical equivalence. This identifies `moment` in the prototype with the library map in coordinates.
 
 Prove equivariance for simultaneous change of bases and vanishing of the total trace. The target is the annihilator of diagonal scalars in the dual of the product Lie algebra. For λ in the vertex space over 𝕜, the equations μᵢ = λᵢ id give representations of the deformed preprojective algebra with this sign convention. Require λ·α = 0 in 𝕜. If it fails the fibre is empty. Denote by π the projection from this fibre to R.
 
@@ -358,9 +375,9 @@ For a G-stable constructible subset U of R contained in the image of π, stratif
 
     dim π⁻¹(U) = dim R + dim_G U.
 
-Consequently the dimension of μ⁻¹(λ) is dim R plus the maximum of ∑ⱼ p(βⱼ) over root partitions whose terms are all orthogonal to λ in 𝕜. The fibre is empty exactly when this list of partitions is empty.
+For a single orbit in the image, prove also that its preimage is irreducible by mapping G times the fibre over one representative onto it. For the entire image the dimension of μ⁻¹(λ) is dim R plus the maximum of ∑ⱼ p(βⱼ) over root partitions whose terms are all orthogonal to λ in 𝕜. The fibre is empty exactly when this list of partitions is empty.
 
-*Needs:* §§0.1–0.2, §1.1, §4.2, §§5.1–5.4; QuiverRepresentations §§2.1, 4.1; McKaySkewGroup §5.1; Mathlib trace pairings and finite-dimensional duality.
+*Needs:* §§0.1–0.2, §1.1, §4.2, §§5.1–5.4; QuiverRepresentations §§2.1, 4.1; McKaySkewGroup §5.1; Tau Ceti doubled-quiver moment map and preprojective relation; Mathlib trace pairings and finite-dimensional duality.
 
 **Check.** At λ = 0 every representation lifts with y = 0, so the zero fibre has dimension dim R + dim_G R. A single orbit in the image contributes dimension dim R.
 
@@ -388,7 +405,7 @@ Fix r,n ≥ 1. On 𝕜ʳ fix a nonzero vector e as unit. Construct the affine va
 
     E_{n,t}(A) = {M ∈ Mod(A,n) | dim End_A(M) ≥ t}.
 
-Prove Geiß’s Proposition 1 [G, §2.1, pp. 11–12], also [G96, §4.3]. The function sending A to dim E_{n,t}(A) is upper semicontinuous. By §1.1 deduce
+Prove Geiß’s Proposition 1 [G, §2.1, pp. 11–12], also [G96, §4.3]. The function sending A to `dim E_{n,t}(A)` is upper semicontinuous. By §1.1 deduce
 
     mₙ(A) = max_{0 ≤ t ≤ n²} (dim E_{n,t}(A) + t − n²).
 
@@ -396,7 +413,7 @@ Indeed, the threshold t collects orbits of dimension at most n² − t. Each exa
 
 Prove the invariant-closed projection lemma [Gab, Lemma 3.2] as used in [G, Proposition 1]. Take the relative Grassmannian of rank-n vector-space quotients of Aⁿ over the law space. Stability of the kernel under left multiplication by each basis element defines a closed locus proper over the base. Trivialise the quotient on its standard charts. The inverse images of a closed GLₙ-stable set in the incidence variety are closed and agree on overlaps by change of basis. The glued subset has the same image as the original set since every n-dimensional module is generated by n vectors.
 
-Apply the lemma to the closed subvariety over all laws defined by the endomorphism threshold, using minors. Within it, the points of local fibre dimension at least b form a closed GLₙ-stable subset. Its image is exactly the set of A with dim E_{n,t}(A) ≥ b, for b ≥ 0. Include empty fibres.
+Apply the lemma to the closed subvariety over all laws defined by the endomorphism threshold, using minors. Within it, the points of local fibre dimension at least b form a closed GLₙ-stable subset. Its image is exactly the set of A with `dim E_{n,t}(A) ≥ b`, for b ≥ 0. Include empty fibres.
 
 Taking the finite maximum gives upper semicontinuity of mₙ. Thus for every integer b the condition mₙ(A) ≤ b is open, in particular for b = n [H, Lemma 1]. Define degeneration by B belonging to the closure of the orbit of A under changes of basis fixing e. Since mₙ is constant along that orbit, deduce
 
@@ -450,7 +467,7 @@ On the product take the open where all individual endomorphism and all cross Hom
 
 ### 6.5 De la Peña’s dimension bounds and the three-loop algebra
 
-Let A = 𝕜Q/I be a basic connected finite-dimensional algebra, with Q finite and I admissible. In the notation of §6.4 prove the dimension bounds of de la Peña [dP91, §§1.2, 1.5].
+Let A = 𝕜Q/I be a basic connected finite-dimensional algebra, with Q finite and I admissible. In the notation of §6.4 prove the dimension bounds of de la Peña [dP91, (1.2) and (1.5)], as cited by de la Peña and Skowroński [dPS, §4, proof of Theorem A, p. 295].
 
 **Tame algebras.** Prove the following bound for every dimension vector d. A general point of a component with r indecomposable summands has at least r linearly independent endomorphisms, the summand projections. By §§6.1 and 6.4 its generic orbit codimension is at most r. Add the orbit dimension. For d = 0 the variety is a point.
 
@@ -458,7 +475,7 @@ Let A = 𝕜Q/I be a basic connected finite-dimensional algebra, with Q finite a
 
 **Strictly wild algebras.** Prove the reverse strict inequality for infinitely many d. Use a witness as in §6.1 whose tensor functor is fully faithful. The scalar-centraliser pairs then give modules with scalar endomorphisms. Their saturation in dimension cn has modality at least n² + 1 and constant orbit dimension (cn)² − 1. Pass to one of the finitely many rank vectors attaining the maximum and use the bundle comparison of §6.4. Vary n.
 
-Work out the wild example of [dP91, §2] and [G, p. 13] in detail. Take the commutative algebra
+Work out the wild example of [G, p. 13]. Geiß attributes the even and odd dimension formulas to [dP91, §2]. Take the commutative algebra
 
     B = 𝕜[x,y,z]/(x,y,z)².
 
@@ -517,7 +534,7 @@ On the intersection of these opens subtract the dimension of the orbit from the 
 
 ### 8.1 Inertia of the quotient
 
-Let a complex algebraic group G act on a nonempty complex variety X. Use the scheme S of stabilisers from §0.2 with action
+Let G act on a nonempty variety X over the algebraically closed field 𝕜. Use the full stabiliser scheme S from §0.2, possibly nonreduced, with action
 
     S = {(g,x) ∈ G × X | gx = x},      h·(g,x) = (hgh⁻¹,hx).
 
@@ -531,7 +548,7 @@ Construct the map on objects with an automorphism and on arrows intertwining the
 
 ### 8.2 The dimension of inertia
 
-In the setting of §8.1 prove Soibelman’s description [S, §2.2 in the MPIM text, p. 8, after Corollary 2.2.4].
+In the setting of §8.1 prove the inertia formula over 𝕜. Soibelman gives the description over ℂ [S, MPIM §2.2, p. 8, after Corollary 2.2.4].
 
     dim_G X = dim I([X/G]).
 
@@ -548,13 +565,13 @@ For equidimensional X include Soibelman’s good and very good criteria [S, §§
 
 ### 8.3 Very good quiver quotients
 
-Return to a finite connected loopless quiver over ℂ. Use the space R = Rep(Q,α) and full group G = G(α) of §4.2. For α nonzero construct the quotient P = G/Δ𝔾ₘ by the central diagonal scalars, descend the action and identify the P-stabiliser of M with Aut(M)/Δ𝔾ₘ. The orbits and modality are unchanged. Include the two stack dimensions and the stabiliser formula
+Return to a finite connected loopless quiver over 𝕜. Use the space R = Rep(Q,α) and full group G = G(α) of §4.2. For α nonzero construct the fppf quotient P = G/Δ𝔾ₘ by the central diagonal scalars and descend the action. Pull back the smooth scalar torsor G → P along the stabiliser of M to obtain Aut(M) → P_M. Thus `P_M ≃ Aut(M)/Δ𝔾ₘ` in every characteristic. The orbits and modality are unchanged. Include the two stack dimensions and the stabiliser formula
 
     dim [R/G] = p(α) − 1,        dim [R/P] = p(α),        dim P_M = dim End(M) − 1.
 
 The two inertia stacks have equal dimension by §8.2. The full quotient [R/G] fails the good condition because its generic stabiliser has positive dimension.
 
-Prove Soibelman’s sufficient criterion [S, MPIM Theorem 3.2.3 and the sentence following it]. Suppose α belongs to the fundamental region and
+Prove Soibelman’s sufficient criterion [S, MPIM Theorem 3.2.3 and the sentence following it, also Theorem 3.1.1 and the following sentence in the later author version]. In that statement G(α) denotes our P. Suppose α belongs to the fundamental region and
 
     p(α) > ∑_j p(βⱼ)
 
@@ -564,7 +581,7 @@ The generic P-orbit codimension is at least dim R − dim P = p(α). If the cano
 
     dim {M ∈ R | dim End(M) = s} + s − 1 < dim R.
 
-This numerical argument works over an algebraically closed field of characteristic zero. Apply §8.2 over ℂ.
+Apply §8.2 to the P-action with stabiliser dimension s − 1.
 
 *Needs:* §§1.1, 1.5, §4.2, §§5.1–5.4, §§8.1–8.2; ReductiveGroups §3.3; VirtualFundamentalClass §§0.2–0.3.
 
@@ -574,7 +591,7 @@ This numerical argument works over an algebraically closed field of characterist
 
 This roadmap develops the orbit count on constructible sets, its quotient interpretations and the comparison of parameter spaces. The three applications are modality-regular actions, parameter counts for representations and the dimension of inertia. The first two layers suffice to define the number. The inertia interpretation needs neither a reductivity assumption nor Kac’s theorem.
 
-Layer 3 includes the invariant theory used in the proofs of Vinberg and Popov. The general reductive quotient belongs to [LanglandsParameterStacks](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/LanglandsParameterStacks/README.md) §2.2. Here §§3.4 and 3.6 use the linearly reductive case directly through the coaction on the coordinate ring. The classification of visible representations and the theory of θ-groups lie outside its scope. For Kac’s theorem Layer 5 treats every nonzero dimension vector of a finite connected loopless quiver. It uses the combinatorial root system, leaving the Lie algebra realisation to the theory of Kac–Moody algebras. The stronger coefficient and constant-term theorems for Kac polynomials are outside the counting argument.
+Layer 3 includes the invariant theory used in the proofs of Vinberg and Popov. The integral affine quotient used in §3.2 belongs to ArithmeticGaloisRepresentations §1.11. Its extension to reducible and nonreduced schemes belongs to [LanglandsParameterStacks](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/LanglandsParameterStacks/README.md) §2.2. Here §§3.4 and 3.6 use the linearly reductive case directly through the coaction on the coordinate ring. The classification of visible representations and the theory of θ-groups lie outside its scope. For Kac’s theorem Layer 5 treats every nonzero dimension vector of a finite connected loopless quiver. It uses the combinatorial root system, leaving the Lie algebra realisation to the theory of Kac–Moody algebras. The stronger coefficient and constant-term theorems for Kac polynomials are outside the counting argument.
 
 The Dynkin correspondence belongs to QuiverRepresentations §5.1. The specialised complex graded action and conormal symmetry belong to [QuiverRepresentationsPartII](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/QuiverRepresentationsPartII/README.md) §§2.5–2.7. For that action the polynomial topology is the closed-point topology of the arrow space.
 
@@ -595,7 +612,7 @@ These lectures explain the representation-theoretic motivation. The results to p
 ### From Mathlib
 
 - §§0.1–0.2 and 1.1 use `Over (Spec (.of k))`, `GrpObj`, `ModObj`, scheme points, `Topology.IsConstructible` and `topologicalKrullDim` with values in `WithBot ℕ∞`. Apply `AlgebraicGeometry.Scheme.Hom.isConstructible_image` to a quasi-compact morphism locally of finite presentation with quasi-compact quasi-separated target. Use finite type over a locally Noetherian base to obtain finite presentation.
-- §§1.3, 2.2 and 3.1–3.6 use function fields of integral schemes, rational maps, transcendence degree, normalisation, affine and projective schemes and graded rings. The assertions about invariant fields and equivariant embeddings are targets here.
+- §§1.3, 2.2 and 3.0–3.6 use function fields of integral schemes, rational maps, transcendence degree, normalisation, affine and projective schemes and graded rings. The assertions about invariant fields and equivariant embeddings are targets here.
 - In §§4.1–4.2 construct the matrix varieties and their actions using matrix and polynomial evaluation, `Module.finrank`, `Paths.lift`, `CategoryTheory.Indecomposable` and finite biproducts.
 - Layer 5 also uses finite field extensions and Frobenius, orbit counting for finite groups and integer partitions. Use trace duality for rectangular matrices in §5.5.
 - In §§6.1–6.2 use matrix and polynomial evaluation. Section 6.1 also uses free associative algebras and bimodule tensor products.
@@ -607,9 +624,10 @@ These lectures explain the representation-theoretic motivation. The results to p
 - §§0.1 and 8.2 use `AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_eq_iSup_height_add_fiber` and `topologicalKrullDim_eq_add_of_fiber` over a field for locally finite type schemes. Pass to the reduced locally closed pieces of source and target before using a constant-fibre formula.
 - §0.2 uses `TauCeti.SchemeAction.orbit`, `orbit_inter_closedPoints`, `orbitClosure`, `orbitScheme`, `TauCeti.stabilizer`, `TauCeti.SchemeAction.isPullback_stabilizer_baseChange` and `topologicalKrullDim_orbitScheme_add_stabilizer`. The comparison with a whole family of stabilisers and its dimension strata belongs here.
 - For §§3.4 and 3.6 use `TauCeti.ComoduleAlgebra.finiteType_coinvariants` and `TauCeti.ComoduleAlgebra.comap_map_coinvariants` over a field. Lift invariant functions by `TauCeti.Comodule.Hom.exists_fixed_preimage_of_isLinearlyReductive`. In §3.4 the characteristic is zero. The application in §3.6 is to a torus in arbitrary characteristic.
-- For finite normalisation of integral varieties in §§3.2, 3.6 and 6.4 use `TauCeti.AlgebraicGeometry.isFinite_fromNormalization_fromSpecStalk_genericPoint_of_locallyOfFiniteType`. Lift the action to the normalisation in the equivariant cases.
+- For finite normalisation of integral varieties in §§3.0 and 6.4 use `TauCeti.AlgebraicGeometry.isFinite_fromNormalization_fromSpecStalk_genericPoint_of_locallyOfFiniteType`. Lift the action to the normalisation in the equivariant cases.
 - In §5.1 use `Matrix.exists_isUnit_mul_map_iterateFrobenius_eq` over the algebraic closure, with the positive Frobenius exponent of the chosen finite field.
 - §§4.2 and 5.1–5.5 use `TauCeti.QuiverRep`, `TauCeti.IsFinDim`, `TauCeti.dimVector` and, in `TauCeti.QuiverRep`, `homEquivKerDifferential`, `exists_indecomposable_iso_biproduct` and `exists_equiv_iso_of_iso_biproduct`. Use `TauCeti.titsForm`, `titsPolarForm` and `vertexPreReflection` on the integral vertex lattice.
+- For §5.5 use `TauCeti.QuiverRep.momentMap` and `TauCeti.QuiverRep.momentMap_def` on `Quiver.Symmetrify Q`. At λ = 0 use `TauCeti.QuiverRep.exists_algHom_comp_preprojectiveMk_eq_toEnd_iff` for factorisation through the preprojective algebra.
 - §§6.1 and 6.4 use `TauCeti.exists_indecomposable_iso_biproduct` for finite-length modules. Identify a finite biproduct in the module category with a block sum in chosen bases.
 - §6.2 uses `Module.Grassmannian.scheme R M n` for the coordinate ring R of the laws and the underlying free R-module M of n copies of the universal algebra. Use `schemeStableLocus` for each left multiplication by a basis element. Intersect these finitely many closed conditions. Use `chartOpenCover`, `classifiedQuotientπ` and `isProper_toSpec` for the charts, quotient and projection.
 - §§6.4–6.5 reuse the Grassmannian charts for decompositions and for the sum of the images of the three loops. Use `TauCeti.pathAlgebra`, `TauCeti.QuiverRep.toEnd` and `TauCeti.IsAdmissibleIdeal.finiteDimensional_quotient`. Require a two-sided ideal. Use admissibility for the finite-dimensional presentation in §6.5.
@@ -619,9 +637,13 @@ These lectures explain the representation-theoretic motivation. The results to p
 
 ### From ReductiveGroups
 
-[ReductiveGroups](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroups/README.md) supplies rational representations and comodules (Layer 1) for §§3.1–3.4 and 4.1–4.2, closed subgroup schemes and components (§§3.1, 3.5) for §§1.2–1.3 and 2.1, and characters and weights of tori (§§4.2–4.3) for §3.1. For §§3.2–3.4 use Lie–Kolchin and the unipotent radical (Layer 5), reductivity and exactness of invariants in characteristic zero (§§6.1–6.2), Borel subgroups, minimal parabolics and Bruhat charts (§§7.1–7.4 and Layer 7C).
+[ReductiveGroups](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ReductiveGroups/README.md) supplies rational representations and comodules (Layer 1) for §§3.0–3.4 and 4.1–4.2, closed subgroup schemes and components (§§3.1, 3.5) for §§1.2–1.3 and 2.1, and characters and weights of tori (§§4.2–4.3) for §§3.0–3.2. For §§3.2–3.4 use Lie–Kolchin and the unipotent radical (Layer 5), reductivity and exactness of invariants in characteristic zero (§§6.1–6.2), Borel subgroups, minimal parabolics and Bruhat charts (§§7.1–7.4 and Layer 7C).
 
 For §3.5 use the character and cocharacter lattices, complete reducibility, the highest weight line and uniqueness of a simple module of given highest weight (§§4.2–4.3, 6.2, 7.2, 10A and 10B). For §3.6 use closed subgroups and quotient sheaves, the structure of tori, a filtration of the unipotent radical, reductive quotients and root subgroups (§§3.1, 3.3, 3.5, 4.1–4.3, Layer 5 and §§6.1, 7.1–7.2). Use the normal subgroup quotient in §3.3 of that roadmap for the scalar quotient in §8.3 here.
+
+### From ArithmeticGaloisRepresentations
+
+For the power lifting in §3.2 use the **Reductive quotients over fields and DVRs** part of [ArithmeticGaloisRepresentations](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/ArithmeticGaloisRepresentations/README.md) §1.11. Its field case separates disjoint invariant closed subsets of an integral affine variety. Apply it to two fixed points of a finite-dimensional rational representation.
 
 ### From QuiverRepresentations
 
@@ -642,6 +664,8 @@ For §3.5 use the character and cocharacter lattices, complete reducibility, the
 ### From SchemeAndStackFoundations
 
 [SchemeAndStackFoundations](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/SchemeAndStackFoundations/README.md) §0.7 supplies local and fibre dimension for §§0.1–0.2, 2.3, 6.2 and 7.1. Use §0.9a for constructibility of fibre dimensions in §§0.1 and 5.2. For §5.2 use §§0.7–0.9 for dimensions under field extension, spreading out finitely presented data and persistence of geometric irreducibility on a dense open.
+
+For §1.3 use `IsGeometricQuotient` from §1.17, `generic_flatness` from §4.12 and `pushforwardAlgebra_baseChange` from §0.1. The existence of the dense open quotient and the finite partition belong here.
 
 For §3.6 use torsors and contracted products from §§1.13, 1.15–1.16. Prove the required representability by varieties here. Sections 1.14 and 1.18–1.21 supply groupoid stabilisers, stackification, 2-fibre products, algebraicity, inertia and quotient stacks with their torsor interpretation for §8.1.
 
@@ -671,35 +695,37 @@ The publications below supply the mathematical targets. Where a locator follows 
 - **[Akh]** D. N. Akhiezer, [On the modality and complexity of actions of reductive groups](https://doi.org/10.1070/RM1988v043n02ABEH001715), Russian Math. Surveys 43:2 (1988), 157–158, (1) and Theorem 2.
 - **[P18]** V. L. Popov, [Modality of representations, and packets for θ-groups](https://doi.org/10.1007/978-3-030-02191-7_16), Lie Groups, Geometry, and Representation Theory, Progr. Math. 326 (2018), 459–479. Theorem 2.5, Example 2.8, Definition 2.9 and Theorem 2.10 in the [author version](https://arxiv.org/abs/1707.07720v1).
 - **[P21]** V. L. Popov, [Algebraic groups whose orbit closures contain only finitely many orbits](https://doi.org/10.1007/s00031-020-09633-w), Transformation Groups 26 (2021), 671–689. See Theorems 1–3, §§3, 5–7, Lemmas 2–4 and Proposition 2 in the [author version](https://arxiv.org/abs/1707.06914v2).
+- **[Kn93]** F. Knop, [Über Bewertungen, welche unter einer reduktiven Gruppe invariant sind](https://doi.org/10.1007/BF01444891), Math. Ann. 295 (1993), 333–363, Theorems 2.1 and 2.2(2)–(3).
 - **[Kn]** F. Knop, [On the set of orbits for a Borel subgroup](https://doi.org/10.1007/BF02566009), Comment. Math. Helv. 70 (1995), 285–309, §2, Lemma 2.1, Theorems 2.2–2.3 and Corollaries 2.4–2.6.
-- **[Su]** H. Sumihiro, [Equivariant completion](https://doi.org/10.1215/kjm/1250523277), J. Math. Kyoto Univ. 14 (1974), 1–28. See its use in [Kn, proof of Theorem 2.2].
+- **[Su]** H. Sumihiro, [Equivariant completion](https://doi.org/10.1215/kjm/1250523277), J. Math. Kyoto Univ. 14 (1974), 1–28, Theorem 1, Lemma 8 and Corollary 2 (p. 8). See also [Kn93, Theorem 2.1] and [P21, proof of Lemma 4].
 
 ### Representations and parameter counts
 
 - **[K80]** V. G. Kac, [Infinite root systems, representations of graphs and invariant theory](https://doi.org/10.1007/BF01403155), Invent. Math. 56 (1980), 57–92. See §2.2, p. 71 for μ, and §§2–3 for the counting argument.
-- **[K82]** V. G. Kac, [Infinite root systems, representations of graphs and invariant theory, II](https://doi.org/10.1016/0021-8693(82)90105-3), J. Algebra 78 (1982), 141–162, §§1–4, Theorems A–C, especially p. 146 and §4, (9)–(10), Propositions 3(a), 4(a) and Corollary 1.
+- **[K82]** V. G. Kac, [Infinite root systems, representations of graphs and invariant theory, II](https://doi.org/10.1016/0021-8693(82)90105-3), J. Algebra 78 (1982), 141–162, §§1–4, Theorems A–C, especially p. 146, §3, Remark 5 and §4, (9)–(10), Propositions 3(a), 4(a) and Corollary 1.
 - **[K83]** V. G. Kac, [Root systems, representations of quivers and invariant theory](https://doi.org/10.1007/BFb0063236), Invariant Theory (Montecatini, 1982), Lecture Notes in Math. 996 (1983), 74–108. For §1.15 see the account in [CB13].
-- **[Hen]** L. Hennecart, [Isotropic cuspidal functions in the Hall algebra of a quiver](https://doi.org/10.1093/imrn/rnz173), Int. Math. Res. Not. IMRN 2021 (15), 11514–11564. See §4.3.1, Theorem 4.4(2) in the [author version](https://arxiv.org/pdf/1903.04378#page=16).
-- **[CB]** W. Crawley-Boevey, [Geometry of the moment map for representations of quivers](https://doi.org/10.1023/A:1017558904030), Compos. Math. 126 (2001), 257–293, Theorem 3.3, Lemma 3.4, Lemmas 4.1–4.3 and Theorem 4.4.
-- **[CB10]** W. Crawley-Boevey, [Kac’s theorem for weighted projective lines](https://doi.org/10.4171/JEMS/232), J. Eur. Math. Soc. 12 (2010), 1331–1345, especially pp. 1342–1343.
-- **[CB13]** W. Crawley-Boevey, [Kac’s theorem for equipped graphs and for maximal rank representations](https://doi.org/10.1017/S001309151200034X), Proc. Edinburgh Math. Soc. (2) 56 (2013), 443–447, §2, p. 444.
+- **[Hen]** L. Hennecart, [Isotropic cuspidal functions in the Hall algebra of a quiver](https://doi.org/10.1093/imrn/rnz173), Int. Math. Res. Not. IMRN 2021 (15), 11514–11564. See [Theorems 2.5 and 2.12 and Figure 1](https://arxiv.org/pdf/1903.04378#page=6) and §4.3.1, Theorem 4.4(2) in the [author version](https://arxiv.org/pdf/1903.04378#page=16).
+- **[CB]** W. Crawley-Boevey, [Geometry of the moment map for representations of quivers](https://doi.org/10.1023/A:1017558904030), Compos. Math. 126 (2001), 257–293, pp. 265–267. See [Theorem 3.3, Lemma 3.4, Lemmas 4.1–4.3 and Theorem 4.4](https://www.math.uni-bielefeld.de/~wcrawley/moment4.pdf#page=10) in the author version.
+- **[CB10]** W. Crawley-Boevey, [Kac’s theorem for weighted projective lines](https://doi.org/10.4171/JEMS/232), J. Eur. Math. Soc. 12 (2010), 1331–1345, especially [pp. 1342–1343](https://ems.press/content/serial-article-files/31745?nt=1#page=12).
+- **[CB13]** W. Crawley-Boevey, [Kac’s theorem for equipped graphs and for maximal rank representations](https://doi.org/10.1017/S001309151200034X), Proc. Edinburgh Math. Soc. (2) 56 (2013), 443–447, [§2, p. 444](https://www.math.uni-bielefeld.de/~wcrawley/ems11136_pp443-447.pdf#page=2).
 - **[CS]** W. Crawley-Boevey and J. Schröer, [Irreducible components of varieties of modules](https://doi.org/10.1515/crll.2002.100), J. reine angew. Math. 553 (2002), 201–220, Theorems 1.1–1.2, Lemma 4.3, §§2, 6–8, 11 and Remark 12.2. See the [author version](https://www.math.uni-bonn.de/people/schroer/preprints/irr.pdf).
 - **[GS]** C. Geiß and J. Schröer, [Extension-orthogonal components of preprojective varieties](https://doi.org/10.1090/S0002-9947-04-03555-X), Trans. Amer. Math. Soc. 357 (2005), 1953–1962. See the end of §2.3, pp. 3–4 of the [author version](https://www.math.uni-bonn.de/people/schroer/preprints/extorthog.pdf#page=4), whose title uses “nilpotent varieties”.
 - **[LW]** S. Lang and A. Weil, [Number of points of varieties in finite fields](https://doi.org/10.2307/2372655), Amer. J. Math. 76 (1954), 819–827.
 
 ### Module families and algebra laws
 
-- **[dP91]** J. A. de la Peña, [On the dimension of the module-varieties of tame and wild algebras](https://doi.org/10.1080/00927879108824229), Comm. Algebra 19 (1991), 1795–1807, §§1.2–1.5 and §2. See also the worked example in [G, p. 13].
+- **[dP91]** J. A. de la Peña, [On the dimension of the module-varieties of tame and wild algebras](https://doi.org/10.1080/00927879108824229), Comm. Algebra 19 (1991), 1795–1807. For the numbering see [dPS, p. 295, reference 14] and [G, p. 13, reference 17].
+- **[dPS]** J. A. de la Peña and A. Skowroński, [Geometric and homological characterizations of polynomial growth strongly simply connected algebras](https://doi.org/10.1007/s002220050100), Invent. Math. 126 (1996), 287–296, §4, proof of Theorem A, p. 295.
 - **[GP93]** C. Geiß and J. A. de la Peña, [An interesting family of algebras](https://doi.org/10.1007/BF01194235), Arch. Math. 60 (1993), 25–35, §1.2, Lemma, p. 27.
 - **[GP95]** C. Geiß and J. A. de la Peña, [On the deformation theory of finite dimensional algebras](https://doi.org/10.1007/BF02567817), Manuscripta Math. 88 (1995), 191–208, Propositions 1.4 and 1.6, Corollary 1.7 and §1.9.
 - **[G96]** C. Geiß, [Geometric methods in representation theory of finite-dimensional algebras](https://www.matem.unam.mx/~christof/preprints/geomet3.pdf), Representation Theory of Algebras and Related Topics, CMS Conf. Proc. 19 (1996), 53–63, §§3.3, 3.7–3.8, 4.2–4.3.
 - **[dP]** J.-A. de la Peña, [Degenerations of algebras](https://doi.org/10.1007/978-3-031-12288-0_8), Representations of Algebras, Algebra and Applications 30 (2022), 195–217, §§8.3.5–8.3.6, pp. 205–206.
 - **[CB95]** W. Crawley-Boevey, [Tameness of biserial algebras](https://doi.org/10.1007/BF01198070), Arch. Math. 65 (1995), 399–407, Lemma 3.
-- **[G]** C. Geiß, [On degenerations of tame and wild algebras](https://doi.org/10.1007/BF01193544), Arch. Math. 64 (1995), 11–16. Use Proposition 1 on p. 12, the estimate for a wild witness in the proof of Proposition 2 and the example on p. 13.
+- **[G]** C. Geiß, [On degenerations of tame and wild algebras](https://doi.org/10.1007/BF01193544), Arch. Math. 64 (1995), 11–16. Use Proposition 1 on p. 12, the estimate for a wild witness in the proof of Proposition 2 and the example on p. 13. See the [author’s publication list](https://www.matem.unam.mx/~christof/preprints/publications.html) for scans of [G] and [GP93].
 - **[H]** Y. Han, [Is tame open?](https://doi.org/10.1016/j.jalgebra.2004.10.018), J. Algebra 284 (2005), 801–810, Lemma 1. See the [author version](https://arxiv.org/pdf/math/0403087#page=3).
 - **[Gab]** P. Gabriel, [Finite representation type is open](https://doi.org/10.1007/BFb0081219), Representations of Algebras, Lecture Notes in Math. 488 (1975), 132–155, Lemma 3.2. See [G, proof of Proposition 1] for its use in the projection argument.
 
 ### Inertia and geometric foundations
 
 - **[S]** A. Soibelman, [Parabolic bundles over the projective line and the Deligne–Simpson problems](https://doi.org/10.1093/qmath/hav041), Q. J. Math. 67 (2016), 75–108. See [MPIM 2014-49](https://archive.mpim-bonn.mpg.de/id/eprint/667/1/preprint_2014_49.pdf#page=12), §§2.1–2.2, especially printed p. 8 immediately after Corollary 2.2.4. For quivers see [MPIM §3.2](https://archive.mpim-bonn.mpg.de/id/eprint/667/1/preprint_2014_49.pdf#page=14), Lemma 3.2.1 and Theorem 3.2.3. Compare [Theorem 3.1.1 and the sentence following it](https://arxiv.org/pdf/1310.1144#page=13) in the later author version.
-- **[Stacks]** The Stacks Project. For closed points and images see [0478](https://stacks.math.columbia.edu/tag/0478), [01TB](https://stacks.math.columbia.edu/tag/01TB), [054K](https://stacks.math.columbia.edu/tag/054K). For dimension see [05F9](https://stacks.math.columbia.edu/tag/05F9), [0B2L](https://stacks.math.columbia.edu/tag/0B2L), [02FZ](https://stacks.math.columbia.edu/tag/02FZ). For geometric irreducibility see [0559](https://stacks.math.columbia.edu/tag/0559). For stabilisers and algebraic groups see [03LM](https://stacks.math.columbia.edu/tag/03LM), [045X](https://stacks.math.columbia.edu/tag/045X). For inertia and quotient dimension see [06PB](https://stacks.math.columbia.edu/tag/06PB), [0AFR](https://stacks.math.columbia.edu/tag/0AFR).
+- **[Stacks]** The Stacks Project. For closed points and images see [0478](https://stacks.math.columbia.edu/tag/0478), [01TB](https://stacks.math.columbia.edu/tag/01TB), [054K](https://stacks.math.columbia.edu/tag/054K). For geometric quotients and flatness see [04AE](https://stacks.math.columbia.edu/tag/04AE), [052A](https://stacks.math.columbia.edu/tag/052A), [01UA](https://stacks.math.columbia.edu/tag/01UA), [02KH](https://stacks.math.columbia.edu/tag/02KH). For dimension see [05F9](https://stacks.math.columbia.edu/tag/05F9), [0B2L](https://stacks.math.columbia.edu/tag/0B2L), [02FZ](https://stacks.math.columbia.edu/tag/02FZ). For geometric irreducibility see [0559](https://stacks.math.columbia.edu/tag/0559). For stabilisers and algebraic groups see [03LM](https://stacks.math.columbia.edu/tag/03LM), [045X](https://stacks.math.columbia.edu/tag/045X). For inertia and quotient dimension see [06PB](https://stacks.math.columbia.edu/tag/06PB), [0AFR](https://stacks.math.columbia.edu/tag/0AFR).

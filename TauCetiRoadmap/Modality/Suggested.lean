@@ -49,18 +49,31 @@ BiserialAlgebras §0.2. The bound-quiver statements in §§6.4–6.5 use the
 path-algebra action. The comparison with fixed-idempotent varieties, component
 decomposition, and strict wildness in dimension-vector coordinates are in the text.
 
-The geometric quotient partitions (§1.3) and the invariant theory and classification
-in Layer 3 require the quotient and representation constructions described there.
-Layer 7 uses the full module scheme (§4.1) and the scheme of algebra laws with
-a varying unit (§7.2), compared there with the fixed-unit variety of §6.2.
-The comparisons of tangent spaces with cocycles for self-Ext and Hochschild
-cohomology remain in §§7.1–7.2 of the roadmap.
+The following statements in the roadmap need geometric constructions beyond these signatures.
 
-For Layer 8 the file gives the stabiliser scheme (§8.1), its dimension via
-`dimG_add_groupDim_eq_stabilizerFamily` (§§1.1, 8.2) and the numerical
-estimate for Soibelman's criterion (§8.3). Passing to the scalar quotient,
-identifying inertia over a common fppf site and comparing stack dimensions
-require the geometric constructions of §§8.1–8.3.
+* Rosenlicht's partitions (§1.3) use geometric quotients of action groupoids.
+* Sumihiro's theorem (§3.0) needs linearised embeddings and invariant affine torus charts.
+* Vinberg's affine torus theorem (§3.1) uses the weight spaces of the coordinate ring.
+* Knop's comparison (§3.2) uses Sumihiro's equivariant embeddings and the characters
+  of rational semi-invariants.
+* Vinberg's theorem (§3.3) needs a Borel subgroup and its unipotent radical acting
+  as group objects over `Spec k`, starting from the Hopf-algebra description.
+* Popov's visibility theorem (§3.4) uses the fibres of the affine invariant quotient.
+* Akhiezer's maximum (§3.5) needs equivariant birational models and Borel eigenvectors
+  in the homogeneous coordinate ring of a projective model.
+* Popov's classification (§3.6) uses induced varieties and invariant affine torus charts.
+* Component decomposition and its Ext¹ criterion (§6.4) need direct-sum loci and
+  extensions for finitely generated algebras with fixed idempotents. Here
+  `genericCount_directSum` assumes the component decomposition for a bound quiver.
+* Geiß's local formula (§7.1) needs the unreduced module scheme and the identification
+  of its tangent spaces with cocycles computing self-Ext.
+* The Geiß–de la Peña formula (§7.2) needs the scheme of algebra laws with varying unit
+  and its tangent spaces of Hochschild 2-cocycles.
+* The inertia equivalence (§8.1) needs the action quotient and inertia on one fppf site.
+* Soibelman's equality (§8.2) uses the dimension of algebraic stacks to pass from
+  `dimG_add_groupDim_eq_stabilizerFamily` to the quotient by the group.
+* The very good criterion (§8.3) uses the quotient by diagonal scalars and its
+  stabilisers. The numerical estimate here is `endStratum_dim_lt`.
 -/
 
 open CategoryTheory Limits MonoidalCategory CartesianMonoidalCategory MonObj AlgebraicGeometry
@@ -68,7 +81,11 @@ open scoped CategoryTheory.Obj
 
 public noncomputable section
 
-namespace TauCeti.SchemeAction.Modality
+open TauCeti
+
+namespace TauCetiRoadmap.Modality
+
+open TauCeti.SchemeAction
 
 universe u
 
@@ -208,9 +225,9 @@ theorem locusDim_le_dimG_add_of_orbit_preimages
     locusDim (X := T) (trace V) ≤ dimG G (X := X) (trace U) + ((d : ℕ∞) : WithBot ℕ∞) := by
   sorry
 
-end TauCeti.SchemeAction.Modality
+end TauCetiRoadmap.Modality
 
-namespace TauCeti.Modality
+namespace TauCetiRoadmap.Modality
 
 universe u v w
 
@@ -363,9 +380,9 @@ theorem exists_denseOrbit_iff [IsAlgClosed k]
       ∀ j, parameterValue Q (β j) = 0 := by
   sorry
 
-end TauCeti.Modality
+end TauCetiRoadmap.Modality
 
-namespace TauCeti.Modality.Moment
+namespace TauCetiRoadmap.Modality.Moment
 
 universe u v w
 
@@ -386,7 +403,10 @@ def backward (z : DoubleEntries Q α → k) {i j : Q} (a : i ⟶ j) :
     Matrix (Fin (α i)) (Fin (α j)) k :=
   Matrix.of fun r c ↦ z (.inr ⟨i, j, a, c, r⟩)
 
-/-- Moment map at a vertex, with the original arrow on the left at its head (§5.5). -/
+/-- Matrix coordinates of `TauCeti.QuiverRep.momentMap` at a vertex (§5.5).
+In the standard vertex bases add `forward * backward` at the head and subtract
+`backward * forward` at the tail. For the comparison with the doubled quiver,
+reindex the sums along the equivalence with the universe-lifted arrows. -/
 def moment (z : DoubleEntries Q α → k) (i : Q) : Matrix (Fin (α i)) (Fin (α i)) k :=
   (∑ j : Q, ∑ a : j ⟶ i, forward Q k α z a * backward Q k α z a) -
     ∑ j : Q, ∑ a : i ⟶ j, backward Q k α z a * forward Q k α z a
@@ -439,9 +459,9 @@ theorem dim_fiber [IsAlgClosed k]
           WithBot ℕ∞) := by
   sorry
 
-/-- The numerical criterion used for Soibelman's complex quiver stack (§8.3).
+/-- The numerical criterion for very good quiver quotients in any characteristic (§8.3).
 The stabiliser after removing diagonal scalars has dimension s − 1. -/
-theorem endStratum_dim_lt [IsAlgClosed k] [CharZero k]
+theorem endStratum_dim_lt [IsAlgClosed k]
     (hQ : (Quiver.underlyingGraph Q).Connected) (hloop : ∀ i : Q, IsEmpty (i ⟶ i))
     (hα : inFundamentalRegion Q (fun i ↦ (α i : ℤ)))
     (hstrict : ∀ (r : ℕ), 2 ≤ r → ∀ β : Fin r → Q → ℕ,
@@ -452,9 +472,9 @@ theorem endStratum_dim_lt [IsAlgClosed k] [CharZero k]
         ((s - 1 : ℕ) : ℕ∞) < (Nat.card (Entries Q α) : ℕ∞) := by
   sorry
 
-end TauCeti.Modality.Moment
+end TauCetiRoadmap.Modality.Moment
 
-namespace TauCeti.Modality.Laws
+namespace TauCetiRoadmap.Modality.Laws
 
 universe u v
 
@@ -514,7 +534,8 @@ def evalBlocks {c n : ℕ} (X : Fin 2 → Matrix (Fin n) (Fin n) k) :
   (Matrix.reindexAlgEquiv k k finProdFinEquiv).toAlgHom.comp
     ((Matrix.compAlgEquiv (Fin c) (Fin n) k k).toAlgHom.comp (FreeAlgebra.lift k X).mapMatrix)
 
-/-- Block evaluation preserves the unit and multiplication equations (§6.1). -/
+/-- Check that `evalBlocks` lands in `actions` by preserving the unit and
+multiplication equations (§6.1). -/
 theorem evalBlocks_mem_actions {A : Law k e} {c n : ℕ}
     {W : Fin r → Matrix (Fin c) (Fin c) (FreeAlgebra k (Fin 2))}
     (hW : W ∈ actions A c (FreeAlgebra k (Fin 2)))
@@ -565,9 +586,9 @@ theorem threeLoops (A : Law k (0 : Fin 4))
     ((n ^ 2 + 1 : ℕ) : ℕ∞) ≤ moduleModality A (2 * n) := by
   sorry
 
-end TauCeti.Modality.Laws
+end TauCetiRoadmap.Modality.Laws
 
-namespace TauCeti.Modality.ParameterFamilies
+namespace TauCetiRoadmap.Modality.ParameterFamilies
 
 universe u v
 
@@ -612,9 +633,9 @@ theorem familyCount_le_of_injective [IsAlgClosed k] [FiniteDimensional k A]
     (hH : coversIndecomposables H) : r ≤ s := by
   sorry
 
-end TauCeti.Modality.ParameterFamilies
+end TauCetiRoadmap.Modality.ParameterFamilies
 
-namespace TauCeti.Modality.Laws
+namespace TauCetiRoadmap.Modality.Laws
 
 universe u v
 
@@ -629,9 +650,9 @@ theorem moduleModality_le_of_covers {k : Type u} [Field k] [IsAlgClosed k]
     (n : ℕ) (hn : 0 < n) : moduleModality L n ≤ (n : ℕ∞) := by
   sorry
 
-end TauCeti.Modality.Laws
+end TauCetiRoadmap.Modality.Laws
 
-namespace TauCeti.Modality.Components
+namespace TauCetiRoadmap.Modality.Components
 
 universe u v w
 
@@ -682,4 +703,4 @@ theorem dim_repLocus_le_of_tame [IsAlgClosed k] (hQ : (Quiver.underlyingGraph Q)
     topologicalKrullDim ↥(repLocus Q k I α) ≤ ((∑ i, α i ^ 2 : ℕ) : ℕ∞) := by
   sorry
 
-end TauCeti.Modality.Components
+end TauCetiRoadmap.Modality.Components
