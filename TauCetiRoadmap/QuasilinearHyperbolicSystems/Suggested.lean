@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.Analysis.Calculus.CoordinateDeriv
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Quasilinear
 public import TauCeti.Analysis.PDE.CompressibleEuler.Solution
+public import TauCeti.Analysis.PDE.Incompressible.EulerHsSolution
 public import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 public import TauCeti.Analysis.Sobolev.BesselPotential.KatoPonce
 public import TauCeti.Analysis.Sobolev.BesselPotential.TameProduct
@@ -35,30 +36,40 @@ Conventions (README, Conventions).
   `BarotropicEquationOfState.toEquationOfState`; a state is `(ρ, v, s)` with entropy `s`.
 
 Stated here: Kato's quasilinear theorem (§1.2); local existence and uniqueness in `Hˢ` (§3.2);
-the continuation criterion (§3.3); the failure of uniform continuity (§3.4); Sideris' theorem
+continuous dependence and the continuation criterion (§3.3); the failure of uniform continuity
+(§3.4); the incompressible limit (§4.3); the Euler equations at real order (§5.2); Sideris' theorem
 (§6.3).
 
 Partial forms. These declarations state part of their section; the rest of the section is stated
 in the README only.
 - §1.2: `kato_quasilinear` states existence and uniqueness with continuity into `Y`, and states
   (A2) through the semigroups: `Q` conjugates the semigroup of `A(t, y)` to that of
-  `A(t, y) + B(t, y)`; the dependence of the time on the data, the Lipschitz dependence in `X` and
-  continuation.
+  `A(t, y) + B(t, y)`. The dependence of the time on the data, the Lipschitz dependence in `X` and
+  continuation are stated in the README only.
 - §3.2: `localWellPosedness` is existence, the bound and uniqueness, with the continuity into `Hˢ`
-  that §3.3 proves; the compact set `K′` of values, `U − Ū ∈ C([0, T]; H^{s″})` for `s″ < s`,
-  persistence and domains of dependence.
-- §3.3: `exists_extension_of_integral_lt_top` is the continuation statement;
-  `∂ₜU ∈ C([0, T]; H^{s−1})`, continuity in `H^{s′}` under persistence, and continuous dependence.
+  that §3.3 proves. The compact set `K′` of values, `U − Ū ∈ C([0, T]; H^{s″})` for `s″ < s`,
+  persistence and domains of dependence are stated in the README only.
+- §3.3: `tendsto_of_tendsto_data` is continuous dependence for classical solutions on a time given
+  by `M`, `K` and the system, and `exists_extension_of_integral_lt_top` is continuation.
+  `∂ₜU ∈ C([0, T]; H^{s−1})` and continuity in `H^{s′}` under persistence are stated in the README
+  only.
 - §3.4: `not_uniformContinuous` exhibits the pairs of solutions; that they are the solutions of
   §3.2 is its uniqueness statement.
+- §4.3: `tendsto_incompressible` takes prepared data `(ρ̄, v₀)` and omits derivatives from the
+  convergence; §5.2: `euler_localWellPosedness` is the barotropic system without continuous
+  dependence and continuation. The rest of both sections is stated in the README only.
 - §6.3: `sideris_not_exists_global` takes data with zero entropy.
 
 Stated in the README only, each for the reason given:
 - §1.1 and §1.3: the linearized evolution families and the data-to-solution map are statements
   about the families of LinearHyperbolicCauchyProblems Layer 12, which this file does not import;
 - Layer 2: matrix-valued Fourier multipliers, commutators and paraproducts are not defined here;
-- §3.1, §3.5 and Layers 4–5: not chosen as headlines; they can be stated in the form of
-  `localWellPosedness`;
+- §3.1 and §3.5: not chosen as headlines; they can be stated in the form of `localWellPosedness`;
+- §§4.1–4.2 and §4.4: the Euler case of §§4.1–4.2 appears, for prepared data, only as the
+  existence clause of `tendsto_incompressible`; the general family `ε ↦ QuasilinearSystem n N`, and
+  §4.4's space-time `L⁴` norms and Leray projection of the compressible velocity, are not stated;
+- §5.1 and §5.3: Friedrichs symmetrizable systems, entropies of conservation laws and the MHD
+  equations are not defined in the pinned library;
 - Layer 6's §§6.1–6.2: the change of unknown and the virial identity need the moments of a
   solution, not defined here;
 - Layers 7–10: second-order systems, Lorentzian metrics, stored energies and the relativistic Euler
@@ -147,7 +158,7 @@ theorem kato_quasilinear {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X
     ∃ T' ∈ Ioc 0 T, ∃ u : ℝ → Y, u 0 = u₀ ∧ ContinuousOn u (Icc 0 T') ∧
       (∀ t ∈ Icc 0 T', u t ∈ closedBall y₀ r) ∧
       (∀ t ∈ Icc 0 T', HasDerivWithinAt (ι ∘ u) (AY t (u t) (u t) + ι (f t (u t))) (Icc 0 T') t) ∧
-      ∀ u' : ℝ → Y, u' 0 = u₀ → ContinuousOn u' (Icc 0 T') →
+      ∀ u' : ℝ → Y, u' 0 = u₀ →
         (∀ t ∈ Icc 0 T', u' t ∈ closedBall y₀ r) →
         (∀ t ∈ Icc 0 T',
           HasDerivWithinAt (ι ∘ u') (AY t (u' t) (u' t) + ι (f t (u' t))) (Icc 0 T') t) →
@@ -173,6 +184,22 @@ theorem localWellPosedness {n N : ℕ} (Q : QuasilinearSystem n N) {Ubar : Eucli
         ∀ U' : ℝ × EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N),
           Q.IsClassicalSolution (Ico 0 T ×ˢ univ) U' → (∀ x, U' (0, x) = U₀ x) →
           EqOn U' U (Ico 0 T ×ˢ univ) := by
+  sorry
+
+/-- **§3.3, continuous dependence.** On a time given by `M`, `K`, `s` and the system, solutions with
+data in `K`, `‖U₀ − Ū‖_s ≤ M` and converging in `Hˢ` converge in `C([0, T]; Hˢ)`. -/
+theorem tendsto_of_tendsto_data {n N : ℕ} (Q : QuasilinearSystem n N)
+    {Ubar : EuclideanSpace ℝ (Fin N)} (hUbar : Ubar ∈ Q.domain) (hF : Q.source Ubar = 0)
+    {K : Set (EuclideanSpace ℝ (Fin N))} (hK : IsCompact K) (hKG : K ⊆ Q.domain) {s : ℝ}
+    (hs : (n : ℝ) / 2 + 1 < s) (M : ℝ) :
+    ∃ T > 0, ∀ (U : ℝ × EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N))
+      (V : ℕ → ℝ × EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)),
+      Q.IsClassicalSolution (Icc 0 T ×ˢ univ) U →
+      (∀ k, Q.IsClassicalSolution (Icc 0 T ×ˢ univ) (V k)) → (∀ x, U (0, x) ∈ K) →
+      (∀ k x, V k (0, x) ∈ K) → HsBound s (fun x ↦ U (0, x) - Ubar) M →
+      (∀ k, HsBound s (fun x ↦ V k (0, x) - Ubar) M) →
+      (∀ ε > 0, ∀ᶠ k in atTop, HsBound s (fun x ↦ V k (0, x) - U (0, x)) ε) →
+      ∀ ε > 0, ∀ᶠ k in atTop, ∀ t ∈ Icc 0 T, HsBound s (fun x ↦ V k (t, x) - U (t, x)) ε := by
   sorry
 
 /-- **§3.3, continuation.** An `Hˢ` solution on `[0, T₁)` with values in a compact set of states
@@ -203,6 +230,50 @@ theorem not_uniformContinuous (Q : QuasilinearSystem 1 2) (hdom : Q.domain = uni
       Q.IsClassicalSolution (Icc 0 1 ×ˢ univ) U ∧ Q.IsClassicalSolution (Icc 0 1 ×ˢ univ) V ∧
       HsBound s (fun x ↦ U (0, x)) ρ ∧ HsBound s (fun x ↦ V (0, x)) ρ ∧
       HsBound s (fun x ↦ U (0, x) - V (0, x)) δ ∧ ¬ HsBound s (fun x ↦ U (1, x) - V (1, x)) ε := by
+  sorry
+
+/-! ### Layers 4–5: the low Mach number limit and the Euler equations -/
+
+/-- **§4.3, the incompressible limit**, for data `(ρ̄, v₀)` with `div v₀ = 0`; `e ε` is the law at
+Mach number `ε`, with pressure `ε^{−2}p`. The solutions exist on one `[0, T]` for small `ε`, and
+their velocities converge uniformly on compact sets to the incompressible solution from `v₀`. -/
+theorem tendsto_incompressible {n : ℕ} (hn : 2 ≤ n)
+    (e : ℝ → CompressibleEuler.BarotropicEquationOfState)
+    (he : ∀ ε > 0, (e ε).domain = (e 1).domain ∧ ∀ ρ, (e ε).pressure ρ = (e 1).pressure ρ / ε ^ 2)
+    {ρbar s M : ℝ} (hρ : ρbar ∈ (e 1).domain) (hs : (n : ℝ) / 2 + 1 < s)
+    (v₀ : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n)) (hv₀ : ContDiff ℝ 1 v₀)
+    (hdiv : ∀ x, LinearMap.trace ℝ (EuclideanSpace ℝ (Fin n)) (fderiv ℝ v₀ x) = 0)
+    (hM : HsBound s v₀ M) :
+    ∃ T > 0, ∃ ε₀ > 0, (∀ ε ∈ Ioc 0 ε₀, ∃ U : ℝ × EuclideanSpace ℝ (Fin n) →
+        ℝ × EuclideanSpace ℝ (Fin n) × ℝ, (e ε).toEquationOfState.IsSolution (Icc 0 T ×ˢ univ) U ∧
+        ∀ x, U (0, x) = (ρbar, v₀ x, 0)) ∧
+      ∃ (u : ℝ → EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
+        (p : ℝ → EuclideanSpace ℝ (Fin n) → ℝ),
+        IsEulerHsSolution (E := EuclideanSpace ℝ (Fin n)) (s := s) (by simpa using hs) 0 T u p ∧
+        (∀ x, u 0 x = v₀ x) ∧
+        ∀ U : ℝ → ℝ × EuclideanSpace ℝ (Fin n) → ℝ × EuclideanSpace ℝ (Fin n) × ℝ,
+          (∀ ε ∈ Ioc 0 ε₀, (e ε).toEquationOfState.IsSolution (Icc 0 T ×ˢ univ) (U ε) ∧
+            ∀ x, U ε (0, x) = (ρbar, v₀ x, 0)) →
+          ∀ K, IsCompact K → TendstoUniformlyOn (fun ε z ↦ (U ε z).2.1) (fun z ↦ u z.1 z.2)
+            (𝓝[>] 0) (Icc 0 T ×ˢ K) := by
+  sorry
+
+/-- **§5.2, the barotropic Euler equations at real order.** Data with density in `[ρlo, ρhi]`, zero
+entropy and `Hˢ` norms at most `M` about `(ρ̄, 0)` have a unique classical solution on `[0, T]`,
+`T` given by `ρ̄`, `[ρlo, ρhi]`, `s` and `M`, continuous into `Hˢ`, with density `≥ ρlo/2`. -/
+theorem euler_localWellPosedness {n : ℕ} (e : CompressibleEuler.BarotropicEquationOfState)
+    {ρbar ρlo ρhi : ℝ} (hρ : Icc ρlo ρhi ⊆ e.domain) (hbar : ρbar ∈ Icc ρlo ρhi) {s : ℝ}
+    (hs : (n : ℝ) / 2 + 1 < s) (M : ℝ) :
+    ∃ T > 0, ∀ U₀ : EuclideanSpace ℝ (Fin n) → ℝ × EuclideanSpace ℝ (Fin n) × ℝ, Continuous U₀ →
+      (∀ x, (U₀ x).1 ∈ Icc ρlo ρhi) → (∀ x, (U₀ x).2.2 = 0) →
+      HsBound s (fun x ↦ EuclideanSpace.single (0 : Fin 1) ((U₀ x).1 - ρbar)) M →
+      HsBound s (fun x ↦ (U₀ x).2.1) M →
+      ∃ U : ℝ × EuclideanSpace ℝ (Fin n) → ℝ × EuclideanSpace ℝ (Fin n) × ℝ,
+        e.toEquationOfState.IsSolution (Icc 0 T ×ˢ univ) U ∧ (∀ x, U (0, x) = U₀ x) ∧
+        HsPath s (fun t x ↦ EuclideanSpace.single (0 : Fin 1) ((U (t, x)).1 - ρbar)) T ∧
+        HsPath s (fun t x ↦ (U (t, x)).2.1) T ∧ (∀ t ∈ Icc 0 T, ∀ x, ρlo / 2 ≤ (U (t, x)).1) ∧
+        ∀ U', e.toEquationOfState.IsSolution (Icc 0 T ×ˢ univ) U' → (∀ x, U' (0, x) = U₀ x) →
+          EqOn U' U (Icc 0 T ×ˢ univ) := by
   sorry
 
 /-! ### Layer 6: the Euler equations with vacuum, and blow-up -/
@@ -248,6 +319,7 @@ end TauCetiRoadmap.QuasilinearHyperbolicSystems
 #check @TemperedDistribution.exists_besselPotential_fourierMultiplierCLM_eq_and_norm_le_and_tendsto
 #check @BesselPotentialSpace.isCompactOperator_smulLeftContDiffMapSupportedIn
 #check @BesselPotentialSpace.inclusionLp
+#check @TauCeti.IsEulerHsSolution
 #check @TauCeti.Semigroups.StronglyContinuousSemigroup
 #check @TauCeti.Semigroups.StronglyContinuousSemigroup.generator
 #check @TauCeti.Semigroups.exists_contractionSemigroup_generator_eq_iff

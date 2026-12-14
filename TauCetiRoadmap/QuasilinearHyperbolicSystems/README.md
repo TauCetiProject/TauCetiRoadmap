@@ -181,8 +181,12 @@ formula is LinearHyperbolicCauchyProblems §12.3's Duhamel formula applied to
 Prove (`kato_quasilinear`; Kato 1975b; Pazy, Chapter 6): under the hypotheses of §1.1, for every
 `u₀ ∈ Y` with `‖u₀ − y₀‖_Y < r` there are `T′ ∈ (0, T]` and a unique
 `u ∈ C([0, T′]; W̄) ∩ C¹([0, T′]; X)` with `u(0) = u₀` and `u′(t) = A(t, u(t))u(t) + f(t, u(t))`
-in `X`. `T′` depends only on `r − ‖u₀ − y₀‖_Y` and the constants of §1.1. Moreover
-`u ∈ C([0, T′]; Y)`.
+in `X`; here `C([0, T′]; W̄)` is the set of paths with values in `W̄` that are continuous into `X`.
+Moreover `u ∈ C([0, T′]; Y)`. In general `T′` depends on `u₀`. Let `λ_A` bound `‖A(t, y)‖_{Y→X}`
+on `[0, T] × W̄`, and `κ ≥ 1` bound `‖U_v(t, s)‖` on `Y` for `v ∈ E_L`, where the route takes
+`L = λ_A(‖y₀‖_Y + r) + ‖ι‖λ_f` (by §1.1). Under the further hypothesis **(A4)** that `A(t, y)y₀ ∈ Y`
+with `‖A(t, y)y₀‖_Y ≤ λ₀` for `(t, y) ∈ [0, T] × W̄`, and if `κ‖u₀ − y₀‖_Y < r`, `T′` depends only
+on `r`, `r − κ‖u₀ − y₀‖_Y`, `λ₀`, `‖y₀‖_Y`, `λ_A` and the constants of §1.1.
 
 - **Lipschitz dependence in `X`.** Two solutions on `[0, T′]` with data `u₀, u₀′` satisfy
   `‖u(t) − u′(t)‖_X ≤ C‖u₀ − u₀′‖_X`, with `C` depending on the constants of §1.1 and `T′`.
@@ -196,6 +200,12 @@ and `Φ` is a contraction by the difference bound and (f). The fixed point solve
 §1.1's second extension, since `r ↦ f(r, u(r))` is bounded and strongly measurable into `Y` and
 continuous into `X` by (f). Uniqueness: a solution lies in `E_L` for some `L` and is a fixed point
 of `Φ` by LinearHyperbolicCauchyProblems §12.3. Continuity into `Y` is part of the same extension.
+For the time, `‖U_v(t, 0)u₀ − u₀‖_Y → 0` as `t → 0` uniformly in `v ∈ E_L`: `Q` conjugates `U_v`
+on `Y` to the evolution family `V_v` of `A_v + B(·, v(·))` on `X`, `‖V_v(t, 0)x − x‖_X ≤ Ct‖x‖_Y`
+for `x ∈ Y`, and `Y` is dense in `X`. Under (A4),
+`U_v(t, 0)u₀ − y₀ = U_v(t, 0)(u₀ − y₀) + ∫₀ᵗ U_v(t, r)A(r, v(r))y₀ dr` has `Y` norm at most
+`κ‖u₀ − y₀‖_Y + Cλ₀t`. A competitor in the class of the statement is strongly measurable into `Y`
+by the remark at the head of this layer.
 
 *Needs:* §1.1; LinearHyperbolicCauchyProblems §12.2 and §12.3; Mathlib
 `ContractingWith.fixedPoint`.
@@ -212,15 +222,15 @@ of `Φ` by LinearHyperbolicCauchyProblems §12.3. Continuity into `Y` is part of
 
 Prove (Kato 1975b; own route for the second statement):
 
-- **Uniform time on balls.** If `‖u₀ − y₀‖_Y ≤ r/2`, the time `T′` of §1.2 can be taken depending
-  only on `r` and the constants, so the data-to-solution map is defined on the ball of radius
-  `r/2` with one time.
+- **Uniform time on balls.** Under (A4), if `‖u₀ − y₀‖_Y ≤ r/(2κ)`, the time `T′` of §1.2 can be
+  taken depending only on `r`, `λ₀`, `λ_A`, `‖y₀‖_Y` and the constants, so the data-to-solution map
+  is defined on the ball of radius `r/(2κ)` with one time.
 - **Continuity in `Y` from continuity in `X` and an approximation.** Suppose that for the data
   `u₀ⁿ → u₀` in `Y` there are approximations `u₀^{n,ε}` with solutions `u^{n,ε}` such that
   `sup_n sup_t‖u^{n,ε}(t) − uⁿ(t)‖_Y → 0` as `ε → 0` and `u^{n,ε} → u^ε` in `C([0, T′]; Y)` for
   each fixed `ε`. Then `uⁿ → u` in `C([0, T′]; Y)`.
 
-Route: the first statement is the estimate on `T′` of §1.2 with `r − ‖u₀ − y₀‖_Y ≥ r/2`. The
+Route: the first statement is the estimate on `T′` of §1.2 with `r − κ‖u₀ − y₀‖_Y ≥ r/2`. The
 second is the triangle inequality with three terms. Layer 3 supplies the approximations by the
 mollifiers of §2.3 (the Bona–Smith method); Kato's own theorem on continuous dependence in `Y`,
 under further hypotheses, is not a target here.
@@ -294,7 +304,8 @@ Littlewood–Paley characterization of `Hˢ`); Tau Ceti
 **Checks.**
 
 - `s = 2` with `Λ²` replaced by `−Δ`: `[−Δ, A]∂ⱼw = −(ΔA)∂ⱼw − 2Σₖ ∂ₖA ∂ₖ∂ⱼw`, bounded by
-  `‖Ã‖_2‖∂ⱼw‖_∞ + 2‖∇A‖_∞‖w‖_2`: the two shapes of the second bullet.
+  `4π²(‖Ã‖_2‖∂ⱼw‖_∞ + 2‖∇A‖_∞‖w‖_2)`, the factor coming from the symbol `2πiξⱼ` of `∂ⱼ`: the two
+  shapes of the second bullet.
 - The third bullet against the second, with `n = 1`, `σ = 1` and `Λ` replaced by `∂ₖ`:
   `[∂ₖ, A]∂ⱼw = (∂ₖA)∂ⱼw` has `‖(∂ₖA)∂ⱼw‖₀ ≤ ‖∇A‖_∞‖w‖_1 ≤ C‖Ã‖_2‖w‖_1` by `H² ⊆ C¹_b`, with no
   `‖∂ⱼw‖_∞`, which is infinite for some `w ∈ H¹`; the second bullet would need it.
@@ -470,7 +481,8 @@ and `QuasilinearSystem.IsClassicalSolution`; Mathlib `norm_le_gronwallBound_of_n
 
 Prove (Bona and Smith 1975; Kato 1975a; Majda, Chapter 2; own route at real order):
 
-- **Continuity into `Hˢ` and continuous dependence.** In §3.2, `U − Ū ∈ C([0, T]; Hˢ)` and
+- **Continuity into `Hˢ` and continuous dependence** (`tendsto_of_tendsto_data`). In §3.2,
+  `U − Ū ∈ C([0, T]; Hˢ)` and
   `∂ₜU ∈ C([0, T]; H^{s−1})`; under the persistence hypothesis `U − Ū ∈ C([0, T]; H^{s′})`; and if
   `U₀ⁿ → U₀` in the sense `U₀ⁿ − U₀ → 0` in `Hˢ`, with values in `K` and norms at most `M`, then the
   solutions converge in `C([0, T]; Hˢ)`.
@@ -630,11 +642,13 @@ equals `1` there. §4.1 applies, with the `Aʲ` depending on `ε` through `εq` 
 
 - The polytropic law `p = κρ^γ`: `c = (κγ)^{1/2}ρ^{(γ−1)/2}` and `g = 2(c − c̄)/(γ − 1)`, so
   `εq = 2(c − c̄)/(γ − 1)`: the variable of §6.1 shifted by its background value.
-- `Cʲ` has eigenvalues `±c̄` and `0`: the sound speed in the scaled units is `c̄/ε`.
+- `Cʲ` has eigenvalues `±c̄` and `0`, the latter with multiplicity `n − 1`: the sound speed in the
+  scaled units is `c̄/ε`.
 
 ### 4.3 Well-prepared data: the incompressible limit
 
-Let `n ≥ 2`. Prove (Klainerman and Majda 1981; Majda, Chapter 2): if in §4.2 moreover
+Let `n ≥ 2`. Prove (`tendsto_incompressible`; Klainerman and Majda 1981; Majda, Chapter 2): if in
+§4.2 moreover
 `‖div v₀^ε‖_{s−1} + ‖∇q₀^ε‖_{s−1} ≤ Cε` and `v₀^ε → v₀` in `Hˢ`, then
 
 - `∂ₜ(q^ε, v^ε)` is bounded in `C([0, T]; H^{s−1})` uniformly in `ε`, and `‖∇q^ε‖_{s−1} ≤ Cε`;
@@ -657,13 +671,13 @@ converges. For the density, `∇g(ρ^ε) = ε∇q^ε` with `‖∇q^ε‖_{s−1
 `ε^{−2}∇p(ρ^ε) = ε^{−1}ρ^εc∇q^ε = −ρ^ε(∂ₜv^ε + v^ε·∇v^ε)`.
 
 *Needs:* §§2.1–2.2, §§4.1–4.2; IncompressibleFluids §1.2, §3.4 and §6.3; Tau Ceti
-`isCompactOperator_smulLeftContDiffMapSupportedIn`.
+`isCompactOperator_smulLeftContDiffMapSupportedIn` and `IsEulerHsSolution`.
 
 **Checks.**
 
 - Data `q₀ = 0` and `div v₀ = 0`: the preparation holds with `C = 0`, and `∂ₜv(0) = −v₀·∇v₀`.
-- Data `q₀ = φ ≠ 0` fixed, `v₀ = 0`: `∂ₜv(0) = −ε^{−1}c̄∇φ`, unbounded as `ε → 0`; the first
-  bullet needs the preparation.
+- Data `q₀ = φ ≠ 0` fixed, `v₀ = 0`: `∂ₜv(0) = −ε^{−1}c(g^{−1}(εφ))∇φ`, unbounded as `ε → 0`; the
+  first bullet needs the preparation.
 
 ### 4.4 General data on `ℝ³`: dispersion of sound waves
 
@@ -746,7 +760,8 @@ of HyperbolicSystemsOfConservationLaws §1.2.
 
 ### 5.2 The Euler equations at real order
 
-Prove (Majda, Chapter 2, at integer order): CompressibleEulerEquations §7.2 holds for `Λ = 0` at
+Prove (`euler_localWellPosedness`; Majda, Chapter 2, at integer order): CompressibleEulerEquations
+§7.2 holds for `Λ = 0` at
 every real `s > n/2 + 1`, for the barotropic and the full system with an equation of state
 (Tau Ceti `BarotropicEquationOfState`, `EquationOfState`; the entropy is written `S`, since `s` is
 the order): local existence on a time depending only on the background, the compact set of
@@ -1025,10 +1040,19 @@ gives stability. Generation for frozen `y` on `X` is §7.1's generation on `H¹ 
 the coefficients `a(z), b(z)` are uniformly continuous with bounded derivatives, uniformly over the
 ball of `Y`, since `z ∈ Hˢ ⊆ C¹_b`. (A2): `B = [Q, A]Q^{−1}` is bounded on `X` by §2.1's fourth
 bullet. (A3) and (f): `‖(a(z) − a(z′))∂²φ‖_{s−1} ≤ C‖z − z′‖_{s−1}‖φ‖_{s+1}` by the algebra property
-of `H^{s−1}`, and `f(z) ∈ Hˢ` by §2.2. Persistence is the energy inequality at order `s + 1`, linear
+of `H^{s−1}`, and `f(z) ∈ Hˢ` by §2.2. Fix a compact neighbourhood `K₁` of `K` in `O`, and `r` so
+small that every `y ∈ W̄` has `z ∈ K₁` (`Y ⊆ C_b` for `z`), which bounds the `κ` of §1.2 by `K₁` and
+`‖(u₀, u₁)‖_Y`; the centre `y₀ = J_ε(u₀, u₁)` of §2.3 has `κ‖(u₀, u₁) − y₀‖_Y ≤ r/2`, and (A4)
+holds since `y₀ ∈ H^∞`, by the algebra property. This time depends on `ε`. For data in
+`H^{s+2} × H^{s+1}`, on a time given by `‖(u₀, u₁)‖_Y` and `K`, the energy inequality at order `s`
+bounds the solution in `Y`, the equation bounds `‖∂ₜz‖_∞`, keeping `z ∈ K₁`, and persistence bounds
+it in `H^{s+2} × H^{s+1}`, so by `‖J_εy − y‖_Y ≤ Cε‖y‖_{s+2, s+1}` one `ε` serves every restart;
+general data are limits of the data `J_δ(u₀, u₁)`, as in the continuous dependence below.
+Persistence is the energy inequality at order `s + 1`, linear
 in the `H^{s+2} × H^{s+1}` norm given the bound in `Y`. Continuous dependence is §1.3's second
 statement with the data `J_ε(u₀, u₁)` of §2.3: their solutions are bounded in `H^{s+2} × H^{s+1}` by
-`Cε^{−1}` by persistence, and §1.2's Lipschitz dependence in `X` with the little-o bounds of §2.3
+`Cε^{−1}` by persistence, and the Lipschitz bound in `X` on `[0, T]`, from §7.1's energy at order
+`s − 1` for the difference, with the little-o bounds of §2.3
 gives the uniform convergence in `Y`, as in §3.3; continuation is the energy inequality at order `s`
 with the factor `‖∂u‖_{W^{1,∞}}`.
 
@@ -1524,6 +1548,8 @@ At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json
 - `BesselPotentialSpace.isCompactOperator_smulLeftContDiffMapSupportedIn`
   (`Analysis/Sobolev/BesselPotential/CompactEmbedding.lean`): the compact embedding into `C¹` on
   compact sets, used in §4.3 and §4.4.
+- `TauCeti.IsEulerHsSolution` (`Analysis/PDE/Incompressible/EulerHsSolution.lean`): `Hˢ` solutions
+  of the incompressible Euler equations, used in §4.3 and `Suggested.lean`.
 - `BesselPotentialSpace.inclusionLp` (`Analysis/Sobolev/BesselPotential/Inclusion.lean`): elements
   of `Hˢ`, `s ≥ 0`, as `L²` functions, used in the Conventions and `Suggested.lean`.
 - `TauCeti.Semigroups.StronglyContinuousSemigroup` (`Analysis/Semigroups/Basic.lean`) and
