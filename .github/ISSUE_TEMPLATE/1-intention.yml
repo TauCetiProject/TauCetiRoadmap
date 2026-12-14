@@ -345,6 +345,7 @@ body:
         - EulerSystemsCyclotomicMainConjecture
         - EulerianPosetsAndCdIndex
         - ExceptionalThetaCorrespondencesForG2
+        - ExchangeablePartitions
         - ExcursionOperatorsAndSpectralActionPartII
         - ExoticMonoidalStructuresAndAbstractAutomorphicity
         - ExpanderCodes
@@ -474,6 +475,7 @@ body:
         - GrothendieckEulerForms
         - GroupActionsOnRiemannSurfaces
         - GroupSchemesOverABase
+        - GrowthFragmentationSpinesAndIntrinsicArea
         - GrowthFragmentations
         - HabiroCohomologyFoundations
         - HabiroCohomologyFoundationsPartII
