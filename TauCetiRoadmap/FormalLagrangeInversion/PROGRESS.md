@@ -1,0 +1,12 @@
+# Progress log: FormalLagrangeInversion
+
+An append-only record of what landed on the FormalLagrangeInversion roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"ec3faf576f1a3a8a8a8c92c2e0a9b62a0f71fc02","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#14671"],"roadmap":"FormalLagrangeInversion","to_sha":"2843bb3f0450e701334fe1dddc734c847d207883"}-->
+## FormalLagrangeInversion: 2026-12-09 to 2026-12-09 (`ec3faf5` to `2843bb3`)
+
+The roadmap's first layer, powers and roots, landed whole in one pull request (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/14671). Over a `ℚ`-algebra, a power series `f` with constant coefficient `1` now has a [formal power](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/PowOf.html#PowerSeries.powOf) `f^a = exp(a log f)` for every exponent `a` in the coefficient ring. Two named results come with it. [Newton's binomial series](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/PowOf.html#PowerSeries.coeff_powOf_one_add_X) says that the coefficient of `Xⁿ` in `(1 + X)^a` is `a(a − 1)⋯(a − n + 1)/n!`. [Uniqueness of roots](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/PowOf.html#PowerSeries.existsUnique_pow_eq) says that for `m ≠ 0` such a series has exactly one `m`-th root with constant coefficient `1`, and that root is `f^(1/m)`.
+
+The rest of the work is the calculus these powers need. It covers the exponent laws, including [`f^(a + b) = f^a f^b`](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/PowOf.html#PowerSeries.powOf_add) and `f^(ab) = (f^a)^b`, together with powers of products, the [derivative rule](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/PowOf.html#PowerSeries.derivative_powOf) `f D(f^a) = a f^a Df`, and compatibility with substitution and with ring homomorphisms. Over a binomial ring, `f^a` is shown to agree with Mathlib's binomial series evaluated at `f − 1`. Two supporting facts about the formal logarithm were added alongside: it turns `n`-th powers into multiples, and [it commutes with substitution](https://taucetiproject.org/docs/TauCeti/RingTheory/PowerSeries/Log/Basic.html#PowerSeries.logOf_subst). Nothing from the later layers has started, including the solution operator for `f = X φ(f)` and the inversion formula itself.

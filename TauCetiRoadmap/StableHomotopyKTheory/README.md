@@ -234,7 +234,7 @@ Prove the filtered-colimit homology comparison for each unital ring R, fixed lef
 
 (Q §1, Prop. 3 and proof, LNM p. 92; W IV Exercise 3.5, p. IV.34.)
 
-*Needs:* §1.13, §1.6, AlgebraicTopology 2.2, M.
+*Needs:* §1.13, §1.6, Tau Ceti's `TopPair.singularHomologyFunctor`, M.
 
 ### 1.18 Path components of a classifying space
 
@@ -355,7 +355,7 @@ Deduce the local-coefficient homology comparison for small C and morphism-invert
 
 (Q §1 'The homology of BC', unnumbered display before formula (1), LNM p. 91; W IV Local coefficients 3.5.1, p. IV.29.)
 
-*Needs:* §1.24, §1.23, §1.3, AlgebraicTopology 4.3, §1.26.
+*Needs:* §1.24, §1.23, §1.3, §1.26, AlgebraicTopology 4.3.
 
 ### 1.28 Classifying spaces of translation categories
 
@@ -614,7 +614,7 @@ Construct the forward-comma comparison map B(F↓d)→hofib(BF,[d]), with projec
 
 (W IV Example 3.2.3, p. IV.26; Q §1, LNM p. 96.)
 
-*Needs:* GeneralizedCohomology G2.10, §1.10, §2.7, §1.8, M.
+*Needs:* §1.10, §2.7, §1.8, GeneralizedCohomology G2.10, M.
 
 ### 2.12 Quasi-fibrations
 
@@ -752,7 +752,7 @@ Prove realization invariance under levelwise weak equivalences: a levelwise weak
 
 (NS Appendix C, Prop. C.3, p. 161; W IV Thm. 3.6.1(i), p. IV.29.)
 
-*Needs:* §2.19, §2.21, §2.18, AlgebraicTopology 4.5, §2.1, §2.22.
+*Needs:* §2.19, §2.21, §2.18, §2.1, §2.22, AlgebraicTopology 4.5.
 
 ### 2.24 Realising levelwise homotopy fibre sequences
 
@@ -760,7 +760,7 @@ Prove the connected realization fiber sequence: a map of proper simplicial space
 
 (Waldhausen 1978, Lemma 5.2, as used in the proof of W V Prop. 1.7, p. V.8; BF Appendix B, connectedness observation following Thm. B.4, p. 121.)
 
-*Needs:* §2.23, §2.12, §2.14, GeneralizedCohomology G2.10, §2.18, §2.15, §2.16.
+*Needs:* §2.23, §2.12, §2.14, §2.18, §2.15, §2.16, GeneralizedCohomology G2.10.
 
 ### 2.25 The π_*-Kan fibre-square theorem
 
@@ -774,7 +774,7 @@ For a square V→X over W→Y of bisimplicial sets, assume every vertical row is
 
 (BF Appendix B, §B.3, criterion B.3.1 and Thm. B.4, pp. 119–121; proof pp. 121–128.)
 
-*Needs:* GeneralizedCohomology G2.10, §2.23, §2.18, AlgebraicTopology 8.2.
+*Needs:* §2.23, §2.18, GeneralizedCohomology G2.10, AlgebraicTopology 8.2.
 
 ### 2.26 Bousfield–Kan homotopy colimit of a diagram of spaces
 
@@ -1167,7 +1167,7 @@ For abelian CW X, construct the Postnikov tower with principal K(πₙX,n) fibre
 
 (H AT §4.3, Thm. 4.69, p. 412.)
 
-*Needs:* §3.14, DGFloer Layer 1 item 4, GeneralizedCohomology G2.10, AlgebraicTopology 8.10, §3.17, §3.18.
+*Needs:* §3.14, §3.17, §3.18, DGFloer Layer 1 item 4, GeneralizedCohomology G2.10, AlgebraicTopology 8.10.
 
 ### 3.21 Obstructions to extending maps through a principal fibration
 
@@ -1193,7 +1193,7 @@ For a connected abelian CW space X and a CW pair (W,V), prove the abelian-target
 
 (H AT §4.3, Cor. 4.73, p. 417.)
 
-*Needs:* §3.21, §3.20, AlgebraicTopology 4.5 and 8.9, §3.18.
+*Needs:* §3.21, §3.20, §3.18, AlgebraicTopology 4.5 and 8.9.
 
 ### 3.23 Homology Whitehead theorem for abelian spaces
 
@@ -1201,7 +1201,7 @@ Prove the abelian-space homology Whitehead theorem: an integral homology isomorp
 
 (H AT §4.3, Prop. 4.74 with proof, p. 418.)
 
-*Needs:* §3.22, §3.14, AlgebraicTopology 4.5 and 8.5, §3.16.
+*Needs:* §3.22, §3.14, §3.16, AlgebraicTopology 4.5 and 8.5.
 
 ### 3.24 Homology isomorphisms between H-spaces are homotopy equivalences
 
@@ -1310,7 +1310,7 @@ For a connected CW fibre sequence F→E→B, plus f:E→E⁺ at perfect normal P
 
 (W IV Def. 1.4 and Lemma 1.6, pp. IV.4–5, together with homotopy-pullback pasting in §2.10. Exercise 1.9, p. IV.15, is the universal-central-extension specialisation of §3.33, not a statement of the general closure theorem.)
 
-*Needs:* §3.25, AlgebraicTopology 5.5, §2.8, §2.10, §3.6, §3.7, §3.26, §2.7, DGFloer Layer 1 item 2 (CW approximation).
+*Needs:* §3.25, §2.8, §2.10, §3.6, §3.7, §3.26, §2.7, AlgebraicTopology 5.5, DGFloer Layer 1 item 2 (CW approximation).
 
 ### 3.33 The plus-construction fibration of a universal central extension
 
@@ -1348,7 +1348,7 @@ For C equal to finitely generated, finite P-primary or P-primary torsion abelian
 
 (H SS 1 'Serre Classes', Theorems 1.7 and 1.8, p. 14; HK III Remark 2.3.20, pp. 48–49.)
 
-*Needs:* §3.14, §3.20, DGFloer Layer 1 item 4, AlgebraicTopology 8.3, §3.34, §3.35.
+*Needs:* §3.14, §3.20, §3.34, §3.35, DGFloer Layer 1 item 4, AlgebraicTopology 8.3.
 
 ### 3.37 Rational homotopy of H-spaces (Cartan–Serre)
 
@@ -1588,7 +1588,7 @@ The comparison of stable groups is the unique group isomorphism carrying each fi
 
 (W III, Lem. 1.3.2 and Whitehead Lem. 1.3.3, p. 4; W IV Exercise 1.11, p. IV.15; Exercise 4.9, p. IV.46.)
 
-*Needs:* AlgebraicKTheory A1, §3.25, §3.28, §1.31, §4.6, §4.13, §3.12, §1.17, §3.15, §3.27, M.
+*Needs:* §3.25, §3.28, §1.31, §4.6, §4.13, §3.12, §1.17, §3.15, §3.27, AlgebraicKTheory A1, M.
 
 ### 4.15 Based free modules and projective complements
 
@@ -1700,7 +1700,7 @@ Construct the permutative strictification, the permutative category of a symmetr
 
 (C §1.2, final paragraph, printed p. 10; J. P. May, E∞ spaces, group completions, and permutative categories, LMS Lecture Note Ser. 11 (1974), §4, for the word strictification; the map invariance follows from the strong monoidal inverse and §1.10.)
 
-*Needs:* §4.3, BordismFormalGroups F6.5 (symmetric coherence), §1.10, M.
+*Needs:* §4.3, §1.10, BordismFormalGroups F6.5 (symmetric coherence), M.
 
 ### 4.24 Segal’s summing-functor construction
 
@@ -1726,7 +1726,7 @@ For small C with zero object and finite sums, define the summing-functor categor
 
 (C §1.2, Def. 1, Prop. 2 with proof, Thm. 3, Examples 4–5, pp. 6–8; BS Appendix §12, Prop. 12.10, Cor. 12.12 and Def. 12.13, p. 58.)
 
-*Needs:* GeneralizedCohomology G2.8, §1.11, M.
+*Needs:* §1.11, GeneralizedCohomology G2.8, M.
 
 ### 4.25 The Segal E∞-monoid N(C) of a symmetric monoidal groupoid
 
@@ -1755,7 +1755,7 @@ For symmetric monoidal groupoid C, define the coherent-subset Γ-space by cohere
 
 (BS Appendix §12, Construction 12.5 and Remark 12.6, pp. 56–57; C §1.2, Def. 1 and Prop. 2, pp. 6–7, for summing functors.)
 
-*Needs:* GeneralizedCohomology G2.8, BordismFormalGroups F6.5, §4.1, §4.24, §1.11, §1.34, §1.33.
+*Needs:* §4.1, §4.24, §1.11, §1.34, §1.33, GeneralizedCohomology G2.8, BordismFormalGroups F6.5.
 
 ### 4.26 Picard groupoids are exactly the grouplike N(C)
 
@@ -1763,7 +1763,7 @@ Prove the very-special/Picard criterion: every object is tensor-invertible iff �
 
 (BS Appendix §12, Prop. 12.15 and the paragraph after it, pp. 58–59.)
 
-*Needs:* §4.25, GeneralizedCohomology G2.8, §1.34.
+*Needs:* §4.25, §1.34, GeneralizedCohomology G2.8.
 
 ### 4.27 Classical Grothendieck–Witt plus spaces
 
@@ -2020,7 +2020,7 @@ For (k−1)-connected X and (l−1)-connected Y, the (k+l−1)-connectivity of X
 
 (S II, Prop. 5.22, p. 264.)
 
-*Needs:* GeneralizedCohomology G2.4 and G3.8, §5.11, §5.10.
+*Needs:* §5.11, §5.10, GeneralizedCohomology G2.4 and G3.8.
 
 ### 5.13 Operads and E∞-algebras in symmetric spectra
 
@@ -2153,7 +2153,7 @@ Use GeneralizedCohomology G2.5’s sequential/symmetric Quillen equivalence, inc
 
 (BS Appendix §12, Def. 12.8 and footnote 29, p. 57; HSS Thm. 4.3.2, p. 42.)
 
-*Needs:* GeneralizedCohomology G2.1–G2.6 and G3.8, §5.10, BordismFormalGroups F6.5.
+*Needs:* §5.10, GeneralizedCohomology G2.1–G2.6 and G3.8, BordismFormalGroups F6.5.
 
 ### 5.19 Picard groupoids are 1-truncated connective spectra
 
@@ -2167,7 +2167,7 @@ For a Picard groupoid C, construct K(C) with zero space BC, π₀=iso-classes, �
 
 (BS Appendix §12, after the proof of Prop. 12.15, p. 59.)
 
-*Needs:* GeneralizedCohomology G2.8, §4.26, §1.34, GeneralizedCohomology G3.8.
+*Needs:* §4.26, §1.34, GeneralizedCohomology G2.8, GeneralizedCohomology G3.8.
 
 ### Examples
 
@@ -2181,12 +2181,11 @@ Layers 1–4 and Mathlib’s model, monoidal, derived and triangulated APIs; the
 
 ### 6.1 The K-theory symmetric spectrum of a Waldhausen category
 
-Build the Waldhausen inputs locally before the spectrum assembly. A Waldhausen category has a zero object, subcategories of cofibrations and weak equivalences containing all isomorphisms, zero-to-object cofibrations, closure of cofibrations under pushout along arbitrary maps, and the weak-equivalence gluing axiom for pushout squares. Define exact functors preserving this data, the cofibration-sequence category, and SₙC as functors Ar[n]→C with zero diagonal and the specified cofibration/pushout quotient squares. Construct the Waldhausen structure on SₙC before iterating S: weak equivalences are objectwise, and A→B is a cofibration precisely when `B₀ᵢ ⊔_{A₀ᵢ} A₀ⱼ → B₀ⱼ` is a cofibration for every 0≤i≤j≤n. Prove pushout stability and gluing and that every face and degeneracy is exact, preserving the quotient squares. Then form the iterated multisimplicial construction. Define simplicial-set levels K(C)ₙ by diagonal nerves of wS⁽ⁿ⁾C, with realisation |wS⁽ⁿ⁾C| with Σₙ acting by permutation of directions, construct structure maps and prove iterated equivariance. This unreplaced spectrum has zeroth simplicial level nerve(wC). Section 6.2 constructs a levelwise Kan replacement and a connective Ω-model whose realised zero space is weakly equivalent to Ω|wS.C|.
+Build the Waldhausen inputs locally before the spectrum assembly. A Waldhausen category has a zero object, subcategories of cofibrations and weak equivalences containing all isomorphisms, zero-to-object cofibrations, closure of cofibrations under pushout along arbitrary maps, and the weak-equivalence gluing axiom for pushout squares. Define exact functors preserving this data, the cofibration-sequence category, and SₙC as functors Ar[n]→C with zero diagonal and the specified cofibration/pushout quotient squares. Construct the Waldhausen structure on SₙC before iterating S: weak equivalences are objectwise, and A→B is a cofibration precisely when `B₀ᵢ ⊔_{A₀ᵢ} A₀ⱼ → B₀ⱼ` is a cofibration for every 0≤i≤j≤n. Prove pushout stability and gluing and that every face and degeneracy is exact, preserving the quotient squares. Then form the iterated multisimplicial construction. Define simplicial-set levels K(C)ₙ by diagonal nerves of wS⁽ⁿ⁾C, with realisation |wS⁽ⁿ⁾C| with Σₙ acting by permutation of directions, construct structure maps and prove iterated equivariance. This unreplaced spectrum has zeroth simplicial level nerve(wC). Section 6.2 constructs a levelwise Kan replacement and a connective Ω-model whose realised zero space is weakly equivalent to Ω|wS.C|, and compares the levels with the iterated realisations.
 
 - The iterated-S symmetric spectrum, with pointed simplicial-set levels diag N(wS⁽ⁿ⁾C) realising to |wS⁽ⁿ⁾C|, using the full local Waldhausen axioms.
 - Exact functors give spectrum maps preserving identities/composition.
 - Level zero is nerve(wC).
-- Compare with Ω|wS•C|, |wS•C|, |wS•S•C|,… using the specified shift and replacement.
 
 Before assembly, define the Waldhausen group K₀(C) as the abelian group on object classes with [0]=0, [A]=[B] for every weak equivalence A→B, and [B]=[A]+[B/A] for every cofibration sequence. Define the induced map on K₀ for exact functors and the universal property of K₀ for additive invariants satisfying these relations. Prove the component/K₀ comparison, with the class of an object sent to its loop in |wS.C|, using the one- and two-simplex presentation. This is a local topological comparison; the split-projective specialisation consumes the existing split-K₀ supplier.
 
@@ -2210,7 +2209,7 @@ The weak-equivalence subcategory need not satisfy an extra extension axiom. **AP
 
 (S I, Example 3.50, pp. 55–57; W IV §8.3, the Waldhausen-structure paragraphs before Definition 8.3.1, pp. IV.67–68, and Infinite Loop Structure 8.5.5, p. IV.69; Waldhausen, §§1.1–1.3, pp. 318–330.)
 
-*Needs:* GeneralizedCohomology G2.2, §2.17, §2.18, M. Build the category, exact functors, S-diagrams and K₀ presentation first, then the iterated spectrum and its component presentation. Section 6.2 supplies the positive delooping and Kan-replacement comparisons.
+*Needs:* §2.17, §2.18, GeneralizedCohomology G2.2, M. Build the category, exact functors, S-diagrams and K₀ presentation first, then the iterated spectrum and its component presentation.
 
 ### 6.2 The iterated S.-construction is a connective Ω-spectrum
 
@@ -2218,6 +2217,7 @@ Prove Waldhausen additivity in its extension-category form. Let A and B be Waldh
 
 - The levelwise Kan replacement is a positive Ω-spectrum, with its positive deloopings compared through the replacement maps.
 - The unreplaced spectrum is semistable, by stabilisation of its realised positive-level homotopy groups.
+- Compare §6.1's spectrum with Ω|wS•C|, |wS•C|, |wS•S•C|,… using the specified shift and replacement.
 
 Apply the supplied stable Ω-replacement to obtain the connective Ω-model. Compare its positive levels with the levelwise fibrant K-theory spectrum of C and its realised zero space with Ω|wS•C|. The level-fibrant replacement map at zero is a weak equivalence from nerve(wC); the exact nerve description applies to the unreplaced spectrum.
 
@@ -2376,7 +2376,7 @@ Form S/p∞ as the telescope of the inclusions, and identify its degree-zero hom
 
 (S II, §9.3, p. 303; W IV 2.9 The ℓ-adic completion, p. IV.22.)
 
-*Needs:* §7.7, GeneralizedCohomology G3.4 and G3.7, §7.4, §5.10, §7.2.
+*Needs:* §7.7, §7.4, §5.10, §7.2, GeneralizedCohomology G3.4 and G3.7.
 
 ### 7.9 Countable abelian towers and comparison with spectral limits
 
@@ -2417,7 +2417,7 @@ Apply Milnor to §7.7's mod-p-power reduction tower, retaining the lim¹ term in
 
 (W IV 2.9 The ℓ-adic completion, p. IV.22.)
 
-*Needs:* §7.9, GeneralizedCohomology G3.9, §7.4, §7.7.
+*Needs:* §7.9, §7.4, §7.7, GeneralizedCohomology G3.9.
 
 ### 7.12 General Moore spectra and their mapping sequence
 
@@ -2431,7 +2431,7 @@ For an abelian group A whose p-primary torsion is killed by some pᴺ, prove the
 
 (S II, Thm. 9.9(iv), (9.10), p. 304.)
 
-*Needs:* GeneralizedCohomology G3.9, §7.8, §7.1.
+*Needs:* §7.8, §7.1, GeneralizedCohomology G3.9.
 
 ### 7.13 Completion for finitely generated homotopy
 
@@ -2453,7 +2453,7 @@ Use GeneralizedCohomology G3.9’s sphere localization S[1/p] and derived comple
 
 (S II, Remark 9.8 and Thm. 9.9, pp. 303–304; W IV 2.9, p. IV.22.)
 
-*Needs:* GeneralizedCohomology G3.9, §7.9, GeneralizedCohomology G3.4 and G3.7, §7.8, GeneralizedCohomology G3.8, §5.10.
+*Needs:* §7.9, §7.8, §5.10, GeneralizedCohomology G3.9, GeneralizedCohomology G3.4 and G3.7, GeneralizedCohomology G3.8.
 
 ### 7.15 Closure properties of complete spectra
 
@@ -2507,7 +2507,7 @@ Use GeneralizedCohomology G5.6’s rational stable-stem vanishing, Sℚ≃Hℚ a
 
 (S II, Thm. 9.6, p. 302; S I, Thm. 1.9, p. 12.)
 
-*Needs:* GeneralizedCohomology G3.9 and G5.6, GeneralizedCohomology G2.7, GeneralizedCohomology G3.8, §5.10, GeneralizedCohomology G2.4.
+*Needs:* §5.10, GeneralizedCohomology G3.9 and G5.6, GeneralizedCohomology G2.7, GeneralizedCohomology G3.8, GeneralizedCohomology G2.4.
 
 ### 7.20 The arithmetic fracture square
 
@@ -2515,7 +2515,7 @@ For every E the arithmetic fracture square, with vertices E, ∏ₚE∧ₚ, Eℚ
 
 (S II, Thm. 9.9(i)–(ii) and the following paragraph, p. 304.)
 
-*Needs:* BordismFormalGroups F6.5, GeneralizedCohomology G2.4, G3.8, G3.9 and G5.6, §7.13, §5.10, §7.8.
+*Needs:* §7.13, §5.10, §7.8, BordismFormalGroups F6.5, GeneralizedCohomology G2.4, G3.8, G3.9 and G5.6.
 
 ### 7.21 Filtered spectra, towers and their associated graded
 
@@ -2580,7 +2580,7 @@ Construct the filtration spectral object and apply the homological π-functor to
 - The spectral sequence agrees with that of the exact couple (§7.22).
 - The constant nonzero filtration has E¹=0 and nonzero colimit π. It is exhaustive but not bounded below, so its zero pages do not compute the abutment.
 
-(HA §1.2.2, Construction 1.2.2.6 and Proposition 1.2.2.7, p. 49, and Definition 1.2.2.9, p. 52; W IV Exercise 3.7, p. IV.34.)
+(HA §1.2.2, Construction 1.2.2.6 and Proposition 1.2.2.7, p. 49, and Definition 1.2.2.9, p. 52.)
 
 *Needs:* §7.21, §7.22, GeneralizedCohomology G2.4, M.
 
@@ -2624,7 +2624,7 @@ For any spectrum E and CW complex X, use the skeletal coherent filtration of E�
 
 (HA §1.2.2, Def. 1.2.2.9, p. 52.)
 
-*Needs:* §7.23, §7.24, GeneralizedCohomology G2.2 and G2.5, §5.10, §1.32, AlgebraicTopology 4.3, GeneralizedCohomology G3.4 and G3.7.
+*Needs:* §7.23, §7.24, §5.10, §1.32, GeneralizedCohomology G2.2 and G2.5, AlgebraicTopology 4.3, GeneralizedCohomology G3.4 and G3.7.
 
 ### 7.28 Products on mod-ℓ^ν homotopy
 
@@ -2743,17 +2743,31 @@ Construct the Eₙ-algebra structures on S/pᑫ in the specified ranges: q≥n+1
 
 *Needs:* §7.1, §5.13, §5.18, §7.7, §7.29, §7.31, §7.32.
 
+### 7.35 The homotopy-orbit spectral sequence of a finite-group action
+
+Let G be a finite group and E a spectrum with a G-action, a BG-diagram of GeneralizedCohomology G2's spectra in the sense of BordismFormalGroups F6.5, and let E_hG be F6.5's homotopy orbits; each π_qE is a left ℤ[G]-module through the action. Identify E_hG with EG₊∧_G E′ for a projectively cofibrant replacement E′ of E, where EG is the realised nerve of the regular translation category of G (§1.28) with the CW structure of §1.3; G acts on it freely and cellularly, with one free orbit of p-cells for each nondegenerate p-simplex of the nerve of G. The skeleta of EG give a filtered spectrum with a coherent augmentation to E_hG in the sense of §7.21, zero in negative filtration and exhaustive, whose p-th graded piece is a wedge of copies of ΣᵖE indexed by the nondegenerate p-simplices of the nerve of G. Prove that its spectral sequence (§7.23) has as E¹ page, with d¹, the twisted cellular chains of BG with coefficients π_qE, which §1.26 identifies with the normalised category chain complex of §1.24 of the one-object category of G, so that by §1.32 `E²_(p,q) = H_p(G; π_q E) ⇒ π_(p+q)(E_hG)`, with Mathlib's `groupHomology` of the G-representation π_qE and dᵣ:(p,q)→(p−r,q+r−1). It converges strongly for every such E by §7.24, and it is natural in G-equivariant maps and invariant under their equivalences.
+
+If E is bounded below, with π_qE=0 for q<b, then π_n(E_hG)=0 for n<b, the filtration of π_n(E_hG) has nonzero graded pieces only for 0≤p≤n−b, so it is finite in each total degree, and the edge map from the coinvariants, (π_bE)_G=H₀(G;π_bE)→π_b(E_hG), is an isomorphism. A connective E is the case b=0.
+
+**Checks.**
+
+- For C₂ acting trivially on Hℤ the sequence is the single row q=0, and π_n((Hℤ)_hC₂)=H_n(C₂;ℤ) is ℤ, ℤ/2, 0, ℤ/2 for n=0,…,3; for the sign action it is ℤ/2, 0, ℤ/2, 0. Coefficients taken as the underlying groups π_qE with trivial action would give the first list for both actions.
+- For the induced spectrum G₊∧X, π_q(G₊∧X)=ℤ[G]⊗π_qX has no higher group homology, so E²_(p,q)=0 for p>0 and E²_(0,q)=π_qX, as (G₊∧X)_hG≃X requires.
+- For E=⋁_(k≥0)Σ^(−k)Hℤ with trivial C₂-action, which is not bounded below, π₀(E_hC₂) has the nonzero graded pieces H_k(C₂;ℤ) for k=0 and every odd k: its filtration is exhaustive but not finite, so the finiteness in each total degree needs the lower bound.
+
+*Needs:* §1.3, §1.24, §1.26, §1.28, §1.32, §7.21, §7.23, §7.24, BordismFormalGroups F6.5 (BG-diagrams and their homotopy orbits), GeneralizedCohomology G2.3–G2.6 and G3.4, M.
+
 ### Examples
 
 For E = Hℤ, E/p has π₀ = ℤ/p and no extra degree-zero summand. For E = H(ℤ/p), its Bockstein sequence has a quotient term in degree zero and a torsion term in degree one. The doubling tower of ℤ has lim¹ = ℤ₂/ℤ. An exact couple can have E = 0 and nonzero D, and its i-map need not square to zero.
 
 ### Dependencies
 
-Layer 1 (§1.32) and Layer 5, BordismFormalGroups F6.5 for the fracture square, abelian/spectral-object APIs, Tau Ceti's countable-tower algebra (`TauCeti.ModuleTower`) and the local Ext comparison, TangentialBordism's Steenrod squares and Adams tower, §§7.29–7.31's obstruction tower, deformation and HF₂-synthetic vanishing lines, and EllipticCohomology E4.A's MU-case machinery extended to the HF₂ site in §7.31; prime, finiteness and convergence conditions remain explicit.
+Layer 1 (§1.32) and Layer 5, BordismFormalGroups F6.5 for the fracture square, abelian/spectral-object APIs, Tau Ceti's countable-tower algebra (`TauCeti.ModuleTower`) and the local Ext comparison, TangentialBordism's Steenrod squares and Adams tower, §§7.29–7.31's obstruction tower, deformation and HF₂-synthetic vanishing lines, and EllipticCohomology E4.A's MU-case machinery extended to the HF₂ site in §7.31; prime, finiteness and convergence conditions remain explicit. Section 7.35 uses BordismFormalGroups F6.5's homotopy orbits of finite-group actions, §§1.3, 1.24, 1.26, 1.28 and 1.32 for the group-homology E² page, and Mathlib's `groupHomology`.
 
 ## Downstream consumers
 
-General algebraic K-theory uses these category constructions, plus comparisons, K-theory spectra, products and coefficients. Low-degree K-theory and regulators use the central-extension comparisons. Étale and motivic K-theory use coherent spectra and filtered convergence: the filtered-diagram, exact-couple, functorial-page and convergence interfaces are §§7.21–7.26, including the hypotheses of the convergence theorems. Abstract derived-sheaf theory uses the concrete stable presentation and operadic comparisons; arithmetic-duality developments use §7.9's spectral comparison with the shared tower algebra. Each consumer imports these interfaces with the connectivity, prime and finiteness conditions.
+General algebraic K-theory uses these category constructions, plus comparisons, K-theory spectra, products and coefficients. Low-degree K-theory and regulators use the central-extension comparisons. Étale and motivic K-theory use coherent spectra and filtered convergence: the filtered-diagram, exact-couple, functorial-page and convergence interfaces are §§7.21–7.26, including the hypotheses of the convergence theorems. Abstract derived-sheaf theory uses the concrete stable presentation and operadic comparisons; arithmetic-duality developments use §7.9's spectral comparison with the shared tower algebra. Each consumer imports these interfaces with the connectivity, prime and finiteness conditions. ArithmeticKTheory §3.5 uses §7.35's homotopy-orbit spectral sequence at G=C₂ for the finite generation of the Grothendieck–Witt groups of number rings.
 
 The following contracts export the general constructions here. GeneralAlgebraicKTheory and GeometryOfNumbersAndQuadraticArithmetic are downstream consumers, not prerequisites.
 
@@ -2850,7 +2864,7 @@ Consume [GeneralizedCohomology](../GeneralizedCohomology/README.md) at the follo
 
 [DGFloer](../DGFloer/README.md), Layer 1 items 1–4, supplies degree-one Hurewicz, CW approximation, weak-equivalence invariance with local coefficients on arbitrary spaces, the fibration homotopy exact sequence including components, the homology and cohomology Serre spectral sequences `arbitraryCWSerreSpectralSequence` and `arbitraryBaseSerreSpectralSequence` with constant-ring fibre coefficients and their multiplicative cohomological forms, the spectral sequence of a filtered complex (item 3), Serre classes and simply connected Hurewicz modulo a class, and functorial CW K(A,n) from the abelian bar/Dold–Kan models, n≥1, with discrete A at n=0. Retain the trivial-group contraction, the circle comparison for K(ℤ,1), the comparison K(A,1)≃BA, and `H₃(K(ℤ/2,1);ℤ)=ℤ/2`, distinguishing it from the Moore space RP² with zero H₃. Map classification into K(A,n) is AlgebraicTopology 8.10's representability. (H AT Prop. 4.30, pp. 365–366; §4.3, Thm. 4.57, p. 393.)
 
-[GrothendieckEulerForms](../GrothendieckEulerForms/README.md), Layer 2, supplies algebraic split K₀ and its universal additive invariant, with the pinned `TauCeti.SplitK0.grothendieckAddGroupEquiv` in `TauCeti.CategoryTheory.GrothendieckGroup.Split`. Mathlib supplies the algebraic component completion `Algebra.GrothendieckGroup`, the iso-class monoids `Skeleton.instMonoid`, `Skeleton.instCommMonoid`, and maps `Skeleton.monoidHom` and `Skeleton.mulEquiv` in `CategoryTheory.Monoidal.Skeleton`. The space-level component comparisons are new here. [IntegralLattices](../IntegralLattices/README.md), 0A, supplies integral forms, isometries and orthogonal sums; 0E supplies signatures, 2C supplies O(L), SO(L) and orthogonal-sum embeddings on arbitrary integral forms, and 6A supplies indefinite unimodular classification. Use `LinearMap.isometryGroup` from `TauCeti.LinearAlgebra.BilinearForm.Isometry` on the restricted integral bilinear form. [OrthogonalSpinGroups](../../Completed/OrthogonalSpinGroups/README.md), 0C, supplies the bilinear/quadratic base-change comparison. [BordismFormalGroups](../BordismFormalGroups/README.md), F6.2, supplies the little-2-cubes operad; F6.5 supplies Sp∞, symmetric coherence, infinity-operads and the monoidal localization comparison; `spectraInfinityCategory` denotes this supplied carrier. [EllipticCohomology](../EllipticCohomology/README.md), E4.A, supplies the MU case and its reusable enriched-presheaf, finite-sum localization, Čech descent and Day-tensor machinery. Section 7.31 proves the HF₂-site hypotheses and the HF₂ versions of these constructions, with the same Adams coordinates `S^(n,s) = Σ^(−s) ν(S^(n+s))` and τ:S^(0,−1)→S^(0,0). It does not consume a parameterized synthetic-spectrum theorem from E4.A.
+[GrothendieckEulerForms](../GrothendieckEulerForms/README.md), Layer 2, supplies algebraic split K₀ and its universal additive invariant, with the pinned `TauCeti.SplitK0.grothendieckAddGroupEquiv` in `TauCeti.CategoryTheory.GrothendieckGroup.Split`. Mathlib supplies the algebraic component completion `Algebra.GrothendieckGroup`, the iso-class monoids `Skeleton.instMonoid`, `Skeleton.instCommMonoid`, and maps `Skeleton.monoidHom` and `Skeleton.mulEquiv` in `CategoryTheory.Monoidal.Skeleton`. The space-level component comparisons are new here. [IntegralLattices](../IntegralLattices/README.md), 0A, supplies integral forms, isometries and orthogonal sums; 0E supplies signatures, 2C supplies O(L), SO(L) and orthogonal-sum embeddings on arbitrary integral forms, and 6A supplies indefinite unimodular classification. Use `LinearMap.isometryGroup` from `TauCeti.LinearAlgebra.BilinearForm.Isometry` on the restricted integral bilinear form. [OrthogonalSpinGroups](../../Completed/OrthogonalSpinGroups/README.md), 0C, supplies the bilinear/quadratic base-change comparison. [BordismFormalGroups](../BordismFormalGroups/README.md), F6.2, supplies the little-2-cubes operad; F6.5 supplies Sp∞, symmetric coherence, infinity-operads and the monoidal localization comparison; `spectraInfinityCategory` denotes this supplied carrier. [EllipticCohomology](../EllipticCohomology/README.md), E4.A, supplies the MU case and its reusable enriched-presheaf, finite-sum localization, Čech descent and Day-tensor machinery. Section 7.31 proves the HF₂-site hypotheses and the HF₂ versions of these constructions, with the same Adams coordinates `S^(n,s) = Σ^(−s) ν(S^(n+s))` and τ:S^(0,−1)→S^(0,0). It does not consume a parameterized synthetic-spectrum theorem from E4.A. Section 7.35 uses BordismFormalGroups F6.5's BG-diagrams for a finite group G and their homotopy orbits.
 
 ## References
 

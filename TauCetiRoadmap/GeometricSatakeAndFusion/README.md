@@ -598,7 +598,7 @@ The general fibral criterion used by [Descent on Witt resolution fibres](#023-de
 - The trivial line on every fibre descends to the unit line, with endomorphisms descending as well as objects.
 - The map `Spec k ⊔ Spec k→Spec k` has disconnected fibres and pullback is not full: independent scalars on the two components need not be equal.
 
-*Needs:* [Finite and formal Witt-bundle descent](#022-finite-and-formal-witt-bundle-descent); SchemeAndStackFoundations §§0.24–0.26, 2.6, 4.9; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §§E1.8, E2.8.
+*Needs:* [Finite and formal Witt-bundle descent](#022-finite-and-formal-witt-bundle-descent); SchemeAndStackFoundations §§0.24–0.26, 2.6, 4.9; AlgebraicVectorBundles Layers 1–3; EnhancedDerivedSheaves §§E1.8, E2.8.
 
 ### 0.24 Geometric determinant line
 
@@ -623,7 +623,7 @@ Provide the following API.
 
 ([BS](#source-bs), 6.11 and 8.8, pp. 25, 33–34.)
 
-*Needs:* [Descent on Witt resolution fibres](#023-descent-on-witt-resolution-fibres); [Witt Demazure filtration space](#020-witt-demazure-filtration-space); AlgebraicVectorBundles, L0A–L0C; SchemeAndStackFoundations §3.4; AlgebraicVectorBundles §L0C.
+*Needs:* [Descent on Witt resolution fibres](#023-descent-on-witt-resolution-fibres); [Witt Demazure filtration space](#020-witt-demazure-filtration-space); AlgebraicVectorBundles, Layers 1–3; SchemeAndStackFoundations §3.4; AlgebraicVectorBundles Layer 3.
 
 ### Positivity, projectivity and integral families
 
@@ -657,7 +657,7 @@ For a nef line `L₀` on a projective scheme in characteristic `p`, define its c
 - For a constant map from a projective curve, the trivial line has the entire curve as exceptional locus. Strict positivity excludes that contraction in the Witt-bound application.
 - On the Demazure resolution a curve contracted to the lower-type boundary has degree zero for the pulled-back determinant, even though the descended line is positive on every nonconstant curve of the bound. Ampleness of this pullback is not asserted.
 
-*Needs:* SchemeAndStackFoundations §§0.24–0.26, 3.3, 3.4, 4.9, 5.3–5.4; AlgebraicVectorBundles §L0C; [Determinant line](#024-geometric-determinant-line).
+*Needs:* SchemeAndStackFoundations §§0.24–0.26, 3.3, 3.4, 4.9, 5.3–5.4; AlgebraicVectorBundles Layer 3; [Determinant line](#024-geometric-determinant-line).
 
 ### 0.27 Projectivity of the Witt Grassmannian
 
@@ -703,7 +703,7 @@ Use the loop quotient construction and successive minimal-parahoric quotients to
 
 ([PR](#source-pr), Theorem 1.4, p. 9; §§8.b–8.c, especially Proposition 8.8, pp. 37–39; [SW](#source-sw), §§20.3–20.5, pp. 185–190; [Zhu](#source-zhu), §1.4.1, pp. 425–426, for ramified restriction of scalars.)
 
-*Needs:* [Beilinson–Drinfeld Grassmannian](#03-beilinsondrinfeld-grassmannian); [Witt lattice functor](#016-witt-lattice-functor); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; RelativeFarguesFontaine §§3.1–3.9; ReductiveGroupsPartII RG2.3; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§0.24–0.26, 1.5–1.6, 1.13–1.17; AlgebraicVectorBundles §L0C.
+*Needs:* [Beilinson–Drinfeld Grassmannian](#03-beilinsondrinfeld-grassmannian); [Witt lattice functor](#016-witt-lattice-functor); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; RelativeFarguesFontaine §§3.1–3.9; ReductiveGroupsPartII RG2.3; ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§0.24–0.26, 1.5–1.6, 1.13–1.17; AlgebraicVectorBundles Layer 3.
 
 ### 0.30 Integral bounded Grassmannian families
 
@@ -832,7 +832,7 @@ Provide the following API.
 
 ([BS](#source-bs), 10.1 and discussion through 10.4, pp. 37–39.)
 
-*Needs:* [Determinant line](#024-geometric-determinant-line); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; AlgebraicVectorBundles §L0C.
+*Needs:* [Determinant line](#024-geometric-determinant-line); [Projectivity of the Witt Grassmannian](#027-projectivity-of-the-witt-grassmannian); VectorBundlesAndIsocrystals Layer 0, “Ramified coefficient rings and coefficient changes”; AlgebraicVectorBundles Layer 3.
 
 ### 0.36 Sections of the Witt determinant line
 
@@ -916,6 +916,40 @@ Use rank-one `A¹/G_m` convolution strata and induction on affine reduced words,
 
 *Needs:* [Relative-position flag correspondences](#038-relative-position-flag-correspondences); ReductiveGroupsPartII RG2.4; SchemeAndStackFoundations §§0.9, 0.24–0.26; SchemeAndStackFoundations §§4.7–4.8, 4.14.
 
+### 0.40 Connected fibres of the Iwahori-to-parahoric admissible projection
+
+Let `𝓘→𝓚` be a morphism of connected parahoric `O_E`-models of a connected reductive group that extends the identity of the generic fibre, with `𝓘` an Iwahori model, and let μ be a dominant cocharacter class. Pushing torsors along `𝓘→𝓚` gives the projection `Fl_𝓘→Fl_𝓚` of affine flags (Witt in mixed characteristic, perfected power-series geometry in equal characteristic). It is `L⁺𝓘`-equivariant and sends the Iwahori stratum labelled `w` into the parahoric stratum labelled by the parahoric double coset of `w`, so it restricts to a map `A_{𝓘,μ}→A_{𝓚,μ}` of the reduced admissible loci. Every nonempty fibre of this restricted map over a geometric point is connected.
+
+The connectedness assertion rests on the cited lemma and is not derived in this section. No surjectivity of `A_{𝓘,μ}→A_{𝓚,μ}` is asserted.
+
+**Checks.**
+
+- For μ=0 both loci are base points, as in [Bounded admissible affine flag loci](#037-bounded-admissible-affine-flag-loci), and the only fibre is a point.
+- For the identity morphism of an Iwahori model, for instance of the connected parahoric model of a torus, every fibre is a single point.
+- For split `GL₂`, μ=(1,0) and the hyperspecial model `𝓚=GL₂` over `O_E`, `A_{𝓘,μ}` is two perfected projective lines meeting in one point and `A_{𝓚,μ}` is one perfected projective line. One line maps isomorphically onto it and the other is contracted to a point `x₀`. The fibre over `x₀` is the contracted line, which contains the meeting point, and every other fibre is a single point. On the disjoint union of the two lines the fibre over `x₀` would be that line together with a separate point, which is disconnected.
+
+([GL](#source-gl), Lemma 5.2, p. 10.)
+
+*Needs:* [Witt affine flags and components](#031-witt-affine-flags-and-components); [Bounded admissible affine flag loci](#037-bounded-admissible-affine-flag-loci); ReductiveGroupsPartII RG2.3.3; ReductiveGroupsPartII RG2.4.2; ReductiveGroupsPartII RG2.4.3.
+
+### 0.41 Compatible Frobenius splitting of `SL_n` and `Sp_2n` Schubert models
+
+Let `k` be an algebraically closed field of characteristic `p>0`, `E=𝔽_q((t))` with `q` a power of `p`, and `G` one of the split groups `SL_n`, `n≥1`, or `Sp_2n`, `n≥1`, over `E`, with an Iwahori model `𝓘`. For `w` in the Iwahori–Weyl group, which for these simply connected groups is the affine Weyl group, let `X_w` be the finite-dimensional Schubert model of `w` for `𝓘` from [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison), base changed to `k`: the closure of the `L⁺𝓘`-orbit of `w` in the loop quotient `LG/L⁺𝓘` of that section, with its reduced scheme structure, taken before perfection. For `v≤w` in the Bruhat order its Bruhat closure relations give a closed Schubert model `X_v⊂X_w`, with ideal sheaf `I_v`, and `X_w` is the union of the Schubert strata labelled `v≤w`. Then `X_w` has a Frobenius splitting compatible with every `X_v`, `v≤w`: an `O_{X_w}`-linear map `σ:F_*O_{X_w}→O_{X_w}` with `σ(F_*1)=1` and `σ(F_*I_v)⊂I_v` for all `v≤w`.
+
+Consequently, for finite sets `A` and `B` of elements `≤w`, the closed subschemes of `X_w` with ideals `⋂_{v∈A}I_v` and `⋂_{v∈A}I_v+⋂_{u∈B}I_u` are reduced; they are the union of the `X_v`, `v∈A`, and its scheme-theoretic intersection with the union of the `X_u`, `u∈B`. In particular, for `u,v≤w` the scheme-theoretic intersection `X_u∩X_v` is the reduced union of the `X_y` with `y≤u` and `y≤v`.
+
+The splitting rests on the cited results and is not derived in this section. The consequence uses the compatible-ideal calculus of SchubertGeometry §5.2: sums and intersections of finitely many compatible ideals are compatible, and a compatibly split closed subscheme is reduced.
+
+**Checks.**
+
+- For `n=1`, `SL_1` is trivial, its affine Weyl group is trivial and the only Schubert model is `Spec k`, whose unique splitting is `F_*a↦a^(1/p)`.
+- For `SL₂` and a simple affine reflection `s`, `X_s` is a projective line and `X_1⊂X_s` is its base point. A compatible splitting preserves `I_1`; the square `I_1²` defines a double point, and no splitting preserves it, since a compatibly split closed subscheme is reduced.
+- For `SL₂`, the two simple affine reflections `s₀,s₁` and `w=s₀s₁`, the only element below both `s₀` and `s₁` is `1`, so `X_{s₀}∩X_{s₁}⊂X_w` is the reduced base point `Spec k`, not a thickened point.
+
+([GORGL](#source-gorgl), Corollary 3.4.4, p. 19, for `SL_n`, whose normality hypothesis holds by [PR](#source-pr), Theorem 8.4, p. 37; [GORSP](#source-gorsp), Theorem 3.3, p. 9, for `Sp_2n`.)
+
+*Needs:* [Equal-characteristic Schubert models and coefficient comparison](#029-equal-characteristic-schubert-models-and-coefficient-comparison); ReductiveGroupsPartII RG2.4.1; ReductiveGroupsPartII RG2.4.2; SchubertGeometry §5.2.
+
 
 ### Examples
 
@@ -923,7 +957,7 @@ For type `λ=(2,1,0)` the Demazure tower chooses a rank-two quotient of `Q/pQ` a
 
 ### Dependencies
 
-The loop and divisor constructions of GS0; SchemeAndStackFoundations §§0.24–0.26 and Layers 1, 4; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §E2.8; ReductiveGroupsPartII §§RG2.3–RG2.4; CrystallineCohomology §§CR.1, CR.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2, R07.6.
+The loop and divisor constructions of GS0; SchemeAndStackFoundations §§0.24–0.26 and Layers 1, 4; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §E2.8; ReductiveGroupsPartII §§RG2.3–RG2.4; CrystallineCohomology §§CR.1, CR.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2, R07.6. SchubertGeometry §5.2 supplies the compatible-ideal calculus of Frobenius splittings.
 
 ## Layer GS1: Semi-infinite geometry, ULA and relative perversity
 
@@ -2128,7 +2162,7 @@ Prove that the stable idempotent completion of the exact category of finite-proj
 - For a split torus the comparison preserves the character grading, shifts, cones and retracts, so weight `m` is not identified with weight `−m`.
 - For `Ĝ=PGL₂` and `ℓ=2`, the base-change and extension statement still applies; no invertibility of `|π₁(Ĝ)_tors|` is assumed.
 
-*Needs:* ReductiveGroups §10B and LanglandsParameterStacks §4.1; ReductiveGroups Layer 9; ReductiveGroupsPartII §RG2.5; AlgebraicVectorBundles §§L0A–L0C; EnhancedDerivedSheaves §§E1.8, E5:abstract.1–E5:abstract.4, E5:presentability.1; SchemeAndStackFoundations §2.18.
+*Needs:* ReductiveGroups §10B and LanglandsParameterStacks §4.1; ReductiveGroups Layer 9; ReductiveGroupsPartII §RG2.5; AlgebraicVectorBundles Layers 1–3; EnhancedDerivedSheaves §§E1.8, E5:abstract.1–E5:abstract.4, E5:presentability.1; SchemeAndStackFoundations §2.18.
 
 ### 4.25 Perfect-complex Satake extension
 
@@ -2258,6 +2292,13 @@ the same constructions, with the coefficient, collision, Weil and inner
 Cartan comparisons transported together. The Witt determinant and
 projectivity arguments and integral rank-one calculations here supply the
 geometric proofs used by this common package.
+
+GeometricSatakeAndFusionPartII §7.5 reduces connectedness of local-model
+tubes to Iwahori level through
+[Connected fibres of the Iwahori-to-parahoric admissible projection](#040-connected-fibres-of-the-iwahori-to-parahoric-admissible-projection),
+and its §2.5 obtains reduced Schubert intersections in the GL and GSp chain
+incidence models from
+[Compatible Frobenius splitting of SL_n and Sp_2n Schubert models](#041-compatible-frobenius-splitting-of-sl_n-and-sp_2n-schubert-models).
 
 ## Scope and ownership
 
@@ -2435,3 +2476,15 @@ DM. Pierre Deligne and James S. Milne, [Tannakian categories](https://www.jmilne
 ### Source DH
 
 DH. Stephen Doty and Anne Henke, [Decomposition of tensor products of modular irreducibles for SL2](https://arxiv.org/pdf/math/0205186). arXiv:math/0205186v1, 24-page PDF; header dated 16 May 2002, title page dated 28 May 2022; physical and printed pages agree.
+
+### Source GL
+
+GL. Ian Gleason and João Lourenço, [Tubular neighborhoods of local models](https://rastrel.github.io/Lourenco/tubengbhd.pdf). 13-page author version of the article in Duke Mathematical Journal 173 (2024), pp. 723–743; author-page numbering.
+
+### Source GORGL
+
+GORGL. Ulrich Görtz, [On the flatness of models of certain Shimura varieties of PEL-type](https://arxiv.org/pdf/math/9912064v1). arXiv:math/9912064v1; numbering of this version.
+
+### Source GORSP
+
+GORSP. Ulrich Görtz, [On the flatness of local models for the symplectic group](https://arxiv.org/pdf/math/0011202v1). arXiv:math/0011202v1; numbering of this version.

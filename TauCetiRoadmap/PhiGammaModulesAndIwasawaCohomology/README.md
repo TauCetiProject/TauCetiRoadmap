@@ -1,6 +1,6 @@
 # Roadmap: (φ,Γ)-modules, Herr complexes and local Iwasawa cohomology
 
-**Summary.** Let `K/ℚ_p` be a finite extension and `Γ_K=Gal(K(μ_{p^∞})/K)`. A continuous p-adic
+**Summary.** Let `K` be a p-adic field with perfect residue field and `Γ_K=Gal(K(μ_{p^∞})/K)`. A continuous p-adic
 representation of the absolute Galois group of K can be traded for a (φ,Γ_K)-module: a module over a ring
 of Laurent series with a Frobenius φ and a commuting action of Γ_K. Galois cohomology then becomes the
 cohomology of small complexes. This roadmap makes that dictionary work integrally and in families,
@@ -15,15 +15,16 @@ hypothesis. Beside it the roadmap proves the Artin–Schreier–Witt equivalence
 `W_n(R)`-modules with invertible Frobenius linearization and finite locally free `ℤ/p^n`-sheaves on the
 étale site of Spec R.
 
-The second theorem says that Herr complexes compute Galois cohomology. The coefficients may be a
-finite Galois module of p-power order, a lattice over the valuation ring of a finite extension E of `ℚ_p`,
-or a finite projective representation over A. The roadmap then treats every finite projective
-(φ,Γ_K)-module M over the relative Robba ring, étale or not. Its Herr complex is perfect over A of
+The second theorem says that the Herr complex over the completed coefficient ring computes
+Galois cohomology over the general p-adic base, for finite p-primary modules, lattices and rational
+representations. The passage to overconvergent and Robba rings uses the coefficient-ring comparisons
+specified below; the affinoid-family comparison is stated on its finite-local-field base. The roadmap then treats every finite projective
+(φ,Γ_K)-module M over the relative Robba ring, étale or not. For finite `K/ℚ_p`, its Herr complex is perfect over A of
 amplitude [0,2], with Euler characteristic `−[K:ℚ_p]·rank(M)` on each connected component; for the
 trivial line over K, `h¹=[K:ℚ_p]+1`. Cup product gives a duality `Cφ,γ(M^∨(1)) ≃ RHom_A(Cφ,γ(M),A)[−2]`,
 and the complex commutes with derived base change along every map of affinoid algebras.
 
-The third theorem concerns local Iwasawa cohomology. For T a finite Galois module of p-power order or a
+The third theorem concerns local Iwasawa cohomology. The arithmetic comparison, finiteness and image theorems below are stated on their finite-local-field domain. For T a finite Galois module of p-power order or a
 Galois-stable finite free lattice over the valuation ring of E, it is defined without period rings or ψ, as
 the derived inverse limit of the Galois cochains of T over `K(μ_{p^n})` along corestriction. It is
 computed by the two-term complex `ψ−1: D(T)→D(T)` in degrees 1 and 2, where D(T) is the étale
@@ -31,7 +32,7 @@ computed by the two-term complex `ψ−1: D(T)→D(T)` in degrees 1 and 2, where
 complex is perfect over the analytic functions on the characters of Γ_K with coefficients in A. Its
 amplitude is [0,2], not [1,2], since its `H¹` may have torsion.
 
-The last theorem concerns families over a reduced rigid analytic space X over E with irreducible connected
+The last theorem takes finite `K/ℚ_p` and concerns families over a reduced rigid analytic space X over E with irreducible connected
 components. A triangulation of a (φ,Γ_K)-module over X is a filtration stable under φ and Γ_K, with
 finite projective quotients and graded pieces `R(δ_i)⊗L_i`, for continuous characters δ_i of `K^×`
 with values in the invertible functions on X and line bundles L_i. Let M of rank d be strictly trianguline, with ordered
@@ -56,11 +57,20 @@ Needs clause separates its inputs from later consequences.
 
 ## Conventions
 
-Fix a prime `p`, a finite extension `K/ℚ_p`, a separable closure, `K_∞ = K(μ_{p^∞}), H_K = Gal(K̄/K_∞)`, and
+Fix a prime `p`, a p-adic field `K` in the sense of PadicPeriodRings (complete discretely valued,
+mixed characteristic, perfect residue field), a separable closure, `K_∞ = K(μ_{p^∞}), H_K = Gal(K̄/K_∞)`, and
 `Γ_K = Gal(K_∞/K)`. The all-component construction uses `Γ=Γ_{ℚ_p}` and the stabilizer
 `Γ_K`; ordinary single-component module actions, including those called `Γ` actions, are actions of `Γ_K`.
 Finite coefficient fields `E/ℚ_p` and their valuation rings `O_E` are distinguished from a
-possibly nonreduced `ℚ_p`-affinoid algebra `A`. When embeddings of `K` are used, `E` contains their images.
+possibly nonreduced `ℚ_p`-affinoid algebra `A`. On the general base retain `K⊗_{ℚ_p}E`
+without choosing labelled components. Embedding-labelled constructions use finite `K/ℚ_p`
+and `E` containing its embeddings. The field realization and compatible field-radius models of
+§§1.0, 1.2 and 5.6a use the general base. The affinoid-family comparison and the local-field
+arithmetic theorems of Layers 2–5 use finite `K/ℚ_p` when they invoke the KPX cohomology package,
+finite local Tate duality or a finite-local-field character space. The finite-generation and tower-limit
+arguments of §5.1 use finite `K/ℚ_p`, and the all-level image criterion of §5.7 uses `K=ℚ_p`.
+The named cochain constructions, the completed-coefficient Herr comparison (§3.4.1) and §5.7’s imported boundary use the general base.
+The rank-one and triangulation applications in Layer 7 use finite `K/ℚ_p`.
 Tensor products of analytic coefficient spaces are separated completed projective tensor products; algebraic
 tensor products are written without a hat. Finite projective modules need not be free or have the same rank on
 distinct connected components.
@@ -300,7 +310,9 @@ Retain the derived coefficient triangles and their ordinary reduction comparison
 under this specialization. Sources: NoncommutativeAndEquivariantIwasawa §F.3; Nekovář, *Selmer complexes*,
 §§3.7, 4.1.1–4.1.3 and 4.2.1–4.2.9; Stacks Tag 07KY for the Milnor sequence. *Needs:*
 NoncommutativeAndEquivariantIwasawa §F.3; ProfiniteCohomology Layers 0–12; PerfectoidTowers P9.0;
-DerivedModuleAlgebra §§1.T.1,1.1,S.1; native localization; PadicMeasuresIwasawaAlgebras §5.2.
+DerivedModuleAlgebra §§1.1, S.1 and Tau Ceti's module towers (`TauCeti.ComplexTower.exact_limOneToHomology_homologyToLim`,
+`TauCeti.ModuleTower.subsingleton_limOne_of_isMittagLeffler`, `TauCeti.ModuleTower.limSubsequenceEquiv`);
+native localization; PadicMeasuresIwasawaAlgebras §5.2.
 
 For a profinite `G`, a closed normal subgroup `H`, quotient `Q=G/H` and a finite discrete continuous
 `G`-module `F`, the finite-coefficient Hochschild–Serre roof denotes the specialization of
@@ -312,7 +324,7 @@ finite-index transfer, cup maps, edge maps and five-term sequence; nothing is re
 coefficient condition concerns `F`, not the generally infinite groups of cochains.
 Sources: NoncommutativeAndEquivariantIwasawa §F.3; NSW, Chapter II §4, Theorem 2.4.1, p.111.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.3 cochains, coherent Hochschild–Serre and duality;
-PerfectoidTowers P9.0; DerivedModuleAlgebra §§1.T.1 and 1.1.
+PerfectoidTowers P9.0; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers.
 
 For an open normal subgroup `H` with finite quotient `Q`, construct the compact finite-descent map `RΓ(G,T) ≃ RΓ(Q,RΓ(H,T))` as the finite-quotient application of this derived Hochschild–Serre roof to the imported
 cochains, using it modulo `ϖ^m`. Keep the coherent `Q` action before passing to the limit; the result is
@@ -324,7 +336,7 @@ finite-index transfer for compact finite descent. Sources: NSW, Chapter II §4, 
 Nekovář, *Selmer complexes*, §§4.1.1–4.1.3; the cochain-limit contracts above. The Banach period version is the
 separate target of §3.6; compact descent does not assert exactness of Banach invariants.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.3 cochains, coherent Hochschild–Serre and duality;
-PerfectoidTowers P9.0; DerivedModuleAlgebra §§1.T.1 and 1.1.
+PerfectoidTowers P9.0; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers.
 
 For finite `K/ℚ_p`, use NoncommutativeAndEquivariantIwasawa §F.3's arithmeticLocalDuality on finite
 `O_E`-lattices and finite-dimensional E-representations, including its evaluation pairing, invariant and Euler
@@ -387,7 +399,8 @@ Use the field core and construct §§1.0–1.0c before the relative and equivari
 coefficients throughout; the later uniform finiteness argument does not assume such a filtration for affinoid
 families.
 *Needs:* NoncommutativeAndEquivariantIwasawa §F.3 cochains, coherent Hochschild–Serre and duality;
-PerfectoidTowers P9.0; DerivedModuleAlgebra §§1.T.1 and 1.1.
+PerfectoidTowers P9.0; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers (`TauCeti.ModuleTower`,
+`TauCeti.ComplexTower`).
 
 ### 1.0 Cyclotomic norm fields and field realization
 
@@ -400,7 +413,7 @@ compatibility with reduction, tensor products over B, coefficient change and the
 This adds coefficient-algebra actions to the field/lattice contract; the norm field, period embeddings,
 étale unit/counit and representation-valued radius models are the supplied objects. Sources: KL-I
 Theorems 9.5.4–9.5.6, pp.200–202; CC-1998 §§III.2–III.5; KPX Theorem 2.2.17.
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 1, with its integral finite-module equivalence;
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.1, with its integral finite-module equivalence;
 §0.4 for finite Witt descent; native module categories and tensor products.
 
 **API.**
@@ -475,7 +488,7 @@ rank times slope on pure objects; rank zero has an empty slope list. Tensor, dua
 bounded pure descent and Γ stability are transported from this same filtration. In particular tR has KPX
 slope −1. This is a sign convention on a supplied field object, not a filtration for arbitrary affinoid A.
 Sources: KL-I Definition 4.1.6 and Remark 4.1.12, pp.104–105; KPX §4.3.
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 2 and its normalization v_p(p)=1.
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.2 and its normalization v_p(p)=1.
 
 Write `ℤ_(p^d)=W(𝔽_(p^d))` and `ℚ_(p^d)=ℤ_(p^d)[1/p]`, with their arithmetic Frobenius. For a perfect uniform
 adic Banach `R` over `𝔽_(p^d)`, d>0, define an isogeny (c,d)-local system over R as an object in the isogeny category of
@@ -522,7 +535,8 @@ For `e>0`, construct the finite étale degree-e map `X_(R,ed)→X_(R,d)` and its
 quotienting by `φ^d`; pullback corresponds to iterating the module's Frobenius e times. Sources: KL-I
 Definition 6.3.1, Theorems 6.3.12 and 8.7.7, Definition 8.7.11, manuscript pp.138,141–142,178–179.
 *Needs:* §1.0b extended period rings; AdicSpaces Layer 6 curve; AdicSpacesPartII §§R0.3 and R0.5;
-AlgebraicVectorBundles §§L0A–L2B.
+AlgebraicVectorBundles Layers 1–2 and Tau Ceti's finite locally free sheaves
+(`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf`).
 
 The chosen untilt gives a Cartier divisor `Z_(R,d)` on `X_(R,d)` by its theta section. Construct the
 patching rings `B_(e,R,d)=Γ(X_(R,d)∖Z_(R,d),O)`, `B_(dR,R,d)^+` from the completion along `Z_(R,d)`, and
@@ -538,7 +552,8 @@ the classical B-pair specialization specializes to `d=1` and the ordinary `(B_e,
 assertions are §1.6. For finite `E` include coefficient extension and field restriction/trace. Sources: KL-I
 Theorem 8.9.6 and Definitions 9.3.9, 9.3.11, manuscript pp.188,197.
 *Needs:* §1.0b extended period rings; AdicSpaces Layer 6 curve; AdicSpacesPartII §§R0.3 and R0.5;
-AlgebraicVectorBundles §§L0A–L2B.
+AlgebraicVectorBundles Layers 1–2 and Tau Ceti's finite locally free sheaves
+(`TauCeti.AlgebraicGeometry.FiniteLocallyFreeSheaf`).
 
 Construct the period-sheaf cohomology roof for (R,d,A) identifying the `φ^d−1` cohomology of the period-module
 realization with its native derived bundle cohomology and the difference-map complex of
@@ -586,7 +601,7 @@ A chosen component has stabilizer `Γ_K`; restriction and `Ind_{Γ_K}^{Γ}` comp
 with the all-component `Γ`-module through the coset permutation action. This does not identify a
 product ring with one factor. The ordinary rings `R_K`, `R_{A,K}` and the Herr/Iwasawa constructions
 use a chosen component and `Γ_K`. Source: KL-I Definitions 9.5.1–9.5.2 and Remark 9.5.3, pp.200–201.
-*Needs:* §1.0 and NoncommutativeAndEquivariantIwasawa §F.6 stage 1 field annuli; AdicSpacesPartII §§R0.3 and
+*Needs:* §1.0 and NoncommutativeAndEquivariantIwasawa §F.6.1 field annuli; AdicSpacesPartII §§R0.3 and
 R0.5 completed tensors.
 
 For an arbitrary affinoid `A`, construct the relative annulus R_(A,K)^[s,r] and the relative Robba ring R_(A,K) using completed
@@ -596,7 +611,7 @@ direction: the target annulus ring is finite free over the image of the source u
 basis is `(1+π)^i, 0≤i<p`. At a finite extension `K′/K`, rescale radii by the norm-field ramification index
 and record both the coefficient rank and the `Γ` coset index; their product is `[K′:K]`. Sources: KPX §2.2,
 especially Notation 2.2.1 and Definition 2.2.2, pp.15–16; KL-I §9.5, pp.200–202.
-*Needs:* §1.0 and NoncommutativeAndEquivariantIwasawa §F.6 stage 1 field annuli; AdicSpacesPartII §§R0.3 and
+*Needs:* §1.0 and NoncommutativeAndEquivariantIwasawa §F.6.1 field annuli; AdicSpacesPartII §§R0.3 and
 R0.5 completed tensors.
 
 **API.**
@@ -638,8 +653,8 @@ including finite products and finite coefficient-field extensions (KPX Definitio
 pp.6–7).
 *Needs:* §1.1 relative annuli; RigidAnalyticGeometry §§1.1–1.4 affinoid products and §§6.1–6.3 coherent
 sheaves; AdicSpacesPartIII §R3.4 dense restrictions, dense Banach inverse-system exactness and Theorems A–B;
-PadicFunctionalAnalysis §§1.3–1.4 finite Banach-module topologies; DerivedModuleAlgebra §§1.T.1 and 1.1
-for derived inverse limits.
+PadicFunctionalAnalysis §§1.3–1.4 finite Banach-module topologies; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers
+(`TauCeti.ModuleTower`, `TauCeti.ModuleTower.derivedLimit`) for derived inverse limits.
 
 Define uniform finite generation, respectively uniform finite presentation, by the existence of one
 admissible annular/disc cover by intervals with nonempty interiors, admitting a locally finite
@@ -794,7 +809,7 @@ contracting complement to descend Frobenius and the gluing maps; uniqueness foll
 estimates to Hom. Source: KL-I Theorem 9.5.8, p.202, using §§8.6 and 9.5; FF Theorem 11.5.1, pp.383–384. The
 small-group step is §0.5.
 *Needs:* §0.5 small-group descent; §§1.0–1.3 period rings, radius models and integral intersections;
-NoncommutativeAndEquivariantIwasawa §F.6 stage 1 étale comparison.
+NoncommutativeAndEquivariantIwasawa §F.6.1 étale comparison.
 
 **API.**
 
@@ -1337,6 +1352,36 @@ maps; §0.6 coherent bar action.
 - Over `ℚ₂, (1+s)/2` is the projector for `s²=1`. Over `ℤ₂` that formula is undefined; §3.7 supplies derived
   descent instead.
 
+### 3.4.1 Herr comparison over the completed coefficient ring
+
+For every p-adic field `K` of the Conventions, and every finite p-primary representation
+`T` of `G_K`, construct the natural comparison
+`RΓ_cont(G_K,T) ≃ C_{φ,Γ_K}(D(T))` for the étale module on the completed integral Cohen ring.
+Use the Artin–Schreier–Witt Frobenius resolution on the separable norm field and continuous
+Hochschild–Serre for `H_K ⊂ G_K`. On the procyclic quotient use the resolution by `γ−1`,
+retaining prime-to-`p` torsion invariants. At `p=2` with nontrivial 2-torsion, use derived
+descent from `K(μ₄)` with the coherent quotient action. Section 3.7 develops this adapter.
+The cup comparison is with the ordinary Galois cup product, with the signs of §§3.1 and 3.4.
+In particular the comparison is independent of the local invariant.
+
+For a finite free `O_E`-lattice, take the derived inverse limit of the comparisons modulo
+`ϖ_E^m`, identifying the degreewise cochain limit and the completed Herr model.
+Retain the Milnor term on cohomology until its vanishing is proved; surjective coefficient
+transitions do not imply that the finite-level cohomology groups are finite. For
+`V=T[1/p]` invert `p`; a continuous cochain from the compact power of `G_K` has bounded
+image in `V` and takes values in a common lattice multiple. The resulting comparison is
+independent of the lattice and retains coefficient extension, restriction and corestriction.
+(Herr, *Sur la cohomologie galoisienne des corps p-adiques*, Introduction and Theorem 2.1.)
+
+*Needs:* §1.0; §§3.1, 3.4; NoncommutativeAndEquivariantIwasawa §F.3 for continuous cochains, Hochschild–Serre and compact coefficient limits; PerfectoidTowers §P9.0; Tau Ceti `TauCeti.ComplexTower` for the Milnor sequence.
+
+**Checks.**
+
+- For `K=W(𝔽̄_p)[1/p]` and odd `p`, the degree-one comparison for `μ_p` computes
+  `K^×/(K^×)^p`. By the p-adic logarithm the principal units contribute
+  `p W(𝔽̄_p)/p² W(𝔽̄_p)≃𝔽̄_p`, so this cohomology group is infinite.
+- At `p=2`, the finite quotient bar construction keeps the descent terms before rationalization.
+
 ### 3.4a Field Herr comparison, Euler characteristic and duality
 
 Here `E/ℚ_p` and `K/ℚ_p` are finite, and all Robba coefficients are field-valued. The constructions below
@@ -1348,14 +1393,14 @@ Recover the general E-valued cohomology theorems by the coefficient restriction 
 §§3.1–3.4 signed complexes, torsion and generator conventions; preceding field bootstrap steps in this
 subsection.
 
-**Étale field comparison.** For every finite-dimensional continuous E-representation V of G_K, construct
-the field Herr/Galois comparison for V between continuous `RΓ(K,V)` of §0.6 and the arithmetic signed Herr complex of
-its realization from §1.0. Use the norm-field Frobenius exact sequence and the Γ resolution; compare the
-cocycle, transfer and tensor maps. Transfer finiteness, the Euler formula and local duality from §0.6 to
-étale modules. The cohomological cup is the signed tensor cup, with degree-one formula
+**Étale Robba comparison over a finite local field.** For finite `K/ℚ_p` and a finite-dimensional
+continuous `E`-representation `V`, use §3.4.1 over the completed coefficient ring. Prove that
+extension to the overconvergent and Robba models gives the same derived comparison, preserving
+cocycles, transfer and tensor maps. Transfer finiteness, the Euler formula and local duality from
+§0.6 to étale modules. The cohomological cup is the signed tensor cup, with degree-one formula
 `x₂⊗γ(y₁)−x₁⊗φ(y₂)`, and its invariant is the normalized Galois invariant. Sources: Liu §2, especially
 Theorem 2.8 and Corollary 2.9; KPX Proposition 2.3.7 and Definition 2.3.10, pp.22–23.
-*Needs:* §0.6 field cochains and Tate duality; §1.0 field realization; §1.0b supplied slope filtration;
+*Needs:* §3.4.1; §0.6 field cochains and Tate duality; §1.0 field realization; §1.0b supplied slope filtration;
 §§3.1–3.4 signed complexes, torsion and generator conventions; preceding field bootstrap steps in this
 subsection.
 
@@ -1570,18 +1615,18 @@ comparison and slopes; ClassFieldTheory Layers 6–7 reciprocity.
 
 ### 3.6 Integral and affinoid Galois comparison
 
-Construct the integral Herr comparison for T for a finite p-primary `G_K` module or a finite `O_E` lattice, and
-the affinoid Herr comparison for V for a finite-projective `A` representation. These are natural roofs from native
-continuous derived Galois cochains to the arithmetic Herr complexes of the realizations, extending the field
-roof of §3.4a and compatible with restriction, transfer and coefficient pairing. For finite coefficients use
-the Artin–Schreier–Witt exact sequence on the norm-field separable closure and `cd_p(H_K)=1`, then the `Γ`
-resolution. For lattices pass through the mod `p^n` system: finite-level compactness and the surjective
-coefficient systems control the derived limit and its possible `R¹lim` term. For rational Banach coefficients
+Use the integral Herr comparison of §3.4.1 on the completed ring and §3.6a for the general field comparisons with the integral overconvergent and rational Robba models. Use §3.4a for the finite-local-field Robba comparison. The ordinary
+affinoid comparison below takes finite `K/ℚ_p` and a finite-projective `A`-representation.
+For a finite projective `A`-module `V` with continuous `A`-linear `G_K`-action, construct the natural
+quasi-isomorphism `RΓ_cont(G_K,V) ≃ C_{φ,Γ_K}(D_rig(V))` from continuous Galois cochains to the
+arithmetic Herr complex over the Robba ring with coefficients in `A`. It extends the field comparison
+and preserves restriction, transfer and coefficient pairing.
+For rational Banach coefficients
 use the Tate–Sen normalized trace decomposition, its strict continuous contracting complement and the
 small-action matrix descent of §1.2; verify completed tensor exactness before extending from a finite
 coefficient field to `A`. Sources: CC-1998 §III.5, pp.23–24; Pottharst Theorem 2.8 and Lemma 2.9,
 pp.1598–1599; KPX Proposition 2.3.7, p.22.
-*Needs:* §0.6 continuous Hochschild–Serre and coefficient limits; §1.2 Tate–Sen effectivity; §2.5 period ψ;
+*Needs:* §3.4.1; §0.6 continuous Hochschild–Serre and coefficient limits; §1.2 Tate–Sen effectivity; §2.5 period ψ;
 §§3.3–3.5 rational Herr comparison; PadicFunctionalAnalysis §§1.3–1.4 and 2.2–2.4 strict Banach resolutions.
 
 State period-resolution acyclicity through two precise quasi-isomorphisms. If `B̃_r` denotes the universal
@@ -1617,6 +1662,33 @@ is the later theorem of §4.5; perfectness, Euler characteristic and relative ev
 - The dyadic integral trivial representation is routed through §3.7; using ordinary invariants under its `C₂`
   quotient fails the finite-coefficient test there.
 
+### 3.6a Overconvergent and Robba comparison over perfect residue fields
+
+For every p-adic field `K` and every prime `p`, prove that scalar extension and the natural
+comparison maps identify the completed and integral overconvergent `φ`-Herr complexes of a
+Galois lattice `T` with `RΓ_cont(G_K,T)`. For `V=T[1/p]`, also identify the rational
+overconvergent and Robba `φ`-Herr complexes with `RΓ_cont(G_K,V)`. Use Gao–Zhao,
+[*Cohomology of (φ,τ)-modules*](https://arxiv.org/abs/2402.02492), Theorems 10.6 and 10.10.
+For the rational comparison use the Frobenius complexes over the perfect period rings and
+the comparison with locally analytic vectors on closed annuli before descending to the
+ordinary Robba ring. Compare the bounded overconvergent and Robba Frobenius complexes
+by their Proposition 9.7. Recover the integral comparison from the exact sequence
+`0 → D†(T) → D†(T)[1/p] ⊕ D(T) → D(T)[1/p] → 0`, using the reduction
+`D†(T)/p^n ≃ D(T)/p^n` and the completed comparison of §3.4.1. Use derived cyclotomic
+descent as in §3.7 at `p=2`.
+
+**Explicit ψ comparison over the completed unramified tower.** For odd `p`, let `F` be
+finite unramified over the completion of the unramified `ℤ_p`-extension of `ℚ_p`.
+Use Loeffler–Zerbes, [*Ultra-Kolyvagin systems and non-ordinary Selmer groups*](https://arxiv.org/abs/2511.08793v2),
+§2.2, Propositions 2.3 and 2.5. Compare the signed `φ` and `ψ` complexes using the
+`γ−1` calculation on `D^{ψ=0}`. Prove surjectivity of `ψ−1` by prime-to-`p`
+residue descent and the overconvergent cokernel injection, and use the bounded-to-Robba
+comparison on `φ−1` cokernels for the rational Robba model. Identify `H¹` by the étale
+extension class, `H⁰` by fixed vectors and `H²=0` by the `ψ`-cokernel calculation.
+Use the maps of §3.4.1 on the completed ring.
+
+*Needs:* §§1.0, 1.3, 2.5, 3.2, 3.4.1.
+
 ### 3.7 Dyadic derived descent
 
 For `p=2` put `K′=K(μ₄), Q=Gal(K′/K)`, of order one or two. Construct dyadic derived Herr descent for T as the total
@@ -1629,8 +1701,7 @@ Hochschild–Serre. The construction may be unbounded before the Galois comparis
 two-term averaging construction. Prove compatibility with the cofinal `K′` cyclotomic tower and corestriction.
 Sources: §0.6 and its continuous Hochschild–Serre comparison, CC-1999 §II.1–§II.3, pp.11–15, and KPX's torsion
 convention in §2.3, pp.20–21.
-*Needs:* §0.6 coherent finite-quotient descent; §§3.1–3.4 signed complexes and action homotopies; §3.6
-period resolution before finite-quotient descent.
+*Needs:* §0.6 coherent finite-quotient descent; §§3.1–3.4 signed complexes and action homotopies; §3.4.1’s Frobenius resolution over the torsion-free subtower.
 
 **API.**
 
@@ -2004,8 +2075,9 @@ model `g(m⊗λ)=gm⊗[ḡ]⁻¹λ`; `id⊗ι` identifies the opposite conventio
 This is the specialization interface for SelmerIwasawaCohomology §§3.1–3.2. The analytic Banach coefficient
 extension uses the strict completed cochain comparisons of §3.6 and the weight exhaustion of §2.8; it is not
 obtained by declaring all affinoid Banach spaces compact.
-*Needs:* §0.6 arithmetic cochains; DerivedModuleAlgebra §§1.T.1 and 1.1 inverse limits; ProfiniteCohomology
-Shapiro; §3.6 strict completed cochain comparison; §2.8 weight discs.
+*Needs:* §0.6 arithmetic cochains; DerivedModuleAlgebra §1.1 and Tau Ceti's module towers
+(`TauCeti.ModuleTower`, `TauCeti.ModuleTower.derivedLimit`) for inverse limits; ProfiniteCohomology Shapiro;
+§3.6 strict completed cochain comparison; §2.8 weight discs.
 
 **API.**
 
@@ -2026,6 +2098,7 @@ Shapiro; §3.6 strict completed cochain comparison; §2.8 weight discs.
 
 ### 5.1 Integral comparison with the independent tower
 
+For the tower comparison and the compactness and finiteness arguments below, take finite `K/ℚ_p`.
 Let `T` be a finite p-primary `G_K` module or a `G_K`-stable finite free `O_E` lattice. Write
 `K_n=K(μ_{p^n})`, allowing a cofinal subsequence and repeated initial fields. Construct
 the integral Iwasawa comparison for T between the independent `Rlim_n RΓ(K_n,T)` of §5.0, whose transition maps are
@@ -2073,6 +2146,17 @@ integral and dyadic descent.
   not the identity transition.
 - At `p=2`, passing to the `μ₄` cofinal tower agrees with the original derived descent, retaining the `C₂`
   cohomology before rationalization.
+
+**Size of the ψ-cokernel over a perfect residue field.** For general `K`, prove that
+`D(T)/(ψ−1)D(T)` is a `ℤ_p`-linear quotient of a finite free `𝒪_K`-module.
+After inverting `p` this gives a `ℚ_p`-linear quotient of a finite-dimensional
+`K`-vector space. Use the finite Laurent-strip argument of Cherbonnier–Colmez,
+§I.7, Lemmas I.7.2–I.7.3, for the reduction modulo `p`, with the finite extension
+of residue constants in the cyclotomic norm field. Lift the strip bound through
+the `p`-power quotients, proving the convergence or separation needed to obtain
+an actual surjection on the integral cokernel. The comparison of quotients uses
+the `ℤ_p`-linear map since `ψ` acts semilinearly on the residue constants.
+*Needs:* §§1.0, 2.5.
 
 ### 5.2 Functoriality and finite characters
 
@@ -2272,9 +2356,9 @@ double vanishing; §4.4 finite ψ cokernel.
 
 ### 5.6a De Rham differential-equation realization
 
-For a finite-dimensional de Rham E-representation V of G_K, use the supplied embedded lattice
+For a p-adic field `K` and a finite-dimensional de Rham E-representation V of G_K, use the supplied embedded lattice
 `N_dR(V) ⊂ D_rig(V)[1/t]` and its sufficiently deep localizations
-`K_n[[t]]⊗_K D_dR(V)`, retaining all coefficient and embedding factors. This is the unfiltered de Rham
+`K_n[[t]]⊗_K D_dR(V)`, retaining its coefficient action and the embedding factors when the base is finite. This is the unfiltered de Rham
 lattice; the filtered lattice determining D_rig(V) is different. The supplied connection, rank,
 t-localization equality, tensor, dual and arbitrary-weight twist laws use this actual inclusion.
 For a compatible radius model in §1.2, take the supplied radius lattice
@@ -2282,7 +2366,7 @@ For a compatible radius model in §1.2, take the supplied radius lattice
 and every sufficiently deep cyclotomic localization. For the all-level criterion, use these specializations directly and compare their
 intersections with D_rig(V) inside the same ambient module. No horizontal basis is chosen.
 Sources: Berger-diffeq Theorem 5.10; Berger-intro §IV.4.1, pp.29–30; Colmez-GL2 §VI.4 and §§VIII.1–VIII.2.
-*Needs:* NoncommutativeAndEquivariantIwasawa §F.6 stage 3; §1.2 radius models and their restriction maps;
+*Needs:* NoncommutativeAndEquivariantIwasawa §F.6.3; §1.2 radius models and their restriction maps;
 PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 de Rham periods and invariant functor.
 
 **API.**
@@ -2313,7 +2397,7 @@ PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 de Rham periods 
 
 ### 5.7 The local exponential and the all-level image condition
 
-Reexport NoncommutativeAndEquivariantIwasawa §F.6's period-boundary package for every finite `K/ℚ_p`,
+Use NoncommutativeAndEquivariantIwasawa §F.6’s period-boundary package for every p-adic field `K`,
 finite coefficient field `E/ℚ_p` and finite-dimensional continuous E-representation `V` of `G_K`.
 Use its fundamental, pullback and companion sequences, their continuous nonequivariant sections and
 tensor-cochain long exact sequences on the period topologies of PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
@@ -2406,7 +2490,7 @@ checks both `ψ` cokernels separately before its annular generation consequence.
 
 ### 6.0 Wach modules and filtered crystalline reduction
 
-For finite unramified `F/ℚ_p`, a crystalline E-representation `V` and a `G_F`-stable `O_E` lattice `T`,
+For `F=W(k)[1/p]` with `k` perfect, a crystalline E-representation `V` and a `G_F`-stable `O_E` lattice `T`,
 construct the rational N_F(V) and the embedded integral lattice
 N_F(T)=N_F(V)∩D(T) inside the positive period realization. Fix a bounded weight
 interval and twist to the positive convention. Impose finite freeness over `E⊗B_F^+` rationally and
@@ -2448,7 +2532,7 @@ periods and invariant functor.
 
 ### 6.1 Unramified base and coefficient change
 
-Let `F/ℚ_p` be finite unramified, `V` crystalline over `F` with a `G_F`-stable finite `O_E` lattice `T`, and
+Let `F=W(k)[1/p]` with `k` perfect, `V` crystalline over `F` with a `G_F`-stable finite `O_E` lattice `T`, and
 `F′/F` finite unramified. Construct the unramified Wach comparison as the canonical comparison
 `A_{F′}^+⊗_{A_F^+}N_F(T) ≅ N_{F′}(T|G_{F′})`, with the corresponding rational comparison. Prove its embedding
 into the period realization, `Γ` and `φ` compatibility, transitivity, tensor/twist compatibility and
@@ -2871,8 +2955,8 @@ rather than the full fiber product, is the blowup of the extended ideal: both ar
 open chart in the localization by `f_i`. Source: the construction used in KPX Corollary 6.3.6, pp.67–68, with
 this qualification on its base-change language; the Rees-chart proof and its universal property supply the
 geometric carrier needed there.
-*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §§8.1
-and 8.4 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
+*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §8.1
+and AdicSpacesPartIII §R3.7 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
 algebras and projective charts.
 
 For `φ:C→D` between locally free coherent sheaves, assume its cokernel has constant generic rank `r` on `X`.
@@ -2887,8 +2971,8 @@ invertible non-zero-divisor generator of `Fitt_r` force the image to be free, by
 maximal nonzero minor. The unrestricted further-pullback assertion in KPX Corollary 6.3.6(1), p.67, requires
 this qualification, as the dual-number example below shows. The generic-rank criterion and free-summand shift
 use the native Fitting ideal API; no new Fitting-ideal carrier is defined.
-*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §§8.1
-and 8.4 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
+*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §8.1
+and AdicSpacesPartIII §R3.7 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
 algebras and projective charts.
 
 For a bounded-above locally free complex with constant generic ranks of its cohomology and cokernels,
@@ -2900,8 +2984,8 @@ unrestricted ordinary fiber-product assertion is false. Every step is a modifica
 componentwise dominant over the preceding step; hence the non-zero-divisor condition just established
 preserves the flat images already obtained. In the bounded `[0,2]` situation the finite sequence makes `H⁰`
 locally free and `H¹,H²` of Tor dimension at most one. Include the corresponding `M/t_σ` complexes from §7.1.
-*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §§8.1
-and 8.4 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
+*Needs:* TauCeti.fittingIdeal and its pinned base-change and fiber-rank laws; RigidAnalyticGeometry §8.1
+and AdicSpacesPartIII §R3.7 relative analytification and proper GAGA; §7.1 embedding-period quotient complexes; native Rees
 algebras and projective charts.
 
 
@@ -3074,10 +3158,10 @@ module `ψ`, the explicit signed comparison and its homotopy, integral and affin
 Iwasawa cohomology, specialized Wach coordinates, and relative character classification and triangulation.
 
 The underlying completed fields, Fontaine period carriers, their natural topologies and fundamental period
-identity come from PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. NoncommutativeAndEquivariantIwasawa §F.6 stages 1–3 supply the
+identity come from PadicPeriodRings §§0.4–0.6, 1.1–1.9, 2.1–2.8, 3.1–3.3, 4.1–4.3, 5.1–5.6, 6.1–6.3, 7.1–7.4. NoncommutativeAndEquivariantIwasawa §§F.6.1–F.6.3 supply the
 cyclotomic norm field, field period and Robba rings, integral étale equivalence, field overconvergence and
 radius models, saturated slope filtration and embedded de Rham differential lattice. These are used directly
-on their common finite-K/E domain. Section 1.0 adds finite coefficient-algebra actions; §1.0b adds perfect
+on the general p-adic base with finite coefficient extensions for the field realization. Section 1.0 adds finite coefficient-algebra actions; §1.0b adds perfect
 uniform Banach bases and the pure local-system dictionary, using the supplied field filtration with negated
 KPX slope labels. Sections 1.1–1.6 add relative coefficients, integral intersections, arbitrary-module radius
 models and equivariant sheaf comparisons. Field Herr comparison and Wach modules are §§3.4a and 6.0.
@@ -3225,10 +3309,10 @@ normal subgroup with its coherent quotient action and compact coefficient limit.
 finite-`O_E`/E specializations directly and constructs the finite-quotient descent compact finite descent. The period-coefficient acyclicity and Herr
 comparisons remain the targets of §3.6.
 
-NoncommutativeAndEquivariantIwasawa §F.6 stage 1 supplies the cyclotomic norm field, its Galois and finite
+NoncommutativeAndEquivariantIwasawa §F.6.1 supplies the cyclotomic norm field, its Galois and finite
 extension equivalences, Cohen and field Robba rings, their annular restrictions and commuting Frobenius and
 cyclotomic actions, integral étale unit/counit and reduction, exact tensor realization, overconvergence and
-compatible radius models for every finite K and E. Stage 2 supplies the saturated field slope filtration and
+compatible radius models for every p-adic field K and finite coefficient extension E. Stage 2 supplies the saturated field slope filtration and
 bounded descent of pure modules. Use its valuation-positive degree normalized by v_p(p)=1; the KPX degree
 and slope here are their negatives, on the same submodules. Stage 3 supplies the embedded differential
 lattice inside the localized realization, its unfiltered cyclotomic localizations, connection, φ, Γ,
@@ -3297,6 +3381,9 @@ reported claim.
 - **KL-families** — Kedlaya and Liu, *On families of φ,Γ-modules*, Algebra & Number Theory 4 (2010),
   943–967, [publisher PDF](https://msp.org/ant/2010/4-7/ant-v4-n7-p06-s.pdf), especially §§3–5. The original
   relative realization is distinguished from a converse effectivity statement with smallness hypotheses.
+- **Herr** — Laurent Herr, [Sur la cohomologie galoisienne des corps p-adiques](https://smf.emath.fr/system/files/2017-08/smf_bull_126_563-600.pdf), Bull. Soc. Math. France 126 (1998), 563–600, Introduction and Theorem 2.1.
+- **Loeffler–Zerbes** — David Loeffler and Sarah Livia Zerbes, [Ultra-Kolyvagin systems and non-ordinary Selmer groups](https://arxiv.org/abs/2511.08793), §2.2, Propositions 2.3 and 2.5.
+
 - **CC-1998** — Frédéric Cherbonnier and Pierre Colmez, *Représentations p-adiques surconvergentes*,
   Inventiones Mathematicae 133 (1998), 581–611, [author
   manuscript](https://webusers.imj-prg.fr/~pierre.colmez/CCinv.pdf), §§III.2–III.5, numbered manuscript
