@@ -62,12 +62,13 @@ Bianchini and Bressan (2005), Kawashima (1983), Shizuta and Kawashima (1985), Ma
   in one dimension `u_x = ∂ₓu`, `u_t = ∂ₜu`.
 - **States.** States lie in an open set `U ⊆ ℝᵐ`. Prose writes `ℝᵐ` with the Euclidean inner product
   `a · b`; `Suggested.lean` uses a real normed space `E` of states in Layer 1, §2.4 and §6.3,
-  `EuclideanSpace ℝ (Fin 2)` in §2.3, the Riemann invariants `w, z : ℝ → ℝ → ℝ` in Layer 3, scalar
-  states in `ℝ` in §§4.3, 8.1–8.2, 10.5 and 11.2, `Fin m → ℝ` in Layers 5–7 and 9, `Fin N → ℝ` with
-  matrices in §§10.1–10.2, and `EuclideanSpace ℝ (Fin 1)` with the Sobolev norms of
-  CompressibleEulerEquations §4.1 in §11.4. FiniteVolumeSchemesAndHyperbolicSystems works on
-  `Fin m → ℝ` with the sup norm; the two norms are equivalent, and every statement cited from it
-  holds in either norm, with constants multiplied by at most `√m`.
+  `EuclideanSpace ℝ (Fin 2)` in §2.3, the Riemann invariants `w, z : ℝ → ℝ → ℝ` in §§3.1 and 3.3,
+  scalar states in `ℝ` in §§4.3, 8.1–8.2, 10.5 and 11.2, `Fin m → ℝ` in §3.2, Layers 5–7 and 9,
+  `Fin N → ℝ` with matrices in §10.2, and `EuclideanSpace ℝ (Fin 3)` and `EuclideanSpace ℝ (Fin 1)`
+  with the Sobolev norms of CompressibleEulerEquations §4.1 in §§10.4 and 11.4.
+  FiniteVolumeSchemesAndHyperbolicSystems works on `Fin m → ℝ` with the sup norm; the two norms are
+  equivalent, and every statement cited from it holds in either norm, with constants multiplied by
+  at most `√m`.
 - **Fluxes.** A flux is a family `f = (f₁, …, fₙ)` of maps `U → ℝᵐ`, smooth (`C^∞`) unless a section
   says otherwise, with Jacobians `Dfⱼ(u)`; for `n = 1` it is one map `f` with Jacobian `Df(u)`. The
   system is `∂ₜu + Σⱼ ∂ⱼfⱼ(u) = 0`. For a direction `ω ∈ ℝⁿ`, `A(u, ω) = Σⱼ ωⱼDfⱼ(u)`.
@@ -527,15 +528,18 @@ satisfy `∂_zh = ∂_zλ/(λ − μ)` and `∂_wk = ∂_wμ/(μ − λ)`, and p
   write `′` for `∂ₜ + λ∂ₓ`; then `z′ = (λ − μ)z_x`, so `∂_zλ z_x = h′` because `w′ = 0`, and
   `ρ = e^{h}w_x` satisfies `ρ′ = −e^{−h}∂_wλ ρ²`. Hence `(1/ρ)′ ≥ β`, and `1/ρ`, negative at
   `t = 0`, would reach `0` by the stated time (Lax 1964).
-- **Global existence.** If `λ` and `μ` are smooth on `O`, `w₀′ ≥ 0` and `z₀′ ≥ 0`, and
-  `(w₀, z₀) − (w̄, z̄) ∈ H²` for a constant state `(w̄, z̄) ∈ R`, the solution of
-  CompressibleEulerEquations §7.1 is global, with `‖w_x(t)‖_∞ ≤ e^{max_R h − min_R h}‖w₀′‖_∞` and
+- **Local theory.** For `C¹` data with values in `R` and bounded, uniformly continuous derivatives,
+  there is a unique classical solution on `[0, T) × ℝ` for some `T > 0`, and the maximal one is
+  global unless `‖w_x(t)‖_∞ + ‖z_x(t)‖_∞` is unbounded on `[0, T)`. Route: a contraction for small
+  `T` on the pairs of characteristic families `ẋ = λ`, `ẋ = μ`, along which `w` and `z` are
+  constant; `w_x` and `z_x` obey the Riccati equations of the blow-up bullet.
+- **Global existence.** If moreover `w₀′ ≥ 0` and `z₀′ ≥ 0`, the solution of the local theory is
+  global, with `‖w_x(t)‖_∞ ≤ e^{max_R h − min_R h}‖w₀′‖_∞` and
   the same for `z_x` with `k`. Route: `ρ ≥ 0` is nonincreasing along characteristics, so the
-  gradient bound holds (`deriv_le_of_monotone`), and the continuation criterion of
-  CompressibleEulerEquations §7.1 extends the solution to every time.
-- So, for smooth `λ` and `μ`, classical solutions with such data exist for all time exactly when
-  `w₀` and `z₀` are
-  nondecreasing.
+  gradient bound holds (`deriv_le_of_monotone`), and the continuation clause of the local theory
+  extends the solution to every time.
+- So classical solutions with data as in the local theory exist for all time exactly when `w₀` and
+  `z₀` are nondecreasing.
 
 **Checks.**
 - Decoupled fields `λ = w`, `μ = z + 10` on a rectangle where `w < z + 10`: `h = k = 0`, `β = 1`,
@@ -549,7 +553,7 @@ satisfy `∂_zh = ∂_zλ/(λ − μ)` and `∂_wk = ∂_wμ/(μ − λ)`, and p
 - Negative control (genuine nonlinearity): for a linear system with constant speeds, `λ = −1`,
   `μ = 1`, every `C¹` datum gives a global classical solution, whatever the sign of `w₀′`.
 
-*Needs:* §2.1; CompressibleEulerEquations §7.1.
+*Needs:* §2.1; CompressibleEulerEquations §7.1; Mathlib `ContractingWith.fixedPoint`.
 
 ### 3.2 John's theorem
 
@@ -558,8 +562,9 @@ small `ε > 0` let `T_ε` be the maximal time of the classical solution with dat
 
 - **Lower bound.** There are `c > 0` and `ε₀ > 0`, depending on `f`, `ū` and `φ`, with `T_ε ≥ c/ε`
   for `ε ≤ ε₀`.
-- **Upper bound, all fields genuinely nonlinear** (John 1974). If every field is genuinely nonlinear
-  near `ū`, there is `C` with `T_ε ≤ C/ε` for `ε ≤ ε₀`.
+- **Upper bound, all fields genuinely nonlinear** (John 1974; `lifespan_le_of_genuinelyNonlinear`,
+  whose Lean form bounds every classical solution (`IsClassicalSolution`) with that datum). If every
+  field is genuinely nonlinear near `ū`, there is `C` with `T_ε ≤ C/ε` for `ε ≤ ε₀`.
 - **Upper bound, one field** (Liu 1979). If every field is genuinely nonlinear or linearly
   degenerate near `ū`, the field `k` is genuinely nonlinear and
   `l_k(ū) · φ` is not identically `0`, then `T_ε ≤ C/ε` for `ε ≤ ε₀`.
@@ -578,7 +583,7 @@ term makes `α_k` infinite by time `C/ε`.
   `max(−ψ′) > 0` because a nonzero `ψ` of compact support decreases somewhere.
 - Negative control (genuine nonlinearity): for a linear system, `T_ε = ∞` for every `φ`.
 
-*Needs:* §3.1; CompressibleEulerEquations §7.1.
+*Needs:* §3.1; CompressibleEulerEquations §7.1; FiniteVolumeSchemesAndHyperbolicSystems §8.2.
 
 ### 3.3 Linear degeneracy
 
@@ -609,7 +614,8 @@ term makes `α_k` infinite by time `C/ε`.
 
 ### Dependencies
 
-Layer 2; CompressibleEulerEquations §7.1.
+Layer 2; CompressibleEulerEquations §7.1; FiniteVolumeSchemesAndHyperbolicSystems §8.2; Mathlib's
+contraction mapping theorem.
 
 ## Layer 4: generalized characteristics
 
@@ -1295,7 +1301,7 @@ on `ℝⁿ`, with `Fⱼ`, `B_{jl}` smooth on an open set of states.
 ### 10.1 Symmetric hyperbolic–parabolic systems
 
 A system in the variables `w`, `A⁰(w)∂ₜw + Σⱼ Aʲ(w)∂ⱼw = Σ_{j,l} ∂ⱼ(B̃_{jl}(w)∂_lw) + g(w, ∂w)`, is
-*symmetric hyperbolic–parabolic* (`IsSymmetricHyperbolicParabolic`) if `A⁰` is symmetric positive
+*symmetric hyperbolic–parabolic* if `A⁰` is symmetric positive
 definite, every `Aʲ` is symmetric, `B̃_{jl}ᵀ = B̃_{lj}`, `B̃(w, ω) = Σ B̃_{jl}(w)ω_jω_l` is positive
 semidefinite for `ω ∈ ℝⁿ`, with a kernel independent of `w` and of `ω ≠ 0`, and `g` is quadratic in
 `∂w`.
@@ -1369,8 +1375,8 @@ satisfy (SK), and let `s ≥ ⌊n/2⌋ + 2`.
 - **Global small solutions.** There is `δ > 0` such that for
   `‖w₀ − w̄‖_{Hˢ} ≤ δ` the solution is global, with
   `‖w(t) − w̄‖²_{Hˢ} + ∫₀^t (‖∂ₓw₁(τ)‖²_{H^{s−1}} + ‖∂ₓw₂(τ)‖²_{Hˢ}) dτ ≤ C‖w₀ − w̄‖²_{Hˢ}`. If
-  moreover `n ≥ 3` and `w₀ − w̄ ∈ L¹`, then
-  `‖w(t) − w̄‖_{L²} ≤ C(1 + t)^{−n/4}(‖w₀ − w̄‖_{Hˢ} + ‖w₀ − w̄‖_{L¹})`.
+  moreover `n ≥ 3` and `‖w₀ − w̄‖_{H^{s+1}} + ‖w₀ − w̄‖_{L¹} ≤ δ`, then
+  `‖w(t) − w̄‖_{L²} ≤ C(1 + t)^{−n/4}(‖w₀ − w̄‖_{H^{s+1}} + ‖w₀ − w̄‖_{L¹})`.
 
 Route: energy estimates in `Hˢ` with the entropy dissipation of §10.1, the compensating matrix of
 §10.2 for the dissipation of `∂ₓw₁`, and a continuation argument; the rate by Duhamel's formula with
@@ -1398,18 +1404,19 @@ On `ℝ³`, for density `ρ > 0`, velocity `v` and temperature `θ > 0`:
 with `p = Rρθ`, `e = c_vθ`, constants `R, c_v > 0`, viscosities `μ > 0`, `2μ + 3λ ≥ 0`, and heat
 conductivity `κ > 0`.
 
-- **Matsumura–Nishida.** For constants `ρ̄, θ̄ > 0` there is `δ > 0` such that
-  data with `‖(ρ₀ − ρ̄, v₀, θ₀ − θ̄)‖_{H³} ≤ δ` have a unique global solution with
-  `(ρ − ρ̄, v, θ − θ̄) ∈ C([0, ∞); H³)`; if moreover the data lie in `L¹`, the `L²` norm of
+- **Matsumura–Nishida** (`exists_global_navierStokesFourier` for existence, with classical
+  solutions `IsNSFSolution` and smooth data in every `Hᵏ`). For constants `ρ̄, θ̄ > 0` there is
+  `δ > 0` such that data with `‖(ρ₀ − ρ̄, v₀, θ₀ − θ̄)‖_{H³} ≤ δ` have a unique global solution with
+  `(ρ − ρ̄, v, θ − θ̄) ∈ C([0, ∞); H³)`; if moreover they are small in `H⁴ ∩ L¹`, the `L²` norm of
   `(ρ − ρ̄, v, θ − θ̄)(t)` is at most `C(1 + t)^{−3/4}`. Route: for classical solutions with
   `ρ, θ > 0` the system is equivalent to `ρ_t + v · ∇ρ + ρ div v = 0`,
   `ρ(v_t + v · ∇v) + ∇p = μΔv + (μ + λ)∇div v`, `ρc_v(θ_t + v · ∇θ) + p div v = κΔθ + Φ(∇v)` with
-  `Φ` the viscous dissipation, quadratic in `∇v`; multiplying the three equations by `Rθ/ρ`, `1` and
-  `1/θ` gives, in `w = (ρ, v, θ)`, a symmetric hyperbolic–parabolic system with
+  `Φ = (μ/2)Σᵢⱼ(∂ᵢvⱼ + ∂ⱼvᵢ)² + λ(div v)²` the viscous dissipation; multiplying the three equations
+  by `Rθ/ρ`, `1` and `1/θ` gives, in `w = (ρ, v, θ)`, a symmetric hyperbolic–parabolic system with
   `A⁰ = diag(Rθ/ρ, ρI₃, ρc_v/θ)`, block diagonal along `w₁ = ρ`, `w₂ = (v, θ)`, with `B̃(w, ω)`
   positive definite on the second block for `ω ≠ 0` and `g` quadratic in `∂w`; it satisfies (SK) at
-  the constant state, and §10.3 applies with `n = 3`, `s = 3`; its global bullet gives the rate
-  for data in `L¹` (global existence: Matsumura and Nishida 1980).
+  the constant state, and §10.3 applies with `n = 3`, `s = 3`; its global bullet gives the rate for
+  data small in `H⁴ ∩ L¹` (global existence: Matsumura and Nishida 1980).
 
 **Checks.**
 - The linearization at `(ρ̄, 0, θ̄)` splits into a vorticity part, `ω_t = (μ/ρ̄)Δω`, and an
@@ -1419,7 +1426,7 @@ conductivity `κ > 0`.
   on `x₁` only and so are not in `H³(ℝ³)`, blow up (§3.2, Liu's form, for the genuinely nonlinear
   acoustic fields): a control on the mechanism, not a counterexample to the statement.
 
-*Needs:* §10.3; CompressibleEulerEquations §1.3.
+*Needs:* §10.3; CompressibleEulerEquations §§1.3, 4.1; Tau Ceti `TauCeti.HasWeakLineDerivOn`.
 
 ### 10.5 Viscous profiles
 
@@ -1456,7 +1463,8 @@ A *viscous profile* for a jump from `u_L` to `u_R` with speed `s` is a `C²` fun
 ### Dependencies
 
 Layers 1, 2 and 8; CompressibleEulerEquations §§1.2, 1.3, 4.1, 4.3, 7.1;
-FiniteVolumeSchemesAndHyperbolicSystems §8.2; HamiltonJacobiAndConservationLaws §6.3.
+FiniteVolumeSchemesAndHyperbolicSystems §8.2; HamiltonJacobiAndConservationLaws §6.3; Tau Ceti's
+weak line derivatives.
 
 ## Layer 11: balance laws and relaxation
 
@@ -1510,9 +1518,9 @@ with `a > 0` and `ε > 0`; its frozen speeds are `±√a` and its equilibrium ma
 - **Entropy and subcharacteristic speeds.** For a relaxation system
   `U_t + F(U)_x = Q(U)/ε` with `U = (u, v) ∈ ℝ^{m−1} × ℝ`, `Q = (0, q)`, `∂_vq < 0`, equilibrium
   manifold `v = h(u)` and a strictly convex entropy `η` with `∇η · Q ≤ 0`, equal to `0` exactly at
-  equilibrium, the speeds `μ₁ ≤ … ≤ μ_{m−1}` of the equilibrium system `u_t + F_u(u, h(u))_x = 0`
-  interlace the frozen speeds: `λ_k ≤ μ_k ≤ λ_{k+1}` at equilibrium states (Chen, Levermore and Liu
-  1994).
+  equilibrium, the speeds `μ₁ ≤ … ≤ μ_{m−1}` of the equilibrium system `u_t + G(u)_x = 0`, `G(u)`
+  the first `m − 1` components of `F(u, h(u))`, interlace the frozen speeds: `λ_k ≤ μ_k ≤ λ_{k+1}`
+  at equilibrium states (Chen, Levermore and Liu 1994).
 
 **Checks.**
 - The root of the linear stability bullet: substituting `ν = ν₀ + εν₁`, the order `1` gives
@@ -1679,7 +1687,8 @@ named below.
   7.4, 8.2, 9.3.
 - §8.2: `IsStrictlyHyperbolicOn`, `IsGenuinelyNonlinearOn`, `IsLinearlyDegenerateOn`, `IsLaxShock`,
   `IsContact`, `IsRarefactionFan`, `IsElementaryWave`, `IsRiemannFan`, and fans are weak solutions;
-  consumed in the Conventions and §§2.2, 4.2, 5.1, 5.3–5.5, 6.1, 6.3, 7.1–7.4, 8.3, 9.2, 9.3, 10.5.
+  consumed in the Conventions and §§2.2, 3.2, 4.2, 5.1, 5.3–5.5, 6.1, 6.3, 7.1–7.4, 8.3, 9.2, 9.3,
+  10.5.
 - §8.3: Hugoniot curves with `H′(0) = r_k(a)` and the Lax condition for `ε < 0`, consumed in §§2.2,
   6.3, 8.1.
 - §8.4: wave curves, `C¹` in `(ε, a)`, consumed in §§5.1, 8.3.
@@ -1719,7 +1728,7 @@ below.
 - §1.3: the full Euler system, consumed in §10.4.
 - §2.1: `QuasilinearSystem` and the symmetrisation bullet, consumed in §1.2.
 - §4.1: the spaces `Hᵏ_Λ`, with `Λ = 0` for `Hᵏ(ℝⁿ)`, and `IsWeakDerivFamily`, `sobolevNormSq`,
-  `sobolevNormSqVec`, `IsContinuousIn`, consumed in the Conventions and §§10.3, 11.4.
+  `sobolevNormSqVec`, `IsContinuousIn`, consumed in the Conventions and §§10.3, 10.4, 11.4.
 - §4.3: Moser estimates, consumed in §10.3.
 - §7.1: `QuasilinearSystem.localWellPosedness` and the continuation criterion
   `QuasilinearSystem.exists_extension_of_lintegral_lt_top`, consumed in §§3.1–3.3, 10.3, 11.1.
@@ -1743,7 +1752,8 @@ At the pinned revision `f98bd9c`; `Suggested.lean` imports the modules named bel
   `TauCeti.lintegral_enorm_comp_add_sub_le_mul_totalVariationOn`
   (`TauCeti/Analysis/BoundedVariation/`): the first consumed in §§5.5, 9.3, 11.3, the second in
   §5.5.
-- `TauCeti.HasWeakLineDerivOn` (`TauCeti/Analysis/Sobolev/WeakDeriv/Basic.lean`), consumed in §11.4.
+- `TauCeti.HasWeakLineDerivOn` (`TauCeti/Analysis/Sobolev/WeakDeriv/Basic.lean`), consumed in
+  §§10.4, 11.4.
 - `TauCeti.heatKernel` and `TauCeti.norm_heatKernel_convolution_le`
   (`TauCeti/Analysis/PDE/HeatKernel/`), consumed in §9.1.
 
@@ -1758,7 +1768,8 @@ At the pinned revision `9a422c5`.
   `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`,
   `norm_le_gronwallBound_of_norm_deriv_right_le`, consumed in §§1.3, 1.4, 2.4.
 - `StrongConvexOn`, consumed in §1.4.
-- `ContractingWith.fixedPoint`, `intervalIntegral.integral_hasDerivAt_right`, consumed in §2.3.
+- `ContractingWith.fixedPoint`, `intervalIntegral.integral_hasDerivAt_right`, consumed in §§2.3,
+  3.1.
 - `Matrix.IsDiag`, `Matrix.PosDef`, `Matrix.IsHermitian`, consumed in §§2.4, 10.2.
 - `LipschitzWith`, `BoundedContinuousFunction.arzela_ascoli`, `LowerSemicontinuous`,
   `UpperSemicontinuous`, consumed in §4.1.

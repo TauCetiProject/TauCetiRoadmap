@@ -18,22 +18,23 @@ This file states headlines of `README.md` against the pinned Mathlib and Tau Cet
 proofs and the definitions they need. These are suggested forms; the README's other statements are
 targets of the same standing, stated in prose. Stated in the README only, among others: the
 Hugoniot locus and the p-system Riemann problem in the large (§2.2), Lax's entropies (§2.3), the
-weak and semilinear invariance of §2.4, global existence for monotone data (§3.1), John's and
-Liu's lifespan bounds (§3.2), the strengths of waves and Glimm's functional (§§5.1–5.2, 5.4),
+weak and semilinear invariance of §2.4, the local theory and global existence of §3.1, the lower
+bound and Liu's upper bound of §3.2, the strengths of waves and Glimm's functional (§§5.1–5.2, 5.4),
 Glimm limits as entropy solutions (§6.3), Liu's construction and the composite wave curves (§8.3),
-the semigroups `S` and `S^v` (§§7.3, 9.3), the Chen–Levermore–Liu interlacing (§11.2), and the
-`Hˢ` theorems of §§10.3–10.4 and 11.1 (Kawashima, Matsumura–Nishida, Hanouzet–Natalini–Yong),
-statable with the Sobolev definitions copied for §11.4, of which the damped p-system is the
-representative, and Natalini's theorem (§11.3).
+the semigroups `S` and `S^v` (§§7.3, 9.3), the Chen–Levermore–Liu interlacing (§11.2), the `Hˢ`
+theorems of §§10.3 and 11.1 (Kawashima, Hanouzet–Natalini–Yong) and the uniqueness and decay of
+§10.4, statable with the Sobolev definitions copied for §§10.4 and 11.4, and Natalini's theorem
+(§11.3), which needs a notion of solution of the Jin–Xin system that this file does not define.
 Some theorems are narrower than their README sections; their docstrings say how.
 
 Conventions (README, Conventions). Time comes first: a space-time function is `u : ℝ → ℝ → E`,
 `u t x`. Layer 1, §2.4 and §6.3 work in a real normed space `E` of states; §2.3 uses
-`EuclideanSpace ℝ (Fin 2)`; Layer 3 uses the Riemann invariants `w, z : ℝ → ℝ → ℝ` and §§4.3,
-8.1–8.2, 10.5 and 11.2 scalar states in `ℝ`; Layers 5–7 and 9 use `Fin m → ℝ`, the carrier of
+`EuclideanSpace ℝ (Fin 2)`; §§3.1 and 3.3 use the Riemann invariants `w, z : ℝ → ℝ → ℝ` and §§4.3,
+8.1–8.2, 10.5 and 11.2 scalar states in `ℝ`; §3.2, Layers 5–7 and 9 use `Fin m → ℝ`, the carrier of
 the definitions of FiniteVolumeSchemesAndHyperbolicSystems, whose families are indexed by
-`Fin m`; §10.2 uses `Fin N → ℝ` with matrices `Matrix (Fin N) (Fin N) ℝ`; §11.4 uses
-`EuclideanSpace ℝ (Fin 1)` with the Sobolev norms of CompressibleEulerEquations §4.1. Variations are
+`Fin m`; §10.2 uses `Fin N → ℝ` with matrices `Matrix (Fin N) (Fin N) ℝ`; §§10.4 and 11.4 use
+`EuclideanSpace ℝ (Fin 3)` and `EuclideanSpace ℝ (Fin 1)` with the Sobolev norms of
+CompressibleEulerEquations §4.1. Variations are
 Mathlib's `eVariationOn` in `ℝ≥0∞`, and `L¹` distances are lower Lebesgue integrals `∫⁻` of `‖·‖ₑ`.
 
 `IsWeakConservationLaw`, `riemannData` and the definitions of §§8.2 and Layer 9 of the roadmap
@@ -346,8 +347,7 @@ theorem lifespan_le_of_deriv_neg {lam mu h : ℝ → ℝ → ℝ} {O : Set (ℝ 
 
 /-- 3.1 **The gradient bound for nondecreasing data.** If `w₀` is nondecreasing and the first
 field is genuinely nonlinear on `R`, then `0 ≤ w_x ≤ e^{max h − min h} sup |w₀′|`; with the same
-bound for `z` and the continuation criterion of CompressibleEulerEquations §7.1 this gives global
-solutions. -/
+bound for `z` and the local theory of §3.1 this gives global solutions. -/
 theorem deriv_le_of_monotone {lam mu h : ℝ → ℝ → ℝ} {O : Set (ℝ × ℝ)} (hO : IsOpen O)
     {w₁ w₂ z₁ z₂ : ℝ} (hR : Icc w₁ w₂ ×ˢ Icc z₁ z₂ ⊆ O)
     (hlam : ContDiffOn ℝ 2 (Function.uncurry lam) O)
@@ -379,6 +379,25 @@ theorem abs_deriv_le_of_linDeg {lam mu h : ℝ → ℝ → ℝ} {O : Set (ℝ ×
     (hdata : ∀ x, (w 0 x, z 0 x) ∈ Icc w₁ w₂ ×ˢ Icc z₁ z₂) {C₀ : ℝ}
     (hC₀ : ∀ x, |deriv (w 0) x| ≤ C₀) :
     ∀ t ∈ Ioo 0 T, ∀ x, |deriv (w t) x| ≤ Real.exp (H₂ - H₁) * C₀ := by
+  sorry
+
+/-- 3.2 A **classical solution** on `[0, T) × ℝ` of `u_t + f(u)_x = 0` with values in `U`, as in
+Layer 3: `C¹`, with derivatives bounded on `(0, T'] × ℝ` for every `T' < T`. -/
+def IsClassicalSolution {m : ℕ} (f : (Fin m → ℝ) → Fin m → ℝ) (U : Set (Fin m → ℝ)) (T : ℝ)
+    (u : ℝ → ℝ → Fin m → ℝ) : Prop :=
+  ContDiffOn ℝ 1 (Function.uncurry u) (Ico 0 T ×ˢ univ) ∧ (∀ t ∈ Ico 0 T, ∀ x, u t x ∈ U) ∧
+  (∀ T' < T, ∃ C : ℝ, ∀ t ∈ Ioc 0 T', ∀ x, ‖fderiv ℝ (Function.uncurry u) (t, x)‖ ≤ C) ∧
+  ∀ t ∈ Ioo 0 T, ∀ x, deriv (fun s => u s x) t + fderiv ℝ f (u t x) (deriv (u t) x) = 0
+
+/-- 3.2 **John's upper bound.** If every field is genuinely nonlinear on `U ∋ ū`, a classical
+solution with datum `ū + εφ`, `φ ∈ C²_c` not `0`, lives at most until `C/ε` for small `ε`. -/
+theorem lifespan_le_of_genuinelyNonlinear {m : ℕ} {f : (Fin m → ℝ) → Fin m → ℝ}
+    {U : Set (Fin m → ℝ)} {lam : Fin m → (Fin m → ℝ) → ℝ} {r : Fin m → (Fin m → ℝ) → Fin m → ℝ}
+    (hf : ContDiffOn ℝ ∞ f U) (hyp : IsStrictlyHyperbolicOn f U lam r)
+    (hgnl : ∀ k, IsGenuinelyNonlinearOn lam r k U) {ū : Fin m → ℝ} (hū : ū ∈ U)
+    {φ : ℝ → Fin m → ℝ} (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) (hφ0 : φ ≠ 0) :
+    ∃ C ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε ∈ Ioc 0 ε₀, ∀ T u, IsClassicalSolution f U T u →
+      (∀ x, u 0 x = ū + ε • φ x) → T ≤ C / ε := by
   sorry
 
 end Breakdown
@@ -729,20 +748,6 @@ section HyperbolicParabolic
 
 variable {N n : ℕ}
 
-/-- 10.1 A system `A⁰(w)∂ₜw + Σⱼ Aʲ(w)∂ⱼw = Σ_{j,l} ∂ⱼ(B̃_{jl}(w)∂_lw) + g(w, ∂w)` is
-**symmetric hyperbolic–parabolic** on `O`: `A⁰` symmetric positive definite, every `Aʲ`
-symmetric, `B̃_{jl}ᵀ = B̃_{lj}`, `B̃(w, ω) = Σ B̃_{jl}(w)ω_jω_l` positive semidefinite, with a
-kernel independent of `w ∈ O` and of `ω ≠ 0`. The condition that `g` is quadratic in `∂w` concerns
-the lower-order term, which is not an argument here. -/
-def IsSymmetricHyperbolicParabolic (A0 : (Fin N → ℝ) → Matrix (Fin N) (Fin N) ℝ)
-    (A : Fin n → (Fin N → ℝ) → Matrix (Fin N) (Fin N) ℝ)
-    (B : Fin n → Fin n → (Fin N → ℝ) → Matrix (Fin N) (Fin N) ℝ) (O : Set (Fin N → ℝ)) : Prop :=
-  ∀ w ∈ O, (A0 w).PosDef ∧ (∀ j, (A j w).IsSymm) ∧ (∀ j l, (B j l w).transpose = B l j w) ∧
-    (∀ σ : Fin n → ℝ, (∑ j, ∑ l, (σ j * σ l) • B j l w).PosSemidef) ∧
-    ∀ w' ∈ O, ∀ σ σ' : Fin n → ℝ, σ ≠ 0 → σ' ≠ 0 →
-      LinearMap.ker (Matrix.toLin' (∑ j, ∑ l, (σ j * σ l) • B j l w)) =
-        LinearMap.ker (Matrix.toLin' (∑ j, ∑ l, (σ' j * σ' l) • B j l w'))
-
 /-- 10.2 **The Shizuta–Kawashima equivalence** (the first and third of the README's equivalent
 conditions). For `A⁰` positive definite,
 symmetric `Aʲ` and positive semidefinite `B(ω) = Σ ω_j ω_l B_{jl}`: no eigenvector of
@@ -788,7 +793,7 @@ theorem jinXin_dispersion_re_nonpos_iff {ε a b : ℝ} (hε : 0 < ε) (ha : 0 < 
 
 /-! ## §11.4: the damped p-system in `H²`, on the Sobolev norms of CompressibleEulerEquations -/
 
-section DampedPSystem
+section SobolevTargets
 
 local notation "𝔼" n:max => EuclideanSpace ℝ (Fin n)
 
@@ -817,6 +822,49 @@ def IsContinuousIn {V : Type*} [AddCommGroup V] (ν : (𝔼 n → V) → ℝ≥0
   (∀ t ∈ I, ν (fun x => U (t, x) - Ū) < ⊤) ∧
     ∀ t ∈ I, Tendsto (fun t' => ν (fun x => U (t', x) - U (t, x))) (𝓝[I] t) (𝓝 0)
 
+/-- The space derivative `∂ᵢ` of a space-time function, at `q = (t, x)`. -/
+noncomputable def spaceDeriv (g : ℝ × 𝔼 n → ℝ) (i : Fin n) (q : ℝ × 𝔼 n) : ℝ :=
+  fderiv ℝ (fun y => g (q.1, y)) q.2 (EuclideanSpace.single i 1)
+
+/-- The time derivative `∂ₜ` of a space-time function, at `q = (t, x)`. -/
+noncomputable def timeDeriv (g : ℝ × 𝔼 n → ℝ) (q : ℝ × 𝔼 n) : ℝ :=
+  deriv (fun s => g (s, q.2)) q.1
+
+/-- 10.4 A **classical solution** `(ρ, v, θ)` on `[0, ∞) × ℝ³` of the Navier–Stokes–Fourier system
+in the non-conservative form of the README's route: `C²` up to `t = 0`, with `ρ, θ > 0`. -/
+def IsNSFSolution (R cv μ lam κ : ℝ) (ρ₀ θ₀ : 𝔼 3 → ℝ) (v₀ : 𝔼 3 → Fin 3 → ℝ)
+    (ρ θ : ℝ × 𝔼 3 → ℝ) (v : ℝ × 𝔼 3 → Fin 3 → ℝ) : Prop :=
+  ContDiffOn ℝ 2 ρ (Ici 0 ×ˢ univ) ∧ ContDiffOn ℝ 2 θ (Ici 0 ×ˢ univ) ∧
+    ContDiffOn ℝ 2 v (Ici 0 ×ˢ univ) ∧
+    (∀ x, ρ (0, x) = ρ₀ x ∧ v (0, x) = v₀ x ∧ θ (0, x) = θ₀ x) ∧
+    ∀ q : ℝ × 𝔼 3, 0 ≤ q.1 → 0 < ρ q ∧ 0 < θ q ∧ (0 < q.1 →
+      let vi := fun (i : Fin 3) (q' : ℝ × 𝔼 3) => v q' i
+      let dv := fun q' => ∑ j, spaceDeriv (vi j) j q'
+      timeDeriv ρ q + ∑ j, v q j * spaceDeriv ρ j q + ρ q * dv q = 0 ∧
+      (∀ i, ρ q * (timeDeriv (vi i) q + ∑ j, v q j * spaceDeriv (vi i) j q) +
+          spaceDeriv (fun q' => R * ρ q' * θ q') i q =
+        μ * ∑ j, spaceDeriv (spaceDeriv (vi i) j) j q + (μ + lam) * spaceDeriv dv i q) ∧
+      ρ q * cv * (timeDeriv θ q + ∑ j, v q j * spaceDeriv θ j q) + R * ρ q * θ q * dv q =
+        κ * ∑ j, spaceDeriv (spaceDeriv θ j) j q +
+          μ / 2 * ∑ i, ∑ j, (spaceDeriv (vi j) i q + spaceDeriv (vi i) j q) ^ 2 + lam * dv q ^ 2)
+
+/-- 10.4 **Matsumura–Nishida**, existence for smooth data in every `Hᵏ`, small in `H³` (the README
+states it for data in `H³`, with uniqueness and the decay rate). -/
+theorem exists_global_navierStokesFourier {R cv μ lam κ : ℝ} (hR : 0 < R) (hcv : 0 < cv)
+    (hμ : 0 < μ) (hlam : 0 ≤ 2 * μ + 3 * lam) (hκ : 0 < κ) {ρbar θbar : ℝ} (hρ : 0 < ρbar)
+    (hθ : 0 < θbar) :
+    ∃ δ > 0, ∀ (ρ₀ θ₀ : 𝔼 3 → ℝ) (v₀ : 𝔼 3 → Fin 3 → ℝ), ContDiff ℝ ∞ ρ₀ → ContDiff ℝ ∞ θ₀ →
+      ContDiff ℝ ∞ v₀ →
+      (∀ k, sobolevNormSq univ k (fun x => ρ₀ x - ρbar) < ⊤ ∧ sobolevNormSqVec univ k v₀ < ⊤ ∧
+        sobolevNormSq univ k (fun x => θ₀ x - θbar) < ⊤) →
+      sobolevNormSq univ 3 (fun x => ρ₀ x - ρbar) + sobolevNormSqVec univ 3 v₀ +
+          sobolevNormSq univ 3 (fun x => θ₀ x - θbar) ≤ ENNReal.ofReal δ ^ 2 →
+      ∃ ρ θ v, IsNSFSolution R cv μ lam κ ρ₀ θ₀ v₀ ρ θ v ∧
+        IsContinuousIn (sobolevNormSq univ 3) (Ici 0) ρbar ρ ∧
+        IsContinuousIn (sobolevNormSqVec univ 3) (Ici 0) 0 v ∧
+        IsContinuousIn (sobolevNormSq univ 3) (Ici 0) θbar θ := by
+  sorry
+
 /-- 11.4 A **classical solution** `U = (v, u)` on `[0, ∞) × ℝ` of the damped p-system
 `v_t − u_x = 0`, `u_t + p(v)_x = −αu` with datum `U₀`: `C¹` up to `t = 0`, with `v > 0`. -/
 def IsDampedPSolution (p : ℝ → ℝ) (α : ℝ) (U₀ : 𝔼 1 → Fin 2 → ℝ) (U : ℝ × 𝔼 1 → Fin 2 → ℝ) :
@@ -843,7 +891,7 @@ theorem exists_global_dampedPSystem {p : ℝ → ℝ} (hp : ContDiffOn ℝ ∞ p
             EqOn U' U (Ici 0 ×ˢ univ) := by
   sorry
 
-end DampedPSystem
+end SobolevTargets
 
 end TauCetiRoadmap.HyperbolicSystemsOfConservationLaws
 
