@@ -1135,8 +1135,9 @@ RD.6.23, RD.6.47, RD.6.51, RD.6.55.
   the construction gives no extension of a constant unit-root line.
 - Sign of the trace: for `p = 5`, `y² = x³ − x` has 8 points over `𝔽_5`, so `π_5 = −1 ± 2√−1` and
   `π_5² + 25/π_5² = −6`, and `Σ_(x,z∈𝔽_5) φ(z(z − 1)x(x − 1)(x − z)) = −6` as well; the trace formula read
-  without its sign on `H¹_c` would give `+6`. For `p = 3` the sum is 0, so with determinant `9` the
-  eigenvalues are `±3√−1`, both of slope 1.
+  without its sign on `H¹_c` would give `+6`. For `p = 3` the sum is 0 over `𝔽_3` and 18 over `𝔽_9`,
+  so the eigenvalues have sum 0 and sum of squares 18: they are `3` and `−3`, both of slope 1, and
+  `det(1 − tF) = 1 − 9t²`; eigenvalues `±3√−1` would give `−18` over `𝔽_9`.
 - The extension does not contradict MS.4.5: there the rank-two splitting statement concerns rank-two
   extensions with the larger slope in the subobject; here the total rank is three.
 
@@ -2306,7 +2307,8 @@ characteristic polynomial of that fibre does not depend on `L`, so neither does 
 are real: integrality would exclude constant twists.
 
 (c) Let `X` be separated of finite type over `𝔽_q`, `w` real, and `E` an overconvergent `L`-`F_q`-isocrystal
-on `X` that is **`ι`-mixed of weight `≤ w`** (the eigenvalues above have `|ι(·)| ≤ q^(nw/2)`) and
+on `X` that is **`ι`-mixed of weight `≤ w`** (each eigenvalue above has `|ι(·)| = q^(n(w+j)/2)` for an
+integer `j ≤ 0`, the integral excess of §RD.6.28) and
 **`ι`-realizable**: a direct summand, among objects with `L`-structure, of one whose coefficient
 Frobenius fibres all have characteristic polynomials with coefficients sent into `ℝ` by `ι`. Prove that
 every eigenvalue of the `L`-linear Frobenius on `Hⁱ_(c,rig)(X, E)` (MS.6.6) has `|ι(·)| ≤ q^((w+i)/2)`,
@@ -2334,7 +2336,8 @@ overconvergent F-isocrystal on `X_f/L` with `σ_L = id`: `π^*_f E` with its own
 cohomology over `L` is that over `K_f` with its `L`-action. By §RD.6.21, cut down by the
 projector of MS.6.5, `Hⁱ_(c,rig)(X_f/L, π^*_f E)` is `Hⁱ_(c,rig)(X, E)` with the `L`-linear `F^f`. A
 closed point of `X_f` of degree `m` over a point `α` of `X` of degree `n` has the Frobenius eigenvalues
-`β^(fm/n)`, for `β` those of `F^n` on the coefficient fibre at `α` (§RD.6.2); so `π^*_f E` is `ι`-mixed of
+`β^(fm/n)`, for `β` those of `F^n` on the coefficient fibre at `α` (§RD.6.2), and
+`|ι(β^(fm/n))| = (q^f)^(m(w+j)/2)` with the integer `j` of `β`; so `π^*_f E` is `ι`-mixed of
 weight `≤ w` for `q^f` (§RD.6.28) and `ι`-realizable (§RD.6.57), applying the same to the `ι`-real object
 containing `E`, since a multiset closed under complex conjugation through `ι` stays so under powers.
 §RD.6.85(a), over `𝔽_(q^f)` and `L`, gives `|ι(γ^f)| ≤ q^(f(w+i)/2)` for each eigenvalue `γ` of `F` on
