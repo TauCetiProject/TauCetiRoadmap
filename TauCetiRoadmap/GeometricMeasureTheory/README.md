@@ -1156,7 +1156,7 @@ The Tau Ceti inputs are named in the supplier contracts (Layer 7 group).
 For a weight `W`, an open `U ⊆ M` and a Lebesgue-measurable `s ⊆ M`, define the weighted perimeter
 `P_μ(s; U) ∈ [0, ∞]` of `s` in `U` as the supremum of `∫_s div_μ X dμ` over the smooth vector fields
 `X` with compact support in `U` and `g(X, X) ≤ 1` everywhere; `P_μ(s) = P_μ(s; M)`, and the
-Riemannian perimeter `P_g(s; U)` is the case `W = 0`. For an oriented `M`, a smooth `W` and
+Riemannian perimeter `P_g(s; U)` is the case `W = 0`. For an oriented and connected `M`, a smooth `W` and
 `μ(s ∩ U) < ∞` this is the supremum (12) of Ambrosio–Ghezzi–Magnani 2015 for the indicator of `s`
 and the volume form `e^{−W}` times that of `g`, whose divergence (5) is `div_μ`; it is finite
 exactly when `s` has finite perimeter in `U` in their Definition 2.1 (Riemannian manifolds are a
@@ -1252,7 +1252,7 @@ on `U`, a measure on the subtype `U` as for Tau Ceti's `TauCeti.variationMeasure
 `U`. The measure is unique and `σ_s` is unique `|Dχ_s|`-almost everywhere; `|Dχ_s|(V) = P_g(s; V)` for
 every open `V ⊆ U`, and `P_μ(s; V) = ∫_V e^{−W} d|Dχ_s|` for every weight `W`. This is the
 perimeter measure, and `Dχ_s = σ_s |Dχ_s|` the derivative of the indicator, as in Convention 6.
-When `M` is oriented and `s ∩ U` has finite volume and finite perimeter in `U`, the measure and the
+When `M` is oriented and connected and `s ∩ U` has finite volume and finite perimeter in `U`, the measure and the
 field are those of the polar decomposition for the Riemannian volume form in
 Ambrosio–Ghezzi–Magnani 2015, Theorem 3.3.
 
