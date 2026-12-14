@@ -16,8 +16,9 @@ public import TauCeti.ModelTheory.Scott.Rank
 **This file is not the roadmap and is not exhaustive.** It prototypes the interfaces whose shape
 decides the rest of the roadmap: the set-theoretic substrate and Kripke–Platek set theory, the
 `Δ₀` and `Σ` formula classes, the constructible hierarchy, the bridge to higher recursion theory,
-admissible fragments as set-coded syntax, the infinitary calculus, Barwise completeness and
-compactness, and Nadel's bound.
+admissible languages and set-coded syntax, the external and internal infinitary calculi, Barwise
+completeness and compactness, solid models of prescribed height with Sacks's theorem, and Nadel's
+bound.
 
 Substrate: Mathlib's `ZFSet.{0}`, with Tau Ceti's language of set theory `Language.set`, the
 structure on a set `A` given by the inherited membership (`ZFSet.instStructureCoe`), Tau Ceti's
@@ -26,22 +27,33 @@ structure on a set `A` given by the inherited membership (`ZFSet.instStructureCo
 
 Definitions:
 * `KP.collection`, `KP.foundationSchema`, `KP.theory`: Kripke–Platek set theory as sentences of
-  `Language.set`; `IsAdmissible A`: a transitive set satisfying `KP`; `ordinalOf A` (§§0.1–0.3);
+  `Language.set`; `IsAdmissible A`: a nonempty transitive set satisfying `KP`; `ordinalOf A`
+  (§§0.1–0.3);
 * `IsSigma`: Barwise's `Σ` formulas; `IsSigmaDefinable`, `IsDeltaOneDefinable` on a set (§1.1);
 * `restrictGraph`: the graph of a function on the elements of an element (§1.4);
 * `definableSubsets`, `constructible`, `IsAdmissibleOrdinal` (§§2.1–2.2);
-* `omega1CK`, `IsSigma11`, `IsDelta11`, `natSet`: stand-ins for the HigherRecursionTheory
-  vocabulary used by the bridge theorems (§3.1);
-* `natCode`, `codeTerm`, `code`: set codes of `L_{ω₁ω}` formulas, with conjunctions and
-  disjunctions coded by the set of their members; `admissibleFragment A`: Tau Ceti's `Fragment`
-  of formulas whose codes lie in a transitive set `A` (§4.1);
-* `Derives T n φ`: an infinitary Hilbert calculus on formulas with `n` free slots (§4.3);
+* `omega1CKRel`, `omega1CK`, `IsSigma11`, `IsDelta11`, `natSet`: stand-ins for the
+  HigherRecursionTheory vocabulary used by the bridge theorems (§3);
+* `SymbolCoding`, `IsAdmissibleLanguage`: symbols coded by elements of `A`, with the symbol and
+  arity relations `Δ₁` on `A` (§4.1);
+* `codeTerm`, `code`, `impCode`, `allCode`, `iSupCode`, `iInfCode`, `IsFormulaCode`: set codes of
+  `L_{ω₁ω}` formulas, with conjunctions and disjunctions coded by the set of their members;
+  `admissibleFragment κ A`: Tau Ceti's `Fragment` of formulas whose codes lie in `A` (§§4.1–4.2);
+* `IsLogicalAxiom`, `Derives T n φ`: the external infinitary Hilbert calculus (§4.3);
+* `InternalDerives κ A S n x`: the internal calculus on codes, with infinitary rules indexed by
+  sets `u ∈ A` (§4.5);
 * `IsSigmaOnSet`: `Σ₁` subsets of a set (§5.1);
+* `EpsLang`, `epsCoding`, `nameTerm`, `memω`, `membershipDiagram`, `epsTheory`, `zfMinus`: Jensen's
+  `∈`-theories on `A` (§6.2); `epsMem`, `collapse`, `wfcCollapse`: the well-founded core of a model
+  and its transitive collapse (§6.1);
 * `tupleCode`, `structCode`: set codes of a countable relational structure (§7.1).
 
 Proved: `KP.realize_collection` and `KP.realize_foundationSchema` (the sentences say what they
-should), `mem_of_pair_mem_left`, `mem_of_pair_mem_right`, and the closure fields of
-`admissibleFragment`.
+should), `mem_of_pair_mem_left`, `mem_of_pair_mem_right`, the closure fields of
+`admissibleFragment`, the countability of the symbols of an admissible language on a countable
+set, the sentence form of `realize_iff_of_code_eq`, and `exists_countable_representative` (a theory
+with countably many codes has a countable subtheory with the same codes and models) from
+`realize_iff_of_code_eq`.
 
 Admitted, with `sorry`: every other theorem below.
 -/
@@ -49,6 +61,8 @@ Admitted, with `sorry`: every other theorem below.
 @[expose] public section
 
 open FirstOrder FirstOrder.Language ZFSet
+
+universe u v w
 
 namespace TauCetiRoadmap.AdmissibleSets
 
@@ -265,17 +279,23 @@ theorem constructible_inner_model {A : ZFSet.{0}} (hA : IsAdmissible A) :
 /-! ### Layer 3: bridges to higher recursion theory
 
 The bridge theorems consume the HigherRecursionTheory vocabulary. Until that roadmap's `Suggested`
-module is importable, the three stand-ins below have the same meaning: `ω₁ᶜᵏ` as the supremum of
-the order types of computable well-orders of `ℕ`, and lightface `Σ¹₁` in Kleene normal form with
-witnesses in Baire space. -/
+module is importable, the stand-ins below have the same meaning: `ω₁^Y` as the supremum of the
+order types of the well-orders of `ℕ` computable from the oracle `Y`, and lightface `Σ¹₁` in
+Kleene normal form with witnesses in Baire space. -/
 
 open TauCeti.Oracle.Single
 
-/-- Stand-in for HigherRecursionTheory's `ω₁ᶜᵏ` (§2.4 there): the supremum of the order types of
-computable well-orders of `ℕ`. -/
-noncomputable def omega1CK : Ordinal.{0} :=
-  ⨆ r : {r : ℕ → ℕ → Prop // IsWellOrder ℕ r ∧ ComputablePred fun p : ℕ × ℕ => r p.1 p.2},
+/-- Stand-in for HigherRecursionTheory's relativized `ω₁^Y` (§§2.4 and 5.3 there): the supremum
+of the order types of the well-orders of `ℕ` decided by an oracle program against `Y`. -/
+noncomputable def omega1CKRel (Y : Set ℕ) : Ordinal.{0} :=
+  ⨆ r : {r : ℕ → ℕ → Prop // IsWellOrder ℕ r ∧ ∃ c : Code, ∀ m n,
+      (r m n → Code.eval Y.oracle c (Nat.pair m n) = Part.some 1) ∧
+        (¬ r m n → Code.eval Y.oracle c (Nat.pair m n) = Part.some 0)},
     @Ordinal.type ℕ r.1 r.2.1
+
+/-- Stand-in for HigherRecursionTheory's `ω₁ᶜᵏ`: the unrelativized `ω₁^∅`. -/
+noncomputable def omega1CK : Ordinal.{0} :=
+  omega1CKRel ∅
 
 /-- Stand-in for HigherRecursionTheory's lightface `Σ¹₁` (§1.2 there). -/
 def IsSigma11 (p : ℕ → Prop) : Prop :=
@@ -289,7 +309,10 @@ def IsDelta11 (p : ℕ → Prop) : Prop :=
 noncomputable def natSet (X : Set ℕ) : ZFSet.{0} :=
   ZFSet.range fun n : X => ((n : ℕ) : Ordinal.{0}).toZFSet
 
-/-- §3.1: **`ω₁ᶜᵏ` is the least admissible ordinal above `ω`** (Marks, Theorem 5.9). -/
+/-- §3.1: **`ω₁ᶜᵏ` is the least admissible ordinal above `ω`**. The roadmap's height argument is a
+derived variant of Marks, Theorem 5.9: Marks proves minimality by omitting `O` from an `ω`-model of
+`KP + Infinity` (his Exercise 5.8); the roadmap reads `ω₁ᶜᵏ ≤ o(A)` off the ranks of computable
+well-founded trees (Marks, Lemma 5.2) and `L ω₁ᶜᵏ ⊨ KP` off the Gandy basis theorem. -/
 theorem isLeast_admissibleOrdinal :
     IsLeast {α | Ordinal.omega0 < α ∧ IsAdmissibleOrdinal α} omega1CK := by
   sorry
@@ -309,16 +332,65 @@ theorem isSigma11_compl_iff_isSigmaDefinable (X : Set ℕ) :
           n ∈ X ↔ φ.Realize (Sum.elim ![⟨_, hn⟩] w) := by
   sorry
 
-/-! ### Layer 4: admissible fragments and the infinitary calculus -/
-
-section Coding
-
-variable {L : FirstOrder.Language.{0, 0}} [Encodable (Σ n, L.Functions n)]
-  [Encodable (Σ n, L.Relations n)]
+/-! ### Layer 4: admissible languages, admissible fragments and the infinitary calculus -/
 
 /-- §4.1: the natural number `n` as a finite von Neumann ordinal. -/
 noncomputable def natCode (n : ℕ) : ZFSet.{0} :=
   ((n : ℕ) : Ordinal.{0}).toZFSet
+
+/-- §4.1: a **coding of the symbols** of a language by sets. The coding is data; what an admissible
+set requires of it is `IsAdmissibleLanguage`. -/
+structure SymbolCoding (L : FirstOrder.Language.{u, v}) where
+  /-- The code of a function symbol, with its arity. -/
+  funCode : (Σ n, L.Functions n) → ZFSet.{0}
+  /-- The code of a relation symbol, with its arity. -/
+  relCode : (Σ n, L.Relations n) → ZFSet.{0}
+
+namespace SymbolCoding
+
+variable {L : FirstOrder.Language.{u, v}}
+
+/-- §4.1: a coding is **injective** when distinct symbols get distinct codes. -/
+def Injective (κ : SymbolCoding L) : Prop :=
+  Function.Injective κ.funCode ∧ Function.Injective κ.relCode
+
+end SymbolCoding
+
+/-- §4.1: an **admissible language** on `A` (Barwise §III.1; Jensen, Chapter 2, p.22 and
+Corollary 8): an injective coding whose symbol codes are elements of `A`, such that the relations
+"`x` codes a function symbol of arity `n`" and "`x` codes a relation symbol of arity `n`" are `Δ₁`
+on `A`, with parameters. Symbols may be coded by arbitrary elements of `A`; in particular a
+constant can name an element of `A` (§6.2).
+
+The `Δ₁` clauses cannot be dropped from Barwise completeness: take nullary predicates `P_n`
+(`n ∈ S`) for a set `S ⊆ ω` that is not `Σ` on `A`, coded by the numbers in `S`. For the empty
+theory the code of `P_n → P_n` is the code of a valid sentence exactly when `n ∈ S`, so the valid
+sentences would make `S` `Σ` on `A`. -/
+def IsAdmissibleLanguage (A : ZFSet.{0}) {L : FirstOrder.Language.{u, v}}
+    (κ : SymbolCoding L) : Prop :=
+  κ.Injective ∧ (∀ f, κ.funCode f ∈ A) ∧ (∀ R, κ.relCode R ∈ A) ∧
+    IsDeltaOneDefinable A (fun v : Fin 2 → A =>
+      ∃ f : Σ n, L.Functions n, κ.funCode f = (v 0).1 ∧ natCode f.1 = (v 1).1) ∧
+    IsDeltaOneDefinable A (fun v : Fin 2 → A =>
+      ∃ R : Σ n, L.Relations n, κ.relCode R = (v 0).1 ∧ natCode R.1 = (v 1).1)
+
+/-- §4.1: an admissible language on a countable set has countably many function symbols. -/
+theorem IsAdmissibleLanguage.countable_functions {A : ZFSet.{0}} [Countable A]
+    {L : FirstOrder.Language.{u, v}} {κ : SymbolCoding L} (h : IsAdmissibleLanguage A κ) :
+    Countable (Σ n, L.Functions n) :=
+  Function.Injective.countable (f := fun s => (⟨κ.funCode s, h.2.1 s⟩ : A))
+    fun _ _ hst => h.1.1 (congrArg Subtype.val hst)
+
+/-- §4.1: an admissible language on a countable set has countably many relation symbols. -/
+theorem IsAdmissibleLanguage.countable_relations {A : ZFSet.{0}} [Countable A]
+    {L : FirstOrder.Language.{u, v}} {κ : SymbolCoding L} (h : IsAdmissibleLanguage A κ) :
+    Countable (Σ n, L.Relations n) :=
+  Function.Injective.countable (f := fun s => (⟨κ.relCode s, h.2.2.1 s⟩ : A))
+    fun _ _ hst => h.1.2 (congrArg Subtype.val hst)
+
+section Coding
+
+variable {L : FirstOrder.Language.{u, v}} (κ : SymbolCoding L)
 
 /-- §4.1: the set code of a term, given codes `cv` of its variables: a variable is tagged `0`, an
 application is tagged `1` and records the code of the symbol and the graph of the argument
@@ -326,7 +398,7 @@ codes. -/
 noncomputable def codeTerm {β : Type} (cv : β → ZFSet.{0}) : L.Term β → ZFSet.{0}
   | .var b => pair (natCode 0) (cv b)
   | .func (l := l) f ts =>
-      pair (natCode 1) (pair (natCode (Encodable.encode (⟨l, f⟩ : Σ n, L.Functions n)))
+      pair (natCode 1) (pair (κ.funCode ⟨l, f⟩)
         (ZFSet.range fun i : Fin l => pair (natCode i) (codeTerm cv (ts i))))
 
 /-- §4.1: the codes of the variables of a formula with `n` bound slots and no free variables: slot
@@ -334,21 +406,88 @@ noncomputable def codeTerm {β : Type} (cv : β → ZFSet.{0}) : L.Term β → Z
 noncomputable def slotCode (n : ℕ) : Empty ⊕ Fin n → ZFSet.{0} :=
   Sum.elim Empty.elim fun i => natCode i
 
+/-- §4.1: the code of an implication between the formulas coded by `x` and `y`. -/
+noncomputable def impCode (x y : ZFSet.{0}) : ZFSet.{0} := pair (natCode 3) (pair x y)
+
+/-- §4.1: the code of a universal quantification of the formula coded by `x`. -/
+noncomputable def allCode (x : ZFSet.{0}) : ZFSet.{0} := pair (natCode 4) x
+
+/-- §4.1: the code of the disjunction of the set `u` of codes (Barwise's `⋁ u`). -/
+noncomputable def iSupCode (u : ZFSet.{0}) : ZFSet.{0} := pair (natCode 5) u
+
+/-- §4.1: the code of the conjunction of the set `u` of codes (Barwise's `⋀ u`). -/
+noncomputable def iInfCode (u : ZFSet.{0}) : ZFSet.{0} := pair (natCode 6) u
+
 /-- §4.1: the set code of an `L_{ω₁ω}` formula. Countable conjunctions and disjunctions are coded
 by the **set** of the codes of their members, as in Barwise's `⋀Φ` for a set `Φ`; the code
 forgets the enumeration, so it is injective only up to reordering and repetition of the members
-of conjunctions and disjunctions, which does not change the meaning. -/
+of conjunctions and disjunctions, which does not change the meaning
+(`realize_iff_of_code_eq`). -/
 noncomputable def code : ∀ {n : ℕ}, L.BoundedFormulaω Empty n → ZFSet.{0}
   | _, .falsum => pair (natCode 0) ∅
   | n, .equal t₁ t₂ =>
-      pair (natCode 1) (pair (codeTerm (slotCode n) t₁) (codeTerm (slotCode n) t₂))
+      pair (natCode 1) (pair (codeTerm κ (slotCode n) t₁) (codeTerm κ (slotCode n) t₂))
   | n, .rel (l := l) R ts =>
-      pair (natCode 2) (pair (natCode (Encodable.encode (⟨l, R⟩ : Σ n, L.Relations n)))
-        (ZFSet.range fun i : Fin l => pair (natCode i) (codeTerm (slotCode n) (ts i))))
-  | _, .imp φ ψ => pair (natCode 3) (pair (code φ) (code ψ))
-  | _, .all φ => pair (natCode 4) (code φ)
-  | _, .iSup φs => pair (natCode 5) (ZFSet.range fun k => code (φs k))
-  | _, .iInf φs => pair (natCode 6) (ZFSet.range fun k => code (φs k))
+      pair (natCode 2) (pair (κ.relCode ⟨l, R⟩)
+        (ZFSet.range fun i : Fin l => pair (natCode i) (codeTerm κ (slotCode n) (ts i))))
+  | _, .imp φ ψ => impCode (code φ) (code ψ)
+  | _, .all φ => allCode (code φ)
+  | _, .iSup φs => iSupCode (ZFSet.range fun k => code (φs k))
+  | _, .iInf φs => iInfCode (ZFSet.range fun k => code (φs k))
+
+/-- §4.1: `x` is the code of a formula with `n` free slots. Its `Δ₁` definition on `A` is §4.5. -/
+def IsFormulaCode (n : ℕ) (x : ZFSet.{0}) : Prop :=
+  ∃ φ : L.BoundedFormulaω Empty n, code κ φ = x
+
+/-- §4.1: **equal codes give equivalent realizations**. Under an injective coding, two formulas
+with the same code differ only in the enumeration of their conjunctions and disjunctions, and so
+are satisfied by the same structures and assignments. Induction on the first formula, generalizing
+the second. -/
+theorem realize_iff_of_code_eq {κ : SymbolCoding L} (hκ : κ.Injective) {n : ℕ}
+    {φ ψ : L.BoundedFormulaω Empty n} (h : code κ φ = code κ ψ) {M : Type w} [L.Structure M]
+    (v : Empty → M) (xs : Fin n → M) :
+    φ.Realize v xs ↔ ψ.Realize v xs := by
+  sorry
+
+/-- §4.1: the sentence form of `realize_iff_of_code_eq`. -/
+theorem realize_sentence_iff_of_code_eq {κ : SymbolCoding L} (hκ : κ.Injective)
+    {σ τ : L.Sentenceω} (h : code κ σ = code κ τ) (M : Type w) [L.Structure M] :
+    SentenceInf.Realize σ M ↔ SentenceInf.Realize τ M := by
+  simp only [SentenceInf.realize_def, FormulaInf.realize_def]
+  exact realize_iff_of_code_eq hκ h _ _
+
+/-- §4.1: **countable representatives**. A theory with countably many codes has a countable
+subtheory with the same codes and the same models: choose one sentence for each code. This is what
+lets the model existence theorem, which needs a countable theory, apply to a theory in `L_A`,
+whose sentences can have continuum many representatives for a single code. -/
+theorem exists_countable_representative {κ : SymbolCoding L} (hκ : κ.Injective)
+    {T : L.Theoryω} (hT : (code κ '' T).Countable) :
+    ∃ T' ⊆ T, T'.Countable ∧ code κ '' T' = code κ '' T ∧
+      ∀ (M : Type w) [L.Structure M], T'.Model M ↔ T.Model M := by
+  classical
+  let r : code κ '' T → L.Sentenceω := fun x => x.2.choose
+  have hr : ∀ x, r x ∈ T ∧ code κ (r x) = x.1 := fun x => x.2.choose_spec
+  refine ⟨Set.range r, ?_, ?_, ?_, ?_⟩
+  · rintro _ ⟨x, rfl⟩
+    exact (hr x).1
+  · have := hT.to_subtype
+    exact Set.countable_range r
+  · ext y
+    constructor
+    · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
+      rw [(hr x).2]
+      exact x.2
+    · intro hy
+      exact ⟨r ⟨y, hy⟩, ⟨_, rfl⟩, (hr ⟨y, hy⟩).2⟩
+  · intro M _
+    constructor
+    · intro h
+      refine Theoryω.model_iff.2 fun σ hσ => ?_
+      have hx : code κ σ ∈ code κ '' T := ⟨σ, hσ, rfl⟩
+      exact (realize_sentence_iff_of_code_eq hκ (hr ⟨_, hx⟩).2 M).1
+        (Theoryω.model_iff.1 h _ ⟨_, rfl⟩)
+    · intro h
+      exact h.mono (by rintro _ ⟨x, rfl⟩; exact (hr x).1)
 
 end Coding
 
@@ -364,48 +503,65 @@ theorem mem_of_pair_mem_right {A x y : ZFSet.{0}} (hA : A.IsTransitive) (h : pai
 
 section Fragment
 
-variable {L : FirstOrder.Language.{0, 0}} [Encodable (Σ n, L.Functions n)]
-  [Encodable (Σ n, L.Relations n)]
+variable {L : FirstOrder.Language.{u, v}} (κ : SymbolCoding L)
 
 /-- §4.2: the **admissible fragment** `L_A`: the formulas whose codes lie in a transitive set `A`,
 as a Tau Ceti fragment. Closure under components is transitivity of `A`. -/
 noncomputable def admissibleFragment (A : ZFSet.{0}) (hA : A.IsTransitive) : L.Fragment where
-  toSet := {p | code p.2 ∈ A}
+  toSet := {p | code κ p.2 ∈ A}
   imp_left_mem' h := by
-    simp only [Set.mem_ofPred_eq, code] at h ⊢
+    simp only [Set.mem_ofPred_eq, code, impCode] at h ⊢
     exact mem_of_pair_mem_left hA (mem_of_pair_mem_right hA h)
   imp_right_mem' h := by
-    simp only [Set.mem_ofPred_eq, code] at h ⊢
+    simp only [Set.mem_ofPred_eq, code, impCode] at h ⊢
     exact mem_of_pair_mem_right hA (mem_of_pair_mem_right hA h)
   all_mem' h := by
-    simp only [Set.mem_ofPred_eq, code] at h ⊢
+    simp only [Set.mem_ofPred_eq, code, allCode] at h ⊢
     exact mem_of_pair_mem_right hA h
   iInf_mem' h k := by
-    simp only [Set.mem_ofPred_eq, code] at h ⊢
+    simp only [Set.mem_ofPred_eq, code, iInfCode] at h ⊢
     exact hA.subset_of_mem (mem_of_pair_mem_right hA h) (mem_range_self k)
   iSup_mem' h k := by
-    simp only [Set.mem_ofPred_eq, code] at h ⊢
+    simp only [Set.mem_ofPred_eq, code, iSupCode] at h ⊢
     exact hA.subset_of_mem (mem_of_pair_mem_right hA h) (mem_range_self k)
 
-/-- §4.2, Check: an admissible set above `ω` contains the code of every first-order formula of a
-language with symbols coded by natural numbers. -/
-theorem code_toOmega_mem {A : ZFSet.{0}} (hA : IsAdmissible A) (hω : omega ∈ A) {n : ℕ}
-    (φ : L.BoundedFormula Empty n) : code φ.toOmega ∈ A := by
+/-- §4.2, Check: an admissible set contains the code of every first-order formula of an admissible
+language. The codes are finite combinations of symbol codes and natural numbers by pairing and
+finite unions, so `ω ∈ A` is not needed. -/
+theorem code_toOmega_mem {A : ZFSet.{0}} (hA : IsAdmissible A) {κ : SymbolCoding L}
+    (hL : IsAdmissibleLanguage A κ) {n : ℕ} (φ : L.BoundedFormula Empty n) :
+    code κ φ.toOmega ∈ A := by
   sorry
 
-/-- §4.3: an infinitary Hilbert calculus. `Derives T n φ` says that `φ`, a formula with `n` free
-slots read under its universal closure, is derivable from the sentences of `T`. The
-propositional axioms are those of implication and falsum; the infinitary rules are
-`⋀`-introduction and `⋁`-elimination, each with one premise for every index; the quantifier rules
-are instantiation at a term, generalization over the last slot, and the vacuous-quantifier axiom
-that encodes nonempty domains (Barwise §III.4; Keisler, *Model Theory for Infinitary Logic*). -/
+/-- §4.3: the finitary **logical axioms** of the calculus: the propositional axioms of implication
+and falsum, instantiation at a term, the vacuous-quantifier axiom that encodes nonempty domains,
+and the equality axioms. -/
+inductive IsLogicalAxiom : (n : ℕ) → L.BoundedFormulaω Empty n → Prop
+  | k {n : ℕ} (φ ψ : L.BoundedFormulaω Empty n) : IsLogicalAxiom n (φ.imp (ψ.imp φ))
+  | s {n : ℕ} (φ ψ χ : L.BoundedFormulaω Empty n) :
+      IsLogicalAxiom n ((φ.imp (ψ.imp χ)).imp ((φ.imp ψ).imp (φ.imp χ)))
+  | dne {n : ℕ} (φ : L.BoundedFormulaω Empty n) :
+      IsLogicalAxiom n (((φ.imp .falsum).imp .falsum).imp φ)
+  | all_elim {n : ℕ} (φ : L.BoundedFormulaω Empty (n + 1)) (t : L.Term (Empty ⊕ Fin n)) :
+      IsLogicalAxiom n (φ.all.imp
+        (BoundedFormulaInf.substBounds (Fin.snoc (fun i => Term.var (Sum.inr i)) t) φ))
+  | all_vacuous {n : ℕ} (χ : L.BoundedFormulaω Empty n) :
+      IsLogicalAxiom n ((χ.castLE (Nat.le_succ n)).all.imp χ)
+  | eq_refl {n : ℕ} (t : L.Term (Empty ⊕ Fin n)) : IsLogicalAxiom n (.equal t t)
+  | eq_subst {n : ℕ} (φ : L.BoundedFormulaω Empty (n + 1)) (hφ : φ.IsAtomic)
+      (t₁ t₂ : L.Term (Empty ⊕ Fin n)) :
+      IsLogicalAxiom n ((BoundedFormulaInf.equal t₁ t₂).imp
+        ((BoundedFormulaInf.substBounds (Fin.snoc (fun i => Term.var (Sum.inr i)) t₁) φ).imp
+          (BoundedFormulaInf.substBounds (Fin.snoc (fun i => Term.var (Sum.inr i)) t₂) φ)))
+
+/-- §4.3: the **external** infinitary Hilbert calculus on Lean formulas. `Derives T n φ` says that
+`φ`, a formula with `n` free slots read under its universal closure, is derivable from the
+sentences of `T`. The infinitary rules are `⋀`-introduction and `⋁`-elimination with one premise
+for every index of an enumeration (Barwise §III.4; Keisler, *Model Theory for Infinitary
+Logic*). -/
 inductive Derives (T : L.Theoryω) : (n : ℕ) → L.BoundedFormulaω Empty n → Prop
   | ax {σ : L.Sentenceω} (h : σ ∈ T) (n : ℕ) : Derives T n (σ.castLE (Nat.zero_le n))
-  | k {n : ℕ} (φ ψ : L.BoundedFormulaω Empty n) : Derives T n (φ.imp (ψ.imp φ))
-  | s {n : ℕ} (φ ψ χ : L.BoundedFormulaω Empty n) :
-      Derives T n ((φ.imp (ψ.imp χ)).imp ((φ.imp ψ).imp (φ.imp χ)))
-  | dne {n : ℕ} (φ : L.BoundedFormulaω Empty n) :
-      Derives T n (((φ.imp .falsum).imp .falsum).imp φ)
+  | logical {n : ℕ} {φ : L.BoundedFormulaω Empty n} (h : IsLogicalAxiom n φ) : Derives T n φ
   | mp {n : ℕ} {φ ψ : L.BoundedFormulaω Empty n} :
       Derives T n (φ.imp ψ) → Derives T n φ → Derives T n ψ
   | iInf_elim {n : ℕ} (φs : ℕ → L.BoundedFormulaω Empty n) (i : ℕ) :
@@ -416,19 +572,8 @@ inductive Derives (T : L.Theoryω) : (n : ℕ) → L.BoundedFormulaω Empty n �
       Derives T n ((φs i).imp (BoundedFormulaInf.iSup φs))
   | iSup_elim {n : ℕ} (χ : L.BoundedFormulaω Empty n) (φs : ℕ → L.BoundedFormulaω Empty n) :
       (∀ i, Derives T n ((φs i).imp χ)) → Derives T n ((BoundedFormulaInf.iSup φs).imp χ)
-  | all_elim {n : ℕ} (φ : L.BoundedFormulaω Empty (n + 1)) (t : L.Term (Empty ⊕ Fin n)) :
-      Derives T n (φ.all.imp
-        (BoundedFormulaInf.substBounds (Fin.snoc (fun i => Term.var (Sum.inr i)) t) φ))
   | all_intro {n : ℕ} (χ : L.BoundedFormulaω Empty n) (φ : L.BoundedFormulaω Empty (n + 1)) :
       Derives T (n + 1) ((χ.castLE (Nat.le_succ n)).imp φ) → Derives T n (χ.imp φ.all)
-  | all_vacuous {n : ℕ} (χ : L.BoundedFormulaω Empty n) :
-      Derives T n ((χ.castLE (Nat.le_succ n)).all.imp χ)
-  | eq_refl {n : ℕ} (t : L.Term (Empty ⊕ Fin n)) : Derives T n (.equal t t)
-  | eq_subst {n : ℕ} (φ : L.BoundedFormulaω Empty (n + 1)) (hφ : φ.IsAtomic)
-      (t₁ t₂ : L.Term (Empty ⊕ Fin n)) :
-      Derives T n ((BoundedFormulaInf.equal t₁ t₂).imp
-        ((BoundedFormulaInf.substBounds (Fin.snoc (fun i => Term.var (Sum.inr i)) t₁) φ).imp
-          (BoundedFormulaInf.substBounds (Fin.snoc (fun i => Term.var (Sum.inr i)) t₂) φ)))
 
 /-- §4.3: **soundness** of the calculus for nonempty structures. -/
 theorem Derives.entails {T : L.Theoryω} {φ : L.Sentenceω} (h : Derives T 0 φ) :
@@ -440,6 +585,44 @@ theorem derives_of_entails {T : L.Theoryω} (hT : T.Countable) {φ : L.Sentence�
     (h : T.Entails φ) : Derives T 0 φ := by
   sorry
 
+/-- §4.5: the **internal** calculus on codes, relative to an admissible set `A` and a set `S` of
+codes of axioms (Jensen, Chapter 2, pp.19–21: the least set closed under the rules). The finitary
+axioms are the codes of logical axioms; the infinitary rules are indexed by sets `u ∈ A` of codes,
+not by enumerations. An internal derivation of `x` is a well-founded proof whose nodes are codes;
+by Jensen's Lemma 1 it can be taken to be an element of `A` when `S` is `Σ` on `A` (§5.2). -/
+inductive InternalDerives (A : ZFSet.{0}) (S : Set ZFSet.{0}) : ℕ → ZFSet.{0} → Prop
+  | ax {σ : L.Sentenceω} (h : code κ σ ∈ S) (n : ℕ) :
+      InternalDerives A S n (code κ (σ.castLE (Nat.zero_le n)))
+  | logical {n : ℕ} {φ : L.BoundedFormulaω Empty n} (h : IsLogicalAxiom n φ) :
+      InternalDerives A S n (code κ φ)
+  | mp {n : ℕ} {x y : ZFSet.{0}} :
+      InternalDerives A S n (impCode x y) → InternalDerives A S n x → InternalDerives A S n y
+  | iInf_elim {n : ℕ} {u y : ZFSet.{0}} (hu : u ∈ A) (hcode : ∀ z ∈ u, IsFormulaCode κ n z)
+      (hy : y ∈ u) : InternalDerives A S n (impCode (iInfCode u) y)
+  | iInf_intro {n : ℕ} {x u : ZFSet.{0}} (hu : u ∈ A) (hne : u.Nonempty) :
+      (∀ y ∈ u, InternalDerives A S n (impCode x y)) →
+        InternalDerives A S n (impCode x (iInfCode u))
+  | iSup_intro {n : ℕ} {u y : ZFSet.{0}} (hu : u ∈ A) (hcode : ∀ z ∈ u, IsFormulaCode κ n z)
+      (hy : y ∈ u) : InternalDerives A S n (impCode y (iSupCode u))
+  | iSup_elim {n : ℕ} {x u : ZFSet.{0}} (hu : u ∈ A) (hne : u.Nonempty) :
+      (∀ y ∈ u, InternalDerives A S n (impCode y x)) →
+        InternalDerives A S n (impCode (iSupCode u) x)
+  | all_intro {n : ℕ} {x y : ZFSet.{0}} (hx : IsFormulaCode κ n x) :
+      InternalDerives A S (n + 1) (impCode x y) → InternalDerives A S n (impCode x (allCode y))
+
+/-- §4.5: **internal derivations translate to external ones**. Over a countable transitive `A`
+and an injective coding, every internally derivable code is the code of a formula derivable in the
+external calculus from any theory with the given axiom codes. A set-indexed rule over `u ∈ A`
+becomes an enumerated rule over an enumeration of `u`, which is countable because `A` is; the
+premises have the right codes only up to representatives, which `realize_iff_of_code_eq`'s
+syntactic companion (equal codes are interderivable) absorbs. This is the step the `Σ`-collection
+argument of §5.3 uses. -/
+theorem exists_derives_of_internalDerives {A : ZFSet.{0}} (hA : A.IsTransitive) [Countable A]
+    {κ : SymbolCoding L} (hκ : κ.Injective) {T : L.Theoryω} {n : ℕ} {x : ZFSet.{0}}
+    (h : InternalDerives κ A (code κ '' T) n x) :
+    ∃ φ : L.BoundedFormulaω Empty n, code κ φ = x ∧ Derives T n φ := by
+  sorry
+
 /-! ### Layer 5: Barwise completeness and compactness -/
 
 /-- §5.1: a set `S` of sets is `Σ` on `A` when a `Σ` formula with parameters from `A` defines
@@ -447,34 +630,172 @@ theorem derives_of_entails {T : L.Theoryω} (hT : T.Countable) {φ : L.Sentence�
 def IsSigmaOnSet (A : ZFSet.{0}) (S : Set ZFSet.{0}) : Prop :=
   IsSigmaDefinable A fun v : Fin 1 → A => (v 0).1 ∈ S
 
-/-- §5.2: **Barwise completeness** (Barwise §III.5). For a countable admissible set `A`
-above `ω` and a theory `T ⊆ L_A` that is `Σ` on `A`, the codes of the sentences of `L_A` entailed
-by `T` form a `Σ` set on `A`. -/
-theorem isSigmaOnSet_entails {A : ZFSet.{0}} (hA : IsAdmissible A) (hω : omega ∈ A)
-    (hc : Countable A) {T : L.Theoryω} (hTA : ∀ σ ∈ T, code σ ∈ A)
-    (hT : IsSigmaOnSet A (code '' T)) :
-    IsSigmaOnSet A {x | ∃ φ : L.Sentenceω, code φ = x ∧ T.Entails φ} := by
+/-- §5.2: **Barwise completeness**, internal form (Barwise §III.5; Jensen, Chapter 2,
+Theorem 7). For a countable admissible set `A` and a theory `T ⊆ L_A`, a sentence of `L_A`
+entailed by `T` has an internal derivation from the codes of `T`. No definability of `T` or of
+the language is needed. The model of an internally consistent theory comes from Tau Ceti's model
+existence theorem applied to a countable representative subtheory
+(`exists_countable_representative`). -/
+theorem internalDerives_of_entails {A : ZFSet.{0}} (hA : IsAdmissible A) [Countable A]
+    {κ : SymbolCoding L} (hκ : κ.Injective) (hsym : ∀ f, κ.funCode f ∈ A)
+    (hrel : ∀ R, κ.relCode R ∈ A) {T : L.Theoryω} (hTA : ∀ σ ∈ T, code κ σ ∈ A)
+    {φ : L.Sentenceω} (hφ : code κ φ ∈ A) (h : T.Entails φ) :
+    InternalDerives κ A (code κ '' T) 0 (code κ φ) := by
   sorry
 
-/-- §5.3: **Barwise compactness** (Barwise §III.5). For a countable admissible set `A`
-above `ω` and a theory `T ⊆ L_A` that is `Σ` on `A`, if every subset of `T` that is an element of
-`A` has a model, then `T` has a model. A subset in `A` is given by a set `s ∈ A` of codes of
-sentences of `T`. -/
-theorem isSatisfiable_of_forall_mem {A : ZFSet.{0}} (hA : IsAdmissible A) (hω : omega ∈ A)
-    (hc : Countable A) {T : L.Theoryω} (hTA : ∀ σ ∈ T, code σ ∈ A)
-    (hT : IsSigmaOnSet A (code '' T))
-    (hfin : ∀ s ∈ A, (∀ x ∈ s, x ∈ code '' T) →
-      Theoryω.IsSatisfiable {σ : L.Sentenceω | code σ ∈ s}) :
+/-- §5.2: **`A`-finite derivations** (Jensen, Chapter 2, Lemmas 1 and 3). For an admissible
+language and a theory whose codes are `Σ` on `A`, the internally derivable codes are `Σ` on `A`:
+an internal derivation can be taken to be an element of `A`, by `Σ`-collection of verified
+derivations of the premises. -/
+theorem isSigmaOnSet_internalDerives {A : ZFSet.{0}} (hA : IsAdmissible A)
+    {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {S : Set ZFSet.{0}}
+    (hSA : S ⊆ A) (hS : IsSigmaOnSet A S) :
+    IsSigmaOnSet A {x | InternalDerives κ A S 0 x} := by
+  sorry
+
+/-- §5.3: **Barwise completeness**, `Σ` form (Barwise §III.5). For a countable admissible set `A`,
+an admissible language and a theory `T ⊆ L_A` that is `Σ` on `A`, the codes of the sentences of
+`L_A` entailed by `T` form a `Σ` set on `A`. Derived from §5.2 and soundness. -/
+theorem isSigmaOnSet_entails {A : ZFSet.{0}} (hA : IsAdmissible A) [Countable A]
+    {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {T : L.Theoryω}
+    (hTA : ∀ σ ∈ T, code κ σ ∈ A) (hT : IsSigmaOnSet A (code κ '' T)) :
+    IsSigmaOnSet A {x | ∃ φ : L.Sentenceω, code κ φ = x ∧ T.Entails φ} := by
+  sorry
+
+/-- §5.3: **Barwise compactness** (Barwise §III.5; Jensen, Chapter 2, Corollary 8). For a
+countable admissible set `A`, an admissible language and a theory `T ⊆ L_A` that is `Σ` on `A`, if
+every subset of `T` that is an element of `A` has a model, then `T` has a model. A subset in `A` is
+given by a set `s ∈ A` of codes of sentences of `T`. -/
+theorem isSatisfiable_of_forall_mem {A : ZFSet.{0}} (hA : IsAdmissible A) [Countable A]
+    {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {T : L.Theoryω}
+    (hTA : ∀ σ ∈ T, code κ σ ∈ A) (hT : IsSigmaOnSet A (code κ '' T))
+    (hfin : ∀ s ∈ A, (∀ x ∈ s, x ∈ code κ '' T) →
+      Theoryω.IsSatisfiable {σ : L.Sentenceω | σ ∈ T ∧ code κ σ ∈ s}) :
     T.IsSatisfiable := by
   sorry
 
 end Fragment
 
+/-! ### Layer 6: solid models, prescribed height and Sacks's theorem
+
+The `∈`-theories of Jensen, Chapter 2, pp.24–25: the language of set theory with a constant `x̲`
+for each `x ∈ A` and countably many further constants, and the membership diagram of `A`. A model
+need not be well-founded; its well-founded core is collapsed to a transitive set, which plays the
+role of Jensen's solid models (§1.2, p.16: a model is solid when its well-founded core is
+transitive and carries the true membership). -/
+
+/-- §6.2: the language of an `∈`-theory on `A`: membership, a constant for each element of `A`, and
+countably many further constants. -/
+abbrev EpsLang (A : ZFSet.{0}) : FirstOrder.Language.{1, 0} :=
+  Language.set.sum (constantsOn (↥A ⊕ ℕ))
+
+/-- §6.2: the coding of `EpsLang A`: membership is `(0, 2)`, the constant naming `x ∈ A` is
+`(1, x)`, and the `k`-th further constant is `(2, k)` (Jensen, Chapter 2, p.19). -/
+noncomputable def epsCoding (A : ZFSet.{0}) : SymbolCoding (EpsLang A) where
+  funCode
+    | ⟨_, Sum.inl f⟩ => Empty.elim f
+    | ⟨0, Sum.inr c⟩ =>
+        Sum.elim (fun x : A => pair (natCode 1) x.1) (fun k => pair (natCode 2) (natCode k)) c
+    | ⟨_ + 1, Sum.inr c⟩ => PEmpty.elim c
+  relCode _ := pair (natCode 0) (natCode 2)
+
+/-- §6.2: `EpsLang A` is an admissible language on every admissible set `A`: "`x` codes a constant"
+is `Δ₀`, since the natural numbers form a `Δ₀` class. -/
+theorem isAdmissibleLanguage_epsCoding {A : ZFSet.{0}} (hA : IsAdmissible A) :
+    IsAdmissibleLanguage A (epsCoding A) := by
+  sorry
+
+/-- §6.2: the constant naming `x ∈ A`, as a term. -/
+noncomputable def nameTerm {A : ZFSet.{0}} {β : Type} (x : A) : (EpsLang A).Term β :=
+  Constants.term (Sum.inr (Sum.inl x) : (EpsLang A).Constants)
+
+/-- §6.2: the atomic formula `t₁ ∈ t₂` of `EpsLang A`. -/
+def memω {A : ZFSet.{0}} {n : ℕ} (t₁ t₂ : (EpsLang A).Term (Empty ⊕ Fin n)) :
+    (EpsLang A).BoundedFormulaω Empty n :=
+  .rel (Sum.inl Language.mem : (EpsLang A).Relations 2) ![t₁, t₂]
+
+/-- §6.2: the **membership diagram** of `A` (Jensen, Chapter 2, p.24, the basic axioms): `z̲ ∈ x̲`
+for `z ∈ x ∈ A`, and `∀ v, v ∈ x̲ → ⋁_{z ∈ x} v = z̲` for each `x ∈ A`, the disjunction taken
+along any enumeration of `x`. All enumerations of one `x` give one code. -/
+def membershipDiagram (A : ZFSet.{0}) : (EpsLang A).Theoryω :=
+  {σ | ∃ x z : A, z.1 ∈ x.1 ∧ σ = memω (nameTerm z) (nameTerm x)} ∪
+  {σ | ∃ x : A, x.1 = ∅ ∧ σ = (BoundedFormulaInf.imp (memω (&0) (nameTerm x)) .falsum).all} ∪
+  {σ | ∃ (x : A) (f : ℕ → A), (∀ z, z ∈ x.1 ↔ ∃ k, (f k).1 = z) ∧
+    σ = (BoundedFormulaInf.imp (memω (&0) (nameTerm x))
+      (BoundedFormulaInf.iSup fun k => .equal (&0) (nameTerm (f k)))).all}
+
+/-- §6.2: a first-order theory of set theory, read in `EpsLang A`. -/
+def epsTheory (A : ZFSet.{0}) (T₀ : Language.set.Theory) : (EpsLang A).Theoryω :=
+  (fun σ => (LHom.sumInl.onSentence σ).toOmega) '' T₀
+
+/-- §6.2: `ZF⁻`, the theory `ZF` without the power set axiom, as in Jensen, Chapter 1. -/
+noncomputable def zfMinus : Language.set.Theory :=
+  Theory.zf \ {set.powerSet}
+
+/-- §6.1: the membership relation of a model of an `∈`-theory. -/
+def epsMem {A : ZFSet.{0}} (N : Type) [(EpsLang A).Structure N] (y x : N) : Prop :=
+  Structure.RelMap (L := EpsLang A) (Sum.inl Language.mem : (EpsLang A).Relations 2) ![y, x]
+
+/-- §6.1: the **collapse** of an element of the well-founded core: `x` is in the core when its
+membership predecessors are accessible, and it collapses to the set of the collapses of its
+predecessors. -/
+noncomputable def collapse {A : ZFSet.{0}} {N : Type} [(EpsLang A).Structure N] (x : N)
+    (h : Acc (epsMem (A := A) N) x) : ZFSet.{0} :=
+  Acc.rec (motive := fun _ _ => ZFSet.{0})
+    (fun x _ ih => ZFSet.range fun y : {y // epsMem (A := A) N y x} => ih y.1 y.2) h
+
+/-- §6.1: the transitive set onto which the well-founded core of a model collapses (Jensen,
+§1.2, p.16, `wfc`). -/
+noncomputable def wfcCollapse (A : ZFSet.{0}) (N : Type) [(EpsLang A).Structure N] :
+    ZFSet.{0} :=
+  ZFSet.range fun x : {x : N // Acc (epsMem (A := A) N) x} => collapse x.1 x.2
+
+/-- §6.1: **truncation** (Barwise §II.8; Jensen, Chapter 1, Lemma 21 and the note after it,
+which states it for `KP` as Ville's lemma). The well-founded core of a model of `KP` is
+admissible. -/
+theorem isAdmissible_wfcCollapse {A : ZFSet.{0}} {N : Type} [(EpsLang A).Structure N]
+    [Nonempty N] (hN : (epsTheory A KP.theory).Model N) :
+    IsAdmissible (wfcCollapse A N) := by
+  sorry
+
+/-- §6.2: **the constants name their elements** (Jensen, Chapter 2, Lemma 9). In a model of the
+membership diagram, the constant for `x ∈ A` lies in the well-founded core and collapses to `x`;
+so `A ⊆ wfcCollapse A N`. By `∈`-induction on `x`. -/
+theorem collapse_name {A : ZFSet.{0}} {N : Type} [(EpsLang A).Structure N]
+    (hN : (membershipDiagram A).Model N) (x : A) :
+    ∃ h : Acc (epsMem (A := A) N) ((nameTerm (β := Empty) x).realize (Empty.elim : Empty → N)),
+      collapse _ h = x.1 := by
+  sorry
+
+/-- §6.3: **solid models of prescribed height** (Jensen, Chapter 2, Lemma 11). Let `A` be a
+countable admissible set and `T` a consistent `∈`-theory on `A` that is `Σ` on `A`, contains the
+membership diagram and proves `ZF⁻`. Then `T` has a model whose well-founded core has exactly the
+ordinals of `A`. The proof modifies the completeness theorem: new constants `e` above every
+ordinal of `A`, and a model omitting, for each element, the type of an ordinal above `A` and below
+every `e`; its consistency uses `A`-finiteness (§5.2). -/
+theorem exists_model_ordinalOf_wfcCollapse {A : ZFSet.{0}} (hA : IsAdmissible A) [Countable A]
+    {T : (EpsLang A).Theoryω} (hTA : ∀ σ ∈ T, code (epsCoding A) σ ∈ A)
+    (hT : IsSigmaOnSet A (code (epsCoding A) '' T)) (hdiag : membershipDiagram A ⊆ T)
+    (hzf : epsTheory A zfMinus ⊆ T) (hsat : T.IsSatisfiable) :
+    ∃ (N : Type) (_ : (EpsLang A).Structure N), Nonempty N ∧ T.Model N ∧
+      ordinalOf (wfcCollapse A N) = ordinalOf A := by
+  sorry
+
+/-- §6.4: **Sacks's theorem** (Sacks 1976, in Jensen's proof: Chapter 2, Lemma 10). Every countable
+admissible ordinal `α > ω` is `ω₁^a` for some `a ⊆ ω`. Jensen applies §6.3 at `A = L α` to the
+theory with a further constant `a̲ ⊆ ω` and the axioms "`β` is not admissible in `a̲`" for
+`ω < β < α`; the collapsed core of a model of height `α` is admissible (§6.1), so `α` is the least
+ordinal above `ω` admissible in `a`, which is `ω₁^a` by §3.4. -/
+theorem exists_omega1CKRel_eq {α : Ordinal.{0}} (hω : Ordinal.omega0 < α)
+    (hc : α.card ≤ Cardinal.aleph0) (hα : IsAdmissibleOrdinal α) :
+    ∃ a : Set ℕ, omega1CKRel a = α := by
+  sorry
+
 /-! ### Layer 7: Nadel's bound -/
 
 section Nadel
 
-variable {L : FirstOrder.Language.{0, 0}} [L.IsRelational] [Encodable (Σ n, L.Relations n)]
+variable {L : FirstOrder.Language.{0, 0}} [L.IsRelational] (κ : SymbolCoding L)
   {M : Type} [L.Structure M]
 
 /-- §7.1: the code of a finite tuple of sets: the graph `{(i, x i)}`. -/
@@ -486,14 +807,14 @@ sets: the set of labels, and for each relation symbol its code with the set of c
 in the relation. -/
 noncomputable def structCode (e : M → ZFSet.{0}) : ZFSet.{0} :=
   pair (ZFSet.range e) (ZFSet.range fun p : Σ l, L.Relations l =>
-    pair (natCode (Encodable.encode p))
+    pair (κ.relCode p)
       (ZFSet.range fun x : {x : Fin p.1 → M // Structure.RelMap p.2 x} => tupleCode (e ∘ x.1)))
 
 /-- §7.2: **Nadel's tuple form** (Barwise §VII.7; Nadel 1974). In a countable structure coded in
 an admissible set `A`, tuples that are back-and-forth equivalent at every level below the ordinal
 of `A` are automorphic. -/
 theorem exists_equiv_of_bfEquiv {A : ZFSet.{0}} (hA : IsAdmissible A)
-    [Countable M] (e : M → ZFSet.{0}) (he : Function.Injective e) (hM : structCode (L := L) e ∈ A)
+    [Countable M] (e : M → ZFSet.{0}) (he : Function.Injective e) (hM : structCode κ e ∈ A)
     {n : ℕ} {a b : Fin n → M}
     (h : ∀ β < ordinalOf A, TauCeti.BFEquiv (L := L) β n a b) :
     ∃ σ : M ≃[L] M, σ ∘ a = b := by
@@ -503,7 +824,7 @@ theorem exists_equiv_of_bfEquiv {A : ZFSet.{0}} (hA : IsAdmissible A)
 admissible set `A` has internal Scott rank at most `ordinalOf A + 1`. For `A = L ω₁ᶜᵏ` this is the
 effective bound of HigherRecursionTheory §9.4. -/
 theorem internalScottRank_le_ordinalOf {A : ZFSet.{0}} (hA : IsAdmissible A)
-    [Countable M] (e : M → ZFSet.{0}) (he : Function.Injective e) (hM : structCode (L := L) e ∈ A) :
+    [Countable M] (e : M → ZFSet.{0}) (he : Function.Injective e) (hM : structCode κ e ∈ A) :
     TauCeti.internalScottRank (L := L) M ≤ ordinalOf A + 1 := by
   sorry
 
