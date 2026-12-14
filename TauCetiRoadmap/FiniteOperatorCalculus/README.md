@@ -575,8 +575,10 @@ the binomial identity of `p`.
 `Polynomial.derivative_bernoulli`, `Polynomial.hermite`;
 [SpecialFunctionsOrthogonalPolynomialsGeneral] 10.3.
 
-**Definition** (`IsAppell`): `deg sₙ = n` and `s′ₙ₊₁ = (n + 1) sₙ` (Roman, Section 2.5,
-pp. 26–27).
+**Definition** (`IsAppell`): over a commutative ring, `deg sₙ = n` and `s′ₙ₊₁ = (n + 1) sₙ`
+(Roman, Section 2.5, pp. 26–27). The theorems about Appell sequences are stated over `A`: the
+binomial form fails in positive characteristic (over `𝔽₂`, `sₙ = xⁿ` for `n ≠ 3` and
+`s₃ = x³ + x²` satisfy the definition, but `s₃` is not `∑ₖ (3 choose k) sₖ(0) x³⁻ᵏ = x³`).
 
 - **Binomial form** (`isAppell_iff`): `s` is Appell iff `s₀ ≠ 0` and
   `sₙ(x) = ∑ₖ (n choose k) sₖ(0) xⁿ⁻ᵏ` for every `n` (Kung–Rota–Yan, p. 209; Roman,
