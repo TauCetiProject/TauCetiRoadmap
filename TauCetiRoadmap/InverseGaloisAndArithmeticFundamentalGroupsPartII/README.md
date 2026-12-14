@@ -44,7 +44,8 @@ This is the second part of
 That roadmap provides the Hurwitz braid action, the topological Hurwitz spaces and the Hurwitz
 schemes, with the comparison of their étale and complex cohomology at each fixed `n`.
 ReductiveGroups provides the Salvetti complex behind the cell models, AlgebraicTopology the
-homology of finite covers, and DGAInfinity the spectral sequences of graded `Tor`.
+homology of finite covers, and SpectralSequencesAndConvergencePartII the hyperhomology and
+composite-functor spectral sequences applied to graded `Tor`.
 
 Layer 0 identifies Hurwitz homology with braid-group homology and builds the component ring
 `R = ⊕_n H_0(Hur_n; k)`, multiplied by gluing. For nonsplitting `c` and a suitable `U`,
@@ -431,9 +432,19 @@ tensor product of `TauCeti.trivialGrading` and the opposite grading
 For a graded left `R`-module `M` let `M[U] = ker(U : M → M)`, in the source grading, and `M/UM` in
 the target grading; put `A(M) = max(deg M[U], deg M/UM)` and
 `δ(M) = max(deg Tor_0^R(R̄, M), deg Tor_1^R(R̄, M))` (EVW16 (4.5.1)–(4.5.3), p. 18;
-the notation after Lemma 4.5). Finite `A(M)` is the meaning of eventual `U`-stability. *Needs:* §0.7,
-§0.8, §1.1; Tau Ceti `TauCeti.GradedModuleCat.bimoduleModuleTensor`; Mathlib
-`CategoryTheory.Functor.leftDerived`; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
+the notation after Lemma 4.5). Finite `A(M)` is the meaning of eventual `U`-stability. Prove that
+graded `Tor` over a graded `k`-algebra `S` (here `R` or `R̄`) is balanced: for a graded right
+`S`-module `N` and a graded left `S`-module `M`, `Tor_i^S(N, M)` is computed by a graded projective
+resolution of either variable, naturally in both, so a short exact sequence in either variable gives
+a long exact `Tor` sequence, and `Tor_i^S(N, M) = 0` for `i > 0` when `N` or `M` is projective.
+*Proof sketch.* Tau Ceti's balance of the left derived functors of a bifunctor applies to the
+balanced tensor bifunctor, which is exact in either variable when the other is projective: a graded
+projective module is a direct summand of a graded free one, and tensoring a module with `⊕ S[q_j]`
+gives the direct sum of its shifts by `q_j`. The long exact sequences are the homology sequences of a short
+exact sequence tensored termwise with a projective resolution of the other variable. *Needs:* §0.7,
+§0.8, §1.1; Tau Ceti `TauCeti.GradedModuleCat.bimoduleModuleTensor`,
+`CategoryTheory.Functor.leftDerivedBalanceNatIso`; Mathlib `CategoryTheory.Functor.leftDerived`,
+`CategoryTheory.ShortComplex.ShortExact.δ`.
 
 - `R̄ ⊗_R M` is naturally `M/UM`, compatibly with the left `R̄`-action.
 - `M[U]_n` is the kernel of `U : M_n → M_(n+a)`.
@@ -463,7 +474,7 @@ Construct, for every graded left `R`-module `M`, a first-quadrant spectral seque
 inner `Tor` is a left `R̄`-module, and commutativity of `R` is not used (EVW16 (4.3.1), p. 17;
 §4.3). *Proof sketch.* `R̄ ⊗_R −` takes graded free `R`-modules to graded free
 `R̄`-modules, so the composite-functor spectral sequence applies; each total degree has finitely
-many bidegrees. *Needs:* §1.2; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
+many bidegrees. *Needs:* §1.2; SpectralSequencesAndConvergencePartII §3.4.
 
 **Checks.**
 
@@ -492,8 +503,7 @@ reduces to `N = k`. *Needs:* §1.1, §1.2; Tau Ceti `TauCeti.BalancedTensorProdu
 Prove: for a graded left `R̄`-module `V`, `deg Tor_i^(R̄)(k, V) ≤ i deg R̄ + deg V` for every `i ≥ 0`,
 and in particular `≤ i A1 + deg V` (EVW16 Lemma 4.5, p. 17). *Proof sketch.* A
 graded free right resolution of `k` over `R̄` can be chosen with `i`-th term generated in degrees
-`≤ i deg R̄`; tensor with `V` and apply §1.4. *Needs:* §1.4, §1.2; DGAInfinity Layer 5
-(gap:dga-graded-tor-spectral-sequences).
+`≤ i deg R̄`; tensor with `V` and apply §1.4. *Needs:* §1.4, §1.2.
 
 **Checks.**
 
@@ -511,7 +521,7 @@ Prove: for every graded left `R`-module `M`, `A(M) ≤ δ(M) + A1`; more precise
 second map has degree `a` (EVW16 Lemma 4.6 and (4.6.3), p. 18). *Proof
 sketch.* Factor `U : M → M` through `UR ⊗_R M`, tensor the sequences `R[U] → R → UR` and
 `UR → R → R̄` with `M`, and apply §1.4 with `deg H_0^aug(M) ≤ deg M/UM ≤ δ(M)`. *Needs:* §1.2,
-§1.4; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
+§1.4.
 
 **Checks.**
 
@@ -528,7 +538,7 @@ the proof there). *Proof sketch.* `R[U]` is a right `R̄`-module; resolve it by 
 homogeneous complex `P_0 = R`, `P_1 = R[a]`, `P_j = Q_(j−2)[a]` for `j ≥ 2`. The hyperhomology
 spectral sequence of `P ⊗_R M` bounds `Tor_b^R(R̄, M)`, `b ≥ 2`, by the pieces
 `(b − u − 1) A1 + a + deg Tor_u^R(R̄, M)`, `0 ≤ u ≤ b − 2`, and `a ≤ A1` with induction gives
-`δ(M) + b A1`. *Needs:* §1.2, §1.5; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
+`δ(M) + b A1`. *Needs:* §1.2, §1.5; SpectralSequencesAndConvergencePartII §2.6.
 
 **Checks.**
 
@@ -573,7 +583,7 @@ Prove: for a graded right `R`-module `N` and a graded left `R`-module `M`,
 (EVW16 Proposition 4.10, p. 20). *Proof sketch.* Reduce to `N = k` by
 filtering; in §1.3 a term of total degree `i = a' + b` has degree at most
 `a' deg R̄ + b A1 + δ(M)` by §1.5 and §1.7, and §1.9 bounds `δ(M)`. *Needs:* §1.3, §1.5,
-§1.7, §1.9; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
+§1.7, §1.9, §1.2.
 
 **Checks.**
 
@@ -692,8 +702,8 @@ p. 21, with the positive slope of the conventions). *Proof sketch.* Apply the
 hyperhomology spectral sequence to the right-free complex `K(R)` and a free resolution of `M`; on
 the diagonal `i + j = q`, §1.10 and §1.15 give
 `max(deg H_0^aug, deg H_1^aug) + (A2 + j) + A1 i + 4 A1`, and `j + A1 i ≤ A1 q` because `A1 ≥ 1`.
-*Needs:* §1.12, §1.15, §1.10; DGAInfinity Layer 5
-(gap:dga-graded-tor-spectral-sequences); Mathlib `CategoryTheory.SpectralSequence`.
+*Needs:* §1.12, §1.15, §1.10, §1.2; SpectralSequencesAndConvergencePartII §2.6; Mathlib
+`CategoryTheory.SpectralSequence`.
 
 **Checks.**
 
@@ -710,7 +720,7 @@ Prove: there are a natural isomorphism `H_0^aug(M) ≅ H_0(K(M))` and a natural 
 `i = 0, 1` (EVW16 (4.14.1), p. 22). *Proof sketch.* Factor
 `K(M)_1 → M` as `k[c] ⊗ M[1] → R_+ ⊗_R M → M`; the first map is surjective, kills the image of
 `K(M)_2` by the relation of §0.6, and the kernel of the second is `Tor_1^R(k, M)`. *Needs:*
-§1.11, §1.2; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences).
+§1.11, §1.2.
 
 **Checks.**
 
@@ -753,8 +763,9 @@ constants depend only on `(G, c)` and `D`, not on the permitted field (EVW16 The
 
 ### Dependencies
 
-Layer 0; DGAInfinity Layer 5 (gap:dga-graded-tor-spectral-sequences);
-Tau Ceti `TauCeti.GradedModuleCat`, `TauCeti.BalancedTensorProduct`;
+Layer 0; SpectralSequencesAndConvergencePartII §§2.6, 3.4;
+Tau Ceti `TauCeti.GradedModuleCat`, `TauCeti.BalancedTensorProduct`,
+`CategoryTheory.Functor.leftDerivedBalanceNatIso`;
 Mathlib `CategoryTheory.GradedObject`, `CategoryTheory.SpectralSequence`,
 `CategoryTheory.Functor.leftDerived`.
 
@@ -1546,9 +1557,9 @@ following statements of the source are corrected where they are used.
 
 ## Downstream consumers
 
-- ArithmeticStatisticsPartVIII takes the uniform étale Betti bound for its §5.19 from its own
-  §5.16 (*Uniform Betti numbers of Hurwitz schemes*), with the hypotheses of §5.3 here: `G`
-  centreless, `c` rational, nonsplitting and generating, coefficient primes `ℓ > max(|G|, q, n)`.
+- ArithmeticStatisticsPartVIII takes §0.2 for the nonsplitting of its generalized dihedral data,
+  and for its §5.19 the uniform étale Betti bound of §5.3, with its hypotheses: `G` centreless, `c`
+  rational, nonsplitting and generating, coefficient primes `ℓ > max(|G|, q, n)`.
 - HomologicalStabilityOfGeneralLinearGroups names this roadmap as the owner of homological
   stability for Hurwitz spaces and consumes none of its targets.
 - A roadmap that needs the unmarked stability or the field Betti bounds for a group with
@@ -1579,9 +1590,10 @@ This roadmap owns:
   the trivial group `B_0`), the identification of Hurwitz homology with braid-group homology with
   permutation coefficients, the component ring, the central stabilization sum and its stability on
   components (Layer 0);
-- graded support degrees, central torsion and its defects, the change-of-rings estimates, graded
-  Nakayama with support control, the K-complex, its generator homotopies, and the theorem that low
-  K-homology controls stabilization, all for the component ring (Layer 1);
+- graded support degrees, the balance of graded `Tor`, central torsion and its defects, the
+  change-of-rings estimates, graded Nakayama with support control, the K-complex, its generator
+  homotopies, and the theorem that low K-homology controls stabilization, all for the component
+  ring (Layer 1);
 - the identification of the boundary-fixed mapping class group of the marked disc with
   `TauCeti.BraidGroup n`, the arc complexes `F(S; Δ, Λ) ⊇ A(S; Δ, Λ)` of a disc with finitely many
   boundary points `Δ` and interior points `Λ`, the based arc complex of the punctured disc, its
@@ -1638,23 +1650,16 @@ It does not own, and consumes by name:
   homotopy equivalences, the thick realization `TauCeti.fatRealization` of a semisimplicial
   space, the abelian category
   `TauCeti.GradedModuleCat` of internally graded modules over a graded algebra, its shifts and
-  graded free modules, and the graded balanced tensor product: Tau Ceti;
-- the long exact sequences and spectral sequences of graded `Tor`: DGAInfinity Layer 5
-  (gap:dga-graded-tor-spectral-sequences);
+  graded free modules, the graded balanced tensor product, and the balance of the left derived
+  functors of a bifunctor: Tau Ceti;
+- the hyperhomology and composite-functor spectral sequences of left derived functors, applied here
+  to graded `Tor`: SpectralSequencesAndConvergencePartII §§2.6, 3.4;
 - group homology, representations, monoid algebras and their gradings, graded objects and
   spectral-sequence pages: Mathlib.
 
-ArithmeticStatisticsPartVIII §5.16 states, for its own §5.19, the component-ring stability with
-one exponent `D` for all subgroups, the graded `Tor` spectral sequences, the K-complex bound, the
-arc spectral sequence, EVW Theorem 6.1 for the marked and full-monodromy Hurwitz spaces of every
-nonsplitting pair, Corollary 6.2 for `CHur^c_{G,n}/G` with `G` centreless, the finite cell models
-of `Hur^c_{G,n}`, `CHur^c_{G,n}` and (for centreless `G`) `CHur^c_{G,n}/G`, the field Betti bound
-for `CHur^c_{G,n}/G` with `G` centreless, and the uniform étale Betti bound for every centreless
-`G` and rational nonsplitting generating class; it imports nothing from this roadmap. Layers 0–5
-prove these theorems in the generality stated here, which contains those statements, and beyond
-them the unmarked stability of `Hur_n/G` and `CHur_n/G` for every finite `G` (§4.5), through the
-homology of the conjugation quotient for a non-free action (§4.4), and the field Betti bound for
-all four Hurwitz variants and every finite `G` (§5.2). Nothing here is cited from
+ArithmeticStatisticsPartVIII imports §0.2, for the nonsplitting of its generalized dihedral data,
+and §5.3, for the uniform étale Betti bound in its §5.19, and states none of the theorems of
+Layers 0–5. Nothing here is cited from
 ArithmeticStatisticsPartVIII, and every supplier of this roadmap precedes it in the build order.
 
 A stabilization map that commutes with Frobenius, and limits of Cohen–Lenstra type over `𝔽_q(t)`
@@ -1775,6 +1780,11 @@ IG.5 are for one `n` at a time.
   `B`-module to a graded left `A`-module, additively in the module; with `A = k` graded by
   `TauCeti.trivialGrading`, a graded right `R`-module `N` gives the additive functor `N ⊗_R −`
   whose left derived functors are graded `Tor_i^R(N, −)`.
+- `CategoryTheory.Functor.leftDerivedBalanceNatIso`
+  (`TauCeti/CategoryTheory/Abelian/LeftDerived/Balance.lean`): for a bifunctor `T : 𝒜 ⥤ ℬ ⥤ 𝒟` of
+  abelian categories with projective resolutions, additive in each variable and preserving homology
+  in either variable when the other is projective, a natural isomorphism between its left derived
+  functors in the first variable and in the second.
 - `PreAbstractSimplicialComplex.IsCombinatorialBall K n` and
   `PreAbstractSimplicialComplex.IsCombinatorialSphere K n`
   (`TauCeti/AlgebraicTopology/SimplicialComplex/CombinatorialManifold/Basic.lean`; the other files
@@ -1950,25 +1960,25 @@ the arcs pointwise restricts, with two arcs that each form such a system with it
 point of `Λ` with it isotopic in the cut surface when they are isotopic in `F` relative to `∂F ∪ Λ`
 (the cutting of §1.7.2 is along one proper arc).
 
-### From TauCetiRoadmap.DGAInfinity
+### From TauCetiRoadmap.SpectralSequencesAndConvergencePartII
 
-- Layer 5: derived tensor products and semi-free resolutions.
+- §2.6: for an additive functor `F` out of an abelian category with enough projectives and a
+  bounded-above complex `K`, the hyperhomology spectral sequences `E¹_(p,q) = L_q F(K_p)` and
+  `E²_(p,q) = L_p F(H_q(K))`, converging strongly with finite filtrations to `L_(p+q) F(K)`, with
+  `L_n F(A) ≅ (F.leftDerived n).obj A` for an object `A`.
+- §3.4: for additive `F : 𝒜 → ℬ` and right exact `G : ℬ → 𝒞`, with enough projectives in `𝒜` and
+  `ℬ` and `F` sending projectives to `G`-acyclic objects, the spectral sequence
+  `E²_(p,q) = L_p G(L_q F(A)) ⇒ L_(p+q)(G ∘ F)(A)`, converging strongly with finite filtrations.
 
 The graded modules, their shifts, graded free modules and the graded balanced tensor product are
 Tau Ceti's (*From Tau Ceti*), without Koszul signs, and graded `Tor_i^R(N, −)` is
 `CategoryTheory.Functor.leftDerived` of the additive functor `N ⊗_R −` on
-`TauCeti.GradedModuleCat`; DGAInfinity is consumed only for the homological algebra of that `Tor`.
-
-What DGAInfinity must provide (gap:dga-graded-tor-spectral-sequences): in Layer 5, for a connected
-nonnegatively graded `k`-algebra `R`, not necessarily commutative, and graded `Tor_i^R(N, M)` of
-a graded right module `N` and a graded left module `M` defined as above: its computation by a
-graded free resolution of either variable, the long exact sequences in either variable, the
-composite-functor spectral sequence `Tor_i^(R̄)(k, Tor_j^R(R̄, M)) ⇒ Tor_(i+j)^R(k, M)` for a
-quotient `R → R̄ → k`, and the hyperhomology spectral sequence of a bounded-below complex of
-right modules tensored with a left module, all preserving the internal grading and with
-finite-diagonal convergence. ArithmeticStatisticsPartVIII §5.16 (*Tor spectral sequences over
-graded algebras*) states the same spectral sequences for its own use; their generic form is
-DGAInfinity's, and this roadmap takes it from there.
+`TauCeti.GradedModuleCat`, abelian with enough projectives, with the derived categories of Mathlib's
+`HasDerivedCategory.standard`. §1.3 applies §3.4 to `F = R̄ ⊗_R −` and `G = k ⊗_(R̄) −`, with
+`G ∘ F ≅ k ⊗_R −`; §§1.7 and 1.16 apply §2.6 to `F = − ⊗_R M` on graded right modules, at the
+splice resolving `R̄` and at `K(R)`, where `L_q F = Tor_q^R(−, M)` by the balance of §1.2. Each
+total degree meets finitely many bidegrees, and the pages are graded modules with maps of internal
+degree zero.
 
 ## References
 
