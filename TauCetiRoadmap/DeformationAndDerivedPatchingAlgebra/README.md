@@ -1957,7 +1957,7 @@ Tau Ceti also supplies `TauCeti.IsRegularLocalRing.isDomain`, `TauCeti.IsRegular
 
 `TauCeti.RingTheory.ReesAlgebra.Grading` provides the grading of the existing Rees algebra, `reesAlgebra.grade`, `reesAlgebra.isInternal_grade`, its degree-zero equivalence and degree-one generators. `RingTheory.GradedAlgebra.Homogeneous.Quotient` supplies the quotient grading of a homogeneous ideal, and `RingTheory.GradedAlgebra.Completion` supplies its graded-component series map. Above only identification of the **ordinary adic quotient and module**, their native degree pieces and their coefficient-change comparisons are additional. Generic internal-decomposition, orthogonality and homogeneous-quotient machinery is consumed through these interfaces.
 
-`TauCeti.RingTheory.Length` also supplies `Ideal.isFiniteLength_quotient_of_radical_eq_maximalIdeal` for a Noetherian local ring, and `TauCeti.length_self_eq_top_of_ringKrullDim_pos`. The module annihilator and coefficient comparisons above extend these ring-quotient statements.
+`TauCeti.RingTheory.Length` also supplies `Ideal.isFiniteLength_quotient_of_isMaximal_radical` for an ideal of a Noetherian ring whose radical is maximal, and `TauCeti.length_self_eq_top_of_ringKrullDim_pos`. The module annihilator and coefficient comparisons above extend these ring-quotient statements.
 
 ### From other Tau Ceti roadmaps
 
