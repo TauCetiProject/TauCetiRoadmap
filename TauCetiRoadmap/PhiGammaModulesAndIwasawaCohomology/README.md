@@ -2490,7 +2490,7 @@ checks both `ψ` cokernels separately before its annular generation consequence.
 
 ## Layer 6: specialized Wach interfaces
 
-### 6.0 Wach modules and filtered crystalline reduction
+### 6.0 Wach modules
 
 For `F=W(k)[1/p]` with `k` perfect, a crystalline E-representation `V` and a `G_F`-stable `O_E` lattice `T`,
 construct the rational N_F(V) and the embedded integral lattice
@@ -2500,31 +2500,25 @@ interval and twist to the positive convention. Impose finite freeness over `E⊗
 q-height bound, with `q=φ(π)/π`; untwist with the specified lattice. The `φ`-linearization is invertible
 after the required `q` or `π` localization, not necessarily over the positive ring. Prove existence,
 uniqueness inside `D(V)` and `D(T)` respectively, reconstruction of the lattice/representation, tensor,
-dual and interval-twist laws. Identify N_F(T)[1/p] with N_F(V) and construct the canonical
-filtered comparison `D_cris(V) ≅ N(V)/πN(V)`, with
-filtration `Fil^i N(V)={x∈N(V) : φ(x)∈q^i N(V)}` in the applicable twisted convention and the induced filtration
-on reduction. The crystalline Frobenius and coefficient Frobenius are retained. Sources: Berger-Wach-2004
-Proposition II.1.1, §§II–III and Proposition III.4.2, with the cited errata; Theorem III.4.4 and
-Corollary III.4.5, manuscript p.22, for the filtration; LLZ-2011 §2C.  The specialized base changes
+dual and interval-twist laws. Identify N_F(T)[1/p] with N_F(V). The filtered comparison
+`D_cris(V) ≅ N(V)/πN(V)` of these modules is deduced from Berger's comparison over the open disc and is stated
+in §6.4a. Sources: Berger-Wach-2004
+Proposition II.1.1, §§II–III and Proposition III.4.2, with the cited errata; LLZ-2011 §2C.  The specialized base changes
 and good-basis coordinates are §§6.1–6.2.
 *Needs:* §§1.0–1.3 integral realization and positive period rings; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline
-periods and invariant functor; §6.4 (1)–(2), for the filtered comparison.
+periods and invariant functor.
 
 **API.**
 
 - Wach modules are unique with the stated embedded-lattice, height and Γ conditions; scalar extension
   recovers the prescribed crystalline representation.
-- Reduction modulo π recovers D_cris with its displayed filtration; tensor and Tate twist use the height and
-  period factors fixed below.
+- Tensor and Tate twist use the height and period factors fixed below.
 
 **Checks.**
 
-- The trivial lattice has the standard positive rank-one module, trivial `Γ` reduction and height zero; its
-  filtered reduction has only jump zero.
+- The trivial lattice has the standard positive rank-one module, trivial `Γ` reduction and height zero.
 - For `T=O_E(r)`, the crystalline basis `t^(−r)e_r` has Frobenius `p^(−r)`, whereas the Tate basis of its
   Robba realization is `φ`-fixed. The interval twist must reproduce both conventions.
-- For `V=ℚ_p(−1)`, put `n=πe_(−1)`. Then `φ(n)=qn`, so the image of `n` lies in
-  `Fil¹(N(V)/π)` and spans it, matching `Fil¹ D_cris(V)=D_cris(V)`. Using `qφ*N=q²N` would lose it.
 - Replacing `T` by pT scales its embedded Wach lattice by `p` while leaving `N(V)` unchanged after
   rationalization.
 - A noncrystalline de Rham representation is excluded; a finite ramified `F` is outside this unramified Wach
@@ -2538,34 +2532,34 @@ Let `F=W(k)[1/p]` with `k` perfect, `V` crystalline over `F` with a `G_F`-stable
 `F′/F` finite unramified. Construct the unramified Wach comparison as the canonical comparison
 `A_{F′}^+⊗_{A_F^+}N_F(T) ≅ N_{F′}(T|G_{F′})`, with the corresponding rational comparison. Prove its embedding
 into the period realization, `Γ` and `φ` compatibility, transitivity, tensor/twist compatibility and
-compatibility with filtered reduction modulo `π`. Finite base extension makes the displayed tensor complete;
+compatibility with the filtered reduction modulo `π` of §6.4a. Finite base extension makes the displayed tensor complete;
 do not replace it by an arbitrary infinite unramified completed union. Source: Berger-Wach-2004 Proposition
 II.1.1, pp.11–13, and Proposition III.4.2, p.21, using uniqueness of the Wach module of §6.0. No ramified-base
 version is asserted.
-*Needs:* §6.0 embedded Wach uniqueness and filtered reduction; §1.0 finite field and coefficient realization.
+*Needs:* §6.0 embedded Wach uniqueness; §6.4a filtered reduction; §1.0 finite field and coefficient realization.
 
 For a finite flat map `C→C′` of integral coefficient rings for which the finite-free Wach category of §6.0 and
 its height interval are defined, construct C′⊗_C N(T) ≅ N(C′⊗_C T); in
 particular this includes `O_E→O_{E′}` for a finite coefficient field extension. Check freeness, trivial `Γ`
 reduction and the q-height conditions after flat scalar extension, then use uniqueness inside the period
 realization. After rationalization obtain the corresponding comparison for `N(V)`, `D_cris(V)` and their
-filtered identification. Prove compatibility with unramified field extension through the commuting square of
+filtered identification of §6.4a. Prove compatibility with unramified field extension through the commuting square of
 the two scalar changes, and with compositions and interval twists. These are consequences of the same Wach
 uniqueness theorem and the supplied finite coefficient comparison; an arbitrary nonflat map does not preserve
 the height and kernel conditions by this argument.
-*Needs:* §6.0 embedded Wach uniqueness and filtered reduction; §1.0 finite field and coefficient realization.
+*Needs:* §6.0 embedded Wach uniqueness; §6.4a filtered reduction; §1.0 finite field and coefficient realization.
 
 **API.**
 
-- For finite unramified base extension, the Wach comparison preserves the embedded integral lattice and
-  filtered crystalline reduction.
+- For finite unramified base extension, the Wach comparison preserves the embedded integral lattice and the
+  filtered crystalline reduction of §6.4a.
 - These comparisons compose for a tower of unramified extensions and commute with finite flat coefficient
   change on the stated coefficient rings.
 
 **Checks.**
 
-- Extending coefficients and then extending `F` gives the same embedded Wach lattice and filtered reduction as
-  performing the operations in the opposite order.
+- Extending coefficients and then extending `F` gives the same embedded Wach lattice and filtered reduction
+  (§6.4a) as performing the operations in the opposite order.
 - For `F′=F` the map is the identity, not a choice of a new basis.
 - For the trivial lattice the map is the scalar extension of `A_F^+⊗O_E` and reduces to the usual unramified
   `D_cris` scalar extension.
@@ -2600,7 +2594,7 @@ For the prescribed rational crystalline-basis version the rational good-basis th
 `Fil⁰D_cris(V)=D_cris(V)`. In the standing convention this means weights `0≤s_1≤⋯≤s_d`; LLZ-2011 §1.3.4
 and §2.1 label these by their negatives, `−s_d≤⋯≤−s_1≤0`. For any E-basis `ν_i` of `D_cris(V)`, choose
 an `E⊗B^+` basis `n_i` of `N(V)` lifting
-it such that `(1+π)φ(n_i)` form a `Λ_E(Γ)`-basis of `(φ*N(V))^{ψ=0}`. With `D(Γ,E)` the analytic
+it through the filtered reduction of §6.4a such that `(1+π)φ(n_i)` form a `Λ_E(Γ)`-basis of `(φ*N(V))^{ψ=0}`. With `D(Γ,E)` the analytic
 distribution algebra of §2.7, prove the scalar-extension isomorphism the analytic coordinate comparison:
 `D(Γ,E)⊗_(Λ_E(Γ))(φ*N(V))^{ψ=0} ≅ (φ*N_Wach,rig^+(V))^{ψ=0}`, induced by `λ⊗x↦λ·x`.
 The same vectors are then a `D(Γ,E)`-basis of this positive analytic target. Sources: LLZ-2011
@@ -2612,8 +2606,8 @@ formulation in LLZ-2010 Lemma 3.15, manuscript pp.12–13: for a positive V with
 are not identified with coordinates for `V`. The Tate twist has the same meaning in both conventions:
 `V(m)` has standing weights `r_i−m`, while its source labels are `m−r_i`. The global hypothesis `p` odd
 in both LLZ papers is retained.
-*Needs:* §§6.0–6.1 Wach modules and coefficient change; §2.5 integral ψ coordinates; §§2.7–2.8 scalar
-Mellin; TauCeti.completedGroupAlgebra.
+*Needs:* §§6.0–6.1 Wach modules and coefficient change; §6.4a filtered reduction, for the lift of a basis of
+`D_cris(V)`; §2.5 integral ψ coordinates; §§2.7–2.8 scalar Mellin; TauCeti.completedGroupAlgebra.
 
 Define the Wach ψ-zero coordinate isomorphism only from a chosen good basis, and prove inverse, coefficient extension,
 analytic extension and the matrix basis-change formula. If `n′=Bn`, the Frobenius vectors change by `φ(B)`, so
@@ -2624,8 +2618,8 @@ Mellin; TauCeti.completedGroupAlgebra.
 
 **API.**
 
-- Under the stated odd-prime positivity hypotheses a prescribed crystalline basis has a good Wach lift, and
-  its ψ-zero vectors give the analytic coordinate isomorphism.
+- Under the stated odd-prime positivity hypotheses a prescribed crystalline basis has a good Wach lift
+  through the filtered reduction of §6.4a, and its ψ-zero vectors give the analytic coordinate isomorphism.
 - Changing a good basis changes coordinates by its Frobenius-transformed transition matrix; the integral
   good-basis statement retains its own hypotheses.
 
@@ -2692,9 +2686,9 @@ and its normalization; the containment theorem itself has its stated unramified 
 
 ### 6.4 Berger's comparison over the open disc
 
-Sections 6.4–6.6 continue §6.0 for a finite unramified `F/ℚ_p`: Berger's comparison of a Wach module
-with its crystalline module over the open unit disc (6.4), the action of `Γ_F` modulo `φ^{s−1}(q)`
-(6.5), and Wach's crystallinity criterion (6.6). Throughout §§6.4–6.6, `E/ℚ_p` is finite, `V`, `T`,
+Sections 6.4, 6.5 and 6.6 continue §6.0: Berger's comparison of a Wach module with its crystalline module
+over the open unit disc (6.4), for `F=W(k)[1/p]` with `k` perfect as in §6.0, and, for a finite unramified
+`F/ℚ_p`, the action of `Γ_F` modulo `φ^{s−1}(q)` (6.5) and Wach's crystallinity criterion (6.6). Throughout §§6.4–6.6, `E/ℚ_p` is finite, `V`, `T`,
 `N(V)`, `N(T)` and `q = φ(π)/π` are as in §6.0, and Hodge–Tate weights are in the standing convention
 (`ℚ_p(1)` has weight `−1`). Write `B_rig,F^+` for the ring of power series in `π` over `F`
 converging on the open unit disc, with the Frobenius `φ` (the Witt Frobenius on coefficients and
@@ -2721,24 +2715,21 @@ The route takes two inputs, proved here with it: for positive crystalline `V`, `
 the Robba realization of §1.2, without inverting `t` (Berger-diffeq Theorem 3.6 and Proposition 3.7, the
 crystalline case); and `B_rig,F^+` has elementary divisors: every square matrix over it is
 `P·Diag(f_1, …, f_n)·Q` with `P`, `Q` invertible and `f_1 ∣ ⋯ ∣ f_n` (Berger-diffeq Proposition 4.12 (5)).
-*Needs:* §6.0 (existence, uniqueness and interval twist of `N(V)` only; the filtered comparison of §6.0
-is deduced from (1) and (2)); §6.2 (the definitions of `B_rig,E^+` and `N_Wach,rig^+(V)`, for `F = ℚ_p`,
-`p` odd); §1.2 the Robba realization `D_rig(V)`; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline periods and
+*Needs:* §6.0 (existence, uniqueness and interval twist of `N(V)` only; the filtered comparison is deduced
+from (1) and (2)); §1.2 the Robba realization `D_rig(V)`; PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline periods and
 invariant functor.
 
 **API.**
 
 - The comparison is compatible with direct sums, tensor products and Tate twists of crystalline
   representations.
-- For `F = ℚ_p` and `p` odd, `(E⊗B_rig,F^+) ⊗_{E⊗B_F^+} N(V)` is the positive analytic Wach module
-  `N_Wach,rig^+(V)` of §6.2.
 
 **Checks.**
 
 - `V = E`: `N(V) = E⊗B_F^+` and `D_cris(V) = E⊗F`; the inclusion of (2) is an equality, all
   elementary divisors being `1`.
 - (*`t` must be inverted*) `F = ℚ_p`, `V = ℚ_p(−1)` (weight `1`), `d = te_{−1}` spanning
-  `D_cris(V)`: the Wach generator is `πe_{−1} = (π/t)·d` (§6.0's Checks), so
+  `D_cris(V)`: the Wach generator is `πe_{−1} = (π/t)·d` (§6.4a's Checks), so
   `d = (t/π)·πe_{−1}` with `t/π = ∏_{s≥1}φ^{s−1}(q)/p`, the elementary divisor of (2) with exponent
   `1`. `π/t` has a pole at every `ζ_{p^s} − 1`, `s ≥ 1`: `N(V)` is not contained in
   `B_rig,F^+ ⊗ D_cris(V)`, and `B_rig,F^+ ⊗ N(V)` has no `Γ_F`-invariant basis, its invariant
@@ -2752,6 +2743,33 @@ invariant functor.
   product over the odd `s` on one factor and over the even `s` on the other, neither a power of
   `t/π`; over `B_rig,F^+` the divisors are `1` and `(t/π)^5`, each `[E:F]` times, the weights of the
   underlying `ℚ_p`-representation being `0` and `5`.
+
+### 6.4a Filtered crystalline reduction
+
+For `F`, `V` and the Wach module `N(V)` as in §6.0, construct the canonical filtered comparison
+`D_cris(V) ≅ N(V)/πN(V)`, with filtration `Fil^i N(V)={x∈N(V) : φ(x)∈q^i N(V)}` in the applicable twisted
+convention and the induced filtration on reduction. The crystalline Frobenius and coefficient Frobenius are retained. The comparison is deduced from
+§6.4 (1)–(2). Sources: Berger-Wach-2004 Theorem III.4.4 and Corollary III.4.5, manuscript p.22, for the
+filtration.
+*Needs:* §6.0 (existence, uniqueness and interval twist of `N(V)`); §6.4 inclusion and elementary divisors;
+PadicPeriodRings §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline periods and invariant functor.
+
+**API.**
+
+- Reduction modulo π recovers D_cris with its displayed filtration.
+
+**Checks.**
+
+- For the trivial lattice the filtered reduction has only jump zero.
+- For `V=ℚ_p(−1)`, put `n=πe_(−1)`. Then `φ(n)=qn`, so the image of `n` lies in
+  `Fil¹(N(V)/π)` and spans it, matching `Fil¹ D_cris(V)=D_cris(V)`. Using `qφ*N=q²N` would lose it.
+
+### 6.4b The positive analytic Wach module over `ℚ_p`
+
+With `B_rig,F^+` as in §6.4 and `N(V)` as in §6.0: for `F = ℚ_p` and `p` odd,
+`(E⊗B_rig,F^+) ⊗_{E⊗B_F^+} N(V)` is the positive analytic Wach module `N_Wach,rig^+(V)` of §6.2.
+*Needs:* §6.2 (the definitions of `B_rig,E^+` and `N_Wach,rig^+(V)`, for `F = ℚ_p`, `p` odd); §6.4 the ring
+`B_rig,F^+`; §6.0 the Wach module `N(V)`.
 
 ### 6.5 The action of `Γ_F` modulo `φ^{s−1}(q)`
 
@@ -2793,11 +2811,11 @@ valuations bounded below, while `φ` multiplies negative valuations by `p`, and 
 to `p^k` because `p·a ∈ A^+` implies `a ∈ A^+`. So `V` is of finite height, and `N` is a free
 `φ`- and `Γ_F`-stable lattice of finite `q`-height in `D^+(T)` on which `Γ_F` acts trivially modulo
 `π`: Wach's criterion makes `V` crystalline, its weights being the jumps of the filtration
-`Fil^iN(V) = {x : φ(x) ∈ q^iN(V)}` of §6.0, which lie in `[0, h]`. The uniqueness of §6.0 gives
+`Fil^iN(V) = {x : φ(x) ∈ q^iN(V)}` of §6.4a, which lie in `[0, h]`. The uniqueness of §6.0 gives
 `N = N(T)`. Sources: Wach-1996, Théorème, p. 380, with Remarque a), p. 381 (crystallinity of a
 representation of finite height with such an `N`); Berger-Wach-2004 Définition III.4.1 and
 Proposition III.4.2, read with the erratum, and Proposition II.1.1 (the weights and `N = N(T)`).
-*Needs:* §1.0 integral étale realization; §6.0 Wach lattices, uniqueness and filtration; PadicPeriodRings
+*Needs:* §1.0 integral étale realization; §6.0 Wach lattices and uniqueness; §6.4a filtration; PadicPeriodRings
 §§3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4 crystalline representations.
 
 **API.**
@@ -2829,13 +2847,14 @@ but not the `Γ` condition.
 
 ### Dependencies
 
-Layers 1,2 and 5; the Wach and crystalline comparisons of §6.0. Good-basis coordinates have the odd-prime
-restriction of their original sources; no dyadic extension is inferred from rational averaging.
+Layers 1,2 and 5; the Wach comparisons of §6.0 and the crystalline comparison of §6.4a. Good-basis
+coordinates have the odd-prime restriction of their original sources; no dyadic extension is inferred from
+rational averaging.
 
-Sections 6.4–6.6 use the Wach modules of §6.0 with their existence, uniqueness and interval twist for
-§§6.4–6.5, and their filtration for §6.6 (the filtered comparison of §6.0 is deduced in the source from
-§6.4, so §§6.4–6.5 do not use it); §6.2 for the positive analytic module when `F = ℚ_p` and `p` is odd;
-§§1.0 and 1.2; PadicPeriodRings §§1.1–1.9 and 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
+Sections 6.4–6.6 use the Wach modules of §6.0 with their existence, uniqueness and interval twist; §6.4a
+deduces their filtered comparison from §6.4, and §6.6 uses its filtration; §6.4b uses §6.2 for the positive
+analytic module when `F = ℚ_p` and `p` is odd; §§1.0 and 1.2;
+PadicPeriodRings §§1.1–1.9 and 3.1–3.3, 5.1–5.6, 6.1–6.3, 7.1–7.4.
 
 ## Layer 7: characters, weights and global triangulations
 
