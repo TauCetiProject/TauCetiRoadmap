@@ -27,7 +27,7 @@ Roadmap files do not import one another, so `SharedLindley.lindley` is an explic
 mirror of the supplier's recursion used to elaborate these interfaces. It repeats the supplier
 equation rather than introducing a second mathematical recursion; the two-input adapter below
 is the only additional spelling. The dependency bridge `QueueInput.waiting_tail_tendsto_mm1`
-and all unfinished targets have `sorry` bodies. Successful elaboration validates their types,
+and the interfaces with `sorry` bodies are explicitly marked. Successful elaboration validates their types,
 not their proofs.
 
 The `CustomerPath` portions of Layers 1 and 4 use only traces and existing integration/limit
@@ -147,6 +147,7 @@ def arrivalRate (p : CustomerPath) (T : ℝ) : ℝ := (p.count T : ℝ) / T
 def meanSojourn (p : CustomerPath) (T : ℝ) : ℝ :=
   p.totalSojourn T / (p.count T : ℝ)
 
+/-- The population reduces to the finite arrival cohort on bounded horizons. -/
 theorem population_eq_sum (p : CustomerPath) {T t : ℝ} (_hT : 0 ≤ T) (ht : t ≤ T) :
     p.population t = ∑ n ∈ Finset.range (p.count T), p.presence n t := by
   apply tsum_eq_sum
@@ -158,12 +159,14 @@ theorem population_eq_sum (p : CustomerPath) {T t : ℝ} (_hT : 0 ≤ T) (ht : t
   intro h
   exact (not_le_of_gt (lt_of_le_of_lt ht ha)) h.1
 
+/-- Each customer's presence indicator is integrable. -/
 theorem integrable_presence (p : CustomerPath) (n : ℕ) :
     Integrable (p.presence n) := by
   exact (integrableOn_const (C := (1 : ℝ)) (by simp : volume (Ico (p.arrival n) (p.departure n)) ≠ ⊤)
     : IntegrableOn (fun _ : ℝ => (1 : ℝ)) (Ico (p.arrival n) (p.departure n))).integrable_indicator
       measurableSet_Ico
 
+/-- The presence integral is the length of the clipped customer interval. -/
 theorem integral_presence (p : CustomerPath) {T : ℝ} {n : ℕ}
     (hn : p.arrival n ≤ T) :
     (∫ t in Ico 0 T, p.presence n t) = min (p.departure n) T - p.arrival n := by
@@ -245,35 +248,38 @@ def departureTime (Q : QueueInput Ω P) (n : ℕ) (ω : Ω) : ℝ :=
 def sojournTime (Q : QueueInput Ω P) (n : ℕ) (ω : Ω) : ℝ :=
   Q.waitingTime n ω + Q.service n ω
 
-/- This is a definition-level sanity check, not an additional implementation target. -/
+/-- Definition-level sanity check for the empty initial condition. -/
 @[simp] theorem waitingTime_zero (Q : QueueInput Ω P) (ω : Ω) :
     Q.waitingTime 0 ω = 0 := by
   sorry
 
-/- This is a definition-level sanity check, not an additional implementation target. -/
+/-- Definition-level sanity check for the waiting-time recurrence. -/
 theorem waitingTime_succ (Q : QueueInput Ω P) (n : ℕ) (ω : Ω) :
     Q.waitingTime (n + 1) ω =
       max 0 (Q.waitingTime n ω + Q.service n ω - (Q.interarrival n ω : ℝ)) := by
   sorry
 
-/- This restates the supplied recursion's nonnegativity as a sanity check. -/
+/-- Sanity check restating the supplied recursion's nonnegativity. -/
 theorem waitingTime_nonneg (Q : QueueInput Ω P) (n : ℕ) (ω : Ω) :
     0 ≤ Q.waitingTime n ω := by
   sorry
 
+/-- Waiting time is measurable for each fixed customer. -/
 theorem measurable_waitingTime (Q : QueueInput Ω P) (n : ℕ) :
     Measurable (Q.waitingTime n) := by
   sorry
 
-/- This is the supplier evaluation theorem, recorded as a sanity check. -/
+/-- Sanity check recording the supplier's arrival evaluation theorem. -/
 theorem arrivalTime_succ (Q : QueueInput Ω P) (n : ℕ) (ω : Ω) :
     Q.arrivalTime (n + 1) ω = Q.arrivalTime n ω + Q.interarrival n ω := by
   sorry
 
+/-- Arrival time is measurable for each fixed customer. -/
 theorem measurable_arrivalTime (Q : QueueInput Ω P) (n : ℕ) :
     Measurable (Q.arrivalTime n) :=
   (TauCeti.Probability.measurable_arrival Q.measurable_interarrival n).coe_nnreal_real
 
+/-- Departure time is measurable for each fixed customer. -/
 theorem measurable_departureTime (Q : QueueInput Ω P) (n : ℕ) :
     Measurable (Q.departureTime n) := by
   sorry
@@ -325,7 +331,7 @@ theorem coordinates_congr_ae (Q R : QueueInput Ω P)
 
 /-! ## 2.3 Integrability and waiting-time laws -/
 
-/- This restates the Layer 0 bound as a sanity check. -/
+/-- Sanity check restating the Layer 0 service-sum bound. -/
 theorem waitingTime_le_sum_service (Q : QueueInput Ω P) {ω : Ω}
     (hs : ∀ n, 0 ≤ Q.service n ω) (n : ℕ) :
     Q.waitingTime n ω ≤ ∑ i ∈ Finset.range n, Q.service i ω := by
@@ -345,6 +351,7 @@ theorem integrable_sojournTime (Q : QueueInput Ω P)
 /-- §2.3. Waiting-time law, with the probability instance a Mathlib sanity check. -/
 def waitingTimeLaw (Q : QueueInput Ω P) (n : ℕ) : Measure ℝ := P.map (Q.waitingTime n)
 
+/-- The waiting-time pushforward of a probability measure is a probability measure. -/
 instance waitingTimeLaw_isProbabilityMeasure (Q : QueueInput Ω P) (n : ℕ) :
     IsProbabilityMeasure (Q.waitingTimeLaw n) := by
   unfold waitingTimeLaw
@@ -493,15 +500,18 @@ theorem little_law_finite (p : CustomerPath) {T : ℝ} (hT : 0 ≤ T) :
 def prefixSojourn (p : CustomerPath) (n : ℕ) : ℝ :=
   ∑ i ∈ Finset.range n, (p.departure i - p.arrival i)
 
+/-- Complete sojourns are nonnegative on a customer trace. -/
 theorem sojourn_nonneg (p : CustomerPath) (n : ℕ) :
     0 ≤ p.departure n - p.arrival n := sub_nonneg.mpr (p.arrival_le_departure n)
 
+/-- Complete-sojourn prefix sums are monotone. -/
 theorem prefixSojourn_mono (p : CustomerPath) : Monotone p.prefixSojourn := by
   apply monotone_nat_of_le_succ
   intro n
   simp only [prefixSojourn, Finset.sum_range_succ]
   exact le_add_of_nonneg_right (p.sojourn_nonneg n)
 
+/-- Arrival counts are monotone in the horizon. -/
 theorem count_mono (p : CustomerPath) : Monotone p.count := by
   intro s t h
   by_contra hn
@@ -509,12 +519,15 @@ theorem count_mono (p : CustomerPath) : Monotone p.count := by
   have ht := (p.count_spec t (p.count t)).mpr (hs.trans h)
   exact (lt_irrefl _ ht)
 
+/-- Cohort total sojourn is nonnegative. -/
 theorem totalSojourn_nonneg (p : CustomerPath) (T : ℝ) : 0 ≤ p.totalSojourn T :=
   Finset.sum_nonneg fun n _ => p.sojourn_nonneg n
 
+/-- Cohort total sojourn is monotone in the horizon. -/
 theorem totalSojourn_mono (p : CustomerPath) : Monotone p.totalSojourn :=
   fun _ _ h => p.prefixSojourn_mono (p.count_mono h)
 
+/-- The total-sojourn average factors as arrival rate times cohort mean. -/
 theorem totalSojourn_div (p : CustomerPath) (T : ℝ) :
     p.totalSojourn T / T = p.arrivalRate T * p.meanSojourn T := by
   unfold arrivalRate meanSojourn
@@ -767,8 +780,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
 
 /-! ## 4.3 Almost-sure conservation and Little theorems -/
 
-/-- The finite identity is valid almost surely, with a residual boundary correction. -/
-/- This is the pointwise finite identity lifted to the common event, recorded as a sanity check. -/
+/-- The finite identity is valid almost surely, with a residual boundary correction;
+this is a sanity check lifting the pointwise identity to the common event. -/
 theorem little_law_finite_ae (Q : QueueInput Ω P) (hn : Q.NonExplosive) {T : ℝ}
     (hT : 0 ≤ T) :
     ∀ᵐ ω ∂P, Q.meanPopulation T ω =
@@ -888,8 +901,8 @@ theorem load_le_one_of_mean_limits (Q : QueueInput Ω P) (hn : Q.NonExplosive)
     rate * s ≤ 1 := by
   sorry
 
-/-- §5.2. Overload rules out a finite almost-sure limit for the mean waiting. -/
-/- This is the contrapositive of the preceding load bound, recorded as a sanity check. -/
+/-- §5.2. Overload rules out a finite almost-sure limit for the mean waiting;
+this is a sanity check recording the contrapositive of the load bound. -/
 theorem meanWaiting_not_tendsto_of_overload (Q : QueueInput Ω P) (hn : Q.NonExplosive)
     {rate s : ℝ}
     (ha : ∀ᵐ ω ∂P, Tendsto (fun T => Q.arrivalRate T ω) atTop (𝓝 rate))
@@ -1035,8 +1048,8 @@ theorem sojournTime_tail_eq_integral (Q : QueueInput Ω P) {mu : ℝ}
       ∫ s in Icc 0 t, mu * Real.exp (-mu * s) * P.real {ω | t - s < Q.waitingTime n ω} := by
   sorry
 
-/-- §6.2 check. Customer zero sees the empty queue, so its sojourn has the service law. -/
-/- This is the customer-zero specialization, recorded as an application sanity check. -/
+/-- §6.2 application sanity check: customer zero sees the empty queue, so its
+sojourn has the service law. -/
 theorem sojournTime_zero_hasLaw_mm1 (Q : QueueInput Ω P) {lam mu : ℝ}
     (hlam : 0 < lam) (hmu : 0 < mu) (hQ : Q.IsMM1 lam mu) :
     HasLaw (Q.sojournTime 0) (expMeasure mu) P := by
@@ -1082,6 +1095,7 @@ abbrev MM1Sample := ℕ → ℝ × ℝ
 def mm1Measure (lam mu : ℝ) (_hlam : 0 < lam) (_hmu : 0 < mu) : Measure MM1Sample :=
   Measure.infinitePi (fun _ : ℕ => (expMeasure lam).prod (expMeasure mu))
 
+/-- The canonical M/M/1 product measure is a probability measure. -/
 instance mm1Measure_isProbabilityMeasure (lam mu : ℝ) (hlam : 0 < lam) (hmu : 0 < mu) :
     IsProbabilityMeasure (mm1Measure lam mu hlam hmu) := by
   let : IsProbabilityMeasure (expMeasure lam) := isProbabilityMeasure_expMeasure hlam

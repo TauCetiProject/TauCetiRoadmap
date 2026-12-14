@@ -6,7 +6,7 @@ The roadmap builds the queueing library around this theorem: locally finite cust
 
 LindleyRecursionAndQueueRuinDuality supplies the deterministic waiting-time recursion for the FIFO construction. Tau Ceti's renewal library supplies partial-sum arrivals and their counts. Mathlib supplies measure theory, integration and limits. M/M/1 is a downstream application of this physical queue library: exponential inputs specialize the construction, and a separately supplied waiting-time limit gives sojourn laws. Those distributional limits are distinct from the average-limit hypotheses of Little's law. The main trace theorem and its proof do not require Markov-chain theory or the M/M/1 application.
 
-Layers 0–3 build input comparison, customer traces, the random FIFO queue and its continuous-time observables. Layer 4 proves exact conservation and the main Little theorem. Layer 5 derives waiting-area Little's law, utilization, the necessary load bound and throughput conservation. Layer 6 retains the exponential-input and M/M/1 sojourn applications, consuming the waiting-law results owned by LindleyRecursionAndQueueRuinDuality.
+Layers 0–3 build input comparison, customer traces, the random FIFO queue and its continuous-time observables. Layer 4 proves exact conservation and the main Little theorem. Layer 5 derives waiting-area Little's law, utilization, the necessary load bound and throughput conservation. Layer 6 develops the exponential-input and M/M/1 sojourn applications, consuming the waiting-law results owned by LindleyRecursionAndQueueRuinDuality.
 
 ## Conventions
 
@@ -18,7 +18,7 @@ Layers 0–3 build input comparison, customer traces, the random FIFO queue and 
 - For every real T, A(T) counts arrivals aₙ ≤ T, D(T) counts departures dₙ ≤ T, and N(T) counts customers present. These vanish at negative times on physical paths. Define S(T) as the sum of complete sojourns over arrivals by T, and R(T) as the sum over that cohort of max(dₙ − T, 0).
 - Define λ_T = A(T)/T, W_T = S(T)/A(T), and L_T = (∫_[0,T) N(t) dt)/T. Real division is totalized at zero; an empty cohort has mean zero. Limits concern T → +∞. All limit constants are finite real numbers.
 - The common regular event combines every physical inequality and nonexplosion. Physical interpretations and trace bridges apply on this event. The totalized natural renewal count is zero on explosive paths, so the queue's arrival count below equals one at nonnegative times there; this exceptional value has no counting interpretation. Other real sums retain Lean's totalized `tsum` values there.
-- In Layer 6, M/M/1 means mutually independent exponential gaps of rate λ > 0 and exponential services of rate μ > 0. The initially empty construction retains a₀ = 0: this is a distinguished customer at time zero, followed by exponential gaps, rather than an assertion that all arrivals including customer zero form an ordinary Poisson process on [0,∞). The condition λ < μ is imposed only for the limiting sojourn law.
+- In Layer 6, M/M/1 means mutually independent exponential gaps of rate λ > 0 and exponential services of rate μ > 0. The initially empty construction starts with a₀ = 0: this is a distinguished customer at time zero, followed by exponential gaps, rather than an assertion that all arrivals including customer zero form an ordinary Poisson process on [0,∞). The condition λ < μ is imposed only for the limiting sojourn law.
 - Results use input sequences, traces, general measure theory and probability. They require no Markov property, transition kernels, generators or transition semigroups.
 
 ## Layer 0: Queue-input comparison for the shared recursion
@@ -29,17 +29,21 @@ Use §1.1 of LindleyRecursionAndQueueRuinDuality: `lindley c ξ 0 = c` and `lind
 
 Prove `lindley_mono_input`: for arbitrary real sequences, vₙ ≤ uₙ, sₙ ≤ rₙ and c ≤ e imply wₙ(u,s,c) ≤ wₙ(v,r,e). Give extensionality and dependence of wₙ only on the first n gaps and services. No nonnegativity is needed for comparison.
 
+*Needs:* LindleyRecursionAndQueueRuinDuality §1.1; induction on the shared recursion, real order and finite-prefix extensionality.
+
 ### 0.2 Domination and empty waiting
 
 For initial value zero and nonnegative gaps and services, prove 0 ≤ wₙ ≤ ∑ᵢ<n sᵢ. If sₙ ≤ uₙ for all n, prove wₙ = 0. These give domination by finitely many service durations without moments of the gaps.
 
-*Needs:* the shared deterministic recursion, induction, real order and finite sums. No probabilistic portion of its supplier is required.
+*Needs:* LindleyRecursionAndQueueRuinDuality §1.1; the shared deterministic recursion, induction, real order and finite sums. No probabilistic portion of its supplier is required.
 
 ## Layer 1: Locally finite customer traces
 
 ### 1.1 Trace and arrival count
 
 Define `CustomerPath` with arrivals aₙ ≥ 0, monotone in n, tending to +∞, and departures dₙ ≥ aₙ. Define `CustomerPath.count` as the first index with arrival strictly after T. Prove `CustomerPath.count_spec`: n < A(T) ↔ aₙ ≤ T for every real T. Prove count uniqueness, monotonicity, divergence A(T) → +∞ and trace extensionality. This trace supports an arbitrary first arrival, unlike the partial-sum queue construction.
+
+*Needs:* ordered nonnegative real sequences, nonexplosion, `Nat.find`, monotone sequences and `Filter.Tendsto`.
 
 ### 1.2 Presence, departures and customer sums
 
@@ -55,6 +59,8 @@ Define `CustomerPath.totalSojourn`, `CustomerPath.residual`, `CustomerPath.arriv
 
 Define `QueueInput` on Ω with explicit probability P, measurable gaps uₙ : Ω → ℝ≥0 and measurable services sₙ : Ω → ℝ nonnegative almost surely. Define `QueueInput.arrivalTime` as the real coercion of `TauCeti.Probability.arrival`. Use its evaluation, monotonicity and measurability lemmas. Independence and identical distributions are not assumptions.
 
+*Needs:* Layer 0, Tau Ceti's renewal arrival API, measurable real arithmetic and `Real.toNNReal`.
+
 Give the real-gap adapter from the conventions: replace each raw real gap by `Real.toNNReal`, prove measurability, and prove agreement of all finite-customer coordinates on a common event where every raw gap is nonnegative. Prove invariance under almost-sure equality of raw inputs; thus the canonical representation also handles inputs with nonnegativity only almost surely.
 
 ### 2.2 FIFO construction and physical order
@@ -62,6 +68,8 @@ Give the real-gap adapter from the conventions: replace each raw real gap by `Re
 Define `QueueInput.waitingTime` using §0.1 at initial zero, then `QueueInput.serviceStart`, `QueueInput.departureTime` and `QueueInput.sojournTime`. Prove coordinate measurability, uniqueness from the empty initial condition and FIFO work-conserving recurrence, extensionality and almost-sure invariance under equality of inputs. Lift the joint input comparison to coupled queues.
 
 On one probability-one event, prove aₙ ≤ bₙ ≤ dₙ ≤ bₙ₊₁, monotonicity of starts and departures, and disjointness of distinct service intervals. The formulas bₙ₊₁ = max(aₙ₊₁,dₙ) and dₙ₊₁ = max(aₙ₊₁,dₙ) + sₙ₊₁ identify the construction with work conservation (Weiss, Example 1.1, p. 6). `serviceStart_succ` is an algebraic sanity check; `physical_order_ae` states the physical theorem.
+
+*Needs:* Layer 0, §2.1, measurable arithmetic and maxima, `ae_all_iff`, FIFO induction and almost-sure equality of input coordinates.
 
 ### 2.3 Integrability and waiting-time laws
 
@@ -75,15 +83,17 @@ If every service duration is integrable, prove `integrable_waitingTime` and inte
 
 Define `QueueInput.NonExplosive` as almost-sure divergence of arrivals. For T ≥ 0 define `QueueInput.arrivalCount T` by the real cast of `TauCeti.Probability.renewalCountNat u T.toNNReal + 1`; for T < 0 set it to zero. The extra one counts customer zero. On nonexplosive paths prove n < A(T) ↔ aₙ ≤ T using `le_renewalCountNat_iff`. Reuse the library count measurability theorem.
 
+*Needs:* §§2.1–2.2, Tau Ceti's natural renewal counts and their count specification, and a single probability-one regular event.
+
 Prove `customerPath_exists_ae`: on a single probability-one regular event, the queue coordinates form a Layer 1 trace. Identify its arrival count with the library-backed queue count simultaneously for all real times. Do not construct a second partial-sum arrival/count API.
 
 ### 3.2 Observables and measurable integration
 
 Define `QueueInput.cohortSum` by real countable sums of marks restricted to aₙ ≤ T. Define departure counts, `QueueInput.population`, `QueueInput.totalSojourn` and `QueueInput.residual` from coordinates. On every regular path prove finite-sum reduction, equality with the Layer 1 quantities, and N(T) = A(T) − D(T) for all times. In particular, the cohort sum of ones agrees with the arrival count on that event.
 
-Define `QueueInput.arrivalRate`, `QueueInput.meanSojourn` and `QueueInput.meanPopulation`. Prove fixed-time sample measurability of all observables, `jointly_measurable_population`, and measurability of the finite-horizon averages. Prove pathwise integrability on bounded horizons. This does not assert integrability over Ω.
+*Needs:* §3.1, Layers 1–2, measurable countable sums, product measurable spaces, parameterized Bochner integrals and countable intersections of probability-one events.
 
-*Needs:* Layers 1–2, natural-valued renewal counts, measurable countable real sums, product measurable spaces, parameterized Bochner integrals and countable intersections of probability-one events.
+Define `QueueInput.arrivalRate`, `QueueInput.meanSojourn` and `QueueInput.meanPopulation`. Prove fixed-time sample measurability of all observables, `jointly_measurable_population`, and measurability of the finite-horizon averages. Prove pathwise integrability on bounded horizons. This does not assert integrability over Ω.
 
 ## Layer 4: Customer-time conservation and the main Little theorem
 
@@ -94,6 +104,8 @@ For every Layer 1 trace and T ≥ 0, prove `area_eq_totalSojourn_sub_residual`:
 `∫_[0,T) N(t) dt = ∑_{n < A(T)} (min(dₙ,T) − aₙ) = S(T) − R(T)`.
 
 Reduce to the finite arrival cohort and integrate indicators. Then prove `little_law_finite`: L_T = λ_T W_T − R(T)/T, including T = 0 and empty cohorts with the stated totalization. The interval-intersection formula is Sigman, equations (8)–(10), p. 2; the residual rearrangement follows by min(d,T) − a = d − a − max(d − T,0).
+
+*Needs:* §§1.1–1.2, §3.2, finite-support reduction, interval indicators and Lebesgue integration. No supplier recursion is needed.
 
 ### 4.2 Deriving the residual limit
 
@@ -107,6 +119,8 @@ For each δ > 0, choose K so vₙ ≤ δ aₙ for n ≥ K. Every such customer a
 
 After division by T, the upper bound tends to c − c/(1+δ). Let δ decrease to zero. The two-average theorem follows from S(T)/T = λ_T W_T. This argument includes λ = 0 and W = 0 and requires no FIFO departure order.
 
+*Needs:* §4.1, nonnegative prefix sums, real limit arithmetic, squeeze arguments and the arrival-count/cohort bridge.
+
 Also prove `prefix_mean_tendsto`: when λ > 0, the arrival-cohort mean limit implies Vₘ/m → W, even with batches of simultaneous arrivals. At positive arrival times tending to infinity, compare A(aₙ − 1) ≤ n < A(aₙ). The arrival-rate limit makes both bounding counts divided by aₙ tend to λ; nonnegativity bounds Vₙ between the corresponding cohort totals. Thus Vₙ/aₙ → λW and n/aₙ → λ, giving Vₙ/n → W. Taking differences of consecutive prefix means gives vₙ/(n+1) → 0. No bound on batch sizes is assumed.
 
 ### 4.3 Sample-path and almost-sure Little theorems
@@ -115,21 +129,19 @@ Also prove `prefix_mean_tendsto`: when λ > 0, the arrival-cohort mean limit imp
 
 Lift conservation and the two-limit theorem through Layer 3: `QueueInput.little_law_finite_ae` and `QueueInput.little_law_ae`. If the two average limits hold almost surely with finite constants λ,W, prove almost-sure convergence of both L_T and R(T)/T on a common event; the latter is `QueueInput.residual_div_tendsto_zero_ae`. The conclusion is pathwise and does not assert convergence of expectations. Identifying an already known population limit with λW is a uniqueness-of-limits sanity check.
 
-*Needs:* §4.1, nonnegative sums, the prefix/cohort bridge and squeeze argument in §4.2, real limit arithmetic and Layer 3 for the random statements. No stationarity or renewal limit theorem is used.
+*Needs:* §§4.1–4.2, nonnegative sums, the prefix/cohort bridge and squeeze argument, real limit arithmetic and Layer 3 for the random statements. No stationarity or renewal limit theorem is used.
 
 ## Layer 5: Queueing properties from Little's law
 
 ### 5.1 Waiting-area and service-area decomposition
 
-Define `QueueInput.waitingPopulation` by the indicators of $[a_n,b_n)$ and `QueueInput.busyPopulation` by the indicators of $[b_n,d_n)$. On a common regular event, prove `population_eq_waiting_add_busy_ae` simultaneously for every real time:
+Define `QueueInput.waitingPopulation` by the indicators of [aₙ,bₙ) and `QueueInput.busyPopulation` by the indicators of [bₙ,dₙ). On a common regular event, prove `population_eq_waiting_add_busy_ae` simultaneously for every real time:
 
-$$
-N(t)=N_q(t)+B(t),\qquad B(t)\in\{0,1\}.
-$$
+N(t) = N_q(t) + B(t), with B(t) ∈ {0, 1}.
 
-The bound on B uses the pairwise disjoint single-server service intervals of §2.2 and finite-support reduction from §3.2. Prove fixed-time and joint measurability and bounded-horizon integrability for both populations. Prove `waitingPath_exists_ae`: the arrivals $a_n$ and service starts $b_n$ form a Layer 1 trace on the same regular event, whose population is $N_q$ and whose complete customer sojourns are the waiting times $w_n$.
+The bound on B uses the pairwise disjoint single-server service intervals of §2.2 and finite-support reduction from §3.2. Prove fixed-time and joint measurability and bounded-horizon integrability for both populations. Prove `waitingPath_exists_ae`: the arrivals aₙ and service starts bₙ form a Layer 1 trace on the same regular event, whose population is N_q and whose complete customer sojourns are the waiting times wₙ.
 
-Define `QueueInput.meanWaiting` and `QueueInput.meanService` as arrival-cohort averages of $w_n$ and $s_n$, using the same A(T) and zero-cohort convention as W_T. Define `QueueInput.meanWaitingPopulation` and `QueueInput.busyFraction` by time integration of $N_q$ and B, divided by T. Prove `meanSojourn_eq_meanWaiting_add_meanService_ae` at every nonnegative horizon. Include zero durations and arrivals exactly at the horizon.
+Define `QueueInput.meanWaiting` and `QueueInput.meanService` as arrival-cohort averages of wₙ and sₙ, using the same A(T) and zero-cohort convention as W_T. Define `QueueInput.meanWaitingPopulation` and `QueueInput.busyFraction` by time integration of N_q and B, divided by T. Prove `meanSojourn_eq_meanWaiting_add_meanService_ae` at every nonnegative horizon. Include zero durations and arrivals exactly at the horizon.
 
 *Needs:* §§1.1–1.2, §2.2 and §§3.1–3.2; interval-indicator partition, finite sums, and measurable integration. The generic queue inputs remain dependent and nonstationary.
 
@@ -137,77 +149,67 @@ Define `QueueInput.meanWaiting` and `QueueInput.meanService` as arrival-cohort a
 
 For finite constants λ,w,s, assume almost-sure convergence of the arrival rate to λ, the arrival-cohort mean waiting to w, and the arrival-cohort mean service to s. Prove `little_law_queue_and_utilization_ae`:
 
-$$
-\frac1T\int_0^T N_q(t)\,dt\to\lambda w,\qquad
-\frac1T\int_0^T B(t)\,dt\to\lambda s,\qquad
-\frac1T\int_0^T N(t)\,dt\to\lambda(w+s)
-$$
+The random conclusions in Layers 3–5 that use the regular event assume almost-sure nonexplosion, namely `QueueInput.NonExplosive`.
+
+The three limits are: (1/T)∫₀ᵀ N_q(t) dt → λw, (1/T)∫₀ᵀ B(t) dt → λs, and (1/T)∫₀ᵀ N(t) dt → λ(w+s).
 
 almost surely. Apply §4.3 to the waiting trace of §5.1 and to the full customer trace. Derive the utilization limit by subtracting the two population integrals. This is an application of the same Little theorem to different customer intervals, as described by Sigman following Theorem 1.1, p. 2; specify and prove the interval and cohort bridges here.
 
-From $0\le B(t)\le1$, prove `load_le_one_of_mean_limits`: $\lambda s\le1$ whenever these finite limits exist. Prove the contrapositive `meanWaiting_not_tendsto_of_overload`: if the arrival and service averages have finite limits with $\lambda s>1$, the mean waiting cannot converge almost surely to any finite constant. This is a necessary condition for finite mean waiting. It does not state that $\lambda s<1$ implies existence of the waiting or sojourn average; no stability theorem is assumed or asserted.
+From 0 ≤ B(t) ≤ 1, prove `load_le_one_of_mean_limits`: λs ≤ 1 whenever these finite limits exist. Prove the contrapositive `meanWaiting_not_tendsto_of_overload`: if the arrival and service averages have finite limits with λs > 1, the mean waiting cannot converge almost surely to any finite constant. This is a necessary condition for finite mean waiting. It does not state that λs < 1 implies existence of the waiting or sojourn average; no stability theorem is assumed or asserted.
 
-*Needs:* §5.1 and §4.3; linearity and monotonicity of finite-horizon integrals, limit arithmetic and order closure of limits. The waiting and service average limits are explicit hypotheses, not consequences of independence or of a waiting-time distributional limit.
+*Needs:* §5.1 and §4.3; linearity and monotonicity of finite-horizon integrals, limit arithmetic and order closure of limits. The waiting and service average limits are explicit hypotheses, not consequences of independence or of a waiting-time distributional limit; the random statements also need `QueueInput.NonExplosive`.
 
 ### 5.3 Departure throughput and sublinear terminal population
 
 For a general `CustomerPath`, define `CustomerPath.departureRate` by D(T)/T. Under the same two hypotheses as the main theorem, prove `CustomerPath.departureRate_tendsto` and `CustomerPath.population_div_tendsto_zero`:
 
-$$
-\frac{D(T)}T\to\lambda,\qquad \frac{N(T)}T\to0.
-$$
+The conclusions are D(T)/T → λ and N(T)/T → 0.
 
-Use §4.2 to obtain $v_n\le\delta a_n$ outside a finite prefix of size K, for every δ > 0. Every such customer arriving by T/(1+δ) has departed by T. Thus
+Use §4.2 to obtain vₙ ≤ δaₙ outside a finite prefix of size K, for every δ > 0. Every such customer arriving by T/(1+δ) has departed by T. Thus
 
-$$
-A(T/(1+\delta))-K\le D(T)\le A(T).
-$$
+ A(T/(1+δ)) − K ≤ D(T) ≤ A(T).
 
 Divide by T and let δ decrease to zero; use the zero-rate squeeze when λ = 0. Combine with N(T) = A(T) − D(T). The statement permits unordered departures and simultaneous arrivals. It gives a sublinear terminal count, not pointwise convergence of N(T) to its time-average limit. Lift both conclusions to the random FIFO queue as `QueueInput.departureRate_tendsto_ae` and `QueueInput.population_div_tendsto_zero_ae` on one regular event.
 
-*Needs:* §§1.1–1.2, §4.2's individual-sojourn control and the two average limits of §4.3; §3.2's count and trace bridges for the random statements. No renewal limit theorem or Markov-chain theory is required.
+*Needs:* §§1.1–1.2, §4.2's individual-sojourn control and the two average limits of §4.3; §3.2's count and trace bridges for the random statements. No renewal limit theorem or Markov-chain theory is required; the random statements also need `QueueInput.NonExplosive`.
 
 ## Layer 6: M/M/1 applications of the physical queue library
 
 ### 6.1 Exponential inputs, nonexplosion and uniqueness in law
 
-For λ,μ > 0, specialize `QueueInput` to mutually independent coordinates $(U_n,S_n)_{n\in\mathbb N}$ with gap law $\operatorname{Exp}(\lambda)$ and service law $\operatorname{Exp}(\mu)$. State mutual independence using `iIndepFun` on the disjoint union of gap and service indices; independence within each sequence alone is insufficient. For real exponential coordinates, use the real-gap adapter of §2.1 and prove almost-sure agreement with the nonnegative-gap representation.
+For λ,μ > 0, specialize `QueueInput` to mutually independent coordinates (Uₙ,Sₙ)ₙ∈ℕ with gap law Exp(λ) and service law Exp(μ). State mutual independence using `iIndepFun` on the disjoint union of gap and service indices; independence within each sequence alone is insufficient. For real exponential coordinates, use the real-gap adapter of §2.1 and prove almost-sure agreement with the nonnegative-gap representation.
 
-Construct a canonical realization on the countable product of pairs with law `expMeasure λ × expMeasure μ`. Prove nonexplosion from the exponential gap mean and the strong law, and identify the resulting service starts, departures and population with Layers 2–3. Prove $a_n/n\to1/\lambda$ and $A(T)/T\to\lambda$ almost surely; obtain the inverse count limit from the count specification and arrival monotonicity, retaining the extra customer zero. No load inequality is required for these statements.
+Construct a canonical realization on the countable product of pairs with law `expMeasure λ × expMeasure μ`. Prove nonexplosion from the exponential gap mean and the strong law, and identify the resulting service starts, departures and population with Layers 2–3. Prove aₙ/n → 1/λ and A(T)/T → λ almost surely; obtain the inverse count limit from the count specification and arrival monotonicity, retaining the extra customer zero. No load inequality is required for these statements.
 
 Use §2.2's pathwise uniqueness to prove that two physical FIFO solutions driven by the same inputs and empty initial condition have the same customer coordinates and population on their common regular event. Also prove uniqueness in law across probability spaces: any two realizations of the stated mutually independent exponential input laws give the same finite-dimensional distributions for customer coordinates and for the population observed at finitely many deterministic times. First identify the input-sequence laws with the canonical product law, then push them forward through the measurable construction. These are uniqueness statements about the physical queue; uniqueness of an invariant waiting-time measure belongs to LindleyRecursionAndQueueRuinDuality §3.3.
 
-*Needs:* §§2.1–2.2 and §§3.1–3.2; Mathlib `Measure.infinitePi`, `iIndepFun_infinitePi`, `iIndepFun_iff_map_fun_eq_infinitePi_map`, the strong law, measurable maps into countable products and `Measure.map_map`; Tau Ceti's exponential mean and moment API and the library renewal count specification. Establish any missing input-to-observable measurability and inverse-count limit lemmas here.
+*Needs:* §§2.1–2.2 and §§3.1–3.2; Mathlib `Measure.infinitePi`, `iIndepFun_infinitePi`, `iIndepFun_iff_map_fun_eq_infinitePi_map`, the strong law, measurable maps into countable products and `Measure.map_map`; Tau Ceti's exponential mean and moment API and the library renewal count specification. Establish any missing input-to-observable measurability and inverse-count limit lemmas here. The random conclusions require `QueueInput.NonExplosive`.
 
 ### 6.2 Own-service independence and finite-customer sojourn laws
 
-Prove that $W_n$ depends measurably only on the gaps and services with indices strictly below n. Under mutual independence of all input coordinates, deduce independence of $W_n$ and $S_n$, and identify the law of $V_n=W_n+S_n$ as the image of the product of their laws under addition. This independence statement applies to all mutually independent inputs; exponential gaps are not needed for it.
+Prove that Wₙ depends measurably only on the gaps and services with indices strictly below n. Under mutual independence of all input coordinates, deduce independence of Wₙ and Sₙ, and identify the law of Vₙ = Wₙ + Sₙ as the image of the product of their laws under addition. This independence statement applies to all mutually independent inputs; exponential gaps are not needed for it.
 
 For exponential services of rate μ, derive the finite-customer tail formula, with probabilities viewed as real numbers:
 
-$$
-\Pr(V_n>t)=e^{-\mu t}+\int_0^t\mu e^{-\mu s}\Pr(W_n>t-s)\,ds,\qquad t\ge0.
-$$
+Pr(Vₙ > t) = e^(−μt) + ∫₀ᵗ μe^(−μs) Pr(Wₙ > t−s) ds, for t ≥ 0.
 
-Prove the formula by integrating the event $W_n+S_n>t$ against the independent product law, splitting service durations at t, and using nonnegativity of $W_n$. This gives an exact transient sojourn API without assuming an equilibrium initial wait. As a check, customer zero has $W_0=0$ and $V_0=S_0\sim\operatorname{Exp}(\mu)$.
+Prove the formula by integrating the event Wₙ + Sₙ > t against the independent product law, splitting service durations at t, and using nonnegativity of Wₙ. This gives an exact transient sojourn API without assuming an equilibrium initial wait. As a check, customer zero has W₀ = 0 and V₀ = S₀ ∼ Exp(μ).
 
 *Needs:* §0.1's finite-input dependence, §2.2's measurable waiting times, Mathlib independence of functions of disjoint coordinate families, product pushforwards and Tonelli integration, and the exponential density and tail API. Prove the finite-prefix measurable factorization and the product integration identity in this section.
 
 ### 6.3 Limiting tagged-customer sojourn law
 
-Assume $0<\lambda<\mu$ and write $\rho=\lambda/\mu$. Consume the kernel-free waiting-time limit stated in LindleyRecursionAndQueueRuinDuality, Layer 4 Examples: for every $u\ge0$, $\Pr(W_n>u)\to\rho e^{-(\mu-\lambda)u}$. Its suppliers are that roadmap's §2.3 and RuinTheory §4.2. The waiting-time limit and its mixture law are not new targets here.
+Assume 0 < λ < μ and write ρ = λ/μ. Consume the kernel-free waiting-time limit stated in LindleyRecursionAndQueueRuinDuality, Layer 4 Examples: for every u ≥ 0, Pr(Wₙ > u) → ρe^(−(μ−λ)u). Its suppliers are that roadmap's §2.3 and RuinTheory §4.2. The waiting-time limit and its mixture law are not new targets here.
 
-Apply dominated convergence to §6.2 on each finite interval $[0,t]$, using $0\le\Pr(W_n>t-s)\le1$, and evaluate the resulting exponential integral using $\rho\mu=\lambda$. Prove, for every $t\ge0$,
+Apply dominated convergence to §6.2 on each finite interval [0,t], using 0 ≤ Pr(Wₙ > t−s) ≤ 1, and evaluate the resulting exponential integral using ρμ = λ. Prove, for every t ≥ 0,
 
-$$
-\Pr(V_n>t)\longrightarrow e^{-(\mu-\lambda)t}.
-$$
+Pr(Vₙ > t) → e^(−(μ−λ)t).
 
 Express this also as convergence in distribution to `expMeasure (μ − λ)`, proving the bridge from distribution functions at every real threshold. For negative thresholds, nonnegativity gives probability one for the strict tail. The source formula is Adan–Resing §4.4, equation (4.13), p. 34; the proof here proceeds from independent wait-plus-service sums and the supplied waiting limit.
 
-**Checks.** At λ = 1 and μ = 2, the limiting sojourn tail at t = 1 is $e^{-1}$; the waiting tail at the same threshold is $\tfrac12 e^{-1}$ and the own-service mean is $\tfrac12$. The customer-zero sojourn still has tail $e^{-2t}$, so the limiting law is not asserted at every finite customer index. The means of transient sojourns and the almost-sure customer averages are not inferred from convergence in distribution. This is a customer-indexed distributional limit; no stationary queue or stationary law is constructed.
+**Checks.** At λ = 1 and μ = 2, the limiting sojourn tail at t = 1 is e⁻¹; the waiting tail at the same threshold is ½e⁻¹ and the own-service mean is ½. The customer-zero sojourn still has tail e⁻²ᵗ, so the limiting law is not asserted at every finite customer index. The means of transient sojourns and the almost-sure customer averages are not inferred from convergence in distribution. This is a customer-indexed distributional limit; no stationary queue or stationary law is constructed.
 
-*Needs:* §6.2; LindleyRecursionAndQueueRuinDuality §2.3; RuinTheory §4.2; dominated convergence on finite intervals, integration of real exponentials, the exponential-law mean, and Mathlib convergence in distribution. Establish the distribution-function bridge and any absent convolution integral helper here. No transition kernel or invariant-measure theorem is used by the proof route.
+*Needs:* §§6.1–6.2; LindleyRecursionAndQueueRuinDuality §2.3; RuinTheory §4.2; dominated convergence on finite intervals, integration of real exponentials, the exponential-law mean, and Mathlib convergence in distribution. Establish the input-law and distribution-function bridges and any absent convolution integral helper here. No transition kernel or invariant-measure theorem is used by the proof route.
 
 ## Worked examples
 
@@ -226,7 +228,7 @@ LindleyRecursionAndQueueRuinDuality §1.1 owns the real-sequence recursion, nonn
 
 Stationary calendar-time queue constructions, geometric stationary queue-length laws, PASTA, regenerative and ergodic limit theorems, GI/GI/1 stationary waiting laws, M/G/1 and Pollaczek–Khinchine formulas, multiple servers, queueing networks, abandonment and infinite durations are outside scope. Layer 6's distributional limits do not establish the complete-sojourn average hypothesis of Layer 4; deriving that almost-sure average for M/M/1 is outside scope. The M/M/1 waiting law is supplied by LindleyRecursionAndQueueRuinDuality, while the sojourn and physical-realization results are targets here. [ContinuousTimeMarkovChains](../ContinuousTimeMarkovChains/README.md) owns continuous-time generators; none is required here.
 
-### Distinct contribution relative to LindleyRecursionAndQueueRuinDuality
+### Scope and ownership relative to LindleyRecursionAndQueueRuinDuality
 
 The contribution is a complementary formalization of classical queueing mathematics. Lindley's recursion and Little's law are established results; no claim of a new mathematical theorem or of the first formalization is made. The following division identifies the additional library material specified here relative to LindleyRecursionAndQueueRuinDuality.
 
@@ -239,13 +241,13 @@ The contribution is a complementary formalization of classical queueing mathemat
 | Queueing properties from Little's law | The targets describe the waiting recursion and its laws. | Layer 5 applies the trace theorem to waiting areas, derives utilization and a necessary load bound, and proves departure throughput and sublinear terminal population. |
 | Long-run conclusions | §§3.3–3.4 characterize invariant waiting-time laws by the sign of the i.i.d. increment mean; §4.1 computes the M/M/1 waiting law. | Layer 4 proves exact customer-time conservation and the two-limit Little theorem, deriving the residual limit, with zero rate, batch arrivals and unordered departures included. |
 
-Absence of Markov assumptions alone does not distinguish the roadmaps: LindleyRecursionAndQueueRuinDuality also has deterministic and exchangeable results. The central contribution is the customer-time conservation and Little theorem API, together with its waiting-area, utilization and throughput consequences for physical queues. The M/M/1 sojourn application also adds each customer's independent service time to the supplied waiting time. Worked example 6 shows calendar-time information that the increment sequence discards. The customer-trace parts of Layers 1 and 4 are independent of the shared recursion; Layers 2–3 connect the FIFO construction to that general trace theory. Layers 0–5 consume only §1.1. Layer 6 additionally consumes its kernel-free waiting-tail limit from Layer 4 Examples, through §2.3 and RuinTheory §4.2. Physical uniqueness in §6.1 concerns the queue determined by its driving input law; LindleyRecursionAndQueueRuinDuality's uniqueness in §3.3 concerns invariant measures of the waiting recursion. These are separate mathematical statements.
+Absence of Markov assumptions alone does not distinguish the roadmaps: LindleyRecursionAndQueueRuinDuality also has deterministic and exchangeable results. The central mathematical content is the customer-time conservation and Little theorem API, together with its waiting-area, utilization and throughput consequences for physical queues. The M/M/1 sojourn application also adds each customer's independent service time to the supplied waiting time. Worked example 6 shows calendar-time information that the increment sequence discards. The customer-trace parts of Layers 1 and 4 are independent of the shared recursion; Layers 2–3 connect the FIFO construction to that general trace theory. Layers 0–5 consume only LindleyRecursionAndQueueRuinDuality §1.1. Layer 6 additionally consumes that roadmap's kernel-free waiting-tail limit (its Layer 4 Examples, through its §2.3 and RuinTheory §4.2). Physical uniqueness in §6.1 concerns the queue determined by its driving input law; LindleyRecursionAndQueueRuinDuality's uniqueness in §3.3 concerns invariant measures of the waiting recursion. These are separate mathematical statements.
 
 ### Suggested interface correspondence and dependency
 
 `README.md` is the specification. [`Suggested.lean`](Suggested.lean) gives concrete definitions and headline signatures for every numbered section below. The table is a section-by-section correspondence, not a replacement for the basic APIs and worked examples required by the prose. Layer 4 is the main theorem; Layer 5 contains its general queueing consequences. The Layer 6 M/M/1 distribution results are separate application targets, not conclusions inferred from Little's law.
 
-**Required supplier:** LindleyRecursionAndQueueRuinDuality §1.1. Sections 0, 2 and 3 consume its recursion through the two-input adapter. Section 6.3 consumes its §2.3 and RuinTheory §4.2 through the waiting-tail bridge. Since roadmap files do not import one another, `SharedLindley.lindley` is a concrete local mirror of the supplier equation used to elaborate the interfaces; it is not a second recursion. The waiting-tail bridge and unfinished targets have explicit `sorry` bodies. The customer-trace conservation and limit interfaces are independent of the supplier. A successful build of admitted signatures validates their types, not their proofs.
+**Required supplier:** LindleyRecursionAndQueueRuinDuality §1.1. Sections 0, 2 and 3 consume its recursion through the two-input adapter. Section 6.3 consumes its §2.3 and RuinTheory §4.2 through the waiting-tail bridge. Since roadmap files do not import one another, `SharedLindley.lindley` is a concrete local mirror of the supplier equation used to elaborate the interfaces; it is not a second recursion. The waiting-tail bridge and the interfaces with `sorry` bodies are clearly marked in `Suggested.lean`. The customer-trace conservation and limit interfaces are independent of the supplier. A successful build of admitted signatures validates their types, not their proofs.
 
 | README section | Headline interfaces in `Suggested.lean` |
 | --- | --- |
