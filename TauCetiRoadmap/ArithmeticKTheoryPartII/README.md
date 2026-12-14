@@ -16,7 +16,7 @@ ArithmeticKTheory supplies finite generation and cyclotomic descent. HermitianKT
 
 Layers 0 to 3 compute the Betti and Hodge maps on cyclotomic and CM classes; Layer 4 constructs the action. Layers 5 to 7 prove universality, and Layer 8 the homology results and Bernoulli divisibility.
 
-The companion [Suggested.lean](Suggested.lean) states homology stability, the split-prime and CM-line theorems, and the fixed-prime criterion at one level in Lean; the others need objects the library lacks, such as the symplectic K-theory spectrum.
+The companion [Suggested.lean](Suggested.lean) states homology stability, the split-prime theorem and the fixed-prime criterion at one level in Lean; the pinned Tau Ceti proves the CM-line theorem, and the others need objects the library lacks, such as the symplectic K-theory spectrum.
 
 ## How to read the build
 
@@ -266,7 +266,7 @@ One proof route is as follows. Encode the prescribed sign pattern by a narrow id
 
 ### 2.4 CM types and ideal differences
 
-For a CM field K, define `conjugateFractionalIdeal` by applying Mathlib’s `FractionalIdeal.ringEquivOfRingEquiv` to `NumberField.IsCMField.ringOfIntegersComplexConj`. Its source and target are fractional ideals of 𝓞 K in K. This is a specialization of native semilinear transport, not an 𝓞 K-linear map. (Mathlib `Mathlib/RingTheory/FractionalIdeal/Operations.lean`, `FractionalIdeal.ringEquivOfRingEquiv`.)
+For a CM field K, define conjugation of fractional ideals by applying Mathlib’s `FractionalIdeal.ringEquivOfRingEquiv` to `NumberField.IsCMField.ringOfIntegersComplexConj`. Its source and target are fractional ideals of 𝓞 K in K. This is a specialization of native semilinear transport, not an 𝓞 K-linear map. (Mathlib `Mathlib/RingTheory/FractionalIdeal/Operations.lean`, `FractionalIdeal.ringEquivOfRingEquiv`.)
 
 Its laws are:
 
@@ -280,7 +280,7 @@ Its laws are:
 - The prime (2+i) maps to the distinct prime (2−i), both of norm 5. Multiplication gives (5); the identity operation would give (2+i)² instead.
 - The fractional ideal (1/2) maps to itself; restricting to integral ideals would omit this input.
 
-Define `IsSkewCMLine` on a fractional ideal B of 𝓞 K, a scalar δ∈K and a set Φ of complex embeddings by B≠0, δ≠0, bar δ=−δ, (δ)B bar B=𝔡⁻¹, and τ∈Φ exactly when Im τ(δ)>0. Here 𝔡⁻¹ is the trace dual `FractionalIdeal.dual` over ℤ⊂ℚ of the unit fractional ideal. These conditions say exactly that b(x,y)=δx bar y is a perfect rank-one skew-Hermitian form of type Φ; no abelian-variety realization functor enters. (FGV, Definitions 4.3–4.4, equation (4.10), and proof of Proposition 4.7, author copy pp. 24–28.)
+Call (B,δ) a skew CM line of type Φ, for a fractional ideal B of 𝓞 K, a scalar δ∈K and a set Φ of complex embeddings, when B≠0, δ≠0, bar δ=−δ, (δ)B bar B=𝔡⁻¹, and τ∈Φ exactly when Im τ(δ)>0. Here 𝔡⁻¹ is the trace dual `FractionalIdeal.dual` over ℤ⊂ℚ of the unit fractional ideal. These conditions say exactly that b(x,y)=δx bar y is a perfect rank-one skew-Hermitian form of type Φ; no abelian-variety realization functor enters. (FGV, Definitions 4.3–4.4, equation (4.10), and proof of Proposition 4.7, author copy pp. 24–28.)
 
 Its laws are:
 
@@ -294,7 +294,7 @@ Its laws are:
 - With the same B, δ=i gives (i)=𝓞 K rather than 𝔡⁻¹, an index-4 sublattice of 𝔡⁻¹; a merely integral pairing is not perfect. With δ=0 the type is empty and perfection fails.
 - Replacing δ=i/2 by −i/2 reverses the type; replacing B by 2B and δ by i/8 gives (i/8)(2)(2)=(i/2) and preserves the type.
 
-For q odd, every CM type Φ on K_q and every nonzero fractional ideal L of O_q admit B₁,B₂∈P⁻_(K_q), both of type Φ, whose underlying ideal classes satisfy [B₁][B₂]=[L][bar L]⁻¹. The headline `exists_cm_lines_with_ideal_product` uses any native number field K with the same explicit odd prime-power cyclotomic and CM hypotheses as §2.3. It takes Φ as a set containing exactly one embedding from each conjugate pair and L≠0. It produces nonzero fractional ideals B₁,B₂, skew scalars δ₁,δ₂ satisfying `IsSkewCMLine`, and a≠0 with B₁B₂=(a)L(bar L)⁻¹. The last equation expresses the asserted product of ideal classes. (FGV, Proposition 4.7(i)–(ii) and its proof, author copy pp. 27–29.)
+For q odd, every CM type Φ on K_q and every nonzero fractional ideal L of O_q admit B₁,B₂∈P⁻_(K_q), both of type Φ, whose underlying ideal classes satisfy [B₁][B₂]=[L][bar L]⁻¹. The fractional-ideal form of this statement uses any native number field K with the same explicit odd prime-power cyclotomic and CM hypotheses as §2.3. It takes Φ as a set containing exactly one embedding from each conjugate pair and L≠0. It produces nonzero fractional ideals B₁,B₂, skew scalars δ₁,δ₂ making (B₁,δ₁) and (B₂,δ₂) skew CM lines of type Φ, and a≠0 with B₁B₂=(a)L(bar L)⁻¹. The last equation expresses the asserted product of ideal classes. (FGV, Proposition 4.7(i)–(ii) and its proof, author copy pp. 27–29.)
 
 One proof route is as follows. Start with underlying modules O_q and L/bar L, using a purely imaginary generator of the inverse different. Their initial types agree. Tensor them respectively with a Hermitian line X and its inverse X⁻¹ from §2.3. Their signatures change together, since a real number and its reciprocal have the same sign, and their ideal-class product is preserved. Verify perfection and the common type Φ. (FGV, proof of Proposition 4.7, author copy p. 28.)
 
@@ -305,6 +305,8 @@ One proof route is as follows. Start with underlying modules O_q and L/bar L, us
 - At q=5 the pairs {1,4} and {2,3} give four CM types. Both {1,2} and {4,2} must be realized with the same prescribed product. For L=O₅ their product class is 1 in either type.
 
 *Needs:* §2.1; §2.3; `FractionalIdeal.ringEquivOfRingEquiv`; `FractionalIdeal.dual`; `FractionalIdeal.spanSingleton`.
+
+*In Tau Ceti:* `TauCeti.NumberField.IsCMField.conjugateFractionalIdeal`, `TauCeti.NumberField.IsCMField.conjugateFractionalIdeal_conjugateFractionalIdeal`, `TauCeti.NumberField.IsCMField.conjugateFractionalIdeal_spanSingleton`, `TauCeti.NumberField.IsCMField.IsSkewCMLine` (B≠0 and δ≠0 are `TauCeti.NumberField.IsCMField.IsSkewCMLine.ne_zero` and `TauCeti.NumberField.IsCMField.IsSkewCMLine.scalar_ne_zero`), `TauCeti.NumberField.IsCMField.IsSkewCMLine.spanSingleton_mul`, `IsCyclotomicExtension.Rat.exists_isSkewCMLine_pair_mul_eq` (level p^(k+1), Φ a `TauCeti.CMType`, and a=1).
 
 ### Examples
 
