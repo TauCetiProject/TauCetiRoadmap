@@ -2842,7 +2842,7 @@ The ProfiniteArithmetic and LocalGaloisGroups roadmaps supply profinite arithmet
 
 ### From Mathlib and Tau Ceti
 
-Use Mathlib at `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and Tau Ceti at `2fd255d997f47c0b5d834ee416c7015d55444ce5`, the pins of `lake-manifest.json`. The declarations below fix the vocabulary; their existence alone does not supply arithmetic descent or local–global compatibility.
+Use Mathlib and Tau Ceti at the pins of `lake-manifest.json`. The declarations below fix the vocabulary; their existence alone does not supply arithmetic descent or local–global compatibility.
 
 - `mathlib:AdicCompletion` (Mathlib/RingTheory/AdicCompletion/Basic.lean): The I-adic completion of a module as compatible sequences in the quotients `M/I^nM`.
 - `mathlib:CompactSpace` (Mathlib/Topology/Defs/Filter.lean): Compactness of a topological space; this class does not assert Hausdorffness, total disconnectedness or profiniteness of a raw arithmetic quotient.
