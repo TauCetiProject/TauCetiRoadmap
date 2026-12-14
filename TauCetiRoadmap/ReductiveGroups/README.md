@@ -1807,6 +1807,42 @@ component `TauCeti.FiniteTypeCommHopfAlgCat.identityComponent` over an algebraic
 field (supplier contracts, *Native reductive structure*); ModularCurves §0.5 for descent
 along the field extension; Mathlib's connected components and idempotents.
 
+### 3.6 The kernel of the adjoint representation
+
+Prove that for a connected affine group `G` of finite type over a field `k` of characteristic zero,
+the kernel of Layer 2's adjoint representation `Ad : G → GL(Lie G)`, a closed subgroup by §3.1, is
+the centre `Z(G)` cut out by `TauCeti.CommHopfAlgCat.centerDefiningIdeal`. Route: `Z(G) ⊆ ker(Ad)`
+in every characteristic, since conjugation by a universally central point is the identity of `G`
+and `Ad` is its differential (Layer 2). Conversely `G` and `ker(Ad)` are smooth by Cartier's
+theorem, and the kernel and the centre commute with extension of `k`
+(`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_centerDefiningIdeal`), so it suffices, over `k̄`, that
+every point `n ∈ ker(Ad)(k̄)` commutes with `G(k̄)`: the commutator morphism `ker(Ad) × G → G` then
+has reduced source and is trivial, and the centre contains every central closed subgroup
+(`TauCeti.CommHopfAlgCat.centerDefiningIdeal_le_iff`). The centralizer `C_G(n)`, the fibre over `n`
+of the morphism `g ↦ gng⁻¹`, is a closed subgroup, and a dual-number point `1 + εX` lies in it
+exactly when `Ad(n)X = X`; so `Lie C_G(n) = Lie G`. Being smooth by Cartier's theorem, `C_G(n)` has
+dimension `dim Lie G = dim G` (Layer 2), so it is all of `G`, which is smooth and connected, hence
+irreducible (§3.5), and `n` is central.
+
+*Needs:* Layer 2's `Ad`, acting on points as the differential of conjugation, and the equality of
+tangent and group dimension for smooth groups; §3.1's scheme kernels and closed subgroups; §3.5 for
+connectedness; Cartier's theorem `TauCeti.smoothCommHopfAlgProperty_of_charZero` and the pinned
+centre (supplier contracts, *Native tangent and smoothness interfaces* and *Native group-scheme
+dictionaries, Jordan decomposition and tori*), with
+`TauCeti.CommHopfAlgCat.baseChangeHopfIdeal_centerDefiningIdeal` and
+`TauCeti.CommHopfAlgCat.centerDefiningIdeal_le_iff`.
+
+**Checks.**
+- For `GLₙ`, `Ad(g)` is conjugation of matrices, trivial exactly when `g` is scalar: the kernel is
+  the centre `𝔾_m`.
+- For the disconnected `O₂` over `ℂ`, `Lie(O₂) = 𝔰𝔬₂` is one-dimensional; the commutative `SO₂`
+  acts on it trivially and a reflection by `−1`, since conjugation by a reflection inverts `SO₂`.
+  So `ker(Ad) = SO₂`, while the centre is `{±1}`: connectedness is needed.
+- In characteristic `p`, let `G = 𝔾_a ⋊ 𝔾_m` with `(a, t)(b, s) = (a + tᵖb, ts)`, smooth and
+  connected. Conjugation by `(a, 1)` sends `(b, s)` to `(b + a(1 − sᵖ), s)`, the identity on
+  dual-number points `s = 1 + εσ`, where `sᵖ = 1`; so every `(a, 1)` lies in `ker(Ad)`, while the
+  only central `k̄`-point is `(0, 1)`: characteristic zero is needed.
+
 ### Examples
 
 **Checks.**
@@ -7008,6 +7044,8 @@ characteristic zero) plan objects of §§9B.5–9B.7 or special cases of them an
 sections. OrthogonalTamagawaAndLatticeMass §0.1 sets `Spin` of rank zero to be trivial, whereas
 §9B.7's `Spin(q₀)` is `μ₂`.
 
+SurfaceGroupCharacterVarieties consumes Layers 1, 2, 3, 3A, 4, 5, 5P, 6 and 7; its §6.3 and its
+Layer 6 Examples use §3.6, the kernel of the adjoint representation.
 
 ## References
 
