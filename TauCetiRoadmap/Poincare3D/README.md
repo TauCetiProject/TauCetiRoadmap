@@ -1070,6 +1070,10 @@ theorem. If `π₂(M)` is nonzero and `M` is closed, prove a positive least area
 among all non-nullhomotopic sphere maps, attained by a branched minimal sphere.
 Branch points and branched minimal spheres are those of MinimalSurfaces §6.3b: a
 branched minimal sphere is a branched minimal immersion of the Riemann sphere.
+When `M` is a surface, outside the range `m ≥ 3` of §6.3b, a branched minimal
+sphere is a nonconstant smooth map of the Riemann sphere satisfying the same three
+equations in every holomorphic coordinate, and its branch points are the zeros of
+its differential.
 The minimization ranges over all nontrivial classes. Build the
 Sobolev compactness, harmonic replacement, removable-singularity and energy
 quantization arguments from the cited PDE/GMT and Riemannian area suppliers.
