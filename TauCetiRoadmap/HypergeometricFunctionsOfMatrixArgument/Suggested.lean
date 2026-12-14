@@ -12,7 +12,7 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant
 **This file is not the roadmap.** The roadmap is `README.md`; this file states the headlines of
 the roadmap that carry a Lean name, each with every conclusion the README attaches to it, with
 `sorry` proofs and the definitions needed to state them. It is not an exhaustive acceptance test:
-the other headlines of the README are targets of the same standing, stated in prose.
+the corollaries stated in prose in the README are targets of the same standing.
 
 The field is a variable `𝕜` with `[RCLike 𝕜]`, so every statement covers real symmetric
 (`𝕜 = ℝ`, `θ = 1/2`, Jack parameter `α = 2`) and complex Hermitian (`𝕜 = ℂ`, `θ = 1`, `α = 1`)
@@ -235,13 +235,13 @@ def SpecBound (X : Herm 𝕜 m) (r : ℝ) : Prop :=
   ((r • idH 𝕜 m - X : Herm 𝕜 m) : Matrix (Fin m) (Fin m) 𝕜).PosSemidef ∧
     ((r • idH 𝕜 m + X : Herm 𝕜 m) : Matrix (Fin m) (Fin m) 𝕜).PosSemidef
 
-/-- The region of absolute convergence of `pFq` at `X`: the series terminates, or `p ≤ q`, or
-`p = q + 1` and the spectral radius of `X` is less than `1`. -/
+/-- A region on which the series `pFq` converges absolutely at `X`: the series terminates, or
+`p ≤ q`, or `p = q + 1` and the spectral radius of `X` is less than `1`. -/
 def PFQRegion (A B : Multiset ℂ) (X : Herm 𝕜 m) : Prop :=
   Terminates A ∨ Multiset.card A ≤ Multiset.card B ∨
     (Multiset.card A = Multiset.card B + 1 ∧ ∃ r < 1, SpecBound X r)
 
-/-- The region of absolute convergence of the two-argument series at `(X, Y)`: the series
+/-- A region on which the two-argument series converges absolutely at `(X, Y)`: the series
 terminates, or `p ≤ q`, or `p = q + 1` and the product of the spectral radii is less than `1`. -/
 def PFQRegion₂ (A B : Multiset ℂ) (X Y : Herm 𝕜 m) : Prop :=
   Terminates A ∨ Multiset.card A ≤ Multiset.card B ∨
@@ -330,8 +330,8 @@ theorem tendstoLocallyUniformlyOn_partialPFQ {A B : Multiset ℂ}
       ContinuousOn (pfq 𝕜 A B) {X : Herm 𝕜 m | PFQRegion A B X} := by
   sorry
 
-/-- Outside the region the series diverges: for `p ≥ q + 2` at every nonzero `X`, for
-`p = q + 1` when the spectral radius of `X` exceeds `1` (2.1). -/
+/-- A non-terminating series diverges: for `p ≥ q + 2` at every nonzero `X`, for `p = q + 1`
+when the spectral radius of `X` exceeds `1` (2.1). At spectral radius `1` nothing is claimed. -/
 theorem not_summable_pfqTerm {A B : Multiset ℂ} (hA : ∀ a ∈ A, ∀ n : ℕ, a ≠ -(n : ℂ))
     (hB : Admissible (theta 𝕜) m B) {X : Herm 𝕜 m}
     (h : (Multiset.card B + 2 ≤ Multiset.card A ∧ X ≠ 0) ∨

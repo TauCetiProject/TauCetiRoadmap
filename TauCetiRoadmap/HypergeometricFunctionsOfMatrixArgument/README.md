@@ -6,20 +6,21 @@
 with at most `m` parts whose coefficients are products of generalized shifted factorials of the
 upper parameters `A` divided by those of the lower parameters `B`. It fixes when the lower
 parameters are admissible and how the coefficients change when a box is added to a partition. The
-series converges absolutely for every self-adjoint `X` when `p ≤ q`, for spectral radius less than
-`1` when `p = q + 1`, and at no nonzero argument when `p > q + 1` unless it terminates; it
-diverges outside these regions, its partial sums converge locally uniformly inside, and it is
-stable under bordering the matrix with zeros, so that at rank one it is the scalar `pFq`. A
-terminating series is a finite sum at every self-adjoint argument. The function of two
-arguments `pFq(A; B; X, Y)` is the compact average of `pFq(A; B; X^(1/2) k Y kᴴ X^(1/2))`, and the
-orbital integral `∫_K exp(tr(X k Y kᴴ)) dk` is its `₀F₀` for all self-adjoint `X` and `Y`. The
-Laplace transform raises `(p, q)` to `(p + 1, q)`, the beta transform raises it to
-`(p + 1, q + 1)`, the two-argument Laplace transform does the same as the first for the function
-of two arguments, and upper and lower parameters tending to infinity give the confluence limits.
-The terminating Gauss sum `₂F₁(−N, b; c; I) = [c − b]_(N,…,N)/[c]_(N,…,N)` follows from the beta
-transform. For complex Hermitian matrices, where the zonal polynomials are normalized Schur
-polynomials, `pFq` at a diagonal matrix is a determinant of scalar `pFq`s with shifted parameters
-divided by the Vandermonde determinant.
+series converges absolutely for every self-adjoint `X` when `p ≤ q` and for spectral radius less
+than `1` when `p = q + 1`, and its partial sums converge locally uniformly there. A non-terminating
+series diverges at every nonzero argument when `p > q + 1` and at spectral radius greater than `1`
+when `p = q + 1`; on the sphere of spectral radius `1` convergence depends on the parameters and is
+not treated here. The series is stable under bordering the matrix with zeros, so that at rank one it
+is the scalar `pFq`. A terminating series is a finite sum at every self-adjoint argument. The
+function of two arguments `pFq(A; B; X, Y)` is the compact average of
+`pFq(A; B; X^(1/2) k Y kᴴ X^(1/2))`, and the orbital integral `∫_K exp(tr(X k Y kᴴ)) dk` is its
+`₀F₀` for all self-adjoint `X` and `Y`. The Laplace transform raises `(p, q)` to `(p + 1, q)`, the
+beta transform raises it to `(p + 1, q + 1)`, the two-argument Laplace transform does the same as
+the first for the function of two arguments, and upper and lower parameters tending to infinity give
+the confluence limits. The terminating Gauss sum `₂F₁(−N, b; c; I) = [c − b]_(N,…,N)/[c]_(N,…,N)`
+follows from the beta transform. For complex Hermitian matrices, where the zonal polynomials are
+normalized Schur polynomials, `pFq` at a diagonal matrix is a determinant of scalar `pFq`s with
+shifted parameters divided by the Vandermonde determinant.
 
 The roadmap is a synthesis of several sources: Muirhead and Constantine for the real series and
 its integrals, Gross and Richards and Faraut and Korányi for convergence and the integral
@@ -36,15 +37,15 @@ and the determinant form of the unitary orbital integral to
 ## How to read the build
 
 Layer 1 fixes the parameters: admissibility of the lower parameters, the coefficients and their
-update when a box is added, and the scalar degree sums
-`Σ_(|κ|=k) [a]_κ C_κ(I)`. Layer 2 defines the series, proves its region of absolute convergence,
-divergence outside it, locally uniform convergence and the grouping by degree, and reduces the
-rank and the terminating case. Layer 3 defines the function of two arguments, identifies it with
-the compact average of the one-argument function, and identifies `₀F₀` of two arguments with the
-orbital integral of the exponential. Layer 4 proves the Laplace and beta recurrences, the
-two-argument Laplace recurrence, the confluence limits and the terminating Gauss sum. Layer 5 is
-the complex Hermitian case: the alternant form of the zonal polynomials and the determinant
-formula.
+update when a box is added, and the scalar degree sums `Σ_(|κ|=k) [a]_κ C_κ(I)`. Layer 2 defines the
+series, proves absolute and locally uniform convergence on its region, divergence of a
+non-terminating series at nonzero arguments when `p ≥ q + 2` and at spectral radius greater than `1`
+when `p = q + 1`, and the grouping by degree, and reduces the rank and the terminating case. Layer 3
+defines the function of two arguments, identifies it with the compact average of the one-argument
+function, and identifies `₀F₀` of two arguments with the orbital integral of the exponential. Layer
+4 proves the Laplace and beta recurrences, the two-argument Laplace recurrence, the confluence
+limits and the terminating Gauss sum. Layer 5 is the complex Hermitian case: the alternant form of
+the zonal polynomials and the determinant formula.
 
 The layers are in build order: each layer needs only earlier layers and the suppliers.
 
@@ -206,6 +207,11 @@ coefficients of `t^k` with the binomial series of `(1 − t)^(−m a)`
   statements for the case `p ≥ q + 2` are printed as `p > q`; the comparison series of 6.9 gives
   `p > q + 1`). For self-adjoint `X`, `¬ SpecBound X 1` says that the spectral radius exceeds `1`.
 
+`PFQRegion` is a region of absolute convergence, not the exact set of convergence: for
+`p = q + 1` the series can converge absolutely at spectral radius `1` (at `m = 1`,
+`₂F₁(1, 1; 3; 1) = Σ_k 2/((k + 1)(k + 2)) = 2`), and a terminating series converges everywhere.
+The sphere of spectral radius `1` is not treated here (*Beyond this roadmap*).
+
 *Proof route.* The route differs from that of Gross–Richards §§6.4–6.11: here the bound of
 ZonalPolynomialsOfMatrixArgument §3.3 and the degree sums of 1.3 give the region directly. Reduce to
 the eigenvalues `x` by `K`-invariance; `ρ = max |xᵢ|`. §3.3 gives `|C_κ(X)| ≤ C_κ(I) ρ^|κ|`, and
@@ -323,6 +329,11 @@ with `hgWeight = 1`, `C_0 = 1`; the degree-`1` group is `κ = (1, 0, …)` with 
 - **Rank one** (`pfq_rankOne`): if no lower parameter is a nonpositive integer and `p ≤ q`, or
   `p = q + 1` and `|x| < 1`, then `pFq(A; B; diag(x, 0, …, 0))` is the scalar
   `Complex.generalizedHypergeometric A B x` (Muirhead, p. 259, and Forrester, p. 592, for `m = 1`).
+
+The stability of the zonal polynomials is a statement about the objects of
+ZonalPolynomialsOfMatrixArgument and belongs with its Layer 6, next to the branching rule of its
+§6.2 from which it is proved; it is stated here because the stability of the series rests on it
+and that roadmap does not state it, as 5.1 does for the alternant form.
 
 *Proof route.* Stability: by `K`-invariance it suffices to take `X` diagonal; by
 ZonalPolynomialsOfMatrixArgument §4.1, `C_κ` at a diagonal matrix is a constant times the Jack
@@ -472,7 +483,7 @@ the bounds of 2.1 for `p < q` make the sum finite. For `p = q` and `εY` positiv
 `S^(−1/2) (εY) S^(−1/2)`, whose spectrum lies in `[0, 1)` because `S − εY` is in the cone. The
 terminating case is a finite sum.
 
-*Needs:* 2.1, 2.4; ZonalPolynomialsOfMatrixArgument §§3.3, 4.2, 5.4; Mathlib
+*Needs:* 1.3, 2.1, 2.4; ZonalPolynomialsOfMatrixArgument §§3.3, 4.2, 5.4; Mathlib
 `MeasureTheory.integral_tsum_of_summable_integral_norm`.
 
 **Checks.**
@@ -572,8 +583,12 @@ theorem) gives the locally uniform limits.
 - Lower, `X = diag(0.6, −0.5)`, `₁F₁(0.7; c; c X)`: `1.3341, 1.4140, 1.4281` (`ℝ`) and
   `1.3510, 1.4163, 1.4284` (`ℂ`) against `₁F₀(0.7; X) = 1.4298620`.
 - `m = 1`: the scalar confluence limits of SpecialFunctionsGeneralizedHypergeometric §2.1.
-- Negative control: without the rescaling, `₂F₁(0.7, c; 1.9; X)` has no limit as `c → ∞` at
-  `X ≠ 0`; its degree-one term is `0.7 c tr X/1.9`.
+- Negative control: without the rescaling the limit is not `₁F₁(0.7; 1.9; X)`, since the
+  degree-one term `0.7 c tr X/1.9` of `₂F₁(0.7, c; 1.9; X)` is unbounded when `tr X ≠ 0`. At
+  `X = diag(0.5, 0.3)` the values at `c = 2, 5, 10` are `2.175, 9.085, 193.8` (`ℝ`) and
+  `2.168, 6.596, −53.48` (`ℂ`), against `₁F₁(0.7; 1.9; X) = 1.35543` (`ℝ`) and `1.34250` (`ℂ`); at
+  `X = diag(−0.5, −0.3)` they tend to `0`: `0.6121, 0.3217, 0.1384, 0.0477` (`ℝ`) and
+  `0.6114, 0.2960, 0.0986, 0.0215` (`ℂ`) at `c = 2, 5, 10, 20`, against `0.75168` and `0.74524`.
 
 ### 4.5 The terminating Gauss sum
 
@@ -730,8 +745,11 @@ and `Complex.generalizedHypergeometric`.
 - GaussAndConfluentFunctionsOfMatrixArgument uses the degree sums (1.3), the series (2.1–2.3), the
   Laplace and beta recurrences (4.1, 4.2) and the confluence limits (4.4) for Euler integrals,
   Kummer and Pfaff transformations, the Gauss sum at the identity and the radial systems.
-- Bessel functions of matrix argument, a subject outside this roadmap, rest on the `₀F₁` series and
-  the two-argument functions (Layers 2–3) and the Laplace recurrences (4.1, 4.3).
+- BesselFunctionsOfMatrixArgumentAndHankelTransforms uses the cancellation of a common parameter
+  (prose of 1.2), the series with its convergence, `₀F₀ = etr`, rank one and termination
+  (2.1–2.4), the orbital integral (3.2), the Laplace and beta recurrences (4.1, 4.2) and the upper
+  confluence limit (4.4) for the Bessel functions of matrix argument, the Hankel transform and the
+  Laguerre polynomials of matrix argument.
 - Matrix-variate distributions and latent roots, a subject outside this roadmap, rest on the
   two-argument functions (3.1), the orbital integral (3.2), the Laplace recurrences (4.1, 4.3) and
   the determinant formula (5.2) for noncentral and latent-root densities.
@@ -771,8 +789,11 @@ form of the complex zonal polynomials and the determinant formula (Layer 5).
 - The Gauss and confluent functions of matrix argument beyond 4.2 and 4.5 (the continuation of the
   Euler integrals beyond the spectral ball, Kummer, Pfaff and Euler transformations, the Gauss sum
   at `I`, second-kind functions, radial systems) are GaussAndConfluentFunctionsOfMatrixArgument.
-  Bessel functions of matrix argument and matrix-variate distributions are outside this roadmap.
-- Euclidean Jordan algebras and their symmetric cones are EuclideanJordanAlgebras; the series of
+  Bessel functions of matrix argument, the Hankel transform on the cone and the Laguerre
+  polynomials of matrix argument are BesselFunctionsOfMatrixArgumentAndHankelTransforms.
+  Matrix-variate distributions are outside this roadmap.
+- Euclidean Jordan algebras and their symmetric cones are
+  [EuclideanJordanAlgebras](../EuclideanJordanAlgebras/README.md); the series of
   an abstract symmetric cone are not owned here (see *Beyond*).
 
 ## Exact supplier contracts
