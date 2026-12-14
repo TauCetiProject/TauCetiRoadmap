@@ -441,7 +441,7 @@ V(2) has weights 2,0,−2 and dimension 3; the d=2 monomial xy has norm squared 
   `U(L)` module-finite over central scalars `S` once the images of a finite spanning
   family of `L` are integral over `S`, and `Subalgebra.centralSubalgebraAlgebra` with
   `Subalgebra.isScalarTower_centralSubalgebraAlgebra`
-  (`TauCeti/Algebra/Subalgebra/Center.lean`) supply the algebra and scalar-tower
+  (`TauCeti/Algebra/Subalgebra/Center/Basic.lean`) supply the algebra and scalar-tower
   structure of a subalgebra of the center. Remark: for a subalgebra R≤Z(U(L)) and a
   finite basis of `L` whose members satisfy monic relations with coefficients in R, these
   declarations give finiteness of `U(L)` over R, by viewing R as the subalgebra

@@ -819,7 +819,7 @@ Ownership:
   `TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton`
   (`TauCeti/Probability/Process/MarkovChain.lean`): the law on `ℕ → S` of the Markov chain with a
   given initial law and kernel, and the product form of its prefix laws.
-- `TauCeti.covMatrix` (`TauCeti/Probability/Moments/Covariance.lean`): the covariance matrix of a
+- `TauCeti.covMatrix` (`TauCeti/Probability/Moments/Covariance/Basic.lean`): the covariance matrix of a
   measure on `EuclideanSpace ℝ ι`.
 - `TauCeti.Probability.chiSquaredMeasure` and
   `TauCeti.Probability.isProbabilityMeasure_chiSquaredMeasure`

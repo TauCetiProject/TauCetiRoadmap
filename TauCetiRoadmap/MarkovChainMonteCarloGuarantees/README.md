@@ -738,7 +738,7 @@ stopping rules; continuous-time chains; Langevin and Hamiltonian Monte Carlo
   `MeasureTheory.Measure.markovChainLaw_map_eval` (the state at time `n` has law `κ^n ∘ ν`).
 - `TauCeti/Probability/Process/BlockAverage/Basic.lean`: `TauCeti.Probability.blockAverage`
   (the mean of a process over a finite selection of times), named in 3.1.
-  `TauCeti/Probability/Moments/Covariance.lean`: `TauCeti.covMatrix` (the covariance matrix of a
+  `TauCeti/Probability/Moments/Covariance/Basic.lean`: `TauCeti.covMatrix` (the covariance matrix of a
   law on `EuclideanSpace ℝ ι`), named in 3.3.
 - `TauCeti/Probability/MarkovChain/MarkovProperty.lean`:
   `MeasureTheory.Measure.markovChainLaw_map_shift_iterate` (for a finite `ν`, the path shifted by

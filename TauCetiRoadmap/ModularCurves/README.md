@@ -5203,7 +5203,7 @@ The following are consumed as they stand.
   targets, and, for `G` finite, finiteness of the projection when `A` is of finite type over a
   base ring `R` whose action commutes with that of `G`.
 - `TauCeti.GroupScheme.kernelBaseChangeIso`, `isPullback_kernel` and `isPullback_kernel_left`
-  (file `TauCeti/AlgebraicGeometry/GroupScheme/Kernel.lean`): for group objects of `Over S`
+  (file `TauCeti/AlgebraicGeometry/GroupScheme/Kernel/Basic.lean`): for group objects of `Over S`
   (Convention 2), the kernel of a homomorphism is the fibre over the identity section and its
   formation commutes with base change. Layer 2.1's `E[N]` is this kernel.
 - `TauCeti.AlgebraicGeometry.FiniteFlatCommGroupScheme S` with `structureMap`, `toOver`, `Hom`,

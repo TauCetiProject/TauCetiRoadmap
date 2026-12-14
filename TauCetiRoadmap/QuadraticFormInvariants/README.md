@@ -272,7 +272,7 @@ holds it.
 ### 0C. Binary forms in normal form
 
 - **Binary forms in normal form** (Tau Ceti's, consumed;
-  `TauCeti/LinearAlgebra/QuadraticForm/Binary.lean`), both about units `a b c d`:
+  `TauCeti/LinearAlgebra/QuadraticForm/Binary/Basic.lean`), both about units `a b c d`:
   - **representation normal form** (Lam I.2.3 (2)),
     `TauCeti.mem_unitValueSet_binary_iff_equivalent`: `c` is represented by `⟨a,b⟩` if and
     only if `⟨a,b⟩ ≅ ⟨c, abc⟩`. The second coefficient is `abc` because its square class must
@@ -398,7 +398,7 @@ they are not isometric, because one is positive definite and the other is negati
 
 - Chain equivalence in one instance: `⟨1,1⟩ ≅ ⟨2,2⟩` over `ℚ`, because both forms represent
   `2` and both have discriminant `1`, exhibited as a single binary step. Tau Ceti checks the
-  isometry in `TauCeti/LinearAlgebra/QuadraticForm/Binary.lean`.
+  isometry in `TauCeti/LinearAlgebra/QuadraticForm/Binary/Basic.lean`.
 - The rank-one boundary: `⟨1⟩ ≅ ⟨4⟩` over `ℚ`, and no diagonal chain joins them
   (`TauCeti.exists_rankOne_equivalent_not_diagonalChain`); and the function that reads off
   the coefficient in rank one and is `1` in every other rank is invariant under both kinds of
@@ -413,7 +413,7 @@ they are not isometric, because one is positive definite and the other is negati
 Mathlib's `QuadraticMap`, `weightedSumSquares`, `QuadraticMap.Equivalent`,
 `QuadraticMap.Anisotropic`, `Equiv.Perm` and `Relation.ReflTransGen`. Tau Ceti's
 `TauCeti/FieldTheory/SquareClassGroup/`, `TauCeti/LinearAlgebra/QuadraticForm/Representation.lean`,
-`TauCeti/LinearAlgebra/QuadraticForm/Binary.lean`,
+`TauCeti/LinearAlgebra/QuadraticForm/Binary/Basic.lean`,
 `TauCeti/LinearAlgebra/QuadraticForm/Diagonal/` and
 `TauCeti/LinearAlgebra/QuadraticForm/RegularFormClass/`. No other roadmap. Each section states its
 own needs.

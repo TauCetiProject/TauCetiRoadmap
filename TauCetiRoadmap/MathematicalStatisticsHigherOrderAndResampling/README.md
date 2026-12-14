@@ -1651,7 +1651,7 @@ Every result that is not listed in a layer belongs to the
   weak convergence is convergence to `0` of the supremum defining `boundedLipschitzDist` with
   bound `R > 0`.
 - **Tilting:** `TauCeti.mgf_tilted_mul` and `TauCeti.cgf_tilted_mul`
-  (`TauCeti/Probability/Moments/Tilted.lean`).
+  (`TauCeti/Probability/Moments/Tilted/Basic.lean`).
 - **Distribution functions and quantiles:** `MeasureTheory.Measure.continuous_cdf_of_noAtoms` and
   `MeasureTheory.Measure.leftLim_cdf` (`TauCeti/Probability/Cdf.lean`),
   `MeasureTheory.Measure.quantile` and `measurePreserving_quantile`
