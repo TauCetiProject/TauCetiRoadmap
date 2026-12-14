@@ -106,11 +106,11 @@ theorem toricH_symm (hP : IsEulerian P) :
         (toricH P ⊤).coeff i = (toricH P ⊤).coeff (grade ℕ (⊤ : P) - 1 - i) := by
   sorry
 
-/-- 3.1 The flag f-vector: `α(S)` is the number of chains of `P` whose set of ranks is `S`. -/
+/-- 1.2 The flag f-vector: `α(S)` is the number of chains of `P` whose set of ranks is `S`. -/
 noncomputable def flagF (S : Finset ℕ) : ℕ :=
   Nat.card {C : Finset P // IsChain (· ≤ ·) (C : Set P) ∧ C.image (grade ℕ) = S}
 
-/-- 3.1 The flag h-vector `β(S) = ∑_{T ⊆ S} (-1)^(#(S \ T)) α(T)`. -/
+/-- 1.2 The flag h-vector `β(S) = ∑_{T ⊆ S} (-1)^(#(S \ T)) α(T)`. -/
 noncomputable def flagH (S : Finset ℕ) : ℤ :=
   ∑ T ∈ S.powerset, (-1) ^ (S \ T).card * (flagF P T : ℤ)
 

@@ -38,9 +38,11 @@ Stirling and Bell numbers. Cayley's count of labelled trees belongs to
 SpanningTreesAndShortestPaths, and the asymptotics of the coefficients of these series are not
 treated here; AnalyticCombinatoricsSingularityAnalysis is about them.
 
-Layer 1 proves the exponential formula for block weights, with its derivative form. Layer 2
-treats set partitions and permutations, including permutations weighted by their cycle lengths
-and number of cycles with the cycle indicator of `S_n`, and Layer 3 labelled graphs.
+Layer 1 proves the exponential formula for block weights, with its derivative form, the
+operations on exponential generating functions and the recurrences that follow from
+`egf h = exp (egf f)`. Layer 2 treats set partitions and permutations, including permutations
+weighted by their cycle lengths and number of cycles with the cycle indicator of `S_n`, and
+Layer 3 labelled graphs.
 
 ## Conventions
 
@@ -158,6 +160,55 @@ finset `s` with `#s = n` and every `g : ℕ → R`,
   `h(n) = 2^(n choose 2)` (graphs counted by their components, Layer 3), and `n = 3`. The left
   side is `3 · 8 = 24`. The right side is `3·1·1·2 + 3·2·1·1 + 1·3·4·1 = 6 + 6 + 12 = 24`.
 
+### 1.3 Operations on exponential generating functions
+
+Prove, for `a, b : ℕ → R`:
+- `egf_add`: `egf (a + b) = egf a + egf b`;
+- `X_mul_egf`: `X · egf a = egf a'` with `a'(0) = 0` and `a'(n) = n · a(n − 1)` for `n ≥ 1`;
+- `derivative_egf`: `d⁄dX (egf a) = egf (n ↦ a(n + 1))`, with Mathlib's `PowerSeries.derivative`;
+- `X_mul_derivative_egf`: `X · d⁄dX (egf a) = egf (n ↦ n · a(n))`;
+- `prod_egf`: for `k ∈ ℕ` and `f : Fin k → ℕ → R`, `∏_i egf (f i) = egf Ω` with
+  `Ω(n) = ∑_{c : Fin n → Fin k} ∏_i f i (#c⁻¹(i))`, the sum over the weak ordered partitions of
+  `Fin n` into `k` blocks, empty blocks allowed.
+
+These are Stanley EC2, Proposition 5.1.15, (5.14)–(5.21), and Proposition 5.1.3.
+
+*Route* (proved here). The first four compare coefficients (Mathlib `PowerSeries.coeff_succ_X_mul`,
+`PowerSeries.coeff_derivative`). The product: induction on `k`; a map `Fin n → Fin (k + 1)` is a
+subset `c⁻¹(k)` together with a map from its complement to `Fin k`, so the step is
+`egf_mul_egf` of SymbolicMethodAndCombinatorialClasses 1.2 with the relabelling of 1.2.
+
+*Needs:* 1.1, 1.2; SymbolicMethodAndCombinatorialClasses §1.2; Mathlib `PowerSeries.derivative`,
+`PowerSeries.coeff_derivative`, `PowerSeries.coeff_succ_X_mul`.
+
+**Checks.**
+- `f i ≡ 1`: `Ω(n) = kⁿ`, and `egf` of it is `(eˣ)^k = e^(kX)`; `k = 0`: `Ω(n) = [n = 0]` and the
+  empty product is `1`.
+- Requiring nonempty blocks (surjections `c`) instead gives `(eˣ − 1)^k`, a different series: at
+  `n = 1`, `k = 2` there are `2` maps but no surjection.
+- `a ≡ 1`: `d⁄dX eˣ = eˣ` and `X · d⁄dX eˣ = egf (n ↦ n) = X eˣ`.
+
+### 1.4 Recurrences from `egf h = exp (egf f)`
+
+Prove `succ_eq_sum_of_egf_eq_exp`: if `f(0) = 0` and `egf h = exp (egf f)`, then for every `n`,
+- `h(n + 1) = ∑_{k=0}^{n} (n choose k) h(k) f(n + 1 − k)`, and
+- `f(n + 1) = h(n + 1) − ∑_{k=1}^{n} (n choose k) h(k) f(n + 1 − k)`.
+
+This is Stanley EC2, Proposition 5.1.7, (5.7) and (5.8). For `h = blockProductSum c` the first is
+1.2 at `n + 1` divided by `n + 1`; here `h` is any sequence with this series, over a `ℚ`-algebra.
+
+*Route* (proved here). By `PowerSeries.derivative_subst` and `PowerSeries.derivative_exp`,
+`d⁄dX (egf h) = d⁄dX (egf f) · egf h`; read coefficients with 1.3 and `egf_mul_egf`. The second
+identity isolates the term `k = 0`, where `h(0) = 1` (`PowerSeries.constantCoeff_exp`).
+
+*Needs:* 1.1, 1.3; SymbolicMethodAndCombinatorialClasses §1.2; Mathlib
+`PowerSeries.derivative_subst`, `PowerSeries.derivative_exp`, `PowerSeries.constantCoeff_exp`.
+
+**Checks.**
+- `f = (0, 1, 1, …)`: `h` is the Bell numbers and the first identity is `Nat.bell_succ`; the
+  second at `n = 2` reads `1 = 5 − (2 · 1 · 1 + 1 · 2 · 1)`.
+- `f(n) = (n − 1)!` for `n ≥ 1`: `h(n) = n!`, and `∑_k (n choose k) k! (n − k)! = (n + 1)!`.
+
 ### Examples
 
 - `c = (0, 1, 1, …)` gives the set partitions (Layer 2). `c(0) = 0` and `c(m) = (m − 1)!` for
@@ -166,8 +217,9 @@ finset `s` with `#s = n` and every `g : ℕ → R`,
 ### Dependencies
 
 Mathlib: `Finpartition`, `PowerSeries` with `coeff_mul`, `exp`, `coeff_exp`, `subst`,
-`HasSubst.of_constantCoeff_zero'`, `coeff_subst'`; `Finset.card_powersetCard`,
-`Fintype.equivFin`.
+`HasSubst.of_constantCoeff_zero'`, `coeff_subst'`, `derivative`, `derivative_subst`,
+`derivative_exp`; `Finset.card_powersetCard`, `Fintype.equivFin`. Sections 1.3 and 1.4 use
+SymbolicMethodAndCombinatorialClasses §1.2.
 
 ## Layer 2: set partitions and permutations
 
@@ -571,7 +623,8 @@ Layers 1 and 2; Mathlib `SimpleGraph` (`Connected`, `ConnectedComponent`, `induc
 
 Owned here:
 - the exponential generating function `egf`, the block-product sum with its relabelling, the
-  exponential formula with `k` blocks and in full, and its derivative form (Layer 1);
+  exponential formula with `k` blocks and in full, its derivative form, the operations on
+  exponential generating functions and the recurrences from `egf h = exp (egf f)` (Layer 1);
 - the count of set partitions by number of blocks, the generating functions of the Stirling
   numbers of the second kind and of the Bell numbers, permutations with restricted cycle
   lengths, and permutations weighted by their cycle lengths and number of cycles, with Stanley's
@@ -594,6 +647,8 @@ Not owned here:
 - Mathlib owns the number of permutations of each cycle type (`Equiv.Perm.card_of_cycleType`) and
   the derangement numbers (`numDerangements`), used above or in Checks. It defines the Bell
   numbers by their recursion (`Nat.bell`), with their multiset refinement `Multiset.bell`.
+- Multiplicative functions on the partition lattices (Stanley EC2, Theorem 5.1.11) and the
+  exponential formula for exponential structures belong to ExponentialStructuresAndPartitionLattice.
 - EquivariantLayersAndConvolutionalNetworks shows, inside the route of its 1.2, that the
   partitions of `Fin m` with `j` blocks number `S(m, j)`. 2.1 states this count as a theorem, for
   every finite set.
@@ -658,6 +713,7 @@ functions of labelled structures.
 
 ### From TauCetiRoadmap.SymbolicMethodAndCombinatorialClasses
 
+- §1.2, `egf_mul_egf`: `egf a · egf b = egf c` with `c(n) = ∑_k C(n, k) a(k) b(n − k)`; 1.3, 1.4.
 - §4.5, the compositional formula: for `g(0) = 0`, `h(n) = ∑_π f(#π) ∏_{B ∈ π} g(#B)` has
   `egf h = (egf f).subst (egf g)`; 2.4.
 

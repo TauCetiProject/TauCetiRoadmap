@@ -783,6 +783,39 @@ it is an algebraic closure of `F`.
 *Needs:* §§4.3, 4.4, 5.3; Mathlib `IsAlgClosed`, `IsAlgClosure`.
 *In Tau Ceti:* `TauCeti.puiseuxField.exists_isRoot_levelEmbedding`, `TauCeti.puiseuxField.instIsAlgClosed`, `TauCeti.puiseuxField.instIsAlgClosure`.
 
+### 5.5 Roots of nonnegative order and power-series roots
+
+Let `K` be algebraically closed of characteristic zero and `P = ∑ Fᵢ Yⁱ` a polynomial over the
+Puiseux field whose coefficients all have order at least `0`, at least one of order `0`. Then the
+number of roots of `P` in the Puiseux field of order at least `0`, counted with multiplicity and
+including the root `0`, is the largest `j` with `ord Fⱼ = 0` (Stanley, EC2, Proposition 6.1.8,
+there for coefficients that are fractional power series). Route: the coefficients lie in one level
+(§4.3), read as Laurent series in its parameter; there the Newton polygon of §5.1 has all its
+points at height at least `0`, at height `0` exactly at the indices `j` with `ord Fⱼ = 0`, so its
+faces of slope at most `0` end at the largest such index; the roots of order at least `0` are
+counted by that endpoint (Tau Ceti `Polynomial.card_filter_roots_map_le_realAddVal`, the
+polynomial splitting by §5.4).
+
+Let `K` be algebraically closed, of any characteristic, and `P ∈ K[[t]][Y]` of degree `d` whose
+leading coefficient and whose discriminant (Mathlib's `Polynomial.discr`) both have nonzero
+constant term. Then `P = F_d ∏ᵢ (Y − gᵢ)` with `gᵢ ∈ K[[t]]` of pairwise distinct constant terms;
+in particular every root of `P` in an extension of `F` is a power series (Stanley, EC2,
+Proposition 6.1.9). Route: since the leading coefficient survives reduction modulo `t`, the
+discriminant of the reduction is the reduction of the discriminant; so the reduction is a
+separable polynomial of degree `d`, splitting into distinct linear factors over `K`, and the
+coprime factor lifting of §5.2, applied to `F_d⁻¹ P`, lifts them one at a time.
+*Needs:* §§4.3, 5.1, 5.2, 5.4; Tau Ceti `Polynomial.card_filter_roots_map_le_realAddVal`;
+Mathlib `Polynomial.discr`, `IsAlgClosed`.
+
+**Checks.**
+- `P = t Y² − Y + 1` (the equation of the Catalan series `C`): `ord F₂ = 1`, `ord F₁ = ord F₀ = 0`,
+  so exactly one root has order at least `0`, namely `C`; the other root has order `−1`.
+- `P = Y (Y − 1)`: `F₀ = 0`, `F₁ = −1`, `F₂ = 1`; both roots `0` and `1` have order at least `0`,
+  and `2` is the largest index of a coefficient of order `0`. The root `0` must be counted.
+- In characteristic other than `2`, `Y² − (1 + t)` has discriminant `4 (1 + t)` and splits as
+  `(Y − s)(Y + s)` over `K[[t]]` (§5.2, Checks); `Y² − t` has discriminant `4t`, which vanishes at
+  `0`, and its roots `± t^(1/2)` are not power series, so the discriminant hypothesis is needed.
+
 ### Examples
 
 - `Yⁿ − t`, for `K` containing a primitive `n`-th root of unity `ζ`, has the roots `ζⁱ t^(1/n)`,
@@ -797,7 +830,7 @@ it is an algebraic closure of `F`.
 ### Dependencies
 
 L1 and L4 (§§1.3, 4.1, 4.3, 4.4). Mathlib: adic completeness and henselian rings, polynomial
-Taylor shifts and root scaling, algebraically closed fields and algebraic closures. Tau Ceti: the
+Taylor shifts and root scaling, algebraically closed fields and algebraic closures, discriminants. Tau Ceti: the
 general Newton-polygon geometry that §5.1 specializes.
 
 ## L6: finite extensions, trace and compatible roots
@@ -920,6 +953,33 @@ the series fixed by `ζⁿ` are exactly those of level `n`, and those fixed by `
 `F`.
 *Needs:* §§4.3, 6.1, 6.5.
 *In Tau Ceti:* `TauCeti.puiseuxField.kummer`, `TauCeti.puiseuxField.coeff_kummer`, `TauCeti.puiseuxField.kummer_coe_level`, `TauCeti.puiseuxField.kummer_injective`, `TauCeti.puiseuxField.continuous_kummer`, `TauCeti.puiseuxField.fixedField_zpowers_kummer_pow`, `TauCeti.puiseuxField.fixedField_zpowers_kummer`.
+
+### 6.7 Conjugate roots
+
+Let `K` contain a primitive `n`-th root of unity for every `n`. If `P ∈ F[Y]` is irreducible of
+degree `d` and has a root `η` in the Puiseux field, then `η` lies in level `n` exactly when
+`d ∣ n`, and the roots of `P` in the Puiseux field (Mathlib's `Polynomial.aroots`) are the `d`
+distinct series `σ_(ζʲ)(η)`, `0 ≤ j < d`, each of multiplicity one, where `ζ` is a primitive
+`d`-th root of unity and `σ_(ζʲ)` is the Kummer automorphism of level `d` of §6.1, multiplying the
+coefficient of `t^(k/d)` by `ζ^(jk)` (Stanley, EC2, Proposition 6.1.6). Let now `K` be
+algebraically closed of characteristic zero and `P ∈ K(t)[Y]` irreducible of degree `d`, for
+instance the minimal polynomial over `K(t)` of an algebraic power series. Then the roots of `P` in
+the Puiseux field form `r` pairwise disjoint such orbits, one for each irreducible factor of `P`
+over `F`, of sizes `c₁ + ⋯ + c_r = d` (Stanley, EC2, Corollary 6.1.7). Route: by §6.2 the minimal
+level of `η` is `[F(η) : F] = d`; level `d` is Galois over `F` with the Kummer automorphisms as
+its group (§6.1), so the roots of the irreducible `P` are the Galois orbit of `η`, of size `d`. For
+the corollary, `P` is separable in characteristic zero, splits over the Puiseux field (§5.4), and
+its irreducible factors over `F` are pairwise coprime.
+*Needs:* §§5.4, 6.1, 6.2; Mathlib `Polynomial.aroots`, `minpoly`, `IsGalois`.
+
+**Checks.**
+- `Y² − t`: the roots `± t^(1/2)` form one orbit, under `ζ = −1`.
+- `Y³ − t`: the roots `ζʲ t^(1/3)`, `ζ` a primitive cube root of unity, form one orbit of size `3`.
+- `(Y² − t)²` is not irreducible, and its roots `± t^(1/2)` are double: without irreducibility the
+  roots need not be simple.
+- In characteristic other than `2`, `Y² − (1 + t)` is irreducible over `K(t)` but splits over `F`
+  into two linear factors, giving two orbits of size `1`, `1 + 1 = 2`; `Y² − t − t²` stays
+  irreducible over `F`, with the one orbit `± t^(1/2) (1 + t)^(1/2)` of size `2` (L6, Examples).
 
 ### Examples
 
@@ -1066,8 +1126,10 @@ one-forms of L2; residues, the finite-map formula, the universal coefficient ide
 primitives, residue duality, vector-valued Laurent series and formal loop algebras of L3; the
 ramified levels, ramification indices, the level colimit, the Puiseux field and its valuation and
 calculus of L4; the Laurent specialization of Newton polygons, Hensel factor lifting over
-`K[[t]]` and the Newton–Puiseux theorem of L5; the Kummer theory, classification, local
-invariants, traces and residues of finite extensions and the limit of the roots of unity of L6;
+`K[[t]]`, the Newton–Puiseux theorem and the counts of roots of nonnegative order and of
+power-series roots of L5; the Kummer theory, classification, local invariants, traces and
+residues of finite extensions, the limit of the roots of unity and the conjugates of Puiseux
+roots of L6;
 and the absolute Galois group of `F`, the characters of roots of uniformizers, parameter
 independence and inertia of L7. The Tau Ceti declarations that realise its items at the pin are
 named on their *In Tau Ceti:* lines in the layers above; `Suggested.lean` restates none of them
@@ -1137,7 +1199,8 @@ Each declaration is used as stated in the pinned Mathlib.
   `IsAdicComplete (Ideal.span {PowerSeries.X}) (PowerSeries R)`
   (`Mathlib/RingTheory/AdicCompletion/Completeness.lean`); `IsAdicComplete.henselianRing`
   (`Mathlib/RingTheory/Henselian.lean`).
-- Polynomials: `Polynomial.taylor`, `Polynomial.scaleRoots`, `Polynomial.Monic.natDegree_map`.
+- Polynomials: `Polynomial.taylor`, `Polynomial.scaleRoots`, `Polynomial.Monic.natDegree_map`,
+  `Polynomial.discr`, `Polynomial.aroots`.
 - Derivations and differentials: `Derivation`, `KaehlerDifferential`,
   `Derivation.liftKaehlerDifferential` (the `S`-linear map `Ω[S⁄R] → M` induced by a derivation),
   `IsModuleTopology`, `DualNumber`.

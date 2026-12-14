@@ -18,8 +18,10 @@ Graphs are Mathlib's `SimpleGraph V`, on a finite vertex type except in the exis
 matroid; the number of connected components of the spanning subgraph with edge set `A` is
 `numComponents A`. Orientations of a graph are Tau
 Ceti's `TauCeti.DoubledQuiver.Orientation`, acyclic when their quiver is `TauCeti.Quiver.IsAcyclic`.
-A real hyperplane arrangement is a finite family of affine hyperplanes `{x | a i ⬝ᵥ x = c i}` in
-`d → ℝ` with nonzero normals `a i`; repeated hyperplanes are allowed.
+A hyperplane arrangement over a field `K` is a finite family of affine hyperplanes
+`{x | a i ⬝ᵥ x = c i}` in `d → K` with nonzero normals `a i`; repeated hyperplanes are allowed.
+Regions and Zaslavsky's theorem are stated for `K = ℝ`; an arrangement over `ℤ` is an
+`Arrangement ℤ ι d`, with base change `Arrangement.map`.
 -/
 
 noncomputable section
@@ -127,39 +129,38 @@ theorem characteristicPolynomial_eq_sum_noBrokenCircuit [LinearOrder α] (M : Ma
 
 end Characteristic
 
-/-! ## Layer 3: real hyperplane arrangements -/
+/-! ## Layer 3: hyperplane arrangements -/
 
 section Arrangements
 
-/-- 3.1 A real hyperplane arrangement in `d → ℝ`: hyperplanes `{x | normal i ⬝ᵥ x = offset i}`
-indexed by `ι`, with nonzero normals. -/
-structure Arrangement (ι d : Type*) where
+/-- 3.1 A hyperplane arrangement in `d → K`: hyperplanes `{x | normal i ⬝ᵥ x = offset i}` indexed
+by `ι`, with nonzero normals. The coefficients need only a zero; the geometry below is over a
+field, and an arrangement over `ℤ` is an `Arrangement ℤ ι d`. -/
+structure Arrangement (K ι d : Type*) [Zero K] where
   /-- The normal vector of the `i`-th hyperplane. -/
-  normal : ι → d → ℝ
+  normal : ι → d → K
   /-- The right-hand side of the equation of the `i`-th hyperplane. -/
-  offset : ι → ℝ
+  offset : ι → K
   /-- Every normal vector is nonzero. -/
   normal_ne_zero : ∀ i, normal i ≠ 0
 
 namespace Arrangement
 
-variable {ι d : Type*} [Fintype ι] [Fintype d] (A : Arrangement ι d)
+section Field
+
+variable {K ι d : Type*} [Field K] [Fintype ι] [Fintype d] (A : Arrangement K ι d)
 
 /-- 3.1 The intersection of the hyperplanes indexed by `B`; the whole space when `B = ∅`. -/
-def flat (B : Finset ι) : Set (d → ℝ) :=
+def flat (B : Finset ι) : Set (d → K) :=
   {x | ∀ i ∈ B, A.normal i ⬝ᵥ x = A.offset i}
 
 /-- 3.1 The complement of the union of the hyperplanes. -/
-def complement : Set (d → ℝ) :=
+def complement : Set (d → K) :=
   {x | ∀ i, A.normal i ⬝ᵥ x ≠ A.offset i}
-
-/-- 3.1 The regions: the connected components of the complement. -/
-def regions : Set (Set (d → ℝ)) :=
-  {R | ∃ x ∈ A.complement, R = connectedComponentIn A.complement x}
 
 /-- 3.1 The intersection poset `L(A)`: the nonempty intersections of hyperplanes of `A`,
 ordered by reverse inclusion, so that the whole space is its least element. -/
-def IntersectionPoset : Set (Set (d → ℝ))ᵒᵈ :=
+def IntersectionPoset : Set (Set (d → K))ᵒᵈ :=
   Set.range fun B : {B : Finset ι // (A.flat B).Nonempty} ↦ OrderDual.toDual (A.flat B.1)
 
 instance : Finite A.IntersectionPoset := (Set.finite_range _).to_subtype
@@ -175,36 +176,160 @@ def IntersectionPoset.space : A.IntersectionPoset :=
   ⟨OrderDual.toDual (A.flat ∅), ⟨∅, by simp [flat]⟩, rfl⟩
 
 open Classical in
-/-- 3.1 The characteristic polynomial `χ_A(q) = ∑_{X ∈ L(A)} μ(ℝ^d, X) q^(dim X)`, with `μ` the
-Möbius function of the intersection poset and `dim X` the dimension of the direction of `X`. -/
+/-- 3.1 The characteristic polynomial `χ_A(q) = ∑_{X ∈ L(A)} μ(K^d, X) q^(dim X)`. -/
 def charPoly : Polynomial ℤ :=
   ∑ X : A.IntersectionPoset,
     Polynomial.C (IncidenceAlgebra.mu ℤ (IntersectionPoset.space A) X) *
-      Polynomial.X ^ Module.finrank ℝ (vectorSpan ℝ (OrderDual.ofDual X.1))
+      Polynomial.X ^ Module.finrank K (vectorSpan K (OrderDual.ofDual X.1))
+
+/-- 3.1 The rank: the dimension of the span of the normals. -/
+def rank : ℕ := Module.finrank K (Submodule.span K (Set.range A.normal))
+
+/-- 3.1 Deletion of the hyperplane `i₀`. -/
+def delete (i₀ : ι) : Arrangement K {i // i ≠ i₀} d where
+  normal i := A.normal i
+  offset i := A.offset i
+  normal_ne_zero i := A.normal_ne_zero i
+
+/-- 3.1 The normal of the trace of `H_i` on `H_{i₀}`, in the coordinates other than `j`. -/
+def traceNormal (i₀ : ι) (j : d) (i : ι) : {k // k ≠ j} → K :=
+  fun k ↦ A.normal i k - A.normal i j * A.normal i₀ k / A.normal i₀ j
+
+/-- 3.1 The restriction of `A` to `H_{i₀}`, in the coordinates `{k // k ≠ j}` obtained by solving
+the equation of `H_{i₀}` for `x_j`: the traces of the hyperplanes that meet `H_{i₀}` without
+containing it. -/
+def restrict (i₀ : ι) (j : d) (_h : A.normal i₀ j ≠ 0) :
+    Arrangement K {i // i ≠ i₀ ∧ A.traceNormal i₀ j i ≠ 0} {k // k ≠ j} where
+  normal i := A.traceNormal i₀ j i
+  offset i := A.offset i - A.normal i j * A.offset i₀ / A.normal i₀ j
+  normal_ne_zero i := i.2.2
 
 open Classical in
 /-- 3.2 Whitney's theorem for arrangements: `χ_A(q) = ∑_B (-1)^|B| q^(dim ∩B)`, the sum over the
 subfamilies `B` whose hyperplanes have a common point. -/
-theorem charPoly_eq_sum (A : Arrangement ι d) :
+theorem charPoly_eq_sum (A : Arrangement K ι d) :
     A.charPoly = ∑ B ∈ (univ : Finset (Finset ι)) with (A.flat B).Nonempty,
-      (-1) ^ #B * Polynomial.X ^ Module.finrank ℝ (vectorSpan ℝ (A.flat B)) := by
+      (-1) ^ #B * Polynomial.X ^ Module.finrank K (vectorSpan K (A.flat B)) := by
   sorry
+
+open Classical in
+/-- 3.2 Deletion–restriction: if no other hyperplane equals `H_{i₀}`, then
+`χ_A = χ_(A ∖ i₀) − χ_(A^(i₀))`. -/
+theorem charPoly_eq_charPoly_delete_sub (i₀ : ι) (j : d) (h : A.normal i₀ j ≠ 0)
+    (hrep : ∀ i ≠ i₀, A.flat {i} ≠ A.flat {i₀}) :
+    A.charPoly = (A.delete i₀).charPoly - (A.restrict i₀ j h).charPoly := by
+  sorry
+
+/-- 3.4 General position: every `k ≤ n` hyperplanes meet in a flat of dimension `n - k`, and
+more than `n` hyperplanes have no common point. -/
+def InGeneralPosition : Prop :=
+  ∀ B : Finset ι, (#B ≤ Fintype.card d → (A.flat B).Nonempty ∧
+      Module.finrank K (vectorSpan K (A.flat B)) = Fintype.card d - #B) ∧
+    (Fintype.card d < #B → A.flat B = ∅)
+
+/-- 3.4 Prop. 3.11.8: the characteristic polynomial of an arrangement in general position. -/
+theorem charPoly_of_inGeneralPosition (hA : A.InGeneralPosition) :
+    A.charPoly = ∑ k ∈ range (Fintype.card d + 1),
+      (-1) ^ k * ((Fintype.card ι).choose k : Polynomial ℤ) *
+        Polynomial.X ^ (Fintype.card d - k) := by
+  sorry
+
+/-- 3.6 The finite field method over a finite field with `q` elements. -/
+theorem card_complement_eq_eval_charPoly [Fintype K] [DecidableEq K] :
+    (Nat.card A.complement : ℤ) = A.charPoly.eval (Fintype.card K : ℤ) := by
+  sorry
+
+end Field
+
+/-- 3.6 Base change along a ring homomorphism, when the normals stay nonzero. -/
+def map {R K ι d : Type*} [Semiring R] [Semiring K] (f : R →+* K) (A : Arrangement R ι d)
+    (h : ∀ i, (fun k ↦ f (A.normal i k)) ≠ 0) : Arrangement K ι d where
+  normal i k := f (A.normal i k)
+  offset i := f (A.offset i)
+  normal_ne_zero := h
+
+/-- 3.6 Over a field of characteristic zero the normals of an integral arrangement stay
+nonzero. -/
+theorem map_intCast_ne_zero {ι d : Type*} (K : Type*) [Field K] [CharZero K]
+    (A : Arrangement ℤ ι d) (i : ι) : (fun k ↦ Int.castRingHom K (A.normal i k)) ≠ 0 := by
+  sorry
+
+/-- 3.6 The rational arrangement of an integral arrangement. -/
+def toRat {ι d : Type*} (A : Arrangement ℤ ι d) : Arrangement ℚ ι d :=
+  A.map (Int.castRingHom ℚ) (map_intCast_ne_zero ℚ A)
+
+/-- 3.6 Prop. 3.11.9 and Thm. 3.11.10: for all large primes `p`, the normals stay nonzero mod `p`
+and `χ_(A_ℚ)(p)` counts the points of `(ℤ/p)^d` on no hyperplane. -/
+theorem eventually_card_complement_zmod {ι d : Type*} [Fintype ι] [Fintype d]
+    (A : Arrangement ℤ ι d) :
+    ∃ N : ℕ, ∀ p : ℕ, ∀ hp : p.Prime, N < p →
+      ∃ h : ∀ i, (fun k ↦ Int.castRingHom (ZMod p) (A.normal i k)) ≠ 0,
+        haveI : Fact p.Prime := ⟨hp⟩
+        (Nat.card (A.map (Int.castRingHom (ZMod p)) h).complement : ℤ) =
+          A.toRat.charPoly.eval (p : ℤ) := by
+  sorry
+
+/-- 3.7 The braid arrangement: the hyperplanes `x_i = x_j`, `i < j`. -/
+def braidArrangement (K : Type*) [Ring K] [Nontrivial K] (n : ℕ) :
+    Arrangement K {p : Fin n × Fin n // p.1 < p.2} (Fin n) where
+  normal p := Pi.single p.1.1 1 - Pi.single p.1.2 1
+  offset _ := 0
+  normal_ne_zero p h := by
+    have := congrFun h p.1.1
+    simp [p.2.ne] at this
+
+/-- 3.7 The characteristic polynomial of the braid arrangement is the falling factorial. -/
+theorem charPoly_braidArrangement (K : Type*) [Field K] (n : ℕ) :
+    (braidArrangement K n).charPoly = descPochhammer ℤ n := by
+  sorry
+
+/-- 3.8 The Shi arrangement: the hyperplanes `x_i - x_j = 0` and `x_i - x_j = 1`, `i < j`. -/
+def shiArrangement (K : Type*) [Ring K] [Nontrivial K] (n : ℕ) :
+    Arrangement K ({p : Fin n × Fin n // p.1 < p.2} × Fin 2) (Fin n) where
+  normal p := Pi.single p.1.1.1 1 - Pi.single p.1.1.2 1
+  offset p := if p.2 = 0 then 0 else 1
+  normal_ne_zero p h := by
+    have := congrFun h p.1.1.1
+    simp [p.1.2.ne] at this
+
+/-- 3.8 Thm. 3.11.13: `χ = q (q - n)^(n - 1)` over a field of characteristic zero. -/
+theorem charPoly_shiArrangement (K : Type*) [Field K] [CharZero K] (n : ℕ) (hn : 1 ≤ n) :
+    (shiArrangement K n).charPoly =
+      Polynomial.X * (Polynomial.X - (n : Polynomial ℤ)) ^ (n - 1) := by
+  sorry
+
+section Real
+
+variable {ι d : Type*} [Fintype ι] [Fintype d] (A : Arrangement ℝ ι d)
+
+/-- 3.1 The regions: the connected components of the complement. -/
+def regions : Set (Set (d → ℝ)) :=
+  {R | ∃ x ∈ A.complement, R = connectedComponentIn A.complement x}
 
 /-- 3.3 Zaslavsky's theorem: an arrangement in `ℝ^n` has finitely many regions, and
 `(-1)^n χ_A(-1)` of them. -/
-theorem regions_finite_and_ncard (A : Arrangement ι d) :
+theorem regions_finite_and_ncard :
     A.regions.Finite ∧ (A.regions.ncard : ℤ) = (-1) ^ Fintype.card d * A.charPoly.eval (-1) := by
   sorry
 
 /-- 3.3 Zaslavsky's theorem for relatively bounded regions: if `W` is the span of the normals and
 `r` its dimension, the rank of `A`, then exactly `(-1)^r χ_A(1)` regions `R` have `R ∩ W`
 bounded. When `A` is essential (`W` is the whole space) these are the bounded regions. -/
-theorem ncard_relativelyBounded_regions (A : Arrangement ι d) :
+theorem ncard_relativelyBounded_regions :
     ({R ∈ A.regions |
         Bornology.IsBounded (R ∩ (Submodule.span ℝ (Set.range A.normal) : Set (d → ℝ)))}.ncard :
         ℤ) =
-      (-1) ^ Module.finrank ℝ (Submodule.span ℝ (Set.range A.normal)) * A.charPoly.eval 1 := by
+      (-1) ^ A.rank * A.charPoly.eval 1 := by
   sorry
+
+open Classical in
+/-- 3.3 Lemma 3.11.6: the regions satisfy deletion–restriction. -/
+theorem ncard_regions_eq_add (i₀ : ι) (j : d) (h : A.normal i₀ j ≠ 0)
+    (hrep : ∀ i ≠ i₀, A.flat {i} ≠ A.flat {i₀}) :
+    A.regions.ncard = (A.delete i₀).regions.ncard + (A.restrict i₀ j h).regions.ncard := by
+  sorry
+
+end Real
 
 end Arrangement
 
@@ -267,7 +392,7 @@ variable [LinearOrder V]
 /-- 4.3 The graphic arrangement of `G`: the hyperplanes `x u = x v`, one for each edge `uv` with
 `u < v`. -/
 def graphicArrangement (G : SimpleGraph V) :
-    Arrangement {p : V × V // p.1 < p.2 ∧ G.Adj p.1 p.2} V where
+    Arrangement ℝ {p : V × V // p.1 < p.2 ∧ G.Adj p.1 p.2} V where
   normal p := Pi.single p.1.1 1 - Pi.single p.1.2 1
   offset _ := 0
   normal_ne_zero p h := by

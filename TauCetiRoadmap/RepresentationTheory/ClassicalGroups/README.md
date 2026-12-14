@@ -27,6 +27,15 @@ i < j of (λᵢ−λⱼ+j−i)/(j−i). A Schur module occurs in the tensor prod
 often as its Schur polynomial occurs in the product of theirs, expanded over shapes with
 at most n rows.
 
+Composing representations substitutes characters. If W is a rational representation of
+GLₙ(ℂ) with weights a¹, …, a^N and ψ is a rational representation of GL_N(ℂ), then ψ applied
+to the matrices of the action on W in a basis of weight vectors is a rational representation
+of GLₙ(ℂ) whose character at diag(x₁, …, xₙ) is the character of ψ at the N monomials x^(aʲ);
+for polynomial representations this is the plethysm of the two characters. Every polynomial
+irreducible occurs exactly once in the symmetric algebra of V ⊕ Λ²V, V = ℂⁿ: the Schur module
+of shape μ occurs in Sym^d(V ⊕ Λ²V) exactly when 2d is |μ| plus the number of columns of μ of
+odd length.
+
 Restricting V_λ from GLₙ₊₁(ℂ) to GLₙ(ℂ), embedded as the upper-left block, gives the
 direct sum of the V_μ over all μ interlacing λ (λᵢ ≥ μᵢ ≥ λᵢ₊₁), each once. Iterating
 splits V_λ into lines indexed by Gelfand–Tsetlin patterns, triangular integer arrays
@@ -54,7 +63,9 @@ zero gives complete reducibility. SchurWeyl supplies Young symmetrizers and the
 double-centralizer theorem, and uses the Schur modules built here. The orthogonal and
 symplectic results use the library's highest-weight theory for semisimple Lie algebras,
 through a group–Lie comparison proved here. SpinRepresentations supplies the spin
-modules whose branching is compared here.
+modules whose branching is compared here. SymmetricFunctions supplies plethysm and
+Littlewood's identities, through which the characters of composites and of the model
+S(V ⊕ Λ²V) are computed.
 
 Layers 0 to 2 construct the concrete rational modules and their functorial powers.
 Layers 3 and 3A classify the irreducibles, and Layers 4 and 5 compute characters and
@@ -406,6 +417,31 @@ component action and low-dimensional cases; neither spin weights nor
 an unqualified Lie highest weight are automatically SO/O representations.
 
 *Needs:* Layer 3A group/Lie comparison and rational models; the component action for the O extension.
+
+### 3.6 Homogeneous components and complete reducibility for `SLₙ`
+
+For a representation ρ of `GL n ℂ` on W and an integer k, the **homogeneous component** of degree
+k is the sum of the weight spaces `TauCeti.weightSpace ρ λ` over the weights with
+`λ₁ + ⋯ + λₙ = k`. Prove that a rational representation is the internal direct sum of its
+homogeneous components, that each is a subrepresentation, and that the scalar matrix z·1 acts on
+the component of degree k by zᵏ. Prove that every rational representation of `SL(n, ℂ)`
+(`TauCeti.IsRationalSLRep`) is semisimple. (Stanley, Theorem A2.4(III) and Theorem A2.5(d).)
+
+*Source:* EC2 Appendix 2, pp. 441–445; Axiom
+`EnumerativeCombinatorics/GLRepresentation/Character/HomogeneousComponent.lean`,
+`GLRepresentation/SpecialLinear/CompleteReducibilitySL.lean`.
+
+*Needs:* §§0.4, 3.1, 3.4; `TauCeti.IsRationalRep.isInternal_weightSpace`,
+`TauCeti.IsRationalSLRep`, `Representation.extendToGL`, `TauCeti.IsRationalRep.isSemisimpleRepresentation`.
+
+**Checks.**
+
+- The standard representation of GL₂ plus the determinant inverse has homogeneous components of
+  degrees 1 and −2, on which 2·1 acts by 2 and by 1/4.
+- The tensor square of the standard module of GLₙ is homogeneous of degree 2; the weights (2,0)
+  and (1,1) of GL₂ lie in the same component.
+- For SL₂ the standard representation is irreducible and Sym²V ⊗ V ≅ Sym³V ⊕ V is semisimple, as
+  the statement requires; for SL₁ every rational representation is trivial.
 
 ### Examples
 
@@ -833,6 +869,150 @@ Layers 3/3A's actual group-weight dictionary, with the positive roots `TauCeti.p
 and Weyl group `RootPairing.weylGroup` of the Lie root system.
 
 *Needs:* `TauCeti.char_rationalWeylFDRep` and §4.2; Layer 3A and `TauCeti.formalCharacter_mul_weylDenominator_eq_weylNumerator` for SO/Sp.
+
+### 4.4 Composites of representations and their characters
+
+For a representation ρ of `GL n ℂ` on W and a basis b of W indexed by `Fin N`, the **matrix
+form** `ρ_b : GL n ℂ →* GL N ℂ` is `Representation.asGroupHom ρ` transported along `b.equivFun`
+(`LinearMap.GeneralLinearGroup.congrLinearEquiv`) and `Matrix.GeneralLinearGroup.toLin`. For a
+representation ψ of `GL N ℂ`, the composite is `ψ ∘ ρ_b`. Prove: if ρ and ψ are rational, so is
+`ψ ∘ ρ_b`, and likewise for polynomial; changing b changes the composite by an equivalence; and
+`ρ.symmetricPower d`, `ρ.exteriorPower d` and `ρ.tensorPower d` are equivalent to the composites
+with `TauCeti.symPowerRep ℂ N d`, `TauCeti.extPowerRep ℂ N d` and `TauCeti.tensorPowerRep ℂ N d`.
+
+Prove the character formula (Stanley (A2.159)): if ρ is rational and each `b j` lies in the
+weight space of weight `aʲ`, which a suitable basis achieves by §3.1, then for every
+`t : Fin n → ℂˣ` the character of `ψ ∘ ρ_b` at `TauCeti.diagGL t` is the character of ψ at
+`TauCeti.diagGL (j ↦ ∏_i t_i^(aʲ_i))`. Deduce that the character of
+`(TauCeti.schurFunctor N μ).ρ ∘ ρ_b`, the Schur module of shape μ of the representation W, is
+`s_μ` evaluated at the N monomials `t^(aʲ)`; and the plethystic form: if ρ and ψ are polynomial,
+`N = dim W`, and the torus characters of ρ and ψ are the specializations to n and to N variables of
+F and G in the symmetric functions over ℤ of SymmetricFunctions, then the torus character of
+`ψ ∘ ρ_b` is the specialization to n variables of the plethysm `G[F]`. (Stanley, (A2.159) and
+the proof of Theorem A2.7.)
+
+*Source:* EC2 Appendix 2, pp. 446–448; Axiom
+`EnumerativeCombinatorics/GLRepresentation/{Composition,CompositionPlethysm}.lean`.
+
+*Needs:* §§1.1–1.2, 3.1, 4.2; SymmetricFunctions §4.4 for plethysm by an alphabet of monomials;
+`TauCeti.IsRationalRep`, `TauCeti.IsPolynomialRep`, `TauCeti.weightSpace`,
+`TauCeti.IsRationalRep.isInternal_weightSpace`, `Representation.symmetricPower`,
+`Representation.exteriorPower`; Mathlib `Representation.asGroupHom`,
+`LinearMap.GeneralLinearGroup.congrLinearEquiv`, `Matrix.GeneralLinearGroup.toLin`.
+
+**Checks.**
+
+- ψ the standard representation of GL_N: the composite is equivalent to ρ, with character
+  `Σ_j t^(aʲ)`. ψ the determinant of GL_N: the character is `∏_j t^(aʲ)`, that of `⋀^N W`.
+- ρ the standard representation of GL₂ and ψ the symmetric square of the standard representation
+  of GL₂: the character is `h₂(t₁, t₂) = h₂[x₁ + x₂]`, 19 at diag(2,3).
+- Weights count with multiplicity: for ρ the trivial representation on ℂ² and ψ the symmetric
+  square, the character is `h₂(1, 1) = 3`, not `h₂(1) = 1`.
+
+### 4.5 Multiplicities are Schur coordinates
+
+Prove that for a finite-dimensional polynomial representation V whose torus character is
+`Σ_ν c_ν s_ν(x₁, …, xₙ)`, with natural coefficients supported on shapes of height at most n, the
+multiplicity of the Schur module of shape μ, the dimension of the space of `FDRep` morphisms from
+`TauCeti.schurFunctor n μ` to V, is `c_μ` for every μ of height at most n; such an expansion exists
+and is unique. Prove the rational form: for a finite-dimensional rational V, the torus character
+is uniquely a finite natural combination of the torus characters of the
+`TauCeti.rationalWeylFDRep ℂ n λ`, and the coefficient of λ is the multiplicity of that module.
+(Stanley, Appendix 2, p. 443.)
+
+*Source:* EC2 Appendix 2, p. 443; Axiom `EnumerativeCombinatorics/GLRepresentation/Multiplicity.lean`.
+
+*Needs:* §§0.4, 3.3, 4.2–4.3; `TauCeti.schurPolyBasis`; Mathlib
+`FDRep.scalar_product_char_eq_finrank_equivariant`.
+
+**Checks.**
+
+- n = 1, V the character t² taken twice: the shape (2) has multiplicity 2. In one variable
+  `s_(1,1) = 0`, so `2x² = 2 s_(2) + 5 s_(1,1)` as well; the bound on heights makes the
+  coefficients unique.
+- The tensor square of the standard module of GL₂ has character `s_(2) + s_(1,1)`, recovering
+  §4.1.
+
+### 4.6 Eigenvalues and characters at every element
+
+Prove that for a finite-dimensional rational ρ, an element g of `GL n ℂ` and a list
+`θ₁, …, θₙ` of the eigenvalues of g with multiplicity, the characteristic polynomial of `ρ g` is
+the product over the weights λ of `(X − θ₁^(λ₁) ⋯ θₙ^(λₙ))` raised to `dim TauCeti.weightSpace ρ λ`,
+and hence that the character of ρ at g is `Σ_λ dim(W_λ) θ^λ`. This holds for g not
+diagonalizable. (Stanley, Proposition A2.3 and (A2.153).)
+
+*Source:* EC2 Appendix 2, pp. 441–442; Axiom
+`EnumerativeCombinatorics/GLRepresentation/Character/WeightMultiset.lean`.
+
+*Needs:* §§0.4, 3.1; Mathlib `LinearMap.charpoly`, `Matrix.charpoly`.
+
+**Checks.**
+
+- g = [[1,1],[0,1]] on the symmetric square of ℂ²: θ = (1,1), characteristic polynomial (X−1)³
+  and trace 3 = h₂(1,1), although g is not diagonalizable.
+- g = [[0,1],[1,0]] on V ⊗ V for GL₂: θ = (1, −1) and the weights (2,0), (1,1) twice and (0,2)
+  give the trace 1 − 2 + 1 = 0 = (trace g)²; on ⋀²V the weight (1,1) gives −1 = det g.
+
+### 4.7 `SLₙ`-characters
+
+For n ≥ 1 let `Ξₙ` be the quotient of `MvPolynomial.symmetricSubalgebra (Fin n) ℂ` by the ideal
+generated by `eₙ − 1`. Prove `eₙ · s_μ = s_(μ + (1ⁿ))` in n variables for every shape μ of height
+at most n, μ + (1ⁿ) adding a column of length n; that the classes of the `s_μ` with fewer than n
+rows form a ℂ-basis of `Ξₙ`; and that a symmetric polynomial vanishing at every t with
+`t₁ ⋯ tₙ = 1` lies in the ideal. For a rational representation ρ of `SL(n, ℂ)` prove that there
+is exactly one class `[f]` in `Ξₙ` with `ρ.character (diag t) = f(t)` for all t with
+`t₁ ⋯ tₙ = 1`, that it is the class of the torus character of any rational representation of
+`GL n ℂ` restricting to ρ, and that two rational representations of `SL(n, ℂ)` with the same
+class are equivalent. (Stanley, Appendix 2, p. 445.)
+
+*Source:* EC2 Appendix 2, p. 445; Axiom
+`EnumerativeCombinatorics/GLRepresentation/SpecialLinear/{XiSchurBasis,CharacterSL,CharacterEquivalenceSL}.lean`.
+
+*Needs:* §§3.4, 3.6, 4.2; `TauCeti.diagramSchurPoly`, `TauCeti.isSymmetric_diagramSchurPoly`,
+`TauCeti.schurPolyBasis`, `TauCeti.IsRationalSLRep`,
+`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`; Mathlib
+`MvPolynomial.symmetricSubalgebra`, `Ideal.Quotient`.
+
+**Checks.**
+
+- n = 1: `Ξ₁ = ℂ`, with basis the class of `s_∅`.
+- n = 2: `[s_(1,1)] = [1]` and `[s_(2,1)] = [s_(1)]`; the classes of the `s_μ` of height at most 2
+  are not independent, since `[e₂] = [1]`.
+- `SL₂`: `Sym^m V` has class `[h_m]`, whose value at diag(t, t⁻¹) is `t^m + t^(m−2) + ⋯ + t^(−m)`.
+
+### 4.8 The model `S(V ⊕ Λ²V)`
+
+Let U be the representation `V ⊕ Λ²V` of `GL n ℂ`, the product (`Representation.prod`) of the
+standard representation and `TauCeti.extPowerRep ℂ n 2`. Prove that for every shape μ of height
+at most n and every d, the multiplicity of `TauCeti.schurFunctor n μ` in `Sym^d U`
+(`Representation.symmetricPower`) is 1 when `2d = |μ| + c(μ)`, with `c(μ)` the number of columns
+of μ of odd length, and 0 otherwise; and that no rational irreducible with a negative coordinate
+in its highest weight occurs in any `Sym^d U`. Hence every polynomial irreducible occurs exactly
+once in `⊕_d Sym^d U`. (Stanley, Appendix 2, p. 448, where it is stated without proof.)
+
+One route: by §4.4 the character of `Sym^d U` is `h_d` at the monomials `x_i` and `x_i x_j`,
+`i < j`, so `Σ_(i+j=d) h_i(x) h_j(x_k x_l : k < l)`; the degree-2j part of
+`∏_(k<l) (1 − x_k x_l)⁻¹` is `Σ s_ν(x)` over the ν of size 2j whose columns all have even length
+(Littlewood's identity, SymmetricFunctions §4.5), and the Pieri rule adds a horizontal strip of i
+cells. Every μ contains exactly one ν with columns of even length and μ/ν a horizontal strip,
+obtained by removing the last cell of each column of odd length, so `i = c(μ)` and `2j = |μ| − c(μ)`.
+§4.5 converts characters to multiplicities.
+
+*Source:* EC2 Appendix 2, p. 448 (no proof in the book; no Lean in the Axiom formalization).
+
+*Needs:* §§0.4, 1.2, 4.4–4.5; SymmetricFunctions §4.5 for Littlewood's identity in finitely many
+variables; `TauCeti.hsymm_mul_diagramSchurPoly`, `TauCeti.char_symPowerRep_diagonal`,
+`TauCeti.char_extPowerRep_diagonal`; Mathlib `Representation.prod`.
+
+**Checks.**
+
+- d = 1, n ≥ 2: U is the sum of the Schur modules of shapes (1) and (1,1); both have
+  `|μ| + c(μ) = 2`.
+- d = 2, n ≥ 4: `Sym²U = Sym²V ⊕ (V ⊗ Λ²V) ⊕ Sym²(Λ²V)` is the sum of the Schur modules of shapes
+  (2), (2,1), (1,1,1), (2,2) and (1,1,1,1), each once, and of no other shape: for n = 4 the
+  dimensions are 55 = 10 + 20 + 4 + 20 + 1. The shape (3) needs d = 3 and (1,1) needs d = 1.
+- n = 1: Λ²V = 0 and `Sym^d U` is the character t^d, the shape (d), with `2d = d + d`; the
+  character t⁻¹ never occurs.
 
 ### Examples
 
@@ -1709,7 +1889,11 @@ coefficients in every characteristic-zero field); the Sp statements are §3A.3's
 ClassicalGroups owns the comparison of the native rational Weyl and Schur models with
 all rational irreducible GL modules (Layers 3–5), the concrete SO/Sp group–Lie comparisons
 and rational models (Layer 3A), the normalized branching constructions (Layers 6/6B), and
-the diagonal-overgroup classification and restriction comparison (Layer 6A). Five
+the diagonal-overgroup classification and restriction comparison (Layer 6A). It also
+owns the homogeneous decomposition and `SLₙ` complete reducibility (§3.6), composites of
+rational GL representations with their characters, multiplicities as Schur coordinates,
+characters at every element, `SLₙ`-characters in `Ξₙ` and the model `S(V ⊕ Λ²V)`
+(§§4.4–4.8); plethysm itself is SymmetricFunctions Layer 4. Five
 programmes in this roadmap's direction are not planned here: the comparison of the native
 polynomiality predicate with ReductiveGroups §10D's matrix-monoid action, the Schur
 functor on all linear maps with its column injection into a tensor of symmetric powers
@@ -1772,7 +1956,9 @@ similitude roadmap.
   `MonoidalCategory` instance and rigid duals (`RepresentationTheory/FDRep.lean`); `Rep k G`,
   `Rep.ofMulAction`, `Rep.leftRegular` (`RepresentationTheory/Rep/Basic.lean`); and the character
   `FDRep.character` with `char_tensor`, `char_dual`, `char_linHom`, `char_iso`
-  (`RepresentationTheory/Character.lean`).
+  (`RepresentationTheory/Character.lean`); `Representation.prod`,
+  `LinearMap.GeneralLinearGroup.congrLinearEquiv`, `LinearMap.charpoly`, `Matrix.charpoly`,
+  `FDRep.scalar_product_char_eq_finrank_equivariant`, `Ideal.Quotient`.
 - **Tensor, exterior, symmetric powers.** `TensorPower R d M = ⨂[R]^d M` (`LinearAlgebra/TensorPower/Basic.lean`);
   `exteriorPower R k M = ⋀[R]^k M` as a `Submodule (ExteriorAlgebra R M)` with `exteriorPower.ιMulti`,
   `exteriorPower.map`, and the basis `Module.Basis.exteriorPower` indexed by the `k`-element subsets
@@ -1871,6 +2057,20 @@ For §5.1 consume `TauCeti.eval_one_diagramSchurPoly_eq_card_boundedSSYT`
 `TauCeti.weylDimension_shift`
 (`TauCeti/RepresentationTheory/ClassicalGroups/WeylDimension/Basic.lean:256`). These count tableaux and patterns and compare
 products; the identification with module dimension is owned here.
+Sections 3.6 and 4.4–4.8 consume `TauCeti.IsRationalSLRep` and
+`TauCeti.IsRationalRep.isSemisimpleRepresentation`
+(`TauCeti/RepresentationTheory/ClassicalGroups/Rational/SpecialLinear.lean`,
+`TauCeti/RepresentationTheory/ClassicalGroups/Unitary/Trick.lean`),
+`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq` (`Unitary/Trick.lean`),
+`Representation.extendToGL` (`TauCeti/RepresentationTheory/ClassicalGroups/SpecialLinear.lean`),
+`TauCeti.weightSpace` (`TauCeti/RepresentationTheory/ClassicalGroups/Weight/Basic.lean`),
+`Representation.symmetricPower` and `Representation.exteriorPower`
+(`TauCeti/RepresentationTheory/SymmetricPower.lean`, `TauCeti/RepresentationTheory/ExteriorPower.lean`),
+`TauCeti.char_symPowerRep_diagonal`
+(`TauCeti/RepresentationTheory/ClassicalGroups/SymmetricPower/Basic.lean`),
+`TauCeti.isSymmetric_diagramSchurPoly`
+(`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Symmetric.lean`) and
+`TauCeti.hsymm_mul_diagramSchurPoly`.
 For the uniqueness of Schur coefficients in §4.1 consume the Schur basis
 `TauCeti.schurPolyBasis` (`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basis.lean:301`)
 of the homogeneous symmetric polynomials of each degree d, indexed by the
@@ -1938,6 +2138,13 @@ requires no return dependency on the classification here. For
 horizontal strips use `TauCeti.hsymm_mul_diagramSchurPoly` directly
 (`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Pieri.lean:231`).
 
+### From TauCetiRoadmap.SymmetricFunctions
+
+Use §4.4 for plethysm by an alphabet of monomials with integer multiplicities, which gives the
+plethystic form of the character of a composite in §4.4 here, and §4.5 for Littlewood's identity
+`Σ_ν s_ν = Ω[e₂]`, over the partitions ν whose columns all have even length, read in finitely
+many variables as `∏_(k<l) (1 − x_k x_l)⁻¹`, in §4.8.
+
 ### From TauCetiRoadmap.RootSystems
 
 Use §3.2, for n≥2, for the Weyl group of a root pairing of Cartan type Aₙ₋₁ as the
@@ -1954,6 +2161,11 @@ models and is not an SO/Sp supplier.
 
 - A. I. Molev, [*Gelfand–Tsetlin bases for classical Lie algebras*, arXiv:math/0211289v2](https://arxiv.org/abs/math/0211289v2), §§2.1–2.4, 3.1–3.4 and 4.1–4.3: Theorems 2.3/2.7, printed pp. 9/11, Proposition 2.4, p. 10, Capelli (2.21)–(2.22), p. 16, type-C (3.10), p. 31, (3.13), Lemma 3.4 and Theorem 3.5, pp. 33–34. Consecutive orthogonal branching is (4.4)/(4.7), printed pp. 48/50, and its vectors are Theorems 4.1–4.4, pp. 49–52. The source signed-coordinate and type-C shifts are fixed explicitly in Layers 6/6B.
 
+- R. P. Stanley, *Enumerative Combinatorics*, vol. 2, Cambridge University Press (1999), Chapter 7,
+  Appendix 2 (pp. 440–449): Proposition A2.3, Theorems A2.4–A2.5, (A2.153), (A2.159) and the model
+  S(V ⊕ Λ²V) used in §§3.6 and 4.4–4.8. Its Lean formalization by Axiom Math,
+  https://github.com/AxiomMath/EnumerativeCombinatorics, commit 21382f1 (Apache-2.0), is where the
+  *Source:* lines of those sections point; its definitions are not prescriptive.
 - W. Fulton, J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991) - the primary
   reference for tensor operations (§1.1, pp. 4–5), Young images and the
   symmetric/exterior decomposition ((6.1)–(6.2) and Theorem 6.3, pp. 77–78),
