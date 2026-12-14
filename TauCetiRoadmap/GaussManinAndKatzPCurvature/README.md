@@ -280,7 +280,8 @@ let `x, g ∈ B`. Write `mul_b ∈ End_{𝔽_p}(B)` for multiplication by `b ∈
      [Kat70Err]):**
      `(gD)^p=g^pD^p+(gD)^{p−1}(g)D in End_{𝔽_p}(B).`
      This is `Derivation.pPow_smul` (`TauCeti/RingTheory/Derivation/PPow.lean`), owned by
-     *PCurvature* §0.3. The powers denote compositions of additive operators.
+     *PCurvature* §0.3, where it is called Hochschild's formula; it is not the identity (3) below.
+     The powers denote compositions of additive operators.
      **Remark.** The coefficient can be rewritten as `(gD)^{p−1}(g) = −g D^{p−1}(g^{p−1})`, by
      extending `D` to `B[t]` with `D(t)=1` and applying the identity to `t`.
 
@@ -288,10 +289,13 @@ let `x, g ∈ B`. Write `mul_b ∈ End_{𝔽_p}(B)` for multiplication by `b ∈
   3. **Hochschild's identity ([Kat72, (3.5.2.6)]):**
      `D^{p−1}(x^{p−1} D(x)) − x^{p−1} D^p(x) = −(D(x))^p in B.`
      In particular, if `x ∈ B^×`, dividing by `x^p` yields `D^{p−1}(x^{−1} D(x)) − x^{−1} D^p(x) =
-     −(x^{−1} D(x))^p` ([Kat72, (3.5.2.4)]).
+     −(x^{−1} D(x))^p` ([Kat72, (3.5.2.4)]). This unit form is cited from Tau Ceti:
+     `Derivation.pow_add_iterate_eq_of_unit` (`TauCeti/RingTheory/Derivation/PCurvature/RankOne.lean`,
+     *PCurvature* §1.4) with `a = −x^{−1}D(x)`, `b = −x^{−1}D^p(x)`. Only the general identity is a
+     target here.
 
 *Needs:* Mathlib `Derivation`, `CharP`; Tau Ceti `Derivation.add_mulLeft_pow_char`,
-`Derivation.pPow_smul` (PCurvature §§0.3, 1.4).
+`Derivation.pPow_smul`, `Derivation.pow_add_iterate_eq_of_unit` (PCurvature §§0.3, 1.4).
 
 **Check.** Over `𝔽_3[x]` with `D=∂_x` and `g=x`, `(xD)^3=xD` and `−xD^2(x^2)D=xD`.
 
@@ -398,6 +402,16 @@ let `x, g ∈ B`. Write `mul_b ∈ End_{𝔽_p}(B)` for multiplication by `b ∈
 ## Layer 2: Relative Frobenius, the Cartier isomorphism, and the conjugate spectral sequence
 
 ### 2.1 Frobenius twist, relative Frobenius, and local freeness of `F_{X/S,*}Ω^•_{X/S}`
+
+* **Cited from Tau Ceti (not targets here; SchemeAndStackFoundations §0.29):** the Frobenius twist
+  and `F_{X/S}` of (1) (`Scheme.Hom.relativeFrobenius`); functoriality and base change in (2)
+  (`relativeFrobenius_naturality`, `isPullback_frobeniusTwistMap`, `isPullback_relativeFrobenius`)
+  and the universal homeomorphism (`isUniversalHomeomorphism_relativeFrobenius`); the étale square
+  of (3) (`isIso_relativeFrobenius`, `isPullback_relativeFrobenius_of_etale`) and the rank `p^d` of
+  `F_{X/S,*}𝒪_X` (`finrank_relativeFrobenius_of_smoothOfRelativeDimension`), all in
+  `TauCeti/AlgebraicGeometry/Frobenius/`. The targets here are `σ_{X/S}^*Ω^q_{X/S} ≅
+  Ω^q_{X^{(p)}/S}`, the `𝒪_{X^{(p)}}`-linearity of `d`, `𝒪_{X^{(p)}} ≅ ker(d)` and the rank of
+  `F_{X/S,*}Ω^q_{X/S}`.
 
 * **Definitions & Basic API:** Let `S` be an `𝔽_p`-scheme (`p` prime) with absolute Frobenius
   endomorphism `F_{abs, S} : S → S`, and let `π : X → S` be an `S`-scheme.
@@ -635,10 +649,11 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
   qcqs, and `g` smooth.
   1. **Kodaira–Spencer class and map ([Kat72, (1.1.1)–(1.1.3), Proposition 1.3.1, Corollary
      1.3.2]):**
-     * Define the **Kodaira–Spencer class** `ρ_π ∈ Ext^1_{𝒪_X}(Ω^1_{X/S}, π^*Ω^1_{S/T}) ≃ H^1(X,
-       T_{X/S} ⊗_{𝒪_X} π^*Ω^1_{S/T})` as the Yoneda extension class of `0 → π^*Ω^1_{S/T} → Ω^1_{X/T}
-       → Ω^1_{X/S} → 0`, and the **Kodaira–Spencer morphism** `KS_π : T_{S/T} → R^1 π_* T_{X/S}`
-       (equivalently a global section of `Ω^1_{S/T} ⊗_{𝒪_S} R^1 π_* T_{X/S}`).
+     * Take from *PELModuli* §M2.10 the **Kodaira–Spencer class** `ρ_π ∈ Ext^1_{𝒪_X}(Ω^1_{X/S},
+       π^*Ω^1_{S/T}) ≃ H^1(X, T_{X/S} ⊗_{𝒪_X} π^*Ω^1_{S/T})`, the Yoneda extension class of
+       `0 → π^*Ω^1_{S/T} → Ω^1_{X/T} → Ω^1_{X/S} → 0`, and the **Kodaira–Spencer morphism**
+       `KS_π : T_{S/T} → R^1 π_* T_{X/S}` (equivalently a global section of
+       `Ω^1_{S/T} ⊗_{𝒪_S} R^1 π_* T_{X/S}`).
      * Verify the sign convention between the cotangent and tangent exact sequences via §0.3
        ([Kat72, Proposition 1.2.1.12]): for local lifts `D(i) ∈ Γ(V_i, T_{X/T})` of `D ∈ Γ(U,
        T_{S/T})` and dual splittings `φ_i : Ω^1_{V_i/S} → Ω^1_{V_i/T}` (`⟨D(i), φ_i(η)⟩ = 0`), `⟨D,
@@ -672,7 +687,7 @@ de Rham–Betti comparisons remain in *ComplexComparisonPartII*.
        for all `i` (when `Ω^1_{S/T}` is flat, equivalently `θ_ℳ = 0 : ⊕_i gr^i_{F_{Hdg}} ℳ → ⊕_i
        Ω^1_{S/T} ⊗_{𝒪_S} gr^{i−1}_{F_{Hdg}} ℳ`).
 
-*Needs:* §0.3, §§3.2–3.3.
+*Needs:* §0.3, §§3.2–3.3; PELModuli §M2.10.
 
 ---
 
@@ -957,8 +972,7 @@ Apache-2.0 repository AxiomMath, *The Stacks Project in Lean* [Stx], formalizes 
 on Mathlib. Its README reports proofs without `sorry`; its `StacksFrontier` tier is written by
 AI agents and kept apart from the human-reviewed `StacksCore` tier. The pinned toolchain and
 Mathlib dependency are v4.35.0. It is not a dependency: a statement read there is compared
-with the target here before it is used, adaptation is agreed with its maintainers first, and adapted
-code keeps its Apache-2.0 notices.
+with the target here before it is used.
 
 - `StacksFrontier/RingTheory/DeRham/Cartier` constructs the inverse Cartier map
   `C⁻¹ : Ω^i_{B/A} → H^i(F_*Ω^•_{B/A})` for a ring map `A → B` of characteristic `p`, and proves it
@@ -996,11 +1010,13 @@ the affine interfaces cited below.
   degeneration theorem for smooth proper morphisms over `ℚ`-schemes, which §4.1 cites. Section 3.2
   extends the shared algebraic connection construction. Both roadmaps use the same carriers and
   defining maps.
-* *PELModuli* §M2.10 defines the same Kodaira–Spencer extension class of a smooth morphism and
-  specializes it to abelian schemes and their moduli. Section 3.4 constructs the class and map for
-  an arbitrary smooth qcqs morphism over a smooth base, with no moduli or abelian-scheme input; the
-  two definitions are the same Yoneda class, and the abelian-scheme specialization and the moduli
-  isomorphism stay with *PELModuli*.
+* *PELModuli* §M2.10 owns the Kodaira–Spencer class and map of a smooth morphism, which §3.4(1)
+  takes from it, together with their specialization to abelian schemes and the moduli isomorphism.
+  Section 3.4 owns the sign comparison with the tangent sequence, the cup-product description of
+  the connecting map and the identification with `gr ∇_{GM}`.
+* *AbelianSchemesAndArithmeticModuli* §A4.3 retains the Gauss–Manin connection on `H^1_{dR}(A/S)`
+  of an abelian scheme over a smooth base over a field, with Griffiths transversality. This is the
+  case `m = 1` of §3.2 and §3.4(2), and the two connections agree there.
 * Transcendental mixed Hodge structures and geometric moduli stay with their owning roadmaps. The
   characteristic-`0` degeneration theorem and its reductions stay with *ComplexComparisonPartII*
   §C5.3. Specific `K3` and
@@ -1041,8 +1057,8 @@ Noetherian approximation and `spreading_out_models`; §0.29 for absolute and rel
 cartesian base-change and étale squares, universal homeomorphism, and smooth finite-local-free rank.
 Use §§2.1–2.2 and §2.5 for direct images on sites, Leray/Čech spectral objects and
 flasque/module-sheaf resolutions; §2.6 for qcqs quasi-coherent higher direct images, flat base
-change and cohomological bounds. Use §2.18 for quasi-coherent cotangent/exterior-power objects and
-projection/base-change operations on their `𝒪_X`-linear graded pieces; §4.9 for
+change and cohomological bounds. Use §2.18 for the projection formula and
+Tor-independent base change on the `𝒪_X`-linear graded pieces; §4.9 for
 `theorem_on_formal_functions` and its local completion comparison; §4.12 for `generic_flatness`. The
 non-`𝒪_X`-linear full de Rham differential uses §0.0. The filtered-complex specializations and the
 generic spreading out needed in §4.1 are targets there, using these inputs and the
@@ -1097,13 +1113,21 @@ characteristic-zero specialization identified in §3.2 by its defining connectin
 common domain prove agreement of the constructions and retain one shared interface. The relative
 analytic comparisons stay in *ComplexComparisonPartII*.
 
+### From PELModuli
+
+Use [§M2.10](https://github.com/TauCetiProject/TauCetiRoadmap/blob/main/TauCetiRoadmap/PELModuli/README.md)
+for the Kodaira–Spencer class and map of a smooth morphism, the extension class of
+`0 → π^*Ω^1_{S/T} → Ω^1_{X/T} → Ω^1_{X/S} → 0`. Section 3.4 takes them from there and proves
+the sign comparison, the cup-product description and the identification with `gr ∇_{GM}`.
+
 ### From Tau Ceti
 
 Use `Derivation.add_mulLeft_pow_char` (`TauCeti/RingTheory/Derivation/PCurvature/RankOne.lean`,
 *PCurvature* §1.4) for Jacobson's identity `(D + mul_g)^p = D^p + mul_{D^{p−1}(g)} + mul_{g^p}`,
 and `Derivation.pPow_smul` (`TauCeti/RingTheory/Derivation/PPow.lean`, *PCurvature* §0.3) for
-Deligne's identity `(gD)^p = g^pD^p + (gD)^{p−1}(g)D`. Section 0.4 cites both and states only
-Hochschild's identity as a target.
+Deligne's identity `(gD)^p = g^pD^p + (gD)^{p−1}(g)D`, and
+`Derivation.pow_add_iterate_eq_of_unit` (*PCurvature* §1.4) for the unit form of Hochschild's
+identity. Section 0.4 cites all three and states only the general Hochschild identity as a target.
 
 ### From Mathlib
 

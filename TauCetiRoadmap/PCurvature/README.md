@@ -730,7 +730,7 @@ centre of the ring of differential operators in characteristic `p`; Katz's proof
 conjecture for Picard–Fuchs equations (Katz 1972, Theorem 5.1); the Cartier transform of
 Ogus–Vologodsky. These are research consumers of this roadmap, listed under *Research context*.
 Gauss–Manin connections in characteristic `p`, the nilpotence of their `p`-curvature (Katz 1970,
-Theorem 5.10) and Katz's `p`-curvature formula (Katz 1972, Theorem 3.2) are
+Corollary 7.5) and Katz's `p`-curvature formula (Katz 1972, Theorem 3.2) are
 GaussManinAndKatzPCurvature's.
 
 ## Exact supplier contracts
