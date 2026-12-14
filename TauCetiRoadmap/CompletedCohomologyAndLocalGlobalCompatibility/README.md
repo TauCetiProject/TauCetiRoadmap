@@ -977,7 +977,7 @@ A proof proceeds as follows.
 
 For a stable coefficient lattice, compare the integral coefficient map
 with the degree-one descent edge map of CompletedCohomologyPartII §6.3
-on the relative Borel–Moore model of §4.2, followed by modular-curve
+on the relative Borel–Moore model of its §4.2, followed by modular-curve
 duality. At each exponent the coefficient lattice untwists on a
 sufficiently deep level and the descent map is trace with coefficients.
 The projection formula and compatibility with reduction give equality of
