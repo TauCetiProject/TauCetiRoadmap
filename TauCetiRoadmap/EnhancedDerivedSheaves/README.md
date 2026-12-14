@@ -1970,7 +1970,7 @@ GeneralizedCohomology G2 supplies the concrete spectral models; BordismFormalGro
 
 *Proof route.* The supplied model-diagram theorem compares the concrete tower limit with its coherent limit; use the fibre of `1 − shift` on products. An equivalence of stable categories preserves the multiplication-cofibre diagrams, and the localization universal property identifies integer localization. Apply the Koszul completion comparison of E4.2 to `HR`-modules.
 
-*Needs:* `GeneralizedCohomology` G3.8–G3.9; `BordismFormalGroups` F6.5 (model diagrams and (co)limit comparison); *symmetricSpectra_equiv_spectra*; *derivedTowerLimit*; *accessibleLocalization*; E4.2 (*regularIdeal_quotients*, *completeSheaf*).
+*Needs:* `GeneralizedCohomology` G3.8–G3.9; `BordismFormalGroups` F6.5 (model diagrams and (co)limit comparison); *symmetricSpectra_equiv_spectra*; *derivedTowerLimit*; *accessibleLocalization*; E4.1 (*completeSheaf*); E4.2 (*regularIdeal_quotients*).
 
 ### Examples
 
