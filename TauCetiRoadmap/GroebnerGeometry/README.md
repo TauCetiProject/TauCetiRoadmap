@@ -367,6 +367,36 @@ with extension, and the standard monomials of `I` and of its extension agree; an
 ideal of the extension of `I` is the extension of `weightInitialIdeal w I`. *Needs:* §§1.5, 1.9;
 Tau Ceti `TauCeti/RingTheory/MvPolynomial/Groebner/Map.lean`.
 
+### 1.11 Leading-term reduction and division chains
+
+Let `R` be a commutative ring, `σ` a finite type of variables, `m` a monomial order,
+and `G ⊆ MvPolynomial σ R` a finite set of nonzero monic polynomials. A division step on
+a pair of polynomials `(p,r)` is defined for `p ≠ 0`. Write `c x^a` for its leading
+term. For any `g ∈ G` with leading exponent `b ≤ a` componentwise, the step replaces
+`(p,r)` by `(p − c x^(a−b) g,r)`. If there is no such divisor, the step replaces
+it by `(p − c x^a,r + c x^a)`.
+
+Prove that every step strictly decreases the `withBotDegree` of `p` in the monomial
+order, so the step relation is well founded. Every maximal chain from `(f,0)` ends at
+`(0,r)` with `MonomialOrder.IsRemainder m f G r`, for every choice of divisor.
+For the division-representation part of this statement, accumulate the multiples of
+each divisor and prove the degree bounds at every step. For the support condition,
+each term transferred to `r` is indivisible by the leading monomials of `G`.
+When `G` is a Gröbner basis of `I`, §1.2 identifies all terminal remainders with
+the normal form and its standard-monomial coefficients with the quotient
+coordinates of `f`.
+
+*Needs:* §§1.1–1.2; Mathlib `MonomialOrder`, `MvPolynomial` and finite-support arithmetic;
+Tau Ceti `MonomialOrder.IsGroebnerBasis.isRemainder_iff_eq_normalForm` and
+`MonomialOrder.IsGroebnerBasis.basisQuotient_repr_mk`.
+
+**Checks.**
+
+- In lexicographic order `x > y`, dividing `x³ + y` by `{x² − y, y² − 1}` yields `xy + y`.
+  The pending leading term `xy` has no divisor and is moved to the remainder.
+- Over `ℤ` in the same lexicographic order, dividing `2x³` by `{x² − y}` gives `2xy`.
+- Division by `{1}` gives zero, and division by the empty set returns the dividend.
+
 ### Examples
 
 The reduced basis `{x − y, y² − 1}` of §1.4; the standard monomials of `(x² − y)` for two orders
@@ -1310,6 +1340,8 @@ quasi-coherent algebras; ClassicalGroups Layer 6.
   specializes to the chart and exactness statements of §4.10.
 - FourManifolds consumes Layer 1's elimination and saturation (§1.7).
 - McKaySkewGroup §7.2 consumes Layer 1's standard monomials and normal forms (§1.2).
+- MultivariateSignDetermination §1.2 uses §1.11 to identify quotient coordinates
+  with the coefficients of a terminal remainder.
 - TensorProductCombinatorics §1.5 consumes Layer 2's exponent monoid, generated lattice and
   cone, saturation and Gordan comparisons (§§2.1–2.3).
 - ReductiveGroups §10D consumes Layer 5's flag-minor algebra, its standard monomials and its
