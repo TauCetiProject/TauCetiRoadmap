@@ -36,8 +36,6 @@ References:
 
 @[expose] public section
 
-set_option autoImplicit false
-
 universe w
 
 open TauCetiRoadmap.SecondOrderArithmetic

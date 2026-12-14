@@ -31,7 +31,7 @@ This layer establishes Dzhafarov–Mummert's problem and reducibility hierarchy 
 
 ### 0.1 Instance–solution problems and ω-model satisfaction
 
-Define extensional instance–solution problems `Problem` on `Set (Set ℕ)` [DM, §3.1–3.2]: `instances : Set (Set ℕ)` and `solutions : Set ℕ → Set (Set ℕ)` with `solutions_dom : ∀ {X}, X ∉ instances → solutions X = ∅`, equipped with `Problem.of` (`Problem.of_instances`, `Problem.mem_of_solutions`) and on-domain `@[ext]` via agreement on `instances` and `solutions` (`Problem.ext`), while `Problem.IsTotal P` (`∀ X ∈ P.instances, (P.solutions X).Nonempty`) is proved separately as theorems on each benchmark problem. Define the canonical benchmark problems [DM, §3.1, §3.8, §4.1, §8.1–8.4]:
+Define extensional instance–solution problems `Problem` on `Set (Set ℕ)` [DM, §3.1–3.2]: `instances : Set (Set ℕ)` and `solutions : Set ℕ → Set (Set ℕ)` with `solutions_dom : ∀ {X}, X ∉ instances → solutions X = ∅`, equipped with `Problem.of` (`Problem.of_instances`, `Problem.mem_of_solutions`) and extensionality on `instances` and `solutions` (`Problem.ext`), while `Problem.IsTotal P` (`∀ X ∈ P.instances, (P.solutions X).Nonempty`) is proved separately as theorems on each benchmark problem. Define the canonical benchmark problems [DM, §3.1, §3.8, §4.1, §8.1–8.4]:
 - `Problem.id` (identity problem on `Set ℕ`, `solutions X = {X}`);
 - `Problem.tj` (Turing jump problem, `solutions X = {X.jump}`);
 - `Problem.wkl` (paths through infinite binary trees `T ⊆ 2^{<ω}`);
@@ -178,7 +178,7 @@ This layer develops reverse-mathematics theorems and equivalences over `RCA₀` 
 
 ### 3.1 Monotone convergence, least upper bound, and Bolzano–Weierstrass (ACA₀)
 
-Using `CodedReal M`, `CodedRealSeq M`, boundedness, monotonicity, Cauchyness, subsequences, and least upper bounds (`IsLub`) from `SecondOrderArithmetic §4.2–4.3`, prove the real-analysis `ACA₀` reversal bundle [S, III.2.1–III.2.2; DM, §§10.2, 10.5]:
+Using `CodedReal M`, `CodedRealSeq M`, boundedness, monotonicity, Cauchyness, subsequences, and least upper bounds from `SecondOrderArithmetic §4.2–4.3`, prove the real-analysis `ACA₀` reversal bundle [S, III.2.1–III.2.2; DM, §§10.2, 10.5]:
 - **Monotone convergence and `lim sup` in `ACA₀`:** `ACA₀` proves every bounded sequence of real numbers has a `lim sup` and a convergent subsequence [S, Lemma III.2.1];
 - **Full `ACA₀` equivalence bundle in real analysis:** over `RCA₀`, the following are pairwise equivalent [S, Thm. III.2.2; DM, Thms. 10.2.3, 10.2.4, 10.5.2]:
   1. `ACA₀`;
@@ -284,17 +284,17 @@ This roadmap is part of the `math.LO` hierarchy for formalizing reverse mathemat
 - `Set.join`, `Set.turingReducible_join_left`, `Set.turingReducible_join_right`, `Set.join_turingReducible_iff` (`TauCeti/Computability/Join.lean`).
 - `Set.jump`, `Set.turingReducible_jump`, `Set.not_jump_turingReducible` (`TauCeti/Computability/Jump/Basic.lean`).
 - `Set.Low`, `Set.low_iff_jump_turingReducible`, `Set.not_low_jump` (`TauCeti/Computability/Jump/Low.lean`).
-- `TauCeti.Oracle.Single.Code`, `TauCeti.Oracle.Single.Code.eval`, `encodeCode` (`TauCeti/Computability/SingleOracle/Code.lean`) and `evalStage` / `use_principle` (`SingleOracle/Stage.lean`, `SingleOracle/Agreement.lean`).
+- `TauCeti.Oracle.Single.Code`, `TauCeti.Oracle.Single.Code.eval`, `encodeCode` (`TauCeti/Computability/SingleOracle/Code.lean`) and `evalStage` / `evaln_eq_some_of_eqOn` (`SingleOracle/Stage.lean`, `SingleOracle/Evaln.lean`, `SingleOracle/Agreement.lean`).
 - `TauCeti.Approximation.Converges`, Limit Lemma (`TauCeti.Approximation.computableIn_jump_iff_exists_converges` in `TauCeti/Computability/Approximation/Jump.lean`, and `TauCeti.ArithmeticalHierarchy.isDelta_two_mem_iff_exists_converges` in `Hierarchy/Limit.lean`, `ComputabilityTheory §4.3`).
-- `TauCeti.ArithmeticalHierarchy.IsSigma`, `IsPi`, `IsDelta` (`TauCeti/Computability/Hierarchy/Basic.lean`, `Hierarchy/Post.lean`, on `TauCeti` `main` / `ComputabilityTheory §3.2`, ahead of the repository's current `lake-manifest.json` pin `2fd255d9`).
+- `TauCeti.ArithmeticalHierarchy.IsSigma`, `IsPi`, `IsDelta` (`TauCeti/Computability/Hierarchy/Basic.lean`, `Hierarchy/Post.lean`).
 
 ### From `SecondOrderArithmetic` (`TauCetiRoadmap.SecondOrderArithmetic.Suggested`)
 
-- `SecondOrder.BoundedFormula`, `SecondOrder.Formula`, `SecondOrder.BareFormula`, `SecondOrder.Sentence`, `SecondOrder.Theory`, `SecondOrder.Model`, `SecondOrder.BoundedFormula.Realize`, `SecondOrder.BareFormula.Realize`, `SecondOrder.Formula.Realize`, `SecondOrder.CodedSet`, `L2`, `L2.numOfNat`, `L2.lt`, `L2.bAllN`, `L2.bExN`, `SecondOrder.BoundedFormula.IsSigma00`, `IsArithLevel`, `IsSigma0`, `IsPi0`, `IsArithmetical`.
+- `SecondOrder.BoundedFormula`, `SecondOrder.Formula`, `SecondOrder.BareFormula`, `SecondOrder.Sentence`, `SecondOrder.Theory`, `SecondOrder.Model`, `SecondOrder.BoundedFormula.Realize`, `SecondOrder.BareFormula.Realize`, `SecondOrder.CodedSet`, `L2`, `L2.numOfNat`, `L2.lt`, `L2.bAllN`, `L2.bExN`, `SecondOrder.BoundedFormula.IsSigma00`, `IsArithLevel`, `IsSigma0`, `IsPi0`, `IsArithmetical`.
 - `SecondOrder.Sentence.Realize` (`M ⊨ φ`), `SecondOrder.Theory.Model` (`M ⊨ T`), `SecondOrder.Theory.Entails`, `SecondOrder.Theory.EntailsTheory`, `omegaModel`, `recModel`, `RCA0`, `WKL`, `WKL0`, `models_RCA0_of_models_WKL0`, `ACA0`, `pi0kInd`, `boundInstance`, `sigma0kBound`, `delta0kCA`, `sigma01Sep`, `SecondOrder.Model.satisfies_indInstance`, `SecondOrder.Model.satisfies_boundInstance`, `SecondOrder.Model.satisfies_caInstance`, `SecondOrder.Model.satisfies_deltaCAInstance`, `SecondOrder.Model.satisfies_sepInstance`, `SecondOrder.Model.satisfies_WKL`, `SecondOrder.Model.models_WKL0_iff`, `SecondOrder.CodedSet.IsNatSeq`, `SecondOrder.CodedSet.IsNatTree`, `SecondOrder.CodedSet.IsInfiniteNatTree`, `SecondOrder.CodedSet.IsFinitelyBranchingTree`, `SecondOrder.CodedSet.IsNatPath`, `SecondOrder.CodedSet.IsBinaryTree`, `SecondOrder.CodedSet.IsInfiniteBinaryTree`, `SecondOrder.CodedSet.IsPath`.
 - `IsTuringIdeal`, `IsScottSet`, `IsJumpIdeal`, `REC`, `ARITH`, `IsTree`, `IsInfiniteTree`, `IsFinitelyBranching`, `IsBinaryTree`, `IsInfiniteBinaryTree`, `IsNatTree`, `IsPath`, `IsNatPath`, `encodeTree`, `encodeNatTree`, `pathSet`.
 - `L2.pair`, `L2.ExtendsSeq`, `L2.IsIncSeq`, `SecondOrder.Model.IsCodedFun`, `SecondOrder.Model.IsCodedFun2`, `SecondOrder.CodedSet.Infinite`, `L2.RepresentsFiniteSet`, `L2.CodesFiniteSet`, `L2.IsSeqCode`, `L2.SeqAt`, `L2.IsBinarySeqCode`, `L2.IsSeqPrefix`, `models_WKL0_of_models_ACA0`, `omegaModel_models_RCA0_iff`, `omegaModel_models_WKL0_iff`, `omegaModel_models_ACA0_iff`, `exists_infinite_binaryTree_no_computable_path`, `low_basis_theorem`, `cone_avoidance_basis_theorem`, `IsPAOver`, `IsDNC2`, `computableIn_iff_turingReducible_pathSet`, `isPAOver_iff_exists_computableIn_DNC2`, `not_RCA0_entails_WKL`, `not_WKL0_entails_ACA0`, `models_WKL0_iff_sigma01Sep`, `models_ACA0_iff_sigma01CA`.
-- Layer 4 coded reals: `L2.IsPowTwo`, `L2.RatEq`, `L2.IsCodedRat`, `SecondOrder.CodedReal` (`LE`/`LT`), `SecondOrder.CodedReal.Eq`, `SecondOrder.CodedReal.Le`, `SecondOrder.CodedReal.Lt`, `SecondOrder.CodedReal.DistLeInv`, `SecondOrder.CodedReal.equivalence_eq`, `SecondOrder.CodedRealSeq`, `SecondOrder.CodedRealSeq.nth`, `SecondOrder.CodedRealSeq.mem_nth_toCodedSet`, `SecondOrder.CodedRealSeq.ConvergesTo`.
+- Layer 4 coded reals: `L2.IsPowTwo`, `L2.RatEq`, `L2.IsCodedRat`, `SecondOrder.CodedReal` (`LE`/`LT`), `SecondOrder.CodedReal.Eq`, `SecondOrder.CodedReal.Le`, `SecondOrder.CodedReal.Lt`, `SecondOrder.CodedReal.DistLeInv`, `SecondOrder.CodedReal.equivalence_eq`, `SecondOrder.CodedRealSeq`, `SecondOrder.CodedRealSeq.nth`, `SecondOrder.CodedRealSeq.ConvergesTo`.
 
 ## References
 
