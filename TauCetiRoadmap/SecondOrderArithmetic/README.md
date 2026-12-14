@@ -148,7 +148,7 @@ Define `IsJumpIdeal (S : Set (Set ℕ))`: `S` is a Turing ideal closed under the
 
 ### Dependencies
 
-Mathlib computability (`ComputablePred`, `TuringReducible`, `Encodable`) and ComputabilityTheory (§1.1, §2.2, §3.1, §3.2).
+Mathlib computability (`ComputablePred`, `TuringReducible`, `Encodable`) and ComputabilityTheory (§2.2, §3.1, §3.2).
 
 ---
 
@@ -158,7 +158,7 @@ This layer develops all internal arithmetic and finite coding inside an arbitrar
 
 ### 2.1 Elementary arithmetic in RCA₀
 
-In an arbitrary `M ⊨ RCA₀`, prove all twenty-five commutative ordered semiring with cancellation properties of `(N, +, ·, 0, 1, <)` from [S, II.2.1] (associativity, commutativity, distributivity, identity laws, strict total order, compatibility of `+` and `·` with `<`, cancellation for `+` and nonzero `·`, and bounded subtraction `m < n → ∃ k < n, m + k + 1 = n` plus predecessor `n ≠ 0 → ∃ m < n, m + 1 = n`). Deduce Euclidean division with quotient and remainder (`∀ a b, b ≠ 0 → ∃ q r, a = b · q + r ∧ r < b`, uniquely).
+In an arbitrary `M ⊨ RCA₀`, prove the commutative ordered semiring with cancellation properties of `(N, +, ·, 0, 1, <)` from [S, II.2.1] (associativity, commutativity, distributivity, identity laws, strict total order, compatibility of `+` and `·` with `<`, cancellation for `+` and nonzero `·`, and bounded subtraction `m < n → ∃ k < n, m + k + 1 = n` plus predecessor `n ≠ 0 → ∃ m < n, m + 1 = n`). Deduce Euclidean division with quotient and remainder (`∀ a b, b ≠ 0 → ∃ q r, a = b · q + r ∧ r < b`, uniquely).
 
 *Needs:* 0.2, 0.3.
 
@@ -172,7 +172,7 @@ Develop divisibility (`m ∣ n`) and relative primality (`m₁` prime relative t
 
 ### 2.3 Finite sequences and coded trees
 
-In any `M ⊨ RCA₀`, define the `Σ⁰₀`-definable predicate `L2.IsSeqCode s l` (`Seq`, `N^{<N}`) of canonical Gödel-`β` codes of finite sequences: canonical finite-set codes of pairs `(i, j)` that are functional on `{0, …, l - 1}` (`L2.SeqAt s i j`) [S, II.2.6]. Define concatenation `s ⌢ t`, single-element extension `s ⌢ ⟨n⟩` (`L2.ExtendsSeq`), strictly increasing sequences (`L2.IsIncSeq`), initial segment `s ⊆ t` (`L2.IsSeqPrefix`: `lh(s) ≤ lh(t) ∧ ∀ i < lh(s), s(i) = t(i)`), and verify that `L2.IsSeqCode`, `L2.SeqAt`, `L2.IsSeqPrefix`, and `s ⌢ ⟨n⟩ = t` are all `Σ⁰₀`-definable in `RCA₀` [S, II.2.6].
+In any `M ⊨ RCA₀`, define the `Σ⁰₀`-definable predicate `L2.IsSeqCode s l` (`Seq`, `N^{<N}`) of canonical Gödel-`β` codes of finite sequences: canonical finite-set codes of pairs `(i, j)` that are functional on `{0, …, l - 1}` (`L2.SeqAt s i j`, with unique sequence coding `existsUnique_seqCode`) [S, II.2.6]. Define concatenation `s ⌢ t`, single-element extension `s ⌢ ⟨n⟩` (`L2.ExtendsSeq`), strictly increasing sequences (`L2.IsIncSeq`), initial segment `s ⊆ t` (`L2.IsSeqPrefix`: `lh(s) ≤ lh(t) ∧ ∀ i < lh(s), s(i) = t(i)`), and verify that `L2.IsSeqCode`, `L2.SeqAt`, `L2.IsSeqPrefix`, and `s ⌢ ⟨n⟩ = t` are all `Σ⁰₀`-definable in `RCA₀` [S, II.2.6].
 
 Define `2^{<N}` (`L2.IsBinarySeqCode`: `IsSeqCode s l ∧ ∀ i < l, SeqAt s i j → j < 2`), total coded sequences (`CodedSet.IsNatSeq`: total coded functions `N → N`), coded trees `T ⊆ Seq` (`CodedSet.IsNatTree`, downward closed under `⊆`), binary trees `T ⊆ 2^{<N}` (`CodedSet.IsBinaryTree` / `CodedSet.IsInfiniteBinaryTree`), infinite coded trees (`CodedSet.IsInfiniteNatTree`: `∀ k ∃ s ∈ T, lh(s) = k`, noting that equivalence with `∀ k ∃ s ∈ T, s > k` holds for binary or `g`-bounded trees via bounded pigeonhole, fails for infinitely branching trees even in `ℕ` such as `{⟨⟩} ∪ {⟨n⟩ : n ∈ ℕ}`, and for finitely branching trees holds in `ℕ` yet can fail in `RCA₀` without `BΣ⁰₂`), finitely branching coded trees (`CodedSet.IsFinitelyBranchingTree`), and infinite paths (`CodedSet.IsNatPath` / binary `CodedSet.IsPath`: `f : N → N` with `∀ m, f[m] ∈ T`, where `f[m] = ⟨f(0), …, f(m - 1)⟩`) [S, I.6.5, I.10.1].
 
@@ -194,8 +194,8 @@ In any `M ⊨ RCA₀`, prove:
 
 - strictly increasing enumeration `p_X : N → N` of any infinite set `X ∈ M.sets` [S, II.3.6];
 - dichotomy for `Σ⁰₁` formulas `φ(n)`: either `{n | φ(n)}` is a finite set in `M.sets` or it is enumerated by a one-to-one function `f : N → N` in `M.sets` [S, II.3.7];
-- **bounded `Σ⁰₁` comprehension**: for any `Σ⁰₁` formula `φ(i)` and any `n` (or any coded finite set `F`), `{i < n | φ(i)}` exists in `M.sets` [S, II.3.9; DM, 5.5.11];
-- **`Π⁰₁` induction** (`models_pi01Ind`), **`Σ⁰₁` minimization**, **`Π⁰₁` minimization**, and **`Σ⁰₁` bounding** (`BΣ⁰₁`, `models_sigma01Bound`) [S, II.3.10; DM, 6.1.3, 6.1.5];
+- **bounded `Σ⁰₁` comprehension** (`exists_bounded_sigma01_set`): for any `Σ⁰₁` formula `φ(i)` and any `n` (or any coded finite set `F`), `{i < n | φ(i)}` exists in `M.sets` [S, II.3.9; DM, 5.5.11];
+- **`Π⁰₁` induction** (`models_pi01Ind`), **`Σ⁰₁` minimization** (`exists_least_sigma01`), **`Π⁰₁` minimization**, and **`Σ⁰₁` bounding** (`BΣ⁰₁`, `models_sigma01Bound`) [S, II.3.10; DM, 6.1.3, 6.1.5];
 - **formalized Kleene normal form theorem**: for any `Σ⁰₁` formula `φ(X)` there is a `Σ⁰₀` formula `θ(s)` such that `RCA₀ ⊨ ∀ X, φ(X) ↔ ∃ m, θ(X[m])` [S, II.2.7].
 
 **Checks.**
@@ -205,7 +205,7 @@ In any `M ⊨ RCA₀`, prove:
 
 ### 2.6 The formal system WKL₀
 
-Express Weak König's Lemma as a single `L₂`-sentence `WKL` using the polymorphic `Σ⁰₀`-definable (`IsSigma00`) sequence and tree predicates `L2.betaMemFormula`..`L2.isSeqPrefixFormula` of `2.3`: every infinite subtree `T ⊆ 2^{<N}` has an infinite path `f : N → {0, 1}` [S, I.10.1; DM, 5.6.13]. Prove `Model.satisfies_WKL` and `Model.models_WKL0_iff`, define `WKL₀ := RCA₀ ∪ {WKL}` (`WKL0`), and prove `models_RCA0_of_models_WKL0` (with typeclass instance `instModelRCA0OfModelWKL0` for the syntactic inclusion `RCA₀ ⊆ WKL₀`) and `models_WKL0_of_models_ACA0` (kept as a plain theorem taking explicit `(hM : M ⊨ ACA0)`). Prove that `ACA₀ ⊨ WKL₀` [S, I.10.2; DM, 5.6.14(1)] by constructing the leftmost infinite path (`{s ∈ T | ∀ k ≥ lh(s), ∃ t ∈ T, lh(t) = k ∧ s ⊆ t}` exists by arithmetical comprehension, and primitive recursion selects the least `0`/`1` extension at each step).
+Express Weak König's Lemma as a single `L₂`-sentence `WKL` using the polymorphic `Σ⁰₀`-definable (`IsSigma00`) sequence and tree predicates `L2.betaMemFormula`..`L2.isSeqPrefixFormula` of `2.3`: every infinite subtree `T ⊆ 2^{<N}` has an infinite path `f : N → {0, 1}` [S, I.10.1; DM, 5.6.13]. Prove `Model.satisfies_WKL` and `Model.models_WKL0_iff`, define `WKL₀ := RCA₀ ∪ {WKL}` (`WKL0`), and prove `models_RCA0_of_models_WKL0` and `models_WKL0_of_models_ACA0`. Prove that `ACA₀ ⊨ WKL₀` [S, I.10.2; DM, 5.6.14(1)] by constructing the leftmost infinite path (`{s ∈ T | ∀ k ≥ lh(s), ∃ t ∈ T, lh(t) = k ∧ s ⊆ t}` exists by arithmetical comprehension, and primitive recursion selects the least `0`/`1` extension at each step).
 
 *Needs:* 0.3, 2.3, 2.4.
 
@@ -245,7 +245,7 @@ Develop the computability-theoretic tree and basis results needed for semantic s
 - **PA degrees, 2-valued DNC functions, and Scott sets:** define `IsPAOver P X` (`P` computes a path through every infinite `X`-computable binary tree) and 2-valued `X`-DNC functions `IsDNC2 X f`, prove `computableIn_iff_turingReducible_pathSet` together with `isPAOver_iff_exists_computableIn_DNC2` and the equivalences to extending 2-valued partial `X`-computable functions and uniformly selecting a true `Π⁰₁(X)` disjunct [DM, Prop. 2.8.14, Thm. 2.8.25], and deduce the characterization of Scott sets via `2`-valued DNC functions / PA degrees relative to members of `S` [DM, 2.8.14, 4.6.3].
 - **Low Scott set construction:** by iterating and dovetailing the relativized low basis theorem (`[DM, 4.6.13, 5.6.14(3)]`), construct a Scott set `S` (hence `omegaModel S ⊨ WKL0`) such that every `X ∈ S` is low (`X.Low`) [S, VIII.2.18; DM, 5.6.14(3)].
 
-*Needs:* 1.2, 1.3; ComputabilityTheory §0.1, §0.2, §1.1, §3.1, §3.2, and §5.1.
+*Needs:* 1.2; ComputabilityTheory §0.1, §0.2, §1.1, §3.1, §3.2, and §5.1.
 
 ### 3.3 Strict separations of RCA₀, WKL₀, and ACA₀
 
@@ -323,7 +323,7 @@ In any `M ⊨ RCA₀`, package **coded sequences of real numbers** `xs : CodedRe
 - **Uncountability of `ℝ`:** for every `xs : CodedRealSeq M` there exists `y : CodedReal M` with `∀ n, ¬ (xs.nth n).Eq y` [S, II.4.9];
 - **Specker counterexample in `REC`:** using a computable injection `f : ℕ → ℕ` with noncomputable range (e.g., enumerating `∅'`), construct a bounded monotone increasing computable sequence `c_n = ∑_{i ≤ n} 2^{-(f(i) + 1)}` (bounded by `1`, `L2.realOneSet`) whose supremum is not computable, proving that `recModel` does not satisfy sequential completeness of bounded monotone sequences (`RCA₀ ⊭ MCT`) [S, II.4.7].
 
-*Needs:* 3.1, 4.2.
+*Needs:* 1.1, 3.1, 4.2; ComputabilityTheory §3.1.
 
 ### 4.4 Coded open/closed sets and continuous functions in RCA₀
 

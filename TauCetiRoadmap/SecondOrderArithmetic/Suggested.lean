@@ -592,6 +592,7 @@ variable {L : FirstOrder.Language.{u, v}} {N : Type w} [L.Structure N]
 private theorem model_iff (M : SecondOrder.Model N) (T : Theory L) : M ⊨ T ↔ ∀ φ ∈ T, M ⊨ φ :=
   ⟨fun h => h.realize_of_mem, fun h => ⟨h⟩⟩
 
+/-- Every model trivially satisfies the empty theory `∅`. -/
 instance model_empty (M : SecondOrder.Model N) : M ⊨ (∅ : Theory L) :=
   ⟨fun _ h => absurd h (Set.notMem_empty _)⟩
 
@@ -1256,9 +1257,11 @@ def REC : Set (Set ℕ) :=
 def recModel : SecondOrder.Model ℕ :=
   omegaModel REC ⟨∅, ⟨fun _ => isFalse False.elim, Computable.const false⟩⟩
 
+/-- The computable sets `REC` form a Turing ideal [S, II.1.8; DM, 4.6.6]. -/
 theorem isTuringIdeal_REC : IsTuringIdeal REC := by
   sorry
 
+/-- `REC` is contained in every Turing ideal [S, II.1.8; DM, 4.6.6]. -/
 theorem REC_subset_of_isTuringIdeal {S : Set (Set ℕ)} (hS : IsTuringIdeal S) : REC ⊆ S := by
   sorry
 
@@ -1312,6 +1315,7 @@ structure IsScottSet (S : Set (Set ℕ)) : Prop extends IsTuringIdeal S where
   has_path : ∀ T : Set (List Bool), IsInfiniteBinaryTree T → encodeTree T ∈ S →
     ∃ f : ℕ → Bool, IsPath f T ∧ pathSet f ∈ S
 
+/-- The full powerset `Set.univ` of `ℕ` is a Scott set. -/
 theorem isScottSet_univ : IsScottSet Set.univ := by
   sorry
 
@@ -1323,12 +1327,15 @@ structure IsJumpIdeal (S : Set (Set ℕ)) : Prop extends IsTuringIdeal S where
 def ARITH : Set (Set ℕ) :=
   {X : Set ℕ | ∃ n : ℕ, TuringReducible X.oracle (Set.jump^[n] ∅).oracle}
 
+/-- The arithmetical sets `ARITH` form a jump ideal [S, VIII.1.11; DM, 5.6.4]. -/
 theorem isJumpIdeal_ARITH : IsJumpIdeal ARITH := by
   sorry
 
+/-- `ARITH` is contained in every jump ideal [S, VIII.1.11; DM, 5.6.4]. -/
 theorem ARITH_subset_of_isJumpIdeal {S : Set (Set ℕ)} (hS : IsJumpIdeal S) : ARITH ⊆ S := by
   sorry
 
+/-- Every jump ideal is a Scott set [DM, 5.6.3]. -/
 theorem isScottSet_of_isJumpIdeal {S : Set (Set ℕ)} (hS : IsJumpIdeal S) : IsScottSet S := by
   sorry
 
@@ -1751,6 +1758,36 @@ theorem existsUnique_codesFiniteSet {N : Type w} [L2.Structure N]
     ∃! c : N, L2.CodesFiniteSet c (X : Set N) := by
   sorry
 
+/-- Every coded function on `{i | i < l}` inside `M ⊨ RCA₀` has a unique canonical Gödel
+`β`-sequence code of length `l` [S, II.2.6]. -/
+theorem existsUnique_seqCode {N : Type w} [L2.Structure N]
+    {M : SecondOrder.Model N} [M ⊨ RCA0] (l : N) (f : SecondOrder.CodedSet M)
+    (hf : ∀ i : N, L2.lt i l → ∃! j : N, L2.pair i j ∈ f) :
+    ∃! s : N, L2.IsSeqCode s l ∧
+      ∀ i j : N, L2.lt i l → (L2.SeqAt s i j ↔ L2.pair i j ∈ f) := by
+  sorry
+
+/-- Bounded `Σ⁰₁` comprehension in `M ⊨ RCA₀`: for every `Σ⁰₁` formula `φ(x)` with parameters
+and every bound `b : N`, `{i < b | φ(i)}` is a coded set in `M` [S, II.3.9; DM, 5.5.11]. -/
+theorem exists_bounded_sigma01_set {N : Type w} [L2.Structure N]
+    {M : SecondOrder.Model N} [M ⊨ RCA0] {n s : ℕ}
+    (φ : SecondOrder.BareFormula L2 (n + 1) s) (hφ : φ.IsSigma0 1)
+    (xs : Fin n → N) (Xs : Fin s → SecondOrder.CodedSet M) (b : N) :
+    ∃ Y : SecondOrder.CodedSet M, ∀ i : N,
+      i ∈ Y ↔ L2.lt i b ∧ φ.Realize M (Fin.snoc xs i) Xs := by
+  sorry
+
+/-- `Σ⁰₁` minimization in `M ⊨ RCA₀`: every nonempty `Σ⁰₁`-definable predicate with parameters
+has a `<`-least witness [S, II.3.10]. -/
+theorem exists_least_sigma01 {N : Type w} [L2.Structure N]
+    {M : SecondOrder.Model N} [M ⊨ RCA0] {n s : ℕ}
+    (φ : SecondOrder.BareFormula L2 (n + 1) s) (hφ : φ.IsSigma0 1)
+    (xs : Fin n → N) (Xs : Fin s → SecondOrder.CodedSet M)
+    (hne : ∃ x : N, φ.Realize M (Fin.snoc xs x) Xs) :
+    ∃ x : N, φ.Realize M (Fin.snoc xs x) Xs ∧
+      ∀ y : N, L2.lt y x → ¬ φ.Realize M (Fin.snoc xs y) Xs := by
+  sorry
+
 /-- Every model of `RCA₀` satisfies `Π⁰₁` induction [S, II.3.10]. -/
 theorem models_pi01Ind {N : Type w} [L2.Structure N] {M : SecondOrder.Model N} [M ⊨ RCA0] :
     M ⊨ pi0kInd 1 := by
@@ -1981,7 +2018,10 @@ protected def Lt (x y : CodedReal M) : Prop :=
 
 -- Unconditional `LE`/`LT` on `CodedReal M`; Layer 4's `Preorder (CodedReal M)` under
 -- `[M ⊨ RCA0]` must reuse these instances to avoid typeclass diamonds.
+/-- Order relation `≤` on coded reals, given by `CodedReal.Le` [S, II.4.4]. -/
 instance instLE : LE (CodedReal M) := ⟨CodedReal.Le⟩
+
+/-- Strict order relation `<` on coded reals, given by `CodedReal.Lt` [S, II.4.4]. -/
 instance instLT : LT (CodedReal M) := ⟨CodedReal.Lt⟩
 
 /-- Distance bound `|x - y|_ℝ ≤ 1 / p` expressed on Cauchy approximants: for every `m`,
