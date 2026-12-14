@@ -188,7 +188,8 @@ need not satisfy Tau Ceti's bound for `f = 0`, which forces `q_b b = 0` for ever
   `HasRepresentationBelowLcm m G g₁ g₂` holds for all `g₁, g₂ ∈ G`, then `G` is a Gröbner basis of
   `Ideal.span G` (Becker–Weispfenning, Theorem 5.64, p. 219, over a field, for finite `G` without
   `0`; Cox–Little–O'Shea IVA, §2.9, Theorem 6, p. 108; open access: Eder–Faugère, the text after
-  Definition 2.6 and Theorem 2.8, p. 6, over a field and for finite `G`).
+  Definition 2.6 and Theorem 2.8, p. 6, over a field and for finite `G`, with reduction to zero in
+  the place of representations below the lcm).
 
 Corollary in prose: the converse holds, since for a Gröbner basis `0` is a remainder of every
 S-polynomial (Tau Ceti), and a nonzero S-polynomial has degree below the lcm
