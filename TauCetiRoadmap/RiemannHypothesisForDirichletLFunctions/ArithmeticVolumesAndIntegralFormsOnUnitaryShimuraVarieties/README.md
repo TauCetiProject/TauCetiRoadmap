@@ -2669,7 +2669,7 @@ It leaves to other roadmaps, by section: slopes, Bost's slope inequality and the
 
 ### From TauCetiRoadmap.EllipticCohomology
 
-- Layer 1 (Deligne's computation of the ring of integral algebraic modular forms of level one, `ℤ[c₄, c₆, Δ]/(c₄³ − c₆² − 1728Δ)` with weights `4, 6, 12`). Used in 8.19b.
+- §1.4 (Deligne's computation of the ring of integral algebraic modular forms of level one, `ℤ[c₄, c₆, Δ]/(c₄³ − c₆² − 1728Δ)` with weights `4, 6, 12`). Used in 8.19b.
 
 ### From TauCetiRoadmap.ClassicalArithmeticCompletion
 
