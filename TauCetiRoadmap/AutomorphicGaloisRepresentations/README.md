@@ -1185,7 +1185,7 @@ special WD model of Layer 4 retains nonzero monodromy under these comparisons.
 ### Dependencies
 
 The period, cohomology, PEL and analytic suppliers named above, including
-PhiGammaModulesAndIwasawaCohomology §§6.0–6.1, and, for §§0.2a–0.3,
+PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 and 6.4a, and, for §§0.2a–0.3,
 GL2AutomorphicRepresentationsAndTransfer §§R17.3.8a–R17.3.8d and
 HilbertModularVarietiesAndShimuraCurves §§R18.5.16a–R18.5.16b.
 The geometric
@@ -3479,7 +3479,7 @@ suppliers. The unitary and `GL₃` geometric instances used here are targets of
 
 The Wach construction, including dyadic primes, finite coefficients, lattice
 recovery and filtered reduction, belongs to PhiGammaModulesAndIwasawaCohomology
-§§6.0–6.1. Section 0.5 compares its embedded lattice with the R07 realization
+§§6.0–6.1 and 6.4a. Section 0.5 compares its embedded lattice with the R07 realization
 on their common domain; §5.2 compares it with the specified eigenform lattice.
 
 
@@ -3794,7 +3794,7 @@ coefficients are multiplicative, and at `p | N_f` satisfy
 
 ### From PhiGammaModulesAndIwasawaCohomology
 
-**Sections 6.0–6.1.** Use the embedded integral Wach lattice and its rational
+**Sections 6.0–6.1 and 6.4a.** Use the embedded integral Wach lattice and its rational
 module for crystalline representations over finite unramified `K/ℚ_p`, with
 finite coefficient field `E/ℚ_p` and stable `O_E`-lattice. These sections cover
 all primes, including 2, and ramified coefficient fields. They supply existence,
