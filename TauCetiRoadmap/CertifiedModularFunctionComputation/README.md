@@ -627,8 +627,8 @@ The existing local `HasFPowerSeriesAt` uniqueness route is an alternative.
 
 For the local alternative, retain the actual `H=q^N f` and prove that
 `cuspFunction 1 H` agrees with a specified `ψ:ℂ→ℂ` on a punctured
-neighbourhood of0. Supply a positive-radius actual `HasFPowerSeriesAt`
-for ψ at0, with its specified complex coefficients; a formal sequence
+neighbourhood of 0. Supply a positive-radius actual `HasFPowerSeriesAt`
+for ψ at 0, with its specified complex coefficients; a formal sequence
 alone does not supply this germ. In `QExpansion/Basic.lean`, reuse
 `TauCeti.UpperHalfPlane.cuspFunction_eventuallyEq_nhds_of_continuousAt` to include
 q=0, then `TauCeti.UpperHalfPlane.qExpansion_eq_taylorSeries`. Transport the
@@ -732,8 +732,8 @@ Reuse `PowerSeries.evalAt_eq_ofScalarsSum` to identify this same H with
 `p.sum`, where `p=FormalMultilinearSeries.ofScalars ℂ (n↦(c_n:ℂ))`.
 Coefficient-norm summability gives `ρ≤p.radius`; the native
 `p.hasFPowerSeriesOnBall` and `p.analyticOnNhd` give the actual power series
-at0 and analyticity on |q|<ρ, with its same all-n Taylor coefficients.
-Boundary HasSum still uses the supplied absolute summability atρ. These
+at 0 and analyticity on |q|<ρ, with its same all-n Taylor coefficients.
+Boundary HasSum still uses the supplied absolute summability at ρ. These
 reuse existing scalar-series/analytic-sum and native EvalAt/Taylor suppliers;
 §4.2's actual-function and local-vs-global comparison inputs are retained.
 
@@ -981,50 +981,6 @@ headline `natural_coefficients_of_colored_euler_product` in `Suggested.lean`;
 its finite-prefix identities specify the same formal Euler product, without
 introducing a second infinite-product construction or an analytic realization.
 
-#### Same-object complex-prefix arithmetic bridge
-
-The integer-series theorem above does not assume an arbitrary complex
-coefficient has an integral preimage. Add the following consumer statement.
-Let E_b∈ℤ⟦X⟧ be the same stabilized colored Euler series and let
-D_(b,N)=Π_(m=1..N)(1−X^m)^(b_m). For arbitrary A∈ℂ⟦X⟧, assume
-
-`coeff_n(A · map(ℤ→ℂ,D_(b,N))) = [n=0]`
-
-for every N∈ℕ and every n≤N. Prove
-
-`A=map(ℤ→ℂ,E_b)`.
-
-Hence every coefficient of A is the complex image of a natural number,
-including constant coefficient1. This is a conclusion about A; integrality
-of its coefficients is not an input. It requires neither analytic convergence
-nor an order on ℂ. Strict positivity still requires the independent occupation
-witness above.
-
-For the proof, map E_b's supplied prefix equations into ℂ and use strong
-induction on n. At N=n, subtract the two degree-n Cauchy-product equations.
-All antidiagonal terms with first index<n vanish by induction; the unique
-(n,0) term is coeff_n(A)−coeff_n(map(E_b)), because D_(b,n)(0)=1.
-This proves the equality at n, including n=0, and power-series extensionality
-finishes. Derive the denominator's constant coefficient directly from its
-finite-product definition; a private implementation lemma is not an exported
-supplier. Scalar mapping then transports the natural witness of E_b.
-
-For an actual normalized native Laurent series, bind A to that exact series
-and independently prove these all-N equations for the same function, gauge,
-width and coefficient indices. This proves all-index arithmetic once the
-prefix provider is supplied; it does not construct that provider for every
-input. Equations only through one finite N yield only the corresponding
-finite prefix. When the equations concern a separately constructed integer
-series instead, §4.2's actual-function comparison remains necessary.
-
-The complex-prefix induction and same-actual normalized-series binding are
-consumer adapters here; the original formal-product ownership and all-N
-scope are retained.
-
-*Needs:* the preceding stabilized E_b and its finite-prefix identities;
-Mathlib coefficient mapping, finite Cauchy products, natural casts and
-power-series extensionality.
-
 Equivalently, coefficient n counts the finite set of tuples of nonnegative
 occupations of colors `(m,c)`, m<=n and c<b_m, whose weighted total is n.
 This is a finite coefficient-counting adapter to the existing formal-product
@@ -1067,6 +1023,50 @@ for its separate formal-to-analytic specialization when that input is used.
 
 The generalized colored-factor coefficient/counting transport is the bounded
 adapter, not ownership of another infinite-product construction.
+
+#### Same-object complex-prefix arithmetic bridge
+
+The integer-series theorem above does not assume an arbitrary complex
+coefficient has an integral preimage. Add the following consumer statement.
+Let E_b∈ℤ⟦X⟧ be the same stabilized colored Euler series and let
+D_(b,N)=Π_(m=1..N)(1−X^m)^(b_m). For arbitrary A∈ℂ⟦X⟧, assume
+
+`coeff_n(A · map(ℤ→ℂ,D_(b,N))) = [n=0]`
+
+for every N∈ℕ and every n≤N. Prove
+
+`A=map(ℤ→ℂ,E_b)`.
+
+Hence every coefficient of A is the complex image of a natural number,
+including constant coefficient 1. This is a conclusion about A; integrality
+of its coefficients is not an input. It requires neither analytic convergence
+nor an order on ℂ. Strict positivity still requires the independent occupation
+witness above.
+
+For the proof, map E_b's supplied prefix equations into ℂ and use strong
+induction on n. At N=n, subtract the two degree-n Cauchy-product equations.
+All antidiagonal terms with first index<n vanish by induction; the unique
+(n,0) term is coeff_n(A)−coeff_n(map(E_b)), because D_(b,n)(0)=1.
+This proves the equality at n, including n=0, and power-series extensionality
+finishes. Derive the denominator's constant coefficient directly from its
+finite-product definition; a private implementation lemma is not an exported
+supplier. Scalar mapping then transports the natural witness of E_b.
+
+For an actual normalized native Laurent series, bind A to that exact series
+and independently prove these all-N equations for the same function, gauge,
+width and coefficient indices. This proves all-index arithmetic once the
+prefix provider is supplied; it does not construct that provider for every
+input. Equations only through one finite N yield only the corresponding
+finite prefix. When the equations concern a separately constructed integer
+series instead, §4.2's actual-function comparison remains necessary.
+
+The complex-prefix induction and same-actual normalized-series binding are
+consumer adapters here; the original formal-product ownership and all-N
+scope are retained.
+
+*Needs:* the preceding stabilized E_b and its finite-prefix identities;
+Mathlib coefficient mapping, finite Cauchy products, natural casts and
+power-series extensionality.
 
 ### 4.4 Exact all-index recurrence sufficient routes
 
