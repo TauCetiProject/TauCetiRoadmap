@@ -699,6 +699,10 @@ every `w_k` unchanged.
 
 ### 2.7 Ends regular at infinity
 
+*Sources:* [ChodoshLi, Definition 6, p. 2], for `n ≥ 3`, where only the expansion of w is
+required; [HK, Proposition 2.1 and (2.20), p. 20], which proves the expansion for `n = 2` on
+embedded ends of finite total curvature.
+
 Let `f : Σ → ℝ^(n+1)` (`n ≥ 2`) be a proper minimal immersion of an n-manifold without
 boundary. An *end* of f is a connected component E of `Σ ∖ C`, for a compact `C ⊂ Σ`, whose
 closure in Σ is not compact. An end E is *regular at infinity* if there are an affine
@@ -1393,6 +1397,9 @@ hypersurfaces and the double-cover description of one-sided ones); RiemannianGeo
 
 ### 6.3a Bumpy metrics
 
+*Sources:* [WhiteBumpy, Theorem 2.1, p. 2, and Definition 2.5, p. 3], where every closed
+immersed minimal submanifold is tested, finite covers included.
+
 Let `(N,g)` be a Riemannian m-manifold and `1 ≤ n < m`. The metric g is *bumpy for
 n-dimensional minimal submanifolds* if every minimal immersion `f : Σ → N` of a closed
 n-manifold has nullity 0 (6.1): no normal section `V ≠ 0` of f satisfies `J^⊥V = 0`. It is
@@ -1418,6 +1425,10 @@ counts all of them.
 *Needs:* 6.1, 6.3.
 
 ### 6.3b Branched minimal immersions of Riemann surfaces
+
+*Sources:* [Chodosh, §3.1, Corollary 3.17, and §3.2, p. 9], for a disc mapped to `ℝ^m`, where
+`u_z` is holomorphic; [EM, §2, p. 5], the ramified tangent bundle and its orthogonal complement
+for a possibly branched minimal immersion into a Riemannian manifold.
 
 Let Σ be a connected Riemann surface without boundary (PseudoholomorphicCurveAnalysis §2.4) and
 `(N,g)` a Riemannian m-manifold, `m ≥ 3`. For a smooth `u : Σ → N` and a holomorphic coordinate
@@ -1496,6 +1507,9 @@ PseudoholomorphicCurveAnalysis §3.5 (the similarity principle); Tau Ceti's
 
 ### 6.3c Second variation of branched and equivariant minimal surfaces
 
+*Sources:* [EM, (2.27), p. 7], for closed Σ and trivial ρ: for `s = V` its term
+`−4|(∇_z s)^⊤|²` is the term `−(8/λ)|c|²` of the coordinate formula below.
+
 Let ũ be a ρ-equivariant branched minimal immersion (6.3b), with Σ, Γ, ρ, B̃, B, T̄ and ν̄ as
 there. For trivial ρ it is `u ∘ π` for a branched minimal immersion u of Σ, and when Σ is
 simply connected, as for a branched minimal sphere, Γ is trivial and `ũ = u`. A *ρ-equivariant
@@ -1558,6 +1572,9 @@ with `q̄(V,W)` the density on `Σ ∖ B` that `q(V,W)` descends to. Prove:
 `TauCeti.Manifold.integral_divergence_eq_zero` (the divergence theorem).
 
 ### 6.3d Index and stability of branched and equivariant minimal surfaces
+
+*Sources:* [EM, Theorem 1.1 and footnote 1, p. 1], the area index of a possibly branched
+minimal immersion of a closed surface, for trivial ρ.
 
 For ũ as in 6.3c, the *index* `index_ρ(ũ)` is the supremum of `dim E` over the linear spaces E
 of admissible ρ-equivariant normal sections on which `Q_ρ` is negative definite. The map ũ is
@@ -2722,6 +2739,8 @@ estimate and the uniqueness of the helicoid [CM4] consume MS2 and MS7.
 - [Chodosh] O. Chodosh, *Introduction to minimal surfaces*, lecture notes, Stanford
   University, version of 15 September 2025,
   <https://web.stanford.edu/~ochodosh/Math286-min-surf.pdf>.
+- [ChodoshLi] O. Chodosh and C. Li, *Stable minimal hypersurfaces in ℝ⁴*, Acta Math. 233
+  (2024), 1–31, doi:10.4310/ACTA.2024.v233.n1.a1; locators are to arXiv:2108.11462v3.
 - [ChoiSchoen] H. I. Choi and R. Schoen, *The space of minimal embeddings of a surface into
   a three-dimensional manifold of positive Ricci curvature*, Invent. Math. 81 (1985),
   387–394, doi:10.1007/BF01388577.
@@ -2734,6 +2753,9 @@ estimate and the uniqueness of the helicoid [CM4] consume MS2 and MS7.
   573–615, doi:10.4007/annals.2004.160.573.
 - [dCP] M. do Carmo and C. K. Peng, *Stable complete minimal surfaces in ℝ³ are planes*,
   Bull. Amer. Math. Soc. (N.S.) 1 (1979), 903–906, doi:10.1090/S0273-0979-1979-14689-5.
+- [EM] N. Ejiri and M. Micallef, *Comparison between second variation of area and second
+  variation of energy of a minimal surface*, Adv. Calc. Var. 1 (2008), 223–239,
+  doi:10.1515/acv.2008.009; locators are to arXiv:0708.2188v1.
 - [FCS] D. Fischer-Colbrie and R. Schoen, *The structure of complete stable minimal surfaces
   in 3-manifolds of non-negative scalar curvature*, Comm. Pure Appl. Math. 33 (1980),
   199–211, doi:10.1002/cpa.3160330206.
@@ -2743,6 +2765,9 @@ estimate and the uniqueness of the helicoid [CM4] consume MS2 and MS7.
   Order*, Classics in Mathematics, Springer, 2001.
 - [Hersch] J. Hersch, *Quatre propriétés isopérimétriques de membranes sphériques
   homogènes*, C. R. Acad. Sci. Paris Sér. A-B 270 (1970), A1645–A1648.
+- [HK] D. Hoffman and H. Karcher, *Complete embedded minimal surfaces of finite total
+  curvature*, in *Geometry V*, Encyclopaedia of Mathematical Sciences, Springer, 1997, 5–93,
+  doi:10.1007/978-3-662-03484-2_2; locators are to arXiv:math/9508213v1.
 - [HM] D. Hoffman and W. H. Meeks III, *The strong halfspace theorem for minimal surfaces*,
   Invent. Math. 101 (1990), 373–377, doi:10.1007/BF01231506.
 - [Lee] J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Graduate Texts in
@@ -2767,6 +2792,8 @@ estimate and the uniqueness of the helicoid [CM4] consume MS2 and MS7.
   (1968), 62–105, doi:10.2307/1970556.
 - [White] B. White, *Introduction to minimal surface theory*, in *Geometric Analysis*,
   IAS/Park City Math. Ser. 22, American Mathematical Society, 2016, 387–438.
+- [WhiteBumpy] B. White, *On the bumpy metrics theorem for minimal submanifolds*, Amer. J.
+  Math. 139 (2017), 1149–1155, doi:10.1353/ajm.2017.0029; locators are to arXiv:1503.01803v1.
 - [WhiteReg] B. White, *A local regularity theorem for mean curvature flow*, Ann. of
   Math. (2) 161 (2005), 1487–1519, doi:10.4007/annals.2005.161.1487.
 - [YangYau] P. C. Yang and S.-T. Yau, *Eigenvalues of the Laplacian of compact Riemann
