@@ -1,0 +1,12 @@
+# Progress log: SelmerIwasawaCohomologyPartII
+
+An append-only record of what landed on the SelmerIwasawaCohomologyPartII roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"8ab2b87ce111284c741009958d9baf66e6699585","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#14338"],"roadmap":"SelmerIwasawaCohomologyPartII","to_sha":"03c4c8828bb4e0589439c3e06b32e9cb9893cc30"}-->
+## SelmerIwasawaCohomologyPartII: 2026-12-09 to 2026-12-09 (`8ab2b87` to `03c4c88`)
+
+The first piece of this roadmap is in place: special inert primes, the local predicate behind arithmetic level raising. [`Ideal.IsSpecialInert`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Ideal/SpecialInert.html#Ideal.IsSpecialInert) is stated for any extension of number fields K ⊆ F. It says a prime v of K has odd prime absolute norm p, that p is unramified in F, and that v stays prime in 𝓞 F (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/14338). The basic consequences come with it: v is maximal, lies over p and has residue field 𝔽_p, while v𝓞 F is unramified with residue degree [F : K]. There is a [recognition criterion](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Ideal/SpecialInert.html#Ideal.IsSpecialInert.of_inertiaDeg_eq_finrank): one prime above v of full residue degree is enough. The predicate is also [invariant](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Ideal/SpecialInert.html#Ideal.isSpecialInert_map_ringEquiv_iff) under compatible isomorphisms of the base field and the extension. The roadmap's Gaussian check is proved too: a rational prime q is [special inert in ℚ(i)](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/Cyclotomic/Four/SpecialInert.html#TauCeti.NumberField.isSpecialInert_span_natCast_iff_of_four) exactly when q ≡ 3 (mod 4). The supporting work is general facts about ideals of prime absolute norm and about how the norm behaves under extension: the norm of v𝓞 F is N(v)^[F : K].
+
+Several things are still missing. Very special inertness, which needs the reflex closure, has not been started. The residue statement is proved only as a residue degree, not as an identification of the completion with the unramified quadratic extension of ℚ_p. The quartic examples and the admissibility of coefficient primes have not been done.

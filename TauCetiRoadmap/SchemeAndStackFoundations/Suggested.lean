@@ -1,10 +1,15 @@
-import Mathlib
+import Mathlib.Algebra.Category.Grp.FilteredColimits
+import Mathlib.CategoryTheory.Sites.LeftExact
+import Mathlib.AlgebraicGeometry.Sites.AffineEtale
+import Mathlib.AlgebraicGeometry.Sites.Proetale
+import Mathlib.CategoryTheory.Monoidal.Mod
 import TauCeti.Algebra.BrauerGroup.Group
 import TauCeti.Algebra.Module.PseudoCoherent.Basic
 import TauCeti.AlgebraicGeometry.AlgebraicSpace.Basic
 import TauCeti.AlgebraicGeometry.Chow.Basic
 import TauCeti.AlgebraicGeometry.Cohomology.Genus
 import TauCeti.AlgebraicGeometry.Cohomology.Module.Base
+import TauCeti.AlgebraicGeometry.Curves.PlaneCurve.Genus
 import TauCeti.AlgebraicGeometry.Curves.StableReduction.Model.Basic
 import TauCeti.AlgebraicGeometry.LineBundle.Class
 import TauCeti.AlgebraicGeometry.Modules.Differentials.Basic
@@ -14,13 +19,14 @@ import TauCeti.AlgebraicGeometry.Modules.Tilde.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 import TauCeti.AlgebraicGeometry.Morphisms.PureRelativeDimension
 import TauCeti.AlgebraicGeometry.Morphisms.Thickening
-import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver
+import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 import TauCeti.AlgebraicGeometry.VectorBundle.Degree
 import TauCeti.AlgebraicGeometry.VectorBundle.FixedRank
 import TauCeti.CategoryTheory.Limits.Replete
 import TauCeti.RingTheory.Japanese
 import TauCeti.RingTheory.KrullDimension.FiniteType
+import TauCeti.RingTheory.MvPolynomial.CommonZero
 import TauCeti.RingTheory.Nagata
 import TauCeti.RingTheory.RegularLocalRing.GRing
 import TauCeti.RingTheory.RegularLocalRing.Locus
@@ -36,6 +42,10 @@ Headline theorems that are not statable at the pins, and what each lacks:
 * §5.7: `K_0(X) → G_0(X)` is bijective on a regular Noetherian scheme with the resolution
   property (Stacks, Lemmas 36.38.4 (0FDI) and 36.38.5 (0FDJ)). The exact structures on finitely presented and on finite
   locally free module sheaves need their extension closure, which the pins do not prove.
+* §1.22a: an affine group scheme of finite type over a field is linearly reductive (Tau Ceti's
+  `TauCeti.linearlyReductiveAffineGroupSchemeProperty`) iff its classifying stack is
+  cohomologically affine over the field. The pins have no algebraic stack, no quasi-coherent
+  module on one and no quasi-coherent pushforward; README.md §§1.18–1.22 specify them.
 * §1.23: the Keel–Mori theorem (an algebraic stack of finite presentation with finite inertia
   has a coarse moduli space). The pins have no algebraic stack (a stack in groupoids with
   representable diagonal and a smooth atlas), no inertia stack and no coarse moduli space;
@@ -127,6 +137,286 @@ theorem flat_over_dedekind {X S : Scheme.{u}} (f : X ⟶ S) [IsReduced X] [IsInt
     (hS : ∀ U : S.affineOpens, Nonempty U.1 → IsDedekindDomain Γ(S, U.1))
     (hdom : ∀ Z ∈ irreducibleComponents X, Dense (f '' Z)) : Flat f := by
   sorry
+
+/-! ### §0.9a Good reduction at almost all primes -/
+
+namespace GoodReduction
+
+open _root_.MvPolynomial _root_.TopologicalSpace
+
+/-- Over a Dedekind domain a nonempty open subset of the spectrum misses only finitely many
+points, all of them maximal ideals. -/
+theorem finite_compl_of_isOpen {R : Type u} [CommRing R] [IsDedekindDomain R]
+    {U : Set (PrimeSpectrum R)} (hU : IsOpen U) (hne : U.Nonempty) : Uᶜ.Finite := by
+  sorry
+
+/-- **Constructible conditions persist from the generic fibre.** For `q : X ⟶ S` quasi-compact and
+locally of finite presentation over an irreducible quasi-compact quasi-separated `S`, and a
+constructible `E ⊆ X`, there is a nonempty open of `S` over which `E` meets the fibre exactly
+when it meets the generic fibre. Chevalley (Stacks, Lemma 29.23.2 (054J)) with Topology, Lemma
+5.15.15 (005K). -/
+theorem exists_nonempty_open_fiber_nonempty_iff {X S : Scheme.{u}} (q : X ⟶ S)
+    [LocallyOfFinitePresentation q] [QuasiCompact q] [CompactSpace S] [QuasiSeparatedSpace S]
+    [IrreducibleSpace S] {E : Set X} (hE : Topology.IsConstructible E) :
+    ∃ U : S.Opens, (U : Set S).Nonempty ∧ ∀ s ∈ U,
+      ((E ∩ q ⁻¹' {s}).Nonempty ↔ (E ∩ q ⁻¹' {genericPoint S}).Nonempty) := by
+  sorry
+
+/-- **Good reduction at almost all primes.** For a scheme of finite presentation over a Dedekind
+domain whose generic fibre is smooth of relative dimension `d` and geometrically integral, all
+but finitely many fibres are smooth of relative dimension `d` and geometrically integral. EGA IV₃,
+Théorème 9.7.7 (iv), and Stacks, Lemma 37.30.1 (05F7), with `finite_compl_of_isOpen`. -/
+theorem finite_setOf_not_good {R : Type u} [CommRing R] [IsDedekindDomain R] {X : Scheme.{u}}
+    (q : X ⟶ Spec (.of R)) [LocallyOfFinitePresentation q] [QuasiCompact q] (d : ℕ)
+    [SmoothOfRelativeDimension d (q.fiberToSpecResidueField (genericPoint (Spec (.of R))))]
+    [GeometricallyIntegral (q.fiberToSpecResidueField (genericPoint (Spec (.of R))))] :
+    {s : Spec (.of R) | ¬ (SmoothOfRelativeDimension d (q.fiberToSpecResidueField s) ∧
+      GeometricallyIntegral (q.fiberToSpecResidueField s))}.Finite := by
+  sorry
+
+/-- **Constructibility of the good locus**, in its smooth geometrically integral case: for `q` of
+finite presentation, the points of the base over which the fibre is smooth of relative dimension
+`d` and geometrically integral form a locally constructible set. EGA IV₃, Théorème 9.7.7, and
+Stacks, Lemma 37.30.3 (05F9). -/
+theorem goodLocus_constructible {X S : Scheme.{u}} (q : X ⟶ S) [LocallyOfFinitePresentation q]
+    [QuasiCompact q] [QuasiSeparated q] (d : ℕ) :
+    Topology.IsLocallyConstructible {s : S | SmoothOfRelativeDimension d
+      (q.fiberToSpecResidueField s) ∧ GeometricallyIntegral (q.fiberToSpecResidueField s)} := by
+  sorry
+
+/-- **Every large prime meets a nonempty open of an arithmetic scheme.** For a domain `R` of finite
+type over `ℤ` of characteristic zero and a nonempty open `U ⊆ Spec R`, for all but finitely many
+primes `p` some maximal ideal in `U` contains `p` and has finite residue field. Chevalley (Stacks,
+Theorem 29.23.3 (054K)) with `finite_compl_of_isOpen` over `ℤ`, and the Jacobson property. -/
+theorem good_primes_of_finiteType {R : Type u} [CommRing R] [IsDomain R] [Algebra.FiniteType ℤ R]
+    (hinj : Function.Injective (algebraMap ℤ R)) {U : Set (PrimeSpectrum R)} (hU : IsOpen U)
+    (hne : U.Nonempty) :
+    {p : ℕ | p.Prime ∧ ¬ ∃ 𝔪 ∈ U, 𝔪.asIdeal.IsMaximal ∧ (p : R) ∈ 𝔪.asIdeal ∧
+      Finite (R ⧸ 𝔪.asIdeal)}.Finite := by
+  sorry
+
+/-- The maximal minor of the Jacobian matrix `(∂Fₐ/∂Xⱼ)` of `F = (F₁, …, F_c)` on the columns `e`. -/
+noncomputable def jacobianMinor {R : Type*} [CommRing R] {n c : ℕ}
+    (F : Fin c → MvPolynomial (Fin (n + 1)) R) (e : Fin c ↪ Fin (n + 1)) :
+    MvPolynomial (Fin (n + 1)) R :=
+  ((Matrix.of fun a j => pderiv j (F a)).submatrix id e).det
+
+/-- A **smoothness certificate** for `F = (F₁, …, F_c)` in `R[X₀, …, Xₙ]`: an element `N`, an
+exponent `m` and explicit polynomial coefficients exhibiting `N · Xᵢ^m` in the ideal generated by
+the `Fₐ` and the maximal minors of their Jacobian matrix, for every `i`. It is checked by expanding
+polynomials. For `c = 1` the minors are the partial derivatives. -/
+structure SmoothnessCertificate {R : Type*} [CommRing R] {n c : ℕ}
+    (F : Fin c → MvPolynomial (Fin (n + 1)) R) where
+  /-- The element to be inverted. -/
+  N : R
+  /-- The exponent of the coordinates. -/
+  m : ℕ
+  /-- The coefficient of `Fₐ` in the expression of `N · Xᵢ^m`. -/
+  coeff : Fin (n + 1) → Fin c → MvPolynomial (Fin (n + 1)) R
+  /-- The coefficient of the minor on the columns `e` in the expression of `N · Xᵢ^m`. -/
+  coeffMinor : Fin (n + 1) → (Fin c ↪ Fin (n + 1)) → MvPolynomial (Fin (n + 1)) R
+  eq : ∀ i, C N * X i ^ m = ∑ a, coeff i a * F a + ∑ e, coeffMinor i e * jacobianMinor F e
+
+/-- A certificate whose `N` survives in a field `k` shows that the `Fₐ` mod the kernel define a
+nonsingular scheme: at every nonzero common zero over any extension field of `k`, some maximal
+minor of the Jacobian is nonzero. -/
+theorem SmoothnessCertificate.nonsingular {R : Type*} [CommRing R] {n c : ℕ}
+    {F : Fin c → MvPolynomial (Fin (n + 1)) R} (cert : SmoothnessCertificate F) {k L : Type*}
+    [Field k] [Field L] [Algebra k L] (φ : R →+* k) (hN : φ cert.N ≠ 0) (b : Fin (n + 1) → L)
+    (hb : b ≠ 0) (hF : ∀ a, aeval b (map φ (F a)) = 0) :
+    ∃ e, aeval b (jacobianMinor (fun a => map φ (F a)) e) ≠ 0 := by
+  sorry
+
+/-- **Existence of a certificate.** If over an algebraically closed extension of the fraction field
+of the domain `R` every nonzero common zero of the `Fₐ` has a nonzero maximal Jacobian minor, there
+is a certificate with `N ≠ 0`. Nullstellensatz (Mathlib
+`MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`), then clearing denominators. -/
+theorem exists_smoothnessCertificate {R : Type*} [CommRing R] [IsDomain R] {n c : ℕ}
+    (F : Fin c → MvPolynomial (Fin (n + 1)) R) (K Ω : Type*) [Field K] [Algebra R K]
+    [IsFractionRing R K] [Field Ω] [IsAlgClosed Ω] [Algebra K Ω]
+    (hsm : ∀ b : Fin (n + 1) → Ω, b ≠ 0 → (∀ a, aeval b (map (algebraMap R K) (F a)) = 0) →
+      ∃ e, aeval b (jacobianMinor (fun a => map (algebraMap R K) (F a)) e) ≠ 0) :
+    ∃ cert : SmoothnessCertificate F, cert.N ≠ 0 := by
+  sorry
+
+section CompleteIntersection
+
+attribute [local instance] _root_.MvPolynomial.gradedAlgebra
+
+/-- The homogeneous ideal `(F₁, …, F_c)` of `R[X₀, …, Xₙ]` generated by homogeneous `Fₐ`. -/
+def completeIntersectionIdeal {R : Type u} [CommRing R] {n c : ℕ}
+    {F : Fin c → MvPolynomial (Fin (n + 1)) R} {d : Fin c → ℕ}
+    (hF : ∀ a, (F a).IsHomogeneous (d a)) :
+    HomogeneousIdeal (homogeneousSubmodule (Fin (n + 1)) R) where
+  toSubmodule := Ideal.span (Set.range F)
+  is_homogeneous' := Ideal.homogeneous_span _ _ (by rintro _ ⟨a, rfl⟩; exact ⟨d a, hF a⟩)
+
+/-- The closed subscheme `F₁ = ⋯ = F_c = 0` of `ℙⁿ_R`: `Proj (R[X₀, …, Xₙ] ⧸ (F₁, …, F_c))`, a
+proper scheme over `Spec R`. -/
+abbrev projectiveCompleteIntersection {R : Type u} [CommRing R] {n c : ℕ}
+    {F : Fin c → MvPolynomial (Fin (n + 1)) R} {d : Fin c → ℕ}
+    (hF : ∀ a, (F a).IsHomogeneous (d a)) : Scheme.{u} :=
+  Proj (completeIntersectionIdeal hF).quotientGrading
+
+/-- **A certified complete intersection is smooth over a ring in which `N` is a unit.** On each
+chart `D₊(Xᵢ)` Euler's identity makes the dehomogenized equations and the maximal minors of their
+affine Jacobian generate the unit ideal; where one minor is invertible the presentation is
+submersive, and Tau Ceti's
+`Algebra.PreSubmersivePresentation.isStandardSmoothOfRelativeDimension_localizationAway` applies. -/
+theorem smoothOfRelativeDimension_projectiveCompleteIntersection {R : Type u} [CommRing R]
+    {n c : ℕ} (hc : c ≤ n) {F : Fin c → MvPolynomial (Fin (n + 1)) R} {d : Fin c → ℕ}
+    (hF : ∀ a, (F a).IsHomogeneous (d a)) (cert : SmoothnessCertificate F) (hN : IsUnit cert.N) :
+    SmoothOfRelativeDimension (n - c) (projectiveCompleteIntersection hF ↘ Spec (.of R)) := by
+  sorry
+
+/-- **Reduction of a certified complete intersection.** At a field `k` where `N` survives, the
+reduction of a certified complete intersection of `c < n` forms of positive degree in `ℙⁿ` is
+geometrically integral: over an algebraically closed extension it is a nonempty smooth complete
+intersection of dimension `n - c ≥ 1`, connected by Hartshorne, Exercise III.5.5(b), hence
+integral. Base change is Tau Ceti's `Proj.isPullback_baseChange`. -/
+theorem geometricallyIntegral_projectiveCompleteIntersection_map {R k : Type u} [CommRing R]
+    [Field k] {n c : ℕ} (hc : c < n) {F : Fin c → MvPolynomial (Fin (n + 1)) R} {d : Fin c → ℕ}
+    (hF : ∀ a, (F a).IsHomogeneous (d a)) (hd : ∀ a, d a ≠ 0) (cert : SmoothnessCertificate F)
+    (φ : R →+* k) (hN : φ cert.N ≠ 0) :
+    GeometricallyIntegral
+      (projectiveCompleteIntersection (fun a => (hF a).map φ) ↘ Spec (.of k)) := by
+  sorry
+
+/-- **Bad primes are those dividing every certificate.** For `c ≤ n` and a prime `𝔭` of `R`, the
+reduction at `𝔭` is smooth of relative dimension `n - c` over `κ(𝔭)` exactly when some smoothness
+certificate has `N ∉ 𝔭`. Nakayama over `R_𝔭` for the direction from smoothness to a certificate. -/
+theorem smoothReduction_iff_certificate {R : Type u} [CommRing R] {n c : ℕ} (hc : c ≤ n)
+    {F : Fin c → MvPolynomial (Fin (n + 1)) R} {d : Fin c → ℕ}
+    (hF : ∀ a, (F a).IsHomogeneous (d a)) (𝔭 : Ideal R) [𝔭.IsPrime] :
+    SmoothOfRelativeDimension (n - c)
+        (projectiveCompleteIntersection (fun a => (hF a).map (algebraMap R 𝔭.ResidueField)) ↘
+          Spec (.of 𝔭.ResidueField)) ↔
+      ∃ cert : SmoothnessCertificate F, cert.N ∉ 𝔭 := by
+  sorry
+
+end CompleteIntersection
+
+section Hypersurface
+
+attribute [local instance] _root_.MvPolynomial.gradedAlgebra
+
+/-- The homogeneous ideal `(F)` of `R[X₀, …, Xₙ]` generated by a homogeneous `F`; for `n = 2` it is
+Tau Ceti's `TauCeti.AlgebraicGeometry.projectivePlaneCurve.ideal`. -/
+def hypersurfaceIdeal {R : Type u} [CommRing R] {n d : ℕ} {F : MvPolynomial (Fin (n + 1)) R}
+    (hF : F.IsHomogeneous d) : HomogeneousIdeal (homogeneousSubmodule (Fin (n + 1)) R) where
+  toSubmodule := Ideal.span {F}
+  is_homogeneous' := Ideal.homogeneous_span _ _ (by rintro _ rfl; exact ⟨d, hF⟩)
+
+/-- The projective hypersurface `F = 0` in `ℙⁿ_R`: `Proj (R[X₀, …, Xₙ] ⧸ (F))`, a proper scheme over
+`Spec R` by Tau Ceti's instance for quotients of polynomial rings by homogeneous ideals. -/
+abbrev projectiveHypersurface {R : Type u} [CommRing R] {n d : ℕ}
+    {F : MvPolynomial (Fin (n + 1)) R} (hF : F.IsHomogeneous d) : Scheme.{u} :=
+  Proj (hypersurfaceIdeal hF).quotientGrading
+
+/-- For `n = 2` the hypersurface is Tau Ceti's projective plane curve. -/
+theorem projectiveHypersurface_eq_projectivePlaneCurve {R : Type u} [CommRing R] {d : ℕ}
+    {G : MvPolynomial (Fin 3) R} (hG : G.IsHomogeneous d) :
+    projectiveHypersurface hG = TauCeti.AlgebraicGeometry.projectivePlaneCurve hG :=
+  rfl
+
+/-- The hypersurface ideal is the complete-intersection ideal of the single form `F` (`c = 1`).
+Along it the scheme `Proj (hypersurfaceIdeal hF).quotientGrading` and its structure morphism to
+`Spec R` rewrite to those of `projectiveCompleteIntersection`. -/
+theorem hypersurfaceIdeal_eq_completeIntersectionIdeal {R : Type u} [CommRing R]
+    {n d : ℕ} {F : MvPolynomial (Fin (n + 1)) R} (hF : F.IsHomogeneous d) :
+    hypersurfaceIdeal hF =
+      completeIntersectionIdeal (F := ![F]) (d := ![d]) (fun a => by
+        fin_cases a; exact hF) := by
+  ext1
+  simp [hypersurfaceIdeal, completeIntersectionIdeal]
+
+/-- **A certified hypersurface is smooth over a ring in which `N` is a unit**: the case `c = 1` of
+`smoothOfRelativeDimension_projectiveCompleteIntersection`, where the minors are the partial
+derivatives and Tau Ceti's `MvPolynomial.locally_isStandardSmoothOfRelativeDimension_quotient`
+applies directly. -/
+theorem smoothOfRelativeDimension_projectiveHypersurface {R : Type u} [CommRing R] {n d : ℕ}
+    {F : MvPolynomial (Fin (n + 1)) R} (hF : F.IsHomogeneous d)
+    (cert : SmoothnessCertificate ![F]) (hN : IsUnit cert.N) :
+    SmoothOfRelativeDimension (n - 1) (projectiveHypersurface hF ↘ Spec (.of R)) := by
+  sorry
+
+/-- **Reduction of a certified hypersurface**: the case `c = 1` of
+`geometricallyIntegral_projectiveCompleteIntersection_map`, for `n ≥ 2`. Irreducibility over every
+algebraically closed extension is also Tau Ceti's `TauCeti.irreducible_of_isHomogeneous`. -/
+theorem geometricallyIntegral_projectiveHypersurface_map {R k : Type u} [CommRing R] [Field k]
+    {n d : ℕ} (hn : 2 ≤ n) {F : MvPolynomial (Fin (n + 1)) R} (hF : F.IsHomogeneous d)
+    (hd : d ≠ 0) (cert : SmoothnessCertificate ![F]) (φ : R →+* k) (hN : φ cert.N ≠ 0) :
+    GeometricallyIntegral (projectiveHypersurface (hF.map φ) ↘ Spec (.of k)) := by
+  sorry
+
+end Hypersurface
+
+end GoodReduction
+
+/-! ### §0.9b Zariski density of infinite families of divisors -/
+
+namespace ZariskiDensity
+
+open _root_.TopologicalSpace
+
+/-- In a Noetherian space, only finitely many members of a family of pairwise distinct maximal
+proper irreducible closed subsets miss a given nonempty open set. -/
+theorem finite_setOf_disjoint {X : Type*} [TopologicalSpace X] [NoetherianSpace X] {ι : Type*}
+    (Z : ι → Set X) (hinj : Function.Injective Z) (hirr : ∀ i, IsIrreducible (Z i))
+    (hcl : ∀ i, IsClosed (Z i))
+    (hmax : ∀ i W, IsIrreducible W → IsClosed W → Z i ⊆ W → W = Z i ∨ W = Set.univ)
+    {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) :
+    {i | Disjoint (Z i) U}.Finite := by
+  sorry
+
+/-- **Infinitely many distinct maximal irreducible closed subsets are dense**: in a Noetherian
+space, the union of infinitely many pairwise distinct maximal proper irreducible closed subsets is
+dense. -/
+theorem dense_iUnion_maximal {X : Type*} [TopologicalSpace X] [NoetherianSpace X] {ι : Type*}
+    [Infinite ι] (Z : ι → Set X) (hinj : Function.Injective Z) (hirr : ∀ i, IsIrreducible (Z i))
+    (hcl : ∀ i, IsClosed (Z i))
+    (hmax : ∀ i W, IsIrreducible W → IsClosed W → Z i ⊆ W → W = Z i ∨ W = Set.univ) :
+    Dense (⋃ i, Z i) := by
+  sorry
+
+/-- **An infinite family of distinct codimension-one irreducible closed subsets is dense**:
+in a Noetherian irreducible space of finite dimension `n`, pairwise distinct irreducible closed
+subsets of dimension `n - 1`, infinitely many, have dense union. -/
+theorem dense_iUnion_of_topologicalKrullDim {X : Type*} [TopologicalSpace X] [NoetherianSpace X]
+    [IrreducibleSpace X] (hX : topologicalKrullDim X ≠ ⊤) {ι : Type*} [Infinite ι]
+    (Z : ι → Set X) (hinj : Function.Injective Z) (hirr : ∀ i, IsIrreducible (Z i))
+    (hcl : ∀ i, IsClosed (Z i)) (hdim : ∀ i, topologicalKrullDim (Z i) + 1 = topologicalKrullDim X) :
+    Dense (⋃ i, Z i) := by
+  sorry
+
+/-- **Infinitely many curves on a surface are Zariski dense**: on an integral surface of finite
+type over a field, the union of infinitely many pairwise distinct irreducible closed curves is
+dense. -/
+theorem dense_iUnion_curves {k : Type u} [Field k] (X : Scheme.{u}) [X.Over (Spec (.of k))]
+    [LocallyOfFiniteType (X ↘ Spec (.of k))] [CompactSpace X] [IsIntegral X]
+    (hX : topologicalKrullDim X = 2) {ι : Type*} [Infinite ι] (C : ι → Set X)
+    (hinj : Function.Injective C) (hirr : ∀ i, IsIrreducible (C i)) (hcl : ∀ i, IsClosed (C i))
+    (hdim : ∀ i, topologicalKrullDim (C i) = 1) :
+    Dense (⋃ i, C i) := by
+  sorry
+
+/-- **Images of the members of a dominant family.** For a dominant `π : C ⟶ T` locally of finite
+presentation with `C` irreducible and a dominant `Φ : C ⟶ X`, the images under `Φ` of the fibres
+of `π` over any dense set of parameters have dense union. -/
+theorem dense_iUnion_image_fiber {C T X : Scheme.{u}} (π : C ⟶ T) (Φ : C ⟶ X)
+    [IrreducibleSpace C] [LocallyOfFinitePresentation π] [CompactSpace T]
+    [QuasiSeparatedSpace T] [IsDominant π] [IsDominant Φ] {S : Set T} (hS : Dense S) :
+    Dense (⋃ t ∈ S, Φ '' (π ⁻¹' {t})) := by
+  sorry
+
+/-- **Specialization along a family whose tails are dense**: if every cofinite subfamily of
+`S` has dense union, every nonempty open set meets `S i` for infinitely many `i`. -/
+theorem infinite_setOf_inter_nonempty {X ι : Type*} [TopologicalSpace X] (S : ι → Set X)
+    (hS : ∀ F : Set ι, F.Finite → Dense (⋃ i ∈ Fᶜ, S i)) {U : Set X} (hU : IsOpen U)
+    (hne : U.Nonempty) : {i | (S i ∩ U).Nonempty}.Infinite := by
+  sorry
+
+end ZariskiDensity
 
 /-! ### §0.10 Components of finite étale covers -/
 

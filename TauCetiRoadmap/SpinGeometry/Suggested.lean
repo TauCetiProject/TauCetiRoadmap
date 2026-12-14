@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import TauCeti.Topology.FiberBundle.Principal
+public import TauCeti.Topology.FiberBundle.Principal.Basic
 public import TauCeti.Topology.VectorBundle.OrthonormalFrame.Basic
 public import TauCeti.Topology.VectorBundle.EulerClass
 public import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Compact
