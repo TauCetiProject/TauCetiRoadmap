@@ -845,7 +845,8 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `DeformationAndDerivedPatchingAlgebra.1.14` — §1.14 Quotients, finite algebras and cofinal completions (needs: DeformationAndDerivedPatchingAlgebra.1.8, DeformationAndDerivedPatchingAlgebra.1.13)
 - [ ] `DeformationAndDerivedPatchingAlgebra.1.15` — §1.15 Pro-comparison, Chevalley and parameter quotients (needs: DeformationAndDerivedPatchingAlgebra.1.8, DeformationAndDerivedPatchingAlgebra.1.13, DeformationAndDerivedPatchingAlgebra.1.14)
 - [ ] `DeformationAndDerivedPatchingAlgebra.1.16` — §1.16 Maps on local completions and regular-source squares (needs: DeformationAndDerivedPatchingAlgebra.1.5, DeformationAndDerivedPatchingAlgebra.1.10, DeformationAndDerivedPatchingAlgebra.1.11, DeformationAndDerivedPatchingAlgebra.1.12, DeformationAndDerivedPatchingAlgebra.1.13, DeformationAndDerivedPatchingAlgebra.1.14)
-- [ ] `DeformationAndDerivedPatchingAlgebra.3.3` — §3.3 Finite actions and flat fibres (needs: DeformationAndDerivedPatchingAlgebra.1.1, DeformationAndDerivedPatchingAlgebra.1.2, DeformationAndDerivedPatchingAlgebra.1.3, DeformationAndDerivedPatchingAlgebra.1.4, DeformationAndDerivedPatchingAlgebra.1.5, DeformationAndDerivedPatchingAlgebra.1.6, DeformationAndDerivedPatchingAlgebra.1.7, DeformationAndDerivedPatchingAlgebra.1.8, DeformationAndDerivedPatchingAlgebra.1.9, DeformationAndDerivedPatchingAlgebra.1.10, DeformationAndDerivedPatchingAlgebra.1.11, DeformationAndDerivedPatchingAlgebra.1.12, DeformationAndDerivedPatchingAlgebra.1.13, DeformationAndDerivedPatchingAlgebra.1.14, DeformationAndDerivedPatchingAlgebra.1.15, DeformationAndDerivedPatchingAlgebra.1.16, ModularCurves.0.9, PadicLocalLanglandsForGL2Qp.0.5)
+- [ ] `DeformationAndDerivedPatchingAlgebra.1.17` — §1.17 Power-invariance of local and complete semilocal rings (needs: none)
+- [ ] `DeformationAndDerivedPatchingAlgebra.3.3` — §3.3 Finite actions and flat fibres (needs: DeformationAndDerivedPatchingAlgebra.1.1, DeformationAndDerivedPatchingAlgebra.1.2, DeformationAndDerivedPatchingAlgebra.1.3, DeformationAndDerivedPatchingAlgebra.1.4, DeformationAndDerivedPatchingAlgebra.1.5, DeformationAndDerivedPatchingAlgebra.1.6, DeformationAndDerivedPatchingAlgebra.1.7, DeformationAndDerivedPatchingAlgebra.1.8, DeformationAndDerivedPatchingAlgebra.1.9, DeformationAndDerivedPatchingAlgebra.1.10, DeformationAndDerivedPatchingAlgebra.1.11, DeformationAndDerivedPatchingAlgebra.1.12, DeformationAndDerivedPatchingAlgebra.1.13, DeformationAndDerivedPatchingAlgebra.1.14, DeformationAndDerivedPatchingAlgebra.1.15, DeformationAndDerivedPatchingAlgebra.1.16, DeformationAndDerivedPatchingAlgebra.1.17, ModularCurves.0.9, PadicLocalLanglandsForGL2Qp.0.5)
 
 ## DerivedDeRhamCohomology
 - [ ] `DerivedDeRhamCohomology.0.18` — §0.18 André–Quillen homology (needs: DerivedModuleAlgebra.0.2, DerivedModuleAlgebra.0.4, DerivedModuleAlgebra.0.8)
@@ -1689,7 +1690,7 @@ change. A line starting with `>` records a dependency dropped to break a cycle.
 - [ ] `LocalPurity.2.1` — §2.1 Purity for regular local rings (needs: LocalPurity.1.2, LocalPurity.1.4)
 
 ## LocallyAnalyticDistributions
-- [ ] `LocallyAnalyticDistributions.0.0` — §0.0 Nonarchimedean topology, exact categories and completed tensors (needs: PadicLocalLanglandsForGL2Qp.0.1)
+- [ ] `LocallyAnalyticDistributions.0.0` — §0.0 Nonarchimedean topology, exact categories and completed tensors (needs: AdicSpacesPartII.R0.18, PadicLocalLanglandsForGL2Qp.0.1)
 
 ## LocallyCompactAbelianGroups
 - [ ] `LocallyCompactAbelianGroups.0.1` — §0.1 Strict homomorphisms and strict exact sequences (needs: none)
