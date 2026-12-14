@@ -1657,9 +1657,6 @@ def natCastTerm {α : Type*} : ℕ → L2.Term α
 instance {α : Type*} : NatCast (L2.Term α) :=
   ⟨natCastTerm⟩
 
-instance {α : Type*} {n : ℕ} [Nat.AtLeastTwo n] : OfNat (L2.Term α) n :=
-  ⟨natCastTerm n⟩
-
 /-- Quadratic pairing term `(i + j) * (i + j) + i` in `L2.Term`. -/
 def pairTerm {α : Type*} (i j : L2.Term α) : L2.Term α :=
   (i + j) * (i + j) + i
@@ -2639,11 +2636,11 @@ section Coding
 variable {N : Type w} [L2.Structure N]
 
 /-- `f : dom → N` is coded in `M` by its graph `{(x, f x) | x ∈ dom} ∈ M.sets`. -/
-def IsCodedFun (M : Model N) (dom : Set N) (f : N → N) : Prop :=
+def IsCodedFun (M : Model N) (dom : CodedSet M) (f : N → N) : Prop :=
   { p : N | ∃ x ∈ dom, p = L2.pair x (f x) } ∈ M.sets
 
 /-- Binary coded function `dom₁ × dom₂ → N` in an `L₂`-model `M`. -/
-def IsCodedFun2 (M : Model N) (dom₁ dom₂ : Set N) (f : N → N → N) : Prop :=
+def IsCodedFun2 (M : Model N) (dom₁ dom₂ : CodedSet M) (f : N → N → N) : Prop :=
   { p : N | ∃ x ∈ dom₁, ∃ y ∈ dom₂, p = L2.pair (L2.pair x y) (f x y) } ∈ M.sets
 
 end Coding
