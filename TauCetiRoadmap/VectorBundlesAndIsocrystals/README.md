@@ -1625,7 +1625,7 @@ The constant sheaf on two connected components has sections `E²`. The complex `
 
 ### Dependencies
 
-*Needs:* Layers 1–3; the family HN and cohomology targets of Layer 6 for general two-term geometry; PerfectoidSpaces; DiamondsAndVStacks D3–D6; DiamondEtaleCohomology C4; DiamondSixOperations S4–S5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.25–R07.2.28; PadicHodgeTheory §§0.2–0.5, 2.2 and 3.5; AdicEtaleGeometry Layer A1; SchemeAndStackFoundations §2.18.
+*Needs:* Layers 1–3; the family HN and local-system targets of §6.1 for general two-term geometry; PerfectoidSpaces; DiamondsAndVStacks D3–D6; DiamondEtaleCohomology C4; DiamondSixOperations S4–S5; FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.2.25–R07.2.28; PadicHodgeTheory §§0.2–0.5, 2.2 and 3.5; AdicEtaleGeometry Layer A1; SchemeAndStackFoundations §2.18.
 
 ## Layer 6: Families, pure models and local systems
 
