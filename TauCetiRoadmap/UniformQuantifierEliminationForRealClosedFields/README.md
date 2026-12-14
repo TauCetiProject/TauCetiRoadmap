@@ -556,8 +556,8 @@ field.
 
 - **Closure** (`IsSemialgebraic.closure_of_isRealClosed`): for the order topology on `R` and the
   product topology on `σ → R`, `σ` finite, the closure of a semialgebraic set is semialgebraic
-  (Bochnak–Coste–Roy, Proposition 2.2.2, p. 27; Marker, Corollary 3.3.19, p. 98; open access:
-  Marker 2000, p. 21).
+  (Bochnak–Coste–Roy, Proposition 2.2.2, p. 27; Marker, Corollary 3.3.19, p. 98; open access,
+  over `ℝ`: Marker 2000, p. 21).
 
 Over `ℝ` with its metric topology, and for finite `σ`, the closure, the interior and the frontier of
 a semialgebraic set are semialgebraic by Tau Ceti's `TauCeti.IsSemialgebraic.closure`,
@@ -1038,11 +1038,12 @@ Open-access accounts, secondary to the books above, for readers without them:
 
 - D. Marker, Introduction to model theory, in *Model Theory, Algebra, and Geometry*, MSRI
   Publications 39, Cambridge University Press, 2000, pp. 15–35 ([SLMath library][marker-msri]):
-  p. 21 (projections and closures of semialgebraic sets over a real closed field, through
-  definability; 5.2, 5.3), Theorem 3.5 (p. 24, quantifier elimination for real closed ordered
-  fields; 4.2), Corollary 3.6 (p. 25, completeness; 6.2), Corollary 3.7 (p. 25, definable subsets
-  of the line; 5.4), §4 (pp. 25–26, model completeness: an inclusion of real closed fields is
-  elementary; 6.1). These are the first-order forms whose polynomial forms are targets here.
+  p. 21 (projections over a real closed field, stated; closures over `ℝ`, by a definability
+  argument that Theorem 3.5 makes valid over every real closed field; 5.2, 5.3), Theorem 3.5
+  (p. 24, quantifier elimination for real closed ordered fields; 4.2), Corollary 3.6 (p. 25,
+  completeness; 6.2), Corollary 3.7 (p. 25, definable subsets of the line; 5.4), §4 (pp. 25–26,
+  model completeness: an inclusion of real closed fields is elementary; 6.1).
+  These are the first-order forms whose polynomial forms are targets here.
 - S. Basu, Algorithms in real algebraic geometry: a survey, [arXiv:1409.1534v1][basu-survey],
   2014: §2.1 with Theorem 2.1 (p. 5), the Tarski–Seidenberg theorem over a real closed field, and
   an overview of the algorithmic proofs and of effective quantifier elimination (4.1; *Beyond this
