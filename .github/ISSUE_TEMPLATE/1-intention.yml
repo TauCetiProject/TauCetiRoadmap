@@ -137,6 +137,7 @@ body:
         - BoundsOnCodes
         - BraidedFusionAndModularData
         - BranchingProcessesAndRandomGraphs
+        - BranchingRandomWalks
         - BrauerOvalsAndMinimalGersgorinSets
         - BreuilKisinModules
         - BridgelandStability
@@ -155,6 +156,7 @@ body:
         - CategoricalOperatorAlgebras
         - CerfTheory
         - CertifiedFourierApproximation
+        - CertifiedModularFunctionComputation
         - ChannelCoding
         - CharacterSumsOverFiniteFields
         - CharacteristicClasses
@@ -210,6 +212,7 @@ body:
         - ComputabilityTheory
         - ComputationalNumberTheory
         - ConcreteFusionCategories
+        - CondensationInRandomTrees
         - ConditioningAndPerturbation
         - ConeComplexesAndSubdivisions
         - ConesOfRankKAndMonotoneFlows
@@ -294,6 +297,7 @@ body:
         - EigenvalueAndSingularValueInequalities
         - EigenvalueApproximationAndAdaptiveFiniteElements
         - EigenvalueIterations
+        - EinsteinConstraintEquations
         - EisensteinIdealAndRationalTorsion
         - ElectricalNetworksAndRandomWalks
         - ElementarySubgroupsOfChevalleyGroups
@@ -311,6 +315,7 @@ body:
         - EllipticIntegrals
         - EllipticKTheory
         - EllipticLegendreCharacterInterfaces
+        - EllipticProblemsOnNonsmoothDomains
         - EllipticSurfacesAndUniruledness
         - EllipticSystemsAndElasticity
         - EndoscopicTransferAndUnitaryTraceComparison
@@ -324,6 +329,7 @@ body:
         - Equidistribution
         - Equipments
         - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
+        - EquivariantGlNLinkHomology
         - EquivariantIntersectionTheory
         - EquivariantLayersAndConvolutionalNetworks
         - ErdosProgressionPowers
@@ -595,10 +601,12 @@ body:
         - LinearAlgebraMethodInCombinatorics
         - LinearAutoencodersAndPCA
         - LinearFormsInLogarithms
+        - LinearHyperbolicCauchyProblems
         - LinearMultistepMethods
         - LinearQuadraticControl
         - LinearSystemsAndControl
         - LocalAnabelianGeometry
+        - LocalExplicitReciprocity
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
         - LocalGaloisDeformationRingsPartII
@@ -634,6 +642,7 @@ body:
         - MalliavinSteinAndFourthMoment
         - MappingClassGroupsAndCanonicalRepresentations
         - MarcinkiewiczSpaces
+        - MarkovBranchingTrees
         - MarkovChainMixing
         - MarkovChainMonteCarloGuarantees
         - MarkovChainsAndRenewal
@@ -698,6 +707,7 @@ body:
         - MultilevelAndDomainDecompositionMethods
         - MultiquadraticPartII
         - MultivariateMomentProblemsAndPositivstellensatze
+        - MultivariateSignDetermination
         - NBodyProblemAndCentralConfigurations
         - NashBlowups
         - NeronModelsAndSemistableAbelianVarieties
@@ -724,6 +734,7 @@ body:
         - NonlinearStabilityOfTimeSteppingSchemes
         - NonnegativePolynomialsAndSumsOfSquares
         - NonordinaryCMSpecialValues
+        - NonsymmetricTannakaReconstruction
         - NormalAndPoissonApproximationForDependentSums
         - NumberFieldEnumeration
         - OcneanuRigidity
@@ -745,6 +756,7 @@ body:
         - OrdinaryAutomorphicFormsAndModularityLifting
         - OrdinaryAutomorphicFormsAndModularityLiftingPartII
         - OrnsteinUhlenbeckSemigroup
+        - OrthogonalPolynomialsOnTheUnitCircle
         - OrthogonalTamagawaAndLatticeMass
         - OverconvergentAutomorphicForms
         - PACBayesBounds
@@ -809,6 +821,7 @@ body:
         - PositiveDefiniteSequencesAndToeplitzForms
         - PositiveMass
         - PositiveScalarCurvature
+        - PositiveSelfSimilarMarkovProcesses
         - PotentialAutomorphyDworkMotivesPartII
         - PotentialAutomorphyInfrastructure
         - PotentialAutomorphyInfrastructurePartII
@@ -818,6 +831,7 @@ body:
         - PresentationsOfMonoidalCategories
         - PrimitiveGroupSocles
         - PrimitivePrimeDivisors
+        - PrincipalPartsOfVectorValuedModularForms
         - PrismaticCohomology
         - PrismaticCohomologyPartII
         - PrismaticCohomologyPartIII
@@ -872,6 +886,7 @@ body:
         - RandomTelegraphProcess
         - RandomTessellations
         - RandomWalkFluctuationTheory
+        - RandomWalksConditionedToStayPositive
         - RandomWalksOnFiniteGroups
         - RandomizedSmoothing
         - Rank24LatticeConstructions
@@ -880,6 +895,7 @@ body:
         - RationalAnalyticPrismatization
         - RationalHomotopyModels
         - ReLUNetworkExpressivity
+        - RealAlgebraicGeometryPartII
         - RealAnalyticGeometry
         - RealFunctionsDerivativesAndVariation
         - RealRootCountingAndIsolation
@@ -910,6 +926,7 @@ body:
         - RiemannHypothesisForDirichletLFunctions
         - RiemannianGeometry
         - RiemannianManifoldsWithConvexBoundary
+        - RieszPotentialTheory
         - RiffleShufflesAndFiniteFieldPolynomials
         - RigidAnalyticGeometry
         - RiskMeasures
@@ -961,6 +978,7 @@ body:
         - SieveMethodsAndPrimePatterns
         - SimulatedAnnealing
         - SingularPerturbationOfODEs
+        - SingularRicciFlows
         - SkorokhodSpace
         - SmallRamificationAndAbelianVarietyBaseCases
         - SmallRamificationAndAbelianVarietyBaseCasesPartII
@@ -1011,6 +1029,7 @@ body:
         - SpectralSteepestDescent
         - SpectrallyPositiveLevyProcesses
         - SphericalCodesAndKissingNumbers
+        - SpidersAndWebs
         - SpinGeometry
         - SplineApproximationAndTotalPositivity
         - SplinesAndMultiresolution
@@ -1048,6 +1067,7 @@ body:
         - SubspaceTheorem
         - SuccessiveMinima
         - SupportVectorMachines
+        - SurfaceBundlesAndMappingClassGroupsOfSpheres
         - SurfaceGroupCharacterVarieties
         - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
@@ -1071,6 +1091,7 @@ body:
         - ThetaSeries
         - ThresholdFunctionsAndMargins
         - TimeFrequencyAnalysis
+        - TimeHarmonicScattering
         - TimeReversalOfMarkovChains
         - TopologicalCombinatorics
         - TopologicalDataAnalysis
@@ -1078,6 +1099,7 @@ body:
         - TopologicalMirrorSymmetryForHitchinSystems
         - TopologicalSheafCohomology
         - ToricIdealsAndMarkovBases
+        - ToricWeakFactorization
         - ToroidalEmbeddings
         - ToroidalSemistableReduction
         - TorsionCohomologyInfrastructure
