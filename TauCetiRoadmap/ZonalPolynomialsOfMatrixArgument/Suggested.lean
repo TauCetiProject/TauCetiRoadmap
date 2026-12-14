@@ -10,7 +10,7 @@ import TauCeti.Topology.Algebra.UnitaryGroup
 **This file is not the roadmap.** The roadmap is `README.md`; this file states the headlines of
 the roadmap that carry a Lean name, each with every conclusion the README attaches to it, with
 `sorry` proofs and the definitions needed to state them. It is not an exhaustive acceptance test:
-the other headlines of the README are targets of the same standing, stated in prose.
+the corollaries stated in prose in the README are targets of the same standing.
 
 The field is a variable `𝕜` with `[RCLike 𝕜]`, so every statement covers real symmetric
 (`𝕜 = ℝ`, `θ = 1/2`, Jack parameter `α = 2`) and complex Hermitian (`𝕜 = ℂ`, `θ = 1`, `α = 1`)
@@ -109,8 +109,8 @@ GammaBetaAndLaplaceIntegralsOnMatrixCones (Conventions); copied verbatim. -/
 def pairing {𝕜 : Type*} [RCLike 𝕜] {m : ℕ} (S X : Herm 𝕜 m) : ℝ :=
   RCLike.re ((S : Matrix (Fin m) (Fin m) 𝕜) * X).trace
 
-/-- `etr(−X) = exp(−tr X)`. Owned by GammaBetaAndLaplaceIntegralsOnMatrixCones (Conventions);
-copied verbatim. -/
+/-- `etr X` is `exp(−tr X)` (Muirhead writes `etr(−X)` for this). Owned by
+GammaBetaAndLaplaceIntegralsOnMatrixCones (Conventions); copied verbatim. -/
 def etr {𝕜 : Type*} [RCLike 𝕜] {m : ℕ} (X : Herm 𝕜 m) : ℝ :=
   Real.exp (-RCLike.re (X : Matrix (Fin m) (Fin m) 𝕜).trace)
 
@@ -355,6 +355,7 @@ def sphericalTransform (f : Herm 𝕜 m → ℂ) (s : Fin m → ℂ) : ℂ :=
 #check @MeasureTheory.integral_mul_left_eq_self
 
 
+omit [MeasurableSpace 𝕜] [BorelSpace 𝕜] in
 /-- At natural exponents the generalized power on the cone is the polynomial `Δ_κ` (§1.1). -/
 theorem vectorPower_natCast_eq_minorPower {κ : Fin m → ℕ} (hκ : Antitone κ) {X : Herm 𝕜 m}
     (hX : X ∈ posCone 𝕜 m) :
@@ -413,6 +414,7 @@ theorem sphericalPoly_mem_homogPoly {κ : Fin m → ℕ} (hκ : Antitone κ) :
       IsKInvariant (sphericalPoly (𝕜 := 𝕜) κ) ∧ sphericalPoly κ (idH 𝕜 m) = 1 := by
   sorry
 
+omit [MeasurableSpace 𝕜] [BorelSpace 𝕜] in
 /-- The homogeneous polynomials of degree `k` are the independent sum of the spaces `P_κ`,
 `|κ| = k` (§3.1). -/
 theorem iSupIndep_sphericalSpace (k : ℕ) :
@@ -428,6 +430,7 @@ theorem integral_sphericalSpace {κ : Fin m → ℕ} (hκ : Antitone κ) {p : He
       p (idH 𝕜 m) * sphericalPoly κ X := by
   sorry
 
+omit [MeasurableSpace 𝕜] [BorelSpace 𝕜] in
 /-- Each `P_κ` is irreducible under the congruence action of `GL(m, 𝕜)` (§3.1). -/
 theorem sphericalSpace_irreducible {κ : Fin m → ℕ} (hκ : Antitone κ)
     (W : Submodule ℝ (Herm 𝕜 m → ℝ)) (hW : W ≤ sphericalSpace 𝕜 κ)
@@ -437,6 +440,7 @@ theorem sphericalSpace_irreducible {κ : Fin m → ℕ} (hκ : Antitone κ)
     W = ⊥ ∨ W = sphericalSpace 𝕜 κ := by
   sorry
 
+omit [MeasurableSpace 𝕜] [BorelSpace 𝕜] in
 /-- For antitone `κ ≠ μ` the spaces `P_κ` and `P_μ` are inequivalent: a linear map that sends
 `P_κ` into `P_μ` and commutes with the congruence action vanishes on `P_κ` (§3.1). -/
 theorem sphericalSpace_inequivalent {κ μ : Fin m → ℕ} (hκ : Antitone κ) (hμ : Antitone μ)
@@ -472,6 +476,7 @@ theorem abs_sphericalPoly_le {κ : Fin m → ℕ} (hκ : Antitone κ) {X : Herm 
 #check @ContDiff
 #check @hasDerivAt_integral_of_dominated_loc_of_deriv_le
 
+omit [MeasurableSpace 𝕜] [BorelSpace 𝕜] in
 /-- `lbOp` commutes with congruence (§3.4). -/
 theorem lbOp_comp_congr {f : Herm 𝕜 m → ℝ} (hf : ContDiff ℝ 2 f)
     (g : Matrix.GeneralLinearGroup (Fin m) 𝕜) {X : Herm 𝕜 m} (hX : X ∈ posCone 𝕜 m) :
@@ -479,6 +484,7 @@ theorem lbOp_comp_congr {f : Herm 𝕜 m → ℝ} (hf : ContDiff ℝ 2 f)
       lbOp f (Matrix.selfAdjointConjugate ℝ (g : Matrix (Fin m) (Fin m) 𝕜) X) := by
   sorry
 
+omit [MeasurableSpace 𝕜] [BorelSpace 𝕜] in
 /-- `Δ_κ` is an eigenfunction of `lbOp` on the cone (§3.4). -/
 theorem lbOp_minorPower {κ : Fin m → ℕ} (hκ : Antitone κ) {X : Herm 𝕜 m}
     (hX : X ∈ posCone 𝕜 m) :
@@ -491,6 +497,7 @@ theorem lbOp_sphericalPoly {κ : Fin m → ℕ} (hκ : Antitone κ) {X : Herm �
     lbOp (sphericalPoly κ) X = lbEigenvalue (theta 𝕜) κ * sphericalPoly κ X := by
   sorry
 
+omit [MeasurableSpace 𝕜] [BorelSpace 𝕜] in
 /-- The radial part of `lbOp` at diagonal matrices with distinct positive entries (§3.4). -/
 theorem lbOp_selfAdjointDiagonal {f : Herm 𝕜 m → ℝ} (hf : ContDiff ℝ 2 f)
     (hK : IsKInvariant f) {p : MvPolynomial (Fin m) ℝ}

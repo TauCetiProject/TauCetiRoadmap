@@ -132,10 +132,6 @@ The layers are in build order: each layer needs only earlier layers and the supp
   polynomials obtained by solving the conditions of `IsJackPoly`; approximate values come from
   quadrature or from Monte Carlo sampling of Haar, Wishart or matrix beta laws, as each Check
   says.
-- **Checks.** Exact values are computed symbolically from the definitions, with the Jack
-  polynomials obtained by solving the conditions of `IsJackPoly`; approximate values come from
-  quadrature or from Monte Carlo sampling of Haar, Wishart or matrix beta laws, as each Check
-  says.
 - **Coverage.** `Suggested.lean` states the headlines that carry a Lean name, each with every
   conclusion attached to it here; it is not an exhaustive acceptance test, and the corollaries
   stated in prose are targets of the same standing.
@@ -219,9 +215,9 @@ continuous compactly supported bi-`K`-invariant function `g ↦ f(g gᴴ)` on `G
 convolution on `G` pushes forward to `radialConvolution` (Faraut–Korányi, §XIV.4, p. 308, for the
 convolution on the cone). The pushforward uses the invariance of `invMeasure` under congruence.
 Mathlib gives `GL(m, 𝕜)` its topological group structure, and its instance for the units of a
-locally compact `T₁` monoid with continuous multiplication gives local compactness once the
-matrices carry the local compactness of `Fin m → Fin m → 𝕜`, which the type synonym `Matrix`
-does not inherit automatically and which is transferred in one line. The route equips
+locally compact `T₁` monoid with continuous multiplication gives local compactness from Tau Ceti's
+instance for the local compactness of matrices over a locally compact field
+(`TauCeti/Topology/Instances/Matrix.lean`). The route equips
 `GL(m, 𝕜)` with the Borel σ-algebra of this topology, and proves that it is unimodular, as
 SpecialFunctionsGroupModels §5.1 requires: left and right multiplication by `g` on the `m × m`
 matrices over `𝕜` both have Jacobian `|det g|^(d m)`, so `|det g|^(−d m)` times Lebesgue measure
@@ -229,7 +225,8 @@ on the open set of invertible matrices is a left and right Haar measure.
 
 *Needs:* SpecialFunctionsGroupModels §5.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §2.2
 (invariance of `invMeasure` under congruence and inversion); Mathlib `Matrix.GeneralLinearGroup`,
-`MeasureTheory.Measure.haar`, `CFC.sqrt`.
+`MeasureTheory.Measure.haar`, `CFC.sqrt`; Tau Ceti `TauCeti/Topology/Instances/Matrix.lean` (local
+compactness of matrices).
 
 **Checks.**
 - `m = 1`: `radialConvolution` is the Mellin convolution `∫ f(y) g(x/y) dy/y`, commutative by
@@ -764,7 +761,7 @@ At `Y = I` and `S = I` this is the matrix form of the Laplace integral of JackIn
 `Γ(z + 1) = z Γ(z)`). Integrability: `|C_κ(X^(1/2) Y X^(1/2))| ≤ C_κ(I) ‖Y‖^|κ| (tr X)^|κ|` and the
 gamma integral at `a + |κ|`.
 
-*Needs:* 1.1, 4.4, 5.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §§2.2, 3.1 (invariance of
+*Needs:* 1.1, 3.3, 4.4, 5.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §§2.2, 3.1 (invariance of
 `invMeasure`; the gamma integral with vector exponents and its integrability criterion); Mathlib
 `Matrix.charpoly_mul_comm`, `Complex.Gamma_add_one`.
 
@@ -831,23 +828,53 @@ integrability); Mathlib `Complex.Gamma_add_one`.
 At `α = 1` both hooks coincide, `β_κμ = H_κ/H_μ`, and the rule is Tau Ceti's Schur branching
 over interlacing shapes; at `α = 2` it is the branching rule of the real zonal polynomials.
 
-*Proof route.* Forrester's proof. Pieri formula: `e_r P_μ` is a combination of the `P_λ` with
-`λ/μ` a vertical strip, by the leading-term argument of Forrester's Proposition 12.8.5,
-pp. 585–586, and the coefficients are found by evaluating at the vanishing points of the
-interpolation (shifted) Jack polynomials, `(12.197)`–`(12.200)`, pp. 587–588. Dual Cauchy
-expansion: the operator identity of Forrester's Proposition 12.8.1, p. 584, shows that
-`ω_α P_κ^(α)` is an eigenfunction of the Jack operator at parameter `1/α`, hence a multiple of
-`P_κ′^(1/α)` by 4.1's uniqueness. Branching: expand `∏_(k,l)(1 + xₖ yₗ)` once by the dual Cauchy
-expansion in `m + 1` variables and once as `∏ₗ (1 + x_(m+1) yₗ)` times the expansion in `m`
-variables, apply the Pieri formula in the `y` variables at parameter `1/α`, and compare the
-coefficients of `P_κ′(y) P_μ(x₁, …, x_m)` (Forrester, (12.203)–(12.204), p. 588); this gives
-`ψ_κ/μ = ψ′_κ′/μ′(1/α)`, and the `J` normalization gives Koev and Edelman's form. The one-box
-case `r = 1` of the Pieri formula is JackIntegralTransforms §1.1a, a Check of the closed form.
-`verticalStrips` is the row-length form of the vertical strips of Tau Ceti's Young diagrams
-(`TauCeti/Combinatorics/Young/VerticalStrip.lean`), which the route does not need.
+*Proof route.* The Pieri formula and the dual Cauchy expansion are the Jack limits of
+statements about Macdonald polynomials, taken in the degreewise formal limit of
+MacdonaldPolynomials §3.2 (`q = exp(αh)`, `t = exp(h)`, `h → 0`), in which every coefficient of
+`P_λ(q, t)` tends to the coefficient of `P_λ^(α)`; the same limit with `h` replaced by `αh` and the
+roles of `q` and `t` exchanged sends `P_λ(t, q)` to `P_λ^(1/α)`. The statements are first proved
+for symmetric functions and then restricted to `m` variables, where `P_λ` vanishes when
+`ℓ(λ) > m` and is the polynomial of `IsJackPoly` otherwise (4.1).
 
-*Needs:* 4.1; MacdonaldPolynomials §3.1 (the Jack basis); JackIntegralTransforms §1.1a (the
-one-box Pieri formula, for comparison).
+Pieri formula: the `q, t` Pieri formula of DoubleAffineHeckeAlgebras §3.2 writes `e_r P_μ(q, t)` as
+the sum over the vertical `r`-strips `λ/μ` of `ψ′_λ/μ(q, t) P_λ(q, t)`, with `ψ′_λ/μ` the product
+of `b_λ(s)/b_μ(s)` over the boxes `s` in the columns but not the rows of `λ/μ` and
+`b_λ(s) = (1 − q^a t^(l+1))/(1 − q^(a+1) t^l)`. In the limit `e_r` is unchanged and `b_λ(s)` tends
+to the ratio `(α a + l + 1)/(α(a + 1) + l)` of the lower and the upper hook, so `ψ′_λ/μ` tends to
+`pieriCoeff α λ μ`, the coefficient of Forrester's Proposition 12.8.6.
+
+Dual Cauchy expansion: let `ω_α` be the ring automorphism of the symmetric functions over `ℚ(α)`
+with `ω_α p_r = (−1)^(r−1) α p_r` (on degree `k` it is `(−1)^k` times Forrester's `ω_(−α)`,
+(12.181), p. 583); it is the limit of the involution
+`ω_(q,t) p_r = (−1)^(r−1) (1 − q^r)/(1 − t^r) p_r` of MacdonaldPolynomials §2.1. Put
+`Q_λ^(α) = (c_λ/c′_λ) P_λ^(α)`, the limit of `Q_λ(q, t) = b_λ P_λ(q, t)` with
+`b_λ = ∏_(s∈λ) b_λ(s)` (DoubleAffineHeckeAlgebras §3.2). The identity
+`ω_(q,t) P_λ(q, t) = Q_λ′(t, q)` of MacdonaldPolynomials §2.1 tends to
+`ω_α P_λ^(α) = (c′_λ/c_λ) P_λ′^(1/α)`, since `b_λ′(t, q)` tends to `c′_λ(α)/c_λ(α)` (arm and leg
+exchange under conjugation); hence `ω_α Q_λ^(α) = P_λ′^(1/α)`. The Cauchy kernel identity
+`Σ_λ P_λ(x) Q_λ(y) = exp(Σ_r ((1 − t^r)/(1 − q^r)) p_r(x) p_r(y)/r)` of MacdonaldPolynomials
+§2.1 tends to `Σ_λ P_λ^(α)(x) Q_λ^(α)(y) = exp(Σ_r p_r(x) p_r(y)/(r α))`, the identity whose
+finite-variable form is JackIntegralTransforms §1.2. Applying `ω_α` in the `y` variables gives
+`Σ_λ P_λ^(α)(x) P_λ′^(1/α)(y) = exp(Σ_r (−1)^(r−1) p_r(x) p_r(y)/r) = ∏ (1 + xₖ yₗ)`, and
+restricting to `m` and `n` variables keeps the `κ` with `ℓ(κ) ≤ m` and `ℓ(κ′) ≤ n`.
+
+The route differs from Forrester's for these two statements: he finds the Pieri coefficients from
+interpolation Jack polynomials, (12.197)–(12.200), and the action of `ω_(−α)` from an
+eigen-equation, Propositions 12.8.1–12.8.2, pp. 584–585.
+
+Branching: expand `∏_(k,l)(1 + xₖ yₗ)` once by the dual Cauchy expansion in `m + 1` variables and
+once as `∏ₗ (1 + x_(m+1) yₗ)` times the expansion in `m` variables, apply the Pieri formula in
+the `y` variables at parameter `1/α`, and compare the coefficients of `P_κ′(y) P_μ(x₁, …, x_m)`
+(Forrester, (12.203)–(12.204), p. 588); this gives `ψ_κ/μ = ψ′_κ′/μ′(1/α)`, and the `J`
+normalization gives Koev and Edelman's form.
+
+*Needs:* 4.1; MacdonaldPolynomials §§2.1, 3.1, 3.2 (the involution `ω_(q,t)`, the Cauchy kernel,
+the Jack basis and its degeneration); DoubleAffineHeckeAlgebras §3.2 (the `q, t` Pieri formula
+and the scalar `b_λ`); JackIntegralTransforms §1.1a (the hook products `c_λ`, `c′_λ`).
+
+The one-box case `r = 1` of the Pieri formula is JackIntegralTransforms §1.1a, a Check of the
+closed form. `verticalStrips` is the row-length form of the vertical strips of Tau Ceti's Young
+diagrams (`TauCeti/Combinatorics/Young/VerticalStrip.lean`), which the route does not need.
 
 **Checks.**
 - `κ = (2)`, `m + 1 = 2`: `β = α + 1, 2, 1` at `μ = (0), (1), (2)`, and
@@ -878,9 +905,14 @@ one-box Pieri formula, for comparison).
   `μ ∈ interlacing κ`, with `c_κμ = zonalBranchCoeff α κ μ`.
 
 With `K`-invariance this evaluates `C_κ` at every self-adjoint matrix from its eigenvalues by
-recursion on the number of variables; Koev and Edelman's update of `β_κμ` along a chain of
-partitions (Lemma 3.2, p. 838) makes the recursion cost linear in the number of terms, stated in
-prose.
+recursion on the number of variables. Stated in prose, as a corollary of the definition of
+`branchCoeff`: for `κ/μ` and `κ/ν` horizontal strips, `ν` obtained from `μ` by removing the last
+box of row `k` and `κᵣ = μᵣ` for `r < k`, the ratio `β_κν/β_κμ` is the explicit product over
+`r ≤ k` of factors in `α`, `κᵣ` and `μᵣ` of Koev and Edelman's Lemma 3.2, (3.10), p. 838, so that
+the coefficients along a chain of partitions are updated one box at a time. Its route is theirs:
+in the quotient of the two products (3.9) of `branchCoeff` every hook cancels except those of the
+boxes in row `k` and in the column of the removed box. The cost of the resulting algorithm is
+outside this roadmap.
 
 *Proof route.* 6.1 with `C_κ = α^|κ| |κ|!/(c_κ c′_κ) J_κ`, from 4.1 and `J = c P`.
 
@@ -904,8 +936,10 @@ prose.
 - GaussAndConfluentFunctionsOfMatrixArgument uses the bound (3.3), the Jack identification and
   trace normalization (4.1, 4.2), the binomial series (5.3) and the Laplace and beta integrals
   (5.4, 5.5) for the Gauss and confluent functions of matrix argument.
-- Bessel functions of matrix argument and Hankel transforms, outside this roadmap, use the
-  binomial coefficients (5.2), the Laplace integral (5.4) and the branching evaluation (6.2).
+- BesselFunctionsOfMatrixArgumentAndHankelTransforms uses the spaces `P_κ` (3.1), the bound
+  (3.3), the trace normalization and positivity (4.2), the product arguments (4.4), the averaging
+  identity (5.1), the binomial coefficients and series (5.2, 5.3) and the Laplace integral (5.4)
+  for the Bessel functions of matrix argument, the Hankel transform and the Laguerre polynomials.
 - Matrix-variate distributions and latent roots, outside this roadmap, use the averaging identity
   (5.1), the Laplace integral (5.4) and the positivity and rank criterion (4.2) for noncentral
   Wishart and latent-root laws.
@@ -935,7 +969,12 @@ polynomials, the closed branching coefficients and their zonal form (Layer 6).
 - The construction of `P_λ^(α)` and its degeneration from Macdonald polynomials, the branching
   rules with rational coefficients and the `α = 1` Schur comparison are MacdonaldPolynomials
   §§2.2, 3.1 and 3.2; `IsJackPoly` is a characterization, and 4.1 proves that it has exactly one
-  solution.
+  solution. The involution `ω_(q,t)` and the Cauchy kernel are its §2.1; 6.1 takes their Jack
+  limits.
+- The `q, t` Pieri formula and the scalar `b_λ` of the Macdonald `Q` normalization are
+  [DoubleAffineHeckeAlgebras](../DoubleAffineHeckeAlgebras/README.md) §3.2; the Jack Pieri
+  formula of 6.1 is their limit at `q = exp(αh)`, `t = exp(h)`, and its one-box case is
+  JackIntegralTransforms §1.1a.
 - The real zonal polynomials as spherical functions of the finite Gelfand pair `(S_2n, H_n)` are
   FiniteGelfandPairsAndZonalPolynomials §3.2; here the zonal polynomials are compact averages of
   matrix polynomials.
@@ -993,6 +1032,8 @@ polynomials, the closed branching coefficients and their zonal form (Layer 6).
   carrier (1.2, 3.4, 4.1, 6.2).
 - `Matrix.selfAdjointConjugate` (`TauCeti/LinearAlgebra/Matrix/Hermitian/Congruence.lean`):
   congruence on self-adjoint matrices (3.1, 3.4, and `sqrtConj`).
+- The local-compactness instance for matrices with finitely many rows and columns over a locally
+  compact space (`TauCeti/Topology/Instances/Matrix.lean`): local compactness of `GL(m, 𝕜)` (2.1).
 
 ### From GammaBetaAndLaplaceIntegralsOnMatrixCones
 
@@ -1011,16 +1052,25 @@ polynomials, the closed branching coefficients and their zonal form (Layer 6).
 
 ### From [JackIntegralTransforms](../JackIntegralTransforms/README.md)
 
-- §1.1a: the hook products `c_λ`, `c′_λ`, the value `P_λ(1^n)`, the nonnegativity of the
-  monomial coefficients of `P_λ` and the one-box Pieri formula (4.1, 4.2, 6.1).
+- §1.1a: the hook products `c_λ`, `c′_λ`, the value `P_λ(1^n)` and the nonnegativity of the
+  monomial coefficients of `P_λ` (4.1, 4.2, 6.1); its one-box Pieri formula is compared with 6.1
+  in a remark.
 - §1.2: the normalization `C_λ = u_λ P_λ`, the trace sum `Σ_(|λ|=k) C_λ = p₁^k` and the `₁F₀`
   binomial series with its majorant (4.1, 4.2, 5.3).
 
 ### From [MacdonaldPolynomials](../MacdonaldPolynomials/README.md)
 
+- §2.1: the involution `ω_(q,t)` with `ω_(q,t) P_λ(q, t) = Q_λ′(t, q)` and the Cauchy kernel
+  identity (6.1).
 - §3.1: the Jack polynomials `P_λ^(α)`, `J_λ = c_λ P_λ` and the positive definite α-Hall form
   (4.1, 4.3, 6.1).
-- §3.2: the `α = 1` Schur comparison (remark of 4.1).
+- §3.2: the degeneration `q = exp(αh)`, `t = exp(h)` of the coefficients of `P_λ(q, t)` to those
+  of `P_λ^(α)` (6.1) and the `α = 1` Schur comparison (remark of 4.1).
+
+### From [DoubleAffineHeckeAlgebras](../DoubleAffineHeckeAlgebras/README.md)
+
+- §3.2: the Pieri formula `e_r P_μ = Σ ψ′_λ/μ P_λ` over vertical `r`-strips with
+  `ψ′_λ/μ = ∏ b_λ(s)/b_μ(s)`, and the scalar `b_λ = ∏_(s∈λ) b_λ(s)` with `Q_λ = b_λ P_λ` (6.1).
 
 ### From [FiniteGelfandPairsAndZonalPolynomials](../FiniteGelfandPairsAndZonalPolynomials/README.md)
 
@@ -1050,9 +1100,9 @@ polynomials, the closed branching coefficients and their zonal form (Layer 6).
   generality (Faraut–Korányi, Chapter XI).
 - The cost analysis of the evaluation algorithms of Koev and Edelman (Algorithms 4.1 and 4.2 and
   §5), which needs a cost model.
-- The Laurent expansions, generalized Laguerre polynomials and Hankel transforms of
-  Faraut–Korányi, Chapters XII and XV; the Laguerre and Hankel theory belongs with Bessel
-  functions of matrix argument, outside this roadmap.
+- The Laurent expansions of Faraut–Korányi, §XII.3. The generalized Laguerre polynomials and the
+  Hankel transform of its §XV.4 are BesselFunctionsOfMatrixArgumentAndHankelTransforms (its
+  Layers 4 and 5).
 
 ## Prior formalization
 
