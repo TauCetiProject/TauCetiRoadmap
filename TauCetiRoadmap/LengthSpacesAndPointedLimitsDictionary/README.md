@@ -819,7 +819,10 @@ from `U` to `TM` (ABB, Definition 3.2 (i)–(ii)). The definitions of 5.2 and 5.
 model; every statement of 5.2–5.4 takes `M` of finite dimension and `U` of finite rank, as ABB do.
 Its horizontal fields (`SubRiemannianStructure.horizontalFields`) are the `f ∘ σ` for smooth
 sections `σ` of `U`; it is bracket-generating when they are (5.1), and `M` with it is a
-sub-Riemannian manifold when moreover `M` is connected (ABB, Definition 3.2 (iii)). The
+sub-Riemannian manifold when moreover `M` is connected, Hausdorff, boundaryless and of finite
+dimension and `U` is of finite rank (ABB, Definition 3.2 and the paragraph after it). Mathlib's
+manifolds need be neither Hausdorff nor boundaryless, and on the line with two origins `d_CC` is not
+a metric (5.3, Checks). The
 distribution is `D_q = f(U_q)`, whose rank may vary with `q` and is at most `min(rank U, dim M)`
 (ABB, Definition 3.3, (3.4)). The norm
 of `v ∈ D_q` is the least `|u|` with `f(q, u) = v`, attained at a unique `u` and induced by an inner
@@ -851,9 +854,10 @@ control (ABB, Definitions 3.11 and 3.14, with Lemma 3.12). The Carnot–Carathé
 `d_CC(x, y) ∈ [0, ∞]` (`SubRiemannianStructure.ccEDist`) is the infimum of the lengths of
 admissible curves from `x` to `y`, equivalently of `∫ |u(t)| dt` over admissible pairs `(γ, u)`, and
 is defined for every structure, bracket-generating or not (ABB, Definition 3.30 and §3.2.2).
-*Needs:* 5.2; 2.1 (third API bullet); Mathlib `LipschitzOnWith`, `extChartAt`, `HasMFDerivWithinAt`,
-`MeasureTheory.AEStronglyMeasurable`, `MeasureTheory.lintegral`, `AbsolutelyContinuousOnInterval`,
-`T2Space`; for the first Check only, 2.2 and Completed/HopfRinow Layer 0.
+*Needs:* 5.2; 2.1, for the third API bullet only; Mathlib `LipschitzOnWith`, `extChartAt`,
+`HasMFDerivWithinAt`, `MeasureTheory.AEStronglyMeasurable`, `MeasureTheory.lintegral`,
+`AbsolutelyContinuousOnInterval`, `T2Space`; for the first Check only, 2.2 and Completed/HopfRinow
+Layer 0.
 
 API, proved here unless cited:
 
