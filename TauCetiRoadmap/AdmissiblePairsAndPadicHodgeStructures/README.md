@@ -1922,7 +1922,7 @@ The consuming constructions use this interface as follows. Layer 12 §12.4: Unif
 
 **Acceptance.** The frame cover is a pro-étale torsor; this construction makes no general rigid representability assertion.
 
-*Needs:* §12.1; §1.5; §9.2; §4.5; HodgeTateAndCanonicalSubgroups §5.1; AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation; IgusaVarietiesAndTorsionConcentration Layer 1 (gap:ordinary-katz-igusa-monodromy).
+*Needs:* §12.1; §1.5; §9.2; §4.5; HodgeTateAndCanonicalSubgroups §5.1; AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation.
 
 ### 12.3 Katz–Igusa obstruction
 
@@ -1930,7 +1930,7 @@ On the ordinary locus of a connected finite-level modular curve without p-level,
 
 (HKII, arXiv v2, §10.1, p. 64; HKII line 2882).
 
-Import the ordinary elliptic formal tower and generic fibre from HodgeTateAndCanonicalSubgroups §5.1, and full finite-level unit monodromy from AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation. Compactness gives surjective Z_p× monodromy. Use the comparison requested from IgusaVarietiesAndTorsionConcentration (gap:ordinary-katz-igusa-monodromy) to identify its integral frames with the unit-root crystalline trivialization in the matching covariant or dual Tate normalization; extension of structure group then gives the full rational cover. Suppose the rational cover were the pushout, along a homomorphism Γ → Q_p×, of a rigid de Jong covering T → S with group Γ. Then T is a disjoint union of finite étale pieces over some neighbourhood of the point of S above the generic point of the ordinary special fibre, and that neighbourhood contains the tube W over the ordinary special fibre minus finitely many closed points. Over a connected piece above W, of some degree d, the rational cover is trivial, and so is the tower I, because a section over a connected base lies in one valuation component; hence every finite level has monodromy of order at most d over W. But over the formal open with generic fibre W, the level-m formal model has special fibre a dense open of a connected Igusa curve, so that level stays connected over W, with monodromy (Z/p^m)× of order p^(m−1)·(p−1), unbounded in m. The obstruction is local finite type, not merely failure of quasicompactness.
+Import the ordinary elliptic formal tower and generic fibre from HodgeTateAndCanonicalSubgroups §5.1, and full finite-level unit monodromy from AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation. Compactness gives surjective Z_p× monodromy. The comparison with §12.2 is proved here. At F=Q the dual canonical subgroups H_m^∨=E[p^m]/H_m of §5.1, the étale quotients of the p-torsion, form a rank-one Z_p-local system Λ on S whose frame torsor Isom(Z_p,Λ) is I. S and Λ are base changes of their analogues over a finite extension of Q_p, over which every classical fibre of V=Λ[1/p] is the rational Tate module of the étale quotient of the p-divisible group of an elliptic curve with good ordinary reduction, hence unramified, de Rham and of Hodge–Tate weight zero; Liu–Zhu rigidity then makes V de Rham with trivial Hodge filtration (LiuZhu, Theorem 1.3, p. 2, and Theorem 3.9(iii)–(iv), pp. 24–25), and pullback to S keeps this (§12.1). So M0, the associated lattice of the trivial filtration, is the étale lattice V⊗B_dR+ (PadicHodgeTheory §§7.1–7.2), E_dR is the slope-zero line bundle V⊗O with b=1 and G_b(Q_p)=Q_p×, and by the slope-zero equivalence of VectorBundlesAndIsocrystals §6.1 the crystalline-frame torsor is Isom(Q_p,V)=I ×_(Z_p×) Q_p×, with integral frame reduction I. Suppose the rational cover were the pushout, along a homomorphism Γ → Q_p×, of a rigid de Jong covering T → S with group Γ. Then T is a disjoint union of finite étale pieces over some neighbourhood of the point of S above the generic point of the ordinary special fibre, and that neighbourhood contains the tube W over the ordinary special fibre minus finitely many closed points. Over a connected piece above W, of some degree d, the rational cover is trivial, and so is the tower I, because a section over a connected base lies in one valuation component; hence every finite level has monodromy of order at most d over W. But over the formal open with generic fibre W, the level-m formal model has special fibre a dense open of a connected Igusa curve, so that level stays connected over W, with monodromy (Z/p^m)× of order p^(m−1)·(p−1), unbounded in m. The obstruction is local finite type, not merely failure of quasicompactness.
 
 **Checks.**
 
@@ -1940,7 +1940,7 @@ Import the ordinary elliptic formal tower and generic fibre from HodgeTateAndCan
 
 **Acceptance.** The infinite monodromy obstructs the stated rigid de Jong refinement; rational extension of frames preserves that obstruction in each valuation component.
 
-*Needs:* §12.2; HodgeTateAndCanonicalSubgroups §5.1; AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation; IgusaVarietiesAndTorsionConcentration Layer 1 (gap:ordinary-katz-igusa-monodromy).
+*Needs:* §12.2; §12.1; HodgeTateAndCanonicalSubgroups §5.1; AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation; PadicHodgeTheory §§7.1–7.2; VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
 
 ### 12.4 Conditional basic Hodge-type application
 
@@ -1974,7 +1974,7 @@ Apply the supplied Čerednik–Drinfeld theorem separately to each factor, track
 
 ### Examples
 
-For a variation the original graded de Rham local system can have nontrivial étale monodromy. M0 is formed from its associated flat bundle after forgetting the filtration. If the resulting bundle has fixed basic class b, its crystalline-frame cover is a G_b(Q_p)-torsor, and the original K-frame data gives the K-level period map. This is a frame construction; it makes no general potential-unramifiedness assertion. Using the ordinary tower from HodgeTateAndCanonicalSubgroups §5.1, the full unit monodromy from AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation, and their crystalline-frame comparison requested from IgusaVarietiesAndTorsionConcentration (gap:ordinary-katz-igusa-monodromy), the tower on the ordinary modular locus has infinite Z_p× monodromy and gives the obstruction to a rigid analytic de Jong refinement described in HK II §10.1, pp. 63–64.
+For a variation the original graded de Rham local system can have nontrivial étale monodromy. M0 is formed from its associated flat bundle after forgetting the filtration. If the resulting bundle has fixed basic class b, its crystalline-frame cover is a G_b(Q_p)-torsor, and the original K-frame data gives the K-level period map. This is a frame construction; it makes no general potential-unramifiedness assertion. Using the ordinary tower from HodgeTateAndCanonicalSubgroups §5.1, the full unit monodromy from AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation, and their crystalline-frame comparison in §12.3, the tower on the ordinary modular locus has infinite Z_p× monodromy and gives the obstruction to a rigid analytic de Jong refinement described in HK II §10.1, pp. 63–64.
 
 For a quaternion algebra D/Q split at infinity and ramified at p, its inner form B is ramified at infinity, split at p, and ramified at exactly the same finite places as D away from p. A chosen product component of the associated Shimura curves has a Čerednik–Drinfeld presentation Ω^n/Γ with the actual arithmetic component stabilizers. After base change to C, the local Drinfeld product, its two period maps and the global infinite tower are compared through this quotient. In a general Hodge-type basic locus the analogous step is conditional on the explicit basic uniformization contract, including the diagonal arithmetic quotient. Local special points concern the Q_p-structure of the p-divisible group and need not be global motivic CM points. (HK II §10.1–§10.2, pp. 64–66; HKII line 2892)
 
@@ -1985,12 +1985,13 @@ For a quaternion algebra D/Q split at infinity and ramified at p, its inner form
 - PadicHodgeTheory §7.1.
 - PadicHodgeTheory §7.1, lattice-position uniqueness.
 - PadicHodgeTheory §7.4.
+- PadicHodgeTheory §7.2.
 - Layer 1.
 - Layer 9.
 - Layer 6.
 - HodgeTateAndCanonicalSubgroups §5.1.
 - AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation.
-- IgusaVarietiesAndTorsionConcentration Layer 1 (gap:ordinary-katz-igusa-monodromy).
+- VectorBundlesAndIsocrystals §6.1, Slope-zero bundles and E-local systems.
 - Layer 11.
 - PerfectoidShimuraVarieties §2.2.
 - PerfectoidShimuraVarieties §§3.1 and 3.5.
@@ -2137,9 +2138,9 @@ What AInfCohomology must provide (gap:rational-rigidified-bkf-modifications): Su
 
 ### From TauCetiRoadmap.PadicHodgeTheory
 
-Use §5.5’s perfect-residue period functors and tensor-torsor interpretation, §7.1’s associated-lattice functor, lattice-position uniqueness and horizontal full faithfulness, §7.4’s smooth rigid/diamond coefficient equivalence and §§2.2–2.3’s structural-period pushforwards. The finite-Q_p Liu–Zhu theorem does not establish the arbitrary-field criterion below.
+Use §5.5’s perfect-residue period functors and tensor-torsor interpretation, §7.1’s associated-lattice functor, lattice-position uniqueness and horizontal full faithfulness, §7.2’s de Rham lisse sheaves, §7.4’s smooth rigid/diamond coefficient equivalence and §§2.2–2.3’s structural-period pushforwards. The finite-Q_p Liu–Zhu theorem does not establish the arbitrary-field criterion below.
 
-Consumed sections: PadicHodgeTheory §5.5; PadicHodgeTheory §7.1; PadicHodgeTheory §7.1, lattice-position uniqueness; PadicHodgeTheory §7.4; PadicHodgeTheory §§2.2–2.3; PadicHodgeTheory §§7.1 and 7.4.
+Consumed sections: PadicHodgeTheory §5.5; PadicHodgeTheory §7.1; PadicHodgeTheory §7.1, lattice-position uniqueness; PadicHodgeTheory §7.4; PadicHodgeTheory §§2.2–2.3; PadicHodgeTheory §§7.1 and 7.4; PadicHodgeTheory §§7.1–7.2.
 
 What PadicHodgeTheory must provide (gap:strict-field-serre-openness): Prove Serre openness for every Hodge–Tate representation over a strict p-adic field in its connected algebraic envelope, with the hypotheses of HKI Corollary 5.5.3.
 
@@ -2182,14 +2183,6 @@ Consumed sections: DiamondSixOperations §S2.4; DiamondSixOperations §S3.2; Dia
 Use §12.5’s Gross–Hopkins and Hodge–Tate period morphisms and §12.11’s basic infinite-level EL duality, with its group-action and inverse-transpose conventions for the classical Lubin–Tate/Drinfeld comparison.
 
 Consumed sections: EndoscopicTransferAndUnitaryTraceComparison §12.11; EndoscopicTransferAndUnitaryTraceComparison §12.5.
-
-### From TauCetiRoadmap.IgusaVarietiesAndTorsionConcentration
-
-Layer 1 (§§1.1 and 1.6) supplies Igusa moduli and their group actions. Import the ordinary elliptic tower and its finite étale formal models from HodgeTateAndCanonicalSubgroups §5.1, and full finite-level unit monodromy from AlgebraicModularFormsAndSerreWeights §3.5, The Igusa interpretation. The remaining extension compares these supplied objects with crystalline frames.
-
-Consumed sections: IgusaVarietiesAndTorsionConcentration Layer 1.
-
-What IgusaVarietiesAndTorsionConcentration must provide (gap:ordinary-katz-igusa-monodromy): Compare the supplied ordinary elliptic Igusa tower and its full unit monodromy with the integral frame reduction of the rational crystalline-frame torsor, preserving the unit-root crystalline trivialization, Tate normalization and special/generic-fibre transition.
 
 ### From TauCetiRoadmap.PerfectoidShimuraVarieties
 
