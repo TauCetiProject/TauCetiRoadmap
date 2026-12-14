@@ -31,10 +31,10 @@ them: `Real.airyAi_pos` (`TauCeti/Analysis/SpecialFunctions/Airy/Recessive.lean`
 (`Airy/Equation.lean`); `TauCeti.airyAi_eq_ray_integral` (`Airy/RayIntegral.lean`);
 `Real.airyModulus`, `Real.airyDerivModulus`, `Real.hasDerivAt_airyModulus`, `Real.airyPhase`,
 `TauCeti.airy_modulus_phase_deriv` (`Airy/ModulusPhase.lean`);
-`TauCeti.exists_liouvilleGreen_left`, `TauCeti.exists_liouvilleGreen_right`
-(`TauCeti/Analysis/ODE/Liouville/Interval.lean`),
 `TauCeti.exists_liouvilleGreen_isEquivalent_atTop`,
-`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop` (`ODE/Liouville/Recessive.lean`);
+`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop`, `TauCeti.tendsto_div_liouvilleGreen_atTop`
+(`TauCeti/Analysis/ODE/Liouville/Recessive.lean`; used in Layer 6 only to the right of the
+turning point, where `f > 0`);
 `TauCeti.exists_cubic_normal_form` (`TauCeti/Analysis/Complex/CubicNormalForm.lean`);
 `TauCeti.exists_volterra_solution` (`TauCeti/Analysis/Asymptotics/Volterra.lean`), whose name
 the weighted Volterra headlines of §3.1 avoid; `TauCeti.wronskian_eq_of_hasDerivAt`

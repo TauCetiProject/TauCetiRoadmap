@@ -575,15 +575,33 @@ over `(a, b)` is finite (Olver, Ch. 13, §7.1, conditions (i)–(iii), (7.06)–
   `v = −(1 + η) f^{−1/4} exp(∫_{x₀}^x f^{1/2}) (1 + o(1))` at the right end with
   `|η| ≤ 2^{1/2} σ(𝒱_{a,b}(H))` (Olver, Ch. 13, §7.3, (7.15)–(7.16), p. 493).
 
-*Proof route (6.1–6.2).* Apply 3.2 with `u = 1` and compare with the Liouville–Green forms at
-the ends (`TauCeti.exists_liouvilleGreen_left`, `TauCeti.exists_liouvilleGreen_right`, with
-`TauCeti.exists_liouvilleGreen_isEquivalent_atTop` and
-`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop` for the recessive solution at the right end)
-through the asymptotic forms of `Ai` and `Bi` at
-`±∞` (SpecialFunctionsAiry §§3.2–3.4) and the limits of `ζ`; the bounds on `α`, `δ`, `η` come
-from the bounds of 3.2 at the ends and 1.3 (Olver, Ch. 13, §§7.2–7.3, pp. 492–494). The direction
-matters: 6.1 says nothing about a solution specified at the left end (Olver, Ch. 13, §7.4,
-p. 494).
+*Proof route (6.1–6.2).* Apply 3.2 with `u = 1`. The two ends are treated differently, because
+`f > 0` only on `(x₀, b)`.
+
+At the right end, on `(x₀, b)`, Tau Ceti's Liouville–Green theory applies. For 6.1, the solution
+`2 π^{1/2} (dζ/dx)^{−1/2} (Ai(ζ) + ε₂)` of 3.2 is `∼ f^{−1/4} exp(−∫_{x₀}^x f^{1/2})` there, by the
+form of `Ai` at `+∞` (SpecialFunctionsAiry §3.2), `ζ (dζ/dx)² = f` and `𝒱_{x,b}(H) → 0`; so it is
+`w` on `(x₀, b)` by `TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop`, and on `(a, b)` by
+uniqueness for the linear equation (`TauCeti.exists_liouvilleGreen_isEquivalent_atTop` shows that
+the hypothesis on `w` is met by some solution). For 6.2, `TauCeti.tendsto_div_liouvilleGreen_atTop`
+gives that `v/(f^{−1/4} exp(∫_{x₀}^x f^{1/2}))` has a limit at the right end, which defines `η`.
+
+At the left end, where `f < 0`, the Wronskian coefficients replace the Liouville–Green theorem. In
+the variable `ζ`, for a solution `W` of `d²W/dζ² = (ζ + ψ) W` put `p = π 𝒲{W, Bi}` and
+`q = π 𝒲{Ai, W}`; by `𝒲{Ai, Bi} = 1/π` (`Real.wronskian_airyAi_airyBi`), `W = p Ai + q Bi`,
+`W′ = p Ai′ + q Bi′`, `p′ = −π ψ W Bi` and `q′ = π ψ W Ai`, and `𝒲{W₁, W₂} = (p₁ q₂ − q₁ p₂)/π`, so
+that a solution is determined by the limits of `p`, `q`. For `W = Ai + ε₂` from 3.2, on `ζ ≤ c`,
+where `E = 1`, `|W| ≤ (1 + σ) M` and `|Ai|, |Bi| ≤ M`, so 1.3 gives
+`|p′|, |q′| ≤ (1 + σ) λ |ψ| |ζ|^{−1/2}`, which is integrable at the left end because `𝒱(H)` is
+finite. Hence `p → p_∞`, `q → q_∞`, `W = p_∞ Ai + q_∞ Bi + o(M)`, and the oscillatory forms of `Ai`,
+`Bi` at `−∞` (SpecialFunctionsAiry §3.4) give 6.1 with `1 + α = (p_∞² + q_∞²)^{1/2}` and
+`tan δ = q_∞/p_∞`. Since `ε₂ = (p − 1) Ai + q Bi` and `|ε₂| ≤ σ M`, `(p_∞ − 1)² + q_∞² ≤ σ²`, whence
+`|α| ≤ σ`, `|sin δ| ≤ σ` and, for `σ ≤ 1`, `2|δ|/π ≤ σ`. For 6.2, the solution `Bi + ε₁` of 3.2 has
+`ε₁ = o(M)` at the left end, since `𝒱_{a,x}(H) → 0`, so the limits of its coefficients, which exist
+by the same bound, are `(0, 1)`, and `v` is `−π^{1/2} (dζ/dx)^{−1/2} (Bi(ζ) + ε₁)`; at the right end
+`env Bi = 2^{1/2} Bi`, and the bound on `ε₁` there gives `|η| ≤ 2^{1/2} σ` (Olver, Ch. 13,
+§§7.2–7.3, pp. 492–494). The direction matters: 6.1 says nothing about a solution specified at the
+left end (Olver, Ch. 13, §7.4, p. 494).
 
 ### 6.3 The large-parameter form
 
@@ -594,9 +612,9 @@ Target in prose: for `w″ = (u² f + g) w` with the same hypotheses, the recess
 applied to `u² f` in place of `f`, whose error-control variation is `𝒱(H)/u`.
 
 *Needs (6.1–6.3):* 1.3, 3.2; SpecialFunctionsAiry §§3.2–3.4; Tau Ceti
-`TauCeti.exists_liouvilleGreen_left`, `TauCeti.exists_liouvilleGreen_right`,
+`Real.wronskian_airyAi_airyBi`, and on `(x₀, b)` only
 `TauCeti.exists_liouvilleGreen_isEquivalent_atTop`,
-`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop`.
+`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop`, `TauCeti.tendsto_div_liouvilleGreen_atTop`.
 
 **Checks.**
 
@@ -610,8 +628,8 @@ applied to `u² f` in place of `f`, whose error-control variation is `𝒱(H)/u`
 
 ### Dependencies
 
-Layers 1, 3; SpecialFunctionsAiry §§3.2–3.4; Tau Ceti's Liouville–Green theorem with its
-recessive solutions.
+Layers 1, 3; SpecialFunctionsAiry §§3.2–3.4; Tau Ceti's real Airy Wronskian and, to the right of
+the turning point, its recessive and dominant Liouville–Green solutions.
 
 ## Layer 7: the Bohr–Sommerfeld rule
 
@@ -804,7 +822,7 @@ No other layer.
 
 ## Scope and ownership
 
-The roadmap is complete when every target below is a theorem of the TauCeti namespace with the
+The roadmap is complete when every target above is a theorem of the TauCeti namespace with the
 hypotheses stated here, every owned definition has the API its Checks name, and every statement
 in `Suggested.lean` is proved.
 
@@ -827,10 +845,10 @@ Owned here:
 - Formalized in Tau Ceti and consumed, not restated (*From Tau Ceti* below): the Airy functions
   `Ai`, `Bi` and their real restrictions, Airy's equation, the Wronskian `1/π`, the ray integral of
   `Ai`, the unweighted modulus and phase functions, the Liouville–Green theorem on an interval with
-  its recessive solutions, the cubic normal form, Volterra integral equations on a half-line and
-  the constancy of the Wronskian. Tau Ceti's Bleistein method for real integrals with a coalescing
-  endpoint (`TauCeti/Analysis/Asymptotics/Bleistein/`) is a different problem from the two saddles
-  of Layer 8.
+  its recessive and dominant solutions, the cubic normal form, Volterra integral equations on a
+  half-line and the constancy of the Wronskian. Tau Ceti's Bleistein method for real integrals
+  with a coalescing endpoint (`TauCeti/Analysis/Asymptotics/Bleistein/`) is a different problem
+  from the two saddles of Layer 8.
 - [AsymptoticExpansions](../AsymptoticExpansions/README.md) owns the Liouville–Green theorem and
   the Liouville transformation (§§11.1–11.4), Volterra integral equations (§10.1), the cubic
   normal form (§7.3) and Bleistein's method for a coalescing endpoint (§§7.1–7.2); the routes
@@ -866,8 +884,8 @@ Owned here:
   `Real.airyAi`, `Real.airyBi`, `Real.airyAi_pos`, `Real.wronskian_airyAi_airyBi`
   (`TauCeti/Analysis/SpecialFunctions/Airy/Real.lean`, imported by `Suggested.lean`, and
   `Recessive.lean`): the Airy functions DLMF 9.4.1, 9.4.3 written through the regularized `₀F₁`,
-  their real restrictions `x ↦ (Ai x).re`, `Ai > 0` on `[0, ∞)` and
-  `Ai Bi′ − Ai′ Bi = 1/π` on `ℝ`. Used throughout; the last two in §1.1.
+  their real restrictions `x ↦ (Ai x).re`, `Ai > 0` on `[0, ∞)` and `Ai Bi′ − Ai′ Bi = 1/π` on `ℝ`.
+  Used throughout; the last two in §1.1, the Wronskian also in Layer 6.
 - `TauCeti.airyAi_ode`, `TauCeti.airyBi_ode`, `TauCeti.wronskian_airyAi_airyBi`
   (`TauCeti/Analysis/SpecialFunctions/Airy/Equation.lean`): Airy's equation `w″ = z w` and
   `𝒲{Ai, Bi} = 1/π` on `ℂ`. Used in §§3.2, 5.2.
@@ -879,15 +897,16 @@ Owned here:
   (`TauCeti/Analysis/SpecialFunctions/Airy/ModulusPhase.lean`): `M = (Ai² + Bi²)^{1/2}`,
   `N = (Ai′² + Bi′²)^{1/2}`, the derivative of `M`, the phase `θ` and `θ′ = −1/(π M²)`. Used in
   §§1.2, 1.4, 4.1–4.2.
-- `TauCeti.exists_liouvilleGreen_left`, `TauCeti.exists_liouvilleGreen_right`,
-  `TauCeti.exists_liouvilleGreen_isEquivalent_atTop` and
-  `TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop`
-  (`TauCeti/Analysis/ODE/Liouville/Interval.lean` and `Recessive.lean`): for `f` positive and
-  `C²` and `g` continuous on an open interval `(a₁, a₂)`, with the error-control function
-  integrable at the relevant end, the solutions `f^{−1/4} e^{±ξ} (1 + ε)` with
-  `|ε|, ½ f^{−1/2} |ε′| ≤ exp(½ V) − 1` (DLMF 2.7.20–2.7.25), the asymptotic equivalence
-  `w₂ ∼ f^{−1/4} e^{−ξ}` at `a₂`, and its uniqueness when `ξ → ∞` at `a₂` and the coefficient of
-  the equation is continuous (DLMF 2.7.26). Used in Layer 6.
+- `TauCeti.exists_liouvilleGreen_isEquivalent_atTop`,
+  `TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop` and
+  `TauCeti.tendsto_div_liouvilleGreen_atTop` (`TauCeti/Analysis/ODE/Liouville/Recessive.lean`):
+  for `f` positive and `C²` and `g` continuous on an open interval `(a₁, a₂)`, with the
+  error-control function integrable at `a₂`, a solution `w₂ ∼ f^{−1/4} e^{−ξ}` at `a₂`
+  (DLMF 2.7.26); its uniqueness when `ξ → ∞` at `a₂` and the coefficient of the equation is
+  continuous; and, for such `w₂` and every solution `w`, the limit of `w/(f^{−1/4} e^{ξ})` at `a₂`,
+  half the Wronskian of `w₂` and `w`. All three carry the hypothesis `f > 0`; they are used in
+  Layer 6 on the interval `(x₀, b)` to the right of the turning point only, and the left end is
+  handled by the Wronskian coefficients of the route of 6.1–6.2.
 - `TauCeti.exists_cubic_normal_form` (`TauCeti/Analysis/Complex/CubicNormalForm.lean`): for `p`
   holomorphic near `(α₀, t₀)` with `∂p/∂t = ∂²p/∂t² = 0 ≠ ∂³p/∂t³` there, holomorphic `ζ`, `η`,
   `w` with `p = w³/3 − ζ w + η` near `(α₀, t₀)` and `∂w/∂t (α₀, t₀) ≠ 0` (DLMF 2.4.18). Used in
@@ -905,8 +924,8 @@ Owned here:
   `C³` change of variable with positive derivative and complex coefficients), consumed in §2.4.
   The cubic normal form (§7.3) and the Liouville–Green theorem with its recessive solutions
   (§§11.1–11.2) are taken from Tau Ceti; their hypotheses are carried: `f` positive and `C²` and
-  `g` continuous on the Liouville–Green intervals, which in Layer 6 are the intervals on either
-  side of the turning point.
+  `g` continuous on the Liouville–Green interval, which in Layer 6 is the interval `(x₀, b)` to
+  the right of the turning point, where `f > 0`.
 - [SpecialFunctionsAiry](../SpecialFunctionsAiry/README.md): Conventions and §5.2 (`negativeZero`,
   local copies; real zeros, their phases and interlacing), §§3.2–3.5 (asymptotic expansions and
   error bounds on the real line, consumed in Layers 1, 6, 7 and 8), §4.2 (the modulus–phase forms
