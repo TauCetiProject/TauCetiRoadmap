@@ -5774,7 +5774,9 @@ and Corollary 12.3.5: when `χ(T,Δ⁺)=1`, H̃¹ is torsion-free of rank one an
 
 **Checks.** For `T⁺=T`, the kernel and local H² term recover the existing canonical-condition comparison. For a rank-four representation with two negative complex-conjugation eigenvectors, `rank(T⁺)=3` gives `χ=1` and `rank(T⁺)=2` gives χ=0. If the local image is `Λ/(X)`, its characteristic factor (X) cannot be silently dropped; if the image is `Λ/(ϖ,X)`, it is pseudo-null and contributes no height-one divisor.
 
-*Needs:* §8.40; §§8.18–8.19, 8.23, 8.30; §4.20(b)'s DVR Kolyvagin bound; SelmerIwasawaCohomology §§2.22a, 2.23a, 2A.8, 3.12 (simple local conditions, base change and Iwasawa duality); ArithmeticGaloisDuality §R02.4.4 (Euler characteristic); PadicMeasuresIwasawaAlgebras §4.6 (characteristic ideals). Source: [KLZ17](#klz17), §§12.3.1–12.3.5. BeilinsonFlach Layer 6 supplies the Rankin–Selberg instances and the arithmetic nonvanishing input; it is a consumer, not a prerequisite.
+*Needs:* §8.40; §§8.18–8.19, 8.23, 8.30; §4.20(b)'s DVR Kolyvagin bound; SelmerIwasawaCohomology §§2.22a, 2.23a, 2A.8, 3.12 (simple local conditions, base change and Iwasawa duality); ArithmeticGaloisDuality §R02.4.4 (Euler characteristic); PadicMeasuresIwasawaAlgebras §4.6 (characteristic ideals). Source: [KLZ17](#klz17), §§12.3.1–12.3.5.
+
+BeilinsonFlach Layer 6 supplies the Rankin–Selberg instances and the arithmetic nonvanishing input; it is a consumer, not a prerequisite.
 
 ### Examples
 
