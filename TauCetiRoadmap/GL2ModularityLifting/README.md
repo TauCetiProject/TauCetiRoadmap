@@ -47,7 +47,6 @@ This layer adds Pan’s odd-involution and trace/deformation comparisons to Inte
 ### 0.1 Determinants, pseudocharacters and field reconstruction
 
 **Odd-involution field descent.** Use the continuous rank-two determinant and trace equivalence of IntegralHeckeAndGaloisDeterminants §0.5, with normalization `T(1)=2` and `D(g)=(T(g)²−T(g²))/2`, including coefficient change, restriction and the Cayley–Hamilton identities. Let Γ be profinite, K a topological field with 2 invertible, T a continuous rank-two pseudocharacter and c an involution with `T(c)=0`. Prove that the semisimple reconstruction of its determinant descends to a continuous representation over K, uniquely up to isomorphism. The projectors `(1±c)/2` split the obstruction; Pan’s formulas for `a(σ),d(σ),x(σ,τ)` give the descent and its coefficient-change compatibility. Apply this to the residue fields and normalization fraction fields in §§10.1–10.4. Without the odd involution use only the supplier’s reconstruction over an algebraic coefficient extension.
-The theorem `odd_involution_descent` in `Suggested.lean` states the field-descent conclusion using Mathlib's `Representation`, `Representation.IsSemisimpleRepresentation`, character and representation isomorphisms. Its hypotheses expand the three rank-two trace identities on the continuous function T, and its conclusion includes continuity of all matrix entries and uniqueness up to isomorphism over K.
 
 Source: Pan §§2.1.1–2.1.6, pp.7–8, and Taylor’s pseudocharacter theorem cited there. Use the supplied generic pseudodeformation functor rather than defining a second representing ring. Apply reconstruction to the residue fields and normalization fraction fields occurring in §§10.1–10.4.
 
@@ -58,6 +57,8 @@ Source: Pan §§2.1.1–2.1.6, pp.7–8, and Taylor’s pseudocharacter theorem 
 - For `diag(1,−1)` at c, `T(c)=0` and `D(c)=−1`. At characteristic two, division by 2 and these idempotents are unavailable, outside this layer’s scope.
 
 *Needs:* IntegralHeckeAndGaloisDeterminants §§0.5, 1.2–1.3; ArithmeticGaloisRepresentations Layer 1; LocalGaloisDeformationRings §F.2.11.
+
+*In Tau Ceti:* `TauCeti.exists_continuous_isSemisimpleRepresentation_character_eq_of_odd_involution` (existence on `K²`, with continuous matrix entries), `Representation.nonempty_equiv_of_character_eq_of_odd_involution` (uniqueness up to isomorphism among two-dimensional semisimple representations).
 
 ### 0.2 Two-block matrix algebras and reducibility ideals
 
