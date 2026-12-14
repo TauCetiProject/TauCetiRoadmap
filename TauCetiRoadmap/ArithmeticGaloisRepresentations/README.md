@@ -91,9 +91,10 @@ are in build order.
 For global constants, §2.7's finite Gauss sums → root-number product formula; with §2.7's
 finite-order globalisation and §2.5a's finite-image comparison these are the arithmetic inputs
 of the downstream Hecke functional-equation constants and higher-rank local constants.
-ReductiveGroupsPartII RG2.5.2 → §2.9's L-parameters. PadicPeriodRings §§7.2–7.3 and
-PadicHodgeTheory §3.1 → §2.10's conditions at the places above `ℓ`; with PadicHodgeTheory §3.3 and
-NoncommutativeAndEquivariantIwasawa §F.6.3 → §5.13a's geometric representations.
+ReductiveGroupsPartII RG2.5.2 → §2.9's L-parameters. PadicPeriodRings §§7.2–7.3 → §2.10's
+conditions at the places above `ℓ`; with NoncommutativeAndEquivariantIwasawa §F.6.3 → §5.13a's
+geometric representations; §§2.10 and 5.13a → the downstream PadicHodgeTheory §3.8's stability of
+these conditions under tensor operations and finite restriction.
 Section 7.12 consumes CFSGBasicProperties T2 after constructing the valid matrix comparison. Section 7.6's Tate
 vanishing uses ClassFieldTheory Layers 5, 10–12 and its own idelic torsion-character extension;
 ArithmeticGaloisDuality consumes that vanishing.
@@ -2313,11 +2314,11 @@ order, commutes with `N'` and is the semisimple part of `ρ(σ) = r(σ) exp(t(σ
 preserved by restriction to `G_{F'}` for finite `F'/F`, at `v ∤ ℓ` because inertia groups shrink
 (§2.2) and at `v | ℓ` because, for finite `L'/L`, the inclusion `L'_0 ⊗_{L_0} D_st,L(V) → D_st,L'(V)`
 is injective by the injectivity of the comparison maps of PadicPeriodRings §7.2, so its dimension
-criterion passes from `L` to `L'`; hence a semistable `ρ` is potentially semistable; and direct sums,
-tensor products, duals and subquotients of semistable (resp. potentially semistable)
-representations are semistable (resp. potentially semistable), by PadicHodgeTheory §3.1's admissible
-tensor category at `v | ℓ` and the stability of unipotent operators under these operations.
-*Needs:* §§1.5, 2.1, 2.2 and 2.4; PadicPeriodRings §§7.2–7.3; PadicHodgeTheory §3.1.
+criterion passes from `L` to `L'`; hence a semistable `ρ` is potentially semistable.
+*Needs:* §§1.5, 2.1, 2.2 and 2.4; PadicPeriodRings §§7.2–7.3.
+
+The stability of semistability and of potential semistability under direct sums, tensor products,
+duals and subquotients is the downstream PadicHodgeTheory §3.8's.
 
 **Potential semistability is local at `ℓ`.** Prove that `ρ` is potentially semistable iff for every
 `v | ℓ` the local restriction `ρ_ι` is semistable on `G_L` for some finite extension `L` of `F_v`
@@ -2381,8 +2382,7 @@ For §2.7: AnalyticNumberTheoryPartII §§5.3g, 5.3h and 5.3j; GlobalNumberField
 9–10; ClassFieldTheory Layers 11–12 for reciprocity; finite-order character globalisation is owned
 in §2.7.
 For §2.9: ReductiveGroupsPartII RG2.5.2's L-group.
-For §2.10: PadicPeriodRings §§7.2–7.3's injective comparison maps and semistability predicate;
-PadicHodgeTheory §3.1's admissible tensor category.
+For §2.10: PadicPeriodRings §§7.2–7.3's injective comparison maps and semistability predicate.
 
 ## Layer 3: Artin and Swan conductors
 
@@ -3808,45 +3808,45 @@ for the topology on `G(E)` induced by a closed immersion `G → GL_n` (any two g
 a morphism of affine schemes being given by polynomials), `ρ` is geometric when `r ∘ ρ` is geometric
 for every finite-dimensional algebraic representation `r : G → GL(W)` over `E`. Prove: the predicate
 depends only on the isomorphism class of `ρ`, for `G`-valued `ρ` only on its `G(E)`-conjugacy class,
-and not on the embeddings at the places above `ℓ`; it is invariant under coefficient extension along
-`E ⊆ E'`; it is preserved by direct sums, tensor products, duals and subquotients, by §2.2's bounds on
-ramification sets and PadicHodgeTheory §3.1's admissible tensor category; it is preserved by
-restriction to `G_{K'}` for finite `K'/K` and detected by it, since `I_{Q'} = I_Q` at the places
-where `K'/K` is unramified (§2.2) and the de Rham functor commutes with finite extensions
-(PadicHodgeTheory §3.3); for `G`-valued `ρ` it suffices that `r ∘ ρ` be geometric for one faithful `r`,
-a closed immersion `G → GL(V_r)`, because every finite-dimensional representation `W` of `G` embeds in
-`O(G)^{dim W}` through the regular representation (ReductiveGroups Layer 1), `O(G)` is a quotient of
-`O(GL(V_r)) = E[x_ij, det⁻¹]`, and each `G`-stable piece `det^{−e} · E[x_ij]_{≤ d}` is a quotient of a
-finite direct sum of the `V_r^{⊗a} ⊗ (V_r^∨)^{⊗b}`, so that `W` is a subquotient of such a sum; in
-particular for `G = GL_n` the `G`-valued notion is the linear one for the standard representation.
-Prove finally that `ρ` is geometric iff its ramification set is finite and it is potentially
-semistable in the sense of §2.10, by NoncommutativeAndEquivariantIwasawa §F.6.3's
+and not on the embeddings at the places above `ℓ`; and it is invariant under coefficient extension
+along `E ⊆ E'`. Prove finally that `ρ` is geometric iff its ramification set is finite and it is
+potentially semistable in the sense of §2.10, by NoncommutativeAndEquivariantIwasawa §F.6.3's
 `deRham_iff_potentiallySemistable` at the places above `ℓ` and §2.10's local criterion.
-*Needs:* §§1.5, 2.1, 2.2 and 2.10; PadicPeriodRings §7.3; PadicHodgeTheory §§3.1 and 3.3;
+*Needs:* §§1.5, 2.1, 2.2, 2.3 and 2.10; PadicPeriodRings §§7.2–7.3;
 NoncommutativeAndEquivariantIwasawa §F.6.3; ReductiveGroups Layer 1.
+
+The stability of the predicate under direct sums, tensor products, duals, subquotients and
+restriction to `G_{K'}` for finite `K'/K`, and the sufficiency of one faithful test representation
+for `G`-valued `ρ`, are the downstream PadicHodgeTheory §3.8's.
 
 **Geometric representations of function fields.** Let `C` be a smooth projective geometrically
 connected curve over `𝔽_q` with function field `K_C`, `ℓ ∤ q`, and `ρ` a continuous representation of
 `G_{K_C}` on a finite-dimensional space over `E` as above, or a continuous `ρ : G_{K_C} → G(E)`.
 Define *GaloisRep.IsGeometricOfCurve* `ρ`: `ρ` is unramified at all but finitely many closed points of
 `C`, that is, it factors through `G_{K_C,U}` for some nonempty open `U ⊆ C`. No condition is imposed
-at any place, `ℓ` being invertible on `C`. Prove the invariance and stability statements of the
-number-field target in this setting; that the predicate is preserved by restriction to `G_{K'}`, and
-detected by it, for a finite separable `K'/K_C`, the function field of a smooth projective curve
+at any place, `ℓ` being invertible on `C`. Prove the invariance statements of the number-field
+target in this setting, and that the predicate is preserved by direct sums, tensor products, duals
+and subquotients; that the predicate is preserved by restriction to `G_{K'}`, and detected by it,
+for a finite separable `K'/K_C`, the function field of a smooth projective curve
 geometrically connected over its constant field `𝔽_{q^a}`; and that for a faithful `r` the
 `G`-valued notion is the linear one for `r ∘ ρ`, a closed immersion being injective on `E`-points.
 *Needs:* §5.13.
 
 **Checks.**
 - `ℚ_ℓ(n)` of `G_K`, `n ∈ ℤ`, is geometric: it is ramified only above `ℓ` (§2.3) and crystalline,
-  hence de Rham, at the places above `ℓ` (PadicHodgeTheory §3.3; PadicPeriodRings §7.3). Every
-  finite-image `ρ` is geometric: its kernel is open, so its ramification set is finite (§2.2), and
-  representations with finite inertia image are de Rham (PadicHodgeTheory §3.3).
+  hence de Rham, at the places above `ℓ`: `D_cris` is spanned by the period `t^{−n}`, `t` being a unit
+  of `B_cris`, so it has dimension one (PadicPeriodRings §§7.2–7.3). Every finite-image `ρ` is
+  geometric: its kernel is open, so its ramification set is finite (§2.2), and `ρ` is trivial on
+  `G_{K'}` for the finite extension `K'` cut out by its kernel, where the trivial
+  representation is semistable at every place (PadicPeriodRings §7.3); so `ρ` is potentially
+  semistable (§2.10) and geometric by the last statement of the number-field target.
 - For odd `ℓ` and `s ∈ ℤ_ℓ ∖ ℤ`, the character `⟨χ_ℓ⟩^s` of `G_ℚ` is unramified outside `ℓ`, factoring
-  through `Gal(ℚ(μ_{ℓ^∞})/ℚ)`, but has no Hodge–Tate periods at `ℓ` (PadicHodgeTheory §3.3), so it
-  is not de Rham and not geometric: finite ramification alone is not the condition.
-- For `G = GL₂` and the non-faithful `r = det`, `ρ = ⟨χ_ℓ⟩^s ⊕ ⟨χ_ℓ⟩^{−s}` has `det ∘ ρ = 1`, which
-  is geometric, while `ρ` is not: a single test representation must be faithful.
+  through `Gal(ℚ(μ_{ℓ^∞})/ℚ)`, but is not de Rham at `ℓ`, so it is not geometric: finite ramification
+  alone is not the condition. A nonzero de Rham period would span a `G_{ℚ_ℓ}`-stable line of `B_dR`,
+  hence be `a·t^i` with `i ∈ ℤ` and `a` algebraic over the completed maximal unramified extension of
+  `ℚ_ℓ` (PadicPeriodRings §7.2), which inertia fixes, so that inertia moves `a` through finitely many
+  conjugates and `⟨χ_ℓ⟩^s χ_ℓ^i` would have finite image on inertia; but its `(ℓ − 1)`-st power is
+  `⟨χ_ℓ⟩^{(ℓ−1)(s+i)}`, of infinite image on inertia since `s + i ≠ 0`.
 - For `K_C = 𝔽_q(t)` and any `u ∈ ℤ_ℓ^×`, the character of `G_{K_C}` through
   `Gal(𝔽̄_q K_C/K_C) ≅ Ẑ` sending the `q`-power Frobenius to `u` is unramified at every closed point of
   `ℙ¹` (§5.13), hence geometric, also for `u` transcendental over `ℚ`, which is no Weil number: the
@@ -3866,9 +3866,9 @@ Layers 1 and 2; `TauCetiRoadmap.Chebotarev` layers 10 and 14;
 `TauCetiRoadmap.RepresentationTheory/SemisimpleAlgebras` layer 2; IntegralHeckeAndGaloisDeterminants
 Layers 0 and 1; EtaleCohomologyFoundations §§F.0.2, F.0.A1; Tau Ceti's Brauer group,
 central simple algebras and Haar probability.
-For §5.13a: PadicPeriodRings §7.3's de Rham predicate; PadicHodgeTheory §§3.1 and 3.3;
+For §5.13a: PadicPeriodRings §§7.2–7.3's stable period lines and de Rham predicate;
 NoncommutativeAndEquivariantIwasawa §F.6.3's `deRham_iff_potentiallySemistable`; ReductiveGroups
-Layer 1's regular and faithful representations.
+Layer 1's algebraic representations and closed immersions into `GL_n`.
 
 ## Layer 6: Tate modules of elliptic curves and abelian varieties
 
@@ -5864,12 +5864,12 @@ Galois action, and endomorphism polynomials. Layer 6 packages these in `Continuo
 arithmetic consequences. Lie-theoretic semisimplicity is a target of §7.6.
 Crystalline and finite-flat conditions on Tate modules and automorphic `ε`-factors belong to their owners.
 The local crystalline, semistable and de Rham predicates are PadicPeriodRings §7.3's, the
-injectivity of their comparison maps its §7.2's, their admissible tensor category and
-finite-extension behaviour PadicHodgeTheory §§3.1 and 3.3's, and the `p`-adic monodromy theorem
-and the period module `D_pst` of a potentially semistable representation
+injectivity of their comparison maps and the stable period lines its §7.2's, and the `p`-adic
+monodromy theorem and the period module `D_pst` of a potentially semistable representation
 NoncommutativeAndEquivariantIwasawa §§F.6.3–F.6.4's; §§2.10 and 5.13a impose them at the places
-above `ℓ`. The L-group is ReductiveGroupsPartII RG2.5.2's; §2.9 owns the ramification conditions on
-L-parameters.
+above `ℓ`, and the downstream PadicHodgeTheory §3.8 proves the stability of these global conditions
+under tensor operations and finite restriction. The L-group is ReductiveGroupsPartII RG2.5.2's; §2.9
+owns the ramification conditions on L-parameters.
 Section 2.7 owns arithmetic character constants defined by finite Gauss sums, the
 standard-test-function evaluations, the finite-sum root-number product formula and the
 finite-order character globalisation. Its scalar adelic inputs, the standard additive character
@@ -6251,8 +6251,8 @@ finite-kernel continuous lifting obstruction and the algebraic torus-kernel redu
 here. Layer 13: for an open `U` of index `l`, the permutation wreath
 product `U^l ⋊ S_l` and the transversal-dependent continuous monomial homomorphism `G → U^l ⋊ S_l`.
 ReductiveGroups layer 0 (the functor of points of affine group schemes over a field), layer 1
-(representations as comodules, the regular representation and faithful representations as closed
-immersions, used by §5.13a), layer 2 (Lie
+(representations as comodules and faithful representations as closed immersions, used by §5.13a),
+layer 2 (Lie
 algebras and the adjoint representation), layer 3 (closed subgroup schemes and Hopf ideals, the identity
 component and the component group, finiteness of `π₀`), layer 5 (solvable and unipotent groups, the
 unipotent radical), layer 6 (reductive groups, the derived group,
@@ -6334,20 +6334,19 @@ comparison `ω₁^(e_K) = ω|_(I_K)` for finite `K/ℚ_p`. Section 2.3 here cons
 exports `fundamentalCharacter`, *fundamentalCharacter_pow_p* and *cyclotomic_restrict_tameInertia*
 as abbreviations on Tau Ceti's tame quotient.
 
-### From `PadicPeriodRings`, `PadicHodgeTheory` and `NoncommutativeAndEquivariantIwasawa`
+### From `PadicPeriodRings` and `NoncommutativeAndEquivariantIwasawa`
 
 PadicPeriodRings §7.3 supplies the crystalline, semistable and de Rham predicates, defined by
 bijectivity of the comparison maps for every `ℚ_p`-vector space with a linear `G_K`-action and
 independent of any coefficient field, their scalar-extension theorem, the dimension criteria on
 finite-dimensional continuous representations, and the implications crystalline ⇒ semistable ⇒
-de Rham; §7.2 supplies the injectivity of the comparison maps and the dimension bounds.
-PadicHodgeTheory §3.1 supplies the exact tensor category of admissible representations, closed
-under duals and subquotients; §3.3 supplies the compatibility of the de Rham functor with finite
-extensions, the de Rham property of representations with finite inertia image, and de Rham ⇒
-Hodge–Tate. NoncommutativeAndEquivariantIwasawa §F.6.3 supplies `deRham_iff_potentiallySemistable`
-for finite-dimensional continuous representations over `p`-adic fields. The prime `p` of these
-roadmaps is the coefficient prime `ℓ` here. Section 2.10 imposes the semistable predicate and
-§5.13a the de Rham predicate at the places above `ℓ`; neither builds a period ring.
+de Rham; §7.2 supplies the injectivity of the comparison maps, the dimension bounds and the
+classification of `G_K`-stable period lines, `a·t^i` with `a` algebraic over the completed maximal
+unramified constants. NoncommutativeAndEquivariantIwasawa §F.6.3 supplies
+`deRham_iff_potentiallySemistable` for finite-dimensional continuous representations over `p`-adic
+fields. The prime `p` of these roadmaps is the coefficient prime `ℓ` here. Section 2.10 imposes the
+semistable predicate and §5.13a the de Rham predicate at the places above `ℓ`; neither builds a
+period ring.
 
 ### From `AdelicAlgebraicGroups` and `CFSGBasicProperties`
 

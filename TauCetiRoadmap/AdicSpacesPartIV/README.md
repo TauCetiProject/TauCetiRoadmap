@@ -69,7 +69,7 @@ last subsections. `Suggested.lean` provides suggested signatures, while this
 README is definitive and is not limited to the signatures present in that file.
 `Suggested.lean` states the parts that are a few lines over the pinned carriers: strict
 normal crossings charts of rings, of complete affinoid algebras and of smooth schemes (R4);
-BHW's sousperfectoid product, profinite flat modules, small `ℤ_p`-algebras and the integral mixed completed tensor product (R5);
+profinite flat modules, small `ℤ_p`-algebras and the integral mixed completed tensor product (R5);
 `W_n`, dagger algebras and their completions, the integral Monsky–Washnitzer algebra, weak
 completions, algebras of MW-type and the universally finite differentials with the dagger
 Poincaré lemma in low degree (F1). A target carried there ends with a **Lean:** note;
@@ -128,9 +128,9 @@ openness of smooth morphisms used here.
     `AnalyticSites`, `AdicSpace`, `RigidSpace`, `Huber`, `Dagger`, `DaggerSpace` and
     `FormalGeometry`, with coefficient constructions in `RigidSpace.Coefficients`;
     `Suggested.lean` uses `SmoothPair` for the chart-level smooth-pair definitions, `Huber` for
-    R5's coefficient algebras, `AdicSpace` for R5's smooth product and `Dagger` for F1. The
+    R5's coefficient algebras and `Dagger` for F1. The
     perfectoid Tate-ring predicate is PerfectoidSpaces P1.1's
-    `TauCetiRoadmap.PerfectoidSpaces.Perfectoid.IsPerfectoidTateRing`, imported unchanged.
+    `TauCetiRoadmap.PerfectoidSpaces.Perfectoid.IsPerfectoidTateRing`, used unchanged.
 13. **Targets.** Each target below is a definition, construction, theorem or comparison, written
     with its hypotheses in the sentence, its source locator in parentheses (short keys are resolved
     in the References), its API as a list of statements and its unit tests as `Checks`. A target
@@ -452,7 +452,7 @@ topology, and its inclusion is continuous and cocontinuous (Mathlib
 sheaves to `X_ét` is exact and commutes with sheafification. Sheaves on `SmRig_{/X,ét}` take values
 in categories of universe `u+1`, such as `Type (u+1)` and `AddCommGrpCat.{u+1}`, where
 sheafification exists, as for the big sites of schemes. For `X = Spa(K, K°)` this is the site
-`SmRig_{K,ét}` of smooth rigid spaces over `K`.
+`SmRig_{K,ét}` of smooth rigid spaces over `K` (Heuer21 §2.1, p. 4).
 
 *Needs:* §R4.1 (*etale-site-on-analytic-carriers*); AdicSpacesPartII §R0.7
 (*fibre-products-existence*, *fibre-product-points*); AdicSpacesPartII §R0.16 (*smooth-morphism*,
@@ -481,24 +481,27 @@ sheafification exists, as for the big sites of schemes. For `X = Spa(K, K°)` th
 ### R4.4b the rigid Picard functor
 
 **The rigid Picard functor of a proper rigid space.** (*rigid-picard-functor*) Let `Y` be an adic
-space proper over `Spa(K, K°)` (AdicSpacesPartII R0, *universally-closed-and-proper-morphism*), not
-necessarily reduced. For an adic space `Z`, `Pic(Z)` is the group of isomorphism classes of vector
+space locally of finite type (AdicSpacesPartII R0, *finite-type-morphism-classes*) and proper
+(AdicSpacesPartII R0, *universally-closed-and-proper-morphism*) over `Spa(K, K°)`, a rigid space
+over `K` through *rigid-adic-comparison-functor*, not necessarily reduced. For an adic space `Z`, `Pic(Z)` is the group of isomorphism classes of vector
 bundles of rank one on `Z` (AdicSpacesPartIII R3.5, *locally-free-sheaf*) under tensor product,
 contravariant in `Z` by pullback. For `T` in `SmRig_K := SmRig_{/Spa(K, K°)}` (*smooth-big-etale-site*)
 the product `Y × T := Y ×_{Spa(K, K°)} T` exists (*fibre-products-existence*, case (a)). The rigid
 Picard functor `Pic_Y` is the sheaf of abelian groups on `SmRig_{K,ét}` associated with the presheaf
-`T ↦ Pic(Y × T)/pr_T^*Pic(T)`. Prove: (a) the sheaf associated with `T ↦ Pic(T)` is zero, since a
+`T ↦ Pic(Y × T)/pr_T^*Pic(T)` (Heuer21 §2.1, p. 4, where it is `R¹π_{ét*}G_m` for `Y` smooth over a
+perfectoid field, and §1, the sheafification of `T ↦ Pic(Y × T)`). Prove: (a) the sheaf associated with `T ↦ Pic(T)` is zero, since a
 vector bundle of rank one is trivial on an open covering, so `Pic_Y` is also the sheaf associated with
-`T ↦ Pic(Y × T)`; (b) `Pic_Y` is contravariant in `Y` for morphisms of proper `K`-spaces, and the
+`T ↦ Pic(Y × T)`; (b) `Pic_Y` is contravariant in `Y` for morphisms between such spaces, and the
 maps `Pic(Y × T) → Pic_Y(T)` are natural in `T` and `Y`. `Pic_Y` is representable if there are a
 smooth rigid group `G` over `K` (a group object of `SmRig_K`) and an isomorphism of presheaves of
 groups `Hom_K(−, G) ≅ Pic_Y` on `SmRig_K`; then `G` is unique up to unique isomorphism, by the Yoneda
 lemma in `SmRig_K`, and is the rigid Picard variety of `Y`. The algebraic counterpart is the fppf
 Picard sheaf of JacobianChallenge §§D.1–D.2.
 
-*Needs:* §R4.4a (*smooth-big-etale-site*); AdicSpacesPartII §R0.7 (*fibre-products-existence*);
-AdicSpacesPartII §R0.10 (*universally-closed-and-proper-morphism*); AdicSpacesPartII §R1.3
-(*analytification-functor*); AdicSpacesPartIII §R3.1 (*tate-acyclicity-finite-modules*);
+*Needs:* §R4.4a (*smooth-big-etale-site*); AdicSpacesPartII §R0.6 (*finite-type-morphism-classes*);
+AdicSpacesPartII §R0.7 (*fibre-products-existence*); AdicSpacesPartII §R0.10
+(*universally-closed-and-proper-morphism*); AdicSpacesPartII §R1.3 (*analytification-functor*);
+AdicSpacesPartII §R1.7 (*rigid-adic-comparison-functor*); AdicSpacesPartIII §R3.1 (*tate-acyclicity-finite-modules*);
 AdicSpacesPartIII §R3.5 (*locally-free-sheaf*); Mathlib `CategoryTheory.presheafToSheaf`.
 
 **Checks.**
@@ -900,7 +903,8 @@ For a complete nontrivially normed nonarchimedean field `K` with its Tate-ring s
 `SmoothPair.AffinoidChart K S I` uses a complete Hausdorff Huber `K`-algebra `A`, a
 Huber pair `S` on `A`, and an ideal `I ⊆ A`. Its coordinates form a continuous map of
 Huber pairs `(K⟨T_1,…,T_n⟩,K⟨T_1,…,T_n⟩°) → S`, over the given `K`-algebra structure,
-topologically of finite type and formally étale in AdicSpacesPartII R0's square-zero lifting sense, with
+topologically of finite type and formally étale in Huber's square-zero lifting sense (Tau Ceti
+`TauCeti.Huber.Pair.Hom.IsFormallyEtale`, the test of AdicSpacesPartII R0), with
 `I = (h(T_1⋯T_r))`, `r ≤ n`. These are ideal equalities, including nilpotents, not just
 equalities of vanishing loci. Huber96 Def. 1.6.5 and Prop. 1.6.7, pp. 78–79, give the
 étale condition; DLLZ-A Ex. 2.3.17, pp. 16–17, supplies the coordinate-boundary construction.
@@ -1479,9 +1483,11 @@ is a complete Huber pair and `Spa^Y(A, A)` its Yoneda-adic space (AdicEtaleGeome
 *generalized-adic-presentation*); a basic open `Spf A_{f}` of `Spf A` (AdicSpacesPartIII F0,
 *formal-spectrum*) corresponds to the rational open `{|f| ≥ 1}` of `Spa(A, A)`, and along these open
 immersions (AdicEtaleGeometry A1.16, *yoneda-adic-open-immersions*) the `Spa^Y(A, A)` glue to a
-Yoneda-adic space `t(𝔛)`, with the continuous specialisation map `λ: |t(𝔛)| → |𝔛|`,
+Yoneda-adic space `t(𝔛)` (Scholze–Weinstein 2013, §2.2, Prop. 2.2.1, p. 15, where the functor is
+moreover fully faithful), with the continuous specialisation map `λ: |t(𝔛)| → |𝔛|`,
 `λ(x) = {a ∈ A : |a(x)| < 1}` on `Spa(A, A)`. The pre-adic generic fibre `𝔛_η` is the open
-Yoneda-adic subspace of `t(𝔛)` on `{x : |ϖ(x)| ≠ 0}`, with the restriction of `λ`. It does not
+Yoneda-adic subspace of `t(𝔛)` on `{x : |ϖ(x)| ≠ 0}` (Scholze–Weinstein 2013, §2.2, before
+Prop. 2.2.2, p. 16), with the restriction of `λ`. It does not
 depend on `ϖ`, and it is analytic: on a chart `Spf A` with an ideal of definition
 `(ϖ, f_1, …, f_r)`, which always exists, it is the increasing union over `n` of the rational opens
 `{|f_1|ⁿ, …, |f_r|ⁿ ≤ |ϖ| ≠ 0}`, whose rings are Tate. Prove: (a) the gluing is well defined,
@@ -1582,8 +1588,6 @@ Corollary 3.5, for `U` smooth over `L`, the anticanonical tower `X*_{Γ(p^∞)}(
 space. *Needs:* [*perfectoid-times-polydisc*](../PerfectoidSpaces/README.md#p3-17b) (PerfectoidSpaces §P3.17b); [*sousperfectoid-etale-base-change*](../PerfectoidSpaces/README.md#p3-17a-4) (PerfectoidSpaces §P3.17a.4);
 [*sousperfectoid-adic-space*](../PerfectoidSpaces/README.md#p3-17a-4) (PerfectoidSpaces §P3.17a.4); *smooth-local-structure*, *smooth-morphism*,
 *affinoid-fibre-product* (AdicSpacesPartII layer R0); PerfectoidSpaces P1.10 and P2.10; the local completed-tensor and gluing argument of BHW Corollary 3.4.
-Lean: `AdicSpace.perfectoidTimesSmooth_exists` supplies a fibre product together with
-its sousperfectoidness predicate from PerfectoidSpaces P3.17a.4.
 
 **Checks.**
 
@@ -1615,10 +1619,10 @@ its sousperfectoidness predicate from PerfectoidSpaces P3.17a.4.
 - Degenerate: for `X = ∅` (equivalently `S = 0`),
   `X ×_L Y = ∅`, and for `Y = ∅`, `X ×_L Y = ∅`; both are sousperfectoid (empty cover).
 
-`AdicSpace.perfectoidTimesSmooth_exists` states existence as an A1 `FibreProduct`
+The existence is stated as an A1 `FibreProduct`
 (`TauCetiRoadmap.AdicEtaleGeometry.AdicSpace.FibreProduct`),
 whose fields include both projections and the limiting cone. The sousperfectoid conclusion
-is specified above using PerfectoidSpaces P3.17a.4's predicate. It takes the two perfectoid base fields, their continuous
+is specified above using PerfectoidSpaces P3.17a.4's predicate. Its hypotheses are the two perfectoid base fields, their continuous
 pair homomorphism, a perfectoid affinoid cover of `X`, and the smooth map from `Y`.
 The field-point, empty-factor, and field-valued-point Checks apply to these actual
 fibre-product structures.
@@ -2570,7 +2574,7 @@ The following algebraic controls also specify the boundary of the auxiliary cons
 
 - The perfectoid predicate is stated for every `p : ℕ`; primality enters only through the
   `[Fact p.Prime]` hypotheses of the theorems that use it (`TauCetiRoadmap.PerfectoidSpaces.Huber.IsSousperfectoid.of_finite_padic`,
-  `TauCetiRoadmap.PerfectoidSpaces.Huber.not_isPerfectoidTateRing_restrictedMvPowerSeries`, `AdicSpace.perfectoidTimesSmooth_exists`), and for the
+  `TauCetiRoadmap.PerfectoidSpaces.Huber.not_isPerfectoidTateRing_restrictedMvPowerSeries`, *perfectoid-times-smooth-fibre-product*), and for the
   zero ring the predicate holds for every `p`, including `0` and `1`. In
   `𝔽₂[ε]/(ε²)`, `(a+bε)²=a`, so Frobenius misses `ε`. This is the modulo-`2` obstruction for
   the ramified extension with `π²=2`, where the divisibility condition itself holds.
@@ -2964,11 +2968,13 @@ Grosse-Klönne), `Â = T_n/IT_n`, a `K`-affinoid algebra (see *dagger-completion
 supremum seminorm `|a|_sup = max_{m ∈ Sp(A)} |a mod m|`, and the integral subring
 `A^int = {a ∈ A : |a|_sup ≤ 1} = A ∩ (Â)°`, which is the ring of power-bounded elements of `A`. In
 `Dagger`, define the class `IsDaggerAlgebra` by
-`∃ (n : ℕ) (φ : washnitzerAlgebra n K →ₐ[K] A), Function.Surjective φ`, the completion
-`completion` as `Â = T_n/IT_n` for a chosen minimal presentation, with `toCompletion` the map
+`∃ (n : ℕ) (φ : washnitzerAlgebra n K →ₐ[K] A), Function.Surjective φ`, the structure
+`Presentation` of such a surjection `W_n ↠ A`, the completion
+`completion` as `Â = T_n/IT_n` for a presentation, with `toCompletion` the map
 `τ : A → Â` (`Â` a `K`-affinoid algebra, `TauCeti.Huber.IsStrictlyTopologicallyFiniteType`,
 independent of the presentation up to unique isomorphism under `A`), and `intSubring` as
-`A^int := τ⁻¹(TauCeti.Huber.powerBoundedSubring Â)`; prove `IsDaggerAlgebra.washnitzerAlgebra`
+`A^int := τ⁻¹(TauCeti.Huber.powerBoundedSubring Â)`, the intersection over all presentations,
+each of which gives the same subring; prove `IsDaggerAlgebra.washnitzerAlgebra`
 (`W_n`), `IsDaggerAlgebra.quotient` (`A ⧸ J`), `IsDaggerAlgebra.isNoetherianRing` (noetherian and Jacobson, with
 residue fields finite over `K`: the quotient case of *overconvergent-tate-algebra-properties*),
 that `A^int` is the set of power-bounded elements and equals `{|a|_sup ≤ 1}`,
@@ -2981,8 +2987,8 @@ and `A` reduced `|.|_sup` is equivalent to the residue norm, and `completion_was
 *overconvergent-tate-algebra*; *overconvergent-tate-algebra-properties*;
 *affinoid-supremum-seminorm*, *affinoid-power-bounded-iff-sup* (AdicSpacesPartII §R0.9).
 Lean: `Dagger.IsDaggerAlgebra`, `Dagger.IsDaggerAlgebra.washnitzerAlgebra`,
-`Dagger.IsDaggerAlgebra.quotient`, `Dagger.presentationDim`, `Dagger.presentation`,
-`Dagger.presentation_surjective`, `Dagger.completion`, `Dagger.toCompletion`, `Dagger.intSubring`,
+`Dagger.IsDaggerAlgebra.quotient`, `Dagger.Presentation`,
+`Dagger.completion`, `Dagger.toCompletion`, `Dagger.intSubring`,
 `Dagger.IsDaggerAlgebra.isNoetherianRing`, `Dagger.completion_washnitzerAlgebra`.
 
 **Checks.**
@@ -3004,11 +3010,11 @@ Lean: `Dagger.IsDaggerAlgebra`, `Dagger.IsDaggerAlgebra.washnitzerAlgebra`,
   `TauCeti.Huber.restrictedMvPowerSeriesCompletion n K`, compatibly with the inclusions of
   `MvPolynomial (Fin n) K`.
 
-The auxiliary `presentationDim K A` is the least number of variables in a surjective
-presentation, and `presentation K A` chooses a surjection at that dimension. This convention
-makes the field, disc and dual-number dimensions `0, 1, 1`; the norm topology is independent of the chosen surjection, and the completions agree
-canonically under the algebra. It does not identify presentation dimension with Krull
-dimension: the dual numbers have Krull dimension zero.
+The completion and the completion map take the presentation as an argument; the norm topology
+does not depend on it, and the completions of two presentations agree canonically under the
+algebra. The least number of variables of a presentation is `0, 1, 1` for the field, the disc
+and the dual numbers; it is not the Krull dimension, since the dual numbers have Krull
+dimension zero.
 
 **Noether normalisation for dagger algebras and finiteness of residue fields.**
 (*dagger-noether-normalisation*) Let `A` be a `K`-dagger algebra. Prove: (a) if `A ≠ 0` there are
@@ -3113,7 +3119,8 @@ composition laws), the compatible maps `A_ρ → A` and
 the fringe algebras `B_ρ := range (A_ρ → A)` (`A = ⋃_ρ B_ρ`); prove
 that every dagger algebra has one, that
 `A = colim_ρ A_ρ` in `K`-algebras, that
-`T_n/(f)T_n = Dagger.completion K A` under `A`, that
+`T_n/(f)T_n = Dagger.completion P` under `A`, for the presentation `P` given by
+`W_n → W_n/(f) ≅ A`, that
 `Â = A_ρ⟨X_1, …, X_n⟩` (the Tau Ceti rational localisation of `(A_ρ, A_ρ°)` at `T = {X_i}`,
 `s = 1`), that morphisms factor through some `B_{ρ'}` (see
 *fringe-morphism-factorisation*), and that two fringe presentations give cofinal, hence isomorphic,
@@ -3137,7 +3144,8 @@ RigidAnalyticGeometry §1.5; *overconvergent-tate-algebra-properties*;
   `g ∉ T_1(ρ)` because `|π|^m ρ^{2m}` does not tend to zero. Thus the fringe algebra
   differs from that of the identity presentation at the same radius.
 - Compatibility: the algebra at radius `1` of any fringe
-  presentation of `A` is the completion `Â`, i.e. `T_n/(f) ≅ Dagger.completion A` under `A`.
+  presentation of `A` is the completion `Â`, i.e. `T_n/(f) ≅ Dagger.completion P` under `A` for
+  every presentation `P` of `A`.
 - Computation: for `A = W_2/(X_1X_2 − 1)`, `X_ρ = Sp(A_ρ)` is
   the annulus `ρ^{-1} ≤ |X| ≤ ρ` and `⋂_ρ X_ρ` is the circle `|X| = 1 = Sp(Â)`.
 - Non-example: `A_ρ → A` need not be injective: for
@@ -3163,7 +3171,7 @@ pp. 25–26, and Prop. A.22(3), p. 27). Reducedness of `Â` gives boundedness of
 For `char K = 0` and `A` reduced, *dagger-completion-comparison* supplies the hypothesis on `Â`
 via `Dagger.completion_isReduced`. In every characteristic the package applies whenever `Â`
 is reduced. Its boundedness input is `Dagger.completion_isUniform`, with the explicit hypothesis
-`IsReduced (Dagger.completion K A)`. *Needs:* *fringe-presentation*;
+`IsReduced (Dagger.completion P)` for a presentation `P`. *Needs:* *fringe-presentation*;
 *dagger-norm-and-continuity*; *dagger-completion-comparison*;
 *reduced-affinoid-supremum-norm* (AdicSpacesPartII §R0.9);
 [*tilde-limits-affinoid-criterion*](../AdicSpacesPartII/README.md#r0201-tilde-limits-of-adic-spaces) (AdicSpacesPartII §R0.20.1); Tau Ceti Huber pairs and their completions.
@@ -3581,8 +3589,8 @@ image of `S`, and it does not depend on the choice of generators. The dagger alg
 is `A† := S† ⊗_{O_K} K` (see *weak-completion-generic-fibre*). In `Dagger`, define the `π`-adic
 completion `piAdicCompletion π S` (that is, `AdicCompletion (Ideal.span {π}) S`), the
 degree-growth set `weakCompletionSet π x` of a finite family `x` in `S`, and `weakCompletion π S`
-as `S† : Subalgebra O_K Ŝ`, generated by the degree-growth set of a chosen generating family
-(the range of `O_K⟨X⟩† → Ŝ` at that family); `weakCompletion.of` as `S → S†` (injective iff
+as `S† : Subalgebra O_K Ŝ`, generated by the degree-growth sets of all finite generating
+families (each the range of `O_K⟨X⟩† → Ŝ` at its family); `weakCompletion.of` as `S → S†` (injective iff
 `⋂_m π^mS = 0`), its composite to `Ŝ` being the adic-completion map (`algebraMap_mem_weakCompletion`);
 `weakCompletion.genericFibre` as `A† := S† ⊗_{O_K} K`; the map `S† → T†`
 induced by `S → T`, fixed on `S` and compatible with identities and composition; and the unique
@@ -3947,7 +3955,7 @@ GK00 Prop. 2.8, p. 11), over which
 `Â⟨f_i/g_i⟩ → Â⟨f_i/g_i⟩ ⊗̂_Â D` is a Runge immersion; this is GK00 Prop. 2.5, p. 10.
 The affine comparison of (a) is fixed as follows: contraction along
 `A → Â` identifies the subset, and the isomorphism
-`completion K O_X(U) ≃ O_{Sp(Â)}(U)` intertwines the completed restriction with
+`completion P ≃ O_{Sp(Â)}(U)`, for a presentation `P` of `O_X(U)`, intertwines the completed restriction with
 `Â → O_{Sp(Â)}(U)`. This compatibility fixes the isomorphism under `Â`.
 *Needs:* *dagger-affinoid-subdomain*; *dagger-completion-comparison*; *fringe-presentation*;
 *dagger-rational-localisation*; *rigid-locally-closed-immersion-runge*;
@@ -6331,7 +6339,8 @@ algebra is a unit as soon as its image modulo `π` is one, so `A_f^†` depends 
 `D(f̄)` of `Spec(A/π)`. The weak formal spectrum `Spwf(A)` is the space `|Spec(A/π)|` with the sheaf
 of `O_K`-algebras given on the basic open sets by `D(f̄) ↦ A_f^†`. A weak formal scheme over `O_K` is
 a locally ringed space with a sheaf of `O_K`-algebras that is locally isomorphic to `Spwf(A)` for
-weakly complete finitely generated `A`; morphisms are the morphisms of locally ringed spaces whose
+weakly complete finitely generated `A` (GK05, arXiv:1408.3346v1, §1.1, p. 7, there over a complete
+discrete valuation ring of mixed characteristic); morphisms are the morphisms of locally ringed spaces whose
 maps of sheaves are `O_K`-linear. A weak formal scheme is thus locally of finite type over `O_K` by
 definition. For a weak formal scheme `𝔛` and `m ≥ 1`, `𝔛_m := (|𝔛|, O_𝔛/π^m)` is a scheme locally of
 finite type over `O_K/π^m`, the special fibre is `𝔛_k := 𝔛_1`, and the completion `𝔛̂` is the formal
@@ -6345,21 +6354,31 @@ open sets by `A_f^† → A_f^†/I·A_f^†`, is a homeomorphism onto the close
 `|Spec(A/π)|`, `Ī` the image of `I` in `A/π`; a morphism `ℨ → 𝔛` of weak formal schemes is a closed
 immersion if `𝔛` has a covering by affine opens `Spwf(A)` over each of which it is isomorphic to
 `Spwf(A/I) → Spwf(A)` for an ideal `I` of `A`. Prove: (a) `D(f̄) ↦ A_f^†` is a sheaf on the basic
-open sets, with `Γ(Spwf(A), O) = A` and local stalks (a route: replace `A` by `A_f^†` and divide it
-by its `π`-power torsion; for a covering by `D(f̄_1), …, D(f̄_r)` the Čech complex is then exact
-modulo `π`, and after `⊗ K` it is the Čech complex of the dagger algebra `A ⊗ K` for its covering by
-the Laurent domains `{|f_i| ≥ 1}`, exact by *dagger-tate-acyclicity*, `A_f^† ⊗ K` being
-`(A ⊗ K)⟨f^{−1}⟩†` by *dagger-rational-localisation*); (b) `Hom(Spwf(B), Spwf(A)) = Hom_{O_K}(A, B)`,
+open sets, with `Γ(Spwf(A), O) = A` and local stalks (a route: replace `A` by `A_f^†` and cover
+`Spec(A/π)` by `D(f̄_1), …, D(f̄_r)`. Each `A → A_g^†` is flat: `A_g^†` is noetherian with `π` in its
+Jacobson radical (*integral-overconvergent-noetherian*, *integral-overconvergent-tate-algebra*), so
+its `π`-adic completion, which is that of `A[1/g]` because both have the quotients `(A/π^m)[1/g]`,
+is faithfully flat over `A_g^†` (Stacks Tag 00MC, Lem. 10.97.3) and flat over `A`. Let `N` be the
+`π`-power torsion of `A`, killed by some `π^e` since `A` is noetherian. By flatness
+`N·A_g^† = N ⊗_A A_g^†` is the localisation `N_g` of the `A/π^e`-module `N`, and
+`A_g^†/N·A_g^† = (A/N)_g^†` is flat over the `π`-torsion-free `A/N`, hence `π`-torsion-free; so the
+Čech sequence `0 → A → ∏ A_{f_i}^† → ∏ A_{f_i f_j}^†` is an extension of that of `A/N` by that of
+`N`. The latter is the Čech sequence of `N` on `Spec(A/π^e)`, exact (Stacks Tag 00EK,
+Lem. 10.24.1). The former has `π`-torsion-free terms and is exact modulo `π` by the same lemma, so
+`π` acts bijectively on its cohomology at `A/N` and at `∏ (A/N)_{f_i}^†`; after `⊗ K` it is the
+Čech sequence of the dagger algebra `A ⊗ K` for its covering by the Laurent domains
+`{|f_i| ≥ 1}`, exact by *dagger-tate-acyclicity*, `A_g^† ⊗ K` being `(A ⊗ K)⟨g^{−1}⟩†` by
+*dagger-rational-localisation*, so that cohomology vanishes); (b) `Hom(Spwf(B), Spwf(A)) = Hom_{O_K}(A, B)`,
 so `Spwf` is an anti-equivalence from weakly complete finitely generated `O_K`-algebras to affine
 weak formal schemes; (c) `Spwf(A)_m = Spec(A/π^m)` and `Spwf(A)^ = Spf Â` (by the same reduction, `Â` being
 the `π`-adic completion of `A`), so that `𝔛_m` and `𝔛̂` are well defined and functorial; (d) open
 subsets of `|𝔛|` are weak formal schemes, and `Spwf(A_f^†)` is the open subscheme `D(f̄)` of `Spwf(A)`.
 
-*Needs:* §F1.5 (*integral-overconvergent-tate-algebra*, *weak-completion*,
-*weak-completion-universal-property*); §F1.4 (*dagger-rational-localisation*); §F1.6
+*Needs:* §F1.5 (*integral-overconvergent-noetherian*, *integral-overconvergent-tate-algebra*,
+*weak-completion*, *weak-completion-universal-property*); §F1.4 (*dagger-rational-localisation*); §F1.6
 (*dagger-tate-acyclicity*); AdicSpacesPartIII §F0.2 (*formal-spectrum*); AdicSpacesPartIII §F0.3
 (*locally-noetherian-formal-scheme*); Mathlib `AlgebraicGeometry.LocallyRingedSpace`,
-`AlgebraicGeometry.Scheme`, `AlgebraicGeometry.Etale`.
+`AlgebraicGeometry.Scheme`, `AlgebraicGeometry.Etale`, `AdicCompletion.flat_of_isNoetherian`.
 
 **Checks.**
 
@@ -6391,7 +6410,9 @@ on the affinoid `Sp(Â ⊗ K)` over `Spwf(A)`, the dagger structure of `A_K`; th
 the Laurent domains over the `D(f̄)`, because a subdomain of `{|f| ≥ 1}` rational in it is rational in
 `Sp(Â ⊗ K)`. The specialisation map `sp: |𝔛_K| → |𝔛|` is that of `𝔛̂` (AdicSpacesPartIII R2.4,
 *specialisation-map*), and for a locally closed `Z ⊆ |𝔛_k|` the dagger tube `]Z[^†` is the open dagger
-subspace of `𝔛_K` on the tube `]Z[` of `𝔛̂` (AdicSpacesPartIII R2.4, *tube*). Prove: (a) the gluing
+subspace of `𝔛_K` on the tube `]Z[` of `𝔛̂` (AdicSpacesPartIII R2.4, *tube*). GK05,
+arXiv:1408.3346v1, §1.1, p. 7, describes the dagger generic fibre, its specialisation map and its
+tubes over a complete discrete valuation ring of mixed characteristic. Prove: (a) the gluing
 is well defined and `𝔛 ↦ 𝔛_K` is a functor from weak formal schemes over `O_K` to
 `K`-dagger spaces, with `Spwf(A)_K = Sp(A_K)`; (b) `(𝔛_K)'` is Raynaud's generic fibre of `𝔛̂`
 (*dagger-to-rigid-functor*), compatibly with morphisms; (c) an open weak formal subscheme `𝔘 ⊆ 𝔛`
@@ -6489,7 +6510,8 @@ MW-type trace, finiteness of rigid cohomology). Mathlib supplies `MvPowerSeries.
 `Module.Finite`, `Module.Projective`, `Module.Free`, `KaehlerDifferential`, `KaehlerDifferential.D`,
 `Derivation`, `ExteriorAlgebra.exteriorPower`, `CochainComplex`, `Algebra.trace`, `IsRegularRing`,
 `IsNoetherianRing`, `Algebra.FormallySmooth`, `AlgebraicGeometry.Scheme`, and for weak formal
-schemes `AlgebraicGeometry.LocallyRingedSpace` and `AlgebraicGeometry.Etale`. Tau Ceti supplies
+schemes `AlgebraicGeometry.LocallyRingedSpace`, `AlgebraicGeometry.Etale` and
+`AdicCompletion.flat_of_isNoetherian`. Tau Ceti supplies
 `LinearMap.isStrictMap_of_module_finite`, `restrictedMvPowerSeriesCompletion`, the rational
 localisation and rational subsets of `(K⟨X⟩, K°⟨X⟩)`. Huber96 5.6 supplies the compactly supported
 direct image, defined here in *dagger-d-module-direct-image*. F1.6 owns the finite
@@ -6564,7 +6586,12 @@ The roadmap owns, layer by layer:
   of the rigid variety, with the same topos, and the big smooth étale site of §R4.4a contains the
   small one as a full subsite. R4 also owns the pre-adic generic fibres of formal schemes outside
   type (S) (§R4.10), the big smooth étale site of a rigid space (§R4.4a) and the rigid Picard
-  functor of a proper rigid space (§R4.4b).
+  functor of a proper rigid space (§R4.4b). Over `Spf ℤ_p`, the functor `𝔛 ↦ t(𝔛)` of §R4.10,
+  glued from `Spf A ↦ Spa^Y(A, A)` along open formal subschemes, is the functor from formal schemes
+  of finite ideal type to pre-adic spaces asked for by DiamondsAndVStacksPartII's supplier contract
+  on formal schemes of finite ideal type, under its suppliers from AdicSpacesPartIII. §R4.10 owns
+  this functor over every `Spf O_K`; it does not state the full faithfulness, nor the agreement with
+  AdicSpacesPartIII §R2.3's `t(𝔛)` for locally noetherian `𝔛`, that the contract also asks for.
 - R5: products of perfectoid spaces with smooth rigid spaces and their tilde-limit presentations,
   coefficient algebras and coefficient sheaves of `p`-adic families, with Kiehl's theorem for
   finite free coefficient algebras and projectivity of locally projective localised modules.
@@ -6621,6 +6648,7 @@ not use F1.11.
 | AdicSpacesPartII R1.1 *rigid-analytic-space* (`Sp A`, the bijection of its points with `Max A`, the empty, one-point and polydisc affinoids) and *affinoid-subdomain*, supplied by RigidAnalyticGeometry Layers 3–4 (rational subdomains) through AdicSpacesPartII's R0.9 carrier bridge | `TauCetiRoadmap/AdicSpacesPartII/README.md`; `TauCetiRoadmap/RigidAnalyticGeometry/README.md` | The rigid comparison Checks use these empty, field-point and disc affinoids; the bijection of the points of `Sp A` with `Max A` specifies the two rational images in the maximal spectrum. R5 uses the one-dimensional polydisc over `ℚ_p` for its coefficient restriction counterexample. |
 | `AlgebraicGeometry.Scheme.IdealSheafData.ofIdealTop`, `subschemeι`; `AlgebraicGeometry.Scheme.basicOpen` | `Mathlib/AlgebraicGeometry/IdealSheaf/Basic.lean`; `Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.lean`; `Mathlib/AlgebraicGeometry/Scheme.lean` | The origin and two-axis analytification Checks use the actual ideal sheaf, its closed subscheme, and its principal open complement. |
 | `TauCeti.PreAdicSpace.IsOpenImmersion.ofRestrict` | `TauCeti/AlgebraicGeometry/AdicSpace/PreAdicSpace/OpenImmersion.lean:71` | Every open restriction inclusion is an open immersion; R4.7 specialises this instance to the boundary complement `j : U → X`. |
+| `TauCeti.Huber.Pair.Hom.IsFormallyEtale`; `TauCeti.Huber.weightedX`, `TauCeti.Huber.isWeightFamily_one_weight` | `TauCeti/RingTheory/Huber/Pair/InfinitesimalLifting.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Basic.lean`; `TauCeti/RingTheory/Huber/WeightedRestrictedSeries/Weight.lean` | Huber's square-zero lifting test for a morphism of Huber pairs (lifts across closed square-zero ideals of complete Hausdorff test pairs exist and are unique) is the étale condition of an affinoid chart in R4.7; the variables `T_i` of the Tate algebra `K⟨T_1,…,T_n⟩` give its boundary generator `T_1⋯T_r`. |
 | AdicSpacesPartII R1 *rigid-analytification*, *rigid-adic-comparison-functor* (the rigid analytification, Huber's functor `r` and the field affinoid `Spa(K, K°)`); AdicEtaleGeometry A0.6 (the comparison of the complete-pair spectrum with the Part II affinoid spectrum, fixing coefficients) | `TauCetiRoadmap/AdicSpacesPartII/README.md`; `TauCetiRoadmap/AdicEtaleGeometry/README.md` | The analytification of an algebraic smooth pair (*analytification-of-smooth-pair*) retains the structure map of these functors over the field affinoid and transports it through the canonical comparison fixing coefficients to the complete-pair presentation of `Spa(K,K°)`. |
 | AdicSpacesPartII R1.2–R1.3 *scheme-fibre-product-analytification*, *analytification-functor* (the relative adic analytification over the stably sheafy field affinoid, on the category of `k`-schemes and its affine schemes) | `TauCetiRoadmap/AdicSpacesPartII/README.md` | AdicEtaleGeometry A2.6a uses the relative adic analytification over the field affinoid, forgetting only its map to `Spa(k,k°)`. Its scheme category is the category of `k`-schemes of AdicSpacesPartII R1. |
 | `CategoryTheory.MorphismProperty.Over.pullback` | `Mathlib/CategoryTheory/MorphismProperty/OverAdjunction.lean` | Scheme étale base change in the naturality of `λ_X` (AdicEtaleGeometry A2.6a); the adic side uses A1's étale base change (*etale-site*). |
@@ -6699,6 +6727,8 @@ not use F1.11.
 | `exteriorPower.instFinite` | `Mathlib/LinearAlgebra/ExteriorPower/Basis.lean` | Exterior powers of finite modules are finite, so the module fringe topology applies in every de Rham degree. |
 | `AlgebraicGeometry.LocallyRingedSpace` | `Mathlib/Geometry/RingedSpace/LocallyRingedSpace.lean` | Weak formal schemes (F1.17) are locally ringed spaces locally isomorphic to `Spwf(A)`. |
 | `AlgebraicGeometry.Etale` | `Mathlib/AlgebraicGeometry/Morphisms/Etale.lean` | A morphism of weak formal schemes is étale when its reductions modulo every `π^m` are (F1.17). |
+| `AdicCompletion.flat_of_isNoetherian` | `Mathlib/RingTheory/AdicCompletion/AsTensorProduct.lean` | The adic completion of a noetherian ring is flat over it; the route of F1.17 (a) uses it for the flatness of weakly complete localisations. |
+| `RingHom.FaithfullyFlat` | `Mathlib/RingTheory/RingHom/FaithfullyFlat.lean` | A ring map is faithfully flat when its target is a faithfully flat module through it; F1 states the faithful flatness of `W_n → T_n` and of `A → Â` in this form. |
 
 
 
@@ -6830,7 +6860,7 @@ supplies `Formal.DeJong.semistable_alteration_theorem` for F1.
 | R1.7 *proper-separated-comparisons* | `TauCetiRoadmap/AdicSpacesPartII/README.md` | Huber96, Remark 1.3.19, with the discrete-valuation caveat kept in the converse. |
 | R1.7 *rigid-adic-etale-comparison* (smooth, étale and unramified morphisms under `r`) | `TauCetiRoadmap/AdicSpacesPartII/README.md` | Huber96, Proposition 1.7.11(ii), pp. 89–90: smoothness agrees with the admissible affinoid étale-chart definition on rigid spaces. |
 | RigidAnalyticGeometry Layers 3–4 (injective restriction for a domain and a nonempty affinoid subdomain), read through AdicSpacesPartII's R0.9 carrier bridge (R1.9) | `TauCetiRoadmap/RigidAnalyticGeometry/README.md`; `TauCetiRoadmap/AdicSpacesPartII/README.md` | for a `K`-affinoid integral domain `A` and a nonempty affinoid subdomain `U ⊆ Max A`, restriction `A → A_U` is injective. |
-| R0.10 *universally-closed-and-proper-morphism* | `TauCetiRoadmap/AdicSpacesPartII/README.md` | Proper adic spaces over `Spa(K, K°)`, the spaces whose rigid Picard functor R4.4b defines. |
+| R0.10 *universally-closed-and-proper-morphism* | `TauCetiRoadmap/AdicSpacesPartII/README.md` | Proper adic spaces over `Spa(K, K°)`; R4.4b defines the rigid Picard functor of those locally of finite type. |
 
 ### From the student roadmaps
 
@@ -7025,3 +7055,4 @@ sheaves. Taking the target to be the ground-field point gives cohomological GAGA
 - [de Jong95] A. J. de Jong, *Crystalline Dieudonné module theory via formal and rigid geometry*, Publ. Math. IHÉS 82 (1995), 5–96. http://www.numdam.org/item/PMIHES_1995__82__5_0/
 - [EGA IV₄] Alexander Grothendieck, *Éléments de géométrie algébrique IV, quatrième partie*, Publ. Math. IHÉS 32 (1967). http://www.numdam.org/item?id=PMIHES_1967__32__5_0
 - [Liu] Qing Liu, *Un contre-exemple au « critère cohomologique d'affinoïdicité »*, C. R. Acad. Sci. Paris Sér. I 307 (1988) 83–86 (cited through Conrad-MR as [Liu]).
+- [Heuer21] Ben Heuer, *Diamantine Picard functors of rigid spaces*, arXiv:2103.16557v4 (21 Nov 2024); printed page numbers of the arXiv PDF. https://arxiv.org/abs/2103.16557

@@ -46,13 +46,21 @@ coset space by the rational points of an inner form of the group of the Shimura 
 closed part of the basic locus; reaching all of it needs a disjoint union over framing classes or a
 Hasse hypothesis.
 
+Over an imaginary quadratic field of odd discriminant, at the level of a self-dual lattice and at
+every prime of the field, the ramified ones included, the wedge model and its Krämer enhancement
+have canonical toroidal compactifications, proper and flat over the ring of integers of the field,
+whose boundary is a divisor, smooth and proper over that ring. Each boundary chart is the total
+space of a line bundle over an abelian scheme, so no cone system is chosen.
+
 Besides the generic and CM moduli of PELModuli, the roadmap uses Grothendieck–Messing and Serre–Tate
 theory from AbelianSchemesAndArithmeticModuli, and the quasi-projectivity and properness of PEL
-moduli from ShimuraCompactifications. SelmerIwasawaCohomologyPartII studies the special fibres of
+moduli, the degeneration theory of abelian schemes and the gluing of boundary charts from
+ShimuraCompactifications. SelmerIwasawaCohomologyPartII studies the special fibres of
 these models.
 
 The layers run from the local theory (Layers 0–5) through the global data (Layer 6) and the integral
-models (Layers 7–8) to the uniformization (Layer 9); the next section says what each layer uses.
+models (Layers 7–8) to the uniformization (Layer 9) and the compactifications over an imaginary
+quadratic field (Layer 10); the next section says what each layer uses.
 
 ## How to read the build
 
@@ -68,7 +76,9 @@ global data: the RSZ group, admissible CM types and their coefficient fields, th
 and sign conditions, the integral CM moduli at every prime and the lattice levels. Layer 7 builds the
 RSZ, exotic and Krämer integral models and transfers the local geometry of Layers 1–5 to them through
 the local-model diagram; Layer 8 builds the neat models of LTXZZ22 and the mixed isogeny model. Layer 9
-uniformizes the basic loci of the models of Layers 7–8 by the local spaces of Layers 1–5. Each target's
+uniformizes the basic loci of the models of Layers 7–8 by the local spaces of Layers 1–5. Layer 10
+compactifies the models of §§7.10–7.11 over an imaginary quadratic field, with the degeneration
+theory and the gluing method of ShimuraCompactifications. Each target's
 *Needs:* line lists what its statement and its route use, item by item.
 
 ## Conventions
@@ -1801,6 +1811,280 @@ Within this roadmap: Layer 0 (§0.1, §0.2, §0.5, §0.7); Layer 1 (§1.1, §1.5
 
 Suppliers: EndoscopicTransferAndUnitaryTraceComparison §§8.3, 8.10; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.2.17, §R07.2.10; AbelianSchemesAndArithmeticModuli §§A4.1, A6.10–A6.11, §A4.9, §A4.8; AdicSpacesPartIII Layer F0; SchemeAndStackFoundations Layer 1; GeometryOfNumbersAndQuadraticArithmetic §§2.7, 2.9; PELModuli §M3.8, §§M3.1–M3.2, §M3.2; HermitianFormsAndLattices §§3.1–3.2.
 
+## Layer 10: Toroidal compactifications over an imaginary quadratic field
+
+At the level of a self-dual lattice, the unitary Shimura varieties of signature `(n − 1, 1)` over an
+imaginary quadratic field `F` of odd discriminant have integral models over all of `O_F`
+(§§7.10 and 7.11): the wedge model, flat with isolated singularities above the primes ramified
+in `F`, and its Krämer enhancement, which is regular. These primes lie outside the good-prime
+hypothesis of ShimuraCompactifications Layer 7. This layer constructs the canonical toroidal
+compactifications of both models over `O_F`, after Howard and Bruinier–Howard–Kudla–Rapoport–Yang. The cusp lattice of a
+proper boundary component has rank one, so no cone system is chosen, and each boundary chart is the
+total space of a line bundle over an abelian scheme. The construction uses the degeneration theory
+of ShimuraCompactifications Layer 6 and the gluing method of its §§7.1–7.3, not its good-prime
+models.
+
+Standing hypotheses of the layer:
+
+- (10-a) `F ⊂ ℂ` is an imaginary quadratic field of odd discriminant `−D`, with `δ = √−D`,
+  `Im δ > 0`, different `𝔡 = δO_F`, class number `h_F` and Hilbert class field `H_F`; `n ≥ 2`.
+  Hermitian forms are linear in the first variable and conjugate-linear in the second; statements
+  of GeometryOfNumbersAndQuadraticArithmetic §2.7 are applied to the transposed form, as in the
+  Conventions. In this layer `Φ` denotes a cusp label representative, the CM type being the
+  embedding `F ⊂ ℂ`; `E` denotes the universal object of `M₀`, the reflex field being `F`; and the
+  parabolic subgroup of a cusp label is written `R`, `P` being the Krämer filtration. `(W₀, h₀)` and
+  `(W, h_W)` are hermitian `F`-spaces of signatures `(1, 0)` and `(n − 1, 1)` with self-dual
+  `O_F`-lattices `𝔞₀` and `𝔞`. The space `V = Hom_F(W₀, W)` carries the form
+  `h(x, y) = h_W(x(w₀), y(w₀))/h₀(w₀, w₀)`, for any `w₀ ≠ 0`, of signature `(n − 1, 1)`, and
+  `Λ = Hom_{O_F}(𝔞₀, 𝔞)` is self-dual for `h`; every self-dual lattice `Λ` of a hermitian space
+  `(V, h)` of signature `(n − 1, 1)` arises so, from `W₀ = F`, `h₀(a, b) = ab̄`, `𝔞₀ = O_F`,
+  `W = V` and `𝔞 = Λ`. `G ⊆ GU(W₀) × GU(W)` is the subgroup of pairs with equal similitude
+  factors, `𝒟` the domain of negative definite complex lines in `W ⊗_ℚ ℝ`, and `K ⊆ G(𝔸_f)` the
+  stabilizer of `𝔞̂₀` and `𝔞̂` (BHKRY20, §2.1, pp. 14–15). A point `y` of `𝒟` is taken with the
+  homomorphism `𝕊 → G_ℝ` under which `z` acts on `W₀ ⊗_ℚ ℝ` and on `y^⊥` as multiplication by `z`
+  and on `y` as multiplication by `z̄`, `F ⊗_ℚ ℝ` being `ℂ` through `F ⊂ ℂ`; this makes `(G, 𝒟)`
+  the Shimura datum of §6.1 for `F⁺ = ℚ` (BHKRY20, Remarks 2.1.3–2.1.4, p. 16).
+  `M₀` is the stack `M₀^a` of
+  §6.6 for `F` with `a = ℤ`: elliptic curves with an `O_F`-action through the
+  structure map on `Lie` and a principal polarization, finite étale over `O_F`.
+- (10-b) `M_Pap`, its Krämer enhancement `M_Kra → M_Pap`, the stacks `N_Pap` and `N_Kra`, and
+  `Sing ⊂ M_Pap` and `Exc = M_Kra ×_{M_Pap} Sing` are those of §7.11 for the data of (10-a), the
+  lattice `Λ` with its stabilizer as level (the global model of §7.10 with the wedge equations and
+  the Krämer enhancement of §7.4 at the primes dividing `D`). By §7.11, `M_Pap` and `M_Kra` are open
+  and closed in `M₀ ×_{O_F} N_Pap` and `M₀ ×_{O_F} N_Kra`, they are the models
+  `S_Pap ⊇ Sing` and `S_Kra ⊇ Exc` of BHKRY20 §2.3 (pp. 19–22), `Sing` is finite over `O_F` and
+  lies above the primes dividing `D`, and `Exc` is a disjoint union of effective Cartier divisors;
+  their generic fibre is the Shimura variety of `(G, 𝒟)` at level `K` (BHKRY20, Proposition 2.2.1,
+  p. 17). `A₀` and `A` are the universal CM factor and the
+  universal abelian scheme of signature `(n − 1, 1)`, and `P ⊂ Lie A` is the Krämer filtration on
+  `M_Kra`.
+
+### 10.1 Boundary data of unitary cusp labels
+
+Define `UnitaryBoundaryChart` (suggested home `TauCeti/Geometry/Shimura/Unitary/BoundaryChart`),
+under (10-a). A cusp label representative is a pair `Φ = (R, g)` of a parabolic subgroup `R ⊆ G`
+and `g ∈ G(𝔸_f)`; it is proper when `R` is the stabilizer of an isotropic `F`-line `J ⊂ W`, and
+improper when `R = G`. Put `Q_Φ = G` when `R = G`; for proper `Φ` let `Q_Φ ⊆ R` be the normal
+subgroup of the elements acting on `W₀`, `J`, `J^⊥/J` and `W/J^⊥` through `a`, `aā`, `a` and `1`
+for a point `a` of `Res_{F/ℚ} G_m` (BHKRY20, (3.1.1), p. 41). Two representatives are
+`K`-equivalent when `(R′, g′) = (γRγ⁻¹, γrgk)` with `γ ∈ G(ℚ)`, `r ∈ Q_Φ(𝔸_f)` and `k ∈ K`; a
+cusp label is a `K`-equivalence class, and the improper representatives form one class. For a
+proper `Φ` put `g𝔞 = W ∩ g𝔞̂` and `g𝔞₀ = W₀ ∩ g𝔞̂₀`, self-dual once `h_W` and `h₀` are divided by
+the same positive rational number. The filtration `0 ⊂ J ⊂ J^⊥ ⊂ W` gives the rank-one projective
+`O_F`-modules `𝔪 = g𝔞 ∩ J` and `𝔫 = g𝔞/(g𝔞 ∩ J^⊥)` and the lattice
+`gr = (g𝔞 ∩ J^⊥)/(g𝔞 ∩ J)` of `J^⊥/J`. Put `L_0(Φ) = Hom_{O_F}(g𝔞₀, gr)` with the form induced
+by `h`; it is `(L_g ∩ I^⊥)/(L_g ∩ I)` for `L_g = Hom_{O_F}(g𝔞₀, g𝔞)` and the isotropic line
+`I = Hom_F(W₀, J)` of `V`. Put `Λ_0(Φ) = Hom_{O_F}(gr, g𝔞₀)`, with the form for which adjunction
+`x ↦ x^∨` is a conjugate-linear isometry from `L_0(Φ)`, and `Δ_Φ = U(Λ_0(Φ)) × Aut_{O_F}(𝔫)`.
+
+Let `A_Φ` be the stack over `O_F` of triples `(A₀, B, ϱ)`: `A₀` a point of `M₀`; `B` an abelian
+scheme of relative dimension `n − 2` with an `O_F`-action, through the structure map on `Lie B`,
+and a principal polarization whose Rosati involution induces conjugation on `O_F`; `ϱ` an
+isomorphism of étale sheaves of hermitian `O_F`-modules from `Λ_0(Φ)` to `Hom_{O_F}(B, A₀)` with
+the form `(f, f′) ↦ f∘λ_B⁻¹∘f′^∨∘λ₀ ∈ End_{O_F}(A₀) = O_F`, `λ₀` and `λ_B` being the principal
+polarizations. Let `B_Φ = Hom_{O_F}(𝔫, B)` over `A_Φ`, with
+universal `c : 𝔫 → B`. Let `Sym_Φ` be the quotient of `Sym²_ℤ(𝔫)` by the classes of
+`(xμ)⊗ν − μ⊗(x̄ν)`, `x ∈ O_F`, `μ, ν ∈ 𝔫`, ordered by `μ⊗μ ≥ 0`. The pullback `L(μ⊗ν)` of the
+Poincaré bundle along `(c(μ), c(ν)) : B_Φ → B × B ≅ B × B^∨` depends only on the class of `μ⊗ν`
+in `Sym_Φ`, with `L(χ + χ′) ≅ L(χ) ⊗ L(χ′)`. Put `L_Φ = L(χ₀)` for the positive generator `χ₀`,
+`C_Φ = Spec_{B_Φ} ⊕_{ℓ∈ℤ} L_Φ^{⊗ℓ}` and `C*_Φ = Spec_{B_Φ} ⊕_{ℓ≥0} L_Φ^{⊗ℓ}`, the total space of
+`L_Φ^{−1}`, whose zero section `B_Φ` is cut out by `⊕_{ℓ>0} L_Φ^{⊗ℓ}`: the `G_m`-torsor of ShimuraCompactifications §0.21
+with weight-one line `L_Φ`, and its embedding for the positive ray (ShimuraCompactifications §0.8). On `A_Φ` put
+`ω_Φ = (Lie A₀ ⊗ 𝔪_c)^∨`, where `𝔪_c` is the largest quotient of `𝔪 ⊗_ℤ O_{A_Φ}` on which `O_F`
+acts through the conjugate of the structure map. `Δ_Φ` acts by
+`(u, t)·(A₀, B, ϱ, c) = (A₀, B, ϱ∘u⁻¹, c∘t⁻¹)` and preserves `L_Φ`, so it acts on `C_Φ ⊂ C*_Φ`.
+
+For a point `E` of `M₀`, with principal polarization `λ_E`, write `P_E(a, b)` for the pullback of
+the Poincaré bundle of `E` along `(a, λ_E(b))`, so that `P_E(xa, b) ≅ P_E(a, x̄b)` for `x ∈ O_F`.
+For a positive definite self-dual hermitian `O_F`-lattice `L`, let `λ_{E⊗L}` be the homomorphism
+from the Serre tensor `E ⊗_{O_F} L` to its dual for which the pullback of the Poincaré bundle
+along `(c, λ_{E⊗L}(c′))`, at points `c = Σ sᵢ ⊗ xᵢ` and `c′ = Σ s′ⱼ ⊗ x′ⱼ`, is
+`⊗_{i,j} P_E(h(xᵢ, x′ⱼ)sᵢ, s′ⱼ)`, and let
+`Q_{E⊗L}` be the pullback of the Poincaré bundle along `a ↦ (γa, λ_{E⊗L}(a))`, `γ = (1 + δ)/2`,
+whose pullback along a point `Σ sᵢ ⊗ xᵢ` is
+`⊗_{i<j} P_E(h(xᵢ, xⱼ)sᵢ, sⱼ) ⊗ ⊗_i P_E(γ·h(xᵢ, xᵢ)sᵢ, sᵢ)`.
+
+Prove: (a) `Sym_Φ` is free of rank one over `ℤ`, because `D` is odd; (b) `L_0(Φ)` and `Λ_0(Φ)`
+are positive definite self-dual hermitian `O_F`-lattices of rank `n − 2`; (c) two proper
+representatives are `K`-equivalent exactly when their lattices `L_0` are isometric and their
+modules `𝔫` isomorphic, and `Δ_Φ` is isomorphic to the finite group
+`(R(ℚ) ∩ Q_Φ(𝔸_f)·(gKg⁻¹ ∩ R(𝔸_f)))/Q_Φ(ℚ)`; (d) `(A₀, B, ϱ) ↦ Hom_{O_F}(𝔫, A₀)` is an
+isomorphism `A_Φ ≅ M₀`, which, `E` being the universal object of `M₀`, identifies `B_Φ` with the
+Serre tensor `E ⊗_{O_F} L_0(Φ)`, `L_Φ` with `Q_{E⊗L_0(Φ)}` and `ω_Φ` with
+`𝔡·(Lie E)^∨ ⊆ (Lie E)^∨`; hence `A_Φ` is finite étale over `O_F` and `B_Φ` is an abelian scheme
+of relative dimension `n − 2` over it; (e) `λ_{E⊗L}` is well defined, and it is a principal
+polarization whose Rosati involution induces conjugation on `O_F` (BHKRY20, Definitions
+3.1.1–3.1.2, (3.1.1)–(3.1.5), Remark 3.1.3 and Lemma 3.1.4, pp. 41–43; §3.3 and Remark 3.3.2,
+pp. 44–45; §3.4, (3.4.3) and Proposition 3.4.4, pp. 47–48; §3.5 and Proposition 3.5.1,
+pp. 51–52; How15, §2.4, pp. 13–14). The route splits `g𝔞 = 𝔪 ⊕ gr ⊕ 𝔫` with isotropic outer summands
+orthogonal to `gr`, which is possible because `D` is odd (How15, Proposition 2.6.3, pp. 17–18),
+and reads (b) and (c) off the splitting; it proves (a) by writing out the relations on a `ℤ`-basis
+of `𝔫`, and (d) by the inverse `E ↦ (A₀, Hom_{O_F}(Λ_0(Φ), A₀), ϱ)` with `A₀ = E ⊗_{O_F} 𝔫`,
+`ϱ` tautological and `B` polarized by `λ_{A₀⊗L_0(Φ)}` through
+`A₀ ⊗_{O_F} L_0(Φ) ≅ Hom_{O_F}(Λ_0(Φ), A₀)`, `a ⊗ x ↦ h_Λ(·, x^∨)a`, `h_Λ` being the form of
+`Λ_0(Φ)`; following the Poincaré bundles of `B`, `A₀` and `E` through these isomorphisms carries
+`L_Φ` to `Q_{E⊗L_0(Φ)}`. For (e) the recipe is balanced, because `h` is linear in its first
+variable and `P_E(xa, b) ≅ P_E(a, x̄b)`, so it defines a biextension and a homomorphism to the dual;
+it is symmetric because `h` is hermitian, positive because `h` is positive definite, and an
+isomorphism because `L` is self-dual, as a splitting `L ⊕ L′ ≅ O_F^m` shows.
+
+*Needs:* §6.6; ShimuraCompactifications §§0.8 and 0.21; AbelianSchemesAndArithmeticModuli §§A1.3,
+A1.3a, A2.2, A2.3, A2.5, A3.9 and A4.7a; GeometryOfNumbersAndQuadraticArithmetic §2.7;
+SchemeAndStackFoundations §1.19.
+
+**Checks.**
+
+- Odd `D` is needed in (a). For `𝔫 = O_F = ℤ[π]` with `t = π + π̄`, the relations of `Sym_Φ` on
+  the basis `1⊗1, 1⊗π, π⊗π` of `Sym²_ℤ(O_F)` are generated by `2(1⊗π) − t(1⊗1)` and
+  `π⊗π − ππ̄(1⊗1)`. For odd `D`, `π = (1 + δ)/2` has `t = 1`, so `Sym_Φ ≅ ℤ` with positive
+  generator `χ₀` the class of `1⊗π` and `1⊗1 = 2χ₀`. For `F = ℚ(i)`, `D = 4`, `π = i` has `t = 0`,
+  and `Sym_Φ ≅ ℤ ⊕ ℤ/2`, the class of `1⊗i` being of order two: not free.
+- A positive definite self-dual hermitian `O_F`-lattice of rank one is a fractional ideal `𝔟` with
+  the form `bb̄′/N(𝔟)`, and multiplication by `c ∈ F^×` is an isometry from `𝔟` to `c𝔟`, so there is
+  one isometry class for each ideal class. Hence for `h_F = 1` and `n = 3` the lattices `L_0(Φ)` and
+  the modules `𝔫` have one class each, and by (c) all proper representatives are `K`-equivalent; for
+  `F = ℚ(√−3)`, `Δ_Φ = U(O_F) × O_F^× = μ₆ × μ₆` has order 36.
+- For `L = O_F` with `h(x, y) = xȳ` the identification `E ⊗_{O_F} O_F = E`, `s ⊗ x ↦ xs`, carries
+  `λ_{E⊗L}` to `λ_E`, since `P_E(xȳs, s′) ≅ P_E(xs, ys′)`, and `Q_{E⊗L}` is `P_E(γs, s)`, whose
+  square is `P_E(γs, s) ⊗ P_E(γ̄s, s) = P_E(s, s)` because `γ + γ̄ = 1` and
+  `P_E(γ̄s, s) ≅ P_E(s, γs) ≅ P_E(γs, s)`. For the form `2xȳ`, which is not self-dual, the same
+  recipe gives `2λ_E`, of degree 4: self-duality is what makes `λ_{E⊗L}` principal.
+
+### 10.2 Canonical toroidal compactifications of the wedge and Krämer models
+
+Construct `UnitaryToroidalModel` (suggested home `TauCeti/Geometry/Shimura/Unitary/Toroidal`):
+under (10-a) and (10-b), for `□ ∈ {Pap, Kra}`, the canonical toroidal compactification
+`M_□ ⊆ M_□*`, an open immersion into a separated Deligne–Mumford stack over `O_F`, with a
+stratification `M_□* = ⊔_Φ M_□*(Φ)` by locally closed substacks indexed by the cusp labels of §10.1,
+the open model being the stratum of the improper label. Prove:
+
+(a) `M_□*` is proper and flat over `O_F` of relative dimension `n − 1`, smooth over `O_F[1/D]`,
+and contains `M_□` as a dense open substack; (b) `M_Kra*` is regular, and `M_Pap*` is normal and
+Cohen–Macaulay with Cohen–Macaulay fibres, geometrically normal for `n ≥ 3`; (c) the boundary
+`∂M_□* = ⊔_{Φ proper} M_□*(Φ)` is a divisor, smooth and proper over `O_F`; each proper stratum is
+closed, and its components over `ℂ` are defined over `H_F` and permuted simply transitively by
+`Gal(H_F/F)`, so there are `h_F` of them; for `n ≥ 3` the boundary meets every connected component
+of `M_□*` over `ℂ` and every irreducible component of every fibre of `M_Pap*` over a closed point
+of `Spec O_F`; (d) for proper `Φ` there is a canonical identification `M_□*(Φ) = Δ_Φ∖B_Φ`, which
+extends to an isomorphism `Δ_Φ∖(C*_Φ)^∧ ≅ (M_□*)^∧` from the completion of `C*_Φ` along `B_Φ` to
+the completion of `M_□*` along `M_□*(Φ)`; (e) `M_Kra → M_Pap` extends uniquely to a
+stratum-preserving morphism `M_Kra* → M_Pap*`, compatible with (d), which restricts to an
+isomorphism `M_Kra* ∖ Exc ≅ M_Pap* ∖ Sing`; `Sing` and `Exc` are closed in the compactifications
+and do not meet the boundary; (f) `A` with its `O_F`-action extends to a semi-abelian scheme `G`
+over `M_□*`, which at a geometric point of the boundary is an extension of a principally polarized
+abelian variety with `O_F`-action of signature `(n − 2, 0)` by a torus whose character group is a
+projective `O_F`-module of rank one, and `P` extends to a subsheaf `P ⊂ Lie G` on `M_Kra*`
+satisfying Krämer's conditions: a local direct summand of rank `n − 1` on which `O_F` acts through
+the structure map, acting on `Lie G/P` through its conjugate; (g) the line bundle
+`ω = (Lie A₀ ⊗ Lie A/P)^∨` of `M_Kra` extends uniquely to `M_Kra*` so that (d) identifies it with
+the pullback of `ω_Φ`; a line bundle `Ω` on `M_Pap` with an isomorphism `Ω ≅ ω^{⊗2}` over
+`M_Pap ∖ Sing = M_Kra ∖ Exc` extends uniquely to `M_Pap*` with the isomorphism extended over
+`M_Pap* ∖ Sing`, and (d) identifies the extension with `ω_Φ^{⊗2}`; (h) a rational section `ψ` of
+`ω^{⊗k}` on `M_Kra*`, regular on an open neighbourhood of a proper stratum `M_Kra*(Φ)`, has through
+(d) a Fourier–Jacobi expansion `ψ = Σ_{ℓ≥0} FJ_ℓ(ψ)·q^ℓ` with
+`FJ_ℓ(ψ) ∈ H⁰(B_Φ, ω_Φ^{⊗k} ⊗ L_Φ^{⊗ℓ})`, `q` the tautological section of the pullback of
+`L_Φ^{−1}` to `C*_Φ`, whose divisor is `B_Φ`; the same holds for rational functions, and for
+rational sections of `Ω^{⊗k}` on `M_Pap*` with coefficients in
+`H⁰(B_Φ, ω_Φ^{⊗2k} ⊗ L_Φ^{⊗ℓ})`; (i) over `ℂ`: for proper `Φ` let `𝒟_Φ ⊇ 𝒟` be the set of
+`F`-stable real planes `y ⊂ W ⊗_ℚ ℝ` with `W ⊗_ℚ ℝ = (J^⊥ ⊗_ℚ ℝ) ⊕ y`, a complex manifold
+through `y ↦ y_F`, the line of `y ⊗_ℝ ℂ` on which `F` acts through `F ⊂ ℂ`, and put
+`K_Φ = gKg⁻¹ ∩ Q_Φ(𝔸_f)`; then `C_Φ(ℂ)` is isomorphic to `Q_Φ(ℚ)∖𝒟_Φ × Q_Φ(𝔸_f)/K_Φ`,
+compatibly with `Δ_Φ`, which acts on the right through `R(ℚ) ∩ Q_Φ(𝔸_f)·(gKg⁻¹ ∩ R(𝔸_f))` on
+both factors, and with `ω_Φ`, which becomes the line bundle with fibre `Hom_ℂ(W₀ ⊗_F ℂ, y_F)` at
+`y`; and for a `Δ_Φ`-stable open neighbourhood `U` of `B_Φ(ℂ)` in `C*_Φ(ℂ)`, small enough that
+`U ∩ C_Φ(ℂ)` lies in the image of `𝒟 × Q_Φ(𝔸_f)`, the map `(y, h) ↦ (y, hg)` from there to
+`M_□(ℂ) = G(ℚ)∖𝒟 × G(𝔸_f)/K` extends to an isomorphism of `Δ_Φ∖U` onto an open neighbourhood of
+`M_□*(Φ)(ℂ)` in `M_□*(ℂ)` whose completion along `B_Φ(ℂ)` is (d) over `ℂ`; so the coefficients
+`FJ_ℓ(ψ)` of (h) of a section `ψ` over `ℂ` are those of its expansion `ψ = Σ_{ℓ≥0} FJ_ℓ(ψ)·q^ℓ`,
+convergent on `U` (How15, Theorem 2.5.2, p. 16, Definition 2.6.1 and Propositions 2.6.2–2.6.3,
+pp. 16–18, and §3.3, pp. 26–28; BHKRY20, §1.1, p. 3; §3.2 and Proposition 3.3.3, pp. 43–46;
+Proposition 3.5.1, p. 52; Theorem 3.7.1 and Remark 3.7.2, pp. 55–57; §3.8 and Remark 3.8.1,
+pp. 57–58; §3.9, pp. 58–66; proofs of Proposition 6.4.1, Lemmas 6.4.2–6.4.3 and Proposition
+6.5.2, pp. 88–93).
+
+The route is Howard's. For each rank-one projective `O_F`-module `𝔫`, the line bundles `L(χ)` of
+§10.1 over `Hom_{O_F}(𝔫, B)`, `B` running over the moduli of principally polarized `O_F`-abelian
+schemes of signature `(n − 2, 0)` (finite étale over `O_F` by the deformation argument of How15
+Proposition 2.1.2, p. 7), give tautological degeneration data on the total space of `L_Φ^{−1}`,
+positive along the zero section. At each boundary point Mumford's construction and the
+equivalence of ShimuraCompactifications §§6.5–6.6 give a degenerating family whose generic fibre satisfies the wedge condition
+and carries the Krämer filtration `ker(π ⊗ 1 − 1 ⊗ π)` on `Lie`, `O_F = ℤ[π]` (How15, Lemmas
+2.3.5–2.3.6, pp. 11–12). It is approximated over an étale neighbourhood
+(AlgebraicModuliForArithmeticGeometry Layer 6), which maps étale to the complement of `Sing` by
+the Kodaira–Spencer criterion (How15, Propositions 2.2.1 and 2.5.1, pp. 9 and 14), and these
+charts are glued to `N_□` by the normalization of the étale relation, as ShimuraCompactifications §§7.1–7.3
+do at good primes; homomorphisms extend by ShimuraCompactifications §6.8. Properness is the
+valuative criterion, as in its §7.5:
+after semistable reduction (NeronModelsAndSemistableAbelianVarieties §3.10), the wedge condition
+makes the character group of the torus part a projective `O_F`-module of rank one (How15, Lemma
+2.3.5), so the degeneration lands in a chart and no cone system enters. This compactifies
+`N_Kra` (How15, Theorem 2.5.2) and, by the same gluing, the charts avoiding `Sing`, `N_Pap`;
+`M_□*` is the Zariski closure of `M_□` in the product of `M₀` with the compactification of `N_□`,
+whose strata are the quotients `Δ_Φ∖B_Φ` of §10.1 (BHKRY20, proof of Theorem 3.7.1, p. 56). The
+Galois action on boundary components is the reciprocity law of How15 Proposition 2.6.2; (b)
+holds because the charts are smooth over `O_F` and `M_Pap`, `M_Kra` have these properties
+(§§7.8 and 7.11); `Sing` is finite over `O_F` and `Exc` proper over `Sing`
+(§7.11), so both are closed in the compactifications, and the charts avoid them;
+for `n ≥ 3` each connected component of the complex fibre
+is a noncompact arithmetic quotient, `V` being isotropic, so its closure meets the boundary, and
+by (a), (b) and Zariski's connectedness theorem every irreducible component of a fibre of
+`M_Pap*` meets it. For (i), a point of `C_Φ(ℂ)` is the 1-motive `𝔫 → 𝔹` of the degeneration
+datum of (d), with `A₀` and `ϱ`; its mixed Hodge structure, with weight filtration
+`0 ⊂ J ⊂ J^⊥ ⊂ W`, and that of `A₀` have Hodge filtrations given by a point of `𝒟_Φ`, which
+gives the isomorphism, and following `ω_Φ` through it gives its fibre (BHKRY20, proofs of
+Propositions 3.3.3 and 3.5.1); over `ℂ` Mumford's construction of ShimuraCompactifications §6.5 on the tautological data is
+the analytic quotient of the torus extension by the image of `𝔫`, convergent near the zero
+section, and in Howard's coordinates `U` is a punctured disc bundle in `q` over `B_Φ(ℂ)`, glued to
+`M_□(ℂ)` by `(y, h) ↦ (y, hg)` (How15, §3.3).
+
+The API: `UnitaryToroidalModel.openImmersion`; `.proper`; `.boundaryStratum` (the strata of (c)
+and their components over `ℂ`); `.formalBoundary` (the isomorphism of (d)); `.toPappas` (the
+morphism of (e)); `.semiAbelian`; `.hodgeLine` (the extensions of (g)); `.fourierJacobi` (the
+expansion of (h), linear in `ψ`); `.analyticBoundary` (the comparison of (i)).
+
+*Needs:* §§6.1, 6.6, 7.4, 7.8, 7.10, 7.11 and 10.1; ShimuraCompactifications §§6.1, 6.4, 6.5, 6.6
+and 6.8; PELModuli §M2.10; ShimuraVarieties §§0.5 and 5.10; AdelicAlgebraicGroups §3.4;
+AlgebraicModuliForArithmeticGeometry Layer 6; NeronModelsAndSemistableAbelianVarieties §3.10;
+ComplexComparisonPartII §§C0.3, C0.4 and C0.7; SchemeAndStackFoundations §§1.14, 1.19, 1.20,
+1.21, 4.8 and 4.9 (étale groupoids, Deligne–Mumford stacks, properties of morphisms of stacks,
+quotient stacks, formal completion and Stein factorisation); Tau Ceti mixed Hodge structures.
+
+**Checks.**
+
+- For `n ≥ 3` the boundary is not empty: the trace form `Tr_{F/ℚ} h` of `V` is a rational
+  quadratic form of signature `(2n − 2, 2)` in `2n ≥ 6` variables, isotropic by Meyer's theorem,
+  and since `Tr_{F/ℚ} h(x, x) = 2h(x, x)` an isotropic `x ≠ 0` gives the isotropic line `x(W₀)` of
+  `W`, hence a proper cusp label. With the second Check of §10.1, for `F = ℚ(√−3)` and `n = 3` the
+  boundary is one stratum, with `h_F = 1` component over `ℂ`.
+- For `n = 2` the boundary can be empty, and then (a) says that `M_Pap` and `M_Kra` are already
+  proper over `O_F`. Take `F = ℚ(√−15)`, `𝔟` a prime of `O_F` above `2`, which splits since
+  `−15 ≡ 1 mod 8`, and `Λ = O_F ⊕ 𝔟` with `h((a, b), (a′, b′)) = aā′ − bb̄′/2`: it is self-dual of
+  signature `(1, 1)`, `bb̄′/2` being the self-dual form of `𝔟`. An isotropic vector would make `2`
+  the norm `N(b/a)` of an element of `F`, but `2` is not a square modulo `3`, so it is not a norm
+  from `ℚ_3(√−15)`; hence `V` is anisotropic and there is no proper cusp label (BHKRY20, Remark
+  3.7.2, p. 57).
+
+### Examples
+
+- `n = 2`: `L_0(Φ) = 0`, `B_Φ = A_Φ ≅ M₀`, `L_Φ` is trivial and `C_Φ = G_m × A_Φ` (BHKRY20,
+  Remark 3.3.1, p. 45), so each proper stratum is étale and proper over `O_F`: the cusps of the
+  compactified curves. Above a prime `𝔭` dividing `D` the wedge model is étale locally
+  `O_{F,𝔭}[x, y]/(xy − p)`, whose special fibre `xy = 0` is not normal, and the Krämer model is
+  étale locally `O_{F,𝔭}[x, y]/(xy − ϖ)` for a uniformizer `ϖ`, which is regular; this is why (b)
+  of §10.2 asks for geometrically normal fibres only when `n ≥ 3` (BHKRY20, proofs of Theorems
+  2.3.2–2.3.3, pp. 20–21).
+
+### Dependencies
+
+Within this roadmap: Layer 6 (§6.1, §6.6); Layer 7 (§7.4, §7.8, §7.10, §7.11).
+
+Suppliers: ShimuraCompactifications §§0.8, 0.21, 6.1, 6.4, 6.5, 6.6 and 6.8; PELModuli §M2.10;
+ShimuraVarieties §§0.5 and 5.10; AdelicAlgebraicGroups §3.4; AbelianSchemesAndArithmeticModuli
+§§A1.3, A1.3a, A2.2, A2.3, A2.5, A3.9 and A4.7a; GeometryOfNumbersAndQuadraticArithmetic §2.7;
+AlgebraicModuliForArithmeticGeometry Layer 6; NeronModelsAndSemistableAbelianVarieties §3.10;
+ComplexComparisonPartII §§C0.3, C0.4 and C0.7; SchemeAndStackFoundations §§1.14, 1.19, 1.20, 1.21,
+4.8 and 4.9.
+
 ## Downstream consumers
 
 SelmerIwasawaCohomologyPartII uses the models of Layers 7 and 8 in its Layers 2 and 5. The native
@@ -1826,6 +2110,10 @@ conjecture in the principal, almost self-dual and Krämer cases, and the arithme
 apart from the single divisor Z(x₀) of §2.4, through which π₂ factors, the special cycles and
 intersection numbers themselves are not constructed here.
 
+GrossZagierAndArithmeticHeightsPartII uses the compactifications of Layer 10 for the divisors of
+unitary Borcherds products above the primes ramified in F and for the special divisors at the
+boundary (its §§12.5 and 12.14).
+
 ## Scope and ownership
 
 This roadmap owns: O-frames and their windows, the Witt O-frame (F, V and `I_O(R)` over an arbitrary
@@ -1844,7 +2132,12 @@ PELModuli §M4.7 beyond primes unramified in the CM field (Layer 6); the RSZ, Li
 Liu–Tian–Xiao–Zhang–Zhu integral models, in particular the models of LTXZZ22 §§4.2 and 5.2 (Layers 7
 and 8); for F⁺=ℚ and F imaginary quadratic of odd discriminant, the comparison of the global wedge
 model with the moduli of pairs of Bruinier–Howard–Kudla–Rapoport–Yang and the singular and
-exceptional loci of the wedge and Krämer models (§7.11); and the Tate–Dieudonné comparison for basic CM pairs, quotients of formal schemes by discrete
+exceptional loci of the wedge and Krämer models (§7.11); the boundary data of the cusp labels of
+these models, with the principal polarization of the Serre tensor of a CM elliptic curve by a
+positive definite self-dual hermitian lattice, and their canonical toroidal compactifications over
+the ring of integers of the field, with their strata, formal boundary charts and their complex
+description, semi-abelian family, extended Hodge line and Fourier–Jacobi expansions (Layer 10); and
+the Tate–Dieudonné comparison for basic CM pairs, quotients of formal schemes by discrete
 groups and the basic-locus uniformizations (Layer 9).
 
 It leaves to other roadmaps, by section:
@@ -1905,7 +2198,17 @@ It leaves to other roadmaps, by section:
   contract gap:unitary-multichain-stabilizer.
 - Quasi-projectivity and properness of PEL moduli at good primes are ShimuraCompactifications §§7.3,
   7.5 and 7.18; at the remaining primes and parahoric levels they are the contract
-  gap:bad-prime-projectivity.
+  gap:bad-prime-projectivity. Relative torus embeddings and split-torus torsors, semi-abelian
+  schemes, polarized degeneration data, Mumford's construction, the degeneration equivalence and the
+  extension of homomorphisms are ShimuraCompactifications §§0.8, 0.21, 6.1, 6.4–6.6 and 6.8; Layer 10
+  applies them to the models of §7.11, whose cusp lattices have rank one.
+- Serre tensors and their Lie algebras, Poincaré bundles, polarizations and the Rosati involution are
+  AbelianSchemesAndArithmeticModuli §§A1.3a, A4.7a, A2.2–A2.3, A2.5 and A3.9; Layer 10 adds the
+  principal polarization of the Serre tensor of a CM elliptic curve by a self-dual hermitian lattice.
+  Reduction theory of arithmetic quotients is AdelicAlgebraicGroups §3.4, semistable reduction
+  NeronModelsAndSemistableAbelianVarieties §3.10, Artin approximation
+  AlgebraicModuliForArithmeticGeometry Layer 6, and complex analytic spaces, holomorphic bundles and
+  analytification ComplexComparisonPartII Layer C0.
 
 The special-fibre geometry built on the models of Layers 7 and 8 — the basic isogeny correspondence
 of LTXZZ22 Theorem 4.3.5, the balloon, ground and link strata, link cohomology, the semistable
@@ -1987,9 +2290,10 @@ The declarations consumed, with what is assumed of them:
 §§M0.4, M0.6, M0.7, M0.10, M0.16–M0.18, M0.22–M0.25 (symplectic lattices, PEL data, the similitude group, bad primes and the good-prime base,
 reflex fields, the Kottwitz determinant condition, hermitian and skew-hermitian spaces, generalized CM
 types); §§M1.1, M1.3, M1.6, M1.7, M1.9, M1.13 (quasi-isogenies, unitary O_F-abelian schemes and their signature type, level structures, the moduli problem M_H
-over a base of good primes, the adelic problem, level change and Hecke action); §§M2.8, M2.11, M2.12,
-M2.14, M2.15 (representability and smoothness at good primes, properness when End_B(V) is a division
-algebra, deformations of unitary abelian schemes, kernel ranks of isogenies, displays); §§M3.1–M3.2,
+over a base of good primes, the adelic problem, level change and Hecke action); §§M2.8, M2.10, M2.11, M2.12,
+M2.14, M2.15 (representability and smoothness at good primes, the Kodaira–Spencer map, used in
+§10.2, properness when End_B(V) is a division algebra, deformations of unitary abelian schemes,
+kernel ranks of isogenies, displays); §§M3.1–M3.2,
 M3.8 (forms of the skew-hermitian module, the Hasse principle, the hermitian space of homomorphisms
 from a CM object); §§M4.3, M4.5–M4.8 (canonical models, normalized models at higher p-level, CM moduli
 at primes unramified in F); §M5.5 (unitary PEL data with prescribed signatures). These are assumed
@@ -2010,7 +2314,10 @@ nilpotent.
 
 §§A4.1, A4.3, A4.7, A4.8, A4.9 (integral Tate modules, first de Rham cohomology, Grothendieck–Messing,
 effectivity of polarized formal lifts, Serre–Tate with structures); §§A6.10, A6.11, A6.13
-(characteristic polynomials, their Tate-module form, degrees of polarized isogenies).
+(characteristic polynomials, their Tate-module form, degrees of polarized isogenies); §§A1.3, A1.3a,
+A2.2, A2.3, A2.5, A3.9 and A4.7a (invariant differentials, the Serre tensor, the dual abelian scheme,
+Poincaré bundle and biextensions, polarizations, the Rosati involution, the Lie algebra of a Serre
+tensor), used in §10.1.
 
 ### From TauCetiRoadmap.FiniteFlatGroupsAndIntegralPadicHodgeTheory
 
@@ -2056,11 +2363,14 @@ Berthelot generic fibre on Conrad's category FS_C and étaleness of generic fibr
 
 Layer 1 (descent, algebraic spaces and stacks) for the algebraic integral models; Layer 4
 (deformations, formal schemes and models) for the local-model charts; §0.17 (depth, Cohen–Macaulay
-modules and Serre's conditions) for the normality and Cohen–Macaulay property in §7.11.
+modules and Serre's conditions) for the normality and Cohen–Macaulay property in §7.11; §§1.14,
+1.19–1.21, 4.8 and 4.9 (groupoids, algebraic and Deligne–Mumford stacks, quotient stacks, formal
+completion, formal functions and Stein factorisation) for Layer 10.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
-§1.3 (coherent quotients, Plücker embeddings and the tangent Hom formula of Grassmannians).
+§1.3 (coherent quotients, Plücker embeddings and the tangent Hom formula of Grassmannians); Layer 6
+(Artin approximation), used in §10.2.
 
 ### From TauCetiRoadmap.GeometryOfNumbersAndQuadraticArithmetic
 
@@ -2077,8 +2387,9 @@ varieties and good reduction).
 ### From TauCetiRoadmap.ShimuraVarieties
 
 §1.7 (compact-open level category); §§2.5–2.7 (Baily–Borel quotients and their algebraization); §4.5
-(torus canonical models); §5.10 (main theorem of complex multiplication); §6.7 (canonical models of
-abelian type).
+(torus canonical models); §5.10 (main theorem of complex multiplication, also used in §10.2); §6.7
+(canonical models of abelian type); §0.5 (connected components of arithmetic quotients), used in
+§10.2.
 
 ### From TauCetiRoadmap.RiemannHypothesisForDirichletLFunctions.HermitianFormsAndLattices
 
@@ -2101,6 +2412,21 @@ chains for GL and GSp.
 
 What ReductiveGroupsPartII must provide (gap:unitary-multichain-stabilizer): For a quadratic extension of p-adic fields, with p>2 or the extension unramified (for p=2 this is RSZ21 Theorem A.1, p. 37), and a polarized periodic lattice multichain, prove its automorphism group scheme smooth, including the Weil-restricted factors when the ground field is ramified over ℚ_p, and identify it with the corresponding stabilizer group scheme.
 
+### From TauCetiRoadmap.AdelicAlgebraicGroups
+
+§3.4 (adelic reduction theory: the arithmetic quotient of a reductive group is compact exactly when its
+derived group is anisotropic), used in §10.2.
+
+### From TauCetiRoadmap.NeronModelsAndSemistableAbelianVarieties
+
+§3.10 (semistable reduction after a finite separable extension), used in the valuative criterion of
+§10.2.
+
+### From TauCetiRoadmap.ComplexComparisonPartII
+
+§§C0.3, C0.4 and C0.7 (holomorphic vector bundles, coherent analytification and the analytification
+of algebraic spaces), used in §10.2(i).
+
 ### From TauCetiRoadmap.ShimuraCompactifications
 
 §7.3 (the integral toroidal model, the open immersion of the PEL moduli of PELModuli §M2.8 into it
@@ -2109,7 +2435,10 @@ stratum is the only one, so the open immersion is surjective and hence an isomor
 (properness of the integral toroidal model for a complete cone system) and §7.18
 (quasi-projectivity of the neat PEL moduli of PELModuli §M2.8), all over a base of good primes in the
 sense of PELModuli §M0.10. Together, §§7.3 and 7.5 make the PEL moduli proper when its datum has no
-nonzero cusp label. §8.7, and §7.6 on a base all of whose
+nonzero cusp label. §§0.8 and 0.21 (relative torus embeddings, the character decomposition of a
+split-torus torsor) and §§6.1, 6.4–6.6 and 6.8 (semi-abelian schemes, polarized degeneration data,
+Mumford's construction, the degeneration equivalence, the extension of homomorphisms) are used in
+Layer 10, at every prime of the base. §8.7, and §7.6 on a base all of whose
 primes are good for the product datum, consume them through finite comparison morphisms from CM-pair
 moduli to the PEL moduli of the product A₀×A; §7.6 on a base with a bad prime, §7.7 and §8.4 consume
 gap:bad-prime-projectivity through the same kind of finite comparison morphism, into the multichain

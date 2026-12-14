@@ -316,7 +316,8 @@ zero, and level zero is an equivalence with abelian schemes over `S`); and
 FormalAbelianScheme.relativeDimension (the relative dimension of `A_n` is one locally constant
 function on the common underlying space of the `S_n`, the same for every `n`, because
 `S_0 → S_n` is a thickening, a homeomorphism inducing isomorphisms of residue fields, and
-`A_0 ≅ A_n ×_{S_n} S_0`). *Needs:* A0.1; SchemeAndStackFoundations §§4.7–4.8.
+`A_0 ≅ A_n ×_{S_n} S_0`). *Needs:* A0.1; A1.2, A1.6, A1.9 (Checks only);
+SchemeAndStackFoundations §§4.7–4.8.
 
 **Checks.**
 
@@ -568,7 +569,7 @@ curve smooth and proper over an algebraically closed `k`, this is the notion "co
 finite étale cover" of ShimuraCompactifications §7.33 and ArakelovGeometryAndAbelianHeights
 §5.0b; for elliptic curves over a function field `k(C)` it is the constancy of the functional
 `j`-invariant in EllipticSurfacesAndUniruledness, Convention 10 (Checks). *Needs:* A0.1, A1.1;
-Mathlib `Etale`, `IsFinite`, `Surjective`.
+A1.6 (Checks only); Mathlib `Etale`, `IsFinite`, `Surjective`.
 
 **Checks.**
 
@@ -1536,10 +1537,10 @@ rational scalars, and is the adjoint for the polarized Weil pairing of A3.7 tens
 a principal `λ` it preserves `End A`; for general `λ`, only `End⁰(A)`. No restriction on the
 characteristic is part of the definition (Milne 2008, §14, p. 61, for the definition and its
 additivity, anti-multiplicativity and `ℚ`-linearity; Milne 2008, §11, p. 53, for polarizations).
-A6.43 extends the involution, and the adjoint `Hom⁰(A, B) → Hom⁰(B, A)` of two polarizations, to
-localized coefficients over any base. The proof: the rational inverse exists by A3.4; contravariance
-of duality gives anti-multiplicativity; symmetry of `λ` (A2.5) gives involutivity; naturality of the
-Poincaré bundle gives adjointness. The API is rosati (as a `ℚ`-linear equivalence
+A6.43 extends the involution, and the adjoint `Hom_D(A, B) → Hom_D(B, A)` of two `D`-polarizations
+(A6.27), to coefficients in a localization `ℤ ⊆ D ⊆ ℚ` over any base. The proof: the rational
+inverse exists by A3.4; contravariance of duality gives anti-multiplicativity; symmetry of `λ`
+(A2.5) gives involutivity; naturality of the Poincaré bundle gives adjointness. The API is rosati (as a `ℚ`-linear equivalence
 `End⁰ A ≃ (End⁰ A)^{mop}`), rosati_mul, rosati_rosati, rosati_algebraMap, weilPairing_rosati
 (`e_{ℓ}^λ(αx, y) = e_ℓ^λ(x, α^† y)`) and rosati_principal_mem_End. *Needs:* A2.2, A2.5, A3.4, A3.7;
 JacobianChallenge Layer E.
@@ -2103,8 +2104,12 @@ canonical ones on `pO_S` to a common structure, so that `S₀ → S` is an objec
 *The crystalline Dieudonné crystal of a Barsotti–Tate group*), and `G₀` a Barsotti–Tate group over
 `S₀`. A
 lift `G/S` of `G₀` determines a locally direct summand Hodge filtration `ω_G ⊂ D(G₀)_S` lifting the
-contravariant exact sequence `0 → ω_{G₀} → D(G₀)_{S₀} → Lie(G₀^∨) → 0` (the Lie module and its dual of
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.44). Grothendieck–Messing:
+contravariant exact sequence `0 → ω_{G₀} → D(G₀)_{S₀} → Lie(G₀^∨) → 0`. Here, for a Barsotti–Tate
+group `G` over a scheme on which `p` is locally nilpotent, `ω_G` is, on an open where `p^N = 0`, the
+module of invariant differentials of the level `G[p^n]`, the same for every `n ≥ N` and locally free
+of finite rank, and `Lie(G^∨)` is the dual of `ω_{G^∨}` for the dual Barsotti–Tate group `G^∨`
+(A4.5) (Illusie, *Grothendieck at Pisa: crystals and Barsotti–Tate groups*, §4.2, pp. 14–15).
+Grothendieck–Messing:
 `G ↦ (ω_G ⊂ D(G₀)_S)` is an equivalence between lifts of `G₀` to `S` and lifts of the Hodge filtration to locally
 direct summands of `D(G₀)_S`; a homomorphism of Barsotti–Tate groups over `S₀` lifts exactly when its
 evaluation preserves the lifted filtrations. For abelian schemes this specialises to
@@ -2128,7 +2133,7 @@ Panny–Robert–Sferlazza, Appendix B, p.35, and used in de Jong's proof;
 Illusie, *Grothendieck and the theory of crystals*, §4.2(v), pp.17–18,
 for the `p`-nilpotent base and locally nilpotent divided-power hypotheses.)
 *Needs:* A4.CR.7.2 (*The crystalline Dieudonné crystal of a Barsotti–Tate group*);
-A4.7 (*Grothendieck–Messing for abelian schemes*); FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.44.
+A4.7 (*Grothendieck–Messing for abelian schemes*).
 
 **Checks.**
 
@@ -2284,9 +2289,7 @@ Prove oddPrimeLifting. Let `p > 2`, `O` the ring of integers of a finite extensi
 field `k`, and `A₀` a principally polarized abelian surface over `k`. Let `G₁` over `O` be a
 principally quasi-polarized object of TruncatedBT (Spec O) p 1 (A4.5a), of height four and
 order `p⁴`, together with a compatible identification `G_{1,k} ≅ A₀[p]`. Here a principal
-quasi-polarization is a Cartier self-duality `λ₁` satisfying `λ₁^∨ = −λ₁` (a principal
-quasi-polarization of level `1` in the sense of
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.43); the pairing is
+quasi-polarization is a Cartier self-duality `λ₁` satisfying `λ₁^∨ = −λ₁`; the pairing is
 strongly alternating since `p > 2`. Then there is a principally
 polarized abelian scheme `A/O` lifting `A₀` with `A[p] ≅ G₁` compatibly with the given identifications.
 The finite group has order `p⁴`, not rank four. The level-one truncated Barsotti–Tate structure and its
@@ -2296,9 +2299,14 @@ not asserted to lift.
 Prove polarizedTruncationLifting under these same hypotheses: there is a principally
 quasi-polarized Barsotti–Tate group `H/O` with identifications `H_k ≅ A₀[p^∞]` and
 `H[p] ≅ G₁`, preserving quasi-polarizations and agreeing over `k` at level one.
-Principally quasi-polarized Barsotti–Tate groups and the preservation of quasi-polarizations are
-those of FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.43, whose principal quasi-polarizations
-restrict to those of every level.
+A principal quasi-polarization of a Barsotti–Tate group `H` is an isomorphism `λ : H → H^∨` onto
+BarsottiTate.dual H with `λ^∨ ∘ κ_H = −λ` for the biduality `κ_H` (A4.5); its level
+`λ_n : H[p^n] → H[p^n]^∨` is then a Cartier self-duality with `λ_n^∨ = −λ_n` (TruncatedBT.cartierDual,
+A4.5a), the notion above for `n = 1`. `A₀[p^∞]` carries the principal quasi-polarization induced by
+the principal polarization of `A₀` through the pairings `e_{p^n}` of A3.5, and an identification `f`
+preserves quasi-polarizations `λ`, `λ′` when `f^∨ ∘ λ′ ∘ f = λ`.
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.43 extends these notions to quasi-isogenies with
+multipliers.
 Thus the theorem extends the prescribed finite group over `O` and the prescribed full tower
 over `k` simultaneously. Its compatible higher levels use A4.5a and the polarized
 Grothendieck–Messing deformation theory of A4.CR.7.2. The proof of oddPrimeLifting applies
@@ -2308,7 +2316,7 @@ theorem (2.17) for the truncated group). The compatible polarized lifting assert
 the target polarizedTruncationLifting here. The generic unpolarized stack smoothness and
 truncation smoothness of FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.23, and its
 quasi-polarized level-one smoothness over `𝔽_p`, have that roadmap as their owner.
-*Needs:* A4.5, A4.5a, A4.CR.7.2, A4.8, A4.9; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.43.
+*Needs:* A3.5, A4.5, A4.5a, A4.CR.7.2, A4.8, A4.9.
 
 **Checks.**
 
@@ -3433,16 +3441,16 @@ A1.8, A2.6, A2.8, A3.2, A5.6, A6.7, finiteEtaleHomExtension above; AlgebraicModu
 
 **Isotriviality over normal bases.** Prove isIsotrivial_iff_genericFibre. Let `k` be a field, `S` a
 normal, integral and locally Noetherian `k`-scheme with function field `K` and an algebraic closure
-`K̄` of `K`, and `A` an abelian scheme over `S`. The following are equivalent: (1) `A` is isotrivial
-over `k` (A1.6a); (2) the generic fibre `A_K` is isotrivial over `k`; (3) `A_{K̄} ≅ B_{K̄}` for an
-abelian variety `B` over `k`; (4) `A ×_S S″ ≅ B ×_k S″` for an abelian variety `B` over `k` and a
+`K̄` of `K`, and `A` an abelian scheme over `S`. The following are equivalent: (i) `A` is isotrivial
+over `k` (A1.6a); (ii) the generic fibre `A_K` is isotrivial over `k`; (iii) `A_{K̄} ≅ B_{K̄}` for an
+abelian variety `B` over `k`; (iv) `A ×_S S″ ≅ B ×_k S″` for an abelian variety `B` over `k` and a
 finite surjective morphism `S″ → S`, étale or not. So over such an `S` isotriviality is a property
 of the generic fibre, and it may be tested after any finite extension of `K`, separable or not, and
 after any finite surjective base change, ramified or not.
 
-*Proof sketch.* (1) ⇒ (2) is isIsotrivial_baseChange of A1.6a, and (1) ⇒ (4) takes `S″ = S′`.
-(2) ⇒ (3) is base change to `K̄`. (4) ⇒ (3): a point of `S″` over the generic point of `S` has a
-residue field finite over `K`, which embeds in `K̄` over `K`. (3) ⇒ (1): let `n = 3`, or `n = 4`
+*Proof sketch.* (i) ⇒ (ii) is isIsotrivial_baseChange of A1.6a, and (i) ⇒ (iv) takes `S″ = S′`.
+(ii) ⇒ (iii) is base change to `K̄`. (iv) ⇒ (iii): a point of `S″` over the generic point of `S` has a
+residue field finite over `K`, which embeds in `K̄` over `K`. (iii) ⇒ (i): let `n = 3`, or `n = 4`
 when `k` has characteristic `3`, so that `n` is invertible on `S`. The `S`-schemes `A[n]` and
 `B[n] ×_k S` are finite étale (A3.2). As `S` is connected, a Galois object `S₁ → S` of the Galois
 category of finite étale `S`-schemes (EtaleCohomologyFoundations §F.0.2) that represents the
@@ -3469,7 +3477,7 @@ Thus `A ×_S S₁ ≅ B ×_k S₁` over the finite étale surjection `S₁ → S
   `≠ 2`, the Legendre family `E : y² = x(x − 1)(x − λ)` over `S = Spec k[λ, 1/(λ(λ − 1))]`, of
   discriminant `16λ²(λ − 1)²`, has closed fibres `E_s` that are elliptic curves over `κ(s) = k`, so
   `E_s ≅ B ×_k κ(s)` with `B = E_s`. Its generic fibre has `j = 256(λ² − λ + 1)³/(λ²(λ − 1)²) ∉ k`
-  (A1.6a, Checks), while `j(B_{K̄}) = j(B) ∈ k` for every elliptic curve `B` over `k`, so (3)
+  (A1.6a, Checks), while `j(B_{K̄}) = j(B) ∈ k` for every elliptic curve `B` over `k`, so (iii)
   fails and `E` is not isotrivial.
 
 ### A6.26 Localized isogeny categories
@@ -3961,8 +3969,8 @@ of `Hom⁰(B, A)` as a right `End⁰(B)`-module (A6.4).
 For an algebraic closure `K̄`, an abelian variety `B′` over `K̄` is a geometric isogeny factor of
 `A` when it is an isogeny factor of `A_{K̄}`, and `B` over `K` is a geometric isogeny factor of `A`
 when `B_{K̄}` is one. Every isogeny factor over `K` is a geometric one; the converse fails (Checks).
-*Needs:* A3.1, A3.3, A3.4, A6.3, A6.4, A6.5; Tau Ceti `IsIsogeny`, `prod`, base change along field
-extensions.
+*Needs:* A3.1, A3.3, A3.4, A6.3, A6.4, A6.5; A6.10, A6.11, A6.34 (Checks only); Tau Ceti
+`IsIsogeny`, `prod`, base change along field extensions.
 
 **Checks.**
 
@@ -4032,7 +4040,7 @@ not contain the conjugate root `√(1 − i)` of `x⁴ − 2x² + 2`, is not Gal
 as its only quadratic subfield, which is not totally real. Over `ℂ`, A6.37 shows that every simple
 isogeny factor `B` of an abelian variety with CM has a CM field as `End⁰(B)`; by (1) that field is
 the field of (2), of degree `2 dim B`. *Needs:* A1.9, A4.1, A6.3, A6.4, A6.5, A6.41, A6.7, A6.8,
-A6.12; Tau Ceti `TauCeti.Algebra.finrank_le_deg`, `TauCeti.Algebra.deg_matrix`,
+A6.12; A5.1 (Checks only); Tau Ceti `TauCeti.Algebra.finrank_le_deg`, `TauCeti.Algebra.deg_matrix`,
 `TauCeti.Algebra.exists_subalgebra_isField_isSeparable_finrank_eq_deg`.
 
 **Checks.**
