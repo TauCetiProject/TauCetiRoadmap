@@ -10,13 +10,13 @@ public import TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic
 /-!
 # Noncommutative integration and martingale inequalities: target signatures
 
-The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
-theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, on the only carrier
-available at the pins: the matrix algebra `CStarMatrix (Fin d) (Fin d) ℂ` with its unnormalized
-trace, which is the Haagerup Lp space of `M_d(ℂ)`. The constants are uniform in `d` and in the
-number of terms, which is the content of the finite-dimensional case of each theorem.
+The roadmap is `README.md`; this file is not the roadmap. It states theorems against the pinned
+Mathlib and Tau Ceti, each with `sorry`. For noncommutative Lp the matrix algebra
+`CStarMatrix (Fin d) (Fin d) ℂ` with its unnormalized trace models the Haagerup Lp space of
+`M_d(ℂ)`. The constants in the matrix inequalities are uniform in `d` and in the number of terms.
 
-Stated here: the noncommutative Khintchine inequalities for `2 ≤ p` (README §7.5), for
+The strip Poisson formula and boundary estimates of README §2.7 use arbitrary complex Banach spaces.
+The matrix targets are the noncommutative Khintchine inequalities for `2 ≤ p` (README §7.5), for
 `1 ≤ p < 2` (README §7.5) and at `p = 1` with the constant `(√3)⁻¹` (README §6.3), and the
 Ball–Carlen–Lieb inequalities for `1 < p ≤ 2` and for `2 ≤ p` (README §5.5).
 
@@ -122,21 +122,25 @@ theorem matrix_ball_carlen_lieb_high {p : ℝ≥0} (hp : 2 ≤ p) (d : ℕ)
 
 end Matrices
 
-/-- Density of harmonic measure on the left edge, seen from `u` on the real axis.
+/-- Density of harmonic measure on the left edge, seen from `u` on the real axis (README §2.7).
 The density on the right edge is obtained by reflection about the middle of the strip. -/
 def stripPoissonKernel (u t : ℝ) : ℝ :=
   Real.sin (Real.pi * u) / (2 * (Real.cosh (Real.pi * t) - Real.cos (Real.pi * u)))
 
+/-- For `0 < u < 1` the Poisson density is positive on the whole boundary line (README §2.7). -/
 theorem stripPoissonKernel_pos {u : ℝ} (hu : u ∈ Set.Ioo 0 1) (t : ℝ) :
     0 < stripPoissonKernel u t := by sorry
 
+/-- The left boundary has harmonic measure `1 - u` as seen from `u` (README §2.7). -/
 theorem integral_stripPoissonKernel {u : ℝ} (hu : u ∈ Set.Ioo 0 1) :
     (∫ t : ℝ, stripPoissonKernel u t) = 1 - u := by sorry
 
+/-- The strip Poisson kernel belongs to every `Lʳ` for `1 ≤ r ≤ ∞` (README §2.7). -/
 theorem memLp_stripPoissonKernel {u : ℝ} (hu : u ∈ Set.Ioo 0 1) {r : ENNReal} (hr : 1 ≤ r) :
     MeasureTheory.MemLp (stripPoissonKernel u) r MeasureTheory.volume := by sorry
 
-/-- Poisson representation for bounded Banach-valued holomorphic functions on the strip. -/
+/-- Poisson representation for bounded Banach-valued holomorphic functions on the strip
+(README §2.7). -/
 theorem eq_stripPoisson_integrals {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] {f : ℂ → E}
     (hf : DiffContOnCl ℂ f (Complex.HadamardThreeLines.verticalStrip 0 1))
@@ -145,7 +149,7 @@ theorem eq_stripPoisson_integrals {E : Type*} [NormedAddCommGroup E] [NormedSpac
     f z = (∫ t : ℝ, stripPoissonKernel z.re (t - z.im) • f (t * Complex.I)) +
       ∫ t : ℝ, stripPoissonKernel (1 - z.re) (t - z.im) • f (1 + t * Complex.I) := by sorry
 
-/-- Logarithmic estimate with a positive regularization of the boundary norms. -/
+/-- Logarithmic estimate with a positive regularization of the boundary norms (README §2.7). -/
 theorem norm_le_exp_stripPoisson {X₀ X₁ V : Type*}
     [NormedAddCommGroup X₀] [NormedSpace ℂ X₀] [CompleteSpace X₀]
     [NormedAddCommGroup X₁] [NormedSpace ℂ X₁] [CompleteSpace X₁]
@@ -158,7 +162,7 @@ theorem norm_le_exp_stripPoisson {X₀ X₁ V : Type*}
     ‖x‖ ≤ Real.exp ((∫ t : ℝ, stripPoissonKernel θ t * Real.log (‖g₀ t‖ + ε)) +
       ∫ t : ℝ, stripPoissonKernel (1 - θ) t * Real.log (‖g₁ t‖ + ε)) := by sorry
 
-/-- The boundary `L^q` estimate, including `q = 1` and `q = ∞` on either line. -/
+/-- The boundary `L^q` estimate, including `q = 1` and `q = ∞` on either line (README §2.7). -/
 theorem norm_le_stripPoisson_lp {X₀ X₁ V : Type*}
     [NormedAddCommGroup X₀] [NormedSpace ℂ X₀] [CompleteSpace X₀]
     [NormedAddCommGroup X₁] [NormedSpace ℂ X₁] [CompleteSpace X₁]
