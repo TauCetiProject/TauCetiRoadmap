@@ -340,9 +340,9 @@ the 162b1 subgroup separates a rational subgroup from a rational generator.
 
 ### Dependencies
 
-*Needs:* EllipticCurves Layers 1, 2 and 4; FaltingsFinitenessAndIsogenyTheorems
+*Needs:* EllipticCurves Layers 1, 2, 4 and 6; FaltingsFinitenessAndIsogenyTheorems
 §R28.6.1; AbelianSchemesAndArithmeticModuli A0.2 and A1.6; ModularCurves Layer 1.3;
-ArithmeticGaloisRepresentations §§6.1–6.3.
+ModularCurvesPartII §§3.9 and 5.6; ArithmeticGaloisRepresentations §§6.1–6.3.
 
 ## Layer R29.2: Residual attachment
 
@@ -512,7 +512,9 @@ The defining predicate has three Checks:
   of any sample coefficient agreement.
 
 *Needs:* ModularForms Layer 5; Tau Ceti `HeckeRing.GL2.Newform`; Mathlib
-`WeierstrassCurve.LFunction`.
+`WeierstrassCurve.LFunction`; R29.4, used by the 37a1 Check only.
+
+*In Tau Ceti:* `WeierstrassCurve.IsNewformOf`, `WeierstrassCurve.IsNewformOf.level_eq_and_coe_eq`, `WeierstrassCurve.IsNewformOf.qExpansion_coeff_eq`, `WeierstrassCurve.IsNewformOf.eq`, `WeierstrassCurve.isNewformOf_congr`.
 
 ### R29.3.3 Existence of an attached newform
 
@@ -650,10 +652,12 @@ residual characteristics.
 ### Dependencies
 
 *Needs:* EllipticCurveModularityTotallyReal §§4.2 and 4.4,
-GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2 and
-AutomorphicGaloisRepresentations §3.10, for existence; ModularForms Layers 4, 5 and §8.2;
-Mathlib `Algebra.norm` and `Algebra.norm_eq_zero_iff`.
-Attachment uniqueness and rationality use only the attached-form hypothesis.
+GL2AutomorphicRepresentationsAndTransfer R16.6.1–R16.6.2,
+AutomorphicGaloisRepresentations §3.10, R29.4, **Conductor specialization** (which uses
+nothing of R29.3), and NeronModelsAndSemistableAbelianVarieties §5.3a, for existence;
+ModularForms Layers 4, 5 and §8.2; Mathlib `Algebra.norm` and `Algebra.norm_eq_zero_iff`.
+Attachment uniqueness and rationality use only the attached-form hypothesis; R29.4 enters
+§R29.3.2 only through its 37a1 Check.
 
 ## Layer R29.4: Tate modules, exact conductor and every Euler factor
 
