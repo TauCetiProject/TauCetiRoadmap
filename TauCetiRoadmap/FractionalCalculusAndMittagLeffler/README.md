@@ -225,21 +225,22 @@ Mathlib's Fubini–Tonelli, dominated convergence, the Beta and Gamma integrals;
 **Definition** (`riemannLiouvilleDeriv`): `riemannLiouvilleDeriv α f x = D^m I^(m−α) f(x)` with
 `m = ⌊α⌋₊ + 1` (Diethelm, Definition 2.2, p. 27, and Lemma 2.11, p. 27).
 
-- **Integer order** (`riemannLiouvilleDeriv_natCast`): for `f` continuous on `[0, ∞)` and of class
-  `C^n` on `(0, ∞)`, `riemannLiouvilleDeriv n f x = f^(n)(x)` for `x > 0` (Diethelm,
-  Definition 2.2 with `D^0 = I`, and Lemma 2.11 with `m = n + 1`, p. 27).
+- **Integer order** (`riemannLiouvilleDeriv_natCast`): for `f` continuous on `[0, ∞)`,
+  `riemannLiouvilleDeriv n f x = iteratedDeriv n f x` for `x > 0`; when `f` is of class `C^n` on
+  `(0, ∞)` the right side is the genuine `f^(n)(x)` (Diethelm, Definition 2.2 with `D^0 = I`, and
+  Lemma 2.11 with `m = n + 1`, p. 27).
 - **Power rule** (`riemannLiouvilleDeriv_rpow`): for `α ≥ 0`, `β > −1` and `x > 0`,
   `D^α t^β = Γ(β + 1)/Γ(β + 1 − α) x^(β−α)`, with `1/Γ = 0` at the poles (Diethelm, Example 2.4,
   p. 28; Gorenflo–Kilbas–Mainardi–Rogosin, (E.3.9), p. 335).
 
 *Proof route.* Integer order: `I^1 f = ∫₀^x f` and the fundamental theorem of calculus give
-`D^(n+1) I^1 f = D^n f` on `(0, ∞)`. Power rule: `TauCeti.fractionalIntegral_rpow` for `I^(m−α)`
-gives
-`Γ(β + 1)/Γ(β + 1 + m − α) x^(β+m−α)`, and `m` derivatives multiply by the falling factorial
-`Γ(β + 1 + m − α)/Γ(β + 1 − α)`, which is `0` exactly when `β + 1 − α` is a non-positive
-integer.
+`deriv (I^1 f) = f` on `(0, ∞)`, so at `x > 0` both sides are the `n`-th iterated derivative of the
+same germ (`iteratedDeriv_succ'`); no smoothness of `f` is used. Power rule:
+`TauCeti.fractionalIntegral_rpow` for `I^(m−α)` gives `Γ(β + 1)/Γ(β + 1 + m − α) x^(β+m−α)`, and `m`
+derivatives multiply by the falling factorial `Γ(β + 1 + m − α)/Γ(β + 1 − α)`, which is `0` exactly
+when `β + 1 − α` is a non-positive integer.
 
-*Needs:* 1.1; Tau Ceti `TauCeti.fractionalIntegral_rpow`.
+*Needs:* 1.1; Tau Ceti `TauCeti.fractionalIntegral_rpow`; Mathlib `iteratedDeriv_succ'`.
 
 ### 2.2 Inverse laws
 
@@ -342,10 +343,14 @@ Taylor's formula.
   for `k ≤ m`, `Re s > max(0, σ)` and `HasLaplace f s F`,
   `𝓛[D_*^α f](s) = s^α F − ∑_{k<m} s^(α−1−k) f^(k)(0)` (Diethelm, Theorem 7.1, p. 134, for real
   `s`; Gorenflo–Kilbas–Mainardi–Rogosin, (E.4.13), p. 338; Evangelista–Lenzi, (2.37), p. 65).
-- Target in prose: the Laplace rule for the Riemann–Liouville derivative of order `α ∈ (0, 1)`,
-  `𝓛[D^α f](s) = s^α 𝓛f(s) − I^(1−α) f(0+)` when `I^(1−α) f` is absolutely continuous on each
-  `[0, T]` with an exponentially bounded derivative (Gorenflo–Kilbas–Mainardi–Rogosin, (E.4.11),
-  p. 338, case `m = 1`).
+- Target in prose: the Laplace rule for the Riemann–Liouville derivative of order `α ∈ (0, 1)`. Let
+  `f` be real and integrable on each `(0, T]`, with `g = I^(1−α) f` absolutely continuous on each
+  `[0, T]` and `|g′(t)| ≤ C e^(σt)` almost everywhere. Then for `Re s > max(0, σ)` the transform
+  `𝓛f(s)` converges and `𝓛[D^α f](s) = s^α 𝓛f(s) − g(0+)` (Gorenflo–Kilbas–Mainardi–Rogosin,
+  (E.4.11), p. 338, case `m = 1`). Route: by §2.2, `f = I^α g′ + g(0+) t^(α−1)/Γ(α)` almost
+  everywhere, so §1.3 and the complex power rule give the convergence of `𝓛f(s)` and
+  `𝓛g(s) = s^(α−1) 𝓛f(s)`. Then `TauCeti.hasLaplace_deriv_of_primitive` applied to
+  `g = g(0+) + ∫₀^t g′` gives `𝓛[g′](s) = s 𝓛g(s) − g(0+)`, and `D^α f = g′` almost everywhere.
 
 *Proof route.* By §3.1, `D_*^α f = I^(m−α) f^(m)`, so §1.3 gives `s^(α−m) 𝓛[f^(m)]`, and the
 rule for derivatives `TauCeti.hasLaplace_deriv`, applied to `f^(k)` for `k < m`,
@@ -354,7 +359,8 @@ continuous on `[0, ∞)` and has derivative `f^(k+1)` on `(0, ∞)`, and for `Re
 `|e^(−st) f^(j)(t)| ≤ e^(−σt) |f^(j)(t)|` makes `e^(−st) f^(j)` integrable for every `j ≤ m`.
 For `α = m`, `D_*^m f = f^(m)` on `(0, ∞)` and the second step alone suffices.
 
-*Needs:* 1.3, 3.1; Tau Ceti `TauCeti.hasLaplace_deriv`.
+*Needs:* 1.3, 3.1; 2.2 (for the prose target); Tau Ceti `TauCeti.hasLaplace_deriv`,
+`TauCeti.hasLaplace_deriv_of_primitive` (for the prose target).
 
 **Checks.**
 
@@ -375,7 +381,8 @@ For `α = m`, `D_*^m f = f^(m)` on `(0, ∞)` and the second step alone suffices
 
 ### Dependencies
 
-Layers 1 and 2; Tau Ceti's `TauCeti.hasLaplace_deriv` (§3.3); Mathlib's Taylor formula and
+Layers 1 and 2; Tau Ceti's `TauCeti.hasLaplace_deriv` and
+`TauCeti.hasLaplace_deriv_of_primitive` (§3.3); Mathlib's Taylor formula and
 `iteratedDerivWithin`.
 
 ## Layer 4: The Mittag-Leffler function
@@ -708,8 +715,8 @@ two continuous densities agree at every `t > 0`.
 
 ### Dependencies
 
-Layers 4 and 5; Tau Ceti's completely monotone functions, Bernstein functions, Bernstein–Widder
-theorem and residue theorem.
+Layer 4 (and, through §4.3, §1.1); Tau Ceti's completely monotone functions, Bernstein functions,
+Bernstein–Widder theorem and residue theorem.
 
 ## Downstream consumers
 
@@ -721,10 +728,13 @@ theorem and residue theorem.
 - Abel's integral equation and the weakly singular Volterra equations of
   [SecondKindIntegralEquations](../SecondKindIntegralEquations/README.md) §6.2 have the resolvent
   of §5.2 as their constant-coefficient case.
+- FractionalIntegralsAndAbelIntegralEquations extends Layers 1–2 to complex orders and arbitrary
+  base points under its own names, and cites §§1.1, 1.2, 2.1 and 2.2 here for the case of real
+  order and base point `0`.
 
 ## Scope and ownership
 
-The roadmap is complete when every target below is a theorem of the TauCeti namespace with the
+The roadmap is complete when every target above is a theorem of the TauCeti namespace with the
 hypotheses stated here, every owned definition has the API its Checks name, and every statement
 in `Suggested.lean` is proved.
 
@@ -792,6 +802,8 @@ Owned here:
 - `AbsolutelyContinuousOnInterval.integral_deriv_eq_sub`
   (`Mathlib/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean`): the
   fundamental theorem of calculus for absolutely continuous functions. Used in §2.2.
+- `iteratedDeriv_succ'` (`Mathlib/Analysis/Calculus/IteratedDeriv/Defs.lean`):
+  `iteratedDeriv (n + 1) f = iteratedDeriv n (deriv f)`. Used in §2.1.
 - `taylor_integral_remainder` (`Mathlib/Analysis/Calculus/Taylor.lean`): Taylor's formula with
   integral remainder. Used in §3.1.
 
@@ -811,6 +823,9 @@ Owned here:
   derivative `f′(t)` at every `t > 0`, `HasLaplace f s z` holds and `t ↦ e^(−st) • f′(t)` is
   integrable on `(0, ∞)`, then `HasLaplace f′ s (s • z − f(0))`. Used in §§1.3, 3.3, 4.3; the
   derivative rule in §3.3 with `E = ℂ`.
+- `TauCeti.hasLaplace_deriv_of_primitive` (same file): if `f(t) = f(0) + ∫₀^t g` for every
+  `t ≥ 0`, `HasLaplace f s z` holds and `t ↦ e^(−st) • g(t)` is integrable on `(0, ∞)`, then
+  `HasLaplace g s (s • z − f(0))`, with no condition on `Re s`. Used in the prose target of §3.3.
 - `Complex.integral_cpow_mul_exp_neg_mul_Ioi_of_re_pos` and
   `Complex.integrableOn_cpow_mul_exp_neg_mul_Ioi`
   (`TauCeti/Analysis/SpecialFunctions/Gamma/IntegralComplexRate.lean`): for `Re w > 0` and

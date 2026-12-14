@@ -128,17 +128,17 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The Riemann–Liouville derivative of order `α ≥ 0`, `D^α f = D^m I^(m - α) f` with
 `m = ⌊α⌋₊ + 1` (Diethelm, Definition 2.2 and Lemma 2.11). For integer `α = n` it is
-`D^(n+1) I^1 f`, which is the ordinary `n`-th derivative at `x > 0` of an `f` continuous on
-`[0, ∞)` and of class `C^n` on `(0, ∞)`. -/
+`D^(n+1) I^1 f`, which is `iteratedDeriv n f` at `x > 0` for every `f` continuous on `[0, ∞)`,
+the ordinary `n`-th derivative when `f` is of class `C^n` on `(0, ∞)`. -/
 def riemannLiouvilleDeriv (α : ℝ) (f : ℝ → E) (x : ℝ) : E :=
   iteratedDeriv (⌊α⌋₊ + 1) (fractionalIntegral (((⌊α⌋₊ + 1 : ℕ) : ℝ) - α) f) x
 
 variable [CompleteSpace E]
 
-/-- 2.1: at integer order the Riemann–Liouville derivative is the ordinary iterated
-derivative. -/
+/-- 2.1: at integer order the Riemann–Liouville derivative is the iterated derivative, for every
+`f` continuous on `[0, ∞)`; no smoothness is needed, since `deriv (I^1 f) = f` on `(0, ∞)`. -/
 theorem riemannLiouvilleDeriv_natCast (n : ℕ) {f : ℝ → E} (hf : ContinuousOn f (Ici 0))
-    (hf' : ContDiffOn ℝ n f (Ioi 0)) {x : ℝ} (hx : 0 < x) :
+    {x : ℝ} (hx : 0 < x) :
     riemannLiouvilleDeriv n f x = iteratedDeriv n f x := by
   sorry
 
@@ -397,6 +397,7 @@ end CompleteMonotonicity
 #check @TauCeti.fractionalIntegral_rpow
 #check @TauCeti.HasLaplace
 #check @TauCeti.hasLaplace_deriv
+#check @TauCeti.hasLaplace_deriv_of_primitive
 #check @TauCeti.IsCompletelyMonotone
 #check @TauCeti.IsCompletelyMonotoneOnIoi
 #check @TauCeti.IsContinuousCompletelyMonotoneOnIoi
@@ -412,6 +413,7 @@ end CompleteMonotonicity
 #check @Stirling.factorial_isEquivalent_stirling
 #check @IntervalIntegrable.ae_hasDerivAt_integral
 #check @AbsolutelyContinuousOnInterval.integral_deriv_eq_sub
+#check @iteratedDeriv_succ'
 #check @taylor_integral_remainder
 
 end TauCetiRoadmap.FractionalCalculusAndMittagLeffler
