@@ -849,7 +849,7 @@ For a local component with no parahoric-fixed vectors, full polarized comparison
 
 (CN, Theorem 2.1.19, pp.21–22, and proof of Theorem 3.1.2, pp.44–45; ACC+ Theorem 2.3.3 and proof, published pp.935–937; §AG2.2.4 `DiscreteAssembly`, HLTT Proposition 1.2 and Corollary 1.3, p.31; BLGGT, Theorem 2.1.1(3)–(4), pp.33–34.)
 
-*Needs:* **AutomorphicGaloisRepresentationsPartII:AG2.2.4** (`DiscreteAssembly`); **AutomorphicGaloisRepresentationsPartII:AG2.3.1** (arbitrary regular conjugate-self-dual existence); **AutomorphicGaloisRepresentationsPartII:AG2.6.3** (`polarizedCoefficientPrimeAdmissibility`, with its Iwahori hypothesis); **PadicHodgeTheory, §§5.3–5.4**; **SmoothRepresentationsOfLocalGroups:SR.2** (special blocks and normalized induction); **SmoothRepresentationsOfLocalGroups:SR.3.4** (Iwahori block and the constituent criterion). The unitary transfer and its local identification with the full discrete sum are targets of this section, using ACC+ Theorem 2.3.3 and its proof.
+*Needs:* **AutomorphicGaloisRepresentationsPartII:AG2.2.4** (`DiscreteAssembly`); **AutomorphicGaloisRepresentationsPartII:AG2.3.1** (arbitrary regular conjugate-self-dual existence); **AutomorphicGaloisRepresentationsPartII:AG2.6.3** (`polarizedCoefficientPrimeAdmissibility`, with its Iwahori hypothesis); **PadicHodgeTheory, §§5.3–5.4**; **SmoothRepresentationsOfLocalGroups:SR.2** (normalized induction); **SmoothRepresentationsOfLocalGroups:SR.3.4** (Iwahori block, the constituent criterion and the Steinberg representation); **SmoothRepresentationsOfLocalGroups:SR.5.2** (segments and the generalized Steinberg representations L(Δ)). The unitary transfer and its local identification with the full discrete sum are targets of this section, using ACC+ Theorem 2.3.3 and its proof.
 
 ### 4.5 Galois representations of Q-ordinary automorphic representations
 
@@ -865,7 +865,7 @@ For the partition (n,n), the partial operators are the Siegel and central operat
 
 ### Dependencies
 
-**ArithmeticLocallySymmetricSpaces:ALS.5**; **AutomorphicGaloisRepresentationsPartII:AG2.2–AG2.3**; **AutomorphicGaloisRepresentationsPartII:AG2.6.3** (`polarizedCoefficientPrimeAdmissibility`, Iwahori branch); Layer 0; **PadicFamilies, Layer 0a**; **PadicHodgeTheory, §§3.2–3.6**; **PadicHodgeTheory, §§5.3–5.4**; **SmoothRepresentationsOfLocalGroups:SR.2**; **SmoothRepresentationsOfLocalGroups:SR.4**; **SmoothRepresentationsOfLocalGroups:SR.3.4**.
+**ArithmeticLocallySymmetricSpaces:ALS.5**; **AutomorphicGaloisRepresentationsPartII:AG2.2–AG2.3**; **AutomorphicGaloisRepresentationsPartII:AG2.6.3** (`polarizedCoefficientPrimeAdmissibility`, Iwahori branch); Layer 0; **PadicFamilies, Layer 0a**; **PadicHodgeTheory, §§3.2–3.6**; **PadicHodgeTheory, §§5.3–5.4**; **SmoothRepresentationsOfLocalGroups:SR.2**; **SmoothRepresentationsOfLocalGroups:SR.4**; **SmoothRepresentationsOfLocalGroups:SR.3.4**; **SmoothRepresentationsOfLocalGroups:SR.5.2**.
 
 ## Layer 5: The localized completed Siegel boundary
 
