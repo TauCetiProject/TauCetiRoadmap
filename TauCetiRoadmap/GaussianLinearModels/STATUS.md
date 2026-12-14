@@ -1,29 +1,52 @@
-<!--tauceti-status:v1 {"roadmap":"GaussianLinearModels","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675","ts":"2026-12-04T23:25:46Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"confirm 1.1 normal equations and 1.3 estimability; tr H = p and leverages in [0,1] (1.2); nested models and constraints (1.4)","state":"partial"},{"id":"Layer 2","state":"unassessed"},{"id":"Layer 3","state":"unassessed"},{"id":"Layer 4","state":"unassessed"}],"readme_sha":"bfc6c661ddd700812a030400afed7f06ddb2b49be1124c264f5113bdb03aa75b","roadmap":"GaussianLinearModels","to_sha":"cf3aa02a260d1ea38cf3c9892da121d2430ed675"}-->
+<!--tauceti-status:v1 {"roadmap":"GaussianLinearModels","to_sha":"5979d7ef2c5457804270452c081457ab4442741f","ts":"2026-12-13T09:28:07Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"H = X(X†X)⁻¹X† and leverages in [0,1] (1.2); the coefficient of determination and constrained least squares (1.4)","state":"partial"},{"id":"Layer 2","remaining":"Gauss–Markov (2.3) and Aitken with generalized least squares (2.4)","state":"partial"},{"id":"Layer 3","remaining":"chi-squared quadratic forms (3.3), fitted/residual independence and law of β̂ (3.4), prediction, linear hypotheses, the likelihood (3.7)","state":"partial"},{"id":"Layer 4","state":"untouched"}],"readme_sha":"bfc6c661ddd700812a030400afed7f06ddb2b49be1124c264f5113bdb03aa75b","roadmap":"GaussianLinearModels","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
 # Status: GaussianLinearModels
 
-This file documents the status of the GaussianLinearModels roadmap up until `cf3aa02` (2026-12-04T23:25:46Z). There may have been subsequent updates.
+This file documents the status of the GaussianLinearModels roadmap up until `5979d7e` (2026-12-13T09:28:07Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** This is the first report for this roadmap, and it only covers a short recent stretch. In that stretch, one piece of the least-squares layer was established: the leverage identity of the hat operator. Nothing reported so far settles any of the headline theorems (Gauss–Markov and Aitken, Cochran's theorem, the `t` and `F` laws), and the state of Layers 2 to 4 is not established here.
+**At a glance.** The core of the exact Gaussian theory is proved. That covers both forms of Cochran's theorem and the noncentral `t` and `F` laws, read in a linear model, under the hypothesis and under every alternative. Least squares and the first half of the second-order theory are in place. Gauss–Markov, Aitken, the characterisation of chi-squared quadratic forms, the likelihood, and all of the classical layouts have not begun.
+
+### Named results
+
+- **Cochran's theorem, algebraic form**: in characteristic zero, endomorphisms summing to the identity are all idempotent exactly when their pairwise products vanish, exactly when their ranks add up to the dimension ([`Module.End.tfae_isIdempotentElem_of_sum_eq_one`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/End/Cochran.html#Module.End.tfae_isIdempotentElem_of_sum_eq_one)).
+- **Cochran's theorem with a mean**: for pairwise orthogonal subspaces, not assumed to span, the squared lengths `‖P_{Kᵢ}(v + Z)‖²` are independent noncentral chi-squared variables with `dim Kᵢ` degrees of freedom and noncentrality `‖P_{Kᵢ} v‖²` ([`TauCeti.Probability.map_norm_sq_starProjection_add_stdGaussian_pi`](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/NoncentralChiSquared/Projection.html#TauCeti.Probability.map_norm_sq_starProjection_add_stdGaussian_pi)).
+- **The noncentral `t` law of the studentized functional**: with `μ` and `a` orthogonal to `M`, `(⟪a, Y⟫ − t₀)/(‖a‖ √(‖P_M Y‖²/ν))` has the law `t(ν; (⟪a, μ⟫ − t₀)/(|σ| ‖a‖))`. It is also given for the studentized least-squares estimator, together with the exact-coverage `t` interval ([`ProbabilityTheory.HasLaw.noncentralT_studentized`](https://taucetiproject.org/docs/TauCeti/Statistics/LinearModel/Studentized.html#ProbabilityTheory.HasLaw.noncentralT_studentized)).
+- **The `F`-test of a submodel**: for nested mean spaces, `((RSS₀ − RSS)/(p − p₀))/(RSS/(n − p))` has the noncentral `F` law, central under the hypothesis. It rests on the noncentral law of the variance ratio ([`ProbabilityTheory.HasLaw.noncentralF_nested`](https://taucetiproject.org/docs/TauCeti/Statistics/LinearModel/VarianceRatio.html#ProbabilityTheory.HasLaw.noncentralF_nested)).
+- **The normal equations for a design of any rank**: `b` is a least-squares solution exactly when `X†(X b) = X† y` ([`LinearMap.isLeastSquares_iff_adjoint_apply`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/LeastSquares/Basic.html#LinearMap.isLeastSquares_iff_adjoint_apply)).
 
 ### Notable definitions and infrastructure
 
-- **The leverage sum** — projecting each vector of a finite orthonormal basis onto a subspace `U` gives squared lengths that add up to `dim U`. With `U` the mean space `L`, this says the leverages `⟪eᵢ, H eᵢ⟫ = ‖H eᵢ‖²` of a design sum to its rank `p`, which is the trace fact behind the `n − p` degrees of freedom of the residual ([`Submodule.sum_norm_sq_starProjection`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Projection/Trace.html#Submodule.sum_norm_sq_starProjection)).
-- **Projector diagonals and the Laplacian of a projected norm** — two companion statements that come from the same trace identity were reworked alongside it: the diagonal of the orthogonal projector onto `U` sums to `dim U` ([`Submodule.sum_projectorDiagonal`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Projection/Diagonal.html#Submodule.sum_projectorDiagonal)), and `Δ ‖P_K y‖² = 2 dim K` ([`Submodule.laplacian_norm_starProjection_sq`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/Laplacian/Projection.html#Submodule.laplacian_norm_starProjection_sq)).
+- **Errors with a covariance operator**: [`TauCeti.IsCenteredWithCovariance`](https://taucetiproject.org/docs/TauCeti/Probability/Moments/SecondOrder.html#TauCeti.IsCenteredWithCovariance) is the second-order hypothesis of the roadmap. It agrees with Mathlib's covariance form, is closed under linear maps, and is the hypothesis Gauss–Markov and Aitken will take.
+- **The mean of a quadratic form**: `∫ ⟪μ + ε, A(μ + ε)⟫ = tr (A S) + ⟪μ, A μ⟫` ([`TauCeti.IsCenteredWithCovariance.integral_inner_apply_add`](https://taucetiproject.org/docs/TauCeti/Probability/Moments/SecondOrder.html#TauCeti.IsCenteredWithCovariance.integral_inner_apply_add)). It gives `RSS/(n − p)` as an unbiased estimator of `σ²` for any white noise.
+- **Estimability**: `c` lies in the range of `X†` exactly when `⟪c, b⟫` is constant over the least-squares solutions ([`LinearMap.mem_range_adjoint_iff_forall_isLeastSquares_inner_eq`](https://taucetiproject.org/docs/TauCeti/Analysis/InnerProductSpace/LeastSquares/Estimable.html#LinearMap.mem_range_adjoint_iff_forall_isLeastSquares_inner_eq)).
 
 ### Roadmap coverage
 
-Layer 1 (least squares) is partial. The leverage sum of 1.2 is established. The library has modules named for least squares and for estimability, but no report has yet recorded their contents, so the normal equations (1.1), the rest of 1.2, estimable functionals (1.3), and nested models and linear constraints (1.4) are not confirmed here. Layers 2 (second-order theory), 3 (exact Gaussian theory) and 4 (classical layouts) are unassessed: nothing for them landed in the window covered, and no earlier report exists to say whether anything did before.
+**Layer 1 (least squares) is partial.**
+- 1.1 is done: the normal equations, the fitted value as `P_L y`, the solutions as `b + ker X`, and the unique least-norm solution.
+- 1.3's characterisation of estimable functionals is done.
+- From 1.2, the trace and the leverage sum are done. Leverages in `[0, 1]` appear only in coordinates, as bounds on the projector diagonal. The formula `H = X(X†X)⁻¹X†` was not found.
+- From 1.4, the nested-model decomposition is done. The coefficient of determination and the three forms of constrained least squares were not found.
+
+**Layer 2 (second-order theory) is partial.** 2.1 and 2.2 are done; 2.3 (Gauss–Markov) and 2.4 (Aitken) were not found.
+
+**Layer 3 (exact Gaussian theory) is partial.**
+- 3.1, 3.2, 3.5 and 3.6 are done in their main statements.
+- 3.2's operator form, 3.5's prediction interval and 3.6's reading for a constraint `C β = d` were not found.
+- 3.3 (which quadratic forms are chi-squared) and 3.7 (the likelihood of this model) were not found.
+- 3.4 is only partly stated. The scaled projection law gives the law of `RSS/σ²`, but the independence of the fitted value and the residual, and the law of `β̂`, are not stated as such.
+
+**Layer 4 (classical layouts) is untouched.** No group means or layout sums of squares were found.
 
 ## The frontier
 
-- **Confirm Layer 1** — check the existing least-squares and estimability modules against 1.1 and 1.3: least squares holds exactly when `X† X b = X† y`, which in turn means `X b = P_L y`, for a design of any rank, and `c` is estimable exactly when `c ∈ range X†`.
-- **Finish the hat operator (1.2)** — `tr H = p` and `tr (id − H) = n − p` for the rank `p`, each leverage lies in `[0, 1]`, and `H = X (X† X)⁻¹ X†` when `X` is injective. The leverage sum now available does most of the trace work.
-- **Sums of squares for nested models (1.4)** — the Pythagorean splitting `RSS₀ = RSS + ‖P_L y − P_{L₀} y‖²` and the multiplier form of constrained least squares. The `F`-test of 3.6 needs both.
-- **Gauss–Markov and Aitken (2.3, 2.4)** — the variance identity `Var ⟪b, Y⟫ = Var ⟪P_L a, Y⟫ + σ² ‖b − P_L a‖²` and its form for a singular covariance operator. These need the definition of `IsCenteredWithCovariance` from 2.1.
-- **Cochran's theorem, algebraic form (3.1)** — the three conditions are equivalent for endomorphisms summing to the identity in characteristic zero. It uses only linear algebra and opens the Gaussian layer.
+- **Gauss–Markov (2.3)**: `Var ⟪b, Y⟫ = Var ⟪P_L a, Y⟫ + σ² ‖b − P_L a‖²` for unbiased `b`. Its hypothesis, `IsCenteredWithCovariance`, and the variance identities it needs are now available.
+- **One-way analysis of variance (4.1)**: the noncentral `F` law of the between/within ratio. It is a reading of the nested `F`-test with `L` the group-constant vectors, so everything it uses is in place.
+- **The fitted value and the residual (3.4)**: their independence, and the Gaussian law of `β̂` for an injective design, stated in the linear model.
+- **Aitken's theorem (2.4)**: the best unbiased estimator for a possibly singular covariance operator, after Gauss–Markov.
+- **Constrained least squares and the likelihood (1.4, 3.7)**: the multiplier, explicit and subspace forms, which give the `F`-test of a linear hypothesis `C β = d`. Then the Gaussian likelihood, its maximiser `(P_L y, RSS/n)`, and the likelihood ratio as a function of `F`.
