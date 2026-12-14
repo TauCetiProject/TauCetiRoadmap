@@ -197,7 +197,8 @@ and the declarations named in the route.
 Let `X` be a metric space with its Borel σ-algebra and `γ : ℝ → X` a curve continuous and of
 bounded variation on `[a, b]`, `a ≤ b`, with length `L = (eVariationOn γ (Icc a b)).toReal` and
 unit-speed reparametrization `c = naturalParameterization γ (Icc a b) a` (Convention 4). For a Borel
-`ρ : X → [0, ∞]`, define the arclength integral `∫_γ ρ ds = ∫⁻_{[0, L]} ρ(c(ℓ)) dℓ`; for a Borel
+`ρ : X → [0, ∞]`, define the arclength integral `∫_γ ρ ds = ∫⁻_{[0, L]} ρ(c(ℓ)) dℓ` (Hajłasz 2003,
+Theorem 3.2 and Definition 3.11); for a Borel
 `ρ : X → ℝ` with `∫_γ |ρ| ds < ∞` it is the Bochner integral of `ρ ∘ c` on `[0, L]`. The integral
 counts multiplicity: an arc of `X` traversed twice contributes twice. For a curve continuous on an
 interval `J` of any kind and a Borel `ρ : X → [0, ∞]`, define the extended arclength integral as
@@ -205,7 +206,9 @@ the supremum, over compact `[a, b] ⊆ J`, of `∫_{γ|[a, b]} ρ ds` when `γ` 
 `[a, b]` and of `∞` otherwise; on a locally rectifiable curve (`LocallyBoundedVariationOn γ J`) it
 is the supremum of the arclength integrals of its compact subarcs, and a compact path that is not
 rectifiable has extended integral `∞` for every `ρ`, the convention used for the modulus of a family
-of curves. The arclength
+of curves: such a path imposes no condition on the admissible functions, and the modulus of a family
+is that of its rectifiable members (for families of nonconstant rectifiable curves, Hajłasz 2003,
+Definition 5.1). The arclength
 integral is not the line integral of a `1`-form along a rectifiable curve, which
 DifferentialGeometry's section *Rectifiable curves and geometric measure theory* builds and
 which changes sign when the curve is reversed. Prove:
@@ -213,6 +216,8 @@ which changes sign when the curve is reversed. Prove:
 - *Speed formula.* If `X` is a finite-dimensional real normed space and `γ` is absolutely continuous
   on `[a, b]`, then `∫_γ ρ ds = ∫⁻_{[a, b]} ρ(γ(t)) ‖γ'(t)‖ₑ dt`; for the graph `t ↦ (t, h(t))` of a
   `C¹` function `h` in the Euclidean plane `EuclideanSpace ℝ (Fin 2)` the factor is `√(1 + h'(t)²)`.
+  For Lipschitz curves in a metric space, with the metric derivative in place of `‖γ'‖`, this is
+  Hajłasz 2003, Theorem 3.12.
 - *Reparametrization and additivity.* For `φ` continuous and monotone, increasing or decreasing,
   from `[a', b']` onto `[a, b]`, `∫_{γ ∘ φ} ρ ds = ∫_γ ρ ds`; for `a ≤ b ≤ b'` the integral over
   `[a, b']` is the sum of those over `[a, b]` and `[b, b']`; `ρ = 1` gives `L`. On a compact interval
@@ -455,6 +460,20 @@ each convention below is an instance with all its multipliers explicit.
   affine subspaces `H` of `E` of dimension `k` (`k = dim E − 1` for hyperplanes), and the observation
   set is the closed parabolic ball about `(x, t)` of radius `r`; with them `β_p` and `β_∞` are the
   parabolic numbers `β_{k,p}(σ; (x, t), r)` and `β_{k,∞}(Σ; (x, t), r)`.
+
+The numbers of the literature are instances with other multipliers. Jones's number of a dyadic
+square `Q` of side `ℓ` in the plane, the width of the narrowest strip containing `Σ ∩ 3Q` divided by
+`ℓ` (Jones 1990, §1, p. 2), is `β_∞(Σ; 3Q, ℓ/2, 𝒫) = 2√2 β_{1,Σ}(Q)`, and the number `β_Σ(3Q)` of
+the traveling salesman theorem in `ℝⁿ` (Badger–Schul 2017, Definition 3.3 and Theorem 3.4) is
+`β_∞(Σ; 3Q, 3ℓ√n, 𝒫) = β_{1,Σ}(Q)/3`, with `𝒫` the lines. The `L^p` numbers of a bounded Borel set
+`E ⊆ ℝⁿ` of positive diameter with `σ(E) > 0` (Badger–Schul 2017, (1.6), (1.7) and the sentence
+after them) are `β_p(σ; E, diam E, 𝒫)` with `𝒫` the `k`-dimensional affine subspaces, so that
+`β_{k,p}(σ; x, r)` is twice their number of `closedBall x r`; a number that integrates against `r⁻ᵏ σ` instead of averaging
+is `(σ(A)/rᵏ)^{1/p}` times the averaged number of the same scale (Badger–Schul 2017, (1.9), for
+`p = 2`). The parabolic numbers `γ` of Bortz, Hoffman, Hofmann, Luna-Garcia and Nyström (Bortz et al.
+2023, Definition 2.9 and the definition of `γ` before (2.17)) are `β_2(σ; A, r, 𝒫)` with `𝒫` the
+hyperplanes `H × ℝ`, `σ` the parabolic surface measure of `Σ`, and for `A` the open parabolic cube
+`{(y, s) : |yᵢ − xᵢ| < r, |s − t| < r²}` in place of the ball.
 
 Prove that the parabolic distance from `(y, s)` to `H × ℝ` is the Euclidean distance from `y` to `H`;
 that if `σ(A ∖ Σ) = 0` and `0 < σ(A) < ∞`, then `β_p ≤ β_q ≤ β_∞` for `1 ≤ p ≤ q < ∞`, by Hölder's
@@ -1137,7 +1156,11 @@ The Tau Ceti inputs are named in the supplier contracts (Layer 7 group).
 For a weight `W`, an open `U ⊆ M` and a Lebesgue-measurable `s ⊆ M`, define the weighted perimeter
 `P_μ(s; U) ∈ [0, ∞]` of `s` in `U` as the supremum of `∫_s div_μ X dμ` over the smooth vector fields
 `X` with compact support in `U` and `g(X, X) ≤ 1` everywhere; `P_μ(s) = P_μ(s; M)`, and the
-Riemannian perimeter `P_g(s; U)` is the case `W = 0`. A constant weight `c` gives `e^{−c} P_g`, so the
+Riemannian perimeter `P_g(s; U)` is the case `W = 0`. For an oriented `M`, a smooth `W` and
+`μ(s ∩ U) < ∞` this is the supremum (12) of Ambrosio–Ghezzi–Magnani 2015 for the indicator of `s`
+and the volume form `e^{−W}` times that of `g`, whose divergence (5) is `div_μ`; it is finite
+exactly when `s` has finite perimeter in `U` in their Definition 2.1 (Riemannian manifolds are a
+case of their setting by Remark 2). A constant weight `c` gives `e^{−c} P_g`, so the
 perimeter for the normalized volume of `Sⁿ` is `P_g / vol_g(Sⁿ)`. On a flat space this is the
 weighted perimeter `TauCeti.weightedPerimeter W U s` of GaussianIsoperimetryAndClusters §2.1, and
 with the weight `0` the perimeter `TauCeti.perimeter volume U s` of Convention 7. Prove:
@@ -1229,6 +1252,9 @@ on `U`, a measure on the subtype `U` as for Tau Ceti's `TauCeti.variationMeasure
 `U`. The measure is unique and `σ_s` is unique `|Dχ_s|`-almost everywhere; `|Dχ_s|(V) = P_g(s; V)` for
 every open `V ⊆ U`, and `P_μ(s; V) = ∫_V e^{−W} d|Dχ_s|` for every weight `W`. This is the
 perimeter measure, and `Dχ_s = σ_s |Dχ_s|` the derivative of the indicator, as in Convention 6.
+When `M` is oriented and `s ∩ U` has finite volume and finite perimeter in `U`, the measure and the
+field are those of the polar decomposition for the Riemannian volume form in
+Ambrosio–Ghezzi–Magnani 2015, Theorem 3.3.
 
 Define the reduced boundary `∂*s` of `s` in `U` as the set of points `x ∈ U` at which, read through
 Mathlib's trivialization `FiberBundle.trivializationAt` of the tangent bundle at `x`, the
@@ -1296,7 +1322,8 @@ a continuous family of linear isomorphisms, whose deviation from its value at `x
 
 ### Dependencies
 
-§3.1 for the uniqueness in §7.3; the supplier contracts of the Layer 7 group, and Tau Ceti's
+§3.1 for the uniqueness in §7.3, and §5.3 for the first Check of §7.3 only; the supplier contracts of
+the Layer 7 group, and Tau Ceti's
 variation measure, polar density, reduced boundary and outer normal for the flat case and the chart
 construction of §7.3. No other section of this roadmap is used.
 
@@ -1313,11 +1340,12 @@ construction of §7.3. No other section of this roadmap is used.
 - **Varifolds** consumes Layer 2 (approximate tangent planes, tangential differentiation, the area
   formula with multiplicity and `C¹` graphs).
 - **GeometricCurrents** consumes Layers 2–6 (rectifiability and approximate tangents, BV and local
-  perimeter, De Giorgi's structure theorem, traces and Gauss–Green).
+  perimeter, De Giorgi's structure theorem, traces and Gauss–Green) and §7.1–§7.3 (perimeter, perimeter
+  measure and their charts for a Riemannian metric).
 - **SobolevDifferentialForms** consumes §6.1–§6.3 (Gauss–Green, the outer normal of Lipschitz
   domains, BV traces and gluing).
 - **RiemannianGeometry** consumes Layer 1 and §6.4 (arclength, the Jordan index and the area-null
-  trace) and Layers 3–5; its sub-roadmap
+  trace), Layers 3–5, and §7.1–§7.3 for the finite-perimeter sets of the round sphere; its sub-roadmap
   [RiemannianGeometry/Surfaces](../RiemannianGeometry/Surfaces/README.md) consumes the arclength of
   Layer 1 and the area and coarea formulas of Layer 2.
 - **OptimalTransport** consumes the weighted area formula of Layer 2; **Yamabe** and
@@ -1420,7 +1448,7 @@ Owned elsewhere and consumed here:
   weighted Riemannian manifolds, of which those are the flat case.
 - Currents, varifolds and the regularity theory of minimizing hypersurfaces are outside this roadmap;
   [Varifolds](../Varifolds/README.md) builds them on Layer 2 and
-  [GeometricCurrents](../GeometricCurrents/README.md) on Layers 2–6.
+  [GeometricCurrents](../GeometricCurrents/README.md) on Layers 2–6 and §7.1–§7.3.
 
 ## Exact supplier contracts
 
@@ -1865,6 +1893,26 @@ for §6.4; 12.5, the divergence theorem on a manifold with boundary, for the smo
 - Herbert Federer, [*A note on the Gauss–Green theorem*](https://doi.org/10.1090/S0002-9939-1958-0095245-2),
   Proc. Amer. Math. Soc. 9 (1958), 447–451: the perimeter of planar regions bounded by simple closed
   curves (§6.4).
+- Piotr Hajłasz, [*Sobolev spaces on metric-measure spaces*](https://sites.pitt.edu/~hajlasz/OriginalPublications/Hajlasz-SobolevSpaces-ContempMath-338-2003-173-218.pdf),
+  Contemp. Math. 338, Amer. Math. Soc., 2003, 173–218: the arc-length parametrization (Theorem 3.2),
+  the integral along a rectifiable curve (Definition 3.11 and Theorem 3.12) and the modulus of a
+  family of curves (Definition 5.1), §1.2.
+- Peter W. Jones, [*Rectifiable sets and the traveling salesman problem*](https://gdz.sub.uni-goettingen.de/download/pdf/PPN356556735_0102/LOG_0007.pdf),
+  Invent. Math. 102 (1990), 1–15, DOI 10.1007/BF01233418: the β-numbers of squares (§1), §2.5.
+- Matthew Badger and Raanan Schul, [*Multiscale analysis of 1-rectifiable measures II: characterizations*](https://arxiv.org/abs/1602.03823v3),
+  Anal. Geom. Metr. Spaces 5 (2017), 1–39, cited in the numbering of arXiv:1602.03823v3: the `L^p`
+  numbers ((1.6), (1.7)), the comparison of their normalizations ((1.9)) and the numbers of the
+  traveling salesman theorem (Definition 3.3 and Theorem 3.4), §2.5.
+- Simon Bortz, John Hoffman, Steve Hofmann, José Luis Luna-Garcia and Kaj Nyström,
+  [*Corona decompositions for parabolic uniformly rectifiable sets*](https://arxiv.org/abs/2103.12497v3),
+  J. Geom. Anal. 33 (2023), no. 3, 96, DOI 10.1007/s12220-022-01176-8, cited in the numbering of
+  arXiv:2103.12497v3: the time-independent planes (Definition 2.9) and the parabolic numbers `γ` (§2),
+  §2.5.
+- Luigi Ambrosio, Roberta Ghezzi and Valentino Magnani,
+  [*BV functions and sets of finite perimeter in sub-Riemannian manifolds*](http://www.numdam.org/item/AIHPC_2015__32_3_489_0/),
+  Ann. Inst. H. Poincaré Anal. Non Linéaire 32 (2015), 489–517, DOI 10.1016/j.anihpc.2014.01.005:
+  perimeter for a volume form and a metric ((5), Definition 2.1, (12) and Remark 2) and the polar
+  decomposition (Theorem 3.3), §7.1 and §7.3.
 - Prior formalizations, sources of mathematical and API evidence rather than dependencies or prescribed
   proofs: [MovingSofa](https://github.com/deancureton/MovingSofa) (Jordan-curve area and Hausdorff-length
   developments, Layers 1 and 6); the [Humanfia public source archive](https://huggingface.co/datasets/humanfia-lab/lean-eval-source/tree/main/problems/isoperimetric_inequality),
