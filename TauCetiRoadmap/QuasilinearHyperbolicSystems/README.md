@@ -45,9 +45,10 @@ wave equations, Layer 9 nonlinear elastodynamics and Layer 10 the relativistic E
 The main sources are Kato (1975a, 1975b), Pazy (1983), Majda (1984), Kato and Ponce (1988), Bona and
 Smith (1975), Klainerman and Majda (1981), Ukai (1986), Makino, Ukai and Kawashima (1986), Sideris
 (1985), Hughes, Kato and Marsden (1977), Marsden and Hughes (1983), Benzoni-Gavage and Serre (2007),
-Hörmander (1997), Sogge (2008), Taylor's *Partial Differential Equations* III and Anile (1989). They
-are cited by chapter or article; the sources were not checked against this text, and no theorem or
-page numbers are given. Where a section's route is not taken from a source, it says so.
+Hörmander (1997), Sogge (2008), Taylor's *Partial Differential Equations* III and Anile (1989).
+Every attributed statement cites a theorem and printed page, with the hypotheses that differ. A
+statement that no source proves in this form is marked "own statement; compare …", and an own
+route says so.
 
 ## Conventions
 
@@ -124,10 +125,11 @@ The hypotheses on `A(t, y)` (`(t, y) ∈ [0, T] × W̄`) and `f(t, y)` are:
 - **(f) The source.** `f(t, y) ∈ Y` with `‖f(t, y)‖_Y ≤ λ_f`,
   `‖f(t, y) − f(t, y′)‖_X ≤ μ_f‖y − y′‖_X`, and `t ↦ f(t, y)` continuous into `X`.
 
-These hypotheses may be stronger than those of Kato (1975b), which are stated in a more general
-form; the stronger forms are the ones the applications check.
+Kato's hypotheses (Kato 1975b, Section 7, pp. 34–35) differ: Kato takes `M = 1` in (A1) (Pazy's
+(H1), p. 201, allows `(M, ω)`), `Q` an isometry, and `X` and `Y` reflexive, where this layer needs
+only `Y` reflexive, and separable; (A2) here includes Kato's (A5), p. 36, and continuity in `t`.
 
-Prove (Kato 1975b; Pazy, Chapter 6):
+Prove (Kato 1975b, Theorems 1–3, pp. 30–32; Pazy, Chapter 6, Theorem 4.3 and Lemma 4.4, p. 202):
 
 - **Linearized problems.** For `v ∈ E_L`, LinearHyperbolicCauchyProblems §12.2 applies to
   `A_v(t) = A(t, v(t))`: there is an evolution family `U_v` on `X` with
@@ -178,16 +180,18 @@ formula is LinearHyperbolicCauchyProblems §12.3's Duhamel formula applied to
 
 ### 1.2 Existence and uniqueness
 
-Prove (`kato_quasilinear`; Kato 1975b; Pazy, Chapter 6): under the hypotheses of §1.1, for every
-`u₀ ∈ Y` with `‖u₀ − y₀‖_Y < r` there are `T′ ∈ (0, T]` and a unique
+Prove (`kato_quasilinear`; Kato 1975b, Theorem 6, p. 36; Pazy, Chapter 6, Theorem 4.6, p. 204, for
+`f = 0`): under the hypotheses of §1.1, for every `u₀ ∈ Y` with `‖u₀ − y₀‖_Y < r` there are
+`T′ ∈ (0, T]` and a unique
 `u ∈ C([0, T′]; W̄) ∩ C¹([0, T′]; X)` with `u(0) = u₀` and `u′(t) = A(t, u(t))u(t) + f(t, u(t))`
 in `X`; here `C([0, T′]; W̄)` is the set of paths with values in `W̄` that are continuous into `X`.
 Moreover `u ∈ C([0, T′]; Y)`. In general `T′` depends on `u₀`. Let `λ_A` bound `‖A(t, y)‖_{Y→X}`
 on `[0, T] × W̄`, and `κ ≥ 1` bound `‖U_v(t, s)‖` on `Y` for `v ∈ E_L`, where the route takes
 `L = λ_A(‖y₀‖_Y + r) + ‖ι‖λ_f` (by §1.1). Under the further hypothesis **(A4)** that `A(t, y)y₀ ∈ Y`
 with `‖A(t, y)y₀‖_Y ≤ λ₀` for `(t, y) ∈ [0, T] × W̄`, and if `κ‖u₀ − y₀‖_Y < r`, `T′` depends only
-on `r`, `r − κ‖u₀ − y₀‖_Y`, `λ₀`, `‖y₀‖_Y`, `λ_A` and the constants of §1.1. (A4) and this
-dependence of `T′` are the roadmap's own statement; compare Kato (1975b).
+on `r`, `r − κ‖u₀ − y₀‖_Y`, `λ₀`, `‖y₀‖_Y`, `λ_A` and the constants of §1.1. (A4) is Kato's (A4),
+(7.5), p. 35, and this dependence of `T′` is read off Kato's (9.13) and (9.15), pp. 44–45. The
+bullets are own statements; compare Hughes, Kato and Marsden 1977, Theorem I, p. 276, for the first.
 
 - **Lipschitz dependence in `X`.** Two solutions on `[0, T′]` with data `u₀, u₀′` satisfy
   `‖u(t) − u′(t)‖_X ≤ C‖u₀ − u₀′‖_X`, with `C` depending on the constants of §1.1 and `T′`.
@@ -221,7 +225,8 @@ by the remark at the head of this layer.
 
 ### 1.3 The data-to-solution map
 
-Prove (own statements; compare Kato 1975b for the first, whose margin `r/(2κ)` comes from §1.2):
+Prove (own statements; compare Hughes, Kato and Marsden 1977, Theorem I and Remark 1, p. 276, for
+the first):
 
 - **Uniform time on balls.** Under (A4), if `‖u₀ − y₀‖_Y ≤ r/(2κ)`, the time `T′` of §1.2 can be
   taken depending only on `r`, `λ₀`, `λ_A`, `‖y₀‖_Y` and the constants, so the data-to-solution map
@@ -233,8 +238,8 @@ Prove (own statements; compare Kato 1975b for the first, whose margin `r/(2κ)` 
 
 Route: the first statement is the estimate on `T′` of §1.2 with `r − κ‖u₀ − y₀‖_Y ≥ r/2`. The
 second is the triangle inequality with three terms. Layer 3 supplies the approximations by the
-mollifiers of §2.3 (the Bona–Smith method); Kato's own theorem on continuous dependence in `Y`,
-under further hypotheses, is not a target here.
+mollifiers of §2.3 (the Bona–Smith method); Kato's continuous dependence in `Y` (Kato 1975b,
+Theorem 7, pp. 36–37), under further hypotheses, is not a target here.
 
 *Needs:* §1.2.
 
@@ -357,8 +362,8 @@ and `UnitAddTorus.mFourierCoeff`.
 ### 2.3 Mollifiers and the Bona–Smith bounds
 
 Let `θ` be a real-valued radial Schwartz function with `θ = 1` on a neighbourhood of `0`, and `J_ε`
-the Fourier multiplier with symbol `θ(εξ)`, `0 < ε ≤ 1`. Prove, for real `s` and `j ≥ 0` (Bona and
-Smith 1975):
+the Fourier multiplier with symbol `θ(εξ)`, `0 < ε ≤ 1`. Prove, for real `s` and `j ≥ 0` (own
+statements; compare Bona and Smith 1975, Lemma 5, (5.3), p. 568, for integer `s ≥ 3` on `ℝ`):
 
 - **Smoothing and approximation.** `‖J_εu‖_{s+j} ≤ Cε^{−j}‖u‖_s` and
   `‖J_εu − u‖_{s−j} ≤ Cε^j‖u‖_s`, `C = C(θ, j)`.
@@ -404,7 +409,8 @@ proves them at every real order and for compactly perturbed systems.
 Let `V` satisfy `V − Ū ∈ C([0, T]; Hˢ)`, `∂ₜV ∈ C([0, T]; H^{s−1})`, with values in `K`, and let
 `L_V W = A⁰(V)∂ₜW + Σⱼ Aʲ(V)∂ⱼW`. For `W ∈ C([0, T]; H^{s+1}) ∩ C¹([0, T]; Hˢ)` with
 `L_V W = G ∈ C([0, T]; Hˢ)`, put `E_σ(t) = ⟨A⁰(V)Λ^σW, Λ^σW⟩` for `σ ∈ {0, s}`. Prove (Majda,
-Chapter 2, at integer order; own route at real order):
+(2.37)–(2.41), pp. 41–42, proved as (2.53)–(2.57), pp. 47–48, at integer order; own route at real
+order):
 
 - **Equivalence.** `c‖W‖_σ² ≤ E_σ ≤ C‖W‖_σ²`, with `c, C` depending only on `K`.
 - **The energy inequality.** `E_s′ ≤ C(‖∂V‖_∞E_s + (‖V − Ū‖_s(‖∇W‖_∞ + ‖G‖_∞) + ‖G‖_s)E_s^{1/2})`,
@@ -433,9 +439,11 @@ integer-order form of this section.
 
 ### 3.2 Local existence and uniqueness
 
-Prove (`localWellPosedness`; Kato 1975a, Majda, Chapter 2, Benzoni-Gavage and Serre, Chapter 10,
-and Taylor, *Partial Differential Equations* III, the chapter on nonlinear hyperbolic equations, at
-integer order; own route at real order): for every `M` there are `T > 0` and `R`, depending only on
+Prove (`localWellPosedness`; own route at real order; at integer order Kato 1975a, Theorem II,
+p. 195, with a time common to a neighbourhood of the data, Majda, Theorem 2.1, p. 30, and Taylor,
+*Partial Differential Equations* III, Chapter 16, Theorem 1.2 and Proposition 1.3, pp. 416–419, on
+`𝕋ⁿ` with `A⁰ = I`; compare Benzoni-Gavage and Serre, Theorem 10.1, p. 293, stated at real `s` and
+proved for integers): for every `M` there are `T > 0` and `R`, depending only on
 `M`, `K`, `s` and the system, such that every continuous datum `U₀` with values in `K` and
 `‖U₀ − Ū‖_s ≤ M` has a classical solution `U` on `[0, T] × ℝⁿ` with `‖U(t) − Ū‖_s ≤ R`, `U − Ū`
 weakly continuous into `Hˢ` and in `C([0, T]; H^{s″})` for every `s″ < s`, and values in a compact
@@ -480,7 +488,9 @@ and `QuasilinearSystem.IsClassicalSolution`; Mathlib `norm_le_gronwallBound_of_n
 
 ### 3.3 Continuous dependence and continuation
 
-Prove (Bona and Smith 1975; Kato 1975a; Majda, Chapter 2; own route at real order):
+Prove (own route at real order; compare Kato 1975a, Theorem III, pp. 195–196, whose `Hˢ`
+continuity needs Kato's (4.11); Majda, Theorem 2.1(b), p. 35, and Corollary 2, p. 47, which needs
+`∂U` bounded rather than integrable in `t`; Bona and Smith 1975, Theorem 4, p. 579, for the method):
 
 - **Continuity into `Hˢ` and continuous dependence** (`tendsto_of_tendsto_data`). In §3.2,
   `U − Ū ∈ C([0, T]; Hˢ)` and
@@ -518,7 +528,8 @@ the bound).
 
 ### 3.4 The data-to-solution map is not uniformly continuous
 
-Prove (`not_uniformContinuous`; own route): for the system `∂ₜu + v∂ₓu = 0`, `∂ₜv = 0`
+Prove (`not_uniformContinuous`; own route; compare Kato 1975a, Example 5.2, p. 203, where for
+Burgers the map is not Hölder continuous): for the system `∂ₜu + v∂ₓu = 0`, `∂ₜv = 0`
 (`n = 1`, `N = 2`, `A⁰ = I`, `A¹(u, v) = diag(v, 0)`, `F = 0`, `G = ℝ²`, `Ū = 0`) and every
 `s > 3/2`, the data-to-solution map of §3.2 at `t = 1` is not uniformly continuous on any ball
 about `0` in `Hˢ`.
@@ -592,7 +603,8 @@ fluid speed to the speed of sound.
 Consider `A⁰(εU)∂ₜU + Σⱼ (Aʲ(ε, U) + ε^{−1}Cʲ)∂ⱼU = 0` for `U` with values in `ℝᴺ`, where `A⁰` is
 smooth and positive definite on a neighbourhood `G₀` of `0`, the `Aʲ(ε, U)` are smooth and symmetric
 on `{(ε, U) ∈ [0, 1] × ℝᴺ : εU ∈ G₀}`, and the `Cʲ` are constant symmetric matrices. Prove
-(Klainerman and Majda 1981; Majda, Chapter 2): for every `M` there are `T, R > 0` and `ε₀ ∈ (0, 1]`
+(Majda, Theorem 2.3, pp. 56–57, through the structure (2.87)–(2.89), p. 57, and Lemma 2.4, p. 58,
+at integer `s`; own route at real order): for every `M` there are `T, R > 0` and `ε₀ ∈ (0, 1]`
 such that for every `ε ≤ ε₀` and every `U₀ ∈ Hˢ` with `‖U₀‖_s ≤ M` the `Hˢ` solution `U^ε` of §3.2
 exists on `[0, T]` with `‖U^ε(t)‖_s ≤ R`. `T`, `R` and `ε₀` depend on `M` and the coefficients, not
 on `ε`.
@@ -623,7 +635,8 @@ Let `p` be a barotropic pressure law on an open interval `I` (Tau Ceti
 
 `∂ₜq + v·∇q + ε^{−1}c div v = 0`, `∂ₜv + v·∇v + ε^{−1}c∇q = 0`, `c = c(g^{−1}(εq))`.
 
-Prove (Klainerman and Majda 1981; Majda, Chapter 2):
+Prove (Majda, Theorem 2.3, pp. 56–57, for `p = Aρ^γ` at integer order; own statements for a
+general barotropic law and at real order):
 
 - **The symmetric form.** Multiplied by `c̄/c`, the system is of the form of §4.1 with `U = (q, v)`,
   `A⁰(εU) = (c̄/c)I`, `Aʲ(ε, U) = (c̄/c)vⱼI` and `Cʲ = c̄(e₀ ⊗ eⱼ + eⱼ ⊗ e₀)`, where `e₀` is the
@@ -648,8 +661,10 @@ equals `1` there. §4.1 applies, with the `Aʲ` depending on `ε` through `εq` 
 
 ### 4.3 Well-prepared data: the incompressible limit
 
-Let `n ≥ 2`. Prove (`tendsto_incompressible`; Klainerman and Majda 1981; Majda, Chapter 2): if in
-§4.2 moreover
+Let `n ≥ 2`. Prove (`tendsto_incompressible`; own statement at real order; compare Majda,
+Theorem 2.4, pp. 60–61, whose data are `v₀ + εv₀¹` with `div v₀ = 0` and pressure `p̄ + ε²p₀¹`,
+for `p = Aρ^γ` at integer order, and Klainerman and Majda 1981, Theorem 1, p. 485, on `𝕋ⁿ`): if
+in §4.2 moreover
 `‖div v₀^ε‖_{s−1} + ‖∇q₀^ε‖_{s−1} ≤ Cε` and `v₀^ε → v₀` in `Hˢ`, then
 
 - `∂ₜ(q^ε, v^ε)` is bounded in `C([0, T]; H^{s−1})` uniformly in `ε`, and `‖∇q^ε‖_{s−1} ≤ Cε`;
@@ -682,8 +697,9 @@ converges. For the density, `∇g(ρ^ε) = ε∇q^ε` with `‖∇q^ε‖_{s−1
 
 ### 4.4 General data on `ℝ³`: dispersion of sound waves
 
-Let `n = 3` and `s > 5/2`. Prove (own route; Ukai 1986 proves convergence for general data on `ℝ³`,
-and the statement here may be weaker than Ukai's): if in §4.2 the data satisfy only
+Let `n = 3` and `s > 5/2`. Prove (own route; compare Ukai 1986, Theorem 1.2, p. 324, for `n ≥ 3`,
+`p = ρ^γ` and data not depending on `ε`, with `(q^ε, v^ε) → (0, v)` uniformly on `[δ, T] × B` for
+`δ > 0`): if in §4.2 the data satisfy only
 `‖(q₀^ε, v₀^ε)‖_s ≤ M` and `v₀^ε → v₀` in `Hˢ`, then on the interval `[0, T]` of §4.2
 
 - the acoustic part tends to `0`: `‖q^ε‖_{L⁴((0,T)×ℝ³)} + ‖ℚv^ε‖_{L⁴((0,T)×ℝ³)} ≤ Cε^{1/4}`,
@@ -761,7 +777,8 @@ of HyperbolicSystemsOfConservationLaws §1.2.
 
 ### 5.2 The Euler equations at real order
 
-Prove (`euler_localWellPosedness`; Majda, Chapter 2, at integer order): CompressibleEulerEquations
+Prove (`euler_localWellPosedness`; at integer order Majda, Theorem 2.1, p. 30, with the symmetrizer
+(1.18), p. 9; continuous dependence and the integral criterion are own): CompressibleEulerEquations
 §7.2 holds for `Λ = 0` at
 every real `s > n/2 + 1`, for the barotropic and the full system with an equation of state
 (Tau Ceti `BarotropicEquationOfState`, `EquationOfState`; the entropy is written `S`, since `s` is
@@ -844,7 +861,8 @@ In §§6.1–6.2 the pressure is the polytropic law `p = κρ^γ` with `κ > 0`,
 
 ### 6.1 The symmetrization in the sound speed
 
-Put `w = 2c/(γ − 1)`. Prove (Makino, Ukai and Kawashima 1986):
+Put `w = 2c/(γ − 1)`. Prove (Makino, Ukai and Kawashima 1986, Lemma 1, p. 251, and Théorème 1,
+p. 252, for `n = 3`, integer order and the full system with entropy; own statements otherwise):
 
 - **The symmetric system.** For `ρ > 0`, `(ρ, v)` is a classical solution of the barotropic Euler
   equations if and only if `(w, v)` is a classical solution of
@@ -880,10 +898,10 @@ identities above.
 
 Let `1 + 2/n ≤ γ ≤ 3`, data as in §6.1 with `w₀ ≢ 0` supported in a closed ball `B̄_R`, and the
 solution of §6.1 on its maximal interval `[0, T*)`. With `m = ∫ρ`, the energy
-`E = ∫(ρ|v|²/2 + p/(γ − 1))` and `V = max{|v₀(x)| : x ∈ ∂ supp w₀}`, prove (own route; Makino,
-Ukai and Kawashima 1986 prove blow-up in this setting, and the condition here is the one the
-virial argument gives): if `2E > mV²`, then `T* < ∞`. In particular `T* < ∞` whenever `v₀ = 0` on
-the boundary of the support of `w₀`.
+`E = ∫(ρ|v|²/2 + p/(γ − 1))` and `V = max{|v₀(x)| : x ∈ ∂ supp w₀}`, prove (own statement;
+compare Makino, Ukai and Kawashima 1986, Théorème 3, p. 255, where `n = 3`, `γ > 1`, `(ρ₀, v₀)`
+has compact support and that support does not move): if `2E > mV²`, then `T* < ∞`. In particular
+`T* < ∞` whenever `v₀ = 0` on the boundary of the support of `w₀`.
 
 Route: `m` and `E` are conserved for the `C¹` solutions of §6.1, which have compact support in `x`.
 With `H(t) = ∫ρ|x|²`, `H′ = 2∫ρx·v` and `H″ = 2∫ρ|v|² + 2n∫p = 4E + (2n − 4/(γ − 1))∫p ≥ 4E`,
@@ -907,8 +925,9 @@ Let `p` be a barotropic pressure law, convex on its interval `I`, `ρ̄ ∈ I`, 
 `(ρ, v)` be a classical solution on `[0, T) × ℝⁿ` (`EquationOfState.IsSolution` for the
 barotropic law) whose data equal `(ρ̄, 0)` outside a ball `B_R`. Put `m₀ = ∫(ρ₀ − ρ̄)`,
 `F(t) = ∫x·ρv` and `I_R = ∫₀^∞ dt/((R + σt)²(ρ̄ωₙ(R + σt)ⁿ + m₀))`, where `ωₙ` is the volume of the
-unit ball. Prove (`sideris_not_exists_global`; own route in every dimension; Sideris 1985 for
-`n = 3`): if `m₀ ≥ 0` and `F(0) > 1/I_R`, then `T < ∞`; that is, no classical solution with these
+unit ball. Prove (`sideris_not_exists_global`; own statement; compare Sideris 1985, Theorem 1,
+p. 477, for `n = 3` and a polytropic gas with entropy, with `F(0) ≥ (16π/3)σR⁴ max ρ₀`): if
+`m₀ ≥ 0` and `F(0) > 1/I_R`, then `T < ∞`; that is, no classical solution with these
 data exists on `[0, ∞) × ℝⁿ`.
 
 Route: by finite speed (CompressibleEulerEquations §6.2, with the cones of the constant solution
@@ -952,7 +971,9 @@ containing `(0, 0)`, and `f(0, 0) = 0`.
 The system is *regularly hyperbolic* on `O` when `a^{ij}_{ab} = a^{ji}_{ba}`, `b^i_{ab} = b^i_{ba}`,
 and `a(z)` satisfies the Legendre–Hadamard condition of EllipticSystemsAndElasticity §1.1 with a
 constant `λ(z) > 0` depending continuously on `z ∈ O`:
-`a^{ij}_{ab}(z)ξᵢξⱼηᵃηᵇ ≥ λ(z)|ξ|²|η|²`. Prove (Hughes, Kato and Marsden 1977):
+`a^{ij}_{ab}(z)ξᵢξⱼηᵃηᵇ ≥ λ(z)|ξ|²|η|²`. Prove (own statements; compare Hughes, Kato and Marsden
+1977, Lemma 3.5, p. 286, for the energy and Lemma 3.6, p. 287, for the range, in their norm on
+`H¹ × L²`):
 
 - **Linearized energy.** For a regularly hyperbolic system with coefficients frozen at a `C¹` field
   `z(t, x) ∈ K ⊆ O`, `K` compact, with `∂z` bounded, the energy
@@ -994,8 +1015,9 @@ as isotropic elasticity no symmetrizer of that form exists, which is why generat
 ### 7.2 Gårding's inequality on `ℝⁿ`
 
 Let `a^{ij}_{ab}` be bounded and uniformly continuous on `ℝⁿ`, and `a(x)` Legendre–Hadamard with
-constant `λ` for every `x`. Prove (own route; EllipticSystemsAndElasticity §1.3 has the constant
-case on every open set and the uniformly continuous case on bounded sets): there is `C` such that
+constant `λ` for every `x`. Prove (own route; compare Hughes, Kato and Marsden 1977, Lemma 3.2,
+p. 284; EllipticSystemsAndElasticity §1.3 has the constant case on every open set and the
+uniformly continuous case on bounded sets): there is `C` such that
 `∫ a^{ij}_{ab}∂ᵢφᵃ∂ⱼφᵇ ≥ (λ/2)‖∇φ‖₂² − C‖φ‖₂²` for every `φ ∈ H¹(ℝⁿ; ℝᴺ)`. `C` depends only on
 `n, N, λ`, `sup|a|` and a modulus of continuity of `a`.
 
@@ -1021,7 +1043,9 @@ Summing, `Σₖ|∇(χₖφ)|² = |∇φ|² + Σₖ|∇χₖ|²|φ|²` because `
 ### 7.3 Local well-posedness in `H^{s+1} × Hˢ`
 
 Let the system be regularly hyperbolic on `O` and `s > n/2 + 1`. Prove (Hughes, Kato and Marsden
-1977; own choice of spaces for Kato's theorem, and own route for generation): for data
+1977, Theorem III, p. 282, for data near given data, with `X`, `Y` as here and `Z = H¹ × L²`; the
+dependence of `T` and the continuation are own statements, persistence is the remark on p. 282;
+own route for generation): for data
 `(u₀, u₁) ∈ H^{s+1} × Hˢ` with `(u₀, u₁, ∇u₀)` taking values in a compact `K ⊆ O`, there are
 `T > 0`, depending only on `‖(u₀, u₁)‖_{H^{s+1}×Hˢ}` and `K`, and a unique solution
 `u ∈ C([0, T]; H^{s+1}) ∩ C¹([0, T]; Hˢ) ∩ C²([0, T]; H^{s−1})`; the solution depends continuously
@@ -1107,8 +1131,11 @@ symmetries hold since `ĝ` is symmetric and the coupling is diagonal in `(a, b)`
 
 ### 8.2 Metrics depending on `u`: well-posedness in `Hˢ × H^{s−1}`
 
-Let `g = g(u)` be hyperbolic with respect to `t` on `O` and `s > n/2 + 1`. Prove (Hörmander 1997,
-Chapter VI; Sogge, Chapter I; own route at real order): for data `(u₀, u₁) ∈ Hˢ × H^{s−1}` with
+Let `g = g(u)` be hyperbolic with respect to `t` on `O` and `s > n/2 + 1`. Prove (Hughes, Kato and
+Marsden 1977, Theorem III, p. 282, its case of coefficients not depending on `∂u`, for data near
+given data, the dependence of `T` being own; compare Hörmander 1997, Theorem 6.4.11, p. 113, and
+Sogge, Chapter I, Theorem 4.1, p. 26, existence at integer order with more derivatives): for data
+`(u₀, u₁) ∈ Hˢ × H^{s−1}` with
 values of `(u₀, u₁, ∇u₀)` in a compact subset of the domain of `F` and of `u₀` in a compact
 `K ⊆ O`, there are `T > 0` depending only on the norm of the data and the compact sets, and a
 unique solution `u ∈ C([0, T]; Hˢ) ∩ C¹([0, T]; H^{s−1})`, depending continuously on the data.
@@ -1160,7 +1187,9 @@ Mathlib `norm_le_gronwallBound_of_norm_deriv_right_le`.
 ### 8.3 Metrics depending on `(u, ∂u)`
 
 Let `g = g(u, ∂u)` be hyperbolic with respect to `t` on `O` and `s > n/2 + 2`. Prove (Hughes, Kato
-and Marsden 1977; Hörmander 1997, Chapter VI): for data `(u₀, u₁) ∈ Hˢ × H^{s−1}` with values of
+and Marsden 1977, Theorem III, p. 282, for data near given data; compare Hörmander 1997,
+Theorem 6.4.11, p. 113, existence at integer order for metrics near the flat one): for data
+`(u₀, u₁) ∈ Hˢ × H^{s−1}` with values of
 `(u₀, u₁, ∇u₀)` in a compact subset of `O`, there are `T > 0` and a unique solution
 `u ∈ C([0, T]; Hˢ) ∩ C¹([0, T]; H^{s−1})`, depending continuously on the data.
 
@@ -1238,8 +1267,9 @@ determinant containing `I`. It is *frame indifferent* when `W(RF) = W(F)` for `R
 reference state is *stress-free* when `DW(I) = 0`. The equations of elastodynamics are
 `∂ₜ²φ^a = ∂ⱼ(∂W/∂F_{aj}(∇φ))`, and the *elasticity tensor* is `𝔸(F) = D²W(F)`, with
 `𝔸^{ij}_{ab}(F) = ∂²W/∂F_{ai}∂F_{bj}`. `W` is *rank-one convex* at `F` when `𝔸(F)` satisfies the
-Legendre–Hadamard condition of EllipticSystemsAndElasticity §1.1. Prove (Marsden and Hughes; own
-route for the computations):
+Legendre–Hadamard condition of EllipticSystemsAndElasticity §1.1. Prove (own statements; compare
+Marsden and Hughes, Chapter 4, 3.1 and Propositions 3.5, 3.12 and 3.13, pp. 238–241, for the
+linearized tensor in `n = 3`):
 
 - **Symmetry.** `𝔸^{ij}_{ab} = 𝔸^{ji}_{ba}`.
 - **Frame indifference at a stress-free state.** `D²W(I)(Ω, H) = 0` for every skew-symmetric `Ω`, so
@@ -1295,7 +1325,9 @@ Legendre–Hadamard constant; the linearization uses the minor symmetries of `C`
 ### 9.3 Local well-posedness near a stress-free state
 
 Let `W` be frame indifferent with a stress-free, rank-one convex reference state, and `s > 5/2`.
-Prove (Hughes, Kato and Marsden 1977; Marsden and Hughes, Chapter 6): for data `(u₀, u₁)` with
+Prove (Hughes, Kato and Marsden 1977, Theorem IV, p. 290, in `ℝ³` for data near given data;
+Marsden and Hughes, Chapter 6, Theorem 5.10, p. 399, and Example 5.12, pp. 400–401; the dependence
+of `T`, the energy and the continuation are own statements): for data `(u₀, u₁)` with
 `u₀ ∈ H^{s+1}`, `u₁ ∈ Hˢ` and `‖∇u₀‖_∞ < δ/2`, there is a unique solution
 `u ∈ C([0, T]; H^{s+1}) ∩ C¹([0, T]; Hˢ)` on a time depending only on the norm of the data, with
 `|∇u| < δ`; it depends continuously on the data, conserves the energy of §9.1, and extends as long
@@ -1352,7 +1384,7 @@ Route: contract `∇_αT^{αβ}` with `u_β` and with `Π`, using `u_β∇_αu^�
 ### 10.2 A symmetric hyperbolic form
 
 Take the unknowns `U = (ψ, u¹, u², u³)`, with `u⁰` determined by `g(u, u) = −1`, `u⁰ > 0`. Prove
-(own route; Anile, the chapters on relativistic fluids, for the symmetrization of relativistic
+(own route; compare Anile, Section 2.6, pp. 46–52, symmetrizing by the main field of relativistic
 fluids): pairing the equations of §10.1 with `(δψ, δu)` for `δu` with `g(u, δu) = 0`, written in the
 coordinates `δu^i` with `δu⁰ = −u_iδu^i/u_0`, gives a system
 `A⁰(x, U)∂ₜU + Σⱼ Aʲ(x, U)∂ⱼU = F(x, U)` whose symbol at a covector `ζ` is the quadratic form
@@ -1641,9 +1673,6 @@ equations.
 
 ## References
 
-The sources were not checked against this text; they are cited by chapter or article, without
-theorem or page numbers.
-
 - A. M. Anile, *Relativistic Fluids and Magneto-fluids*, Cambridge University Press, 1989.
 - S. Benzoni-Gavage and D. Serre, *Multi-dimensional Hyperbolic Partial Differential Equations:
   First-order Systems and Applications*, Oxford University Press, 2007. Chapter 10.
@@ -1665,18 +1694,17 @@ theorem or page numbers.
   parameters and the incompressible limit of compressible fluids, *Comm. Pure Appl. Math.* 34
   (1981).
 - A. Majda, *Compressible Fluid Flow and Systems of Conservation Laws in Several Space Variables*,
-  Springer, 1984. Chapter 2.
+  Springer, 1984. Chapters 1–2.
 - T. Makino, S. Ukai and S. Kawashima, Sur la solution à support compact de l'équation d'Euler
   compressible, *Japan J. Appl. Math.* 3 (1986).
 - J. E. Marsden and T. J. R. Hughes, *Mathematical Foundations of Elasticity*, Prentice-Hall, 1983.
-  Chapter 6.
+  Chapters 4 and 6.
 - A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
   Springer, 1983. Chapter 6.
 - T. C. Sideris, Formation of singularities in three-dimensional compressible fluids, *Comm. Math.
   Phys.* 101 (1985).
 - C. D. Sogge, *Lectures on Non-linear Wave Equations*, 2nd ed., International Press, 2008. Chapter
   I.
-- M. E. Taylor, *Partial Differential Equations* III, 2nd ed., Springer, 2011. The chapter on
-  nonlinear hyperbolic equations.
+- M. E. Taylor, *Partial Differential Equations* III, 2nd ed., Springer, 2011. Chapter 16.
 - S. Ukai, The incompressible limit and the initial layer of the compressible Euler equation, *J.
   Math. Kyoto Univ.* 26 (1986).
