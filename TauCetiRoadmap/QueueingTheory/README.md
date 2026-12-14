@@ -51,7 +51,7 @@ Define `CustomerPath.presence` as the indicator of [aₙ,dₙ), and `CustomerPat
 
 Define `CustomerPath.totalSojourn`, `CustomerPath.residual`, `CustomerPath.arrivalRate`, `CustomerPath.meanSojourn` and `CustomerPath.meanPopulation` by the conventions. Supply nonnegativity for nonnegative horizons, zero values for empty cohorts, and extensionality. Establish measurability of the time functions, integrability of population on bounded nonnegative intervals, and the integral of each presence indicator as its interval-intersection length.
 
-*Needs:* Mathlib finite sums, `Nat.find`, monotone sequences, `Filter.Tendsto`, indicators and Lebesgue Bochner set integrals. Layer 0 is not needed.
+*Needs:* §1.1, Mathlib finite sums, `Nat.find`, monotone sequences, `Filter.Tendsto`, indicators and Lebesgue Bochner set integrals. Layer 0 is not needed. This is a definition-level trace target; no external source is required.
 
 ## Layer 2: Random single-server FIFO queues
 
@@ -59,9 +59,9 @@ Define `CustomerPath.totalSojourn`, `CustomerPath.residual`, `CustomerPath.arriv
 
 Define `QueueInput` on Ω with explicit probability P, measurable gaps uₙ : Ω → ℝ≥0 and measurable services sₙ : Ω → ℝ nonnegative almost surely. Define `QueueInput.arrivalTime` as the real coercion of `TauCeti.Probability.arrival`. Use its evaluation, monotonicity and measurability lemmas. Independence and identical distributions are not assumptions.
 
-*Needs:* Layer 0, Tau Ceti's renewal arrival API, measurable real arithmetic and `Real.toNNReal`.
-
 Give the real-gap adapter from the conventions: replace each raw real gap by `Real.toNNReal`, prove measurability, and prove agreement of all finite-customer coordinates on a common event where every raw gap is nonnegative. Prove invariance under almost-sure equality of raw inputs; thus the canonical representation also handles inputs with nonnegativity only almost surely.
+
+*Needs:* Layer 0, Tau Ceti's renewal arrival API, measurable real arithmetic and `Real.toNNReal`. This is an adapter target built from the definitions and the cited library API; no additional external source is required.
 
 ### 2.2 FIFO construction and physical order
 
@@ -69,13 +69,13 @@ Define `QueueInput.waitingTime` using §0.1 at initial zero, then `QueueInput.se
 
 On one probability-one event, prove aₙ ≤ bₙ ≤ dₙ ≤ bₙ₊₁, monotonicity of starts and departures, and disjointness of distinct service intervals. The formulas bₙ₊₁ = max(aₙ₊₁,dₙ) and dₙ₊₁ = max(aₙ₊₁,dₙ) + sₙ₊₁ identify the construction with work conservation (Weiss, Example 1.1, p. 6). `serviceStart_succ` is an algebraic sanity check; `physical_order_ae` states the physical theorem.
 
-*Needs:* Layer 0, §2.1, measurable arithmetic and maxima, `ae_all_iff`, FIFO induction and almost-sure equality of input coordinates.
+*Needs:* Layer 0, §2.1, measurable arithmetic and maxima, `ae_all_iff`, FIFO induction and almost-sure equality of input coordinates. The FIFO formulas are definition-level targets; Weiss, Example 1.1, p. 6, is the cited mathematical model.
 
 ### 2.3 Integrability and waiting-time laws
 
-If every service duration is integrable, prove `integrable_waitingTime` and integrability of each fixed-customer sojourn from §0.2. No gap moment is required. Define the waiting-time law by `Measure.map`; its probability-measure instance is an unconditional Mathlib sanity check for the image of a probability measure.
+If every service duration is integrable, prove `integrable_waitingTime` and integrability of each fixed-customer sojourn from §0.2. No gap moment is required. Define the waiting-time law by `Measure.map`; its probability-measure instance is Mathlib's, which holds for every image of a probability measure.
 
-*Needs:* Layer 0, the library arrival API, measurable arithmetic and maxima, `ae_all_iff`, integrable finite-sum domination and pushforward measures. Nonexplosion is not needed for this layer.
+*Needs:* Layers 0 and 2.2, the library arrival API, measurable arithmetic and maxima, `ae_all_iff`, integrable finite-sum domination and pushforward measures. Nonexplosion is not needed for this layer; the integrability statements are proved from the definitions and §0.2.
 
 ## Layer 3: Continuous-time observables and the trace bridge
 
@@ -83,17 +83,17 @@ If every service duration is integrable, prove `integrable_waitingTime` and inte
 
 Define `QueueInput.NonExplosive` as almost-sure divergence of arrivals. For T ≥ 0 define `QueueInput.arrivalCount T` by the real cast of `TauCeti.Probability.renewalCountNat u T.toNNReal + 1`; for T < 0 set it to zero. The extra one counts customer zero. On nonexplosive paths prove n < A(T) ↔ aₙ ≤ T using `le_renewalCountNat_iff`. Reuse the library count measurability theorem.
 
-*Needs:* §§2.1–2.2, Tau Ceti's natural renewal counts and their count specification, and a single probability-one regular event.
-
 Prove `customerPath_exists_ae`: on a single probability-one regular event, the queue coordinates form a Layer 1 trace. Identify its arrival count with the library-backed queue count simultaneously for all real times. Do not construct a second partial-sum arrival/count API.
+
+*Needs:* §1.1, §§2.1–2.2, Tau Ceti's natural renewal counts and their count specification, and a single probability-one regular event.
 
 ### 3.2 Observables and measurable integration
 
 Define `QueueInput.cohortSum` by real countable sums of marks restricted to aₙ ≤ T. Define departure counts, `QueueInput.population`, `QueueInput.totalSojourn` and `QueueInput.residual` from coordinates. On every regular path prove finite-sum reduction, equality with the Layer 1 quantities, and N(T) = A(T) − D(T) for all times. In particular, the cohort sum of ones agrees with the arrival count on that event.
 
-*Needs:* §3.1, Layers 1–2, measurable countable sums, product measurable spaces, parameterized Bochner integrals and countable intersections of probability-one events.
-
 Define `QueueInput.arrivalRate`, `QueueInput.meanSojourn` and `QueueInput.meanPopulation`. Prove fixed-time sample measurability of all observables, `jointly_measurable_population`, and measurability of the finite-horizon averages. Prove pathwise integrability on bounded horizons. This does not assert integrability over Ω.
+
+*Needs:* §3.1, Layers 1–2, measurable countable sums, product measurable spaces, parameterized Bochner integrals and countable intersections of probability-one events. These are definition-level observable and measurability targets; no external source is required.
 
 ## Layer 4: Customer-time conservation and the main Little theorem
 
@@ -105,13 +105,13 @@ For every Layer 1 trace and T ≥ 0, prove `area_eq_totalSojourn_sub_residual`:
 
 Reduce to the finite arrival cohort and integrate indicators. Then prove `little_law_finite`: L_T = λ_T W_T − R(T)/T, including T = 0 and empty cohorts with the stated totalization. The interval-intersection formula is Sigman, equations (8)–(10), p. 2; the residual rearrangement follows by min(d,T) − a = d − a − max(d − T,0).
 
-*Needs:* §§1.1–1.2, §3.2, finite-support reduction, interval indicators and Lebesgue integration. No supplier recursion is needed.
+*Needs:* §§1.1–1.2, finite-support reduction, interval indicators and Lebesgue integration. No supplier recursion or §3.2 FIFO construction is needed; this is the deterministic trace/conservation target described by Sigman, equations (8)–(10).
 
 ### 4.2 Deriving the residual limit
 
 For finite λ,W, assume only λ_T → λ and W_T → W. Prove `residual_div_tendsto_zero`, with conclusion R(T)/T → 0. This follows from the stronger `residual_div_tendsto_zero_of_total`: for any finite c, convergence S(T)/T → c suffices. The residual limit is a conclusion of the theorem.
 
-Build the nonnegative, monotone prefix sums Vₘ = ∑ₖ<m vₖ and cohort totals S(T) = V_{A(T)}. Prove `sojourn_le_increment`: vₙ ≤ S(aₙ) − S(aₙ − 1). The unit-window difference contains the entire arrival batch at aₙ, even when departures are unordered. From S(T)/T → c, derive S(T − 1)/T → c and hence `sojourn_div_arrival_tendsto_zero`: vₙ/aₙ → 0. Arrival divergence makes aₙ positive eventually.
+Build the nonnegative, monotone prefix sums Vₘ = ∑ₖ<m vₖ and cohort totals S(T) equal to `V` at index `A(T)`. Prove `sojourn_le_increment`: vₙ ≤ S(aₙ) − S(aₙ − 1). The unit-window difference contains the entire arrival batch at aₙ, even when departures are unordered. From S(T)/T → c, derive S(T − 1)/T → c and hence `sojourn_div_arrival_tendsto_zero`: vₙ/aₙ → 0. Arrival divergence makes aₙ positive eventually.
 
 For each δ > 0, choose K so vₙ ≤ δ aₙ for n ≥ K. Every such customer arriving by T/(1+δ) departs by T. Prove `residual_le_cohort_difference` by integrating the presence indicators and bounding the finitely many early customers by V_K:
 
@@ -119,9 +119,9 @@ For each δ > 0, choose K so vₙ ≤ δ aₙ for n ≥ K. Every such customer a
 
 After division by T, the upper bound tends to c − c/(1+δ). Let δ decrease to zero. The two-average theorem follows from S(T)/T = λ_T W_T. This argument includes λ = 0 and W = 0 and requires no FIFO departure order.
 
-*Needs:* §4.1, nonnegative prefix sums, real limit arithmetic, squeeze arguments and the arrival-count/cohort bridge.
-
 Also prove `prefix_mean_tendsto`: when λ > 0, the arrival-cohort mean limit implies Vₘ/m → W, even with batches of simultaneous arrivals. At positive arrival times tending to infinity, compare A(aₙ − 1) ≤ n < A(aₙ). The arrival-rate limit makes both bounding counts divided by aₙ tend to λ; nonnegativity bounds Vₙ between the corresponding cohort totals. Thus Vₙ/aₙ → λW and n/aₙ → λ, giving Vₙ/n → W. Taking differences of consecutive prefix means gives vₙ/(n+1) → 0. No bound on batch sizes is assumed.
+
+*Needs:* §4.1, nonnegative prefix sums, real limit arithmetic, squeeze arguments and the arrival-count/cohort bridge.
 
 ### 4.3 Sample-path and almost-sure Little theorems
 
@@ -147,13 +147,7 @@ Define `QueueInput.meanWaiting` and `QueueInput.meanService` as arrival-cohort a
 
 ### 5.2 Waiting-area Little law, utilization and the necessary load bound
 
-For finite constants λ,w,s, assume almost-sure convergence of the arrival rate to λ, the arrival-cohort mean waiting to w, and the arrival-cohort mean service to s. Prove `little_law_queue_and_utilization_ae`:
-
-The random conclusions in Layers 3–5 that use the regular event assume almost-sure nonexplosion, namely `QueueInput.NonExplosive`.
-
-The three limits are: (1/T)∫₀ᵀ N_q(t) dt → λw, (1/T)∫₀ᵀ B(t) dt → λs, and (1/T)∫₀ᵀ N(t) dt → λ(w+s).
-
-almost surely. Apply §4.3 to the waiting trace of §5.1 and to the full customer trace. Derive the utilization limit by subtracting the two population integrals. This is an application of the same Little theorem to different customer intervals, as described by Sigman following Theorem 1.1, p. 2; specify and prove the interval and cohort bridges here.
+For finite constants λ,w,s, assume almost-sure convergence of the arrival rate to λ, the arrival-cohort mean waiting to w, and the arrival-cohort mean service to s. Assuming `QueueInput.NonExplosive`, prove `little_law_queue_and_utilization_ae`: almost surely, (1/T)∫₀ᵀ N_q(t) dt → λw, (1/T)∫₀ᵀ B(t) dt → λs, and (1/T)∫₀ᵀ N(t) dt → λ(w+s). Apply §4.3 to the waiting trace of §5.1 and to the full customer trace. Derive the utilization limit by subtracting the two population integrals. This is an application of the same Little theorem to different customer intervals, as described by Sigman following Theorem 1.1, p. 2; specify and prove the interval and cohort bridges here.
 
 From 0 ≤ B(t) ≤ 1, prove `load_le_one_of_mean_limits`: λs ≤ 1 whenever these finite limits exist. Prove the contrapositive `meanWaiting_not_tendsto_of_overload`: if the arrival and service averages have finite limits with λs > 1, the mean waiting cannot converge almost surely to any finite constant. This is a necessary condition for finite mean waiting. It does not state that λs < 1 implies existence of the waiting or sojourn average; no stability theorem is assumed or asserted.
 
@@ -167,7 +161,7 @@ The conclusions are D(T)/T → λ and N(T)/T → 0.
 
 Use §4.2 to obtain vₙ ≤ δaₙ outside a finite prefix of size K, for every δ > 0. Every such customer arriving by T/(1+δ) has departed by T. Thus
 
- A(T/(1+δ)) − K ≤ D(T) ≤ A(T).
+`A(T/(1+δ)) − K ≤ D(T) ≤ A(T)`.
 
 Divide by T and let δ decrease to zero; use the zero-rate squeeze when λ = 0. Combine with N(T) = A(T) − D(T). The statement permits unordered departures and simultaneous arrivals. It gives a sublinear terminal count, not pointwise convergence of N(T) to its time-average limit. Lift both conclusions to the random FIFO queue as `QueueInput.departureRate_tendsto_ae` and `QueueInput.population_div_tendsto_zero_ae` on one regular event.
 
@@ -183,7 +177,7 @@ Construct a canonical realization on the countable product of pairs with law `ex
 
 Use §2.2's pathwise uniqueness to prove that two physical FIFO solutions driven by the same inputs and empty initial condition have the same customer coordinates and population on their common regular event. Also prove uniqueness in law across probability spaces: any two realizations of the stated mutually independent exponential input laws give the same finite-dimensional distributions for customer coordinates and for the population observed at finitely many deterministic times. First identify the input-sequence laws with the canonical product law, then push them forward through the measurable construction. These are uniqueness statements about the physical queue; uniqueness of an invariant waiting-time measure belongs to LindleyRecursionAndQueueRuinDuality §3.3.
 
-*Needs:* §§2.1–2.2 and §§3.1–3.2; Mathlib `Measure.infinitePi`, `iIndepFun_infinitePi`, `iIndepFun_iff_map_fun_eq_infinitePi_map`, the strong law, measurable maps into countable products and `Measure.map_map`; Tau Ceti's exponential mean and moment API and the library renewal count specification. Establish any missing input-to-observable measurability and inverse-count limit lemmas here. The random conclusions require `QueueInput.NonExplosive`.
+*Needs:* §§2.1–2.2 and §§3.1–3.2; Mathlib `Measure.infinitePi`, `iIndepFun_infinitePi`, `iIndepFun_iff_map_fun_eq_infinitePi_map`, the strong law, measurable maps into countable products and `Measure.map_map`; Tau Ceti's exponential mean and moment API and the library renewal count specification. Establish any missing input-to-observable measurability and inverse-count limit lemmas here. Nonexplosion is not a hypothesis here: it is proved first (`QueueInput.nonExplosive_mm1`) and then used for the other random conclusions.
 
 ### 6.2 Own-service independence and finite-customer sojourn laws
 
