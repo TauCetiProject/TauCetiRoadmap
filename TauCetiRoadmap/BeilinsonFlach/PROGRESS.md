@@ -1,0 +1,14 @@
+# Progress log: BeilinsonFlach
+
+An append-only record of what landed on the BeilinsonFlach roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"89e50f0210f32aae83b17732515e035e1590cd5f","prs":[58860,58988,59251],"roadmap":"BeilinsonFlach","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+## BeilinsonFlach: 2026-12-12 to 2026-12-13 (`89e50f0` to `5979d7e`)
+
+The first work on this roadmap supplies three of the coefficient operations of Layer 0.1 on symmetric tensors, the divided-power model of TSym. Over a rational algebra, the divided-power algebra is now [identified with the symmetric algebra](https://taucetiproject.org/docs/TauCeti/RingTheory/DividedPowerAlgebra/RationalComparison.html#TauCeti.dividedPowerAlgebraEquivSymmetricAlgebra), with a divided power γₙ(m) going to mⁿ/n! (TauCeti#58988). This is the factorial normalization the roadmap insists on. The degreewise version lands in the symmetric quotient of the tensor power, and it commutes with maps of the module and with extension of scalars. Roby's map to symmetric tensors [factors as this comparison followed by full symmetrization](https://taucetiproject.org/docs/TauCeti/RingTheory/DividedPowerAlgebra/RationalComparison.html#TauCeti.symmetricPowerToTensorPower_comp_dividedPowerEquivSymmetricPower).
+
+The bidegree-(a,b) [coproduct on divided powers](https://taucetiproject.org/docs/TauCeti/RingTheory/DividedPowerAlgebra/Coproduct.html#TauCeti.DividedPowerAlgebra.homogeneousCoproduct) is built as the map representing the polynomial law x ↦ γ_a(x) ⊗ γ_b(x) (TauCeti#59251). This needed a new [pointwise tensor product of polynomial laws](https://taucetiproject.org/docs/TauCeti/RingTheory/PolynomialLaw/TensorProduct.html#PolynomialLaw.tmul). A matching coproduct on the invariant tensors of a free module splits a tensor into consecutive blocks, and Roby's comparison [intertwines the two](https://taucetiproject.org/docs/TauCeti/RingTheory/DividedPowerAlgebra/Coproduct.html#TauCeti.TensorPower.symmetricTensorsCoproduct_symmetricTensorMap). For a free rank-two module, a [determinant pairing](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/TensorPower/DeterminantPairing.html#TensorPower.symmetricDeterminantPairingEquiv) that wedges corresponding slots identifies symmetric tensors of degree k with linear maps from the k-th symmetric power to the k-th power of the determinant line.
+
+All of this is linear algebra on modules, and the pieces work only under stated conditions: the coproduct comparison needs a free module, the pairing a free rank-two module, and the Sym comparison a rational base. Nothing yet extends them to locally free modules or coefficient sheaves. The integral Clebsch–Gordan maps, the other half of Layer 0.1, have not appeared.
