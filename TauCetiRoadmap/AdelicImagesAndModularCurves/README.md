@@ -74,7 +74,7 @@ Layer 0 ──► Layer 1 ──► Layer 2 (2.6, 2.8 need 1; 2.1–2.5, 2.7 nee
    │                                                                           │
    │                            Layer 6 (6.1–6.2 need only EC/FF; 6.3 needs 5.2; 6.4–6.5 need 5.1–5.3, 5.9)
    │
-   └──► Layer 7 (needs only 0's methods and AGR §§4.4, 7.3, 7.5, with FF and FiniteFlatGroupsAndIntegralPadicHodgeTheory for 7.4; independent of Layers 1–6)
+   └──► Layer 7 (needs only 0's methods and AGR §§4.4, 7.3, 7.5, with FF, FiniteFlatGroupsAndIntegralPadicHodgeTheory, AbelianSchemesAndArithmeticModuli and NeronModelsAndSemistableAbelianVarieties for 7.4; independent of Layers 1–6)
 ```
 
 Parallel tracks: Layers 0 and 2 are startable against Mathlib and Tau Ceti alone, and Layer 1
@@ -2369,8 +2369,8 @@ cited fact:
      cusp. The points of `X₁(25)` above cusps are cusps. This is the only step resting on
      KatoEulerSystems §7.9.
    Mazur's theorem over `ℚ` is therefore proved here from EI §8.8, EM2 §5.0b, these targets,
-   Mathlib's `fermatLastTheoremThree`, ED §§3.30–3.31 at `N = 16, 18` and KatoEulerSystems §7.9 at
-   `N = 25`.
+   Mathlib's `fermatLastTheoremThree`, ED §§3.30–3.31 at `N = 16, 18`, given the two rank data
+   `rank J(ℚ) ≤ 0` that those sections take as hypotheses, and KatoEulerSystems §7.9 at `N = 25`.
 4. **Existence.** Each of the fifteen groups occurs: the Tate normal form `y² + (1−c)xy − by =
    x³ − bx²` with `P = (0,0)` of order `N` for the genus-`0` curves `X₁(N)`, `N ∈ {1,…,10,12}`,
    and the genus-`0` `X₁(2, 2n)`, `n ≤ 4`; representatives are worked example 9.
@@ -2380,7 +2380,7 @@ and `torsion_structure` columns are its values (EC Layer 6 owns `E(K)_tors` itse
 
 In `Suggested.lean` the classification is `mazur_torsion` (with additive equivalences to the
 `ZMod` models) and the existence of all fifteen groups is `mazur_torsion_exists`; the route above
-proves the classification.
+proves the classification, given the two rank data of ED §§3.30–3.31.
 
 *Needs:* 1.2–1.3, 5.1–5.2, 5.9, 6.3; EI §8.8; EllipticCurveModularityPartII §§5.0b, 6.0d; KatoEulerSystems §7.9 (at
 `N = 25` only); ED §§3.30–3.31 (at `N = 16, 18` only);
@@ -2699,23 +2699,37 @@ This section belongs to ArithmeticGaloisRepresentations Layer 7, beside its big-
 surface `A/K` with `End(A_{K̄}) = ℤ`, prove that `ρ̄_{A,ℓ}(G_K) ⊇ Sp₄(𝔽_ℓ)` for all but finitely
 many primes `ℓ`, hence, by the surjective multiplier of 7.2, that `nonmaximalPrimes A` is finite: the
 reduction modulo `ℓ` of Serre's `G_{K,ℓ} = GSp(T_ℓ, e_ℓ)` for large `ℓ` (Serre 1986, §2.3,
-Théorème 3, p. 97). The route takes `ℓ ≥ 5` unramified in `K` and prime to the bad places, and
-discards finitely many `ℓ` at each step. As `End_L(A) = ℤ` for every finite `L/K`, FF R28.6.7 over
-`L` makes `A[ℓ]` absolutely irreducible for `G_L`. At a place above `ℓ`, tame inertia acts on the
-Jordan–Hölder quotients of `A[ℓ]` by products of fundamental characters with digits in `{0, 1}`
-(FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32). If `ρ̄_{A,ℓ}(G_K) ⊉ Sp₄(𝔽_ℓ)`, its image
-in `PGSp₄(𝔽_ℓ)` is proper with surjective multiplier, so it lies in a maximal subgroup of one of
-the classes 1–6 of 7.3 (Dieulefait 2002, §2.1). Class 1 makes `A[ℓ]` reducible. In classes 2–4 the
-elements fixing each plane of the pair form a subgroup of index at most two, cutting out an
-extension of `K` of degree at most two; it is unramified above `ℓ`, since a tame inertia element
-exchanging the two planes would have its eigenvalues stable under `−1`, against the digit bound.
-These extensions lie among finitely many fields (FF R28.1.4), and over their compositum `L`, `A[ℓ]`
-would fail to be absolutely irreducible for infinitely many `ℓ`, against the first step. In class 5
-the inertia eigenvalues would form a geometric progression, which the digit bound excludes; in
-class 6 the projective image has bounded order, while tame inertia has a projective element of
-order at least `ℓ − 1`.
+Théorème 3, p. 97). The route fixes a finite set `S` of finite places of `K` and an abelian scheme
+over the ring of `S`-integers of `K` with generic fibre `A` (NeronModelsAndSemistableAbelianVarieties
+§1.9), takes `ℓ ≥ 5` unramified in `K` and below no place of `S`, and discards finitely many `ℓ` at
+each step. As `End_L(A) = ℤ` for every finite `L/K`, FF R28.6.7 over `L` makes `A[ℓ]` absolutely
+irreducible for `G_L`. The `ℓ`-torsion of the abelian scheme is finite locally free, and finite
+étale where `ℓ` is invertible (AbelianSchemesAndArithmeticModuli §A3.2). So `K(A[ℓ])/K` is
+unramified outside `S` and the places above `ℓ` (NeronModelsAndSemistableAbelianVarieties §5.0a);
+and at a place above `ℓ`, `A[ℓ]` is the generic fibre of a finite flat group scheme, so tame inertia
+acts on its Jordan–Hölder quotients by products of fundamental characters with digits in `{0, 1}`
+(FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32, with absolute ramification `1`). If
+`ρ̄_{A,ℓ}(G_K) ⊉ Sp₄(𝔽_ℓ)`, its image `H` in `PGSp₄(𝔽_ℓ)` does not contain `PSp₄(𝔽_ℓ)`. 7.3
+alone does not place `H`, which only normalises `H ∩ PSp₄(𝔽_ℓ)`. The step uses, as a target of this
+section, Mitchell's theorem for `PGSp₄(𝔽_ℓ)`: for `ℓ ≥ 5`, a subgroup of `PGSp₄(𝔽_ℓ)` not
+containing `PSp₄(𝔽_ℓ)` stabilises one of the configurations of classes 1–5 of 7.3 or normalises one
+of the exceptional groups of class 6 (Dieulefait 2002, §2.1, p. 4 states it, without proof, for the
+maximal subgroups whose multiplier is onto `𝔽_ℓˣ/𝔽_ℓˣ²`, after the list for `PSp₄(𝔽_ℓ)`; a subgroup
+inside `PSp₄(𝔽_ℓ)` is placed by 7.3). Class 1 makes `A[ℓ]` reducible. In classes 2–4 the elements
+fixing each plane of the pair form a subgroup of index at most two, cutting out an extension of `K`
+of degree at most two inside `K(A[ℓ])`; it is unramified above `ℓ`, since a tame inertia element
+exchanging the two planes would have its eigenvalues stable under `−1`, against the digit bound,
+and so it is unramified outside `S`. These extensions lie among finitely many fields (FF R28.1.4),
+and over their compositum `L`, `A[ℓ]` would fail to be absolutely irreducible for infinitely many
+`ℓ`, against the first step. In class 5 the inertia eigenvalues would form a geometric progression:
+the digit bound excludes one with ratio other than `1`, and the multiplier `χ̄_ℓ` of 7.2 excludes
+four equal eigenvalues `χ`, since `χ² = χ̄_ℓ` on inertia has no solution `χ` with digits in
+`{0, 1}`. In class 6 the projective image has bounded order, while tame inertia has a projective
+element of order at least `ℓ − 1`: by the Weil pairing its characters come in pairs `χ`,
+`χ̄_ℓ χ⁻¹`, whose ratio has order at least `ℓ − 1`.
 
-*Needs:* 7.2–7.3; FF R28.1.4, R28.6.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32.
+*Needs:* 7.2–7.3; FF R28.1.4, R28.6.7; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32;
+AbelianSchemesAndArithmeticModuli §A3.2; NeronModelsAndSemistableAbelianVarieties §§1.9, 5.0a.
 
 ### Examples
 
@@ -2723,8 +2737,9 @@ Worked example 11: `|GSp₄(𝔽₂)| = 720 = |S₆|`, `|GSp₄(𝔽₃)| = 1036
 
 ### Dependencies
 
-The methods of Layer 0; AGR §§4.4, 6, 7.3, 7.5; FF R28.1.4, R28.6.7 and
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32 (7.4); JC; `HyperellipticCurves`; `SatoTateGroups`; Mathlib
+The methods of Layer 0; AGR §§4.4, 6, 7.3, 7.5; FF R28.1.4, R28.6.7,
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32, AbelianSchemesAndArithmeticModuli §A3.2 and
+NeronModelsAndSemistableAbelianVarieties §§1.9, 5.0a (7.4); JC; `HyperellipticCurves`; `SatoTateGroups`; Mathlib
 `Matrix.J`, `Matrix.symplecticGroup`.
 
 ## Explicit scope exclusions
@@ -3194,6 +3209,14 @@ The roadmaps consumed, with the relative links used throughout:
   with CM, and with `L(A, 1) ≠ 0`, has `A(ℚ)` finite), used in 6.4 at `N = 25`, where no newform has CM.
 - [FiniteFlatGroupsAndIntegralPadicHodgeTheory](../FiniteFlatGroupsAndIntegralPadicHodgeTheory/README.md):
   §R07.1.32 (Raynaud's digit bound for tame inertia on finite flat group schemes), used in 7.4.
+- [AbelianSchemesAndArithmeticModuli](../AbelianSchemesAndArithmeticModuli/README.md): §A3.2 (for
+  an abelian scheme over any base, `A[n]` is finite locally free of rank `|n|^{2g}` and finite étale
+  where `n` is invertible), used in 7.4.
+- [NeronModelsAndSemistableAbelianVarieties](../NeronModelsAndSemistableAbelianVarieties/README.md):
+  §1.9 (an abelian variety over the function field of a connected Dedekind scheme extends to an
+  abelian scheme over a nonempty open subscheme) and §5.0a (over a henselian discrete valuation
+  ring, the torsion of an abelian scheme prime to the residue characteristic is finite étale with
+  inertia acting trivially), used in 7.4.
 - [ShimuraVarieties](../ShimuraVarieties/README.md) (SV): §5.10 (the main theorem of complex
   multiplication).
 - [ClassFieldTheory](../ClassFieldTheory/README.md) (CFT): Layer 11 (global Artin
@@ -3271,6 +3294,8 @@ Every object below is used under its supplier's name and is not defined again he
 | Finiteness of `A(ℚ)` when `L(A, 1) ≠ 0`, for `A` isogenous to a product of `A_f` of any nebentypus without CM | KatoEulerSystems §7.9 |
 | Hermite–Minkowski with prescribed ramification; the integral commutant at almost all primes | FF R28.1.4, R28.6.7 |
 | Raynaud's digit bound for tame inertia on finite flat group schemes | FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.32 |
+| Torsion of an abelian scheme: finite locally free, finite étale where `n` is invertible | AbelianSchemesAndArithmeticModuli §A3.2 |
+| Spreading out an abelian variety to an abelian scheme; unramified prime-to-`p` torsion at good places | NeronModelsAndSemistableAbelianVarieties §§1.9, 5.0a |
 | The Tate normal form `tateNormalForm`, `existsUnique_variableChange_tateNormalForm`, `existsUnique_tateNormalForm` | Tau Ceti `TauCeti.AlgebraicGeometry.EllipticCurve.TateNormalForm`, `…Scheme.TateNormalForm` |
 | `Y₁(N)` for `N ≥ 4` as the exact-order-`N` locus of the universal Tate normal form, representing `[Γ₁(N)]` | MC Layer 5A |
 | Eta quotients and their orders at the cusps | MF §0.2 |
