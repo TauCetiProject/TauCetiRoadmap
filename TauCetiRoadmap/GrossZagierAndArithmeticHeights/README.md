@@ -258,7 +258,7 @@ Fix the relation between Tau Ceti's elliptic height and the normalizations of th
 
 For rational scalar denominators m≠0, the canonical x-height h_x (Tau Ceti's `canonicalHeight`) extends uniquely to a quadratic form h_ℚ on the ℚ-vector space ℚ ⊗_ℤ E(K), written scalar first as in the Lean carrier, with h_ℚ(q ⊗ P) = q²·h_x(P); torsion goes to zero. Later layers write the same space E(K) ⊗ ℚ, identified with it by `TensorProduct.comm`. The same holds for h_(O)=h_x/2 and for the pairings B_x and ½B_x. Equivalently, the restriction of h_ℚ along P ↦ 1 ⊗ P is Tau Ceti's `canonicalHeightQuadratic`. Averages of points, such as a normalised average of a Galois orbit, live here.
 
-Assume K is a field with admissible absolute values and decidable equality, and W is an elliptic Weierstrass curve over K. The headline `canonicalHeightRat_exists_unique` asserts a unique q : QuadraticMap ℚ (ℚ ⊗[ℤ] W.Point) ℝ with q(1 ⊗ P)=P.canonicalHeight. Use Mathlib `TensorProduct.leftModule` on this scalar-first carrier. Transport through `TensorProduct.comm` to the point-first notation E(K) ⊗ ℚ of later layers; the transported ℚ-action is part of that convention.
+Assume K is a field with admissible absolute values and decidable equality, and W is an elliptic Weierstrass curve over K. The headline asserts a unique q : QuadraticMap ℚ (ℚ ⊗[ℤ] W.Point) ℝ with q(1 ⊗ P)=P.canonicalHeight. Use Mathlib `TensorProduct.leftModule` on this scalar-first carrier. Transport through `TensorProduct.comm` to the point-first notation E(K) ⊗ ℚ of later layers; the transported ℚ-action is part of that convention.
 
 *Outline.* h_x is a ℤ-quadratic map W.Point → ℝ (canonicalHeightQuadratic) and ℝ is a ℚ-vector space; a ℤ-quadratic map into a ℚ-vector space extends uniquely along M → M ⊗ ℚ, because M ⊗ ℚ is the localisation of M at the nonzero integers and h_x(nP) = n²h_x(P) forces the value on P ⊗ (1/n). Torsion maps to zero in M ⊗ ℚ, consistently with h_x vanishing on torsion.
 
@@ -281,6 +281,8 @@ Its API consists of the following facts:
 ([Explicit Gross–Zagier and Waldspurger formulae](https://arxiv.org/abs/1408.1733v2), §1, after Theorem 1.1, p. 2 (arXiv v2).)
 
 *Needs:* Tau Ceti `WeierstrassCurve.Affine.canonicalHeightQuadratic`, Tau Ceti `WeierstrassCurve.Affine.Point.canonicalHeight_nsmul`, Mathlib `QuadraticMap`, Mathlib `TensorProduct`, Mathlib `QuadraticMap.map_smul`, Tau Ceti `WeierstrassCurve.Affine.Point.canonicalHeight_nonneg`, Tau Ceti `WeierstrassCurve.Affine.Point.canonicalHeight_eq_zero_iff_isOfFinAddOrder` (under `Northcott`).
+
+*In Tau Ceti:* `WeierstrassCurve.Affine.canonicalHeightRat`, `WeierstrassCurve.Affine.canonicalHeightRat_tmul`, `WeierstrassCurve.Affine.canonicalHeightRat_exists_unique`, `WeierstrassCurve.Affine.eq_canonicalHeightRat_iff`, `WeierstrassCurve.Affine.canonicalHeightRat_nonneg`, `WeierstrassCurve.Affine.neronTatePairingRat`.
 
 ### 0.3 The motivic centre s = 1 and the unitary centre s = 1/2
 
