@@ -1407,6 +1407,20 @@ Under LZ22’s global lattice conditions: at 2 the CM extension is unramified; i
 
 *Needs:* §7.2; §7.4; §7.8; §7.9; PELModuli §§M4.5–M4.6; §6.6; §6.7; SchemeAndStackFoundations Layer 1; IgusaVarietiesAndTorsionConcentration §0.31; EndoscopicTransferAndUnitaryTraceComparison §10.2.
 
+### 7.11 Toroidal compactifications of the wedge and Krämer models
+
+Let F⁺=ℚ, so that F is imaginary quadratic, with odd discriminant −D; let n≥2, let λ₀ be principal (§6.6), and let the level at every prime be the stabilizer of the completion of an O_F-lattice Λ⊂V self-dual for the hermitian form. Write M_Pap for the global model of §7.10 over O_E=O_F at this level, which above the primes dividing D is the wedge model; M_Kra→M_Pap for its Krämer enhancement above those primes (§7.4); Sing⊂M_Pap for the reduced closed substack of the points at which M_Pap is not smooth over O_F, finite over O_F and lying above the primes dividing D (§7.8); and Exc⊂M_Kra for its inverse image. On M_Kra let P⊂Lie A be the locally direct summand of rank n−1 on which O_F acts through the structure map and on whose quotient it acts through the conjugate map (the Krämer filtration above the primes dividing D, and e₀·Lie A elsewhere, e₀ the idempotent of O_F⊗O_S of the structure map), put ω=(Lie A₀⊗Lie A/P)^∨, and let Ω be the line bundle on M_Pap whose restriction to the complement of Sing is ω^⊗2, which exists and is unique (BHKRY §§2.4–2.6, pp. 23–37). Construct canonical toroidal compactifications M_Pap⊂M*_Pap and M_Kra⊂M*_Kra and prove, over all of Spec O_F, the primes dividing D included: (a) each is proper and flat over O_F of relative dimension n−1 and contains its open model as a dense open substack; M*_Kra is regular, and M*_Pap is normal and Cohen–Macaulay with Cohen–Macaulay fibres, which are geometrically normal when n≥3; (b) each is the disjoint union of locally closed strata indexed by the K-equivalence classes of cusp labels (ShimuraCompactifications §1.4), the open model being the stratum of the improper class; the stratum of each proper class is closed, and the union of these strata, the boundary, is a smooth divisor flat over O_F; (c) for a proper class Φ the formal completion along its stratum is canonically the quotient, by a finite group, of the formal completion of the total space of the dual L_Φ^∨ of a line bundle L_Φ on B_Φ along its zero section, where B_Φ is an abelian scheme of relative dimension n−2 over an O_F-stack A_Φ étale over O_F; (d) the morphism M_Kra→M_Pap extends uniquely to a stratum-preserving morphism M*_Kra→M*_Pap, compatible with (c), which restricts to an isomorphism from the complement of Exc onto the complement of Sing; (e) ω and Ω extend uniquely to M*_Kra and M*_Pap so that (c) identifies the extension of ω with the pullback of a line bundle ω_Φ on A_Φ and that of Ω with the pullback of ω_Φ^⊗2, and ω^⊗2≅Ω⊗O(Exc) on M*_Kra, with Ω pulled back; (f) a rational section of ω^⊗k on M*_Kra that is regular on a neighbourhood of the stratum of a proper class Φ has, through (c), a Fourier–Jacobi expansion Σ_(ℓ≥0) FJ_ℓ·q^ℓ there, q the tautological coordinate of the total space of L_Φ^∨, whose divisor is the zero section, and FJ_ℓ a section of ω_Φ^⊗k⊗L_Φ^⊗ℓ over B_Φ, as ShimuraCompactifications §7.15 gives it at the primes not dividing D. (BHKRY, Theorem 3.7.1 and Remark 3.7.2, pp. 55–57; §3.8, pp. 57–58.)
+
+*Route.* Compactify the moduli of the factor A of signature (n−1,1), with its O_F-action, principal polarization and wedge condition, resp. Krämer filtration, by gluing boundary charts that are moduli of degenerating families with these structures, as ShimuraCompactifications Layers 6–7 do at good primes; over O_F[1/D] this factor is a PEL moduli space of PELModuli §M2.8 at good primes and the construction is that of ShimuraCompactifications §§7.3–7.5. No cone decomposition has to be chosen: the hermitian forms on an F-line form a one-dimensional ℚ-space, so the positivity cone of every proper cusp label is a half-line. Then take the Zariski closure of the open model in the product of this compactification with the CM moduli of §6.6, étale over O_F, and read (a)–(f) off the boundary charts and the local geometry of §7.8 (BHKRY, proof of Theorem 3.7.1, pp. 56–57).
+
+**Checks.**
+
+- For n≥3 the boundary is nonempty: the trace form of V is a rational quadratic form of signature (2n−2,2) in 2n≥6 variables, isotropic by Meyer's theorem, and a vector isotropic for it is isotropic for the hermitian form, whose values on the diagonal are rational; so a proper cusp label exists and M_Pap is not proper. For n=2 and V anisotropic there is no proper cusp label, and the compactifications are the open models, which are then proper over O_F (BHKRY Remark 3.7.2).
+- The normality of the geometric fibres needs n≥3: for n=2, above a prime dividing D, the wedge model is étale-locally uv=t²·(unit) over `O_{F_𝔭}` (§7.8), whose special fibre uv=0 is not normal at the origin, while the Krämer compactification is still regular there.
+- Sing does not meet the boundary: being finite over O_F it is closed in M*_Pap and contained in the open model, so M*_Kra→M*_Pap is an isomorphism over a neighbourhood of the boundary and O(Exc) is trivial there, as (e) requires, since it identifies both ω^⊗2 and Ω with the pullback of ω_Φ^⊗2 near the boundary.
+
+*Needs:* §6.6; §7.4; §7.8; §7.10; PELModuli §M2.8; ShimuraCompactifications §§1.4, 7.3–7.5 and 7.15; SchemeAndStackFoundations Layer 1.
+
 ### Examples
 
 - Good and bad bases. For F⁺=ℚ and F=ℚ(i) with V split at 3, the prime 3 is inert in F and unramified in F⁺, so it need not divide d and the comparison of §7.6 at 3 lands in the PELModuli §M2.8 moduli. For F⁺=ℚ(√3) and F=F⁺(i)=ℚ(ζ₁₂), the place of F⁺ above 3 is inert in F but 3 is ramified in F⁺, and the comparison lands in the multichain moduli of gap:bad-prime-projectivity.
@@ -1417,7 +1431,7 @@ Under LZ22’s global lattice conditions: at 2 the CM extension is unramified; i
 
 Within this roadmap: Layer 1 (§1.2); Layer 2 (§2.2); Layer 3 (§3.4); Layer 4 (§4.1, §4.6); Layer 5 (§5.1, §5.6, §5.7); Layer 6 (§6.1, §6.3, §6.4, §6.5, §6.6, §6.7, §6.8).
 
-Suppliers: PELModuli §M0.10, §M1.7, §M1.1, §M2.8, §M1.6, §§M4.5–M4.6; SchemeAndStackFoundations Layer 1, Layer 4; AbelianSchemesAndArithmeticModuli §A4.7, §A4.3; ShimuraCompactifications §7.18, §7.5, §7.3; AlgebraicModuliForArithmeticGeometry §1.3; IgusaVarietiesAndTorsionConcentration §0.31; EndoscopicTransferAndUnitaryTraceComparison §10.2.
+Suppliers: PELModuli §M0.10, §M1.7, §M1.1, §M2.8, §M1.6, §§M4.5–M4.6; SchemeAndStackFoundations Layer 1, Layer 4; AbelianSchemesAndArithmeticModuli §A4.7, §A4.3; ShimuraCompactifications §7.18, §7.5, §7.3; AlgebraicModuliForArithmeticGeometry §1.3; IgusaVarietiesAndTorsionConcentration §0.31; EndoscopicTransferAndUnitaryTraceComparison §10.2. §7.11 also uses ShimuraCompactifications §§1.4, 7.4 and 7.15.
 
 Supplier contracts: gap:bad-prime-projectivity, gap:unitary-multichain-stabilizer (see Exact supplier contracts).
 
@@ -1798,7 +1812,7 @@ The local spaces of Layers 1–5, their special homomorphism spaces and the unif
 are the inputs of arithmetic intersection problems on unitary Shimura varieties (the Kudla–Rapoport
 conjecture in the principal, almost self-dual and Krämer cases, and the arithmetic fundamental lemma);
 apart from the single divisor Z(x₀) of §2.4, through which π₂ factors, the special cycles and
-intersection numbers themselves are not constructed here.
+intersection numbers themselves are not constructed here. GrossZagierAndArithmeticHeightsPartII uses the compactifications of §7.11 in its §12.5.
 
 ## Scope and ownership
 
@@ -2080,7 +2094,7 @@ nonzero cusp label. §8.7, and §7.6 on a base all of whose
 primes are good for the product datum, consume them through finite comparison morphisms from CM-pair
 moduli to the PEL moduli of the product A₀×A; §7.6 on a base with a bad prime, §7.7 and §8.4 consume
 gap:bad-prime-projectivity through the same kind of finite comparison morphism, into the multichain
-moduli that contract names.
+moduli that contract names. §7.11 uses §1.4 (cusp labels) and §§7.3–7.5 and 7.15 (the integral toroidal model, its formal completions along strata, its properness and Fourier–Jacobi expansions of Hodge-line sections).
 
 What ShimuraCompactifications must provide (gap:bad-prime-projectivity): Pose the PEL moduli problem of PELModuli §M1.7 over an integral base, a localization of the ring of integers of the reflex field or the ring of integers of one of its completions, that contains primes at which ShimuraCompactifications Layer 7 does not apply (primes dividing the discriminant of the PEL order, or primes whose local level is not the stabilizer of a single self-dual lattice), replacing the abelian scheme at each such prime by a multichain of abelian schemes indexed by a polarized lattice multichain of the PEL order and taking the level there to be the stabilizer of that multichain, as in RZ96 Definition 6.9, p. 279; prove that this moduli problem is represented by a separated Deligne–Mumford stack of finite type over the base, at neat level by a quasi-projective scheme through an ample Hodge line, and that it is proper over the base when its generic fibre is proper.
 
@@ -2184,3 +2198,6 @@ unsupported as printed, the note says what is used instead; the targets use the 
   with the arXiv pagination.
 - **Stacks.** The Stacks project authors, *The Stacks project*, chapter Morphisms of Schemes,
   [Tags 0B3G, 0B3H, 0C4M, 0C4N, 01WN, 0BCL](https://stacks.math.columbia.edu/download/morphisms.pdf).
+- **BHKRY.** Jan Hendrik Bruinier, Benjamin Howard, Stephen S. Kudla, Michael Rapoport and Tonghai
+  Yang, *Modularity of generating series of divisors on unitary Shimura varieties*, Astérisque 421
+  (2020); [arXiv:1702.07812v3](https://arxiv.org/pdf/1702.07812v3), with the arXiv pagination.
