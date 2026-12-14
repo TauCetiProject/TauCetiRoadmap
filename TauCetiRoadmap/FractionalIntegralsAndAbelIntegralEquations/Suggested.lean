@@ -14,8 +14,9 @@ Orders `α` are complex, data take values in a complex Banach space (complete, s
 integrals are not the junk value `0` of an incomplete space), and complex powers of positive
 reals are Mathlib's `cpow` of `((x : ℝ) : ℂ)`, which is the principal power through the real
 logarithm. `Complex.Gamma` vanishes at its poles, so the operators of order `0, -1, -2, …` defined
-by the integral formulas are the junk value `0`; every headline about an integral operator assumes
-`0 < α.re`, and the Erdélyi–Kober operator of every complex order is the separate definition
+by the integral formulas are the junk value `0`. Every headline about an integral operator assumes
+`0 < α.re`, except fractional integration by parts (4.2), which is Fubini's theorem and holds for
+every complex `α`; the Erdélyi–Kober operator of every complex order is the separate definition
 `erdelyiKober`. Statements are almost everywhere on the interval or at points `x > a`; the values
 of the operators to the left of the base point are never used.
 
@@ -32,20 +33,23 @@ integral, Young's inequality and the fundamental theorem of calculus for absolut
 functions with finite-dimensional values) are named by path in the README and not imported.
 
 Two bridges (`riemannLiouvilleIntegral_ofReal_zero_eq_fractionalIntegral` and
-`weylIntegral_ofReal_eq_weylFractionalIntegral`) and the two substitution identities of 6.1 are
-short API lemmas (a change of variables and `Complex.ofReal_cpow`); they are kept as the interface
-through which the rest of the roadmap and its consumers use Tau Ceti's real-order operators and
-the Riemann–Liouville theory.
+`weylIntegral_ofReal_eq_weylFractionalIntegral`), the two substitution identities of 6.1 and the
+Weyl form of the Abel transform (`euclideanAbelTransform_eq_weylIntegralSq`) are short API lemmas
+(a change of variables, `Complex.ofReal_cpow` and `Γ(1/2) = √π`); they are kept as the interface
+through which the rest of the roadmap and its consumers use Tau Ceti's real-order operators, the
+Riemann–Liouville and Weyl theory, and the quadratic operators.
 
 Prose targets of the README, not stated here: the reflection identity, the right-sided semigroup
-law, commutativity and fractional integration by parts on an interval (1.2; substitutions and
-corollaries of stated headlines); the right-sided derivative and its laws, and the bridge with the
-real-order derivative of FractionalCalculusAndMittagLeffler §2.1 (2.1; reflection, and a two-line
-comparison of definitions); uniqueness for Abel's equation, its classical form at `α = 1/2` and
+law and commutativity (1.2; substitutions and corollaries of stated headlines); the right-sided
+derivative and its laws, and the bridge with the real-order derivative of
+FractionalCalculusAndMittagLeffler §2.1 (2.1; reflection, and a two-line comparison of
+definitions); uniqueness for Abel's equation, its classical form at `α = 1/2` and
 the right-sided equation (3.1; corollaries of 2.1 and of the explicit solution); divergence of the
-Weyl integral, the inversion `x ↦ 1/x`, the exponential pair and composition with powers (4.1–4.2;
-one- and two-step substitutions); injectivity of the Weyl integral and the bound on `X²_c` (5.1;
-from uniqueness of Mellin transforms and MellinTransformOnWeightedSpaces §4.3); the semigroup laws
+Weyl integral, the inversion `x ↦ 1/x`, the exponential pair, composition with powers and
+fractional integration by parts on an interval (4.1–4.2; one- and two-step substitutions and a
+corollary of the half-line identity); injectivity of the Weyl integral and the bound on `X²_c` (5.1;
+from uniqueness of Mellin transforms, MellinTransformOnWeightedSpaces §4.3 and Young's
+inequality); the semigroup laws
 of the quadratic operators, the right Erdélyi–Kober composition and power pair, the values at
 orders `0` and `-m` and entireness in `α` (6.1–6.2; substitutions and one-step consequences of the
 definition); convergence of the Abel transform and its further pairs (7.1; from 4.1 and 6.1).
@@ -219,7 +223,8 @@ theorem weylIntegral_weylIntegral {α β : ℂ} (hα : 0 < α.re) (hβ : 0 < β.
   sorry
 
 /-- README 4.2. Fractional integration by parts on the half-line,
-`∫_0^∞ f I^α_+ φ = ∫_0^∞ φ I^α_- f`, under absolute convergence of the double integral. -/
+`∫_0^∞ f I^α_+ φ = ∫_0^∞ φ I^α_- f`, under absolute convergence of the double integral, for every
+complex `α` (the identity is Fubini's theorem; at the poles of `Γ` both sides are `0`). -/
 theorem integral_mul_riemannLiouvilleIntegral_eq_integral_mul_weylIntegral {α : ℂ}
     {f φ : ℝ → ℂ} (hfm : AEStronglyMeasurable f) (hφm : AEStronglyMeasurable φ)
     (h : IntegrableOn (fun p : ℝ × ℝ ↦ ‖f p.1‖ * (p.1 - p.2) ^ (α.re - 1) * ‖φ p.2‖)
@@ -347,7 +352,8 @@ def euclideanAbelTransform {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F
     (x : ℝ) : F :=
   (2 : ℝ) • ∫ r in Ioi x, (r * (r ^ 2 - x ^ 2) ^ (-(1 / 2 : ℝ))) • f r
 
-/-- README 7.1. `A f = √π I^{1/2}_{-,2} f` on `(0, ∞)`. -/
+/-- README 7.1. `A f = √π I^{1/2}_{-,2} f` on `(0, ∞)`; an interface lemma (the definition of
+`I^{1/2}_{-,2}` and `Γ(1/2) = √π`). -/
 theorem euclideanAbelTransform_eq_weylIntegralSq (f : ℝ → E) {x : ℝ} (hx : 0 < x) :
     euclideanAbelTransform f x = ((Real.sqrt π : ℝ) : ℂ) • weylIntegralSq (1 / 2) f x := by
   sorry

@@ -39,8 +39,9 @@ one of them. It extends FractionalCalculusAndMittagLeffler, which owns the real-
 with base point `0` (its §§1.1, 2.1 and 2.2 are the real, base-`0` cases of Layers 1–3 here, and
 serve as Checks); it takes the weighted spaces `X_c` and the `X²_c ⋆ X_c` convolution from
 MellinTransformOnWeightedSpaces §§1.1 and 4.3; and it consumes Tau Ceti's
-real-order Riemann–Liouville and Weyl integrals and its Mellin convolution theorem. Companion
-roadmaps on the Radon transform and on index transforms build on Layers 4, 6 and 7.
+real-order Riemann–Liouville and Weyl integrals and its Mellin convolution theorem.
+RadonTransform, a roadmap of the same family, builds on the quadratic Weyl integral of Layer 6
+and the Abel transform of Layer 7.
 
 ## How to read the build
 
@@ -60,8 +61,10 @@ same standing, stated in prose.
 - **Orders and the Gamma function.** Orders `α`, `β` and Erdélyi–Kober indices `η` are complex.
   `Complex.Gamma` vanishes at `0, −1, −2, …`, so `(Complex.Gamma α)⁻¹` is the reciprocal Gamma
   function `1/Γ`, and the integral operators of order `0, −1, …` are the junk value `0`. Every
-  headline about an integral operator assumes `Re α > 0`. Operators of other orders are defined
-  separately: the derivative of 2.1 and the Erdélyi–Kober operator of every order of 6.2.
+  headline about an integral operator assumes `Re α > 0`, except fractional integration by parts
+  (4.2), which is Fubini's theorem alone and holds for every complex `α`. Operators of other
+  orders are defined separately: the derivative of 2.1 and the Erdélyi–Kober operator of every
+  order of 6.2.
 - **Data.** Functions are `ℝ → E` for a complex Banach space `E` (complete, so that Bochner
   integrals are not the junk value `0` of an incomplete space); the statements of Layers 3 and
   5 and the scalar pairs are for `ℂ`-valued or real-valued functions. Integrability on an interval
@@ -180,10 +183,6 @@ integrable on `(a, b)`, `I^α_{a+} I^β_{a+} f = I^{α+β}_{a+} f` almost everyw
   law `I^α_{b−} I^β_{b−} = I^{α+β}_{b−}` almost everywhere on `(a, b)` follows from the left one.
 - Target in prose: commutativity `I^α_{a+} I^β_{a+} f = I^β_{a+} I^α_{a+} f` almost everywhere,
   from the semigroup law applied twice (Debnath–Bhatta (6.2.6), p. 312).
-- Target in prose: fractional integration by parts on an interval,
-  `∫_a^b g I^α_{a+} f = ∫_a^b f I^α_{b−} g` when the double integral converges absolutely (Rubin
-  (2.2.10), p. 42, on the half-line), from the half-line identity of 4.2 applied to `f` and `g`
-  extended by zero and translated to `a = 0`.
 
 Route: substitute `y = a + (x − a) u` and use the Beta integral
 (`Complex.Gamma_mul_Gamma_eq_betaIntegral`) for the power rule. For the semigroup law, Fubini on
@@ -420,12 +419,19 @@ Sources: Rubin (2.2.5), p. 41, and (2.2.10), p. 42; Debnath–Bhatta (8.5.3)–(
 measurable `f`, `φ` on `(0, ∞)` with `∫∫_{0<y<x} |f(x)| (x − y)^{Re α − 1} |φ(y)| < ∞`,
 `∫_0^∞ f I^α_+ φ = ∫_0^∞ φ I^α_− f`.
 
+The identity needs no hypothesis on `α`: under the absolute convergence it is Fubini's theorem
+for every complex `α`, and at the poles of `Γ` both sides are `0`.
+
 **Power pair** (`weylIntegral_cpow_neg`). For `0 < Re α < Re μ` and `x > 0`,
 `I^α_− y^{−μ} = Γ(μ − α)/Γ(μ) x^{α−μ}`.
 
 - Target in prose: the exponential pair `I^α_− e^{−a y} = a^{−α} e^{−a x}` for `Re a > 0`
   (Debnath–Bhatta (8.5.3), p. 382), by the substitution `t ↦ t/a` and Mathlib's complex Gamma
   integral.
+- Target in prose: fractional integration by parts on an interval,
+  `∫_a^b g I^α_{a+} f = ∫_a^b f I^α_{b−} g` when the double integral converges absolutely (Rubin
+  (2.2.10), p. 42, on the half-line), from the half-line identity above applied to `f` and `g`
+  extended by zero and translated to `a = 0`.
 
 Route: Fubini on `{0 < y < x}` for the duality. Power pair: Tau Ceti's complex Beta integral
 on `(0, ∞)` (`TauCeti/Analysis/SpecialFunctions/Beta/Complex.lean`) with `b = μ − α`, which is
@@ -466,8 +472,9 @@ p. 40.
 - Target in prose: the bound on `X²_c`: for `c > 0` and `f ∈ X²_{c + Re α}`, `x^α f` lies in
   `X²_c` and `I^α_− f = (x^α f) ⋆ k_−` with `k_−(u) = (1 − u)_+^{α−1}/Γ(α)` in
   `X_c`, so the convolution theorem of MellinTransformOnWeightedSpaces §4.3 gives
-  `I^α_− f ∈ X²_c` with the multiplier above on the line and
-  `‖I^α_− f‖_{X²_c} ≤ B(c, Re α)/|Γ(α)| ‖f‖_{X²_{c+Re α}}`.
+  `I^α_− f ∈ X²_c` with the multiplier above on the line; Young's inequality for `(0, ∞)` with
+  the measure `dx/x` (Tau Ceti's Young inequality, transported by `x = e^u`) gives
+  `‖I^α_− f‖_{X²_c} ≤ ‖x^α f‖_{X²_c} ‖k_−‖_{X_c} = B(c, Re α)/|Γ(α)| ‖f‖_{X²_{c+Re α}}`.
 
 Route: following Sneddon and Debnath–Bhatta, `I^α_− f = F ⋆ k_−` (Mellin convolution) with
 `F(y) = y^α f(y)` and `k_−` as above; `mellin k_− s = Γ(s)/Γ(s + α)` for `Re s > 0` (Beta
@@ -495,7 +502,7 @@ Mathlib's `mellin_comp_inv`.
 
 *Needs:* 1.1, 4.1, 4.2; MellinTransformOnWeightedSpaces §§1.1 and 4.3; Mathlib's `mellin`,
 `MellinConvergent`, `HasMellin`, `mellin_cpow_smul`, `mellin_comp_inv`; Tau Ceti's Mellin
-convolution theorem and uniqueness on one line.
+convolution theorem, uniqueness on one line and Young's inequality.
 
 ## Layer 6: Erdélyi–Kober operators
 
@@ -551,9 +558,11 @@ Beta integral. Composition: Fubini on `0 < ρ < r < t` and the inner integral
 - The right substitution at the same `α`, `t`, `f`: both sides are
   `1.0820210187… + 0.7277720894…i`.
 - `I^α_{−,2} e^{−r²} = e^{−t²}`: `0.1845195239…` at `α = 0.4 + 0.3i`, `t = 1.3`.
-- Negative control for convergence of `I^α_{−,2}`: `I^α_{−,2} 1` diverges for `Re α ≥ 1/2`; at
-  `α = 0.6`, `t = 1.3` the truncations `(R² − t²)^α/Γ(α + 1)` are `17.557…`, `281.095…`,
-  `4455.511…` at `R = 10, 100, 1000`, and `weylIntegralSq α 1 t` is the junk value `0`.
+- Negative control for convergence of `I^α_{−,2}`: `I^α_{−,2} 1` diverges for every `Re α > 0`,
+  since the truncations `(R² − t²)^α/Γ(α + 1)` have modulus `(R² − t²)^{Re α}/|Γ(α + 1)|`; at
+  `α = 0.6`, `t = 1.3` they are `17.557…`, `281.095…`, `4455.511…` at `R = 10, 100, 1000`, at
+  `α = 0.2 + 0.1i` their moduli are `2.7437…`, `17.370…`, `109.60…` at `R = 10, 10³, 10⁵`, and
+  `weylIntegralSq α 1 t` is the junk value `0`.
 - `I^α_{+,2} 1 = t^{2α}/Γ(α + 1)`: at `α = 0.4 + 0.3i`, `t = 1.3` both are
   `1.4337199085… + 0.2482897516…i`.
 - Negative control for the factor `r` in the kernel: without it the same data give
@@ -652,7 +661,11 @@ negative number is `0`).
   for `0 < x < 1` (Deans (8.133), (8.132) and (8.134), pp. 8-28–8-29), each from the Weyl form and
   a Beta integral.
 
-Route: the Weyl form is the definition of `I^{1/2}_{−,2}` with `Γ(1/2) = √π`. The pairs follow
+The Weyl form is the definition of `I^{1/2}_{−,2}` with `Γ(1/2) = √π`; like the bridges of 1.1
+and 4.1 and the substitutions of 6.1, it is kept as the interface that carries Layers 4 and 6 to
+the Abel transform.
+
+Route: the pairs follow
 from `A f(x) = 2 ∫_0^∞ f((x² + s²)^{1/2}) ds` (the substitution `r² = x² + s²`): the Gaussian
 integral, and `2 ∫_0^{(a²−x²)^{1/2}} ds` for the disc.
 
@@ -663,8 +676,8 @@ integral, and `2 ∫_0^{(a²−x²)^{1/2}} ds` for the disc.
 - `A [(0.64 + r²)^{−1}](0.6) = π (0.64 + 0.36)^{−1/2} = π`;
   `A [(1 − r²)^{1/2} 1_{[0,1)}](0.6) = (π/2)(0.64) = 1.0053096491…`.
 - `A [r² e^{−r²}](0.6) = 1.0634752181…`.
-- Negative control for the factor `1/2` in Deans (8.132): `√π (2x² + 1) e^{−x²}` at `x = 0.6` is
-  `2.1269504362…`.
+- Negative control for the factor `1/2` that Deans (8.132) prints: without it,
+  `√π (2x² + 1) e^{−x²}` at `x = 0.6` is `2.1269504362…`.
 - The Weyl form at `f(r) = e^{−r²}(1 + r)`, `x = 0.6`: both sides are `2.3188655328…`.
 - Bracewell's area relation `∫_ℝ A f(|x|) dx = 2π ∫_0^∞ f(r) r dr` (p. 265): for
   `f = (1 + r²)^{−2}`, `A f(x) = (π/2)(1 + x²)^{−3/2}` and both sides are `π`.
@@ -724,11 +737,12 @@ still satisfies the formula at `r = 1/2`.
 
 ## Downstream consumers
 
-- A companion roadmap on the Radon transform reduces the Radon transform of radial functions on
-  `ℝⁿ` to `π^{(n−1)/2} I^{(n−1)/2}_{−,2}` (Rubin Lemma 4.17, p. 135) and inverts it with Layer 6
-  and Layer 7 (Rubin Theorem 4.20, p. 136).
-- A companion roadmap on the Mehler–Fock and other index transforms uses the Weyl integral of
-  Layer 4 and the Erdélyi–Kober operators of Layer 6.
+- RadonTransform (§6.1) writes the Radon transform of a radial function on `ℝⁿ`, `n ≥ 2`, as
+  `π^{(n−1)/2} I^{(n−1)/2}_{−,2}` with the quadratic Weyl integral of 6.1 (Rubin Lemma 4.17,
+  p. 135), and (§6.2) inverts it with the semigroup law of the quadratic Weyl integrals of 6.1 and,
+  at `n = 2`, the Abel inversion of 7.2 (Rubin Theorem 4.20, p. 136). The step
+  `−D I^m_{−,2} = I^{m−1}_{−,2}` with `D = (2r)⁻¹ d/dr` that inverts the integer orders is
+  RadonTransform's own.
 
 ## Scope and ownership
 
@@ -785,9 +799,12 @@ Not owned here:
   only as a Check of 6.1.
 - [RieszPotentialTheory](../RieszPotentialTheory/README.md) §§1.1–1.2 owns the Riesz potentials
   on `ℝⁿ`, their kernels and the composition law `k_α ∗ k_β = k_{α+β}`, on Tau Ceti's Riesz
-  potential. A companion roadmap on tempered distributions owns the homogeneous distributions
-  `|x|^λ` and their principal values, and a companion roadmap on the Radon transform owns the
-  Radon transform of radial functions in dimension `n ≥ 3`.
+  potential.
+- TemperedDistributionsHomogeneousAndPrincipalValue owns the homogeneous distributions
+  `|x|^{−α}` on `ℝⁿ` (§2.3) and the principal value `p.v. 1/x` (§3.1).
+- RadonTransform owns the Radon transform of radial functions on `ℝⁿ`, `n ≥ 2`, its Weyl form
+  and the radial inversion (§§6.1–6.2); at `n = 2` that transform is the Abel transform of
+  Layer 7, which is owned here and consumed there.
 
 ## Exact supplier contracts
 
@@ -816,7 +833,8 @@ Not owned here:
     `∫_0^∞ t^{a−1} (x + t)^{−(a+b)} dt = Γ(a)Γ(b)/Γ(a + b) x^{−b}` for `Re a, Re b > 0`, `x > 0`
     (4.2);
   - `TauCeti/Analysis/Convolution/Young.lean`: Young's inequality `‖f ⋆ g‖_p ≤ ‖f‖₁ ‖g‖_p` for
-    `1 ≤ p ≤ ∞` (1.1);
+    `1 ≤ p ≤ ∞` and an s-finite right-invariant measure on an additive group (1.1, and the
+    `X²_c` bound of 5.1 on `(0, ∞)` with `dx/x`);
   - `TauCeti/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean`: the
     fundamental theorem of calculus for absolutely continuous functions with values in a
     finite-dimensional space (3.1).
@@ -855,7 +873,7 @@ Not owned here:
 ## Prior formalization
 
 - **lean-SFIT** (commit `33d8c89`, module paths under `SFIT/FractionalIntegral/`; proved without
-  `sorry` in the declaration and the results it uses, read, not built): the definitions in
+  `sorry` except where said): the definitions in
   `Basic/RiemannLiouville.lean`, `Basic/ErdelyiKober.lean` and `Basic/AbelTransform.lean` (there
   the derivative and the Abel transform carry the plain names); 1.1 absolute convergence and
   the `L¹` bound in `Semigroup.lean`; 1.2 in `Semigroup.lean` (power rule, both semigroup laws) and
