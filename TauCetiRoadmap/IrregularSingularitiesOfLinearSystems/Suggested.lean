@@ -305,14 +305,16 @@ theorem exists_sectorialSolution {r : ℕ} {ρ : ℝ} {U : Set P} {χ : B →ₐ
             C * K ^ N * (N.factorial : ℝ) ^ ((1 : ℝ) / r) * Real.exp (N * ζ.re) :=
   sorry
 
-/-- **2.6** Uniqueness on wide sectors: two families of sectorial solutions on a sector of
-opening larger than `π/r` coincide. -/
+/-- **2.6** Uniqueness on wide sectors: two families of sectorial solutions over any set
+`V ⊆ U` of parameters (a single point allowed) on a sector of opening larger than `π/r`
+coincide. -/
 theorem sectorialSolution_unique {r : ℕ} {ρ : ℝ} {U : Set P} {χ : B →ₐ[ℂ] ℂ}
     {A : ℂ → P → Matrix ι ι B} {T : P → Matrix ι ι B⟦X⟧} {Λ : P → ι → B[X]}
     (hA : IsNormalFormFamily r ρ U χ A T Λ)
-    {a b R : ℝ} (hR : 0 < R) (hRρ : R ≤ ρ) (hab : π / r < b - a) {F₁ F₂ : ℂ → P → Matrix ι ι B}
-    (h₁ : IsSectorialSolution r U A Λ T a b R F₁) (h₂ : IsSectorialSolution r U A Λ T a b R F₂) :
-    ∀ u ∈ U, ∀ ζ ∈ logSector a b R, F₁ ζ u = F₂ ζ u :=
+    {V : Set P} (hV : V ⊆ U) {a b R : ℝ} (hR : 0 < R) (hRρ : R ≤ ρ) (hab : π / r < b - a)
+    {F₁ F₂ : ℂ → P → Matrix ι ι B}
+    (h₁ : IsSectorialSolution r V A Λ T a b R F₁) (h₂ : IsSectorialSolution r V A Λ T a b R F₂) :
+    ∀ u ∈ V, ∀ ζ ∈ logSector a b R, F₁ ζ u = F₂ ζ u :=
   sorry
 
 /-- **2.7** The expansion of a solution of the gauge equation on a sector is the formal gauge:

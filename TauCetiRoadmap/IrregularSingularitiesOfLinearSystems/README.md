@@ -30,8 +30,9 @@ family with `B = ℂ`.
   monodromy into the formal monodromy `exp(2πi L)` and the Stokes matrices of one turn; triviality
   of all Stokes matrices exactly for convergent `T`.
 - Classification: two families with the same normal form are equivalent by a gauge `G(z, u)`,
-  holomorphic in both variables, with `G(0, u) = 1` exactly when the Stokes matrices of their
-  sectorial solutions on a common chain of arcs agree, and every holomorphic family of admissible
+  holomorphic in both variables, with `G(0, u) = 1` and carrying the one family of sectorial
+  solutions to the other, exactly when the Stokes matrices of their sectorial solutions on a
+  common chain of arcs agree, and every holomorphic family of admissible
   Stokes matrices occurs near every parameter.
 - Summability, for a single system with `B = ℂ`: `T` is `r`-summable in every direction that is
   not anti-Stokes, with the sectorial solutions as its sums.
@@ -74,7 +75,8 @@ slopes and irregularity over `F((t))` (§RD.6.52a); nothing passes between it an
 
 ## How to read the build
 
-Layer 1 is formal algebra over `R⟦X⟧` for a commutative ring `R` and over `ℂ⸨X⸩`. Layers 2–4 are
+Layer 1 is formal algebra over `R⟦X⟧` for a commutative ring `R` and over `ℂ⸨X⸩` (the isotropy
+target of §1.3 over Laurent series with coefficients in a commutative `ℂ`-algebra). Layers 2–4 are
 complex analysis on sectors, written in the logarithmic coordinate, for holomorphic families with
 values in `B`. Layer 5 is prose, for a single system with `B = ℂ`: it combines Layer 2 with the
 definition of `k`-summability of BorelSummabilityAndResurgence. `Suggested.lean` states every
@@ -256,18 +258,24 @@ most `r`, so `Λᵢ = Λ'ᵢ` and `Mᵢᵢ′ = 0`, hence `Mᵢᵢ = 1` since `R
   most `r` are related by an invertible gauge over `ℂ⸨X⸩` exactly when there is a permutation `σ`
   with `Λᵢ − Λ'_{σ i} = mᵢ X^r`, `mᵢ ∈ ℤ`: the polynomial parts of `Q` agree and the exponents
   agree modulo `ℤ`. Loday-Richaud, the paragraph on formal invariants, p. 75.
-- **Formal isotropy** (prose target): for `r ≥ 1` and distinct `Λⱼ(0)`, a matrix `U` over `ℂ⸨X⸩`
-  with `X^(r+1) U′ = Λ U − U Λ` is constant diagonal (Loday-Richaud, Definition 3.5.1, p. 91,
-  and the statement on p. 92 that the isotropies are constant diagonal when the `qⱼ` are
-  distinct). At `r = 0` it fails: with `Λ = (0, 1)` the matrix with `U₀₁ = X⁻¹` and all other
+- **Formal isotropy** (prose target): let `R` be a commutative `ℂ`-algebra (`ℂ` itself, or the
+  algebra `B` of Layers 2–4), `r ≥ 1`, and `Λ = diag(Λ₁, …, Λₙ)` with `Λⱼ ∈ R[X]` and
+  `Λᵢ(0) − Λⱼ(0)` a unit of `R` for `i ≠ j`. A matrix `U` of Laurent series over `R` with
+  `X^(r+1) U′ = Λ U − U Λ` is constant diagonal. Over `ℂ` the hypothesis is that the `Λⱼ(0)` are
+  distinct (Loday-Richaud, Definition 3.5.1, p. 91, and the statement on p. 92 that the
+  isotropies are constant diagonal when the `qⱼ` are distinct); over `R` it is an adaptation with
+  the same proof. At `r = 0` it fails: with `Λ = (0, 1)` the matrix with `U₀₁ = X⁻¹` and all other
   entries `0` solves `X U′ = Λ U − U Λ`, since `X · (−X⁻²) = (0 − 1) X⁻¹`.
 
 *Proof route.* Scalar: write `t = X^v u` with `u(0) ≠ 0`; then `v X^r + X^(r+1) u′/u = c`, so
 the coefficients of `c` below `r` vanish, `c_r = v`, and `u′ = 0` because `deg c ≤ r`.
 Classification: the equation is entrywise `X^(r+1) Tᵢⱼ′ = (Λᵢ − Λ'ⱼ) Tᵢⱼ`; an invertible `T`
 has a permutation `σ` with `T_{i σ i} ≠ 0` (expand the determinant), and conversely the
-permutation matrix times `diag(X^mᵢ)` is a gauge. Isotropy: the scalar case entrywise, with
-`Λᵢ(0) ≠ Λⱼ(0)` excluding off-diagonal entries.
+permutation matrix times `diag(X^mᵢ)` is a gauge. Isotropy, over `R`: entrywise
+`X^(r+1) Uᵢⱼ′ = (Λᵢ − Λⱼ) Uᵢⱼ`. Off the diagonal, if the lowest nonzero coefficient `c` of `Uᵢⱼ`
+sits at order `v`, the left side starts at order `v + r > v`, so `(Λᵢ(0) − Λⱼ(0)) c = 0` and
+`c = 0` because the difference is a unit: `Uᵢⱼ = 0`. On the diagonal `X^(r+1) Uᵢᵢ′ = 0`, so every
+coefficient `k cₖ` with `k ≠ 0` vanishes, and `Uᵢᵢ` is constant because `R` is a `ℂ`-algebra.
 
 *Needs:* Mathlib's `LaurentSeries.derivative`, `HahnSeries.order`, `Matrix.det_apply`.
 
@@ -322,7 +330,8 @@ convergent series divisible by `X^(r+1)`, and `det T = exp ∫ (tr A − tr B)/X
 ### Dependencies
 
 Mathlib's power series, Laurent series and characteristic polynomials. §§1.3–1.5 are stated over
-`ℂ`; Layers 2–4 use §1.2 over `B`.
+`ℂ`, except the isotropy target of §1.3, which is stated over a commutative `ℂ`-algebra; Layers
+2–4 use §1.2 over `B`.
 
 ## Layer 2: sectorial solutions
 
@@ -610,8 +619,9 @@ give the bound on the proper subsector.
 
 ### 2.6 Uniqueness
 
-- **Uniqueness on wide sectors** (`sectorialSolution_unique`): for `0 < R ≤ ρ`, two families of
-  sectorial solutions over `U` on `logSector a b R` with `b − a > π/r` coincide at every `u ∈ U`.
+- **Uniqueness on wide sectors** (`sectorialSolution_unique`): for `0 < R ≤ ρ` and any set
+  `V ⊆ U` of parameters (a single point allowed), two families of sectorial solutions over `V` on
+  `logSector a b R` with `b − a > π/r` coincide at every `u ∈ V`.
   Loday-Richaud, p. 103 (no exponential of order `r` is flat on an arc larger than `π/r`).
 - **Non-uniqueness on arcs of opening `π/r`** (prose Check): for the Euler system,
   `[[1, f + c exp(1/z)], [0, 1]]` is a sectorial solution on `(π/2, 3π/2)` for every `c`.
@@ -620,7 +630,8 @@ give the bound on the proper subsector.
 entry `(i, j)` is `C_ij exp(q_i − q_j) z^(L_i − L_j)`, asymptotic to `δ_ij`. Off the diagonal it
 would be flat on an open arc longer than `π/r`, so `C_ij = 0` by the open-arc criterion of
 §2.1, applied at each `u` with the scalar parts (§2.1, flatness with coefficients in `B`); on the
-diagonal `C_ii = 1`.
+diagonal `C_ii = 1`. The argument is pointwise in `u` and uses neither the openness of `V` nor the
+holomorphy in `u`.
 
 *Needs:* 2.1, 2.3, 2.4.
 
@@ -912,7 +923,7 @@ sector containing the closed arc, which is the definition of a `k`-sum with `k =
 
 ## Scope and ownership
 
-The roadmap is complete when every target below is a theorem of the `TauCeti` namespace with the
+The roadmap is complete when every target above is a theorem of the `TauCeti` namespace with the
 hypotheses stated here, every owned definition has the API its Checks name, and every statement
 in `Suggested.lean` is proved.
 
