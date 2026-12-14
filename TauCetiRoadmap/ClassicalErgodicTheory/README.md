@@ -452,28 +452,32 @@ diagonals and integration; Tau Ceti disintegration API where it extends Mathlib.
 
 ### 0.9 Standard probability spaces
 
-For a probability `μ` on an arbitrary measurable space `X`, define `IsStandardProbabilitySpace μ`:
-there are a standard Borel space `Y` (Mathlib `StandardBorelSpace`), a probability `ν` on `Y` and an
-isomorphism modulo null sets `TauCeti.Mod0MeasureIso` between the completions `μ.completion` and
-`ν.completion` (Mathlib's `Measure.completion`, on `NullMeasurableSpace X μ` and
+A probability `μ` on an arbitrary measurable space `X` is *standard*, or a *standard probability
+space*, when there are a standard Borel space `Y` (Mathlib `StandardBorelSpace`), a probability `ν`
+on `Y` and an isomorphism modulo null sets `TauCeti.Mod0MeasureIso` between the completions
+`μ.completion` and `ν.completion` (Mathlib's `Measure.completion`, on `NullMeasurableSpace X μ` and
 `NullMeasurableSpace Y ν`). These are the probability spaces whose completion is a Lebesgue
-(Lebesgue–Rokhlin) space. The definition sees only the completed space, so a probability and its
-completion are standard together. Define `IsStandardNonatomicProbabilitySpace μ` by an isomorphism
-modulo null sets between `μ.completion` and the completion of `volume` on `unitInterval`. Prove:
+(Lebesgue–Rokhlin) space (Sarig2023, Definition A.5, p. 139). The definition sees only the
+completed space, so a probability and its completion are standard together. `μ` is *standard
+nonatomic* when there is an isomorphism modulo null sets between `μ.completion` and the completion
+of `volume` on `unitInterval`. Prove:
 
 1. every probability on a standard Borel space is standard, through the identity; in particular
-   every Borel probability on a Polish or compact metrizable space is;
+   every Borel probability on a Polish or compact metrizable space is (the standard probability
+   spaces of Sarig2023, Definition A.2, p. 134);
 2. standardness is invariant under isomorphism modulo null sets of the completions, and `μ` is
    standard iff its restriction to a measurable set of full measure, as a probability on the
    subtype, is standard;
 3. `μ` is standard nonatomic iff it is standard and has no atoms (Mathlib `NoAtoms`): transport the
    absence of atoms to the standard Borel model, where it makes every singleton null (Mathlib
    `NullSingletonClass`), and apply Tau Ceti's
-   `MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval`;
+   `MeasureTheory.Measure.exists_mpModNull_equiv_unitInterval` (Sarig2023, Theorem A.2, p. 136,
+   for a Borel probability on a Polish space);
 4. `μ` is standard iff its completion is isomorphic modulo null sets to that of
    `volume.restrict (Set.Icc 0 c) + Measure.sum fun i => a i • Measure.dirac (-(i + 1 : ℝ))` on
    `ℝ` for some real `c ∈ [0, 1]` and `a : ℕ → ℝ≥0∞` with `c + ∑' i, a i = 1`: an interval with
-   Lebesgue measure together with at most countably many atoms. On the standard Borel model,
+   Lebesgue measure together with at most countably many atoms (Sarig2023, p. 139, for a Borel
+   probability on a Polish space). On the standard Borel model,
    separate the countably many points of positive mass and apply item 3 to the normalized remainder
    when `c > 0`;
 5. an isomorphism modulo null sets `TauCeti.Mod0MeasureIso` between `μ` and a probability `ν` on
@@ -592,29 +596,34 @@ along `ρ` is §0.1's `IsFactorMapSMul A π μ ν` for the action of `A` on `Y` 
 *Rank-one and toral factors.* Let `A = ℝ^k × ℤ^ℓ` act on a manifold `X` with every `a +ᵥ ·` of
 class `C^s`, `s ≥ 1`. A Lie group `B` (Mathlib `LieGroup`) is a *compact extension of `ℝ` or of
 `ℤ`* when it has a compact normal subgroup `K` with `B ⧸ K` isomorphic as a topological group to
-`ℝ` or to `ℤ`. A *rank-one factor* is a `C^s` factor map `π : X → Y` along a continuous surjective
-homomorphism `ρ : A → B` onto such a `B`, for an action of `B` on a manifold `Y` with every `b • ·`
-of class `C^s` that is *locally free*: every stabilizer `MulAction.stabilizer B y` is discrete. It
-is *faithful* when only the identity of `B` acts as the identity of `Y` (Mathlib
-`FaithfulSMul B Y`). A *toral factor* is a rank-one factor onto `Y = UnitAddTorus (Fin d)`,
-`d ≥ 1`, on which `B` acts by translations `y ↦ y + χ b` through a continuous homomorphism
-`χ : B → UnitAddTorus (Fin d)`. Local freeness says that `ker χ` is discrete, and faithfulness that
-`χ` is injective. A toral factor is *transitive* when `χ` is surjective, that is, when `Y` is a
-single orbit (Mathlib `MulAction.IsPretransitive B Y`), and a *Kronecker factor* is a transitive
-toral factor. A toral factor is *minimal* when `χ` has dense range (Mathlib `DenseRange χ`), that
-is, when every orbit `y + range χ` is dense (Mathlib `MulAction.IsMinimal B Y`); a Kronecker factor
-is minimal. For `0 < θ ≤ 1` the rank-one, toral and Kronecker factors *of class `C^(1,θ)`* are those
-with `s = 1` in which `π` is a `C^(1,θ)` factor map and every `a +ᵥ ·` and every `b • ·` is of
-class `C^(1,θ)` (§0.10). Prove:
+`ℝ` or to `ℤ`. Consider a `C^s` factor map `π : X → Y` along a continuous surjective homomorphism
+`ρ : A → B` onto such a `B`, for an action of `B` on a manifold `Y` with every `b • ·` of class
+`C^s` that is *locally free*: every stabilizer `MulAction.stabilizer B y` is discrete. It is
+*faithful* when only the identity of `B` acts as the identity of `Y` (Mathlib `FaithfulSMul B Y`).
+It is a *toral factor* when `Y = UnitAddTorus (Fin d)`, `d ≥ 1`, and `B` acts by translations
+`y ↦ y + χ b` through a continuous homomorphism `χ : B → UnitAddTorus (Fin d)`. Local freeness says
+that `ker χ` is discrete, and faithfulness that `χ` is injective. A toral factor is *transitive*
+when `χ` is surjective, that is, when `Y` is a single orbit (Mathlib `MulAction.IsPretransitive B Y`),
+and a *Kronecker factor* is a transitive toral factor. A toral factor is *minimal* when `χ` has
+dense range (Mathlib `DenseRange χ`), that is, when every orbit `y + range χ` is dense (Mathlib
+`MulAction.IsMinimal B Y`); a Kronecker factor is minimal. A *rank-one factor* is such a `π` that is
+faithful or a Kronecker factor (SpatzierVinhage2019, Definition 1.3, p. 3 of arXiv version 5, which
+asks every rank-one factor to be faithful, Kronecker factors included; by item 2 below no Kronecker
+factor is faithful, so they are exempted here). For `0 < θ ≤ 1` the rank-one, toral and Kronecker
+factors *of class `C^(1,θ)`* are those with `s = 1` in which `π` is a `C^(1,θ)` factor map and
+every `a +ᵥ ·` and every `b • ·` is of class `C^(1,θ)` (§0.10). Prove:
 
 1. for translations of `Y` through a continuous homomorphism `χ`, the dense range of `χ`,
    minimality, topological transitivity (Mathlib `MulAction.IsTopologicallyTransitive B Y`) and
    unique ergodicity (`volume` is the only Borel probability on `Y` invariant under every
    `y ↦ y + χ b`) are equivalent;
-2. no toral factor is both faithful and transitive, so no Kronecker factor is faithful: `χ` would
-   be a continuous bijective homomorphism of the σ-compact group `B = ρ A`, noncompact because
-   `B ⧸ K` is, onto the compact group `Y`, open by Mathlib's `MonoidHom.isOpenMap_of_sigmaCompact`
-   and hence a homeomorphism;
+2. no toral factor is both faithful and transitive: `χ` would be a continuous bijective
+   homomorphism of the σ-compact group `B = ρ A`, noncompact because `B ⧸ K` is, onto the compact
+   group `Y`, open by Mathlib's `MonoidHom.isOpenMap_of_sigmaCompact` and hence a homeomorphism.
+   So no Kronecker factor is faithful, and the rank-one factors that are not Kronecker factors are
+   the faithful ones: in each class, an action has no non-Kronecker rank-one factor, the condition
+   that SpatzierVinhage2019, Theorem 1.9, p. 5 of arXiv version 5, asks of the finite covers of an
+   action, iff it has no faithful one;
 3. factor maps compose along composed homomorphisms, with the identity along `id` as unit, in each
    category (topological, `C^s`, `C^(1,θ)` and measurable), and `Flow.IsFactorOf` is the existence
    of a topological factor map along `id`.
@@ -637,11 +646,15 @@ structure on tori (`TauCeti.instIsManifoldPi`).
   stabilizers are `ℤ`, discrete, and it is not faithful, the time `1` acting as the identity. The
   identity of `UnitAddTorus (Fin 2)` is a toral factor of the same flow with
   `χ t = (t, √2 t) mod 1`: faithful, as `t ∈ ℤ` and `√2 t ∈ ℤ` force `t = 0`; minimal, its values
-  `(0, √2 n)` at the integers `n` being dense in `{0} × UnitAddCircle`; and not transitive, so not
-  a Kronecker factor. A definition taking dense orbits for transitivity would call it one.
+  `(0, √2 n)` at the integers `n` being dense in `{0} × UnitAddCircle`; and not transitive. It is
+  a rank-one factor, being faithful, but not a Kronecker factor. A definition taking dense orbits
+  for transitivity would call it one.
 - The map to a point is a `C^∞` factor map along every surjective `ρ : A → ℝ` onto the trivial
-  action of `ℝ`, whose stabilizer `ℝ` is not discrete, so it is not a rank-one factor; along a
-  surjection onto `ℤ` it is one, `ℤ` being discrete, but not a faithful one.
+  action of `ℝ`, whose stabilizer `ℝ` is not discrete, so it is not a rank-one factor. Along a
+  surjection onto `ℤ` the trivial action is locally free, `ℤ` being discrete, but it is not
+  faithful, and the point is not a torus `UnitAddTorus (Fin d)` with `d ≥ 1`, so the map is not a
+  rank-one factor either. A definition asking only for local freeness would give every action of
+  `ℝ^k × ℤ^ℓ` with `ℓ ≥ 1` on a nonempty `X` this non-Kronecker rank-one factor.
 
 ### Examples
 
@@ -1038,12 +1051,11 @@ For a semigroup `S` with left cancellation (`[Semigroup S] [IsLeftCancelMul S]`;
 `to_additive`), a *left Følner sequence* is `F : ℕ → Finset S` with every `F n` nonempty and
 `#(s • F n ∆ F n) / #(F n) → 0` for every `s : S`, where `s • F n` is the image of `F n` under
 `(s * ·)`. For a countable discrete group these are the left Følner sequences of the Conventions,
-which exist exactly for amenable groups (Tau Ceti `amenable_iff_exists_seq`). For
-`A : Set S`, the *upper density along `F`* (`upperDensityAlong F A`) is
-`d̄_F(A) = limsup_{n → ∞} #(A ∩ F n) / #(F n) ∈ [0, 1]`, the lower density uses `liminf`, and the
-*density* `d_F(A)` is their common value when they agree. §1.1's natural density and §2.5's density
-one relative to a Følner sequence are the densities along the initial segments of `(ℕ, +)` below
-and along the specified sequence.
+which exist exactly for amenable groups (Tau Ceti `amenable_iff_exists_seq`). For `A : Set S`,
+the *upper density along `F`* is `d̄_F(A) = limsup_{n → ∞} #(A ∩ F n) / #(F n) ∈ [0, 1]`, the
+lower density uses `liminf`, and the *density* `d_F(A)` is their common value when they agree.
+§1.1's natural density and §2.5's density one relative to a Følner sequence are the densities along
+the initial segments of `(ℕ, +)` below and along the specified sequence.
 
 Prove monotonicity in `A`, `d̄_F(A ∪ A') ≤ d̄_F(A) + d̄_F(A')`, `d̄_F(S) = 1`, `d̄_F(A) = 0` for
 finite `A` when `#(F n) → ∞`, and `d̄_F(s • A) = d̄_F(A) = d̄_F((s * ·) ⁻¹' A)` for every `s`: the
@@ -1085,10 +1097,10 @@ are `F ⌊X⌋₊` and `B ⌊X⌋₊`, so the proportion at the cutoff `X` is th
 
 ### 2.5b Upper Banach density
 
-For `S` as in §2.5a and `A : Set S`, the *upper Banach density* `d*(A)` (`upperBanachDensity A`) is
-the supremum of `d̄_F(A)` over all left Følner sequences `F`, in `[0, 1]`, and `0` when `S` has
-none. Prove that it is monotone, subadditive and invariant under `s • ·` and `(s * ·) ⁻¹'`, that
-`d̄_F(A) ≤ d*(A)` for every `F`, and that `d*(A) > 0` iff some left Følner sequence has a positive
+For `S` as in §2.5a and `A : Set S`, the *upper Banach density* `d*(A)` is the supremum of
+`d̄_F(A)` over all left Følner sequences `F`, in `[0, 1]`, and `0` when `S` has none. Prove that it
+is monotone, subadditive and invariant under `s • ·` and `(s * ·) ⁻¹'`, that `d̄_F(A) ≤ d*(A)` for
+every `F`, and that `d*(A) > 0` iff some left Følner sequence has a positive
 density `d_F(A)` (pass to a subsequence along which the limsup is a limit). For `(ℕ, +)` prove
 `d*(A) = lim_{N → ∞} max_m #(A ∩ {m + 1, …, m + N}) / N`, the limit existing because
 `N ↦ max_m #(A ∩ {m + 1, …, m + N})` is subadditive (Mathlib `Subadditive.tendsto_lim`): windows
@@ -1260,26 +1272,27 @@ averaging map `ν ↦ ∫_0^1 (ϕ s)_* ν ds` sends `invariantProbabilities (ϕ 
 
 ### 3.4a Occupation measures and periodic measures
 
-For a measurable curve `c : ℝ → X` and `L > 0`, the *occupation measure* `occupationMeasure c L` is
-`(L⁻¹ : ℝ≥0∞) • (volume.restrict (Set.Icc 0 L)).map c`, the image of normalized Lebesgue measure on
-`[0, L]`; only the values of `c` on `[0, ∞)` enter. Prove that it is a probability and that
-`∫ f d(occupationMeasure c L) = L⁻¹ ∫_0^L f (c t) dt` for bounded measurable `f`. For a measurable
-flow it is taken along the orbit curve `t ↦ t +ᵥ x`, and for a continuous flow `ϕ` along
-`t ↦ ϕ t x`, where it is the time average of §3.4. For a measurable `T : X → X` and `N ≥ 1`, the
-occupation measure of the orbit of `x` is `N⁻¹ ∑_{n < N} δ_(T^[n] x)`, which is Mathlib's
-`empiricalMeasure T x (N - 1)` (Mathlib's index `n` counts `n + 1` points).
+For a measurable curve `c : ℝ → X` and `L > 0`, the *occupation measure* `m_(c,L)` of `c` over
+`[0, L]` is `(L⁻¹ : ℝ≥0∞) • (volume.restrict (Set.Icc 0 L)).map c`, the image of normalized Lebesgue
+measure on `[0, L]`; only the values of `c` on `[0, ∞)` enter. Prove that it is a probability and
+that `∫ f d m_(c,L) = L⁻¹ ∫_0^L f (c t) dt` for bounded measurable `f`. For a measurable flow it
+is taken along the orbit curve `t ↦ t +ᵥ x`, and for a continuous flow `ϕ` along `t ↦ ϕ t x`, where
+it is the time average of §3.4. For a measurable `T : X → X` and `N ≥ 1`, the occupation measure of
+the orbit of `x` is `N⁻¹ ∑_{n < N} δ_(T^[n] x)`, which is Mathlib's `empiricalMeasure T x (N - 1)`
+(Mathlib's index `n` counts `n + 1` points).
 
 *Periodic measures.* For a periodic point `x` of `T` with least period `n ≥ 1` (Mathlib
 `Function.minimalPeriod T x = n`), the *periodic measure* of its orbit is
-`empiricalMeasure T x (n - 1)`, the average over one period, and `periodicMeasures T` is the set of
-these. For a continuous flow `ϕ : Flow ℝ X` on a space with its Borel σ-algebra and a point `x` with
-Tau Ceti's `Flow.minimalPeriod ϕ x = p > 0`, it is `occupationMeasure (fun t => ϕ t x) p`, and
-`flowPeriodicMeasures ϕ` is the set of these. Prove that periodic measures are invariant, under
-every time-`t` map for flows, and ergodic, that they depend only on the orbit and not on the point
-chosen on it, and that they equal the occupation measures over every positive whole number of
-periods. The weighted sums `(∑_{T^p x = x} exp (S_p φ x))⁻¹ ∑_{T^p x = x} exp (S_p φ x) δ_x` that
-§8.4 calls periodic-orbit measures are convex combinations of periodic measures, the orbit of a
-point `x` of least period `n ∣ p` having weight proportional to `n exp ((p / n) S_n φ x)`.
+`empiricalMeasure T x (n - 1)`, the average over one period; these are the periodic measures of
+`T`. For a continuous flow `ϕ : Flow ℝ X` on a space with its Borel σ-algebra and a point `x` with
+Tau Ceti's `Flow.minimalPeriod ϕ x = p > 0`, it is the occupation measure `m_(c,p)` of the orbit
+curve `c t = ϕ t x`; these are the periodic measures of `ϕ`. Prove that periodic measures are
+invariant, under every time-`t` map for flows, and ergodic, that they depend only on the orbit and
+not on the point chosen on it, and that they equal the occupation measures over every positive whole
+number of periods. The weighted sums
+`(∑_{T^p x = x} exp (S_p φ x))⁻¹ ∑_{T^p x = x} exp (S_p φ x) δ_x` that §8.4 calls periodic-orbit
+measures are convex combinations of periodic measures, the orbit of a point `x` of least period
+`n ∣ p` having weight proportional to `n exp ((p / n) S_n φ x)`.
 
 *Needs:* Mathlib `empiricalMeasure`, `Function.minimalPeriod`, `Measure.map`, `Ergodic`,
 `ErgodicVAdd`; Tau Ceti `Flow.minimalPeriod`.
@@ -2605,8 +2618,7 @@ On a measurable space `X`, a *potential bounded above* is a measurable `φ : X �
 `φ x ≤ M` for all `x` and some real `M`, so with values in `[-∞, M]`. The continuous and Hölder
 potentials of the Conventions belong to this class through `ℝ → EReal`, for the Borel σ-algebra, a
 continuous function on a compact space being bounded above; the class also contains discontinuous
-potentials and potentials taking the value `-∞`. For a probability `ν`, the integral
-(`erealIntegral ν φ`) is
+potentials and potentials taking the value `-∞`. For a probability `ν`, the integral is
 `∫ φ dν = (M : EReal) - ∫⁻ x, ((M : EReal) - φ x).toENNReal ∂ν ∈ [-∞, M]`; for an arbitrary
 measurable `φ : X → EReal` it is defined as the supremum over real `M` of the right side, which is
 `∫ min φ M dν`, and for `φ ≤ M` it is the displayed value. The orbit sums of `φ` under a measurable
@@ -2633,33 +2645,33 @@ monotonicity; `∫ (φ + g) dν = ∫ φ dν + ∫ g dν` for bounded measurable
 
 ### 8.8 Variational pressure
 
-For a measurable `T : X → X` and a potential `φ` bounded above (§8.7), define
+For a measurable `T : X → X` and a potential `φ` bounded above (§8.7), define the *variational
+pressure*
 
 ```text
-variationalPressure T φ = ⨆ ν ∈ invariantProbabilities T, (h_ν(T) : EReal) + ∫ φ dν
+P_T(φ) = ⨆ ν ∈ invariantProbabilities T, (h_ν(T) : EReal) + ∫ φ dν
 ```
 
 with `h_ν(T)` GeometryOfNumbersAndQuadraticArithmetic §4.2's `measureEntropy` coerced through
 `ℝ≥0∞ → EReal` and the integral of §8.7. `EReal` addition has `⊤ + ⊥ = ⊥` (Mathlib `EReal.add_bot`),
 so an invariant probability of infinite entropy with `∫ φ dν = -∞`, whose sum is not defined in the
 extended reals, contributes nothing, and the supremum is `⊥` when there is no invariant probability.
-For a measurable flow, `flowVariationalPressure φ` is the same supremum over the probabilities
-invariant under every time-`t` map, with `h_ν((1 : ℝ) +ᵥ ·)`. Prove:
+For a measurable flow, the variational pressure `P_flow(φ)` is the same supremum over the
+probabilities invariant under every time-`t` map, with `h_ν((1 : ℝ) +ᵥ ·)`. Prove:
 
 1. for continuous `T` on a nonempty compact metric space and `φ : C(X, ℝ)`,
-   `variationalPressure T φ = topologicalPressure T φ` (§7.1), and for a continuous flow `ϕ` and
-   `F : C(X, ℝ)`, `flowVariationalPressure F` for the action `Flow.toAddAction ϕ` is
-   `flowTopologicalPressure ϕ F` (§7.3); for a compact
-   invariant set of a continuous flow on a metric space this applies to the restricted flow (Mathlib
-   `Flow.restrict`), whose pressure is Bowen's separated-set growth rate (§5.5 item 1);
+   `P_T(φ) = topologicalPressure T φ` (§7.1), and for a continuous flow `ϕ` and `F : C(X, ℝ)`,
+   `P_flow(F)` for the action `Flow.toAddAction ϕ` is `flowTopologicalPressure ϕ F` (§7.3); for a
+   compact invariant set of a continuous flow on a metric space this applies to the restricted
+   flow (Mathlib `Flow.restrict`), whose pressure is Bowen's separated-set growth rate (§5.5
+   item 1);
 2. on a nonempty standard Borel space the supremum may be taken over the ergodic `ν`, without any
    finiteness of entropy: ArithmeticDynamics §2.7's ergodic decomposition `ν = ∫ ν_x dν(x)` with
    `h_ν(T) = ∫⁻ h_(ν_x)(T) dν(x)` gives `∫ φ dν = ∫ (∫ φ dν_x) dν(x)`, and when `h_ν(T) = ⊤` and
    `∫ φ dν > -∞` the free energies `h_(ν_x)(T) + ∫ φ dν_x` are not essentially bounded above;
-3. writing `P(φ)` for `variationalPressure T φ`: monotonicity in `φ`, `P(φ + c) = P(φ) + c` for
-   real `c`, `P(φ + ψ ∘ T - ψ) = P(φ)` for bounded measurable real `ψ`, and
-   `P(φ) ≤ (⨆ ν, (h_ν(T) : EReal)) + ⨆ x, φ x`, the first supremum over invariant probabilities;
-   for flows, monotonicity and the constants.
+3. monotonicity in `φ`, `P_T(φ + c) = P_T(φ) + c` for real `c`, `P_T(φ + ψ ∘ T - ψ) = P_T(φ)` for
+   bounded measurable real `ψ`, and `P_T(φ) ≤ (⨆ ν, (h_ν(T) : EReal)) + ⨆ x, φ x`, the first
+   supremum over invariant probabilities; for flows, monotonicity and the constants.
 
 *Needs:* §§4.1, 4.3, 5.2, 5.4, 5.5, 7.1, 7.3, 8.7; GeometryOfNumbersAndQuadraticArithmetic §4.2;
 ArithmeticDynamics §2.7; Mathlib `EReal`, `Flow.restrict`, `Flow.toAddAction`.
@@ -2677,23 +2689,22 @@ ArithmeticDynamics §2.7; Mathlib `EReal`, `Flow.restrict`, `Flow.toAddAction`.
 
 ### 8.9 Equilibrium measures of potentials bounded above
 
-For `T` and `φ` as in §8.8, `IsVariationalEquilibriumState T φ ν` means:
-`ν ∈ invariantProbabilities T`, the sum `h_ν(T) + ∫ φ dν` is defined (`h_ν(T) = ⊤` and
-`∫ φ dν = ⊥` do not both hold), and `(h_ν(T) : EReal) + ∫ φ dν = variationalPressure T φ`. These
-are the equilibrium measures of `φ`. For a measurable flow, `IsFlowVariationalEquilibriumState φ ν`
-uses the flow-invariant probabilities, `h_ν((1 : ℝ) +ᵥ ·)` and `flowVariationalPressure φ`. The
-definedness condition holds whenever `⨆ ν, h_ν(T) < ⊤`, for instance for continuous maps of
-compact metric spaces of finite topological entropy (Goodwyn's inequality,
+For `T` and `φ` as in §8.8, an *equilibrium measure* of `φ` is a `ν ∈ invariantProbabilities T` for
+which the sum `h_ν(T) + ∫ φ dν` is defined (`h_ν(T) = ⊤` and `∫ φ dν = ⊥` do not both hold) and
+`(h_ν(T) : EReal) + ∫ φ dν = P_T(φ)`. For a measurable flow, the equilibrium measures of `φ` are
+defined in the same way with the flow-invariant probabilities, `h_ν((1 : ℝ) +ᵥ ·)` and
+`P_flow(φ)`. The definedness condition holds whenever `⨆ ν, h_ν(T) < ⊤`, for instance for
+continuous maps of compact metric spaces of finite topological entropy (Goodwyn's inequality,
 ArithmeticDynamics §2.7). Prove:
 
-1. for continuous `T` on a nonempty compact metric space and `φ : C(X, ℝ)`,
-   `IsVariationalEquilibriumState T φ ν ↔ IsEquilibriumState T φ ν`, and for a continuous flow `ϕ`,
-   with the action `Flow.toAddAction ϕ`,
-   `IsFlowVariationalEquilibriumState F ν ↔ IsFlowEquilibriumState ϕ F ν` (§§8.1, 8.8);
+1. for continuous `T` on a nonempty compact metric space and `φ : C(X, ℝ)`, `ν` is an equilibrium
+   measure of `φ` iff `IsEquilibriumState T φ ν`, and for a continuous flow `ϕ`, with the action
+   `Flow.toAddAction ϕ`, `ν` is an equilibrium measure of `F` iff `IsFlowEquilibriumState ϕ F ν`
+   (§§8.1, 8.8);
 2. adding a real constant or `ψ ∘ T - ψ`, for bounded measurable real `ψ`, does not change the
    equilibrium measures;
-3. on a nonempty standard Borel space with `⨆ ν, h_ν(T) < ⊤` and `variationalPressure T φ > ⊥`,
-   almost every ergodic component (ArithmeticDynamics §2.7) of an equilibrium measure is one.
+3. on a nonempty standard Borel space with `⨆ ν, h_ν(T) < ⊤` and `P_T(φ) > ⊥`, almost every
+   ergodic component (ArithmeticDynamics §2.7) of an equilibrium measure is one.
 
 *Needs:* §§8.1, 8.7, 8.8; ArithmeticDynamics §2.7.
 
@@ -2977,3 +2988,7 @@ above; §§2.5, 4.6 and 5.6 use it.
   (§7.1).
 - G. W. Mackey, *Point realizations of transformation groups*, Illinois J. Math. 6 (1962), 327–335
   (§3.5).
+- R. Spatzier and K. Vinhage, [*Cartan actions of higher rank abelian groups and their
+  classification*](https://arxiv.org/abs/1901.06559v5), arXiv:1901.06559v5 (2019, revised 2023),
+  Definition 1.3, p. 3 (rank-one and Kronecker factors, §0.11) and Theorem 1.9, p. 5, cited by the
+  numbering of that version.
