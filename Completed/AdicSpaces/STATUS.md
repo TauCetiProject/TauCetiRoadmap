@@ -1,8 +1,8 @@
-<!--tauceti-status:v1 {"roadmap":"AdicSpaces","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760","ts":"2026-12-14T02:32:06Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"421a1540a785dd06a75fbd7c683993d6f096a9876aca846046cd66ac944b3eab","roadmap":"AdicSpaces","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760"}-->
+<!--tauceti-status:v1 {"roadmap":"AdicSpaces","to_sha":"36c3a6a1a733119b5df3dc6028e26d69ecca6a8c","ts":"2026-12-14T11:04:43Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"}],"readme_sha":"421a1540a785dd06a75fbd7c683993d6f096a9876aca846046cd66ac944b3eab","roadmap":"AdicSpaces","to_sha":"36c3a6a1a733119b5df3dc6028e26d69ecca6a8c"}-->
 # Status: AdicSpaces
 
-This file documents the status of the AdicSpaces roadmap up until `2255146` (2026-12-14T02:32:06Z). There may have been subsequent updates.
+This file documents the status of the AdicSpaces roadmap up until `36c3a6a` (2026-12-14T11:04:43Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
@@ -33,8 +33,8 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ### Roadmap coverage
 
-All seven layers are done. Layers 0 through 5 give the general theory: boundedness and Tate algebras, valuation spectra, rational localisation and the structure presheaf, Tate acyclicity, and adic spaces with gluing. Layer 6 builds the adic Fargues–Fontaine curve with no remaining hypotheses. The most recent recorded work was reported late. It strengthens Layer 5's gluing and finite-type theory, Layer 4's standard-cover acyclicity, and Layer 6's window charts. No layer's state changes.
+All seven layers are done. Layers 0 through 5 give the general theory: boundedness and Tate algebras, valuation spectra, rational localisation and the structure presheaf, Tate acyclicity, and adic spaces with gluing. Layer 6 builds the adic Fargues–Fontaine curve with no remaining hypotheses. The latest work was also recorded late, and it fills in milestones named in the README. For completion, it adds Wedhorn's Proposition 6.9(1) to Layer 0 and [Proposition 7.48](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AdicSpace/Spa/Completion/Homeomorph.html#TauCeti.ValuationSpectrum.spaCompletionHomeomorph) to Layer 2: `Spa` does not change under completion. Layer 5's examples now include `Spa(K, K°)`, closed polydiscs as affinoid adic spaces, and [the open unit disc, which is not affinoid](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AdicSpace/Spa/Polydisc/OpenUnitDisc/Adic.html#TauCeti.ValuationSpectrum.not_isAffinoid_openUnitDiscPreAdicSpace). No layer's state changes.
 
 ## The frontier
 
-- **Beyond this roadmap** — no milestone of this roadmap remains open. The README places several topics outside its scope: non-affinoidness of `𝒳`, vector bundles on the curve, perfectoid spaces, étale theory, completed tensor products and general fibre products. Further work on the curve belongs to a successor roadmap. It would start from the stably sheafy interval rings and the window charts of `𝒳`.
+- **Beyond this roadmap** — no milestone of this roadmap remains open. The README places several topics outside its scope: non-affinoidness of `𝒳`, vector bundles on the curve, perfectoid spaces, étale theory, completed tensor products and general fibre products. Further work on the curve belongs to a successor roadmap. It would start from the stably sheafy interval rings and the window charts of `𝒳`. The index holds no statement that `𝒳` is not affinoid. It does show that [`𝒳` is quasi-compact](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/AdicSpace/FarguesFontaine/Quotient.html#TauCeti.FarguesFontaine.compactSpace_spaX), so the open-disc argument by non-quasi-compactness will not carry over.
