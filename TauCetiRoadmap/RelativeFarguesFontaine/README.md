@@ -2265,7 +2265,7 @@ Consume PadicHodgeTheory §7.5, its relative `B`-pairs, finite-projective patchi
 
 ### 6.14a No-leg shtukas and normalized tail recovery
 
-For `E=ℚ_p` and `C/ℚ_p` complete algebraically closed perfectoid, consume AInfCohomology §AI.2.3, `AInf.integral_robba_frobenius_descent`: no-leg shtukas on `Y_[0,∞)(Spa C♭)`, integral Robba `φ`-modules and finite free `ℤ_p`-modules are equivalent. Use its localization at the characteristic-`p` endpoint `x_{C♭}`, where `p=0` and `[ϖ]≠0`, its morphisms and scalar extension, together with the boundary-neighbourhood contract `AInf.Yan` of the same section. Prove normalized tail comparison: a shtuka with one leg at `φ⁻¹(x_C)` has a unique `φ⁻¹`-equivariant meromorphic comparison with that no-leg model away from `⋃_(n≥0)φ^n(x_C)`, inducing the specified identification at `x_{C♭}`. The integral Robba stalk there has uniformizer `p`, residue `C♭` and completion `W(C♭)` (SW Definition 12.3.1 and Remark 12.3.2, p. 103). The API includes morphisms, scalar extension, the normalization and completed lattice recovery. Section 6.15 compares this normalized recovery with the supplied reconstruction and the relative curve modification.
+For `E=ℚ_p` and `C/ℚ_p` complete algebraically closed perfectoid, consume AInfCohomology §AI.2.3, *Integral Robba Frobenius descent and no-leg shtukas*: no-leg shtukas on `Y_[0,∞)(Spa C♭)`, integral Robba `φ`-modules and finite free `ℤ_p`-modules are equivalent. Use its localization at the characteristic-`p` endpoint `x_{C♭}`, where `p=0` and `[ϖ]≠0`, its morphisms and scalar extension, together with the boundary neighbourhoods of *Boundary neighbourhoods and section rings of Y^an* in the same section. Prove normalized tail comparison: a shtuka with one leg at `φ⁻¹(x_C)` has a unique `φ⁻¹`-equivariant meromorphic comparison with that no-leg model away from `⋃_(n≥0)φ^n(x_C)`, inducing the specified identification at `x_{C♭}`. The integral Robba stalk there has uniformizer `p`, residue `C♭` and completion `W(C♭)` (SW Definition 12.3.1 and Remark 12.3.2, p. 103). The API includes morphisms, scalar extension, the normalization and completed lattice recovery. Section 6.15 compares this normalized recovery with the supplied reconstruction and the relative curve modification.
 
 **Checks.**
 
@@ -2289,7 +2289,7 @@ The equivalence of `'F` trivial with a `ℤ_p`-lattice `T` in `H⁰(X_FF, F)'` a
 
 The retained target identifies the relative curve modification with the supplied reconstruction, including its integral datum `T`. The Breuil–Kisin–Fargues reconstruction and classification remain owned by AInfCohomology §AI.2.3; full faithfulness is its §AI.2.2 input (BMS Remark 4.29).
 
-Consume `BKF.reconstruct_pair`, `BKF.reconstruct_morphism`, `BKF.reconstruct_tensor` and `BKF.reconstruct_modification` from AInfCohomology §AI.2.3. In particular, its last comparison identifies the recovered completed-stalk lattice with the given `Ξ`, not just an isomorphic free module.
+Consume the pair, morphism, tensor and modification comparisons of *Analytic reconstruction of a finite free BKF module* (AInfCohomology §AI.2.3). In particular, its last comparison identifies the recovered completed-stalk lattice with the given `Ξ`, not just an isomorphic free module.
 
 (a) Apply [§6.7](#67-beauville-laszlo-gluing-on-the-relative-curve-modifications-are-b-lattices) with `E' = F`: `F-hat_D = T ⊗ B⁺_dR(S♯)`, so modifications of `F` at `D` are lattices in `T ⊗ B_dR`.
 
