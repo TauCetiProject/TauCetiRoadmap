@@ -137,6 +137,7 @@ body:
         - BoundsOnCodes
         - BraidedFusionAndModularData
         - BranchingProcessesAndRandomGraphs
+        - BranchingRandomWalks
         - BrauerOvalsAndMinimalGersgorinSets
         - BreuilKisinModules
         - BridgelandStability
@@ -166,6 +167,7 @@ body:
         - ChevalleyGroups
         - ChromaticHomotopyTheory
         - CircleMethodThreePrimes
+        - CircularDataInference
         - ClassFieldTheory
         - ClassicalAdicEtaleCohomology
         - ClassicalAdicEtaleCohomologyPartII
@@ -211,6 +213,7 @@ body:
         - ComputabilityTheory
         - ComputationalNumberTheory
         - ConcreteFusionCategories
+        - CondensationInRandomTrees
         - ConditioningAndPerturbation
         - ConeComplexesAndSubdivisions
         - ConesOfRankKAndMonotoneFlows
@@ -295,6 +298,7 @@ body:
         - EigenvalueAndSingularValueInequalities
         - EigenvalueApproximationAndAdaptiveFiniteElements
         - EigenvalueIterations
+        - EinsteinConstraintEquations
         - EisensteinIdealAndRationalTorsion
         - ElectricalNetworksAndRandomWalks
         - ElementarySubgroupsOfChevalleyGroups
@@ -326,6 +330,7 @@ body:
         - Equidistribution
         - Equipments
         - EquivalenceOfGaussianMeasuresAndInfillAsymptotics
+        - EquivariantGlNLinkHomology
         - EquivariantIntersectionTheory
         - EquivariantLayersAndConvolutionalNetworks
         - ErdosProgressionPowers
@@ -452,6 +457,7 @@ body:
         - GowersUniformityNorms
         - GraphColouring
         - GraphConnectivityAndFlows
+        - GraphManifolds
         - GraphReconstruction
         - GraphSearchStructure
         - GraphSpectra
@@ -602,6 +608,7 @@ body:
         - LinearQuadraticControl
         - LinearSystemsAndControl
         - LocalAnabelianGeometry
+        - LocalExplicitReciprocity
         - LocalFieldsRamificationPartII
         - LocalGaloisDeformationRings
         - LocalGaloisDeformationRingsPartII
@@ -637,6 +644,7 @@ body:
         - MalliavinSteinAndFourthMoment
         - MappingClassGroupsAndCanonicalRepresentations
         - MarcinkiewiczSpaces
+        - MarkovBranchingTrees
         - MarkovChainMixing
         - MarkovChainMonteCarloGuarantees
         - MarkovChainsAndRenewal
@@ -701,6 +709,7 @@ body:
         - MultilevelAndDomainDecompositionMethods
         - MultiquadraticPartII
         - MultivariateMomentProblemsAndPositivstellensatze
+        - MultivariateSignDetermination
         - NBodyProblemAndCentralConfigurations
         - NashBlowups
         - NeronModelsAndSemistableAbelianVarieties
@@ -715,6 +724,7 @@ body:
         - NilpotentOrbits
         - NonabelianLevelStructures
         - NonabsoluteIntegration
+        - NoncentralQuadraticFormsAndGeneralizedCochran
         - NoncommutativeAndEquivariantIwasawa
         - NoncommutativeFlatness
         - NoncommutativeGeometry
@@ -727,6 +737,7 @@ body:
         - NonlinearStabilityOfTimeSteppingSchemes
         - NonnegativePolynomialsAndSumsOfSquares
         - NonordinaryCMSpecialValues
+        - NonsymmetricTannakaReconstruction
         - NormalAndPoissonApproximationForDependentSums
         - NumberFieldEnumeration
         - OcneanuRigidity
@@ -748,6 +759,7 @@ body:
         - OrdinaryAutomorphicFormsAndModularityLifting
         - OrdinaryAutomorphicFormsAndModularityLiftingPartII
         - OrnsteinUhlenbeckSemigroup
+        - OrthogonalPolynomialsOnTheUnitCircle
         - OrthogonalTamagawaAndLatticeMass
         - OverconvergentAutomorphicForms
         - PACBayesBounds
@@ -812,6 +824,7 @@ body:
         - PositiveDefiniteSequencesAndToeplitzForms
         - PositiveMass
         - PositiveScalarCurvature
+        - PositiveSelfSimilarMarkovProcesses
         - PotentialAutomorphyDworkMotivesPartII
         - PotentialAutomorphyInfrastructure
         - PotentialAutomorphyInfrastructurePartII
@@ -819,6 +832,7 @@ body:
         - PotentialModularityAndCompatibleSystems
         - PowerSpectraAndWienerKhinchin
         - PresentationsOfMonoidalCategories
+        - PrimeProductIntervals
         - PrimitiveGroupSocles
         - PrimitivePrimeDivisors
         - PrincipalPartsOfVectorValuedModularForms
@@ -845,6 +859,7 @@ body:
         - QuadraticCharactersAndReduction
         - QuadraticFormInvariants
         - QuadraticFormInvariantsPartII
+        - QuadraticFormsAndMultivariateTests
         - QuadraticMajoranaHamiltonians
         - QuadratureRulesAndPeanoKernels
         - QuantitativeOrbitMethodAndMicrolocalAnalysisOnLieGroups
@@ -876,6 +891,7 @@ body:
         - RandomTelegraphProcess
         - RandomTessellations
         - RandomWalkFluctuationTheory
+        - RandomWalksConditionedToStayPositive
         - RandomWalksOnFiniteGroups
         - RandomizedSmoothing
         - Rank24LatticeConstructions
@@ -884,6 +900,7 @@ body:
         - RationalAnalyticPrismatization
         - RationalHomotopyModels
         - ReLUNetworkExpressivity
+        - RealAlgebraicGeometryPartII
         - RealAnalyticGeometry
         - RealFunctionsDerivativesAndVariation
         - RealRootCountingAndIsolation
@@ -966,6 +983,7 @@ body:
         - SieveMethodsAndPrimePatterns
         - SimulatedAnnealing
         - SingularPerturbationOfODEs
+        - SingularRicciFlows
         - SkorokhodSpace
         - SmallRamificationAndAbelianVarietyBaseCases
         - SmallRamificationAndAbelianVarietyBaseCasesPartII
@@ -1016,6 +1034,7 @@ body:
         - SpectralSteepestDescent
         - SpectrallyPositiveLevyProcesses
         - SphericalCodesAndKissingNumbers
+        - SpidersAndWebs
         - SpinGeometry
         - SplineApproximationAndTotalPositivity
         - SplinesAndMultiresolution
@@ -1053,7 +1072,9 @@ body:
         - SubspaceTheorem
         - SuccessiveMinima
         - SupportVectorMachines
+        - SurfaceBundlesAndMappingClassGroupsOfSpheres
         - SurfaceGroupCharacterVarieties
+        - SurfacesInFourManifolds
         - SymbolicMethodAndCombinatorialClasses
         - SymmetricChainDecompositions
         - SymmetricFunctions
@@ -1064,6 +1085,7 @@ body:
         - SymplecticGeometry
         - SymplecticReidemeisterTorsionModSquares
         - TangentialBordism
+        - TannakianCategories
         - TauberianBoundaryConvergence
         - TaubesGromov
         - TeichmullerGeometry
@@ -1084,6 +1106,7 @@ body:
         - TopologicalMirrorSymmetryForHitchinSystems
         - TopologicalSheafCohomology
         - ToricIdealsAndMarkovBases
+        - ToricWeakFactorization
         - ToroidalEmbeddings
         - ToroidalSemistableReduction
         - TorsionCohomologyInfrastructure
@@ -1094,10 +1117,12 @@ body:
         - TropicalAndBerkovichArithmetic
         - TuttePolynomialAndArrangements
         - TwistedAutomorphicDescents
+        - TwoKacMoodyAlgebras
         - TypeAHeckeAlgebras
         - TypeTwoComputability
         - UMDSpaces
         - UniformInfinitePlanarTriangulation
+        - UniformQuantifierEliminationForRealClosedFields
         - UniformSpanningTreesAndTransferCurrents
         - UnimodularTriangulationsAndKnudsenMumfordWaterman
         - UniversalApproximation
@@ -1118,6 +1143,7 @@ body:
         - WeilPositivityAndLiCriterion
         - WellQuasiOrdersAndKruskal
         - WienerChaosAndMalliavinCalculus
+        - WilksLambdaAndMANOVA
         - Yamabe
         - YangMillsConnectionsAndCaloricGauge
         - YoungIntegrationAndRoughPaths

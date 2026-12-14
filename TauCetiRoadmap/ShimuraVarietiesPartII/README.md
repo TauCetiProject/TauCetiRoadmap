@@ -1177,7 +1177,7 @@ On the rational symplectic plane, identity has multiplier 1 and diag(2,1) has mu
 
 *Proof sketch.* KZ first supplies local-model curves through rational points with a dense higher-stratum intersection, then transports them to the Shimura stack. Import the same-field Schubert curves of GeometricSatakeAndFusionPartII §5.5, including the ramified rank-one cases and the Lang argument for orbit representatives. Use the rational-point smooth stack presentation, then the same-field curve of LefschetzPencilsAndVanishingCyclesPartII §2.4 on that smooth scheme, with the inverse image of the higher stratum as the dense open: it is dense because the presentation and the base change of the local-model map are smooth, hence open, and the inverse image of a dense set under an open map is dense. The curve is geometrically integral, hence geometrically connected, and no projectivity of the presentation is needed.
 
-*Needs:* §6.2; §6.1; §5.4; GeometricSatakeAndFusionPartII §§3.1, 7.6 and 7.9; AlgebraicModuliForArithmeticGeometry §7.10.3; LefschetzPencilsAndVanishingCyclesPartII §2.4; GeometricSatakeAndFusionPartII §5.5.
+*Needs:* §6.2; §6.1; §5.4; GeometricSatakeAndFusionPartII §§3.1, 7.6 and 7.9; AlgebraicModuliForArithmeticGeometry §7.10.5; LefschetzPencilsAndVanishingCyclesPartII §2.4; GeometricSatakeAndFusionPartII §5.5.
 
 **API.**
 
@@ -1199,7 +1199,7 @@ For split-at-p GU(1,1) at hyperspecial level the KR index set has one element wh
 
 ### Dependencies
 
-*Needs:* §3.10; §2.1; GeometricSatakeAndFusion Layer GS0; GeometricSatakeAndFusionPartII §§3.1, 7.6 and 7.9; ReductiveGroupsPartII §RG2.3; §5.4; AlgebraicModuliForArithmeticGeometry §7.10.3; LefschetzPencilsAndVanishingCyclesPartII §2.4; GeometricSatakeAndFusionPartII §5.5.
+*Needs:* §3.10; §2.1; GeometricSatakeAndFusion Layer GS0; GeometricSatakeAndFusionPartII §§3.1, 7.6 and 7.9; ReductiveGroupsPartII §RG2.3; §5.4; AlgebraicModuliForArithmeticGeometry §7.10.5; LefschetzPencilsAndVanishingCyclesPartII §2.4; GeometricSatakeAndFusionPartII §5.5.
 
 ## Layer 7: Geometric Frobenius classes
 
@@ -1457,7 +1457,7 @@ Layer 6 (Tannakian reconstruction: the group G_ω representing Aut^⊗(ω) for a
 
 Layer 6 (G-rings, henselian approximation and algebraization). Rational local-model points are an additional input when ordinary henselizations are compared (§1.5).
 
-§7.10.3 (for a quasi-separated algebraic stack locally of finite type over a field k and x∈𝒳(k), a smooth morphism from an affine scheme with a k-point over x, smooth over k when 𝒳 is, as used in KZ Corollary 5.2.7 with k=F_q, without extending F_q).
+§7.10.5 (for a quasi-separated algebraic stack locally of finite type over a field k and x∈𝒳(k), a smooth morphism from an affine scheme with a k-point over x, smooth over k when 𝒳 is, as used in KZ Corollary 5.2.7 with k=F_q, without extending F_q).
 
 ### From TauCetiRoadmap.LefschetzPencilsAndVanishingCyclesPartII
 
