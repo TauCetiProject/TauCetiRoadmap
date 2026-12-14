@@ -276,7 +276,11 @@ for `θ ≤ π`).
 (`exists_hasAsymptoticExpansion_sector_of_complete`). Let `E` be a complete normed space over `ℂ`.
 For every `a : ℕ → E` and every `θ ∈ (0, π)` there is `f : ℂ → E`, holomorphic on
 `{1 < |z|, |ph z| < θ}`, whose Poincaré expansion along `cobounded ℂ ⊓ 𝓟 {|ph z| ≤ θ}` is
-`∑ a_s z^{−s}`. Route: Tau Ceti's construction with `‖a_s‖` in place of `|a_s|`,
+`∑ a_s z^{−s}`. Locator: Wasow, *Linear Turning Point Theory*, Theorem 3.1-1, p. 38, states the case
+of coefficients holomorphic and bounded on a parameter region, in the variable `ε = 1/z` on a sector
+of finite radius, with the expansion uniform on compact subregions; Wasow gives no proof at that
+place. The statement for every complete normed space is an adaptation, with a complete route. Route:
+Tau Ceti's construction with `‖a_s‖` in place of `|a_s|`,
 `f(z) = a₀ + ∑_{s≥1} a_s z^{−s} (1 − exp(−b_s z^{1/4}))` with `b_s = ((1 + ‖a_s‖) 2^s)⁻¹` and the
 principal fourth root. For `|z| ≥ 1` and `s ≥ 1` the `s`-th term has norm at most `2^{−s}`, because
 `|1 − e^{−u}| ≤ |u|` for `Re u ≥ 0` and `Re z^{1/4} ≥ 0`, so the series converges absolutely and
@@ -2443,6 +2447,8 @@ residues and add the vertical-line shift with decay hypotheses; they define no n
 - W. Arendt, C. J. K. Batty, M. Hieber and F. Neubrander, *Vector-valued Laplace Transforms and
   Cauchy Problems*, 2nd ed., Birkhäuser, 2011. §§1.6–1.7.
 - A. M. Cohen, *Numerical Methods for Laplace Transform Inversion*, Springer, 2007. §§2.1–2.2.
+- W. Wasow, *Linear Turning Point Theory*, Applied Mathematical Sciences 54, Springer, 1985.
+  Theorem 3.1-1, p. 38, for 1.6.
 - R. Wong and H. Li, Asymptotic expansions for second-order linear difference equations,
   *J. Comput. Appl. Math.* 41 (1992), 65–94; and II, *Stud. Appl. Math.* 87 (1992), 289–324.
 - N. Bleistein and R. A. Handelsman, *Asymptotic Expansions of Integrals*, Holt, Rinehart and
