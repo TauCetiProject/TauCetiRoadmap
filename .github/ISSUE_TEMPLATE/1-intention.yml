@@ -475,6 +475,7 @@ body:
         - GrothendieckEulerForms
         - GroupActionsOnRiemannSurfaces
         - GroupSchemesOverABase
+        - GrowthFragmentationSpinesAndIntrinsicArea
         - GrowthFragmentations
         - HabiroCohomologyFoundations
         - HabiroCohomologyFoundationsPartII
