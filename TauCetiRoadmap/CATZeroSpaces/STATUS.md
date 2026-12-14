@@ -1,31 +1,48 @@
-<!--tauceti-status:v1 {"roadmap":"CATZeroSpaces","to_sha":"361a4daea5a01a67273ff123fe71259c58ad4eb4","ts":"2026-12-07T06:26:19Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the midpoint (1.1), comparison-triangle (1.2) and Berg–Nikolaev quadrilateral (1.3) characterizations of CAT(0)","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"geodesically convex sets, the minimizer theorem, nearest-point projections, barycentres on complete spaces","state":"untouched"},{"id":"Layer 4","remaining":"existence and uniqueness of circumcentres, then the Bruhat–Tits fixed point theorem","state":"untouched"},{"id":"Layer 5","remaining":"flat rectangles (needs only Reshetnyak) and the flat strip theorem","state":"untouched"},{"id":"Layer 6","remaining":"L² products, normed spaces via the parallelogram law, the positive definite cone","state":"untouched"}],"readme_sha":"1ea3340a304e3392a95ad7bba528761c5775fea9cec23ac2460ebd0a7fea0d41","roadmap":"CATZeroSpaces","to_sha":"361a4daea5a01a67273ff123fe71259c58ad4eb4"}-->
+<!--tauceti-status:v1 {"roadmap":"CATZeroSpaces","to_sha":"5979d7ef2c5457804270452c081457ab4442741f","ts":"2026-12-13T09:28:07Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","remaining":"the Berg–Nikolaev quadrilateral characterization of CAT(0) (isCATZeroSpace_iff_quadrilateral), in particular Sato's converse","state":"partial"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","remaining":"3.4: quadratic barycentres on complete non-proper CAT(0) spaces, and the Lipschitz bound for weighted finite minimizers","state":"partial"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","remaining":"the flat strip theorem (5.2)","state":"partial"},{"id":"Layer 6","remaining":"L² products, normed spaces via the parallelogram law, the positive definite cone","state":"untouched"}],"readme_sha":"1ea3340a304e3392a95ad7bba528761c5775fea9cec23ac2460ebd0a7fea0d41","roadmap":"CATZeroSpaces","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
 # Status: CATZeroSpaces
 
-This file documents the status of the CATZeroSpaces roadmap up until `361a4da` (2026-12-07T06:26:19Z). There may have been subsequent updates.
+This file documents the status of the CATZeroSpaces roadmap up until `5979d7e` (2026-12-13T09:28:07Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 2, on geodesics, is done. Layer 1 is partial: Reshetnyak's quadruple inequality is proved, but none of the three characterizations of CAT(0) is. Nothing has yet landed for convex sets and barycentres, the Bruhat–Tits fixed point theorem, flatness or the examples (Layers 3–6).
+**At a glance.** The summit is reached: the Bruhat–Tits fixed point theorem (Layer 4) is proved, and the geodesics layer (Layer 2) is done. Layers 1, 3 and 5 are each done except for one item: the quadrilateral characterization, barycentres on non-proper complete spaces and the flat strip theorem. Nothing has begun on the examples layer (Layer 6).
 
 ### Named results
 
-- **Reshetnyak's quadruple inequality**: in a CAT(0) pseudometric space any four points satisfy d(x₁, x₃)² + d(x₂, x₄)² ≤ d(x₂, x₃)² + d(x₄, x₁)² + 2 d(x₁, x₂) d(x₃, x₄). Projections, barycentres and both flatness theorems later in the roadmap depend on it. [`IsCATZeroSpace.dist_sq_add_dist_sq_le`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero.html#TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le)
-- **Busemann convexity**: for geodesic segments γ from x to y and σ from x′ to y′, d(γ t, σ t) ≤ (1 − t) d(x, x′) + t d(y, y′) for t ∈ [0, 1]. [`IsGeodesicSegment.dist_le_of_isCATZeroSpace`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero/Geodesic.html#TauCeti.IsGeodesicSegment.dist_le_of_isCATZeroSpace)
-- **Uniqueness of geodesics**: in a CAT(0) metric space, two geodesic segments with the same endpoints agree on [0, 1]. In a pseudometric space they are at distance zero at each time. [`IsGeodesicSegment.eqOn_of_isCATZeroSpace`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero/Geodesic.html#TauCeti.IsGeodesicSegment.eqOn_of_isCATZeroSpace)
-- **Contractibility**: every nonempty CAT(0) space is contractible. This is stated as an instance. [`IsCATZeroSpace.contractibleSpace`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero/Contractible.html#TauCeti.IsCATZeroSpace.contractibleSpace)
+- **The Bruhat–Tits fixed point theorem**: a group acting by isometries on a complete CAT(0) metric space with a bounded orbit fixes a point, namely the circumcentre of that orbit. [`exists_forall_smul_eq_of_isBounded_orbit`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero/Circumcenter.html#TauCeti.exists_forall_smul_eq_of_isBounded_orbit)
+- **Existence and uniqueness of circumcentres**: in a complete CAT(0) metric space a nonempty bounded set has exactly one centre of a smallest enclosing ball. [`existsUnique_circumcenter`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero/Circumcenter.html#TauCeti.existsUnique_circumcenter)
+- **Nearest-point projections**: in a CAT(0) metric space every point has exactly one nearest point in a nonempty complete geodesically convex set. That point is characterized by the Pythagoras inequality d(y, p)² + d(p, q)² ≤ d(y, q)², and projection is 1-Lipschitz. [`existsUnique_isMinOn_dist`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero/Projection.html#TauCeti.existsUnique_isMinOn_dist), [`isMinOn_dist_iff_forall_dist_sq_add_dist_sq_le`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero/Projection.html#TauCeti.isMinOn_dist_iff_forall_dist_sq_add_dist_sq_le)
+- **The comparison-triangle characterization**: a geodesic space is CAT(0) exactly when points on two sides of a triangle are no farther apart than the corresponding points of its Euclidean comparison triangle. [`isCATZeroSpace_iff_comparison`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero/Comparison.html#TauCeti.isCATZeroSpace_iff_comparison)
+- **Reshetnyak's quadruple inequality**: any four points satisfy d(x₁, x₃)² + d(x₂, x₄)² ≤ d(x₂, x₃)² + d(x₄, x₁)² + 2 d(x₁, x₂) d(x₃, x₄). It drives the Lipschitz bound for projections and the flat rectangle theorem. [`IsCATZeroSpace.dist_sq_add_dist_sq_le`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero.html#TauCeti.IsCATZeroSpace.dist_sq_add_dist_sq_le)
+
+### Notable definitions and infrastructure
+
+- **Geodesically convex sets** are subsets of a metric space that contain every geodesic segment between their points. In strictly convex normed spaces they coincide with convex sets. They are where projections and minimizers live. [`IsGeodesicallyConvexSet`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/Length/GeodesicallyConvex.html#TauCeti.IsGeodesicallyConvexSet)
+- **The minimizer theorem**: on a nonempty complete geodesically convex set of a geodesic space, a lower semicontinuous, midpoint strongly convex function attains its minimum, and no lower bound needs to be assumed. Together with the [variance inequality](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/Length/Minimizer.html#IsMinOn.add_mul_dist_sq_le), it is the single engine behind circumcentres and projections, and the intended route to barycentres. [`exists_isMinOn_of_midpoint`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/Length/Minimizer.html#TauCeti.exists_isMinOn_of_midpoint)
+- **Geodesics from midpoints**: a complete space in which any two points have a metric midpoint is geodesic, by dyadic limits. This gives the [three midpoint forms of CAT(0)](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/CATZero/Midpoint.html#TauCeti.isCATZeroSpace_tfae), Bruhat and Tits's original CN condition among them. [`IsGeodesicSpace.of_exists_midpoint`](https://taucetiproject.org/docs/TauCeti/Topology/MetricSpace/Length/Dyadic.html#TauCeti.IsGeodesicSpace.of_exists_midpoint)
 
 ### Roadmap coverage
 
-Layer 2 is done: both Busemann convexity (2.1), with its uniqueness corollary, and contractibility (2.2) are proved. Layer 1 is partial. Reshetnyak's inequality from 1.3 is proved, but these remain open: the equivalence of the midpoint conditions on complete spaces (1.1), the comparison-triangle characterization (1.2) and the Berg–Nikolaev quadrilateral characterization (also 1.3). Layers 3 through 6 are untouched. In Layer 3 that means geodesically convex sets, minimizers of strongly convex functions, nearest-point projections and barycentres on non-proper spaces. Layer 4 is circumcentres and the fixed point theorem, Layer 5 is flat rectangles and the flat strip theorem, and Layer 6 is products, normed spaces and the positive definite cone.
+**Done:**
+- Layer 2 (Busemann convexity, uniqueness of geodesics, contractibility).
+- Layer 4 (circumcentres and the fixed point theorem).
+
+**Partial:**
+- Layer 1: the midpoint (1.1) and comparison-triangle (1.2) characterizations and Reshetnyak's inequality are proved. The Berg–Nikolaev quadrilateral characterization is not in the index.
+- Layer 3: geodesically convex sets (3.1), minimizers (3.2) and projections (3.3) are done. Section 3.4 is open. Tau Ceti has quadratic barycentres only on proper spaces, through [`exists_isFrechetBarycenter`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/FrechetMean/Basic.html#TauCeti.exists_isFrechetBarycenter). The index has neither existence on complete non-proper CAT(0) spaces nor the Lipschitz bound for weighted finite minimizers.
+- Layer 5: flat rectangles (5.1) are proved. The flat strip theorem (5.2) is not.
+
+**Untouched:**
+- Layer 6: the L² product, the normed-space characterization and the positive definite cone.
 
 ## The frontier
 
-- **The quadrilateral characterization (1.3)**: the forward direction is now one step from Reshetnyak's inequality together with 2ab ≤ a² + b². The converse is Sato's midpoint argument and remains to be written.
-- **Geodesically convex sets and the minimizer theorem (3.1, 3.2)**: the definition, the variance inequality and existence of minimizers for midpoint strongly convex functions. This is the gate for projections (3.3), barycentres (3.4) and circumcentres (4.1), so it unlocks the Bruhat–Tits fixed point theorem.
-- **Flat rectangles (5.1)**: needs only Reshetnyak's inequality and the strong convexity of the squared distance, which are both now available.
-- **The midpoint and comparison-triangle characterizations (1.1, 1.2)**: 1.1 builds geodesics from CN midpoints by dyadic limits. 1.2 needs Stewart's and Apollonius's identities in the plane.
-- **Products and normed spaces (6.1, 6.2)**: these depend on nothing else in the roadmap. The positive definite cone (6.3) rests on Layer 7 of OperatorMonotoneFunctionsAndMatrixMeans. Whether that layer has landed is not established here.
+- **The flat strip theorem (5.2)**: every ingredient on the route is now in place, namely Busemann convexity, geodesically convex sets and the Pythagoras inequality for nearest points. The quadrilateral inequality it uses is Reshetnyak's inequality plus 2ab ≤ a² + b². What remains is the convex-bounded-function argument and the final squeeze.
+- **Barycentres in complete spaces (3.4)**: apply the minimizer theorem to the quadratic Fréchet functional. Its strong convexity along geodesics is already in Tau Ceti as [`IsGeodesicSegment.frechetPower_two_add_le`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Measure/FrechetMean/CATZero.html#TauCeti.IsGeodesicSegment.frechetPower_two_add_le). The finite Lipschitz bound follows from the variance inequality and Reshetnyak's inequality.
+- **The quadrilateral characterization (1.3)**: the forward direction is immediate from Reshetnyak's inequality. The converse is Sato's midpoint argument and remains to be written.
+- **Products and normed spaces (6.1, 6.2)**: these depend on nothing else in the roadmap.
+- **The positive definite cone (6.3)**: the affine-invariant distance [`Matrix.riemDist`](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/AffineInvariantDistance.html#Matrix.riemDist) exists with its symmetry and invariances. The index shows no triangle inequality, geodesic statement or semiparallelogram law for it, and these come from Layer 7 of OperatorMonotoneFunctionsAndMatrixMeans. They are the blocker.
