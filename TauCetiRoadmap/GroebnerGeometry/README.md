@@ -410,7 +410,7 @@ by the images of the basis elements produces a remainder supported on those stan
 In the extended ideal that remainder must vanish by linear independence. This also identifies
 the normal form after base change.
 
-*Needs:* §§1.1–1.2, §1.5; Mathlib tensor product of a basis;
+*Needs:* §§1.1–1.2, §1.5; Mathlib `Module.Basis.baseChange`;
 Tau Ceti `Ideal.tensorQuotientMvPolynomialEquiv`.
 
 **Check.** The reduced Gröbner basis `{x + y}` for lexicographic order `x > y` over `ℤ`
@@ -1363,6 +1363,8 @@ quasi-coherent algebras; ClassicalGroups Layer 6.
 - McKaySkewGroup §7.2 consumes Layer 1's standard monomials and normal forms (§1.2).
 - MultivariateSignDetermination §1.2 uses §1.11 to identify quotient coordinates
   with the coefficients of a terminal remainder.
+- [ComprehensiveGroebnerSystemsAndCovers](../ComprehensiveGroebnerSystemsAndCovers/README.md)
+  uses §1.12 to specialize reduced monic bases on parameter charts.
 - TensorProductCombinatorics §1.5 consumes Layer 2's exponent monoid, generated lattice and
   cone, saturation and Gordan comparisons (§§2.1–2.3).
 - ReductiveGroups §10D consumes Layer 5's flag-minor algebra, its standard monomials and its
@@ -1396,7 +1398,6 @@ Left to other roadmaps:
 
 - Parameter strata and the specialization of polynomial families over them belong to
   [ComprehensiveGroebnerSystemsAndCovers](../ComprehensiveGroebnerSystemsAndCovers/README.md).
-  They use the monic change-of-coefficients theorem in §1.12.
 - Identifications with Grassmannian and flag schemes, comparisons of sections and geometric Schubert
   ideals are SchubertGeometry's (Layer 6); they consume the polynomial results of Layer 5. No
   identification of a scheme with a homogeneous space is an input to this roadmap, and no Schubert or
@@ -1435,6 +1436,9 @@ Other roadmaps cite sections of this roadmap by the labels of its former numberi
   `MvPolynomial.renameEquiv`, `MvPolynomial.aeval`, `MvPolynomial.weightedHomogeneousComponent`,
   `MvPolynomial.weightedTotalDegree`, `MvPolynomial.weightedHomogeneousSubmodule`, `Finsupp.weight`,
   ideals, spans and quotients, and the Hilbert basis theorem.
+- **Extension of a basis.** `Module.Basis.baseChange` from
+  `Mathlib/LinearAlgebra/TensorProduct/Basis.lean` supplies the basis of the scalar extension
+  in §1.12.
 - **Monoid algebras and toric comparisons.** `AddMonoidAlgebra`, `AddMonoidAlgebra.single`,
   `AddMonoidAlgebra.mapDomainAlgHom`, `AddMonoidAlgebra.tensorEquiv`,
   `AddMonoidAlgebra.toMultiplicativeAlgEquiv`, `AddMonoidAlgebra.scalarTensorEquiv`,
@@ -1456,6 +1460,9 @@ in Mathlib would replace the corresponding Tau Ceti one.
 
 ### From Tau Ceti
 
+- **Base change of polynomial quotients.** `Ideal.tensorQuotientMvPolynomialEquiv` from
+  `TauCeti/RingTheory/MvPolynomial/Quotient/Basic.lean` identifies the scalar extension of the
+  quotient with the polynomial quotient by the extended ideal in §1.12.
 - **Gröbner bases** (`TauCeti/RingTheory/MvPolynomial/Groebner/`, namespace `MonomialOrder`):
   `IsRemainder`, `IsGroebnerBasis`, `exists_isRemainder`, `isGroebnerBasis_self`,
   `IsGroebnerBasis.mono`, `isGroebnerBasis_sdiff_singleton_zero`, `IsGroebnerBasis.ideal_eq_span`,

@@ -9,6 +9,15 @@ public import TauCeti.RingTheory.MvPolynomial.Groebner.Map
 
 The roadmap is `README.md`. This file sketches selected signatures with admitted theorems.
 The README specifies the complete API, the gluing statements and the checks.
+
+For the homogeneous cover in §3.2, `homogeneous_fiberLeadingExponents_has_chart_bases`
+states local closedness and existence on basic charts. Finiteness of the strata comes from
+`exists_disjoint_system`, and chartwise uniqueness comes from Tau Ceti's
+`MonomialOrder.IsReducedGroebnerBasis.eq`.
+
+The canonical Montes–Wibmer cover for arbitrary ideals is stated in prose in §3.3.
+Its Lean interface needs transport of Tau Ceti's `Fin`-indexed ideal homogenization to
+an arbitrary finite variable type and the extended monomial order that §3.3 defines.
 -/
 
 public section
@@ -36,17 +45,21 @@ structure BasicCondition (A : Type*) [CommRing A] where
   equations : Ideal A
   inequation : A
 
+/-- The primes satisfying the equations and the inequation of a basic condition. -/
 def BasicCondition.carrier (c : BasicCondition A) : Set (PrimeSpectrum A) :=
   PrimeSpectrum.zeroLocus (c.equations : Set A) ∩
     (PrimeSpectrum.basicOpen c.inequation : Set (PrimeSpectrum A))
 
+/-- The quotient by the equations with the image of the inequation inverted. -/
 abbrev BasicCondition.coordinateRing (c : BasicCondition A) :=
   Localization.Away (Ideal.Quotient.mk c.equations c.inequation)
 
+/-- The coefficient map from the parameter ring to the coordinate ring of the chart. -/
 noncomputable def BasicCondition.coefficientMap (c : BasicCondition A) :
     A →+* c.coordinateRing :=
   (algebraMap (A ⧸ c.equations) c.coordinateRing).comp (Ideal.Quotient.mk c.equations)
 
+/-- Extension of the input ideal along the chart's coefficient map. -/
 noncomputable def chartIdeal (I : Ideal (MvPolynomial σ A)) (c : BasicCondition A) :
     Ideal (MvPolynomial σ c.coordinateRing) :=
   I.map (MvPolynomial.map c.coefficientMap)
