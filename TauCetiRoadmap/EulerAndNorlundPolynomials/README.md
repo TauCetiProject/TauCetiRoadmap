@@ -93,9 +93,9 @@ with *Dependencies*, and Checks are given per subsection.
   `ℚ`-algebra `K`, `F^a` is Tau Ceti's formal binomial power `PowerSeries.binomialPow F a`
   (`TauCeti/RingTheory/PowerSeries/Binomial.lean`), Mathlib's binomial series of exponent `a`
   substituted at `F − 1`. Its exponent ring must be a `BinomialRing`, so the statements of Layers
-  5–6 carry `[BinomialRing K]`; every commutative `ℚ`-algebra has such a structure (Mathlib's
-  instance for a `ℚ≥0`-module, through Tau Ceti's `TauCeti.moduleNNRat`), and `ℚ`, `ℚ[X]`, `ℝ`
-  and `ℂ` have it as an instance. Over a `ℚ`-algebra, `F^a = exp(a log F)`
+  5–6 that use a formal power carry `[BinomialRing K]`; every commutative `ℚ`-algebra has such a
+  structure (Mathlib's instance for a `ℚ≥0`-module, through Tau Ceti's `TauCeti.moduleNNRat`), and
+  `ℚ`, `ℚ[X]`, `ℝ` and `ℂ` have it as an instance. Over a `ℚ`-algebra, `F^a = exp(a log F)`
   (`PowerSeries.subst_exp_smul_logOf`), which is the formal power of
   [FormalLagrangeInversion][FLI] §1.1. Tau Ceti proves the exponent laws (`F^{a+b} = F^a F^b`,
   `F^m` the monoid power for natural `m`, `F^{−a} F^a = 1`, `(FG)^a = F^a G^a`, the chain rule,
@@ -719,8 +719,8 @@ function.
 
 ## Layer 6: Euler polynomials of order `a`
 
-Throughout, `K` is a commutative `ℚ`-algebra with a `BinomialRing` structure (Conventions) and
-`G = 2/(eᵗ + 1)`.
+Throughout, `K` is a commutative `ℚ`-algebra, with a `BinomialRing` structure (Conventions) in the
+statements that use a formal power, and `G = 2/(eᵗ + 1)`.
 
 ### 6.1 Powers of `2/(eᵗ + 1)`
 
