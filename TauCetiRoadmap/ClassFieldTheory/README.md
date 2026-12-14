@@ -1105,7 +1105,8 @@ kernel `N_{L/K}(Lˣ)`, nontrivial exactly when `L` is a field, depending on `L` 
   `QuadraticAlgebra.det_toLinearMap_eq_norm` identifying `QuadraticAlgebra.norm` with
   `Algebra.norm K`). If moreover `K` is nonarchimedean and `d` is not a square, then
   `η_{L/K}(a) = −1` exactly when the local symbol `(a, d)` at the named pairing
-  `kummerCupPairing (-1)` is `1` (`localArtinMap_quadratic_eq_hilbertSymbol`, Layer 6). In
+  `kummerCupPairing (-1)` is `1` in `ZMod 2`, its nonzero value (classically `(a, d)_K = −1`)
+  (`localArtinMap_quadratic_eq_hilbertSymbol`, Layer 6). In
   characteristic two a quadratic étale algebra has no such presentation (one that is a field is an
   Artin–Schreier extension), and the norm group alone defines `η_{L/K}`.
 
@@ -1125,6 +1126,10 @@ continuous homomorphism (Mathlib `Matrix.GeneralLinearGroup.det`,
 
 The global quadratic characters are products of these local ones: over a number field in §11.3,
 over a global function field in FunctionFieldArithmetic §4.11.
+
+Source: Milne, *Class Field Theory*, III Theorem 3.1, p. 107, its case `r = −2`
+(`Gal(L/K)^ab ≅ Kˣ/N_{L/K}(Lˣ)` for a Galois extension of local fields), and, for the Hilbert
+symbol, III Theorem 4.4(d), p. 113, and Remark 4.5, p. 114.
 
 *Needs:* Layer 6 (`localArtinMap`, `localArtinMap_quadratic_eq_nontrivial_iff_not_norm`,
 `localArtinMap_quadratic_eq_hilbertSymbol`); §7.1 (`conductorExponent`, `characterConductorExp`);
@@ -1666,6 +1671,10 @@ item 2. AnalyticNumberTheoryPartI §2.7 reads the idele class character of a qua
 number fields as the primitive quadratic ray class character whose conductor is the relative
 discriminant. The character of item 5 is the character `χ_(E/F)` of §13.3. The function-field
 counterpart is FunctionFieldArithmetic §4.11.
+
+Source: Milne, *Class Field Theory*, V Proposition 5.2, p. 178 (the global Artin map as the
+product of the local ones) and V Theorem 5.3, pp. 178–179 (trivial on the principal ideles; on
+idele classes its kernel is the norm group); for the conductor in item 4, V Example 3.11, p. 159.
 
 *Needs:* §7.2; Layer 10 (`infiniteArtinAt_eq_one_iff_of_isReal`); §11.1 (`globalArtinMap`,
 `globalArtinMap_principal`, `localArtinAt`, `globalArtinMap_ideal`); NumberFieldArithmetic §2.5
