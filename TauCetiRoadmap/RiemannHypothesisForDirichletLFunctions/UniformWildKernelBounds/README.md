@@ -3110,9 +3110,9 @@ two of the Weil–Deligne characters of the `κ_i` over `ℚ_ℓ` would differ b
 element of `ker χ_ℓ` lifting `Frob_ℓ` would make them those of `κ_i` and of `κ_jχ_ℓ^{±1}` with one cyclotomic exponent, so
 `κ_i = κ_jχ_ℓ^{±1}` on the whole decomposition group (a character of given cyclotomic exponent is determined by its Weil–Deligne
 character), which unlinkedness excludes. And `π` is polarized rather than conjugate self-dual: an
-algebraic Hecke character twists it into a conjugate self-dual representation (AutomorphicGaloisRepresentationsPartII AG2.2,
+algebraic Hecke character twists it into a conjugate self-dual representation (AutomorphicGaloisRepresentationsPartII §AG2.2.3,
 *Twisting an essentially self-dual form into unitary type*), which multiplies the four eigenvalues at `s` by one number, before
-AG2.5 gives temperedness. (∗) Over a totally real abelian field in which the residual
+§AG2.5.12 gives temperedness. (∗) Over a totally real abelian field in which the residual
 representation is trivial on inertia at `ℓ`, residual lattices of `GSp₄`-type form one space (3.19 over a tower datum). For the
 given lift `ρ`, 3.20(c) gives, over the tower datum `T₀` of 3.20(a) (in Case II with the auxiliary real quadratic field `k₀`, using
 that the order of `χ_P(ℓ, ψ)` is even; in Case III with the second imaginary quadratic field `K′ ≠ K`), the reduction `c` of a
@@ -3439,7 +3439,7 @@ multiplier `θ`) has a nonzero `K(M)`-fixed vector.
 
 The routes of (a) and (b) use, through 4.2(b), (d) and 4.5(b), HeckeIdealsAndTaylorWilesRelations §4.2a, 3.15(c) (K1′), (K2′) and the clauses (w1), (w2) of 3.22(c) and the rank-three seeds 3.22(d); the route of (c) uses, through 4.4(b), 3.20(d), (e), ReducibilityIdealsAndUltrafilterPatching §§6.15, 6.16 (through 3.19(a)) and HeckeIdealsAndTaylorWilesRelations §§4.2a, 9.9(d). The routes of these statements are not given in full (see there).
 
-*Route.* (0) Away from `ℓ`: by local–global compatibility (AutomorphicGaloisRepresentationsPartII AG2.5, *Caraiani's full
+*Route.* (0) Away from `ℓ`: by local–global compatibility (AutomorphicGaloisRepresentationsPartII §AG2.5.3, *Caraiani's full
 away-prime compatibility*) the Weil–Deligne parameter of `π_w` is that of `r|_{G_{F_w}}`, with monodromy `0` because `r(I_w)` is
 finite, a sum of characters of conductor dividing `M`; so `π_w` is an irreducible principal series of these characters
 (SmoothRepresentationsOfLocalGroups SR.5.2, *modular-generic-segments*), and a principal series of characters trivial on
@@ -4034,7 +4034,7 @@ eigenvalues only through the temperedness of the local components above `ℓ` of
 representations over CM fields (AutomorphicGaloisRepresentationsPartII §AG2.5.12, *Temperedness of regular unitary-type cuspidal
 forms*), in the free ratios of 3.20(f) and 4.4; elsewhere the Jacquet–Shalika bound replaces it, and the weak purity of
 pro-modular points in 4.4 comes from the Hecke side. They consume local–global compatibility away from `ℓ` (AutomorphicGaloisRepresentationsPartII
-AG2.5, *Caraiani's full away-prime compatibility*) in 4.8, and at the places above `ℓ` (AG2.6, *Polarized coefficient-prime
+§AG2.5.3, *Caraiani's full away-prime compatibility*) in 4.8, and at the places above `ℓ` (AG2.6, *Polarized coefficient-prime
 domination*, *Full polarized local–global compatibility at `ℓ`*, *Totally real polarized coefficient-prime descent*, whose
 hypothesis `ExtremelyRegularIrreducibility n` ModularityAndLanglandsExtensions §2.43 proves for every `n ≥ 2`) in 3.20(f), 4.2(d),
 4.4 and 4.8.
@@ -4111,7 +4111,7 @@ Additions to DeformationAndDerivedPatchingAlgebra: §4.8: graded local algebras 
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII
 
-AG2.0 (*Rationality of the good Hecke polynomials*; the Hodge–Tate multiset attached to a weight; polarizable representations, (iv) of its definition, in 5.7; the `ℓ`-adic character of an algebraic Hecke character, in 3.16 and 3.23); AG2.2 (*Twisting an essentially self-dual form into unitary type*); AG2.3 (*Arbitrary regular conjugate-self-dual existence*, with compatibility at the good places); AG2.5 (*Caraiani's full away-prime compatibility*: `WD(r|_{G_{L_v}})^{F-ss} ≅ ι⁻¹rec(π_v|det|^{(1−n)/2})`, including the monodromy, at every `v ∤ ℓ`; *Temperedness of regular unitary-type cuspidal forms*: a regular algebraic conjugate self-dual cuspidal representation of `GL_n` over a CM field is tempered at every finite place, in 3.20(f) and 4.4); AG2.6, each under `ExtremelyRegularIrreducibility m`, which ModularityAndLanglandsExtensions §2.43 proves for every `m ≥ 2`: *Polarized coefficient-prime domination* (at `v | ℓ` the semisimplified Weil representations of `WD(r|_{G_{F_v}})` and of `rec(Π_v|det|^{(1−m)/2})` agree), in 3.20(f), 4.4 and 4.8(0); *Full polarized local–global compatibility at `ℓ`* (`WD(r|_{G_{F_v}})^{F-ss} ≅ ι⁻¹rec(Π_v|det|^{(1−n)/2})` with monodromy, for the polarized branch), in 4.2(d) and 4.4; *Totally real polarized coefficient-prime descent* (the same comparison for regular algebraic essentially self-dual cuspidal representations over totally real fields, `GL₂(𝔸_ℚ)` included), in 4.8(a).
+AG2.0 (*Rationality of the good Hecke polynomials*; the Hodge–Tate multiset attached to a weight; polarizable representations, (iv) of its definition, in 5.7; the `ℓ`-adic character of an algebraic Hecke character, in 3.16 and 3.23); §AG2.2.3 (*Twisting an essentially self-dual form into unitary type*); AG2.3 (*Arbitrary regular conjugate-self-dual existence*, with compatibility at the good places); AG2.5 (*Caraiani's full away-prime compatibility*: `WD(r|_{G_{L_v}})^{F-ss} ≅ ι⁻¹rec(π_v|det|^{(1−n)/2})`, including the monodromy, at every `v ∤ ℓ`; *Temperedness of regular unitary-type cuspidal forms*: a regular algebraic conjugate self-dual cuspidal representation of `GL_n` over a CM field is tempered at every finite place, in 3.20(f) and 4.4); AG2.6, each under `ExtremelyRegularIrreducibility m`, which ModularityAndLanglandsExtensions §2.43 proves for every `m ≥ 2`: *Polarized coefficient-prime domination* (at `v | ℓ` the semisimplified Weil representations of `WD(r|_{G_{F_v}})` and of `rec(Π_v|det|^{(1−m)/2})` agree), in 3.20(f), 4.4 and 4.8(0); *Full polarized local–global compatibility at `ℓ`* (`WD(r|_{G_{F_v}})^{F-ss} ≅ ι⁻¹rec(Π_v|det|^{(1−n)/2})` with monodromy, for the polarized branch), in 4.2(d) and 4.4; *Totally real polarized coefficient-prime descent* (the same comparison for regular algebraic essentially self-dual cuspidal representations over totally real fields, `GL₂(𝔸_ℚ)` included), in 4.8(a).
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
