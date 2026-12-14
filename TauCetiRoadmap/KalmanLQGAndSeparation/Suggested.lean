@@ -1,24 +1,32 @@
-import Mathlib
+import Mathlib.Probability.Kernel.CondDistrib
+import Mathlib.Topology.Separation.CompletelyRegular
+import TauCeti.Probability.KalmanFilter.GaussianModel
 
 /-!
 # Linear-quadratic-Gaussian control and the separation principle: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-targets against the pinned Mathlib, each with `sorry`, together with the definitions they need;
-every definition has a real body. The README's Checks and proof routes are not restated.
+targets against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the definitions
+they need; every definition has a real body. The README's Checks and proof routes are not
+restated.
 
 States live in `EuclideanSpace ℝ ι`, observations in `EuclideanSpace ℝ κ` and inputs in
 `EuclideanSpace ℝ ν`, for finite index types; matrices act through `Matrix.toEuclideanLin`.
 Inverses are Mathlib's `⁻¹` on square matrices, which is `0` on a singular matrix; every statement
-that uses an inverse assumes what makes the matrix invertible. The covariance recursion, the
-state-space model, the filter and the Gaussian model are copied verbatim from KalmanFiltering;
-Schur stability, stabilizability, detectability, the regulator gain and the cost-to-go matrices
-are copied verbatim from LinearQuadraticControl.
+that uses an inverse assumes what makes the matrix invertible. The covariance recursion
+(`Matrix.kalmanGain`, `Matrix.measurementUpdate`, `Matrix.riccatiMap`), the state-space model
+`TauCeti.StateSpaceModel` with its filter (`predCov`, `filtCov`, `predMean`, `filtMean`), the
+Gaussian model `TauCeti.StateSpaceModel.IsLinearGaussianModel` and `TauCeti.obsWindow` are those of
+the pinned Tau Ceti library. The innovation is copied verbatim from KalmanFiltering 4.1. Schur
+stability, stabilizability, detectability, the regulator gain and the cost-to-go matrices are
+copied verbatim from LinearQuadraticControl 1.1 and 2.1.
 -/
 
 noncomputable section
 
 open MeasureTheory ProbabilityTheory Matrix Filter Topology
+open TauCeti (StateSpaceModel obsWindow)
+open TauCeti.StateSpaceModel (predCov filtCov predMean filtMean IsLinearGaussianModel)
 open scoped RealInnerProductSpace ENNReal
 
 namespace TauCetiRoadmap.KalmanLQGAndSeparation
@@ -26,113 +34,12 @@ namespace TauCetiRoadmap.KalmanLQGAndSeparation
 section KalmanFiltering
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
-
-/-- 1.1 (copied verbatim from KalmanFiltering 1.1) The innovation covariance `C P Cᵀ + R` of a
-prior covariance `P`, an observation matrix `C` and an observation-noise covariance `R`. -/
-def innovationCov (C : Matrix κ ι ℝ) (R : Matrix κ κ ℝ) (P : Matrix ι ι ℝ) : Matrix κ κ ℝ :=
-  C * P * Cᵀ + R
-
-/-- 1.1 (copied verbatim from KalmanFiltering 1.1) The Kalman gain `P Cᵀ (C P Cᵀ + R)⁻¹`. -/
-def kalmanGain (C : Matrix κ ι ℝ) (R : Matrix κ κ ℝ) (P : Matrix ι ι ℝ) : Matrix ι κ ℝ :=
-  P * Cᵀ * (innovationCov C R P)⁻¹
-
-/-- 1.1 (copied verbatim from KalmanFiltering 1.1) The measurement update
-`P - P Cᵀ (C P Cᵀ + R)⁻¹ C P` of a covariance. -/
-def measurementUpdate (C : Matrix κ ι ℝ) (R : Matrix κ κ ℝ) (P : Matrix ι ι ℝ) :
-    Matrix ι ι ℝ :=
-  P - kalmanGain C R P * C * P
-
-/-- 1.1 (copied verbatim from KalmanFiltering 1.1) The time update `A P Aᵀ + Q` of a
-covariance. -/
-def timeUpdate (A : Matrix ι ι ℝ) (Q : Matrix ι ι ℝ) (P : Matrix ι ι ℝ) : Matrix ι ι ℝ :=
-  A * P * Aᵀ + Q
-
-/-- 1.1 (copied verbatim from KalmanFiltering 1.1) The Riccati map
-`P ↦ A (P - P Cᵀ (C P Cᵀ + R)⁻¹ C P) Aᵀ + Q`: a measurement update followed by a time update. -/
-def riccatiMap (A : Matrix ι ι ℝ) (C : Matrix κ ι ℝ) (Q : Matrix ι ι ℝ) (R : Matrix κ κ ℝ)
-    (P : Matrix ι ι ℝ) : Matrix ι ι ℝ :=
-  timeUpdate A Q (measurementUpdate C R P)
-
-/-- 1.1 (copied verbatim from KalmanFiltering 2.1) The data of a linear state-space model with
-states in `EuclideanSpace ℝ ι` and observations in `EuclideanSpace ℝ κ`: transition matrices
-`A k`, observation matrices `C k`, process-noise covariances `Q k`, observation-noise covariances
-`R k`, and the mean `m₀` and covariance `P₀` of the initial state. -/
-structure StateSpaceModel (ι κ : Type*) where
-  /-- The transition matrix at time `k`. -/
-  A : ℕ → Matrix ι ι ℝ
-  /-- The observation matrix at time `k`. -/
-  C : ℕ → Matrix κ ι ℝ
-  /-- The process-noise covariance at time `k`. -/
-  Q : ℕ → Matrix ι ι ℝ
-  /-- The observation-noise covariance at time `k`. -/
-  R : ℕ → Matrix κ κ ℝ
-  /-- The mean of the initial state. -/
-  m₀ : EuclideanSpace ℝ ι
-  /-- The covariance of the initial state. -/
-  P₀ : Matrix ι ι ℝ
-
-/-- 1.1 (copied verbatim from KalmanFiltering 2.2) The predicted covariances `P (k | k - 1)`:
-`P₀` at time `0`, then the Riccati map. -/
-def predCov (M : StateSpaceModel ι κ) : ℕ → Matrix ι ι ℝ
-  | 0 => M.P₀
-  | k + 1 => riccatiMap (M.A k) (M.C k) (M.Q k) (M.R k) (predCov M k)
-
-/-- 1.1 (copied verbatim from KalmanFiltering 2.2) The filtered covariances `P (k | k)`: the
-measurement update of the predicted one. -/
-def filtCov (M : StateSpaceModel ι κ) (k : ℕ) : Matrix ι ι ℝ :=
-  measurementUpdate (M.C k) (M.R k) (predCov M k)
-
-/-- 1.1 (copied verbatim from KalmanFiltering 2.2) The predicted means `x̂ (k | k - 1)` along an
-observation sequence `ys`: `m₀` at time `0`, then a measurement update with the gain of time `k`
-followed by the transition `A k`. It reads `ys j` for `j < k` only. -/
-def predMean (M : StateSpaceModel ι κ) (ys : ℕ → EuclideanSpace ℝ κ) :
-    ℕ → EuclideanSpace ℝ ι
-  | 0 => M.m₀
-  | k + 1 => (M.A k).toEuclideanLin
-      (predMean M ys k + (kalmanGain (M.C k) (M.R k) (predCov M k)).toEuclideanLin
-        (ys k - (M.C k).toEuclideanLin (predMean M ys k)))
-
-/-- 1.1 (copied verbatim from KalmanFiltering 2.2) The filtered means `x̂ (k | k)`: the predicted
-mean corrected by the gain times the innovation. It reads `ys j` for `j ≤ k` only. -/
-def filtMean (M : StateSpaceModel ι κ) (ys : ℕ → EuclideanSpace ℝ κ) (k : ℕ) :
-    EuclideanSpace ℝ ι :=
-  predMean M ys k + (kalmanGain (M.C k) (M.R k) (predCov M k)).toEuclideanLin
-    (ys k - (M.C k).toEuclideanLin (predMean M ys k))
-
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- 1.1 (copied verbatim from KalmanFiltering 2.3) The linear Gaussian state-space model:
-`x (k + 1) = A k (x k) + w k` and `y k = C k (x k) + v k` everywhere, `x 0 ~ N(m₀, P₀)`,
-`w k ~ N(0, Q k)`, `v k ~ N(0, R k)`, with `P₀` and every `Q k` positive semidefinite, and the
-initial state, the process noises and the observation noises mutually independent. Mutual
-independence is stated as independence of the pairs `(w k, v k)` over `k`, independence of `w k`
-and `v k` for each `k`, and independence of `x 0` from the whole noise sequence. The primitive
-variables are measurable. -/
-structure IsLinearGaussianModel (M : StateSpaceModel ι κ) (P : Measure Ω)
-    (x : ℕ → Ω → EuclideanSpace ℝ ι) (y : ℕ → Ω → EuclideanSpace ℝ κ)
-    (w : ℕ → Ω → EuclideanSpace ℝ ι) (v : ℕ → Ω → EuclideanSpace ℝ κ) : Prop where
-  state_succ : ∀ k ω, x (k + 1) ω = (M.A k).toEuclideanLin (x k ω) + w k ω
-  obs : ∀ k ω, y k ω = (M.C k).toEuclideanLin (x k ω) + v k ω
-  measurable_init : Measurable (x 0)
-  measurable_w : ∀ k, Measurable (w k)
-  measurable_v : ∀ k, Measurable (v k)
-  posSemidef_P₀ : M.P₀.PosSemidef
-  posSemidef_Q : ∀ k, (M.Q k).PosSemidef
-  hasLaw_init : HasLaw (x 0) (multivariateGaussian M.m₀ M.P₀) P
-  hasLaw_w : ∀ k, HasLaw (w k) (multivariateGaussian 0 (M.Q k)) P
-  hasLaw_v : ∀ k, HasLaw (v k) (multivariateGaussian 0 (M.R k)) P
-  iIndepFun_noise : iIndepFun (fun k ω => (w k ω, v k ω)) P
-  indepFun_noise : ∀ k, IndepFun (w k) (v k) P
-  indepFun_init : IndepFun (x 0) (fun ω k => (w k ω, v k ω)) P
-
-/-- 1.1 (copied verbatim from KalmanFiltering 2.3) The observations up to time `k`, as a vector
-indexed by `Fin (k + 1)`. -/
-def obsWindow (y : ℕ → Ω → EuclideanSpace ℝ κ) (k : ℕ) (ω : Ω) :
-    Fin (k + 1) → EuclideanSpace ℝ κ :=
-  fun j => y j ω
-
-/-- 1.1 (copied verbatim from KalmanFiltering 4.1) The innovation at time `k`: the observation
-minus `C k` applied to the predicted mean computed from the earlier observations. -/
+/-- 1.1 (copied verbatim from KalmanFiltering 4.1, on the model and the filter of the pinned
+Tau Ceti library) The innovation at time `k`: the observation minus `C k` applied to the
+predicted mean computed from the earlier observations. To be replaced by KalmanFiltering's
+declaration. -/
 def innovation (M : StateSpaceModel ι κ) (y : ℕ → Ω → EuclideanSpace ℝ κ) (k : ℕ) (ω : Ω) :
     EuclideanSpace ℝ κ :=
   y k ω - (M.C k).toEuclideanLin (predMean M (fun j => y j ω) k)
@@ -309,7 +216,7 @@ with `x (k + 1) = A k x k + B k u k + w k` for `k < N`, if `S` and every `Q k` a
 `k < N` are symmetric and every `M(k) = R k + (B k)ᵀ P(k+1) B k` with `k < N` is invertible, the
 cost equals `x 0ᵀ P(0) x 0` plus, for each `k < N`, the square `(u k - K(k) x k)ᵀ M(k) (…)`,
 the quadratic term `w kᵀ P(k+1) w k` and the cross term `2 w kᵀ P(k+1) (A k x k + B k u k)`. -/
-theorem lqCost_noise_eq (A : ℕ → Matrix ι ι ℝ) (B : ℕ → Matrix ι ν ℝ) (Q : ℕ → Matrix ι ι ℝ)
+theorem lqrCost_noise_eq (A : ℕ → Matrix ι ι ℝ) (B : ℕ → Matrix ι ν ℝ) (Q : ℕ → Matrix ι ι ℝ)
     (R : ℕ → Matrix ν ν ℝ) (S : Matrix ι ι ℝ) (N : ℕ) (hS : S.IsHermitian)
     (hQ : ∀ k < N, (Q k).IsHermitian) (hR : ∀ k < N, (R k).IsHermitian)
     (hM : ∀ k < N, IsUnit (R k + (B k)ᵀ * valueMatrix A B Q R S N (k + 1) * B k))

@@ -32,8 +32,9 @@ The headline theorems:
   the horizon `N`, divided by `N`, tends to `tr(P GGᵀ) + tr(Kᵀ M K Σ)`, where `K` and `M` are the
   gain and `R + Bᵀ P B` of `P` and `Σ` is the measurement update of `Pf`.
 
-The roadmap is a capstone. KalmanFiltering supplies the model, the filter and the conditional
-law of the state; LinearQuadraticControl supplies the regulator's cost-to-go matrices and gains,
+The roadmap is a capstone. The pinned Tau Ceti library supplies the model and the Kalman filter;
+KalmanFiltering supplies the conditional law of the state and the innovation; LinearQuadraticControl
+supplies the regulator's cost-to-go matrices and gains,
 stabilizability, detectability, the stabilizing Riccati solutions and the convergence of the
 Riccati iterates. Added here is the controlled system with its filter, cost and closed loop.
 
@@ -48,29 +49,37 @@ cost decomposition and the separation theorem; Layer 3 the stationary problem.
   inner product, and `⟪x, M x⟫` is the quadratic form `xᵀ M x`. Positive semidefinite and positive
   definite are Mathlib's `Matrix.PosSemidef` and `Matrix.PosDef`; symmetric is
   `Matrix.IsHermitian`.
-- **Copied definitions.** From KalmanFiltering (1.1, 2.1–2.3, 4.1): `innovationCov`,
-  `kalmanGain`, `measurementUpdate`, `timeUpdate`, `riccatiMap`, `StateSpaceModel`, `predCov`,
-  `filtCov`, `predMean`, `filtMean`, `IsLinearGaussianModel`, `obsWindow` and `innovation`. From
-  LinearQuadraticControl (1.1, 2.1): `IsSchurStable` (itself copied there from
-  LinearSystemsAndControl 5.1), `valueMatrix`, `lqrGain`, `IsSchurStabilizable` and
-  `IsSchurDetectable`. All are copied verbatim into `Suggested.lean`. In a `StateSpaceModel`,
-  `Q` and `R` are the noise covariances; the cost weights are written `Qc`, `Rc` and `S`.
+- **Library definitions.** From the pinned Tau Ceti library: the covariance recursion
+  `Matrix.innovationCov`, `Matrix.kalmanGain`, `Matrix.measurementUpdate`, `Matrix.timeUpdate` and
+  `Matrix.riccatiMap`; the model `TauCeti.StateSpaceModel` with its filter
+  `TauCeti.StateSpaceModel.predCov`, `TauCeti.StateSpaceModel.filtCov`,
+  `TauCeti.StateSpaceModel.predMean` and `TauCeti.StateSpaceModel.filtMean`; the Gaussian model
+  `TauCeti.StateSpaceModel.IsLinearGaussianModel`; and `TauCeti.obsWindow`. Below they are written
+  without their namespaces (`kalmanGain`, `predCov M k`, `IsLinearGaussianModel M P x y w v`).
+  KalmanFiltering (1.1, 2.1–2.3) defines the same objects, with the same fields and the same
+  values, and its theorems are read on these.
+- **Copied definitions.** From KalmanFiltering 4.1: `innovation`. From LinearQuadraticControl
+  (1.1, 2.1): `IsSchurStable` (itself copied there from LinearSystemsAndControl 5.1),
+  `valueMatrix`, `lqrGain`, `IsSchurStabilizable` and `IsSchurDetectable`. All are copied verbatim
+  into `Suggested.lean`. In a `StateSpaceModel`, `Q` and `R` are the noise covariances; the cost
+  weights are written `Qc`, `Rc` and `S`.
 - **The regulator.** `P(k) = valueMatrix A B Qc Rc S N k`, so `P(N) = S` and
   `P(k) = A(k)ᵀ P(k+1) A(k) − A(k)ᵀ P(k+1) B(k) M(k)⁻¹ B(k)ᵀ P(k+1) A(k) + Qc(k)` for `k < N`, with
   `M(k) = Rc(k) + B(k)ᵀ P(k+1) B(k)`; the gain is `K(k) = lqrGain (A k) (B k) (Rc k) P(k+1)`, which
   is `−M(k)⁻¹ B(k)ᵀ P(k+1) A(k)`, so feedback `u = K x` gives the closed loop `A + B K`.
 - **Duality.** The control recursion is the filter recursion run backwards in time for the
   transposed data: by the two definitions, for `j ≤ N`, `P(N − j)` is the predicted covariance at
-  time `j` of the model with transition `A(N−1−j)ᵀ`, observation matrix `B(N−1−j)ᵀ`, noise covariances
-  `Qc(N−1−j)` and `Rc(N−1−j)` and initial covariance `S`. With constant coefficients the control
-  Riccati map of `(A, B, Qc, Rc)` is `riccatiMap Aᵀ Bᵀ Qc Rc`, as in LinearQuadraticControl.
+  time `j` of the model with transition `A(N−1−j)ᵀ`, observation matrix `B(N−1−j)ᵀ`, noise
+  covariances `Qc(N−1−j)` and `Rc(N−1−j)` and initial covariance `S`. With constant coefficients the
+  control Riccati map of `(A, B, Qc, Rc)` is `riccatiMap Aᵀ Bᵀ Qc Rc`, as in LinearQuadraticControl.
 - **Policies.** A policy `π` gives, for each `k`, a map `π k` from windows
   `Fin (k + 1) → EuclideanSpace ℝ κ` (the observations `y(0), …, y(k)`) to inputs; it is admissible
   (`IsAdmissiblePolicy`) when every `π k` is measurable. Policies are deterministic and causal;
   randomized policies are not considered.
 - **One probability space.** The controlled system is built from the primitive variables `x 0`,
-  `w` and `v` of a linear Gaussian model `IsLinearGaussianModel M P x y w v` of KalmanFiltering,
-  whose `x` and `y` are then the uncontrolled state and observations driven by the same noises.
+  `w` and `v` of a linear Gaussian model `IsLinearGaussianModel M P x y w v` (KalmanFiltering
+  2.3), whose `x` and `y` are then the uncontrolled state and observations driven by the same
+  noises.
 - **Inverses.** `M⁻¹` is Mathlib's inverse, which is `0` on a singular matrix. Every statement in
   which an inverse matters assumes what makes the matrix invertible: the observation-noise
   covariances are positive definite, and so are the input weights; 2.1 assumes `M(k)` invertible.
@@ -110,14 +119,14 @@ Prove, for all `k` and `ω`: `ctrlPrefix` at stage `k` and at a later stage agre
 `j ≤ k`; consequently `ctrlState (k + 1) = A k (ctrlState k) + B k (ctrlInput k) + w k` and
 `ctrlInput k = policyInputs π (ctrlObs · ω) k`. (Proved here, by induction on the stage.)
 
+*Needs:* Tau Ceti `TauCeti.StateSpaceModel.predCov`, `Matrix.kalmanGain`, `TauCeti.obsWindow`.
+
 **Checks.**
 - With `B = 0` the controlled state is the uncontrolled one and the filter with inputs is the
   filter of KalmanFiltering: `inputPredMean M 0 ys us = predMean M ys`.
 - The scalar model `A = B = C = 1`, `m₀ = 0`, `P₀ = Q = R = 1` with the policy `u(0) = y(0)²` and
   `x 0 = 1`, `w 0 = 1`, `v 0 = 0`, `v 1 = −1`: `y(0) = 1`, `u(0) = 1`, the controlled state at time
   `1` is `3` and its observation `2`.
-
-*Needs:* KalmanFiltering 2.1–2.3 (copied definitions). (Definitions; the bullet is proved here.)
 
 ### 1.2 The estimation error does not depend on the policy
 
@@ -144,6 +153,8 @@ innovations of the controlled system are those of KalmanFiltering 4.1, so they a
 and the one at time `k` has law `N(0, C k P(k|k−1) C kᵀ + R k)` (KalmanFiltering 4.2), and the
 filtering error has the law of KalmanFiltering's filtering error.
 
+*Needs:* §1.1; KalmanFiltering §4.1.
+
 **Checks.**
 - The scalar example of 1.1: the uncontrolled filtered means are `1/2` and `4/5`, with errors
   `1/2` and `6/5`; the filter with inputs gives the predicted mean `3/2` and the filtered mean
@@ -151,8 +162,6 @@ filtering error has the law of KalmanFiltering's filtering error.
   equal `1/2`.
 - The input term is needed: the filter of KalmanFiltering run on the controlled observations,
   without the term `B k (us k)`, gives `7/5` at time `1`, an error of `8/5`.
-
-*Needs:* 1.1; KalmanFiltering 2.2, 4.1 (definitions).
 
 ### 1.3 The controlled observations carry the same information
 
@@ -169,6 +178,8 @@ window) and `obsWindow ctrlObs k = Φ_k ∘ obsWindow y k` (add it, computing th
 a time); both equalities hold at every `ω`. Then each σ-algebra is contained in the other by
 `MeasurableSpace.comap_comp` and `Measurable.comap_le`. (Proved here.)
 
+*Needs:* §§1.1–1.2; Mathlib `MeasurableSpace.comap_comp`, `Measurable.comap_le`.
+
 **Checks.**
 - With `B = 0` both windows coincide.
 - Measurability of the policy is needed. Let `V ⊂ ℝ` be a set that, like its complement, contains
@@ -177,8 +188,6 @@ a time); both equalities hold at every `ω`. Then each σ-algebra is contained i
   σ-algebra and `(v 0, v 1)` the coordinates. Then `(y 0, y 1) = (v 0, v 1)` generates the Borel
   σ-algebra, `ctrlObs 1 = 1_V(v 0) + v 1`, and the event `{ctrlObs 1 ≥ 1}`, which is
   `{v 0 ∈ V, v 1 ≥ 0} ∪ {v 0 ∉ V, v 1 ≥ 1}`, is not Borel: its section at `v 1 = 1/2` is `V`.
-
-*Needs:* 1.1, 1.2; Mathlib `MeasurableSpace.comap_comp`, `Measurable.comap_le`.
 
 ### 1.4 The Kalman filter with inputs
 
@@ -197,11 +206,20 @@ arbitrary sequences, gives for every window `s` the identity
 `ProbabilityTheory.compProd_map_condDistrib`, the joint law of `(Y, x k)` is the law of `Y`
 composed with the kernel `t ↦ N(filtMean t k, filtCov M k)`. The pair `(Y^π, ctrlState k)` is the
 image of `(Y, x k)` under `(t, z) ↦ (Φ_k t, z + D(Φ_k t))`; the image of `N(m, Σ)` under a
-translation by `c` is `N(m + c, Σ)` by the definition of `multivariateGaussian` and
-`MeasureTheory.Measure.map_map`; so the joint law of `(Y^π, ctrlState k)` is the law of `Y^π`
-composed with `s ↦ N(inputFiltMean s (policyInputs π s) k, filtCov M k)`, a measurable kernel by
+translation by `c` is `N(m + c, Σ)` for `Σ` positive semidefinite
+(`TauCeti.Probability.map_affine_multivariateGaussian` with the identity matrix), and `filtCov M k`
+is positive semidefinite (`TauCeti.StateSpaceModel.posSemidef_filtCov`, the noise covariances being
+positive semidefinite); with `MeasureTheory.Measure.map_map`, the joint law of
+`(Y^π, ctrlState k)` is the law of `Y^π` composed with
+`s ↦ N(inputFiltMean s (policyInputs π s) k, filtCov M k)`, a measurable kernel by
 `ProbabilityTheory.measurable_multivariateGaussian`. Conclude with
 `ProbabilityTheory.condDistrib_ae_eq_of_measure_eq_compProd`. (Proved here.)
+
+*Needs:* §§1.1–1.3; KalmanFiltering §3.1; Mathlib `ProbabilityTheory.compProd_map_condDistrib`,
+`ProbabilityTheory.condDistrib_ae_eq_of_measure_eq_compProd`,
+`ProbabilityTheory.measurable_multivariateGaussian`, `MeasureTheory.Measure.map_map`; Tau Ceti
+`TauCeti.Probability.map_affine_multivariateGaussian`,
+`TauCeti.StateSpaceModel.posSemidef_filtCov`.
 
 **Checks.**
 - The scalar model of 1.1 at `k = 1` with `u(0) = y(0)²`: the conditional law of the controlled
@@ -218,11 +236,6 @@ composed with `s ↦ N(inputFiltMean s (policyInputs π s) k, filtCov M k)`, a m
   since the set where a measurable kernel equals `N(0, Q 0)` is measurable and `V` is not
   equal almost everywhere to a measurable set.
 
-*Needs:* 1.1–1.3; KalmanFiltering 3.1; Mathlib `ProbabilityTheory.compProd_map_condDistrib`,
-`ProbabilityTheory.condDistrib_ae_eq_of_measure_eq_compProd`,
-`ProbabilityTheory.measurable_multivariateGaussian`, `ProbabilityTheory.multivariateGaussian`,
-`MeasureTheory.Measure.map_map`.
-
 ### Examples
 
 The scalar model `A = B = C = 1`, `P₀ = Q = R = 1` with the nonlinear policy `u(0) = y(0)²`
@@ -230,17 +243,19 @@ throughout; `B = 0`, where everything reduces to KalmanFiltering.
 
 ### Dependencies
 
-KalmanFiltering 2.1–2.3, 3.1, 4.1, 4.2; Mathlib `MeasurableSpace.comap_comp`,
-`Measurable.comap_le`, `ProbabilityTheory.compProd_map_condDistrib`,
+§1.2 uses KalmanFiltering §4.1 and §1.4 uses KalmanFiltering §3.1; Mathlib
+`MeasurableSpace.comap_comp`, `Measurable.comap_le`, `ProbabilityTheory.compProd_map_condDistrib`,
 `ProbabilityTheory.condDistrib_ae_eq_of_measure_eq_compProd`,
-`ProbabilityTheory.measurable_multivariateGaussian`, `ProbabilityTheory.multivariateGaussian`,
-`MeasureTheory.Measure.map_map`. No other layer.
+`ProbabilityTheory.measurable_multivariateGaussian`, `MeasureTheory.Measure.map_map`; Tau Ceti
+`TauCeti.Probability.map_affine_multivariateGaussian`,
+`TauCeti.StateSpaceModel.posSemidef_filtCov` and the definitions of the Conventions. No other
+layer.
 
 ## Layer 2: the cost and the separation theorem
 
 ### 2.1 The pathwise cost identity
 
-Prove `lqCost_noise_eq`: let `S` and every `Q k`, `R k` with `k < N` be symmetric, and every
+Prove `lqrCost_noise_eq`: let `S` and every `Q k`, `R k` with `k < N` be symmetric, and every
 `M(k) = R k + B kᵀ P(k+1) B k` with `k < N` invertible, where `P(k) = valueMatrix A B Q R S N k`.
 For sequences `x`, `u`, `w` with `x(k+1) = A k x(k) + B k u(k) + w(k)` for `k < N`,
 
@@ -260,6 +275,8 @@ for all `x`, `u` and `w`,
 `(u − K x)ᵀ M (u − K x) + wᵀ P w + 2 wᵀ P (A x + B u)`. Summing over `k < N` telescopes, with
 `P(N) = S`. (Proved here.)
 
+*Needs:* LinearQuadraticControl §1.1; Tau Ceti `Matrix.riccatiMap`.
+
 **Checks.**
 - Scalar `A = B = Q = R = S = 1`, `N = 1`: `P(0) = 3/2`, `M(0) = 2`, `K(0) = −1/2`; at
   `x(0) = 1`, `u(0) = 0`, `w(0) = 1` both sides are `5`.
@@ -275,9 +292,6 @@ for all `x`, `u` and `w`,
 - Symmetry of `Q` is needed: `N = 2`, `A(0) = diag(0, 1)`, `A(1) = 1`, `B(0) = (−1, −1)ᵀ`,
   `B(1) = 0`, `Q(0) = 0`, `Q(1) = [[0, 1], [0, 0]]`, `R = 1`, `S = 0`, `x(0) = (−1, −1)`, zero
   inputs and noises: the sides are `0` and `1/2`.
-
-*Needs:* LinearQuadraticControl 1.1 (definitions); KalmanFiltering 1.1 (definitions). (Proved
-here.)
 
 ### 2.2 The cost decomposition
 
@@ -304,10 +318,9 @@ where `u(k) = ctrlInput k` and `x̂(k)` is the filtered mean with inputs along t
 observations and inputs (Le Ny, §5.2, pp. 55–59, by dynamic programming over conditional
 expectations; the route below is a direct one).
 
-Route. Each `P(k)` is positive semidefinite (KalmanFiltering 1.3 applied to
-`riccatiMap (A k)ᵀ (B k)ᵀ`, by downward induction from `S`), so each `M(k)` is positive definite
-(`Matrix.PosDef.add_posSemidef`, `Matrix.PosSemidef.conjTranspose_mul_mul_same`); `P(k|k)` is
-positive semidefinite (KalmanFiltering 1.2 and 1.3). Apply 2.1 pathwise along the controlled
+Route. Each `P(k)` is positive semidefinite and each `M(k)` positive definite
+(LinearQuadraticControl 1.1); `P(k|k)` is positive semidefinite
+(`TauCeti.StateSpaceModel.posSemidef_filtCov`). Apply 2.1 pathwise along the controlled
 trajectory (1.1 gives its recursion). Write `ctrlState k = x̂(k) + e(k)`; by 1.2, `e(k)` is the
 uncontrolled filtering error, which has law `N(0, P(k|k))` (KalmanFiltering 3.1, integrated over
 the law of the window).
@@ -337,6 +350,16 @@ the law of the window).
 
 (Proved here, after Le Ny.)
 
+*Needs:* §§1.1–1.2, §1.4, §2.1; LinearQuadraticControl §1.1; KalmanFiltering §3.1; Mathlib
+`ProbabilityTheory.integral_id_multivariateGaussian`,
+`ProbabilityTheory.covarianceBilin_multivariateGaussian`,
+`ProbabilityTheory.iIndepFun.indepFun_finset`,
+`ProbabilityTheory.IndepFun.integral_mul_eq_mul_integral`,
+`ProbabilityTheory.condExp_ae_eq_integral_condDistrib`,
+`MeasureTheory.condExp_mul_of_stronglyMeasurable_left`, `MeasureTheory.integral_condExp`,
+`MeasureTheory.ofReal_integral_eq_lintegral_ofReal`, `MeasureTheory.lintegral_finsetSum`; Tau Ceti
+`TauCeti.StateSpaceModel.posSemidef_filtCov`.
+
 **Checks.**
 - The scalar model `A = B = C = Qc = Rc = Q = R = P₀ = 1`, `S = 0`, `m₀ = 0`: for `N = 1`,
   `P(0) = 1` and the optimal value is `1`; for `N = 2`, `P = (3/2, 1, 0)`, `K(0) = −1/2`,
@@ -355,7 +378,8 @@ the law of the window).
 - Positive semidefiniteness of `Qc` cannot be dropped: with `B = 0`, `A = C = 1`, `Qc = −1`,
   `Rc = 1`, `S = 2`, `N = 1`, `m₀ = 0`, `P₀ = Q = R = 1`, the optimal value is `3`, the mean of the
   pathwise cost `−x(0)² + 2 (x(0) + w(0))²` of the zero policy `u(0) = 0`; since that cost is
-  negative with positive probability, its truncation by `ENNReal.ofReal` has a lower integral larger than `3`.
+  negative with positive probability, its truncation by `ENNReal.ofReal` has a lower integral
+  larger than `3`.
   The same holds for `S`, with `Qc = 1`, `S = −1/2`: the optimal value is `0` and the cost
   `x(0)² − (x(0) + w(0))²/2` is positive with positive probability.
 - Measurability of the policy is needed: take one-dimensional spaces, `N = 1`, `A = 0`,
@@ -365,16 +389,6 @@ the law of the window).
   `2 u(0)²` is `0`, so the right side is `1`; the left side, the lower integral of
   `u(0)² + (u(0) + w(0))²`, is `E[min(w(0)², (w(0) + 1)² + 1)] < 1`, because every measurable set
   contained in `{v 0 ∈ V}` or in its complement is null.
-
-*Needs:* 1.1, 1.2, 1.4, 2.1; KalmanFiltering 1.2, 1.3, 3.1; Mathlib
-`Matrix.PosDef.add_posSemidef`, `Matrix.PosSemidef.conjTranspose_mul_mul_same`,
-`ProbabilityTheory.integral_id_multivariateGaussian`,
-`ProbabilityTheory.covarianceBilin_multivariateGaussian`,
-`ProbabilityTheory.iIndepFun.indepFun_finset`,
-`ProbabilityTheory.IndepFun.integral_mul_eq_mul_integral`,
-`ProbabilityTheory.condExp_ae_eq_integral_condDistrib`,
-`MeasureTheory.condExp_mul_of_stronglyMeasurable_left`, `MeasureTheory.integral_condExp`,
-`MeasureTheory.ofReal_integral_eq_lintegral_ofReal`, `MeasureTheory.lintegral_finsetSum`.
 
 ### 2.3 The separation theorem
 
@@ -404,14 +418,14 @@ everywhere (`MeasureTheory.lintegral_eq_zero_iff`, the integrands being measurab
 definiteness of `M(k)` gives `u(k) = K(k) x̂(k)` almost surely; the converse is the same
 computation. (Proved here, after Le Ny.)
 
+*Needs:* §2.2; Mathlib `MeasureTheory.lintegral_eq_zero_iff`, `Matrix.PosDef.isUnit`.
+
 **Checks.**
 - The scalar model of 2.2 with `N = 2`: the certainty-equivalent input is
   `u(0) = −(1/2)(y(0)/2) = −y(0)/4` and `u(1) = 0`, with cost `11/4`.
 - Optimality is among policies that see only the observations: the regulator fed with the state
   itself, `u(0) = −x(0)/2`, costs `5/2 < 11/4`, and it is not a policy.
 - The Checks of 2.2 on `Rc`, `R` and `Qc` show the hypotheses at work here as well.
-
-*Needs:* 2.2; Mathlib `MeasureTheory.lintegral_eq_zero_iff`, `Matrix.PosDef.isUnit`.
 
 ### Examples
 
@@ -420,8 +434,8 @@ zero input and against full state information.
 
 ### Dependencies
 
-Layer 1 (1.1, 1.2, 1.4); LinearQuadraticControl 1.1 (definitions); KalmanFiltering 1.1–1.3, 3.1;
-the Mathlib declarations listed in 2.2 and 2.3.
+§§2.1–2.3 use §§1.1–1.2 and §1.4, LinearQuadraticControl §1.1 and KalmanFiltering §3.1; the
+Mathlib and Tau Ceti declarations listed in 2.1–2.3.
 
 ## Layer 3: the stationary problem
 
@@ -460,6 +474,11 @@ stability of `Aᵀ + Cᵀ lqrGain Aᵀ Cᵀ R Pf`, which is `(A (1 − K_f C))�
 the same eigenvalues (`Matrix.spectrum_transpose`). This is the route of LinearQuadraticControl
 5.1, which in addition assumes `(A, C)` detectable to obtain the fixed point. (Proved here.)
 
+*Needs:* LinearQuadraticControl §2.1, §4.1; Mathlib `Matrix.charpoly_units_conj`,
+`Matrix.charpoly_fromBlocks_zero₂₁`, `Matrix.charpoly_map`,
+`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.charpoly_mul_comm`,
+`Matrix.transpose_nonsing_inv`, `Matrix.spectrum_transpose`.
+
 **Checks.**
 - Scalar `A = 2`, `B = C = Cq = G = Rc = R = 1`: both Riccati equations read `P² − 4P − 1 = 0`, with
   `P = Pf = 2 + √5`; `K = −(1 + √5)/2`, `K_f = (1 + √5)/4`, and the characteristic polynomial of the
@@ -477,11 +496,6 @@ the same eigenvalues (`Matrix.spectrum_transpose`). This is the route of LinearQ
   `G = Cqᵀ`, `R = diag(1, 0)`, `Pf = P`) gives the same failure for `R`, with `A (1 − K_f C)` of
   eigenvalues `−3` and `0`.
 
-*Needs:* LinearQuadraticControl 2.1, 4.1; Mathlib `Matrix.charpoly_units_conj`,
-`Matrix.charpoly_fromBlocks_zero₂₁`, `Matrix.charpoly_map`,
-`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.charpoly_mul_comm`,
-`Matrix.transpose_nonsing_inv`, `Matrix.spectrum_transpose`.
-
 ### 3.2 The average optimal cost
 
 Prove `tendsto_lqgOptimalValue_div`: if moreover `S` and `P₀` are positive semidefinite, `(A, Cq)`
@@ -495,11 +509,13 @@ is the average cost of the process noise under full information and the second t
 estimation error (Le Ny, p. 64, where the limit is stated without proof).
 
 Route: for constant coefficients `valueMatrix S N k = (riccatiMap Aᵀ Bᵀ (Cqᵀ Cq) Rc)^[N − k] S` for
-`k ≤ N` and `predCov k = (riccatiMap A C (G Gᵀ) R)^[k] P₀`, by induction from the definitions.
+`k ≤ N` (LinearQuadraticControl 1.1), and `predCov k = (riccatiMap A C (G Gᵀ) R)^[k] P₀` by
+induction on `k` (`TauCeti.StateSpaceModel.predCov_succ`).
 By LinearQuadraticControl 4.3, `a_j = (riccatiMap Aᵀ Bᵀ (Cqᵀ Cq) Rc)^[j] S → P`; by the same
 theorem applied to `(Aᵀ, Cᵀ, Gᵀ, R, Pf)` as in 3.1, `b_k = (riccatiMap A C (G Gᵀ) R)^[k] P₀ → Pf`.
-All `a_j` and `b_k` are positive semidefinite (KalmanFiltering 1.3). The optimal value over `N`
-steps is `m₀ᵀ a_N m₀ + tr(a_N P₀) + Σ_{k<N} tr(a_{N−1−k} G Gᵀ) + Σ_{k<N} f(a_{N−1−k}, b_k)` with
+All `a_j` and `b_k` are positive semidefinite (`Matrix.PosSemidef.riccatiMap`). The optimal
+value over `N` steps is
+`m₀ᵀ a_N m₀ + tr(a_N P₀) + Σ_{k<N} tr(a_{N−1−k} G Gᵀ) + Σ_{k<N} f(a_{N−1−k}, b_k)` with
 `f(X, Y) = tr(K(X)ᵀ M(X) K(X) measurementUpdate C R Y)`; `f` is continuous at every pair of
 positive semidefinite matrices, where `Rc + Bᵀ X B` and `C Y Cᵀ + R` are positive definite
 (`continuousAt_matrix_inv`). The first two terms are bounded, so vanish after division by `N`; the
@@ -509,6 +525,10 @@ third, reindexed by `j = N − 1 − k`, is a Cesàro mean and tends to `tr(P G 
 sequences with their limits form compact sets of positive semidefinite matrices on which `f` is
 continuous; at most `2T` indices `k < N` have `k < T` or `N − 1 − k < T`, so the mean is within
 `ε + O(T/N)` of `f(P, Pf)`. (Proved here.)
+
+*Needs:* §2.2, §3.1; LinearQuadraticControl §1.1, §4.1, §4.3; Mathlib `continuousAt_matrix_inv`,
+`Filter.Tendsto.cesaro`; Tau Ceti `Matrix.PosSemidef.riccatiMap`,
+`TauCeti.StateSpaceModel.predCov_succ`.
 
 **Checks.**
 - Scalar `A = B = C = Cq = G = Rc = R = 1`: `P = Pf = φ = (1 + √5)/2`, `K = −1/φ`, `M = φ²`,
@@ -524,20 +544,16 @@ continuous; at most `2T` indices `k < N` have `k < T` or `N − 1 − k < T`, so
   the filtered ones are `−φ`, and the limit is `φ − φ = 0`, not `√5`. Likewise for `S`: with
   `S = −1/φ` the value matrices are constant, `K = φ`, and the limit is `−1/φ + 1/φ = 0`.
 - Positive definiteness of `Rc` cannot be dropped: in the example of 3.1,
-  `P₂ = [[33, −15], [−15, 9]]` is a second positive semidefinite solution. With `S = P₂` and `C = G = R = 1`, the
-  value matrices are constantly `P₂`, so the averages tend to at least `tr(P₂) = 42`, while the
-  right side with `P = [[1, 1], [1, 1]]` is `tr(P) + 16 (P⁺)₁₁ < 18`, because `Kᵀ M K = diag(16, 0)`
-  and `P⁺ = Pf (Pf + 1)⁻¹` has eigenvalues below `1`.
+  `P₂ = [[33, −15], [−15, 9]]` is a second positive semidefinite solution. With `S = P₂` and
+  `C = G = R = 1`, the value matrices are constantly `P₂`, so the averages tend to at least
+  `tr(P₂) = 42`, while the right side with `P = [[1, 1], [1, 1]]` is `tr(P) + 16 (P⁺)₁₁ < 18`,
+  because `Kᵀ M K = diag(16, 0)` and `P⁺ = Pf (Pf + 1)⁻¹` has eigenvalues below `1`.
 - Positive definiteness of `R` cannot be dropped: transpose that example, with `A` replaced by
   `[[−2, −2], [1, −1]]`, `C = [[0, −1], [0, 1]]`, `G = (1, 1)ᵀ`, `R = diag(1, 0)`, `Pf = P` and
   `P₀ = P₂`, both fixed points of the filter map, and take `B = Cq = Rc = 1` on the control side.
   The predicted covariances are constantly `P₂`, whose measurement update is `diag(8, 0)`, while
   that of `P` is `0`; since `Kᵀ M K` is positive definite there, the two limits differ by
   `8 (Kᵀ M K)₁₁ > 0`.
-
-*Needs:* 3.1 (its use of LinearQuadraticControl 4.1 for the transposed data);
-LinearQuadraticControl 4.3; KalmanFiltering 1.3; Mathlib `continuousAt_matrix_inv`,
-`Filter.Tendsto.cesaro`.
 
 ### Examples
 
@@ -547,9 +563,11 @@ two-dimensional example with a singular input weight.
 
 ### Dependencies
 
-LinearQuadraticControl 2.1, 4.1, 4.3; KalmanFiltering 1.3; Layer 2 (2.2, the definition of the
-optimal value); Mathlib `Matrix.charpoly_units_conj`, `Matrix.charpoly_fromBlocks_zero₂₁`,
-`Matrix.charpoly_map`, `Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.charpoly_mul_comm`,
+§§3.1–3.2 use §2.2 of this roadmap (the definition of the optimal value) and
+LinearQuadraticControl §1.1, §2.1, §4.1, §4.3; Tau Ceti `Matrix.PosSemidef.riccatiMap`,
+`TauCeti.StateSpaceModel.predCov_succ`; Mathlib `Matrix.charpoly_units_conj`,
+`Matrix.charpoly_fromBlocks_zero₂₁`, `Matrix.charpoly_map`,
+`Matrix.mem_spectrum_iff_isRoot_charpoly`, `Matrix.charpoly_mul_comm`,
 `Matrix.transpose_nonsing_inv`, `Matrix.spectrum_transpose`, `continuousAt_matrix_inv`,
 `Filter.Tendsto.cesaro`.
 
@@ -568,13 +586,15 @@ Stated by other roadmaps and not restated here:
 - KalmanFiltering owns the covariance recursion and its positivity and monotonicity (Layer 1), the
   state-space model, the filter and the Gaussian model (Layer 2), the conditional laws (Layer 3),
   the innovations and their independence (Layer 4), and the optimality of the filter as an
-  estimator (Layer 5); its definitions are copied verbatim and its theorems used as stated. It
-  lists known inputs and the duality with control as not treated there; this roadmap treats the
-  known inputs produced by a policy.
+  estimator (Layer 5). The pinned Tau Ceti library implements the definitions of its Layers 1
+  and 2 and proves the positivity of the covariances, which is used from there; KalmanFiltering's
+  innovation (4.1) is copied verbatim and its 3.1 is used as stated. KalmanFiltering lists known
+  inputs and the duality with control as not treated there; this roadmap treats the known inputs
+  produced by a policy.
 - LinearQuadraticControl owns the deterministic regulator (finite horizon, the cost-to-go matrices
   and gains, Layer 1), discrete-time stabilizability and detectability (Layer 2), value iteration
   and the algebraic Riccati equation (Layer 3), the stabilizing solution (Layer 4) and the
-  steady-state Kalman filter (Layer 5); its definitions are copied verbatim, and its theorems 4.1
+  steady-state Kalman filter (Layer 5); its definitions are copied verbatim, and its 1.1, 4.1
   and 4.3 are used as stated. It lists stochastic linear-quadratic control,
   linear-quadratic-Gaussian
   control, the separation principle, output feedback and observers as not treated there.
@@ -587,8 +607,10 @@ Already in the libraries and therefore not targets: conditional distributions an
 characterization by disintegration, conditional expectation as the mean of the conditional law,
 the measurability of multivariate Gaussian measures in their parameters, the characteristic
 polynomial of a block triangular matrix, its invariance under conjugation, and
-`charpoly (A B) = charpoly (B A)`, all in Mathlib. Nothing from the pinned Tau Ceti library is
-used; it has no controlled system, Riccati equation of control or observer.
+`charpoly (A B) = charpoly (B A)`, all in Mathlib; the state-space model, the Kalman filter, its
+covariance recursion with the positivity of the covariances, and the image of a Gaussian law under
+an affine map, in the pinned Tau Ceti library, which has no controlled system, regulator gain or
+observer.
 
 Not treated here: continuous-time LQG and the Kalman–Bucy filter; randomized or non-causal
 policies; correlated process and observation noise, and cross terms between state and input in the
@@ -629,8 +651,7 @@ observability and the Kalman decomposition. Nothing is taken from any of these.
   (over a field, the spectrum is the set of roots of the characteristic polynomial);
   `Matrix.spectrum_transpose`.
 - `Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean`: `Matrix.transpose_nonsing_inv`
-  (`(A⁻¹)ᵀ = (Aᵀ)⁻¹`). `Mathlib/LinearAlgebra/Matrix/PosDef.lean`: `Matrix.PosDef.isUnit`,
-  `Matrix.PosDef.add_posSemidef`, `Matrix.PosSemidef.conjTranspose_mul_mul_same`.
+  (`(A⁻¹)ᵀ = (Aᵀ)⁻¹`). `Mathlib/LinearAlgebra/Matrix/PosDef.lean`: `Matrix.PosDef.isUnit`.
 - `Mathlib/Topology/Instances/Matrix.lean`: `continuousAt_matrix_inv` (the inverse is continuous at
   a matrix with invertible determinant). `Mathlib/Analysis/Asymptotics/SpecificAsymptotics.lean`:
   `Filter.Tendsto.cesaro` (Cesàro means of a convergent real sequence converge to its limit).
@@ -660,17 +681,25 @@ observability and the Kalman decomposition. Nothing is taken from any of these.
 
 ### From Tau Ceti
 
-Nothing from Tau Ceti is used.
+- `TauCeti/LinearAlgebra/Matrix/Control/Riccati.lean`: `Matrix.innovationCov`,
+  `Matrix.kalmanGain`, `Matrix.measurementUpdate`, `Matrix.timeUpdate`, `Matrix.riccatiMap`
+  (definitions, as in the Conventions); `Matrix.PosSemidef.riccatiMap` (for `P`, `Q`, `R`
+  positive semidefinite, so is `riccatiMap A C Q R P`, for every `A` and `C`). Used in 3.2.
+- `TauCeti/Probability/KalmanFilter/Recursion.lean`: `TauCeti.StateSpaceModel` and its
+  `predCov`, `filtCov`, `predMean`, `filtMean` (definitions); `TauCeti.StateSpaceModel.predCov_succ`
+  (the predicted covariance at `k + 1` is the Riccati map of time `k` at `predCov M k`), used in
+  3.2; `TauCeti.StateSpaceModel.posSemidef_filtCov` (if `P₀`, every `Q j` with `j < k` and every
+  `R j` with `j ≤ k` are positive semidefinite, so is `filtCov M k`), used in 1.4 and 2.2.
+- `TauCeti/Probability/KalmanFilter/GaussianModel.lean`:
+  `TauCeti.StateSpaceModel.IsLinearGaussianModel`, `TauCeti.obsWindow` (definitions).
+- `TauCeti/Probability/Distributions/Gaussian/Affine.lean`:
+  `TauCeti.Probability.map_affine_multivariateGaussian` (for `S` positive semidefinite, the image of
+  `N(m, S)` under `x ↦ L x + c` is `N(L m + c, L S Lᵀ)`). Used in 1.4.
 
 ### From TauCetiRoadmap.KalmanFiltering
 
-- 1.1, 2.1–2.3, 4.1: the definitions listed in the Conventions, copied verbatim.
-- 1.2 `TauCetiRoadmap.KalmanFiltering.joseph_eq_measurementUpdate_add`: for `P` positive
-  semidefinite, `R` positive definite and every gain `K`, `(1 − K C) P (1 − K C)ᵀ + K R Kᵀ` is
-  the measurement update plus `(K − K*) S (K − K*)ᵀ`; at `K = K*` it shows that the measurement
-  update is positive semidefinite. Used in 2.2.
-- 1.3 `TauCetiRoadmap.KalmanFiltering.riccatiMap_posSemidef`: for `P`, `Q`, `R` positive
-  semidefinite, so is `riccatiMap A C Q R P`, for every `A` and `C`. Used in 2.2 and 3.2.
+- 4.1: `innovation`, copied verbatim. Its 1.1 and 2.1–2.3 define the objects that the pinned
+  Tau Ceti library implements, and 3.1 and 4.2 are read on those.
 - 3.1 `TauCetiRoadmap.KalmanFiltering.condDistrib_state_obsWindow`: in the Gaussian model with
   every `R k` positive definite, the conditional law of `x k` given `obsWindow y k` is almost
   everywhere `N(filtMean M t k, filtCov M k)`. Used in 1.4 and 2.2.
@@ -683,6 +712,10 @@ Nothing from Tau Ceti is used.
 
 - 1.1 and 2.1: `IsSchurStable`, `valueMatrix`, `lqrGain`, `IsSchurStabilizable`,
   `IsSchurDetectable`, copied verbatim.
+- 1.1 (the two bullets proved there): if `S` and every `Q k` and `R k` with `k < N` are positive
+  semidefinite, every `P(k)` is positive semidefinite, and if moreover every `R k` with `k < N` is
+  positive definite, so is every `R k + (B k)ᵀ P(k+1) (B k)` with `k < N`; for constant
+  coefficients, `P(k) = (riccatiMap Aᵀ Bᵀ Q R)^[N − k] S` for `k ≤ N`. Used in 2.2 and 3.2.
 - 4.1 `TauCetiRoadmap.LinearQuadraticControl.isSchurStable_add_mul_lqrGain`: if `R` is positive
   definite, `(A, C)` detectable and `P` a positive semidefinite solution of
   `riccatiMap Aᵀ Bᵀ (Cᵀ C) R P = P`, then `A + B lqrGain A B R P` is Schur stable. Used in 3.1,
