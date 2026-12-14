@@ -517,14 +517,15 @@ nonnegative on a dense subset of `ℝⁿ` is nonnegative on `ℝⁿ`; apply 4.2 
 its §1.1 between the forms of that section and the diagonal forms; `C_i` fields and the Tsen–Lang
 theorem, QuadraticFormInvariantsPartII §5.1 and §5.6; universality of isotropic forms,
 QuadraticFormInvariants Layer 1; Tau Ceti `TauCeti.pfisterForm` and the algebraic closedness of
-quadratic extensions of real closed fields; Mathlib `Algebra.trdeg`.
+quadratic extensions of real closed fields,
+`TauCeti.RealClosure.isAlgClosed_of_isQuadraticExtension`; Mathlib `Algebra.trdeg`.
 
 - **Pfister forms represent sums of squares**
   (`exists_sum_pfisterForm_mul_sq_eq_of_isSumSq`): let `R` be a real closed field and `F` an
   extension field of transcendence degree at most `n`. For all units `a₁, …, aₙ` of `F`, the
   `n`-fold Pfister form with the weights of `TauCeti.pfisterForm` represents every sum of squares
   of `F` (Bochnak–Coste–Roy, Theorem 6.4.17, p. 120, there for transcendence degree `n`;
-  Prasolov, Theorem 7.3.4, p. 275).
+  Prasolov, Theorem 7.3.4, p. 275, for `F = R(x₁, …, xₙ)`).
 - *Derived corollary* (Pfister's bound, `exists_eq_sum_sq_of_isSumSq_of_trdeg_le`): in such a
   field every sum of squares is a sum of `2ⁿ` squares. This is the case `a₁ = ⋯ = aₙ = −1`, in
   which every weight is `1` (`pfisterForm_neg_one`, proved API). `Suggested.lean` derives the
@@ -550,7 +551,8 @@ so `φ` represents every element of `F(i)` over `F(i)`. If `i ∈ F`, this says 
 6.4.15, pp. 118–119, which are steps of this route) show that `φ ⊗ ⟨1, −c⟩` is isotropic, and
 roundness gives the
 representation. That `R(i)` is algebraically closed is Tau Ceti's theorem on quadratic extensions of
-real closed fields (TauCeti/FieldTheory/RealClosure/QuadraticExtension.lean).
+real closed fields, `TauCeti.RealClosure.isAlgClosed_of_isQuadraticExtension`
+(TauCeti/FieldTheory/RealClosure/QuadraticExtension.lean).
 
 **Checks.**
 - `n = 0`: `F` is algebraic over `R`, so `F` is `R` or `R(i)`; the form is `⟨1⟩`, and every sum
@@ -572,7 +574,7 @@ isotropic forms, QuadraticFormInvariants Layer 1; 4.1 and 5.2 for the last corol
   Proposition 6.4.7, pp. 116–117, for the form `⟨1, …, 1⟩`).
 - **Cassels–Pfister lower bound** (`not_exists_one_add_sum_sq_eq_sum_sq`): over a semireal field
   `F`, `1 + x₁² + ⋯ + xₙ²` is not a sum of `n` squares in `F(x₁, …, xₙ)` (Bochnak–Coste–Roy,
-  Corollary 6.4.8 (i), p. 117; Prasolov, Theorem 7.1.6, p. 251).
+  Corollary 6.4.8 (i), p. 117; Prasolov, Theorem 7.1.6, p. 251, over `ℝ`).
 - **Growth of the Pythagoras number** (`pythagorasNumber_add_le`): for a semireal field `F`,
   `p(F) + n ≤ p(F(x₁, …, xₙ))` (Bochnak–Coste–Roy, Corollary 6.4.8 (ii), p. 117).
 - *Corollary* (Bochnak–Coste–Roy, Theorem 6.4.18 for affine space, and Corollary 6.4.19,
@@ -776,7 +778,8 @@ forms, apply 7.2, and rehomogenize; the degrees are forced.
 
 ### 7.4 The linear step
 
-*Needs:* no other section and no supplier roadmap; Mathlib's linear algebra of forms.
+*Needs:* no other section and no supplier roadmap; Mathlib's linear algebra of forms and Hilbert's
+Nullstellensatz `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`.
 
 - **Nets of conics without base points** (`exists_sum_mul_eq_of_isHomogeneous`): let `k` be a
   field, `K` an algebraically closed extension, and `q₀, q₁, q₂` ternary quadratic forms over `k`
@@ -785,13 +788,19 @@ forms, apply 7.2, and rehomogenize; the degrees are forced.
   7.1.10, pp. 256–258).
 
 *Proof route.* The map `(p₀, p₁, p₂) ↦ ∑ qᵢpᵢ` is linear from an `18`-dimensional space to a
-`15`-dimensional one. Its kernel has dimension `3`: over `K`, a relation `∑ qᵢpᵢ = 0` among forms
-without a common zero forces `(p₀, p₁, p₂)` to be a combination of `(q₁, −q₀, 0)`,
-`(q₂, 0, −q₀)`, `(0, q₂, −q₁)` (Prasolov, pp. 256–258, over `ℂ` and for forms in general
-position). In general: three forms in three variables without a common nonzero zero form a
-regular sequence, so the quotient of the polynomial ring by them has Hilbert series
-`(1 − t²)³ / (1 − t)³ = (1 + t)³`, whose part of degree `4` is `0`. Surjectivity over `K`
-descends to `k` because the map is defined over `k`.
+`15`-dimensional one, so it is onto exactly when its kernel has dimension `3`. Its kernel over `K`
+contains `(q₁, −q₀, 0)`, `(q₂, 0, −q₀)`, `(0, q₂, −q₁)`, which are independent because no two of
+the `qᵢ` are proportional. Every relation `∑ qᵢpᵢ = 0` over `K` is a combination of these three
+(Prasolov, pp. 256–258, over `ℂ`); this is the statement that `q₀, q₁, q₂` form a regular
+sequence, so that the quotient of the polynomial ring by them has Hilbert series
+`(1 − t²)³ / (1 − t)³ = (1 + t)³`, whose part of degree `4` is `0`. No library declaration gives
+it, and it is proved within 7.4 from the Nullstellensatz, by Prasolov's argument: a power of a
+linear form `ℓ` lies in the ideal `(q₀, q₁, q₂)`, and descent on the exponent, restricting to the
+line `ℓ = 0`, puts `p₂` in `(q₀, q₁)`. Prasolov takes `ℓ = x`; in general `ℓ` is chosen so that
+`q₀` and `q₁` have no common zero on `ℓ = 0`, which is possible because `q₀` and `q₁` have no
+common factor (a common factor would vanish at a point of `q₂ = 0` in the projective plane over
+`K`), hence finitely many common projective zeros. Surjectivity over `K` descends to `k` because
+the map is defined over `k`.
 
 **Checks.**
 - `q = (x², y², z²)`: the map has rank `15`.
@@ -1020,6 +1029,9 @@ preserves the order.
 - `MvPolynomial.isNoetherianRing`: Hilbert's basis theorem (3.3).
 - `MvPolynomial.zeroLocus`, `MvPolynomial.vanishingIdeal`
   (Mathlib/RingTheory/Nullstellensatz.lean): zero sets and vanishing ideals (3.3).
+- `MvPolynomial.vanishingIdeal_zeroLocus_eq_radical` (Mathlib/RingTheory/Nullstellensatz.lean):
+  Hilbert's Nullstellensatz, with zeros in an algebraically closed extension, in finitely many
+  variables (7.4).
 - `MvPolynomial.funext_set` (Mathlib/Algebra/MvPolynomial/Funext.lean): a polynomial over a
   domain that vanishes on a product of infinite sets is zero (4.1).
 - `Algebra.trdeg`: transcendence degree (5.2).
@@ -1059,8 +1071,9 @@ preserves the order.
   algebraic closure in a real closed field is real closed (4.2).
 - `RingHom.strictMono_of_isRealClosed` (TauCeti/FieldTheory/RealClosure/Hom.lean): ring
   homomorphisms out of a real closed field preserve the order (2.1, 4.2).
-- Quadratic extensions of real closed fields are algebraically closed
-  (TauCeti/FieldTheory/RealClosure/QuadraticExtension.lean) (5.2).
+- `TauCeti.RealClosure.isAlgClosed_of_isQuadraticExtension`
+  (TauCeti/FieldTheory/RealClosure/QuadraticExtension.lean): quadratic extensions of real closed
+  fields are algebraically closed (5.2).
 - `Polynomial.natDegree_le_two_of_irreducible`
   (TauCeti/FieldTheory/RealClosure/AlgebraicClosed.lean): an irreducible polynomial over a real
   closed field has degree at most `2` (7.1).

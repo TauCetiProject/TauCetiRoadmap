@@ -544,9 +544,11 @@ theorem pythagorasNumber_le_iff {F : Type*} [CommRing F] {n : ℕ} :
 variable {R : Type*} [Field R] [IsRealClosed R] {F : Type*} [Field F] [Algebra R F] {n : ℕ}
 
 /-- 5.2 Pfister's theorem on Pfister forms (Bochnak–Coste–Roy, Theorem 6.4.17, p. 120; Prasolov,
-Theorem 7.3.4, p. 275): over a field of transcendence degree at most `n` (Mathlib's
-`Algebra.trdeg`) over a real closed field, every `n`-fold Pfister form represents every sum of
-squares. -/
+Theorem 7.3.4, p. 275, for `F = R(x₁, …, xₙ)`): over a field of transcendence degree at most `n`
+(Mathlib's `Algebra.trdeg`) over a real closed field, every `n`-fold Pfister form represents every
+sum of squares. The route uses Tau Ceti's
+`TauCeti.RealClosure.isAlgClosed_of_isQuadraticExtension`
+(TauCeti/FieldTheory/RealClosure/QuadraticExtension.lean) for `R(i)`. -/
 theorem exists_sum_pfisterForm_mul_sq_eq_of_isSumSq (hF : Algebra.trdeg R F ≤ n)
     (a : Fin n → Fˣ) {b : F} (hb : IsSumSq b) :
     ∃ v : Fin (2 ^ n) → F, ∑ i, (TauCeti.pfisterForm a i : F) * v i ^ 2 = b := by
@@ -583,8 +585,8 @@ theorem exists_X_sq_add_C_eq_sum_sq_iff {F : Type*} [Field F] (hF : (2 : F) ≠ 
   sorry
 
 /-- 5.3 The Cassels–Pfister lower bound (Bochnak–Coste–Roy, Corollary 6.4.8 (i), p. 117;
-Prasolov, Theorem 7.1.6, p. 251): over a real field `F`, `1 + x₁² + ⋯ + xₙ²` is not a sum of `n`
-squares in `F(x₁, …, xₙ)`. -/
+Prasolov, Theorem 7.1.6, p. 251, over `ℝ`): over a real field `F`, `1 + x₁² + ⋯ + xₙ²` is not a
+sum of `n` squares in `F(x₁, …, xₙ)`. -/
 theorem not_exists_one_add_sum_sq_eq_sum_sq (F : Type*) [Field F] [IsSemireal F] (n : ℕ) :
     ¬ ∃ v : Fin n → FractionRing (MvPolynomial (Fin n) F),
       algebraMap (MvPolynomial (Fin n) F) (FractionRing (MvPolynomial (Fin n) F))
@@ -675,6 +677,9 @@ theorem exists_eq_sum_three_sq_of_eval_eq_zero {f : MvPolynomial (Fin 3) R}
 end Quartic
 
 section QuadricNet
+
+-- Route tool of 7.4: Hilbert's Nullstellensatz.
+#check @MvPolynomial.vanishingIdeal_zeroLocus_eq_radical
 
 /-- 7.4 The linear step of Hilbert's argument (Prasolov, proof of Lemma 7.1.10, pp. 256–258): if
 three ternary quadratic forms over `k` have no common nonzero zero over an algebraically closed
