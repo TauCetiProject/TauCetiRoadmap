@@ -2411,20 +2411,29 @@ every `p`, the transition maps of §R07.1.7 give `e^λ_n(j_n x′, j_n y′) = e
 `j_n x′` locally for the fppf topology (§R07.1.5); so for `p = 2`,
 `e^λ_n(x, x) = e^λ_{n+1}(x′, x′)² = 1`.
 
-For quasi-polarised `(G, λ_G)` and `(H, λ_H)` and a locally constant `c : S → ℚ_p^×`, a
-quasi-isogeny `ρ : G → H` **respects the quasi-polarisations with multiplier `c`** if
-`ρ^D ∘ λ_H ∘ ρ = c·λ_G`. Multiplier `1` is exact preservation, and a multiplier with values in
-`ℤ_p^×` is preservation up to a unit. For a ring `O` with an involution `a ↦ a*` and a ring
-homomorphism `i : O → End_S(G)`, `λ` is **`O`-compatible** if `λ ∘ i(a) = i(a*)^D ∘ λ` for every
-`a ∈ O`.
+A **multiplier** is a function `c : |S| → ℚ_p^×` on the underlying space of `S`, continuous for
+the Zariski topology of `|S|` and the `p`-adic topology of `ℚ_p^×`. As `v_p ∘ c` is locally
+constant, locally on `S` it is `c = p^v·u` with `v ∈ ℤ` and `u : |S| → ℤ_p^×` continuous, and `u`
+acts on every level `G_n` through its reduction modulo `p^n`, a locally constant function
+`S → (ℤ/p^n)^×`; so `c` acts on every `Hom⁰_S(G, H)`, commuting with composition and with
+duality, `(c·f)^D = c·f^D`. The multipliers are the units of `End⁰_S(μ_{p^∞})`, since
+`End_S(μ_{p^∞}) = lim_n Γ(S, ℤ/p^n)` consists of the continuous functions `|S| → ℤ_p`. When the
+connected components of `S` are open, for instance when `S` is locally noetherian, they are the
+locally constant functions `S → ℚ_p^×`.
+
+For quasi-polarised `(G, λ_G)` and `(H, λ_H)` and a multiplier `c`, a quasi-isogeny `ρ : G → H`
+**respects the quasi-polarisations with multiplier `c`** if `ρ^D ∘ λ_H ∘ ρ = c·λ_G`. Multiplier
+`1` is exact preservation, and a multiplier with values in `ℤ_p^×` is preservation up to a unit.
+For a ring `O` with an involution `a ↦ a*` and a ring homomorphism `i : O → End_S(G)`, `λ` is
+**`O`-compatible** if `λ ∘ i(a) = i(a*)^D ∘ λ` for every `a ∈ O`.
 
 The **Rosati involution** of `λ` is `a ↦ a^† = λ^{−1} ∘ a^D ∘ λ` on `End⁰_S(G)`, with `a^D` the
 dual of §R07.1.42 and `λ^{−1}` the inverse quasi-isogeny. For quasi-polarised `(G₀, λ₀)` and
 `(G, λ)` the **adjoint** of `x ∈ Hom⁰_S(G₀, G)` is `x^† = λ₀^{−1} ∘ x^D ∘ λ ∈ Hom⁰_S(G, G₀)`. Prove:
 
 - `†` is a `ℚ_p`-linear anti-involution of `End⁰_S(G)` fixing the scalars `ℚ_p`:
-  `(ab)^† = b^†a^†` and `a^{††} = a`. It does not change when `λ` is replaced by `cλ` for a locally
-  constant `c : S → ℚ_p^×`.
+  `(ab)^† = b^†a^†` and `a^{††} = a`. It does not change when `λ` is replaced by `cλ` for a
+  multiplier `c`.
 - `λ` is `O`-compatible exactly when `i(a)^† = i(a*)` for every `a ∈ O`.
 - On `Hom⁰_S(G₀, G)` the pairing `(x, y) ↦ x^† ∘ y ∈ End⁰_S(G₀)` is `ℚ_p`-bilinear and hermitian
   for the Rosati involution of `λ₀`: `(x^† ∘ y)^† = y^† ∘ x`, `x^† ∘ (y ∘ a) = (x^† ∘ y) ∘ a` and
@@ -2447,12 +2456,13 @@ The definitions of quasi-polarisation, polarisation, principal quasi-polarisatio
 `p`-divisible group, multiplier, `O`-compatibility, Rosati involution and adjoint, and the first
 three statements of the list above, use of Cartier duality only that it is a contravariant functor
 `X ↦ X^D` on `p`-divisible groups over the open subschemes of `S`, compatible with restriction and
-`ℤ_p`-linear on `Hom` groups, with a natural isomorphism `κ_X : X ≅ X^{DD}` satisfying
-`(κ_X)^D ∘ κ_{X^D} = id_{X^D}`; the base-change statement uses in addition that the duality and `κ`
-commute with base change along every `T → S`. Make them, with the same properties, for every such
-duality on a class of `p`-divisible groups with extra structure that is stable under it (and, for
-the base-change statement, under base change), the morphisms being the homomorphisms respecting
-the extra structure. The pairings `e^λ_n`, the
+`ℤ_p`-linear on `Hom` groups (for multipliers that are not locally constant, also linear for the
+action of the continuous functions `|S| → ℤ_p`), with a natural isomorphism `κ_X : X ≅ X^{DD}`
+satisfying `(κ_X)^D ∘ κ_{X^D} = id_{X^D}`; the base-change statement uses in addition that the
+duality and `κ` commute with base change along every `T → S`. Make them, with the same
+properties, for every such duality on a class of `p`-divisible groups with extra structure that is
+stable under it (and, for the base-change statement, under base change), the morphisms being the
+homomorphisms respecting the extra structure. The pairings `e^λ_n`, the
 alternating property and the truncated groups use the Cartier pairing and belong to Cartier
 duality only.
 
@@ -2461,8 +2471,15 @@ with its biduality, is such a duality on these modules with their `O`-action (PE
 §0.1). For it these definitions give the relative quasi-polarisations `λ : X → X^∨` with
 `λ^∨ = −λ`, of which the isogenies are the polarisations of that section and the isomorphisms its
 principal polarisations, the multipliers of `O`-linear quasi-isogenies between them, and their
-Rosati involutions and adjoints on `O`-linear quasi-homomorphisms. For abelian schemes with their
-dual abelian schemes the Rosati involutions and polarised adjoints are
+Rosati involutions and adjoints on `O`-linear quasi-homomorphisms. As this duality is `O`-linear on
+`Hom` groups, its multipliers may also be locally constant functions `c : S → K^×`, `K` the
+fraction field of `O`, acting through the `O`-action extended to `ι : K → End⁰_S(X)` (for a
+uniformizer `π`, `ι(π)` is invertible in `End⁰_S(X)`, a power of `π` being `p` times a unit of
+`O`) by `c·λ = λ ∘ ι(c)`.
+Then `λ ∘ ι(c)` is again a relative quasi-polarisation, `λ` being `O`-linear; a multiplier with
+values in `O^×` is preservation up to a unit of `O`; and the statements above hold for these
+multipliers on `O`-linear quasi-homomorphisms, with `c` read as `ι(c)`. For abelian schemes with
+their dual abelian schemes the Rosati involutions and polarised adjoints are
 AbelianSchemesAndArithmeticModuli §A6.43.
 
 *Construction.* Anti-multiplicativity is the contravariance of duality, and `a^{††} = a` follows from
@@ -2494,6 +2511,13 @@ Cartier dual); TauCetiRoadmap.ModularCurves Layer 0.2 (the Cartier pairing).
   `λ` is `(a, b)^† = (b, a)`; so `λ` is `O`-compatible for `O = ℤ_p × ℤ_p` with the involution
   exchanging the factors, and `(a, b)` respects `λ` with multiplier `ab`. At level `1` this is the
   standard alternating pairing of the Check of §R07.2.23 for `g = 1`.
+- Multipliers need not be locally constant. For a field `k` let `S = Spec A`, `A` the ring of
+  locally constant functions `ℤ_p → k`, the union of its subrings `k^{ℤ/p^m}` of functions
+  factoring through `ℤ/p^m`; so `|S| = lim_m ℤ/p^m = ℤ_p`, whose connected components, its points,
+  are not open. The function `c(x) = 1 + p·x` is a multiplier that is not locally constant, acting
+  on `G_n` through `x ↦ (1 + p·x) mod p^n`, which factors through `ℤ/p^{n−1}`. With `G` and `λ` as
+  in the previous Check, over `S`, the automorphism `ρ = (c, 1)`, acting by `ζ ↦ ζ^c` on
+  `μ_{p^n}`, has `e^λ_n(ρx, ρy) = e^λ_n(x, y)^c`, so it respects `λ` with multiplier `c`.
 - Over a connected base of characteristic `p`, neither `μ_{p^∞}` nor `μ_{p^∞}^2` has a
   quasi-polarisation: their Cartier duals are étale and `Hom(μ_{p^∞}, ℚ_p/ℤ_p) = 0` (§R07.1.6), so
   `Hom⁰(G, G^D) = 0`. Even height does not suffice.
@@ -4391,7 +4415,8 @@ comparison); §R07.2.5; Mathlib `WittVector`.
 
 ### R07.2.30 Crystalline Tate tensors
 
-Define `IsCrystallineTateTensor` and `CrystallineTateTensor.IsOfType`. Let `S` be a scheme of
+Define `IsCrystallineTateTensor`, `CrystallineTateTensor.IsOfType` and
+`CrystallineTateTensor.HasHodgeFiltrationOfType`. Let `S` be a scheme of
 characteristic `p` with absolute Frobenius `σ`, `G` a `p`-divisible group of height `h` over `S`, and
 `D = D(G)` its contravariant crystalline Dieudonné crystal (AbelianSchemesAndArithmeticModuli
 §A4.CR.7.2), finite locally free of rank `h`, with `F : σ^*D → D`, `V : D → σ^*D`, `F ∘ V = p`,
@@ -4405,8 +4430,9 @@ Frobenius of `D^∨` being `(F^{−1})^∨ = p^{−1}·V^∨`. Filter `D_S` by `
 tensor filtration `Fil^i(M ⊗ N) = Σ_{a+b=i} Fil^a M ⊗ Fil^b N`. A **crystalline Tate tensor** of `G`
 in `D^⊗` is a morphism of crystals `t = (t_j)_j : 𝟙 → D^⊗` such that
 
-- (Frobenius invariance) for every `j` there is an `N` with `p^N·(Φ_j(σ^*t_j) − p^{n_j}·t_j) = 0`,
-  using `σ^*𝟙 = 𝟙`; equivalently, `p^{−n_j}·Φ_j(σ^*t_j) = t_j` after tensoring `Hom` groups of
+- (Frobenius invariance) for every `j`, locally on `S` there is an `N` with
+  `p^N·(Φ_j(σ^*t_j) − p^{n_j}·t_j) = 0`, using `σ^*𝟙 = 𝟙`; over a quasi-compact `S` one `N` then
+  serves on all of `S`, and this says `p^{−n_j}·Φ_j(σ^*t_j) = t_j` after tensoring `Hom` groups of
   crystals with `ℚ`;
 - (Hodge filtration) its evaluation `t_S ∈ Γ(S, D^⊗_S)` lies in `Fil⁰`.
 
@@ -4420,8 +4446,9 @@ Tate tensor of `G̃` if moreover `t_{S̃} ∈ Fil⁰(D^⊗_{S̃})` for the filtr
 For a free `ℤ_p`-module `Λ` of rank `h` and a finite family `(s_α)_{α∈A}` of tensors in the same
 constructions on `Λ` and `Λ^∨`, let `𝒢 ⊆ GL(Λ)` be the closed subgroup scheme over `ℤ_p` fixing
 every `s_α`. A family `(t_α)_{α∈A}` of crystalline Tate tensors is **of type** `(Λ, (s_α))` if, for
-every object `T` of the base-compatible site of §A4.CR.7.2, there are, locally on `T` for the fppf
-topology, `O_T`-linear isomorphisms `D_T ≅ Λ ⊗_{ℤ_p} O_T` carrying every `t_{α,T}` to `s_α ⊗ 1`;
+every object `(U, T)` of the big base-compatible crystalline site of `S` (§A4.CR.7.2), `U` being
+any `S`-scheme and not only an open of `S`, there are, locally on `T` for the fppf topology,
+`O_T`-linear isomorphisms `D_T ≅ Λ ⊗_{ℤ_p} O_T` carrying every `t_{α,T}` to `s_α ⊗ 1`;
 equivalently, these isomorphisms form a `𝒢`-torsor on the big fppf site of `T`
 (SchemeAndStackFoundations §2.3). Prove: the crystalline Tate tensors in a fixed `D^⊗` form a
 `ℤ_p`-submodule, and tensor products of crystalline Tate tensors are crystalline Tate tensors; for
@@ -4432,15 +4459,36 @@ morphism `S′ → S` carries crystalline Tate tensors to crystalline Tate tenso
 `D(G_x)_{W(k)} ≅ Λ ⊗_{ℤ_p} W(k)` carrying every `t_{α,x}` to `s_α ⊗ 1`, and `𝒢(W(k))` acts simply
 transitively on these isomorphisms.
 
-A prescribed reductive stabilizer is a condition on `(Λ, (s_α))`: for instance that `𝒢` be the
-group `GSpin(L)` of a self-dual quadratic `ℤ_p`-lattice `L`, acting on its Clifford algebra
-`Λ = C(L)`.
+A prescribed reductive stabilizer is a condition on `(Λ, (s_α))`. For instance, let `L` be a
+self-dual quadratic `ℤ_p`-lattice, `C(L)` its Clifford algebra, `GSpin(L) ⊆ C(L)^×` acting on
+`C(L)` by left multiplication, and `(s′_α)` tensors in the constructions on `C(L)` and `C(L)^∨`
+whose stabilizer in `GL(C(L))` is `GSpin(L)`. For the contravariant `D`, put
+`Λ = C(L)^∨ = Hom_{ℤ_p}(C(L), ℤ_p)`, so that `Λ^∨ = C(L)` and
+`Λ^{⊗n} ⊗ (Λ^∨)^{⊗m} = C(L)^{⊗m} ⊗ (C(L)^∨)^{⊗n}`, and let `s_α` be `s′_α` read there. Then `𝒢`
+is `GSpin(L)` acting on `Λ` contragrediently, `(g·ξ)(c) = ξ(g^{−1}c)`, and a family of type
+`(Λ, (s_α))` makes `D` locally `C(L)^∨ ⊗_{ℤ_p} O_T`, so that it is the dual crystal `D^∨` that is
+locally `C(L) ⊗_{ℤ_p} O_T`, with `GSpin(L)` acting by left multiplication. Taking `Λ = C(L)` with
+left multiplication instead would impose on `D` the condition that this type imposes on `D^∨`.
+
+Let `R` be a `ℤ_p`-algebra, `S ⊆ S̃` and `G̃` a thickening and a lift as above with `S̃` an
+`R`-scheme, and `μ : 𝔾_{m,R} → 𝒢_R` a cocharacter whose weights on `Λ_R = Λ ⊗_{ℤ_p} R` lie in
+`{0, 1}`: through `𝒢 ⊆ GL(Λ)`, `μ` makes `Λ_R` a comodule over `R[t, t^{−1}]`, the group algebra
+of `ℤ`, and its weight decomposition (Tau Ceti `TauCeti.Comodule.isInternal_weightSpace`) is
+required to be `Λ_R = Λ_{R,0} ⊕ Λ_{R,1}`, `μ(a)` acting on `Λ_{R,i}` by `a^i`. The filtration
+that `μ` defines on `Λ_R` is `Fil¹ = Λ_{R,1} ⊆ Fil⁰ = Λ_R`. A family `(t_α)_{α∈A}` of type
+`(Λ, (s_α))` has **Hodge filtration of type `μ`** on `G̃` if, locally on `S̃` for the fppf
+topology, there are `O_{S̃}`-linear isomorphisms `D_{S̃} ≅ Λ_R ⊗_R O_{S̃}` carrying every
+`t_{α,S̃}` to `s_α ⊗ 1` and `ω_{G̃}` onto `Λ_{R,1} ⊗_R O_{S̃}`: they carry the Hodge filtration
+`ω_{G̃} ⊆ D_{S̃}` of the evaluation of `D` on `S ⊆ S̃` to the filtration defined by `μ`. As `𝒢(R)`
+fixes every `s_α`, the property depends only on the `𝒢(R)`-conjugacy class of `μ`.
 
 *Construction.* The crystal, `F`, `V`, the Witt evaluation and the Hodge filtrations are those of
 AbelianSchemesAndArithmeticModuli §A4.CR.7.2; tensor products, duals and pullbacks of crystals and
 of their evaluations are those of CrystallineCohomology §CR.1.2, whose isogeny category is `Hom` of
 crystals tensored with `ℚ`. Pullback compatibility follows from the base change of the crystal, of
-`F` and `V` and of the Hodge filtration. For `t ∈ D ⊗ D^∨ = End(D)`, `Φ(σ^*t) = F ∘ σ^*t ∘ V`; for
+`F` and `V` and of the Hodge filtration; for the type, an object of the big site of `S′` is,
+through `S′ → S`, an object of the big site of `S`, on which the pulled-back crystal and tensors
+have the same evaluations. For `t ∈ D ⊗ D^∨ = End(D)`, `Φ(σ^*t) = F ∘ σ^*t ∘ V`; for
 `t = D(a)` this is `D(a) ∘ F ∘ V = p·D(a)`, and `D(a)` preserves `ω_G`. The identification of
 `D(G̃)_{S̃}` with `D_{S̃}` is the crystal property of `D(G̃)` for the morphism from `(S, S̃)` to the
 trivial thickening `(S̃, S̃)`, with the base change of `D` along `S → S̃`. At a point `x` with `k`
@@ -4449,10 +4497,11 @@ isomorphisms over the Witt thickening `W_n(k)` of `k` form a `𝒢`-torsor, smoo
 when `𝒢` is smooth; it has a point over `k`, and points over `W_{n−1}(k)` lift to `W_n(k)`, so a
 compatible system of points gives the isomorphism over `W(k) = lim_n W_n(k)`.
 
-*Needs:* §R07.1.6; AbelianSchemesAndArithmeticModuli §A4.CR.7.2 (the contravariant crystal with
-`F` and `V`, its Witt evaluation, the Hodge filtration and Grothendieck–Messing deformation theory);
-CrystallineCohomology §CR.1.2 (tensor products and duals of crystals, `F`-crystals and their
-isogeny category); SchemeAndStackFoundations §2.3 (torsors).
+*Needs:* §R07.1.6; §R07.1.44; AbelianSchemesAndArithmeticModuli §A4.CR.7.2 (the contravariant
+crystal with `F` and `V`, its Witt evaluation, the Hodge filtration and Grothendieck–Messing
+deformation theory); CrystallineCohomology §CR.1.2 (tensor products and duals of crystals,
+`F`-crystals and their isogeny category); SchemeAndStackFoundations §2.3 (torsors); Tau Ceti
+`TauCeti.Comodule.isInternal_weightSpace`.
 
 **Checks.**
 
@@ -4482,6 +4531,21 @@ isogeny category); SchemeAndStackFoundations §2.3 (torsors).
   where `u` is a square. So asking for an isomorphism over `W(k)` at every perfect point
   `Spec k → S` is a different condition: it fails at `Spec 𝔽_p` and holds after the étale extension
   to `𝔽_{p²}`, so it is not étale-local.
+- With no tensors (`A` empty), `𝒢 = GL(Λ)` and the empty family is of type `(Λ, ∅)`, every `D_T`
+  being finite locally free of rank `h`. Let `R = ℤ_p` and `μ` have weight `1` on a direct summand
+  of rank `r` of `Λ` and weight `0` on a complement. Then the empty family has Hodge filtration of
+  type `μ` on `G̃` exactly when `G̃` has dimension `r` at every point of `S̃`: `ω_{G̃}` is a locally
+  direct summand of `D_{S̃}` of rank `dim G̃` (the Hodge sequence of §A4.CR.7.2, with §R07.1.44),
+  Zariski-locally it and a complement are free, and an fppf covering is surjective. So `μ_{p^∞}`
+  (`h = 1`, `ω_{G̃} = D_{S̃}`) has Hodge filtration of type `μ(a) = a` and not of the trivial type,
+  and `ℚ_p/ℤ_p` the reverse; matching `ω_{G̃}` with the weight-`0` part would exchange them.
+- A family with Hodge filtration of type `μ` on `G̃` consists of crystalline Tate tensors of `G̃`.
+  As `μ` factors through `𝒢`, every `s_α ⊗ 1` has weight `0`. The weights of `Λ_R^∨` are `0` and
+  `−1`, its weight-`0` part being `Fil⁰(Λ_R^∨) = (Λ_R/Λ_{R,1})^∨`, so on every summand
+  `Λ_R^{⊗m} ⊗ (Λ_R^∨)^{⊗n}` the tensor filtration has as `Fil^i` the sum of the weight spaces of
+  weight at least `i`, and `s_α ⊗ 1 ∈ Fil⁰`. The isomorphisms carry the filtration of `D^⊗_{S̃}`
+  induced by `ω_{G̃}` to this one, so `t_{α,S̃} ∈ Fil⁰(D^⊗_{S̃})` fppf-locally, hence on `S̃`, the
+  quotient by `Fil⁰` being locally free.
 
 ### Examples
 
@@ -4499,7 +4563,7 @@ CrystallineCohomology §§CR.1.2–CR.1.3, CR.4.7, CR.7.1 and CR.7.3;
 AbelianSchemesAndArithmeticModuli §§A4.5a and A4.CR.7.2; AdicSpacesPartIII R2.9;
 SchemeAndStackFoundations §§0.14, 2.3 and 4.8; Mathlib `WittVector` with
 Frobenius, Verschiebung, `WittVector.Isocrystal` and `isocrystal_classification`; Tau Ceti Cartier
-duality.
+duality and the weight decomposition `TauCeti.Comodule.isInternal_weightSpace`.
 
 ## Layer R07.3: Filtered modules and Fontaine–Laffaille theory
 
@@ -9510,8 +9574,8 @@ the integral consequences of the imported Dieudonné–Manin classification and 
 classification, `α_p`-filtrations,
 Frobenius-fixed Witt vectors and the descent of characteristic polynomials, the covariant module and
 the dictionary between conventions, the Hasse invariant and Hasse–Witt duality of a `BT₁`,
-smoothness of the stacks of `BT_n`, universal covers, crystalline Tate tensors and their types,
-and Dieudonné theory over smooth bases (de
+smoothness of the stacks of `BT_n`, universal covers, crystalline Tate tensors, their types and
+Hodge filtrations of a given type, and Dieudonné theory over smooth bases (de
 Jong), over `f`-semiperfect rings (Scholze–Weinstein) and over perfect valuation rings (Berthelot).
 The filtered `(φ, N)`-modules, weak admissibility and semistable equivalence of
 PadicLocalLanglandsForGL2Qp §0.2 are consumed, not rebuilt: R07.3.1–R07.3.3 fix notation on that
@@ -9748,6 +9812,11 @@ laws) with `FormalGroup.IsComm`.
   `Module.Flat.of_faithfullyFlat_of_flat` (`RingTheory/Flat/Tower.lean`: an `R`-algebra `B` with a
   faithfully flat `B`-module that is flat over `R` is flat over `R`), §R07.1.42 applies it to the
   kernels of a homomorphism with an inverse up to `p^N`.
+- **Weight decomposition, at the repository's pin `f98bd9c`.**
+  `TauCeti.Comodule.isInternal_weightSpace`
+  (`Algebra/Coalgebra/Comodule/MonoidAlgebra/Basic.lean`: a comodule over the monoid algebra `R[M]`
+  of a commutative semiring `R` is the internal direct sum of its weight submodules); for
+  `R[t, t^{−1}]`, the group algebra of `ℤ`, it gives the weights of a cocharacter in §R07.2.30.
 - **Smooth representations of `GL₂(F)`, at the repository's pin `f98bd9c`.** `TauCeti.iwahoriOne`
   (the subgroup of `GL_m(R)`, for a local ring `R`, of the matrices that are upper unitriangular
   modulo the maximal ideal;

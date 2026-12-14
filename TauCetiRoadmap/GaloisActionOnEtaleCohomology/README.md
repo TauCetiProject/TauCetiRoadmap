@@ -308,7 +308,7 @@ Let `X` be a rigid `K`-space, `ℓ` a prime and `j ∈ ℤ`, with `j = 0` if `�
 - the naive group `H^i(X_C, ℤ_ℓ(j)) := lim_n H^i(X_C, ℤ/ℓ^n(j))`, with the inverse-limit topology of the discrete groups `H^i(X_C, ℤ/ℓ^n(j))`, the `ℤ_ℓ`-module structure through the quotients `ℤ/ℓ^n`, and the action `lim_n ρ`;
 - the continuous group `H^i_cont(X_C, ℤ_ℓ(j)) := H^i(X_C, Rlim_n (T_j)_C) = H^i(Rlim_n RΓ(X_C, ℤ/ℓ^n(j)))` (EnhancedDerivedSheaves §0.3 `ClassicalDerived.inverseLimits`; derived global sections commute with derived limits), with the action `(σ_X)^♮` of §1.1 applied to `Rlim_n (T_j)_C` and the isomorphisms `σ_X^{-1} Rlim_n (T_j)_C ≅ Rlim_n σ_X^{-1}(T_j)_C ≅ Rlim_n (T_j)_C` (`σ_X^{-1}` is an equivalence of topoi, so commutes with derived limits; the second map is `Rlim` of the levelwise `c_σ`).
 
-The continuous group is `H^i_cont(X_C, ℤ_ℓ(j))` of ClassicalAdicEtaleCohomology §1.11 for the rigid space `X_C`.
+The continuous group is `H^i_cont(X_C, ℤ_ℓ(j))` of ClassicalAdicEtaleCohomology §1.11 for the rigid space `X_C`. For quasi-compact `X_C` and vanishing Milnor term the identification `H^i_cont(X_C, ℤ_ℓ(j)) = H^i(X_C, ℤ_ℓ(j))` is a homeomorphism for the topology of ClassicalAdicEtaleCohomology §1.11 (ii); for `X_C` not quasi-compact that topology, formed through the quasi-compact opens, is coarser than the inverse-limit topology used here (for `X = ⊔_m Spa(K, 𝒪_K)` it is the product topology of `∏_m ℤ_ℓ`).
 
 Prove the following.
 

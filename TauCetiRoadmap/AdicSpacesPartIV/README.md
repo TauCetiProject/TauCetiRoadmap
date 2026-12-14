@@ -6338,17 +6338,28 @@ finite type over `O_K/π^m`, the special fibre is `𝔛_k := 𝔛_1`, and the co
 scheme glued from the `Spf Â` of the affine opens `Spwf(A)`, with `|𝔛̂| = |𝔛|`. `𝔛` is flat if `O_𝔛`
 has no `π`-torsion, and equidimensional of dimension `d` if every irreducible component of `𝔛_k` has
 dimension `d`; a morphism `𝔛 → 𝔜` is étale if every `𝔛_m → 𝔜_m` is étale (Mathlib
-`AlgebraicGeometry.Etale`). Prove: (a) `D(f̄) ↦ A_f^†` is a sheaf on the basic open sets, with
-`Γ(Spwf(A), O) = A` and local stalks; (b) `Hom(Spwf(B), Spwf(A)) = Hom_{O_K}(A, B)`, so `Spwf` is
-an anti-equivalence from weakly complete finitely generated `O_K`-algebras to affine weak formal
-schemes; (c) `Spwf(A)_m = Spec(A/π^m)` and `Spwf(A)^ = Spf Â` (by the same reduction, `Â` being
+`AlgebraicGeometry.Etale`). For an ideal `I` of `A`, `A/I = O_K⟨Y_1, …, Y_n⟩†/Ĩ`, `Ĩ ⊇ J` the
+preimage of `I`, is weakly complete finitely generated, the same presentation gives
+`(A/I)_f^† = A_f^†/I·A_f^†` (with `f` read in `A/I`), and `Spwf(A/I) → Spwf(A)`, given on the basic
+open sets by `A_f^† → A_f^†/I·A_f^†`, is a homeomorphism onto the closed subset `V(Ī)` of
+`|Spec(A/π)|`, `Ī` the image of `I` in `A/π`; a morphism `ℨ → 𝔛` of weak formal schemes is a closed
+immersion if `𝔛` has a covering by affine opens `Spwf(A)` over each of which it is isomorphic to
+`Spwf(A/I) → Spwf(A)` for an ideal `I` of `A`. Prove: (a) `D(f̄) ↦ A_f^†` is a sheaf on the basic
+open sets, with `Γ(Spwf(A), O) = A` and local stalks (a route: replace `A` by `A_f^†` and divide it
+by its `π`-power torsion; for a covering by `D(f̄_1), …, D(f̄_r)` the Čech complex is then exact
+modulo `π`, and after `⊗ K` it is the Čech complex of the dagger algebra `A ⊗ K` for its covering by
+the Laurent domains `{|f_i| ≥ 1}`, exact by *dagger-tate-acyclicity*, `A_f^† ⊗ K` being
+`(A ⊗ K)⟨f^{−1}⟩†` by *dagger-rational-localisation*); (b) `Hom(Spwf(B), Spwf(A)) = Hom_{O_K}(A, B)`,
+so `Spwf` is an anti-equivalence from weakly complete finitely generated `O_K`-algebras to affine
+weak formal schemes; (c) `Spwf(A)_m = Spec(A/π^m)` and `Spwf(A)^ = Spf Â` (by the same reduction, `Â` being
 the `π`-adic completion of `A`), so that `𝔛_m` and `𝔛̂` are well defined and functorial; (d) open
 subsets of `|𝔛|` are weak formal schemes, and `Spwf(A_f^†)` is the open subscheme `D(f̄)` of `Spwf(A)`.
 
 *Needs:* §F1.5 (*integral-overconvergent-tate-algebra*, *weak-completion*,
-*weak-completion-universal-property*); AdicSpacesPartIII §F0.2
-(*formal-spectrum*); AdicSpacesPartIII §F0.3 (*locally-noetherian-formal-scheme*); Mathlib
-`AlgebraicGeometry.LocallyRingedSpace`, `AlgebraicGeometry.Scheme`, `AlgebraicGeometry.Etale`.
+*weak-completion-universal-property*); §F1.4 (*dagger-rational-localisation*); §F1.6
+(*dagger-tate-acyclicity*); AdicSpacesPartIII §F0.2 (*formal-spectrum*); AdicSpacesPartIII §F0.3
+(*locally-noetherian-formal-scheme*); Mathlib `AlgebraicGeometry.LocallyRingedSpace`,
+`AlgebraicGeometry.Scheme`, `AlgebraicGeometry.Etale`.
 
 **Checks.**
 
@@ -6359,6 +6370,9 @@ subsets of `|𝔛|` are weak formal schemes, and `Spwf(A_f^†)` is the open sub
   but not of the algebraic localisation `A[1/X]`, which maps to `K` by `X ↦ π`, sending `X − π` to
   `0`: the structure sheaf uses weakly complete localisations, not `A[1/f]`. Replacing `X` by the
   other lift `X + π` of `X̄` gives the same algebra.
+- For `A = O_K` and `I = (π)`, `Spwf(k) → Spwf(O_K)` is a closed immersion and a homeomorphism of
+  one-point spaces, but not an isomorphism, since its ring map `O_K → k` is not bijective: a closed
+  immersion is not determined by the closed subset of the special fibre that it cuts out.
 
 ### F1.18 dagger generic fibres of weak formal schemes
 

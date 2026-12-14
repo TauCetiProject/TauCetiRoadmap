@@ -559,7 +559,8 @@ abelian schemes are isotrivial together) and relativeDimension_of_isIsotrivial (
 the relative dimension of an isotrivial `A` is the constant `dim B`, by A1.1 and surjectivity of
 `S′ → S`). The constant family `B ×_k S` is isotrivial, with `S′ = S`. For an integral `S` with
 function field `K`, the generic fibre `A_K` of an isotrivial `A` is isotrivial over `k`
-(isIsotrivial_baseChange); the converse is not part of the definition. On a disconnected `S` one
+(isIsotrivial_baseChange); the converse is not part of the definition, and it holds for a normal
+locally Noetherian `S` by isIsotrivial_iff_genericFibre (A6.25). On a disconnected `S` one
 `B` serves every component: for elliptic curves `E₁`, `E₂` over `k` with `j(E₁) ≠ j(E₂)`,
 `E₁ ⊔ E₂` over `Spec k ⊔ Spec k` is not isotrivial, since over each component `S′` has a point with
 residue field a finite separable `L/k` and `E_{i,L} ≅ B_L` forces `j(E_i) = j(B)` (Checks). For a
@@ -1853,7 +1854,15 @@ height `h ∈ ℕ` means the constant function, as for relative dimension (Conve
 infinitely many connected components the height function can be unbounded. Its Tate sheaf is not
 its group of geometric `p`-power points in characteristic `p`. The API is BarsottiTate.ofAbelian
 (`A[p^∞] = (A[p^r])_r`, of height `2g_A` for the relative dimension `g_A` of A1.1, hence `2g` in
-relative dimension `g`; ModularCurves 7E PD-1 is the elliptic case), BarsottiTate.truncation
+relative dimension `g`; ModularCurves 7E PD-1 is the elliptic case), BarsottiTate.ofFormalAbelian
+(for a formal abelian scheme `(A_n, φ_n)` over an adic thickening system `(S_n, ι_n)` (A0.4), the
+compatible system of the `p`-divisible groups `A_n[p^∞]` over the levels `S_n`, with the transition
+isomorphisms `A_{n+1}[p^∞] ×_{S_{n+1}} S_n ≅ (A_{n+1} ×_{S_{n+1}} S_n)[p^∞] ≅ A_n[p^∞]` given by
+BarsottiTate.baseChange, the base change of `A[p^r]` (A3.2) and `φ_n`; every `A_n[p^∞]` has height
+`2g` for the relative-dimension function `g` of FormalAbelianScheme.relativeDimension, the same on
+every level; a morphism `(f_n)` of formal abelian schemes gives the homomorphisms `f_n[p^r]`,
+compatible with the transition isomorphisms, and for FormalAbelianScheme.ofAbelianScheme the
+system is that of the base changes of `A[p^∞]` to the levels), BarsottiTate.truncation
 (`G[p^r] = G_r`, of rank `p^{rh}`), BarsottiTate.dual (Cartier duals of the levels with
 transposed maps, and biduality), BarsottiTate.baseChange, and BarsottiTate.connectedEtale (over a
 perfect field, or a complete henselian local base whose connected parts are finite flat at every
@@ -1861,7 +1870,7 @@ level, the connected–étale sequence of ModularCurves 7E PD-2 applied levelwis
 arbitrary bases) (Katz,
 *Serre–Tate local moduli*, §§1.1–1.2, pp. 139–146; Faltings–Chai I.3, pp. 14–15). The general theory
 of `p`-divisible groups beyond the interfaces of A4.5–A4.5a belongs to
-FiniteFlatGroupsAndIntegralPadicHodgeTheory, which imports it. *Needs:* A1.1, A3.2, A3.5;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory, which imports it. *Needs:* A0.4, A1.1, A3.2, A3.5;
 ModularCurves 0.2, 7.1.
 
 **Checks.**
@@ -1877,6 +1886,11 @@ ModularCurves 0.2, 7.1.
   `A[p^r]` has rank `p^{2nr}` there, so `A[p^∞]` has height `2n` on the `n`-th component. Its
   height function is unbounded: it is a `p`-divisible group of no constant height, and a
   definition with a single `h ∈ ℕ` excludes it.
+- For the formal abelian scheme over `Spf ℤ_p` of A0.4's Checks, given by `y² + y = x³ − x` with
+  `p ≠ 37`, BarsottiTate.ofFormalAbelian has the levels `E_n[p^∞]` over `ℤ/p^{n+1}`, each of
+  height `2`: `E_n[p]` has rank `p²` by A3.2, although `p` is nilpotent on every level and `[p]` is
+  étale on none of them. Over the constant system of a scheme `S` the system is isomorphic to the
+  constant system of BarsottiTate.ofAbelian of its level zero (FormalAbelianScheme.ofConstant).
 
 ### A4.5a Truncated Barsotti–Tate groups
 
@@ -2001,8 +2015,9 @@ rank the height of `G`. When `S` has characteristic `p`, its relative Frobenius 
 Verschiebung induce `F : σ*D(G) → D(G)` and `V : D(G) → σ*D(G)` with `FV = VF = p`;
 here `σ` is the absolute Frobenius of `S`. On a general `p`-nilpotent base use
 `D(G)` and its Hodge filtration without presupposing an absolute Frobenius of `S`. Its evaluation
-`D(G)_T` on an object `T` of the base-compatible site, a PD thickening of an open of `S` whose
-divided powers extend with the canonical ones on `pO_T`, is a finite locally free `O_T`-module,
+`D(G)_T` on an object `(U, T)` of the big base-compatible site, a PD thickening `U ⊆ T` of an
+`S`-scheme `U` (an open of `S` on the small site) whose divided powers extend with the canonical
+ones on `pO_T`, is a finite locally free `O_T`-module,
 with horizontal
 `F` and `V` in the characteristic-`p` case and base-change isomorphisms for morphisms of thickenings.
 A homomorphism `G → H` induces `D(H) → D(G)`. For
@@ -3416,6 +3431,47 @@ A1.8, A2.6, A2.8, A3.2, A5.6, A6.7, finiteEtaleHomExtension above; AlgebraicModu
   cone and extends to `S`, although generic points of `E × S` need not extend.
 - `Hom(E, E)` over a field contains all `[n]`, so its representing scheme need not be of finite type.
 
+**Isotriviality over normal bases.** Prove isIsotrivial_iff_genericFibre. Let `k` be a field, `S` a
+normal, integral and locally Noetherian `k`-scheme with function field `K` and an algebraic closure
+`K̄` of `K`, and `A` an abelian scheme over `S`. The following are equivalent: (1) `A` is isotrivial
+over `k` (A1.6a); (2) the generic fibre `A_K` is isotrivial over `k`; (3) `A_{K̄} ≅ B_{K̄}` for an
+abelian variety `B` over `k`; (4) `A ×_S S″ ≅ B ×_k S″` for an abelian variety `B` over `k` and a
+finite surjective morphism `S″ → S`, étale or not. So over such an `S` isotriviality is a property
+of the generic fibre, and it may be tested after any finite extension of `K`, separable or not, and
+after any finite surjective base change, ramified or not.
+
+*Proof sketch.* (1) ⇒ (2) is isIsotrivial_baseChange of A1.6a, and (1) ⇒ (4) takes `S″ = S′`.
+(2) ⇒ (3) is base change to `K̄`. (4) ⇒ (3): a point of `S″` over the generic point of `S` has a
+residue field finite over `K`, which embeds in `K̄` over `K`. (3) ⇒ (1): let `n = 3`, or `n = 4`
+when `k` has characteristic `3`, so that `n` is invertible on `S`. The `S`-schemes `A[n]` and
+`B[n] ×_k S` are finite étale (A3.2). As `S` is connected, a Galois object `S₁ → S` of the Galois
+category of finite étale `S`-schemes (EtaleCohomologyFoundations §F.0.2) that represents the
+geometric fibre of `X = A[n] ⊔ (B[n] ×_k S)` splits `X`: `X ×_S S₁` is a disjoint union of copies
+of `S₁`. The finite étale `S₁ → S` is surjective, since its image is open, closed and nonempty in
+the connected `S`, and `S₁` is normal, locally Noetherian and connected, hence integral, with
+function field `K₁` finite separable over `K`; embed `K₁` in `K̄` over `K`. The `n`-torsion of
+`A_{K₁}` and of `B_{K₁}` is constant, so `K₁(A[n], B[n]) = K₁`, and A6.20 defines an isomorphism
+`A_{K̄} ≅ B_{K̄}` and its inverse over `K₁`; their composites are identities over `K₁`, since base
+change to `K̄` is injective on Hom (A1.9(3)). By finite presentation (SchemeAndStackFoundations
+§0.9) the two homomorphisms and the two identities spread over a dense open `U ⊆ S₁`, and
+relativeHom (2) extends both homomorphisms to `S₁`, with composites the identities by uniqueness.
+Thus `A ×_S S₁ ≅ B ×_k S₁` over the finite étale surjection `S₁ → S`.
+
+*Needs:* A1.6a, A1.9, A3.2, A6.20, relativeHom above; SchemeAndStackFoundations §0.9
+(`finite_presentation_limits`); EtaleCohomologyFoundations §F.0.2 /
+`VanishingCycles.finiteEtaleGaloisCategory`.
+
+**Checks.**
+
+- If `A_K ≅ B_K` over `K` itself, then `A ≅ B ×_k S`, with `S′ = S`: the isomorphism and its
+  inverse spread over a dense open and extend by relativeHom (2).
+- Constancy of the closed fibres is not enough. For `k` algebraically closed of characteristic
+  `≠ 2`, the Legendre family `E : y² = x(x − 1)(x − λ)` over `S = Spec k[λ, 1/(λ(λ − 1))]`, of
+  discriminant `16λ²(λ − 1)²`, has closed fibres `E_s` that are elliptic curves over `κ(s) = k`, so
+  `E_s ≅ B ×_k κ(s)` with `B = E_s`. Its generic fibre has `j = 256(λ² − λ + 1)³/(λ²(λ − 1)²) ∉ k`
+  (A1.6a, Checks), while `j(B_{K̄}) = j(B) ∈ k` for every elliptic curve `B` over `k`, so (3)
+  fails and `E` is not isotrivial.
+
 ### A6.26 Localized isogeny categories
 
 Define LocalizedHom D for a localization `ℤ ⊆ D ⊆ ℚ`: the category with the abelian schemes over `S` as
@@ -3959,6 +4015,11 @@ chosen, and `K` may have any characteristic. Prove:
    (A1.9(3)); so CM over `K` implies geometric CM. By (2), `A × A′` has CM exactly when `A` and
    `A′` do, and the zero-dimensional abelian variety has CM.
 
+`A` has a CM isogeny factor when some simple isogeny factor of `A` (A6.41) has CM, equivalently
+when some isogeny factor of positive dimension has CM: such a factor `B` has a simple isogeny factor
+(A6.5), which is one of `A` by transitivity and has CM by (2) applied to `B`. The zero-dimensional
+isogeny factor, which every `A` has and which has CM by (3), does not count.
+
 For an abelian variety with an injective action of `O_L`, `[L : ℚ] = 2g`, as in
 ComplexMultiplicationAndExplicitReciprocity §1.2, the field `L ⊆ End⁰(A)` witnesses HasCM; a full
 CM action of ShimuraVarieties §5.3 on a complex abelian variety witnesses it through its algebra
@@ -3991,6 +4052,10 @@ A6.12; Tau Ceti `TauCeti.Algebra.finrank_le_deg`, `TauCeti.Algebra.deg_matrix`,
   `aI + [[0, X], [0, 0]]` with `a ∈ ℚ` and `X ∈ M₄(ℚ)`, of dimension `17 > 16 = 2g`, since
   `[[0, X], [0, 0]][[0, Y], [0, 0]] = 0`. `A` has no CM, by (2): its only simple isogeny factor `E`
   has `End⁰(E) = ℚ`, with no quadratic subfield.
+- For `E` over `ℂ` with `End E = ℤ`, `E` has no CM isogeny factor, although its zero-dimensional
+  isogeny factor has CM: an isogeny factor of positive dimension has dimension one, so it is
+  isogenous to `E` and its `End⁰` is `ℚ`. `E × E₁`, with `E₁ = ℂ/ℤ[i]` as above, has the CM
+  isogeny factor `E₁` but no CM, by (2).
 
 ### A6.43 Rosati involutions and polarized adjoints over a base
 
@@ -4065,6 +4130,7 @@ A0–A5; Tau Ceti `AbelianVariety`, `End`, `IsIsogeny`, `prod`, `ClosedSubgroupS
 `leftComp`, `rightComp`; JacobianChallenge Layers D, E and F; AlgebraicModuliForArithmeticGeometry Layers 1–3, 5 and 7;
 SchemeAndStackFoundations Layer 1, Layer 5; StableReduction Layer 2; AlgebraicVectorBundles L0C; Mathlib polynomial, matrix,
 semisimplicity and `p`-adic libraries.
+A6.25 uses SchemeAndStackFoundations §0.9; EtaleCohomologyFoundations §F.0.2.
 A6.39 uses AlgebraicVectorBundles §3.2. A6.42 uses Tau Ceti `TauCeti.Algebra.finrank_le_deg`,
 `TauCeti.Algebra.deg_matrix` and
 `TauCeti.Algebra.exists_subalgebra_isField_isSeparable_finrank_eq_deg`; A6.43 uses Tau Ceti
@@ -4164,9 +4230,10 @@ criterion; principal quotients; the genus-two 2-torsion model. The integral prim
 Tate module; the universal vector extension; relative `H¹_dR` with its Hodge sequence and
 Gauss–Manin connection; the exterior structure of all cohomology; full and truncated Barsotti–Tate
 groups of arbitrary locally constant height over arbitrary bases, with truncation, restriction and
-Cartier duality; their contravariant crystalline Dieudonné crystals for full groups, Frobenius and
-Verschiebung, Cartier duality with Tate twist −1, and Grothendieck–Messing deformation theory over
-locally PD-nilpotent thickenings; the degree-one divided-power realization; Grothendieck–Messing and
+Cartier duality, and the compatible system of `p`-divisible groups of a formal abelian scheme;
+their contravariant crystalline Dieudonné crystals for full groups, Frobenius and Verschiebung,
+Cartier duality with Tate twist −1, and Grothendieck–Messing deformation theory over locally
+PD-nilpotent thickenings; the degree-one divided-power realization; Grothendieck–Messing and
 Serre–Tate for abelian schemes with structures; ordinary Serre–Tate coordinates and the weighted
 polarization equations; polarized effectivity; the odd-prime and dyadic finite-level lifting
 theorems and the genus-two Jacobian comparison. Over `ℂ`: lattice uniformization, the Hermitian,
@@ -4559,7 +4626,9 @@ has finite cohomology; A4.4 uses `X = A` over algebraically closed `k`, `dim A =
 Supplied by EtaleCohomologyFoundations §F.0.2 / `VanishingCycles.finiteEtaleGaloisCategory`.
 The Galois category of finite étale covers of a connected scheme, its fibre functors and `π₁`, with
 finite covers corresponding to finite continuous `π₁`-sets; A6.25 combines it with surjectivity of
-`π₁(U) → π₁(S)` for dense open `U` in a normal integral `S` to prove finiteEtaleHomExtension.
+`π₁(U) → π₁(S)` for dense open `U` in a normal integral `S` to prove finiteEtaleHomExtension, and
+uses its Galois objects, which split given finite étale covers of a connected scheme, to prove
+isIsotrivial_iff_genericFibre.
 
 Supplied by EtaleCohomologyFoundations §F.2 / `VanishingCycles.etaleKunneth`.
 The finite-type, separably closed-field theorem applies to bounded constructible finite-Tor
@@ -4642,6 +4711,12 @@ and `Spf` of an adic ring; these systems, rather than formal schemes, are the ba
 continuous morphism of formal schemes that is not level-preserving is not a morphism of them. Its
 §4.8 supplies the completion `Scheme.formalCompletion X I` along an ideal sheaf, the base of
 FormalAbelianScheme.ofAbelianScheme.
+
+SchemeAndStackFoundations §0.9 `finite_presentation_limits` descends schemes of finite
+presentation, and morphisms between them, from a cofiltered limit of quasi-compact quasi-separated
+schemes with affine transition maps to a finite stage; isIsotrivial_iff_genericFibre (A6.25)
+applies it to the generic point of an integral scheme, the limit of the principal opens of an
+affine open, to spread homomorphisms of generic fibres over a dense open.
 
 For the complex comparisons, ComplexComparisonPartII C−1.1 supplies `ComplexAnalyticSpace` and
 `complexSchemeAnalytification` for schemes locally of finite type over `ℂ`, retaining nilpotents
