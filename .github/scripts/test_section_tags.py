@@ -392,6 +392,163 @@ A paragraph
 """
         assert st.code_lines(text.split("\n")) == {7, 11, 25}
 
+    def test_blocks_are_read_as_github_reads_them(self) -> None:
+        # the block of each line as GitHub's parser (cmark-gfm) puts it: c indented code, f fenced code, h
+        # HTML, p paragraph, t table, . none (a blank line, or a link definition)
+        cases = [
+            # a lone tag cannot interrupt a paragraph, a block tag can, and a lone tag that leaves a list
+            # item opens an HTML block, which goes on to a blank line
+            ("text\n<img src=\"x.png\">\n\n    code\n", "pp.c."),
+            ("text\n<div>\n**1.1 In.**\n\n    code\n", "phh.c."),
+            ("- Intro\n<img src=\"x.png\">\n- In the HTML block\n\n    - **1.1 Code.**\n", "phh.c."),
+            # a fence ends with its list item
+            ("- item\n  ```\n  **1.1 In.**\n- next\n\n      code\n", "pffp.c."),
+            # a table's rows; a line indented four columns after a table is code, not a lazy line
+            ("| a | b |\n|---|---|\n| c | d |\n    **1.1 Code.**\n", "tttc."),
+            ("a | b\n-|-\n**1.1 Row.**\n", "ttt."),
+            # a paragraph of link definitions only is none, and an item left with no block ends at a blank
+            # line; the same item with text holds the line after two blank lines
+            ("- [r]: /url\n\n\n    **1.1 Code.**\n", "...c."),
+            ("- text\n\n\n    **1.1 In.**\n", "p..p."),
+            ("[r]: /url\n===\n    **1.1 Lazy.**\n", "ppp."),
+            # an empty task list item holds no block, so the next line is no lazy line
+            ("- [ ] \n      **1.1 Code.**\n", ".c."),
+            ("- [ ] task\n      **1.1 Lazy.**\n", "pp."),
+            # a quote's paragraph goes on lazily; an ordered item not numbered 1 interrupts no paragraph
+            ("> quote\n    **1.1 Lazy.**\n\n    **1.2 Code.**\n", "pp.c."),
+            ("text\n2. **1.1 Lazy.**\n1. **1.2 Item.**\n", "ppp."),
+            # five spaces after a marker: the content column is one after it; a tab after a marker
+            ("-     code in the item\n\n      **1.1 Code.**\n", "c.c."),
+            ("-\ta\n\n\t\t**1.1 Code.**\n", "p.c."),
+            # HTML blocks that go on over blank lines, to the text that ends them
+            ("<pre>\n\n**1.1 In.**\n</pre>\n**1.2 After.**\n", "h.hhp."),
+            ("<?php\n\n**1.1 In.** ?>\n**1.2 After.**\n", "h.hp."),
+            ("<!DOCTYPE html\n**1.1 In.**\n>\n**1.2 After.**\n", "hhhp."),
+            ("<![CDATA[\n\n**1.1 In.**\n]]>\n**1.2 After.**\n", "h.hhp."),
+            ("<details>\n**1.1 In.**\n\n**1.2 After.**\n", "hh.p."),
+        ]
+        letter = {"code": "c", "fence": "f", "html": "h", "para": "p", "heading": "p", "table": "t", "break": "b"}
+        for text, expected in cases:
+            lines = text.split("\n")
+            kind = st.read_blocks(lines).kind
+            got = "".join(letter.get(kind.get(n), ".") if line.strip() else "." for n, line in enumerate(lines, 1))
+            assert got == expected, (text, got, expected)
+
+    def test_a_line_that_leaves_a_list_item(self) -> None:
+        # a line that does not go on in a list item continues the item's paragraph only when nothing else
+        # opens there: a lone tag opens an HTML block, which holds the next item marker, and the label
+        # after the blank line is code; a line too little indented for the item goes on lazily in its
+        # paragraph, and the line after it, indented to the item's content column, is a nested list label
+        leaves = "## Layer 1: Examples\n\n- Intro\n<img src=\"example.png\">\n- Text in the HTML block\n\n" \
+                 "    - **1.1 Target.**\n"
+        assert st.code_lines(leaves.split("\n")) == {7}
+        tagged, skipped = outcome(leaves)
+        assert tagged == [1] and list(skipped) == [7] and "indented code block" in skipped[7], (tagged, skipped)
+        path = "TauCetiRoadmap/Listing/README.md"
+        problems = check({path: leaves.replace("**1.1 Target.**", '**1.1 Target.**<a id="2bbbbb"></a>')})
+        assert problems == [f"{path}:7: anchor 2bbbbb is on a unit that assign does not tag: the line is in an "
+                            "indented code block, which would show the anchor as text"], problems
+        lazy = "## Layer 1: Examples\n\n   - Foo\n    > Foo\n     - **1.1 Target.**\n"
+        assert st.code_lines(lazy.split("\n")) == set()
+        assert outcome(lazy) == ([1, 5], {})
+        assert check({path: lazy.replace("**1.1 Target.**", '**1.1 Target.**<a id="2bbbbb"></a>')}) == []
+
+    def test_no_anchor_in_a_fence_of_a_list_item_or_an_html_block(self) -> None:
+        # a unit that the generator finds in a fence inside a list item, or in an HTML block (a comment, a
+        # block tag), is skipped
+        text = f"""## Layer 1: Examples
+
+- An item
+
+    {FENCE}text
+    - **1.1 Example.**
+    {FENCE}
+
+<!--
+### 1.2 Hidden
+-->
+
+<details>
+**1.3 Raw.**
+
+**1.4 After the block.**
+"""
+        tagged, skipped = outcome(text)
+        assert tagged == [1, 16] and sorted(skipped) == [6, 10, 14], (tagged, skipped)
+        assert skipped[6] == "the line is in a fenced code block, which would show the anchor as text", skipped
+        assert skipped[10] == skipped[14] == ("the line is in an HTML block, which GitHub would pass on as raw HTML, "
+                                              "reading no Markdown in it"), skipped
+
+    def test_a_label_whose_closing_stars_github_takes_as_written(self) -> None:
+        # the closing ** that the label's pattern finds is in a code span (the first backtick is escaped,
+        # so the span is `a**b`), in an attribute of an HTML tag, in an autolink: skipped
+        text = """## Layer 1: Examples
+
+**1.1 The \\` character and `a**b` notation.**
+
+**1.2 <span title="**">X</span>**
+
+**1.3 <https://example.com/**>**
+
+**1.4 Escaped \\` and `code`.** The backslash escapes no closing backtick: `a\\`**
+"""
+        tagged, skipped = outcome(text)
+        assert tagged == [1, 9] and sorted(skipped) == [3, 5, 7], (tagged, skipped)
+        assert skipped == {3: "the closing ** of the label lies inside a code span",
+                           5: "the closing ** of the label lies inside an HTML tag",
+                           7: "the closing ** of the label lies inside an autolink"}, skipped
+
+    def test_a_label_whose_anchor_github_would_read_otherwise(self) -> None:
+        # the closing ** in the text of a link, its destination, an image's description or a bare web
+        # address; an anchor that an HTML declaration left open would take in; one after which the run
+        # before it could open emphasis, so that the label's delimiters pair otherwise (as after `~`, which
+        # GitHub passes over when it reads the characters around a run); and labels that are fine: the
+        # closing ** after a symbol (GitHub counts no symbol as punctuation), after a web address
+        text = """## Layer 1: Examples
+
+**1.1 [a**b](u) c**
+
+**1.2 [a](u**v) c**
+
+**1.3 ![a**b](u) c**
+
+**1.4 See https://x.org/a**b c**
+
+**1.5 Text <!DOCTYPE x** y
+
+**1.6 *x.** y
+
+**1.7 x.**~b c
+
+**1.8 Arrow →**b
+
+**1.9 See www.x.org/** text
+"""
+        tagged, skipped = outcome(text)
+        assert tagged == [1, 17, 19] and sorted(skipped) == [3, 5, 7, 9, 11, 13, 15], (tagged, skipped)
+        assert skipped[3] == "the closing ** of the label lies inside the text of a link", skipped
+        assert skipped[5] == "the closing ** of the label lies inside a link's destination", skipped
+        assert skipped[7] == "the closing ** of the label lies inside an image's description", skipped
+        assert skipped[9] == "the closing ** of the label lies inside a web address", skipped
+        assert skipped[11] == st.ALONE and skipped[13] == skipped[15] == st.PAIRING, skipped
+
+    def test_read_inline(self) -> None:
+        # how GitHub reads inline text: escapes outside code spans only, code spans closed by a run of the
+        # same length, raw HTML (comments by cmark-gfm's grammar, nothing of `<!` after a `<!--` that
+        # nothing closes), the record of backtick runs that makes a later run open nothing
+        spans = lambda text: [(a, b, w.split()[-1]) for a, b, w in st.inline_spans(text)]  # noqa: E731
+        assert spans("\\` `a**b` `\\`") == [(3, 9, "span"), (10, 13, "span")]
+        assert spans("``a`b`` ```x``") == [(0, 7, "span")]
+        assert spans("x <!-- a -- b --> <!--> <!--a---> y") == [(2, 17, "tag"), (18, 23, "tag")]
+        assert spans("x <!DOCTYPE x> <b>") == [(2, 14, "tag"), (15, 18, "tag")]
+        assert spans("x <!-- open <!DOCTYPE x> <b>") == [(25, 28, "tag")]
+        assert spans("``` `x` `y`") == [(4, 7, "span")]
+        assert spans("[t](u) ![i](v) www.x.org/a** x https://y.org.") == [
+            (0, 3, "link"), (3, 6, "destination"), (7, 14, "description"), (15, 26, "address"), (31, 44, "address")]
+        # `**` pairs as cmark-gfm pairs it: here the single star takes one character of the closing run
+        assert st.read_inline("**1.3 *.**")[1] == [(6, 8, 1), (0, 8, 1)]
+        assert st.read_inline('**1.3 *.**<a id="2bbbbb"></a>')[1] == [(0, 8, 2)]
+
     def test_assign_twice_is_a_no_op(self) -> None:
         readmes = {A: ALPHA, B: BETA, D: DONE}
         changed, counts, _, _ = st.Tags(readmes).assign([A, B])
@@ -510,6 +667,35 @@ class CheckTest(unittest.TestCase):
                    "anchor 9zzzzz is on a unit that assign does not tag: the line is in an indented code block")
         self.alone(self.edit(A, "Text of the first section.", 'Text.\n\n    code<a id="9zzzzz"></a>'), f"{A}:9",
                    "anchor 9zzzzz is on a line that defines no section or layer, in an indented code block")
+
+    def test_2_an_anchor_in_a_fence_or_an_html_block(self) -> None:
+        # a label in a fence inside a list item, a heading in an HTML comment, tagged by hand, and an anchor
+        # in an HTML block on a line that defines no unit: each a problem that names the block
+        fence = f'- An item\n\n    {FENCE}\n    - **1.1.1 Fenced.**<a id="9zzzzz"></a>\n    {FENCE}'
+        self.alone(self.edit(A, "Text of the first section.", fence), f"{A}:10",
+                   "anchor 9zzzzz is on a unit that assign does not tag: the line is in a fenced code block, which "
+                   "would show the anchor as text")
+        comment = '<!--\n### 1.1.1 Hidden<a id="9zzzzz"></a>\n-->'
+        self.alone(self.edit(A, "Text of the first section.", comment), f"{A}:8",
+                   "anchor 9zzzzz is on a unit that assign does not tag: the line is in an HTML block, which GitHub "
+                   "would pass on as raw HTML, reading no Markdown in it")
+        self.alone(self.edit(A, "Text of the first section.", '<div>\nraw<a id="9zzzzz"></a>\n</div>'), f"{A}:8",
+                   "anchor 9zzzzz is on a line that defines no section or layer, in an HTML block, which GitHub "
+                   "passes on as raw HTML")
+
+    def test_2_an_anchor_where_github_reads_the_label_otherwise(self) -> None:
+        # the anchors that assign would have put inside a code span, an attribute, an autolink
+        for label, anchored, what in (
+                ("**1.1.1 The \\` character and `a**b` notation.**",
+                 '**1.1.1 The \\` character and `a**<a id="9zzzzz"></a>b` notation.**', "a code span"),
+                ('**1.1.1 <span title="**">X</span>**', '**1.1.1 <span title="**<a id="9zzzzz"></a>">X</span>**',
+                 "an HTML tag"),
+                ("**1.1.1 <https://example.com/**>**", '**1.1.1 <https://example.com/**<a id="9zzzzz"></a>>**',
+                 "an autolink")):
+            assert gen.strip_tags(anchored) == label
+            self.alone(self.edit(A, "Text of the first section.", "Text.\n\n" + anchored), f"{A}:9",
+                       f"anchor 9zzzzz is on a unit that assign does not tag: the closing ** of the label lies inside "
+                       f"{what}")
 
     def test_3_a_retired_tag_that_a_unit_carries(self) -> None:
         self.alone(self.readmes, f"{A}:5", "is retired, and a retired tag is never given again",
@@ -885,6 +1071,56 @@ class ScriptTest(unittest.TestCase):
         code, output = self.run_script(root, "check", "--base", base)
         assert code == 1 and output.startswith(f"{A}:5: tag {t['Alpha 1.1']} is carried by 2 units: here and {B}:3"), \
             output
+
+    def test_base_a_duplicate_whose_sections_change_places(self) -> None:
+        # a README committed with one tag on two sections: the duplicate is already at the base, and stays
+        # so when the two sections, each with its id, heading and anchor, change places
+        path = "TauCetiRoadmap/Dup/README.md"
+        alpha, beta = '### 1.1 Alpha<a id="2bbbbb"></a>\n', '### 1.2 Beta<a id="2bbbbb"></a>\n'
+        root, base = self.repo("dup", {path: alpha + "\n" + beta})
+        for text in (alpha + "\n" + beta, beta + "\n" + alpha):
+            (root / path).write_text(text, encoding="utf-8")
+            code, output = self.run_script(root, "check", "--base", base)
+            assert code == 0 and output == (f"already at {base}:\n{path}:1: tag 2bbbbb is carried by 2 units: here and "
+                                            f"{path}:3\nSection tags valid: 2 units, 2 tagged; 1 files; 1 problems "
+                                            f"already at {base}.\n"), output
+
+    def test_the_lines_github_shows_as_written_on_the_command_line(self) -> None:
+        # assign skips a label that leaves a list item into code, a label in a fence of a list item, a
+        # heading in an HTML comment, labels whose closing ** GitHub reads in a code span, an attribute, an
+        # autolink; it tags a nested list label after a lazy line; check reports each anchor put by hand
+        # where assign does not put one
+        cases = {
+            "Leaves": ("## Layer 1: Examples\n\n- Intro\n<img src=\"example.png\">\n- Text in the HTML block\n\n"
+                       "    - **1.1 Target.**\n", 7, "**1.1 Target.**", "indented code block"),
+            "Fenced": (f"## Layer 1: Examples\n\n- An item\n\n    {FENCE}text\n    - **1.1 Example.**\n    {FENCE}\n",
+                       6, "**1.1 Example.**", "fenced code block"),
+            "Comment": ("## Layer 1: Examples\n\n<!--\n### 1.1 Hidden\n-->\n", 4, "### 1.1 Hidden", "HTML block"),
+            "Escaped": ("## Layer 1: Examples\n\n**1.1 The \\` character and `a**b` notation.**\n", 3,
+                        "`a**", "code span"),
+            "Attribute": ('## Layer 1: Examples\n\n**1.1 <span title="**">X</span>**\n', 3, 'title="**',
+                          "an HTML tag"),
+            "Autolink": ("## Layer 1: Examples\n\n**1.1 <https://example.com/**>**\n", 3, "/**", "an autolink"),
+        }
+        lazy = "TauCetiRoadmap/Lazy/README.md"
+        readmes = {f"TauCetiRoadmap/{name}/README.md": text for name, (text, *_rest) in cases.items()}
+        readmes[lazy] = "## Layer 1: Examples\n\n   - Foo\n    > Foo\n     - **1.1 Target.**\n"
+        root = self.tmp / "github"
+        self.tree(root, readmes)
+        code, output = self.run_script(root, "assign", "--all")
+        skipped = sorted(line.split(": ", 2)[1] for line in output.splitlines() if line.startswith("not tagged: "))
+        assert code == 0 and output.endswith("tagged 8 units in 7 files\n"), output
+        assert skipped == sorted(f"TauCetiRoadmap/{name}/README.md:{case[1]}" for name, case in cases.items()), output
+        assert '**1.1 Target.**<a id="' in (root / lazy).read_text(encoding="utf-8")
+        assert self.run_script(root, "check")[0] == 0
+        for k, (name, (_text, _line, where, _what)) in enumerate(cases.items()):
+            self.edit(root, f"TauCetiRoadmap/{name}/README.md", where, where + f'<a id="9zzzz{"bcdfgh"[k]}"></a>')
+        code, output = self.run_script(root, "check")
+        lines = output.splitlines()
+        assert code == 1 and len(lines) == len(cases), output
+        for name, (_text, line, _where, what) in cases.items():
+            assert any(x.startswith(f"TauCetiRoadmap/{name}/README.md:{line}: anchor ") and what in x for x in lines), \
+                (name, output)
 
     def test_two_branches_that_add_roadmaps_merge_cleanly(self) -> None:
         # two branches cut from one tree each add a roadmap and tag the tree; whichever lands first, the

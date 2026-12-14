@@ -524,25 +524,35 @@ directory, which stands for every roadmap's README in it.
   is not valid UTF-8, and it refuses a README whose text without tags would
   change. It leaves alone, and lists as `not tagged: path:line: reason`, a unit
   whose anchor would be wrong:
-  - a unit on a line of an indented code block, which would show the anchor
-    as text. `code_lines` finds these lines once per README by reading its
-    block structure as CommonMark does: list items (each with its content
-    column) and block quotes, paragraphs and their lazy continuation lines,
-    fences and HTML blocks, a tab counting to the next multiple of four
-    columns. A line indented four columns or more beyond the content column of
-    the list item it goes on in, or beyond the margin outside a list, is code
-    unless it continues a paragraph, and a code block goes on over blank lines;
+  - a unit on a line of an indented or a fenced code block, which would show
+    the anchor as text, or of an HTML block (raw HTML, a comment), which GitHub
+    passes on without reading Markdown in it. `read_blocks` finds these lines
+    once per README by reading its block structure line by line as GitHub's
+    parser, cmark-gfm, does: block quotes and list items (each with its content
+    column) and the lines that go on in them, paragraphs and their lazy
+    continuation lines, fences (in list items as well), HTML blocks of each
+    kind, tables, link reference definitions, a tab counting to the next
+    multiple of four columns. A line indented four columns or more beyond the
+    content column of the container it goes on in is code unless the line
+    before it is in a paragraph, and a code block goes on over blank lines;
   - a bold label that does not open a block: the line before it is text
     (neither blank, nor a heading, nor a code fence), and the label is no list
     item. Such a line renders inside the paragraph above it. Most of these are
     bold ids in running prose (`AutomorphicGaloisRepresentations **§1.5** and` /
     `**§6.1**; and …`); a section label written so is tagged once a blank line
     separates it from the paragraph above;
-  - a shape whose rendering the anchor would change: a label closed by `***`, a
-    label whose closing `**` lies inside a code span or inside `$…$` math, a
-    closing `**` that closes nothing (escaped, after a space, or after
-    punctuation and before a letter or a digit), and a heading whose text ends
-    in a backslash.
+  - a shape whose rendering the anchor would change: a label closed by `***`; a
+    label whose closing `**` lies inside a code span (a backslash escapes a
+    backtick outside a code span only), raw HTML (a tag's attribute, a
+    comment), an autolink, a bare web address, the text or the destination of
+    a link, an image's description, or `$…$` math; a closing `**` that closes
+    nothing (escaped, after a space, or after punctuation and before a letter or
+    a digit); a heading whose text ends in a backslash; and an anchor that would
+    not stand alone (raw HTML left open before it would take it in) or would
+    make the emphasis delimiters around it pair otherwise. `read_inline` reads
+    the paragraph that holds the label as cmark-gfm reads inline text, from
+    left to right, and pairs its delimiters as cmark-gfm does, with and without
+    the anchor.
 
   Running it again changes nothing.
 - `check [--base REV] [--all-problems]` is described below.
@@ -573,7 +583,7 @@ prints a summary line and exits 0. It fails on:
    fence is none), on a unit that `assign` does not tag (for a bold label in
    running prose: put a blank line before it), not where the syntax puts it on
    its line, or two anchors on one line. The message of an anchor on a line of
-   an indented code block says that the line is code;
+   a code block or an HTML block says so;
 3. a retired tag that a unit carries;
 4. a line of `retired_section_tags.txt` that is no tag, or a tag listed twice. A
    line `TAG -> NEWTAG` is read as well, and fails when no unit carries NEWTAG
@@ -619,9 +629,10 @@ whose tags swap pass unseen.
 A problem of the list 1–5 that the tree of REV has as well is printed under
 `already at REV:` and does not fail: only what a change adds fails. Problems
 are matched by what they are, not by their line: the tag, the README, the id
-of the unit or the text of the line, and the units that carry a duplicate, so
-that a duplicate that moves to another unit is new, and each problem of REV
-matches one problem now. An empty or unknown REV is a usage error (exit 2).
+of the unit or the text of the line, and the units that carry a duplicate (in
+any order), so that a duplicate that moves to another unit is new, two
+sections that carry one tag and change places are not, and each problem of
+REV matches one problem now. An empty or unknown REV is a usage error (exit 2).
 `--all-problems` makes the problems of REV fail as well: it is the audit to
 run on main, where `check` alone lists every problem of the list 1–5.
 
