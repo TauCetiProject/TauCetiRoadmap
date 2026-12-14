@@ -269,7 +269,8 @@ not a hypothesis of the fundamental-chain theorem. *Needs:* Tau Ceti
 
 - The interval, the square and `[0, 1] ⊔ S¹`, as in the Checks.
 - `C^□_*(Ω(pt)) = C^□_*([0, ∞))`, a DG algebra under addition of durations, augmented to `A`
-  (Tau Ceti `TauCeti.loopChainAlgebra` of a point).
+  (Tau Ceti `TauCeti.loopChainAlgebra` of a point; the isomorphism is
+  `TauCeti.bijective_cubicalChainDGAlgHom_lengthHom`).
 
 ### Dependencies
 
@@ -559,7 +560,9 @@ AlgebraicTopology §4.10 and Stages 5.5, 8.3 and 8.8c, Tau Ceti `TauCeti.killHom
 uniquely 2-divisible (a `ℤ[1/2]`-module); no finite generation is assumed. In `Suggested.lean`
 this is `bijective_sq_homotopyGroup_of_mod_two_acyclic`, for a space in an arbitrary universe,
 with the coefficient group `ZMod 2` lifted to that universe and taken as a `ℤ`-module, and the
-conclusion that squaring is bijective on `π_{n+2}(Y, y)`. The
+conclusion that squaring is bijective on `π_{n+2}(Y, y)`. Tau Ceti states it as
+`TauCeti.isUniquelyTwoDivisible_homotopyGroup_of_subsingleton_singularHomology`, over any ring
+`k ≃+* ZMod 2`, with the conclusion `IsUniquelyTwoDivisible` on `π_{n+2}(Y, y)`. The
 proof is the induction: start with `Z = Y`, which is 1-connected, and `n = 2`; the lemma shows
 that `π_2 Y` is uniquely 2-divisible and gives a 2-connected `Z'` with `H̃_*(Z'; 𝔽₂) = 0` and
 `π_k Z' ≅ π_k Y` for `k ≥ 3`; applying it to `Z'` with `n = 3`, and so on, shows that every
@@ -839,7 +842,7 @@ topological group with its Moore form, and `π_{j+1}(Ω^k X) ≅ π_{j+1+k}(X)`.
 - The path-loop fibration `ΩS¹ → PS¹ → S¹`, the Moore-path replacement of the inclusion of a
   point, with its transitive lifting function by concatenation.
 - For `Q = S¹`, `𝓛S¹` has components indexed by the winding number, and `𝓛₀S¹ ≃ S¹` through
-  the constant loops.
+  the constant loops (`Circle.freeLoopHomotopyEquiv : C(S¹, S¹) ≃ₕ ℤ × S¹`, `f ↦ (deg f, f 1)`).
 
 ### Dependencies
 
