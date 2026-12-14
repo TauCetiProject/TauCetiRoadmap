@@ -269,7 +269,8 @@ not a hypothesis of the fundamental-chain theorem. *Needs:* Tau Ceti
 
 - The interval, the square and `[0, 1] ⊔ S¹`, as in the Checks.
 - `C^□_*(Ω(pt)) = C^□_*([0, ∞))`, a DG algebra under addition of durations, augmented to `A`
-  (Tau Ceti `TauCeti.loopChainAlgebra` of a point).
+  (Tau Ceti `TauCeti.loopChainAlgebra` of a point; the isomorphism is
+  `TauCeti.bijective_cubicalChainDGAlgHom_lengthHom`).
 
 ### Dependencies
 
@@ -293,19 +294,26 @@ Consume Tau Ceti's degree-one Hurewicz isomorphism
 map in degree one is its negative (`HomotopyGroup.hurewiczHom_hom_one_eq_neg_hurewicz₁`); this
 roadmap uses Tau Ceti's sign. Own two extensions. First, the same isomorphism for a
 path-connected space in an arbitrary universe, by the proof of the pinned one. Second, its
-cubical form: compose with `TauCeti.singularCubicalHomologyIso`, so that a loop goes to the class
-of the same path read as a `1`-cube, with no independent sign or map, naturally in based maps.
+cubical form: compose with `TauCeti.singularCubicalHomologyIso`, naturally in based maps, with
+no independent map. A loop then goes to **minus** the class of the same path read as a `1`-cube
+(`TauCeti.HurewiczOne.hurewiczCubicalHomologyAddEquiv_ofMul_of_mk`): the cubical boundary of a
+`1`-cube `c` is `c(0) − c(1)`, while the simplicial boundary of a `1`-simplex `σ` is `σ(1) − σ(0)`,
+and the comparison carries the class of the cube to Stage 8.3's Hurewicz class
+(`GenLoop.singularCubicalHomologyIso_inv_cubicalHurewicz`), the negative of Tau Ceti's.
 The source uses it for `H₁(Ω²Q) ≅ π₃(Q)` in Proposition 5.11, whose Moore-loop form is Tau Ceti's
 `TauCeti.MooreLoopSpace.doubleFirstCubicalHomologyAddEquiv` when `π₂(Q) = 0`. *Needs:* Tau Ceti
 `TauCeti.HurewiczOne.hurewiczHomologyAddEquiv` and `TauCeti.singularCubicalHomologyIso`.
 
 **Checks.**
-- `S¹`: `π₁ = ℤ = H₁`, and the cubical image of the standard loop is the `1`-cube
-  `t ↦ e^{2πit}`, a cycle generating `H^□_1(S¹)`; a transport through Stage 8.3's map would send
-  the loop to the negative of that generator.
-- On `0`-chains Tau Ceti's comparison sends a point to the same point and on the model `1`-cube
-  the image of the identity `1`-simplex is the identity `1`-cube, so a path and its cube agree
-  in `H₁`, with no sign.
+- `S¹`: `π₁ = ℤ = H₁`, and the `1`-cube `t ↦ e^{2πit}` is a cycle generating `H^□_1(S¹)`. The
+  comparison carries its class to minus the fundamental class of `S¹`
+  (`TauCeti.singularCubicalHomologyIso_inv_cubicalHurewicz_circleGenLoop`), so the cubical
+  Hurewicz isomorphism sends the standard loop to minus that generator; a transport through Stage
+  8.3's map would send it to the generator itself.
+- Over the model `1`-cube the two boundaries differ by a sign, `∂c = c(0) − c(1)` and
+  `∂σ = σ(1) − σ(0)`, so a path and its cube have opposite classes in `H₁` under the comparison,
+  and the cubical Hurewicz homomorphism on `π₁` is minus the cubical Hurewicz isomorphism
+  (`HomotopyGroup.cubicalHurewiczHom_zero_eq_neg_hurewiczCubicalHomologyAddEquiv`).
 - `S¹ ∨ S¹`: `π₁` is free on `a, b`, `H₁ = ℤ²`, and the commutator `aba⁻¹b⁻¹` is nullhomologous
   but not nullhomotopic. Its singular `1`-simplex is homologous to `a + b − a − b = 0` by the
   relations `σ_{fg} ∼ σ_f + σ_g` and `σ_{f̄} ∼ −σ_f` of the proof of Hatcher's Theorem 2A.1
@@ -552,13 +560,16 @@ AlgebraicTopology §4.10 and Stages 5.5, 8.3 and 8.8c, Tau Ceti `TauCeti.killHom
 uniquely 2-divisible (a `ℤ[1/2]`-module); no finite generation is assumed. In `Suggested.lean`
 this is `bijective_sq_homotopyGroup_of_mod_two_acyclic`, for a space in an arbitrary universe,
 with the coefficient group `ZMod 2` lifted to that universe and taken as a `ℤ`-module, and the
-conclusion that squaring is bijective on `π_{n+2}(Y, y)`. The
+conclusion that squaring is bijective on `π_{n+2}(Y, y)`. Tau Ceti states it as
+`TauCeti.isUniquelyTwoDivisible_homotopyGroup_of_subsingleton_singularHomology`, over any ring
+`k ≃+* ZMod 2`, with the conclusion `IsUniquelyTwoDivisible` on `π_{n+2}(Y, y)`. The
 proof is the induction: start with `Z = Y`, which is 1-connected, and `n = 2`; the lemma shows
 that `π_2 Y` is uniquely 2-divisible and gives a 2-connected `Z'` with `H̃_*(Z'; 𝔽₂) = 0` and
 `π_k Z' ≅ π_k Y` for `k ≥ 3`; applying it to `Z'` with `n = 3`, and so on, shows that every
 `π_i(Y)`, `i ≥ 2`, is uniquely 2-divisible, and `π_1 Y = 0`. Only this direction is used. A
-uniquely 2-divisible group has `G ⊗ ℤ/2 = 0`, which is how Layer 10 item 5 applies it. *Needs:*
-the one-step lemma.
+uniquely 2-divisible group has `G ⊗ ℤ/2 = 0`, which is how Layer 10 item 5 applies it. This is
+the statement of Dwyer's Lemma 6.2, which M. Damian (private communication, 2026) indicates as the
+repair of the source's proof of Theorem 5.15. *Needs:* the one-step lemma.
 
 **Checks (Eilenberg–MacLane spaces and mod-2 vanishing).**
 - `K(ℤ, 1) = S¹` up to weak equivalence and `K(ℤ/2, 1) = ℝP^∞`; `H̃_*(ℝP^∞; 𝔽₂) ≠ 0`, and
@@ -831,7 +842,7 @@ topological group with its Moore form, and `π_{j+1}(Ω^k X) ≅ π_{j+1+k}(X)`.
 - The path-loop fibration `ΩS¹ → PS¹ → S¹`, the Moore-path replacement of the inclusion of a
   point, with its transitive lifting function by concatenation.
 - For `Q = S¹`, `𝓛S¹` has components indexed by the winding number, and `𝓛₀S¹ ≃ S¹` through
-  the constant loops.
+  the constant loops (`Circle.freeLoopHomotopyEquiv : C(S¹, S¹) ≃ₕ ℤ × S¹`, `f ↦ (deg f, f 1)`).
 
 ### Dependencies
 
@@ -948,14 +959,20 @@ DGAInfinity Layer 5 (semi-free modules, derived tensor products).
   and the relative comparison, and record the finite coefficients of `a` as the Brown row `m_x`.
   Carry out this induction with the attaching and basepoint-change homotopies. An arbitrary
   choice of a matrix satisfying the Maurer–Cartan equation is not this constructor.
-- Build the comparison first on finite subcomplexes and relative cell attachments, with
-  compatible maps and homotopies under inclusions; prove independence of the paths,
-  characteristic data and representatives. Extend to arbitrary cell sets by the filtered-colimit
-  and direct-sum comparison. Each chain and differential row has finite support; no completion
-  or product over all cells is introduced. Since `R` is homologically nonnegative and cell
-  degrees are nonnegative, the base-skeleton filtration in each total degree has the bounded
-  range needed for the relative-cell comparison. Keep the separate arbitrary-cell-set colimit
-  proof, not an unstated finite-type assumption.
+- Build the comparison on an arbitrary cell set, with no finite-type assumption, and prove
+  independence of the paths, characteristic data and representatives. Tau Ceti does this
+  directly, without a colimit over finite subcomplexes: the model
+  (`TauCeti.exists_semifreeModel_pathFromChain`, chosen as `TauCeti.brownModel`) is attached
+  along the filtration of `C_*(P_b B; A)` by the skeleta of `B`, one dimension of cells at a
+  time, and is a quasi-isomorphism onto all of `C_*(P_b B; A)` because a chain on the based path
+  space lies over a finite skeleton (`TauCeti.iSup_pathFromChainSkeleton_eq_top`); two choices
+  are homologous (`TauCeti.nonempty_rowFiniteHomologous_brownModel_brownModel`). Each chain and
+  differential row has finite support; no completion or product over all cells is introduced.
+  Since `R` is homologically nonnegative and cell degrees are nonnegative, the base-skeleton
+  filtration in each total degree has the bounded range needed for the relative-cell
+  comparison. Still own the relative version over a CW pair and the compatibility of the
+  models, their maps and homotopies under subcomplex inclusions, which the direct construction
+  does not give.
 - Prove `P_B → C_*(P_b B; A)` is a quasi-isomorphism from that relative-cell construction.
   Contract `P_b B` to its constant path by rescaling and truncating Moore paths, construct the
   induced chain homotopy, and conclude that its augmentation and `P_B → A` are
@@ -1658,7 +1675,7 @@ completeness, and it reaches no other contact form defining `ξ`.
 *Needs:* Tau Ceti's closed characteristics, contact type, contact forms and Reeb vector fields,
 Tau Ceti `TauCeti.IsContactType.isContactForm_mpullback`,
 `TauCeti.mpullback_globalFlow_comp_eq_symplectization`, `TauCeti.IsLiouvilleDomain.injOn_flowOf`
-and `TauCeti.IsLiouvilleDomain.flowOf_notMem`, ContactGeometry CG4 (the Liouville collar of the
+and `TauCeti.IsLiouvilleDomain.flowOf_notMem`, ContactGeometry Layer 4 (the Liouville collar of the
 contact-type step), DifferentialGeometry Layers 0–1 and 3, item 2.
 
 **Checks.**
@@ -1812,7 +1829,7 @@ every dimension under the standing aspherical and atoroidal hypotheses (Barraud�
 Layer 0 item 1 consumes their oriented product-face fundamental-chain systems. The regular
 analytic loci additionally carry the differentiable charts, tangent-kernel identifications,
 evaluation and action maps and determinant comparisons used in constructing those spaces;
-topological corners alone do not supply that analysis. *Needs:* item 1, HeegaardFloer F0, F1 and
+topological corners alone do not supply that analysis. *Needs:* item 1, HeegaardFloer F0, Layer 3 and
 F2.2–F2.5, Layer 0 item 1.
 
 **Checks.**
@@ -1830,7 +1847,7 @@ F2.2–F2.5, Layer 0 item 1.
 Construct coherent orientations through determinant lines of stabilized Cauchy–Riemann
 operators (HeegaardFloer F1); prove the gluing sign `(−1)^{dim V₂ · ind D₁}` (the source's Lemma
 3.1) and the boundary-orientation comparison on `𝓜(x, z) × 𝓜(z, y)` (Proposition 3.3).
-*Needs:* item 2, HeegaardFloer F1 (determinant lines).
+*Needs:* item 2, HeegaardFloer Layer 3 (determinant lines).
 
 **Checks.**
 - With `dim V₂ = 0` or `ind D₁` even the gluing sign is `+1`.
@@ -1976,7 +1993,7 @@ On the actual aspherical overlap, where Γ=0, retain the path-level dictionary g
   is `0` and the index is `1`, equal to the spectral flow `+1` of `B = tanh s` from `−1` to `1`;
   the sign convention `ind D = SF(B)` is fixed by this instance, and `−SF(B)` would give `−1`.
 
-*Needs:* PseudoholomorphicCurveAnalysis PH3, PH4.2, PH5.1–PH5.2, PH6.3 and PH7.2; HeegaardFloer F0, F1.1–F1.5, F2.1–F2.5 and F2.6a–d; MorseNovikov N1; Layer 6 items 0–2; conventions (sign dictionary); Salamon §§1.4 and 2.4.
+*Needs:* PseudoholomorphicCurveAnalysis PH3, §4.2, §§5.1–5.2, §6.3 and §7.2; HeegaardFloer F0, F1.1–F1.5, F2.1–F2.5 and F2.6a–d; MorseNovikov N1; Layer 6 items 0–2; conventions (sign dictionary); Salamon §§1.4 and 2.4.
 
 ### 7.C.1 Capped loop cover, periods and the time-dependent variational equation
 
@@ -2065,7 +2082,7 @@ For an arbitrary symplectomorphism ψ, construct the **linear seam application**
   `LJz = (−4, −4) = −2aJz`, as `LJz = 2bz − 2aJz` predicts, whereas a `C_J` commuting with `J`
   would give `LJz = 0`.
 
-*Needs:* 7.C.0–7.C.1; PseudoholomorphicCurveAnalysis PH4.2 and PH5.1; HeegaardFloer F0, F1.1–F1.4, F2.2a and F2.2c; Salamon §§2.1–2.7; Floer–Hofer–Salamon Lemma 6.5.
+*Needs:* 7.C.0–7.C.1; PseudoholomorphicCurveAnalysis §4.2 and §5.1; HeegaardFloer F0, F1.1–F1.4 and §4.2 (items a and c); Salamon §§2.1–2.7; Floer–Hofer–Salamon Lemma 6.5.
 
 ### 7.C.2a Ordered determinant kernels, count functionals and family conventions
 
@@ -2107,7 +2124,7 @@ Prove the simultaneous Morse/Fredholm realization of this complete system, inclu
   functional, and at `(i, j) = (0, 1)` is `−1`, which with the family factor gives the
   degree-one inverse-homotopy readout `(−1)^{n+1}` stated above.
 
-*Needs:* 7.C.2; 7.C.1a; HeegaardFloer F1 (determinant lines).
+*Needs:* 7.C.2; 7.C.1a; HeegaardFloer Layer 3 (determinant lines).
 
 ### 7.C.2b Raw individual continuation sections
 
@@ -2155,7 +2172,7 @@ Consume HeegaardFloer F2.2a and F2.2c for the two-map unique-continuation and ac
 
 For a supplied domain-parametrized problem with specified variation space, fixed regions, collision strata and face restrictions, group sphere attachments by their actual common structure in the chosen tame or compatible lane. Wherever the structure depends only on t, every equal-t attachment belongs to the same group, including distinct s or domain points. Fixed pole groups use J₀. Free domain attachment points admit independent localized directions only when those directions belong to the supplied variation space. Apply the common-J theorem within a group and prove the resulting conditional combined range and restriction laws. Actual continuation/PSS applications instantiate this theorem after their carriers and strata exist: fixed end/tail groups consume the selected t-families, free groups consume their actual interior directions, and relative true faces consume their previously selected face data. Their collision, matching, smooth-selection and corner laws are construction outputs of those applications. The grouped theorem uses the selected lane’s actual tangent space and coefficient/coercivity bounds; a compatible-only range theorem is not an input to the arbitrary-tame conclusion.
 
-*Needs:* HeegaardFloer F2.2a, F2.2c and F2.6a–d; 7.C.2b(i).
+*Needs:* HeegaardFloer §4.2 (items a and c) and F2.6a–d; 7.C.2b(i).
 
 #### 7.C.2b(v) Compact exhaustion within each actual stratum
 
@@ -2476,7 +2493,7 @@ For a non-time-invariant cylinder, `u_s` and `u_t` are linearly independent as g
   one-dimensional and the translation-quotient count `r − 1` applies, giving `0` at `r = 1`; the
   two-dimensional orbit, and the exclusion at `r = 1`, concern only the non-time-invariant locus.
 
-*Needs:* 7.C.5; PseudoholomorphicCurveAnalysis PH5.1.
+*Needs:* 7.C.5; PseudoholomorphicCurveAnalysis §5.1.
 
 ### 7.C.5b PSS maps and equivalence
 
@@ -2718,7 +2735,7 @@ Construct J/K continuation with fixed nondegenerate ends, actual energy/support 
 
 *Needs:* Layer 6 item 1; Layer 7 items 1–2; 7.C.1–7.C.4 and 7.C.6 (cylinder analysis,
 continuation and support, instantiated with the seam); 7.C.2 (the linear seam application and
-the Hamiltonian untwisting); MorseNovikov N1; HeegaardFloer F1 (the relative index and
+the Hamiltonian untwisting); MorseNovikov N1; HeegaardFloer Layer 3 (the relative index and
 determinant); Layer 2 item 1; Lee I §3.1.
 
 ### 7.T Floer–Novikov torsion and its periodic-flow correction
@@ -2789,7 +2806,7 @@ Construct the Chern comparison for the positive-compatible vertical bundle (V,I)
   has `−1`: the reflected cylinder sweeps the same class on the native ordered domain and the
   negative class on the source-ordered one, so the two carriers must be kept apart.
 
-*Needs:* 7.T.1; 7.C.2a (orientation conventions); 7.C.0 (the action dictionary); MorseNovikov N4.
+*Needs:* 7.T.1; 7.C.2a (orientation conventions); 7.C.0 (the action dictionary); MorseNovikov Layer 4.
 
 ### 7.T.3 w⁺ raw cylinders and regular-data theorem
 
@@ -2838,7 +2855,7 @@ Use N4's actual `Localization(nonZeroDivisors)` and finite characteristic-zero f
   field components, and a complex acyclic on one and not the other has `τ_F = (a⁻¹, 0)`, which
   is why `τ_F` lives in the whole total quotient and not in its units.
 
-*Needs:* MorseNovikov N1 and N4; 7.T.3.
+*Needs:* MorseNovikov N1 and Layer 4; 7.T.3.
 
 ### 7.T.5 Periodic formal flow and rational zeta
 
@@ -2933,7 +2950,7 @@ Construct cutoff-compatible endpoint/event-limit matrices and their supported ch
   and `ζ` factors of a death cancel only to all orders (their first-order truncations multiply
   to `1 − β²e^{2A}`, not to `1`); the Type II cancellation is an all-order statement.
 
-*Needs:* 7.T.4–7.T.6; MorseNovikov N1 and N4; Hutchings §7.5.
+*Needs:* 7.T.4–7.T.6; MorseNovikov N1 and Layer 4; Hutchings §7.5.
 
 ### 7.T.8 Corrected Hamiltonian-connected invariant
 
@@ -2980,7 +2997,7 @@ whose image under `i_(−P_X)` is the constructed completed I_F for every regula
 These checks do not assert an integral zeta formula, a quantitative fixed-point bound, a
 nonabelian `s`-cobordism theorem or equality with a general genus-one curve count. Lee I,
 §§2.1–2.3, 3.3 and 4–6, and Lee II give the degenerate gluing and orientation constructions.
-*Needs:* 7.T.8, MorseNovikov N1 and N4, HamiltonianReduction R1a.2 (the identity component
+*Needs:* 7.T.8, MorseNovikov N1 and Layer 4, HamiltonianReduction R1a.2 (the identity component
 `Symp₀` and its topology, for the transport of `f` and `C`).
 
 ### Examples
@@ -2999,7 +3016,7 @@ nonabelian `s`-cobordism theorem or equality with a general genus-one curve coun
 ### Dependencies
 
 PseudoholomorphicCurveAnalysis PH1–PH7; HeegaardFloer Lanes F0–F2 and Lane M; Tau Ceti's local
-compactness of pseudoholomorphic curves; MorseNovikov N1 and N4;
+compactness of pseudoholomorphic curves; MorseNovikov N1 and Layer 4;
 MorseTheory M4; SymplecticGeometry S0; CharacteristicClasses
 C3.2; Layer 6; Tau Ceti's Moore loops; Layer 0 item 1 (for the fundamental chains consumed by Layer 8).
 Source: Salamon, *Lectures on Floer homology*, §§1.4–1.5, 2.4, 3.2–3.4 and 4.2; Audin–Damian,
@@ -3137,7 +3154,9 @@ the spectral sequence with `E²_{p,q} = SH_p(W; H_q(𝓕))`, the classical sympl
 coefficients in the local system `H_q(𝓕)` (Theorem 3.49(i)), which converges to `SH_*(W; 𝓕)`
 when either `H_*(𝓕)` is bounded below and `SH_*(W; H_q(𝓕))` is bounded below uniformly in `q`,
 or both are bounded above in the same sense (Theorem 3.49(ii), conditions (A) and (B),
-`bdho-cotangent` lines 2956–2967). *Needs:* items 3–6, Layer 7 item 5, Layer 6 item 2.
+`bdho-cotangent` lines 2956–2967). The abutment printed in the source's Theorem 3.49(ii) omits the
+coefficients; it is `SH_*(W; 𝓕)` (M. Damian, private communication, 2026). *Needs:* items
+3–6, Layer 7 item 5, Layer 6 item 2.
 
 **Checks.**
 - For `𝓕` concentrated in degree `0` this is Layer 7 item 5's symplectic homology with local
@@ -3265,7 +3284,12 @@ AlgebraicTopology §4.10.
   the source's Lemma 4.5. Part 1 of the source's Lemma 4.5, the retraction of the Moore loops of
   length `≤ L` onto the unit-speed ones, is false on the Moore carrier (conventions) and is not
   consumed by the source: its only use, in the proof of Lemma 4.15, is `geoʳ ∘ evᵣ ≃ id` on the
-  compact set `⋃_x π ∘ Im ∘ q̄_x(𝓜̄(x))`, which the compact-family lemma supplies.
+  compact set `⋃_x π ∘ Im ∘ q̄_x(𝓜̄(x))`, which the compact-family lemma supplies. M. Damian
+  (private communication, 2026) indicates another repair: the inclusion of the loops parametrized
+  proportionally to arc length is a homotopy equivalence (Anosov, Theorems 2–3; Goresky–Hingston,
+  Proposition 2.2), combined with the comparison of `H¹` and continuous loops (Chataur,
+  Proposition 2.3.1). That route works with `H¹` loops of period `1` in the `H¹` topology, which
+  this roadmap does not build, so the compact-family lemma is kept.
 
 **Checks.**
 - For `Q = S¹` the `E²` pages of both sides for `𝓕 = C_*(Ω𝓛S¹)` agree componentwise, with
@@ -4734,6 +4758,15 @@ topology, every class `A ∈ H₂(X; ℤ)` and every `k ≥ 0`:
 - G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter I: Layer 2.
 - R. Palais, *Local triviality of the restriction map for embeddings*, Comment. Math. Helv. 34
   (1960): Layer 1 item 6.
+- D. V. Anosov, *Certain homotopies in the space of closed curves*, Math. USSR Izv. 17 (1981),
+  423–453, Theorems 2–4: Layer 9 item 3 (the alternative repair of Lemma 4.5).
+- M. Goresky, N. Hingston, *Loop products and closed geodesics*, Duke Math. J. 150 (2009),
+  117–209, Proposition 2.2: Layer 9 item 3 (the alternative repair of Lemma 4.5).
+- D. Chataur, *A bordism approach to string topology*, Int. Math. Res. Not. 2005, no. 46,
+  2829–2875, Proposition 2.3.1: Layer 9 item 3 (the alternative repair of Lemma 4.5).
+- W. G. Dwyer, *The centralizer decomposition of BG*, in *Algebraic Topology: New Trends in
+  Localization and Periodicity*, Progr. Math. 136, Birkhäuser, 1996, 167–184, Lemma 6.2: Layer 1
+  item 4 (mod-2 vanishing).
 - M. Audin, M. Damian, *Morse Theory and Floer Homology*, Universitext, Springer, 2014 (the
   authors' online edition), Chapters 6–11: Layer 7 items 1–4.
 - D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. 7 (1999), §§1.4–1.5, 2.4–2.7,

@@ -601,7 +601,7 @@ it consumes the pinned generic API.
 Mathlib's `FormalGroup` carrier and the pinned Tau Ceti formal-group tree
 listed under Exact supplier contracts. F1.5's p-typical theory uses
 F1.1–F1.3 and the pinned Lazard ring, and Ravenel's route to the
-classification uses that p-typical theory; no section of F1 uses a later
+classification uses that p-typical theory; no section of Layer 1 uses a later
 layer.
 
 ## Layer 2: F2. Complex orientations and Quillen's theorem
@@ -637,9 +637,9 @@ complex-induced class by (−1)^r in quaternionic rank r. State the
 higher-rank splitting, Whitney and naturality laws separately for these
 orientations and use the standard normalization for e_Sp.
 Do not impose this normalization on an arbitrary independent E orientation.
-*Needs:* GeneralizedCohomology G4 (the chosen complex orientation, the
+*Needs:* GeneralizedCohomology Layer 4 (the chosen complex orientation, the
 finite projective-bundle theorem and the two quaternionic orientations)
-and G3.4 (the Milnor sequence of a telescope, for CP∞×CP∞);
+and §G3.4 (the Milnor sequence of a telescope, for CP∞×CP∞);
 TopologicalKTheory's Conventions (the Bott
 class); Mathlib `FormalGroup` and `FormalGroup.𝔾ₘ`, and F1.1's
 `TauCeti.FormalCoordinate` for the comparison of two orientations.
@@ -759,7 +759,8 @@ TangentialBordism consumes these operations, algebras and towers.
 *Needs:* AlgebraicTopology's ordinary cohomology with cup products, Stage
 5.5's cohomological Serre spectral sequence and Stage 8.8–8.10's
 Eilenberg–MacLane models, universal classes and representability;
-GeneralizedCohomology G2's cofiber sequences, G2.7's HF_p, G3.2's
+GeneralizedCohomology Layer 2's cofiber sequences,
+GeneralizedCohomology §G2.7's HF_p, GeneralizedCohomology §G3.2's
 presentation of HF_p by its levels with the Milnor sequence of their
 restriction tower, G3.8's homotopy limits and their Milnor sequence (for
 the HF_p-nilpotent completion) and G3.9's derived p-completion. Hatcher,
@@ -846,8 +847,8 @@ composition, Cartan, naturality and Thom/Gysin formulas, and their agreement
 with coordinate changes. Supply duality/completion hypotheses for infinite
 families; a graded dual is not an unqualified algebraic dual.
 *Needs:* F2.2 (the HF_p-Adams towers, Milnor primitives and change of
-rings); GeneralizedCohomology G4 (projective-bundle comparison) and
-G5.3–G5.4 (Thom model of MU and Thom product); F1.2's pinned
+rings); GeneralizedCohomology Layer 4 (projective-bundle comparison) and
+§G5.3–G5.4 (Thom model of MU and Thom product); F1.2's pinned
 `TauCeti.LazardRing.lift`, `TauCeti.LazardRing.mvPolynomialEquiv` and
 Hopf-algebroid structure maps for the comparison with L and with
 (L,L[b₁,b₂,…]).
@@ -942,8 +943,8 @@ ring and Quillen's unoriented operation proof
 universal property of MO.
 TangentialBordism consumes these real formal laws; its geometric cycles
 and manifold representatives are not inputs here. *Needs:*
-GeneralizedCohomology G4 (real projective comparisons and Euler classes),
-G3.4 (the Milnor sequence of a telescope, for RP∞×RP∞) and G5.3–G5.4 (the
+GeneralizedCohomology Layer 4 (real projective comparisons and Euler classes),
+§G3.4 (the Milnor sequence of a telescope, for RP∞×RP∞) and §G5.3–G5.4 (the
 Thom model of MO, for its universal property); F1.4's
 pinned `TauCeti.ExponentTwoLazardRing`,
 `ExponentTwoLazardRing.lift` and `ExponentTwoLazardRing.gradedLift`; F2.4's
@@ -1282,7 +1283,7 @@ graded suspension/composition convention. The sphere case R=S gives
 ordinary stable brackets. *Needs:* pointed CW complexes and their
 homotopy classes from AlgebraicTopology; GeneralizedCohomology G2.4
 (strict associative ring spectra and transferred module model structures)
-and G2.5 (sphere/space comparison); Toda is a cited source.
+and GeneralizedCohomology G2.5 (sphere/space comparison); Toda is a cited source.
 
 **Checks.**
 - The swap of the two circle factors of S² has degree (−1)^(1·1)=−1, so
@@ -1756,7 +1757,7 @@ spectral-ring realization. Prove the coordinate-independent criterion
 and height-stratum flatness formulation used for elliptic curves.
 *Needs:* F5.1–F5.3; F4.3's comodules and dualizable generators;
 GeneralizedCohomology G2.4 (finite spectra, cofibers and filtered
-colimits) and G5.1 (finite duality); G3.1 is consumed only for
+colimits) and G5.1 (finite duality); GeneralizedCohomology G3.1 is consumed only for
 cohomological representability, which this homology argument does not
 replace.
 
@@ -1849,7 +1850,7 @@ Proposition 2.6, p. 54), so the obstruction to lifting a ⋆-isomorphism
 from A/m^r to A/m^(r+1) is cancelled by a unique correction of θ and of the
 ⋆-isomorphism. *Needs:* Mathlib `FormalGroup.map`, `MvPowerSeries`,
 `IsLocalRing`, `IsNoetherianRing`, `IsAdicComplete`; Tau Ceti
-`TauCeti.FormalGroupIso`, `FormalGroup.height`; F1's cocycle lemma and
+`TauCeti.FormalGroupIso`, `FormalGroup.height`; Layer 1's cocycle lemma and
 obstruction API (`TauCeti.existsUnique_eq_smul_lazardCocycle` and module
 `Obstruction`); for the uniqueness of the ⋆-isomorphism and of θ in the
 induction, the pinned rigidity `TauCeti.FormalGroupIso.eq_of_map_residue_eq`.
@@ -3197,8 +3198,8 @@ F5.2–F5.4 (Landweber filtration and exactness); F5.5 (the formal-group
 automorphism and deformation carriers); F6.1; F6.2's ghost bound;
 ProfiniteCohomology (continuous cohomology of the stabilizer groups);
 RepresentationTheory SchurWeyl Layers 0, 2 and 5; GeneralizedCohomology
-G2.4, G3.8, G4 (the projective-bundle theorem, for the basis of BP_*CP^j)
-and G5.1; Mathlib `WittVector`. Ravenel and Symonds are cited sources.
+G2.4, G3.8, Layer 4 (the projective-bundle theorem, for the basis of BP_*CP^j)
+and §G5.1; Mathlib `WittVector`. Ravenel and Symonds are cited sources.
 
 **Checks.**
 - n=1, X=Hℚ: L₁Hℚ=Hℚ, L_(K(1))Hℚ=0 since K(1)∧Hℚ=0, L₀Hℚ=Hℚ and the
@@ -3452,13 +3453,14 @@ Morava E∞ realizations, completed stabilizer cooperations and θ-algebra
 obstruction theory are EllipticCohomology E2 targets; this layer supplies their
 local categories and fracture functors.
 
-*Needs:* GeneralizedCohomology G2 (simplicial model of spectra and
-projective BG-diagrams), G2.11 (enriched, quasicategorical and monoidal
-foundations), G3.4 (telescopes and their Milnor sequences, for R⁰(BG),
-K(n)^*(BC_p) and the countable-cell models), G3.8 (homotopy limits and
-their Milnor sequence), G3.9 (derived p-completion),
-G4.3–G4.5 (Thom isomorphisms, Euler classes and complex orientations, for
-the Gysin sequence of the circle bundle over CP∞), G5.1 (finite duality) and G5.4 (strict MU); F3.2 and F3.3 (K(n), its
+*Needs:* GeneralizedCohomology Layer 2 (simplicial model of spectra and
+projective BG-diagrams), §G2.11 (enriched, quasicategorical and monoidal
+foundations), §G3.4 (telescopes and their Milnor sequences, for R⁰(BG),
+K(n)^*(BC_p) and the countable-cell models),
+GeneralizedCohomology §G3.8 (homotopy limits and their Milnor sequence),
+§G3.9 (derived p-completion),
+§G4.3–G4.5 (Thom isomorphisms, Euler classes and complex orientations, for
+the Gysin sequence of the circle bundle over CP∞), §G5.1 (finite duality) and §G5.4 (strict MU); F3.2 and F3.3 (K(n), its
 p-series v_n x^(p^n), and E(n)); F4.1 (the derived right-module category
 over strict MU_(p)); F5.4 (Landweber exactness, for the represented
 theories and the Hasse square); F6.1 (Bousfield localization); F6.3 (the
@@ -3633,7 +3635,7 @@ coefficient maps on Euler and extension classes.
 for MU^*(X×BT)), G3.8 (the homotopy Milnor sequence of the mapping
 towers), G4 (projective bundles and Thom multiplicativity), G4.5 (complex orientation), G5.1
 (finite duality), G5.4 (MU), G5.5 (the MU→Hℤ coefficient square) and G5.7
-(torus actions, Thom families, mapping towers); F1–F3 (formal group and
+(torus actions, Thom families, mapping towers); Layers 1–3 (formal group and
 p-typicalization); F5.1–F5.2 (quotients A/I_h and the finite Landweber
 filtration); F6.3's p-typical ring comparison and F6.4's polynomial
 coefficient isomorphism; CharacteristicClasses' Conventions;

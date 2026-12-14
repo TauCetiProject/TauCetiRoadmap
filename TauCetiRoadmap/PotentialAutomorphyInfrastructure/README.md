@@ -224,7 +224,7 @@ The coefficient lattices are the integral dual Weyl modules, not arbitrary stabl
 
 Define `IntegralDualWeylModule`. Let `𝒢` be a split reductive group scheme over `O` with maximal torus `T`, Borel subgroup `B ⊇ T` and opposite Borel `B⁻`, and let `λ ∈ X*(T)` be dominant for `B`. The integral dual Weyl module `A(𝒢;λ)` is the `O`-module of algebraic induction from `B⁻, (ind_{B⁻}^{𝒢} λ)(O)`: the functions `f` in `O[𝒢] ⊗ O(λ)` with f(gb) `= λ(b)⁻¹f(g)` for all points `b` of `B⁻`, with `𝒢(O)` acting by left translation. For `GLₙ` over `O` with the upper Borel and descending `λ`, write `V_λ = A(GLₙ;λ)`; for `λ ∈ (ℤⁿ₊)^{Hom(F,E)}` put `V_λ = ⊗_τ V_{λ_τ}`, a finite free `O`-module with an action of `∏_{v|p} GLₙ(O_{F_v})`, and define `V_λ̃` for `G̃` in the same way through the split isomorphisms at the places above `p`. Rationally `V_λ ⊗ E` is the irreducible representation of highest weight `λ`; integrally `V_λ` is this particular lattice (Geraghty's `M_λ`), and the duality and splitting statements below are about it.
 
-(ACC, §2.2.1, p. 918; Newton–Thorne, §2.2.7, arXiv pp. 12–13, citing Jantzen I.3.3, I.5.12 and II.4.5). *Needs:* Tau Ceti ReductiveGroups L9 (pinned split group schemes and base change); Tau Ceti ReductiveGroups, Layer 1 (comodules); IHG §6.4 (the case `GL₂` over `ℤ` and its sign convention).
+(ACC, §2.2.1, p. 918; Newton–Thorne, §2.2.7, arXiv pp. 12–13, citing Jantzen I.3.3, I.5.12 and II.4.5). *Needs:* Tau Ceti ReductiveGroups Layer 9 (pinned split group schemes and base change); Tau Ceti ReductiveGroups, Layer 1 (comodules); IHG §6.4 (the case `GL₂` over `ℤ` and its sign convention).
 
 Its interface includes:
 
@@ -247,7 +247,7 @@ Its interface includes:
 
 Prove `dual_weyl_levi_splitting`. Let `P = M ⋉ N` be a parabolic subgroup of `𝒢` containing `B`, with Levi `M ⊇ T`, and `λ` dominant. Then, as O[M(O)]-modules, `A(𝒢;λ) = A(M;λ) ⊕ K`, where `A(M;λ)` is the sum of the T-weight spaces of weights `λ − μ` with `μ` a non-negative integral combination of the simple roots of `M; N(O)` acts trivially on `A(M;λ)`, which therefore lies in `A(𝒢;λ)^{N(O)}`. The decomposition is compatible with tensor products over embeddings. For the Siegel parabolic `P =` GU of `G̃` at the split places above `p` and `λ̃` the unitary weight of `λ` (`UnitaryLeviWeight`), assume `λ̃` is dominant, equivalently `−λ_{τc,1}≥λ_{τ,1}` at every chosen embedding. Then the summand `A(M;λ̃)` is `V_λ`; hence `V_λ → V_λ̃^{K̃_U}` is a `K̃_P-equivariant` embedding that splits K-equivariantly.
 
-(Newton–Thorne, §2.2.7, Proposition 2.10(2) and Corollary 2.11, arXiv pp. 13–14; ACC, §2.4.1, proof of Theorem 2.4.4, p. 945). *Needs:* `IntegralDualWeylModule`; `UnitaryLeviWeight`; Tau Ceti ReductiveGroups L7.
+(Newton–Thorne, §2.2.7, Proposition 2.10(2) and Corollary 2.11, arXiv pp. 13–14; ACC, §2.4.1, proof of Theorem 2.4.4, p. 945). *Needs:* `IntegralDualWeylModule`; `UnitaryLeviWeight`; Tau Ceti ReductiveGroups Layer 7.
 
 The proof decomposes `A(𝒢;λ)` into T-weight spaces over `O`, checks M-stability and triviality of `N` on the first summand after inverting `p`, and identifies it with `A(M;λ)` integrally: Frobenius reciprocity gives a nonzero M-map to `A(M;λ)`, and it is injective modulo `ϖ` because the B-socle of the reduction is the highest weight line.
 
@@ -287,7 +287,7 @@ For the dual-Weyl coefficient lattice `V_λ̃`, choose an integral highest weigh
 
 At split rational primes use IG.0.4's restriction isomorphism from its operator algebra to the unitary algebra, with `T_{i,v}↦T⁰_{i,v}`. Localizations agree as in IG.0.5; passage from full-algebra support uses its finite-torsion decomposition over ideals above the operator ideal. At other unramified places use TorsionCohomologyInfrastructure §3b.1a's inclusion of the unitary algebra into the similitude algebra and its commuting unnormalized Satake square. Pure multiplier Hecke operators retain the central character. Neither function restriction on the full algebra nor division by a component count defines these comparisons.
 
-(ACC, §2.2.1, pp. 916–919, and proof of Theorem 2.3.3, pp. 936–937; Scholze, Theorem IV.1.1; Caraiani–Scholze, Lemma 2.1.1 and §§2.5–2.6.) *Needs:* HodgeTateAndCanonicalSubgroups §§2.1–2.13, 3.4–3.8; PerfectoidShimuraVarieties §§1.2, 2.1–2.3, 2.5, 2.8, 3.6–3.9; TorsionCohomologyInfrastructure §§1.2, 3b.1a; IgusaVarietiesAndTorsionConcentration IG.0.3–IG.0.6; `integral_model_comparison`.
+(ACC, §2.2.1, pp. 916–919, and proof of Theorem 2.3.3, pp. 936–937; Scholze, Theorem IV.1.1; Caraiani–Scholze, Lemma 2.1.1 and §§2.5–2.6.) *Needs:* HodgeTateAndCanonicalSubgroups §§2.1–2.13, 3.4–3.8; PerfectoidShimuraVarieties §§1.2, 2.1–2.3, 2.5, 2.8, 3.6–3.9; TorsionCohomologyInfrastructure §§1.2, 3b.1a; IgusaVarietiesAndTorsionConcentration §§0.3–0.6; `integral_model_comparison`.
 
 **Checks.**
 
@@ -302,7 +302,7 @@ At split rational primes use IG.0.4's restriction isomorphism from its operator 
 
 Prove `residual_unitary_galois_inputs`. Let `F` be CM, `n≥1`, and `S=Sᶜ` contain the places above `p` and those ramified over `F⁺`. Require that for each rational prime `l` below a place outside `S`, either `l` is unramified in `F` and no `l`-adic place belongs to `S`, or `l` splits in an imaginary quadratic subfield of `F`. For every `0<a<n`, every good `U(a,a)` level `L` hyperspecial outside `S`, every finite residue-field extension `k′/k` and every finite-dimensional smooth `k′[L_S]`-module `B`, each supported maximal Hecke ideal `η` admits a continuous semisimple rank-`2a` representation over its finite residue field. Its geometric Frobenius polynomial at every `v∉S` is `Σ_j(−1)^j q_v^{j(j−1)/2} T̃_{v,j}X^{2a−j} mod η`, with the unitary operators of ALS.4.13, including inert places. Include all good refinements, subquotient coefficients and dual orientation twists. This constructs `LocallySymmetric.ResidualUnitaryGaloisInput(F,n,O,S)`.
 
-(ACC, Theorem 2.3.8 and proof, pp. 939–940; Newton–Thorne, Theorem 5.7; Scholze, Theorem IV.3.1.) *Needs:* IgusaVarietiesAndTorsionConcentration IG.6.6b; `admissible_torsion_hecke_comparison`; `unitary_similitude_tower_comparison`.
+(ACC, Theorem 2.3.8 and proof, pp. 939–940; Newton–Thorne, Theorem 5.7; Scholze, Theorem IV.3.1.) *Needs:* IgusaVarietiesAndTorsionConcentration §6.6b; `admissible_torsion_hecke_comparison`; `unitary_similitude_tower_comparison`.
 
 On the common field, level and coefficient range, define this instance by transport of IgusaVarietiesAndTorsionConcentration IG.6.6b's residual representation of the lower unitary Levi factors, with its split-place Frobenius polynomial, its derived-invariant support argument and its two-prime removal of auxiliary ramification. Thus the resulting representation is isomorphic, over the supported ideal's finite residue field, to IG.6.6b's representation under `unitary_similitude_tower_comparison`. Its construction uses TorsionCohomologyInfrastructure's `perfectoidComparison`, `heckeContinuity`, `finiteLevelDescent` and `classicalAmbientDeterminant` on the same compact-support complex. Almost errors and nilpotent Hecke kernels retain their distinct meanings. No period-fibre or generic-vanishing result is an input.
 
@@ -312,7 +312,7 @@ The extension outside IG.6.6b's field and rationally saturated bad-set range is 
 
 For finite smooth `B`, use the derived-invariant support argument of IG.6.6a and IG.6.6b: trivialize `B` at a normal good refinement inside `S` and take derived invariants. The Hecke-equivariant filtration shows that any downstairs occurring ideal occurs upstairs, including for subquotients and `B^∨⊗o_L`; pullback need not be injective. Descend the representation to the finite residue field by its Frobenius coefficients and finite-field Brauer triviality, as in ACC Theorem 2.3.8. The resulting ALS predicate equals the predicate obtained by applying these transported supplied residual systems to every factor, level and coefficient in its quantifiers.
 
-(ACC, §2.2.5, (2.2.7), p. 922, Theorems 2.3.5 and 2.3.8, pp. 937–940, and proof of Theorem 2.4.2, pp. 942–945; Newton–Thorne, Theorem 5.7.) *Needs:* IgusaVarietiesAndTorsionConcentration IG.0.4–IG.0.6, IG.6.6a–IG.6.6b; TorsionCohomologyInfrastructure §§2.1, 2.6–2.8, 3b.1–3b.2; `unitary_similitude_tower_comparison`; `ALS:ALS.1,ALS.3,ALS.5a`; `AG:AG2.0–AG2.3`; `IHG:Layers 0–1,4`.
+(ACC, §2.2.5, (2.2.7), p. 922, Theorems 2.3.5 and 2.3.8, pp. 937–940, and proof of Theorem 2.4.2, pp. 942–945; Newton–Thorne, Theorem 5.7.) *Needs:* IgusaVarietiesAndTorsionConcentration §§0.4–0.6, §§6.6a–6.6b; TorsionCohomologyInfrastructure §§2.1, 2.6–2.8, 3b.1–3b.2; `unitary_similitude_tower_comparison`; `ALS:ALS.1,ALS.3,ALS.5a`; `AG:AG2.0–AG2.3`; `IHG:Layers 0–1,4`.
 
 **Checks.**
 
@@ -332,7 +332,7 @@ On the common range, this is the ALS instance obtained by transporting IgusaVari
 
 Precisely, if the supplied determinant representation `σ` has `det(1−Xσ(Frob_v))=P_Sch(X)`, then IG.6.6a's representation is `ρ=σ⊗ε` and `P_Sch(X)=reverse(P_v)(q_vX)`. Thus `det(Y−ρ(Frob_v))=P_v(Y)` in AG2.0's convention. Retain the same geometric Frobenius throughout. The finite smooth coefficient, finite-field and admissible-`S` extension is `admissible_torsion_hecke_comparison`, applied also to the supplied rank-`m` Levi determinant with this polynomial substitution. The supplied finite-cover filtration treats all the stated coefficient subquotients and dual orientation twists, without division by the deck-group order. These inputs precede ALS.4.12–ALS.4.13; no localized-boundary or generic-vanishing theorem is used to construct them.
 
-(Scholze, Theorem V.4.1 and Corollary V.4.3; ACC, Theorem 2.3.5, pp. 937–938, and proof of Theorem 2.4.2, pp. 942–945.) *Needs:* IgusaVarietiesAndTorsionConcentration IG.6.6a; TorsionCohomologyInfrastructure §§3b.1, 4.3, 4.6; `admissible_torsion_hecke_comparison`; `ALS:ALS.1–ALS.3,ALS.5a`; `AG:AG2.0`.
+(Scholze, Theorem V.4.1 and Corollary V.4.3; ACC, Theorem 2.3.5, pp. 937–938, and proof of Theorem 2.4.2, pp. 942–945.) *Needs:* IgusaVarietiesAndTorsionConcentration §6.6a; TorsionCohomologyInfrastructure §§3b.1, 4.3, 4.6; `admissible_torsion_hecke_comparison`; `ALS:ALS.1–ALS.3,ALS.5a`; `AG:AG2.0`.
 
 **Checks.**
 
@@ -355,7 +355,7 @@ Prove `boundary_level_coefficient_comparison`. For the same finite-projective co
 
 Prove `siegel_coefficient_retract`. Under the field and `S` hypotheses of §0.7a, let `K̃` be a good subgroup decomposed with respect to the Siegel parabolic `P =` GU, so that `K̃_P = K̃_U ⋊ K` with `K = K̃ ∩ G(𝔸^∞_{F⁺})`, let `λ` be dominant and assume its unitary weight `λ̃` is dominant, equivalently `−λ_{τc,1}≥λ_{τ,1}` at every chosen embedding above `F⁺`, and fix `m ≥ 1`. Then the pullback of `RΓ(X_K, V_λ/ϖ^m)` to the Siegel stratum is a direct summand of `RΓ(X^P_{K̃_P}, V_λ̃/ϖ^m)` in the derived category of modules over `H(P^S × K̃_{P,S}, K̃_P) ⊗ O/ϖ^m`, and the Satake map `𝒮 = r_G∘r_P` descends to a homomorphism from the image of `T̃^S` acting on the Siegel-stratum complex to the image of `T^S` acting on `RΓ(X_K, V_λ/ϖ^m)`, as in ACC (2.4.7). The summand is built in three steps. First, the Siegel-stratum complex is computed as the `K̃^S_P × K_S-equivariant` derived sections, over the `GLₙ` symmetric space inflated to `P`, of the derived `K̃_{U,S}-invariants` of `V_λ̃/ϖ^m`, following Newton–Thorne's comparison. Second, the inclusion of the summand is the reduction of the embedding `V_λ → V_λ̃^{K̃_{U,S}}` of `dual_weyl_levi_splitting`, followed by the edge map from invariants to derived invariants. Third, the retraction is restriction of derived invariants to the trivial subgroup followed by the `K`-equivariant projection `V_λ̃ → V_λ` of that splitting, reduced modulo `ϖ^m`.
 
-(ACC, §2.4.1, proof of Theorem 2.4.4, (2.4.7), pp. 945–946; Newton–Thorne, Corollary 2.11, arXiv p. 14). *Needs:* `boundary_level_coefficient_comparison`; `residual_unitary_galois_inputs`; `finite_coefficient_gln_galois_inputs`; `dual_weyl_levi_splitting`; `EquivariantRetract`; `ALS:ALS.4`; Tau Ceti ReductiveGroups L9.
+(ACC, §2.4.1, proof of Theorem 2.4.4, (2.4.7), pp. 945–946; Newton–Thorne, Corollary 2.11, arXiv p. 14). *Needs:* `boundary_level_coefficient_comparison`; `residual_unitary_galois_inputs`; `finite_coefficient_gln_galois_inputs`; `dual_weyl_levi_splitting`; `EquivariantRetract`; `ALS:ALS.4`; Tau Ceti ReductiveGroups Layer 9.
 
 *Route.* Use the lowest-weight Levi summand of the dual-Weyl coefficient lattice and evaluation at the identity. Apply the right-derived unipotent invariants functor to its inclusion and retraction; use the non-Eisenstein boundary-stratum comparison.
 
@@ -401,7 +401,7 @@ Define this name as the specialization to `V_λ̃/ϖ` of IgusaVarietiesAndTorsio
 
 The coefficient and group identifications use IG.0.4's operator algebra, IG.0.5's finite-torsion localization and IG.0.6's unitary component. For compact support apply IG.5.1's dual-ideal dictionary: `ρ̄^∨⊗ε^{1−2n}` has eigenvalues `l^{2n−1}α_i⁻¹` at the split geometric prime; weak genericity is preserved. Algebraic `O/ϖ^m` coefficients are trivialized at deeper coefficient-prime level, followed by derived descent; no exact fixed-vector functor for a `p`-group is assumed.
 
-(Caraiani–Scholze, Theorem 1.1 and Remarks 1.4–1.5, pp. 5–6, which also assume `f>1` and length at most two; IG.7.14 needs neither.) *Needs:* IgusaVarietiesAndTorsionConcentration IG.0.4–IG.0.6, IG.5.1, IG.7.4, IG.7.6, IG.7.14; `unitary_similitude_tower_comparison`; `integral_model_comparison`; `AG:AG2.7`.
+(Caraiani–Scholze, Theorem 1.1 and Remarks 1.4–1.5, pp. 5–6, which also assume `f>1` and length at most two; IG.7.14 needs neither.) *Needs:* IgusaVarietiesAndTorsionConcentration §§0.4–0.6, §5.1, §7.4, §7.6, §7.14; `unitary_similitude_tower_comparison`; `integral_model_comparison`; `AG:AG2.7`.
 
 **Checks.**
 
@@ -429,7 +429,7 @@ This name specializes IgusaVarietiesAndTorsionConcentration IG.7.15's Caraiani�
 
 Use IG.7.6 for the integral consequences and successive extensions of `V/ϖ` for the finite `O/ϖ^m` bounds. The coefficient long exact sequence has `H^{d−1}(X̃,V/ϖ)=0 → H^d(X̃,V)[ϖ]`, giving the supplied torsion-freeness and injection; the boundary sequence gives the supplied surjection. These maps precede the Hida projector and remain compatible with the later ordinary summands.
 
-*Needs:* IgusaVarietiesAndTorsionConcentration IG.7.6, IG.7.14–IG.7.15; `integral_caraiani_scholze_vanishing` (§0.13); `unitary_similitude_tower_comparison`; ArithmeticLocallySymmetricSpaces ALS.1, ALS.4 and ALS.5a; AutomorphicGaloisRepresentationsPartII AG2.7; `integral_model_comparison`.
+*Needs:* IgusaVarietiesAndTorsionConcentration §7.6, §§7.14–7.15; `integral_caraiani_scholze_vanishing` (§0.13); `unitary_similitude_tower_comparison`; ArithmeticLocallySymmetricSpaces ALS.1, ALS.4 and ALS.5a; AutomorphicGaloisRepresentationsPartII AG2.7; `integral_model_comparison`.
 
 **Checks.**
 
@@ -445,7 +445,7 @@ The Siegel Kostant representatives are imported from ShimuraData §3.10 as fixed
 
 The Siegel shuffles of Conventions are the Kostant representatives `^MW` of ShimuraData §3.10 for `GL_{2n}` with its upper-triangular Borel and the Siegel Levi `GL_n×GL_n`, and are not defined again: `w ∈ S_{2n}` is a representative iff `w⁻¹` is increasing on `{0,…,n−1}` and on `{n,…,2n−1}`, each left coset `(S_n×S_n)w` contains exactly one, and its length is its number of inversions. ACC's defining condition, that `w` carry `B`-dominant weights to Levi-dominant weights, is `kostantPositive` for this pair: `w` carries every `B`-dominant weight to a Levi-dominant one iff `w⁻¹α > 0` for every positive root `α` of the Levi (ShimuraData §3.11, `kostantConeCriterion`). For `Res_{F⁺/Q}` take one representative per embedding and sum the lengths. General Weyl groups, roots, dominant weights and highest-weight modules are imported, not defined here.
 
-(ACC, §1.2 Notation, pp. 905–906). *Needs:* ShimuraData §3.10 (`kostantRepresentatives`, `kostantPositive`, `kostantIndexComparison`) and §3.11 (`kostantConeCriterion`); ArithmeticLocallySymmetricSpaces §ALS.4.5; Tau Ceti ReductiveGroups L7 and L9.
+(ACC, §1.2 Notation, pp. 905–906). *Needs:* ShimuraData §3.10 (`kostantRepresentatives`, `kostantPositive`, `kostantIndexComparison`) and §3.11 (`kostantConeCriterion`); ArithmeticLocallySymmetricSpaces §ALS.4.5; Tau Ceti ReductiveGroups Layers 7 and 9.
 
 **Checks.**
 
@@ -458,7 +458,7 @@ The Siegel shuffles of Conventions are the Kostant representatives `^MW` of Shim
 
 Prove `integral_kostant_decomposition`. Let `v̄ ∈ S̄_p, K = F^+_v̄` unramified over `ℚ_p`, and assume `p ≥ 2n − 1`. For `w ∈ W^P_v̄` put `λ_w = w(ρ_v̄) − ρ_v̄ ∈ (Z^n_+)^{Hom_{Q_p}(F⊗_{F^+}F^+_v̄, E)}` (via (ACC (2.2.2))). For each `i ≥ 0` there is a `G(O_K)-equivariant` isomorphism `Hom_O(∧^i_O(U(O_K) ⊗_{Z_p} O), O) ≅ ⊕_{w ∈ W^P_v̄, l(w) = i} V_{λ_w}` (`V_{λ_w}` the integral dual Weyl module lattice).
 
-(ACC, §4 standing hypotheses, p. 965, and §4.2, Lemma 4.2.2(2), pp. 970–971). *Needs:* the Siegel Kostant representatives (ShimuraData §3.10, as fixed in Conventions); `unipotent_exterior_cohomology`; the closed-alcove simplicity and `Ext¹`-vanishing of `IntegralDualWeylModule` (§0.4); Tau Ceti ReductiveGroups L7 and L9.
+(ACC, §4 standing hypotheses, p. 965, and §4.2, Lemma 4.2.2(2), pp. 970–971). *Needs:* the Siegel Kostant representatives (ShimuraData §3.10, as fixed in Conventions); `unipotent_exterior_cohomology`; the closed-alcove simplicity and `Ext¹`-vanishing of `IntegralDualWeylModule` (§0.4); Tau Ceti ReductiveGroups Layers 7 and 9.
 
 **Checks.**
 
@@ -802,7 +802,7 @@ Prove `rank_two_system_trichotomy`. An irreducible rank-two extremely weakly com
 
 Prove `pgl2_product_forms`. Let `k` be a field of characteristic zero (in the application a finite extension of `ℚ_ℓ`) and `r ≥ 1`. Here `H¹(k, G)` for an affine algebraic `k`-group `G` is the Galois cohomology pointed set of PELModuli §M0.9: the gauge classes, in the sense of AnabelianGeometryAndNonabelianChabauty §0.1, of continuous cocycles of `Gal(k̄/k)` with values in the discrete group `G(k̄)`; its functoriality in `G` is AnabelianGeometryAndNonabelianChabauty §§0.3–0.4. (1) Over an algebraic closure every automorphism of `PGL₂^r` is a permutation of the factors followed by conjugation by an element of `PGL₂^r`, so `Aut(PGL₂^r) = PGL₂^r ⋊ S_r`. (2) The k-forms of `PGL₂^r` correspond bijectively to `H¹(k, PGL₂^r ⋊ S_r)`; the image in `H¹(k, S_r)` is the class of an étale `k`-algebra `N = ∏_i N_i` of degree `r`, and every form is isomorphic to `∏_i Res_{N_i/k} H_i` with `H_i` a form of `PGL₂` over `N_i`. (3) Such a form is quasi-split exactly when every `H_i` is split, so the quasi-split forms are the products `∏_i Res_{N_i/k} PGL₂`; when `k` is `ℓ-adic`, such a product splits over an unramified extension of `k` exactly when every `N_i/k` is unramified.
 
-(Platonov–Rapinchuk–Rapinchuk, §2.2.1, Theorem 2.15, p. 78, and §2.2.4, pp. 87–89; ACC, §7.1, proof of Lemma 7.1.3, facts (4), (7) and (8), pp. 1088–1089). *Needs:* `RG:RG2.0a`; Tau Ceti ReductiveGroups L7; AnabelianGeometryAndNonabelianChabauty §§0.1–0.4, 0.18; PELModuli §M0.9.
+(Platonov–Rapinchuk–Rapinchuk, §2.2.1, Theorem 2.15, p. 78, and §2.2.4, pp. 87–89; ACC, §7.1, proof of Lemma 7.1.3, facts (4), (7) and (8), pp. 1088–1089). *Needs:* `RG:RG2.0a`; Tau Ceti ReductiveGroups Layer 7; AnabelianGeometryAndNonabelianChabauty §§0.1–0.4, 0.18; PELModuli §M0.9.
 
 Part (2) is the classification of forms of an affine algebraic group by `H¹` of its automorphism group (Platonov–Rapinchuk–Rapinchuk, Theorem 2.15), applied to the semidirect product of (1); the same classification for the matrix algebra `M₂(k)^r`, whose automorphism group scheme is the same semidirect product, is PELModuli §M0.9's `twist_bijection`, and it identifies the forms with the étale-twisted products of quaternion algebras whose projective unit groups appear in (2) and (3). A form of `PGL₂` is the projective unit group of a quaternion algebra and is quasi-split only when the algebra is split, which gives (3).
 
@@ -815,7 +815,7 @@ Part (2) is the classification of forms of an affine algebraic group by `H¹` of
 
 Prove `rank_two_adjoint_monodromy`. Over `Q̄_l`: (1) every morphism `PGL_2 → PGL_2` is trivial or conjugation by an element of `PGL_2(Q̄_l)`; (2) every morphism `PGL_2^r → PGL_2` is trivial or a projection followed by a conjugation; (3) up to `PGL_2(Q̄_l)^J-conjugacy`, morphisms `PGL_2^I → PGL_2^J` are induced by pairs `(J_0 ⊂ J, φ : J_0 → I)`; (4) `Aut(PGL_2^I) = PGL_2^I ⋊ S_I`; (5) a connected algebraic subgroup `G ⊂ PGL_2^J` surjecting onto `PGL_2` under every projection is `≅ PGL_2^I`, embedded (up to conjugacy) through a surjection `φ : J ↠ I` (induction on #J and Goursat); (6) for `M/Q_l` finite, `(Res^M_{Q_l} PGL_2)_{Q̄_l} ≅ PGL_2^{Hom_{Q_l}(M,Q̄_l)}` with `G_{Q_l}` acting through its left action on `Hom_{Q_l}(M, Q̄_l)`; (7) forms of `PGL_2^r` are classified by the middle term of `H^1(Q_l, PGL_2^r) → H^1(Q_l, Aut PGL_2^r) → H^1(Q_l, S_r)`, and the unramified ones (quasi-split and split over an unramified extension) are exactly `∏_i Res^{N_i}_{Q_l} PGL_2` with `N_i/Q_l` unramified; (8) hence, if `G ⊂ ∏_{j∈J} Res^{M_j}_{Q_l} PGL_2` is an unramified connected subgroup whose base change to `Q̄_l` surjects onto every factor of `PGL_2^{⊔_j Hom(M_j,Q̄_l)}`, then `G ≅ ∏_{i∈I} Res^{N_i}_{Q_l} PGL_2` with `N_i/Q_l` unramified, and each `(j, τ)-projection` of `G_{Q̄_l}` is `PGL_2(Q̄_l)-conjugate` to the projection onto one factor of `∏_i (Res^{N_i}_{Q_l} PGL_2)_{Q̄_l}`.
 
-(ACC, §7.1, proof of Lemma 7.1.3, facts (1)–(8), pp. 1088–1089). *Needs:* `pgl2_product_forms`; Tau Ceti ReductiveGroups L7; `RG:RG2.0a`; `AGR:§7.6` (algebraic two-factor Goursat and connected monodromy/strong irreducibility).
+(ACC, §7.1, proof of Lemma 7.1.3, facts (1)–(8), pp. 1088–1089). *Needs:* `pgl2_product_forms`; Tau Ceti ReductiveGroups Layer 7; `RG:RG2.0a`; `AGR:§7.6` (algebraic two-factor Goursat and connected monodromy/strong irreducibility).
 
 *Route.* Use the adjoint simple type-A1 group structure to identify algebraic endomorphisms of `PGL₂` and maps out of products. Iterate the algebraic two-factor Goursat theorem of AGR §7.6 to obtain the arbitrary finite-product assertion (5), importing its two-factor theorem and monodromy predicates. The finite-product bookkeeping and form descent are targets here. Import RG2.0a Weil restriction and its splitting-field product isomorphism with the Galois permutation action, giving fact (6). Facts (7)–(8) are `pgl2_product_forms` combined with the connected subdirect-product description; density-one hyperspecial maximality belongs to the following residual-image application.
 
@@ -1111,7 +1111,7 @@ Its interface includes:
 
 Define `LowestWeightCharacter`. For `λ ∈ X^*((Res_{F/Q}T_n)_E) = (Z^n)^{Hom(F,E)}, O(λ)` is the free rank-one `O`-module on which `u ∈ T_n(O_{F,p})` acts by `∏_{τ∈Hom(F,E)} ∏_{i=1}^n τ(u_i)^{λ_{τ,i}}` and every `diag(ϖ_v^{a_1},…,ϖ_v^{a_n}) (a_i ∈ Z)` acts trivially. For dominant `λ`, projection to the lowest weight space gives an `O`-linear map `V_λ → O(w_0^G λ)` which is `B_n(F_p)^+`-equivariant (`·_p`-action of §2.2.5 on the source, action through the projection to `T_n(F_p)` on the target); `K_λ := ker(V_λ → O(w_0^G λ))` is an `O[B_n(F_p)^+]`-module, finite free over `O`.
 
-(ACC, §5.2.1, p. 993). *Needs:* `PositiveTorusMonoid`; `IntegralDualWeylModule`; Tau Ceti ReductiveGroups L9.
+(ACC, §5.2.1, p. 993). *Needs:* `PositiveTorusMonoid`; `IntegralDualWeylModule`; Tau Ceti ReductiveGroups Layer 9.
 
 Its interface includes:
 
@@ -1375,7 +1375,7 @@ Filter parabolic induction by relative length, using compact charts for the loca
 
 Define `RelativeBruhatCells`. For a `p`-adic place `v̄` of `F^+: ^rW_v̄ = W(G̃_{F^+_v̄}, T_{F^+_v̄}) (≅ S_{2n}), ^rW_{P,v̄} = W(G_{F^+_v̄}, T_{F^+_v̄}) (≅ S_n × S_n), ^rW^P_v̄ ⊂ ^rW_v̄` the Kostant representatives of ShimuraData §3.10 for `^rW_{P,v̄}∖^rW_v̄` with respect to `B_{F^+_v̄}` (one Siegel shuffle per place, where `W^P_v̄` of Conventions has one per embedding); `^rW, ^rW_P, ^rW^P` are the products over `v̄ ∈ S̄_p; ^rW ⊂ W` (absolute Weyl group), `l_r =` relative length, `l =` absolute length; `w_0^P = w_0^G w_0^G̃`, the longest element of `W^P` (equivalently of `^rW^P`), has `l(w_0^P) = [F^+:Q]n^2` and `l_r(w_0^P) = |S̄_p|n^2; ρ =` half-sum of `(Res_{F^+/Q}B)_E-positive` roots. `^rW` is identified with permutation matrices in `G̃(F_p^+) = ∏_{ṽ∈S̃_p} GL_{2n}(F_ṽ); G̃(F_p^+) = ⊔_{w∈^rW^P} P(F_p^+) w B(F_p^+)` Borel–Tits, Corollary 5.20. For `w ∈ ^rW^P: S_w = P(F_p^+) w N(F_p^+), S_w° = P(F_p^+) w N(O_{F^+,p}) ⊂ S_w`; the closure of `S_w` is `⊔_{w'≤w} S_{w'}` (Bruhat order on `^rW^P`), and `w' < w ⇒ l_r(w') < l_r(w)`. For `i ≥ 0, G̃_{≥i} = ⊔_{w∈^rW^P, l_r(w)≥i} S_w` is open in `G̃(F_p^+)`, left `P(F_p^+)-` and right `B(F_p^+)-invariant`.
 
-(ACC, §5.3, pp. 1003–1004). *Needs:* `Layer 1`; `Layer 3`; ShimuraData §3.10; `Tau Ceti ReductiveGroups L7`.
+(ACC, §5.3, pp. 1003–1004). *Needs:* `Layer 1`; `Layer 3`; ShimuraData §3.10; `Tau Ceti ReductiveGroups Layer 7`.
 
 Its interface includes:
 
@@ -2060,7 +2060,7 @@ Two suitable auxiliary places justify neatness. For the ordinary tower remove th
 
 Prove `neatness_auxiliary_places`. Let `E` be an imaginary CM field, `n ≥ 2, p` an odd prime, and `ρ̄: G_E → GL_n(k)` continuous and unramified outside a finite set `S′` containing the `p`-adic places. Assume some `σ ∈ G_E − G_{E(ζ_p)}` has scalar `ρ̄(σ)`, and fix a finite forbidden set `R^c` of places. Then infinitely many degree-one places `v` of `E` have odd residue characteristic different from `p`, avoid `S′ ∪ R^c` and the primes ramified in `E/ℚ`, have scalar `ρ̄(Frob_v)`, and satisfy `q_v ≢ 1 mod p`. At such `v`, local Tate duality gives `H²(E_v, ad ρ̄) = H⁰(E_v, ad ρ̄(1))^∨ = 0`. Choose two of distinct residue characteristics and put `S = S′ ∪ {v_0,v′_0}`; pro-v Iwahori factors at these two places make the resulting level neat (ACC Lemma 6.5.2). Their underlying rational primes split in every imaginary quadratic subfield of `E`. If `π_E` is unramified outside `S′` and all other Fontaine–Laffaille seventeen-clause (respectively ordinary fifteen-clause) profile hypotheses have already been arranged, this completes the auxiliary unramified, `H²-vanishing`, two-prime and neat-level requirements; it does not establish the other profile hypotheses.
 
-(ACC, §6.5.12, proof of Theorem 6.1.1, pp. 1073–1074 (and §6.6.10, p. 1084); Lemma 6.5.2, p. 1062, for neatness). *Needs:* Tau Ceti `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`; `Tau Ceti ClassFieldTheory L5`; `ALS:ALS.1`.
+(ACC, §6.5.12, proof of Theorem 6.1.1, pp. 1073–1074 (and §6.6.10, p. 1084); Lemma 6.5.2, p. 1062, for neatness). *Needs:* Tau Ceti `NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`; `Tau Ceti ClassFieldTheory Layer 5`; `ALS:ALS.1`.
 
 *Route.* Apply Chebotarev to the finite joint residual/cyclotomic extension, using the scalar element outside the cyclotomic subgroup; its conjugacy class gives degree-one places of `E` with scalar residual Frobenius and `q_v ≠ 1 mod p`. Exclude the finitely many forbidden and ramified primes and choose two distinct odd residue characteristics. The adjoint action of scalar unramified Frobenius is trivial; twisting by the nontrivial mod-p cyclotomic value makes `H⁰(E_v,ad ρ̄(1))` zero. Import the finite-module evaluation pairing of local Tate duality to obtain `H²=0`. Apply ArithmeticLocallySymmetricSpaces ALS.0.11, `LocallySymmetric.isNeat_of_two_proUnipotent`, to these two pro-v Iwahori factors. The auxiliary-place target supplies the places to which that existing neatness criterion applies; it supplies only the stated auxiliary clauses of an otherwise arranged profile.
 

@@ -276,7 +276,7 @@ Specialize the supplied general-rank symmetric-form criterion to dimension four 
 
 The diagonal of ι((12)(35)(46))·J vanishes; the diagonals of ι((12))·J and ι((12)(34))·J do not. (BCGP25 Remark 5.2.8, §5.2.4, p. 119; BCGP25 Lemma 5.2.7 and §5.2.4, pp. 118–119; BCGP25 Lemma 8.2.4 and proof, pp. 182–183.)
 
-*Needs:* PotentialAutomorphyInfrastructurePartII PL.4, Strong residual oddness at a real place; PotentialAutomorphyInfrastructurePartII §5.10 (the diagonal test for ψ(c_v)J); §2.1; Mathlib `Matrix.symplecticGroup`; Mathlib `Matrix.IsSymm`.
+*Needs:* PotentialAutomorphyInfrastructurePartII §5.2, Strong residual oddness at a real place; PotentialAutomorphyInfrastructurePartII §5.10 (the diagonal test for ψ(c_v)J); §2.1; Mathlib `Matrix.symplecticGroup`; Mathlib `Matrix.IsSymm`.
 
 ### 2.4 Modular representations of A₅ in characteristic 2
 
@@ -310,7 +310,7 @@ The assertions over any characteristic-two field are scalar extensions of the fi
 - Extending the fixed module from 𝔽₂ to 𝔽₁₆ supplies all order-3 and order-5 eigenvalues; the semisimple span still has dimension 16 and the H¹ dimensions for k, ad and ad/k remain 0, 0 and 1. Coefficient extension cannot remove the quotient obstruction.
 - The integral Schur multiplier C₂ yields Hom(C₂,k⁺) of dimension 1 in characteristic 2, whereas Hom(C₂,kˣ) is trivial over a characteristic-two algebraically closed field; the two coefficient conventions cannot be interchanged.
 
-*Needs:* §2.4; PotentialAutomorphyInfrastructurePartII PL.4, Adequacy relaxed to the vanishing of H¹(H, ad) (PL.4/relaxed-adequacy); OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3 (near adequacy and relaxed adequacy); ArithmeticGaloisRepresentations §7.9 (weak adequacy); Mathlib `groupCohomology.H1`; Tau Ceti `TauCeti.schurMultiplier`.
+*Needs:* §2.4; PotentialAutomorphyInfrastructurePartII §5.4, Adequacy relaxed to the vanishing of H¹(H, ad) (PL.4/relaxed-adequacy); OrdinaryAutomorphicFormsAndModularityLiftingPartII §1.3 (near adequacy and relaxed adequacy); ArithmeticGaloisRepresentations §7.9 (weak adequacy); Mathlib `groupCohomology.H1`; Tau Ceti `TauCeti.schurMultiplier`.
 
 ### 2.6 The residual hypotheses for image A₅(b) after CM base change
 
@@ -351,7 +351,7 @@ Pass to the totally real sign-kernel extension E⁺ and further solvable totally
 - Sym³ of a rank-two weight-{0,1} seed has four weights 0,1,2,3 and dimension 4; the original singular surface has weights 0,0,1,1. The seed only matches residually.
 - If the reduction of the lift were ϱ̄ ⊗ η̄ with η̄ of order 5, its symmetric cube would be ρ̄ ⊗ η̄³ with η̄³ of order 5, not ρ̄; the Teichmüller twist removes η̄, while a twist of order 3 would be invisible after Sym³. Twisting by a character ramified at a dyadic place keeps the projectivization and the oddness but makes the local component there the ramified twist of an unramified principal series, so the 2-power scalar χ_v must be killed before the weight-one input.
 
-*Needs:* §2.1; §2.4; GL2AutomorphicRepresentationsAndTransfer R17.5.4 and R17.5.11; ModularityAndLanglandsExtensions §1.9; OrdinaryAutomorphicFormsAndModularityLifting §2.11; AutomorphicGaloisRepresentationsPartII AG2.2; ModularityAndLanglandsExtensions §1.11 and Automorphic induction and its cuspidality criterion; ModularityAndLanglandsExtensions §1.13; AutomorphicGaloisRepresentationsPartII AG2.5; ArithmeticGaloisRepresentations §§7.3, 7.6, 7.9–7.11; GL2ModularityLifting §1.7, Soluble extensions with prescribed completions; PotentialAutomorphyInfrastructurePartII PL.0, Soluble base change and descent of automorphy.
+*Needs:* §2.1; §2.4; GL2AutomorphicRepresentationsAndTransfer R17.5.4 and R17.5.11; ModularityAndLanglandsExtensions §1.9; OrdinaryAutomorphicFormsAndModularityLifting §2.11; AutomorphicGaloisRepresentationsPartII AG2.2; ModularityAndLanglandsExtensions §1.11 and Automorphic induction and its cuspidality criterion; ModularityAndLanglandsExtensions §1.13; AutomorphicGaloisRepresentationsPartII AG2.5; ArithmeticGaloisRepresentations §§7.3, 7.6, 7.9–7.11; GL2ModularityLifting §1.7, Soluble extensions with prescribed completions; PotentialAutomorphyInfrastructurePartII §0.9, Soluble base change and descent of automorphy.
 
 ### 3.2 The 2-adic ordinary modularity theorem
 
@@ -367,7 +367,7 @@ Apply the residual-image endomorphism adapter and SatoTateGroups §§9.1–9.4 a
 - The residual order-five element is regular, while the identity is not; Sp₄ Zariski containment remains an independent characteristic-zero input.
 - A polarization of type (1,2) has degree 4 and does not give a perfect pairing on A[2]; an explicit symplectic residual realization is required.
 
-*Needs:* §3.1; §2.6; §2.1; §0.2; §0.3; GSp4NonregularModularityLifting §§11.2–11.6; ArithmeticGaloisRepresentations §7.13, criteria (a) and (c) (integral enormousness); FaltingsFinitenessAndIsogenyTheorems R28.4; SatoTateGroups §§9.1–9.4 and 9.10; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; ModularityAndLanglandsExtensions §3.26; AbelianSchemesAndArithmeticModuli A3.11 and A6.34; GSp4NonregularModularityLifting §§2.5–2.6; GL2ModularityLifting §1.7, Soluble extensions with prescribed completions; PotentialAutomorphyInfrastructurePartII PL.0, Soluble base change and descent of automorphy.
+*Needs:* §3.1; §2.6; §2.1; §0.2; §0.3; GSp4NonregularModularityLifting §§11.2–11.6; ArithmeticGaloisRepresentations §7.13, criteria (a) and (c) (integral enormousness); FaltingsFinitenessAndIsogenyTheorems R28.4; SatoTateGroups §§9.1–9.4 and 9.10; NeronModelsAndSemistableAbelianVarieties §§5.0a–5.6 and 6.10; ModularityAndLanglandsExtensions §3.26; AbelianSchemesAndArithmeticModuli A3.11 and A6.34; GSp4NonregularModularityLifting §§2.5–2.6; GL2ModularityLifting §1.7, Soluble extensions with prescribed completions; PotentialAutomorphyInfrastructurePartII §0.9, Soluble base change and descent of automorphy.
 
 ### Examples
 
