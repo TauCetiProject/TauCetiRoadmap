@@ -21,13 +21,12 @@ The headline theorems are `norm_fourierL1ToC0`, `integrable_fourier_of_nonneg`,
 `ae_eq_zero_of_hasCompactSupport_fourier` and `summable_and_continuous_periodization`; each has a
 `sorry` proof. The definitions `fourierL1ToC0` and `bochnerRiesz` are owned here and complete;
 `poissonKernel` is a verbatim copy of the definition of RealVariableHarmonicAnalysis (Layer 3,
-Conventions). `fourierL1ToC0_apply` and `toBCF_fourierL1ToC0` are proved here and are to be moved
-as they stand.
+Conventions). `fourierL1ToC0_apply` and `toBCF_fourierL1ToC0` carry their proofs.
 
 The prose headlines of the README, and why each is prose: uniform continuity of `𝓕 f` (one Mathlib
 lemma applied to `fourierL1ToC0`); the same statements for `𝓕⁻` (`𝓕⁻ f w = 𝓕 f (−w)`); inversion
-at continuity points under a nonnegative transform (the Gaussian argument of
-`integrable_fourier_of_nonneg` at another point); the ball (`fourier_bochnerRiesz` at `a = 0`);
+at continuity points under a nonnegative transform (Mathlib's
+`MeasureTheory.Integrable.fourierInv_fourier_eq` applied to `integrable_fourier_of_nonneg`); the ball (`fourier_bochnerRiesz` at `a = 0`);
 self-duality of `sech(πx)` (one value of a consumed formula). The README also records consumed
 results of other roadmaps and of Tau Ceti; they are not targets of this roadmap.
 -/
@@ -52,7 +51,7 @@ variable (V E) in
 /-- **The Fourier transform `L¹(V; E) → C₀(V; E)`** (README §1.1). The value at an `L¹` class is
 the Fourier integral of any representative; continuity and the bound `‖𝓕 f‖_∞ ≤ ‖f‖₁` come from
 Mathlib's `Real.Lp.fourierTransformCLM`, and vanishing at infinity from the Riemann–Lebesgue lemma
-`tendsto_integral_exp_inner_smul_cocompact`. Copied from `SFIT/Fourier/Basic/L1.lean`. -/
+`tendsto_integral_exp_inner_smul_cocompact`. -/
 def fourierL1ToC0 : Lp E 1 (volume : Measure V) →L[ℂ] C₀(V, E) :=
   LinearMap.mkContinuous
     { toFun := fun f =>
@@ -77,14 +76,14 @@ def fourierL1ToC0 : Lp E 1 (volume : Measure V) →L[ℂ] C₀(V, E) :=
           exact (L1.norm_eq_integral_norm g).symm.le) f
 
 omit [CompleteSpace E] in
-/-- The value of `fourierL1ToC0` at `w` is the Fourier integral of a representative. Proved. -/
+/-- The value of `fourierL1ToC0` at `w` is the Fourier integral of a representative. -/
 theorem fourierL1ToC0_apply (f : Lp E 1 (volume : Measure V)) (w : V) :
     fourierL1ToC0 V E f w = 𝓕 (f : V → E) w :=
   rfl
 
 omit [CompleteSpace E] in
 /-- As a bounded continuous function, `fourierL1ToC0 V E f` is Mathlib's
-`Real.Lp.fourierTransformCLM V E f`. Proved. -/
+`Real.Lp.fourierTransformCLM V E f`. -/
 theorem toBCF_fourierL1ToC0 (f : Lp E 1 (volume : Measure V)) :
     (fourierL1ToC0 V E f).toBCF = Real.Lp.fourierTransformCLM V E f :=
   rfl
@@ -106,9 +105,9 @@ theorem integrable_fourier_of_nonneg {f : V → ℂ} (hf : Integrable f) (h0 : C
     (hpos : ∀ ξ, 0 ≤ 𝓕 f ξ) : Integrable (𝓕 f) ∧ ∫ ξ, 𝓕 f ξ = f 0 := by
   sorry
 
-#check @Real.tendsto_integral_gaussian_smul
 #check @Real.tendsto_integral_gaussian_smul'
 #check @VectorFourier.integral_fourierIntegral_smul_eq_flip
+#check @MeasureTheory.Integrable.fourierInv_fourier_eq
 
 /-! ## Layer 2: classical pairs -/
 
@@ -269,7 +268,8 @@ theorem ae_eq_zero_of_hasCompactSupport_fourier [Nontrivial V] {f : V → E} (hf
 
 #check @hasFDerivAt_integral_of_dominated_of_fderiv_le
 #check @AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero
-#check @MeasureTheory.ae_eq_zero_of_forall_dual
+#check @ContinuousLinearMap.integral_comp_comm
+#check @SeparatingDual.eq_zero_of_forall_dual_eq_zero
 
 /-! ## Layer 4: periodization -/
 

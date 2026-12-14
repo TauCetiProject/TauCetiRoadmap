@@ -67,7 +67,10 @@ The layers are in build order: each layer needs only earlier layers and the supp
   (`n : ℕ`, `x : EuclideanSpace ℝ (Fin n)`); for `t ≤ 0` no statement uses it. Tau Ceti's
   references below are to modules, by path.
 - **Lattices.** A lattice is `L : Submodule ℤ V` with `[DiscreteTopology L]` and
-  `[IsZLattice ℝ L]`; the dual lattice and the covolume `ZLattice.covolume L` are Mathlib's.
+  `[IsZLattice ℝ L]`; the covolume `ZLattice.covolume L` is Mathlib's. The dual lattice `L*` is
+  Tau Ceti's (`TauCeti/Algebra/Module/ZLattice/Dual.lean`), Mathlib's dual submodule of `L` for
+  the inner product; it is the dual lattice of Tau Ceti's lattice Poisson formula and of
+  LocallyCompactAbelianGroups §4.5.
 
 ## Layer 1: the Fourier transform on `L¹`
 
@@ -112,8 +115,9 @@ vector of `E`: then `𝓕 f 0 = (∫ g) e` and `‖𝓕 f‖_∞ ≥ ∫ g = ‖
   Exercise 2.2.7(a)–(b), p. 117, for `f ∈ L¹ ∩ L^∞` continuous at `0`; boundedness is not used by
   the argument below).
 - **Inversion at continuity points** (prose): under the same hypotheses `𝓕⁻(𝓕 f)(x) = f(x)` at
-  every point `x` where `f` is continuous, by the Gaussian approximate identity of the route at
-  `x`. Almost-everywhere inversion is then Tau Ceti's `L¹` inversion theorem
+  every point `x` where `f` is continuous. Once the first bullet gives integrability of `𝓕 f`,
+  this is Mathlib's inversion theorem `MeasureTheory.Integrable.fourierInv_fourier_eq`.
+  Almost-everywhere inversion is then Tau Ceti's `L¹` inversion theorem
   (`TauCeti/Analysis/Fourier/L1Inversion.lean`).
 
 *Proof route.* Mathlib's `Real.tendsto_integral_gaussian_smul'` gives
@@ -122,11 +126,11 @@ vector of `E`: then `𝓕 f 0 = (∫ g) e` and `‖𝓕 f‖_∞ ≥ ∫ g = ‖
 `fourier_gaussian_innerProductSpace` turns the left side into the convolution of `f` with a Gaussian
 approximate identity at `0`, which converges at a continuity point. Since `𝓕 f ≥ 0`, monotone
 convergence gives `∫ 𝓕 f = lim ∫ e^{−π‖ξ‖²/c} 𝓕 f`, which is finite; so `𝓕 f` is integrable with
-integral `f(0)`. The pointwise inversion is the same argument at `x` with
-`Real.tendsto_integral_gaussian_smul`.
+integral `f(0)`.
 
-*Needs:* Mathlib `Real.tendsto_integral_gaussian_smul`, `Real.tendsto_integral_gaussian_smul'`,
-`VectorFourier.integral_fourierIntegral_smul_eq_flip`, `fourier_gaussian_innerProductSpace`.
+*Needs:* Mathlib `Real.tendsto_integral_gaussian_smul'`,
+`VectorFourier.integral_fourierIntegral_smul_eq_flip`, `fourier_gaussian_innerProductSpace`,
+`MeasureTheory.Integrable.fourierInv_fourier_eq`.
 
 **Checks.**
 - The triangle `max(1 − |x|, 0)` has transform `sinc(πξ)² ≥ 0` (2.3), and
@@ -229,7 +233,7 @@ the stated form. For `n = 1` the condition `Re μ > −1` of 10.22.19 holds with
   `K_{1/2}(z) = (π/(2z))^{1/2} e^{−z}` (DLMF 10.39.2, §2.3); for `t = 0` it is `Γ(1/2) = √π`.
 - **The Poisson kernel** (`fourier_poissonKernel`): for `t > 0`, `poissonKernel n t` is integrable
   on `ℝⁿ` and `𝓕 P_t(ξ) = e^{−2πt‖ξ‖}` (Grafakos, Exercise 2.2.11(b), p. 118; Stein–Shakarchi,
-  Lemma 2.4, p. 150, for `n = 1`).
+  Chapter 5, Lemma 2.4, p. 150, for `n = 1`).
 - **Mass one** (consumed): `∫ P_t = 1` for `t > 0` is Tau Ceti's mass-one theorem for the
   half-space Poisson kernel (`TauCeti/Analysis/PDE/PoissonIntegral/HalfSpace.lean`), which
   RealVariableHarmonicAnalysis's Conventions identify with `P_t`; it is also the value of
@@ -274,7 +278,7 @@ everywhere.
 ### 2.3 The triangle
 
 - **The triangle** (`fourier_triangle`): `𝓕(max(1 − |x|, 0))(ξ) = sinc(πξ)²` on `ℝ`
-  (Stein–Shakarchi, Exercise 2, pp. 161–162).
+  (Stein–Shakarchi, Chapter 5, Exercise 2, pp. 161–162).
 - **The indicator** (consumed): `𝓕 1_{[α,β]}(w) = (β − α) e^{−πi(α+β)w} sinc(π(β − α)w)` is Tau
   Ceti's indicator pair (`TauCeti/Analysis/Fourier/Interval.lean`).
 
@@ -302,8 +306,8 @@ everywhere.
   (Grafakos, Exercise 2.4.4, p. 143).
 - **The ratio pair** (`fourier_sin_div_cosh_add_cos`): for `|a| < 1`, the transform of
   `g_a(x) = sin(πa)/(2(cosh πx + cos πa))` is `sinh(2πaξ)/sinh(2πξ)` for `ξ ≠ 0` and `a` at
-  `ξ = 0` (Stein–Shakarchi, Problem 3(c), p. 171, for `0 ≤ a < 1`; Oberhettinger, Table I,
-  entry 7.7, p. 33).
+  `ξ = 0` (Stein–Shakarchi, Chapter 5, Problem 3(c), p. 171, for `0 ≤ a < 1`; Oberhettinger,
+  Table I, entry 7.7, p. 33).
 
 *Proof route.* The secant powers (consumption): by evenness and `t = πx` the transform is
 `(2/π) ∫₀^∞ cosh(2bt)/cosh^{2c}t dt` with `c = ν/2` and `b = iξ`, and `Re c > |Re b| = 0`; this is
@@ -314,7 +318,7 @@ residues `e^{2π(1−a)ξ}/(2πi)` and `−e^{2π(1+a)ξ}/(2πi)`. The residue t
 `[−X, X] × [0, 2]` of AnalyticNumberTheoryPartIII §8.1, with the vertical sides `O(e^{−πX})`, gives
 `(1 − e^{4πξ}) 𝓕 g_a(ξ) = e^{2π(1−a)ξ} − e^{2π(1+a)ξ}`, which is the formula for `ξ ≠ 0`. At
 `ξ = 0`, `∫ g_a = a` is the limit by continuity of `𝓕 g_a` (§1.1), or directly
-`∫ g_a = (2/π) arctan(tan(πa/2) tanh(πx/2))|_{−∞}^{∞}`.
+`∫ g_a = (1/π) arctan(tan(πa/2) tanh(πx/2))|_{−∞}^{∞}`.
 
 *Needs:* §1.1; SpecialFunctionsGamma §2.1; AnalyticNumberTheoryPartIII §8.1; Mathlib
 `Complex.integral_boundary_rect_eq_zero_of_differentiableOn`.
@@ -377,10 +381,11 @@ gives `‖𝓕(f 1_{B(0,N)}) − 𝓕 f‖₂ = ‖f 1_{B(0,N)ᶜ}‖₂` and
   `n = finrank ℝ V ≥ 1` and any `y, z ∈ V`,
   `(∫ |f|²)² ≤ (4π/n)² (∫ ‖x − y‖² |f(x)|² dx)(∫ ‖ξ − z‖² |𝓕 f(ξ)|² dξ)` (Grafakos,
   Exercise 2.2.13, pp. 118–119; Stein–Shakarchi, Chapter 6, Exercise 6, p. 209, for `y = z = 0`;
-  Stein–Shakarchi, Theorem 4.1, p. 158, for `n = 1`, whose statement includes the shifted form).
+  Stein–Shakarchi, Chapter 5, Theorem 4.1, p. 158, for `n = 1`, whose statement includes the
+  shifted form).
 - **The equality case** (`sq_integral_norm_sq_eq_iff`): equality holds exactly when
-  `f(x) = A e^{2πi⟨x, z⟩} e^{−B‖x − y‖²}` with `A ∈ ℂ` and `B > 0` (Stein–Shakarchi, Theorem 4.1,
-  pp. 158–159, for `n = 1` and `y = z = 0`).
+  `f(x) = A e^{2πi⟨x, z⟩} e^{−B‖x − y‖²}` with `A ∈ ℂ` and `B > 0` (Stein–Shakarchi, Chapter 5,
+  Theorem 4.1, pp. 158–159, for `n = 1` and `y = z = 0`).
 
 *Proof route.* Replace `f` by `x ↦ e^{−2πi⟨x + y, z⟩} f(x + y)`, which moves both centres to `0`
 and keeps the three integrals (the transform is translated and modulated). For an orthonormal basis
@@ -417,7 +422,7 @@ equality by direct computation.
   Theorem 2.3.21, p. 129, for compactly supported distributions).
 - **Not both compactly supported** (`ae_eq_zero_of_hasCompactSupport_fourier`): on a nontrivial
   `V`, if `f` is integrable and both `f` and `𝓕 f` have compact support, then `f = 0` almost
-  everywhere (Stein–Shakarchi, Exercise 21, p. 167, for continuous `f` on `ℝ`).
+  everywhere (Stein–Shakarchi, Chapter 5, Exercise 21, p. 167, for continuous `f` on `ℝ`).
 
 *Proof route.* The extension is `U(ζ) = ∫ e^{−2πi Σ_j x_j ζ_j} f(x) dx`; on `|ζ| ≤ R` the integrand
 and its derivative are bounded by `e^{2πn R ρ} |f(x)|(1 + 2πnρ)`, where `ρ` bounds the support,
@@ -426,14 +431,17 @@ second statement transfer to `ℝⁿ` by an orthonormal basis; for every line `t
 restriction of `U` is real analytic and vanishes on a nonempty open set of `t` outside the support
 of `𝓕 f`, so it vanishes identically
 (`AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`). Hence `𝓕 f = 0` and `f = 0`
-almost everywhere by Tau Ceti's `L¹` uniqueness theorem. For `E`-valued `f`, apply this to
-`ℓ ∘ f` for every continuous linear functional `ℓ` on `E`: `ℓ ∘ f` is integrable with compact
-support and `𝓕(ℓ ∘ f) = ℓ ∘ 𝓕 f`, so `ℓ ∘ f = 0` almost everywhere; since `f` is almost everywhere
-separably valued, `MeasureTheory.ae_eq_zero_of_forall_dual` gives `f = 0` almost everywhere.
+almost everywhere by Tau Ceti's `L¹` uniqueness theorem. For `E`-valued `f`, apply the scalar
+argument to `ℓ ∘ f` for every continuous linear functional `ℓ` on `E`: `ℓ ∘ f` is integrable with
+compact support and `𝓕(ℓ ∘ f) = ℓ ∘ 𝓕 f` (`ContinuousLinearMap.integral_comp_comm`), so
+`ℓ(𝓕 f ξ) = 0` for every `ℓ` and `ξ`. The continuous functionals separate points
+(`SeparatingDual.eq_zero_of_forall_dual_eq_zero`), so `𝓕 f = 0`, and Tau Ceti's uniqueness theorem,
+which is stated for `E`-valued functions, gives `f = 0` almost everywhere; no separability of the
+range is used.
 
 *Needs:* Mathlib `hasFDerivAt_integral_of_dominated_of_fderiv_le`,
 `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`,
-`MeasureTheory.ae_eq_zero_of_forall_dual`; Tau Ceti
+`ContinuousLinearMap.integral_comp_comm`, `SeparatingDual.eq_zero_of_forall_dual_eq_zero`; Tau Ceti
 `TauCeti/Analysis/Fourier/IntegrableUniqueness.lean`.
 
 **Checks.**
@@ -511,12 +519,12 @@ proves for countable `H` and second countable `G`.
 - [ScatteredDataKernelInterpolation](../ScatteredDataKernelInterpolation/README.md) §1.2 uses, in
   its proof route, that a bounded continuous integrable function with nonnegative transform has
   an integrable transform (1.2), and the triangle in its Checks (2.3).
-- A companion roadmap on tempered distributions, homogeneous distributions and principal values
-  builds on the operator of 1.1 and the radial pairs of Layer 2.
-- A companion roadmap on the Fourier cosine, sine and Hankel transforms uses the Bochner–Riesz pair
-  and the Poisson kernel (2.1, 2.2) as radial examples.
-- A companion roadmap on the Hilbert transform on the line uses the Poisson kernel and its
-  semigroup law (2.2).
+- TemperedDistributionsHomogeneousAndPrincipalValue §4.1 uses the entire extension and the
+  compact-support theorem of 3.3.
+- FourierCosineSineAndHankelTransforms uses the operator of 1.1 (its §1.1), the pointwise
+  inversion recorded in 1.3 (its §1.2), and the Bochner–Riesz pair, the exponential and the
+  Poisson kernel of 2.1 and 2.2 (its §§1.5, 4.3).
+- RadonTransform §2.2 uses the entire extension of 3.3.
 
 ## Scope and ownership
 
@@ -525,7 +533,8 @@ hypotheses stated here and every statement of `Suggested.lean` is proved (two ar
 see 1.1).
 
 Owned here: the operator `L¹ → C₀` and its norm (1.1); integrability of nonnegative transforms
-and inversion at continuity points under that hypothesis (1.2); the Bochner–Riesz pair with its
+and, through Mathlib's inversion theorem, inversion at continuity points under that hypothesis
+(1.2); the Bochner–Riesz pair with its
 value at `0`, and the ball (2.1); the transform of `e^{−2π‖x‖}` on `V`, the transform and the
 semigroup law of `poissonKernel` (2.2); the triangle (2.3); the ratio pair and the self-duality of
 `sech(πx)` (2.4); ball truncation and Abel damping on `L²` (3.1); Heisenberg's inequality in `n`
@@ -551,9 +560,9 @@ here; they are not targets of this roadmap.
   also Tau Ceti's (`TauCeti/Analysis/Fourier/Inversion.lean`).
 - The radial Fourier transform is Tau Ceti's
   (`TauCeti/Analysis/SpecialFunctions/Bessel/Zonal/Fourier.lean`), whose statement on `ℝⁿ` is
-  [SpecialFunctionsMotionGroupsBessel](../SpecialFunctionsMotionGroupsBessel/README.md) §5.3. The
-  open pull request *Add ScalarDiffractionAndFourierOptics roadmap* computes the transform of the
-  indicator of a disc in `ℝ²` through it, the ball of 2.1 at `n = 2`.
+  [SpecialFunctionsMotionGroupsBessel](../SpecialFunctionsMotionGroupsBessel/README.md) §5.3.
+  ScalarDiffractionAndFourierOptics §4.3 computes the transform of the indicator of a disc in `ℝ²`
+  through it, the ball of 2.1 at `n = 2`.
 - Sonine's integral, Basset's integral, DLMF 10.32.10 and the discontinuous integrals are
   [SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md) §§5.1, 11.1, 11.2; the `J₀` and
   Basset pairs and subordination are their Fourier forms.
@@ -565,7 +574,10 @@ here; they are not targets of this roadmap.
   exponential of 2.2; the indicator pair (`TauCeti/Analysis/Fourier/Interval.lean`); and the
   characteristic function and the convolution law of the Cauchy distribution
   (`TauCeti/Probability/Distributions/Cauchy/Basic.lean`), the case `n = 1` of 2.2 in measure
-  form. New here: dimension `n` and the kernel as a function on `ℝⁿ`.
+  form; and the transform `e^{−2πy|ξ|}` of the upper half-plane Poisson kernel as a function on
+  `ℝ` (`TauCeti/Analysis/Complex/UpperHalfPlane/Poisson/Fourier.lean`), the case `n = 1` of
+  `fourier_poissonKernel`, which is cited there, not reproved. New here: dimension `n` and the
+  semigroup law.
 - The mass-one theorem of the half-space Poisson kernel is Tau Ceti's
   (`TauCeti/Analysis/PDE/PoissonIntegral/HalfSpace.lean`).
 - The uncertainty relations for operators and the Gaussian minimizers for position and momentum
@@ -578,7 +590,10 @@ here; they are not targets of this roadmap.
 - The `L²` Paley–Wiener theorem is
   [DiracScatteringAndNonlinearFourierTransform][dirac]
   §2.7 and is in Tau Ceti (`TauCeti/Analysis/Fourier/PaleyWiener.lean` and
-  `TauCeti/Analysis/Fourier/PaleyWiener/`); 3.3 is the `L¹` statement in `n` dimensions.
+  `TauCeti/Analysis/Fourier/PaleyWiener/`). The first of these modules also has, with no `L²`
+  hypothesis, the entire function `z ↦ ∫_{−t}^{t} φ(s) e^{isz} ds` and its restriction to `ℝ` as
+  the rescaled transform of `φ 1_{(−t,t]}`: the entire extension of 3.3 on `ℝ`, which is cited
+  there, not reproved. New in 3.3: dimension `n` and the compact-support theorem.
 - Poisson summation on locally compact abelian groups, Weil's formula and the lattice form are
   [LocallyCompactAbelianGroups](../LocallyCompactAbelianGroups/README.md) §§4.1, 4.3, 4.5;
   Poisson summation for Schwartz functions on Euclidean lattices is in Tau Ceti and in
@@ -593,9 +608,9 @@ here; they are not targets of this roadmap.
   `Real.norm_fourier_le_integral_norm`, `ZeroAtInftyContinuousMap.uniformContinuous`,
   `Real.fourierInv_eq_fourier_neg`: the transform on `L¹`, the Riemann–Lebesgue lemma and the
   bound (1.1).
-- `Real.tendsto_integral_gaussian_smul`, `Real.tendsto_integral_gaussian_smul'`,
-  `VectorFourier.integral_fourierIntegral_smul_eq_flip`: Gaussian summability at a point and the
-  multiplication formula (1.2).
+- `Real.tendsto_integral_gaussian_smul'`, `VectorFourier.integral_fourierIntegral_smul_eq_flip`,
+  `MeasureTheory.Integrable.fourierInv_fourier_eq`: Gaussian summability at a point, the
+  multiplication formula and inversion at continuity points (1.2).
 - `Complex.betaIntegral`, `Complex.Gamma_mul_Gamma_eq_betaIntegral`, `Complex.besselJ`: the Beta
   integral and Bessel functions (2.1).
 - `fourier_gaussian_innerProductSpace`, `Real.fourier_mul_convolution_eq`,
@@ -611,7 +626,8 @@ here; they are not targets of this roadmap.
 - `hasFDerivAt_integral_of_dominated_of_fderiv_le`,
   `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`: differentiation under the
   integral and the identity theorem (3.3).
-- `MeasureTheory.ae_eq_zero_of_forall_dual`: vanishing tested against functionals (3.3).
+- `ContinuousLinearMap.integral_comp_comm`, `SeparatingDual.eq_zero_of_forall_dual_eq_zero`:
+  functionals commute with the integral and separate points (3.3).
 - `ZLattice.summable_norm_sub_rpow`, `continuousOn_tsum`, `ZLattice.covolume`,
   `Real.tsum_eq_tsum_fourier_of_rpow_decay_of_summable`, `Real.tsum_eq_tsum_fourier_of_rpow_decay`:
   lattice sums, the Weierstrass test and the one-dimensional Poisson formulas (4.1).
@@ -632,6 +648,10 @@ Cited by module; no Tau Ceti declaration is named in `Suggested.lean`.
   kernel (2.2).
 - `TauCeti/Analysis/Fourier/LpSpace.lean`: the `L²` transform of an `L¹ ∩ L²` function is its
   Fourier integral (3.1).
+- `TauCeti/Algebra/Module/ZLattice/Dual.lean`: the dual lattice (4.1, 4.2).
+- `TauCeti/Analysis/Complex/UpperHalfPlane/Poisson/Fourier.lean`,
+  `TauCeti/Analysis/Fourier/PaleyWiener.lean`: the cases `n = 1` of 2.2 and 3.3, named in *Scope
+  and ownership*.
 
 ### From [RealVariableHarmonicAnalysis](../RealVariableHarmonicAnalysis/README.md)
 
@@ -671,10 +691,12 @@ Cited by module; no Tau Ceti declaration is named in `Suggested.lean`.
 - Bochner–Riesz means and their `Lᵖ` boundedness; only the transform of `m_a` is here.
 - The Fourier transform of compactly supported distributions (Paley–Wiener–Schwartz) and the
   converse growth characterizations in `n` dimensions. The `L²` Paley–Wiener theorem on `ℝ` is
-  DiracScatteringAndNonlinearFourierTransform §2.7 (see *Scope and ownership*).
+  DiracScatteringAndNonlinearFourierTransform §2.7 (see *Scope and ownership*), and the
+  Paley–Wiener–Schwartz theorem on the line is TemperedDistributionsHomogeneousAndPrincipalValue
+  §4.2.
 - Poisson summation for functions of bounded variation and for measures (the Dirac comb), and the
-  pointwise Fourier series of the periodization; the Dirac comb belongs to the companion roadmap
-  on tempered distributions, homogeneous distributions and principal values.
+  pointwise Fourier series of the periodization; the Dirac comb is
+  TemperedDistributionsHomogeneousAndPrincipalValue §5.2.
 
 ## Prior formalization
 
