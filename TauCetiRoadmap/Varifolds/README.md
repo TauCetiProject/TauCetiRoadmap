@@ -621,6 +621,8 @@ No properness of f is assumed, so 3.1's push-forward need not be defined. Prove:
 - Dilations: `(η_{x,λ})_#V_f = V_{η_{x,λ}∘f}` for x ∈ E and λ > 0, because `g_{η_{x,λ}∘f} = λ⁻²g_f`
   multiplies the volume by λ⁻ᵏ and `dη_{x,λ} = λ⁻¹·id` keeps the planes (3.2's scaling law).
 
+(Scharrer2022, Lemma 2.3 and Example 2.4, for a smooth immersion of a compact manifold, possibly
+with boundary, into a Riemannian manifold; here f is C¹ and need not be proper.)
 *Needs:* Layer 1.1, Layer 2.3, Layer 3.1–3.2; Tau Ceti `TauCeti.inducedRiemannianMetric`,
 `TauCeti.riemannianVolume`; Mathlib `Measure.map`.
 
@@ -1275,6 +1277,7 @@ vol B_r(p) ≥ c r^k on the geodesic balls of a Riemannian manifold, for which t
   exists in [0, ∞], `Θ^k(‖V‖, x₀) ≤ Θ^k(‖V‖, ∞)`, and `‖V‖(B_R(x₀)) ≤ Θ^k(‖V‖, ∞) ω_k R^k` for every
   R > 0.
 
+(Simon2021, 1.9, p. 3, where for a hypersurface the condition is called finite density at ∞.)
 *Needs:* Layer 1.3, Layer 3.2, §3.2a, Layer 6.1.
 
 **Checks.**
@@ -1328,6 +1331,8 @@ k = 1. Prove:
   Θ^k(μ, ∞) as t₀ → ∞ when that limit exists, and tends to Θ^k(μ, x₀) as t₀ ↓ 0 when that density
   exists and is finite (dominated convergence in the radial form, after the substitution r = √t₀ u).
 
+(ColdingMinicozzi2012, (0.5), p. 4, for a hypersurface Σ ⊆ ℝⁿ⁺¹, with the factor `(4πt₀)^(−n/2)` of
+its dimension n.)
 *Needs:* Layer 1.3, Layer 3.2, §3.2a, §6.3a; Mathlib `GaussianFourier.integral_rexp_neg_mul_sq_norm`,
 `MeasureTheory.lintegral_eq_lintegral_meas_lt`.
 
@@ -1906,6 +1911,8 @@ GeometricCurrents G4i; this section states them for varifolds only. Prove:
 - If `(η_{0,λ})_#V = V` for every λ > 0, then VarTan(V, ∞) = {V}, and V is its own tangent cone at
   infinity.
 
+(Simon2021, Lemma 2.9 and its proof, p. 6, for a minimal hypersurface of finite density at ∞, whose
+tangent cones at ∞ are integral varifolds invariant under every dilation.)
 *Needs:* Layer 1.3–1.4, Layer 3.1–3.2, §6.3a.
 
 **Checks.**
@@ -1994,6 +2001,10 @@ Prove:
   integer θ, so θ = Θ^k(‖V‖, x) is a positive integer Q.
 - `Sing_f^r V ⊆ Sing_f^{r'} V` for r ≤ r', because sing^r V ⊆ sing^{r'} V (9.1).
 
+(Wickramasekera2014, Section 1, p. 5, for stationary integral varifolds, where a tangent plane of
+multiplicity one gives a regular point by Allard's theorem and one of higher multiplicity need not;
+the Remark after Theorem 3.4, item (c), p. 13, gives the curve z² = w³ as a branch point
+singularity.)
 *Needs:* Layer 5.1, Layer 7.2, Layer 8.2, Layer 9.1.
 
 **Checks.**
@@ -2045,6 +2056,11 @@ written ℰ_h^{cyl}(V, Π₀, a, r) = ℰ_h^{cyl}(V, Π₀, Π₀, a, r). Prove:
   and the same for ℰ_h^{cyl}, with η_{x,λ}(Π₀) in place of Π₀: the weight scales by λ^{−k} (3.2)
   and squared distances by λ^{−2}.
 
+(Simon1983, Lemma 22.2, p. 112, which bounds the tilt-excess at radius ρ/2 by `ℰ_h(V, ξ + T, ξ, ρ)`
+for a k-plane T and a mean-curvature term; EdelenSpolaor2023, Section 2.1, p. 6, and Theorem 3.1,
+p. 10, unnormalised on B₁ relative to a plane and to the leaves of the Hardt–Simon foliation of a
+minimal cone, the cone among them; Wickramasekera2014, Section 5, p. 21, whose height excess `Ê_V`
+is the square root of the unnormalised cylinder version with r = 1, a = 0 and Π = Π₀ a hyperplane.)
 *Needs:* Layer 1.3, Layer 3.2.
 
 **Checks.**
@@ -2519,14 +2535,14 @@ Simon2023 and EdelenSpolaor2023. Allard1972, Federer1969 and Maggi2012 are cited
 - Simon1983: L. Simon, *Lectures on Geometric Measure Theory*, Proc. Centre Math. Anal. Austral.
   Nat. Univ. 3 (1983): §3 (densities, the covering lemma), §4 (Radon measures, Riesz representation,
   compactness, coverings), §9 (first variation of submanifolds), §11 (approximate tangent spaces),
-  §§15–19 (rectifiable varifolds, monotonicity, tangent cones), Chapter 8 §§38–42 (general
-  varifolds).
+  §§15–19 (rectifiable varifolds, monotonicity, tangent cones), §22 (tilt-excess and height),
+  Chapter 8 §§38–42 (general varifolds).
 - Allard1972: W. K. Allard, *On the first variation of a varifold*, Ann. of Math. (2) 95 (1972),
   417–491: Sections 3 (varifolds), 4 (first variation), 5 (monotonicity and rectifiability),
   6 (compactness), 8 (regularity).
 - Scharrer2022: C. Scharrer, *Some geometric inequalities for varifolds on Riemannian manifolds based
-  on monotonicity identities*, Ann. Global Anal. Geom. (2022), arXiv 2105.13211v2: §1.1, Lemmas 2.7,
-  3.3, Remark 3.4.
+  on monotonicity identities*, Ann. Global Anal. Geom. (2022), arXiv 2105.13211v2: §1.1, Lemmas 2.3,
+  2.7, 3.3, Example 2.4, Remark 3.4.
 - AgnolettoCorreaHoyosDaSilvaNardulli2025: M. Agnoletto, J. C. Correa Hoyos, M. F. da Silva,
   S. Nardulli, *Allard's interior ε-regularity theorem in Alexandrov spaces*, arXiv 2504.10758v3:
   Section 2 (intrinsic varifolds on Riemannian manifolds), Definition 1.2.
@@ -2537,4 +2553,14 @@ Simon2023 and EdelenSpolaor2023. Allard1972, Federer1969 and Maggi2012 are cited
 - Simon2023: L. Simon, *Stable minimal hypersurfaces in `ℝ^{N+1+ℓ}` with singular set an arbitrary
   closed K ⊆ {0} × ℝ^ℓ*, Ann. of Math. 197 (2023), arXiv 2101.06401v2: Theorems 1.1 and 3.7.
 - EdelenSpolaor2023: N. Edelen and L. Spolaor, *Regularity of minimal surfaces near quadratic cones*,
-  Ann. of Math. 198 (2023), arXiv 1910.00441v1: Definition 1.1.1, Remark 1.2, Theorem 1.4.
+  Ann. of Math. 198 (2023), arXiv 1910.00441v1: Definition 1.1.1, Remark 1.2, Theorem 1.4, §2.1,
+  Theorem 3.1.
+- Simon2021: L. Simon, *A Liouville-type theorem for stable minimal hypersurfaces*, Ars Inveniendi
+  Analytica (2021), Paper No. 5, arXiv 2101.06404v2: 1.9 (finite density at ∞), Lemma 2.9 (tangent
+  cones at ∞).
+- ColdingMinicozzi2012: T. H. Colding and W. P. Minicozzi II, *Generic mean curvature flow I;
+  generic singularities*, Ann. of Math. (2) 175 (2012), arXiv 0908.3788v1: (0.5) (the Gaussian area
+  of a hypersurface).
+- Wickramasekera2014: N. Wickramasekera, *A general regularity theory for stable codimension 1
+  integral varifolds*, Ann. of Math. (2) 179 (2014), arXiv 0911.4883v2: §1 and the Remark after
+  Theorem 3.4 (branch points), §5 (height excess in a cylinder).
