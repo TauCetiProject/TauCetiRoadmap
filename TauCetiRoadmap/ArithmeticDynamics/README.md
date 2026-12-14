@@ -2114,7 +2114,7 @@ Choose A ∈ GL₂(K̄) moving the finite cycle of P off ∞ and off the poles o
 
 ### 2.23a Attracting, indifferent and repelling cycles
 
-Let f be a rational map of degree d ≥ 1 over a field K (§0.18), v an absolute value on K (Mathlib `AbsoluteValue K ℝ`) and P ∈ ℙ¹(K) a periodic point of exact period n ≥ 1, with cycle multiplier λ = λ(P) ∈ K (§2.14). The cycle of P, and each of its points, is superattracting if λ = 0; attracting at v if v(λ) < 1; indifferent (neutral) at v if v(λ) = 1; repelling at v if v(λ) > 1. A superattracting cycle is attracting at every v. A fixed point is the case n = 1, where λ is the multiplier of §0.33; a superattracting fixed point is a fixed point with multiplier 0. Over ℂ with its usual absolute value these are the attracting (sink), superattracting, indifferent and repelling (source) cycles of complex dynamics, and they are the classes meant by the repelling periodic points of §2.35 and the multiplier alternatives of §§2.48 and 2.50. For a point of ℙ¹(L) over a field L ⊇ K with an absolute value w extending v, the classes are those of the base change of f to L, read with w.
+Let f be a rational map of degree d ≥ 1 over a field K (§0.18), v an absolute value on K (Mathlib `AbsoluteValue K ℝ`) and P ∈ ℙ¹(K) a periodic point of exact period n ≥ 1, with cycle multiplier λ = λ(P) ∈ K (§2.14). The cycle of P, and each of its points, is superattracting if λ = 0; attracting at v if v(λ) < 1; indifferent (neutral) at v if v(λ) = 1; repelling at v if v(λ) > 1. A superattracting cycle is attracting at every v. A fixed point is the case n = 1, where λ is the multiplier of §0.33; a superattracting fixed point is a fixed point with multiplier 0. Over ℂ with its usual absolute value these are the attracting (sink), superattracting, indifferent and repelling (source) cycles of complex dynamics. They are the classes meant by the repelling periodic points of §2.35 and, at a nonarchimedean v, by the multiplier alternatives of §§2.48 and 2.50. For a point of ℙ¹(L) over a field L ⊇ K with an absolute value w extending v, the classes are those of the base change of f to L, read with w.
 
 Superattraction is the vanishing of a derivative somewhere on the cycle. For Q ∈ ℙ¹(K) let e_f(Q) ≥ 1 be the order of vanishing at Q of f − f(Q), computed in affine coordinates at Q and at f(Q) (the chart 1/z at ∞). Then λ(P) = 0 if and only if e_f(Q) ≥ 2 for some point Q of the cycle of P, in every characteristic: after a PGL₂(K̄) change of coordinates moving the cycle off ∞ and off the poles (§2.23), λ is the product of the derivatives of f along the cycle (§2.15), and f(z) − f(Q) = (z − Q)·h(z) with h(Q) = f′(Q). In characteristic 0, e_f(Q) − 1 is the multiplicity of Q in criticalPoints f (§0.31), so a cycle is superattracting exactly when it contains a critical point. Superattraction is a property of the whole cycle; one critical point on it suffices.
 
@@ -2123,6 +2123,8 @@ The same classes are used for a holomorphic map g on an open set W ⊆ ℂ (an e
 These classes are read off the multiplier. Attracting periodic orbits of a continuous self-map in the topological sense, with no derivative, are the sinks of PoincareBendixson §2.9, and the hyperbolic sinks of a C¹ map, at which every eigenvalue of the derivative of the return map has modulus less than 1, are those of HyperbolicDynamicsAndThermodynamicFormalism §8.13; neither is defined here.
 
 *Needs:* §§0.18, 0.19, 0.22, 0.25, 0.31, 0.33, 2.14, 2.15, 2.23; Mathlib `AbsoluteValue`, `Function.minimalPeriod`, `Function.minimalPeriod_iterate_eq_div_gcd`, `deriv`, `analyticOrderAt`.
+
+([milnor-dynamics-1990](#milnor-dynamics-1990), §3, p. 3-4 (arXiv v1) — The multiplier of a cycle and attracting, superattracting, indifferent and repelling cycles over ℂ; [bijl-2014](#bijl-2014), §1, p. 2 (arXiv v4) — The multiplier of a periodic point over any field, and attracting and superattracting cycles at an absolute value.)
 
 Prove the following basic API.
 
@@ -2222,6 +2224,8 @@ A wandering domain is a Fatou component whose successive containing components a
 
 *Needs:* §§2.18, 2.28; Mathlib `AnalyticAt.eventually_constant_or_nhds_le_map_nhds`, `connectedComponentIn`, `UniformSpace.comap`, `uniformSpaceOfCompactR1`, `OnePoint`, `UniformEquicontinuousOn`, `Differentiable`, `Filter.Tendsto`, `Filter.limsup`, `Filter.liminf`, `ENNReal`.
 
+([osborne-sixsmith-2015](#osborne-sixsmith-2015), §1, pp. 1–2 (arXiv v1) — Fatou components of an entire function, the escaping set I(f), the set K(f) of bounded orbits, BU(f) = ℂ ∖ (I(f) ∪ K(f)), and wandering domains as the Fatou components that are not eventually periodic; Acknowledgment, p. 16 — The name bungee set.)
+
 Prove the following basic API.
 
 - Fatou components are pairwise disjoint and cover the Fatou set; they are open when X is locally connected, as P¹(ℂ) and ℂ are.
@@ -2247,6 +2251,8 @@ A topological disc is an open subset of ℂ homeomorphic to the open unit disc (
 Let W ⊆ ℂ be open, g : ℂ → ℂ holomorphic on W and c ∈ W a critical point (deriv g c = 0). For p ≥ 2, g is renormalizable at period p around c if there are topological discs U′ ∋ c and V′, with closure U′ compact and contained in V′ and g^[j](U′) ⊆ W for 0 ≤ j < p, such that (g^[p], U′, V′) is a quadratic-like map whose filled Julia set K′ is connected (`IsConnected`); this quadratic-like map is a renormalization of g at period p, and its little Julia sets are the sets K_i = g^[i](K′) for 0 ≤ i < p. The renormalization is primitive if its little Julia sets are pairwise disjoint (`Set.PairwiseDisjoint`), and satellite if they are not and some β-fixed point β′ of (g^[p], U′, V′) has K_i ∩ K_j ⊆ {g^[i](β′)} ∩ {g^[j](β′)} for all i ≠ j, so that two little Julia sets meet, if at all, only at the image of β′ in each. It is simple, or a Douady–Hubbard renormalization, if it is primitive or satellite, and crossed otherwise. The map g is Douady–Hubbard renormalizable at period p around c if it has a simple renormalization at period p around c. The map g is infinitely renormalizable around c if the set of periods p ≥ 2 at which it is renormalizable around c is infinite, and infinitely Douady–Hubbard renormalizable around c if the set of periods at which it is Douady–Hubbard renormalizable around c is infinite. Renormalizable and infinitely renormalizable refer to all renormalizations, crossed ones included, and Douady–Hubbard renormalizable to the simple ones only; so infinitely Douady–Hubbard renormalizable implies infinitely renormalizable. The definition applies to a quadratic polynomial (W = ℂ, c its critical point) and to a quadratic-like map (g, U, V) (W = U, c a critical point in U). A quadratic-like map that is renormalizable at every depth, each renormalization being renormalizable again, is infinitely renormalizable: if h₀ = g and h_k is a renormalization of h_(k−1) around c at the relative period q_k ≥ 2, then g is renormalizable around c, with renormalization h_k, at the absolute period p_k = q₁⋯q_k, and q_k = p_k/p_(k−1) with p₀ = 1 (Checks). Renormalization of embeddings of the disc through periodic discs, which uses no holomorphy, is that of PoincareBendixson §2.10, where an embedding is renormalizable when it has a periodic disc of period at least 2, trapped or not, and infinitely renormalizable when it has nested trapped periodic discs whose periods tend to infinity; it is not defined here.
 
 *Needs:* Mathlib `Homeomorph`, `DifferentiableOn`, `deriv`, `IsProperMap`, `analyticOrderAt`, `IsConnected`, `Filter.Tendsto`, `Filter.cocompact`, `Set.PairwiseDisjoint`, `Function.iterate_mul`.
+
+([douady-hubbard-1985](#douady-hubbard-1985), Ch. I, §1, pp. 294–295 — Polynomial-like maps of degree d and their filled-in Julia sets; quadratic-like maps are the case d = 2; [schleicher-1999](#schleicher-1999), Definition 2.1, p. 3 (arXiv v1) — Renormalization of a unicritical polynomial, its little Julia set, and simple renormalization as one whose little Julia set disconnects none of its images; Remark after Definition 2.1, p. 4 — McMullen's disjoint, β- and α-types of renormalization, the β-fixed point as the landing point of the fixed ray of angle 0, the simple renormalizations as those of the first two types and the α-type as crossed renormalization; primitive and satellite renormalizations here are modelled on the disjoint and β-types.)
 
 Prove the following basic API.
 
@@ -6524,7 +6530,7 @@ For power maps the canonical adelic measure agrees with the standard adelic meas
 
 ### Dependencies
 
-Layers 0–1; ComplexComparisonPartII §C−1.1 complex scheme analytification; TropicalAndBerkovichArithmetic §§0.21–0.22, 6.1–6.5 projective analytic carriers, local model measures and energy; AlgebraicModuliForArithmeticGeometry §§7.10.2, 7.4 common substrate and rigid comparison; §§2.2, 2.3 and 2.5 (the native analytic projective line, nonarchimedean potential theory and local degrees, local mutual energy and test functions) for local analytification, energies, metrics and measures; SchemeAndStackFoundations Layer 5 intersection degrees; HeightsRationalPointsAndObstructions §0.16 heights; HeightsRationalPointsAndObstructions §§5.17a–f for projective adelic foundations; §§4.1–4.1a for projective realizations, carrier transport, local curvature and density; §4.3 arithmetic Siu and §4.5 bifurcation theory for the general-variety and moduli endpoints.
+Layers 0–1; ComplexComparisonPartII §C−1.1 complex scheme analytification; TropicalAndBerkovichArithmetic §§0.21–0.22, 6.1–6.5 projective analytic carriers, local model measures and energy; AlgebraicModuliForArithmeticGeometry §§7.10.2, 7.4 common substrate and rigid comparison; §§2.2, 2.3, 2.4 and 2.5 (the native analytic projective line, nonarchimedean potential theory and local degrees, sphere Riesz measures and the normalized Laplacian, local mutual energy and test functions) for local analytification, energies, metrics and measures; §§2.12, 2.37, 2.42, 2.49, 2.53, 2.54, 2.63 and 2.69 (escape rates, local canonical heights and their sum) and §§2.66, 2.73, 2.74, 2.76, 2.77 and 2.81 (canonical measures) for the canonical adelic measures, metrics and energies of rational maps and for the potentials and fibre measures of the current T̂_f of §4.5; §2.14 (cycle multipliers) for periodic-point averages; SchemeAndStackFoundations Layer 5 intersection degrees; HeightsRationalPointsAndObstructions §0.16 heights; HeightsRationalPointsAndObstructions §§5.17a–f for projective adelic foundations; §§4.1–4.1a for projective realizations, carrier transport, local curvature and density; §4.3 arithmetic Siu and §4.5 bifurcation theory for the general-variety and moduli endpoints.
 
 ## Layer 5: Arboreal Galois representations
 
@@ -7240,6 +7246,8 @@ For groups G and H, a (G, H)-biset is a type B with a left action of G (Mathlib 
 
 *Needs:* Mathlib `MulAction`, `MulOpposite`, `SMulCommClass`, `IsCancelSMul`, `MulAction.orbitRel`.
 
+([bartholdi-dudko-2015](#bartholdi-dudko-2015), §2, Definition 2.1, p. 3, and Definition 2.2, p. 4 (arXiv v1) — Bisets, left-free and right-free bisets, and morphisms of bisets; §2.5, p. 7 — Bases of a left-free biset, the mirror image of the bases of right orbits here; [grigorchuk-nekrashevych-2007](#grigorchuk-nekrashevych-2007), Proposition 2.1, p. 6 (arXiv v2) — The name permutational G-bimodule.)
+
 Prove the following basic API.
 
 - The predicates (biset, free right action, basis, covering G-biset), morphisms, the identity and composition.
@@ -7259,6 +7267,8 @@ Prove the following basic API.
 For a (G, H)-biset B and an (H, K)-biset C, the tensor product B ⊗_H C is the quotient of B × C by the equivalence (b·h, c) ∼ (b, h·c) for h ∈ H, the orbit relation of the action h ⋆ (b, c) = (b·h⁻¹, h·c) of H on B × C. Write [b, c] for the class of (b, c). It is a (G, K)-biset by g·[b, c]·k = [g·b, c·k]. For a G-biset B, the tensor powers are B^⊗0 = G, the regular G-biset (§5.36a), and B^⊗(n+1) = B ⊗_G B^⊗n.
 
 *Needs:* §5.36a; Mathlib `MulAction.orbitRel`, `Quotient`.
+
+([bartholdi-dudko-2015](#bartholdi-dudko-2015), §2.2, p. 5 (arXiv v1) — The product B ⊗_G C of an H-G-biset and a G-F-biset, the quotient of B × C by (b·g, c) ∼ (b, g·c).)
 
 Prove the following basic API.
 
@@ -7282,6 +7292,8 @@ The maps v ↦ g(v) form an action of G on T(X) by tree automorphisms, the assoc
 In the classical form, for a finite set X, a subgroup G ≤ Aut(T(X)) has sections σ|_x ∈ Aut(T(X)) for σ ∈ G and letters x, defined by σ(xw) = σ(x)·σ|_x(w); G is self-similar when σ|_x ∈ G for all σ ∈ G and x ∈ X. Then X × G with g·(x, h) = (g(x), g|_x·h) and (x, h)·k = (x, hk) is a covering G-biset (§5.36a) with basis X × {1}, whose associated action is the inclusion of G; conversely the image of a faithful self-similar group (G, B) is a self-similar subgroup of Aut(T(X)). For X = Fin d, the truncation of σ|_x to level n is the component τ_(π(x)) of the truncation of σ to level n + 1 under §5.36, where π is the permutation of the letters induced by σ: §5.36 indexes the local automorphisms by the subtree they map onto, sections by the letter they start from.
 
 *Needs:* §§5.1, 5.9, 5.10, 5.15, 5.36, 5.36a, 5.36b; Tau Ceti `TauCeti.WreathProduct`.
+
+([grigorchuk-nekrashevych-2007](#grigorchuk-nekrashevych-2007), §2, Definition 2.1 and the rules for restrictions, p. 5, and Proposition 2.1, p. 6 (arXiv v2) — Self-similar groups as faithful actions on the word tree, restrictions with g(vw) = g(v)·g|_v(w) and (gh)|_v = g|_(h(v))·h|_v, and the permutational bimodule X·G; [bartholdi-dudko-2015](#bartholdi-dudko-2015), §2.5, p. 7 (arXiv v1) — The wreath map of a biset in a basis, a homomorphism to a permutational wreath product, with the roles of the two actions exchanged.)
 
 Prove the following basic API.
 
@@ -11580,7 +11592,7 @@ Joseph H. Silverman, *The space of rational maps on P¹*. Duke Math. J. 94 (1998
 
 ### bijl-2014
 
-Robert L. Benedetto, Patrick Ingram, Rafe Jones and Alon Levy, *Attracting cycles in p-adic dynamics and height bounds for post-critically finite maps*. Duke Math. J. 163 (2014), 2325–2356; cited version arXiv:1201.1605v4, Theorem 4.1 and its directional-degree hypotheses, used in §6.8 and the critical-height comparison.
+Robert L. Benedetto, Patrick Ingram, Rafe Jones and Alon Levy, *Attracting cycles in p-adic dynamics and height bounds for post-critically finite maps*. Duke Math. J. 163 (2014), 2325–2356; cited version arXiv:1201.1605v4, Theorem 4.1 and its directional-degree hypotheses, used in §6.8 and the critical-height comparison. Its §1, p. 2, gives the multiplier and the attracting cycles of §2.23a.
 
 [Source](https://arxiv.org/abs/1201.1605v4).
 
@@ -11595,3 +11607,39 @@ Laura DeMarco and Xander Faber, *Degenerations of complex dynamical systems*. Fo
 The Stacks Project, *Constructions*, §27.13, Lemma 27.13.1 (Tag 01NE), for morphisms to projective space via generating sections, used in §0.26. The Picard calculation is Divisors, Lemma 31.29.5 (Tag 0BXJ), and the section calculation is Cohomology of Schemes, Lemma 30.8.1 (Tag 01XT), used in §0.26.
 
 [Source](https://stacks.math.columbia.edu/tag/01ND).
+
+### milnor-dynamics-1990
+
+John Milnor, *Dynamics in one complex variable: introductory lectures*. Stony Brook IMS Preprint 1990/5; cited version arXiv:math/9201272v1, §3, for the cycle classes of §2.23a. Its pages are numbered by section (p. 3-4 is the fourth page of §3).
+
+[Source](https://arxiv.org/abs/math/9201272v1).
+
+### osborne-sixsmith-2015
+
+J. W. Osborne and D. J. Sixsmith, *On the set where the iterates of an entire function are neither escaping nor bounded*. Cited version arXiv:1503.08077v1 (2015), §1 and the Acknowledgment, for the escaping, bounded-orbit and bungee sets and the wandering domains of §2.28a.
+
+[Source](https://arxiv.org/abs/1503.08077v1).
+
+### douady-hubbard-1985
+
+Adrien Douady and John H. Hubbard, *On the dynamics of polynomial-like mappings*. Ann. Sci. École Norm. Sup. (4) 18 (1985), no. 2, 287–343; Numdam scan, Chapter I, §1, for the quadratic-like maps of §2.28b.
+
+[Source](https://www.numdam.org/item/10.24033/asens.1491.pdf).
+
+### schleicher-1999
+
+Dierk Schleicher, *On fibers and renormalization of Julia sets and Multibrot sets*. Stony Brook IMS Preprint 1998/13b; cited version arXiv:math/9902156v1, Definition 2.1 and the Remark after it, for the renormalizations of §2.28b and McMullen's classification of their types.
+
+[Source](https://arxiv.org/abs/math/9902156v1).
+
+### bartholdi-dudko-2015
+
+Laurent Bartholdi and Dzmitry Dudko, *Algorithmic aspects of branched coverings I. Van Kampen's theorem for bisets*. Cited version arXiv:1512.08539v1 (2015), §2 only, for the bisets, their products and their bases in §§5.36a, 5.36b and 5.36c.
+
+[Source](https://arxiv.org/abs/1512.08539v1).
+
+### grigorchuk-nekrashevych-2007
+
+Rostislav Grigorchuk and Volodymyr Nekrashevych, *Self-similar groups, operator algebras and Schur complements*. Cited version arXiv:math/0612421v2 (2007), §2, for the self-similar groups, restrictions and permutational bimodules of §§5.36a and 5.36c.
+
+[Source](https://arxiv.org/abs/math/0612421v2).
