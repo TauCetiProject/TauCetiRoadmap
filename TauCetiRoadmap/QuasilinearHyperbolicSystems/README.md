@@ -186,7 +186,8 @@ Moreover `u ∈ C([0, T′]; Y)`. In general `T′` depends on `u₀`. Let `λ_A
 on `[0, T] × W̄`, and `κ ≥ 1` bound `‖U_v(t, s)‖` on `Y` for `v ∈ E_L`, where the route takes
 `L = λ_A(‖y₀‖_Y + r) + ‖ι‖λ_f` (by §1.1). Under the further hypothesis **(A4)** that `A(t, y)y₀ ∈ Y`
 with `‖A(t, y)y₀‖_Y ≤ λ₀` for `(t, y) ∈ [0, T] × W̄`, and if `κ‖u₀ − y₀‖_Y < r`, `T′` depends only
-on `r`, `r − κ‖u₀ − y₀‖_Y`, `λ₀`, `‖y₀‖_Y`, `λ_A` and the constants of §1.1.
+on `r`, `r − κ‖u₀ − y₀‖_Y`, `λ₀`, `‖y₀‖_Y`, `λ_A` and the constants of §1.1. (A4) and this
+dependence of `T′` are the roadmap's own statement; compare Kato (1975b).
 
 - **Lipschitz dependence in `X`.** Two solutions on `[0, T′]` with data `u₀, u₀′` satisfy
   `‖u(t) − u′(t)‖_X ≤ C‖u₀ − u₀′‖_X`, with `C` depending on the constants of §1.1 and `T′`.
@@ -220,7 +221,7 @@ by the remark at the head of this layer.
 
 ### 1.3 The data-to-solution map
 
-Prove (Kato 1975b; own route for the second statement):
+Prove (own statements; compare Kato 1975b for the first, whose margin `r/(2κ)` comes from §1.2):
 
 - **Uniform time on balls.** Under (A4), if `‖u₀ − y₀‖_Y ≤ r/(2κ)`, the time `T′` of §1.2 can be
   taken depending only on `r`, `λ₀`, `λ_A`, `‖y₀‖_Y` and the constants, so the data-to-solution map
