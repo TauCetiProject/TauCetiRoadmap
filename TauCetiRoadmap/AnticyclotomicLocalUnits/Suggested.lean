@@ -6,8 +6,11 @@ public import Mathlib
 # Anticyclotomic local units: target signatures
 
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's headline theorems that can be expressed against the
-pinned APIs: the auxiliary imaginary quadratic field existence theorem of §4.1,
-stated for every odd prime.
+pinned APIs.
+
+No headline theorem is stated here. The auxiliary imaginary quadratic field existence
+theorem of §4.1, for every odd prime, is proved at the pinned Tau Ceti as
+`TauCeti.NumberField.exists_auxiliaryQuadraticField`, so it is not restated.
 
 The following headline theorems are not statable at the pins:
 
@@ -51,23 +54,5 @@ assumed pairing or proposition-valued replacement states these headlines.
 public section
 
 namespace TauCetiRoadmap.AnticyclotomicLocalUnits
-
-/-! ## Layer 4: An optimal plus unit from early CM values -/
-
-/-- For every odd prime p there is an imaginary quadratic number field in which 2
-splits into distinct prime ideals, p is inert, and p does not divide its class
-number (BKO21, Lemma 3.1, pp.950–951, stated there for p at least five; at p = 3
-the field of discriminant −7 is a witness). At p = 2 the splitting and inertness
-clauses are incompatible. -/
-theorem exists_auxiliaryQuadraticField (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) :
-    ∃ (K : Type) (_ : Field K) (_ : NumberField K),
-        Module.finrank ℚ K = 2 ∧ NumberField.IsTotallyComplex K ∧
-          ∃ P Q : Ideal (NumberField.RingOfIntegers K),
-            P.IsPrime ∧ Q.IsPrime ∧ P ≠ Q ∧
-            Ideal.span ({2} : Set (NumberField.RingOfIntegers K)) = P * Q ∧
-            (Ideal.span ({(p : NumberField.RingOfIntegers K)} :
-              Set (NumberField.RingOfIntegers K))).IsPrime ∧
-            ¬ p ∣ NumberField.classNumber K := by
-  sorry
 
 end TauCetiRoadmap.AnticyclotomicLocalUnits

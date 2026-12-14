@@ -531,7 +531,7 @@ Use the standing local data and an imaginary quadratic K satisfying §4.1. The c
 
 ### 4.1 An auxiliary CM field and character
 
-For every odd prime p, construct an imaginary quadratic K in which 2 splits, p is inert and p∤h_K (the source states this under its standing p≥5; p=3 follows by the same route). The headline `exists_auxiliaryQuadraticField` states this on native number fields for every prime p≠2: [K:ℚ]=2, K is totally complex, (2)=PQ for distinct prime ideals P,Q of its integer ring, (p) is prime, and p does not divide its class number. At the standing p≥5, apply the canonical-character and auxiliary-prime contracts of NonordinaryCMSpecialValues NCM.0 and NCM.2 to this K: choose φ of type (1,0), conductor f supported at ramified primes, φ(pO_K)=−p and W(φ)=+1, its compatible CM elliptic realization over H and good differential period Ω, and a split prime l≥5 with l∤p h_K N(f) and p∤(l−1). This target owns the auxiliary-field existence and its assembly with those supplied objects.
+For every odd prime p, construct an imaginary quadratic K in which 2 splits, p is inert and p∤h_K (the source states this under its standing p≥5; p=3 follows by the same route). On native number fields this reads, for every prime p≠2: there is a number field K with [K:ℚ]=2, K totally complex, (2)=PQ for distinct prime ideals P,Q of its integer ring, (p) prime, and p not dividing its class number. At the standing p≥5, apply the canonical-character and auxiliary-prime contracts of NonordinaryCMSpecialValues NCM.0 and NCM.2 to this K: choose φ of type (1,0), conductor f supported at ramified primes, φ(pO_K)=−p and W(φ)=+1, its compatible CM elliptic realization over H and good differential period Ω, and a split prime l≥5 with l∤p h_K N(f) and p∤(l−1). This target owns the auxiliary-field existence and its assembly with those supplied objects.
 
 (BKO21, Lemma 3.1 and §3.0.1, pp.950–951; Theorem 3.4, pp.953–954; BKO21 line 339.)
 
@@ -545,6 +545,8 @@ A proof route is as follows. Choose 1≤a≤p−1 with (−a/p)=−1, and 0≤k�
 - The complete small-prime discriminant choices and the class numbers 1,2,3 are computed in the worked examples. At p=53, sqrt(424)(2+log(424))/π_real≈52.7612<53, and the corresponding ratio is decreasing.
 
 *Needs:* §0.1; ImaginaryQuadraticClassNumber §1.3, §§2.1–2.3; NonordinaryCMSpecialValues §§0.4–0.6, 1.1, 2.4, 3.1–3.6.
+
+*In Tau Ceti:* `TauCeti.NumberField.exists_auxiliaryQuadraticField` (the existence of K, for every prime p≠2).
 
 ### 4.2 Projection of the early CM zeta class
 
