@@ -20,7 +20,6 @@ Marked `[~]` with a `held:` clause in the items files until the README says what
 - `SchemeAndStackFoundations.1.9a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3153): unresolved reference ModularCurves §0C. Goals: GRH.
 - `ZerosOfLFunctions.8.7` (TauCetiRoadmap/ZerosOfLFunctions/README.md:2164): unresolved reference ZerosOfLFunctions §6.4b. Goals: GRH.
 - `IntegralLattices.Layer0` (TauCetiRoadmap/IntegralLattices/README.md:262): unresolved reference IntegralLattices §0A, unresolved reference IntegralLattices §0G. Goals: LMFDB.
-- `ModularCurves.3.2` (TauCetiRoadmap/ModularCurves/README.md:1981): route choice ModularCurves §0.8 or ModularCurves Layer 4. Goals: LMFDB.
 - `Rank24LatticeConstructions.3.1` (TauCetiRoadmap/Rank24LatticeConstructions/README.md:483): route choice Rank24LatticeConstructions §2.1 or Rank24LatticeConstructions §2.2. Goals: LMFDB.
 - `SchemeAndStackFoundations.1.1a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:2738): unresolved reference ModularCurves §0E. Goals: LMFDB.
 - `SchemeAndStackFoundations.1.9a` (TauCetiRoadmap/SchemeAndStackFoundations/README.md:3153): unresolved reference ModularCurves §0C. Goals: LMFDB.
