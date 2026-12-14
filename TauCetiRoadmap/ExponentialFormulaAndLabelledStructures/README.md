@@ -39,7 +39,8 @@ SpanningTreesAndShortestPaths, and the asymptotics of the coefficients of these 
 treated here; AnalyticCombinatoricsSingularityAnalysis is about them.
 
 Layer 1 proves the exponential formula for block weights, with its derivative form. Layer 2
-treats set partitions and permutations, and Layer 3 labelled graphs.
+treats set partitions and permutations, including permutations weighted by their cycle lengths
+and number of cycles with the cycle indicator of `S_n`, and Layer 3 labelled graphs.
 
 ## Conventions
 
@@ -128,6 +129,11 @@ This is Wilf's recurrence (Theorem 3.10.1, p. 87), stated there for `n ≥ 1` an
 Wilf derives it from the exponential formula by logarithmic differentiation (his §1.6). Here it
 holds for all weights and needs no hypothesis on `c(0)`, because the term `k = 0` carries the
 factor `k`. At `n = 0` both sides are `0`.
+
+Prove also `sum_finpartition_eq_blockProductSum`, the relabelling of step 1 below: for every
+finset `s` with `#s = n` and every `g : ℕ → R`,
+`∑_{P : Finpartition s} g(#P.parts) ∏_{B ∈ P} c(#B)` depends only on `n`, and for `g ≡ 1` it is
+`blockProductSum c n`. Sections 2.3, 2.4 and 3.1 use it.
 
 *Route* (proved here, combinatorially).
 1. Relabelling. For a finite set `s` with `#s = m`, the sum over the partitions of `s` of
@@ -282,6 +288,55 @@ its cycles together with Theorem II.1; the route below writes that out.
   of length at least two. For `p(m) ⇔ m ≥ 2` that reading would count all `6` permutations of
   `Fin 3` instead of the `2` derangements.
 
+### 2.4 Permutations weighted by their cycles
+
+For a finite type `α` and `f, g : ℕ → R`, let
+`P_{f,g}(α) = ∑_{σ : Equiv.Perm α} g(ℓ(σ)) ∏_{m ∈ σ.partition} f(m)`, where Mathlib's
+`Equiv.Perm.partition σ` is the partition of `card α` into the cycle lengths of `σ`, fixed points
+included, and `ℓ(σ)` is its number of parts, the number of cycles of `σ`. Let
+`L_f = ∑_{m ≥ 1} f(m) Xᵐ/m` (`cycleSeries f`), which is `egf c` for `c(0) = 0` and
+`c(m) = (m − 1)! f(m)`.
+
+- **Orbit decomposition** (`card_perm_orbit_eq`). For a partition `P` of `univ : Finset α`, the
+  permutations whose cycles, fixed points included, are the blocks of `P` number
+  `∏_{B ∈ P} (#B − 1)!`. This is steps 2–4 of 2.3 as a lemma.
+- **The compositional form** (`permSum_congr`, `egf_permSum`). `P_{f,g}(α)` depends only on
+  `card α`, and `egf (n ↦ P_{f,g}(Fin n)) = (egf g).subst L_f`. No condition on `g(0)` is needed:
+  the coefficient at `n = 0` is `g(0)`.
+- **The exponential form and the cycle indicator** (`egf_sum_prod_cycleWeight`). For
+  `t : ℕ → R`, `egf (n ↦ ∑_{σ : Equiv.Perm (Fin n)} ∏_{m ∈ σ.partition} t(m)) = exp L_t`. In
+  particular, in `MvPolynomial ℕ ℚ` with `t(m)` the variable `t_m`, the cycle indicator
+  `Z_n = (1/n!) ∑_σ ∏_i t_i^(c_i(σ))`, with `c_i(σ)` the number of cycles of length `i`,
+  satisfies `∑_n Z_n Xⁿ = exp(∑_{i ≥ 1} t_i Xⁱ/i)` in `(MvPolynomial ℕ ℚ)⟦X⟧`.
+
+These are Stanley EC2, Corollaries 5.1.8 and 5.1.9, and Stanley EC1, Theorem 1.3.3 (2nd ed.,
+§1.3), which states the universal case of the exponential form; 2.3 is the case `g ≡ 1`,
+`t = [p]`. The weights lie in any commutative `ℚ`-algebra, as Stanley EC2, Proposition 7.7.4
+needs (it takes them in a ring of symmetric functions).
+
+*Route* (proved here). The orbit decomposition is steps 2–4 of 2.3. Grouping permutations by
+their orbit partition, `P_{f,g}(α) = ∑_P g(#P) ∏_{B ∈ P} (#B − 1)! f(#B)`, the sum of
+SymbolicMethodAndCombinatorialClasses 4.5 with inner weights `c`; it depends only on `card α` by
+the relabelling lemma of 1.2, and 4.5 gives the compositional form. The exponential form is
+`g ≡ 1`, or directly 1.1 with the weights `c`.
+
+*Needs:* 1.1, 1.2, 2.3; SymbolicMethodAndCombinatorialClasses §4.5; Mathlib
+`Equiv.Perm.partition`, `Equiv.Perm.card_of_cycleType_singleton`, `MvPolynomial`.
+
+**Checks.**
+- `f ≡ 1`, `g(k) = sᵏ` over `ℚ[s]`: `∑_σ s^(ℓ(σ)) = s(s + 1)⋯(s + n − 1)`; for `n = 3`,
+  `s³ + 3s² + 2s`, from `(1 − X)^(−s)`.
+- `t ≡ 1`: `exp(log(1/(1 − X))) = 1/(1 − X)`, and `∑_σ 1 = n!`. `t(1) = 1`, `t(m) = 0` for
+  `m ≥ 2`: only the identity has nonzero weight, and the series is `exp X`.
+- `t(m) = [m ≤ 2]`: the involutions `1, 1, 2, 4, 10, 26`, as in 2.3.
+- `Z_2 = (t_1² + t_2)/2` and `Z_3 = (t_1³ + 3 t_1 t_2 + 2 t_3)/6`, the coefficients of `X²` and
+  `X³` of `exp(t_1 X + t_2 X²/2 + t_3 X³/3)`.
+- On `Fin 3`, the partition `01|2` is the orbit partition of one permutation, `1! · 0!`, and `⊤`
+  of the two `3`-cycles, `2!`.
+- Using `Equiv.Perm.cycleType`, which omits fixed points, in place of `Equiv.Perm.partition`
+  would weight the identity of `Fin 3` by `s⁰` instead of `s³` in the first Check, and `t(1) = 0`
+  would not cut out the derangements.
+
 ### Examples
 
 - Set partitions with all blocks of size at most two are counted by `exp(X + X²/2)`, by 1.1 with
@@ -289,7 +344,8 @@ its cycles together with Theorem II.1; the route below writes that out.
 
 ### Dependencies
 
-Layer 1; Mathlib `Nat.stirlingSecond` and its recursion lemmas, `Nat.bell`, `Nat.bell_succ`,
+Layer 1; SymbolicMethodAndCombinatorialClasses §4.5 (2.4); Mathlib `Nat.stirlingSecond` and its
+recursion lemmas, `Nat.bell`, `Nat.bell_succ`, `Equiv.Perm.partition`,
 `PowerSeries.derivative_subst`, `PowerSeries.derivative_exp`,
 `PowerSeries.constantCoeff_subst_of_constantCoeff_zero`, `PowerSeries.constantCoeff_exp`,
 `Equiv.Perm.cycleType`, `Equiv.Perm.IsCycle.cycleType`, `Equiv.Perm.card_of_cycleType_singleton`,
@@ -514,11 +570,12 @@ Layers 1 and 2; Mathlib `SimpleGraph` (`Connected`, `ConnectedComponent`, `induc
 ## Scope and ownership
 
 Owned here:
-- the exponential generating function `egf`, the block-product sum, the exponential formula with
-  `k` blocks and in full, and its derivative form (Layer 1);
+- the exponential generating function `egf`, the block-product sum with its relabelling, the
+  exponential formula with `k` blocks and in full, and its derivative form (Layer 1);
 - the count of set partitions by number of blocks, the generating functions of the Stirling
-  numbers of the second kind and of the Bell numbers, and permutations with restricted cycle
-  lengths (Layer 2);
+  numbers of the second kind and of the Bell numbers, permutations with restricted cycle
+  lengths, and permutations weighted by their cycle lengths and number of cycles, with Stanley's
+  cycle indicator of `S_n` (Layer 2);
 - classes of graphs closed under components with their exponential formula, connected graphs,
   2-regular graphs and two-colourable graphs (Layer 3).
 
@@ -598,6 +655,11 @@ Related formal work:
 Nothing is used. The pinned Tau Ceti has free cumulants over non-crossing partitions and
 graph-homomorphism counts, which are different objects; it has no exponential generating
 functions of labelled structures.
+
+### From TauCetiRoadmap.SymbolicMethodAndCombinatorialClasses
+
+- §4.5, the compositional formula: for `g(0) = 0`, `h(n) = ∑_π f(#π) ∏_{B ∈ π} g(#B)` has
+  `egf h = (egf f).subst (egf g)`; 2.4.
 
 ### From TauCetiRoadmap.SpanningTreesAndShortestPaths
 

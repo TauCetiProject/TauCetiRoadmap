@@ -85,6 +85,39 @@ theorem egf_card_perm_cycle_lengths (p : ℕ → Prop) [DecidablePred p] :
       (exp ℚ).subst (PowerSeries.mk fun m => if m ≠ 0 ∧ p m then (1 / (m : ℚ)) else 0) := by
   sorry
 
+/-- 2.4 The permutations whose cycles, fixed points included, are the blocks of `P`. -/
+theorem card_perm_orbit_eq {α : Type*} [Fintype α] [DecidableEq α]
+    (P : Finpartition (univ : Finset α)) :
+    Nat.card {σ : Equiv.Perm α // ∀ i j, (∃ k : ℤ, (σ ^ k) i = j) ↔ ∃ B ∈ P.parts, i ∈ B ∧ j ∈ B} =
+      ∏ B ∈ P.parts, (B.card - 1).factorial := by
+  sorry
+
+/-- 2.4 The permutation sum `P_{f,g}(α)`. -/
+def permSum {R : Type*} [CommRing R] (f g : ℕ → R) (α : Type*) [Fintype α] [DecidableEq α] : R :=
+  ∑ σ : Equiv.Perm α, g (Multiset.card σ.partition.parts) * (σ.partition.parts.map f).prod
+
+/-- 2.4 `L_f = ∑_{m ≥ 1} f(m) Xᵐ/m`. -/
+noncomputable def cycleSeries {R : Type*} [CommRing R] [Algebra ℚ R] (f : ℕ → R) :
+    PowerSeries R :=
+  PowerSeries.mk fun m => if m = 0 then 0 else algebraMap ℚ R (1 / (m : ℚ)) * f m
+
+/-- 2.4 `P_{f,g}(α)` depends only on `card α`. -/
+theorem permSum_congr {R : Type*} [CommRing R] (f g : ℕ → R) {α β : Type*} [Fintype α]
+    [DecidableEq α] [Fintype β] [DecidableEq β] (h : Fintype.card α = Fintype.card β) :
+    permSum f g α = permSum f g β := by
+  sorry
+
+/-- 2.4 Stanley EC2, Corollary 5.1.8. -/
+theorem egf_permSum {R : Type*} [CommRing R] [Algebra ℚ R] (f g : ℕ → R) :
+    egf (fun n => permSum f g (Fin n)) = (egf g).subst (cycleSeries f) := by
+  sorry
+
+/-- 2.4 Stanley EC2, Corollary 5.1.9, and EC1 Theorem 1.3.3. -/
+theorem egf_sum_prod_cycleWeight {R : Type*} [CommRing R] [Algebra ℚ R] (t : ℕ → R) :
+    egf (fun n => ∑ σ : Equiv.Perm (Fin n), (σ.partition.parts.map t).prod) =
+      (PowerSeries.exp R).subst (cycleSeries t) := by
+  sorry
+
 /-! ## Layer 3: labelled graphs -/
 
 /-- 3.1 A class of labelled graphs closed under components: a property `Mem` of simple graphs on
