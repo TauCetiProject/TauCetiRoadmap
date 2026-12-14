@@ -4,6 +4,7 @@ public import Mathlib
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Basic
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Minkowski
 public import TauCeti.LinearAlgebra.BilinearForm.CausalCharacter
+public import TauCeti.LinearAlgebra.BilinearForm.Dual.Form
 public import TauCeti.Analysis.PDE.Wave.Classical.Basic
 
 /-!
@@ -26,6 +27,10 @@ Conventions (README, Conventions).
   `n ≥ 1` (`Nontrivial E`).
 - §10.3's factorization is stated in an `ℝ`-algebra `A` (for the Proca operator, the endomorphisms
   of the space of forms, with `d`, `δ ∈ A`), and §11.2's Penrose map on the `(t, r)` plane `ℝ × ℝ`.
+- Seven statements are sanity checks of the conventions, algebra or calculus on free variables that
+  the README's Checks also state: `stressForm_self_of_eq_neg_one` (§5.1), `proca_mul_factor` and
+  `factor_mul_proca` (§10.3), and `penrose_pullback`, `sin_penrose_snd`, `penroseFactorSq_eq` and
+  `bijOn_penrose` (§11.2).
 
 Stated in the README only: every theorem on a manifold (normally hyperbolic operators and their
 Weitzenböck form, characteristic covectors and hypersurfaces, Riesz distributions on convex domains,
@@ -53,15 +58,10 @@ section Layer1
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
 
-/-- §1.1: the dual form `g⁻¹(ξ, η) = g(ξ^♯, η^♯)` on `V*`, transported by the musical
-isomorphism. -/
-def dualForm (b : LinearMap.BilinForm ℝ V) (hb : b.Nondegenerate) :
-    LinearMap.BilinForm ℝ (Module.Dual ℝ V) :=
-  b.compl₁₂ (b.toDual hb).symm.toLinearMap (b.toDual hb).symm.toLinearMap
-
-/-- §1.1: the dual form of a Lorentzian form is Lorentzian. -/
+/-- §1.1: the dual form `g⁻¹(ξ, η) = g(ξ^♯, η^♯)` of a Lorentzian form, Tau Ceti's
+`LinearMap.BilinForm.dualForm`, is Lorentzian. -/
 theorem isLorentzian_dualForm {b : LinearMap.BilinForm ℝ V} (hb : b.IsLorentzian) :
-    (dualForm b hb.nondegenerate).IsLorentzian := by
+    (b.dualForm hb.nondegenerate).IsLorentzian := by
   sorry
 
 end Layer1
@@ -261,6 +261,7 @@ end Layer11
 /-! ## Contracts consumed from Tau Ceti and Mathlib -/
 
 #check @TauCeti.minkowskiForm
+#check @LinearMap.BilinForm.dualForm
 #check @TestFunction
 #check @Distribution
 #check @TauCeti.minkowskiForm_apply

@@ -2,7 +2,7 @@
 
 **Summary.** A linear wave equation on a curved spacetime is governed by a normally hyperbolic
 operator, a second-order operator whose principal symbol is the metric. This roadmap builds the
-theory of such operators on Lorentzian manifolds, following Bär, Ginoux and Pfäffle and Friedlander.
+theory of such operators on Lorentzian manifolds, from local fundamental solutions to global ones.
 Every normally hyperbolic operator is a connection d'Alembertian plus a potential, and its
 characteristic hypersurfaces are the null hypersurfaces. Marcel Riesz's holomorphic family of
 distributions on Minkowski space gives the fundamental solutions of the wave and Klein–Gordon
@@ -91,6 +91,11 @@ cited by article.
   operator, and SemilinearWaveEquations writes `P = ∂ₜ² − Δ`.
   `R^∇(X, Y) = ∇_X∇_Y − ∇_Y∇_X − ∇_{[X,Y]}` is the curvature of `∇`; `Ric` and `scal` are those of
   SemiRiemannianFoundations §2.5, so that `scal > 0` on de Sitter space.
+- **Cauchy data.** For a normally hyperbolic `P`, the Cauchy data of `u` on a spacelike hypersurface
+  with future unit normal `ν` are `(u|_Σ, ∇_νu|_Σ)` with `∇` the Weitzenböck connection of `P`
+  (§1.2). For another connection `∇′`, the second component changes by the order-zero term
+  `(∇′_ν − ∇_ν)u`, so the existence, uniqueness and support statements do not depend on the choice;
+  §8.2's symplectic formula holds for the Weitzenböck connection only.
 - **Green operators.** `G_±` denotes an operator with `supp G_±f ⊆ J^±(supp f)`. `G_+` is
   RelativisticQuantumFieldTheory §1.1's `E_R` (supported in the causal future) and Bär, Ginoux and
   Pfäffle's `G_+`; the causal propagator is `G = G_+ − G_−`.
@@ -117,8 +122,9 @@ Friedlander):
 - **Local form.** `P` is normally hyperbolic if and only if in every chart and local frame
   `P = −g^{μν}∂_μ∂_ν + A^μ∂_μ + B` with smooth matrix-valued `A^μ`, `B`. If `P` is normally
   hyperbolic for `g` and `f > 0` is smooth, `fP` is normally hyperbolic for `f^{−1}g`.
-- **Dual form** (`dualForm`, `isLorentzian_dualForm`). At each point `g⁻¹` is the form
-  `g⁻¹(ξ, η) = g(ξ^♯, η^♯)` on `T*M` transported by the musical isomorphism, and it is Lorentzian.
+- **Dual form** (`isLorentzian_dualForm`). At each point `g⁻¹` is the form `g⁻¹(ξ, η) = g(ξ^♯, η^♯)`
+  on `T*M`, Tau Ceti's `LinearMap.BilinForm.dualForm` (the `b⁻¹` of LorentzianGeometry §1.3), and it
+  is Lorentzian.
 - **Characteristic covectors.** `σ(P)(ξ)` is invertible exactly when `g⁻¹(ξ, ξ) ≠ 0`. By
   LorentzianGeometry §1.3, for `ξ ≠ 0`, `g⁻¹(ξ, ξ) = 0` exactly when `ker ξ` is null and
   `g⁻¹(ξ, ξ) < 0` exactly when `ker ξ` is spacelike.
@@ -145,8 +151,8 @@ transported by the musical isomorphism: in coordinates `ẋ^μ = g^{μν}ξ_ν` 
 LorentzianGeometry §4.3 proves.
 
 *Needs:* LorentzianGeometry §§1.3, 4.2–4.3; SemiRiemannianFoundations §3.2;
-PseudodifferentialOperators P1.0; Tau Ceti `LinearMap.BilinForm.IsLorentzian`; Mathlib
-`LinearMap.BilinForm.toDual`, `LinearMap.BilinForm.Nondegenerate`.
+PseudodifferentialOperators P1.0; Tau Ceti `LinearMap.BilinForm.IsLorentzian`,
+`LinearMap.BilinForm.dualForm`; Mathlib `LinearMap.BilinForm.Nondegenerate`.
 
 **Checks.**
 
@@ -245,7 +251,7 @@ Hodge d'Alembertian on `1`-forms.
 
 LorentzianGeometry §§1.3, 4.2–4.3; SemiRiemannianFoundations §§2.4–2.5, 3.2;
 PseudodifferentialOperators P1.0; SmoothBundlesConnections B3.1–B3.3; LocalVariationalFieldTheory
-§6.3; Tau Ceti's Lorentzian bilinear forms; Mathlib's `LinearMap.BilinForm.toDual`.
+§6.3; Tau Ceti's Lorentzian bilinear forms and dual form.
 
 ## Layer 2: Riesz distributions on Minkowski space
 
@@ -508,9 +514,9 @@ of `P` at `x` on an open set `U`* is a continuous linear map `F : C^∞_c(U, E*)
 
 ### 4.1 Local fundamental solutions
 
-Prove (Bär, Ginoux and Pfäffle, Chapter 2; Friedlander): every point of `Ω` has a
-neighbourhood basis of open sets `Ω′` with compact closure in `Ω` and
-`J^±_{Ω′}(x) = J^±_Ω(x) ∩ Ω′` for `x ∈ Ω′`, such that:
+Prove (Bär, Ginoux and Pfäffle, Chapters 2–3; Friedlander): every point of `Ω` has a neighbourhood
+basis of open sets `Ω′` with compact closure in `Ω`, `J^±_{Ω′}(x) = J^±_Ω(x) ∩ Ω′` for `x ∈ Ω′`, and
+`J^+_{Ω′}(x) ∩ J^−_{Ω′}(y)` compact for `x, y ∈ Ω′`, such that:
 
 - **Existence.** For every `x ∈ Ω′` there are fundamental solutions `F_±(x)` of `P` at `x` on `Ω′`
   with `supp F_±(x) ⊆ J^±_{Ω′}(x)`, and `x ↦ F_±(x)[φ]` is smooth for each `φ`.
@@ -538,7 +544,7 @@ fundamental solutions of `P^t` supported in the past, since `J^+_{Ω′}(x) ∩ 
 
 ### 4.2 The Hadamard form, the tail and Huygens' principle
 
-Let `Ω′` be as in §4.1. Prove (Bär, Ginoux and Pfäffle, Chapter 2; Günther; Friedlander):
+Let `Ω′` be as in §4.1. Prove (Günther; Friedlander):
 
 - **Even spacetime dimension.** If `N = n + 1` is even, there are sections `V_±(x, y)` such that
   `F_±(x) = Σ_{k=0}^{N/2−2}V^k_xR^Ω_±(2 + 2k, x) + V_±(x, ·)1_{J^±_{Ω′}(x)}`, where `V_±` is the
@@ -692,7 +698,7 @@ DifferentialGeometry Layer 5 (item 5.5b). On a face, `ι_ZdV_g` depends only on 
 transverse to the face: `Z = αV + (tangent)` with `α = −g(Z, L)` on a null face, since `L` is
 orthogonal to the face.
 
-*Needs:* §§5.1–5.2; LorentzianGeometry §4.2; DifferentialGeometry Layer 5;
+*Needs:* §§5.1–5.2; LorentzianGeometry §§4.1–4.2; DifferentialGeometry Layer 5;
 LocalVariationalFieldTheory §6.3.
 
 **Checks.**
@@ -709,7 +715,7 @@ The Klein–Gordon field on Minkowski space; the slab and the truncated cone; th
 
 ### Dependencies
 
-LorentzianGeometry §§1.1–1.2, 4.2; SemiRiemannianFoundations §§2.4–2.5; SmoothBundlesConnections
+LorentzianGeometry §§1.1–1.2, 4.1–4.2; SemiRiemannianFoundations §§2.4–2.5; SmoothBundlesConnections
 B2.2, B3.1, B4.1; LocalVariationalFieldTheory §§6.1, 6.3; RelativisticQuantumFieldTheory §1.2;
 DifferentialGeometry Layer 5; Tau Ceti's causal characters.
 
@@ -723,26 +729,31 @@ metric and a compatible connection `∇`, and `P = ∇*∇ + A(∇·) + B′` wi
 Let `M` be globally hyperbolic with a Cauchy temporal function `t` (LorentzianGeometry §7.3),
 `Σ_s = t^{−1}(s)`, and `ν` the future unit normal of the slices. Let `h = g + 2ν^♭ ⊗ ν^♭`, and for
 `k ∈ ℕ` let `E^k_s[u] = Σ_{j=0}^{k+1}∫_{Σ_s}|∇^ju|²_h dA`, so that `E⁰_s[u]` is comparable to
-`E^ν_{Σ_s}[u]` with `m = 1`. Prove (Ringström, Part I; Bär, Ginoux and Pfäffle, Chapter 3;
-Hawking and Ellis, Chapter 7): for every compact `K ⊆ M`, every `s₀ < s₁` and every `k` there is
-`C` such that for every `u ∈ C^∞(M, E)` with `supp u ⊆ J(K)` and every `s ∈ [s₀, s₁]`,
+`E^ν_{Σ_s}[u]` with `m = 1`. Prove (Ringström, Part I; Hawking and Ellis, Chapter 7): for every
+compact `K ⊆ M`, every `s₀ < s₁` and every `k` there is `C` such that for every `u ∈ C^∞(M, E)` with
+`supp u ⊆ J(K)` and every `s ∈ [s₀, s₁]`,
 `E^k_s[u] ≤ C(E^k_{s₀}[u] + ∫_{s₀}^{s}‖Pu‖²_{H^k(Σ_r)}dr)`, where
-`‖f‖²_{H^k(Σ_r)} = Σ_{j≤k}∫_{Σ_r}|∇^jf|²_h dA`; and the same with `s₀` and `s₁` exchanged.
+`‖f‖²_{H^k(Σ_r)} = Σ_{j≤k}∫_{Σ_r}|∇^jf|²_h dA`; and the same with `s₀` and `s₁` exchanged. The same
+holds in the norms of the data: with `‖·‖_{Hᵏ_T(Σ_s)}` built in the same way from derivatives along
+`Σ_s` only, `D_s[u] ≤ C(D_{s₀}[u] + ∫_{s₀}^s‖Pu‖_{Hᵏ_T(Σ_r)}dr)` for
+`D_s[u] = ‖u‖_{H^{k+1}_T(Σ_s)} + ‖∇_νu‖_{Hᵏ_T(Σ_s)}` (the *tangential estimate*).
 
 Route: `J(K) ∩ t^{−1}([s₀, s₁])` is compact by global hyperbolicity. §5.3 on the slab between
 `Σ_{s₀}` and `Σ_s`, whose only faces are the two slices, gives
 `E^ν_{Σ_s} = E^ν_{Σ_{s₀}} − ∫div J^ν[u]`, and §5.2 bounds the divergence by the energy density and
 `|Pu|²` on the compact set; the coarea formula along `t` and Grönwall's inequality close the
 estimate. For `k ≥ 1`, `∇^ju` solves `∇*∇(∇^ju) = ∇^j(Pu) + (terms of order ≤ j + 1 in u)`, and
-induction on `k` applies the case `k = 0`.
+induction on `k` applies the case `k = 0`. For the tangential estimate, commute instead with vector
+fields tangent to the slices (§5.2), and replace `∇_ν²u` in the commutators by tangential
+derivatives and `Pu` through the equation.
 
-*Needs:* Layer 5; LorentzianGeometry §§6.3, 7.3; Mathlib
+*Needs:* Layer 5; LorentzianGeometry §§4.1, 6.3, 7.3; Mathlib
 `norm_le_gronwallBound_of_norm_deriv_right_le`.
 
 **Checks.**
 
 - Minkowski space, `t` the time coordinate, `P = □`: `E⁰_s` is conserved up to the `|u|²` term, and
-  `C = e^{|s−s₀|}` suffices for `k = 0`, from `d/ds ∫|u|² ≤ ∫|u|² + ∫|∂ₜu|²`.
+  `C = e^{|s−s₀|}` suffices for `k = 0` and `Pu = 0`, from `d/ds ∫|u|² ≤ ∫|u|² + ∫|∂ₜu|²`.
 
 ### 6.2 Domains of dependence
 
@@ -775,8 +786,9 @@ Let `M` be globally hyperbolic and `Σ` a smooth spacelike Cauchy surface with f
 `ν`. Prove (Bär, Ginoux and Pfäffle, Chapter 3; Ringström, Part I):
 
 - **Uniqueness.** If `u ∈ C²(M, E)`, `Pu = 0` and `u = ∇_νu = 0` on `Σ`, then `u = 0`.
-- **Supports.** If `Pu = f`, `u|_Σ = u₀` and `∇_νu|_Σ = u₁`, then `supp u ⊆ J(K)` with
-  `K = supp u₀ ∪ supp u₁ ∪ supp f`.
+- **Supports.** If `Pu = f`, `u|_Σ = u₀` and `∇_νu|_Σ = u₁`, then `u` vanishes outside
+  `J^+(K ∩ J^+(Σ)) ∪ J^−(K ∩ J^−(Σ)) ⊆ J(K)`, with `K = supp u₀ ∪ supp u₁ ∪ supp f`. So `u` is
+  spacelike compact when `u₀` and `u₁` have compact support and `f` is spacelike compact.
 - **Past and future compact supports.** If `Pu = 0` and `supp u` is past compact (or future
   compact), then `u = 0`.
 
@@ -785,9 +797,11 @@ Route: put `K_± = K ∩ J^±(Σ)`. The sets `J^+(K_+)` and `J^−(K_−)` are c
 §6.2 in the open set `U = M \ (J^+(K_+) ∪ J^−(K_−))`, on which `f = 0`, with `A = Σ ∩ J^−(p)` for
 `p ∈ J^+(Σ) \ J^+(K_+)`. A past inextendible causal curve from `p` cannot enter `J^+(K_+)`, and it
 meets `Σ`, at a point of `A`, before it can enter `J^−(K_−) ⊆ J^−(Σ)`, so `p ∈ D^+_U(A)`; `u` has
-zero data on `A ⊆ Σ \ K`. The same with the time orientation reversed gives the past. For past
-compact supports, `supp u ∩ J^−(p)` is compact, so a level set of a Cauchy temporal function below
-it carries zero data on `J^−(p)`.
+zero data on `A ⊆ Σ \ K`. The same with the time orientation reversed gives the past. If
+`supp f ⊆ J(C)` with `C` compact, then `K_+ ⊆ J^+(C′)` with
+`C′ = supp u₀ ∪ supp u₁ ∪ C ∪ (J^−(C) ∩ J^+(Σ))` compact, and the same in the past. For past compact
+supports, `supp u ∩ J^−(p)` is compact, so a level set of a Cauchy temporal function below it
+carries zero data on `J^−(p)`.
 
 *Needs:* §6.2; LorentzianGeometry §§7.2–7.3, 7.6.
 
@@ -802,7 +816,7 @@ Minkowski space; slabs of a Cauchy temporal function; domains of dependence of d
 
 ### Dependencies
 
-Layer 5; LorentzianGeometry §§6.3, 7.2–7.3, 7.6; Mathlib's Grönwall inequality.
+Layer 5; LorentzianGeometry §§4.1, 6.3, 7.2–7.3, 7.6; Mathlib's Grönwall inequality.
 
 ## Layer 7: existence on globally hyperbolic spacetimes
 
@@ -812,7 +826,7 @@ temporal function with the splitting `M ≅ ℝ × Σ`, `g = −β dt² + h_t` o
 
 ### 7.1 Local solutions in charts of the splitting
 
-Prove (Ringström, Part I; Bär, Ginoux and Pfäffle, Chapter 3):
+Prove (Ringström, Part I):
 
 - **Reduced form.** In a chart `(t, x)` of the splitting over a chart domain `V ⊆ Σ`, with `E`
   trivialized, `βP = ∂ₜ² − βh^{jk}∂ⱼ∂ₖ + (first order) + (order zero)`. This is
@@ -848,8 +862,8 @@ Let `Σ` be a smooth spacelike Cauchy surface with future unit normal `ν`. Prov
 Pfäffle, Chapter 3; Ringström, Part I): for `u₀, u₁ ∈ C^∞_c(Σ, E)` and `f ∈ C^∞_c(M, E)` there is
 exactly one `u ∈ C^∞(M, E)` with `Pu = f`, `u|_Σ = u₀` and `∇_νu|_Σ = u₁`; it satisfies
 `supp u ⊆ J(supp u₀ ∪ supp u₁ ∪ supp f)`, and the map `(u₀, u₁, f) ↦ u` is linear and continuous
-from `C^∞_c(Σ, E)² × C^∞_c(M, E)` to `C^∞(M, E)`. The same holds for `f ∈ C^∞_sc(M, E)`, with
-`supp u ⊆ J(supp u₀ ∪ supp u₁) ∪ J(supp f)`.
+from `C^∞_c(Σ, E)² × C^∞_c(M, E)` to `C^∞(M, E)`. The same holds for `f ∈ C^∞_sc(M, E)`, with the
+support of §6.3, so that `u ∈ C^∞_sc(M, E)`.
 
 Route: `Σ` is a level set of a Cauchy temporal function (LorentzianGeometry §7.3). The set of
 `τ ≥ 0` for which a solution exists on `t^{−1}([0, τ])` is an interval; it is open and closed by
@@ -874,20 +888,21 @@ the solution instead from Layer 4's local Green operators.
 Fix an auxiliary Riemannian metric on `Σ` and identify the slices with `Σ` along the splitting. For
 `k ∈ ℕ`, `Hᵏ_loc(Σ, E)` is the space of `u ∈ L²_loc` whose covariant derivatives `∇^ju`, `j ≤ k`,
 taken in distributions (ComplexKahlerGeometry §5.11), lie in `L²_loc`; it does not depend on the
-choices, and `Hᵏ_c` is its subspace of compactly supported sections. Prove (Ringström, Part I; Bär,
-Ginoux and Pfäffle, Chapter 3): for `u₀ ∈ H^{k+1}_c(Σ_0, E)`, `u₁ ∈ Hᵏ_c(Σ_0, E)` and `f` continuous
-from `ℝ` into `Hᵏ_loc(Σ, E)` with spacelike compact support there is exactly one `u` with
+choices, and `Hᵏ_c` is its subspace of compactly supported sections. Prove (Ringström, Part I): for
+`u₀ ∈ H^{k+1}_c(Σ_0, E)`, `u₁ ∈ Hᵏ_c(Σ_0, E)` and `f` continuous from `ℝ` into `Hᵏ_loc(Σ, E)` with
+spacelike compact support there is exactly one `u` with
 `u ∈ C(ℝ, H^{k+1}_loc(Σ, E)) ∩ C¹(ℝ, Hᵏ_loc(Σ, E))`, `Pu = f` in distributions, `u(0) = u₀` and
-`∇_νu(0) = u₁`. Its support lies in `J(supp u₀ ∪ supp u₁) ∪ J(supp f)`, it satisfies §6.1's
-estimate, and for smooth data it is the solution of §7.2. The case `k = 0` is the finite-energy
-theory.
+`∇_νu(0) = u₁`. Its support is that of §6.3, so it is spacelike compact, it satisfies §6.1's
+tangential estimate, and for smooth data it is the solution of §7.2. The case `k = 0` is the
+finite-energy theory.
 
-Route: approximate the data by smooth ones; §6.1 makes the smooth solutions a Cauchy sequence on
-every slab, and their limit solves the problem. Uniqueness by duality: for a test section `φ`,
-`∫(u, φ) = ∫(u, P*w)` with `w` the solution of `P*w = φ` vanishing to the future of `supp φ`
-(§7.2 for `P*`), and integration by parts on a slab, which the regularity of `u` allows, gives `0`.
+Route: approximate the data by smooth ones; §6.1's tangential estimate makes the smooth solutions a
+Cauchy sequence on every slab, and their limit solves the problem. Uniqueness by duality: for a test
+section `φ`, `∫(u, φ) = ∫(u, P*w)` with `w` the solution of `P*w = φ` vanishing to the future of
+`supp φ` (§7.2 for `P*`), and integration by parts on a slab, which the regularity of `u` allows,
+gives `0`.
 
-*Needs:* §§7.1–7.2; §6.1; ComplexKahlerGeometry §§5.1, 5.11.
+*Needs:* §§7.1–7.2; §§6.1, 6.3; ComplexKahlerGeometry §§5.1, 5.11.
 
 **Checks.**
 
@@ -947,7 +962,8 @@ Prove (Bär, Ginoux and Pfäffle, Chapter 3; Bär 2015):
   `{u ∈ C^∞_sc(M, E) : Pu = 0}`, and for every smooth spacelike Cauchy surface `Σ`,
   `u ↦ (u|_Σ, ∇_νu|_Σ)` is a linear isomorphism of the latter onto `C^∞_c(Σ, E)²`.
 - **Symplectic form.** If `P` is formally self-adjoint for `( , )`, then for `φ, ψ ∈ C^∞_c(M, E)`,
-  `u = Gφ`, `v = Gψ` and every smooth spacelike Cauchy surface `Σ`,
+  `u = Gφ`, `v = Gψ`, every smooth spacelike Cauchy surface `Σ` and `∇` the Weitzenböck connection
+  of `P`, which preserves `( , )` because `P` is formally self-adjoint,
   `∫_M(φ, Gψ) dV_g = ∫_Σ((∇_νu, v) − (u, ∇_νv)) dA`, which is independent of `Σ`.
 
 Route: `PG = 0` and `GP = 0` on `C^∞_c` by §8.1. If `Gf = 0`, then `G_+f = G_−f` has compact support
@@ -964,6 +980,9 @@ of `supp φ` and equals `u` to its future, with the divergence theorem of §5.3 
 - `ℝ^{1,1}`, `P = □`: `G` is convolution with `½ sgn(t)1_{|x|≤|t|}`, and for `Σ = {t = 0}` the right
   side of the symplectic formula is the Wronskian `∫(∂ₜu v − u ∂ₜv) dx` at `t = 0`, which is
   antisymmetric in `(u, v)`, as `∫(φ, Gψ) = −∫(Gφ, ψ)` requires.
+- Negative control: on `E = ℝ^{1,1} × ℂ` with `(u, v) = ūv`, the connection `∇ = d + iθ dt`,
+  `θ ≠ 0`, also preserves the pairing, but with it the right side gains `−2iθ∫ū v dx`, which depends
+  on `Σ`; the Weitzenböck connection of `□` is `d`.
 
 ### 8.3 Green-hyperbolic operators
 
@@ -1018,15 +1037,18 @@ future unit normal `ν`.
 
 A first-order operator `S` on `E` with a positive definite fibre metric `⟨ , ⟩` is *symmetric
 hyperbolic* if `σ(S)(ξ)` is symmetric (Hermitian) for `⟨ , ⟩` for every covector `ξ`, and positive
-definite for every future-positive `ξ`. Its current `j[u]` is the vector field with
-`ξ(j[u]) = ⟨σ(S)(ξ)u, u⟩`. Prove (Bär 2015; Ringström, Part I):
+definite for every future-positive `ξ`. The fibre metric is taken positive definite so that the
+energies of Layer 6 apply; Dirac-type operators, whose natural pairing is indefinite, are treated in
+§9.2 through `D²`. Its current `j[u]` is the vector field with `ξ(j[u]) = ⟨σ(S)(ξ)u, u⟩`. Prove (Bär
+2015; Ringström, Part I):
 
 - **Energy identity.** `div j[u] = 2Re⟨Su, u⟩ − ⟨(S + S*)u, u⟩`, with `S + S*` of order zero, and
   the flux of `j[u]` through a spacelike hypersurface is `∫⟨σ(S)(−ν^♭)u, u⟩ dA ≥ 0`.
 - **The Cauchy problem.** For `u₀ ∈ C^∞_c(Σ, E)` and `f ∈ C^∞_c(M, E)` there is exactly one
   `u ∈ C^∞(M, E)` with `Su = f` and `u|_Σ = u₀`; `supp u ⊆ J(supp u₀ ∪ supp f)`, and the map
   `(u₀, f) ↦ u` is continuous. For `u₀ ∈ Hᵏ_c` and `f` continuous into `Hᵏ_loc` with spacelike
-  compact support, there is exactly one solution in `C(ℝ, Hᵏ_loc)`, as in §7.3.
+  compact support, there is exactly one solution in `C(ℝ, Hᵏ_loc)`, as in §7.3, with the energy
+  identity commuted with derivatives tangent to the slices in place of §6.1.
 - **Green operators.** `S` is Green-hyperbolic.
 
 Route: the identity is the product rule with `σ(S*)(ξ) = −σ(S)(ξ)` and the formal adjoint of the
@@ -1321,7 +1343,7 @@ cutoff equal to `1` near `γ`, and on a neighbourhood of `γ`:
   along `γ`, and `Im φ ≥ c dist(·, γ)²` for an auxiliary Riemannian distance and some `c > 0`;
 - `a` is a section of `E` with `2∇_{γ̇}a = (□_gφ)a` along `γ` and `a(γ(s₀)) ≠ 0`.
 
-Prove (Ralston 1969, 1982; Sbierski 2015):
+Prove (Ralston 1982; Sbierski 2015):
 
 - **Phases and amplitudes exist.** For every complex symmetric initial transverse Hessian with
   positive definite imaginary part, the transverse Hessian of `φ` along `γ` solves a matrix Riccati
@@ -1519,6 +1541,8 @@ Excluded:
 - §2.2: Minkowski space, de Sitter space and the Schwarzschild exterior, consumed in §11.2.
 - §3.4 and §7.5: conformal transport and conformal invariance of the causal theory, consumed in
   §11.1.
+- §4.1: the future unit normal and the induced metric of a spacelike hypersurface, consumed in
+  §§5.3, 6.1 and the layers built on them.
 - §4.2: null hypersurfaces and optical functions, consumed in §§1.1, 5.3.
 - §4.3: null generators of optical functions, consumed in §1.1.
 - §5.1: causal futures in convex sets, consumed in §§3.1, 4.1.
@@ -1614,6 +1638,8 @@ At the pin `f98bd9c`:
 
 - `LinearMap.BilinForm.IsLorentzian` (`TauCeti/LinearAlgebra/BilinearForm/Lorentzian/Basic.lean`),
   used in §§1.1, 5.1.
+- `LinearMap.BilinForm.dualForm` (`TauCeti/LinearAlgebra/BilinearForm/Dual/Form.lean`), the dual
+  form of a nondegenerate form, used in §1.1.
 - `TauCeti.minkowskiForm`, `TauCeti.minkowskiForm_apply` and `TauCeti.isLorentzian_minkowskiForm`
   (`.../Lorentzian/Minkowski.lean`), used in §2.1 as the Lean carrier of Layer 2 (Conventions).
 - `LinearMap.BilinForm.IsTimelike`, `LinearMap.BilinForm.IsCausal`
@@ -1626,7 +1652,7 @@ At the pin `f98bd9c`:
 
 At the pin `9a422c5`:
 
-- Bilinear forms: `LinearMap.BilinForm.toDual`, `LinearMap.BilinForm.Nondegenerate`, used in §1.1.
+- Bilinear forms: `LinearMap.BilinForm.Nondegenerate`, used in §1.1.
 - Special functions: `Complex.Gamma`, `Complex.differentiable_one_div_Gamma`,
   `Complex.Gamma_mul_Gamma_add_half`, `Complex.cpow`, `Real.arctan`, `Real.cos_arctan`, used in
   §§2.1–2.3, 11.2.
