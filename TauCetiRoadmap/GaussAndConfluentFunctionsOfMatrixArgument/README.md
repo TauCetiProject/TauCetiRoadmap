@@ -99,7 +99,14 @@ The layers are in build order: each layer needs only earlier layers and the supp
   parameters where `1/Γ_m` vanishes and the sum is `0`.
 - **Coverage.** `Suggested.lean` states the headlines that carry a Lean name, each with every
   conclusion attached to it here; it is not an exhaustive acceptance test, and the corollaries
-  stated in prose are targets of the same standing.
+  and comparisons stated in prose are targets of the same standing. They are the tube
+  continuation (§1.1; it needs the tube and the logarithm of
+  GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1), the uniqueness of the continuation (§1.1; the
+  identity theorem), the bound and the large negative argument (§2.2; the domination of the limit
+  route, and Pfaff composed with the limit), the uniform convergence in the parameters (§3.1; a
+  lemma of the routes), Tricomi's function and the two values of `Ψ` (§5.1; a comparison at
+  `m = 1` and two instances of supplier integrals), and the printed form of the Butler–Wood
+  approximation (§7.2; an algebraic identity).
 
 ## Layer 1: the Euler integral of `₂F₁`
 
@@ -143,13 +150,12 @@ HypergeometricFunctionsOfMatrixArgument §4.2 with `A = {a}`, `B = ∅`, Euler p
 - `m = 2`, `a = 0.7 + 0.3i`, `X = diag(0.3, −0.2)`: real field, `b = 2.5`, `c = 5`, quadrature in
   the coordinates `(U₁₁, U₁₂, U₂₂)` gives `1.0507547744 + 0.0233548101i`, and the zonal series
   through degree 60 gives the same ten digits; complex field, `b = 3`, `c = 6`, quadrature in
-  `(U₁₁, |U₁₂|, U₂₂)`: `1.0493572744 + 0.0226351450i` against `1.0493572745 + 0.0226351451i`
-  (`notes/check_euler.py`).
+  `(U₁₁, |U₁₂|, U₂₂)`: `1.0493572744 + 0.0226351450i` against `1.0493572745 + 0.0226351451i`.
 - Beyond the ball, `X = diag(0.4, −1.6)`: the Euler integral is `0.7854107212 − 0.0750515818i`
   (`ℝ`) and `0.7776498506 − 0.0779890923i` (`ℂ`); the Pfaff form
   `Δ(I − X)^(−b) ₂F₁(c − a, b; c; −X(I − X)⁻¹)`, by the series through degree 60 at the Pfaff
   argument `diag(−0.667, 0.615)`, is `0.7854107213 − 0.0750515819i` and
-  `0.7776498509 − 0.0779890925i` (`notes/check_euler_pfaff.py`).
+  `0.7776498509 − 0.0779890925i`.
 - Negative control: the scalar exponents `b − 1`, `c − b − 1` in place of `b − h`, `c − b − h`
   (real field, same normalization) give `0.186729 + 0.004093i`, not the series value.
 - `m = 1`: `gaussEuler` is Euler's integral
@@ -200,8 +206,7 @@ the identity theorem on `ℂ` extends the identity to every `a`.
 - `m = 1`: the scalar Pfaff and Euler transformations (SpecialFunctionsHypergeometric §5.1).
 - Negative control: keeping `b` in place of `c − b` on the right side of Pfaff at
   `x = (0.3, −0.2)`, `a = 0.7 + 0.2i`, `b = −0.3`, `c = 0.8`, real field, gives
-  `1.188359 + 0.049455i` against `₂F₁ = 0.9610901239 − 0.0188262100i`
-  (`notes/check_transforms.py`).
+  `1.188359 + 0.049455i` against `₂F₁ = 0.9610901239 − 0.0188262100i`.
 
 ## Layer 2: the Gauss sum at the identity
 
@@ -216,8 +221,11 @@ the identity theorem on `ℂ` extends the identity to every `a`.
   with `c − a − b ≤ r`, the series at `I` diverges (adaptation; its terms are positive). At
   `m = 0` the series has one term and the statement would be false.
 
-The threshold is `r`, not `0`: the degree-`k` part of the series at `I` behaves like
-`k^(a + b − c − 1 + r)`.
+The threshold is `r`, not `0`: for real parameters the one-row terms `κ = (k, 0, …, 0)` of the
+series at `I` are of order `k^(a + b − c − 1 + r)` (route below). The whole degree-`k` part has
+this order at the parameters of the Checks below, but not for all parameters: at `a = b = c = 3`,
+`m = 2`, it is `(6)_k/k!` in both fields (HypergeometricFunctionsOfMatrixArgument §1.3), of order
+`k⁵`.
 
 *Proof route.* Absolute convergence: `C_κ(I)/|κ|!` is a ratio of products of shifted factorials
 (`zonalAtOne`, hook products), and `[a]_κ [b]_κ/[c]_κ` is a product over rows of quotients of
@@ -256,7 +264,7 @@ order `k^(a + b − c + r − 1)`, whose sum over `k` diverges when `c − a −
 
 **Checks.**
 - `m = 2`, partial sums of the degree parts through `k = 6000` plus a fitted power tail, against the
-  Gamma quotient (`notes/check_gauss_one.py`): real field, `(a, b, c) = (0.3 + 0.2i, −0.4, 3.7)`:
+  Gamma quotient: real field, `(a, b, c) = (0.3 + 0.2i, −0.4, 3.7)`:
   `0.9234771193 − 0.0517665503i` on both sides; `(1.2, 0.9, 5.6 + 0.5i)`:
   `1.7539828466 − 0.1336766603i`; `(−1.3, −1.6, 0.4)`, outside every Euler range: `−144.2293217980`;
   complex field, `(0.3 + 0.2i, −0.4, 3.9)`: `0.9206935455 − 0.0537637083i`;
@@ -296,7 +304,7 @@ the Gauss sum for the parameters `(a, c − b; c)`, with excess `Re(b − a) > r
 exactly when the smallest eigenvalue of `Z` tends to `∞`; the limit of the first statement applies.
 
 *Needs:* §1.1, §1.2; GammaBetaAndLaplaceIntegralsOnMatrixCones §3.2; Mathlib
-`MeasureTheory.tendsto_integral_of_dominated_convergence`.
+`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
 
 **Checks.**
 - The cases of §2.1 inside the Euler range (`(1.2, 0.9, 5.6 + 0.5i)` real, `(1.2, 1.4, 6.1 + 0.5i)`
@@ -304,7 +312,7 @@ exactly when the smallest eigenvalue of `Z` tends to `∞`; the limit of the fir
 - `m = 1`: the scalar limit `₂F₁(a, b; c; x) → Γ(c)Γ(c − a − b)/(Γ(c − a)Γ(c − b))` as `x → 1⁻`
   (SpecialFunctionsHypergeometric §4.2).
 - Large negative argument, `m = 2`, real field, `(a, b, c) = (0.7, 3, 5)`, through the Pfaff
-  form (`notes/check_large_negative.py`): along `Z = tI` the argument is `sI`, `s = t/(1 + t)`,
+  form: along `Z = tI` the argument is `sI`, `s = t/(1 + t)`,
   and the series is summed in closed form by degree through `k = 8000`, so the values are limits:
   `2.240710, 2.662757, 2.735539` at `t = 10, 100, 1000`, tending to
   `Γ_m(c) Γ_m(b − a)/(Γ_m(c − a) Γ_m(b)) = 2.744840` (`2.744838` at `s = 1` through `k = 8000`).
@@ -334,6 +342,11 @@ exactly when the smallest eigenvalue of `Z` tends to `∞`; the limit of the fir
   p. 265).
 
 The bound `ρ < 1/2` puts the Pfaff argument, whose eigenvalues are `−xᵢ/(1 − xᵢ)`, in the ball.
+
+The uniform convergence is a statement about the series of HypergeometricFunctionsOfMatrixArgument
+and extends its §2.1 (Layer 2 of that roadmap) from fixed parameters to compact sets of parameters
+by the same factor-by-factor comparison; it is stated here because the continuation of identities
+in the parameters, in this layer and in §4.2, is where it is used.
 
 *Proof route.* Uniform convergence, for parameters with `|a| ≤ α` for every upper `a` and lower
 parameters in a compact set `K` of admissible values, at distance `δ > 0` from the non-admissible
@@ -370,7 +383,7 @@ HypergeometricFunctionsOfMatrixArgument §1.3, §2.1; Mathlib
 
 **Checks.**
 - Uniform convergence, `m = 2`, lower parameter in the disc `|b − 0.25| ≤ 0.2` (`δ = 0.05`),
-  suprema on its boundary (`notes/check_uniform_bound.py`): `log([c′]_κ/min |[b]_κ|)/log(1 + |κ|)`
+  suprema on its boundary: `log([c′]_κ/min |[b]_κ|)/log(1 + |κ|)`
   decreases with `|κ|` (one row: `2.008` at `|κ| = 250` to `1.822` at `4000` (`ℝ`), `2.487` to
   `2.308` (`ℂ`); two equal rows: `3.325` to `3.184`, `4.492` to `4.296`), within the route's
   exponent `m(c′ + β + r)`, so the factor is polynomial.
@@ -378,7 +391,7 @@ HypergeometricFunctionsOfMatrixArgument §1.3, §2.1; Mathlib
   of the `₂F₁` terms at `I` times `ρ^k` peak between `k = 100` and `800` and fall to `4.4 · 10⁻⁴`
   (`ℝ`) and `1.1 · 10⁻³` (`ℂ`) at `k = 3200`; the partial sums through `k = 2400` and `3200` agree
   to six digits (`9.128888 · 10⁸` and `2.060747 · 10⁹`).
-- `m = 2`, `x = (0.3, −0.2)`, series through degree 60 (`notes/check_transforms.py`):
+- `m = 2`, `x = (0.3, −0.2)`, series through degree 60:
   `(a, b, c) = (0.7 + 0.2i, −0.3, 0.8)`, outside the Euler range: `₂F₁`, its Pfaff form and its
   Euler form are all `0.9610901239 − 0.0188262100i` (`ℝ`) and `0.9475224712 − 0.0042999756i`
   (`ℂ`); `(1.1, 2.4, 0.35 − 0.5i)`: `2.0927968030 + 1.8642573521i` (`ℝ`) and
@@ -412,7 +425,7 @@ parameters for `p ≤ q` (§3.1, first statement).
 - `m = 2`, `X = diag(1.2, −0.7)`, series through degree 60: `(a, c) = (0.6 + 0.3i, 0.3)`:
   both sides `3.6320753899 + 5.3179128032i` (`ℝ`), `2.7917935066 + 2.2219317306i` (`ℂ`);
   `(−1.4, 0.9 + 0.4i)`: `−0.4182006305 + 2.3975651271i` (`ℝ`), `2.2602240194 + 2.7080287060i`
-  (`ℂ`) (`notes/check_transforms.py`).
+  (`ℂ`).
 - Negative control: `etr(X) ₁F₁(a; c; −X)`, with `a` unchanged, gives `1.936214 + 3.069302i`
   (`ℝ`) in the first case.
 - `m = 1`: the scalar Kummer transformation, which Tau Ceti proves for Mathlib's regularized
@@ -425,8 +438,8 @@ parameters for `p ≤ q` (§3.1, first statement).
 - **Analyticity** (`analyticOnNhd_eigFun`): for admissible `B`, `eigFun 𝕜 A B` is real-analytic
   on `ℝ^m` when `p ≤ q`, and on `{x : |xᵢ| < 1 for all i}` when `p = q + 1` (adaptation).
 
-*Proof route.* The monomial coefficients of `C_κ(diag(x))` are nonnegative (JackIntegralTransforms
-§1.1a), so `|C_κ(diag(z))| ≤ C_κ(diag(|z|))` for complex `z` in the polynomial extension; the
+*Proof route.* The monomial coefficients of `C_κ(diag(x))` are nonnegative
+([JackIntegralTransforms](../JackIntegralTransforms/README.md) §1.1a), so `|C_κ(diag(z))| ≤ C_κ(diag(|z|))` for complex `z` in the polynomial extension; the
 series of HypergeometricFunctionsOfMatrixArgument §2.1 at `diag(|z|)` dominates the series at
 `z`, so the expansion in monomials converges absolutely on the complex polydisc where `diag(|z|)`
 is in the region of convergence, and the sum is analytic there.
@@ -438,7 +451,7 @@ HypergeometricFunctionsOfMatrixArgument §2.1.
 - `m = 1`: `eigFun 𝕜 {a, b} {c}` is the scalar `₂F₁`, analytic on `(−1, 1)` and not beyond for
   non-terminating parameters (HypergeometricFunctionsOfMatrixArgument §2.3).
 - `m = 2`: the exact derivatives of the truncated series satisfy the systems of §§4.2–4.3 to
-  `10⁻¹⁵` (`notes/check_systems.py`), which tests the derivatives of `eigFun`.
+  `10⁻¹⁵`, which tests the derivatives of `eigFun`.
 - Negative control: the real field and the complex field give different functions:
   `₁F₁(0.6 + 0.3i; 0.3; diag(1.2, −0.7))` is `3.6320753899 + 5.3179128032i` for `ℝ` and
   `2.7917935066 + 2.2219317306i` for `ℂ`.
@@ -487,10 +500,12 @@ orthonormal basis `(e_α)` of `V`, `∂F/∂x = Σ_α ∂_α F e_α` (the gradie
    `B = {c}`, for real `c > r`); integration by parts gives
    `ℒ(P(∂/∂x) x f + c ∂f/∂x)(y) = −(P(y) ∂/∂y + c y) ℒf(y)` (Faraut–Korányi, Proposition XV.2.5
    (ii)), and with `∂Δ(y)^s/∂y = s Δ(y)^s y⁻¹` and `∂ tr(y⁻¹)/∂y = −y⁻²` the right side is
-   `ℒf(y) e`; the Laplace transform is injective (holomorphy in `y` on the tube and
-   `MeasureTheory.Measure.ext_of_charFun`). General `A`: the chain rule gives
-   `∂(f ∘ g)/∂x = g*(∂f/∂x ∘ g)` and the same for `P(∂/∂x) x` with `g x = A x A*`,
-   `g* y = A* y A`. Holomorphy in `c` extends the system to every admissible `c`.
+   `ℒf(y) e`; the uniqueness theorem of GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1, applied
+   to each real coordinate of `V` (the transforms converge absolutely at every `y > 0`, since `f`
+   and its derivatives are bounded by `C exp(C′ (tr x)^(1/2))` on the cone), makes the two sides
+   agree almost everywhere on the cone, hence everywhere, both being continuous. General `A`:
+   the chain rule gives `∂(f ∘ g)/∂x = g*(∂f/∂x ∘ g)` and the same for `P(∂/∂x) x` with
+   `g x = A x A*`, `g* y = A* y A`. Holomorphy in `c` extends the system to every admissible `c`.
 2. Double Laplace representation: for `Re a, Re b > r` and `0 < x`, `x < I`,
    `₂F₁(a, b; c; x) = (Γ_m(a) Γ_m(b))⁻¹ ∫∫ exp(−tr(ξ + η)) ₀F₁(; c; P(ξ^(1/2)) P(η^(1/2)) x)`
    `Δ(ξ)^(a−h) Δ(η)^(b−h) dξ dη` (HypergeometricFunctionsOfMatrixArgument §4.1 twice; `₀F₁`
@@ -539,8 +554,13 @@ expansion at `0` gives the parts. The part of degree
 two solutions with value `1` at `0`, the lowest nonzero part `D_k`, `k ≥ 1`, is therefore in the
 kernel of the stacked map `g ↦ (L₋⁽¹⁾ g, …, L₋⁽ᵐ⁾ g)`, and it suffices that this map is injective
 on symmetric homogeneous polynomials of degree `k ≥ 1` when `c − θ(n − 1) ∉ {0, −1, −2, …}` for
-`n = 1, …, m` (admissibility). (No single `L₋⁽ⁱ⁾`, and not their sum, is injective in general: the
-sum maps degree `k` to degree `k − 1`, a smaller space for most `k`.) Induction on `m`, using two
+`n = 1, …, m` (admissibility). (The sum of the `L₋⁽ⁱ⁾` is not injective: it maps degree `k` to
+degree `k − 1`, a smaller space for most `k`. A single `L₋⁽ⁱ⁾` has, on symmetric polynomials, the
+same kernel as the stacked map: for a permutation `σ` of the coordinates,
+`L₋⁽σ(i)⁾(g ∘ σ) = (L₋⁽ⁱ⁾ g) ∘ σ`, so for symmetric `g` one equation `L₋⁽ⁱ⁾ g = 0` gives all `m`.
+The operators `gaussOp` and `kummerOp` are equivariant in the same way and the ball is invariant,
+so for symmetric `f` the hypothesis "for every `i`" of the uniqueness theorems is equivalent to
+"for one `i`".) Induction on `m`, using two
 identities for symmetric `g`, with `r = θ(m − 1)`:
 - restriction: for `i < m`, `(L₋⁽ⁱ⁾ g)(x′, 0) = L′₋⁽ⁱ⁾ (g(x′, 0))`, where `L′₋⁽ⁱ⁾` is the operator
   in the `m − 1` variables `x′` with the same `c`: at `x_m = 0` the term `j = m` of the sum is
@@ -559,13 +579,13 @@ Every term of the descent identity except the last is a polynomial, so `xᵢ` di
 admissibility.
 
 *Needs:* §1.1, §3.1, §4.1; HypergeometricFunctionsOfMatrixArgument §2.1, §2.2, §4.1;
-GammaBetaAndLaplaceIntegralsOnMatrixCones §3.1; Mathlib
+GammaBetaAndLaplaceIntegralsOnMatrixCones §3.1, §4.1; Mathlib
 `AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`, `Convex.isPreconnected`,
-`Function.update`, `MeasureTheory.Measure.ext_of_charFun`.
+`Function.update`.
 
 **Checks.**
 - The steps of the existence route at `m = 2`, both fields, by fourth-order finite differences on
-  `V` of `φ(λ(x))` with `φ` the zonal series (`notes/check_cone_system.py`): the Bessel system of 1
+  `V` of `φ(λ(x))` with `φ` the zonal series: the Bessel system of 1
   for `c = 1.7`, with `A = I` and a non-normal `A`, residuals at most `3.6 · 10⁻¹⁰`; the identities
   of 3, residuals at most `4.6 · 10⁻⁹`; the cone system of 4 for `(a, b, c) = (0.7, 1.3, 2.1)` at a
   non-diagonal and a diagonal `x`, residuals at most `2.1 · 10⁻⁹`; the entries of 5, and for a
@@ -574,16 +594,15 @@ GammaBetaAndLaplaceIntegralsOnMatrixCones §3.1; Mathlib
   entries at most `1.9 · 10⁻¹¹`.
 - Negative controls for 4: without the `+1` the cone residual is `0.5220` to `0.7300`, and
   without the term `−θ (x|∂F/∂x) e` it is `0.4098` to `0.9112`.
-- `m = 2`, `x = (0.3, −0.2)`, exact derivatives of the series through degree 40
-  (`notes/check_systems.py`): `(a, b, c) = (0.7, 1.3, 2.1)` and `(0.7 + 0.2i, −0.3, 0.8)`,
+- `m = 2`, `x = (0.3, −0.2)`, exact derivatives of the series through degree 40:
+  `(a, b, c) = (0.7, 1.3, 2.1)` and `(0.7 + 0.2i, −0.3, 0.8)`,
   both fields: residuals at most `1.1 · 10⁻¹⁵`.
 - Negative control (the printed coefficient of Faraut–Korányi, `a + b − r` for `a + b + 1 − r`):
   residuals of the first and second equations `0.1846` and `0.0812` for `(0.7, 1.3, 2.1)`,
   `0.1063` and `0.0466` for the second parameter set (`ℝ`); `0.1804`, `0.0838`, `0.1173`,
   `0.0394` (`ℂ`).
 - Uniqueness, the two identities of the route: restriction and descent (`s = 1, 2, 3`) hold
-  exactly on a test polynomial at `m = 2` and `m = 3`, symbolically in `θ` and `c`
-  (`notes/check_uniqueness.py`).
+  exactly on a test polynomial at `m = 2` and `m = 3`, symbolically in `θ` and `c`.
 - Uniqueness, the stacked map `(L₋⁽¹⁾, …, L₋⁽ᵐ⁾)` on symmetric polynomials of degree `k ≤ 6`
   (`m = 2`) and `k ≤ 5` (`m = 3`), both `θ`: kernel `0` for the admissible
   `c = 7/3, −1/3, −3/4, −1/6` and `3/2` (`θ = 1/2`) or `1/2` (`θ = 1`), including
@@ -630,8 +649,7 @@ map is injective for admissible `c`.
 
 **Checks.**
 - `m = 2`, `x = (1.2, −0.7)`, exact derivatives of the series through degree 40:
-  `(a, c) = (0.6, 1.7)` and `(0.6 + 0.3i, 0.3)`, both fields: residuals at most `8.5 · 10⁻¹⁵`
-  (`notes/check_systems.py`).
+  `(a, c) = (0.6, 1.7)` and `(0.6 + 0.3i, 0.3)`, both fields: residuals at most `8.5 · 10⁻¹⁵`.
 - Uniqueness: the Checks of the stacked map in §4.2 apply verbatim, `L₋⁽ⁱ⁾` being common to
   both systems.
 - `m = 1`: the system is Kummer's equation `x f'' + (c − x) f' = a f`.
@@ -662,7 +680,7 @@ nonnegative and at most `1` otherwise; with `⟨X, T⟩ ≥ λ_min(X) tr T` the 
 **Checks.**
 - `m = 1`: the integral and mpmath's `U` agree to twelve digits: `(a, c, x) = (0.7, 1.9, 1.3)`:
   `0.897649596344`; `(1.4, −0.6, 0.4)`: `0.283716947097`; `(2.2 + 0.3i, 0.5, 2.0)`:
-  `0.0418182184305 − 0.0240507574492i` (`notes/check_psi.py`).
+  `0.0418182184305 − 0.0240507574492i`.
 - `m = 2`, `X = s I`, `a = 1.7`, `s = 1.3`, by reduction to eigenvalues:
   `Ψ(a; a + h; sI) = 0.409819484 = s^(−2a)` in both fields.
 - Value at `0`, `m = 2`, `a = 1.7`, `c = 0.2`: `0.3930001906` (`ℝ`) and `0.2454454227` (`ℂ`), equal
@@ -673,7 +691,7 @@ nonnegative and at most `1` otherwise; with `⟨X, T⟩ ≥ λ_min(X) tr T` the 
 
 - **Transformation** (`psi_transform`): for `X > 0`, `Re a > r` and `Re(a + h − c) > r`,
   `Ψ(a; c; X) = Δ(X)^(h−c) Ψ(a + h − c; 2h − c; X)` (adaptation; at `m = 1` it is Kummer's
-  transformation of `U`, SpecialFunctionsConfluent §1.4).
+  transformation of `U`, SpecialFunctionsConfluent §3.3).
 
 *Proof route.* Write `Δ(I + T)^(c−a−h) = Γ_m(a + h − c)⁻¹ ∫_(S>0) etr(−(I + T)S) Δ(S)^(a+h−c) d_*S`
 (GammaBetaAndLaplaceIntegralsOnMatrixCones §4.3, valid since `Re(a + h − c) > r`), insert it in `Ψ`,
@@ -688,9 +706,9 @@ exchange the integrals by Tonelli on the absolute values, integrate out `T` by t
 
 **Checks.**
 - `m = 2`, `X = 1.3 I`, `a = 2.1`, `c = 1.4`: both sides are `0.01517126975` (`ℝ`) and
-  `0.009847498271` (`ℂ`) (`notes/check_psi.py`).
+  `0.009847498271` (`ℂ`).
 - Negative control: the scalar form `Δ(X)^(1−c) Ψ(a + 1 − c; 2 − c; X)` gives `0.01747446134`
-  (`ℝ`) and `0.0127791885` (`ℂ`) (`notes/check_psi_control.py`).
+  (`ℝ`) and `0.0127791885` (`ℂ`).
 
 ### 5.3 Confluence from `₂F₁` and the radial system
 
@@ -730,26 +748,24 @@ derivatives locally uniformly (dominated convergence for the derivatives of the 
 the limit satisfies the limit system. Renaming `b ↦ a`, `b − a + h ↦ c` covers every `c`.
 
 *Needs:* §1.1, §4.2, §5.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §1.2, §2.2; Mathlib
-`MeasureTheory.tendsto_integral_of_dominated_convergence`,
+`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`,
 `hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
 
 **Checks.**
 - `m = 1`, `a = 0.6`, `b = 1.3`, `x = 1.7`: `₂F₁(a, b; c; 1 − c/x)` is `0.7734327838`,
   `0.7529115953`, `0.7510647465`, `0.7508819340` at `c = 10, 100, 1000, 10000`, against
-  `x^b U(b, b − a + 1, x) = 0.7508616424` (`notes/check_limit.py`).
+  `x^b U(b, b − a + 1, x) = 0.7508616424`.
 - `m = 2`, `X = 1.7 I`, same `a`, `b`, by reduction to eigenvalues: `0.59433253`, `0.58333898`,
   `0.58075030` at `c = 20, 80, 320` against `Δ(X)^b Ψ(b; b − a + h; X) = 0.57990082` (`ℝ`), and
   `0.61047661`, `0.60046846`, `0.59811434` against `0.59734201` (`ℂ`); the differences fall like
   `1/c`.
 - The transformed system and its limit: the operator identity (Gauss equation in `y`, times
   `c/xᵢ`, divided by `Δ(x)^b`, equals the transformed operator on `F`) and the limit of the
-  transformed operator divided by `−c` hold exactly on a test polynomial at `m = 2, 3`, every `i`
-  (`notes/check_psi_transformed.py`).
+  transformed operator divided by `−c` hold exactly on a test polynomial at `m = 2, 3`, every `i`.
 - The system at `m = 2`, `X = diag(0.7, 1.9)`, generic `c`: the cone integral and its
   `x`-derivatives by tensor Gauss–Laguerre and Gauss–Jacobi quadrature (120 and 40 nodes), for
   `(a, c) = (2.3, 0.4)` and `(1.6, −0.7)`: relative residuals of both equations at most
-  `7.0 · 10⁻¹²` (`ℝ`) and `1.2 · 10⁻¹¹` (`ℂ`), against `1.7 · 10⁻⁸` to `2.0 · 10⁻⁷` with 60 nodes
-  (`notes/check_psi_generic.py`).
+  `7.0 · 10⁻¹²` (`ℝ`) and `1.2 · 10⁻¹¹` (`ℂ`), against `1.7 · 10⁻⁸` to `2.0 · 10⁻⁷` with 60 nodes.
 - Negative control: with the sign of the `θ` sum flipped the relative residuals are `0.1487` and
   `0.1587` (`ℝ`), `0.3189` and `0.3300` (`ℂ`).
 
@@ -774,8 +790,8 @@ Taylor remainder of `exp` at `s = tr(U X) ∈ [0, tr X]` (`0 ≤ U ≤ I` and `X
 §2.2; Mathlib `taylor_mean_remainder_lagrange`.
 
 **Checks.**
-- `m = 2`, `X = diag(1.5, 0.5)`, `(a, c) = (1.3, 3.1)`, series through degree 40
-  (`notes/check_confluent.py`): tails after `N = 0, 1, 2, 4, 6` are
+- `m = 2`, `X = diag(1.5, 0.5)`, `(a, c) = (1.3, 3.1)`, series through degree 40:
+  tails after `N = 0, 1, 2, 4, 6` are
   `1.473189, 0.634479, 0.217092, 0.015268, 0.000640` (`ℝ`) and
   `1.440698, 0.601988, 0.197245, 0.012494, 0.000468` (`ℂ`), against the bounds
   `14.778112, 14.778112, 9.852075, 1.970415, 0.187659`.
@@ -784,7 +800,7 @@ Taylor remainder of `exp` at `s = tr(U X) ∈ [0, tr X]` (`0 ≤ U ≤ I` and `X
 - Negative control (`a > r` dropped), `X = diag(1.5, 0.5)`: real field (`r = 1/2`), `a = 0.2`,
   `c = 1.4`: the tails after `N = 5, 6` are `−6.24309 · 10⁻⁵` and `−3.55114 · 10⁻⁵`, negative;
   complex field (`r = 1`), `a = 0.2`, `c = 1.9`: the tails after `N = 2, 3, 4` are
-  `−0.00177881, −0.00289566, −0.00110627`, negative (`notes/check_confluent.py`).
+  `−0.00177881, −0.00289566, −0.00110627`, negative.
 
 ### 6.2 The two rays
 
@@ -802,11 +818,11 @@ bounded, and dominated convergence against `etr(−X^(1/2) W X^(1/2)) Δ(W)^(a�
 place of `a`.
 
 *Needs:* §3.2; GammaBetaAndLaplaceIntegralsOnMatrixCones §4.3; Mathlib
-`MeasureTheory.tendsto_integral_of_dominated_convergence`.
+`MeasureTheory.tendsto_integral_filter_of_dominated_convergence`.
 
 **Checks.**
-- `m = 2`, `X = I`, `(a, c) = (1.6, 3.9)`, by the series with exact `C_κ(I)` at 90 digits
-  (`notes/check_confluent.py`): `Δ(tX)^a ₁F₁(a; c; −tX)` is `10.846986, 12.687946, 13.6109` at
+- `m = 2`, `X = I`, `(a, c) = (1.6, 3.9)`, by the series with exact `C_κ(I)` at 90 digits:
+  `Δ(tX)^a ₁F₁(a; c; −tX)` is `10.846986, 12.687946, 13.6109` at
   `t = 10, 20, 40` against `Γ_m(c)/Γ_m(c − a) = 14.538537` (`ℝ`), and
   `8.1964004, 8.7737965, 9.019308` against `9.2482589` (`ℂ`); `etr(−tX) Δ(tX)^(c−a) ₁F₁(a; c; tX)`
   is `17.440765, 18.115905, 18.36216` against `Γ_m(c)/Γ_m(a) = 18.585331` (`ℝ`), and
@@ -846,8 +862,7 @@ ZonalPolynomialsOfMatrixArgument §5.3, §5.4; Mathlib `taylor_mean_remainder_la
 - `m = 2`, `X = I`, `(a, c) = (1.8, 0.9)`: `t^(N+1)` times the remainder after `N = 1` is
   `45.68, 52.54, 56.84` at `t = 20, 40, 80`, tending to the next coefficient `61.9488` (`ℝ`), and
   `62.92, 73.82, 80.87` against `89.4708` (`ℂ`); after `N = 2`: `−325.37, −376.42, −408.90`
-  against `−448.0036` (`ℝ`) and `−530.94, −626.00, −688.30` against `−765.3522` (`ℂ`)
-  (`notes/check_psi_expansion.py`).
+  against `−448.0036` (`ℝ`) and `−530.94, −626.00, −688.30` against `−765.3522` (`ℂ`).
 - Negative control: the degree-1 coefficient with the scalar `a − c + 1` in place of
   `a + h − c` is `−6.84`, against `−8.64` (`ℝ`) and `−10.44` (`ℂ`).
 - `m = 1`, `(a, c) = (0.8, 1.9)`: after `N = 1`, `−0.0597, −0.0621, −0.0634` at
@@ -873,7 +888,7 @@ displayed root is the root `(−(c − x) + √D)/(2x)` for `x ≠ 0`, rationali
 **Checks.**
 - `(a, c) = (1.3, 3.1)`: the root is `0.142857142857` at `x = −7`, `0.419354838710 = a/c` at
   `x = 0`, `0.611026675300` at `x = 2.5` and `0.942636996188` at `x = 30`, each with residual at
-  most `1.4 · 10⁻¹⁴` (`notes/check_butler_wood.py`).
+  most `1.4 · 10⁻¹⁴`.
 - Symmetry: `saddleRoot a c x + saddleRoot (c − a) c (−x) = 1` (to `10⁻¹⁵` at `x = 2.5`).
 - Negative control: the other root of the quadratic at `x = 2.5` is `−0.851027`, outside `(0, 1)`.
 
@@ -899,8 +914,7 @@ values at `0` are exchanged in the same way. Printed form: substitute `L(0)` wit
 
 **Checks.**
 - `(a, c) = (1.3, 3.1)`: `x = (2.5)`: `3.405944253665` on both sides of Kummer's relation and by
-  Butler–Wood's (17); `x = (1.2, −0.7)`: `1.312997519078`; `x = (3, 0.5, −2)`: `2.881472573487`
-  (`notes/check_butler_wood.py`).
+  Butler–Wood's (17); `x = (1.2, −0.7)`: `1.312997519078`; `x = (3, 0.5, −2)`: `2.881472573487`.
 - Accuracy, not claimed: `m = 1`, `x = −5, 2.5, 10`: `0.226881, 3.405944, 817.644258` against
   `₁F₁ = 0.227264, 3.448959, 802.451924`; `m = 2`, real field, `x = (1.2, −0.7)`, `(2.5, 2)`,
   `(−3, −1)`: `1.312998, 8.308477, 0.236849` against `1.319306, 8.490416, 0.238331`.
@@ -908,7 +922,7 @@ values at `0` are exchanged in the same way. Printed form: substitute `L(0)` wit
   not `1`.
 - `laplaceApprox` at `m = 1` is Butler–Wood's raw approximation (9)–(10) divided by its constant
   `(2π)^(1/2) B(a, c − a)⁻¹`: at `x = 2.5` and `x = −5` both are `0.476108647892` and
-  `0.031715152133` (`notes/check_butler_wood.py`).
+  `0.031715152133`.
 - `laplaceApprox` at `m = 2` is their raw (15)–(16) divided by
   `2^(m/2) π^(m(m+1)/4) B_m(a, c − a)⁻¹`: at `x = (1.2, −0.7)` both are `0.029530710271`.
 - `laplaceApprox` at `0`: `((a/c)^a ((c − a)/c)^(c−a))^m (a(c − a)/c)^(−m(m+1)/4)`, which gives
@@ -919,9 +933,9 @@ values at `0` are exchanged in the same way. Printed form: substitute `L(0)` wit
 
 ## Downstream consumers
 
-- A companion roadmap on Bessel functions of matrix argument uses Kummer's transformation (§3.2),
-  the analyticity of the eigenvalue functions (§4.1) and the confluent system with its uniqueness
-  theorem (§4.3), from which the system of `₀F₁` follows by the upper confluence
+- BesselFunctionsOfMatrixArgumentAndHankelTransforms copies `coordDeriv` (Conventions) and uses
+  Kummer's transformation (§3.2), the analyticity of the eigenvalue functions (§4.1) and the
+  confluent system (§4.3), from which it derives the Bessel system of `₀F₁` by the upper confluence
   (`₁F₁(a; c; X/a) → ₀F₁(; c; X)` as `a → ∞`, HypergeometricFunctionsOfMatrixArgument §4.4).
 - A companion roadmap on matrix-variate distributions and latent roots uses the Euler integral of
   `₁F₁` and Kummer's transformation (§3.2) for the distribution of the largest root, and the
@@ -952,8 +966,9 @@ It does not own:
 - zonal polynomials and their integrals (ZonalPolynomialsOfMatrixArgument) and the gamma and beta
   integrals and Laplace transforms of the cone (GammaBetaAndLaplaceIntegralsOnMatrixCones);
 - the scalar functions at `m = 1` (SpecialFunctionsHypergeometric, SpecialFunctionsConfluent);
-- Bessel functions of matrix argument and Hankel transforms, and matrix-variate distributions
-  and latent roots, which belong to companion roadmaps.
+- Bessel functions of matrix argument and Hankel transforms
+  (BesselFunctionsOfMatrixArgumentAndHankelTransforms), and matrix-variate distributions and
+  latent roots, which belong to a companion roadmap.
 
 ## Exact supplier contracts
 
@@ -973,11 +988,10 @@ It does not own:
 - `MeasureTheory.integral_tsum_of_summable_integral_norm`: term-by-term integration (2.1).
 - `differentiableOn_tsum_of_summable_norm`: holomorphy of the series in the parameters (2.1, 3.1,
   3.2).
-- `MeasureTheory.tendsto_integral_of_dominated_convergence`: limits of integrals (2.2, 5.3, 6.2).
+- `MeasureTheory.tendsto_integral_filter_of_dominated_convergence`: limits of integrals along
+  countably generated filters (2.2, 5.3, 6.2).
 - `TendstoLocallyUniformlyOn.deriv`: derivatives of limits (4.3).
 - `taylor_mean_remainder_lagrange`: Taylor remainders (6.1, 6.3).
-- `MeasureTheory.Measure.ext_of_charFun`: injectivity of the Laplace transform on the cone
-  (4.2).
 
 ### From Tau Ceti
 
@@ -991,8 +1005,10 @@ The definitions of its *Conventions* listed above; §1.2 (the characteristic pol
 `X^(1/2) Y X^(1/2)` is symmetric in `X` and `Y`, hence the determinant interchange); §2.2
 (congruence and inversion of the cone, invariance of `d_*X`); §3.1 (the gamma integral and its
 integrability range); §3.2 (the beta integral with its integrability conjunct); §3.3 (the beta
-integral of the second kind); §4.1 (the holomorphic logarithm of `Δ` on the tube); §4.3 (the
-Laplace transform of `Δ(X)^a`).
+integral of the second kind); §4.1 (the holomorphic logarithm of `Δ` on the tube, and the
+uniqueness of the Laplace transform: absolutely convergent transforms that agree at every real
+`S > 0` come from functions equal almost everywhere on the cone); §4.3 (the Laplace transform of
+`Δ(X)^a`).
 
 ### From ZonalPolynomialsOfMatrixArgument
 
@@ -1010,11 +1026,11 @@ fixed parameters; the parameter-uniform bound has its own route in §3.1); §2.2
 degree and `₀F₀ = etr`, `₁F₀(a; X) = Δ(I − X)^(−a)`); §2.3 (rank one); §4.1 (the Laplace
 recurrence); §4.2 (the beta recurrence); §4.4 (the upper confluence limit).
 
-### From JackIntegralTransforms
+### From [JackIntegralTransforms](../JackIntegralTransforms/README.md)
 
 §1.1a (nonnegativity of the monomial coefficients of Jack polynomials).
 
-### From SpecialFunctionsConfluent
+### From [SpecialFunctionsConfluent](../SpecialFunctionsConfluent/README.md)
 
 §2.1 (the Laplace integral of Tricomi's function `U`), for the identification of `Ψ` at `m = 1`
 in §5.1. The `m = 1` Checks cite further sections of SpecialFunctionsConfluent and

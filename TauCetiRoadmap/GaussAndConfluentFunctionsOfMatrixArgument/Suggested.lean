@@ -10,7 +10,26 @@ import TauCeti.Topology.Algebra.UnitaryGroup
 **This file is not the roadmap.** The roadmap is `README.md`; this file states the headlines of
 the roadmap that carry a Lean name, each with every conclusion the README attaches to it, with
 `sorry` proofs and the definitions needed to state them. It is not an exhaustive acceptance test:
-the other headlines of the README are targets of the same standing, stated in prose.
+the corollaries and comparisons the README states in prose are targets of the same standing. They
+are, with the reason each is prose:
+- the continuation of `gaussEuler` to the tube (1.1): its statement needs the complexified tube
+  and the holomorphic logarithm of GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1, whose
+  definitions are not copied here;
+- the uniqueness of the continuation (1.1): the identity theorem applied to the analyticity
+  conjunct of `analyticOnNhd_gaussEuler`;
+- the bound of the Euler integral on `0 < X < I` (2.2): the domination in the route of
+  `tendsto_gaussEuler_one`;
+- the limit at large negative argument (2.2): `gaussEuler_pfaff` composed with
+  `tendsto_gaussEuler_one`;
+- the uniform convergence of the series in the parameters (3.1): a lemma of the routes of 3.1,
+  3.2 and 4.2, quantified over compact sets of multisets of parameters;
+- Tricomi's function at `m = 1` (5.1): a comparison with the scalar function of
+  SpecialFunctionsConfluent §2.1 at a single rank;
+- the two values `Ψ(a; a + h; X) = Δ(X)^(−a)` and `Ψ(a; c; 0)` (5.1): one-step instances of the
+  Laplace transform and the beta integral of the second kind of
+  GammaBetaAndLaplaceIntegralsOnMatrixCones §§4.3 and 3.3;
+- the agreement of `butlerWood` with Butler and Wood's printed formula (7.2): an algebraic
+  identity between two closed forms.
 
 The field is a variable `𝕜` with `[RCLike 𝕜]`, so every statement covers real symmetric
 (`𝕜 = ℝ`, `θ = 1/2`) and complex Hermitian (`𝕜 = ℂ`, `θ = 1`) matrices at once; the
@@ -26,8 +45,8 @@ absolutely, and every Bochner integral is either evaluated with an integrability
 under hypotheses for which a sibling or an earlier headline proves integrability, so that no
 statement rests on a junk value.
 
-Every theorem is a target with a `sorry` proof. The file ends with a catalogue of the supplier
-declarations the README names.
+Every theorem is a target with a `sorry` proof. The library lemmas that the README names for the
+proof routes are pinned by `#check` after the theorems of the layer whose routes use them.
 -/
 
 noncomputable section
@@ -281,6 +300,8 @@ end Haar
 def coordDeriv (f : (Fin m → ℝ) → ℂ) (i : Fin m) (x : Fin m → ℝ) : ℂ :=
   deriv (fun t : ℝ => f (Function.update x i t)) (x i)
 
+#check @Pi.single
+
 /-- The `i`-th Gauss operator, `L = 0` being the `i`-th equation of the system of `₂F₁`:
 `xᵢ(1 − xᵢ) fᵢᵢ + [c − r − (a + b + 1 − r) xᵢ] fᵢ`
 `+ θ Σ_(j≠i) (xᵢ(1 − xᵢ) fᵢ − xⱼ(1 − xⱼ) fⱼ)/(xᵢ − xⱼ) − a b f`, with `r = θ(m − 1)`. -/
@@ -358,6 +379,10 @@ theorem gaussEuler_euler (a : ℂ) {b c : ℂ} (hb : theta 𝕜 * ((m : ℝ) - 1
       detPow (idH 𝕜 m - X) (c - a - b) * gaussEuler 𝕜 (c - a) (c - b) c X := by
   sorry
 
+#check @hasDerivAt_integral_of_dominated_loc_of_deriv_le
+#check @AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
+#check @Convex.isPreconnected
+
 /-! ## Layer 2: the Gauss sum at the identity -/
 
 /-- The series converges absolutely at `I` when `Re(c − a − b) > θ(m − 1)`, with sum
@@ -388,6 +413,14 @@ theorem tendsto_gaussEuler_one {a b c : ℂ} (hb : theta 𝕜 * ((m : ℝ) - 1) 
         (coneGamma 𝕜 m (c - a) * coneGamma 𝕜 m (c - b)))) := by
   sorry
 
+#check @Complex.GammaSeq_tendsto_Gamma
+#check @Complex.Gamma_add_nat_div_Gamma_eq
+#check @Complex.Gamma_neg_nat_eq_zero
+#check @MeasureTheory.integral_tsum_of_summable_integral_norm
+#check @differentiableOn_tsum_of_summable_norm
+#check @AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq
+#check @MeasureTheory.tendsto_integral_filter_of_dominated_convergence
+
 /-! ## Layer 3: transformations of the series -/
 
 /-- Pfaff's transformation of the series, for all `a`, `b` and admissible `c`, on
@@ -411,6 +444,8 @@ theorem pfq_kummer (a : ℂ) {c : ℂ} (hc : Admissible (theta 𝕜) m {c}) (X :
     pfq 𝕜 {a} {c} X =
       (Real.exp (RCLike.re (X : Matrix (Fin m) (Fin m) 𝕜).trace) : ℂ) * pfq 𝕜 {c - a} {c} (-X) := by
   sorry
+
+#check @Set.Countable.isPathConnected_compl_of_one_lt_rank
 
 /-! ## Layer 4: the radial systems -/
 
@@ -463,6 +498,8 @@ theorem eq_eigFun_of_kummer_system (a : ℂ) {c : ℂ} (hc : Admissible (theta �
       ∀ i, kummerOp (theta 𝕜) a c f x i = 0) :
     Set.EqOn f (eigFun 𝕜 {a} {c}) (Metric.ball 0 ε) := by
   sorry
+
+#check @TendstoLocallyUniformlyOn.deriv
 
 /-! ## Layer 5: the function of the second kind -/
 
@@ -536,6 +573,8 @@ theorem isBigO_psi_remainder {a c : ℝ} (ha : theta 𝕜 * ((m : ℝ) - 1) < a)
       =O[atTop] fun t : ℝ => (t ^ (N + 1))⁻¹ := by
   sorry
 
+#check @taylor_mean_remainder_lagrange
+
 end Haar
 
 /-! ## Layer 7: the calibrated Laplace approximation -/
@@ -553,29 +592,5 @@ theorem butlerWood_kummer {a c : ℝ} (ha : 0 < a) (hac : a < c) (x : Fin m → 
     butlerWood a c (0 : Fin m → ℝ) = 1 ∧
       butlerWood a c x = Real.exp (∑ i, x i) * butlerWood (c - a) c (-x) := by
   sorry
-
-/-! ## Supplier declarations named in the README -/
-
-#check @TauCeti.selfAdjointDiagonal
-#check @TauCeti.haarProb
-#check @Matrix.UnitaryGroup.selfAdjointConj
-#check @Real.sqrt
-#check @Function.update
-#check @Pi.single
-#check @deriv
-#check @Complex.Gamma_neg_nat_eq_zero
-#check @Complex.GammaSeq_tendsto_Gamma
-#check @Complex.Gamma_add_nat_div_Gamma_eq
-#check @differentiableOn_tsum_of_summable_norm
-#check @TendstoLocallyUniformlyOn.deriv
-#check @Set.Countable.isPathConnected_compl_of_one_lt_rank
-#check @AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq
-#check @AnalyticOnNhd.eqOn_of_preconnected_of_frequently_eq
-#check @MeasureTheory.Measure.ext_of_charFun
-#check @Convex.isPreconnected
-#check @MeasureTheory.integral_tsum_of_summable_integral_norm
-#check @MeasureTheory.tendsto_integral_of_dominated_convergence
-#check @hasDerivAt_integral_of_dominated_loc_of_deriv_le
-#check @taylor_mean_remainder_lagrange
 
 end TauCetiRoadmap.GaussAndConfluentFunctionsOfMatrixArgument
