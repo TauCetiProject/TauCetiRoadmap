@@ -1106,7 +1106,7 @@ periods and labelled degrees `−a_i,−b_i,−(a_i+b_i)/2`. The API comprises
 coefficient change, Hecke and Galois equivariance, projector comparison,
 the good-reduction model and the associated Frobenius polynomial.
 
-(Sources: Skinner §2.3.1 pp. 247–248, §2.3.2 pp. 248–250 and §2.3.3
+(Sources: Skinner §2.3.1 pp. 247–249, §2.3.2 pp. 249–250 and §2.3.3
 pp. 250–251; Blasius–Rogawski Proposition 4.1.2, Lemma 4.2.1 and
 Theorem 3.3.1 as used there; Blasius §§4.1–4.6 for the `GL₃` construction.)
 
@@ -3494,8 +3494,7 @@ eigenpoints cannot determine a nilpotent Hecke determinant.
 
 ### From Mathlib and the pinned Tau Ceti library
 
-The baseline is Mathlib `1b1ccf4b088b32fa3f23f2de1127433254a81e1e` and Tau Ceti
-`2fd255d997f47c0b5d834ee416c7015d55444ce5`. Use `ModularForm` and `CuspForm`
+The baseline is the pinned Mathlib and Tau Ceti. Use `ModularForm` and `CuspForm`
 with their subgroup and integer-weight parameters, and `Representation` as the
 monoid homomorphism into linear endomorphisms. `Submodule.restrictScalars`
 retains the underlying set under a scalar tower. `Representation.averageMap`
