@@ -1135,15 +1135,15 @@ so `H¹_f(K, V) = 0`. *Needs:* KatoEulerSystems §7.9; SelmerIwasawaCohomology �
 
 **Checks.**
 
-- The instance used downstream: `f` of odd weight `k = 2e + 1` with quadratic nebentypus `η_K`, `K` imaginary quadratic,
-  `r = e`: `1 ≤ e ≤ 2e` and `e ≠ (2e + 1)/2`, so `H¹_f(K, V_λ(f)(e)) = 0`; since `H¹_f(K, V) = H¹_f(ℚ, V) ⊕ H¹_f(ℚ, V ⊗ η_K)` for `p` odd,
+- The instance used downstream: `f` without complex multiplication, of odd weight `k = 2e + 1` with quadratic nebentypus `η_K`,
+  `K` imaginary quadratic, `(f, λ)` admissible over `K`, `r = e`: `1 ≤ e ≤ 2e` and `e ≠ (2e + 1)/2`, so `H¹_f(K, V_λ(f)(e)) = 0`; since `H¹_f(K, V) = H¹_f(ℚ, V) ⊕ H¹_f(ℚ, V ⊗ η_K)` for `p` odd,
   both `H¹_f(ℚ, V_λ(f)(e))` and `H¹_f(ℚ, V_λ(f ⊗ η_K)(e))` vanish.
 - `k = 2e + 1` is odd, so the twist `e` is never central and no hypothesis `L(f, k/2) ≠ 0` enters.
 - The conclusion is rational: the integral Selmer group of a lattice can be nonzero.
 
 ### Examples
 
-For `f` of odd weight `k = 2e + 1` with quadratic nebentypus `η_K`, `K` imaginary quadratic, `(f, λ)` admissible over `K` and `r = e`, the twist is not central and `H¹_f(K, V_λ(f)(e)) = 0`; for `p` odd, both `H¹_f(ℚ, V_λ(f)(e))` and `H¹_f(ℚ, V_λ(f ⊗ η_K)(e))` vanish (14.1, Checks).
+For `f` without complex multiplication, of odd weight `k = 2e + 1` with quadratic nebentypus `η_K`, `K` imaginary quadratic, `(f, λ)` admissible over `K` and `r = e`, the twist is not central and `H¹_f(K, V_λ(f)(e)) = 0`; for `p` odd, both `H¹_f(ℚ, V_λ(f)(e))` and `H¹_f(ℚ, V_λ(f ⊗ η_K)(e))` vanish (14.1, Checks).
 
 ### Dependencies
 
