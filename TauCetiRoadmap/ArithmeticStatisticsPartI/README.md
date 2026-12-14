@@ -698,9 +698,9 @@ For the proof, By eligibility criterion modulo 27 §0.3, eligibility depends onl
 
 **Elliptic curves over q ordered by height.** Let Carrier be the set of integral short Weierstrass equations W : `y² = x³ + Ax + B` over `ℤ` that are minimal pairs in the sense of EllipticCurves §8.1 (IsMinimalPairNF: short normal form, and no prime `ℓ` with `ℓ⁴ | A` and `ℓ⁶ | B`) and elliptic over `ℚ (4A³ + 27B² ≠ 0)`. By EllipticCurves §8.1's `exists_minimalPairModel` and `minimalPairModel_unique`, `W ↦ [W ⊗ ℚ]` is a bijection from Carrier onto the `ℚ`-isomorphism classes of elliptic curves over `ℚ` (toIsoClass, into Mathlib's orbit type of the VariableChange action). The arithmetic family of elliptic curves over `ℚ` is `(Carrier, H)` with `H(E_{A,B}) = max{4|A|³, 27B²}` (EllipticCurves §8.2's shortEquationHeight, i.e. its naiveHeight of the curve), Northcott by §8.2's bounded-height finiteness. Its invariant map is `E ↦ (I(E), J(E)) := (−3A, −27B)` (Bhargava–Shankar (48)); it is injective, takes values in `3ℤ × 27ℤ`, hence in the eligible pairs (case (a) of Theorem 1.7), and satisfies `4I³ − J² = −27(4A³ + 27B²)`, so `Δ(I(E), J(E)) = −(4A³ + 27B²) = Δ_E/16` with Mathlib's `Δ_E = −16(4A³ + 27B²)`. The curve height of Bhargava–Shankar §3 is `H′(E) := H(I(E), J(E)) = max{|I(E)|³, J(E)²/4}` ((49)). The localisation at a prime p is `(I(E), J(E)) ∈ ℤ_p²` (elliptic families defined by congruence conditions §0.4).
 
-The carrier is Layer 8's minimal pair, not a DVR-minimal long model and not a bare rational equation: on rational short models the expression `max{4|A|³, 27B²}` is not an isomorphism invariant and bounded-height finiteness fails (Layer 8). This construction imports Layer 8's predicate, height and finiteness; it adds only the invariant map, `H′` and the family structure. Every elliptic curve over `ℚ` has a short model (Mathlib's `exists_variableChange_isShortNF`, characteristic 0), which Layer 8 minimises.
+The carrier is EllipticCurves §8.1's minimal pair, not a DVR-minimal long model and not a bare rational equation: on rational short models the expression `max{4|A|³, 27B²}` is not an isomorphism invariant and bounded-height finiteness fails (EllipticCurves §8.2). This construction imports EllipticCurves Layer 8's predicate, height and finiteness; it adds only the invariant map, `H′` and the family structure. Every elliptic curve over `ℚ` has a short model (Mathlib's `exists_variableChange_isShortNF`, characteristic 0), which EllipticCurves §8.1 minimises.
 
-- **EllipticFamily.Carrier**: Minimal-pair integral short equations with `4A³ + 27B² ≠ 0` (Layer 8's IsMinimalPairNF).
+- **EllipticFamily.Carrier**: Minimal-pair integral short equations with `4A³ + 27B² ≠ 0` (EllipticCurves §8.1's IsMinimalPairNF).
 
 - **EllipticFamily.family**: The arithmetic family `(Carrier, max{4|A|³, 27B²})`.
 
@@ -718,13 +718,13 @@ The carrier is Layer 8's minimal pair, not a DVR-minimal long model and not a ba
 
 - **EllipticFamily.toIsoClass**: `E ↦` its `ℚ`-isomorphism class (orbit of the VariableChange action).
 
-- **EllipticFamily.toIsoClass_injective**: Distinct minimal pairs are non-isomorphic over `ℚ` (Layer 8's uniqueness).
+- **EllipticFamily.toIsoClass_injective**: Distinct minimal pairs are non-isomorphic over `ℚ` (EllipticCurves §8.1's uniqueness).
 
-- **EllipticFamily.exists_toIsoClass_eq**: Every elliptic curve over `ℚ` is isomorphic to a member (Layer 8's existence).
+- **EllipticFamily.exists_toIsoClass_eq**: Every elliptic curve over `ℚ` is isomorphic to a member (EllipticCurves §8.1's existence).
 
-For the proof, family: height `=` Layer 8's shortEquationHeight; northcott from Layer 8's theorem `Set.Finite {W | IsMinimalPairNF W ∧ (W.baseChange ℚ).IsElliptic ∧ shortEquationHeight W ≤ X}` (requested from Layer 8). **toIsoClass_injective** and **exists_toIsoClass_eq**: Layer 8's `minimalPairModel_unique` and `exists_minimalPairModel`. **invariants_injective**: `(−3A, −27B)` determines `(A, B)`. **invariants_eligible**: `3 | −3A` and `27 | −27B`, case (a) of eligibility criterion modulo 27 §0.3. **pairDisc_invariants**: `4(−3A)³ − (−27B)² = −108A³ − 729B² = −27(4A³ + 27B²)`; **sixteen_mul_pairDisc_invariants**: Mathlib's mathlib:WeierstrassCurve.`Δ_of_isShortNF`.
+For the proof, family: height `=` EllipticCurves §8.2's shortEquationHeight; northcott from EllipticCurves §8.2's theorem `Set.Finite {W | IsMinimalPairNF W ∧ (W.baseChange ℚ).IsElliptic ∧ shortEquationHeight W ≤ X}` (in Tau Ceti it follows from `WeierstrassCurve.finite_minimalPairEquations_bounded_height`, which states the finiteness without the ellipticity condition). **toIsoClass_injective** and **exists_toIsoClass_eq**: EllipticCurves §8.1's `minimalPairModel_unique` and `exists_minimalPairModel`. **invariants_injective**: `(−3A, −27B)` determines `(A, B)`. **invariants_eligible**: `3 | −3A` and `27 | −27B`, case (a) of eligibility criterion modulo 27 §0.3. **pairDisc_invariants**: `4(−3A)³ − (−27B)² = −108A³ − 729B² = −27(4A³ + 27B²)`; **sixteen_mul_pairDisc_invariants**: Mathlib's mathlib:WeierstrassCurve.`Δ_of_isShortNF`.
 
-*Needs:* arithmetic family §0.1, binary quartic height §0.3, eligibility criterion modulo 27 §0.3, `WeierstrassCurve.IsShortNF` (Mathlib), `WeierstrassCurve.Δ_of_isShortNF` (Mathlib), `WeierstrassCurve.exists_variableChange_isShortNF` (Mathlib), `WeierstrassCurve.VariableChange` (Mathlib), `MulAction.orbitRel.Quotient` (Mathlib).
+*Needs:* arithmetic family §0.1, binary quartic height §0.3, eligibility criterion modulo 27 §0.3, EllipticCurves §§8.1–8.2, `WeierstrassCurve.IsShortNF` (Mathlib), `WeierstrassCurve.Δ_of_isShortNF` (Mathlib), `WeierstrassCurve.exists_variableChange_isShortNF` (Mathlib), `WeierstrassCurve.VariableChange` (Mathlib), `MulAction.orbitRel.Quotient` (Mathlib).
 
 ([1], §1.1, printed p. 1; [1], §3, (48)–(49), printed p. 22.)
 
