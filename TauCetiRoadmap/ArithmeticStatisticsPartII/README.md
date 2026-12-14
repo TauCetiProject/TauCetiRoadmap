@@ -1008,7 +1008,7 @@ For the proof, Mathlib's formulas for the coefficients of `C • W` with `a_1 = 
 
 - `y^2 = x^3 - 1296x` is `C • W` for `W : y^2 = x^3 - x`, `u = 1/6`, `r = 0` (`T' ↦ 36T`). At the two-torsion points `(36, 0)` and `(1, 0)` the corrected representatives take the values `(2592, 36, 72)` at the roots `(36, 0, -36)` and `(2, 1, 2)` at the roots `(1, 0, -1)`: the same square classes `(2, 1, 2)`.
 
-- `y^2 = x^3 - 4x` is `C • W` for the same W only with `u^2 = 1/2`, so u is not rational, although `T' ↦ 2T` is an isomorphism of the cubic algebras over ℚ and `(2, 0) ↦ (1, 0)` is rational. At `(2, 0)` the corrected representative takes the values `(8, 2, 4)` at the roots `(2, 0, -2)`, with square classes `(2, 2, 1)`, not `(2, 1, 2)`: the classes are not carried over along an isomorphism defined only over `ℚ(√2)`.
+- `y^2 = x^3 - 4x` is `C • W` for the same W only with `u^4 = 1/4`, so u is not rational; take `u^2 = 1/2`, over `ℚ(√2)`. Then `T' ↦ 2T` is an isomorphism of the cubic algebras over ℚ and `(2, 0) ↦ (1, 0)` is rational. At `(2, 0)` the corrected representative takes the values `(8, 2, 4)` at the roots `(2, 0, -2)`, with square classes `(2, 2, 1)`, not `(2, 1, 2)`: the classes are not carried over along an isomorphism defined only over `ℚ(√2)`.
 
 ### 1.7 Integral two-covering representatives
 
