@@ -8,6 +8,7 @@ public import TauCeti.Analysis.BoundedVariation.Compactness
 public import TauCeti.Analysis.ODE.LocalFlow
 public import TauCeti.Analysis.PDE.HeatKernel.Basic
 public import TauCeti.Analysis.PDE.HeatKernel.ApproximateIdentity
+public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 
 /-!
 # Hyperbolic systems of conservation laws: suggested target signatures
@@ -20,21 +21,25 @@ Hugoniot locus and the p-system Riemann problem in the large (§2.2), Lax's entr
 weak and semilinear invariance of §2.4, global existence for monotone data (§3.1), John's and
 Liu's lifespan bounds (§3.2), the strengths of waves and Glimm's functional (§§5.1–5.2, 5.4),
 Glimm limits as entropy solutions (§6.3), Liu's construction and the composite wave curves (§8.3),
-the semigroups `S` and `S^v` (§§7.3, 9.3), the `Hˢ` theory of Layers 10–11, the Chen–Levermore–Liu
-interlacing (§11.2) and Natalini's theorem (§11.3). Some theorems are
-narrower than their README sections; their docstrings say how.
+the semigroups `S` and `S^v` (§§7.3, 9.3), the Chen–Levermore–Liu interlacing (§11.2), and the
+`Hˢ` theorems of §§10.3–10.4 and 11.1 (Kawashima, Matsumura–Nishida, Hanouzet–Natalini–Yong),
+statable with the Sobolev definitions copied for §11.4, of which the damped p-system is the
+representative, and Natalini's theorem (§11.3).
+Some theorems are narrower than their README sections; their docstrings say how.
 
 Conventions (README, Conventions). Time comes first: a space-time function is `u : ℝ → ℝ → E`,
 `u t x`. Layer 1, §2.4 and §6.3 work in a real normed space `E` of states; §2.3 uses
 `EuclideanSpace ℝ (Fin 2)`; Layer 3 uses the Riemann invariants `w, z : ℝ → ℝ → ℝ` and §§4.3,
 8.1–8.2, 10.5 and 11.2 scalar states in `ℝ`; Layers 5–7 and 9 use `Fin m → ℝ`, the carrier of
 the definitions of FiniteVolumeSchemesAndHyperbolicSystems, whose families are indexed by
-`Fin m`; §10.2 uses `Fin N → ℝ` with matrices `Matrix (Fin N) (Fin N) ℝ`. Variations are
+`Fin m`; §10.2 uses `Fin N → ℝ` with matrices `Matrix (Fin N) (Fin N) ℝ`; §11.4 uses
+`EuclideanSpace ℝ (Fin 1)` with the Sobolev norms of CompressibleEulerEquations §4.1. Variations are
 Mathlib's `eVariationOn` in `ℝ≥0∞`, and `L¹` distances are lower Lebesgue integrals `∫⁻` of `‖·‖ₑ`.
 
 `IsWeakConservationLaw`, `riemannData` and the definitions of §§8.2 and Layer 9 of the roadmap
 FiniteVolumeSchemesAndHyperbolicSystems, and `IsEntropySolution` of the roadmap
-HamiltonJacobiAndConservationLaws (§6.1), are verbatim copies; the docstrings of the copies name
+HamiltonJacobiAndConservationLaws (§6.1), and the Sobolev definitions of the roadmap
+CompressibleEulerEquations (§4.1), are verbatim copies; the docstrings of the copies name
 them. Tau Ceti realises `IsWeakConservationLaw` and `riemannData` in
 `TauCeti/NumericalAnalysis/ConservationLaws/RankineHugoniot.lean` from revision `5524401fc06` on.
 The `#check` lines at the end of the file pin the Mathlib and Tau Ceti declarations
@@ -582,19 +587,16 @@ theorem hasBVAlongCurves_of_glimm (hhyp : IsStrictlyHyperbolicOn f U lam r)
   sorry
 
 /-- 7.3 **Convergence of the whole family.** For data of small variation near `ū` with
-`u₀ − ū` integrable, and mesh ratios above a threshold `μ₀` with `μ₀ Λ < 1`, `Λ` a bound of the
-speeds on `V'`, the Glimm approximations converge in `L¹_loc` as `h → 0`, for every
-equidistributed sampling sequence, to one limit independent of the sequence. In the README `μ₀`
-is the `β` of the uniqueness clause of FiniteVolumeSchemesAndHyperbolicSystems §9.4, `μ₀ Λ < 1`
-is its assumption `β < 1/Λ`, and the limit is identified with the trajectory `S_t u₀` of the
-standard Riemann semigroup, which this file does not name. -/
+`u₀ − ū` integrable, the Glimm approximations converge in `L¹_loc` as `h → 0`, for every
+equidistributed sampling sequence, to one limit independent of the sequence. In the README the
+limit is identified with the trajectory `S_t u₀` of the standard Riemann semigroup, which this
+file does not name. -/
 theorem tendsto_glimmApprox_semigroup (hhyp : IsStrictlyHyperbolicOn f U lam r)
     (hf : ContDiffOn ℝ ∞ f U)
     (hfield : ∀ k, IsGenuinelyNonlinearOn lam r k U ∨ IsLinearlyDegenerateOn lam r k U)
     {ū : Fin m → ℝ} (hū : ū ∈ U) :
-    ∃ V V', IsGlimmNeighbourhood f lam r U V V' ū ∧ ∃ δ > 0, ∃ μ₀ > 0,
-      (∃ Λ : ℝ, (∀ k, ∀ v ∈ V', |lam k v| ≤ Λ) ∧ μ₀ * Λ < 1) ∧
-      ∀ W, IsRiemannSolver f lam r V V' W → ∀ μ > μ₀, (∀ k, ∀ v ∈ V', μ * |lam k v| ≤ 1) →
+    ∃ V V', IsGlimmNeighbourhood f lam r U V V' ū ∧ ∃ δ > 0,
+      ∀ W, IsRiemannSolver f lam r V V' W → ∀ μ > 0, (∀ k, ∀ v ∈ V', μ * |lam k v| ≤ 1) →
       ∀ u₀ : ℝ → Fin m → ℝ, Integrable (fun x => u₀ x - ū) →
       eVariationOn u₀ univ ≤ ENNReal.ofReal δ → (∀ x, ‖u₀ x - ū‖ ≤ δ) →
       ∃ u : ℝ → ℝ → Fin m → ℝ, ∀ θ, IsEquidistributed θ → ∀ t, 0 ≤ t → ∀ R : ℝ,
@@ -602,16 +604,15 @@ theorem tendsto_glimmApprox_semigroup (hhyp : IsStrictlyHyperbolicOn f U lam r)
           (𝓝[>] 0) (𝓝 0) := by
   sorry
 
-/-- 7.4 **Riemann data.** With the threshold of §7.3, for states `u_L, u_R ∈ V` and every
+/-- 7.4 **Riemann data.** For states `u_L, u_R ∈ V` and every
 equidistributed sampling sequence, the Glimm approximations with datum `riemannData u_L u_R`
 converge in `L¹_loc` at every time `t > 0` to the Riemann fan `W(x/t)` chosen by the solver. -/
 theorem tendsto_glimmApprox_riemann (hhyp : IsStrictlyHyperbolicOn f U lam r)
     (hf : ContDiffOn ℝ ∞ f U)
     (hfield : ∀ k, IsGenuinelyNonlinearOn lam r k U ∨ IsLinearlyDegenerateOn lam r k U)
     {ū : Fin m → ℝ} (hū : ū ∈ U) :
-    ∃ V V', IsGlimmNeighbourhood f lam r U V V' ū ∧ ∃ μ₀ > 0,
-      (∃ Λ : ℝ, (∀ k, ∀ v ∈ V', |lam k v| ≤ Λ) ∧ μ₀ * Λ < 1) ∧
-      ∀ W, IsRiemannSolver f lam r V V' W → ∀ μ > μ₀, (∀ k, ∀ v ∈ V', μ * |lam k v| ≤ 1) →
+    ∃ V V', IsGlimmNeighbourhood f lam r U V V' ū ∧
+      ∀ W, IsRiemannSolver f lam r V V' W → ∀ μ > 0, (∀ k, ∀ v ∈ V', μ * |lam k v| ≤ 1) →
       ∀ uL ∈ V, ∀ uR ∈ V, ∀ θ, IsEquidistributed θ → ∀ t > 0, ∀ R : ℝ,
         Tendsto (fun h => ∫⁻ x in Icc (-R) R,
           ‖glimmApprox W h (μ * h) θ (riemannData uL uR) t x - W uL uR (x / t)‖ₑ)
@@ -781,6 +782,65 @@ theorem jinXin_dispersion_re_nonpos_iff {ε a b : ℝ} (hε : 0 < ε) (ha : 0 < 
         Complex.I * ((b * ξ : ℝ) : ℂ) = 0 → ν.re ≤ 0) ↔ b ^ 2 ≤ a := by
   sorry
 
+/-! ## §11.4: the damped p-system in `H²`, on the Sobolev norms of CompressibleEulerEquations -/
+
+section DampedPSystem
+
+local notation "𝔼" n:max => EuclideanSpace ℝ (Fin n)
+
+variable {n : ℕ}
+
+/-- Copied verbatim from the roadmap CompressibleEulerEquations, §4.1: weak derivatives `∂^α u`. -/
+def IsWeakDerivFamily (k : ℕ) (u : 𝔼 n → ℝ) (g : (Fin n → ℕ) → 𝔼 n → ℝ) : Prop :=
+  g 0 = u ∧ ∀ (α : Fin n → ℕ) (i : Fin n), ∑ j, α j < k →
+    TauCeti.HasWeakLineDerivOn volume ⊤ (g α) (g (α + Pi.single i 1))
+      (EuclideanSpace.single i 1)
+
+/-- Copied verbatim from the roadmap CompressibleEulerEquations, §4.1: the squared `Hᵏ` norm. -/
+noncomputable def sobolevNormSq (F : Set (𝔼 n)) (k : ℕ) (u : 𝔼 n → ℝ) : ℝ≥0∞ :=
+  ⨅ (g : (Fin n → ℕ) → 𝔼 n → ℝ) (_ : IsWeakDerivFamily k u g),
+    ∑ m ∈ Finset.range (k + 1), ∑ α ∈ Finset.Nat.antidiagonalTuple n m,
+      ∫⁻ x in F, ‖g α x‖ₑ ^ 2
+
+/-- Copied verbatim from the roadmap CompressibleEulerEquations, §4.1: `Hᵏ` norms into `ℝ^N`. -/
+noncomputable def sobolevNormSqVec {N : ℕ} (F : Set (𝔼 n)) (k : ℕ) (u : 𝔼 n → Fin N → ℝ) :
+    ℝ≥0∞ :=
+  ∑ j, sobolevNormSq F k (fun x => u x j)
+
+/-- Copied verbatim from the roadmap CompressibleEulerEquations, §4.1: `U − Ū ∈ C(I; Hᵏ)`. -/
+def IsContinuousIn {V : Type*} [AddCommGroup V] (ν : (𝔼 n → V) → ℝ≥0∞) (I : Set ℝ) (Ū : V)
+    (U : ℝ × 𝔼 n → V) : Prop :=
+  (∀ t ∈ I, ν (fun x => U (t, x) - Ū) < ⊤) ∧
+    ∀ t ∈ I, Tendsto (fun t' => ν (fun x => U (t', x) - U (t, x))) (𝓝[I] t) (𝓝 0)
+
+/-- 11.4 A **classical solution** `U = (v, u)` on `[0, ∞) × ℝ` of the damped p-system
+`v_t − u_x = 0`, `u_t + p(v)_x = −αu` with datum `U₀`: `C¹` up to `t = 0`, with `v > 0`. -/
+def IsDampedPSolution (p : ℝ → ℝ) (α : ℝ) (U₀ : 𝔼 1 → Fin 2 → ℝ) (U : ℝ × 𝔼 1 → Fin 2 → ℝ) :
+    Prop :=
+  ContDiffOn ℝ 1 U (Ici 0 ×ˢ univ) ∧ (∀ q ∈ Ici (0 : ℝ) ×ˢ (univ : Set (𝔼 1)), 0 < U q 0) ∧
+    (∀ x, U (0, x) = U₀ x) ∧ ∀ q ∈ Ici (0 : ℝ) ×ˢ (univ : Set (𝔼 1)),
+      fderivWithin ℝ U (Ici 0 ×ˢ univ) q (1, 0) 0 -
+          fderivWithin ℝ U (Ici 0 ×ˢ univ) q (0, EuclideanSpace.single 0 1) 1 = 0 ∧
+        fderivWithin ℝ U (Ici 0 ×ˢ univ) q (1, 0) 1 + deriv p (U q 0) *
+          fderivWithin ℝ U (Ici 0 ×ˢ univ) q (0, EuclideanSpace.single 0 1) 0 = -α * U q 1
+
+/-- 11.4 **Global smooth solutions near rest** (`α > 0`, `p′ < 0`): continuous data with
+`‖(v₀ − v̄, u₀)‖_{H²} ≤ δ` have a unique global classical solution in `C([0, ∞); H²)` with
+`∫₀^∞ ‖u(τ)‖²_{H²} dτ < ∞` (the bound on `v_x` is in the README only). -/
+theorem exists_global_dampedPSystem {p : ℝ → ℝ} (hp : ContDiffOn ℝ ∞ p (Ioi 0))
+    (hp' : ∀ v > 0, deriv p v < 0) {α : ℝ} (hα : 0 < α) {vbar : ℝ} (hvbar : 0 < vbar) :
+    ∃ δ > 0, ∀ U₀ : 𝔼 1 → Fin 2 → ℝ, Continuous U₀ →
+      sobolevNormSqVec univ 2 (fun x => U₀ x - ![vbar, 0]) ≤ ENNReal.ofReal δ ^ 2 →
+      ∃ U, IsDampedPSolution p α U₀ U ∧
+        IsContinuousIn (sobolevNormSqVec univ 2) (Ici 0) ![vbar, 0] U ∧
+        ∫⁻ t in Ioi 0, sobolevNormSq univ 2 (fun x => U (t, x) 1) < ⊤ ∧
+        ∀ U', IsDampedPSolution p α U₀ U' →
+          IsContinuousIn (sobolevNormSqVec univ 2) (Ici 0) ![vbar, 0] U' →
+            EqOn U' U (Ici 0 ×ˢ univ) := by
+  sorry
+
+end DampedPSystem
+
 end TauCetiRoadmap.HyperbolicSystemsOfConservationLaws
 
 end
@@ -818,3 +878,4 @@ end
 #check @ConvexOn
 #check @ConcaveOn
 #check @StrongConvexOn
+#check @TauCeti.HasWeakLineDerivOn

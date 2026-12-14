@@ -525,13 +525,14 @@ satisfy `∂_zh = ∂_zλ/(λ − μ)` and `∂_wk = ∂_wμ/(μ − λ)`, and p
   write `′` for `∂ₜ + λ∂ₓ`; then `z′ = (λ − μ)z_x`, so `∂_zλ z_x = h′` because `w′ = 0`, and
   `ρ = e^{h}w_x` satisfies `ρ′ = −e^{−h}∂_wλ ρ²`. Hence `(1/ρ)′ ≥ β`, and `1/ρ`, negative at
   `t = 0`, would reach `0` by the stated time (Lax 1964).
-- **Global existence.** If `w₀′ ≥ 0` and `z₀′ ≥ 0`, and
+- **Global existence.** If `λ` and `μ` are smooth on `O`, `w₀′ ≥ 0` and `z₀′ ≥ 0`, and
   `(w₀, z₀) − (w̄, z̄) ∈ H²` for a constant state `(w̄, z̄) ∈ R`, the solution of
   CompressibleEulerEquations §7.1 is global, with `‖w_x(t)‖_∞ ≤ e^{max_R h − min_R h}‖w₀′‖_∞` and
   the same for `z_x` with `k`. Route: `ρ ≥ 0` is nonincreasing along characteristics, so the
   gradient bound holds (`deriv_le_of_monotone`), and the continuation criterion of
   CompressibleEulerEquations §7.1 extends the solution to every time.
-- So classical solutions with such data exist for all time exactly when `w₀` and `z₀` are
+- So, for smooth `λ` and `μ`, classical solutions with such data exist for all time exactly when
+  `w₀` and `z₀` are
   nondecreasing.
 
 **Checks.**
@@ -579,7 +580,8 @@ term makes `α_k` infinite by time `C/ε`.
 ### 3.3 Linear degeneracy
 
 - **Systems of two equations with two linearly degenerate fields.** In
-  the setting of §3.1 with `∂_wλ = 0` and `∂_zμ = 0` on `O` instead of genuine nonlinearity, every
+  the setting of §3.1 with `λ` and `μ` smooth and `∂_wλ = 0` and `∂_zμ = 0` on `O` instead of
+  genuine nonlinearity, every
   datum in `(w̄, z̄) + H²` with values in `R` has a global classical solution, with
   `‖w_x(t)‖_∞ ≤ e^{max_R h − min_R h}‖w₀′‖_∞` and the same for `z_x`. Route: `e^{h}w_x` is constant
   along `1`-characteristics, which gives the gradient bound (`abs_deriv_le_of_linDeg`), and
@@ -1010,10 +1012,14 @@ large numbers and infinite product measures.
 
 ### 7.3 Convergence to the semigroup
 
-Let `S` and `D` be the semigroup and the domain of FiniteVolumeSchemesAndHyperbolicSystems §9.4,
-and `β_S > 0` the `β` of its uniqueness clause. This section fixes the mesh ratio with
-`β_S < τ/h ≤ 1/Λ`, which assumes `β_S < 1/Λ`: §9.4 states only `β_S > 0`.
+Let `S` and `D` be the semigroup and the domain of FiniteVolumeSchemesAndHyperbolicSystems §9.4.
 
+- **Uniqueness for every `β`.** For every `β > 0`, a weak solution with values in `U`, and in `D` at
+  positive times, Lax's condition at jumps and bounded variation along `β`-Lipschitz curves is the
+  trajectory of `S`: the uniqueness clause of FiniteVolumeSchemesAndHyperbolicSystems §9.4, which
+  that section states for one `β > 0`. Route: the proof of that clause run with the given `β`; bounded variation
+  along `β`-Lipschitz curves enters it only through the one-sided limits along such curves and the
+  smallness of the oscillation near each point, for which any `β > 0` suffices (Bressan, Chapter 9).
 - **Glimm limits are trajectories** (`tendsto_glimmApprox_semigroup`, whose Lean form states the
   convergence to one limit independent of `θ`, without naming `S`). There is `δ ≤ δ₀` such that
   for data `u₀` with `u₀ − ū` integrable, `TV(u₀) ≤ δ` and `|u₀ − ū| ≤ δ`, and for every
@@ -1021,8 +1027,8 @@ and `β_S > 0` the `β` of its uniqueness clause. This section fixes the mesh ra
   whole family; in particular the limit does not depend on `θ`. Route: for `δ` small, `u(t)` is a
   datum of FiniteVolumeSchemesAndHyperbolicSystems §9.3, hence in `D`, since `TV(u(t)) ≤ CTV(u₀)`
   and `∫ |u(t) − u₀| ≤ CTV(u₀)t` (§5.5); by §§6.1, 7.1 and 7.2 every limit is a weak solution with
-  Lax's condition at jumps and bounded variation along curves, with `β = β_S` (§7.2, since
-  `β_S < τ/h`), so it is the trajectory of `S` by the uniqueness clause of §9.4; compactness (§5.5)
+  Lax's condition at jumps and bounded variation along curves, with any `β < τ/h` (§7.2),
+  so it is the trajectory of `S` by the first bullet; compactness (§5.5)
   gives convergence of the whole family.
 - So for almost every `θ` (§6.2) the Glimm scheme converges to the semigroup.
 
@@ -1047,7 +1053,7 @@ HamiltonJacobiAndConservationLaws §6.4.
   FiniteVolumeSchemesAndHyperbolicSystems §8.5. Route: `riemannData u_L u_R` agrees on `[−L, L]`
   with the datum `R_L` equal to `ū` outside `[−L, L]`, which has small variation and `R_L − ū`
   integrable. For `t < L/(2Λ)`, `S_t R_L` is the function made of `W(x/t)` and the two Riemann fans
-  at `±L`, by the uniqueness clause of FiniteVolumeSchemesAndHyperbolicSystems §9.4, and by §7.3 the
+  at `±L`, by the first bullet of §7.3 (with any `β < 1/Λ`), and by §7.3 the
   approximations of `R_L` converge to it. By finite speed the approximations of
   `riemannData u_L u_R` and of `R_L` agree on `|x| ≤ L − (h/τ)t − 2h`; letting `L → ∞` gives the
   limit on every compact set.
@@ -1186,7 +1192,7 @@ there, with `u(t) → u₀` in `L¹_loc` as `t → 0⁺`.
 
 - **Local theory and scaling.** `u` is a viscous solution for `ε` exactly when `u(εt, εx)` is one
   for `ε = 1`, with the same total variation of each time slice. For `ε = 1` and bounded data with
-  bounded variation and values in a compact subset of `U`, there is a unique viscous solution on
+  bounded variation and values in a closed ball in `U`, there is a unique viscous solution on
   `[0, T)` for some `T > 0`, smooth for `t > 0`, with `TV(u(t)) ≤ 2TV(u₀)` on `[0, T)`. Route: the
   Duhamel formulation with the heat kernel (PDE §6.3; Tau Ceti `TauCeti.heatKernel`,
   `TauCeti.norm_heatKernel_convolution_le`) and the bound `∫ |∂ₓΓ_t| ≤ C t^{−1/2}` (PDE §6.5) for
@@ -1246,9 +1252,9 @@ Route: §9.2 and Tau Ceti's `BV` compactness, as in §5.5, give limits along sub
 Lipschitz estimates pass to the limit and identify the limit semigroup by its action on Riemann
 data, which is self-similar and determined by the viscous travelling waves; in conservation form the
 weak formulation passes to the limit, §1.3 gives admissibility, and the identification with `S`
-follows from the uniqueness clause of FiniteVolumeSchemesAndHyperbolicSystems §9.4 once the limits
-satisfy Lax's condition at jumps and have bounded variation along space-like curves (Bianchini and
-Bressan 2005).
+follows from the first bullet of §7.3 once the limits take values in `D` (as in the route of §7.3)
+and satisfy Lax's condition at jumps and have bounded variation along space-like curves
+(Bianchini and Bressan 2005).
 
 **Checks.**
 - Scalar laws: `S^v` is the entropy semigroup of HamiltonJacobiAndConservationLaws §6.4, as the
@@ -1258,13 +1264,13 @@ Bressan 2005).
   with `γ = 3`, `κ = 1/3` and the Riemann datum `(1, −1)`, `(1, 1)` there is no Riemann fan (§2.2),
   so no self-similar limit with states in `U`.
 
-*Needs:* §§1.3, 5.5, 9.2; FiniteVolumeSchemesAndHyperbolicSystems §9.4 and Layer 9; Tau Ceti
+*Needs:* §§1.3, 5.5, 7.3, 9.2; FiniteVolumeSchemesAndHyperbolicSystems §9.4 and Layer 9; Tau Ceti
 `TauCeti.exists_subseq_tendsto_setLIntegral_enorm_sub_of_totalVariationOn_le`;
 HamiltonJacobiAndConservationLaws §§6.3–6.4.
 
 ### Dependencies
 
-Layers 1 and 5; PDE §§6.3, 6.5; FiniteVolumeSchemesAndHyperbolicSystems §§8.2, 9.4 and
+Layers 1, 5 and 7; PDE §§6.3, 6.5; FiniteVolumeSchemesAndHyperbolicSystems §§8.2, 9.4 and
 Layer 9; HamiltonJacobiAndConservationLaws §§6.3–6.4; Tau Ceti's heat kernel and `BV` compactness.
 
 ## Layer 10: hyperbolic–parabolic systems
@@ -1539,7 +1545,8 @@ with `a > 0` and `ε > 0`; its frozen speeds are `±√a` and its equilibrium ma
 
 The system `v_t − u_x = 0`, `u_t + p(v)_x = −αu` with `α > 0` and `p′ < 0` on `(0, ∞)`.
 
-- **Global smooth solutions near rest.** For `v̄ > 0` there is
+- **Global smooth solutions near rest** (`exists_global_dampedPSystem`, for classical solutions
+  `IsDampedPSolution`). For `v̄ > 0` there is
   `δ > 0` such that data with `‖(v₀ − v̄, u₀)‖_{H²} ≤ δ` have a unique global solution with
   `(v − v̄, u) ∈ C([0, ∞); H²)` and `∫₀^∞ (‖u(τ)‖²_{H²} + ‖v_x(τ)‖²_{H¹}) dτ < ∞`. Route: §11.1 with
   `n = 1`, `s = 2`: (Q) with `q = −αu`; (E) with `η = u²/2 + P(v)`, since
@@ -1553,12 +1560,12 @@ The system `v_t − u_x = 0`, `u_t + p(v)_x = −αu` with `α > 0` and `p′ < 
 - Negative control (damping): with `α = 0` the system is the p-system, and §3.1 gives blow-up from
   compressive small data.
 
-*Needs:* §§2.1, 3.1, 11.1.
+*Needs:* §§2.1, 3.1, 11.1; CompressibleEulerEquations §4.1; Tau Ceti `TauCeti.HasWeakLineDerivOn`.
 
 ### Dependencies
 
-Layers 1, 2, 3 and 10; CompressibleEulerEquations §7.1; HamiltonJacobiAndConservationLaws §§6.1–6.2;
-Tau Ceti's `BV` compactness.
+Layers 1, 2, 3 and 10; CompressibleEulerEquations §§4.1, 7.1; HamiltonJacobiAndConservationLaws
+§§6.1–6.2; Tau Ceti's `BV` compactness and weak line derivatives.
 
 ## Downstream consumers
 
@@ -1691,12 +1698,14 @@ named below.
 
 ### From TauCetiRoadmap.CompressibleEulerEquations
 
-`Suggested.lean` does not import it.
+`Suggested.lean` does not import it; it restates verbatim the Sobolev definitions of §4.1 named
+below.
 
 - §1.2: the barotropic Euler system in conservative form, consumed in §§1.1, 10.1.
 - §1.3: the full Euler system, consumed in §10.4.
 - §2.1: `QuasilinearSystem` and the symmetrisation bullet, consumed in §1.2.
-- §4.1: the spaces `Hᵏ_Λ`, with `Λ = 0` for `Hᵏ(ℝⁿ)`, consumed in the Conventions and §10.3.
+- §4.1: the spaces `Hᵏ_Λ`, with `Λ = 0` for `Hᵏ(ℝⁿ)`, and `IsWeakDerivFamily`, `sobolevNormSq`,
+  `sobolevNormSqVec`, `IsContinuousIn`, consumed in the Conventions and §§10.3, 11.4.
 - §4.3: Moser estimates, consumed in §10.3.
 - §7.1: `QuasilinearSystem.localWellPosedness` and the continuation criterion
   `QuasilinearSystem.exists_extension_of_lintegral_lt_top`, consumed in §§3.1–3.3, 10.3, 11.1.
@@ -1720,6 +1729,7 @@ At the pinned revision `f98bd9c`; `Suggested.lean` imports the modules named bel
   `TauCeti.lintegral_enorm_comp_add_sub_le_mul_totalVariationOn`
   (`TauCeti/Analysis/BoundedVariation/`): the first consumed in §§5.5, 9.3, 11.3, the second in
   §5.5.
+- `TauCeti.HasWeakLineDerivOn` (`TauCeti/Analysis/Sobolev/WeakDeriv/Basic.lean`), consumed in §11.4.
 - `TauCeti.heatKernel` and `TauCeti.norm_heatKernel_convolution_le`
   (`TauCeti/Analysis/PDE/HeatKernel/`), consumed in §9.1.
 
