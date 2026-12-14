@@ -1430,7 +1430,8 @@ subdirect-product engine. Recover H_sc from N=Z(G) and H_det from N=SLₙ.
   bijection is a semidirect-product comparison, not a direct-product group map.
 
 *Needs:* §§6A.1, 6A.2; native Goursat kernels and the preceding subgroup maps; conjugation,
-subgroup subtypes and quotient operations. Connectedness uses the explicit
+subgroup subtypes and quotient operations; for regularity of the coordinate maps,
+ReductiveGroups Layers 0–3. Connectedness uses the explicit
 homeomorphisms and connectedness of G, proved in §6A.2 from matrix paths.
 Consume native GeneralLinearGroup.center_eq_range_scalar and the
 SpecialLinearGroup.toGLKerEquiv determinant-kernel dictionary. Use native
