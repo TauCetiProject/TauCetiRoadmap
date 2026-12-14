@@ -1068,6 +1068,8 @@ Develop sphere area/energy, weak conformality, branched minimal spheres and
 the bubble-compactness analysis needed for the least nontrivial sphere-area
 theorem. If `π₂(M)` is nonzero and `M` is closed, prove a positive least area
 among all non-nullhomotopic sphere maps, attained by a branched minimal sphere.
+Branch points and branched minimal spheres are those of MinimalSurfaces §6.3b: a
+branched minimal sphere is a branched minimal immersion of the Riemann sphere.
 The minimization ranges over all nontrivial classes. Build the
 Sobolev compactness, harmonic replacement, removable-singularity and energy
 quantization arguments from the cited PDE/GMT and Riemannian area suppliers.
@@ -1089,7 +1091,8 @@ Lemmas 18.10 and 18.11.
 - On a closed manifold with π₂=0 the nontrivial-class minimization has no competitors.
 - In dimension three the Gauss–Bonnet term in the sphere inequality is −4π.
 
-*Needs:* 9.2–9.3; PDE harmonic-map compactness; RiemannianGeometry area variation.
+*Needs:* 9.2–9.3; PDE harmonic-map compactness; RiemannianGeometry area variation;
+MinimalSurfaces §6.3b (branched minimal immersions of Riemann surfaces).
 
 ### 9.6. Family and homotopy-class width
 
@@ -1692,6 +1695,7 @@ statements and does not supply their proofs.
 | [DifferentialGeometry](../DifferentialGeometry/README.md), Layers 0–3, 5–10, 12 | Tensor/form calculus, orientations, smooth flows, Sard, integration/Stokes, metric density and scalar operators | Ricci-flow and moving-curve specializations |
 | [HopfRinow](../../Completed/HopfRinow/README.md), Layers 0–4 | Levi-Civita connection, geodesic flow, normal balls, length and metric completeness | Time-dependent comparisons, reduced paths, complete pointed flow limits |
 | [RiemannianGeometry](../RiemannianGeometry/README.md), R1–R5a and R7.0 | Tensor/curvature conventions, variations, Jacobi fields, comparison geometry, model metrics, immersion area calculus and scalar Bochner identity | Ricci-surgery estimates, branched sphere/filling analysis and curve shortening in a moving ambient three-manifold |
+| [MinimalSurfaces](../RiemannianGeometry/MinimalSurfaces/README.md), §6.3b | Branched minimal immersions of Riemann surfaces and their branch points | Least-area branched minimal spheres, their bubbling analysis and area variation |
 | [PDE](../PDE/README.md), Lanes A, C–F; [ComplexKahlerGeometry](../ComplexKahlerGeometry/README.md), K5a | Sobolev/weak compactness, elliptic/parabolic regularity, scalar maximum principles and real compact-bundle Sobolev/elliptic theory | The noncompact cap construction and moving-curve nonlinear problems, with their extra localization/compactness estimates |
 | [RicciFlow](../RicciFlow/README.md), Layers 1–5 (R1–R5) | Metric variation, compact-bundle parabolic theory, DeTurck, compact-flow existence/uniqueness/continuation, global Shi estimates and curvature evolution/maximum principles on closed manifolds | Localized Shi estimates and their complete noncompact applications in Layer 2, Hamilton–Ivey and differential Harnack specializations, pointed compactness, reduced geometry, ancient solutions and all surgery/extinction targets above |
 
