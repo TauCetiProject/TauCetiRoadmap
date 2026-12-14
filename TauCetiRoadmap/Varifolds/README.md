@@ -607,11 +607,11 @@ compact sets, the varifold of f is
 
 No properness of f is assumed, so 3.1's push-forward need not be defined. Prove:
 
-- x ↦ (f(x), P_{df_x(T_xΣ)}) is continuous (1.1's image-plane continuity, in local frames of TΣ),
+- `x ↦ (f(x), P_{df_x(T_xΣ)})` is continuous (1.1's image-plane continuity, in local frames of TΣ),
   so V_f is a Borel measure on G_k(E) with ‖V_f‖ = A_f; it is finite on compact sets, and so a
   k-varifold on E, exactly when A_f is.
-- V_{f∘φ} = V_f and A_{f∘φ} = A_f for every C¹ diffeomorphism φ of a k-manifold onto Σ, since φ is
-  an isometry from g_{f∘φ} to g_f.
+- `V_{f∘φ} = V_f` and `A_{f∘φ} = A_f` for every C¹ diffeomorphism φ of a k-manifold onto Σ, since φ is
+  an isometry from `g_{f∘φ}` to g_f.
 - If f is a C¹ embedding (a homeomorphism onto its image) and Hᵏ⌞f(Σ) is locally finite, then
   A_f = Hᵏ⌞f(Σ) and V_f = [f(Σ)] (2.3: f is an isometry of (Σ, g_f) onto f(Σ) with its induced
   metric).
@@ -1255,7 +1255,7 @@ Let μ be a Borel measure on E, read in dimension k. Its upper density at infini
 
 and its density at infinity Θ^k(μ, ∞) is the limit, when it exists; both are taken about a point
 x₀ ∈ E and do not depend on it (first bullet). μ has Euclidean volume growth when
-Θ^{*k}(μ, ∞) < ∞. A k-varifold V on E has Euclidean volume growth when ‖V‖ has, and a C¹ immersion
+`Θ^{*k}(μ, ∞) < ∞`. A k-varifold V on E has Euclidean volume growth when ‖V‖ has, and a C¹ immersion
 f of a k-manifold into E when its area measure A_f (3.2a) has, so that the area of an immersed
 submanifold is counted with multiplicity and measured in ambient balls. The condition bounds the
 density ratios of the Conventions at large radii from above. It is not the lower bound
@@ -1263,7 +1263,7 @@ vol B_r(p) ≥ c r^k on the geodesic balls of a Riemannian manifold, for which t
 (Checks). Prove:
 
 - Independence of the centre: `B_R(x₁) ⊆ B_{R+|x₁−x₀|}(x₀)` and `(R + |x₁ − x₀|)^k / R^k → 1`, so
-  Θ^{*k}(μ, ∞), and the existence and value of Θ^k(μ, ∞), are the same about every point.
+  `Θ^{*k}(μ, ∞)`, and the existence and value of Θ^k(μ, ∞), are the same about every point.
 - If μ has Euclidean volume growth, μ is finite on bounded sets. For x₀ ∈ E there is Λ < ∞ with
   μ(B_R(x₀)) ≤ ΛR^k for every R > 0 exactly when μ has Euclidean volume growth and the upper
   density `Θ^{*k}(μ, x₀)` of the Conventions is finite; every such Λ is at least
@@ -1296,7 +1296,7 @@ vol B_r(p) ≥ c r^k on the geodesic balls of a Riemannian manifold, for which t
   area 4π√(R² − 1) < 4πR ≤ 4πR²: [Z] has Euclidean volume growth (k = 2), with Θ²(‖[Z]‖, ∞) = 0.
   Its intrinsic geodesic ball of radius r about p lies in the band {|x₃ − p₃| < r}, of area 4πr, so
   the intrinsic bound vol B_r(p) ≥ c r² fails as r → ∞: the two notions differ.
-- In ℝ² with k = 1 let V = v(L, 1) + δ_{(0,P)}, L the x-axis and P a line. About x₀ = (1, 0),
+- In ℝ² with k = 1 let `V = v(L, 1) + δ_{(0,P)}`, L the x-axis and P a line. About x₀ = (1, 0),
   ‖V‖(B_R(x₀)) = 2R for R ≤ 1 and 2R + 1 for R > 1, at most 3R for every R > 0, and Θ¹(‖V‖, ∞) = 1.
   About 0, ‖V‖(B_R(0)) = 2R + 1, and no Λ gives 2R + 1 ≤ ΛR for all R > 0, since
   `Θ^{*1}(‖V‖, 0) = ∞`: a bound for all radii depends on the centre, Euclidean volume growth does
@@ -1308,11 +1308,11 @@ Let μ be a Borel measure on E, read in dimension k. For x₀ ∈ E and t₀ > 0
 
 `F_{x₀,t₀}(μ) = (4πt₀)^{−k/2} ∫_E exp(−|x − x₀|²/(4t₀)) dμ(x) ∈ [0, ∞]`,
 
-and F = F_{0,1}. For a k-varifold V on E, F_{x₀,t₀}(V) = F_{x₀,t₀}(‖V‖); for a C¹ immersion f of a
-k-manifold into E, F_{x₀,t₀}(f) = F_{x₀,t₀}(A_f) (3.2a), multiplicity counted; for a C¹ embedded
-k-submanifold Σ ⊆ E, F_{x₀,t₀}(Σ) = F_{x₀,t₀}(Hᵏ⌞Σ), in particular for hypersurfaces, k = N − 1. The
+and `F = F_{0,1}`. For a k-varifold V on E, `F_{x₀,t₀}(V) = F_{x₀,t₀}(‖V‖)`; for a C¹ immersion f of a
+k-manifold into E, `F_{x₀,t₀}(f) = F_{x₀,t₀}(A_f)` (3.2a), multiplicity counted; for a C¹ embedded
+k-submanifold Σ ⊆ E, `F_{x₀,t₀}(Σ) = F_{x₀,t₀}(Hᵏ⌞Σ)`, in particular for hypersurfaces, k = N − 1. The
 normalising factor uses the dimension k of μ, not N, so that every k-plane through x₀ has Gaussian
-area 1 (Checks). For hypersurfaces, F_{x₀,t₀}(Σ) is the codimension-one weighted measure
+area 1 (Checks). For hypersurfaces, `F_{x₀,t₀}(Σ)` is the codimension-one weighted measure
 `∫_Σ e^{−W} dH^{N−1}` of GaussianIsoperimetryAndClusters (Conventions, with n = N there) for the
 weight `W(x) = |x − x₀|²/(4t₀) + ((N − 1)/2) log(4πt₀)`. The cut-off ratio Θ_χ(y, T; τ) of a curve
 flow in RiemannianGeometry R4.9.6b is, for the Euclidean metric of ℝ², `F_{y,τ}(χ_y H¹⌞C_{T−τ})` with
@@ -1324,10 +1324,10 @@ k = 1. Prove:
   layer-cake formula `MeasureTheory.lintegral_eq_lintegral_meas_lt`, which assumes no finiteness of
   μ, applied to x ↦ `e^{−|x−x₀|²/(4t₀)}`: for 0 < s < 1 the set where it exceeds s is the ball
   B_r(x₀) with `s = e^{−r²/(4t₀)}`, for s ≥ 1 it is empty, and this substitution of r for s gives
-  the formula). Hence F_{x₀,t₀} is monotone in μ, and if
-  μ(B_r(x₀)) ≤ Λr^k for every r > 0, then F_{x₀,t₀}(μ) ≤ Λ/ω_k for every t₀ > 0, with equality for
+  the formula). Hence `F_{x₀,t₀}` is monotone in μ, and if
+  μ(B_r(x₀)) ≤ Λr^k for every r > 0, then `F_{x₀,t₀}(μ) ≤ Λ/ω_k` for every t₀ > 0, with equality for
   Λ = ω_k and μ = Hᵏ⌞P, P a k-plane through x₀.
-- If μ has Euclidean volume growth (6.3a), F_{x₀,t₀}(μ) is finite for all x₀ and t₀, tends to
+- If μ has Euclidean volume growth (6.3a), `F_{x₀,t₀}(μ)` is finite for all x₀ and t₀, tends to
   Θ^k(μ, ∞) as t₀ → ∞ when that limit exists, and tends to Θ^k(μ, x₀) as t₀ ↓ 0 when that density
   exists and is finite (dominated convergence in the radial form, after the substitution r = √t₀ u).
 
@@ -1344,14 +1344,14 @@ its dimension n.)
   k < N.
 - For the circle C_R of radius R about 0 in ℝ² (k = 1),
   `F_{0,t₀}(C_R) = (4πt₀)^{−1/2} · 2πR · e^{−R²/(4t₀)} = √π (R/√t₀) e^{−R²/(4t₀)}`, a function of
-  R/√t₀ as the scaling law says. F(C_R) = √π R e^{−R²/4} is largest at R = √2, where it equals
+  R/√t₀ as the scaling law says. `F(C_R) = √π R e^{−R²/4}` is largest at R = √2, where it equals
   √(2π/e) ≈ 1.520.
 - For the catenoid 𝒞 of 6.3a, ‖[𝒞]‖(B_r(0)) < 2πr² for every r > 0 (it is 0 for r ≤ 1), so the
-  radial form gives F_{0,t₀}([𝒞]) < 2 for every t₀ > 0; F_{0,t₀}([𝒞]) tends to Θ²(‖[𝒞]‖, ∞) = 2 as
+  radial form gives `F_{0,t₀}([𝒞]) < 2` for every t₀ > 0; `F_{0,t₀}([𝒞])` tends to Θ²(‖[𝒞]‖, ∞) = 2 as
   t₀ → ∞ and to Θ²(‖[𝒞]‖, 0) = 0 as t₀ ↓ 0.
 - GaussianIsoperimetryAndClusters' Gaussian codimension-one measure `(2π)^{−N/2} e^{−|x|²/2} H^{N−1}`
   gives a hypersurface Σ the mass `(2π)^{−1/2} F_{0,1/2}(Σ)`. For a hyperplane through 0 this is
-  (2π)^{−1/2} ≈ 0.399, the standard normal density φ(0), which is the Gaussian perimeter there of a
+  `(2π)^{−1/2}` ≈ 0.399, the standard normal density φ(0), which is the Gaussian perimeter there of a
   half-space bounded by the hyperplane.
 
 ### 6.4 The constancy theorem
@@ -1887,27 +1887,27 @@ metrics converging to g_x gives integrality of C; 6.3 gives the density bound.
 ### 8.3 Blow-down limits and tangent cones at infinity
 
 Let V be a varifold on E (W = E with the flat metric). For R > 0 write `V_{0,R} = (η_{0,R})_#V`
-(3.2), where η_{0,R}(y) = y/R, so that `‖V_{0,R}‖(A) = R^{−k}‖V‖(RA)`: the push-forward carries the
+(3.2), where `η_{0,R}(y) = y/R`, so that `‖V_{0,R}‖(A) = R^{−k}‖V‖(RA)`: the push-forward carries the
 Jacobian and no further normalisation of mass is applied. A blow-down limit of V is a varifold C
-on E with V_{0,R_j} → C (1.4) along some sequence R_j → ∞, and VarTan(V, ∞) is the set of
+on E with `V_{0,R_j} → C` (1.4) along some sequence R_j → ∞, and VarTan(V, ∞) is the set of
 blow-down limits of V. A tangent cone of V at infinity is a blow-down limit C with
 `(η_{0,λ})_#C = C` for every λ > 0. Blow-down limits and tangent cones at infinity of currents
 are GeometricCurrents G4j, as tangent currents and tangent cones of currents are
 GeometricCurrents G4i; this section states them for varifolds only. Prove:
 
-- Independence of the centre: replacing η_{0,R} by η_{x₀,R}, for any x₀ ∈ E, gives the same set
+- Independence of the centre: replacing `η_{0,R}` by `η_{x₀,R}`, for any x₀ ∈ E, gives the same set
   VarTan(V, ∞). Here `η_{x₀,R} = η_{0,R} − x₀/R`, a translation is an isometry (3.1), and translating
   a convergent sequence, whose masses are locally bounded (1.4), by vectors tending to 0 does not
   change its limit, test functions being uniformly continuous.
 - Rescaling: `(η_{0,λ})_#C ∈ VarTan(V, ∞)` for C ∈ VarTan(V, ∞) and λ > 0, because
-  `(V_{0,R})_{0,λ} = V_{0,λR}` and V ↦ V_{0,λ} is continuous (3.2).
+  `(V_{0,R})_{0,λ} = V_{0,λR}` and `V ↦ V_{0,λ}` is continuous (3.2).
 - Existence: if V has Euclidean volume growth (6.3a), then for every ρ > 0,
   `‖V_{0,R}‖(B_ρ(0)) = R^{−k}‖V‖(B_{Rρ}(0))` has lim sup at most `Θ^{*k}(‖V‖, ∞) ω_k ρ^k` as R → ∞, so
-  every sequence R_j → ∞ has a subsequence along which V_{0,R_j} converges (1.4); VarTan(V, ∞) is
+  every sequence R_j → ∞ has a subsequence along which `V_{0,R_j}` converges (1.4); VarTan(V, ∞) is
   nonempty, and every C ∈ VarTan(V, ∞) has `‖C‖(B_ρ(0)) ≤ Θ^{*k}(‖V‖, ∞) ω_k ρ^k` for every ρ > 0.
 - Only the behaviour at infinity counts: VarTan(V, ∞) = VarTan(V⌞(E ∖ B), ∞) for every bounded Borel
   set B, because `(V⌞B)_{0,R}` has mass `R^{−k}‖V‖(B) → 0` (k ≥ 1). By the same computation
-  V_{0,R} has mass `R^{−k}𝐌(V)`, so VarTan(V, ∞) = {0} when 𝐌(V) < ∞.
+  `V_{0,R}` has mass `R^{−k}𝐌(V)`, so VarTan(V, ∞) = {0} when 𝐌(V) < ∞.
 - If `(η_{0,λ})_#V = V` for every λ > 0, then VarTan(V, ∞) = {V}, and V is its own tangent cone at
   infinity.
 
@@ -1930,10 +1930,10 @@ tangent cones at ∞ are integral varifolds invariant under every dilation.)
 - A blow-down limit need not be a cone. In ℝ² (k = 1) let `V = Σ_{j≥1} v(S_{4^{j²}}, 1)`, S_r the
   circle of radius r about 0. Then `‖V‖(B_R(0)) ≤ 2π · (4/3) R` (the largest circle inside B_R(0)
   carries at least three quarters of the sum), so V has Euclidean volume growth. Along
-  R_j = 4^{j²}, `V_{0,R_j} = Σ_i v(S_{4^{i²−j²}}, 1)`: the circles with i < j have total mass at most
+  `R_j = 4^{j²}`, `V_{0,R_j} = Σ_i v(S_{4^{i²−j²}}, 1)`: the circles with i < j have total mass at most
   `2π Σ_{m≥2j−1} 4^{−m} → 0`, and those with i > j leave every compact set, so the unit circle
   v(S_1, 1) is a blow-down limit, and by the rescaling bullet so is every v(S_r, 1). Along
-  R_j = 4^{j²+j} the limit is 0.
+  `R_j = 4^{j²+j}` the limit is 0.
 
 ### Examples
 
@@ -1984,7 +1984,7 @@ Layer 3.1, Layer 4.1, Layer 6.4.
 ### 9.1a Flat singular points
 
 Let V be a varifold on W ⊆ M, r ∈ {1, 2, …} ∪ {∞}, and x ∈ sing^r V a point at which 7.2's
-hypotheses hold: Θ^k(‖V‖, x) exists and is finite, and ρ^{1−k}‖δV‖(B_ρ(x)) → 0 as ρ ↓ 0; by 8.2
+hypotheses hold: Θ^k(‖V‖, x) exists and is finite, and `ρ^{1−k}‖δV‖(B_ρ(x)) → 0` as ρ ↓ 0; by 8.2
 they hold at every point when V is integral and stationary in W. Then x is a C^r-flat singular
 point of V when some C ∈ VarTan(V, x) (7.2) equals θ v(P, 1) for a k-plane P ⊆ T_xM and a constant
 θ > 0. Sing_f^r V denotes the set of C^r-flat singular points; for a stationary integral varifold
@@ -1999,7 +1999,7 @@ Prove:
   so θ is the same for every plane in VarTan(V, x), while P may depend on C.
 - If V is integral, every C ∈ VarTan(V, x) is integral (8.2), and v(P, θ) is integral only for
   integer θ, so θ = Θ^k(‖V‖, x) is a positive integer Q.
-- `Sing_f^r V ⊆ Sing_f^{r'} V` for r ≤ r', because sing^r V ⊆ sing^{r'} V (9.1).
+- `Sing_f^r V ⊆ Sing_f^{r'} V` for r ≤ r', because `sing^r V ⊆ sing^{r'} V` (9.1).
 
 (Wickramasekera2014, Section 1, p. 5, for stationary integral varifolds, where a tangent plane of
 multiplicity one gives a regular point by Allard's theorem and one of higher multiplicity need not;
@@ -2019,20 +2019,20 @@ singularity.)
   ℝ⁴ ∖ {0}, and V is stationary in ℝ⁴ ∖ {0} (5.1); its
   area element is (4|s|² + 9|s|⁴) times Lebesgue measure in s, so ‖V‖(B_ρ(0)) = 2πρ²(1 + O(ρ)), a
   cut-off at 0 changes δV(X) by O(ρ) (4.1), and V is stationary in ℝ⁴ with Θ²(‖V‖, 0) = 2. Over
-  each z ≠ 0, Γ has the two points (z, w) with w² = z³, both with |w| = |z|^{3/2} = o(|z|). A C¹
+  each z ≠ 0, Γ has the two points (z, w) with w² = z³, both with `|w| = |z|^{3/2} = o(|z|)`. A C¹
   embedded surface equal to Γ near 0 would have tangent plane {w = 0} there and be a graph over it,
   which Γ is not; so 0 ∈ sing^r V for every r. Moreover `λ⁻¹Γ = {w² = λz³}`, so
   `V_{0,λ} → v({w = 0}, 2)` as λ ↓ 0: 0 is a flat singular point with Q = 2 for every r, a branch
   point.
 - For the graph Σ of `t ↦ |t|^{3/2}` over (−1, 1) and V = v(Σ, 1) on W = (−1, 1) × ℝ, the unit
-  tangent is continuous and the curvature is at most (3/4)|t|^{−1/2}, so ‖δV‖(B_ρ(0)) ≤ 3ρ^{1/2} → 0
+  tangent is continuous and the curvature is at most `(3/4)|t|^{−1/2}`, so `‖δV‖(B_ρ(0)) ≤ 3ρ^{1/2} → 0`
   (k = 1), Θ¹(‖V‖, 0) = 1 and VarTan(V, 0) = {v(ℝ × {0}, 1)}. Since 0 ∈ reg¹ V ∖ reg² V (9.1), 0 is
   a C²-flat singular point and not a C¹-flat one: the class r is part of the notion.
 
 ### 9.1b Height excess
 
 Let V be a varifold on W ⊆ M, Π ⊆ M a nonempty closed set (a plane, the support of a cone, a
-smooth hypersurface), a ∈ W and r > 0, and write d_g(x, Π) = inf_{p∈Π} d_g(x, p). The height
+smooth hypersurface), a ∈ W and r > 0, and write `d_g(x, Π) = inf_{p∈Π} d_g(x, p)`. The height
 excess of V relative to Π in B_r(a) is
 
 `ℰ_h(V, Π, a, r) = r^{−k−2} ∫_{B_r(a) ∩ W} d_g(x, Π)² d‖V‖(x) ∈ [0, ∞]`,
@@ -2046,15 +2046,15 @@ one-sided: it measures how far V lies from Π, not how far Π lies from V. In E,
 
 with ‖V‖ read as a measure on E carried by W (1.3). The plane Π₀ fixes the region of integration
 and Π the comparison set; for Π = Π₀ the integrand is `|P_{(Π₀−a)^⊥}(x − a)|²`, and this case is
-written ℰ_h^{cyl}(V, Π₀, a, r) = ℰ_h^{cyl}(V, Π₀, Π₀, a, r). Prove:
+written `ℰ_h^{cyl}(V, Π₀, a, r) = ℰ_h^{cyl}(V, Π₀, Π₀, a, r)`. Prove:
 
 - ℰ_h(V, Π, a, r) = 0 exactly when ‖V‖((B_r(a) ∩ W) ∖ Π) = 0, since d_g(·, Π) is continuous and
   positive off the closed set Π.
 - Π ⊆ Π' gives ℰ_h(V, Π', a, r) ≤ ℰ_h(V, Π, a, r); the unnormalised form is non-decreasing in r;
-  in E, B_r(a) ⊆ C_r(a, Π₀) for a ∈ Π₀ ∩ W, so ℰ_h(V, Π, a, r) ≤ ℰ_h^{cyl}(V, Π, Π₀, a, r).
+  in E, B_r(a) ⊆ C_r(a, Π₀) for a ∈ Π₀ ∩ W, so `ℰ_h(V, Π, a, r) ≤ ℰ_h^{cyl}(V, Π, Π₀, a, r)`.
 - Dilations in E: `ℰ_h(V_{x,λ}, η_{x,λ}(Π), η_{x,λ}(a), r/λ) = ℰ_h(V, Π, a, r)` for x ∈ E and λ > 0,
-  and the same for ℰ_h^{cyl}, with η_{x,λ}(Π₀) in place of Π₀: the weight scales by λ^{−k} (3.2)
-  and squared distances by λ^{−2}.
+  and the same for `ℰ_h^{cyl}`, with `η_{x,λ}(Π₀)` in place of Π₀: the weight scales by `λ^{−k}` (3.2)
+  and squared distances by `λ^{−2}`.
 
 (Simon1983, Lemma 22.2, p. 112, which bounds the tilt-excess at radius ρ/2 by `ℰ_h(V, ξ + T, ξ, ρ)`
 for a k-plane T and a mean-curvature term; EdelenSpolaor2023, Section 2.1, p. 6, and Theorem 3.1,
@@ -2066,14 +2066,14 @@ is the square root of the unnormalised cylinder version with r = 1, a = 0 and Π
 **Checks.**
 
 - In E let Π be a k-plane through 0, e a unit vector orthogonal to it, 0 < h < r and
-  V = v(Π + he, 1), a = 0. Then (Π + he) ∩ B_r(0) is a k-disc of radius (r² − h²)^{1/2} at distance
+  V = v(Π + he, 1), a = 0. Then (Π + he) ∩ B_r(0) is a k-disc of radius `(r² − h²)^{1/2}` at distance
   h from Π, so `ℰ_h = r^{−k−2} h² ω_k (r² − h²)^{k/2}`, while `ℰ_h^{cyl} = ω_k h²/r²`, the whole disc
   of radius r lying in the cylinder; both are unchanged under (h, r) ↦ (h/λ, r/λ), as the dilation
   law says.
 - In ℝ² (k = 1) let V = v(ℓ_α, 1) for the line ℓ_α of the Conventions, Π = ℓ_0 and a = 0. The point
   t(cos α, sin α) is at distance |t sin α| from ℓ_0, so
   `ℰ_h = r^{−3} ∫_{−r}^{r} t² sin²α dt = (2/3) sin²α` for every r, while
-  `ℰ_h^{cyl} = (2/3) sin²α / |cos α|³` for cos α ≠ 0 and ℰ_h^{cyl} = ∞ for α = π/2: the region of
+  `ℰ_h^{cyl} = (2/3) sin²α / |cos α|³` for cos α ≠ 0 and `ℰ_h^{cyl} = ∞` for α = π/2: the region of
   integration is part of the notion.
 - With the same V, a = 0 and Π₀ = ℓ_0, but the comparison set Π = ℓ_0 ∪ `ℓ_{π/2}`, the point
   t(cos α, sin α) is at distance |t| min(|sin α|, |cos α|) from Π, so
@@ -2239,7 +2239,7 @@ Owned here:
   ones; the intrinsic versus ambient comparison for an embedded submanifold M ⊆ ℝ^L;
 - monotonicity (Euclidean and Riemannian), densities, their measurability and upper
   semicontinuity, Euclidean volume growth and the density at infinity of measures on E (6.3a), the
-  Gaussian area F_{x₀,t₀} of a measure on E read in dimension k (6.3b), the constancy theorem and
+  Gaussian area `F_{x₀,t₀}` of a measure on E read in dimension k (6.3b), the constancy theorem and
   the convex hull property of varifolds stationary off a compact set (6.5);
 - the semicontinuity of lower density bounds, Allard's rectifiability theorem, the compactness
   theorems for rectifiable and integral varifolds and Allard's multiplicity lemma, all for
@@ -2283,11 +2283,11 @@ Owned elsewhere and cited:
   volume variation of smooth immersions: RiemannianGeometry R5a and R5a.2. The Hessian comparison
   for the distance function: RiemannianGeometry R4, item 1. Smooth second variation and stability:
   RiemannianGeometry R5b (not used here).
-- The codimension-one weighted measure e^{−W}·H^{N−1} of a C¹ weight W, and the Gaussian
+- The codimension-one weighted measure `e^{−W}·H^{N−1}` of a C¹ weight W, and the Gaussian
   codimension-one measure: GaussianIsoperimetryAndClusters (Conventions); the Gaussian area of a
   hypersurface (6.3b) is its case `W(x) = |x − x₀|²/(4t₀) + ((N − 1)/2) log(4πt₀)`. The cut-off
   Gaussian ratio Θ_χ of a curve flow on a surface: RiemannianGeometry R4.9.6b, which for the
-  Euclidean metric of ℝ² is 6.3b's Gaussian area of χ_y H¹⌞C_{T−τ}. Neither states the Gaussian
+  Euclidean metric of ℝ² is 6.3b's Gaussian area of `χ_y H¹⌞C_{T−τ}`. Neither states the Gaussian
   area of a general measure on E read in dimension k, which is 6.3b's.
 - The Riemannian distance, the exponential map, normal balls and the Gauss lemma: HopfRinow
   (Completed), Layers 0–2, formalised in Tau Ceti as the exponential map and logarithm
@@ -2373,11 +2373,11 @@ here only as tests of the definitions.
   points every neighbourhood of which has positive measure), used for spt‖V‖.
 - Gaussian integrals: `GaussianFourier.integral_rexp_neg_mul_sq_norm`
   (`Mathlib/Analysis/SpecialFunctions/Gaussian/FourierTransform.lean`: for b > 0 and a
-  finite-dimensional real inner product space V, ∫ exp(−b‖v‖²) dv = (π/b)^{dim V/2}), used for the
+  finite-dimensional real inner product space V, `∫ exp(−b‖v‖²) dv = (π/b)^{dim V/2}`), used for the
   normalisation of the Gaussian area (6.3b).
 - Layer-cake formula: `MeasureTheory.lintegral_eq_lintegral_meas_lt`
   (`Mathlib/MeasureTheory/Integral/Layercake.lean`: for any measure μ and a real function f that is
-  μ-a.e. nonnegative and a.e. measurable, ∫⁻ ofReal(f) dμ = ∫⁻_{t>0} μ{f > t} dt; no finiteness of
+  μ-a.e. nonnegative and a.e. measurable, `∫⁻ ofReal(f) dμ = ∫⁻_{t>0} μ{f > t} dt`; no finiteness of
   μ is assumed), used for the radial form of the Gaussian area (6.3b).
 
 ### From Tau Ceti
