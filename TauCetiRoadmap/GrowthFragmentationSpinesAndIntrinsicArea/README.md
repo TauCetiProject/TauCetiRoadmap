@@ -448,16 +448,17 @@ Condition on $\mathcal G_n$ and scale the independent subtrees to prove
 this identity. Summability forces the maximum cylinder mass to vanish.
 Zero letters and absent subtrees have zero area.
 
-Scaling every cell by $c>0$ with its time coordinate multiplies the measure
-by $c^\beta$. Changing the clock power from $a$ to any $b\ge0$ preserves
-it. Work on one event where all the cell paths are regular and tend to
-zero. For every $b$ the changed path has the same initial value and tends
-to zero if its clock ends at continuous absorption or at the compression
-of an infinite life. At killing it is zero from the new endpoint. Thus the
-clock identities apply pathwise for all powers, and every subtree limit
-is unchanged.
-
 *Needs:* §§3.2–3.3; GrowthFragmentations §§1.2, 3.1, 4.2; PositiveSelfSimilarMarkovProcesses §§2.1–2.3.
+
+**Checks.** Scaling every cell by $c>0$ multiplies the intrinsic area
+measure by $c^\beta$. Each birth size is multiplied by $c$, so each
+generation sum and subtree limit is multiplied by $c^\beta$.
+Uniqueness of the finite measure with those cylinder masses gives the
+scaling identity. Changing the clock power from $a$ to any $b\ge0$
+preserves the measure. On the event where all cell paths are regular,
+a clock change preserves each initial size, including zero on absent
+cells. Thus the subtree limits agree pathwise for every $b$ on this
+same event.
 
 ## Layer 4: Bias by area and the height profile
 

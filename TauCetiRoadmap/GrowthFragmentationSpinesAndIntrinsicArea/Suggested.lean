@@ -6,9 +6,9 @@ import TauCetiRoadmap.GrowthFragmentations.Suggested
 /-!
 # Growth-fragmentation spines and intrinsic area
 
-[README.md](README.md) is the definitive specification. These proposed
-signatures illustrate the main targets. The README gives the full scope,
-supporting results and checks.
+[README.md](README.md) is the definitive specification. This file states
+all of its headline theorems. The README gives the full scope, supporting
+results and checks.
 
 We import GrowthFragmentations.Suggested to use its actual ranked births, whole-cell
 systems, observation fields and shifted laws. Its two imports supply the same
@@ -278,7 +278,8 @@ theorem extend_flow :
 def intrinsic (β : ℝ) (X : Cells) : Measure Ray :=
   boundary (fun u ↦ area β (below X u))
 
-/-- §3.4. Exact masses on every subtree, support, diffuseness and covariance. -/
+/-- §3.4. Exact masses on every subtree, support and diffuseness. The final two clauses
+check scaling and clock invariance using the birth-size definition. -/
 theorem area_measure (hd : Driver Q T) (ha : 0 ≤ a) (hr : Roots Q T k β γ)
     (hs : IsSystem (cells a Q k) S) (hx : 0 < x) :
     Measurable (intrinsic β) ∧
