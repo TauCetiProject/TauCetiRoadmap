@@ -2,7 +2,6 @@ import Mathlib
 import TauCeti.Analysis.Convex.LogConcave
 import TauCeti.Probability.Concentration.Poincare.Constant
 import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
-import TauCetiRoadmap.ConvexAnalysisAndDuality.Suggested
 
 /-!
 # Isotropic convex bodies: target signatures
@@ -16,10 +15,11 @@ Headline theorems stated here: the existence of moment measures (5.2), with an e
 continuous convex potential with values in `ℝ ∪ {+∞}`, and its finite smooth form for regular
 measures (5.4); the bound `2n` on the sum
 of the squared `H⁻¹` norms of the coordinates and the sharp thin-shell inequality
-`Var ‖X‖² ≤ 8n` (Layer 6); the Bourgain–Milman inequality (7.3); the slicing theorem, as a bound
+`Var ‖X‖² ≤ 8n` (Layer 6), and its sharp form `4n(n+1)²/((n+3)(n+4))` for convex bodies
+(6.5); the Bourgain–Milman inequality (7.3); the slicing theorem, as a bound
 on the isotropic constant and as a lower bound on the central hyperplane sections of a convex body
 of volume `1` (7.4); the isomorphic Busemann–Petty problem (7.5); and the central limit theorem
-for isotropic log-concave measures with the rate `(log n)²/√n` (8.5).
+for isotropic log-concave measures with the rates `n^{−1/3}` (8.4) and `(log n)²/√n` (8.5).
 
 The `(n − 1)`-dimensional volume of a hyperplane section is Mathlib's Euclidean Hausdorff
 measure `μHE[n − 1]`, which agrees with Lebesgue measure on hyperplanes.
@@ -158,12 +158,22 @@ theorem thinShellVar_le {f : (Eₙ n) → ℝ≥0∞} (hf : IsLogConcaveDensity 
     thinShellVar (lcMeasure f) ≤ 8 * n := by
   sorry
 
+/-- 6.5 The sharp thin-shell inequality for convex bodies [CK, Corollary 1.3]: if the uniform
+measure of a convex body with nonempty interior is isotropic, then
+`Var ‖X‖² ≤ 4n(n+1)²/((n+3)(n+4))`, with equality for a regular simplex. -/
+theorem thinShellVar_le_of_convexBody {K : ConvexBody (Eₙ n)}
+    (hK : (interior (K : Set (Eₙ n))).Nonempty)
+    (hiso : IsIsotropic (lcMeasure (uniformDensity K))) :
+    thinShellVar (lcMeasure (uniformDensity K)) ≤
+      4 * n * (n + 1) ^ 2 / ((n + 3) * (n + 4)) := by
+  sorry
+
 /-! ## Layer 7: the Bourgain–Milman inequality, the slicing theorem and Busemann–Petty -/
 
-/-- 7.3 The polar body `K° = {y : ⟪x, y⟫ ≤ 1 for all x ∈ K}`: the one-sided polar
-`convexPolar` of ConvexAnalysisAndDuality §2.2 for the inner product. -/
-abbrev polar (K : ConvexBody (Eₙ n)) : Set (Eₙ n) :=
-  ConvexAnalysisAndDuality.convexPolar (innerₗ (Eₙ n)) (K : Set (Eₙ n))
+/-- 7.3 The polar body `K° = {y : ⟪x, y⟫ ≤ 1 for all x ∈ K}`, the one-sided polar of
+ConvexAnalysisAndDuality §2.2 for the inner product. -/
+def polar (K : ConvexBody (Eₙ n)) : Set (Eₙ n) :=
+  {y | ∀ x ∈ (K : Set (Eₙ n)), ⟪x, y⟫ ≤ 1}
 
 /-- 7.3 The Bourgain–Milman inequality: `(volume K · volume K°)^{1/n} ≥ c/n` for every convex body
 with `0` in its interior. -/
@@ -212,6 +222,18 @@ def kolmogorovDist (P Q : Measure ℝ) : ℝ :=
 /-- 8.1 The marginal of `μ` in the direction `θ`: the law of `⟪X, θ⟫`. -/
 def marginal (μ : Measure (Eₙ n)) (θ : Eₙ n) : Measure ℝ :=
   μ.map fun x ↦ ⟪x, θ⟫
+
+/-- 8.4 The central limit theorem for isotropic log-concave measures with the rate `n^{−1/3}`:
+outside a set of directions of measure at most `C √n exp(−c n^{1/3})`, the marginal is within
+Kolmogorov distance `C n^{−1/3}` of the standard Gaussian. -/
+theorem exists_clt_rpow :
+    ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ (n : ℕ), 1 ≤ n → ∀ f : (Eₙ n) → ℝ≥0∞,
+      IsLogConcaveDensity f → IsIsotropic (lcMeasure f) →
+        TauCeti.Probability.uniformSphereMeasure (Eₙ n)
+            {θ | C * (n : ℝ) ^ (-(1 : ℝ) / 3) <
+              kolmogorovDist (marginal (lcMeasure f) θ) (gaussianReal 0 1)} ≤
+          ENNReal.ofReal (C * Real.sqrt n * Real.exp (-c * (n : ℝ) ^ ((1 : ℝ) / 3))) := by
+  sorry
 
 /-- 8.5 The central limit theorem for isotropic log-concave measures with the rate
 `(log n)²/√n`, outside a set of directions of measure at most `C √n exp(−c (log n)⁴)`. -/

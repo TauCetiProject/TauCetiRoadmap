@@ -1,8 +1,9 @@
 # Roadmap: isotropic convex bodies: thin shell, slicing and the central limit theorem
 
 **Summary.** This roadmap builds the asymptotic theory of isotropic convex bodies and isotropic
-log-concave probability measures in a Euclidean space of dimension `n`, following Brazitikos,
-Giannopoulos, Valettas and Vritsiou [BGVV], and proves three headline theorems with universal
+log-concave probability measures in a Euclidean space of dimension `n`, with the background on
+log-concave measures and isotropic position of [BGVV, Chapters 2–3], and proves three headline
+theorems with universal
 constants, explicit for the thin-shell inequality, by routes that use neither stochastic
 localization nor stochastic calculus.
 
@@ -19,9 +20,9 @@ log-concave probability measures on `ℝⁿ`. The headline theorems are:
 * **the slicing theorem**: `sup_n L_n < ∞`; equivalently, there is a universal `c > 0` such that
   every convex body of volume `1` in `ℝⁿ`, for every `n`, has a hyperplane section through its
   barycenter of `(n − 1)`-dimensional volume at least `c`. It follows from the thin-shell inequality
-  and the bound `L_n ≤ C σ̲_n` of Eldan and Klartag [EK], in the form of Klartag's notes [KLn]. It
-  gives the isomorphic Busemann–Petty problem in dimension `n ≥ 2`: if every hyperplane section of
-  `K` through `0` is smaller than that of `T`, both with barycenter `0`, then
+  and the bound `L_n ≤ C σ̲_n` of Eldan and Klartag [EK], in the form of the notes of Klartag and
+  Lehec [KLn]. It gives the isomorphic Busemann–Petty problem in dimension `n ≥ 2`: if every
+  hyperplane section of `K` through `0` is smaller than that of `T`, both with barycenter `0`, then
   `volume K ≤ C volume T`;
 * **the central limit theorem for convex bodies** (Klartag [Kla07a], by Fresen's route [Fre, Theorem
   2] and the thin-shell inequality): for every isotropic log-concave `X` in `ℝⁿ`, outside a set of
@@ -54,13 +55,13 @@ consume milestone 1; milestone 4 also consumes §8.3 of milestone 3.
    manifold and its sharp Poincaré inequality (§5.6), then the tensor identities and the bound on
    `∫ ‖H‖²` (§§6.1–6.3). The milestone is complete with §6.4, `Var ‖X‖² ≤ 8n` and
    `Σ_i ‖x_i‖²_{H⁻¹(μ)} ≤ 2n` (`thinShellVar_le`, `sum_hMinusOneNorm_sq_le`), and §6.5 for convex
-   bodies. §6.4 is consumed by §7.4, §8.4 and §8.5.
+   bodies (`thinShellVar_le_of_convexBody`). §6.4 is consumed by §7.4, §8.4 and §8.5.
 2. *Slicing.* Layers 2, 3 and 7: the log-Laplace transform and its Hessian metric (§§7.1–7.2) and
    the Bourgain–Milman inequality (§7.3, `exists_bourgainMilman`). The milestone is complete with
    §7.4, `L_n ≤ C` in each form of §3.2 (`exists_isotropicConstant_le`, `exists_section_ge`). It is
    consumed by §7.5, the isomorphic Busemann–Petty problem (`exists_busemannPetty`).
 3. *Central limit theorem with the rate `n^{−1/3}`.* §§8.1–8.3, then §8.4, which consumes §6.4.
-   The milestone is complete with §8.4.
+   The milestone is complete with §8.4 (`exists_clt_rpow`).
 4. *Central limit theorem with the rate `(log n)²/√n`.* §8.5: the needle decomposition, the
    one-dimensional lemma and the geometric Kannan–Lovász–Simonovits lemma, then the distribution
    inequality for polynomials. The milestone is complete with `exists_clt`, which consumes §6.4
@@ -306,8 +307,8 @@ Define `thinShellVar`, `σ_μ`, `σ̲_μ`, `σ_n` and `σ̲_n` as in the Convent
 log-concave `μ` on `E` of dimension `n`: `σ_μ² ≤ thinShellVar μ / n`, from
 `(‖x‖ − √n)² ≤ (‖x‖² − n)²/n`; `Var ‖X‖ ≤ σ_μ²`; and
 `σ̲_μ ≤ (thinShellVar μ / n)^{1/2}`, from `𝔼 ⟪X, θ⟫ ‖X‖² = 𝔼 ⟪X, θ⟫ (‖X‖² − n)` and the
-Cauchy–Schwarz inequality. Prove `σ̲_n ≥ 1` [EK, Lemma 1.3]. Define, as a proposition and not as a
-target, the thin-shell conjecture `∃ C, ∀ n, σ_n ≤ C`.
+Cauchy–Schwarz inequality. Prove `σ̲_n ≥ 1` [EK, Lemma 1.3]. Define, as a proposition, the
+thin-shell conjecture `∃ C, ∀ n, σ_n ≤ C`; by the first inequality, §6.4 proves it with `C = √8`.
 
 *Needs:* §2.1.
 
@@ -424,7 +425,11 @@ essentially continuous convex `ψ`, unique up to translation. Along the way prov
 inequalities the proof consumes, which no other roadmap supplies:
 
 - the functional Santaló inequality of Artstein-Avidan, Klartag and Milman: if `e^{−ψ}` is
-  integrable with barycenter `0`, then `∫ e^{−ψ} ∫ e^{−ψ*} ≤ (2π)^n` [AKM], [CEK, (53)];
+  integrable with barycenter `0`, then `∫ e^{−ψ} ∫ e^{−ψ*} ≤ (2π)^n` [AKM], [CEK, (53)], by the
+  route of [Leh, Theorems 2 and 4]: induction on the dimension, splitting by a hyperplane through
+  a point chosen from the barycenters of the two halves, with the one-dimensional Prékopa–Leindler
+  inequality (Tau Ceti) on each half-line [Leh, Lemma 5]; it uses neither evenness nor the
+  Blaschke–Santaló inequality for convex bodies;
 - the equality case of Prékopa's inequality in the form [CEK, (17)]: equality holds if and only if
   `u₁*(x) = u₀*(x − x₀) + c` almost everywhere for some `x₀ ∈ E` and `c ∈ ℝ` [Dub, Theorem 12].
 
@@ -440,15 +445,16 @@ Kantorovich dual problem between `e^{−ψ} dx` and `μ`, its first variation `�
 vanishes for every compactly supported continuous `b` [BB, Lemma 2.7], and `ψ` is essentially
 continuous by [CEK, Proposition 10].
 
-*Needs:* §5.1, §1.5; OptimalTransport §2.4, §5.5; MeanWidthAndCauchyFormulas §2.2;
-ConvexAnalysisAndDuality §§3.2–3.3.
+*Needs:* §5.1, §1.5; OptimalTransport §2.4, §5.5; ConvexAnalysisAndDuality §§3.2–3.3.
 
 ### 5.3 Stability
 
 Prove [Kla14, Proposition 2.1]: let `(ψ_l)` and `ψ` be finite convex functions on `E`, centred
 (`∫ e^{−ψ} = 1` and `∫ x e^{−ψ} dx = 0`, and likewise for each `ψ_l`), whose moment measures are
 supported in a fixed compact set; then `ψ_l → ψ` pointwise if and only if their moment measures
-converge weakly, and then `∇ψ_l → ∇ψ` at every point of differentiability of `ψ`.
+converge weakly. Deduce, by convexity (pointwise convergence of finite convex functions gives
+convergence of the gradients where the limit is differentiable [Roc, Theorem 25.7]), that then
+`∇ψ_l → ∇ψ` at every point of differentiability of `ψ`.
 
 *Needs:* §5.2.
 
@@ -703,7 +709,7 @@ dilate of `K_{n+2}(f)`. Prove along the way:
   `b ≤ n/g(0) ≤ e√12 n L_K`;
 - the covering estimates [GPV, Lemma 2.1, Remark 2.2]: for isotropic `K`,
   `log N(K − K, t B_E) ≤ c n^{3/2} L_K / t` for `t > 0`, through the probability measure of density
-  `e^{−p_K(x)}/(n! volume K)`, `p_K` the gauge of `K`,, Markov's inequality and a maximal separated
+  `e^{−p_K(x)}/(n! volume K)`, `p_K` the gauge of `K`, Markov's inequality and a maximal separated
   set; the duality of covering numbers [GPV, Lemma 2.3], from the inclusion
   `B_E ⊆ (t/2) K° + (2/t) K`; and the volume bound `volume conv(K ∪ L) ≤ 3e n b N(L, K) volume K`
   for symmetric `K`, `b ≥ 1` and `L ⊆ bK` [GPV, Lemma 2.4];
@@ -741,7 +747,8 @@ MeanWidthAndCauchyFormulas §2.2; Tau Ceti
 ### 7.4 The isotropic constant is bounded
 
 Prove `L_K ≤ C σ̲_n` for every convex body `K` in `ℝⁿ`, with a universal `C`, as in [KLn,
-Theorem 84] (stated there with `σ_n`) and [EK, Inequality 1.1 and the remark after Lemma 1.3].
+Theorem 84] (stated there with `sup_μ (thinShellVar μ / n)^{1/2}` in place of `σ̲_n`) and [EK,
+Inequality 1.1 and the remark after Lemma 1.3].
 Route [KLn, proof of Theorem 84]: apply an affine map making the uniform probability measure `μ`
 of `K` isotropic, so that `volume K = L_K^{−n}`, and let `r = n/σ̲_n²`. By §7.2,
 `F_μ(0) = 0` and `|F_μ| ≤ √n σ̲_n · √r = n` on `B_g(0, √r)`, so `det ∇²Λ_μ ≥ e^{−n}` there, and §7.1
@@ -883,7 +890,7 @@ directions of measure at most `C √n exp(−c (log n)⁴)`, by §8.3.
 
 ## Downstream consumers
 
-No roadmap on `main` consumes these results yet.
+No other roadmap consumes the results of this one.
 
 ## Scope and ownership
 
@@ -1065,6 +1072,8 @@ self-adjointness and ergodicity), Layer 11 (Brascamp–Lieb).
 - [KL24] B. Klartag, J. Lehec, Affirmative resolution of Bourgain's slicing problem using Guan's
   bound, arXiv:2412.15044.
 - [KL25] B. Klartag, J. Lehec, Thin-shell bounds via parallel coupling, arXiv:2507.15495.
+- [Leh] J. Lehec, A direct proof of the functional Santaló inequality, *C. R. Math. Acad. Sci.
+  Paris* 347 (2009), 55–58, doi:10.1016/j.crma.2008.11.015, arXiv:1011.2140.
 - [Let] B. Letwin, The KLS constant is `O(log^{1/4} n)`, arXiv:2607.24164.
 - [MP] V. D. Milman, A. Pajor, Isotropic position and inertia ellipsoids and zonoids of the unit
   ball of a normed n-dimensional space, *GAFA Seminar 1987–88*, Lecture Notes in Math. 1376
@@ -1077,4 +1086,5 @@ self-adjointness and ergodicity), Layer 11 (Brascamp–Lieb).
   arXiv:math/0108212.
 - [PW] L. E. Payne, H. F. Weinberger, An optimal Poincaré inequality for convex domains, *Arch.
   Rational Mech. Anal.* 5 (1960), 286–292, doi:10.1007/BF00252910.
+- [Roc] R. T. Rockafellar, *Convex analysis*, Princeton University Press, 1970.
 - [SZ] Z. Song, X. Zhang, An `O(1)` bound for the KLS constant, arXiv:2610.01447.
