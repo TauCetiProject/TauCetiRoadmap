@@ -154,7 +154,7 @@ statements:
 - *Transport.* For an injective `e : σ → τ` and monomial orders `m` on `σ` and `m'` on `τ` with
   `a ≼[m] b ↔ a.mapDomain e ≼[m'] b.mapDomain e`, renaming by `e` carries remainders to remainders
   and a Gröbner basis `G` of `I` to a Gröbner basis of `I.map (rename e)`. The converse direction,
-  contraction to the variables `e τ`, is the elimination theorem of §1.7.
+  contraction to the variables in `Set.range e`, is the elimination theorem of §1.7.
 - *Subsets and spans.* A subset `G ⊆ I` is a Gröbner basis of `I` if and only if it is a Gröbner
   basis of `Ideal.span G` and `Ideal.span G = I`, when its nonzero members have unit leading
   coefficients.
@@ -457,9 +457,10 @@ its monomials (`AddSubmonoid.isLocalization_addMonoidAlgebra_groupClosure`). Pro
 ### 2.3 Saturation and normalization
 
 Tau Ceti proves that monomials of the saturation are integral over `k[S]`
-(`AddMonoidAlgebra.isIntegralElem_single_one_iff`,
-`AddMonoidAlgebra.isIntegral_mapDomainRingHom_inclusion_nsmulSaturation`) and that an integrally
-closed `k[S]` forces `S` to be saturated in `L_S` (`AddSubmonoid.nsmulSaturation_inf_closure_eq`).
+(`AddMonoidHom.isIntegralElem_mapDomainRingHom_single_iff`,
+`AddSubmonoid.isIntegral_mapDomainRingHom_inclusion_nsmulSaturation`) and that an integrally
+closed `k[S]` forces `S` to be saturated in `L_S`
+(`AddSubmonoid.nsmulSaturation_inf_closure_eq_self_of_isIntegrallyClosed_addMonoidAlgebra`).
 Prove the converse and the identification of the normalization (Miller–Sturmfels, Definition 7.24
 and Proposition 7.25):
 
@@ -1466,9 +1467,9 @@ in Mathlib would replace the corresponding Tau Ceti one.
   `MonomialOrder.card_standardMonomials_toricIdeal`; `Submonoid.instUniqueProds`,
   `AddMonoidAlgebra.unitsEquiv`, `AddMonoidAlgebra.isUnit_iff_exists_single_neg_mem`,
   `AddSubmonoid.isLocalization_addMonoidAlgebra_groupClosure`, `AddSubmonoid.nsmulSaturation`,
-  `AddMonoidAlgebra.isIntegralElem_single_one_iff`,
-  `AddMonoidAlgebra.isIntegral_mapDomainRingHom_inclusion_nsmulSaturation`,
-  `AddSubmonoid.nsmulSaturation_inf_closure_eq`.
+  `AddMonoidHom.isIntegralElem_mapDomainRingHom_single_iff`,
+  `AddSubmonoid.isIntegral_mapDomainRingHom_inclusion_nsmulSaturation`,
+  `AddSubmonoid.nsmulSaturation_inf_closure_eq_self_of_isIntegrallyClosed_addMonoidAlgebra`.
 - **Toric geometry** (the carriers of AnalyticToricGeometry Layer 0): `TauCeti.Toric.IsIntegralLattice`,
   `TauCeti.Toric.dualSemigroup`, `TauCeti.Toric.IsToricCone.fg_dualSemigroup`,
   `TauCeti.Toric.affineToricScheme`, `TauCeti.Toric.denseTorusScheme`, the face localizations of
