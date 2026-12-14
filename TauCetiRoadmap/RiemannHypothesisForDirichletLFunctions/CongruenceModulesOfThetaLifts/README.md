@@ -448,7 +448,7 @@ at the points of the chain
 `Formalism/SharpRestriction/LevelLetterCocycles/SumRepresentations.lean` (`Formalism.MainNotions.SumRepresentations.At.MonodromyInertiaType`),
 `Formalism/SharpRestriction/LevelLetterCocycles/SumRepresentations.lean` (`Formalism.MainNotions.SumRepresentations.At.ConclusionG5`).
 *Needs:* ThetaChainsOnDefiniteUnitaryGroups §2.4, ThetaChainsOnDefiniteUnitaryGroups §2.5, ThetaChainsOnDefiniteUnitaryGroups §2.9, ThetaChainsOnDefiniteUnitaryGroups §2.9a, ThetaChainsOnDefiniteUnitaryGroups §2.9c, RowTowerAndRallisIdentities §5.3, RowTowerAndRallisIdentities §5.7, 7.1;
-AutomorphicGaloisRepresentationsPartII AG2.0, §AG2.5.4 *Unramifiedness and the good-prime polynomial*, AG2.6 *Polarized
+AutomorphicGaloisRepresentationsPartII AG2.0, §AG2.5.4 *Unramifiedness and the good-prime polynomial*, §AG2.6.3 *Polarized
 admissibility at the coefficient prime*; BaseChangeAndGaloisRepresentationsForUnitaryGroups §§16.1 (the Galois representations of definite unitary groups), 14.1 (the
 away-prime comparison), 15.2 (the weight symmetry), 15.1 (the comparison at the coefficient prime for parameters induced
 from unramified extensions), 10.34 (iii), 10.35; EndoscopicTransferAndUnitaryTraceComparison §§6.29, 13.1, 13.4;
@@ -1979,9 +1979,9 @@ ThetaChainsAndFrobeniusPrimeSums use these targets (Downstream consumers above).
 
 ### From TauCetiRoadmap.AutomorphicGaloisRepresentationsPartII
 
-- AG2.0 (`ℓ`-adic characters of algebraic Hecke characters: local components away from `ℓ`, de Rham above `ℓ` with the
+- §AG2.0.4 (`ℓ`-adic characters of algebraic Hecke characters: local components away from `ℓ`, de Rham above `ℓ` with the
   Hodge–Tate numbers, and the explicit formula on the ideles, used at the places above `ℓ` in 7.5 (1)), §AG2.5.4 *Unramifiedness
-  and the good-prime polynomial*, AG2.6 *Polarized admissibility at the coefficient prime*. Used in 7.4, 7.5.
+  and the good-prime polynomial*, §AG2.6.3 *Polarized admissibility at the coefficient prime*. Used in 7.4, 7.5.
 
 ### From TauCetiRoadmap.EndoscopicTransferAndUnitaryTraceComparison
 
