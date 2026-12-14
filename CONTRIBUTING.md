@@ -141,7 +141,17 @@ Apply the **`awaiting-review`** label when you open it. You can do this without 
 access by posting `awaiting-review` on its own line in a new PR comment; see
 [Changing labels by comment](#changing-labels-by-comment).
 
-**A roadmap pull request touches only its own directory under `TauCetiRoadmap/`.** Four files
+**A pull request may change more than one roadmap.** Roadmaps cite one another and are reviewed
+against one another, so a change to one often needs changes to others: a statement that another
+roadmap should state and does not, citations that follow a renumbering, a boundary that moves
+between two roadmaps. Make those changes in the same pull request, and say in its description
+which roadmaps it touches and why. Put unrelated changes in separate PRs. In particular, when
+your roadmap needs a statement that belongs in another roadmap, add it to that roadmap, where it
+belongs in its layers, and cite it from yours like any other section. Do not leave it as a
+request for someone else to fill (a `gap:` marker, or a line saying what the other roadmap "must
+provide"): nothing guarantees that anyone will.
+
+**Leave the generated lists of roadmaps alone.** Four files
 list the roadmaps, and all four are derived from the set of directories that contain a
 `README.md`: the "Roadmaps" list in `README.md`, the `area` dropdown in each of the two issue
 templates, and the root `TauCetiRoadmap.lean`. The first three are regenerated and committed by

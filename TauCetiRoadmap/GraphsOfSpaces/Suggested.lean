@@ -5,7 +5,7 @@ public import TauCeti.GroupTheory.GraphOfGroups.OneEdge
 public import TauCeti.Combinatorics.Graph.Serre.SpanningTree
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Basic
 public import TauCeti.AlgebraicTopology.ClassifyingSpace.Functoriality
-public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph
+public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 public import TauCeti.AlgebraicTopology.SemilocallySimplyConnected.Basic
 public import TauCeti.Topology.MappingTorus.Basic
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Global
@@ -438,7 +438,7 @@ theorem exists_fundamentalGroupSelfGlueEquiv [PathConnectedSpace B] [PathConnect
         HNNExtension (FundamentalGroup M (i₀ z₀)) (FundamentalGroup.map i₀ z₀).range
           ((FundamentalGroup.fundamentalGroupMulEquivOfPath η).toMonoidHom.comp
             (FundamentalGroup.map i₁ z₀)).range
-          (GraphOfGroups.loopEquiv _ _ hinj₀ hinj₁),
+          (MonoidHom.rangeEquivRange _ _ (MonoidHom.ker_eq_ker_of_injective hinj₀ hinj₁)),
       ∀ g : FundamentalGroup M (i₀ z₀),
         e (FundamentalGroup.map (selfGlueMk i₀ i₁) (i₀ z₀) g) = HNNExtension.of g :=
   sorry

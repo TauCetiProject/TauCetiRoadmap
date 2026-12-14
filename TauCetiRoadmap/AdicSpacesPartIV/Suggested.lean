@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.RingTheory.MvPowerSeries.GaussNorm
+import Mathlib.RingTheory.MvPowerSeries.Restricted
 import TauCeti.RingTheory.Huber.Pair
 import TauCeti.RingTheory.Huber.PowerBounded
 import TauCeti.RingTheory.Huber.TopologicallyFiniteType.Basic
@@ -474,7 +475,7 @@ theorem washnitzerAlgebra.existsUnique_isMaximal_comap [NonarchimedeanRing K]
 
 end Washnitzer
 
-/-! ### F1.2 Dagger algebras
+/-! ### F1.2–F1.3 Dagger algebras
 (*dagger-algebra*, *dagger-noether-normalisation*, *dagger-completion-comparison*,
 *dagger-weak-completeness*, *dagger-finite-extension*) -/
 
