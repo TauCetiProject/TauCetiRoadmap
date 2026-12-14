@@ -936,7 +936,7 @@ and `ṽ_2` as its Steinberg place) applies to the semisimplification `ρ_x^{ss}
 see only `ρ̄_x^{ss}` and `(ρ_x|_{G_{K_{2,ṽ_2}}})^{ss}`, and (1)–(3) pass to `ρ_x^{ss}`, ordinarity of weight `0` because the flags
 induced on a subrepresentation and on its quotient merge into one with the same graded characters in
 the same order. It gives an ι-ordinary RACSDC `Π′_2` with `r_{Π′_2,ι} ≅ ρ_x^{ss}`. By local–global
-compatibility (AutomorphicGaloisRepresentationsPartII AG2.5, "Caraiani’s full away-prime
+compatibility (AutomorphicGaloisRepresentationsPartII §AG2.5.3, "Caraiani’s full away-prime
 compatibility") `Π′_2` is unramified outside `S_{F_2} ∪ {v_2}` and has at `T_{F_2} ∪ {v_2}` the cuspidal
 support of an unramified twist of Steinberg; its local components are generic
 (AutomorphicFormsOnReductiveGroups §4.3), so there they are these twists (SmoothRepresentationsOfLocalGroups
@@ -984,7 +984,7 @@ primitivity over a splitting coefficient field"), Layer 8 ("Finiteness of ordina
 deformation rings"; "Finiteness with an unobstructed auxiliary place"; "Global lifts with prescribed
 local components (Schur form)"; "Automorphy lifting with an unobstructed auxiliary place",
 §8.18); LocalGaloisDeformationRings
-§2.26; ArithmeticGaloisRepresentations §§4.4, 7.9; AutomorphicGaloisRepresentationsPartII AG2.5
+§2.26; ArithmeticGaloisRepresentations §§4.4, 7.9; AutomorphicGaloisRepresentationsPartII §AG2.5.3
 ("Caraiani’s full away-prime compatibility"); AutomorphicFormsOnReductiveGroups §4.3;
 SmoothRepresentationsOfLocalGroups SR.5.2 ("Modular generic segments"); Chebotarev Layer 10.
 
@@ -1130,7 +1130,7 @@ PotentialAutomorphyInfrastructurePartII Layers 0, 1, 2, 3, 5, 7, 8
 PotentialModularityAndCompatibleSystems §2.16; DeformationAndDerivedPatchingAlgebra §6.6;
 GlobalGaloisDeformations §8.1; LocalGaloisDeformationRings §§2.13, 2.18, 2.24, 2.26, 2.27;
 OrdinaryAutomorphicFormsAndModularityLifting §2.11; PotentialModularityAndCompatibleSystems §9.2;
-AutomorphicGaloisRepresentationsPartII AG2.5; AutomorphicFormsOnReductiveGroups §4.3;
+AutomorphicGaloisRepresentationsPartII §AG2.5.3; AutomorphicFormsOnReductiveGroups §4.3;
 SmoothRepresentationsOfLocalGroups SR.5.2; Chebotarev Layer 10.
 
 ## Layer 12: functoriality lifting for tensor products
@@ -2628,7 +2628,7 @@ versus Langlands normalization and local-global compatibility for Hilbert modula
 image). AutomorphicGaloisRepresentationsPartII §§AG2.6.30, AG2.6.38 ("Complex and local coefficient conjugation";
 "Coefficient independence of tensor automorphy", for untwisted tensors of two RAESDC factors).
 
-AutomorphicGaloisRepresentationsPartII AG2.5 ("Caraiani’s full away-prime compatibility": for a
+AutomorphicGaloisRepresentationsPartII §AG2.5.3 ("Caraiani’s full away-prime compatibility": for a
 regular algebraic conjugate self-dual cuspidal representation over a CM field, the
 Frobenius-semisimplified Weil–Deligne representation at each place prime to the coefficient prime,
 monodromy included, is the normalized local Langlands parameter), used in §11.6.
