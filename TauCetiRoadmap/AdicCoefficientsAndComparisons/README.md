@@ -8,9 +8,9 @@ For a scheme `X` of characteristic `p`, with no finiteness condition, `X◇` is 
 
 The comparison theorems are ECD Propositions 27.1–27.7. For every scheme `X` of characteristic `p`, with no finiteness hypothesis, `c_X*` is fully faithful, symmetric monoidal and compatible with pullback, for discrete coefficients killed by an integer prime to `p` and for adic ones. For a separated finite-type morphism `f : Y → X` of quasi-compact quasi-separated schemes of characteristic `p`, the canonical map `c_X* Rf_! → R(f◇)_! c_Y*` is an equivalence. Over `O` this holds for separated morphisms of schemes of finite type over `O`. For a finite coefficient ring killed by an integer prime to `p`, `c_X*` over `O` also commutes with direct images of bounded constructible complexes along such morphisms. It is fully faithful on these complexes when `X` is locally of finite type.
 
-For 27.4 the roadmap builds the direct image with proper support for separated finite-type morphisms of quasi-compact quasi-separated schemes. It also studies compactifications of `f : Y → X`: factorisations into a quasi-compact open immersion followed by a proper map, not necessarily dense. For `X` quasi-compact quasi-separated and `f` separated and finitely presented, compactifications with finitely presented proper map exist. Any two have a common such refinement by strict maps (the preimage of the open is the open), and any two parallel maps between them are equalised by a strict map from a third. Over a noetherian affine base, every compactification of a separated finite-type map has a strict refinement whose boundary is the support of an effective Cartier divisor, and one to which a given finite locally free module on `Y` extends. These are the theorems stated in `Suggested.lean`.
+For 27.4 the roadmap extends the direct image with proper support of separated finite-type morphisms of quasi-compact quasi-separated schemes to left-completed unbounded complexes and to adic coefficients. It also studies compactifications of `f : Y → X`: factorisations into a quasi-compact open immersion followed by a proper map, not necessarily dense. For `X` quasi-compact quasi-separated and `f` separated and finitely presented, compactifications with finitely presented proper map exist. Any two have a common such refinement by strict maps (the preimage of the open is the open), and any two parallel maps between them are equalised by a strict map from a third. Over a noetherian affine base, every compactification of a separated finite-type map has a strict refinement whose boundary is the support of an effective Cartier divisor, and one to which a given finite locally free module on `Y` extends. `Suggested.lean` states these theorems except the Cartier-boundary refinement, which Tau Ceti proves.
 
-The roadmap lifts the discrete theory of DiamondEtaleCohomology and DiamondSixOperations to adic coefficients, using the derived completion of EnhancedDerivedSheaves. EtaleCohomologyFoundations supplies the compactifications and the proper direct image for finitely presented maps. ClassicalAdicEtaleCohomology supplies Huber's comparison theorems for analytic adic spaces. EtaleDualityAndPerverseSheaves uses the comparison theorems and the proper direct image built here.
+The roadmap lifts the discrete theory of DiamondEtaleCohomology and DiamondSixOperations to adic coefficients, using the derived completion of EnhancedDerivedSheaves. EtaleCohomologyFoundations supplies the compactifications and the direct image with proper support of separated finite-type maps over quasi-compact quasi-separated bases. ClassicalAdicEtaleCohomology supplies Huber's comparison theorems for analytic adic spaces. EtaleDualityAndPerverseSheaves uses the comparison theorems and the adic proper direct image built here.
 
 Layer L0 builds the adic coefficients, and Layer L1 the v-sheaves of schemes and the comparison functor. Layer L2 is about schemes alone; only its adic part uses L1. Layers L3 and L4 prove 27.1–27.4 in characteristic `p` and 27.5 over `O`, the latter through an analytic test space whose diamond covers `Spd O`. Layer L5 supplies the alteration and normal-crossing computations that ECD's proof of 27.6 only asserts. Layer L6 treats the punctured trait and semistable models, and proves 27.6 and 27.7.
 
@@ -33,7 +33,7 @@ Layer L0 builds the adic coefficients, and Layer L1 the v-sheaves of schemes and
   category, its finitely presented full subcategory and its continuity along limits, strict
   cofiltered refinements, Cartier-boundary and vector-bundle extension refinements, the asymmetric
   bounded-above constructible/bounded-below Hom continuity theorem, and extension of proper
-  support beyond the supplied finitely presented D⁺ and conditional unbounded operations and
+  support beyond the supplied D⁺ and conditional unbounded operations and
   normalized ℤ_ℓ realizations, with coherent restriction comparisons on their full domains (L2).
 - ECD Propositions 27.1–27.7 with complete proofs: the characteristic-`p` comparisons (L3), the
   analytic test space over `O` and proper support over `O` (L4), the smooth-pair refinement of
@@ -46,8 +46,9 @@ Layer L0 builds the adic coefficients, and Layer L1 the v-sheaves of schemes and
 The exact contracts in §3 fix the shared carriers. SchemeAndStackFoundations supplies limits,
 approximation, geometric descent, étale continuity, pro-étale repleteness and alterations.
 EtaleCohomologyFoundations supplies compactifications, Nagata, coherent refinements, bounded
-constructible descent, classical D⁺ torsion proper supports and their conditional unbounded
-extension (§0.8), normalized adic support and its étale/pro-étale realization comparisons
+constructible descent, classical D⁺ torsion proper supports of every compactifiable map with their
+base change, projection formula and conditional unbounded extension (§§0.8, F.2.4, F.2.7),
+normalized adic support and its étale/pro-étale realization comparisons
 (§§F.4.2–F.4.3), smooth-boundary purity, and the Noetherian scheme rational category with its
 integral-lattice comparison (§F.4.5).
 EnhancedDerivedSheaves supplies completion and reconstruction, and the diamond and analytic
@@ -63,7 +64,7 @@ The roadmaps that import this one are listed in §9.
   `DiamondEtaleCohomology` and `DiamondSixOperations`; this roadmap lifts it to adic coefficients.
   The shared compactification, D⁺ and conditional unbounded torsion support, and normalized
   adic realization theories belong to EtaleCohomologyFoundations §§G.1–G.3/0.8/F.4.2–F.4.3;
-  L2 extends these operations to its stated finite-type and regular-ideal domains and owns
+  L2 extends these operations to its stated left-completed and regular-ideal domains and owns
   the restriction comparisons, including the change of site. De Jong's alterations belong to
   SchemeAndStackFoundations §§4.16–4.20; L5 owns their smooth-pair refinement over finite field
   extensions, descent along them and the local calculations. Huber's comparison theorems for
@@ -290,7 +291,7 @@ EtaleCohomologyFoundations §0.8 for the supplied broader D⁺ torsion domain.
 
 ## 3. Exact supplier contracts
 
-The pinned libraries are Mathlib `1b1ccf4` and Tau Ceti `2fd255d`. The roadmap uses the following
+The pinned libraries are Mathlib `9a422c5` and Tau Ceti `f98bd9c`. The roadmap uses the following
 declarations as they are.
 
 **Limits of schemes** (`Mathlib/AlgebraicGeometry/AffineTransitionLimit.lean`). For a *given* limit
@@ -369,7 +370,7 @@ components. L2's vector-bundle extension uses this predicate.
 | SchemeAndStackFoundations §§4.16–4.20 | `alteration_theorem` (§4.19): a regular projective model with strict normal-crossing boundary and retained finite extension data; semistable alterations over a trait after a finite extension (§4.20). The smooth-pair refinement over a finite field extension is `smoothAlterationPair` in L5, from [dJ] Remark 4.2 and §4.5, p. 66. |
 | EtaleCohomologyFoundations §§G.1–G.3 | `Compactification`, `Compactification.Hom` (constructor, ambient-map projection and extensionality), `DenseCompactification`, `Compactification.baseChange`, `Compactification.denseReplacement`, `Compactification.denseReplacementMap`, `nagataCompactification`, `compactificationCommonRefinement`, `denseCompactification_cofiltered` and `denseCompactification_hom_unique`. These give the common category, existence for separated finite-type maps over qcqs bases, schematic closure, all base changes and coherent finite-diagram refinement; dense replacement commutes with flat base change. |
 | EtaleCohomologyFoundations §§0.5–0.6 | `ClassicalCoefficients.finitePresentationDescent`, `ClassicalCoefficients.constructibleDerivedDescent`, `ClassicalCoefficients.constructibleHomContinuity`: finite diagrams of fp schemes and fp coefficient modules, bounded constructible complexes over a fixed noetherian coefficient ring, their maps, shifts and eventual equalities descend through qcqs affine-transition limits. L2's Hom theorem instead permits a bounded-above constructible source and a bounded-below nonconstructible target. |
-| EtaleCohomologyFoundations §§F.0.1/0.7–0.8/F.2.1/F.3 | Constructible sheaves, `ClassicalAlgebraic.supportLocalization`, `ClassicalAlgebraic.properSupports`, `VanishingCycles.properBaseChange`, finiteness and the relative cohomological bounds on their stated geometric domains. The supplied support functor acts on D⁺ torsion complexes for separated **finitely presented** maps of qcqs schemes, with arbitrary torsion, and includes its conditional unbounded extension under amplitude and colimit hypotheses. §F.2.1 supplies proper base change for arbitrary proper maps, without finite presentation or Noetherian hypotheses. L2 extends support to finite-type maps and regular adic coefficients, identifying the supplied operations on their full overlapping domains. |
+| EtaleCohomologyFoundations §§F.0.1/0.7–0.8/F.2.1/F.2.4/F.2.7/F.3 | Constructible sheaves, `ClassicalAlgebraic.supportLocalization`, `ClassicalAlgebraic.properSupports`, `VanishingCycles.properBaseChange`, finiteness and the relative cohomological bounds on their stated geometric domains. The supplied support functor acts on D⁺ torsion complexes for every compactifiable map, hence for every separated finite-type map of qcqs schemes, finitely presented or not, with arbitrary torsion, and includes its conditional unbounded extension under amplitude and colimit hypotheses; §§F.2.4 and F.2.7 supply its base change and projection formula. §F.2.1 supplies proper base change for arbitrary proper maps, without finite presentation or Noetherian hypotheses. L2 extends support to left-completed unbounded complexes and regular adic coefficients, identifying the supplied operations on their full overlapping domains. |
 | EtaleCohomologyFoundations §§0.9–0.10/F.6 | `ClassicalAlgebraic.cycleClasses`, `ClassicalAlgebraic.smoothBoundaryPurity`, `VanishingCycles.smoothPairGysin`: Kummer Chern classes, smooth-pair purity, cycle classes and Gysin localization with the stated degree-one normalization; these supply L5's algebraic normal-crossing calculation. |
 | EtaleCohomologyFoundations §§F.4.2–F.4.3 | `VanishingCycles.classicalAdicRealization` and `VanishingCycles.etaleProetaleAdicComparison`: normalized ℤ_ℓ lower shriek and its reductions; classical realization by Rlim on the small étale site, pro-étale realization by Rlim of the finite-level pullbacks, and Rν_* comparison on locally Noetherian schemes for bounded normalized systems, with the stated continuity, uniform bounds and finiteness/ML hypotheses for support. L2 identifies its regular-adic extension with this supplied realization on that domain. |
 | EtaleCohomologyFoundations §F.4.5 | `VanishingCycles.rationalAdicRealization`: on Noetherian schemes with invertible ℓ, the constructible rational category and its equivalence with integral constructible models up to isogeny. L0 extends this supplied comparison to topologically noetherian schemes in the setting of [BS] §6.8 and proves agreement on the common domain. |
@@ -975,6 +976,10 @@ The direction is from the finer compactification to the coarser one.
 
 *Source:* [Zav] Definition 2.1.1 and Remark 2.1.3, p. 10.
 
+*In Tau Ceti:* `TauCeti.Compactification.strict`, `TauCeti.Compactification.strict_iff`,
+`TauCeti.Compactification.strict_iff_isPullback`, `TauCeti.Compactification.strict_baseChangeMap`,
+`TauCeti.Compactification.strict_of_isEmpty`, `TauCeti.Compactification.not_strict_coprodSelfCodiag`.
+
 *Target names:* `Compactification.Hom.strict_iff`, `Compactification.Hom.strict_comp`, `Compactification.Hom.strict_baseChange`.
 
 *Needs:* EtaleCohomologyFoundations §G.1 (`Compactification`).
@@ -1004,6 +1009,11 @@ presentation.
 
 *Source:* [Zav] Definition 2.1.1, p. 10.
 
+*In Tau Ceti:* `TauCeti.fpCompactificationProperty`, `TauCeti.FPCompactification`,
+`TauCeti.FPCompactification.ofHom`, `TauCeti.FPCompactification.baseChange`,
+`TauCeti.FPCompactification.baseChangeFunctor`, `TauCeti.FPCompactification.identity`,
+`TauCeti.Compactification.fpCompactificationProperty_identity_quotient_iff`.
+
 *Target names:* `fpProperty`, `FPCompactification`, `FPCompactification.mk`, `FPCompactification.forget`, `FPCompactification.finitePresentation`, `FPCompactification.baseChange`.
 
 *Needs:* EtaleCohomologyFoundations §G.1 (`Compactification`); Mathlib `AlgebraicGeometry.LocallyOfFinitePresentation`; Mathlib `AlgebraicGeometry.AffineSpace`.
@@ -1018,6 +1028,8 @@ a different, stronger condition, needed only for extending vector bundles.
 closed immersion; its image is open and dense, so it is all of `g⁻¹(j(Y))`.
 
 *Source:* [BP] Lemma 2.1.4 and its proof, p. 7; [Stacks] Lemma 38.32.1 (Tag 0ATU), last assertion.
+
+*In Tau Ceti:* `TauCeti.Compactification.strict_of_isDominant`.
 
 *Target names:* `strictFromDense`.
 
@@ -1042,6 +1054,8 @@ immersions and their triangles (SchemeAndStackFoundations §0.9 (`finite_present
 the equality of the two quasi-compact opens `g⁻¹(j(Y))` and `j'(Y)`.
 
 *Source:* [Zav] Lemma 2.1.4 and its proof, pp. 10–11.
+
+*In Tau Ceti:* (descent of objects) `TauCeti.Compactification.exists_iso_precomp_baseChange_of_isLimit`.
 
 *Target names:* `fpCompactificationLimit`.
 
@@ -1080,6 +1094,8 @@ and `E → B` is a strict refinement equalising `u,v`. No coherence assumption o
 
 *Source:* [Zav] Corollary 2.1.5 and its proof, p. 11; [Stacks] Lemma 29.22.12 (Tag 0818).
 
+*In Tau Ceti:* (the third clause, over any base) `TauCeti.FPCompactification.exists_strict_comp_eq_comp`.
+
 The theorem `fpStrictCofiltered` in `Suggested.lean` states all three geometric clauses
 directly on scheme maps: existence, common strict refinement, and strict equalisation of
 parallel arrows. The predicates `IsCompactification` and `IsStrictRefinement` spell out the
@@ -1103,9 +1119,11 @@ stability under products: on a common affine neighborhood the product equation i
 of the two non-zero-divisor equations. Arbitrary pullback need not preserve the condition.
 The new geometric target here is `L2/cartier-boundary-cofinal`.
 
-*Source:* Tau Ceti `2fd255d`, `TauCeti/AlgebraicGeometry/EffectiveCartierDivisor/Basic.lean`,
+*Source:* Tau Ceti `TauCeti/AlgebraicGeometry/EffectiveCartierDivisor/Basic.lean`,
 `AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier`; Stacks §31.14,
 Definition 31.14.1 and Lemma 31.14.2 (Tag 01WQ).
+
+*In Tau Ceti:* (stability under products) `TauCeti.isEffectiveCartier_mul`, `TauCeti.isEffectiveCartier_mul_iff`.
 
 **Checks.**
 
@@ -1135,9 +1153,10 @@ EtaleCohomologyFoundations §G.3 (coherent refinements).
 
 *Source:* [BP] Lemma 2.1.5 and its proof, p. 7, with the blow-up taken on the ambient compactification (§7).
 
-The theorem `cartierBoundary_strictRefinement` in `Suggested.lean` states the strict
-refinement existence assertion underlying this initiality, using the native effective
-Cartier ideal-sheaf predicate and its support.
+*In Tau Ceti:* `TauCeti.Compactification.cartierBoundaryProperty`,
+`TauCeti.Compactification.exists_strict_cartierBoundary`,
+`TauCeti.Compactification.initial_ι_cartierBoundaryProperty`,
+`TauCeti.Compactification.cartierBoundaryProperty_identity`.
 
 *Target names:* `cartierBoundary_initial`, `cartierBoundary_strictRefinement`.
 
@@ -1200,19 +1219,20 @@ SchemeAndStackFoundations §2.15 (`etale_cohomology_limits`).
 
 #### L2.10 Proper-support direct image over qcqs bases (`L2/scheme-support-extension`)
 
-Extend EtaleCohomologyFoundations §0.8's étale direct image with proper support from
-separated finitely presented maps to separated finite-type morphisms `f : Y → X` of qcqs
-schemes. On bounded-below complexes of modules over a ring killed by a positive integer
-invertible on X, for any compactification `f = p ∘ j` put `Rf_! = Rp_* ∘ j_!`. The result is
-independent of the compactification up to coherent isomorphism, and it
-satisfies `R(g ∘ f)_! ≅ Rg_! Rf_!` with identity and associativity coherence, base change along
-any cartesian square, and the projection formula `Rf_!(A ⊗ f*B) ≅ Rf_!A ⊗ B` for
-bounded-below A,B with B of finite Tor amplitude. It agrees with
-extension by zero for open immersions and with `Rf_*` for proper maps, and with the classical
-construction on the full finitely presented qcqs overlap, with its exchange and composition
-maps. For the perfection of such a map in
+EtaleCohomologyFoundations §0.8 defines the étale direct image with proper support `Rf_!`
+(`ClassicalAlgebraic.properSupports`) for every compactifiable map, hence, by its §G.2, for every
+separated finite-type morphism `f : Y → X` of qcqs schemes, finitely presented or not, on
+bounded-below complexes of étale sheaves of modules with torsion cohomology over any coefficient
+ring. That section gives `Rf_! ≅ Rp_* j_!` for every compactification `f = p ∘ j`, compatibly
+with morphisms of compactifications, the composition `R(g ∘ f)_! ≅ Rg_! Rf_!` with identity and
+associativity coherence, and agreement with extension by zero for open immersions and with `Rf_*`
+for proper maps; its §F.2.4 gives base change along every cartesian square of qcqs schemes, its
+§F.2.7 the projection formula for torsion coefficients, and its §F.2.1 proper base change for
+arbitrary torsion. This section uses that functor and introduces no second direct image with
+proper support. It adds the comparison `j_! → Rg_* j'_!` along strict refinements of
+compactifications below, where neither the ambient proper maps nor the refinement need be finitely
+presented. For the perfection of such a map in
 characteristic `p` it is transported through perfection, which does not change the étale site.
-No second direct image with proper support is introduced alongside the classical one.
 
 *Proof route.* Use Nagata and dense common refinements in the general compactification
 category (EtaleCohomologyFoundations §§G.1–G.3), without a finite-presentation assumption.
@@ -1225,23 +1245,14 @@ of Stacks Tag 0F7G; equivalently, pass through a dense replacement, whose two co
 agree by the supplier's uniqueness theorem. The canonical comparisons satisfy composition
 by pasting and the cocycle law by §G.3's comparison principle.
 
-Construct composition, base change and projection by this same proper/open calculus. On
-§0.8's finitely presented qcqs domain these are the supplied transformations, since they
-use the same compactification carrier and the same proper exchange. The separate theorem
+The separate theorem
 `L2/fp-strict-cofiltered` applies only to finitely presented interiors and is not needed
-for this finite-type extension. No descent of a non-finitely-presented proper map to a
+here. No descent of a non-finitely-presented proper map to a
 finite-presentation diagram is used.
 
 *API.*
 
-- `SchemeSupport.extend` (constructor): `Rf_!` on the bounded-below coefficient domain above for separated finite-type maps of qcqs schemes, restricting coherently to `ClassicalAlgebraic.properSupports` on every finitely presented map in that domain.
 - `SchemeSupport.strictRefinement` (compatibility): for every strict morphism `g : C' → C` of compactifications of such an f, the canonical `j_! → Rg_* j'_!` is an equivalence, with identity, composition and base-change coherence; neither ambient proper map nor g is assumed finitely presented.
-- `SchemeSupport.compactification` (characterisation): `Rf_! ≅ Rp_* j_!` for every compactification `f = p ∘ j`, compatibly with refinements.
-- `SchemeSupport.open` (simp): for an open immersion `j`, `Rj_!` is extension by zero.
-- `SchemeSupport.proper` (compatibility): for proper `f`, `Rf_! = Rf_*`.
-- `SchemeSupport.compose` (functoriality): `R(g ∘ f)_! ≅ Rg_! Rf_!`, with identity and associativity coherence.
-- `SchemeSupport.baseChange` (compatibility): for a cartesian square the canonical exchange `g* Rf_! → Rf'_! g'*` is an isomorphism, under the stated hypotheses on schemes and coefficients.
-- `SchemeSupport.projection` (compatibility): `Rf_!(A ⊗ f*B) ≅ Rf_!A ⊗ B`, with the coefficient and Tor bounds above; its unbounded extension uses the bounds of `L2/coefficient-and-unbounded-extension`.
 
 **Checks.**
 
@@ -1262,7 +1273,7 @@ finite-presentation diagram is used.
 *Source:* [ECD] proof of Proposition 27.4, p. 165; Stacks §63.9 (Tag 0F7H),
 Lemma 63.8.6 (Tag 0F7G), and Lemma 59.91.12 (Tag 0DDE).
 
-*Target names:* `SchemeSupport.extend`, `SchemeSupport.strictRefinement`, `SchemeSupport.compactification`, `SchemeSupport.«open»`, `SchemeSupport.compose`, `SchemeSupport.baseChange`, `SchemeSupport.projection`, `SchemeSupport.proper`.
+*Target names:* `SchemeSupport.strictRefinement`.
 
 *Needs:* §§L2.1, L2.3; EtaleCohomologyFoundations §§G.1–G.3 (general compactifications and coherent refinements); EtaleCohomologyFoundations §§0.7–0.8, F.2.1 (`VanishingCycles.properBaseChange`), F.3; EnhancedDerivedSheaves §§E1.3–E1.4, E3.4.
 
@@ -1292,7 +1303,8 @@ condition. Transport through perfections by the topological invariance of the é
 ring Λ killed by a positive integer invertible on X, construct
 `coefficientExtension` on `D̂(Y_ét, Λ) → D̂(X_ét, Λ)` after proving a locally uniform finite
 relative cohomological bound for the proper models. Prove that this extension of
-`SchemeSupport.extend` preserves small colimits on these presentable left-completed categories.
+EtaleCohomologyFoundations §0.8's `ClassicalAlgebraic.properSupports` preserves small colimits
+on these presentable left-completed categories.
 Define `SchemeSupport.upperShriek : D̂(X_ét, Λ) → D̂(Y_ét, Λ)` as its right adjoint and
 `SchemeSupport.extendAdj` as their adjunction. For `(Λ, I)` as in §2.1, with the finite-level
 annihilators invertible on X and the same relative bounds, construct
@@ -1980,9 +1992,10 @@ roadmap.
 ## 8. Suggested Lean forms
 
 `Suggested.lean` declares `IsCompactification` and `IsStrictRefinement` with explicit
-bodies on Mathlib scheme maps. It states `fpStrictCofiltered`,
-`cartierBoundary_strictRefinement` and `vectorBundleExtension_strictRefinement`, the geometric
-refinement theorems of L2. These are suggested forms, not an exhaustive checklist; the README
+bodies on Mathlib scheme maps. It states `fpStrictCofiltered` and
+`vectorBundleExtension_strictRefinement`, geometric refinement theorems of L2; the
+Cartier-boundary refinement of L2.7 is proved in the pinned Tau Ceti and is not restated
+there. These are suggested forms, not an exhaustive checklist; the README
 is definitive. The predicates record conditions on the maps of §2.6 and introduce no second
 compactification category.
 
@@ -2001,7 +2014,7 @@ and supplier contracts. Their signatures are omitted from the Lean file.
 For each exchange theorem the target is invertibility of the specified canonical map.
 `AdicSix.pullbackReduction` and `AdicSix.supportReduction` are the scalar-change maps, and
 `AdicSix.reduce` includes their right-adjoint mates under the named adjunctions. The maps
-`AdicSix.baseChangeMap`, `SchemeSupport.baseChangeMap`, the support exchanges of 27.4 and 27.5,
+`AdicSix.baseChangeMap`, the support exchanges of 27.4 and 27.5,
 and the direct-image exchange of 27.6 are retained as named constructions with this requirement.
 The identifications `Rf_! ≅ Rp_* j_!` commute with refinement. Tensor and internal-Hom
 comparisons require enhanced naturality and coherence. The normal-crossing comparison matches
