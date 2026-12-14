@@ -469,8 +469,8 @@ All files are under `TauCeti/`. Line numbers refer to revision `2fd255d`.
 - `TauCeti.PDE.exists_holderOnWith_preciseRepresentative` and
   `exists_holderOnWith_preciseRepresentative_of_isCompact`
   (`Analysis/PDE/Regularity/HolderContinuity.lean:76,162`): De Giorgi's Hölder continuity of
-  weak solutions of `−∂ⱼ(aⁱʲ∂ᵢu) = 0` under `UniformlyEllipticOn`, for a finite Sobolev
-  exponent with `1/2* + 1/n = 1/2` (hence `n ≥ 3`), with exponent and constant depending only on
+  weak solutions of `−∂ⱼ(aⁱʲ∂ᵢu) = 0` under `UniformlyEllipticOn`, in every dimension `n ≥ 1`,
+  with exponent and constant depending only on
   `λ, Λ, n` and the constant `C R^(−α) R^(−n/2) ‖u‖_{L²(Ω)}` on a set whose closed
   `R`-thickening lies in `Ω`; the representative is the precise representative. Its two inputs
   are pinned under the same predicate.
@@ -500,7 +500,8 @@ All files are under `TauCeti/`. Line numbers refer to revision `2fd255d`.
   `TauCeti.PDE.exists_ae_value_le_sub_mul_sub`, `…_or_add_mul_sub_le`,
   `TauCeti.PDE.exists_ae_value_mem_Icc_add_pow_mul_sub`, `…_add_mul_rpow_mul_sub` and
   `TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral`
-  (`Analysis/PDE/Regularity/Oscillation.lean:96,215,297,361,436`), all for `n ≥ 3`: the reduction
+  (`Analysis/PDE/Regularity/Oscillation.lean:96,215,297,361,436`), all in every dimension
+  `n ≥ 1`: the reduction
   of the supremum `u ≤ M − δ(M − k)` on `B(x₀, R/2)`, the oscillation-decay dichotomy for weak
   solutions, the geometric decay along the balls `B(x₀, R/4^j)`, the power law
   `osc_{B(x₀,r)} u ≤ C(r/R)^α osc_{B(x₀,R)} u` with `0 < α ≤ 1`, and the interior oscillation
@@ -2399,10 +2400,10 @@ more derivative of the coefficients or belongs to the non-divergence track.
 
 Local boundedness, Hölder continuity and the Harnack inequality for weak solutions of
 `−div(a∇u) = 0` with inverse-coercive, bounded measurable, not necessarily symmetric
-coefficients, in every dimension `n ≥ 1`. The `n ≥ 3` Hölder theorem under the pinned
+coefficients, in every dimension `n ≥ 1`. The Hölder theorem under the pinned
 operator-bound predicate, with `L²` norm and thickening radius, is the pinned
-`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`, and so are its two inputs for `n ≥ 3`
-under that predicate: De Giorgi's local boundedness, `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}`
+`TauCeti.PDE.exists_holderOnWith_preciseRepresentative`, in every dimension `n ≥ 1`, and so
+are its two inputs under that predicate: De Giorgi's local boundedness, `|u| ≤ D R^{−n/2}‖u‖_{L²(B(x₀,R))}`
 almost everywhere on `B(x₀, R/2)` for a weak solution and `B(x₀, R) ⊆ Ω`, `D = D(λ, Λ, n)`
 (`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`, from the energy
 recursion between truncation levels and the one-sided bound above a level), and the interior
@@ -2433,18 +2434,17 @@ almost everywhere, a weak solution of the homogeneous equation,
 `u(x) ≤ C(n, Λ/λ) u(y)` for almost every `x, y ∈ B(x₀, r)`, that is
 `ess sup_{B(x₀,r)} u ≤ C ess inf_{B(x₀,r)} u`, stated pairwise so that no junk value of a real
 essential supremum enters (`harnack_of_isWeakSolution_ball` in `Suggested.lean`); these give the
-strong maximum principle of §3.2 for weak solutions (Theorem 8.19). For `n ≥ 3` the route is
-the pinned chain: Caccioppoli, the energy recursion between truncation levels, local
-boundedness, level-set decay and oscillation decay, with the Sobolev–Poincaré inequality of
-§1.5 entering through the pinned Sobolev-exponent hypothesis, and the ball statement is the
+strong maximum principle of §3.2 for weak solutions (Theorem 8.19). In every dimension
+`n ≥ 1` the route is the pinned chain: Caccioppoli, the energy recursion between truncation
+levels, local boundedness, level-set decay and oscillation decay, and the ball statement is the
 pinned oscillation estimate rewritten as a Hölder bound on the precise representative, exactly
 as the pinned Hölder theorem does, with §4.1's adapter between the ellipticity predicates;
 Moser's iteration, as in the Armstrong–Kempe formalization (arXiv:2604.05984, `holder_Moser` in
 `DeGiorgi/Holder/PublicEstimate.lean`), is an alternative route whose unit-ball, `λ = 1`,
-`p₀ > 1` and representative conventions transfer to the statement above by scaling. The
-dimensions `n = 1, 2` are supplied by the one-dimensional absolutely continuous flux argument
-of §1.1 and the two-dimensional iteration with the finite-`q` critical Sobolev–Poincaré
-inequality of §1.4–§1.5, with their own constants; the pinned energy recursion applies there
+`p₀ > 1` and representative conventions transfer to the statement above by scaling. For
+`n = 1, 2` the one-dimensional absolutely continuous flux argument of §1.1 and the
+two-dimensional iteration with the finite-`q` critical Sobolev–Poincaré inequality of
+§1.4–§1.5 are alternative routes, with their own constants; the pinned energy recursion applies there
 verbatim once a Sobolev inequality with some exponent `q > 2` is supplied on `W^{1,2}_0` of the
 ball, which is the finite-`q` inequality for `n = 2` and the `L^∞` bound of §1.1 for `n = 1`.
 
@@ -2482,13 +2482,14 @@ ball, which is the finite-`q` inequality for `n = 2` and the `L^∞` bound of §
   against the inverse-coercive pair `(1, 1 + k²)` or `(1, 2)`, not the operator bound.
 
 *Needs:* for the Hölder estimate: Tau Ceti `TauCeti.PDE.exists_holderOnWith_preciseRepresentative`
-(the `n ≥ 3` model), `TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`,
+(the operator-bound model, in every dimension `n ≥ 1`),
+`TauCeti.PDE.exists_ae_abs_value_le_mul_rpow_mul_sqrt_setIntegral`,
 `TauCeti.PDE.exists_ae_value_mem_Icc_add_mul_rpow_mul_rpow_mul_sqrt_setIntegral`,
 `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_max_sub_sq_le`,
 `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le`,
 `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le`, the truncation
 `TauCeti.W1p.posPartAbove`, §1.5 Sobolev–Poincaré on balls, §4.1's adapter between the
-ellipticity predicates, and for `n = 1, 2` §1.1 and §1.4; for the inhomogeneous and lower-order
+ellipticity predicates, and for the alternative routes in `n = 1, 2` §1.1 and §1.4; for the inhomogeneous and lower-order
 versions: the same and §1.4's embeddings for the Morrey gains; for the weak Harnack and Harnack
 inequalities: Caccioppoli, the local boundedness estimate above, §1.5 and the John–Nirenberg
 inequality of §2.4 for the `log u` step.
