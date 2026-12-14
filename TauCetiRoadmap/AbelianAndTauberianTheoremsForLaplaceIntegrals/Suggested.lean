@@ -148,12 +148,13 @@ theorem tendsto_cpow_smul_improperLaplace_nhdsZero {f : ℝ → E} {ν : ℂ} {A
 /-! ### 3.1 Bounded functions: from Abel to Cesàro means -/
 
 /-- **3.1, Abel to Cesàro for bounded functions** (ABHN, Theorem 4.2.7). If `f` is locally
-integrable on `[0, ∞)`, bounded on `[τ, ∞)`, and `x 𝓛f(x) → A` as real `x → 0+`, then
-`t⁻¹ ∫₀^t f → A`. -/
+integrable on `[0, ∞)` and bounded on `[τ, ∞)`, the transform converges absolutely for `x > 0`;
+if moreover `x 𝓛f(x) → A` as real `x → 0+`, then `t⁻¹ ∫₀^t f → A`. -/
 theorem tendsto_average_of_tendsto_smul_improperLaplace {f : ℝ → E} {τ M : ℝ} {A : E}
     (hf : LocallyIntegrableOn f (Ici 0)) (hM : ∀ᵐ t ∂(volume.restrict (Ici τ)), ‖f t‖ ≤ M)
     (hA : Tendsto (fun x : ℝ ↦ (x : ℂ) • improperLaplace f x) (𝓝[>] 0) (𝓝 A)) :
-    Tendsto (fun t : ℝ ↦ (t : ℂ)⁻¹ • ∫ u in (0 : ℝ)..t, f u) atTop (𝓝 A) :=
+    (∀ x : ℝ, 0 < x → IntegrableOn (fun t : ℝ ↦ Complex.exp (-(x : ℂ) * t) • f t) (Ioi 0)) ∧
+      Tendsto (fun t : ℝ ↦ (t : ℂ)⁻¹ • ∫ u in (0 : ℝ)..t, f u) atTop (𝓝 A) :=
   sorry
 
 /-- **3.1, density of the exponentials** (ABHN, Lemma 1.7.1). The functions `u ↦ e^{-βu}`,
@@ -224,14 +225,14 @@ theorem hasImproperLaplace_zero_of_tendsto_improperLaplace_of_le_mul {f : ℝ �
 /-! ## Layer 4: the original from the leading singularity -/
 
 /-- **4.1, the expansion of the original from the leading singularity** (Doetsch,
-Theorem 37.1). Let `π/2 < ψ ≤ π`, let `F` be holomorphic on the sector
+Theorem 37.1, for `ψ < π`). Let `π/2 < ψ < π`, let `F` be holomorphic on the sector
 `{s ≠ α₀ : |arg (s - α₀)| ≤ ψ}` and tend to `0` at infinity there, let
 `F(s) ~ ∑ c_n (s - α₀)^{ν_n}` as `s → α₀` in the sector with `Re ν_n` strictly increasing, and let
 `f(t)` be the principal-value Bromwich integral of `F` along `Re s = a > Re α₀` for `t > T`.
 Then `f(t) ~ e^{α₀ t} ∑ c_n t^{-ν_n-1} / Γ(-ν_n)` as `t → ∞`; the coefficient vanishes when
 `ν_n ∈ {0, 1, 2, …}` (Mathlib's `Γ` is `0` there, and `0⁻¹ = 0`). -/
 theorem hasAsymptoticExpansion_atTop_of_singularity {F : ℂ → E} {f : ℝ → E} {α₀ : ℂ}
-    {ψ a T : ℝ} (hψ : π / 2 < ψ) (hψπ : ψ ≤ π)
+    {ψ a T : ℝ} (hψ : π / 2 < ψ) (hψπ : ψ < π)
     (hF : DifferentiableOn ℂ F {s : ℂ | s ≠ α₀ ∧ |Complex.arg (s - α₀)| ≤ ψ})
     (hF₀ : Tendsto F (cocompact ℂ ⊓ 𝓟 {s : ℂ | |Complex.arg (s - α₀)| ≤ ψ}) (𝓝 0))
     {ν : ℕ → ℂ} (hν : StrictMono fun n ↦ (ν n).re) {c : ℕ → E}
@@ -304,16 +305,18 @@ theorem exists_memLp_top_hasLaplace_iff_widderNorm_lt_top {r : ℝ → ℂ}
 
 /-! ## Layer 6: the heat-kernel pairs -/
 
-/-- The heat (first-passage) kernel `ψ_a(t) = a/(2√π) t^{-3/2} e^{-a²/(4t)}` with complex
-parameter `a`, read on `t > 0` (Doetsch, table, p. 320, no. 49). -/
-def heatKernel (a : ℂ) (t : ℝ) : ℂ :=
+/-- The first-passage kernel `ψ_a(t) = a/(2√π) t^{-3/2} e^{-a²/(4t)}` with complex parameter `a`,
+read on `t > 0` (Doetsch, table, p. 320, no. 49). It is not the Gauss–Weierstrass kernel
+`TauCeti.heatKernel` of Tau Ceti (module `TauCeti.Analysis.PDE.HeatKernel.Basic`); on `ℝ`, for
+real `a > 0` and `t > 0`, `ψ_a(t) = (a/t) · TauCeti.heatKernel t a`. -/
+def firstPassageKernel (a : ℂ) (t : ℝ) : ℂ :=
   a / (2 * (Real.sqrt π : ℂ)) * (t : ℂ) ^ (-(3 / 2 : ℂ)) * Complex.exp (-a ^ 2 / (4 * t))
 
 /-- **6.1, the heat-kernel pair** (Doetsch, table, p. 320, no. 49). For
 `Re a² > 0`, `Re a > 0` and `Re s > 0`, `𝓛ψ_a(s) = e^{-a√s}`, principal root. -/
-theorem hasLaplace_heatKernel {a s : ℂ} (ha : 0 < (a ^ 2).re) (ha' : 0 < a.re)
+theorem hasLaplace_firstPassageKernel {a s : ℂ} (ha : 0 < (a ^ 2).re) (ha' : 0 < a.re)
     (hs : 0 < s.re) :
-    TauCeti.HasLaplace (heatKernel a) s (Complex.exp (-(a * s ^ (1 / 2 : ℂ)))) :=
+    TauCeti.HasLaplace (firstPassageKernel a) s (Complex.exp (-(a * s ^ (1 / 2 : ℂ)))) :=
   sorry
 
 /-- **6.2, the companion pair** (Doetsch, table, p. 320, no. 50). For `Re a² ≥ 0`, `Re a ≥ 0`
@@ -327,9 +330,11 @@ theorem hasLaplace_cpow_neg_half_mul_cexp {a s : ℂ} (ha : 0 ≤ (a ^ 2).re) (h
 
 /-- **6.3, the convolution semigroup** (Doetsch, §11, (3), pp. 56–57): `ψ_a ∗ ψ_b = ψ_{a+b}` on
 `(0, ∞)` for `a, b > 0`. -/
-theorem posConvolution_heatKernel {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {t : ℝ} (ht : 0 < t) :
-    MeasureTheory.posConvolution (heatKernel a) (heatKernel b) (ContinuousLinearMap.mul ℝ ℂ)
-      volume t = heatKernel ((a + b : ℝ) : ℂ) t :=
+theorem posConvolution_firstPassageKernel {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {t : ℝ}
+    (ht : 0 < t) :
+    MeasureTheory.posConvolution (firstPassageKernel a) (firstPassageKernel b)
+        (ContinuousLinearMap.mul ℝ ℂ) volume t =
+      firstPassageKernel ((a + b : ℝ) : ℂ) t :=
   sorry
 
 #check @MeasureTheory.posConvolution

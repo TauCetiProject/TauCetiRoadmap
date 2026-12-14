@@ -51,8 +51,9 @@ Layers 4 and 6 use only the suppliers and earlier sections of their own layer.
 ## Conventions
 
 - **Values.** `E` is a complex Banach space (`NormedAddCommGroup E`, `NormedSpace ℂ E`,
-  `CompleteSpace E`). Section 3.5 and Layer 6 are scalar; 5.2 is stated for `ℂ`, where the
-  Radon–Nikodym property holds; the rest is `E`-valued.
+  `CompleteSpace E`). Section 3.5, the density statement of 3.1 (real `L¹(0, ∞)`), the function
+  forms of 3.6 (`g ≥ 0`) and Layer 6 are scalar; 5.3 is stated for `ℂ`, where the Radon–Nikodym
+  property holds; the rest is `E`-valued, including the norm identity 5.2.
 - **The improper transform** is the one of LaplaceTransformConditionalConvergenceAndAbscissae
   §1.1: `HasImproperLaplace f s F` says that `f` is locally integrable on `[0, ∞)` and
   `∫₀^T e^{−st} f(t) dt → F` as `T → ∞`; `ImproperLaplaceConvergent f s` is
@@ -77,8 +78,11 @@ Layers 4 and 6 use only the suppliers and earlier sections of their own layer.
   `ℝ≥0∞`; a real supremum would give the junk value `0` for an unbounded family.
   `r⁽ᵏ⁾` is `iteratedDeriv k r`, which agrees on `(0, ∞)` with the derivatives of `r` there when
   `r` is smooth on `(0, ∞)`.
-- **The heat kernel** is `ψ_a(t) = a/(2√π) t^{−3/2} e^{−a²/(4t)}` for `t > 0`, with complex `a`
-  (`heatKernel a t`); its values for `t ≤ 0` do not enter any statement.
+- **The first-passage kernel** is `ψ_a(t) = a/(2√π) t^{−3/2} e^{−a²/(4t)}` for `t > 0`, with
+  complex `a` (`firstPassageKernel a t`); its values for `t ≤ 0` do not enter any statement. It
+  is not the Gauss–Weierstrass kernel `TauCeti.heatKernel t x = (4πt)^{−n/2} e^{−‖x‖²/(4t)}` of
+  the pinned Tau Ceti; for real `a > 0` and `n = 1`, `ψ_a(t) = (a/t) · TauCeti.heatKernel t a`
+  (6.1).
 
 ## Layer 1: Abelian theorems as `s → ∞`
 
@@ -237,7 +241,7 @@ AsymptoticExpansions §4.1; Tau Ceti `TauCeti.HasLaplace`.
   `s^{1/2} F(s) = √π e^s erfc √s → √π`; at `s = 10⁻⁶ + 5·10⁻⁷ i` the value is
   `1.7704 − 0.0005i` against `√π = 1.77245…` (mpmath).
 - Final value: `f(t) = sin t / t`, `F(x) = arctan(1/x) → π/2 = ∫₀^∞ sin t / t dt`.
-- Negative control for the converse (Doetsch, p. 233): `f = sin` has `s F(s) = s²/(s² + 1) → 0`
+- Negative control for the converse (Doetsch, p. 233): `f = sin` has `s F(s) = s/(s² + 1) → 0`
   and `F(s) → 1`, while `f(t)` has no limit and `∫₀^T sin = 1 − cos T` does not converge.
 - Negative control for `Re ν > −1`: `f(t) = (1 + t)^{−1}` has `t f(t) → 1` (`ν = −1`), and
   `F(s) = e^s E₁(s) → ∞` as `s → 0+` (`17.84…` at `s = 10⁻⁸`), not `Γ(0) · 1`.
@@ -430,12 +434,18 @@ LaplaceTransformConditionalConvergenceAndAbscissae §1.5.
 ### 4.1 The singular expansion
 
 - **The expansion of the original from the leading singularity**
-  (`hasAsymptoticExpansion_atTop_of_singularity`): let `π/2 < ψ ≤ π`, let `F` be holomorphic on
+  (`hasAsymptoticExpansion_atTop_of_singularity`): let `π/2 < ψ < π`, let `F` be holomorphic on
   the sector `S = {s ≠ α₀ : |arg(s − α₀)| ≤ ψ}` and tend to `0` as `|s| → ∞` in `S`, let
   `F(s) ∼ ∑ c_n (s − α₀)^{ν_n}` as `s → α₀` in `S`, with `Re ν_n` strictly increasing, and let
   `f(t)` be the principal-value Bromwich integral of `F` on a line `Re s = a > Re α₀` for
   `t > T`. Then `f(t) ∼ e^{α₀ t} ∑ c_n t^{−ν_n−1}/Γ(−ν_n)` as `t → ∞`, the coefficient being `0`
   when `ν_n ∈ {0, 1, 2, …}` (Doetsch, Theorem 37.1, pp. 254–255).
+- **The opening `ψ < π`.** Doetsch allows `ψ = π`, with the two rays of the contour on the two
+  sides of a branch cut. With the principal argument used here the set `S` at `ψ = π` would be
+  the punctured plane `ℂ ∖ {α₀}`, on which a branch point such as `(s − α₀)^{−1/2}` is not
+  holomorphic. The case `ψ = π` adds nothing for real `t`: a function that satisfies Doetsch's
+  hypotheses at `ψ = π` satisfies those stated here for every `ψ ∈ (π/2, π)`, with the same
+  conclusion.
 
 *Proof route* (Doetsch's proof). Shift `α₀` to `0` by damping. By Cauchy's theorem and the decay of
 `F` at infinity in `S` (Jordan's lemma on the arcs), the Bromwich line can be replaced for `t > 0`
@@ -505,8 +515,12 @@ Then `Φ(t) = T 1_{[0,t]}` is `‖T‖`-Lipschitz with `Φ(0) = 0`. For a partit
 `∑_j e_x(t_j) (Φ(t_j) − Φ(t_{j−1}))` under `T`, a Riemann–Stieltjes sum, and these step functions
 tend to `e_x` in `L¹(0, ∞)` as the mesh tends to `0` and `t_n → ∞`. The sums tend to
 `∫₀^∞ e^{−xt} dΦ(t) = x 𝓛Φ(x)` (summation by parts turns them into Riemann sums of
-`x ∫ e^{−xt} Φ(t) dt`, and `Φ(t) = O(t)`), so `r(x) = T e_x = x 𝓛Φ(x)`. Uniqueness of `Φ` (the
-transform determines a Lipschitz `Φ`) identifies it in the isometry.
+`x ∫ e^{−xt} Φ(t) dt`, and `Φ(t) = O(t)`), so `r(x) = T e_x = x 𝓛Φ(x)`. Uniqueness of `Φ`
+identifies it in the isometry: if `Φ` and `Φ′` are Lipschitz with `x 𝓛Φ(x) = x 𝓛Φ′(x)` for
+`x > 0`, the transform of `Φ − Φ′` vanishes on `(0, ∞)`, hence on `Re s > 0` by holomorphy (§1.5
+there) and the identity theorem, so `Φ = Φ′` almost everywhere by
+LaplaceTransformConditionalConvergenceAndAbscissae §4.2 at `h = 0`, which is stated for
+`E`-valued functions, and everywhere by continuity.
 
 *Needs:* §3.1; LaplaceTransformConditionalConvergenceAndAbscissae §§1.5, 3.1, 4.2; Tau Ceti
 `TauCeti.HasLaplace`, `TauCeti/Analysis/LaplaceTransform/PostWidder.lean`.
@@ -581,15 +595,17 @@ the two derivatives, the second times `i`, and the integration rule gives
 
 ## Layer 6: the heat-kernel pairs
 
-### 6.1 The heat kernel and its transform
+### 6.1 The first-passage kernel and its transform
 
-- **The heat kernel** (`heatKernel`): `ψ_a(t) = a/(2√π) t^{−3/2} e^{−a²/(4t)}` for `t > 0` and
+- **The first-passage kernel** (`firstPassageKernel`): `ψ_a(t) = a/(2√π) t^{−3/2} e^{−a²/(4t)}`
+  for `t > 0` and
   complex `a` (Doetsch, table, p. 320, no. 49). For `a > 0` it is the density of the first
   passage time of Brownian motion with variance `2t` to the level `a`, the Lévy law of location
   `0` and scale `a²/2` of Tau Ceti's `TauCeti/Probability/Distributions/Levy/Basic.lean`.
-- **The heat-kernel pair** (`hasLaplace_heatKernel`): for `Re a² > 0`, `Re a > 0` and `Re s > 0`,
-  the transform of `ψ_a` converges absolutely to `e^{−a√s}`, principal root (Doetsch, table,
-  p. 320, no. 49, for `a > 0`; here for complex `a` in the sector `|arg a| < π/4`).
+- **The heat-kernel pair** (`hasLaplace_firstPassageKernel`): for `Re a² > 0`, `Re a > 0` and
+  `Re s > 0`, the transform of `ψ_a` converges absolutely to `e^{−a√s}`, principal root
+  (Doetsch, table, p. 320, no. 49, for `a > 0`; here for complex `a` in the sector
+  `|arg a| < π/4`).
 - **The complementary error function** (prose corollary): for `a ≥ 0` and `Re s > 0`, the
   transform of `erfc(a/(2√t))` is `e^{−a√s}/s` (Doetsch, table, p. 320, no. 53). Route:
   `erfc(a/(2√t)) = ∫₀^t ψ_a` for `a > 0`, and the integration rule
@@ -611,11 +627,16 @@ of StochasticCalculus §6.2 after the time change `t ↦ 2t`.
 `TauCeti/Probability/Distributions/Levy/Transforms.lean`.
 
 **Checks.**
-- `heatKernel`, mass: for `a = 1`, `∫₀^∞ ψ_1 = 1` (mpmath), the value of `e^{−a√s}` at `s = 0`.
-- `heatKernel`, agreement with the library: for `a > 0`, `ψ_a(t)` equals the Lévy density
+- `firstPassageKernel`, mass: for `a = 1`, `∫₀^∞ ψ_1 = 1` (mpmath), the value of `e^{−a√s}` at
+  `s = 0`.
+- `firstPassageKernel`, agreement with the library: for `a > 0`, `ψ_a(t)` equals the Lévy density
   `√(c/(2π)) t^{−3/2} e^{−c/(2t)}` with `c = a²/2`.
-- `heatKernel`, negative control for the normalization: with `1/(2√π)` in place of `a/(2√π)` the
-  mass would be `1/a`, and the transform `e^{−a√s}/a`, not `1` at `s = 0`.
+- `firstPassageKernel`, relation to the Gauss–Weierstrass kernel of the pinned Tau Ceti on `ℝ`:
+  for real `a > 0` and `t > 0`, `ψ_a(t) = (a/t) · TauCeti.heatKernel t a`, and the kernel of 6.2
+  is `2 · TauCeti.heatKernel t a`; at `a = 1`, `t = 2` the three values are `0.0880163317…`,
+  `0.1760326634…` and `0.3520653268…` (mpmath).
+- `firstPassageKernel`, negative control for the normalization: with `1/(2√π)` in place of
+  `a/(2√π)` the mass would be `1/a`, and the transform `e^{−a√s}/a`, not `1` at `s = 0`.
 - The pair at `a = 1`, `s = 2`: both sides are `0.2431167344…`; at `a = 1 + 0.5i`, `s = 2 + i`:
   both sides are `0.1327171977 − 0.2431901755i` (mpmath).
 - Negative control for `Re a² > 0`: at `a = 1 + i` (`a² = 2i`) `|ψ_a(t)|` is a multiple of
@@ -653,8 +674,8 @@ Mathlib `integral_gaussian`.
 
 ### 6.3 The convolution semigroup
 
-- **The convolution semigroup** (`posConvolution_heatKernel`): `ψ_a ∗ ψ_b = ψ_{a+b}` on `(0, ∞)`
-  for `a, b > 0` (Doetsch, §11, (3), pp. 56–57).
+- **The convolution semigroup** (`posConvolution_firstPassageKernel`): `ψ_a ∗ ψ_b = ψ_{a+b}` on
+  `(0, ∞)` for `a, b > 0` (Doetsch, §11, (3), pp. 56–57).
 
 *Proof route* (Doetsch's). By 6.1 and the convolution theorem
 (LaplaceTransformConditionalConvergenceAndAbscissae §3.4) the transform of `ψ_a ∗ ψ_b` is
@@ -716,8 +737,8 @@ Abelian theorem (1.2), Watson's lemma under conditional convergence (1.3), the A
 the origin with the final value theorem and the Cesàro form in sectors (2.1), the Tauberian
 theorems of 3.1–3.5, the function and Cesàro forms of Karamata's theorem (3.6), the singular
 expansion of the original (4.1), the Widder norm, the norm identity, Widder's characterization
-and the Lipschitz representation with its isometry (Layer 5), the heat kernel with the pairs
-for complex `a` and the convolution semigroup (6.1–6.3). The Laplace forms of 6.4 are
+and the Lipschitz representation with its isometry (Layer 5), the first-passage kernel with the
+pairs for complex `a` and the convolution semigroup (6.1–6.3). The Laplace forms of 6.4 are
 corollaries of SpecialFunctionsBessel §11.2, not owned targets.
 
 **Not owned here.**
@@ -809,7 +830,8 @@ corollaries of SpecialFunctionsBessel §11.2, not owned targets.
   3.3, 5.2, 5.3, 6.1).
 - §3.3: the differentiation rule (1.1 corollary).
 - §3.4: the convolution theorem with one absolutely convergent factor (6.3, 6.4).
-- §4.2: functions vanishing on `(h, ∞)`, at `h = 0` uniqueness (5.1, 6.3, 6.4).
+- §4.2: `E`-valued functions vanishing on `(h, ∞)`; at `h = 0`, uniqueness (5.1 for `E`-valued
+  `Φ`, 6.3, 6.4).
 
 ### From [AsymptoticExpansions](../AsymptoticExpansions/README.md)
 
