@@ -42,12 +42,13 @@ of the causal propagator and Bär's Green-hyperbolic operators. Layer 9 treats s
 systems and Dirac-type operators, Layer 10 the Maxwell and Proca equations, Layer 11 conformal
 covariance and the Penrose compactification, and Layer 12 Gaussian beams.
 
-The main sources are Bär, Ginoux and Pfäffle (2007), Bär (2015), Friedlander (1975), Günther
-(1988), Ringström (2009), Alinhac (2010), Christodoulou (2000, 1986), Hawking and Ellis (1973),
-Riesz (1949), Dimock (1982), Pfenning (2009), Sanders, Dappiaggi and Hack (2014), Penrose (1965),
-Ralston (1969, 1982) and Sbierski (2015). They were not checked against their texts for this
-roadmap. Books are cited by chapter where a chapter is given and otherwise as a whole; papers are
-cited by article.
+The main sources are Bär, Ginoux and Pfäffle (2007), Bär (2015), Friedlander (1975), Günther (1988),
+Ringström (2009), Alinhac (2010), Christodoulou (2000, 1986), Hawking and Ellis (1973), Riesz
+(1949), Dimock (1982), Pfenning (2009), Sanders, Dappiaggi and Hack (2014), Penrose (1965), Ralston
+(1969, 1982) and Sbierski (2015). Theorem numbers in Bär, Ginoux and Pfäffle, Bär (2015), Pfenning,
+Sanders, Dappiaggi and Hack, and Sbierski are those of their arXiv versions. The other works, and
+these five where no number is given, are cited as general references for the topic of the section:
+books by chapter where a chapter is given and otherwise as a whole, papers by article.
 
 ## Conventions
 
@@ -167,10 +168,10 @@ PseudodifferentialOperators P1.0; Tau Ceti `LinearMap.BilinForm.IsLorentzian`,
 
 ### 1.2 The Weitzenböck connection
 
-Prove (Bär, Ginoux and Pfäffle, Chapter 1): for a normally hyperbolic `P` on `E` there are exactly
-one connection `∇` on `E`, the *Weitzenböck connection* of `P`, and one endomorphism field
-`B ∈ C^∞(M, End E)` with `P = ∇*∇ + B`. In a chart and local frame with
-`P = −g^{μν}∂_μ∂_ν + A^μ∂_μ + B₀`, the connection is `∇_μ = ∂_μ + ω_μ` with
+Prove (Bär, Ginoux and Pfäffle, Lemmas 1.5.5–1.5.6, where it is the `P`-compatible connection): for
+a normally hyperbolic `P` on `E` there are exactly one connection `∇` on `E`, the *Weitzenböck
+connection* of `P`, and one endomorphism field `B ∈ C^∞(M, End E)` with `P = ∇*∇ + B`. In a chart
+and local frame with `P = −g^{μν}∂_μ∂_ν + A^μ∂_μ + B₀`, the connection is `∇_μ = ∂_μ + ω_μ` with
 `ω_μ = ½ g_{μρ}(g^{αβ}Γ^ρ_{αβ} − A^ρ)`, and `B = P − ∇*∇` is of order zero. Here `∇*∇ = −tr_g∇²` is
 built from `∇` and the Levi-Civita connection of SemiRiemannianFoundations §2.4 (Conventions);
 P1.0's `∇*∇` is Riemannian and is not used.
@@ -264,7 +265,8 @@ future and past cones, and `C^±(0) = ∂J^±(0)` the light cones. In `Suggested
 For `α ∈ ℂ` put `C(α, n) = 2^{1−α}π^{(1−n)/2}/(Γ(α/2)Γ((α − n + 1)/2))`, an entire function of `α`
 with `1/Γ` entire (`rieszConst`), and define the *Riesz functions*
 `R_±(α)(t, x) = C(α, n)γ(t, x)^{(α−n−1)/2}` on the interior of `J^±(0)` and `0` elsewhere
-(`rieszFunction` is `R_+`). Prove (Bär, Ginoux and Pfäffle, Chapter 1; Riesz 1949):
+(`rieszFunction` is `R_+`). Prove (Bär, Ginoux and Pfäffle, Definition 1.2.1, Lemma 1.2.2,
+Proposition 1.2.4; Riesz 1949):
 
 - **Local integrability** (`locallyIntegrable_rieszFunction`). For `Re α > n − 1`, `R_±(α)` is
   locally integrable, and for every test function `φ` the map `α ↦ ∫R_±(α)φ` is holomorphic on
@@ -298,7 +300,7 @@ from the case `ξ = 0` by a Lorentz boost.
 
 ### 2.2 Analytic continuation and the recursion
 
-Prove (Bär, Ginoux and Pfäffle, Chapter 1; Riesz 1949):
+Prove (Bär, Ginoux and Pfäffle, Definition 1.2.1, Lemma 1.2.2, Proposition 1.2.4; Riesz 1949):
 
 - **Recursion for functions** (`dAlembertian`, `integral_rieszFunction_add_two_mul_dAlembertian`).
   For `Re α > n − 1` and every test function `φ`, `∫R_±(α + 2)□φ = ∫R_±(α)φ`. For every `α`,
@@ -413,8 +415,8 @@ positive function with `dV_g = μ_p · (exp_p)_*(dV_{g_p})` on `Ω`, `μ_p(p) = 
 
 For `Re α > n − 1` let `R^Ω_±(α, p)` be the function `C(α, n)Γ_p^{(α−n−1)/2}` on the interior of
 `J^±_Ω(p)` and `0` elsewhere; for every `α`, `R^Ω_±(α, p)[φ] = R_±(α)[(μ_pφ) ∘ exp_p]`, with
-`R_±(α)` of §2.2 on `T_pM ≅ ℝ^{1,n}` through a future-oriented orthonormal basis. Prove (Bär,
-Ginoux and Pfäffle, Chapter 1; Friedlander):
+`R_±(α)` of §2.2 on `T_pM ≅ ℝ^{1,n}` through a future-oriented orthonormal basis. Prove (Bär, Ginoux
+and Pfäffle, Lemma 1.3.19, Proposition 1.4.2; Friedlander):
 
 - **The function Γ.** `Γ` is smooth and symmetric; `Γ_p > 0` on the interiors of `J^±_Ω(p)`,
   `Γ_p = 0` on `C^±_Ω(p)`; `grad Γ_p = −2P_p`, with `P_p` the position vector field of
@@ -453,9 +455,10 @@ the transport equations, with `P` acting in `x`:
 - `∇_{grad Γ_p}V⁰_p − ½(□Γ_p − 2N)V⁰_p = 0` with `V⁰_p(p) = id`;
 - `∇_{grad Γ_p}V^k_p − (½(□Γ_p − 2N) + 2k)V^k_p = 2kPV^{k−1}_p` for `k ≥ 1`.
 
-Prove (Bär, Ginoux and Pfäffle, Chapter 2; Friedlander; Günther): the transport
-equations have exactly one smooth solution, `V^k` is smooth on `Ω × Ω`, `V⁰_p = μ_p^{−1/2}Π_p`, with
-`Π_p(x)` the parallel transport of `∇` along the geodesic from `p` to `x`, and for `k ≥ 1`
+Prove (Bär, Ginoux and Pfäffle, Definition 2.2.1, Lemma 2.2.2, Proposition 2.3.1; Friedlander;
+Günther): the transport equations have exactly one smooth solution, `V^k` is smooth on `Ω × Ω`,
+`V⁰_p = μ_p^{−1/2}Π_p`, with `Π_p(x)` the parallel transport of `∇` along the geodesic from `p` to
+`x`, and for `k ≥ 1`
 `V^k_p(x) = −kμ_p(x)^{−1/2}∫₀¹s^{k−1}μ_p(x_s)^{1/2}Π_{x_s→x}(PV^{k−1}_p)(x_s) ds`, where
 `x_s = exp_p(s exp_p^{−1}x)` and `Π_{x_s→x}` is parallel transport along the geodesic.
 
@@ -477,7 +480,7 @@ Smoothness in `(p, x)` follows from smooth dependence of `exp` on `(p, z)`.
 
 ### 3.3 The formal fundamental solution
 
-Prove (Bär, Ginoux and Pfäffle, Chapter 2): for every `K ∈ ℕ`, in distributions on `Ω`,
+Prove (Bär, Ginoux and Pfäffle, Lemmas 1.5.5–1.5.6): for every `K ∈ ℕ`, in distributions on `Ω`,
 `P(Σ_{k=0}^K V^k_pR^Ω_±(2 + 2k, p)) = δ_p + (PV^K_p)R^Ω_±(2K + 2, p)`. The formal series
 `R̃_±(p) = Σ_k V^k_pR^Ω_±(2 + 2k, p)` is the *formal fundamental solution*; when it converges in
 distributions with its image under `P`, it is a fundamental solution supported in `J^±_Ω(p)`.
@@ -514,9 +517,10 @@ of `P` at `x` on an open set `U`* is a continuous linear map `F : C^∞_c(U, E*)
 
 ### 4.1 Local fundamental solutions
 
-Prove (Bär, Ginoux and Pfäffle, Chapters 2–3; Friedlander): every point of `Ω` has a neighbourhood
-basis of open sets `Ω′` with compact closure in `Ω`, `J^±_{Ω′}(x) = J^±_Ω(x) ∩ Ω′` for `x ∈ Ω′`, and
-`J^+_{Ω′}(x) ∩ J^−_{Ω′}(y)` compact for `x, y ∈ Ω′`, such that:
+Prove (Bär, Ginoux and Pfäffle, Propositions 2.4.6, 2.4.11, 2.5.1, Theorem 3.1.1, Corollary 3.1.2;
+Friedlander): every point of `Ω` has a neighbourhood basis of open sets `Ω′` with compact closure in
+`Ω`, `J^±_{Ω′}(x) = J^±_Ω(x) ∩ Ω′` for `x ∈ Ω′`, and `J^+_{Ω′}(x) ∩ J^−_{Ω′}(y)` compact for
+`x, y ∈ Ω′`, such that:
 
 - **Existence.** For every `x ∈ Ω′` there are fundamental solutions `F_±(x)` of `P` at `x` on `Ω′`
   with `supp F_±(x) ⊆ J^±_{Ω′}(x)`, and `x ↦ F_±(x)[φ]` is smooth for each `φ`.
@@ -564,7 +568,8 @@ the expansion. On the cone only the term `k = N/2 − 1` survives, and `R(N) = C
 odd, the leading term is `C(2, n)V⁰_xΓ_x^{(1−n)/2}` with `C(2, n) ≠ 0` and `V⁰_x(x) = id`; on
 `J^±(x)` the other terms are smaller by a factor `O(Γ_x) = O(diam(Ω′)²)`, so for small `Ω′` `F_±(x)`
 vanishes nowhere in the interior of `J^±_{Ω′}(x)`; the same holds for `N = 2`, where
-`F_±(x) = ½V⁰_x` on the cone near `x`.
+`F_±(x) = ½V⁰_x` on the cone near `x`. The bound is uniform as `Ω′` shrinks: by the uniqueness of
+§4.1, `F_±(x)` on a smaller `Ω″ ⊆ Ω′` of §4.1 is the restriction of `F_±(x)` on `Ω′`.
 
 *Needs:* §4.1; Layer 3.
 
@@ -580,7 +585,7 @@ vanishes nowhere in the interior of `J^±_{Ω′}(x)`; the same holds for `N = 2
 
 Let `Ω′` be as in §4.1, and let `F^t_∓(x)` be the fundamental solutions of `P^t` at `x`. For
 `f ∈ C^∞_c(Ω′, E)` define `(G^{Ω′}_±f)(x) = F^t_∓(x)[f] ∈ E_x`. Prove (Bär, Ginoux and Pfäffle,
-Chapter 2):
+Theorem 2.6.4):
 
 - `G^{Ω′}_±f ∈ C^∞(Ω′, E)`, `PG^{Ω′}_±f = f`, `G^{Ω′}_±Pf = f` and
   `supp G^{Ω′}_±f ⊆ J^±_{Ω′}(supp f)`;
@@ -783,7 +788,7 @@ there; continuity gives the boundary points of `D^+_U(A)`.
 ### 6.3 Uniqueness and supports
 
 Let `M` be globally hyperbolic and `Σ` a smooth spacelike Cauchy surface with future unit normal
-`ν`. Prove (Bär, Ginoux and Pfäffle, Chapter 3; Ringström, Part I):
+`ν`. Prove (Bär, Ginoux and Pfäffle, Lemma 3.2.2, Theorems 3.2.11–3.2.12; Ringström, Part I):
 
 - **Uniqueness.** If `u ∈ C²(M, E)`, `Pu = 0` and `u = ∇_νu = 0` on `Σ`, then `u = 0`.
 - **Supports.** If `Pu = f`, `u|_Σ = u₀` and `∇_νu|_Σ = u₁`, then `u` vanishes outside
@@ -859,11 +864,11 @@ the globally hyperbolic slab `t^{−1}((s − 1, s + ε))`.
 ### 7.2 The Cauchy problem for smooth data
 
 Let `Σ` be a smooth spacelike Cauchy surface with future unit normal `ν`. Prove (Bär, Ginoux and
-Pfäffle, Chapter 3; Ringström, Part I): for `u₀, u₁ ∈ C^∞_c(Σ, E)` and `f ∈ C^∞_c(M, E)` there is
-exactly one `u ∈ C^∞(M, E)` with `Pu = f`, `u|_Σ = u₀` and `∇_νu|_Σ = u₁`; it satisfies
-`supp u ⊆ J(supp u₀ ∪ supp u₁ ∪ supp f)`, and the map `(u₀, u₁, f) ↦ u` is linear and continuous
-from `C^∞_c(Σ, E)² × C^∞_c(M, E)` to `C^∞(M, E)`. The same holds for `f ∈ C^∞_sc(M, E)`, with the
-support of §6.3, so that `u ∈ C^∞_sc(M, E)`.
+Pfäffle, Lemma 3.2.2, Theorems 3.2.11–3.2.12; Ringström, Part I): for `u₀, u₁ ∈ C^∞_c(Σ, E)` and
+`f ∈ C^∞_c(M, E)` there is exactly one `u ∈ C^∞(M, E)` with `Pu = f`, `u|_Σ = u₀` and
+`∇_νu|_Σ = u₁`; it satisfies `supp u ⊆ J(supp u₀ ∪ supp u₁ ∪ supp f)`, and the map `(u₀, u₁, f) ↦ u`
+is linear and continuous from `C^∞_c(Σ, E)² × C^∞_c(M, E)` to `C^∞(M, E)`. The same holds for
+`f ∈ C^∞_sc(M, E)`, with the support of §6.3, so that `u ∈ C^∞_sc(M, E)`.
 
 Route: `Σ` is a level set of a Cauchy temporal function (LorentzianGeometry §7.3). The set of
 `τ ≥ 0` for which a solution exists on `t^{−1}([0, τ])` is an interval; it is open and closed by
@@ -925,7 +930,7 @@ Throughout this layer `M` is globally hyperbolic.
 ### 8.1 Green operators of normally hyperbolic operators
 
 Let `P` be normally hyperbolic on `E`, with formal adjoint `P*` for a fibre pairing `( , )`. Prove
-(Bär, Ginoux and Pfäffle, Chapter 3):
+(Bär, Ginoux and Pfäffle, Corollary 3.4.3, Lemma 3.4.4, Theorem 3.4.7):
 
 - **Existence and uniqueness.** There are exactly one pair of linear maps
   `G_± : C^∞_c(M, E) → C^∞(M, E)` with `PG_±f = f`, `G_±Pf = f` and
@@ -955,7 +960,8 @@ is the same argument. Duality is Green's formula on a slab containing `supp φ �
 
 ### 8.2 The exact sequence, Cauchy data and the symplectic form
 
-Prove (Bär, Ginoux and Pfäffle, Chapter 3; Bär 2015):
+Prove (Bär, Ginoux and Pfäffle, Lemma 3.2.2, Theorems 3.2.11–3.2.12, Corollary 3.4.3, Lemma 3.4.4,
+Theorem 3.4.7; Bär 2015):
 
 - **Exactness.** `0 → C^∞_c(M, E) →^P C^∞_c(M, E) →^G C^∞_sc(M, E) →^P C^∞_sc(M, E) → 0` is exact.
 - **Solutions.** `[f] ↦ Gf` is a linear isomorphism from `C^∞_c(M, E)/PC^∞_c(M, E)` onto
@@ -987,7 +993,8 @@ of `supp φ` and equals `u` to its future, with the divergence theorem of §5.3 
 ### 8.3 Green-hyperbolic operators
 
 A linear differential operator `P` on `E` is *Green-hyperbolic* if `P` and its transpose `P^t` on
-`E*` have Green operators `G_±` in the sense of §8.1. Prove (Bär 2015):
+`E*` have Green operators `G_±` in the sense of §8.1. Prove (Bär 2015, Theorems 3.8, 3.22,
+Definitions 3.1–3.2, Corollaries 3.9, 3.12, 3.15, Lemma 3.17):
 
 - **Uniqueness and duality.** The Green operators of a Green-hyperbolic operator are unique, and
   `∫(G^t_∓φ, f) dV_g = ∫(φ, G_±f) dV_g` for the natural pairing of `E*` and `E`.
@@ -1040,7 +1047,7 @@ hyperbolic* if `σ(S)(ξ)` is symmetric (Hermitian) for `⟨ , ⟩` for every co
 definite for every future-positive `ξ`. The fibre metric is taken positive definite so that the
 energies of Layer 6 apply; Dirac-type operators, whose natural pairing is indefinite, are treated in
 §9.2 through `D²`. Its current `j[u]` is the vector field with `ξ(j[u]) = ⟨σ(S)(ξ)u, u⟩`. Prove (Bär
-2015; Ringström, Part I):
+2015, Definition 5.1, Theorems 5.3, 5.6, 5.9; Ringström, Part I):
 
 - **Energy identity.** `div j[u] = 2Re⟨Su, u⟩ − ⟨(S + S*)u, u⟩`, with `S + S*` of order zero, and
   the flux of `j[u]` through a spacelike hypersurface is `∫⟨σ(S)(−ν^♭)u, u⟩ dA ≥ 0`.
@@ -1074,8 +1081,7 @@ with the sign changed.
 ### 9.2 Dirac-type operators
 
 A first-order operator `D` on `E` is of *Dirac type* if `D²` is normally hyperbolic, that is,
-`σ(D)(ξ)σ(D)(η) + σ(D)(η)σ(D)(ξ) = −2g⁻¹(ξ, η) Id`. Prove (Bär 2015;
-Dimock 1982):
+`σ(D)(ξ)σ(D)(η) + σ(D)(η)σ(D)(ξ) = −2g⁻¹(ξ, η) Id`. Prove (Bär 2015, Example 3.16; Dimock 1982):
 
 - **Green operators.** `D` is Green-hyperbolic, with `G^D_± = DG^{D²}_± = G^{D²}_±D` on `C^∞_c`.
 - **The Cauchy problem.** For `u₀ ∈ C^∞_c(Σ, E)` and `f ∈ C^∞_c(M, E)` there is exactly one
@@ -1129,7 +1135,9 @@ d'Alembertian, normally hyperbolic by §1.3.
 
 *Maxwell's equations* for a `2`-form `F` and a current `j ∈ Ω¹(M)` are `dF = 0`, `δF = j`; they
 force `δj = 0`. A *potential* is `A ∈ Ω¹(M)` with `F = dA`, and `A ↦ A + dχ` is a gauge
-transformation. Prove (Pfenning 2009; Sanders, Dappiaggi and Hack 2014):
+transformation. On Minkowski space these are RelativisticQuantumFieldTheory §1.4's; this section
+states them on globally hyperbolic spacetimes. Prove (Pfenning 2009, Propositions II.7, II.8, II.12;
+Sanders, Dappiaggi and Hack 2014, Lemma 2.17):
 
 - **Lorenz gauge.** If `□_HA = j` with `δj = 0`, and `δA` and `∇_ν(δA)` vanish on `Σ`, then
   `δA = 0` and `δdA = j`. Every smooth solution `A` of `δdA = j` is gauge equivalent to one with
@@ -1152,7 +1160,7 @@ so they vanish. The charges are de Rham classes of closed forms on the slices of
 homotopic through the slices; `M ≅ ℝ × Σ` gives the potentials.
 
 *Needs:* Layers 7–8; §§1.3, 6.3; LorentzianGeometry §7.3; DifferentialGeometry Layer 6 (de Rham
-cohomology).
+cohomology); RelativisticQuantumFieldTheory §1.4 (comparison).
 
 **Checks.**
 
@@ -1164,7 +1172,8 @@ cohomology).
 
 ### 10.2 Gauge classes and the Maxwell energy
 
-Prove (Pfenning 2009; Sanders, Dappiaggi and Hack 2014; Hawking and Ellis, Chapter 4):
+Prove (Pfenning 2009, Propositions II.7, II.8, II.12; Sanders, Dappiaggi and Hack 2014, Lemma 2.17;
+Hawking and Ellis, Chapter 4):
 
 - **Gauge classes.** The spacelike compact solutions of `δdA = 0` modulo `dχ`, `χ ∈ C^∞_sc(M)`,
   correspond bijectively to the spacelike compact solutions of `□_HA = 0` with `δA = 0` modulo `dχ`
@@ -1192,7 +1201,7 @@ dependence follow from §5.3 and §6.2's lens regions with `T` in place of `T_m[
 ### 10.3 The Proca equation
 
 For `m > 0` the *Proca equation* is `δdA + m²A = j` for `A ∈ Ω¹(M)`. Let `Q = □_H + m²`. Prove (Bär
-2015; Pfenning 2009):
+2015, Example 3.5; Pfenning 2009):
 
 - **Constraint.** Every solution satisfies `δA = m^{−2}δj`, and `A` solves the Proca equation if
   and only if `QA = j + m^{−2}dδj` and `δA = m^{−2}δj`.
@@ -1222,8 +1231,8 @@ field.
 
 ### Dependencies
 
-Layers 1 and 5–8; LorentzianGeometry §7.3; LocalVariationalFieldTheory §6.1; DifferentialGeometry
-Layer 6.
+Layers 1 and 5–8; LorentzianGeometry §7.3; LocalVariationalFieldTheory §6.1;
+RelativisticQuantumFieldTheory §1.4; DifferentialGeometry Layer 6.
 
 ## Layer 11: conformal covariance and compactification
 
@@ -1343,7 +1352,7 @@ cutoff equal to `1` near `γ`, and on a neighbourhood of `γ`:
   along `γ`, and `Im φ ≥ c dist(·, γ)²` for an auxiliary Riemannian distance and some `c > 0`;
 - `a` is a section of `E` with `2∇_{γ̇}a = (□_gφ)a` along `γ` and `a(γ(s₀)) ≠ 0`.
 
-Prove (Ralston 1982; Sbierski 2015):
+Prove (Ralston 1982; Sbierski 2015, Theorems 2.1, 2.36, 2.44, 2.50):
 
 - **Phases and amplitudes exist.** For every complex symmetric initial transverse Hessian with
   positive definite imaginary part, the transverse Hessian of `φ` along `γ` solves a matrix Riccati
@@ -1499,8 +1508,8 @@ Inputs, not restated:
   cohomology with homotopy invariance (items 6.1, 6.3).
 - LinearHyperbolicCauchyProblems §§6.4–6.5, 7.1, 7.3: the Cauchy problem on `ℝ × ℝⁿ` for
   symmetrizable systems and second-order equations, with finite speed.
-- RelativisticQuantumFieldTheory §§1.1–1.3, 1.8, 2.14 and SemilinearWaveEquations §§2.4, 9.2, 10.1:
-  the flat theory that Layers 2, 5, 8, 9 and 11 compare with and extend.
+- RelativisticQuantumFieldTheory §§1.1–1.4, 1.8, 2.14 and SemilinearWaveEquations §§2.4, 9.2, 10.1:
+  the flat theory that Layers 2, 5, 8–11 compare with and extend.
 - Mathlib and Tau Ceti: the names listed under Exact supplier contracts.
 
 For comparison only: LinearHyperbolicCauchyProblems Layer 13 (geometric optics with real phases,
@@ -1621,6 +1630,8 @@ Excluded:
   in §§2.3, 8.1.
 - §1.2: the energy density of the Klein–Gordon field, consumed in §5.1.
 - §1.3: gamma matrices and the Dirac Green operators, consumed in §9.2.
+- §1.4: the Maxwell operator, gauge transformations and the Lorenz gauge on Minkowski space,
+  compared in §10.1.
 - §1.8: the massless retarded and advanced solutions in every dimension, consumed in §2.3.
 - §2.14: the Dirac adjoint, consumed in §9.2.
 
@@ -1662,8 +1673,10 @@ At the pin `9a422c5`:
 
 ## References
 
-The sources were not checked against their texts for this roadmap. Books are cited by chapter where
-a chapter is given and otherwise as a whole; papers are cited by article.
+Theorem numbers in Bär, Ginoux and Pfäffle, Bär (2015), Pfenning, Sanders, Dappiaggi and Hack, and
+Sbierski are those of their arXiv versions. The other works, and these five where no number is
+given, are cited as general references for the topic of the section: books by chapter where a
+chapter is given and otherwise as a whole, papers by article.
 
 ### Books
 
