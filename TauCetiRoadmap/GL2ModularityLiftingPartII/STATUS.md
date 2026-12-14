@@ -1,0 +1,35 @@
+<!--tauceti-status:v1 {"roadmap":"GL2ModularityLiftingPartII","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2","ts":"2026-12-08T23:35:00Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"level data and descent objects of §0.1 (Chebotarev auxiliary-prime input is available), coherent homology, Hecke duality and vexing coefficient types","state":"untouched"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"338f57ddedec5ced154aff9b81c7201f43d8741debb4538f27c699d04cc18cbf","roadmap":"GL2ModularityLiftingPartII","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+# Status: GL2ModularityLiftingPartII
+
+This file documents the status of the GL2ModularityLiftingPartII roadmap up until `d5573ad` (2026-12-08T23:35:00Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** No layer of the roadmap has a proved milestone yet. The groundwork so far sits at the level of the README's conventions and inputs: the scalar character twist, a Chebotarev theorem with a norm congruence for the auxiliary-prime choice, and a working theory of absolute irreducibility for matrix representations. Everything from the weight-one levels (Layer 0) through the Jacobian multiplicity calculation (Layer 8) is untouched.
+
+### Named results
+
+- **Chebotarev density with a norm congruence**: for a finite Galois extension L/K of number fields and a modulus m coprime to the discriminant of L, the primes of K with a prescribed Frobenius class and absolute norm in a prescribed unit class mod m have a Dirichlet density, and [there are infinitely many of them](https://taucetiproject.org/docs/TauCeti/NumberTheory/Chebotarev/Density/NormCongruence.html#NumberField.Chebotarev.infinite_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq) ([`hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Chebotarev/Density/NormCongruence.html#NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet_inter_setOf_natCast_absNorm_eq)).
+- **Rational primes in a residue class with prescribed Frobenius**: the specialisation to L/ℚ. This is what §0.1 uses to find an auxiliary prime r with trivial residual Frobenius and r ≢ 1 mod p ([`infinite_setOf_prime_natCast_eq_forall_isArithFrobAt_isConj`](https://taucetiproject.org/docs/TauCeti/NumberTheory/Chebotarev/Density/NormCongruence.html#NumberField.Chebotarev.infinite_setOf_prime_natCast_eq_forall_isArithFrobAt_isConj)).
+- **The span criterion for absolute irreducibility**: a matrix representation into GLₙ(k) is absolutely irreducible exactly when n is nonempty and its values span Mₙ(k). As consequences, absolute irreducibility is unchanged by field extension and equals irreducibility over an algebraically closed field ([`Representation.isAbsolutelyIrreducible_ofGL_iff`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Irreducible/Absolute/OfGL.html#Representation.isAbsolutelyIrreducible_ofGL_iff)).
+- **Absolute reducibility in dimension two**: a two-dimensional representation fails absolute irreducibility exactly when it acquires an invariant line over an algebraically closed extension. This is the form the README's `IsReducibleOn` uses ([`hasInvariantLine_map_iff_not_isAbsolutelyIrreducible_ofGL`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Irreducible/Absolute/OfGL.html#MonoidHom.hasInvariantLine_map_iff_not_isAbsolutelyIrreducible_ofGL)). In characteristic other than 2, [two anticommuting values force absolute irreducibility](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/Irreducible/Absolute/OfGL.html#MonoidHom.isAbsolutelyIrreducible_ofGL_of_mul_eq_neg_mul).
+
+### Notable definitions and infrastructure
+
+- **The scalar twist** of a matrix representation ρ by a character η, g ↦ η(g)ρ(g) ([`MonoidHom.scalarTwist`](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ScalarTwist.html#MonoidHom.scalarTwist)). It realises the README's `twist` convention in arbitrary dimension and carries every law the README lists. It also preserves unramifiedness and the projectivization, and it [preserves finite image exactly when the character has finite image](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ScalarTwist.html#MonoidHom.finite_range_scalarTwist_iff).
+
+### Roadmap coverage
+
+Layers 0–8 are all untouched. In Layer 0, §0.1 has its Chebotarev input for choosing the auxiliary prime, but the level data itself has not landed: the Katz/descent objects, the fine rigidified models and the diamond quotients. The vexing-prime coefficient types (§§0.5–0.10) have not landed either. Nothing has landed for degeneracy, descent and balancedness (Layer 1), Hasse doubling and unramifiedness (Layers 2–3), the Bianchi levels, homology and balancedness (Layers 4–5), minimal R = T by balanced patching (Layer 6), modularity lifting and finite image (Layer 7), or scalar-Frobenius multiplicity (Layer 8). Among the conventions, the twist is complete, and absolute irreducibility now has its working API for matrix representations of an arbitrary group. The Galois-specific predicates (adic continuity, `IsReducibleOn` on a subgroup, `inertiaInvariants`, `IsWeightOneResidual` and `IsMinimalLift`) do not appear in the reported work.
+
+## The frontier
+
+- **Conventions predicates for the headline signatures.** Define adic continuity, `IsReducibleOn`, `inertiaInvariants`, `IsWeightOneResidual` and `IsMinimalLift` on G_ℚ → GL₂(A). The absolute-irreducibility and invariant-line results now supply the residual-irreducibility part of these, so `IsReducibleOn` and the irreducibility clause of `IsWeightOneResidual` mostly need to be specialised to Galois groups and subgroups.
+- **Weight-one level data (§0.1).** The auxiliary-prime choice is supplied. What remains is the conductor Katz/descent object, its fine rigidified models and the p-power diamond quotient. This is blocked on AlgebraicModularFormsAndSerreWeights §R15.1 and on gap:conductor-rigidified-descent.
+- **Dual coherent homology and Hecke duality (§§0.3–0.4).** The Pontryagin-dual modules Hᵢ(X, L) and the root-Fricke comparison. Both depend on the twisted coherent duality owned by AlgebraicModularFormsAndSerreWeights.
+- **Coherent diamond-cover descent and balancedness (§§1.4–1.5).** This is the input that Layer 6's patching consumes. It needs the Layer 0 level data and the balanced predicate from DeformationAndDerivedPatchingAlgebra §§5.1–5.5.
+- **Bianchi minimal datum and levels (§§4.1–4.2).** These are independent of the weight-one lane and untouched. The README keeps Conjecture A as an explicit assumption of the conditional Bianchi R = T downstream.

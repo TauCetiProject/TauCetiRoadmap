@@ -3,7 +3,7 @@ import TauCeti.RepresentationTheory.Invariants
 import TauCeti.RepresentationTheory.Induction.Mackey.Decomposition
 import TauCeti.RepresentationTheory.Induction.Clifford.Equivalence
 import TauCeti.RepresentationTheory.Induction.Clifford.Correspondence
-import TauCeti.RepresentationTheory.Induction.Clifford.Obstruction
+import TauCeti.RepresentationTheory.Induction.Clifford.Obstruction.Basic
 import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Module
 
 /-!
@@ -33,8 +33,8 @@ for the full inertia group `TauCeti.inertia V`, so the multiplicity functor of `
 comparisons involve has no carrier.
 
 The translation action of `G` on `N`-subrepresentations and on isotypic components (README §5.2)
-is data and is not stated; its laws are Tau Ceti's `TauCeti.Representation.conjSubrep_one` and
-`TauCeti.Representation.conjSubrep_conjSubrep`, and its transitivity, stabilizer and equivariance
+is data and is not stated; its laws are Tau Ceti's `Representation.conjSubrep_one` and
+`Representation.conjSubrep_conjSubrep`, and its transitivity, stabilizer and equivariance
 statements are about that action.
 
 Besides the headline theorems, the file states Mackey's formula as a finite biproduct (README §3.1,
@@ -310,9 +310,13 @@ theorem cliffordObstruction_eq_zero_iff {N : Subgroup G} [N.Normal]
 theorem cliffordObstruction_eq_native [IsAlgClosed k] {N : Subgroup G} [N.Normal]
     (V : FDRep k N) [Simple V]
     (hScalar : ∀ f : V ⟶ V, ∃ c : k, f = c • 𝟙 V) :
-    cliffordObstruction V hScalar = TauCeti.cliffordObstruction V := by
+    letI : Nontrivial V := (FDRep.isIrreducible_of_simple V).nontrivial
+    cliffordObstruction V hScalar =
+      TauCeti.cliffordObstruction V (fun f => (hScalar f).imp fun c hc => hc.symm) := by
+  letI : Nontrivial V := (FDRep.isIrreducible_of_simple V).nontrivial
   unfold cliffordObstruction
   exact TauCeti.IsProjectiveInertiaExtension.cohomologyClass_factorSet_eq_cliffordObstruction
+    (fun f => (hScalar f).imp fun c hc => hc.symm)
     (exists_scalarProjectiveInertiaExtension V hScalar).choose_spec.choose_spec
 
 end Projective

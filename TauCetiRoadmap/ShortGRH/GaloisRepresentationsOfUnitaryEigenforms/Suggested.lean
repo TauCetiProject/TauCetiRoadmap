@@ -12,14 +12,15 @@ definite hermitian space over a CM field `E` (AdelicUnitaryGroupsAndAlgebraicMod
 with their Hecke operators at split places, and two of them (7.3; 8.2 and 8.4) are also statements
 about `ℓ`-adic representations of `Gal(Ω/E)` with local conditions read in `p`-adic Hodge theory.
 Mathlib has, at the pin, CM fields (`NumberField.IsCMField`), the finite adele ring of a Dedekind
-domain (`IsDedekindDomain.FiniteAdeleRing`), the unitary group of matrices over a ring with involution
-(`Matrix.unitaryGroup`), absolute Galois groups (`Field.absoluteGaloisGroup`) and representations
-of groups; Tau Ceti has Chebotarev's density theorem
+domain (`IsDedekindDomain.FiniteAdeleRing`), the unitary group of matrices over a ring with
+involution (`Matrix.unitaryGroup`), absolute Galois groups (`Field.absoluteGaloisGroup`) and
+representations of groups; Tau Ceti has Chebotarev's density theorem
 (`NumberField.Chebotarev.hasDirichletDensity_frobeniusPrimeSet`). Neither has the finite adelic
 unitary group of a CM field with its levels, algebraic modular forms on it with Hecke operators at
-split places, crystalline representations defined through `B_max` with their Hodge–Tate jumps and
-the linear Frobenius on periods (CrystallineRepresentationsAndKisinModules §3.1), or the filter of
-most Frobenius data of 1.2.
+split places, crystalline representations defined by the coefficient-independent `B_cris` comparison
+map, the equivalent auxiliary `B_max` criterion, Hodge–Tate jumps and the linear Frobenius on
+periods (CrystallineRepresentationsAndKisinModules §3.1), or the filter of most Frobenius data of
+1.2.
 
 * Every rank (7.3): every eigenform on `U(n)` has an attached `ℓ`-adic representation of rank `n`,
   compatible with it at every place where it is spherical. It needs the forms and their Hecke
@@ -33,6 +34,13 @@ most Frobenius data of 1.2.
   change of 5.1.
 * Taylor–Wiles operators (9.1): it needs the forms of principal level at auxiliary places with their
   `ℓ`-integral structure and the action of the residual general linear groups on them.
+
+The readings of the first three headlines in standard terms (10.4 for 7.3, 10.5 for 8.2 and 8.4,
+10.6 for 5.9) are not statable at the pins either: they are statements about automorphic
+representations of unitary groups and their base change to `GL_n`, 10.4 and 10.5 also about
+crystalline representations in Fontaine's sense and the Weil–Deligne representation of an `ℓ`-adic
+representation of a local Galois group, and 10.5 also about the local Langlands correspondence for
+`GL_n`; neither library has any of these.
 
 Some intermediate statements are statable on Mathlib's carriers: the reconstruction of a
 representation from a function obeying every trace identity (2.3), the ultrametric

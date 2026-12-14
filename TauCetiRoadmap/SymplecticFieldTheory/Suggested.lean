@@ -37,7 +37,7 @@ universe v
 /-- The homogeneous Koszul swap relation on the native tensor algebra of a graded ℚ-module:
 for `x` of degree `p` and `y` of degree `q`, `x ⊗ y` is related to `(−1)^(pq) y ⊗ x`. -/
 def signedSwapRel {V : Type v} [AddCommGroup V] [Module ℚ V]
-    (G : TauCeti.InternalGrading ℚ V) (a b : TensorAlgebra ℚ V) : Prop :=
+    (G : TauCeti.InternalGrading ℚ V ℤ) (a b : TensorAlgebra ℚ V) : Prop :=
   ∃ (p q : ℤ) (x y : V),
     x ∈ G.piece p ∧ y ∈ G.piece q ∧
     a = TensorAlgebra.ι ℚ x * TensorAlgebra.ι ℚ y ∧
@@ -48,19 +48,19 @@ def signedSwapRel {V : Type v} [AddCommGroup V] [Module ℚ V]
 algebra by the signed swap relation (not Mathlib's unsigned symmetric algebra). Over ℚ the
 relation with `x = y` odd forces `x² = 0`. -/
 abbrev SignedSym {V : Type v} [AddCommGroup V] [Module ℚ V]
-    (G : TauCeti.InternalGrading ℚ V) :=
+    (G : TauCeti.InternalGrading ℚ V ℤ) :=
   RingQuot (signedSwapRel G)
 
 /-- The generator map `V → A(V)`. -/
 def generator {V : Type v} [AddCommGroup V] [Module ℚ V]
-    (G : TauCeti.InternalGrading ℚ V) : V →ₗ[ℚ] SignedSym G :=
+    (G : TauCeti.InternalGrading ℚ V ℤ) : V →ₗ[ℚ] SignedSym G :=
   (RingQuot.mkAlgHom ℚ (signedSwapRel G)).toLinearMap.comp (TensorAlgebra.ι ℚ)
 
 /-- The degree-`p` piece of `A(V)`: the span of the images of the words
 `x₁ ⊗ ⋯ ⊗ x_k` in homogeneous generators whose degrees sum to `p`. The empty word gives
 `1` in degree `0`. -/
 def signedSymPiece {V : Type v} [AddCommGroup V] [Module ℚ V]
-    (G : TauCeti.InternalGrading ℚ V) (p : ℤ) : Submodule ℚ (SignedSym G) :=
+    (G : TauCeti.InternalGrading ℚ V ℤ) (p : ℤ) : Submodule ℚ (SignedSym G) :=
   Submodule.span ℚ
     {a | ∃ l : List (Σ n : ℤ, G.piece n), (l.map Sigma.fst).sum = p ∧
       a = RingQuot.mkAlgHom ℚ (signedSwapRel G)
@@ -70,7 +70,7 @@ def signedSymPiece {V : Type v} [AddCommGroup V] [Module ℚ V]
 relation is homogeneous, so the input-degree grading of the tensor algebra descends to the
 quotient (Layer 0). -/
 theorem nonempty_gradedAlgebra_signedSymPiece {V : Type v} [AddCommGroup V] [Module ℚ V]
-    (G : TauCeti.InternalGrading ℚ V) :
+    (G : TauCeti.InternalGrading ℚ V ℤ) :
     Nonempty (GradedAlgebra (signedSymPiece G)) := by
   sorry
 
@@ -78,7 +78,7 @@ theorem nonempty_gradedAlgebra_signedSymPiece {V : Type v} [AddCommGroup V] [Mod
 `A(V)` that satisfies the signed Leibniz rule `d(ab) = d a · b + (−1)^p a · d b` for `a` of
 degree `p` (Layer 0). -/
 theorem exists_unique_odd_extension {V : Type v} [AddCommGroup V] [Module ℚ V]
-    (G : TauCeti.InternalGrading ℚ V) (δ : V →ₗ[ℚ] SignedSym G)
+    (G : TauCeti.InternalGrading ℚ V ℤ) (δ : V →ₗ[ℚ] SignedSym G)
     (hδ : ∀ p x, x ∈ G.piece p → δ x ∈ signedSymPiece G (p + 1)) :
     ∃! d : SignedSym G →ₗ[ℚ] SignedSym G,
       d.comp (generator G) = δ ∧
@@ -91,7 +91,7 @@ vanishes on generators (Layer 0). The square of an odd derivation is an even der
 is determined by its values on generators. This reduces the geometric boundary identity to
 a check on generators; it does not supply that identity. -/
 theorem odd_square_zero_iff_generators {V : Type v} [AddCommGroup V] [Module ℚ V]
-    (G : TauCeti.InternalGrading ℚ V) (d : SignedSym G →ₗ[ℚ] SignedSym G)
+    (G : TauCeti.InternalGrading ℚ V ℤ) (d : SignedSym G →ₗ[ℚ] SignedSym G)
     (hdeg : ∀ p a, a ∈ signedSymPiece G p → d a ∈ signedSymPiece G (p + 1))
     (hLeibniz : ∀ p a, a ∈ signedSymPiece G p → ∀ b,
       d (a * b) = d a * b + (p.negOnePow : ℤ) • (a * d b)) :

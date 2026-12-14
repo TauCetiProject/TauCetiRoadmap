@@ -3,7 +3,7 @@ import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Legendre
 import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Carlson.Basic
 import TauCeti.Analysis.SpecialFunctions.EllipticIntegral.Carlson.RG
 import TauCeti.Analysis.SpecialFunctions.JacobiElliptic.Basic
-import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod
+import TauCeti.AlgebraicGeometry.EllipticCurve.RealPeriod.Basic
 
 /-!
 # Elliptic integrals, the AGM, and Jacobi elliptic functions: target signatures
