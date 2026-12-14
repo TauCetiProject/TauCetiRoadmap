@@ -1216,7 +1216,7 @@ Suppliers: PELModuli §M0.6, §M0.7, §M0.23, §M0.16, §M5.5, §M0.25, §M1.9, 
 
 ## Layer 7: RSZ integral models and local geometry
 
-Construct localized and semi-global CM-pair models, the polarized multichain local-model diagram and their self-dual, split and almost self-dual geometry with exact coefficient restrictions. Construct ramified wedge/Krämer and exotic even-rank models, their geometry and global level gluing, importing the split Drinfeld levels. In rank two the regular global Krämer model comes from the Krämer local charts, not from the blowup description of RSZ21 Theorem 6.7(ii); normalizations alone imply no regularity.
+Construct localized and semi-global CM-pair models, the polarized multichain local-model diagram and their self-dual, split and almost self-dual geometry with exact coefficient restrictions. Construct ramified wedge/Krämer and exotic even-rank models, their geometry and global level gluing, importing the split Drinfeld levels; over an imaginary quadratic field, compare the global wedge model with the moduli of pairs cut out by Tate lattices and describe its singular and exceptional loci. In rank two the regular global Krämer model comes from the Krämer local charts, not from the blowup description of RSZ21 Theorem 6.7(ii); normalizations alone imply no regularity.
 
 ### 7.1 Localized RSZ moduli
 
@@ -1407,6 +1407,32 @@ Under LZ22’s global lattice conditions: at 2 the CM extension is unramified; i
 
 *Needs:* §7.2; §7.4; §7.8; §7.9; PELModuli §§M4.5–M4.6; §6.6; §6.7; SchemeAndStackFoundations Layer 1; IgusaVarietiesAndTorsionConcentration §0.31; EndoscopicTransferAndUnitaryTraceComparison §10.2.
 
+### 7.11 Wedge and Krämer models over an imaginary quadratic field
+
+Let F⁺=ℚ and F an imaginary quadratic field of odd discriminant −D, with δ=√−D and O_F=ℤ[π], so that the reflex field is F and the hypotheses of §§7.4 and 7.10 hold at every prime; let n≥2, let the CM factor be principally polarized (a=ℤ in §6.6, where M₀=M₀^ℤ has a single class ξ), let Λ_v be self-dual at every finite place v, and let the level be the stabilizer of Λ̂=∏_vΛ_v (§6.7). Let N_Pap be the stack over O_F of triples (A,i,λ) of an abelian scheme A of relative dimension n, an action i:O_F→End(A) under which i(a) has characteristic polynomial (T−a)^(n−1)(T−ā) on Lie A for every a∈O_F and which satisfies the wedge equations of §7.4 at the primes dividing D, and a principal polarization λ whose Rosati involution induces conjugation on O_F; let N_Kra→N_Pap be the stack of the quadruples (A,i,λ,P) with P⊂Lie A as in §7.4. Let M_Pap be the global model of §7.10 over O_F for these data, with the wedge equations of §7.4 at the primes dividing D, let M_Kra→M_Pap be its Krämer enhancement (§7.4), and let Sing⊂M_Pap be the reduced closed substack of the points at which M_Pap→Spec O_F is not smooth. Prove:
+
+(a) M_Pap is the open and closed substack of M₀×_{O_F}N_Pap of the pairs (A₀,A) such that, at every geometric point and for every prime ℓ different from its characteristic, Hom_{O_F}(T_ℓA₀,T_ℓA) with the form h of §6.7 is isometric to Λ⊗ℤ_ℓ; it is the Zariski closure of its generic fibre in M₀×_{O_F}N_Pap, and M_Kra is its inverse image in M₀×_{O_F}N_Kra.
+
+(b) M_Pap is normal and Cohen–Macaulay, its fibres over the closed points of Spec O_F are Cohen–Macaulay, and for n≥3 its geometric fibres are normal.
+
+(c) Sing has dimension zero, is finite over O_F and lies above the primes dividing D; a geometric point (A₀,A) of M_Pap lies in Sing exactly when O_F acts on Lie A through the structure map, that is, when i(δ) is zero on Lie A.
+
+(d) M_Kra→M_Pap is proper and surjective and restricts to an isomorphism over M_Pap∖Sing, whose inverse gives A the filtration P=ker(i(π)−π) of Lie A, the largest subsheaf on which O_F acts through the structure map.
+
+(e) The inverse image Exc of Sing in M_Kra is a disjoint union of effective Cartier divisors, each smooth over the residue field O_F/𝔭 of the prime 𝔭 of O_F below it, and the fibre of M_Kra→M_Pap over a geometric point s of Sing is the projective space ℙ^(n−1) over the residue field of s.
+
+(BHKRY20, Proposition 2.2.1 and Lemma 2.2.2, pp. 17–18, and §2.3, pp. 19–22, with Theorems 2.3.2–2.3.4; How15, Theorem 2.1.4, p. 8.)
+
+*Route.* (a): a point of M_Pap satisfies the condition on Tate modules, which the lattice-defined level orbit of §7.10 prescribes at every ℓ different from the residue characteristic. M_Pap and the substack of (a) are both open and closed in M₀×_{O_F}N_Pap: the sign of §6.8 is locally constant, and so is the isometry class of a Tate lattice where ℓ is invertible; at a point of characteristic zero the condition at one ℓ follows from those at the other primes, since Hom_F(V_ℓA₀,V_ℓA) and V⊗ℚ_ℓ are then localizations of two global hermitian spaces of the same signature with isometric localizations at every other place, hence isometric by the product formula (HermitianFormsAndLattices §3.2), and two self-dual lattices of one hermitian space over F⊗ℚ_ℓ are isometric, D being odd (HermitianFormsAndLattices §4.2). The two substacks have the same generic fibre; M₀ is finite étale over O_F (§6.6) and N_Pap is flat over O_F by its wedge local model (§§7.5 and 7.8), so every connected component of M₀×_{O_F}N_Pap meets the generic fibre, and the two substacks are equal, flat over O_F, hence the closure of their generic fibre. The Krämer enhancement of §7.4 adds P and imposes no condition on (A₀,A). (b)–(e): the local-model diagram of §7.5 transfers to N_Pap and N_Kra the geometry of the wedge local model, normal and Cohen–Macaulay with Cohen–Macaulay special fibre, geometrically normal for n≥3, and smooth outside the points of its special fibre at which δ kills the Lie algebra (for n=2 it is étale locally O_{F,𝔭}[x,y]/(xy−p)), and of its Krämer resolution, an isomorphism outside those points, with fibre ℙ^(n−1) over each of them and a smooth exceptional divisor; the locus where δ kills Lie A is finite over O_F (BHKRY20, Theorem 2.3.2(2)). M₀ being finite étale over O_F, these properties pass to M₀×_{O_F}N_Pap and M₀×_{O_F}N_Kra and to their open and closed substacks M_Pap and M_Kra.
+
+*Needs:* §6.6; §6.7; §6.8; §7.4; §7.5; §7.8; §7.10; AbelianSchemesAndArithmeticModuli §A4.1; HermitianFormsAndLattices §§3.2, 4.2; SchemeAndStackFoundations §0.17; SchemeAndStackFoundations Layer 1.
+
+**Checks.**
+
+- Above a prime p not dividing D, p=2 included since D is odd, δ is a unit, so π≢π̄ in the residue field and the characteristic polynomial (T−π)^(n−1)(T−π̄) of i(π) on Lie A has the root π̄≠π: i(π) is not the scalar π, O_F does not act on Lie A through the structure map, and by (c) no point above p lies in Sing, in agreement with the smoothness of the global model away from the ramified places (§7.8).
+- The characteristic polynomial does not detect Sing. Above p dividing D the residue field identifies π with π̄, so i(π) has characteristic polynomial (T−π)^n at every point there, while i(δ) is nilpotent on Lie A, its characteristic polynomial being T^n; Sing, of dimension zero, is the locus where i(δ) vanishes. For n=2 the endomorphism of a plane with basis u,v sending u to 0 and v to u has the characteristic polynomial T² of the zero map without being zero.
+- Exc is vertical of the dimension of a divisor. M_Kra is flat of relative dimension n−1 over O_F, so it has dimension n and its fibre above a prime 𝔭 dividing D has dimension n−1; Exc lies above the primes dividing D, and its fibre over each point of the zero-dimensional Sing is ℙ^(n−1), of dimension n−1. So each connected component of Exc is a divisor of M_Kra and an irreducible component of the fibre above 𝔭: for n=2 a curve ℙ¹ in a surface.
+
 ### Examples
 
 - Good and bad bases. For F⁺=ℚ and F=ℚ(i) with V split at 3, the prime 3 is inert in F and unramified in F⁺, so it need not divide d and the comparison of §7.6 at 3 lands in the PELModuli §M2.8 moduli. For F⁺=ℚ(√3) and F=F⁺(i)=ℚ(ζ₁₂), the place of F⁺ above 3 is inert in F but 3 is ramified in F⁺, and the comparison lands in the multichain moduli of gap:bad-prime-projectivity.
@@ -1417,7 +1443,7 @@ Under LZ22’s global lattice conditions: at 2 the CM extension is unramified; i
 
 Within this roadmap: Layer 1 (§1.2); Layer 2 (§2.2); Layer 3 (§3.4); Layer 4 (§4.1, §4.6); Layer 5 (§5.1, §5.6, §5.7); Layer 6 (§6.1, §6.3, §6.4, §6.5, §6.6, §6.7, §6.8).
 
-Suppliers: PELModuli §M0.10, §M1.7, §M1.1, §M2.8, §M1.6, §§M4.5–M4.6; SchemeAndStackFoundations Layer 1, Layer 4; AbelianSchemesAndArithmeticModuli §A4.7, §A4.3; ShimuraCompactifications §7.18, §7.5, §7.3; AlgebraicModuliForArithmeticGeometry §1.3; IgusaVarietiesAndTorsionConcentration §0.31; EndoscopicTransferAndUnitaryTraceComparison §10.2.
+Suppliers: PELModuli §M0.10, §M1.7, §M1.1, §M2.8, §M1.6, §§M4.5–M4.6; SchemeAndStackFoundations Layer 1, Layer 4, §0.17; AbelianSchemesAndArithmeticModuli §A4.7, §A4.3, §A4.1; ShimuraCompactifications §7.18, §7.5, §7.3; AlgebraicModuliForArithmeticGeometry §1.3; IgusaVarietiesAndTorsionConcentration §0.31; EndoscopicTransferAndUnitaryTraceComparison §10.2; HermitianFormsAndLattices §§3.2, 4.2.
 
 Supplier contracts: gap:bad-prime-projectivity, gap:unitary-multichain-stabilizer (see Exact supplier contracts).
 
@@ -1816,7 +1842,9 @@ absolute-to-relative exotic comparison (Layer 4); the global CM and lattice data
 Rapoport–Smithling–Zhang (RSZ) setting, including the integral CM moduli at every prime, which extends
 PELModuli §M4.7 beyond primes unramified in the CM field (Layer 6); the RSZ, Li–Liu, He–Li–Shi–Yang and
 Liu–Tian–Xiao–Zhang–Zhu integral models, in particular the models of LTXZZ22 §§4.2 and 5.2 (Layers 7
-and 8); and the Tate–Dieudonné comparison for basic CM pairs, quotients of formal schemes by discrete
+and 8); for F⁺=ℚ and F imaginary quadratic of odd discriminant, the comparison of the global wedge
+model with the moduli of pairs of Bruinier–Howard–Kudla–Rapoport–Yang and the singular and
+exceptional loci of the wedge and Krämer models (§7.11); and the Tate–Dieudonné comparison for basic CM pairs, quotients of formal schemes by discrete
 groups and the basic-locus uniformizations (Layer 9).
 
 It leaves to other roadmaps, by section:
@@ -1870,7 +1898,9 @@ It leaves to other roadmaps, by section:
   2.9, the forms of a unitary datum and the Hasse principle are PELModuli §§M3.1–M3.2; Landherr's
   theorem for a CM extension F/F⁺, that a global hermitian space with prescribed determinant classes at
   the finite nonsplit places, almost all trivial, and signatures at the real places exists exactly when
-  the product formula holds and is then unique up to isometry, is HermitianFormsAndLattices §§3.1–3.2.
+  the product formula holds and is then unique up to isometry, is HermitianFormsAndLattices §§3.1–3.2,
+  and the conjugacy of the unimodular lattices of a local hermitian space at the split, unramified
+  and nondyadic ramified places is its §4.2.
 - Smoothness of the automorphism group scheme of a polarized unitary lattice multichain is the
   contract gap:unitary-multichain-stabilizer.
 - Quasi-projectivity and properness of PEL moduli at good primes are ShimuraCompactifications §§7.3,
@@ -2025,7 +2055,8 @@ Berthelot generic fibre on Conrad's category FS_C and étaleness of generic fibr
 ### From TauCetiRoadmap.SchemeAndStackFoundations
 
 Layer 1 (descent, algebraic spaces and stacks) for the algebraic integral models; Layer 4
-(deformations, formal schemes and models) for the local-model charts.
+(deformations, formal schemes and models) for the local-model charts; §0.17 (depth, Cohen–Macaulay
+modules and Serre's conditions) for the normality and Cohen–Macaulay property in §7.11.
 
 ### From TauCetiRoadmap.AlgebraicModuliForArithmeticGeometry
 
@@ -2057,7 +2088,9 @@ determinant classes at the finite nonsplit places, almost all trivial, and signa
 inert in the extension, a hermitian space with these invariants exists exactly when the product formula
 holds; equivalently, a family of local hermitian spaces, almost all of trivial determinant class, is the
 family of localizations of a global space exactly when the product formula holds). They are applied to
-the CM extension F/F⁺, at whose real places F is inert, in §§8.3 and 9.3. Their forms are
+the CM extension F/F⁺, at whose real places F is inert, in §§8.3 and 9.3, and with §4.2 (two unimodular
+lattices of a local hermitian space are conjugate under its unitary group at a split, an unramified or a
+nondyadic ramified place) to an imaginary quadratic F of odd discriminant in §7.11. Their forms are
 conjugate-linear in the first argument; they are applied to the transposed form H of the Conventions,
 which has the same isometries, determinant classes and real signatures as h.
 
@@ -2164,6 +2197,12 @@ unsupported as printed, the note says what is used instead; the targets use the 
   structure, and special cycles*, [arXiv:1807.09997](https://arxiv.org/pdf/1807.09997).
 - **Howard19.** Benjamin Howard, *Linear invariance of intersections on unitary Rapoport–Zink spaces*,
   Forum Mathematicum 31 (2019), 1265–1281; [arXiv:1811.01482](https://arxiv.org/pdf/1811.01482).
+- **How15.** Benjamin Howard, *Complex multiplication cycles and Kudla–Rapoport divisors II*, American
+  Journal of Mathematics 137 (2015), 639–698; read as
+  [arXiv:1303.0547v3](https://arxiv.org/abs/1303.0547v3), whose numbering and pagination are cited.
+- **BHKRY20.** Jan H. Bruinier, Benjamin Howard, Stephen S. Kudla, Michael Rapoport and Tonghai Yang,
+  *Modularity of generating series of divisors on unitary Shimura varieties*,
+  [arXiv:1702.07812v3](https://arxiv.org/abs/1702.07812v3), whose numbering and pagination are cited.
 - **RZ96.** Michael Rapoport and Thomas Zink, *Period Spaces for p-divisible Groups*, Annals of
   Mathematics Studies 141, Princeton University Press, 1996
   ([author-hosted scan](https://www.math.uni-bonn.de/people/rapoport/myalggeom/preprints/Rapoport_Period%20spaces.pdf)),
