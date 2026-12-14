@@ -276,8 +276,16 @@ value theorem; for the maximum principle only finite sums over the grid.
 
 ### 2.1 Three definitions
 
-`pseudospectrum T ε` is the set of `z` with a unit vector `v` such that `‖z v − T v‖ < ε`
-[TE, (2.6), p. 16].
+`pseudospectrum T ε` is the standard `ε`-pseudospectrum of an operator: for `ε > 0` the spectrum
+of `T`, together with the set of `z` with a unit vector `v` such that `‖z v − T v‖ < ε`; for
+`ε ≤ 0` it is empty. For `ε > 0` on a Banach space this is the set `‖(z − T)⁻¹‖ > ε⁻¹` with the
+resolvent norm read as infinite on the spectrum [BöS, (1)], which is the resolvent description
+below. On a finite-dimensional space, the only setting of this roadmap, every
+spectral point is an eigenvalue, and a unit eigenvector has residual `0`, so `pseudospectrum T ε`
+is the residual set `{z | ∃ v, ‖v‖ = 1 ∧ ‖z v − T v‖ < ε}` alone, for every `ε`
+[TE, (2.6), p. 16]. The definition names the spectrum because in infinite dimension the residual
+set can miss spectral points: for the unilateral right shift `S` on `ℓ²`, `0` is in the spectrum
+but `‖S v‖ = 1` for every unit `v`, so `0` is in no residual set with `ε ≤ 1`.
 
 - **Perturbations** (`mem_pseudospectrum_iff_exists_mem_spectrum_add`): `z` is in the
   `ε`-pseudospectrum exactly when it is in the spectrum of `T + Δ` for some `Δ` with `‖Δ‖ < ε`
@@ -305,7 +313,8 @@ value theorem; for the maximum principle only finite sums over the grid.
   is not (`σ₁ = 0.110`) (computed).
 - Negative control (the spectrum disjunct): without it, the resolvent form would exclude every
   eigenvalue, since `Ring.inverse` is `0` there.
-- The zero space: no vector has norm `1`, so the pseudospectrum is empty, and so is the spectrum.
+- The zero space: no vector has norm `1` and the spectrum is empty, so the pseudospectrum is
+  empty.
 
 ### 2.2 Neighbourhoods of the spectrum
 
@@ -979,6 +988,8 @@ specification.
 - [BS] G. Barles and P. E. Souganidis, *Convergence of approximation schemes for fully nonlinear
   second order equations*, Asymptotic Analysis 4 (1991), 271–283,
   [doi:10.3233/ASY-1991-4305](https://doi.org/10.3233/ASY-1991-4305).
+- [BöS] S. Bögli and P. Siegl, *Remarks on the convergence of pseudospectra*,
+  [arXiv:1408.3431](https://arxiv.org/abs/1408.3431).
 - [GKO] B. Gustafsson, H.-O. Kreiss and J. Oliger, *Time-Dependent Problems and Difference
   Methods*, 2nd ed., Wiley, 2013.
 - [GST] S. Gottlieb, C.-W. Shu and E. Tadmor, *Strong stability-preserving high-order time
