@@ -6,7 +6,8 @@ in finite time, so the theory lives with weak solutions, and an entropy inequali
 physical ones. This roadmap builds the theory of such systems beyond the Riemann problem and the
 front-tracking semigroup. A system with a strictly convex entropy is symmetric hyperbolic in the
 entropy variables (Friedrichs and Lax; Godunov and Mock), and the relative entropy shows that a
-Lipschitz solution is the only entropy solution with its data (DiPerna; Dafermos). Systems of two
+`C¹` solution with bounded gradient is the only entropy solution with its data (DiPerna;
+Dafermos). Systems of two
 equations have Riemann invariants, which turn them into a pair of transport equations, a strictly
 convex entropy near every state, Lax's family of entropies, and invariant regions for their
 parabolic regularizations (Chueh, Conley and Smoller). In one space dimension, classical solutions
@@ -47,11 +48,11 @@ degenerate, Layer 9 the vanishing viscosity limit, Layer 10 hyperbolic–parabol
 11 balance laws and relaxation.
 
 The main sources are Dafermos (2016), Bressan (2000), Smoller (1994), Serre (1999, 2000), Lax (1957,
-1964, 1971), John (1974), Liu (1975, 1976, 1977, 1979), Friedrichs and Lax (1971), DiPerna (1979),
-Dafermos (1977, 1979), Chueh, Conley and Smoller (1977), Glimm (1965), Bianchini and Bressan (2005),
-Shizuta and Kawashima (1985), Matsumura and Nishida (1980), Hanouzet and Natalini (2003), Yong
-(2004), Chen, Levermore and Liu (1994), Jin and Xin (1995) and Natalini (1996). They are cited by
-chapter or article.
+1964, 1971), John (1974), Liu (1975, 1976, 1977, 1979), Li, Zhou and Kong (1994), Friedrichs and Lax
+(1971), DiPerna (1979), Dafermos (1977, 1979), Chueh, Conley and Smoller (1977), Glimm (1965),
+Bianchini and Bressan (2005), Kawashima (1983), Shizuta and Kawashima (1985), Matsumura and Nishida
+(1980), Hanouzet and Natalini (2003), Yong (2004), Chen, Levermore and Liu (1994), Jin and Xin
+(1995) and Natalini (1996). They are cited by chapter or article.
 
 ## Conventions
 
@@ -62,11 +63,11 @@ chapter or article.
 - **States.** States lie in an open set `U ⊆ ℝᵐ`. Prose writes `ℝᵐ` with the Euclidean inner product
   `a · b`; `Suggested.lean` uses a real normed space `E` of states in Layer 1, §2.4 and §6.3,
   `EuclideanSpace ℝ (Fin 2)` in §2.3, the Riemann invariants `w, z : ℝ → ℝ → ℝ` in Layer 3, scalar
-  states in `ℝ` in §§4.3, 8.1–8.2, 10.5 and 11.2, `Fin m → ℝ` in Layers 5–7 and 9, and `Fin N → ℝ`
-  with matrices in §§10.1–10.2.
-  FiniteVolumeSchemesAndHyperbolicSystems works on `Fin m → ℝ` with the sup norm; the two norms are
-  equivalent, and every statement cited from it holds in either norm, with constants multiplied by
-  at most `√m`.
+  states in `ℝ` in §§4.3, 8.1–8.2, 10.5 and 11.2, `Fin m → ℝ` in Layers 5–7 and 9, `Fin N → ℝ` with
+  matrices in §§10.1–10.2, and `EuclideanSpace ℝ (Fin 1)` with the Sobolev norms of
+  CompressibleEulerEquations §4.1 in §11.4. FiniteVolumeSchemesAndHyperbolicSystems works on
+  `Fin m → ℝ` with the sup norm; the two norms are equivalent, and every statement cited from it
+  holds in either norm, with constants multiplied by at most `√m`.
 - **Fluxes.** A flux is a family `f = (f₁, …, fₙ)` of maps `U → ℝᵐ`, smooth (`C^∞`) unless a section
   says otherwise, with Jacobians `Dfⱼ(u)`; for `n = 1` it is one map `f` with Jacobian `Df(u)`. The
   system is `∂ₜu + Σⱼ ∂ⱼfⱼ(u) = 0`. For a direction `ω ∈ ℝⁿ`, `A(u, ω) = Σⱼ ωⱼDfⱼ(u)`.
@@ -84,7 +85,8 @@ chapter or article.
   support; the same identity with `Σⱼ ∂ⱼφ fⱼ(u)` defines weak solutions in several dimensions.
   `riemannData a b` is the datum equal to `a` on `x < 0` and to `b` on `x ≥ 0`. `Suggested.lean`
   restates both definitions verbatim; Tau Ceti realises them in
-  `TauCeti/NumericalAnalysis/ConservationLaws/RankineHugoniot.lean` from revision `5524401fc06` on.
+  `TauCeti/NumericalAnalysis/ConservationLaws/RankineHugoniot.lean`, which is not at the pinned
+  revision.
 - **Variation.** For `v : ℝ → ℝᵐ`, `TV(v) = eVariationOn v univ` (Mathlib, in `ℝ≥0∞`), the
   pointwise variation; statements about solutions use the right-continuous representative of each
   `u(t)`, which exists when the variation is finite, so `TV(u(t))` is its essential variation
@@ -558,7 +560,8 @@ small `ε > 0` let `T_ε` be the maximal time of the classical solution with dat
   for `ε ≤ ε₀`.
 - **Upper bound, all fields genuinely nonlinear** (John 1974). If every field is genuinely nonlinear
   near `ū`, there is `C` with `T_ε ≤ C/ε` for `ε ≤ ε₀`.
-- **Upper bound, one field** (Liu 1979). If the field `k` is genuinely nonlinear near `ū` and
+- **Upper bound, one field** (Liu 1979). If every field is genuinely nonlinear or linearly
+  degenerate near `ū`, the field `k` is genuinely nonlinear and
   `l_k(ū) · φ` is not identically `0`, then `T_ε ≤ C/ε` for `ε ≤ ε₀`.
 
 Route: decompose `u_x = Σ_k α_k r_k(u)`; each `α_k` satisfies, along `k`-characteristics, a Riccati
@@ -586,9 +589,11 @@ term makes `α_k` infinite by time `C/ε`.
   `‖w_x(t)‖_∞ ≤ e^{max_R h − min_R h}‖w₀′‖_∞` and the same for `z_x`. Route: `e^{h}w_x` is constant
   along `1`-characteristics, which gives the gradient bound (`abs_deriv_le_of_linDeg`), and
   CompressibleEulerEquations §7.1.
-- **Several equations.** Linear degeneracy of every field does not by itself give global solutions
-  for `m ≥ 3`; small data results then need further structure (the reducibility or the null
-  conditions of the roadmap that treats them, see Scope and ownership), and are not targets here.
+- **Several equations.** For `m ≥ 3`, small data with compact support have global classical
+  solutions when every field is weakly linearly degenerate (`λ_k` is constant along the integral
+  curve of `r_k` through `ū`), which linear degeneracy of every field implies (Li, Zhou and Kong
+  1994); this and the null conditions are left to the roadmap that treats them (see Scope and
+  ownership), and are not targets here.
 
 **Checks.**
 - `w_t + z w_x = 0`, `z_t + w z_x = 0` on a rectangle in `{z < w}`: `λ = z` does not depend on `w`
@@ -1017,9 +1022,10 @@ Let `S` and `D` be the semigroup and the domain of FiniteVolumeSchemesAndHyperbo
 - **Uniqueness for every `β`.** For every `β > 0`, a weak solution with values in `U`, and in `D` at
   positive times, Lax's condition at jumps and bounded variation along `β`-Lipschitz curves is the
   trajectory of `S`: the uniqueness clause of FiniteVolumeSchemesAndHyperbolicSystems §9.4, which
-  that section states for one `β > 0`. Route: the proof of that clause run with the given `β`; bounded variation
-  along `β`-Lipschitz curves enters it only through the one-sided limits along such curves and the
-  smallness of the oscillation near each point, for which any `β > 0` suffices (Bressan, Chapter 9).
+  that section states for one `β > 0`. Route: the proof of that clause run with the given `β`;
+  bounded variation along `β`-Lipschitz curves enters it only through the one-sided limits along
+  such curves and the smallness of the oscillation near each point, for which any `β > 0` suffices
+  (Bressan, Chapter 9).
 - **Glimm limits are trajectories** (`tendsto_glimmApprox_semigroup`, whose Lean form states the
   convergence to one limit independent of `θ`, without naming `S`). There is `δ ≤ δ₀` such that
   for data `u₀` with `u₀ − ū` integrable, `TV(u₀) ≤ δ` and `|u₀ − ū| ≤ δ`, and for every
@@ -1126,7 +1132,11 @@ Let `m = 1`, `f ∈ C²` and `u_L, u_R ∈ ℝ`. For `u_L < u_R` let `f_∪` be 
   `W(x/t)` is a classical solution where `g′` is strictly increasing (strictly decreasing for
   `f^∩`), the jumps satisfy Rankine–Hugoniot and condition E because `f` lies above the chord of
   `f_∪` (below that of `f^∩`), the piecewise `C¹` bullet of HamiltonJacobiAndConservationLaws §6.1
-  glues the pieces, and §6.2 there gives uniqueness (Dafermos, Chapter 9).
+  glues the pieces, and §6.2 there gives uniqueness (Dafermos, Chapter 9). This covers fluxes whose
+  second derivative has finitely many zeros, so that `W` is `C¹` off finitely many points; a general
+  `f ∈ C²` is the limit, in `C¹` on every compact interval, of such fluxes (non-affine polynomials),
+  their envelopes and slopes converge, and the stability bullet of HamiltonJacobiAndConservationLaws
+  §6.4 passes the solutions to the limit.
 
 **Checks.**
 - `f(u) = u³`, `u_L = 1`, `u_R = −2`: the tangent from `(1, 1)` to the graph touches it where
@@ -1138,9 +1148,10 @@ Let `m = 1`, `f ∈ C²` and `u_L, u_R ∈ ℝ`. For `u_L < u_R` let `f_∪` be 
 - Negative control: the single jump from `1` to `−2` for `f = u³`, with speed `3`, fails condition E
   (§8.1), so it is not the entropy solution.
 
-*Needs:* §8.1; HamiltonJacobiAndConservationLaws §§5.4, 6.1–6.2; Mathlib `ConvexOn`, `ConcaveOn`.
+*Needs:* §8.1; HamiltonJacobiAndConservationLaws §§5.4, 6.1–6.2, 6.4; Mathlib `ConvexOn`,
+`ConcaveOn`.
 
-### 8.3 Wave curves and the Riemann problem for general fields
+### 8.3 Wave curves and the Riemann problem for fields with a simple inflection
 
 Assume that each field `k` is genuinely nonlinear, linearly degenerate, or has a simple inflection:
 the function `g_k = ∇λ_k · r_k` vanishes on a smooth hypersurface `M_k` near `ū` with
@@ -1174,8 +1185,8 @@ fan moving at the characteristic speed of the common state.
 
 ### Dependencies
 
-Layer 6; HamiltonJacobiAndConservationLaws §§5.4, 6.1–6.2; FiniteVolumeSchemesAndHyperbolicSystems
-§§8.2–8.5.
+Layer 6; HamiltonJacobiAndConservationLaws §§5.4, 6.1–6.2, 6.4;
+FiniteVolumeSchemesAndHyperbolicSystems §§8.2–8.5.
 
 ## Layer 9: vanishing viscosity
 
@@ -1216,14 +1227,14 @@ there, with `u(t) → u₀` in `L¹_loc` as `t → 0⁺`.
 ### 9.2 Uniform bounds and stability
 
 - **Bianchini–Bressan estimates** (`viscous_uniform_BV`, whose Lean form omits the time-continuity
-  estimate). There are `δ > 0`, `C` and `L` such that
+  estimate). There are `δ > 0`, `C`, `L` and `L′` such that
   for every `ε > 0` and all data with `TV(u₀) ≤ δ` and values in `B_δ(ū)`, the viscous solution `uᵉ`
   exists for all times, with `TV(uᵉ(t)) ≤ C TV(u₀)`, and for two such data
-  `∫ |uᵉ(t) − vᵉ(t)| ≤ L ∫ |u₀ − v₀|` and `∫ |uᵉ(t) − uᵉ(s)| ≤ L TV(u₀)(|t − s| + √ε |√t − √s|)`.
-  Route: decompose `u_x` along the travelling-wave profiles of the viscous system, bound the
-  interaction of viscous waves of different families and of one family by functionals of Glimm type,
-  and estimate the first variation of the solution operator in `L¹` along the same decomposition
-  (Bianchini and Bressan 2005).
+  `∫ |uᵉ(t) − vᵉ(t)| ≤ L ∫ |u₀ − v₀|` and `∫ |uᵉ(t) − uᵉ(s)| ≤ L′(|t − s| + √ε |√t − √s|)`. Route:
+  decompose `u_x` along the travelling-wave profiles of the viscous system, bound the interaction of
+  viscous waves of different families and of one family by functionals of Glimm type, and estimate
+  the first variation of the solution operator in `L¹` along the same decomposition (Bianchini and
+  Bressan 2005, Theorem 1).
 
 **Checks.**
 - Scalar laws (`m = 1`, `A = f′`): `TV(uᵉ(t)) ≤ TV(u₀)` and the `L¹` contraction hold with
@@ -1363,7 +1374,7 @@ satisfy (SK), and let `s ≥ ⌊n/2⌋ + 2`.
 
 Route: energy estimates in `Hˢ` with the entropy dissipation of §10.1, the compensating matrix of
 §10.2 for the dissipation of `∂ₓw₁`, and a continuation argument; the rate by Duhamel's formula with
-§10.2's linear decay (Shizuta and Kawashima 1985).
+§10.2's linear decay (Kawashima 1983; Shizuta and Kawashima 1985).
 
 **Checks.**
 - The heat equation (`A = 0`, `B = I`): every solution is global, and
@@ -1397,7 +1408,8 @@ conductivity `κ > 0`.
   `1/θ` gives, in `w = (ρ, v, θ)`, a symmetric hyperbolic–parabolic system with
   `A⁰ = diag(Rθ/ρ, ρI₃, ρc_v/θ)`, block diagonal along `w₁ = ρ`, `w₂ = (v, θ)`, with `B̃(w, ω)`
   positive definite on the second block for `ω ≠ 0` and `g` quadratic in `∂w`; it satisfies (SK) at
-  the constant state, and §10.3 applies with `n = 3`, `s = 3` (Matsumura and Nishida 1980).
+  the constant state, and §10.3 applies with `n = 3`, `s = 3`; its global bullet gives the rate
+  for data in `L¹` (global existence: Matsumura and Nishida 1980).
 
 **Checks.**
 - The linearization at `(ρ̄, 0, θ̄)` splits into a vorticity part, `ω_t = (μ/ρ̄)Δω`, and an
@@ -1599,7 +1611,8 @@ characteristics of piecewise smooth solutions and of scalar convex laws, with th
 scalar solutions; `C²` wave curves, Glimm's interaction estimate, scheme and functional, the
 consistency of the scheme for equidistributed and for almost every sampling sequence, entropy
 admissibility of Glimm limits, Lax's condition and bounded variation along space-like curves for
-them, their identification with the standard Riemann semigroup, and the scheme for Riemann data;
+them, uniqueness in the class of the standard Riemann semigroup for every `β > 0`, their
+identification with the semigroup, and the scheme for Riemann data;
 Liu's condition E, the scalar Riemann problem with a nonconvex flux, and wave curves and the Riemann
 problem for fields with a simple inflection; the Bianchini–Bressan theorem with the viscous Cauchy
 problem; symmetric hyperbolic–parabolic systems, the Shizuta–Kawashima equivalences and linear
@@ -1617,7 +1630,7 @@ Inputs, not restated:
 - HamiltonJacobiAndConservationLaws: the Lax–Oleinik solution and its one-sided inequality (§5.2),
   Oleinik's entropy solutions (§5.3), the convex Riemann problem (§5.4), Kružkov entropy solutions
   with Oleinik's condition E (§6.1), uniqueness and the `L¹` contraction (§6.2), the viscous
-  approximation (§6.3), and the entropy semigroup (§6.4).
+  approximation (§6.3), and the entropy semigroup and its stability in the flux (§6.4).
 - CompressibleEulerEquations: the barotropic and full Euler systems (§§1.2–1.3), quasilinear
   symmetric hyperbolic systems (§2.1), the spaces `Hᵏ_Λ` and Moser estimates (§§4.1, 4.3), and local
   well-posedness with the continuation criterion (§7.1).
@@ -1651,8 +1664,8 @@ Left to other roadmaps or outside the family:
 - viscous profiles for general viscosity matrices and for the Navier–Stokes equations, their
   stability, diffusion waves and the asymptotics of the damped p-system, and decay rates for balance
   laws and for hyperbolic–parabolic systems in one and two space dimensions;
-- global smooth solutions for small data when `m ≥ 3` fields are linearly degenerate (null
-  conditions and reducibility);
+- global smooth solutions for small data when `m ≥ 3` fields are linearly degenerate (weak linear
+  degeneracy, null conditions and reducibility);
 - numerical relaxation schemes and random choice methods as numerical methods.
 
 ## Exact supplier contracts
@@ -1694,7 +1707,8 @@ named below.
   `C¹` bullet with Oleinik's condition E, consumed in §§1.3, 4.3, 8.1, 8.2, 11.3.
 - §6.2: uniqueness and the `L¹` contraction, consumed in §§8.2, 11.3.
 - §6.3: the viscous approximation and the viscous Burgers profile, consumed in §§1.3, 9.1–9.3, 10.5.
-- §6.4: the entropy semigroup and its one-dimensional bullet, consumed in §§4.3, 7.3, 9.3.
+- §6.4: the entropy semigroup, its one-dimensional bullet and its stability bullet, consumed in
+  §§4.3, 7.3, 8.2, 9.3.
 
 ### From TauCetiRoadmap.CompressibleEulerEquations
 
@@ -1754,9 +1768,6 @@ At the pinned revision `9a422c5`.
 
 ## References
 
-The sources were not checked against their texts for this roadmap; they are cited by chapter for
-books and by article for papers.
-
 Books:
 - A. Bressan, *Hyperbolic Systems of Conservation Laws: The One-Dimensional Cauchy Problem*, Oxford
   University Press, 2000.
@@ -1795,6 +1806,8 @@ Articles:
   equations*, J. Math. Phys. 5 (1964).
 - P. D. Lax, *Shock waves and entropy*, in *Contributions to Nonlinear Functional Analysis*,
   Academic Press, 1971.
+- T. Li, Y. Zhou, D. Kong, *Weak linear degeneracy and global classical solutions for general
+  quasilinear hyperbolic systems*, Comm. Partial Differential Equations 19 (1994).
 - T.-P. Liu, *The Riemann problem for general systems of conservation laws*, J. Differential
   Equations 18 (1975).
 - T.-P. Liu, *The entropy condition and the admissibility of shocks*, J. Math. Anal. Appl. 53

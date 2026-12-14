@@ -41,7 +41,8 @@ FiniteVolumeSchemesAndHyperbolicSystems, and `IsEntropySolution` of the roadmap
 HamiltonJacobiAndConservationLaws (§6.1), and the Sobolev definitions of the roadmap
 CompressibleEulerEquations (§4.1), are verbatim copies; the docstrings of the copies name
 them. Tau Ceti realises `IsWeakConservationLaw` and `riemannData` in
-`TauCeti/NumericalAnalysis/ConservationLaws/RankineHugoniot.lean` from revision `5524401fc06` on.
+`TauCeti/NumericalAnalysis/ConservationLaws/RankineHugoniot.lean`, which is not at the pinned
+revision.
 The `#check` lines at the end of the file pin the Mathlib and Tau Ceti declarations
 that the README names. Every theorem is a `sorry` target.
 -/
@@ -280,7 +281,8 @@ If at every point of `Σ` where `G i` vanishes, `∇G i` is a left
 eigenvector of `D` (eigenvalue `μ i ≥ 0`) and of every `M w t x`, `G i` is quasi-convex there
 when `μ i > 0`, and `∇G i · F < 0` there, then a bounded classical solution of
 `v_t = D v_xx + M(v, t, x) v_x + F(v, t, x)` tending to a constant `vbar` with every `G i vbar < 0`
-at spatial infinity, with data where every `G i < 0`, keeps every `G i < 0`. -/
+at spatial infinity, with data where every `G i < 0`, keeps every `G i < 0`. The bounds `hvb` and
+`hvxb` are kept to match the README's notion of classical solution; the proof does not use them. -/
 theorem mem_of_strict_invariantRegion (D : E →L[ℝ] E) (M : E → ℝ → ℝ → E →L[ℝ] E)
     (F : E → ℝ → ℝ → E) (hM : Continuous (fun p : E × ℝ × ℝ => M p.1 p.2.1 p.2.2))
     (hF : Continuous (fun p : E × ℝ × ℝ => F p.1 p.2.1 p.2.2))
@@ -342,9 +344,10 @@ theorem lifespan_le_of_deriv_neg {lam mu h : ℝ → ℝ → ℝ} {O : Set (ℝ 
     T ≤ Real.exp (-h (w 0 x₀) (z 0 x₀)) / (β * |deriv (w 0) x₀|) := by
   sorry
 
-/-- 3.1 **The gradient bound for nondecreasing data.** If `w₀` and `z₀` are nondecreasing and
-the first field is genuinely nonlinear on `R`, then `0 ≤ w_x ≤ e^{max h − min h} sup |w₀′|`; with
-the continuation criterion of CompressibleEulerEquations §7.1 this gives global solutions. -/
+/-- 3.1 **The gradient bound for nondecreasing data.** If `w₀` is nondecreasing and the first
+field is genuinely nonlinear on `R`, then `0 ≤ w_x ≤ e^{max h − min h} sup |w₀′|`; with the same
+bound for `z` and the continuation criterion of CompressibleEulerEquations §7.1 this gives global
+solutions. -/
 theorem deriv_le_of_monotone {lam mu h : ℝ → ℝ → ℝ} {O : Set (ℝ × ℝ)} (hO : IsOpen O)
     {w₁ w₂ z₁ z₂ : ℝ} (hR : Icc w₁ w₂ ×ˢ Icc z₁ z₂ ⊆ O)
     (hlam : ContDiffOn ℝ 2 (Function.uncurry lam) O)
@@ -356,7 +359,7 @@ theorem deriv_le_of_monotone {lam mu h : ℝ → ℝ → ℝ} {O : Set (ℝ × �
     {H₁ H₂ : ℝ} (hH : ∀ p ∈ Icc w₁ w₂ ×ˢ Icc z₁ z₂, H₁ ≤ h p.1 p.2 ∧ h p.1 p.2 ≤ H₂)
     {T : ℝ} {w z : ℝ → ℝ → ℝ} (hsol : IsDiagonalClassicalSolution lam mu T w z)
     (hdata : ∀ x, (w 0 x, z 0 x) ∈ Icc w₁ w₂ ×ˢ Icc z₁ z₂)
-    (hw₀ : Monotone (w 0)) (hz₀ : Monotone (z 0)) {C₀ : ℝ} (hC₀ : ∀ x, |deriv (w 0) x| ≤ C₀) :
+    (hw₀ : Monotone (w 0)) {C₀ : ℝ} (hC₀ : ∀ x, |deriv (w 0) x| ≤ C₀) :
     ∀ t ∈ Ioo 0 T, ∀ x, 0 ≤ deriv (w t) x ∧ deriv (w t) x ≤ Real.exp (H₂ - H₁) * C₀ := by
   sorry
 
@@ -776,7 +779,8 @@ end HyperbolicParabolic
 
 /-- 11.2 **Linear stability of the Jin–Xin relaxation.** For `f(u) = bu`, every root `ν` of
 `εν² + ν + εaξ² + ibξ = 0` has `Re ν ≤ 0` for every `ξ` exactly under the subcharacteristic
-condition `b² ≤ a`. -/
+condition `b² ≤ a`. A sanity check on the roots of one quadratic, the computation behind the
+linear-stability bullet of §11.2. -/
 theorem jinXin_dispersion_re_nonpos_iff {ε a b : ℝ} (hε : 0 < ε) (ha : 0 < a) :
     (∀ ξ : ℝ, ∀ ν : ℂ, (ε : ℂ) * ν ^ 2 + ν + ((ε * a * ξ ^ 2 : ℝ) : ℂ) +
         Complex.I * ((b * ξ : ℝ) : ℂ) = 0 → ν.re ≤ 0) ↔ b ^ 2 ≤ a := by
