@@ -177,8 +177,9 @@ have arguments tending to `+∞` with fixed imaginary part, inside the sector
 and `1/Γ(a + αs)` into `sin π(a + αs) Γ(1 − a − αs)/π`, again with arguments in the sector. The
 sines in denominators are bounded below on the ray: `Im(b + βs) = Im b + βη` is fixed, non-zero
 when the family of left poles of `b` has imaginary part other than `η` (every such family
-contains poles with real part at most `σ`), and when it is zero the ray avoids the integers by
-the hypothesis on the finitely many poles on it. Stirling on the sector, ZerosOfLFunctions §1.2
+contains poles with real part at most `σ`), and it is never zero: if `Im b + βη = 0`, every pole
+`−(b + k)/β` of that family has imaginary part `η`, and infinitely many of them have real part at
+most `σ`, which the hypothesis excludes. Stirling on the sector, ZerosOfLFunctions §1.2
 (uniform on `|ph s| ≤ π − δ`, as Paris–Kaminski (2.4.4), p. 64, uses it), then gives
 `log |K(x + ηi)| = −κ |x| log |x| + |x|(κ − log ρ) + O(log |x|)` as `x → −∞`, and
 `|e^{−sw}| = e^{|x| Re w + η Im w}`.
@@ -396,8 +397,8 @@ non-positive integer (for `j > m`).
 - For the `G^{2,1}_{2,3}` of 3.1 the formula gives `0.0368561791791852 − 0.152852095025975i`.
 - `G^{2,1}_{2,2}(0.4e^{0.5i} | 0.2; 0.9 | 0.35, −0.15)`: formula and mpmath both
   `1.6225983185523 − 0.360982280738041i` (`p = q`, `|z| < 1`).
-- Negative control: with argument `e^w` in place of `(−1)^{p−m−n} e^w` the first value becomes
-  `3.29210 − 0.71842i`.
+- Negative control: with argument `e^w` in place of `(−1)^{p−m−n} e^w`, and nothing else changed,
+  the first value becomes `0.78211 − 0.99258i`.
 - `G^{1,0}_{0,2}(1/4 | 0, 0) = 0.765197686558 = J₀(1)` (one term, `₀F̃₁`).
 
 *Needs:* 3.1; Mathlib `Complex.regularizedHGFun`, `Complex.Gamma_mul_Gamma_one_sub`.
@@ -496,8 +497,9 @@ whose value `0` is the true value.
 
 - `a = 0.7`, `b = 0.4`, `c = 0.9 + 0.2i`, `d = 0.6`, line `Re s = −0.2`: both sides
   `2.33868151021583 − 0.773871719207419i`.
-- Negative control: with `e = a + b + c + d + 0.3`, the integral is `1.83407 − 0.66046i` and the
-  formula `1.49276 − 0.61127i`.
+- Negative control: with `e = a + b + c + d + 0.3` in the kernel, the integral is
+  `1.83407 − 0.66046i`, while the formula written with `Γ(e − a) Γ(e − b) Γ(e − c)` in the
+  denominator gives `1.49276 − 0.61127i`.
 - On the line `Re s = 0.1`, with the residue at `0` subtracted, the same value (2.1).
 - `Δ = 2 + 3 − 1 = 4`: the integrand decays like `|τ|^{−2} e^{−2π|τ|}` (1.2).
 
@@ -509,8 +511,9 @@ whose value `0` is the true value.
 
 Sources: Paris–Kaminski (4.1.1)–(4.1.4), p. 118, (4.1.5), p. 119, the Poisson–Jacobi example
 (4.1.12), p. 120, and the growth of `ζ` and the cancellation of poles by trivial zeros, (4.1.15),
-p. 121; Bertrand–Bertrand–Ovarlez in Poularikas §12.2.2.6, (12.161)–(12.165), p. 12-16, and the
-example on pp. 12-16–12-17.
+p. 121; Bertrand–Bertrand–Ovarlez in Poularikas §12.2.2.1, (12.110)–(12.114), p. 12-11 (the
+representation `Σ f(n) = (2πi)⁻¹ ∫ F(s) ζ(s) ds`), and §12.2.2.6, (12.161)–(12.165), p. 12-16, with
+the example on pp. 12-16–12-17 (harmonic sums).
 
 **Euler–Maclaurin form** (`isBigO_tsum_comp_nat_mul_sub_eulerMaclaurin`). Let `f` be continuous on
 `(0, ∞)`, `f(x) = O(x^{−b})` at `∞` with `b > 1`, and
@@ -548,9 +551,11 @@ The decay of `ζ(s) G(s)` on strips combines the hypothesis with Tau Ceti's poly
 - `f = e^{−x²}`: all `A_k ζ(−α_k)` vanish (`α_k = 2(k + 1)`, trivial zeros), and
   `Σ e^{−n²x²} − (√π/(2x) − 1/2)` is `2.54·10^{−17}` at `x = 1/2`, matching the Poisson–Jacobi
   remainder `(√π/x) Σ e^{−π²n²/x²}`, beyond every power of `x`.
-- Negative control for the decay hypothesis: for `f = 1_(0,1]`, whose transform `1/s` decays only
-  like `1/|τ|`, `Σ f(nx) − (1/x − 1/2)` is `0` at `x = 1/10.5` and `−0.4` at `x = 1/10.9`; it
-  does not tend to `0`.
+- Negative control for the decay hypothesis: `f(x) = max(1 − x, 0)` meets every other hypothesis
+  (`f₀ = 1`, `α_0 = 1`, `A_0 = −1`, `A_k = 0` for `k ≥ 1` with `α_k = k + 1`, compact support),
+  but its transform `1/(s(s + 1))` decays only like `|τ|^{−2}`. At `x = 1/M` the sum is exactly
+  `(M − 1)/2`, while the expansion with `N = 1` is `(M − 1)/2 + x/12 + O(x²)`: the error is
+  `−x/12`, that is `−0.0083333` at `x = 1/10` and `−0.0020833` at `x = 1/40`, not `O(x²)`.
 - The general expansion of the route, with alternating signs (`Λ(s) = (1 − 2^{1−s}) ζ(s)`):
   `Σ (−1)^{k+1} e^{−kx} = 1/(e^x + 1)` is `0.475020813` at `x = 0.1`, against `1/2 − x/4 = 0.475`
   from the poles of `Γ(s)` at `0` and `−1`.
@@ -564,11 +569,11 @@ harmonic-sum rule, line shift and growth of `ζ` on vertical strips.
 ## Downstream consumers
 
 - [PartitionFunctionAsymptotics](../PartitionFunctionAsymptotics/README.md) lists Meinardus'
-  theorem beyond its scope for want of the Mellin asymptotics of harmonic sums; 4.1 and its route
-  supply them.
-- Companion roadmaps on fractional integrals and on the Stieltjes, Hankel and Kontorovich–Lebedev
-  transforms use the Mellin transform (2.2) and the convolution theorem (2.3) of `G` and `H`, and
-  the examples of 3.4.
+  theorem beyond its scope for want of the Mellin asymptotics of harmonic sums. 4.1 and its route
+  supply them for real argument `x → 0⁺`, including the Dirichlet series `Λ(s) = D(s) ζ(s + 1)`
+  of `log ∏ (1 − e^{−nx})^{−aₙ}`, where `D(s) = Σ aₙ n^{−s}`. Meinardus' theorem also needs the
+  expansion for complex `τ → 0` uniformly in a sector `|arg τ| ≤ θ₀ < π/2` (see Beyond), so that
+  input is not supplied here.
 
 ## Scope and ownership
 
@@ -583,10 +588,11 @@ sums (4.1).
 SpecialFunctionsGeneralizedHypergeometric names a roadmap for the Meijer `G`-function as a
 consumer of its Layers 1, 3 and 7, and lists DLMF §§16.17–16.22 and the non-terminating `ₚF_q`
 for `p > q + 1` beyond its scope. This roadmap provides `G` for every `p ≠ q` and for `p = q` off
-`|z| = 1` (3.1), and consumes only §7.2 of that roadmap: the Mellin–Barnes integrals of `ₚF_q` for
-`p ≤ q + 1` there are the case `G^{1,p}_{p,q+1}` of 3.1, consumed and not restated. It does not
-build the non-terminating `ₚF_q` for `p > q + 1` (see Beyond), and it does not consume
-SpecialFunctionsAppell, whose Downstream names a Meijer `G` roadmap as a consumer of its Layer 1.
+`|z| = 1` (3.1). The Mellin–Barnes integrals of `ₚF_q` for `p ≤ q + 1` of that roadmap's §7.2 are
+the case `G^{1,p}_{p,q+1}` of 3.1 (after `s ↦ −s`); they are stated there, not restated here, and
+no section here uses them. It does not build the non-terminating `ₚF_q` for `p > q + 1` (see
+Beyond), and it does not consume [SpecialFunctionsAppell](../SpecialFunctionsAppell/README.md),
+whose Downstream names a Meijer `G` roadmap as a consumer of its Layer 1.
 
 Boundaries with neighbouring results: the expansion of an inverse Mellin transform at `0⁺` from
 its poles is AsymptoticExpansions §8.2, and its version at `∞` with an improper far line is
@@ -702,26 +708,30 @@ examples of `G`.
   roadmap.
 - The Mellin transform of `G` in the balanced cases `2(m + n) = p + q`, where the defining
   integral converges only conditionally (Brychkov–Marichev–Savischenko 3.36.1.2, p. 535).
+- The expansion of 4.1 and of its route for complex argument `τ → 0` uniformly in a sector
+  `|arg τ| ≤ θ₀ < π/2`, for transforms decaying like `e^{−θ|Im s|}` with `θ > θ₀` (as `Γ` does),
+  which Meinardus' theorem needs: it rests on an inverse Mellin integral with complex argument and
+  a line shift for it, which neither Mathlib's `mellinInv` nor AsymptoticExpansions §8.2 (both for
+  real argument) provides.
 - Barnes's first lemma on a contour with indentations (non-separable by a line); its form on every
   separating line is in Tau Ceti.
 
 ## Prior formalization
 
-- **lean-SFIT** (commit `33d8c89`, module paths under `SFIT/Mellin/`; read, not built, so no
-  `#print axioms` was run): definitions of the Meijer and Fox parameter sets, kernels and
+- **lean-SFIT** (commit `33d8c89`, module paths under `SFIT/Mellin/`; "without `sorry`" means that
+  `#print axioms` lists no `sorryAx`): definitions of the Meijer and Fox parameter sets, kernels and
   constants in `Basic/MeijerG.lean`, `Basic/FoxH.lean` and `Basic/GammaConstants.lean`, without
   `sorry`; line shifting and simple-pole residues in `MellinBarnes.lean`, without `sorry`;
-  Barnes's second lemma in `BarnesIntegrals.lean`, proved from lean-DLMF's contour evaluation,
-  whose closure admits a `sorry` (below). In `Dirichlet.lean` the declarations
+  Barnes's second lemma (barnes_second_lemma) and Barnes's first lemma in `BarnesIntegrals.lean`,
+  proved from lean-DLMF's contour evaluation without `sorry`. In `Dirichlet.lean` the declarations
   hasMellin_tsum_smul_comp_mul (the general harmonic-sum rule), hasMellin_tsum_comp_nat_mul,
   hasMellin_tsum_neg_one_pow_comp_nat_mul, hasMellin_one_div_exp_add_one and
-  hasMellin_tsum_exp_neg_pi_mul_sq have proofs without `sorry`, though the module has three
-  sorried declarations (Müntz's formula and two continued Bose pairs); its lean-DLMF import
-  `DLMF/Zeta/IntegralReps/ExponentialKernels.lean` has a `sorry`-free closure by grep. In
-  `Asymptotics.lean` the theta example tsum_exp_neg_mul_sq is proved without `sorry`; the module's
-  Euler–Maclaurin expansion and two residue lemmas are sorried. Stated with `sorry` there also:
-  the strip bounds (`GammaEstimates.lean`), the contour, residue, example, Fox and Mellin theorems
-  of `MeijerG.lean`, and the continuation of `Continuation.lean`. lean-SFIT has no convolution
+  hasMellin_tsum_exp_neg_pi_mul_sq are without `sorry`, though the module has three sorried
+  declarations (Müntz's formula and two continued Bose pairs). In `Asymptotics.lean` the theta
+  example tsum_exp_neg_mul_sq is without `sorry`; the module's Euler–Maclaurin expansion and two
+  residue lemmas are sorried. Stated with `sorry` there also: the strip bounds
+  (`GammaEstimates.lean`), the contour, residue, example, Fox and Mellin theorems of
+  `MeijerG.lean`, and the continuation of `Continuation.lean`. lean-SFIT has no convolution
   theorem for `G` or `H`.
 - **lean-DLMF** (commit `6f46232b`): Gamma bounds on strips away from poles and Mellin–Barnes
   integrability, with sorry-free closures, in `DLMF/Gamma/VerticalStrips.lean`,

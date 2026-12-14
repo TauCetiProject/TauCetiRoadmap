@@ -36,15 +36,6 @@ a harmonic sum in the route of README 4.1, a composition of Tau Ceti's harmonic-
 `mellinInv_mellin_eq` and Tau Ceti's line shift.
 -/
 
-noncomputable section
-
-open MeasureTheory Set Filter Complex
-open scoped Topology
-
-namespace TauCetiRoadmap.MellinBarnesIntegralsMeijerGAndFoxH
-
-/-! ## Suppliers named in the README -/
-
 #check @Complex.Gamma
 #check @Complex.Gamma_mul_Gamma_one_sub
 #check @Complex.besselJ
@@ -55,6 +46,12 @@ namespace TauCetiRoadmap.MellinBarnesIntegralsMeijerGAndFoxH
 #check @mellinInv_mellin_eq
 #check @TauCeti.hasMellin_mellinConv
 
+noncomputable section
+
+open MeasureTheory Set Filter Complex
+open scoped Topology
+
+namespace TauCetiRoadmap.MellinBarnesIntegralsMeijerGAndFoxH
 
 /-! ## Layer 1: Gamma-product kernels -/
 
@@ -154,7 +151,7 @@ theorem integrableOn_foxHIntegrand_ray (P : FoxHParams) {w : ℂ}
     IntegrableOn (fun x : ℝ => P.foxHIntegrand w (x + η * I)) (Iic σ) := by
   sorry
 
-/-! ## Layer 2: the separating contour, the Fox `H`-function and Barnes's second lemma -/
+/-! ## Layer 2: the separating contour and the Fox `H`-function -/
 
 /-- README 2.1. The separating-contour integral built on the line `Re s = c`: the line integral,
 plus the residues at the left poles to the right of the line, minus the residues at the right
