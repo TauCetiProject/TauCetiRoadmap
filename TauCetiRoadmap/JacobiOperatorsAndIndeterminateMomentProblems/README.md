@@ -449,7 +449,7 @@ SpecialFunctionsOrthogonalPolynomialsGeneral §3.4, and use 3.2: determinacy is 
 approximating compactly supported continuous functions (Schmüdgen 2017, proof of Corollary 6.11,
 p. 127).
 
-*Needs:* §§3.1–3.2; SpecialFunctionsOrthogonalPolynomialsGeneral §3.4; Tau Ceti
+*Needs:* §§1.4, 3.1–3.2; SpecialFunctionsOrthogonalPolynomialsGeneral §3.4; Tau Ceti
 `IsMomentDeterminate.of_isCompact_of_measure_compl_eq_zero`.
 
 ### 3.4 Carleman's condition for Jacobi matrices
@@ -743,10 +743,17 @@ functions and resolvent transforms; SpecialFunctionsOrthogonalPolynomialsGeneral
 ## Downstream consumers
 
 - Natural later consumers: the essential spectrum of Jacobi operators with convergent
-  coefficients (Blumenthal–Weyl), which needs the operators of 2.1 and the bounded case 2.5; and
-  the convergence of Padé approximants of Stieltjes functions on unbounded supports, whose
-  Carleman case is the criterion of 3.5.
+  coefficients (Blumenthal–Weyl), which needs the operators of 2.1 and the bounded case 2.5.
+- [ChebyshevSeriesAndRationalApproximation][CHEB] §10.4 proves the convergence of Padé
+  approximants of Stieltjes functions under Carleman's condition, citing the criterion from
+  Baker–Graves-Morris; the Stieltjes form of 3.5 here could supply that step.
 - Discrete Schrödinger operators on the half-line are the case `aₙ ≡ 1` of Layer 2.
+- [MultivariateMomentProblemsAndPositivstellensatze][MULTI] §4.1 consumes Riesz's criterion of 3.3
+  and the Hamburger form of Carleman's criterion of 3.5.
+- [AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials][APT] and
+  [OrthogonalPolynomialsOnTheUnitCircle][OPUC] name this roadmap as the owner of the Jacobi
+  operator on `ℓ²` and consume none of its targets; the first leaves Blumenthal's theorem, through
+  Weyl's theorem for compact perturbations of the operators of 2.1, in its *Beyond*.
 
 ## Scope and ownership
 
@@ -932,6 +939,10 @@ All at the pinned revision. The declarations that statements use are imported an
 [SAST]: ../OperatorTheory/SelfAdjointSpectralTheory/README.md
 [SCHR]: ../SchrodingerOperatorsAndSpectralTypes/README.md
 [KRY]: ../KrylovMethodsAndOrthogonalPolynomials/README.md
+[MULTI]: ../MultivariateMomentProblemsAndPositivstellensatze/README.md
+[APT]: ../AsymptoticsAndPotentialTheoryOfOrthogonalPolynomials/README.md
+[OPUC]: ../OrthogonalPolynomialsOnTheUnitCircle/README.md
+[CHEB]: ../ChebyshevSeriesAndRationalApproximation/README.md
 
 ## References
 

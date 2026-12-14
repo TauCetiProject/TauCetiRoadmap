@@ -12,8 +12,8 @@ checklist. It states, against the pinned Mathlib and Tau Ceti and each with `sor
 of the README that carry a Lean name, each with every conclusion the README attaches to it, together
 with the definitions their statements need. The README's other headlines are targets of the same
 standing, stated there in prose with their locators or proof routes, and are not stated here. They
-are of two kinds. Corollaries kept in prose, each a short step from a stated theorem or from a
-result of Tau Ceti or of SpecialFunctionsOrthogonalPolynomialsGeneral: the Wronskian identity
+are corollaries kept in prose, each a short step from a stated theorem or from a result of Tau Ceti
+or of SpecialFunctionsOrthogonalPolynomialsGeneral: the Wronskian identity
 `aₙ (pₙ qₙ₊₁ − pₙ₊₁ qₙ) = 1` (1.2, from Tau Ceti's Casoratian
 `Polynomial.monicThreeTerm_mul_corecursive_sub_mul_corecursive`), Schmüdgen's identities for the
 four polynomials `Aₙ, Bₙ, Cₙ, Dₙ` with `Aₙ Dₙ − Bₙ Cₙ = 1` (1.3, from the Green sum), the existence
@@ -22,16 +22,17 @@ monic extremal property), the deficiency indices `(0, 0)` or `(1, 1)` of the min
 from 2.2, the eigensolutions of 2.3 and Tau Ceti's `LinearPMap.deficiencySubspace` with
 `LinearPMap.mem_deficiencySubspace_iff_adjoint`), the forms "for one `z`" of the criteria of 2.4 and
 the criterion "`p_z, q_z ∈ ℓ²` at `z = 0`" for indeterminacy (3.2, from 2.4), the representation of
-every solution by multiplication by `x` on `L²(μ)` (3.1, a step of the route of 3.2), the transform
-identity of a von Neumann solution at a general base point (4.4, a step of its route), the
-disjointness of the supports of the von Neumann solutions (4.5, from the atom statement), the
-asymptotic expansion of the transform of a solution (4.6, from Tau Ceti's expansion of resolvent
-transforms) and the injectivity of the Nevanlinna parametrization (4.7, algebra). One target
-whose carrier is not in the pinned libraries: the decomposition of the maximal domain with the
-self-adjoint extensions in `ℓ²` as a one-parameter family (4.4, the extension theory of
-UnboundedOperators). The existence and uniqueness of the spectral measure of a self-adjoint
-operator at a vector (3.1) is not a target: it is the diagonal measure of Tau Ceti's
-`LinearPMap.spectralPVM`, which satisfies `IsSpectralMeasureAt` by
+every solution by multiplication by `x` on `L²(μ)` (3.1, a step of the route of 3.2), the
+decomposition of the maximal domain and the self-adjoint extensions in `ℓ²` as a one-parameter
+family (4.4, steps of the route of `vonNeumann_solutions`, which states the existence of the
+extensions; their carriers `LinearPMap.closure`, `LinearPMap.domRestrict` and the domains as
+submodules are in Mathlib), the transform identity of a von Neumann solution at a general base point
+(4.4, a step of its route), the disjointness of the supports of the von Neumann solutions (4.5, from
+the atom statement), the asymptotic expansion of the transform of a solution (4.6, from Tau Ceti's
+expansion of resolvent transforms) and the injectivity of the Nevanlinna parametrization (4.7,
+algebra). The existence and uniqueness of the spectral measure of a self-adjoint operator at a
+vector (3.1) is not a target: it is the diagonal measure of Tau Ceti's `LinearPMap.spectralPVM`,
+which satisfies `IsSpectralMeasureAt` by
 `IsSelfAdjoint.neg_inner_resolvent_apply_eq_resolventTransform`, and is consumed.
 
 The conventions of the README are used throughout. A Jacobi matrix is a pair of real sequences
