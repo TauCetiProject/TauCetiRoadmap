@@ -39,20 +39,26 @@ A constant `C_d` depends only on the dimension and may vary between estimates.
 
 ## Layer 1: The Euclidean L² STFT
 
-The implementation names in this layer refer to [Tau Ceti’s Euclidean STFT](https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/Analysis/Fourier/STFT).
-[Suggested.lean](Suggested.lean) uses the polarized representation available at the
-roadmap pin to state the same coefficient identities.
+[Tau Ceti’s Euclidean STFT](https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/Analysis/Fourier/STFT)
+implements this layer in `TauCeti.TimeFrequencyAnalysis`. The implementation references
+below use that namespace. The roadmap pin predates the STFT module, so
+[Suggested.lean](Suggested.lean) states the coefficient identities directly on the
+polarized representation.
 
 ### 1.1 Euclidean time-frequency shifts
 
 Define `shift` as a complex-linear isometry on `H` by evaluating the polarized Schrödinger
 representation at additive extension coordinates `(0, −x, ω)`, using the real inner-product pairing
-and positive Fourier character. The representative formula `coeFn_shift` gives
-`π(x, ω) f(t) = e(t·ω) f(t − x)` almost everywhere. Establish the identity law
-`shift_zero_apply`, strong continuity (`continuous_shift`) for
-each fixed signal, and the product rule `shift_shift` (Abreu–Gröchenig–Romero, (2.2)).
+and positive Fourier character. Prove `π(x, ω) f(t) = e(t·ω) f(t − x)` almost
+everywhere, `π(0) f = f`, strong continuity for each fixed signal, and the product
+rule (Abreu–Gröchenig–Romero, (2.2)).
 
     π(x, ω) π(y, η) = e(−x·η) π(x + y, ω + η).
+
+Implementation. `TauCeti.TimeFrequencyAnalysis.coeFn_shift`,
+`TauCeti.TimeFrequencyAnalysis.shift_zero_apply`,
+`TauCeti.TimeFrequencyAnalysis.continuous_shift` and
+`TauCeti.TimeFrequencyAnalysis.shift_shift`.
 
 *Needs:* Mathlib `Real.fourierChar` and `innerₗ`; Tau Ceti `TauCeti.trivialMulDistribMulAction`, `LinearMap.polarizedSchroedingerLp`, `LinearMap.coeFn_polarizedSchroedingerLp`, `LinearMap.norm_polarizedSchroedingerLp_apply`, and `LinearMap.continuous_polarizedSchroedingerLp_apply`.
 
@@ -62,12 +68,15 @@ Checks. The adapter inherits norm preservation by `(shift z).norm_map`. On ℝ,
 ### 1.2 Continuous coefficient, Fourier slice, and covariance
 
 Define `stft` by `V_g f(z) = ⟨π(z)g, f⟩_H`. For fixed signals and windows, prove continuity in the
-phase point and the bound `|V_g f(z)| ≤ ‖g‖₂ ‖f‖₂`. By `integrable_mul_conj_comp_sub` and
-`stft_eq_fourier`, for every fixed position `x`, the function `t ↦ f(t) conj(g(t − x))` is
+phase point and the bound `|V_g f(z)| ≤ ‖g‖₂ ‖f‖₂`. For every fixed position `x`, prove that
+the function `t ↦ f(t) conj(g(t − x))` is
 integrable and its negative-sign Fourier integral at every frequency `ω` equals `V_g f(x, ω)`. Prove
 covariance (`stft_shift`, Abreu–Gröchenig–Romero, (2.1) and the display following (2.4)).
 
     V_g(π(a, b)f)(x, ω) = e(−a·(ω − b)) V_g f(x − a, ω − b).
+
+Implementation. `TauCeti.TimeFrequencyAnalysis.integrable_mul_conj_comp_sub` and
+`TauCeti.TimeFrequencyAnalysis.stft_eq_fourier` give the Fourier slice.
 
 *Needs:* §1.1; Mathlib `MeasureTheory.L2.inner_def`, `MeasureTheory.L2.integrable_inner`, and `Real.fourier_eq`.
 
@@ -79,12 +88,12 @@ coefficient at `(1, ¼)` is `2(1 − i)/π`.
 
 Prove square integrability of the pointwise coefficient for phase-space volume (`memLp_stft`). For
 each window construct a bounded complex-linear map `analysis g`, written `A_g : H → K`, whose value
-on each signal agrees almost everywhere with its coefficient (`coeFn_analysis`). Prove mixed-window
+on each signal agrees almost everywhere with its coefficient. Prove mixed-window
 Moyal (`integral_inner_stft`).
 
     ∫ conj(V_h k(z)) V_g f(z) dz = ⟨k, f⟩_H ⟨g, h⟩_H.
 
-By `inner_analysis` the left side is `⟨A_h k, A_g f⟩_K`. In particular `‖A_g f‖₂ = ‖g‖₂ ‖f‖₂`,
+The left side is `⟨A_h k, A_g f⟩_K`. In particular `‖A_g f‖₂ = ‖g‖₂ ‖f‖₂`,
 normalized windows give linear isometries, and the zero window gives the zero map. See Gröchenig,
 Theorem 3.2.1, and Abreu–Gröchenig–Romero, (2.3)–(2.4). In translating (2.3), the window pairing
 must be conjugated relative to the signal order because the coefficient is conjugate-linear in its
@@ -96,6 +105,10 @@ modulus of their windowed product gives square integrability of that product for
 shift. On those shifts apply the L¹ ∩ L² Plancherel bridge, then bundle the coefficient with
 `MemLp.toLp`. Mixed-window Moyal follows by cross-Plancherel and Fubini.
 
+Implementation. `TauCeti.TimeFrequencyAnalysis.analysis`,
+`TauCeti.TimeFrequencyAnalysis.coeFn_analysis` and
+`TauCeti.TimeFrequencyAnalysis.inner_analysis`.
+
 *Needs:* §1.2; Mathlib `MeasureTheory.MemLp.toLp`, `MeasureTheory.MemLp.coeFn_toLp`, `MeasureTheory.L2.inner_def`, and product integration; Tau Ceti `MeasureTheory.Integrable.memLp_fourier_two`, `MeasureTheory.Integrable.eLpNorm_fourier_two_eq`, and `MeasureTheory.Integrable.integral_inner_fourier_fourier`.
 
 Checks. With `h = ig`, the right side acquires a factor of `+i` relative to `h = g`. On ℝ take
@@ -104,16 +117,19 @@ but its squared modulus has divergent integral.
 
 ### 1.4 Weak synthesis and reconstruction
 
-Use the Hilbert adjoint of `analysis g` throughout. For every `F ∈ K` and `k ∈ H`, establish `inner_adjoint_analysis`.
+Use the Hilbert adjoint of `analysis g` throughout. For every `F ∈ K` and `k ∈ H`, prove
 
     ⟨k, A_g* F⟩_H = ∫ conj(V_g k(z)) F(z) dz.
 
 This gives a weak formulation of the formal adjoint in Abreu–Gröchenig–Romero, §2.3. The scalar
-integrand is integrable by Cauchy–Schwarz. Deduce `adjoint_analysis_analysis`, namely
-`A_h* A_g f = ⟨g, h⟩_H f`. Division by a nonzero window pairing reconstructs the signal
-(`inv_inner_smul_adjoint_analysis_analysis`). With the same nonzero window, the
+integrand is integrable by Cauchy–Schwarz. Deduce
+`A_h* A_g f = ⟨g, h⟩_H f`. Division by a nonzero window pairing reconstructs the signal. With the same nonzero window, the
 reconstruction factor is `‖g‖₂⁻²`. In `exists_analysis_reconstruction` a single family
 realizes the almost-everywhere formula of §1.3, Moyal, weak synthesis and reconstruction.
+
+Implementation. `TauCeti.TimeFrequencyAnalysis.inner_adjoint_analysis`,
+`TauCeti.TimeFrequencyAnalysis.adjoint_analysis_analysis` and
+`TauCeti.TimeFrequencyAnalysis.inv_inner_smul_adjoint_analysis_analysis`.
 
 *Needs:* §1.3; Mathlib `ContinuousLinearMap.adjoint`, `ContinuousLinearMap.adjoint_inner_right`, and `MeasureTheory.L2.inner_def`.
 
