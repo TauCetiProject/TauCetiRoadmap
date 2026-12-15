@@ -116,7 +116,7 @@ are corollaries of the suppliers, stated in prose.
 - **Rank one** (prose): `𝒥_b(diag(x, 0, …, 0)) = ₀F₁(; b; −x)`, the scalar function, for every real
   `x` and every `b` that is not a nonpositive integer.
 - **The scalar case** (prose): for `m = 1`, `x > 0` and complex `b` not in `{0, −1, −2, …}`,
-  `𝒥_b(x) = Γ(b) x^((1−b)/2) J_(b−1)(2√x)`, and for real `b` not in `{0, −1, −2, …}`,
+  `𝒥_b(x) = Γ(b) x^((1−b)/2) J_(b−1)(2√x)` and
   `𝓘_b(x) = Γ(b) x^((1−b)/2) I_(b−1)(2√x)` (Faraut–Korányi, §XV.2, p. 320, with `𝒥_(ν+1)`).
 
 *Proof route.* Continuity and analyticity: HypergeometricFunctionsOfMatrixArgument §2.1 with no
@@ -124,18 +124,20 @@ upper parameter, and GaussAndConfluentFunctionsOfMatrixArgument §4.1 for the ei
 Rank one: HypergeometricFunctionsOfMatrixArgument §2.3. The scalar case: Mathlib's
 `Complex.besselJ` is `(x/2)^a` times `Complex.regularizedHGFun 0 {a + 1}` at `−(x/2)²`, so at
 `a = b − 1`, argument `2√x`, it is `x^((b−1)/2) ₀F₁(; b; −x)/Γ(b)`, and multiplying by `Γ(b)`
-recovers `₀F₁` exactly when `Γ(b)` is not Mathlib's value `0` at a pole; Tau Ceti's real-order
-function Real.besselI is the same with `+(x/2)²`.
+recovers `₀F₁` exactly when `Γ(b)` is not Mathlib's value `0` at a pole; Tau Ceti's
+`Complex.besselI` is the same with `+(x/2)²`.
 
 *Needs:* HypergeometricFunctionsOfMatrixArgument §§2.1, 2.3;
 GaussAndConfluentFunctionsOfMatrixArgument §4.1; Mathlib `Complex.besselJ`,
-`Complex.regularizedHGFun`; Tau Ceti Real.besselI.
+`Complex.regularizedHGFun`; Tau Ceti `Complex.besselI`.
 
 **Checks.**
 - `m = 1`: `𝒥_1.7(2.3) = 0.117401510779` and `𝓘_1.7(2.3) = 3.06445482647`, both equal to the
   Bessel forms `Γ(1.7) 2.3^(−0.35) J_0.7(2√2.3)` and `Γ(1.7) 2.3^(−0.35) I_0.7(2√2.3)`; at
   `(b, x) = (0.4, 5.1)` both ways `−0.0363694091945` and `61.2747498154`, at `(3.25, 0.6)` both ways
   `0.827931564695` and `1.19815561785`.
+- `m = 1`, complex parameter: `𝓘_b(2.3)` at `b = 1.7 + 0.6i` is `2.74412479950 − 0.787678636207i`
+  both as the series and as `Γ(b) 2.3^((1−b)/2) I_(b−1)(2√2.3)`.
 - Rank one, `m = 2`, both fields: `𝒥_1.7(diag(2.3, 0)) = 0.117401510779 = ₀F₁(; 1.7; −2.3)` and
   `𝒥_2.4(diag(6, 0)) = −0.0641025856828 = ₀F₁(; 2.4; −6)`.
 - `𝒥_b(0) = 1` and `𝓘_b(0) = 1`: the degree-zero term of the series.
@@ -320,7 +322,7 @@ Mathlib `MeasureTheory.norm_integral_le_integral_norm`,
 - **Reflection** (`besselK_neg`): `𝒦_ν(X) = Δ(X)^ν 𝒦_(−ν)(X)` for `X > 0` and every `ν`
   (Faraut–Korányi, p. 357; Herz, (5.2), p. 506, as `B_(−δ) = Δ^δ B_δ`).
 - **The scalar case** (prose): for `m = 1`, `𝒦_ν(x) = 2 x^(ν/2) K_ν(2√x)`, and in Tau Ceti's
-  notation 𝒦_ν(x) = 2 x^(ν/2) Complex.positiveAxisBesselK ν (2√x) (Faraut–Korányi, p. 357; Terras,
+  notation `𝒦_ν(x) = 2 x^(ν/2) Complex.positiveAxisBesselK ν (2√x)` (Faraut–Korányi, p. 357; Terras,
   Example 1.2.1, p. 59).
 
 *Proof route.* Convergence: let `λ > 0` be the smallest eigenvalue of `X`, so that
@@ -334,11 +336,11 @@ Reflection: the substitution `T = X^(1/2) T'⁻¹ X^(1/2)` preserves `d_*T`
 (GammaBetaAndLaplaceIntegralsOnMatrixCones §2.2, inversion followed by the congruence by `X^(1/2)`),
 turns `tr T` into `tr(X T'⁻¹)` and `tr(X T⁻¹)` into `tr T'`, and `Δ(T)^(−ν)` into
 `Δ(X)^(−ν) Δ(T')^ν`; so `𝒦_(−ν)(X) = Δ(X)^(−ν) 𝒦_ν(X)`. Scalar case: substitute `t = √x u` in the
-one-dimensional integral and compare with Tau Ceti's Complex.positiveAxisBesselK, which is
+one-dimensional integral and compare with Tau Ceti's `Complex.positiveAxisBesselK`, which is
 `½ ∫₀^∞ e^(−c(u + 1/u)/2) u^ν du/u` at order `ν` and argument `c = 2√x`.
 
 *Needs:* GammaBetaAndLaplaceIntegralsOnMatrixCones §§2.2, 3.1; Tau Ceti
-Complex.positiveAxisBesselK; Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
+`Complex.positiveAxisBesselK`; Mathlib `hasDerivAt_integral_of_dominated_loc_of_deriv_le`.
 
 **Checks.**
 - `m = 1`: the integral is `2 x^(ν/2) K_ν(2√x)`: `0.150799247111` at `(ν, x) = (0.8, 1.7)`,
@@ -417,7 +419,7 @@ ZonalPolynomialsOfMatrixArgument §4.4 term by term.
 *Needs:* 2.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §§4.1, 4.3;
 HypergeometricFunctionsOfMatrixArgument §2.1; ZonalPolynomialsOfMatrixArgument §§3.3, 4.4; Mathlib
 `MeasureTheory.Lp`, `MeasureTheory.MemLp.toLp`, `ContinuousLinearMap.extend`, `LinearIsometryEquiv`,
-`HasCompactSupport`.
+`HasCompactSupport`, `MeasureTheory.integral_integral_swap`.
 
 **Checks.**
 - `m = 1`: the classical Hankel transform of order `b − 1 > −1`: with `x = ρ²`, `R_b(dx)` and the
@@ -478,7 +480,7 @@ for real symmetric matrices; Muirhead credits the integral to Constantine).
 - **Values** (prose): `L^b_κ` is a polynomial of degree `|κ|` with `L^b_κ(0) = [b]_κ` and top
   homogeneous part `(−1)^|κ| Φ_κ(X)`, a corollary of the expansion.
 - **The scalar case** (prose): for `m = 1`, `L^b_(k)(x) = k! L^(b−1)_k(x)` with the classical
-  Laguerre polynomial of order `b − 1`, Tau Ceti's Polynomial.laguerre.
+  Laguerre polynomial of order `b − 1`, Tau Ceti's `Polynomial.laguerre`.
 
 *Proof route.* Laplace transforms in `X`, on the translated cone `S > I`. On the integral side,
 Fubini (the integrand is dominated as in HypergeometricFunctionsOfMatrixArgument §4.1, case
@@ -494,10 +496,11 @@ continuity give equality on the cone; the integral converges absolutely at every
 by the same domination, and both sides are real-analytic in the entries of `X`, which extends the
 equality to all of `Herm 𝕜 m`. Values: ZonalPolynomialsOfMatrixArgument §5.2 (`c₀ = 1`, and
 `c_σ = δ_(σκ)` in degree `|κ|`) and `Φ_σ(0) = 0` for `σ ≠ 0`. Scalar case: `c_j = binom(k, j)` and
-`[b]_(j) = (b)_j` give `k!` times the explicit sum that defines Tau Ceti's Polynomial.laguerre.
+`[b]_(j) = (b)_j` give `k!` times the explicit sum that defines Tau Ceti's `Polynomial.laguerre`.
 
 *Needs:* 2.1, 4.1; ZonalPolynomialsOfMatrixArgument §§5.2, 5.4;
-HypergeometricFunctionsOfMatrixArgument §4.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1.
+HypergeometricFunctionsOfMatrixArgument §4.1; GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1;
+Mathlib `MeasureTheory.integral_integral_swap`; Tau Ceti `Polynomial.laguerre`.
 
 **Checks.**
 - Binomial coefficients of `κ = (3, 1)`, exact: `c = 1, 4, 7/3, 11/3, 14/5, 6/5, 1` at
@@ -615,7 +618,8 @@ GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1.
 
 *Proof route.* Laplace transforms in `X`, as in Muirhead's proof, on the translated cone `S > I`,
 and term by term for each `k ∈ K`. Put `A = I − S⁻¹`, whose eigenvalues lie in `(0, 1)`. The left
-side transforms by 5.2 into `Δ(S)^(−b) Σ_κ [b]_κ Φ_κ(A) C_κ(Z)/|κ|!`; the averaging identity
+side transforms term by term (the domination below bounds the sum of the integrals of the norms) by
+5.2 into `Δ(S)^(−b) Σ_κ [b]_κ Φ_κ(A) C_κ(Z)/|κ|!`; the averaging identity
 `Φ_κ(A) C_κ(Z) = ∫_K C_κ(A^(1/2) k Z kᴴ A^(1/2)) dk` (ZonalPolynomialsOfMatrixArgument §5.1) and the
 binomial series (ZonalPolynomialsOfMatrixArgument §5.3) make it
 `Δ(S)^(−b) ∫_K Δ(I − A^(1/2) k Z kᴴ A^(1/2))^(−b) dk`. The right side transforms by
@@ -634,7 +638,8 @@ uniqueness (GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1, after multiplying b
 `etr(−X)`, as in 5.1) concludes.
 
 *Needs:* 4.1, 5.1, 5.2; ZonalPolynomialsOfMatrixArgument §§3.3, 4.2, 5.1, 5.3, 5.4;
-GammaBetaAndLaplaceIntegralsOnMatrixCones §§4.1, 4.3; Tau Ceti `TauCeti.haarProb`.
+GammaBetaAndLaplaceIntegralsOnMatrixCones §§4.1, 4.3; Mathlib
+`MeasureTheory.integral_tsum_of_summable_integral_norm`; Tau Ceti `TauCeti.haarProb`.
 
 **Checks.**
 - `m = 2`, `b = 1.7`, `X = diag(0.9, 0.3)`, `Z = diag(0.25, −0.15)`, exact coefficients, series
@@ -665,7 +670,8 @@ give, for `S > 0`,
 `X ↦ 2X` and multiplication by `etr(−X)` carry 5.3 to `L²(R_b)`, and `U ℓ^b_κ = ℋ_b ℓ^b_κ` by
 truncation to compact supports and the isometry of 4.1.
 
-*Needs:* 2.1, 4.1, 5.2, 5.3; GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1.
+*Needs:* 2.1, 4.1, 5.2, 5.3; GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1; Mathlib
+`MeasureTheory.integral_integral_swap`.
 
 **Checks.**
 - `m = 2`, `Y = [[0.9, 0.3], [0.3, 0.5]]` (`0.3i` for `ℂ`), at `b = 1.3, 3.1` (`ℝ`) and
@@ -749,7 +755,7 @@ It does not own:
 
 - `Complex.besselJ`, `Complex.regularizedHGFun`: the scalar case (1.1).
 - `TendstoLocallyUniformlyOn.deriv`: derivatives of the confluence limit (1.2).
-- `MeasureTheory.integral_tsum_of_summable_integral_norm`: term-by-term integration (2.1, 5.1).
+- `MeasureTheory.integral_tsum_of_summable_integral_norm`: term-by-term integration (5.4).
 - `MeasureTheory.norm_integral_le_integral_norm`: the bound (2.3).
 - `GaussianFourier.integral_cexp_neg_mul_sq_norm_add`: the Gaussian integral of the frame route
   (2.3).
@@ -763,11 +769,11 @@ It does not own:
 - `TauCeti.selfAdjointDiagonal`: eigenvalue functions (1.2).
 - `TauCeti.haarProb`, `Matrix.UnitaryGroup.selfAdjointConj`: the compact groups and their action
   (2.3, 5.3, 5.4), also through the copied definitions.
-- Real.besselI, Complex.positiveAxisBesselK and Polynomial.laguerre: the scalar modified Bessel
-  function (1.1), the scalar second kind (3.1) and the scalar Laguerre polynomials (5.1), named in
-  the `m = 1` prose only.
+- `Complex.besselI`, `Complex.positiveAxisBesselK` and `Polynomial.laguerre`: the scalar modified
+  Bessel function (1.1), the scalar second kind (3.1) and the scalar Laguerre polynomials (5.1),
+  named in the `m = 1` prose only.
 
-### From GammaBetaAndLaplaceIntegralsOnMatrixCones
+### From [GammaBetaAndLaplaceIntegralsOnMatrixCones][GammaBeta]
 
 The definitions of its *Conventions* listed above and `frameEmbedding` (§3.5); §2.2 (congruence
 and inversion of the cone, invariance of `d_*X`); §3.1 (the gamma integral and its range); §3.5
@@ -844,3 +850,5 @@ case.
 - R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982.
 - A. Terras, *Harmonic Analysis on Symmetric Spaces — Higher Rank Spaces, Positive Definite Matrix
   Space and Generalizations*, second edition, Springer, 2016.
+
+[GammaBeta]: ../GammaBetaAndLaplaceIntegralsOnMatrixCones/README.md

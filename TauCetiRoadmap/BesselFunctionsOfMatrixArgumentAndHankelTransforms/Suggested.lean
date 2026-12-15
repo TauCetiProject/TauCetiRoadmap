@@ -1,7 +1,10 @@
 import Mathlib
+import TauCeti.Analysis.SpecialFunctions.Bessel.ComplexI
+import TauCeti.Analysis.SpecialFunctions.Bessel.PositiveAxisK
 import TauCeti.LinearAlgebra.Matrix.Hermitian.Congruence
 import TauCeti.MeasureTheory.Measure.SelfAdjointMatrix.Basic
 import TauCeti.RepresentationTheory.Compact.Haar
+import TauCeti.RingTheory.Polynomial.Laguerre.Basic
 import TauCeti.Topology.Algebra.UnitaryGroup
 
 /-!
@@ -343,6 +346,7 @@ variable [MeasurableSpace 𝕜] [BorelSpace 𝕜]
 /-! ## Layer 1: the first kind -/
 
 #check @Complex.besselJ
+#check @Complex.besselI
 #check @Complex.regularizedHGFun
 #check @TauCeti.selfAdjointDiagonal
 #check @TendstoLocallyUniformlyOn.deriv
@@ -361,7 +365,6 @@ theorem bessel_system {b : ℂ} (hb : Admissible (theta 𝕜) m {b}) {x : Fin m 
 
 #check @TauCeti.haarProb
 #check @Matrix.UnitaryGroup.selfAdjointConj
-#check @MeasureTheory.integral_tsum_of_summable_integral_norm
 #check @MeasureTheory.norm_integral_le_integral_norm
 #check @GaussianFourier.integral_cexp_neg_mul_sq_norm_add
 
@@ -426,6 +429,7 @@ theorem norm_besselJ_le_one {b : ℝ}
 
 /-! ## Layer 3: the second kind -/
 
+#check @Complex.positiveAxisBesselK
 #check @hasDerivAt_integral_of_dominated_loc_of_deriv_le
 #check @MeasureTheory.integral_integral_swap
 
@@ -497,6 +501,9 @@ theorem fourier_gram {l : ℕ} (hl : m ≤ l) {f : Herm 𝕜 m → ℂ}
   sorry
 
 /-! ## Layer 5: Laguerre polynomials -/
+
+#check @Polynomial.laguerre
+#check @MeasureTheory.integral_tsum_of_summable_integral_norm
 
 
 /-- The Laguerre polynomial is a finite sum: for real `b > θ(m − 1)`, a partition `κ` and every
