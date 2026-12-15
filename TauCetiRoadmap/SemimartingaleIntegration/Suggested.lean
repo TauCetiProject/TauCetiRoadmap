@@ -691,13 +691,13 @@ end StrongOrthogonality
 
 /-! ### §2.5 Jumps at predictable times -/
 
-section PredictableJump
+section PredictableJumpBanach
 
 variable {ι Ω F : Type*} [ConditionallyCompleteLinearOrderBot ι] [TopologicalSpace ι]
   [OrderTopology ι] [MeasurableSpace ι] [BorelSpace ι] [PolishSpace ι]
-  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsFiniteMeasure P]
-  {𝓕 : Filtration ι mΩ} {L M : ι → Ω → F} {S : Ω → WithTop ι} {ξ : Ω → F}
+  {𝓕 : Filtration ι mΩ} {S : Ω → WithTop ι} {ξ : Ω → F}
 
 -- Definition from brownian-motion, file `MartingaleStructure/PredictableJumpPart.lean`, by
 -- Rémy Degenne.
@@ -717,6 +717,16 @@ theorem isSquareIntegrable_singleJump (hS : IsStoppingTime 𝓕 S)
       ∫ ω in B, {ω | S ω ≠ ⊤}.indicator ξ ω ∂P = 0) :
     IsSquareIntegrable (singleJump S ξ) 𝓕 P := by
   sorry
+
+end PredictableJumpBanach
+
+section PredictableJump
+
+variable {ι Ω F : Type*} [ConditionallyCompleteLinearOrderBot ι] [TopologicalSpace ι]
+  [OrderTopology ι] [MeasurableSpace ι] [BorelSpace ι] [PolishSpace ι]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F]
+  {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsFiniteMeasure P]
+  {𝓕 : Filtration ι mΩ} {L M : ι → Ω → F} {S : Ω → WithTop ι} {ξ : Ω → F}
 
 variable [𝓕.IsRightContinuous] [𝓕.IsComplete P]
 

@@ -524,14 +524,15 @@ Extend native hitting times to continuous-time entry/exit from open,
 
 ### 0.5 predictable times
 
-Predictable times, announcing sequences and the predictable section theorem are the case
-`ι = ℝ≥0` of GeneralTheoryOfProcesses §1.3, §1.5, §1.8 and §1.9. A predictable time is a random
-time τ whose interval `[τ,∞)` is predictable (`IsPredictableTime`). An announcing sequence
-of τ consists of F-stopping times τ_n, nondecreasing at every ω, with τ_n≤τ, τ_n<τ on `{τ>0}` and
-τ_n→τ (`IsAnnouncingSequence`; on `ℝ≥0` this is the pointwise definition, by the Check of
+Predictable times, announcing sequences and the predictable section theorem are the case `ι = ℝ≥0`
+of GeneralTheoryOfProcesses §1.3, §1.5, §1.8 and §1.9. A predictable time is a random time τ whose
+interval `[τ,∞)` is predictable (`IsPredictableTime`). An announcing sequence of τ consists of
+F-stopping times τ_n, nondecreasing at every ω, with τ_n≤τ, τ_n<τ on `{τ>0}` and τ_n→τ
+(`IsAnnouncingSequence`; on `ℝ≥0` this is the pointwise definition, by the Check of
 GeneralTheoryOfProcesses §1.5). These are pointwise requirements. An almost surely announcing
-sequence makes τ foretellable (`IsForetellable`, GeneralTheoryOfProcesses §1.9), and is converted to a pointwise one only through the
-completeness of the filtration. The following statements are used at time `ℝ≥0`.
+sequence makes a stopping time τ foretellable (`IsForetellable`, GeneralTheoryOfProcesses §1.9), and
+is converted to a pointwise one only through the completeness of the filtration. The following
+statements are used at time `ℝ≥0`.
 
 - *Predictable section theorem* (GeneralTheoryOfProcesses §1.8, target 6): for a predictable set
   E and ε>0 there is a predictable time T whose finite graph lies in E and with
@@ -1365,9 +1366,9 @@ Mathlib `MeasureTheory.Lp`, `MeasureTheory.condExp`; Tau Ceti
   `2(B_{t∧3}−B_{t∧1})`: at `t=1` the process is 0 and the integral is 0, which a
   closed-interval convention `[1,3]` gets wrong (process 2 at `t=1`), and at `t=5` the
   integral is `2(B_3−B_1)`.
-- A right-endpoint convention `ξ_i` measurable at `s_{i+1}` would admit `ξ=B_3−B_1` on the
-  grid 1,3, whose "integral" `(B_3−B_1)²` has mean 2, not 0; the `F_{s_i}`-measurability
-  of the height is what makes every elementary integral centered.
+- A right-endpoint convention `ξ_i` measurable at `s_{i+1}` would admit the bounded height
+  `ξ=sign(B_3−B_1)` on the grid 1,3, whose "integral" `|B_3−B_1|` has mean `2/√π`, not 0; the
+  `F_{s_i}`-measurability of the height is what makes every elementary integral centered.
 - A deterministic nonmeasurable indicator H=1_A, where A and its complement have
   inner measure zero in every bounded positive-time interval, is excluded by
   predictability. Without that requirement the lower square errors for both K=0

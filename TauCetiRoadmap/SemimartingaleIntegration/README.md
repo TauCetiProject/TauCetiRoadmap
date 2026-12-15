@@ -1440,15 +1440,16 @@ constant. Target 6: `add` of §4.1 with the control `‖B‖ (1 + |A|)` of §4.1
 
 ### 4.3 Construction of the integral
 
-Let `A` be a control process of `X` and `V` a predictable process with
-`∫_{(⊥, t]} ‖V‖² dA < ∞` for every `t` and every `ω`. Along the localizing times
-`τ_k = controlTime A V k` of §4.1, the squared seminorms `controlNormSq P A τ_k` are the squared
-norms of `L²(ν_k)` for the finite control measures `ν_k`, and `V ∈ L²(ν_k)` (Métivier 24.1,
-Lemma 2). The integral is defined without the space of processes on `[[⊥, τ[[` that Métivier
-completes: one chooses simple processes `Wₙ` whose seminorms of `Wₙ − V` at every `τ_k` decrease
-geometrically, the elementary integrals `Wₙ ●[B] X` then converge almost surely, uniformly on each
-`{t < τ_k}` (Borel–Cantelli), and the integral is their pointwise limit. No gluing is needed, and
-the limit does not depend on the sequence nor on the control process, up to indistinguishability.
+Let `X` have right-continuous paths and strongly measurable values, `A` be a control process of `X`
+and `V` a predictable process with `∫_{(⊥, t]} ‖V‖² dA < ∞` for every `t` and every `ω`. Along the
+localizing times `τ_k = controlTime A V k` of §4.1, the squared seminorms `controlNormSq P A τ_k`
+are the squared norms of `L²(ν_k)` for the finite control measures `ν_k`, and `V ∈ L²(ν_k)`
+(Métivier 24.1, Lemma 2). The integral is defined without the space of processes on `[[⊥, τ[[` that
+Métivier completes: one chooses simple processes `Wₙ` whose seminorms of `Wₙ − V` at every `τ_k`
+decrease geometrically, the elementary integrals `Wₙ ●[B] X` then converge almost surely, uniformly
+on each `{t < τ_k}` (Borel–Cantelli), and the integral is their pointwise limit. No gluing is
+needed, and the limit does not depend on the sequence nor on the control process, up to
+indistinguishability.
 
 **Definitions.**
 
@@ -1631,15 +1632,15 @@ Banach space, `P` finite.
    respect to `A'`, then `B₃(W, V)` is integrable with respect to `A` and
    `∫ B₁(W, dS) = ∫ B₄(B₃(W, V), dX)` (`ae_stochIntegral_stochIntegral`; for simple `W`,
    `SimpleProcess.ae_integral_stochIntegral`).
-6. **Processes with finite variation** (Métivier 24.4 (3°)). For `F` Banach, `X` adapted with
-   finite variation and `V` predictable with `∫_{(⊥, t]} ‖V‖² d|X| < ∞` for every `t` and `ω`,
-   `∫ B(V, dX)` is indistinguishable from the pathwise Stieltjes integral
-   `stieltjesIntegralProcess B V X` (GeneralTheoryOfProcesses §4.3)
+6. **Processes with finite variation** (Métivier 24.4 (3°)). For `F` Banach, `X` adapted with finite
+   variation and `V` predictable with `∫_{(⊥, t]} ‖V‖² d|X| < ∞` for every `t` and `ω`, `∫ B(V, dX)`
+   is indistinguishable from the pathwise Stieltjes integral `stieltjesIntegralProcess B V X`
+   (GeneralTheoryOfProcesses §4.3)
    (`HasFiniteVariation.stochIntegral_ae_eq_stieltjesIntegralProcess`). On the way: such a path is
    integrable against the Stieltjes measure of the path of `X` on `[⊥, t]`
-   (`HasFiniteVariation.integrable_stieltjesMeasureIic`), and
-   `ω ↦ ∫_{{s : (s, ω) ∈ J}} f(s, ω) dA_s(ω)` is measurable for measurable `J ⊆ ι × Ω` and `f ≥ 0`
-   (`measurable_setLIntegral_stieltjesMeasureOfMono`).
+   (`HasFiniteVariation.integrable_stieltjesMeasureIic`), and for `A` adapted with nondecreasing
+   right-continuous paths, `ω ↦ ∫_{{s : (s, ω) ∈ J}} f(s, ω) dA_s(ω)` is measurable for measurable
+   `J ⊆ ι × Ω` and jointly measurable `f ≥ 0` (`measurable_setLIntegral_stieltjesMeasureOfMono`).
 
 **Route.** Jumps: the identity holds for simple processes (§1.1), is stable under sums by
 linearity, and under dominated limits because the subsequence of §4.3 target 9 converges
@@ -2595,7 +2596,7 @@ processes with a control process, hence semimartingales, are good integrators fo
 
 **Route.** For target 4, let `σ_k` be the first time at which `A` reaches `k`. Since `A_{σ_k−} ≤ k`
 and `∫_{]⊥, σ_k[} ‖V‖² dA ≤ k` for `‖V‖ ≤ 1`, the control inequality gives
-`E sup_{t < σ_k} ‖(V ●[B] X)_t‖² ≤ k²` for every simple `V` bounded by `1`, and
+`E sup_{t < σ_k} ‖(V ●[B] X)_t‖² ≤ k² P(Ω)` for every simple `V` bounded by `1`, and
 `P(σ_k ≤ t) → 0` because `A` has real values; Chebyshev's inequality concludes. Target 5 is target 4
 with the existence of control processes for semimartingales (§4.2). Target 3: if `X` is not a good
 integrator under `Q`, events of `Q`-measure at least `ε` have `P`-measure tending to `0`, which

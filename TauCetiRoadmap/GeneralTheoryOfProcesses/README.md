@@ -1698,9 +1698,9 @@ of `{e}` under `1_S e` for `e ≠ 0`. Target 9: on `(u', u]` every interval of `
 - On `ℝ≥0`, `V = 2 · 1_{(1, 3]}` has `(V ● X)_t = 2 (X_{t ∧ 3} − X_{t ∧ 1})`: at `t = 1` the process
   is `0` and the integral is `0`; a closed-interval convention `[1, 3]` would give the process the
   value `2` at `t = 1`. A right-endpoint measurability convention (height `𝓕_3`-measurable) would
-  admit `V = (B_3 − B_1) 1_{(1, 3]}` for a Brownian motion `B`, whose "integral" `(B_3 − B_1)²` has
-  mean `2`, not `0`: measurability at the left endpoint is what makes the elementary integral of a
-  martingale a martingale (SemimartingaleIntegration §1.1).
+  admit the bounded `V = sign(B_3 − B_1) 1_{(1, 3]}` for a Brownian motion `B`, whose "integral"
+  `|B_3 − B_1|` has mean `2/√π`, not `0`: measurability at the left endpoint is what makes the
+  elementary integral of a martingale a martingale (SemimartingaleIntegration §1.1).
 - On `ℕ`, `ofNat W n ● X` at time `i` is the discrete martingale transform
   `Σ_{k < min n i} W_{k+1} (X_{k+1} − X_k)` (target 11, `integral_real_ofNat_apply`).
 - On `ℕ`, for stopping times `σ` and `τ ≤ n`, the stochastic interval `]]σ, τ]]` is the set of the
@@ -2846,8 +2846,9 @@ second countability is used where stated) and `P` is finite where stated.
    (`kernelOfRightContAdaptedMono_singleton_bot`, `isSFiniteKernel_kernelOfRightContAdaptedMono`).
 2. *Doléans measure API.* For `A` adapted with nondecreasing right-continuous paths: `μ_A` charges
    neither `{⊥} × Ω` nor `ι × N` for null `N`; `μ_A(C) = E[dA(·)(C_ω)]` for measurable `C`;
-   `∫ f dμ_A = E[∫ f(t, ω) dA_t(ω)]` for measurable `f ≥ 0`, and, when every `A_t` is integrable
-   (so that `μ_A` is finite), for bounded measurable `f`
+   `∫ f dμ_A = E[∫ f(t, ω) dA_t(ω)]` for measurable `f ≥ 0`, and, when `μ_A` is finite (for
+   instance when `P` is finite and `sup_t E[A_t − A_⊥] < ∞`, by the bound below), for bounded
+   measurable `f`; integrability of every `A_t` does not suffice (`A_t = t` on `ℝ≥0`)
    (`doleansMeasureOfMono_singleton_bot_prod`, `doleansMeasureOfMono_univ_prod_eq_zero`,
    `doleansMeasureOfMono_apply`, `lintegral_doleansMeasureOfMono`, `integral_doleansMeasureOfMono`).
    For `A` integrable: `μ_A((a, b] × F) = E[1_F (A_b − A_a)]` and `μ_A([⊥, b] × F) = E[1_F(A_b − A_⊥)]`
@@ -3045,7 +3046,8 @@ are real normed spaces, `F` a real Banach space, `B : E →L[ℝ] F →L[ℝ] G`
    function (`IsRightContinuous.rightLim_eq`). On a conditionally complete `ι`, a function of
    locally bounded variation with values in a complete space has a left limit at every point
    (`LocallyBoundedVariationOn.tendsto_leftLim`).
-2. *Masses of intervals and atoms.* `df` up to `t` gives mass `f(min b t) − f(min a t)` to `]a, b]`
+2. *Masses of intervals and atoms.* For `a ≤ b`, `df` up to `t` gives mass `f(min b t) − f(min a t)`
+   to `]a, b]`
    (`stieltjesMeasureIic_Ioc`) and no mass to `{⊥}` (`stieltjesMeasureIic_singleton_bot`,
    `stieltjesMeasureIic_botSet`). For `s ≤ t`, the restriction of `stieltjesMeasureIic f t` to
    `Iic s` is `stieltjesMeasureIic f s` (`restrict_stieltjesMeasureIic`); the measure of `f`
@@ -3087,11 +3089,12 @@ are real normed spaces, `F` a real Banach space, `B : E →L[ℝ] F →L[ℝ] G`
    over `]s, t]` (`stieltjesIntegral_sub_stieltjesIntegral`), and it is the mass of `Iic t` of the
    vector measure with density `v` with respect to `stieltjesMeasureIic f T`
    (`stieltjesIntegral_eq_withDensity_Iic`).
-7. *Step functions.* `∫_{]⊥, t]} B(e 1_{]a, b]}, df) = B(e, f(min b t) − f(min a t))`
+7. *Step functions* (complete `G`). For `a ≤ b`,
+   `∫_{]⊥, t]} B(e 1_{]a, b]}, df) = B(e, f(min b t) − f(min a t))`
    (`stieltjesIntegral_indicator_Ioc`), `∫_{]⊥, t]} B(e, df) = B(e, f(t) − f(⊥))`
-   (`stieltjesIntegral_const`), and the integral of
-   `e₀ 1_{{⊥}} + ∑_p e_p 1_{]a_p, b_p]}` is `∑_p B(e_p, f(min b_p t) − f(min a_p t))`: the value at
-   `⊥` does not contribute (`stieltjesIntegral_indicator_bot_add_sum_indicator_Ioc`).
+   (`stieltjesIntegral_const`), and the integral of `e₀ 1_{{⊥}} + ∑_p e_p 1_{]a_p, b_p]}` with
+   `a_p ≤ b_p` is `∑_p B(e_p, f(min b_p t) − f(min a_p t))`: the value at `⊥` does not contribute
+   (`stieltjesIntegral_indicator_bot_add_sum_indicator_Ioc`).
 8. *Bounds.* `‖∫_{]⊥, t]} B(v, df)‖ ≤ ‖B‖ ∫_{]⊥, t]} ‖v‖ d|df|`, and the same with extended norms
    and lower integrals (`norm_stieltjesIntegral_le`, `eNorm_stieltjesIntegral_le`).
 9. *Convergence theorems.* Dominated convergence: if `V_n → v` `|df|`-almost everywhere with
@@ -3279,7 +3282,7 @@ martingales of finite variation.
    `⊥` has locally integrable supremum (`HasLocallyIntegrableVariation.hasLocallyIntegrableSup`),
    and so do `A⁺` and `A⁻` for `A ∈ 𝒜_loc`
    (`HasLocallyIntegrableVariation.hasLocallyIntegrableSup_posVariationProcess`, `..._neg...`); an
-   adapted increasing right-continuous `B ≤ Var(A)`, `A ∈ 𝒜`, has integrable supremum
+   adapted increasing right-continuous `B` with `0 ≤ B ≤ Var(A)`, `A ∈ 𝒜`, has integrable supremum
    (`HasIntegrableVariation.hasIntegrableSup_of_le_variationProcess`). Conversely, an adapted
    process of finite variation with locally integrable supremum is in `𝒜_loc`
    (`HasLocallyIntegrableSup.hasLocallyIntegrableVariation`, and the increasing case

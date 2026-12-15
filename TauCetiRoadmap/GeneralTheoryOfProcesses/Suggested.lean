@@ -2189,7 +2189,8 @@ almost surely càdlàg on `[S, T]`, without jumps in `(S, T]`, of bounded variat
 a bounded increment, has `M T = M S` almost surely. No condition on the filtration. -/
 theorem Martingale.ae_eq_of_boundedVariationOn_of_bound [IsFiniteMeasure P]
     {M : ι → Ω → ℝ} (hM : Martingale M 𝓕 P) {S T : ι} (hST : S ≤ T)
-    (hc : ∀ᵐ ω ∂P, IsCadlag (M · ω) ∧ ∀ t ∈ Ioc S T, Δ (M · ω) t = 0)
+    (hc : ∀ᵐ ω ∂P, (∀ t ∈ Ico S T, ContinuousWithinAt (M · ω) (Ioi t) t) ∧
+      ∀ t ∈ Ioc S T, (∃ l, Tendsto (M · ω) (𝓝[<] t) (𝓝 l)) ∧ Δ (M · ω) t = 0)
     (hv : ∀ᵐ ω ∂P, BoundedVariationOn (M · ω) (Icc S T))
     {C : ℝ} (hb : ∀ᵐ ω ∂P, |M T ω - M S ω| ≤ C) : M T =ᵐ[P] M S := sorry
 
