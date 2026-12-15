@@ -1260,4 +1260,4 @@ Outside this roadmap:
 - M. Nadel, "Scott sentences and admissible sets", *Annals of Mathematical Logic* 7 (1974),
   267–294.
 - G. E. Sacks, "Countable admissible ordinals and hyperdegrees", *Advances in Mathematics* 20
-  (1976).
+  (1976), 213–262.
