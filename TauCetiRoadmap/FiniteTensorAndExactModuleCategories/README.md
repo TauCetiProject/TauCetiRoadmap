@@ -171,6 +171,18 @@ Source: [EGNO] §§3.3, 4.5, Definitions 6.1.6–7, Proposition 6.1.11,
 Theorems 6.1.16 and 6.2.1, and Lemma 6.2.4. This shared
 foundation has no dependency on a fibre functor or a centre theorem.
 
+### 0.6 Units, multitensor blocks and unit extensions
+
+For a locally finite k-linear abelian rigid monoidal category with bilinear tensor product, prove that its tensor unit is semisimple. Decompose it as a finite sum of pairwise nonisomorphic simple objects 𝟙_i, prove 𝟙_i⊗𝟙_j=0 for i≠j and 𝟙_i⊗𝟙_i≅𝟙_i, and construct the mutually orthogonal unit idempotents. For finite multitensor categories construct C_ij=𝟙_i⊗C⊗𝟙_j, the direct-sum decomposition of C, the block tensor products and the duality C_ij↔C_ji. Prove the zero-product and nonzero-product statements with the matched middle index, and characterize indecomposable multitensor blocks. Use the native sum-of-units API and prove its comparison with this decomposition.
+
+For a finite tensor category in characteristic zero, prove Ext¹_C(𝟙,𝟙)=0, expressed as splitting of every short exact sequence 0→𝟙→E→𝟙→0, and compare with the native Ext group. This statement does not extend to arbitrary characteristic. Compare the one-sided-rigidity theorem for finite linear ring categories with simple unit with QuasiHopfAlgebrasAndTwists §1.2, which owns that construction.
+
+*Needs:* Mathlib abelian, linear, simple-object, biproduct and rigid-category APIs; Tau Ceti CategoryTheory.Monoidal.SumOfUnits; §§0.1–0.2 for finite projectives and tensor exactness; QuasiHopfAlgebrasAndTwists §1.2 for the one-sided-rigidity comparison.
+
+**Check.** For Rep_k(C_p) in characteristic p, the unit has a nontrivial self-extension. The characteristic-zero hypothesis is essential.
+
+Source: [EGNO] §§4.3–4.4 and 4.8, especially Theorems 4.3.1, 4.3.8 and 4.4.1 and the multitensor block decomposition.
+
 ## Layer 1: module actions and module functors
 
 ### 1.1 Actions and equivalences
