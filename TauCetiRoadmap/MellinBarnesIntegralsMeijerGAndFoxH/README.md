@@ -34,7 +34,7 @@ whose Mellin–Barnes integrals for `ₚF_q` with `p ≤ q + 1` it extends to ge
 [SpecialFunctionsHypergeometric](../SpecialFunctionsHypergeometric/README.md) and
 [SpecialFunctionsGamma](../SpecialFunctionsGamma/README.md), whose Barnes integrals it consumes,
 [AsymptoticExpansions](../AsymptoticExpansions/README.md), whose line shifting, continued
-transforms and Gamma bounds it uses, and the companion roadmap MellinTransformOnWeightedSpaces,
+transforms and Gamma bounds it uses, and MellinTransformOnWeightedSpaces,
 whose transform-side inversion it applies.
 
 ## How to read the build
@@ -46,7 +46,7 @@ transform and convolution theorem. Layer 3 treats the Meijer `G`-function, the c
 weights, with its three contour forms, residue formula, symmetries, examples and Barnes's second
 lemma. Layer 4 expands harmonic sums. Layer 1 uses
 [ZerosOfLFunctions](../ZerosOfLFunctions/README.md) §§1.2–1.3 and AsymptoticExpansions §8.6.
-Layer 2 uses Layer 1, AsymptoticExpansions §8.2, the companion roadmap
+Layer 2 uses Layer 1, AsymptoticExpansions §8.2,
 MellinTransformOnWeightedSpaces §3.2 and Tau Ceti's uniqueness of Mellin transforms on a line.
 Layer 3 uses Layers 1 and 2, ZerosOfLFunctions §1.2, SpecialFunctionsGamma §9.2,
 [SpecialFunctionsBessel](../SpecialFunctionsBessel/README.md) §5.3,
@@ -171,20 +171,17 @@ every `σ` and every `η` such that no pole with real part at most `σ` has imag
 integrand `K(s) e^{−sw}` is integrable along the ray `s = x + ηi`, `x ≤ σ`.
 
 Route: on the ray the real parts of the arguments of the factors leave every compact set, so the
-vertical-strip estimates of 1.2 do not apply. The factors `Γ(1 − a − αs)` and `1/Γ(1 − b − βs)`
-have arguments tending to `+∞` with fixed imaginary part, inside the sector
-`|ph s| ≤ π − δ`. The reflection formula turns `Γ(b + βs)` into `π/(sin π(b + βs) Γ(1 − b − βs))`
-and `1/Γ(a + αs)` into `sin π(a + αs) Γ(1 − a − αs)/π`, again with arguments in the sector. The
-sines in denominators are bounded below on the ray: `Im(b + βs) = Im b + βη` is fixed, non-zero
-when the family of left poles of `b` has imaginary part other than `η` (every such family
-contains poles with real part at most `σ`), and it is never zero: if `Im b + βη = 0`, every pole
-`−(b + k)/β` of that family has imaginary part `η`, and infinitely many of them have real part at
-most `σ`, which the hypothesis excludes. Stirling on the sector, ZerosOfLFunctions §1.2
-(uniform on `|ph s| ≤ π − δ`, as Paris–Kaminski (2.4.4), p. 64, uses it), then gives
+vertical-strip estimates of 1.2 do not apply. The factors `Γ(1 − a − αs)` and `1/Γ(1 − b − βs)` have
+arguments tending to `+∞` with fixed imaginary part, inside the sector `|ph s| ≤ π − δ`. The
+reflection formula turns `Γ(b + βs)` into `π/(sin π(b + βs) Γ(1 − b − βs))` and `1/Γ(a + αs)` into
+`sin π(a + αs) Γ(1 − a − αs)/π`, again with arguments in the sector. The sines in denominators are
+bounded below on the ray: `Im(b + βs) = Im b + βη` is fixed and non-zero, since if it vanished every
+left pole `−(b + k)/β` of this factor would have imaginary part `η`, and infinitely many of them
+have real part at most `σ`, which the hypothesis excludes. Stirling on the sector, ZerosOfLFunctions
+§1.2 (uniform on `|ph s| ≤ π − δ`, as Paris–Kaminski (2.4.4), p. 64, uses it), then gives
 `log |K(x + ηi)| = −κ |x| log |x| + |x|(κ − log ρ) + O(log |x|)` as `x → −∞`, and
-`|e^{−sw}| = e^{|x| Re w + η Im w}`.
-The mirror statement for rays to `+∞` (with `κ < 0`, or `κ = 0` and `Re w > log ρ`) follows by
-`s ↦ −s` and is a prose target.
+`|e^{−sw}| = e^{|x| Re w + η Im w}`. The mirror statement for rays to `+∞` (with `κ < 0`, or `κ = 0`
+and `Re w > log ρ`) follows by `s ↦ −s` and is a prose target.
 
 **Checks.**
 
@@ -651,7 +648,7 @@ examples of `G`.
   - `TauCeti/Analysis/SpecialFunctions/Gamma/Vertical/ExponentialMellin.lean`: the Cahen–Mellin
     integral.
 
-### From MellinTransformOnWeightedSpaces (companion roadmap)
+### From [MellinTransformOnWeightedSpaces](../MellinTransformOnWeightedSpaces/README.md)
 
 - §3.2: for `F` holomorphic on `a < Re s < b`, integrable on its lines and tending to `0` on them
   uniformly on closed substrips, `mellinInv c F` does not depend on `c` and has transform `F` on
@@ -735,15 +732,17 @@ examples of `G`.
   theorem for `G` or `H`.
 - **lean-DLMF** (commit `6f46232b`): Gamma bounds on strips away from poles and Mellin–Barnes
   integrability, with sorry-free closures, in `DLMF/Gamma/VerticalStrips.lean`,
-  `DLMF/Gamma/VerticalBounds.lean` and `DLMF/Gamma/MellinBarnes.lean`; Barnes's second lemma at
-  `0` in `DLMF/Gamma/Integrals/BarnesSecondLemma.lean`, sorry-free; the Meijer `G`-function
-  (definition, contour existence and independence, analyticity, contour agreement, the residue
-  expansion, inversion and shift, and `ₚF_q` as `G`) under
-  `DLMF/GeneralizedHypergeometric/`, whose proofs are sorry-free but whose import closures admit
-  modules with `sorry` (`DLMF/Hypergeometric/Asymptotics.lean` and others, and for the residue
-  expansion, inversion and shift also q-hypergeometric modules); Barnes's second lemma on a line
-  and on the contour in `DLMF/Gamma/Integrals/`, whose files or closures contain `sorry`. lean-DLMF
-  has no Fox `H`-function.
+  `DLMF/Gamma/VerticalBounds.lean` and `DLMF/Gamma/MellinBarnes.lean`; Barnes's second lemma at `0`
+  in `DLMF/Gamma/Integrals/BarnesSecondLemma.lean`, sorry-free; the Meijer `G`-function (definition,
+  contour existence and independence, analyticity, contour agreement, the residue expansion,
+  inversion and shift, and `ₚF_q` as `G`) under `DLMF/GeneralizedHypergeometric/`, whose proofs are
+  sorry-free but whose import closures admit modules with `sorry`
+  (`DLMF/Hypergeometric/Asymptotics.lean` and others, and for the residue expansion, inversion and
+  shift also q-hypergeometric modules); Barnes's second lemma on a line (`BarnesSummations.lean`)
+  and on the contour (`BarnesSecondContour.lean`, the evaluation that lean-SFIT uses, and
+  `BarnesDeformations.lean`) in `DLMF/Gamma/Integrals/`, without `sorry` in the sense above; the
+  `sorry`s of these files are in the very-well-poised and balanced Barnes integrals, on which the
+  second lemma does not depend. lean-DLMF has no Fox `H`-function.
 
 ## References
 
