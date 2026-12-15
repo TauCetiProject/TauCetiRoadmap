@@ -99,7 +99,7 @@ field, without requiring a field map out of `ℚ(v)` or a full integral
 PBW basis just to prove localization injective. Compare the actual
 Hopf maps on generators, then the module carriers, forgetful functor,
 tensor structures and both duals. The supplier statements and these
-actual-map adapters remain proof obligations. Pure torus data use the
+comparisons remain proof obligations. Pure torus data use the
 full group algebra of Y and their type-1 weight decomposition directly.
 
 ### 0.2 Highest weights and functorial comparisons
@@ -146,12 +146,14 @@ non-root-of-unity source route, retaining the actual comparisons of 0.1
 and the named highest-weight suppliers rather than a second theory here.
 
 For the source-model comparison, [Tan] (2.5)–(2.6), printed p. 4,
-literally uses q_i rather than q in the torus-action exponents, while
-the subsequent root/weight-space definitions use q. This discrepancy
-requires an explicit resolution for non-simply-laced data; do not
-silently identify those printed relations with the supplier's. Use
-0.1's independent §1.3a presentation/localization route, retaining the
-full datum and the separate transport into the paper's category.
+misprints q_i in place of q in the torus-action exponents. Read these
+relations with q, as the root-space convention on the same page and
+the weight-space convention on p. 5 require. With t_i=d_i h_i, the
+printed relation gives q^(2d_i²) on e_i, whereas its root degree α_i
+and the supplier give q^(2d_i)=q_i². They differ whenever d_i≠1,
+including a scaled simply-laced datum. Use this consistent reading
+and 0.1's independent §1.3a presentation/localization route, retaining
+the full datum and the actual transport into the paper's category.
 
 For the finite-type root datum, compare `h=Y⊗ℚ`, `h_ℤ=Y`,
 `t_i=d_i h_i` and `P=X`, retaining central and torus weights. After the
