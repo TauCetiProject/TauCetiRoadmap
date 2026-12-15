@@ -906,13 +906,21 @@ diagrams (`TauCeti/Combinatorics/Young/VerticalStrip.lean`), which the route doe
 
 With `K`-invariance this evaluates `C_κ` at every self-adjoint matrix from its eigenvalues by
 recursion on the number of variables. Stated in prose, as a corollary of the definition of
-`branchCoeff`: for `κ/μ` and `κ/ν` horizontal strips, `ν` obtained from `μ` by removing the last
-box of row `k` and `κᵣ = μᵣ` for `r < k`, the ratio `β_κν/β_κμ` is the explicit product over
-`r ≤ k` of factors in `α`, `κᵣ` and `μᵣ` of Koev and Edelman's Lemma 3.2, (3.10), p. 838, so that
-the coefficients along a chain of partitions are updated one box at a time. Its route is theirs:
-in the quotient of the two products (3.9) of `branchCoeff` every hook cancels except those of the
-boxes in row `k` and in the column of the removed box. The cost of the resulting algorithm is
-outside this roadmap.
+`branchCoeff`: let `κ/μ` and `κ/ν` be horizontal strips, `ν` obtained from `μ` by removing the last
+box of row `k`, and let the column lengths agree, `κ′ᵣ = μ′ᵣ`, for the columns `r < μ_k`. With
+`t = k − α μ_k`, the ratio `β_κν/β_κμ` is the product of
+- the factor `α`;
+- `uᵣ/(uᵣ + α − 1)` over the rows `r ≤ k`, with `uᵣ = t + 1 − r + α κᵣ`;
+- `(vᵣ + α)/vᵣ` over the rows `r < k`, with `vᵣ = t − r + α μᵣ`;
+- `(wᵣ + α)/wᵣ` over the columns `r < μ_k`, with `wᵣ = μ′ᵣ − t − α r`.
+
+This is Koev and Edelman's (3.10), p. 838, and it updates the coefficients along a chain of
+partitions one box at a time. Their Lemma 3.2 prints the column condition for `r ≤ k − 1`; the range
+that the proof uses, and that makes the formula true, is `r < μ_k`. The route is theirs: in the
+quotient of the two products (3.9) of `branchCoeff` every hook cancels except those of the boxes in
+row `k` and in the column of the removed box, and the column condition makes the boxes of row `k` to
+the left of the removed box carry the upper hook in both products. The cost of the resulting
+algorithm is outside this roadmap.
 
 *Proof route.* 6.1 with `C_κ = α^|κ| |κ|!/(c_κ c′_κ) J_κ`, from 4.1 and `J = c P`.
 
@@ -923,6 +931,14 @@ outside this roadmap.
   `C_(2) = x₁² + x₂² + 2 x₁ x₂/(1 + α)`.
 - `κ = (1, 1)`: the coefficient at `μ = (1)` is `2α/(1 + α)`, giving `C_(1,1) = 2α x₁ x₂/(1 + α)`.
 - `α ∈ {2, 1}`, `m + 1 ∈ {2, 3}`, `|κ| ≤ 4`: 36 identities verified symbolically.
+- One-box update, exact for `α ∈ {2, 3/2, 1, 1/3}`, two and three rows and parts at most `4`: (3.10)
+  holds in all `920` cases that satisfy the column condition. At `α = 2`, `κ = (3, 1)`,
+  `μ = (2, 1)`, `k = 1`, both sides are `7/(14/5) = 5/2`.
+- Negative control (rows in place of columns): under `κᵣ = μᵣ` for `r < k` the formula fails in
+  `255` of `920` cases. At `κ = (2, 1)`, `μ = (2, 0)`, `k = 1`, where this condition is empty, the
+  ratio is `(2 + α)/((2 + α)/(1 + α)) = 1 + α`, while the product is `2`.
+- Negative control (the printed range): under `κ′ᵣ = μ′ᵣ` for `r ≤ k − 1`, empty at the same
+  instance, the formula fails there as well.
 - Negative control: the `J`-coefficient `β_κμ` used for `C` gives `C_(2)(x₁, x₂)` with
   coefficient `α + 1` at `x₂²` instead of `1`.
 
@@ -940,7 +956,7 @@ outside this roadmap.
   (3.3), the trace normalization and positivity (4.2), the product arguments (4.4), the averaging
   identity (5.1), the binomial coefficients and series (5.2, 5.3) and the Laplace integral (5.4)
   for the Bessel functions of matrix argument, the Hankel transform and the Laguerre polynomials.
-- Matrix-variate distributions and latent roots, outside this roadmap, use the averaging identity
+- MatrixVariateDistributionsAndLatentRoots uses the bound (3.3), the averaging identity
   (5.1), the Laplace integral (5.4) and the positivity and rank criterion (4.2) for noncentral
   Wishart and latent-root laws.
 
