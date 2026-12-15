@@ -14,7 +14,8 @@ Headline theorems:
   `fourier_waveletDilate`, `continuousOn_waveletTransform`, `integral_waveletTransform_mul_conj`,
   `integral_waveletTransform_mul_conj_pos`, `mem_range_waveletTransform_iff`,
   `waveletAdmissibility_haar`, `waveletAdmissibility_mexicanHat`.
-- Layer 2: `besselWaveletTransform_eq_integral`, `integral_besselWaveletTransform_mul_conj`.
+- Layer 2: `integral_hankelTransformNormalized_mul_conj`, `besselWaveletTransform_eq_integral`,
+  `integral_besselWaveletTransform_mul_conj`.
 - Layer 3: `besselJNormalized_eq_integral_cos`, `norm_iteratedDeriv_besselJNormalized_le`,
   `forall_norm_besselJNormalized_le_one_iff`, `besselJNormalized_ode`,
   `eq_besselJNormalized_of_ode`.
@@ -44,15 +45,19 @@ stated theorem or of a supplier: the Fourier form of the wavelet transform (1.2,
 `fourier_waveletDilate`); linearity and the covariance rules (1.2, changes of variables);
 the isometry as a map with closed range, and weak inversion (1.3, the isometry); the elementary
 Haar facts, the Mexican hat moments, and the Morlet function with its correction (1.4, the Gaussian
-integral and 1.1); the agreement of the normalized Hankel transform on `L¹ ∩ L²(dm_ν)` with the
-unitary transform consumed from SpecialFunctionsMotionGroupsBessel §5.2, with Plancherel and
-Parseval there (2.1, density and the bound `|𝔧_ν| ≤ 1`); the dilation
+integral and 1.1); the dilation
 properties, the translate form and the symmetric form of the Bessel wavelet transform (2.2,
 substitutions and Fubini); weak inversion for it (2.3, the isometry); the kernel's equation and
 bound (4.1, from 3.2 and 3.3); the inclusion of `𝒮_*` in every `L^p_α` (4.1, polynomial decay);
 the bijection of `𝒮_*` and Parseval on `𝒮_*` (4.4, the stated theorems); the angular form of the
 translation, its positivity and `τ_x 1 = 1` (4.5, the supplier's product formula and
 normalization).
+
+One prose headline is not a one-step corollary: the agreement of the normalized Hankel transform on
+`L¹ ∩ L²(dm_ν)` with the unitary Hankel transform (2.1), a density argument with the bound
+`|𝔧_ν| ≤ 1`. It has no Lean form here because the unitary Hankel transform is a target of
+SpecialFunctionsMotionGroupsBessel §5.2 and not a declaration of Mathlib or Tau Ceti. Its
+consequence used in 2.2 and 2.3 is stated: `integral_hankelTransformNormalized_mul_conj`.
 -/
 
 noncomputable section
@@ -69,6 +74,7 @@ open scoped Real FourierTransform ENNReal RealInnerProductSpace SchwartzMap Lapl
 #check @MeasureTheory.Lp.inner_fourier_eq
 #check @MeasureTheory.Lp.dense_hasCompactSupport_contDiff
 #check @Real.fourier_mul_convolution_eq
+#check @MeasureTheory.Integrable.fourierInv_fourier_eq
 #check @Frullani.integral_Ioi_eq
 #check @fourierIntegral_gaussian
 #check @fourier_gaussian_innerProductSpace
@@ -255,6 +261,17 @@ def besselWaveletTransform (ν : ℝ) (ψ f : ℝ → ℂ) (b a : ℝ) : ℂ :=
 /-- README 2.2. The **Bessel admissibility constant** `C_{ν,ψ} = ∫₀^∞ |ψ̃(k)|² dk/k ∈ [0, ∞]`. -/
 def besselWaveletAdmissibility (ν : ℝ) (ψ : ℝ → ℂ) : ℝ≥0∞ :=
   ∫⁻ k in Ioi (0 : ℝ), ‖hankelTransformNormalized ν ψ k‖ₑ ^ 2 / ‖k‖ₑ
+
+/-- README 2.1. **Parseval's identity for the normalized Hankel transform** on `L¹ ∩ L²(dm_ν)`:
+`f̃ ∈ L²(dm_ν)` and `∫ f̃ conj(g̃) dm_ν = ∫ f conj(g) dm_ν`. -/
+theorem integral_hankelTransformNormalized_mul_conj {ν : ℝ} (hν : -1 / 2 < ν) {f g : ℝ → ℂ}
+    (hf1 : Integrable f (hankelMeasure ν)) (hf2 : MemLp f 2 (hankelMeasure ν))
+    (hg1 : Integrable g (hankelMeasure ν)) (hg2 : MemLp g 2 (hankelMeasure ν)) :
+    MemLp (hankelTransformNormalized ν f) 2 (hankelMeasure ν) ∧
+      ∫ k, hankelTransformNormalized ν f k * conj (hankelTransformNormalized ν g k)
+          ∂hankelMeasure ν =
+        ∫ r, f r * conj (g r) ∂hankelMeasure ν := by
+  sorry
 
 /-- README 2.2. **The transform form of the Bessel wavelet transform**:
 `B_ψ f(b, a) = a^{ν+1} ∫ 𝔧_ν(bk) f̃(k) conj(ψ̃(ak)) dm_ν(k)` (Upadhyay–Maurya, (2.10), p. 43, in

@@ -7,12 +7,12 @@ convolution, the Fourier form of the transform with its continuity and bound, th
 admissibility constant over all scales and over positive scales, the characterization of the range
 by its reproducing kernel, and the Haar and Mexican hat examples in closed form. For the Bessel
 wavelet transform, built on the Hankel convolution of order `ν > −1/2`, it proves the transform form
-and the isometry, with the agreement of the normalized Hankel transform on `L¹ ∩ L²` with the
-unitary Hankel transform it consumes. For the Weinstein transform on `ℝ^{d−1} × (0, ∞)` it proves
-Poisson's form, the bounds and the singular differential equation of the normalized Bessel function,
-then the continuity, the multiplication formula and Riemann–Lebesgue, the Gaussian, the operational
-rules, inversion on `L¹`, the Schwartz-space isomorphism, Plancherel, and the translation and
-convolution with Young's inequality.
+and the isometry, with Parseval's identity of the normalized Hankel transform on `L¹ ∩ L²` and its
+agreement there with the unitary Hankel transform it consumes. For the Weinstein transform on
+`ℝ^{d−1} × (0, ∞)` it proves Poisson's form, the bounds and the singular differential equation of
+the normalized Bessel function, then the continuity, the multiplication formula and
+Riemann–Lebesgue, the Gaussian, the operational rules, inversion on `L¹`, the Schwartz-space
+isomorphism, Plancherel, and the translation and convolution with Young's inequality.
 
 The roadmap is a synthesis of several sources: Debnath and Shah, Debnath and Bhatta and the
 handbook chapter of Sheng for the continuous wavelet transform, Upadhyay and Maurya for the Bessel
@@ -76,8 +76,10 @@ Layer 4 needs Layer 3. Each layer needs only earlier layers and the suppliers.
 ### 1.1 Admissibility
 
 - **The admissibility constant** (`waveletAdmissibility`): for `ψ ∈ L²(ℝ)`,
-  `C_ψ = ∫ |𝓕ψ(ξ)|²/|ξ| dξ ∈ [0, ∞]`; `ψ` is a wavelet when `C_ψ < ∞` (Debnath–Shah, Definition
-  3.2.1, (3.2.1), p. 95; Debnath–Bhatta, Definition 19.2.1, (19.2.1), p. 594).
+  `C_ψ = ∫ |𝓕ψ(ξ)|²/|ξ| dξ ∈ [0, ∞]`; `ψ` is a wavelet when `ψ ≠ 0` and `C_ψ < ∞`, that is when
+  `0 < C_ψ < ∞` (Debnath–Shah, Definition 3.2.1, (3.2.1), p. 95; Debnath–Bhatta, Definition 19.2.1,
+  (19.2.1), p. 594). The theorems with a Lean name assume `C_ψ < ∞` only and are trivial at `ψ = 0`;
+  the prose statements with `C_ψ⁻¹` or `C_ψ^{−1/2}` are for wavelets.
 - **Mean zero** (`integral_eq_zero_of_waveletAdmissibility_lt_top`): if moreover `ψ ∈ L¹`, then
   `∫ ψ = 0` (Debnath–Shah, remark after Definition 3.2.1, p. 95).
 - **A sufficient condition** (`waveletAdmissibility_lt_top_of_integral_eq_zero`): if
@@ -157,8 +159,8 @@ with compact support).
   `W_ψ f(a, b) conj(W_ψ g(a, b)) a^{−2}` is integrable on `ℝ²` and
   `∫∫ W_ψ f conj(W_ψ g) db da/a² = C_ψ ⟨f, g⟩` (Debnath–Shah, Theorem 3.2.3, (3.2.20)–(3.2.21),
   p. 104; Debnath–Bhatta, Theorem 19.2.2, (19.2.8)–(19.2.9), p. 598).
-- **The isometry as a map** (prose): `C_ψ^{−1/2} W_ψ` is a linear isometry of `L²(ℝ)` into
-  `L²(ℝ², a^{−2} da db)`, and its range is closed. This is the isometry with `f = g`.
+- **The isometry as a map** (prose): for a wavelet `ψ`, `C_ψ^{−1/2} W_ψ` is a linear isometry of
+  `L²(ℝ)` into `L²(ℝ², a^{−2} da db)`, and its range is closed. This is the isometry with `f = g`.
 - **Positive scales** (`integral_waveletTransform_mul_conj_pos`): if `2 ∫₀^∞ |𝓕ψ(ξ)|²/ξ dξ = C_ψ`,
   that is, the frequencies `ξ > 0` and `ξ < 0` carry equal halves of `C_ψ` (for example when `ψ`
   is real-valued), the integral over `a > 0` is `(C_ψ/2) ⟨f, g⟩`. This adapts the isometry; the
@@ -166,10 +168,11 @@ with compact support).
   Poularikas, §10.2.1.1, (10.14), p. 10-6, states the positive-scale isometry with the full-line
   constant `C_ψ` and no symmetry condition; the factor `1/2` and the condition are needed, since
   for `𝓕f` supported in `ξ > 0` the integral is `‖f‖²` times the half of `C_ψ` on `ξ > 0`.
-- **Weak inversion** (prose): `⟨f, g⟩ = C_ψ⁻¹ ∫∫ W_ψ f(a, b) ⟨ψ_{a,b}, g⟩ db da/a²` for every
-  `g ∈ L²`, that is `f = C_ψ⁻¹ ∫∫ W_ψ f(a, b) ψ_{a,b} db da/a²` weakly in `L²` (Debnath–Shah,
-  Theorem 3.2.4, (3.2.24), p. 105; Debnath–Bhatta, Theorem 19.2.3, (19.2.14), p. 599). It is the
-  isometry read with `ψ_{a,b}` paired against `g`.
+- **Weak inversion** (prose): for a wavelet `ψ`,
+  `⟨f, g⟩ = C_ψ⁻¹ ∫∫ W_ψ f(a, b) ⟨ψ_{a,b}, g⟩ db da/a²` for every `g ∈ L²`, that is
+  `f = C_ψ⁻¹ ∫∫ W_ψ f(a, b) ψ_{a,b} db da/a²` weakly in `L²` (Debnath–Shah, Theorem 3.2.4, (3.2.24),
+  p. 105; Debnath–Bhatta, Theorem 19.2.3, (19.2.14), p. 599). It is the isometry read with `ψ_{a,b}`
+  paired against `g`.
 - **Range** (`mem_range_waveletTransform_iff`): `F ∈ L²(ℝ², a^{−2} da db)` is `W_ψ f` for some
   `f ∈ L²` if and only if `F(a', b') = ∫∫ F(a, b) K(a', b'; a, b) db da/a²` almost everywhere, with
   the reproducing kernel `K(a', b'; a, b) = C_ψ⁻¹ ⟨ψ_{a,b}, ψ_{a',b'}⟩ = C_ψ⁻¹ W_ψ ψ_{a,b}(a', b')`
@@ -211,8 +214,12 @@ over the half-line containing `ξ`, which is `C_ψ/2` under the symmetry. For th
   the Gabor wavelet has `H(0) ≠ 0`). Both follow from `fourierIntegral_gaussian` and 1.1.
 
 *Proof route.* Haar: integrate `e^{−2πitξ}` over the two half-intervals; after `u = πξ/2`,
-`C_ψ = 2 ∫₀^∞ sin⁴u/u³ du`, and two integrations by parts reduce this to Frullani's integral
-`∫₀^∞ (cos 2u − cos 4u)/u du = log 2` (Mathlib `Frullani.integral_Ioi_eq`). Mexican hat: the
+`C_ψ = 2 ∫₀^∞ sin⁴u/u³ du`. Since `(sin⁴u)′ = sin 2u − (1/2) sin 4u` and `sin⁴u/(2u²)` vanishes at
+`0` and `∞`, one integration by parts gives `∫₀^∞ sin⁴u/u³ du = ∫₀^∞ (g(2u) − g(4u))/u du` with
+`g(x) = sin x/x`. Here `g → 1` at `0⁺`, `g → 0` at `∞`, and the integrand is `O(u)` at `0` and
+`O(u^{−2})` at `∞`, so Mathlib's `Frullani.integral_Ioi_eq` at `a = 2`, `b = 4` gives `log 2`.
+The cosine form after a second integration by parts is not absolutely convergent, and the theorem
+does not apply to it. Mexican hat: the
 derivative rule on the Gaussian `fourier_gaussian_pi`, then the Gamma integral
 `∫₀^∞ ξ³ e^{−4π²ξ²} dξ` (`_root_.integral_rpow_mul_exp_neg_mul_rpow`).
 
@@ -243,14 +250,16 @@ FourierCosineSineAndHankelTransforms §5.1 (Conventions).
   So `U⁻¹ H_ν U` is the unitary normalized Hankel transform of `L²(dm_ν)` (Upadhyay–Maurya,
   (1.78), p. 24, for the symmetric kernel).
 - **Agreement on `L¹ ∩ L²`** (prose): for `f ∈ L¹(dm_ν) ∩ L²(dm_ν)` the integral `f̃` agrees
-  almost everywhere with `U⁻¹ H_ν U f`; hence `∫ |f̃|² dm_ν = ∫ |f|² dm_ν` and
-  `∫ f̃ conj(g̃) dm_ν = ∫ f conj(g) dm_ν` on `L¹ ∩ L²(dm_ν)`.
+  almost everywhere with `U⁻¹ H_ν U f`.
+- **Parseval on `L¹ ∩ L²`** (`integral_hankelTransformNormalized_mul_conj`): for
+  `f, g ∈ L¹(dm_ν) ∩ L²(dm_ν)`, `f̃ ∈ L²(dm_ν)` and `∫ f̃ conj(g̃) dm_ν = ∫ f conj(g) dm_ν`.
 
 *Proof route.* Unitarity of `U` is the identity
 `|k^{−ν} H_ν(r^ν f)(k)|² dm_ν(k) = |H_ν(r^ν f)(k)|² k dk/(2^ν Γ(ν + 1))`, read in both variables.
 For the agreement, approximate `f` in both norms by smooth functions `f_n` with compact support in
 `(0, ∞)`; `|𝔧_ν| ≤ 1` on the real line (SpecialFunctionsBessel §6.5, DLMF 10.14.4) makes `f̃_n → f̃`
-uniformly, while `f̃_n` converges to `U⁻¹ H_ν U f` in `L²`.
+uniformly, while `f̃_n` converges to `U⁻¹ H_ν U f` in `L²`. Parseval is the agreement with the
+unitarity of `U⁻¹ H_ν U`.
 
 *Needs:* SpecialFunctionsMotionGroupsBessel §5.2; SpecialFunctionsBessel §6.5;
 FourierCosineSineAndHankelTransforms §5.1.
@@ -258,6 +267,10 @@ FourierCosineSineAndHankelTransforms §5.1.
 **Checks.**
 - `ν = 0.3`, `f = e^{−r²/2}`: `f̃ = f` (`0.5460744` at `k = 1.1`), and both sides of the norm
   identity are `2^{−ν−1} = 0.4061262`.
+- Parseval at `ν = 0.3`, `f = e^{−r²/2}`, `g = e^{−r²}`: `g̃(k) = 2^{−ν−1} e^{−k²/4}`, and both
+  sides are `3^{−ν−1} = 0.2397410`.
+- Negative control: without the factor `2^ν Γ(ν + 1)` in `dm_ν` the two sides of the last check are
+  `0.3233927` and `0.2648937`.
 
 ### 2.2 The transform
 
@@ -270,11 +283,9 @@ FourierCosineSineAndHankelTransforms §5.1.
   form). At `b = 0` the triangle kernel vanishes and so does the definition, a junk value on a null
   set.
 - **The translate form** (prose): for `b > 0`,
-  `B_ψ f(b, a) = ∫ f(y) conj(τ_b D_a ψ(y)) dm_ν(y)` with the translate by the kernel `D_ν`,
-  `τ_b g(y) = ∫ g(z) D_ν(b, y, z) dm_ν(z)`, by Fubini, since `D_ν` is real; and
-  `‖τ_b g‖_p ≤ ‖g‖_p` for `1 ≤ p ≤ ∞` by Minkowski's integral inequality with the normalization
-  and symmetry of `D_ν` (FourierCosineSineAndHankelTransforms §5.2), the one-variable case of
-  `eLpNorm_weinsteinTranslation_le`.
+  `B_ψ f(b, a) = ∫ f(y) conj(τ_b D_a ψ(y)) dm_ν(y)` with the Hankel translation
+  `τ_b g(y) = ∫ g(z) D_ν(y, b, z) dm_ν(z)` of FourierCosineSineAndHankelTransforms §5.1, since `D_ν`
+  is real and symmetric. The contraction `‖τ_b g‖_p ≤ ‖g‖_p` for `1 ≤ p ≤ ∞` is its §5.3.
 - **The admissibility constant** (`besselWaveletAdmissibility`):
   `C_{ν,ψ} = ∫₀^∞ |ψ̃(k)|² dk/k ∈ [0, ∞]`.
 - **Transform form** (`besselWaveletTransform_eq_integral`): for `ψ, f ∈ L¹ ∩ L²(dm_ν)`, `a > 0`
@@ -285,13 +296,13 @@ FourierCosineSineAndHankelTransforms §5.1.
   (Upadhyay–Maurya, (1.75), p. 24, and Theorem 2.3, p. 44). The identity is a substitution in the
   kernels.
 
-*Proof route.* The transform form: by Fubini and the product formula of the supplier's §5.2, the
+*Proof route.* The transform form: by the rule for the transform of a translate (supplier §5.3), the
 normalized transform of `τ_b D_a ψ` is `𝔧_ν(bk) a^{ν+1} ψ̃(ak)`; the contraction `‖τ_b g‖_p ≤ ‖g‖_p`
-(translate form) puts `τ_b D_a ψ` in `L¹ ∩ L²(dm_ν)`, and Parseval (2.1) against `f` gives the
+(supplier §5.3) puts `τ_b D_a ψ` in `L¹ ∩ L²(dm_ν)`, and Parseval (2.1) against `f` gives the
 formula. No real-valuedness of `ψ` is needed, unlike Upadhyay–Maurya, since the conjugate is
 kept.
 
-*Needs:* 2.1; FourierCosineSineAndHankelTransforms §§5.1–5.2.
+*Needs:* 2.1; FourierCosineSineAndHankelTransforms §§5.1–5.3.
 
 **Checks.**
 - The Bessel Mexican hat `ψ(r) = (2ν + 2 − r²) e^{−r²/2} = −L_ν e^{−r²/2}` has
@@ -320,7 +331,7 @@ kept.
   Theorem 2.3, (2.12), p. 44, and its proof, p. 45, in the normalized form). Their statement
   prints the weight `db da/a²` and the constant `∫ x^{−2μ−2} h_μ ψ(x) dx` without the square; the
   proof on p. 45 uses `a^{−2μ−2}` and `|h_μ ψ|²`.
-- **Weak inversion** (prose):
+- **Weak inversion** (prose): for `0 < C_{ν,ψ} < ∞`, that is for `ψ ≠ 0`,
   `f = C_{ν,ψ}⁻¹ ∫₀^∞ ∫₀^∞ B_ψ f(b, a) τ_b D_a ψ dm_ν(b) a^{−2ν−3} da` weakly in `L²(dm_ν)`
   (Upadhyay–Maurya, Theorem 2.4, p. 46). It is the isometry read weakly.
 
@@ -398,9 +409,11 @@ Tau Ceti proves the zonal case `ν = n/2 − 1` for integer `n`
 (`TauCeti/Analysis/SpecialFunctions/Bessel/Zonal/Basic.lean`), whose proof carries over to real `ν`.
 Uniqueness: the difference `v` satisfies `(t^{2ν+1} v')' = −λ² t^{2ν+1} v` with `v(0) = v'(0) = 0`;
 integrating twice gives a Volterra equation `v(t) = −λ² ∫₀^t K(t, s) v(s) ds` with
-`K(t, s) = s(1 − (s/t)^{2ν})/(2ν)` for `ν ≠ 0` and `s log(t/s)` at `ν = 0`. On `0 ≤ s ≤ t ≤ T`,
-`0 ≤ K(t, s) ≤ T^{2|ν|} s^{1−2|ν|}/(2|ν|)` for `ν ≠ 0`, which is bounded since `2|ν| < 1`, and
-similarly at `ν = 0`. So `m(t) = sup_{[0,t]} |v|` satisfies `m(t) ≤ c ∫₀^t m`, and Grönwall
+`K(t, s) = s(1 − (s/t)^{2ν})/(2ν)` for `ν ≠ 0` and `s log(t/s)` at `ν = 0`. On `0 < s ≤ t ≤ T` the
+kernel is nonnegative and bounded: for `ν > 0`, `K(t, s) ≤ s/(2ν) ≤ T/(2ν)`; for `ν = 0`,
+`K(t, s) ≤ t/e ≤ T/e`; for `−1/2 < ν < 0`,
+`K(t, s) = s((t/s)^{2|ν|} − 1)/(2|ν|) ≤ T^{2|ν|} s^{1−2|ν|}/(2|ν|) ≤ T/(2|ν|)`, since `2|ν| < 1`. So
+`m(t) = sup_{[0,t]} |v|` satisfies `m(t) ≤ c ∫₀^t m`, and Grönwall
 (`norm_le_gronwallBound_of_norm_deriv_right_le`, applied to the integral `∫₀^t m`) gives `v = 0`.
 
 *Needs:* Mathlib `Complex.regularizedHGFun`, `norm_le_gronwallBound_of_norm_deriv_right_le`;
@@ -544,7 +557,8 @@ from the operational rules (4.3) and the derivative bounds (3.2); evenness in `�
 Plancherel: the isometry on the dense `𝒮_*` (inversion plus the multiplication formula), extended
 by continuity; onto because the extension maps `𝓕_α φ(−ξ', ξ_d)` to `φ`.
 
-*Needs:* 4.1–4.3; FourierCosineSineAndHankelTransforms §§2.2, 5.1; Mathlib Fourier inversion.
+*Needs:* 4.1–4.3; FourierCosineSineAndHankelTransforms §§2.2, 5.1; Mathlib
+`MeasureTheory.Integrable.fourierInv_fourier_eq`.
 
 **Checks.**
 - Gaussians are their own transforms up to scaling: at `t = 1/2`, `𝓕_α[e^{−|x|²/2}] = e^{−|ξ|²/2}`,
@@ -585,9 +599,9 @@ by continuity; onto because the extension maps `𝓕_α φ(−ξ', ξ_d)` to `φ
 *Proof route.* The translation and the convolution are products: in `x'` the Euclidean
 translation and convolution scaled by `(2π)^{−(d−1)/2}`, in `x_d` the translation by `D_α` and the
 Hankel convolution of the supplier. The contraction follows from Minkowski's integral inequality in
-`x_d`, with the normalization and symmetry of `D_α` (supplier §5.2), and translation invariance in
-`x'`. The transform of a translate: Fubini, the Euclidean shift `e^{+i⟨x', ξ'⟩}`, and the product
-formula of the supplier's §5.2 in `x_d`. The convolution theorem and Young's inequality: the
+`x_d`, with the contraction of the Hankel translation (supplier §5.3), and translation invariance in
+`x'`. The transform of a translate: Fubini, the Euclidean shift `e^{+i⟨x', ξ'⟩}`, and the transform
+of a Hankel translate (supplier §5.3) in `x_d`. The convolution theorem and Young's inequality: the
 supplier's §5.3 in `x_d` combined with the Euclidean results in `x'` (Mathlib
 `Real.fourier_mul_convolution_eq` and Tau Ceti's Young inequality), by the same three-exponent
 Hölder argument on the product measure.
@@ -626,23 +640,24 @@ spaces of Upadhyay and Maurya.
 The roadmap is complete when every target is a theorem of the `TauCeti` namespace with the
 hypotheses stated here and every statement of `Suggested.lean` is proved.
 
-Owned here: admissibility, the wavelet family and transform, the isometry over all and over
-positive scales, the range and the Haar and Mexican hat examples (Layer 1); the agreement of the
-normalized Hankel transform on `L¹ ∩ L²(dm_ν)` with the unitary transform, the Bessel wavelet
-transform, its transform form and its isometry (Layer 2); Poisson's form, the bounds and the
-singular equation of `𝔧_ν` with uniqueness (Layer 3); the Weinstein measure, kernel, space `𝒮_*`,
-operator, transform, translation and convolution, with every theorem of Layer 4.
+Owned here: admissibility, the wavelet family and transform, the isometry over all and over positive
+scales, the range and the Haar and Mexican hat examples (Layer 1); Parseval's identity of the
+normalized Hankel transform on `L¹ ∩ L²(dm_ν)` and its agreement with the unitary transform, the
+Bessel wavelet transform, its transform form and its isometry (Layer 2); Poisson's form, the bounds
+and the singular equation of `𝔧_ν` with uniqueness (Layer 3); the Weinstein measure, kernel, space
+`𝒮_*`, operator, transform, translation and convolution, with every theorem of Layer 4.
 
 **Not owned here.**
 - The normalized Bessel function, the measure `dm_ν`, the triangle kernel, the normalized Hankel
-  transform and the Hankel convolution, with the product formula, the convolution theorem and
-  Young's inequality, are FourierCosineSineAndHankelTransforms §§5.1–5.3; they are copied or
-  consumed. That roadmap's triangle kernel stops at `ν > −1/2`, and so do Layers 2 and 4.
+  transform, the Hankel translation and the Hankel convolution, with the product formula, the
+  transform rule and contraction of the translation, the convolution theorem and Young's inequality,
+  are FourierCosineSineAndHankelTransforms §§5.1–5.3; they are copied or consumed. That roadmap's
+  triangle kernel stops at `ν > −1/2`, and so do Layers 2 and 4.
 - The Hankel transform `H_ν` on `L²(r dr)` with its inversion and Plancherel theorem is
-  SpecialFunctionsMotionGroupsBessel §5.2; 2.1 consumes it, conjugated to `L²(dm_ν)`, and owns
-  only its agreement with the integral on `L¹ ∩ L²(dm_ν)`. Tau Ceti's zonal Bessel function
-  (`TauCeti/Analysis/SpecialFunctions/Bessel/Zonal/Basic.lean`) is `𝔧_{n/2−1}(λr)` for integer
-  `n`; Layer 3 covers all real orders.
+  SpecialFunctionsMotionGroupsBessel §5.2; 2.1 consumes it, conjugated to `L²(dm_ν)`, and owns only
+  its agreement with the integral on `L¹ ∩ L²(dm_ν)` and the Parseval identity there. Tau Ceti's
+  zonal Bessel function (`TauCeti/Analysis/SpecialFunctions/Bessel/Zonal/Basic.lean`) is
+  `𝔧_{n/2−1}(λr)` for integer `n`; Layer 3 covers all real orders.
 - Poisson's integral and the bounds of `J_ν` are SpecialFunctionsBessel's (§§5.1, 6.5); 3.1 and
   3.2 are their normalized forms with the derivative bounds and the converse added.
 - [DufloMoore](../RepresentationTheory/DufloMoore/README.md) §2.1 proves the orthogonality relations
@@ -674,6 +689,7 @@ operator, transform, translation and convolution, with every theorem of Layer 4.
   transform on `L²(ℝ)` and Parseval (1.1–1.3).
 - `Real.fourier_mul_convolution_eq`: the convolution theorem on `L¹` (1.1, 4.5).
 - `Frullani.integral_Ioi_eq`: Frullani's integral (1.4).
+- `MeasureTheory.Integrable.fourierInv_fourier_eq`: Fourier inversion (4.4).
 - `fourierIntegral_gaussian`, `fourier_gaussian_innerProductSpace`: Gaussian transforms (1.4, 4.3).
 - `_root_.integral_rpow_mul_exp_neg_mul_rpow`: Gamma integrals (1.4).
 - `MeasureTheory.Lp.dense_hasCompactSupport_contDiff`: smooth compactly supported functions are
@@ -701,11 +717,13 @@ Cited by module; `Suggested.lean` imports only Mathlib.
 
 - §2.2: pointwise Hankel inversion (4.4).
 - §5.1: `besselJNormalized`, `hankelMeasure`, `hankelTriangleKernel`,
-  `hankelTransformNormalized`, `hankelConvolution` (verbatim copies) and the bridge
+  `hankelTransformNormalized`, `hankelConvolution` (verbatim copies), the Hankel translation `τ_b`
+  (2.2, 4.5) and the bridge
   `f̃(k) = k^{−ν} H_ν(r^ν f)(k)` (Layers 2–4).
 - §5.2: the product formula `∫ 𝔧_ν(zt) D_ν(x, y, z) dm_ν(z) = 𝔧_ν(xt) 𝔧_ν(yt)` with the
   normalization, symmetry and positivity of `D_ν` (2.2, 4.5).
-- §5.3: the convolution theorem and Young's inequality for the Hankel convolution (4.5).
+- §5.3: the transform of a Hankel translate and its contraction on `L^p(dm_ν)` (2.2, 4.5), the
+  convolution theorem and Young's inequality for the Hankel convolution (4.5).
 
 ### From [SpecialFunctionsMotionGroupsBessel](../SpecialFunctionsMotionGroupsBessel/README.md)
 
