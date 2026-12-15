@@ -2296,6 +2296,43 @@ geometry, and LieGroups finite-dimensional analytic quotient/manifold theory. Ni
 adjoint orbit and SchubertGeometry's highest-line/flag comparison consume or compare with this
 earlier phase without becoming its prerequisites.
 
+**3A.8 Vector stabilizers and quasi-affine homogeneous spaces.** Let `G` be a smooth affine
+group of finite type over a field `k` (in characteristic zero every affine group of finite type,
+by Cartier's theorem), `ρ : G → GL(V)` a finite-dimensional representation, `v ∈ V(k)` and
+`H ⊂ G` the scheme-theoretic stabilizer of `v`, cut out by `TauCeti.Comodule.stabilizerHopfIdeal`.
+Prove that the orbit map `μ_v : G → V`, `g ↦ ρ(g)v`, identifies §3.3's fppf homogeneous quotient
+`G/H` with the schematic image `O_v` of `μ_v` in an open subscheme of `V` in which the orbit is
+closed (3A.2). Hence `G/H` is represented by a quasi-affine scheme of finite type over `k`,
+immersed in the affine space `V`. A closed subgroup whose homogeneous quotient is quasi-affine is
+called observable, so every vector stabilizer is observable. Affineness of `G/H` is a strictly
+stronger condition and is not asserted. Over an algebraically closed field and for reduced `G`
+this is the pinned `TauCeti.Comodule.fppfHomogeneousQuotientIsoVectorOrbitPoints`, whose orbit
+scheme lies in the affine chart `V` of `ℙ(V × k)` by
+`TauCeti.Comodule.range_projectiveOrbitMap_subset_basicOpen_snd`. Route over `k`: `G_k̄` is
+reduced because `G` is smooth, and schematic images commute with the flat extension to `k̄`, so
+the pinned case makes `μ_v : G_k̄ → (O_v)_k̄` a torsor under `H_k̄`, hence faithfully flat; flatness
+descends to `k`. Since `O_v → V` is a monomorphism and `H` is the scheme-theoretic stabilizer,
+`(g, h) ↦ (g, gh)` identifies `G × H` with `G ×_(O_v) G`, so `μ_v` is an fppf `H`-torsor and
+`O_v` represents `G/H`.
+
+**Checks.**
+- For `SL₂` acting on `k²`, the stabilizer of `e₁` is the unipotent group of matrices
+  `[[1,b],[0,1]]` and the orbit is `k² ∖ {0}`, which is quasi-affine but not affine: its ring of
+  functions is `k[x,y]`. The conclusion is quasi-affineness, not affineness.
+- The upper triangular Borel `B ⊂ SL₂` stabilizes a line, and `SL₂/B = ℙ¹` is proper of
+  dimension 1, so not quasi-affine: `B` is the stabilizer of no vector in any representation.
+- In characteristic `p`, `𝔾_m` acting on `𝔸¹` by `t·x = tᵖx` has scheme-theoretic stabilizer `μ_p`
+  at `1` and orbit `𝔾_m`; the orbit map `t ↦ tᵖ` identifies `𝔾_m/μ_p` with `𝔾_m`. With the
+  trivial set-theoretic stabilizer in place of `μ_p`, the orbit map would have to be an
+  isomorphism `𝔾_m → 𝔾_m`, which `t ↦ tᵖ` is not.
+- `𝔾_m` acting on `𝔸¹` by scaling has trivial stabilizer at `1` and the affine orbit `𝔾_m`.
+
+*Needs:* 3A.1's orbit map and scheme stabilizer; 3A.2's local closedness over every field; §3.3's
+fppf homogeneous quotient; the pinned `TauCeti.Comodule.fppfHomogeneousQuotientIsoVectorOrbitPoints`
+and `TauCeti.Comodule.range_projectiveOrbitMap_subset_basicOpen_snd`; Cartier's theorem
+`TauCeti.smoothCommHopfAlgProperty_of_charZero`; SchemeAndStackFoundations §§1.13–1.15 for fppf
+torsors and their quotients.
+
 ### Examples
 
 **Checks.**
@@ -2322,6 +2359,7 @@ contracts; SchemeAndStackFoundations §§0.3, 0.7, 0.8, 2.6, 4.12 and AlgebraicV
 SmoothBundlesConnections B1.0, B1.1, B1.4; LieGroups Layer 2; Mathlib's affine scheme charts,
 topological gluing, submersion normal form, base change of schemes along field extensions and
 universal openness of schemes over a field, and the native analytic inverse function theorem.
+3A.8 uses §3.3's fppf homogeneous quotient and SchemeAndStackFoundations §§1.13–1.15 for fppf torsors.
 
 
 ## Layer 4: Jordan decomposition, diagonalizable groups, tori
@@ -7055,6 +7093,9 @@ sections. OrthogonalTamagawaAndLatticeMass §0.1 sets `Spin` of rank zero to be 
 
 SurfaceGroupCharacterVarieties consumes Layers 1, 2, 3, 3A, 4, 5, 5P, 6 and 7; its §6.3 and its
 Layer 6 Examples use §3.6, the kernel of the adjoint representation.
+
+AdmissiblePairsAndPadicHodgeStructures uses §3.6, the kernel of the adjoint representation,
+in its §1.1, and 3A.8, the quasi-affine quotient by a vector stabilizer, in its §5.2.
 
 ## References
 

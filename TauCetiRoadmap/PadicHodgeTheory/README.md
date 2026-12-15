@@ -914,6 +914,18 @@ For a p-adic field `K` (complete discretely valued of mixed characteristic `(0,p
 
 *Needs:* §4.4; ReductiveGroups Layer 1.
 
+### 4.7 Open image over a field with algebraically closed residue field
+
+For a complete discretely valued field `K` of mixed characteristic `(0,p)` whose residue field is algebraically closed and a Hodge–Tate representation `ρ:G_K→GL(V)` on a finite-dimensional `ℚ_p`-vector space, let `G⊂GL(V)` be the Zariski closure of `ρ(G_K)`. Prove that `ρ(G_K)` is an open subgroup of `G(ℚ_p)` (Serre's openness theorem). Route: `ρ(G_K)` is a compact p-adic Lie group; write `𝔰` for its Lie algebra and `𝔤` for that of `G`. The finite extension of `K` cut out by `ρ⁻¹(G°(ℚ_p))` again has algebraically closed residue field and replaces `G` by `G°` without changing `𝔰`, so take `G` connected. As the residue field is algebraically closed, `G_K` is its own inertia group, and Sen's theorem on the Lie algebra of the inertia image, which §4.4 uses, identifies `𝔰` with the smallest `ℚ_p`-subspace of `End(V)` whose `C`-span contains the Sen operator `Θ`; the same holds in every algebraic representation of `G`, with the image of `Θ`. Zariski density makes `𝔰` stable under `Ad(G)`, so `𝔰` is an ideal of `𝔤` and `Ad(G)` acts trivially on `𝔤/𝔰`; hence `𝔰` contains `[𝔤,𝔤]`, which in characteristic zero is the Lie algebra of the derived group `DG`. The connected commutative quotient `G/DG` is a torus `T` times a vector group `U`. By §4.6, `Θ` is the differential of the cocharacter `μ=t^Θ` of `G_C`, whose image in `U` is trivial; so the image of `ρ(G_K)` in `U(ℚ_p)` has zero Lie algebra, is finite and Zariski dense, and `U` is trivial. In `T` the cocharacter is defined over `ℚ̄_p`, and by Galois descent the smallest `ℚ_p`-subspace of `Lie T` whose `C`-span contains its differential is `Lie T′`, for the smallest subtorus `T′` through which it factors; the image of `ρ(G_K)` in `(T/T′)(ℚ_p)` is then finite and Zariski dense, so `T′=T`. Hence `𝔰` maps onto `Lie(G/DG)` and contains `Lie(DG)`, so `𝔰=𝔤` and `ρ(G_K)` is open.
+
+**Checks.**
+
+- For `K=ℚ̆_p` and `V=ℚ_p(1)`, `ρ(G_K)=ℤ_p^×`, since `ℚ_p(μ_(p^∞))/ℚ_p` is totally ramified and so linearly disjoint from `ℚ̆_p`; `G=𝔾_m`, and `ℤ_p^×` is open in `ℚ_p^×`.
+- Over `ℚ_p`, whose residue field is finite, let `u=1+p²`, `a∈ℤ_p∖ℚ` and `V` the sum of the unramified characters sending arithmetic Frobenius to `u` and to `u^a`. It is Hodge–Tate of weight 0 and its image `{(x,x^a) : x∈1+p²ℤ_p}` has dimension 1, while its Zariski closure is `𝔾_m²`: a character `x^m y^n` trivial on the image forces `m+an=0`, hence `m=n=0`. The image is not open, so the residue field must be algebraically closed.
+- For `K=ℚ̆_p` and the quadratic character of `K(√p)/K`, `G=μ₂` and `ρ(G_K)=G(ℚ_p)={±1}`: `G` need not be connected.
+
+*Needs:* §4.4; §4.6; ReductiveGroups Layers 2–5.
+
 ### Examples
 
 The ramified quadratic coefficient-field example, the two-dimensional logarithmic unipotent connection, and the length-two Sen block distinguish constants, monodromy and semisimplicity. Tate twists compare the Robba, Sen, differential and filtered realizations on the same rank-one representation.
@@ -921,6 +933,7 @@ The ramified quadratic coefficient-field example, the two-dimensional logarithmi
 ### Dependencies
 
 PhiGammaModulesAndIwasawaCohomology §§1.0 and 1.3 supply the cyclotomic norm field, its Cohen, overconvergent and Robba rings, the étale realization with its overconvergence and radius models and the integral overconvergent lattices; PhiGammaModulesAndIwasawaCohomology §1.6 supplies Galois B-pairs and their equivalence with Robba `(φ,Γ_K)`-modules; PhiGammaModulesAndIwasawaCohomology §3.9 supplies the Herr/B-pair cohomology comparison; §4.1 adds only the cyclotomic Laurent presentation of those rings on Layer 1's carriers. §4.4 uses PhiGammaModulesAndIwasawaCohomology §§6.0–6.1 for the Wach modules, reconstruction and filtered reduction and adds their integral crystalline-image comparisons. LocalGaloisDeformationRings §0.4 supplies finite-coefficient Robba modules, overconvergence, the rational étale equivalence and Herr/Ext/Galois, coefficient-change and Tate-duality comparisons; §§4.3 and 4.5 identify their field specializations with the supplied realizations and with the displayed conventions. PadicLocalLanglandsForGL2Qp §0.2 supplies `D_dif^±(V)`, the Sen operator on `C⊗V`, `D_log(V)`, the horizontal-basis criterion and the crystalline and semistable invariant identities. FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.P7.1–R07.P7.3 supply the rational Sen theory that §4.4 extends to arbitrary semilinear `C`-representations. PadicDifferentialEquationsAndRigidCohomology supplies its extended Robba carrier and slope theory. Layers `0`, 1 and 3 supply period rings, analytic norms and admissibility. The sign adapters, the semilinear Sen extension, simple Sen blocks, the `B_dR` block classification and logarithmic transcendence are proved in this layer where the supplier contracts do not cover them. Section 4.6 uses §4.4's Sen operator and ReductiveGroups Layer 1's identification of the points of a group with the tensor automorphisms of its forgetful functor.
+Section 4.7 uses §§4.4 and 4.6 and ReductiveGroups Layers 2–5.
 
 ## Layer 5: Monodromy, weak admissibility and Weil–Deligne parameters
 
@@ -1523,6 +1536,8 @@ CohomologyComparisons uses the rational maps, normalized Hyodo–Kato agreement 
 
 MordellLawrenceVenkateshPartII uses §4.6's Hodge–Tate cocharacter in its §7.2 and §8.4's relative crystalline comparison in its §§0.1, 0.5 and 0.7.
 
+AdmissiblePairsAndPadicHodgeStructures uses §4.7's open image in its §3.3.
+
 ## Scope and ownership
 
 This roadmap extends the supplied field periods to relative coefficients and stronger integral presentations (Layer 0), cyclotomic adapters on supplied analytic annuli (1), period sheaves and primitive comparison (2), Hodge–Tate descent and extra filtered APIs (3), Robba comparison (4), the localization presentation of the supplied differential lattice, Robba modifications and normalization adapters (5), integral weight dictionaries and ordinary lifting (6), filtered connections and relative period cohomology (7), rational geometric assembly (8), and explicit Kummer/reduction applications (9).
@@ -1603,6 +1618,7 @@ Sections 1.0b–1.0c, 1.5–1.6 supply the perfect-uniform relative period rings
 ### From ReductiveGroups
 
 Layer 1 supplies finite-dimensional algebraic representations and comodules, faithful closed embeddings and reconstruction of an affine group scheme from its tensor category of representations. The pinned `TauCeti.Tannaka.pointsFunctorIsoTensorAutFunctor` identifies the group points with tensor automorphisms of scalar extension of the forgetful functor. Section 5.5 uses this identification in its finite-type specialization of the tensor-isomorphism torsor supplied by MotivesAndAlgebraicCycles §6.8. Section 4.6 uses the same identification for the Zariski closure of the image of a Hodge–Tate representation, whose representations are generated by the faithful one.
+Section 4.7 uses Layers 2–5 for Lie algebras, quotients, the derived group, tori and vector groups in characteristic zero.
 
 ### From MotivesAndAlgebraicCycles
 
