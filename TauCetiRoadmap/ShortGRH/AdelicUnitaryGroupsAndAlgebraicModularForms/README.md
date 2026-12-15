@@ -745,7 +745,7 @@ element of `G(s)`.
 fields, and from Kneser (1969), §5.5: here for spaces that are isometric to the standard form at every finite place,
 with the same signs at all infinite places, over a CM field; with the representation of `1`
 by a possibly degenerate form and the Hasse principle for unitary cocycles of a cyclic extension of prime degree. The
-source works over a CM field with the 5040 condition; here (a) and (b) are stated for every CM field. The
+[ShortProof] works over a CM field with the 5040 condition; here (a) and (b) are stated for every CM field. The
 statements (a) and (b) are consequences of Landherr's theorem in the form of HermitianFormsAndLattices §3.1 and of the
 local–global principle for representations, HermitianFormsAndLattices §3.5 (a).
 
@@ -757,15 +757,14 @@ orthogonal frame with the prescribed signs, which is (a). For (c), Hilbert's the
 splitting, which (a) corrects to a unitary one. The library has Hasse's norm theorem for cyclic extensions
 (`TauCeti.ClassFieldTheory.cyclicHasseNorm`).
 
-*What this method does not reach:* [ShortProof] carries the method out under the 5040 condition. Tau Ceti's
-`NumberField.IsCMField.exists_conjTranspose_mul_mul_eq_diagonal` and
-`TauCeti.FramedHermitianSpace.exists_star_mul_gram_mul_eq` follow it, and assume primitive fourth and seventh roots of
-unity in `E`, which enter through an element of norm `−1`
-(`NumberField.IsCMField.exists_star_mul_self_eq_neg_one`); they also state only the first sentence of (a). Such a
-field has degree at least `12` over `ℚ`, so these statements say nothing about `ℚ(i)` or any CM field of smaller
-degree. A proof of (a) or (b) under a hypothesis on roots of unity does not complete the target: (a) and (b) are
-targets for every CM field, with both sentences of (a), and are reached by the proof route below, through
-HermitianFormsAndLattices §3.1 and §3.5 (a).
+*What this method does not reach:* [ShortProof] carries the method out under the 5040 condition. Tau Ceti's inputs
+to this method, `NumberField.IsCMField.exists_sq_add_sq_add_mul_eq_of_isPrimitiveRoot` and
+`NumberField.IsCMField.exists_star_mul_self_eq_neg_one` (a unit `ν` of `Ô` with `ν̄ν = −1`, as in 3.2 (d)), assume
+primitive fourth and seventh roots of unity in `E`, and a form of (a) proved from them carries the same hypothesis.
+Such a field has degree at least `12` over `ℚ`, so such a form says nothing about `ℚ(i)` or any CM field of smaller
+degree. A proof of (a) or (b) under a hypothesis on roots of unity does not complete the target, and neither does the
+first sentence of (a) alone: (a) and (b) are targets for every CM field, with both sentences of (a), and are reached
+by the proof route below, through HermitianFormsAndLattices §3.1 and §3.5 (a).
 
 *Proof route:* (a) By 3.2 (c), `J` and `J′` are invertible and hermitian. At every finite place `v`
 of `E⁺`, `x_v` and `x′_v` carry the standard form to `h_J` and to `h_{J′}` over `E ⊗_{E⁺} E⁺_v`, and at every real
@@ -787,7 +786,7 @@ an action of the group of `E′/E` because of the condition on `s·σ(s)·…`: 
 `E′`-basis of `E′^n`, and its matrix `h` satisfies `s·σ(h) = h`, so `s = hσ(h)⁻¹`.
 
 Let `E` be a CM field. Statements (a) and (b) are for every CM field: no root of unity in `E` is assumed.
-Statement (c) is under the 5040 condition on `E`.
+Statement (c) keeps the 5040 condition on `E` from [ShortProof].
 
 (a) If `V = (J, x)` and `V′ = (J′, x′)` are spaces with adelic frames of the same signs `s`, there is `a ∈ GL_n(E)` with
 `a*Ja = J′`. Moreover `a` and `g ∈ G(s)` can be chosen with `x′ = a⁻¹xg` and `x⁻¹(aγa⁻¹)x = g·(x′⁻¹γx′)·g⁻¹` for all
