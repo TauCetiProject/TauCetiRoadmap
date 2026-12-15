@@ -12,6 +12,16 @@ the roadmap that carry a Lean name, each with every conclusion the README attach
 `sorry` proofs and the definitions needed to state them. It is not an exhaustive acceptance test:
 the other headlines of the README are targets of the same standing, stated in prose.
 
+The prose headlines are corollaries, scalar cases or comparisons, except one:
+* corollaries: continuity and analyticity of `𝒥_b` and `𝓘_b` (1.1), uniqueness of the kernel (2.1),
+  symmetry of the kernel (4.1), the values of `L^b_κ` (5.1), mean zero (5.2), the basis `ℓ^b_κ`
+  (5.5) and the Kummer form (5.6);
+* scalar cases and comparisons: rank one and `m = 1` (1.1), `m = 1` for `𝒦_ν` (3.1) and for `L^b_κ`
+  (5.1);
+* not stated: the Fischer norms (5.3), a theorem of its own. It has no carrier here: the Fischer
+  pairing on polynomial functions of `Herm 𝕜 m` is defined neither in Mathlib, nor in Tau Ceti, nor
+  by a supplier. The theorem `laguerre_orthogonal` uses it in its route.
+
 The field is a variable `𝕜` with `[RCLike 𝕜]`, so every statement covers real symmetric
 (`𝕜 = ℝ`, `θ = 1/2`) and complex Hermitian (`𝕜 = ℂ`, `θ = 1`) matrices at once.
 
@@ -370,6 +380,27 @@ theorem laplace_besselJ {b : ℂ} (hb : theta 𝕜 * ((m : ℝ) - 1) < b.re) {S 
       ∫ X, (Real.exp (-pairing S X) : ℂ) * detPow X b * besselI 𝕜 b (sqrtConj X Y)
           ∂invMeasure 𝕜 m =
         coneGamma 𝕜 m b * detPow S (-b) * Real.exp (pairing (hermInv S) Y)) := by
+  sorry
+
+/-- Sonine's integral: for `Re b, Re u > θ(m − 1)` and every self-adjoint `Y`, `𝒥_(b+u)(Y)` is
+`Γ_m(b + u)/(Γ_m(b) Γ_m(u))` times the absolutely convergent integral over `0 < U < I` of
+`Δ(U)^(b−h) Δ(I − U)^(u−h) 𝒥_b(U^(1/2) Y U^(1/2))`, and the same for `𝓘` (§2.2). -/
+theorem sonine {b u : ℂ} (hb : theta 𝕜 * ((m : ℝ) - 1) < b.re)
+    (hu : theta 𝕜 * ((m : ℝ) - 1) < u.re) (Y : Herm 𝕜 m) :
+    (IntegrableOn (fun U => detPow U (b - dimDivRank 𝕜 m) *
+        detPow (idH 𝕜 m - U) (u - dimDivRank 𝕜 m) * besselJ 𝕜 b (sqrtConj U Y))
+        {U | U ∈ posCone 𝕜 m ∧ idH 𝕜 m - U ∈ posCone 𝕜 m} (coordVolume 𝕜 m) ∧
+      besselJ 𝕜 (b + u) Y = coneGamma 𝕜 m (b + u) / (coneGamma 𝕜 m b * coneGamma 𝕜 m u) *
+        ∫ U in {U | U ∈ posCone 𝕜 m ∧ idH 𝕜 m - U ∈ posCone 𝕜 m},
+          detPow U (b - dimDivRank 𝕜 m) * detPow (idH 𝕜 m - U) (u - dimDivRank 𝕜 m) *
+            besselJ 𝕜 b (sqrtConj U Y) ∂coordVolume 𝕜 m) ∧
+    (IntegrableOn (fun U => detPow U (b - dimDivRank 𝕜 m) *
+        detPow (idH 𝕜 m - U) (u - dimDivRank 𝕜 m) * besselI 𝕜 b (sqrtConj U Y))
+        {U | U ∈ posCone 𝕜 m ∧ idH 𝕜 m - U ∈ posCone 𝕜 m} (coordVolume 𝕜 m) ∧
+      besselI 𝕜 (b + u) Y = coneGamma 𝕜 m (b + u) / (coneGamma 𝕜 m b * coneGamma 𝕜 m u) *
+        ∫ U in {U | U ∈ posCone 𝕜 m ∧ idH 𝕜 m - U ∈ posCone 𝕜 m},
+          detPow U (b - dimDivRank 𝕜 m) * detPow (idH 𝕜 m - U) (u - dimDivRank 𝕜 m) *
+            besselI 𝕜 b (sqrtConj U Y) ∂coordVolume 𝕜 m) := by
   sorry
 
 /-- The frame integrals: for `l ≥ m` and `A ∈ 𝕜^(l×m)`, the average over the Haar measure of

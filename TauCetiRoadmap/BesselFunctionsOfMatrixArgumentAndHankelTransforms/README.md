@@ -97,8 +97,11 @@ The layers are in build order: each layer needs only earlier layers and the supp
   `hankel` of a function for which the integral diverges and `laguerre` for `b ≤ r` are junk values
   that no headline evaluates.
 - **Coverage.** `Suggested.lean` states the headlines that carry a Lean name, each with every
-  conclusion attached to it here; it is not an exhaustive acceptance test, and the headlines
-  stated in prose are targets of the same standing.
+  conclusion attached to it here; it is not an exhaustive acceptance test, and the headlines stated
+  in prose are targets of the same standing. All but one of these are corollaries, scalar cases or
+  comparisons. The exception is the Fischer norms (5.3), a theorem that is not stated in Lean
+  because the Fischer pairing on polynomial functions of `Herm 𝕜 m` is defined neither in Mathlib,
+  nor in Tau Ceti, nor by a supplier.
 
 ## Layer 1: the first kind
 
@@ -132,14 +135,13 @@ GaussAndConfluentFunctionsOfMatrixArgument §4.1; Mathlib `Complex.besselJ`,
 - `m = 1`: `𝒥_1.7(2.3) = 0.117401510779` and `𝓘_1.7(2.3) = 3.06445482647`, both equal to the
   Bessel forms `Γ(1.7) 2.3^(−0.35) J_0.7(2√2.3)` and `Γ(1.7) 2.3^(−0.35) I_0.7(2√2.3)`; at
   `(b, x) = (0.4, 5.1)` both ways `−0.0363694091945` and `61.2747498154`, at `(3.25, 0.6)` both ways
-  `0.827931564695` and `1.19815561785` (`notes/check_first_kind.py`).
+  `0.827931564695` and `1.19815561785`.
 - Rank one, `m = 2`, both fields: `𝒥_1.7(diag(2.3, 0)) = 0.117401510779 = ₀F₁(; 1.7; −2.3)` and
   `𝒥_2.4(diag(6, 0)) = −0.0641025856828 = ₀F₁(; 2.4; −6)`.
 - `𝒥_b(0) = 1` and `𝓘_b(0) = 1`: the degree-zero term of the series.
 - The excluded parameters: at `b = 0` and `b = −1` the Lean series gives `𝒥_0(2.3) = 1` and
   `𝒥_(−1)(2.3) = 3.3` (the terms with `[b]_κ = 0` have weight `0`), while the Bessel form is `0`
-  through Mathlib's `Γ(0) = Γ(−1) = 0`; at `b = 0.5` both are `−0.99412587462`
-  (`notes/check_scalar_pole.py`).
+  through Mathlib's `Γ(0) = Γ(−1) = 0`; at `b = 0.5` both are `−0.99412587462`.
 - Negative control: at rank two `𝒥_1.7(diag(2.3, 0.9))` is `0.109285934166` (`ℝ`) and
   `0.218379583144` (`ℂ`), not the product `0.0648057781193` of the scalar values at the eigenvalues,
   which a reading of `𝒥_b` as a product over eigenvalues would give.
@@ -173,8 +175,7 @@ HypergeometricFunctionsOfMatrixArgument §4.4; Mathlib `TendstoLocallyUniformlyO
 **Checks.**
 - `m = 2`, `x = (1.3, 0.4)`, numerical derivatives (40 digits) of the series through degree 60:
   at `b = 1.7` and `b = 0.9 + 0.6i`, for `𝒥_b` and `𝓘_b`, the residuals are at most `1.5e−16`
-  (`ℝ`, where the constants `C_κ(I)` enter in double precision) and `1.3e−32` (`ℂ`)
-  (`notes/check_first_kind.py`).
+  (`ℝ`, where the constants `C_κ(I)` enter in double precision) and `1.3e−32` (`ℂ`).
 - Negative control: the coefficient `b` in place of `b − r` (the scalar coefficient) leaves the
   residual `0.132802` (`ℝ`) and `0.245411` (`ℂ`) for `𝒥_1.7`.
 - `m = 1`: the system is `x f'' + b f' = ∓f`, the equation of `₀F₁(; b; ∓x)`.
@@ -195,8 +196,7 @@ HypergeometricFunctionsOfMatrixArgument §4.4; Mathlib `TendstoLocallyUniformlyO
 
 The Laplace characterization carries a Lean name although it composes three supplier statements:
 Herz takes it as the defining property of the Bessel function, and 2.3, 4.1, 5.1 and 5.5 all start
-from it. Sonine's integral, a composition of the same kind, is consumed only by the bound of 2.3
-and stays in prose.
+from it.
 
 *Proof route.* HypergeometricFunctionsOfMatrixArgument §4.1 with `A = ∅`, `B = {b}`, `a = b` and
 argument `−Y` (for `𝒥_b`; `sqrtConj X (−Y) = −sqrtConj X Y`), in its case `p < q`, which allows
@@ -213,7 +213,7 @@ GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1.
 **Checks.**
 - `m = 1`: `∫₀^∞ e^(−s x) ₀F₁(; b; −x y) x^(b−1) dx/Γ(b) = s^(−b) e^(−y/s)`: at
   `(b, s, y) = (0.7, 1.3, 2.0)` both sides are `0.1786875510`, at `(2.5, 0.8, 5.0)` both are
-  `0.0033723646` (`notes/check_transforms.py`).
+  `0.0033723646`.
 - `m = 2`, `b = 2.3`, `S = [[1.5, 0.3], [0.3, 1]]` (`ℝ`) or `[[1.5, 0.3i], [−0.3i, 1]]` (`ℂ`),
   indefinite `Y = [[0.8, 0.2], [0.2, −1.1]]` (`ℝ`) or `[[0.8, 0.2 − 0.1i], [0.2 + 0.1i, −1.1]]`
   (`ℂ`), `200000` samples of the law `etr(−S X) R_b(dX)/Δ(S)^(−b)` (Bartlett decomposition):
@@ -224,15 +224,17 @@ GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1.
 
 ### 2.2 Sonine's integral
 
-- **Sonine's integral** (prose): for `Re b, Re u > r` and every self-adjoint `Y`,
-  `𝒥_(b+u)(Y)` is `Γ_m(b + u)/(Γ_m(b) Γ_m(u))` times
-  `∫_(0<U<I) Δ(U)^(b−h) Δ(I − U)^(u−h) 𝒥_b(U^(1/2) Y U^(1/2)) dU`,
-  and the same for `𝓘` (Herz, (2.6′), p. 487, for real symmetric matrices). For real `b, u > r` it
-  is an average over a probability measure.
+- **Sonine's integral** (`sonine`): for `Re b, Re u > r` and every self-adjoint `Y`, the integral
+  `∫_(0<U<I) Δ(U)^(b−h) Δ(I − U)^(u−h) 𝒥_b(U^(1/2) Y U^(1/2)) dU` converges absolutely, and
+  `𝒥_(b+u)(Y)` is `Γ_m(b + u)/(Γ_m(b) Γ_m(u))` times it; the same holds for `𝓘` (Herz, (2.6′),
+  p. 487, for real symmetric matrices).
+
+For real `b, u > r` the formula is an average over a probability measure, the matrix beta law: its
+case `Y = 0` says that the total mass is `1`.
 
 *Proof route.* HypergeometricFunctionsOfMatrixArgument §4.2 with `A = ∅`, `B = {b}`, Euler
-parameters `a = b` and `u`, at `∓Y`, gives `pFq(b; b + u, b; ∓Y)` times
-`Γ_m(b) Γ_m(u)/Γ_m(b + u)`; cancel the common parameter `b` (HypergeometricFunctionsOfMatrixArgument
+parameters `a = b` and `u`, at `∓Y`, gives `pFq(b; b + u, b; ∓Y)` times `Γ_m(b) Γ_m(u)/Γ_m(b + u)`,
+with absolute convergence; cancel the common parameter `b` (HypergeometricFunctionsOfMatrixArgument
 §1.2).
 
 *Needs:* 1.1; HypergeometricFunctionsOfMatrixArgument §§1.2, 4.2.
@@ -242,7 +244,7 @@ parameters `a = b` and `u`, at `∓Y`, gives `pFq(b; b + u, b; ∓Y)` times
   `200000` samples of the matrix beta law `U = (W₁ + W₂)^(−1/2) W₁ (W₁ + W₂)^(−1/2)`: the mean of
   `𝒥_b(U^(1/2) Y U^(1/2))` is `0.25461 ± 0.00038` against `𝒥_3(Y) = 0.25437` (`ℝ`) and
   `0.26408 ± 0.00033` against `0.26409` (`ℂ`); for `𝓘`, `3.13760 ± 0.00241` against `3.13876` (`ℝ`)
-  and `3.18161 ± 0.00243` against `3.18164` (`ℂ`) (`notes/check_transforms.py`).
+  and `3.18161 ± 0.00243` against `3.18164` (`ℂ`).
 - Negative control: `𝒥_b(Y)` itself is `0.04676` (`ℝ`) and `0.20070` (`ℂ`).
 - `m = 1`: Sonine's first finite integral for `J`.
 
@@ -286,7 +288,7 @@ Mathlib `MeasureTheory.norm_integral_le_integral_norm`,
 - `m = 2`, `100000` Haar samples, `A` the first `l` rows of `[[1.1, −0.4], [0.3, 0.9], [−0.7, 0.5]]`
   (`ℝ`) or of `[[1.1 + 0.2i, −0.4i], [0.3, 0.9 − 0.3i], [−0.7i, 0.5]]` (`ℂ`); real part of the mean
   of `exp(i Re tr(Aᴴ U E))` against `𝒥_(lθ)(Aᴴ A/4)`, and the mean of `exp(Re tr(Aᴴ U E))` against
-  `𝓘_(lθ)(Aᴴ A/4)` (`notes/check_transforms.py`):
+  `𝓘_(lθ)(Aᴴ A/4)`:
   - `ℝ`, `l = 2`: `0.57163 ± 0.00178` against `0.57169`; `1.74143 ± 0.00664` against `1.74611`;
   - `ℝ`, `l = 3`: `0.59465 ± 0.00142` against `0.59428`; `1.62083 ± 0.00561` against `1.62223`;
   - `ℂ`, `l = 2`: `0.73742 ± 0.00101` against `0.73842`; `1.34570 ± 0.00362` against `1.34488`;
@@ -340,13 +342,12 @@ Complex.positiveAxisBesselK; Mathlib `hasDerivAt_integral_of_dominated_loc_of_de
 
 **Checks.**
 - `m = 1`: the integral is `2 x^(ν/2) K_ν(2√x)`: `0.150799247111` at `(ν, x) = (0.8, 1.7)`,
-  `0.710673060951` at `(−0.35, 0.4)`, `0.251187111106` at `(2.2, 3.0)`, both ways
-  (`notes/check_second_kind.py`).
+  `0.710673060951` at `(−0.35, 0.4)`, `0.251187111106` at `(2.2, 3.0)`, both ways.
 - `m = 2`, `X = diag(0.7, 2.0)`, quadrature in spectral coordinates (normalization checked against
   `Γ_2(2.3)`, `1.9260485581` for `ℝ` and `3.2895294535` for `ℂ`): at `ν = 0.8`,
   `𝒦_ν(X) = 0.0486353477` and `Δ(X)^ν 𝒦_(−ν)(X) = 0.0486353493` (`ℝ`), `0.0583197770` and
   `0.0583197878` (`ℂ`); at `ν = 0.4 + 0.7i`, `0.0302927427 + 0.0101516266i` against
-  `0.0302927433 + 0.0101516281i` (`ℝ`) (`notes/check_second_kind.py`).
+  `0.0302927433 + 0.0101516281i` (`ℝ`).
 - Negative control: `Δ(X)^(−ν) 𝒦_(−ν)(X)` is `0.028389` (`ℝ`) and `0.034042` (`ℂ`) at `ν = 0.8`.
 
 ### 3.2 Two scales and the Mellin transform
@@ -374,14 +375,13 @@ Fubini (`MeasureTheory.integral_integral_swap`) exchanges the order for the comp
 
 **Checks.**
 - `m = 1`: `∫₀^∞ 2 x^(ν/2) K_ν(2√x) x^(s−1) dx = Γ(s) Γ(s + ν)`: `0.9391903817` at
-  `(ν, s) = (0.8, 1.3)`, `1.6862253356` at `(−0.6, 1.1)`, both ways (`notes/check_second_kind.py`).
+  `(ν, s) = (0.8, 1.3)`, `1.6862253356` at `(−0.6, 1.1)`, both ways.
 - Two scales, `m = 2`, `A = diag(1.3, 0.6)`, `B = diag(0.5, 1.7)`, `ν = 0.65`, quadrature with the
   angle coupling the two scales: `0.1297240647` against `0.1297241016` (`ℝ`) and `0.1748511452`
-  against `0.1748512983` (`ℂ`) (`notes/check_second_kind.py`).
+  against `0.1748512983` (`ℂ`).
 - Mellin, `m = 2`, nested spectral quadrature: `3.55000316` against `Γ_2(1.6) Γ_2(2.5) = 3.55000336`
-  (`ℝ`, `ν = 0.9`, `notes/check_second_kind.py`), and `78.5643` against
-  `Γ_2(2.2) Γ_2(3.8) = 78.5754` (`ℂ`, `ν = 1.6 > r`, where `𝒦_ν` is bounded on the cone;
-  `notes/check_mellin_theta1.py`).
+  (`ℝ`, `ν = 0.9`), and `78.5643` against
+  `Γ_2(2.2) Γ_2(3.8) = 78.5754` (`ℂ`, `ν = 1.6 > r`, where `𝒦_ν` is bounded on the cone).
 - Negative controls: `Δ(A)^ν` in place of `Δ(A)^(−ν)` gives `0.093917` (`ℝ`) and `0.126588` (`ℂ`);
   the scalar `Γ(s) Γ(s + ν)` in place of `Γ_2(s) Γ_2(s + ν)` is `1.187786` at `(ν, s) = (0.9, 1.6)`.
 
@@ -423,15 +423,14 @@ HypergeometricFunctionsOfMatrixArgument §2.1; ZonalPolynomialsOfMatrixArgument 
 - `m = 1`: the classical Hankel transform of order `b − 1 > −1`: with `x = ρ²`, `R_b(dx)` and the
   kernel `𝒥_b(x y)` become `2ρ^(2b−1) dρ/Γ(b)` and `Γ(b)(ρ√y)^(1−b) J_(b−1)(2ρ√y)`, the unitary
   involution of SpecialFunctionsMotionGroupsBessel §5.2 after `y = σ²/4`.
-- The measure `R_b`: `∫ etr(−X) R_b(dX) = 1` for `b > r`; the spectral quadrature of
-  `notes/check_second_kind.py` gives `∫ etr(−X) Δ(X)^(b−h) dX = Γ_2(2.3)`, `1.9260485581` (`ℝ`) and
+- The measure `R_b`: `∫ etr(−X) R_b(dX) = 1` for `b > r`; by quadrature in the eigenvalues,
+  `∫ etr(−X) Δ(X)^(b−h) dX = Γ_2(2.3)`, `1.9260485581` (`ℝ`) and
   `3.2895294535` (`ℂ`), to ten digits. At `m = 1`, `R_b(dx) = x^(b−1) dx/Γ(b)` on `(0, ∞)`.
 - Negative control for `R_b`: the density `Δ(X)^b/Γ_m(b)` (dropping `−h`) gives total `etr(−X)`
   mass `Γ_2(b + h)/Γ_2(b)`, `11.592` (`ℝ`) and `22.6941` (`ℂ`) at `b = 2.3`, not `1`.
 - The exponentials: 2.1 is the integral form of `U e_S = Δ(S)^(−b) e_(S⁻¹)`, checked there.
 - Isometry on exponentials: `Δ(S)^(−b) Δ(T)^(−b) Δ(S⁻¹ + T⁻¹)^(−b) = Δ(S + T)^(−b)` at
-  `S = diag(1.5, 0.4)`, `T = [[0.7, 0.2], [0.2, 2.1]]`, `b = 1.3`: both sides `0.110065082762`
-  (`notes/check_transforms.py`).
+  `S = diag(1.5, 0.4)`, `T = [[0.7, 0.2], [0.2, 2.1]]`, `b = 1.3`: both sides `0.110065082762`.
 - Negative control: the map `e_S ↦ e_(S⁻¹)` without the factor `Δ(S)^(−b)` changes
   `‖e_S‖² = Δ(2S)^(−b)` into `Δ(2S⁻¹)^(−b)`, `0.320424256873` against `0.0849021399581` at
   `S = diag(1.5, 0.4)`.
@@ -460,7 +459,7 @@ RieszDistributionsAndFractionalIntegralsOnMatrixCones §5.1.
   `π^(N/2) e^(−β)(N/2 − β)` with `N = d l m`, `β = |B|²/4`. With `B = [[0.9, −0.3], [0.4, 0.7]]`
   (`ℝ`) or `[[0.9 + 0.2i, −0.3i], [0.4, 0.7 − 0.1i]]` (`ℂ`) and `200000` samples of the probability
   law `etr(−X) R_(lθ)(dX)`, the right side is `10.79507 ± 0.01024` against `10.80215` (`ℝ`) and
-  `234.82065 ± 0.17095` against `235.06296` (`ℂ`) (`notes/check_transforms.py`).
+  `234.82065 ± 0.17095` against `235.06296` (`ℂ`).
 - Negative control (`ℝ`): the factor `π^(lm)` in place of `π^(θlm)` gives `106.54304`.
 
 ## Layer 5: Laguerre polynomials
@@ -503,14 +502,13 @@ HypergeometricFunctionsOfMatrixArgument §4.1; GammaBetaAndLaplaceIntegralsOnMat
 **Checks.**
 - Binomial coefficients of `κ = (3, 1)`, exact: `c = 1, 4, 7/3, 11/3, 14/5, 6/5, 1` at
   `σ = (0,0), (1,0), (1,1), (2,0), (2,1), (3,0), (3,1)` (`ℝ`) and `1, 4, 2, 4, 8/3, 4/3, 1` (`ℂ`),
-  with degree sums `1, 4, 6, 4, 1` (`notes/check_laguerre.py`).
+  with degree sums `1, 4, 6, 4, 1`.
 - `m = 1`, the integral against `k! L^(b−1)_k`: `−1.0910000000` at `(b, k, x) = (0.6, 3, 1.7)` and
   `6.1100000000` at `(2.5, 2, 0.4)`, both ways.
 - `m = 2`, `b = 2.2`, `κ = (2, 1)`, `X = [[0.6, 0.2], [0.2, 1.5]]` (with `0.2 + 0.1i` for `ℂ`),
   Monte Carlo over `etr(−Y) R_b(dY)`: the integral is `1.2676 ± 0.0101` (`400000` samples) and
   `1.2942 ± 0.0071` (a second run, `800000` samples) against the finite sum `1.2895` (`ℝ`), and
-  `1.6647 ± 0.0110` against `1.6755` (`ℂ`); at `κ = (1, 0)` (`ℝ`), `1.1511 ± 0.0020` against `1.15`
-  (`notes/check_laguerre.py`, `notes/check_laguerre_rerun.py`).
+  `1.6647 ± 0.0110` against `1.6755` (`ℂ`); at `κ = (1, 0)` (`ℝ`), `1.1511 ± 0.0020` against `1.15`.
 - Values: `L^2.2_(2,1)(0) = 11.968 = [2.2]_(2,1)` (`ℝ`) and `8.448` (`ℂ`), top coefficient `−1`.
 - Negative control: `𝓘_b` in place of `𝒥_b` gives `2501.3` (`ℝ`) and `1842.6` (`ℂ`); omitting
   `etr(X)` gives `0.1552` (`ℝ`) and `0.2039` (`ℂ`).
@@ -534,10 +532,9 @@ HypergeometricFunctionsOfMatrixArgument §4.1; GammaBetaAndLaplaceIntegralsOnMat
 - `m = 2`, `b = 1.9`, `κ = (2, 1)`, `S = s I`, quadrature in the eigenvalues: at `s = 1.6`,
   `0.06818958` against `[b]_κ s^(−2b)(1 − 1/s)³ = 0.06818950` (`ℝ`) and `0.04383605` against
   `0.04383611` (`ℂ`); at `s = 0.7`, `−2.35492298` against `−2.35492308` (`ℝ`) and `−1.51387920`
-  against `−1.51387912` (`ℂ`) (`notes/check_laguerre_exact.py`).
+  against `−1.51387912` (`ℂ`).
 - `m = 2`, non-scalar `S = [[1.4, 0.25], [0.25, 0.8]]` (`0.25i` for `ℂ`), `400000` samples:
-  `0.04824 ± 0.00573` against `0.04178` (`ℝ`) and `0.02193 ± 0.00483` against `0.02686` (`ℂ`)
-  (`notes/check_laguerre.py`).
+  `0.04824 ± 0.00573` against `0.04178` (`ℝ`) and `0.02193 ± 0.00483` against `0.02686` (`ℂ`).
 - `m = 1`: `∫₀^∞ e^(−s x) k! L^(b−1)_k(x) x^(b−1) dx/Γ(b) = (b)_k s^(−b)(1 − 1/s)^k`.
 - Negative control: `Φ_κ(I − S)` in place of `Φ_κ(I − S⁻¹)` gives `−0.279304` and `0.807739`
   (`ℝ`, `s = 1.6, 0.7`), `0.10992` (`ℝ`, non-scalar `S`).
@@ -550,7 +547,10 @@ HypergeometricFunctionsOfMatrixArgument §4.1; GammaBetaAndLaplaceIntegralsOnMat
 - **Fischer norms** (prose): for the Fischer pairing `⟨p, q⟩ = p(∂) q̄` at `0`, with `∂` dual to
   the trace inner product, the spaces `P_κ` of ZonalPolynomialsOfMatrixArgument §3.1 are mutually
   orthogonal, and `⟨Φ_κ, Φ_κ⟩ = |κ|!/C_κ(I)` (Faraut–Korányi, Theorem XI.2.4, pp. 226–227, for the
-  orthogonality, and Proposition XI.4.1 (ii), p. 230, in the form `(n/r)_m/d_m`).
+  orthogonality, and Proposition XI.4.1 (ii), p. 230, in the form `(n/r)_m/d_m`). This is a
+  statement about the spherical polynomials of ZonalPolynomialsOfMatrixArgument and belongs with its
+  Layer 3, whose route for §3.1 uses the Fischer inner product; it is proved here because no
+  supplier states it.
 - **Completeness** (`laguerre_complete`): a `K`-invariant `g` in `L²(etr(−X) R_b(dX))` orthogonal
   to every `L^b_κ` vanishes almost everywhere (Herz, Theorem 4.6, p. 502, for real symmetric
   matrices and the Laguerre functions; Faraut–Korányi, Corollary XV.4.3, pp. 344–345).
@@ -563,9 +563,13 @@ So `L^b_κ` is orthogonal to every polynomial of degree less than `|κ|`, which 
 `L^b_μ` for `|μ| < |κ|` (and by symmetry the case `|μ| > |κ|`). For `|μ| = |κ|` only the top part
 `(−1)^|μ| Φ_μ` of `L^b_μ` contributes, and the value is `[b]_κ Φ_μ(∂) Φ_κ` at `0`, the Fischer
 pairing of `Φ_μ` and `Φ_κ`, which the Fischer norms give: `0` for `μ ≠ κ` and `|κ|!/C_κ(I)` for
-`μ = κ`. Fischer norms: the congruence action of `U(m, 𝕜)` is unitary for the Fischer pairing, so
-the inequivalent irreducible spaces `P_κ` (ZonalPolynomialsOfMatrixArgument §3.1) are orthogonal
-by Schur's lemma. The Fischer reproducing kernel is `etr(X Y)`; its `K`-average is
+`μ = κ`. Fischer norms: the transpose of `X ↦ g X gᴴ` for the trace form is `Y ↦ gᴴ Y g`, so
+`⟨p(g · gᴴ), q⟩ = ⟨p, q(gᴴ · g)⟩` for every `g ∈ GL(m, 𝕜)`. Hence the orthogonal projection
+`T : P_κ → P_μ` commutes with the congruence action of `GL(m, 𝕜)`: for `q ∈ P_μ`, also
+`q(gᴴ · g) ∈ P_μ`, and `⟨T(p(g · gᴴ)), q⟩ = ⟨Tp, q(gᴴ · g)⟩ = ⟨(Tp)(g · gᴴ), q⟩`. For `κ ≠ μ` it
+vanishes by the inequivalence of ZonalPolynomialsOfMatrixArgument §3.1, which is orthogonality.
+Invariance under `U(m, 𝕜)` alone does not suffice, since every `P_κ` contains the invariant line of
+`Φ_κ` (Checks). The Fischer reproducing kernel is `etr(X Y)`; its `K`-average is
 `Σ_κ C_κ(X) C_κ(Y)/(|κ|! C_κ(I))` (HypergeometricFunctionsOfMatrixArgument §3.2), while the
 `K`-average of the reproducing kernel of `P_κ` is `Φ_κ(X) Φ_κ(Y)/⟨Φ_κ, Φ_κ⟩` (the invariants of
 `P_κ` are the line of `Φ_κ`, ZonalPolynomialsOfMatrixArgument §3.1); comparing the two expansions
@@ -584,13 +588,14 @@ GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1.
 **Checks.**
 - `m = 2`, `b = 2.4`, `κ, μ ∈ {(1,0), (2,0), (1,1), (2,1)}`, quadrature in the eigenvalues: the
   diagonal is `1.2, 6.12, 6.84, 19.38` (`ℝ`) and `1.2, 5.44, 6.72, 17.136` (`ℂ`) to eight digits,
-  equal to `|κ|! [b]_κ/C_κ(I)`, and the twelve off-diagonal entries are below `4e−8`
-  (`notes/check_laguerre_exact.py`); `2000000` Monte Carlo samples agree within two standard errors
-  (`notes/check_laguerre.py`).
+  equal to `|κ|! [b]_κ/C_κ(I)`, and the twelve off-diagonal entries are below `4e−8`; `2000000`
+  Monte Carlo samples agree within two standard errors.
 - Fischer norms, exact (`m = 2`): `⟨Φ_κ, Φ_κ⟩ = 1/2, 3/4, 3/2, 15/8, 5/4` (`ℝ`) and
   `1/2, 2/3, 2, 3/2, 3/2` (`ℂ`) for `κ = (1,0), (2,0), (1,1), (3,0), (2,1)`, equal to `|κ|!/C_κ(I)`;
-  `⟨Φ_(2,0), Φ_(1,1)⟩ = ⟨Φ_(3,0), Φ_(2,1)⟩ = 0`; dropping `C_κ(I)` gives `|κ|! = 1, 2, 2, 6, 6`
-  (`notes/check_fischer.py`).
+  `⟨Φ_(2,0), Φ_(1,1)⟩ = ⟨Φ_(3,0), Φ_(2,1)⟩ = 0`; dropping `C_κ(I)` gives `|κ|! = 1, 2, 2, 6, 6`.
+- Negative control (`U(m, 𝕜)` in place of `GL(m, 𝕜)`): for `m = 2` the form
+  `⟨p, q⟩ + p(I) conj(q(I))` on polynomials of degree `2` is positive definite and invariant under
+  `U(2, 𝕜)`, but pairs `Φ_(2,0)` and `Φ_(1,1)` to `0 + 1 · 1 = 1`.
 - `m = 1`: `∫₀^∞ (k! L^(b−1)_k)² e^(−x) x^(b−1) dx/Γ(b) = k! (b)_k`, LaguerreJacobi §2.3.
 - The weight: `laguerreWeight 𝕜 m b` is a probability measure (the case `S = I` of 2.1 at `Y = 0`),
   and at `m = 1` it is `e^(−x) x^(b−1) dx/Γ(b)`, Tau Ceti's Laguerre measure of order `b − 1`
@@ -617,17 +622,24 @@ binomial series (ZonalPolynomialsOfMatrixArgument §5.3) make it
 GammaBetaAndLaplaceIntegralsOnMatrixCones §4.3 into `Δ(I − Z)^(−b) ∫_K Δ(S + k W kᴴ)^(−b) dk`. The
 two integrands agree for each `k`: with `Z' = k Z kᴴ`, `(S + Z'(I − Z')⁻¹)(I − Z') = S (I − A Z')`
 and `Δ(I − A Z') = Δ(I − A^(1/2) Z' A^(1/2))`. Absolute convergence of the left side at fixed
-`X > 0` comes from the bound `|C_κ(Z)| ≤ C_κ(I) ρ^|κ|` (ZonalPolynomialsOfMatrixArgument §3.3) and
-the finite expansion 5.1; Laplace uniqueness (GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1,
-after multiplying both sides by `etr(−X)`, as in 5.1) concludes.
+`X > 0`: let `ρ < 1` bound the spectral radius of `Z` and `0 < ε < 1 − ρ`. The growth bound of the
+kernel (4.1) gives `|𝒥_b(X^(1/2) Y X^(1/2))| ≤ C etr(ε Y)` for `Y > 0` with `C = C(X, ε)`. As
+`Φ_κ ≥ 0` on the cone (ZonalPolynomialsOfMatrixArgument §4.2), the integral that defines `L^b_κ`
+(5.1) and the Laplace integral of `Φ_κ` (ZonalPolynomialsOfMatrixArgument §5.4) give
+`|L^b_κ(X)| ≤ C etr(X) ∫ etr(−(1 − ε) Y) Φ_κ(Y) R_b(dY) = C etr(X) [b]_κ (1 − ε)^(−mb−|κ|)`. With
+`|C_κ(Z)| ≤ C_κ(I) ρ^|κ|` (ZonalPolynomialsOfMatrixArgument §3.3) and `t = ρ/(1 − ε) < 1`, the
+series is dominated by `C etr(X) (1 − ε)^(−mb) Σ_κ [b]_κ C_κ(I) t^|κ|/|κ|!`, and the sum is
+`(1 − t)^(−mb)` by the binomial series at `t I` (ZonalPolynomialsOfMatrixArgument §5.3). Laplace
+uniqueness (GammaBetaAndLaplaceIntegralsOnMatrixCones §4.1, after multiplying both sides by
+`etr(−X)`, as in 5.1) concludes.
 
-*Needs:* 5.1, 5.2; ZonalPolynomialsOfMatrixArgument §§3.3, 5.1, 5.3;
+*Needs:* 4.1, 5.1, 5.2; ZonalPolynomialsOfMatrixArgument §§3.3, 4.2, 5.1, 5.3, 5.4;
 GammaBetaAndLaplaceIntegralsOnMatrixCones §§4.1, 4.3; Tau Ceti `TauCeti.haarProb`.
 
 **Checks.**
 - `m = 2`, `b = 1.7`, `X = diag(0.9, 0.3)`, `Z = diag(0.25, −0.15)`, exact coefficients, series
   through degree 16 against the closed form with the orbital integral as the two-argument series:
-  `1.1440316607` both ways (`ℝ`), `1.1421920015` both ways (`ℂ`) (`notes/check_laguerre.py`).
+  `1.1440316607` both ways (`ℝ`), `1.1421920015` both ways (`ℂ`).
 - `m = 1`: `Σ_k L^(b−1)_k(x) z^k = (1 − z)^(−b) e^(−x z/(1−z))`, the classical generating function
   (here `C_(k)(z) = z^k`).
 - Negative control: dropping `1/C_κ(I)` in the orbital integral gives `1.0255318548` (`ℝ`) and
@@ -658,8 +670,7 @@ truncation to compact supports and the isometry of 4.1.
 **Checks.**
 - `m = 2`, `Y = [[0.9, 0.3], [0.3, 0.5]]` (`0.3i` for `ℂ`), at `b = 1.3, 3.1` (`ℝ`) and
   `b = 1.8, 3.6` (`ℂ`), the first of each inside `(r, 2r + 1]`, quadrature in the eigenvalues with
-  the `K`-averaged kernel; `ℋ_b ℓ^b_κ(Y)` against `(−1)^|κ| ℓ^b_κ(Y)` for `κ = (1,0), (1,1), (2,0)`
-  (`notes/check_laguerre_exact.py`):
+  the `K`-averaged kernel; `ℋ_b ℓ^b_κ(Y)` against `(−1)^|κ| ℓ^b_κ(Y)` for `κ = (1,0), (1,1), (2,0)`:
   - `ℝ`, `b = 1.3`: `0.02465735`, `0.05918147`, `−0.30332032` against `0.02465970`,
     `0.05918327`, `−0.30331427`;
   - `ℝ`, `b = 3.1`: `−0.41921484`, `0.54744526`, `0.85075953`, equal to eight digits;
@@ -667,8 +678,7 @@ truncation to compact supports and the isometry of 4.1.
     `0.15782206`, `−0.16439798`;
   - `ℂ`, `b = 3.6`: `−0.54251332`, `0.86802131`, `1.43355035`, equal to eight digits.
 
-  The same twelve values by Monte Carlo (`400000` samples) agree within three standard errors
-  (`notes/check_laguerre.py`).
+  The same twelve values by Monte Carlo (`400000` samples) agree within three standard errors.
 - `m = 1`, `b = 0.4`, `k = 2`, `y = 1.1`: both sides `−0.2529820236`, the classical eigenfunction
   of SpecialFunctionsMotionGroupsBessel §5.2 of order `−0.6`.
 - Negative control: the eigenvalue `+1` in place of `(−1)^|κ|` gives the opposite sign at `|κ| = 1`,
@@ -694,19 +704,16 @@ GaussAndConfluentFunctionsOfMatrixArgument §3.2.
 **Checks.**
 - `m = 2`, `b = 1.9`, `X = diag(1.3, −0.4)`: `L^b_(1,1)(X) = 0.88` and `L^b_(2,2)(X) = −3.5216`
   (`ℝ`), `0.38` and `−3.7766` (`ℂ`), equal to `[b]_κ ₁F₁(−N; b; X)` to ten digits, with
-  `Φ_(N,N)(X) = Δ(X)^N = −0.52, 0.2704` (`notes/check_laguerre.py`).
+  `Φ_(N,N)(X) = Δ(X)^N = −0.52, 0.2704`.
 - `m = 1`: `L^b_(N)(x) = N! L^(b−1)_N(x) = (b)_N ₁F₁(−N; b; x)`.
 - Negative control: `κ = (2, 0)` is not rectangular: `L^b_(2,0)(X) = 3.463750` (`ℝ`) and
   `3.343333` (`ℂ`), not `[b]_κ ₁F₁(−2; b; X) = −1.048095` and `−2.208538`.
 
 ## Downstream consumers
 
-- A companion roadmap on matrix-variate distributions and latent roots uses the Bessel function
-  `₀F₁` through the Laplace characterization (2.1) for the noncentral Wishart law, the frame
-  integrals (2.3) for the distribution of `Aᴴ A`, and the Laguerre polynomials (Layer 5) for
-  expansions of distributions of quadratic forms.
-- A companion roadmap on the product formula and the Bessel hypergroup of matrix argument uses the
-  frame integrals and the bound (2.3) and the Laplace characterization (2.1).
+- MatrixVariateDistributionsAndLatentRoots uses `𝓘_b` (1.1) and `rieszMeasure` (4.1), the Laplace
+  characterization (2.1) for the noncentral Wishart law, and the frame integrals (2.3) for the
+  shifted Gram model and the projection integral.
 
 ## Scope and ownership
 
@@ -733,8 +740,8 @@ It does not own:
   the weight `etr(−X) R_b(dX)` at `b = n/2` is the real case with covariance `I/2`;
 - the type-A Dunkl–Bessel kernel of [JackIntegralTransforms](../JackIntegralTransforms/README.md)
   §1.2, which is the two-argument `₀F₀` in eigenvalue variables, not the `₀F₁` of this roadmap;
-- distributions of latent roots and the matrix Bessel product formula, which belong to companion
-  roadmaps.
+- the laws of random matrices and of their latent roots (MatrixVariateDistributionsAndLatentRoots);
+- the matrix Bessel product formula, which is outside this roadmap (*Beyond this roadmap*).
 
 ## Exact supplier contracts
 
