@@ -177,8 +177,10 @@ Prove:
 `AlgebraicGeometry.Scheme.Hom.two_le_coheight_of_mem_centre`; Mathlib
 `AlgebraicGeometry.Scheme.ord`, `AlgebraicGeometry.Scheme.functionField`;
 AlgebraicModuliForArithmeticGeometryPartII §0.7; SchemeAndStackFoundations §0.6 (Hartogs), §3.4,
-§4.11; for the Checks only, 2.4 and Tau Ceti
+§4.11; for the Checks only, Tau Ceti
 `TauCeti.AlgebraicGeometry.Scheme.CartierDivisor.toWeilDivisorHom_surjective`.
+
+The Check on the threefold node uses its small resolution from 2.4.
 
 **Checks.**
 
@@ -547,7 +549,9 @@ and strict transform give mutually inverse bijections between prime divisors of 
 
 *Needs:* 0.1, 0.3; Tau Ceti `TauCeti.AlgebraicGeometry.IsModification`,
 `AlgebraicGeometry.Scheme.Hom.isoLocus`; Mathlib `Order.coheight`; SchemeAndStackFoundations §4.11;
-for the Checks only, 2.4 and Tau Ceti `AlgebraicGeometry.Scheme.Hom.two_le_coheight_of_mem_centre`.
+for the Checks only, Tau Ceti `AlgebraicGeometry.Scheme.Hom.two_le_coheight_of_mem_centre`.
+
+The Checks on the threefold node use its small resolutions and their flop from 2.4.
 
 **Checks.**
 
@@ -764,7 +768,9 @@ Prove:
 The uniqueness of D-flips is a cited lemma (HK00, Definition 1.9). It is not stated.
 
 *Needs:* 0.1, 1.1; AlgebraicModuliForArithmeticGeometryPartII §1.3, §1.7; AlgebraicFoliations §7.5
-for K_ℱ; for the Checks only, 2.4.
+for K_ℱ.
+
+The Checks on the Atiyah flop use 2.4.
 
 **Checks.**
 
@@ -807,8 +813,9 @@ Chapter 6; BW25, §1.5, p. 6):
 Y may be a variety or Spec of a complete local ring, as in BW25's crepant contractions over
 complete local cDV bases.
 
-*Needs:* 0.2, 1.1; AlgebraicModuliForArithmeticGeometryPartII §0.7, §1.5, §3.1; for the Checks only,
-2.4.
+*Needs:* 0.2, 1.1; AlgebraicModuliForArithmeticGeometryPartII §0.7, §1.5, §3.1.
+
+The Check on the threefold node uses its small resolution from 2.4.
 
 **Checks.**
 
@@ -1037,9 +1044,11 @@ Let (X, Δ) be a pair with coefficients at most 1 and K_X + Δ ℝ-Cartier. A *d
 projective birational f : Y → X such that, with Δ_Y := f⁻¹_*Δ + Ex(f) (reduced exceptional
 divisor), (Y, Δ_Y) is dlt and K_Y + Δ_Y is nef over X (HW23, Corollary 4.7, p. 22). A flag records
 whether Y is required to be ℚ-factorial, as in HW23. When (X, Δ) is lc, a *crepant* dlt modification
-moreover has K_Y + Δ_Y = f^*(K_X + Δ).
+is a projective birational f : Y → X such that, with the same Δ_Y, (Y, Δ_Y) is dlt and
+K_Y + Δ_Y = f^*(K_X + Δ); nefness over X is not asked.
 
-Prove that a crepant dlt modification is a dlt modification, since f^*(K_X + Δ) is nef over X.
+Prove that a crepant dlt modification is a dlt modification: f^*(K_X + Δ) has degree 0 on every
+curve contracted by f, so K_Y + Δ_Y is nef over X.
 
 *Needs:* 0.3, 0.4, 1.1; AlgebraicModuliForArithmeticGeometryPartII §1.5.
 
@@ -1309,8 +1318,8 @@ comparison.
     unique up to unique isomorphism, by the algebraization of morphisms in SchemeAndStackFoundations
     §4.10.
   - AAB25 (Definition 3.35, p. 35) states its conditions on V directly, asking Pic(V/W) to be
-    finitely generated in place of Pic_ℚ = N¹_ℚ. Its formal schemes are algebraizable (AAB25,
-    Remark 3.34).
+    finitely generated in place of Pic_ℚ = N¹_ℚ. For a generic open Kulikov degeneration, AAB25
+    Remark 3.34 algebraizes the morphism from its total space to its affinization.
 - (d) **Cox-finite (BGLM24, §1.5, p. 4).** X is normal over a field k, Cl(X) is finitely generated,
   and for some choice data the Cox ring (5.1) is a finitely generated k-algebra.
 
@@ -1475,7 +1484,7 @@ crepant; a *simple flopping contraction* is moreover small (2.3).
 - The minimal resolution of an A₂ point is not simple: its exceptional set is two ℙ¹'s
   (McKaySkewGroup §7.3, Check for C₃).
 - Over ℂ, the blow-up of the singular line of A₁ × 𝔸¹, completed at a point of the line, is simple,
-  crepant and divisorial. BW25 Corollary 5.2 records its contraction algebra ℂ[[y]].
+  crepant and divisorial. The proof of BW25 Corollary 5.2 records its contraction algebra ℂ[[y]].
 
 ### 6.4 Contraction algebras of a single curve
 
@@ -1782,8 +1791,8 @@ The following are cited remarks.
 - **Kollár's condition alone is not enough.** The cone X₀ over (C₁, A) of the last Check of 2.4 is
   a normal surface over ℂ whose canonical class is not ℚ-Cartier. By the previous Check X₀ → Spec ℂ
   satisfies Kollár's condition, but no ω^([N])_(X₀), N ≥ 1, is invertible at the vertex. So it is
-  not ℚ-Gorenstein; a definition by Kollár's condition alone would call it ℚ-Gorenstein, against
-  HP10 Remark 2.3.
+  not ℚ-Gorenstein; a definition by Kollár's condition alone would call it ℚ-Gorenstein, although
+  no reflexive power of its canonical sheaf is invertible.
 
 ### 8.2 Cyclic quotient singularities and T-singularities
 
@@ -2069,24 +2078,27 @@ SchemeAndStackFoundations §4.15.
   ω^([m])_(X/S)(⌊mΔ⌋) := j_*(ω_(U/S)^(⊗m) ⊗ O_U(Σ ⌊m a_i⌋ D_i)), which does not depend on U, as in
   8.1 (i). Such a sheaf F *commutes with base change* when it is flat over S and, for every
   g : W → S, the map g_X^*F → (j_W)_*(g_X^*F|_(U_W)) is an isomorphism (KOL23, 3.26.4, p. 133).
-  - **(c1) Without boundary** (KOL23, Definition 3.40, p. 138). f is *locally stable* when every
-    geometric fibre is slc and ω^([m])_(X/S) commutes with base change for every m ∈ ℤ, so that f is
-    ℚ-Gorenstein (8.1). For the invertibility of 8.1: the canonical divisor of an slc fibre is
-    ℝ-Cartier with integer coefficients, hence ℚ-Cartier (as in 0.1 (ii)), so some ω^([N]) of the
-    fibre is invertible near a given point. ω^([N])_(X/S) is flat over S and restricts to that sheaf
-    on the geometric fibre, so it is invertible there (descent from κ(s̄) to κ(s), then Nakayama's
-    lemma). f is *stable* when moreover
-    ω^([M])_(X/S) is an f-ample invertible sheaf for some M > 0.
+  - **(c1) Without boundary** (KOL23, Definition 3.40, p. 138). Here the basic set-up is not in
+    force: f is flat of finite type, of pure relative dimension n, with demi-normal fibres, and need
+    not be proper, and Δ = 0. f is *locally stable* when every geometric fibre is slc and
+    ω^([m])_(X/S) commutes with base change for every m ∈ ℤ, so that f is ℚ-Gorenstein (8.1). For
+    the invertibility of 8.1: the canonical divisor of an slc fibre is ℝ-Cartier with integer
+    coefficients, hence ℚ-Cartier (as in 0.1 (ii)), so some ω^([N]) of the fibre is invertible near
+    a given point. ω^([N])_(X/S) is flat over S and restricts to that sheaf on the geometric fibre,
+    so it is invertible there (descent from κ(s̄) to κ(s), then Nakayama's lemma). f is *stable*
+    when moreover f is proper (Mathlib `AlgebraicGeometry.IsProper`) and ω^([M])_(X/S) is an
+    f-ample invertible sheaf for some M > 0.
   - **(c2) Standard and major coefficients** (KOL23, 6.19–6.21, pp. 229–230, and 6.25–6.26, p. 231).
     The coefficient sets are the *standard* set {1 − 1/j : j ≥ 3} ∪ {1} and the *major* set
     (1/2, 1] ∩ ℚ. This standard set is KOL23's (6.20.2). BMP23 (Definition 2.27, p. 20) and HW23
     (p. 21) call the larger set {1 − 1/m : m ≥ 1} ∪ {1} standard, which also contains 0 and 1/2.
-    Δ is in *reduced normal form* (KOL23, Definition 6.19): its coefficients lie in
-    (1/2, 1] and are distinct. f is *locally KSB-stable* with coefficients in a set 𝒜 when every
-    geometric fibre (X_s̄, Δ_s̄) is slc with coefficients in 𝒜, and ω^([m])_(X/S)(⌊mΔ⌋) commutes with
-    base change for every m ≥ 0. f is *KSB-stable* when moreover ω^([M])_(X/S)(MΔ) is an f-ample
-    invertible sheaf for some M > 0 with every M·a_i ∈ ℤ. For rational coefficients this is KOL23's
-    6.26.4, that K_(X/S) + Δ be an f-ample ℝ-divisor.
+    Δ is in *reduced normal form* (KOL23, Definition 6.19): its coefficients lie in (1/2, 1] and
+    are distinct. A family in the basic set-up, which is proper (KOL23, 6.11 and 6.21.1), is
+    *locally KSB-stable* with coefficients in a set 𝒜 when every geometric fibre (X_s̄, Δ_s̄) is
+    slc with coefficients in 𝒜, and ω^([m])_(X/S)(⌊mΔ⌋) commutes with base change for every
+    m ≥ 0. f is *KSB-stable* when moreover ω^([M])_(X/S)(MΔ) is an f-ample invertible sheaf for
+    some M > 0 with every M·a_i ∈ ℤ. For rational coefficients this is KOL23's 6.26.4, that
+    K_(X/S) + Δ be an f-ample ℝ-divisor.
 
   The fibre conditions are imposed on geometric fibres, so that base change keeps them. KOL23 states
   them on the fibres X_s, and over an algebraically closed field the two agree.
@@ -2281,8 +2293,9 @@ These are cited where the text uses them.
 
 **Restrictions.**
 
-- Mori dream spaces over formal bases are stated only for algebraizable formal schemes (5.2 (c)), as
-  AAB25 Remark 3.34 records for its cases.
+- Mori dream spaces over formal bases are stated only for algebraizable formal schemes (5.2 (c)).
+  AAB25 Remark 3.34 algebraizes generic open Kulikov degenerations; AAB25 Proposition 3.36, for
+  every quasi-projective open Kulikov degeneration, works with the formal schemes directly.
 - KSB families are stated without boundary and with standard or major coefficients (9.3 (c)).
   General coefficients over non-reduced bases have several inequivalent theories (KOL23, 6.11.5):
   marked pairs, K-flatness and families of non-flat divisors. They are outside this roadmap.
@@ -2490,7 +2503,7 @@ These are cited where the text uses them.
 Pages are the printed pages of the versions named. KOL23 is cited in the numbering of its 2021 draft.
 
 - [AAB25] V. Alexeev, H. Argüz, P. Bousseau, *The KSBA moduli space of stable log Calabi–Yau
-  surfaces*, arXiv:2402.15117v3: Remark 3.34, Definition 3.35, §3.6, pp. 35–36.
+  surfaces*, arXiv:2402.15117v3: Remark 3.34, Definition 3.35, Proposition 3.36, §3.6, pp. 35–36.
 - [ADHL] I. Arzhantsev, U. Derenthal, J. Hausen, A. Laface, *Cox Rings*, arXiv:1003.4229v2:
   Construction 4.1.1, p. 25; Construction 4.2.1, p. 28; Proposition 4.2.2, p. 29.
 - [BCHM] C. Birkar, P. Cascini, C. D. Hacon, J. McKernan, *Existence of minimal models for varieties
