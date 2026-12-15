@@ -146,7 +146,7 @@ Route:
 
 *Needs:* Mathlib's `Function.IsRadial` and `MeasureTheory.integral_fun_norm_addHaar`; PDE §1.2
 (mollification); NonlinearSchrodingerEquations §3.2 (the `L^q` bounds); Tau Ceti's local
-compactness `TauCeti.W1p.isCompactOperator_valueL_restrictL`; and the weak compactness of bounded
+compactness `TauCeti.W1p.isCompactOperator_value_restrictL`; and the weak compactness of bounded
 sequences in `H¹`, from Tau Ceti and VariationalMethods §1.1 (supplier contracts).
 
 ### 1.2 The Brezis–Lieb lemma
@@ -832,7 +832,7 @@ solution is global.
 - For `y ∈ {−1, 0, 1}` the solution is constant. For `y = 0`, `v″ + ((ν − 1)/r)v′ = v`.
 
 *Needs:* Mathlib's contraction principle, implicit function theorem and Picard–Lindelöf theorem;
-Tau Ceti's `ODE.exists_contDiffAt_localFlow`.
+Tau Ceti's `ODE.exists_contDiffOn_localFlow`.
 
 ### 4.4 Uniqueness of the radial profile
 
@@ -2468,22 +2468,22 @@ Not part of this roadmap:
 
 ### From Mathlib
 
-At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json`:
+At the revision `9a422c5` pinned by the content repository's `lake-manifest.json`:
 
 - The Fourier transform on `L²`, `MeasureTheory.Lp.fourierTransformₗᵢ`
-  (`Mathlib/Analysis/Fourier/LpSpace.lean:51`), with Plancherel's theorem
-  `MeasureTheory.Lp.norm_fourier_eq` (`:90`). Used in the Conventions.
-- `SchwartzMap.toLp` (`Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean:1312`), the Laplacian
-  on Schwartz functions (`Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.lean:191`) and the
+  (`Mathlib/Analysis/Fourier/LpSpace.lean:49`), with Plancherel's theorem
+  `MeasureTheory.Lp.norm_fourier_eq` (`:88`). Used in the Conventions.
+- `SchwartzMap.toLp` (`Mathlib/Analysis/Distribution/SchwartzSpace/Basic.lean:1339`), the Laplacian
+  on Schwartz functions (`Mathlib/Analysis/Distribution/SchwartzSpace/Deriv.lean:204`) and the
   Laplacian of a function (`Mathlib/Analysis/InnerProductSpace/Laplacian.lean:138`). Used in §2.1,
   §2.4, §4.5 and §5.4.
 - `Function.IsRadial` (`Mathlib/Analysis/Normed/Group/RadialFunction.lean:36`), and integration in
   polar coordinates for radial functions, `MeasureTheory.integral_fun_norm_addHaar`
-  (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:297`). Used in §1.1, §4.5, §9.4, §10.3
+  (`Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:299`). Used in §1.1, §4.5, §9.4, §10.3
   and §10.4.
 - Dominated convergence, `MeasureTheory.tendsto_integral_of_dominated_convergence`
   (`Mathlib/MeasureTheory/Integral/DominatedConvergence.lean:58`), and Fatou's lemma,
-  `MeasureTheory.lintegral_liminf_le` (`Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean:237`). Used
+  `MeasureTheory.lintegral_liminf_le` (`Mathlib/MeasureTheory/Integral/Lebesgue/Add.lean:238`). Used
   in §1.2, §1.5 and §2.4.
 - The Arzelà–Ascoli theorem, `BoundedContinuousFunction.arzela_ascoli`
   (`Mathlib/Topology/ContinuousMap/Bounded/ArzelaAscoli.lean:113`). Used in §1.4.
@@ -2504,65 +2504,65 @@ At the revision `1b1ccf4` pinned by the content repository's `lake-manifest.json
 - The Tietze extension theorem, `ContinuousMap.exists_restrict_eq`
   (`Mathlib/Topology/TietzeExtension.lean:69`). Used in §10.1.
 - The gradient, `gradient` (`Mathlib/Analysis/Calculus/Gradient/Basic.lean:83`), and Hilbert bases,
-  `exists_hilbertBasis` (`Mathlib/Analysis/InnerProductSpace/l2Space.lean:593`). Used in §10.2 and
+  `exists_hilbertBasis` (`Mathlib/Analysis/InnerProductSpace/l2Space.lean:640`). Used in §10.2 and
   §10.3.
 - The unitary elements of a topological star monoid form a topological group
   (`Mathlib/Topology/Algebra/Star/Unitary.lean:28`), which is closed, `isClosed_unitary` (`:30`).
   The Haar measure, `MeasureTheory.Measure.haarMeasure`
-  (`Mathlib/MeasureTheory/Measure/Haar/Basic.lean:520`), and the invariance of `volume` under linear
+  (`Mathlib/MeasureTheory/Measure/Haar/Basic.lean:522`), and the invariance of `volume` under linear
   isometries, `LinearIsometryEquiv.measurePreserving`
-  (`Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean:151`). Used in §10.3.
+  (`Mathlib/MeasureTheory/Measure/Haar/InnerProductSpace.lean:154`). Used in §10.3.
 
 ### From Tau Ceti
 
-At the revision `2fd255d` pinned by the content repository's `lake-manifest.json` (file paths under
+At the revision `f98bd9c` pinned by the content repository's `lake-manifest.json` (file paths under
 `TauCeti/`). `Suggested.lean` imports no Tau Ceti module. The Sobolev spaces `TauCeti.W1p` consist
 of real functions. The results on them are applied to real and imaginary parts.
 
 - `TauCeti.hasWeakLineDerivOn_iff_lineDerivOp_toTemperedDistribution_eq`
-  (`Analysis/Sobolev/WeakDeriv/TemperedDistribution.lean:99`): weak directional derivatives are the
+  (`Analysis/Sobolev/WeakDeriv/TemperedDistribution.lean:140`): weak directional derivatives are the
   derivatives of tempered distributions. With Plancherel's theorem, this identifies `kineticEnergy`
   with `‖∇f‖₂²`. `TauCeti.W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq`
-  (`Analysis/Sobolev/W1p/Basic.lean:517`): for `p = 2` the norm of `TauCeti.W1p` is the `H¹` norm of
+  (`Analysis/Sobolev/W1p/Basic.lean:678`): for `p = 2` the norm of `TauCeti.W1p` is the `H¹` norm of
   the Conventions. Used in the Conventions and Layer 1.
-- `TauCeti.W1p.isCompactOperator_valueL_restrictL`
-  (`Analysis/Sobolev/W1p/LocalCompactness.lean:111`): for `p < ∞`, the restriction from `W^{1,p}(Ω)`
+- `TauCeti.W1p.isCompactOperator_value_restrictL`
+  (`Analysis/Sobolev/W1p/LocalCompactness.lean:181`): for `p < ∞`, the restriction from `W^{1,p}(Ω)`
   to `Lᵖ(V)` is compact when `V` has compact closure in `Ω`. Used in §1.1, §1.3, §1.4 and §5.5.
-- `TauCeti.isCompact_closure_toWeakSpace`
-  (`Analysis/Normed/Module/Dual/Reflexive/WeakCompact.lean:64`) and
+- `TauCeti.isCompact_closure_toWeakSpace_of_isBounded`
+  (`Analysis/Normed/Module/DoubleDual.lean:87`) and
   `TauCeti.tendsto_subseq_toWeakSpace_of_isCompact_closure`
-  (`Analysis/Normed/Module/WeakSpace/SeqCompact.lean:136`): in a reflexive space, every bounded
+  (`Analysis/Normed/Module/WeakSpace/SeqCompact.lean:104`): in a reflexive space, every bounded
   sequence has a weakly convergent subsequence. VariationalMethods §1.1 gives the reflexivity of
   Hilbert spaces. Used in §1.1, §1.3, §1.4, §2.4, §5.5, §6.2, §7.4, §9.2 and §10.2.
-- `TauCeti.W1p.hasWeakFDerivOn_comp` (`Analysis/Sobolev/W1p/ChainRule.lean:375`): the chain rule for
-  `C¹` functions `ℝ → ℝ` with bounded derivative. `TauCeti.W1p.posPartAbove` (`:913`): for `k ≥ 0`,
+- `TauCeti.W1p.hasWeakFDerivOn_comp` (`Analysis/Sobolev/W1p/ChainRule.lean:277`): the chain rule for
+  `C¹` functions `ℝ → ℝ` with bounded derivative. `TauCeti.W1p.posPartAbove` (`:804`): for `k ≥ 0`,
   `(u − k)⁺` is in `W^{1,p}` with gradient `1_{u>k}∇u`. Used in §2.4.
 - `TauCeti.integral_eq_integral_toSphere_integral_Ioi`
-  (`MeasureTheory/Constructions/HaarToSphere.lean:143`): integration in polar coordinates. Used in
+  (`MeasureTheory/Constructions/HaarToSphere.lean:271`): integration in polar coordinates. Used in
   §5.4.
 - `TauCeti.eqOn_const_of_laplacian_add_fderiv_le_mul_of_isMinOn`
-  (`Analysis/InnerProductSpace/Laplacian/StrongMaximumPrinciple.lean:243`): the strong minimum
+  (`Analysis/InnerProductSpace/Laplacian/StrongMaximumPrinciple.lean:175`): the strong minimum
   principle for `Δu + ⟨b, ∇u⟩ ≤ cu` with `c ≥ 0`, at a nonpositive interior minimum. Used in §2.1,
   §2.4 and §5.3.
 - `TauCeti.eqOn_of_laplacian_add_fderiv_sub_mul_le_of_le_of_eq`
-  (`Analysis/InnerProductSpace/Laplacian/StrongMaximumPrinciple.lean:265`): the strong comparison
+  (`Analysis/InnerProductSpace/Laplacian/StrongMaximumPrinciple.lean:197`): the strong comparison
   principle, for `c` of any sign. Used in §4.2.
 - `TauCeti.fderiv_neg_of_laplacian_add_fderiv_le_mul_of_gt_ball_of_ge_sphere`
-  (`Analysis/InnerProductSpace/Laplacian/HopfLemma.lean:413`): Hopf's lemma at a minimum on the
+  (`Analysis/InnerProductSpace/Laplacian/HopfLemma.lean:391`): Hopf's lemma at a minimum on the
   boundary of a ball, for `0 ≤ c ≤ γ`. Used in §4.2.
 - `TauCeti.le_mul_exp_of_sq_mul_le_laplacian`
-  (`Analysis/InnerProductSpace/Laplacian/ExponentialDecay.lean:88`): a function that satisfies
+  (`Analysis/InnerProductSpace/Laplacian/ExponentialDecay.lean:215`): a function that satisfies
   `c²u ≤ Δu` outside a ball and tends to `0` at infinity is at most a multiple of `e^{−c|x|}`. Used
   in §2.1, §2.4 and §4.5.
-- `ContDiffAt.laplacian_comp_norm` (`Analysis/InnerProductSpace/NormPow.lean:386`): the Laplacian of
-  a radial function away from `0`. Used in §4.5 and §5.4.
-- `TauCeti.schwarzRearrangement` (`MeasureTheory/Function/SchwarzRearrangement.lean:129`), with
-  equimeasurability `TauCeti.addHaar_setOf_lt_schwarzRearrangement` (`:267`), its `Lᵖ` norms
-  `TauCeti.lintegral_rpow_schwarzRearrangement` (`:316`) and its contraction property
-  `TauCeti.eLpNorm_edist_schwarzRearrangement_le` (`:535`). Used in §2.4.
-- `TauCeti.integral_one_add_sq_rpow` (`Analysis/SpecialFunctions/Beta.lean:511`): for `s > 1/2`,
-  `∫(1 + x²)^{−s} dx = Β(1/2, s − 1/2)`. Used in §2.3.
-- `ODE.exists_contDiffAt_localFlow` (`Analysis/ODE/InitialCondition.lean:217`): the local flow of a
+- `ContDiffAt.laplacian_comp_norm` (`Analysis/InnerProductSpace/NormPow.lean:1059`): the Laplacian
+  of a radial function away from `0`. Used in §4.5 and §5.4.
+- `TauCeti.schwarzRearrangement` (`MeasureTheory/Function/SchwarzRearrangement.lean:163`), with
+  equimeasurability `TauCeti.addHaar_setOf_lt_schwarzRearrangement` (`:373`), its `Lᵖ` norms
+  `TauCeti.lintegral_rpow_schwarzRearrangement` (`:441`) and its contraction property
+  `TauCeti.eLpNorm_edist_schwarzRearrangement_le` (`:787`). Used in §2.4.
+- `TauCeti.integral_one_add_sq_rpow` (`Analysis/SpecialFunctions/Beta/Basic.lean:691`): for
+  `s > 1/2`, `∫(1 + x²)^{−s} dx = Β(1/2, s − 1/2)`. Used in §2.3.
+- `ODE.exists_contDiffOn_localFlow` (`Analysis/ODE/LocalFlow.lean:42`): the local flow of a
   `C^{n+1}` vector field is a `C^{n+1}` function of the initial value and the time. Used in §4.3
   with `n = 0`.
 - `TauCeti.forwardSolutions` (`Analysis/ODE/LyapunovStability/Basic.lean:52`, at the revision
