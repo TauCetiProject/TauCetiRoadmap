@@ -4,8 +4,9 @@
 variables, the decision-tree depth `D(f)`, the certificate complexity `C(f)`, the sensitivity
 `s(f)`, the block sensitivity `bs(f)` and the degree `deg(f)` of the real polynomial that agrees
 with `f` on `{0, 1}ⁿ`, and proves the polynomial relations between them up to Huang's theorem.
-This roadmap continues it with the same definitions. It adds the block composition of two
-functions and three separating families, and proves the following.
+Tau Ceti implements these definitions, the chain `s ≤ bs ≤ C ≤ D`, `deg ≤ D` and the
+uniqueness of the multilinear representative, and this roadmap continues on them. It adds the
+block composition of two functions and three separating families, and proves the following.
 
 - *Full degree and composition.* For `n ≥ 1`, `deg(f) = n` exactly when `f` is true on
   different numbers of inputs of even and of odd weight (Shi and Yao), and the degree of a block
@@ -22,9 +23,7 @@ functions and three separating families, and proves the following.
   and `bs ≥ 2k²`.
 
 Every statement holds for every `n`, including `n = 0`, unless a hypothesis says otherwise.
-DecisionTreeComplexity supplies the definitions (copied verbatim), the chain `s ≤ bs ≤ C ≤ D`,
-`deg ≤ D` and the uniqueness of the multilinear representative. No algorithm, running time or
-complexity class is a target.
+No algorithm, running time or complexity class is a target.
 
 Layer 1 proves the lemma of Shi and Yao and the multiplicativity of the degree. Layer 2 treats
 monotone and symmetric functions; it uses Layer 1. Layer 3 proves the Gotsman–Linial
@@ -33,11 +32,13 @@ Layer 1.
 
 ## Conventions
 
-- **Inputs, functions, measures.** As in DecisionTreeComplexity: an input is
-  `x : Fin n → Bool`, a Boolean function is `f : (Fin n → Bool) → Bool`, `flipBlock x B` negates
-  the variables of `B`, `x^i` is `flipBlock x {i}`, and `|x|` is the number of true variables (the
-  weight). `D`, `C`, `s`, `bs` and `deg` are `decisionTreeDepth`, `certComplexity`,
-  `sensitivity`, `blockSensitivity` and `degree`; a real polynomial is evaluated at `boolVec x`.
+- **Inputs, functions, measures.** As in DecisionTreeComplexity and Tau Ceti: an input is
+  `x : Fin n → Bool`, a Boolean function is `f : (Fin n → Bool) → Bool`, `TauCeti.flipBlock x B`
+  negates the variables of `B`, `x^i` is `TauCeti.flipBlock x {i}`, and `|x|` is the number of
+  true variables (the weight). `D`, `C`, `s`, `bs` and `deg` are `TauCeti.decisionTreeDepth`,
+  `TauCeti.certComplexity`, `TauCeti.sensitivity`, `TauCeti.blockSensitivity` and
+  `TauCeti.exactDegree`; a real polynomial represents `f` (`TauCeti.ExactlyRepresents`) when its
+  value at the `0`/`1` point `TauCeti.bit x` is `1` if `f x` is true and `0` otherwise.
 - **Order.** `Bool` is ordered by `false < true` and inputs pointwise, so "`f` monotone" is
   Mathlib's `Monotone f`. `f` is symmetric when its value depends only on `|x|`.
 - **Restrictions.** In the routes, the restriction of `f` that fixes the variables of a set `S`
@@ -45,30 +46,23 @@ Layer 1.
   variables. Substituting the constants `a i` into a representing polynomial of `f` gives one of
   the restriction, of no larger total degree, so its degree is at most `deg(f)`.
 - **Maxonomials.** The multilinear representative of `f` is the polynomial of
-  DecisionTreeComplexity 2.1 (`existsUnique_represents`); its total degree is `deg(f)`
-  (`totalDegree_eq_degree`). A maxonomial is a monomial of degree `deg(f)` with nonzero
+  `TauCeti.existsUnique_exactlyRepresents`; its total degree is `deg(f)`
+  (`TauCeti.totalDegree_eq_exactDegree`). A maxonomial is a monomial of degree `deg(f)` with nonzero
   coefficient in it; one exists when `deg(f) ≥ 1`.
 - **Coefficients.** For a set `S`, the coefficient of `∏_{i ∈ S} X_i` in the multilinear
   representative is `∑_{T ⊆ S} (−1)^(|S| − |T|) f(1_T)`, with `1_T` the input true exactly on `T`:
   evaluate the representative at each `1_T` and invert with Mathlib's
   `Finset.sum_powerset_neg_one_pow_card`.
-- **The full tree.** The tree that queries the variables `0, 1, …, n − 1` in order, whatever the
-  answers, and has at the leaf reached by the answers `x` the value `f(x)`, computes `f` and has
-  depth `n`; so `D(f) ≤ n` (Mathlib `Nat.sInf_le`). For `n = 0` it is the leaf `f(x)` for the
-  only input `x`. The routes of Layer 4 use this step.
+- **Bounds by the number of variables.** `D(f) ≤ n` (`TauCeti.decisionTreeDepth_le`, by the tree
+  that queries every variable). The routes of Layer 4 use this step.
 
 ## Layer 1: full degree and composition
 
-### 1.1 The measures and the lemma of Shi and Yao
+### 1.1 The lemma of Shi and Yao
 
-Copy verbatim from DecisionTreeComplexity 1.1–1.3 and 2.1 the definitions `DecisionTree`,
-`DecisionTree.eval`, `DecisionTree.depth`, `decisionTreeDepth`, `IsCertificate`,
-`certComplexityAt`, `certComplexity`, `flipBlock`, `sensitivityAt`, `sensitivity`,
-`blockSensitivityAt`, `blockSensitivity`, `boolVec`, `Represents` and `degree`.
-
-Prove `degree_eq_iff_card_even_ne_card_odd`: for `n ≥ 1`, `deg(f) = n` if and only if the number
-of inputs of even weight where `f` is true differs from the number of inputs of odd weight where
-`f` is true (Buhrman–de Wolf, Lemma 4, p. 12, due to Shi and Yao).
+Prove `exactDegree_eq_iff_card_even_ne_card_odd`: for `n ≥ 1`, `deg(f) = n` if and only if the
+number of inputs of even weight where `f` is true differs from the number of inputs of odd weight
+where `f` is true (Buhrman–de Wolf, Lemma 4, p. 12, due to Shi and Yao).
 
 Route: the only monomial of degree `n` of a multilinear polynomial is `X₀ ⋯ X_(n−1)`, so
 `deg(f) = n` exactly when its coefficient is nonzero. By the coefficient formula of the
@@ -81,27 +75,27 @@ Conventions it is `(−1)^n` times the difference of the two numbers.
   variables true when one or two are true is true on `3` even and `3` odd inputs: its degree is
   `2`. The criterion agrees with the degree for all functions on one to four variables.
 
-*Needs:* DecisionTreeComplexity 2.1 (`existsUnique_represents`, `totalDegree_eq_degree`); Mathlib
-`Finset.sum_powerset_neg_one_pow_card`. (Proved here, following the cited proof.)
+*Needs:* Tau Ceti `TauCeti.existsUnique_exactlyRepresents`, `TauCeti.totalDegree_eq_exactDegree`;
+Mathlib `Finset.sum_powerset_neg_one_pow_card`. (Proved here, following the cited proof.)
 
 ### 1.2 The degree of a block composition
 
 Define `blockCompose f g` for `f` on `m` variables and `g` on `k` variables: the function on
 `m * k` variables, the variable `(i, j)` being `finProdFinEquiv (i, j)`, whose value at `x` is
-`f` at the input `i ↦ g(j ↦ x (i, j))`. Prove `degree_blockCompose`:
+`f` at the input `i ↦ g(j ↦ x (i, j))`. Prove `exactDegree_blockCompose`:
 `deg(blockCompose f g) = deg(f) · deg(g)`.
 
-Route: if `deg(g) = 0`, then `g` is constant, so is the composition, and both sides are `0`. Let
-`p` and `q` be the multilinear representatives of `f` and `g`, `d = deg(f)`, `e = deg(g) ≥ 1`.
-Substituting for the `i`-th variable of `p` the copy `qᵢ` of `q` in the variables `(i, ·)` gives a
-polynomial `r` that represents the composition, since `q` takes the values `0` and `1` on inputs.
-Distinct copies use disjoint variables and `p` is multilinear, so `r` is multilinear, and its
-total degree is at most `d e`; so `deg ≤ d e`. If `d = 0` this is the claim. Otherwise let `M` be
-a maxonomial of `p` and `N` one of `q`, and consider the monomial `∏_{i ∈ M} Nᵢ`, with `Nᵢ` the copy
-of `N`. A monomial `∏_{i ∈ T} X_i` of `p` contributes to it only if `T ⊇ M`, since every copy in
-`M` must contribute the nonconstant `Nᵢ`; as `|T| ≤ d = |M|`, only `T = M` contributes, with the
-coefficient `c_M · c_N^d ≠ 0`. So `r` has a monomial of degree `d e` and, by uniqueness,
-`deg = d e`.
+Route: if `deg(g) = 0`, then `g` is constant (`TauCeti.exactDegree_eq_zero_iff`), so is the
+composition, and both sides are `0`. Let `p` and `q` be the multilinear representatives of `f` and
+`g`, `d = deg(f)`, `e = deg(g) ≥ 1`. Substituting for the `i`-th variable of `p` the copy `qᵢ` of
+`q` in the variables `(i, ·)` gives a polynomial `r` that represents the composition, since `q`
+takes the values `0` and `1` on inputs. Distinct copies use disjoint variables and `p` is
+multilinear, so `r` is multilinear, and its total degree is at most `d e`; so `deg ≤ d e`. If
+`d = 0` this is the claim. Otherwise let `M` be a maxonomial of `p` and `N` one of `q`, and consider
+the monomial `∏_{i ∈ M} Nᵢ`, with `Nᵢ` the copy of `N`. A monomial `∏_{i ∈ T} X_i` of `p`
+contributes to it only if `T ⊇ M`, since every copy in `M` must contribute the nonconstant `Nᵢ`; as
+`|T| ≤ d = |M|`, only `T = M` contributes, with the coefficient `c_M · c_N^d ≠ 0`. So `r` has a
+monomial of degree `d e` and, by uniqueness, `deg = d e`.
 
 **Checks.**
 - `AND_k` and `OR_k` have degree `k`, so `AND_k ∘ OR_k` has degree `k²` (Buhrman–de Wolf,
@@ -109,8 +103,9 @@ coefficient `c_M · c_N^d ≠ 0`. So `r` has a monomial of degree `d e` and, by 
 - For `m = 0` both sides are `0`: `f` and the composition are constant.
 - The identity holds for all `11748` pairs of functions with `m, k ≤ 3` and `m k ≤ 6`.
 
-*Needs:* DecisionTreeComplexity 2.1 (`existsUnique_represents`, `totalDegree_eq_degree`); Mathlib
-`finProdFinEquiv`, `MvPolynomial.aeval`, `MvPolynomial.totalDegree`. (Proved here.)
+*Needs:* Tau Ceti `TauCeti.existsUnique_exactlyRepresents`, `TauCeti.totalDegree_eq_exactDegree`,
+`TauCeti.exactDegree_eq_zero_iff`; Mathlib `finProdFinEquiv`, `MvPolynomial.aeval`,
+`MvPolynomial.totalDegree`. (Proved here.)
 
 ### Examples
 
@@ -119,15 +114,15 @@ against 1.2.
 
 ### Dependencies
 
-DecisionTreeComplexity 2.1 (`existsUnique_represents`, `totalDegree_eq_degree`). Mathlib
-`Finset.sum_powerset_neg_one_pow_card`, `finProdFinEquiv`, `MvPolynomial.aeval`,
-`MvPolynomial.totalDegree`.
+Tau Ceti `TauCeti.existsUnique_exactlyRepresents`, `TauCeti.totalDegree_eq_exactDegree`,
+`TauCeti.exactDegree_eq_zero_iff`. Mathlib `Finset.sum_powerset_neg_one_pow_card`,
+`finProdFinEquiv`, `MvPolynomial.aeval`, `MvPolynomial.totalDegree`.
 
 ## Layer 2: monotone and symmetric functions
 
 ### 2.1 Sensitivity is at most the degree for monotone functions
 
-Prove `sensitivity_le_degree_of_monotone`: if `f` is monotone, then `s(f) ≤ deg(f)`
+Prove `sensitivity_le_exactDegree_of_monotone`: if `f` is monotone, then `s(f) ≤ deg(f)`
 (Buhrman–de Wolf, Proposition 4, p. 22).
 
 Route: take `x` with `s(f)` sensitive variables, forming a set `T`, and say `f(x) = false` (the
@@ -144,7 +139,7 @@ degree.
 - Monotonicity is needed: the function of 1.1 true on one or two of three variables has `s = 3`
   and `deg = 2`.
 
-*Needs:* 1.1; DecisionTreeComplexity 2.1 (`Represents`, `degree`); Mathlib `Nat.sInf_le`.
+*Needs:* 1.1; Tau Ceti `TauCeti.ExactlyRepresents`, `TauCeti.exactDegree`; Mathlib `Nat.sInf_le`.
 (Proved here, following the cited proof.)
 
 ### 2.2 Turán's bound for symmetric functions
@@ -166,7 +161,7 @@ variables is sensitive, and `2(n − k) ≥ n + 1`. Otherwise `2k ≥ n`, and at
 - Symmetry is needed: `x ↦ x₀` on three variables is not constant and has `s = 1`, while
   `n + 1 = 4`. Nonconstancy is needed: a constant function has `s = 0`.
 
-*Needs:* DecisionTreeComplexity 1.3 (`sensitivityAt`, `sensitivity`); Mathlib `Finset.le_sup`.
+*Needs:* Tau Ceti `TauCeti.sensitivityAt`, `TauCeti.sensitivity`; Mathlib `Finset.le_sup`.
 (Proved here, following the cited proof.)
 
 ### Examples
@@ -175,7 +170,8 @@ variables is sensitive, and `2(n − k) ≥ n + 1`. Otherwise `2k ≥ n`, and at
 
 ### Dependencies
 
-1.1. DecisionTreeComplexity 1.3, 2.1. Mathlib `Nat.sInf_le`, `Finset.le_sup`.
+1.1. Tau Ceti `TauCeti.ExactlyRepresents`, `TauCeti.exactDegree`, `TauCeti.sensitivityAt`,
+`TauCeti.sensitivity`. Mathlib `Nat.sInf_le`, `Finset.le_sup`.
 
 ## Layer 3: the Gotsman–Linial equivalence
 
@@ -214,19 +210,20 @@ the dictionary function of `H`, so `2|H| ≠ 2^d` and
 - For `m = 0` both statements force `h(0) ≤ 0`; `2|H| ≠ 2^m` is the form of `|H| ≠ 2^(m−1)` that
   needs no natural-number subtraction.
 
-*Needs:* 1.1; DecisionTreeComplexity 2.1 (`existsUnique_represents`, `totalDegree_eq_degree`);
-Mathlib `Finset.card_compl`, `Fintype.card_fun`, `Finset.exists_max_image`. (Proved here; the
-monotonicity of `h` in the cited statement is not used.)
+*Needs:* 1.1; Tau Ceti `TauCeti.existsUnique_exactlyRepresents`,
+`TauCeti.totalDegree_eq_exactDegree`; Mathlib `Finset.card_compl`, `Fintype.card_fun`,
+`Finset.exists_max_image`. (Proved here; the monotonicity of `h` in the cited statement is not
+used.)
 
 ### Examples
 
-The even inputs of the cube (`maxDegreeIn = 0`, `2|H| = 2^m`) and Huang's `h(m) = √m` against
-3.1.
+The even inputs of the cube (`maxDegreeIn = 0`, and `2|H| = 2^m` for `m ≥ 1`) and Huang's
+`h(m) = √m` against 3.1.
 
 ### Dependencies
 
-1.1. DecisionTreeComplexity 2.1. Mathlib `Finset.card_compl`, `Fintype.card_fun`,
-`Finset.exists_max_image`.
+1.1. Tau Ceti `TauCeti.existsUnique_exactlyRepresents`, `TauCeti.totalDegree_eq_exactDegree`.
+Mathlib `Finset.card_compl`, `Fintype.card_fun`, `Finset.exists_max_image`.
 
 ## Layer 4: separating functions
 
@@ -234,47 +231,52 @@ The even inputs of the cube (`maxDegreeIn = 0`, `2|H| = 2^m`) and Huang's `h(m) 
 
 Define `orFun k`, `andFun k` and `andOfOrs k = blockCompose (andFun k) (orFun k)` on `k * k`
 variables. Prove `measures_andOfOrs`: `s = C = k` and `deg = D = k²` (Buhrman–de Wolf,
-Example 2, p. 11); with the chain `s ≤ bs ≤ C`, also `bs = k`.
+Example 2, p. 11, for `s`, `C` and `deg`; the value of `D` is proved in the route); with the
+chain `s ≤ bs ≤ C`, also `bs = k`.
 
 Route: at an input true in exactly one variable of each `OR`, each of those `k` variables is
 sensitive, so `s ≥ k`. A true input is certified by one true variable in each `OR`, a false input
-by the `k` variables of a false `OR`, so `C ≤ k`; with `s ≤ bs ≤ C` (DecisionTreeComplexity 1.4),
+by the `k` variables of a false `OR`, so `C ≤ k`; with `s ≤ bs ≤ C`
+(`TauCeti.sensitivity_le_blockSensitivity`, `TauCeti.blockSensitivity_le_certComplexity`),
 `s = C = k`. For `k ≥ 1`, `AND_k` is true on the single input of weight `k` and `OR_k` on
 `2^(k−1) − 1` inputs of even and `2^(k−1)` of odd weight, so both have degree `k` by 1.1; for
 `k = 0` both are constant, of degree `0`. By 1.2, `deg = k · k`; with `deg ≤ D`
-(DecisionTreeComplexity 2.2) and `D ≤ k²` (the full tree of the Conventions), `D = k²`.
+(`TauCeti.exactDegree_le_decisionTreeDepth`) and `D ≤ k²` (`TauCeti.decisionTreeDepth_le`),
+`D = k²`.
 
 **Checks.**
 - Computed exactly for `k ≤ 3`: `(s, bs, C, deg, D) = (0, 0, 0, 0, 0)`, `(1, 1, 1, 1, 1)`,
   `(2, 2, 2, 4, 4)`, `(3, 3, 3, 9, 9)`.
 - `k = 0`: the function on no variables is constantly true.
 
-*Needs:* 1.1, 1.2, the full tree of the Conventions; DecisionTreeComplexity 1.4
-(`sensitivity_le_blockSensitivity`, `blockSensitivity_le_certComplexity`), 2.2
-(`degree_le_decisionTreeDepth`). (Proved here.)
+*Needs:* §§1.1–1.2; Tau Ceti `TauCeti.sensitivity_le_blockSensitivity`,
+`TauCeti.blockSensitivity_le_certComplexity`, `TauCeti.exactDegree_le_decisionTreeDepth`,
+`TauCeti.decisionTreeDepth_le`. (Proved here.)
 
 ### 4.2 Iterated `E₁₂`
 
 Define `e12`, true when one or two of three variables are true, and `iterE12 k` on `3 ^ k`
 variables: one variable for `k = 0` and `blockCompose e12 (iterE12 k)` at the next step. Prove
-`measures_iterE12`: `s = D = 3^k` and `deg = 2^k` (Buhrman–de Wolf, Example 3, p. 11, due to
-Nisan and Szegedy); with the chain `s ≤ bs ≤ C ≤ D`, also `bs = C = 3^k`.
+`measures_iterE12`: `s = D = 3^k` and `deg = 2^k` (Buhrman–de Wolf, Example 3, p. 11, due to Nisan
+and Szegedy, for `s` and `deg`; the value of `D` is proved in the route); with the chain
+`s ≤ bs ≤ C ≤ D`, also `bs = C = 3^k`.
 
-Route: by induction, `iterE12 k` is false at the false input and flipping any one variable makes
-it true: the flipped copy changes from false to true and the other two stay false, so `e12` sees
-exactly one true value. So `s ≥ 3^k`, and the chain `s ≤ bs ≤ C ≤ D ≤ 3^k` (DecisionTreeComplexity
-1.4 and the full tree of the Conventions) gives equality. By 1.1, `deg(e12) < 3`, and by the
-coefficient formula of the Conventions the coefficient of `X₀X₁` is `1 − 1 − 1 + 0 = −1`, so
-`deg(e12) = 2`; 1.2 with induction gives `deg = 2^k` (renaming the variables by `Fin.cast` changes
-neither the degree nor the other measures).
+Route: by induction, `iterE12 k` is false at the false input and flipping any one variable makes it
+true: the flipped copy changes from false to true and the other two stay false, so `e12` sees
+exactly one true value. So `s ≥ 3^k`, and the chain `s ≤ bs ≤ C ≤ D ≤ 3^k`
+(`TauCeti.sensitivity_le_blockSensitivity`, `TauCeti.blockSensitivity_le_certComplexity`,
+`TauCeti.certComplexity_le_decisionTreeDepth`, `TauCeti.decisionTreeDepth_le`) gives equality. By
+1.1, `deg(e12) < 3`, and by the coefficient formula of the Conventions the coefficient of `X₀X₁` is
+`1 − 1 − 1 + 0 = −1`, so `deg(e12) = 2`; 1.2 with induction gives `deg = 2^k` (renaming the
+variables by `Fin.cast` changes neither the degree nor the other measures).
 
 **Checks.**
 - Computed exactly: `k = 0, 1, 2` give `s = D = 1, 3, 9` and `deg = 1, 2, 4`.
 - So `s(f) = deg(f)^(log₂ 3)` along the family, against `deg ≤ s²` of DecisionTreeComplexity 5.2.
 
-*Needs:* 1.1, 1.2, the full tree of the Conventions; DecisionTreeComplexity 1.4
-(`sensitivity_le_blockSensitivity`, `blockSensitivity_le_certComplexity`,
-`certComplexity_le_decisionTreeDepth`). (Proved here.)
+*Needs:* §§1.1–1.2; Tau Ceti `TauCeti.sensitivity_le_blockSensitivity`,
+`TauCeti.blockSensitivity_le_certComplexity`, `TauCeti.certComplexity_le_decisionTreeDepth`,
+`TauCeti.decisionTreeDepth_le`. (Proved here.)
 
 ### 4.3 Rubinstein's function
 
@@ -300,7 +302,7 @@ unique true aligned pair; other weights have none. With `2k` blocks this is at m
   `8`, not `4`.
 - `k = 0`: the function on no variables is constantly false and both sides are `0`.
 
-*Needs:* 1.2; DecisionTreeComplexity 1.3. (Proved here.)
+*Needs:* 1.2; Tau Ceti `TauCeti.sensitivity`, `TauCeti.blockSensitivity`. (Proved here.)
 
 ### Examples
 
@@ -308,17 +310,22 @@ The three families above, with their measures for small `k`.
 
 ### Dependencies
 
-1.1, 1.2, the full tree of the Conventions. DecisionTreeComplexity 1.3, 1.4, 2.2. Mathlib
-`Nat.sInf_le`.
+§§4.1–4.2 use 1.1 and 1.2, §4.3 uses 1.2. Tau Ceti `TauCeti.sensitivity`,
+`TauCeti.blockSensitivity`, `TauCeti.sensitivity_le_blockSensitivity`,
+`TauCeti.blockSensitivity_le_certComplexity`, `TauCeti.certComplexity_le_decisionTreeDepth`,
+`TauCeti.exactDegree_le_decisionTreeDepth`, `TauCeti.decisionTreeDepth_le`.
 
 ## Scope and ownership
 
 This roadmap owns the block composition, `maxDegreeIn`, the functions `orFun`, `andFun`,
-`andOfOrs`, `e12`, `iterE12`, `rubinsteinBlock` and `rubinstein`, and the theorems above. The
-definitions `DecisionTree`, `decisionTreeDepth`, `IsCertificate`, `certComplexityAt`,
-`certComplexity`, `flipBlock`, `sensitivityAt`, `sensitivity`, `blockSensitivityAt`,
-`blockSensitivity`, `boolVec`, `Represents` and `degree` are copied verbatim from
-DecisionTreeComplexity, which owns them together with the chain `s ≤ bs ≤ C ≤ D`, `deg ≤ D`,
+`andOfOrs`, `e12`, `iterE12`, `rubinsteinBlock` and `rubinstein`, and the theorems above.
+
+Already in the libraries: Tau Ceti implements the definitions of DecisionTreeComplexity
+(`TauCeti.DecisionTree`, `TauCeti.decisionTreeDepth`, `TauCeti.IsCertificate`,
+`TauCeti.certComplexity`, `TauCeti.flipBlock`, `TauCeti.sensitivity`,
+`TauCeti.blockSensitivity`, `TauCeti.ExactlyRepresents`, `TauCeti.exactDegree`) and proves the
+chain `s ≤ bs ≤ C ≤ D`, `D ≤ n`, the uniqueness of the multilinear representative and
+`deg ≤ D`; the statements here are made on these objects. DecisionTreeComplexity also owns
 Nisan's bound `C ≤ s · bs`, the bounds `D ≤ C^(b) · bs`, `D ≤ bs³` and `D ≤ C^(0) C^(1)`,
 symmetrization, the integer-point lemma, `bs ≤ 2 deg²`, `D ≤ deg² · bs`, Huang's theorem,
 `deg ≤ s²` and `bs ≤ 2 s⁴`; these are cited and not restated.
@@ -367,7 +374,7 @@ functions with `bs > c s²` for every constant `c`. The repository
 `google-deepmind/formal-conjectures` states, with `sorry`, in
 `FormalConjectures/Paper/StrongSensitivityConjecture.lean`, the negation of `bs ≤ s²` for all
 Boolean functions and the measures of an example of Nisan. The definitions here are those of
-DecisionTreeComplexity and our own, in the shape `(Fin n → Bool) → Bool` with real multivariate
+Tau Ceti and our own, in the shape `(Fin n → Bool) → Bool` with real multivariate
 polynomials, and the statements are not taken from that work.
 
 Outside the scope: randomized and quantum query measures; Simon's lower bound on the sensitivity
@@ -393,16 +400,25 @@ Huang's theorem.
 - `Mathlib/Algebra/MvPolynomial/Eval.lean`: `MvPolynomial.aeval`.
   `Mathlib/Algebra/MvPolynomial/Degrees.lean`: `MvPolynomial.totalDegree`.
 
-### From TauCetiRoadmap.DecisionTreeComplexity
+### From Tau Ceti
 
-The definitions of 1.1–1.3 and 2.1 listed in 1.1 above, copied verbatim; and the theorems:
-
-- 1.4: `sensitivity_le_blockSensitivity`, `blockSensitivity_le_certComplexity`,
-  `certComplexity_le_decisionTreeDepth` (for every `f`, `s ≤ bs ≤ C ≤ D`).
-- 2.1: `existsUnique_represents` (exactly one polynomial in
-  `MvPolynomial.restrictDegree (Fin n) ℝ 1` represents `f`) and `totalDegree_eq_degree` (its total
-  degree is `degree f`).
-- 2.2: `degree_le_decisionTreeDepth` (`deg ≤ D`).
+- `TauCeti/Combinatorics/DecisionTree/Basic.lean`: `TauCeti.DecisionTree`,
+  `TauCeti.decisionTreeDepth` (the least depth of a tree computing `f`) and
+  `TauCeti.decisionTreeDepth_le` (`D ≤ n`).
+- `TauCeti/Combinatorics/DecisionTree/Sensitivity.lean`: `TauCeti.flipBlock`,
+  `TauCeti.IsCertificate`, `TauCeti.certComplexity`, `TauCeti.sensitivityAt`,
+  `TauCeti.sensitivity`, `TauCeti.blockSensitivity`, and for every `f` the chain
+  `TauCeti.sensitivity_le_blockSensitivity`, `TauCeti.blockSensitivity_le_certComplexity`,
+  `TauCeti.certComplexity_le_decisionTreeDepth` (`s ≤ bs ≤ C ≤ D`).
+- `TauCeti/Combinatorics/BooleanFunction/Degree.lean`: `TauCeti.ExactlyRepresents`,
+  `TauCeti.exactDegree`; for a finite index type, `TauCeti.existsUnique_exactlyRepresents`
+  (exactly one polynomial in `MvPolynomial.restrictDegree ι ℝ 1` represents `f`),
+  `TauCeti.totalDegree_eq_exactDegree` (its total degree is `exactDegree f`) and
+  `TauCeti.exactDegree_eq_zero_iff` (`deg f = 0` exactly when `f` is constant).
+- `TauCeti/Combinatorics/DecisionTree/Degree.lean`: `TauCeti.exactDegree_le_decisionTreeDepth`
+  (`deg ≤ D`).
+- `TauCeti/Combinatorics/Optimization/QuadraticBinary/Basic.lean`: `TauCeti.bit` (the `0`/`1`
+  point of an input).
 
 ## References
 

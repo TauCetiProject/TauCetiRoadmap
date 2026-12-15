@@ -1,22 +1,27 @@
 import Mathlib
+import TauCeti.Combinatorics.BooleanFunction.Degree
+import TauCeti.Combinatorics.DecisionTree.Sensitivity
 
 /-!
 # Decision tree complexity, part II: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
-theorems against the pinned Mathlib, each with `sorry`, together with the definitions they need;
-every definition has a real body. It is read as suggested forms, not as an exhaustive checklist.
+theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the definitions
+they need; every definition has a real body. It is read as suggested forms, not as an exhaustive
+checklist.
 
 A Boolean function on `n` variables is a map `f : (Fin n → Bool) → Bool`. The measures `D(f)`,
-`C(f)`, `s(f)`, `bs(f)` and `deg(f)` are those of the roadmap DecisionTreeComplexity, whose
-definitions are copied verbatim below (Layers 1 and 2 there). New here are the block
-composition of two functions, the largest degree of an induced subgraph of the cube and the
+`C(f)`, `s(f)`, `bs(f)` and `deg(f)` are Tau Ceti's `TauCeti.decisionTreeDepth`,
+`TauCeti.certComplexity`, `TauCeti.sensitivity`, `TauCeti.blockSensitivity` and
+`TauCeti.exactDegree`, the definitions of the roadmap DecisionTreeComplexity. New here are the
+block composition of two functions, the largest degree of an induced subgraph of the cube and the
 separating functions of Layer 4.
 
-The routes of the README use these theorems of DecisionTreeComplexity, which are not restated
-here: `sensitivity_le_blockSensitivity`, `blockSensitivity_le_certComplexity` and
-`certComplexity_le_decisionTreeDepth` (1.4), `existsUnique_represents` and
-`totalDegree_eq_degree` (2.1), and `degree_le_decisionTreeDepth` (2.2).
+The routes of the README use these theorems of Tau Ceti, which are not restated here:
+`TauCeti.sensitivity_le_blockSensitivity`, `TauCeti.blockSensitivity_le_certComplexity`,
+`TauCeti.certComplexity_le_decisionTreeDepth`, `TauCeti.decisionTreeDepth_le`,
+`TauCeti.existsUnique_exactlyRepresents`, `TauCeti.totalDegree_eq_exactDegree`,
+`TauCeti.exactDegree_eq_zero_iff` and `TauCeti.exactDegree_le_decisionTreeDepth`.
 
 Five results on these measures are not stated here because the outside development
 `cslib-community/cslib-frontier` proves them (README, Scope and ownership):
@@ -34,87 +39,10 @@ bound (`Cslib.DecisionTree.complexity_le_degree_mul_blockSensitivity`,
 
 noncomputable section
 
-open Finset
+open Finset TauCeti
 open scoped Classical Polynomial
 
 namespace TauCetiRoadmap.DecisionTreeComplexityPartII
-
-/-! ## Definitions copied verbatim from DecisionTreeComplexity 1.1–1.3 and 2.1 -/
-
-section CopiedFromDecisionTreeComplexity
-
-variable {n : ℕ}
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.1: a deterministic decision tree, a
-leaf with an output or a node querying a variable. -/
-inductive DecisionTree (n : ℕ) : Type where
-  | leaf (b : Bool) : DecisionTree n
-  | node (i : Fin n) (t₀ t₁ : DecisionTree n) : DecisionTree n
-
-namespace DecisionTree
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.1: the output of a decision tree. -/
-def eval : DecisionTree n → (Fin n → Bool) → Bool
-  | leaf b, _ => b
-  | node i t₀ t₁, x => if x i then t₁.eval x else t₀.eval x
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.1: the depth of a decision tree. -/
-def depth : DecisionTree n → ℕ
-  | leaf _ => 0
-  | node _ t₀ t₁ => max t₀.depth t₁.depth + 1
-
-end DecisionTree
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.1: the decision-tree complexity `D(f)`. -/
-def decisionTreeDepth (f : (Fin n → Bool) → Bool) : ℕ :=
-  sInf {d | ∃ T : DecisionTree n, T.eval = f ∧ T.depth ≤ d}
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.2: a certificate for `f` at `x`. -/
-def IsCertificate (f : (Fin n → Bool) → Bool) (x : Fin n → Bool) (S : Finset (Fin n)) : Prop :=
-  ∀ y : Fin n → Bool, (∀ i ∈ S, y i = x i) → f y = f x
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.2: the certificate complexity at `x`. -/
-def certComplexityAt (f : (Fin n → Bool) → Bool) (x : Fin n → Bool) : ℕ :=
-  sInf (Finset.card '' {S | IsCertificate f x S})
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.2: the certificate complexity `C(f)`. -/
-def certComplexity (f : (Fin n → Bool) → Bool) : ℕ :=
-  univ.sup (certComplexityAt f)
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.3: `x` with the block `B` flipped. -/
-def flipBlock (x : Fin n → Bool) (B : Finset (Fin n)) : Fin n → Bool :=
-  fun i => if i ∈ B then !x i else x i
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.3: the sensitivity at `x`. -/
-def sensitivityAt (f : (Fin n → Bool) → Bool) (x : Fin n → Bool) : ℕ :=
-  #{i | f (flipBlock x {i}) ≠ f x}
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.3: the sensitivity `s(f)`. -/
-def sensitivity (f : (Fin n → Bool) → Bool) : ℕ :=
-  univ.sup (sensitivityAt f)
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.3: the block sensitivity at `x`. -/
-def blockSensitivityAt (f : (Fin n → Bool) → Bool) (x : Fin n → Bool) : ℕ :=
-  ({𝓑 | (𝓑 : Set (Finset (Fin n))).PairwiseDisjoint id ∧ ∀ B ∈ 𝓑, f (flipBlock x B) ≠ f x} :
-    Finset (Finset (Finset (Fin n)))).sup Finset.card
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 1.3: the block sensitivity `bs(f)`. -/
-def blockSensitivity (f : (Fin n → Bool) → Bool) : ℕ :=
-  univ.sup (blockSensitivityAt f)
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 2.1: the `0`/`1` point of `ℝⁿ` of an input. -/
-def boolVec (x : Fin n → Bool) : Fin n → ℝ :=
-  fun i => if x i then 1 else 0
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 2.1: a real polynomial represents `f`. -/
-def Represents (p : MvPolynomial (Fin n) ℝ) (f : (Fin n → Bool) → Bool) : Prop :=
-  ∀ x : Fin n → Bool, MvPolynomial.eval (boolVec x) p = if f x then 1 else 0
-
-/-- 1.1 Copied verbatim from DecisionTreeComplexity 2.1: the degree `deg(f)`. -/
-def degree (f : (Fin n → Bool) → Bool) : ℕ :=
-  sInf {d | ∃ p : MvPolynomial (Fin n) ℝ, p.totalDegree ≤ d ∧ Represents p f}
-
-end CopiedFromDecisionTreeComplexity
 
 variable {n : ℕ}
 
@@ -122,8 +50,8 @@ variable {n : ℕ}
 
 /-- 1.1 The lemma of Shi and Yao: for `n ≥ 1`, `f` has degree `n` exactly when it takes the
 value true on different numbers of inputs of even and of odd weight. -/
-theorem degree_eq_iff_card_even_ne_card_odd (hn : 0 < n) (f : (Fin n → Bool) → Bool) :
-    degree f = n ↔
+theorem exactDegree_eq_iff_card_even_ne_card_odd (hn : 0 < n) (f : (Fin n → Bool) → Bool) :
+    exactDegree f = n ↔
       #{x | f x = true ∧ Even #{i | x i = true}} ≠ #{x | f x = true ∧ Odd #{i | x i = true}} := by
   sorry
 
@@ -135,15 +63,15 @@ def blockCompose {m k : ℕ} (f : (Fin m → Bool) → Bool) (g : (Fin k → Boo
   fun x => f fun i => g fun j => x (finProdFinEquiv (i, j))
 
 /-- 1.2 The degree is multiplicative under block composition. -/
-theorem degree_blockCompose {m k : ℕ} (f : (Fin m → Bool) → Bool) (g : (Fin k → Bool) → Bool) :
-    degree (blockCompose f g) = degree f * degree g := by
+theorem exactDegree_blockCompose {m k : ℕ} (f : (Fin m → Bool) → Bool) (g : (Fin k → Bool) → Bool) :
+    exactDegree (blockCompose f g) = exactDegree f * exactDegree g := by
   sorry
 
 /-! ## Layer 2: monotone and symmetric functions -/
 
 /-- 2.1 A monotone function has sensitivity at most its degree. -/
-theorem sensitivity_le_degree_of_monotone {f : (Fin n → Bool) → Bool} (hf : Monotone f) :
-    sensitivity f ≤ degree f := by
+theorem sensitivity_le_exactDegree_of_monotone {f : (Fin n → Bool) → Bool} (hf : Monotone f) :
+    sensitivity f ≤ exactDegree f := by
   sorry
 
 /-- 2.2 Turán's bound: a nonconstant symmetric function has `s(f) ≥ ⌈(n + 1)/2⌉`. -/
@@ -167,7 +95,7 @@ holds for every Boolean function. The condition `|H| ≠ 2^(n-1)` is stated as `
 theorem forall_le_maxDegreeIn_iff_forall_le_sensitivity (h : ℕ → ℝ) :
     (∀ (m : ℕ) (H : Finset (Fin m → Bool)), 2 * #H ≠ 2 ^ m →
         h m ≤ (max (maxDegreeIn H) (maxDegreeIn Hᶜ) : ℕ)) ↔
-      ∀ (m : ℕ) (f : (Fin m → Bool) → Bool), h (degree f) ≤ sensitivity f := by
+      ∀ (m : ℕ) (f : (Fin m → Bool) → Bool), h (exactDegree f) ≤ sensitivity f := by
   sorry
 
 /-! ## Layer 4: separating functions -/
@@ -187,7 +115,7 @@ def andOfOrs (k : ℕ) : (Fin (k * k) → Bool) → Bool :=
 /-- 4.1 `AND` of `OR`s: `s = C = k` and `deg = D = k²`. -/
 theorem measures_andOfOrs (k : ℕ) :
     sensitivity (andOfOrs k) = k ∧ certComplexity (andOfOrs k) = k ∧
-      degree (andOfOrs k) = k ^ 2 ∧ decisionTreeDepth (andOfOrs k) = k ^ 2 := by
+      exactDegree (andOfOrs k) = k ^ 2 ∧ decisionTreeDepth (andOfOrs k) = k ^ 2 := by
   sorry
 
 /-- 4.2 The function `E₁₂` on three variables, true when one or two of them are true. -/
@@ -203,7 +131,7 @@ def iterE12 : (k : ℕ) → (Fin (3 ^ k) → Bool) → Bool
 /-- 4.2 The iterated `E₁₂`: `s = D = 3^k` and `deg = 2^k`. -/
 theorem measures_iterE12 (k : ℕ) :
     sensitivity (iterE12 k) = 3 ^ k ∧ decisionTreeDepth (iterE12 k) = 3 ^ k ∧
-      degree (iterE12 k) = 2 ^ k := by
+      exactDegree (iterE12 k) = 2 ^ k := by
   sorry
 
 /-- 4.3 Rubinstein's block function on `m` variables: exactly two variables are true, and
