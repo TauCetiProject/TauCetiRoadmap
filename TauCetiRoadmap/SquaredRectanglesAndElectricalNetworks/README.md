@@ -24,16 +24,15 @@ resistor networks. The headline theorems are these.
   weighted uniform spanning tree of the Smith network crosses the corresponding wire, a
   downward crossing counting `+1` and an upward one `−1`.
 
-The roadmap runs on three roadmaps. ElectricalNetworksAndRandomWalks supplies networks,
-harmonic functions and the Dirichlet problem, effective resistance as voltage drop over current,
-and Thomson's principle. LaplacianSpectraAndSpanningTrees supplies Kirchhoff's formula for the
-effective resistance through spanning forests. UniformSpanningTreesAndTransferCurrents supplies
-the forest formula for voltages and Kirchhoff's current theorem. Layer 1 defines tilings and the
-Smith network, proves that it is connected and has the top and the bottom edge as single
-vertices, and proves Kirchhoff's laws for it; Layer 2 identifies the aspect ratio with an
-effective resistance and the levels with voltages, and recovers the area of the rectangle from
-Thomson's principle; Layer 3 proves commensurability, Dehn's theorem, integrality and Kirchhoff's
-count.
+Tau Ceti's library of electrical networks supplies networks, harmonic functions, voltages,
+effective resistance as voltage drop over current, and spanning trees. Two roadmaps supply the
+rest: LaplacianSpectraAndSpanningTrees, the weight of a spanning forest;
+UniformSpanningTreesAndTransferCurrents, the forest formula for voltages and
+Kirchhoff's current theorem. Layer 1 defines tilings and the Smith network, proves that it is
+connected and has the top and the bottom edge as single vertices, and proves Kirchhoff's laws for
+it; Layer 2 derives from these laws and the library, in a few lines each, that the aspect ratio
+is an effective resistance and the levels are voltages, and records the area identity; Layer 3
+proves commensurability, Dehn's theorem, integrality and Kirchhoff's count.
 
 ## Conventions
 
@@ -66,12 +65,15 @@ count.
   bottom pole `D.bottomOf j₀`; they do not depend on the choice of the pole tiles (1.3).
 - **Networks.** Networks, their graph, edge conductances, harmonic functions, the Laplacian, the
   grounded Laplacian, the voltage `voltage a z` of the unit current from `a` to `z`, grounded at
-  `z`, and the effective resistance `R(a ↔ z)` are those of ElectricalNetworksAndRandomWalks 1.1,
-  1.2 and 2.1; spanning trees, rooted forests and forest weights those of
-  LaplacianSpectraAndSpanningTrees 2.1; the weighted uniform spanning tree `ust` and the signed
-  crossing `pathCrossing` those of UniformSpanningTreesAndTransferCurrents 1.1 and 2.2. All are
-  copied verbatim into `Suggested.lean`. A function `f` is harmonic at `p` when
-  `∑ q, c(p, q) (f q − f p) = 0`.
+  `z`, and the effective resistance `R(a ↔ z)` are Tau Ceti's: `TauCeti.ElectricalNetwork` with
+  its graph, edge conductances, harmonic functions, Laplacian, grounded Laplacian, voltage and
+  effective resistance, listed under "From Tau Ceti"; so are spanning trees and rooted forests
+  (`SimpleGraph.spanningTrees`, `SimpleGraph.rootedForests`). The forest weight `forestWeight`
+  is that of LaplacianSpectraAndSpanningTrees 2.1, and the weighted uniform spanning tree `ust`
+  and the signed crossing `pathCrossing` are those of UniformSpanningTreesAndTransferCurrents 1.1
+  and 2.2; these three are copied verbatim into `Suggested.lean`. A function `f` is harmonic at `p`
+  when `∑ q, c(p, q) (f q − f p) = 0`; the voltage and the effective resistance are `0` when
+  `a = z` and on a disconnected network.
 - **Rationality.** "`r` is rational" is written `∃ q : ℚ, r = q` in Lean.
 
 ## Layer 1: tilings and their Smith networks
@@ -82,10 +84,11 @@ Definitions: the structure `RectTiling ι` with fields `W`, `H`, `x`, `y`, `a`, 
 positivity of `W`, `H`, `a`, `b`, `pairwise_disjoint` and `iUnion_eq`; `sideHeight`, `SidesMeet`,
 `SmithVertex` (the quotient `Quot D.SidesMeet`), `topOf`, `bottomOf`, `level` (the lift of
 `sideHeight`, which is constant on meeting sides), the instances `Finite`, `Fintype` and
-`DecidableEq` on `SmithVertex`, `smithCond` and `smithNetwork`; and the verbatim copies of the
-Conventions. Basic API, proved from the definitions: `level (topOf i) − level (bottomOf i) = b i`;
-hence `topOf i ≠ bottomOf i` and `c(p, p) = 0`; `smithCond` is symmetric and nonnegative, and
-`c(topOf i, bottomOf i) ≥ a i / b i > 0`, so every tile gives an edge of the graph of the network.
+`DecidableEq` on `SmithVertex`, `smithCond` and `smithNetwork`; and the verbatim copies listed
+in the Conventions. Basic API, proved from the definitions:
+`level (topOf i) − level (bottomOf i) = b i`; hence `topOf i ≠ bottomOf i` and `c(p, p) = 0`;
+`smithCond` is symmetric and nonnegative, and `c(topOf i, bottomOf i) ≥ a i / b i > 0`, so every
+tile gives an edge of the graph of the network.
 
 **Checks.**
 - The 2 × 2 grid of unit squares has three segments, at levels `0`, `1` and `2`, with `c = 2`
@@ -98,18 +101,36 @@ hence `topOf i ≠ bottomOf i` and `c(p, p) = 0`; `smithCond` is symmetric and n
   resistor of resistance `2`.
 
 *Needs:* Mathlib `Quot`, `Quot.lift`, `Quot.sound`, `Quot.finite`, `Fintype.ofFinite`,
-`Classical.decEq`; ElectricalNetworksAndRandomWalks 1.1, 1.2, 2.1, LaplacianSpectraAndSpanningTrees
-2.1 and UniformSpanningTreesAndTransferCurrents 1.1, 2.2 (copied definitions). (Proved here.)
+`Classical.decEq`; Tau Ceti `TauCeti.ElectricalNetwork`, `SimpleGraph.spanningTrees`;
+LaplacianSpectraAndSpanningTrees 2.1; UniformSpanningTreesAndTransferCurrents 1.1, 2.2.
+(Proved here.)
 
 ### 1.2 Connectivity
 
 Prove `smithNetwork_connected`: the graph of the Smith network is connected [BSST, (1.13),
 p. 314].
 
+Route. By the descent step of 1.3, every segment `p` with `level p > 0` contains a top side
+`(true, j)`, and the tile `j` is an edge from `p` to `bottomOf j`, whose level is smaller by
+`b j`. By strong induction on the finitely many levels, every segment is joined by a path of the
+graph to a segment of level `0`, and there is only one such segment, `bottomOf j₀` (1.3). The
+vertex type is nonempty (it contains `bottomOf j₀`).
+
+*Needs:* 1.1, 1.3; Mathlib `SimpleGraph.Connected`, `SimpleGraph.Reachable`. (Proved here.)
+
+### 1.3 The poles
+
+The existence of pole tiles, `exists_pole_tiles` (some tile has its top side on the top edge,
+`y i₀ + b i₀ = H`, and some tile has its bottom side on the bottom edge, `y j₀ = 0`), is not a
+target: `Suggested.lean` proves it from the definition of a tiling, by step 2 below. Prove
+`level_poles`: for such tiles, every segment has its level in `[0, H]`, the only segment of
+level `H` is `topOf i₀`, and the only segment of level `0` is `bottomOf j₀` [BSST, §1.1, p. 313,
+where the two poles are the upper and lower edges of the rectangle].
+
 Route. Let `ε > 0` be smaller than every positive difference between two of the finitely many
 heights `y k`, `y k + b k`, `0`, `H`. Every tile lies in the rectangle: `0 ≤ x k`,
 `x k + a k ≤ W`, `0 ≤ y k` and `y k + b k ≤ H`, since `[x k, x k + a k) × [y k, y k + b k)` is a
-nonempty subset of `[0, W) × [0, H)`.
+nonempty subset of `[0, W) × [0, H)`. Hence levels lie in `[0, H]`.
 1. *Descent.* Let `σ = (β, i)` be a side at height `h > 0` and `u = x i`. The point
    `(u, h − ε/2)` lies in the rectangle, so in some tile `j`, with `y j ≤ h − ε/2 < y j + b j`.
    Then `y j + b j ≥ h`, since no height lies in `(h − ε, h)`. If `y j + b j > h`, the tile `j`
@@ -119,33 +140,18 @@ nonempty subset of `[0, W) × [0, H)`.
    `u ∈ [x j, x j + a j]`, so `(true, j)` meets `σ`. So every segment `p` with `level p > 0`
    contains a top side `(true, j)`, and the tile `j` is an edge from `p` to `bottomOf j`, whose
    level is smaller by `b j`.
-2. *Connectivity.* By strong induction on the finitely many levels, every segment is joined by a
-   path of the graph to a segment of level `0`, and there is only one such segment, `bottomOf j₀`
-   (1.3). The vertex type is nonempty (it contains `bottomOf j₀`).
-
-*Needs:* 1.1, 1.3; Mathlib `SimpleGraph.Connected`, `SimpleGraph.Reachable`. (Proved here.)
-
-### 1.3 The poles
-
-Prove `exists_pole_tiles`: some tile has its top side on the top edge, `y i₀ + b i₀ = H`, and
-some tile has its bottom side on the bottom edge, `y j₀ = 0`. Prove `level_poles`: for such
-tiles, every segment has its level in `[0, H]`, the only segment of level `H` is `topOf i₀`, and
-the only segment of level `0` is `bottomOf j₀` [BSST, §1.1, p. 313, where the two poles are the
-upper and lower edges of the rectangle].
-
-Route. Levels lie in `[0, H]` since tiles lie in the rectangle (1.2).
-1. *Existence.* The tile containing `(0, 0)` has `y j₀ ≤ 0 ≤ y j₀`. Let `h*` be the largest top
-   height `y k + b k`; then `h* ≤ H`, and if `h* < H` the point `(0, h*)` would lie in a tile `k`
-   with `y k + b k > h*`. So `h* = H`.
-2. *One top segment.* No bottom side lies at height `H`, since `y k < y k + b k ≤ H`. For
-   `u ∈ [0, W)` the point `(u, H − ε/2)`, with `ε` as in 1.2, lies in a tile `j`, and as in 1.2
+2. *Existence* (the proof of `exists_pole_tiles`). The tile containing `(0, 0)` has
+   `y j₀ ≤ 0 ≤ y j₀`. Let `h*` be the largest top height `y k + b k`; then `h* ≤ H`, and if
+   `h* < H` the point `(0, h*)` would lie in a tile `k` with `y k + b k > h*`. So `h* = H`.
+3. *One top segment.* No bottom side lies at height `H`, since `y k < y k + b k ≤ H`. For
+   `u ∈ [0, W)` the point `(u, H − ε/2)` lies in a tile `j`, and as in step 1
    `y j + b j = H`. So the closed `x`-ranges of the top sides at height `H` cover `[0, W)`, hence
    (being finitely many closed intervals) cover `[0, W]`. If these sides fell into two or more
    classes, the unions of the ranges of each class would be nonempty, closed, pairwise disjoint
    (sides of different classes do not meet) and would cover `[0, W]`, against Mathlib's
    `isPreconnected_Icc`. So all of them lie in `topOf i₀`.
-3. *One bottom segment.* No top side lies at height `0`. For `u ∈ [0, W)` the tile containing
-   `(u, 0)` has `y j = 0`; the argument of step 2 puts every bottom side at height `0` into
+4. *One bottom segment.* No top side lies at height `0`. For `u ∈ [0, W)` the tile containing
+   `(u, 0)` has `y j = 0`; the argument of step 3 puts every bottom side at height `0` into
    `bottomOf j₀`.
 
 **Checks.**
@@ -157,7 +163,7 @@ Route. Levels lie in `[0, H]` since tiles lie in the rectangle (1.2).
 
 ### 1.4 Kirchhoff's node law
 
-Prove `isHarmonicAt_level`: the level is harmonic for the Smith network at every segment `p`
+Prove `harmonicAt_level`: the level is harmonic for the Smith network at every segment `p`
 with `0 < level p < H` [BSST, (1.21), p. 314; BL, Theorem 2.1, p. 4].
 
 Route. Let `h = level p`, `A` the tiles with top side on `p` and `B` the tiles with bottom side on
@@ -169,13 +175,13 @@ Route. Let `h = level p`, `A` the tiles with top side on `p` and `B` the tiles w
    which is `∑_{k ∈ B} a k − ∑_{j ∈ A} a j`.
 2. *The two shadows agree.* Let `U_A` be the union of the intervals `[x j, x j + a j)`, `j ∈ A`,
    and `U_B` that over `B`. The intervals over `A` are pairwise disjoint: a common point `u`
-   would put `(u, h − ε/2)` into two tiles (`ε` as in 1.2). So are those over `B`, through
+   would put `(u, h − ε/2)` into two tiles (`ε` as in 1.3). So are those over `B`, through
    `(u, h)`. If `u ∈ [x j, x j + a j)` with `j ∈ A`, the point `(u, h)` lies in the rectangle
    (`h < H`) and in a tile `k`; if `y k < h`, tile `k` also contains `(u, h − ε/2)`, as does
    tile `j`, so `k = j`, against `y j + b j = h < y k + b k`. So `y k = h`, the sides `(false, k)`
    and `(true, j)` meet, `k ∈ B` and `u ∈ U_B`. Symmetrically, for `u` in a range over `B`, the
    point `(u, h − ε/2)` (in the rectangle since `h > 0`) lies in a tile `j` with `y j + b j = h`,
-   as in 1.2, and `j ∈ A`. So `U_A = U_B`.
+   as in the descent step of 1.3, and `j ∈ A`. So `U_A = U_B`.
 3. Lebesgue measure of the two disjoint unions gives `∑_{j ∈ A} a j = ∑_{k ∈ B} a k`.
 
 **Checks.**
@@ -183,7 +189,7 @@ Route. Let `h = level p`, `A` the tiles with top side on `p` and `B` the tiles w
   `2 (0 − 1) + 2 (2 − 1) = 0`.
 - At the poles the level is not harmonic: the sum at the top pole is `−W`, at the bottom `W`.
 
-*Needs:* 1.1, 1.2 (the choice of `ε`); Mathlib `MeasureTheory.measure_biUnion_finset`,
+*Needs:* 1.1, 1.3; Mathlib `MeasureTheory.measure_biUnion_finset`,
 `Real.volume_Ico`. (Proved here.)
 
 ### 1.5 The total current
@@ -207,71 +213,65 @@ The 2 × 2 grid and the single tile above; Moroń's 33 × 32 rectangle of the Wo
 ### Dependencies
 
 Mathlib quotients, finite types, connectivity of intervals and Lebesgue measure of intervals;
-the definitions copied from ElectricalNetworksAndRandomWalks 1.1, 1.2, 2.1,
-LaplacianSpectraAndSpanningTrees 2.1 and UniformSpanningTreesAndTransferCurrents 1.1, 2.2.
+Tau Ceti's networks and spanning trees (1.1); the definitions copied from
+LaplacianSpectraAndSpanningTrees 2.1 and UniformSpanningTreesAndTransferCurrents 1.1, 2.2 (1.1).
 
 ## Layer 2: the rectangle as a resistor
 
 ### 2.1 The aspect ratio is an effective resistance
 
-Prove `effResistance_smithNetwork`: for pole tiles `i₀`, `j₀`,
-`R(topOf i₀ ↔ bottomOf j₀) = H/W` [BL, proof of Theorem 2.2, p. 5; BSST, (2.13), p. 316, with
-the current `W` of (1.23)].
+`effResistance_smithNetwork`: for pole tiles `i₀`, `j₀`, `R(topOf i₀ ↔ bottomOf j₀) = H/W`
+[BL, proof of Theorem 2.2, p. 5; BSST, (2.13), p. 316, with the current `W` of (1.23)]. This
+follows from 1.2–1.5 and Tau Ceti in a few lines and is not a separate target; it is proved in
+`Suggested.lean` from them, by the route below.
 
-Route. Apply ElectricalNetworksAndRandomWalks 2.1, `effResistance_eq_div`, to the Smith network,
-which is connected (1.2), with `a = topOf i₀`, `z = bottomOf j₀` and the function `level`. A
-segment other than the two poles has level in `(0, H)` (1.3), so `level` is harmonic there
-(1.4); `level a = H ≠ 0 = level z`. The denominator is `W` (1.5), so `R(a ↔ z) = (H − 0)/W`.
+Route. Apply Tau Ceti's `TauCeti.ElectricalNetwork.effResistance_eq_div` to the Smith network,
+which is connected (1.2), hence preconnected, with `a = topOf i₀`, `z = bottomOf j₀` and the
+function `level`. A segment other than the two poles has level in `(0, H)` (1.3), so `level`
+is harmonic there (1.4); `level a = H ≠ 0 = level z`. The denominator is `W` (1.5), so
+`R(a ↔ z) = (H − 0)/W`.
 
 **Checks.**
 - Two unit squares side by side (`W = 2`, `H = 1`): two parallel unit resistors, `R = 1/2`. One
   above the other (`W = 1`, `H = 2`): two in series, `R = 2`.
 - The 2 × 2 grid: two pairs of parallel unit resistors in series, `R = 1/2 + 1/2 = 1 = H/W`.
 
-*Needs:* 1.2, 1.3, 1.4, 1.5; ElectricalNetworksAndRandomWalks 2.1.
+*Needs:* 1.2, 1.3, 1.4, 1.5; Tau Ceti `TauCeti.ElectricalNetwork.effResistance_eq_div`.
 
 ### 2.2 Levels are voltages
 
-Prove `level_eq_mul_voltage`: for pole tiles `i₀`, `j₀` and every segment `p`,
+`level_eq_mul_voltage`: for pole tiles `i₀`, `j₀` and every segment `p`,
 `level p = W · voltage (topOf i₀) (bottomOf j₀) p` [BSST, (2.13), p. 316; BL, the remark after
-the proof of Theorem 2.1, p. 5].
+the proof of Theorem 2.1, p. 5]. This follows from 1.2–1.4, 2.1 and Tau Ceti in a few lines and
+is not a separate target; it is proved in `Suggested.lean` from them, by the route below.
 
 Route. Write `a = topOf i₀`, `z = bottomOf j₀`, `v = voltage a z`; `a ≠ z` since their levels
-differ.
-1. *The voltage is harmonic off the poles.* By ElectricalNetworksAndRandomWalks 2.3,
-   `isLeast_flowEnergy` (the network is connected by 1.2), some unit flow `θ` from `a` to `z` has
-   energy `R(a ↔ z)`, and by `eq_current_of_flowEnergy_eq` it is the current
-   `(x, y) ↦ c(x, y) (v x − v y)`. Its node law at `x ∉ {a, z}` reads
-   `∑ y, c(x, y) (v x − v y) = 0`, which is harmonicity of `v` at `x`.
-2. *Uniqueness.* The functions `level` and `W · v` are harmonic at every segment outside
-   `{a, z}` (1.3, 1.4 and step 1). At `a` they are `H` and `W · R(a ↔ z) = H` (the definition of
-   `effResistance` and 2.1), at `z` both are `0` (the definition of `voltage`). By
-   ElectricalNetworksAndRandomWalks 1.2, `existsUnique_isHarmonicAt`, with `B = {a, z}`, they
-   agree.
+`H` and `0` differ. The network is connected (1.2), hence preconnected, and `level` is harmonic
+at every segment outside `{a, z}`, since such a segment has level in `(0, H)` (1.3) and 1.4
+applies. Tau Ceti's `TauCeti.ElectricalNetwork.apply_eq_add_div_effResistance_mul_voltage` then
+gives `level p = level z + (level a − level z) / R(a ↔ z) · v p` for every `p`. Here
+`level z = 0`, `level a = H` and `R(a ↔ z) = H/W` (2.1), and `H / (H/W) = W` since `H ≠ 0`, so
+`level p = W · v p`.
 
 **Checks.**
 - The 2 × 2 grid: the voltage of the unit current from the top to the bottom segment is `1`, `1/2`
   and `0` at levels `2`, `1` and `0`, and `W = 2`.
 
-*Needs:* 1.2, 1.3, 1.4, 2.1; ElectricalNetworksAndRandomWalks 1.2, 2.3.
+*Needs:* 1.2, 1.3, 1.4, 2.1; Tau Ceti
+`TauCeti.ElectricalNetwork.apply_eq_add_div_effResistance_mul_voltage`.
 
-### 2.3 The area identity through Thomson's principle
+### 2.3 The area identity
 
-Prove `sum_mul_eq_W_mul_H`: `∑ i, a i b i = W H`. (Proved here, as an application of Thomson's
-principle; Lebesgue measure gives a second proof.)
-
-Route. Fix pole tiles (1.3), `a`, `z`, `v` as in 2.2, and let `θ` be the current of step 1 of
-2.2, a unit flow from `a` to `z` whose energy is `R(a ↔ z) = H/W` (2.1). By 2.2,
-`θ(p, q) = c(p, q) (level p − level q) / W`. In ElectricalNetworksAndRandomWalks 2.3 the energy is
-`½ ∑ p, ∑ q, θ(p, q)² / c(p, q)`; its terms with `c(p, q) = 0` vanish, and the others are
-`c(p, q) (level p − level q)² / W²`. Unfolding `smithCond`, each tile `i` contributes
-`(a i / b i) b i²/W²` to the terms `(topOf i, bottomOf i)` and `(bottomOf i, topOf i)`, so the
-energy is `∑ i, a i b i / W²`. Hence `∑ i, a i b i / W² = H/W`.
+The area identity `sum_mul_eq_W_mul_H`, `∑ i, a i b i = W H`, is a consequence of Mathlib and
+not a target: `Suggested.lean` proves it from the additivity of Lebesgue measure on the plane
+over the pairwise disjoint tiles (`MeasureTheory.measure_iUnion`,
+`MeasureTheory.Measure.volume_eq_prod`, `MeasureTheory.Measure.prod_prod`, `Real.volume_Ico`).
 
 **Checks.**
 - Moroń's rectangle: `18² + 15² + 14² + 10² + 9² + 8² + 7² + 4² + 1² = 1056 = 33 · 32`.
 
-*Needs:* 1.3, 2.1, 2.2; ElectricalNetworksAndRandomWalks 2.3.
+*Needs:* 1.1; Mathlib `MeasureTheory.measure_iUnion`, `MeasureTheory.Measure.volume_eq_prod`,
+`MeasureTheory.Measure.prod_prod`, `Real.volume_Ico`.
 
 ### Examples
 
@@ -280,8 +280,9 @@ listed in the Worked example.
 
 ### Dependencies
 
-Layer 1; ElectricalNetworksAndRandomWalks 1.2 (the Dirichlet problem), 2.1 (effective
-resistance as voltage drop over current) and 2.3 (Thomson's principle and its minimizer).
+§§2.1–2.2 use Layer 1 and Tau Ceti's `TauCeti.ElectricalNetwork.effResistance_eq_div` and
+`TauCeti.ElectricalNetwork.apply_eq_add_div_effResistance_mul_voltage`; §2.3 uses 1.1 and
+Mathlib's Lebesgue measure on the plane.
 
 ## Layer 3: commensurability and integrality
 
@@ -296,14 +297,13 @@ route below.
 Route. Fix pole tiles `i₀`, `j₀` (1.3) and write `a = topOf i₀`, `z = bottomOf j₀`. Every
 conductance `c(p, q)` is a finite sum of rationals, so every forest weight
 `∏_{e ∈ F} c(e)` is rational. The total weight `Z` of the spanning trees is positive: a spanning
-tree exists (LaplacianSpectraAndSpanningTrees 2.1, `numSpanningTrees_pos_iff`, with 1.2), its
+tree exists (Tau Ceti's `SimpleGraph.numSpanningTrees_pos_iff`, with 1.2), its
 edges are edges of the graph and have positive conductance, and all weights are nonnegative.
-1. `H/W = R(a ↔ z)` (2.1), which is a quotient of two sums of forest weights by
-   LaplacianSpectraAndSpanningTrees 3.1, `effResistance_eq_sum_rootedForests_div` (`a ≠ z`).
-2. For every segment `p`, `level p / W = voltage a z p` (2.2), a quotient of two sums of forest
-   weights by UniformSpanningTreesAndTransferCurrents 2.1, `voltage_eq_sum_rootedForests_div`.
-   So `b i / W = (level (topOf i) − level (bottomOf i)) / W` is rational, and so is
-   `a i / W = (a i / b i)(b i / W)`.
+For every segment `p`, `level p / W = voltage a z p` (2.2), a quotient of two sums of forest
+weights by UniformSpanningTreesAndTransferCurrents 2.1, `voltage_eq_sum_rootedForests_div`
+(`a ≠ z`), so it is rational; at `p = a` it is `H/W`. So
+`b i / W = (level (topOf i) − level (bottomOf i)) / W` is rational, and so is
+`a i / W = (a i / b i)(b i / W)`.
 
 **Checks.**
 - The hypothesis is needed: the single tile `[0, 1) × [0, r)` with `r` irrational has `H/W = r`.
@@ -311,7 +311,8 @@ edges are edges of the graph and have positive conductance, and all weights are 
   and `[1/2, 3/2) × [1, 2)` has conductances `3/2`, `1/4`, `1/2` and `1`; its Smith network has
   three segments, `Z = 3`, and `R = 1 = H/W`.
 
-*Needs:* 1.2, 1.3, 2.1, 2.2; LaplacianSpectraAndSpanningTrees 2.1, 3.1;
+*Needs:* 1.2, 1.3, 2.2; Tau Ceti `SimpleGraph.numSpanningTrees_pos_iff`;
+LaplacianSpectraAndSpanningTrees 2.1;
 UniformSpanningTreesAndTransferCurrents 2.1.
 
 ### 3.2 Dehn's theorem
@@ -401,8 +402,9 @@ rectangle of order 10 [An] with squares `25, 24, 23, 22, 19, 17, 11, 6, 5, 3`, w
 
 ### Dependencies
 
-Layers 1 and 2; LaplacianSpectraAndSpanningTrees 2.1, 3.1;
-UniformSpanningTreesAndTransferCurrents 1.1, 2.1, 2.2; Mathlib `finProdFinEquiv`, `Nat.floor_lt`.
+Layers 1 and 2; Tau Ceti `SimpleGraph.numSpanningTrees_pos_iff` (§§3.1, 3.3);
+LaplacianSpectraAndSpanningTrees 2.1; UniformSpanningTreesAndTransferCurrents 1.1, 2.1, 2.2;
+Mathlib `finProdFinEquiv`, `Nat.floor_lt` (§3.2).
 
 ## Worked example: Moroń's rectangle
 
@@ -419,22 +421,40 @@ are `0, 30, 36, 44, 46, 64`, twice the levels.
 ## Scope and ownership
 
 Owned here: tilings of a rectangle by rectangles, their segments and Smith network, Kirchhoff's
-laws for it (Layer 1), the identification of the aspect ratio with an effective resistance and of
-the levels with voltages and the area identity through Thomson's principle (Layer 2), and the
-commensurability, Dehn's theorem, the integrality theorem and Kirchhoff's count (Layer 3).
+laws for it (Layer 1), and the commensurability, Dehn's theorem, the integrality theorem and
+Kirchhoff's count (Layer 3): eight targets. The identification of the aspect ratio with an
+effective resistance and of the levels with voltages (2.1, 2.2) follows from Layer 1 and Tau
+Ceti in a few lines; the existence of pole tiles (1.3) and the area identity (2.3) are
+consequences of Mathlib. These four are proved in `Suggested.lean` and are not targets.
 
-Used and not restated: networks, the Dirichlet problem, effective resistance as voltage drop over
-current and Thomson's principle (ElectricalNetworksAndRandomWalks 1.2, 2.1, 2.3); spanning trees,
-rooted forests, the existence of spanning trees and Kirchhoff's formula for the effective
-resistance (LaplacianSpectraAndSpanningTrees 2.1, 3.1); the forest formula for voltages, the
-transfer current and Kirchhoff's current theorem (UniformSpanningTreesAndTransferCurrents 1.1,
-2.1, 2.2). Their definitions are copied verbatim.
+Already in the libraries: networks, their graph, edge conductances, harmonic functions, voltages
+and effective resistance (Tau Ceti `TauCeti.ElectricalNetwork`, `TauCeti.ElectricalNetwork.graph`,
+`TauCeti.ElectricalNetwork.edgeCond`, `TauCeti.ElectricalNetwork.HarmonicAt`,
+`TauCeti.ElectricalNetwork.voltage`, `TauCeti.ElectricalNetwork.effResistance`), effective
+resistance as voltage drop over current (`TauCeti.ElectricalNetwork.effResistance_eq_div`), every
+function harmonic off two vertices as an affine function of the voltage
+(`TauCeti.ElectricalNetwork.apply_eq_add_div_effResistance_mul_voltage`), and spanning trees,
+rooted forests and the existence of a spanning tree (`SimpleGraph.spanningTrees`,
+`SimpleGraph.rootedForests`, `SimpleGraph.numSpanningTrees_pos_iff`); the files are listed under
+"From Tau Ceti". Stated by other roadmaps and used, not restated: forest weights
+(LaplacianSpectraAndSpanningTrees 2.1); the uniform
+spanning tree, the forest formula for voltages, the transfer current and Kirchhoff's current
+theorem (UniformSpanningTreesAndTransferCurrents 1.1, 2.1, 2.2). The definitions `forestWeight`,
+`ust` and `pathCrossing` are copied verbatim.
 
 Not treated: the converse construction of a tiling from a planar two-pole network and the
 duality between a tiling and its quarter turn [BSST, §4; BL, Theorems 3.1 and 4.3], which need
 plane embeddings of graphs; the enumeration of perfect rectangles of small order and the theorem
 that none has order below `9` [BSST, §5.2]; perfect squared squares and their existence; squared
 cylinders and tori; tilings of triangles by equilateral triangles.
+
+Mathlib's `BoxIntegral.Prepartition` with `BoxIntegral.Prepartition.IsPartition`
+(`Mathlib/Analysis/BoxIntegral/Partition/Basic.lean`) is the same kind of object, a finite set of
+pairwise disjoint boxes covering a box, with volume additive over it
+(`MeasureTheory.Measure.toBoxAdditive`, `Mathlib/Analysis/BoxIntegral/Partition/Measure.lean`).
+`RectTiling` differs in being an indexed family on `ℝ × ℝ` with named coordinates `x`, `y`, `a`,
+`b` and tiles `[x, x + a) × [y, y + b)`, where Mathlib's boxes in `Fin 2 → ℝ` are products of
+`Ioc`. No statement of this roadmap is in Mathlib.
 
 **Prior formalization.** Mathlib's `Archive/Wiedijk100Theorems/CubingACube.lean`
 (`Theorems100.«82».cannot_cube_a_cube`) proves that in dimension at least `3` the unit cube is
@@ -454,30 +474,38 @@ squares and disjoint interiors); it has no Smith network and no statement of thi
 - `isPreconnected_Icc` (conditionally complete linear order with the order topology),
   `Set.Finite.isClosed_biUnion` and `Finset.exists_max_image`; used in 1.3.
 - `MeasureTheory.measure_biUnion_finset` (pairwise disjoint measurable sets) and `Real.volume_Ico`
-  (`volume (Ico a b) = ENNReal.ofReal (b − a)`); used in 1.4 and 1.5.
+  (`volume (Ico a b) = ENNReal.ofReal (b − a)`); used in 1.4, 1.5 and 2.3.
+- `MeasureTheory.measure_iUnion` (a countable family of pairwise disjoint measurable sets;
+  `Mathlib/MeasureTheory/Measure/NullMeasurable.lean`), `MeasureTheory.Measure.volume_eq_prod`
+  and `MeasureTheory.Measure.prod_prod` (`volume (s ×ˢ t) = volume s * volume t` on `ℝ × ℝ`;
+  `Mathlib/MeasureTheory/Measure/Prod.lean`); used in 2.3.
 - `finProdFinEquiv : Fin m × Fin n ≃ Fin (m * n)` and `Nat.floor_lt` (`0 ≤ a → (⌊a⌋₊ < n ↔
   a < n)`); used in 3.2.
 
-### From TauCetiRoadmap.ElectricalNetworksAndRandomWalks
+### From Tau Ceti
 
-- 1.1, 1.2, 2.1: `Network`, `weight`, `graph`, `edgeCond`, `IsHarmonicAt`, `laplacian`,
-  `groundedLaplacian`, `voltage`, `effResistance`, copied verbatim.
-- 1.2 `existsUnique_isHarmonicAt` (connected, `B` nonempty: exactly one extension of `φ` from `B`
-  harmonic outside `B`); used in 2.2.
-- 2.1 `effResistance_eq_div` (connected, `W` harmonic at every `x ≠ a, z`, `W a ≠ W z`:
-  `R(a ↔ z) = (W a − W z) / ∑ y, c(a, y) (W a − W y)`); used in 2.1.
-- 2.3 `IsUnitFlow`, `flowEnergy`, `isLeast_flowEnergy` (connected, `a ≠ z`: `R(a ↔ z)` is the
-  least energy of a unit flow from `a` to `z`) and `eq_current_of_flowEnergy_eq` (no hypotheses
-  beyond a unit flow of energy `R(a ↔ z)`: it is `(x, y) ↦ c(x, y) (v x − v y)`); used in 2.2 and
-  2.3.
+- `TauCeti.ElectricalNetwork` and `TauCeti.ElectricalNetwork.graph`,
+  `TauCeti.ElectricalNetwork.edgeCond` (`TauCeti/Combinatorics/ElectricalNetwork/Basic.lean`);
+  `TauCeti.ElectricalNetwork.HarmonicAt`, with `TauCeti.ElectricalNetwork.harmonicAt_def`
+  (harmonic at `x` iff `∑ y, c(x, y) (f y − f x) = 0`;
+  `TauCeti/Combinatorics/ElectricalNetwork/Harmonic.lean`); `TauCeti.ElectricalNetwork.laplacian`,
+  `TauCeti.ElectricalNetwork.groundedLaplacian`, `TauCeti.ElectricalNetwork.voltage` and
+  `TauCeti.ElectricalNetwork.effResistance`
+  (`TauCeti/Combinatorics/ElectricalNetwork/EffectiveResistance.lean`); used throughout.
+- `TauCeti.ElectricalNetwork.effResistance_eq_div` (same file; preconnected network, `W` harmonic
+  at every `x ∉ {a, z}`, `W a ≠ W z`: `R(a ↔ z) = (W a − W z) / ∑ y, c(a, y) (W a − W y)`); used
+  in 2.1.
+- `TauCeti.ElectricalNetwork.apply_eq_add_div_effResistance_mul_voltage` (same file; preconnected
+  network, `W` harmonic at every `x ∉ {a, z}`:
+  `W x = W z + (W a − W z) / R(a ↔ z) · voltage a z x` for every `x`); used in 2.2.
+- `SimpleGraph.spanningTrees`, `SimpleGraph.rootedForests` and
+  `SimpleGraph.numSpanningTrees_pos_iff` (a graph with finitely many edges has a spanning tree iff
+  it is connected), in `TauCeti/Combinatorics/SimpleGraph/RootedForest.lean`; used in 3.1 and
+  3.3.
 
 ### From TauCetiRoadmap.LaplacianSpectraAndSpanningTrees
 
-- 2.1: `spanningTrees`, `rootedForests`, `forestWeight`, copied verbatim (in a `SimpleGraph`
-  namespace, written `SimpleGraph.spanningTrees N.graph`); `numSpanningTrees_pos_iff` (nonempty
-  vertex type: a spanning tree exists iff the graph is connected); used in 3.1 and 3.3.
-- 3.1 `effResistance_eq_sum_rootedForests_div` (`a ≠ z`, no connectivity:
-  `R(a ↔ z) = ∑_{F rooted at {a, z}} w(F) / ∑_T w(T)`); used in 3.1.
+- 2.1: `forestWeight`, copied verbatim (in a `SimpleGraph` namespace); used in 3.1 and 3.3.
 
 ### From TauCetiRoadmap.UniformSpanningTreesAndTransferCurrents
 
