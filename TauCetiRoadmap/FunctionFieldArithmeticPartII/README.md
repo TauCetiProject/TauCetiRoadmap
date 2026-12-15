@@ -9441,7 +9441,7 @@ For t²=a, multiplication by c+dt has matrix ((c,ad),(d,c)), determinant c²−a
 
 ### Dependencies
 
-Layers 4, 6, 7 and 9; SchemeAndStackFoundations §3.5 for line norms; FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 and 4.8–4.10 for finite Artin/norm quotients and ray characters; ClassicalArithmeticCompletion §1.14 for the quadratic norm-residue symbol; approximation.
+Layers 4, 6, 7 and 9; SchemeAndStackFoundations §3.5 for line norms; FunctionFieldArithmetic §§0.1, 4.1–4.2 and 4.5 and 4.8–4.11 for finite Artin/norm quotients, ray characters and the quadratic character η_(F′/F); ClassicalArithmeticCompletion §1.14 for the quadratic norm-residue symbol; approximation.
 
 ## Downstream consumers
 
@@ -9527,7 +9527,7 @@ Consume AlgebraicCurves §12F's comparison of completed local lattices with rati
 
 ### From TauCetiRoadmap.FunctionFieldArithmetic
 
-Consume §2.1's completed adelic lattices and §§0.1, 4.1–4.2 and 4.5’s local Artin and norm-quotient comparisons, and §§4.5–4.10's ray characters, rigidified Picard objects and finite ray covers. This extension uses their modified-unit image and arithmetic reciprocity: by FunctionFieldArithmetic §0.1, π_x maps to arithmetic Frobenius and π_x⁻¹ maps to geometric Frobenius, without assuming a unit inclusion or a rational point of degree one. FunctionFieldArithmetic §4.8 uses b↦O(E(b)), while this roadmap uses a↦O(−E(a)); the comparison sends a to b=a⁻¹ and inverts its local rigidification. For a local unit 2 over 𝔽₅, b=3 and its inverse rigidification is 2. A divisor idele π_x⁻¹ here corresponds to b=π_x there, and both give O(x).
+Consume §2.1's completed adelic lattices and §§0.1, 4.1–4.2 and 4.5’s local Artin and norm-quotient comparisons, §§4.5–4.10's ray characters, rigidified Picard objects and finite ray covers, and §4.11's quadratic character η_(E/F) of a quadratic étale F-algebra E, trivial on principal ideles, +1 at split and −1 at inert places, which §10.14 takes at the function field F′ of the double cover. This extension uses their modified-unit image and arithmetic reciprocity: by FunctionFieldArithmetic §0.1, π_x maps to arithmetic Frobenius and π_x⁻¹ maps to geometric Frobenius, without assuming a unit inclusion or a rational point of degree one. FunctionFieldArithmetic §4.8 uses b↦O(E(b)), while this roadmap uses a↦O(−E(a)); the comparison sends a to b=a⁻¹ and inverts its local rigidification. For a local unit 2 over 𝔽₅, b=3 and its inverse rigidification is 2. A divisor idele π_x⁻¹ here corresponds to b=π_x there, and both give O(x).
 
 ### From TauCetiRoadmap.ClassicalArithmeticCompletion
 
