@@ -776,22 +776,46 @@ theory of hyperarithmetic sentences has a model if each of its `Δ¹₁` subtheo
 Corollary VI.23, p. 103, the Barwise–Kreisel form of Theorem VI.22, p. 102; Marker,
 Corollary 11.9, p. 137).
 
-The two codings must be connected, as a target: for a computable coding of a finite relational
-language, the map sending a HigherRecursionTheory index of a hyperarithmetic sentence (§9.1
-there, a labelled tree) to the set code of its decoded formula is `Σ` on `L_{ω₁ᶜᵏ}`. Its image is
-the codes in the fragment, and a set of indices is `Π¹₁` (respectively `Δ¹₁`) iff its image is
-`Σ` on `L_{ω₁ᶜᵏ}` (respectively an element of it). Route: the code is defined by `Σ` recursion on
-the well-founded tree, which is in `L_{ω₁ᶜᵏ}` by §3.2; the `Π¹₁` direction is §3.3; for a `Δ¹₁`
-set, `Σ¹₁` bounding (HigherRecursionTheory §4.2) bounds the ranks of its trees below `ω₁ᶜᵏ`, so
-its image lies in some `L_β` and is an element by `Δ₁` separation.
+The two codings must be connected. Targets, for a computable coding of a finite relational
+language:
 
-*Needs:* HigherRecursionTheory §§4.2, 9.1, 9.3; §§1.3, 3.2–3.3, 5.3.
+- **decoding**: the map sending a HigherRecursionTheory index of a hyperarithmetic sentence (§9.1
+  there, a labelled tree) to the set code of its decoded formula is `Σ` on `L_{ω₁ᶜᵏ}`, with image
+  the codes in the fragment. Route: the code is defined by `Σ` recursion on the well-founded tree,
+  which is in `L_{ω₁ᶜᵏ}` by §3.2;
+- **forward transfer**: the image of a `Π¹₁` set of indices is `Σ` on `L_{ω₁ᶜᵏ}`, by §3.3; the
+  image of a `Δ¹₁` set is an element of `L_{ω₁ᶜᵏ}`: `Σ¹₁` bounding (HigherRecursionTheory §4.2)
+  bounds the ranks of its trees below `ω₁ᶜᵏ`, so its image lies in some `L_β` and is an element by
+  `Δ₁` separation;
+- **witness collection**: if `T` is a `Π¹₁` set of indices and `s ∈ L_{ω₁ᶜᵏ}` is a set of codes
+  contained in the image of `T`, then some `Δ¹₁` subset of `T` has an image containing `s`. Route:
+  "`i ∈ T` and `i` decodes to `x`" is `Σ` on `L_{ω₁ᶜᵏ}` (§3.3 and decoding); `Σ` collection over
+  `x ∈ s` gives a set in `L_{ω₁ᶜᵏ}` of indices with their verified `Δ₀` witnesses; `Δ₀`
+  separation keeps the verified ones, and their projection to indices is a subset of `T` in
+  `L_{ω₁ᶜᵏ}`, which is `Δ¹₁` by §3.2.
+
+The converses of forward transfer are false: decoding is many-to-one, so the image of a set of
+indices does not determine its complexity (Checks).
+
+Route for Barwise–Kreisel. Let `T` be a `Π¹₁` set of indices each of whose `Δ¹₁` subsets has a
+model, and let `T*` be the set of decoded sentences. Its codes are `Σ` on `L_{ω₁ᶜᵏ}` by forward
+transfer. Given `s ∈ L_{ω₁ᶜᵏ}` contained in the codes of `T*`, witness collection gives a `Δ¹₁`
+subset of `T` whose image contains `s`; its model is a model of the sentences of `T*` with codes in
+`s`, by equal codes give equivalent formulas (§4.1). Barwise compactness (§5.3) then gives a model
+of `T*`.
+
+*Needs:* HigherRecursionTheory §§4.2, 9.1, 9.3; §§1.3, 3.2–3.3, 4.1, 5.3.
 
 **Checks.**
 
 - `{∀ x ⋁ₙ P_n x, ∃ x Q x} ∪ {∀ x (Q x → ¬ P_n x) | n ∈ ℕ}` has no model while each finite part
   does: finite subtheories do not suffice, and the whole computable theory is its own `Δ¹₁`
   subtheory.
+- Decoding is many-to-one. The sentences `⋀_k φ_{n,k}`, with `φ_{n,k} = ⊤` for `k = n` and `⊥`
+  otherwise, are pairwise distinct, and all have the code of `⋀ {⊤, ⊥}`. So every set of their
+  indices, of any complexity, has the same one-element image, and an index set with `Σ` (or even
+  finite) image need not be `Π¹₁`. Proved in `Suggested.lean` (`indicatorConj_injective`,
+  `code_indicatorConj`).
 
 ### Examples
 

@@ -862,6 +862,38 @@ theorem isSatisfiable_of_forall_mem {A : ZFSet.{0}} (hA : IsAdmissible A) [Count
     T.IsSatisfiable := by
   sorry
 
+/-- §5.4, Check: the conjunction of `⊤` at index `n` and `⊥` at every other index. -/
+def indicatorConj (n : ℕ) : L.Sentenceω :=
+  .iInf fun k => if k = n then ⊤ else ⊥
+
+/-- §5.4, Check: the sentences `indicatorConj n` are pairwise distinct. -/
+theorem indicatorConj_injective : Function.Injective (indicatorConj (L := L)) := by
+  intro n m h
+  by_contra hnm
+  have := congrFun (BoundedFormulaInf.iInf.inj h) n
+  have h' : (⊤ : L.Sentenceω) = ⊥ := by simpa [hnm] using this
+  rw [BoundedFormulaInf.top_def, BoundedFormulaInf.bot_def] at h'
+  cases h'
+
+/-- §5.4, Check: every `indicatorConj n` has the code of `⋀ {⊤, ⊥}`. Infinitely many distinct
+sentences share one code, so a subset of them of any complexity has a single code as its image,
+and complexity of a set of sentences is not determined by its set of codes. -/
+theorem code_indicatorConj (n : ℕ) :
+    code κ (indicatorConj (L := L) n) = code κ (indicatorConj (L := L) 0) := by
+  simp only [indicatorConj, code]
+  congr 1
+  ext z
+  simp only [ZFSet.mem_range]
+  constructor
+  · rintro ⟨k, rfl⟩
+    by_cases hk : k = n
+    · exact ⟨0, by simp [hk]⟩
+    · exact ⟨1, by simp [hk]⟩
+  · rintro ⟨k, rfl⟩
+    by_cases hk : k = 0
+    · exact ⟨n, by simp [hk]⟩
+    · exact ⟨n + 1, by simp [hk]⟩
+
 end Fragment
 
 /-! ### Layer 6: solid models, prescribed height and Sacks's theorem
