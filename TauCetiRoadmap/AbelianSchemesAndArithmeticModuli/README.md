@@ -80,7 +80,7 @@ Barsotti–Tate and divided-power) and proves the deformation theorems. A5 treat
 varieties and their analytic families. A6 develops the arithmetic of Hom over a field and exports
 the coefficient, twisting, restriction and Hodge-line constructions. A7 uses A0, A2 and A5:
 semi-abelian schemes over any base, the classification of extensions of abelian schemes by
-isotrivial tori over a locally noetherian base, then 1-motives and, over `ℂ`,
+isotrivial tori, then 1-motives and, over `ℂ`,
 their Hodge realization, Deligne's equivalence, duality and polarizations, families, symmetric data
 and analytic quotients; no other layer uses it. Each layer ends with its examples and its
 dependencies. Within A6 the subsections are in dependency order, except that the CM
@@ -4215,7 +4215,7 @@ Definition 2.3 and Remark 2.4, p. 8).
 
 ### A7.2 Extensions of abelian schemes by tori
 
-Prove TorusExtension.classification: let `S` be a locally noetherian scheme, `A` an abelian scheme
+Prove TorusExtension.classification: let `S` be a scheme, `A` an abelian scheme
 over `S` and `T` an isotrivial torus over `S`, that is one split by a finite étale surjective base
 change (GroupSchemesOverABase §2.1), with character sheaf `X` (GroupSchemesOverABase §2.3).
 Commutative extensions `0 → T → G → A → 0` correspond to homomorphisms `c : X → A^∨` (an
@@ -4480,7 +4480,7 @@ and C0.4; Tau Ceti `lieExp`.
 
 ### A7.8 Symmetric data and polarized 1-motives
 
-Prove OneMotive.ofSymmetricData: let `S` be a locally noetherian scheme, `A` an abelian scheme over
+Prove OneMotive.ofSymmetricData: let `S` be a scheme, `A` an abelian scheme over
 `S` with dual `A^∨` and Poincaré bundle `P` (A2.2), `X` and `Y` isotrivial étale sheaves on `S`
 (constant after a finite étale surjective base change) locally isomorphic to constant free
 `ℤ`-modules of finite rank, `c : X → A^∨` and `c^∨ : Y → A` homomorphisms, and `τ` a
