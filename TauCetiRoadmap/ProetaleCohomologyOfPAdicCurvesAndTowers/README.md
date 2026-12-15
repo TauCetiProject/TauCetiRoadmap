@@ -216,7 +216,7 @@ For the Drinfeld half-space (§6.4), `M = H^r_HK` has linearized Frobenius `q^r`
 
 ### Dependencies
 
-ClassicalAdicEtaleCohomology §1.3; AdicEtaleGeometry A1; EnhancedDerivedSheaves E2; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.7, 7.1, 7.4–7.5; AInfCohomology §AI.0:period-comparison.1; LocallyAnalyticDistributions §§0.0 and 0.2; CrystallineCohomology §CR.4.7; VectorBundlesAndIsocrystals Layer 5; CohomologyComparisons §4.5.
+ClassicalAdicEtaleCohomology §§1.3 and 1.11; AdicEtaleGeometry A1; EnhancedDerivedSheaves E2; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.7, 7.1, 7.4–7.5; AInfCohomology §AI.0:period-comparison.1; LocallyAnalyticDistributions §§0.0 and 0.2; CrystallineCohomology §CR.4.7; VectorBundlesAndIsocrystals Layer 5; CohomologyComparisons §4.5.
 
 ## Layer 2: Patterns, symbols and ℓ-adic cohomology of quasi-compact curves
 
@@ -627,7 +627,7 @@ For `X` the standard model of `Ω^d`, `H^r_HK(X₀) = Sp_r(F)^*` with linearized
 
 ### Dependencies
 
-Layer 1; CrystallineCohomology §§CR.5.3–CR.5.4, CR.6.5; PadicHodgeTheory §0.6; LocallyAnalyticDistributions §§0.0, 0.2, 0.CR.6.6; CohomologyComparisonsPartII §§4.1–4.6; CohomologyComparisons §§4.5 and 4.9a; CstConjectureForDaggerVarieties §1.5; ClassicalAdicEtaleCohomology §§1.3, 4.6; AdicSpacesPartIV §§F1.5–F1.9; AdicSpacesPartIII §R3.4; EnhancedDerivedSheaves E2; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 7.1, 7.4.
+Layer 1; CrystallineCohomology §§CR.5.3–CR.5.4, CR.6.5; PadicHodgeTheory §0.6; LocallyAnalyticDistributions §§0.0, 0.2, 0.CR.6.6; CohomologyComparisonsPartII §§4.1–4.6; CohomologyComparisons §§4.5 and 4.9a; CstConjectureForDaggerVarieties §1.5; ClassicalAdicEtaleCohomology §§1.3, 4.6; AdicSpacesPartIV §§F1.5–F1.9, F1.17–F1.18; AdicSpacesPartIII §R3.4; EnhancedDerivedSheaves E2; PadicPeriodRings §§3.1–3.3, 5.1, 5.5–5.6, 7.1, 7.4.
 
 ## Layer 6: Drinfeld half-spaces
 
@@ -907,7 +907,7 @@ It imports, and does not plan again:
 - **LocallyAnalyticDistributions** §0.CR.6.6: Hyodo–Kato cohomology of semistable Stein curves and of semistable curve towers over a discretely valued base, with its completed comparison; and §§0.0–0.2 for locally convex limits, completed tensors, strictness and Mittag–Leffler limits.
 - **CrystallineCohomology** §CR.6.5: log rigid Hyodo–Kato complexes of strictly semistable log schemes over a log point; §§CR.5.3–CR.5.4: the log crystalline site and log crystalline cohomology over a log divided-power base, used for the crystalline Bloch–Kato complex of §5.4; and §CR.4.7 (*Slope decomposition on the existing isocrystal carrier*): the slope decomposition of finite-dimensional isocrystals over `W(k)[1/p]` for perfect `k`, and their classification by standard blocks for algebraically closed `k`, with no restriction on `k` beyond these, used for the Hyodo–Kato modules over `C̆ = W(k_C)[1/p]` in §§1.3 and 3.2.
 - **CohomologyComparisonsPartII** §§4.1–4.6: Fontaine–Messing period maps and their comparison with p-adic nearby cycles on semistable charts and on formal semistable schemes.
-- **ClassicalAdicEtaleCohomology** §1.3 (the pro-étale sheaf `Ẑ_p`), §§4.1 and 4.6–4.7 (formal nearby cycles, semistable formal schemes, Kummer symbols and the Bloch–Kato–Hyodo filtration) and §§9.6–9.7 (duality for curves).
+- **ClassicalAdicEtaleCohomology** §1.3 (the pro-étale sheaf `Ẑ_p`), §1.11 (continuous ℓ-adic cohomology), §§4.1 and 4.6–4.7 (formal nearby cycles, semistable formal schemes, Kummer symbols and the Bloch–Kato–Hyodo filtration) and §§9.6–9.7 (duality for curves).
 - **AInfCohomology** Layer AI.0:integral and §§AI.1.2, AI.3.1–AI.3.2 and AI.6.1–AI.6.3: the Breuil–Kisin twist, the derived décalage, integral pro-étale period sheaves and the `AΩ` complex of a smooth or semistable formal scheme with its Hodge–Tate specialization; §AI.0:period-comparison.1: the map `A_cris → B_dR^+` over every complete algebraically closed `C`.
 - **PrismaticCohomologyPartIII** §6.25 (the integral étale comparison, without inverting `p` or `d`) with §6.3 (Artin–Schreier–Witt and tilting for perfectoid rings): the comparisons from which the twisted Artin–Schreier sequence of pro-étale sheaves in §6.7 is derived here.
 - **CstConjectureForDaggerVarieties** §1.5 (*the simplified Stein and affinoid diagram*): the model-free fundamental diagram of smooth dagger Stein spaces and dagger affinoids over the completion `C` of `K̄`, `K` with countable residue field. The curve theorems of Layer 4 are kept because they hold over every complete algebraically closed `C` with `v_p(C^×) = ℚ` and are proved by passage to the limit from affinoids; the semistable theorem of Layer 5 is kept because it carries the `G_K`-action and the model-dependent overconvergent Hyodo–Kato term. On their common range, for curves and Stein spaces with a semistable model over the integers of a finite extension of `K`, the diagrams are compared through the log rigid Hyodo–Kato complexes of the model (CohomologyComparisons §4.9a), in §4.3 for curves and in a Check of §5.5; an identification of de Rham spaces alone would not determine the Hyodo–Kato structures.
@@ -960,7 +960,7 @@ The infinite-level connected components of the Lubin–Tate tower are owned here
 
 - AdicEtaleGeometry layer A1: the analytic étale and pro-étale sites and the projection `ν`.
 - AdicSpacesPartIII Layer F0 (formal geometry: adic rings, formal spectra and formal schemes, the carriers of the shorts, legs and ghost circles of §2.1); §R3.4: quasi-Stein spaces and Kiehl's Theorems A and B (vanishing of higher coherent cohomology on Stein curves, `R¹lim O(Y_n) = 0`); §R3.7: proper GAGA.
-- AdicSpacesPartIV §§F1.5–F1.9 and F1.11: weak completions, dagger spaces, the dagger–rigid comparison, overconvergent de Rham complexes and finiteness for tubes.
+- AdicSpacesPartIV §§F1.5–F1.9 and F1.11: weak completions, dagger spaces, the dagger–rigid comparison, overconvergent de Rham complexes and finiteness for tubes. §§F1.17–F1.18: weak formal schemes over a complete discrete valuation ring (the weak formal spectra `Spwf(A)`, étale morphisms, special fibres and completions) and their dagger generic fibres with the dagger tubes `]Z[^†`, used for the Stein semistable weak formal schemes of §5.1.
 
 ### From TauCetiRoadmap.ColemanIntegrationPartII
 
@@ -975,6 +975,7 @@ The infinite-level connected components of the Lubin–Tate tower are owned here
 
 - §1.3 (*Descent and the étale–pro-étale comparison*): the pro-étale sheaf `Ẑ_p = lim_r ν^*ℤ/p^r`, its derived-limit property and the exact sequences `0 → Ẑ_p → Ẑ_p → ν^*ℤ/p^r → 0`; the comparison `H^n(X_ét, F) = H^n(X_proét, ν^*F)`.
 - §1.4 (*Finite local systems, constructibility and twists*): the twists `Λ(r)`, `ℤ_ℓ(1)` and `Ẑ_ℓ(1)`, and the exactness of the Kummer sequence for `n` invertible on `X`, used by the Kummer regulator of §2.4 and by §§4.5 and 6.2.
+- §1.11 (*Preadic étale cohomology and continuous ℓ-adic cohomology*): the continuous cohomology `RΓ_cont(X, ℤ_ℓ(r)) = Rlim_m RΓ(X, ℤ/ℓᵐ(r))` of a locally strongly sheafy analytic adic space, `ℓ` invertible on `X` when `r ≠ 0`, and its rationalization `RΓ_cont(X, ℤ_ℓ(r)) ⊗ᴸ ℚ_ℓ`, with `ℓ` inverted globally, which is the complex `RΓ_ét(X, ℚ_ℓ(r))` of §1.1.
 - §4.1 (*Formal étale sites and specialization*) and §4.6 (*Semistable formal schemes and Kummer symbols*): formal étale sites, the specialization `λ`, semistable formal schemes (Zariski-locally étale over `Spf(O_K{X_1, …, X_n}/(X_1⋯X_r − ϖ_K))`), their nearby cycles `R^iΨ = R^iλ_*` and the Kummer symbols of units.
 - §4.7: the Bloch–Kato–Hyodo filtration on `R^qΨ ℤ/p(q)` with its graded pieces (CDN23 Théorème 2.4).
 - Layer 8 (*Proper supports and the all-torsion calculus*) and §9.1 (*Overconvergent proper supports*): compactly supported étale cohomology of analytic adic spaces, used for Dat's complex in §6.10.
