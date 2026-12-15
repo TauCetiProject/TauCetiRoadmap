@@ -1116,7 +1116,10 @@ before Theorem 2.5.4, pp. 35–36, for (ii), and Theorem 2.5.4(a), p. 36, for th
   spherical vector is `L_v(s + 1, μ, As)^{−1}` times the value at 1 of the spherical Whittaker
   function of `μ_v`, and at a place of S the integral continues holomorphically to all s and, at
   any given s, is nonzero for some section (at a finite place, one supported in the open Bruhat
-  cell; Shahidi, Propositions 3.1 and 3.2, pp. 332–333). The two unramified computations (of the
+  cell; Shahidi, Propositions 3.1 and 3.2, pp. 332–333; at an archimedean place Proposition 3.2,
+  like Theorems 4.1 and 5.1, asks that the inducing representation be fine in Shahidi's sense,
+  which `μ_v` is, being unitary: Shahidi, §1.3, p. 301, and the example after Theorem 4.1,
+  p. 344). The two unramified computations (of the
   constant term above and of this integral) and these properties of the local integrals at the
   places of S are proved as part of this target. The
   coefficient is therefore `L^S(s + 1, μ, As)^{−1}` times finitely many local integrals, and the
