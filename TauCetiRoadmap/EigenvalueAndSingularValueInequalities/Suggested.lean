@@ -38,6 +38,10 @@ theorem and perfect elimination orderings for chordal graphs (PerfectAndChordalG
 Sections 1.3 and 1.4). The definition of chordality is a verbatim copy from
 PerfectAndChordalGraphs, Section 1.1. The submultiplicativity of exterior powers in the README's
 2.4 is one line from `exteriorPower.map_comp` and is not stated.
+
+The pinned Tau Ceti already has the definitions `IsWeaklyLogMajorizedBy` and `eigenvalueModuli`
+and proves twenty-one of the theorems below; the README names each realising declaration at the
+end of the item it realises.
 -/
 
 @[expose] public section
@@ -440,7 +444,7 @@ theorem not_exists_posDef_completion_cycle :
     IsPartiallyPosDef (SimpleGraph.cycleGraph 4) A ∧
       ¬ ∃ B, B.PosDef ∧ IsPatternCompletion (SimpleGraph.cycleGraph 4) A B := sorry
 
-/-! ## Library declarations consumed -/
+/-! The library declarations that the statements above and the README consume. -/
 
 #check @LinearMap.IsSymmetric.eigenvalues
 #check @LinearMap.IsSymmetric.eigenvalues_antitone
@@ -453,7 +457,7 @@ theorem not_exists_posDef_completion_cycle :
 #check @OrthonormalBasis.exteriorPower
 #check @Matrix.PosDef
 #check @SimpleGraph.IsClique
-#check @spectrum.pow_nnnorm_pow_one_div_tendsto_nhds_spectralRadius
+#check @spectrum.pow_nnNorm_pow_one_div_tendsto_nhds_spectralRadius
 #check @exteriorPower.map_comp
 #check @LinearMap.normDet_eq_norm_det
 #check @LinearMap.normDet_eq_prod_singularValues
