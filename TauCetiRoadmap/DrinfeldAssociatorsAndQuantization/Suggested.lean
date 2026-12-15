@@ -48,4 +48,6 @@ structure LieBialgebraData where
   cocycle : ∀ x y, cobracket ⁅x, y⁆ =
     tensorAdjoint k L x (cobracket y) - tensorAdjoint k L y (cobracket x)
 
+end
+
 end TauCetiRoadmap.DrinfeldAssociatorsAndQuantization
