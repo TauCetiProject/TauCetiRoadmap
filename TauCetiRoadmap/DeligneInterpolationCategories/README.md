@@ -8,6 +8,7 @@ TemperleyLieb supplies the diagrammatic and envelope vocabulary; its planar diag
 
 - Diagram constructions work over a commutative ring R with a scalar t. Generic classification uses an algebraically closed field k of characteristic zero.
 - Specialization functors are additive, linear and strong symmetric monoidal. They are allowed to kill nonzero morphisms; faithfulness is asserted only when proved.
+- Universal-property targets are additive, idempotent-complete R-linear symmetric monoidal categories with R-bilinear tensor product. Functors are R-linear and strong symmetric monoidal; the parameter condition is equality with t·id_𝟙, without assuming End(𝟙)=R. Morphisms in the universal-property groupoids are monoidal natural isomorphisms.
 - Composition stacks diagrams and multiplies by t for each connected middle component erased. Tensor product is juxtaposition.
 - Rep(Sp_t) has generator dimension t; its classical specialization is t=2n. Construct it from the Brauer category at parameter −t with symmetry on degrees m,n multiplied by (−1)^(mn). Prove the skew-pairing and dimension comparison. Ordinary symmetry at parameter −t gives a different specification.
 - The completed categories are additive and idempotent-complete. Abelianness is a theorem in the stated generic ranges, not part of their initial definition.
@@ -60,7 +61,7 @@ Source: EGNO §9.12. The additional comparisons and APIs stated here are roadmap
 
 ### 2.1 Symmetric-group interpolation
 
-Prove the equivalence of groupoids between additive linear symmetric monoidal functors out of Rep(S_t), with monoidal natural isomorphisms, and commutative Frobenius algebra objects A with μ∘Δ=id_A and ε∘η=t·id_𝟙 in an idempotent-complete linear symmetric monoidal target. Specify multiplication, unit, comultiplication and counit and every Frobenius and symmetry equation. Partition generators map to these maps. The target morphisms preserve multiplication, unit, comultiplication and counit. Prove that they are isomorphisms, as are monoidal natural transformations from this rigid source, and include the correspondence on transformations.
+Prove the equivalence of groupoids between additive R-linear strong symmetric monoidal functors out of Rep(S_t), with monoidal natural isomorphisms, and commutative Frobenius algebra objects A with μ∘Δ=id_A and ε∘η=t·id_𝟙 in a target satisfying the conventions. Specify multiplication, unit, comultiplication and counit and every Frobenius and symmetry equation. Partition generators map to these maps. The target morphisms preserve multiplication, unit, comultiplication and counit. Prove that they are isomorphisms, as are monoidal natural transformations from this rigid source, and include the correspondence on transformations.
 
 Source: EGNO Theorem 9.12.5. The additional comparisons and APIs stated here are roadmap targets.
 
@@ -68,7 +69,7 @@ Source: EGNO Theorem 9.12.5. The additional comparisons and APIs stated here are
 
 ### 2.2 Linear and form interpolation
 
-Prove that additive symmetric monoidal functors out of Rep(GL_t) correspond to dimension-t dualizable objects. For Rep(O_t) retain a specified symmetric nondegenerate pairing; for Rep(Sp_t) retain a specified skew nondegenerate pairing. Specify the isomorphisms preserving the object, duality and pairing, and prove the equivalence of functor categories.
+For targets satisfying the conventions prove the equivalence of groupoids between additive R-linear strong symmetric monoidal functors out of Rep(GL_t) and dimension-t dualizable objects. For Rep(O_t) retain a specified symmetric nondegenerate pairing; for Rep(Sp_t) retain a specified skew nondegenerate pairing. Specify the isomorphisms preserving the object, duality and pairing, and prove the correspondence on monoidal natural isomorphisms.
 
 Source: EGNO Theorems 9.12.10 and 9.12.13. The additional comparisons and APIs stated here are roadmap targets.
 
@@ -134,6 +135,6 @@ Use ordinary/parity symmetric representations. Construct the Specht modules and 
 
 - Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §9.12, especially Definitions 9.12.4, 9.12.9 and 9.12.12 and Theorems 9.12.5, 9.12.10 and 9.12.13.
 - Deligne, La catégorie des représentations du groupe symétrique S_t, lorsque t n'est pas un entier naturel, 2007.
-- Comes and Ostrik, On blocks of Deligne's category Rep(S_t), 2011.
-- Comes and Wilson, Deligne's category Rep(GL_δ) and representations of general linear supergroups, 2012.
+- Comes and Ostrik, [On blocks of Deligne's category Rep(S_t)](https://arxiv.org/html/0910.5695), Advances in Mathematics 226 (2011), §§2–3 and Corollary 5.23.
+- Comes and Wilson, [Deligne's category Rep(GL_δ) and representations of general linear supergroups](https://arxiv.org/html/1108.0652), Representation Theory 16 (2012), Proposition 3.5.1 and Theorem 4.6.2, with §§5–8 for specializations.
 - Deligne, Catégories tensorielles, 2002, for the growth comparison.
