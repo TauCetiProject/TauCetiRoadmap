@@ -868,7 +868,8 @@ with `P(n, x) ↔ ∃ y ∈ Δ¹₁(x), R(n, x, y)`; conversely every set of thi
 - If `P(n, x)`, the jump hierarchy exists and is `Δ¹₁(x)` by the first bullet. If `L_{n,x}` is
   ill-founded and `y` is a jump hierarchy on it, a descending sequence `a₀ > a₁ > ⋯` gives
   `X_i = y[a_i]` with `x ≤_T X_i` and `X_{i+1}′ ≤_T X_i`; by Lemma VI.2 `X₀` computes every
-  `HYP(x)` set, and `y′ ≤_T X₀ ≤_T y` shows that `y` is not `Δ¹₁(x)`.
+  `HYP(x)` set. If `y` were `Δ¹₁(x)`, then `y′` would be `HYP(x)` too, so `y′ ≤_T X₀ ≤_T y`,
+  which is impossible. So `y` is not `Δ¹₁(x)`.
 - For the converse, `∃ y ∈ Δ¹₁(x), R(n, x, y)` says that some `a ∈ O^x` and some program `c`
   give a total `y = Φ_c^{H^x_a}` with `R(n, x, y)`, which is `Π¹₁` by §§2.1 and 3.1, relativized.
 
