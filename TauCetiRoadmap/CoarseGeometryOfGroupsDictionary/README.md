@@ -645,9 +645,9 @@ API, proved here:
 
 Cited, not proved here: a quasiconvex subgroup of a hyperbolic group is hyperbolic (DK18, Remark
 11.128 with Theorem 11.50, through the quasi-isometric embedding above). In a hyperbolic group,
-quasiconvexity does not depend on `P`. DK18 does not state this; it is the standard consequence of
-the Morse lemma (DK18, Theorem 11.40), applied as in the proof of DK18, Theorem 11.49 to the
-identity of `G`, which is a quasi-isometry from `d_P` to `d_Q` (1.4).
+quasiconvexity does not depend on the finite generating family `P`. DK18 does not state this; it is
+the standard consequence of the Morse lemma (DK18, Theorem 11.40), applied as in the proof of DK18,
+Theorem 11.49 to the identity of `G`, which is a quasi-isometry from `d_P` to `d_Q` (1.4).
 
 **Checks.**
 
@@ -677,9 +677,9 @@ hyperbolic spaces (DK18, Theorem 11.104, cited in 3.2). *Needs:* 3.2, 4.1, 1.4.
 Cited, not proved here: for two such generating sets, the identity of `G` extends to a
 `G`-equivariant homeomorphism of boundaries (DK18, Theorem 11.108 and §11.15). For a nonelementary
 hyperbolic group, the action on the boundary is a uniform convergence action (DK18, Definition
-11.131 and Corollary 11.133). Uniform is meant in DK18's sense: the quotient of the space of
-distinct triples by `G` is compact. BV25's "uniform", recorded in 5.4, means that every point is
-conical.
+11.131 and Theorem 11.132, applied to the geometric action of `G` on a Cayley graph). Uniform is
+meant in DK18's sense: the quotient of the space of distinct triples by `G` is compact. BV25's
+"uniform", recorded in 5.4, means that every point is conical.
 
 **Checks.**
 
