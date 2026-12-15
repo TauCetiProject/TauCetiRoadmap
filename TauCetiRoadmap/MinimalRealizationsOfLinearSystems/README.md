@@ -23,26 +23,29 @@ The headline theorems are these.
   sequence, and with the first block column of `R` and the first block row of `O` it is a
   controllable and observable realization.
 - *Minimal realizations.* A realization has the least dimension if and only if it is
-  controllable and observable, and two controllable and observable realizations of the same
-  sequence on the same state space `Fin r` are related by exactly one invertible change of
-  coordinates `T` (`T A₁ = A₂ T`, `T B₁ = B₂`, `C₁ = C₂ T`).
+  controllable and observable, and a controllable and observable realization is related to every
+  realization of the same sequence on the same state space `Fin r` by exactly one invertible
+  change of coordinates `T` (`T A₁ = A₂ T`, `T B₁ = B₂`, `C₁ = C₂ T`). The uniqueness is a
+  consequence of the Tau Ceti library.
 - *Kronecker's theorem.* A scalar sequence whose generating series is `P/Q` with `P ≠ 0`, `P`
   and `Q` coprime and `Q(0) ≠ 0` has McMillan degree `max(deg Q, deg P + 1)`, and its Hankel
   matrices of every size `N` at least that degree have exactly that rank.
 
-Layer 3 also proves that sequences with realizations of dimensions `n₁` and `n₂` agree as soon as
-their first `n₁ + n₂` terms do, the partial realization theorem (data `D₀, …, D_{2n−1}` whose
+Layer 3 also proves the partial realization theorem (data `D₀, …, D_{2n−1}` whose
 Hankel matrices `H_{n,n}`, `H_{n+1,n}`, `H_{n,n+1}` all have rank `n` begin exactly one sequence
 with a realization of dimension `n`), and, with one input or one output, that the least order of
 a recursion is the McMillan degree, attained by exactly one recursion, the one given by the
-characteristic polynomial of every realization of that dimension.
+characteristic polynomial of every realization of that dimension. That sequences with realizations
+of dimensions `n₁` and `n₂` agree as soon as their first `n₁ + n₂` terms do is recorded there as
+a consequence of the Tau Ceti library.
 
-The roadmap builds on LinearSystemsAndControl, whose controllability and observability it uses
-and copies, and whose Kalman decomposition and duality enter the proof that the Hankel rank is
-the McMillan degree. Layer 1 defines realizations, block Hankel matrices and recursions and
+The roadmap uses the controllability and observability of the Tau Ceti library, with its Kalman
+rank condition, its invariance under changes of coordinates and its duality, and it builds on
+LinearSystemsAndControl, whose Kalman decomposition enters the proof that the Hankel rank is the
+McMillan degree. Layer 1 defines realizations, block Hankel matrices and recursions and
 proves realizability; Layer 2 proves the rank theorem, Ho's construction and the characterization
-and uniqueness of minimal realizations; Layer 3 treats finite data, minimal recursions and
-Kronecker's theorem.
+of minimal realizations, and records their uniqueness; Layer 3 treats finite data, minimal
+recursions and Kronecker's theorem.
 
 ## Conventions
 
@@ -66,16 +69,20 @@ Kronecker's theorem.
   one polynomial `Q` with `Q.coeff 0 ≠ 0` makes every entry series times `Q` a polynomial. With
   `X` standing for `s⁻¹`, Sontag's generating series `∑_{i ≥ 1} A_i s^{−i}` (Section 6.7) is `X`
   times ours, so the two notions of rationality agree.
-- The reachable subspace, `IsControllable`, the unobservable subspace and `IsObservable` are
-  those of LinearSystemsAndControl (Sections 1.1 and 2.1 there), copied verbatim.
+- The reachable subspace, controllability, the unobservable subspace and observability are Tau
+  Ceti's `Matrix.reachableSubspace`, `Matrix.IsControllable`
+  (`TauCeti/LinearAlgebra/Matrix/Control/Reachable.lean`), `Matrix.unobservableSubspace` and
+  `Matrix.IsObservable` (`TauCeti/LinearAlgebra/Matrix/Control/Observability.lean`): `(A, B)` is
+  controllable when the columns of the matrices `A ^ k * B` span `n → K`, and `(A, C)` is
+  observable when `C * A ^ k * x = 0` for every `k` forces `x = 0`. They are the definitions of
+  LinearSystemsAndControl 1.1 and 2.1.
 
 ## Layer 1: realizations, Hankel matrices, recursions
 
 ### 1.1 Definitions
 
-`reachableSubspace`, `IsControllable`, `unobservableSubspace` and `IsObservable` (copied verbatim
-from LinearSystemsAndControl 1.1 and 2.1); `IsRealization M A B C`; `realizationDims M`;
-`blockHankel M s t`; `IsRecursion M d α`; all as in the Conventions.
+`IsRealization M A B C`; `realizationDims M`; `blockHankel M s t`; `IsRecursion M d α`; all as
+in the Conventions.
 
 The factorization behind everything below: if `(A, B, C)` realizes `M`, then
 `blockHankel M s t = O_s R_t`, where `O_s` stacks `C, C A, …, C A^{s−1}` and `R_t` places
@@ -105,9 +112,8 @@ moves block `i + 1` up, and for the last block the recursion gives
 `∑ j, α j • M (k + j) = M (k + d)`. With `i = 0` this is `C A^k B = M k`. The controllability form
 is the observability form of the transposed sequence `k ↦ (M k)ᵀ`, which satisfies the same
 recursion, transposed: `(Aᵀ, Cᵀ, Bᵀ)` with state type `Fin d × m` realizes `M`, and it is
-controllable by LinearSystemsAndControl 2.2
-(`LinearSystemsAndControl.isObservable_iff_isControllable_transpose`, applied to the observable pair
-and rewritten with `transpose_transpose`).
+controllable by Tau Ceti's duality `Matrix.isObservable_iff_isControllable_transpose`, applied to
+the observable pair.
 
 **Checks.**
 - For `d = 0` both state types are empty and `M = 0`; the empty triple realizes `M` and is
@@ -116,8 +122,8 @@ and rewritten with `transpose_transpose`).
   `m = 1`) and `α = (−2, 3)` from `charpoly A₀ = X² − 3X + 2`, the controllability form of
   dimension `2` reproduces `M 0, …, M 11` exactly, and its matrix `[B, A B]` is `I₂`.
 
-*Needs:* 1.1; LinearSystemsAndControl 2.2; Mathlib `Matrix.transpose_mul`,
-`Matrix.transpose_pow`, `Matrix.transpose_transpose`.
+*Needs:* 1.1; Tau Ceti `Matrix.isObservable_iff_isControllable_transpose`; Mathlib
+`Matrix.transpose_mul`, `Matrix.transpose_pow`.
 
 ### 1.3 Realizability
 
@@ -173,8 +179,8 @@ at most `e`. For `k > e` the coefficient of `X^k` gives `∑_{j ≤ q} Q_j M (k 
 
 ### Dependencies
 
-Layer 1 uses LinearSystemsAndControl 1.1 and 2.1 (definitions, copied) and 2.2, and Mathlib's
-ranks, characteristic polynomials and power series.
+Layer 1 uses Tau Ceti's controllability, observability and duality, and Mathlib's ranks,
+characteristic polynomials and power series. It uses no section of another roadmap.
 
 ## Layer 2: the Hankel rank and Ho's construction
 
@@ -185,22 +191,23 @@ ranks, characteristic polynomials and power series.
 `r ≤ s` and `r ≤ t`. (Sontag, Theorem 27 part 2 with Corollaries 6.5.6 and 6.5.7, pp. 285–286.)
 
 Route. The bound is 1.1. Let `(A, B, C)` on `Fin r` realize `M`. *It is controllable.* Otherwise
-LinearSystemsAndControl 1.6 (`LinearSystemsAndControl.exists_kalmanDecomposition`) gives coordinates
+LinearSystemsAndControl 1.6
+(`TauCetiRoadmap.LinearSystemsAndControl.exists_kalmanDecomposition`) gives coordinates
 `P` in which `P⁻¹ A P = fromBlocks A₁₁ A₁₂ 0 A₂₂` and `P⁻¹ B = fromRows B₁ 0`, with `A₁₁` of size
 `r₁` equal to the dimension of the reachable subspace, so `r₁ < r`
 (`Submodule.eq_top_of_finrank_eq`). Block triangularity gives
 `(P⁻¹ A P)^k (P⁻¹ B) = fromRows (A₁₁^k B₁) 0`, so with `C P = (C₁, C₂)`, `C A^k B = C₁ A₁₁^k B₁` and
 `(A₁₁, B₁, C₁)` realizes `M` with `r₁ < r` states, against minimality. *It is observable.* Otherwise
-apply the same decomposition to `(Aᵀ, Cᵀ)`, which is not controllable by LinearSystemsAndControl
-2.2; transposing, `M k = ((M k)ᵀ)ᵀ` is realized with fewer than `r` states. *Ranks.* Observability
-gives, by LinearSystemsAndControl 2.2 (`LinearSystemsAndControl.isObservable_iff_injective`), that
-`x ↦ (C A^i x)_{i<r}` is injective, so `O_s` has trivial kernel for `s ≥ r`
-(`Matrix.ker_mulVecLin_eq_bot_iff`); controllability gives, by LinearSystemsAndControl 1.2
-(`LinearSystemsAndControl.isControllable_iff_rank_ctrbMatrix`), that `[B, …, A^{r−1} B]` has rank
-`r`, so `R_t` has rank `r` for `t ≥ r` (its columns contain those of the controllability matrix and
-lie in the `r`-dimensional state space). An injective `O_s` preserves the rank of `R_t`
-(`LinearMap.finrank_range_of_inj` applied to the range of `R_t`, with `Matrix.mulVecLin_mul`), so
-`rank (O_s R_t) = r`.
+apply the same decomposition to `(Aᵀ, Cᵀ)`, which is not controllable by Tau Ceti's
+`Matrix.isObservable_iff_isControllable_transpose`; transposing, `M k = ((M k)ᵀ)ᵀ` is realized
+with fewer than `r` states. *Ranks.* Observability gives, by Tau Ceti's
+`Matrix.isObservable_iff_injective`, that `x ↦ (C A^i x)_{i<r}` is injective, so `O_s` has
+trivial kernel for `s ≥ r` (`Matrix.ker_mulVecLin_eq_bot_iff`); controllability gives, by Tau
+Ceti's Kalman rank condition `Matrix.isControllable_iff_rank_ctrbMatrix`, that
+`[B, …, A^{r−1} B]` has rank `r`, so `R_t` has rank `r` for `t ≥ r` (its columns contain those of
+the controllability matrix and lie in the `r`-dimensional state space). An injective `O_s`
+preserves the rank of `R_t` (`LinearMap.finrank_range_of_inj` applied to the range of `R_t`, with
+`Matrix.mulVecLin_mul`), so `rank (O_s R_t) = r`.
 
 **Checks.**
 - The rank can drop below `r` when `s < r`: `s = 0, 0, 1, 0, 0, …` has `r = 3` (by 3.4, with
@@ -210,10 +217,11 @@ lie in the `r`-dimensional state space). An injective `O_s` preserves the rank o
   more block row and column than the dimension: for all `s, t` up to the dimension plus `2` the
   exact ranks are at most `r` and equal `r` when `s, t ≥ r`.
 
-*Needs:* 1.1; LinearSystemsAndControl 1.2, 1.6, 2.2; Mathlib `Matrix.fromBlocks`,
-`Matrix.fromRows`, `Submodule.eq_top_of_finrank_eq`, `Matrix.ker_mulVecLin_eq_bot_iff`,
-`Matrix.mulVecLin_mul`, `LinearMap.finrank_range_of_inj`, `Matrix.rank_eq_finrank_range_toLin`,
-`Matrix.rank_mul_le_left`, `Matrix.rank_le_card_width`.
+*Needs:* 1.1; LinearSystemsAndControl 1.6; Tau Ceti `Matrix.isControllable_iff_rank_ctrbMatrix`,
+`Matrix.isObservable_iff_isControllable_transpose`, `Matrix.isObservable_iff_injective`; Mathlib
+`Matrix.fromBlocks`, `Matrix.fromRows`, `Submodule.eq_top_of_finrank_eq`,
+`Matrix.ker_mulVecLin_eq_bot_iff`, `Matrix.mulVecLin_mul`, `LinearMap.finrank_range_of_inj`,
+`Matrix.rank_eq_finrank_range_toLin`, `Matrix.rank_mul_le_left`, `Matrix.rank_le_card_width`.
 
 ### 2.2 Ho's construction
 
@@ -231,18 +239,19 @@ Route. *Proved here.* `realizationDims M` contains `Fintype.card n` (renumber th
 `(A*, B*, C*)` on `Fin r'` a realization. By 2.1, `r = r'`, since
 `r' ≤ Fintype.card n ≤ N`. By 1.1, `H = blockHankel M N N` factors as `O*_N R*_N` through `Fin r`,
 where `O*_N` stacks the `N` block rows `C* A*^i` and `R*_N` places the `N` blocks `A*^i B*` side by
-side. A product of rank `r` through `r` inner columns has both factors of rank `r`
-(`Matrix.rank_mul_le_left`, `Matrix.rank_mul_le_right`, `Matrix.rank_le_card_width`): so `O` and
-`O*_N` are injective (`Matrix.ker_mulVecLin_eq_bot_iff`), `R` and `R*_N` map onto `Fin r → K`, and
-both `O` and `O*_N` have range equal to the range of `H`. So `O = O*_N T` for a unique `T`,
-invertible because `O` is injective; then
-`O*_N R*_N = O*_N T R` gives `R*_N = T R`. By 1.1,
+side. Both factorizations of `H` pass through `Fin r`, whose cardinality is the rank of `H`, so
+Tau Ceti's `Matrix.exists_unit_eq_mul_of_rank_factorization` gives a unit `T` with `O = O*_N T`
+and `R = T⁻¹ R*_N`, that is `R*_N = T R`. A product of rank `r` through `r` inner columns has
+both factors of rank `r` (`Matrix.rank_mul_le_left`, `Matrix.rank_mul_le_right`,
+`Matrix.rank_le_card_width`), so `O` is injective (`Matrix.ker_mulVecLin_eq_bot_iff`) and `R` maps
+onto `Fin r → K`. By 1.1,
 `blockHankel (fun k => M (k + 1)) N N = O*_N A* R*_N = O (T⁻¹ A* T) R`, so `A = T⁻¹ A* T` is a
 solution; any two solutions agree because `O` is injective and `R` maps onto `Fin r → K`. The first
 block column of `R = T⁻¹ R*_N` is `T⁻¹ B*`, the first block row of `O` is `C* T`, so `(A, B, C)` is
-similar to `(A*, B*, C*)` and realizes `M`. Controllability transfers by LinearSystemsAndControl 1.4
-(`LinearSystemsAndControl.isControllable_units_conj_iff` with `G = 1`, `F = 0`), and observability
-by 2.2 there and 1.4 applied to the transposed pair.
+similar to `(A*, B*, C*)` and realizes `M`. Controllability transfers by Tau Ceti's
+`Matrix.isControllable_units_conj_iff` (with `G = 1`, `F = 0`), and observability by
+`Matrix.isObservable_iff_isControllable_transpose` and the same invariance applied to the
+transposed pair.
 
 **Checks.**
 - The hypothesis `Fintype.card n ≤ N` is needed: `s = 0, 1, 0, 0, …` is realized on two states
@@ -257,8 +266,9 @@ by 2.2 there and 1.4 applied to the transposed pair.
   and `(A, B, C)` reproduces the first `2 n + 6` terms exactly and is controllable and observable,
   in all `381` instances with `r > 0`; when `r = 0` the sequence is zero.
 
-*Needs:* 1.1, 2.1; LinearSystemsAndControl 1.4, 2.2; Mathlib `Fintype.equivFin`, `Matrix.reindex`,
-`Nat.sInf_mem`, `Matrix.rank_mul_le_left`,
+*Needs:* 1.1, 2.1; Tau Ceti `Matrix.exists_unit_eq_mul_of_rank_factorization`,
+`Matrix.isControllable_units_conj_iff`, `Matrix.isObservable_iff_isControllable_transpose`; Mathlib
+`Fintype.equivFin`, `Matrix.reindex`, `Nat.sInf_mem`, `Matrix.rank_mul_le_left`,
 `Matrix.rank_mul_le_right`, `Matrix.rank_le_card_width`, `Matrix.ker_mulVecLin_eq_bot_iff`.
 
 ### 2.3 Minimal realizations: controllability, observability and uniqueness
@@ -268,11 +278,15 @@ by 2.2 there and 1.4 applied to the transposed pair.
 observable.
 
 `existsUnique_similarity`: if `(A₁, B₁, C₁)` and `(A₂, B₂, C₂)` on `Fin r` both realize `M`
-and both are controllable and observable, then exactly one `T : Matrix (Fin r) (Fin r) K` has
-`IsUnit T.det` and satisfies `T * A₁ = A₂ * T`, `T * B₁ = B₂` and `C₁ = C₂ * T`. Two controllable
-and observable realizations of `M` have the same dimension, since by the first theorem both
-dimensions are the least element of `realizationDims M` (`IsLeast.unique`); so the second theorem
-covers every pair of realizations with state types `Fin r₁` and `Fin r₂`.
+and `(A₁, B₁, C₁)` is controllable and observable, then exactly one
+`T : Matrix (Fin r) (Fin r) K` has `IsUnit T.det` and satisfies `T * A₁ = A₂ * T`,
+`T * B₁ = B₂` and `C₁ = C₂ * T`. Nothing is assumed of the second triple: it has the same
+dimension `r`, which is least by the first theorem, so it is controllable and observable as well.
+Two controllable and observable realizations of `M` have the same dimension, since by the first
+theorem both dimensions are the least element of `realizationDims M` (`IsLeast.unique`); so the
+second theorem covers every pair of controllable and observable realizations with state types
+`Fin r₁` and `Fin r₂`. The second theorem is a consequence of Tau Ceti and not a target; proved
+in `Suggested.lean`.
 
 (Sontag, Theorem 27 parts 2 and 3, p. 286, and Remark 6.5.10, p. 287, for the uniqueness of `T`.
 Part 1 of Theorem 27, Corollary 6.5.4, p. 284, says that a realizable sequence has a
@@ -280,11 +294,11 @@ controllable and observable realization; here that is 2.2.)
 
 Order of the arguments: the direction "least ⇒ controllable and observable" rests on 2.1, which
 proves its own minimality step through the Kalman decomposition and does not use this section;
-the converse uses only 1.1; the second theorem uses the facts established in the converse.
+the converse uses only 1.1; the proof of the second theorem uses neither.
 
 Route. Notation: for a triple on `Fin r`, `O_r` stacks `C, C A, …, C A^{r−1}` and `R_r` places
 `B, A B, …, A^{r−1} B` side by side, as in 1.1, so that `blockHankel M r r = O_r R_r`. The
-controllability matrix `LinearSystemsAndControl.ctrbMatrix A B` has the same columns as `R_r`,
+controllability matrix `Matrix.ctrbMatrix A B` of Tau Ceti has the same columns as `R_r`,
 indexed by `Fin (Fintype.card (Fin r)) × m` instead of `Fin r × m` (`Fintype.card_fin`), so the
 two have the same rank (`Matrix.rank_submatrix_le` in both directions). Since
 `(C A^i)ᵀ = (Aᵀ)^i Cᵀ` (`Matrix.transpose_mul`, `Matrix.transpose_pow`), the same holds for
@@ -294,49 +308,45 @@ two have the same rank (`Matrix.rank_submatrix_le` in both directions). Since
 `rank R_r` and at most `rank O_r` (`Matrix.rank_mul_le_right`, `Matrix.rank_mul_le_left`), and
 `R_r` has `r` rows, `O_r` has `r` columns (`Matrix.rank_le_card_height`,
 `Matrix.rank_le_card_width`). So `ctrbMatrix A B` has rank `r = Fintype.card (Fin r)` and `(A, B)`
-is controllable by LinearSystemsAndControl 1.2
-(`LinearSystemsAndControl.isControllable_iff_rank_ctrbMatrix`). Likewise
+is controllable by Tau Ceti's `Matrix.isControllable_iff_rank_ctrbMatrix`. Likewise
 `ctrbMatrix Aᵀ Cᵀ` has rank `r` (`Matrix.rank_transpose`), so `(Aᵀ, Cᵀ)` is controllable and
-`(A, C)` is observable by LinearSystemsAndControl 2.2
-(`LinearSystemsAndControl.isObservable_iff_isControllable_transpose`).
+`(A, C)` is observable by Tau Ceti's `Matrix.isObservable_iff_isControllable_transpose`.
 
-*First theorem, ⇐.* By LinearSystemsAndControl 1.2, `R_r` has rank `r`, the dimension of
-`Fin r → K`, so `R_r.mulVecLin` is onto (`Submodule.eq_top_of_finrank_eq`, `LinearMap.range_eq_top`;
-`Matrix.rank` is the dimension of the range of `mulVecLin`). By LinearSystemsAndControl 2.2
-(`LinearSystemsAndControl.isObservable_iff_injective`) the map `x ↦ (C A^i x)_{i<r}` is injective;
-it is `O_r.mulVecLin` after identifying `Fin (Fintype.card (Fin r)) → p → K` with `Fin r × p → K`,
-so `O_r.mulVecLin` is injective. Hence the range of `(O_r R_r).mulVecLin` is the range of
+*First theorem, ⇐.* By `Matrix.isControllable_iff_rank_ctrbMatrix`, `R_r` has rank `r`, the
+dimension of `Fin r → K`, so `R_r.mulVecLin` is onto (`Submodule.eq_top_of_finrank_eq`,
+`LinearMap.range_eq_top`; `Matrix.rank` is the dimension of the range of `mulVecLin`). By Tau
+Ceti's `Matrix.isObservable_iff_injective` the map `x ↦ (C A^i x)_{i<r}` is injective; it is
+`O_r.mulVecLin` after identifying `Fin (Fintype.card (Fin r)) → p → K` with `Fin r × p → K`, so
+`O_r.mulVecLin` is injective. Hence the range of `(O_r R_r).mulVecLin` is the range of
 `O_r.mulVecLin` (`Matrix.mulVecLin_mul`, `LinearMap.range_comp_of_range_eq_top`), of dimension `r`
 (`LinearMap.finrank_range_of_inj`): `blockHankel M r r` has rank `r`. Every realization of `M` on
 `Fin d` gives `r ≤ d` by the bound of 1.1, and `r ∈ realizationDims M` by hypothesis.
 
-*Second theorem.* Write `O_i`, `R_i` for the matrices of the `i`-th triple. By the ⇐ step, each
-`O_i.mulVecLin` is injective and each `R_i.mulVecLin` is onto. Two cancellations follow:
-`O_i X = O_i Y` forces `X = Y` (column by column), and `X R_i = Y R_i` forces `X = Y`
-(`Matrix.mulVec_mulVec`, then `X v = Y v` for every `v` since `R_i` is onto, and
-`Matrix.ext_of_mulVec_single`). By 1.1, `O₁ R₁ = O₂ R₂ = blockHankel M r r` and
-`O₁ A₁ R₁ = O₂ A₂ R₂ = blockHankel (fun k => M (k + 1)) r r`. As `R₁` and `R₂` are onto, `O₁`, `O₂`
-and `blockHankel M r r` have the same range, so every column of `O₁` is `O₂` applied to a vector,
-and collecting these vectors gives `T` with `O₁ = O₂ T`; symmetrically `O₂ = O₁ S`. Then
-`O₁ = O₁ (S T)` and `O₂ = O₂ (T S)` give `S T = 1` and `T S = 1`, so `IsUnit T.det`
-(`Matrix.isUnit_det_of_left_inverse`). Next `O₂ R₂ = O₂ (T R₁)` gives `R₂ = T R₁`, and
-`O₂ (A₂ R₂) = O₂ (T A₁ R₁)` gives `A₂ T R₁ = T A₁ R₁`, hence `A₂ T = T A₁`. For `r ≥ 1`, the first
-block column of `R₂ = T R₁` is `B₂ = T B₁` and the first block row of `O₁ = O₂ T` is `C₁ = C₂ T`;
-for `r = 0` the three equations are between matrices with no rows or no columns and hold trivially.
-Uniqueness uses only the controllability of `(A₁, B₁)`, not the invertibility of `T'`: if
-`T' A₁ = A₂ T'` and `T' B₁ = B₂`, then `T' A₁^k B₁ = A₂^k B₂` for every `k` by induction, so
-`T' R₁ = R₂ = T R₁` and `T' = T`.
+*Second theorem* (the proof in `Suggested.lean`). Let `O_i` be the transpose of
+`Matrix.ctrbMatrix A_iᵀ C_iᵀ` (block rows `C_i A_i^k`) and `R_i = Matrix.ctrbMatrix A_i B_i`
+(block columns `A_i^l B_i`), for `k, l < r`. The block `(k, l)` of `O_i A_i^j R_i` is
+`M (k + j + l)`, so `O₁ A₁^j R₁ = O₂ A₂^j R₂` for every `j`. By Tau Ceti's duality, Kalman rank
+condition and `Matrix.rank_eq_card_iff_mulVec_injective`, `O₁` and `R₁ᵀ` are injective, so
+`O₁ R₁` has rank `r` (`Matrix.rank_mul_eq_right_of_rank_eq_card`). Tau Ceti's
+`Matrix.exists_unit_eq_mul_of_rank_factorization`, applied to the two factorizations with
+`j = 0`, gives a unit `g` with `O₂ = O₁ g` and `R₂ = g⁻¹ R₁`; take `T = g⁻¹`. With `j = 1`,
+cancelling `O₁` on the left (`Matrix.mul_left_cancel_of_mulVec_injective`) and `R₁` on the right
+(the same lemma, transposed) gives `A₁ = g A₂ T`, that is `T A₁ = A₂ T`. The first block column of
+`R₂ = T R₁` is `B₂ = T B₁`, and the first block row of `O₂ T = O₁` is `C₂ T = C₁`; for `r = 0`
+these are equations between empty matrices. Uniqueness: if `T' A₁ = A₂ T'` and `T' B₁ = B₂`, then
+`T' A₁^k = A₂^k T'`, so `T' R₁ = R₂ = T R₁`, and cancelling `R₁` gives `T' = T`.
 
 **Checks.**
 - The first theorem fails for a triple that is controllable but not observable: with
   `p = m = 1`, `A = [[0, 0], [1, 0]]`, `B = (1, 0)ᵀ`, `C = (1, 0)` the pair `(A, B)` is
   controllable, `(A, C)` is not observable (`C x = C A x = 0` for `x = (0, 1)ᵀ`), and the triple
   realizes `1, 0, 0, …`, which `(0, 1, 1)` on `Fin 1` also realizes, so `2` is not least.
-- Observability is needed for existence in the second theorem: on `Fin 1` with `p = m = 1`,
-  `(1, 1, 0)` and `(0, 1, 0)` are controllable and realize `M = 0`, and `T B₁ = B₂` forces `T = 1`,
-  which fails `T A₁ = A₂ T`. Uniqueness fails without the hypotheses: over `ℚ`, `(0, 0, 0)` on
-  `Fin 1`, neither controllable nor observable, realizes `M = 0`, and every nonzero `1 × 1` matrix
-  `T` satisfies the three equations.
+- Observability of the first triple is needed for existence in the second theorem: on `Fin 1`
+  with `p = m = 1`, `(1, 1, 0)` is controllable but not observable, `(0, 1, 0)` is controllable,
+  both realize `M = 0`, and `T B₁ = B₂` forces `T = 1`, which fails `T A₁ = A₂ T`. Uniqueness
+  fails without the hypotheses on the first triple: over `ℚ`, `(0, 0, 0)` on `Fin 1`, neither
+  controllable nor observable, realizes `M = 0`, and with itself as the second triple every
+  nonzero `1 × 1` matrix `T` satisfies the three equations.
 - With `m` or `p` empty the sequence is `0`, the least dimension is `0`, and a triple on `Fin r` is
   controllable and observable only for `r = 0`; for `r = 0` both theorems hold with the empty
   matrices.
@@ -350,13 +360,15 @@ Uniqueness uses only the controllability of `(A₁, B₁)`, not the invertibilit
   random similar triple, and against the triple of Ho's construction, has exactly one solution,
   and it is invertible (the given similarity in the first case).
 
-*Needs:* 1.1, 2.1; LinearSystemsAndControl 1.2, 2.2; Mathlib `Fintype.card_fin`,
-`Matrix.rank_submatrix_le`, `Matrix.transpose_mul`, `Matrix.transpose_pow`,
-`Matrix.rank_mul_le_left`, `Matrix.rank_mul_le_right`, `Matrix.rank_le_card_height`,
-`Matrix.rank_le_card_width`, `Matrix.rank_transpose`, `Submodule.eq_top_of_finrank_eq`,
-`LinearMap.range_eq_top`, `Matrix.mulVecLin_mul`, `LinearMap.range_comp_of_range_eq_top`,
-`LinearMap.finrank_range_of_inj`, `Matrix.mulVec_mulVec`, `Matrix.ext_of_mulVec_single`,
-`Matrix.isUnit_det_of_left_inverse`, `IsLeast.unique`.
+*Needs:* 1.1, 2.1; Tau Ceti `Matrix.ctrbMatrix`, `Matrix.isControllable_iff_rank_ctrbMatrix`,
+`Matrix.isObservable_iff_isControllable_transpose`, `Matrix.isObservable_iff_injective`,
+`Matrix.rank_eq_card_iff_mulVec_injective`, `Matrix.rank_mul_eq_right_of_rank_eq_card`,
+`Matrix.exists_unit_eq_mul_of_rank_factorization`, `Matrix.mul_left_cancel_of_mulVec_injective`;
+Mathlib `Fintype.card_fin`, `Matrix.rank_submatrix_le`, `Matrix.transpose_mul`,
+`Matrix.transpose_pow`, `Matrix.rank_mul_le_left`, `Matrix.rank_mul_le_right`,
+`Matrix.rank_le_card_height`, `Matrix.rank_le_card_width`, `Matrix.rank_transpose`,
+`Submodule.eq_top_of_finrank_eq`, `LinearMap.range_eq_top`, `Matrix.mulVecLin_mul`,
+`LinearMap.range_comp_of_range_eq_top`, `LinearMap.finrank_range_of_inj`, `IsLeast.unique`.
 
 ### Examples
 
@@ -366,8 +378,9 @@ Uniqueness uses only the controllability of `(A₁, B₁)`, not the invertibilit
 
 ### Dependencies
 
-Layer 2 uses Layer 1 and LinearSystemsAndControl 1.2, 1.4, 1.6, 2.2. Within the layer, 2.2 and
-2.3 use 2.1, and 2.1 uses neither.
+Layer 2 uses Layer 1 and Tau Ceti's Kalman rank condition, invariance under changes of
+coordinates and duality; 2.1 also uses LinearSystemsAndControl 1.6. Within the layer, 2.2 and 2.3
+use 2.1, and 2.1 uses neither.
 
 ## Layer 3: finite data, minimal recursions and Kronecker's theorem
 
@@ -375,15 +388,15 @@ Layer 2 uses Layer 1 and LinearSystemsAndControl 1.2, 1.4, 1.6, 2.2. Within the 
 
 `eq_of_forall_lt_add`: if `n₁ ∈ realizationDims M₁`, `n₂ ∈ realizationDims M₂` and
 `M₁ k = M₂ k` for all `k < n₁ + n₂`, then `M₁ = M₂`. (Sontag, Corollaries 6.6.2 and 6.6.3,
-p. 291.)
+p. 291.) This is a consequence of Tau Ceti and not a target: `Suggested.lean` proves it.
 
-Route. The block-diagonal triple `(diag(A₁, A₂), fromRows B₁ B₂, (C₁, −C₂))` on `Fin n₁ ⊕ Fin n₂`
-realizes `M₁ − M₂` (by induction on `k` with `Matrix.fromBlocks_multiply`,
-`fromBlocks A₁ 0 0 A₂ ^ k = fromBlocks (A₁ ^ k) 0 0 (A₂ ^ k)`). Cayley–Hamilton for this
-`(n₁ + n₂)`-state matrix (`Matrix.aeval_self_charpoly`, multiplied by `C A^k` on the left and `B`
-on the right, as in the route of 1.3, i ⇒ iii) gives a recursion of order `n₁ + n₂` for
-`M₁ − M₂`; its first `n₁ + n₂` terms vanish, hence by induction all terms (entrywise,
-`LinearRecurrence.eq_iff_eqOn_range_order` against the zero solution).
+Proof. The block-diagonal triple `(diag(A₁, A₂), fromRows B₁ B₂, (C₁, −C₂))` on
+`Fin n₁ ⊕ Fin n₂` realizes `M₁ − M₂` (`Matrix.fromBlocks_diagonal_pow`,
+`Matrix.fromCols_mul_fromBlocks`, `Matrix.fromCols_mul_fromRows`). For every `v`, the state
+`B v` satisfies `C A^k B v = 0` for `k < n₁ + n₂`, the number of states, so it lies in the
+unobservable subspace by Tau Ceti's `Matrix.unobservableSubspace_eq_iInf_fin_card` (the
+Cayley–Hamilton theorem in the form "the first `n` powers decide"); hence `C A^k B v = 0` for every
+`k` (`Matrix.mem_unobservableSubspace`), and `M₁ k − M₂ k = 0` by `Matrix.ext_of_mulVec_single`.
 
 **Checks.**
 - Sharpness: `A₁ = 1`, `A₂ = 2`, `B = C = 1` (`n₁ = n₂ = 1`) give `1, 1, 1, …` and `1, 2, 4, …`,
@@ -392,9 +405,9 @@ on the right, as in the route of 1.3, i ⇒ iii) gives a recursion of order `n�
   `m, p ∈ {1, 2}`: in the `83` pairs whose first `n₁ + n₂` terms agree, the first `30` terms
   agree.
 
-*Needs:* 1.1; Mathlib `Matrix.fromBlocks`, `Matrix.fromBlocks_multiply`, `Matrix.fromRows`,
-`Matrix.aeval_self_charpoly`, `Matrix.charpoly_monic`, `Matrix.charpoly_natDegree_eq_dim`,
-`LinearRecurrence.eq_iff_eqOn_range_order`.
+*Needs:* 1.1; Tau Ceti `Matrix.unobservableSubspace_eq_iInf_fin_card`,
+`Matrix.mem_unobservableSubspace`; Mathlib `Matrix.fromBlocks_diagonal_pow`,
+`Matrix.fromCols_mul_fromBlocks`, `Matrix.fromCols_mul_fromRows`, `Matrix.ext_of_mulVec_single`.
 
 ### 3.2 Partial realization
 
@@ -424,8 +437,8 @@ so they are equal by 3.1.
   `530` instances satisfying the three rank conditions: the extension by the row relation has all
   block Hankel matrices up to `n + 3` block rows and columns of rank at most `n`.
 
-*Needs:* 1.1, 1.3, 2.1, 3.1; Mathlib `Matrix.rank_eq_finrank_span_row`,
-`Matrix.rank_eq_finrank_span_cols`, `Matrix.rank_submatrix_le`.
+*Needs:* 1.1, 1.3, 2.1, 3.1; Mathlib `Matrix.finrank_span_range_row`,
+`Matrix.finrank_span_range_col`, `Matrix.rank_submatrix_le`.
 
 ### 3.3 Minimal recursions with one input or one output
 
@@ -507,37 +520,49 @@ since `P'` is nonzero with no coefficient from `X^n` on, `n ≥ 1` and
 
 ### Dependencies
 
-Layer 3 uses Layers 1 and 2 and Mathlib's polynomials and power series.
+Layer 3 uses Layers 1 and 2, Tau Ceti's unobservable subspace (3.1), and Mathlib's polynomials
+and power series.
 
 ## Scope and ownership
 
 Owned here: realizations of Markov sequences and their dimensions, block Hankel matrices and
 recursions as objects; realizability (1.3), the controllability and observability forms (1.2), the
 equality of Hankel rank and McMillan degree (2.1), Ho's construction (2.2), the characterization of
-minimal realizations as the controllable and observable ones and their uniqueness up to a unique
-change of coordinates (2.3), determination by finitely many terms (3.1), partial realization (3.2),
-minimal recursions (3.3) and Kronecker's theorem (3.4). LinearSystemsAndControl lists realization
-theory, transfer functions and minimality among the topics it does not treat; this roadmap takes up
-realization theory and minimality, in the Markov-parameter form.
+minimal realizations as the controllable and observable ones (2.3, first theorem), partial
+realization (3.2), minimal recursions (3.3) and Kronecker's
+theorem (3.4). LinearSystemsAndControl lists realization theory, transfer functions and
+minimality among the topics it does not treat; this roadmap takes up realization theory and
+minimality, in the Markov-parameter form.
 
-Stated by LinearSystemsAndControl and used here, not restated: the Kalman rank condition (1.2
-there), invariance under change of coordinates (1.4), the Kalman decomposition (1.6) and
-observability duality (2.2). Its definitions of the reachable subspace, controllability, the
-unobservable subspace and observability are copied verbatim.
+Already in the libraries and used here: Tau Ceti's reachable subspace, controllability,
+unobservable subspace and observability (`Matrix.reachableSubspace`, `Matrix.IsControllable`,
+`Matrix.unobservableSubspace`, `Matrix.IsObservable`), the Kalman rank condition
+(`Matrix.isControllable_iff_rank_ctrbMatrix`), invariance under feedback and changes of
+coordinates (`Matrix.isControllable_units_conj_iff`), duality and the injectivity of the
+observation map (`Matrix.isObservable_iff_isControllable_transpose`,
+`Matrix.isObservable_iff_injective`), and the Cayley–Hamilton reduction of the unobservable
+subspace (`Matrix.unobservableSubspace_eq_iInf_fin_card`), from which 3.1 follows, and the
+comparison of two factorizations through the rank
+(`Matrix.exists_unit_eq_mul_of_rank_factorization`), from which the uniqueness of minimal
+realizations (2.3, second theorem) follows. Both are consequences of Tau Ceti and not targets;
+`Suggested.lean` proves them. Stated by LinearSystemsAndControl and used here, not
+restated: the Kalman decomposition (1.6 there).
 
-Sontag's Theorem 27 is owned here, over an arbitrary field and for arbitrary finite numbers of
-inputs and outputs, as 2.3: minimality is controllability with observability, and controllable
-and observable realizations are unique up to a unique change of coordinates. Its part 1, the
+Sontag's Theorem 27 is stated here, over an arbitrary field and for arbitrary finite numbers of
+inputs and outputs, as 2.3: minimality is controllability with observability (a target), and
+controllable and observable realizations are unique up to a unique change of coordinates (a
+consequence of Tau Ceti). Its part 1, the
 existence of a controllable and observable realization, is 2.2. An outside development proves
 the real case with equally many inputs and outputs of the first theorem of 2.3 and of the
 existence part of the second (see *Prior formalization*).
 
 Not treated here: transfer functions as rational functions of a complex or real variable and
 their poles; the Smith–McMillan form and coprime factorizations; balanced realizations, Hankel
-singular values and balanced truncation; continuous-time Gramians; realization of noisy data and
-subspace identification; Hankel matrices of measures and moment problems
-(HankelFormsAndRealMomentProblems, whose real `hankelSection` is, for `p = m = Unit`, a block
-Hankel matrix of this roadmap after renumbering); the Hankel ranks of hidden Markov models.
+singular values and balanced truncation (ParametricApproximationAndModelReduction §§5.1–5.3);
+continuous-time Gramians; realization of noisy data and subspace identification; Hankel matrices
+of measures and moment problems (HankelFormsAndRealMomentProblems, whose real `hankelSection` is,
+for `p = m = Unit`, a block Hankel matrix of this roadmap after renumbering); the Hankel ranks of
+hidden Markov models (HiddenMarkovIdentifiabilityAndGrowthTransforms §4.1).
 
 **Prior formalization.** Two public Lean repositories prove parts of realization theory in other
 settings, and some collections prove scalar steps of 1.2 and 1.3; none of the repositories
@@ -592,27 +617,27 @@ construction, partial realization, minimal recursions or Kronecker's theorem.
 - `Mathlib/LinearAlgebra/Matrix/Rank.lean`: `Matrix.rank`, `Matrix.rank_mul_le_left`,
   `Matrix.rank_mul_le_right`, `Matrix.rank_le_card_width`, `Matrix.rank_le_card_height`,
   `Matrix.rank_transpose`, `Matrix.rank_submatrix_le`,
-  `Matrix.rank_eq_finrank_range_toLin`, `Matrix.rank_eq_finrank_span_row`,
-  `Matrix.rank_eq_finrank_span_cols`.
+  `Matrix.rank_eq_finrank_range_toLin`, `Matrix.finrank_span_range_row`,
+  `Matrix.finrank_span_range_col`.
 - `Mathlib/LinearAlgebra/Matrix/ToLin.lean`: `Matrix.mulVecLin`, `Matrix.mulVecLin_mul`,
   `Matrix.ker_mulVecLin_eq_bot_iff` (the kernel is trivial iff `M *ᵥ v = 0` forces `v = 0`);
-  `Mathlib/Data/Matrix/Mul.lean`: `Matrix.mulVec_mulVec`, `Matrix.ext_of_mulVec_single`;
+  `Mathlib/Data/Matrix/Mul.lean`: `Matrix.ext_of_mulVec_single`;
   `Mathlib/Algebra/Module/Submodule/Range.lean`: `LinearMap.range_eq_top`,
-  `LinearMap.range_comp_of_range_eq_top`; `Mathlib/Order/Bounds/Basic.lean`: `IsLeast.unique`;
-  `Mathlib/LinearAlgebra/Matrix/NonsingularInverse.lean`: `Matrix.isUnit_det_of_left_inverse`.
+  `LinearMap.range_comp_of_range_eq_top`; `Mathlib/Order/Bounds/Basic.lean`: `IsLeast.unique`.
 - `Mathlib/LinearAlgebra/Dimension/Finrank.lean`: `LinearMap.finrank_range_of_inj` (an injective
   map has range of the dimension of its domain);
   `Mathlib/LinearAlgebra/FiniteDimensional/Basic.lean`: `Submodule.eq_top_of_finrank_eq`.
 - `Mathlib/LinearAlgebra/Matrix/Charpoly/Basic.lean`: `Matrix.aeval_self_charpoly`
   (Cayley–Hamilton); `Mathlib/LinearAlgebra/Matrix/Charpoly/Coeff.lean`: `Matrix.charpoly_monic`,
   `Matrix.charpoly_natDegree_eq_dim`.
-- `Mathlib/Data/Matrix/Block.lean`: `Matrix.fromBlocks`, `Matrix.fromBlocks_multiply`;
-  `Mathlib/Data/Matrix/ColumnRowPartitioned.lean`: `Matrix.fromRows`;
-  `Mathlib/LinearAlgebra/Matrix/Defs.lean`: `Matrix.reindex`, `Matrix.transpose_transpose`;
+- `Mathlib/Data/Matrix/Block.lean`: `Matrix.fromBlocks`, `Matrix.fromBlocks_diagonal_pow`;
+  `Mathlib/Data/Matrix/ColumnRowPartitioned.lean`: `Matrix.fromRows`,
+  `Matrix.fromCols_mul_fromBlocks`, `Matrix.fromCols_mul_fromRows`;
+  `Mathlib/LinearAlgebra/Matrix/Defs.lean`: `Matrix.reindex`;
   `Fintype.equivFin`, `Fintype.card_fin`; `Mathlib/Data/Matrix/Mul.lean`: `Matrix.transpose_mul`;
   `Mathlib/Data/Matrix/Basic.lean`: `Matrix.transpose_pow`.
-- `Mathlib/Algebra/LinearRecurrence.lean`: `LinearRecurrence`, `LinearRecurrence.IsSolution`,
-  `LinearRecurrence.eq_iff_eqOn_range_order`.
+- `Mathlib/Algebra/LinearRecurrence.lean`: `LinearRecurrence`, `LinearRecurrence.IsSolution`
+  (the scalar form of a recursion, in the Conventions).
 - `Mathlib/RingTheory/PowerSeries/Basic.lean`: `PowerSeries.mk`, `PowerSeries.coeff_mul`,
   `Polynomial.coeff_coe`, `Polynomial.coeToPowerSeries.ringHom`;
   `Mathlib/Algebra/Polynomial/Reverse.lean`: `Polynomial.reverse`, `Polynomial.coeff_reverse`,
@@ -622,22 +647,45 @@ construction, partial realization, minimal recursions or Kronecker's theorem.
 
 ### From Tau Ceti
 
-Nothing from the pinned Tau Ceti library is used. Its Hankel operators on the Hardy space
-(`TauCeti/Analysis/Fourier/Hardy/Hankel.lean`) and its positive semidefinite Hankel sequences
-(`TauCeti/Analysis/Matrix/PosSemidef/Basic.lean`) concern other objects.
+- `TauCeti/LinearAlgebra/Matrix/Control/Reachable.lean`: `Matrix.reachableSubspace`,
+  `Matrix.IsControllable` (the reachable subspace is `⊤`), `Matrix.ctrbMatrix` (column `(k, j)` is
+  column `j` of `A ^ k * B` for `k < Fintype.card n`), and
+  `Matrix.isControllable_iff_rank_ctrbMatrix` (over a field, controllable iff `ctrbMatrix A B`
+  has rank `Fintype.card n`), used in 2.1 and 2.3.
+- `TauCeti/LinearAlgebra/Matrix/Control/Observability.lean`: `Matrix.unobservableSubspace`,
+  `Matrix.IsObservable` (the unobservable subspace is `⊥`); `Matrix.mem_unobservableSubspace`;
+  `Matrix.unobservableSubspace_eq_iInf_fin_card` (the kernels of `C * A ^ k` for
+  `k < Fintype.card n` already cut out the unobservable subspace, over any commutative semiring),
+  used in 3.1; `Matrix.isObservable_iff_injective` (over a commutative ring, observable iff
+  `x ↦ (C * A ^ k * x)_{k < Fintype.card n}` is injective) and
+  `Matrix.isObservable_iff_isControllable_transpose` (over a field, `(A, C)` observable iff
+  `(Aᵀ, Cᵀ)` controllable), used in 1.2, 2.1, 2.2 and 2.3.
+- `TauCeti/LinearAlgebra/Matrix/Control/Feedback.lean`: `Matrix.isControllable_units_conj_iff`
+  (over a commutative ring, `(P (A + B F) P⁻¹, P B G)` is controllable iff `(A, B)` is, for units
+  `P`, `G`), used in 2.2.
+- `TauCeti/LinearAlgebra/Matrix/Rank/Factorization.lean`:
+  `Matrix.exists_unit_eq_mul_of_rank_factorization` (over a field, two factorizations `L R` and
+  `L' R'` of a matrix through an index type whose cardinality is its rank have `L' = L g` and
+  `R' = g⁻¹ R` for a unit `g`), used in 2.2 and 2.3.
+- `TauCeti/LinearAlgebra/Matrix/Rank.lean`: `Matrix.rank_eq_card_iff_mulVec_injective` (rank equal
+  to the number of columns iff `mulVec` is injective) and `Matrix.rank_mul_eq_right_of_rank_eq_card`
+  (`rank (A B) = rank B` when `A` has rank the number of its columns), used in 2.3.
+- `TauCeti/LinearAlgebra/Matrix/Range.lean`: `Matrix.mul_left_cancel_of_mulVec_injective`
+  (`L X = L Y` forces `X = Y` when `L.mulVec` is injective), used in 2.3.
+
+Tau Ceti's scalar Hankel matrices `TauCeti.hankelMatrix`
+(`TauCeti/LinearAlgebra/Matrix/Hankel.lean`, square, of a sequence `ℕ → R`) are, for
+`p = m = Unit`, the square block Hankel matrices of this roadmap after renumbering; its Hankel
+operators on the Hardy space (`TauCeti/Analysis/Fourier/Hardy/Hankel/Basic.lean`) and its
+positive semidefinite Hankel sequences (`TauCeti/Analysis/Matrix/PosSemidef/Basic.lean`) concern
+other objects.
 
 ### From TauCetiRoadmap.LinearSystemsAndControl
 
-- 1.1, 2.1: `reachableSubspace`, `IsControllable`, `unobservableSubspace`, `IsObservable`
-  (copied verbatim).
-- 1.2: `LinearSystemsAndControl.isControllable_iff_rank_ctrbMatrix` (controllable iff
-  `ctrbMatrix A B` has rank `Fintype.card n`), used in 2.1 and 2.3.
-- 1.4: `LinearSystemsAndControl.isControllable_units_conj_iff` (invariance under `P (A + B F) P⁻¹`,
-  `P B G` for units `P`, `G`), used in 2.2.
-- 1.6: `LinearSystemsAndControl.exists_kalmanDecomposition` (block upper triangular form with a
-  controllable leading block of size the dimension of the reachable subspace), used in 2.1.
-- 2.2: `LinearSystemsAndControl.isObservable_iff_isControllable_transpose` and
-  `LinearSystemsAndControl.isObservable_iff_injective`, used in 1.2, 2.1, 2.2 and 2.3.
+- 1.6: `TauCetiRoadmap.LinearSystemsAndControl.exists_kalmanDecomposition` (block upper triangular
+  form with a controllable leading block of size the dimension of the reachable subspace), used in
+  2.1. LinearSystemsAndControl defines controllability exactly as Tau Ceti's
+  `Matrix.IsControllable`.
 
 ## References
 
