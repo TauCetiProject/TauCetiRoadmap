@@ -4,6 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.RingTheory.TensorProduct.Basic
 import Mathlib.RingTheory.SimpleModule.Basic
 import Mathlib.Data.ZMod.Basic
+import Mathlib.Data.Nat.Squarefree
 
 /-!
 # Based rings and fusion gradings: representative signatures
