@@ -309,8 +309,9 @@ that go to the classes of the γ_i. For an arbitrary X, a path in Y that starts 
 attachment to the path component of x: on a stretch of the path that avoids the centres of the
 cells, pushing each punctured cell radially onto its boundary gives a path in X, which near a
 centre runs on the image of an attaching loop. So both fundamental groups at x are those of the
-path components of x in X and in Y, and the route runs inside the path component of x in Y, with
-the traces of the two open sets: the deformation retraction keeps each point in its path component.
+path components of x in X and in Y, and the route runs inside the path component of x in the
+thickened space, with the traces of the two open sets: the deformation retraction keeps each point
+in its path component.
 
 Derive the presentation for a wedge of circles. Let S be a type and γ_i, for i ∈ ι, loops at the
 wedge point of the wedge of circles indexed by S, with classes w_i in the free group on S under
