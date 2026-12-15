@@ -415,4 +415,46 @@ theorem uniform_killed_endpoint (h : CenteredFiniteVariance μ)
         survivalConstant μ false * (∫ y, f y ∂chiMeasure 2 1)| ≤ ε := by
   sorry
 
+/-- §4.5. Expected visits of the Doob chain to [0,r], including time zero.
+The lower bound holds eventually for each start, with a common constant. -/
+theorem doob_visits (h : CenteredFiniteVariance μ) (strict : Bool)
+    (κ : Kernel ℝ ℝ) [IsMarkovKernel κ] (hκ : ∀ x, κ x = doobStep μ strict x) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ x : ℝ, 0 ≤ x →
+      let visits := fun r : ℝ ↦ ∑' n : ℕ,
+        markovChainLaw (Measure.dirac x) κ {w | w n ∈ Icc 0 r}
+      (∀ r : ℝ, 0 ≤ r → visits r ≤
+        ENNReal.ofReal (C * (1 + r) ^ 2 * (1 + min x r) / (1 + x))) ∧
+      ∀ᶠ r : ℝ in atTop, ENNReal.ofReal (c * r ^ 2) ≤ visits r := by
+  sorry
+
+/-- §4.5. A finite weighted integral gives a finite expected occupation sum,
+which tends to zero as the start tends to infinity. -/
+theorem doob_occupation (h : CenteredFiniteVariance μ) (strict : Bool)
+    (κ : Kernel ℝ ℝ) [IsMarkovKernel κ] (hκ : ∀ x, κ x = doobStep μ strict x)
+    {f : ℝ → ℝ} (hf : Measurable f) (hn : ∀ y ∈ Ici (0 : ℝ), 0 ≤ f y)
+    (hd : AntitoneOn f (Ici 0))
+    (hi : (∫⁻ y in Ici (0 : ℝ), ENNReal.ofReal (y * f y)) < ∞) :
+    let potential := fun x : ℝ ↦ ∫⁻ w, (∑' n : ℕ, ENNReal.ofReal (f (w n)))
+      ∂markovChainLaw (Measure.dirac x) κ
+    (∀ x : ℝ, 0 ≤ x → potential x < ∞) ∧ Tendsto potential atTop (𝓝 0) := by
+  sorry
+
+/-- §4.5. Integral test for almost sure divergence along the Doob chain. -/
+theorem doob_occupation_test (h : CenteredFiniteVariance μ) (strict : Bool)
+    (κ : Kernel ℝ ℝ) [IsMarkovKernel κ] (hκ : ∀ x, κ x = doobStep μ strict x)
+    {f : ℝ → ℝ} (hf : Measurable f) (hn : ∀ y ∈ Ici (0 : ℝ), 0 ≤ f y)
+    (hd : AntitoneOn f (Ici 0)) {x : ℝ} (hx : 0 ≤ x) :
+    ∀ᵐ w ∂markovChainLaw (Measure.dirac x) κ,
+      (∑' n : ℕ, ENNReal.ofReal (f (w n))) = ∞ ↔
+        (∫⁻ y in Ici (0 : ℝ), ENNReal.ofReal (y * f y)) = ∞ := by
+  sorry
+
+/-- §4.6. Almost surely the Doob chain eventually exceeds every logarithmic curve. -/
+theorem doob_eventually_above_log (h : CenteredFiniteVariance μ) (strict : Bool)
+    (κ : Kernel ℝ ℝ) [IsMarkovKernel κ] (hκ : ∀ x, κ x = doobStep μ strict x)
+    {x : ℝ} (hx : 0 ≤ x) :
+    ∀ᵐ w ∂markovChainLaw (Measure.dirac x) κ, ∀ c : ℝ, 0 < c →
+      ∀ᶠ n : ℕ in atTop, c * Real.log (n : ℝ) < w n := by
+  sorry
+
 end TauCetiRoadmap.RandomWalksConditionedToStayPositive
