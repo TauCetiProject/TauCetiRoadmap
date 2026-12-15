@@ -1,10 +1,14 @@
 module
 
-import Mathlib.Analysis.Fourier.FourierTransform
+import Mathlib.Analysis.Fourier.LpSpace
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
-import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Scale
+import TauCeti.Analysis.Distribution.SchwartzSpace.Gaussian
 import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Trace
+import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
+import TauCeti.MeasureTheory.Function.Lp.Curry
+import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
+import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Kernel.Unitary
 
 /-!
 # Euclidean time-frequency analysis: suggested interfaces
@@ -32,6 +36,11 @@ def ambiguity (f g : H) (z : E × E) : ℂ :=
   ∫ t : E, f (t + (2 : ℝ)⁻¹ • z.1) * conj (g (t - (2 : ℝ)⁻¹ • z.1)) *
     (Real.fourierChar (-inner ℝ t z.2) : ℂ)
 
+/-- §2.2. Reflection acts on classes by the volume-preserving change of variables. -/
+def parity : H ≃ₗᵢ[ℂ] H :=
+  Lp.compMeasurePreservingₗᵢEquiv ℂ (Measure.measurePreserving_neg volume)
+    (Measure.measurePreserving_neg volume) (Filter.Eventually.of_forall neg_neg)
+
 /-- §2.2. Fix the Fourier sign before passing to L² classes. -/
 def wigner (f g : H) (z : E × E) : ℂ :=
   ∫ t : E, f (z.1 + (2 : ℝ)⁻¹ • t) * conj (g (z.1 - (2 : ℝ)⁻¹ • t)) *
@@ -46,7 +55,21 @@ def wignerL2 (f g : H) : K := (memLp_wigner f g).toLp _
 /-- §2.3. The argument order in the symplectic character. -/
 def sigma (z w : E × E) : ℝ := inner ℝ z.2 w.1 - inner ℝ z.1 w.2
 
-def symplecticFourier : K ≃ₗᵢ[ℂ] K := by sorry
+/-- Use the Euclidean product only for those operations that require an inner product. -/
+def phaseEuclidean : K ≃ₗᵢ[ℂ] Lp ℂ 2 (volume : Measure (WithLp 2 (E × E))) :=
+  Lp.compMeasurePreservingₗᵢEquiv ℂ (WithLp.volume_preserving_ofLp E E)
+    (WithLp.volume_preserving_toLp E E) (Filter.Eventually.of_forall fun _ => rfl)
+
+/-- §2.3. Pull back the ordinary transform along (x, ω) ↦ (ω, −x). -/
+def symplecticFourier : K ≃ₗᵢ[ℂ] K :=
+  let neg := Measure.measurePreserving_neg (volume : Measure E)
+  let keep := MeasurePreserving.id (volume : Measure E)
+  let rotate : K ≃ₗᵢ[ℂ] K := Lp.compMeasurePreservingₗᵢEquiv ℂ
+    ((keep.prod neg).comp Measure.measurePreserving_swap)
+    (Measure.measurePreserving_swap.comp (keep.prod neg))
+    (Filter.Eventually.of_forall fun z => by rcases z with ⟨x, y⟩; simp [Prod.map])
+  phaseEuclidean.trans ((Lp.fourierTransformₗᵢ (WithLp 2 (E × E)) ℂ).trans
+    (phaseEuclidean.symm.trans rotate))
 
 theorem coeFn_symplecticFourier (a : K) (ha : Integrable (⇑a)) :
     ⇑(symplecticFourier a) =ᵐ[volume] fun z =>
@@ -67,10 +90,23 @@ theorem inner_weyl (a : K) (k f : H) :
 theorem weyl_wignerL2 (u v : H) :
     weyl (wignerL2 u v) = rankOne ℂ u v := sorry
 
-/-- §3.3. The Hilbert–Schmidt correspondence must realize the same operator. -/
-theorem exists_weyl_unitary :
-    ∃ U : K ≃ₗᵢ[ℂ] SchattenClass ℂ 2 H H,
-      ∀ a : K, (U a).toContinuousLinearMap = weyl a := sorry
+/-- §3.3. Inverse Fourier transform in the second variable on product L². -/
+def inverseFourierSnd : K ≃ₗᵢ[ℂ] K :=
+  let curry := Lp.curryEquiv ℂ ℂ (volume : Measure E) (volume : Measure E)
+    (p := 2) ENNReal.ofNat_ne_top
+  curry.trans (((Lp.fourierTransformₗᵢ E ℂ).symm.compLpₗᵢ 2 volume).trans curry.symm)
+
+/-- §3.3. The geometric step uses midpoint and difference, in that order. -/
+def midpointPullback : K ≃ₗᵢ[ℂ] K := by sorry
+
+theorem coeFn_midpointPullback (a : K) :
+    ⇑(midpointPullback a) =ᵐ[volume] fun z =>
+      a ((2 : ℝ)⁻¹ • (z.1 + z.2), z.1 - z.2) := sorry
+
+def weylUnitary : K ≃ₗᵢ[ℂ] SchattenClass ℂ 2 H H :=
+  inverseFourierSnd.trans (midpointPullback.trans (kernelUnitary ℂ volume volume))
+
+theorem weylUnitary_apply (a : K) : (weylUnitary a).toContinuousLinearMap = weyl a := sorry
 
 /-- §4.6. The counting step includes both endpoints and needs only a summable defect. -/
 theorem transition_count {ι : Type*} (r : ι → ℝ) (hr : ∀ i, r i ∈ Set.Icc (0 : ℝ) 1)
@@ -79,21 +115,19 @@ theorem transition_count {ι : Type*} (r : ι → ℝ) (hr : ∀ i, r i ∈ Set.
     ({i | r i ∈ Set.Icc δ (1 - δ)}.ncard : ℝ) ≤
       (∑' i, r i * (1 - r i)) / (δ * (1 - δ)) := sorry
 
-/-- §5.6. Transport product measure to Euclidean phase space before applying §2.1. -/
-def phaseEuclidean (a : K) : Lp ℂ 2 (volume : Measure (WithLp 2 (E × E))) :=
-  Lp.compMeasurePreserving _ (WithLp.volume_preserving_ofLp E E) a
+/-- §5.1. Normalize the bundled Schwartz Gaussian before passing to L². -/
+def unitGaussian : SchwartzMap E ℂ :=
+  (((2 : ℝ) ^ ((Module.finrank ℝ E : ℝ) / 4) : ℝ) : ℂ) •
+    SchwartzMap.gaussian (b := Real.pi) (by simpa using Real.pi_pos)
 
-/-- The coefficient norm in the Wigner window, using |ambiguity| = |STFT|. -/
-def symbolCoefficient (a : K) (g : H) :=
+/-- §5.6. The coefficient in the unit Wigner window. Its modulus equals the STFT modulus. -/
+def symbolCoefficient (a : K) :=
+  let g : H := (unitGaussian (E := E)).toLp 2 volume
   ambiguity (phaseEuclidean a) (phaseEuclidean (wignerL2 g g))
 
-theorem weyl_trace_of_integrable_ambiguity
-    (a : K) (g : H) (hg : ‖g‖ = 1)
-    (hgauss : ∀ᵐ t ∂(volume : Measure E), g t =
-      ((2 : ℝ) ^ ((Module.finrank ℝ E : ℝ) / 4) * Real.exp (-Real.pi * ‖t‖ ^ 2) : ℝ))
-    (ha : Integrable (⇑a)) (hV : Integrable (symbolCoefficient a g)) :
-    ∃ T : ((traceClass ℂ).operatorGauge H H).Carrier, T.toContinuousLinearMap = weyl a ∧
-      ‖T‖ ≤ (∫ z, ‖symbolCoefficient a g z‖) ∧
+theorem weyl_trace_of_integrable_ambiguity (a : K) (hV : Integrable (symbolCoefficient a)) :
+    Integrable (⇑a) ∧ ∃ T : ((traceClass ℂ).operatorGauge H H).Carrier,
+      T.toContinuousLinearMap = weyl a ∧ ‖T‖ ≤ (∫ z, ‖symbolCoefficient a z‖) ∧
       traceClassTraceCLM ℂ H T = ∫ z, a z := sorry
 
 end
