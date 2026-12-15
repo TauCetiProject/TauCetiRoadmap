@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -1738,6 +1739,72 @@ public theorem same (n : Nat) : n = n := rfl
             self.assertEqual(json.loads(output)["fp_shown"], row, args)
         self.assertEqual(run("--material", "Alpha.C7"),
                          (1, "error: Alpha.C7 is not an item's key: it is an alias of Alpha.1.1\n"))
+
+    def test_section_material_of_a_key_a_graph_and_a_root_both_give(self) -> None:
+        # `### A1` is in the stated graph; the bold label `Aα1`, which no section cites, is not, and a goal that
+        # names it as a root lists it as `A1` too, with its own fingerprint. The key then names two sections and
+        # is refused: whether the goal names the label by its id or by an alias, for an archived roadmap as for
+        # an active one, and when a citation brings the label into the stated graph beside an archived roadmap's
+        # own closure. A root no goal names publishes nothing, so an id that is only written as the key (the
+        # reader takes `(§3.4):` for an id `§3.4`) leaves the graph's section its key until a goal names it.
+        mixed = ("# Roadmap: alpha\n\n### A1 Existing\n\n*Needs:* none.\n\n### 1.2 Labels\n\n"
+                 "**Aα1. Selected bound (Z9).** This is a different statement.\n\n*Needs:* none.\n\n"
+                 "### 3.4 Head\n\n*Needs:* none.\n\n- CL3 (§3.4): a pointer back to the heading.\n\n"
+                 "## Layer 2: later\n\n### 2.1 Last\n\n*Needs:* none.\n")
+        root = self.tree("material-mixed", {
+            "Alpha": mixed, "Aliased": mixed, "Unpicked": mixed, "Signed": mixed,
+            "Citer": "# Roadmap: citer\n\n### 1.1 Uses\n\n*Needs:* Cited §Aα1.\n"}, {
+            "Old": mixed, "Cited": mixed, "Plain": "# Roadmap: plain\n\n### 1.1 One\n\n### 1.2 Two\n"}, goals={
+            "Picked": goal(("Alpha", ["Aα1"]), assignable=True), "ByAlias": goal(("Aliased", ["Z9"])),
+            "Whole": goal(("Unpicked", None)), "Named": goal(("Unpicked", ["A1", "3.4"])),
+            "Sign": goal(("Signed", ["§3.4"])), "OldPicked": goal(("Old", ["Aα1"])), "Citing": goal(("Citer", None))})
+        tree = gg.GoalTree(root)
+        rows = {}
+        for stem in ("Picked", "ByAlias", "Whole", "Named", "Sign", "OldPicked", "Citing"):
+            rows.update(self.items(self.generate(root, stem)))
+        self.assertEqual({k: rows[k]["area"] for k in ("Alpha.A1", "Aliased.A1", "Signed.3.4", "Old.A1", "Cited.A1")},
+                         {"Alpha.A1": "Alpha", "Aliased.A1": "Aliased", "Signed.3.4": "Signed",
+                          "Old.A1": "Completed/Old", "Cited.A1": "Completed/Cited"})
+        for key, line, other in (("Alpha.A1", 3, 9), ("Aliased.A1", 3, 9), ("Signed.3.4", 13, 17), ("Old.A1", 3, 9),
+                                 ("Cited.A1", 3, 9)):
+            rm = tree.roadmap(key.split(".")[0])
+            graph = gg.stated_graph(tree) if not rm.completed else gg.Closure(tree, [(rm, None)])
+            self.assertEqual(next(u.line for u, s in graph.slug.items() if s == key), line, key)
+            with self.assertRaises(gg.GoalError) as cm:
+                gg.find_item(tree, key)
+            self.assertEqual(str(cm.exception), f"{key} is ambiguous: it names {rm.rel}/README.md:{line} and "
+                                                 f"{rm.rel}/README.md:{other}")
+        # what the old lookup exported for `Alpha.A1`, the heading, is not what the goal's list gives that key
+        self.assertNotEqual(rows["Alpha.A1"]["fp"], rows["Unpicked.A1"]["fp"])
+        # no goal names the label or `§3.4` in `Unpicked`: the heading keeps its key, a root naming it adds nothing
+        for key, line in (("Unpicked.A1", 3), ("Unpicked.3.4", 13), ("Unpicked.2.1", 21)):
+            data = gg.section_material(tree, *gg.find_item(tree, key), None)
+            self.assertEqual((data["key"], data["line"], data["fp_shown"]), (key, line, rows[key]["fp"]))
+        # the alias and the layer that stands for its sections stay refused
+        for key, message in (("Unpicked.Z9", "Unpicked.Z9: TauCetiRoadmap/Unpicked/README.md:9 is not an item the "
+                                             "generator publishes"),
+                             ("Unpicked.Layer2", "Unpicked.Layer2: TauCetiRoadmap/Unpicked/README.md:19 is not an item "
+                                                 "the generator publishes")):
+            with self.assertRaises(gg.GoalError) as cm:
+                gg.find_item(tree, key)
+            self.assertEqual(str(cm.exception), message)
+        # an archived roadmap's own closure settles a key without the stated graph when no id written as the key
+        # names a unit outside the roadmap's structure
+        with mock.patch.object(gg, "stated_graph", side_effect=AssertionError("the stated graph was read")):
+            self.assertEqual(gg.find_item(tree, "Plain.1.2")[1].line, 5)
+            self.assertEqual(gg.find_item(tree, "Old.2.1")[1].line, 21)
+        # the command reads the goal files of the commit it reads
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        run = self.command(root)
+        for args in ((), ("--at", "HEAD"), ("--worktree",)):
+            self.assertEqual(run("--material", "Alpha.A1", *args),
+                             (1, "error: Alpha.A1 is ambiguous: it names TauCetiRoadmap/Alpha/README.md:3 and "
+                                 "TauCetiRoadmap/Alpha/README.md:9\n"), args)
+            code, output = run("--material", "Unpicked.A1", *args)
+            self.assertEqual((code, json.loads(output)["fp_shown"]), (0, rows["Unpicked.A1"]["fp"]), args)
 
     def test_section_material_of_this_repository(self) -> None:
         # every unit of every tenth roadmap of this checkout: the JSON alone gives the fingerprint

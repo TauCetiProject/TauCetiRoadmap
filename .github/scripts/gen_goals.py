@@ -751,14 +751,34 @@ def graph_json(tree: GoalTree, graph: Closure) -> dict:
 MATERIAL_SCHEMA = "tauceti-section-material/v1"
 
 
+def goal_roots(tree: GoalTree, rm: Roadmap) -> list[str]:
+    """The ids that the goal files of the checkout name as roots of `rm` (a `[[root]]`'s `sections`), in
+    file order; a goal file that does not load, or a root whose roadmap does not resolve, names none."""
+    out = []
+    for path in goal_paths(tree.root):
+        try:
+            config = load_goal(path)
+        except GoalError:
+            continue
+        for r in config["root"]:
+            try:
+                if r.get("sections") and tree.roadmap(r["roadmap"]) is rm:
+                    out += r["sections"]
+            except GoalError:
+                continue
+    return out
+
+
 def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
-    """The closure in which the item whose slug is `key` is named, and its unit: the stated graph, or for a
-    unit of an archived roadmap the closure of that roadmap, or else the closure of the one root that a
-    goal's `sections` would name it by (`Closure.section`), when that root's own slug is `key`: an item of
-    a numbered list or a bold label that no section cites is in neither of the first two, and a goal
-    that names it as a root publishes it. The root is looked for under every id of the README that is
-    written as `key`, since a slug need not be the id it was made from. A key that names no item, or
-    several, is a `GoalError`."""
+    """The closure in which the item whose slug is `key` is named, and its unit. Each unit that a list may
+    give the key is looked for, and a key that names none, or two, is a `GoalError`: the unit the stated
+    graph names (as a goal rooted at whole roadmaps, or citing the unit, lists it); for an archived roadmap,
+    the unit that roadmap's closure names (as a goal rooted at it lists it); and the unit that a goal's root
+    names (`Closure.section`) when its own slug as a root is `key`, since an item of a numbered list or a
+    bold label that no section cites is in neither graph. When a graph names the key, those roots are the
+    ones the goal files name: an id of the README that is only written as the key publishes nothing until
+    a goal names it. When none does, they are every id written as the key, since only a root can then
+    give a unit the key and a slug need not be the id it was made from."""
     rid, _dot, rest = key.partition(".")
     rms = [rm for rm, i in tree.id_of.items() if i == rid]
     if len(rms) != 1 or not rest:
@@ -766,28 +786,44 @@ def find_item(tree: GoalTree, key: str) -> tuple[Closure, Unit]:
                                       f"the id {rid!r} names {' and '.join(rm.rel for rm in rms)}"
                                       if rest else "a key is the roadmap's id and the item's id, `Area.1.1`"))
     rm = rms[0]
-    graphs = ([lambda: Closure(tree, [(rm, None)])] if rm.completed else []) + [lambda: stated_graph(tree)]
+    # The ids written as the key: its own, and every id of the README that is (`gen_umbrella.make_slug`
+    # writes `A1:foo` as `A1-foo` and `Aα1` as `A1`).
+    written = [("section", rest)] + sorted((kind, i) for kind, i in rm.cited_ids()
+                                           if gu.make_slug(rid, kind, i) == key)
+    named: dict[int, tuple[Closure, Unit]] = {}     # by line, each unit a list may give the key
     seen = []
-    for make in graphs:
+
+    def search(make) -> None:
         try:
             graph = make()
         except GoalError as e:
             twice = f"two items would be named {key}: "
             raise GoalError(f"{key} is ambiguous: it names {str(e)[len(twice):]}" if str(e).startswith(twice)
                             else f"{key}: {e}") from None
-        by_slug = {s: u for u, s in graph.slug.items()}
-        if key in by_slug:
-            return graph, by_slug[key]
         seen.append(graph)
-    # The ids a root may name the item by: the key's own, and every id of the README that is written as the
-    # key (`gen_umbrella.make_slug` writes `A1:foo` as `A1-foo` and `Aα1` as `A1`). Only the root itself
-    # counts, under its own slug: an alias names it by another key, and a layer that has sections stands
-    # for them.
-    idents = [rest] + sorted(f"Layer {i}" if kind == "layer" else i for kind, i in rm.cited_ids()
-                             if gu.make_slug(rid, kind, i) == key)
-    named: dict[int, tuple[Closure, Unit]] = {}
-    for ident in dict.fromkeys(idents):
+        for u, s in graph.slug.items():
+            if s == key:
+                named.setdefault(u.line, (graph, u))
+
+    if rm.completed:
+        search(lambda: Closure(tree, [(rm, None)]))
+    # The stated graph names every unit of an active roadmap's structure; of an archived one, what a citation
+    # names. An archived roadmap's own closure has all of its structure, so the stated graph can add a unit
+    # under the key only if an id written as the key names a unit outside it (a citation of `**Aα1.**`
+    # beside `### A1`); it is read only then, as it takes most of the time.
+    if not rm.completed or not named or any(
+            r is not None and not r[0].structural
+            for kind, i in written for r in (tree.resolve(rm, kind, i), tree.resolve(rm, kind, i, bare=True))):
+        search(lambda: stated_graph(tree))
+    # A root counts only for itself, under its own slug: an alias names it by another key, and a layer that has
+    # sections stands for them. A unit of the roadmap's structure has the slug a graph gives it, so only a root
+    # outside it can give the key to another unit.
+    roots = goal_roots(tree, rm) if named else [f"Layer {i}" if kind == "layer" else i for kind, i in written]
+    for ident in dict.fromkeys(roots):
         try:
+            u = seen[0].section(rm, ident)
+            if u.structural or u.line in named:
+                continue
             rooted = Closure(tree, [(rm, [ident])])
         except GoalError:
             continue
@@ -864,10 +900,10 @@ def read_files_differ(root: pathlib.Path) -> bool:
 
 def material(key: str, at: str | None, worktree: bool = False) -> int:
     """`--material KEY [--at REV | --worktree]`: the item's material (`section_material`) as JSON on
-    standard output, read from the commit REV of the local repository (`HEAD` by default) or, with
-    `worktree`, from the working tree, naming `HEAD` only if nothing it reads differs from it; exit 1
-    with one line on an unknown or ambiguous key, one that names no item, or a commit the repository
-    lacks."""
+    standard output, read from the commit REV of the local repository (`HEAD` by default), its goal files
+    included (`find_item`), or, with `worktree`, from the working tree, naming `HEAD` only if no roadmap
+    file it reads differs from it (a goal file can only refuse a key); exit 1 with one line on an unknown
+    or ambiguous key, one that names no item, or a commit the repository lacks."""
     def rev(r: str) -> str | None:
         got = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", f"{r}^{{commit}}"],
                              capture_output=True, text=True)
@@ -885,7 +921,7 @@ def material(key: str, at: str | None, worktree: bool = False) -> int:
                 raise GoalError(f"--at {at}: not a commit of this repository" if at else
                                 "HEAD is not a commit of this repository; --worktree reads the working tree")
             with tempfile.TemporaryDirectory() as tmp:
-                checkout_at(ROOT, commit, pathlib.Path(tmp))
+                checkout_at(ROOT, commit, pathlib.Path(tmp), lists=True)
                 tree = GoalTree(pathlib.Path(tmp), strict=False)
                 graph, u = find_item(tree, key)
                 data = section_material(tree, graph, u, commit)

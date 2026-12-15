@@ -118,11 +118,12 @@ an umbrella's included, starts a slug with the roadmap's id, which archival keep
 
 `python3 .github/scripts/gen_goals.py --material KEY [--at REV | --worktree]` prints, as one JSON
 object, what the item whose slug is `KEY` (`ModularCurves.10.4`) asks for, for a reader that judges
-whether evidence completes it. It reads the roadmaps of the commit `HEAD` of the local repository, or
-with `--at` those of the commit `REV`, so the commit it names holds the text it prints; uncommitted
-edits are not read. `--worktree` reads the roadmaps of the working tree instead, as a preview, and
-writes nothing; the two options do not combine. A key that no roadmap or README defines, one that two items would
-carry, an alias rather than the item's own key, or the id of something that is not an item (a layer
+whether evidence completes it. It reads the roadmaps and goal files of the commit `HEAD` of the local
+repository, or with `--at` those of the commit `REV`, so the commit it names holds the text it prints;
+uncommitted edits are not read. `--worktree` reads those of the working tree instead, as a preview, and
+writes nothing; the two options do not combine. A key that no roadmap or README defines, one that two
+items would carry (`### A1` and a bold label `**Aα1.**` that a goal's `sections` names, both written
+`A1`), an alias rather than the item's own key, or the id of something that is not an item (a layer
 that has sections) exits 1 with one line on standard error. An item of an archived roadmap works, and
 so does one that only a goal's `sections` can name, an item of a numbered list or a bold label that no
 section cites. The object, schema `tauceti-section-material/v1`:
