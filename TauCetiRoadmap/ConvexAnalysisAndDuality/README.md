@@ -1213,7 +1213,7 @@ Every result that is not listed in a layer belongs to the
 
 - **Conjugate** (`TauCeti/Analysis/Convex/Conjugate.lean`): `TauCeti.fenchelConjugate`,
   `sub_le_fenchelConjugate`, `le_add_fenchelConjugate`.
-- **Subdifferential** (`TauCeti/Analysis/Convex/Subdifferential.lean`):
+- **Subdifferential** (`TauCeti/Analysis/Convex/Subdifferential/Basic.lean`):
   `TauCeti.subdifferential`, `mem_subdifferential_coe_iff_isMinOn_sub` (the Fermat rule),
   `apply_le_apply_of_mem_subdifferential`, `mem_subdifferential_iff_add_fenchelConjugate_eq`
   (Fenchel–Young equality), `mem_subdifferential_add_affine_iff`.
@@ -1222,7 +1222,7 @@ Every result that is not listed in a layer belongs to the
   `fenchelConjugate_innerₗ_fenchelConjugate_innerₗ`, and subgradient reciprocity
   `mem_subdifferential_fenchelConjugate_iff`.
 - **Interior subgradients and differentiability:** `nonempty_subdifferential_of_mem_interior`
-  (`TauCeti/Analysis/Convex/SubgradientImage.lean`); `hasFDerivAt_apply_eq_of_mem_subdifferential`,
+  (`TauCeti/Analysis/Convex/Subgradient/Image.lean`); `hasFDerivAt_apply_eq_of_mem_subdifferential`,
   `mem_subdifferential_of_hasFDerivAt` and `hasGradientAt_toReal_of_continuousAt_subgradient`
   (`TauCeti/Analysis/Convex/Differentiability.lean`); `convexOn_toReal`
   (`TauCeti/Analysis/Convex/EffectiveDomain.lean`).
@@ -1231,8 +1231,8 @@ Every result that is not listed in a layer belongs to the
   `ConvexOn.ae_differentiableAt_of_mem_interior` (`TauCeti/Analysis/Calculus/Rademacher.lean`),
   `ConvexOn.ae_existsUnique_isPositive_isLittleO` (`TauCeti/Analysis/Convex/Alexandrov.lean`).
 - **Strong convexity and superlinear conjugates:** `StrongConvexOn.add_add_le_of_hasFDerivWithinAt`
-  (`TauCeti/Analysis/Convex/Strong.lean`), `contDiff_fenchelConjugate_toReal_of_superlinear` and
-  `mem_subdifferential_iff_eq_gradient_fenchelConjugate_of_superlinear`
+  (`TauCeti/Analysis/Convex/Strong.lean`), `StrictConvexOn.contDiff_legendreTransformToReal_of_superlinear` and
+  `StrictConvexOn.mem_subdifferential_iff_eq_gradient_legendreTransformToReal_of_superlinear`
   (`TauCeti/Analysis/Convex/Superlinear.lean`).
 - **Cyclic monotonicity** (`TauCeti/MeasureTheory/OptimalTransport/CTransform/Rockafellar.lean`
   and its imports): `TauCeti.IsCyclicallyMonotone`, `TauCeti.pairingCost` (the cost
@@ -1246,7 +1246,7 @@ Every result that is not listed in a layer belongs to the
   (`TauCeti/Analysis/LocallyConvex/Bipolar.lean`) and the weak compactness of bounded closed
   convex sets `isCompact_toWeakSpace_of_isClosed_of_convex_of_isBounded`.
 - **One-variable recession constant:** `TauCeti.recessionConstant`
-  (`TauCeti/Analysis/Convex/RecessionConstant.lean`), which 2.4 generalizes.
+  (`TauCeti/Analysis/Convex/Recession/Constant.lean`), which 2.4 generalizes.
 
 ### From other roadmaps
 
