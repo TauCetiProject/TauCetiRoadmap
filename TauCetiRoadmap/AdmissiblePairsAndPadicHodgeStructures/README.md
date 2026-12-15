@@ -2026,7 +2026,7 @@ At the library pins, Mathlib already provides one-dimensional isocrystals and th
 
 ## Exact supplier contracts
 
-All imported statements retain their supplier's hypotheses. General local coefficient fields and equal characteristic in the curve suppliers are specialized here only for the p-adic period setting; the abstract DVR bilattice results retain their own generality. Every gap below is an independent supplier obligation, not a hypothesis silently inferred from a fixed-type period cell.
+All imported statements retain their supplier's hypotheses. General local coefficient fields and equal characteristic in the curve suppliers are specialized here only for the p-adic period setting; the abstract DVR bilattice results retain their own generality. The arbitrary-field full-rank de Rham criterion of the Conventions and the basic uniformization of §12.4 are hypotheses of the statements that name them, not supplier contracts.
 
 ### From Mathlib
 
