@@ -47,7 +47,9 @@ build, Layer k being MSk, and own:
   `Ric > 0`, and the examples in `S³` and `ℝP³`.
 - MS7: the equivalence between stability and positive Jacobi functions, Jacobi functions
   from Killing fields, the gradient estimate for positive Jacobi fields, the curvature
-  estimate for stable surfaces, Bernstein's theorem, and limits of stable hypersurfaces.
+  estimate for stable surfaces, Bernstein's theorem, and limits of stable hypersurfaces;
+  stability and strict stability of a hypersurface tested by ambient functions across the
+  singular set of its closure, with the strict-stability criterion for cones (7.8).
 - MS8: the removable-singularity theorem for embedded minimal surfaces with quadratic area
   growth and finite total curvature.
 - MS9: compactness under bounded area and total curvature, multiplicity-one regularity, and
@@ -107,7 +109,8 @@ Boundaries with the parent and with other roadmaps:
   neighbourhoods and multi-valued graphs of MS2, together with the multi-valued graph
   machinery of [CM4]; they are outside this sub-roadmap. So are the strong half-space theorem
   (the version for two disjoint surfaces), existence theory (the Plateau problem) and
-  singular hypersurfaces.
+  singular hypersurfaces. Item 7.8 concerns smooth hypersurfaces, tested by ambient functions
+  that cross the singular set of their closure; it asserts nothing about that singular set.
 
 ## Conventions
 
@@ -309,7 +312,7 @@ is `hessianCoordNormSq`.
 - Negative control for isometry: for `2ι` on the unit sphere the sum is 8, while the image
   sphere has `|A|² = ½`.
 
-*Needs:* R5a's Gauss equation and Gauss formula.
+*Needs:* RiemannianGeometry §R5a's Gauss equation and Gauss formula.
 
 ### From the other roadmaps
 
@@ -382,7 +385,9 @@ to a positive Jacobi field uses the Schrödinger spectral and Dirichlet theory o
 manifolds with boundary (R5c), together with interior Harnack and elliptic compactness on an
 exhaustion in the noncompact case. Item 7.7 on limits of stable hypersurfaces additionally uses
 MS2 (graph differences), MS5 (compactness under bounded curvature) and MS6 (one-sided stability
-on the normal double cover).
+on the normal double cover). Item 7.8 on stability across a singular set uses only the stability
+form of this layer and 6.3, the closed-manifold spectral theory of MS1 (a) on the link of a
+cone, and a one-variable Hardy inequality that it proves.
 
 MS8 (removable singularities) rests on MS1 (Hessian of `r²` and ambient blow-up), on MS2 (the
 small-data Dirichlet problem for minimal graphs, built by the Banach-space implicit function
@@ -451,7 +456,7 @@ the metric is uniformly positive definite.
 - Ellipticity: the matrix `(1 + |p|²) δ_ij − p_i p_j` has the eigenvalue 1 on p and `1 + |p|²`
   on the orthogonal complement of p, so the ellipticity ratio is `1 + |p|² ≤ 1 + M²`.
 
-*Needs:* R5a's mean curvature and first variation of volume, for graphs.
+*Needs:* RiemannianGeometry §R5a's mean curvature and first variation of volume, for graphs.
 
 ### 2.2 Interior estimates
 
@@ -554,7 +559,7 @@ terms in the coordinate expression for the second fundamental form. Under `x ↦
 - Scaling: on `λ𝒞`, `|A|²(λx) = 2/(λ² cosh⁴ x₃)`, which is `λ⁻²` times the value on `𝒞`, and
   the hypothesis `r sup |A| ≤ c` is invariant under `(Σ, r) ↦ (λΣ, λr)`.
 
-*Needs:* 2.1; R5a's second fundamental form in graph coordinates; R1's Euclidean limits of
+*Needs:* 2.1; RiemannianGeometry §R5a's second fundamental form in graph coordinates; RiemannianGeometry §2.3's Euclidean limits of
 rescaled metrics (MS1).
 
 ### 2.5 Several sheets
@@ -807,7 +812,7 @@ controls the topology of a minimal surface inside the ball [CM4, Lemma C.1].
 - In `ℝ^m` every ball qualifies, and the statement is the absence of closed minimal
   submanifolds of 3.3.
 
-*Needs:* R4.1's Hessian of the squared distance (MS1); R5a's induced connection and
+*Needs:* RiemannianGeometry R4.1's Hessian of the squared distance (MS1); RiemannianGeometry §R5a's induced connection and
 mean-curvature vector; `TauCeti.Manifold.laplaceBeltrami_nonpos_of_isLocalMax`.
 
 ### 3.5 Mean value inequality
@@ -836,7 +841,7 @@ a scale depending on the metric near a compact set.
 - On a plane the harmonic function `u = 1 + x₁/R` has `u(p) = 1` and mean value 1 over
   `B_R(p)`, `p = 0`: equality with `C(n) = 1/ω_n`.
 
-*Needs:* 3.1; R5a's first variation of volume.
+*Needs:* 3.1; RiemannianGeometry §R5a's first variation of volume.
 
 ### 3.6 Consequences of Simons' identity
 
@@ -878,7 +883,7 @@ with a universal C.
   `½Δ|A|² − |∇A|² + |A|⁴ = 4 = 2|A|²`, a contraction of `Rm_N` with `A ⊗ A` on the unit `S³`;
   the Euclidean identity would give `½Δ|A|² = −4`. On the equatorial sphere all terms vanish.
 
-*Needs:* GeometricCurrents G6 (Simons' identity and inequality); R5a's Gauss and Codazzi
+*Needs:* GeometricCurrents G6 (Simons' identity and inequality); RiemannianGeometry §R5a's Gauss and Codazzi
 equations.
 
 ### Examples
@@ -1017,7 +1022,7 @@ the mean value inequality on minimal surfaces (3.5), which is proved like monoto
   circle, where `|f(q)| = λ`, `σ² |A|²(q) = 2σ²/λ²` is unbounded as `λ → 0` for `σ = ½`. Hence
   `ε < 8π`.
 
-*Needs:* 3.5, 3.6, 3.1; GeometricCurrents G6 (Simons' inequality); R1's Euclidean limits of
+*Needs:* 3.5, 3.6, 3.1; GeometricCurrents G6 (Simons' inequality); RiemannianGeometry §2.3's Euclidean limits of
 rescaled metrics (MS1), for the Riemannian form; DifferentialGeometry 10.2.
 
 ### 5.2 Compactness with bounded area and curvature
@@ -1051,7 +1056,7 @@ argument.
 - Negative control for the curvature bound: in `U = ℝ³` the same sequence has `|A| = √2/λ` on
   the waist circle, and it does not converge smoothly near the origin.
 
-*Needs:* 2.4, 2.2, 2.5; 3.1; 3.2; R1's Euclidean limits of rescaled metrics (MS1);
+*Needs:* 2.4, 2.2, 2.5; 3.1; 3.2; RiemannianGeometry §2.3's Euclidean limits of rescaled metrics (MS1);
 `BoundedContinuousFunction.arzela_ascoli`.
 
 ### 5.3 Compactness for immersed minimal surfaces with bounded curvature
@@ -1078,7 +1083,7 @@ afterwards from the affine-plane rigidity of 3.1 or the multiplicity-one regular
 - The planes `{x₃ = 0}` and `{x₃ = x₁/i}`, as immersions of two disjoint planes: they cross
   along a line for every i, and they converge to `{x₃ = 0}` with `m = 2`.
 
-*Needs:* 2.4, 2.2; 3.1; R1's Euclidean limits of rescaled metrics (MS1);
+*Needs:* 2.4, 2.2; 3.1; RiemannianGeometry §2.3's Euclidean limits of rescaled metrics (MS1);
 `BoundedContinuousFunction.arzela_ascoli`.
 
 ### 5.4 Point-picking lemma
@@ -1140,7 +1145,7 @@ on `B_((1−σ)R)(y)` for `y ∈ Σ ∩ B_(σR)(x)`.
   `A = 0` and the area ratio is `2(1 − δ²/R²)^(n/2)`, above `1 + ε₀` for small δ. The
   hypothesis selects one sheet.
 
-*Needs:* 5.4, 5.2, 5.3; 3.1, with its affine-plane rigidity; R1's Euclidean limits of rescaled
+*Needs:* 5.4, 5.2, 5.3; 3.1, with its affine-plane rigidity; RiemannianGeometry §2.3's Euclidean limits of rescaled
 metrics (MS1).
 
 ### Examples
@@ -1175,12 +1180,12 @@ Jacobi operator, with `Δ^⊥ = tr_Σ (∇^⊥)²`, `⟨ℛ(V),W⟩ = Σ_(i=1)^n
 `⟨𝒜(V),W⟩ = Σ_(i,j=1)^n ⟨II(e_i,e_j),V⟩⟨II(e_i,e_j),W⟩` [Simons] [CM, §1.8]. This Q is the
 diagonal of R5b's polarized form.
 
-*Needs:* R5b's second variation of volume and normal Jacobi operator; R5a's normal bundle and
+*Needs:* RiemannianGeometry §R5b's second variation of volume and normal Jacobi operator; RiemannianGeometry §R5a's normal bundle and
 normal connection.
 
 ### 6.1 Morse index on compact minimal submanifolds and negative eigenvalues of `−J^⊥`
 
-*Sources:* [Simons]; [CM, §1.8]; [Chodosh, §24].
+*Sources:* [Simons]; [CM, §1.8]; [Chodosh, Theorem 23.2, p. 60], for the index form.
 
 Let Σ be compact: when Σ is closed (`∂Σ = ∅`), take `Γ(ν_f) = C^∞(Σ;ν_f)` as the space of
 admissible normal sections; when Σ has nonempty smooth boundary `∂Σ`, impose homogeneous
@@ -1211,7 +1216,7 @@ the nullity `null(Σ) = dim ker(−J^⊥)` is the multiplicity of 0.
 - A compact domain of an affine n-plane of `ℝ^m`: `Q(V) = ∫ |∇^⊥V|² dμ`, which vanishes on
   `Γ₀(ν_f)` only for `V = 0`, so the index and the nullity are 0.
 
-*Needs:* R5b (the index form and the Dirichlet realization of `−J^⊥`); R5c (the closed case,
+*Needs:* RiemannianGeometry §R5b (the index form and the Dirichlet realization of `−J^⊥`); RiemannianGeometry §R5c (the closed case,
 the index on smooth sections and the smoothness of eigensections).
 
 ### 6.2 Morse index of minimal submanifolds in `ℝ^m` via exhaustions
@@ -1250,7 +1255,7 @@ have index 0, since `II = 0` gives `Q(V) = ∫_Σ |∇^⊥V|² dμ ≥ 0`.
   monotonicity (R5c) the slab `{|x₃| ≤ V}` has index 0 for `V ≤ v₀`, and for `V > v₀` index at
   least 1, hence 1 by the previous Check.
 
-*Needs:* 6.1; R5b; R5c (the Dirichlet index on each `Ω_k`).
+*Needs:* 6.1; RiemannianGeometry §R5b; RiemannianGeometry §R5c (the Dirichlet index on each `Ω_k`).
 
 ### 6.3 Specialization to hypersurfaces and two-sided hypersurfaces
 
@@ -1293,8 +1298,8 @@ or in `N^(n+1)`, exhausted by `Ω₁ ⋐ Ω₂ ⋐ ⋯`, `index(Σ) = lim_(k→�
 - The factor ½: π is a local isometry with fibres of two points, so `Q_(Σ̃)(φ̃) = 2 Q_Σ(V)` for
   `π^*V = φ̃ ν̃`.
 
-*Needs:* 6.1, 6.2; R5b (the scalar form on two-sided hypersurfaces and the double-cover
-description of one-sided ones); R5c.
+*Needs:* 6.1, 6.2; RiemannianGeometry §R5b (the scalar form on two-sided hypersurfaces and the double-cover
+description of one-sided ones); RiemannianGeometry §R5c.
 
 ### 6.4 Nonexistence of closed stable minimal hypersurfaces under `Ric > 0`
 
@@ -1316,7 +1321,7 @@ separates M, by R7.9.
 - Negative control for two-sidedness: `ℝP² ⊂ ℝP³` is stable (6.5); the constant 1 is not a
   section of its normal bundle.
 
-*Needs:* 6.3; R7.6 and R7.9, for the separation statement.
+*Needs:* 6.3; RiemannianGeometry §R7.1 item 6 and RiemannianGeometry §R7.9, for the separation statement.
 
 ### 6.5 Examples in `S³` and `ℝP³`: equatorial sphere, projective plane, Clifford torus
 
@@ -1366,7 +1371,7 @@ real multiplicity 4, spanned by `x₁, x₂, x₃, x₄`), giving `index(𝕋²)
 `(±1,±1)`, spanned by `x_i x_j` for `i ∈ {1,2}`, `j ∈ {3,4}`. The completeness of the Fourier
 basis on the two-torus, from Mathlib's Fourier series on the circle, is part of this target.
 
-*Needs:* 6.1, 6.3; R7.0 and R8.2 (the Bochner formula and the spherical-harmonic spectrum); R5c
+*Needs:* 6.1, 6.3; RiemannianGeometry §R7.0 and RiemannianGeometry §R8.2 (the Bochner formula and the spherical-harmonic spectrum); RiemannianGeometry §R5c
 (the Rayleigh characterization of `λ₁`); Mathlib's `fourierBasis`.
 
 ### Examples
@@ -1407,7 +1412,7 @@ also denotes the function `q + cs` of [Lynch]; the two uses do not meet in one f
 - `Q(φ) = −∫ φ Jφ dμ` for φ with compact support in the interior, by Green's first identity
   `TauCeti.Manifold.integral_mul_laplaceBeltrami`.
 
-*Needs:* R5b (the hypersurface Jacobi operator and the stability form); 6.3;
+*Needs:* RiemannianGeometry §R5b (the hypersurface Jacobi operator and the stability form); 6.3;
 `TauCeti.Manifold.integral_mul_laplaceBeltrami`.
 
 ### 7.1 A positive solution implies stability
@@ -1457,7 +1462,7 @@ exists if and only if `μ₁(−J) = 0`.
   `1 − v tanh v` is a positive solution; for `V tanh V > 1` the slab is unstable (6.2) and
   admits none, by 7.1.
 
-*Needs:* 7.1; R5c (strict domain monotonicity, the Dirichlet problem, simplicity and positivity
+*Needs:* 7.1; RiemannianGeometry §R5c (strict domain monotonicity, the Dirichlet problem, simplicity and positivity
 of the principal eigenfunction); PDE C14 with E23 (Harnack inequality) and E25 (interior
 estimates), for the exhaustion.
 
@@ -1477,7 +1482,7 @@ stable for variations compactly supported in its interior, by 7.1; by 6.2 its in
 - A graph `x_(n+1) = u(x)` with upward normal: `⟨ν,e_(n+1)⟩ = (1 + |Du|²)^(−1/2) > 0`.
 - The half-catenoid `{v > 0}` is the graph `x₃ = arccosh ρ`, with `⟨ν,e₃⟩ = tanh v > 0`.
 
-*Needs:* 7.1; 6.2; R5b (the Jacobi operator as the linearization of the mean curvature).
+*Needs:* 7.1; 6.2; RiemannianGeometry §R5b (the Jacobi operator as the linearization of the mean curvature).
 
 ### 7.4 Gradient estimate for positive Jacobi fields on minimal surfaces
 
@@ -1652,6 +1657,102 @@ embedded minimal surfaces in U with locally bounded area have a subsequence conv
 
 *Needs:* 5.2, 2.5, 7.1, 6.3; 7.5, for surfaces.
 
+### 7.8 Stability across a singular set, strict stability and minimal cones
+
+*Sources:* [Simon23, §1, pp. 3–4, and 4.12, pp. 21–22]; [Simon21, §1, 1.1–1.5, pp. 2–3,
+and §3, pp. 6–8]; [Chodosh, Proposition 26.1, p. 64].
+
+Let U be an open subset of a Riemannian `(n+1)`-manifold `(N,g)`, `n ≥ 2`, and Σ ⊂ U a smooth
+embedded hypersurface without boundary, not necessarily closed in U and not necessarily
+two-sided, with local unit normals ±ν and measure μ of the induced metric. Its singular set is
+`sing Σ = (Σ̄ ∩ U) ∖ Σ`, with the convention that every point of `Σ̄ ∩ U` near which `Σ̄` is a
+smooth embedded hypersurface without boundary lies in Σ (otherwise replace Σ by that regular
+part) [Simon23, p. 3]. Assume locally finite area, `μ(Σ ∩ K) < ∞` for every compact `K ⊂ U`.
+Σ need not be minimal. The test functions are `ζ ∈ C^∞_c(U)`, functions on the ambient set
+that need not vanish near `sing Σ`; ∇ζ is the gradient on Σ of the restriction of ζ. Then
+`∫_Σ |∇ζ|²` and `∫_Σ Ric_g(ν,ν)ζ²` are finite, while `∫_Σ |A|²ζ² ∈ [0,∞]`. Define:
+
+- Σ is *stable in U* if `∫_Σ |A|²ζ² dμ + ∫_Σ Ric_g(ν,ν)ζ² dμ ≤ ∫_Σ |∇ζ|² dμ` for every such
+  ζ: this is `Q(ζ) ≥ 0` with the Q of this layer, read without `∞ − ∞`.
+- For a continuous weight `w : U → [0,∞)`, with `w⁻²` read as `+∞` where `w = 0` (so that a
+  hyperplane through 0, the cone over a great sphere, is allowed with weight `|X|`), and `κ > 0`,
+  Σ is *strictly stable in U with weight w and constant κ* if for every such ζ
+  `∫_Σ |A|²ζ² dμ + ∫_Σ Ric_g(ν,ν)ζ² dμ + κ ∫_Σ (|∇ζ|² + w⁻²ζ²) dμ ≤ ∫_Σ |∇ζ|² dμ`,
+  the weighted integral being in `[0,∞]`; *strictly stable with weight w* if some κ > 0 works.
+
+For an oriented Σ, the Euclidean case, `Ric = 0` and μ the Hausdorff measure, is [Simon23, 1.2,
+pp. 3–4], with the weight `|x| + |ξ|` on `ℝ^p × ℝ^q × ℝ^ℓ`; there the hypersurface is minimal
+for a metric close to the Euclidean one, and the Euclidean inequality is what is asserted. For a
+cone with vertex 0 the weight is `|X|` [Simon21, 1.4, p. 2]. The forms involve ν only through
+`|A|²` and `Ric_g(ν,ν)`, which do not depend on the sign of ν (6.3), so the definitions need no
+global normal; on a one-sided Σ they are stronger than the stability of 6.3 (Checks), and
+two-sidedness enters only in the variational meaning. Prove:
+
+- Variational meaning, for Σ two-sided with global unit normal ν. If Σ is minimal and ζ
+  vanishes near `sing Σ`, its restriction has compact support in Σ and `Q(ζ)` is the second
+  variation of area along ζν (this layer's opening, R5b). When `sing Σ = ∅`, stability in U is
+  the stability of this layer: every compactly supported smooth function on Σ, now closed in U,
+  extends to some `ζ ∈ C^∞_c(U)` through a tubular neighbourhood.
+- Comparison with 6.3, for Σ minimal and not necessarily two-sided. If Σ is stable in U then
+  `Q(V) ≥ 0` for every `V ∈ C^∞_c(Σ;ν_f)`, which is the stability of 6.3. Locally `V = uν`, so
+  `|V|` is Lipschitz with compact support in Σ and `|∇|V|| = |∇^⊥V|` almost everywhere: `Q(V)` is
+  the scalar form at `|V|`. That function is a limit in `W^(1,2)` of smooth functions supported
+  in one compact subset of Σ, on which `|A|²` and `Ric_g(ν,ν)` are bounded, and each of them is the
+  restriction of some `ζ ∈ C^∞_c(U)`, because Σ is a closed submanifold of an open neighbourhood
+  in U of that compact set. The converse fails on a one-sided Σ (Checks).
+- Elementary properties. Strict stability implies stability. Test functions in `C¹_c(U)` are
+  also admissible: approximate in C¹ with supports in one compact set, apply Fatou's lemma to the
+  nonnegative terms and pass to the limit in the others. Comparable weights give the same notion:
+  if `a w ≤ w′ ≤ b w` on Σ with `0 < a ≤ b`, strict stability with w′ and constant κ gives it
+  with w and constant `κ min(1, b⁻²)`. For `ℝ^p × ℝ^q × ℝ^ℓ`, the weight `|x| + |ξ|` and the
+  distance `(|x|² + |ξ|²)^(1/2)` to the axis `{0} × {0} × ℝ^ℓ` lie within a factor √2 of each
+  other. In Euclidean space with a weight homogeneous of degree one, every dilate of a strictly
+  stable Σ is strictly stable with the same constant, all terms scaling by `t^(n−2)`.
+- Reduction [Simon23, 4.12 and the lines after it, pp. 21–22]. If `|A|² + Ric_g(ν,ν) ≤ c₀ w⁻²`
+  on Σ for some `c₀ ≥ 0`, then Σ is strictly stable with weight w iff there is `λ > 0` with
+  `∫_Σ (|A|² + Ric_g(ν,ν))ζ² + λ ∫_Σ w⁻²ζ² ≤ ∫_Σ |∇ζ|²` for every ζ, and then
+  `κ = ½ min(λ, (1 + c₀/λ)⁻¹)` works. Route: the weaker inequality gives
+  `∫|∇ζ|² ≤ Q(ζ) + c₀∫w⁻²ζ² ≤ (1 + c₀/λ) Q(ζ)`; average it with `Q(ζ) ≥ λ∫w⁻²ζ²`.
+- Cones [Simon21, 1.1–1.5, pp. 2–3]. Let `n ≥ 3`, Γ ⊂ Sⁿ a closed embedded hypersurface of the
+  unit sphere with second fundamental form `A_Γ` in Sⁿ, `C = {tω : t > 0, ω ∈ Γ} ⊂ ℝ^(n+1)`,
+  `U = ℝ^(n+1)`, `w(X) = |X|`, and Σ = C (the whole hyperplane when Γ is a great sphere, by the
+  convention); C is minimal iff Γ is minimal in Sⁿ (R5a.2 of the parent). Then
+  `|A_C|²(tω) = t⁻²|A_Γ|²(ω)`. Let `λ₁` be the lowest eigenvalue of `−Δ_Γ − |A_Γ|²` on Γ
+  (MS1 (a)). Prove: C is strictly stable with weight |X| iff `λ₁ + ((n−2)/2)² > 0`, and stable
+  iff `λ₁ + ((n−2)/2)² ≥ 0` [Chodosh, Proposition 26.1, p. 64]. Route: in polar coordinates
+  `Q(ζ) = ∫_0^∞ ∫_Γ (ζ_r² + r⁻²(|∇_Γζ|² − |A_Γ|²ζ²)) r^(n−1) dμ_Γ dr`; expanding `ζ(r,·)` in the
+  eigenbasis of `−Δ_Γ − |A_Γ|²` (MS1 (a)) reduces both statements to the weighted Hardy
+  inequality `∫_0^∞ f′² r^(n−1) dr ≥ ((n−2)/2)² ∫_0^∞ f² r^(n−3) dr` for `f ∈ C¹_c([0,∞))`, which
+  follows by expanding `∫_0^∞ (f′ r^((n−1)/2) + ((n−2)/2) f r^((n−3)/2))² dr ≥ 0` and integrating
+  the cross term by parts (for f vanishing near 0, the substitution `u = r^((n−1)/2) f` turns it
+  into the half-line Hardy inequality of UnboundedOperators UO-D07, which is not an input here),
+  and whose constant cannot be improved (truncations of
+  `r^(−(n−2)/2)`, multiplied by the first eigenfunction, give the converse directions). The
+  reduction above, with `c₀ = max |A_Γ|²`, upgrades the weighted inequality to strict stability.
+
+**Checks.**
+
+- The Simons cone `{|x| = |ξ|} ⊂ ℝ⁴ × ℝ⁴`, n = 7: Γ = `S³(1/√2) × S³(1/√2) ⊂ S⁷` has
+  principal curvatures ±1, three of each, so `|A_Γ|² = 6`, `λ₁ = −6` with constant eigenfunction,
+  and `λ₁ + (5/2)² = 1/4 > 0`: strictly stable with weight |X| ([Simon21, §3, p. 8], where
+  `2(λ₁ + 25/4)^(1/2) = 1`). For the cones `C_(p,q)` over
+  `S^p((p/(p+q))^(1/2)) × S^q((q/(p+q))^(1/2)) ⊂ S^(p+q+1)`, `n = p+q+1`, `|A_Γ|² = n−1` and
+  `λ₁ + ((n−2)/2)² = (n² − 8n + 8)/4`, negative for `n ≤ 6` and positive for `n ≥ 7`; so
+  `C_(1,1) ⊂ ℝ⁴`, with `λ₁ = −2` against `1/4`, is not stable.
+- Stable but not strictly stable: the plane `ℝ² × {0} ⊂ ℝ³` (n = 2) with weight |X| has A = 0
+  and is stable, but `∫ |X|⁻²ζ²` diverges logarithmically whenever `ζ(0) ≠ 0`, so no κ works. For
+  `n ≥ 3` a hyperplane is strictly stable with weight |X|, by the Hardy inequality.
+- Test functions must cross the singular set: for the half-plane
+  `Σ = {x₃ = 0, x₂ > 0} ⊂ U = ℝ³`, with `sing Σ` the line `{x₂ = x₃ = 0}` and weight `|x₂|`, the
+  one-dimensional Hardy inequality `∫_0^∞ φ²/x² ≤ 4∫_0^∞ φ′²` gives the strict inequality with
+  `κ = 1/5` for every ζ vanishing near that line, while any ζ nonzero somewhere on the line makes
+  `∫ x₂⁻²ζ² = ∞`: Σ is stable in U and not strictly stable with this weight.
+- One-sided: `ℝP² ⊂ ℝP³`, with `U = ℝP³`, is stable in the sense of 6.3 (6.5) but not stable
+  in U: ζ = 1 gives `∫(|A|² + Ric(ν,ν)) dμ = 2 · 2π > 0 = ∫|∇1|² dμ`.
+
+*Needs:* this layer's Q and 6.3; RiemannianGeometry §R5b (the second variation); MS1 (a), on the link Γ; RiemannianGeometry §R5a.2 of
+the parent (the minimal-cone equivalence).
+
 ### Examples
 
 - The catenoid: three explicit Jacobi functions, the stable half `{v ≥ 0}` with
@@ -1667,7 +1768,8 @@ eigenfunction, strict domain monotonicity and Dirichlet problem; R7.0's Bochner 
 and 3.6 for the Gauss curvature, the two-dimensional Simons identity and its ambient terms;
 R4.1's smooth upper distance barriers; the pinned Green identity and maximum principle at a
 local maximum; PDE C14, E23 and E25 for the exhaustion in 7.2. Items 7.1–7.5 are independent of
-Layers 2, 4 and 5; 7.6 uses 2.2, and 7.7 uses 2.5 and 5.2.
+Layers 2, 4 and 5; 7.6 uses 2.2, and 7.7 uses 2.5 and 5.2. Item 7.8 uses 6.3, MS1 (a) and R5a.2
+of the parent.
 
 ## Layer 8 (MS8): removable singularities
 
@@ -1742,7 +1844,7 @@ link in `S²`, so it is a single punctured plane `Π ∖ {0}` through 0 with mul
 - On a plane of `ℝ³` the formula is `Hess_Σ(r²) = 2g_Σ` exactly: the terms `O(r²)` and
   `O(r|A|)` vanish.
 
-*Needs:* 8.1; R4.1's Hessian of the squared distance (MS1); 3.1; 5.2 with R1's Euclidean limits
+*Needs:* 8.1; RiemannianGeometry R4.1's Hessian of the squared distance (MS1); 3.1; 5.2 with RiemannianGeometry §2.3's Euclidean limits
 of rescaled metrics (MS1); DifferentialGeometry 10.2 (a regular value of `r|_Σ`).
 
 ### 8.3 Minimal-graph barrier trapping and smooth extension across the puncture
@@ -1778,7 +1880,7 @@ forcing `k = 1`.
   `B_(2ε)(0) ∖ B_ε(0)`, the term containing `Dη` is bounded by `sup|ζ| · (2/ε) · 3πε² = O(ε)`,
   the flux `Dw/√(1+|Dw|²)` having norm at most 1.
 
-*Needs:* 8.2; 2.3, 2.2; 4.1; 3.2; R1's Euclidean limits of rescaled metrics (MS1); PDE E23 and
+*Needs:* 8.2; 2.3, 2.2; 4.1; 3.2; RiemannianGeometry §2.3's Euclidean limits of rescaled metrics (MS1); PDE E23 and
 E22, for the regularity of the weak solution.
 
 ### Examples
@@ -1818,7 +1920,7 @@ area and genus therefore imply bounded total curvature `∫_Σ |A|²`.
 - Sign of the Euler term: on the unit `S³`, `C_g = 2`. For `S²_eq` the bound reads
   `0 ≤ 2 · 4π − 8π`, and for the Clifford torus `2 · 2π² ≤ 2 · 2π² − 0`; both are equalities.
 
-*Needs:* R5a's Gauss equation; PositiveMass §3.1 (the Gauss–Bonnet theorem for closed
+*Needs:* RiemannianGeometry §R5a's Gauss equation; PositiveMass §3.1 (the Gauss–Bonnet theorem for closed
 surfaces); the genus of the conventions.
 
 ### 9.1 Compactness under bounded area and total curvature
@@ -1852,7 +1954,7 @@ failure of smooth convergence, discarding any unnecessary exceptional points.
   catenoids `λ_j 𝒞 ∩ B₁(0)`, `λ_j → 0`, are the local model of one such point: their total
   curvature tends to `8π` and concentrates at the origin.
 
-*Needs:* 5.1, 5.2, 5.4, 2.4, 3.1; 8.1–8.3; R1's Euclidean limits of rescaled metrics (MS1).
+*Needs:* 5.1, 5.2, 5.4, 2.4, 3.1; 8.1–8.3; RiemannianGeometry §2.3's Euclidean limits of rescaled metrics (MS1).
 
 ### 9.2 Multiplicity-one regularity
 
@@ -1908,7 +2010,7 @@ to handle that issue.
   `1/log(δ/ε)²`, which tends to 0 with ε. In dimension one a cutoff from 0 at a point to 1 at
   distance δ has energy at least `1/δ`, so the argument is two-dimensional.
 
-*Needs:* 9.1, 9.2; 7.7 with 2.5 and 7.1; S6 (the logarithmic cutoff); 6.4.
+*Needs:* 9.1, 9.2; 7.7 with 2.5 and 7.1; Surfaces Layer 6 (the logarithmic cutoff); 6.4.
 
 ### Examples
 
@@ -1955,8 +2057,8 @@ All objects on the left are ambient. For a harmonic extension, the left-hand sid
   `Δ_Σ z = −2(n+1)z` and `|∇_Σ z|² = 4(x₁² + x₂²) − 4z²`, so the integrand is
   `4(x₁² + x₂²) − (4n+12)z²`, of integral `(8 − 16)|Sⁿ|/(n+1) = −8ω_(n+1)`.
 
-*Needs:* R7.0 (the Bochner formula); DifferentialGeometry 12.5 (the divergence theorem on a
-compact manifold with boundary); R5a's second fundamental form of the boundary.
+*Needs:* RiemannianGeometry §R7.0 (the Bochner formula); DifferentialGeometry 12.5 (the divergence theorem on a
+compact manifold with boundary); RiemannianGeometry §R5a's second fundamental form of the boundary.
 
 ### 10.2 Choi–Wang first eigenvalue estimate
 
@@ -1980,7 +2082,7 @@ bound.
 - The Green step: for the harmonic extension f of φ, `∫_Σ φ ∂_ν f dμ = ∫_Ω |∇f|² dV`, which is
   positive for a nonconstant φ.
 
-*Needs:* 10.1; R5c (the eigenfunction of `λ₁` and the Dirichlet problem for `−Δ`); R7.9
+*Needs:* 10.1; RiemannianGeometry §R5c (the eigenfunction of `λ₁` and the Dirichlet problem for `−Δ`); RiemannianGeometry §R7.9
 (separation).
 
 ### 10.3 Hersch's conformal balancing lemma on `S²`
@@ -2076,8 +2178,8 @@ Brill–Noether theory, is not a target of this sub-roadmap, and no item uses it
 - The Riemann–Roch count for `γ = 0`: `dim_ℂ H⁰(𝒪(p)) ≥ 2` gives a function with one simple
   pole, and `d = 1`.
 
-*Needs:* 10.3; PH2.4 and PH7.2; `TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMeromorphic`; S5
-(conformal invariance of the Dirichlet energy); R5c (the Rayleigh characterization of `λ₁`).
+*Needs:* 10.3; PseudoholomorphicCurveAnalysis §2.4 and PseudoholomorphicCurveAnalysis §7.2; `TauCeti.RiemannSurface.FiniteHolomorphicMap.ofMeromorphic`; Surfaces Layer 5
+(conformal invariance of the Dirichlet energy); RiemannianGeometry §R5c (the Rayleigh characterization of `λ₁`).
 
 ### 10.5 Area bound from genus under `Ric > 0`
 
@@ -2100,7 +2202,7 @@ For the fixed ambient metric, the area is therefore bounded in terms of the genu
   and q coprime, descends to a totally geodesic torus of area `√(p² + q²)`: genus 1 and
   unbounded area.
 
-*Needs:* 10.2, 10.4; R7.9 (two-sidedness as the existence of a unit section of the normal line
+*Needs:* 10.2, 10.4; RiemannianGeometry §R7.9 (two-sidedness as the existence of a unit section of the normal line
 bundle).
 
 ### Examples
@@ -2158,8 +2260,8 @@ owns the form with the second fundamental forms. Realizing a prescribed field V 
 - Sign: with the two endpoint terms exchanged the same example would give `−½`, against
   `0 ≤ d²L/ds²` for the minimizing segment.
 
-*Needs:* R3 (the second variation of length with free endpoints) and R4.2 (the first variation
-with a moving endpoint); R5a's second fundamental form; HopfRinow Layers 0–4 (the exponential
+*Needs:* RiemannianGeometry §R3 (the second variation of length with free endpoints) and RiemannianGeometry R4.2 (the first variation
+with a moving endpoint); RiemannianGeometry §R5a's second fundamental form; HopfRinow Layers 0–4 (the exponential
 map).
 
 ### 11.2 Frankel's theorem
@@ -2191,7 +2293,7 @@ contradiction. Neither orientability of M nor two-sidedness of `Σ₁, Σ₂` is
 - Negative control for minimality: two disjoint geodesic spheres of small radius in `S³`.
 
 *Needs:* 11.1; HopfRinow Layers 0–4 (a minimizing geodesic realizing the distance);
-SmoothBundlesConnections B5.0 (parallel transport along γ); R5a (minimality as the vanishing of
+SmoothBundlesConnections B5.0 (parallel transport along γ); RiemannianGeometry §R5a (minimality as the vanishing of
 the trace of II).
 
 ### 11.3 Connectedness of preimages in finite covers
@@ -2220,7 +2322,7 @@ has genus γ̃ with `γ̃ − 1 = d(γ − 1)`.
 - An embedded minimal sphere in `ℝP³` would have `γ̃ − 1 = 2(0 − 1)`, that is `γ̃ = −1`: there
   is none, as the surjectivity of `π₁(Σ) → π₁(M)` also shows.
 
-*Needs:* 11.2; R4.5 (Bonnet–Myers) and R4.3 (the universal Riemannian cover); R7.9;
+*Needs:* 11.2; RiemannianGeometry R4.5 (Bonnet–Myers) and RiemannianGeometry R4.3 (the universal Riemannian cover); RiemannianGeometry §R7.9;
 `TauCeti.eulerChar_eq_mul_of_isCoveringMap` (AlgebraicTopology §7.3), with AlgebraicTopology
 §8.7.
 
@@ -2284,7 +2386,7 @@ of M alone could not exclude one-sided limits before passing to M̃; compare `�
 - The cover: in `ℝP³`, `d = 2`, and a surface of genus γ lifts to a connected surface of genus
   `2γ − 1`.
 
-*Needs:* 10.5; the opening of MS9; 9.1, 9.2, 9.3; 8.1–8.3; 6.4; 11.3; R7.9.
+*Needs:* 10.5; the opening of MS9; 9.1, 9.2, 9.3; 8.1–8.3; 6.4; 11.3; RiemannianGeometry §R7.9.
 
 ### Examples
 
@@ -2350,6 +2452,11 @@ estimate and the uniqueness of the helicoid [CM4] consume MS2 and MS7.
   Princeton University Press, 1983, 111–126.
 - [SY] R. Schoen and S.-T. Yau, *On the structure of manifolds with positive scalar
   curvature*, Manuscripta Math. 28 (1979), 159–183, doi:10.1007/BF01647970.
+- [Simon21] L. Simon, *A Liouville-type theorem for stable minimal hypersurfaces*, Ars
+  Inveniendi Analytica (2021), Paper No. 5; locators are to arXiv:2101.06404v2.
+- [Simon23] L. Simon, *Stable minimal hypersurfaces in `ℝ^(N+1+ℓ)` with singular set an
+  arbitrary closed `K ⊂ {0} × ℝ^ℓ`*, Ann. of Math. 197 (2023); locators are to
+  arXiv:2101.06401v2.
 - [Simons] J. Simons, *Minimal varieties in riemannian manifolds*, Ann. of Math. (2) 88
   (1968), 62–105, doi:10.2307/1970556.
 - [White] B. White, *Introduction to minimal surface theory*, in *Geometric Analysis*,

@@ -60,6 +60,12 @@ the README:
   Hecke tower with its local characters and the Deligne–Ribet p-adic L-function.
   The Eisenstein comparison of §3.8 also requires determinant-fixed pseudo-deformation
   rings and the quaternionic Hecke quotient.
+* The local export in §6.3 uses the standard Colmez carrier Pi(V) of the
+  shared local roadmap. For Hodge--Tate weights a < b its algebraic factor is
+  Sym^(b-a-1) tensor det^a. The source adapter B_Em(U) = Pi(U(1)) has
+  factor Sym^(A-B-1) tensor det^(B+1) for source weights A > B.
+  The modular export is Pi(V_p) tensor the standard smooth factors into
+  Hom(V dual, completed H1), with V arithmetic and its dual cohomological.
 * Emerton's refined, Banach, mod-p and homological local–global theorems (§§4.4–4.7)
   require those completed towers and local Langlands families, with their coadmissible
   tensor products. The definite quaternionic theorem (§4.9), Pan's block compatibility
@@ -92,7 +98,7 @@ the README:
   local Langlands correspondence and classical or finite-slope automorphic forms.
   The locally algebraic formula uses the generic Breuil–Schneider/Colmez smooth
   factor, retaining the full reducible principal series at nongeneric crystalline
-  parameters, together with §6.3’s algebraic factor Sym^(a-b-1) tensor det^(b+1), its
+  parameters, together with §6.3’s standard algebraic factor Sym^(b-a-1) tensor det^a, its
   K-stable type lattice and its contragredient comparison at modular weights.
   The lattice-to-type scalar-extension map also lacks the minimal-type carrier.
   The algebraic type comparison of §2.8 pairs the contragredient type and dual

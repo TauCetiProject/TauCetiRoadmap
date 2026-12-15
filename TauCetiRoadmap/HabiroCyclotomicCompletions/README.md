@@ -1386,9 +1386,9 @@ cyclotomic discriminant has absolute value greater than one. For example
 the discriminants at orders three, four and five are `-3,-4,125`.
 The argument uses H, §1, p. 1128, for the Taylor non-surjectivity
 claim; the unit-evaluation argument supplies all orders beyond the
-restriction cases of Proposition 7.4. *Needs:* Taylor injectivity,
-Layer 3 evaluation, and cyclotomic values at one and discriminants. The
-rational contrast is proved in Layer 5.
+restriction cases of Proposition 7.4. The rational contrast is proved in
+Layer 5. *Needs:* Taylor injectivity, Layer 3 evaluation, and cyclotomic
+values at one and discriminants.
 
 The statement `integral_taylor_not_surjective` in
 [Suggested.lean](Suggested.lean) expresses the proper-image theorem at every order.

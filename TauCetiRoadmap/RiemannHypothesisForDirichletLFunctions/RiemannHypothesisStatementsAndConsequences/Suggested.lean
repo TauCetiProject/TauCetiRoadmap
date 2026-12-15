@@ -1,6 +1,6 @@
 import Mathlib
 import TauCeti.Analysis.Meromorphic.Continuation
-import TauCeti.Analysis.SpecialFunctions.LogIntegral
+import TauCeti.Analysis.SpecialFunctions.LogIntegral.Basic
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Counting
 import TauCeti.NumberTheory.ArithmeticDirichletSeries.Prime.Psi
 
