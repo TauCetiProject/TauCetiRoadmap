@@ -1065,19 +1065,29 @@ Prove: `internalScottRank M ≤ ordinalOf A + 1` for `M` countable with `structC
 
 ### 7.4 Scott sentences in `L_A` and Nadel's bound relative to a real
 
-For `A` admissible with `ω ∈ A`, a relational language with countably many symbols, and `M`
-countable with `structCode κ e ∈ A`, prove: if
-`internalScottRank M < o(A)`, then Tau Ceti's Scott sentence `TauCeti.scottSentence M` has its code
-in `A`. At `A = L_{ω₁ᶜᵏ}` this corresponds to one direction of Nadel's theorem as stated by
-Montalbán, Theorem VI.15 (a computable structure of computable Scott rank has a computable Scott
-sentence), with HigherRecursionTheory §9.6 comparing the rank conventions.
+For `A` admissible with `ω ∈ A`, a relational language with countably many symbols and an
+admissible coding on `A` (`IsAdmissibleLanguage A κ`, §4.1), and `M` countable with
+`structCode κ e ∈ A`, prove: if `internalScottRank M < o(A)`, then `M` has a Scott sentence with
+code in `A`, a sentence `σ` such that a countable `N` satisfies `σ` iff `N ≅ M`. At
+`A = L_{ω₁ᶜᵏ}` this corresponds to one direction of Nadel's theorem as stated by Montalbán,
+Theorem VI.15 (a computable structure of computable Scott rank has a computable Scott sentence),
+with HigherRecursionTheory §9.6 comparing the rank conventions.
+
+The target is existential: Tau Ceti's `TauCeti.scottSentence M` need not have its code in `A`. Its
+conjunctions are `iInfAlong` along `IndexCoding.ofEncodableWith (Encodable.ofCountable X)`, padded
+with `⊤` at the indices the chosen encoding does not decode, so its code contains the code of `⊤`
+exactly when that noncomputable encoding is not onto `ℕ`, a choice unrelated to `A`. Also prove
+that the padding is neutral: `⋀ (u ∪ {⊤})` is equivalent to `⋀ u`, and `⋁ (u ∪ {⊥})` to `⋁ u`.
 
 Route. `TauCeti.selfStabilizationOrdinal M ≤ internalScottRank M < o(A)`
 (`TauCeti.selfStabilizationOrdinal_le_internalScottRank`). By `Σ` recursion on `β < o(A)` as in
-§7.1, the codes of Tau Ceti's Scott formulas at level `β`, as functions of the tuple codes, are
-values in `A`; their conjunctions over all tuples are coded by sets, independent of Tau Ceti's
-enumeration (§4.1). Then `TauCeti.scottSentenceAt M β` has its code in `A` for every
-`β < o(A)`, in particular at the self-stabilization ordinal.
+§7.1, define set codes of the Scott formulas at level `β`, as functions of the tuple codes, with
+conjunctions over all tuples coded by sets; the arities read off the `Δ₁` relation symbol relation
+of `IsAdmissibleLanguage` give the atomic diagrams. These codes are values in `A`. Each is the code
+of a sentence equivalent to the corresponding `TauCeti.scottSentenceAt M β`: they differ only by
+padding, which is neutral, and equal codes give equivalent formulas (§4.1). At the
+self-stabilization ordinal the sentence is equivalent to `TauCeti.scottSentence M`, so it is a
+Scott sentence by `TauCeti.realize_scottSentence_iff`.
 
 Also prove `internalScottRank M ≤ ω₁^a + 1` for every countable `M` coded by a real `a` (Nadel,
 as stated in Marker, Theorem 11.17, where `ω₁^M` is `ω₁^a`), from §7.3 at `A = L_{ω₁^a}[a]`,
@@ -1085,12 +1095,25 @@ which is admissible in `a` by §3.4 and contains the code of `M`.
 
 *Needs:* Tau Ceti `TauCeti.scottSentence`, `TauCeti.scottSentenceAt`,
 `TauCeti.realize_scottSentence_iff`, `TauCeti.selfStabilizationOrdinal`,
-`TauCeti.selfStabilizationOrdinal_le_internalScottRank`; §§1.4, 3.4, 4.1, 7.1–7.3.
+`TauCeti.selfStabilizationOrdinal_le_internalScottRank`,
+`FirstOrder.Language.BoundedFormulaInf.iInfAlong`, `TauCeti.IndexCoding.ofEncodableWith`;
+§§1.4, 3.2, 3.4, 4.1, 7.1–7.3.
 
 **Checks.**
 
 - At `A = H(ω₁)` the hypothesis holds for every countable `M`, as `o(H(ω₁)) = ω₁`, recovering
   that every countable structure has a Scott sentence (`TauCeti.realize_scottSentence_iff`).
+- `IsAdmissibleLanguage` is needed. Take `M = ℕ` and relation symbols `R_n`, all empty, with
+  `R_n` of arity `1` or `2` according to a real `r` that is not hyperarithmetic, and code `R_n` by
+  `n`. Then `structCode κ e` is the pair of `ω` and `{(n, ∅) | n ∈ ℕ}`, an element of
+  `L_{ω₁ᶜᵏ}`, and all elements of `M` are automorphic, so its internal Scott rank is small. Every
+  Scott sentence of `M` mentions every `R_n`, since making `R_n` nonempty gives a structure not
+  isomorphic to `M`, and each occurrence of `R_n` in a code records its arity as the number of
+  argument pairs. The set of `n` with an occurrence of arity `1` is then `Δ₁` in the code, so a
+  code in `L_{ω₁ᶜᵏ}` would put `r` in `L_{ω₁ᶜᵏ}`, making it hyperarithmetic (§3.2).
+- Padding changes codes: a conjunction of `⊥` along a coding of `Unit` into `ℕ` has a code
+  different from that of the constant `ℕ`-indexed conjunction of `⊥`. Proved in
+  `Suggested.lean` (`code_iInfAlong_unit_ne`).
 
 ### Examples
 

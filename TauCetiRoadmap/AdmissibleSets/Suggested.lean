@@ -1104,6 +1104,43 @@ theorem exists_omega1CKRel_eq {α : Ordinal.{0}} (hω : Ordinal.omega0 < α)
 
 /-! ### Layer 7: Nadel's bound -/
 
+section Padding
+
+open TauCeti
+
+variable {L : FirstOrder.Language.{u, v}} (κ : SymbolCoding L)
+
+/-- §7.4, Check: the codes of `⊤` and `⊥` differ. -/
+theorem code_top_ne_code_bot : code κ (⊤ : L.Sentenceω) ≠ code κ (⊥ : L.Sentenceω) := by
+  intro h
+  rw [BoundedFormulaInf.top_def, BoundedFormulaInf.bot_def] at h
+  simp only [code, impCode] at h
+  exact absurd (natCode_injective (ZFSet.pair_inj.1 h).1) (by decide)
+
+/-- §7.4, Check: a conjunction padded along a coding that misses an index (Tau Ceti's
+`iInfAlong`) has the code of `⊤` among its member codes, so its code differs from that of the
+unpadded conjunction of the same family. Whether Tau Ceti's `Encodable.ofCountable` codings miss
+an index is a choice nothing relates to `A`. -/
+theorem code_iInfAlong_unit_ne :
+    code κ (BoundedFormulaInf.iInfAlong (IndexCoding.ofEncodable Unit)
+        (fun _ => (⊥ : L.Sentenceω))) ≠
+      code κ (BoundedFormulaInf.iInf fun _ : ℕ => (⊥ : L.Sentenceω)) := by
+  intro h
+  rw [BoundedFormulaInf.iInfAlong_def] at h
+  simp only [code, iInfCode] at h
+  have h2 := (ZFSet.pair_inj.1 h).2
+  have hmem : code κ (⊤ : L.Sentenceω) ∈
+      ZFSet.range fun k => code κ ((IndexCoding.ofEncodable Unit).pad ⊤
+        (fun _ => (⊥ : L.Sentenceω)) k) := by
+    refine ZFSet.mem_range.2 ⟨1, ?_⟩
+    rw [IndexCoding.pad_of_decode_none _ (by simp [Encodable.decode_unit_succ])]
+  rw [h2, ZFSet.mem_range] at hmem
+  obtain ⟨_, hk⟩ := hmem
+  exact code_top_ne_code_bot κ hk.symm
+
+end Padding
+
+
 section Nadel
 
 variable {L : FirstOrder.Language.{0, 0}} [L.IsRelational] (κ : SymbolCoding L)
@@ -1139,16 +1176,20 @@ theorem internalScottRank_le_ordinalOf {A : ZFSet.{0}} (hA : IsAdmissible A)
     TauCeti.internalScottRank (L := L) M ≤ ordinalOf A + 1 := by
   sorry
 
-/-- §7.4: **Scott sentences in `L_A`**. If `ω ∈ A` and the internal Scott rank of a countable
-structure coded in an admissible set `A` is below the ordinal of `A`, then Tau Ceti's Scott sentence
-of the structure has its code in `A`: the codes of the Scott formulas at levels below `o(A)` are
-given by `Σ` recursion in `A`, and their conjunctions over all tuples are coded by sets
-(Montalbán, Theorem VI.15, for `A = L ω₁ᶜᵏ`). -/
-theorem code_scottSentence_mem {A : ZFSet.{0}} (hA : IsAdmissible A)
-    (hω : (Ordinal.omega0 : Ordinal.{0}).toZFSet ∈ A) [Countable M]
-    [Countable (Σ k, L.Relations k)] (e : M → ZFSet.{0}) (he : Function.Injective e)
+/-- §7.4: **Scott sentences in `L_A`**. If `ω ∈ A`, the language is admissible on `A`, and the
+internal Scott rank of a countable structure coded in `A` is below the ordinal of `A`, then the
+structure has a Scott sentence whose code lies in `A`: the codes of the Scott formulas at levels
+below `o(A)` are given by `Σ` recursion in `A`, with conjunctions over all tuples coded by sets
+(Montalbán, Theorem VI.15, for `A = L ω₁ᶜᵏ`). The sentence is not Tau Ceti's `scottSentence`,
+whose padded conjunctions record arbitrary enumerations (`code_iInfAlong_unit_ne`); it is
+equivalent to it, by `realize_scottSentence_iff`. Without `IsAdmissibleLanguage` the code of the
+structure does not determine the arities of empty relations, which the atomic diagrams record. -/
+theorem exists_scottSentence_code_mem {A : ZFSet.{0}} (hA : IsAdmissible A)
+    (hL : IsAdmissibleLanguage A κ) (hω : (Ordinal.omega0 : Ordinal.{0}).toZFSet ∈ A)
+    [Countable M] [Countable (Σ k, L.Relations k)] (e : M → ZFSet.{0}) (he : Function.Injective e)
     (hM : structCode κ e ∈ A) (hr : TauCeti.internalScottRank (L := L) M < ordinalOf A) :
-    code κ (TauCeti.scottSentence (L := L) M) ∈ A := by
+    ∃ σ : L.Sentenceω, code κ σ ∈ A ∧ ∀ (N : Type) [L.Structure N] [Countable N],
+      SentenceInf.Realize σ N ↔ Nonempty (M ≃[L] N) := by
   sorry
 
 end Nadel
