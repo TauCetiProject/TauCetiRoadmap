@@ -44,9 +44,10 @@ Proved here:
   from its form on Baire space through a continuous surjection;
 * `omega1CK_mem_orbitStable`, `orbitRank_le_omega1CK`, `internalScottRank_le`: the effective
   Nadel bound in Tau Ceti's vocabulary, from its tuple form;
-* `IsComputableStructure.of_finite`: the finite-language case of computable structures;
-* `IsHarrisonOrder.isComputableStructure`, `exists_orbitRank_eq`, `internalScottRank_eq`:
-  a Harrison order attains the bound, from the fixed-witness lemma and the tuple form.
+* `IsHarrisonOrder.isComputableStructure`, from the admitted finite-language case
+  `IsComputableStructure.of_finite`;
+* `exists_orbitRank_eq`, `internalScottRank_eq`: a Harrison order attains the bound, from the
+  fixed-witness lemma and the tuple form.
 
 Admitted, with `sorry`: every other theorem below.
 
