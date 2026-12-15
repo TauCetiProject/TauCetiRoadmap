@@ -1,0 +1,12 @@
+# Progress log: StableLevyTrees
+
+An append-only record of what landed on the StableLevyTrees roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"78fb492c53304a3b58ef745c4fd84eb5dda0f115","prs":[59545],"roadmap":"StableLevyTrees","to_sha":"46823f4f3d63688b79a29b2ea7f40ec858f0d2fe"}-->
+## StableLevyTrees: 2026-12-15 to 2026-12-15 (`78fb492` to `46823f4`)
+
+The roadmap's first contribution is the discrete coding of a forest that the forest invariance principle runs on (TauCeti#59545). An infinite offspring sequence now has its Łukasiewicz walk [`forestWalk`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/Lukasiewicz.html#TauCeti.forestWalk), its height process [`forestHeight`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/Lukasiewicz.html#TauCeti.forestHeight), which is identified with the backward weak-record count of the walk ([`forestHeight_eq_card_filter_lukasiewiczPath`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/Lukasiewicz.html#TauCeti.forestHeight_eq_card_filter_lukasiewiczPath)), and a contour on Duquesne and Le Gall's padded clock, where each tree takes two ticks per vertex. The main theorem of this part, [`forestContourSeq_eq_paddedForestContour`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/ForestContour.html#TauCeti.forestContourSeq_eq_paddedForestContour), says that the contour read off the sequence agrees, throughout the forest, with the concatenated contours of the plane trees it codes, each followed by one extra zero, whatever letters come later.
+
+The window also proves the deterministic inputs that later compare the contour with the height. Between consecutive first visits the interpolated contour stays within the height increment plus one of the height (Duquesne–Le Gall (2.34), [`abs_forestContour_sub_forestHeight_le`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/ForestContour.html#TauCeti.abs_forestContour_sub_forestHeight_le)), and the inverse clock stays within half the height plus one of half the time ((2.35), [`abs_sub_half_le_of_firstVisit`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Tree/Plane/ForestContour.html#TauCeti.abs_sub_half_le_of_firstVisit)). Nothing probabilistic has landed yet: there are no extinction asymptotics, no weak-record limit and no invariance principle itself.
