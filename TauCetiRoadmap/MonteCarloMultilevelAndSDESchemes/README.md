@@ -63,8 +63,7 @@ that combination.
 - A Brownian motion relative to a filtration `F` satisfies `IsFilteredBrownian F P B`. An
   m-dimensional Brownian motion `W : Fin m → ℝ≥0 → Ω → ℝ` satisfies `IsFilteredBrownian` in each
   coordinate and `IsBrownianVector P W`. The Itô integral `I` of a strongly predictable `H`
-  against `B` is described by `IsItoIntegral F P B H I`. These five definitions, with
-  `ElementaryIntegrand`, are verbatim local copies of StochasticCalculus (Conventions, §§1.3, 3.2
+  against `B` is described by `IsItoIntegral F P B H I`. These five definitions are verbatim local copies of StochasticCalculus (Conventions, §§1.3, 3.2
   and 6.4).
 - A solution of dX = a(t, X) dt + Σⱼ bⱼ(t, X) dWʲ is a strongly adapted and strongly progressive
   process `X` with almost surely continuous paths, given processes `H j` equal to bⱼ(t, X t) almost
@@ -569,7 +568,7 @@ Euler–Maruyama and the variance-reduction devices are the suppliers'.
 
 - Conventions: `nnvolume` and `timeMeasure`, copied verbatim.
 - §1.3: `IsFilteredBrownian`, copied verbatim.
-- §3.2: `ElementaryIntegrand` and `IsItoIntegral`, copied verbatim, and the existence,
+- §3.2: `IsItoIntegral`, copied verbatim, and the existence,
   uniqueness, congruence and isometry of the Itô integral, consumed in Layers 3 and 4.
 - §5.1: Itô's formula for C² functions, consumed in §§3.1 and 3.3.
 - §6.4: `IsBrownianVector`, copied verbatim.
