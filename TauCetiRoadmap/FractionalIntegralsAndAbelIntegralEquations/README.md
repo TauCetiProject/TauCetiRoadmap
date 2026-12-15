@@ -472,8 +472,7 @@ p. 40.
 - Target in prose: the bound on `X²_c`: for `c > 0` and `f ∈ X²_{c + Re α}`, `x^α f` lies in
   `X²_c` and `I^α_− f = (x^α f) ⋆ k_−` with `k_−(u) = (1 − u)_+^{α−1}/Γ(α)` in
   `X_c`, so the convolution theorem of MellinTransformOnWeightedSpaces §4.3 gives
-  `I^α_− f ∈ X²_c` with the multiplier above on the line; Young's inequality for `(0, ∞)` with
-  the measure `dx/x` (Tau Ceti's Young inequality, transported by `x = e^u`) gives
+  `I^α_− f ∈ X²_c` with the multiplier above on the line, and its norm bound gives
   `‖I^α_− f‖_{X²_c} ≤ ‖x^α f‖_{X²_c} ‖k_−‖_{X_c} = B(c, Re α)/|Γ(α)| ‖f‖_{X²_{c+Re α}}`.
 
 Route: following Sneddon and Debnath–Bhatta, `I^α_− f = F ⋆ k_−` (Mellin convolution) with
@@ -502,7 +501,7 @@ Mathlib's `mellin_comp_inv`.
 
 *Needs:* 1.1, 4.1, 4.2; MellinTransformOnWeightedSpaces §§1.1 and 4.3; Mathlib's `mellin`,
 `MellinConvergent`, `HasMellin`, `mellin_cpow_smul`, `mellin_comp_inv`; Tau Ceti's Mellin
-convolution theorem, uniqueness on one line and Young's inequality.
+convolution theorem and uniqueness on one line.
 
 ## Layer 6: Erdélyi–Kober operators
 
@@ -741,8 +740,8 @@ still satisfies the formula at `r = 1/2`.
   `π^{(n−1)/2} I^{(n−1)/2}_{−,2}` with the quadratic Weyl integral of 6.1 (Rubin Lemma 4.17,
   p. 135), and (§6.2) inverts it with the semigroup law of the quadratic Weyl integrals of 6.1 and,
   at `n = 2`, the Abel inversion of 7.2 (Rubin Theorem 4.20, p. 136). The step
-  `−D I^m_{−,2} = I^{m−1}_{−,2}` with `D = (2r)⁻¹ d/dr` that inverts the integer orders is
-  RadonTransform's own.
+  that inverts the integer orders, `−D I^m_{−,2} f = I^{m−1}_{−,2} f` for `m ≥ 2` and
+  `−D I^1_{−,2} f = f` almost everywhere, with `D = (2r)⁻¹ d/dr`, is RadonTransform's own.
 
 ## Scope and ownership
 
@@ -833,13 +832,12 @@ Not owned here:
     `∫_0^∞ t^{a−1} (x + t)^{−(a+b)} dt = Γ(a)Γ(b)/Γ(a + b) x^{−b}` for `Re a, Re b > 0`, `x > 0`
     (4.2);
   - `TauCeti/Analysis/Convolution/Young.lean`: Young's inequality `‖f ⋆ g‖_p ≤ ‖f‖₁ ‖g‖_p` for
-    `1 ≤ p ≤ ∞` and an s-finite right-invariant measure on an additive group (1.1, and the
-    `X²_c` bound of 5.1 on `(0, ∞)` with `dx/x`);
+    `1 ≤ p ≤ ∞` and an s-finite right-invariant measure on an additive group (1.1);
   - `TauCeti/MeasureTheory/Integral/IntervalIntegral/AbsolutelyContinuousFun.lean`: the
     fundamental theorem of calculus for absolutely continuous functions with values in a
     finite-dimensional space (3.1).
 
-### From FractionalCalculusAndMittagLeffler
+### From [FractionalCalculusAndMittagLeffler](../FractionalCalculusAndMittagLeffler/README.md)
 
 - §1.1: the `L¹` bound and the semigroup law of `TauCeti.fractionalIntegral` for real orders,
   almost everywhere and at every point when `μ + ν ≥ 1` (Checks of 1.1–1.2).
@@ -848,7 +846,7 @@ Not owned here:
 - §2.2: the correction term `I^α D^α f = f − g(0) x^{α−1}/Γ(α)` for real `0 < α < 1` and
   real-valued `f` (Check of 3.1).
 
-### From MellinTransformOnWeightedSpaces
+### From [MellinTransformOnWeightedSpaces](../MellinTransformOnWeightedSpaces/README.md)
 
 - §1.1: the spaces `X_c` and the weighted norm.
 - §2.1: the integral rule `mellin (∫_0^x f) s = −mellin f (s + 1)/s` for `Re s < 0`, named in
