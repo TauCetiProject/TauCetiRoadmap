@@ -1554,11 +1554,7 @@ TS 7B–7E with the weight `P(m)` carried along each term and the Gauss sums unt
   `ℤⁿ` into the classes `y + cℤⁿ`: since `A` is even, `e^{π i A[y + cx] a/c} = e(a A[y]/(2c))`, and
   `P(y + cx) = c^ν P(y/c + x)`. Applying 5.9 at `v = y/c` and `σ = (cτ + d)/c`, as TS 7B applies
   TS 4C, gives
-
-  ```text
-  Θ_{A,P}(Mτ) = (det A)^{−1/2} (−1)^ν ((cτ + d)/(ic))^k (cτ + d)^ν ∑_{m ∈ A⁻¹ℤⁿ} G_A(a, c; m) e(d A[m]/(2c)) P(m) e^{π i τ A[m]}
-  ```
-
+  `Θ_{A,P}(Mτ) = (det A)^{−1/2} (−1)^ν ((cτ + d)/(ic))^k (cτ + d)^ν ∑_{m ∈ A⁻¹ℤⁿ} G_A(a, c; m) e(d A[m]/(2c)) P(m) e^{π i τ A[m]}`,
   with `G_A(a, c; m) = ∑_{y ∈ ℤⁿ/cℤⁿ} e(a A[y]/(2c) + A[y, m]/c)`, TS 6A's twisted Gauss sum of
   `stdLattice A`; the factor `c^ν` cancels against `σ^{k+ν}`. For `θ_{A,w,P}` the same holds with
   `w + ℤⁿ` split modulo `cℤⁿ` and TS 7E's Gauss sums over translates `ZLattice.cosetGaussSum` in
@@ -1590,6 +1586,10 @@ TS 7B–7E with the weight `P(m)` carried along each term and the Gauss sums unt
   `−M` has `c > 0` and the same slash up to the sign `(−1)^{k+ν}`. Mathlib's
   `OnePoint.isZeroAt_iff_exists_SL2Z` turns these limits into the vanishing at every cusp;
   holomorphy is 5.8, and the bundled forms and the two spellings are built as in TS 7D.
+
+API and acceptance statements:
+
+- `exists_cuspForm_harmonicTheta_level`: For `A` even of rank `n = 2k`, with the level `N` and nebentypus `χ_A` of `stdLattice A`, and a homogeneous `P` of degree `ν > 0` with `IsHarmonic A P`, `Θ_{A,P}` is the underlying function of a Mathlib `CuspForm` of weight `k + ν` on `Γ₁(N)` in `cuspFormCharSpace (k + ν) (MulChar.toUnitHom χ_A)`.
 
 API:
 

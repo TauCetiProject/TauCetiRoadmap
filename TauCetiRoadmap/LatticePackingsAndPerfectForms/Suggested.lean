@@ -12,6 +12,8 @@ import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.Quadratic
 import TauCeti.LinearAlgebra.IntegralLattice.PosDef.Gram
 import TauCeti.LinearAlgebra.IntegralLattice.Discriminant.OrthogonalGroup
 import TauCeti.LinearAlgebra.IntegralLattice.Rank24.Leech.Basic
+import TauCeti.NumberTheory.ModularForms.ThetaSeries.Nebentypus
+import TauCeti.NumberTheory.ModularForms.DiamondOperators
 
 /-!
 # Lattice packings and perfect forms: target signatures
@@ -581,6 +583,21 @@ theorem exists_cuspForm_harmonicTheta {L : IntegralLattice V} (hL : L.IsPosDef) 
     (hhom : P ∈ MvPolynomial.homogeneousSubmodule (Fin n) ℝ d) :
     ∃ f : CuspForm (CongruenceSubgroup.Gamma 1) ((k : ℤ) + d),
       ∀ τ, f τ = PosDefForm.harmonicTheta (gramForm hL b) P τ := sorry
+
+/-- **5.10. Hecke's theorem at every level.** For an even form `A` of rank `n = 2k`, of level `N`
+and nebentypus `χ_A` (those of `stdLattice A`), and a homogeneous `P` of degree `ν > 0` with
+`IsHarmonic A P`, `Θ_{A,P}` is a cusp form of weight `k + ν` on `Γ₁(N)` on which the diamond
+operators act by `χ_A`, that is, in `S_{k+ν}(Γ₀(N), χ_A)`; stated as the existence of a Mathlib
+`CuspForm` with the same values. `hE` is the even rank the nebentypus takes as an argument. -/
+theorem exists_cuspForm_harmonicTheta_level {n k ν : ℕ} (A : PosDefForm n)
+    (hA : ZLattice.IsEven (PosDefForm.stdLattice A))
+    (hE : Even (Module.finrank ℝ (PosDefForm.FormSpace A))) (hn : n = 2 * k) (hν : 0 < ν)
+    (P : MvPolynomial (Fin n) ℝ) (hP : PosDefForm.IsHarmonic A P)
+    (hhom : P ∈ MvPolynomial.homogeneousSubmodule (Fin n) ℝ ν) :
+    ∃ f : CuspForm ((CongruenceSubgroup.Gamma1 (ZLattice.level (PosDefForm.stdLattice A))).map
+        (Matrix.SpecialLinearGroup.mapGL ℝ)) ((k : ℤ) + ν),
+      f ∈ TauCeti.cuspFormCharSpace ((k : ℤ) + ν) (MulChar.toUnitHom (hA.nebentypus ℂ hE)) ∧
+      ∀ τ, f τ = PosDefForm.harmonicTheta A P τ := sorry
 
 /-- **5.7. Venkov's theorem.** Every nonempty shell of an extremal even unimodular lattice of
 rank `24m + 8r` is a spherical `t`-design, `t = 11, 7, 3` for `r = 0, 1, 2`. The shell of norm
