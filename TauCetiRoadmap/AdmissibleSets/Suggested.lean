@@ -58,10 +58,10 @@ stated for admissible sets; the roadmap states it for every model of `KP`.
 
 Proved: `KP.realize_collection` and `KP.realize_foundationSchema` (the sentences say what they
 should), `mem_of_pair_mem_left`, `mem_of_pair_mem_right`, the closure fields of
-`admissibleFragment`, `InternalDerives.mem` (internally derivable codes lie in `A`), the countability of the symbols of an admissible language on a countable
-set, the sentence form of `realize_iff_of_code_eq`, and `exists_countable_representative` (a theory
-with countably many codes has a countable subtheory with the same codes and models) from
-`realize_iff_of_code_eq`.
+`admissibleFragment`, `InternalDerives.mem` (internally derivable codes lie in `A`), the
+countability of the symbols of an admissible language on a countable set, the sentence form of
+`realize_iff_of_code_eq`, and `exists_countable_representative` (a theory with countably many
+codes has a countable subtheory with the same codes and models) from `realize_iff_of_code_eq`.
 
 Admitted, with `sorry`: every other theorem below.
 -/
