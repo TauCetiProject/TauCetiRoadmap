@@ -1054,6 +1054,9 @@ For a semigroup `S` with left cancellation (`[Semigroup S] [IsLeftCancelMul S]`;
 which exist exactly for amenable groups (Tau Ceti `amenable_iff_exists_seq`). For `A : Set S`,
 the *upper density along `F`* is `d̄_F(A) = limsup_{n → ∞} #(A ∩ F n) / #(F n) ∈ [0, 1]`, the
 lower density uses `liminf`, and the *density* `d_F(A)` is their common value when they agree.
+For countable groups these are the Følner sequences, upper densities and densities of
+BeiglbockBergelsonFish2010, equations (2) and (3), pp. 2–3 of arXiv version 1; the form for
+semigroups with left cancellation is this roadmap's own.
 §1.1's natural density and §2.5's density one relative to a Følner sequence are the densities along
 the initial segments of `(ℕ, +)` below and along the specified sequence.
 
@@ -1098,15 +1101,18 @@ are `F ⌊X⌋₊` and `B ⌊X⌋₊`, so the proportion at the cutoff `X` is th
 ### 2.5b Upper Banach density
 
 For `S` as in §2.5a and `A : Set S`, the *upper Banach density* `d*(A)` is the supremum of
-`d̄_F(A)` over all left Følner sequences `F`, in `[0, 1]`, and `0` when `S` has none. Prove that it
-is monotone, subadditive and invariant under `s • ·` and `(s * ·) ⁻¹'`, that `d̄_F(A) ≤ d*(A)` for
-every `F`, and that `d*(A) > 0` iff some left Følner sequence has a positive
+`d̄_F(A)` over all left Følner sequences `F`, in `[0, 1]`, and `0` when `S` has none
+(BeiglbockBergelsonFish2010, equation (4), p. 3 of arXiv version 1, for countable amenable groups).
+Prove that it is monotone, subadditive and invariant under `s • ·` and `(s * ·) ⁻¹'`, that
+`d̄_F(A) ≤ d*(A)` for every `F`, and that `d*(A) > 0` iff some left Følner sequence has a positive
 density `d_F(A)` (pass to a subsequence along which the limsup is a limit). For `(ℕ, +)` prove
-`d*(A) = lim_{N → ∞} max_m #(A ∩ {m + 1, …, m + N}) / N`, the limit existing because
+the interval form `d*(A) = lim_{N → ∞} max_m #(A ∩ {m + 1, …, m + N}) / N` (on `ℤ`, the definition
+of BeiglbockBergelsonFish2010, equation (1), p. 1, which their Remark 1.1, p. 3, identifies with
+equation (4)), the limit existing because
 `N ↦ max_m #(A ∩ {m + 1, …, m + N})` is subadditive (Mathlib `Subadditive.tendsto_lim`): windows
 of lengths `n + 1` attaining the maxima form a left Følner sequence, which gives `≥`, and averaging
 a Følner window `F` over its translates `F + j`, `j < N`, gives `≤`. In `ℕ+` the sets with
-`d*(A) > 0` are the multiplicatively large sets.
+`d*(A) > 0` are the multiplicatively large sets (Bergelson2006, Definition 5.4, p. 1675).
 
 *Needs:* §2.5a; Mathlib `Subadditive.tendsto_lim`.
 
@@ -2621,7 +2627,10 @@ continuous function on a compact space being bounded above; the class also conta
 potentials and potentials taking the value `-∞`. For a probability `ν`, the integral is
 `∫ φ dν = (M : EReal) - ∫⁻ x, ((M : EReal) - φ x).toENNReal ∂ν ∈ [-∞, M]`; for an arbitrary
 measurable `φ : X → EReal` it is defined as the supremum over real `M` of the right side, which is
-`∫ min φ M dν`, and for `φ ≤ M` it is the displayed value. The orbit sums of `φ` under a measurable
+`∫ min φ M dν`, and for `φ ≤ M` it is the displayed value, the extended Lebesgue integral
+`∫ φ⁺ dν - ∫ φ⁻ dν`, whose first term is finite; for an arbitrary `φ` the supremum reads that
+difference as `-∞` when both terms are infinite, a convention of this roadmap's own. The orbit sums
+of `φ` under a measurable
 `T` are `birkhoffSum T φ n` in `EReal`, and its time integral `∫_0^t φ (s +ᵥ x) ds` along a
 measurable flow, for `t ≥ 0`, is `M t` minus
 `∫⁻ s in Set.Icc 0 t, ((M : EReal) - φ (s +ᵥ x)).toENNReal`.
@@ -2655,7 +2664,8 @@ P_T(φ) = ⨆ ν ∈ invariantProbabilities T, (h_ν(T) : EReal) + ∫ φ dν
 with `h_ν(T)` GeometryOfNumbersAndQuadraticArithmetic §4.2's `measureEntropy` coerced through
 `ℝ≥0∞ → EReal` and the integral of §8.7. `EReal` addition has `⊤ + ⊥ = ⊥` (Mathlib `EReal.add_bot`),
 so an invariant probability of infinite entropy with `∫ φ dν = -∞`, whose sum is not defined in the
-extended reals, contributes nothing, and the supremum is `⊥` when there is no invariant probability.
+extended reals, contributes nothing (a convention of this roadmap's own), and the supremum is `⊥`
+when there is no invariant probability.
 For a measurable flow, the variational pressure `P_flow(φ)` is the same supremum over the
 probabilities invariant under every time-`t` map, with `h_ν((1 : ℝ) +ᵥ ·)`. Prove:
 
@@ -2690,7 +2700,8 @@ ArithmeticDynamics §2.7; Mathlib `EReal`, `Flow.restrict`, `Flow.toAddAction`.
 ### 8.9 Equilibrium measures of potentials bounded above
 
 For `T` and `φ` as in §8.8, an *equilibrium measure* of `φ` is a `ν ∈ invariantProbabilities T` for
-which the sum `h_ν(T) + ∫ φ dν` is defined (`h_ν(T) = ⊤` and `∫ φ dν = ⊥` do not both hold) and
+which the sum `h_ν(T) + ∫ φ dν` is defined (`h_ν(T) = ⊤` and `∫ φ dν = ⊥` do not both hold, a
+condition of this roadmap's own, matching the convention of §8.8) and
 `(h_ν(T) : EReal) + ∫ φ dν = P_T(φ)`. For a measurable flow, the equilibrium measures of `φ` are
 defined in the same way with the flow-invariant probabilities, `h_ν((1 : ℝ) +ᵥ ·)` and
 `P_flow(φ)`. The definedness condition holds whenever `⨆ ν, h_ν(T) < ⊤`, for instance for
@@ -2992,3 +3003,12 @@ above; §§2.5, 4.6 and 5.6 use it.
   classification*](https://arxiv.org/abs/1901.06559v5), arXiv:1901.06559v5 (2019, revised 2023),
   Definition 1.3, p. 3 (rank-one and Kronecker factors, §0.11) and Theorem 1.9, p. 5, cited by the
   numbering of that version.
+- M. Beiglböck, V. Bergelson and A. Fish, [*Sumset phenomenon in countable amenable
+  groups*](https://arxiv.org/abs/0905.2278v1), Adv. Math. 223 (2010), 416–432, cited by the
+  numbering of arXiv:0905.2278v1 (2009): equations (2)–(4), pp. 2–3 (Følner sequences, upper
+  density and upper Banach density, §§2.5a, 2.5b), equation (1), p. 1, and Remark 1.1, p. 3 (the
+  interval form on `ℤ`, §2.5b).
+- V. Bergelson, [*Ergodic Ramsey theory: a dynamical approach to static
+  theorems*](https://people.math.osu.edu/bergelson.1/Madrid.pdf), Proceedings of the International
+  Congress of Mathematicians, Madrid 2006, Vol. II, European Mathematical Society (2006),
+  1655–1678, Definition 5.4, p. 1675 (multiplicatively large sets, §2.5b).
