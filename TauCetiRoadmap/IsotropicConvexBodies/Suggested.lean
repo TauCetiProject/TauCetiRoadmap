@@ -1,5 +1,7 @@
 import Mathlib
 import TauCeti.Analysis.Convex.LogConcave
+import TauCeti.Analysis.Convex.Polar.Basic
+import TauCeti.Probability.Cdf.KolmogorovDist
 import TauCeti.Probability.Concentration.Poincare.Constant
 import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 
@@ -170,18 +172,15 @@ theorem thinShellVar_le_of_convexBody {K : ConvexBody (Eₙ n)}
 
 /-! ## Layer 7: the Bourgain–Milman inequality, the slicing theorem and Busemann–Petty -/
 
-/-- 7.3 The polar body `K° = {y : ⟪x, y⟫ ≤ 1 for all x ∈ K}`, the one-sided polar of
-ConvexAnalysisAndDuality §2.2 for the inner product. -/
-def polar (K : ConvexBody (Eₙ n)) : Set (Eₙ n) :=
-  {y | ∀ x ∈ (K : Set (Eₙ n)), ⟪x, y⟫ ≤ 1}
-
 /-- 7.3 The Bourgain–Milman inequality: `(volume K · volume K°)^{1/n} ≥ c/n` for every convex body
-with `0` in its interior. -/
+with `0` in its interior, where `K° = {y : ⟪x, y⟫ ≤ 1 for all x ∈ K}` is Tau Ceti's one-sided polar
+`TauCeti.convexPolar` for the inner product. -/
 theorem exists_bourgainMilman :
     ∃ c : ℝ, 0 < c ∧ ∀ (n : ℕ), 0 < n → ∀ K : ConvexBody (Eₙ n),
       (0 : Eₙ n) ∈ interior (K : Set (Eₙ n)) →
         c / n ≤ ((volume (K : Set (Eₙ n))).toReal *
-          (volume (polar K)).toReal) ^ ((1 : ℝ) / n) := by
+          (volume (TauCeti.convexPolar (innerₗ (Eₙ n)) (K : Set (Eₙ n)))).toReal) ^
+            ((1 : ℝ) / n) := by
   sorry
 
 /-- 7.4 The slicing theorem: the isotropic constant of a log-concave probability measure on `ℝⁿ`
@@ -215,17 +214,13 @@ theorem exists_busemannPetty :
 
 /-! ## Layer 8: the central limit theorem for convex bodies -/
 
-/-- Conventions. The Kolmogorov distance between two laws on `ℝ`. -/
-def kolmogorovDist (P Q : Measure ℝ) : ℝ :=
-  ⨆ t : ℝ, |(P (Iic t)).toReal - (Q (Iic t)).toReal|
-
 /-- 8.1 The marginal of `μ` in the direction `θ`: the law of `⟪X, θ⟫`. -/
 def marginal (μ : Measure (Eₙ n)) (θ : Eₙ n) : Measure ℝ :=
   μ.map fun x ↦ ⟪x, θ⟫
 
 /-- 8.4 The central limit theorem for isotropic log-concave measures with the rate `n^{−1/3}`:
 outside a set of directions of measure at most `C √n exp(−c n^{1/3})`, the marginal is within
-Kolmogorov distance `C n^{−1/3}` of the standard Gaussian. -/
+Kolmogorov distance `C n^{−1/3}` (`ProbabilityTheory.kolmogorovDist`) of the standard Gaussian. -/
 theorem exists_clt_rpow :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ (n : ℕ), 1 ≤ n → ∀ f : (Eₙ n) → ℝ≥0∞,
       IsLogConcaveDensity f → IsIsotropic (lcMeasure f) →

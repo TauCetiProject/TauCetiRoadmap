@@ -35,8 +35,8 @@ pushes `e^{−ψ} dx` to the given measure, the Monge–Ampère equation it solv
 manifold `(ℝⁿ, ∇²ψ, e^{−ψ} dx)` (Cordero-Erausquin–Klartag [CEK], Klartag [Kla14]). The roadmap
 builds on Tau Ceti's log-concave functions, Prékopa–Leindler inequality and Poincaré inequality;
 on OptimalTransport, which supplies Brenier's theorem and Caffarelli's regularity theory; on
-MarkovDiffusionOperators, which supplies the `Γ₂` calculus and the Brascamp–Lieb inequality; and on
-BanachSpaceTheory, which supplies John's theorem and concentration on the sphere.
+MarkovDiffusionOperators, which supplies the `Γ₂` calculus and the Brascamp–Lieb inequality. John's
+theorem and concentration on the sphere are in Tau Ceti.
 
 Layer 1 develops log-concave probability measures. Layer 2 introduces isotropic position and the
 isotropic constant. Layer 3 relates the isotropic constant to hyperplane sections and states the
@@ -100,7 +100,8 @@ consume milestone 1; milestone 4 also consumes §8.3 of milestone 3.
 - **`H⁻¹` norm.** For a probability measure `μ` and `f ∈ L²(μ)` with `∫ f dμ = 0`,
   `‖f‖_{H⁻¹(μ)} = sup {∫ f g dμ : g ∈ C_c^∞(E), ∫ ‖∇g‖² dμ ≤ 1}`, in `[0, ∞]`.
 - **Distances between laws on `ℝ`.** The Kolmogorov distance is
-  `d_K(P, Q) = sup_t |P((−∞, t]) − Q((−∞, t])|`; `Φ` is the distribution function of the standard
+  `d_K(P, Q) = sup_t |P((−∞, t]) − Q((−∞, t])|`, Tau Ceti's `ProbabilityTheory.kolmogorovDist P Q`
+  for probability measures `P`, `Q`; `Φ` is the distribution function of the standard
   Gaussian law (`ProbabilityTheory.gaussianReal 0 1`).
 - **Constants.** "Universal constant" means a positive real independent of `n`, `E` and the
   measure. Statements with universal constants are stated as `∃ C > 0, ∀ n, …`, with `C` before
@@ -256,10 +257,13 @@ convexity and the inclusion `B_E ⊆ K` are closed conditions. Route for the rep
 `−K ⊆ n K` (Minkowski–Radon, from the `1/(n−1)`-concavity of the parallel section function along
 each direction, by the Brunn–Minkowski inequality), so `K ⊆ n (K ∩ −K)`; John's theorem for the
 symmetric body `K ∩ −K` gives an ellipsoid `𝓔` with `𝓔 ⊆ K ∩ −K ⊆ √n 𝓔`, hence
-`𝓔 ⊆ K ⊆ n^{3/2} 𝓔`.
+`𝓔 ⊆ K ⊆ n^{3/2} 𝓔`. Tau Ceti states John's theorem for the unit ball of a norm: take the gauge of
+`K ∩ −K` as the norm, a maximal-volume ellipsoid `T` for it, and `𝓔 = T(B_E)`. Then `‖T‖ ≤ 1` is
+the first inclusion and `‖x‖ ≤ √n ‖T x‖` the second.
 
-*Needs:* §2.2, §3.1; BanachSpaceTheory §7.2; Tau Ceti `volume_rpow_add_volume_rpow_le`; Mathlib
-`TopologicalSpace.Closeds`.
+*Needs:* §2.2, §3.1; Tau Ceti `exists_isMaxVolumeEllipsoid`,
+`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_le_sqrt_finrank_mul_norm_apply` and
+`volume_rpow_add_volume_rpow_le`; Mathlib `TopologicalSpace.Closeds`.
 
 **Checks.**
 - The triangle with barycenter `0` and vertices `v₁, v₂, v₃` (`v₁ + v₂ + v₃ = 0`): `−K` is the
@@ -697,8 +701,8 @@ the open convex set `Ω = {Λ_μ < ∞}`; that version is not a target here.
 Prove the Bourgain–Milman inequality by the convex-geometric route of Giannopoulos, Paouris and
 Vritsiou [GPV, Theorem 3.3]: there is a universal `c > 0` such that every convex body `K` in `E` of
 dimension `n` with `0` in its interior satisfies `(volume K · volume K°)^{1/n} ≥ c/n`, where
-`K° = {y : ⟪x, y⟫ ≤ 1 for all x ∈ K}` is the one-sided polar `convexPolar` of
-ConvexAnalysisAndDuality §2.2 for the inner product. For convex bodies `A`, `B`, write `N(A, B)` for
+`K° = {y : ⟪x, y⟫ ≤ 1 for all x ∈ K}` is Tau Ceti's one-sided polar `TauCeti.convexPolar` for the
+inner product. For convex bodies `A`, `B`, write `N(A, B)` for
 the least number of translates of `B` covering `A`, and, for an integrable log-concave `f` with
 `f(0) > 0` and `p > 0`, `K_p(f) = {x : p ∫₀^∞ f(rx) r^{p−1} dr ≥ f(0)}`, so that `K_f` of §2.3 is a
 dilate of `K_{n+2}(f)`. Prove along the way:
@@ -738,9 +742,8 @@ applied to `T`, gives
 `n (volume K · volume K°)^{1/n} ≥ c/L_T ≥ c′ (n (volume K · volume K°)^{1/n})^{1/2}`; the general
 case follows from the first inequality of the third item.
 
-*Needs:* §7.1, §1.3, §1.4, §1.5, §2.2, §2.3, §3.1; ConvexAnalysisAndDuality §2.2;
-MeanWidthAndCauchyFormulas §2.2; Tau Ceti
-`volume_rpow_add_volume_rpow_le`.
+*Needs:* §7.1, §1.3, §1.4, §1.5, §2.2, §2.3, §3.1; MeanWidthAndCauchyFormulas §2.2;
+Tau Ceti `convexPolar` and `volume_rpow_add_volume_rpow_le`.
 
 **Checks.**
 - The cube `[−1, 1]ⁿ` has polar the cross-polytope, and `volume K · volume K° = 4ⁿ/n! ≥ (4/n)ⁿ`.
@@ -820,7 +823,8 @@ log-concave on `E` and `μ{x : |‖x‖/√n − 1| > ε} < ε`, then
 Lipschitz functions `θ ↦ M(θ, t)` of §8.1 at `⌈1/ε⌉` levels `t`, monotonicity in `t`, and the
 comparison of the average `∫ M(θ, t) dσ_E(θ)`, the law of `‖X‖ ⟪U, θ⟫/√n`, with `Φ` by §8.2.
 
-*Needs:* §§8.1–8.2; BanachSpaceTheory §7.3.
+*Needs:* §§8.1–8.2; Tau Ceti
+`LipschitzWith.measureReal_uniformSphereMeasure_setOf_le_abs_sub_integral_le`.
 
 ### 8.4 The central limit theorem with the rate `n^{−1/3}`
 
@@ -909,9 +913,18 @@ estimates of [GPV]; the needle decomposition and the geometric Kannan–Lovász�
 Brenier's theorem, Caffarelli's section estimates and higher interior regularity (OptimalTransport);
 Aleksandrov solutions, Morrey's inequality and the Brunn–Minkowski inequality (Tau Ceti); the `Γ₂`
 calculus, essential self-adjointness and ergodicity of Gibbs triples and the Brascamp–Lieb
-inequality (MarkovDiffusionOperators); John's theorem and concentration on the sphere
-(BanachSpaceTheory); subgradients and functions of Legendre type (ConvexAnalysisAndDuality); the
-Rogers–Shephard inequality (MeanWidthAndCauchyFormulas).
+inequality (MarkovDiffusionOperators); John's theorem, concentration on the sphere, the one-sided
+polar and the Kolmogorov distance (Tau Ceti); subgradients and functions of Legendre type
+(ConvexAnalysisAndDuality); the Rogers–Shephard inequality (MeanWidthAndCauchyFormulas).
+
+**Related Lean work.** The directory
+[`PaperLib/Geometry/IsotropicConvex`](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Geometry/IsotropicConvex)
+of google-deepmind/formal-papers (Apache-2.0) contains proofs of several inputs of Layers 1, 2 and
+4: the moments of log-concave measures, the isotropic position of convex bodies, a universal lower
+bound on `L_K`, the convexity of Ball's bodies, and the value `8n` of `Var ‖X‖²` for centred
+exponential coordinates. It also defines an `H⁻¹` seminorm. Its thin-shell bound assumes the `H⁻¹` inequality and a
+Stein-kernel bound, and it states the slicing conjecture without proof; it proves none of the
+headline theorems here.
 
 **Boundaries.** No target uses stochastic localization, stochastic calculus or a stochastic
 process; diffusion generators enter only analytically, through the integrated Bochner formula of
@@ -981,6 +994,16 @@ Three blocks are left to extensions or to other roadmaps.
   (`TauCeti/Analysis/Sobolev/Morrey/Basic.lean`), Morrey's inequality on bounded convex sets.
 - `TauCeti.volume_rpow_add_volume_rpow_le`
   (`TauCeti/MeasureTheory/Measure/Lebesgue/BrunnMinkowski/Basic.lean`), Brunn–Minkowski.
+- `TauCeti.convexPolar`, with `TauCeti.mem_convexPolar`
+  (`TauCeti/Analysis/Convex/Polar/Basic.lean`), the one-sided polar, used with Mathlib's `innerₗ`.
+- `ProbabilityTheory.kolmogorovDist` (`TauCeti/Probability/Cdf/KolmogorovDist.lean`).
+- `TauCeti.exists_isMaxVolumeEllipsoid` and
+  `ContinuousLinearEquiv.IsMaxVolumeEllipsoid.norm_le_sqrt_finrank_mul_norm_apply`
+  (`TauCeti/Analysis/InnerProductSpace/JohnEllipsoid.lean`), John's theorem for the unit ball of a
+  norm.
+- `LipschitzWith.measureReal_uniformSphereMeasure_setOf_le_abs_sub_integral_le`
+  (`TauCeti/Probability/Distributions/Uniform/Sphere/Concentration.lean`), concentration on the
+  sphere: `σ{|f − ∫ f dσ| ≥ t} ≤ 2 exp(−n t²/(16π²L²))` for `f` `L`-Lipschitz on `S_E`.
 
 ### From TauCetiRoadmap.OptimalTransport
 
@@ -992,14 +1015,9 @@ regularity), §6.9 (higher interior regularity).
 §2.2 (generator and semigroup), §4.2 (`Γ₂` and `CD(ρ, n)`), Layer 9 (Gibbs measures, essential
 self-adjointness and ergodicity), Layer 11 (Brascamp–Lieb).
 
-### From TauCetiRoadmap.BanachSpaceTheory
-
-§7.2 (John's theorem), §7.3 (concentration on the sphere).
-
 ### From TauCetiRoadmap.ConvexAnalysisAndDuality
 
-§2.2 (the one-sided polar `convexPolar`), §§3.2–3.3 (subgradients and differentiability), §4.3
-(functions of Legendre type).
+§§3.2–3.3 (subgradients and differentiability), §4.3 (functions of Legendre type).
 
 ### From TauCetiRoadmap.MeanWidthAndCauchyFormulas
 
