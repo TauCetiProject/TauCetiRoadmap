@@ -3456,6 +3456,28 @@ it, projective congruence or lifting from the proved VOA model alone.
 
 #### Intertwiner and Zhu implementation pointers
 
+For 1.4, distinguish state-VOA generation from module finite generation. At
+maintained 72b113f, `Modules/Modules/FiniteGenerationProof.lean` proves
+`iterProdSpan_eq_top` for a homogeneous state set S satisfying
+`span_ℂ(S) ⊔ O₂(W) = ⊤`; its finite-set specialization has the same spanning
+premise. This is not the module finite-generation-to-weight-cosets theorem.
+`TensorCategories/Modules/LogTensorFinSpan.lean`, `exists_weight_cosets`,
+requires both C₂-cofiniteness and finite generation of the original logarithmic
+weak module. `TensorCategories/Huang/LogHuangCosetBases.lean` retains those
+premises when choosing lowest coset bases. These are source proof materials,
+not canonical target types; do not add C₂-cofiniteness to 1.4 or treat the
+C₂-dependent normal-word supplier as the unrestricted theorem.
+
+The C₂-free comparison in 1.4 must instead establish finite homogeneous module
+generators, integer weight shifts in their cyclic submodules, and finite-coset
+coverage. Once finite-coset support is proved, a global real-part lower bound is
+equivalent to lower truncation in every integer-translate coset. Together with
+finite cosets and finite-dimensional weight pieces, these bounds give finite
+weight windows below every specified real threshold. Per-coset truncation
+alone does not provide a global bound when infinitely many cosets are allowed.
+The maintained logarithmic record already assumes a global bound; it does not
+by itself implement the more general per-coset category.
+
 For 1.6a, the maintained 72b113f source Intertwining/Huang/Intertwining.lean gives complex modes, per-coset truncation and the full coefficient Jacobi family; FusionUnit.lean supplies pre/postcomposition and the vacuum-mode map. Its injectivity theorem is not by itself the complete canonical vacuum equivalence; prove the inverse using the actual module field. Source declaration names and body information are proof material, not external types required by the target.
 
 For 1.7b, LogTensorPzCompatibleLift.lean uses the genuine contragredient and actual generalized-weight blocks. Its baseModes_isJacobi, baseModes_derivative_modeDefect and compatibleLogModes_isLogIntertwining assemble the full lift; LogTensorPzForwardCompatible.lean supplies forward truncation and full compatibility. Retain each source grading/lower-bound premise when adapting it. No assumed lift record replaces those proofs, and source bodies do not establish canonical per-coset or all-branch inverse laws automatically.
