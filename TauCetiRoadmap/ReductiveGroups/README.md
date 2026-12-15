@@ -1239,6 +1239,18 @@ Layers 0–1 supply the groups of points `O(Q)`, `SO(Q)` over a field of charact
 spinor norm, and the image of `Spin → SO` on points as the kernel of the spinor norm. §9B.7 uses
 them for the field points of `Spin(q)` and its comparison with `SO(q)`.
 
+### From TauCetiRoadmap.ArithmeticDynamics
+
+Section 5.36a supplies `(G, H)`-bisets for any two groups `G` and `H`, a left `G`-action and a
+right `H`-action that commute, with no finiteness, freeness or faithfulness assumed; their
+morphisms; and the restriction of a biset along homomorphisms `G′ → G` and `H′ → H`. Section
+5.36b supplies the balanced product of a `(G, H)`-biset `X` and an `(H, K)`-biset `Y`, the quotient
+of `X × Y` by `(x·h, y) ∼ (x, h·y)` for `h ∈ H`, written with `⊗_H` there and `X ×_H Y` in
+Layer 7d, with its `(G, K)`-biset structure, its functoriality in each factor, and its unit and
+associativity isomorphisms. Layer 7d identifies each piece of its Mackey biset with such a product
+over `(L∩xMx⁻¹)^F`, with `L^F` acting on the left and `M^F` on the right through `m ↦ xmx⁻¹`. The
+linearization `Λ[X] ⊗_{ΛH} Λ[Y] ≃ Λ[X ×_H Y]` is a target of Layer 7d.
+
 ### Native quotient and isometry interfaces
 
 Use `TauCeti.CommHopfAlgCat.fppfQuotientSheaf` from
