@@ -7,8 +7,8 @@ minimization, and interior regularity of codimension-one minimizers. The same
 integral carrier supports geometric-chain comparisons in Morse theory and the
 minimizing-hypersurface input to nonspin positive mass in ambient dimensions 3–7.
 Every construction includes its restriction, locality, naturality, change-of-chart
-and normalization API. [Suggested.lean](Suggested.lean) states the Bombieri–De
-Giorgi–Giusti theorem of G7 and names the other headline theorems with the carriers
+and normalization API. [Suggested.lean](Suggested.lean) states the Euclidean
+headline theorems of G5 and G7 and names the other headline theorems with the carriers
 the pinned libraries lack to state them; this README is definitive.
 
 The ambient manifold M is Hausdorff, second countable, smooth, boundaryless and
@@ -293,6 +293,12 @@ the chain group in G3. Prove the inclusions, boundary preservation and degree-ze
 integer-atomic representation. Compactly supported finite-mass integral 0-currents
 are finite integer sums of point masses; their augmentation is the sum of those
 integers. Noncompact locally integral 0-currents need only be locally finite.
+On a Euclidean open Ω the integer-rectifiable, locally integral, integral and compactly
+supported integral currents are Tau Ceti's `Distribution.IsIntegerRectifiable`
+(`TauCeti/Analysis/Distribution/Rectifiable/IntegerRectifiable.lean`),
+`Distribution.IsLocallyIntegral`, `Distribution.IsIntegralCurrent` and
+`Distribution.IsCompactlySupportedIntegralCurrent`, with their subgroups and the boundary
+preservation of the last three (`TauCeti/Analysis/Distribution/Rectifiable/Integral.lean`).
 Ambrosio–Kirchheim's integral currents on a complete metric space are G3c's, a carrier
 of their own, and integral currents modulo p are G4f's.
 
@@ -457,6 +463,10 @@ and the relative complex as `I^c_*(X)/I^c_*(A)`. Prove boundary/inclusion proper
 quotient maps, long exact sequences and connecting signs. For smooth embedded
 subsets prove the intrinsic versus supported integral-current equivalence;
 no intrinsic classical test-form theory on a nonsmooth retract is assumed.
+On a Euclidean open Ω the complexes `I^c_*(X)` and `I^c_*(X)/I^c_*(A)` are Tau Ceti's
+`Distribution.compactlySupportedIntegralCurrentChainComplex` and
+`Distribution.relativeCompactlySupportedIntegralCurrentChainComplex`
+(`TauCeti/Analysis/Distribution/Rectifiable/ChainComplex.lean`).
 Naturality uses ambient locally Lipschitz maps on neighborhoods sending X to X′
 and A to A′, with the relevant compact/proper support hypotheses.
 
@@ -1276,6 +1286,8 @@ For a compactly supported integral (k−1)-boundary B with a nonempty filling cl
 construct mass-minimizing integral fillings in Euclidean space. Prove competitors
 can be confined to a common compact convex trap by a mass-nonincreasing Lipschitz
 projection fixing B, with the empty-boundary case separate, and apply G4.
+On a finite-dimensional real inner product space, with Tau Ceti's compactly supported
+integral currents, this existence theorem is `exists_massMinimizing_integralFilling`.
 The k=1 boundary has augmentation zero; arbitrary integral 0-currents do not all
 bound. Prove support, boundary, infimum attainment, lower semicontinuity and
 invariance under isometries/scaling. Do not state that every cycle bounds on an
@@ -1446,7 +1458,8 @@ alone is insufficient.
 
 Use GMT’s finite-perimeter structure to build the current-to-perimeter
 comparison, orientation and minimizing-set localization. In a relatively
-compact chart ball, construct the local integer BV height and show that each
+compact chart ball on which a locally integral current T of codimension one is locally
+minimizing with ∂T = 0, construct the local integer BV height of T and show that each
 superlevel boundary is a minimizing perimeter layer. Construct a finite family
 of layers whose sum agrees with the current on all
 test forms in a smaller ball. Prove the same chart comparisons for the smooth
@@ -1497,7 +1510,9 @@ to zero with the tilt excess, the positive part of the upper mass-ratio excess,
 and the metric error. For radius `r`, state the equivalent inputs with the
 rescaled metric and the `r⁻ᵐ` normalization. Prove that convergence to a
 multiplicity-one plane in G6.2 supplies the smallness hypotheses on an interior
-scale.
+scale. Simon (*Lectures on Geometric Measure Theory*, Theorem 23.1, p. 120, under the
+hypotheses 22.4, p. 114) proves the corresponding Euclidean theorem for rectifiable varifolds
+of multiplicity near one whose generalized mean curvature lies in Lᵖ, p > m.
 
 ### G6.4. Smooth regularity of minimizing graphs
 
@@ -1607,7 +1622,8 @@ first differentiability gain is the `W²,²_loc` conclusion on the weak graph.
 ### G6.5. Minimizing-cone descent and flatness
 
 *Needs:* G6.1 normal stability; G6.2 minimizing tangent cones and perimeter
-layers; G6.3–G6.4 regularity from multiplicity-one planar limits.
+layers; G6.3–G6.4 regularity from multiplicity-one planar limits; RiemannianGeometry
+R5a Gauss and Codazzi equations.
 
 Prove Simons’ identity and inequality with the chosen curvature and `B` signs.
 For a Euclidean locally mass-minimizing codimension-one integral cone `C`
@@ -1618,7 +1634,11 @@ with the oriented product `⟦ℝ⟧ × S` as a current. Identify the associated
 and tangent planes, prove conicality of `S`, and prove local mass minimality of
 `S` by lifting compact integral competitors on long bounded intervals with the
 end corrections controlled. When `D` comes from a minimizing perimeter layer,
-recover the corresponding perimeter layer in the transverse space.
+recover the corresponding perimeter layer in the transverse space. Simon (*Lectures on
+Geometric Measure Theory*, Lemma 35.5, p. 205) splits a minimizing cycle that is invariant
+under the translations along a subspace as the product of that subspace with a minimizing
+cycle, conical when the first is a cone; the argument for the invariance of `D` along `v`
+is in his proof of Theorem A.4, p. 259.
 
 **Check.** Under the product identification a plane containing `v` gives its
 oriented transverse plane with the corresponding multiplicity. For the
@@ -1788,6 +1808,11 @@ where P is Tau Ceti's perimeter `TauCeti.perimeter` for Lebesgue measure
 (`TauCeti/Analysis/BoundedVariation/Perimeter.lean`). For m=4, the ambient 8 case, the integral
 height/BV layer decomposition then proves `∂[[E]]` minimizes against **all**
 compactly supported integral-current perturbations, not only set boundaries.
+With Tau Ceti's currents, `simonsConeCurrent` is `∂[[E]]` for an orientation of ℝ⁸, the
+boundary of the Borel restriction `Distribution.massRestrict` to E of the integration
+current `Orientation.integrationCurrent` of ℝ⁸, and `localMass_simonsConeCurrent_le` is
+this minimality: for every compactly supported integral 8-current Q and every open W
+containing its support, the mass of `∂[[E]]` in W is at most that of `∂[[E]] + ∂Q`.
 Construct the cone's local integrality, multiplicity, smooth link S³×S³,
 stationarity/stability and singularity at 0. This explicit subcalibration route
 supplies the Bombieri–De Giorgi–Giusti minimality needed for the sharpness claim.
@@ -1898,7 +1923,8 @@ maps and carriers, not just abstract isomorphic groups.
   deformation, compactness, existence and minimizing regularity.
 - L. Simon, *Lectures on Geometric Measure Theory*, and *Introduction to Geometric
   Measure Theory*: first variation, monotonicity, tangent cones and minimizing
-  codimension-one regularity.
+  codimension-one regularity; the *Lectures* (Proc. Centre Math. Anal. Austral. Nat. Univ. 3,
+  1983) are cited at Theorem 23.1 with 22.4, Lemma 35.5 and Theorem A.4 (G6.3, G6.5).
 - L. Ambrosio and B. Kirchheim, [*Currents in metric spaces*](https://www.mis.mpg.de/publications/preprint-repository/article/2000/issue-21):
   metric-functional/Euclidean comparison and closure/boundary rectifiability;
   Definitions 2.2–2.6, 3.1, 3.4 and 4.2, Example 3.2, Lemma 2.9 with the remark after it,
