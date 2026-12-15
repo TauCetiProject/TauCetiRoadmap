@@ -2,7 +2,7 @@
 
 **Summary.** This roadmap constructs symmetric rigid categories interpolating symmetric, general linear, orthogonal and symplectic group representations. Their morphisms are partition diagrams, oriented pairings or Brauer diagrams. The scalar parameter is the categorical dimension of a specified generator. Finite direct sums and splitting idempotents produce the completed categories. The development includes diagram presentations, traces, universal properties, generic simple objects, integer and super specializations, and restriction functors.
 
-TemperleyLieb supplies the diagrammatic and envelope vocabulary; its planar diagrams are distinct from the partitions and crossings here. PivotalSpherical supplies trace comparisons. TannakianCategories and RepresentationTheory supply the ordinary representation categories used for specialization, not an identification of generic interpolation categories with group representations. Layers 0–1 construct diagrams and completions, Layer 2 their universal properties, Layer 3 generic representation theory and Layer 4 comparison functors.
+TemperleyLieb supplies cellular theory and additive/Karoubi envelope recognition and extension. SchurWeyl supplies native fixed-size Brauer diagrams/algebras, Specht modules and invariant theory; ClassicalGroups supplies classical dimension and branching formulas. The new constructions here are partition diagrams, varying-size and oriented Brauer categories, their symmetric extensions and interpolation comparisons. PivotalSpherical supplies scalar trace comparisons, and TannakianCategories supplies ordinary/super representation conventions. Layers 0–1 construct diagrams and completions, Layer 2 their universal properties, Layer 3 generic representation theory and Layer 4 comparison functors.
 
 ## Conventions
 
@@ -11,7 +11,8 @@ TemperleyLieb supplies the diagrammatic and envelope vocabulary; its planar diag
 - Universal-property targets are additive, idempotent-complete R-linear symmetric monoidal categories with R-bilinear tensor product. Functors are R-linear and strong symmetric monoidal; the parameter condition is equality with t·id_𝟙, without assuming End(𝟙)=R. Morphisms in the universal-property groupoids are monoidal natural isomorphisms.
 - Composition stacks diagrams and multiplies by t for each connected middle component erased. Tensor product is juxtaposition.
 - Rep(Sp_t) has generator dimension t; its classical specialization is t=2n. Construct it from the Brauer category at parameter −t with symmetry on degrees m,n multiplied by (−1)^(mn). Prove the skew-pairing and dimension comparison. Ordinary symmetry at parameter −t gives a different specification.
-- The completed categories are additive and idempotent-complete. Abelianness is a theorem in the stated generic ranges, not part of their initial definition.
+- The completed categories are additive and idempotent-complete. Generic abelianness uses TemperleyLieb §7.3: every object is a finite biproduct of pairwise orthogonal objects whose endomorphism rings are k. The simple family may be infinite; the finite-semisimple predicate is not used.
+- The diagram, base-change and API comparisons beyond the cited statements are construction targets in the specified sections.
 
 ## Layer 0: diagrams and presentations
 
@@ -19,21 +20,21 @@ TemperleyLieb supplies the diagrammatic and envelope vocabulary; its planar diag
 
 Objects are natural numbers; the basis of Hom(m,n) is the set of partitions of m lower and n upper vertices. Define outside composition Q⋆P and the number c(Q,P) of erased middle components, and set Q∘P=t^c(Q,P)(Q⋆P). Prove associativity by a three-level component comparison, identities, tensor interchange and permutation symmetry. Identify End(m) with the partition algebra. Construct basis-preserving base change.
 
-Source: EGNO §9.12, symmetric-group interpolation. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO Lemma 9.12.1 and Remark 9.12.3; Comes–Ostrik §2 for the partition presentation.
 
-*Needs:* Mathlib finite sets, equivalence relations, free modules, matrices and symmetric monoidal categories.
+*Needs:* Mathlib `Setoid`, `Finsupp`, `Module.Basis`, `CategoryTheory.SymmetricCategory` and finite equivalence relations.
 
 **Check.** An isolated closed component contributes t; two erased components contribute t² even when the surviving vertices form one block.
 
 ### 0.2 Oriented and self-dual pairings
 
-Construct the free rigid symmetric category on a generator and its dual, with loop t. Use words in + and − and opposite-label pairings after turning the inputs over. Give cups, caps, crossings, their relations and the triangle identities. Identify the endomorphism algebra of X^r⊗(X*)^s with the walled Brauer algebra. Word reordering has specified coherent isomorphisms.
+Construct the free rigid symmetric category on a generator and its dual, with loop t. Use words in + and − and opposite-label pairings after turning the inputs over. Give cups, caps, crossings, their relations and triangle identities. Identify End(X^r⊗(X*)^s) with the walled Brauer algebra constructed here.
 
-Construct the self-dual Brauer category, its presentation and its symmetric pairing. At parameter −t construct the signed symmetry and prove the symplectic comparison. This includes the actual evaluation and coevaluation maps.
+For self-dual pairings extend Tau Ceti's fixed-size Brauer diagrams to a category with varying source/target sizes. Compare each endomorphism algebra, basis, loop coefficient and base change with `TauCeti.BrauerAlgebra`. Reuse its fixed-size presentation and invariant-theory comparison. At parameter −t construct the symmetry on degrees m,n multiplied by (−1)^(mn); prove the skew evaluation/coevaluation and categorical dimension t.
 
-Source: EGNO §9.12, linear, orthogonal and symplectic interpolation. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO Remark 9.12.8 and the sign-change construction immediately before Theorem 9.12.13; Comes–Wilson §§3–4 for oriented diagrams.
 
-*Needs:* §0.1 for stacking and component lemmas; Mathlib rigid categories and free modules.
+*Needs:* §0.1 for component lemmas; Tau Ceti `BrauerDiagram`, `composeDiagram`, `middleLoopCount`, `permToBrauer` and `BrauerAlgebra`; SchurWeyl §§9.1–9.3 for fixed-size presentations and classical actions; Mathlib `CategoryTheory.RigidCategory`.
 
 **Check.** A skew form on k^(2n) gives underlying Brauer loop −2n and categorical dimension 2n in the signed category.
 
@@ -41,21 +42,19 @@ Source: EGNO §9.12, linear, orthogonal and symplectic interpolation. The additi
 
 ### 1.1 Native additive and Karoubi completions
 
-Apply finite additive completion and then the Karoubi envelope to each diagram category. Build linear, rigid and symmetric monoidal structures on the actual matrices and idempotents. Give inclusions, extension functors, natural transformations and equivalences of the relevant functor categories, including monoidal coherence. Define Rep(S_t), Rep(GL_t), Rep(O_t) and Rep(Sp_t) through these constructions.
+Apply `CategoryTheory.Mat_` and `CategoryTheory.Idempotents.Karoubi` to each diagram category. Use their native linear, monoidal and rigid instances and the strong monoidal extension along each inclusion. Construct the additional symmetric instances, symmetric extensions and comparison on monoidal natural transformations. Define Rep(S_t), Rep(GL_t), Rep(O_t) and Rep(Sp_t) by these envelopes.
 
-Source: EGNO Definitions 9.12.4, 9.12.9 and 9.12.12. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO Definitions 9.12.4, 9.12.9 and 9.12.12.
 
-*Needs:* §§0.1–0.2; Mathlib Mat_ and Karoubi; TemperleyLieb §7.1.
-
-
+*Needs:* §§0.1–0.2; Mathlib `CategoryTheory.Mat_` and `CategoryTheory.Idempotents.Karoubi`; TemperleyLieb §§7.1, 8.1 for native structures and monoidal extensions.
 
 ### 1.2 Trace and dimension
 
-Compute categorical traces by closing diagrams. Prove dim(X^m)=t^m, direct-sum additivity, cyclicity and base-change compatibility. For a retract (X,e), its dimension is the trace of e. Identify its endomorphism algebra with the corresponding idempotent corner and prove the criterion for two idempotent presentations to be isomorphic.
+Use the native pivotal trace of arbitrary endomorphisms and compute it by closing diagrams. Prove dim(X^m)=t^m, direct-sum additivity, cyclicity and base-change compatibility. For a retract (X,e), dim(X,e)=tr(e). Identify its endomorphism algebra with the idempotent corner and prove the criterion for two idempotent presentations to be isomorphic.
 
-Source: EGNO §9.12. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO p. 307 immediately after Definition 9.12.4, with its analogues after Definitions 9.12.9 and 9.12.12.
 
-*Needs:* §1.1; PivotalSpherical §2.1 for scalar trace comparisons.
+*Needs:* §1.1; Tau Ceti `leftTrace` and `trace`; PivotalSpherical §2.1 only for scalar-endomorphism comparisons.
 
 ## Layer 2: universal properties
 
@@ -63,15 +62,17 @@ Source: EGNO §9.12. The additional comparisons and APIs stated here are roadmap
 
 Prove the equivalence of groupoids between additive R-linear strong symmetric monoidal functors out of Rep(S_t), with monoidal natural isomorphisms, and commutative Frobenius algebra objects A with μ∘Δ=id_A and ε∘η=t·id_𝟙 in a target satisfying the conventions. Specify multiplication, unit, comultiplication and counit and every Frobenius and symmetry equation. Partition generators map to these maps. The target morphisms preserve multiplication, unit, comultiplication and counit. Prove that they are isomorphisms, as are monoidal natural transformations from this rigid source, and include the correspondence on transformations.
 
-Source: EGNO Theorem 9.12.5. The additional comparisons and APIs stated here are roadmap targets.
+Source: Deligne (2007) §8.3 as cited and used by Comes–Ostrik Definition 6.7; the generator/relations proof is a target here. EGNO Theorem 9.12.5 supplies labels and specialization, not this universal property.
 
-*Needs:* §§0.1, 1.1; Mathlib algebra and coalgebra objects; the Frobenius-object interface and presentation comparison constructed here.
+*Needs:* §§0.1, 1.1; Mathlib `CategoryTheory.MonObj` and `CategoryTheory.ComonObj`; the special commutative Frobenius-object equations and presentation comparison constructed here.
+
+**Check.** The Frobenius algebra k[x]/(x²), ε(1)=0 and ε(x)=1, has Δ(1)=1⊗x+x⊗1 and μΔ(1)=2x≠1. It therefore supplies no such functor, even though its Frobenius equations hold.
 
 ### 2.2 Linear and form interpolation
 
 For targets satisfying the conventions prove the equivalence of groupoids between additive R-linear strong symmetric monoidal functors out of Rep(GL_t) and dimension-t dualizable objects. For Rep(O_t) retain a specified symmetric nondegenerate pairing; for Rep(Sp_t) retain a specified skew nondegenerate pairing. Specify the isomorphisms preserving the object, duality and pairing, and prove the correspondence on monoidal natural isomorphisms.
 
-Source: EGNO Theorems 9.12.10 and 9.12.13. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO Theorems 9.12.10(ii) and 9.12.13(ii); Comes–Wilson Proposition 3.5.1.
 
 *Needs:* §§0.2, 1.1–1.2.
 
@@ -79,62 +80,71 @@ Source: EGNO Theorems 9.12.10 and 9.12.13. The additional comparisons and APIs s
 
 ### 3.1 Symmetric-group labels
 
-Classify indecomposable objects of Rep(S_t) by partitions at every characteristic-zero parameter. Prove that Rep(S_t) is semisimple abelian when t is not a nonnegative integer. Construct the labels from primitive idempotents and partition-algebra blocks. For each label prove its generic dimension polynomial, with the finite exceptional set where specialization of that label changes explicitly retained.
+Classify indecomposable objects of Rep(S_t) by partitions at every characteristic-zero parameter. For t not a nonnegative integer prove that the resulting objects have End=k, no morphisms between distinct labels, and that every object is their finite biproduct; deduce abelianness and simplicity by envelope recognition. Construct labels from primitive idempotents and partition-algebra blocks. Give their generic dimension polynomials and the finite exceptional specialization set for each label.
 
-Source: EGNO Theorem 9.12.5. The additional comparisons and APIs stated here are roadmap targets.
+Reuse the general cellular module, Gram form, radical and semisimplicity API; construct the partition-algebra cell data. Use the existing Specht/Young-symmetrizer and hook-length theorems for the label and dimension comparison.
 
-*Needs:* §§0.1, 1.1–1.2; the partition-algebra cell modules, Gram forms, radical and block theory constructed in this subsection; and the Specht modules, Young symmetrizers, hook-length and branching comparisons constructed in this subsection.
+Source: EGNO Theorem 9.12.5(i)–(ii); Comes–Ostrik §§3–5, especially Corollary 5.23.
+
+*Needs:* §§0.1, 1.1–1.2; TemperleyLieb §§5.1, 7.3 for cellular theory and infinite-simple-family recognition; SchurWeyl Layers 2–3 and §§4.1–4.3, 5.1 for symmetric-group modules and hooks; Tau Ceti `youngSymmetrizer` and `spechtModule`.
 
 ### 3.2 General linear and form labels
 
-Construct bipartition labels for generic Rep(GL_t) and partition labels for generic Rep(O_t) and Rep(Sp_t). Prove semisimplicity and abelianness when t is not an integer. Construct the necessary walled Brauer and Brauer cell modules and Gram forms and prove the relevant semisimplicity criteria. Compute dimensions as traces of primitive idempotents and compare with the classical Weyl polynomials at sufficiently large valid integer parameters. Remove apparent poles before concluding polynomiality and integer-valuedness.
+Construct bipartition labels for generic Rep(GL_t) and partition labels for generic Rep(O_t) and Rep(Sp_t). For t not an integer prove finite biproduct decomposition, End=k and orthogonality; deduce abelianness by envelope recognition. Construct walled-Brauer and interpolation cell data using the existing cellular API. Use SchurWeyl's fixed-size Brauer semisimplicity and orthogonal/symplectic invariant theory. Compute dimensions as primitive-idempotent traces and compare with ClassicalGroups' Weyl polynomials at sufficiently large valid integer parameters. Remove apparent poles before concluding polynomiality and integer-valuedness.
 
-Source: EGNO Theorems 9.12.10 and 9.12.13. The additional comparisons and APIs stated here are roadmap targets.
+Source: EGNO Theorems 9.12.10(i),(iii) and 9.12.13(i),(iii), Exercises 9.12.11 and 9.12.14; Comes–Wilson Theorem 4.6.2 and §§5–8.
 
-*Needs:* §§0.2, 1.1–1.2; the diagram-algebra theory and classical invariant-theory/Weyl comparisons constructed in this subsection.
+*Needs:* §§0.2, 1.1–1.2; TemperleyLieb §§5.1, 7.3; SchurWeyl §§9.1–9.3, 9.8; ClassicalGroups §5.1 for classical Weyl dimensions.
 
 ## Layer 4: specialization and restriction
 
 ### 4.1 Integer and super specializations
 
-Construct Rep(S_n)→Rep_k(S_n) using the permutation algebra, with the diagram invariant-theory comparison, the stable label map and its vanishing range. Construct Rep(GL_{p−q})→Rep(GL_{p|q}) and Rep(O_{p−2q})→Rep(OSp_{p|2q}) from the defining super representations and forms. Construct the needed super representation categories and their parity symmetry here, starting from graded vector spaces and group-scheme representations. Specify and prove each image and kernel-ideal comparison; do not infer abelianness of the source from abelianness of the target.
+Construct Rep(S_n)→Rep_k(S_n) using the permutation algebra, with the diagram invariant-theory comparison, stable label map and vanishing range. Construct Rep(GL_(p−q))→Rep(GL_(p|q)) and Rep(O_(p−2q))→Rep(OSp_(p|2q)) from defining super representations and forms. Construct Rep(Sp_(2n))→Rep_k(Sp_(2n)) sending the generator to k^(2n) with its skew form.
 
-Source: EGNO Theorems 9.12.5, 9.12.10 and 9.12.13. The additional comparisons and APIs stated here are roadmap targets.
+Use the existing bicharacter/Koszul graded category and super-representation conventions. Construct the supergroup carriers GL(p|q), OSp(p|2q), their defining representations and invariant-theory comparisons here. Specify each image and kernel tensor ideal; do not infer abelianness of the source from the target.
 
-*Needs:* §§2.1–2.2, 3.1–3.2; TannakianCategories §4.4 for its super conventions; the supergroup and invariant-theory interfaces explicitly constructed here.
+Source: EGNO Theorems 9.12.5(iii), 9.12.10(iii) and 9.12.13(iii); Comes–Wilson §§5–8.
+
+*Needs:* §§2.1–2.2, 3.1–3.2; HopfologicalAlgebra §7.3 for the bicharacter/Koszul ambient; TannakianCategories §4.4 for super modules; SchurWeyl §§9.2–9.3 for classical invariant theory; the supergroup interfaces constructed here.
 
 ### 4.2 Restriction and growth
 
-Construct Rep(GL_t)→Rep(GL_{t−1}) and Rep(O_t)→Rep(O_{t−1}) by adjoining a trivial line to the target generator, and Rep(Sp_{2t})→Rep(Sp_{2t−2}) by adjoining a skew plane. Give their diagram actions and generic branching rules. Construct the analogous symmetric-group restriction by adjoining a one-dimensional Frobenius-algebra summand. Prove the Bell-number lower bound for lengths of tensor powers of the generic symmetric-group generator and its incompatibility with exponential growth.
+Construct Rep(GL_t)→Rep(GL_(t−1)) and Rep(O_t)→Rep(O_(t−1)) by adjoining a trivial line to the target generator, and Rep(Sp_(2t))→Rep(Sp_(2t−2)) by adjoining a skew plane. Give their diagram actions and generic branching rules using the classical branching comparison. Construct symmetric-group restriction by adjoining a one-dimensional special Frobenius summand.
 
-Source: EGNO §9.12. The additional comparisons and APIs stated here are roadmap targets.
+For t not a nonnegative integer, prove length(X^n)≥B_n because the unit multiplicity equals the number B_n of partitions of n points. Prove that B_n admits no exponential bound N^n. Consequently X has no moderate growth, and Rep(S_t) is not super-Tannakian in the sense of TannakianCategories §4.4.
 
-*Needs:* §§2.1–2.2, 3.1–3.2; the direct-sum, form and branching calculations specified here.
+Source: EGNO Theorems 9.12.10(iv), 9.12.13(iv) and Remark 9.12.6; Comes–Ostrik Definition 6.7 for symmetric-group restriction.
+
+*Needs:* §§2.1–2.2, 3.1–3.2; ClassicalGroups §§6.1–6.2 for classical branching; TannakianCategories §4.4 for moderate growth and the super-Tannakian implication.
 
 ## Scope and ownership
 
 This roadmap owns the four interpolation categories, their diagram algebras, universal properties, generic labels and specialization/restriction comparisons. TemperleyLieb owns planar diagrams and Jones–Wenzl theory. TannakianCategories owns reconstruction. No identification of a generic interpolation category with representations of a group is asserted.
 
-Contribution author: Jin-Cheng Guu, jcguu95@gmail.com; aided by Muse Spark and Codex.
 
 ## Exact supplier contracts
 
-### From Mathlib and TemperleyLieb
+### From Mathlib and Tau Ceti
 
-Use finite free modules, native matrices, additive and Karoubi completions and structure transport. TemperleyLieb §7.1 fixes envelope conventions. All partition/crossing presentations and missing extension comparisons are targets here.
+Use `CategoryTheory.Mat_`, `CategoryTheory.Idempotents.Karoubi`, `RigidCategory`, `SymmetricCategory`, `MonObj`, `ComonObj`, finite free modules and native matrix/idempotent corners. Tau Ceti's `BrauerDiagram`, `composeDiagram`, `middleLoopCount`, `permToBrauer` and `BrauerAlgebra` supply only fixed-size diagrams/algebras. Use `leftTrace` and `trace` for arbitrary endomorphisms; no scalar-endomorphism hypothesis is inserted there.
 
-### From PivotalSpherical
+### From TemperleyLieb
 
-Use scalar trace definitions, cyclicity and additive/tensor compatibility. Diagram closing and signed symplectic traces are proved here.
+§5.1 supplies `TauCeti.CellularBasis`, cell modules, Gram forms, radicals and semisimplicity criteria. §§7.1 and 8.1 supply native linear/rigid envelopes and monoidal extension; §7.3 supplies abelian recognition for an arbitrary simple family. Partition/walled cell data and symmetric extensions are the new targets here.
 
-### From TannakianCategories and RepresentationTheory
+### From SchurWeyl and ClassicalGroups
 
-Use ordinary/parity symmetric representations. Construct the Specht modules and the classical highest-weight/invariant-theory comparisons required by the diagram algebras in the stated sections. Supergroup carriers and invariant-theory comparisons are targets in §§3.1–3.2 and 4.1.
+SchurWeyl Layers 2–5 supply Specht modules, Young symmetrizers and hook formulas; §§9.1–9.3 and 9.8 supply fixed-size Brauer presentations/base change, classical actions/invariants and generic semisimplicity. ClassicalGroups §5.1 supplies Weyl dimensions and §§6.1–6.2 classical branching. The varying-size/oriented categories and interpolation comparisons remain here.
+
+### From PivotalSpherical, HopfologicalAlgebra and TannakianCategories
+
+PivotalSpherical §2.1 supplies scalar trace comparisons only. HopfologicalAlgebra §7.3 supplies graded vector spaces with bicharacter symmetry, including Koszul signs. TannakianCategories §4.4 supplies super-representation and moderate-growth conventions. Supergroup carriers and their diagram comparisons remain in §4.1.
 
 ## References
 
 - Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §9.12, especially Definitions 9.12.4, 9.12.9 and 9.12.12 and Theorems 9.12.5, 9.12.10 and 9.12.13.
-- Deligne, La catégorie des représentations du groupe symétrique S_t, lorsque t n'est pas un entier naturel, 2007.
+- Deligne, La catégorie des représentations du groupe symétrique S_t, lorsque t n'est pas un entier naturel, 2007, §8.3 (the universal-property locator cited by Comes–Ostrik Definition 6.7).
 - Comes and Ostrik, [On blocks of Deligne's category Rep(S_t)](https://arxiv.org/html/0910.5695), Advances in Mathematics 226 (2011), §§2–3 and Corollary 5.23.
 - Comes and Wilson, [Deligne's category Rep(GL_δ) and representations of general linear supergroups](https://arxiv.org/html/1108.0652), Representation Theory 16 (2012), Proposition 3.5.1 and Theorem 4.6.2, with §§5–8 for specializations.
 - Deligne, Catégories tensorielles, 2002, for the growth comparison.
