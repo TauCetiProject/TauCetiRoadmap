@@ -327,7 +327,9 @@ would give `0 <* 2^0 = 1` and `1 <* 0`, hence `1 <* 1`. Define the inductive rel
 `Denotes Y a α`: `Denotes Y 1 0`; `Denotes Y (2^a) (Order.succ α)` from `Denotes Y a α`; and
 `Denotes Y (3·5^e) (⨆ n, α n)` when `φ^Y_e` is total, `Denotes Y (φ^Y_e n) (α n)` and
 `φ^Y_e(n) <* φ^Y_e(n + 1)` for all `n`. Set `O^Y = {a | ∃ α, Denotes Y a α}` and `b <_O a` iff
-`a ∈ O^Y` and `b <* a`. We write `O`, `<*` and `Denotes a α` for `Y = ∅`.
+`a ∈ O^Y` and `b <* a`. We write `O`, `<*` and `Denotes a α` for `Y = ∅`. In `Suggested.lean`,
+`φ^Y_e` is `phiRel Y e`, the generators are `StarGen Y`, `<*` is `StarLT Y`, `O^Y` is
+`KleeneO Y` and `<_O` is `LtO Y`.
 
 Prove, for every `Y` (Astor–Dzhafarov–Montalbán–Solomon–Westrick, section 2.3; Sacks
 I.2.1–I.2.3):
@@ -585,8 +587,9 @@ a reduction index computable from `(a, b)` and the same for every `Y`. Moschovak
 states this for `S₁` (Theorem 2B.1, and the uniform form (22)); the proof, by effective
 transfinite recursion, applies to the clauses of §3.2. Marks, Theorem 1.41, is the case
 `|a| = |b|` in his coding by computable ordinal codes. Define `X ≤_h Y` iff `X ≤_T H^Y_a` for some
-`a ∈ O^Y`, and `HYP = {X | X ≤_h ∅}`. Prove that `HYP` is closed under `≤_T` and the jump, and
-that `X ∈ HYP` iff `X ≤_T H_a` for some, equivalently every sufficiently large, `a ∈ O`.
+`a ∈ O^Y` (`HypReducible X Y`), and `HYP = {X | X ≤_h ∅}` (`IsHyp` on predicates). Prove that
+`HYP` is closed under `≤_T` and the jump, and that `X ∈ HYP` iff `X ≤_T H_a` for some,
+equivalently every sufficiently large, `a ∈ O`.
 
 *Needs:* Mathlib `TuringReducible`; §§2.3, 3.1–3.2.
 
@@ -992,8 +995,10 @@ A *Harrison order* `Har` is a computable relation `R` on `ℕ` whose order is is
 `Lex (WithBot ℚ × omega1CK.ToType)`, of type `ω₁ᶜᵏ·(1 + η)` with blocks indexed by `{⊥} ∪ ℚ`, and
 which has no hyperarithmetic descending sequence. Prove that one exists, uniformly in an oracle:
 there is a computable operator `X ↦ Har^X` with `Har^X` of type `ω₁^X·(1 + η)` and no `HYP(X)`
-descending sequence (Montalbán VI.11; Marker 11.12). Prove that the well-founded part is the
-initial block, of type `ω₁ᶜᵏ`, and that the non-initial part has no least element.
+descending sequence (Montalbán VI.11; Marker 11.12). In `Suggested.lean` the order is the
+structure `OrderedBy R`, a copy of `ℕ` ordered by `R`, and the definition is
+`IsHarrisonOrder R`. Prove that the well-founded part is the initial block, of type `ω₁ᶜᵏ`, and
+that the non-initial part has no least element.
 
 *Needs:* Mathlib `Lex`, `Ordinal.ToType`; §§5.3, 7.2–7.3.
 
@@ -1186,7 +1191,8 @@ Code infinitary formulas by labelled trees (Montalbán III.1–III.2) and define
 infinitary formulas `Σᶜ_α`, `Πᶜ_α` for `α` given by a notation in `O` (Montalbán III.5, III.7),
 with decoding into Tau Ceti's `FirstOrder.Language.BoundedFormulaInf`. The language is
 relational with a *computable presentation*: an encoding of the symbols `Σ n, L.Relations n` by
-`ℕ` in which the arity of a symbol is computable. A finite relational language has one.
+`ℕ` in which the arity of a symbol is computable. A finite relational language has one; for the
+order language it comes from `orderSymbolsEquiv`, which identifies the symbols with `Unit`.
 
 *Needs:* Tau Ceti `FirstOrder.Language.BoundedFormulaInf`; §§0.2, 2.1–2.3.
 
@@ -1249,8 +1255,9 @@ on well-founded formula trees, so a model for `α*` satisfies every `φ_ξ` in t
 
 A *computable structure* is a relational `L`-structure on a `Primcodable` carrier, for a
 language with a computable presentation (§9.1), whose relations are uniformly computable: the
-predicate on pairs of a symbol and a tuple of the right arity is `ComputablePred`. For a finite
-relational language this says that each relation is computable.
+predicate on pairs of a symbol and a tuple of the right arity is `ComputablePred`
+(`IsComputableStructure L M`). For a finite relational language this says that each relation is
+computable.
 
 Prove, for a computable structure `M`:
 
