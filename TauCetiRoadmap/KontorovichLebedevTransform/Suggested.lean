@@ -386,7 +386,7 @@ theorem lebedevSkalskayaRegularizedInverse_lebedevSkalskayaRe_eq {ν p : ℝ} (h
 /-- README 8.1. **Inversion in `L_{ν,p}`**: for `0 < ν < 1/2`, `1 ≤ p` and `f ∈ L_{ν,p}`,
 `I^{Re}_ε 𝓚^{Re} f → f` in `L_{ν,p}` and almost everywhere on `(0, ∞)` as `ε → 0+`
 (Yakubovich, Theorem 6.3, (6.44)–(6.45), p. 178, who prints `−1 < ν < 1/2`; the norm limit fails
-for `−1 < ν ≤ 0`, README 8.1, Checks). -/
+for `−1 < ν < 0`, and at `ν = 0` for `p = 1`, README 8.1, Checks). -/
 theorem tendsto_lebedevSkalskayaRegularizedInverse {ν p : ℝ} (hν₀ : 0 < ν) (hν : ν < 1 / 2)
     (hp : 1 ≤ p) {f : ℝ → ℂ} (hf : MemLp f (ENNReal.ofReal p) (powerMeasure (ν * p - 1))) :
     Tendsto (fun ε => eLpNorm (fun x => lebedevSkalskayaRegularizedInverse ε

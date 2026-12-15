@@ -620,7 +620,7 @@ pass to the limit.
 - **Inversion** (`tendsto_lebedevSkalskayaRegularizedInverse`): for `0 < ν < 1/2`, `p ≥ 1` and
   `f ∈ L_{ν,p}`, `I^{Re}_ε 𝓚^{Re} f → f` in `L_{ν,p}` and almost everywhere on `(0, ∞)` as
   `ε → 0+` (Yakubovich, Theorem 6.3, (6.44)–(6.45), p. 178, who prints `−1 < ν < 1/2`; the norm
-  limit fails for `−1 < ν ≤ 0`, as the Checks show).
+  limit fails for `−1 < ν < 0`, and at `ν = 0` for `p = 1`, as the Checks show).
 - **The transform with kernel `Im K_{1/2+iτ}`** (prose):
   `𝓚^{Im} f(τ) = ∫₀^∞ Im K_{1/2+iτ}(x) f(x) dx` converges absolutely under the same
   hypotheses, and `f` is recovered by the regularized inverse with `Im K_{1/2+iτ}` in place of
@@ -663,8 +663,11 @@ factor `1 + cos 2ε + t sin 2ε`, unbounded in `t`.
 - Negative control (`0 < ν`): `f(y) = y 1_{(0,1)}(y)` has norm `∫₀¹ y · y^{−3/2} dy = 2` in
   `L_{−1/2,1}`. At `ε = 0.1` the closed form is `0.032882`, `0.020202`, `0.015499` at
   `x = 10⁻², 10⁻³, 10⁻⁴`, of order `x^ε` as `x → 0`, so `I^{Re}_ε 𝓚^{Re} f ∉ L_{−1/2,1}` for every
-  `ε < 1/2`. The same lower bound, at `ν = 0`, gives norms of order `sin ε/ε` near `x = 0`, which do
-  not tend to `0`.
+  `ε < 1/2`. The same holds in `L_{ν,p}` for `−1 < ν < 0` and every `p ≥ 1`, once `ε ≤ −ν`. At
+  `ν = 0`, `p = 1` the same lower bound gives norms of order `sin ε/ε` near `x = 0`, which do not
+  tend to `0`.
+- At `ν = 0`, `p = 2`, which the theorem does not cover, the same `f` is no counterexample: the norm
+  of `I^{Re}_ε 𝓚^{Re} f − f` is `0.2842`, `0.1358`, `0.0969` at `ε = 0.1, 0.02, 0.01`.
 - The same `f` in `L_{1/4,1}`: the norm of `I^{Re}_ε 𝓚^{Re} f − f` is `0.3116`, `0.2045`, `0.1069`,
   `0.0626` at `ε = 0.1, 0.05, 0.02, 0.01`, decreasing to `0`.
 
@@ -767,7 +770,7 @@ form used here; they are not targets.
 
 - §7.3: the Laplace form of pointwise inversion at points of bounded variation, at `c = 0` (5.1).
 
-### From FourierTransformPositivityInversionAndClassicalPairs
+### From [FourierTransformPositivityInversionAndClassicalPairs][FourierPairs]
 
 - §2.4: the ratio pair, the transform of `sin(πa)/(2(cosh πx + cos πa))` for `|a| < 1` (3.3).
 
@@ -777,7 +780,7 @@ form used here; they are not targets.
 - §1.2: cosine inversion of integrable functions at points `x > 0` of bounded variation (3.1,
   3.2).
 
-### From MellinTransformOnWeightedSpaces
+### From [MellinTransformOnWeightedSpaces](../MellinTransformOnWeightedSpaces/README.md)
 
 - §4.2: the `L²` Mellin transform on `X²_c`, with the unitarity it consumes; polarization gives the
   Parseval identity (4.1).
@@ -841,3 +844,5 @@ The locators refer to these editions; page numbers are printed page numbers.
 - F. Oberhettinger, *Tables of Bessel Transforms*, Springer, 1972.
 - I. N. Sneddon, *The Use of Integral Transforms*, McGraw-Hill, 1972.
 - S. B. Yakubovich, *Index Transforms*, World Scientific, 1996.
+
+[FourierPairs]: ../FourierTransformPositivityInversionAndClassicalPairs/README.md
