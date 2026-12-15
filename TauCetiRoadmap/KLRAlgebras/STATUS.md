@@ -1,0 +1,44 @@
+<!--tauceti-status:v1 {"roadmap":"KLRAlgebras","to_sha":"a1cd4412025a85f6b77e5ab9b98e126f199a10c2","ts":"2026-12-14T21:30:42Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"Graded Kato: Gaussian-binomial multiplicities and the socle and head as shifts of L(n−m) ⊠ L(m)","state":"partial"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"Faithful polynomial action, basis theorem, injectivity onto the associated graded algebras, centre and freeness over it, graded rank","state":"partial"},{"id":"Layer 3","remaining":"Shuffle freeness and exactness of induction, the Mackey filtration, the Serre decomposition for general m","state":"partial"},{"id":"Layer 4","remaining":"Descent of the form to f and its integral form, projective covers, absolute irreducibility, self-duality, character independence","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","remaining":"Cyclotomic projectivity (Theorem 4.15 is in), exact Fᵢ and the EᵢFᵢ relations, highest-weight categorification, parameter-independent ranks","state":"partial"}],"readme_sha":"e22bb87db5f9caea2474f0aad3d651b151cb543979e46b98935040d6f84e43a1","roadmap":"KLRAlgebras","to_sha":"a1cd4412025a85f6b77e5ab9b98e126f199a10c2"}-->
+# Status: KLRAlgebras
+
+This file documents the status of the KLRAlgebras roadmap up until `a1cd441` (2026-12-14T21:30:42Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The presentation, grading and symmetries of the KLR algebra are complete. The nilHecke algebra is fully described except for the graded part of Kato's theorem. The cyclotomic quotients are finite, and they have graded `Eᵢ`, `Eᵢ^(m)` and `Fᵢ^(m)` functors and spanning projective classes. Kang–Kashiwara's projectivity argument has reached its Theorem 4.15. The basis theorem, shuffle freeness and cyclotomic projectivity are still open, and the categorification of the positive half has not begun.
+
+### Named results
+
+- **Kang–Kashiwara finiteness**: with finitely many colours, the cyclotomic quotient is finite over the coefficient ring for every choice of parameters and every dominant weight ([`instFinite`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/Cyclotomic/Finite.html#TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.instFinite)).
+- **The nilHecke algebra is a matrix algebra**: over any commutative ring, the polynomial action identifies `NHₙ` with the algebra of `n! × n!` matrices over the symmetric polynomials ([`matrixAlgEquiv`](https://taucetiproject.org/docs/TauCeti/Algebra/NilHecke/Endomorphisms.html#TauCeti.NilHeckeAlgebra.matrixAlgEquiv)).
+- **Classification of graded simple nilHecke modules**: over a field, every graded simple is a shift of the coinvariant module, whose normalisation `L(n)` has graded dimension `[n]!` ([`exists_iso_shiftObj_coinvariantModule`](https://taucetiproject.org/docs/TauCeti/Algebra/NilHecke/GradedSimple.html#TauCeti.NilHeckeAlgebra.exists_iso_shiftObj_coinvariantModule)).
+- **Graded simple KLR modules**: for homogeneous parameters, graded simple `R(ν)`-modules are [finitely generated over `k`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/GradedSimple.html#TauCeti.KLR.QuiverHeckeAlgebra.finite_of_simple_content). Over a field there are [finitely many of them up to shift](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/GradedSimple.html#TauCeti.KLR.QuiverHeckeAlgebra.exists_isExhaustiveGradedSimpleFamily_content).
+- **Divided-power splitting of cyclotomic restriction**: for every graded `R^Λ(β + mαᵢ)`-module, restriction along `mαᵢ` is `[m]ᵢ!` shifted copies of `Eᵢ^(m)` ([`exists_iso_directSumObj_gradedDividedPowerRestriction`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/DividedPower.html#TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.exists_iso_directSumObj_gradedDividedPowerRestriction)).
+
+### Notable definitions and infrastructure
+
+- **Cyclotomic functors.** `Eᵢ` is graded restriction shifted by `dᵢ(1 − ⟨hᵢ, Λ − β⟩)` and is exact over every ring. Graded cyclotomic induction is its left adjoint ([`gradedInductionAdjunction`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Induction.html#TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedInductionAdjunction)). The divided-power functor `Fᵢ^(m)`, shifted by `dᵢ·binom(m, 2)`, is left adjoint to `Eᵢ^(m)` ([`gradedDividedPowerInductionAdjunction`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/DividedPower/Induction.html#TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.gradedDividedPowerInductionAdjunction)).
+- **Cyclotomic quotients over a graded base.** Over a graded coefficient ring the cyclotomic quotient is [graded](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/Cyclotomic/CoefficientGrading.html#TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.isInternal_totalGradedPiece) and is bounded below when the base is nonnegatively graded. Reducing the universal filtered algebra gives [the universal homogeneous one](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/Cyclotomic/HomogeneousFibre.html#TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.homogeneousFiberEquiv).
+- **Projectives from idempotents.** Over a field, every graded indecomposable projective of `R^Λ(ν)` is a shift of `R^Λ(ν)e` for an idempotent lifted from `R(ν)` ([`isExhaustiveGradedIndecomposableProjectiveFamily_contentMkGradedAlgHom`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/Cyclotomic/Content/Projective.html#TauCeti.KLR.CyclotomicQuiverHeckeAlgebra.isExhaustiveGradedIndecomposableProjectiveFamily_contentMkGradedAlgHom)). This is the surjectivity step `K₀(R(ν)) → K₀(R^Λ(ν))`.
+
+### Roadmap coverage
+
+**Layer 1 is done. Layer 5 is untouched.** The other layers are partial.
+
+- **Layer 0** lacks only the graded half of Kato's theorem. Simple socle and head of the restriction to `NHₙ₋ₘ ⊗ NHₘ` are proved for every `m`, and the length `n + 1` is proved for `m = 1`. The Gaussian-binomial multiplicities and the shifts `⟨±m(n − m)⟩` remain.
+- **Layer 2** has straightening for both the crossing and the degree filtrations, and surjections onto both associated graded algebras, including the [PBW surjection](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/PBW.html#TauCeti.KLR.QuiverHeckeAlgebra.toCrossingAssociatedGraded_surjective) from the polynomial–nilCoxeter algebra. It lacks the faithful action, the basis theorem, injectivity of these maps, the centre and the graded rank.
+- **Layer 3** has concatenation, induction with Frobenius reciprocity, shuffle spanning, the graded divided-power decomposition and the graded Serre decomposition for `m = 2`. It lacks shuffle freeness, Mackey and the Serre decomposition for general `m`.
+- **Layer 4** has the diagram form on words, finitely many finite-dimensional graded simples up to shift, and the inversion of characters by `⊛`. The rest remains.
+- **Layer 6** has finiteness, graded `Eᵢ`, `Eᵢ^(m)` and `Fᵢ^(m)`, spanning `K₀` classes and the resolution through Kang–Kashiwara's Theorem 4.15. It lacks projectivity, the graded `[m]ᵢ!` splitting of `Fᵢ^m`, the `EᵢFᵢ` relations, `V_𝒜(Λ)` and ranks.
+
+## The frontier
+
+- **Cyclotomic projectivity**: the exact sequence [`K₁ → K₀ → R^Λₙ₊₁ → 0`](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Differential.html#TauCeti.KLR.BlockCyclotomicModule.range_resolutionDifferential) and [Theorem 4.15](https://taucetiproject.org/docs/TauCeti/RepresentationTheory/KLR/Cyclotomic/Resolution/Composite.html#TauCeti.KLR.BlockCyclotomicModule.resolutionIntertwinerMap_resolutionDifferential_mk) have both landed. What remains is to conclude that `R^Λ(ν + αᵢ)e(ν, i)` is projective over `R^Λ(ν)`, first over the graded universal base and then for every `k` by base change. That would make `Fᵢ` exact and open the `EᵢFᵢ` relations.
+- **KLR basis theorem**: the crossing operators must be assembled into a faithful polynomial action, which would prove the basis for every choice of reduced words. Together with the PBW surjection, this gives the isomorphism onto the associated graded algebra.
+- **Shuffle freeness and Mackey**: the shuffle expansions must be shown to be unique, giving freeness of `R(ν + ν′)e(ν, ν′)` and exactness of induction. Then the Mackey subquotients must be identified.
+- **Kato's theorem, graded**: the composition factors of the restriction must be shown to have Gaussian-binomial multiplicities, and the socle and head identified as `L(n − m) ⊠ L(m)⟨±m(n − m)⟩`.
+- **Simple modules of `R(ν)`**: Layer 4 still lacks projective covers for `R(ν)`, absolute irreducibility, self-duality of simples, independence of characters and the descent of the form to `f`.

@@ -1,4 +1,3 @@
-import Mathlib
 import TauCetiRoadmap.ProfiniteCohomology.Suggested
 import TauCeti.Algebra.Category.ModuleCat.Topology.Zero
 import TauCeti.GroupTheory.FiniteGroupClass
@@ -175,7 +174,7 @@ import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Order
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
-import TauCeti.Topology.Algebra.Group.TopologicalAbelianization
+import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Basic
 import TauCeti.Topology.Algebra.GroupExtension.Cohomology
 import TauCeti.Topology.Algebra.GroupExtension.ZModFour
 import TauCeti.Topology.Algebra.Module.Compact
@@ -992,7 +991,7 @@ example {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [T2Sp
 for closed `H`: Tau Ceti's `Subgroup.profiniteOrder_eq_mul_profiniteIndex`. -/
 example [TotallyDisconnectedSpace G] (H : Subgroup G) (hH : IsClosed (H : Set G)) :
     TauCeti.profiniteOrder G = TauCeti.profiniteOrder H * H.profiniteIndex :=
-  H.profiniteOrder_eq_mul_profiniteIndex hH
+  H.profiniteOrder_eq_mul_profiniteIndex
 
 /-- **Layer 1, index API: agreement with `Subgroup.index` for open `H`**, as
 `profiniteIndex H G = ofNat H.index`: Tau Ceti's `OpenSubgroup.profiniteIndex_eq_ofNat_index`. -/
@@ -2372,14 +2371,18 @@ section UniversalProperty
 
 /-- **Layer 4, universal property of the free profinite group, on morphisms of `ProfiniteGrp`.**
 A map `X → G` into a profinite group extends uniquely to a morphism of profinite groups out of
-`freeProfiniteGroup X`. This adapts Tau Ceti's `TauCeti.freeProfiniteGroup.existsUnique_lift`,
-the same statement for continuous homomorphisms into an unbundled profinite group, to morphisms
-of the bundled category, through `ProfiniteGrp.Hom.hom`. -/
+`freeProfiniteGroup X`. Existence uses `TauCeti.freeProfiniteGroup.lift` and `lift_of`, and uniqueness uses
+`TauCeti.freeProfiniteGroup.hom_ext`. -/
 theorem freeProfiniteGroup.existsUnique_lift (X : Type u) (G : ProfiniteGrp.{u}) (f : X → G) :
     ∃! φ : TauCeti.freeProfiniteGroup X ⟶ G,
       ∀ x : X, φ (TauCeti.freeProfiniteGroup.of x) = f x := by
-  obtain ⟨φ, hφ, huniq⟩ := TauCeti.freeProfiniteGroup.existsUnique_lift f
-  exact ⟨ConcreteCategory.ofHom φ, hφ, fun ψ hψ ↦ ProfiniteGrp.hom_ext (huniq ψ.hom hψ)⟩
+  refine ⟨ConcreteCategory.ofHom (TauCeti.freeProfiniteGroup.lift f),
+    TauCeti.freeProfiniteGroup.lift_of f, ?_⟩
+  intro ψ hψ
+  apply ProfiniteGrp.hom_ext
+  apply TauCeti.freeProfiniteGroup.hom_ext
+  intro x
+  simpa using hψ x
 
 /-- **Layer 4, universal property of the free pro-`C` group.** A map `X → P` into a profinite
 pro-`C` group extends uniquely to a continuous homomorphism: Tau Ceti's
@@ -3138,7 +3141,7 @@ example (X : TauCeti.ProfiniteGroupExtension G M) (σ : X.toGroupExtension.Secti
     Continuous ⇑(TauCeti.GroupExtension.factorSet σ hσ X.inducesAction) ∧
       Nonempty ((TauCeti.GroupExtension.factorSet σ hσ X.inducesAction).Extension ≃ₜ* X.E) ∧
       TauCeti.GroupExtension.factorSet α.canonicalSection α.canonicalSection_one
-        (TauCeti.GroupExtension.inducesAction_groupExtension α) = α :=
+        α.inducesAction_groupExtension = α :=
   ⟨TauCeti.GroupExtension.continuous_factorSet
       (X.continuous_inl.isClosedEmbedding X.toGroupExtension.inl_injective).isEmbedding hσc hσ
       X.inducesAction,
@@ -3362,6 +3365,7 @@ open normal `U ≤ A`, the solutions of `TauCeti.levelProblem α hα f U` are th
 (`TauCeti.HasPGroupSolutions.exists_compatible_levelSolutions`). -/
 example {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {A : Type v} [Group A] [TopologicalSpace A] [IsTopologicalGroup A] [CompactSpace A]
+    [TotallyDisconnectedSpace A]
     {B : Type w} [Group B] [TopologicalSpace B] [IsTopologicalGroup B] [T2Space B]
     (hG : TauCeti.HasPGroupSolutions p G) (hA : TauCeti.IsProP p A) (α : A →ₜ* B)
     (hα : Function.Surjective α) (f : G →ₜ* B) :
@@ -3377,7 +3381,7 @@ example {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGrou
   ⟨fun U ↦ ⟨TauCeti.levelSolutionEquiv α hα f U⟩,
     TauCeti.nonempty_isSolution_levelProblem hG hA α hα f,
     fun _ _ hVU ↦ TauCeti.levelSolutionMap_surjective hG hA α hα f hVU,
-    TauCeti.HasPGroupSolutions.exists_compatible_levelSolutions hG hA α hα f⟩
+    TauCeti.HasPGroupSolutions.exists_compatible_levelSolutions hG α hα (hA.subgroup _) f⟩
 
 /-- **Layer 5.5, the level solution sets are finite for topologically finitely generated `G`**:
 Tau Ceti's `TauCeti.IsTopologicallyFinitelyGenerated.finite_levelSolution`. They need not be
@@ -3519,9 +3523,9 @@ example {p : ℕ} [Fact p.Prime] {X : Type u} (rels : Set (TauCeti.freeProP p X)
         p ^ TauCeti.topologicalGeneratorRankNat ((Subgroup.normalClosure rels).topologicalClosure ⧸
           (TauCeti.pLowerCentralStep p (Subgroup.normalClosure rels).topologicalClosure).subgroupOf
             (Subgroup.normalClosure rels).topologicalClosure) h :=
-  ⟨(TauCeti.presentedProP.finite_H2_iff rels hrels e htriv).mpr h,
-    TauCeti.presentedProP.finrank_H2 rels hrels e htriv h,
-    TauCeti.presentedProP.natCard_H2 rels hrels e htriv h⟩
+  ⟨(TauCeti.presentedProP.finite_H2_iff rels hrels e).mpr h,
+    TauCeti.presentedProP.finrank_H2 rels hrels e h,
+    TauCeti.presentedProP.natCard_H2 rels hrels e h⟩
 
 /-- **Layer 5, presentation independence of the relation count.** Two minimal presentations of the
 same group have the same `d(R ⧸ Rᵖ[R, F])`: Tau Ceti's
@@ -3569,7 +3573,7 @@ example {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G] [Is
       ∃ s : Finset (TauCeti.freeProP p X),
         (s : Set (TauCeti.freeProP p X)) ⊆ TauCeti.proPFrattini p (TauCeti.freeProP p X) ∧
         Nonempty (TauCeti.presentedProP p X (s : Set (TauCeti.freeProP p X)) ≃ₜ* G) :=
-  hG.finite_H2_iff_exists_finite_minimal_presentation h htriv X hX
+  hG.finite_H2_iff_exists_finite_minimal_presentation h X hX
 
 /-- **Layer 5, the deficiency inequality**, `#X - #rels ≤ def(G) = d(G) - r(G)` in `ℤ` for every
 finite presentation `G ≅ ⟨X ∣ rels⟩`: Tau Ceti's
@@ -3739,7 +3743,7 @@ theorem res_injective_of_isProPSylow (G : Type u) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G] (P : Subgroup G)
     (hP : TauCeti.IsProPSylow p P) (M : Type u) [AddCommGroup M] [TopologicalSpace M]
     [IsTopologicalAddGroup M] [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M]
-    (hM : TauCeti.IsPPrimaryTorsion p M) (n : ℕ) :
+    (hM : IsAddPGroup p M) (n : ℕ) :
     Function.Injective
       (TauCeti.ContinuousCohomology.res P (TauCeti.ofDiscreteModule ℤ G M) n).hom := by
   cases n with
@@ -3834,7 +3838,7 @@ abelian modules with trivial action gives vanishing in that degree on all finite
 `p`-primary modules: Tau Ceti's `TauCeti.IsProP.forall_subsingleton_continuousCohomology_iff`. -/
 example (hG : TauCeti.IsProP p G) (n : ℕ) :
     (∀ (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
-      [DistribMulAction G M] [ContinuousSMul G M] [Finite M], TauCeti.IsPPrimaryTorsion p M →
+      [DistribMulAction G M] [ContinuousSMul G M] [Finite M], IsAddPGroup p M →
       Subsingleton (continuousCohomology n (TauCeti.ofDiscreteModule ℤ G M))) ↔
     ∀ (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
       [DistribMulAction G A] [ContinuousSMul G A] [Finite A], (∀ a : A, p • a = 0) →
@@ -3848,10 +3852,10 @@ combines Tau Ceti's `TauCeti.cohomologicalDimensionAt_le_iff_forall_finite_subsi
 `TauCeti.cohomologicalDimensionAt_le_iff_forall_finite`; it holds for every profinite `G`. -/
 example
     (h2 : ∀ (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
-      [DistribMulAction G M] [ContinuousSMul G M] [Finite M], TauCeti.IsPPrimaryTorsion p M →
+      [DistribMulAction G M] [ContinuousSMul G M] [Finite M], IsAddPGroup p M →
       Subsingleton (continuousCohomology 2 (TauCeti.ofDiscreteModule ℤ G M)))
     (n : ℕ) (hn : 2 ≤ n) (M : Type u) [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
-    [DistribMulAction G M] [ContinuousSMul G M] [Finite M] (hM : TauCeti.IsPPrimaryTorsion p M) :
+    [DistribMulAction G M] [ContinuousSMul G M] [Finite M] (hM : IsAddPGroup p M) :
     Subsingleton (continuousCohomology n (TauCeti.ofDiscreteModule ℤ G M)) := by
   have hcd := (TauCeti.cohomologicalDimensionAt_le_iff_forall_finite_subsingleton_succ p G
     hp.out.ne_zero 1).2 h2
@@ -3907,8 +3911,8 @@ example {n : ℕ} (U : OpenSubgroup (TauCeti.freeProP p (Fin n))) :
       U.toSubgroup.index * (1 - n) := by
   have h := (TauCeti.isProP_freeProP p (Fin n)).one_sub_topologicalGeneratorRankNat_eq
     (TauCeti.isTopologicallyFinitelyGenerated_freeProP p (Fin n))
-    (fun A _ _ _ _ _ _ hA _ ↦ TauCeti.freeProP.subsingleton_H2_of_isPPrimaryTorsion
-      (TauCeti.isPPrimaryTorsion_of_natCard_eq_pow (hA.trans (pow_one p).symm))) U
+    (fun A _ _ _ _ _ _ hA _ ↦ TauCeti.freeProP.subsingleton_H2_of_isAddPGroup
+      (IsAddPGroup.of_card (hA.trans (pow_one p).symm))) U
   rwa [TauCeti.topologicalGeneratorRankNat_freeProP, Nat.card_fin] at h
 
 /-- **Layer 6, the natural-number rank formula** `d(U) = 1 + m(n - 1)`, the small rearrangement
@@ -4286,7 +4290,7 @@ variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G]
 example {H : Type u} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
     [TotallyDisconnectedSpace H] (hG : TauCeti.IsDemushkin p G) (hH : TauCeti.IsDemushkin p H)
     (e : G ≃ₜ* H) :
-    TauCeti.demushkinCharacter hH = (TauCeti.demushkinCharacter hG).comp (e.symm : H →ₜ* G) :=
+    TauCeti.demushkinCharacter hH = (TauCeti.demushkinCharacter hG).comp (e.symm.toContinuousMonoidHom : H →ₜ* G) :=
   TauCeti.demushkinCharacter_of_equiv hG hH e
 
 /-- **Layer 7, `Im χ = 1 + qℤ_p` for `q ≠ 2`.** For `q = p^s ≠ 2` the image is the principal-unit
@@ -4373,8 +4377,8 @@ example {f g : ℕ} (hf : 2 ≤ f) (hg : 2 ≤ g) {u : ℤ_[2]ˣ} (hu : (u : ℤ
     TauCeti.unitsPlusMinus_ne_zpowers_neg_one f,
     TauCeti.unitsPrincipal_ne_topologicalClosure_zpowers hf
       (TauCeti.unitsPrincipal_antitone 2 hg h1),
-    TauCeti.unitsPlusMinus_ne_topologicalClosure_zpowers f hg h1 h2,
-    TauCeti.zpowers_neg_one_ne_topologicalClosure_zpowers hg h1 h2⟩
+    TauCeti.unitsPlusMinus_ne_topologicalClosure_zpowers f h1 h2,
+    TauCeti.zpowers_neg_one_ne_topologicalClosure_zpowers h1 h2⟩
 
 /-- **Layer 7, procyclicity.** A closed subgroup of `ℤ₂ˣ` is procyclic exactly when it does not
 contain `-1` together with a nontrivial element of `1 + 4ℤ₂`: Tau Ceti's
@@ -4388,7 +4392,7 @@ example (A : Subgroup ℤ_[2]ˣ) (hA : IsClosed (A : Set ℤ_[2]ˣ)) :
 `TauCeti.not_exists_topologicalClosure_zpowers_eq_unitsPlusMinus`. -/
 example {f : ℕ} (hf : 2 ≤ f) :
     ¬ ∃ u : ℤ_[2]ˣ, (Subgroup.zpowers u).topologicalClosure = TauCeti.unitsPlusMinus f :=
-  TauCeti.not_exists_topologicalClosure_zpowers_eq_unitsPlusMinus hf
+  TauCeti.not_exists_topologicalClosure_zpowers_eq_unitsPlusMinus
 
 /-- **Layer 7, the indices.** `profiniteIndex U^(f) = 2^{f-1}`, `profiniteIndex V^(f) = 2^{f-2}`
 and `profiniteIndex U^[f] = 2^{f-1}`: Tau Ceti's `TauCeti.profiniteIndex_unitsPrincipal_two`,
@@ -4426,8 +4430,7 @@ example {f : ℕ} (hf : 2 ≤ f) {u : ℤ_[2]ˣ} (hu : (u : ℤ_[2]) = -1 + 2 ^ 
         4 :=
   ⟨TauCeti.relIndex_map_powMonoidHom_unitsPrincipal (by omega) fun _ ↦ hf,
     TauCeti.relIndex_map_powMonoidHom_two_topologicalClosure_zpowers_two hf
-      (TauCeti.neg_mem_unitsPrincipal_two_of_val_eq hu)
-      (TauCeti.neg_notMem_unitsPrincipal_two_succ_of_val_eq hu),
+      (TauCeti.neg_mem_unitsPrincipal_two_of_val_eq hu),
     TauCeti.relIndex_map_powMonoidHom_two_unitsPlusMinus hf⟩
 
 variable {p : ℕ} [Fact p.Prime]
@@ -4474,7 +4477,7 @@ example (q n : ℕ) (u : ℤ_[p]ˣ) (hu : u ∈ TauCeti.unitsPrincipal p 1) (hn 
     (hq : q = p ^ f) (hf : 0 < f) (hf₂ : p = 2 → 2 ≤ f)
     (hu' : (u : ℤ_[p]) * (1 - (q : ℤ_[p])) = 1) :
     (TauCeti.orientationNeTwo q n u hu).toMonoidHom.range = TauCeti.unitsPrincipal p f :=
-  TauCeti.range_orientationNeTwo_eq_unitsPrincipal q n u hu hn hq hf hf₂ hu'
+  TauCeti.range_orientationNeTwo_eq_unitsPrincipal q n u hu hn hq hf₂ hu'
 
 /-- **Layer 7, the image table, `q = 2`, `n` odd**: images `V^(f)` and `{±1}`: Tau Ceti's
 `TauCeti.range_orientationTwoOdd_eq_unitsPlusMinus` and `TauCeti.range_orientationTwoOddTop`. -/
@@ -4637,7 +4640,7 @@ example (hG : TauCeti.IsProP p G) (hfg : TauCeti.IsTopologicallyFinitelyGenerate
   have hcd' : TauCeti.CohomologicalDimensionLE.{u} p G 2 :=
     (TauCeti.cohomologicalDimensionAt_le_iff p G 2).1 (by exact_mod_cast hcd)
   have h := TauCeti.CohomologicalDimensionLE.one_sub_topologicalGeneratorRankNat_add_finrank_H2
-    hG hfg htriv hcd' U
+    hG hfg hcd' U
   refine ⟨inferInstance, hU.finite_cohomFp_one_iff.2 hUfg, Module.Finite.of_finite, ?_⟩
   rw [(TauCeti.cohomFpZeroLinearEquiv p G).finrank_eq,
     (TauCeti.cohomFpZeroLinearEquiv p U.toSubgroup).finrank_eq, Module.finrank_self,
@@ -5354,7 +5357,7 @@ example [Fact p.Prime] {ι K : Type v} [Group K] [TopologicalSpace K] [IsTopolog
     ∃ (s : ∀ k, S k) (e : G ≃ₜ* G), (∀ k, C.bond k (s (k + 1)) = s k) ∧
       (∀ k g, (e g : G ⧸ TauCeti.pLowerCentralSeries p G k) =
         C.map k (s k) (g : G ⧸ TauCeti.pLowerCentralSeries p G k)) ∧
-      (∀ i, e (a i) = b i) ∧ ψ.comp (e : G →ₜ* G) = χ :=
+      (∀ i, e (a i) = b i) ∧ ψ.comp (e.toContinuousMonoidHom : G →ₜ* G) = χ :=
   C.exists_continuousMulEquiv_preserving hG hfg Fact.out a b χ ψ hmark hchar
 
 end Comparison
@@ -5514,10 +5517,10 @@ example {R : Subgroup (TauCeti.freeProP p X)} [R.Normal] {G : Type v} [Group G]
       -TauCeti.freeProP.degreeOneForm
           (TauCeti.gradedMk p (TauCeti.freeProP p X) 1 ⟨r, by
             rw [TauCeti.pLowerCentralSeries_one_eq_proPFrattini Fact.out]; exact hR r.2⟩)
-          (((e : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
+          (((e.toContinuousMonoidHom : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
             (Subgroup.quotientMkContinuousMonoidHom R)).continuousZModDualMap
               (TauCeti.cohomFpLinearEquivContinuousZModDual p G a))
-          (((e : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
+          (((e.toContinuousMonoidHom : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
             (Subgroup.quotientMkContinuousMonoidHom R)).continuousZModDualMap
               (TauCeti.cohomFpLinearEquivContinuousZModDual p G b)) :=
   TauCeti.freeProP.relatorFunctional_cupFp hRc hR e r a b
@@ -5537,8 +5540,8 @@ example [Fintype X] [DecidableEq X] (φ : TauCeti.freeProP p X →ₜ* TauCeti.f
       ∃ e : TauCeti.freeProP p X ≃ₜ* TauCeti.freeProP p X,
         LinearMap.BilinForm.toMatrix (TauCeti.freeProP.dualBasis p X)
             (TauCeti.freeProP.degreeOneForm (TauCeti.gradedMap p
-              (e : TauCeti.freeProP p X →ₜ* TauCeti.freeProP p X).toMonoidHom
-              (e : TauCeti.freeProP p X →ₜ* TauCeti.freeProP p X).continuous 1 ρ)) =
+              (e.toContinuousMonoidHom : TauCeti.freeProP p X →ₜ* TauCeti.freeProP p X).toMonoidHom
+              (e.toContinuousMonoidHom : TauCeti.freeProP p X →ₜ* TauCeti.freeProP p X).continuous 1 ρ)) =
           LinearMap.BilinForm.toMatrix η (TauCeti.freeProP.degreeOneForm ρ) :=
   ⟨TauCeti.freeProP.degreeOneForm_gradedMap φ ρ,
     TauCeti.freeProP.exists_continuousMulEquiv_toMatrix_degreeOneForm_gradedMap ρ η⟩
@@ -5570,7 +5573,7 @@ example {r : TauCeti.freeProP 2 X} (hr : r ∈ TauCeti.proPFrattini 2 (TauCeti.f
     (TauCeti.freeProP.degreeOneForm (TauCeti.gradedMk 2 (TauCeti.freeProP 2 X) 1 ⟨r, by
         rw [TauCeti.pLowerCentralSeries_one_eq_proPFrattini Fact.out]; exact hr⟩)).IsAlt ↔
       TauCeti.demushkinQ hG ≠ 2 := by
-  rw [Ne, TauCeti.demushkinQ_presentedProP_eq_iff_exists_degreeOneBasis_repr_inl_ne_zero hr hG]
+  rw [Ne, TauCeti.demushkinQ_presentedProP_eq_iff_exists_degreeOneBasis_repr_inl_ne_zero hG]
   simp only [ne_eq, not_exists, not_not]
   refine ⟨fun h i ↦ ?_, TauCeti.freeProP.isAlt_degreeOneForm_of_repr_inl_eq_zero _⟩
   have := TauCeti.freeProP.degreeOneForm_dualBasis_self
@@ -5664,22 +5667,27 @@ end CompletedAlgebra
 
 /-- **Layer 9 checklist, examples.** For a finite (discrete) `Γ` the projection at `U = 1` is an
 isomorphism onto the finite group algebra
-(`TauCeti.completedGroupAlgebra.proj_openNormalSubgroupBot_bijective`, with
+(`TauCeti.completedGroupAlgebra.proj_bot_bijective`, with
 `TauCeti.completedGroupAlgebra.equivMonoidAlgebra`); for the trivial group `Λ = ℤ_p`
 (`TauCeti.completedGroupAlgebra.algebraMap_bijective_of_subsingleton`); and for `Γ = ℤ_p`
 evaluation at `T ↦ γ - 1` is an isomorphism `ℤ_p[[T]] ≅ Λ`
 (`TauCeti.completedGroupAlgebra.aeval_bijective_multiplicative_padicInt`). -/
 example (p : ℕ) [Fact p.Prime] (Γ Γ₁ : Type u) [Group Γ] [TopologicalSpace Γ] [DiscreteTopology Γ]
     [Group Γ₁] [TopologicalSpace Γ₁] [Subsingleton Γ₁] (γ : Γ) :
+    letI : IsLinearTopology
+        (TauCeti.completedGroupAlgebra ℤ_[p] (Multiplicative ℤ_[p]))
+        (TauCeti.completedGroupAlgebra ℤ_[p] (Multiplicative ℤ_[p])) :=
+      (TauCeti.IsCompactModule.self (R :=
+        TauCeti.completedGroupAlgebra ℤ_[p] (Multiplicative ℤ_[p]))).isLinearTopology
     Function.Bijective
-        (TauCeti.completedGroupAlgebra.proj ℤ_[p] Γ (TauCeti.openNormalSubgroupBot Γ)) ∧
+        (TauCeti.completedGroupAlgebra.proj ℤ_[p] Γ ⊥) ∧
       TauCeti.completedGroupAlgebra.equivMonoidAlgebra ℤ_[p] Γ
           (TauCeti.completedGroupAlgebra.of ℤ_[p] Γ γ) = MonoidAlgebra.single γ 1 ∧
       Function.Bijective (algebraMap ℤ_[p] (TauCeti.completedGroupAlgebra ℤ_[p] Γ₁)) ∧
       Function.Bijective (PowerSeries.aeval (R := ℤ_[p])
         (TauCeti.completedGroupAlgebra.isTopologicallyNilpotent_of_sub_one
           (TauCeti.isProP_multiplicative_padicInt p) (Multiplicative.ofAdd (1 : ℤ_[p])))) :=
-  ⟨TauCeti.completedGroupAlgebra.proj_openNormalSubgroupBot_bijective ℤ_[p] Γ,
+  ⟨TauCeti.completedGroupAlgebra.proj_bot_bijective ℤ_[p] Γ,
     TauCeti.completedGroupAlgebra.equivMonoidAlgebra_of γ,
     TauCeti.completedGroupAlgebra.algebraMap_bijective_of_subsingleton ℤ_[p] Γ₁,
     TauCeti.completedGroupAlgebra.aeval_bijective_multiplicative_padicInt p⟩
@@ -5828,7 +5836,7 @@ example {c : ℤ_[p]} (hc : (p : ℤ_[p]) ∣ c) (a : ℤ_[p]) :
 
 /-- **Layer 9, the division criterion** `(T - c) ∣ ψ ↔ ψ(c) = 0` for `p ∣ c`, with the explicit
 quotient `PowerSeries.divXSubC`: `PadicInt.X_sub_C_dvd_iff_aeval_eq_zero` and
-`PadicInt.X_sub_C_mul_divXSubC`. -/
+`PadicInt.X_sub_C_mul_divXSubC_add_C_aeval`. -/
 example {c : ℤ_[p]} (hc : (p : ℤ_[p]) ∣ c) (ψ : PowerSeries ℤ_[p]) :
     ((PowerSeries.X - PowerSeries.C c) ∣ ψ ↔
       PowerSeries.aeval (TauCeti.Huber.PadicInt.isTopologicallyNilpotent_iff_dvd.mpr hc) ψ = 0) ∧
@@ -5836,7 +5844,8 @@ example {c : ℤ_[p]} (hc : (p : ℤ_[p]) ∣ c) (ψ : PowerSeries ℤ_[p]) :
       (PowerSeries.X - PowerSeries.C c) *
         PowerSeries.divXSubC (TauCeti.Huber.PadicInt.isTopologicallyNilpotent_iff_dvd.mpr hc) ψ =
       ψ) :=
-  ⟨PadicInt.X_sub_C_dvd_iff_aeval_eq_zero hc ψ, PadicInt.X_sub_C_mul_divXSubC hc⟩
+  ⟨PadicInt.X_sub_C_dvd_iff_aeval_eq_zero hc ψ, fun h ↦ by
+    simpa [h] using PadicInt.X_sub_C_mul_divXSubC_add_C_aeval hc ψ⟩
 
 end Evaluation
 
@@ -6079,7 +6088,7 @@ theorem exists_labuteRelatorClass_eq_smul_of_range_eq_procyclicClosure {n : ℕ}
           TauCeti.completedGroupAlgebra.of ℤ_[2] _
             (y : TauCeti.freeProP 2 (Fin n) ⧸ χ.toMonoidHom.ker)) • z := by
   subst hχ
-  exact TauCeti.exists_labuteRelatorClass_eq_smul_of_range_eq_procyclicClosure hr hn hrΦ hf hu
+  exact TauCeti.exists_labuteRelatorClass_eq_smul_of_range_eq_procyclicClosure hr hn hf hu
     hrange hy
 
 /-- **Layer 9, the module statement for Labute's Theorem 6**, the branch `Im χ = {±1} × U^(f)`
@@ -6111,7 +6120,7 @@ theorem exists_labuteRelatorClass_eq_add_smul_of_range_eq_unitsPlusMinus {n : �
               (y : TauCeti.freeProP 2 (Fin n) ⧸ χ.toMonoidHom.ker)) • z₃ := by
   subst hχ
   rw [map_sub, map_pow, map_ofNat, map_one]
-  exact TauCeti.exists_labuteRelatorClass_eq_add_smul_of_range_eq_unitsPlusMinus hr hn hrΦ hf
+  exact TauCeti.exists_labuteRelatorClass_eq_add_smul_of_range_eq_unitsPlusMinus hr hn hf
     hrange hs hy
 
 end Layer8AndPrerequisites
@@ -6396,10 +6405,10 @@ example {p : ℕ} [Fact p.Prime] {X : Type} [Finite X] {R : Subgroup (TauCeti.fr
     TauCeti.freeProP.relatorFunctional hRc hR e r (TauCeti.cupFp p G a b) =
       -TauCeti.freeProP.degreeOneForm (TauCeti.gradedMk p (TauCeti.freeProP p X) 1
           ⟨r, (TauCeti.pLowerCentralSeries_one_eq_proPFrattini Fact.out).symm.le (hR r.2)⟩)
-        (((e : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
+        (((e.toContinuousMonoidHom : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
           (Subgroup.quotientMkContinuousMonoidHom R)).continuousZModDualMap
             (TauCeti.cohomFpLinearEquivContinuousZModDual p G a))
-        (((e : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
+        (((e.toContinuousMonoidHom : TauCeti.freeProP p X ⧸ R →ₜ* G).comp
           (Subgroup.quotientMkContinuousMonoidHom R)).continuousZModDualMap
             (TauCeti.cohomFpLinearEquivContinuousZModDual p G b)) :=
   TauCeti.freeProP.relatorFunctional_cupFp hRc hR e r a b
@@ -6432,16 +6441,16 @@ example {p : ℕ} [Fact p.Prime] {n : ℕ} {r : TauCeti.freeProP p (Fin n)} {G :
     (halt : ∀ a : TauCeti.cohomFp p G 1, TauCeti.cupFp p G a a = 0) :
     Even n ∧ ∃ e' : TauCeti.freeProP p (Fin n) ≃ₜ* TauCeti.freeProP p (Fin n),
       TauCeti.gradedMap p
-          (e' : TauCeti.freeProP p (Fin n) →ₜ* TauCeti.freeProP p (Fin n)).toMonoidHom
-          (e' : TauCeti.freeProP p (Fin n) →ₜ* TauCeti.freeProP p (Fin n)).continuous 1
+          e'.toContinuousMonoidHom.toMonoidHom
+          e'.toContinuousMonoidHom.continuous 1
           (TauCeti.gradedMk p (TauCeti.freeProP p (Fin n)) 1
             ⟨r, (TauCeti.pLowerCentralSeries_one_eq_proPFrattini Fact.out).symm.le hr⟩) =
         TauCeti.gradedMk p (TauCeti.freeProP p (Fin n)) 1
           ⟨demushkinWordNeTwo 0 n (freeProPGen p n),
             TauCeti.demushkinWordNeTwo_mem_pLowerCentralSeries_one (dvd_zero p) n _⟩ ∨
       TauCeti.gradedMap p
-          (e' : TauCeti.freeProP p (Fin n) →ₜ* TauCeti.freeProP p (Fin n)).toMonoidHom
-          (e' : TauCeti.freeProP p (Fin n) →ₜ* TauCeti.freeProP p (Fin n)).continuous 1
+          e'.toContinuousMonoidHom.toMonoidHom
+          e'.toContinuousMonoidHom.continuous 1
           (TauCeti.gradedMk p (TauCeti.freeProP p (Fin n)) 1
             ⟨r, (TauCeti.pLowerCentralSeries_one_eq_proPFrattini Fact.out).symm.le hr⟩) =
         TauCeti.gradedMk p (TauCeti.freeProP p (Fin n)) 1
@@ -6461,14 +6470,14 @@ example {n : ℕ} {r : TauCeti.freeProP 2 (Fin n)} {G : Type}
     (hnalt : ∃ a : TauCeti.cohomFp 2 G 1, TauCeti.cupFp 2 G a a ≠ 0) (hn : Odd n) :
     ∃ e' : TauCeti.freeProP 2 (Fin n) ≃ₜ* TauCeti.freeProP 2 (Fin n),
       TauCeti.gradedMap 2
-          (e' : TauCeti.freeProP 2 (Fin n) →ₜ* TauCeti.freeProP 2 (Fin n)).toMonoidHom
-          (e' : TauCeti.freeProP 2 (Fin n) →ₜ* TauCeti.freeProP 2 (Fin n)).continuous 1
+          e'.toContinuousMonoidHom.toMonoidHom
+          e'.toContinuousMonoidHom.continuous 1
           (TauCeti.gradedMk 2 (TauCeti.freeProP 2 (Fin n)) 1
             ⟨r, (TauCeti.pLowerCentralSeries_one_eq_proPFrattini Nat.prime_two).symm.le hr⟩) =
         TauCeti.gradedMk 2 (TauCeti.freeProP 2 (Fin n)) 1
           ⟨TauCeti.demushkinWordTwoOddTop n (freeProPGen 2 n),
             TauCeti.demushkinWordTwoOddTop_mem_pLowerCentralSeries_one n _⟩ :=
-  hG.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop hr e hnalt hn
+  hG.exists_continuousMulEquiv_gradedMap_eq_gradedMk_demushkinWordTwoOddTop hr e hn
 
 /-- **Layer 9, cup-form normal form modulo `λ_2(F)`, nonalternating case, `n` even.** At `p = 2`
 with some `a ∪ a ≠ 0` and `n` even, after a change of basis `r ≡ x₁^{2+a}(x₁,x₂)x₃^{2^f}(x₃,x₄)⋯`
@@ -6484,8 +6493,8 @@ example {n : ℕ} {r : TauCeti.freeProP 2 (Fin n)} {G : Type}
     {a f : ℕ} (ha : 4 ∣ a) (hf : 2 ≤ f) :
     ∃ e' : TauCeti.freeProP 2 (Fin n) ≃ₜ* TauCeti.freeProP 2 (Fin n),
       TauCeti.gradedMap 2
-          (e' : TauCeti.freeProP 2 (Fin n) →ₜ* TauCeti.freeProP 2 (Fin n)).toMonoidHom
-          (e' : TauCeti.freeProP 2 (Fin n) →ₜ* TauCeti.freeProP 2 (Fin n)).continuous 1
+          e'.toContinuousMonoidHom.toMonoidHom
+          e'.toContinuousMonoidHom.continuous 1
           (TauCeti.gradedMk 2 (TauCeti.freeProP 2 (Fin n)) 1
             ⟨r, (TauCeti.pLowerCentralSeries_one_eq_proPFrattini Nat.prime_two).symm.le hr⟩) =
         TauCeti.gradedMk 2 (TauCeti.freeProP 2 (Fin n)) 1
@@ -6738,8 +6747,7 @@ example {n f : ℕ} (hn : Even n) (hn0 : n ≠ 0) (hf : 2 ≤ f) {w : ℤ_[2]ˣ}
         (Subgroup.zpowers w).topologicalClosure).profiniteIndex =
           TauCeti.Supernatural.primePower ⟨2, Nat.prime_two⟩ 1 := by
   refine ⟨?_, TauCeti.profiniteIndex_subgroupOf_map_powMonoidHom_two_topologicalClosure_zpowers_two
-    hf (TauCeti.neg_mem_unitsPrincipal_two_of_val_eq hw)
-    (TauCeti.neg_notMem_unitsPrincipal_two_succ_of_val_eq hw)⟩
+    hf (TauCeti.neg_mem_unitsPrincipal_two_of_val_eq hw)⟩
   obtain ⟨r, hG, hrank, -, hrange⟩ :=
     TauCeti.exists_isDemushkin_range_eq_topologicalClosure_zpowers_of_even hn hn0 hf hw
   obtain ⟨e⟩ := hG.exists_continuousMulEquiv_presentedProP_demushkinWordNeTwo_of_range_eq

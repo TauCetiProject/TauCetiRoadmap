@@ -196,8 +196,9 @@ carries the real and `ℝ≥0∞` forms, bounds, complement and restriction laws
 Mathlib's binomial random graphs, graph language and bounded-formula realization; Tau Ceti's graph
 coding, configuration events and `SimpleGraph.Iso.toLanguageEquiv`; CountableStructureSpaces
 Layer 0 for `toStructure_toRelationalConfiguration` and Layer 2 for the graph events. These
-interfaces supply the extension-axiom probabilities of Layer 6 and the graphon mixture evaluations
-of Layer 9, and the graph-language adapters identify the age of the Rado graph in Layer 4.
+interfaces are used by Layer 6 for the extension-axiom probabilities and used by Layer 9 for the
+graphon mixture evaluations; the graph-language adapters are used by Layer 4 to identify the age of
+the Rado graph.
 
 ## Layer 1 — Representative families and amalgamation
 
@@ -256,7 +257,7 @@ This example pins the distinction; the class at `m = 0` consists of empty struct
 ### Dependencies
 
 Mathlib's `age`, `Hereditary`, `JointEmbedding`, `Amalgamation` and `IsFraisse`; Layer 0 for the
-finite-graph free amalgam. Layers 2–4 use the representative families and factorization.
+finite-graph free amalgam. The representative families and factorization are used by Layers 2–4.
 
 ## Layer 2 — Extension-rich chains and Fraïssé existence
 
@@ -346,8 +347,8 @@ of an infinite countable limit to `ℕ`. The existence theorem itself adds neith
 ### Dependencies
 
 Layer 1; Mathlib's direct limits, `DirectLimit.exists_fg_substructure_in_Sigma`, `age_directLimit`,
-`Structure.FG.countable_embedding` and the uniqueness of Fraïssé limits. Layers 3 and 4 use the
-existence theorem.
+`Structure.FG.countable_embedding` and the uniqueness of Fraïssé limits. The existence theorem is
+used by Layers 3 and 4.
 
 ## Layer 3 — Rooted extension, universality and comparison
 
@@ -395,8 +396,8 @@ theorems and do not assume that strengthening as an unstated supplier.
 ### Dependencies
 
 Layers 1–2; Mathlib's `IsExtensionPair`, `embedding_from_cg` and `equiv_between_cg`, and for the
-examples `isFraisse_finite_linear_order` and `isFraisseLimit_of_countable_nonempty_dlo`. Layers 4, 5
-and 8 use rooted universality.
+examples `isFraisse_finite_linear_order` and `isFraisseLimit_of_countable_nonempty_dlo`. Rooted
+universality is used by Layers 4, 5 and 8.
 
 ## Layer 4 — Graph extension axioms and the Rado graph
 
@@ -529,8 +530,8 @@ Give explicit finite graph embeddings, including complete, empty, path and cycle
 ### Dependencies
 
 Layers 0–3; Tau Ceti's `SimpleGraph.HasExtensionProperty`, `TauCeti.radoGraph` and their API from
-the InfinitaryLogic random-graph worked example. Layers 5–10 use the extension predicates, the
-extension sentences and the Rado graph.
+the InfinitaryLogic random-graph worked example. The extension predicates, the extension
+sentences and the Rado graph are used by Layers 5–10.
 
 ## Layer 5 — Finite rank, Rado theory and elimination
 
@@ -806,8 +807,8 @@ asserts that arbitrary-language ultrahomogeneity alone implies first-order isola
 ### Dependencies
 
 Layers 0, 3 and 4; Tau Ceti's finite EF games, back-and-forth relations, Karp's theorem, quantifier
-rank and atomic diagrams; Mathlib's complete types, list encoding and computability. Layers 7 and 8
-use the rank agreement, and Layer 7 the decision map.
+rank and atomic diagrams; Mathlib's complete types, list encoding and computability. The rank
+agreement is used by Layers 7 and 8; the decision map is used by Layer 7.
 
 ## Layer 6 — Witness counts and extension-failure estimates
 
@@ -888,7 +889,7 @@ is nonnegative, symmetric under `p ↦ 1 - p` and monotone in `d`.
 ### Dependencies
 
 0.2; 4.1 for the witness predicate, bounded extension and the extension sentences;
-StandardDistributions for the binomial law. Layers 7–9 use the failure bounds.
+StandardDistributions for the binomial law. The failure bounds are used by Layers 7–9.
 
 ## Layer 7 — FO asymptotics and almost-sure stabilization
 
@@ -1007,7 +1008,7 @@ independence, and the rank agreement of 5.1.
 ### Dependencies
 
 Layers 5–6; Mathlib's `measure_limsup_atTop_eq_zero`; Tau Ceti's `SimpleGraph.restrictFin`.
-Layers 8–9 use the finite laws and the joint statements.
+The finite laws and the joint statements are used by Layers 8–9.
 
 ## Layer 8 — Rooted laws and asymptotic graph examples
 
@@ -1284,7 +1285,7 @@ space) and the target Hausdorff, since the marginals determine the law.
 
 Layers 0 and 4–7; DenseGraphLimits for the samplers, their consistency, sampling convergence and
 mixtures, including `mixtureExchangeableLawEquiv`; Exchangeability for the ergodic array theory and
-the de Finetti correspondence `deFinettiEquiv`. Layers 10–11 use the infinite laws.
+the de Finetti correspondence `deFinettiEquiv`. The infinite laws are used by Layers 10–11.
 
 ## Layer 10 — Infinitary distinctions with actual sentences
 

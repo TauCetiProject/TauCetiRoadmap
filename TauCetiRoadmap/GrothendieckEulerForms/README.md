@@ -499,7 +499,7 @@ For an essentially small pretriangulated category, triangulated `K₀` is
 `T ∈ distTriang C` (`TauCeti.TriangulatedK0.of_distTriang`) (Weibel, *The K-book*, Exercise
 II.9.15).
 
-- Universal property for triangle-additive invariants (`TauCeti.TriangulatedK0.liftEquiv`); maps
+- Universal property for triangle-additive invariants (`TauCeti.TriangulatedK0.lift`); maps
   induced by triangulated functors commuting with the shift (`TauCeti.TriangulatedK0.map`), with
   naturality (`TauCeti.TriangulatedK0.map_congr`), equivalence invariance
   (`TauCeti.TriangulatedK0.mapEquiv`) and products (`TauCeti.TriangulatedK0.prodEquiv`).
@@ -1807,7 +1807,7 @@ hypotheses of Conventions 9 and 12.
   (defined as the exact `K₀` of the canonical structure) with `TauCeti.AbelianK0.of_shortExact`,
   `TauCeti.AbelianK0.liftEquiv`, `TauCeti.AbelianK0.map`, `TauCeti.AbelianK0.mapEquiv`;
   `TauCeti.TriangulatedK0` with `TauCeti.TriangulatedK0.of_distTriang`,
-  `TauCeti.TriangulatedK0.liftEquiv`, `TauCeti.TriangulatedK0.map`,
+  `TauCeti.TriangulatedK0.lift`, `TauCeti.TriangulatedK0.map`,
   `TauCeti.TriangulatedK0.map_congr`, `TauCeti.TriangulatedK0.mapEquiv`,
   `TauCeti.TriangulatedK0.prodEquiv`, `TauCeti.TriangulatedK0.map₂`,
   `TauCeti.TriangulatedK0.of_biprod`, `TauCeti.TriangulatedK0.fromSplit`,

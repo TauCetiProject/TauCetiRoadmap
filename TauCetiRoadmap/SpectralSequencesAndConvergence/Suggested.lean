@@ -5,7 +5,7 @@ import TauCeti.Algebra.Homology.SpectralObject.Abutment
 import TauCeti.Algebra.Homology.SpectralObject.Stabilization
 import TauCeti.Algebra.Homology.SpectralObject.SpectralSequenceMap
 import TauCeti.Algebra.Homology.SpectralSequence.Filtered.SpectralObject
-import TauCeti.CategoryTheory.Preadditive.TowerDifference
+import TauCeti.CategoryTheory.Preadditive.Tower.Difference
 import TauCeti.CategoryTheory.Limits.Replete
 
 /-!

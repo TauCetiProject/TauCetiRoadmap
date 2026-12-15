@@ -681,7 +681,7 @@ API:
 `TauCeti.FiniteLocallyFreeCommAffineGroupSchemeCat`,
 `TauCeti.finiteLocallyFreeBicommutativeHopfAlgCatOpEquivFiniteLocallyFreeCommAffineGroupSchemeCat`;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.12–R07.1.13 (the formal Lie group
-`Spf R[[X]]`, `BarsottiTate.equivFormalLieGroup`); ModularCurves §0B (exactness of short sequences
+`Spf R[[X]]`, `BarsottiTate.equivFormalLieGroup`); ModularCurves §§0.2, 0.10 (exactness of short sequences
 of finite locally free commutative group schemes).
 
 ### 2.2 The π-adic Tate module
@@ -930,7 +930,7 @@ Layers 0–1; Mathlib Weierstrass preparation, `IntermediateField.adjoin` and `A
 Tau Ceti's finite locally free commutative affine group schemes, local Artin map, its cyclotomic
 normalization and unit filtration; ClassFieldTheory Layers 6–8;
 LocalFieldsRamification Layers 0–2; RamificationOfCompleteDiscretelyValuedFields §4a.3;
-FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.8, R07.1.12–R07.1.13; ModularCurves §0B;
+FiniteFlatGroupsAndIntegralPadicHodgeTheory §§R07.1.8, R07.1.12–R07.1.13; ModularCurves §§0B, 0.10;
 RelativeFarguesFontaine §2.5; VectorBundlesAndIsocrystals Layer 5, "Lubin–Tate universal cover and
 sections of O(1)".
 
@@ -1216,7 +1216,7 @@ compose ModularCurves §§7C, 7F with `BarsottiTate.equivFormalLieGroup`, keepin
 - The comparison identifies the parameters through the functor isomorphism, not by name: a
   coordinate change `t ↦ ut + ⋯` on one side is matched by the induced change on the other.
 
-*Needs:* §§3.1, 3.6, 2.1; ModularCurves §§7C, 7D, 7E, 7F;
+*Needs:* §§3.1, 3.6, 2.1; ModularCurves §§7.1–7.5;
 FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.13; EllipticCurves Layer 1.
 
 ### Examples
@@ -1397,7 +1397,7 @@ endomorphism ring of `W̄` has no nonzero nilpotents by positivity of the degree
 *Needs:* §§4.3, 1.3, 0.1; Tau Ceti `WeierstrassCurve.formalGroup`, `WeierstrassCurve.isComm_formalGroup`,
 `WeierstrassCurve.map_formalGroup`, `FormalGroup.zsmulSeries`;
 Mathlib `WittVector`, `GaloisField`, `WeierstrassCurve.map`, `WeierstrassCurve.Affine.Point`;
-EllipticCurves Layers 1 and 3; ModularCurves §§7C, 7E.
+EllipticCurves Layers 1 and 3; ModularCurves §§7.1–7.3.
 
 ### Examples
 
@@ -1454,7 +1454,7 @@ API:
   setwise while moving its nonzero points: setwise stability is weaker than rationality of points.
 
 *Needs:* §§2.1, 2.2; FiniteFlatGroupsAndIntegralPadicHodgeTheory §R07.1.20
-(`schematicClosure_flat`); ModularCurves §§0B, 0C.
+(`schematicClosure_flat`); ModularCurves §§0.2, 0.3.
 
 ### 5.2 Integral lattice quotients
 
@@ -1495,7 +1495,7 @@ API:
 
 *Needs:* §5.1; §0.2; Mathlib `PowerSeries.exists_isWeierstrassFactorization`,
 `PowerSeries.IsWeierstrassFactorizationAt.algEquivQuotient`; FiniteFlatGroupsAndIntegralPadicHodgeTheory
-§R07.1.20a (for `F₀/ℚ_p` finite); ModularCurves §0C.
+§R07.1.20a (for `F₀/ℚ_p` finite); ModularCurves §0.3.
 
 ### 5.3 Homomorphisms in the lattice isogeny class
 
@@ -1591,7 +1591,7 @@ Tate modules and logarithms agree (BKO21, §5, pp.957–959, for the use of this
 - A subgroup not supported at the zero section of the special fibre (an étale subgroup of an
   ordinary curve) is not a subgroup of the formal group, and the comparison does not apply.
 
-*Needs:* §§2.1, 5.1, 5.2; §3.7; ModularCurves §§0B, 2B, 7C, 7E (PD-2, for the connected part);
+*Needs:* §§2.1, 5.1, 5.2; §3.7; ModularCurves §§0.2, 2.2, 7.2, 7.1 (PD-2, for the connected part);
 EllipticCurves Layer 1.
 
 ### Examples
@@ -2344,7 +2344,7 @@ correction of traces between differently indexed generators and the trace-compat
   schemes of a formal module as such spectra. Exactness for short sequences of finite locally free
   group schemes, finite quotients, elliptic isogenies and quotients, formal completion at the zero
   section, universal elliptic deformations, elliptic `p`-divisible groups and Serre–Tate theory:
-  ModularCurves §§0B, 0C, 2B, 7C, 7D, 7E, 7F.
+  ModularCurves §§0B, 0C, 0.10, 2B, 7C, 7D, 7E, 7F.
 - The arithmetic local Artin map `TauCeti.ClassFieldTheory.artinMap` with its finite restrictions
   and norm subgroups: already in Tau Ceti; local existence and the local class-field
   correspondence: ClassFieldTheory Layers 6–8. The cyclotomic case of the explicit reciprocity law
@@ -2400,7 +2400,7 @@ correction of traces between differently indexed generators and the trace-compat
 ### From Tau Ceti
 
 - `TauCeti.FormalGroupHom` and `TauCeti.FormalGroupIso`
-  (`TauCeti/RingTheory/FormalGroup/Hom.lean`): origin-preserving homomorphism series and mutually
+  (`TauCeti/RingTheory/FormalGroup/Hom/Basic.lean`): origin-preserving homomorphism series and mutually
   inverse homomorphisms on the native formal-group carrier, with `TauCeti.FormalGroupHom.id`,
   `TauCeti.FormalGroupHom.comp` (composition is substitution, outer map first), base change
   `TauCeti.FormalGroupHom.map` and `TauCeti.FormalGroupIso.map`, and strictness
@@ -2489,7 +2489,7 @@ correction of traces between differently indexed generators and the trace-compat
   `TauCeti/AlgebraicGeometry/FormalScheme/Spf/Carrier.lean`).
 - `TauCeti.unitFiltration` (`TauCeti/NumberTheory/LocalField/UnitFiltration/Basic.lean`):
   `U(K,i) ⊂ Kˣ`, the image of `O_K^×` for `i = 0` and `1 + 𝔪_K^i` for `i ≥ 1`.
-- `TauCeti.teichmuller` (`TauCeti/RingTheory/Henselian/Teichmuller.lean`) and
+- `TauCeti.teichmuller` (`TauCeti/RingTheory/Henselian/Teichmuller/Basic.lean`) and
   `TauCeti.GlobalNumberFields.weakApproximation_denseRange`
   (`TauCeti/NumberTheory/NumberField/Global/Approximation/Weak.lean`).
 
@@ -2582,7 +2582,7 @@ multiplicativity of the isogeny degree.
 ### From TauCetiRoadmap.ModularCurves
 
 §0B (finite locally free commutative group schemes and Cartier duality), §0C (finite quotients and
-torsors), §2B (isogenies and quotients of elliptic curves by finite locally free subgroups), §7C
+torsors), §0.10 (fppf quotients by closed finite locally free subgroups and their exact sequences), §2B (isogenies and quotients of elliptic curves by finite locally free subgroups), §7C
 (formal completion at the zero section, with coordinate changes `X ↦ uX + ⋯`), §7D (universal
 marked deformations of an elliptic curve over an algebraically closed field of characteristic `p`,
 over `W(k)[[T]]`), §7E (the elliptic `p`-divisible group, PD-1 to PD-5) and §7F (the Serre–Tate

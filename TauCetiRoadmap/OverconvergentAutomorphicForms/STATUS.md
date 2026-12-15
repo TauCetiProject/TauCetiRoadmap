@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"OverconvergentAutomorphicForms","to_sha":"ad6103861cb942a2d428fa5809705027a3c65a73","ts":"2026-12-15T01:00:22Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§0.2 weights, pair constructor and inverse-norm pullback; §0.3 eventual analyticity and bounded families; §§0.4–0.7","state":"partial"},{"id":"Layer 1","remaining":"§1.2 analytic coefficient equalizers and descent, §1.3 line effectivity; §1.1 still to be specialised to §0.4 representations","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"}],"readme_sha":"bf7961c419a6e0aa0ab21779dd87f95d529ea8724ed99d16b533fc9c50c5ae2f","roadmap":"OverconvergentAutomorphicForms","to_sha":"ad6103861cb942a2d428fa5809705027a3c65a73"}-->
+# Status: OverconvergentAutomorphicForms
+
+This file documents the status of the OverconvergentAutomorphicForms roadmap up until `ad61038` (2026-12-15T01:00:22Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Foundations exist in two places. In Layer 0, §0.1's integral p-adic algebra O_p is done, now with its decomposition into local factors, and §0.3 has the principal character radius with its strict bound. In Layer 1, §1.1's right automorphy cocycles and change of frame are done. Nothing has begun on weight spaces, analytic coefficients or the rest of Layer 1, nor on Layers 2–8.
+
+### Named results
+
+- **The strict principal-radius bound** — take a continuous character κ of O_p^× with values in a ring whose norm is ultrametric and power-multiplicative, with ‖p‖ < 1. Then the supremum of ‖κ(u) − 1‖ over H_1 (H_3 when p = 2) is strictly less than one ([`principalCharacterRadius_lt_one`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/PadicIntegralAlgebra/PrincipalCharacterRadius.html#TauCeti.NumberField.PadicIntegralAlgebra.principalCharacterRadius_lt_one)).
+- **The semilocal decomposition of O_p** — ℤ_p ⊗ O_K is, as a topological ring, the product of the completed integer rings O_{K_w} over the places w above p, ramified ones included. The norm becomes the product of the local norms, and membership in H_r becomes congruence modulo the e(w | p)·r-th power of each local maximal ideal ([`semilocalEquiv`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/PadicIntegralAlgebra/Semilocal.html#TauCeti.NumberField.PadicIntegralAlgebra.semilocalEquiv), [`norm_eq_finprod_norm_semilocalEquiv`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/PadicIntegralAlgebra/Semilocal.html#TauCeti.NumberField.PadicIntegralAlgebra.norm_eq_finprod_norm_semilocalEquiv)).
+- **The rank of the integral p-adic algebra** — ℤ_p ⊗ O_K is free of rank [K : ℚ] over ℤ_p however p decomposes ([`finrank_eq`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/PadicIntegralAlgebra/Basic.html#TauCeti.NumberField.PadicIntegralAlgebra.finrank_eq)).
+- **The norm-one theorem for congruence units** — a global unit congruent to 1 modulo an integer N that does not divide 2 has norm 1, with no total-positivity hypothesis ([`Units.norm_eq_one_of_congruent_one`](https://taucetiproject.org/docs/TauCeti/RingTheory/Norm/Congruence.html#Units.norm_eq_one_of_congruent_one)).
+- **The left–right cocycle dictionary** — left automorphy factors and right cocycles for the inverse base action carry the same data, through J_γ(x) = K_{γ⁻¹}(x)⁻¹. A left frame change by b becomes the right change by b⁻¹, and the coefficients may be noncommutative ([`rightEquiv`](https://taucetiproject.org/docs/TauCeti/Geometry/Shimura/AutomorphicBundles/ClassicalForms/AutomorphyFactor/Right.html#TauCeti.AutomorphicBundles.AutomorphyFactor.rightEquiv)).
+
+### Notable definitions and infrastructure
+
+- **The integral p-adic algebra** — [`PadicIntegralAlgebra`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/PadicIntegralAlgebra/Basic.html#TauCeti.NumberField.PadicIntegralAlgebra) is O_p = ℤ_p ⊗ O_K, a compact topological ring in its module topology. Its [principal unit groups](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/PadicIntegralAlgebra/Basic.html#TauCeti.NumberField.PadicIntegralAlgebra.principalUnits) H_r = 1 + p^r O_p are open, of finite index, and form a neighbourhood basis of 1.
+- **The principal character radius** — [`principalCharacterRadius`](https://taucetiproject.org/docs/TauCeti/NumberTheory/NumberField/PadicIntegralAlgebra/PrincipalCharacterRadius.html#TauCeti.NumberField.PadicIntegralAlgebra.principalCharacterRadius) is T(κ) = sup ‖κ(u) − 1‖ over H_depth, and the supremum is attained. The radius does not change under finite characters trivial on H_depth, and a coefficient map bounded by C scales it by at most C.
+- **Right cocycles and their sections** — [`rightSections`](https://taucetiproject.org/docs/TauCeti/Geometry/Shimura/AutomorphicBundles/ClassicalForms/AutomorphyFactor/Right.html#TauCeti.AutomorphicBundles.AutomorphyFactor.rightSections) is the module of functions with f(xγ) = J_γ(x)⁻¹ f(x). It is the descent convention that §1.2's equalizers and Layers 2–4 are meant to use.
+
+### Roadmap coverage
+
+Layer 0 is partial. §0.1 is done, and goes beyond its specification with the semilocal decomposition. From §0.2, only the norm-one theorem for congruence units is proved. The tree index holds no geometric or arithmetic weights, no pair constructor, no inverse-norm pullback x ↦ (x², N_p(x)⁻¹) and no rigid weight spaces. In §0.3 the radius and its strict bound are proved. Eventual analyticity and bounded weight families are missing, and §§0.4–0.7 are untouched. Layer 1 is partial. §1.1 is done in substance, but only for monoid-valued coefficients and not yet for §0.4 representations. §§1.2–1.3 are untouched: the index holds nothing that realises the analytic coefficient equalizers or line effectivity. Layers 2–8 are untouched.
+
+## The frontier
+
+- **Weight spaces and the inverse-norm pullback (§0.2)** — this needs geometric and arithmetic weights as continuous characters of O_p^× and of O_p^× × ℤ_p^×, the pair constructor with its restriction and uniqueness laws, and the pullback κ = w²(t ∘ N_p)⁻¹ with its cancellation on congruence units. The cancellation can rest on the norm-one theorem. The rigid weight spaces also need character-space charts from LocallyAnalyticDistributions.
+- **Eventual analyticity and bounded families (§0.3)** — every continuous weight should extend analytically to some small unit neighbourhood, and a bounded family should have a common neighbourhood on its affinoid chart. The radius bound is in place; the analytic extension depends on LocallyAnalyticDistributions §4.15.
+- **Finite analytic coefficients (§0.4)** — this needs finite projective Banach modules with analytic orbit maps, together with their tensor products, duals and completed extensions. Once these exist, §1.1's cocycle algebra can be specialised to the representations the roadmap uses.
+- **Analytic coefficient equalizers (§1.2)** — this needs the section criterion and functoriality on the specified sites, plus rank, tensor and dual compatibility for finite effective descent. It depends on §0.4 and on the PerfectoidTowers site contracts.
+- **The unitary Jacquet application (§0.7)** — this is far off. It needs §0.6's locally analytic foundations.
