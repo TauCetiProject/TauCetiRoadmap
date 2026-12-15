@@ -2,9 +2,9 @@
 
 **Summary.** First-passage percolation gives the nearest-neighbour edges of `ℤ^d` (`d ≥ 1`)
 independent nonnegative weights with a common law `ν` and studies the passage time `T(x, y)`, the
-least total weight of a lattice path from `x` to `y`. When `E T(0, e₀) < ∞`, the quotient
-`T(0, n e₀) / n` converges almost surely to the axial time constant `μ(e₀)`, the infimum of
-`E T(0, n e₀) / n` over `n ≥ 1`. This roadmap goes from there to the shape of the random ball
+infimum of the total weights of the lattice paths from `x` to `y`. When `E T(0, e₀) < ∞`, the
+quotient `T(0, n e₀) / n` converges almost surely to the axial time constant `μ(e₀)`, the infimum
+of `E T(0, n e₀) / n` over `n ≥ 1`. This roadmap goes from there to the shape of the random ball
 `B(t)`, the set of points of `ℝ^d` whose coordinatewise integer part is reached from the origin
 by time `t`. Below `‖y‖₁` is the sum and `‖y‖` the largest of the `|yᵢ|`. The headline theorems
 are these.
@@ -24,14 +24,16 @@ are these.
   infinite, then almost surely, for every `C`, infinitely many `x` have `T(0, x) > C ‖x‖₁`.
 
 The roadmap continues SubadditiveAndMultiplicativeErgodicTheorems, which defines the passage time
-and the axial time constant, gives the almost sure limit in every lattice direction, and proves
-Kingman's theorem in `L¹`, which identifies those limits with infima of means. It uses the count of
-self-avoiding paths on `ℤ^d` from BernoulliPercolation for positivity, and Mathlib's product
-measures, Chernoff bound and Borel–Cantelli lemmas.
+and the axial time constant, proves the almost sure axial limit, states in prose that the limit
+exists and is almost surely constant in every lattice direction, and proves Kingman's theorem in
+`L¹`, with which Layer 1 identifies those limits with infima of means. It
+uses the lattice graph and the count of its self-avoiding paths from BernoulliPercolation for
+positivity, and Mathlib's product measures, Chernoff bound and Borel–Cantelli lemmas.
 
-Layer 1 extends the time constant to `ℝ^d` and proves the dichotomy. Layer 2 bounds the axial time
-constant from above and below. Layer 3 proves a local bound on passage times, uniform convergence
-in all directions, the two forms of the shape theorem, and the necessity of a moment condition.
+Layer 1 extends the time constant to `ℝ^d`, proves the dichotomy, and identifies the almost sure
+and `L¹` limit in each lattice direction. Layer 2 bounds the axial time constant from above and
+below. Layer 3 proves a local bound on passage times, uniform convergence in all directions, the
+two forms of the shape theorem, and the necessity of a moment condition.
 
 ## Conventions
 
@@ -158,11 +160,51 @@ coordinate `i` changed; by 1.1 `μ(y') = μ(y)`, and `y − y' = 2 yᵢ eᵢ`, s
 `2 |yᵢ| μ(e₀) = μ(y − y') ≤ μ(y) + μ(y') = 2 μ(y)`. Take the largest `|yᵢ|`. If `μ(e₀) > 0` the
 lower bound makes `μ` definite.
 
+### 1.3 The limit in each lattice direction
+
+Prove `tendsto_passageTime_div_timeConstantAt`: let `ν` be a probability law on `ℝ≥0` with
+`E T(0, e₀) < ∞`. Then almost surely, for every `x ∈ ℤ^d` at once, `T(0, n x) / n` converges to
+`(timeConstantAt ν x).toReal`, and for every `x ∈ ℤ^d` the mean of
+`|T(0, n x) / n − (timeConstantAt ν x).toReal|` tends to `0`. By 1.1 the limit is `μ(x)`, so the
+almost surely constant limit in the direction `x` of SubadditiveAndMultiplicativeErgodicTheorems
+§7.2 is the infimum of means; this is ADH (2.4), p. 11, for lattice directions. (Proved here.)
+
+*Needs:* §1.1; SubadditiveAndMultiplicativeErgodicTheorems §2.1, §2.4, §7.2 (its triangle
+inequality, translation covariance and the prose target "Other directions", which has no Lean
+statement); Mathlib `MeasureTheory.Measure.map_infinitePi_infinitePi_of_inj`, `Measurable.iInf`.
+
+**Checks.**
+
+- `d = 1`: `T(0, n x)` is the sum of the `n |x|` weights between `0` and `n x`, so the statement is
+  the strong law of large numbers and its `L¹` form, with limit `E τ · |x|`.
+- The hypothesis is needed. If the least weight `Y` of the `2d` edges at `0` has `E Y = ∞`, then
+  `E T(0, n e₀) ≥ E Y = ∞` for every `n ≥ 1`, so `timeConstant ν = ∞` and its real value is `0`,
+  while almost surely `T(0, n e₀) / n` is unbounded (the "Moment condition" target of
+  SubadditiveAndMultiplicativeErgodicTheorems §7.2). For instance `d = 2` and `P(τ > t) = t^(−1/4)`
+  for `t ≥ 1` (with `τ ≥ 1`) give `P(Y > t) = 1/t` for `t ≥ 1`.
+
+**Route.** Fix `x ∈ ℤ^d`. The passage time is a measurable function of the configuration, an
+infimum over the countably many lattice paths of finite sums of coordinates (Mathlib
+`Measurable.iInf`). The functions `fₙ(τ) = T(0, n x)` form a subadditive process
+(SubadditiveAndMultiplicativeErgodicTheorems §2.1) over the translation of the weights by `x`,
+which preserves `P_ν` (Mathlib `MeasureTheory.Measure.map_infinitePi_infinitePi_of_inj`), by the
+triangle inequality and translation covariance of §7.2 of that roadmap. They are integrable: a
+permutation or a sign change of the coordinates maps lattice paths to lattice paths and induces a
+bijection of the edges, and composing a configuration with it preserves `P_ν` (the same Mathlib
+lemma), so every `T(0, ±eᵢ)` has the law of `T(0, e₀)`; with the triangle inequality and
+translation, `E T(0, a) ≤ ‖a‖₁ E T(0, e₀) < ∞` for every `a ∈ ℤ^d`. The growth constant
+`inf_{n ≥ 1} E fₙ / n` is `timeConstantAt ν x`, finite and nonnegative. The `L¹` form of Kingman's
+theorem (§2.4 of that roadmap) gives almost sure and `L¹` convergence of `fₙ / n` to an integrable
+invariant function whose integral is `(timeConstantAt ν x).toReal`. By the "Other directions"
+target of its §7.2 this limit is almost surely constant, so it equals that integral almost surely.
+Countably many `x` give the statement for all `x` at once.
+
 ### Dependencies
 
 §1.1 uses SubadditiveAndMultiplicativeErgodicTheorems §7.2 and Mathlib `Subadditive.tendsto_lim`,
 `MeasureTheory.Measure.map_infinitePi_infinitePi_of_inj`, `Seminorm` and `Filter.limUnder`. §1.2
-uses §1.1.
+uses §1.1. §1.3 uses §1.1, SubadditiveAndMultiplicativeErgodicTheorems §2.1, §2.4 and §7.2, and
+Mathlib `MeasureTheory.Measure.map_infinitePi_infinitePi_of_inj` and `Measurable.iInf`.
 
 ## Layer 2: Bounds on the time constant
 
@@ -203,10 +245,10 @@ Prove `timeConstant_pos`: if `(2d − 1) ν{0} < 1`, there is `c > 0` such that 
 `T(0, n e₀) ≥ c n` for all large `n`, and `timeConstant ν > 0`. No moment hypothesis is made.
 (Proved here.)
 
-*Needs:* BernoulliPercolation §5.1; SubadditiveAndMultiplicativeErgodicTheorems §7.2; Mathlib
-`SimpleGraph.Walk.bypass`, `SimpleGraph.Walk.bypass_isPath`,
-`SimpleGraph.Walk.edges_bypass_subset_edges`, `ProbabilityTheory.iIndepFun_infinitePi`,
-`MeasureTheory.measure_limsup_atTop_eq_zero`.
+*Needs:* BernoulliPercolation §5.1; SubadditiveAndMultiplicativeErgodicTheorems §7.2; Tau Ceti
+`TauCeti.latticeGraph`, `TauCeti.latticeGraph_adj_iff_exists`; Mathlib `SimpleGraph.Walk.bypass`,
+`SimpleGraph.Walk.bypass_isPath`, `SimpleGraph.Walk.edges_bypass_subset_edges`,
+`ProbabilityTheory.iIndepFun_infinitePi`, `MeasureTheory.measure_limsup_atTop_eq_zero`.
 
 **Checks.**
 
@@ -219,8 +261,15 @@ Prove `timeConstant_pos`: if `(2d − 1) ν{0} < 1`, there is `c > 0` such that 
 **Route.** Let `φ(λ) = E exp(−λ τ)`; by dominated convergence `φ(λ) → ν{0}` as `λ → ∞`, so some
 `λ` has `(2d − 1) φ(λ) < 1`, and some `c > 0` has `r = (2d − 1) exp(λ c) φ(λ) < 1`.
 
-1. *Paths.* A lattice path from `0` to `n e₀` is a walk in the lattice graph of
-   BernoulliPercolation; its loop erasure (Mathlib `SimpleGraph.Walk.bypass`, a path by
+1. *Paths.* The lattice graph of BernoulliPercolation §1.1 is implemented in Tau Ceti as
+   `TauCeti.latticeGraph`, whose neighbours of `z` are the points `z ± eᵢ`
+   (`TauCeti.latticeGraph_adj_iff_exists`). Sending the edge `(i, z)` to the graph edge
+   `{z, z + eᵢ}` is a bijection onto the edges of that graph: `{z, z + eᵢ} = {w, w + eⱼ}` forces
+   `z = w` and `i = j`, since `z = w + eⱼ` and `w = z + eᵢ` would give `eᵢ + eⱼ = 0`; and by
+   `TauCeti.latticeGraph_adj_iff_exists` every graph edge is `{z, z + eᵢ}` or `{z, z − eᵢ}`, the
+   image of `(i, z)` or of `(i, z − eᵢ)`. So distinct edges of a path in the graph are distinct
+   coordinates of the configuration. A lattice path from `0` to `n e₀` is a walk in that graph;
+   its loop erasure (Mathlib `SimpleGraph.Walk.bypass`, a path by
    `SimpleGraph.Walk.bypass_isPath`) uses only edges of the walk
    (`SimpleGraph.Walk.edges_bypass_subset_edges`), each once, and has length `m ≥ n`, the `ℓ¹`
    distance. Weights are nonnegative, so the walk weighs at least the path.
@@ -242,8 +291,8 @@ Prove `timeConstant_pos`: if `(2d − 1) ν{0} < 1`, there is `c > 0` such that 
 
 §2.1 uses SubadditiveAndMultiplicativeErgodicTheorems §7.2 and Mathlib
 `MeasureTheory.Measure.infinitePi_pi`. §2.2 uses BernoulliPercolation §5.1,
-SubadditiveAndMultiplicativeErgodicTheorems §7.2 and Mathlib's walks, loop erasure, product
-independence and Borel–Cantelli lemma. Layer 2 uses no section of Layer 1.
+SubadditiveAndMultiplicativeErgodicTheorems §7.2, Tau Ceti's lattice graph and Mathlib's walks,
+loop erasure, product independence and Borel–Cantelli lemma. Layer 2 uses no section of Layer 1.
 
 ## Layer 3: The shape theorem
 
@@ -282,8 +331,7 @@ Prove `tendsto_passageTime_sub_timeConstantFun`: under an exponential moment, al
 `|T(0, x) − μ(x)| / ‖x‖₁ → 0` as `x` leaves every finite subset of `ℤ^d` (CT, Lemma 2 and its proof,
 pp. 16–18; ADH, proof of Theorem 2.16, pp. 17–19).
 
-*Needs:* §§1.1–1.2, §3.1; SubadditiveAndMultiplicativeErgodicTheorems §2.1, §2.4, §7.2; Mathlib
-`MeasureTheory.Measure.map_infinitePi_infinitePi_of_inj`, `Measurable.iInf`.
+*Needs:* §§1.1–1.3, §3.1; SubadditiveAndMultiplicativeErgodicTheorems §7.2.
 
 **Checks.**
 
@@ -293,18 +341,8 @@ pp. 16–18; ADH, proof of Theorem 2.16, pp. 17–19).
 
 **Route.** The exponential moment gives `E T(0, e₀) < ∞`, so Layer 1 applies.
 
-1. *Lattice directions.* The passage time is a measurable function of the configuration, an
-   infimum over the countably many lattice paths of finite sums of coordinates (Mathlib
-   `Measurable.iInf`). For `x ∈ ℤ^d`, the "Other directions" target of
-   SubadditiveAndMultiplicativeErgodicTheorems §7.2 gives an almost surely constant limit `c_x` of
-   `T(0, n x) / n`. The functions `fₙ(τ) = T(0, n x)` form a subadditive process (§2.1 there) over
-   the translation of the weights by `x`, which preserves `P_ν` (Mathlib
-   `MeasureTheory.Measure.map_infinitePi_infinitePi_of_inj`), by the triangle inequality and
-   translation covariance of §7.2. They are integrable: the triangle inequality, translation, and
-   the invariance of `P_ν` under permutations and sign changes of the coordinates give
-   `E T(0, a) ≤ ‖a‖₁ E T(0, e₀)`. The `L¹` form of Kingman's theorem (§2.4 there) gives a limit
-   with integral the infimum of `E T(0, n x) / n`, so
-   `c_x = μ(x)` by 1.1. Almost surely this holds for all `x ∈ ℤ^d` at once.
+1. *Lattice directions.* By 1.3 and 1.1, almost surely `T(0, n x) / n → μ(x)` for every
+   `x ∈ ℤ^d` at once.
 2. *Contradiction.* Suppose that on an event of positive probability there are `δ > 0` and
    lattice points `yₙ` with `‖yₙ‖₁ → ∞` and `|T(0, yₙ) − μ(yₙ)| > δ ‖yₙ‖₁`. Fix a configuration in
    that event at which step 1 holds and 3.1 holds for every `ε = 1/k`, `k ≥ 1`. Pass to a
@@ -327,9 +365,11 @@ Prove `shape_theorem`: under an exponential moment and `timeConstant ν > 0`, fo
     (1 − ε) • limitShape ν ⊆ t⁻¹ • wetRegion τ t ⊆ (1 + ε) • limitShape ν   for all large t.
 
 Here `limitShape` and `wetRegion` are the sets `B_μ` and `B(t)` of the Conventions. This is the
-Cox–Durrett shape theorem (ADH, Theorem 2.16, p. 15, under the condition that the least of `2d`
-weights has finite `d`-th moment and `ν{0} < p_c(d)`), here under an exponential moment; the
-deduction from 3.2 is CT's proof of Theorem 3 (ii), p. 18.
+Cox–Durrett shape theorem (ADH, Theorem 2.16, p. 15: for `d ≥ 2`, under the condition that the
+least of `2d` weights has finite `d`-th moment and `ν{0} < p_c(d)`; for `d = 1` that condition
+does not suffice, since `T(0, n)` is a sum of `n` weights and a weight may have infinite mean while
+the least of two weights has finite mean), here under an exponential moment in every dimension;
+the deduction from 3.2 is CT's proof of Theorem 3 (ii), p. 18.
 
 *Needs:* §§1.1–1.2, §3.2.
 
@@ -364,8 +404,9 @@ on `τ`) with `|T(0, x) − μ(x)| ≤ δ ‖x‖₁` for `‖x‖₁ ≥ R`; le
 Prove `closedBall_subset_wetRegion_of_timeConstant_eq_zero`: under an exponential moment, if
 `timeConstant ν = 0`, then almost surely, for every `M`, `t⁻¹ • wetRegion τ t` contains the closed
 ball of radius `M` about `0` (for the norm `‖·‖`) for all large `t`. ADH, Remark 2.17, p. 15,
-states, after Kesten and without proof, that this holds exactly when `ν{0} ≥ p_c(d)`; the
-deduction from 3.2 is proved here. (Proved here.)
+states, after Kesten and without proof, that when the least of `2d` weights has finite `d`-th
+moment this holds exactly when `ν{0} ≥ p_c(d)`; the deduction from 3.2 is proved here. (Proved
+here.)
 
 *Needs:* §1.2, §3.2.
 
@@ -411,8 +452,8 @@ surely.
 ### Dependencies
 
 §3.1 uses SubadditiveAndMultiplicativeErgodicTheorems §7.2 and Mathlib's Chernoff bound, product
-independence and Borel–Cantelli lemma. §3.2 uses §§1.1–1.2, §3.1 and
-SubadditiveAndMultiplicativeErgodicTheorems §2.1, §2.4 and §7.2. §3.3 uses §§1.1–1.2 and §3.2.
+independence and Borel–Cantelli lemma. §3.2 uses §§1.1–1.3, §3.1 and
+SubadditiveAndMultiplicativeErgodicTheorems §7.2. §3.3 uses §§1.1–1.2 and §3.2.
 §3.4 uses §1.2 and §3.2. §3.5 uses SubadditiveAndMultiplicativeErgodicTheorems §7.2 and Mathlib's
 second Borel–Cantelli lemma and product independence. Layer 3 uses no section of Layer 2.
 
@@ -420,49 +461,58 @@ second Borel–Cantelli lemma and product independence. Layer 3 uses no section 
 
 Owned here: the time constant in every lattice direction `timeConstantAt` and on `ℝ^d`
 `timeConstantFun`, the limit shape `limitShape` and the wet region `wetRegion`; the theorems of
-1.1–3.5.
+1.1–3.5, among them (1.3) the identification of the almost sure and `L¹` limit in each lattice
+direction with the infimum of means.
 
 Stated by SubadditiveAndMultiplicativeErgodicTheorems §7.2 and used here: lattice paths, travel and
 passage times and the axial time constant (copied verbatim in `Suggested.lean`), the triangle
 inequality, translation covariance, the almost sure axial limit, and the almost surely constant
 limit in every lattice direction ("Other directions"); its §2.1 and §2.4 (subadditive processes,
-Kingman's theorem in `L¹`). BernoulliPercolation §5.1 supplies the count of self-avoiding paths.
-That roadmap's §5.2 proves `1/(2d − 1) ≤ p_c(d)`, so the hypothesis of 2.2 lies inside the range
-`ν{0} < p_c(d)` of Kesten's theorem.
+Kingman's theorem in `L¹`). BernoulliPercolation §5.1 supplies the count of self-avoiding paths
+in the lattice graph of its §1.1, which pinned Tau Ceti implements. That roadmap's §5.2 proves
+`1/(2d − 1) ≤ p_c(d)`, so the hypothesis of 2.2 lies inside the range `ν{0} < p_c(d)` of Kesten's
+theorem.
 
 Not treated here:
 
-- Kesten's theorem that `μ(e₀) > 0` exactly when `ν{0} < p_c(d)` (ADH, Theorem 2.5). CT prove
-  its two non-critical halves (their Propositions 4 and 5, pp. 24–25) from an estimate of Kesten
-  for `ν{0} < p_c(d)` and from the uniqueness of the infinite cluster of zero-weight edges, which
-  BernoulliPercolation lists as not treated there.
-- The shape theorem under the optimal Cox–Durrett condition (finite `d`-th moment of the least of
-  `2d` weights, whose necessity is 3.5); its sufficiency needs a renormalisation argument.
+- Kesten's theorem that, when `E T(0, e₀) < ∞`, `μ(e₀) > 0` exactly when `ν{0} < p_c(d)` (ADH,
+  Theorem 2.5, p. 11, for the constant of their Theorem 2.1, defined under condition (2.1), p. 8,
+  which for `d ≥ 2` is equivalent to `E T(0, e₀) < ∞`). Without that hypothesis the
+  equivalence fails for `timeConstant ν`, which is `∞` whenever the least of the `2d` weights at
+  `0` has infinite mean, whatever `ν{0}` is; CT, §1.2, pp. 4–5, keep the moment-free limit in
+  probability apart for that case. CT prove its two non-critical halves (their Propositions 4
+  and 5, pp. 24–25) from an estimate of Kesten for `ν{0} < p_c(d)` and from the uniqueness of the
+  infinite cluster of zero-weight edges, which BernoulliPercolation lists as not treated there.
+- The shape theorem for `d ≥ 2` under the optimal Cox–Durrett condition (finite `d`-th moment of
+  the least of `2d` weights, whose necessity in every dimension is 3.5); its sufficiency needs a
+  renormalisation argument. For `d = 1` that condition does not suffice: the edge weight itself
+  needs a finite mean.
 - Continuity of the time constant in `ν` (Cox–Kesten), the van den Berg–Kesten comparison,
   curvature, flat edges and strict convexity of `B_μ`, fluctuations, concentration, geodesics,
   Busemann functions, and Richardson's growth model.
 
 **Prior formalization.**
 
-- nitromannitol/FPP-Geodesics (Apache-2.0): `AhlbergHoffman.Strict.Shape.exists_isShapeNorm_of_iid`
-  in `AhlbergHoffman/Strict/Infra/Shape/Theorem.lean` proves without `sorry`, on `ℤ²` and for
+- nitromannitol/FPP-Geodesics (commit `9e730be7ed4d`, Apache-2.0):
+  `AhlbergHoffman.Strict.Shape.exists_isShapeNorm_of_iid` in
+  `AhlbergHoffman/Strict/Infra/Shape/Theorem.lean` proves without `sorry`, on `ℤ²` and for
   i.i.d. weights whose atom at `0` is below the bond-percolation threshold of `ℤ²` and whose least
   of four weights has a finite second moment, that a norm `μ` with `T(0, z) = μ(z) + o(|z|)` almost
   surely exists; `AhlbergHoffman.Shape.exists_isShapeNorm` in
   `AhlbergHoffman/Infra/Shape/Theorem.lean` is the atomless case. It treats `d = 2` only and no
   zero time constant; it does not state 2.1, 3.5 or the moment-free positivity of 2.2.
-- openai/math (Apache-2.0): `lean/OAI/Probability/LatticePassage/`
+- openai/math (commit `231fff3d8465`, Apache-2.0): `lean/OAI/Probability/LatticePassage/`
   (`MeanTimeConstant.lean`, `TimeConstantNorm.lean`, `MeanPositivity.lean`,
   `DirectionalConvergence.lean`) treats exponential weights of mean one on `ℤ²`: directional time
   constants from means, a seminorm extending them, their positivity and directional convergence.
-- random-fields/percolation: `Percolation/Extensions/FirstPassage.lean` and
+- random-fields/percolation (commit `a230d96c9182`): `Percolation/Extensions/FirstPassage.lean` and
   `FirstPassageMean.lean` define passage times and a wet region of closed cubes on `ℤ^d`, with the
   triangle inequality, translation and the mean axial time constant by Fekete's lemma; no almost
   sure limit and no shape theorem.
-- amardeepsarkar/visibility-fpp-dynamics: `lean/FPPVisibility/Kesten.lean`,
+- amardeepsarkar/visibility-fpp-dynamics (commit `e87d42a0f971`): `lean/FPPVisibility/Kesten.lean`,
   `FPPVisibility.kesten`, a linear lower bound on the weight of long self-avoiding paths for laws
   without an atom at `0` on graphs of bounded degree.
-- facebookresearch/atlas-lean:
+- facebookresearch/atlas-lean (commit `59666f062ffb`):
   `MathlibExt/Probability/Percolation/PlanarFirstPassage.lean`, definitions for planar
   first-passage percolation (`IsTimeConstant`, `limitShape`) with no limit theorem.
 
@@ -492,10 +542,17 @@ Not treated here:
 - `SimpleGraph.Walk.bypass`, `SimpleGraph.Walk.bypass_isPath`,
   `SimpleGraph.Walk.edges_bypass_subset_edges` (`Mathlib/Combinatorics/SimpleGraph/Paths.lean`): the
   loop erasure of a walk is a path whose edges are edges of the walk.
+- `Measurable.iInf` (`Mathlib/MeasureTheory/Constructions/BorelSpace/Order.lean`): a countable
+  infimum of measurable functions is measurable. Used in 1.3.
 - `Seminorm` (`Mathlib/Analysis/Seminorm.lean`) and `Filter.limUnder`
   (`Mathlib/Topology/Defs/Filter.lean`).
 
-No declaration of Tau Ceti is used.
+### From Tau Ceti
+
+- `TauCeti.latticeGraph` and `TauCeti.latticeGraph_adj_iff_exists`
+  (`TauCeti/Combinatorics/SimpleGraph/LatticeGraph.lean`): the nearest-neighbour graph on `ℤ^d`
+  (two points adjacent when their `ℓ¹` distance is `1`), the graph of BernoulliPercolation §1.1,
+  and the description of the neighbours of `x` as the points `x ± eᵢ`. Used in 2.2.
 
 ### From TauCetiRoadmap.SubadditiveAndMultiplicativeErgodicTheorems
 
@@ -505,13 +562,15 @@ No declaration of Tau Ceti is used.
   configurations and points) and translation covariance
   `TauCetiRoadmap.SubadditiveAndMultiplicativeErgodicTheorems.passageTime_translate`; the prose
   target "Other directions": if `E T(0, e₀) < ∞`, for every `x ∈ ℤ^d` the limit of `T(0, n x) / n`
-  exists almost surely and is almost surely constant. Used in 1.1, 2.1, 2.2, 3.1, 3.2 and 3.5.
+  exists almost surely and is almost surely constant; the prose target "Moment condition", whose
+  last clause gives `limsup T(0, n e₀) / n = ∞` almost surely when the least of `2d` weights has
+  infinite mean (a Check of 1.3). Used in 1.1, 1.3, 2.1, 2.2, 3.1, 3.2 and 3.5.
 - §2.1: `TauCetiRoadmap.SubadditiveAndMultiplicativeErgodicTheorems.IsSubadditiveProcess`, for a
   measure-preserving map. §2.4:
   `TauCetiRoadmap.SubadditiveAndMultiplicativeErgodicTheorems.IsSubadditiveProcess.tendsto_L1`: an
   integrable subadditive process with growth constant above `⊥` converges almost everywhere and in
   `L¹` to an integrable invariant function whose integral is the growth constant
-  `inf_{n ≥ 1} (∫ fₙ) / n`. Used in 3.2.
+  `inf_{n ≥ 1} (∫ fₙ) / n`. Used in 1.3.
 
 ### From TauCetiRoadmap.BernoulliPercolation
 
@@ -523,12 +582,13 @@ No declaration of Tau Ceti is used.
 
 - A. Auffinger, M. Damron and J. Hanson, *50 years of first-passage percolation*, University
   Lecture Series 68, American Mathematical Society, 2017; arXiv:1511.03262v2. Used: §2.1,
-  Theorem 2.4 with its proof, p. 10; the list of properties after (2.4) and Theorem 2.6, p. 11;
+  condition (2.1), p. 8; Theorem 2.4 with its proof, p. 10; (2.4), the list of properties after
+  it and Theorem 2.6, p. 11;
   Theorem 2.5, p. 11; Theorem 2.16 and Remark 2.17, p. 15; Remark 2.18, p. 16; proof of
   Theorem 2.16, pp. 17–19. Pages are those of the arXiv version.
 - R. Cerf and M. Théret, *Weak shape theorem in first passage percolation with infinite passage
   times*, Annales de l'Institut Henri Poincaré, Probabilités et Statistiques 52 (2016);
-  arXiv:1404.4539v2. Used: Lemma 1 and Lemma 2 with their proofs, pp. 16–18; proof of
+  arXiv:1404.4539v2. Used: §1.2, pp. 4–5; Lemma 1 and Lemma 2 with their proofs, pp. 16–18; proof of
   Theorem 3 (ii), p. 18; Propositions 4 and 5, pp. 24–25. Pages are those of the arXiv version.
 - J. M. Hammersley and D. J. A. Welsh, *First-passage percolation, subadditive processes,
   stochastic networks, and generalized renewal theory*, in Bernoulli–Bayes–Laplace Anniversary

@@ -110,6 +110,21 @@ theorem timeConstant_mul_norm_le_timeConstantFun [NeZero d] (ν : Measure ℝ≥
     timeConstantFun ν y ≤ (timeConstant (d := d) ν).toReal * ∑ i, |y i| := by
   sorry
 
+/-- 1.3: **the limit in each lattice direction.** If the passage time to a neighbour has finite
+mean, then almost surely, for every lattice point `x` at once, `T(0, n x) / n` converges to the
+real value of `timeConstantAt ν x`, and for every `x` it converges to it in `L¹`. -/
+theorem tendsto_passageTime_div_timeConstantAt [NeZero d] (ν : Measure ℝ≥0)
+    [IsProbabilityMeasure ν]
+    (hν : ∫⁻ τ, (passageTime τ 0 (Pi.single (0 : Fin d) 1) : ℝ≥0∞)
+      ∂(Measure.infinitePi fun _ : Fin d × (Fin d → ℤ) ↦ ν) < ∞) :
+    (∀ᵐ τ ∂(Measure.infinitePi fun _ : Fin d × (Fin d → ℤ) ↦ ν), ∀ x : Fin d → ℤ,
+      Tendsto (fun n : ℕ ↦ (passageTime τ 0 (n • x) : ℝ) / n) atTop
+        (𝓝 (timeConstantAt ν x).toReal)) ∧
+    ∀ x : Fin d → ℤ, Tendsto (fun n : ℕ ↦ ∫ τ, |(passageTime τ 0 (n • x) : ℝ) / n -
+        (timeConstantAt ν x).toReal| ∂(Measure.infinitePi fun _ : Fin d × (Fin d → ℤ) ↦ ν))
+      atTop (𝓝 0) := by
+  sorry
+
 /-! ## Layer 2: bounds on the time constant -/
 
 /-- 2.1: **Hammersley–Welsh.** In dimension `d ≥ 2`, if the weights have finite mean and their
