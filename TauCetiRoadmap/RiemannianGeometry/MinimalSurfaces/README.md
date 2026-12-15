@@ -700,8 +700,9 @@ every `w_k` unchanged.
 ### 2.7 Ends regular at infinity
 
 *Sources:* [ChodoshLi, Definition 6, p. 2], for `n ≥ 3`, where only the expansion of w is
-required; [HK, Proposition 2.1 and (2.20), p. 20], which proves the expansion for `n = 2` on
-embedded ends of finite total curvature.
+required; [HK, Proposition 2.1 and (2.20), p. 20], which states the expansion for `n = 2` on
+embedded ends of finite total curvature and proves it when the Gauss map is one-to-one at the
+end.
 
 Let `f : Σ → ℝ^(n+1)` (`n ≥ 2`) be a proper minimal immersion of an n-manifold without
 boundary. An *end* of f is a connected component E of `Σ ∖ C`, for a compact `C ⊂ Σ`, whose
