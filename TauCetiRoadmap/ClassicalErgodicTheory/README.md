@@ -1539,6 +1539,17 @@ expansive homeomorphism, that `toralEndomorphism A` is positively expansive for 
 expansive homeomorphism has finite topological entropy computed at any scale `< δ` (Bowen1972,
 Theorem 2.4 with Corollary 2.3, p. 327: an expansive constant is an entropy-expansive constant).
 
+For the one-dimensional map `x ↦ b • x` on `AddCircle p`, give the following explicit finite
+escape companion to positive expansivity. If `0 < p`, `0 < b : ℕ`, `(b + 1) * r ≤ p`, and
+`r ≤ b^k * ‖x‖`, prove `AddCircle.exists_le_norm_pow_nsmul_of_le`, namely
+`∃ j ≤ k, r ≤ ‖b^j • x‖`. A nearest representative of `b • y` differs from `b` times a nearest
+representative of `y` by an integer multiple of `p`. When both circle norms are less than `r`,
+the absolute value of that difference is strictly below `(b + 1) * r ≤ p`. The multiple is zero,
+so the norm grows by `b` until the first crossing. Iterate this equality through step `k`.
+This makes the escape radius and finite horizon explicit for the circle case. [Left to Solve
+research #251064](https://github.com/lefttosolve2/open-math-agents/pull/251064) · [Pinned checked
+source by Ilakkuvaselvi Manoharan](https://github.com/ilakkmanoharan/mathlib4/blob/3eae74e6a928c86b0ca67833afb8512439025c4e/Mathlib/Analysis/Normed/Group/AddCircle.lean#L256-L268)
+
 **Checks.**
 
 - An irrational rotation is not expansive: it preserves distances.
@@ -1550,7 +1561,12 @@ Theorem 2.4 with Corollary 2.3, p. 327: an expansive constant is an entropy-expa
   stay near `0` under all forward iterates. The map `toralEndomorphism !![2,0;0,2]` has both
   eigenvalues `2` and is positively expansive but not injective.
 
-*Needs:* §5.2.
+- For `p = 1`, `b = 2`, `r = 1/3`, `x = 1/12` and `k = 2`, the first crossing is at step `2`.
+- Without `(b + 1) * r ≤ p`, take `p = 1`, `b = 2`, `r = 2/5`, `x = 1/3` and `k = 1`.
+  The orbit alternates between `1/3` and `2/3`, both at distance `1/3` from zero, despite
+  `r ≤ 2 * ‖x‖`.
+
+*Needs:* §5.2; Mathlib `AddCircle.norm_eq`, `AddCircle.coe_nsmul`, and `mul_nsmul`.
 
 ### 5.4 Topological pressure of maps
 
