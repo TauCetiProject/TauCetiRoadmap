@@ -743,8 +743,9 @@ element of `G(s)`.
 
 *Origin:* adapted from Landherr (1936), the Hasse principle for Hermitian forms over a quadratic extension of number
 fields, and from Kneser (1969), §5.5: here for spaces that are isometric to the standard form at every finite place,
-with the same signs at all infinite places, over a CM field with the 5040 condition; with the representation of `1`
+with the same signs at all infinite places, over a CM field; with the representation of `1`
 by a possibly degenerate form and the Hasse principle for unitary cocycles of a cyclic extension of prime degree. The
+source works over a CM field with the 5040 condition; here (a) and (b) are stated for every CM field. The
 statements (a) and (b) are consequences of Landherr's theorem in the form of HermitianFormsAndLattices §3.1 and of the
 local–global principle for representations, HermitianFormsAndLattices §3.5 (a).
 
@@ -755,6 +756,16 @@ this gives (b), representing `1` over `E` one column at a time, and an induction
 orthogonal frame with the prescribed signs, which is (a). For (c), Hilbert's theorem 90 for `GL_n` gives a rational
 splitting, which (a) corrects to a unitary one. The library has Hasse's norm theorem for cyclic extensions
 (`TauCeti.ClassFieldTheory.cyclicHasseNorm`).
+
+*What this method does not reach:* [ShortProof] carries the method out under the 5040 condition. Tau Ceti's
+`NumberField.IsCMField.exists_conjTranspose_mul_mul_eq_diagonal` and
+`TauCeti.FramedHermitianSpace.exists_star_mul_gram_mul_eq` follow it, and assume primitive fourth and seventh roots of
+unity in `E`, which enter through an element of norm `−1`
+(`NumberField.IsCMField.exists_star_mul_self_eq_neg_one`); they also state only the first sentence of (a). Such a
+field has degree at least `12` over `ℚ`, so these statements say nothing about `ℚ(i)` or any CM field of smaller
+degree. A proof of (a) or (b) under a hypothesis on roots of unity does not complete the target: (a) and (b) are
+targets for every CM field, with both sentences of (a), and are reached by the proof route below, through
+HermitianFormsAndLattices §3.1 and §3.5 (a).
 
 *Proof route:* (a) By 3.2 (c), `J` and `J′` are invertible and hermitian. At every finite place `v`
 of `E⁺`, `x_v` and `x′_v` carry the standard form to `h_J` and to `h_{J′}` over `E ⊗_{E⁺} E⁺_v`, and at every real
@@ -775,7 +786,8 @@ above. Hilbert's theorem 90 for `GL_n` over `E′/E` is the Galois descent of `E
 an action of the group of `E′/E` because of the condition on `s·σ(s)·…`: an `E`-basis of the invariants is an
 `E′`-basis of `E′^n`, and its matrix `h` satisfies `s·σ(h) = h`, so `s = hσ(h)⁻¹`.
 
-Let `E` be a CM field with the 5040 condition.
+Let `E` be a CM field. Statements (a) and (b) are for every CM field: no root of unity in `E` is assumed.
+Statement (c) is under the 5040 condition on `E`.
 
 (a) If `V = (J, x)` and `V′ = (J′, x′)` are spaces with adelic frames of the same signs `s`, there is `a ∈ GL_n(E)` with
 `a*Ja = J′`. Moreover `a` and `g ∈ G(s)` can be chosen with `x′ = a⁻¹xg` and `x⁻¹(aγa⁻¹)x = g·(x′⁻¹γx′)·g⁻¹` for all
@@ -790,8 +802,8 @@ as the preservation of the sign form, by 3.2 (c).
 with `s·σ(s)·…·σ^{[E′:E]−1}(s) = 1`. If `s = uσ(u)⁻¹` for some `u` in the finite adelic unitary group `U(1_n)(𝔸_{E′,f})`,
 then `s = gσ(g)⁻¹` for some `g ∈ U(1_n)(E′)`.
 
-**In standard terms.** Through 8.2, (a) is the case of Landherr's theorem (HermitianFormsAndLattices §3.1), under the
-5040 condition, for hermitian spaces over `E` that are isometric to the standard form at every finite place of `E⁺`
+**In standard terms.** Through 8.2, (a) is the case of Landherr's theorem (HermitianFormsAndLattices §3.1),
+for hermitian spaces over `E` that are isometric to the standard form at every finite place of `E⁺`
 and have one signature `(p, n − p)` at every real place: two such spaces with the same `p` are isometric, an isometry
 `a` carries the unitary group `U(J′)` over `E⁺` onto `U(J)` by conjugation, and the second sentence of (a) writes this
 conjugation in `G(s)` through `θ_V` and `θ_{V′}`.
@@ -802,6 +814,15 @@ conjugation in `G(s)` through `θ_V` and `θ_{V′}`.
 [ShortProof], `Lib/Adelic/Landherr.lean` (`New.Space.landherr`, `New.Space.exists_x_eq_and_ratEmbed_conj_eq`,
 `New.Core.exists_form_eq_one`, `New.Core.exists_rat_frame_of_adelic`, `New.exists_sq_add_sq_quadraticAlgebra`,
 `New.U.hasse_principle_coboundary`)
+
+**Checks.**
+
+- (a) applies to `E = ℚ(i)`, which contains no primitive seventh root of unity. Take `n = 1` and `s = (1)`. Then
+  `V = (1, 1)` and `V′ = (2, (1 + i)⁻¹)`, with `(1 + i)⁻¹` read in `𝔸`, are spaces with adelic frames of signs `s`,
+  as `2 = (1 − i)(1 + i)`; and `a = 1 + i`, `g = 1` satisfy `a*Ja = J′` and `x′ = a⁻¹xg`.
+- Over `E = ℚ(i)` with `n = 1`, no `x` makes `(3, x)` a space with an adelic frame: at the place `3` of `ℚ`, which
+  is inert in `E`, the frame condition asks that `3⁻¹` be a norm from `ℚ_3(i)`, and norms from this unramified
+  extension have even valuation. So (a) does not say that `⟨1⟩` and `⟨3⟩` are isometric over `ℚ(i)`; they are not.
 
 ### 3.4 Witt's theorem over the integral finite adeles
 
