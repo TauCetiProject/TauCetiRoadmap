@@ -187,11 +187,13 @@ since for `u ∈ T_y` the rank is at most `ξ` iff one `η < ξ` bounds the rank
 induction on `ξ`, over all nodes at once, every `B_ξ(u)` is Borel. The sets `A_ξ = B_ξ([])` for
 `ξ < ω₁` exhaust `sᶜ`, because a well-founded tree on `ℕ` has rank below `ω₁`.
 
-*Needs:* CountableStructureSpaces Layer 3; Tau Ceti `Descriptive.Tree.rank`,
+*Needs:* Tau Ceti `Descriptive.Tree.rank`, `Descriptive.Tree.IsWellFounded`,
 `Descriptive.Tree.IsWellFounded.rank_subAt_eq_succ_iSup`,
 `Descriptive.Tree.rank_subAt_eq_zero_of_notMem`, `Descriptive.Tree.IsWellFounded.rank_lt_omega_one`;
 Mathlib `MeasureTheory.analyticSet_iff_exists_polishSpace_range`,
-`PolishSpace.exists_nat_nat_continuous_surjective`.
+`PolishSpace.exists_nat_nat_continuous_surjective`, `Ordinal.cardinalMk_Iio` (the index type
+`Iio ω₁` has `ℵ₁` elements), `Cardinal.countable_Iio_of_lt_omega_one` (the union over `η < ξ` is
+countable).
 
 **Checks.**
 
@@ -248,8 +250,10 @@ class of every `F i`, so are `E`-equivalent. Then `B ⊆ D ∪ (B \ D)` is not l
 
 **Checks.**
 
-- On a type of cardinality `ℵ₂` with `E` and the single `F` both equality, `univ` is large and
-  every class is a singleton: the lemma needs the classes of each `F i` to be countably many.
+- The proof only needs each `F i` to have at most `ℵ₁` classes, the pieces then forming a union
+  of `ℵ₁ · ℵ₁ = ℵ₁` sets that are not large; §1.5 uses the countable case. Some bound is needed:
+  on a type of cardinality `ℵ₂` with `E` and the single `F` both equality, `univ` is large and
+  every class is a singleton.
 - If `E` has at most `ℵ₁` classes, no set is large.
 
 ### 1.4 Fusion
@@ -270,10 +274,12 @@ hypotheses of `CantorScheme.VanishingDiam.exists_antichain_map`. So `E` has a Ca
 
 Route. Build, at stage `n`, a Polish topology `τ_n` refining the previous ones with the same Borel
 sets, a complete metric `d_n` for `τ_n`, and good pieces `A s` for `s` of length `n`. For the next
-stage, split each piece by (G4), refine the topology so the new pieces are open
+stage, split each piece by (G4), refine the topology so the new pieces are clopen
 (`MeasurableSet.isClopenable`, finitely often), take `d_{n+1} = max d_n d'` for a complete metric
-`d'` of the refinement, cover each new piece by countably many `τ_{n+1}`-closed subsets of
-`d_{n+1}`-diameter at most `2^-(n+1)` (second countability), and keep a good one by (G3). Along a
+`d'` of the refinement, cover each new piece by countably many `τ_{n+1}`-closed sets of
+`d_{n+1}`-diameter at most `2^-(n+1)`, for instance the closed `d_{n+1}`-balls of radius
+`2^-(n+2)` about a countable dense set (second countability), and keep a good intersection by
+(G3). Along a
 branch pick `p_n ∈ A (res x n)`: for each `k` the sequence is `d_k`-Cauchy, so it converges in
 `τ_k`; the limits agree because every `τ_k` refines the original Hausdorff topology, and the
 common limit lies in every piece, the `n`-th being `τ_n`-closed. The pieces need not be closed for
@@ -287,7 +293,9 @@ Tau Ceti `CantorScheme.VanishingDiam.exists_antichain_map`.
 
 - With `E` equality and `good` the uncountable Borel sets, (G1)–(G4) hold on an uncountable
   Polish space: for (G4), an uncountable set has two distinct condensation points in it, with
-  disjoint open neighbourhoods. The lemma then gives the perfect set theorem for Borel sets.
+  disjoint open neighbourhoods. The lemma then gives a Cantor set in the whole space. For an
+  uncountable Borel set `B` it gives one inside `B` only after a refinement making `B` clopen
+  (`MeasurableSet.isClopenable`), applied to the Polish space `B`: (G1) asks for `univ`.
 - With `E` equality and `good` the nonempty Borel sets, (G4) fails at singletons.
 
 ### 1.5 Burgess's theorem
@@ -309,7 +317,8 @@ antichain, from `ℵ₁ = succ ℵ₀`.
 **Checks.**
 
 - For `E` equality on Cantor space the second alternative holds, with the identity.
-- For `E = ⊤` on any Polish space the first holds, with one class.
+- For `E = ⊤` on a nonempty Polish space the first holds, with one class; on the empty space
+  the first holds with no class.
 - `E₀` has `𝔠` classes and a Cantor antichain.
 
 ### 1.6 Sharpness
@@ -345,8 +354,9 @@ Mathlib `Cardinal.countable_Iio_of_lt_omega_one`, `Cardinal.cantor`.
 
 - `WO` uses the strict reading of `leSymb`. The non-strict class `linearOrderClass` is disjoint
   from it, and replacing `WO` by its intersection with `linearOrderClass` would leave one class.
-- A language with a second relation symbol would split order types into several classes, so the
-  example uses exactly `Language.order`.
+- The example uses exactly `Language.order`: with one further unary predicate the coded
+  well-orders already contain a Cantor antichain for isomorphism (fix the usual order of `ℕ` and
+  vary the predicate; CountableStructureSpaces §6.2), so the relation would have one.
 
 ### Examples
 
@@ -357,7 +367,7 @@ Mathlib `Cardinal.countable_Iio_of_lt_omega_one`, `Cardinal.cantor`.
 
 ### Dependencies
 
-§1.1 uses CountableStructureSpaces Layer 3; §1.2 uses §§0.1, 1.1; §1.3 uses no earlier section;
+§1.1 uses Tau Ceti and Mathlib only; §1.2 uses §§0.1, 1.1; §1.3 uses no earlier section;
 §1.4 uses §0.2; §1.5 uses §§0.1–0.2, 1.2–1.4 and BorelEquivalenceRelations §4.2; §1.6 uses §1.5
 and CountableStructureSpaces §6.2.
 

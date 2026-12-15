@@ -302,7 +302,8 @@ Borel sets meets one of them in a good set, and every good set contains two good
 of Tau Ceti's `CantorScheme.VanishingDiam.exists_antichain_map`. No analyticity of `E` is used.
 Route: at stage `n` split each good piece, refine the topology so the new pieces are clopen
 (`MeasurableSet.isClopenable`), with complete compatible metric `d_(n+1) = max d_n d'`, and cover
-by `d_(n+1)`-balls of radius `2^-(n+1)`; the pieces are closed for the `n`-th topology, the points
+by countably many closed `d_(n+1)`-balls of radius `2^-(n+2)`, so of diameter at most `2^-(n+1)`,
+keeping a good intersection; the pieces are closed for the `n`-th topology, the points
 chosen along a branch are `d_k`-Cauchy for every `k`, and their limits for the different `d_k`
 agree because every topology refines the original Hausdorff one. -/
 theorem exists_cantorScheme_of_fusion {Z : Type u} [MetricSpace Z] [CompleteSpace Z]
@@ -435,11 +436,11 @@ each order type `β` with `ω ≤ β < ω₁` (`isoSetoid_iff_type_eq`,
 theorem mk_quotient_burgessExample : #(Quotient burgessExample) = ℵ₁ := by
   sorry
 
-/-- §1.6: `burgessExample` has no Cantor antichain. A Cantor antichain `f` has at most one value
-outside `WO`; the rest of its range is the range minus a finite set, Borel and hence analytic,
-inside `WO`, with pairwise distinct order types (`isoSetoid_iff_type_eq`), so it is countable by
-boundedness (`exists_type_lt_omega_one_of_analyticSet`), while the range of an injection of Cantor
-space is uncountable. Compactness of the range is not needed. -/
+/-- §1.6: `burgessExample` has no Cantor antichain. A Cantor antichain `f` sends at most one
+point outside `WO`, so the set `S` of points sent into `WO` is open, and `f '' S` is analytic as
+the continuous image of an open subset of Cantor space. Its points have pairwise distinct order
+types (`isoSetoid_iff_type_eq`), bounded below `ω₁` by `exists_type_lt_omega_one_of_analyticSet`,
+so `S` is countable, while Cantor space is not. Compactness of the range is not used. -/
 theorem not_hasCantorAntichainOn_burgessExample :
     ¬ burgessExample.HasCantorAntichainOn univ := by
   intro h
