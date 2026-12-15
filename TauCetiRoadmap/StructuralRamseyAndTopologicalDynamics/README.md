@@ -190,8 +190,10 @@ Prove:
   is the direction the roadmap uses, and it holds with empty bases;
 - KPT Proposition 5.3, in KPT's setting of nonempty structures: `K ∗ LO` has amalgamation over
   nonempty bases iff `K` has strong amalgamation over nonempty bases;
-- finite graphs and finite `K_n`-free graphs (`n ≥ 3`) have free, hence strong, amalgamation, and
-  form Fraïssé classes (a clique of a free amalgam lies in one factor);
+- finite `K_n`-free graphs (`n ≥ 3`) have strong amalgamation, by RandomGraphs' free amalgam (a
+  clique of a free amalgam lies in one factor), and form a Fraïssé class. For finite graphs,
+  strong amalgamation and the free amalgam are RandomGraphs Layer 1, and the Fraïssé class is
+  RandomGraphs §4.2 (`isFraisse_finiteGraphs`);
 - *the Henson characterization*: a graph on `ℕ` is a Henson graph iff it is a Fraïssé limit of
   the finite `K_n`-free graphs. So a Henson graph `H_n` exists and is unique up to isomorphism;
 - so the ordered random graph and the ordered Henson graphs exist as Fraïssé limits of
@@ -199,9 +201,9 @@ Prove:
 
 *Needs:* Mathlib `IsFraisse`, `IsFraisseLimit`, `IsFraisseLimit.nonempty_equiv`,
 `FirstOrder.Language.sum`, `SimpleGraph.CliqueFree`, `Language.Theory.simpleGraph`,
-`Language.simpleGraphOfStructure`; RandomGraphs Layer 1 (strong amalgamation),
-RandomGraphs §2.2 `exists_isFraisseLimit_of_isFraisse`, RandomGraphs §4.2
-`isFraisseLimit_radoGraph`.
+`Language.simpleGraphOfStructure`; RandomGraphs Layer 1 (strong amalgamation, the free amalgam
+of finite graphs), RandomGraphs §2.2 `exists_isFraisseLimit_of_isFraisse`, RandomGraphs §4.2
+`isFraisse_finiteGraphs`, `isFraisseLimit_radoGraph`.
 
 **Checks.**
 
@@ -913,9 +915,10 @@ The following are outside this roadmap:
 
 - §0.1: the transport between induced embeddings of simple graphs and embeddings of
   graph-language structures, for §3.4.
+- Layer 1: strong amalgamation and the free amalgam of finite graphs, for §0.4.
 - §2.2: `exists_isFraisseLimit_of_isFraisse`, for §0.4.
-- §4.2: `isFraisseLimit_radoGraph`, identifying Tau Ceti's `radoGraph` with the Fraïssé limit of
-  the finite graphs, for §§0.4 and 4.3.
+- §4.2: `isFraisse_finiteGraphs`, for §0.4, and `isFraisseLimit_radoGraph`, identifying Tau
+  Ceti's `radoGraph` with the Fraïssé limit of the finite graphs, for §§0.4 and 4.3.
 
 ### From AmenableGroups
 
