@@ -29,7 +29,8 @@ weighted second-moment estimate fed by a flow; no electrical network and no rand
 Layer 1 defines rays, cutsets and flows on a tree and proves the max-flow min-cut theorem.
 Layer 2 defines the branching number and the lower growth rate and computes them; it uses Layer 1.
 Layer 3 defines percolation and proves the two moment bounds and Lyons's theorem; it uses Layers 1
-and 2.
+and 2. Seven results, in §§1.1, 1.2, 2.1, 2.2, 3.1 (two) and 3.2, are proved in `Suggested.lean`
+and are not among its seven `sorry` targets, which are §§1.3, 2.3–2.6, 3.3 and 3.4.
 
 ## Conventions
 
@@ -65,9 +66,9 @@ and 2.
 
 ### 1.1 Rays
 
-A locally finite tree has a ray exactly when it is infinite (König's lemma). This is a consequence
-of the finiteness of the generations and not a target; proved in `Suggested.lean` as
-`exists_isRay_iff`. Define `IsRay`.
+A locally finite tree has a ray exactly when it is infinite (König's lemma). The proof is given
+in `Suggested.lean` as `exists_isRay_iff`, to be moved to the library with the definitions.
+Define `IsRay`.
 
 - The `n`-th term of a ray is a vertex of length `n`.
 
@@ -84,8 +85,8 @@ Choosing a rich child at each step gives a ray.
 Define `IsCutset`. Every cutset `C` cuts off a level: there is `N` such that every vertex of
 length `N` has a prefix of length between `1` and `N` in `C`. In particular `C` contains a finite
 cutset, its elements of length at most `N` (Lyons–Peres, proof of Theorem 3.1, p. 78, where this
-is the compactness of the space of rays). This is not a target; proved in `Suggested.lean` as
-`IsCutset.exists_level`.
+is the compactness of the space of rays). The proof is given in `Suggested.lean` as
+`IsCutset.exists_level`, to be moved to the library with the definitions.
 
 *Needs:* §1.1.
 
@@ -130,8 +131,10 @@ every vertex among its children in proportion to `K`; this is a flow below `c` w
 - Binary tree, `c ≡ 1`: the cutset `T_1` has capacity `2`, every cutset has at least two elements
   (a single non-root vertex misses a ray through the other child of the root), and the flow `1`
   on both children of the root, split arbitrarily below, has strength `2`.
-- Ray, `c(x) = 2^(−|x|)`: each single vertex is a cutset, the infimum is `0`, and every flow is
-  constant along the ray with value at most `2^(−n)` for all `n`, so `0`.
+- Ray, `c(x) = 2^(−|x|)`: each non-root singleton `{1ⁿ}`, `n ≥ 1`, is a cutset (`{[]}` is not:
+  a cutset holds only non-root vertices), so the infimum is `0`. Every flow below `c` is constant
+  on the edges, with value at most `2^(−n)` for every `n ≥ 1`, hence zero, and has strength `0`;
+  its value at the root is not constrained.
 - A finite tree: the empty set is a cutset, so every flow has strength `0` and, by the level
   sums, vanishes at every non-root vertex; a function equal to `1` at a non-root leaf is not a flow.
 
@@ -144,8 +147,8 @@ every vertex among its children in proportion to `K`; this is a flow below `c` w
 ### 2.1 The branching number
 
 Define `branchingNumber` as in the Conventions. An infinite tree has `br T ≥ 1`: at `t = 1` every
-cutset contains a vertex of a ray, so `I_T(1) ≥ 1`. This is not a target; proved in
-`Suggested.lean` as `one_le_branchingNumber`.
+cutset contains a vertex of a ray, so `I_T(1) ≥ 1`. The proof is given in
+`Suggested.lean` as `one_le_branchingNumber`, to be moved to the library with the definitions.
 
 *Needs:* §1.1, §1.2.
 
@@ -153,18 +156,19 @@ cutset contains a vertex of a ray, so `I_T(1) ≥ 1`. This is not a target; prov
 
 - The one-vertex tree, and every finite tree, have `br = 0`: the empty cutset gives `I_T(t) = 0`.
 - The ray has `br = 1`: `t = 1` gives `I = 1`, and for `t > 1` the cutset `{[1, …, 1]}` of length
-  `n` gives `t^(−n) → 0`.
+  `n ≥ 1` gives `t^(−n) → 0`.
 
 ### 2.2 Branching number and lower growth
 
-Define `lowerGrowth`. For every tree, `br T ≤ gr T` (Lyons–Peres (1.1), p. 4). This is not a
-target; proved in `Suggested.lean` as `branchingNumber_le_lowerGrowth`.
+Define `lowerGrowth`. For every tree, `br T ≤ gr T` (Lyons–Peres (1.1), p. 4). The proof is given
+in `Suggested.lean` as `branchingNumber_le_lowerGrowth`, to be moved to the library with the
+definitions.
 
 *Needs:* §1.2, §2.1.
 
 Route (proved; that of Lyons–Peres). For `n ≥ 1` the level `T_n` is a cutset with sum
-`|T_n| t^(−n)`. If `gr T < μ < t`, then `|T_n| < μ^n` for infinitely many `n`, these sums fall
-below `(μ/t)^n → 0`, and `I_T(t) = 0`.
+`|T_n| t^(−n)`. If `gr T < μ < t`, then `|T_n| < μ^n` for infinitely many `n`, along these `n`
+the sums are at most `(μ/t)^n → 0`, and `I_T(t) = 0`.
 
 ### 2.3 Flows and the branching number
 
@@ -237,9 +241,9 @@ complete binary tree of height `n`. Prove `branchingNumber_comb`: `br = 1` and `
 
 Route (proved here). The vertex `1ⁿ2v` has children exactly when its length is at most `2n`, so the
 tree below `1ⁿ2` has lengths from `n + 1` to `2n + 1`. Hence the spine is the only ray, and for
-`t > 1` the one-point cutsets `{1ᴺ}` give `I(t) ≤ t^(−N) → 0`; with §2.1, `br = 1`. Level `m`
-consists of `1ᵐ` and, for `⌈(m − 1)/2⌉ ≤ n ≤ m − 1`, the `2^(m − 1 − n)` vertices of length `m`
-below `1ⁿ2`, so `|T_m| = 2^⌊(m + 1)/2⌋` and `|T_m|^(1/m) → √2`.
+`t > 1` the one-point cutsets `{1ᴺ}`, `N ≥ 1`, give `I(t) ≤ t^(−N) → 0`; with §2.1, `br = 1`.
+Level `m` consists of `1ᵐ` and, for `⌈(m − 1)/2⌉ ≤ n ≤ m − 1`, the `2^(m − 1 − n)` vertices of
+length `m` below `1ⁿ2`, so `|T_m| = 2^⌊(m + 1)/2⌋` and `|T_m|^(1/m) → √2`.
 
 **Checks.**
 
@@ -256,13 +260,22 @@ below `1ⁿ2`, so `|T_m| = 2^⌊(m + 1)/2⌋` and `|T_m|^(1/m) → √2`.
 ### 3.1 Percolation and its monotonicity
 
 Define `percolationLaw`, `rootCluster` and `percolationProb` as in the Conventions. The function
-`p ↦ θ_T(p)` is nondecreasing (Lyons–Peres, p. 140, the standard coupling). This is a consequence
-of the pinned monotone coupling of Bernoulli random sets and not a target; proved in
-`Suggested.lean` as `percolationProb_mono`.
+`p ↦ θ_T(p)` is nondecreasing (Lyons–Peres, p. 140, the standard coupling). It follows from the
+pinned monotone coupling of Bernoulli random sets; the proof is given in
+`Suggested.lean` as `percolationProb_mono`, to be moved to the library with the definitions.
 
 - The open cluster is closed under prefixes; it is infinite exactly when it meets every level.
+- For every `p`, the probability that the open cluster reaches level `n` is nonincreasing in `n`
+  and tends to `θ_T(p)`. This follows from the previous bullet by continuity of the measure along
+  decreasing events; the proof is given in `Suggested.lean` as
+  `antitone_tendsto_reachLevel`, to be moved to the library with the definitions. The probability
+  of reaching level `n` depends only on the vertices of length at most `n`: the event is decided
+  by which of these vertices are open, and `ProbabilityTheory.map_preimage_setBernoulli`, applied
+  to the inclusion of the words of length at most `n`, shows that two trees with the same such
+  vertices give that event the same probability.
 
-*Needs:* Tau Ceti `ProbabilityTheory.stochasticLE_setBernoulli`, `TauCeti.StochasticLE.measure_le`.
+*Needs:* Tau Ceti `ProbabilityTheory.stochasticLE_setBernoulli`, `TauCeti.StochasticLE.measure_le`,
+`ProbabilityTheory.map_preimage_setBernoulli`.
 
 **Checks.**
 
@@ -272,8 +285,8 @@ of the pinned monotone coupling of Bernoulli random sets and not a target; prove
 ### 3.2 The first-moment bound
 
 For every `p` and every cutset `C`, `θ_T(p) ≤ ∑_{x ∈ C} p^|x|` (Lyons–Peres, Proposition 5.8,
-p. 139, and (5.6), p. 140). This is not a target; proved in `Suggested.lean` as
-`ofReal_percolationProb_le_cutset`.
+p. 139, and (5.6), p. 140). The proof is given in `Suggested.lean` as
+`ofReal_percolationProb_le_cutset`, to be moved to the library with the definitions.
 
 *Needs:* §1.2, §3.1; Tau Ceti `ProbabilityTheory.setBernoulli_setOf_subset`.
 
@@ -286,7 +299,7 @@ non-root prefixes are open, which has probability `p^|x|`; a countable union bou
 - Binary tree, `p = 1/2`: every cutset has `∑ 2^(−|x|) ≥ 1` (weak duality in §1.3 with the flow
   `2^(−|x|)`), so the bound is `1` and says nothing at this critical point; there `θ = 0` by the
   Galton–Watson criterion of BranchingProcessesAndRandomGraphs §5.1, not by this roadmap.
-- Ray, `p < 1`, `C = {1ⁿ}`: the bound `pⁿ → 0` gives `θ = 0`.
+- Ray, `p < 1`, `C = {1ⁿ}` with `n ≥ 1`: the bound `pⁿ → 0` gives `θ = 0`.
 
 ### 3.3 The weighted second moment
 
@@ -383,22 +396,45 @@ Theorem 3.5), which needs infinite electrical networks, outside ElectricalNetwor
 the capacity bound `C/(1 + C) ≤ P(o ↔ ∞)` of Lyons–Peres Theorem 5.14; subperiodic trees and
 Furstenberg's equality `br = gr`; Hausdorff dimension of the boundary; behaviour at `p = p_c(T)`.
 
-Prior formalization. The Lean developments read for this roadmap treat only regular or `b`-ary
-trees:
+Prior formalization. In the Lean developments read for this roadmap, the tree percolation and
+biased-walk theorems named below are proved on `k`-ary or regular trees, on forests, or on one
+decorated ray; the tree file of PaperLib is general.
 
 - facebookresearch/atlas-lean, `MathlibExt/Probability/Percolation/TreePercolation.lean`,
-  `StatMech.Percolation.treePc_eq`: the critical value `1/b` of the `b`-ary tree, through
-  generating functions.
+  `StatMech.Percolation.treePc_eq`: for `b ≥ 1`, the critical value `1/b` of the survival
+  probability of the Galton–Watson process with `Binomial(b, p)` offspring, which stands there for
+  the root cluster of the `b`-ary tree (that identification is not formalized in the file).
 - tomhutchcroft/perclib, `PercLib/Models/TreeRecursion.lean`,
-  `PercLib.Models.law_cluster_nil_infinite_pos_iff`: the `k`-ary criterion `k p > 1`.
+  `PercLib.Models.law_cluster_nil_infinite_pos_iff`: for `k ≥ 1`, the root cluster of the rooted
+  `k`-ary tree is infinite with positive probability exactly when `k p > 1` or `p = 1` (the second
+  case is the ray at `p = 1`); `PercLib.Models.law_cluster_nil_infinite_eq_zero_of_mul_eq_one`:
+  for `k ≥ 2` it is almost surely finite at `k p = 1`; `PercLib.Models.tendsto_law_reach_depth`:
+  on these trees the probability of reaching depth `n` tends to that of an infinite cluster. The
+  library's bond percolation itself is defined for every vertex type.
+- tomhutchcroft/perclib, `PercLib/Percolation/Bond/Forest.lean`,
+  `PercLib.Percolation.Bond.tau_eq_prod_of_isAcyclic` and
+  `PercLib.Percolation.Bond.chi_eq_tsum_paths_of_isAcyclic`: on a countable vertex type, when the
+  edges of positive probability form a forest, the two-point function is the product of the edge
+  probabilities along the path joining the two points and the susceptibility is the sum of these
+  path weights.
+- tomhutchcroft/perclib, `PercLib/Models/DecoratedRay.lean`,
+  `PercLib.Models.DecoratedRay.ae_forall_cluster_finite` and
+  `PercLib.Models.DecoratedRay.exists_decoratedRay`: on a ray carrying pendant paths with
+  inhomogeneous intensities, every cluster is almost surely finite at every finite intensity,
+  while the susceptibility of the root is finite exactly below `log 2`.
 - google-deepmind/formal-papers, `PaperLib/Combinatorics/SimpleGraph/BranchingNumber/`
-  `TreeStructure.lean`: levels, confluents, rays and spherically symmetric trees as simple graphs,
-  with level sizes; it defines no branching number and no growth rate.
-- google-deepmind/formal-papers-2022, `arxiv/2207.06685`, `MainTheorems.lean`,
-  `Papers.arxiv_2207_06685.isTransient_biasedWalkKernel_of_lt_sub_one`: the biased walk on
-  regular trees.
+  `TreeStructure.lean`: on arbitrary rooted trees given as simple graphs, levels, confluents and
+  rays, with König's lemma (`SimpleGraph.IsTree.exists_isDownray_of_infinite` for infinite locally
+  finite trees and `SimpleGraph.IsTree.not_exists_isDownray_of_finite`: §1.1 on another carrier);
+  spherically symmetric trees whose number of children may vary with the depth, with their level
+  sizes. It defines no branching number and no growth rate.
+- google-deepmind/formal-papers-2022, `arxiv/2207.06685/Papers/arxiv_2207_06685/MainTheorems.lean`,
+  `Papers.arxiv_2207_06685.isTransient_biasedWalkKernel_of_lt_sub_one`: for `d ≥ 2` and
+  `0 < λ < d − 1`, the `λ`-biased walk on a `d`-regular tree is transient; recurrence for
+  `λ ≥ d − 1` is `Papers.arxiv_2207_06685.isRecurrent_biasedWalkKernel_of_sub_one_le`.
 
-None of them defines the branching number, cutsets to infinity or percolation on a general tree.
+None of them defines the branching number or cutsets to infinity, or proves a percolation
+criterion on a general locally finite tree.
 
 ## Exact supplier contracts
 
@@ -415,6 +451,9 @@ None of them defines the branching number, cutsets to infinity or percolation on
   a liminf below `μ` is crossed infinitely often, and `rⁿ → 0` for `r < 1`; §2.2.
 - `MeasureTheory.measure_iUnion_le` (`Mathlib/MeasureTheory/OuterMeasure/Basic.lean`): the
   countable union bound, §3.2.
+- `MeasureTheory.tendsto_measure_iInter_atTop` (`Mathlib/MeasureTheory/Measure/Continuity.lean`):
+  continuity of a measure along decreasing measurable sets of finite measure; the level
+  approximation in §3.1.
 
 ### From Tau Ceti
 
@@ -425,10 +464,13 @@ None of them defines the branching number, cutsets to infinity or percolation on
   `TauCeti.LocallyFiniteTree.isVertex_prune` (same file): vertices are closed under prefixes,
   children are the `x ++ [j]` with `1 ≤ j ≤ d(x)`, levels are finite and their sizes are the
   cardinalities of the level sets, and pruning keeps exactly the addresses of a degree function.
-- `ProbabilityTheory.setBernoulli_setOf_subset` and `ProbabilityTheory.stochasticLE_setBernoulli`
-  (`TauCeti/Probability/Distributions/SetBernoulli.lean`): a finite set `F` of eligible elements is
-  contained in the random set with probability `p^#F`; parameters `p ≤ q` give stochastically
-  ordered random sets.
+- `ProbabilityTheory.setBernoulli_setOf_subset`, `ProbabilityTheory.stochasticLE_setBernoulli` and
+  `ProbabilityTheory.map_preimage_setBernoulli`
+  (`TauCeti/Probability/Distributions/SetBernoulli.lean`):
+  a finite set `F` of eligible elements is contained in the random set with probability `p^#F`;
+  parameters `p ≤ q` give stochastically ordered random sets; pulling the random set back along an
+  embedding `e` gives the Bernoulli random set with eligible set `e⁻¹(u)` and the same `p` (the
+  remark on levels in §3.1).
 - `TauCeti.StochasticLE.measure_le` (`TauCeti/Probability/StochasticOrder/UpperSets.lean`): a
   measurable upper set has ordered probabilities.
 

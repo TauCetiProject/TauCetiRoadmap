@@ -12,9 +12,9 @@ headline theorems against the pinned APIs: trees are the pinned locally finite p
 Mathlib's Bernoulli random sets `ProbabilityTheory.setBernoulli` of non-root vertices (a non-root
 vertex is open when the edge to its parent is open).
 
-Every headline is statable at the pins and stated. The results whose proofs are short enough are
-proved here (sections 1.1, 1.2, 2.1, 2.2, 3.1 and 3.2); the README marks them as consequences and
-not targets. Nothing is copied from another roadmap.
+Every headline is statable at the pins and stated. The results of sections 1.1, 1.2, 2.1, 2.2,
+3.1 and 3.2 are proved here; the pinned libraries do not have them, and the README asks for
+these proofs to be moved to the library with the definitions.
 -/
 
 namespace TauCetiRoadmap.BranchingNumberAndTreePercolation
@@ -329,6 +329,74 @@ theorem percolationProb_mono : Monotone (percolationProb T) := by
   simp only [percolationProb, percolationLaw, measureReal_def]
   exact ENNReal.toReal_mono (measure_ne_top _ _)
     ((stochasticLE_setBernoulli hpq).measure_le hS hU)
+
+/-- 3.1: the probability that the open cluster of the root reaches level `n` is nonincreasing in
+`n` and tends to `θ_T(p)`. -/
+theorem antitone_tendsto_reachLevel (p : I) :
+    Antitone (fun n : ℕ ↦ (percolationLaw T p).real
+        {ω | ∃ x ∈ rootCluster T ω, x.length = n}) ∧
+      Tendsto (fun n : ℕ ↦ (percolationLaw T p).real
+        {ω | ∃ x ∈ rootCluster T ω, x.length = n}) atTop (nhds (percolationProb T p)) := by
+  have hpre : ∀ ω x m, x ∈ rootCluster T ω → m ≤ x.length → x.take m ∈ rootCluster T ω := by
+    intro ω x m hx hm
+    refine ⟨LocallyFiniteTree.IsVertex.of_append (v := x.drop m)
+      (by rw [List.take_append_drop]; exact hx.1), fun k hk1 hk2 => ?_⟩
+    have hkm : k ≤ m := by simpa [List.length_take, hm] using hk2
+    rw [List.take_take, min_eq_left hkm]
+    exact hx.2 k hk1 (hkm.trans hm)
+  have hlev : ∀ ω, (rootCluster T ω).Infinite ↔ ∀ n, ∃ x ∈ rootCluster T ω, x.length = n := by
+    intro ω
+    constructor
+    · intro hinf n
+      have hfin : {x | x ∈ rootCluster T ω ∧ x.length < n}.Finite := by
+        refine (Set.Finite.biUnion (Set.finite_lt_nat n)
+          fun m _ => T.finite_setOf_isVertex_length m).subset ?_
+        intro x hx
+        simp only [Set.mem_iUnion, Set.mem_ofPred_eq]
+        exact ⟨x.length, hx.2, hx.1.1, rfl⟩
+      obtain ⟨x, hx, hxn⟩ := (hinf.sdiff hfin).nonempty
+      have hle : n ≤ x.length := by
+        by_contra h
+        exact hxn ⟨hx, by omega⟩
+      exact ⟨x.take n, hpre ω x n hx hle, by simp [List.length_take, hle]⟩
+    · intro h hfin
+      obtain ⟨B, hB⟩ := (hfin.image List.length).bddAbove
+      obtain ⟨x, hx, hxl⟩ := h (B + 1)
+      have := hB ⟨x, hx, rfl⟩
+      omega
+  let E : ℕ → Set (Set (List ℕ)) := fun n => {ω | ∃ x ∈ rootCluster T ω, x.length = n}
+  have hanti : Antitone E := by
+    intro m n hmn ω hω
+    obtain ⟨x, hx, hxl⟩ := hω
+    exact ⟨x.take m, hpre ω x m hx (hxl ▸ hmn), by simp [List.length_take, hxl, hmn]⟩
+  have hmeas : ∀ n, MeasurableSet (E n) := by
+    intro n
+    have hset : E n = ⋃ x : List ℕ, {ω | x ∈ rootCluster T ω ∧ x.length = n} := by
+      ext ω
+      simp only [E, Set.mem_iUnion, Set.mem_ofPred_eq]
+    rw [hset]
+    refine MeasurableSet.iUnion fun x => ?_
+    by_cases hxn : x.length = n
+    · simp only [hxn, and_true, rootCluster, Set.mem_ofPred_eq]
+      exact measurableSet_setOfPred.2 <| Measurable.and measurable_const <|
+        Measurable.forall fun k => Measurable.imp measurable_const <|
+          Measurable.imp measurable_const (measurable_set_mem _)
+    · simp [hxn]
+  have hinter : ⋂ n, E n = {ω | (rootCluster T ω).Infinite} := by
+    ext ω
+    simp only [E, Set.mem_iInter, Set.mem_ofPred_eq, hlev ω]
+  have hprob : IsProbabilityMeasure (percolationLaw T p) := by
+    rw [percolationLaw]
+    infer_instance
+  refine ⟨fun m n hmn => ?_, ?_⟩
+  · simp only [measureReal_def]
+    exact ENNReal.toReal_mono (measure_ne_top _ _) (measure_mono (hanti hmn))
+  · have h := tendsto_measure_iInter_atTop (μ := percolationLaw T p)
+      (fun n => (hmeas n).nullMeasurableSet) hanti ⟨0, measure_ne_top _ _⟩
+    rw [hinter] at h
+    have h' := (ENNReal.tendsto_toReal (measure_ne_top _ _)).comp h
+    simp only [percolationProb, measureReal_def]
+    exact h'
 
 /-- 3.2 (first-moment bound, Lyons–Peres (5.6)): `θ_T(p)` is at most every cutset sum
 `∑_{x ∈ C} p ^ |x|`. -/
