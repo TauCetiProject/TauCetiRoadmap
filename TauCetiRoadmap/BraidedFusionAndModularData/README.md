@@ -75,7 +75,7 @@ in its equivalence proof through the cited PivotalSpherical contracts.
 Under a spherical structure, construct `S`, prove symmetry, duality and
 unit-row formulas, and show independence of simple representatives.
 Establish the multiplicative character identities
-`h_j(i)=S_ij/d_j`, consuming `TauCeti.leftDim_ne_zero_of_simple` for nonvanishing and the
+`h_j(i)=S_ij/d_j`, consuming `TauCeti.leftDim_ne_zero_of_surjective` for nonvanishing and the
 fusion-coefficient relation. Distinguish the ordinary trace-pairing
 nondegeneracy from invertibility of this matrix.
 *Needs:* Layer 0, existing spherical traces and split Grothendieck ring;
@@ -162,15 +162,14 @@ For modular `C`, prove `(ST)^3 = τ- S²` and `S⁴ = dim(C)² I`, using the inv
 convention above. Construct the projective `SL₂(ℤ)` representation through
 its presentation, with `s ↦ S/sqrt(dim C)` and `t ↦ T`.
 Do not assert a canonical linear lift or congruence-kernel theorem.
-*Needs:* 3.1, FuchsianOrbifolds Layer 2 for the PSL₂ quotient, and the
-SL₂ presentation and central-extension comparison constructed in this target;
-[EGNO] Theorem 8.16.1. Construct the homomorphism to the projective linear group of
-`ℂ^(SimpleClasses C)`, prove its generators satisfy the group relations,
-and prove here the presentation
-`SL₂(ℤ)=⟨s,t | (st)³=s², s⁴=1⟩` of [EGNO] (8.63), using the
-PSL₂ quotient supplied by FuchsianOrbifolds Layer 2 and a central
-extension comparison. This is a definite target, not a conditional
-library assumption; a projective representation need not factor through
+*Needs:* 3.1; `TauCeti.ModularGroup.slPresentation` and
+`TauCeti.ModularGroup.slLift`; [EGNO] Theorem 8.16.1.
+Construct the homomorphism to the projective linear group of
+`ℂ^(SimpleClasses C)` and prove its categorical generators satisfy the
+relations `SL₂(ℤ)=⟨s,t | (st)³=s², s⁴=1⟩` of [EGNO] (8.63).
+Consume the existing presentation, with the second presented generator
+`r=st`; compare its central extension with the FuchsianOrbifolds Layer 2
+PSL₂ quotient. A projective representation need not factor through
 PSL₂ since the dual permutation need not be scalar.
 
 ### 3.3 Modular identities over algebraically closed characteristic-zero fields
@@ -225,9 +224,12 @@ transport all of `k` into `ℂ` or infer an exhaustive character theorem
 from invertibility of an arbitrary pair of matrices.
 
 *Needs:* PivotalSpherical §§2.1, 6.9, 10.1; Mathlib finite matrices,
-split finite-dimensional commutative algebra character theory;
-Tau Ceti actual spherical traces, `TauCeti.leftDim_ne_zero_of_simple`,
-split Grothendieck ring and `TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`.
+`card_algHom_le_finrank` for the exhaustive character comparison;
+Tau Ceti actual spherical traces, `TauCeti.leftDim_ne_zero_of_surjective`
+with nonzero simple objects and surjective scalar endomorphism maps,
+`TauCeti.globalDim_ne_zero`, the split Grothendieck ring, and
+`TauCeti.ModularGroup.slPresentation` / `TauCeti.ModularGroup.slLift` in
+`TauCeti/NumberTheory/Modular/SpecialLinearPresentation.lean`.
 
 ## Checks
 
@@ -293,8 +295,8 @@ trace, finite simple-family and group-presentation APIs.
 ### From FuchsianOrbifolds
 
 Layer 2 supplies the presentation of `PSL₂(ℤ)` obtained from the modular
-triangle. Section 3.2 here constructs the `SL₂(ℤ)` presentation and its
-central-extension comparison.
+triangle. Section 3.2 consumes the pinned `SL₂(ℤ)` presentation and owns
+its categorical-generator action and the comparison with that quotient.
 
 ### From PresentationsOfMonoidalCategories
 
