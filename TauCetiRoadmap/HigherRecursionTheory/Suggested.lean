@@ -382,9 +382,10 @@ theorem rank_le_succ_succ_iff {T : Descriptive.tree ℕ} (hT : [] ∈ T) (α : O
   sorry
 
 open Descriptive.Tree in
-/-- §0.3, limit case, on trees: every child present is bounded by some earlier level. Without the
-guard `[n] ∈ T`, an absent child would give the empty subtree, and even the one-node tree would
-fail. -/
+/-- §0.3, limit case, on trees: every child present is bounded by some earlier level. The guard
+`[n] ∈ T` is harmless here, since an absent child gives the empty subtree, which is well-founded of
+rank `0`; it is kept because §3.4 applies the clause to codes, and a code of the empty tree is not
+a tree code. -/
 theorem rank_le_succ_iSup_iff {T : Descriptive.tree ℕ} (hT : [] ∈ T) {α : ℕ → Ordinal.{0}}
     (hα : StrictMono α) :
     (IsWellFounded T ∧ rank T ≤ Order.succ (⨆ m, α m)) ↔

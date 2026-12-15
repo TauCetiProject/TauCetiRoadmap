@@ -140,12 +140,16 @@ Prove, for a nonempty tree `T`:
   for some `m`; and `rank T ≤ Order.succ (Order.succ α)` iff every child has
   `rank (subAt T [n]) ≤ Order.succ α`.
 
-The guard `[n] ∈ T` matters: an absent child gives the empty subtree, of rank `0`, and without
-the guard even the one-node tree would fail the limit clause.
+The guard `[n] ∈ T` is harmless here: an absent child gives the empty subtree, which is
+well-founded of rank `0` (`Descriptive.Tree.isWellFounded_bot`,
+`Descriptive.Tree.rank_subAt_eq_zero_of_notMem`), so both equivalences also hold without it. It
+is kept because §3.4 applies the clauses to codes, and a code of the empty tree is not a tree
+code.
 
 *Needs:* Mathlib `Descriptive.Tree.subAt`, `Order.succ`; Tau Ceti `Descriptive.Tree.rank`,
 `Descriptive.Tree.IsWellFounded`, `Descriptive.Tree.IsWellFounded.rank_eq_succ_iSup`,
-`Descriptive.Tree.IsWellFounded.rank_pos`, `Descriptive.Tree.rank_of_not_isWellFounded`.
+`Descriptive.Tree.IsWellFounded.rank_pos`, `Descriptive.Tree.rank_of_not_isWellFounded`,
+`Descriptive.Tree.isWellFounded_bot`, `Descriptive.Tree.rank_subAt_eq_zero_of_notMem`.
 
 **Checks.**
 
@@ -1427,7 +1431,8 @@ Outside this roadmap:
   `TauCeti.ArithmeticalHierarchy.isSigma_two_iff_isSigma_one_jump`;
 - trees: `Descriptive.Tree.IsWellFounded`, `Descriptive.Tree.rank`,
   `Descriptive.Tree.rank_of_not_isWellFounded`, `Descriptive.Tree.IsWellFounded.rank_pos`,
-  `Descriptive.Tree.IsWellFounded.rank_eq_succ_iSup`,
+  `Descriptive.Tree.IsWellFounded.rank_eq_succ_iSup`, `Descriptive.Tree.isWellFounded_bot`,
+  `Descriptive.Tree.rank_subAt_eq_zero_of_notMem`,
   `Descriptive.Tree.IsWellFounded.rank_le_of_relHom`, `Descriptive.Tree.body`, `Descriptive.KBLT`,
   `Descriptive.wellFounded_kbLT_iff`, `MeasureTheory.exists_tree_of_analyticSet_cantor`,
   `MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one`;
