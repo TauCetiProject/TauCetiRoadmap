@@ -148,6 +148,8 @@ def autGroup : Subgroup (Equiv.Perm M) where
     rintro _ ⟨e, rfl⟩
     exact ⟨e.symm, rfl⟩
 
+/-- §0.1: for a relational language and a discrete `M`, the automorphism group is closed in
+`Equiv.Perm M` (CountableStructureSpaces §1.2). -/
 theorem isClosed_autGroup [TopologicalSpace M] [DiscreteTopology M] [L.IsRelational] :
     IsClosed (autGroup L M : Set (Equiv.Perm M)) := by
   sorry
@@ -173,6 +175,7 @@ instance : MulAction (Equiv.Perm M) (BinRel M) where
   one_smul _ := rfl
   mul_smul _ _ _ := rfl
 
+/-- The logic action on binary relations: `(g • r) x y = r (g⁻¹ x) (g⁻¹ y)`. -/
 theorem smul_apply (g : Equiv.Perm M) (r : BinRel M) (x y : M) :
     (g • r) x y = r (g⁻¹ x) (g⁻¹ y) := rfl
 
@@ -198,6 +201,7 @@ def equivConfiguration (M : Type w) : BinRel M ≃ TauCeti.RelationalConfigurati
     fin_cases i <;> rfl
 
 open TauCeti.RelationalConfiguration in
+/-- §0.3: the relation `r` is read off as the atomic `≤`-formula of its configuration. -/
 theorem equivConfiguration_atom (r : BinRel M) (w : Fin 2 → M) :
     (equivConfiguration M r).eval (atom (Language.orderRel.le : Language.order.Relations 2) w) =
       r (w 0) (w 1) :=
@@ -239,6 +243,7 @@ def linearOrders (M : Type w) : Set (BinRel M) :=
   {r | (∀ x, r x x = false) ∧ (∀ x y z, r x y = true → r y z = true → r x z = true) ∧
     ∀ x y, x ≠ y → r x y = true ∨ r y x = true}
 
+/-- The linear orders are invariant under the logic action. -/
 theorem smul_mem_linearOrders (g : Equiv.Perm M) {r : BinRel M} (hr : r ∈ linearOrders M) :
     g • r ∈ linearOrders M := by
   obtain ⟨h₁, h₂, h₃⟩ := hr
@@ -247,6 +252,7 @@ theorem smul_mem_linearOrders (g : Equiv.Perm M) {r : BinRel M} (hr : r ∈ line
 /-- The order of a linearly ordered `M`. -/
 def ofLT (M : Type w) [LinearOrder M] : BinRel M := fun x y => decide (x < y)
 
+/-- The order of a linearly ordered `M` is a linear order. -/
 theorem ofLT_mem_linearOrders [LinearOrder M] : ofLT M ∈ linearOrders M := by
   refine ⟨fun x => by simp [ofLT], fun x y z => ?_, fun x y hxy => ?_⟩
   · simpa [ofLT] using lt_trans
@@ -286,6 +292,7 @@ section LinearOrders
 
 variable {M : Type w}
 
+/-- Evaluation of a binary relation at a pair is continuous. -/
 theorem continuous_binRel_apply (x y : M) : Continuous fun r : BinRel M => r x y :=
   (continuous_apply y).comp (continuous_apply x)
 
@@ -510,9 +517,11 @@ theorem cliqueFree_sum {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W} {n 
 /-- The ordered path `0 ~ 1 ~ 2` with `0 ≁ 2`. -/
 def path3 : SimpleGraph (Fin 3) := SimpleGraph.fromRel fun i j => j.val = i.val + 1
 
+/-- Adjacency in the ordered path is decidable. -/
 instance : DecidableRel path3.Adj := by
   intro i j; unfold path3; infer_instance
 
+/-- The ordered path is triangle-free. -/
 theorem path3_cliqueFree : path3.CliqueFree 3 := by
   rw [SimpleGraph.cliqueFree_iff_isEmpty_copy_top_fin]
   refine ⟨fun f => ?_⟩
@@ -543,24 +552,31 @@ def in2 (v : V) : GadgetV V := toLex (.inr (toLex (.inl (OrderDual.toDual v))))
 /-- The path block of the test graph. -/
 def in3 (i : Fin 3) : GadgetV V := toLex (.inr (toLex (.inr i)))
 
+/-- Adjacency in the first block of the test graph is adjacency in `A`. -/
 theorem gadget_adj_in1 (A : SimpleGraph V) (a b : V) :
     (gadget A).Adj (in1 a) (in1 b) ↔ A.Adj a b := by
   simp [gadget, in1]
 
+/-- Adjacency in the reversed block of the test graph is adjacency in `A`. -/
 theorem gadget_adj_in2 (A : SimpleGraph V) (a b : V) :
     (gadget A).Adj (in2 a) (in2 b) ↔ A.Adj a b := by
   simp [gadget, in2]
 
+/-- Adjacency in the path block of the test graph is adjacency in the path. -/
 theorem gadget_adj_in3 (A : SimpleGraph V) (i j : Fin 3) :
     (gadget A).Adj (in3 i : GadgetV V) (in3 j) ↔ path3.Adj i j := by
   simp [gadget, in3]
 
+/-- The first block of the test graph carries the order of `V`. -/
 theorem in1_lt_in1 {a b : V} : in1 a < in1 b ↔ a < b := by simp [in1]
 
+/-- The reversed block of the test graph carries the reversed order of `V`. -/
 theorem in2_lt_in2 {a b : V} : in2 a < in2 b ↔ b < a := by simp [in2]
 
+/-- The path block of the test graph carries the order of `Fin 3`. -/
 theorem in3_lt_in3 {i j : Fin 3} : (in3 i : GadgetV V) < in3 j ↔ i < j := by simp [in3]
 
+/-- §2.5: the test graph of a `K_n`-free graph is `K_n`-free for `n ≥ 3`. -/
 theorem gadget_cliqueFree {n : ℕ} (hn : 3 ≤ n) (A : SimpleGraph V) (hA : A.CliqueFree n) :
     (gadget A).CliqueFree n := by
   have hA' : (A.comap OrderDual.ofDual).CliqueFree n :=
@@ -582,6 +598,7 @@ section Pairs
 
 variable {W : Type*} [LinearOrder W] {C : SimpleGraph W} {x y : W}
 
+/-- An increasing pair is a strictly monotone map from `Fin 2`. -/
 theorem pair_strictMono (hxy : x < y) : StrictMono ![x, y] :=
   Fin.strictMono_iff_lt_succ.2 fun i => by fin_cases i; simpa using hxy
 
