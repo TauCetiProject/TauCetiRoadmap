@@ -1,4 +1,4 @@
-import Mathlib.CategoryTheory.Monoidal.Basic
+import Mathlib.CategoryTheory.Monoidal.Category
 
 /-!
 # Deligne interpolation categories: missing headline carriers
