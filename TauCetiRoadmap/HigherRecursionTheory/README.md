@@ -93,10 +93,12 @@ infinitary logic, Barwise–Kreisel compactness, and the effective Nadel bound w
 
 ### 0.1 Oracles of reals
 
-A real `x : ℕ → ℕ` is the oracle `(x : ℕ →. ℕ)`. Define the join of finitely many reals. Prove
-that a set `Z ⊆ ℕ` and its indicator function `Z.indicator 1 : ℕ → ℕ` give the same oracle
-computations (`Set.oracle Z` against the coerced indicator), so set oracles are a special case of
-real oracles.
+A real `x : ℕ → ℕ` is the oracle `(x : ℕ →. ℕ)`. Define the join of finitely many reals. As a
+sanity check on the two conventions, prove that a set `Z ⊆ ℕ` and its indicator function
+`Z.indicator 1 : ℕ → ℕ` give the same oracle computations (`Set.oracle Z` against the coerced
+indicator), so set oracles are a special case of real oracles. It holds by definition: Tau Ceti
+defines `Set.oracle Z` as `fun n => Part.some (Z.indicator 1 n)`, which is the coerced indicator by
+`PFun.coe_val`.
 
 *Needs:* Mathlib `PFun.lift`, `PFun.coe_val`; Tau Ceti `Set.oracle`,
 `TauCeti.Oracle.Single.Code.eval`, `TauCeti.Oracle.Single.Code.eval_oracle`.
