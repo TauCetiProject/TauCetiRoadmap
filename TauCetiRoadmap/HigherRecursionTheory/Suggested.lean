@@ -49,6 +49,19 @@ Proved here:
   a Harrison order attains the bound, from the fixed-witness lemma and the tuple form.
 
 Admitted, with `sorry`: every other theorem below.
+
+Headlines of the README stated here: Kleene normal form for halting trees
+(`exists_computable_haltTree`), `Π¹₁`-completeness of `O` (`exists_computable_reduction_kleeneO`),
+effective boundedness (`sigma11_bounding`), Kleene's theorem (`isHyp_iff_isDelta11`,
+`uniform_delta11_subset_hyp`), Harrison orders, Silver's theorem for coanalytic relations, and the
+effective Nadel bound. Headlines not stated here, with what the file lacks to state them:
+* Spector–Gandy (§6.1): a predicate on `ℕ × Set ℕ` with an arithmetical matrix;
+* the Kleene and Gandy basis theorems (§§6.2–6.3): `Σ¹₁` sets of reals, and `ω₁ˣ` for a real `x`;
+* the effective perfect set theorem (§6.5) and the Gandy–Harrington topology (§8.1): `Σ¹₁` sets
+  of reals;
+* the relativized Kleene theorem `X ≤_h Y ↔ X ∈ Δ¹₁(Y)` (§5.3): `Σ¹₁(Y)` and `Δ¹₁(Y)`;
+* computable infinitary definability and Barwise–Kreisel compactness (§§9.2–9.3): codes of
+  computable infinitary formulas, which are a README target.
 -/
 
 @[expose] public section
@@ -235,6 +248,13 @@ theorem isPi11_kleeneO : IsPi11 (KleeneO ∅) := by
 /-- §2.6 (Π¹₁-completeness of `O`, through the compiler of §2.5): `O` is not `Σ¹₁`. This is why
 the graph of `a ↦ H ∅ a` over valid notations is not `Σ¹₁`. -/
 theorem not_isSigma11_kleeneO : ¬ IsSigma11 (KleeneO ∅) := by
+  sorry
+
+/-- §2.6, `Π¹₁`-completeness of `O` as a reduction: every `Π¹₁` predicate reduces to `O` by a
+computable function. §1.3 turns `p` into computable tree codes `t n` with `p n` iff `treeOf (t n)`
+is well-founded, and the compiler of §2.5 sends them to `O`. -/
+theorem exists_computable_reduction_kleeneO {p : ℕ → Prop} (hp : IsPi11 p) :
+    ∃ f : ℕ → ℕ, Computable f ∧ ∀ n, p n ↔ KleeneO ∅ (f n) := by
   sorry
 
 /-! ### §3.1: the valid-notation hierarchy interface, relative to an oracle `Y` -/
@@ -529,6 +549,19 @@ noncomputable def omega1CK : Ordinal.{0} := sInf {α | ∀ a, ¬ Denotes ∅ a �
 /-- Hyperarithmetic predicates: computable from the H-set of some valid notation. -/
 def IsHyp (p : ℕ → Prop) : Prop :=
   ∃ b, KleeneO ∅ b ∧ ∃ c : Code, ∀ m, Code.eval (H ∅ b).oracle c m = {m | p m}.oracle m
+
+open Descriptive.Tree in
+/-- **§4.2, `Σ¹₁` bounding** (Spector; Montalbán IV.12–IV.13): the ranks of a `Σ¹₁` set of codes of
+well-founded trees are bounded below `ω₁ᶜᵏ`. -/
+theorem sigma11_bounding (A : Set ℕ) (hA : IsSigma11 (· ∈ A))
+    (h : ∀ e ∈ A, IsTreeCode e ∧ IsWellFounded (treeOf e)) :
+    ∃ α < omega1CK, ∀ e ∈ A, rank (treeOf e) < α := by
+  sorry
+
+/-- **§5.2, Kleene's theorem**: a predicate on `ℕ` is hyperarithmetic exactly when it is `Δ¹₁`. The
+uniform form of the inclusion `Δ¹₁ ⊆ HYP` is `uniform_delta11_subset_hyp`. -/
+theorem isHyp_iff_isDelta11 (p : ℕ → Prop) : IsHyp p ↔ IsDelta11 p := by
+  sorry
 
 /-- §§9.1, 9.4: a computable structure. The relational language carries a computable presentation:
 the `Primcodable` instance on its symbols `Σ n, L.Relations n`, in which the arity is computable.
