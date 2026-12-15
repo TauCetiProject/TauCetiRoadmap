@@ -3125,7 +3125,7 @@ and Layer 2 (coherent sheaves and their cohomology); Mathlib `localCohomology`.
 ### Dependencies
 
 Layers 0–6; PELModuli M2.8–M2.10 and M4.5–M4.6; AlgebraicModuliForArithmeticGeometry Layer 6;
-NeronModelsAndSemistableAbelianVarieties Layer 1 and 3.10; AbelianSchemesAndArithmeticModuli A2.5,
+NeronModelsAndSemistableAbelianVarieties Layer 1 and 3.10; AbelianSchemesAndArithmeticModuli A1.6a, A2.5,
 A2.8, A3.6; ShimuraVarieties 2.1, 2.5, 2.7; AdicSpacesPartIII F0 and R2; SchemeAndStackFoundations Layer 0,
 Layer 1, Layer 2 and Layer 4.
 
@@ -4671,9 +4671,10 @@ when `λ_A` is principal and `φ` is an isomorphism;
 of (b) at the points `s ∈ S(ℂ)` are the fibres of one bilinear form on the local system `H_ℤ(M)` of
 9.4.
 
-[Deligne] gives the symmetric description in (10.2.12)–(10.2.13), pp. 68–69, on the algebraic dual
-of (10.2.11), p. 67, and leaves the proof of the equivalence (10.2.14), p. 69, to the reader; that
-proof, the comparison with the dual of 9.3 and the polarization statements are part of this target.
+[Deligne] gives the symmetric description over an algebraically closed field in (10.2.12)–(10.2.13),
+pp. 68–69, on the algebraic dual of (10.2.11), p. 67, and leaves the proof of the equivalence
+(10.2.14), p. 69, to the reader; the statement over `S`, that proof, the comparison with the dual of
+9.3 and the polarization statements are part of this target.
 The signs of (a) and (b) are relative to the identifications of 9.3, the convention of 6.3 and the
 factors of automorphy of A5.3; the second and third Checks compute them. In (c) the form is
 determined by `λ_A` and `φ`, which are locally constant.
@@ -5115,7 +5116,10 @@ The library baseline is Mathlib `1b1ccf4` and Tau Ceti `2fd255d`.
   `TauCeti/Geometry/Lie/Exponential/CommutativeGroup/Basic`. A morphism of mixed Hodge structures
   there is a rational linear map; 9.1–9.3 take the integral ones, and use the twist by
   `tateMixed 1`, the polarizing forms of the weight `−1` graded piece and the exponential and its
-  kernel for the complex Lie group of a semi-abelian variety.
+  kernel for the complex Lie group of a semi-abelian variety. The names and files of this item are
+  those of Tau Ceti `f98bd9c` (with Mathlib `9a422c5`); at the baseline `2fd255d` the dual is in
+  `TauCeti/Geometry/Hodge/Dual`, and the Lie exponential files have neither `TauCeti.lieExpLattice`
+  nor `TauCeti.free_ker_lieExpAddMonoidHom`.
 - `NumberField.IsTotallyPositive`, with `NumberField.isTotallyPositive_iff`:
   `TauCeti/NumberTheory/NumberField/TotallyPositive`. 8.2, 8.5 and 8.6 use this predicate. 8.58 uses
   it for the positive cone of a lattice.
@@ -5238,7 +5242,8 @@ in the regular case of 0.23, and its §4.1 (the degree completion of positive de
   compactifications 8.22–8.23). §P.6 (`TauCeti.Shimura.finite_analytic_quotient`) supplies finite
   analytic quotients, invariant sheaves and gluing; §5.2 (`TauCeti.Shimura.weight_one_algebraization`)
   algebraizes polarized integral weight-one variations with their lattices and polarizations.
-- **AbelianSchemesAndArithmeticModuli.** A0.1 (abelian schemes), A1.3 (invariant differentials), A2.2–A2.3
+- **AbelianSchemesAndArithmeticModuli.** A0.1 (abelian schemes), A1.3 (invariant differentials), A1.6a
+  (isotrivial abelian schemes), A2.2–A2.3
   (dual abelian scheme, Poincaré bundle and biextensions), A2.5 (polarizations), A2.8 (projective
   presentations over normal bases), A3.2 (multiplication and torsion), A3.6 (theta groups), A3.9 (Rosati
   involution), A4.1 (Tate modules), A5.3 (algebraization of polarized complex tori; in Layer 9 also

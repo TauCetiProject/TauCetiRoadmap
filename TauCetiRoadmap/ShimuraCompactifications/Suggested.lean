@@ -31,6 +31,10 @@ absent at the pins:
   comparison and ordinary boundary need Hilbert moduli, cusp charts and weight sheaves. Its formal
   gluing theorem needs formal algebraic spaces. The general scheme theorem below does not construct
   the boundary morphism.
+* Layer 9's Hodge realization of 1-motives and its families, Deligne's equivalence (9.2), the
+  polarized equivalence (9.3), the symmetric description (9.5) and the analytic quotient (9.6) need
+  semi-abelian varieties and schemes, hence 1-motives. The supplied mixed Hodge structures,
+  polarizations and Lie exponential do not provide them.
 -/
 
 namespace TauCetiRoadmap.ShimuraCompactifications
