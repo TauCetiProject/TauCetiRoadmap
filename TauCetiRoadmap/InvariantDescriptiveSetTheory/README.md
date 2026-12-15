@@ -777,6 +777,7 @@ Outside this roadmap:
 
 | Section | Source |
 |---|---|
+| §1.5 Burgess's theorem | Burgess (1978), as stated in BK p. 3 |
 | §2.1 closure properties | CBER Proposition 3.10 |
 | §2.2 Feldman–Moore | CBER Theorems 3.3–3.4 |
 | §2.3 markers | CBER Theorem 3.15, Corollary 3.16 |
