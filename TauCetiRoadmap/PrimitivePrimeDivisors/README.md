@@ -554,6 +554,29 @@ even, `p ∣ q^k + 1 ↔ n/2 ∣ k ∧ ¬ n ∣ k`. Consume `orderOf_dvd_iff_pow
 - `p = 3`, `q = 3`: `orderOf (0 : ZMod 3) = 0`, `3 ∣ 3^k − 1` only for `k = 0`, and `0 ∣ k` only
   for `k = 0`.
 
+### 3.5 A large prime divisor of an odd prime-power divisor sum
+
+For an odd prime `q` and a natural exponent `a ≥ 2`, prove
+`exists_odd_prime_dvd_sigma_prime_pow_ge`: there is an odd prime `r` with
+`r ∣ ArithmeticFunction.sigma 1 (q ^ a)` and `a + 2 ≤ r`. The exact statement is H3 in
+Ilakkuvaselvi Manoharan’s [OEIS A374464 reduction](https://github.com/lefttosolve2/open-math-agents/blob/f1bd509e7e6d41649afc4e1928709150f7d20fcf/reductions/oeis-a374464.R1.lean#L20-L23).
+
+Apply §3.2 to `q ≥ 3` and `a + 1 ≥ 3`, obtaining a prime `r` at which the order of `q` is
+`a + 1`. The order is less than `r`, so `a + 2 ≤ r` and `r` is odd. In `ZMod r`, the identity
+`(1 + q + ⋯ + q^a) * (q - 1) = q^(a + 1) - 1` shows that the sum is zero, because `q - 1`
+is nonzero by the order condition. `ArithmeticFunction.sigma_one_apply_prime_pow` identifies
+the natural sum with the divisor sum, and `ZMod.natCast_eq_zero_iff` gives divisibility.
+This uses the existing primitive-divisor theorem without a second proof of it.
+
+**Checks.** For `(q,a) = (3,2)`, the divisor sum is `13`, and `3` has order `3` modulo `13`.
+For `(3,3)`, the divisor sum is `40`, and `3` has order `4` modulo `5`, reaching the bound
+`a + 2`. With the order witness at `(q,a) = (2,5)`, the order would have to be `6`, precisely
+the exceptional base-two case. The result concerns one prime power. The uniform prime-factor
+bound for nonsquarefree members in the motivating reduction remains a separate open condition.
+
+*Needs:* §3.2; Mathlib `ZMod.orderOf_lt`, `pow_orderOf_eq_one`, `geom_sum_mul`,
+`ArithmeticFunction.sigma_one_apply_prime_pow`, and `ZMod.natCast_eq_zero_iff`.
+
 ### Examples
 
 The primes `3, 7, 5, 31, 127` are primes of order `2, 3, 4, 5, 7` for `2`; `13` has `3` of order
