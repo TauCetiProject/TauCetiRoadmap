@@ -1271,9 +1271,10 @@ arXiv:1010.1511, §2, pp. 3–4).
 If `φ ∈ X` and `𝓢_ω′(φ) = 0`, then `T(ωt)φ` is a solution, a **bound state** of the abstract
 equation. It is **stable** when for every `ε > 0` there is `δ > 0` such that every solution with
 `‖u(0) − φ‖_X < δ` exists for all `t ≥ 0` and stays within distance `ε` of `{T(s)φ : s ∈ ℝ}` in
-`X`. Otherwise it is **unstable**. By the statement on symmetries of §6.4, this is the stability of
-§6.4 of the orbit `{T(s)φ : s ∈ ℝ}`, with `𝕋 = [0, ∞)`, `X₀ = X` and `dist₀ = dist` the distance
-of `X`.
+`X`. Otherwise it is **unstable**. The `T(s)` are isometries of `X` (Ohta, §2, p. 3) and, by
+Ohta's (2.4), p. 4, map solutions to solutions, so by the statement on symmetries of §6.4 this is
+the stability of §6.4 of the orbit `{T(s)φ : s ∈ ℝ}`, with `𝕋 = [0, ∞)`, `X₀ = X` and
+`dist₀ = dist` the distance of `X`.
 
 **The assumptions** (Ohta, p. 6), for every `ω` in an open interval around a given `ω₀`:
 - (B1) `φ_ω ∈ X` depends on `ω` in a continuously differentiable way, with derivative `φ_ω′`.
@@ -1433,8 +1434,7 @@ Prove the following.
   orbit of a point `φ ∈ X₀`. Then `𝒜` is stable exactly when for every `ε > 0` there is `δ > 0`
   such that every `x ∈ X₀` with `dist₀(x, φ) < δ` is the start of some solution on `𝕋`, and every
   solution `u` on an interval `I ⊆ 𝕋` that starts at `x` satisfies `dist(u(t), 𝒜) < ε` for
-  `t ∈ I`. In §6.2 the group is that of the `T(s)`, which are isometries of `X` and map solutions
-  to solutions.
+  `t ∈ I`.
 
 Route: for the first statement take `U` with values in `𝒜`, so that
 `dist(u(t), 𝒜) ≤ dist(u(t), U(t))`, and for the second take `δ ≤ ε/(2C)`. For a larger `ℬ`,
