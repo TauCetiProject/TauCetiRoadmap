@@ -744,7 +744,7 @@ element of `G(s)`.
 *Origin:* adapted from Landherr (1936), the Hasse principle for Hermitian forms over a quadratic extension of number
 fields, and from Kneser (1969), §5.5: here for spaces that are isometric to the standard form at every finite place,
 with the same signs at all infinite places, over a CM field; with the representation of `1`
-by a possibly degenerate form and the Hasse principle for unitary cocycles of a cyclic extension of prime degree. The
+by a possibly degenerate form and the Hasse principle for unitary cocycles of a cyclic extension of prime degree.
 [ShortProof] works over a CM field with the 5040 condition; here (a) and (b) are stated for every CM field. The
 statements (a) and (b) are consequences of Landherr's theorem in the form of HermitianFormsAndLattices §3.1 and of the
 local–global principle for representations, HermitianFormsAndLattices §3.5 (a).
