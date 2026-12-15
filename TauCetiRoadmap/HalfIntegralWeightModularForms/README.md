@@ -1066,13 +1066,99 @@ The definition has the following API.
 - For an even cubic character of conductor `7`, the first coefficients of its unary series are `2,2ζ₃`; a rational-only coefficient field cannot contain both.
 - The zero subspace has basis the empty family, so its minimal coefficient field is `ℚ`; any assertion of equality with `ℚ(χ)K_F` requires a nonzero component and a minimality argument.
 
+### 4.8 Twists and the operators `U(t)` and `V(t)`
+
+For `f = ∑ a_f(n) qⁿ ∈ M_{k+1/2}(N, χ)`, a Dirichlet character `ν` modulo `r ≥ 1` and an integer
+`t ≥ 1`, define `f ⊗ ν := ∑ ν(n) a_f(n) qⁿ`, `V(t) f := f(tz) = ∑ a_f(n) q^{tn}` and
+`U(t) f := ∑ a_f(tn) qⁿ`, and let `χ_t = (t/·)` as in 4.1, which agrees with the Kronecker symbol
+`(4t/·)` on integers prime to `4t`. Prove:
+
+- `f ⊗ ν ∈ M_{k+1/2}(Nr², χν²)`, and `T(p²)(f ⊗ ν) = ν(p)² (T(p²) f) ⊗ ν` for `p ∤ Nr`;
+- `V(t) f ∈ M_{k+1/2}(Nt, χχ_t)`;
+- `U(t) f ∈ M_{k+1/2}(N, χχ_t)` when `4t ∣ N`;
+
+and that each operator preserves cusp forms and, in weight `3/2`, carries the theta subspace of
+4.5 into the theta subspace with the new level and character: `S_0(N, χ)` into `S_0(Nr², χν²)`,
+`S_0(Nt, χχ_t)` and, for `4t ∣ N`, `S_0(N, χχ_t)`. Every `ν` is allowed, principal characters
+included.
+
+Route. Expand `ν` in the additive characters `n ↦ e(jn/r)`, so that `f ⊗ ν` is a linear
+combination of the translates `f(z + j/r)`. For `γ ∈ Γ₀(Nr²)` with lower row `(c, d)`, each
+translate is carried by `γ` to the translate by `jd²/r` up to an element of `Γ₀(N)` with the same
+factor `χ(d)(c/d)ε_d^{−1}` in Shimura's automorphy factor (0.1), because `N ∣ c/r²`
+(Shimura 1973, Lemma 3.6, for twists); multiplicativity of `ν` gives the factor `ν(d)²`. The
+`T(p²)` relation is a comparison of coefficients in Shimura's formula (1.1), using
+`ν(p²n) = ν(p)²ν(n)`. For `V(t)`, write `f = φ·θ^{2k+1}`; then `φ(γz) = χ(d)φ(z)` on `Γ₀(N)`,
+so `φ(tz)` has the same law on `Γ₀(Nt)`, as `[[a, b], [c, d]] ∈ Γ₀(Nt)` gives
+`[[a, tb], [c/t, d]] ∈ Γ₀(N)`, and `θ(tz)^{2k+1} = θ_{1,t}^{2k+1}` lies in `M_{k+1/2}(4t, χ_t)` by
+4.1. For `U(t)` with `4t ∣ N`, `Γ₀(N)` permutes the right cosets of `[[1, j], [0, t]]`, `j mod t`:
+`[[1, j], [0, t]]γ = γ_j [[1, j′], [0, t]]` with `γ_j ∈ Γ₀(N)` of lower row `(tc, d − cj′)`, and
+since `4t ∣ c` the comparison of automorphy factors yields the extra factor `(t/d)`. Each operator
+is a finite combination of `f ∘ g` with `g` upper triangular in `GL₂⁺(ℚ)`, which permutes the
+cusps, so cusp forms are preserved. On the theta subspace,
+`h_{ψ,s} ⊗ ν = ν(s)·h_{ψν²,s}`, `V(t)h_{ψ,s} = h_{ψ,ts}` and `U(t)h_{ψ,s} = ψ(g) g·h_{ψ,sg²/t}`,
+where `g ≥ 1` is least with `t ∣ sg²`; if `ψν²` is imprimitive, induced by the primitive `ψ′`, and
+`m` is the product of the primes dividing its modulus but not the conductor of `ψ′`, then
+`h_{ψν²,s} = ∑_{e∣m} μ(e) ψ′(e) e·h_{ψ′,se²}`.
+
+*Needs:* 0.1, 0.3–0.4, 1.1, 4.1, 4.5; Shimura §§1, 3.
+
+The definition has the following API.
+
+- The three operators are linear, preserve cusp forms and change level and character as displayed.
+- Twisting is compatible with the square-index Hecke operators away from the level and the modulus.
+- `U(t) ∘ V(t)` is the identity, and `V(t) ∘ U(t)` keeps the coefficients at indices divisible by `t`.
+
+**Checks.**
+
+- `V(t)θ = θ_{1,t}`, in `M_{1/2}(4t, χ_t)` as in 4.1.
+- `θ ⊗ 1₃ = θ − V(9)θ`, the twist by the principal character modulo 3, lies in `M_{1/2}(36, 1)`,
+  the level `Nr²` of the statement; the coefficients at squares of multiples of 3 vanish.
+- `h_{χ₋₄,1} = 2η(8z)³ ∈ S_0(64, 1)` is its own twist by `χ₋₄`, since `χ₋₄(n²) = 1` for odd `n`;
+  the level `Nr² = 1024` of the statement is an upper bound, not the exact level.
+
+### 4.9 Conjugation of coefficients
+
+For `γ ∈ Aut(ℂ)` and `f = ∑ a_f(n) qⁿ ∈ S_{k+1/2}(N, χ)` put `f^γ := ∑ γ(a_f(n)) qⁿ`. Prove that
+`f^γ ∈ S_{k+1/2}(N, χ^γ)`, that `f ↦ f^γ` is `γ`-semilinear and bijective with inverse
+`f ↦ f^{γ^{−1}}`, that `T(p²)(f^γ) = (T(p²) f)^γ`, and that in weight `3/2` it maps `S_0(N, χ)`
+onto `S_0(N, χ^γ)`, with `h_{ψ,t}^γ = h_{ψ^γ,t}`.
+
+Route. A series `f` lies in `S_{k+1/2}(N, χ)` exactly when `fθ` and `f²` are the expansions of
+forms `G ∈ S_{k+1}(N, χχ₋₄^{k+1})` and `H ∈ S_{2k+1}(N, χ²χ₋₄)`: given such `G` and `H`, the
+function `G/θ` is holomorphic on `ℍ` because `θ` has no zeros there (0.1), its square `H` vanishes
+at every cusp, and it transforms with `χ(d) j(γ, z)^{2k+1}`. Both conditions are carried by `γ` to
+the same conditions for `χ^γ`: `θ` has rational coefficients, and the integral-weight cusp spaces
+on `Γ₁(N)` have bases with rational coefficients on which the diamond operators act rationally
+(ModularForms §8.1). The Hecke relation is Shimura's formula (1.1), whose coefficients `χ(p)`,
+`χ(p²)` become those of `χ^γ`. On the theta subspace, `ψ^γ` is primitive and odd of the same
+conductor as `ψ`, and `ψ^γ χ₋₄ χ_t = χ^γ`.
+
+*Needs:* 0.1, 0.3–0.5, 1.1, 4.1, 4.5; ModularForms §8.1.
+
+The definition has the following API.
+
+- Conjugation is semilinear, bijective and compatible with composition in `Aut(ℂ)`.
+- It carries the character space of `χ` to that of `χ^γ` and commutes with the square-index Hecke operators.
+- It permutes the unary theta series by conjugating their characters.
+
+**Checks.**
+
+- For the odd quartic character `ψ` modulo 5 with `ψ(2) = i`, `h_{ψ,1} ∈ S_{3/2}(100, ψχ₋₄)` has
+  coefficient `4i` at `q⁴`; complex conjugation gives `h_{ψ̄,1}`, with coefficient `−4i`, in
+  `S_{3/2}(100, ψ̄χ₋₄)`. A nonreal character is not fixed.
+- `h_{χ₋₄,1} = 2η(8z)³ ∈ S_0(64, 1)` has integer coefficients and is fixed by every `γ`, as is its
+  trivial character.
+- `θ` vanishes at the cusp `1/2` of `Γ₀(4)`, so `fθ` being a cusp form does not make `f`
+  holomorphic at that cusp; the condition on `f²` supplies it.
+
 ### Examples
 
 The levels `4`, `64`, `576` and `1728` distinguish the ordinary theta, odd-unary subspace and non-totally-even cusp forms.
 
 ### Dependencies
 
-§§1.1–1.2 at weight one-half; §1.3 only at weights at least three-halves; §2.3; QSeriesPartitionsAndMockModularForms §6.1. The decomposition follows §4.5, and fields follow §4.6.
+§§1.1–1.2 at weight one-half; §1.3 only at weights at least three-halves; §2.3; QSeriesPartitionsAndMockModularForms §6.1. The decomposition follows §4.5, and fields follow §4.6. Twists and `U(t)`, `V(t)` (§4.8) use Layer 0 and §4.1; conjugation of coefficients (§4.9) uses ModularForms §8.1.
 
 ## Layer 5: Kohnen's plus space; Kohnen–Zagier, Waldspurger, Shintani
 
@@ -1274,6 +1360,80 @@ are proof targets of this section; a spectral Maass correspondence does not supp
 - For `δ`, the coefficient squares at `1,17` are `1,57600`; the cross-multiplied formula retains these factors without dividing by a central value.
 - Replacing a real-normalized eigenform by its negative leaves both coefficient squares unchanged; an arbitrary complex rescaling multiplies both sides of this homogeneous identity by the same scalar square.
 
+### 5.6a Waldspurger's theorem with character
+
+**Prove** (Waldspurger 1981, Corollaire 2 and the end of its proof, pp. 483–484): the identity of
+5.6 for every even Dirichlet character `χ`. Let `F` be a newform of weight `2k` and character `χ²`,
+`π_F` its cuspidal automorphic representation of `GL₂(𝔸)` in the unitary normalization of
+GL2AutomorphicRepresentationsAndTransfer R16.5.3, `χ₀ = χχ₋₄^k`, and, for a squarefree integer `t`,
+`η_t` the quadratic character of `ℚ(√t)`, trivial for `t = 1`. If `g ∈ S_{k+1/2}(N, χ, F)` (4.6) is
+an eigenform of all `T(p²)`, `p ∤ N`, and `t, t′` are squarefree positive integers with
+`t/t′ ∈ (ℚ_p^×)²` for every `p ∣ N`, then
+```text
+a_g(t)² · χ(t′/t) · t′^{k−1/2} · L(1/2, π_F ⊗ χ₀^{−1}η_{t′}) = a_g(t′)² · t^{k−1/2} · L(1/2, π_F ⊗ χ₀^{−1}η_t) .
+```
+Nothing is assumed at `2`. Waldspurger's proof starts from his condition (H2), that the local
+component `π_{F,2}` is not supercuspidal or that `16` divides the conductor of `χ₀` or the level
+of `F` (stated before Théorème 1, p. 378), and observes at its end that (H2) serves only to
+compare coefficients at indices in different square classes at `2`, which the condition
+`t/t′ ∈ (ℚ₂^×)²` rules out. For trivial `χ` this is the statement of 5.6, there written with
+classical `L`-values; the local inputs are those of 5.6, from MetaplecticAutomorphicForms
+Layers 2–6.
+
+*Needs:* 4.6, 5.6; GL2AutomorphicRepresentationsAndTransfer R16.5.3; MetaplecticAutomorphicForms
+Layers 2–6; Waldspurger.
+
+**Checks.**
+
+- For `χ = 1`, `χ₀^{−1}η_t = χ₋₄^k η_t = η_{(−1)^k t}`, the character of 5.6's twist.
+- Since `4 ∣ N`, the indices `t = 1` and `t′ = 5` are never compared (`5 ≢ 1 mod 8`), while at
+  level `4` the indices `t = 1` and `t′ = 17` are compared (`17 ≡ 1 mod 8`).
+- For `t′ = t` both sides agree, and the identity is homogeneous of degree two in `g`, so it does
+  not depend on the normalization of `g`.
+
+### 5.6b Waldspurger packets and the existence of a nonzero coefficient
+
+Let `F` be a newform of weight two and trivial character, `π_F` its cuspidal automorphic
+representation of `PGL₂(𝔸)` (GL2AutomorphicRepresentationsAndTransfer R16.6.1), and
+`π′ = π_F ⊗ χ₋₄`. Fix the additive character `𝐞` of `𝔸/ℚ` with `𝐞_∞(x) = e^{2πix}`, put
+`𝐞_t(x) = 𝐞(tx)` for `t ∈ ℚ^×`, and normalize Whittaker functionals so that on the genuine
+automorphic form of a classical form of weight `3/2` (MetaplecticAutomorphicForms §7.49) the
+`𝐞_t`-Whittaker coefficient at the identity is the `t`-th Fourier coefficient. Define the local
+Waldspurger packets through the local theta correspondence of MetaplecticAutomorphicForms Layer 3,
+and prove that at every place `v` the packet of `π′_v` relative to `𝐞_v` has one member when
+`π′_v` is a principal series and two when it is a discrete series, and that for each `t ∈ ℚ_v^×`
+exactly one member has a nonzero `𝐞_t`-Whittaker functional. The packets are normalized so that,
+for a cuspidal `π` of `PGL₂(𝔸)`, a cuspidal automorphic member of the packet of `π` relative to `𝐞`
+with a nonzero global `𝐞_t`-Whittaker functional has `L(1/2, π ⊗ η_t) ≠ 0`, with `η_t` as in
+5.6a. For `π = π′` this value is `L(1/2, π_F ⊗ η_{−t})`, the twist of `F` that the `t`-th
+coefficient of a classical form of weight `3/2` with Shimura lift `F` tests (5.6 with `k = 1`); the
+packet of `π_F` itself would test `π_F ⊗ η_t` instead.
+
+**Prove**: if `t ≥ 1` is a squarefree integer with `L(1/2, π_F ⊗ η_{−t}) ≠ 0`, then the restricted
+tensor product over `v` of the members of the packets of `π′_v` that have a nonzero
+`𝐞_{t,v}`-Whittaker functional is a genuine cuspidal automorphic representation of `Mp₂(𝔸)`,
+holomorphic of weight `3/2` at `∞`, whose global `𝐞_t`-Whittaker functional is nonzero.
+Waldspurger 1981, Théorème 1, p. 378, is the classical form of this statement under his conditions
+(H1) and (H2). The local theta correspondence and the global theta lifts are inputs from
+MetaplecticAutomorphicForms Layers 3–6; the packet structure and the global existence are proof
+targets here.
+
+*Needs:* 5.6; GL2AutomorphicRepresentationsAndTransfer R16.6.1; MetaplecticAutomorphicForms
+Layers 3–6 and 7.49; Waldspurger.
+
+**Checks.**
+
+- The packet is that of `π_F ⊗ χ₋₄`, not `π_F`. For `F` the newform of `37a`,
+  `y² + y = x³ − x`, and `t = 1`: the root number of `F` is `−1` (`a₃₇ = −1`), so `L(F, 1) = 0`,
+  while `F ⊗ χ₋₄` has root number `χ₋₄(−37)·(−1) = +1` and `L(F ⊗ χ₋₄, 1) ≈ 2.4514` (from the
+  first 400 coefficients). So the hypothesis holds at `t = 1`, but no automorphic member of the
+  packet of `π_F` has a nonzero `𝐞₁`-Whittaker functional: with `π_F` in place of `π′` the
+  statement would be false.
+- Which member of a two-element local packet is `𝐞_t`-generic depends only on the class of `t` in
+  `ℚ_v^×/(ℚ_v^×)²`, since `𝐞_{ta²}` and `𝐞_t` are conjugate under the diagonal torus.
+- At `∞`, `π′_∞` is the discrete series of weight two, and for `t > 0` the `𝐞_t`-generic member is
+  the holomorphic one of weight `3/2`.
+
 ### 5.7 The Shintani lift
 
 For each fundamental discriminant `D` with `(−1)^k D>0`, define the linear map
@@ -1330,7 +1490,7 @@ The zero plus space at weight `3/2`, the Cohen–Eisenstein form at `5/2`, and `
 
 ### Dependencies
 
-Layers 0, 1 and 4; ModularForms Layers 4 and 7; MetaplecticAutomorphicForms Layers 2–6 for §5.6's local and kernel inputs.
+Layers 0, 1 and 4; ModularForms Layers 4 and 7; MetaplecticAutomorphicForms Layers 2–6 for the local and kernel inputs of §§5.6–5.6b, and §7.49 for §5.6b; GL2AutomorphicRepresentationsAndTransfer R16.5.3 and R16.6.1 for the automorphic representations of §§5.6a–5.6b.
 
 ## Layer 6: Jacobi forms
 
@@ -1669,6 +1829,10 @@ are specializations of §6.4's general Jacobi operators. Lattice applications co
 supplied by Layer 7; external labels and stored bases do not specify new mathematical
 objects.
 
+RationalTwoTorsionTwoConverse Layer 8 consumes the twists, `U(t)`, `V(t)` and conjugation
+of coefficients of §§4.8–4.9, and Waldspurger's theorem with character and the existence
+statement of §§5.6a–5.6b.
+
 ## Scope and ownership
 
 ### Owned here
@@ -1695,11 +1859,13 @@ objects.
   on QSeriesPartitionsAndMockModularForms' unary theta characteristics), their Dirichlet-character
   modularity, the
   Serre–Stark basis theorem for `M_{1/2}(N, χ)` and `S_{1/2}(N, χ)`, and the theta subspace
-  `S_0(N, χ) ⊂ S_{3/2}(N, χ)` of the Shimura decomposition (Layer 4).
+  `S_0(N, χ) ⊂ S_{3/2}(N, χ)` of the Shimura decomposition; twists by Dirichlet characters, the
+  operators `U(t)` and `V(t)`, and conjugation of coefficients by `Aut(ℂ)` (Layer 4).
 - Kohnen's plus space `M⁺_{k+1/2}(Γ₀(4))` with the plus–minus decomposition, the operator `T⁺(4)`,
   Kohnen's Hecke isomorphism with `M_{2k}(SL₂(ℤ))`, Kohnen's level-`4N` plus space, the
-  Kohnen–Zagier formula and Waldspurger's theorem, and the Shintani lift as the Petersson
-  adjoint of the Shimura lift with Shintani's cycle-integral formula (Layer 5).
+  Kohnen–Zagier formula, Waldspurger's theorem with its extension to nontrivial character and the
+  existence of a packet member with a prescribed nonzero coefficient, and the Shintani lift as the
+  Petersson adjoint of the Shimura lift with Shintani's cycle-integral formula (Layer 5).
 - The classical form of the Jacobi forms `J_{k,m}` of every index `m ≥ 1`
   (MetaplecticAutomorphicForms 6.18's carrier, compared with Eichler–Zagier's definition) with its
   Fourier-coefficient API, the half-integral-weight membership and laws of the components of
@@ -1767,7 +1933,9 @@ objects.
   squarefree indices in weight at least `5/2`. The multiplier and its nonvanishing remain
   supplier inputs.
 - From the [metaplectic groups, Weil representations and automorphic theta kernels roadmap](../MetaplecticAutomorphicForms/README.md):
-  *Layer 2* (the metaplectic double cover) by citation only, as the object this roadmap avoids;
+  *Layer 2* (the metaplectic double cover) by citation only, as the object this roadmap avoids,
+  except in 5.6b, whose adelic statement uses the cover, its genuine automorphic forms and the local
+  theta correspondence of *Layer 3*;
   *6.17–6.18* (the Jacobi group and `jacobiSpace`, whose holomorphic classical specialization at the
   Jacobi lattice `SL₂(ℤ) ⋉ ℤ²`, integral index `m ≥ 1`, weight `k` and trivial multiplier is the
   carrier `J_{k,m}` of 6.1); *6.20* (`jacobi_thetaDecomposition`, the theta decomposition with
