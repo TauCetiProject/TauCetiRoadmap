@@ -56,7 +56,7 @@ theorem dimension_lt_two (hχ : ∀ i, 0 ≤ χ (R.basis i)) (i : ι)
   sorry
 
 /-- Total FP dimension used in README 1.2 and 3.1–3.3. -/
-def fpDimension : ℝ := ∑ i, χ (R.basis i) ^ 2
+noncomputable def fpDimension : ℝ := ∑ i, χ (R.basis i) ^ 2
 
 /-- A faithful grading respects all nonzero product coefficients. -/
 structure FaithfulGrading (G : Type*) [Group G] where
