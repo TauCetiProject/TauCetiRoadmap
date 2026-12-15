@@ -153,10 +153,12 @@ Mathlib manifolds.
   curvature is sec² x / sec³ x = cos x.
 - On the unit n-sphere tr B = −n x, so H = n for ν_in = −x; for n = 2 this is the tr B = −2ν
   of RiemannianGeometry R5a.2.
-- A family of curves c on a Riemannian surface satisfying Tau Ceti's curve-shortening hypothesis
-  (`TauCeti.Manifold.curveVelocity` of t ↦ c t x equal to `TauCeti.Manifold.curveCurvatureVector`)
-  is a mean curvature flow with n = 1 and zero tangential velocity; for n = 1 the averaged and
-  unaveraged vectors agree.
+- A smooth family of regular curves c (nonvanishing velocity) on a Riemannian surface satisfying
+  Tau Ceti's curve-shortening hypothesis (`TauCeti.Manifold.curveVelocity` of t ↦ c t x equal to
+  `TauCeti.Manifold.curveCurvatureVector`) is a mean curvature flow with n = 1 and zero tangential
+  velocity; for n = 1 the averaged and unaveraged vectors agree. Regularity is needed: Tau Ceti's
+  curvature vector is 0 where the velocity vanishes, so the constant family c t x = p satisfies
+  the hypothesis although no slice is an immersion.
 - ℝⁿ ⊂ ℂⁿ is special Lagrangian with constant phase, so H⃗ = 0 (CalibratedGeometry §5.3) and the
   static family is a Lagrangian mean curvature flow.
 
@@ -1264,9 +1266,9 @@ below are stated in this vocabulary, and a roadmap on them uses the sections lis
 **Owned here.** The thirty sections above: smooth mean curvature flow of immersions in a
 Riemannian manifold and Lagrangian mean curvature flow (1.1); parabolic similarities and rescaled
 flows (1.2); ancient, eternal and immortal flows (1.3); the entropy (1.4); the Gaussian area of a
-measure (1.5), including the dimension k = 0, whose subject belongs to Varifolds Layer 6
-(monotonicity, densities and constancy), a layer that reads measures in dimensions 1 ≤ k ≤ N;
-shrinkers, the shrinking sphere, generalized cylinders, expanders and translators (Layer 2);
+measure read in any dimension k ≥ 0 (1.5), of which Varifolds §6.3b states the case 1 ≤ k ≤ N,
+the range of its Layer 6, while 1.4 reads S⁰ in dimension 0; shrinkers, the shrinking sphere,
+generalized cylinders, expanders and translators (Layer 2);
 integral Brakke flows, their support, regular, singular and cylindrical points, convergence,
 tangent flows and blowdowns (Layer 3); bounded area ratios, Gaussian density, unit-regular and
 cyclic flows (Layer 4); classical flows and their heat boundary, weak set flows, the level set

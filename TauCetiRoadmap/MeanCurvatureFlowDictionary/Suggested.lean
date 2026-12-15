@@ -41,13 +41,16 @@ Headline theorem not statable at the pins:
   shrinking to a point, continued by the zero measure, is an integral Brakke flow whose only
   singular point is spherical, and the flow is unit-regular and cyclic. An integral Brakke flow is
   a family of weights of integral varifolds (Varifolds §2.2) whose first variation has no singular
-  part. The pinned Tau Ceti has Euclidean varifolds, their weights, first variation, generalized
-  boundary measure and generalized mean curvature (`Euclidean.weight`,
-  `Euclidean.HasLocallyBoundedFirstVariation`, `Euclidean.generalizedBoundaryMeasure`,
-  `Euclidean.generalizedMeanCurvature`) and countably rectifiable sets with approximate tangent
-  planes, but no integral (integer-multiplicity rectifiable) varifold. That predicate is the
-  Varifolds roadmap's §2.2 and is not a simple definition of this roadmap; the regular points,
-  tangent flows and density classes of the statement are built on it.
+  part. The pinned Tau Ceti can express the varifolds: an integral varifold on an open set of a
+  Euclidean space is the varifold `Distribution.IsIntegerRectifiable.toVarifold` of an
+  integer-rectifiable current, with its weight, first variation, generalized boundary measure and
+  generalized mean curvature (`Euclidean.weight`, `Euclidean.HasLocallyBoundedFirstVariation`,
+  `Euclidean.generalizedBoundaryMeasure`, `Euclidean.generalizedMeanCurvature`). What neither
+  library has is the theory of flows the statement is phrased in: integral Brakke flows (Brakke's
+  inequality with its measurability and integrability clauses), their regular and singular points
+  (through local smooth flows of multiplicity one), convergence of flows and tangent flows, and
+  the Gaussian density behind unit-regularity. These are the constructions of README 3.1–3.6 and
+  4.2–4.4, not a few simple definitions, and the statement would have to encode all of them here.
 
 Conventions. `ℝ^N` is `EuclideanSpace ℝ (Fin N)`. The mean curvature vector of an immersion is
 `n` times Tau Ceti's averaged `TauCeti.immersionMeanCurvatureVector`, for the Levi-Civita
