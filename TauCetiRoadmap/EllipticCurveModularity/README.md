@@ -1767,8 +1767,9 @@ the automorphic representation of a newform with that of the newform.
 
 Names below are in the namespace `TauCetiRoadmap.EllipticCurveModularity`. The accompanying
 `Suggested.lean` states headline theorems on the pinned native carriers; it is not an
-exhaustive checklist. It defines `GQ`, `lCoeff`, `coeff`, `HasRationalCyclicSubgroup` and
-`IsNewformOf` to state those theorems. The remaining APIs are specified in mathematical prose.
+exhaustive checklist. It defines `GQ`, `lCoeff`, `coeff` and `HasRationalCyclicSubgroup` to
+state those theorems, and states attachment with Tau Ceti's `WeierstrassCurve.IsNewformOf`.
+The remaining APIs are specified in mathematical prose.
 
 The Artin conductor of a two-dimensional ℓ-adic or residual Galois representation and
 the shared residual attachment API are absent at the pins, as are
