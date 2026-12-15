@@ -102,9 +102,9 @@ jobs:
       # The goals' items files land with the umbrellas, on the same schedule. A problem the check reports
       # (a cycle nothing sets aside, a root a README no longer defines) is a warning here: the files are
       # written all the same, an assignable goal's without its target-list marker, and goals.yml fails the
-      # next pull request that touches the goals.
-      # gen_goals.py also writes the state the goals carry into an umbrella's target list; that is staged
-      # only when the step above passed, so a failed run of gen_umbrella.py leaves nothing of its own staged.
+      # next pull request that touches the goals. --fix also writes into an umbrella's target list the
+      # state a goal's list records for a section they share; that is staged only when the umbrellas'
+      # own step passed, so a failed umbrella regeneration still lands nothing of the umbrellas.
       - name: Regenerate the goals
         id: goals
         if: ${{ !cancelled() }}
