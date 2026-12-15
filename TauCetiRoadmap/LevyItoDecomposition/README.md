@@ -50,6 +50,10 @@ Poisson processes.
   functions are `0`, as in Mathlib.
 - For a Lévy process `X` with jump measure `N` and triplet `(b, σ², ν)`, the Gaussian part is
   `G_t = X_t − M_t − L_t`, with `M` and `L` built from `N` and `ν`.
+- Unless a sentence says otherwise, an identity between random measures or processes, or a
+  statement about their paths, made in a Check or a route holds almost surely, simultaneously for
+  all indicated times. A sentence about every path, or about a named outcome such as `ω₀`, means
+  every path or that outcome.
 
 ## Layer 1: the jumps of a path
 
@@ -402,8 +406,9 @@ Route:
 1. By §3.1, `N` is a Poisson random measure of intensity `ds ⊗ ν`, and
    `∫_{|r| ≤ 1} r² dν ≤ ∫ min(1, r²) dν < ∞`, so §§3.2–3.3 apply to `M`. Let
    `G^n = X − M^n − L`.
-2. *Continuity.* Pathwise, `M^n` jumps exactly at the jumps of `X` in `S_n`, with the same sizes,
-   and `L` at the jumps of size larger than `1`; so `G^n` has jumps of size at most `1/(n + 1)`.
+2. *Continuity.* On every path, `M^n` jumps exactly at the jumps of `X` in `S_n`, with the same
+   sizes, and `L` at the jumps of size larger than `1`; so `G^n` has jumps of size at most
+   `1/(n + 1)`.
    Almost surely `G^n → G` uniformly on every `[0, T₀]` (§3.2), so `|ΔG_s| = lim |ΔG^n_s| = 0`, and
    a càdlàg path without jumps is continuous.
 3. *Lévy.* As in §2.2, step 1, the increments of `G` are almost surely functions of the window
@@ -545,8 +550,9 @@ triplet `(b, σ², ν)` and jump measure `N`. Almost surely, for every `t`, `N([
 **Checks.**
 
 - `X` a Poisson process of rate `1`, triplet `(1, 0, δ_1)`: `b = 1 = ∫_{|x| ≤ 1} x δ_1(dx)`.
-- Negative control for the drift: `X_t = N_t + t`, `N` Poisson of rate `1`, has triplet
-  `(2, 0, δ_1)`, finitely many jumps, and `X_t ≠ N_t`; and `b = 2 ≠ 1`.
+- Negative control for the drift: `X_t = P_t + t`, `P` a Poisson process of rate `1`, has triplet
+  `(2, 0, δ_1)` and finitely many jumps on bounded intervals; its jump integral at time `t` is
+  `P_t`, and `X_t − P_t = t ≠ 0` for `t > 0`; and `b = 2 ≠ 1`.
 
 Route:
 
