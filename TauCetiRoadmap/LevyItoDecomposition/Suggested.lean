@@ -20,7 +20,7 @@ Poisson random measure `TauCeti.Probability.IsPoissonRandomMeasure`, Lebesgue me
 statable at the pins and is stated here.
 
 `jumpPointMeasure` is a verbatim copy of the definition of StableSupremumLadder §1.2, which owns
-it; here `Cadlag` is the pinned `TauCeti.Cadlag`. The copy is to be replaced by that declaration.
+it; here `Cadlag` is the pinned `TauCeti.Cadlag`.
 -/
 
 noncomputable section
@@ -34,8 +34,7 @@ namespace TauCetiRoadmap.LevyItoDecomposition
 /-! ## Layer 1: the jumps of a path -/
 
 /-- 1.1 The jumps of a path, `∑ δ_{(s, x s - x(s-))}` over the times `s` where `x` jumps: a
-verbatim copy of `jumpPointMeasure` of StableSupremumLadder §1.2, the owner, to be replaced by
-that declaration. -/
+verbatim copy of `jumpPointMeasure` of StableSupremumLadder §1.2, which owns it. -/
 def jumpPointMeasure (x : Cadlag ℝ) : Measure (ℝ≥0 × ℝ) :=
   Measure.sum fun s : {s : ℝ≥0 // Function.leftLim (fun u : ℝ≥0 ↦ x u) s ≠ x s} ↦
     Measure.dirac ((s : ℝ≥0), x s - Function.leftLim (fun u : ℝ≥0 ↦ x u) s)
@@ -54,10 +53,12 @@ theorem measurable_levyJumpMeasure (hm : ∀ t, Measurable (X t))
   sorry
 
 /-- 1.2 **Covariation along uniform grids.** For càdlàg `f` and `g` with `f` of bounded
-variation on `[s, t]`, the sums `∑_k Δ_k f Δ_k g` over the uniform grid of `n + 1` cells of
-`[s, t]` converge to the sum of `Δf(u) Δg(u)` over the jump times `u ∈ (s, t]`. -/
+variation on `[s, t]`, the products `Δf(u) Δg(u)` over `u ∈ (s, t]` are absolutely summable, and
+the sums `∑_k Δ_k f Δ_k g` over the uniform grid of `n + 1` cells of `[s, t]` converge to their
+sum. -/
 theorem tendsto_sum_mul_grid {f g : ℝ≥0 → ℝ} (hf : IsCadlag f) (hg : IsCadlag g) {s t : ℝ≥0}
     (hfv : BoundedVariationOn f (Icc s t)) :
+    Summable (fun u : Ioc s t ↦ |(f u - Function.leftLim f u) * (g u - Function.leftLim g u)|) ∧
     Tendsto (fun n : ℕ ↦ ∑ k ∈ Finset.range (n + 1),
         (f (s + ((k + 1 : ℝ≥0) / (n + 1)) * (t - s)) - f (s + ((k : ℝ≥0) / (n + 1)) * (t - s))) *
           (g (s + ((k + 1 : ℝ≥0) / (n + 1)) * (t - s)) -
@@ -107,10 +108,11 @@ def compensatedShellSum (N : Ω → Measure (ℝ≥0 × ℝ)) (ν : Measure ℝ)
     t * ∫ r in {r : ℝ | ((n : ℝ) + 1)⁻¹ < |r| ∧ |r| ≤ 1}, r ∂ν
 
 /-- 3.2 The compensated sum of the small marks, `∫_{(0,t] × {|r| ≤ 1}} r (N - Leb ⊗ ν)(ds, dr)`:
-the limit of `compensatedShellSum` as `n → ∞` (Mathlib's `limUnder`, a junk value where the
-sequence diverges). -/
+the limit of `compensatedShellSum` as `n → ∞` at the outcomes where it converges, and `0` at the
+others. -/
 def compensatedSmallJumps (N : Ω → Measure (ℝ≥0 × ℝ)) (ν : Measure ℝ) (t : ℝ≥0) (ω : Ω) : ℝ :=
-  limUnder atTop fun n : ℕ ↦ compensatedShellSum N ν n t ω
+  {ω' | ∃ c, Tendsto (fun n : ℕ ↦ compensatedShellSum N ν n t ω') atTop (𝓝 c)}.indicator
+    (fun ω' ↦ limUnder atTop fun n : ℕ ↦ compensatedShellSum N ν n t ω') ω
 
 variable {N : Ω → Measure (ℝ≥0 × ℝ)} {ν : Measure ℝ}
 
@@ -180,12 +182,15 @@ theorem isLevyProcess_drift_add_brownian_add_jumps {B : ℝ≥0 → Ω → ℝ}
 /-! ## Layer 5: paths of finite variation -/
 
 /-- 5.1 **Drift plus jumps.** If `σ² = 0` and `∫ min(1, |x|) dν < ∞`, then almost surely, for
-every `t`, `X_t = (b - ∫_{|x| ≤ 1} x dν) t + ∑_{s ≤ t} ΔX_s`. -/
+every `t`, the jump sizes up to time `t` are absolutely summable and
+`X_t = (b - ∫_{|x| ≤ 1} x dν) t + ∑_{s ≤ t} ΔX_s`. -/
 theorem ae_eq_drift_add_jumps (hX : IsLevyProcess X P) (hc : ∀ ω, IsCadlag fun t ↦ X t ω)
     (hT : HasLevyTriplet (P.map (X 1)) T) (hσ : T.gaussVar = 0)
     (hν : ∫⁻ x, ENNReal.ofReal (min 1 |x|) ∂T.levyMeasure < ∞) :
-    ∀ᵐ ω ∂P, ∀ t : ℝ≥0, X t ω = (T.drift - ∫ x in {x : ℝ | |x| ≤ 1}, x ∂T.levyMeasure) * t +
-      ∫ p in Ioc 0 t ×ˢ univ, p.2 ∂levyJumpMeasure X ω := by
+    ∀ᵐ ω ∂P, ∀ t : ℝ≥0,
+      Integrable (fun p : ℝ≥0 × ℝ ↦ p.2) ((levyJumpMeasure X ω).restrict (Ioc 0 t ×ˢ univ)) ∧
+      X t ω = (T.drift - ∫ x in {x : ℝ | |x| ≤ 1}, x ∂T.levyMeasure) * t +
+        ∫ p in Ioc 0 t ×ˢ univ, p.2 ∂levyJumpMeasure X ω := by
   sorry
 
 /-- 5.2 **Finite variation.** Almost surely every path has bounded variation on every `[0, t]`
