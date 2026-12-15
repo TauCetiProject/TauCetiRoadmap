@@ -22,7 +22,7 @@ Stated here, against the pinned Mathlib and Tau Ceti:
   quotients `Γ_K(p) ≃ₜ* Γ_{K'}(p)` is induced by conjugation with an isomorphism of algebraic
   closures carrying `K` onto `K'`, for every `p`, in both characteristics;
 * **the absolute form** (README 6.5; [Abrashkin 2000, Thm. A′] for `p ≠ 2`): the same for
-  `G_K ≃ₜ* G_{K'}`, for every `p`;
+  `G_K ≃ₜ* G_{K'}`, for every `p`; in characteristic `0` it is LocalAnabelianGeometry §6.4;
 * the class-two Campbell–Hausdorff law `x ∘ y = x + y + ½⁅x, y⁆` (README 0.3), with its
   associativity proved as a check on the definition;
 * `cd_p Γ_K(p) ≤ 1` for a field of characteristic `p` (README 1.1), from which Tau Ceti's pointed
@@ -119,8 +119,9 @@ theorem exists_ringEquiv_conj_of_filtered_absoluteGaloisGroupProP
 and local fields `K`, `K'` of residue characteristic `p`, every isomorphism
 `G : G_K ≃ₜ* G_{K'}` carrying `G_K(v)` onto `G_{K'}(v)` for every `v ≥ 0` is `τ ↦ e ∘ τ ∘ e⁻¹`
 for a ring isomorphism `e : K̄ ≃ K̄'` that restricts to a continuous isomorphism `K ≃ K'`.
-[Abrashkin 2000, Thm. A′, p. 139] proves it for `p ≠ 2`; the README deduces it from Theorem A
-and the uniqueness of README 5.5. The signature carries no hypothesis on the residue
+[Abrashkin 2000, Thm. A′, p. 139] proves it for `p ≠ 2`. In characteristic `0` it is
+LocalAnabelianGeometry §6.4, (2) ⇒ (4), which is cited; in characteristic `p` the README deduces
+it from Theorem A and the uniqueness of README 5.5. The signature carries no hypothesis on the residue
 characteristics: a filtered isomorphism forces them to be equal, since for `v > 0` the group
 `G_K(v)` is a nontrivial closed subgroup of wild inertia, hence a nontrivial pro-`p` group, so the
 wider statement adds only vacuous cases. -/
