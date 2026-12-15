@@ -114,6 +114,18 @@ formal-VA comparison and full Jacobi. For conformal data, retain the actual
 zero-mode identity T=ω_(0), VOA3, creation and all-state locality when deriving
 operator translation; the weakened nonconformal contract is not substituted.
 
+For the formal forgetful comparison, reuse the existing
+`TauCeti.FormalVertexAxioms.Hom` from `TauCeti/Algebra/Vertex/Hom.lean`.
+Prove that source complex-linear maps preserving the vacuum and every
+exponent coefficient are in bijection with these native Hom objects:
+`f(coeff_j(Y_A(a)) b)=coeff_j(Y_B(f(a))) f(b)` for all states a,b and all j∈ℤ,
+with native mode n corresponding to j=−n−1. Both inverse maps keep the
+same linear map; prove identity and composition compatibility as actual
+Hom equalities. Reuse `Hom.map_translation` to preserve the intrinsic
+translation operator. For the full conformal/graded comparison restrict
+the maps to those preserving the specified conformal vector and grading;
+a formal-VA Hom alone does not supply those additional properties.
+
 *Needs:* 0.1–0.2; AffineLieAlgebras' canonical all-state formal VA and
 translation contracts; exact linear/field/grade comparison.
 
