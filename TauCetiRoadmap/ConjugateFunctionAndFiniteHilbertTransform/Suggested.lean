@@ -9,8 +9,8 @@ import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.ExpIntegralE
 
 **This file is not the roadmap.** The roadmap is `README.md`; this file states the headlines of
 the roadmap that carry a Lean name, each with every conclusion the README attaches to it, with
-`sorry` proofs and the definitions needed to state them. It is not an exhaustive acceptance test:
-the other headlines of the README are targets of the same standing, stated in prose.
+`sorry` proofs and the definitions needed to state them. The other targets of the README are
+corollaries and comparisons, stated there in prose.
 
 The circle is `AddCircle (1 : ℝ)` with its Haar probability measure `AddCircle.haarAddCircle`, the
 measure of Mathlib's `AddCircle.fourierCoeff` and of Tau Ceti's Hardy space. The conjugate function
@@ -25,39 +25,36 @@ Hilbert transform of the restriction to `(-1, 1)`.
 The headline theorems are `hasCircleConjugateAt_of_holderOnWith`, `hasCircleConjugateAt_fourier`,
 `ae_hasCircleConjugateAt_of_integrable`, `ae_tendsto_circleConjugatePoisson`,
 `fourierCoeff_circleConjugate`, `tendsto_eLpNorm_circleConjugateTruncated_sub`,
-`eLpNorm_circleConjugate_le`, `hasHilbertTransformAt_indicator_Icc`, `hasHilbertTransformAt_sinc`,
-`tendsto_truncatedH_trig`, `hasHilbertTransformAt_exp_neg_mul_sq`,
-`hasHilbertTransformAt_rpow_neg_besselJ`,
+`eLpNorm_circleConjugate_le`, `exists_lt_eLpNorm_circleConjugate`,
+`circleConjugate_circleConjugate_ae_eq`, `tendsto_eLpNorm_fourierPartialSum_sub`,
+`hasHilbertTransformAt_indicator_Icc`, `hasHilbertTransformAt_sinc`, `tendsto_truncatedH_trig`,
+`hasHilbertTransformAt_exp_neg_mul_sq`, `hasHilbertTransformAt_rpow_neg_besselJ`,
 `hasHilbertTransformAt_struveH_zero`, `hasHilbertTransformAt_rpow_besselY`,
 `hasHilbertTransformAt_indicator_exp_neg`, `hasHilbertTransformAt_indicator_inv_one_add`,
 `finiteHilbertTransform_cos_ae_eq`, `hasHilbertTransformAt_chebyshevT_div_sqrt`,
 `hasHilbertTransformAt_sqrt_mul_chebyshevU`, `hasHilbertTransformAt_mul_legendre`,
 `memLp_airfoilSolution`, `finiteHilbertTransform_airfoilSolution`,
 `eq_airfoilSolution_of_finiteHilbertTransform_eq`,
-`integral_div_sqrt_eq_zero_of_finiteHilbertTransform_eq`, `airfoilSolution_ae_eq_kuttaSolution`
-and `tendsto_kuttaSolution_zero`; each has a `sorry` proof. The owned definitions
+`integral_div_sqrt_eq_zero_of_finiteHilbertTransform_eq`, `airfoilSolution_ae_eq_kuttaSolution` and
+`tendsto_kuttaSolution_zero`; each has a `sorry` proof. The owned definitions
 `circleConjugateTruncated`, `HasCircleConjugateAt`, `circleConjugate`,
-`circleConjugatePoissonKernel`, `finiteHilbertTransform`, `airfoilSolution` and `kuttaSolution`,
-and the local copies, are complete.
+`circleConjugatePoissonKernel`, `finiteHilbertTransform`, `airfoilSolution` and `kuttaSolution`, and
+the local copies, are complete.
 
-The fifteen prose headlines of the README, and why each is prose: the real trigonometric images
-`cos ↦ sin`, `sin ↦ -cos` on the circle (the characters theorem with linearity); the holomorphy of
-`P_r ∗ f + i Q_r ∗ f` on the disc (Tau Ceti's Herglotz transform of the push-forwards of the four
-positive parts of `f dm` to the unit circle); the sharpness of `A_p` on the circle
-(HilbertTransformAndLittlewoodPaleyTheory §§1.1 and 2.1 with HilbertTransformOnTheLine §3.1); the
-inversion `f̃̃ = -f + c₀(f)` on `Lᵖ` (the coefficients of `fourierCoeff_circleConjugate` and density
-with `eLpNorm_circleConjugate_le`); the `Lᵖ` convergence of Fourier partial sums
-(HilbertTransformAndLittlewoodPaleyTheory §2.2 with `eLpNorm_circleConjugate_le`); `H 1 = 0` in the
-doubly truncated sense (odd integrand); the rational pairs `(x + iα)⁻¹`, `b / (b² + x²)` and
+The twelve prose targets of the README, corollaries and comparisons, and what each follows from: the
+real trigonometric images `cos ↦ sin`, `sin ↦ -cos` on the circle (the characters theorem with
+linearity); the holomorphy of `P_r ∗ f + i Q_r ∗ f` on the disc (Tau Ceti's Herglotz transform of
+the push-forwards of the four positive parts of `f dm` to the unit circle); `H 1 = 0` in the doubly
+truncated sense (odd integrand); the rational pairs `(x + iα)⁻¹`, `b / (b² + x²)` and
 `x / (b² + x²)` (HilbertTransformOnTheLine §§1.2, 2.1, 4.2); the Kummer form of the Gaussian pair
 (`F (z) = z ₁F₁ (1; 3/2; -z²)`); a.e. existence and `Lᵖ` boundedness of the finite transform
 (HilbertTransformOnTheLine §§1.3, 3.1 applied to the restriction); `𝒯[1]` (the indicator pair at
 `[-1, 1]`); the moment rule `𝒯[y f]` (HilbertTransformOnTheLine §5.2 at `n = 1`);
 `(π/2) 𝒯[P_n] = 𝖰_n` with the cut values (the Neumann theorem at `p = 1` and
-SpecialFunctionsLegendre §§5.3, 7.2, 8.3); injectivity for `p ≥ 2` and its failure for `p < 2`
-(the Chebyshev relation at `n = 0` and `eq_airfoilSolution_of_finiteHilbertTransform_eq`); the
-uniqueness of the Kutta constant (`C / √(1 - x²)` is unbounded at `-1` for `C ≠ 0`, the rest tends
-to `0`); the mirror Kutta form (the reflection `x ↦ -x`). -/
+SpecialFunctionsLegendre §§5.3, 7.2, 8.3); injectivity for `p ≥ 2` and its failure for `p < 2` (the
+Chebyshev relation at `n = 0` and `eq_airfoilSolution_of_finiteHilbertTransform_eq`); the uniqueness
+of the Kutta constant (`C / √(1 - x²)` is unbounded at `-1` for `C ≠ 0`, the rest tends to `0`); the
+mirror Kutta form (the reflection `x ↦ -x`). -/
 
 noncomputable section
 
@@ -197,6 +194,32 @@ theorem eLpNorm_circleConjugate_le {p : ℝ≥0∞} (hp : 1 < p) (hp' : p ≠ �
     {f : AddCircle (1 : ℝ) → ℂ} (hf : MemLp f p AddCircle.haarAddCircle) :
     eLpNorm (circleConjugate f) p AddCircle.haarAddCircle ≤
       ENNReal.ofReal (pichoridesConstant p.toReal) * eLpNorm f p AddCircle.haarAddCircle := by
+  sorry
+
+/-- **Sharpness of Pichorides' constant on the circle** (README §1.3): no constant `C < A_p`
+bounds the conjugate function on real-valued `Lᵖ`. -/
+theorem exists_lt_eLpNorm_circleConjugate {p : ℝ≥0∞} (hp : 1 < p) (hp' : p ≠ ∞) {C : ℝ}
+    (hC : C < pichoridesConstant p.toReal) :
+    ∃ f : AddCircle (1 : ℝ) → ℝ, MemLp f p AddCircle.haarAddCircle ∧
+      ENNReal.ofReal C * eLpNorm f p AddCircle.haarAddCircle <
+        eLpNorm (circleConjugate f) p AddCircle.haarAddCircle := by
+  sorry
+
+/-- **Inversion** (README §1.3): `(f̃)~ = -f + c₀ (f)` almost everywhere, for `f ∈ Lᵖ`,
+`1 < p < ∞`. -/
+theorem circleConjugate_circleConjugate_ae_eq {p : ℝ≥0∞} (hp : 1 < p) (hp' : p ≠ ∞)
+    {f : AddCircle (1 : ℝ) → ℂ} (hf : MemLp f p AddCircle.haarAddCircle) :
+    circleConjugate (circleConjugate f) =ᵐ[AddCircle.haarAddCircle]
+      fun x => -f x + AddCircle.fourierCoeff f 0 := by
+  sorry
+
+/-- **Convergence of Fourier series in `Lᵖ`** (README §1.3): for `f ∈ Lᵖ`, `1 < p < ∞`, the
+symmetric partial sums `Σ_{|m| ≤ N} c_m (f) e_m` converge to `f` in `Lᵖ`. -/
+theorem tendsto_eLpNorm_fourierPartialSum_sub {p : ℝ≥0∞} (hp : 1 < p) (hp' : p ≠ ∞)
+    {f : AddCircle (1 : ℝ) → ℂ} (hf : MemLp f p AddCircle.haarAddCircle) :
+    Tendsto (fun N : ℕ => eLpNorm (fun x => ∑ m ∈ Finset.Icc (-(N : ℤ)) N,
+      AddCircle.fourierCoeff f m * AddCircle.fourier (T := 1) m x - f x) p
+        AddCircle.haarAddCircle) atTop (𝓝 0) := by
   sorry
 
 /-! ## Layer 2: Hilbert transform pairs on the line -/
@@ -405,7 +428,7 @@ theorem tendsto_kuttaSolution_zero {g : ℝ → ℝ} {K r : ℝ≥0} (hr : 0 < r
     Tendsto (kuttaSolution 0 g) (𝓝[>] (-1)) (𝓝 0) := by
   sorry
 
-/-! ## Supplier names cited in the README -/
+-- Library names cited in the README.
 
 #check @AddCircle.haarAddCircle
 #check @AddCircle.fourier

@@ -179,26 +179,29 @@ p. 94, in the angle `2πt`).
   periodic Hilbert transform of [HilbertTransformAndLittlewoodPaleyTheory][HTLP] §2.2 at the scalar
   field, which §2.1 there bounds by the line norm, agrees with the principal value on trigonometric
   polynomials; the truncations differ from the periodized line truncations by an operator with a
-  bounded kernel.
+  bounded kernel, and the line truncations converge in `Lᵖ` (HilbertTransformOnTheLine §1.3).
 - **Pichorides' bound on the circle** (`eLpNorm_circleConjugate_le`). For `f ∈ Lᵖ`,
   `1 < p < ∞`, `‖f̃‖_p ≤ A_p ‖f‖_p` with `A_p = pichoridesConstant p` (Pichorides 1972, who proves
   it on the circle; Grafakos, notes to Chapter 5, p. 416). Route: the norm of the periodic
   multiplier equals the line norm ([HilbertTransformAndLittlewoodPaleyTheory][HTLP] §2.1 at the
   scalar field), which is `A_p` (HilbertTransformOnTheLine, §3.1).
-- Target in prose: the constant `A_p` is sharp on the circle, already for real-valued `f`. Route:
+- **Sharpness of the constant** (`exists_lt_eLpNorm_circleConjugate`). For `1 < p < ∞` and every
+  `C < A_p` there is a real-valued `f ∈ Lᵖ` with `C ‖f‖_p < ‖f̃‖_p`. Route:
   §2.1 of [HilbertTransformAndLittlewoodPaleyTheory][HTLP] bounds the line norm by the circle norm
   on complex mean-zero trigonometric polynomials, and the line norm is `A_p`
   (HilbertTransformOnTheLine, §3.1); the passage to real-valued `f` is §1.1 there (a
   conjugate-symmetric scalar symbol has the same norm on real and on complex inputs), as in
   HilbertTransformOnTheLine §3.1 for the line.
-- Target in prose: the inversion `(f̃)~ = −f + c₀ (f)` on `Lᵖ`, `1 < p < ∞` (King (6.81)–(6.82),
-  pp. 302–303): the coefficients of the `L²` bullet, then density with Pichorides' bound.
-- Target in prose: the symmetric partial sums of the Fourier series of `f ∈ Lᵖ`, `1 < p < ∞`,
-  converge in `Lᵖ` (Grafakos, the closing statement of Theorem 4.1.7, p. 247): the equivalence of
+- **Inversion** (`circleConjugate_circleConjugate_ae_eq`). For `f ∈ Lᵖ`, `1 < p < ∞`,
+  `(f̃)~ = −f + c₀ (f)` almost everywhere (King (6.81)–(6.82), pp. 302–303). Route: the
+  coefficients of the `L²` bullet, then density with Pichorides' bound.
+- **Convergence of Fourier series in `Lᵖ`** (`tendsto_eLpNorm_fourierPartialSum_sub`). For
+  `f ∈ Lᵖ`, `1 < p < ∞`, the symmetric partial sums `Σ_{|m| ≤ N} c_m (f) e_m` converge to `f` in
+  `Lᵖ` (Grafakos, the closing statement of Theorem 4.1.7, p. 247). Route: the equivalence of
   [HilbertTransformAndLittlewoodPaleyTheory][HTLP] §2.2 with the bound above.
 
-*Needs:* 1.1–1.2; Tau Ceti `Fourier/Hardy/Basic`; [HTLP] §§2.1–2.2; HilbertTransformOnTheLine,
-§3.1.
+*Needs:* 1.1–1.2; Tau Ceti `Fourier/Hardy/Basic`; [HTLP] §§1.1, 2.1–2.2;
+HilbertTransformOnTheLine §§1.3, 3.1.
 
 **Checks.**
 
@@ -210,6 +213,8 @@ p. 94, in the angle `2πt`).
   same value, as duality requires.
 - *Negative control (mean).* `f = 1` has `f̃ = 0`, so `(f̃)~ = 0 = −f + c₀ (f)`, while `−f = −1`:
   the inversion needs the mean term `c₀ (f)`.
+- *Negative control (one-sided sums).* `f = cos (2πt)` has `c_{±1} (f) = 1/2`; the one-sided sum
+  over `0 ≤ m ≤ N` is `e_1/2` for every `N ≥ 1`, which is not `f`, while the symmetric sum is `f`.
 
 ## Layer 2: Hilbert transform pairs on the line
 
@@ -504,7 +509,8 @@ headlines above.
   conjugate Poisson kernel and its pair (§2.1), Pichorides' constant with the bound and its
   sharpness on the line (§3.1), skew-symmetry and inversion (§3.2), the eigenfunctions (§4.2), the
   moment formula (§5.2) and Tricomi's identity (§5.3).
-- [HilbertTransformAndLittlewoodPaleyTheory][HTLP]: the doubly truncated kernel and its limit
+- [HilbertTransformAndLittlewoodPaleyTheory][HTLP]: the equality of the real and complex norms of
+  a conjugate-symmetric scalar symbol (§1.1); the doubly truncated kernel and its limit
   (§1.2, copied); transference between line and torus multipliers (§2.1); the periodic Hilbert
   transform as a multiplier, its square `−I + P₀`, and the equivalence of its boundedness with the
   convergence of Fourier partial sums (§2.2).
@@ -550,7 +556,7 @@ headlines above.
   `Complex.struveH` (2.2).
 - `SpecialFunctions/IncompleteGamma/ExpIntegralE`: `Complex.expIntegralE` (2.2).
 
-### From HilbertTransformOnTheLine
+### From [HilbertTransformOnTheLine](../HilbertTransformOnTheLine/README.md)
 
 - §1.1: the definitions copied here; existence of the principal value at Hölder points, as the
   odd-difference integral.
@@ -566,6 +572,8 @@ headlines above.
 
 ### From [HilbertTransformAndLittlewoodPaleyTheory][HTLP]
 
+- §1.1: a conjugate-symmetric scalar symbol has the same multiplier norm on real and on complex
+  inputs (1.3).
 - §1.2: the definitions `truncatedH` and `truncationLimit`, copied.
 - §2.1: at the scalar field, the norm of the periodic Hilbert multiplier on `Lᵖ (𝕋)` equals the
   norm of the Hilbert transform on `Lᵖ (ℝ)`.
