@@ -25,9 +25,10 @@ the drift integral of a continuous path is a genuine Lebesgue integral and not t
 nonintegrable function. Time-dependent coefficients are functions `ℝ → ℝ → ℝ` evaluated at `(t :
 ℝ)`, so that time derivatives are ordinary derivatives.
 
-Local copies. `nnvolume`, `timeMeasure`, `IsItoIntegral`, `IsFilteredBrownian` and `IsBrownianVector` are verbatim copies of
-the definitions of the same short names in the StochasticCalculus roadmap's `Suggested.lean`
-(Conventions, §§1.3, 3.2 and 6.4); each docstring names its section.
+Local copies. `nnvolume`, `timeMeasure`, `IsItoIntegral`, `IsFilteredBrownian` and
+`IsBrownianVector` are verbatim copies of the definitions of the same short names in the
+StochasticCalculus roadmap's `Suggested.lean` (Conventions, §§1.3, 3.2 and 6.4); each docstring
+names its section.
 -/
 
 @[expose] public section
@@ -61,15 +62,16 @@ def IsFilteredBrownian (F : Filtration ℝ≥0 mΩ)
     ∀ s t, s ≤ t → Indep (MeasurableSpace.comap (fun ω => B t ω - B s ω)
       (borel ℝ)) (F s) P
 
-/-- Local copy of StochasticCalculus §3.2: `I` is an Itô integral of `H` against `B`: its paths are almost surely continuous and, for
-every time `t`, some grid processes approximate `H` on `(0, t]` in the sense that
-`∫_(0,t] |Kₖ − H|² ds → 0` in probability, while their elementary integrals at `t` converge
-in probability to `I t`. A grid process holds the bounded `F (s k i)`-measurable height `ξ k i`
-on `(s k i, s k (i+1)]`, `i < n k`: it is the simple process `SimpleProcess.ofGridSeq` of
-GeneralTheoryOfProcesses §1.12, whose process and elementary integral are Tau Ceti's
-`Finance.simpleHolding` and `Finance.simpleGains`. The integrand is strongly predictable, so
-its time sections and the square errors are measurable. A non-integrable square error has
-infinite lower Lebesgue integral rather than the Bochner junk value zero. -/
+/-- Local copy of StochasticCalculus §3.2: `I` is an Itô integral of `H` against `B`: its paths are
+almost surely continuous and, for every time `t`, some grid processes approximate `H` on
+`(0, t]` in the sense that `∫_(0,t] |Kₖ − H|² ds → 0` in probability, while their elementary
+integrals at `t` converge in probability to `I t`. A grid process holds the bounded
+`F (s k i)`-measurable height `ξ k i` on `(s k i, s k (i+1)]`, `i < n k`: it is the simple
+process `SimpleProcess.ofGridSeq` of GeneralTheoryOfProcesses §1.12, whose process and
+elementary integral are Tau Ceti's `Finance.simpleHolding` and `Finance.simpleGains`. The
+integrand is strongly predictable, so its time sections and the square errors are measurable. A
+non-integrable square error has infinite lower Lebesgue integral rather than the Bochner junk
+value zero. -/
 def IsItoIntegral (F : Filtration ℝ≥0 mΩ) (P : Measure Ω)
     (B H I : ℝ≥0 → Ω → ℝ) : Prop :=
   IsStronglyPredictable F H ∧

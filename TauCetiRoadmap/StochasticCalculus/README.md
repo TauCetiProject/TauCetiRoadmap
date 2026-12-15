@@ -67,8 +67,9 @@ SDE with progressive coefficients and Gaussian exponential expectations.
 
 The eleven layers, described in the guide that follows, take these topics in order. Layer 6 also
 studies Brownian paths, including the strong Markov property, the law of the iterated logarithm
-and local time. Suggested.lean states the headline theorems in Lean, with proofs left open;
-vector SDEs cannot be stated there and are specified in the layers.
+and local time. Suggested.lean states the headline theorems in Lean, with proofs left open; the
+semimartingale Itô formula on open domains, the identification of §3.4 and vector SDEs cannot be
+stated there and are specified in the layers.
 
 ## How to read the build
 
@@ -554,7 +555,7 @@ Formalize the two-outcome
    Prove its nonpredictability from the F_(1−)-measurability of the time-1 section of
    every predictable set and A∉F_(1−) modulo null sets.
 
-*Needs:* GeneralTheoryOfProcesses §1.3, §1.5, §§1.8–1.9.
+*Needs:* GeneralTheoryOfProcesses §1.2, §1.3, §1.5, §§1.8–1.9.
 
 ### 0.6 homogeneous Poisson counting process
 
@@ -930,7 +931,7 @@ case `ι = ℝ≥0` of Tau Ceti's general-index martingale theory and of General
 For time `ℝ≥0` prove in addition the following. A real right-continuous submartingale with
 `sup_t E[X_t⁺]<∞` converges almost surely, and a right-continuous martingale bounded in Lᵖ, p>1,
 converges almost surely and in Lᵖ; apply the upcrossing inequality along countable dense sets.
-A local martingale (GeneralTheoryOfProcesses §2.6) of class DL is a martingale: along a
+A strongly adapted local martingale (GeneralTheoryOfProcesses §2.6) of class DL is a martingale: along a
 localizing sequence τ_n, the stages `1_{τ_n>0}M_(t∧τ_n)` converge to M_t almost surely and are
 uniformly integrable, so the martingale identities pass to the limit.
 Prove the Scheffé converse for real variables: if every ξ_n and ξ is integrable, `ξ_n→ξ` almost surely and `E|ξ_n|→E|ξ|`, then `ξ_n→ξ` in L¹ and the family is uniformly integrable. The integrability of every term includes the finitely many initial terms, not only the eventual tail.
@@ -977,7 +978,7 @@ upcrossings and `UniformIntegrable`; Tau Ceti
   are uniformly integrable.
 - The inverse radial process `1/‖x+W_t‖` of three-dimensional Brownian motion W, x≠0, is a
   local martingale bounded in L² that is not a martingale (S9.4a), so it is not of class DL,
-  since a local martingale of class DL is a martingale; L² boundedness of the fixed-time values
+  since a strongly adapted local martingale of class DL is a martingale; L² boundedness of the fixed-time values
   does not give class DL.
 
 ### 2.3 optional sampling
@@ -1221,8 +1222,9 @@ and S2.1 makes `N_t−αt` a martingale.
 On a usual basis prove the continuous-filtration characterization: every stopping
 time is predictable up to the stated a.s. qualification iff every real càdlàg
 local martingale has a continuous indistinguishable version. The jump interfaces are those of
-GeneralTheoryOfProcesses at time `ℝ≥0`: the jumps of a càdlàg adapted process are exhausted by
-stopping times with disjoint graphs, each predictable or totally inaccessible
+GeneralTheoryOfProcesses at time `ℝ≥0`: the jump set of a càdlàg adapted process is the disjoint
+union of the graphs of countably many stopping times, each accessible or totally inaccessible, and
+is covered by the graphs of countably many predictable times and totally inaccessible times
 (GeneralTheoryOfProcesses §§1.10–1.11); compensators exist for processes of locally integrable
 variation (GeneralTheoryOfProcesses §4.6) and have the jumps of GeneralTheoryOfProcesses §4.8; and
 the jump of a local martingale at a predictable time τ has conditional mean 0 given `F_(τ−)`, so
@@ -1315,7 +1317,8 @@ Construct the Brownian integral directly on an arbitrary
    `∫_(0,t] |Kₙ−H|² ds → 0` in probability, the energy being a lower Lebesgue integral, while
    their elementary integrals `(Kₙ ● B)_t` converge in probability to `I_t`. Approximation by
    arbitrary real simple processes gives the same predicate (SemimartingaleIntegration §1.1,
-   target 8, restates Tau Ceti's `isItoIntegral_iff_exists_elementaryIntegrand_approx` for simple
+   target 8, restates Tau Ceti's
+   `TauCeti.Probability.isItoIntegral_iff_exists_elementaryIntegrand_approx` for simple
    processes).
    - For a filtered Brownian B and H locally Brownian-integrable, prove
      `exists_isItoIntegral`: some strongly progressive I with `IsItoIntegral F P B H I` is a
@@ -1350,7 +1353,7 @@ Construct the Brownian integral directly on an arbitrary
    indistinguishable raw version. For S9 equations, use the predictable representative of
    σ(t,X_t), retaining the declared Borel coefficient hypotheses and original initial data.
 
-*Needs:* §0.2, Layer 1; GeneralTheoryOfProcesses §1.12; SemimartingaleIntegration §1.2;
+*Needs:* §0.2, Layer 1; GeneralTheoryOfProcesses §1.12; SemimartingaleIntegration §1.1, §1.2;
 Mathlib `MeasureTheory.Lp`, `MeasureTheory.condExp`; Tau Ceti
 `TauCeti.Probability.Finance.SimpleStrategy.Basic`.
 

@@ -25,7 +25,7 @@ Definitions have real bodies, with `sorry` only in their proof fields; theorems 
 theorems; the norm of `ℳ²` (§2.1) is an instance, so there it is the instance argument
 `[Fact (TauCeti.HasRNP E)]`, provided in Hilbert spaces by `fact_hasRNP_of_innerProductSpace`.
 The `Approximable 𝓕 P` hypotheses of the brownian-motion statements are dropped, as in
-GeneralTheoryOfProcesses: on an index of the conventions they hold by an instance.
+GeneralTheoryOfProcesses: on an index of the conventions they hold by a theorem of its §0.1.
 
 **Existing Lean code.** Almost all of this roadmap is formalized in brownian-motion
 (https://github.com/RemyDegenne/brownian-motion), commit `3d15729500be9c7306cd6afa050b24e05d0d98f5`,
@@ -271,6 +271,7 @@ variable {ι Ω E : Type*} [LinearOrder ι] [TopologicalSpace ι] [NormedAddComm
 def IsAESquareIntegrable (X : ι → Ω → E) (𝓕 : Filtration ι mΩ) (P : Measure Ω) : Prop :=
   ∃ Y : ι → Ω → E, IsSquareIntegrable Y 𝓕 P ∧ X ≡ᵐ[P] Y
 
+/-- Helper statement for the definitions next to it, not a target of the README. -/
 theorem IsSquareIntegrable.isAESquareIntegrable {X : ι → Ω → E}
     (hX : IsSquareIntegrable X 𝓕 P) : IsAESquareIntegrable X 𝓕 P :=
   ⟨X, hX, .rfl⟩
@@ -1066,7 +1067,7 @@ end ControlProcesses
 section ControlMeasure
 
 variable {ι Ω : Type*} [ConditionallyCompleteLinearOrderBot ι] [TopologicalSpace ι]
-  [MeasurableSpace ι] {mΩ : MeasurableSpace Ω}
+  [OrderTopology ι] [PolishSpace ι] [MeasurableSpace ι] [BorelSpace ι] {mΩ : MeasurableSpace Ω}
 
 /-- The measure `ν_τ(S) = E[A_{τ-} ∫_{(⊥, τ)} 1_S dA]` on `ι × Ω`: the Doléans measure
 `(P ⊗ dA).map Prod.swap` of `A` with density `A_{τ-} 1_{(⊥, τ)}`. -/
@@ -1865,6 +1866,7 @@ itself if there is none. -/
 noncomputable def gridNext (G : Finset ι) (s : ι) : ι :=
   if h : {u ∈ G | s < u}.Nonempty then {u ∈ G | s < u}.min' h else s
 
+/-- Helper statement for the definitions next to it, not a target of the README. -/
 theorem le_gridNext {G : Finset ι} {s : ι} : s ≤ gridNext G s := sorry
 
 /-- **Telescoping along a finite grid.** -/
@@ -1989,6 +1991,7 @@ theorem stronglyMeasurable_condIncrDir {s : ι} :
 
 theorem norm_condIncrDir_le {s : ι} (ω : Ω) : ‖condIncrDir Y 𝓕 P G s ω‖ ≤ 1 := sorry
 
+/-- Helper statement for the definitions next to it, not a target of the README. -/
 theorem norm_indicator_one_smul_le {Ω' F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {A : Set Ω'} {x : F} (hx : ‖x‖ ≤ 1) (ω : Ω') : ‖A.indicator (1 : Ω' → ℝ) ω • x‖ ≤ 1 := sorry
 

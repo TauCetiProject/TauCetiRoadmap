@@ -5,7 +5,7 @@ filtered probability space through random times and through σ-algebras on time 
 develops it on a general time set: a conditionally complete linear order with a least element,
 whose order topology is Polish. One statement then covers discrete time ℕ, continuous time
 [0, ∞), compact intervals and finite sets. On ℕ the theorems reduce to classical discrete-time
-facts, such as the Doob decomposition and the discrete compensator Σ E[ΔA_k | 𝓕_{k−1}], which
+facts, such as the Doob decomposition and the discrete compensator `Σ E[ΔA_k | 𝓕_{k−1}]`, which
 serve as checks. Paths are càdlàg. A left limit is the value at the predecessor whenever a time
 has one, and continuity is stated as the absence of jumps, which makes the same definitions
 correct on discrete and on continuous time.
@@ -38,8 +38,8 @@ predictable and optional projections, and compensators. Its headline theorems:
 - *Projections and martingales at predictable times.* Assume the usual conditions and a finite
   measure. Bounded measurable real processes have predictable and optional projections, unique up
   to indistinguishability. For a càdlàg martingale M and a time t, the predictable projection of
-  M 1_{[0, t]} is M₋ 1_{[0, t]}, where M₋ is the left-limit process. The jump of a càdlàg
-  martingale at a predictable time τ has conditional mean 0 given 𝓕_{τ−} when τ is bounded or the
+  `M 1_{[0, t]}` is `M₋ 1_{[0, t]}`, where `M₋` is the left-limit process. The jump of a càdlàg
+  martingale at a predictable time τ has conditional mean 0 given `𝓕_{τ−}` when τ is bounded or the
   supremum of the martingale is integrable, and a predictable càdlàg martingale has no jumps.
 - *Compensators.* Assume the usual conditions and a finite measure. Let A be an adapted process of
   locally integrable variation with values in a Banach space with the Radon–Nikodym property. It
@@ -47,7 +47,7 @@ predictable and optional projections, and compensators. Its headline theorems:
   initial time and A − A^p is a local martingale; A^p is unique up to indistinguishability. For
   real increasing A, the compensator is the dual predictable projection, characterized by
   E∫H dA = E∫H dA^p for all nonnegative predictable H. The jump of A^p at a predictable time τ is
-  E[ΔA_τ | 𝓕_{τ−}] when ΔA_τ is integrable, and A^p does not jump at totally inaccessible times.
+  `E[ΔA_τ | 𝓕_{τ−}]` when `ΔA_τ` is integrable, and A^p does not jump at totally inaccessible times.
 - *Local martingales.* Assume the usual conditions and a finite measure. For every ε > 0, a càdlàg
   adapted local martingale with values in a Banach space with the Radon–Nikodym property is N + A,
   where N is a locally square-integrable martingale with jumps at most ε and A is a local
@@ -79,7 +79,7 @@ Layer 0 fixes the time sets: countable dense sets and finite meshes, left limits
 the predecessor convention, and Stieltjes measures with atoms at the gaps of the order. It also
 restates foundational Tau Ceti material at the general index. Layer 1 treats random times and
 σ-algebras on time × Ω: stochastic intervals, the predictable and optional σ-algebras, the strict
-past 𝓕_{τ−}, predictable times and announcing sequences, analytic sets and capacities, the section
+past `𝓕_{τ−}`, predictable times and announcing sequences, analytic sets and capacities, the section
 theorems, accessible and totally inaccessible times, the exhaustion of jumps, and simple processes
 with their elementary integral. Layer 2 develops martingales on a general time set: optional
 sampling, martingales in spaces with the Radon–Nikodym property, uniform integrability,
@@ -126,10 +126,11 @@ martingales.
 - **Integrals start after ⊥.** Stieltjes integrals and elementary integrals run over `]⊥, t]`: they
   vanish at `⊥`, and the integrand at `⊥` plays no role. Doléans measures do not charge
   `{⊥} × Ω`.
-- **Names.** Definitions keep the names they have in the existing formalization cited in the
-  last-but-one section (`IsPredictableTime`, `IsAnnouncingSequence`, `compensator`,
-  `doleansMeasureOfMono`, …), in the namespaces `MeasureTheory` and `ProbabilityTheory`. Where
-  Mathlib or Tau Ceti already has a notion, its name is used.
+- **Names.** Definitions are named as in this roadmap (`IsPredictableTime`, `IsAnnouncingSequence`,
+  `compensator`, `doleansMeasureOfMono`, …), in the namespaces `MeasureTheory` and
+  `ProbabilityTheory`. Where Mathlib or Tau Ceti already has a notion, its name is used. The Lean
+  names in the target lists are proposed names; only the declarations of `Suggested.lean` and of
+  the pinned Mathlib and Tau Ceti exist.
 
 ## Layer 0: Time sets, paths and Stieltjes measures
 
@@ -1060,9 +1061,10 @@ on `ℝ≥0`.
    stopping time), `.le`, `.ne_top`, `.min`, `.max`, `.iSup`, `.piecewise` (pasting along an event
    of `𝓕 ⊥`), and the announcing sequences of constants (replacing
    `NNReal.isAnnouncingSequence_const`, `IsAnnouncingSequence.zero`, `IsAnnouncingSequence.top`).
-   `IsAnnouncingSequence.iSup_eq` (`sup σ n = τ`) and `IsAnnouncingSequence.isStoppingTime_limit`
-   (an announced time is a stopping time) are restated for a densely ordered index, where they
-   hold; both fail on ℕ.
+   On a densely ordered index, `IsAnnouncingSequence.iSup_eq` is restated as `sup_n σ n ω = τ ω`
+   wherever `τ ω ≠ ⊤` (it fails at `τ = ⊤` when the index has a last time: on `[0, 1]`, `σ n = 1`
+   announces `τ = ⊤`), and `IsAnnouncingSequence.isStoppingTime_limit` (an announced time is a
+   stopping time) is restated as it is. Both fail on ℕ.
 
 **Route.** Target 1: testing the definition on the path `1_{[v, ∞)}`, whose left value at `s > v`
 is `1`, shows that `v ≤ u n` eventually; conversely, if every `v < s` is eventually below `u n`, the
@@ -1932,9 +1934,7 @@ measure, so uniform integrability makes `(∫_s X_i)_i` Cauchy for every measura
 `ν(s)` form a vector measure (countable additivity from uniform integrability) of variation at most
 `sup_i E‖X_i‖`, absolutely continuous with respect to `P`; a density `Z` of `ν` (Radon–Nikodym
 property) closes `X`. On an index with a countable cofinal sequence, the case of a sequence is
-BanachValuedMartingales §4.3 and Tau Ceti's
-`TauCeti.MartingaleOnCover.exists_tendsto_eLpNorm_of_hasRNPWith_of_uniformIntegrable`, and the
-tower property gives the general case.
+BanachValuedMartingales §4.3, and the tower property gives the general case.
 
 Lévy's upward theorem for Banach-valued integrable functions, `E[g | 𝓕_n] → E[g | ⨆_n 𝓕_n]` in
 `L¹` (and in `Lᵖ`, `p < ∞`), is Tau Ceti's `MemLp.tendsto_eLpNorm_condExp` (BanachValuedMartingales
@@ -2581,43 +2581,43 @@ process `sup_{s ≤ t} ‖X_s‖` and its local integrability (Karatzas–Shreve
 
 1. *Comparison.* Let `X` be strongly progressive and `ι` have a countable cofinal sequence. Then
    `TauCeti.IsClassD X 𝓕 P` iff the values `X_τ` at all stopping times `τ` with `τ(ω) ≠ ⊤` for every
-   `ω` are uniformly integrable (`classD_of_uniformIntegrable_bounded_stoppingTime`). If `ι` has a
-   last time, class DL implies class D (`ClassDL.classD`). Class D implies uniform integrability of
-   `X` itself (`ClassD.uniformIntegrable'`). `X` is of class D (DL) iff `‖X‖` is
-   (`classD_iff_norm`, `classDL_iff_norm`), and both classes are closed under sums, differences and
-   negatives (`ClassD.add`, `ClassD.sub`, `ClassD.neg`).
+   `ω` are uniformly integrable (`isClassD_iff_uniformIntegrable_finite`). If `ι` has a
+   last time, class DL implies class D (`IsClassDL.isClassD`). Class D implies uniform integrability of
+   `X` itself (`IsClassD.uniformIntegrable'`). `X` is of class D (DL) iff `‖X‖` is
+   (`isClassD_iff_norm`, `isClassDL_iff_norm`), and both classes are closed under sums, differences and
+   negatives (`IsClassD.add`, `IsClassD.sub`, `IsClassD.neg`).
 2. *Criteria.* A strongly progressive martingale with values in a Banach space and almost surely
-   right-continuous paths is of class DL (`Martingale.classDL`); it is of class D iff it is uniformly
-   integrable (`Martingale.classD_iff_uniformIntegrable`), in particular when `X_t = E[ξ | 𝓕_t]` for
+   right-continuous paths is of class DL (`Martingale.isClassDL`); it is of class D iff it is uniformly
+   integrable (`Martingale.isClassD_iff_uniformIntegrable`), in particular when `X_t = E[ξ | 𝓕_t]` for
    an integrable `ξ`. A nonnegative submartingale with values in a Banach lattice and
-   right-continuous paths is of class DL (`Submartingale.classDL`), and of class D iff it is
-   uniformly integrable (`Submartingale.classD_iff_uniformIntegrable`,
+   right-continuous paths is of class DL (`Submartingale.isClassDL`), and of class D iff it is
+   uniformly integrable (`Submartingale.isClassD_iff_uniformIntegrable`,
    `Submartingale.uniformIntegrable_bounded_stoppingTime`). These replace Tau Ceti's
    `Martingale.isClassDL_of_ae_isRightContinuous` and `TauCeti.isClassD_of_ae_eq_condExp` (time
    `ℝ≥0`).
 3. *Stability.* Classes D and DL, jointly measurable processes, processes with strongly measurable
    supremum process, with integrable supremum and with locally integrable supremum are stable
-   (`isStable_classD`, `isStable_classDL`, `isStable_stronglyMeasurable_uncurry`,
+   (`isStable_isClassD`, `isStable_isClassDL`, `isStable_stronglyMeasurable_uncurry`,
    `isStable_hasStronglyMeasurableSupProcess`, `isStable_hasIntegrableSup`,
    `isStable_hasLocallyIntegrableSup`).
 4. *Supremum and class DL.* A strongly progressive process with integrable supremum is of class DL
-   (`Integrable.classDL`, `HasIntegrableSup.classDL`), and with locally integrable supremum it is
-   locally of class DL (`HasLocallyIntegrableSup.locally_classDL`). A process of class DL is locally
-   of class D (`ClassDL.locally_classD`), and on a right-continuous filtration the processes locally
-   of class DL are those locally of class D (`locally_classD_iff_locally_classDL`). Under the usual
+   (`Integrable.isClassDL`, `HasIntegrableSup.isClassDL`), and with locally integrable supremum it is
+   locally of class DL (`HasLocallyIntegrableSup.locally_isClassDL`). A process of class DL is locally
+   of class D (`IsClassDL.locally_isClassD`), and on a right-continuous filtration the processes locally
+   of class DL are those locally of class D (`locally_isClassD_iff_locally_isClassDL`). Under the usual
    conditions, with `ι` Polish and `P` finite, a strongly progressive process with càdlàg paths whose
    values at bounded stopping times are integrable has locally integrable supremum
    (`hasLocallyIntegrableSup_of_integrable_stoppedValue`), so a càdlàg process of class DL has one
-   (`ClassDL.hasLocallyIntegrableSup`), and for locally strongly progressive, locally càdlàg
+   (`IsClassDL.hasLocallyIntegrableSup`), and for locally strongly progressive, locally càdlàg
    processes: locally class DL ⇔ locally class D ⇔ locally integrable supremum
-   (`hasLocallyIntegrableSup_of_locally_classDL`, `locally_classDL_iff_hasLocallyIntegrableSup`,
-   `locally_classD_iff_hasLocallyIntegrableSup`).
+   (`hasLocallyIntegrableSup_of_locally_isClassDL`, `locally_isClassDL_iff_hasLocallyIntegrableSup`,
+   `locally_isClassD_iff_hasLocallyIntegrableSup`).
 5. *The supremum process.* Under the usual conditions (`ι` Polish, `P` finite), every strongly
    progressive process has a strongly measurable supremum process
    (`IsStronglyProgressive.hasStronglyMeasurableSupProcess`), and `ω ↦ sup_t ‖X_t(ω)‖` is measurable
    for an adapted process with right-continuous paths (`measurable_iSup_enorm`). An adapted process
    with right-continuous paths and `E[sup_t ‖X_t‖] < ∞` has integrable supremum and is of class D
-   (`hasIntegrableSup_of_lintegral_iSup_lt_top`, `classD_of_lintegral_iSup_lt_top`). A jointly
+   (`hasIntegrableSup_of_lintegral_iSup_lt_top`, `isClassD_of_lintegral_iSup_lt_top`). A jointly
    measurable nonnegative real process with nondecreasing paths and integrable values has integrable
    supremum (`hasIntegrableSup_of_monotone`). Integrable suprema and locally integrable suprema of
    adapted right-continuous processes are closed under sums, scalar multiples and differences, and
@@ -2630,12 +2630,12 @@ process `sup_{s ≤ t} ‖X_s‖` and its local integrability (Karatzas–Shreve
    submartingale with càdlàg paths has locally integrable supremum
    (`Submartingale.hasLocallyIntegrableSup`); a real local submartingale has locally integrable
    supremum and is locally of class D (`IsLocalSubmartingale.hasLocallyIntegrableSup`,
-   `IsLocalSubmartingale.locally_classD_real`); a nonnegative submartingale with values in a Banach
+   `IsLocalSubmartingale.locally_isClassD_real`); a nonnegative submartingale with values in a Banach
    lattice and right-continuous paths, and a nonnegative local submartingale, are locally of class D
-   (`Submartingale.locally_classD`, `IsLocalSubmartingale.locally_classD`).
+   (`Submartingale.locally_isClassD`, `IsLocalSubmartingale.locally_isClassD`).
 7. *Bound on the increasing part.* If `X = M + A` with `X` a real process of class D, `M` a
    martingale and `A` with nondecreasing paths and `A_⊥ = 0`, then `E[sup_t |A_t|] < ∞`
-   (`lintegral_iSup_lt_top_of_classD`).
+   (`lintegral_iSup_lt_top_of_isClassD`).
 8. *Bounded jumps and local martingales.* Under the usual conditions, with `ι` Polish, `P` finite
    and values in a Banach space: an adapted process with càdlàg paths whose jumps (§0.2) are almost
    surely bounded by a constant has locally integrable supremum
@@ -2717,7 +2717,8 @@ integrable sequences used by Doob–Meyer (Komlós 1967; Beiglböck–Schacherma
 3. *Truncated `L²` Komlós lemma.* Let `P` be finite, `E` a real Hilbert space and `f_n : Ω → E` a.e.
    strongly measurable. There are forward convex weights `η_n` such that for every `i ∈ ℕ` the
    combinations `Σ_m η_n(m) f_m 1_{‖f_m‖ ≤ i}` converge in `L²(P; E)` (`komlos_convergence_L2`).
-4. *Komlós lemma in `L¹`.* Let `P` be finite, `E` a real Hilbert space and `(f_n)` uniformly integrable
+4. *Komlós lemma in `L¹`* (Beiglböck–Schachermayer–Veliyev 2012, Lemma 2.1). Let `P` be finite,
+   `E` a real Hilbert space and `(f_n)` uniformly integrable
    in `L¹(P; E)`. There are `g_n ∈ conv{f_n, f_{n+1}, …}` and `g ∈ L¹(P; E)` with `g_n → g` in `L¹`
    (`komlos_L1`).
 
@@ -2764,7 +2765,8 @@ closed intervals of `ℝ` and finite orders.
 2. *Uniform integrability.* If `S` is a submartingale of class D, the terminal values `A^n_⊤` and
    `M^n_⊤` are uniformly integrable in `n` (Tau Ceti `IsClassDL.uniformIntegrable_predictablePart`,
    `uniformIntegrable_martingaleSeqTop`).
-3. **Doob–Meyer decomposition** (`ClassD.doob_meyer`; Beiglböck–Schachermayer–Veliyev 2012;
+3. **Doob–Meyer decomposition** (`IsClassD.doob_meyer`; Beiglböck–Schachermayer–Veliyev 2012,
+   Theorem 1.1;
    He–Wang–Yan, Chapter V). Let `S` be a real submartingale of class D (`TauCeti.IsClassD S 𝓕 P`)
    with càdlàg paths (for every `ω`). There are processes `M` and `A` with `S = M + A` (for every `t`
    and `ω`), `M` a martingale with càdlàg paths, `A` strongly predictable with càdlàg nondecreasing
@@ -2929,8 +2931,8 @@ satisfies the usual conditions.
 1. *Increments.* For a real submartingale `S` of class DL with càdlàg paths and `a ≤ b`, the
    increment `S_{t ∧ b} − S_{t ∧ a}` equals `N_t + B_t` for every `t`, with `N` a martingale with
    càdlàg paths and `B` predictable with càdlàg nondecreasing paths, `B_t = 0` for `t ≤ a`
-   (`ClassDL.exists_doob_meyer_increment`).
-2. **Doob–Meyer decomposition, class DL** (`ClassDL.doob_meyer`). A real submartingale of class DL
+   (`IsClassDL.exists_doob_meyer_increment`).
+2. **Doob–Meyer decomposition, class DL** (`IsClassDL.doob_meyer`). A real submartingale of class DL
    (`TauCeti.IsClassDL S 𝓕 P`) with càdlàg paths is `S = M + A` (every `t`, `ω`) with `M` a
    martingale with càdlàg paths, `A` strongly predictable with càdlàg nondecreasing paths, and
    `A_⊥ = 0`.
@@ -3768,9 +3770,9 @@ Doléans measures, which do not charge `{⊥} × Ω`; the value `A_⊥` is part 
 - *Compensator of `A`* (`IsPredictableCompensator A C 𝓕 P`, a structure). For
   `A, C : ι → Ω → F`, `F` a normed space, `ι` conditionally complete with `⊥` and its order
   topology: `C` is predictable, has finite variation and locally integrable variation, `C_⊥ = 0`
-  (for every `ω`), and `A − C` is a local martingale (§2.6). The existing formalization calls it
-  `IsCompensator`; that name is taken by the compensators of marked point processes
-  (PointProcessLikelihood §3.2), random measures rather than processes.
+  (for every `ω`), and `A − C` is a local martingale (§2.6). The name `IsCompensator` is
+  PointProcessLikelihood's, for the compensators of marked point processes, which are random
+  measures rather than processes.
 - *The compensator* (`compensator A 𝓕 P`). A process chosen among the `C` with
   `IsPredictableCompensator A C 𝓕 P` if there is one, and `0` otherwise.
 
@@ -4399,11 +4401,14 @@ roadmap differs from the code (a name, a hypothesis, the place of a lemma), foll
   Mathematics 2, 1982.
 - J. Jacod and A. N. Shiryaev, *Limit Theorems for Stochastic Processes*, second edition,
   Springer, 2003.
-- P. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer, 2005.
 - M. Beiglböck, W. Schachermayer and B. Veliyev, A short proof of the Doob–Meyer theorem,
   *Stochastic Processes and their Applications* 122, 2012.
 - J. Komlós, A generalization of a problem of Steinhaus, *Acta Mathematica Academiae Scientiarum
   Hungaricae* 18, 1967.
+- I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+  Springer, 1991.
+- K. Bichteler, *Stochastic Integration with Jumps*, Encyclopedia of Mathematics and its
+  Applications 89, Cambridge University Press, 2002.
 - K. M. Rao, Quasi-martingales, *Mathematica Scandinavica* 24, 1969.
 - J. Diestel and J. J. Uhl, *Vector Measures*, Mathematical Surveys 15, American Mathematical
   Society, 1977.

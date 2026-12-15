@@ -20,8 +20,10 @@ DDS; Novikov and Girsanov; Cameron–Martin equivalence and singularity; strong 
 pathwise uniqueness, and weak existence and uniqueness in law for a bounded drift with unit
 diffusion; and the scalar Feynman–Kac representation.
 
-Not statable at the pins: the general semimartingale Itô and Stratonovich formulas (no
-constructed semimartingale integral or covariation operator); Hilbert–Schmidt vector
+Not statable at the pins: the semimartingale Itô formula on open domains and the
+Stratonovich formulas of §§5.1 and 5.3, and the identification of the Brownian Itô integral with
+the semimartingale integral of §3.4 (the semimartingale integral and covariations are built by the
+roadmap SemimartingaleIntegration and are not at the pins); Hilbert–Schmidt vector
 integration and the finite-dimensional vector SDE, weak-solution, maximal-solution and flow
 statements (no vector integral, maximal-solution or flow carrier); harmonic Hardy boundary representation
 (no Hardy-space or boundary-trace carrier); the general diffusion generator, martingale
@@ -45,10 +47,6 @@ section Headlines
 variable {Ω : Type*} [mΩ : MeasurableSpace Ω]
 
 /-! ## Layer 0: Process spaces, usual filtrations and stopping -/
-
-/-- Equality on one common full-measure set, stronger than equality of versions. -/
-def Indistinguishable (P : Measure Ω) (X Y : ℝ≥0 → Ω → ℝ) : Prop :=
-  ∀ᵐ ω ∂P, ∀ t, X t ω = Y t ω
 
 /-- Brownian relative to a specified filtration, not merely Brownian marginal laws. -/
 def IsFilteredBrownian (F : Filtration ℝ≥0 mΩ)

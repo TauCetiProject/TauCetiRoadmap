@@ -10,12 +10,12 @@ variation. The integrand V is a predictable process with values in a normed spac
 X by a continuous bilinear map B from E × F to a Hilbert space G. Real integrands, vector
 integrands with the inner product, and operator-valued integrands (E = L(F, G)) are all special
 cases of one construction. On ℕ, every predictable process is integrable against every adapted
-process, and the integral is the discrete martingale transform Σ B(V_k, X_k − X_{k−1}).
+process, and the integral is the discrete martingale transform `Σ B(V_k, X_k − X_{k−1})`.
 
 Headline theorems:
 
 - *The integral.* A predictable V belongs to L(X) when the integrals of its truncations
-  V 1_{‖V‖ ≤ n} converge, in Émery's topology of semimartingales, to a semimartingale. The limit
+  `V 1_{‖V‖ ≤ n}` converge, in Émery's topology of semimartingales, to a semimartingale. The limit
   ∫ B(V, dX) is then a semimartingale vanishing at the initial time. It extends the elementary
   integral and is linear in V and in X. It commutes with stopping, has jumps B(V, ΔX), and is
   associative. It satisfies dominated convergence for real integrands dominated by an element of
@@ -61,8 +61,8 @@ Headline theorems:
   in the form
   [∫ V dX, ∫ W dY] = ∫ VW d[X, Y].
 - *Itô's formula.* For every f : F → ℝ of class C², almost surely and for all t at once,
-  f(X_t) = f(X_⊥) + ∫ Df(X₋) dX + ½∫⟨D²f(X₋), d[[X]]⟩
-  + Σ_{s ≤ t} (f(X_s) − f(X_{s−}) − Df(X_{s−})ΔX_s − ½D²f(X_{s−})(ΔX_s, ΔX_s)).
+  `f(X_t) = f(X_⊥) + ∫ Df(X₋) dX + ½∫⟨D²f(X₋), d[[X]]⟩`
+  `+ Σ_{s ≤ t} (f(X_s) − f(X_{s−}) − Df(X_{s−})ΔX_s − ½D²f(X_{s−})(ΔX_s, ΔX_s))`.
   In particular f(X) is a semimartingale. The real and finite-dimensional formulas are special
   cases. On ℕ the formula is a telescoping identity.
 
@@ -82,9 +82,8 @@ martingales. The Radon–Nikodym property comes from [BochnerSpaces](../BochnerS
 through that roadmap. This roadmap feeds [StochasticCalculus](../StochasticCalculus/README.md):
 its integral against real càdlàg martingales, its brackets and its semimartingale Itô rules are
 the time-[0, ∞) case of the sections here, and its Brownian Itô integral is identified with the
-integral of this roadmap. [LevyProcesses](../LevyProcesses/README.md) and
-[FinancialMathematics](../FinancialMathematics/README.md) use semimartingales and their
-integrals.
+integral of this roadmap. [FinancialMathematics](../FinancialMathematics/README.md) reaches
+this roadmap through StochasticCalculus.
 
 Layer 1 proves that the elementary integral is a martingale transform and that simple processes
 are dense among the predictable processes in L²(ν), for every finite measure ν on time × Ω.
@@ -131,7 +130,9 @@ addition:
 - **Notation.** `V ●[B] X` is the elementary integral (GeneralTheoryOfProcesses §1.12).
   `V ●[B; 𝓕, P] X` is the integral on `L(X)` (`semimartIntegral`, §5.3), and `V ●[𝓕, P] X` its
   case of real integrands. `⟨M⟩` is the predictable quadratic variation, `[X]` the quadratic
-  variation and `[[X]]` the tensor quadratic variation.
+  variation and `[[X]]` the tensor quadratic variation. The Lean names in the target lists
+  are proposed names; only the declarations of the two `Suggested.lean` files and of the pinned
+  Mathlib and Tau Ceti exist.
 
 ## Layer 1: Martingale transforms and density
 
@@ -468,11 +469,11 @@ conventions, `P` finite, usual conditions.
    `⟨L ∘ X⟩ = ⟨X⟩` for a linear isometry `L` (`predQuadVariation_linearIsometry_comp`); stopping:
    `⟨1_{τ > ⊥} X^τ⟩ = 1_{τ > ⊥} ⟨X⟩^τ` (`predQuadVariation_stopIndicator`) and, for adapted `X`,
    `⟨X^τ⟩ = ⟨X⟩^τ` (`predQuadVariation_stoppedProcess`), all up to indistinguishability.
-4. **The `ℳ²` case** (`E` Banach): for `X ∈ ℳ²`, `‖X‖²` is of class D (`classD_sq_norm`,
-   `classD_pow_two` for real `X`); there is a martingale `N` with `‖X‖² = N + ⟨X⟩`
+4. **The `ℳ²` case** (`E` Banach): for `X ∈ ℳ²`, `‖X‖²` is of class D (`isClassD_sq_norm`,
+   `isClassD_pow_two` for real `X`); there is a martingale `N` with `‖X‖² = N + ⟨X⟩`
    (`exists_martingale_sq_norm_eq_add_predQuadVariation`); `‖X‖² − ⟨X⟩` is a uniformly integrable
    martingale of class D (`martingale_sq_norm_sub_predQuadVariation`,
-   `uniformIntegrable_sq_norm_sub_predQuadVariation`, `classD_sq_norm_sub_predQuadVariation`);
+   `uniformIntegrable_sq_norm_sub_predQuadVariation`, `isClassD_sq_norm_sub_predQuadVariation`);
    `⟨X⟩_t` is integrable, `E[1_A(⟨X⟩_t − ⟨X⟩_s)] = E[1_A(‖X_t‖² − ‖X_s‖²)]` for `A ∈ 𝓕_s`,
    `E⟨X⟩_t = E‖X_t‖² − E‖X_⊥‖²` and `E⟨X⟩_∞ < ∞` (`integrable_predQuadVariation`,
    `setIntegral_predQuadVariation_sub`, `integral_predQuadVariation`,
@@ -539,13 +540,13 @@ compensators of the same process; `⟨M − M^τ⟩ = ⟨M⟩ − ⟨M⟩^τ` be
 `‖M − M^τ‖² = ‖M‖² − 2⟪M − M^τ, M^τ⟫ − ‖M^τ‖²` is a martingale.
 
 *Needs:* §2.1; GeneralTheoryOfProcesses §0.2, §0.3, §1.1, §1.2, §§2.5–2.7, §§3.2–3.4, §4.1, §4.6;
-Mathlib `MeasureTheory.condExp_bilin_of_stronglyMeasurable_left`, `StieltjesFunction.measure`; Tau
-Ceti `TauCeti.Probability.Martingale.Difference.Hilbert`.
+Mathlib `MeasureTheory.condExp_bilin_of_stronglyMeasurable_left`, `innerSL`,
+`StieltjesFunction.measure`.
 
 Tau Ceti has no space of square-integrable martingales and no predictable quadratic variation of a
-general martingale. Its `TauCeti.Probability.Martingale.Difference.Hilbert` proves the vanishing of
-`E⟪X_t − X_s, ξ⟫` for bounded `𝓕_s`-measurable `ξ` (`Martingale.integrable_inner_increment_and_integral_eq_zero`),
-from which the orthogonality of increments of Target 6 follows.
+general martingale. The orthogonality of increments of Target 6 rests on the vanishing of
+`E⟪X_t − X_s, ξ⟫` for bounded `𝓕_s`-measurable `ξ`: `E⟪X_t − X_s, ξ⟫ = E⟪E[X_t − X_s | 𝓕_s], ξ⟫ = 0`
+by Mathlib's `MeasureTheory.condExp_bilin_of_stronglyMeasurable_left` applied to `innerSL ℝ`.
 
 **Checks.**
 
@@ -2451,7 +2452,7 @@ the jumps of the predictable part of its canonical decomposition are bounded by 
 The integral of a bounded predictable process against a local martingale is a local martingale, but
 for an unbounded `V ∈ L(M)` the integral `∫ B(V, dM)` need not be one. It is a σ-martingale: for
 `H = (1 + ‖V‖)^{−1} > 0`, `∫ H d(∫ B(V, dM)) = ∫ B(HV, dM)` is a local martingale. σ-martingales are
-exactly the integrals against local martingales (Émery). Standing assumptions: those of the layer.
+exactly the integrals against local martingales (Émery 1980). Standing assumptions: those of the layer.
 
 **Definitions.**
 
@@ -2488,7 +2489,7 @@ exactly the integrals against local martingales (Émery). Standing assumptions: 
    increments of a σ-martingale is one (`IsSigmaMartingale.congr`). For a σ-martingale `X` and a
    real `V ∈ L(X)`, `V ●[𝓕, P] X` is a σ-martingale
    (`IsSigmaMartingale.isSigmaMartingale_semimartIntegral`).
-5. **Characterization** (Émery; Jacod–Shiryaev III.6e). `X` is a σ-martingale iff it is a
+5. **Characterization** (Émery 1980, Proposition 2; Jacod–Shiryaev III.6e). `X` is a σ-martingale iff it is a
    semimartingale and `X − X_⊥ = V ●[𝓕, P] M` for an adapted càdlàg local martingale `M` and a real
    `V ∈ L(M)` (`isSigmaMartingale_iff_exists_isLocalMartingale`).
 
@@ -2509,7 +2510,7 @@ Mathlib `Martingale`.
 
 **Checks.**
 
-- *A σ-martingale that is not a local martingale* (Émery's example). Let `τ` be exponential, `η`
+- *A σ-martingale that is not a local martingale* (Émery's example, Émery 1980, §1). Let `τ` be exponential, `η`
   independent of `τ` with `P(η = ±1) = 1/2`, `M_t = η 1_{t ≥ τ}` for the augmented filtration it
   generates, a bounded martingale, and `V_t = t^{−1}` for `t > 0`. Then `V ∈ L(M)` (pathwise
   `∫ V d|M| = τ^{−1}`) and `X = V ●[𝓕, P] M = η τ^{−1} 1_{t ≥ τ}` is a σ-martingale (target 4),
@@ -3118,7 +3119,8 @@ predictable for it.
 3. *Émery convergence and filtrations* (`TendstoEmery.of_le`). For processes which are
    semimartingales for both `𝓖 ≤ 𝓕`, convergence in the Émery topology for `𝓕` implies convergence
    for `𝓖`.
-4. *The integral does not depend on the filtration* (`IsSemimartIntegrable.of_le`, Jacod 1980). In
+4. *The integral does not depend on the filtration* (`IsSemimartIntegrable.of_le`, Jacod 1980,
+   Théorème 7). In
    the setting of target 2, let `X` be a semimartingale for `𝓕` adapted to `𝓖`, with values in a
    separable Hilbert space `F`, `G` separable, and `V` a `𝓖`-predictable process in `L(X)` for `𝓕`.
    Then `V ∈ L(X)` for `𝓖`, and the integrals of `V` for `𝓖` and `𝓕` are indistinguishable.
@@ -3155,8 +3157,8 @@ predictable for it.
   probability under `Q` uniform in the integrands.
 - Target 6: as target 4, with §6.5 target 2 for the semimartingale property under `Q`.
 
-The inclusion of target 4 is strict in general: according to Jacod, a `𝓖`-predictable process in
-`L(X)` for `𝓖` need not be in `L(X)` for `𝓕`.
+The inclusion of target 4 is strict in general: by a counterexample of Jeulin reported in Jacod
+1980, a `𝓖`-predictable process in `L(X)` for `𝓖` need not be in `L(X)` for `𝓕`.
 
 *Needs:* §4.3, §4.4, §4.5, §5.1, §5.3, §5.4, §6.1, §6.5; Mathlib
 `MeasureTheory.Filtration.predictable`, `MeasureTheory.IsStronglyPredictable`,
@@ -3394,7 +3396,8 @@ decomposition (Jacod).
    `X = X_⊥ + M + C` and `∫ B(V, dX) = M' + C'` with `C, C'` predictable and `V ∈ L(X)`,
    `∫ B(V 1_{‖V‖ ≤ n}, dC) = ∫ 1_{‖V‖ ≤ n} dC'` and `∫ B(V 1_{‖V‖ ≤ n}, dM) = ∫ 1_{‖V‖ ≤ n} dM'` up to
    indistinguishability, for every `n`.
-6. *Jacod's canonical decomposition of an integral* (`IsSemimartIntegrable.isSpecialSemimartingale_semimartIntegral_iff`).
+6. *Jacod's canonical decomposition of an integral* (Jacod 1980, Proposition 2;
+   `IsSemimartIntegrable.isSpecialSemimartingale_semimartIntegral_iff`).
    For a special semimartingale `X` with canonical decomposition `X = X_⊥ + M + C` (`C`
    predictable) and `V ∈ L(X)`, `∫ B(V, dX)` is a special semimartingale if and only if
    `V ∈ L(M) ∩ L(C)`, `∫ B(V, dM)` is a local martingale and `∫ B(V, dC)` is indistinguishable from
@@ -4245,7 +4248,8 @@ the continuous martingale part of an integral, `(∫ B(V, dX))ᶜ = ∫ B(V, dX�
    (`IsSemimartingale.tendstoInMeasure_semimartQuadVariation_truncation`,
    `IsSemimartingale.tendstoInMeasure_semimartQuadVariation_semimartIntegral_truncation`); `‖V‖` is
    in the decomposition class with `V` (`IsDecompositionIntegrable.norm`).
-7. **Real integrands in `L(X)`** (Protter II.29). For real `V ∈ L(X)`, almost surely
+7. **Real integrands in `L(X)`** (Protter, Theorem II.29 for left-continuous adapted integrands,
+   extended to predictable integrands in Chapter IV). For real `V ∈ L(X)`, almost surely
    `[∫ V dX]_t = ∫_{(⊥, t]} V² d[X]`, in particular `∫_{(⊥, t]} V² d[X] < ∞`
    (`IsSemimartingale.ae_ofReal_semimartQuadVariation_semimartIntegral`). For `X`, `Y` with values
    in `F`, real `V ∈ L(X)` and `W ∈ L(Y)`, almost surely `VW` is integrable against `|d[X, Y]|` on
@@ -4514,8 +4518,8 @@ compensators, the pathwise Stieltjes integral and the decomposition of local mar
 Burkholder–Davis–Gundy inequalities, Stratonovich integrals, stochastic exponentials, the Lévy
 characterization, Girsanov's theorem, stochastic differential equations and diffusions. Its
 general integration sections are the time-`ℝ≥0` case of this roadmap.
-[LevyProcesses](../LevyProcesses/README.md) owns Lévy processes. Its semimartingale statements
-use the definitions here. Integrands and integrators with values in Banach spaces beyond the
+[LevyProcesses](../LevyProcesses/README.md) owns Lévy processes; it states nothing about
+semimartingales or stochastic integrals. Integrands and integrators with values in Banach spaces beyond the
 Hilbert case (martingale type 2, UMD spaces, γ-radonifying norms) are outside this roadmap.
 
 ## Exact supplier contracts
@@ -4549,9 +4553,7 @@ Radon–Nikodym derivative of measures.
 ### From Tau Ceti
 
 Convergence in measure (`TauCeti.MeasureTheory.Function.ConvergenceInMeasure`), orthogonality of
-martingale increments in Hilbert spaces and quadratic sums
-(`TauCeti.Probability.Martingale.Difference.Hilbert`,
-`TauCeti.Probability.Martingale.QuadraticSums`), dominated local martingales
+quadratic sums of martingale increments (`TauCeti.Probability.Martingale.QuadraticSums`), dominated local martingales
 (`TauCeti.Probability.Martingale.Local.Dominated`), the predictable σ-algebra and the density of
 elementary indicators in `L²` (`TauCeti.Probability.Process.Predictable.Basic`,
 `TauCeti.Probability.Process.ElementaryDensity`), and the finance strategies
@@ -4718,6 +4720,8 @@ roadmap differs from the code (a name, a hypothesis, the place of a lemma), foll
   North-Holland, 1982.
 - M. Émery, Une topologie sur l'espace des semimartingales, *Séminaire de Probabilités XIII*,
   Lecture Notes in Mathematics 721, Springer, 1979.
+- M. Émery, Compensation de processus à variation finie non localement intégrables, *Séminaire de
+  Probabilités XIV*, Lecture Notes in Mathematics 784, Springer, 1980.
 - J. Mémin, Espaces de semi martingales et changement de probabilité, *Zeitschrift für
   Wahrscheinlichkeitstheorie und verwandte Gebiete* 52, 1980.
 - J. Jacod, Intégrales stochastiques par rapport à une semimartingale vectorielle et changements

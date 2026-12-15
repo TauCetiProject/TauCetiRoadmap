@@ -19,10 +19,13 @@ These signatures are suggested forms, not an exhaustive checklist. `README.md` i
 roadmap.
 
 The file follows the sections of the README, from the time sets of Layer 0 to the decomposition
-of local martingales of §4.9. Definitions have real bodies; theorems are stated with `sorry`.
-The density-free Stieltjes measure of §0.3 is the one data-valued `sorry`: its construction is the
-target of that section. It is declared in a nested namespace `TauCeti`, so that its name ends in
-`TauCeti.StieltjesFunction.measure` without clashing with Mathlib's `StieltjesFunction.measure`.
+of local martingales of §4.9. Definitions have real bodies, with no `sorry` in their data or proof
+fields; theorems are stated with `sorry`, except three private lemmas of §1.12 used in the proof
+fields of simple processes. The density-free Stieltjes measure of §0.3 is the Carathéodory measure
+`f.outer.toMeasure` of Mathlib's Stieltjes outer measure, built from the theorem
+`TauCeti.StieltjesFunction.borel_le_caratheodory` of that section. It is declared in a nested
+namespace `TauCeti`, so that its name ends in `TauCeti.StieltjesFunction.measure` without clashing
+with Mathlib's `StieltjesFunction.measure`.
 The jump `Function.jump` of §0.2 has the notation `Δ`, scoped in `Function`. Simple processes and
 the elementary integral (§1.12, notations `V ●[B] X`, `V ●L X` and `V ● X`, scoped in
 `SimpleProcess`) come before Layer 2, whose quasimartingales are defined through them.
@@ -30,7 +33,7 @@ Restatements at the general index of Tau Ceti theorems carry a prime (for exampl
 `Martingale.rightCont'`) where the unprimed name would clash once Tau Ceti is imported; the
 implementation replaces the Tau Ceti statement and keeps its name. The `Approximable 𝓕 P`
 hypotheses of the brownian-motion statements are dropped: on an index of the conventions they hold
-by the instance `approximable_of_secondCountableTopology` of §0.1.
+by the theorem `approximable_of_secondCountableTopology` of §0.1.
 
 **Existing Lean code.** Almost all of this roadmap is formalized in brownian-motion
 (https://github.com/RemyDegenne/brownian-motion), commit `3d15729500be9c7306cd6afa050b24e05d0d98f5`,
@@ -122,7 +125,7 @@ class Approximable (𝓕 : Filtration ι mΩ) (μ : Measure Ω := by volume_tac)
 /-- A second-countable time index with a least element (for example `ℕ`, `ℝ≥0` or a closed
 interval of `ℝ`) is approximable: every stopping time is the limit of its discretizations
 `(denseFinset ι n).ceil ∘ τ`. -/
-instance approximable_of_secondCountableTopology [OrderBot ι] [SecondCountableTopology ι]
+theorem approximable_of_secondCountableTopology [OrderBot ι] [SecondCountableTopology ι]
     {𝓕 : Filtration ι mΩ} {μ : Measure Ω} : Approximable 𝓕 μ :=
   sorry
 
@@ -197,10 +200,17 @@ variable {ι : Type*} [LinearOrder ι] [TopologicalSpace ι] [OrderTopology ι] 
 
 namespace TauCeti
 
-/-- The Stieltjes measure of `f`, built as Mathlib's `StieltjesFunction.measure` (Carathéodory
-measure of the trimmed outer measure `f.outer`), without `DenselyOrdered`. Target of §0.3. -/
+/-- The Borel sets are Carathéodory measurable for the Stieltjes outer measure `f.outer`, without
+`DenselyOrdered` (Mathlib's `StieltjesFunction.borel_le_measurable` needs no density). -/
+theorem StieltjesFunction.borel_le_caratheodory (f : _root_.StieltjesFunction ι) :
+    ‹MeasurableSpace ι› ≤ f.outer.caratheodory := by
+  rw [‹BorelSpace ι›.measurable_eq]
+  exact f.borel_le_measurable
+
+/-- The Stieltjes measure of `f`: the Carathéodory measure of Mathlib's Stieltjes outer measure
+`f.outer`, as Mathlib's `StieltjesFunction.measure` but without `DenselyOrdered`. -/
 noncomputable def StieltjesFunction.measure (f : _root_.StieltjesFunction ι) : Measure ι :=
-  sorry
+  f.outer.toMeasure (StieltjesFunction.borel_le_caratheodory f)
 
 theorem StieltjesFunction.measure_Ioc (f : _root_.StieltjesFunction ι) (a b : ι) :
     StieltjesFunction.measure f (Ioc a b) = ENNReal.ofReal (f b - f a) :=
@@ -810,8 +820,34 @@ structure SimpleProcess (F : Type*) [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 namespace SimpleProcess
 
-/-! The real vector space structure acts componentwise on `valueBot` and `value`; the data fields
-below are those of the project, the proof fields are left to the implementation. -/
+/-! The real vector space structure acts componentwise on `valueBot` and `value`. The definitions
+below, and their proof fields, are adapted from brownian-motion, file
+`StochasticIntegral/SimpleProcess.lean`, by Rémy Degenne, Thomas Zhu. The three private lemmas are
+used in the proof fields of the definitions of this section. -/
+
+/-- The height of a simple process on any interval, in or out of the support, is strongly
+measurable for the filtration at the left endpoint. -/
+private theorem stronglyMeasurable_value_aux (V : SimpleProcess E 𝓕) (p : ι × ι) :
+    StronglyMeasurable[𝓕 p.1] (V.value p) := by
+  by_cases hp : p ∈ V.value.support
+  · exact V.stronglyMeasurable_value' p hp
+  · rw [Finsupp.notMem_support_iff.1 hp]
+    exact stronglyMeasurable_const
+
+/-- The value at `⊥` of a simple process has a nonnegative bound. -/
+private theorem exists_nonneg_bound_valueBot (V : SimpleProcess E 𝓕) :
+    ∃ C, 0 ≤ C ∧ ∀ ω, ‖V.valueBot ω‖ ≤ C := by
+  obtain ⟨C, hC⟩ := V.bounded_valueBot
+  exact ⟨max 0 C, le_max_left _ _, fun ω ↦ (hC ω).trans (le_max_right _ _)⟩
+
+/-- The heights of a simple process, in or out of the support, have a common nonnegative bound. -/
+private theorem exists_nonneg_bound_value (V : SimpleProcess E 𝓕) :
+    ∃ C, 0 ≤ C ∧ ∀ p ω, ‖V.value p ω‖ ≤ C := by
+  obtain ⟨C, hC⟩ := V.bounded_value
+  refine ⟨max 0 C, le_max_left _ _, fun p ω ↦ ?_⟩
+  by_cases hp : p ∈ V.value.support
+  · exact (hC p hp ω).trans (le_max_right _ _)
+  · simp [Finsupp.notMem_support_iff.1 hp]
 
 instance instZero : Zero (SimpleProcess E 𝓕) where
   zero := {
@@ -827,59 +863,84 @@ instance instNeg : Neg (SimpleProcess E 𝓕) where
   neg V := {
     valueBot := -V.valueBot
     value := -V.value
-    le_of_mem_support_value := sorry
-    stronglyMeasurable_valueBot := sorry
-    stronglyMeasurable_value' := sorry
-    bounded_valueBot := sorry
-    bounded_value := sorry }
+    le_of_mem_support_value := by simpa using V.le_of_mem_support_value
+    stronglyMeasurable_valueBot := V.stronglyMeasurable_valueBot.neg
+    stronglyMeasurable_value' p _ := by exact (stronglyMeasurable_value_aux V p).neg
+    bounded_valueBot := V.bounded_valueBot.imp fun _ hC ω ↦ by simpa using hC ω
+    bounded_value := V.bounded_value.imp fun _ hC p hp ω ↦ by
+      simpa using hC p (by simpa using hp) ω }
 
 instance instAdd : Add (SimpleProcess E 𝓕) where
   add V W := {
     valueBot := V.valueBot + W.valueBot
     value := V.value + W.value
-    le_of_mem_support_value := sorry
-    stronglyMeasurable_valueBot := sorry
-    stronglyMeasurable_value' := sorry
-    bounded_valueBot := sorry
-    bounded_value := sorry }
+    le_of_mem_support_value p hp := (Finset.mem_union.1 (Finsupp.support_add hp)).elim
+      (V.le_of_mem_support_value p) (W.le_of_mem_support_value p)
+    stronglyMeasurable_valueBot := V.stronglyMeasurable_valueBot.add W.stronglyMeasurable_valueBot
+    stronglyMeasurable_value' p _ := by
+      exact (stronglyMeasurable_value_aux V p).add (stronglyMeasurable_value_aux W p)
+    bounded_valueBot := by
+      obtain ⟨C, -, hC⟩ := V.exists_nonneg_bound_valueBot
+      obtain ⟨D, -, hD⟩ := W.exists_nonneg_bound_valueBot
+      exact ⟨C + D, fun ω ↦ (norm_add_le _ _).trans (add_le_add (hC ω) (hD ω))⟩
+    bounded_value := by
+      obtain ⟨C, -, hC⟩ := V.exists_nonneg_bound_value
+      obtain ⟨D, -, hD⟩ := W.exists_nonneg_bound_value
+      exact ⟨C + D, fun p _ ω ↦ (norm_add_le _ _).trans (add_le_add (hC p ω) (hD p ω))⟩ }
 
 instance instSub : Sub (SimpleProcess E 𝓕) where
   sub V W := {
     valueBot := V.valueBot - W.valueBot
     value := V.value - W.value
-    le_of_mem_support_value := sorry
-    stronglyMeasurable_valueBot := sorry
-    stronglyMeasurable_value' := sorry
-    bounded_valueBot := sorry
-    bounded_value := sorry }
+    le_of_mem_support_value p hp := (Finset.mem_union.1 (Finsupp.support_sub hp)).elim
+      (V.le_of_mem_support_value p) (W.le_of_mem_support_value p)
+    stronglyMeasurable_valueBot := V.stronglyMeasurable_valueBot.sub W.stronglyMeasurable_valueBot
+    stronglyMeasurable_value' p _ := by
+      exact (stronglyMeasurable_value_aux V p).sub (stronglyMeasurable_value_aux W p)
+    bounded_valueBot := by
+      obtain ⟨C, -, hC⟩ := V.exists_nonneg_bound_valueBot
+      obtain ⟨D, -, hD⟩ := W.exists_nonneg_bound_valueBot
+      exact ⟨C + D, fun ω ↦ (norm_sub_le _ _).trans (add_le_add (hC ω) (hD ω))⟩
+    bounded_value := by
+      obtain ⟨C, -, hC⟩ := V.exists_nonneg_bound_value
+      obtain ⟨D, -, hD⟩ := W.exists_nonneg_bound_value
+      exact ⟨C + D, fun p _ ω ↦ (norm_sub_le _ _).trans (add_le_add (hC p ω) (hD p ω))⟩ }
 
 instance instSMul : SMul ℝ (SimpleProcess E 𝓕) where
   smul c V := {
     valueBot := c • V.valueBot
     value := c • V.value
-    le_of_mem_support_value := sorry
-    stronglyMeasurable_valueBot := sorry
-    stronglyMeasurable_value' := sorry
-    bounded_valueBot := sorry
-    bounded_value := sorry }
+    le_of_mem_support_value p hp := V.le_of_mem_support_value p (Finsupp.support_smul hp)
+    stronglyMeasurable_valueBot := V.stronglyMeasurable_valueBot.const_smul c
+    stronglyMeasurable_value' p _ := by exact (stronglyMeasurable_value_aux V p).const_smul c
+    bounded_valueBot := by
+      obtain ⟨C, -, hC⟩ := V.exists_nonneg_bound_valueBot
+      exact ⟨‖c‖ * C, fun ω ↦ by
+        rw [Pi.smul_apply, norm_smul]
+        exact mul_le_mul_of_nonneg_left (hC ω) (norm_nonneg c)⟩
+    bounded_value := by
+      obtain ⟨C, -, hC⟩ := V.exists_nonneg_bound_value
+      exact ⟨‖c‖ * C, fun p _ ω ↦ by
+        rw [Finsupp.smul_apply, Pi.smul_apply, norm_smul]
+        exact mul_le_mul_of_nonneg_left (hC p ω) (norm_nonneg c)⟩ }
 
 instance instAddCommGroup : AddCommGroup (SimpleProcess E 𝓕) where
-  sub_eq_add_neg := sorry
-  add_assoc := sorry
-  add_comm := sorry
-  zero_add := sorry
-  add_zero := sorry
-  neg_add_cancel := sorry
+  sub_eq_add_neg U V := by ext <;> apply sub_eq_add_neg
+  add_assoc U V W := by ext <;> apply add_assoc
+  add_comm U V := by ext <;> apply add_comm
+  zero_add V := by ext <;> apply zero_add
+  add_zero V := by ext <;> apply add_zero
+  neg_add_cancel V := by ext <;> apply neg_add_cancel
   nsmul := nsmulRec
   zsmul := zsmulRec
 
 instance instModule : Module ℝ (SimpleProcess E 𝓕) where
-  zero_smul := sorry
-  smul_zero := sorry
-  add_smul := sorry
-  smul_add := sorry
-  one_smul := sorry
-  mul_smul := sorry
+  zero_smul V := by ext <;> apply zero_smul
+  smul_zero c := by ext <;> apply smul_zero
+  add_smul r s V := by ext <;> apply add_smul
+  smul_add c V W := by ext <;> apply smul_add
+  one_smul V := by ext <;> apply one_smul
+  mul_smul r s V := by ext <;> apply mul_smul
 
 -- Definition from brownian-motion, file `StochasticIntegral/SimpleProcess.lean`, by
 -- Rémy Degenne, Thomas Zhu.
@@ -941,11 +1002,31 @@ def ofGridSeq (τ : ℕ → ι) (n : ℕ) (a : ℕ → Ω → E) (hτ : Monotone
     SimpleProcess E 𝓕 where
   valueBot := 0
   value := ∑ j ∈ Finset.range n, Finsupp.single (τ j, τ (j + 1)) (a j)
-  le_of_mem_support_value := sorry
+  le_of_mem_support_value p hp := by
+    classical
+    obtain ⟨j, hj, hp⟩ := Finset.mem_biUnion.1 (Finsupp.support_finsetSum hp)
+    obtain rfl := Finset.mem_singleton.1 (Finsupp.support_single_subset hp)
+    have hj : j < n := Finset.mem_range.1 hj
+    exact hτ (Set.mem_Iic.2 hj.le) (Set.mem_Iic.2 hj) j.le_succ
   stronglyMeasurable_valueBot := stronglyMeasurable_zero
-  stronglyMeasurable_value' := sorry
+  stronglyMeasurable_value' p _ := by
+    rw [Finsupp.finsetSum_apply]
+    refine Finset.stronglyMeasurable_sum _ fun j hj ↦ ?_
+    rw [Finsupp.single_apply]
+    split_ifs with h
+    · rw [← h]
+      exact ha j (Finset.mem_range.1 hj)
+    · exact stronglyMeasurable_zero
   bounded_valueBot := ⟨0, by simp⟩
-  bounded_value := sorry
+  bounded_value := by
+    choose! C hC using hb
+    refine ⟨∑ j ∈ Finset.range n, max 0 (C j), fun p _ ω ↦ ?_⟩
+    rw [Finsupp.finsetSum_apply, Finset.sum_apply]
+    refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j hj ↦ ?_)
+    rw [Finsupp.single_apply]
+    split_ifs
+    · exact (hC j (Finset.mem_range.1 hj) ω).trans (le_max_right _ _)
+    · simp
 
 variable {E' F G : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -1006,11 +1087,51 @@ def map₂ (B : E →L[ℝ] F →L[ℝ] G) (V : SimpleProcess E 𝓕) (W : Simpl
   value := V.value.sum fun p v ↦ W.value.sum fun q w ↦
     Finsupp.single (p.1 ⊔ q.1, p.2 ⊓ q.2)
       (if q.1 ≤ p.2 ∧ p.1 ≤ q.2 then (fun ω ↦ B (v ω) (w ω)) else 0)
-  le_of_mem_support_value := sorry
-  bounded_valueBot := sorry
-  bounded_value := sorry
-  stronglyMeasurable_valueBot := sorry
-  stronglyMeasurable_value' := sorry
+  le_of_mem_support_value p' hp' := by
+    classical
+    obtain ⟨p, hp, h⟩ := Finset.mem_biUnion.1 (Finsupp.support_sum hp')
+    obtain ⟨q, hq, h⟩ := Finset.mem_biUnion.1 (Finsupp.support_sum h)
+    split_ifs at h with h_le
+    · rw [Finset.mem_singleton.1 (Finsupp.support_single_subset h)]
+      exact sup_le (le_inf (V.le_of_mem_support_value p hp) h_le.2)
+        (le_inf h_le.1 (W.le_of_mem_support_value q hq))
+    · simp at h
+  stronglyMeasurable_valueBot :=
+    B.continuous₂.comp_stronglyMeasurable
+      (V.stronglyMeasurable_valueBot.prodMk W.stronglyMeasurable_valueBot)
+  stronglyMeasurable_value' p' _ := by
+    simp only [Finsupp.sum, Finsupp.finsetSum_apply]
+    refine Finset.stronglyMeasurable_sum _ fun p _ ↦ Finset.stronglyMeasurable_sum _ fun q _ ↦ ?_
+    rw [Finsupp.single_apply]
+    split_ifs with h
+    · subst h
+      have hV : StronglyMeasurable[𝓕 (max p.1 q.1)] (V.value p) :=
+        (stronglyMeasurable_value_aux V p).mono (𝓕.mono (le_max_left _ _))
+      have hW : StronglyMeasurable[𝓕 (max p.1 q.1)] (W.value q) :=
+        (stronglyMeasurable_value_aux W q).mono (𝓕.mono (le_max_right _ _))
+      exact (B.continuous₂.comp_stronglyMeasurable (hV.prodMk hW) :)
+    all_goals exact stronglyMeasurable_zero
+  bounded_valueBot := by
+    obtain ⟨C, hC0, hC⟩ := V.exists_nonneg_bound_valueBot
+    obtain ⟨D, -, hD⟩ := W.exists_nonneg_bound_valueBot
+    refine ⟨‖B‖ * C * D, fun ω ↦ (B.le_opNorm₂ _ _).trans ?_⟩
+    gcongr
+    exacts [hC ω, hD ω]
+  bounded_value := by
+    obtain ⟨C, hC0, hC⟩ := V.exists_nonneg_bound_value
+    obtain ⟨D, hD0, hD⟩ := W.exists_nonneg_bound_value
+    refine ⟨V.value.support.card * (W.value.support.card * (‖B‖ * C * D)), fun p' _ ω ↦ ?_⟩
+    have hBCD : 0 ≤ ‖B‖ * C * D := by positivity
+    simp only [Finsupp.sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+    refine (norm_sum_le _ _).trans ?_
+    refine (Finset.sum_le_card_nsmul _ _ _ fun p _ ↦ ?_).trans (by rw [nsmul_eq_mul])
+    refine (norm_sum_le _ _).trans ?_
+    refine (Finset.sum_le_card_nsmul _ _ _ fun q _ ↦ ?_).trans (by rw [nsmul_eq_mul])
+    rw [Finsupp.single_apply]
+    split_ifs
+    · exact (B.le_opNorm₂ _ _).trans (by gcongr; exacts [hC p ω, hD q ω])
+    · simpa using hBCD
+    · simpa using hBCD
 
 -- Definition from brownian-motion, file `StochasticIntegral/SimpleProcess.lean`, by
 -- Rémy Degenne, Thomas Zhu.
