@@ -1,8 +1,8 @@
-<!--tauceti-status:v1 {"roadmap":"ProfiniteCohomology","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760","ts":"2026-12-14T02:32:06Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","state":"done"},{"id":"Layer 8","state":"done"},{"id":"Layer 9","state":"done"},{"id":"Layer 10","state":"done"},{"id":"Layer 11","state":"done"},{"id":"Layer 12","state":"done"},{"id":"Layer 13","remaining":"double-coset formula over several double cosets, the expansion, and the even-degree norm (milestones 3 to 6) when 2 is not 0","state":"partial"}],"readme_sha":"29a6d6a56b1ab62fc566ec168ae2c5b3d5fd03473653f47fe31423bf1a31e7df","roadmap":"ProfiniteCohomology","to_sha":"22551463964c5558f34eb05c0bf847b3daa36760"}-->
+<!--tauceti-status:v1 {"roadmap":"ProfiniteCohomology","to_sha":"36c3a6a1a733119b5df3dc6028e26d69ecca6a8c","ts":"2026-12-14T11:04:43Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","state":"done"},{"id":"Layer 1","state":"done"},{"id":"Layer 2","state":"done"},{"id":"Layer 3","state":"done"},{"id":"Layer 4","state":"done"},{"id":"Layer 5","state":"done"},{"id":"Layer 6","state":"done"},{"id":"Layer 7","state":"done"},{"id":"Layer 8","state":"done"},{"id":"Layer 9","state":"done"},{"id":"Layer 10","state":"done"},{"id":"Layer 11","state":"done"},{"id":"Layer 12","state":"done"},{"id":"Layer 13","remaining":"double-coset formula over several double cosets, the expansion, and the even-degree norm (milestones 3 to 6) when 2 is not 0","state":"partial"}],"readme_sha":"29a6d6a56b1ab62fc566ec168ae2c5b3d5fd03473653f47fe31423bf1a31e7df","roadmap":"ProfiniteCohomology","to_sha":"36c3a6a1a733119b5df3dc6028e26d69ecca6a8c"}-->
 # Status: ProfiniteCohomology
 
-This file documents the status of the ProfiniteCohomology roadmap up until `2255146` (2026-12-14T02:32:06Z). There may have been subsequent updates.
+This file documents the status of the ProfiniteCohomology roadmap up until `36c3a6a` (2026-12-14T11:04:43Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
@@ -27,7 +27,7 @@ https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ### Roadmap coverage
 
-Layers 0 to 12 are done. The latest work, recorded late, fills in results inside layers that were already complete. Earlier reports had the class-module theorem of 11.8 only for cyclic quotients; it is now recorded for every finite quotient. The finite-field Brauer example is done. Continuous representations have kernels and cokernels, and smooth coinduction preserves monomorphisms and epimorphisms.
+Layers 0 to 12 are done, and recent work only fills in results inside them: the class-module theorem of 11.8 now holds for every finite quotient rather than only cyclic ones, the finite-field Brauer example is done, and the Kummer coefficients `μ_ℓ` are now known to be a [line over `ℤ/ℓℤ`](https://taucetiproject.org/docs/TauCeti/FieldTheory/GaloisCohomology/Coefficients.html#TauCeti.finrank_kummerCoeff).
 
 Layer 13 is partial:
 - **What holds.** The index-two form (13.1) is done, and so is the field-extension form (13.3). Of 13.2, milestones 1, 2 and 8 hold, and so does milestone 7 for general `A` with `2 = 0`. The characteristic-two norm is natural, multiplicative, normalized, transitive and the identity at index one.

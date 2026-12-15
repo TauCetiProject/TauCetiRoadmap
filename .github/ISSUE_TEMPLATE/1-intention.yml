@@ -230,6 +230,7 @@ body:
         - ConvolutionLayersAdjointsAndSpectra
         - CooperativeGames
         - CopulasAndDependenceBounds
+        - CoulombAndRieszGases
         - CountableMarkovChainErgodicTheoremAndCLT
         - CountableModelCounting
         - CountableStructureSpaces
@@ -340,10 +341,12 @@ body:
         - EtaleHomotopyTypes
         - EtaleMassFormula
         - EuclideanJordanAlgebras
+        - EulerAndNorlundPolynomials
         - EulerSystemsAndKolyvaginSystems
         - EulerSystemsCyclotomicMainConjecture
         - EulerianPosetsAndCdIndex
         - ExceptionalThetaCorrespondencesForG2
+        - ExchangeablePartitions
         - ExcursionOperatorsAndSpectralActionPartII
         - ExoticMonoidalStructuresAndAbstractAutomorphicity
         - ExpanderCodes
@@ -360,6 +363,7 @@ body:
         - ExponentialIntegrators
         - ExponentialSumsAndCircleMethodPartII
         - FactorRigidity
+        - FactorizationOfPolynomials
         - FairDivision
         - FaltingsFinitenessAndIsogenyTheorems
         - FaltingsFinitenessAndIsogenyTheoremsPartII
@@ -464,6 +468,7 @@ body:
         - GraphSymmetryAndCayleyGraphs
         - GraphicalModelsAndConditionalIndependence
         - GraphsOfSpaces
+        - GroebnerEliminationAndBezout
         - GroebnerGeometry
         - GromovHausdorffProkhorov
         - GromovWittenTheory
@@ -472,6 +477,8 @@ body:
         - GrothendieckEulerForms
         - GroupActionsOnRiemannSurfaces
         - GroupSchemesOverABase
+        - GrowthFragmentationSpinesAndIntrinsicArea
+        - GrowthFragmentations
         - HabiroCohomologyFoundations
         - HabiroCohomologyFoundationsPartII
         - HabiroCyclotomicCompletions
@@ -516,6 +523,7 @@ body:
         - HopfologicalAlgebra
         - HorosphericalHomogeneousSpaces
         - HyperbolicDynamicsAndThermodynamicFormalism
+        - HyperbolicSystemsOfConservationLaws
         - HyperellipticCurves
         - Hyperfunctions
         - HypergeometricMotives
@@ -550,6 +558,7 @@ body:
         - InverseGaloisAndArithmeticFundamentalGroups
         - InverseGaloisAndArithmeticFundamentalGroupsPartII
         - IrreducibilityCriteriaAndPrimeDivisors
+        - IrregularSingularitiesOfLinearSystems
         - Isoperimetry
         - IterativeMethodsForLinearSystems
         - JackIntegralTransforms
@@ -999,6 +1008,7 @@ body:
         - SpanningTreesAndShortestPaths
         - SpatialCoxAndClusterProcesses
         - SpatialLinearPredictionAndLikelihood
+        - SpatialPointPatternStatistics
         - SpatialPointProcessFoundations
         - SpecialFunctionsAffineHeisenbergGroups
         - SpecialFunctionsAiry
@@ -1024,6 +1034,7 @@ body:
         - SpecialFunctionsRankOneSymmetricSpaces
         - SpecialFunctionsSU11MatrixElements
         - SpecialFunctionsSU2MatrixElements
+        - SpecialFunctionsSpheroidal
         - SpecialFunctionsStruve
         - SpecialFunctionsTheta
         - SpectralGraphBounds
@@ -1138,6 +1149,7 @@ body:
         - VirtualFundamentalClass
         - VirtualFundamentalClassPartII
         - VonNeumannAlgebras
+        - WaveEquationsOnLorentzianManifolds
         - WeightsInEtaleCohomology
         - WeilConjectures
         - WeilPositivityAndLiCriterion
