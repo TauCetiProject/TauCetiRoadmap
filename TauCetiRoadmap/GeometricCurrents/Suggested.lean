@@ -9,7 +9,8 @@ import TauCeti.Analysis.Distribution.Rectifiable.Perimeter
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's headline
 theorems against the pinned Mathlib and Tau Ceti.
 
-Three headlines are statable there and are stated below: the existence of mass-minimizing
+Four headlines are statable there and are stated below: Federer–Fleming compactness and closure
+for integral currents of positive degree in Euclidean space (G4b); the existence of mass-minimizing
 integral fillings in Euclidean space (G5); the Bombieri–De Giorgi–Giusti theorem (G7), that for
 `m ≥ 4` the region `{|x|² > |y|²}` of `ℝᵐ × ℝᵐ` is locally perimeter minimizing, for Tau Ceti's
 perimeter `TauCeti.perimeter`; and sharpness in ambient dimension 8 (G7), that the boundary
@@ -24,8 +25,8 @@ library has:
   boundary in an open set of a smooth Riemannian `n`-manifold, `2 ≤ n ≤ 7`, is, near each
   point of its support in that set, a nonzero integer multiple of the integration current of
   a smooth embedded minimal hypersurface; it lacks locally integral currents on a manifold;
-* Federer–Fleming compactness and closure (G4b): integral currents with supports in a fixed
-  compact set and bounded masses of the currents and their boundaries have a subsequence
+* Federer–Fleming compactness and closure on a manifold (G4b): integral currents with supports
+  in a fixed compact set and bounded masses of the currents and their boundaries have a subsequence
   converging weakly to an integral current; it lacks integral currents on a manifold;
 * the isomorphism of integral-current homology with integral singular homology on the ambient
   manifold and on its closed Lipschitz neighborhood-retract pairs (G3); it lacks the chain
@@ -46,8 +47,26 @@ currents on a manifold.
 
 namespace TauCetiRoadmap.GeometricCurrents
 
-open MeasureTheory TopologicalSpace Distribution TestFunction
-open scoped Distributions
+open Filter MeasureTheory TopologicalSpace Distribution TestFunction
+open scoped Distributions NNReal Topology
+
+/-! ## Layer G4: Weak and flat convergence, deformation and compactness -/
+
+/-- **Federer–Fleming compactness and closure in Euclidean space.** Let `V` be a
+finite-dimensional real inner product space, `K` a compact subset of `V` and `C ≥ 0`, and let
+`(T i)` be a sequence of integral `(k + 1)`-currents on `V` with supports in `K`, each of mass at
+most `C` and with boundary of mass at most `C`. Then a subsequence converges weakly, that is on
+each test form, to an integral current with support in `K` (Simon, *Lectures on Geometric
+Measure Theory*, Theorem 27.3, p. 148, applied to the currents and to their boundaries). -/
+theorem exists_isIntegralCurrent_tendsto_subseq {V : Type*} [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] {k : ℕ}
+    (T : ℕ → 𝓓((⊤ : Opens V), V [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ) {K : Set V} (hK : IsCompact K)
+    (hT : ∀ i, IsIntegralCurrent (T i) ∧ dsupport (T i) ⊆ K) (C : ℝ≥0)
+    (hC : ∀ i, mass (T i) ≤ C ∧ mass (T i ∘L extDerivCLM) ≤ C) :
+    ∃ (σ : ℕ → ℕ) (T' : 𝓓((⊤ : Opens V), V [⋀^Fin (k + 1)]→L[ℝ] ℝ) →L[ℝ] ℝ), StrictMono σ ∧
+      IsIntegralCurrent T' ∧ dsupport T' ⊆ K ∧
+        ∀ φ, Tendsto (fun i => T (σ i) φ) atTop (𝓝 (T' φ)) := by
+  sorry
 
 /-! ## Layer G5: Plateau and homological minimizers -/
 

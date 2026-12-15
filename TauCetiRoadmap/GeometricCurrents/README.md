@@ -8,7 +8,7 @@ integral carrier supports geometric-chain comparisons in Morse theory and the
 minimizing-hypersurface input to nonspin positive mass in ambient dimensions 3–7.
 Every construction includes its restriction, locality, naturality, change-of-chart
 and normalization API. [Suggested.lean](Suggested.lean) states the Euclidean
-headline theorems of G5 and G7 and names the other headline theorems with the carriers
+headline theorems of G4b, G5 and G7 and names the other headline theorems with the carriers
 the pinned libraries lack to state them; this README is definitive.
 
 The ambient manifold M is Hausdorff, second countable, smooth, boundaryless and
@@ -816,7 +816,11 @@ and cycle hypotheses used for filling. These estimates precede G3.
 Prove Federer–Fleming compactness and closure: with supports in one fixed compact
 K and uniform bounds on both M(T_i) and M(∂T_i), a sequence of integral currents
 has a subsequence converging weakly to an integral current with the boundary and
-support limit specified. Give the flat convergence comparison in the proved
+support limit specified. On a finite-dimensional real inner product space, for currents of
+positive degree with Tau Ceti's integral currents, this theorem is
+`exists_isIntegralCurrent_tendsto_subseq` (Simon, *Lectures on Geometric Measure Theory*,
+Theorem 27.3, p. 148, applied to the currents and to their boundaries). Give the flat
+convergence comparison in the proved
 Euclidean/manifold support setting, permitting a fixed neighborhood for filling
 supports when needed. Derive mass lower semicontinuity and convergence of boundary
 currents. The local/exhaustion version states local mass/boundary bounds and the
@@ -1924,7 +1928,8 @@ maps and carriers, not just abstract isomorphic groups.
 - L. Simon, *Lectures on Geometric Measure Theory*, and *Introduction to Geometric
   Measure Theory*: first variation, monotonicity, tangent cones and minimizing
   codimension-one regularity; the *Lectures* (Proc. Centre Math. Anal. Austral. Nat. Univ. 3,
-  1983) are cited at Theorem 23.1 with 22.4, Lemma 35.5 and Theorem A.4 (G6.3, G6.5).
+  1983) are cited at Theorem 27.3 (G4b), Theorem 23.1 with 22.4, Lemma 35.5 and Theorem A.4
+  (G6.3, G6.5).
 - L. Ambrosio and B. Kirchheim, [*Currents in metric spaces*](https://www.mis.mpg.de/publications/preprint-repository/article/2000/issue-21):
   metric-functional/Euclidean comparison and closure/boundary rectifiability;
   Definitions 2.2–2.6, 3.1, 3.4 and 4.2, Example 3.2, Lemma 2.9 with the remark after it,
