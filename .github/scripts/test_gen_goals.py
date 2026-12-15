@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -54,8 +55,119 @@ LATTICES_NEW = "# Roadmap: integral quadratic forms\n\n## Layer 1: finite quadra
                "### 1.1 Finite quadratic forms\n\n### 1.2 Signature mod 8\n\n*Needs:* 1.1; Alpha §1.2.\n"
 
 
-def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.") -> str:
+FINGERPRINTED = """# Roadmap: fingerprints
+
+## Conventions
+
+Rings are commutative.
+
+## Layer 1: units
+
+Units first.
+
+### 1.1 The ring
+
+A ring.
+
+### 1.2 Units
+
+A unit of the ring.
+
+### Dependencies
+
+None.
+
+## Layer 2: norms
+
+### 2.1 Norms
+
+`unit_eq` holds.
+
+### 2.2 Norms of units
+
+Norms.
+
+### Dependencies
+
+Layer 1 throughout.
+"""
+SUGGESTED = """import Mathlib
+
+/-! The targets. A docstring that says theorem fake : False := sorry. -/
+
+namespace Fp
+
+/-- Every unit is itself. -/
+theorem unit_eq {R : Type} [CommRing R] (u : R) : u = u := rfl
+
+def norm (x : ℕ) (k : ℕ := 2) : ℕ := x ^ k
+
+structure Wrapped (R : Type) where
+  val : R
+
+lemma Unit.self_eq : True := trivial
+
+theorem _root_.TopLevel.tail : True := trivial
+
+instance : Inhabited (Wrapped ℕ) := ⟨⟨0⟩⟩
+
+end Fp
+"""
+
+
+def worker_read(text: str) -> tuple[dict[str, tuple[str, list[str], list[str]]], list[str]]:
+    """A target list read by the worker's rules: slug -> (area, needs, other clauses) of the items it loads, and
+    what makes it refuse the file. Areas are `## <name>` headings with a name of `[A-Za-z0-9_-]`; the items under
+    any other heading are not loaded. An item is `- [ ] `slug` — text (clause; ...)`, the clauses being the last
+    parenthesis of the line, with exactly one `needs:` clause, `none` or slugs of the file."""
+    problems, items, area, started = [], {}, None, False
+    if "<!-- tauceti-targets:v1 -->" not in text.splitlines():
+        problems.append("no target-list marker")
+    for n, line in enumerate(text.splitlines(), 1):
+        heading = re.match(r"^##\s+(.*?)\s*$", line)
+        if heading:
+            started = True
+            area = heading.group(1) if re.fullmatch(r"[A-Za-z0-9_-]+", heading.group(1)) else None
+            continue
+        if not started or area is None or not re.match(r"\s*-\s*\[", line):
+            continue
+        m = re.match(r"^\s*-\s*\[([ xX~])\]\s*`([^`]+)`\s*[—–-]\s+(.*?)\s*$", line)
+        group = re.search(r"\(([^()]*)\)\s*$", m.group(3)) if m else None
+        if group is None:
+            problems.append(f"line {n}: not an item with clauses")
+            continue
+        slug = m.group(2)
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", slug) or ".." in slug or slug.endswith((".", ".lock")):
+            problems.append(f"line {n}: invalid slug {slug}")
+        clauses = [c.strip() for c in group.group(1).split(";") if c.strip()]
+        needs = [c.partition(":")[2].strip() for c in clauses if c.partition(":")[0].strip().lower() == "needs"]
+        if len(needs) != 1 or not needs[0]:
+            problems.append(f"line {n}: needs one `needs:` clause")
+            continue
+        listed = [] if needs[0].lower() == "none" else [x.strip().strip("`") for x in needs[0].split(",")]
+        if slug in items:
+            problems.append(f"line {n}: duplicate slug {slug}")
+        items[slug] = (area, listed, [c for c in clauses if c.partition(":")[0].strip().lower() != "needs"])
+    for slug, (_a, needs, _c) in items.items():
+        problems += [f"{slug} needs {x}, which the file does not load" for x in needs if x not in items]
+    left = {s: set(i[1]) & set(items) for s, i in items.items()}
+    while left:
+        ready = [s for s, n in left.items() if not n]
+        if not ready:
+            problems.append("a dependency cycle: " + ", ".join(sorted(left)))
+            break
+        for s in ready:
+            del left[s]
+        for n in left.values():
+            n.difference_update(ready)
+    return items, problems
+
+
+def goal(*roots: tuple[str, list[str] | None], exclude=(), description="A goal.",
+         assignable: bool | None = None) -> str:
     out = [f'description = "{description}"']
+    if assignable is not None:
+        out.append(f"assignable = {str(assignable).lower()}")
     if exclude:
         out.append("exclude = [" + ", ".join(f'{{ roadmap = "{r}", layer = "{lay}" }}' for r, lay in exclude) + "]")
     for roadmap, sections in roots:
@@ -98,7 +210,7 @@ class GenGoalsTest(unittest.TestCase):
                 clauses = dict(c.split(": ", 1) for c in m.group("clauses").split("; "))
                 needs = [] if clauses["needs"] == "none" else clauses["needs"].split(", ")
                 out[m.group("slug")] = {"area": area, "mark": m.group("mark"), "needs": needs, "clauses": clauses,
-                                        "desc": m.group("desc")}
+                                        "desc": m.group("desc"), "fp": clauses.pop("fp", None)}
         return out
 
     def generate(self, root: pathlib.Path, stem: str) -> str:
@@ -116,7 +228,8 @@ class GenGoalsTest(unittest.TestCase):
         root = self.tree("roots", {**SUPPLIERS, "Client": client}, goals={
             "Pick": goal(("Client", ["1.1", "1.3"]), ("Gamma", None))})
         text = self.generate(root, "Pick")
-        self.assertNotIn("<!--", text)
+        self.assertNotIn("tauceti-targets", text)
+        self.assertIn("\n<!-- fingerprint-rule: 1 -->\n", text)
         self.assertIn("not yet a work list", text)
         items = self.items(text)
         self.assertEqual({s: i["needs"] for s, i in items.items()}, {
@@ -171,6 +284,8 @@ class GenGoalsTest(unittest.TestCase):
         root = self.tree("archived", {**SUPPLIERS, "Lattices": LATTICES_NEW}, {"Lattices": LATTICES_OLD}, goals,
                          {"Completed/Lattices": 'topic = "math.NT"\nid = "LatticesWithForms"\n'})
         old = self.items(self.generate(root, "Old"))
+        for i in old.values():
+            self.assertRegex(i.pop("fp"), r"^[0-9a-f]{12}$")
         self.assertEqual(old, {
             "LatticesWithForms.1.1": {"area": "Completed/Lattices", "mark": "x", "needs": [],
                                       "clauses": {"archived": "Completed/Lattices", "needs": "none"},
@@ -520,24 +635,214 @@ substitution; Alpha §1.2 for the topology.
         # once Alpha is archived its item is done and keeps the clauses the file recorded for it
         root = self.tree("archival", {"Alpha": "# Roadmap: alpha\n\n### 1.1 Target\n"},
                          goals={"Keep": goal(("Alpha", None))})
-        text = self.generate(root, "Keep").replace("(needs: none)", "(note: checked proof; partial: #17; needs: none)")
+        text = self.generate(root, "Keep").replace("(fp: ", "(note: checked proof; partial: #17; fp: ")
         (root / "goals" / "Keep-items.md").write_text(text, encoding="utf-8")
         (root / "Completed").mkdir()
         shutil.move(root / "TauCetiRoadmap" / "Alpha", root / "Completed" / "Alpha")
-        self.assertIn("- [x] `Alpha.1.1` — §1.1 Target (archived: Completed/Alpha; note: checked proof; "
-                      "partial: #17; needs: none)", self.generate(root, "Keep"))
+        self.assertRegex(self.generate(root, "Keep"),
+                         r"- \[x\] `Alpha\.1\.1` — §1\.1 Target \(archived: Completed/Alpha; note: checked proof; "
+                         r"partial: #17; fp: [0-9a-f]{12}; needs: none\)")
 
-    def test_command(self) -> None:
-        root = self.tree("command", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
+    @staticmethod
+    def command(root: pathlib.Path):
+        """`gen_goals.py` copied into `root`, as a function of its arguments giving (exit status, output)."""
         scripts = root / ".github" / "scripts"
         scripts.mkdir(parents=True)
-        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py"):
+        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py", "section_fingerprints.py"):
             shutil.copy(HERE / name, scripts)
 
         def run(*args):
             r = subprocess.run([sys.executable, "-B", str(scripts / "gen_goals.py"), *args],
                                capture_output=True, text=True)
             return r.returncode, r.stdout + r.stderr
+        return run
+
+    def test_a_worker_key_names_one_section_in_every_list(self) -> None:
+        # `A1` and `Aα1` both serialize to `Fam.A1`: one goal holding both stops at its own check; two goals
+        # holding one each pass their own, and the check across the lists fails
+        root = self.tree("keys", {"Fam": "# Roadmap: clash\n\n### A1 First\n### Aα1 Second\n"}, goals={
+            "One": goal(("Fam", ["A1"])), "Two": goal(("Fam", ["Aα1"]))})
+        tree = gg.GoalTree(root)
+        goals = [gg.GoalFile(tree, root / "goals" / f"{stem}.toml") for stem in ("One", "Two")]
+        self.assertEqual([sorted(g.closure.slug.values()) for g in goals], [["Fam.A1"], ["Fam.A1"]])
+        problems = gg.shared_state([(f"goals/{g.items_path.name}", g.closure, g.closure.area_of) for g in goals])
+        self.assertEqual(problems, ["the worker key `Fam.A1` under `## Fam` names TauCetiRoadmap/Fam/README.md:3 "
+                                    "(in goals/One-items.md) and TauCetiRoadmap/Fam/README.md:4 (in "
+                                    "goals/Two-items.md); a key must name one section in every list"])
+        (root / "goals" / "Both.toml").write_text(goal(("Fam", ["A1", "Aα1"])), encoding="utf-8")
+        self.assertIn("two items would be named Fam.A1", self.error(root, "Both"))
+
+    def test_a_section_has_one_key_in_every_list(self) -> None:
+        # the active roadmap Alpha has the id StableAlpha: an umbrella rooted at its area and a goal rooted at
+        # StableAlpha give its sections the same key, `StableAlpha.1.1` under `## Alpha`; a list that names a
+        # section under another key fails the check
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n"
+        root = self.tree("stable", {"Alpha": alpha}, goals={"G": goal(("StableAlpha", None))},
+                         metadata={"TauCetiRoadmap/Alpha": 'topic = "math.NT"\nid = "StableAlpha"\n'})
+        (root / "umbrellas").mkdir()
+        (root / "umbrellas" / "U.toml").write_text('root = "Alpha"\n', encoding="utf-8")
+        tree = gg.GoalTree(root)
+        g = gg.GoalFile(tree, root / "goals" / "G.toml")
+        umbrella = gg.gu.Goal(tree, root / "umbrellas" / "U.toml", {"root": "Alpha"})
+        self.assertEqual(list(g.closure.slug.values()), ["StableAlpha.1.1"])
+        self.assertEqual(list(umbrella.slug.values()), ["StableAlpha.1.1"])
+        lists = [("umbrellas/U-targets.md", umbrella, lambda u: u.roadmap.area),
+                 ("goals/G-items.md", g.closure, g.closure.area_of)]
+        self.assertEqual(gg.shared_state(lists), [])
+        lists[1] = ("goals/G-items.md", g.closure, lambda u: "Elsewhere")
+        self.assertEqual(gg.shared_state(lists), [
+            "the worker keys of TauCetiRoadmap/Alpha/README.md:3 differ: `StableAlpha.1.1` under `## Alpha` (in "
+            "umbrellas/U-targets.md) and `StableAlpha.1.1` under `## Elsewhere` (in goals/G-items.md); a section "
+            "must have one key in every list"])
+
+    def test_an_active_roadmap_with_an_id_beside_its_archived_namesake(self) -> None:
+        # the archived Lattices keeps its default id; the active one of the same directory name sets
+        # NewLattices: a goal naming both by path, and gen_umbrella.py over the active one, key each by its id
+        goals = {"Both": goal(("Completed/Lattices", ["1.1"]), ("TauCetiRoadmap/Lattices", ["1.1"]))}
+        root = self.tree("namesake", {**SUPPLIERS, "Lattices": LATTICES_NEW}, {"Lattices": LATTICES_OLD}, goals,
+                         {"TauCetiRoadmap/Lattices": 'topic = "math.NT"\nid = "NewLattices"\n'})
+        self.assertEqual({s: (i["area"], i["mark"]) for s, i in self.items(self.generate(root, "Both")).items()},
+                         {"NewLattices.1.1": ("Lattices", " "), "Lattices.1.1": ("Completed/Lattices", "x")})
+        umbrella = gg.gu.Goal(gg.gu.Tree(root), root / "umbrellas" / "U.toml", {"root": "Lattices"})
+        self.assertEqual(sorted(umbrella.slug.values()),
+                         ["Alpha.1.1", "Alpha.1.2", "NewLattices.1.1", "NewLattices.1.2"])
+
+    def test_one_state_per_section_across_lists(self) -> None:
+        # goals A and B both contain Alpha.1.1 and an umbrella does too: `partial: #17`, recorded in A, is
+        # carried into B and into the umbrella's target list; a list's own record stays; B recording
+        # `partial: #18` conflicts, and the check names both records
+        fam = "# Roadmap: fam\n\n### 1.1 Uses\n\n*Needs:* Alpha §1.2.\n"
+        root = self.tree("shared", {**SUPPLIERS, "Fam": fam},
+                         goals={"A": goal(("Alpha", ["1.2"])), "B": goal(("Alpha", ["1.1"]))})
+        (root / "umbrellas").mkdir()
+        (root / "umbrellas" / "U.toml").write_text('root = "Fam"\n', encoding="utf-8")
+        run = self.command(root)
+        subprocess.run([sys.executable, "-B", str(root / ".github" / "scripts" / "gen_umbrella.py"), "--fix"],
+                       capture_output=True, check=True)
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        a = root / "goals" / "A-items.md"
+        a.write_text(a.read_text(encoding="utf-8").replace("- [ ] `Alpha.1.1` — §1.1 First (",
+                                                           "- [ ] `Alpha.1.1` — §1.1 First (partial: #17; "),
+                     encoding="utf-8")
+        code, output = run()
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/B-items.md: differs from the generated file", output)
+        self.assertIn("umbrellas/U-targets.md: differs from the generated file", output)
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        for path in ("goals/B-items.md", "umbrellas/U-targets.md"):
+            item = next(line for line in (root / path).read_text(encoding="utf-8").splitlines()
+                        if line.startswith("- [ ] `Alpha.1.1`"))
+            self.assertRegex(item, r"\(partial: #17; (fp: [0-9a-f]{12}; )?needs: none\)$", path)
+        code, output = run()
+        self.assertEqual(code, 0, output)
+        b = root / "goals" / "B-items.md"
+        b.write_text(b.read_text(encoding="utf-8").replace("partial: #17", "partial: #18"), encoding="utf-8")
+        code, output = run()
+        self.assertEqual(code, 1, output)
+        self.assertIn("TauCetiRoadmap/Alpha/README.md:5: the lists record different state for it: "
+                      "umbrellas/U-targets.md [ ] partial: #17, goals/A-items.md [ ] partial: #17, "
+                      "goals/B-items.md [ ] partial: #18", output)
+        # a clause is compared by its key and value: `Partial:  #17` agrees with `partial: #17` and the agreed
+        # state reaches the umbrella's list again, `Partial: #18` does not
+        b.write_text(b.read_text(encoding="utf-8").replace("partial: #18", "Partial: #18"), encoding="utf-8")
+        code, output = run()
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/B-items.md [ ] Partial: #18", output)
+        b.write_text(b.read_text(encoding="utf-8").replace("Partial: #18", "Partial:  #17"), encoding="utf-8")
+        u = root / "umbrellas" / "U-targets.md"
+        u.write_text(u.read_text(encoding="utf-8").replace("(partial: #17; ", "("), encoding="utf-8")
+        self.assertNotIn("partial: #17", u.read_text(encoding="utf-8"))
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        item = next(line for line in u.read_text(encoding="utf-8").splitlines() if line.startswith("- [ ] `Alpha.1.1`"))
+        self.assertRegex(item, r"\(partial: #17; (fp: [0-9a-f]{12}; )?needs: none\)$")
+        # a mark another list records is carried too: `[x]` in the umbrella's list, `[ ]` in the goals'
+        b.write_text(b.read_text(encoding="utf-8").replace("Partial:  #17", "partial: #17"), encoding="utf-8")
+        u.write_text(u.read_text(encoding="utf-8").replace("- [ ] `Alpha.1.1`", "- [x] `Alpha.1.1`"), encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        self.assertRegex(b.read_text(encoding="utf-8"),
+                         r"\n- \[x\] `Alpha\.1\.1` — §1\.1 First \(partial: #17; fp: [0-9a-f]{12}; needs: none\)\n")
+
+    @staticmethod
+    def sync_step(step_id: str) -> tuple[dict, str]:
+        """The `env` and `run` script of the step `step_id` of the job in `sync-main.yml`."""
+        lines = (HERE.parent / "workflows" / "sync-main.yml").read_text(encoding="utf-8").splitlines()
+        i = lines.index(f"        id: {step_id}")
+        env, run, in_env = {}, [], False
+        while not lines[i].startswith("        run: |"):
+            if lines[i].startswith("          "):
+                if in_env:
+                    key, value = lines[i].strip().split(": ", 1)
+                    env[key] = value
+            else:
+                in_env = lines[i] == "        env:"
+            i += 1
+        for line in lines[i + 1:]:
+            if line.strip() and not line.startswith("          "):
+                break
+            run.append(line[10:])
+        return env, "\n".join(run)
+
+    def test_the_sync_stages_what_the_goals_carry_into_an_umbrella(self) -> None:
+        # main has a goal's `[x]` the umbrella's list does not: the umbrellas and goals steps of sync-main, run
+        # as written, stage the umbrella's list with the `[x]`; after a failed umbrella step they stage only goals
+        fam = "# Roadmap: fam\n\n### 1.1 Uses\n\n*Needs:* Alpha §1.2.\n"
+        for outcome, staged in (("success", ["goals/B-items.md", "umbrellas/U-targets.md"]),
+                                ("failure", ["goals/B-items.md"])):
+            root = self.tree(f"sync-{outcome}", {**SUPPLIERS, "Fam": fam},
+                             goals={"A": goal(("Alpha", ["1.2"])), "B": goal(("Alpha", ["1.1"]))})
+            (root / "umbrellas").mkdir()
+            (root / "umbrellas" / "U.toml").write_text('root = "Fam"\n', encoding="utf-8")
+            run = self.command(root)
+            subprocess.run([sys.executable, "-B", str(root / ".github" / "scripts" / "gen_umbrella.py"), "--fix"],
+                           capture_output=True, check=True)
+            self.assertEqual(run("--fix")[0], 0)
+            a = root / "goals" / "A-items.md"
+            a.write_text(a.read_text(encoding="utf-8").replace("- [ ] `Alpha.1.1`", "- [x] `Alpha.1.1`"),
+                         encoding="utf-8")
+            shim = root.parent / f"bin-{outcome}"
+            shim.mkdir()
+            (shim / "python3").symlink_to(sys.executable)
+            env = {**os.environ, "PATH": f"{shim}{os.pathsep}{os.environ['PATH']}", "PYTHONDONTWRITEBYTECODE": "1",
+                   "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com",
+                   "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.com"}
+            git = lambda *args: subprocess.run(["git", *args], cwd=root, env=env, capture_output=True, text=True,
+                                               check=True).stdout
+            git("init", "-q")
+            git("add", "-A")
+            git("commit", "-q", "-m", "main")
+            outputs = {}
+            for step_id in ("umbrellas", "goals"):
+                step_env, script = self.sync_step(step_id)
+                self.assertEqual(step_env, {"UMBRELLAS": "${{ steps.umbrellas.outcome }}"} if step_id == "goals"
+                                 else {})
+                out = root.parent / f"out-{outcome}-{step_id}"
+                out.touch()
+                r = subprocess.run(["bash", "-c", script], cwd=root, capture_output=True, text=True,
+                                   env={**env, "GITHUB_OUTPUT": str(out), "UMBRELLAS": outcome})
+                self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+                outputs[step_id] = out.read_text(encoding="utf-8")
+            self.assertEqual(git("diff", "--cached", "--name-only").split(), staged, outcome)
+            self.assertEqual(outputs, {"umbrellas": "", "goals": "changed=true\n"}, outcome)
+            if outcome == "success":
+                self.assertIn("- [x] `Alpha.1.1`", git("show", ":umbrellas/U-targets.md"))
+
+    def test_the_goals_check_runs_on_an_umbrella_edit(self) -> None:
+        # an umbrella's target list is an input of the cross-list check, so an edit of it alone runs that check
+        lines = (HERE.parent / "workflows" / "goals.yml").read_text(encoding="utf-8").splitlines()
+        paths = lines[lines.index("    paths:") + 1:]
+        paths = [line.strip()[2:].strip('"') for line in paths[:next(i for i, l in enumerate(paths)
+                                                                   if not l.startswith("      - "))]]
+        self.assertIn("umbrellas/**", paths)
+        self.assertIn("python3 .github/scripts/gen_goals.py", [line.strip()[5:] for line in lines
+                                                               if line.strip().startswith("run: ")])
+
+    def test_command(self) -> None:
+        root = self.tree("command", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
+        run = self.command(root)
 
         code, output = run()
         self.assertEqual(code, 1, output)
@@ -588,7 +893,7 @@ substitution; Alpha §1.2 for the topology.
         root = self.tree("anywhere", SUPPLIERS)
         scripts = root / ".github" / "scripts"
         scripts.mkdir(parents=True)
-        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py"):
+        for name in ("gen_goals.py", "gen_umbrella.py", "roadmap_ids.py", "section_fingerprints.py"):
             shutil.copy(HERE / name, scripts)
         elsewhere = self.base / "elsewhere"
         elsewhere.mkdir()
@@ -619,12 +924,582 @@ substitution; Alpha §1.2 for the topology.
         g = gg.GoalFile(gg.GoalTree(gg.ROOT), path)
         self.assertTrue(g.closure.root_units)
         self.assertEqual(g.closure.unread, [])
+    def fingerprints(self, root: pathlib.Path, stem: str) -> dict[str, str]:
+        return {slug: i["fp"] for slug, i in self.items(self.generate(root, stem)).items()}
+
+    def test_fingerprints(self) -> None:
+        readme = FINGERPRINTED
+        root = self.tree("fp", {"Fp": readme}, goals={"All": goal(("Fp", None))})
+        lean = root / "TauCetiRoadmap" / "Fp" / "Suggested.lean"
+        lean.write_text(SUGGESTED, encoding="utf-8")
+        path = root / "TauCetiRoadmap" / "Fp" / "README.md"
+        first = self.fingerprints(root, "All")
+        self.assertEqual(sorted(first), ["Fp.1.1", "Fp.1.2", "Fp.2.1", "Fp.2.2"])
+        self.assertTrue(all(re.fullmatch(r"[0-9a-f]{12}", v) for v in first.values()), first)
+        self.assertEqual(len(set(first.values())), 4)
+
+        def after(old: str, new: str, text: str = readme) -> dict[str, str]:
+            self.assertIn(old, text)
+            path.write_text(text.replace(old, new), encoding="utf-8")
+            try:
+                return self.fingerprints(root, "All")
+            finally:
+                path.write_text(readme, encoding="utf-8")
+
+        def changed(fps: dict[str, str]) -> list[str]:
+            return sorted(s for s in first if fps[s] != first[s])
+
+        # one section's text: its fingerprint alone
+        self.assertEqual(changed(after("A unit of the ring.", "A unit of the ring, nonzero.")), ["Fp.1.2"])
+        # the conventions: every one
+        self.assertEqual(changed(after("Rings are commutative.", "Rings are commutative and noetherian.")),
+                         sorted(first))
+        # a layer's introduction or Dependencies: its sections
+        self.assertEqual(changed(after("Units first.", "Units first, then norms.")), ["Fp.1.1", "Fp.1.2"])
+        self.assertEqual(changed(after("Layer 1 throughout.", "Layer 1 throughout, §1.2 above all.")),
+                         ["Fp.2.1", "Fp.2.2"])
+        # line endings and white space at the end of lines do not count
+        self.assertEqual(changed(after("\n", "  \r\n")), [])
+        # the signature of a declaration a section names in code font
+        lean.write_text(SUGGESTED.replace("(u : R) : u = u", "(u : R) (h : u ≠ 0) : u = u"), encoding="utf-8")
+        self.assertEqual(changed(self.fingerprints(root, "All")), ["Fp.2.1"])
+        lean.write_text(SUGGESTED.replace("rfl", "by rfl"), encoding="utf-8")
+        self.assertEqual(changed(self.fingerprints(root, "All")), [])
+        # fp is the generator's: it is not read back as a recorded clause
+        items = root / "goals" / "All-items.md"
+        items.write_text(self.generate(root, "All"), encoding="utf-8")
+        self.assertEqual(gg.read_state(items)["Fp.1.1"], (" ", []))
+
+    def test_fingerprints_of_lettered_layers(self) -> None:
+        # a lettered layer's introduction and Dependencies are its sections' alone, and the opening material
+        # ends at the first layer heading, lettered or not
+        readme = "# Roadmap: lettered\n\nOpening.\n\n## Layer A: finite\n\nEvery object here is finite.\n\n" \
+                 "### A.1 First\n\nA thing.\n\n### Dependencies\n\nNone.\n\n## Layer B: separable\n\n" \
+                 "Every object here is separable.\n\n### B.1 Second\n\nAnother thing.\n\n## Layer 1: numbered\n\n" \
+                 "### 1.1 Third\n\nA third thing.\n"
+        root = self.tree("lettered", {"Let": readme}, goals={"All": goal(("Let", None))})
+        path = root / "TauCetiRoadmap" / "Let" / "README.md"
+        first = self.fingerprints(root, "All")
+        self.assertEqual(sorted(first), ["Let.1.1", "Let.A.1", "Let.B.1"])
+
+        def changed(old: str, new: str) -> list[str]:
+            self.assertIn(old, readme)
+            path.write_text(readme.replace(old, new), encoding="utf-8")
+            try:
+                fps = self.fingerprints(root, "All")
+            finally:
+                path.write_text(readme, encoding="utf-8")
+            return sorted(s for s in first if fps[s] != first[s])
+
+        self.assertEqual(changed("is separable.", "is Galois."), ["Let.B.1"])
+        self.assertEqual(changed("is finite.", "is finite and flat."), ["Let.A.1"])
+        self.assertEqual(changed("None.", "Layer 1."), ["Let.A.1"])
+        self.assertEqual(changed("Opening.", "Opening, revised."), sorted(first))
+
+    def test_lean_signatures(self) -> None:
+        sigs = gg.lean_signatures(SUGGESTED)
+        self.assertEqual(sorted(sigs), ["Fp.Unit.self_eq", "Fp.Wrapped", "Fp.norm", "Fp.unit_eq",
+                                        "TopLevel.tail"])
+        self.assertEqual(sigs["Fp.unit_eq"], ("namespace Fp\ntheorem unit_eq {R : Type} [CommRing R] (u : R) : u = u", 1))
+        self.assertEqual(sigs["Fp.norm"][0], "namespace Fp\ndef norm (x : ℕ) (k : ℕ := 2) : ℕ")
+        self.assertEqual(sigs["Fp.Wrapped"][0], "namespace Fp\nstructure Wrapped (R : Type) where\n  val : R")
+        self.assertEqual(sigs["Fp.Unit.self_eq"][0], "namespace Fp\nlemma Unit.self_eq : True")
+        self.assertEqual(sigs["TopLevel.tail"][0], "namespace Fp\ntheorem _root_.TopLevel.tail : True")
+        # a name in code font names a declaration by a tail at least as long as the name it declares
+        (self.base / "Fp").mkdir()
+        (self.base / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
+
+        class Stub:
+            rel = "Fp"
+        _sigs, tails = gg.Fingerprints(self.base).lean(Stub())
+        self.assertEqual(tails["Unit.self_eq"], ["Fp.Unit.self_eq"])
+        self.assertEqual(tails["Fp.unit_eq"], tails["unit_eq"])
+        self.assertNotIn("self_eq", tails)
+        self.assertNotIn("tail", tails)
+        # a `_root_` declaration writes its whole full name
+        self.assertEqual(sigs["TopLevel.tail"][1], 2)
+        self.assertEqual(tails["TopLevel.tail"], ["TopLevel.tail"])
+
+    def test_lean_root_declaration_in_fingerprint(self) -> None:
+        # a section that names a `_root_` declaration by its full name carries its statement, not its proof
+        readme = "# Roadmap: lean\n\n## Layer 1: pins\n\n### 1.1 Full\n\n`TopLevel.tail` holds.\n\n" \
+                 "### 1.2 Short\n\n`tail` holds.\n"
+        lean = "namespace Fp\ntheorem _root_.TopLevel.tail (n : Nat) : n = n := rfl\nend Fp\n"
+        root = self.tree("root-name", {"Lean": readme}, goals={"All": goal(("Lean", None))})
+        path = root / "TauCetiRoadmap" / "Lean" / "Suggested.lean"
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+
+        def changed(old: str, new: str) -> list[str]:
+            self.assertIn(old, lean)
+            path.write_text(lean.replace(old, new), encoding="utf-8")
+            try:
+                fps = self.fingerprints(root, "All")
+            finally:
+                path.write_text(lean, encoding="utf-8")
+            return sorted(s for s in first if fps[s] != first[s])
+
+        self.assertEqual(changed("(n : Nat)", "(n : Int)"), ["Lean.1.1"])
+        self.assertEqual(changed(":= rfl", ":= by rfl"), [])
+
+    def test_lean_obligation_in_fingerprint(self) -> None:
+        # §1.1 names a theorem whose statement binds a `variable`, §1.2 a structure: a changed variable, an
+        # added field or a new `open` changes the fingerprint of the section that names the declaration; a
+        # proof, or a context command in a section already closed, does not
+        readme = "# Roadmap: lean\n\n## Layer 1: pins\n\n### 1.1 Same\n\n`same` holds.\n\n### 1.2 Wrapped\n\n" \
+                 "The structure `Same`.\n"
+        lean = """import Mathlib
+
+structure Same where
+  val : Nat
+
+section
+variable {m : Nat}
+end
+
+variable {n : Nat}
+theorem same : n = n := rfl
+
+theorem other : True := by
+  open Nat in
+  trivial
+"""
+        root = self.tree("lean", {"Lean": readme}, goals={"All": goal(("Lean", None))})
+        path = root / "TauCetiRoadmap" / "Lean" / "Suggested.lean"
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+
+        def changed(old: str, new: str) -> list[str]:
+            self.assertIn(old, lean)
+            path.write_text(lean.replace(old, new), encoding="utf-8")
+            try:
+                fps = self.fingerprints(root, "All")
+            finally:
+                path.write_text(lean, encoding="utf-8")
+            return sorted(s for s in first if fps[s] != first[s])
+
+        self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
+        self.assertEqual(changed("  val : Nat\n", "  val : Nat\n  positive : val > 0\n"), ["Lean.1.2"])
+        self.assertEqual(changed("  val : Nat\n", "  val : Int\n"), ["Lean.1.2"])
+        self.assertEqual(changed("variable {n : Nat}\n", "variable {n : Nat}\nopen Real\n"), ["Lean.1.1"])
+        self.assertEqual(changed("n = n := rfl", "n = n := by rfl"), [])
+        self.assertEqual(changed("  open Nat in\n  trivial", "  exact trivial"), [])
+        self.assertEqual(changed("variable {m : Nat}", "variable {m : Int}"), [])
+        # a proof's wrapper whose `in` is on the next line is no context for the declarations after it
+        for wrapper in ("open Nat\n ", "set_option maxRecDepth 600\n ", "open Nat renaming succ -> next",
+                        "open Nat renaming succ → next, pred → prev", "open Nat hiding succ\n   pred"):
+            lean = f"theorem seed : True := by\n  {wrapper} in trivial\n\ntheorem same : True := trivial\n"
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed(wrapper, wrapper.replace("Nat", "Int").replace("600", "700").replace("next", "after")), [])
+            self.assertEqual(gg.lean_signatures(lean)["same"][0], "theorem same : True")
+        # a command-level `open` stays context when a later command holds a wrapper of its own
+        for later in ("#check (open Nat in 1)", "example := open Nat in 1", "open Nat in\nexample := 1",
+                      "unseal foo in\n#check 1"):
+            lean = f"open N1\n{later}\n\ntheorem same (x : T) : x = x := rfl\n"
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed("open N1", "open N2"), ["Lean.1.1"], later)
+        # a command that ends in `in` scopes the command after it and no later one
+        for wrapper, after in (("open N1 in", "theorem earlier (x : T) : x = x := rfl"),
+                               ("open N1 in\nset_option maxRecDepth 600 in", "theorem earlier : True := trivial"),
+                               ("variable (y : N1) in", "theorem earlier : y = y := rfl"),
+                               ("open N1 in", "example : T := 1"), ("open N1 in", "instance : Inhabited T := ⟨1⟩")):
+            lean = f"{wrapper}\n{after}\n\ntheorem same : True := trivial\n\n{wrapper}\ntheorem other : True := trivial\n"
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed(wrapper + "\n" + after, wrapper.replace("N1", "N2") + "\n" + after), [], wrapper + after)
+            self.assertEqual(gg.lean_signatures(lean)["same"][0], "theorem same : True")
+            self.assertEqual(gg.lean_signatures(lean)["other"][0], wrapper + "\ntheorem other : True")
+        # an `example`, a `#check` or another command that gives no signature ends the command before it, a
+        # context command, a scope or a structure, and is in no signature
+        for lean, old, new, full, sig in (
+                ("variable {n : Nat}\nexample : True := trivial\ntheorem same : n = n := rfl\n",
+                 "trivial", "by trivial", "same", "variable {n : Nat}\ntheorem same : n = n"),
+                ("open Nat\n@[simp] example : True :=\n  trivial\n\ntheorem same : True := trivial\n",
+                 "  trivial\n\n", "  by trivial\n\n", "same", "open Nat\ntheorem same : True"),
+                ("section\nvariable {n : Nat}\n#check (1 : Nat)\ntheorem same : n = n := rfl\nend\n",
+                 "(1 : Nat)", "(2 : Nat)", "same", "section\nvariable {n : Nat}\ntheorem same : n = n"),
+                ("namespace N\nexample : True := trivial\ntheorem same : True := rfl\nend N\n",
+                 "trivial", "by trivial", "N.same", "namespace N\ntheorem same : True"),
+                ("structure Same where\n  val : Nat\nexample : Same := ⟨1⟩\n",
+                 "⟨1⟩", "⟨2⟩", "Same", "structure Same where\n  val : Nat")):
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed(old, new), [], lean)
+            self.assertEqual(gg.lean_signatures(lean)[full][0], sig)
+        # a `mutual` block's `end` closes the block, not the section around it
+        lean = "namespace Demo\nsection\nvariable {n : Nat}\nmutual\ndef f : Nat → Nat\n  | 0 => 0\n  | k + 1 => g k\n" \
+               "def g : Nat → Nat\n  | 0 => 0\n  | k + 1 => f k\nend\ntheorem same : n = n := rfl\nend\nend Demo\n"
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+        self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
+        self.assertEqual(gg.lean_signatures(lean)["Demo.same"][0],
+                         "namespace Demo\nsection\nvariable {n : Nat}\ntheorem same : n = n")
+        # the same inside an indented namespace: a context command after a declaration at its indentation is
+        # in scope for the next one, while a tactic block's `open ... in`, indented past its theorem, is not
+        lean = """import Mathlib
+
+namespace Demo
+  theorem seed : True := trivial
+  variable {n : Nat}
+  theorem same : n = n := rfl
+
+  theorem other : True := by
+    open Nat in
+    trivial
+end Demo
+"""
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+        self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
+        self.assertEqual(changed("n = n := rfl", "n = n := by rfl"), [])
+        self.assertEqual(changed("    open Nat in\n    trivial", "    exact trivial"), [])
+        self.assertEqual(gg.lean_signatures(lean)["Demo.same"][0],
+                         "namespace Demo\n  variable {n : Nat}\n  theorem same : n = n")
+        # a context command indented deeper than the command before it, or than column zero, is still in scope
+        for lean in ("  variable {n : Nat}\n  theorem same : n = n := rfl\n",
+                     "namespace Demo\ntheorem seed : True := trivial\n  variable {n : Nat}\n"
+                     "  theorem same : n = n := rfl\nend Demo\n"):
+            path.write_text(lean, encoding="utf-8")
+            first = self.fingerprints(root, "All")
+            self.assertEqual(changed("variable {n : Nat}", "variable {n : Int}"), ["Lean.1.1"])
+
+    def test_lean_headers_with_priority_or_visibility(self) -> None:
+        # an instance's priority before its name, and `public`, leave the declaration named
+        readme = "# Roadmap: lean\n\n## Layer 1: pins\n\n### 1.1 Huber\n\n`IsAdicRing.isHuberRing` holds.\n\n" \
+                 "### 1.2 Same\n\n`same` holds.\n"
+        lean = """namespace IsAdicRing
+instance (priority := 100) isHuberRing [IsAdicRing A] : IsHuberRing A := by
+  exact inferInstance
+end IsAdicRing
+
+public theorem same (n : Nat) : n = n := rfl
+"""
+        sigs = gg.lean_signatures(lean)
+        self.assertEqual(sigs["IsAdicRing.isHuberRing"][0], "namespace IsAdicRing\n"
+                         "instance (priority := 100) isHuberRing [IsAdicRing A] : IsHuberRing A")
+        self.assertEqual(sigs["same"][0], "public theorem same (n : Nat) : n = n")
+        root = self.tree("headers", {"Lean": readme}, goals={"All": goal(("Lean", None))})
+        path = root / "TauCetiRoadmap" / "Lean" / "Suggested.lean"
+        path.write_text(lean, encoding="utf-8")
+        first = self.fingerprints(root, "All")
+
+        def changed(old: str, new: str) -> list[str]:
+            self.assertIn(old, lean)
+            path.write_text(lean.replace(old, new), encoding="utf-8")
+            try:
+                fps = self.fingerprints(root, "All")
+            finally:
+                path.write_text(lean, encoding="utf-8")
+            return sorted(s for s in first if fps[s] != first[s])
+
+        self.assertEqual(changed("[IsAdicRing A] :", "[IsAdicRing A] [IsNoetherianRing A] :"), ["Lean.1.1"])
+        self.assertEqual(changed("exact inferInstance", "infer_instance"), [])
+        self.assertEqual(changed("(n : Nat)", "(n : Int)"), ["Lean.1.2"])
+
+    def test_umbrella_and_goal_share_fingerprints(self) -> None:
+        # an umbrella's target list and a goal's items file give one section one fingerprint, under one rule
+        root = self.tree("shared-fp", {"Fp": FINGERPRINTED}, goals={"All": goal(("Fp", None))})
+        (root / "TauCetiRoadmap" / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
+        (root / "umbrellas").mkdir()
+        (root / "umbrellas" / "U.toml").write_text('root = "Fp"\n', encoding="utf-8")
+        umbrella = gg.gu.Goal(gg.gu.Tree(root), root / "umbrellas" / "U.toml", {"root": "Fp"}).targets_text()
+        self.assertIn(gg.FP_RULE_LINE, umbrella.splitlines())
+        from_umbrella = {slug: i["fp"] for slug, i in self.items(umbrella).items()}
+        self.assertEqual(sorted(from_umbrella), ["Fp.1.1", "Fp.1.2", "Fp.2.1", "Fp.2.2"])
+        self.assertEqual(from_umbrella, self.fingerprints(root, "All"))
+        # read back, the umbrella's `fp:` is the generator's clause, not a recorded one
+        (root / "umbrellas" / "U-targets.md").write_text(umbrella, encoding="utf-8")
+        self.assertEqual(gg.gu.read_state(root / "umbrellas" / "U-targets.md")["Fp.1.1"], (" ", []))
+
+    def test_changed(self) -> None:
+        root = self.tree("changed", {"Fp": FINGERPRINTED, "Alpha": SUPPLIERS["Alpha"]}, goals={})
+        (root / "TauCetiRoadmap" / "Fp" / "Suggested.lean").write_text(SUGGESTED, encoding="utf-8")
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        path = root / "TauCetiRoadmap" / "Fp" / "README.md"
+        # §1.2 renumbered to §1.3 under a new §1.2; §2.2 removed; §2.1 edited
+        path.write_text(FINGERPRINTED.replace("### 1.2 Units\n", "### 1.2 Ideals of the ring\n\nIdeals.\n\n"
+                                              "### 1.3 Units\n")
+                        .replace("### 2.2 Norms of units\n\nNorms.\n", "")
+                        .replace("`unit_eq` holds.", "`unit_eq` holds, and more."), encoding="utf-8")
+        found = gg.changed_sections(*(gg.GoalTree(r, strict=False) for r in (self.checkout(root), root)))
+        text = "\n".join(found)
+        self.assertEqual(found[0], "- TauCetiRoadmap/Fp")
+        self.assertIn("`Fp.1.2` (TauCetiRoadmap/Fp/README.md:15): reassigned, “Units” → “Ideals of the ring”; "
+                      "that title is now `Fp.1.3`", text)
+        self.assertIn("`Fp.2.2` (TauCetiRoadmap/Fp/README.md:", text)
+        self.assertIn("removed (was “Norms of units”)", text)
+        self.assertRegex(text, r"`Fp\.2\.1` \(TauCetiRoadmap/Fp/README\.md:\d+\): fp [0-9a-f]{12} → [0-9a-f]{12}, "
+                               r"changed: own text\n")
+        self.assertNotIn("Alpha", text)
+        self.assertNotIn("Fp.1.1", text)
+        # the command reads BASE from the repository; a title edited, not replaced, is a change, not a reassignment
+        path.write_text(FINGERPRINTED.replace("### 1.2 Units", "### 1.2 Units of the ring")
+                        .replace("Rings are commutative.", "Rings are commutative and reduced."), encoding="utf-8")
+        run = self.command(root)
+        code, output = run("--changed", "HEAD")
+        self.assertEqual(code, 0, output)
+        self.assertIn("  - the opening material changed: every fingerprint of Fp changes\n", output)
+        self.assertIn("changed: own text; title “Units” → “Units of the ring”", output)
+        self.assertNotIn("reassigned", output)
+        code, output = run("--changed", "no-such-commit")
+        self.assertEqual(code, 1, output)
+
+    def test_validate(self) -> None:
+        # `--validate BASE` fails on what a change makes invalid, and not on generated files gone stale or on a
+        # problem BASE already has
+        alpha = "# Roadmap: alpha\n\n### 1.1 First\n\n*Needs:* Beta §1.1; Beta §8.8.\n\n### 1.2 Second\n"
+        beta = "# Roadmap: beta\n\n### 1.1 Base\n"
+        root = self.tree("validate", {"Alpha": alpha, "Beta": beta}, goals={"G": goal(("Alpha", ["1.1"]))})
+        run = self.command(root)
+        self.assertEqual(run("--fix")[0], 0)
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        readme = root / "TauCetiRoadmap" / "Alpha" / "README.md"
+
+        def validate(text: str) -> tuple[int, str]:
+            readme.write_text(text, encoding="utf-8")
+            try:
+                return run("--validate", "HEAD")
+            finally:
+                readme.write_text(alpha, encoding="utf-8")
+
+        self.assertEqual(run("--validate", "HEAD"), (0, "The goals are valid, and no item is newly held against "
+                                                         "HEAD.\n"))
+        # an edit that leaves the items file stale: the check fails, validation does not
+        code, output = validate(alpha.replace("### 1.1 First\n", "### 1.1 First\n\nMore text.\n"))
+        self.assertEqual(code, 0, output)
+        readme.write_text(alpha.replace("### 1.1 First\n", "### 1.1 First\n\nMore text.\n"), encoding="utf-8")
+        self.assertIn("goals/G-items.md: differs from the generated file", run()[1])
+        readme.write_text(alpha, encoding="utf-8")
+        # a newly unresolved reference; the one BASE has (Beta §8.8) is not new
+        code, output = validate(alpha.replace("*Needs:* Beta §1.1;", "*Needs:* Beta §9.9;"))
+        self.assertEqual(code, 1, output)
+        self.assertIn("  - G: `Alpha.1.1`: unresolved reference Beta §9.9\n", output)
+        self.assertNotIn("§8.8", output)
+        # a root that no longer resolves, and a cycle nothing sets aside
+        code, output = validate(alpha.replace("### 1.1 First", "### 1.3 First"))
+        self.assertEqual(code, 1, output)
+        self.assertIn("  - new: goals/G.toml: root Alpha: TauCetiRoadmap/Alpha/README.md defines no section or "
+                      "layer '1.1'", output)
+        code, output = validate(alpha.replace("*Needs:* Beta §1.1;", "*Needs:* 1.2; Beta §1.1;") + "\n*Needs:* 1.1.\n")
+        self.assertEqual(code, 1, output)
+        self.assertIn("new: goals/G.toml: a cycle among its items", output)
+        # a new goal that holds an item for a reference BASE already could not resolve is not newly invalid
+        (root / "goals" / "H.toml").write_text(goal(("Alpha", ["1.1"])), encoding="utf-8")
+        self.assertEqual(run("--validate", "HEAD")[0], 0)
+        (root / "goals" / "H.toml").unlink()
+        # without BASE, every problem fails it
+        readme.write_text(alpha.replace("### 1.1 First", "### 1.3 First"), encoding="utf-8")
+        self.assertEqual(run("--validate")[0], 1)
+        readme.write_text(alpha, encoding="utf-8")
+        # a supplier deleted: what cited it is newly held
+        shutil.rmtree(root / "TauCetiRoadmap" / "Beta")
+        code, output = run("--validate", "HEAD")
+        self.assertEqual(code, 1, output)
+        self.assertIn("  - G: `Alpha.1.1`: unresolved reference Beta §1.1\n", output)
+        # a citation of a roadmap no commit has, in canonical form, is newly unresolved too
+        subprocess.run(git + ["checkout", "-q", "--", "."], check=True)
+        code, output = validate(alpha.replace("*Needs:* Beta §1.1;", "*Needs:* Beta §1.1; MissingRoadmap §1.1;"))
+        self.assertEqual(code, 1, output)
+        self.assertIn("  - G: `Alpha.1.1`: unresolved reference MissingRoadmap §1.1\n", output)
+        # so is one of a single word or an acronym under the package prefix
+        for name, ident in (("Missing", "1.1"), ("PDE", "1.1"), ("Missing", "P1.18")):
+            code, output = validate(alpha.replace("*Needs:* Beta §1.1;",
+                                                  f"*Needs:* Beta §1.1; TauCetiRoadmap.{name} §{ident};"))
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"  - G: `Alpha.1.1`: unresolved reference {name} §{ident}\n", output)
+
+    def test_validate_compares_the_section(self) -> None:
+        # a reference BASE could not resolve exempts a hold only where that section was held for it at BASE
+        alpha = "# Roadmap: alpha\n\nFor background, see Beta §9.9.\n\n### 1.1 First\n\n### 1.2 Second\n\n" \
+                "*Needs:* Beta §7.7.\n"
+        root = self.tree("validate-section", {"Alpha": alpha, "Beta": "# Roadmap: beta\n\n### 1.1 Base\n"},
+                         goals={"G": goal(("Alpha", ["1.1"]))})
+        run = self.command(root)
+        self.assertEqual(run("--fix")[0], 0)
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-qm", "base"], check=True)
+        readme = root / "TauCetiRoadmap" / "Alpha" / "README.md"
+        # cited in prose, needed by another section, mentioned nowhere: each is newly held in §1.1
+        for ident in ("9.9", "7.7", "8.8"):
+            readme.write_text(alpha.replace("### 1.1 First\n", f"### 1.1 First\n\n*Needs:* Beta §{ident}.\n"),
+                              encoding="utf-8")
+            code, output = run("--validate", "HEAD")
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"  - G: `Alpha.1.1`: unresolved reference Beta §{ident}\n", output)
+        readme.write_text(alpha, encoding="utf-8")
+        # a new goal that brings in §1.2, held at BASE for its own need, is not newly held
+        (root / "goals" / "H.toml").write_text(goal(("Alpha", ["1.2"])), encoding="utf-8")
+        self.assertEqual(run("--validate", "HEAD"), (0, "The goals are valid, and no item is newly held against "
+                                                         "HEAD.\n"))
+
+    def test_assignable(self) -> None:
+        # an assignable goal with a held route choice, a cycle set aside, an archived root and a recorded clause
+        route = "# Roadmap: route\n\n### 1.1 A\n\n*Needs:* 1.2 or 1.3; Alpha §1.2.\n\n### 1.2 B\n\n" \
+                "*Needs:* 1.1.\n\n### 1.3 C\n"
+        alpha = SUPPLIERS["Alpha"].replace("### 1.1 First\n", "### 1.1 First\n\n*Needs:* 1.2.\n")
+        work = goal(("Route", ["1.1", "1.2"]), ("LatticesWithForms", None), assignable=True)
+        root = self.tree("assignable", {**SUPPLIERS, "Alpha": alpha, "Route": route}, {"Lattices": LATTICES_OLD},
+                         {"Work": work}, {"Completed/Lattices": 'topic = "math.NT"\nid = "LatticesWithForms"\n'})
+        exceptions = root / "goals" / gg.EXCEPTIONS
+        exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2")]), encoding="utf-8")
+        run = self.command(root)
+        items_path = root / "goals" / "Work-items.md"
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        items_path.write_text(items_path.read_text(encoding="utf-8").replace("§1.2 Base (", "§1.2 Base (partial: #3; "),
+                              encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        text = items_path.read_text(encoding="utf-8")
+        self.assertEqual(text.splitlines()[1:3], ["<!-- tauceti-targets:v1 -->", "<!-- fingerprint-rule: 1 -->"])
+        self.assertIn("This list is a work list: `tauceti work --goal Work`", text)
+        self.assertNotIn("not yet a work list", text)
+        loaded, problems = worker_read(text)
+        self.assertEqual(problems, [])
+        self.assertEqual(loaded["Route.1.1"][1:], (["Alpha.1.2"], ["held: route choice Route §1.2 or Route §1.3",
+                                                                   loaded["Route.1.1"][2][1]]))
+        self.assertIn("partial: #3", loaded["Alpha.1.2"][2])
+        self.assertEqual(loaded["Alpha.1.1"][1], [])                  # the edge set aside is not a need
+        self.assertNotIn("LatticesWithForms.1.1", loaded)             # under `## Completed/...`, skipped
+        self.assertIn("\n## Completed/Lattices\n- [x] `LatticesWithForms.1.1`", text)
+        self.assertEqual(sorted(loaded), ["Alpha.1.1", "Alpha.1.2", "Route.1.1", "Route.1.2"])
+
+        def refused(why: str) -> None:
+            code, output = run()
+            self.assertEqual(code, 1, output)
+            self.assertIn(f"goals/Work.toml: `assignable = true` is refused while the goal has {why}; its items file "
+                          "carries no target-list marker until then", output)
+            self.assertIn("goals/Work-items.md: differs from the generated file", output)
+            code, output = run("--fix")
+            self.assertEqual(code, 1, output)
+            self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1][:1], ["no target-list marker"])
+            self.assertIn("not yet a work list", items_path.read_text(encoding="utf-8"))
+
+        def passes() -> None:
+            code, output = run("--fix")
+            self.assertEqual(code, 0, output)
+            self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1], [])
+
+        # a cycle nothing sets aside
+        exceptions.write_text(gg.exceptions_text([]), encoding="utf-8")
+        refused("a cycle nothing sets aside")
+        exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2")]), encoding="utf-8")
+        passes()
+        # an exception the goal does not state
+        exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2"), ("Alpha.1.2", "Route.1.1")]),
+                              encoding="utf-8")
+        refused("an edge of goals/cycle-exceptions.toml it does not state")
+        exceptions.write_text(gg.exceptions_text([("Alpha.1.1", "Alpha.1.2")]), encoding="utf-8")
+        passes()
+        # another list records other state for one of its sections
+        (root / "goals" / "Other.toml").write_text(goal(("Alpha", ["1.2"])), encoding="utf-8")
+        passes()
+        other = root / "goals" / "Other-items.md"
+        other.write_text(other.read_text(encoding="utf-8").replace("partial: #3", "partial: #4"), encoding="utf-8")
+        refused("conflicting recorded state")
+        other.unlink()
+        (root / "goals" / "Other.toml").unlink()
+        passes()
+        # a root that no longer resolves: the list loses its marker
+        (root / "goals" / "Work.toml").write_text(work.replace('"Route"', '"Omega"'), encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/Work.toml: `assignable = true` is refused while the goal does not resolve; "
+                      "goals/Work-items.md loses its target-list marker", output)
+        self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1][:1], ["no target-list marker"])
+        # without `assignable`, nothing changes
+        (root / "goals" / "Work.toml").write_text(work.replace("assignable = true\n", ""), encoding="utf-8")
+        code, output = run("--fix")
+        self.assertEqual(code, 0, output)
+        self.assertIn("not yet a work list", items_path.read_text(encoding="utf-8"))
+        (root / "goals" / "Work.toml").write_text(work.replace("assignable = true", 'assignable = "yes"'),
+                                                  encoding="utf-8")
+        code, output = run()
+        self.assertIn("goals/Work.toml: `assignable` must be `true` or `false`", output)
+
+    def test_assignable_unwritable(self) -> None:
+        # an archived root moved to a directory whose name the `archived:` clause cannot hold: the list cannot be
+        # written, validation says so, and the old list loses its marker
+        root = self.tree("unwritable", {"Work": "# Roadmap: work\n\n### 1.1 One\n"},
+                         {"Alpha": "# Roadmap: alpha\n\n### 1.1 Done\n"},
+                         {"W": goal(("Work", None), ("Alpha", None), assignable=True)},
+                         {"Completed/Alpha": 'topic = "math.NT"\nid = "Alpha"\n'})
+        run = self.command(root)
+        items_path = root / "goals" / "W-items.md"
+        self.assertEqual(run("--fix")[0], 0)
+        self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1], [])
+        (root / "Completed" / "Alpha").rename(root / "Completed" / "Alpha (old)")
+        refusal = ("goals/W.toml: `assignable = true` is refused while its items file cannot be written; "
+                   "goals/W-items.md loses its target-list marker")
+        code, output = run("--validate")
+        self.assertEqual(code, 1, output)
+        self.assertIn("holds a parenthesis or `;`", output)
+        self.assertIn(refusal, output)
+        code, output = run("--fix")
+        self.assertEqual(code, 1, output)
+        self.assertIn(refusal, output)
+        self.assertEqual(worker_read(items_path.read_text(encoding="utf-8"))[1][:1], ["no target-list marker"])
+
+    def test_assignable_keys(self) -> None:
+        # `Fam.A1` names two sections across the lists: the assignable goal is refused, the other is not
+        root = self.tree("keys-work", {"Fam": "# Roadmap: clash\n\n### A1 First\n### Aα1 Second\n"}, goals={
+            "One": goal(("Fam", ["A1"]), assignable=True), "Two": goal(("Fam", ["Aα1"]))})
+        code, output = self.command(root)("--fix")
+        self.assertEqual(code, 1, output)
+        self.assertIn("goals/One.toml: `assignable = true` is refused while the goal has a worker key that names "
+                      "two sections;", output)
+        self.assertNotIn("Two.toml: `assignable", output)
+        self.assertNotIn("tauceti-targets", (root / "goals" / "One-items.md").read_text(encoding="utf-8"))
+
+    def test_clauses_read_back(self) -> None:
+        # the worker reads an item's last parenthesis as its clauses: a clause holding one is refused
+        root = self.tree("clauses", SUPPLIERS, goals={"Small": goal(("Alpha", ["1.2"]))})
+        g = gg.GoalFile(gg.GoalTree(root), root / "goals" / "Small.toml")
+        u = next(u for u, s in g.closure.slug.items() if s == "Alpha.1.2")
+        g.closure.holds[u] = ["route choice (one of two)"]
+        with self.assertRaises(gg.GoalError) as cm:
+            g.text()
+        self.assertIn("'route choice (one of two)' holds a parenthesis or `;`", str(cm.exception))
+        g.closure.holds[u] = []
+        g.closure.state["Alpha.1.2"] = (" ", ["note: a; b"])
+        with self.assertRaises(gg.GoalError):
+            g.text()
+
+    def test_changed_follows_the_id_before_the_path(self) -> None:
+        # Alpha is archived with its id and a strengthened §1.1, and a new roadmap takes its directory name:
+        # the archived one is Alpha's successor, the new one is not
+        alpha = SUPPLIERS["Alpha"]
+        old = self.tree("ids-old", {"Alpha": alpha},
+                        metadata={"TauCetiRoadmap/Alpha": 'topic = "math.NT"\nid = "OriginalAlpha"\n'})
+        new = self.tree("ids-new", {"Alpha": alpha}, {"Alpha": alpha.replace("### 1.1 First\n", "### 1.1 First\n\nMore.\n")},
+                        metadata={"TauCetiRoadmap/Alpha": 'topic = "math.NT"\nid = "NewAlpha"\n',
+                                  "Completed/Alpha": 'topic = "math.NT"\nid = "OriginalAlpha"\n'})
+        found = gg.changed_sections(*(gg.GoalTree(r, strict=False) for r in (old, new)))
+        self.assertEqual(found[0], "- Completed/Alpha (was TauCetiRoadmap/Alpha)")
+        self.assertRegex(found[1], r"^  - `OriginalAlpha\.1\.1` \(Completed/Alpha/README\.md:5\): fp [0-9a-f]{12} → "
+                                   r"[0-9a-f]{12}, changed: own text$")
+        self.assertEqual(len(found), 2, found)
+
+    def checkout(self, root: pathlib.Path) -> pathlib.Path:
+        out = self.base / "at-head"
+        gg.checkout_at(root, "HEAD", out)
+        return out
 
     def test_this_repository(self) -> None:
         tree = gg.GoalTree(gg.ROOT)
         for path in gg.goal_paths(gg.ROOT):
             g = gg.GoalFile(tree, path)
-            self.assertNotIn("<!--", g.text(), path.name)
+            self.assertEqual("tauceti-targets" in g.text(), bool(g.config.get("assignable")), path.name)
 
 
 if __name__ == "__main__":

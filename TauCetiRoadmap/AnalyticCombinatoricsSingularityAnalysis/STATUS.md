@@ -1,35 +1,46 @@
-<!--tauceti-status:v1 {"roadmap":"AnalyticCombinatoricsSingularityAnalysis","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2","ts":"2026-12-08T23:35:00Z"}-->
-<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"full expansion of [z^n](1-z)^(-alpha) with polynomial coefficients e_k, and the logarithmic scale","state":"untouched"},{"id":"Layer 3","remaining":"big-O, little-o and equivalence transfer on Delta-domains; several dominant singularities","state":"untouched"},{"id":"Layer 4","remaining":"singular differentiation and integration on Delta-domains; needs only Layer 1","state":"untouched"},{"id":"Layer 5","remaining":"Pringsheim's theorem, the Daffodil lemma, and the square-root singularity of tree functions","state":"untouched"},{"id":"Layer 6","remaining":"Hayman's quantities a(r), b(r), the admissibility predicate, the coefficient theorem, products and exp of polynomials","state":"untouched"}],"readme_sha":"a8d23a28532c8e7890a9fe4f8fbbde1ed4e5a869806edf7f1b3828064ce9d9bc","roadmap":"AnalyticCombinatoricsSingularityAnalysis","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+<!--tauceti-status:v1 {"roadmap":"AnalyticCombinatoricsSingularityAnalysis","to_sha":"bc7cb2e1eadb2c76f818a520eb6957b25df51b1f","ts":"2026-12-15T02:42:58Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 1","state":"done"},{"id":"Layer 2","remaining":"full expansion with polynomial coefficients e_k(alpha), the logarithmic expansion of standardCoeff, and the shifted-harmonic formula","state":"partial"},{"id":"Layer 3","remaining":"big-O and little-o transfer on Delta-domains, algebraic-singularity transfer, several dominant singularities","state":"untouched"},{"id":"Layer 4","remaining":"singular integration (integral_isBigO_of_isBigO) and the termwise-differentiated expansion corollary","state":"partial"},{"id":"Layer 5","remaining":"the Daffodil lemma and tree functions: existence, square-root singularity, coefficient asymptotics","state":"partial"},{"id":"Layer 6","remaining":"Hayman's a(r), b(r), the admissibility predicate, the local Gaussian law, the coefficient theorem, products","state":"untouched"}],"readme_sha":"a8d23a28532c8e7890a9fe4f8fbbde1ed4e5a869806edf7f1b3828064ce9d9bc","roadmap":"AnalyticCombinatoricsSingularityAnalysis","to_sha":"bc7cb2e1eadb2c76f818a520eb6957b25df51b1f"}-->
 # Status: AnalyticCombinatoricsSingularityAnalysis
 
-This file documents the status of the AnalyticCombinatoricsSingularityAnalysis roadmap up until `d5573ad` (2026-12-08T23:35:00Z). There may have been subsequent updates.
+This file documents the status of the AnalyticCombinatoricsSingularityAnalysis roadmap up until `bc7cb2e` (2026-12-15T02:42:58Z). There may have been subsequent updates.
 
 It is generated, and its prose is not security-validated; see
 https://github.com/TauCetiProject/TauCetiProgress for what that means.
 
 ## Where this roadmap stands
 
-**At a glance.** Layer 1 is done: Δ-domains are defined, together with the geometry that the contour arguments rely on. Nothing has landed yet for the standard scale, the transfer theorems, singular differentiation and integration, Pringsheim's theorem and tree functions, or Hayman's method (Layers 2–6).
+**At a glance.** Layer 1 (Δ-domains) is done. Three later layers have their first headline results: the leading term of the standard scale, singular differentiation, and Pringsheim's theorem. The full and logarithmic expansions, singular integration, the Daffodil lemma and tree functions are still open. The transfer theorems (Layer 3) and Hayman's method (Layer 6) have not begun.
 
 ### Named results
 
-- **The basic geometry of Δ-domains** — for `0 ≤ φ ≤ π/2` and `R ≥ 1`, the domain `Δ(φ, R)` is open, star-shaped about `0`, contains the open unit disc and has the singularity `1` in its closure, exactly as Layer 1 asks ([`deltaDomain_basic`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.deltaDomain_basic)).
-- **Rescaling to the unit singularity** — for `ζ ≠ 0`, `ζ w` lies in the Δ-domain at `ζ` exactly when `w` lies in `Δ(φ, R)`, so a function near a singularity at `ζ` can be moved to one near `1` ([`mul_mem_deltaDomainAt_iff`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.mul_mem_deltaDomainAt_iff)).
+- **Pringsheim's theorem**: a power series with nonnegative coefficients and radius of convergence `R ∈ (0, ∞)` cannot be continued analytically to a neighbourhood of `R`, so the series is singular at `R` itself ([`not_analyticAt_radius`](https://taucetiproject.org/docs/TauCeti/Analysis/Analytic/Pringsheim.html#TauCeti.not_analyticAt_radius)).
+- **Leading term of the binomial coefficients**: for every complex `α`, `[zⁿ](1 − z)^(−α) ∼ n^(α−1)/Γ(α)`. A [first-order rate](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/RingChoose.html#TauCeti.isBigO_ringChoose_add_sub_one_sub) gives an error of `O(n^(Re α − 2))` ([`isEquivalent_ringChoose_add_sub_one`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/RingChoose.html#TauCeti.isEquivalent_ringChoose_add_sub_one)).
+- **Singular differentiation** (Flajolet–Sedgewick, Theorem VI.8): if `g = O(|1 − z|^A)` on a Δ-domain, then `g′ = O(|1 − z|^(A−1))` on every narrower one ([`isBigO_deriv_of_isBigO_deltaDomain`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/SingularDifferentiation.html#TauCeti.isBigO_deriv_of_isBigO_deltaDomain)).
+- **The logarithmic factor**: `λ(z) = −log(1 − z)/z` is holomorphic off `[1, ∞)`, has positive real part on the closed unit disc minus `1`, and equals `∑ zⁿ/(n + 1)` on the disc ([`logFactor_basic`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/LogFactor.html#TauCeti.logFactor_basic)).
+- **The basic geometry of Δ-domains**: for `0 ≤ φ ≤ π/2` and `R ≥ 1`, `Δ(φ, R)` is open and star-shaped about `0`, contains the unit disc, and has `1` in its closure ([`deltaDomain_basic`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.deltaDomain_basic)).
 
 ### Notable definitions and infrastructure
 
-- **The Δ-domain** `Δ(φ, R)`: the disc of radius `R` with the closed sector `{1 + w | |arg w| ≤ φ}` removed, following Flajolet–Sedgewick's Definition VI.1. Every transfer theorem in Layer 3 and every closure result in Layer 4 is stated on this domain ([`deltaDomain`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.deltaDomain)).
-- **The Δ-domain at a point** `ζ`: the preimage of `Δ(φ, R)` under `z ↦ z/ζ`. This is the form needed for a dominant singularity `ρ ≠ 1` and for several singularities on one circle ([`deltaDomainAt`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.deltaDomainAt)).
-- **Membership as a cone inequality**: for `0 ≤ φ ≤ π`, `z ∈ Δ(φ, R)` exactly when `z − 1` lies outside a closed convex cone. Openness and star-shape then reduce to continuity and convexity ([`mem_deltaDomain_iff_re_lt`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.mem_deltaDomain_iff_re_lt)).
+- **The Δ-domain** `Δ(φ, R)` and its copy at a point `ζ`. Every transfer and closure result is stated on these domains ([`deltaDomain`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/DeltaDomain.html#TauCeti.deltaDomain)).
+- **The standard functions** `(1 − z)^(−α) λ(z)^β` and their Taylor coefficients. Every standard function is holomorphic on [one common Δ-domain](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/LogFactor.html#TauCeti.exists_one_lt_differentiableOn_standardFn_deltaDomain), which is the input that the multi-singularity theorem of §3.3 needs ([`standardFn`](https://taucetiproject.org/docs/TauCeti/Analysis/Complex/SingularityAnalysis/LogFactor.html#TauCeti.standardFn)).
+- **A rate of convergence from the increments**: if `v n → L` with increments `O(m^(−(k+1)))`, then `v n − L = O(n^(−k))`. This telescoping argument produced the first-order rate and is the natural tool for the higher terms ([`isBigO_sub_of_tendsto_of_isBigO_succ_sub`](https://taucetiproject.org/docs/TauCeti/Analysis/Asymptotics/Sum/Telescoping.html#TauCeti.isBigO_sub_of_tendsto_of_isBigO_succ_sub)).
 
 ### Roadmap coverage
 
-Layer 1 is done. Its two definitions and its basic-geometry headline are proved, along with the degenerate cases the README's checks single out: the domain is empty for `φ ≥ π`, is everything at `ζ = 0`, and is a punctured disc that fails to be star-shaped for `φ < 0`. Layers 2 through 6 are untouched. This covers the coefficient expansions of `(1 − z)^(−α) λ(z)^β`, the big-O, little-o and equivalence transfers, singular differentiation and integration, Pringsheim's theorem, the Daffodil lemma, tree functions and Hayman admissibility.
+Layer 1 is done.
+
+Layer 2 is partial. The definitions of §2.2 (`logFactor`, `standardFn`, `standardCoeff`) and `logFactor_basic` are proved. Of §2.1, only the leading term and the first-order error are proved. A search of the index finds no `gammaRatioLogCoeff`, `standardScaleCoeff`, full expansion `ringChoose_expansion`, polynomiality of `eₖ`, logarithmic expansion `standardCoeff_expansion`, or the shifted-harmonic formula of §2.3.
+
+Layer 4 is partial. Singular differentiation (§4.1) is proved; its termwise corollary for singular expansions and the whole of singular integration (§4.2) are not.
+
+Layer 5 is partial. Pringsheim's theorem is proved, but the Daffodil lemma and all of §5.2 on tree functions are absent.
+
+Layers 3 and 6 are untouched. The index holds no transfer theorems, nothing for Hayman's `a(r)` and `b(r)`, and no admissibility predicate.
 
 ## The frontier
 
-- **The standard scale (Layer 2)** — the full expansion of `[zⁿ](1 − z)^(−α)` with the explicit polynomial coefficients `eₖ(α)`, then the logarithmic scale. Layer 2 does not use Layer 1. Its route depends on the Euler–Maclaurin power-sum expansions owned by the AsymptoticExpansions roadmap.
-- **Big-O and little-o transfer (Layer 3)** — Cauchy's formula on the Hankel-type contour inside a Δ-domain. This needs Layer 2 and Tau Ceti's Cauchy integral formula on star-shaped domains, a hypothesis the star-shape half of Layer 1 now supplies.
-- **Singular differentiation and integration (Layer 4)** — Layer 4 depends only on Layer 1 and Mathlib's Cauchy estimates and interval integrals, so it can begin right away.
-- **Pringsheim's theorem and the Daffodil lemma (Layer 5.1)** — elementary statements about nonnegative coefficients. They do not depend on the contour machinery, and Hayman's method in Layer 6 needs only them.
-- **Hayman admissibility (Layer 6)** — the saddle-point quantities `a(r)` and `b(r)`, the admissibility predicate and the coefficient theorem. Nothing has started; the Daffodil lemma is the only internal prerequisite.
+- **Full expansion of `[zⁿ](1 − z)^(−α)` (§2.1)**: what remains is to define the `d_j(α)` and `eₖ(α)`, prove the expansion to every order `N`, and prove that `eₖ` is a polynomial of degree at most `2k`. The leading term and the telescoping rate lemma are already in place. The README routes the higher terms through the power-sum expansions of the AsymptoticExpansions roadmap.
+- **Big-O and little-o transfer (§3.1)**: nothing has landed yet. Layer 1 supplies the star-shaped domain for Cauchy's formula, so the contour estimates are what is left. §3.2 then needs only this and the leading term that is already proved.
+- **Daffodil lemma (§5.1)**: this elementary strict triangle inequality for aperiodic nonnegative series is now the only missing part of §5.1. It and Pringsheim's theorem are the prerequisites for tree functions (§5.2), and per the README the Daffodil lemma is Layer 6's only internal prerequisite.
+- **Singular integration (§4.2)**: Layer 4 has no unmet prerequisites. Star-shape of Δ-domains gives the segment `[0, z]`, and the case split at `A = −1` is all that is left to prove.
+- **Hayman admissibility (Layer 6)**: none of it has begun. The saddle-point quantities `a(r)` and `b(r)`, the admissibility predicate and the coefficient theorem are all still to do.
