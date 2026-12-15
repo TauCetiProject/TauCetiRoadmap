@@ -30,13 +30,13 @@ The headline theorems are these.
   constant and quasimonotone on a set closed under the coordinatewise maximum, a sub-solution that
   starts below a super-solution stays below it.
 
-The roadmap builds on Tau Ceti's Perron–Frobenius theorems for nonnegative and irreducible
-matrices, on ContinuousTimeMarkovChains (Metzler matrices, the sign of the exponential),
-LinearSystemsAndControl (Hurwitz and Schur stable matrices, the Lyapunov inequality),
-RegularSplittingsAndMMatrices (the Neumann criterion for `1 − B`), and on
-ReducibleNonnegativeMatrices (classes, substochastic matrices, multiplicity and index of the
-spectral radius), which carries the trap theorem. Layer 1 is Perron–Frobenius, Layer 2 the
-stability tests, Layer 3 positive systems, Layer 4 Kamke–Müller and Layer 5 traps.
+The roadmap builds on Tau Ceti's Perron–Frobenius theorems for nonnegative and irreducible matrices,
+its Metzler matrices with their reachability relation and the sign of their exponential, and its
+Neumann criterion for `1 − B`; on LinearSystemsAndControl (Hurwitz and Schur stable matrices, the
+Lyapunov inequality); and on ReducibleNonnegativeMatrices (classes, substochastic matrices,
+multiplicity and index of the spectral radius), which carries the trap theorem. Layer 1 is
+Perron–Frobenius, Layer 2 the stability tests, Layer 3 positive systems, Layer 4 Kamke–Müller and
+Layer 5 traps.
 
 ## Conventions
 
@@ -45,14 +45,11 @@ stability tests, Layer 3 positive systems, Layer 4 Kamke–Müller and Layer 5 t
   for every `i`. `M *ᵥ x` is the column vector `M x` and `w ᵥ* M` the row vector `wᵀ M`. The
   conditions `ξ > 0` and `M ξ < 0` in prose mean every entry positive, every entry negative,
   written entrywise in Lean. `diagonal d` is the diagonal matrix with entries `d`.
-- **Metzler, reachability.** `IsMetzler`, `LeadsTo` and `IsIrreducibleGenerator` are copied
-  verbatim from ContinuousTimeMarkovChains 1.1: `LeadsTo M i j` means that `j` is reached from
-  `i` by a chain, possibly empty, of steps `a → b` with `a ≠ b` and `0 < M a b`; the diagonal plays
-  no role. Tau Ceti main (after the pinned commit) has `Matrix.IsMetzler`, `Matrix.LeadsTo` and
-  `Matrix.IsIrreducibleGenerator` over a general coefficient type, with the same bodies for `ℝ`;
-  the roadmap's names live in its own namespace, so there is no clash, and no target here restates
-  a result proved there (main has the exponential and communication results of
-  ContinuousTimeMarkovChains, not the Hurwitz, comparison or compartmental results below).
+- **Metzler, reachability.** Metzler matrices, the relation "leads to" and irreducible
+  generators are Tau Ceti's `Matrix.IsMetzler`, `Matrix.LeadsTo` and
+  `Matrix.IsIrreducibleGenerator` (the notions of ContinuousTimeMarkovChains 1.1):
+  `Matrix.LeadsTo M i j` means that `j` is reached from `i` by a chain, possibly empty, of steps
+  `a → b` with `a ≠ b` and `0 < M a b`; the diagonal plays no role.
 - **Stability.** `IsHurwitz` and `IsSchurStable` are copied verbatim from LinearSystemsAndControl
   5.1: every complex eigenvalue of the complexified matrix has negative real part, respectively
   modulus less than one. With an empty index set every matrix is both.
@@ -103,25 +100,24 @@ the Metzler matrix `Mᵀ`, which gives `r'` and `w`; `r'` is an eigenvalue of `M
 ### 1.2 Irreducible Metzler matrices
 
 Prove `IsMetzler.exists_perron_of_isIrreducibleGenerator`: if moreover every index leads to every
-index (`IsIrreducibleGenerator M`), there are `r`, `v` and `w` with all entries of `v` and `w`
-positive, `M v = r v`, `wᵀ M = r wᵀ`, `r` a simple root of the characteristic polynomial of `M`,
+index (`Matrix.IsIrreducibleGenerator M`), there are `r`, `v` and `w` with all entries of `v` and
+`w` positive, `M v = r v`, `wᵀ M = r wᵀ`, `r` a simple root of the characteristic polynomial of `M`,
 and every nonzero `x ≥ 0` with `M x = μ x` for a real `μ` has `μ = r` and `x = c v` with `c > 0`.
 
 (Bullo, Theorem 10.2 (iii)–(iv), p. 169.)
 
-Route. Pick `γ > max (−M i i)`, so `B = M + γ 1` is nonnegative with positive diagonal. A chain
-from `i` to `j` for `LeadsTo M` is a path of positive entries of `B`, and for `i = j` the loop at
+Route. Pick `γ > max (−M i i)`, so `B = M + γ 1` is nonnegative with positive diagonal. A chain from
+`i` to `j` for `Matrix.LeadsTo M` is a path of positive entries of `B`, and for `i = j` the loop at
 `i` is one, so `B` is irreducible in Mathlib's sense (`Matrix.IsIrreducible`, paths of positive
 length). Tau Ceti `Matrix.IsIrreducible.exists_mulVec_eq_smul` gives `ρ > 0` and `v` with positive
 entries, `B v = ρ v`; put `r = ρ − γ`. The same for `Bᵀ` (`Matrix.IsIrreducible.transpose`) gives
-`w > 0` and `σ` with `Bᵀ w = σ w`; pairing, `σ (w ⬝ v) = w ⬝ (B v) = ρ (w ⬝ v)` with `w ⬝ v > 0`,
-so `σ = ρ`. Simplicity: `Matrix.IsIrreducible.rootMultiplicity_charpoly_eq_one` for `B` at `ρ`,
-and `M.charpoly = B.charpoly.comp (X + C γ)` (`Matrix.charpoly_sub_scalar`, as `M = B − γ 1`),
-so `Polynomial.rootMultiplicity_eq_rootMultiplicity` gives the multiplicity of `r` for `M` as that
-of `ρ = r + γ` for `B`. The last clause: `B x = (μ + γ) x`, and
+`w > 0` and `σ` with `Bᵀ w = σ w`; pairing, `σ (w ⬝ v) = w ⬝ (B v) = ρ (w ⬝ v)` with `w ⬝ v > 0`, so
+`σ = ρ`. Simplicity: `Matrix.IsIrreducible.rootMultiplicity_charpoly_eq_one` for `B` at `ρ`, and
+`M.charpoly = B.charpoly.comp (X + C γ)` (`Matrix.charpoly_sub_scalar`, as `M = B − γ 1`), so
+`Polynomial.rootMultiplicity_eq_rootMultiplicity` gives the multiplicity of `r` for `M` as that of
+`ρ = r + γ` for `B`. The last clause: `B x = (μ + γ) x`, and
 `Matrix.IsIrreducible.exists_pos_eq_smul_of_mulVec_eq_smul` and
-`Matrix.IsIrreducible.eq_of_mulVec_eq_smul_of_nonneg` give `x = c v` with `c > 0` and
-`μ + γ = ρ`.
+`Matrix.IsIrreducible.eq_of_mulVec_eq_smul_of_nonneg` give `x = c v` with `c > 0` and `μ + γ = ρ`.
 
 **Checks.**
 - On one index every matrix is an irreducible generator: `M = [[a]]`, `r = a`, `v = w = (1)`.
@@ -143,7 +139,7 @@ to its transpose, which is compartmental).
 
 ### Dependencies
 
-Tau Ceti's Perron–Frobenius files and ContinuousTimeMarkovChains 1.1 (definitions).
+Tau Ceti's Perron–Frobenius files, and its Metzler and communication files (definitions).
 
 ## Layer 2: stability of Metzler and nonnegative matrices
 
@@ -158,30 +154,30 @@ every nonzero `ζ ≥ 0` has a negative entry in `M ζ`.
 (Bullo, Theorem 10.3, pp. 169–170, and Theorem 10.14, pp. 177–178; Rantzer, Proposition 1. The
 proof of (vii) is omitted in Bullo and is given here.)
 
-Route. The empty index set satisfies all seven, so assume it nonempty, and let `r` be the
-dominant eigenvalue of 1.1. (i) ⇒ (ii): `r < 0`. With `γ > 0`, `γ ≥ −M i i`, the matrix
-`G = γ⁻¹ (M + γ 1)` is nonnegative, and Tau Ceti `Matrix.exists_mulVec_eq_smul_of_nonneg` gives
-its spectral radius `ρ` with `G v = ρ v` for some `v ≥ 0`, `v ≠ 0`. Then `M v = γ (ρ − 1) v`, so
-`γ (ρ − 1)` is a real eigenvalue of `M` and `γ (ρ − 1) ≤ r < 0` by 1.1: `ρ < 1`.
-RegularSplittingsAndMMatrices 1.3 makes `1 − G = −γ⁻¹ M` invertible with nonnegative inverse,
-so `−M⁻¹ = γ⁻¹ (1 − G)⁻¹ ≥ 0`. (ii) ⇒ (i): take `v` of 1.1; `r ≠ 0` since `M` is invertible,
-and `v = r M⁻¹ v = −r (−M⁻¹ v)` with `−M⁻¹ v ≥ 0` and some `vᵢ > 0`, so `r < 0`, and every
-eigenvalue has real part at most `r`. (ii) ⇒ (iii): `x = −M⁻¹ b`, unique since `M` is
-invertible. (iii) ⇒ (ii): the solutions `xⱼ ≥ 0` of `M xⱼ = −eⱼ` are the columns of a matrix
-`X ≥ 0` with `M X = −1`. (ii) ⇒ (iv): `ξ = −M⁻¹ 1`; no row of the invertible `−M⁻¹ ≥ 0` is zero, so
-`ξ > 0`, and `M ξ = −1`. (iv) ⇒ (i), Bullo's argument: for `M z = μ z`, `z ≠ 0` complex, let `ℓ`
-maximise `|zᵢ|/ξᵢ`; row `ℓ` gives `|μ − M ℓ ℓ| ξ_ℓ ≤ Σ_(j ≠ ℓ) M ℓ j ξⱼ < −M ℓ ℓ ξ_ℓ`, so `μ`
-lies in the open disc of centre `M ℓ ℓ < 0` and radius `−M ℓ ℓ`, and `Re μ < 0`. (iv) ⇔ (v):
-(v) for `M` is (iv) for the Metzler `Mᵀ`, and `M`, `Mᵀ` have the same spectrum. (iv) and (v) ⇒
-(vi): with `dᵢ = ηᵢ/ξᵢ`, `S = Mᵀ diagonal d + diagonal d M` is symmetric and Metzler with
+Route. The empty index set satisfies all seven, so assume it nonempty, and let `r` be the dominant
+eigenvalue of 1.1. (i) ⇒ (ii): `r < 0`. With `γ > 0`, `γ ≥ −M i i`, the matrix `G = γ⁻¹ (M + γ 1)`
+is nonnegative, and Tau Ceti `Matrix.exists_mulVec_eq_smul_of_nonneg` gives its spectral radius `ρ`
+with `G v = ρ v` for some `v ≥ 0`, `v ≠ 0`. Then `M v = γ (ρ − 1) v`, so `γ (ρ − 1)` is a real
+eigenvalue of `M` and `γ (ρ − 1) ≤ r < 0` by 1.1: `ρ < 1`. The Neumann criterion (Tau Ceti
+`Matrix.spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg`) makes `1 − G = −γ⁻¹ M`
+invertible with nonnegative inverse, so `−M⁻¹ = γ⁻¹ (1 − G)⁻¹ ≥ 0`. (ii) ⇒ (i): take `v` of 1.1;
+`r ≠ 0` since `M` is invertible, and `v = r M⁻¹ v = −r (−M⁻¹ v)` with `−M⁻¹ v ≥ 0` and some
+`vᵢ > 0`, so `r < 0`, and every eigenvalue has real part at most `r`. (ii) ⇒ (iii): `x = −M⁻¹ b`,
+unique since `M` is invertible. (iii) ⇒ (ii): the solutions `xⱼ ≥ 0` of `M xⱼ = −eⱼ` are the columns
+of a matrix `X ≥ 0` with `M X = −1`. (ii) ⇒ (iv): `ξ = −M⁻¹ 1`; no row of the invertible `−M⁻¹ ≥ 0`
+is zero, so `ξ > 0`, and `M ξ = −1`. (iv) ⇒ (i), Bullo's argument: for `M z = μ z`, `z ≠ 0` complex,
+let `ℓ` maximise `|zᵢ|/ξᵢ`; row `ℓ` gives `|μ − M ℓ ℓ| ξ_ℓ ≤ Σ_(j ≠ ℓ) M ℓ j ξⱼ < −M ℓ ℓ ξ_ℓ`, so
+`μ` lies in the open disc of centre `M ℓ ℓ < 0` and radius `−M ℓ ℓ`, and `Re μ < 0`. (iv) ⇔ (v): (v)
+for `M` is (iv) for the Metzler `Mᵀ`, and `M`, `Mᵀ` have the same spectrum. (iv) and (v) ⇒ (vi):
+with `dᵢ = ηᵢ/ξᵢ`, `S = Mᵀ diagonal d + diagonal d M` is symmetric and Metzler with
 `S ξ = Mᵀ η + diagonal d (M ξ) < 0`, so `S` is Hurwitz by (iv) ⇒ (i); its eigenvalues are real
 (`Matrix.IsHermitian.eigenvalues_mem_spectrum_real`) and negative, so `−S` is positive definite
-(`Matrix.IsHermitian.posDef_iff_eigenvalues_pos`). (vi) ⇒ (i): `diagonal d` is positive
-definite, and LinearSystemsAndControl 5.2
-(`TauCetiRoadmap.LinearSystemsAndControl.isHurwitz_iff_exists_posDef`) applies. (i) ⇒ (vii),
-proved here: if `ζ ≥ 0`, `ζ ≠ 0` and `M ζ ≥ 0`, take `η` of (v); then `ηᵀ (M ζ) ≥ 0`, while
-`(ηᵀ M) ζ < 0` because `ηᵀ M < 0` and `ζ ≥ 0` has a positive entry. (vii) ⇒ (i), proved here: if
-`r ≥ 0`, the vector `v` of 1.1 is nonzero, nonnegative, and `M v = r v ≥ 0` has no negative entry.
+(`Matrix.IsHermitian.posDef_iff_eigenvalues_pos`). (vi) ⇒ (i): `diagonal d` is positive definite,
+and LinearSystemsAndControl 5.2
+(`TauCetiRoadmap.LinearSystemsAndControl.isHurwitz_iff_exists_posDef`) applies. (i) ⇒ (vii), proved
+here: if `ζ ≥ 0`, `ζ ≠ 0` and `M ζ ≥ 0`, take `η` of (v); then `ηᵀ (M ζ) ≥ 0`, while `(ηᵀ M) ζ < 0`
+because `ηᵀ M < 0` and `ζ ≥ 0` has a positive entry. (vii) ⇒ (i), proved here: if `r ≥ 0`, the
+vector `v` of 1.1 is nonzero, nonnegative, and `M v = r v ≥ 0` has no negative entry.
 
 **Checks.**
 - `M = [[−1, 1], [0, −1]]`: Hurwitz, `−M⁻¹ = [[1, 1], [0, 1]]`, `ξ = (2, 1)` gives `M ξ = (−1, −1)`,
@@ -193,8 +189,8 @@ proved here: if `ζ ≥ 0`, `ζ ≠ 0` and `M ζ ≥ 0`, take `η` of (v); then 
   `−M⁻¹ = (1/3) [[1, 2], [2, 1]] ≥ 0` while `M` has the eigenvalue `3`.
 - In (iii) uniqueness is among nonnegative solutions; for invertible `M` it is uniqueness.
 
-*Needs:* 1.1; RegularSplittingsAndMMatrices 1.3 (`spectralRadius_map_lt_one_iff`);
-Tau Ceti `Matrix.exists_mulVec_eq_smul_of_nonneg`; LinearSystemsAndControl 5.2
+*Needs:* 1.1; Tau Ceti `Matrix.exists_mulVec_eq_smul_of_nonneg`,
+`Matrix.spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg`; LinearSystemsAndControl 5.2
 (`TauCetiRoadmap.LinearSystemsAndControl.isHurwitz_iff_exists_posDef`);
 Mathlib `Matrix.spectrum_transpose`,
 `Matrix.IsHermitian.eigenvalues_mem_spectrum_real`, `Matrix.IsHermitian.posDef_iff_eigenvalues_pos`.
@@ -202,27 +198,32 @@ Mathlib `Matrix.spectrum_transpose`,
 ### 2.2 The sign pattern of the inverse
 
 Prove `IsMetzler.neg_inv_apply_pos_iff`: for a Hurwitz Metzler `M`, `(−M⁻¹)ᵢⱼ > 0` if and only if
-`LeadsTo M i j`; otherwise the entry is `0` (2.1 (ii)). In particular `−M⁻¹` has positive diagonal,
-and it has all entries positive when every index leads to every index.
+`Matrix.LeadsTo M i j`; otherwise the entry is `0` (2.1 (ii)). In particular `−M⁻¹` has positive
+diagonal, and it has all entries positive when every index leads to every index.
 
 (Bullo, Theorem 10.3, the final claim, p. 170, for the irreducible case; the pattern is proved
 here.)
 
 Route. As in 2.1 let `G = γ⁻¹ (M + γ 1) ≥ 0` with positive diagonal, spectral radius below one and
 `N = (1 − G)⁻¹ ≥ 0`, so `−M⁻¹ = γ⁻¹ N`. From `N = 1 + G N`, by induction
-`N = Σ_(k < K) Gᵏ + Gᴷ N ≥ Gᵏ` for every `k < K`. If `LeadsTo M i j` by a chain of length `ℓ`, then
-`(Gˡ)ᵢⱼ > 0` (`Matrix.pow_apply_pos_iff_nonempty_path`; for `ℓ = 0`, `Nᵢᵢ ≥ 1`). Conversely, let
+`N = Σ_(k < K) Gᵏ + Gᴷ N ≥ Gᵏ` for every `k < K`. If `Matrix.LeadsTo M i j`, then `i` leads to
+`j` for `G`, whose off-diagonal entries are those of `M` times `γ⁻¹ > 0` (Tau Ceti
+`Matrix.leadsTo_add_diagonal_iff`, `Matrix.leadsTo_smul_iff`), so `(Gᵏ)ᵢⱼ > 0` for some `k`
+(Tau Ceti `Matrix.leadsTo_iff_exists_pow_apply_pos`, as `G ≥ 0`) and `Nᵢⱼ > 0`. Conversely, let
 `R` be the set of indices to which `i` leads. For `a ∈ R` and `b ∉ R`, `M a b` is not positive
 (else `i` would lead to `b`) and not negative (Metzler), so `M a b = 0`: listing `R` first,
 `−M` is block lower triangular, and so is its inverse
-(`Matrix.blockTriangular_inv_of_blockTriangular`); the entry `(i, j)` with `i ∈ R`, `j ∉ R` is `0`.
+(`Matrix.blockTriangular_inv_of_blockTriangular`, with `R` given the larger label, since
+`Matrix.BlockTriangular` asks for zero entries `(a, b)` when `b` has the smaller label); the entry
+`(i, j)` with `i ∈ R`, `j ∉ R` is `0`.
 
 **Checks.**
 - `M = [[−1, 1], [0, −1]]`: `−M⁻¹ = [[1, 1], [0, 1]]`; `0` leads to `1`, `1` does not lead to `0`.
 - `M = [[−2, 1], [1, −2]]`: `−M⁻¹ = (1/3) [[2, 1], [1, 2]] > 0`.
 
-*Needs:* 2.1; Mathlib `Matrix.pow_apply_pos_iff_nonempty_path`,
-`Matrix.blockTriangular_inv_of_blockTriangular`. (Proved here.)
+*Needs:* 2.1; Tau Ceti `Matrix.leadsTo_add_diagonal_iff`, `Matrix.leadsTo_smul_iff`,
+`Matrix.leadsTo_iff_exists_pow_apply_pos`; Mathlib `Matrix.blockTriangular_inv_of_blockTriangular`.
+(Proved here.)
 
 ### 2.3 Nonnegative matrices in discrete time
 
@@ -231,10 +232,11 @@ equivalent: `A` is Schur stable; `A ξ < ξ` for some `ξ > 0`; `ηᵀ A < ηᵀ
 `diagonal d − Aᵀ diagonal d A` is positive definite for some `d > 0`.
 
 (Rantzer, Proposition 2, (2.1)–(2.4), p. 3, with its proof; the equivalence of Schur stability
-with `(1 − A)⁻¹ ≥ 0` is RegularSplittingsAndMMatrices 1.3 and is not restated.)
+with `(1 − A)⁻¹ ≥ 0` is the Neumann criterion of Tau Ceti and is not restated.)
 
 Route. Schur stable means spectral radius below one (the spectrum is finite, and nonempty unless
-the index set is empty: `spectrum.spectralRadius_lt_of_forall_lt_of_nonempty`). Schur ⇒ `ξ`: by RegularSplittingsAndMMatrices 1.3, `N = (1 − A)⁻¹ ≥ 0`;
+the index set is empty: `spectralRadius_lt_of_forall_lt_of_nonempty`). Schur ⇒ `ξ`: by Tau Ceti
+`Matrix.spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg`, `N = (1 − A)⁻¹ ≥ 0`;
 `ξ = N 1 = 1 + A ξ ≥ 1 > 0` and `ξ − A ξ = 1`. `ξ` ⇒ Schur: `A ξ ≤ θ ξ` with
 `θ = maxᵢ (A ξ)ᵢ/ξᵢ < 1`, and Tau Ceti `Matrix.norm_le_of_mulVec_le_smul` bounds every eigenvalue
 modulus by `θ`. The transpose has the same spectrum, which gives `η`. `ξ` and `η` ⇒ `d`: with
@@ -252,8 +254,9 @@ positive definite `P` has `z* P z = xᵀ P x + yᵀ P y > 0` for `z = x + i y �
 - Nonnegativity is needed: `A = [[−2]]` has `(1 − A)⁻¹ = [[1/3]] ≥ 0` and `ξ = (1)` with
   `A ξ < ξ`, but `‖−2‖ > 1`.
 
-*Needs:* 2.1; RegularSplittingsAndMMatrices 1.3; Tau Ceti `Matrix.norm_le_of_mulVec_le_smul`;
-Mathlib `spectrum.spectralRadius_lt_of_forall_lt_of_nonempty`, `Matrix.spectrum_transpose`.
+*Needs:* 2.1; Tau Ceti `Matrix.norm_le_of_mulVec_le_smul`,
+`Matrix.spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg`;
+Mathlib `spectralRadius_lt_of_forall_lt_of_nonempty`, `Matrix.spectrum_transpose`.
 
 ### 2.4 The Schur-complement test
 
@@ -312,8 +315,8 @@ condition is `det (−M) > 0`. If `A` is not Hurwitz, both sides fail.
 
 ### Dependencies
 
-Layer 1; RegularSplittingsAndMMatrices 1.3; LinearSystemsAndControl 5.1 (definitions) and 5.2;
-Tau Ceti `Matrix.norm_le_of_mulVec_le_smul`.
+Layer 1; LinearSystemsAndControl 5.1 (definitions) and 5.2; Tau Ceti's Perron–Frobenius,
+Neumann-series and communication files.
 
 ## Layer 3: positive linear systems
 
@@ -329,8 +332,8 @@ time-varying inputs.)
 Route. (⇐) The derivative within `[0, ∞)` of `z t = exp (−t M) x t` is `exp (−t M) B u t`
 (`hasDerivAt_exp_smul_const'` and the product rule; `M` commutes with its exponential), which is
 continuous, so `intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le` gives
-`x t = exp (t M) x 0 + ∫₀ᵗ exp ((t − s) M) B u s ds`. By ContinuousTimeMarkovChains 1.2
-(`exp_smul_nonneg_iff_isMetzler`) every `exp (τ M)` with `τ ≥ 0` is nonnegative, so both terms
+`x t = exp (t M) x 0 + ∫₀ᵗ exp ((t − s) M) B u s ds`. By Tau Ceti
+`Matrix.exp_smul_nonneg_iff_isMetzler` every `exp (τ M)` with `τ ≥ 0` is nonnegative, so both terms
 are. (⇒) For `u = 0` and `x 0 = eⱼ`, the solution `x t = exp (t M) eⱼ` is the column `j` of
 `exp (t M)`; nonnegative for all `j` and `t ≥ 0`, so `M` is Metzler by the same theorem. For the
 constant input `u = eₖ` and `x 0 = 0`, `x t = (∫₀ᵗ exp (s M) ds) B eₖ` is a solution with
@@ -341,7 +344,7 @@ constant input `u = eₖ` and `x 0 = 0`, `x t = (∫₀ᵗ exp (s M) ds) B eₖ`
 - `M = 0`, `B = (−1)`, `u = 1`, `x 0 = 0`: `x t = −t`.
 - The mass balance of compartmental systems is the case `M = C`, `B = 1` of Layer 5.
 
-*Needs:* ContinuousTimeMarkovChains 1.2; Mathlib `hasDerivAt_exp_smul_const'`,
+*Needs:* Tau Ceti `Matrix.exp_smul_nonneg_iff_isMetzler`; Mathlib `hasDerivAt_exp_smul_const'`,
 `intervalIntegral.integral_hasDerivAt_right`,
 `intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le`.
 (Proved here, after Bullo.)
@@ -381,7 +384,7 @@ Hurwitz, with static gain `−C⁻¹ B = (1, 1)ᵀ`.
 
 ### Dependencies
 
-Layer 2; ContinuousTimeMarkovChains 1.2.
+§3.2 uses §2.1; §3.1 uses Tau Ceti's exponential of a Metzler matrix.
 
 ## Layer 4: the Kamke–Müller comparison theorem
 
@@ -399,7 +402,7 @@ the comparison for solutions of cooperative systems with inputs, and Proposition
 derivative form of the condition; the comparison of a sub-solution with a super-solution and its
 proof are written here.)
 
-Route. Let `pᵢ = max (xᵢ − yᵢ) 0` and `E = Σᵢ pᵢ²`; `t ↦ max (s, 0)²` is continuously
+Route. Let `pᵢ = max (xᵢ − yᵢ) 0` and `E = Σᵢ pᵢ²`; `s ↦ max (s, 0)²` is continuously
 differentiable, so `E` has right derivative `2 Σᵢ pᵢ (x'ᵢ − y'ᵢ)` on `[0, T)`. Fix `t` and `i` with
 `pᵢ > 0`, write `f` for `f(t, ·)`, and let `v = x ⊔ y ∈ D`. Then `x ≤ v` and `vᵢ = xᵢ`, so
 `f(x)ᵢ ≤ f(v)ᵢ`; and `y ≤ v` with `‖v − y‖ = maxⱼ pⱼ` in the sup norm. Hence
@@ -436,8 +439,9 @@ None beyond Mathlib.
 ### 5.1 Compartmental matrices, outflow and traps
 
 Define `IsCompartmental C`: `C` is Metzler and every column sum `Σᵢ C i j` is at most `0`.
-Define `IsOutflowConnected C`: for every `i` some `k` with `LeadsTo Cᵀ i k` has `Σₗ C l k < 0`,
-that is, a chain of positive flows, possibly empty, leads from `i` to a compartment with outflow.
+Define `IsOutflowConnected C`: for every `i` some `k` with `Matrix.LeadsTo Cᵀ i k` has
+`Σₗ C l k < 0`, that is, a chain of positive flows, possibly empty, leads from `i` to a
+compartment with outflow.
 Define `IsSimpleTrap C K` for a class `K` of `Cᵀ`: `K` is final and every compartment of `K` has
 column sum `0`. These are Bullo's compartmental matrix (Definition 10.9), outflow-connectivity and
 simple trap (p. 174): a trap is a set of compartments from which no chain of flows leads to the
@@ -449,7 +453,7 @@ environment or out of the set, and a minimal trap is a final class without outfl
 - `C = [[−2, 1], [1, −1]]`: column sums `−1` and `0`; one class, with outflow; outflow-connected.
 - The mass balance: for a solution of `q' = C q + u`, `(Σ qᵢ)' = −Σⱼ fⱼ qⱼ + Σⱼ uⱼ`.
 
-*Needs:* ContinuousTimeMarkovChains 1.1; ReducibleNonnegativeMatrices (Conventions).
+*Needs:* Tau Ceti `Matrix.IsMetzler`, `Matrix.LeadsTo`; ReducibleNonnegativeMatrices (Conventions).
 (Definitions.)
 
 ### 5.2 Stability of compartmental matrices
@@ -544,27 +548,30 @@ of multiplicity `c`.
 
 ### Dependencies
 
-Layers 1–2 (through 5.2); ReducibleNonnegativeMatrices 3.1, 3.3, 4.1 and Conventions;
-ContinuousTimeMarkovChains 1.1.
+ReducibleNonnegativeMatrices 3.1, 3.3, 4.1 and Conventions; Tau Ceti's Perron–Frobenius files,
+and its Metzler and communication files (definitions).
 
 ## Scope and ownership
 
 Pinned Tau Ceti owns the Perron–Frobenius theorems for nonnegative, positive and irreducible
-matrices and the Collatz–Wielandt bounds; they are used, not restated. Metzler matrices,
-reachability and irreducible generators are defined in ContinuousTimeMarkovChains 1.1, which also
-owns the sign of the exponential (its 1.2, used in 3.1) and the positivity of its entries (its
-4.2); Hurwitz and Schur stable matrices and the Lyapunov inequality are LinearSystemsAndControl
-5.1–5.2; the Neumann criterion `ρ(B) < 1` iff `(1 − B)⁻¹ ≥ 0` for `B ≥ 0` is
-RegularSplittingsAndMMatrices 1.3, which with its 2.3 also covers nonsingular M-matrices as
-matrices with nonpositive off-diagonal entries and nonnegative inverse; 2.1 (ii) is the statement
-that `−M` is such a matrix. FiniteDifferenceStabilityAndMethodOfLines 1.3 derives the M-matrix
-property from irreducible diagonal dominance. ConesOfRankKAndMonotoneFlows §4.2 treats strong
-monotonicity for abstract cones by a linearisation hypothesis; 4.1 is the order comparison on the
-orthant under the difference condition and does not restate it. ReducibleNonnegativeMatrices owns
-the classes of a nonnegative matrix, substochastic matrices and the multiplicity and index of the
-spectral radius, and 5.2–5.3 rest on them. RouthHurwitzAndStablePolynomials treats Hurwitz
-polynomials; here stability is that of matrices with a sign pattern. VonNeumannExpandingEconomy
-leaves the Hawkins–Simon theorem out; 2.5 is its form for Metzler matrices.
+matrices and the Collatz–Wielandt bounds; they are used, not restated. It also has Metzler matrices,
+reachability and irreducible generators (`Matrix.IsMetzler`, `Matrix.LeadsTo`,
+`Matrix.IsIrreducibleGenerator`, the notions of ContinuousTimeMarkovChains 1.1), the sign of the
+exponential of a Metzler matrix (`Matrix.exp_smul_nonneg_iff_isMetzler`, used in 3.1) and the
+positivity of its entries (`Matrix.IsMetzler.exp_smul_apply_pos_iff`), and the Neumann criterion
+`ρ(B) < 1` iff `(1 − B)⁻¹ ≥ 0` for `B ≥ 0`
+(`Matrix.spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg`, used in 2.1 and 2.3). Hurwitz
+and Schur stable matrices and the Lyapunov inequality are LinearSystemsAndControl 5.1–5.2.
+RegularSplittingsAndMMatrices 2.3 treats nonsingular M-matrices as matrices with nonpositive
+off-diagonal entries and nonnegative inverse; 2.1 (ii) is the statement that `−M` is such a matrix.
+FiniteDifferenceStabilityAndMethodOfLines 1.3 derives the M-matrix property from irreducible
+diagonal dominance. ConesOfRankKAndMonotoneFlows §4.2 treats strong monotonicity for abstract cones
+by a linearisation hypothesis; 4.1 is the order comparison on the orthant under the difference
+condition and does not restate it. ReducibleNonnegativeMatrices owns the classes of a nonnegative
+matrix, substochastic matrices and the multiplicity and index of the spectral radius, and 5.2–5.3
+rest on them. RouthHurwitzAndStablePolynomials treats Hurwitz polynomials; here stability is that of
+matrices with a sign pattern. VonNeumannExpandingEconomy leaves the Hawkins–Simon theorem out; 2.5
+is its form for Metzler matrices.
 
 Not treated: the asymptotics of compartmental systems (Bullo, Theorem 10.13: for an
 outflow-connected `C`, every solution of `q' = C q + u` tends to `−C⁻¹ u`, which follows from 5.2,
@@ -639,11 +646,11 @@ the irreducible case of 1.1 and of the eigenvector part of 1.2 (not the simplici
 
 **Relation to PaperLib.** PaperLib states stability through its own `IsHurwitzStable` and M-matrix
 classes (`IsZMatrix`, `IsNonsingularMMatrix`) and uses `IsEntrywiseNonneg` for nonnegativity. This
-roadmap uses the definitions already on the main branch of the roadmap repository
-(ContinuousTimeMarkovChains, LinearSystemsAndControl), states nonnegativity entrywise as in Tau
-Ceti's Perron–Frobenius files, works with Metzler matrices rather than their negatives, and phrases
-reachability by `LeadsTo` and by the classes of ReducibleNonnegativeMatrices rather than by
-block irreducibility.
+roadmap uses Tau Ceti's Metzler matrices and the stability definitions of
+LinearSystemsAndControl, states nonnegativity entrywise as in Tau Ceti's Perron–Frobenius files,
+works with Metzler matrices rather than their negatives, and phrases reachability by
+`Matrix.LeadsTo` and by the classes of ReducibleNonnegativeMatrices rather than by block
+irreducibility.
 
 ## Exact supplier contracts
 
@@ -655,8 +662,8 @@ block irreducibility.
   (`LinearAlgebra/Matrix/Charpoly/Basic.lean`).
 - `eigenvalue_mem_ball` (`LinearAlgebra/Matrix/Gershgorin.lean`): an eigenvalue of `toLin' A`
   lies in some closed disc of centre `A k k` and radius `Σ_(j ≠ k) ‖A k j‖`.
-- `Matrix.IsIrreducible`, `Matrix.IsIrreducible.transpose`, `Matrix.pow_apply_pos_iff_nonempty_path`
-  (`LinearAlgebra/Matrix/Irreducible/Defs.lean`); `Matrix.toQuiver` (same file).
+- `Matrix.IsIrreducible`, `Matrix.IsIrreducible.transpose`, `Matrix.toQuiver`
+  (`LinearAlgebra/Matrix/Irreducible/Defs.lean`).
 - `Matrix.blockTriangular_inv_of_blockTriangular` (`LinearAlgebra/Matrix/Block.lean`).
 - `Matrix.det_fromBlocks₁₁` (`LinearAlgebra/Matrix/SchurComplement.lean`): for invertible `A`,
   `det [[A, B], [C, D]] = det A · det (D − C A⁻¹ B)`.
@@ -686,12 +693,18 @@ block irreducibility.
 - `Matrix.mem_spectrum_iff_exists_mulVec_eq_smul` (`LinearAlgebra/Eigenspace/Matrix.lean`).
 - `Quiver.StronglyConnectedComponent`, its `instPartialOrder` and `mk`
   (`Combinatorics/Quiver/StronglyConnectedComponent.lean`), through the copied `Class`.
-
-### From TauCetiRoadmap.ContinuousTimeMarkovChains
-
-- 1.1: `IsMetzler`, `LeadsTo`, `IsIrreducibleGenerator` (copied verbatim).
-- 1.2: `exp_smul_nonneg_iff_isMetzler (B)`: `exp (t • B)` is entrywise nonnegative for every
-  `t ≥ 0` iff `IsMetzler B`.
+- `Matrix.IsMetzler` (`LinearAlgebra/Matrix/Metzler.lean`): every off-diagonal entry is
+  nonnegative.
+- `Matrix.LeadsTo`, `Matrix.IsIrreducibleGenerator` (`LinearAlgebra/Matrix/Communication.lean`),
+  with `Matrix.leadsTo_add_diagonal_iff` and `Matrix.leadsTo_smul_iff (hc : 0 < c)` (adding a
+  diagonal matrix or multiplying by `c > 0` does not change `Matrix.LeadsTo`) and
+  `Matrix.leadsTo_iff_exists_pow_apply_pos (hA : ∀ i j, 0 ≤ A i j)` (for `A ≥ 0`, `i` leads to
+  `j` iff `(Aᵏ)ᵢⱼ > 0` for some `k`), all in the same file.
+- `Matrix.exp_smul_nonneg_iff_isMetzler (B)` (`Analysis/Matrix/Exponential/Metzler.lean`):
+  `exp (t • B)` is entrywise nonnegative for every `t ≥ 0` iff `Matrix.IsMetzler B`.
+- `Matrix.spectralRadius_map_lt_one_iff_isUnit_one_sub_and_inv_nonneg (hB : ∀ i j, 0 ≤ B i j)`
+  (`LinearAlgebra/Matrix/PerronFrobenius/NeumannSeries.lean`): `ρ(B) < 1` iff `IsUnit (1 − B)`
+  and `(1 − B)⁻¹ ≥ 0` entrywise.
 
 ### From TauCetiRoadmap.LinearSystemsAndControl
 
@@ -699,11 +712,6 @@ block irreducibility.
 - 5.2: `TauCetiRoadmap.LinearSystemsAndControl.isHurwitz_iff_exists_posDef (A)`:
   `IsHurwitz A` iff some positive definite `P` makes
   `−(Aᵀ P + P A)` positive definite.
-
-### From TauCetiRoadmap.RegularSplittingsAndMMatrices
-
-- 1.3: `spectralRadius_map_lt_one_iff (hB : ∀ i j, 0 ≤ B i j)`: `ρ(B) < 1` iff `IsUnit (1 − B)`
-  and `(1 − B)⁻¹ ≥ 0` entrywise.
 
 ### From TauCetiRoadmap.ReducibleNonnegativeMatrices
 
@@ -718,7 +726,8 @@ block irreducibility.
 ## References
 
 - [B] F. Bullo, *Lectures on Network Systems*, edition 1.6, Kindle Direct Publishing, 2022,
-  author's PDF at https://fbullo.github.io/lns/: Chapter 10 (Definitions 10.1, 10.5, 10.8, 10.9;
+  author's page https://fbullo.github.io/lns/ (which serves a later edition, whose numbering may
+  differ): Chapter 10 (Definitions 10.1, 10.5, 10.8, 10.9;
   Theorems 10.2, 10.3, 10.6, 10.11, 10.13, 10.14; Lemmas 10.15–10.18).
 - [R] A. Rantzer, *Distributed control of positive systems*, arXiv:1203.0047v3 (2014):
   Propositions 1 and 2, Theorems 3 and 4, §VI (positively dominated systems).

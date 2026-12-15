@@ -1,5 +1,6 @@
 import Mathlib
 import TauCeti.Combinatorics.Quiver.StronglyConnectedComponent
+import TauCeti.LinearAlgebra.Matrix.Communication
 
 /-!
 # Metzler matrices and positive systems: target signatures
@@ -18,39 +19,20 @@ a semisimple eigenvalue whose multiplicity is the number of simple traps.
 
 Matrices are real square matrices on a finite index type, possibly empty. Vectors are functions
 `n → ℝ` with the pointwise order; `M *ᵥ x` is the column vector `M x` and `w ᵥ* M` the row vector
-`wᵀ M`. Stability is that of LinearSystemsAndControl 5.1: every complex eigenvalue of the
-complexified matrix has negative real part (Hurwitz) or modulus less than one (Schur stable).
+`wᵀ M`. Metzler matrices, the relation "leads to" and irreducible generators are Tau Ceti's
+`Matrix.IsMetzler`, `Matrix.LeadsTo` and `Matrix.IsIrreducibleGenerator`. Stability is that of
+LinearSystemsAndControl 5.1: every complex eigenvalue of the complexified matrix has negative real
+part (Hurwitz) or modulus less than one (Schur stable); these two definitions and the classes of
+ReducibleNonnegativeMatrices are copied below.
 -/
 
 noncomputable section
 
-open Matrix Filter Topology
+open Matrix
 
 namespace TauCetiRoadmap.MetzlerMatricesAndPositiveSystems
 
 /-! ## Definitions copied from other roadmaps -/
-
-section FromContinuousTimeMarkovChains
-
-variable {S : Type*} [Fintype S] [DecidableEq S]
-
-/-- 1.1 A real square matrix is **Metzler** when its off-diagonal entries are nonnegative.
-(Copied verbatim from ContinuousTimeMarkovChains 1.1.) -/
-def IsMetzler {S : Type*} (B : Matrix S S ℝ) : Prop :=
-  ∀ i j, i ≠ j → 0 ≤ B i j
-
-/-- 1.1 State `i` **leads to** state `j` for the matrix `B` when `j` is reached from `i` by a
-finite chain of steps `a → b` with `a ≠ b` and `0 < B a b`; every state leads to itself.
-(Copied verbatim from ContinuousTimeMarkovChains 1.1.) -/
-def LeadsTo {S : Type*} (B : Matrix S S ℝ) (i j : S) : Prop :=
-  Relation.ReflTransGen (fun a b => a ≠ b ∧ 0 < B a b) i j
-
-/-- 1.1 A matrix is an **irreducible generator** when every state leads to every state.
-(Copied verbatim from ContinuousTimeMarkovChains 1.1.) -/
-def IsIrreducibleGenerator {S : Type*} (B : Matrix S S ℝ) : Prop :=
-  ∀ i j, LeadsTo B i j
-
-end FromContinuousTimeMarkovChains
 
 section FromLinearSystemsAndControl
 
@@ -99,7 +81,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 a real eigenvalue `r` with a nonzero nonnegative right eigenvector and a nonzero nonnegative left
 eigenvector, and every other complex eigenvalue has real part less than `r`. -/
 theorem IsMetzler.exists_dominant_eigenvalue [Nonempty n] {M : Matrix n n ℝ}
-    (hM : IsMetzler M) :
+    (hM : Matrix.IsMetzler M) :
     ∃ r : ℝ, (∃ v : n → ℝ, 0 ≤ v ∧ v ≠ 0 ∧ M *ᵥ v = r • v) ∧
       (∃ w : n → ℝ, 0 ≤ w ∧ w ≠ 0 ∧ w ᵥ* M = r • w) ∧
       ∀ μ ∈ spectrum ℂ (M.map (algebraMap ℝ ℂ)), μ ≠ (r : ℂ) → μ.re < r := by
@@ -110,7 +92,7 @@ index, the dominant eigenvalue `r` is a simple root of the characteristic polyno
 right and left eigenvectors with positive entries, and every nonzero nonnegative eigenvector,
 for any real eigenvalue, belongs to `r` and is a positive multiple of the right one. -/
 theorem IsMetzler.exists_perron_of_isIrreducibleGenerator [Nonempty n] {M : Matrix n n ℝ}
-    (hM : IsMetzler M) (hirr : IsIrreducibleGenerator M) :
+    (hM : Matrix.IsMetzler M) (hirr : Matrix.IsIrreducibleGenerator M) :
     ∃ r : ℝ, ∃ v w : n → ℝ, (∀ i, 0 < v i) ∧ (∀ i, 0 < w i) ∧ M *ᵥ v = r • v ∧
       w ᵥ* M = r • w ∧ M.charpoly.rootMultiplicity r = 1 ∧
       ∀ (μ : ℝ) (x : n → ℝ), 0 ≤ x → x ≠ 0 → M *ᵥ x = μ • x →
@@ -124,7 +106,7 @@ theorem IsMetzler.exists_perron_of_isIrreducibleGenerator [Nonempty n] {M : Matr
 `x ≥ 0` with `M x + b = 0`; some `ξ > 0` has `M ξ < 0`; some `η > 0` has `ηᵀ M < 0`; some
 positive diagonal `P` makes `Mᵀ P + P M` negative definite; for every nonzero `ζ ≥ 0` some
 entry of `M ζ` is negative. -/
-theorem IsMetzler.tfae_isHurwitz {M : Matrix n n ℝ} (hM : IsMetzler M) :
+theorem IsMetzler.tfae_isHurwitz {M : Matrix n n ℝ} (hM : Matrix.IsMetzler M) :
     List.TFAE [IsHurwitz M,
       IsUnit M ∧ ∀ i j, 0 ≤ (-M⁻¹) i j,
       ∀ b : n → ℝ, 0 ≤ b → ∃! x : n → ℝ, 0 ≤ x ∧ M *ᵥ x + b = 0,
@@ -136,9 +118,9 @@ theorem IsMetzler.tfae_isHurwitz {M : Matrix n n ℝ} (hM : IsMetzler M) :
 
 /-- 2.2 **The sign pattern of `-M⁻¹`.** For a Hurwitz Metzler matrix `M`, the entry `(i, j)` of
 `-M⁻¹` is positive exactly when `i` leads to `j` for `M`, and zero otherwise. -/
-theorem IsMetzler.neg_inv_apply_pos_iff {M : Matrix n n ℝ} (hM : IsMetzler M)
+theorem IsMetzler.neg_inv_apply_pos_iff {M : Matrix n n ℝ} (hM : Matrix.IsMetzler M)
     (hH : IsHurwitz M) (i j : n) :
-    0 < (-M⁻¹) i j ↔ LeadsTo M i j := by
+    0 < (-M⁻¹) i j ↔ Matrix.LeadsTo M i j := by
   sorry
 
 /-- 2.3 **Stability of nonnegative matrices.** For an entrywise nonnegative `A` the following are
@@ -155,14 +137,14 @@ theorem tfae_isSchurStable_of_nonneg {A : Matrix n n ℝ} (hA : ∀ i j, 0 ≤ A
 exactly when `D` is Hurwitz and so is the Schur complement `A - B D⁻¹ C`. -/
 theorem isHurwitz_fromBlocks_iff {m p : Type*} [Fintype m] [DecidableEq m] [Fintype p]
     [DecidableEq p] {A : Matrix m m ℝ} {B : Matrix m p ℝ} {C : Matrix p m ℝ} {D : Matrix p p ℝ}
-    (hM : IsMetzler (fromBlocks A B C D)) :
+    (hM : Matrix.IsMetzler (fromBlocks A B C D)) :
     IsHurwitz (fromBlocks A B C D) ↔ IsHurwitz D ∧ IsHurwitz (A - B * D⁻¹ * C) := by
   sorry
 
 /-- 2.5 **The leading-minor test.** A Metzler matrix of size `k` is Hurwitz exactly when every
 leading principal minor of `-M` is positive. -/
 theorem IsMetzler.isHurwitz_iff_leadingMinors_pos {k : ℕ} {M : Matrix (Fin k) (Fin k) ℝ}
-    (hM : IsMetzler M) :
+    (hM : Matrix.IsMetzler M) :
     IsHurwitz M ↔
       ∀ (j : ℕ) (hj : j ≤ k), 0 < ((-M).submatrix (Fin.castLE hj) (Fin.castLE hj)).det := by
   sorry
@@ -177,7 +159,7 @@ theorem forall_nonneg_solution_iff {m : Type*} [Fintype m] (M : Matrix n n ℝ)
     (∀ (u : ℝ → m → ℝ) (x : ℝ → n → ℝ), Continuous u → (∀ t, 0 ≤ t → 0 ≤ u t) → 0 ≤ x 0 →
         (∀ t, 0 ≤ t → HasDerivWithinAt x (M *ᵥ x t + B *ᵥ u t) (Set.Ici 0) t) →
         ∀ t, 0 ≤ t → 0 ≤ x t) ↔
-      IsMetzler M ∧ ∀ i k, 0 ≤ B i k := by
+      Matrix.IsMetzler M ∧ ∀ i k, 0 ≤ B i k := by
   sorry
 
 /-- 3.2 **Positive systems are dominated at zero frequency.** Let `A` be a Hurwitz Metzler
@@ -185,7 +167,7 @@ matrix and `B`, `C`, `D` entrywise nonnegative. For every complex `s` with `Re s
 `s - A` is invertible, and every entry of the transfer matrix `C (s - A)⁻¹ B + D` has modulus at
 most the corresponding entry of its value `C (-A⁻¹) B + D` at `s = 0`. -/
 theorem norm_transfer_apply_le {m p : Type*} [Fintype m] [Fintype p] {A : Matrix n n ℝ}
-    (hA : IsMetzler A) (hH : IsHurwitz A) {B : Matrix n m ℝ} {C : Matrix p n ℝ}
+    (hA : Matrix.IsMetzler A) (hH : IsHurwitz A) {B : Matrix n m ℝ} {C : Matrix p n ℝ}
     {D : Matrix p m ℝ} (hB : ∀ i k, 0 ≤ B i k) (hC : ∀ i k, 0 ≤ C i k) (hD : ∀ i k, 0 ≤ D i k)
     {s : ℂ} (hs : 0 ≤ s.re) :
     IsUnit (s • (1 : Matrix n n ℂ) - A.map (algebraMap ℝ ℂ)) ∧
@@ -222,12 +204,12 @@ theorem kamke_muller_comparison {D : Set (n → ℝ)} (hD : ∀ a ∈ D, ∀ b �
 `C i j`, `i ≠ j`, is the rate of flow from compartment `j` to compartment `i`, and
 `-∑ i, C i j` is the rate of outflow from `j` to the environment. -/
 def IsCompartmental (C : Matrix n n ℝ) : Prop :=
-  IsMetzler C ∧ ∀ j, ∑ i, C i j ≤ 0
+  Matrix.IsMetzler C ∧ ∀ j, ∑ i, C i j ≤ 0
 
 /-- 5.1 `C` is **outflow-connected** when from every compartment a chain of positive flows,
 possibly empty, leads to a compartment with positive outflow. -/
 def IsOutflowConnected (C : Matrix n n ℝ) : Prop :=
-  ∀ i, ∃ k, LeadsTo Cᵀ i k ∧ ∑ l, C l k < 0
+  ∀ i, ∃ k, Matrix.LeadsTo Cᵀ i k ∧ ∑ l, C l k < 0
 
 /-- 5.1 A **simple trap** of `C`: a class of the flow graph (the quiver of `Cᵀ`, with an arrow
 `i ⟶ j` when there is a positive flow from `i` to `j`) from which no flow leaves and no
