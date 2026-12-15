@@ -1,129 +1,100 @@
-import TauCeti.Algebra.GroupAction.Trivial
-import TauCeti.RepresentationTheory.Heisenberg.Schroedinger.Lp
+module
+
 import Mathlib.Analysis.Fourier.FourierTransform
 import Mathlib.MeasureTheory.Function.L2Space
-import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Scale
+import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Trace
 
 /-!
-# Euclidean short-time Fourier transform: suggested interfaces
+# Euclidean time-frequency analysis: suggested interfaces
 
-README.md is the roadmap and definitive specification. These Lean signatures illustrate the
-interface, not an exhaustive list of targets. The narrow shift adapter below is proved. The
-theorem prototypes in §§1.2–1.4 state the remaining mathematical targets.
+README.md is the definitive specification. These are illustrative signatures, not an exhaustive
+checklist. The worked examples in the README use the STFT API directly. The interfaces below
+start with the midpoint integrals and use the library's operator ideals.
 -/
 
-open MeasureTheory
-open scoped ENNReal RealInnerProductSpace
-attribute [local instance] TauCeti.trivialMulDistribMulAction
+open MeasureTheory InnerProductSpace TauCeti TauCeti.OperatorIdealFamily
+open scoped ENNReal ComplexConjugate
 
 namespace TauCetiRoadmap.TimeFrequencyAnalysis
 
 noncomputable section
 
-/-- §1.1. The positive Fourier character viewed as complex-valued. -/
-def positiveChar : AddChar ℝ ℂ where
-  toFun s := (Real.fourierChar s : ℂ)
-  map_zero_eq_one' := by simp
-  map_add_eq_mul' x y := by simp [AddChar.map_add_eq_mul]
-
-/-- §1.1. Modulation has unit modulus. -/
-theorem norm_positiveChar (s : ℝ) : ‖positiveChar s‖ = 1 :=
-  Circle.norm_coe _
-
-/-- §1.1. The character used in the shift adapter is continuous. -/
-theorem continuous_positiveChar : Continuous positiveChar :=
-  continuous_subtypeVal.comp Real.continuous_fourierChar
-
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- §1.1. Complex L² signals for Euclidean volume. -/
-abbrev Signal (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] :=
-  Lp ℂ 2 (volume : Measure E)
+local notation "H" => Lp ℂ 2 (volume : Measure E)
+local notation "K" => Lp ℂ 2 (volume : Measure (E × E))
 
-/-- §1.1. Modulation by a fixed frequency is a.e. strongly measurable. -/
-theorem aestronglyMeasurable_modulation (ω : E) :
-    AEStronglyMeasurable (fun t : E ↦ positiveChar ((innerₗ E) t ω))
-      (volume : Measure E) := by
-  change AEStronglyMeasurable (fun t : E ↦ positiveChar (inner ℝ t ω)) volume
-  exact (continuous_positiveChar.comp (continuous_id.inner continuous_const)).aestronglyMeasurable
+/-- §2.1. The centered coefficient, with the signal first. -/
+def ambiguity (f g : H) (z : E × E) : ℂ :=
+  ∫ t : E, f (t + (2 : ℝ)⁻¹ • z.1) * conj (g (t - (2 : ℝ)⁻¹ • z.1)) *
+    (Real.fourierChar (-inner ℝ t z.2) : ℂ)
 
-/-- §1.1. Coordinates realizing modulation after translation in the polarized extension. -/
-private def lift (z : E × E) : (innerₗ E).polarizedForm.bilinearFactorSet.Extension :=
-  ⟨1, Multiplicative.ofAdd (-z.1, z.2)⟩
+/-- §2.2. Fix the Fourier sign before passing to L² classes. -/
+def wigner (f g : H) (z : E × E) : ℂ :=
+  ∫ t : E, f (z.1 + (2 : ℝ)⁻¹ • t) * conj (g (z.1 - (2 : ℝ)⁻¹ • t)) *
+    (Real.fourierChar (-inner ℝ t z.2) : ℂ)
 
-/-- §1.1. Euclidean time-frequency shift on L² signals. -/
-def shift (z : E × E) : Signal E →ₗ[ℂ] Signal E :=
-  (innerₗ E).polarizedSchroedingerLp positiveChar ℂ (volume : Measure E) 2
-    norm_positiveChar aestronglyMeasurable_modulation (lift z)
+theorem memLp_ambiguity (f g : H) : MemLp (ambiguity f g) 2 := sorry
 
-/-- §1.1. The representative formula fixes the translation and modulation signs. -/
-theorem coeFn_shift (z : E × E) (f : Signal E) :
-    (shift z f : E → ℂ) =ᵐ[(volume : Measure E)]
-      fun t ↦ Complex.exp (↑(2 * Real.pi * inner ℝ t z.2) * Complex.I) * f (t - z.1) := by
-  refine (LinearMap.coeFn_polarizedSchroedingerLp (B := innerₗ E) (ψ := positiveChar)
-    norm_positiveChar aestronglyMeasurable_modulation (lift z) f).trans
-      (Filter.Eventually.of_forall ?_)
-  intro t
-  rw [LinearMap.polarizedSchroedinger_apply]
-  change positiveChar (0 + inner ℝ t z.2) • f (t + -z.1) = _
-  simp only [zero_add, smul_eq_mul, ← sub_eq_add_neg]
-  rfl
+theorem memLp_wigner (f g : H) : MemLp (wigner f g) 2 := sorry
 
-/-- §1.1. Sanity check inherited from the norm-preserving Schrödinger action. -/
-theorem norm_shift (z : E × E) (f : Signal E) :
-    ‖shift z f‖ = ‖f‖ :=
-  LinearMap.norm_polarizedSchroedingerLp_apply (B := innerₗ E) (ψ := positiveChar)
-    norm_positiveChar aestronglyMeasurable_modulation (lift z) f
+def wignerL2 (f g : H) : K := (memLp_wigner f g).toLp _
 
-/-- §1.2. The pointwise STFT with window g and signal f. -/
-def stftValue (g f : Signal E) (z : E × E) : ℂ :=
-  inner ℂ (shift z g) f
+/-- §2.3. The argument order in the symplectic character. -/
+def sigma (z w : E × E) : ℝ := inner ℝ z.2 w.1 - inner ℝ z.1 w.2
 
-/-- §1.2. Covariance of the coefficient under a shift of the signal. -/
-theorem stftValue_shift (g f : Signal E) (a b x ω : E) :
-    stftValue g (shift (a, b) f) (x, ω) =
-      Complex.exp (-↑(2 * Real.pi * inner ℝ a (ω - b)) * Complex.I) *
-        stftValue g f (x - a, ω - b) := sorry
+def symplecticFourier : K ≃ₗᵢ[ℂ] K := by sorry
 
-/-- §1.3. Product of Euclidean position and frequency volumes. -/
-abbrev phaseVolume (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] : Measure (E × E) :=
-  (volume : Measure E).prod volume
+theorem coeFn_symplecticFourier (a : K) (ha : Integrable (⇑a)) :
+    ⇑(symplecticFourier a) =ᵐ[volume] fun z =>
+      ∫ w, a w * (Real.fourierChar (-sigma z w) : ℂ) := sorry
 
-/-- §1.3. Complex L² functions for phase-space volume. -/
-abbrev PhaseSignal (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] :=
-  Lp ℂ 2 (phaseVolume E)
+theorem symplecticFourier_wigner (f g : H) :
+    symplecticFourier (wignerL2 f g) = (memLp_ambiguity f g).toLp _ := sorry
 
-/-- §1.3. The pointwise coefficient is square integrable on phase space. -/
-theorem memLp_stftValue (g f : Signal E) :
-    MemLp (stftValue g f) 2 (phaseVolume E) := sorry
+theorem inner_wignerL2 (k h f g : H) :
+    inner ℂ (wignerL2 k h) (wignerL2 f g) = inner ℂ k f * inner ℂ g h := sorry
 
-/-- §1.3. Mixed-window Moyal identity for the concrete coefficients. -/
-theorem integral_stftValue_mul (g f h k : Signal E) :
-    ∫ z, star (stftValue h k z) * stftValue g f z ∂phaseVolume E =
-      inner ℂ k f * inner ℂ g h := sorry
+/-- §§3.1–3.2. Weyl quantization as a map into bounded operators. -/
+def weyl : K →L[ℂ] H →L[ℂ] H := by sorry
 
-/-- §§1.3–1.4. The L² analysis map represents the pointwise STFT almost everywhere. -/
-def aeAnalysisStatement (A : Signal E → Signal E →L[ℂ] PhaseSignal E) : Prop :=
-  ∀ (g f : Signal E), (A g f : E × E → ℂ) =ᵐ[phaseVolume E] stftValue g f
+theorem inner_weyl (a : K) (k f : H) :
+    inner ℂ k (weyl a f) = inner ℂ (wignerL2 k f) a := sorry
 
-/-- §1.4. Pairing the Hilbert adjoint with a test signal gives a scalar integral. -/
-def weakSynthesisStatement (A : Signal E → Signal E →L[ℂ] PhaseSignal E) : Prop :=
-  ∀ (g k : Signal E) (F : PhaseSignal E),
-    inner ℂ k ((A g).adjoint F) =
-      ∫ z, star (stftValue g k z) * F z ∂phaseVolume E
+theorem weyl_wignerL2 (u v : H) :
+    weyl (wignerL2 u v) = rankOne ℂ u v := sorry
 
-/-- §1.4. Composing analysis and synthesis multiplies by the window pairing. -/
-def mixedReconstructionStatement (A : Signal E → Signal E →L[ℂ] PhaseSignal E) : Prop :=
-  ∀ (g h f : Signal E), (A h).adjoint (A g f) = inner ℂ g h • f
+/-- §3.3. The Hilbert–Schmidt correspondence must realize the same operator. -/
+theorem exists_weyl_unitary :
+    ∃ U : K ≃ₗᵢ[ℂ] SchattenClass ℂ 2 H H,
+      ∀ a : K, (U a).toContinuousLinearMap = weyl a := sorry
 
-/-- §1.4. A single analysis family realizes the STFT, weak synthesis and reconstruction. -/
-theorem exists_analysis_reconstruction :
-    ∃ A : Signal E → Signal E →L[ℂ] PhaseSignal E,
-      aeAnalysisStatement A ∧ weakSynthesisStatement A ∧ mixedReconstructionStatement A := sorry
+/-- §4.6. The counting step includes both endpoints and needs only a summable defect. -/
+theorem transition_count {ι : Type*} (r : ι → ℝ) (hr : ∀ i, r i ∈ Set.Icc (0 : ℝ) 1)
+    (hs : Summable fun i => r i * (1 - r i)) {δ : ℝ} (hδ : 0 < δ) (hhalf : δ ≤ 1 / 2) :
+    {i | r i ∈ Set.Icc δ (1 - δ)}.Finite ∧
+    ({i | r i ∈ Set.Icc δ (1 - δ)}.ncard : ℝ) ≤
+      (∑' i, r i * (1 - r i)) / (δ * (1 - δ)) := sorry
+
+/-- §5.6. Transport product measure to Euclidean phase space before applying §2.1. -/
+def phaseEuclidean (a : K) : Lp ℂ 2 (volume : Measure (WithLp 2 (E × E))) :=
+  Lp.compMeasurePreserving _ (WithLp.volume_preserving_ofLp E E) a
+
+/-- The coefficient norm in the Wigner window, using |ambiguity| = |STFT|. -/
+def symbolCoefficient (a : K) (g : H) :=
+  ambiguity (phaseEuclidean a) (phaseEuclidean (wignerL2 g g))
+
+theorem weyl_trace_of_integrable_ambiguity
+    (a : K) (g : H) (hg : ‖g‖ = 1)
+    (hgauss : ∀ᵐ t ∂(volume : Measure E), g t =
+      ((2 : ℝ) ^ ((Module.finrank ℝ E : ℝ) / 4) * Real.exp (-Real.pi * ‖t‖ ^ 2) : ℝ))
+    (ha : Integrable (⇑a)) (hV : Integrable (symbolCoefficient a g)) :
+    ∃ T : ((traceClass ℂ).operatorGauge H H).Carrier, T.toContinuousLinearMap = weyl a ∧
+      ‖T‖ ≤ (∫ z, ‖symbolCoefficient a g z‖) ∧
+      traceClassTraceCLM ℂ H T = ∫ z, a z := sorry
 
 end
 end TauCetiRoadmap.TimeFrequencyAnalysis
