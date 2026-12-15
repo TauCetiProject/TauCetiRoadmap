@@ -4116,7 +4116,7 @@ and formal parameter agree with ModularCurvesPartII 3.6 and 4.8: at a cusp of wi
 degeneracy maps of ModularCurvesPartII 9.1 commute with this. The character inclusion at the cusp
 has index `w`, computed from 8.21 and the finite lattice map 0.20. At the level of stacks inertia
 is kept; on coarse spaces the width is kept. *Needs:* 0.20, 6.12, 8.21, 8.52;
-ModularCurvesPartII 3.6, 4.8, 9.1; AdicSpacesPartIII F0, R2.
+ModularCurvesPartII §§3.6, 4.8 and 9.1; AdicSpacesPartIII F0, R2.
 
 **Checks.**
 
@@ -4400,8 +4400,8 @@ SchemeAndStackFoundations §§2.5–2.6; Tau Ceti `TauCeti.HilbertCusp.unitMulti
 ### Dependencies
 
 Layers 0–7 (7.32–7.33); HilbertModularVarietiesAndShimuraCurves H1–H5; NeronModelsAndSemistableAbelianVarieties
-3.10, 3.13, 3.14; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.21; ModularCurvesPartII 3.6, 3.11,
-4.8, 5.2, 5.13, 9.1; ModularCurves Layer 10; AdicSpacesPartIII F0, R2, R3;
+3.10, 3.13, 3.14; FiniteFlatGroupsAndIntegralPadicHodgeTheory R07.2.21; ModularCurvesPartII §§3.6, 3.11,
+4.8, 5.2, 5.13 and 9.1; ModularCurves Layer 10; AdicSpacesPartIII F0, R2, R3;
 AlgebraicModuliForArithmeticGeometry Layer 6; SchemeAndStackFoundations Layer 0, Layer 1, Layer 2 and Layer 4;
 Mathlib's units of number fields and trace duals; Tau Ceti's total positivity.
 
