@@ -1133,9 +1133,13 @@ pluriharmonics", states the scalar case). The reason is the formula
 set to `0` (the terms with `v_g ≠ 0` decay as `exp(−π t ⟪v_g, v_g⟫)`), applied after every slash by
 `Sp_{2g}(ℚ)`, which carries `θ_{L,P}` to a combination of theta series of cosets of lattices
 commensurable with `L` with the same `P` (5.2). For `λ_g = 0` the series need not be cuspidal,
-see the Checks. At `g = 1` and `P` harmonic of degree `d > 0`, `θ_{L,P}^{(1)}` is the sibling
-`LatticePackingsAndPerfectForms`' `Θ_{L,P}`: its 5.10 for `L` even of even rank `m` and level `ℓ`,
-a cusp form of weight `m/2 + d` on `Γ₀(ℓ)` with character `χ_L`, and its 5.6 for `L` even
+see the Checks. At `g = 1` and `P` harmonic of degree `d > 0`, `θ_{L,P}^{(1)}` is built from the
+sibling `LatticePackingsAndPerfectForms`' series `Θ_{A,Q}`, which reads a real polynomial `Q` at
+lattice coordinates: for `A = BᵀB` the Gram matrix and `P(Bx) = P₁(x) + i P₂(x)` with `P₁`, `P₂`
+real, homogeneous of degree `d` and harmonic for the Gram Laplacian `∑ (A⁻¹)ᵢⱼ ∂ᵢ∂ⱼ` (which
+carries `x ↦ P(Bx)` to the Laplacian of `P` at `Bx`, as `B A⁻¹ Bᵀ = 1`),
+`θ_{L,P}^{(1)} = Θ_{A,P₁} + i Θ_{A,P₂}`. Each is a cusp form by its 5.10 for `L` even of even rank
+`m` and level `ℓ`, of weight `m/2 + d` on `Γ₀(ℓ)` with character `χ_L`, and by its 5.6 for `L` even
 unimodular, on `SL₂(ℤ)`; both are consumed by comparison exactly as 5.1 consumes the scalar
 degree-one theta series, not reproved. For arbitrary genus, the even-unimodular scalar-weight case
 is compared with `LevelOneAutomorphicFormsForClassicalGroups` §6.7;
@@ -1183,9 +1187,13 @@ lattice `S` and the explicitly specified quartic `P` of 6.6, a quadratic form in
   `c Δ X₀⁸` with `c = ∑_{r root} (r, a)⁸`, which is nonzero for a suitable isotropic `a` because
   the `240` roots form a spherical `7`-design and not an `8`-design (a tight `7`-design,
   `240 = 2 · C(10, 3)`); so `θ_{E₈,P} ∈ M_{4,8}(Γ₂)` is not a cusp form although `ρ` is nontrivial.
-- At `g = 1` the series is `LatticePackingsAndPerfectForms` 5.6's `Θ_{L,P}` (5.10's at level
-  `ℓ > 1`) for `d > 0`, a cusp form of weight `m/2 + d`; at `d = 0`, use ThetaSeries Layers 3 and 5
-  instead: `P = 1`, `L = E₈` gives `E₄` with constant coefficient `1`, so it is not cuspidal.
+- At `g = 1` the series is `Θ_{A,P₁} + i Θ_{A,P₂}` with `LatticePackingsAndPerfectForms` 5.6's
+  series (5.10's at level `ℓ > 1`) for `d > 0`, a cusp form of weight `m/2 + d`; at `d = 0`, use
+  ThetaSeries Layers 3 and 5 instead: `P = 1`, `L = E₈` gives `E₄` with constant coefficient `1`,
+  so it is not cuspidal. The coordinates matter: for `L = √2 ℤ²` (`A = 2·1₂`, `B = √2·1₂`) and
+  `P(y) = Re (y₁ + i y₂)⁴`, `P₁ = 4P`, `P₂ = 0` and, with `q = e^{2πiτ}`, the series is
+  `16q − 64q² + 256q⁴ − 224q⁵ + …`, whereas the sibling's `Θ_{A,P}`, which reads `P` itself at
+  lattice coordinates, is `4q − 16q² + 64q⁴ − 56q⁵ + …`.
 
 
 ### 5.4 Theta constants with characteristics
