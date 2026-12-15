@@ -1,14 +1,18 @@
 import Mathlib
+import TauCeti.Topology.MetricSpace.BoxCountingDimension
+import TauCeti.Topology.MetricSpace.IteratedFunctionSystem.CodingMap
 
 /-!
 # Self-affine carpets: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's theorems against
-the pinned Mathlib, each with `sorry`, together with the definitions they need. A pattern is a
-finite set `D` of cells of the `n × m` grid, `2 ≤ m ≤ n`; the carpet is an attractor of the
-system of the maps `(x, y) ↦ ((x + a) / n, (y + b) / m)`, `(a, b) ∈ D`, built on the iterated
-function systems of FractalGeometry 1.1 (whose structure and attractor predicate, and the two
-box-counting dimensions of FractalGeometry 2.1, are copied verbatim below).
+the pinned Mathlib and Tau Ceti, each target with `sorry`, together with the definitions they need.
+A pattern is a finite set `D` of cells of the `n × m` grid, `2 ≤ m ≤ n`; the carpet is an attractor
+of the system of the maps `(x, y) ↦ ((x + a) / n, (y + b) / m)`, `(a, b) ∈ D`, an iterated function
+system `TauCeti.IFS` in the sense of Tau Ceti, whose attractor predicate `TauCeti.IFS.IsAttractor`
+and box-counting dimensions `TauCeti.upperBoxDim`, `TauCeti.lowerBoxDim` are used as they are.
+`eq_range_digitMap` (1.2) is a consequence of Tau Ceti's coding map and is proved here; it is not a
+target.
 
 The headlines are `boxDim_carpet` (both box-counting dimensions of a carpet equal
 `log R / log m + log (#D / R) / log n`), `dimH_carpet` (McMullen's formula for the Hausdorff
@@ -20,56 +24,12 @@ the carpet has a piece of infinite measure).
 
 noncomputable section
 
-open MeasureTheory Metric Set Filter
+open MeasureTheory Metric Set Filter TauCeti
 open scoped ENNReal NNReal Topology
 
 namespace TauCetiRoadmap.SelfAffineCarpets
 
 /-! ## Layer 1: Carpets and approximate squares -/
-
-/-- 1.1 (copied verbatim from FractalGeometry 1.1): an iterated function system on a metric
-space `X` indexed by `ι`: a family of maps `toFun i : X → X` together with a Lipschitz bound
-`ratio i ∈ (0, 1)` for each of them. -/
-structure IFS (ι : Type*) (X : Type*) [MetricSpace X] where
-  /-- The maps of the system. -/
-  toFun : ι → X → X
-  /-- The prescribed contraction ratios. -/
-  ratio : ι → ℝ≥0
-  /-- Every ratio is positive. -/
-  ratio_pos : ∀ i, 0 < ratio i
-  /-- Every ratio is less than one. -/
-  ratio_lt_one : ∀ i, ratio i < 1
-  /-- Each map is Lipschitz with its prescribed ratio. -/
-  lipschitz : ∀ i, LipschitzWith (ratio i) (toFun i)
-
-namespace IFS
-
-variable {ι : Type*} {X : Type*} [MetricSpace X]
-
-/-- 1.1 (copied verbatim from FractalGeometry 1.1): an iterated function system is used as the
-family of its maps. -/
-instance : CoeFun (IFS ι X) fun _ => ι → X → X := ⟨IFS.toFun⟩
-
-/-- 1.1 (copied verbatim from FractalGeometry 1.1): an attractor of `F` is a nonempty compact
-set `K` with `⋃ i, F i '' K = K`. -/
-def IsAttractor (F : IFS ι X) (K : Set X) : Prop :=
-  IsCompact K ∧ K.Nonempty ∧ ⋃ i, F i '' K = K
-
-end IFS
-
-/-- 1.1 (copied verbatim from FractalGeometry 2.1): the upper box-counting dimension: the
-infimum of the exponents `d` such that the covering number of `A` at radius `ε` is at most
-`ε ^ (-d)` for all small `ε`. -/
-noncomputable def upperBoxDim {X : Type*} [PseudoEMetricSpace X] (A : Set X) : ℝ≥0∞ :=
-  ⨅ (d : ℝ≥0) (_ : ∀ᶠ ε : ℝ≥0 in 𝓝[>] 0,
-    (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ)), (d : ℝ≥0∞)
-
-/-- 1.1 (copied verbatim from FractalGeometry 2.1): the lower box-counting dimension: the
-infimum of the exponents `d` such that the covering number of `A` at radius `ε` is at most
-`ε ^ (-d)` for arbitrarily small `ε`. -/
-noncomputable def lowerBoxDim {X : Type*} [PseudoEMetricSpace X] (A : Set X) : ℝ≥0∞ :=
-  ⨅ (d : ℝ≥0) (_ : ∃ᶠ ε : ℝ≥0 in 𝓝[>] 0,
-    (coveringNumber ε A : ℝ≥0∞) ≤ (ε : ℝ≥0∞)⁻¹ ^ (d : ℝ)), (d : ℝ≥0∞)
 
 variable {n m : ℕ}
 
@@ -78,7 +38,8 @@ def carpetMap (n m : ℕ) (d : Fin n × Fin m) (z : ℝ × ℝ) : ℝ × ℝ :=
   ((z.1 + (d.1 : ℕ)) / n, (z.2 + (d.2 : ℕ)) / m)
 
 /-- 1.1 The carpet system of a pattern `D`: the maps `carpetMap n m d`, `d ∈ D`, each with
-ratio `1 / m` for the maximum distance on `ℝ × ℝ`. -/
+ratio `1 / m` for the maximum distance on `ℝ × ℝ`, an iterated function system in the sense of
+`TauCeti.IFS`. -/
 def carpetIFS (hm : 2 ≤ m) (hmn : m ≤ n) (D : Finset (Fin n × Fin m)) : IFS D (ℝ × ℝ) where
   toFun := fun d => carpetMap n m d
   ratio := fun _ => (m : ℝ≥0)⁻¹
@@ -126,10 +87,10 @@ def boxDimValue (n m : ℕ) (D : Finset (Fin n × Fin m)) : ℝ :=
   Real.log (D.image Prod.snd).card / Real.log m
     + Real.log ((D.card : ℝ) / (D.image Prod.snd).card) / Real.log n
 
-/-- 1.2 The digit map `ω ↦ (∑ aᵥ n^(-(ν+1)), ∑ bᵥ m^(-(ν+1)))`, where `ω ν = (aᵥ, bᵥ)`. -/
+/-- 1.2 The digit map `ω ↦ (∑ aᵥ n^(-(ν+1)), ∑ bᵥ m^(-(ν+1)))`, where `ω ν = (aᵥ, bᵥ)`: in each
+coordinate, the real number with the given digits in Mathlib's sense (`Real.ofDigits`). -/
 def digitMap (n m : ℕ) (D : Finset (Fin n × Fin m)) (ω : ℕ → D) : ℝ × ℝ :=
-  (∑' ν, (((ω ν).1.1 : ℕ) : ℝ) / (n : ℝ) ^ (ν + 1),
-    ∑' ν, (((ω ν).1.2 : ℕ) : ℝ) / (m : ℝ) ^ (ν + 1))
+  (Real.ofDigits fun ν => (ω ν).1.1, Real.ofDigits fun ν => (ω ν).1.2)
 
 /-- 1.3 The horizontal depth `ℓ(k) = ⌊k log m / log n⌋`, the largest `ℓ` with `n ^ ℓ ≤ m ^ k`. -/
 def horizontalDepth (n m k : ℕ) : ℕ :=
@@ -141,11 +102,19 @@ of `ω`. -/
 def approxSquare (n m : ℕ) (D : Finset (Fin n × Fin m)) (k : ℕ) (ω : ℕ → D) : Set (ℕ → D) :=
   {ω' | (∀ ν < horizontalDepth n m k, ω' ν = ω ν) ∧ ∀ ν < k, (ω' ν).1.2 = (ω ν).1.2}
 
-/-- 1.2: the attractor of the carpet system is the image of the digit map. -/
+/-- 1.2: the attractor of the carpet system is the image of the digit map: the digit map is
+continuous and satisfies the coding equation, so it is the coding map of the system, whose range
+is the attractor (`TauCeti.IFS.IsCodingMap.range_eq`). -/
 theorem eq_range_digitMap (hm : 2 ≤ m) (hmn : m ≤ n) (D : Finset (Fin n × Fin m))
     {K : Set (ℝ × ℝ)} (hK : (carpetIFS hm hmn D).IsAttractor K) :
     K = range (digitMap n m D) := by
-  sorry
+  refine ((IFS.isCodingMap_iff.2 ⟨?_, fun ω => ?_⟩).range_eq hK).symm
+  · exact (Real.continuous_ofDigits.comp (by fun_prop)).prodMk
+      (Real.continuous_ofDigits.comp (by fun_prop))
+  · simp only [digitMap, carpetIFS, carpetMap]
+    rw [Real.ofDigits_eq_sum_add_ofDigits _ 1, Real.ofDigits_eq_sum_add_ofDigits (b := m) _ 1]
+    simp [Real.ofDigitsTerm]
+    constructor <;> field_simp <;> ring_nf
 
 /-- 1.3: a set of diameter less than `m ^ (-k)` has its preimage under the digit map covered by
 at most four approximate squares of generation `k`. -/

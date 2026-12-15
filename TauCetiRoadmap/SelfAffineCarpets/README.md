@@ -27,11 +27,12 @@ For the McMullen pattern of three cells `(0, 0), (1, 1), (2, 0)` in a grid of th
 rows, the box-counting dimension is `b = 1 + log₃(3/2) ≈ 1.36907` and the Hausdorff dimension is
 `log₂(1 + 2^(log₃ 2)) ≈ 1.34968`.
 
-The roadmap builds on FractalGeometry: the carpet is an attractor of an iterated function system in
-its sense, its coding map identifies the carpet with the set of digit sums, and its box-counting
-dimensions are the ones computed for the carpet. From Mathlib it uses Hausdorff measure and
-dimension, countable products of probability measures, Hoeffding's inequality and the Borel–Cantelli
-lemma, and from Tau Ceti the strong law of large numbers on countable products.
+The roadmap builds on Tau Ceti's iterated function systems: the carpet is an attractor in Tau
+Ceti's sense, Tau Ceti's coding map identifies the carpet with the set of digit sums, and Tau Ceti's
+box-counting dimensions are the ones computed for the carpet. From Mathlib it uses Hausdorff measure
+and dimension, countable products of probability measures, Hoeffding's inequality and the
+Borel–Cantelli lemma, and from Tau Ceti also the strong law of large numbers on countable products.
+FractalGeometry, which treats self-similar sets, supplies the case `m = n` used in Checks.
 
 Layer 1 sets up the carpet and the approximate squares of McMullen, the cells on which all estimates
 are made, and counts approximate squares to get the box-counting dimension. Layer 2 proves two mass
@@ -60,15 +61,16 @@ measure to prove that the Hausdorff measure in the critical dimension is infinit
   coordinates; diameters and Hausdorff measures refer to it. Hausdorff dimension
   does not depend on the choice: the identity map to the Euclidean plane is a linear isomorphism,
   and Mathlib's `ContinuousLinearEquiv.dimH_image` applies.
-- The carpet system `carpetIFS` is the iterated function system, in the sense of FractalGeometry
-  1.1, indexed by the cells of `D`, whose map for `d = (a, b)` is `carpetMap n m d`,
+- The carpet system `carpetIFS` is the iterated function system, in the sense of Tau Ceti's
+  `TauCeti.IFS`, indexed by the cells of `D`, whose map for `d = (a, b)` is `carpetMap n m d`,
   `(x, y) ↦ ((x + a)/n, (y + b)/m)`, with ratio `1/m`. This map is `(1/m)`-Lipschitz for the maximum
   distance because `n ≥ m`; it is a similarity exactly when `m = n`. A carpet is any `K` with
   `(carpetIFS hm hmn D).IsAttractor K`. For an empty pattern there is none, since the union of no
-  images is empty; for a nonempty pattern there is exactly one, by FractalGeometry 1.3 (the plane is
-  complete and nonempty).
+  images is empty; for a nonempty pattern there is exactly one, by Tau Ceti's
+  `TauCeti.IFS.existsUnique_isAttractor` (the plane is complete and nonempty).
 - Digit sequences are maps `ω : ℕ → D`; the letter `ω ν = (aᵥ, bᵥ)` has row `bᵥ`. The digit map is
-  `π ω = (Σ_ν aᵥ n^(−ν−1), Σ_ν bᵥ m^(−ν−1))` (`digitMap`). `D` carries the discrete topology and
+  `π ω = (Σ_ν aᵥ n^(−ν−1), Σ_ν bᵥ m^(−ν−1))` (`digitMap`); each coordinate is Mathlib's
+  `Real.ofDigits` of the digit sequence. `D` carries the discrete topology and
   σ-algebra, and `ℕ → D` the product ones.
 - The horizontal depth is `ℓ(k) = Nat.log n (m^k)`, the largest `ℓ` with `n^ℓ ≤ m^k`; so
   `n^ℓ(k) ≤ m^k < n^(ℓ(k)+1)` and `αk − 1 < ℓ(k) ≤ αk`. It satisfies `ℓ(0) = 0`, `ℓ(k) ≤ k`,
@@ -80,10 +82,12 @@ measure to prove that the Hausdorff measure in the critical dimension is infinit
   ⊆ Q_k(ω)`; each is a finite intersection of cylinder sets, hence measurable. An approximate square
   of generation `k` is given by its first `ℓ(k)` letters and the rows of the next `k − ℓ(k)`
   letters, and every such datum occurs, so for nonempty `D` there are exactly `#D^ℓ(k) · R^(k−ℓ(k))`
-  of them. The image `π(Q_k(ω))` lies in the closed rectangle with lower left corner `(Σ_(ν<ℓ) aᵥ
-  n^(−ν−1), Σ_(ν<k) bᵥ m^(−ν−1))`, width `n^(−ℓ(k))` and height `m^(−k)`: the tails of the two
-  series lie in `[0, n^(−ℓ)]` and `[0, m^(−k)]` because every digit is at most `n − 1`, respectively
-  `m − 1`. As `m^(−k) ≤ n^(−ℓ(k)) < n · m^(−k)`, this rectangle has diameter less than `n · m^(−k)`.
+  of them. The image `π(Q_k(ω))` lies in the closed rectangle with lower left corner
+  `(Σ_(ν<ℓ) aᵥ n^(−ν−1), Σ_(ν<k) bᵥ m^(−ν−1))`, width `n^(−ℓ(k))` and height `m^(−k)`: the tails of
+  the two series lie in `[0, n^(−ℓ)]` and `[0, m^(−k)]` because every digit is at most `n − 1`,
+  respectively `m − 1` (Tau Ceti's `Real.sum_ofDigitsTerm_le_ofDigits` and
+  `Real.ofDigits_le_sum_ofDigitsTerm_add`). As `m^(−k) ≤ n^(−ℓ(k)) < n · m^(−k)`, this rectangle
+  has diameter less than `n · m^(−k)`.
 - A probability vector on `D` is a `p : PMF D`, with `p d` read as a real number. Its row
   distribution is `P(j) = rowMass D p j`, the sum of `p d` over the cells of row `j`. The entropies
   are `H(p) = Σ_d negMulLog (p d)` and `H(P) = Σⱼ negMulLog (P j)`, with Mathlib's
@@ -99,10 +103,10 @@ measure to prove that the Hausdorff measure in the critical dimension is infinit
 
 ### 1.1 Definitions
 
-Copy verbatim from FractalGeometry 1.1 the structure `IFS`, its coercion to a family of maps and the
-predicate `IFS.IsAttractor`, and from FractalGeometry 2.1 the definitions `upperBoxDim` and
-`lowerBoxDim` (built on Mathlib's `Metric.coveringNumber`, the least number of closed balls of
-radius `ε` centred in `A` that cover `A`). Define `carpetMap`, `carpetIFS`, `rowCount`,
+Iterated function systems, attractors and box-counting dimensions are Tau Ceti's: the structure
+`TauCeti.IFS`, the predicate `TauCeti.IFS.IsAttractor`, and `TauCeti.upperBoxDim` and
+`TauCeti.lowerBoxDim` (built on Mathlib's `Metric.coveringNumber`, the least number of closed balls
+of radius `ε` centred in `A` that cover `A`). Define `carpetMap`, `carpetIFS`, `rowCount`,
 `HasUniformFibres`, `mcMullenSum` and `boxDimValue` as in the Conventions. The Lipschitz field of
 `carpetIFS` is proved in the definition: the first coordinates of the images differ by
 `|x − x'|/n ≤ |x − x'|/m` and the second by `|y − y'|/m`.
@@ -115,21 +119,22 @@ radius `ε` centred in `A` that cover `A`). Define `carpetMap`, `carpetIFS`, `ro
 - The ratio `1/m` is a bound and not the Lipschitz constant of each coordinate: for `m < n` the
   first coordinate is contracted by `1/n`.
 
-*Needs:* FractalGeometry 1.1 and 2.1 (copied definitions); Mathlib `LipschitzWith.of_dist_le_mul`,
-`Prod.dist_eq`, `Metric.coveringNumber`.
+*Needs:* Tau Ceti `TauCeti.IFS`, `TauCeti.IFS.IsAttractor`, `TauCeti.upperBoxDim`,
+`TauCeti.lowerBoxDim`; Mathlib `LipschitzWith.of_dist_le_mul`, `Prod.dist_eq`,
+`Metric.coveringNumber`.
 
 ### 1.2 The carpet is the set of digit sums
 
-Prove `eq_range_digitMap`: every carpet `K` equals the image of the digit map `π`.
+`eq_range_digitMap`: every carpet `K` equals the image of the digit map `π`. This is a consequence
+of Tau Ceti and Mathlib and not a target: `Suggested.lean` proves it.
 
-Route (proved here). Each coordinate of `π` is a series whose `ν`-th term depends only on `ω ν` and
-is bounded by `(n − 1) n^(−ν−1)`, respectively `(m − 1) m^(−ν−1)`; the series converge, and `π` is
-continuous by Mathlib's `continuous_tsum`, each term being continuous for the product of discrete
-topologies. Splitting off the first term (`Summable.tsum_eq_zero_add`),
+Proof. Each coordinate of `π` is `Real.ofDigits` of a digit sequence that depends continuously on
+`ω`, so `π` is continuous by Mathlib's `Real.continuous_ofDigits`. Splitting off the first digit
+(Mathlib's `Real.ofDigits_eq_sum_add_ofDigits` with one term),
 `(Σ_ν a_(ν+1) n^(−ν−1) + a₀)/n = Σ_ν aᵥ n^(−ν−1)`, and likewise in the second coordinate, so
-`π ω = carpetMap n m (ω 0) (π (σ ω))`, where `σ ω` is the shifted sequence. These are the hypotheses
-of FractalGeometry 1.4 (the range of a continuous solution of the coding equation is the attractor),
-for the finite discrete index type `D`; it gives `range π = K`.
+`π ω = carpetMap n m (ω 0) (π (σ ω))`, where `σ ω` is the shifted sequence. So `π` is a coding map
+of the carpet system (`TauCeti.IFS.isCodingMap_iff`), and Tau Ceti's
+`TauCeti.IFS.IsCodingMap.range_eq`, for the finite discrete index type `D`, gives `range π = K`.
 
 **Checks.**
 
@@ -137,7 +142,8 @@ for the finite discrete index type `D`; it gives `range π = K`.
   one map, and `π` is constant with that value.
 - All cells: `K = [0, 1]²`, since every pair of digit sequences occurs.
 
-*Needs:* 1.1; FractalGeometry 1.4; Mathlib `continuous_tsum`, `Summable.tsum_eq_zero_add`.
+*Needs:* 1.1; Tau Ceti `TauCeti.IFS.isCodingMap_iff`, `TauCeti.IFS.IsCodingMap.range_eq`; Mathlib
+`Real.continuous_ofDigits`, `Real.ofDigits_eq_sum_add_ofDigits`.
 
 ### 1.3 Covering preimages by approximate squares
 
@@ -145,7 +151,9 @@ Prove `exists_preimage_subset_approxSquare`: if `U ⊆ ℝ × ℝ` has diameter 
 are at most four approximate squares of generation `k` whose union contains `π⁻¹(U)`.
 
 Route (proved here). Write `ℓ = ℓ(k)`, `w = n^(−ℓ)` and `h = m^(−k)`, so `h ≤ w`. For `ω'` with
-`π ω' ∈ U`, the first coordinate of `π ω'` lies in `[iw, (i + 1)w]` with `i = Σ_(ν<ℓ) aᵥ n^(ℓ−ν−1)`,
+`π ω' ∈ U`, the first coordinate of `π ω'` lies in `[iw, (i + 1)w]` (the partial sum of its first
+`ℓ` digit terms and the tail bound: Tau Ceti's `Real.sum_ofDigitsTerm_le_ofDigits` and
+`Real.ofDigits_le_sum_ofDigitsTerm_add`) with `i = Σ_(ν<ℓ) aᵥ n^(ℓ−ν−1)`,
 an integer in `[0, n^ℓ)` whose base-`n` digits are `a₀, …, a_(ℓ−1)`; and the second lies in
 `[jh, (j + 1)h]` with `j = Σ_(ν<k) bᵥ m^(k−ν−1)`, whose base-`m` digits are `b₀, …, b_(k−1)`. If two
 points of `U` give column indices `i < i'`, their first coordinates differ by at least
@@ -163,14 +171,15 @@ pairs that occur.
   `0, 2, 2, …`, in column `0`; and `y = 1/4` and `y = 1/2` have the row prefixes `(0, 0)`, `(0, 1)`
   and `(1, 0)`.
 
-*Needs:* 1.1; Mathlib `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`.
+*Needs:* 1.1; Tau Ceti `Real.sum_ofDigitsTerm_le_ofDigits`, `Real.ofDigits_le_sum_ofDigitsTerm_add`;
+Mathlib `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`.
 
 ### 1.4 The box-counting dimension of a carpet
 
 Prove `boxDim_carpet`: for every carpet `K`, `lowerBoxDim K` and `upperBoxDim K` both equal `b`, in
-the sense of FractalGeometry 2.1 (Bishop and Peres, Theorem 4.1.1, state it when every row contains
-a cell, where `b = 1 + log(#D/m) / log n`; the general case is their Exercise 4.1, without
-solution).
+the sense of Tau Ceti's `TauCeti.lowerBoxDim` and `TauCeti.upperBoxDim` (Bishop and Peres, Theorem
+4.1.1, state it for `n > m` and when every row contains a cell, where
+`b = 1 + log(#D/m) / log n`; the general case is their Exercise 4.1, without solution).
 
 Route (proved here). Write `N(ε)` for `coveringNumber ε K`, `ℓ = ℓ(k)` and
 `S_k = #D^ℓ · R^(k−ℓ)`, the number of approximate squares of generation `k`; `D` is nonempty because
@@ -192,12 +201,12 @@ Route (proved here). Write `N(ε)` for `coveringNumber ε K`, `ℓ = ℓ(k)` and
   `0 < ε ≤ m^(−2)` take `k ≥ 0` with `m^(−k−3) < ε ≤ m^(−k−2)`; then
   `N(ε) ≥ S_k/4 ≥ (R/(4 #D)) m^(kb) ≥ (R/(4 #D)) m^(−3b) ε^(−b)`. So `c ε^(−b) ≤ N(ε) ≤ C ε^(−b)`
   for all small `ε > 0`, with constants `0 < c ≤ C < ∞`.
-- *Conclusion.* `b ≥ 0`. For every `d > b`, `C ε^(−b) ≤ ε^(−d)` for all small `ε`, so `d` is
-  admissible in the definition of `upperBoxDim`, and `upperBoxDim K ≤ b`. For `0 ≤ d < b`,
-  `c ε^(−b) > ε^(−d)` for all small `ε`, so `d` is not admissible in the definition of
-  `lowerBoxDim`, and `lowerBoxDim K ≥ b`. An exponent admissible for `upperBoxDim` is admissible for
-  `lowerBoxDim` (an eventual property holds frequently, the filter `𝓝[>] 0` on `ℝ≥0` being
-  nontrivial), so `lowerBoxDim K ≤ upperBoxDim K`.
+- *Conclusion.* `b ≥ 0`. The bound `N(ε) ≤ C ε^(−b)` for all small `ε > 0`, with `C` finite, gives
+  `upperBoxDim K ≤ b` by `TauCeti.upperBoxDim_le_of_eventually_le_mul`. If `lowerBoxDim K < d` for
+  some `0 ≤ d < b`, then `N(ε) ≤ ε^(−d)` for arbitrarily small `ε > 0`
+  (`TauCeti.frequently_coveringNumber_le_of_lowerBoxDim_lt`), whereas `c ε^(−b) > ε^(−d)` for all
+  small `ε`; so `lowerBoxDim K ≥ b`. Finally `lowerBoxDim K ≤ upperBoxDim K`
+  (`TauCeti.lowerBoxDim_le_upperBoxDim`).
 
 **Checks.**
 
@@ -213,8 +222,9 @@ Route (proved here). Write `N(ε)` for `coveringNumber ε K`, `ℓ = ℓ(k)` and
 - On the Lean statement: if `D` is empty, no carpet exists, and `boxDimValue` would contain `log 0`;
   the hypothesis on `K` excludes it.
 
-*Needs:* 1.2, 1.3; FractalGeometry 2.1 (copied definitions); Mathlib `Metric.coveringNumber`,
-`Metric.coveringNumber_anti`.
+*Needs:* 1.2, 1.3; Tau Ceti `TauCeti.upperBoxDim_le_of_eventually_le_mul`,
+`TauCeti.frequently_coveringNumber_le_of_lowerBoxDim_lt`, `TauCeti.lowerBoxDim_le_upperBoxDim`;
+Mathlib `Metric.coveringNumber`, `Metric.coveringNumber_anti`.
 
 ### Examples
 
@@ -226,8 +236,8 @@ height `1/16`. For `n = 4`, `m = 2`, `ℓ(k) = ⌊k/2⌋` exactly; for the patte
 
 ### Dependencies
 
-Layer 1 uses FractalGeometry 1.1 and 2.1 (copied definitions) and 1.4, and Mathlib: Lipschitz maps,
-series, natural logarithms and covering numbers.
+Layer 1 uses Tau Ceti's iterated function systems, coding map and box-counting dimensions, and
+Mathlib: Lipschitz maps, series, natural logarithms and covering numbers.
 
 ## Layer 2: Mass distribution along approximate squares
 
@@ -268,12 +278,13 @@ Prove `measure_le_hausdorffMeasure_image`: let `ν` be a measure on `ℕ → D`,
 `ν(A) ≤ 4 c m^s · μH[s](π(A))`. Neither finiteness of `ν` nor measurability of `A` is assumed;
 `ν(A)` is the outer measure.
 
-Route (proved here; the mass distribution principle of FractalGeometry 3.1 with approximate squares
-in place of balls, as in the remark of Bishop and Peres after the proof of Theorem 4.4.2). For
-`k₀ ∈ ℕ` let `A_k₀` be the set of `ω ∈ A` with `ν(Q_k(ω)) ≤ c m^(−ks)` for every `k ≥ k₀`. These
-sets increase to `A`, so `ν(A) = sup ν(A_k₀)` by `Directed.measure_iUnion`, which holds for all
-sets. Fix `k₀` and let `λ` be the image under `π` (continuous, hence measurable) of the restriction
-of `ν` to `A_k₀`.
+Route (proved here; the mass distribution principle, of which Tau Ceti's
+`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure` is the form for balls, with approximate
+squares in place of balls, as in the remark of Bishop and Peres after the proof of Theorem 4.4.2).
+For `k₀ ∈ ℕ` let `A_k₀` be the set of `ω ∈ A` with `ν(Q_k(ω)) ≤ c m^(−ks)` for every `k ≥ k₀`.
+These sets increase to `A`, so `ν(A) = sup ν(A_k₀)` by `Directed.measure_iUnion`, which holds for
+all sets. Fix `k₀` and let `λ` be the image under `π` (continuous, hence measurable) of the
+restriction of `ν` to `A_k₀`.
 
 - *Small sets.* Let `U` have diameter `t ≤ m^(−k₀−1)`. Its closure `Ū` has the same diameter and is
   closed, so `λ(U) ≤ λ(Ū) = ν(A_k₀ ∩ π⁻¹(Ū))`. For every `k ≥ k₀` with `t < m^(−k)`, 1.3 covers
@@ -303,7 +314,7 @@ of `ν` to `A_k₀`.
 - A unit mass at a sequence `ω` with `s > 0`: `ν(Q_k(ω)) = 1` for all `k`, the hypothesis fails for
   every `c`, and accordingly `μH[s]` of a point is `0`.
 
-*Needs:* 1.3; FractalGeometry 3.1 (the pattern of the route); Mathlib
+*Needs:* 1.3; Mathlib
 `MeasureTheory.Measure.le_hausdorffMeasure`, `Directed.measure_iUnion`,
 `MeasureTheory.Measure.le_map_apply`, `MeasureTheory.Measure.restrict_apply_self`,
 `le_dimH_of_hausdorffMeasure_ne_zero`.
@@ -570,8 +581,9 @@ cover `Eᵢ = K` gives the first claim.
 
 - McMullen pattern: `μH[1.349684…](K) = ∞`.
 - `m < n` is needed: for `m = n = 3` and `D = {(0, 0), (1, 0), (0, 2)}` the maps are similarities of
-  ratio `1/3` satisfying the open set condition with the open unit square, so FractalGeometry 4.2
-  and 4.4 give `0 < μH[1](K) ≤ diam K < ∞`.
+  ratio `1/3` satisfying the open set condition with the open unit square, so Tau Ceti's
+  `TauCeti.IFS.IsAttractor.hausdorffMeasure_le` (as `3 · (1/3) = 1`) and FractalGeometry 4.4 give
+  `0 < μH[1](K) ≤ diam K < ∞`.
 
 *Needs:* 1.2, 2.2, 3.3, 4.1; Mathlib `MeasureTheory.measure_iUnion_le`,
 `hausdorffMeasure_of_lt_dimH`, `hausdorffMeasure_of_dimH_lt`.
@@ -593,17 +605,23 @@ This roadmap owns the carpet system of a pattern, its approximate squares and it
 dimension (Layer 1), the two mass distribution estimates along approximate squares in the form of
 Hausdorff measure bounds (Layer 2), the decay of approximate squares under Bernoulli measures, the
 variational principle, McMullen's formula and its comparison with the box-counting dimension (Layer
-3), and the infinite Hausdorff measure in the critical dimension (Layer 4).
+3), and the infinite Hausdorff measure in the critical dimension (Layer 4). The identification of
+the carpet with the set of digit sums (1.2) is a consequence of Tau Ceti and not a target.
 
-Taken from other roadmaps and not restated:
+Taken from the libraries and from other roadmaps, and not restated:
 
-- FractalGeometry owns iterated function systems, attractors (existence and uniqueness, 1.3), the
-  coding map (1.4), self-similar measures (1.5), box-counting dimensions (2.1), the mass
-  distribution principle for balls (3.1) and the dimension theory of self-similar sets (Layers 4 and
-  5). The structure `IFS`, the predicate `IFS.IsAttractor` and the definitions `upperBoxDim`,
-  `lowerBoxDim` are copied verbatim; every carpet is an attractor of a system of that structure.
-  FractalGeometry lists self-affine sets as outside its scope; this roadmap takes them up. Its 5.3
-  is the case `m = n` of 3.3, used as a Check.
+- Tau Ceti has iterated function systems and attractors (`TauCeti.IFS`, `TauCeti.IFS.IsAttractor`
+  in `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/Basic.lean`), the existence and
+  uniqueness of the attractor (`TauCeti.IFS.existsUnique_isAttractor`, `Hutchinson.lean` in the same
+  folder), the coding map (`TauCeti.IFS.IsCodingMap`, `TauCeti.IFS.IsCodingMap.range_eq`,
+  `CodingMap.lean` there), the box-counting dimensions (`TauCeti.upperBoxDim`,
+  `TauCeti.lowerBoxDim`, `TauCeti/Topology/MetricSpace/BoxCountingDimension.lean`) and the mass
+  distribution principle for balls (`MeasureTheory.Measure.measure_le_mul_hausdorffMeasure`,
+  `TauCeti/MeasureTheory/Covering/HausdorffDensity.lean`). Every carpet is an attractor of a
+  `TauCeti.IFS`, and 1.4 and 3.4 are stated for Tau Ceti's box-counting dimensions.
+- FractalGeometry owns self-similar measures (1.5), the open set condition (4.4) and the dimension
+  theory of self-similar sets (Layers 4 and 5). It lists self-affine sets as outside its scope; this
+  roadmap takes them up. Its 5.3 is the case `m = n` of 3.3, used as a Check.
 - DimensionOfMeasuresAndDigitSets states Billingsley's lemma for the intervals of an integer base on
   the line. The approximate squares of Layer 1 are rectangles of the plane and are not intervals of
   one base, so 2.1 and 2.2 do not follow from it; they are proved here directly.
@@ -611,7 +629,8 @@ Taken from other roadmaps and not restated:
 Already in the libraries and consumed: Hausdorff measure and dimension, covering numbers, countable
 products of probability measures and their independence, sub-Gaussian bounds and Hoeffding's
 inequality, the Borel–Cantelli lemma, Jensen's inequality with its equality case (Mathlib); the
-strong law of large numbers on countable products (Tau Ceti).
+strong law of large numbers on countable products, iterated function systems, their attractors and
+coding maps, and the box-counting dimensions with their comparison lemmas (Tau Ceti).
 
 Not treated:
 
@@ -655,7 +674,7 @@ files named, prove part of the subject; neither is a dependency of Tau Ceti.
   `FractalGeometry.RectangularIFS.fraserROSC_holds` in
   `FractalGeometry/SelfAffine/Rectangular/Fraser.lean`, whose case of Bedford–McMullen systems gives
   the box-counting dimension `b` of 1.4; it is not a dependency of Tau Ceti, so 1.4 is stated here
-  as a target, for the dimensions of FractalGeometry 2.1 and with its own route; the Assouad
+  as a target, for Tau Ceti's box-counting dimensions and with its own route; the Assouad
   dimension of carpets, `mackay_dimension` in `SelfAffine/BedfordMcMullen.lean` and `carpet_dimA` in
   `FractalGeometry/Probability/GridPercolation/CarpetLowerBound.lean`; and the box-counting
   dimension of random carpets, `gatzourasLalley_boxDimension` in
@@ -707,30 +726,44 @@ files named, prove part of the subject; neither is a dependency of Tau Ceti.
   cardinality, in `ℕ∞`, of a subset `C ⊆ A` such that every point of `A` is within `ε` of a point of
   `C`) and `Metric.coveringNumber_anti` (antitone in the radius).
 - Elementary inputs: `Nat.pow_log_le_self`, `Nat.lt_pow_succ_log_self`
-  (`Mathlib/Data/Nat/Log.lean`); `continuous_tsum`, `Summable.tsum_eq_zero_add`;
+  (`Mathlib/Data/Nat/Log.lean`); `Real.ofDigits`, `Real.continuous_ofDigits` and
+  `Real.ofDigits_eq_sum_add_ofDigits` (`Mathlib/Analysis/Real/OfDigits.lean`: the value of a digit
+  sequence in base `b`, its continuity, and the split after `n` digits into a finite sum and
+  `b^(−n)` times the value of the shifted sequence);
   `LipschitzWith.of_dist_le_mul`, `Prod.dist_eq`.
 
 ### From Tau Ceti
 
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/Basic.lean`: `TauCeti.IFS` (maps `F i`, each
+  Lipschitz with a prescribed ratio in `(0, 1)`) and `TauCeti.IFS.IsAttractor` (a nonempty compact
+  `K` with `⋃ i, F i '' K = K`).
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/Hutchinson.lean`:
+  `TauCeti.IFS.existsUnique_isAttractor` (a finite nonempty system on a nonempty complete space has
+  exactly one attractor); used in the Conventions.
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/CodingMap.lean`: `TauCeti.IFS.IsCodingMap`,
+  `TauCeti.IFS.isCodingMap_iff` (a continuous `π` with `π ω = F (ω 0) (π (σ ω))`) and
+  `TauCeti.IFS.IsCodingMap.range_eq` (for a finite discrete index type, the range of a coding map is
+  the attractor); used in 1.2.
+- `TauCeti/Topology/MetricSpace/BoxCountingDimension.lean`: `TauCeti.upperBoxDim` and
+  `TauCeti.lowerBoxDim` (infima of the exponents `d ≥ 0` with `coveringNumber ε A ≤ ε^(−d)` for all
+  small, respectively arbitrarily small, `ε > 0`); `TauCeti.upperBoxDim_le_of_eventually_le_mul`
+  (`N(ε) ≤ C ε^(−d)` for all small `ε > 0`, with `C ≠ ∞`, gives `upperBoxDim A ≤ d`),
+  `TauCeti.frequently_coveringNumber_le_of_lowerBoxDim_lt` and `TauCeti.lowerBoxDim_le_upperBoxDim`;
+  used in 1.4.
+- `TauCeti/Topology/MetricSpace/IteratedFunctionSystem/DimensionUpperBound.lean`:
+  `TauCeti.IFS.IsAttractor.hausdorffMeasure_le` (for a finite system and `Σ rᵢ^s = 1`,
+  `μH[s] K ≤ (diam K)^s`); used in a Check of 4.2.
+- `TauCeti/Analysis/Real/OfDigits.lean`: `Real.sum_ofDigitsTerm_le_ofDigits` and
+  `Real.ofDigits_le_sum_ofDigitsTerm_add` (the value of a digit sequence lies between the sum of its
+  first `n` digit terms and that sum plus `b^(−n)`); used in 1.3.
 - `TauCeti/Probability/StrongLaw.lean`: `TauCeti.Probability.strong_law_ae_infinitePi` (for a
   probability measure `Q` and a measurable `Q`-integrable `f`, almost every `x` for the countable
   power of `Q` has `(1/n) Σ_(i<n) f(xᵢ) → ∫ f dQ`).
 
 ### From TauCetiRoadmap.FractalGeometry
 
-- 1.1: the structure `IFS`, its coercion to the family of maps, and `IFS.IsAttractor`; copied
-  verbatim.
-- 1.3: IFS.existsUnique_isAttractor, which makes the carpet of a nonempty pattern exist and be
-  unique (Conventions).
-- 1.4: IFS.range_codingMap (for finite discrete `ι`, an attractor `K` and a continuous `π` with
-  `π ω = F (ω 0) (π (σ ω))`, the range of `π` is `K`); used in 1.2.
-- 2.1: `upperBoxDim` and `lowerBoxDim` (infima of the exponents `d ≥ 0` with
-  `coveringNumber ε A ≤ ε^(−d)` for all small, respectively arbitrarily small, `ε > 0`); copied
-  verbatim and used in 1.4 and 3.4.
-- 3.1: measure_le_mul_hausdorffMeasure, whose argument 2.2 repeats with approximate squares in place
-  of balls.
-- 4.2: IFS.hausdorffMeasure_le and 4.4: IFS.hausdorffMeasure_pos_of_openSetCondition, used in a
-  Check of 4.2; 5.3: dimH_digitRestricted, used in a Check of 3.3.
+- 4.4: IFS.hausdorffMeasure_pos_of_openSetCondition, used in a Check of 4.2; 5.3:
+  dimH_digitRestricted, used in a Check of 3.3.
 
 ## References
 
