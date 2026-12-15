@@ -1,16 +1,22 @@
 import Mathlib
 import TauCeti.Algebra.Module.ZLattice.SuccessiveMinima
+import TauCeti.Analysis.InnerProductSpace.GramSchmidt.LLL
+import TauCeti.NumberTheory.GeometryOfNumbers.PosDefForm.Minimum
 
 /-!
 # Hermite–Korkine–Zolotarev and slide-reduced bases: target signatures
 
 **This file is not the roadmap.** The roadmap is `README.md`. This file states the roadmap's
 theorems against the pinned Mathlib and Tau Ceti, each with `sorry`, together with the
-definitions they need; every definition has a real body. Hermite's constant and the definitions
-below it are copied verbatim from LatticePackingsAndPerfectForms, and `euclideanUnitBall` and
-`lllCoefficient` from GeometryOfNumbersAndQuadraticArithmetic. The routes use two theorems of
-LatticePackingsAndPerfectForms about these definitions, `finite_setOf_eval_le` (1.1) and Hermite's
-inequality `hermite_le_pow` (1.8), which bounds the set whose supremum is `hermiteConstant`.
+definitions they need; every definition has a real body. Positive definite forms, their values,
+integer vectors and minima are Tau Ceti's `TauCeti.PosDefForm`, `TauCeti.PosDefForm.eval`,
+`TauCeti.PosDefForm.intCast` and `TauCeti.PosDefForm.minimum`; the Gram–Schmidt coefficient is
+Tau Ceti's `InnerProductSpace.lllCoefficient`, and the Euclidean unit ball is Tau Ceti's
+`ConvexBody.closedUnitBall`. The Hermite invariant and Hermite's constant are those of
+LatticePackingsAndPerfectForms 1.5 and 2.1, restated here on Tau Ceti's minimum, which equals the
+minimum `min` of that roadmap; they are to be replaced by that roadmap's declarations. The
+routes use Hermite's inequality `hermite_le_pow` of LatticePackingsAndPerfectForms 1.8, which
+bounds the set whose supremum is `hermiteConstant`.
 
 A lattice basis is a linearly independent family `b : Fin n → E` in a real inner product space,
 and its lattice is the integer span `span ℤ (Set.range b)`, as in
@@ -25,61 +31,18 @@ noncomputable section
 
 namespace TauCetiRoadmap.HKZAndSlideReducedBases
 
-/-! ## Copied definitions -/
+/-! ## Hermite's constant -/
 
-/-- Conventions. Positive definite real `n × n` matrices (copied verbatim from
-LatticePackingsAndPerfectForms 0.1). -/
-abbrev PosDefForm (n : ℕ) : Type := {A : Matrix (Fin n) (Fin n) ℝ // A.PosDef}
+/-- Conventions. The Hermite invariant `min A / (det A)^{1/n}` of LatticePackingsAndPerfectForms
+1.5, with Tau Ceti's minimum of the form. -/
+noncomputable def hermite {n : ℕ} (A : TauCeti.PosDefForm n) : ℝ :=
+  A.minimum / A.1.det ^ ((1 : ℝ) / n)
 
-namespace PosDefForm
-
-variable {n : ℕ}
-
-/-- Conventions. The value `xᵀAx` of the form at a real vector (copied verbatim from
-LatticePackingsAndPerfectForms 0.1). -/
-def eval (A : PosDefForm n) (x : Fin n → ℝ) : ℝ := x ⬝ᵥ (A.1 *ᵥ x)
-
-/-- Conventions. An integer vector read in `ℝⁿ` (copied verbatim from
-LatticePackingsAndPerfectForms 0.1). -/
-def intCast (x : Fin n → ℤ) : Fin n → ℝ := fun i => (x i : ℝ)
-
-/-- Conventions. The minimum `inf {xᵀAx | x ∈ ℤⁿ, x ≠ 0}`, a squared length (copied verbatim from
-LatticePackingsAndPerfectForms 1.1). -/
-noncomputable def min (A : PosDefForm n) : ℝ :=
-  sInf {r : ℝ | ∃ x : Fin n → ℤ, x ≠ 0 ∧ A.eval (intCast x) = r}
-
-/-- Conventions. The Hermite invariant `min A / (det A)^{1/n}` (copied verbatim from
-LatticePackingsAndPerfectForms 1.5). -/
-noncomputable def hermite (A : PosDefForm n) : ℝ := A.min / A.1.det ^ ((1 : ℝ) / n)
-
-/-- Conventions. Hermite's constant `γₙ`, the supremum of the Hermite invariants; `1` in rank
-zero (copied verbatim from LatticePackingsAndPerfectForms 2.1). -/
+/-- Conventions. Hermite's constant `γₙ` of LatticePackingsAndPerfectForms 2.1, the supremum of
+the Hermite invariants; `1` in rank zero. -/
 noncomputable def hermiteConstant (n : ℕ) : ℝ :=
-  if n = 0 then 1 else sSup (Set.range (hermite : PosDefForm n → ℝ))
+  if n = 0 then 1 else sSup (Set.range (hermite : TauCeti.PosDefForm n → ℝ))
 
-end PosDefForm
-
-/-- Conventions. The closed Euclidean unit ball as a convex body (copied verbatim from
-GeometryOfNumbersAndQuadraticArithmetic 1.2.14). -/
-def euclideanUnitBall {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-    [FiniteDimensional ℝ E] : ConvexBody E where
-  carrier := Metric.closedBall 0 1
-  convex' := convex_closedBall 0 1
-  isCompact' := isCompact_closedBall 0 1
-  nonempty' := ⟨0, Metric.mem_closedBall_self zero_le_one⟩
-
-section LLL
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
-
-/-- Conventions. The Gram–Schmidt coefficient `μ_{ij} = ⟪b_i, b*_j⟫/‖b*_j‖²` (copied verbatim
-from GeometryOfNumbersAndQuadraticArithmetic 5.1.1). -/
-def lllCoefficient (b : Fin n → E) (i j : Fin n) : ℝ :=
-  inner ℝ (b i) (InnerProductSpace.gramSchmidt ℝ b j) /
-    ‖InnerProductSpace.gramSchmidt ℝ b j‖ ^ 2
-
-end LLL
-
-open PosDefForm
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
 
@@ -145,15 +108,16 @@ theorem exists_isHKZReduced (b : Fin n → E) (hb : LinearIndependent ℝ b) :
     ∃ c : Fin n → E, IsHKZReduced c ∧ span ℤ (Set.range c) = span ℤ (Set.range b) := by
   sorry
 
-/-- **2.2.** The Lagarias–Lenstra–Schnorr bounds: for an HKZ-reduced basis of a full lattice,
-`4/(i+4) λ_i² ≤ ‖b_i‖² ≤ (i+4)/4 λ_i²` (indices from `0`). -/
+/-- **2.2.** The bounds of Mahler and Lagarias–Lenstra–Schnorr: for an HKZ-reduced basis of a
+full lattice, `4/(i+4) λ_i² ≤ ‖b_i‖² ≤ (i+4)/4 λ_i²` (indices from `0`). -/
 theorem IsHKZReduced.sq_norm_bounds [FiniteDimensional ℝ E] (b : Fin (finrank ℝ E) → E)
     (hb : IsHKZReduced b) (i : Fin (finrank ℝ E)) :
-    4 / ((i : ℝ) + 4) * ZLattice.successiveMin (span ℤ (Set.range b)) euclideanUnitBall i ^ 2 ≤
+    4 / ((i : ℝ) + 4) *
+          ZLattice.successiveMin (span ℤ (Set.range b)) (ConvexBody.closedUnitBall E) i ^ 2 ≤
         ‖b i‖ ^ 2 ∧
       ‖b i‖ ^ 2 ≤
         ((i : ℝ) + 4) / 4 *
-          ZLattice.successiveMin (span ℤ (Set.range b)) euclideanUnitBall i ^ 2 := by
+          ZLattice.successiveMin (span ℤ (Set.range b)) (ConvexBody.closedUnitBall E) i ^ 2 := by
   sorry
 
 /-- **2.3.** Schnorr's bound for HKZ bases: for `1 ≤ k < n`, the geometric mean of the first `k`
