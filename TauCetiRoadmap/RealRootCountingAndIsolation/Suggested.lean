@@ -16,7 +16,8 @@ The headline theorems, each with `sorry`, are the two characterizations of real 
 `isRealClosed_iff_forall_exists_isRoot_Ioo` and `isRealClosed_iff_isSemireal_and_maximal`;
 Descartes' rule `exists_signVariations_eq_countP_pos_add_two_mul` with the parity criterion
 `even_countP_pos_roots_iff` and the split case
-`signVariations_eq_countP_pos_of_card_roots_eq_natDegree`; the Budan–Fourier theorem
+`signVariations_eq_countP_pos_of_card_roots_eq_natDegree` and the matrix inertia formula
+`inertia_eq_signVariations_charpoly`; the Budan–Fourier theorem
 `budan_fourier` with the inequality over ordered fields `countP_roots_Ioc_add_signVariationsAt_le`;
 Hermite's theorem `rank_hermiteMatrix` and `sigPos_sigNeg_hermiteMatrix` with the congruence
 `bezout_derivative_mul_mod_eq`; the theorem of three circles
@@ -204,6 +205,19 @@ end Polynomial
 #check @Polynomial.roots_countP_pos_le_signVariations
 #check @Polynomial.signVariations_eq_eraseLead_add_ite
 #check @List.signVariations_append
+
+/-- **2.4** The inertia of a symmetric matrix over an ordered field is read from the
+sign variations and trailing degree of its characteristic polynomial in any ordered
+real closed extension. -/
+theorem inertia_eq_signVariations_charpoly {K R : Type*}
+    [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    [Field R] [LinearOrder R] [IsStrictOrderedRing R] [IsRealClosed R]
+    (ι : K →+* R) (hι : StrictMono ι) {N : ℕ} (H : Matrix (Fin N) (Fin N) K)
+    (hH : H.IsSymm) :
+    sigPos (H.map ι).toQuadraticForm' = H.charpoly.signVariations ∧
+      sigNeg (H.map ι).toQuadraticForm' = (H.charpoly.comp (-X)).signVariations ∧
+      Module.finrank R (LinearMap.ker (H.map ι).mulVecLin) = H.charpoly.natTrailingDegree := by
+  sorry
 
 /-! ## Layer 3: the Budan–Fourier theorem -/
 
