@@ -1106,9 +1106,16 @@ before Theorem 2.5.4, pp. 35–36, for (ii), and Theorem 2.5.4(a), p. 36, for th
   many local operators, `As` being that Asai representation; as the Asai Euler product converges
   absolutely on `Re(s) > 2` (AutomorphicLFunctionsAndLocalFactors §AL.4.1.2, all its Frobenius
   eigenvalues having absolute value less than `q_v` by §AL.3.3.8), this continues it to ℂ strip by
-  strip. Shahidi's theorem for the same Eisenstein series gives the absence of zeros on
-  `Re(s) = 1`; the paragraph of Flicker cited above derives both the continuation and this
-  nonvanishing in this way. For the other sign apply this to `μ ⊗ (χ ∘ det)`, χ a unitary character of
+  strip. The absence of zeros on `Re(s) = 1` is Shahidi's argument for the same Eisenstein series,
+  to which the paragraph of Flicker cited above refers for both statements. As μ is globally
+  generic (AutomorphicLFunctionsAndLocalFactors §AL.3.4.2), the Eisenstein series has a Fourier
+  coefficient for a generic character of the maximal unipotent subgroup; in the convergence
+  chamber it unfolds to a product of local Jacquet integrals, where at `v ∉ S` the integral of the
+  spherical vector is `L_v(s + 1, μ, As)^{−1}` times the value at 1 of the spherical Whittaker
+  function of `μ_v`, and at a place of S some section has a nonzero integral at any given s. The
+  coefficient is therefore `L^S(s + 1, μ, As)^{−1}` times finitely many local integrals, and the
+  Eisenstein series is regular on the unitary axis `Re(s) = 0` (AutomorphicSpectralTheory §2.4),
+  so `L^S(s, μ, As)` has no zero on `Re(s) = 1`. For the other sign apply this to `μ ⊗ (χ ∘ det)`, χ a unitary character of
   `𝔸_Eˣ/Eˣ` with `χ|_{𝔸_Fˣ} = ω_{E/F}`: at a place `v ∉ S` where χ is unramified, `χ_w(ϖ_v) = ω_{E/F}(ϖ_v) = −1`
   at an inert place negates the `α_i` and keeps the `α_i α_j`, and
   `χ_w(ϖ_v) χ_w̄(ϖ_v) = ω_{E/F}(ϖ_v) = 1` at a split place keeps `A_w ⊗ A_w̄`, so
@@ -1126,10 +1133,12 @@ before Theorem 2.5.4, pp. 35–36, for (ii), and Theorem 2.5.4(a), p. 36, for th
 
 *Needs:* §7.1; ModularityAndLanglandsExtensions §3.4; AutomorphicLFunctionsAndLocalFactors
 §AL.4.1.3 (Asai factors and the factorization of `L^S(s, μ × μ^c)`), §AL.4.1.2 (partial Euler
-products), §AL.3.3.8 (the Jacquet–Shalika bound) and §§AL.3.6.1, AL.3.6.3 (the simple pole of
-`L^S(s, μ × μ^∨)` at `s = 1`); AutomorphicSpectralTheory §§1.2–1.15a (Eisenstein series, constant
-terms, intertwining operators and their continuation), §2.4 (meromorphic continuation of the
-intertwining operators) and §2.5 (their factorization over the places).
+products), §AL.3.3.8 (the Jacquet–Shalika bound), §AL.3.4.2 (global Whittaker factorization) and
+§§AL.3.6.1, AL.3.6.3 (the simple pole of `L^S(s, μ × μ^∨)` at `s = 1`); AutomorphicSpectralTheory
+§§1.2–1.15a (Eisenstein series, constant terms, intertwining operators and their continuation),
+§2.4 (meromorphic continuation of the Eisenstein series and intertwining operators, and their
+regularity on the unitary axis) and §2.5 (factorization of the intertwining operators over the
+places).
 
 **Checks.**
 
@@ -1202,7 +1211,8 @@ The `SO_{2n+1}` parity examples and the non-discrete `μ ⊞ μ^∨ ⊞ 1` for `
 ### Dependencies
 
 Layer 6; AutomorphicFormsOnReductiveGroups §§2.5, 3.2, 4.2; AutomorphicLFunctionsAndLocalFactors
-§§AL.R.4, AL.3.3.8, AL.3.6.1, AL.3.6.3, AL.3.7.2, AL.4.1.2 and AL.4.1.3; AutomorphicSpectralTheory
+§§AL.R.4, AL.3.3.8, AL.3.4.2, AL.3.6.1, AL.3.6.3, AL.3.7.2, AL.4.1.2 and AL.4.1.3;
+AutomorphicSpectralTheory
 §§1.2–1.15a, 2.4 and 2.5; ModularityAndLanglandsExtensions §3.4;
 EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g–11.0h;
 SmoothRepresentationsOfLocalGroups SR.5.2.
@@ -1342,16 +1352,18 @@ fields of characteristic 0), §1.9 (abelianization, and surjectivity from a fund
 number fields and a unitary cuspidal representation μ of `GL_m(𝔸_E)`, the unramified Asai factors
 `L_v(s, μ, As^±)` and the factorization `L^S(s, μ × μ^c) = L^S(s, μ, As⁺) L^S(s, μ, As⁻)` of Euler
 products, place by place; §AL.4.1.2 (absolute convergence of partial Euler products under a
-uniform bound on the Frobenius eigenvalues), §AL.3.3.8 (the Jacquet–Shalika bound) and §§AL.3.6.1,
-AL.3.6.3 (the simple pole of `L^S(s, μ × μ^∨)` at `s = 1`), in §7.2.
+uniform bound on the Frobenius eigenvalues), §AL.3.3.8 (the Jacquet–Shalika bound), §AL.3.4.2
+(global Whittaker factorization, for the genericity of μ) and §§AL.3.6.1, AL.3.6.3 (the simple pole
+of `L^S(s, μ × μ^∨)` at `s = 1`), in §7.2.
 
 ### From TauCetiRoadmap.AutomorphicSpectralTheory
 
 §§1.2–1.15a (Eisenstein series of a connected reductive group over a number field, their constant
 terms, the intertwining operators and their meromorphic continuation), §2.4 (continuation of the
-intertwining operators) and §2.5 (factorization of the global intertwining operator into local
-ones, with an Euler-product scalar on vectors spherical outside S), applied in §7.2 to the Siegel
-parabolic subgroup of the quasi-split unitary group in `2m` variables.
+Eisenstein series and intertwining operators, and their regularity on the unitary axis) and §2.5
+(factorization of the global intertwining operator into local ones, with an Euler-product scalar on
+vectors spherical outside S), applied in §7.2 to the Siegel parabolic subgroup of the quasi-split
+unitary group in `2m` variables.
 
 ### From TauCetiRoadmap.BunGAndNewtonStrata
 
