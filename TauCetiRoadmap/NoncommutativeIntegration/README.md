@@ -530,34 +530,48 @@ Schatten interpolation through the matrix identification.
 
 ### 2.7 The strip Poisson formula and boundary estimates
 
-For the vertical strip, put
-`P(u,t) = sin(πu)/(2(cosh(πt)−cos(πu)))` for `0<u<1`. At `z=u+iv` the left and right
+On the vertical strip, put `P(u,t) = sin(πu)/(2(cosh(πt)−cos(πu)))` for `0<u<1`
+(`stripPoissonKernel`). At `z=u+iv` the left and right
 boundary measures have densities `P(u,t−v)` and `P(1−u,t−v)` with respect to Lebesgue measure.
-Prove positivity, masses `1−u` and `u`, and membership in every `Lʳ(ℝ)`, `1≤r≤∞`.
+Prove positivity (`stripPoissonKernel_pos`), masses `1−u` and `u` (`integral_stripPoissonKernel`),
+and membership in every `Lʳ(ℝ)`, `1≤r≤∞` (`memLp_stripPoissonKernel`).
 For every bounded continuous Banach-valued function on the closed strip, holomorphic inside,
-recover `f(z)` as the sum of the two Bochner integrals of `f(it)` and `f(1+it)` against these
-measures. Pull back normalized circle measure under the strip-to-disc map centred at z.
+recover `f(z)` as the sum of the Bochner integrals of `f(it)` and `f(1+it)` against these
+measures (`eq_stripPoisson_integrals`, Hytönen–van Neerven–Veraar–Weis I, Lemma C.2.9, p. 544,
+and Bergh–Löfström, §4.3, pp. 93–94, for the kernels and their masses).
+Pull back normalized circle measure under the strip-to-disc map centred at z.
 The two ends of the strip correspond to points of circle measure zero, so radial approximation
 and bounded convergence suffice there. Apply continuous linear functionals for the vector formula.
 
-For an admissible bounded-boundary function on a complex Banach couple, write
-`bⱼ(t)=‖f(j+it)‖_(Eⱼ)`, `K₀=P(θ,·)`, `K₁=P(1−θ,·)` and `w₀=1−θ, w₁=θ`. Prove
+For a complex Banach couple take such an `E₀+E₁`-valued function f whose traces on `Re z=j`
+are bounded and continuous in the norm of `Eⱼ`. This is the bounded-boundary formulation of §2.3
+(`TauCeti.CompatibleCouple.IsBoundedStripFunction`), which includes traces vanishing at infinity.
+For `0<θ<1`, put `bⱼ(t)=‖f(j+it)‖_(Eⱼ)`, `K₀=P(θ,·)`, `K₁=P(1−θ,·)` and `w₀=1−θ, w₁=θ`. Prove
 
 > `log ‖f(θ)‖_[E₀,E₁]_θ ≤ ∫ K₀ log b₀ + ∫ K₁ log b₁`.
 
-Use the extended logarithm at zero. Equivalently, replace each `log bⱼ` on the right by
-`log(bⱼ+ε)`, exponentiate and take the infimum over `ε>0`. A continuous majorant φ of the
-boundary logarithms on the circle bounds the logarithm of the interpolation norm by the circle
-average of φ. Near the two ends of the strip the majorants can be taken constant on arcs of
-arbitrarily small measure.
-[Harmonic majorants for the complex method](https://github.com/TauCetiProject/TauCeti/pull/56741)
+Use the extended logarithm at zero. The Lean statement `norm_le_exp_stripPoisson` exponentiates
+the bound with `log(bⱼ+ε)` on the right. Take the infimum over `ε>0` to recover the formula above.
+Map θ to the centre of the disc and majorize the regularized logarithms by smooth circle data φ,
+constant on shrinking arcs around the two ends of the strip. Pull back a holomorphic Φ whose
+real part is the Poisson extension of φ. The endpoint
+norms of `exp(−Φ)f` are at most 1, so §2.3 gives `‖f(θ)‖_[E₀,E₁]_θ ≤ exp(Re Φ(θ))`.
+Here `Re Φ(θ)` is the circle average of φ. Take the infimum over these majorants
+(Hytönen–van Neerven–Veraar–Weis I, Lemma C.2.10, pp. 544–545, and Bergh–Löfström,
+Lemma 4.3.2(i), pp. 93–94).
 
-Jensen on the probability densities `Kⱼ/wⱼ` gives
+Jensen's inequality for the probability densities `Kⱼ/wⱼ` gives
 `‖f(θ)‖_[E₀,E₁]_θ ≤ (∫ K₀ b₀ / w₀)^w₀ (∫ K₁ b₁ / w₁)^w₁`.
-For `bⱼ∈L^(qⱼ)(ℝ)`, `1≤qⱼ≤∞`, Hölder and weighted AM–GM give the bound
-`‖K₀‖_(q₀′) ‖b₀‖_(q₀) + ‖K₁‖_(q₁′) ‖b₁‖_(q₁)`.
+Weighted AM–GM bounds this product by `∫ K₀ b₀ + ∫ K₁ b₁` (Bergh–Löfström, Lemma 4.3.2(ii–iii),
+p. 93). For `bⱼ∈L^(qⱼ)(ℝ)`, `1≤qⱼ≤∞`, Hölder gives the bound
+`‖K₀‖_(q₀′) ‖b₀‖_(q₀) + ‖K₁‖_(q₁′) ‖b₁‖_(q₁)` (`norm_le_stripPoisson_lp`,
+Hytönen–van Neerven–Veraar–Weis I, Corollary C.2.11, p. 545).
 
-*Needs:* §2.3; Mathlib disc Poisson formula, Bochner integration, Jensen and Hölder.
+*Needs:* §2.3; `TauCeti.Analysis.Normed.Interpolation.ComplexMethod.Basic` for the trace bound
+`TauCeti.CompatibleCouple.ComplexMethodSpace.norm_le_of_isBoundedStripFunction`;
+Mathlib `DiffContOnCl.circleAverage_poissonKernel_smul`, `ConcaveOn.le_map_integral`,
+`Real.geom_mean_le_arith_mean2_weighted`, `MeasureTheory.integral_mul_le_Lp_mul_Lq_of_nonneg`
+for finite conjugate exponents and `MeasureTheory.eLpNorm_smul_le_mul_eLpNorm` at the endpoints.
 
 **Check.** On the constant scalar couple, `f(z)=a^z` with `a>1` has boundary norms 1 and a.
 The logarithmic estimate is an equality, with value `θ log a` at θ.
@@ -1564,7 +1578,8 @@ Item 9: the scalar Riesz–Thorin theorem.
 - Bergh–Löfström, *Interpolation Spaces: An Introduction*, Springer 1976 (cited by locator):
   §1.3 for Lorentz spaces; §§2.3 and 3.1 for couples and the K-functional; Theorems 3.1.2 and
   3.4.1 for the real method; §4.1 and Theorems 4.1.2, 4.3.1, 4.5.1 and 4.6.1 for the complex
-  methods, the reflexive-endpoint coincidence, duality and reiteration; Theorems 5.1.1, 5.1.2
+  methods, the reflexive-endpoint coincidence, duality and reiteration; Lemma 4.3.2 for the
+  boundary estimates in §2.7; Theorems 5.1.1, 5.1.2
   and 5.2.1 and §5.3 for the scalar Lp,
   sequence and Lorentz identifications.
 - Fack–Kosaki, [*Generalized s-numbers of τ-measurable operators*](https://msp.org/pjm/1986/123-2/pjm-v123-n2-p03-s.pdf),

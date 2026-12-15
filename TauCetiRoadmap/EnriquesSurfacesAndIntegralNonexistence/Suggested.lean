@@ -11,9 +11,14 @@ import TauCeti.LinearAlgebra.IntegralLattice.Scaling
 The roadmap is README.md; this file is not the roadmap. It states the roadmap's
 headline theorems against the pinned APIs: the positive-cone decomposition in the
 Enriques numerical lattice, the dyadic representative comparison, and the two native
-discriminant groups. The pins are
-Mathlib 1b1ccf4b088b32fa3f23f2de1127433254a81e1e and
-Tau Ceti 2fd255d997f47c0b5d834ee416c7015d55444ce5.
+discriminant groups are those statable there, and the pinned Tau Ceti proves each, so this
+file states none: `TauCeti.IntegralLattice.exists_eq_add_enriquesNumericalLattice`,
+`TauCeti.existsUnique_isSquare_div_dyadicRepresentative`, and
+`TauCeti.EnriquesTenCurve.natCard_discriminantGroup_firstLattice` with
+`TauCeti.EnriquesTenCurve.exponent_discriminantGroup_firstLattice` and their
+`secondLattice` counterparts. The pins are
+Mathlib 9a422c5b432b4aff2bbb4f8c6a3dd49f0c778e52 and
+Tau Ceti f98bd9c3c208db35fc8f57a4d28b8c152fb83008.
 
 The numerical-lattice isometry of an Enriques surface is not statable at these pins:
 the geometric Enriques predicate and numerical surface Picard quotient are missing.
@@ -34,94 +39,5 @@ map is half the full norm modulo the integers.
 -/
 
 namespace TauCetiRoadmap.EnriquesSurfacesAndIntegralNonexistence
-
-open TauCeti
-
-/-! ## Layer 1: half-fibres, canonical coverings and exceptionality -/
-
-/-- The native integral model `U ⊕ E₈(−1)` for the Enriques numerical lattice: the hyperbolic
-plane plus the negated `E₈` root lattice. -/
-noncomputable def enriquesNumericalLattice :
-    IntegralLattice ((Fin 2 → ℚ) × (Fin 8 → ℚ)) :=
-  IntegralLattice.hyperbolicPlane.orthogonalSum (-IntegralLattice.typeE₈RootLattice)
-
-/-- Every positive-square integral class in one positive cone of `U ⊕ E₈(−1)`
-splits into two nonzero nonnegative-square classes in that cone's closure
-(Lang, On Enriques surfaces in characteristic p. I, Theorem 4.2). -/
-theorem positive_cone_decomposition (h d : enriquesNumericalLattice)
-    (hh : 0 < enriquesNumericalLattice.integralForm h h)
-    (hd : 0 < enriquesNumericalLattice.integralForm d d)
-    (hdh : 0 < enriquesNumericalLattice.integralForm d h) :
-    ∃ d₁ d₂ : enriquesNumericalLattice,
-      d = d₁ + d₂ ∧ d₁ ≠ 0 ∧ d₂ ≠ 0 ∧
-      0 ≤ enriquesNumericalLattice.integralForm d₁ d₁ ∧
-      0 ≤ enriquesNumericalLattice.integralForm d₂ d₂ ∧
-      0 < enriquesNumericalLattice.integralForm d₁ h ∧
-      0 < enriquesNumericalLattice.integralForm d₂ h := by sorry
-
-/-! ## Layer 3: point counts, dyadic twists and integral Picard constancy -/
-
-/-- The eight rational representatives `(−1)^e 2^a 5^b` of dyadic square classes. -/
-def dyadicRepresentative (e a b : Fin 2) : ℚ :=
-  (-1) ^ e.val * 2 ^ a.val * 5 ^ b.val
-
-/-- Every nonzero dyadic number has exactly one of the eight specified square classes. -/
-theorem dyadic_square_classes (x : ℚ_[2]) (hx : x ≠ 0) :
-    ∃! t : Fin 2 × Fin 2 × Fin 2,
-      IsSquare (x / (dyadicRepresentative t.1 t.2.1 t.2.2 : ℚ_[2])) := by sorry
-
-/-! ## Layer 6: ten-curve lattices and the I₄* exclusion -/
-
-/-- The first Gram matrix, in the order `(C₁,…,C₈,R,F)` of README 6.1. -/
-def firstGram : Matrix (Fin 10) (Fin 10) ℤ := !![
-  -2,1,0,0,0,0,0,0,0,0;
-  1,-2,1,0,0,0,0,0,0,0;
-  0,1,-2,1,0,0,0,0,0,0;
-  0,0,1,-2,1,0,0,0,1,0;
-  0,0,0,1,-2,1,0,0,0,0;
-  0,0,0,0,1,-2,1,1,0,0;
-  0,0,0,0,0,1,-2,0,0,0;
-  0,0,0,0,0,1,0,-2,0,0;
-  0,0,0,1,0,0,0,0,-2,1;
-  0,0,0,0,0,0,0,0,1,0]
-
-/-- The second Gram matrix, the orthogonal sum `D₈(−1) ⊕ U`, in README 6.1. -/
-def secondGram : Matrix (Fin 10) (Fin 10) ℤ := !![
-  -2,1,0,0,0,0,0,0,0,0;
-  1,-2,1,0,0,0,0,0,0,0;
-  0,1,-2,1,0,0,0,0,0,0;
-  0,0,1,-2,1,0,0,0,0,0;
-  0,0,0,1,-2,1,0,0,0,0;
-  0,0,0,0,1,-2,1,1,0,0;
-  0,0,0,0,0,1,-2,0,0,0;
-  0,0,0,0,0,1,0,-2,0,0;
-  0,0,0,0,0,0,0,0,0,1;
-  0,0,0,0,0,0,0,0,1,0]
-
-/-- Specialize the native Gram-lattice constructor to the first integer matrix. -/
-noncomputable def firstLattice : IntegralLattice (Fin 10 → ℚ) :=
-  IntegralLattice.ofGramMatrix (Pi.basisFun ℚ (Fin 10)) firstGram (by
-    apply Matrix.IsSymm.ext
-    intro i j
-    fin_cases i <;> fin_cases j <;> decide)
-
-/-- Specialize the native Gram-lattice constructor to the second integer matrix. -/
-noncomputable def secondLattice : IntegralLattice (Fin 10 → ℚ) :=
-  IntegralLattice.ofGramMatrix (Pi.basisFun ℚ (Fin 10)) secondGram (by
-    apply Matrix.IsSymm.ext
-    intro i j
-    fin_cases i <;> fin_cases j <;> decide)
-
-/-- The first ten-curve lattice has discriminant group `(ℤ/2)²`: it has order four and
-exponent two (SCH23, §12, matrix (14)). -/
-theorem firstLattice_discriminant_group :
-    Nat.card firstLattice.DiscriminantGroup = 4 ∧
-      AddMonoid.exponent firstLattice.DiscriminantGroup = 2 := by sorry
-
-/-- The second ten-curve lattice has discriminant group `(ℤ/2)²`: it has order four and
-exponent two (SCH23, §12, matrix (16)). -/
-theorem secondLattice_discriminant_group :
-    Nat.card secondLattice.DiscriminantGroup = 4 ∧
-      AddMonoid.exponent secondLattice.DiscriminantGroup = 2 := by sorry
 
 end TauCetiRoadmap.EnriquesSurfacesAndIntegralNonexistence
