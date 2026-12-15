@@ -1167,7 +1167,7 @@ The finite inclusion of a classical point in a disc pushes the unit to a Zariski
 
 ### Dependencies
 
-Use §5.3 for almost detection; HodgeTateAndCanonicalSubgroups §7.6 for proper smooth local systems; AdicSpacesPartV RZ.0, RZ.1, RZ.2, RZ.4 and RZ.5 with the finite-branched-covers and proper-generic-smoothness contracts; ClassicalAdicEtaleCohomology §§1.5(c), 2.5, 3.2, 9.1, 8.2, 8.4, 10.5 and 11.1; EtaleCohomologyFoundations §§G.1–G.3; PadicHodgeTheory §2.7 with integral toric field extension; DiamondsAndVStacks §D2.2 for the v-cover criterion on perfectoid covers; DiamondEtaleCohomology §§C0.1, C0.23 and C2.10 for proper hyperdescent in positive residue characteristic; and EnhancedDerivedSheaves §§0.3–0.4 and E5:animation.3 for enhanced derived sections and the module totalization bound, transported to sheaf cohomology through derived sections and sheafification. Affinoid algebraization precedes the generator theorem, and proper pushforward precedes arbitrary-base exchange.
+Use §5.3 for almost detection; HodgeTateAndCanonicalSubgroups §7.6 for proper smooth local systems; AdicSpacesPartIV §R4.4a for the big smooth étale site of §7.7; AdicSpacesPartV RZ.0, RZ.1, RZ.2, RZ.4 and RZ.5 with the finite-branched-covers and proper-generic-smoothness contracts; ClassicalAdicEtaleCohomology §§1.5(c), 2.5, 3.2, 9.1, 8.2, 8.4, 10.5 and 11.1; EtaleCohomologyFoundations §§G.1–G.3; PadicHodgeTheory §2.7 with integral toric field extension; DiamondsAndVStacks §D2.2 for the v-cover criterion on perfectoid covers; DiamondEtaleCohomology §§C0.1, C0.23 and C2.10 for proper hyperdescent in positive residue characteristic; and EnhancedDerivedSheaves §§0.3–0.4 and E5:animation.3 for enhanced derived sections and the module totalization bound, transported to sheaf cohomology through derived sections and sheafification. Affinoid algebraization precedes the generator theorem, and proper pushforward precedes arbitrary-base exchange.
 
 ## Downstream consumers
 
@@ -1234,6 +1234,10 @@ What AdicSpacesPartIII must provide (gap:finite-formal-quotients): For a qcqs ad
 What AdicSpacesPartIII must provide (gap:polystable-uniformization-zigzag): For a qcqs admissible formal O_C-scheme with smooth generic fibre over complete algebraically closed C, a finite zigzag of Zariski covers and rig-isomorphisms yields finite formal quotients whose generic maps are G-torsors and whose sources admit polystable rig-isomorphisms. The auxiliary models in this presentation, including the quotient, covering and polystable models, can all be chosen with reduced quasiprojective residue special fibre; this condition is not imposed on the original model.
 
 These two contracts use FQ Remark 3.3.3 and Theorems 3.3.4, 4.4.1, pp.17–18,29–30, FQ line 756 and FQ line 1349; and Z Theorem 4.4.1, pp.66–67, Z line 3188, refining U Theorem 1.4, pp.4–5, U line 169, respectively. All three AdicSpacesPartIII contracts extend its §§R2.2–R2.8.
+
+### From TauCetiRoadmap.AdicSpacesPartIV
+
+Section R4.4a supplies the big smooth étale site of an adic space X locally of finite type over Spa(K, K°): the adic spaces smooth over X with all morphisms over X, a covering being a jointly surjective family of étale maps, and sheaves valued in the next universe, where sheafification exists. The small étale site of X is a full subcategory with the induced topology, and its inclusion is continuous and cocontinuous. §7.7 uses it for X = Spa(K, K°) with K complete algebraically closed over ℚ_p, where it is the site of smooth rigid K-spaces.
 
 ### From TauCetiRoadmap.AdicSpacesPartV
 
