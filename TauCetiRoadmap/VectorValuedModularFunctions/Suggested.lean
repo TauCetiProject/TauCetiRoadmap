@@ -106,7 +106,7 @@ theorem representation_dependent_coefficient_growth
         SlashAction.map k γ (fun z ↦ F z j) τ = (ρ γ).val.mulVec (F τ) j) →
       ∀ (N : Fin d → ℕ), (∀ j, 0 < N j) → ∀ (a : Fin d → ℕ → ℂ),
       (∀ (j : Fin d) (τ : ℍ), HasSum
-        (fun n : ℕ ↦ a j n * Complex.exp (2 * π * Complex.I * n * τ / N j)) (F τ j)) →
+        (fun n : ℕ ↦ a j n * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * n * τ / N j)) (F τ j)) →
       (∀ j, (fun n ↦ a j n) =O[atTop]
         (fun n : ℕ ↦ (n : ℝ) ^ ((k : ℝ) + 2 * A))) ∧
       ((∀ j, a j 0 = 0) → ∀ j, (fun n ↦ a j n) =O[atTop]
@@ -124,7 +124,7 @@ theorem nonneg_cuspidal_vanishes
     (N : Fin d → ℕ) (hN : ∀ j, 0 < N j)
     (a : Fin d → ℕ → ℝ) (ha : ∀ j n, 0 ≤ a j n)
     (hexp : ∀ (j : Fin d) (τ : ℍ), HasSum
-      (fun n : ℕ ↦ (a j n : ℂ) * Complex.exp (2 * π * Complex.I * n * τ / N j)) (F τ j))
+      (fun n : ℕ ↦ (a j n : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * n * τ / N j)) (F τ j))
     (h0 : ∀ j, a j 0 = 0) : F = 0 := by
   sorry
 
@@ -138,7 +138,7 @@ theorem nonneg_weight_zero_is_invariant_constant
     (N : Fin d → ℕ) (hN : ∀ j, 0 < N j)
     (a : Fin d → ℕ → ℝ) (ha : ∀ j n, 0 ≤ a j n)
     (hexp : ∀ (j : Fin d) (τ : ℍ), HasSum
-      (fun n : ℕ ↦ (a j n : ℂ) * Complex.exp (2 * π * Complex.I * n * τ / N j)) (F τ j)) :
+      (fun n : ℕ ↦ (a j n : ℂ) * Complex.exp (2 * (Real.pi : ℂ) * Complex.I * n * τ / N j)) (F τ j)) :
     ∃ v : Fin d → ℂ, (∀ τ, F τ = v) ∧ ∀ γ, (ρ γ).val.mulVec v = v := by
   sorry
 
