@@ -2,49 +2,50 @@
 
 **Summary.** A numerical semigroup is an additive submonoid `S` of the natural numbers with
 finite complement. Its gaps, genus `g`, Frobenius number `F` (the largest gap, `−1` for `S = ℕ`),
-conductor `F + 1`, multiplicity `m` and Apéry sets `Ap(S, n)` are those of
-ClassicalArithmeticCompletion, which also owns symmetry (`F − x ∈ S` for every integer `x ∉ S`).
-This roadmap adds the pseudo-Frobenius numbers, the integers `x ∉ S` with `x + s ∈ S` for every
-nonzero `s ∈ S`, and their number, the type `t(S)`. It uses them to characterize symmetric,
-pseudo-symmetric, almost symmetric and irreducible semigroups and to compute the socle of a
-quotient of the semigroup ring `k[S]` over a field `k` and to decide when `k[S]` is Gorenstein.
+conductor `F + 1`, multiplicity `m`, Apéry sets `Ap(S, n)` and symmetry (`F − x ∈ S` for every
+integer `x ∉ S`) are those of ClassicalArithmeticCompletion, and the Tau Ceti library implements
+them together with the size of Apéry sets, the decomposition `s = jn + w` through them and the
+count of the elements below the conductor. This roadmap adds the pseudo-Frobenius numbers, the
+integers `x ∉ S` with `x + s ∈ S` for every nonzero `s ∈ S`, and their number, the type `t(S)`.
+It uses them to characterize pseudo-symmetric, almost symmetric and irreducible semigroups, to
+compute the socle of a quotient of the semigroup ring `k[S]` over a field `k`, and to decide when
+`k[S]` is Gorenstein.
 
 The headline theorems are these.
 
-- *Pseudo-Frobenius numbers and Apéry sets.* For every nonzero `n ∈ S`, the pseudo-Frobenius
-  numbers are the numbers `w − n` with `w` maximal in `Ap(S, n)` for the order
-  `a ≤ b ⇔ b − a ∈ S`. For a numerical semigroup, the genus is at most `t` times the number of
-  elements of `S` below the conductor, `F + t ≤ 2g`, and `t(S) ≤ m − 1` when `S ≠ ℕ`.
-- *Symmetry classes.* For a numerical semigroup, `S` is symmetric exactly when `t(S) = 1`; it is
-  pseudo-symmetric (`F` even and `F − x ∈ S` for every integer `x ∉ S` other than `F/2`) exactly
-  when `F` is even and its pseudo-Frobenius numbers are `F` and `F/2`, exactly when `2g = F + 2`;
-  it is irreducible, not the intersection of two submonoids containing it properly, exactly when
-  it is symmetric or pseudo-symmetric; and every numerical semigroup is an intersection of
-  finitely many irreducible ones.
+- *Symmetry classes.* For a numerical semigroup, `S` is pseudo-symmetric (`F` even and
+  `F − x ∈ S` for every integer `x ∉ S` other than `F/2`) exactly when `F` is even and its
+  pseudo-Frobenius numbers are `F` and `F/2`, exactly when `2g = F + 2`; the equality `2g = F + t`
+  holds exactly when `F − f` is pseudo-Frobenius for every pseudo-Frobenius `f ≠ F`; and `S` is
+  irreducible, not the intersection of two submonoids containing it properly, exactly when it is
+  symmetric or pseudo-symmetric.
 - *Kunz's theorem.* For a field `k`, a numerical semigroup `S` and a nonzero `n ∈ S`, the socle
   of the finite-dimensional ring `k[S]/(tⁿ)` has dimension `t(S)`; this ring is self-injective
   exactly when `S` is symmetric; and `k[S]` has finite self-injective dimension, that is, is a
   Gorenstein ring, exactly when `S` is symmetric.
 
-The equality case of `F + t ≤ 2g` (the almost symmetric semigroups of Barucci and Fröberg) is
-characterized in Layer 2 through the pseudo-Frobenius numbers. The semigroup ring is Mathlib's
-monoid algebra, and Gorenstein is Tau Ceti's Iwanaga–Gorenstein condition: finite self-injective
-dimension, which for a commutative Noetherian ring of finite Krull dimension is Gorensteinness.
+The basic facts (pseudo-Frobenius numbers as shifted maximal elements of `Ap(S, n)`, `F + t ≤ 2g`
+and the other type bounds, symmetry exactly when `t(S) = 1`, decomposition into irreducibles) are
+proved in full rather than left as targets. The semigroup ring is Mathlib's monoid algebra, and
+Gorenstein is Tau Ceti's Iwanaga–Gorenstein condition: finite self-injective dimension, which for
+a commutative Noetherian ring of finite Krull dimension is Gorensteinness.
 
-Layer 1 proves the description by Apéry sets and the three inequalities. Layer 2 characterizes
-symmetric, pseudo-symmetric and almost symmetric semigroups through the pseudo-Frobenius set.
-Layer 3 treats irreducible semigroups and uses Layer 2. Layer 4 computes the socle of `k[S]/(tⁿ)`
-from Layer 1, deduces the self-injective criterion from Layer 2, and proves Kunz's theorem.
+Layer 1 describes the pseudo-Frobenius numbers by Apéry sets and proves the three inequalities.
+Layer 2 characterizes symmetric, pseudo-symmetric and almost symmetric semigroups through the
+pseudo-Frobenius set. Layer 3 treats irreducible semigroups and uses Layer 2. Layer 4 computes the
+socle of `k[S]/(tⁿ)` from Layer 1, deduces the self-injective criterion from Layer 2, and proves
+Kunz's theorem.
 
 ## Conventions
 
-- **Semigroups.** `S : AddSubmonoid ℕ`; a numerical semigroup is `IsNumericalSemigroup S`
-  (finite complement). The invariants `numericalGenus`, `numericalConductor`, `numericalFrobenius`
-  (integer valued, `C − 1` for the conductor `C`), `numericalMultiplicity` and `aperySet` and the
-  predicate `IsSymmetricNumericalSemigroup` are those of ClassicalArithmeticCompletion §§4.14,
-  4.30 and 4.32, copied from the Tau Ceti files that implement them (see *Scope and
-  ownership*); in this roadmap's namespace they are applied explicitly, `numericalGenus S` and not
-  `S.numericalGenus`. `Ap(S, n) = {s ∈ S | s − n ∉ S}`, with the difference read in `ℤ`.
+- **Semigroups.** `S : AddSubmonoid ℕ`. Being numerical (finite complement), the genus, the
+  conductor, the Frobenius number (integer valued, `C − 1` for the conductor `C`), the
+  multiplicity, the Apéry set and symmetry are Tau Ceti's `AddSubmonoid.IsNumericalSemigroup`,
+  `AddSubmonoid.numericalGenus`, `AddSubmonoid.numericalConductor`,
+  `AddSubmonoid.numericalFrobenius`, `AddSubmonoid.numericalMultiplicity`,
+  `AddSubmonoid.aperySet` and `AddSubmonoid.IsSymmetricNumericalSemigroup`, written with dot
+  notation on `S`; they implement ClassicalArithmeticCompletion §§4.14, 4.30 and 4.32.
+  `Ap(S, n) = {s ∈ S | s − n ∉ S}`, with the difference read in `ℤ`.
 - **Integers in `S`.** An integer belongs to `S` when it is the cast of an element of `S`;
   negative integers never do. The order `a ≤_S b` means `b − a ∈ S`.
 - **Pseudo-Frobenius numbers.** `PF(S)` is `pseudoFrobeniusSet S : Set ℤ` (1.1) and the type
@@ -53,7 +54,7 @@ from Layer 1, deduces the self-injective criterion from Layer 2, and proves Kunz
   exclude `S = ℕ` where it matters, and every statement below is checked at `S = ℕ`.
 - **Integer division.** `F / 2` is Lean's integer division, which rounds down; `(−1) / 2 = −1`.
 - **Elements below the conductor.** `n(S)` is the number of elements of `S` below the conductor,
-  written `((S : Set ℕ) ∩ Set.Iio (numericalConductor S)).ncard`; since `F ∉ S`, it is the number of
+  written `((S : Set ℕ) ∩ Set.Iio S.numericalConductor).ncard`; since `F ∉ S`, it is the number of
   elements of `S` below `F`, the `n(S)` of Assi–García-Sánchez.
 - **Semigroup ring.** For a field `k`, `k[S]` is `AddMonoidAlgebra k S`, written with a variable
   `t` so that `tˢ` is `AddMonoidAlgebra.single s 1`. For a nonzero `n ∈ S`, the ideal `(tⁿ)` is
@@ -73,7 +74,7 @@ Define, for `S : AddSubmonoid ℕ`,
     pseudoFrobeniusSet S = {x : ℤ | x ∉ S ∧ ∀ s ∈ S, s ≠ 0 → x + s ∈ S},
     numericalType S = (pseudoFrobeniusSet S).ncard.
 
-Prove `pseudoFrobeniusSet_eq_image_maximal_aperySet`: for `n ∈ S` with `n ≠ 0`,
+`pseudoFrobeniusSet_eq_image_maximal_aperySet` states: for `n ∈ S` with `n ≠ 0`,
 
     PF(S) = {w − n | w ∈ Ap(S, n), and s ∈ S, w + s ∈ Ap(S, n) imply s = 0},
 
@@ -87,6 +88,9 @@ pseudo-Frobenius, that is `(w + s) − n ∈ S`, a contradiction. Conversely, le
 `x = w − n`; then `x ∉ S` since `w ∈ Ap(S, n)`; for nonzero `s ∈ S`, `w + s ∈ S`, and if
 `x + s = (w + s) − n ∉ S` then `w + s ∈ Ap(S, n)`, so `s = 0` by maximality, a contradiction.
 
+This is a consequence of Tau Ceti and not a target: `Suggested.lean` proves it from Tau Ceti's
+`AddSubmonoid.mem_aperySet_iff_sub_notMem` (`TauCeti/NumberTheory/NumericalSemigroup/Apery.lean`).
+
 **Checks.**
 
 - `S = ⟨5, 6, 8⟩`, `n = 5`: `Ap = {0, 6, 8, 12, 14}`, the maximal elements are `12` and `14`,
@@ -99,11 +103,11 @@ pseudo-Frobenius, that is `(w + s) − n ∈ S`, a contradiction. Conversely, le
 - Exact enumeration: the identity holds for every numerical semigroup with `F ≤ 10`, every
   `0 < n ∈ S` with `n ≤ 13`, and the submonoids `2S` and `3S`.
 
-*Needs:* Mathlib `Set.image`, `Set.ncard`; the definitions of the Conventions.
+*Needs:* Tau Ceti `AddSubmonoid.mem_aperySet_iff_sub_notMem`; Mathlib `Set.image`.
 
 ### 1.2 Finiteness, the Frobenius number and the bound by the multiplicity
 
-Prove `pseudoFrobeniusSet_finite_isGreatest_numericalType_le`: for a numerical semigroup `S`,
+`pseudoFrobeniusSet_finite_isGreatest_numericalType_le` states: for a numerical semigroup `S`,
 `PF(S)` is finite, its greatest element is `F(S)`, and if `S ≠ ℕ` then `t(S) ≤ m(S) − 1`.
 
 (Assi–García-Sánchez, §1, the remark after the definition of `PF(S)`, and Corollary 24.) Route.
@@ -112,11 +116,18 @@ Prove `pseudoFrobeniusSet_finite_isGreatest_numericalType_le`: for a numerical s
 `x ≤ F`. Take `n = m(S)`, which lies in `S` and is positive since the complement is finite. Two
 elements of `Ap(S, m)` that are congruent modulo `m` are equal (the larger minus a multiple of `m`
 would lie in `S`), and each residue class modulo `m` meets `S` (all large integers lie in `S`); its
-least element there lies in `Ap(S, m)`. So `Ap(S, m)` has exactly `m` elements (this is
-ClassicalArithmeticCompletion §4.30). By 1.1, `PF(S)` is the image of a subset of `Ap(S, m)`, so
-it is finite. If `S ≠ ℕ`, then `1 ∉ S`, so `m ≥ 2` and `Ap(S, m)` has an element `w ≠ 0`; then
-`0 + w ∈ Ap(S, m)` with `w ≠ 0`, so `0` is not maximal, and 1.1 maps the maximal elements, at
-most `m − 1` of them, onto `PF(S)`.
+least element there lies in `Ap(S, m)`. So `Ap(S, m)` has exactly `m` elements (Tau Ceti's
+`AddSubmonoid.IsNumericalSemigroup.ncard_aperySet`). By 1.1, `PF(S)` is the image of a subset of
+`Ap(S, m)`, so it is finite. If `S ≠ ℕ`, then `1 ∉ S`, so `m ≥ 2` and `Ap(S, m)` has an element
+`w ≠ 0`; then `0 + w ∈ Ap(S, m)` with `w ≠ 0`, so `0` is not maximal, and 1.1 maps the maximal
+elements, at most `m − 1` of them, onto `PF(S)`.
+
+This is a consequence of Tau Ceti and not a target: `Suggested.lean` proves it from 1.1 and Tau
+Ceti's `AddSubmonoid.numericalFrobenius_add_one`, `AddSubmonoid.mem_of_numericalConductor_le`,
+`AddSubmonoid.numericalConductor_sub_one_notMem`, `AddSubmonoid.numericalMultiplicity_mem`,
+`AddSubmonoid.numericalMultiplicity_pos` (`Basic.lean`) and
+`AddSubmonoid.IsNumericalSemigroup.ncard_aperySet`, `AddSubmonoid.finite_aperySet`,
+`AddSubmonoid.zero_mem_aperySet` (`Apery.lean`), all in `TauCeti/NumberTheory/NumericalSemigroup/`.
 
 **Checks.**
 
@@ -125,24 +136,30 @@ most `m − 1` of them, onto `PF(S)`.
   attained. For `m = 4`: `Ap(S, 4) = {0, 5, 6, 7}`, all three nonzero elements maximal.
 - `⟨3, 5⟩`: `Ap(S, 3) = {0, 5, 10}`, a chain; `PF = {7} = {F}`.
 
-*Needs:* 1.1; ClassicalArithmeticCompletion §4.30 (short proof in the route); Mathlib
-`IsGreatest`, `Set.Finite.image`.
+*Needs:* 1.1; Tau Ceti `AddSubmonoid.IsNumericalSemigroup.ncard_aperySet`,
+`AddSubmonoid.finite_aperySet`, `AddSubmonoid.mem_of_numericalConductor_le`; Mathlib
+`IsGreatest`, `Set.ncard_image_le`.
 
 ### 1.3 The genus is at most the type times `n(S)`
 
-Prove `numericalGenus_le_numericalType_mul`: for a numerical semigroup `S`,
+`numericalGenus_le_numericalType_mul` states: for a numerical semigroup `S`,
 
     g(S) ≤ t(S) · n(S).
 
 (Assi–García-Sánchez, Proposition 26.) Route. The gaps form a finite set ordered by `≤_S`. A gap
 `y` maximal in it is pseudo-Frobenius: for nonzero `s ∈ S`, `y + s` is not a gap above `y`, so
-`y + s ∈ S` (Proposition 21 there). Hence for every gap `x` the set of `f ∈ PF(S)` with
+`y + s ∈ S` (Proposition 21 there; stated as `exists_add_mem_pseudoFrobeniusSet`: every gap `x`
+has some `s ∈ S` with `x + s ∈ PF(S)`). Hence for every gap `x` the set of `f ∈ PF(S)` with
 `f − x ∈ S` is nonempty; let `f_x` be its least element. Then `f_x − x ∈ S` and
 `f_x − x ≤ F < C`, so `x ↦ (f_x, f_x − x)` maps the gaps into `PF(S) × (S ∩ [0, C))`, and it is
 injective because `x = f_x − (f_x − x)`. For `S = ℕ` both sides are `0`.
 
-Combined with `n(S) + g(S) = F + 1` (ClassicalArithmeticCompletion §4.31) this gives
-`F + 1 ≤ (t + 1) · n(S)` (Assi–García-Sánchez, Corollary 27).
+Combined with `n(S) + g(S) = F + 1` (Tau Ceti's `AddSubmonoid.ncard_inter_Iio_add_numericalGenus`)
+this gives `F + 1 ≤ (t + 1) · n(S)` (Assi–García-Sánchez, Corollary 27).
+
+Both statements of this section are consequences of Tau Ceti and not targets: `Suggested.lean`
+proves them from 1.2 and Tau Ceti's
+`AddSubmonoid.IsNumericalSemigroup.lt_numericalConductor_of_notMem` (`Basic.lean`).
 
 **Checks.**
 
@@ -151,11 +168,12 @@ Combined with `n(S) + g(S) = F + 1` (ClassicalArithmeticCompletion §4.31) this 
 - `⟨3, 5⟩`: `g = 4 = 1 · 4`, equality, as for every symmetric semigroup (`g = n`).
 - Exact enumeration: true for all 171 numerical semigroups with `F ≤ 12`.
 
-*Needs:* 1.2; Mathlib `Set.ncard_le_ncard_of_injOn`, `Set.ncard_prod`.
+*Needs:* 1.2; Tau Ceti `AddSubmonoid.IsNumericalSemigroup.lt_numericalConductor_of_notMem`; Mathlib
+`Set.ncard_le_ncard_of_injOn`, `Set.ncard_prod`.
 
 ### 1.4 Nari's inequality
 
-Prove `numericalFrobenius_add_numericalType_le`: for a numerical semigroup `S`,
+`numericalFrobenius_add_numericalType_le` states: for a numerical semigroup `S`,
 
     F(S) + t(S) ≤ 2 g(S).
 
@@ -168,14 +186,18 @@ below `C`, `h ≠ F`; for `h ∈ PF(S)`, `F − h` is a positive element added t
 and the two images are disjoint, since `h ∈ S` and `f ∉ S`. Hence
 `(C − g) + (t − 1) ≤ g`, that is `F + t ≤ 2g`.
 
+This is a consequence of Tau Ceti and not a target: `Suggested.lean` proves it from 1.2 and Tau
+Ceti's `AddSubmonoid.ncard_inter_Iio_add_numericalGenus` and
+`AddSubmonoid.numericalConductor_sub_one_sub_notMem` (`Basic.lean`).
+
 **Checks.**
 
 - `⟨5, 6, 8⟩`: `F = 9`, `t = 2`, gaps `1, 2, 3, 4, 7, 9`, `g = 6`: `11 ≤ 12`, strict.
 - `⟨3, 4, 5⟩`: `F = 2`, `PF = {1, 2}`, `g = 2`: `4 ≤ 4`, equality without symmetry.
 - Exact enumeration: true for all numerical semigroups with `F ≤ 12`.
 
-*Needs:* 1.2; ClassicalArithmeticCompletion §4.31 (`n(S) + g(S) = C`, from the disjoint union
-`[0, C) = (S ∩ [0, C)) ∪ gaps`).
+*Needs:* 1.2; Tau Ceti `AddSubmonoid.ncard_inter_Iio_add_numericalGenus`,
+`AddSubmonoid.numericalConductor_sub_one_sub_notMem`.
 
 ### Examples
 
@@ -188,30 +210,35 @@ and the two images are disjoint, since `h ∈ S` and `f ∉ S`. Hence
 
 ### Dependencies
 
-ClassicalArithmeticCompletion §§4.14, 4.30, 4.31 (definitions and two counting facts, with their
-short proofs written in the routes); Mathlib `Set.ncard`, `IsGreatest`.
+§§1.1–1.4 use Tau Ceti `TauCeti/NumberTheory/NumericalSemigroup/{Basic,Apery}.lean` and Mathlib
+`Set.ncard`, `IsGreatest`; §1.2 uses 1.1, and §§1.3–1.4 use 1.2. Every section of this layer is a
+consequence of Tau Ceti and not a target.
 
 ## Layer 2: symmetric, pseudo-symmetric and almost symmetric semigroups
 
 ### 2.1 Symmetric semigroups have type one
 
-Prove `isSymmetric_iff_pseudoFrobeniusSet_eq_and_numericalType_eq_one`: for a numerical
+`isSymmetric_iff_pseudoFrobeniusSet_eq_and_numericalType_eq_one` states: for a numerical
 semigroup `S`, `S` is symmetric if and only if `PF(S) = {F}`, if and only if `t(S) = 1`.
 
 (Assi–García-Sánchez, Corollary 48, (i)–(ii) and (iv).) Route. If `S` is symmetric and
-`x ∈ PF(S)`, `x ≠ F`, then `F − x ∈ S` (the integer form of symmetry: for `x < 0`, `F − x > F`),
+`x ∈ PF(S)`, `x ≠ F`, then `F − x ∈ S` (the integer form of symmetry, Tau Ceti's
+`AddSubmonoid.isSymmetricNumericalSemigroup_iff_forall_int`),
 and `F − x ≠ 0`, so `F = x + (F − x) ∈ S`, a contradiction; with `F ∈ PF(S)` (1.2) this gives
 `PF(S) = {F}`. Conversely, for a gap `x`, a gap `y` maximal for `≤_S` above `x` is
-pseudo-Frobenius (route of 1.3), so `y = F` and `F − x ∈ S`, which is the symmetry condition
-`C − 1 − x ∈ S`. Since `PF(S)` is finite and contains `F` (1.2), `t(S) = 1` exactly when
-`PF(S) = {F}`.
+pseudo-Frobenius (1.3), so `y = F` and `F − x ∈ S`; negative `x` have `F − x > F`, so
+`F − x ∈ S`. Since `PF(S)` contains `F` (1.2), `t(S) = 1` exactly when `PF(S) = {F}`.
+
+This is a consequence of Tau Ceti and not a target: `Suggested.lean` proves it from 1.2, 1.3 and
+`AddSubmonoid.isSymmetricNumericalSemigroup_iff_forall_int`
+(`TauCeti/NumberTheory/NumericalSemigroup/Symmetric.lean`).
 
 **Checks.**
 
 - `⟨3, 5⟩` is symmetric with `PF = {7}`; `⟨5, 6, 8⟩` is not, with `t = 2`.
 - `S = ℕ`: symmetric, `PF = {−1} = {F}`, `t = 1`.
 
-*Needs:* 1.2; ClassicalArithmeticCompletion §4.32 (definition).
+*Needs:* 1.2, 1.3; Tau Ceti `AddSubmonoid.isSymmetricNumericalSemigroup_iff_forall_int`.
 
 ### 2.2 Pseudo-symmetric semigroups
 
@@ -248,7 +275,7 @@ definition here.) Route.
 - Exact enumeration with integer division as in Lean: both items hold for all numerical
   semigroups with `F ≤ 12`.
 
-*Needs:* 1.2; the route of 1.3 (maximal gaps are pseudo-Frobenius).
+*Needs:* 1.2, 1.3.
 
 ### 2.3 Almost symmetric semigroups
 
@@ -289,7 +316,7 @@ and (★) give the second: for a gap `z` with `F − z ∉ S`, `F − z ∈ PF(S
   `2g = 6 = F + t`.
 - Exact enumeration: the three conditions agree for all numerical semigroups with `F ≤ 10`.
 
-*Needs:* 1.2, 1.4 and the routes of 1.3 and 1.4.
+*Needs:* 1.2, 1.3, 1.4.
 
 ### Examples
 
@@ -299,7 +326,8 @@ and (★) give the second: for a gap `z` with `F − z ∉ S`, `F − z ∈ PF(S
 
 ### Dependencies
 
-Layer 1; ClassicalArithmeticCompletion §4.32 (definition of symmetry).
+§2.1 uses §§1.2–1.3 and Tau Ceti `AddSubmonoid.isSymmetricNumericalSemigroup_iff_forall_int`; §2.2
+uses §§1.2–1.3; §2.3 uses §§1.2–1.4. §2.1 is a consequence of Tau Ceti and not a target.
 
 ## Layer 3: irreducible numerical semigroups
 
@@ -333,17 +361,18 @@ numerical semigroup is numerical, so the definition is theirs. Route.
   definition over all oversemigroups agrees with "symmetric or pseudo-symmetric" and with
   maximality among numerical semigroups of the same Frobenius number.
 
-*Needs:* 2.2; ClassicalArithmeticCompletion §4.32.
+*Needs:* 2.2; Tau Ceti `AddSubmonoid.isSymmetricNumericalSemigroup_iff_forall_int`.
 
 ### 3.2 Decomposition into irreducible semigroups
 
-Prove `exists_finset_isIrreducible_inf_eq`: every numerical semigroup is the infimum of a finite
+`exists_finset_isIrreducible_inf_eq` states: every numerical semigroup is the infimum of a finite
 set of irreducible numerical semigroups.
 
 (Assi–García-Sánchez, Theorem 54.) Route: strong induction on the genus. An irreducible `S` is
 the infimum of `{S}`. Otherwise `S = T ⊓ U` with `S < T`, `S < U`; `T` and `U` are numerical with
 strictly fewer gaps, so each is the infimum of a finite set of irreducible semigroups, and `S` is
-the infimum of the union.
+the infimum of the union. This is not a target: it follows from the definitions by induction on
+the genus, and `Suggested.lean` proves it.
 
 **Checks.**
 
@@ -362,25 +391,25 @@ the infimum of the union.
 
 ### Dependencies
 
-Layer 2.
+§3.1 uses 2.2 and Tau Ceti `AddSubmonoid.isSymmetricNumericalSemigroup_iff_forall_int`; §3.2 uses
+the definition of 3.1, follows from the definitions by induction on the genus and is not a target.
 
 ## Layer 4: the semigroup ring and Kunz's theorem
 
 ### 4.1 The socle of `k[S]/(tⁿ)` and the type
 
-Prove `finrank_socle_quotient_eq_numericalType`: for a field `k`, a numerical semigroup `S`, a
-nonzero `n ∈ S` and `A = k[S]/(tⁿ)`,
+Prove `finrank_socle_quotient_eq_numericalType`: for a field `k`, a submonoid `S` of `ℕ`
+(finiteness of the complement is not needed, as in 1.1), a nonzero `n ∈ S` and `A = k[S]/(tⁿ)`,
 
     finrank_k (socle of A as an A-module) = t(S).
 
 (Proved here.) Route.
 
 1. *A basis of `A`.* Every `s ∈ S` is uniquely `jn + w` with `j ∈ ℕ` and `w ∈ Ap(S, n)`
-   (ClassicalArithmeticCompletion §4.51; proof: take `w` the element of `Ap(S, n)` congruent to
-   `s`, which is the least element of `S` in that class). So `k[S]` is free over `k[tⁿ]` with
-   basis the `tʷ`, `w ∈ Ap(S, n)`; `(tⁿ) = tⁿ k[S]` is spanned by the `tˢ` with `s − n ∈ S`, and
-   the images of `tʷ`, `w ∈ Ap(S, n)`, form a `k`-basis of `A`. Multiplication: `tᵃ · tᵇ` is
-   `t^(a+b)` if `a + b ∈ Ap(S, n)` and `0` otherwise.
+   (Tau Ceti's `AddSubmonoid.existsUnique_mem_aperySet_mul_add_eq`). So `k[S]` is free over
+   `k[tⁿ]` with basis the `tʷ`, `w ∈ Ap(S, n)`; `(tⁿ) = tⁿ k[S]` is spanned by the `tˢ` with
+   `s − n ∈ S`, and the images of `tʷ`, `w ∈ Ap(S, n)`, form a `k`-basis of `A`. Multiplication:
+   `tᵃ · tᵇ` is `t^(a+b)` if `a + b ∈ Ap(S, n)` and `0` otherwise.
 2. *`A` is local.* Let `𝔪` be the span of the `tʷ`, `w ≠ 0`. Each `tˢ`, `s ≠ 0`, is nilpotent in
    `A` (`(tˢ)ⁿ = tⁿ · t^(sn − n)`), so `𝔪` is a nilpotent ideal with `A/𝔪 = k`, the only maximal
    ideal. A simple submodule of `A` is isomorphic to `A/𝔪` and so is killed by `𝔪`; conversely
@@ -395,36 +424,43 @@ nonzero `n ∈ S` and `A = k[S]/(tⁿ)`,
 
 - `S = ℕ`: `A = k[t]/(tⁿ)` has socle `k tⁿ⁻¹`, dimension `1 = t(ℕ)`. With pseudo-Frobenius
   numbers taken in `ℕ`, `t(ℕ)` would be `0` and the statement false.
+- `S = 2ℕ` (not numerical), `n = 2`: `Ap(2ℕ, 2) = {0}`, so `A = k`, whose socle is `k`, of
+  dimension `1`; and `PF(2ℕ) = {−2}` (Check of 1.1), so `t(2ℕ) = 1`.
 - `S = ⟨5, 6, 8⟩`, `n = 5`: `A` has basis `1, t⁶, t⁸, t¹², t¹⁴`, `t⁶ · t⁶ = t¹²`,
   `t⁶ · t⁸ = t¹⁴`, `t⁸ · t⁸ = 0` (`16 − 5 = 11 ∈ S`); the socle is spanned by `t¹²` and `t¹⁴`.
 - Exact linear algebra over `ℚ` (the kernel of the stacked multiplication matrices of the `tˢ`):
   the socle dimension equals `t(S)` for all numerical semigroups with `F ≤ 10` and all nonzero
   `n ∈ S` with `n ≤ 12`.
 
-*Needs:* 1.1; ClassicalArithmeticCompletion §4.51 (short proof in step 1); Mathlib
-`AddMonoidAlgebra`, `Ideal.span`, `Module.finrank`; Tau Ceti `TauCeti.socle`.
+*Needs:* 1.1; Tau Ceti `AddSubmonoid.existsUnique_mem_aperySet_mul_add_eq`,
+`AddSubmonoid.finite_aperySet`, `TauCeti.socle`; Mathlib `AddMonoidAlgebra`, `Ideal.span`,
+`Module.finrank`.
 
 ### 4.2 `k[S]/(tⁿ)` is self-injective exactly for symmetric `S`
 
-Prove `injective_quotient_iff_isSymmetric`: with the notation of 4.1, `A` is an injective
-`A`-module if and only if `S` is symmetric.
+Prove `injective_quotient_iff_isSymmetric`: with the notation of 4.1, for a numerical semigroup
+`S`, `A` is an injective `A`-module if and only if `S` is symmetric.
 
 (Proved here.) Route.
 
-- *Symmetric implies self-injective.* Let `M = max Ap(S, n) = F + n`. For symmetric `S` and
-  `w ∈ Ap(S, n)`, `M − w ∈ Ap(S, n)`: `w − n ∉ S` gives `F − (w − n) = M − w ∈ S`, and
-  `M = (M − w) + w ∈ Ap(S, n)` gives `M − w ∈ Ap(S, n)` (Apéry sets are closed under summands,
-  ClassicalArithmeticCompletion §4.55; this is the Apéry criterion of §4.71). Let `λ : A → k` take
-  the coefficient of `t^M`. For `a = Σ c_w tʷ ≠ 0` with `c_v ≠ 0`, `λ(a · t^(M−v)) = c_v`,
-  because `w + (M − v) = M` only for `w = v`. So `a ↦ λ(a · −)` is an injective `A`-linear map
-  `A → Hom_k(A, k)`, an isomorphism by dimension. `Hom_k(A, k)` is an injective `A`-module by
-  Baer's criterion: for an ideal `J` and an `A`-linear `φ : J → Hom_k(A, k)`, extend the
-  `k`-linear form `j ↦ φ(j)(1)` from `J` to a form `ψ` on `A`; then `a ↦ (b ↦ ψ(ab))` extends `φ`.
-- *Self-injective implies symmetric.* If the socle had two `k`-independent elements `u`, `v`,
-  the map `A u → A`, `u ↦ v`, would be `A`-linear (`A u = k u` and `𝔪 v = 0`); it extends to
-  `A → A`, multiplication by some `a = c + a'` with `c ∈ k`, `a' ∈ 𝔪`, and then `v = a u = c u`,
-  a contradiction. The socle of the nonzero Artinian ring `A` is nonzero, so it has dimension
-  `1`, `t(S) = 1` by 4.1, and `S` is symmetric by 2.1.
+- *Symmetric implies self-injective.* Let `M = max Ap(S, n) = F + n` (Tau Ceti's
+  `AddSubmonoid.IsNumericalSemigroup.isGreatest_aperySet`). For symmetric `S` and
+  `w ∈ Ap(S, n)`, `M − w ∈ Ap(S, n)`: this is the Apéry criterion for symmetry, Tau Ceti's
+  `AddSubmonoid.IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_forall_mem_aperySet`
+  (ClassicalArithmeticCompletion §4.71). Let `λ : A → k` take the coefficient of `t^M` in the
+  basis of step 1 of 4.1, and `B(a, b) = λ(ab)`, an associative `k`-bilinear form. For
+  `a = Σ c_w tʷ ≠ 0` with `c_v ≠ 0`, `B(a, t^(M−v)) = c_v`, because `w + (M − v) = M` only for
+  `w = v`; so `a ↦ B(a, −)` is injective. `B` is symmetric since `A` is commutative, so
+  `b ↦ B(−, b)` is injective too, hence bijective by dimension (`A` is finite-dimensional). Tau
+  Ceti's `Function.Bijective.moduleInjective_self` then makes `A`
+  self-injective.
+- *Self-injective implies symmetric.* `A` is local (step 2 of 4.1) and finite-dimensional, so
+  Artinian. Tau Ceti's `TauCeti.IsLocalRing.isSimpleModule_torsionBySet_maximalIdeal_of_injective`
+  (proved through `TauCeti.IsLocalRing.mem_span_singleton_of_mem_torsionBySet`) makes the
+  annihilator of `𝔪`, which is the socle (step 2 of 4.1), a simple module, so isomorphic to
+  `A/𝔪 = k` and of `k`-dimension `1`. So `t(S) = 1` by 4.1, and `S` is symmetric by 2.1.
+- The hypothesis that `S` is numerical is needed: for `S = 2ℕ` and `n = 2`, `A = k` is
+  self-injective, but `2ℕ` is not symmetric.
 
 **Checks.**
 
@@ -434,8 +470,11 @@ Prove `injective_quotient_iff_isSymmetric`: with the notation of 4.1, `A` is an 
   `𝔪² = 0`, the socle is `𝔪`, of dimension `2 = t(S)`, and `A` is not self-injective.
 - `S = ⟨3, 5⟩`, `n = 3`: `A = k[t⁵]/(t¹⁵)`, with basis `1, t⁵, t¹⁰`, is `k[y]/(y³)`.
 
-*Needs:* 2.1, 4.1; ClassicalArithmeticCompletion §§4.32, 4.55 (short proofs written out); Mathlib
-`Module.Baer.injective`, `Module.Injective`.
+*Needs:* 2.1, 4.1; Tau Ceti `AddSubmonoid.IsNumericalSemigroup.isGreatest_aperySet`,
+`AddSubmonoid.IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_forall_mem_aperySet`,
+`Function.Bijective.moduleInjective_self`,
+`TauCeti.IsLocalRing.isSimpleModule_torsionBySet_maximalIdeal_of_injective`; Mathlib
+`Module.Injective`.
 
 ### 4.3 Kunz's theorem
 
@@ -443,38 +482,49 @@ Prove `isIwanagaGorenstein_iff_isSymmetric`: for a field `k` and a numerical sem
 `k[S]` is Iwanaga–Gorenstein, that is, Noetherian with finite self-injective dimension, if and
 only if `S` is symmetric.
 
-Kunz proved that a one-dimensional analytically irreducible Noetherian local ring is Gorenstein
+Kunz proved that a one-dimensional analytically irreducible, residually rational Noetherian local
+ring is Gorenstein
 exactly when its value semigroup is symmetric (as recalled by Süer–Yeşil, §1 and the proof of
 Corollary 5.1); `k[[S]]` is the basic example. The form for the polynomial semigroup ring `k[S]`
-is proved here. Route, with
+is proved here: the "only if" half from 4.2 and the libraries, the "if" half resting on the
+Stacks lemmas cited in step 4, which neither Mathlib nor Tau Ceti has. Route, with
 `R = k[S]`, `x = tⁿ` for a nonzero `n ∈ S`, and `𝔪_R` the ideal spanned by the `tˢ`, `s ≠ 0`.
 
-1. *Noetherian, dimension one.* `S` is generated by `n` and `Ap(S, n)`
-   (ClassicalArithmeticCompletion §4.51), so `S` is a finitely generated monoid and `R` a finitely
-   generated `k`-algebra
-   (Mathlib `AddMonoidAlgebra.finiteType_of_fg`), hence Noetherian
-   (`Algebra.FiniteType.isNoetherianRing`). Since `R` is commutative, `Rᵐᵒᵖ ≅ R` and the right
-   conditions of `IsIwanagaGorenstein` agree with the left ones. `R` is a domain inside `k[t]`,
-   integral over `k[x] ≅ k[X]` (`tˢ` is a root of `Y^n − xˢ`), so `dim R = 1` (Stacks, Lemma
-   10.112.4, Tag 00OK).
-2. *Reduction to the local ring at `𝔪_R`.* By Stacks Lemma 47.21.6 (Tag 0HB2), the Noetherian
-   ring `R` has finite injective dimension over itself exactly when it is Gorenstein and of finite
-   dimension, and by Definition 47.21.1 (Tag 0DW7) Gorenstein means that every `R_𝔭` is. For a
-   prime `𝔭 ≠ 𝔪_R`, some `tˢ`, `s ≠ 0`, is outside `𝔭` (`𝔪_R` is maximal), and `R[1/tˢ]` is
-   `k[t, t⁻¹]` (`t = t^(js+1)/t^(js)` for `js` at least the conductor), a regular ring; so `R_𝔭`
-   is regular, hence Gorenstein (Stacks, Lemma 47.21.3, Tag 0AWX). So `R` is Iwanaga–Gorenstein
-   exactly when `R_𝔪` is Gorenstein, `𝔪 = 𝔪_R`.
-3. *Reduction to `A = R/xR`.* `x ∈ 𝔪` is a nonzerodivisor of the domain `R_𝔪`, so `R_𝔪` is
-   Gorenstein exactly when `R_𝔪/x R_𝔪` is (Stacks, Lemma 47.21.7, Tag 0BJJ). By step 2 of 4.1,
-   `A` is local with maximal ideal the image of `𝔪`, so `R_𝔪/x R_𝔪 = A`.
-4. *Dimension zero.* `A` is Artinian, so by Tag 0HB2 again it is Gorenstein exactly when it has
-   finite injective dimension over itself. Finite injective dimension `d` forces `d = 0`: if
+1. *Noetherian, dimension one.* `S` is generated by `n` and the finite set `Ap(S, n)` (Tau
+   Ceti's `AddSubmonoid.closure_insert_aperySet` and `AddSubmonoid.finite_aperySet`), so `S` is a
+   finitely generated monoid (the instance `AddMonoid.FG` through Mathlib's
+   `AddMonoid.fg_iff_addSubmonoid_fg`) and `R` a finitely generated `k`-algebra (Mathlib
+   `AddMonoidAlgebra.finiteType_of_fg`), hence Noetherian (`Algebra.FiniteType.isNoetherianRing`).
+   Since `R` is commutative, the right conditions of `IsIwanagaGorenstein` follow from the left
+   ones (Tau Ceti's `TauCeti.IsIwanagaGorenstein.of_exists_hasInjectiveDimensionLE`). `R` is a
+   domain inside `k[t]`, integral over `k[x] ≅ k[X]` (`tˢ` is a root of `Y^n − xˢ`), so
+   `dim R = 1` (Stacks, Lemma 10.112.4, Tag 00OK).
+2. *Dimension zero.* For a commutative Artinian ring `A` (Noetherian, so `IsIwanagaGorenstein A`
+   is finite self-injective dimension), finite self-injective dimension `d` forces `d = 0`: if
    `d ≥ 1` were least, `Ext^(d+1)(−, A) = 0` makes `Ext^d(−, A)` turn injections into surjections;
-   the exact sequence `Ext^d(A, A) → Ext^d(k, A) → Ext^(d+1)(A/k, A)`, for a socle line `k ⊆ A`,
-   gives `Ext^d(k, A) = 0`, hence `Ext^d(N, A) = 0` for every module `N` of finite length (by
-   induction on the length), in particular for every `A/J`, and Baer's criterion applied to the
-   `(d − 1)`-st cosyzygy gives injective dimension at most `d − 1`. So `A` is Gorenstein exactly
-   when it is self-injective, which by 4.2 is exactly when `S` is symmetric.
+   the exact sequence `Ext^d(A, A) → Ext^d(L, A) → Ext^(d+1)(A/L, A)`, for a simple submodule
+   `L ⊆ A`, gives `Ext^d(L, A) = 0`; every simple module is such an `L`, since in the cases used
+   here `A` is local with nonzero socle and its only simple module is its residue field; hence
+   `Ext^d(N, A) = 0` for every module `N` of finite length (by induction on the length), in
+   particular for every `A/J`, and Baer's criterion applied to the `(d − 1)`-st cosyzygy
+   gives injective dimension at most `d − 1`. Conversely a
+   self-injective Noetherian commutative ring is Iwanaga–Gorenstein, with self-injective
+   dimension `0` (Tau Ceti's `TauCeti.IsIwanagaGorenstein.of_exists_hasInjectiveDimensionLE` with
+   `n = 0`, through Mathlib's `Module.injective_object_of_injective_module`).
+3. *Only if.* `x` is nonzero in the domain `R`, so a nonzerodivisor, and Tau Ceti's
+   `TauCeti.IsIwanagaGorenstein.quotient_span_singleton` makes `A = R/xR` Iwanaga–Gorenstein
+   when `R` is. `A` is finite-dimensional, so Artinian, hence self-injective by step 2, and `S` is
+   symmetric by 4.2.
+4. *If.* Let `S` be symmetric, so that `A` is self-injective by 4.2 and Iwanaga–Gorenstein by
+   step 2; by Stacks Lemma 47.21.6 (Tag 0HB2) the Artinian ring `A` is Gorenstein. By step 2 of
+   4.1, `A` is local with maximal ideal the image of `𝔪 = 𝔪_R`, so `A = R_𝔪/x R_𝔪`; `x ∈ 𝔪` is
+   a nonzerodivisor of the domain `R_𝔪`, so `R_𝔪` is Gorenstein (Stacks, Lemma 47.21.7, Tag
+   0BJJ). For a prime `𝔭 ≠ 𝔪`, some `tˢ`, `s ≠ 0`, is outside `𝔭` (`𝔪` is maximal), and
+   `R[1/tˢ]` is `k[t, t⁻¹]` (`t = t^(js+1)/t^(js)` for `js` at least the conductor), a regular
+   ring; so `R_𝔭` is regular, hence Gorenstein (Stacks, Lemma 47.21.3, Tag 0AWX). So `R` is
+   Gorenstein (Definition 47.21.1, Tag 0DW7) of dimension one, and by Tag 0HB2 it has finite
+   injective dimension over itself: it is Iwanaga–Gorenstein
+   (`TauCeti.IsIwanagaGorenstein.of_exists_hasInjectiveDimensionLE`).
 
 **Checks.**
 
@@ -486,20 +536,22 @@ is proved here. Route, with
   Gorenstein; `⟨3, 4, 5⟩` is pseudo-symmetric, not symmetric.
 
 *Needs:* 4.2, the steps of 4.1; Mathlib `AddMonoidAlgebra.finiteType_of_fg`,
-`Algebra.FiniteType.isNoetherianRing`; Tau Ceti `TauCeti.IsIwanagaGorenstein`; Stacks Tags 00OK,
-0DW7, 0AWX, 0HB2, 0BJJ.
+`Algebra.FiniteType.isNoetherianRing`; Tau Ceti `AddSubmonoid.closure_insert_aperySet`,
+`AddSubmonoid.finite_aperySet`, `TauCeti.IsIwanagaGorenstein.quotient_span_singleton`,
+`TauCeti.IsIwanagaGorenstein.of_exists_hasInjectiveDimensionLE`; Stacks Tags 00OK, 0DW7, 0AWX,
+0HB2, 0BJJ.
 
 ### Examples
 
 - `⟨4, 5, 6, 7⟩`: `A = k[S]/(t⁴)` has `𝔪² = 0` and socle `𝔪` of dimension `3 = t(S)`.
 - `⟨3, 5⟩`, `⟨3, 7⟩`, `⟨5, 7⟩` and every two-generator semigroup give Gorenstein rings
-  `k[X, Y]/(Y^a − X^b)` (ClassicalArithmeticCompletion §4.84 for their symmetry).
+  `k[X, Y]/(Y^a − X^b)`; their symmetry is ClassicalArithmeticCompletion §4.84.
 
 ### Dependencies
 
-Layers 1 and 2; Mathlib monoid algebras and Baer's criterion; Tau Ceti `TauCeti.socle` and
-`TauCeti.IsIwanagaGorenstein`; the Stacks project, Chapter 47, Section 47.21, for the
-Gorenstein steps of 4.3.
+Layers 1 and 2; Mathlib monoid algebras; Tau Ceti `TauCeti.socle`, the self-injectivity and
+local-socle lemmas of 4.2 and the Iwanaga–Gorenstein lemmas of 4.3; the Stacks project, Chapter
+47, Section 47.21, for the Gorenstein steps of 4.3.
 
 ## Scope and ownership
 
@@ -507,16 +559,20 @@ ClassicalArithmeticCompletion (Layer 4, §§4.14, 4.30–4.32, 4.51–4.55, 4.70
 numerical semigroups, gaps, genus, conductor, Frobenius number, multiplicity, Apéry sets with
 their size, the unique decomposition, Selmer's formulas, the bound `2g ≥ F + 1`, symmetry, the
 equivalence of symmetry with `2g = F + 1`, the Apéry criterion for symmetry and the symmetry of
-two-generator semigroups. The Tau Ceti library proves these on its main branch, in
-`TauCeti/NumberTheory/NumericalSemigroup/{Basic,Apery,Symmetric,TwoGenerator}.lean` (commit
-`75c8aed`); the Tau Ceti commit pinned by this repository predates those files, so
-`Suggested.lean` copies the eight definitions it uses (`IsNumericalSemigroup`,
-`numericalGaps`, `numericalGenus`, `numericalConductor`, `numericalFrobenius`,
-`numericalMultiplicity`, `aperySet`, `IsSymmetricNumericalSemigroup`) into this roadmap's own
-namespace, with the library's bodies except that dot notation `S.f` is written as the
-application `f S`, and the routes write out the short proofs of the facts they take from
-those sections. None of them is a target here. Mathlib's `frobeniusNumber_pair` and Tau Ceti's
-`TauCeti/NumberTheory/FrobeniusNumber.lean` treat the Frobenius number of generators.
+two-generator semigroups. The pinned Tau Ceti library proves these in
+`TauCeti/NumberTheory/NumericalSemigroup/{Basic,Apery,Symmetric,TwoGenerator}.lean`, and this
+roadmap states everything on its definitions `AddSubmonoid.IsNumericalSemigroup`,
+`AddSubmonoid.numericalGenus`, `AddSubmonoid.numericalConductor`,
+`AddSubmonoid.numericalFrobenius`, `AddSubmonoid.numericalMultiplicity`, `AddSubmonoid.aperySet`
+and `AddSubmonoid.IsSymmetricNumericalSemigroup`. Mathlib's `frobeniusNumber_pair` and Tau
+Ceti's `TauCeti/NumberTheory/FrobeniusNumber.lean` treat the Frobenius number of generators, and
+Tau Ceti's `AddSubmonoid.isSymmetricNumericalSemigroup_closure_pair` proves the symmetry of
+two-generator semigroups.
+
+With these library facts, 1.1–1.4 and 2.1 are consequences of Tau Ceti and not targets, and 3.2
+follows from the definitions by induction on the genus and is not a target: `Suggested.lean`
+proves them, together with the step `exists_add_mem_pseudoFrobeniusSet` of 1.3, from the
+declarations named in their sections. The targets are 2.2, 2.3, 3.1, 4.1, 4.2 and 4.3.
 
 This roadmap owns the pseudo-Frobenius set and the type, the description through Apéry sets and
 the three inequalities of Layer 1, the characterizations of symmetric, pseudo-symmetric and
@@ -567,7 +623,8 @@ Ferrara in Rocq compute, by their abstract, gaps, Apéry sets, multiplicity, con
 Frobenius number. Apart from a copy of the Tripathi file in math-proof/lemma, the repositories
 math-proof/lemma, Arthur742Ramos/Math-Formalization, leanprover/cslib, cslib-frontier, physlib,
 bjbraams/lean-CA, lean-CKMA, lean-NASC, or4nge19/MCMC and or4nge19/SpinGlass contain nothing on
-numerical semigroups. The definitions here are written in the shape of the Tau Ceti files above.
+numerical semigroups. The four new definitions here are written in the shape of the Tau Ceti
+files above.
 
 ## Exact supplier contracts
 
@@ -586,6 +643,45 @@ numerical semigroups. The definitions here are written in the shape of the Tau C
 
 ### From Tau Ceti
 
+- `TauCeti/NumberTheory/NumericalSemigroup/Basic.lean`: the definitions
+  `AddSubmonoid.IsNumericalSemigroup`, `AddSubmonoid.numericalGaps`,
+  `AddSubmonoid.numericalGenus`, `AddSubmonoid.numericalConductor`,
+  `AddSubmonoid.numericalFrobenius` (`C − 1`) and `AddSubmonoid.numericalMultiplicity`;
+  `AddSubmonoid.numericalFrobenius_add_one` (`F + 1 = C`),
+  `AddSubmonoid.mem_of_numericalConductor_le` and
+  `AddSubmonoid.IsNumericalSemigroup.lt_numericalConductor_of_notMem` (for a numerical `S`,
+  `[C, ∞) ⊆ S` and every gap is below `C`), `AddSubmonoid.numericalConductor_sub_one_notMem`
+  (`C − 1 ∉ S` when `C ≠ 0`), `AddSubmonoid.numericalConductor_sub_one_sub_notMem`
+  (`C − 1 − s ∉ S` for `s ∈ S`, `s < C`), `AddSubmonoid.ncard_inter_Iio_add_numericalGenus`
+  (`n(S) + g(S) = C`, for every submonoid), `AddSubmonoid.numericalMultiplicity_mem` and
+  `AddSubmonoid.numericalMultiplicity_pos` (for a numerical `S`). Used in Layers 1 and 2.
+- `TauCeti/NumberTheory/NumericalSemigroup/Apery.lean`: `AddSubmonoid.aperySet`;
+  `AddSubmonoid.mem_aperySet_iff_sub_notMem`, `AddSubmonoid.zero_mem_aperySet` (for `n ≠ 0`),
+  `AddSubmonoid.finite_aperySet` (for `n ∈ S`), `AddSubmonoid.IsNumericalSemigroup.ncard_aperySet`
+  (`Ap(S, n)` has `n` elements, for numerical `S` and `n ∈ S`),
+  `AddSubmonoid.existsUnique_mem_aperySet_mul_add_eq` and `AddSubmonoid.closure_insert_aperySet`
+  (for `0 ≠ n ∈ S`), `AddSubmonoid.IsNumericalSemigroup.isGreatest_aperySet` (`max Ap(S, n) =
+  C + n − 1`, for numerical `S` and `n ≠ 0`). Used in Layers 1 and 4.
+- `TauCeti/NumberTheory/NumericalSemigroup/Symmetric.lean`:
+  `AddSubmonoid.IsSymmetricNumericalSemigroup`;
+  `AddSubmonoid.isSymmetricNumericalSemigroup_iff_forall_int` (symmetry as `F − x ∈ S` for every
+  integer `x ∉ S`, with no separate hypothesis) and
+  `AddSubmonoid.IsNumericalSemigroup.isSymmetricNumericalSemigroup_iff_forall_mem_aperySet` (for
+  numerical `S` and `0 ≠ n ∈ S`, symmetry iff `w ↦ C + n − 1 − w` maps `Ap(S, n)` to itself). Used
+  in Layers 2, 3 and 4.
+- `TauCeti/Algebra/Module/Injective/SelfInjective.lean`: `Function.Bijective.moduleInjective_self`
+  (an algebra over a field with a `k`-bilinear form `B` satisfying `B(xy, z) = B(x, yz)` whose flip
+  is bijective is self-injective). Used in 4.2.
+- `TauCeti/RingTheory/LocalRing/Socle.lean`:
+  `TauCeti.IsLocalRing.isSimpleModule_torsionBySet_maximalIdeal_of_injective` (a commutative
+  local Artinian self-injective ring has simple annihilator of its maximal ideal), proved through
+  `TauCeti.IsLocalRing.mem_span_singleton_of_mem_torsionBySet` (in a commutative local
+  self-injective ring every nonzero principal ideal contains that annihilator). Used in 4.2.
+- `TauCeti/RingTheory/IwanagaGorenstein.lean`:
+  `TauCeti.IsIwanagaGorenstein.of_exists_hasInjectiveDimensionLE` (a commutative Noetherian ring
+  whose regular module has finite injective dimension is Iwanaga–Gorenstein) and
+  `TauCeti.IsIwanagaGorenstein.quotient_span_singleton` (for a commutative Iwanaga–Gorenstein `R`
+  and a nonzerodivisor `x`, `R/(x)` is Iwanaga–Gorenstein). Used in 4.3.
 - `TauCeti/RingTheory/SimpleModule/Socle.lean`: `TauCeti.socle R M`, the supremum of the simple
   submodules of an `R`-module `M`. Used in 4.1.
 - `TauCeti/RingTheory/IwanagaGorenstein.lean`: `TauCeti.IsIwanagaGorenstein A`, a ring that is
@@ -607,7 +703,8 @@ numerical semigroups. The definitions here are written in the shape of the Tau C
   47.21.1 (Tag 0DW7), Lemmas 47.21.3 (Tag 0AWX), 47.21.6 (Tag 0HB2) and 47.21.7 (Tag 0BJJ).
 - Massimo Bartoletti, Stefano Bonzio and Marco Ferrara, *Certified algorithms for numerical
   semigroups in Rocq*, arXiv:2505.23205.
-- Attributions made in prose without a locator: E. Kunz, *The value-semigroup of a
-  one-dimensional Gorenstein ring*, Proc. Amer. Math. Soc. 25 (1970); V. Barucci and R. Fröberg
+- Ernst Kunz, *The value-semigroup of a one-dimensional Gorenstein ring*, Proc. Amer. Math. Soc.
+  25 (1970), no. 4, 748–751.
+- Attributions made in prose without a locator: V. Barucci and R. Fröberg
   (almost symmetric semigroups, 1997); J. C. Rosales and P. A. García-Sánchez, *Numerical
   Semigroups* (Springer, 2009).
