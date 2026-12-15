@@ -11,37 +11,46 @@ by trading among themselves are exactly the equilibrium allocations. There is no
 hypotheses on the utilities (continuity, quasiconcavity, monotonicity, local nonsatiation) are
 stated theorem by theorem.
 
-The main theorems are these.
+The four targets are these.
 
-- *Existence.* If every utility is continuous, quasiconcave, monotone and locally nonsatiated on
-  the orthant and every endowment has all coordinates positive, a Walrasian equilibrium exists,
-  with prices in the simplex. Without monotonicity a free-disposal equilibrium exists, in which
-  total demand is at most the total endowment. Both come from the Gale–Nikaido–Debreu lemma on
-  excess-demand correspondences, which is proved from Kakutani's fixed-point theorem.
-- *The welfare theorems.* Under local nonsatiation every Walrasian allocation is Pareto optimal.
-  Conversely, if the utilities are continuous, quasiconcave and locally nonsatiated, every Pareto
-  optimal allocation is supported by a nonzero price vector at which each consumer's bundle
-  minimizes expenditure over the bundles she likes at least as well: a quasi-equilibrium after
-  redistribution. It is a Walrasian equilibrium when every consumer can afford a strictly cheaper
+- *Existence.* If every utility is continuous, quasiconcave and locally nonsatiated on the
+  orthant and every endowment has all coordinates positive, a free-disposal equilibrium exists,
+  with prices in the simplex: every consumer receives a demanded bundle and total demand is at
+  most the total endowment. The proof truncates the budget sets, applies Berge's maximum theorem
+  and the Gale–Nikaido–Debreu lemma on excess-demand correspondences.
+- *The second welfare theorem.* If the utilities are continuous, quasiconcave and locally
+  nonsatiated, every Pareto optimal allocation is supported by a nonzero price vector at which each
+  consumer's bundle minimizes expenditure over the bundles she likes at least as well: a
+  quasi-equilibrium after redistribution.
+- *Equal treatment.* If the utilities are continuous, strictly monotone and strictly
+  quasiconcave, every core allocation of a replica economy gives all copies of a consumer the same
   bundle.
-- *Core convergence (Debreu and Scarf).* Every Walrasian allocation is in the core. If the
-  utilities are continuous and strictly monotone and the endowments have all coordinates
-  positive, an allocation, given to all copies of each consumer, lies in the core of every
-  replica economy if and only if it is a Walrasian allocation. When the utilities are also
-  strictly quasiconcave, every core allocation of a replica economy treats copies of a consumer
-  equally.
+- *Core convergence (Debreu and Scarf).* If the utilities are continuous and strictly monotone
+  and the endowments have all coordinates positive, an allocation, given to all copies of each
+  consumer, lies in the core of every replica economy if and only if it is a Walrasian allocation.
 
-The consumer side (budget sets, Marshallian demand, local nonsatiation and budget exhaustion)
-comes from ConsumerTheoryDuality. Kakutani's fixed-point theorem and Berge's maximum theorem come
-from KakutaniFixedPointAndContinuousGames. Mathlib supplies the separating hyperplane theorem
-for a convex set with nonempty interior, upper hemicontinuity of set-valued maps and
-quasiconcave functions. The core of an exchange economy is not the core of a transferable-utility
-game of CooperativeGames.
+Several further results are proved outright, from the library or from the definitions, and are not
+targets: the Gale–Nikaido–Debreu lemma itself, from Kakutani's fixed-point theorem; the existence
+of a Walrasian equilibrium with exact market clearing when the utilities are also monotone, from
+the free-disposal theorem; the first welfare theorem, that under local nonsatiation every
+Walrasian allocation is Pareto optimal; the cheaper-point lemma, that a quasi-equilibrium is a
+Walrasian equilibrium when every consumer can afford a strictly cheaper bundle; and the fact that
+every Walrasian allocation is in the core.
+
+The consumer side (budget sets, Marshallian demand, local nonsatiation and budget exhaustion), the
+probability simplex of normalized prices and Kakutani's fixed-point theorem come from the Tau Ceti
+library, and Berge's maximum theorem from KakutaniFixedPointAndContinuousGames. Mathlib supplies the
+separating hyperplane theorem for a convex set with nonempty interior, upper hemicontinuity of
+set-valued maps and quasiconcave functions. The core of an exchange economy is not the core of a
+transferable-utility game of CooperativeGames.
 
 Layer 1 below sets up economies, allocations, Pareto optimality and three notions of equilibrium.
-Layer 2 proves the Gale–Nikaido–Debreu lemma, and Layer 3 the existence theorems from it. Layer 4
-proves the welfare theorems and the cheaper-point lemma, and Layer 5 the core results: Walrasian
-allocations are in the core, equal treatment, and the Debreu–Scarf theorem.
+Layer 2 records the Gale–Nikaido–Debreu lemma, which follows from the library, and Layer 3 proves
+existence from it; exact clearing follows from free disposal in a few lines. Layer 4 proves the
+second welfare theorem; the first welfare theorem follows quickly from the consumer theory in the
+library, and the cheaper-point lemma directly from the definitions. Layer 5 proves equal treatment
+and the Debreu–Scarf theorem; that Walrasian allocations are in the core follows directly from the
+definitions.
 
 ## Conventions
 
@@ -51,20 +60,22 @@ allocations are in the core, equal treatment, and the Debreu–Scarf theorem.
   norm.
 - **Consumers.** Consumers form a finite type `ι`. Consumer `i` has a utility
   `u i : (Fin ℓ → ℝ) → ℝ`, of which only the values on the orthant enter, and an endowment
-  `ω i : Fin ℓ → ℝ`. Continuity, quasiconcavity, monotonicity and strict monotonicity are
-  `ContinuousOn`, `QuasiconcaveOn ℝ`, `MonotoneOn` and `StrictMonoOn` relative to `Set.Ici 0`. A
-  quasiconcave function has convex sets `{x ≥ 0 | r ≤ u x}`, and then also convex sets
-  `{x ≥ 0 | r < u x}` (Mathlib's `QuasiconcaveOn.convex_gt`).
+  `ω i : Fin ℓ → ℝ`. In the prose endowments are nonnegative; the theorems assume positive
+  endowments where they need them and nothing otherwise. Continuity, quasiconcavity, monotonicity
+  and strict monotonicity are `ContinuousOn`, `QuasiconcaveOn ℝ`, `MonotoneOn` and `StrictMonoOn`
+  relative to `Set.Ici 0`. A quasiconcave function has convex sets `{x ≥ 0 | r ≤ u x}`, and then
+  also convex sets `{x ≥ 0 | r < u x}` (Mathlib's `QuasiconcaveOn.convex_gt`).
 - **Prices and incomes.** Prices are vectors `p : Fin ℓ → ℝ` of any sign; the value of `x` is
   `p ⬝ᵥ x`, and the income of consumer `i` is the value `p ⬝ᵥ ω i` of her endowment. Demand at
-  `(p, m)` is ConsumerTheoryDuality's Marshallian demand, the set of maximizers of `u` on the
-  budget set `{x | 0 ≤ x ∧ p ⬝ᵥ x ≤ m}`; it may be empty, and it is empty at `p = 0` for a locally
+  `(p, m)` is Tau Ceti's Marshallian demand `TauCeti.ConsumerTheoryDuality.marshallianDemand`, the
+  set of maximizers of `u` on the budget set `TauCeti.ConsumerTheoryDuality.budgetSet`,
+  `{x | 0 ≤ x ∧ p ⬝ᵥ x ≤ m}`; it may be empty, and it is empty at `p = 0` for a locally
   nonsatiated utility, since the budget set is then the whole orthant. Equilibrium prices are only
   determined up to a positive factor (the budget set at `(t p, t m)` is the one at `(p, m)` for
-  `t > 0`), and the existence and core theorems place them in the simplex `simplex (Fin ℓ)` of
-  RegretMinimizationAndEquilibria, the weight vectors of Mathlib's `Convexity.StdSimplex`, which
-  `Convexity.StdSimplex.range_toFun_comp_weights` identifies with `{p | 0 ≤ p ∧ ∑ k, p k = 1}`;
-  it is empty for `ℓ = 0`.
+  `t > 0`), and the existence and core theorems place them in Tau Ceti's probability simplex
+  `TauCeti.simplex (Fin ℓ)`, written `simplex (Fin ℓ)` below, the weight vectors of Mathlib's
+  `Convexity.StdSimplex`, which `TauCeti.mem_simplex_iff` identifies with the vectors `p` with
+  `0 ≤ p k` for every `k` and `∑ k, p k = 1`; it is empty for `ℓ = 0`.
 - **Market clearing.** An allocation and a Walrasian equilibrium clear the markets exactly: the
   bundles sum to the total endowment. A free-disposal equilibrium allows a surplus. The two differ
   when a good can be in excess supply at price zero (the Checks of 1.3 and 3.2).
@@ -81,12 +92,14 @@ allocations are in the core, equal treatment, and the Debreu–Scarf theorem.
 
 ### 1.1 Consumers
 
-`budgetSet`, `LocallyNonsatiated` and `marshallianDemand` are ConsumerTheoryDuality's (its 1.1 and
-1.2), copied verbatim into `Suggested.lean` with that citation. Local nonsatiation there is the
-condition on the orthant: for every `x ≥ 0` and `ε > 0` some `z ≥ 0` with `dist z x < ε` has
+The budget set, local nonsatiation and the Marshallian demand are Tau Ceti's
+`TauCeti.ConsumerTheoryDuality.budgetSet`, `TauCeti.ConsumerTheoryDuality.LocallyNonsatiated`
+(`TauCeti/ConsumerTheoryDuality/Budget.lean`) and `TauCeti.ConsumerTheoryDuality.marshallianDemand`
+(`TauCeti/ConsumerTheoryDuality/Marshallian.lean`). Local nonsatiation there is the condition on
+the orthant: for every `x ≥ 0` and `ε > 0` some `z ≥ 0` with `dist z x < ε` has
 `u x < u z`. Budget exhaustion, that every demanded bundle of a locally nonsatiated utility costs
-its whole income, is ConsumerTheoryDuality's `dotProduct_eq_of_mem_marshallianDemand` (its 1.2),
-used below.
+its whole income, is Tau Ceti's
+`TauCeti.ConsumerTheoryDuality.dotProduct_eq_of_mem_marshallianDemand`, used below.
 
 Define `IsStrictlyQuasiconcave u`: for distinct `x, y ≥ 0` and `a, b > 0` with `a + b = 1`,
 `min (u x) (u y) < u (a • x + b • y)`. This is the utility form of Border's strictly convex
@@ -100,15 +113,16 @@ the orthant.
   `2`. `√(x₁ x₂)` is strictly quasiconcave on the interior of the orthant but not on the orthant:
   `(1, 0)`, `(2, 0)` and their midpoint all have utility `0`.
 
-*Needs:* ConsumerTheoryDuality 1.1, 1.2 (the three definitions). (Proved here.)
+*Needs:* Tau Ceti `TauCeti.ConsumerTheoryDuality.budgetSet`,
+`TauCeti.ConsumerTheoryDuality.LocallyNonsatiated`,
+`TauCeti.ConsumerTheoryDuality.marshallianDemand`. (Proved here.)
 
 ### 1.2 Prices and allocations
 
-Prices are normalized to `simplex (Fin ℓ)`, where `simplex` is RegretMinimizationAndEquilibria's
-(its Conventions and Layer 1, 1.1), copied verbatim into `Suggested.lean` with that citation.
-Define `IsAllocation ω x`: every `x i` is
-nonnegative and `∑ i, x i = ∑ i, ω i`. Define `IsParetoOptimal u ω x`: `x` is an allocation and no
-allocation `y` has `u i (x i) ≤ u i (y i)` for every `i` with strict inequality for some `i`
+Prices are normalized to Tau Ceti's simplex `TauCeti.simplex (Fin ℓ)`
+(`TauCeti/Analysis/Convex/StdSimplex/ProbabilitySimplex.lean`). Define `IsAllocation ω x`: every
+`x i` is nonnegative and `∑ i, x i = ∑ i, ω i`. Define `IsParetoOptimal u ω x`: `x` is an allocation
+and no allocation `y` has `u i (x i) ≤ u i (y i)` for every `i` with strict inequality for some `i`
 (Border, *Arrow–Debreu–McKenzie*, §5, p. 2, and §6, p. 3, with no producer).
 
 **Checks.**
@@ -117,8 +131,8 @@ allocation `y` has `u i (x i) ≤ u i (y i)` for every `i` with strict inequalit
   `ω = (2, 0)`, the only allocation is `ω`, which is Pareto optimal with utility `−1`, while the
   bundle `(1, 0) ≤ ω` would be better if goods could be thrown away.
 
-*Needs:* RegretMinimizationAndEquilibria, Layer 1, 1.1 (`simplex`); Mathlib `dotProduct`,
-`Convexity.StdSimplex.range_toFun_comp_weights`. (Proved here.)
+*Needs:* Tau Ceti `TauCeti.simplex`, `TauCeti.mem_simplex_iff`; Mathlib `dotProduct`. (Proved
+here.)
 
 ### 1.3 Walrasian, free-disposal and quasi-equilibria
 
@@ -129,14 +143,15 @@ Define, for utilities `u`, endowments `ω`, prices `p` and bundles `x`:
   `{0}`);
 - `IsFreeDisposalEquilibrium u ω p x`: every `x i` is demanded as above and
   `∑ i, x i ≤ ∑ i, ω i` (Border, *Arrow–Debreu–McKenzie*, §10, with the production set `−ℝ^ℓ₊`,
-  for nonnegative prices);
+  for nonnegative prices and locally nonsatiated utilities, where the surplus has value zero by
+  budget exhaustion);
 - `IsQuasiEquilibrium u ω p x`: `p ≠ 0`, `x` is an allocation, and for every `i` the bundle `x i`
   lies in `budgetSet p (p ⬝ᵥ ω i)` and every `y ≥ 0` with `u i (x i) ≤ u i y` has
-  `p ⬝ᵥ x i ≤ p ⬝ᵥ y`, that is, `x i` lies in ConsumerTheoryDuality's Hicksian demand
-  `hicksianDemand (u i) p (u i (x i))` (its 1.3; Border, *Arrow–Debreu–McKenzie*, §10.1, p. 5,
-  where preference maximization
-  is replaced by expenditure minimization; here the budget condition is kept, as in the
-  conclusion of Border, *Core*, Theorem 5, p. 3).
+  `p ⬝ᵥ x i ≤ p ⬝ᵥ y`, that is, `x i` lies in Tau Ceti's Hicksian demand
+  `TauCeti.ConsumerTheoryDuality.hicksianDemand (u i) p (u i (x i))` (Border,
+  *Arrow–Debreu–McKenzie*, §10.1, p. 5, where preference maximization is replaced by expenditure
+  minimization; here the budget condition is kept, as in the conclusion of Border, *Core*, Theorem
+  5, p. 3).
 
 In a quasi-equilibrium every bundle costs exactly its income: the budget inequalities
 `p ⬝ᵥ x i ≤ p ⬝ᵥ ω i` add up to an equality, so each is one. The condition `p ≠ 0` is part of the
@@ -153,7 +168,8 @@ definition, since `p = 0` satisfies the rest for every allocation.
   `p = (1, 0)` the demand is `{(1, 0)}`, so `(p, (1, 0))` is a free-disposal equilibrium and not a
   Walrasian one; with the price `(1, −1)` outside the simplex, `(1, 1)` is demanded and clears.
 
-*Needs:* 1.1, 1.2; ConsumerTheoryDuality 1.1, 1.2. (Proved here.)
+*Needs:* 1.1, 1.2; Tau Ceti `TauCeti.ConsumerTheoryDuality.budgetSet`,
+`TauCeti.ConsumerTheoryDuality.marshallianDemand`. (Proved here.)
 
 ### Examples
 
@@ -167,33 +183,37 @@ clear.
 
 ### Dependencies
 
-ConsumerTheoryDuality 1.1 and 1.2 (definitions); RegretMinimizationAndEquilibria 1.1 (`simplex`);
-Mathlib. No other layer.
+Tau Ceti's consumer theory and simplex; Mathlib. No other layer and no other roadmap.
 
 ## Layer 2: the Gale–Nikaido–Debreu lemma
 
 ### 2.1 Free-disposal equilibrium prices of an excess-demand correspondence
 
-Prove `gale_nikaido_debreu`: let `ℓ ≥ 1` and `ζ : (Fin ℓ → ℝ) → Set (Fin ℓ → ℝ)` be upper
+The Gale–Nikaido–Debreu lemma `gale_nikaido_debreu` is a consequence of Tau Ceti and not a target;
+it is proved in `Suggested.lean`. Let `ℓ ≥ 1` and `ζ : (Fin ℓ → ℝ) → Set (Fin ℓ → ℝ)` be upper
 hemicontinuous on the price simplex `Δ` (Mathlib's `UpperHemicontinuousOn ζ Δ`, relative to `Δ`),
 with nonempty, convex and compact values at every `p ∈ Δ`, and let Walras' law hold in the weak
 form: `p ⬝ᵥ z ≤ 0` for every `p ∈ Δ` and `z ∈ ζ p`. Then some `p ∈ Δ` and `z ∈ ζ p` have `z ≤ 0`
 (Border, *Walrasian*, Gale–Debreu–Nikaidô Lemma, p. 11, stated there and referred to Border's
 book; the single-valued case with its proof is Border, *Fixed point theory*, 5.3 and 5.4, p. 11;
-the proof from Kakutani's theorem is proved here).
+the proof from Kakutani's theorem is given here).
 
-Route. The image `ζ(Δ)` is compact, as the image of a compact set under an upper hemicontinuous
-correspondence with compact values (Border, *Correspondences*, Proposition 35, p. 13; the proof
-there is a covering argument that works relative to `Δ`), so it lies in a closed box `Z`. On
-`K = Δ ×ˢ Z` in `(Fin ℓ → ℝ) × (Fin ℓ → ℝ)` let `φ (p, z)` be the product of the set of
-`q ∈ Δ` maximizing `q ⬝ᵥ z` over `Δ` and the set `ζ p`. Its values are nonempty and convex and lie
-in `K`. Its graph over `K` is closed: the first factor because `(q, z) ↦ q ⬝ᵥ z` is continuous and
-`Δ` is compact, the second because an upper hemicontinuous correspondence with closed values into
-the regular space `Fin ℓ → ℝ` has a closed graph over the closed set `Δ` (Mathlib's
-`upperHemicontinuousWithinAt_iff_forall_isOpen`, separating a limit point from a closed value by
-disjoint open sets; equivalently KakutaniFixedPointAndContinuousGames 1.1 on the subspaces `Δ`
-and `Z`). Kakutani's theorem gives `(p, z) ∈ φ (p, z)`: `z ∈ ζ p`, and every `q ∈ Δ` has
-`q ⬝ᵥ z ≤ p ⬝ᵥ z ≤ 0`. Taking for `q` the unit vectors gives `z ≤ 0`.
+Route, the proof in `Suggested.lean`. The simplex `Δ` is nonempty, compact and convex
+(`TauCeti.simplex_nonempty`, `TauCeti.isCompact_simplex`, `TauCeti.convex_simplex`). The image
+`ζ(Δ)` is compact (Tau Ceti's `IsCompact.biUnion_of_upperHemicontinuousOn`, which takes upper
+hemicontinuity relative to the compact set), so it lies in a closed ball `Z` about `0`, compact by
+`isCompact_closedBall`. On `K = Δ ×ˢ Z` in `(Fin ℓ → ℝ) × (Fin ℓ → ℝ)` let `φ (p, z)` be the
+product of the set of `q ∈ Δ` maximizing `q ⬝ᵥ z` over `Δ`, nonempty by `IsCompact.exists_isMaxOn`,
+and the set `ζ p`. Its values are nonempty and convex and lie in `K`. Its graph over `K` is closed:
+the first factor because `(q, z) ↦ q ⬝ᵥ z` is continuous and `Δ` is closed; for the second, the
+graph of `ζ` over `Δ` is closed. Indeed, let `(p, z)` lie in the closure of that graph. Then
+`p ∈ Δ`, and for every `ε > 0` the values `ζ p'` at points `p' ∈ Δ` arbitrarily close to `p` meet
+the closed ball of radius `ε / 2` about `z`, so upper hemicontinuity relative to `Δ` makes `ζ p`
+meet it (Mathlib's `UpperHemicontinuousOn.frequently`); as `ζ p` is closed, `z ∈ ζ p`. Kakutani's
+theorem (Tau Ceti's `TauCeti.kakutani_fixedPoint`, for a nonempty compact convex set in any real
+normed space and a correspondence with nonempty convex values in it and closed graph over it) gives
+`(p, z) ∈ φ (p, z)`: `z ∈ ζ p`, and every `q ∈ Δ` has `q ⬝ᵥ z ≤ p ⬝ᵥ z ≤ 0`. Taking for `q` the unit
+vectors (`TauCeti.single_mem_simplex`) gives `z ≤ 0`.
 
 **Checks.**
 - `ℓ ≥ 1` is needed: for `ℓ = 0` the simplex is empty, every hypothesis holds and the conclusion
@@ -207,9 +227,10 @@ and `Z`). Kakutani's theorem gives `(p, z) ∈ φ (p, z)`: `z ∈ ζ p`, and eve
 - Upper hemicontinuity is needed: with the value at `t = 1/2` reduced to `{(1/2, −1/2)}` the
   values are convex, and there is still no `z ≤ 0`.
 
-*Needs:* 1.2 (`simplex`); KakutaniFixedPointAndContinuousGames 3.1 (`kakutani_fixedPoint`); Mathlib
-`UpperHemicontinuousOn`, `upperHemicontinuousWithinAt_iff_forall_isOpen`,
-`Metric.isCompact_of_isClosed_isBounded`, `IsCompact.exists_isMaxOn`, `Convex`.
+*Needs:* Tau Ceti `TauCeti.simplex`, `TauCeti.simplex_nonempty`, `TauCeti.isCompact_simplex`,
+`TauCeti.convex_simplex`, `TauCeti.single_mem_simplex`, `TauCeti.kakutani_fixedPoint`,
+`IsCompact.biUnion_of_upperHemicontinuousOn`; Mathlib `UpperHemicontinuousOn`,
+`UpperHemicontinuousOn.frequently`, `isCompact_closedBall`, `IsCompact.exists_isMaxOn`, `Convex`.
 
 ### Examples
 
@@ -218,7 +239,7 @@ law at `p = 1`.
 
 ### Dependencies
 
-Layer 1 (the simplex of 1.2 only); KakutaniFixedPointAndContinuousGames 3.1; Mathlib.
+2.1 uses Tau Ceti and Mathlib only; no section of Layer 1 and no other roadmap.
 
 ## Layer 3: existence of equilibrium
 
@@ -275,23 +296,26 @@ Route, by truncation, since demand may be empty or unbounded at prices with a ze
 - With no consumer and `ℓ = 0` every hypothesis holds and the simplex is empty, so the conclusion
   fails; `[Nonempty ι]` excludes this, and with a consumer local nonsatiation forces `ℓ ≥ 1`.
 
-*Needs:* 1.1–1.3, 2.1; ConsumerTheoryDuality 1.1, 1.2; KakutaniFixedPointAndContinuousGames 2.2
-(`berge_maximum_theorem`); Mathlib `UpperHemicontinuousAt.of_sequences` (step 1),
-`UpperHemicontinuousAt.upperHemicontinuousWithinAt`,
-`lowerHemicontinuousAt_iff`, `QuasiconcaveOn`, `QuasiconcaveOn.convex_gt`,
-`Convex.openSegment_closure_interior_subset_interior`, `IsCompact.add`, `Convex.add`,
-`Metric.isCompact_of_isClosed_isBounded`.
+*Needs:* 1.1–1.3, 2.1; KakutaniFixedPointAndContinuousGames 2.2; Tau Ceti
+`TauCeti.ConsumerTheoryDuality.budgetSet`, `TauCeti.ConsumerTheoryDuality.LocallyNonsatiated`,
+`TauCeti.ConsumerTheoryDuality.marshallianDemand`; Mathlib `UpperHemicontinuousAt.of_sequences`
+(step 1), `UpperHemicontinuousAt.upperHemicontinuousWithinAt`, `lowerHemicontinuousAt_iff`,
+`QuasiconcaveOn`, `QuasiconcaveOn.convex_gt`, `Convex.openSegment_closure_interior_subset_interior`,
+`IsCompact.add`, `Convex.add`, `Metric.isCompact_of_isClosed_isBounded`.
 
 ### 3.2 Walrasian equilibrium
 
-Prove `exists_isWalrasianEquilibrium`: under the hypotheses of 3.1 and monotonicity of every `u i`
-on the orthant, some `p ∈ simplex (Fin ℓ)` and some `x` form a Walrasian equilibrium with exact
-market clearing (Border, *Walrasian*, Theorem 1, p. 1, and Step 5, p. 11, for the passage from
-a surplus to an equilibrium of his model with production, where the disposal technology
-absorbs it; for the exchange economy the surplus is given to a consumer instead, proved here).
+The existence of a Walrasian equilibrium, `exists_isWalrasianEquilibrium`, follows from 3.1 in a few
+lines and is not a separate target; it is proved in `Suggested.lean` from it. Under the hypotheses
+of 3.1 and monotonicity of every `u i` on the orthant, some `p ∈ simplex (Fin ℓ)` and some `x` form
+a Walrasian equilibrium with exact market clearing (Border, *Walrasian*, Theorem 1, p. 1, and Step
+5, p. 11, for the passage from a surplus to an equilibrium of his model with production, where the
+disposal technology absorbs it; for the exchange economy the surplus is given to a consumer instead,
+proved here).
 
-Route. Take the free-disposal equilibrium `(p, x)` of 3.1 and the surplus
-`s = ∑ i, ω i − ∑ i, x i ≥ 0`. By budget exhaustion (ConsumerTheoryDuality 1.2) each `x i` costs
+Route, the proof in `Suggested.lean`. Take the free-disposal equilibrium `(p, x)` of 3.1 and the
+surplus `s = ∑ i, ω i − ∑ i, x i ≥ 0`. By budget exhaustion
+(`TauCeti.ConsumerTheoryDuality.dotProduct_eq_of_mem_marshallianDemand`) each `x i` costs
 `p ⬝ᵥ ω i`, so `p ⬝ᵥ s = 0`, and as `p ≥ 0` and `s ≥ 0` every good in surplus has price zero. Give
 `s` to one consumer `i₀`: `x i₀ + s` costs `p ⬝ᵥ x i₀`, and by monotonicity it is at least as good
 as `x i₀`, so it is demanded, and the markets now clear exactly.
@@ -307,8 +331,8 @@ as `x i₀`, so it is demanded, and the markets now clear exactly.
 - For `ℓ = 1` the simplex is `{1}` and the equilibrium is `x = ω`: each consumer's demand at
   `p = 1` is `{ω i}`, contained in it by budget exhaustion and containing `ω i` by monotonicity.
 
-*Needs:* 3.1; ConsumerTheoryDuality 1.2 (`dotProduct_eq_of_mem_marshallianDemand`); Mathlib
-`MonotoneOn`.
+*Needs:* 3.1; Tau Ceti `TauCeti.ConsumerTheoryDuality.dotProduct_eq_of_mem_marshallianDemand`;
+Mathlib `MonotoneOn`, `Finset.sum_pi_single'`.
 
 ### Examples
 
@@ -318,19 +342,21 @@ with the single zero `t = 7/17`.
 
 ### Dependencies
 
-3.1 uses Layers 1 and 2, ConsumerTheoryDuality 1.1 and 1.2, KakutaniFixedPointAndContinuousGames
-2.2 and Mathlib; 3.2 uses 3.1 and ConsumerTheoryDuality 1.2.
+3.1 uses §§1.1–1.3, 2.1, KakutaniFixedPointAndContinuousGames 2.2, Tau Ceti and Mathlib; 3.2
+uses 3.1, Tau Ceti and Mathlib.
 
 ## Layer 4: the welfare theorems
 
 ### 4.1 The first welfare theorem
 
-Prove `isParetoOptimal_of_isWalrasianEquilibrium`: if every `u i` is locally nonsatiated, the
+The first welfare theorem `isParetoOptimal_of_isWalrasianEquilibrium` is a consequence of Tau
+Ceti and not a target: `Suggested.lean` proves it. If every `u i` is locally nonsatiated, the
 allocation of a Walrasian equilibrium `(p, x)` is Pareto optimal; no sign condition on `p` and no
 continuity is needed (Border, *First Welfare*, First Welfare Theorem, p. 1, and Lemma 1, p. 3).
 
-Route. A demanded `x i` makes every `y ≥ 0` with `u i (x i) ≤ u i y` cost at least the income,
-since otherwise local nonsatiation gives a better affordable bundle near `y`; and every `y` with
+Route, the proof in `Suggested.lean`. A demanded `x i` makes every `y ≥ 0` with `u i (x i) ≤ u i y`
+cost at least the income, since otherwise local nonsatiation gives a better affordable bundle
+(`TauCeti.ConsumerTheoryDuality.LocallyNonsatiated.exists_mem_budgetSet_lt`); and every `y` with
 `u i (x i) < u i y` costs more than the income. Summed over a Pareto improvement `y`, this gives
 `p ⬝ᵥ ∑ y > p ⬝ᵥ ∑ ω`, against `∑ y = ∑ ω`.
 
@@ -341,19 +367,22 @@ since otherwise local nonsatiation gives a better affordable bundle near `y`; an
   from `2` to `4` and leaves `u₁` at `0`.
 - With no consumer the empty allocation is Pareto optimal, as the statement requires.
 
-*Needs:* 1.1–1.3; ConsumerTheoryDuality 1.1, 1.2.
+*Needs:* 1.1–1.3; Tau Ceti
+`TauCeti.ConsumerTheoryDuality.LocallyNonsatiated.exists_mem_budgetSet_lt`; Mathlib
+`Finset.sum_lt_sum`, `dotProduct_sum`.
 
 ### 4.2 The cheaper-point lemma
 
-Prove `isWalrasianEquilibrium_of_isQuasiEquilibrium`: if every `u i` is continuous on the
-orthant, `(p, x)` is a quasi-equilibrium, and every consumer has a bundle `y ≥ 0` with
-`p ⬝ᵥ y < p ⬝ᵥ ω i`, then `(p, x)` is a Walrasian equilibrium (Border, *Second Welfare*, the
-statement of the theorem, p. 1, where the role of the cheaper point is stated without proof;
-proved here).
+The cheaper-point lemma `isWalrasianEquilibrium_of_isQuasiEquilibrium` follows from the definitions
+and is not a target; it is proved in `Suggested.lean`. If every `u i` is continuous on the orthant,
+`(p, x)` is a quasi-equilibrium, and every consumer has a bundle `y ≥ 0` with `p ⬝ᵥ y < p ⬝ᵥ ω i`,
+then `(p, x)` is a Walrasian equilibrium (Border, *Second Welfare*, the statement of the theorem, p.
+1, where the role of the cheaper point is stated without proof; proved here).
 
-Route. Each `x i` costs exactly `p ⬝ᵥ ω i` (1.3). If an affordable `y` had `u i y > u i (x i)`,
-the points of the segment from `y` towards the cheaper bundle would be strictly cheaper than
-`x i` and, near `y`, still better, by continuity: against expenditure minimization.
+Route, the proof in `Suggested.lean`. Each `x i` costs exactly `p ⬝ᵥ ω i` (1.3). If an affordable
+`y` had `u i y > u i (x i)`, the points of the segment from `y` towards the cheaper bundle would be
+strictly cheaper than `x i` and, near `y`, still better, by continuity: against expenditure
+minimization.
 
 **Checks.**
 - The cheaper point is needed: in the first Check of 1.3 consumer 1 has income `0` at `p = (0, 1)`
@@ -361,7 +390,7 @@ the points of the segment from `y` towards the cheaper bundle would be strictly 
 - If `p ≥ 0`, `p ≠ 0` and `ω i` has positive coordinates, `0` is a cheaper point; this is how
   5.4 uses the lemma.
 
-*Needs:* 1.1–1.3; Mathlib `ContinuousOn`.
+*Needs:* 1.1–1.3; Mathlib `ContinuousOn`, `Finset.sum_eq_sum_iff_of_le`.
 
 ### 4.3 The second welfare theorem
 
@@ -405,8 +434,8 @@ Pareto optimal by 4.1; by 4.3 and 4.2, with the endowments moved to it, the pric
 
 ### Dependencies
 
-4.1 and 4.2 use Layer 1 and ConsumerTheoryDuality 1.1 and 1.2; 4.3 uses Layer 1 and Mathlib's
-separation theorem. No layer above.
+4.1 and 4.2 use Layer 1, Tau Ceti and Mathlib; 4.3 uses Layer 1 and Mathlib's separation
+theorem. No layer above.
 
 ## Layer 5: the core and replica economies
 
@@ -423,8 +452,8 @@ utilities `replica u n` and the endowments `replica ω n` (Border, *Core*, Defin
 **Checks.**
 - The core consists of individually rational allocations: the coalition `{i}` blocks `x` when
   `u i (x i) < u i (ω i)`.
-- The core of an economy with one consumer is `{ω}`; with no consumer it contains the empty
-  allocation.
+- The core of an economy with one consumer and a nonnegative endowment `ω` is `{ω}`; with no
+  consumer it contains the empty allocation.
 - In the Cobb–Douglas box (`√(x₁ x₂)` for both, `ω₁ = (3, 1)`, `ω₂ = (1, 3)`), the core
   allocations on the diagonal are `(t, t)`, `(4 − t, 4 − t)` with `√3 ≤ t ≤ 4 − √3`, the
   individually rational part of the contract curve.
@@ -433,13 +462,14 @@ utilities `replica u n` and the endowments `replica ω n` (Border, *Core*, Defin
 
 ### 5.2 Walrasian allocations are in the core
 
-Prove `isInCore_of_isWalrasianEquilibrium`: the allocation of a Walrasian equilibrium `(p, x)`,
-at any price vector, is in the core, with no hypothesis on the utilities (Border, *Core*,
-Theorem 2, p. 1, proof p. 2, which assumes local nonsatiation; with blocking by strict gains the
-route below does not use it).
+That Walrasian allocations are in the core, `isInCore_of_isWalrasianEquilibrium`, follows from the
+definitions and is not a target; it is proved in `Suggested.lean`. The allocation of a Walrasian
+equilibrium `(p, x)`, at any price vector, is in the core, with no hypothesis on the utilities
+(Border, *Core*, Theorem 2, p. 1, proof p. 2, which assumes local nonsatiation; with blocking by
+strict gains the route below does not use it).
 
-Route. A blocking member strictly prefers `y a` to the demanded `x a`, so `y a` is not affordable:
-`p ⬝ᵥ y a > p ⬝ᵥ ω a`. Summing over the coalition contradicts
+Route, the proof in `Suggested.lean`. A blocking member strictly prefers `y a` to the demanded
+`x a`, so `y a` is not affordable: `p ⬝ᵥ y a > p ⬝ᵥ ω a`. Summing over the coalition contradicts
 `∑ a ∈ S, y a = ∑ a ∈ S, ω a`.
 
 **Checks.**
@@ -449,7 +479,7 @@ Route. A blocking member strictly prefers `y a` to the demanded `x a`, so `y a` 
 - In the Cobb–Douglas box of 5.1 the Walrasian allocation `t = 2` (at `p = (1/2, 1/2)`) lies in
   the interval `[√3, 4 − √3]`.
 
-*Needs:* 1.1–1.3, 5.1; ConsumerTheoryDuality 1.1, 1.2.
+*Needs:* 1.1–1.3, 5.1; Mathlib `Finset.sum_lt_sum_of_nonempty`, `dotProduct_sum`.
 
 ### 5.3 Equal treatment
 
@@ -560,41 +590,54 @@ theorem itself does not apply there, since `√(x₁ x₂)` is not strictly mono
 
 ### Dependencies
 
-5.1 uses Layer 1; 5.2 uses 5.1, Layer 1 and ConsumerTheoryDuality 1.1 and 1.2; 5.3 uses 5.1 and
-Layer 1; 5.4 uses 4.2, 5.1, 5.2 and Mathlib's separation theorem.
+5.1 uses Layer 1; 5.2 uses 5.1, Layer 1 and Mathlib; 5.3 uses 5.1 and Layer 1; 5.4 uses 4.2, 5.1,
+5.2 and Mathlib's separation theorem.
 
 ## Scope and ownership
 
-This roadmap owns the targets stated above: allocations, Pareto optimality and the three
-equilibrium notions of an exchange economy; the Gale–Nikaido–Debreu lemma; the existence of
-free-disposal and Walrasian equilibria; the first welfare theorem, the cheaper-point lemma and
-the second welfare theorem; the core of an exchange economy, replica economies, the inclusion of
-Walrasian allocations in the core, equal treatment and the Debreu–Scarf theorem.
+This roadmap owns the definitions of Layers 1 and 5 (allocations, Pareto optimality, the three
+equilibrium notions of an exchange economy, the core of an exchange economy and replica economies)
+and four targets: the existence of a free-disposal equilibrium (3.1), the second welfare theorem
+(4.3), equal treatment (5.3) and the Debreu–Scarf theorem (5.4). The Gale–Nikaido–Debreu lemma
+(2.1) follows from Tau Ceti's `TauCeti.kakutani_fixedPoint` and
+`IsCompact.biUnion_of_upperHemicontinuousOn`; the existence of a Walrasian equilibrium (3.2) follows
+from 3.1; the first welfare theorem (4.1) follows from Tau Ceti's consumer theory; and the
+cheaper-point lemma (4.2) and the inclusion of Walrasian allocations in the core (5.2) follow from
+the definitions. None of these five is a target, and `Suggested.lean` proves all of them.
 
-Already in the libraries and therefore not targets: Mathlib's upper and lower hemicontinuity of
-set-valued maps (`UpperHemicontinuousOn` and its open-set characterization), quasiconcave
-functions with their convex strict superlevel sets (`QuasiconcaveOn.convex_gt`), the open
-segment lemma `Convex.openSegment_closure_interior_subset_interior`, and the separation of a point
-from a convex set with nonempty interior (`geometric_hahn_banach_of_nonempty_interior_point`).
+Already in the libraries and therefore not targets. Tau Ceti's consumer theory gives the budget set
+`TauCeti.ConsumerTheoryDuality.budgetSet` and local nonsatiation
+`TauCeti.ConsumerTheoryDuality.LocallyNonsatiated` (`TauCeti/ConsumerTheoryDuality/Budget.lean`),
+the Marshallian demand `TauCeti.ConsumerTheoryDuality.marshallianDemand` and budget exhaustion
+`TauCeti.ConsumerTheoryDuality.dotProduct_eq_of_mem_marshallianDemand`
+(`TauCeti/ConsumerTheoryDuality/Marshallian.lean`), and the Hicksian demand
+`TauCeti.ConsumerTheoryDuality.hicksianDemand` (`TauCeti/ConsumerTheoryDuality/Expenditure.lean`),
+which is the expenditure-minimization clause of a quasi-equilibrium; a consumer is a utility
+function, in the vocabulary of that library. Tau Ceti also gives the probability simplex
+`TauCeti.simplex` (`TauCeti/Analysis/Convex/StdSimplex/ProbabilitySimplex.lean`), Kakutani's
+fixed-point theorem `TauCeti.kakutani_fixedPoint`
+(`TauCeti/Analysis/Convex/KakutaniFixedPoint.lean`), the closed graph theorem for correspondences
+`TauCeti.isClosed_graph_iff_upperHemicontinuous`
+(`TauCeti/Topology/Semicontinuity/ClosedGraph.lean`) and the compactness of the image of a compact
+set under an upper hemicontinuous correspondence with compact values,
+`IsCompact.biUnion_of_upperHemicontinuousOn`
+(`TauCeti/Topology/Semicontinuity/Hemicontinuity.lean`). Mathlib gives upper and lower
+hemicontinuity of set-valued maps (`UpperHemicontinuousOn` and its open-set characterization),
+quasiconcave functions with their convex strict superlevel sets (`QuasiconcaveOn.convex_gt`), the
+open segment lemma `Convex.openSegment_closure_interior_subset_interior`, and the separation of a
+point from a convex set with nonempty interior (`geometric_hahn_banach_of_nonempty_interior_point`).
 
 Neighbouring roadmaps:
 
-- ConsumerTheoryDuality owns budget sets, local nonsatiation on the orthant, the Marshallian
-  demand and budget exhaustion (its 1.1 and 1.2); they are cited above and their definitions are
-  copied verbatim. A consumer is a utility function, in the vocabulary of that roadmap. Its
-  Hicksian demand (its 1.3) is the expenditure-minimization clause of a quasi-equilibrium.
-- RegretMinimizationAndEquilibria defines the probability simplex `simplex` (its Conventions and
-  Layer 1, 1.1), copied verbatim here for the normalized prices.
 - UtilityRepresentationTheorems owns preference relations and their utility representations. Its
   2.3, Debreu's theorem, gives a continuous utility for a continuous total preorder on a
   second-countable space such as the orthant, so the statements here apply to continuous
   preferences through it; nothing of it is used, and this roadmap does not depend on that one.
-- KakutaniFixedPointAndContinuousGames supplies Kakutani's theorem (its 3.1), used in 2.1, and
-  Berge's maximum theorem (its 2.2), used in 3.1; its closed graph theorem (its 1.1) is an
-  alternative step in 2.1. It lists Walrasian equilibrium and general equilibrium theory as
-  outside its scope.
-- CooperativeGames defines the core of a transferable-utility game (its 2.1) as the payoff vectors
-  that no coalition's worth exceeds. The core here is a set of allocations of goods, blocked when a
+- KakutaniFixedPointAndContinuousGames supplies Berge's maximum theorem (its 2.2), used in 3.1.
+  It lists Walrasian equilibrium and general equilibrium theory as outside its scope.
+- CooperativeGames defines the core of a transferable-utility game (its 2.1; Tau Ceti's
+  `TauCeti.core`, `TauCeti/GameTheory/Cooperative/Core.lean`) as the payoff vectors that no
+  coalition's worth exceeds. The core here is a set of allocations of goods, blocked when a
   coalition can make every member strictly better with its own endowments: the core of a game
   without transferable utility, which that roadmap leaves out. Nothing of it is used.
 
@@ -611,12 +654,13 @@ utility; markets with indivisible goods; and every procedure for computing an eq
 - `Mathlib/Data/Matrix/Mul.lean`: `dotProduct` (notation `⬝ᵥ`).
 - `Mathlib/Topology/Semicontinuity/Defs.lean`: `UpperHemicontinuousOn f s` (for `x ∈ s`, every
   neighbourhood of `f x` is a neighbourhood of `f x'` for `x'` near `x` in `s`),
+  `UpperHemicontinuousOn.frequently` (for `f` upper hemicontinuous on `s`, `x ∈ s` and `t` closed,
+  if `f x'` meets `t` for `x'` arbitrarily close to `x` in `s`, then `f x` meets `t`), used in 2.1;
   `UpperHemicontinuousAt`, `UpperHemicontinuousAt.upperHemicontinuousWithinAt`,
   `LowerHemicontinuousAt`, `lowerHemicontinuousAt_iff` (every open set meeting `f x` meets `f x'`
   for `x'` near `x`).
-- `Mathlib/Topology/Semicontinuity/Hemicontinuity.lean`:
-  `upperHemicontinuousWithinAt_iff_forall_isOpen` (for every open `u ⊇ f x`, `f x' ⊆ u` for `x'`
-  near `x` within `s`).
+- `Mathlib/Topology/MetricSpace/ProperSpace.lean`: `isCompact_closedBall` (closed balls of a
+  proper space, such as `Fin ℓ → ℝ`, are compact), used in 2.1.
 - `Mathlib/Analysis/Convex/Quasiconvex.lean`: `QuasiconcaveOn 𝕜 s f` (every superlevel set
   `{x ∈ s | r ≤ f x}` is convex); `QuasiconcaveOn.convex_gt` (every strict superlevel set is
   convex).
@@ -636,40 +680,44 @@ utility; markets with indivisible goods; and every procedure for computing an eq
   `Mathlib/Topology/Defs/Filter.lean`: `ContinuousOn`.
   `Mathlib/Topology/Algebra/Order/Archimedean.lean`: `Rat.denseRange_cast` (the rationals are dense
   in `ℝ`), used for the rational weights of 5.4.
+- `Mathlib/Algebra/Order/BigOperators/Group/Finset.lean`: `Finset.sum_lt_sum`,
+  `Finset.sum_lt_sum_of_nonempty` and `Finset.sum_eq_sum_iff_of_le`, used in 4.1, 4.2 and 5.2;
+  `Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean`: `Finset.sum_pi_single'`, used in 3.2;
+  `Mathlib/Data/Matrix/Mul.lean`: `dotProduct_sum`.
 
 ### From Tau Ceti
 
-Nothing of Tau Ceti is used directly; KakutaniFixedPointAndContinuousGames builds Kakutani's
-theorem on Tau Ceti's Brouwer fixed-point theorem.
-
-### From TauCetiRoadmap.RegretMinimizationAndEquilibria
-
-- Conventions and Layer 1, 1.1:
-  `simplex ι = Set.range (fun p : Convexity.StdSimplex ℝ ι ↦ ⇑p.weights)`, copied verbatim
-  and used as `simplex (Fin ℓ)`. Mathlib's `Convexity.StdSimplex.range_toFun_comp_weights`
-  (`Mathlib/Geometry/Convex/ConvexSpace/Defs.lean`) identifies it with the nonnegative vectors
-  of sum `1`.
-
-### From TauCetiRoadmap.ConsumerTheoryDuality
-
-- 1.1: `budgetSet p m = {x | 0 ≤ x ∧ p ⬝ᵥ x ≤ m}` and `LocallyNonsatiated u` (for every `x ≥ 0`
-  and `ε > 0` some `z ≥ 0` with `dist z x < ε` has `u x < u z`), copied verbatim.
-- 1.2: `marshallianDemand u p m`, the maximizers of `u` on `budgetSet p m`, copied verbatim; and
-  `dotProduct_eq_of_mem_marshallianDemand` (for locally nonsatiated `u`, every demanded `x` has
-  `p ⬝ᵥ x = m`, with no hypothesis on `p`), used in 3.2 and in the routes of 4.1 and 5.2.
+- `TauCeti/ConsumerTheoryDuality/Budget.lean`: `TauCeti.ConsumerTheoryDuality.budgetSet`
+  (`budgetSet p m = {x | 0 ≤ x ∧ p ⬝ᵥ x ≤ m}`), `TauCeti.ConsumerTheoryDuality.LocallyNonsatiated`
+  (for every `x ≥ 0` and `ε > 0` some `z ≥ 0` with `dist z x < ε` has `u x < u z`) and
+  `TauCeti.ConsumerTheoryDuality.LocallyNonsatiated.exists_mem_budgetSet_lt` (under local
+  nonsatiation a bundle `x ≥ 0` with `p ⬝ᵥ x < m` is beaten by a point of `budgetSet p m`, for any
+  `p`), used in 4.1.
+- `TauCeti/ConsumerTheoryDuality/Marshallian.lean`:
+  `TauCeti.ConsumerTheoryDuality.marshallianDemand` (the points of `budgetSet p m` at which `u`
+  attains its maximum on it) and
+  `TauCeti.ConsumerTheoryDuality.dotProduct_eq_of_mem_marshallianDemand` (for locally nonsatiated
+  `u`, every demanded `x` has `p ⬝ᵥ x = m`, with no hypothesis on `p`), used in 3.2.
+- `TauCeti/Analysis/Convex/StdSimplex/ProbabilitySimplex.lean`: `TauCeti.simplex`
+  (`TauCeti.simplex ι` is the set of weight vectors of `Convexity.StdSimplex ℝ ι`),
+  `TauCeti.mem_simplex_iff` (over a finite type, the nonnegative vectors of sum `1`), and, used in
+  2.1, `TauCeti.simplex_nonempty` (nonempty over a nonempty type), `TauCeti.isCompact_simplex`
+  (compact over a finite type), `TauCeti.convex_simplex` and `TauCeti.single_mem_simplex` (the unit
+  vector `Pi.single i 1` lies in it).
+- `TauCeti/Analysis/Convex/KakutaniFixedPoint.lean`: `TauCeti.kakutani_fixedPoint` (for `K`
+  nonempty, compact and convex in a real normed space and `φ : E → Set E` with nonempty convex
+  values in `K` at points of `K` and closed graph `{p | p.1 ∈ K ∧ p.2 ∈ φ p.1}`, some `x ∈ K` has
+  `x ∈ φ x`), used in 2.1 on `(Fin ℓ → ℝ) × (Fin ℓ → ℝ)`.
+- `TauCeti/Topology/Semicontinuity/Hemicontinuity.lean`:
+  `IsCompact.biUnion_of_upperHemicontinuousOn` (if `f` is upper hemicontinuous on a compact set
+  `K` with compact values at the points of `K`, then `⋃ x ∈ K, f x` is compact), used in 2.1.
 
 ### From TauCetiRoadmap.KakutaniFixedPointAndContinuousGames
 
-- 3.1: `kakutani_fixedPoint` (for `K` nonempty, compact and convex in a finite-dimensional real
-  normed space and `φ : E → Set E` with nonempty convex values in `K` at points of `K` and closed
-  graph `{p | p.1 ∈ K ∧ p.2 ∈ φ p.1}`, some `x ∈ K` has `x ∈ φ x`), used in 2.1 on
-  `(Fin ℓ → ℝ) × (Fin ℓ → ℝ)`.
 - 2.2: `berge_maximum_theorem` (for `φ` with nonempty compact values everywhere, `f` continuous on
   the graph of `φ`, and `φ` upper and lower hemicontinuous at `x₀`: the argmax is upper
   hemicontinuous at `x₀` with a nonempty compact value there, and the value is continuous at
   `x₀`), with Mathlib's topological hemicontinuity, used in 3.1 for the truncated budget sets.
-- 1.1: `isClosed_graph_iff_upperHemicontinuous` (into a compact Hausdorff space, closed graph iff
-  upper hemicontinuous with closed values), an alternative step in 2.1.
 
 ## References
 
@@ -683,7 +731,7 @@ theorem on Tau Ceti's Brouwer fixed-point theorem.
   - *Core of a replica economy* (`Core.pdf`, version 2017.03.28);
   - *Introduction to Correspondences* (`Correspondences.pdf`, version 2016.09.11);
   - *Fixed point theory* (`FixPt.pdf`, no version printed).
-- The original papers carry their customary attributions in prose and no locator; they were not
-  consulted: Gale (Math. Scand., 1955), Nikaidô (Metroeconomica, 1956) and Debreu (Proc. Natl. Acad.
-  Sci. USA, 1956) for the lemma of 2.1; Arrow and Debreu (Econometrica, 1954) for existence; Debreu
-  (Rev. Econ. Stud., 1963) and Debreu and Scarf (Int. Econ. Rev., 1963) for 5.4.
+- The original papers carry their customary attributions in prose and no locator, and are cited for
+  attribution only: Gale (Math. Scand., 1955), Nikaidô (Metroeconomica, 1956) and Debreu (Proc.
+  Natl. Acad. Sci. USA, 1956) for the lemma of 2.1; Arrow and Debreu (Econometrica, 1954) for
+  existence; Debreu (Rev. Econ. Stud., 1963) and Debreu and Scarf (Int. Econ. Rev., 1963) for 5.4.
