@@ -178,7 +178,7 @@ immersions use trace B=0 and are treated separately from the average formula.
 
    for every four-linear form over a commutative ring that is skew in its first pair and in its last pair and
    satisfies the first Bianchi identity, the hypotheses of Tau Ceti's six-term
-   identity `LinearMap.six_mul_apply_eq_of_cyclic_eq_zero`, and specialize it
+   identity `LinearMap.six_nsmul_apply_eq_of_cyclic_eq_zero`, and specialize it
    pointwise to `CovariantDerivative.riemannCurvatureTensor` of a
    metric-compatible torsion-free connection. Multilinearity alone gives
    `B_Q(x,w;y,z)=4(r(x,y,z,w)+r(w,y,z,x)+r(x,z,y,w)+r(w,z,y,x))`; the two skew
@@ -3716,7 +3716,7 @@ claim of Lemma 6.9. Compare with actual
 `TauCeti.manifoldMorseIndex` in `Morse/Index.lean`.
 
 The squared-distance exhaustion and genericity theorems are Tau Ceti's and are
-consumed here (supplier contract): `TauCeti.isProperMap_norm_sq_sub_comp` makes
+consumed here (supplier contract): `TauCeti.isProperMap_norm_sq_sub_comp_iff` makes
 h_q proper for every q along a closed embedding;
 `TauCeti.ae_forall_isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp` makes
 every critical point of h_q nondegenerate for almost every q along a C² immersion,
@@ -3750,7 +3750,7 @@ for smooth embeddings, and compactness supplies a uniform radius. These
 Euclidean constructions are independent of R1–R4; the focal/Jacobi/index
 consequences follow from R2–R4.
 
-*Needs:* Tau Ceti `TauCeti.isProperMap_norm_sq_sub_comp`,
+*Needs:* Tau Ceti `TauCeti.isProperMap_norm_sq_sub_comp_iff`,
 `TauCeti.ae_forall_isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp` and
 `TauCeti.ae_isMorse_norm_sq_sub_comp` (properness and genericity of h_q),
 Tau Ceti `TauCeti.fderiv_fderiv_norm_sq_sub_comp_apply`,
@@ -3777,7 +3777,7 @@ t=1/2,1,2 the Hessian values are 1,0,−2 and the index/nullity pairs are
 
 The Euclidean focal calculation uses R5a and the normal-bundle comparison;
 the properness and genericity of the squared distance are Tau Ceti's
-`TauCeti.isProperMap_norm_sq_sub_comp`,
+`TauCeti.isProperMap_norm_sq_sub_comp_iff`,
 `TauCeti.ae_forall_isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp` and
 `TauCeti.ae_isMorse_norm_sq_sub_comp`, its Hessian and Hessian kernel in one
 parametrization are Tau Ceti's squared-distance and shape-operator theorems, and the
@@ -4926,10 +4926,10 @@ For R1's mixed polarization (§1.1 item 4), in
 `TauCeti/LinearAlgebra/Multilinear/SectionalPolarization.lean`, over every
 commutative ring and for a four-linear form T skew in its first pair and in its
 last pair and satisfying the first Bianchi identity:
-`LinearMap.six_mul_apply_eq_of_cyclic_eq_zero`, the six-term identity writing
-6T(x,y,z,w) through the values k(a,b)=T(a,b,b,a); `LinearMap.eq_of_cyclic_eq_zero`,
+`LinearMap.six_nsmul_apply_eq_of_cyclic_eq_zero`, the six-term identity writing
+6T(x,y,z,w) through the values k(a,b)=T(a,b,b,a); `LinearMap.eq_of_apply_self_eq`,
 two such forms with the same k are equal when 6 is not a zero divisor; and
-`LinearMap.eq_of_cyclic_eq_zero_of_linearIndependent`, agreement of k on linearly
+`LinearMap.eq_of_apply_self_eq_of_linearIndependent`, agreement of k on linearly
 independent pairs suffices over a domain with 6≠0. The pointwise four-tensor
 `CovariantDerivative.riemannCurvatureTensor`, Rm(u,v,w,z)=⟨R(u,v)w,z⟩, with its
 two skew symmetries and first Bianchi identity, is in `Curvature/Riemann.lean`.
@@ -5320,10 +5320,11 @@ a finite-dimensional space into a finite-dimensional real inner-product space, f
 almost every a∈V for every Haar measure, every critical point of `x↦|i(x)−a|²` is
 nondegenerate; `TauCeti.ae_isMorse_norm_sq_sub_comp`, for a smooth such i this
 function is `TauCeti.IsMorse` for almost every a; and
-`TauCeti.isProperMap_norm_sq_sub_comp` in
-`TauCeti/Topology/Maps/Proper/Metric.lean`: along a closed embedding of a
-topological space into a proper normed group, `x↦|i(x)−a|²` is a proper map for
-every a. Neither genericity statement needs closedness of i.
+`TauCeti.isProperMap_norm_sq_sub_comp_iff` in
+`TauCeti/Topology/Maps/Proper/Metric.lean`: along a continuous map i of a
+topological space into a proper normed group whose translations are continuous,
+`x↦|i(x)−a|²` is a proper map exactly when i is, hence for every a along a closed
+embedding. Neither genericity statement needs closedness of i.
 
 For the normal exponential of R6, in `TauCeti/Geometry/Manifold/TubularNeighborhood/Riemannian/`,
 for a C^n embedding f:M→N (n≠0) into a smooth boundaryless Hausdorff manifold with a
@@ -5517,7 +5518,7 @@ characteristic zero with a nonempty finite set of variables: `MvPolynomial.lapla
 (Σᵢ∂ᵢ²), `MvPolynomial.normSq` (ΣᵢXᵢ²), `MvPolynomial.harmonicSubmodule` (the
 harmonic homogeneous polynomials H_d), the Fischer decomposition
 `MvPolynomial.harmonicSubmodule_sup_map_mulLeft_normSq` with
-`MvPolynomial.disjoint_ker_laplacian_map_mulLeft_normSq` (P_(e+2)=H_(e+2)⊕r²P_e),
+`MvPolynomial.disjoint_ker_laplacian_range_mulLeft_normSq` (P_(e+2)=H_(e+2)⊕r²P_e),
 its iteration `MvPolynomial.homogeneousSubmodule_eq_iSup_map_mulLeft_normSq_pow`
 (P_d is the sum of the r^(2k)H_(d−2k) for k≤d/2), and the dimension formula
 `MvPolynomial.finrank_harmonicSubmodule_add_finrank`
