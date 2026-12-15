@@ -50,6 +50,11 @@ Proved here:
   `not_hasCantorAntichainOn_burgessExample`: the example is analytic with no Cantor antichain
   (§1.6);
 * `burgess_orbitRel`: Burgess's theorem for orbit relations (§4.1);
+* `isUniversalCBER_shiftRel_freeGroup_nat_prod_int`: the `Bool`-valued shift of the product of the
+  free group on countably many generators with `ℤ` is universal, from the two statements before it
+  (§2.4);
+* `not_isClassifiable_of_isTurbulent`: Hjorth's theorem, from generic `E_c`-ergodicity of
+  turbulent actions and its transfer to isomorphism (§5.5);
 * `shiftRel` is an equivalence relation, and translation by `c₀` is an action.
 
 Admitted, with `sorry`: every other theorem below.

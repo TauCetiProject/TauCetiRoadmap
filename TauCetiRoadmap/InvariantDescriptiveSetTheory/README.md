@@ -928,23 +928,31 @@ uses §§5.2, 5.5.
 
 ## Scope and ownership
 
-This roadmap owns the graph interface of §0.1; the coanalytic constituents, Borel approximations,
-the splitting and fusion lemmas, Burgess's theorem with its trichotomy and the sharpness example;
-countable Borel equivalence relations with Feldman–Moore, the marker lemma, the shift relations
-and the universality of the shift of the free group on two generators; hyperfiniteness, its
-characterizations by one automorphism and by reducibility to `E₀`, its closure properties and the
-classification up to bireducibility; orbit relations of Polish group actions, Effros's theorem,
-the smoothness criteria of §4.3, the Effros Borel space and universal `G`-spaces; classification
-by countable structures, turbulence, Hjorth's theorem and the `c₀` example.
+This roadmap owns the graph interface of §0.1 and, for now, Lusin–Novikov uniformization (§0.3);
+the coanalytic constituents, Borel approximations, the splitting and fusion lemmas, Burgess's
+theorem with its trichotomy and the sharpness example; countable Borel equivalence relations
+with Feldman–Moore, the marker lemma and disjoint markers, the shift relations and the
+universality of the shifts of §2.4; hyperfiniteness, Borel transversals of smooth relations, the
+characterizations by one automorphism, by increasing unions of smooth relations and by
+reducibility to `E₀`, the closure properties and the classification up to bireducibility; orbit
+relations of Polish group actions, the direction of Effros's theorem in §4.2, the smoothness
+criteria of §4.3, the Effros Borel space and universal `G`-spaces; classification by countable
+structures, turbulence, generic ergodicity for `E_c`, the Baire property of analytic sets,
+Hjorth's theorem and the `c₀` example.
 
 Outside this roadmap:
 
-- Silver's theorem for Borel relations, smoothness and `E₀` (BorelEquivalenceRelations), the
-  Glimm–Effros dichotomy (GlimmEffros), and Silver's theorem for coanalytic relations
-  (HigherRecursionTheory);
+- Silver's theorem for Borel relations, smoothness and `E₀` (BorelEquivalenceRelations) and the
+  Glimm–Effros dichotomy (GlimmEffros); Silver's theorem for coanalytic relations is outside this
+  roadmap;
 - the logic action, Borel completeness and the universal `S∞`-space (CountableStructureSpaces and
-  its Part II), the Polish realization of Borel actions (NoncompactQuantumSymmetry), and
-  Lusin–Novikov uniformization (VonNeumannAlgebras);
+  its Part II), and the Polish realization of Borel actions and the Montgomery–Novikov theorem
+  (NoncompactQuantumSymmetry);
+- the overlap with VonNeumannAlgebras, whose Layer 4 (V4.0.Decomposition) also states
+  Lusin–Novikov uniformization: the two statements are to be reconciled into one owner;
+- the universality of the shift of the free group on two generators on `Bool`-valued functions
+  (CBER, Proposition 6.9), and the converse direction of Effros's theorem with Sierpiński's
+  open-image theorem and the Polishness of quotients `G ⧸ H` (§4.2);
 - the Rokhlin lemma and the marker lemma it uses for one aperiodic Borel automorphism
   (ClassicalErgodicTheory §0.4), the special case of §2.3 for the orbit relation of one
   automorphism;
@@ -954,7 +962,7 @@ Outside this roadmap:
   the non-hyperfiniteness of `E∞` (CBER, Theorem 6.10);
 - the Ornstein–Weiss theorem, that orbit relations of Borel actions of amenable groups are
   hyperfinite off a null set (CBER, Theorem 8.31). It is a measure statement and not a consequence
-  of Layer 3; its Borel analogue is Weiss's open problem (CBER, Problem 8.32);
+  of Layer 3; its Borel analogue is Weiss's question (CBER, Problem 8.32);
 - the classification of hyperfinite relations up to Borel isomorphism by their ergodic invariant
   measures (CBER, Theorem 8.4), and the ergodic decomposition it uses;
 - the general Glimm–Effros dichotomy for orbit relations that are not Borel, the topological
@@ -969,18 +977,20 @@ Outside this roadmap:
 - `Setoid`, `Setoid.comap`, `Quotient.mk`, `Cardinal.mk`, `Cardinal.aleph`,
   `Cardinal.mk_iUnion_le`, `Cardinal.mul_eq_self`, `Cardinal.add_eq_self`,
   `Cardinal.mk_le_one_iff_set_subsingleton`, `Cardinal.succ_aleph0`, `Cardinal.cantor`,
-  `Order.le_succ_iff_eq_or_le`, `Cardinal.countable_Iio_of_lt_omega_one`;
+  `Order.le_succ_iff_eq_or_le`, `Cardinal.countable_Iio_of_lt_omega_one`, `Ordinal.cardinalMk_Iio`;
 - `MeasureTheory.AnalyticSet`, `MeasureTheory.analyticSet_iff_exists_polishSpace_range`,
   `MeasureTheory.AnalyticSet.measurablySeparable`, `MeasureTheory.AnalyticSet.image_of_continuous`,
   `MeasureTheory.AnalyticSet.preimage`, `MeasurableSet.analyticSet`, `MeasurableSet.isClopenable`,
   `MeasureTheory.borel_eq_borel_of_le`, `measurable_prodMk_left`, `measurable_prodMk_right`,
-  `MeasurableEquiv`, `StandardBorelSpace`, `MeasurableSMul₂`;
+  `measurableSet_eq_fun`, `MeasurableSet.analyticSet_image`,
+  `MeasurableSet.image_of_measurable_injOn`, `MeasurableEquiv`,
+  `MeasurableEquiv.measurableEmbedding`, `StandardBorelSpace`, `MeasurableSMul₂`;
 - `PolishSpace`, `PolishSpace.exists_nat_nat_continuous_surjective`,
   `TopologicalSpace.upgradeIsCompletelyMetrizable`, `CantorScheme.VanishingDiam`, `PiNat.res`,
-  `IsGδ`, `IsGδ.polishSpace`, `IsMeagre`, `BaireSpace`, `TopologicalSpace.NonemptyCompacts`,
-  `Metric.hausdorffEDist`;
+  `IsGδ`, `IsGδ.polishSpace`, `IsMeagre`, `residual`, `BaireMeasurableSet`, `BaireSpace`,
+  `TopologicalSpace.NonemptyCompacts`, `Metric.hausdorffEDist`;
 - `MulAction.orbitRel`, `MulAction.orbit`, `ContinuousSMul`, `FreeGroup`, `Multiplicative`,
-  `ZeroAtInftyContinuousMap`, `Relation.ReflTransGen`.
+  `ZeroAtInftyContinuousMap`, `Relation.ReflTransGen`, `Setoid.ker`.
 
 ### From Tau Ceti
 
@@ -992,6 +1002,7 @@ Outside this roadmap:
   `TauCeti.eZero`, `TauCeti.not_isSmooth_eZero`, `TauCeti.not_isSmooth_of_borelReducible_eZero`;
 - analytic sets: `MeasureTheory.AnalyticSet.union`, `MeasureTheory.AnalyticSet.prod`,
   `MeasureTheory.AnalyticSet.inter_measurableSet`, `MeasureTheory.analyticSet_setOf_orbitRel`;
+- cardinality: `TauCeti.mk_le_continuum_of_countablySeparated`;
 - trees: `Descriptive.Tree.rank`, `Descriptive.Tree.IsWellFounded`,
   `Descriptive.Tree.IsWellFounded.rank_subAt_eq_succ_iSup`,
   `Descriptive.Tree.rank_subAt_eq_zero_of_notMem`,
@@ -1006,43 +1017,54 @@ Outside this roadmap:
   `TauCeti.RelationalConfiguration.exists_mem_wellOrderClass_type_eq`,
   `TauCeti.RelationalConfiguration.exists_type_lt_omega_one_of_analyticSet`,
   `TauCeti.RelationalConfiguration.universalLanguage`,
-  `TauCeti.RelationalConfiguration.borelReducible_orbitRel_isoSetoid_universalLanguage`;
+  `TauCeti.RelationalConfiguration.borelReducible_orbitRel_isoSetoid_universalLanguage`,
+  `TauCeti.RelationalConfiguration.measurableSet_setOf_bfEquiv`;
+- Scott analysis: `TauCeti.scottHeight_le_selfStabilizationOrdinal_add_omega0`,
+  `TauCeti.nonempty_equiv_of_bfEquiv_of_scottHeight_le`;
 - Baire category: `MulAction.isMeagre_or_mem_residual_of_orbitRel_invariant`,
   `Setoid.not_countablySeparated_quotient_of_isMeagre_or_mem_residual`,
   `IsMeagre.eventually_isMeagre_curry_left`,
-  `TauCeti.eventually_eventually_left_of_mem_residual`;
-- `TauCeti.polishSpace_pi_of_discreteTopology`, `TauCeti.isGδ_of_isCompletelyMetrizableSpace`.
+  `TauCeti.eventually_eventually_left_of_mem_residual`,
+  `Measurable.exists_isGδ_mem_residual_continuousOn`,
+  `MeasurableSet.setOf_not_isMeagre_inter_prodMk_left` (Montgomery–Novikov);
+- `TauCeti.polishSpace_pi_of_discreteTopology`, the instance that makes Cantor space Polish in the
+  proof of §1.6 (instance search does not find `PolishSpace (ℕ → Bool)` without it).
 
 ### From other roadmaps
 
 - BorelEquivalenceRelations §§4.2–4.3, 5.1–5.4: Silver's theorem and its interface, reducibility,
   smoothness and `E₀`.
 - GlimmEffros §4.1 (`glimm_effros`) and §5.1 (`borelReducible_eZero_of_not_isSmooth`).
-- CountableStructureSpaces Layer 3 and §6.2: tree ranks, boundedness and coded well-orders.
+- BorelEquivalenceRelations §0.4: cardinality bounds.
+- CountableStructureSpaces Layer 3, §4.4 and §6.2: tree ranks, boundedness, forced
+  back-and-forth trees and coded well-orders.
 - CountableStructureSpacesPartII §§4.1–4.2: Borel `S∞`-spaces and the universal embedding.
 - NoncompactQuantumSymmetry §M1.BorelRealization (`exists_polishTopology_continuousSMul`): Polish
-  realization of Borel actions of Polish groups.
-- VonNeumannAlgebras §V4.0.Decomposition: Lusin–Novikov uniformization.
+  realization of Borel actions of Polish groups, and the Montgomery–Novikov theorem.
 
 ## References
 
 | Section | Source |
 |---|---|
+| §0.3 Lusin–Novikov | CBER p. 18 (citing CDST 18.10); CDST 18.10, 35.46 (unverified) |
 | §1.5 Burgess's theorem | Burgess (1978), as stated in BK p. 3 |
 | §2.1 closure properties | CBER Proposition 3.10 |
 | §2.2 Feldman–Moore | CBER Theorems 3.3–3.4 |
 | §2.3 markers | CBER Theorem 3.15, Corollary 3.16 |
-| §2.4 `E∞` | CBER Definitions 6.7–6.8, Proposition 6.9 |
-| §3.1 hyperfinite | CBER Definition 8.1 |
-| §§3.2–3.3 characterizations | CBER Theorem 8.2, Theorem 8.23 |
+| §2.4 `E∞` | CBER Definitions 6.7–6.8, p. 63; Proposition 6.9 (not a target) |
+| §3.1 hyperfinite, transversals | CBER Definition 8.1, Proposition 3.12 |
+| §§3.2–3.3 characterizations | CBER Theorems 8.2, 8.23; DJK 5.1, 5.2, 7.1, JKL 1.3 (unverified) |
 | §3.4 classification | CBER Corollary 8.3 |
 | §4.1 orbit count | BK p. 3 |
+| §4.2 Effros, Sierpiński | CDST 8.19 (unverified) |
 | §4.3 dense orbits | KTD Example 2.17 (p. 14) |
-| §4.4 universal `G`-spaces | BK Theorems 1.1, 2.1, Corollaries 2.2–2.3, §4 |
+| §4.4 universal `G`-spaces | BK Theorems 1.1, 2.1, Corollary 2.2, §4 |
 | §5.1 classification by countable structures | KTD Definition 2.6, Theorem 2.5 (pp. 11–12) |
 | §5.2 turbulence | KTD Definitions 2.9–2.11, Proposition 2.13 (p. 13) |
-| §5.3 Hjorth | KTD Theorems 2.8, 2.18, 2.19 (pp. 12, 14–15) |
-| §5.4 `c₀` | KTD Example 2.14 (pp. 13–14) |
+| §5.3 generic `E_c`-ergodicity | KTD Definition 2.16, Theorem 2.19 (pp. 14–16) |
+| §5.4 transfer to isomorphism | KTD Theorem 2.18 (pp. 14–15); CDST 21.6, 29.5 (unverified) |
+| §5.5 Hjorth | KTD Theorem 2.8 (p. 12) |
+| §5.6 `c₀` | KTD Example 2.14 (pp. 13–14) |
 
 - H. Becker and A. S. Kechris, "Borel actions of Polish groups", *Bull. Amer. Math. Soc.* 28
   (1993), 334–341, arXiv math/9304208.
@@ -1057,6 +1079,10 @@ Outside this roadmap:
   2000.
 - S. Jackson, A. S. Kechris and A. Louveau, "Countable Borel equivalence relations", *J. Math.
   Logic* 2 (2002), 1–80.
+- A. S. Kechris, *Classical descriptive set theory*, Graduate Texts in Mathematics 156, Springer,
+  1995.
+- A. S. Kechris, "Actions of Polish groups and classification problems", in *Analysis and Logic*,
+  London Math. Soc. Lecture Note Ser. 262, Cambridge University Press, 2002, 115–187.
 - A. S. Kechris, *The theory of countable Borel equivalence relations*, Cambridge University
   Press; pre-publication version of 2024.
 - A. S. Kechris and R. D. Tucker-Drob, "The complexity of classification problems in ergodic
