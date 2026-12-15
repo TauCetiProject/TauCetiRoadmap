@@ -9,8 +9,8 @@ public import TauCeti.Geometry.Manifold.Complex.StructureSheaf.Domain
 public import TauCeti.Geometry.Manifold.DeRham.Wedge
 public import TauCeti.Geometry.Manifold.DifferentialForm.AlmostComplexType
 public import TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.Basic
-public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace
-public import TauCeti.Geometry.Manifold.Riemannian.Codifferential
+public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic
+public import TauCeti.Geometry.Manifold.Riemannian.Codifferential.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic
 public import TauCeti.Geometry.Symplectic.Manifold.Nijenhuis
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm

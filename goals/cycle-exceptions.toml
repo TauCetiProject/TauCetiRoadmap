@@ -1,0 +1,9 @@
+# The dependencies set aside when the work of a goal is ordered: the stated graph less these edges
+# must have no cycle among the items of any goal, and the same edge is set aside in every goal that
+# contains it. An edge set aside stays a stated dependency: it never removes a section from a goal.
+# Reviewed by hand; `gen_goals.py` fails on a cycle these do not break and on an edge a goal does not
+# state.
+#
+# Above each edge: where its README states it, and the cycle it closes, from the unit it needs back to
+# the unit.
+
