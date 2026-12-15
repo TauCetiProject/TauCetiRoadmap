@@ -1,0 +1,12 @@
+# Progress log: StableRegularity
+
+An append-only record of what landed on the StableRegularity roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"ddfdee7391dee27a7ab0d50ab92118c8f040b9b2","prs":[57413],"roadmap":"StableRegularity","to_sha":"844a816956a453f61f7275f80c1c70fd396a822f"}-->
+## StableRegularity: 2026-12-13 to 2026-12-14 (`ddfdee7` to `844a816`)
+
+The roadmap's first contribution proves the trace bound of Malliaris and Shelah's Claim 2.6, in slightly sharper form: in a graph without the `k`-order property, a finite set `A` carries at most `∑ i < k, C(#A, i)` distinct neighbourhood traces ([`SimpleGraph.card_neighborTraces_le`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/OrderProperty.html#SimpleGraph.card_neighborTraces_le)), against the roadmap's `∑ i ≤ k`. The traces are realised by vertices of the whole graph, so `V` need not be finite. The route follows the README: a set shattered by the traces yields a half-graph on it ([`HasOrderProperty.of_shatters`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/OrderProperty.html#SimpleGraph.HasOrderProperty.of_shatters)), so the trace family has VC dimension below `k`. It then applies a Sauer-Shelah lemma for families of subsets of a fixed finite set in an arbitrary ambient type ([`Finset.card_shatterer_le_sum_vcDim_of_forall_subset`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SetFamily/Shatter.html#Finset.card_shatterer_le_sum_vcDim_of_forall_subset)), which replaces the planned detour through the subtype `↥A` (TauCeti#57413).
+
+The same work sets up the order property itself ([`SimpleGraph.HasOrderProperty`](https://taucetiproject.org/docs/TauCeti/Combinatorics/SimpleGraph/OrderProperty.html#SimpleGraph.HasOrderProperty), Definition 2.3) and the half-graph, which has the `k`-order property. The order property is antitone in `k` and passes from induced subgraphs and along embeddings. The README's sanity checks hold for small `k`: every graph has the `0`-order property, the `1`-order property means a vertex and the `2`-order property means an edge. Special trees and the tree bound, the other half of Layer 0, have not been started, and nothing has landed yet for goodness, excellence, extraction, splitting or the regularity lemma itself.
