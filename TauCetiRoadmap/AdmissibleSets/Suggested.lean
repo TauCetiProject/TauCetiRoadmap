@@ -41,8 +41,8 @@ Definitions:
   `L_{ω₁ω}` formulas, with conjunctions and disjunctions coded by the set of their members;
   `admissibleFragment κ A`: Tau Ceti's `Fragment` of formulas whose codes lie in `A` (§§4.1–4.2);
 * `IsLogicalAxiom`, `Derives T n φ`: the external infinitary Hilbert calculus (§4.3);
-* `InternalDerives κ A S n x`: the internal calculus on codes, with infinitary rules indexed by
-  sets `u ∈ A` (§4.5);
+* `InternalDerives κ A S n x`: the internal calculus on codes in `A`, with infinitary rules indexed
+  by sets `u ∈ A` (§4.5);
 * `IsSigmaOnSet`: `Σ₁` subsets of a set (§5.1);
 * `EpsLang`, `epsCoding`, `nameTerm`, `memω`, `membershipDiagram`, `epsTheory`, `zfMinus`: Jensen's
   `∈`-theories on `A` (§6.2); `epsMem`, `collapse`, `wfcCollapse`: the well-founded core of a model
@@ -52,12 +52,13 @@ Definitions:
 Not prototyped: the predicate language `set⁺` and relative admissibility (§0.4; the Layer 0–2
 statements here are the case of the empty predicate), the Mostowski collapse of §1.6 for arbitrary
 well-founded extensional relations, condensation (§2.4), relativization (§3.4), the `Δ₁`
-presentation of syntax (§4.5), admissible boundedness (§6.5) and Marker's bound (§7.4). Layer 1
-is stated for admissible sets; the roadmap states it for every model of `KP`.
+presentation of syntax and proof objects (§4.5), constant substitution in internal derivations
+(§4.5), admissible boundedness (§6.5) and Nadel's theorem as stated by Marker (§7.4). Layer 1 is
+stated for admissible sets; the roadmap states it for every model of `KP`.
 
 Proved: `KP.realize_collection` and `KP.realize_foundationSchema` (the sentences say what they
 should), `mem_of_pair_mem_left`, `mem_of_pair_mem_right`, the closure fields of
-`admissibleFragment`, the countability of the symbols of an admissible language on a countable
+`admissibleFragment`, `InternalDerives.mem` (internally derivable codes lie in `A`), the countability of the symbols of an admissible language on a countable
 set, the sentence form of `realize_iff_of_code_eq`, and `exists_countable_representative` (a theory
 with countably many codes has a countable subtheory with the same codes and models) from
 `realize_iff_of_code_eq`.
@@ -102,8 +103,9 @@ noncomputable def foundationSchema [Finite α] (φ : Language.set.Formula (α �
         ∀' (mem.boundedFormula₂ &1 &0 ⟹ ∼(BoundedFormula.relabel (k := 0) (Sum.map id ![1]) φ)))
 
 /-- §0.1: Kripke–Platek set theory: Extensionality, Pairing, Union, `Δ₀`-separation,
-`Δ₀`-collection, and the foundation schema for every formula. Parameters are indexed by `Fin n`.
-Infinity is not part of `KP`; admissible sets above `ω` add `ω ∈ A`. -/
+`Δ₀`-collection, and the foundation schema for every formula (Jensen, Chapter 1, p. 12).
+Parameters are indexed by `Fin n`. Infinity is not part of `KP`; admissible sets above `ω` add
+`ω ∈ A`. -/
 def theory : Language.set.Theory :=
   {set.extensionality, set.pairing, set.union} ∪
     {σ | ∃ (n : ℕ) (φ : Language.set.Formula (Fin n ⊕ Fin 1)),
@@ -286,15 +288,17 @@ theorem constructible_inner_model {A : ZFSet.{0}} (hA : IsAdmissible A) :
 
 /-! ### Layer 3: bridges to higher recursion theory
 
-The bridge theorems consume the HigherRecursionTheory vocabulary. Until that roadmap's `Suggested`
-module is importable, the stand-ins below have the same meaning: `ω₁^Y` as the supremum of the
-order types of the well-orders of `ℕ` computable from the oracle `Y`, and lightface `Σ¹₁` in
-Kleene normal form with witnesses in Baire space. -/
+The bridge theorems consume the HigherRecursionTheory vocabulary. The stand-ins below have the
+same meaning, and HigherRecursionTheory's declarations replace them: `ω₁^Y` in the form of the
+supremum of the order types of the well-orders of `ℕ` computable from the oracle `Y` (§3.4 proves
+it equal to the notation definition), and lightface `Σ¹₁` in Kleene normal form with witnesses in
+Baire space. -/
 
 open TauCeti.Oracle.Single
 
-/-- Stand-in for HigherRecursionTheory's relativized `ω₁^Y` (§§2.4 and 5.3 there): the supremum
-of the order types of the well-orders of `ℕ` decided by an oracle program against `Y`. -/
+/-- Stand-in for HigherRecursionTheory's `ω₁^Y` (§2.4 there, defined by notations relative to
+`Y`), in the supremum form that §3.4 proves equal to it: the supremum of the order types of the
+well-orders of `ℕ` decided by an oracle program against `Y`. -/
 noncomputable def omega1CKRel (Y : Set ℕ) : Ordinal.{0} :=
   ⨆ r : {r : ℕ → ℕ → Prop // IsWellOrder ℕ r ∧ ∃ c : Code, ∀ m n,
       (r m n → Code.eval Y.oracle c (Nat.pair m n) = Part.some 1) ∧
@@ -332,12 +336,12 @@ theorem natSet_mem_constructible_omega1CK_iff (X : Set ℕ) :
   sorry
 
 /-- §3.3: **Spector–Gandy in `L` form**: a set of natural numbers is `Π¹₁` exactly when it is
-`Σ` over `L ω₁ᶜᵏ` (Marks, Theorem 5.11). -/
+defined over `L ω₁ᶜᵏ` by a `Σ` formula without parameters (Marks, Theorem 5.11). -/
 theorem isSigma11_compl_iff_isSigmaDefinable (X : Set ℕ) :
     IsSigma11 (· ∉ X) ↔
-      ∃ (p : ℕ) (φ : Language.set.Formula (Fin 1 ⊕ Fin p)) (w : Fin p → constructible omega1CK),
+      ∃ φ : Language.set.Formula (Fin 1),
         IsSigma φ ∧ ∀ (n : ℕ) (hn : ((n : Ordinal.{0}).toZFSet) ∈ constructible omega1CK),
-          n ∈ X ↔ φ.Realize (Sum.elim ![⟨_, hn⟩] w) := by
+          n ∈ X ↔ φ.Realize ![(⟨_, hn⟩ : constructible omega1CK)] := by
   sorry
 
 /-! ### Layer 4: admissible languages, admissible fragments and the infinitary calculus -/
@@ -594,37 +598,74 @@ theorem derives_of_entails {T : L.Theoryω} (hT : T.Countable) {φ : L.Sentence�
   sorry
 
 /-- §4.5: the **internal** calculus on codes, relative to an admissible set `A` and a set `S` of
-codes of axioms (Jensen, Chapter 2, pp.19–21: the least set closed under the rules). The finitary
-axioms are the codes of logical axioms; the infinitary rules are indexed by sets `u ∈ A` of codes,
-not by enumerations. An internal derivation of `x` is a well-founded proof whose nodes are codes;
-by Jensen's Lemma 1 it can be taken to be an element of `A` when `S` is `Σ` on `A` (§5.2). -/
+codes of axioms: Jensen's `A`-finite predicate logic (Chapter 2, pp. 19–20), with set-coded
+connectives. Every code in a derivation lies in `A`; the finitary axioms are the codes of logical
+axioms; the infinitary rules are indexed by sets `u ∈ A` of codes, not by enumerations.
+
+Codes number variables by their slot, so a code does not determine its level: the code of a
+formula at level `n` can also be the code of a different formula at level `n + 1`. The
+generalization rule therefore takes its premise at level `n + 1` with the antecedent lifted, the
+code of `χ.castLE`, exactly as the external rule does. With the unlifted antecedent the rule is
+unsound: for `χ := ¬∀ z, ¬ R z` at level `0`, the same code at level `1` is the code of
+`¬∀ z, ¬ R x₀`, which implies `R x₀`, and generalizing would derive `(∃ z, R z) → ∀ x, R x`. -/
 inductive InternalDerives (A : ZFSet.{0}) (S : Set ZFSet.{0}) : ℕ → ZFSet.{0} → Prop
-  | ax {σ : L.Sentenceω} (h : code κ σ ∈ S) (n : ℕ) :
+  | ax {σ : L.Sentenceω} (h : code κ σ ∈ S) (n : ℕ) (hA : code κ (σ.castLE (Nat.zero_le n)) ∈ A) :
       InternalDerives A S n (code κ (σ.castLE (Nat.zero_le n)))
-  | logical {n : ℕ} {φ : L.BoundedFormulaω Empty n} (h : IsLogicalAxiom n φ) :
-      InternalDerives A S n (code κ φ)
+  | logical {n : ℕ} {φ : L.BoundedFormulaω Empty n} (h : IsLogicalAxiom n φ)
+      (hA : code κ φ ∈ A) : InternalDerives A S n (code κ φ)
   | mp {n : ℕ} {x y : ZFSet.{0}} :
       InternalDerives A S n (impCode x y) → InternalDerives A S n x → InternalDerives A S n y
   | iInf_elim {n : ℕ} {u y : ZFSet.{0}} (hu : u ∈ A) (hcode : ∀ z ∈ u, IsFormulaCode κ n z)
-      (hy : y ∈ u) : InternalDerives A S n (impCode (iInfCode u) y)
-  | iInf_intro {n : ℕ} {x u : ZFSet.{0}} (hu : u ∈ A) (hne : u.Nonempty) :
+      (hy : y ∈ u) (hA : impCode (iInfCode u) y ∈ A) :
+      InternalDerives A S n (impCode (iInfCode u) y)
+  | iInf_intro {n : ℕ} {x u : ZFSet.{0}} (hu : u ∈ A) (hne : u.Nonempty)
+      (hA : impCode x (iInfCode u) ∈ A) :
       (∀ y ∈ u, InternalDerives A S n (impCode x y)) →
         InternalDerives A S n (impCode x (iInfCode u))
   | iSup_intro {n : ℕ} {u y : ZFSet.{0}} (hu : u ∈ A) (hcode : ∀ z ∈ u, IsFormulaCode κ n z)
-      (hy : y ∈ u) : InternalDerives A S n (impCode y (iSupCode u))
-  | iSup_elim {n : ℕ} {x u : ZFSet.{0}} (hu : u ∈ A) (hne : u.Nonempty) :
+      (hy : y ∈ u) (hA : impCode y (iSupCode u) ∈ A) :
+      InternalDerives A S n (impCode y (iSupCode u))
+  | iSup_elim {n : ℕ} {x u : ZFSet.{0}} (hu : u ∈ A) (hne : u.Nonempty)
+      (hA : impCode (iSupCode u) x ∈ A) :
       (∀ y ∈ u, InternalDerives A S n (impCode y x)) →
         InternalDerives A S n (impCode (iSupCode u) x)
-  | all_intro {n : ℕ} {x y : ZFSet.{0}} (hx : IsFormulaCode κ n x) :
-      InternalDerives A S (n + 1) (impCode x y) → InternalDerives A S n (impCode x (allCode y))
+  | all_intro {n : ℕ} (χ : L.BoundedFormulaω Empty n) {y : ZFSet.{0}}
+      (hA : impCode (code κ χ) (allCode y) ∈ A) :
+      InternalDerives A S (n + 1) (impCode (code κ (χ.castLE (Nat.le_succ n))) y) →
+        InternalDerives A S n (impCode (code κ χ) (allCode y))
+
+/-- §4.5: every internally derivable code lies in `A`. Each rule other than modus ponens asks for
+its conclusion in `A`, and modus ponens concludes a component of a code in `A`. -/
+theorem InternalDerives.mem {A : ZFSet.{0}} (hA : A.IsTransitive) {S : Set ZFSet.{0}} {n : ℕ}
+    {x : ZFSet.{0}} (h : InternalDerives κ A S n x) : x ∈ A := by
+  induction h with
+  | ax _ _ hA' => exact hA'
+  | logical _ hA' => exact hA'
+  | mp _ _ ih _ => exact mem_of_pair_mem_right hA (mem_of_pair_mem_right hA ih)
+  | iInf_elim _ _ _ hA' => exact hA'
+  | iInf_intro _ _ hA' _ _ => exact hA'
+  | iSup_intro _ _ _ hA' => exact hA'
+  | iSup_elim _ _ hA' _ _ => exact hA'
+  | all_intro _ hA' _ _ => exact hA'
+
+/-- §4.5: the **internal deduction theorem**. For an admissible `A` and a sentence `σ` with code in
+`A`, a derivation from `S` together with the code of `σ` gives a derivation of `σ → x` from `S`
+(Jensen, Chapter 2, p. 20, for his calculus). -/
+theorem InternalDerives.deduction {A : ZFSet.{0}} (hA : IsAdmissible A) {S : Set ZFSet.{0}}
+    {σ : L.Sentenceω} (hσ : code κ σ ∈ A) {n : ℕ} {x : ZFSet.{0}}
+    (h : InternalDerives κ A (insert (code κ σ) S) n x) :
+    InternalDerives κ A S n (impCode (code κ (σ.castLE (Nat.zero_le n))) x) := by
+  sorry
 
 /-- §4.5: **internal derivations translate to external ones**. Over a countable transitive `A`
 and an injective coding, every internally derivable code is the code of a formula derivable in the
 external calculus from any theory with the given axiom codes. A set-indexed rule over `u ∈ A`
 becomes an enumerated rule over an enumeration of `u`, which is countable because `A` is; the
 premises have the right codes only up to representatives, which `realize_iff_of_code_eq`'s
-syntactic companion (equal codes are interderivable) absorbs. This is the step the `Σ`-collection
-argument of §5.3 uses. -/
+syntactic companion (equal codes at one level are interderivable, §4.3) absorbs. The
+generalization case uses that the lifted antecedent is the code of `χ.castLE`, matching the
+external rule. This is the step of §5.3 showing that the subtheory used by a derivation of `⊥` has
+no model. -/
 theorem exists_derives_of_internalDerives {A : ZFSet.{0}} (hA : A.IsTransitive) [Countable A]
     {κ : SymbolCoding L} (hκ : κ.Injective) {T : L.Theoryω} {n : ℕ} {x : ZFSet.{0}}
     (h : InternalDerives κ A (code κ '' T) n x) :
@@ -651,11 +692,13 @@ theorem internalDerives_of_entails {A : ZFSet.{0}} (hA : IsAdmissible A) [Counta
     InternalDerives κ A (code κ '' T) 0 (code κ φ) := by
   sorry
 
-/-- §5.2: **`A`-finite derivations** (Jensen, Chapter 2, Lemmas 1–3). For an admissible
-language and a theory whose codes are `Σ` on `A`, the internally derivable codes are `Σ` on `A`:
-an internal derivation can be taken to be an element of `A`, by `Σ`-collection of verified
-derivations of the premises. -/
-theorem isSigmaOnSet_internalDerives {A : ZFSet.{0}} (hA : IsAdmissible A)
+/-- §5.2: **`A`-finite derivations** (Jensen, Chapter 2, Lemmas 1–3). For a countable admissible
+`A`, an admissible language and a theory whose codes are `Σ` on `A`, the internally derivable codes
+are `Σ` on `A`: every internal derivation has a proof object in `A`, a sequence
+`⟨p_i | i < α⟩ ∈ A` of sets of level-tagged codes each obtained from earlier ones by one rule
+(Jensen, p. 20), by `Σ`-collection of verified proof objects of the premises. Countability makes
+"formula code" `Δ₁` on `A`. -/
+theorem isSigmaOnSet_internalDerives {A : ZFSet.{0}} (hA : IsAdmissible A) [Countable A]
     {κ : SymbolCoding L} (hL : IsAdmissibleLanguage A κ) {S : Set ZFSet.{0}}
     (hSA : S ⊆ A) (hS : IsSigmaOnSet A S) :
     IsSigmaOnSet A {x | InternalDerives κ A S 0 x} := by
@@ -698,7 +741,9 @@ abbrev EpsLang (A : ZFSet.{0}) : FirstOrder.Language.{1, 0} :=
   Language.set.sum (constantsOn (↥A ⊕ ℕ))
 
 /-- §6.2: the coding of `EpsLang A`: membership is `(0, 2)`, the constant naming `x ∈ A` is
-`(1, x)`, and the `k`-th further constant is `(2, k)` (Jensen, Chapter 2, p.19). -/
+`(1, x)`, and the `k`-th further constant is `(2, k)`. This coding is the roadmap's own, in the
+style of Jensen's arithmetization (Chapter 2, pp. 19 and 24), which codes membership as
+`⟨0, ⟨2, 1⟩⟩` and the name of `x` as `⟨1, ⟨0, x⟩⟩`. -/
 noncomputable def epsCoding (A : ZFSet.{0}) : SymbolCoding (EpsLang A) where
   funCode
     | ⟨_, Sum.inl f⟩ => Empty.elim f
@@ -745,6 +790,14 @@ noncomputable def zfMinus : Language.set.Theory :=
     {σ | ∃ (n : ℕ) (φ : Language.set.Formula (Fin n ⊕ Fin 1)), σ = set.separation φ} ∪
     {σ | ∃ (n : ℕ) (φ : Language.set.Formula (Fin n ⊕ Fin 2)), σ = KP.collection φ}
 
+/-- §6.2: every model of `ZF⁻` is a model of `KP`. Separation and collection contain their `Δ₀`
+instances; the foundation schema follows from the foundation axiom applied to
+`{y ∈ TC({x}) | φ(y)}`, with the transitive closure built by recursion on `ω` from Collection and
+Infinity. -/
+theorem model_kp_of_model_zfMinus {M : Type} [Language.set.Structure M] (h : M ⊨ zfMinus) :
+    M ⊨ KP.theory := by
+  sorry
+
 /-- §6.1: the membership relation of a model of an `∈`-theory. -/
 def epsMem {A : ZFSet.{0}} (N : Type) [(EpsLang A).Structure N] (y x : N) : Prop :=
   Structure.RelMap (L := EpsLang A) (Sum.inl Language.mem : (EpsLang A).Relations 2) ![y, x]
@@ -781,11 +834,13 @@ theorem collapse_name {A : ZFSet.{0}} {N : Type} [(EpsLang A).Structure N]
   sorry
 
 /-- §6.3: **solid models of prescribed height** (Jensen, Chapter 2, Lemma 11). Let `A` be a
-countable admissible set and `T` a consistent `∈`-theory on `A` that is `Σ` on `A`, contains the
-membership diagram and proves `ZF⁻`. Then `T` has a model whose well-founded core has exactly the
-ordinals of `A`. The proof modifies the completeness theorem: new constants `e` above every
-ordinal of `A`, and a model omitting, for each element, the type of an ordinal above `A` and below
-every `e`; its consistency uses `A`-finiteness (§5.2). -/
+countable admissible set and `T` a satisfiable `∈`-theory on `A` that is `Σ` on `A` and contains
+the membership diagram and the sentences of `ZF⁻` (Jensen asks only that `T` prove them). Then `T`
+has a model whose well-founded core has exactly the ordinals of `A`. The proof extends the
+language by new constants `e_x`, `x ∈ A`, a `Δ₁` class of codes that is not an element of `A`,
+with axioms putting each above every ordinal of `A`, and omits one type in one free variable: an
+ordinal above every ordinal of `A` and below every `e_x`. Its hypothesis is checked with
+`A`-finiteness (§5.2) and constant substitution (§4.5). -/
 theorem exists_model_ordinalOf_wfcCollapse {A : ZFSet.{0}} (hA : IsAdmissible A) [Countable A]
     {T : (EpsLang A).Theoryω} (hTA : ∀ σ ∈ T, code (epsCoding A) σ ∈ A)
     (hT : IsSigmaOnSet A (code (epsCoding A) '' T)) (hdiag : membershipDiagram A ⊆ T)
