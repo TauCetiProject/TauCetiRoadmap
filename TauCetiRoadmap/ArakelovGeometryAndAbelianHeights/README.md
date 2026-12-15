@@ -845,7 +845,7 @@ For `ℂ/(ℤ+iℤ), ‖dz‖²=1`; for `ℂ/(ℤ+2iℤ)`, it is 2. On a product
 
 ### Dependencies
 
-Layer 1; AbelianSchemesAndArithmeticModuli A1–A6; NeronModelsAndSemistableAbelianVarieties §§1.1–1.11; DifferentialGeometry; Tau Ceti’s Gram/covolume theorem; ComplexComparisonPartII §§C−1.1, C0.4 and C5.1; PELModuli §§M3.9 and M6.3–M6.10; §2.0; Tau Ceti’s minimal discriminant ideal; Mathlib modular discriminant and covolume.
+Layer 1; AbelianSchemesAndArithmeticModuli A1–A6 and §A7.1; NeronModelsAndSemistableAbelianVarieties §§1.1–1.11; DifferentialGeometry; Tau Ceti’s Gram/covolume theorem; ComplexComparisonPartII §§C−1.1, C0.4 and C5.1; PELModuli §§M3.9 and M6.3–M6.10; §2.0; Tau Ceti’s minimal discriminant ideal; Mathlib modular discriminant and covolume.
 
 ## Layer 3: Relative and stable Faltings heights
 
