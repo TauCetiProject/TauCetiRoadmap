@@ -1106,13 +1106,19 @@ before Theorem 2.5.4, pp. 35–36, for (ii), and Theorem 2.5.4(a), p. 36, for th
   many local operators, `As` being that Asai representation; as the Asai Euler product converges
   absolutely on `Re(s) > 2` (AutomorphicLFunctionsAndLocalFactors §AL.4.1.2, all its Frobenius
   eigenvalues having absolute value less than `q_v` by §AL.3.3.8), this continues it to ℂ strip by
-  strip. The absence of zeros on `Re(s) = 1` is Shahidi's argument for the same Eisenstein series,
-  to which the paragraph of Flicker cited above refers for both statements. As μ is globally
+  strip. The absence of zeros on `Re(s) = 1` is Shahidi's argument for the same Eisenstein series
+  (Shahidi, *On certain L-functions*, Theorem 5.1 and its proof, pp. 351–352, stated there for
+  split groups); the paragraph of Flicker cited above refers to that theorem for the nonvanishing
+  and to Theorem 4.1 there, p. 344, for the continuation. As μ is globally
   generic (AutomorphicLFunctionsAndLocalFactors §AL.3.4.2), the Eisenstein series has a Fourier
   coefficient for a generic character of the maximal unipotent subgroup; in the convergence
   chamber it unfolds to a product of local Jacquet integrals, where at `v ∉ S` the integral of the
   spherical vector is `L_v(s + 1, μ, As)^{−1}` times the value at 1 of the spherical Whittaker
-  function of `μ_v`, and at a place of S some section has a nonzero integral at any given s. The
+  function of `μ_v`, and at a place of S the integral continues holomorphically to all s and, at
+  any given s, is nonzero for some section (at a finite place, one supported in the open Bruhat
+  cell; Shahidi, Propositions 3.1 and 3.2, pp. 332–333). The two unramified computations (of the
+  constant term above and of this integral) and these properties of the local integrals at the
+  places of S are proved as part of this target. The
   coefficient is therefore `L^S(s + 1, μ, As)^{−1}` times finitely many local integrals, and the
   Eisenstein series is regular on the unitary axis `Re(s) = 0` (AutomorphicSpectralTheory §2.4),
   so `L^S(s, μ, As)` has no zero on `Re(s) = 1`. For the other sign apply this to `μ ⊗ (χ ∘ det)`, χ a unitary character of
@@ -1437,6 +1443,8 @@ Layer 2 (Jacobson–Morozov and conjugacy of `sl₂`-triples), in §3.2.
   AMS 235 (2015); arXiv 1206.0882v5; the page numbers cited are those of the arXiv version.
 - Y. Z. Flicker, *Twisted tensors and Euler products*, Bull. Soc. Math. France 116 (1988),
   295–313.
+- F. Shahidi, *On certain L-functions*, Amer. J. Math. 103 (1981), 297–355; Theorems 4.1 and 5.1,
+  which Flicker cites, are stated there for split groups.
 - J. Arthur, *Unipotent automorphic representations: conjectures*, Astérisque 171–172 (1989).
 - J. Arthur, *The endoscopic classification of representations: orthogonal and symplectic groups*,
   AMS Colloquium Publications 61 (2013); §1.4 of the monograph is cited by locator alone, and the
