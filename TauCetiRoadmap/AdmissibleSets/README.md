@@ -1,0 +1,1069 @@
+# Roadmap: admissible sets, Barwise compactness and solid models
+
+**Summary.** An admissible set is a nonempty transitive set satisfying Kripke–Platek set theory
+`KP`: extensionality, pairing, union, separation and collection for bounded formulas, and
+foundation. Admissible sets are the natural domains of generalized recursion. Over them, `Σ`
+formulas (bounded formulas closed under unbounded `∃`) behave like computably enumerable sets, and
+countable admissible sets index the fragments of infinitary logic in which compactness survives.
+The roadmap develops admissible set theory over pure sets, the constructible hierarchy, the
+admissible fragments of `L_{ω₁ω}` with their proof theory, and the model theory of ill-founded
+models of set theory.
+
+The headline theorems are:
+
+- **`Σ` reflection and `Σ` recursion** in `KP`, the Mostowski collapse, and the **truncation
+  lemma**: the well-founded core of a model of `KP` collapses to an admissible set.
+- **`ω₁ᶜᵏ` is the least admissible ordinal above `ω`**, the hyperarithmetic sets are exactly the
+  subsets of `ω` in `L_{ω₁ᶜᵏ}`, and a set of numbers is `Π¹₁` exactly when it is `Σ` over
+  `L_{ω₁ᶜᵏ}`; relative to a real `a`, `ω₁^a` is the least ordinal above `ω` admissible in `a`.
+- **Karp completeness** for countable theories of `L_{ω₁ω}`, and **Barwise completeness and
+  compactness**: for a countable admissible set `A`, every theory of `L_A` that entails a
+  sentence of `L_A` derives it in `A`'s internal calculus; when the theory is `Σ` on `A` in an
+  admissible language, its consequences are `Σ` on `A`, and it has a model as soon as each of its
+  subtheories lying in `A` does.
+- **Solid models of prescribed height** (Jensen): a consistent `Σ` theory on a countable
+  admissible set `A` that contains the membership diagram of `A` and `ZF⁻` has a model whose
+  well-founded core has exactly the ordinals of `A`. As consequences, **Sacks's theorem** (every
+  countable admissible ordinal above `ω` is `ω₁^a` for a real `a`) and **admissible boundedness**.
+- **Nadel's bound**: a countable structure coded in an admissible set `A` has internal Scott rank
+  at most `o(A) + 1`, and when its rank is below `o(A)` it has a Scott sentence in `L_A`.
+
+Mathlib supplies pure sets `ZFSet`, von Neumann ordinals and ranks, ordinal arithmetic, and
+first-order syntax and semantics with downward Löwenheim–Skolem. Tau Ceti supplies the language of
+set theory with its ZF axioms, bounded formulas and their absoluteness, the infinitary syntax with
+fragments, consistency properties and model existence (also omitting types), back-and-forth
+equivalence, Scott sentences and internal Scott rank. Three roadmaps sit next to this one:
+
+- HigherRecursionTheory supplies Kleene's notations, the hyperarithmetic sets with Kleene's
+  theorem, Spector–Gandy and the Gandy basis theorem. This roadmap identifies its objects with
+  constructible sets below `ω₁ᶜᵏ` and recovers its effective Nadel bound at `A = L_{ω₁ᶜᵏ}`.
+- InfinitaryModelExistence owns fragments, model existence, omitting types and interpolation for
+  `L_{ω₁ω}`; this roadmap adds the deductive calculi and the admissible fragments.
+- Forcing works over the same carrier, transitive sets in `ZFSet` with Tau Ceti's ZF sentences.
+
+Layer 0 states `KP`, admissible sets and their ordinals. Layer 1 proves `Σ` persistence,
+reflection and recursion, the Mostowski collapse and truncation. Layer 2 builds the constructible
+hierarchy. Layer 3 connects it with higher recursion theory. Layer 4 codes admissible languages and
+formulas by sets and builds the external and internal calculi. Layer 5 proves Barwise completeness
+and compactness. Layer 6 is Jensen's theory of solid models, with Sacks's theorem and boundedness.
+Layer 7 proves Nadel's bound.
+
+## Conventions
+
+- **Sets.** Sets are Mathlib's `ZFSet.{0}`. A set `A` is a structure for Tau Ceti's language of
+  set theory `FirstOrder.Language.set` through `ZFSet.instStructureCoe`, with the inherited
+  membership. Elements of `A` form the type `↥A : Type 1`.
+- **Formulas.** `Δ₀` formulas are Tau Ceti's `FirstOrder.Language.BoundedFormula.IsDeltaZero`.
+  Parameters of schemas are indexed by `Fin n`.
+- **Models of `KP`.** A *model of `KP`* is any nonempty structure for the language of set theory
+  satisfying `KP.theory` (§0.1), well-founded or not. An *admissible set* is a transitive one
+  containing `∅` (§0.2). Statements of Layer 1 made for models of `KP` hold in particular in
+  admissible sets; the general form is what truncation (§1.6) needs.
+- **Predicates.** `set⁺` is the language of set theory with one further unary relation symbol
+  (§0.4). A set `A` with a set `a` is the `set⁺`-structure `(A, ∈, a ∩ A)`. Layers 0–2 are stated
+  for `set⁺`: the pure case is `a = ∅`, and the case of a real `a ⊆ ω` gives relative
+  admissibility and `L_α[a]`.
+- **Ordinals.** Ordinals are `Ordinal.{0}`, read as sets by `Ordinal.toZFSet`. Natural numbers are
+  finite von Neumann ordinals. `o(A)` is `ordinalOf A` (§0.3).
+- **Infinitary logic.** `L_{ω₁ω}` is Tau Ceti's `FirstOrder.Language.BoundedFormulaω`, with
+  conjunctions and disjunctions indexed by `ℕ`. `Theoryω`, `Theoryω.Model`, `Theoryω.Entails` and
+  `Theoryω.IsSatisfiable` are Tau Ceti's; models are nonempty.
+- **Codes.** Formulas are coded by sets (§4.1). A conjunction or disjunction is coded by the *set*
+  of the codes of its members, so a code determines a formula only up to the enumeration of its
+  conjunctions and disjunctions. Jensen codes them by functions on an index set instead; sets are
+  needed here because the internal `⋁` rule and the membership diagram are indexed by sets `u ∈ A`
+  that have no enumeration in `A`.
+- **Universes.** A language with a constant for each element of a set `A` has `Type 1` constant
+  symbols, so it is a `FirstOrder.Language.{1, 0}`. Layers 4–6 are stated for
+  `FirstOrder.Language.{u, v}`; Layer 7 uses `FirstOrder.Language.{0, 0}`.
+- **Higher recursion theory.** `ω₁ᶜᵏ`, `ω₁^Y`, `Σ¹₁`, `Π¹₁`, `Δ¹₁` (lightface, with witnesses in
+  Baire space), `O`, `H_a` and `HYP` are those of HigherRecursionTheory (§§1.2, 2.1, 2.4, 3.2,
+  5.3 there). `ω₁^Y` is the supremum of the order types of the well-orders of `ℕ` computable from
+  `Y` (HigherRecursionTheory §2.4, relativized).
+- **Locators.** Barwise is cited by chapter and section of *Admissible Sets and Structures*.
+  Jensen is cited by chapter, lemma and printed page of his Singapore lectures, *Subcomplete
+  Forcing and L-Forcing*, Chapters 0–2. Marks, Montalbán and Marker are the lecture notes listed
+  in the References.
+
+## Layer 0: Kripke–Platek set theory
+
+### 0.1 `KP` as sentences of set theory
+
+Define, for a formula `φ` with parameters `Fin n` and distinguished variables:
+
+- the collection instance `KP.collection φ`:
+  `∀ u, (∀ x ∈ u, ∃ y, φ(x, y)) → ∃ v, ∀ x ∈ u, ∃ y ∈ v, φ(x, y)`;
+- the foundation instance `KP.foundationSchema φ`:
+  `(∃ x, φ(x)) → ∃ x, φ(x) ∧ ∀ y ∈ x, ¬ φ(y)`;
+- `KP.theory`: Tau Ceti's `set.extensionality`, `set.pairing` and `set.union`, the instances of
+  Tau Ceti's `set.separation` at `Δ₀` formulas, the collection instances at `Δ₀` formulas, and the
+  foundation instances at all formulas (Marks, Definition 5.1; Barwise §I.2 for the form with
+  urelements).
+
+Prove the realization lemmas: a structure satisfies a collection or foundation instance exactly
+when the displayed statement holds with membership read through `Structure.RelMap mem`.
+
+*Needs:* Mathlib `FirstOrder.Language.Formula.iAlls`, `FirstOrder.Language.Formula.relabel`;
+Tau Ceti `FirstOrder.Language.set`, `FirstOrder.Language.set.extensionality`,
+`FirstOrder.Language.set.pairing`, `FirstOrder.Language.set.union`,
+`FirstOrder.Language.set.separation`, `FirstOrder.Language.BoundedFormula.IsDeltaZero`.
+
+**Checks.**
+
+- Every transitive set satisfies extensionality and every foundation instance, because `∈` is
+  well-founded (`ZFSet.mem_wf`) and the realized membership is the true one.
+- The empty structure satisfies every sentence of `KP.theory`, since each begins with `∀`.
+
+### 0.2 Admissible sets
+
+Define `IsAdmissible A := A.IsTransitive ∧ A ⊨ KP.theory ∧ ∅ ∈ A` (Barwise §II.1). Prove:
+
+- for transitive `A`, `A ⊨ KP.theory` iff `A` satisfies pairing, union, `Δ₀`-separation and
+  `Δ₀`-collection with membership the true one, because `Δ₀` formulas are absolute
+  (`IsDeltaZero.realize_val_comp`);
+- an admissible set contains every hereditarily finite set, in particular every finite von
+  Neumann ordinal;
+- `V_ω` (`ZFSet.vonNeumann ω`) is admissible (Barwise §II.2);
+- for a regular uncountable cardinal `κ` of `Cardinal.{0}`, the sets hereditarily of cardinality
+  below `κ` (by `∈`-recursion: `ZFSet.card x < κ` and every element of `x` is such a set) form a
+  set `H(κ) ⊆ V_κ`, and `H(κ)` is admissible (Barwise §II.3).
+
+*Needs:* Mathlib `ZFSet.IsTransitive`, `ZFSet.vonNeumann`, `ZFSet.card`, `ZFSet.mem_wf`,
+`Cardinal.IsRegular`; Tau Ceti `FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_val_comp`;
+§0.1.
+
+**Checks.**
+
+- `∅` is transitive and satisfies `KP.theory` but is not admissible: the clause `∅ ∈ A` excludes
+  it.
+- `V_{ω+1}` is not admissible: it fails pairing, since a set containing `ω` has rank above `ω`.
+- `H(ω₁)` is admissible and also satisfies the collection schema for all formulas.
+
+### 0.3 The ordinal of a set
+
+Define `ordinalOf A := sInf {α | α.toZFSet ∉ A}`, Barwise's `o(A)`. Prove:
+
+- for transitive `A`, `α.toZFSet ∈ A ↔ α < ordinalOf A`;
+- `ordinalOf A` is a limit ordinal above `0` when `A` is admissible: `α ∪ {α}` is formed by
+  pairing, union and `Δ₀`-separation;
+- `ordinalOf (V_ω) = ω` and `ordinalOf (H(κ)) = κ`.
+
+*Needs:* Mathlib `Ordinal.toZFSet`, `ZFSet.sUnion`, `ZFSet.IsTransitive`; §0.2.
+
+**Checks.**
+
+- `ordinalOf ∅ = 0` and `ordinalOf {∅} = 1`.
+
+### 0.4 Set theory with a predicate
+
+Define `set⁺`, the sum of `FirstOrder.Language.set` with a language having one unary relation
+symbol `P`; its `Δ₀` formulas (atomic formulas, including `P t`, closed under the connectives and
+bounded quantifiers); and `KP⁺`, the theory `KP` with separation and collection for `Δ₀` formulas
+of `set⁺`. For sets `A` and `a`, `(A, a)` is the `set⁺`-structure with `P` read as `a ∩ A`; `A` is
+*admissible in `a`* when `A` is transitive, contains `∅` and `(A, a) ⊨ KP⁺`. Prove:
+
+- the `Δ₀` formulas of `set⁺` are absolute between transitive sets read with the same `a`, and
+  Tau Ceti's `Δ₀` formulas are those of `set⁺` without `P`;
+- `A` is admissible in `∅` iff `IsAdmissible A`;
+- if `A` is admissible and `a ∈ A`, then `A` is admissible in `a`: `P t` is the `Δ₀` formula
+  `t ∈ a` with parameter `a`.
+
+*Needs:* Mathlib `FirstOrder.Language.sum`, `FirstOrder.Language.LHom.sumInl`; Tau Ceti
+`FirstOrder.Language.BoundedFormula.IsDeltaZero`,
+`FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_embedding`; §§0.1–0.2.
+
+**Checks.**
+
+- `V_ω` is admissible in every `a ⊆ ω`: separation and collection only ever meet finite sets.
+
+### Examples
+
+- `V_ω` with `o(V_ω) = ω`, and `H(ω₁)` with `o(H(ω₁)) = ω₁`.
+
+### Dependencies
+
+Layer 0 uses Mathlib and Tau Ceti only.
+
+## Layer 1: `Σ` formulas, reflection, recursion and collapse
+
+### 1.1 `Σ` formulas and definability
+
+Define `IsSigma`: the closure of the `Δ₀` formulas of `set⁺` under `⊓`, `⊔`, bounded `∀` and `∃`
+(Tau Ceti's `allMem` and `exMem`), and unbounded `∃` (Barwise §I.4). A relation on a structure is
+*`Σ`-definable* when a `Σ` formula with parameters defines it, and *`Δ₁`-definable* when it and its
+complement are `Σ`-definable. For a `Σ` formula `φ` and a variable `a`, define `φ^(a)`, the `Δ₀`
+formula obtained by bounding every unbounded `∃ y` by `∃ y ∈ a`. Prove, in every model of `KP⁺`,
+that `φ^(a) → φ^(b)` when `a ⊆ b`, and `φ^(a) → φ`.
+
+*Needs:* Tau Ceti `FirstOrder.Language.BoundedFormula.allMem`,
+`FirstOrder.Language.BoundedFormula.exMem`; §0.4.
+
+**Checks.**
+
+- "`x` is an ordinal" and "`f` is a function with domain `x`" are `Δ₀`; "`x` is countable" is `Σ`.
+
+### 1.2 Upward persistence
+
+Prove that a `Σ` formula true at some elements of a `set⁺`-structure `M` stays true at their
+images in every end extension `N` of `M`: an embedding under which every `N`-member of an image
+is itself an image (Barwise §I.8). In particular `Σ` formulas persist from a transitive set to
+every transitive superset read with the same predicate.
+
+*Needs:* Tau Ceti `FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_embedding`; §1.1.
+
+**Checks.**
+
+- Unbounded `∀` does not persist: `∀ y, (y ∈ x ∨ y = x)` holds at `x = 2` in the transitive set
+  `3` and fails at `2` in `4`.
+
+### 1.3 `Σ` reflection, `Σ` collection and `Δ₁` separation
+
+In every model of `KP⁺` (Barwise §I.4), prove:
+
+- **`Σ` reflection**: `φ → ∃ a, φ^(a)` for `Σ` formulas `φ`, by induction on `IsSigma`. The only
+  step that uses collection is bounded `∀`, where `Δ₀`-collection is applied to the `Δ₀` formula
+  `φ^(a)` in the pair `(x, a)`;
+- **`Σ` collection**: if `∀ x ∈ u, ∃ y, φ(x, y)` with `φ` in `Σ`, some `v` has
+  `∀ x ∈ u, ∃ y ∈ v, φ(x, y)`;
+- **`Δ₁` separation**: if a relation and its complement are defined by `Σ` formulas `φ` and `ψ`,
+  then `{x ∈ u | φ(x)}` exists: reflect `∀ x ∈ u, (φ ∨ ψ)` to some `a` and separate by `φ^(a)`.
+
+*Needs:* §§1.1–1.2.
+
+**Checks.**
+
+- In `V_ω`, collection holds for every relation, since every element is finite.
+
+### 1.4 `Σ` recursion
+
+In every model `N` of `KP⁺` (Barwise §I.6), prove: if `G` is `Σ`-definable with total graph,
+there is a unique `Σ`-definable `F` with total graph and `F(x) = G(F↾x)`, where `F↾x` is the
+element of `N` whose members are the pairs `(y, F(y))`, `y ∈ x`.
+
+Route. Let `P(f)` say that `f` is a function on a transitive domain with `f(y) = G(f↾y)` for
+`y ∈ dom f`; `P` is `Σ`, `P(f) ↔ ∃ w, P₀(f, w)` with `P₀` in `Δ₀`. Two such `f` agree on their
+common domain, by the foundation schema. For existence at `x`, apply `Σ` collection to
+`∀ y ∈ x, ∃ (f, w), P₀(f, w) ∧ y ∈ dom f`, separate the *verified witnesses* `(f, w)` with
+`P₀(f, w)` by `Δ₀` separation, take the union `g` of their first components, and add the pair
+`(x, G(g↾x))`. Separation by `P` itself is not available, since `P` is only `Σ`. The domain of
+`g` is transitive and contains every element of `x`, so the new domain is transitive and no
+transitive closure is needed.
+
+For an admissible set `A`, read `F` as a function `A → A` with `F↾x = restrictGraph F x ∈ A`. Also
+prove, for admissible `A`, recursion along any well-founded relation `r ∈ A` on a set in `A`, with
+`r`-predecessors in place of members, by the same proof with induction along `r` (Barwise §V.3).
+
+Instances to prove: the transitive closure `TC(x)`, the rank (`ZFSet.rank` on admissible sets),
+ordinal addition, multiplication and exponentiation (so `o(A)` is closed under them for admissible
+`A`), and the rank of a well-founded relation in `A`, which is below `o(A)`.
+
+*Needs:* Mathlib `ZFSet.rank`, `ZFSet.pair`, `ZFSet.sUnion`; §§0.3, 1.1–1.3.
+
+**Checks.**
+
+- For admissible `A`, `rank` maps `A` onto the ordinals below `o(A)`.
+- `o(A) ≠ ω·2` for admissible `A`: closure under addition puts `ω + ω` below `o(A)` once
+  `ω < o(A)`.
+
+### 1.5 Transitive `Σ` reflection
+
+For `A` admissible in `a`, prove: if a `Σ` formula holds in `A` at parameters `v₁, …, vₖ`, it holds
+in some transitive `b ∈ A` containing them. Adjoin `{v₁, …, vₖ}` to the reflecting set of §1.3
+before taking its transitive closure (§1.4), and use that `φ^(b)` is `b ⊨ φ` for transitive `b`,
+by `Δ₀` absoluteness.
+
+*Needs:* Tau Ceti `FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_val_comp`; §§1.3–1.4.
+
+**Checks.**
+
+- The parameters must be adjoined: for `φ(v) := ∃ y, y ∈ v` and `v = {{∅}}`, the set `{{∅}}`
+  reflects `φ`, and its transitive closure `{∅, {∅}}` does not contain `v`.
+
+### 1.6 Mostowski collapse and truncation
+
+Prove:
+
+- **Mostowski collapse** (Barwise §I.7): every well-founded extensional relation `r` on a type `X`
+  with `Small.{0} X` has a unique collapsing map `c : X → ZFSet.{0}`, `c x = {c y | r y x}`, which
+  is injective with transitive range;
+- **the well-founded core** of a `set⁺`-structure `N`: the elements accessible for `∈^N`. It is
+  closed under `∈^N`-predecessors, its collapse `wfc(N)` (by `Acc.rec`) is transitive, and when
+  `N` is extensional, `N` is an end extension of `wfc(N)` along the collapse;
+- **truncation** (Barwise §II.8; Jensen, Chapter 1, Lemma 21, pp. 16–17, for `ZF⁻`, and the note
+  after it, p. 17, which states the `KP` form as Ville's lemma): if `N` is an extensional model of
+  `KP⁺`, then `wfc(N)` is admissible in `a`, the collapse of the core part of `P^N`.
+
+Route for truncation. The core ordinals form an initial segment of the `N`-ordinals, and the
+`N`-ordinals outside it have no least element, since an ordinal all of whose members are in the
+core is in the core. Given `u` in the core with `wfc(N) ⊨ ∀ x ∈ u, ∃ y, φ(x, y)` (`φ` in `Δ₀`),
+let `ρ` be the rank function of `N` (§1.4 inside `N`), absolute on the core. The `Σ` property of
+`N`-ordinals `β`, "`∀ x ∈ u, ∃ y, ρ(y) < β ∧ φ(x, y)`", holds at some `β` by `Σ` collection, so
+at a least `β*` by the foundation schema. `β*` is in the core: otherwise a smaller `N`-ordinal
+outside the core exists, lies above the ranks of the core witnesses and has the property. Collect
+witnesses of rank below `β*` (`Σ` collection) and cut down to those of rank below `β*` (`Δ₁`
+separation); the result `v` has rank at most `β*`, so it is in the core, and `Δ₀` absoluteness for
+the end extension gives `wfc(N) ⊨ ∀ x ∈ u, ∃ y ∈ v, φ(x, y)`. Separation, pairing and union pass
+to `wfc(N)` the same way; extensionality and foundation hold in every transitive set.
+
+*Needs:* Mathlib `WellFounded.fix`, `Acc`, `Acc.rec`, `ZFSet.range`, `Small`; Tau Ceti
+`FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_embedding`; §§1.3–1.4.
+
+**Checks.**
+
+- If `N` is well-founded, `wfc(N)` is the collapse of all of `N`: the transitive collapse of a
+  well-founded extensional model of `KP` is admissible.
+- The collapse of `(ℕ, <)` is `ω`. The empty relation on `ℕ` is well-founded but not extensional,
+  and its collapsing map sends every element to `∅`.
+
+### Examples
+
+- Collapsing `(Ordinal.ToType α, <)` gives `α.toZFSet`.
+
+### Dependencies
+
+Layer 1 uses Layer 0.
+
+## Layer 2: the constructible hierarchy
+
+### 2.1 `Def` and `L_α`
+
+Define the external definability operator `Def(X, a)`: the subsets of `X` definable over
+`(X, ∈, a ∩ X)` by a first-order `set⁺` formula with parameters in `X`; and `L_α[a]` by
+`Ordinal.limitRecOn`: `L_0[a] = ∅`, `L_{α+1}[a] = Def(L_α[a], a)`, and unions at limits.
+`constructible α := L_α[∅]`. Prove: each `L_α[a]` is transitive, the hierarchy is increasing and
+continuous, `ordinalOf (L_α[a]) = α`, and `L_ω[a] = V_ω`.
+
+*Needs:* Mathlib `Ordinal.limitRecOn`, `ZFSet.powerset`, `ZFSet.sep`, `ZFSet.iUnion`; §§0.3–0.4.
+
+**Checks.**
+
+- `L_{ω+1}` contains every subset of `ω` definable over `V_ω`, in particular every c.e. set.
+
+### 2.2 Admissible ordinals
+
+Define `IsAdmissibleOrdinal α := IsAdmissible (constructible α)`, and `α` *admissible in `a`*
+when `L_α[a]` is admissible in `a` (§0.4). Prove: admissible ordinals are limit ordinals; `ω` is
+admissible in every `a`; every regular uncountable cardinal of `Cardinal.{0}` is admissible in
+every `a`, since `L_γ[a]` has cardinality `|γ|` for infinite `γ`.
+
+*Needs:* Mathlib `Cardinal.IsRegular`, `Ordinal.card`; §§0.2–0.4, 2.1.
+
+**Checks.**
+
+- `ω + 1` is not admissible (§0.3), and neither is `ω·2` (§1.4, Checks).
+
+### 2.3 Absoluteness of `L`
+
+Prove (Barwise §II.6; Marks, Exercise 5.4): there are finitely many explicit operations, each
+`Δ₀`, whose closure of `X ∪ {X}` gives `Def(X, a)` (the Gödel operations), and "`y = L_α[a]`" is
+`Δ₁` in `KP⁺`. Hence for `A` admissible in `a`, the constructible sets of `A` are `L_{o(A)}[a]`,
+which is admissible in `a`. First-order satisfaction `(X, ∈, a ∩ X) ⊨ φ[s]` for sets `X` is `Δ₁`
+in `KP⁺` as a relation of `(X, φ, s)`, with formulas coded in `V_ω`.
+
+*Needs:* §§1.3–1.4, 2.1–2.2.
+
+**Checks.**
+
+- `L_{o(A)} ⊆ A` for admissible `A`; in particular `L_{ω₁} ⊆ H(ω₁)`.
+
+### 2.4 Condensation
+
+For a limit ordinal `α > ω` and `X ⊆ L_α` with `(X, ∈) ≺ (L_α, ∈)` (full elementarity), prove
+that the Mostowski collapse of `X` is `L_β` for some `β ≤ α`. Route: `L_α` satisfies "every set
+lies in some `L_γ`" in the `Δ₁` form of §2.3, so the collapse does, and that formula is absolute
+between transitive sets closed under the Gödel operations.
+
+*Needs:* Mathlib `FirstOrder.Language.ElementarySubstructure`; §§1.6, 2.3.
+
+**Checks.**
+
+- For a countable elementary substructure of `L_{ω₁}` from
+  `FirstOrder.Language.exists_elementarySubstructure_card_eq`, the collapse is a countable
+  `L_β`.
+
+### Examples
+
+- `L_ω = V_ω`, and `L_{ω₁} ⊆ H(ω₁)`.
+
+### Dependencies
+
+Layer 2 uses Layers 0–1.
+
+## Layer 3: bridges to higher recursion theory
+
+### 3.1 `ω₁ᶜᵏ` is the least admissible ordinal above `ω`
+
+Prove `IsLeast {α | ω < α ∧ IsAdmissibleOrdinal α} ω₁ᶜᵏ`.
+
+Lower bound (Marks, Lemma 5.2 and Corollary 5.3, p. 44, in the transitive case): for admissible
+`A` with `ω ∈ A`, every computable well-order of `ℕ` lies in `L_{ω+1} ⊆ A`, and its rank function
+is in `A` by `Σ` recursion along it (§1.4), so its order type is below `o(A)`. Hence
+`ω₁ᶜᵏ ≤ o(A)`.
+
+Upper bound, a derived variant of Marks, Theorem 5.9 (p. 45), which instead takes the standard
+part of an `ω`-model of `KP + Infinity` omitting `O` (his Exercises 5.7–5.8, p. 45):
+
+1. `L_{ω₁}` is admissible (§2.2). A countable elementary substructure, coded on `ℕ`, is a real
+   coding an `ω`-model of `KP + Infinity`.
+2. "`x` codes an `ω`-model of `KP + Infinity`" is hyperarithmetic in `x`, uniformly: satisfaction
+   in the coded structure is computable in the `ω`-th jump of `x`, and standardness of the coded
+   `ω` is arithmetical in `x`. So the set of such codes is `Δ¹₁` and nonempty.
+3. The Gandy basis theorem (HigherRecursionTheory §6.3) gives such an `x` with `ω₁^x = ω₁ᶜᵏ`.
+4. By truncation (§1.6) the core `W` of the coded model is admissible, and `ω ∈ W`. Every ordinal
+   of the core is the order type of an `x`-computable well-order, so `o(W) ≤ ω₁^x = ω₁ᶜᵏ`, and
+   the lower bound gives `o(W) = ω₁ᶜᵏ`.
+5. §2.3 makes `L_{ω₁ᶜᵏ}` admissible.
+
+*Needs:* Mathlib `FirstOrder.Language.exists_elementarySubstructure_card_eq`;
+HigherRecursionTheory §§1.2, 2.4, 3.2, 5.3, 6.3; §§1.4, 1.6, 2.2–2.3.
+
+**Checks.**
+
+- Since `ω` is admissible and excluded, the theorem makes `ω₁ᶜᵏ` the second admissible ordinal;
+  by §1.4 it is closed under ordinal exponentiation, consistent with `ε₀ < ω₁ᶜᵏ`
+  (HigherRecursionTheory §2.4, Checks).
+
+### 3.2 `HYP = 𝒫(ω) ∩ L_{ω₁ᶜᵏ}`
+
+Prove that `X ⊆ ℕ` is hyperarithmetic iff its set of von Neumann numerals is in `L_{ω₁ᶜᵏ}`.
+
+- `⊆`: for `a ∈ O`, build `H_a` inside `L_{ω₁ᶜᵏ}` by `Σ` recursion along `<_O` below `a`. That
+  relation is c.e. (HigherRecursionTheory §2.2), so it is in `L_{ω+1}`. A successor step is the
+  Turing jump and a limit step the effective join (HigherRecursionTheory §3.2), both `Δ₀` with
+  parameter `ω`. A set computable from `H_a` is then in `L_{ω₁ᶜᵏ}` by `Δ₁` separation, and
+  Kleene's theorem (HigherRecursionTheory §5.2) makes every `Δ¹₁` set computable from some `H_a`.
+- `⊇`: for `β < ω₁ᶜᵏ`, construct by effective transfinite recursion (HigherRecursionTheory §2.3)
+  a real coding `(L_β, ∈)`. Each `Def` step uses full first-order satisfaction, computable in the
+  `ω`-th jump of the previous code, so the code of `L_β` is computable in `H_b` for a notation `b`
+  of `ω·β`, which is below `ω₁ᶜᵏ`. Each subset of `ω` in `L_β` is computable from the code.
+
+*Needs:* HigherRecursionTheory §§2.2–2.3, 3.1–3.2, 5.1–5.2; §§1.3–1.4, 2.1, 2.3, 3.1.
+
+**Checks.**
+
+- `∅^(ω)` is in `L_{ω₁ᶜᵏ}`, and `O` is not, since `O` is not `Σ¹₁` (HigherRecursionTheory §2.6).
+
+### 3.3 Spector–Gandy in `L` form
+
+Prove (Marks, Theorem 5.11): `X ⊆ ℕ` is `Π¹₁` iff it is `Σ`-definable over `L_{ω₁ᶜᵏ}` with
+parameters.
+
+- `⇐`: `L_{ω₁ᶜᵏ} ⊨ φ(n)` for a `Σ` formula `φ` iff some hyperarithmetic real codes an `L_β`,
+  `β < ω₁ᶜᵏ`, containing the parameters and satisfying `φ(n)`. "The real codes a well-founded
+  model of `V = L`" is `Π¹₁`, and a hyperarithmetic quantifier in front of a `Π¹₁` matrix gives a
+  `Π¹₁` set (HigherRecursionTheory §6.1).
+- `⇒`: a `Π¹₁` set is `{n | T_n` is well-founded`}` for computable trees `T_n`
+  (HigherRecursionTheory §1.3). A well-founded computable tree has rank below `ω₁ᶜᵏ`
+  (HigherRecursionTheory §2.4), so its rank function is in `L_{ω₁ᶜᵏ}` by §1.4, and "`T_n` has a
+  rank function" is `Σ`.
+
+*Needs:* HigherRecursionTheory §§1.3, 2.4, 6.1; §§1.4, 2.3, 3.1–3.2.
+
+**Checks.**
+
+- `O` is `Σ` over `L_{ω₁ᶜᵏ}` and not an element of it: `Σ` sets of numbers need not be elements.
+
+### 3.4 Relativization
+
+Prove §§3.1–3.3 relative to every real `a ⊆ ω`: `ω₁^a` is the least ordinal above `ω` admissible
+in `a`, `L_{ω₁^a}[a] ∩ 𝒫(ω) = HYP(a)`, and `Π¹₁(a)` is `Σ` over `L_{ω₁^a}[a]`. The proofs are
+those of §§3.1–3.3 with `a` as oracle and as the predicate of `set⁺`, using HigherRecursionTheory
+§§1.2–1.3, 2.4, 5.3, 6.1 and 6.3 relative to the oracle `a`.
+
+*Needs:* HigherRecursionTheory §§1.2–1.3, 2.4, 5.3, 6.1, 6.3; §§2.1–2.3, 3.1–3.3.
+
+**Checks.**
+
+- If `a` computes a well-order of type at least `α`, then no `β` with `ω < β ≤ α` is admissible in
+  `a`, since `ω₁^a > α`. Marker, Definition 9.37 and its footnote (p. 120), defines admissibility
+  of countable ordinals through the ordinals `ω₁^z` and records Sacks's theorem that this agrees
+  with `L_α ⊨ KP`.
+
+### Examples
+
+- `L_{ω₁ᶜᵏ}` contains every arithmetical set and every hyperarithmetic real, and not `O`.
+
+### Dependencies
+
+Layer 3 uses Layers 0–2 and HigherRecursionTheory.
+
+## Layer 4: admissible languages, fragments and calculi
+
+### 4.1 Admissible languages and set codes
+
+Define:
+
+- `SymbolCoding L`: maps `funCode`, `relCode` from the symbols of `L` (with arities) to sets, and
+  its injectivity;
+- `IsAdmissibleLanguage A κ` (Barwise §III.1; Jensen, Chapter 2, p. 22 and Corollary 8, p. 24):
+  `κ` is injective, its codes lie in `A`, and "`x` codes a function symbol of arity `n`" and
+  "`x` codes a relation symbol of arity `n`" are `Δ₁` on `A` with parameters. Symbols may be coded
+  by arbitrary elements of `A`, so a constant may name an element of `A`;
+- the set codes `codeTerm` and `code` of terms and `L_{ω₁ω}` formulas: tagged pairs, with `⋁` and
+  `⋀` coded by `pair 5 u` and `pair 6 u` for the *set* `u` of member codes; and
+  `IsFormulaCode n x`.
+
+Prove:
+
+- an admissible language on a countable `A` has countably many symbols;
+- **equal codes give equivalent formulas**: under an injective coding, `code φ = code ψ` implies
+  `φ.Realize v xs ↔ ψ.Realize v xs` in every structure, by induction on `φ` generalizing `ψ`;
+- **countable representatives**: a theory with countably many codes has a countable subtheory with
+  the same codes and the same models (choose one sentence per code).
+
+*Needs:* Mathlib `ZFSet.pair`, `ZFSet.range`, `Function.Injective.countable`; Tau Ceti
+`FirstOrder.Language.BoundedFormulaω`, `FirstOrder.Language.Theoryω.Model`; §§0.2, 1.1.
+
+**Checks.**
+
+- Two enumerations of the same countable set of formulas give one code to their disjunctions.
+
+### 4.2 Admissible fragments
+
+Define `admissibleFragment κ A` for transitive `A`: the formulas whose codes lie in `A`, as a Tau
+Ceti `FirstOrder.Language.Fragment`. Prove its closure fields from transitivity of `A`, and:
+
+- for admissible `A` and an admissible language, every first-order formula has its code in `A`,
+  without `ω ∈ A`;
+- the fragment is closed under substitution of terms for bound variables and under Tau Ceti's
+  constant instances, with codes computed by `Σ` recursion in `A`.
+
+*Needs:* Tau Ceti `FirstOrder.Language.Fragment`,
+`FirstOrder.Language.BoundedFormulaInf.substBounds`, `FirstOrder.Language.Fragment.instances`;
+§§1.4, 4.1.
+
+**Checks.**
+
+- For `A = V_ω` the admissible fragment is the first-order formulas: a code in `V_ω` has only
+  finite conjunctions and disjunctions.
+
+### 4.3 The external calculus
+
+Define `IsLogicalAxiom` (the propositional axioms for `→` and `⊥`, instantiation at a term, the
+vacuous-quantifier axiom, which encodes nonempty domains, and the equality axioms) and the
+infinitary Hilbert calculus `Derives T n φ`, with modus ponens, generalization, and `⋀`
+introduction and `⋁` elimination with one premise for each index (Barwise §III.4). Prove
+soundness, `Derives T 0 φ → T.Entails φ`; the deduction theorem; and that formulas with equal
+codes under an injective coding are interderivable.
+
+*Needs:* Tau Ceti `FirstOrder.Language.BoundedFormulaInf.substBounds`,
+`FirstOrder.Language.Theoryω.Entails`; §4.1.
+
+**Checks.**
+
+- `(∀ x, x = x) → ∃ x, x = x` is derivable, through the vacuous-quantifier axiom; it fails in the
+  empty structure.
+
+### 4.4 Karp completeness
+
+Prove (Barwise §III.4): for a countable theory `T` of `L_{ω₁ω}`, `T.Entails φ → Derives T 0 φ`.
+Route: restrict to the countable sublanguage of the symbols of `T ∪ {φ}`
+(`FirstOrder.Language.BoundedFormulaInf.setSymbSublang`). The sets `T ∪ {¬φ} ∪ s`, `s` finite,
+from which `⊥` is not derivable, form a Tau Ceti consistency property, whose `⋁` clause is `⋁`
+elimination with its `ℕ`-indexed premises; apply
+`FirstOrder.Language.ConsistencyProperty.model_existence`.
+
+*Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty`,
+`FirstOrder.Language.ConsistencyProperty.model_existence`,
+`FirstOrder.Language.BoundedFormulaInf.setSymbSublang`; §4.3.
+
+**Checks.**
+
+- For first-order `T` and `φ` the derivation uses no infinitary rule, and the theorem is Gödel's
+  completeness theorem.
+
+### 4.5 The internal calculus
+
+Define `InternalDerives κ A S n x` (after Jensen, Chapter 2, pp. 19–21, with set-coded
+connectives): the least family of codes containing the codes in `S` and the codes of logical
+axioms, closed under modus ponens on codes, generalization, and the infinitary rules indexed by
+sets `u ∈ A` of codes rather than by enumerations. Prove:
+
+- **internal to external**: over a countable transitive `A` and an injective coding, every
+  internally derivable code is the code of a formula derivable in the external calculus from any
+  theory with the given axiom codes. A rule over `u ∈ A` becomes a rule over an enumeration of `u`,
+  and the premises are aligned by §4.3;
+- for an admissible language on admissible `A`, the relations "formula code", "sentence code",
+  substitution on codes, "logical axiom" and "proof object" are `Δ₁` on `A`.
+
+*Needs:* Mathlib `Set.Countable`; §§1.4, 4.1, 4.3.
+
+**Checks.**
+
+- Internal derivations over `A = V_ω` are exactly finite first-order derivations.
+
+### Examples
+
+- `L_{ω₁ᶜᵏ}` with a computable coding of a finite relational language: its fragment contains the
+  computable infinitary formulas of HigherRecursionTheory §9.1, through §3.2.
+
+### Dependencies
+
+Layer 4 uses Layers 0–1 and, in its Checks and Examples, Layer 3.
+
+## Layer 5: Barwise completeness and compactness
+
+### 5.1 `Σ` sets of codes
+
+Define `IsSigmaOnSet A S`: `S ∩ A` is `Σ`-definable on `A`.
+
+*Needs:* §1.1.
+
+**Checks.**
+
+- The set of codes of first-order sentences of an admissible language on `A` is `Δ₁` on `A`.
+
+### 5.2 Barwise completeness, internal form
+
+Prove, for `A` countable and admissible:
+
+- **Theorem** (Jensen, Chapter 2, Theorem 7, pp. 23–24; Barwise §III.5): for an injective coding
+  with codes in `A`, no definability assumed, and a theory `T` whose sentences have codes in `A`,
+  if `T` entails `φ` with code in `A`, then `code φ` is internally derivable from `code '' T`.
+- **`A`-finite derivations** (Jensen, Chapter 2, Lemmas 1–3, pp. 21–22): for an admissible
+  language and `code '' T` that is `Σ` on `A`, every internally derivable code has a proof object
+  in `A`, so the internally derivable codes are `Σ` on `A`.
+
+Route for the theorem. Jensen argues through the Lindenbaum algebra and Rasiowa–Sikorski; the route
+here goes through Tau Ceti's model existence. Pass to a countable representative of `T` (§4.1).
+Re-tag codes so that the Henkin constants of `L[[ℕ]]` are coded in `A` apart from the symbols of
+`L`; re-tagging is a `Δ₀` map on codes commuting with internal derivability. The sets `T' ∪ s`,
+`s` a finite set of sentences of the constant instances of `L_A`, from which `⊥` is not
+internally derivable, form a consistency property. Its `⋁` clause is one internal `⋁` elimination
+over the set `u ∈ A` of the codes of the disjuncts, which is in `A` by transitivity; no collection
+is needed. Apply `FirstOrder.Language.ConsistencyProperty.model_existence`.
+
+Route for `A`-finiteness, after Jensen's Lemma 1: show the codes with a proof object in `A` are
+closed under the rules. For a rule over `u ∈ A`, collect *verified* proofs of the premises with
+their `Δ₀` witnesses by `Σ` collection, separate them by `Δ₀` separation, and add one node.
+
+*Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty`,
+`FirstOrder.Language.ConsistencyProperty.model_existence`, `FirstOrder.Language.Fragment.instances`;
+§§1.3, 4.1–4.2, 4.5, 5.1.
+
+**Checks.**
+
+- Countable representatives are needed: one code can have continuum many Lean sentences, while
+  model existence starts from a countable set.
+
+### 5.3 Barwise completeness, `Σ` form, and Barwise compactness
+
+For `A` countable admissible, an admissible language and `T` with `code '' T` `Σ` on `A`, prove
+(Jensen, Chapter 2, Corollary 8, p. 24; Barwise §III.5):
+
+- **completeness**: the codes of the sentences of `L_A` entailed by `T` form a `Σ` set on `A`;
+- **compactness**: if every subtheory of `T` whose set of codes is an element of `A` has a model,
+  then `T` has a model. If `T` has none, `⊥` has an internal proof object in `A` (§5.2), the axiom
+  codes it uses form a set in `A` by `Δ₀` separation, and that subtheory has no model by §4.5 and
+  soundness.
+
+*Needs:* §§4.3, 4.5, 5.2.
+
+**Checks.**
+
+- For `A = V_ω` compactness is first-order compactness for the theories whose codes are `Σ` on
+  `V_ω`, that is, the c.e. theories.
+- The `Δ₁` clauses of an admissible language cannot be dropped from completeness. Take
+  `A = L_{ω₁ᶜᵏ}` and `S = ℕ ∖ O`, which is not `Σ` on `A` (else `O` would be `Δ₁` on `A`, hence in
+  `A` by `Δ₁` separation, against §3.2). Code nullary relation symbols `P_n`, `n ∈ S`, by `n`, and
+  take the empty theory. The code of `P_n → P_n` is built from `n` alone and is the code of a valid
+  sentence iff `n ∈ S`, so a `Σ` set of valid codes would make `S` `Σ` on `A`.
+
+### 5.4 Barwise–Kreisel compactness at `L_{ω₁ᶜᵏ}`
+
+Prove that §5.3 at `A = L_{ω₁ᶜᵏ}`, through §§3.2–3.3, gives HigherRecursionTheory §9.3: a `Π¹₁`
+theory of hyperarithmetic sentences has a model if each of its `Δ¹₁` subtheories does (Montalbán,
+Theorem VI.22 and the remark after it, §VI.2.2, p. 102; Marker, Corollary 11.9, p. 137).
+
+*Needs:* HigherRecursionTheory §§9.1, 9.3; §§3.2–3.3, 5.3.
+
+**Checks.**
+
+- `{∀ x ⋁ₙ P_n x, ∃ x Q x} ∪ {∀ x (Q x → ¬ P_n x) | n ∈ ℕ}` has no model while each finite part
+  does: finite subtheories do not suffice, and the whole computable theory is its own `Δ¹₁`
+  subtheory.
+
+### Examples
+
+- At `A = L_{ω₁ᶜᵏ}`, Barwise compactness applies to every computable theory of computable
+  infinitary sentences.
+
+### Dependencies
+
+Layer 5 uses Layers 0–1 and 4, and §§3.2–3.3 in §5.4.
+
+## Layer 6: solid models, prescribed height and Sacks's theorem
+
+### 6.1 Truncation for `∈`-theories
+
+For a structure `N` of a language extending the language of set theory, define the membership
+relation `epsMem`, the well-founded core (`Acc` for `epsMem`), the collapse `collapse x` by
+`Acc.rec`, and `wfcCollapse N`, its range (Jensen, Chapter 1, §1.2, p. 16, `wfc`). Jensen calls a
+model *solid* when its core is transitive with the true membership; reading off the collapsed core
+replaces his reduction to solid models. Prove that `wfcCollapse N` is admissible when the reduct
+of `N` to the language of set theory is a model of `KP`, by §1.6.
+
+*Needs:* Mathlib `FirstOrder.Language.LHom.sumInl`, `Acc.rec`; §1.6.
+
+**Checks.**
+
+- For a well-founded `N`, `wfcCollapse N` is the collapse of all of `N`.
+
+### 6.2 `∈`-theories and membership diagrams
+
+For admissible `A`, define `EpsLang A`: membership, a constant `x̲` for each `x ∈ A`, and countably
+many further constants, coded after Jensen's arithmetization (Chapter 2, p. 19): membership by
+`(0, 2)`, `x̲` by `(1, x)`, and the `k`-th further constant by `(2, k)`. Define the **membership
+diagram** (Jensen, Chapter 2, p. 24, the basic axioms): `z̲ ∈ x̲` for `z ∈ x ∈ A`, and
+`∀ v, v ∈ x̲ → ⋁_{z ∈ x} v = z̲` for each `x ∈ A`, the disjunction along any enumeration of `x`
+(all enumerations give one code), with `∀ v, v ∉ x̲` for `x = ∅`. Define `ZF⁻` as Jensen does
+(Chapter 0, p. 1): extensionality, foundation, empty set, pairing, union, infinity, separation and
+the **collection** schema. Prove:
+
+- `EpsLang A` with this coding is an admissible language on `A`;
+- **the names name their elements** (Jensen, Chapter 2, Lemma 9, p. 24): in any model of the
+  membership diagram, `x̲` lies in the core and collapses to `x`, by `∈`-induction; so
+  `A ⊆ wfcCollapse N`;
+- **internal satisfaction**: for a model `N` of the membership diagram and `ZF⁻`, an element `S`
+  of `N` that `N` believes is a structure, and a sentence of `L_A` with code `x`, the structure on
+  the `N`-members of the universe of `S` satisfies the sentence iff `N` believes that `S` satisfies
+  `x̲`. Satisfaction for codes is `Δ₁` in `KP`, by `Σ` recursion on codes, and the equivalence is
+  proved by induction on `x`, using the membership diagram at the conjunctions and disjunctions.
+
+*Needs:* §§1.4, 1.6, 4.1, 6.1.
+
+**Checks.**
+
+- `ZF⁻` is not Tau Ceti's `Theory.zf` without power set: that keeps replacement, which without the
+  power set axiom does not prove collection (Jensen, Chapter 0, p. 1).
+- `H(ω₁)` satisfies `ZF⁻` (§0.2, Checks), and with the names read as themselves it is a model of
+  the membership diagram of every countable transitive `A`.
+
+### 6.3 Solid models of prescribed height
+
+Prove (Jensen, Chapter 2, Lemma 11, pp. 24–26): let `A` be countable and admissible and `T` a
+theory of `EpsLang A` with codes in `A` that is `Σ` on `A`, contains the membership diagram and
+`ZF⁻`, and has a model. Then `T` has a model `N` whose well-founded core has exactly the ordinals
+of `A`: `ordinalOf (wfcCollapse N) = ordinalOf A`.
+
+Route, after Jensen:
+
+1. `o(A) ≤ o(wfcCollapse N)` for every model, by §6.2.
+2. Choose an infinite `Δ₁` set `E` of the further constants, not an element of `A`, and add the
+   axioms `e ∈ On` and `β̲ < e` for `e ∈ E` and ordinals `β ∈ A`. The theory stays `Σ` and has a
+   model by §5.3: an `A`-finite part mentions ordinals bounded by some `β* < o(A)`, and every `e`
+   can be read as the name of `β* + 1` in a model of `T`.
+3. Use another infinite `Δ₁` set `C` of further constants as Henkin constants and, for `c ∈ C`,
+   the set `Δ(c) = {c ∉ On} ∪ {c ≤ β̲ | β ∈ A} ∪ {e < c | e ∈ E}`.
+4. No sentence `ψ` consistent with the theory refutes every member of `Δ(c)`. Otherwise pick
+   `e ∈ E` not occurring in `ψ`; the theory with `ψ` proves `c ≤ e`, and by `A`-finiteness (§5.2)
+   the axioms used mention only `β̲ < e` for `β` below some `β₀ ∈ A`. Since `e` is otherwise
+   unconstrained, the theory with `ψ` proves `c ≤ β̲₀`, while it also proves `β̲₀ < c`.
+5. Build the model with `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`,
+   omitting for each `c` the type of the negations of `Δ(c)`. Every element is named by some `c`,
+   so every ordinal of `N` is `≤ β̲` for some `β ∈ A` or above some `e`. The ordinals above all of
+   `A` are each above some `e`, and each `e` is one of them, so they have no least element and lie
+   outside the core.
+
+*Needs:* Tau Ceti `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`; §§5.2–5.3,
+6.1–6.2.
+
+**Checks.**
+
+- At `A = V_ω`, the membership diagram with `ZF⁻` has the model `H(ω₁)`, and the theorem gives a
+  model whose core has height `ω`: a model of `ZF⁻` whose `ω` is ill-founded.
+- The theorem controls the ordinals of the core, not the core itself: the core may contain sets
+  outside `A`.
+
+### 6.4 Sacks's theorem
+
+Prove (Sacks 1976, by Jensen's proof: Chapter 2, Lemma 10, pp. 24–25): every countable admissible
+ordinal `α > ω` is `ω₁^a` for some `a ⊆ ω`.
+
+Route. Apply §6.3 at `A = L_α` to the theory with a further constant `å`, the membership diagram,
+`ZF⁻`, `å ⊆ ω̲`, and for each `β` with `ω < β < α` the axiom "`β̲` is not admissible in `å`",
+written through the `Δ₁` definitions of §2.3. Jensen writes `β < α`; `β = ω` must be excluded,
+since `ω` is admissible in every `a` (§2.2). The theory is `Σ` on `L_α`. It has a model
+`(H(ω₁), ∈, a)` with `a` computing a well-order of type at least `α`, by §3.4, Checks. In a model
+`N` whose core has height `α`, `a := å^N` is a real in the core, the core is admissible (§6.1)
+and contains `a`, so `L_α[a]` is admissible in `a` (§§0.4, 2.3). No `β ∈ (ω, α)` is admissible in
+`a`: "`β` is admissible in `a`" is `Σ`, so it would persist from `L_α[a]` to the core and to `N`
+(§1.2). So `α` is the least ordinal above `ω` admissible in `a`, which is `ω₁^a` by §3.4.
+
+Also prove: the countable admissible ordinals are `ω` and the ordinals `ω₁^a`, `a ⊆ ω`, and they
+are unbounded in `ω₁`.
+
+*Needs:* Mathlib `Cardinal.aleph0`, `Ordinal.card`; §§0.2, 0.4, 1.2, 2.2–2.3, 3.4, 6.1–6.3.
+
+**Checks.**
+
+- `α = ω` is excluded: `ω` is admissible and differs from every `ω₁^a`, which is at least
+  `ω₁ᶜᵏ`.
+
+### 6.5 Admissible boundedness
+
+Prove, for `A` countable admissible, an admissible language with a binary relation symbol `≺`,
+and `T` with `code '' T` `Σ` on `A`: if for every `β < o(A)` the theory `T` has a model in which
+`≺` is well-founded of rank at least `β`, then `T` has a model in which `≺` is ill-founded
+(Barwise §VII.3).
+
+Route. Form the theory of `EpsLang A` with a further constant `M̲`, the membership diagram, `ZF⁻`,
+"`M̲` is a structure satisfying `σ̲`" for each `σ ∈ T`, "`≺^{M̲}` is well-founded", and "`≺^{M̲}`
+has rank at least `β̲`" for each ordinal `β ∈ A`. It is `Σ` on `A`. Each `A`-finite part has a
+model `H(ω₁)` with `M̲` a countable model of `T` of large enough rank, from downward
+Löwenheim–Skolem for the fragment of `T` and the sentences "rank at least `β`"
+(InfinitaryModelExistence §2.3). So by §5.3 and §6.3 there is a model `N` whose core has the
+ordinals of `A`. The structure `M` on the `N`-members of the universe of `M̲` models `T` (§6.2).
+If `≺^M` were well-founded, induction along it would put the `N`-rank of every element of `M`
+into the core, since an `N`-ordinal all of whose members lie in the core lies in the core; the
+rank of `≺^{M̲}` would then be a core ordinal at least every `β ∈ A`, against §6.3.
+
+*Needs:* InfinitaryModelExistence §2.3; §§1.6, 5.3, 6.2–6.3.
+
+**Checks.**
+
+- No theory that is `Σ` on `L_{ω₁ᶜᵏ}`, in particular no computable infinitary sentence, has the
+  well-orders as its models: each well-order type below `ω₁ᶜᵏ` would be a model, so it would
+  have an ill-founded model.
+
+### Examples
+
+- For `α = ω₁ᶜᵏ`, §6.4 returns some `a` with `ω₁^a = ω₁ᶜᵏ`, such as a Gandy basis witness of
+  §3.1.
+
+### Dependencies
+
+Layer 6 uses Layers 0–5 and InfinitaryModelExistence §2.3.
+
+## Layer 7: Nadel's bound
+
+### 7.1 Codes of structures and the back-and-forth levels
+
+For a countable relational structure `M` in a language with a coding `κ`, and an injective
+labelling `e : M → ZFSet.{0}`, define `tupleCode` and `structCode κ e`: the set of labels and, for
+each relation symbol, its code with the set of codes of the tuples in the relation.
+
+For `A` admissible with `structCode κ e ∈ A` and `ω ∈ A`, prove that `β ↦ E_β`, the set of pairs
+of tuple codes related by Tau Ceti's `TauCeti.BFEquiv β`, is `Σ`-definable with values in `A`
+for `β < o(A)`, by `Σ` recursion along the ordinals (§1.4): `E_0` is equality of atomic types,
+`E_{β+1}` adds the back and forth clauses over the labels, and a limit level is the intersection.
+The recursion handles all tuple lengths at once, since `E_{β+1}` on `n`-tuples uses `E_β` on
+`(n+1)`-tuples; this needs `ω ∈ A`.
+
+If `ω ∉ A`, then `A = V_ω`: ranks of elements of `A` lie in `A` (§1.4), so they are finite, and
+`V_ω ⊆ A` by §0.2. A structure coded in `V_ω` is finite.
+
+*Needs:* Tau Ceti `TauCeti.BFEquiv`, `TauCeti.BFEquiv.zero`; §§0.2, 1.4, 4.1.
+
+**Checks.**
+
+- For `(ℚ, <)` labelled by numerals, `E_0` is already the orbit relation on tuples of every
+  length.
+
+### 7.2 The tuple form
+
+Prove (Barwise §VII.7; Nadel 1974): for `A` admissible and `M` countable with
+`structCode κ e ∈ A`, tuples `a, b` with `BFEquiv β n a b` for every `β < o(A)` are automorphic.
+
+Route, for `ω ∈ A`. Let `E_∞ = ⋂_{β < o(A)} E_β`. If `(ā, b̄) ∈ E_∞` and some `c` has no `d` with
+`(āc, b̄d) ∈ E_∞`, `Σ` collection over the labels gives one `β* < o(A)` bounding the levels at
+which each `d` fails, so `(ā, b̄) ∉ E_{β*+1}`, and `β* + 1 < o(A)` since `o(A)` is a limit. So
+`E_∞` is a tuple back-and-forth system, and `TauCeti.IsTupleBFSystem.exists_equiv_comp_eq` gives
+the automorphism. For `ω ∉ A`, `M` is finite and `TauCeti.bfEquiv_iff_exists_equiv_comp_eq` gives
+the automorphism from the finite levels.
+
+*Needs:* Tau Ceti `TauCeti.IsTupleBFSystem`, `TauCeti.IsTupleBFSystem.exists_equiv_comp_eq`,
+`TauCeti.bfEquiv_iff_exists_equiv_comp_eq`; §§1.3, 7.1.
+
+**Checks.**
+
+- The levels must be taken jointly: in a Harrison order one element `x` has, for each
+  `β < ω₁ᶜᵏ`, a non-automorphic `BFEquiv β` partner (HigherRecursionTheory §9.5).
+
+### 7.3 The bound
+
+Prove: `internalScottRank M ≤ ordinalOf A + 1` for `M` countable with `structCode κ e ∈ A`. By
+§7.2, `o(A) ∈ orbitStable a` for every tuple `a`, so `orbitRank a ≤ o(A)`. At `A = L_{ω₁ᶜᵏ}`, with
+§3.2 putting the code of a computable structure into `A`, this is HigherRecursionTheory §9.4.
+
+*Needs:* Tau Ceti `TauCeti.internalScottRank`, `TauCeti.orbitStable`, `TauCeti.orbitRank`,
+`TauCeti.orbitRank_le`, `TauCeti.mem_orbitStable_iff_of_countable`,
+`TauCeti.internalScottRank_le_iff`, `TauCeti.internalScottRank_lt_omega0`; §§3.2, 7.2.
+
+**Checks.**
+
+- For `A = V_ω` the bound reads `internalScottRank M ≤ ω + 1`, and
+  `TauCeti.internalScottRank_lt_omega0` gives the sharper finite bound.
+- The Harrison order attains the bound at `A = L_{ω₁ᶜᵏ}` (HigherRecursionTheory §9.5).
+
+### 7.4 Scott sentences in `L_A` and Marker's bound
+
+For `A` admissible with `ω ∈ A` and `M` countable with `structCode κ e ∈ A`, prove: if
+`internalScottRank M < o(A)`, then Tau Ceti's Scott sentence `TauCeti.scottSentence M` has its code
+in `A`. At `A = L_{ω₁ᶜᵏ}` this corresponds to one direction of Nadel's theorem as stated by
+Montalbán, Theorem VI.15 (a computable structure of computable Scott rank has a computable Scott
+sentence), with HigherRecursionTheory §9.6 comparing the rank conventions.
+
+Route. `TauCeti.selfStabilizationOrdinal M ≤ internalScottRank M < o(A)`
+(`TauCeti.selfStabilizationOrdinal_le_internalScottRank`). By `Σ` recursion on `β < o(A)` as in
+§7.1, the codes of Tau Ceti's Scott formulas at level `β`, as functions of the tuple codes, are
+values in `A`; their conjunctions over all tuples are coded by sets, independent of Tau Ceti's
+enumeration (§4.1). Then `TauCeti.scottSentenceAt M β` has its code in `A` for every
+`β < o(A)`, in particular at the self-stabilization ordinal.
+
+Also prove `internalScottRank M ≤ ω₁^M + 1` for every countable `M` coded by a real (Marker,
+Theorem 11.17), from §7.3 at `A = L_{ω₁^M}[M]`, which is admissible by §3.4.
+
+*Needs:* Tau Ceti `TauCeti.scottSentence`, `TauCeti.scottSentenceAt`,
+`TauCeti.realize_scottSentence_iff`, `TauCeti.selfStabilizationOrdinal`,
+`TauCeti.selfStabilizationOrdinal_le_internalScottRank`; §§1.4, 3.4, 4.1, 7.1–7.3.
+
+**Checks.**
+
+- At `A = H(ω₁)` the hypothesis holds for every countable `M`, as `o(H(ω₁)) = ω₁`, recovering
+  that every countable structure has a Scott sentence (`TauCeti.realize_scottSentence_iff`).
+
+### Examples
+
+- `(ℚ, <)` and the random graph have internal Scott rank `1`, since tuples of the same atomic
+  type are automorphic, and Scott sentences coded in every admissible `A` with `ω ∈ A` that
+  contains their codes.
+
+### Dependencies
+
+Layer 7 uses Layers 0–1, 4 and §§3.2, 3.4.
+
+## Scope and ownership
+
+This roadmap owns Kripke–Platek set theory over pure sets and over sets with one predicate,
+admissible sets and ordinals, `Σ` reflection and recursion, the Mostowski collapse and truncation,
+the constructible hierarchy with absoluteness and condensation, the identification of `ω₁ᶜᵏ`,
+`HYP` and Spector–Gandy with their admissible forms, relative to a real, the set coding of
+`L_{ω₁ω}`, the infinitary deductive calculi with Karp completeness, Barwise completeness and
+compactness, Jensen's solid models of prescribed height with Sacks's theorem and admissible
+boundedness, and Nadel's bound with Scott sentences in admissible fragments.
+
+Other roadmaps name this material as outside their own scope: CountableStructureSpaces (Out of
+scope for this roadmap), InfinitaryModelExistence (Out of scope: the infinitary Hilbert calculus,
+its completeness, admissible fragments, Barwise compactness and Nadel's bound), HanfNumbers (Out of
+scope), CountableModelCounting (Scope and ownership), ComputabilityTheory (Scope and ownership:
+admissible recursion theory) and HigherRecursionTheory (Scope and ownership).
+
+Outside this roadmap:
+
+- admissible sets with urelements (`KPU`), `HYP_M` over a structure, the admissible cover,
+  recursively saturated and resplendent structures and the Barwise–Schlipf theorem;
+- forcing over admissible sets, which Forcing also names as outside its scope, and realizing
+  infinite sequences of admissible ordinals as `ω₁^a`;
+- interpolation for `L_{ω₁ω}` and its admissible fragments (InfinitaryModelExistence);
+- the converse of §7.4, that a Scott sentence coded in `A` bounds the internal Scott rank below
+  `o(A)`;
+- `α`-recursion, `E`-recursion, `Σ`-admissibility of uncountable structures, and fine structure
+  beyond condensation;
+- the lightface pointclasses, notations and the effective Nadel bound (HigherRecursionTheory), and
+  the forcing relation and generic extensions (Forcing).
+
+## Exact supplier contracts
+
+### From Mathlib
+
+- `ZFSet`, `ZFSet.IsTransitive`, `ZFSet.IsTransitive.subset_of_mem`, `ZFSet.mem_wf`, `ZFSet.pair`,
+  `ZFSet.range`, `ZFSet.sep`, `ZFSet.powerset`, `ZFSet.iUnion`, `ZFSet.sUnion`, `ZFSet.rank`,
+  `ZFSet.vonNeumann`, `ZFSet.card`;
+- `Ordinal.toZFSet`, `Ordinal.limitRecOn`, `Ordinal.omega0`, `Ordinal.card`, `Ordinal.ToType`,
+  `Cardinal.IsRegular`, `Cardinal.aleph0`;
+- `WellFounded.fix`, `Acc`, `Acc.rec`, `Small`, `Set.Countable`, `Function.Injective.countable`;
+- `FirstOrder.Language.sum`, `FirstOrder.Language.LHom.sumInl`,
+  `FirstOrder.Language.LHom.onSentence`, `FirstOrder.Language.constantsOn`,
+  `FirstOrder.Language.withConstants`, `FirstOrder.Language.Formula.iAlls`,
+  `FirstOrder.Language.Formula.relabel`, `FirstOrder.Language.ElementarySubstructure`,
+  `FirstOrder.Language.exists_elementarySubstructure_card_eq`, `FirstOrder.Language.Equiv`,
+  `FirstOrder.Language.IsRelational`.
+
+### From Tau Ceti
+
+- set theory: `FirstOrder.Language.set`, `ZFSet.instStructureCoe`,
+  `FirstOrder.Language.set.extensionality`, `FirstOrder.Language.set.emptySet`,
+  `FirstOrder.Language.set.pairing`, `FirstOrder.Language.set.union`,
+  `FirstOrder.Language.set.infinity`, `FirstOrder.Language.set.foundation`,
+  `FirstOrder.Language.set.separation`, `FirstOrder.Language.set.powerSet`,
+  `FirstOrder.Language.Theory.zf`;
+- bounded formulas: `FirstOrder.Language.BoundedFormula.IsDeltaZero`,
+  `FirstOrder.Language.BoundedFormula.allMem`, `FirstOrder.Language.BoundedFormula.exMem`,
+  `FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_val_comp`,
+  `FirstOrder.Language.BoundedFormula.IsDeltaZero.realize_embedding`;
+- infinitary logic: `FirstOrder.Language.BoundedFormulaω`, `FirstOrder.Language.Sentenceω`,
+  `FirstOrder.Language.Theoryω`, `FirstOrder.Language.Theoryω.Model`,
+  `FirstOrder.Language.Theoryω.Entails`, `FirstOrder.Language.Theoryω.IsSatisfiable`,
+  `FirstOrder.Language.BoundedFormulaInf.substBounds`,
+  `FirstOrder.Language.BoundedFormulaInf.setSymbSublang`, `FirstOrder.Language.Fragment`,
+  `FirstOrder.Language.Fragment.instances`;
+- model existence: `FirstOrder.Language.ConsistencyProperty`,
+  `FirstOrder.Language.ConsistencyProperty.model_existence`,
+  `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`;
+- back and forth and Scott rank: `TauCeti.BFEquiv`, `TauCeti.BFEquiv.zero`,
+  `TauCeti.IsTupleBFSystem`, `TauCeti.IsTupleBFSystem.exists_equiv_comp_eq`,
+  `TauCeti.bfEquiv_iff_exists_equiv_comp_eq`, `TauCeti.orbitStable`, `TauCeti.orbitRank`,
+  `TauCeti.orbitRank_le`, `TauCeti.mem_orbitStable_iff_of_countable`,
+  `TauCeti.internalScottRank`, `TauCeti.internalScottRank_le_iff`,
+  `TauCeti.internalScottRank_lt_omega0`, `TauCeti.selfStabilizationOrdinal`,
+  `TauCeti.selfStabilizationOrdinal_le_internalScottRank`, `TauCeti.scottSentence`,
+  `TauCeti.scottSentenceAt`, `TauCeti.realize_scottSentence_iff`.
+
+### From HigherRecursionTheory
+
+- §1.2 (`Σ¹₁`, `Π¹₁`, `Δ¹₁` with Baire-space witnesses), §1.3 (Kleene normal form), §2.1 (`O`),
+  §2.2 (the c.e. relation `<*`), §2.3 (effective transfinite recursion), §2.4 (`ω₁ᶜᵏ` and `ω₁^Y`,
+  with the computable well-orders and the ranks of computable well-founded trees), §2.6 (`O` is
+  not `Σ¹₁`), §§3.1–3.2 (the hierarchy `H_a`), §§5.1–5.2 (Kleene's theorem), §5.3
+  (relativization), §6.1 (Spector–Gandy), §6.3 (the Gandy basis theorem), §9.1 (computable
+  infinitary formulas), §9.3 (Barwise–Kreisel), §§9.4–9.5 (the effective Nadel bound and the
+  Harrison order attaining it), §9.6 (comparison of rank conventions), each relative to an oracle
+  where §3.4 needs it.
+- The prototype carries stand-ins `omega1CKRel`, `omega1CK`, `IsSigma11`, `IsDelta11` with these
+  meanings; HigherRecursionTheory's declarations replace them.
+
+### From InfinitaryModelExistence
+
+- §2.3, downward Löwenheim–Skolem for fragments of `L_{ω₁ω}`.
+
+## References
+
+| Section | Source |
+|---|---|
+| §0.1 `KP` | Marks Def. 5.1; Barwise §I.2 (for `KPU`) |
+| §§0.2–0.3 admissible sets, `V_ω`, `H(κ)` | Barwise §§II.1–II.3 |
+| §§1.1–1.3 `Σ` formulas, persistence, reflection | Barwise §§I.4, I.8 |
+| §1.4 `Σ` recursion | Barwise §§I.6, V.3 |
+| §1.6 collapse and truncation | Barwise §§I.7, II.8; Jensen Ch. 1, Lemma 21 and note (pp. 16–17) |
+| §2.3 absoluteness of `L` | Barwise §II.6; Marks Ex. 5.4 |
+| §3.1 least admissible | Marks Lemma 5.2, Cor. 5.3 (p. 44), Thm 5.9, Exs. 5.7–5.8 (p. 45) |
+| §3.3 Spector–Gandy | Marks Thm 5.11 |
+| §3.4 relativization | Marker Def. 9.37 and footnote (p. 120) |
+| §4.1 admissible languages | Barwise §III.1; Jensen Ch. 2 (p. 22), Cor. 8 (p. 24) |
+| §§4.3–4.4 calculus, Karp | Barwise §III.4 |
+| §4.5 internal calculus | Jensen Ch. 2 (pp. 19–21) |
+| §5.2 completeness | Jensen Ch. 2, Thm 7 (pp. 23–24), Lemmas 1–3 (pp. 21–22); Barwise §III.5 |
+| §5.3 Barwise compactness | Jensen Ch. 2, Cor. 8 (p. 24); Barwise §III.5 |
+| §5.4 Barwise–Kreisel | Montalbán Thm VI.22 and remark (p. 102); Marker Cor. 11.9 (p. 137) |
+| §6.1 solid models | Jensen Ch. 1, §1.2 (p. 16) |
+| §6.2 `ZF⁻`, names | Jensen Ch. 0 (p. 1); Ch. 2 (pp. 19, 24), Lemma 9 (p. 24) |
+| §6.3 prescribed height | Jensen Ch. 2, Lemma 11 (pp. 24–26) |
+| §6.4 Sacks's theorem | Jensen Ch. 2, Lemma 10 (pp. 24–25); Sacks 1976 |
+| §6.5 boundedness | Barwise §VII.3 |
+| §§7.2–7.3 Nadel's bound | Barwise §VII.7; Nadel 1974 |
+| §7.4 Scott sentences, Marker's bound | Montalbán Thm VI.15; Marker Thm 11.17 |
+
+- J. Barwise, *Admissible Sets and Structures*, Perspectives in Mathematical Logic, Springer,
+  1975.
+- R. B. Jensen, *Subcomplete Forcing and L-Forcing*, lectures at the National University of
+  Singapore, World Scientific book manuscript of 2012-07-21, Chapters 0–2, cited by printed page;
+  <https://www.math.uni-bonn.de/~raesch/jensen/jensen/pdf/Singapore_Lectures_final_version.pdf>.
+- D. Marker, *Lectures on Infinitary Model Theory*, Math 512 lecture notes, University of
+  Illinois at Chicago, Fall 2013.
+- A. Marks, *Effective descriptive set theory* (lecture notes, 2024-08-21), section 5.
+- A. Montalbán, *Computable Structure Theory: Beyond the Arithmetic* (draft, 2025-04-22).
+- M. Nadel, "Scott sentences and admissible sets", *Annals of Mathematical Logic* 7 (1974),
+  267–294.
+- G. E. Sacks, "Countable admissible ordinals and hyperdegrees", *Advances in Mathematics* 20
+  (1976).
