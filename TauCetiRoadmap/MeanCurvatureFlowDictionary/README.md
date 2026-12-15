@@ -1153,7 +1153,7 @@ That the discarded components are diffeomorphic to D̄^N or to D̄ᴺ⁻¹ × S�
   α-Andrews exactly when α ≤ N − 2 and β-uniformly two-convex exactly when β ≤ 1/(N − 2). The
   ball of radius R is an **α**-controlled initial condition exactly when (N − 1)/R ≤ γ, since
   N − 2 < N − 1 and 1/(N − 2) ≤ 2/(N − 1) for N ≥ 3.
-- The ball of radius R with (N − 1)/R ≤ γ and (N − 1)/R ≤ H_trig, an **α**-controlled initial
+- The ball of radius R with (N − 1)/R ≤ γ and (N − 1)/R < H_trig, an **α**-controlled initial
   condition by the preceding Check that satisfies item 1 at time 0, shrinks until its mean
   curvature equals H_trig and is then discarded: item 2 holds with the empty collection and item 3
   discards it because H = H_trig > H_th (Haslhofer–Kleiner (surgery) Remark 1.18).
@@ -1266,8 +1266,8 @@ below are stated in this vocabulary, and a roadmap on them uses the sections lis
 **Owned here.** The thirty sections above: smooth mean curvature flow of immersions in a
 Riemannian manifold and Lagrangian mean curvature flow (1.1); parabolic similarities and rescaled
 flows (1.2); ancient, eternal and immortal flows (1.3); the entropy (1.4); the Gaussian area of a
-measure read in any dimension k ≥ 0 (1.5), of which Varifolds §6.3b states the case 1 ≤ k ≤ N,
-the range of its Layer 6, while 1.4 reads S⁰ in dimension 0; shrinkers, the shrinking sphere,
+measure read in any dimension k ≥ 0 (1.5), of which the range 1 ≤ k ≤ N is that of Varifolds
+Layer 6, while 1.4 reads S⁰ in dimension 0; shrinkers, the shrinking sphere,
 generalized cylinders, expanders and translators (Layer 2);
 integral Brakke flows, their support, regular, singular and cylindrical points, convergence,
 tangent flows and blowdowns (Layer 3); bounded area ratios, Gaussian density, unit-regular and
