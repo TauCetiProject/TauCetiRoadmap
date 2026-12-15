@@ -2082,7 +2082,7 @@ contravariant crystal convention;
 Lecture 12, printed p.99, footnote 1 in the March 2020 version: their covariant
 normalization is the naive dual of the contravariant one. Dualizing its
 Frobenius `σ` for `ℚ_p/ℤ_p` and `p⁻¹σ` for `μ_{p∞}` gives exactly `σ` and `pσ` here.
-[Illusie, *Grothendieck and the theory of crystals*](https://www.imo.universite-paris-saclay.fr/~luc.illusie/Illusie-Pisa5.pdf),
+[Illusie, *Grothendieck at Pisa: crystals and Barsotti–Tate groups*](https://www.imo.universite-paris-saclay.fr/~luc.illusie/Illusie-Pisa5.pdf),
 §2.2, pp.3–5, fixes contravariance, `FV = VF = p` and Cartier duality.)
 *Needs:* A4.CR.7.2 (*The crystalline Dieudonné crystal of a Barsotti–Tate group*);
 CrystallineCohomology §CR.7.1 (*Filtered Frobenius coefficients on semistable models*).
@@ -2130,7 +2130,7 @@ geometry*](https://www.numdam.org/article/PMIHES_1995__82__5_0.pdf), §3.1, pp.2
 to Barsotti–Tate groups*, Lecture Notes in Math. 264 (1972), Chapter V, Theorem 1.6,
 as stated with the admissibility condition of Definition V.1.4 in
 Panny–Robert–Sferlazza, Appendix B, p.35, and used in de Jong's proof;
-Illusie, *Grothendieck and the theory of crystals*, §4.2(v), pp.17–18,
+Illusie, *Grothendieck at Pisa: crystals and Barsotti–Tate groups*, §4.2(v), pp.17–18,
 for the `p`-nilpotent base and locally nilpotent divided-power hypotheses.)
 *Needs:* A4.CR.7.2 (*The crystalline Dieudonné crystal of a Barsotti–Tate group*);
 A4.7 (*Grothendieck–Messing for abelian schemes*).
