@@ -4,9 +4,9 @@
 and modulated window. For square-integrable signals and windows, these measurements preserve
 inner products up to the window pairing. The same data describe operators in two ways.
 A square-integrable phase-space symbol determines a unique Hilbert–Schmidt operator by
-Weyl quantization. A mask on the measurements gives a localization operator. For a unit
-window and a measurable region of finite volume, the latter is a positive contraction
-whose trace is the volume. Its trace defect bounds how many eigenvalues lie away from
+Weyl quantization. A bounded or integrable mask on the measurements gives a localization
+operator. For the indicator of a measurable region of finite volume, using the same unit
+window for analysis and synthesis gives a positive contraction whose trace is the volume. Its trace defect bounds how many eigenvalues lie away from
 both zero and one.
 
 Integrability of the transform against a Gaussian defines Feichtinger’s algebra. Changing
@@ -38,6 +38,10 @@ Complex inner products are conjugate-linear in the first argument. Write `e(s) =
 A constant `C_d` depends only on the dimension and may vary between estimates.
 
 ## Layer 1: The Euclidean L² STFT
+
+The implementation names in this layer refer to [Tau Ceti’s Euclidean STFT](https://github.com/TauCetiProject/TauCeti/tree/main/TauCeti/Analysis/Fourier/STFT).
+[Suggested.lean](Suggested.lean) uses the polarized representation available at the
+roadmap pin to state the same coefficient identities.
 
 ### 1.1 Euclidean time-frequency shifts
 
@@ -108,7 +112,8 @@ This gives a weak formulation of the formal adjoint in Abreu–Gröchenig–Rome
 integrand is integrable by Cauchy–Schwarz. Deduce `adjoint_analysis_analysis`, namely
 `A_h* A_g f = ⟨g, h⟩_H f`. Division by a nonzero window pairing reconstructs the signal
 (`inv_inner_smul_adjoint_analysis_analysis`). With the same nonzero window, the
-reconstruction factor is `‖g‖₂⁻²`.
+reconstruction factor is `‖g‖₂⁻²`. In `exists_analysis_reconstruction` a single family
+realizes the almost-everywhere formula of §1.3, Moyal, weak synthesis and reconstruction.
 
 *Needs:* §1.3; Mathlib `ContinuousLinearMap.adjoint`, `ContinuousLinearMap.adjoint_inner_right`, and `MeasureTheory.L2.inner_def`.
 
@@ -124,7 +129,7 @@ coordinates `(0, −x, ω)` with the pairing and character of §1.1. Identify it
 on `H` with `D(z) = e(−x·ω/2) π(z)` for `z = (x, ω)`. Use the representation law
 and norm preservation to obtain unitarity, `D(z)* = D(−z)`
 and `D(z) D(y, η) = e((ω·y − x·η)/2) D(x + y, ω + η)`. For `f,g ∈ H` define the
-cross-ambiguity function `A(f,g)(z) = ⟨D(z)g, f⟩`. Distinguish this function from
+cross-ambiguity function `A(f,g)(z) = ⟨D(z)g, f⟩` (`ambiguity`). Distinguish this function from
 the analysis operator `A_g`. Establish the two formulas
 
     A(f,g)(x, ω) = e(x·ω/2) V_g f(x, ω)
@@ -132,7 +137,7 @@ the analysis operator `A_g`. Establish the two formulas
 
 Use §1.2 and translation by `x/2` for slice integrability, and the phase factor for
 continuity and sesquilinearity (linear in `f`). Prove `A(g,f)(z) = conj(A(f,g)(−z))`.
-Since the same phase cancels in the pairing, §1.3 gives membership in `K` and
+Since the same phase cancels in the pairing, §1.3 gives membership in `K` (`memLp_ambiguity`) and
 `⟨A(k,h), A(f,g)⟩ = ⟨k,f⟩ ⟨g,h⟩`. See Faulhuber, Definition 3.2, p. 25.
 
 *Needs:* §§1.1–1.3; Mathlib translation invariance of volume; Tau Ceti `LinearMap.schroedingerLp`, `LinearMap.coeFn_schroedingerLp` and `LinearMap.schroedingerLp_eq_polarizedSchroedingerLp`.
@@ -141,19 +146,21 @@ Checks. `A(f,f)(0) = ‖f‖₂²`. The indicator example in §1.2 gives `A(f,g)
 
 ### 2.2 Cross-Wigner distribution and Schwartz regularity
 
-Use the pullback by negation on `H` for parity `Pg(t) = g(−t)`. For `f,g ∈ H` define
-the cross-Wigner distribution and prove the change of variables in Faulhuber, Definition
+Use the pullback by negation on `H` for `parity`, written `Pg(t) = g(−t)`. For `f,g ∈ H` define
+the cross-Wigner distribution `wigner` and prove the change of variables in Faulhuber, Definition
 3.5 and Lemma 3.6, p. 31.
 
     W(f,g)(q,p) = ∫ f(q + t/2) conj(g(q − t/2)) e(−t·p) dt
                 = 2^d e(2q·p) V_(Pg) f(2q,2p).
 
+The two STFT identities in §§2.1–2.2 form `midpoint_stft`.
 For each `q` prove absolute integrability and independence of representatives. Prove
-continuity, sesquilinearity, the bound `2^d ‖f‖₂ ‖g‖₂`, membership in `K`,
+continuity, sesquilinearity, the bound `2^d ‖f‖₂ ‖g‖₂`, membership in `K` (`memLp_wigner`),
 `W(g,f) = conj(W(f,g))` and simultaneous covariance
 
     W(π(z)f, π(z)g)(w) = W(f,g)(w − z).
 
+Write `wignerL2` for the resulting class in `K`.
 For Schwartz inputs prove that the STFT, ambiguity function and Wigner distribution
 are Schwartz on phase space. Start with `SchwartzMap.prodSMul` applied to `f` and
 `conj g`. Pull back along `(x,t) ↦ (t,t−x)`, `(x,t) ↦ (t+x/2,t−x/2)` and
@@ -166,14 +173,16 @@ Checks. For even `g`, `W(g,g)(0,0) = 2^d ‖g‖₂²`. For odd `g` the sign rev
 
 ### 2.3 Symplectic Fourier duality and Wigner orthogonality
 
-Set `σ((x,ω),(y,η)) = ω·y − x·η`. On `L¹(Z)` define
+Set `σ((x,ω),(y,η)) = ω·y − x·η` (`sigma`). On `L¹(Z)` define
 
     Fσ a(z) = ∫ a(w) e(−σ(z,w)) dw = â(ω,−x).
 
-On `K` compose `Lp.fourierTransformₗᵢ` with pullback by the volume-preserving
+Use `phaseEuclidean` to transport `K` to the Hilbert product. Define
+`symplecticFourier` by composing `Lp.fourierTransformₗᵢ` with pullback by the volume-preserving
 quarter turn `J(x,ω) = (ω,−x)`. Apply `ContinuousLinearEquiv.fourier_comp` on Schwartz inputs.
 Deduce involutivity from `J² = −I` and Fourier inversion, then extend by density.
-Identify the L¹ and L² formulas almost everywhere on their common domain. Restrict
+Identify the L¹ and L² formulas almost everywhere on their common domain
+(`coeFn_symplecticFourier`). Restrict
 to a Schwartz automorphism and specialize the Fourier translation rule to get the
 multiplier `e(−σ(z,u))` for translation by `u`.
 
@@ -182,7 +191,8 @@ form with the opposite sign and the arguments reversed in the integral.
 
 Prove `Fσ W(f,g) = A(f,g)` and its inverse pointwise for Schwartz inputs by partial
 Fourier inversion. Extend by density to identities in `K` for arbitrary `f,g ∈ H`,
-using the dilation formula of §2.2 for L² continuity. Deduce
+using the dilation formula of §2.2 for L² continuity (`symplecticFourier_wigner`).
+Deduce mixed orthogonality (`inner_wignerL2`).
 
     ⟨W(k,h), W(f,g)⟩_K = ⟨k,f⟩_H ⟨g,h⟩_H.
 
@@ -201,7 +211,8 @@ as `⟨Op(a) f,k⟩`. Conjugating gives the defining equality for all `k,f ∈ H
 
     ⟨k, Op(a) f⟩_H = ⟨W(k,f), a⟩_K = ∫ a(z) W(f,k)(z) dz.
 
-Prove absolute integrability, complex linearity in `a`, `‖Op(a)‖ ≤ ‖a‖₂` and
+The predicate `IsWeyl` on `a,T` asserts the first equality with `T` in place of `Op(a)`. Establish
+existence and uniqueness (`exists_weyl`). Prove absolute integrability, complex linearity in `a`, `‖Op(a)‖ ≤ ‖a‖₂` and
 `Op(a)* = Op(conj a)`. For Schwartz symbols identify its action on Schwartz signals
 almost everywhere with `f ↦ ∫ K_a(s,t) f(t) dt`, where
 
@@ -217,10 +228,11 @@ Luef–Skrettingland, §2.6.1, p. 7, with the inner-product arguments reversed.
 ### 3.2 Rank-one operators and translations
 
 Write `R(u,v) f = ⟨v,f⟩ u` for Mathlib’s `InnerProductSpace.rankOne ℂ u v`.
-Use mixed Wigner orthogonality to prove `Op(W(u,v)) = R(u,v)` for all `u,v ∈ H`.
-Prove `Op(T_z a) = π(z) Op(a) π(z)*` for `a ∈ K` using covariance and deduce
+Use mixed Wigner orthogonality to prove `Op(W(u,v)) = R(u,v)` for all `u,v ∈ H`
+(`weyl_wignerL2`). For `a ∈ K` use the weak pairing and Wigner covariance to prove
+`Op(T_z a) = π(z) Op(a) π(z)*` and deduce
 `Op(T_z W(u,v)) = R(π(z)u, π(z)v)`. See Luef–Skrettingland, Lemma 3.2, p. 9,
-for the translation rule.
+for the translation rule with an L¹ symbol.
 
 *Needs:* §1.1, §§2.2–2.3, §3.1; Mathlib `InnerProductSpace.rankOne_apply` and translation invariance of volume.
 
@@ -229,7 +241,7 @@ Checks. For unit `u`, `Op(W(u,iu)) u = −iu`. Interchanging the windows gives `
 ### 3.3 Hilbert–Schmidt Plancherel theorem
 
 Use `Lp.curryEquiv` to view `K` as `L²(E,H)`. Apply the inverse L² Fourier
-isometry to each value via `LinearIsometryEquiv.compLpₗᵢ`, then uncurry.
+isometry to each value via `LinearIsometryEquiv.compLpₗᵢ`, then uncurry (`inverseFourierSnd`).
 Identify this isometry with the inverse partial Fourier integral on Schwartz symbols
 using the almost-everywhere slice formulas and `Integrable.coeFn_fourierInv_toLp`.
 
@@ -238,7 +250,7 @@ preserve product volume. Pullback along the first map after the partial inverse
 transform gives an isometric equivalence onto the L² kernels. Check it gives `K_a`
 of §3.1 for every Schwartz symbol.
 
-Compose with `TauCeti.kernelUnitary` to get a unitary `K ≃ S²(H)`. Prove its underlying
+Compose with `TauCeti.kernelUnitary` to get a unitary `K ≃ S²(H)` (`weyl_plancherel`). Prove its underlying
 operator is exactly `Op(a)` by §3.1, uniqueness of kernel operators and Schwartz density.
 In particular every Hilbert–Schmidt operator has a unique L² symbol and
 `‖Op(a)‖_S² = ‖a‖₂`. Compare Luef–Skrettingland,
@@ -261,7 +273,9 @@ multiplication almost everywhere, its adjoint multiplies by `conj m`, and
     ⟨k, L_m^{g,h} f⟩ = ∫ m(z) V_g f(z) conj(V_h k(z)) dz,
     ‖L_m^{g,h}‖ ≤ ‖m‖∞ ‖g‖₂ ‖h‖₂.
 
-Prove integrability, linearity in `m,h`, conjugate-linearity in `g`, the adjoint
+The predicate `IsLocalization` on `g,h,m,T` asserts the weak identity with operator `T`. The theorem
+`localization` gives this identity and the bound for the compression. Prove
+integrability, linearity in `m,h`, conjugate-linearity in `g`, the adjoint
 `L_(conj m)^{h,g}`, and positivity for `g = h` and real nonnegative masks almost
 everywhere. See Luef–Skrettingland, §2.7, p. 8, and Abreu–Gröchenig–Romero, (2.14)–(2.15).
 
@@ -271,7 +285,7 @@ Checks. The constant mask one gives `⟨g,h⟩ I`, including zero for orthogonal
 
 ### 4.2 The Weyl symbol
 
-For Schwartz masks on `Z` and Schwartz windows on `E`, prove
+For Schwartz masks on `Z` and Schwartz windows on `E`, prove `localization_weyl`.
 
     L_m^{g,h} = Op(m ∗ W(h,g)).
 
@@ -288,7 +302,7 @@ Checks. With `h = ig` the symbol is `i (m ∗ W(g,g))`.
 ### 4.3 Integrable masks, the rank-one integral and trace
 
 For `m ∈ L¹(Z, ℂ)` and `g,h ∈ H` construct a bounded linear map of the mask into
-`S¹(H)` by the trace-norm Bochner integral
+`S¹(H)` by the trace-norm Bochner integral in `localization_trace`.
 
     L_m^{g,h} = ∫ m(z) R(π(z)h, π(z)g) dz,
     ‖L_m^{g,h}‖_S¹ ≤ ‖m‖₁ ‖g‖₂ ‖h‖₂,
@@ -311,7 +325,7 @@ Checks. If `∫ m = 1` and `h = ig` the trace is `i ‖g‖₂²`. A zero window
 
 For a unit vector `u ∈ H` and bounded `T` define `B_u T(z) = ⟨π(z)u, T π(z)u⟩`.
 Prove continuity, linearity in `T`, the uniform bound `‖T‖` and positivity for positive
-operators. For each mask class of §§4.1 and 4.3 prove pointwise
+operators. For each mask class of §§4.1 and 4.3 prove the pointwise formula `berezin_localization`.
 
     B_u L_m^{g,h} = m ∗ κ,
     κ(v) = V_g u(−v) conj(V_h u(−v)).
@@ -351,7 +365,8 @@ Checks. A null region gives the zero operator. Every eigenvalue is at most `min(
 
 ### 4.6 Trace defect and the transition eigenvalues
 
-Under the hypotheses of §4.5 use the ideal inequality to make left composition by
+In `concentration_defect` use the operator and eigenbasis of §4.5 for both the trace
+identity and the count. Under the hypotheses of §4.5 use the ideal inequality to make left composition by
 `T` a bounded map on the trace class. Apply it to §4.3 and use
 `InnerProductSpace.comp_rankOne` and `ContinuousLinearMap.trace_rankOne` to prove
 `tr(T²) = ∫_Ω B_g T(z) dz`. Deduce the identity
@@ -378,7 +393,7 @@ Checks. At `δ = 1/2` the bound reads `multiplicity(1/2) ≤ 4D`. A projection h
 
 ### 5.1 The Gaussian norm and completeness
 
-Scale `SchwartzMap.gaussian` at parameter `π` by `2^(d/4)` to obtain the window
+Scale `SchwartzMap.gaussian` at parameter `π` by `2^(d/4)` to obtain `unitGaussian`, the window
 `γ(t) = 2^(d/4) exp(−π‖t‖²)` in `𝒮(E, ℂ)`. The squared L² norm before scaling
 is `2^(−d/2)` by `TauCeti.norm_toLp_gaussian_sq`. Deduce `‖γ‖₂ = 1`. Use
 `SchwartzMap.fourier_gaussian_pi` and `SchwartzMap.toLp_fourier_eq` to get
@@ -390,7 +405,8 @@ with its own norm and continuous injective linear map into `H`.
     S₀(E) = {f ∈ H | V_γ f ∈ L¹(Z)},      ‖f‖₀ = ∫ |V_γ f(z)| dz.
 
 Prove the norm axioms, `‖f‖₂ ≤ ‖f‖₀`, completeness and the inclusion of every Schwartz
-function. For the estimate use `‖V_γ f‖₂² ≤ ‖V_γ f‖∞ ‖V_γ f‖₁`. For completeness take
+function. For the estimate use `‖V_γ f‖₂² ≤ ‖V_γ f‖∞ ‖V_γ f‖₁`. The norm identifies `S₀` isometrically
+with its coefficient range in L¹. To prove this range closed (`closed_stft_range`), take
 the limit in `H` and identify the L¹ coefficient limit by pointwise convergence and
 an almost-everywhere convergent subsequence. Use the L² formulation in
 Abreu–Gröchenig–Romero, (5.1), p. 22. Compare Faulhuber, Theorem 8.17 and Definition
@@ -416,11 +432,12 @@ For `g ∈ S₀(E)` prove the joint estimate
 
     ‖g‖₂² ‖f‖₀ ≤ ‖g‖₀ ‖V_g f‖₁    for f ∈ S₀(E).
 
+The two bounds for nonzero `g` form `window_bounds`.
 For arbitrary nonzero `f,g ∈ H`, prove that `V_g f ∈ L¹` iff both inputs are in `S₀`.
 Choose `u = π(w)γ` pairing nontrivially with `g` by Moyal and use `h = γ` above.
 Exchange the inputs to obtain membership of the window. Deduce for every `f ∈ H`
 that `f ∈ S₀` iff `V_f f ∈ L¹`. See Faulhuber, (8.4), p. 111, Lemma 8.19 and Definition 8.20,
-p. 114, and Jakobsen, Propositions 4.5 and 4.10, pp. 17 and 19.
+p. 114, with both inputs nonzero in Lemma 8.19, and Jakobsen, Propositions 4.5 and 4.10, pp. 17 and 19.
 
 *Needs:* §§1.2–1.4, §2.1, §5.1; Mathlib `Integrable.integrable_convolution`, Cauchy–Schwarz and Tonelli.
 
@@ -519,7 +536,7 @@ in the momentum variable.
 By §5.2, `a ∈ S₀(Z)` iff `V_Φ a ∈ L¹` for `a ∈ K`. Under this integrability
 hypothesis integrate the operators against `V_Φ a` in trace norm. Compare the
 result in bounded operators with §3.1 applied to §5.3, giving
-`‖Op(a)‖_S¹ ≤ ‖V_Φ a‖₁`. Apply §5.2 with `C_d = ‖Φ‖₀`. Pass the
+`‖Op(a)‖_S¹ ≤ ‖V_Φ a‖₁` (`weyl_trace`). Apply §5.2 with `C_d = ‖Φ‖₀`. Pass the
 trace and the symbol integral through synthesis, using the L¹ embedding of §5.4.
 
 *Needs:* §§2.2–2.3, §§3.1–3.2, §§5.1–5.4; Mathlib Fourier inversion and `ContinuousLinearMap.integral_comp_comm`; Tau Ceti trace-class carrier, `ContinuousLinearMap.nuclearENorm_rankOne`, `ContinuousLinearMap.trace_rankOne` and `TauCeti.traceClassTraceCLM`.
@@ -529,26 +546,22 @@ Checks. `Op(Φ)` is the orthogonal projection onto the unit Gaussian. Its trace 
 
 ## Worked examples
 
-Use the notation of [Suggested.lean](Suggested.lean) with imports
-`TauCeti.Analysis.Fourier.STFT.Moyal` and
-`TauCeti.MeasureTheory.Function.Lp.Multiplication.Basic`.
-Open `MeasureTheory` and `TauCeti.TimeFrequencyAnalysis` with scoped `ENNReal` notation.
-The mixed reconstruction theorem fixes the order of the windows in localization.
+For the indicators in §1.2, conjugate-linearity in the shifted window changes
+the sign of the centering phase. At `(1, ¼)` this gives
 
-    example (g h f : H) :
-        (analysis h).adjoint (analysis g f) = inner ℂ g h • f :=
-      adjoint_analysis_analysis g h f
+    A(f,g)(1, ¼) = e(⅛) V_g f(1, ¼) = e(⅛) 2(1 − i)/π = 2√2/π.
 
-    def localization (g h : H) (m : Lp ℂ ∞ (volume : Measure (E × E))) : H →L[ℂ] H :=
-      (analysis h).adjoint ∘L Lp.multiplicationOperator m ∘L analysis g
+Take a unit window `g`, synthesis window `h = ig` and the mask `1_Ω` of §4.5.
+Since `A_h = −i A_g`, taking the adjoint contributes `+i`. Both the compression
+and the rank-one integral therefore give `i L_{1_Ω}^{g,g}`, with trace `i |Ω|`.
+For positive volume this operator fails to be self-adjoint. The spectral bounds
+of §§4.5–4.6 use the same window for analysis and synthesis.
 
-The following form of §5.2 uses any nonzero reference window with integrable
-self-coefficient. Apply the intrinsic criterion first to that window, then use norm
-equivalence twice.
+For a nonzero `γ ∈ H` with `V_γ γ ∈ L¹`, §5.2 first gives `γ ∈ S₀`.
+Changing from the Gaussian to `γ` in each membership test gives
+`integrable_stft_iff`. For nonzero `f,g ∈ H` it states
 
-    theorem integrable_stft_iff (f g γ : H)
-        (hf : f ≠ 0) (hg : g ≠ 0) (hγ : γ ≠ 0) (hself : Integrable (stft γ γ)) :
-        Integrable (stft g f) ↔ Integrable (stft γ f) ∧ Integrable (stft γ g) := sorry
+    V_g f ∈ L¹  ↔  V_γ f ∈ L¹ and V_γ g ∈ L¹.
 
 ## Scope and ownership
 
@@ -597,9 +610,9 @@ Use `LinearMap.polarizedSchroedingerLp` and its representative, norm and strong-
 in §1.1. At the same coordinates `(0,−x,ω)`, `LinearMap.schroedingerLp` contributes
 the additional factor `e(−x·ω/2)`. Use `LinearMap.schroedingerLp_eq_polarizedSchroedingerLp`
 for the comparison and `LinearMap.schroedingerSchwartz_apply` for the action on
-Schwartz inputs. For the Euclidean STFT, `TauCeti.Analysis.Fourier.STFT.Moyal`
-exports `shift`, `stft`, `analysis` and the identities of Layer 1 in
-`TauCeti.TimeFrequencyAnalysis`.
+Schwartz inputs. The Layer 1 implementation in `TauCeti.TimeFrequencyAnalysis`
+exports `shift`, `stft` and `analysis` through `TauCeti.Analysis.Fourier.STFT.Moyal`.
+The pinned signatures only require the Schrödinger action for these coefficients.
 
 ### From Tau Ceti’s L¹/L² Fourier theory
 
