@@ -1079,7 +1079,11 @@ has a model whose well-founded core has exactly the ordinals of `A`. The proof e
 language by new constants `e_x`, `x ∈ A`, a `Δ₁` class of codes that is not an element of `A`,
 with axioms putting each above every ordinal of `A`, and omits one type in one free variable: an
 ordinal above every ordinal of `A` and below every `e_x`. Its hypothesis is checked with
-`A`-finiteness (§5.2) and constant substitution (§4.5). -/
+`A`-finiteness (§5.2) and constant substitution (§4.5). The extended theory can have uncountably
+many sentences, since one code has continuum many representatives;
+`exists_countable_representative` replaces it by a countable subtheory with the same codes and
+models before Tau Ceti's `model_existence_omitting` applies, and the omitted type, indexed by
+`A`, is countable. -/
 theorem exists_model_ordinalOf_wfcCollapse {A : ZFSet.{0}} (hA : IsAdmissible A) [Countable A]
     {T : (EpsLang A).Theoryω} (hTA : ∀ σ ∈ T, code (epsCoding A) σ ∈ A)
     (hT : IsSigmaOnSet A (code (epsCoding A) '' T)) (hdiag : membershipDiagram A ⊆ T)

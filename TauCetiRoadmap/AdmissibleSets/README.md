@@ -903,20 +903,27 @@ Route, after Jensen:
 3. Add the axioms `e ∈ On` and `β̲ < e` for `e ∈ E` and ordinals `β ∈ A`, giving `T_E`. It is `Σ`
    on `A` and has a model by §5.3: an `A`-finite part mentions ordinals bounded by some
    `β* < o(A)`, and every `e` can be read as `β̲*` in a model of `T`.
-4. Take Tau Ceti's Henkin constants of `L[[ℕ]]` as Jensen's class `C`, coded by the extended
-   coding of §4.2, and the consistency property of the sets `T_E ∪ s`, `s` a finite set of
-   sentences in the constant instances of `L_A`, from which `⊥` is not internally derivable.
+4. Replace `T_E` by a countable representative `T'_E` with the same codes and models (§4.1):
+   `T_E` can be uncountable, since one code has continuum many Lean sentences, and
+   `model_existence_omitting` starts from a countable set. Internal derivability depends only on
+   codes, so the derivations below are the same for `T_E` and `T'_E`. Take Tau Ceti's Henkin
+   constants of `L[[ℕ]]` as Jensen's class `C`, coded by the retagged coding of §4.2, and the
+   consistency property of the sets `T'_E ∪ s`, `s` a finite set of sentences in the constant
+   instances of `L_A`, from which `⊥` is not internally derivable.
    Omit the type in one free variable
    `q(v) = {v ∈ On} ∪ {β̲ < v | β ∈ A} ∪ {v ≤ e | e ∈ E}`,
    the negations of Jensen's `Δ(v)` (p. 26).
-5. The hypothesis of `model_existence_omitting`: for each member `T_E ∪ s` and Henkin constant `c`
-   some `φ ∈ q` has `T_E ∪ s ∪ {¬φ(c)}` consistent. Otherwise `T_E ∪ s` derives every `φ(c)`.
+5. The hypothesis of `model_existence_omitting`: for each member `T'_E ∪ s` and Henkin constant
+   `c` some `φ ∈ q` has `T'_E ∪ s ∪ {¬φ(c)}` consistent. Otherwise `T_E ∪ s` derives every `φ(c)`.
    Pick `e ∈ E` not in `s`, by step 2. A proof object in `A` (§5.2) of `c ≤ e` uses the axioms
    `β̲ < e` only for `β` in a set in `A`, bounded by some `β₀ < o(A)`. By the internal deduction
    theorem and constant generalization (§4.5), `e` behaves as a free variable (Jensen's Claim,
    p. 26): `T_E ∪ s` derives `∀ v, (v ∈ On ∧ ⋀_{β < β₀} β̲ < v) → c ≤ v`, so `c ≤ β̲₀`, while
    `β̲₀ < c` is in `q`. So `T_E ∪ s` derives `⊥`, against consistency.
-6. Build the model `N` with `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`.
+6. Build a model of `T'_E` omitting `q` with
+   `FirstOrder.Language.ConsistencyProperty.model_existence_omitting`; `q` is countable, indexed
+   by the ordinals of `A` and by `E`. Its reduct `N` to the language of `T_E` is a model of
+   `T'_E`, hence of `T_E`.
    Every element is named by a Henkin constant, so every ordinal of `N` above every `β̲` is
    above some `e`. If the core had an ordinal `o(A)`, its `N`-preimage `δ` would be above every
    `β̲`, so `e < δ` for some `e`; then `e` is in the core, so `e = β̲` for some `β < o(A)`,
