@@ -668,7 +668,7 @@ end OrderedGraphs
 
 section KPT
 
-variable (L : FirstOrder.Language.{u, v}) (M : Type u) [L.Structure M] [TopologicalSpace M]
+variable (L : FirstOrder.Language.{u, v}) (M : Type w) [L.Structure M] [TopologicalSpace M]
   [DiscreteTopology M]
 
 /-- §3.1 (KPT Theorem 4.8; Nguyen Van Thé, Theorem 1): the automorphism group of a countable
@@ -676,7 +676,7 @@ ultrahomogeneous relational structure is extremely amenable iff its age has the 
 property. -/
 theorem extremelyAmenable_autGroup_iff [L.IsRelational] [Countable M]
     (hM : L.IsUltrahomogeneous M) :
-    ExtremelyAmenable.{u, u} (autGroup L M) ↔ EmbeddingRamsey (L.age M) := by
+    ExtremelyAmenable.{w, w} (autGroup L M) ↔ EmbeddingRamsey (L.age M) := by
   sorry
 
 variable [LinearOrder M] [Language.order.Structure M] [Language.order.OrderedStructure M]
