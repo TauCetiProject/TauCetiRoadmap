@@ -386,6 +386,27 @@ general weak/admissible module states its own hypotheses.
 
 1.2a Let f:V≃W be a complex-linear isomorphism of canonical conformal vertex algebras preserving the vacuum, translation, every integer state product, conformal vector and each specified grading submodule. Pull back a weak W-module by `Y_(f*M)(v,z)=Y_M(f(v),z)`, retaining the same underlying vector space. Construct the inverse pullback along f⁻¹ and prove an equivalence of the actual weak-module categories whose map on morphisms is the same all-mode-preserving linear map. Prove identities, composition and the two inverse structure formulas. The integer mode/field dictionary is `Y_M(v,z)=Σ_(n∈ℤ)v_(n)^M z^(−n−1)`; mode-linear and formal-field presentations must have inverse maps preserving truncation, vacuum and full all-state module Jacobi, not only homogeneous-state formulas.
 
+For the maintained-source specialization, keep the state space V and module
+carrier M distinct: compare `V →ₗ[ℂ] VOA.FormalDist (Module.End ℂ M)` with
+`V →ₗ[ℂ] VertexOperator ℂ M`, preserving every coefficient and the truncation
+bound for each state and each module vector. A dictionary proved only on
+V acting on itself does not establish this two-carrier comparison.
+
+Use the existing `TauCeti.FormalVertexAxioms.WeakModule`; prove the complete
+Jacobi comparison with maintained `VOA.WeakModule`. The source parameters
+(ℓ,m,n) correspond to native (m,n,r)=(m,ℓ,n); the source commutator sum is
+native's right side and the source iterate sum is native's left side.
+The source `cbz(n,k)` is zero for k<0 and is `gBinom(n,k.toNat)` otherwise.
+Prove equality with the integer `Ring.choose` coefficient embedded in ℂ,
+the exact `negOnePow`/integer-sign comparison, and compatibility of scalar
+actions. Reindex the ℤ-finsums through ℕ using negative-index vanishing;
+prove finite support separately wherever distributing or mapping sums needs
+it. Preserve full module Jacobi, rather than substituting locality.
+The maintained weak-module source is over its CFT-type
+`VOA.VertexOperatorAlgebra`; this specialization does not replace the general
+native weak-module targets. Both structure inverses and all-mode morphism
+transport remain proof obligations until their complete checks succeed.
+
 The conformal-vector hypothesis makes the transported L(0) exactly the original operator. Prove preservation of its actual eigenspaces and maximal generalized eigenspaces. Restrict the equivalence to admissible modules only with their specified ℕ-level decompositions and level-preserving maps, and to ordinary or generalized modules only with the same stated finite-piece, support and lower-truncation conditions. Do not replace maximal generalized eigenspaces by arbitrary chosen summands, or a global real-part bound by mere per-coset truncation. Prove finite-support projection naturality for the matched decompositions.
 
 Transport stable, generated and quotient submodules by the identity on underlying linear subspaces and the displayed all-mode equation. For any finite homogeneous lowest-weight generating family, prove preservation of its weights and generation predicate without deriving irreducibility, finite generation of arbitrary modules or complete reducibility. For the matched finite-piece classes prove compatibility with 1.3's restricted dual, its pairing/opposite-coordinate action and restricted double-dual map. This is formal transport, not tensor rigidity.
