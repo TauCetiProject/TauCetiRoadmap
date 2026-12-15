@@ -1,0 +1,41 @@
+<!--tauceti-status:v1 {"roadmap":"ArcTopologyAndDescent","to_sha":"5979d7ef2c5457804270452c081457ab4442741f","ts":"2026-12-13T09:28:07Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"aic-ness of interval rings (0.6), finite-rank approximation (0.4), smooth approximation in characteristic zero (0.7)","state":"partial"},{"id":"Layer 1","state":"untouched"},{"id":"Layer 2","remaining":"scheme-level arc-covers, noetherian-target comparison (2.2), spectral-submersion characterisation and cofiltered limits (2.7)","state":"partial"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","remaining":"interval induction specialised to Spec V (4.4); sections 4.2, 4.3 and 4.5-4.7, through the arc-descent criterion","state":"partial"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"},{"id":"Layer 8","state":"untouched"},{"id":"Layer 9","state":"untouched"},{"id":"Layer 10","state":"untouched"},{"id":"Layer 11","state":"untouched"},{"id":"Layer 12","state":"untouched"}],"readme_sha":"b7fb390e38977ae26bf2f0d43c014e7c935aeeabffc7ffc35245d4e128d7a3bd","roadmap":"ArcTopologyAndDescent","to_sha":"5979d7ef2c5457804270452c081457ab4442741f"}-->
+# Status: ArcTopologyAndDescent
+
+This file documents the status of the ArcTopologyAndDescent roadmap up until `5979d7e` (2026-12-13T09:28:07Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** The ring-level foundations are largely in place. These cover aic valuation domains, prime intervals, the prime-splitting square, prime extension, abstract interval induction, and affine arc-covers with both their comparison to v-covers and the purity criterion. Layers 0, 2 and 4 are partial. Scheme-level arc-covers, every descent statement (Layer 1, Layer 3 onward) and the arc-descent criterion itself have not begun.
+
+### Named results
+
+- **The affine arc-cover criterion.** A → B is an arc-cover exactly when, for every map from A to a valuation domain V of rank at most one, V → V ⊗_A B is pure, meaning universally injective as a map of modules ([`RingHom.isArcCover_iff_forall_isPure`](https://taucetiproject.org/docs/TauCeti/RingTheory/RingHom/ArcCover.html#RingHom.isArcCover_iff_forall_isPure)).
+- **The prime-splitting arc-cover that is not a v-cover.** Milnor squares give arc-covers ([`RingHom.isArcCover_quotientMk_prod`](https://taucetiproject.org/docs/TauCeti/RingTheory/RingHom/ArcCover.html#RingHom.isArcCover_quotientMk_prod)). So for a prime p of a valuation domain V, V → V/p × V_p is an arc-cover, and it is not a v-cover when p is neither zero nor maximal ([`not_isVCover_quotientMk_prod_algebraMap`](https://taucetiproject.org/docs/TauCeti/RingTheory/RingHom/ArcCover.html#TauCeti.ValuationRing.not_isVCover_quotientMk_prod_algebraMap)).
+- **Arc and v agree over rank-one valuation domains.** Every v-cover is an arc-cover, and out of a valuation domain of rank at most one the converse holds too ([`RingHom.isArcCover_iff_isVCover`](https://taucetiproject.org/docs/TauCeti/RingTheory/RingHom/ArcCover.html#RingHom.isArcCover_iff_isVCover)).
+- **Prime extension along aic valuation domains.** For V aic, W a valuation domain and p a prime containing the kernel with pW proper, pW is prime ([`Ideal.isPrime_map_of_ne_top`](https://taucetiproject.org/docs/TauCeti/RingTheory/Valuation/Ideal/Map.html#Ideal.isPrime_map_of_ne_top)) and contracts to p. A largest prime of W contracting to p also exists ([`Ideal.exists_isGreatest_isPrime_comap_eq`](https://taucetiproject.org/docs/TauCeti/RingTheory/Valuation/Ideal/Map.html#Ideal.exists_isGreatest_isPrime_comap_eq)).
+- **Interval induction.** This is an induction principle for properties of the closed intervals of a complete linear order that are closed under subintervals and under unions of overlapping intervals ([`TauCeti.interval_induction`](https://taucetiproject.org/docs/TauCeti/Order/Interval/Induction.html#TauCeti.interval_induction)). This is the abstract core of the roadmap's §4.4.
+
+### Notable definitions and infrastructure
+
+- **Affine arc-covers** ([`RingHom.IsArcCover`](https://taucetiproject.org/docs/TauCeti/RingTheory/RingHom/ArcCover.html#RingHom.IsArcCover)). They are stable under base change and composition, contain the identities, respect isomorphisms and satisfy right cancellation.
+- **Absolutely integrally closed rings** ([`TauCeti.IsAbsolutelyIntegrallyClosed`](https://taucetiproject.org/docs/TauCeti/RingTheory/IntegralClosure/AbsolutelyIntegrallyClosed.html#TauCeti.IsAbsolutelyIntegrallyClosed)). They carry the theory of §0.1. Every valuation domain also has [an injective local extension to an aic one](https://taucetiproject.org/docs/TauCeti/RingTheory/Valuation/AbsolutelyIntegrallyClosed.html#TauCeti.exists_injective_isLocalHom_isAbsolutelyIntegrallyClosed), with the cardinal bounds of §0.3.
+- **Interval rings and the ordered spectrum.** [Interval rings](https://taucetiproject.org/docs/TauCeti/RingTheory/Spectrum/Prime/Interval/Basic.html#PrimeSpectrum.IntervalRing) (A/p)_q have spectrum [p, q], functorial restrictions, and [filtered colimits along shrinking intervals](https://taucetiproject.org/docs/TauCeti/RingTheory/Spectrum/Prime/Interval/Colimit.html#PrimeSpectrum.isColimitIntervalRingCocone). The primes of a valuation domain form [a complete linear order](https://taucetiproject.org/docs/TauCeti/RingTheory/Spectrum/Prime/ValuationRing.html#PrimeSpectrum.instCompleteLinearOrder), with unions as suprema and intersections as infima.
+
+### Roadmap coverage
+
+- **Layer 0** is partial. §§0.1, 0.3 and 0.5 are done. §0.6 is done except for one point: no statement says that the interval rings of an aic valuation ring are aic. §0.4 (finite-rank approximation) and §0.7 (smooth approximation) have not started.
+- **Layer 2** is partial and entirely affine. §§2.3, 2.4 and 2.5 are done for ring maps. §2.2 has the comparison over rank-at-most-one valuation domains but not the equivalence for noetherian targets. §2.7 is absent, as is any scheme-level arc-cover predicate.
+- **Layer 4** is partial. §4.1 is done. The isomorphism W ⊗_V V/p ≅ W/pW, which earlier reports could not find, is an instance of the general [N ⊗_R R/I ≅ N/IN](https://taucetiproject.org/docs/TauCeti/LinearAlgebra/TensorProduct/Quotient.html#TensorProduct.AlgebraTensorModule.tensorQuotEquivQuotMapSMul), stated as a module isomorphism. §4.4 is proved for complete linear orders but not yet specialised to Spec V. §§4.2, 4.3 and 4.5–4.7 are absent.
+- **Layers 1, 3 and 5–12** are untouched.
+
+## The frontier
+
+- **Interval induction on Spec V (§4.4).** Specialise the abstract induction to prime intervals of a valuation domain. The base case is intervals of length at most one, and the hypotheses are strict outward extension at non-maximal and non-zero endpoints.
+- **Aic interval rings (§0.6).** Show that V_[p,q] is aic when V is. Quotients and localizations of aic rings are already aic.
+- **Finite-rank approximation (§0.4).** Show that a valuation ring is a filtered colimit of finite-rank valuation subrings, which can be chosen aic when V is aic.
+- **Arc-covers of schemes (§§2.2, 2.7).** Lift the affine predicate to scheme morphisms. Then prove the noetherian-target comparison and the characterisation by universal spectral submersions. A [spectral-submersion predicate](https://taucetiproject.org/docs/TauCeti/Topology/Spectral/Submersion.html#TauCeti.IsSpectralSubmersion) exists, but the characterisation waits on §1.7's universal quotientness of v-covers, which has not started.
+- **The arc-descent criterion (§4.6).** This is not reachable as stated. The roadmap's target file records that it cannot be stated at the current pins: coherent ∞-categories with cotruncated mapping spaces, the scheme v- and arc-sheaf categories and coherent totalizations are all missing. Layers 1 and 3 wait on the same suppliers. A [finite-type h-topology](https://taucetiproject.org/docs/TauCeti/AlgebraicGeometry/Sites/H.html#AlgebraicGeometry.Scheme.finiteTypeHTopology) generated by Zariski covers and proper surjections exists in the tree. However, it is not §1.3's h-site on finitely presented schemes, and it has no abstract blowup squares.

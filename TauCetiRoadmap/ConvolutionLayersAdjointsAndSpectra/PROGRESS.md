@@ -1,0 +1,12 @@
+# Progress log: ConvolutionLayersAdjointsAndSpectra
+
+An append-only record of what landed on the ConvolutionLayersAdjointsAndSpectra roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"000efc8756b421873d9cfec758ec2102825f2b12","prs":[56194],"roadmap":"ConvolutionLayersAdjointsAndSpectra","to_sha":"03c4c8828bb4e0589439c3e06b32e9cb9893cc30"}-->
+## ConvolutionLayersAdjointsAndSpectra: 2026-12-09 to 2026-12-09 (`000efc8` to `03c4c88`)
+
+The roadmap's first headline theorem landed: [the adjoint of a convolution layer is the transposed convolution](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Basic.html#TauCeti.conv2d_adjoint), for every stride (zero included), padding, kernel and output size, with no size relation assumed (TauCeti#56194). It comes with the objects it needs: the [multi-channel convolution layer](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Basic.html#TauCeti.conv2d) with stride and zero padding, the [transposed convolution](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Basic.html#TauCeti.convTranspose2d) built from zero-upsampling and the flipped, channel-transposed kernel, and the zero-extended and upsampled reads whose [pairing identity](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Basic.html#TauCeti.sum_padRead_mul_eq_sum_mul_upsampleRead) does the real work. The remark after the theorem is also proved: [with stride one and padding at most `k − 1`](https://taucetiproject.org/docs/TauCeti/Analysis/NeuralNetwork/Conv2d/Basic.html#TauCeti.convTranspose2d_one), the transposed convolution of a square kernel is an ordinary convolution with padding `k − 1 − p` of the flipped kernel. The rest is linearity in kernel and input, and worked examples matching the roadmap's checks, including one showing that the unflipped kernel [gives the wrong map](https://taucetiproject.org/docs/TauCeti/Examples/Analysis/NeuralNetwork/Conv2d.html#TauCeti.Conv2dExamples.conv2d_stride_one).
+
+Layer 1 is not finished. The gradient formula for kernel, bias and input, and the parity theorem (that same padding has the flipped convolution as its adjoint exactly when the kernel is odd), are still to come. Circular convolution and its spectrum, the norm bounds and max pooling have not been started.

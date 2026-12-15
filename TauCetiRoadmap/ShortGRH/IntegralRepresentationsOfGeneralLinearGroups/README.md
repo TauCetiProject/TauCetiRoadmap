@@ -1,55 +1,65 @@
 # Integral representations of general linear groups
 
 **Summary.** This roadmap states the background on general linear groups that the shorter proof uses, in the forms in
-which it uses it. The standard theory is the reference for this background: the irreducible representations of
-`GL_N(ℂ)` of a given highest weight and the Weyl and dual Weyl lattices of `GL_N` over the integers; the class
-functions of the finite groups `GL_n(𝔽_q)` under Harish-Chandra induction, with Green's cuspidal characters, the
-Steinberg character and Shintani descent; the Jacquet modules, the Satake isomorphism and the unitary dual of `GL_N`
-over a non-archimedean local field. The roadmap states its results on these standard objects through the comparison of
-Layer 7. The objects of the route, a model in coordinates, a ring of class functions on all square matrices and linear
-forms that are eigenforms at pro-`p` Iwahori level, are one way to prove them, and the proofs of the route, in Layers
-1–6, are stated on them. The route has two halves.
+which it uses it. The standard theory is the reference for this background: the irreducible representations of `GL_N(ℂ)`
+of a given highest weight and the Weyl and dual Weyl lattices of `GL_N` over the integers; the class functions of the
+finite groups `GL_n(𝔽_q)` under Harish-Chandra induction, with Green's cuspidal characters, the Steinberg character and
+Shintani descent; the Jacquet modules, the Satake isomorphism and the unitary dual of `GL_N` over a non-archimedean
+local field. Layers 1–3 are stated on the standard objects themselves: the dual Weyl and Weyl modules of `∏_τ GL(n_τ)`
+over a commutative ring are introduced in their polynomial model (1.1), and the results of these layers are calculations
+in that model. For Layers 4–6 the roadmap states its results on the standard objects through the comparison of Layer 7.
+The objects of the route there, a ring of class functions on all square matrices and linear forms that are eigenforms at
+pro-`p` Iwahori level, are one way to prove them, and the proofs of the route, in Layers 4–6, are stated on them. Where
+a result of Layers 1–6 is a consequence of a theorem of the standard theory stated in another roadmap, it is derived
+from that theorem: the representation over `ℂ` (1.3 (g)), Schur's lemma, irreducibility and Schur orthogonality (2.4
+(a)–(c)), and the orthonormality of Green's functions `τ_P` and the irreducibility and degree of the characters `Ξ_c`
+(4.4 (b), (c), 5.3 (a), (b)). The route has two halves.
 
-The first half (Layers 1–3) is the theory of the polynomial representations of a product `∏_τ GL(n_τ)` over an
-arbitrary commutative ring, in a model by polynomials in a matrix of variables. The representation of a weight `κ`
-(numbers of columns of each height) is the dual `W_R(κ)` of the module `∇_R(κ)` of polynomials that are semi-invariant
-under upper triangular matrices acting on the columns; for one place it is, over `ℂ`, the irreducible representation
-whose highest weight is the vector of row lengths of `κ`, and over `ℤ` the Weyl lattice of that weight (7.1). The
-module `∇_R(κ)` has a basis of products of minors that is the same over every ring (1.2); a family of matrices acts on
-`W_R(κ)` by its Schur matrix (1.3). Over the integers `W_ℤ(κ)` carries an integral, symmetric, positive definite Gram
-matrix, the restriction of the standard form on tensors (2.1). The Fock (Fischer) pairing of polynomials inverts this
-Gram matrix up to one integer, the hook number, which therefore bounds every denominator between the lattice and its
-dual (2.2). Then come the adjoint formula and a bound of Schur matrices by singular values (2.3), Schur's lemma,
-irreducibility under the compact group and Schur orthogonality (2.4), multiplication of semi-invariants (2.5), duals
-and the invariant pairing of dual weights (3.1), mixed weights and their Cartan product (3.2), and integral branching
-maps from `GL(n + 1)` to `GL(n) × GL(1)` (3.3, 3.4), whose norm bound does not see the short columns of the diagram.
+The first half (Layers 1–3) is the theory of the Weyl and dual Weyl modules of a product `∏_τ GL(n_τ)` over an
+arbitrary commutative ring `R`, in the polynomial model. A weight `κ` (numbers of columns of each height) names a
+dominant weight `λ_κ`, its vector of row lengths. The dual Weyl module `∇_R(κ)` of highest weight `λ_κ`, the module
+induced from the character `λ_κ` of the lower triangular Borel subgroup, is realised as the module of polynomials in a
+matrix of variables that are semi-invariant under upper triangular matrices acting on the columns, and the Weyl module
+`W_R(κ)` is its contravariant dual (1.1); over `ℤ` they are the dual Weyl lattice and the Weyl lattice, and over `ℂ`
+both are the irreducible representation of highest weight `λ_κ` (1.2, 1.3, 2.1). The results are calculations in this
+realisation. The module `∇_R(κ)` has a basis of products of minors that is the same over every ring, for instance the
+standard bideterminants (1.2); a family of matrices, square or rectangular, acts on `W_R(κ)` by its Schur matrix
+(1.3). The contravariant form of the Weyl lattice `W_ℤ(κ)`, of value `1` at the highest weight vector, has an
+integral, symmetric, positive definite Gram matrix, the restriction of the standard form on tensors (2.1). The Fock
+(Fischer) pairing of polynomials inverts this Gram matrix up to one integer, the hook number, the product of the hook
+lengths, which therefore bounds every denominator between the Weyl lattice and the dual Weyl lattice (2.2). Then come
+the adjoint formula and a bound of Schur matrices by singular values (2.3), Schur's lemma, irreducibility under the
+compact group and Schur orthogonality (2.4), multiplication of semi-invariants (2.5), duals and the invariant pairing of
+dual weights (3.1), mixed weights and their Cartan product (3.2), and integral branching maps from `GL(n + 1)` to
+`GL(n) × GL(1)` (3.3, 3.4), whose norm bound does not see the short columns of the diagram.
 
 The second half (Layers 4–6) is `GL_n` over finite and over local fields. Over a finite field `k`, Green's cuspidal
 functions and the characters `Ξ_c` attached to squarefree polynomials `c` (labels) are defined by Green's formula in
-the ring of class functions on all square matrices, with parabolic induction as product; no Deligne–Lusztig induction
-is used (Layer 4). They are shown to be orthonormal irreducible characters through lifts to `GL_n(k′) ⋊ Gal(k′/k)` for
-extensions `k′/k`, which also give Shintani lifting of the `Ξ_c` in prime degree (Layer 5). Over a non-archimedean
-local field, Layer 6 states the pro-`p` Iwahori level structure of `GL_N`: a decomposition and a twisted conjugacy
-statement, the operators `U_t`, and *exponents*, linear forms that are eigenforms of the `U_t`; Satake's formula on
-exponents, the fact that a sorted unramified exponent is seen by spherical vectors, and chains of roots of the Hecke
-polynomial of a spherical vector in a unitary representation.
+the ring of class functions on all square matrices, with parabolic induction as product (Layer 4). On the groups
+`GL_n(k)` they are Green's cuspidal characters and their Harish-Chandra products, and their orthonormality,
+irreducibility and degree are derived from Green's theory as FiniteReductiveGroups states it, through Deligne–Lusztig
+characters (4.4, 5.3). The formal proof obtains them without Deligne–Lusztig induction, through lifts to
+`GL_n(k′) ⋊ Gal(k′/k)` for extensions `k′/k`, which also give Shintani lifting of the `Ξ_c` in prime degree (Layer 5).
+Over a non-archimedean local field, Layer 6 states the pro-`p` Iwahori level structure of `GL_N`: a decomposition and a
+twisted conjugacy statement, the operators `U_t`, and *exponents*, linear forms that are eigenforms of the `U_t`;
+Satake's formula on exponents, the fact that a sorted unramified exponent is seen by spherical vectors, and chains of
+roots of the Hecke polynomial of a spherical vector in a unitary representation.
 
-Layer 7 compares each object of the route with its standard counterpart. For one place the model of Layers 1–3 is the
-Weyl module with its contravariant form, and the hook number is the product of the hook lengths (7.1); the branching
-matrix of 3.4 is nonzero and spans the intertwiners of the multiplicity-free branching rule (7.9). On invertible
-matrices the ring of Layer 4 is the ring of class functions of the groups `GL_n(k)` under Harish-Chandra induction
-(7.2); Green's cuspidal functions of the multiplicative functions on an algebraically closed field are the negatives
-of Green's virtual characters of the Coxeter tori, the `τ_P` are Green's cuspidal characters and the `Ξ_c` their
-Harish-Chandra products (7.3); the inverse `μ` of the constant function is the Steinberg character up to the sign
-`(−1)^n` (7.4); and descent is Shintani descent, the lifts of Layer 5 recording less than Shintani's lift (7.5). The
-pro-`p` Iwahori-fixed vectors are the invariants of the Jacquet module under the diagonal matrices congruent to `1`,
-and the exponents for a character of the torus that is trivial on these matrices are the linear forms on the Jacquet
-module on which the torus acts by that character, the only exponent for any other character being zero (7.6); Satake's
-formula on exponents is, for the operators `T_j` and characters trivial on the units, the action of the spherical
-Hecke algebra on the spherical vector of a principal series, given by the Satake transform, and the roots of the Hecke
-polynomial are the Satake parameters multiplied by `q^{(N−1)/2}` (7.7); the bound and the chains of 6.8 (a), (b) are
-consequences of the classification of the unitary dual (7.8). The paragraphs **In standard terms** of Layers 1–6 state
-the results of the route in these terms.
+Layer 7 compares each object of the route of Layers 4–6 with its standard counterpart; for Layers 1–3 the
+identifications are statements of those layers, which 7.1 and 7.9 list. On invertible matrices the ring of Layer 4 is
+the ring of class functions of the groups `GL_n(k)` under Harish-Chandra induction (7.2); Green's cuspidal functions of
+the multiplicative functions on an algebraically closed field are the negatives of Green's virtual characters of the
+Coxeter tori, the `τ_P` are Green's cuspidal characters and the `Ξ_c` their Harish-Chandra products (7.3); the inverse
+`μ` of the constant function is the Steinberg character up to the sign `(−1)^n` (7.4); and descent is Shintani descent,
+the lifts of Layer 5 recording less than Shintani's lift (7.5). The pro-`p` Iwahori-fixed vectors are the invariants of
+the Jacquet module under the diagonal matrices congruent to `1`, and the exponents for a character of the torus that is
+trivial on these matrices are the linear forms on the Jacquet module on which the torus acts by that character, the only
+exponent for any other character being zero (7.6); Satake's formula on exponents is, for the operators `T_j` and
+characters trivial on the units, the action of the spherical Hecke algebra on the spherical vector of a principal
+series, given by the Satake transform, and the roots of the Hecke polynomial are the Satake parameters multiplied by
+`q^{(N−1)/2}` (7.7); the bound and the chains of 6.8 (a), (b) are consequences of the classification of the unitary dual
+(7.8). The paragraphs **In standard terms** of Layers 4–6 state the results of the route in these terms; those of Layers
+1–3 restate results of those layers in the language of the standard theory.
 
 **Where this sits in the argument.** A one-sided bound for a sum over primes gives a half-plane free of zeros of
 Dirichlet L-functions, and the bound comes from comparing an upper and a lower bound for the covolume of a lattice of
@@ -69,9 +79,17 @@ Shintani lifting and the Iwahori-level statements enter the Galois representatio
 
 - *Labels.* Under each section heading, `*Origin:*` says where its statement comes from and
   `*Method of the formal proof:*` how [ShortProof] proves it. [ShortProof] is the shorter formal proof of the family
-  `ShortGRH`; the line "[ShortProof], `path` (`declarations`)" at the end of a section names the file (under `src/`)
-  and the declarations where it proves the statement. The names of [ShortProof] occur only on that line. The sections
-  of Layer 7 are not statements of [ShortProof]; they carry `*Proof route:*` in place of the method.
+  `ShortGRH`; the line "[ShortProof], `path` (`declarations`)" at the end of a section names the file (under `src/`) and
+  the declarations where it proves the statement. The names of [ShortProof] occur only on that line. The sections of
+  Layer 7 are not statements of [ShortProof]; they carry `*Proof route:*` in place of the method, and in 7.1 and 7.9,
+  which list statements of Layers 1–3, it names where each item is stated. Where a statement of Layers 1–6 is
+  a consequence of a theorem of another roadmap (1.3 (g), 2.4 (a)–(c), 4.4 (b), (c), 5.3 (a), (b)),
+  its `*Origin:*` names that theorem, and a `*Proof route:*` paragraph after the method line gives the derivation from
+  it, citing only earlier sections and other roadmaps; that derivation is the proof this roadmap asks for, and the
+  method line records how [ShortProof] proves the statement. The statements 1.2 (f), (g), 1.3 (g), 2.1 (f), 2.4 (f),
+  3.4 (d) and the uniqueness of the form in 2.1 (b), which identify the objects of Layers 1–3 with the
+  standard ones, are not statements of [ShortProof]; a `*Proof route:*` paragraph after the method line of their
+  section gives their proof.
 - *Rings and matrices.* `R` is a commutative ring. For finite sets `a`, `b`, `M_{a×b}(R)` is the set of matrices with
   rows `a` and columns `b`; `z*` is the conjugate transpose of a complex matrix and `zᵀ` the transpose; `diag(x)` is
   the diagonal matrix of a vector `x`. `U(n)` is the group of complex unitary matrices with rows and columns `n`, with
@@ -92,17 +110,17 @@ Shintani lifting and the Iwahori-level statements enter the Galois representatio
 | `y = (y_{(τ,a),i})` | matrix of variables, row `(τ, a)` with `a ∈ n_τ`, column `i ∈ ℕ` | 1.1 |
 | `κ`, `λ_κ(τ, i)`, `‖κ‖` | weight: `κ_τ(h)` columns of height `h` at `τ`; row lengths; number of boxes | 1.1 |
 | `Δ_I`, `Π_T` | minor on the rows `I` and the first columns; product of the minors of a filling `T` | 1.1 |
-| `∇_R(κ)` | Borel semi-invariant polynomials of weight `κ` | 1.1 |
+| `∇_R(κ)` | dual Weyl module of highest weight `λ_κ`: Borel semi-invariant polynomials | 1.1 |
 | `B(κ)`, `b_i` | standard basis of products of minors, indexed by `B(κ)` | 1.1, 1.2 |
-| `W_R(κ) = R^{B(κ)}` | the Weyl module, dual to `∇_R(κ)` | 1.1 |
-| `ev_y` | evaluation vector `(b_i(y))_i` | 1.1 |
+| `W_R(κ) = R^{B(κ)}` | Weyl module of highest weight `λ_κ`, contravariant dual of `∇_R(κ)` | 1.1 |
+| `ev_y`, `v⁺_κ` | evaluation vector `(b_i(y))_i`; highest weight vector of `W_R(κ)` | 1.1 |
 | `S_κ(z)`, `d_τ` | Schur matrix of a family `z` of matrices; its determinant exponents | 1.1, 1.3 |
-| `ρ_{κ,e}` | representation of weight `(κ, e)`, `e ∈ ℤ^Φ` | 1.1 |
-| `K_κ`, `G_κ` | kernel `v_κ(yᵀx)`; integral Gram matrix | 1.1, 2.1 |
-| `⟨ξ, η⟩_G`, `‖ξ‖²_G` | hermitian Gram form `ξ*G_κη` and its norm | 1.1 |
-| `P_κ(ξ)` | polynomial `Σ_i (G_κξ)_i b_i` of a vector | 1.1 |
+| `ρ_{κ,e}` | representation of weight `(κ, e)`, `e ∈ ℤ^Φ`: the Weyl module of highest weight `λ_κ + e` | 1.1 |
+| `v_κ`, `K_κ`, `G_κ` | highest weight vector of `∇_R(κ)`; kernel `v_κ(yᵀx)`; Gram matrix of the form | 1.1, 2.1 |
+| `⟨ξ, η⟩_G`, `‖ξ‖²_G` | contravariant form of value `1` at `v⁺_κ`, on complex vectors `ξ*G_κη`; its norm | 1.1 |
+| `P_κ(ξ)` | polynomial `Σ_i (G_κξ)_i b_i` of a vector: the map from the Weyl module to the dual Weyl module | 1.1 |
 | `ι_κ`, `Λ_κ(g)` | integral embedding of `W(κ)` into tensors; action on tensors | 1.1 |
-| `⟨p, p′⟩_F`, `H(κ)` | Fock pairing `p(∂)p′(0)`; hook number `⟨v_κ, v_κ⟩_F` | 1.1 |
+| `⟨p, p′⟩_F`, `H(κ)` | Fock pairing `p(∂)p′(0)`; hook number `⟨v_κ, v_κ⟩_F`, a hook product | 1.1, 2.2 |
 | `𝓗(k)`, `∗`, `𝟙`, `μ` | class functions on all square matrices over `k`; parabolic-induction product; constant function 1; its inverse | 4.1, 4.2 |
 | `A\|_n`, `⟨A, A′⟩_n`, `δA` | rank-`n` part; inner product on `GL_n(k)`; block average | 4.1 |
 | `β_η`, `C_η` | eigenvalue sum of `η : K → ℂ`; Green's cuspidal function `(β_η·μ) ∗ 𝟙` | 4.1 |
@@ -113,7 +131,7 @@ Shintani lifting and the Iwahori-level statements enter the Galois representatio
 | `e_C`, `U_t` | mean over a compact open subgroup `C`; `U_t = e_{I₁}∘ρ(t)` | 6.1 |
 | `ξ_θ` | torus character `t ↦ ∏_i θ_i(t_i)\|t_i\|^{N−1−i}` | 6.1 |
 | `T_j`, `T_{r,j}`, `P_x` | Hecke operators of `GL_N(𝒪)`; partial Hecke sums; Hecke polynomial of a spherical eigenvector | 6.1 |
-| `V_ν` | irreducible rational representation of `GL_N(ℂ)` of highest weight `ν` | 7.1 |
+| `V_ν` | irreducible rational representation of `GL_N(ℂ)` of highest weight `ν` | 1.3 |
 | `Ind_{a,b}`, `Res_{a,b}` | Harish-Chandra induction from, and restriction to, `GL_a(k) × GL_b(k)` | 7.2 |
 | `St_n` | character of the Steinberg representation of `GL_n(k)` | 7.4 |
 | `Nm_σ`, `Sh_σ` | norm `(δσ)^{ord σ}`; Shintani lift along `σ` | 7.5 |
@@ -123,16 +141,23 @@ Shintani lifting and the Iwahori-level statements enter the Galois representatio
 
 ## Layer 1: Polynomial representations of products of general linear groups over rings
 
-This layer sets up the model (1.1), proves that the products of minors of one family of fillings are a basis of the
-semi-invariants over every ring, with Weyl's character (1.2), and gives the Schur matrices their properties (1.3).
+This layer introduces the dual Weyl and Weyl modules in the polynomial model (1.1), proves that the products of minors
+of one family of fillings, for instance the standard bideterminants, are a basis of the dual Weyl module over every
+ring, with Weyl's character, and that the model is the induced module over every ring (1.2), and gives the Schur
+matrices, the matrices of the action on the Weyl module, their properties and the representation over `ℂ` (1.3).
 
-### 1.1 The polynomial model
+<a id="11-the-polynomial-model"></a>
 
-*Origin:* definitions and conventions.
+### 1.1 The dual Weyl and Weyl modules in the polynomial model
 
-*Method of the formal proof:* the formal proof makes these definitions; the standard sets of fillings in (d) are chosen
-once and for all by a choice function among the sets with the stated properties, and the Schur and Gram matrices are
-defined as the unique coefficients of the expansions in (f) and (g).
+*Origin:* definitions and conventions: the induced module and the Weyl module of a split reductive group, with the
+contravariant form of the Weyl module (ReductiveGroups §10B), for the group `∏_τ GL(n_τ)` and in the polynomial model
+of IntegralWeylModulesOfGeneralLinearGroups (Conventions), here for several places and over every commutative ring.
+
+*Method of the formal proof:* the formal proof defines `∇_R(κ)` by the identity of (c), `W_R(κ)` as the module of
+coordinate vectors `R^{B(κ)}`, the Schur and Gram matrices as the unique coefficients of the expansions in (f) and
+(g), and the hook number as in (i); the standard sets of fillings in (d) are chosen once and for all by a choice
+function among the sets with the stated properties.
 
 (a) *Variables and minors.* `R[y]` is the polynomial ring in the variables `y_{(τ,a),i}`, `τ ∈ Φ`, `a ∈ n_τ`, `i ∈ ℕ`;
 the row `(τ, a)` has colour `τ`. For an `h`-tuple `I` of rows of one colour, `Δ_I := det(y_{I(s),t})_{s,t<h}` is the
@@ -142,28 +167,58 @@ minor on the rows `I` and the first `h` columns (`Δ_I = 1` for `h = 0`).
 diagram of `κ` at `τ` has `κ_τ(h)` columns of height `h`. Its row lengths are
 `λ_κ(τ, i) := Σ_{i<h<N_τ} κ_τ(h)` (`0 ≤ i < N_τ`) and its number of boxes is `‖κ‖ := Σ_τ Σ_h h·κ_τ(h)`. A *filling* `T`
 of `κ` gives each column of height `h` at `τ` an `h`-tuple of rows of colour `τ`, and `Π_T` is the product over the
-columns of the minors `Δ` of these tuples.
+columns of the minors `Δ` of these tuples. The weight `κ_τ` and an integer `e_τ` name the dominant weight
+`λ_κ(τ, ·) + e_τ·(1, …, 1)` of `GL(n_τ)` (`TauCeti.DominantWeight`), and every dominant weight `ν ∈ ℤ^{N_τ}` is named
+once: `κ_τ(h) = ν_{h−1} − ν_h` and `e_τ = ν_{N_τ−1}`.
 
-(c) *Semi-invariants.* `∇_R(κ)` is the `R`-module of `f ∈ R[y]` with `f(yβ) = ∏_{τ,i} β_{τ,ii}^{λ_κ(τ,i)}·f(y)` as an
-identity of polynomials in `y` and in the entries of generic upper triangular matrices `β_τ` (indexed by `ℕ`), where
-`(yβ)_{(τ,a),j} := Σ_{i≤j} y_{(τ,a),i}·β_{τ,ij}`: one upper triangular matrix for each colour, acting on the columns.
-More generally, for a colouring `c` of a finite set of rows and a finitely supported weight `l(τ, i)`, `∇_R(c, l)` is
-defined by the same identity. For one colour, `∇_R(κ)` is the module `∇_R(ν)` of
-IntegralWeylModulesOfGeneralLinearGroups §0.1 for the `N × (N − 1)` matrix of the variables in the first `N − 1`
-columns and `ν_i = λ_κ(i)` (when `N ≥ 2`): the identity for diagonal `β` says that `f` is homogeneous of degree `λ_κ(i)` in the column
-`i` (so that no later column occurs), and the identity for unitriangular `β` is the invariance under adding a multiple
-of an earlier column to a later one. That roadmap writes `λ` for the row lengths; with `λ = (λ_κ(0), …, λ_κ(N − 1))`,
-whose last entry is `0`, `∇_R(κ)` is its dual Weyl lattice `∇_R(λ)` (its Conventions).
+(c) *The dual Weyl module.* Let `G := ∏_τ GL(n_τ)`, with the diagonal torus and, in the fixed numberings, the upper
+triangular Borel subgroup `B⁺` and the lower triangular Borel subgroup `B⁻`; a family `ν = (ν_τ)` of dominant weights is
+a character of `B⁻` through its diagonal, `ν(b) = ∏_{τ,i} b_{τ,ii}^{ν_τ(i)}`. For a commutative ring `R`, the *dual Weyl
+module* of highest weight `ν` is the induced module `Ind_{B⁻}^{G}(R_ν)` of ReductiveGroups §10B, formed over `R` by the
+algebraic induction of its §1.1: the `R`-module of the regular functions `f` on `G` over `R` with
+`f(gb) = ν(b)^{−1}·f(g)` as an identity of regular functions of `(g, b)` on `G × B⁻`, on which `G` acts by
+`(a·f)(g) = f(a^{−1}g)` (the library's induced comodule `TauCeti.Comodule.induced` consists of the `F` with
+`F(bg) = ν(b)·F(g)`, `G` acting by right translation, and `f(g) = F(g^{−1})` passes from one to the other). This roadmap
+works with its *polynomial model*. `∇_R(κ)` is the `R`-module of `f ∈ R[y]` with
+`f(yβ) = ∏_{τ,i} β_{τ,ii}^{λ_κ(τ,i)}·f(y)` as an identity of polynomials in `y` and in the entries of generic upper
+triangular matrices `β_τ` (indexed by `ℕ`), where `(yβ)_{(τ,a),j} := Σ_{i≤j} y_{(τ,a),i}·β_{τ,ij}`: one upper triangular
+matrix for each colour, acting on the columns. A family `a` of square matrices over `R` acts on it by `f ↦ f(aᵀ·)`,
+where `(aᵀy)_{(τ,b),i} := Σ_c a_τ(c, b)·y_{(τ,c),i}`. By 1.2 (g), for every `e ∈ ℤ^Φ`, the map
+`f ↦ (g ↦ ∏_τ det(g_τ)^{−e_τ}·f(g^{−ᵀ}))` is an isomorphism from `∇_R(κ)`, on which `a ∈ G` acts by
+`f ↦ ∏_τ det(a_τ)^{e_τ}·f(aᵀ·)`, onto the dual Weyl module of highest weight `λ_κ + e`, over every `R`: `∇_R(κ)` is the
+dual Weyl module of highest weight `λ_κ`, and its twists by powers of the determinants are the dual Weyl modules of all
+the other dominant weights (b). More generally, for a colouring `c` of a finite set of rows and a finitely supported
+weight `l(τ, i)`, `∇_R(c, l)` is defined by the same identity. For one colour, `∇_R(κ)` is, as a module of polynomials,
+the module `∇_R(ν)` of IntegralWeylModulesOfGeneralLinearGroups §0.1 for the `N × (N − 1)` matrix of the variables in
+the first `N − 1` columns and `ν_i = λ_κ(i)` (when `N ≥ 2`): the identity for diagonal `β` says that `f` is homogeneous
+of degree `λ_κ(i)` in the column `i` (so that no later column occurs), and the identity for unitriangular `β` is the
+invariance under adding a multiple of an earlier column to a later one. That roadmap writes `λ` for the row lengths;
+with `λ = (λ_κ(0), …, λ_κ(N − 1))`, whose last entry is `0`, `∇_R(κ)` is its dual Weyl lattice `∇_R(λ)` (its
+Conventions). For several colours `∇_R(κ)` is the tensor product over `τ` of the modules of the one-place weights `κ_τ`
+(1.2 (d)).
 
 (d) *Standard basis.* For each `τ` let `B_τ` be a finite set of fillings of the one-place diagram of `κ_τ` by the rows
 `n_τ` such that, over every commutative ring, the products of minors `Π_T`, `T ∈ B_τ`, are linearly independent and
 span the span of all products of minors of fillings of `κ_τ`, and such that the character identity of 1.2 (c) holds
 for the fillings in `B_τ`; it is chosen once and for all among the sets with these properties, which exist by
-1.2 (e). They need not be the semistandard tableaux. Put `B(κ) := ∏_τ B_τ` and, for `i ∈ B(κ)`,
-`b_i := ∏_τ Π_{i_τ}` (each factor in the rows of colour `τ`).
+1.2 (e). The semistandard fillings for the fixed numbering are such a set, and any two such sets give bases that differ
+by an integer matrix with integer inverse (1.2 (f)); no statement of Layers 1–3 depends on the choice. Put
+`B(κ) := ∏_τ B_τ` and, for `i ∈ B(κ)`, `b_i := ∏_τ Π_{i_τ}` (each factor in the rows of colour `τ`).
 
-(e) *The Weyl module.* `W_R(κ) := R^{B(κ)}`, read as `Hom_R(∇_R(κ), R)` through the dual basis of `(b_i)`. For an array
-`y` over `R` (rows `(τ, a)`, columns `ℕ`), `ev_y := (b_i(y))_{i∈B(κ)} ∈ W_R(κ)`.
+(e) *The Weyl module.* For a commutative ring `R`, the *Weyl module* of highest weight `ν` is the contravariant dual of
+the dual Weyl module of highest weight `ν`, for the anti-involution `g ↦ gᵀ`. `W_R(κ) := Hom_R(∇_R(κ), R)`, the
+contravariant dual of `∇_R(κ)`: a family `g` of square matrices over `R` acts on a linear form `φ` by
+`(g·φ)(f) := φ(f(g·))`, where `f(g·)` is the polynomial `y ↦ f(gy)`, the image of `f` under `gᵀ` in the action of (c).
+So `W_R(κ)` is the Weyl module of highest weight `λ_κ` (1.2 (g)). Over a field this is the Weyl module of
+ReductiveGroups §10B: there the contravariant dual for the anti-involution `g ↦ gᵀ` carries the Weyl module to the
+induced module, and conversely by biduality. Over `ℤ` it is the Weyl lattice (2.1 (f)); for every
+`R`, `W_R(κ) = W_ℤ(κ) ⊗ R` (1.2 (d)) is the base change of the Weyl lattice, and over a ring that is not flat over `ℤ`
+the map `P_κ` of (g) from it to `∇_R(κ)` need not be injective (2.1 (f)). In the basis dual to `(b_i)`,
+`W_R(κ) = R^{B(κ)}`, and the matrices of Layers 1–3 are written in these coordinates. For an array `y` over `R` (rows
+`(τ, a)`, columns `ℕ`), `ev_y := (b_i(y))_{i∈B(κ)} ∈ W_R(κ)` is the form `f ↦ f(y)`. Let `y_p` be the array with
+`(y_p)_{(τ,a),i} = 1` if `a` has the number `i` in the fixed numbering and `0` otherwise (its blocks `y_τ` are identity
+matrices; 2.4 (d) allows other numberings). `v⁺_κ := ev_{y_p}` is the *highest weight vector* of `W_R(κ)`: it is a
+weight vector of weight `λ_κ` (2.4 (f)).
 
 (f) *Schur matrices.* Let `n′` be a second family with `N_τ ≤ N′_τ`, and `κ` a weight for `n′` that *fits* `n`:
 `κ_τ(h) = 0` for `N_τ < h < N′_τ`. Put `d_τ := κ_τ(N_τ)` if `N_τ < N′_τ` and `d_τ := 0` otherwise. For
@@ -172,56 +227,68 @@ for the fillings in `B_τ`; it is chosen once and for all among the sets with th
 `S_κ(z) ∈ M_{B′(κ)×B(κ)}(R)` is the matrix with
 `b′_i(zy) = Σ_j S_κ(z)_{ij}·b_j(y)·∏_τ det(y_τ)^{d_τ}` for every `i`, where `b′` is the basis of (d) for `n′` and `κ`,
 and `b` that for `n` and the restriction of `κ` to the heights `< N_τ` (its existence and uniqueness are 1.3 (a)). For
-`n′ = n` and `e ∈ ℤ^Φ`, `ρ_{κ,e}(g) := ∏_τ det(g_τ)^{e_τ}·S_κ(g)` for `g ∈ ∏_τ GL(n_τ, R)` is the *representation of
-weight `(κ, e)`* (a homomorphism by 1.3 (b)), of highest weight `λ_κ + e`.
+`n′ = n`, `S_κ(g)` is the matrix of the action of `g` on the Weyl module `W_R(κ)` of (e), by the definition of that
+action. For rectangular `z` it is the matrix of the transpose of `f ↦ f(z·)`, read in the bases `(b′_i)` and
+`(b_j·∏_τ det(y_τ)^{d_τ})`: a map from the Weyl module for `n` to the Weyl module for `n′`. For `n′ = n` and
+`e ∈ ℤ^Φ`, `ρ_{κ,e}(g) := ∏_τ det(g_τ)^{e_τ}·S_κ(g)` for `g ∈ ∏_τ GL(n_τ, R)` is the *representation of weight
+`(κ, e)`* (a homomorphism by 1.3 (b)): by 1.2 (g) and (e), it is the action of `G` on the Weyl module of highest
+weight `λ_κ + e` (each `e_τ` standing for `e_τ·(1, …, 1)`), over a field that of ReductiveGroups §10B, and over `ℂ`
+the irreducible rational representation of that highest weight (1.3 (g)).
 
-(g) *Kernel and Gram matrix.* `v_κ := ∏_τ ∏_{1≤h<N_τ} Δ_{τ,h}^{κ_τ(h)}`, with `Δ_{τ,h}` the leading `h × h` minor of the
-rows of colour `τ` in the fixed numbering, and
-`K_κ(x, y) := ∏_τ ∏_{1≤h<N_τ} det(Σ_{a∈n_τ} y_{(τ,a),s}·x_{(τ,a),t})_{s,t<h}^{κ_τ(h)} ∈ ℤ[x, y]`, that is `v_κ(yᵀx)`.
-The *Gram matrix* `G_κ ∈ M_{B(κ)}(ℤ)` is the matrix of coefficients in `K_κ(x, y) = Σ_{i,j} (G_κ)_{ij}·b_i(x)·b_j(y)`
-(existence and uniqueness: 2.1 (b)). For complex vectors, `⟨ξ, η⟩_G := ξ*G_κη` and `‖ξ‖²_G := ⟨ξ, ξ⟩_G`. The
-*polynomial* of `ξ ∈ W_R(κ)` is `P_κ(ξ) := Σ_i (G_κξ)_i·b_i ∈ ∇_R(κ)`.
+(g) *Kernel, Gram matrix and the contravariant form.* `v_κ := ∏_τ ∏_{1≤h<N_τ} Δ_{τ,h}^{κ_τ(h)}`, with `Δ_{τ,h}` the
+leading `h × h` minor of the rows of colour `τ` in the fixed numbering, is the highest weight vector of `∇_R(κ)`, and
+`K_κ(x, y) := ∏_τ ∏_{1≤h<N_τ} det(Σ_{a∈n_τ} y_{(τ,a),s}·x_{(τ,a),t})_{s,t<h}^{κ_τ(h)} ∈ ℤ[x, y]`, that is `v_κ(yᵀx)`, is
+the *kernel*. The *Gram matrix* `G_κ ∈ M_{B(κ)}(ℤ)` is the matrix of coefficients in
+`K_κ(x, y) = Σ_{i,j} (G_κ)_{ij}·b_i(x)·b_j(y)` (existence and uniqueness: 2.1 (b)). The form `⟨ξ, η⟩_G := ξᵀG_κη` on
+`W_ℤ(κ)`, for which `⟨ev_x, ev_y⟩_G = K_κ(x, y)`, is the *contravariant form* of the Weyl lattice: the one symmetric
+bilinear form with `⟨g·ξ, η⟩_G = ⟨ξ, gᵀ·η⟩_G` for every family `g` of square integer matrices and `⟨v⁺_κ, v⁺_κ⟩_G = 1`
+(2.1 (b)), the top-normalised integral contravariant form of ReductiveGroups §10B for the anti-involution `g ↦ gᵀ`. On
+complex vectors it is the hermitian form `⟨ξ, η⟩_G := ξ*G_κη`, and `‖ξ‖²_G := ⟨ξ, ξ⟩_G`. The *polynomial* of
+`ξ ∈ W_R(κ)` is `P_κ(ξ) := Σ_i (G_κξ)_i·b_i ∈ ∇_R(κ)`, the polynomial with `η(P_κ(ξ)) = ηᵀG_κξ` for every `η ∈ W_R(κ)`:
+`P_κ` is the map from the Weyl module to the dual Weyl module induced by the form, the normalised map of ReductiveGroups
+§10B. It sends `v⁺_κ` to `v_κ` (2.1 (d)) and carries the action of (e) to that of (c) (2.1 (c), (e)).
 
 (h) *Tensors.* `CF(κ)` is the set of fillings of `κ` whose columns are strictly increasing sequences of row numbers;
 it indexes the basis tensors of `⊗_{columns} Λ^h(R^{n_τ})`. The *tensor embedding* `ι_κ ∈ M_{CF(κ)×B(κ)}(ℤ)` has as row
-`T` the coordinates of `Π_T` in the basis `(b_i)`. For square `g_τ`, `Λ_κ(g) ∈ M_{CF(κ)}(R)` has entry at `(T, T′)` the
-product over the columns of the minors of `g_τ` with rows from `T` and columns from `T′`.
+`T` the coordinates of `Π_T` in the basis `(b_i)`. It is the embedding of the Weyl lattice `W_ℤ(κ)` into the tensor
+product, over the columns, of the exterior powers `Λ^h(ℤ^{n_τ})`, the transpose of the map from that tensor product
+onto `∇_ℤ(κ)` that sends the basis tensor of `T` to `Π_T` (2.1 (a)). For square `g_τ`, `Λ_κ(g) ∈ M_{CF(κ)}(R)` has entry
+at `(T, T′)` the product over the columns of the minors of `g_τ` with rows from `T` and columns from `T′`.
 
 (i) *Fock pairing and hook number.* For polynomials `p = Σ_α p_α y^α`, `p′ = Σ_α p′_α y^α`,
 `⟨p, p′⟩_F := Σ_α α!·p_α·p′_α` (`α! = ∏ α_x!`), which is `p(∂)p′` at `0`. The *hook number* is
-`H(κ) := ⟨v_κ, v_κ⟩_F ∈ ℤ`. This pairing is bilinear over every `R`; the Fischer form of
-IntegralWeylModulesOfGeneralLinearGroups (Conventions), which is conjugate-linear in the first argument, is
-`(p, p′) ↦ ⟨p̄, p′⟩_F` on complex polynomials, and the two agree on real ones. For one colour, `v_κ` is the
-highest-weight vector `v_λ` of that roadmap, `λ` the row lengths of `κ`, and `H(κ)` is its `⟨v_λ, v_λ⟩_F`; for several
-colours `H(κ)` is the product of these numbers over `τ`, the pairing being multiplicative on products of polynomials
-in disjoint sets of variables.
+`H(κ) := ⟨v_κ, v_κ⟩_F ∈ ℤ`, the Fock norm of the highest weight vector. It is the product, over `τ` and over the boxes
+of the Young diagram with rows `λ_κ(τ, 0) ≥ λ_κ(τ, 1) ≥ ⋯`, of the hook lengths (2.2, In standard terms;
+`YoungDiagram.hookLength`; at each `τ` the number `H(μ)` of IntegralWeylModulesOfGeneralLinearGroups, Conventions, for
+`μ` these rows). This pairing is bilinear over every `R`; the Fischer form of IntegralWeylModulesOfGeneralLinearGroups
+(Conventions), which is conjugate-linear in the first argument, is `(p, p′) ↦ ⟨p̄, p′⟩_F` on complex polynomials, and
+the two agree on real ones. For one colour, `v_κ` is the highest-weight vector `v_λ` of that roadmap, `λ` the row
+lengths of `κ`, and `H(κ)` is its `⟨v_λ, v_λ⟩_F`; for several colours `H(κ)` is the product of these numbers over `τ`,
+the pairing being multiplicative on products of polynomials in disjoint sets of variables. Substitutions by a matrix and
+by its transpose are adjoint for the pairing: for a family `z` of matrices `z_τ ∈ M_{n′_τ×n_τ}(R)`, a polynomial `p` in
+the rows `n′` and a polynomial `p′` in the rows `n`, `⟨p(z·), p′⟩_F = ⟨p, p′(zᵀ·)⟩_F`, where `p(z·)` is `y ↦ p(zy)`.
+Both sides are polynomials in the entries of `z` with integer coefficients, and over `ℚ` it suffices to take for `p`,
+`p′` powers of linear forms, for which `⟨ℓ_c^m, ℓ_d^m⟩_F = m!·(c·d)^m`.
 
-**In standard terms.** For one place, with `GL(n, ℂ)` identified with `GL_N(ℂ)` through the fixed numbering and
-`λ_κ := (λ_κ(0), …, λ_κ(N − 1))`, `ρ_{κ,e}` is the irreducible rational representation of highest weight
-`λ_κ + e·(1, …, 1)` (RepresentationTheory/ClassicalGroups §3.3); for several places it is the external tensor product
-over `τ` of these representations of the groups `GL(n_τ, ℂ)` (7.1 (a)). `⟨·,·⟩_G` is its invariant inner product,
-contravariant and of value `1` at the highest weight vector (7.1 (b)). For one place `∇_ℤ(κ)` is the dual Weyl lattice
-`∇_ℤ(λ_κ)` of IntegralWeylModulesOfGeneralLinearGroups, `P_κ` maps `W_ℤ(κ)` onto its Weyl lattice `Δ_ℤ(λ_κ)` and
-carries `⟨·,·⟩_G` to the normalised Fischer form of that roadmap (7.1 (c)), and `H(κ)` is the product over the places
-of the products of the hook lengths of the diagrams (7.1 (d)). The names agree with the literature: for one place
-`W_R(κ) = W_ℤ(κ) ⊗ R` is the Weyl lattice of highest weight `λ_κ`, tensored with `R` and written in the coordinates
-dual to the basis `(b_i)`, and the hook number is the product of the hook lengths.
-
-*Needs:* Mathlib `MvPolynomial`, `Matrix.det`.
+*Needs:* Tau Ceti `TauCeti.Comodule.induced`; Mathlib `MvPolynomial`, `Matrix.det`.
 
 [ShortProof], `Lib/GLn/SchurModule/Basic` (`New.MatrixPoly`, `New.minor`, `New.tableauPoly`, `New.diagramWeight`,
 `New.nabla`, `New.IsTableauBasis`, `New.BasisTableau`, `New.WeylIndexFamily`, `New.nablaBasis`, `New.weylEval`,
 `New.schurDetExp`, `New.FitsRanks`, `New.schur`, `New.highestPoly`, `New.weylKernel`, `New.weylGram`, `New.toPoly`,
-`New.fockPairing`, `New.hookNumber`); `Lib/GLn/SchurModule/TensorModel` (`New.ColumnFilling`, `New.fillingPoly`,
-`New.fillingMatrix`, `New.minorsMatrix`)
+`New.fockPairing`, `New.hookNumber`, `New.fockPairing_linSubst`, `New.fockPairing_rowSubst`);
+`Lib/GLn/SchurModule/TensorModel` (`New.ColumnFilling`, `New.fillingPoly`, `New.fillingMatrix`, `New.minorsMatrix`)
 
-### 1.2 A basis of products of minors over every ring, and its character
+<a id="12-a-basis-of-products-of-minors-over-every-ring-and-its-character"></a>
 
-*Origin:* adapted from De Concini, Eisenbud and Procesi (1980), the standard bideterminants of a given shape form a
-basis of the span of the bideterminants on initial columns, over any commutative ring: here for rows of several
-colours at once, with the span identified with the module of semi-invariants over every commutative ring (zero
-divisors allowed), for some family of fillings that is the same over every ring and is not identified with the
-semistandard tableaux, and with Weyl's quotient of alternants for one colour.
+### 1.2 Bases of products of minors over every ring, the character, and the induced module
+
+*Origin:* (a)–(e) are adapted from De Concini, Eisenbud and Procesi (1980), the standard bideterminants of a given
+shape form a basis of the span of the bideterminants on initial columns, over any commutative ring: here for rows of
+several colours at once, with the span identified with the module of semi-invariants over every commutative ring (zero
+divisors allowed), for some family of fillings that is the same over every ring, and with Weyl's quotient of
+alternants for one colour. (f), that the semistandard fillings are such a family, is published (De Concini, Eisenbud
+and Procesi (1980)), derived here from (b) and (c); (g), the identification of the module of semi-invariants with the
+induced module of ReductiveGroups §10B over every commutative ring, is this roadmap's own formulation.
 
 *Method of the formal proof:* induction on the number of rows. One row `x` is set apart; polynomials are read as
 polynomials in its variables over the ring of polynomials in the other rows, with monomials compared lexicographically
@@ -234,6 +301,38 @@ leading terms with unit coefficients, hence are independent, and they span by su
 induction hypothesis; no step depends on the ring. For (c) the same recursion is compared with the expansion of the
 alternant along `x`. For (e), (a)–(c) are applied to one colour and the columns of `κ_τ`; distinct indices `x` give
 distinct fillings, since their products of minors are independent, so the `I_x` form a set as 1.1 (d) asks.
+
+*Proof route:* (f) and (g), which are not statements of the formal proof. (f) By (a) the products `Π_T`, `T`
+semistandard, lie in `∇_ℤ(c, l)`. Order the variables row by row, the rows in the order given by `e` and, within a row,
+the columns in increasing order, and compare monomials lexicographically (Mathlib `MonomialOrder`). The leading monomial
+of a minor on increasing rows and initial columns is its diagonal, with coefficient `1`, so the leading monomial of
+`Π_T` is `∏_j ∏_{s<h_j} y_{T(j,s),s}`, with coefficient `1`; its exponents in the column `s` record the entries of the
+row `s` of the diagram of `T`, and a weakly increasing row is determined by the multiset of its entries, so distinct
+semistandard `T` have distinct leading monomials. Hence the `Π_T`, `T` semistandard, are linearly independent over every
+commutative ring. Dividing (c) by the alternant `det(u_{e(a)}^{b})`, a nonzero polynomial, the sum over `x ∈ X` of the
+content monomials `∏_j ∏_{s<h_j} u_{I_x(j,s)}` is the quotient of the two alternants, which by Jacobi's bialternant
+formula (`TauCeti.diagramSchurPoly_mul_alternant`, for the Young diagram with rows `l(0) ≥ l(1) ≥ ⋯`, with the columns
+of both alternants in the reverse order) is the Schur polynomial `TauCeti.diagramSchurPoly`, the sum of the content
+monomials of the semistandard fillings (`TauCeti.BoundedSSYT`, read through `e`). This is (c) for the semistandard
+family, and at `u = (1, …, 1)` it gives as many semistandard fillings as elements of `X`. Over a field `k`, `∇_k(c, l)`
+has dimension `|X|` by (b), so the `Π_T`, `T` semistandard, are a basis of it. Over `ℤ`, by (b) they are integer
+combinations of the `Π_{I_x}`, by a square matrix that is invertible modulo every prime by the case of the fields `𝔽_p`;
+its determinant is `±1`, so they are a `ℤ`-basis of `∇_ℤ(c, l)`, and by (b) an `R`-basis of `∇_R(c, l)` for every `R`.
+The products of minors of two families as in (b) are two `ℤ`-bases of `∇_ℤ(c, l)`, so the matrix between them has
+integer entries and an inverse with integer entries. (g) Let `ν := λ_κ + e`. For `f ∈ ∇_R(κ)` put
+`F(g) := ∏_τ det(g_τ)^{−e_τ}·f(g^{−ᵀ})`. The substitution `y = g^{−ᵀ}`, `β = b^{−ᵀ}`, `b` lower triangular and so `β`
+upper triangular with `β_{τ,ii} = b_{τ,ii}^{−1}`, turns the identity of 1.1 (c), specialised to such `β`, into
+`F(gb) = ν(b)^{−1}·F(g)`, because `det(b_τ)^{−e_τ}·∏_i β_{τ,ii}^{λ_κ(τ,i)} = ∏_i b_{τ,ii}^{−ν_τ(i)}`; and
+`F(a^{−1}g) = ∏_τ det(a_τ)^{e_τ}·det(g_τ)^{−e_τ}·f(aᵀg^{−ᵀ})`, which is the image of `∏_τ det(a_τ)^{e_τ}·f(aᵀ·)`. So the
+map is defined and carries the actions to each other. It is injective: `f` involves only the columns `0, …, N_τ − 2` at
+each `τ`, and for a lexicographic order as in (f) the leading term of `∏_τ det(y_τ)` is the product of the diagonals,
+with coefficient `1`, so `∏_τ det(y_τ)` is not a zero divisor of `R[y]`. Let `F` be in the induced module and
+`F̃(y) := F(y^{−ᵀ})`, an element of `R[y][∏_τ det(y_τ)^{−1}]` (in the blocks `y_τ`) with
+`F̃(yβ) = ∏_{τ,i} β_{τ,ii}^{ν_τ(i)}·F̃(y)` for upper triangular `β` with invertible diagonal. For `m ∈ ℕ^Φ` large with
+`m_τ + e_τ ≥ 0`, `∏_τ det(y_τ)^{m_τ}·F̃` is a polynomial semi-invariant of the weight `κ` with `m_τ + e_τ` further
+columns of height `N_τ` (an identity of polynomials in `β` holds as soon as it holds after inverting
+`∏_{τ,i} β_{τ,ii}`), so by (d) it is `Σ_i x_i·b_i·∏_τ det(y_τ)^{m_τ+e_τ}` with `x_i ∈ R`. Hence
+`F̃ = ∏_τ det(y_τ)^{e_τ}·Σ_i x_i b_i`, and `F` is the image of `Σ_i x_i b_i`. The basis and base change follow from (d).
 
 Let `m` be a finite set of rows with a colouring `c : m → Φ`, and `J` a finite set of columns, the column `j` of colour
 `τ_j` and height `h_j ≥ 0`; let `l(τ, i) := #{j : τ_j = τ, h_j > i}`. A filling `I` gives each column `j` an
@@ -257,22 +356,43 @@ additive subgroup `A ⊂ R` contains all coefficients of `Σ_j x_j·b_j·∏_τ 
 finite set of fillings of the diagram of `κ_τ` by `n_τ` with the properties asked of `B_τ` in 1.1 (d); so the sets
 chosen there have them.
 
+(f) *The semistandard family.* If there is only one colour, `e` is a bijection as in (c) and every `h_j ≤ M`, place the
+columns in a fixed order of decreasing height. The fillings whose entries, read through `e`, increase strictly down
+each column and weakly along each row of the resulting diagram (the *semistandard* fillings; their products of minors
+are the *standard bideterminants*) form a family as in (b), and (c) holds for them. For any two families
+`(I_x)_{x∈X}` and `(I′_x)_{x∈X′}` as in (b), the matrix that expresses the `Π_{I′_x}` in the `Π_{I_x}` has integer
+entries and an inverse with integer entries.
+
+(g) *The induced module.* For every commutative ring `R` and every `e ∈ ℤ^Φ`, with `f(g^{−ᵀ})` the value of `f` at the
+array whose block `y_τ` is `(g_τ^{−1})ᵀ` and whose other entries are `0`, the map
+`f ↦ (g ↦ ∏_τ det(g_τ)^{−e_τ}·f(g^{−ᵀ}))` is an isomorphism of `R`-modules from `∇_R(κ)` onto the dual Weyl module
+`Ind_{B⁻}^{G}(R_{λ_κ+e})` of 1.1 (c), and it carries the action `f ↦ ∏_τ det(a_τ)^{e_τ}·f(aᵀ·)` of the points `a` of `G`
+to the action `(a·F)(g) = F(a^{−1}g)`. So the dual Weyl module of every family of dominant weights is free of finite
+rank over every commutative ring, with the basis that corresponds to `(b_i)`, and commutes with base change.
+
 The library has neither general column heights over a ring nor the identification of the span with the
 semi-invariants. On Tau Ceti's main branch, later than the revision pinned here: the case of a single column height,
 for the algebra generated by the maximal minors, over any commutative ring (`TauCeti.pluckerBasisSubalgebra`), to
-build on. IntegralWeylModulesOfGeneralLinearGroups §0.1 states (a) and (b) for one colour over integral domains, for
-the semistandard family.
+build on. IntegralWeylModulesOfGeneralLinearGroups §0.1 states the basis theorem for the semistandard family, for one
+colour over integral domains; (f) gives it over every commutative ring, through (b).
 
-**In standard terms.** For one place, `∇_R(κ)` is the module `∇_R(λ_κ)` of IntegralWeylModulesOfGeneralLinearGroups
-(Conventions; 1.1 (c)), which is the dual Weyl lattice for `R = ℤ` and, for `R = ℂ` with `g` acting by `f ↦ f(gᵀ·)`,
-the irreducible representation of highest weight `λ_κ` (7.1 (a), (c)). (b) and (d) give a basis of products of minors
-of it over every commutative ring, of which §0.1 there gives the semistandard form over integral domains, and (c) says
-that the contents of the fillings `I_x` have as generating function the Schur polynomial of the row lengths
-`l(0) ≥ l(1) ≥ ⋯`, as the contents of the semistandard tableaux do.
+**In standard terms.** (b), (d) and (f) are the standard basis theorem for the dual Weyl module of `∏_τ GL(n_τ)`, the
+induced module by (g), over every commutative ring: it is free on the products over `τ` of standard bideterminants,
+compatibly with base change, `∇_R(κ) = ∇_ℤ(κ) ⊗ R`; for one place `∇_ℤ(κ)` is the dual Weyl lattice `∇_ℤ(λ_κ)` of
+IntegralWeylModulesOfGeneralLinearGroups (Conventions; 1.1 (c)). (c) says that the character of the dual Weyl module
+is, at each `τ`, the Schur polynomial of the row lengths `l(0) ≥ l(1) ≥ ⋯`, the generating function of the contents of
+the fillings `I_x` and of the semistandard fillings alike.
+
+**Checks.** (g) for `GL_1` and `κ` empty: `∇_R(κ) = R`, and `1 ↦ g^{−e}`, on which `a` acts by `a^{e}`: weight `e`,
+not `−e`. For `GL_2`, `κ(1) = 1` and `g = [[a, b], [c, d]]`, the first column of `g^{−ᵀ}` is `(d, −b)/det g`, so the
+images of `y_{0,0}`, `y_{1,0}` span `ℤ·d/det g ⊕ ℤ·b/det g` for `e = 0`, of weights `(1, 0)` and `(0, 1)`, the
+standard representation, and `ℤ·d ⊕ ℤ·b` for `e = −1`, of weights `(0, −1)` and `(−1, 0)`, its dual. Induction from
+`B⁺` in place of `B⁻` would give `0` for both weights.
 
 *Needs:* 1.1 (a)–(c) (minors, weights, semi-invariants), for (e) also 1.1 (d) (the properties asked of the standard
-sets), and for (d) 1.1 (d)–(f) (the standard sets and the blocks `y_τ`); Mathlib `MvPolynomial`, `MonomialOrder`,
-`Matrix.det`.
+sets), and for (d) and (g) 1.1 (d)–(f) (the standard sets and the blocks `y_τ`); Tau Ceti
+`TauCeti.diagramSchurPoly_mul_alternant`, `TauCeti.BoundedSSYT`, for (f), and `TauCeti.Comodule.induced`, for (g);
+Mathlib `MvPolynomial`, `MonomialOrder`, `Matrix.det`.
 
 [ShortProof], `Lib/GLn/SchurModule/MinorBasis` (`New.GL.minorProduct_mem_nabla`, `New.GL.exists_bordering`,
 `New.GL.degree_rowExpansion_mem_interlacing`, `New.GL.HasLeadingTerm.leadingCoeff_mem_nabla`,
@@ -281,18 +401,36 @@ sets), and for (d) 1.1 (d)–(f) (the standard sets and the blocks `y_τ`); Math
 `New.nabla_le_span_nablaBasis_mul_detPow`, `New.range_nablaCombination`,
 `New.GL.linearIndependent_nablaBasis_mul_detPow`, `New.GL.coord_mem_of_coeff_mem`)
 
-### 1.3 Schur matrices
+### 1.3 Schur matrices: the action on the Weyl module
 
-*Origin:* adapted from the published theory of the polynomial representations of general linear groups over the
-integers and of their characters as Schur polynomials (De Concini, Eisenbud and Procesi, Young diagrams and
+*Origin:* (a)–(f) are adapted from the published theory of the polynomial representations of general linear groups
+over the integers and of their characters as Schur polynomials (De Concini, Eisenbud and Procesi, Young diagrams and
 determinantal varieties (1980); Akin, Buchsbaum and Weyman, Schur functors and Schur complexes (1982)): here in the
-model of 1.1, for rectangular matrices and products over places, over every commutative ring.
+model of 1.1, for rectangular matrices and products over places, over every commutative ring. (g) is a consequence of
+the theory of the rational representations of `GL_N(ℂ)` through their characters, as Tau Ceti states it for its
+rational Weyl modules, whose classification by highest weights is RepresentationTheory/ClassicalGroups §3.3.
 
 *Method of the formal proof:* `b′_i(zy)` is a semi-invariant of the weight of `κ` for `n` with `d_τ` further full
 columns, so 1.2 (d) gives the coefficients and their uniqueness; the expansion is defined over the polynomial ring in
 the entries of `z` with integer coefficients, which gives base change. Multiplicativity is substitution twice. Each
 `b_j` is a weight vector, so diagonal matrices act diagonally, and the trace factors over `τ` into the sums that occur
 in 1.2 (c). For one row, the basis elements are monomials in the first column.
+
+*Proof route:* (g), which is not a statement of the formal proof. For one place, with `GL(n, ℂ)` identified with
+`GL_N(ℂ)` through the fixed numbering, `ρ_{κ,e}` is a rational representation (`TauCeti.IsRationalRep`): by (a), (b) its
+entries are polynomials in `g` times `det(g)^e`. By (d) for the fixed numbering, its character at `diag(x)` times the
+alternant `det(x_a^b)` is `(x_0⋯x_{N−1})^e` times the alternant `det(x_a^{λ_κ(N−1−b)+b})`. With the columns of both
+alternants taken in the reverse order, the bialternant identity `TauCeti.diagramSchurPoly_mul_alternant`, for the Young
+diagram with rows `λ_κ(0) ≥ ⋯ ≥ λ_κ(N − 1)`, writes the second alternant as the Schur polynomial `s_{λ_κ}` times the
+first; the first being a nonzero polynomial, the character at `diag(x)` is `(x_0⋯x_{N−1})^e·s_{λ_κ}(x)`. The rational
+Weyl module `TauCeti.rationalWeylRep` of the dominant weight `λ_κ + e·(1, …, 1)`, whose last entry is `e` and whose
+polynomial part has the rows of `λ_κ`, has the same character at the invertible diagonal matrices
+(`TauCeti.char_rationalWeylRep`, `TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly`). So the two are
+equivalent (`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`). The rational Weyl module is
+irreducible (`TauCeti.isIrreducible_rationalWeylRep`), and its weight `λ_κ + e·(1, …, 1)` occurs and dominates all its
+weights (`TauCeti.weightSpace_rationalWeylRep_self_ne_bot`, `TauCeti.sum_le_sum_of_weightSpace_rationalWeylRep_ne_bot`).
+For several places, by (b), `S_κ(g)` is the Kronecker product over `τ` of the one-place Schur matrices, on
+`B(κ) = ∏_τ B_τ`, and `∏_τ det(g_τ)^{e_τ}` is the product of the twists.
 
 Let `n`, `n′` and `κ` be as in 1.1 (f).
 
@@ -319,21 +457,35 @@ particular `ρ_{κ,e}` is a homomorphism from `∏_τ GL(n_τ, R)` to the invert
 `φ` from `B(κ)` to the exponent vectors `α ∈ ℕ^n` with `Σ_s α_s = a` such that, over `ℂ`, `S_κ(z)_{ij}` is the
 coefficient of `X^{φ(j)}` in `∏_s (Σ_t z_{st}X_t)^{φ(i)_s}`: `S_κ` is the `a`-th symmetric power.
 
+(g) *The representation over `ℂ`.* For one place, with `GL(n, ℂ)` identified with `GL_N(ℂ)` through the fixed
+numbering and `λ_κ := (λ_κ(0), …, λ_κ(N − 1))`, a dominant weight with last entry `0`, `ρ_{κ,e}` on `ℂ^{B(κ)}` is a
+rational representation isomorphic to the rational Weyl module `TauCeti.rationalWeylRep` of the dominant weight
+`λ_κ + e·(1, …, 1)`, which is irreducible of that highest weight: it is `V_{λ_κ+e·(1, …, 1)}`, where `V_ν` is the
+irreducible rational representation of `GL_N(ℂ)` of highest weight `ν` (RepresentationTheory/ClassicalGroups §3.3).
+In particular `g ↦ S_κ(g)` is the irreducible polynomial representation of highest weight `λ_κ`, whose character at
+`diag(x)` is the Schur polynomial `s_{λ_κ}(x)`. For several places, `ρ_{κ,e}` is isomorphic, as a representation of
+`∏_τ GL(n_τ, ℂ)`, to the external tensor product of the `V_{λ_κ(τ,·)+e_τ·(1, …, 1)}`.
+
 The formal proof states (e) for families with the same rows at every place, and (f) over `ℂ`. The library states the
 character formula of (d) for its own model of the Weyl modules of one `GL_n` in characteristic `0`
-(`TauCeti.diagramSchurPoly_mul_alternant` with `TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly`); a
-comparison of the two models is not in the library.
+(`TauCeti.diagramSchurPoly_mul_alternant` with `TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly`); (g)
+compares the two models over `ℂ` through their characters, and that comparison is not in the library.
 
-**In standard terms.** For square matrices, through 7.1 (a), `S_κ` is the representation of `∏_τ GL(n_τ)` that is the
+**In standard terms.** By (g), for square complex matrices `S_κ` is the representation of `∏_τ GL(n_τ)` that is the
 external tensor product of the irreducible representations of highest weights `λ_κ(τ, ·)`, written in the basis of the
-model: (a) and (b) say that it is a polynomial representation defined over `ℤ` and compatible with base change, and
-that `ρ_{κ,e}` is its twist by `∏_τ det^{e_τ}`; (d) is Weyl's character formula, the character at `diag(x)` of the
-representation of highest weight `λ_κ` being the Schur polynomial `s_{λ_κ}(x)` (RepresentationTheory/ClassicalGroups
-§4.2); and (f) identifies the representation of a one-row diagram with the symmetric power. For one place and a field
-`R` with an ultrametric absolute value and valuation ring `𝒪_R`, (e) says that the lattice `W_{𝒪_R}(κ)`, the Weyl
-lattice tensored with `𝒪_R` (7.1 (c)), is stable under the matrices with entries in `𝒪_R`.
+model: (a) and (b) say that the Weyl module is a polynomial representation defined over `ℤ` and compatible with base
+change, and that `ρ_{κ,e}` is its twist by `∏_τ det^{e_τ}`; (d) is Weyl's character formula, the character at `diag(x)`
+of the representation of highest weight `λ_κ` being the Schur polynomial `s_{λ_κ}(x)`
+(RepresentationTheory/ClassicalGroups §4.2); and (f) identifies, over `ℂ`, the representation of a one-row diagram with
+the symmetric power. For one place and a field `R` with an ultrametric absolute value and valuation ring `𝒪_R`, (e) says
+that the lattice `W_{𝒪_R}(κ)`, the Weyl lattice tensored with `𝒪_R` (1.1 (e), 2.1 (f)), is stable under the matrices
+with entries in `𝒪_R`.
 
-*Needs:* 1.1, 1.2; Mathlib `Matrix.det`, `Matrix.vandermonde`.
+*Needs:* 1.1, 1.2; Tau Ceti `TauCeti.rationalWeylRep`, `TauCeti.isIrreducible_rationalWeylRep`,
+`TauCeti.weightSpace_rationalWeylRep_self_ne_bot`, `TauCeti.sum_le_sum_of_weightSpace_rationalWeylRep_ne_bot`,
+`TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`, `TauCeti.char_rationalWeylRep`,
+`TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly`, `TauCeti.diagramSchurPoly_mul_alternant`, for (g);
+Mathlib `Matrix.det`, `Matrix.vandermonde`.
 
 [ShortProof], `Lib/GLn/SchurModule/SchurMatrix` (`New.sum_schur_smul_nablaBasis`, `New.GL.schur_eq_of_expansion`,
 `New.schur_map`, `New.schur_one`, `New.schur_mul_left`, `New.schur_mul_right`, `New.schur_smul`,
@@ -343,19 +495,22 @@ lattice tensored with `𝒪_R` (7.1 (c)), is stable under the matrices with entr
 
 ## Layer 2: The Gram matrix over the integers and the hook number
 
-This layer puts the integral Gram matrix on the Weyl module (2.1), shows that the Fock pairing inverts it up to the
-hook number (2.2), proves the adjoint formula, the norm bound by singular values and the invariance of the Gram form
-(2.3), Schur's lemma, irreducibility and Schur orthogonality on the compact group (2.4), and treats multiplication of
-semi-invariants (2.5).
+This layer computes the contravariant form of the Weyl lattice by its integral Gram matrix and identifies the lattice
+(2.1), shows that the Fock pairing inverts the Gram matrix up to the hook number, the product of the hook lengths (2.2),
+proves the adjoint formula, the norm bound by singular values and the invariance of the Gram form (2.3), Schur's lemma,
+irreducibility and Schur orthogonality on the compact group (2.4), and treats multiplication of semi-invariants (2.5).
 
-### 2.1 The Gram matrix
+### 2.1 The contravariant form of the Weyl lattice and its Gram matrix
 
 *Origin:* adapted from the published theory of the contravariant form on Weyl modules (positive definite, invariant
 under the unitary group, making `g` and its transpose adjoint; Jantzen, Representations of Algebraic Groups (2003);
 Goodman and Wallach, Symmetry, Representations, and Invariants (2009), ch. 5) and of the split embedding of the
 integral Weyl module into tensor products of exterior powers (Akin, Buchsbaum and Weyman, Schur functors and Schur
 complexes (1982)): here on the integral lattice `W_ℤ(κ)` with its basis of products of minors, through its embedding
-into the integral tensors, for products over places and rectangular matrices.
+into the integral tensors, for products over places and rectangular matrices. The uniqueness of the form in (b) is this
+roadmap's own formulation. (f) is adapted from the published duality of the Weyl and dual Weyl lattices for the
+contravariant form (Jantzen, Representations of Algebraic Groups (2003)): here in the polynomial model of
+IntegralWeylModulesOfGeneralLinearGroups (Conventions), with the proof given below.
 
 *Method of the formal proof:* the Cauchy–Binet formula expands `K_κ(x, y)` as the sum over `T ∈ CF(κ)` of
 `Π_T(x)·Π_T(y)`, and each `Π_T` is expanded in the basis, which gives `G_κ = ι_κᵀι_κ`. The tensor embedding has an
@@ -363,12 +518,53 @@ integral left inverse because `∇_ℤ(κ)` is free and spanned by the `Π_T`; s
 of `g` and `gᵀ` is inherited from the tensors, where it is the transpose of a matrix of minors. The other clauses are
 read off the kernel, after reduction to evaluation vectors, which span over an infinite domain.
 
+*Proof route:* the uniqueness of the form in (b), and (f), which are not statements of the formal proof. (b) The form
+`⟨ξ, η⟩_G = ξᵀG_κη` is symmetric, contravariant by (c), and `⟨ev_x, ev_y⟩_G = K_κ(x, y)`; at the array `y_p` of 1.1 (e),
+whose blocks `y_τ` are identity matrices, `K_κ(y_p, y_p) = 1`. Conversely let `B` be a `ℚ`-valued bilinear form on
+`W_ℚ(κ)` with `B(g·ξ, η) = B(ξ, gᵀ·η)` for every family `g` of square integer matrices and `B(v⁺_κ, v⁺_κ) = 1`. The
+linear form `B(v⁺_κ, ·)` is the evaluation at some `f ∈ ∇_ℚ(κ)`: `B(v⁺_κ, ev_z) = f(z)`. For integer arrays `x`, `z`
+supported in the first `N_τ` columns at each `τ`, read as families of square matrices through the fixed numberings,
+`ev_x = S_κ(x)·v⁺_κ` and `S_κ(xᵀ)·ev_z = ev_{xᵀz}` (1.3 (c)), so `B(ev_x, ev_z) = f(xᵀz)`. For diagonal `t` and lower
+unitriangular `u`, `S_κ(t)·v⁺_κ = ∏_{τ,i} t_{τ,i}^{λ_κ(τ,i)}·v⁺_κ` and `S_κ(uᵀ)·v⁺_κ = v⁺_κ`, by 1.3 (c) and the
+identity of 1.1 (c) at `y_p`; with `x := (ut)ᵀ` and 1.3 (b) this gives `f(utz) = ∏ t_{τ,i}^{λ_κ(τ,i)}·f(z)`, and with
+the identity of 1.1 (c), `f(utβ) = ∏ t_{τ,i}^{λ_κ(τ,i)}·f(y_p)` for upper unitriangular `β`, while
+`v_κ(utβ) = ∏ t_{τ,i}^{λ_κ(τ,i)}`. These are identities of polynomials in the entries of `u`, `t`, `β`, and the products
+`utβ` are Zariski dense in the square matrices, so `f = f(y_p)·v_κ = v_κ` (`f(y_p) = B(v⁺_κ, v⁺_κ) = 1`), and
+`B(ev_x, ev_z) = v_κ(xᵀz) = K_κ(z, x) = K_κ(x, z)`. The evaluation vectors at these arrays span `W_ℚ(κ)` (an element of
+`∇_ℚ(κ)` that vanishes at all of them is `0`), so `B = ⟨·,·⟩_G`. (f) For one place, `P_κ ⊗ ℚ` is injective (e) between
+spaces of the same dimension; `P_κ(v⁺_κ) = K_κ(·, y_p) = v_κ` (d); and `P_κ` carries `S_κ(g)` to `f ↦ f(gᵀ·)` ((e) with
+`z = g`), hence `ρ_{κ,e}(g)` to `f ↦ det(g)^e·f(gᵀ·)`. The form `⟨·,·⟩_λ` is symmetric on `∇_ℚ(κ)`, `⟨v_κ, v_κ⟩_λ = 1`,
+and `⟨f(gᵀ·), f′⟩_λ = ⟨f, f′(g·)⟩_λ` for every square `g` (1.1 (i)); so its pull-back along `P_κ` is a form as in (b),
+and it is `⟨·,·⟩_G`. Hence `⟨P_κ(ξ), h⟩_λ = ξ(h)` for `ξ ∈ W_ℚ(κ)` and `h ∈ ∇_ℚ(κ)` (write `h = P_κ(ζ)`: both sides are
+`ξᵀG_κζ`). So `D := P_κ(W_ℤ(κ))` is the dual of `∇_ℤ(κ)` for `⟨·,·⟩_λ`, the pairing of `D` with `∇_ℤ(κ)` is perfect, and
+`⟨v_κ, h⟩_λ = h(y_p)` (take `ξ = v⁺_κ`). It remains to show `D = Δ_ℤ(λ)`. The operators `E_{ab}^{(k)}` preserve
+`∇_ℤ(κ)`, and comparing the coefficients of `T^k` in the identity of 1.1 (i) for `z = 1 + T·e_{ba}` shows that the
+adjoint of `E_{ab}^{(k)}` for `⟨·,·⟩_λ` is `E_{ba}^{(k)}`. So for a word `X` in these operators and the word `X′` of
+their adjoints in the reverse order, `⟨X·v_κ, h⟩_λ = (X′h)(y_p)`, an integer for `h ∈ ∇_ℤ(κ)`: `Δ_ℤ(λ) ⊂ D`. Let `p` be
+a prime. As `∇_ℤ(κ)/p∇_ℤ(κ) = ∇_{𝔽_p}(κ)` (1.2 (d)), `D/pD` is the dual of `∇_{𝔽_p}(κ)`, and the annihilator of the
+image of `Δ_ℤ(λ)` in `D/pD` is the space `S` of the `f ∈ ∇_{𝔽_p}(κ)` with `(X′f)(y_p) = 0` for every word `X′`. `S` is
+stable under the divided row operators, and it contains the components of each of its elements for the degrees in the
+rows (the row weights): a word changes the row weight by a fixed vector, and an element of `∇` whose row weight is not
+`λ` vanishes at `y_p`, because scaling the rows of `y_p` and scaling its columns by the same diagonal matrix multiply
+the value by two different monomials. If `S ≠ 0`, let `f ≠ 0` in `S` have a single row weight, lexicographically largest
+among the row weights of the elements of `S`. For `a < b` and `k ≥ 1`, `E_{ab}^{(k)}` raises the row weight
+lexicographically, so `E_{ab}^{(k)}f = 0`: `f(u·) = f` for generic lower unitriangular `u`, a lower unitriangular matrix
+being a product of matrices `1 + T·e_{ba}`, `a < b`. With the identity of 1.1 (c),
+`f(utβ) = f(y_p·tβ) = ∏_i t_i^{λ(i)}·f(y_p)` for diagonal `t` and upper unitriangular `β`, and the products `utβ` are
+Zariski dense, so `f(y_p) ≠ 0`, against `f ∈ S` (the empty word). So `S = 0`, `Δ_ℤ(λ) + pD = D` for every prime `p`, and
+the finitely generated group `D/Δ_ℤ(λ)` is `0`. For several places the bases, the kernels and the forms are the products
+over `τ` of those of the places. Over `R`, `W_R(κ) = W_ℤ(κ) ⊗ R` (1.2 (d)) and `P_κ` is the base change of `P_κ` over
+`ℤ`; the divided row operators on `∇_R(κ)` are the base changes of those on `∇_ℤ(κ)`, so the image of `P_κ` is the
+`R`-span of the images of `v_κ` under the words; and base change along a flat `ℤ → R` keeps `P_κ` injective.
+
 Let `κ` be a weight for `n`.
 
 (a) `ι_κ·S_κ(g) = Λ_κ(g)·ι_κ` for every family of square matrices `g_τ` over `R`, and the `Π_T`, `T ∈ CF(κ)`, span
 `∇_R(κ)`.
 
-(b) `G_κ` exists, is unique, and `G_κ = ι_κᵀι_κ`; it is symmetric and positive definite.
+(b) `G_κ` exists, is unique, and `G_κ = ι_κᵀι_κ`; it is symmetric and positive definite. The form
+`⟨ξ, η⟩_G = ξᵀG_κη` is the only `ℚ`-valued bilinear form on `W_ℚ(κ)` with `⟨g·ξ, η⟩_G = ⟨ξ, gᵀ·η⟩_G` for every family
+`g` of square integer matrices and `⟨v⁺_κ, v⁺_κ⟩_G = 1`.
 
 (c) `G_κ·S_κ(g) = S_κ(gᵀ)ᵀ·G_κ` for every family of square matrices `g_τ` over `R`.
 
@@ -378,13 +574,40 @@ Let `κ` be a weight for `n`.
 `z_τ ∈ M_{n′_τ×n_τ}(R)` and `ξ ∈ W_R(κ)`: `P_κ(S_κ(z)ξ)(y′) = (P_κ(ξ)·∏_τ det(y_τ)^{d_τ})(zᵀy′)` (the left side for
 `n′`, the right side substituted by `zᵀ`). Over `ℂ`, `P_κ` is onto `∇_ℂ(κ)`.
 
-**In standard terms.** For one place, through 7.1 (c), `G_κ` is the Gram matrix of the normalised Fischer form
-`⟨·,·⟩_{λ_κ}` of IntegralWeylModulesOfGeneralLinearGroups (Conventions), the contravariant form of value `1` at the
-highest weight vector, on the Weyl lattice `Δ_ℤ(λ_κ)`, in the basis that `P_κ` gives it. (b) says that this form is
-integral, symmetric and positive definite, (c) that it is contravariant (`g` and `gᵀ` adjoint), and (d), (e) that
-`P_κ`, the map from `W_ℤ(κ)` to its dual `∇_ℤ(κ)` given by the form, is the inclusion of the Weyl lattice in the dual
-Weyl lattice, injective in characteristic `0` and bijective over `ℂ`; (a) realises the representation inside the
-tensor product, over the columns, of the exterior powers of the standard representation.
+(f) *The Weyl lattice.* Let there be one place, `λ := (λ_κ(0), …, λ_κ(N − 1))`, and `⟨·,·⟩_λ := ⟨·,·⟩_F/H(κ)` on
+`∇_ℚ(κ)` (`H(κ) > 0`, `v_κ` being a nonzero integer polynomial), the *normalised Fischer form*. For rows `a ≠ b` and
+`k ≥ 1` the *divided row operator* `E_{ab}^{(k)}` sends `f ∈ ∇_R(κ)` to the coefficient of `T^k` in
+`f((1 + T·e_{ba})·)`, the row `b` of the variables being replaced by itself plus `T` times the row `a`; the *Weyl
+lattice* `Δ_ℤ(λ)` is the `ℤ`-span of the images of `v_κ` under all words in these operators. (These are the objects of
+IntegralWeylModulesOfGeneralLinearGroups, Conventions, whose `∇_R(λ)` is `∇_R(κ)` by 1.1 (c).) Then `Δ_ℤ(λ)` is the dual
+of the dual Weyl lattice `∇_ℤ(κ)` for `⟨·,·⟩_λ`, and `P_κ` maps `W_ℤ(κ)` isomorphically onto it. `P_κ` carries `S_κ(g)`
+to the action `f ↦ f(gᵀ·)`, `ρ_{κ,e}(g)` to `f ↦ det(g)^e·f(gᵀ·)`, the action of that roadmap for the weight
+`λ + e·(1, …, 1)`, and `⟨·,·⟩_G` to the normalised form: `⟨P_κ(ξ), P_κ(η)⟩_λ = ⟨ξ, η⟩_G`. For several places `W_ℤ(κ)`,
+`G_κ` and `P_κ` are the tensor products over `τ` of those of the one-place weights `κ_τ`. For every commutative ring
+`R`, `W_R(κ) = W_ℤ(κ) ⊗ R` is, through `P_κ`, the base change `Δ_ℤ(λ) ⊗ R` of the Weyl lattice, and `P_κ` maps it onto
+the `R`-span `Δ_R(λ) ⊂ ∇_R(κ)` of the images of `v_κ` under the words in the divided row operators; this map is
+injective when `R` is flat over `ℤ`, and not in general.
+
+**In standard terms.** (b) says that the contravariant form of the Weyl lattice is integral, symmetric and positive
+definite, and computes it by the kernel; (c) says that it is contravariant (`g` and `gᵀ` adjoint), and (d), (e) that
+`P_κ`, the map from the Weyl module to the dual Weyl module given by the form, sends evaluation vectors to kernels, is
+injective in characteristic `0` and bijective over `ℂ`; (a) realises the Weyl module inside the tensor product, over the
+columns, of the exterior powers of the standard representation, and (f) makes `P_κ` the inclusion of the Weyl lattice
+in the dual Weyl lattice.
+
+**Checks.** (f) for `N = 2`, `κ(1) = 2`, `u := y_{0,0}`, `w := y_{1,0}`: `(b_i) = (u², uw, w²)`,
+`K_κ(x, y) = (x_{0,0}u + x_{1,0}w)²`, `G_κ = diag(1, 2, 1)`, and `P_κ(W_ℤ(κ))` has the basis `u², 2uw, w²`, the Weyl
+lattice `Δ_ℤ((2, 0))` of IntegralWeylModulesOfGeneralLinearGroups, of index `2` in the dual Weyl lattice. For
+`g = [[1, t], [0, 1]]`, `S_κ(g)` sends the three coordinate vectors to `e_0`, `2t·e_0 + e_1`, `t²·e_0 + t·e_1 + e_2`:
+the action of the upper root subgroup on the basis `v, Fv, F^{(2)}v` of the Weyl lattice of `SL_2` of highest weight
+`2`, whose Gram matrix `diag(1, 2, 1)` is that of ReductiveGroups §10B. Over `𝔽_2`, `P_κ` kills the second coordinate
+vector: `W_{𝔽_2}(κ)` has dimension `3`, and its image `Δ_{𝔽_2}((2, 0))`, the span of `u²` and `w²`, dimension `2`; so
+over a ring that is not flat over `ℤ`, `W_R(κ) = Δ_ℤ(λ) ⊗ R` and the span `Δ_R(λ)` can differ. For `N = 3`,
+`κ(1) = κ(2) = 1`, `λ = (2, 1, 0)`: there are `8` semistandard and `9` column-strict fillings; in the coordinates dual
+to the standard bideterminants `G_κ` is the identity except for the block `[[2, −1], [−1, 2]]` at the two of weight
+`(1, 1, 1)`, `Δ_ℤ(λ) = P_κ(W_ℤ(κ))`, and `det G_κ = 3 = [∇_ℤ(κ) : Δ_ℤ(λ)]`. In both examples, over `𝔽_2`, `𝔽_3` and
+`𝔽_5`, the elements of `∇_{𝔽_p}(κ)` killed by every `E_{ab}^{(k)}` with `a < b` form the line of `v_κ`, and the space
+`S` of the proof route is `0`.
 
 *Needs:* 1.1, 1.2, 1.3; Mathlib `Matrix.PosDef`.
 
@@ -427,18 +650,18 @@ tensor `v ∈ ℤ^{CF(κ)}` there is `η ∈ W_ℤ(κ)` with `G_κη = H·ι_κ�
 lies in the `A`-span of the polynomials `∏_τ (|α_τ|!/α_τ!)·u_τ^{α_τ}`, `|α_τ| = κ_τ(1)`, where `u_τ` is the first
 column of the variables of colour `τ`.
 
-By IntegralWeylModulesOfGeneralLinearGroups §3.1 (for one colour, §3.2 (a)), `H` is the product of the hook lengths of
-the diagrams; the formal proof uses only the bound (b).
-
-*Relation to IntegralWeylModulesOfGeneralLinearGroups.* Let there be one colour and `λ` the row lengths of `κ`, a
-dominant weight of `GL_N` with last entry `0`. By (a), `P_κ` carries the Gram form `⟨·,·⟩_G` on `W_ℂ(κ)` to the
-normalised form `⟨·,·⟩_λ = ⟨·,·⟩_F/⟨v_λ, v_λ⟩_F` of that roadmap on `∇_ℂ(λ)`, and `⟨P_κ(ξ), f⟩_λ = ξ(f)` for
-`ξ ∈ W_ℚ(κ)` and `f ∈ ∇_ℚ(λ)`; so `P_κ(W_ℤ(κ))` is the dual of `∇_ℤ(λ)` for `⟨·,·⟩_λ`, which is the Weyl lattice
-`Δ_ℤ(λ)` by the duality recorded in its Conventions. By 2.1 (e), `P_κ` carries `S_κ(g)` to the action `f ↦ f(gᵀ·)` of
-that roadmap, and `ρ_{κ,e}(g)` to its action for the weight `λ + e·(1, …, 1)`. In these terms (a) is the duality of
-`Δ_ℤ(λ)` and `∇_ℤ(λ)` in coordinates, and (c) says `H·∇_R(λ) ⊂ Δ_R(λ)`, a bound for the same inclusion that
-IntegralWeylModulesOfGeneralLinearGroups §0.3 bounds prime by prime. The sections of Layers 1–6 use the coordinates of
-1.1 and do not use this identification; 7.1 states it, with the comparison over `ℂ`.
+**In standard terms.** The hook number is the product over `τ` of the products of the hook lengths of the Young
+diagrams with rows `λ_κ(τ, 0) ≥ λ_κ(τ, 1) ≥ ⋯`: for one colour `v_κ` is the product `∏_{k=1}^{N−1} Δ_k^{a_{k−1}−a_k}`
+of the leading minors of the `N × (N − 1)` matrix of the variables in the first `N − 1` columns, for
+`a = (λ_κ(0), …, λ_κ(N − 2))` and `a_{N−1} := 0`, and IntegralWeylModulesOfGeneralLinearGroups §3.1 computes the
+Fischer norm of such a product as the hook product of `a`; the Fock pairing is multiplicative over the
+colours. The formal proof uses only the bound (b), and no statement of this roadmap uses the value. By 2.1 (f), (a) is
+the duality of the Weyl lattice and the dual Weyl lattice read on the Fock pairing: for one place `P_κ` carries
+`⟨·,·⟩_G` to `⟨·,·⟩_F/H(κ)`, the normalised Fischer form `⟨·,·⟩_{λ_κ}` of IntegralWeylModulesOfGeneralLinearGroups
+(Conventions; 1.1 (i)). (c) says `H·∇_R(κ) ⊂ P_κ(W_R(κ))`, for one place `H·∇_R(λ_κ) ⊂ Δ_R(λ_κ)`, a bound for the
+inclusion that IntegralWeylModulesOfGeneralLinearGroups §0.3 bounds prime by prime. (e) says that for a one-row diagram
+the Weyl lattice is spanned by the multinomial multiples `(|α|!/α!)·u^α` of the monomials that span the dual Weyl
+lattice.
 
 *Needs:* 1.1, 1.2, 2.1, 2.4 (a).
 
@@ -492,9 +715,10 @@ On Tau Ceti's main branch, later than the revision pinned here: a positive defin
 the library's own model of the Weyl modules of one `GL_n` over `ℝ` or `ℂ` (`TauCeti.weylForm`,
 `TauCeti.weylForm_apply_self_pos`, `TauCeti.weylForm_rationalWeylRep_apply`).
 
-**In standard terms.** Through 7.1 (b), `‖·‖_G` is the norm of the invariant inner product of the representation of
-7.1 (a), of value `1` at its highest weight vector: (c) and (d) are its invariance under the unitary groups, for
-`n′ = n` (a) is the contravariance of 7.1 (b), and (b) bounds the operator norm of the action of `z` for these norms.
+**In standard terms.** `‖·‖_G` is the norm of the contravariant form of 1.1 (g), over `ℂ` the invariant inner product
+of the representation of 1.3 (g) with value `1` at its highest weight vector (2.4 (d), (f)): (c) and (d) are its
+invariance under the unitary groups, for `n′ = n` (a) with `z = 1` is its contravariance over `ℂ`,
+`⟨S_κ(w)ξ, η⟩_G = ⟨ξ, S_κ(w*)η⟩_G`, and (b) bounds the operator norm of the action of `z` for these norms.
 
 *Needs:* 1.3, 2.1; AdelicUnitaryGroupsAndAlgebraicModularForms §6.1 (action of rational unitary matrices); Mathlib
 `Matrix.IsHermitian` (spectral theorem, for the singular values).
@@ -504,12 +728,13 @@ the library's own model of the Weyl modules of one `GL_n` over `ℝ` or `ℂ` (`
 
 ### 2.4 Schur's lemma, irreducibility, Schur orthogonality and the highest coefficient
 
-*Origin:* adapted from the published theory of the irreducibility of the Weyl modules of `GL_n(ℂ)` under the unitary
-group (the unitarian trick; Goodman and Wallach, Symmetry, Representations, and Invariants (2009), ch. 5; Howe,
-Perspectives on invariant theory (1995)) and of the orthogonality relations of Schur on compact groups: here for the
-Schur matrices
-of 1.1 on products of unitary groups, with the highest coefficient as a product of principal minors, and the
-polarisation of products of determinants that irreducibility gives.
+*Origin:* (a)–(c) are consequences of the theory of the rational representations of `GL_n(ℂ)` through their
+characters, with the unitarian trick, as Tau Ceti states it for its rational Weyl modules, and of Schur's lemma and
+Schur orthogonality for compact groups, RepresentationTheory/CompactGroups §§2.3, 4.1 (Goodman and Wallach, Symmetry,
+Representations, and Invariants (2009), ch. 5; Howe, Perspectives on invariant theory (1995)): here for the Schur
+matrices of 1.1 on products of unitary groups and for the conjugate action. (d) and (e) are the route's: the highest
+coefficient as a product of principal minors, and the polarisation of products of determinants that irreducibility
+gives. (f), the weight of `ev_{y_p}` and the uniqueness of the invariant form, is this roadmap's own formulation.
 
 *Method of the formal proof:* the evaluation vector at the identity frame spans the highest weight space; a matrix that
 commutes with the action preserves that space, so it multiplies the vector by a scalar, hence also its translates,
@@ -517,6 +742,36 @@ which span; commuting with `S_κ(u)` for unitary `u` is a polynomial condition, 
 in the general linear groups. Schur orthogonality follows by averaging a matrix over the compact group and applying
 Schur's lemma, and irreducibility from Schur orthogonality. The highest coefficient is the kernel evaluated at a
 permutation array. Polarisation applies irreducibility to the semi-invariant `∏ det(η_{τ,k}Y_τ)`.
+
+*Proof route:* (a)–(c) from the standard theory, in three steps.
+(1) *The representation.* By 1.3 (g), for one place `ρ_{κ,e}` is equivalent to the rational Weyl module
+`TauCeti.rationalWeylRep` of the dominant weight `λ_κ + e·(1, …, 1)`, so it is irreducible
+(`TauCeti.isIrreducible_rationalWeylRep`). Its restriction to `U(N)` is irreducible by the unitarian trick
+(`TauCeti.IsRationalRep.isIrreducible_comp_toUnits_iff`), and it preserves `⟨·,·⟩_G` (2.3 (c)). For several places, by
+1.3 (b), `S_κ(u)` is the Kronecker product over `τ` of the one-place Schur matrices of the `u_τ`, so on `∏_τ U(n_τ)` the
+representation `π : u ↦ S_κ(u)` is the external tensor product of irreducible unitary representations `π_τ`.
+(2) *Irreducibility.* By RepresentationTheory/CompactGroups §2.2, `π`, which preserves `⟨·,·⟩_G`, is an orthogonal
+direct sum of irreducible subrepresentations `σ_1, …, σ_m`. By §6.2 there, the `L²` inner product of the characters
+of `σ_j` and `σ_{j′}` is `1` if they are equivalent and `0` if not (inequivalent irreducibles have no nonzero
+intertwiner, §2.3 there), so the character `χ_π = Σ_j χ_{σ_j}` has `L²` norm squared at least `m`. The Haar
+probability measure of `∏_τ U(n_τ)` is the product of those of the factors, by its uniqueness (§0.1 there), and
+`χ_π(u) = ∏_τ χ_{π_τ}(u_τ)`; so the `L²` norm squared of `χ_π` is the product of those of the `χ_{π_τ}`, which are
+`1` (§6.2 there), and `m = 1`.
+(3) *The three clauses.* (a) is Schur's lemma for the self-intertwiners of the irreducible `π` (§2.3 there). (b) As
+`u ↦ ū` is a continuous automorphism of `U(n)^Φ` and `∏_τ det(ū_τ)^{e_τ}` is a scalar, `ρ` has the invariant subspaces
+of `π`, which are `0` and `ℂ^{B(κ)}`; the span of the translates of `v ≠ 0` is invariant. Over `ℂ`, `P_κ` is bijective
+and `P_κ(S_κ(u)ξ)(y) = P_κ(ξ)(uᵀy)` (2.1 (e)), which gives the form with polynomials. (c) `ρ` is continuous (1.3 (a)),
+preserves `⟨·,·⟩_G` (2.3 (c)) and is irreducible by (b), of dimension `|B(κ)|`. Write `ℓ = ⟨ℓ̃, ·⟩_G` and
+`m_{v,w}(u) := ⟨ρ(u)v, w⟩_G`, the matrix coefficients of §3.1 there. Then `⟨a, ρ(u^{−1})b⟩_G = m_{a,b}(u)` and
+`ℓ(ρ(u)c) = conj(m_{c,ℓ̃}(u))`, so the left side of (c) is the `L²` inner product of `m_{c,ℓ̃}` with `m_{a,b}`, which
+§4.1 there evaluates as `|B(κ)|^{−1}·conj(⟨c, a⟩_G)·⟨ℓ̃, b⟩_G = |B(κ)|^{−1}·⟨a, c⟩_G·ℓ(b)`.
+(f), which is not a statement of the formal proof. Since `diag(x)·y_p = y_p·diag(x∘p^{−1})` on the first `N_τ` columns
+at each `τ`, the identity of 1.1 (c) and 1.3 (c) give the weight. Over `ℂ` and for the fixed numberings, `ev_{y_p}` is
+nonzero by (d), and the weight `λ_κ` occurs once: by 1.3 (d) its multiplicity is the number of `i ∈ B(κ)` of that
+content, and comparing the lexicographically largest monomials of the two sides of 1.2 (c) shows that it is `1`. If
+`(ξ, η) ↦ ξ*Aη` is a hermitian form invariant under the `S_κ(u)`, then `G_κ^{−1}A` commutes with them, as `G_κ` is
+invariant too (2.3 (c)); so it is a scalar by (a), real because `A` and `G_κ` are hermitian and `G_κ ≠ 0`. The value at
+the highest weight vector is (d).
 
 (a) *Schur's lemma.* A complex matrix that commutes with `S_κ(u)` for every `u ∈ ∏_τ U(n_τ)` is a scalar.
 
@@ -539,25 +794,29 @@ rows the standard basis vectors at `r(k)`, and `η_{τ,k} ∈ M_{p×n}(ℂ)` for
 supported function `c` on `U(n)^Φ` such that for every commutative `ℂ`-algebra `S` and all `Y_τ ∈ M_{n×p}(S)`:
 `∏_τ ∏_{k∈Ω_τ} det(η_{τ,k}Y_τ) = Σ_u c(u)·∏_τ det(E_r u_τᵀ Y_τ)^{|Ω_τ|}`.
 
-The library has Schur orthogonality for continuous representations of compact groups
-(`ContRepresentation.schur_orthogonality_self`) and irreducibility of its own Weyl modules under `U(n)`
-(`TauCeti.IsRationalRep.isIrreducible_comp_toUnits_iff` with `TauCeti.isIrreducible_rationalWeylRep`), to build on;
-(c) follows from the first once the Schur matrices are seen as a continuous representation for the Haar probability
-measure. The corresponding roadmap sections are RepresentationTheory/CompactGroups §4.1 (Schur orthogonality for one
-irreducible unitary representation) and RepresentationTheory/ClassicalGroups §3.3 (the rational irreducible
-representations of `GL_n` by highest weight); (a)–(c) also follow from them, for a family by the external tensor
-product over `τ`, through the identification 7.1 (a) of the model of 1.1 with these representations, whose route does
-not use (a)–(c).
+(f) *The highest weight vector and the invariant form.* For arbitrary families `n_τ`, every `R` and bijections `p_τ` as
+in (d), `ev_{y_p}` is a weight vector: `S_κ(diag(x))·ev_{y_p} = ∏_{τ,a} x_{τ,a}^{λ_κ(τ, p_τ(a))}·ev_{y_p}`. For the
+fixed numberings, `v⁺_κ = ev_{y_p}` (1.1 (e)) has the weight `λ_κ`, and over `ℂ` it spans the highest weight line of
+the representation of 1.3 (g). Every hermitian form on `ℂ^{B(κ)}` invariant under the `S_κ(u)`,
+`u ∈ ∏_τ U(n_τ)`, is a real multiple of `⟨·,·⟩_G`. So `⟨·,·⟩_G` is the invariant inner product of the representation
+of 1.3 (g) with value `1` at its highest weight vector.
 
-**In standard terms.** Through 7.1 (a), (b), (a) is Schur's lemma and (b) the irreducibility of the restriction to
+The library has Schur orthogonality for continuous representations of compact groups
+(`ContRepresentation.schur_orthogonality_self`, the statement of RepresentationTheory/CompactGroups §4.1). Step (1) of
+the proof route uses, through 1.3 (g), its rational Weyl modules, and the unitarian trick; it does not use (a)–(c).
+
+**In standard terms.** By 1.3 (g) and (f), (a) is Schur's lemma and (b) the irreducibility of the restriction to
 `U(n)^Φ` of `u ↦ ρ_{κ,e}(ū)`, the complex conjugate of the external tensor product of the representations of highest
 weights `λ_κ(τ, ·) + e_τ·(1, …, 1)`; (c) is Schur orthogonality for it and its invariant inner product
 (RepresentationTheory/CompactGroups §4.1 (One irreducible)), `|B(κ)|` being its dimension; and (d) computes the
 diagonal matrix coefficient of `ρ_{κ,e}` at the weight vector `ev_{y_p}`, of norm `1`, as a product of principal
 minors.
 
-*Needs:* 1.3, 2.1, 2.3 (c); HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (a) (products of principal minors); Mathlib
-`MeasureTheory.Measure.haar`.
+*Needs:* 1.2 (c), 1.3, 2.1, 2.3 (c); HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (a) (products of principal minors);
+RepresentationTheory/CompactGroups §0.1 (The Haar probability measure), §2.2 (Complete reducibility), §2.3 (Schur's
+lemma for continuous intertwiners), §3.1 (Matrix coefficients), §4.1 (One irreducible), §6.2 (Orthonormality of
+characters), for (a)–(c); Tau Ceti `TauCeti.isIrreducible_rationalWeylRep`,
+`TauCeti.IsRationalRep.isIrreducible_comp_toUnits_iff` (the unitarian trick); Mathlib `MeasureTheory.Measure.haar`.
 
 [ShortProof], `Lib/GLn/SchurModule/WeylKernel` (`New.GL.zariski_dense_unitary`, `New.mem_range_scalar_of_commute_schur`);
 `Lib/GLn/SchurModule/SchurOrthogonality` (`New.conjWeylRep`, `New.gramForm`, `New.schur_orthogonality`,
@@ -590,6 +849,13 @@ square `g`.
 (c) `C` has a left inverse with integer entries.
 
 (d) If `ξ`, `η`, `ζ` are complex vectors with `P_{κ+κ′}(ζ) = P_κ(ξ)·P_{κ′}(η)`, then `‖ζ‖²_G ≤ ‖ξ‖²_G·‖η‖²_G`.
+
+**In standard terms.** `C` is the transpose of the multiplication `∇_ℤ(κ) ⊗ ∇_ℤ(κ′) → ∇_ℤ(κ + κ′)` of dual Weyl
+lattices, a map from the Weyl lattice of `κ + κ′` to the tensor product of those of `κ` and `κ′` that sends the highest
+weight vector to the tensor product of the highest weight vectors ((a) at the array `y_p` of the fixed numberings).
+Over a field of characteristic `0` it is the Cartan inclusion (ReductiveGroups §10D, there over an algebraically closed
+field of characteristic `0`). (b) says that it is equivariant and isometric for the contravariant forms, (c) that its
+image is a direct summand of the tensor product of the Weyl lattices.
 
 *Needs:* 1.2, 1.3, 2.1.
 
@@ -639,11 +905,13 @@ parameter of one is minus that of the other), together with a clause that evalua
 `(κ′, e′)` through this pairing, which is the subject of AdelicUnitaryGroupsAndAlgebraicModularForms §6.1
 (forms through a highest vector).
 
-**In standard terms.** The row lengths of `κ′` at `τ` are `D_τ − λ_κ(τ, N_τ − 1 − i)`, so through 7.1 (a) `ρ_{κ′,−D}`
-has highest weight `−w₀λ_κ(τ, ·)` at `τ` and is the dual of the representation `S_κ`, which `g ↦ S_κ(g^{−ᵀ})` also
-realises: (a) is an isomorphism between these two realisations of the dual, with integer entries, unimodular and
-isometric for the forms of 7.1 (b), and (c) is the invariant pairing between the representation of weight `(κ, e)` and
-its dual, of weight `(κ′, e′)`, with the denominator `H(κ′)`.
+**In standard terms.** The row lengths of `κ′` at `τ` are `D_τ − λ_κ(τ, N_τ − 1 − i)`, so `ρ_{κ′,−D}` is the Weyl
+module of highest weight `−w₀λ_κ(τ, ·)` at `τ` (1.1 (f)). The Weyl module `W(κ)` with `g` acting by `S_κ(g^{−ᵀ})` is
+the ordinary dual of the dual Weyl module of highest weight `λ_κ`, which is that same Weyl module (ReductiveGroups §10B:
+the contravariant dual is the ordinary dual twisted by `g ↦ g^{−ᵀ}`, and `Δ(λ)* ≃ ∇(−w₀λ)`). (a) is this isomorphism
+on the Weyl lattices, by an integer matrix that is unimodular and isometric for the contravariant forms, and (c) is the
+invariant pairing between the Weyl module of weight `(κ, e)` and that of the dual weight `(κ′, e′)`, with the
+denominator `H(κ′)`.
 
 *Needs:* 1.3, 2.1, 2.2; Tau Ceti `Matrix.det_submatrix_comp_inr_eq_sign_mul_det_mul_det_submatrix_comp_inl_nonsing_inv`
 (Jacobi's identity for complementary minors).
@@ -681,12 +949,12 @@ column of height `h` with `|a| ≤ h < N` and `κ⁻` none with `|a′| ≤ h < 
 `y ⋆_g η := M♭·(S_{κ⁺}(gε_a)y ⊗ S_{κ⁻}(g^{−ᵀ}ε_{a′})η)`. Then `M·(y ⋆_1 η) = S_{κ⁺}(ε_a)y ⊗ S_{κ⁻}(ε_{a′})η`,
 `ρ_{κ^±,−D⁻}(g)·(y ⋆_1 η) = y ⋆_g η`, and over `ℂ`, `‖y ⋆_1 η‖²_G = ‖y‖²_G·‖η‖²_G`.
 
-**In standard terms.** The row lengths of `κ^±` at `τ` are `λ_{κ⁺}(τ, i) + D⁻_τ − λ_{κ⁻}(τ, N − 1 − i)`, so through
-7.1 (a) and 3.1, `ρ_{κ^±,−D⁻}` is the representation of highest weight `λ_{κ⁺}(τ, ·) − w₀λ_{κ⁻}(τ, ·)` at each `τ`,
+**In standard terms.** The row lengths of `κ^±` at `τ` are `λ_{κ⁺}(τ, i) + D⁻_τ − λ_{κ⁻}(τ, N − 1 − i)`, so by
+1.1 (f) and 3.1, `ρ_{κ^±,−D⁻}` is the Weyl module of highest weight `λ_{κ⁺}(τ, ·) − w₀λ_{κ⁻}(τ, ·)` at each `τ`,
 and `g ↦ S_{κ⁺}(g) ⊗ S_{κ⁻}(g^{−ᵀ})` is the tensor product of the representation of highest weight `λ_{κ⁺}` with the
 dual of that of highest weight `λ_{κ⁻}`. (a) embeds the first as the Cartan component of the second (Fulton and Harris
-(1991), §15.5), integrally, isometrically for the forms of 7.1 (b) and with an integral left inverse, and (b) is a
-Cartan product of vectors of two smaller groups.
+(1991), §15.5; 2.5), integrally, isometrically for the contravariant forms and with an integral left inverse, and (b)
+is a Cartan product of vectors of two smaller groups.
 
 *Needs:* 1.3, 2.1, 2.5, 3.1.
 
@@ -727,6 +995,10 @@ column `s` and whose rows `m_τ` are those of `y` moved to the columns `q_τ, q_
 IntegralWeylModulesOfGeneralLinearGroups §1.1 builds the branching maps for one removed row and every interlacing
 weight through Capelli determinants; it does not state (c).
 
+**In standard terms.** (a) and (b) say that `ev_y ↦ ev_{diag(1,y)}` extends to a map from the Weyl lattice of
+`∏_τ GL(m_τ)` for `κ♭` into the Weyl lattice of `∏_τ GL(n_τ)` for `κ`, given on tensors by `Λ♭`; its transpose is the
+restriction `f ↦ f(diag(1, ·))` from the dual Weyl lattice of `κ` to that of `κ♭`.
+
 *Needs:* 1.3, 2.1, 2.2 (c); Mathlib `Matrix.det_fromBlocks₁₁`.
 
 [ShortProof], `Lib/GLn/SchurModule/LeadingRows` (`New.flatColumns`, `New.leadingWedge`, `New.blockArray`,
@@ -742,7 +1014,8 @@ that intertwine the two representations on the unitary block matrices. The publi
 `GL_N` to `GL_{N−1}` with multiplicity one (Goodman and Wallach, Symmetry, Representations, and Invariants (2009),
 Theorem 8.1.1; Zhelobenko, Compact Lie Groups and their Representations (1973), ch. X; Molev, Gelfand–Tsetlin bases
 for classical Lie algebras, arXiv math/0211289); an integral form of it with another constant is
-IntegralWeylModulesOfGeneralLinearGroups §1.1.
+IntegralWeylModulesOfGeneralLinearGroups §1.1. (d), the interlacing of the highest weights, is this roadmap's own
+formulation.
 
 *Method of the formal proof:* everything is read off one polynomial in the larger rows, the *branching vector*: a
 product of leading minors, taken for the columns that lose a box (exponents `γ`) in a numbering of the rows that starts
@@ -753,6 +1026,10 @@ the polynomial of an integral vector; `br` is the integer matrix that equivarian
 form on tensors, and a Cauchy–Schwarz estimate gives the factor `c²`. For (c), the lower triangular block matrices
 have a cyclic vector, which with the Zariski density of the unitary group (as in the proof of 2.4 (a)) leaves at most
 one equivariant map up to a scalar.
+
+*Proof route:* (d), which is not a statement of the formal proof. From the definitions,
+`λ_κ(τ, i) − λ_{κ₀}(τ, i) − κ′_τ(N_τ) = γ_τ(i + 1)` and `λ_{κ₀}(τ, i) + κ′_τ(N_τ) − λ_κ(τ, i + 1) = κ′_τ(i + 1)`, both
+`≥ 0`.
 
 For each `τ` let `n⁺_τ := n_τ ⊔ {∗}` (one new row), and embed `GL(n_τ) × GL(1)` into `GL(n⁺_τ)` by `(g, s) ↦ diag(g, s)`. Let
 `κ` be a weight for `n⁺` and `e ∈ ℤ^Φ`. Write `κ = γ + κ′` (of the `κ_τ(h)` columns of height `h`, `γ_τ(h)` lose a box and
@@ -768,16 +1045,27 @@ is `br ∈ M_{B_n(κ₀)×B_{n⁺}(κ)}(ℤ)` such that:
 (c) every complex matrix `T` with `T·ρ_{κ,e}(diag(u, 1)) = ρ_{κ₀,e₀}(u)·T` for all `u ∈ ∏_τ U(n_τ)` is a complex multiple of
 `br`.
 
-The statement does not include `br ≠ 0`. IntegralWeylModulesOfGeneralLinearGroups §1.1 builds integral branching
-maps with an explicit nonzero constant; its norm bound goes through `dim V_λ` and grows with the length of the first
-row, so it does not give (b). The multiplicity one behind (c) is, for one `GL_n` and its own model,
-RepresentationTheory/ClassicalGroups §6.1 (`rationalWeyl_branching`).
+(d) *Interlacing.* With `λ_κ(τ, ·)` the row lengths of `κ` as a weight for `n⁺` and `λ_{κ₀}(τ, ·)` those of `κ₀` as a
+weight for `n`: `λ_κ(τ, i) ≥ λ_{κ₀}(τ, i) + κ′_τ(N_τ) ≥ λ_κ(τ, i + 1)` for `0 ≤ i < N_τ`; so the highest weight
+`λ_{κ₀}(τ, ·) + e₀_τ·(1, …, 1)` of `ρ_{κ₀,e₀}` at `τ` interlaces the highest weight `λ_κ(τ, ·) + e_τ·(1, …, 1)` of
+`ρ_{κ,e}`.
 
-**In standard terms.** By 7.9, at every `τ` the highest weight of `ρ_{κ₀,e₀}` interlaces that of `ρ_{κ,e}`, the
-matrices `T` of (c) form a line, and `br` spans it: `br ≠ 0`, and through 7.1 (a) `br` is, up to a scalar, the
-`∏_τ GL(n_τ, ℂ)`-equivariant map of the multiplicity-free branching rule (RepresentationTheory/ClassicalGroups §6.1)
-from the representation of `∏_τ GL(n⁺_τ, ℂ)` of highest weights `λ_κ(τ, ·) + e_τ·(1, …, 1)` to that of
-`∏_τ GL(n_τ, ℂ)` of highest weights `λ_{κ₀}(τ, ·) + e₀_τ·(1, …, 1)`, here with integer entries and the norm bound (b).
+The formal proof does not state `br ≠ 0`, and no statement of this roadmap uses it; the paragraph **In standard terms**
+derives it. IntegralWeylModulesOfGeneralLinearGroups §1.1 builds integral branching maps with an explicit nonzero
+constant; its norm bound goes through `dim V_λ` and grows with the length of the first row, so it does not give (b). For
+one place, read through 2.1 (f) with the new row numbered last, its map `br` of §1.1 (b) there is a complex multiple of
+`br`, by (c). The multiplicity one behind (c) is, for one `GL_n` and its own model, RepresentationTheory/ClassicalGroups
+§6.1 (`rationalWeyl_branching`).
+
+**In standard terms.** `br ≠ 0`, and the matrices `T` of (c) are the complex multiples of `br`: they are the
+`∏_τ GL(n_τ, ℂ)`-equivariant maps between the representations of 1.3 (g), the space of maps of the multiplicity-free
+branching rule. Indeed, with the rows of `n⁺_τ` numbered so that `∗` comes last, the highest weight of `ρ_{κ₀,e₀}` at
+`τ` interlaces that of `ρ_{κ,e}` (d), so RepresentationTheory/ClassicalGroups §6.1 gives at each `τ` a nonzero
+equivariant map between the two representations of 1.3 (g); their tensor product over `τ` is a nonzero `T` as in (c),
+a multiple of `br`, and by (a) with `s = 1`, `br` is equivariant for `∏_τ GL(n_τ, ℂ)`. So `br` is, up to a scalar, the
+map of the branching rule from the representation of `∏_τ GL(n⁺_τ, ℂ)` of highest weights `λ_κ(τ, ·) + e_τ·(1, …, 1)`
+to that of `∏_τ GL(n_τ, ℂ)` of highest weights `λ_{κ₀}(τ, ·) + e₀_τ·(1, …, 1)`, here between the Weyl lattices, with
+integer entries and the norm bound (b).
 
 *Needs:* 1.3, 2.1, 2.2, 2.3 (c), 2.4 (a), 3.3.
 
@@ -935,10 +1223,12 @@ Steinberg is induced from a torus" in which the formal proof uses it.
 
 ### 4.4 Green's cuspidal functions `τ_P`
 
-*Origin:* adapted from Green, The characters of the finite general linear groups (1955), Theorems 2, 9, 12–14, the
-cuspidal characters of `GL_n(𝔽_q)`, their degree and their values, with the criterion for two of them to coincide (as
-in FiniteReductiveGroups §5.2): here defined by Green's formula in the ring of 4.1, named by irreducible polynomials
-through a fixed injective character of `K^×`, with cuspidality, orthonormality and independence of the root.
+*Origin:* (b) and (c) are consequences of Green's theory of the cuspidal characters of `GL_n(𝔽_q)`,
+FiniteReductiveGroups §5.2, with Green's virtual characters and eigenvalue sums of its §5.6 (b) (Green, The characters
+of the finite general linear groups (1955), Theorems 2, 9, 12–14): on `GL_d(k)`, `τ_P` is the cuspidal character
+attached to a regular character, and distinct `P` give distinct characters. The definitions, (a) and (d) are the
+route's: `τ_P` is defined by Green's formula in the ring of 4.1 and named by an irreducible polynomial through a fixed
+injective character of `K^×`, with cuspidality in the sense of 4.1 (b) and independence of the root.
 
 *Method of the formal proof:* cuspidality is 4.3 (b). Independence of the root: the roots of `P` are the Frobenius
 conjugates of one of them, and the corresponding characters `θ_x` agree, up to the conjugation, on the eigenvalues that
@@ -947,6 +1237,39 @@ a root named by a character of `L^×`; writing `τ_S` through `(β·μ) ∗ 𝟙
 `τ_P` (4.2 (d)) and the torus identity 4.3 (f) turn the inner product into a mean over `L^×` of a product of characters,
 which is `1` or `0` by the orthogonality of the characters of `L^×`; for `S` of another degree `τ_S` lives in another
 rank.
+
+*Proof route:* (b), (c) from FiniteReductiveGroups §§5.2, 5.6 (b). Let `k̄ ⊂ K` be the algebraic closure of `k` in `K`
+and `𝔽_{q^n} ⊂ k̄` its subfield with `q^n` elements, so that the groups `GL_n(k)` and the fields `𝔽_{q^n}` are as in
+FiniteReductiveGroups (Conventions); there `R_{T_{(n)}}(θ)` is Green's virtual character of a character `θ` of
+`𝔽_{q^n}^×` (§5.6 (b)) and `σ_θ = (−1)^{n−1}R_{T_{(n)}}(θ)` the cuspidal character of a regular `θ` (§5.2). On virtual
+characters the pairing of that roadmap agrees with `⟨·,·⟩_n`. Write `Ind_{a,b}` for Harish-Chandra induction from
+`GL_a(k) × GL_b(k)` along the block upper triangular matrices, on class functions (ReductiveGroups Layer 7c).
+(1) *Products.* For `A_1, …, A_s ∈ 𝓗(k)` and sizes `n_1 + ⋯ + n_s = n`, `(∏_a A_a|_{n_a})|_{GL_n(k)}` is the class
+function induced from the block upper triangular group `P_b` of 4.2 (e) of the inflation of `g ↦ ∏_a A_a(g_a)`: by
+4.2 (e) and Frobenius reciprocity for `P_b ⊂ GL_n(k)` both have the same pairing with every class function. By
+ReductiveGroups Layer 7c this is the Harish-Chandra induction of `⊗_a A_a|_{GL_{n_a}(k)}`; for `s = 2` it is
+`Ind_{n_1,n_2}`.
+(2) *Green's virtual characters.* Let `θ̃ : K^× → ℂ^×` be a homomorphism and `η : K → ℂ` equal to `θ̃` on `K^×`. Then
+`C_η|_{GL_n(k)} = −R_{T_{(n)}}(θ̃|_{𝔽_{q^n}^×})` for every `n ≥ 1`. Indeed, by 4.3 (b) `C_η ∗ 𝟙 = −β_η` and `C_η`
+vanishes in dimension `0`, so by (1) `Σ_{1≤a≤n} Ind_{a,n−a}(C_η|_{GL_a(k)} ⊗ 1) = −β_η|_{GL_n(k)}`. The eigenvalues of
+an invertible matrix over `k` lie in `k̄^×`, so `β_η|_{GL_n(k)}` is the eigenvalue sum `b_{θ̃}^{(n)}` of §5.6 (b) for
+the restriction of `θ̃` to `k̄^×`, which §5.6 (b) writes as
+`Σ_{1≤a≤n} Ind_{a,n−a}(R_{T_{(a)}}(θ̃|_{𝔽_{q^a}^×}) ⊗ 1)`. By induction on `n` the terms with `a < n` agree, and the
+terms with `a = n` give the claim.
+(3) *Regularity.* As `x^{Q−1} = 1` and `ω` is injective, `ω` maps `𝔽_Q^×` onto the group of `(Q − 1)`-th roots of
+unity; for `z₀ ∈ 𝔽_Q^×` with `ω(z₀) = e^{2πi/(Q−1)}`, `θ_x|_{𝔽_Q^×}` is the character with `z₀ ↦ ω(x)`. So
+`x ↦ θ_x|_{𝔽_Q^×}` is an isomorphism from `𝔽_Q^×` onto its group of characters, with `θ_{x^q} = θ_x^q` there. The roots
+of `P` are the `d` distinct `x^{q^i}`, so `θ_P := θ_x|_{𝔽_{q^d}^×}` is regular, its Frobenius orbit is the set of the
+`θ_{x^{q^i}}|_{𝔽_Q^×}`, which determines the roots of `P` and so `P`, and orbits of polynomials of different degrees
+have different sizes.
+(4) *Green's cuspidal characters.* By (2) for `θ̃ = θ_x` on `K^×` and the definition of `τ_P`,
+`τ_P|_{GL_d(k)} = (−1)^{d−1}R_{T_{(d)}}(θ_P) = σ_{θ_P}`, an irreducible cuspidal character (§5.2); and
+`σ_{θ_P} = σ_{θ_S}` only if `θ_S` lies in the orbit of `θ_P` (§5.2), that is, by (3), only if `S = P`.
+(b) For `S` of degree `d`, distinct irreducible characters are orthogonal and an irreducible character has norm `1`;
+for `S` of another degree, `τ_S` vanishes in dimension `d`. (c) `δ𝟙` is the constant `1`, so `∂_{d,τ_P}𝟙` is the
+constant `⟨τ_P, 𝟙⟩_d`. For `d ≥ 2`, `σ_{θ_P}` is cuspidal and the trivial character is not (its Harish-Chandra
+restriction to `GL_1(k) × GL_{d−1}(k)` is the trivial character), so the two are distinct irreducible characters and the
+pairing is `0`. For `d = 1`, `P = X − x` with `x ≠ 1`, and `σ_{θ_P} = θ_x|_{k^×}` is not trivial, by (3).
 
 Let `k` be finite with `q` elements, `K` an algebraically closed field containing `k`, and `ω : K^× → ℂ^×` an injective
 character. For `Q ≥ 2` and `x ∈ K` with `x^{Q−1} = 1`, let `θ_x := ω^j` on `K^×` and `θ_x(0) := 0`, where `j ∈ ℕ`
@@ -966,8 +1289,10 @@ The formal proof fixes one exponent `j` for each `x`. That `τ_P` does not depen
 with `a = 1`: two admissible `j` differ by a multiple of `Q − 1`, so the two characters agree at every `z` with
 `z^Q = z`.
 
-FiniteReductiveGroups §5.2 with §5.6 (b) (which identifies Green's class function with `R_{T_{(n)}}^G`) also implies (a) and
-(b), through Deligne–Lusztig theory; the formal proof avoids it.
+Through step (4) of the proof route, FiniteReductiveGroups §5.2 also gives (a) on the invertible classes, with
+cuspidality in the sense of Harish-Chandra restriction; (a) itself concerns all classes and the cuspidality
+of 4.1 (b), which is stronger, and its proof is the one of the method line. The formal proof proves (b) and (c)
+without Deligne–Lusztig characters, as the method line describes.
 
 **In standard terms.** By 7.3 (b), `τ_P|_{GL_d(k)}` is the irreducible cuspidal character `(−1)^{d−1}R_{T_{(d)}}(θ_P)`
 of FiniteReductiveGroups §5.2 attached to the regular character `θ_P = θ_x|_{𝔽_{q^d}^×}` of `𝔽_{q^d}^×`, whose
@@ -978,7 +1303,8 @@ name *Green's cuspidal function*, for `C_η` and for `τ_P`, refers to Green's f
 are not the Green functions `Q_T^G` of FiniteReductiveGroups §5.6, the values of the Deligne–Lusztig characters at
 unipotent elements.
 
-*Needs:* 4.1, 4.2, 4.3.
+*Needs:* 4.1, 4.2, 4.3; FiniteReductiveGroups §5.2 (Green's cuspidal characters), §5.6 (Uniformity and Green
+functions), for (b), (c); ReductiveGroups Layer 7c (Harish–Chandra functors and biadjunctions), for (b), (c).
 
 [ShortProof], `Lib/LocalGL/Green/TauFunctions` (`New.thetaChar`, `New.greenTau`, `New.labelChar`, `New.IsLabel`,
 `New.charName`, `New.labelChar_eq_greenTau`, `New.isCuspidal_greenTau`, `New.greenTau_eq`, `New.rankInner_greenTau`,
@@ -987,9 +1313,9 @@ unipotent elements.
 ## Layer 5: Lifts along extensions of finite fields and Green's characters of labels
 
 This layer defines descent from `GL_n(k′) ⋊ Gal(k′/k)` and lifts of class functions (5.1), shows that lifts are
-multiplicative and that the eigenvalue sums lift (5.2), deduces that the characters `Ξ_c` of labels are orthonormal
-irreducible characters with their degree bound, twists and idempotents (5.3), and proves Shintani lifting of the `Ξ_c`
-in prime degree (5.4).
+multiplicative and that the eigenvalue sums lift (5.2), states that the characters `Ξ_c` of labels are orthonormal
+irreducible characters, with their degree bound, twists and idempotents (5.3), and proves Shintani lifting of the
+`Ξ_c` in prime degree (5.4).
 
 ### 5.1 Descent along a coset, and the extension of invariant characters
 
@@ -1087,7 +1413,7 @@ of `GL_n(k)` for every `n`.
 `Lift_ℤ(β_θ, B)`; taking `k′ = k` and (b), `β_θ|_{GL_n(k)}` is a virtual character of `GL_n(k)` for every `n`.
 
 FiniteReductiveGroups §5.6 (b) also gives the last clause of (d) through Deligne–Lusztig characters; the lift itself is used
-in 5.3 and 5.4.
+in 5.4 and in the method line of 5.3.
 
 *Needs:* 4.2, 4.3, 5.1.
 
@@ -1097,12 +1423,13 @@ in 5.3 and 5.4.
 
 ### 5.3 The characters of labels
 
-*Origin:* adapted from Green, The characters of the finite general linear groups (1955), Theorems 2, 9, 12–14, and
-from the published theory of the characteristic map of `GL_n(𝔽_q)` and of the irreducibility of Harish-Chandra
-products of distinct cuspidal characters (as in FiniteReductiveGroups §5.4), of which this is the case of a squarefree
-label: here the characters are products, for the induction product of 4.1, of the functions `τ_P` of 4.4, with
-orthonormality, a lower bound for the degree in place of its value, the twist by `χ∘det`, and their central
-idempotents.
+*Origin:* (a) and (b) are consequences of Green's cuspidal characters and of the characteristic map of a label,
+FiniteReductiveGroups §§5.2, 5.4 (Green, The characters of the finite general linear groups (1955), Theorems 2, 9,
+12–14), for the irreducibility of Harish-Chandra products of distinct cuspidal characters, of which this is the case
+of a squarefree label: on `GL_r(k)`, `Ξ_c` is the irreducible character of the Green datum with value `(1)` at the
+orbits attached to the factors of `c`, and (b) is a lower bound implied by its degree. The definitions and (c)–(e) are
+the route's: the characters are products, for the induction product of 4.1, of the functions `τ_P` of 4.4, with the
+twist by `χ∘det` and their central idempotents.
 
 *Method of the formal proof:* orthonormality is an induction on the irreducible factors of the labels, through the
 adjunction and the Leibniz rule of 4.2 (c), (d) and the orthonormality of the `τ_P` (4.4). That `Ξ_c` is a character comes
@@ -1111,6 +1438,24 @@ of norm one with integral inner products with all characters and a degree of non
 irreducible character. For the degree bound, pairing `Ξ_c` with the indicator of the identity times `μ` (whose value at
 the identity is `∏_{i<r}(−q^i)` by 4.3 (e)) gives `Ξ_c(1)·∏_{i<r} q^i·m = |GL_r(k)|` for a natural number `1 ≤ m ≤ q^r`, and
 `∏_{i<r}(1 − q^{−i−1}) ≥ 1 − r/q`. The twist computes `θ` of a determinant as `θ` of the product of the eigenvalues.
+
+*Proof route:* (a), (b) from FiniteReductiveGroups §§5.2, 5.4. Let `c = P_1⋯P_s` with `P_i` monic irreducible
+of degrees `d_i`, `Σ_i d_i = r`. Each `τ_{P_i}` vanishes off dimension `d_i` (4.4), and a product `∗` of functions
+vanishing off dimensions `a` and `b` vanishes off dimension `a + b` (4.1 (a)), so `Ξ_c = Ξ_c|_r`. By step (1) of the
+proof route of 4.4, `Ξ_c|_{GL_r(k)}` is the Harish-Chandra induced character, from the block diagonal subgroup
+`∏_i GL_{d_i}(k)`, of `⊗_i τ_{P_i}|_{GL_{d_i}(k)}`, which is `⊗_i σ_{θ_{P_i}}` by step (4) there. By step (3) there,
+the `θ_{P_i}` are regular and lie in distinct Frobenius orbits `O_i`, and distinct labels give distinct sets of orbits.
+For the label `m` of FiniteReductiveGroups with `m(O_i) = 1` and `m = 0` elsewhere, `L_m = ∏_i GL_{d_i}` and
+`σ_m = ⊠_i σ_{θ_{P_i}}`, the product `∗` being commutative (4.2 (a)), so that the factors of `Ξ_c` may be taken in
+the order of the blocks of `L_m`; so `Ξ_c|_{GL_r(k)} = R_{L_m}^G(σ_m) = ch_m(⊗_i p_1)` (§5.4 (b)), which is the
+character `χ_λ` of the Green datum `λ` with `λ(O_i) = (1)`, as `s_{(1)} = p_1`. By §5.4 (d) it is irreducible, and
+characters of Green data with distinct labels are distinct (§5.4 (a), (d)), which gives (a). (b) Write
+`ψ_n(q) = ∏_{1≤i≤n}(q^i − 1)`. The degree of an induced character is the index times the degree of the inducing
+character; the block upper triangular subgroup with blocks of sizes `d_1, …, d_s` has index `ψ_r(q)/∏_iψ_{d_i}(q)` in
+`GL_r(k)`, the order of `GL_n(k)` being `q^{n(n−1)/2}ψ_n(q)`, and `σ_{θ_{P_i}}` has degree `ψ_{d_i−1}(q)` (§5.2); so
+`Ξ_c(1) = ψ_r(q)/∏_i(q^{d_i} − 1) > 0`. As `|GL_r(k)| = q^{r(r−1)/2}ψ_r(q)` and `∏_i(q^{d_i} − 1)² ≤ q^{2r}`,
+`Ξ_c(1)²/|GL_r(k)| ≥ q^{−r(r−1)/2−2r}ψ_r(q) = q^{−r}∏_{1≤i≤r}(1 − q^{−i})`, which is at least
+`q^{−r}(1 − Σ_{1≤i≤r} q^{−i}) ≥ (1 − r/q)/q^r`.
 
 Let `k`, `q`, `K`, `ω` be as in 4.4. A *label* of degree `r` is a monic squarefree `c ∈ k[X]` of degree `r` with `c(0) ≠ 0`;
 `Ξ_c := ∏_{P|c} τ_P ∈ 𝓗(k)`, the product `∗` over the monic irreducible factors.
@@ -1131,9 +1476,8 @@ for other `c`). The `e_c` are orthogonal central idempotents. For a nonzero `l �
 family of finite fields `k_w` and labels `c_w` of degree `r`, the tensor products `⊗_w e_{c_w}` in `ℂ[∏_w GL_r(k_w)]` are
 orthogonal central idempotents, and so is any sum of them.
 
-The formal proof states (e) for one fixed choice of `ω`, on an algebraic closure of `k`. FiniteReductiveGroups §5.4 with §5.2
-and §5.6 (b) also implies (a), and its §5.5 gives the exact degree, through Deligne–Lusztig theory; the formal proof
-avoids it.
+The formal proof states (e) for one fixed choice of `ω`, on an algebraic closure of `k`, and proves (a) and (b)
+without Deligne–Lusztig characters, as the method line describes.
 
 **In standard terms.** By 7.3 (c), for a label `c`, `Ξ_c|_{GL_r(k)}` is the Harish-Chandra product of the cuspidal
 characters of FiniteReductiveGroups §5.2 attached to the regular characters `θ_P` of the irreducible factors `P` of
@@ -1147,7 +1491,8 @@ attached to `θ` is `θ`. A *label* here is a polynomial; through `P ↦` (the F
 a label of FiniteReductiveGroups, a function from Frobenius orbits to `ℕ`, with values in `{0, 1}`, and this
 correspondence depends on `ω`.
 
-*Needs:* 4.2, 4.3, 4.4, 5.1 (a), 5.2.
+*Needs:* 4.2, 4.3, 4.4; FiniteReductiveGroups §5.2 (Green's cuspidal characters), §5.4 (The characteristic map of a
+label), for (a), (b).
 
 [ShortProof], `Lib/LocalGL/Green/LabelCharacters` (`New.labelChar_X_sub_C`, `New.rankPart_labelChar`,
 `New.rankInner_labelChar_mul_constOne`, `New.rankInner_labelChar`, `New.IsLabel.isIrreducibleChar_labelChar`,
@@ -1282,6 +1627,13 @@ permutation matrix and `k ∈ I₁`, and such that, if `g ∈ I₁`, then `u ∈
 
 ReductiveGroupsPartII §RG2.4.2 (the Iwahori–Bruhat decomposition and the Iwahori factorisation) and §RG2.4.4 (the Iwasawa
 decomposition) also imply (a), through Bruhat–Tits theory; the formal proof avoids it.
+
+**In standard terms.** (a) is the Iwasawa decomposition `GL_N(F) = B(F)·GL_N(𝒪)`, `B` the upper triangular Borel
+subgroup (ReductiveGroupsPartII Layer RG2.4, Examples, *gl-n-decompositions*), refined by the Bruhat decomposition of
+`GL_N(𝓀)` on the factor in `GL_N(𝒪)`, together with the Iwahori factorisation of `I₁` (§RG2.4.2,
+*iwahori-factorization*): `I₁` is the pro-unipotent radical of the Iwahori subgroup at the barycentre of the standard
+alcove, the preimage of the upper triangular matrices of `GL_N(𝓀)` (Layer RG2.3, Examples, *classical-level-subgroups*
+(a)), and it is the product of its upper unitriangular, diagonal and lower unitriangular elements.
 
 *Needs:* 6.1.
 
@@ -1569,72 +1921,34 @@ functions of the groups `GL_n(k)` under Harish-Chandra induction (ReductiveGroup
 Shintani descent (FiniteReductiveGroups §§5.2, 5.4, 5.6 (b), 5.11) and the Steinberg character
 (SmoothRepresentationsOfLocalGroupsPartII §4.1); for Layer 6, the Jacquet modules, the Satake isomorphism and the
 unitary dual of `GL_N(F)` (SmoothRepresentationsOfLocalGroups §§SR.2.1, SR.2.2, SR.2a.1, SR.3.3, SR.4.1–SR.4.3;
-AutomorphicSpectralTheory §7.0b). This layer states how each object of the route is related to its standard
-counterpart, by an identification or by the implication that holds; through it, the paragraphs **In standard terms**
-of Layers 1–6 state the results of the route on the standard objects. The route of Layers 1–6 does not use this layer.
+AutomorphicSpectralTheory §7.0b). The objects of Layers 1–3 are the standard ones, introduced in 1.1, and their
+identifications are statements of those layers; 7.1 and 7.9 list them. This layer states how each object of the route
+of Layers 4–6 is related to its standard counterpart, by an identification or by the implication that holds; through
+it, the paragraphs **In standard terms** of Layers 4–6 state the results of the route on the standard objects. The
+route of Layers 1–6 does not use this layer. Where a statement of Layers 4–6 is derived from the standard theory, the
+comparison that the derivation needs is proved in its proof route (4.4, 5.3), and the section of this layer refers to
+it (7.3).
 
 ### 7.1 The polynomial model and the Weyl modules
 
 *Origin:* comparison of the model of 1.1 with the irreducible rational representations of `GL_N(ℂ)`
-(RepresentationTheory/ClassicalGroups) and with the Weyl and dual Weyl lattices of
-IntegralWeylModulesOfGeneralLinearGroups; not part of the formal proof.
+(RepresentationTheory/ClassicalGroups) and with the Weyl and dual Weyl modules and lattices (ReductiveGroups §10B,
+IntegralWeylModulesOfGeneralLinearGroups); the comparisons are statements of Layers 1–3, listed here.
 
-*Proof route:* (a) For one place, by 1.3 (a), (b), `g ↦ S_κ(g)` is a polynomial representation of `GL_N(ℂ)` and
-`ρ_{κ,e}` a rational one, so `ρ_{κ,e}` is a direct sum of representations `V_ν` (RepresentationTheory/ClassicalGroups
-§§0.4, 3.3). By 1.3 (d) for the fixed numbering, its character at `diag(x)` is `(x_0⋯x_{N−1})^e` times the quotient of
-the two alternants there, which is the Schur polynomial `s_{λ_κ}(x)`. The character of `V_ν` is
-`(x_0⋯x_{N−1})^{ν_{N−1}}` times the Schur polynomial of `ν − ν_{N−1}·(1, …, 1)` (§§4.2, 4.3 there), and after
-multiplication by a common power of `x_0⋯x_{N−1}` these characters are linearly independent (the Schur basis of §4.1
-there); so the sum has the single term `ν = λ_κ + e·(1, …, 1)`. For several places, by 1.3 (b), `S_κ(g)` is the
-Kronecker product over `τ` of the one-place Schur matrices, on `B(κ) = ∏_τ B_τ`, and `∏_τ det(g_τ)^{e_τ}` is the
-product of the twists. (b) Positivity is 2.1 (b) and invariance 2.3 (c), as `|det u_τ| = 1`. For `n′ = n` the
-exponents `d_τ` vanish, and 2.3 (a) with `z = 1` reads `S_κ(w)*G_κ = G_κS_κ(w*)`, which is the contravariance. If
-`(ξ, η) ↦ ξ*Aη` is a hermitian form invariant under the `S_κ(u)`, `G_κ^{−1}A` commutes with them, so it is a scalar by
-2.4 (a), real because `A` and `G_κ` are hermitian. Since `diag(x)·y_p = y_p·diag(x∘p^{−1})` on the first `N_τ` columns
-at each `τ`, the semi-invariance of 1.1 (c) and 1.3 (c) give
-`S_κ(diag(x))ev_{y_p} = ∏_{τ,a} x_{τ,a}^{λ_κ(τ, p_τ(a))}·ev_{y_p}`, which for the fixed numberings is the highest
-weight; and `⟨ev_{y_p}, ev_{y_p}⟩_G = 1` by 2.4 (d). (c) is the relation recorded in 2.2 (*Relation to
-IntegralWeylModulesOfGeneralLinearGroups*): `P_κ` is injective (2.1 (e)); by 2.2 (a) and `H(κ) = ⟨v_κ, v_κ⟩_F` (1.1
-(i)), `⟨P_κ(ξ), P_κ(η)⟩_F = H(κ)·ξ*G_κη`, and `⟨P_κ(ξ), f⟩_{λ_κ} = ξ(f)` for rational `ξ` and `f ∈ ∇_ℚ(κ)`, so
-`P_κ(W_ℤ(κ))` is the dual of `∇_ℤ(λ_κ)` for `⟨·,·⟩_{λ_κ}`, which is `Δ_ℤ(λ_κ)`
-(IntegralWeylModulesOfGeneralLinearGroups, Conventions); the actions correspond by 2.1 (e) with `z = g`. (d) For one
-place `v_κ` is the vector `v_{λ_κ}` of that roadmap, and `⟨v_{λ_κ}, v_{λ_κ}⟩_F` is the product of the hook lengths
-(§3.1, §3.2 (a) there); for several places the Fock pairing is multiplicative over the colours (1.1 (i)).
+*Proof route:* (a)–(c) are proved by the statements they name; (d) is a remark, recorded in the places it names.
 
-For one place (`Φ` a point), identify `GL(n, ℂ)` with `GL_N(ℂ)` through the fixed numbering of the rows and put
-`λ_κ := (λ_κ(0), …, λ_κ(N − 1))`, a dominant weight with last entry `0`. For a dominant weight `ν` of `GL_N`, `V_ν` is
-the irreducible rational representation of `GL_N(ℂ)` of highest weight `ν` (RepresentationTheory/ClassicalGroups
-§3.3). For several places the same applies at each `τ`, with the weight `λ_κ(τ, ·)` of `GL(n_τ)`.
+(a) *The representation.* 1.3 (g).
 
-(a) *The representation.* For one place, `ρ_{κ,e}` on `ℂ^{B(κ)}` is isomorphic to `V_{λ_κ+e·(1, …, 1)}`; in particular
-`g ↦ S_κ(g)` is the irreducible polynomial representation of highest weight `λ_κ`, whose character at `diag(x)` is the
-Schur polynomial `s_{λ_κ}(x)`. For several places, `ρ_{κ,e}` is isomorphic, as a representation of `∏_τ GL(n_τ, ℂ)`,
-to the external tensor product of the `V_{λ_κ(τ,·)+e_τ·(1, …, 1)}`.
+(b) *The form.* 1.1 (g) and 2.1 (b) (the contravariant form, integral, symmetric and positive definite); 2.3 (a) with
+`z = 1` and 2.3 (c) (contravariance over `ℂ`, invariance under the unitary groups); 2.4 (d), (f) (value `1` at the
+highest weight vector; uniqueness up to a real factor).
 
-(b) *The form.* `⟨·,·⟩_G` is a positive definite hermitian form on `ℂ^{B(κ)}`, invariant under `ρ_{κ,e}(u)` for
-`u ∈ ∏_τ U(n_τ)` and contravariant: `⟨S_κ(g)ξ, η⟩_G = ⟨ξ, S_κ(g*)η⟩_G` for every family `g` of complex square
-matrices, `g*` the conjugate transpose at each `τ`. Every hermitian form invariant under the `S_κ(u)` is a real
-multiple of it, and `⟨v, v⟩_G = 1` for the highest weight vector `v = ev_{y_p}` of 2.4 (d), `p_τ` the fixed
-numberings.
+(c) *The lattices.* 1.1 (c), (e) and 1.2 (g) (the dual Weyl and Weyl modules over every commutative ring); 2.1 (f) (the
+Weyl lattice, the actions and the normalised Fischer form).
 
-(c) *The lattices.* For one place, `∇_R(κ)` is the dual Weyl lattice `∇_R(λ_κ)` of
-IntegralWeylModulesOfGeneralLinearGroups (Conventions) for every commutative ring `R` (1.1 (c)), which its §0.1 treats
-for integral domains `R`, and `P_κ` maps `W_ℤ(κ)` isomorphically onto the Weyl lattice `Δ_ℤ(λ_κ)` of that roadmap (its
-Conventions), the dual of the dual Weyl lattice `∇_ℤ(λ_κ)` for the normalised Fischer form `⟨·,·⟩_{λ_κ}`. It carries
-`S_κ(g)` to the action `f ↦ f(gᵀ·)`, `ρ_{κ,e}(g)` to the action of that roadmap for the weight `λ_κ + e·(1, …, 1)`,
-and `⟨·,·⟩_G` to the normalised form: `⟨P_κ(ξ), P_κ(η)⟩_{λ_κ} = ⟨ξ, η⟩_G`. So `W_R(κ) = W_ℤ(κ) ⊗ R` is `Δ_ℤ(λ_κ) ⊗ R`,
-and `G_κ` is the Gram matrix of the contravariant form of the Weyl lattice of value `1` at the highest weight vector,
-in the basis that `P_κ` gives it.
+(d) *The hook number.* 1.1 (i) and the paragraph **In standard terms** of 2.2, a remark that no statement uses.
 
-(d) *The hook number.* `H(κ)` is the product over `τ` of the products of the hook lengths of the Young diagrams with
-rows `λ_κ(τ, 0) ≥ λ_κ(τ, 1) ≥ ⋯`.
-
-*Needs:* 1.1, 1.3 (a)–(d), 2.1 (b), (e), 2.2 (a), 2.3 (a), (c), 2.4 (a), (d); RepresentationTheory/ClassicalGroups
-§0.4 (Complete reducibility over `ℂ`), §3.3 (Highest weight and the classification), §4.1 (Schur products and
-representation multiplicities), §4.2 (Characters are Schur polynomials), §4.3 (The rational character is Laurent);
-IntegralWeylModulesOfGeneralLinearGroups (Conventions), §0.1 (Standard bideterminant basis and saturation), §3.1 (The
-Fischer norm of a product of leading minors), §3.2 (The Fischer norm of `v_λ` and the slopes of the Weyl and dual Weyl
-lattices).
+*Needs:* 1.1, 1.2 (g), 1.3 (g), 2.1 (b), (f), 2.3 (a), (c), 2.4 (d), (f).
 
 ### 7.2 The ring of class functions and Harish-Chandra induction
 
@@ -1683,25 +1997,8 @@ reciprocity for parabolic induction.
 of Coxeter tori, Green's cuspidal characters and their Harish-Chandra products (Green (1955), Theorems 2, 9, 12–14;
 FiniteReductiveGroups §§5.2, 5.4, 5.6 (b)); not part of the formal proof.
 
-*Proof route:* (a) By 4.3 (b), `C_η ∗ 𝟙 = −β_η` and `C_η` vanishes in dimension `0`. On `GL_n(k)`, `β_η` is the
-eigenvalue sum `b_{θ̃}^{(n)}` of FiniteReductiveGroups §5.6 (b) for the restriction of `θ̃` to `k̄^×`, the eigenvalues
-of an invertible matrix lying in `k̄^×`, and by 7.2 (a) `C_η ∗ 𝟙` restricts to
-`Σ_{1≤a≤n} Ind_{a,n−a}(C_η|_{GL_a(k)} ⊗ 1)`. §5.6 (b) there writes
-`b_{θ̃}^{(n)} = Σ_{1≤a≤n} Ind_{a,n−a}(R_{T_{(a)}}(θ̃|_{𝔽_{q^a}^×}) ⊗ 1)`. By induction on `n` the terms with `a < n`
-agree, and the terms with `a = n` are the two sides of (a). (b) As `x^{Q−1} = 1` with `Q = q^d` and `ω` is injective,
-`ω` maps `𝔽_Q^×` onto the group of `(Q − 1)`-th roots of unity; for `z₀ ∈ 𝔽_Q^×` with `ω(z₀) = e^{2πi/(Q−1)}`,
-`θ_x|_{𝔽_Q^×}` is the character with `z₀ ↦ ω(x)`. So `x ↦ θ_x|_{𝔽_Q^×}` is an isomorphism from `𝔽_Q^×` onto its group
-of characters, with `θ_{x^q} = θ_x^q`. The roots of `P` are the `d` distinct `x^{q^i}`, so `θ_P` is regular and its
-orbit is the set of the `θ_{x^{q^i}}|_{𝔽_Q^×}`, which determines `P`; orbits of polynomials of different degrees have
-different sizes. Then (a) with `θ̃ = θ_x` and `τ_P = (−1)^d(C_{θ_x})|_d` (4.4) gives the formula. (c)
-`Ξ_c = ∏_i τ_{P_i}` for `∗` (5.3), and 7.2 (a) with the formula of (b) for each `τ_{P_i}` gives the first formula. The
-label of FiniteReductiveGroups with value `1` at the orbits of the `θ_{P_i}` has the Levi subgroup `∏_i GL_{d_i}` and
-the cuspidal character `⊠_i (−1)^{d_i−1}R_{T_{(d_i)}}(θ_{P_i})` (§5.2 there), and §5.4 (b), (d) there, with
-`s_{(1)} = p_1`, identify its Harish-Chandra induction with the irreducible character of the Green datum stated; the
-degree of a character induced from a subgroup is the index times the degree of the inducing character, the index in
-`GL_r(k)` of the block upper triangular subgroup with blocks of sizes `d_1, …, d_s` is
-`∏_{1≤j≤r}(q^j − 1)/∏_{1≤i≤s}∏_{1≤j≤d_i}(q^j − 1)` (the group `GL_n(k)` has `q^{n(n−1)/2}∏_{1≤j≤n}(q^j − 1)`
-elements), and the cuspidal character attached to `θ_{P_i}` has degree `∏_{1≤j<d_i}(q^j − 1)` (§5.2 there).
+*Proof route:* (a) is step (2) of the proof route of 4.4, and (b) is its steps (3) and (4). (c) is the proof route
+of 5.3, which also gives the degree.
 
 Let `k` be finite with `q` elements, `K` an algebraically closed field containing `k`, `k̄ ⊂ K` the algebraic closure
 of `k` in `K` and `𝔽_{q^n} ⊂ k̄` its subfield with `q^n` elements, so that the groups `GL_n(k)` and the fields
@@ -1724,7 +2021,7 @@ give distinct orbits; and `τ_P|_{GL_d(k)} = (−1)^{d−1}R_{T_{(d)}}(θ_P)` is
 to the Green datum with value the partition `(1)` at the orbits of the `θ_{P_i}` and the empty partition elsewhere,
 and its degree is `∏_{1≤i≤r}(q^i − 1)/∏_{1≤i≤s}(q^{d_i} − 1)`.
 
-*Needs:* 4.1 (c), 4.3 (b), 4.4, 5.3, 7.2 (a); FiniteReductiveGroups §5.2 (Green's cuspidal characters), §5.4 (b), (d)
+*Needs:* 4.1 (c), 4.3 (b), 4.4, 5.3; FiniteReductiveGroups §5.2 (Green's cuspidal characters), §5.4 (b), (d)
 (The characteristic map of a label), §5.6 (b) (Uniformity and Green functions).
 
 ### 7.4 The inverse of the constant function and the Steinberg character
@@ -1970,7 +2267,7 @@ subgroup; so it acts on a nonzero vector of the normalised Jacquet module (§SR.
 whose absolute value at `diag(ϖ, 1, …, 1)` is `q^{−(n−1)/2}|θ_{σ(0)}(ϖ)| ≥ 1`. If `n ≥ 2`, `diag(ϖ, 1, …, 1)` lies in
 the closed negative cone of the torus (it is in `T⁺`) and not in its compact-times-central part, and this contradicts
 Casselman's criterion (§SR.3.3, *casselman-criterion*). Next, `F = E_w` has characteristic `0`, and by
-AutomorphicSpectralTheory §7.0b (*Unitary and residual-Speh Shintani lift*) the irreducible representation `V_x` of
+AutomorphicSpectralTheory §7.0b (*Unitary induction classification*) the irreducible representation `V_x` of
 (a), with its positive definite invariant hermitian form, is isomorphic to a product, for normalised parabolic
 induction from a block upper triangular parabolic subgroup, of blocks of two kinds: `Speh(𝔡, m)`, the Langlands
 quotient of `|det|^{(m−1)/2}𝔡 × ⋯ × |det|^{−(m−1)/2}𝔡` for an irreducible square-integrable representation `𝔡` of some
@@ -2019,47 +2316,41 @@ transform and isomorphism), §SR.4.2 (Spherical parameters).
 ### 7.9 Integral branching and the branching rule
 
 *Origin:* comparison of 3.4 with the multiplicity-free branching from `GL_N` to `GL_{N−1}`
-(RepresentationTheory/ClassicalGroups §6.1; Goodman and Wallach, Symmetry, Representations, and Invariants (2009),
-Theorem 8.1.1); not part of the formal proof.
+(RepresentationTheory/ClassicalGroups §6.1); the comparison is made in 3.4, and listed here.
 
-*Proof route:* (a) From the definitions, `λ_κ(τ, i) − λ_{κ₀}(τ, i) − κ′_τ(N_τ) = γ_τ(i + 1)` and
-`λ_{κ₀}(τ, i) + κ′_τ(N_τ) − λ_κ(τ, i + 1) = κ′_τ(i + 1)`, both `≥ 0`. (b) Through 7.1 (a), with the rows of `n⁺_τ`
-numbered so that `∗` comes last (another numbering changes the representations by isomorphisms),
-RepresentationTheory/ClassicalGroups §6.1 gives at each `τ` a nonzero `GL(n_τ, ℂ)`-equivariant map from the
-representation of highest weight `λ_κ(τ, ·) + e_τ·(1, …, 1)` to that of highest weight
-`λ_{κ₀}(τ, ·) + e₀_τ·(1, …, 1)`, the second weight interlacing the first by (a); their tensor product over `τ` is a
-nonzero complex matrix `T` as in 3.4 (c). By 3.4 (c), `T` is a multiple of `br`, so `br ≠ 0`, and every matrix as in
-3.4 (c) is a multiple of `br`. By 3.4 (a) with `s = 1`, `br` is equivariant for `∏_τ GL(n_τ, ℂ)`.
+*Proof route:* (a) is proved by the statement it names; (b) is a remark, recorded in the place it names.
 
-Let `n`, `n⁺`, `κ = γ + κ′`, `e`, `κ₀`, `e₀` and `br` be as in 3.4, and at each `τ` let `λ_κ(τ, ·)` be the row lengths
-of `κ` as a weight for `n⁺` and `λ_{κ₀}(τ, ·)` those of `κ₀` as a weight for `n`.
+(a) 3.4 (d).
 
-(a) The highest weights interlace: `λ_κ(τ, i) ≥ λ_{κ₀}(τ, i) + κ′_τ(N_τ) ≥ λ_κ(τ, i + 1)` for `0 ≤ i < N_τ`, so that,
-through 7.1 (a), the highest weight `λ_{κ₀}(τ, ·) + e₀_τ·(1, …, 1)` of `ρ_{κ₀,e₀}` at `τ` interlaces the highest
-weight `λ_κ(τ, ·) + e_τ·(1, …, 1)` of `ρ_{κ,e}`.
+(b) The paragraph **In standard terms** of 3.4, a remark that no statement uses.
 
-(b) `br ≠ 0`. The complex matrices `T` with `T·ρ_{κ,e}(diag(u, 1)) = ρ_{κ₀,e₀}(u)·T` for all `u ∈ ∏_τ U(n_τ)` are the
-complex multiples of `br`, and they are the `∏_τ GL(n_τ, ℂ)`-equivariant maps between the representations of 7.1 (a),
-the space of maps of the multiplicity-free branching rule.
-
-*Needs:* 3.4, 7.1 (a); RepresentationTheory/ClassicalGroups §6.1 (`GLₙ ↓ GLₙ₋₁`).
+*Needs:* 3.4.
 
 ## Results taken from other roadmaps
 
-No section of Layers 1–6 takes a result from a roadmap outside this family. They cite these background roadmaps of the
-family: AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 1.5, 3.1, 6.1 (in 2.3 and 6.1),
-HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (a) (in 2.4), GaloisRepresentationsOfUnitaryEigenforms §§1.1, 5.2 (c),
-(d) (in 5.1 and 6.1), WeilRepresentationsOnBanachSpacesOfData §9.1 (in 6.1, 6.5 and 6.8) and
+The definitions of 1.1 are named after those of ReductiveGroups §§1.1, 10B (the induced module and the Weyl module, with
+the contravariant form), in the polynomial model of IntegralWeylModulesOfGeneralLinearGroups (Conventions); they are
+written out in 1.1, the induction being the library's `TauCeti.Comodule.induced`, and no proof route of Layers 1–3 takes
+a result from those sections. The proof routes of the statements of Layers 1–6 that are derived from the standard theory
+take results from these general roadmaps: RepresentationTheory/CompactGroups §§0.1, 2.2, 2.3, 3.1, 4.1, 6.2 (in 2.4) and
+ReductiveGroups Layer 7c (in 4.4, and in 5.3 through 4.4); and from this roadmap of the family
+RiemannHypothesisForDirichletLFunctions: FiniteReductiveGroups §§5.2, 5.4, 5.6 (in 4.4 and 5.3). Otherwise no section of
+Layers 1–6 takes a result from a roadmap outside this family. They cite these background roadmaps of the family:
+AdelicUnitaryGroupsAndAlgebraicModularForms §§1.4, 1.5, 3.1, 6.1 (in 2.3 and 6.1),
+HolomorphicDiscreteSeriesOfUnitaryGroups §4.1 (a) (in 2.4), GaloisRepresentationsOfUnitaryEigenforms §§1.1, 5.2 (c), (d)
+(in 5.1 and 6.1), WeilRepresentationsOnBanachSpacesOfData §9.1 (in 6.1, 6.5 and 6.8) and
 AuxiliaryAlgebraAndAnalysisForThetaLifts §2.2 (b) (in 6.8).
 
-Layer 7 takes results from these general roadmaps: RepresentationTheory/ClassicalGroups §§0.4, 3.3, 4.1, 4.2, 4.3, 6.1
-(in 7.1 and 7.9); ReductiveGroups Layer 7c (in 7.2); SmoothRepresentationsOfLocalGroupsPartII §4.1 (in 7.4);
-SmoothRepresentationsOfLocalGroups §§SR.0.3, SR.2.1, SR.2.2, SR.2a.1, SR.3a.1, SR.3.3, SR.4.1, SR.4.2, SR.4.3 (in 7.6,
-7.7 and 7.8); AutomorphicSpectralTheory §7.0b (in 7.8). It also rests on these roadmaps of the family
-RiemannHypothesisForDirichletLFunctions: IntegralWeylModulesOfGeneralLinearGroups (Conventions), §§0.1, 3.1, 3.2 (in
-7.1), FiniteReductiveGroups §§4.6 (b), 5.2, 5.4, 5.6 (b), 5.11 (a), (b), (d) (in 7.3, 7.4 and 7.5) and
-LocalFactorsOfTwistsAndTypes §2.1 (b), (d) (in 7.6). The paragraphs **In standard terms** also name
-RepresentationTheory/CompactGroups §4.1 (in 2.4) and SmoothRepresentationsOfLocalGroups §SR.2.3 (in 6.5).
+Layer 7 takes results from these general roadmaps: ReductiveGroups Layer 7c (in 7.2);
+SmoothRepresentationsOfLocalGroupsPartII §4.1 (in 7.4); SmoothRepresentationsOfLocalGroups §§SR.0.3, SR.2.1, SR.2.2,
+SR.2a.1, SR.3a.1, SR.3.3, SR.4.1, SR.4.2, SR.4.3 (in 7.6, 7.7 and 7.8); AutomorphicSpectralTheory §7.0b (in 7.8). It
+also rests on these roadmaps of the family RiemannHypothesisForDirichletLFunctions: FiniteReductiveGroups §§4.6 (b),
+5.2, 5.4, 5.6 (b), 5.11 (a), (b), (d) (in 7.3, 7.4 and 7.5) and LocalFactorsOfTwistsAndTypes §2.1 (b), (d) (in 7.6). The
+paragraphs **In standard terms** also name RepresentationTheory/ClassicalGroups §4.2 (in 1.3), ReductiveGroups §10D (in
+2.5), ReductiveGroupsPartII Layers RG2.3 and RG2.4 (in 6.2) and SmoothRepresentationsOfLocalGroups §SR.2.3 (in 6.5); 1.3
+(g) names RepresentationTheory/ClassicalGroups §3.3 for the notation `V_ν`; and the paragraphs In standard terms of 2.2
+and 3.4 name IntegralWeylModulesOfGeneralLinearGroups §3.1 for the value of the hook number and
+RepresentationTheory/ClassicalGroups §6.1 for the branching rule.
 
 ## What the library already provides
 
@@ -2069,6 +2360,25 @@ RepresentationTheory/CompactGroups §4.1 (in 2.4) and SmoothRepresentationsOfLoc
 - A virtual character of norm one of a finite group, over `ℂ`, is an irreducible character or the negative of one:
   `TauCeti.exists_eq_irreducibleCharacter_or_neg`, on the virtual characters `TauCeti.virtualCharacters`
   (`TauCeti/RepresentationTheory/CharacterTable/VirtualCharacter.lean`). Used in 5.1.
+- Rational representations of `GL_n(ℂ)` with the same character at the invertible diagonal matrices are equivalent,
+  and a rational representation is irreducible exactly when its restriction to the unitary group is:
+  `TauCeti.IsRationalRep.nonempty_equiv_of_forall_character_diagGL_eq`,
+  `TauCeti.IsRationalRep.isIrreducible_comp_toUnits_iff`
+  (`TauCeti/RepresentationTheory/ClassicalGroups/UnitaryTrick.lean`). The rational Weyl modules, their irreducibility
+  and their characters: `TauCeti.rationalWeylRep`, `TauCeti.isIrreducible_rationalWeylRep`,
+  `TauCeti.char_rationalWeylRep` (`TauCeti/RepresentationTheory/ClassicalGroups/WeylModule/Rational.lean`),
+  `TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly` (`…/WeylModule/Character.lean`); their highest
+  weights: `TauCeti.weightSpace_rationalWeylRep_self_ne_bot`, `TauCeti.sum_le_sum_of_weightSpace_rationalWeylRep_ne_bot`
+  (`…/WeylModule/Weight/HighestWeight.lean`). Jacobi's
+  bialternant formula: `TauCeti.diagramSchurPoly_mul_alternant`
+  (`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Bialternant.lean`). Used in the proof routes of 1.3 (g) and 2.4,
+  and the bialternant formula also in that of 1.2 (f).
+- Semistandard tableaux with bounded entries and the Schur polynomial as their generating function:
+  `TauCeti.BoundedSSYT` (`TauCeti/Combinatorics/Young/Kostka.lean`), `TauCeti.diagramSchurPoly`
+  (`TauCeti/RingTheory/MvPolynomial/Symmetric/Schur/Basic.lean`). Used in 1.2 (f).
+- Hook lengths: `YoungDiagram.hookLength` (`TauCeti/Combinatorics/Young/HookLength/Basic.lean`). Named in 1.1 (i).
+- Algebraic induction of comodules over a commutative ring, the induction of ReductiveGroups §1.1:
+  `TauCeti.Comodule.induced` (`TauCeti/Algebra/Coalgebra/Comodule/Induced.lean`). Used in 1.1 (c) and 1.2 (g).
 
 ## References
 

@@ -1,0 +1,38 @@
+<!--tauceti-status:v1 {"roadmap":"GowersUniformityNorms","to_sha":"844a816956a453f61f7275f80c1c70fd396a822f","ts":"2026-12-14T00:41:32Z"}-->
+<!--tauceti-coverage:v1 {"layers":[{"id":"Layer 0","remaining":"§0.1: the count of 2^(k-1) even-weight cube vertices","state":"partial"},{"id":"Layer 1","remaining":"Gowers–Cauchy–Schwarz (§1.3); triangle inequality, L^(2^k) bound, cut-norm control, definiteness, invariance (§1.4); k = 2 check","state":"partial"},{"id":"Layer 2","state":"untouched"},{"id":"Layer 3","state":"untouched"},{"id":"Layer 4","state":"untouched"},{"id":"Layer 5","state":"untouched"},{"id":"Layer 6","state":"untouched"},{"id":"Layer 7","state":"untouched"}],"readme_sha":"5167d187369c0cd3a3e80e00422659a60b0d2203feba94c0a13e7a0a12c32af4","roadmap":"GowersUniformityNorms","to_sha":"844a816956a453f61f7275f80c1c70fd396a822f"}-->
+# Status: GowersUniformityNorms
+
+This file documents the status of the GowersUniformityNorms roadmap up until `844a816` (2026-12-14T00:41:32Z). There may have been subsequent updates.
+
+It is generated, and its prose is not security-validated; see
+https://github.com/TauCetiProject/TauCetiProgress for what that means.
+
+## Where this roadmap stands
+
+**At a glance.** Layer 0 is complete apart from one counting lemma about the cube. Layer 1 has begun: box norms are defined on products of probability spaces, and they come with their inductive formula, positivity and permutation invariance. The Gowers–Cauchy–Schwarz inequality and the norm properties are still to come. Directional box norms, Gowers norms and everything built on them (Layers 2 to 7) have not begun.
+
+### Named results
+
+- **The inductive formula for box norms** — the `2^(k+1)`-th power of a box norm is the average, over pairs of first coordinates `(a, a')`, of the `2^k`-th power of the box norm of `y ↦ F(a, y) · conj F(a', y)` in the remaining coordinates (Green–Tao 2010, (B.2)) ([`boxNorm_pow_eq_integral_boxNorm_pow`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/GowersNorm/BoxNorm.html#TauCeti.MeasureTheory.boxNorm_pow_eq_integral_boxNorm_pow)). From it, the inner product of a constant family is real and [nonnegative](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/GowersNorm/BoxNorm.html#TauCeti.MeasureTheory.re_boxInner_const_nonneg).
+- **Hölder's inequality for products over the cube** — if each `v_ω` preserves measure and each `F_ω` lies in `L^{2^k}`, then `∏_ω conjPow ω (F_ω ∘ v_ω)` is integrable, with integral of its norm at most `∏_ω ‖F_ω‖_{L^{2^k}}` ([`integral_norm_prod_conjPow_comp_le`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/GowersNorm/Integrability.html#TauCeti.DiscreteCube.integral_norm_prod_conjPow_comp_le)). The three cube shapes have their own versions, so every later integral is known to converge.
+- **Permutation invariance of box norms** — permuting the coordinate spaces together with their measures preserves the box norm ([`boxNorm_perm`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/GowersNorm/Permutation.html#TauCeti.MeasureTheory.boxNorm_perm)). The Gowers–Cauchy–Schwarz argument needs this to apply the one-coordinate step in every coordinate.
+- **Uniqueness of invariant probability measures** — two left-invariant probability measures on a measurable group are equal ([`isAddLeftInvariant_eq_of_isProbabilityMeasure`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Group/InvariantProbabilityMeasure.html#MeasureTheory.Measure.isAddLeftInvariant_eq_of_isProbabilityMeasure)). Negation invariance, absorption of convolution and [preservation by surjective homomorphisms](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Group/InvariantProbabilityMeasure.html#AddMonoidHom.measurePreserving_of_isProbabilityMeasure) all follow from it.
+- **Change of variables for cubes** — sending `(x, y⁰, y¹)` to `x + Σ y⁰` and the differences `y¹ − y⁰` preserves measure, and each difference follows the difference law of its direction ([`measurePreserving_add_comp_prod_sub`](https://taucetiproject.org/docs/TauCeti/MeasureTheory/Group/InvariantProbabilityMeasure.html#MeasureTheory.measurePreserving_add_comp_prod_sub)). Layer 2's alternative formula will rest on it.
+
+### Notable definitions and infrastructure
+
+- **The box inner product and box norm** — [`boxInner`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/GowersNorm/BoxNorm.html#TauCeti.MeasureTheory.boxInner) averages the conjugated product of a cube-indexed family over a random box, and [`boxNorm`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/GowersNorm/BoxNorm.html#TauCeti.MeasureTheory.boxNorm) is the `2^k`-th root of its real part on a constant family. Layer 2 defines directional box norms as averages of these.
+- **The cube operations** [`conjPow`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/GowersNorm/DiscreteCube.html#TauCeti.DiscreteCube.conjPow), [`shift`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/GowersNorm/DiscreteCube.html#TauCeti.DiscreteCube.shift) and [`select`](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/GowersNorm/DiscreteCube.html#TauCeti.DiscreteCube.select). Each has a rule for splitting off the first coordinate, so the inductive proofs can proceed one coordinate at a time.
+- **The finite-group bridge** — integrating against the uniform measure on a finite group [is the average](https://taucetiproject.org/docs/TauCeti/Probability/Distributions/Uniform/Finite/Basic.html#TauCeti.Probability.integral_uniformOn_univ_eq_expect) `𝔼 x, f x`, so results proved measure-theoretically specialise to finite combinatorics.
+
+### Roadmap coverage
+
+Layer 0 is done except for one item in §0.1: nothing counts the `2^(k-1)` even-weight vertices. §0.2 and the Hölder integrability of §0.3 are complete. Layer 1 is partial. §1.1 is in place, with the definitions and their linearity or conjugate-linearity in each vertex. §1.2 has the inductive formula for norms and for families, reality and nonnegativity, and the `k = 1` case, but not the stated `k = 2` finite check. In §1.4 only permutation invariance has landed. The Gowers–Cauchy–Schwarz inequality (§1.3) is missing. Also missing from §1.4: the triangle inequality, homogeneity, the `L^{2^k}` bound, cut-norm control, definiteness for `k ≥ 2`, and invariance under measure-preserving coordinate maps. Layers 2 to 7 are untouched: a search of the tree finds no directional box norm, Haar direction, multiplicative derivative, Gowers norm or relative Gowers norm.
+
+## The frontier
+
+- **Gowers–Cauchy–Schwarz for box norms (§1.3)** — prove `‖boxInner μ F‖ ≤ ∏_ω boxNorm μ (F ω)`. The pieces are there: the [one-coordinate splitting](https://taucetiproject.org/docs/TauCeti/Combinatorics/Additive/GowersNorm/BoxNorm.html#TauCeti.MeasureTheory.boxInner_eq_integral_mul_conj) into `∫ A · conj B`, and permutation invariance. What remains is the Cauchy–Schwarz step and the induction over coordinates.
+- **Norm properties and cut-norm control (§1.4)** — the triangle inequality, homogeneity, conjugation invariance, `boxNorm ≤ ‖F‖_{L^{2^k}}`, the cut-norm bound and definiteness for `k ≥ 2`. Everything except the `L^{2^k}` bound (which follows from §0.3) waits on §1.3.
+- **Even-weight count (§0.1)** — exactly `2^(k-1)` vertices have even weight when `k ≥ 1`. This is the last item in Layer 0.
+- **Multiplicative derivatives (§3.1)** — these depend only on §0.1, so `mulDeriv` and the product formula for iterated derivatives could be developed alongside Layer 1.
+- **Directional box norms (§2.1)** — `dirBoxInner` can now be defined as an average of `boxInner`. Its Gowers–Cauchy–Schwarz inequality needs §1.3.

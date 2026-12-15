@@ -24,8 +24,10 @@ why it cannot.
   frames (2.7).
 * The comparisons with the standard theory: `c_λ` as the lowest-`K`-type coefficient of the
   discrete series `π_λ` (9.3), the `π_λ`-isotypic part cut out by `π(e_λ)` (9.4), the formal degree
-  and the character of `π_λ` (9.5), the cusp condition for its `K`-finite coefficients (9.7), and
-  the `π_λ`-isotypic part of the completed Fock space of an oscillator pair (9.9).
+  and the character of `π_λ` (9.5, the value of the formal degree from Harish-Chandra's formula,
+  DiscreteSeriesCoefficientsAndAutomorphicMetrics §8.3), the cusp condition for its `K`-finite
+  coefficients (9.7), and the `π_λ`-isotypic part of the completed Fock space of an oscillator pair
+  (9.9).
 
 None of the headlines after the first is statable at the pins without definitions that this file
 does not make. Mathlib has, at the pin, the unitary group `Matrix.unitaryGroup` of the standard
@@ -36,12 +38,14 @@ defined through the Cayley chart with an explicit density; 1.2, 1.3, 2.7, 5.x, 6
 statements about these. 5.x, 6.1 and 7.4 need moreover the function `c_λ` of README 4.1 (d), an
 integral over `U(p) × U(q)` of quotients of products of principal minors, with `deg_λ` and `e_λ`;
 6.1 and 8.6 need unitary representations of polynomial growth with their derivatives as
-`𝔤𝔩_n`-modules (README 4.2). 8.6 needs in addition the bosonic Fock model of
-WeilRepresentationsOnBanachSpacesOfData §§1.1, 2.1 and the oscillator pairs of README 8.1 (e):
-the pinned Tau Ceti has a fermionic Fock space of `gl n` (a Clifford algebra), not the Fock model
-of the oscillator representation of `U(p, q)`. 2.4 is a statement about matrices over a ring with
-involution, but it needs the split form `J_T`, the unipotent group `𝖴`, the floor group `H_ϱ` and
-the Weyl elements of README 2.1, which take more than a few lines to write out as hypotheses.
+`𝔤𝔩_n`-modules (README 4.2), the Lie modules `LieModule ℂ (Matrix n n ℂ) M` of Mathlib; the
+representations and their derivatives are not in the pinned libraries for `U(J)`. 8.6 needs in
+addition the bosonic Fock model of WeilRepresentationsOnBanachSpacesOfData §§1.1, 2.1 and the
+oscillator pairs of README 8.1 (e): the pinned Tau Ceti has a fermionic Fock space of `gl n` (a
+Clifford algebra), not the Fock model of the oscillator representation of `U(p, q)`. 2.4 is a
+statement about matrices over a ring with involution, but it needs the split form `J_T`, the
+unipotent group `𝖴`, the floor group `H_ϱ` and the Weyl elements of README 2.1, which take more
+than a few lines to write out as hypotheses.
 The comparisons of Layer 9 need, besides `U(J)` and `c_λ`, the discrete series `π_λ` of `U(p, q)`
 with its lowest `K`-type, formal degree and character, which neither pinned library has.
 -/

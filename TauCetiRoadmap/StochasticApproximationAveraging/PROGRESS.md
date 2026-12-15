@@ -1,0 +1,14 @@
+# Progress log: StochasticApproximationAveraging
+
+An append-only record of what landed on the StochasticApproximationAveraging roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"a233799e56c62cbad391bbd0d0d13ff574e701cb","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#13624"],"roadmap":"StochasticApproximationAveraging","to_sha":"d5573ad059a8028aea4cb19c15fa53e5197803b2"}-->
+## StochasticApproximationAveraging: 2026-12-08 to 2026-12-08 (`a233799` to `d5573ad`)
+
+The roadmap's first work fills in the definitions underneath the Polyak–Ruppert theorem, from a single pull request (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/13624). A real matrix is now [positively stable](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/PositivelyStable.html#Matrix.IsPositivelyStable) when every complex eigenvalue has positive real part. A step schedule is [admissible](https://taucetiproject.org/docs/TauCeti/Probability/StochasticApproximation/StepSize.html#Matrix.IsAdmissibleStepSize) for a matrix in one of two regimes. Either it is a constant step that puts every eigenvalue of the step matrix `1 − η A` in the open unit disc, or it is [slowly decaying](https://taucetiproject.org/docs/TauCeti/Probability/StochasticApproximation/StepSize.html#TauCeti.IsSlowlyDecayingStepSize): positive, tending to zero, with relative decrements of smaller order than the step itself.
+
+The API asked for in 1.1 is in place. A slowly decaying schedule has `t γ t → ∞` and [is not summable](https://taucetiproject.org/docs/TauCeti/Probability/StochasticApproximation/StepSize.html#TauCeti.IsSlowlyDecayingStepSize.not_summable). The power schedule `c (t + 1)^(−α)` [is slowly decaying exactly when 0 < α < 1](https://taucetiproject.org/docs/TauCeti/Probability/StochasticApproximation/StepSize.html#TauCeti.isSlowlyDecayingStepSize_mul_rpow_iff), which rules out the classical `c/(t + 1)`. On the matrix side, positive stability [is equivalent to some positive constant step being admissible](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/PositivelyStable.html#Matrix.isPositivelyStable_iff_exists_norm_one_sub_mul_lt_one), so every small enough constant step works. A matrix [whose symmetric part is positive definite](https://taucetiproject.org/docs/TauCeti/Analysis/Matrix/PositivelyStable.html#Matrix.isPositivelyStable_of_posDef_add_transpose) is positively stable, and so is any positive definite matrix. A positively stable matrix is invertible, so `A⁻¹` in the later statements means what it should.
+
+Nothing beyond 1.1 has started. The gain lemma of 1.2 has no step products or gain matrices yet. The averaged iterate, the central limit theorem and the gain comparison of Layers 2 to 4 are all still to come.
