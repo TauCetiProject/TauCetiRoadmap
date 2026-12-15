@@ -979,7 +979,7 @@ Prove the commutativity of the semistable comparison diagram. Let `X` be as in t
 
 (K1, §8, Theorem 8.5 (p. 49); K1, §8 (p. 49); CK, §6.7; Proposition 6.8 and its diagram, pp. 66–67.)
 
-*Needs:* PadicHodgeTheory §§0.2–0.5, §8.41, §8.40, AInfCohomology Layer AI.6, AInfCohomology Layer AI.0, CrystallineCohomology Layer CR.5.
+*Needs:* PadicHodgeTheory §§0.2–0.5; §8.41, §8.40, AInfCohomology Layer AI.6, AInfCohomology Layer AI.0, CrystallineCohomology Layer CR.5.
 
 **Proof route.** Use the corrected diagram of ČK19 Proposition 6.8: its right vertical period map is unlabelled, and its lower comparison arrow is an isomorphism because `φ^{-1}(μ)` is a unit in `B_dR^+`.
 

@@ -316,7 +316,7 @@ the normalising function `iteratedLogScale` and the constant `kolmogorovEpsilon`
 Already in the libraries and therefore not targets:
 
 - Kolmogorov's upper exponential bounds (his Hilfssätze I–III, with `≤`) follow from Bernstein's
-  inequality in Tau Ceti (`TauCeti/Probability/Moments/Bernstein.lean`), as the route of 1.1
+  inequality in Tau Ceti (`TauCeti/Probability/Moments/Bernstein/Basic.lean`), as the route of 1.1
   explains; Mathlib has Hoeffding's inequality for sub-Gaussian summands.
 - The strong law of large numbers (Mathlib `strong_law_ae_real`), both Borel–Cantelli lemmas, and
   Doob's maximal inequality (Mathlib `maximal_ineq`).
@@ -376,7 +376,7 @@ Erdős–Feller–Kolmogorov–Petrovsky integral test, and the laws for empiric
 
 ### From Tau Ceti
 
-- `TauCeti/Probability/Moments/Bernstein.lean`:
+- `TauCeti/Probability/Moments/Bernstein/Basic.lean`:
   `ProbabilityTheory.iIndepFun.measureReal_sum_ge_le_of_ae_le` (Bernstein's inequality: for
   independent centred square-integrable `X_i ≤ b`, `P(∑ X_i ≥ ε) ≤ exp(−ε²/(2(v + bε/3)))` with
   `v = ∑ E[X_i²]`, for `ε ≥ 0`) and `ProbabilityTheory.iIndepFun.mgf_sum_le_exp_of_ae_le` (under

@@ -1,5 +1,5 @@
 import Mathlib
-import TauCeti.Geometry.Manifold.LocallyFlat.Annulus
+import TauCeti.Geometry.Manifold.LocallyFlat.Annulus.Basic
 import TauCeti.KnotTheory.Slice.Freedman
 import TauCeti.Geometry.Manifold.Orientation.Basic
 import TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.FiniteCWType
