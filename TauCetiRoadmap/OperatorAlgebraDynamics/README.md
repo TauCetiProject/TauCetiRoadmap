@@ -2389,10 +2389,12 @@ CStarAlgebras C1.3 and C1.7 (ideals, multipliers).
 A groupoid G of D5, a second-countable locally compact Hausdorff
 topological groupoid whose unit space `G⁰` is identified with the set of
 identity arrows, is étale when its range and source maps `r,s:G→G⁰` are
-local homeomorphisms (Mathlib's `IsLocalHomeomorph`); either condition
+local homeomorphisms (Mathlib's `IsLocalHomeomorph`; Sims, Definition
+2.4.1, p. 12, asks it of r); either condition
 implies the other, since inversion is a homeomorphism of G exchanging r
-and s. Prove that `G⁰` is then open in G, as the image of a continuous
-section of s, and closed, since G is Hausdorff, and that every range
+and s. Prove that `G⁰` is then open in G (Sims, Lemma 2.4.2, p. 12), as
+the image of a continuous section of s, and closed, since G is Hausdorff
+(Sims, Lemma 2.3.2, p. 11), and that every range
 fibre `Gᵘ=r⁻¹(u)` is discrete. For étale groupoids use the canonical
 counting Haar system. Develop open
 bisections, their product and inverse, locally finite compact-support
@@ -2618,7 +2620,9 @@ Hausdorff, and which is étale in D6's sense: its range and source maps
 neither G nor G⁰ need be second countable; no Haar system enters this
 section. The étale groupoids of D6 are the second-countable Hausdorff
 ones. As in D6, G⁰ is open in G, as the image of a continuous section of
-s. Prove that G⁰ is closed in G exactly when G is Hausdorff: arrows with
+s. Prove that G⁰ is closed in G exactly when G is Hausdorff (Sims, Lemma
+2.3.2, p. 11, for the locally compact groupoids with Hausdorff unit space
+of his Definition 2.3.1, p. 10, which include these): arrows with
 different sources are separated through s; for γ≠η with `s(γ)=s(η)` the
 arrow `γη⁻¹` is not a unit, and if G⁰ is closed, continuity of
 `(γ,η)↦γη⁻¹` on pairs with a common source gives neighbourhoods of γ and
@@ -2649,7 +2653,8 @@ groupoid with compact unit space K.
 A full bisection is a bisection σ with `s(σ)=r(σ)=G⁰`; for it
 `σ⁻¹σ=s(σ)` and `σσ⁻¹=r(σ)` are both the unit space. When G⁰ is
 compact, the topological full group `[[G]]` of an ample G is the set of
-compact open full bisections, a group under the product of bisections,
+compact open full bisections (Nekrashevych, Definition 2.3, p. 4, for a
+Cantor unit space), a group under the product of bisections,
 with identity G⁰ and inverse `σ↦σ⁻¹`. When G⁰ is only locally compact,
 `[[G]]` is the set of open full bisections σ such that `σ∖G⁰` lies in a
 compact subset of G. Prove that each such σ is `τ⊔(G⁰∖K)` for a compact
@@ -2658,7 +2663,9 @@ union, over the compact open `K⊆G⁰` ordered by inclusion, of the groups
 `[[G|_K]]`, embedded by `τ↦τ⊔(G⁰∖K)` and for `K⊆K'` into each other by
 `τ↦τ⊔(K'∖K)`; for compact G⁰ the two descriptions agree, by `K=G⁰`. No
 effectiveness is assumed: the elements of `[[G]]` are sets of arrows,
-and distinct elements may move the units in the same way.
+and distinct elements may move the units in the same way (the remark
+after Nekrashevych's Definition 2.3 sets this against the definition of
+the full group as a group of homeomorphisms of G⁰).
 
 Each `σ∈[[G]]` defines the homeomorphism `θ_σ=r∘(s|_σ)⁻¹` of G⁰, the
 identity outside a compact open set. Prove that `σ↦θ_σ` is a group
@@ -2789,7 +2796,15 @@ sup_(g∈K) ‖(ζ_i − α̃_g ζ_i) a‖₂ → 0     for every compact K⊆G 
 ```
 
 The second condition says that `⟨ζ_i,ζ_i⟩_A→1` strictly in `M(A)`, its
-mirror `a⟨ζ_i,ζ_i⟩_A→a` following by taking adjoints. Replacing μ by
+mirror `a⟨ζ_i,ζ_i⟩_A→a` following by taking adjoints. The four conditions
+are an equivalent form of the quasi-central approximation property of
+Buss–Echterhoff–Willett (Remark 4.2, p. 42), which asks for
+`⟨ζ_i,α̃_gζ_i⟩_A→1` strictly, uniformly for g in compact sets, in place of
+the second and fourth: the two forms agree by expanding
+`‖(ζ−α̃_gζ)a‖₂²` and by `⟨ζ,α̃_gζ⟩_Aa−a=⟨ζ,(α̃_gζ−ζ)a⟩_A+(⟨ζ,ζ⟩_Aa−a)`.
+By their Theorem 1.6 (p. 7), which rests on Ozawa–Suzuki, that property
+is equivalent to amenability of α in their sense (Definition 1.3, p. 6),
+so the definition here is the literature's. Replacing μ by
 cμ replaces `ζ_i` by `c^(−1/2)ζ_i`, so the notion does not depend on the
 choice of Haar measure. Prove that every action of an amenable G is
 amenable: for `η∈C_c(G)` with `‖η‖₂=1` and `sup_(g∈K)‖λ_gη−η‖₂` small,
@@ -2803,7 +2818,8 @@ compact.
 
 Prove that for a discrete Γ acting on a locally compact Hausdorff X, the
 action `α_g(f)(x)=f(g⁻¹x)` on `A=C₀(X)` is amenable exactly when the
-action on X is topologically amenable. With counting measure on Γ,
+action on X is topologically amenable (Buss–Echterhoff–Willett, Theorem
+5.15, (1)⇔(3), pp. 56–57). With counting measure on Γ,
 `⟨ζ,ζ⟩_A(x)=Σ_h|ζ(h)(x)|²` and `(α̃_gζ)(h)(x)=ζ(g⁻¹h)(g⁻¹x)`, and the
 third condition holds for every ζ because A is commutative. From a net
 `(ζ_i)` take `m_i(x)(h)=|ζ_i(h)(x)|²+(1−⟨ζ_i,ζ_i⟩_A(x))δ_e(h)`; then
@@ -4034,10 +4050,10 @@ It leaves to named roadmaps:
 
 D8 is the single owner of the CCR/CAR and Weyl algebraic relations, their regular representations and field operators, of the permutation unitaries `U_σ` of the completed tensor powers `h^(⊗̂n)` of VonNeumannAlgebras V2 (the extensions of Tau Ceti's permutation action `PiTensorProduct.reindexRepresentation` on algebraic tensor powers) with the symmetrizing and antisymmetrizing projections `P_s` and `P_a` and their ranges `Symⁿ(h)` and `Λⁿ(h)`, of the antisymmetric Hilbert Fock carrier with its vacuum, creation and annihilation operators and faithful CAR representation, and of the symmetric Hilbert Fock carrier `F_s(h)` with its vacuum, its exponential vectors, and the Fock Weyl representation `π_F`, defined on exponential vectors, with its regularity, its field operators `Φ(f)` as Stone generators, its vacuum characteristic function and the cyclicity of its vacuum. QuantumFoundations §6.3 owns second quantization `Γ(U)` and `dΓ(A)` with their domains and the number operator `N` with `D(N)` and `D(N^(1/2))`. QuantumFoundations §6.4 owns the bosonic finite-particle domain `D_fin` of `F_s(h)` with the creation and annihilation operators `a(f)` and `a†(f)` on it, the CCR on `D_fin` and on `D(N)`, the closures of `a(f)` and `a†(f)`, the Segal field `(a(f)+a†(f))/√2` on `D_fin` with its essential self-adjointness and the identification of its closure with `Φ(f)`, the strong continuity of `f↦π_F(W(f))` in the norm of `h`, and the irreducibility of `π_F`. Both consume the D8 carriers and identities; D8 uses none of their results. Quantum-statistical and quantum-field-theoretic developments consume these D8 results; unitary implementability of Bogoliubov automorphisms in Fock representations is not a target of this roadmap.
 
-Non-Hausdorff groupoids, beyond the étale groupoids with locally compact
-Hausdorff unit space of §D6.FullGroups, their bisections and the topological
-full groups of the ample ones, groupoid primitive-ideal
-classification and interacting continuum gases are outside this roadmap. So are the dual Haar
+Non-Hausdorff groupoids are outside this roadmap, except for the étale
+ones with locally compact Hausdorff unit space, their bisections and the
+topological full groups of the ample ones (§D6.FullGroups); so are groupoid
+primitive-ideal classification and interacting continuum gases. So are the dual Haar
 measure, the Plancherel unitary, Fourier inversion and the Pontryagin
 duality theorem of a locally compact abelian group, the Fourier
 isomorphism `C*_r(G)≅C₀(Ĝ)` of its reduced group C*-algebra, and Bochner's
@@ -4578,12 +4594,27 @@ the one fixed in Conventions and D1.Modules.
   the independent representation-theoretic Cuntz universal identification;
   D6's gauge-core route also constructs its injectivity proof.
 - Aidan Sims, *Hausdorff étale groupoids and their C*-algebras*, lecture
-  notes (2017, the author's page):
+  notes (2017, the author's page; page numbers are the printed ones):
+  Definition 2.3.1 (p. 10), Lemma 2.3.2 (p. 11), Definition 2.4.1 and
+  Lemma 2.4.2 (p. 12) for topological and étale groupoids and their unit
+  spaces, in D6 and §D6.FullGroups;
   §§4.1–4.3 for amenability, diagonal uniqueness, exact sequences, strong
   effectiveness and ideal lattices (Theorem 4.1.5, Lemma 4.2.3,
   Proposition 4.2.6, Theorem 4.2.7, Propositions 4.3.2 and 4.3.7, Theorems
   4.3.3 and 4.3.6); §5.1 for diagonal regularity and maximal abelianness
   (Proposition 5.1.14). Keep the hypotheses of these modern formulations.
+- Volodymyr Nekrashevych, *Simple groups of dynamical origin*,
+  arXiv:1511.08241v2 (numbering and pages of that version): Definitions
+  2.1 and 2.3, with the remark after the latter (pp. 3–4), for compact open
+  bisections and the topological full group of an étale groupoid with
+  Cantor unit space, in §D6.FullGroups.
+- Alcides Buss, Siegfried Echterhoff and Rufus Willett, *Amenability and
+  weak containment for actions of locally compact groups on C*-algebras*,
+  arXiv:2003.03469v7 (numbering and pages of that version): Definition 1.3
+  (p. 6) for amenable actions, Theorem 1.6 (p. 7), with Ozawa–Suzuki, and
+  Remark 4.2 (p. 42) for the quasi-central approximation property, and
+  Theorem 5.15 (pp. 56–57) for actions on commutative C*-algebras, in
+  §D6.AmenableActions.
 - Bratteli–Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*,
   second edition: §5.2 for the CAR and Weyl algebras with their uniqueness
   and simplicity, Bogoliubov automorphisms and quasi-free states, with
