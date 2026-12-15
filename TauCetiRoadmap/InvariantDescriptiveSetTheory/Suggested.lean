@@ -26,8 +26,10 @@ Definitions:
 * `graph E`, the graph of a setoid (§0.1), and `IsLarge E B`: `B` meets more than `ℵ₁` classes
   of `E` (§1.3);
 * `burgessExample`, the sharpness example on codes of `Language.order`-structures on `ℕ` (§1.6);
-* `IsCBER`, `IsAperiodic`, the shift relation `shiftRel` and `IsUniversalCBER` (Layer 2);
-  `IsHyperfinite` (§3.1);
+* `IsCBER`, `IsAperiodic`, the shift relation `shiftRel` and `IsUniversalCBER` (Layer 2); for
+  the free group on two generators `a`, `b`, the height `FreeTwo.height` (`a ↦ 1`, `b ↦ 0`), its
+  kernel `FreeTwo.H`, the generators `FreeTwo.kerGen n = a ^ n * b * a ^ (-n)` and the coding
+  `FreeTwo.code` (§2.4); `IsHyperfinite` (§3.1);
 * `localOrbit`, `IsTurbulentPoint`, `IsTurbulent` and `IsClassifiableByCountableStructures`
   (§§5.1–5.2), `ecSetoid` and `IsGenericallyEcErgodic` (§5.3), and the translation action of
   `c₀` on `ℝ^ℕ` (§5.6).
@@ -50,8 +52,11 @@ Proved here:
   `not_hasCantorAntichainOn_burgessExample`: the example is analytic with no Cantor antichain
   (§1.6);
 * `burgess_orbitRel`: Burgess's theorem for orbit relations (§4.1);
-* `isUniversalCBER_shiftRel_freeGroup_nat_prod_int`: the `Bool`-valued shift of the product of the
-  free group on countably many generators with `ℤ` is universal, from the two statements before it
+* `FreeTwo.shiftRel_code_iff`, `FreeTwo.borelReducible_shiftRel_H`: the coding reduces the
+  `(ℕ → Bool)`-valued shift of the height kernel `H` to the `Bool`-valued shift of the free group
+  on two generators; `borelReducible_shiftRel_of_mulEquiv`: shifts of isomorphic groups; and
+  `isUniversalCBER_shiftRel_freeGroup_two`: the `Bool`-valued shift of the free group on two
+  generators is universal, from these, `H ≅ F_∞` and the universality of the shift of `F_∞`
   (§2.4);
 * `not_isClassifiable_of_isTurbulent`: Hjorth's theorem, from generic `E_c`-ergodicity of
   turbulent actions and its transfer to isomorphism (§5.5);
@@ -536,19 +541,170 @@ theorem isUniversalCBER_shiftRel_freeGroup_nat :
     IsUniversalCBER (shiftRel (FreeGroup ℕ) (ℕ → Bool)) := by
   sorry
 
-/-- §2.4: the `(ℕ → Bool)`-valued shift of `Γ` reduces to the `Bool`-valued shift of `Γ × ℤ`.
-Route: `q (g, n) = p g n` for `n ≥ 0`, with the marker `true` at `-1` and `false` below. -/
-theorem borelReducible_shiftRel_prod_int (Γ : Type) [Group Γ] :
-    (shiftRel Γ (ℕ → Bool)).BorelReducible (shiftRel (Γ × Multiplicative ℤ) Bool) := by
+/-- §2.4: the shift relation is invariant under isomorphism of the acting group: `p ↦ p ∘ e.symm`
+reduces the shift of `Γ` to that of `Δ`. -/
+theorem borelReducible_shiftRel_of_mulEquiv {Γ Δ α : Type} [Group Γ] [Group Δ] [MeasurableSpace α]
+    (e : Γ ≃* Δ) : (shiftRel Γ α).BorelReducible (shiftRel Δ α) := by
+  refine Setoid.borelReducible_iff.2 ⟨fun p => p ∘ e.symm,
+    measurable_pi_iff.2 fun _ => measurable_pi_apply _, fun p q => ⟨?_, ?_⟩⟩
+  · rintro ⟨g, hg⟩
+    exact ⟨e g, fun d => by simp [hg]⟩
+  · rintro ⟨d, hd⟩
+    exact ⟨e.symm d, fun h => by simpa using hd (e h)⟩
+
+/-! #### §2.4: the free group on two generators -/
+
+namespace FreeTwo
+
+/-- The generator `a` of the free group on two generators. -/
+abbrev a : FreeGroup (Fin 2) := FreeGroup.of 0
+
+/-- The generator `b` of the free group on two generators. -/
+abbrev b : FreeGroup (Fin 2) := FreeGroup.of 1
+
+/-- The height homomorphism `π : F₂ → ℤ`, `a ↦ 1`, `b ↦ 0`. -/
+def heightHom : FreeGroup (Fin 2) →* Multiplicative ℤ :=
+  FreeGroup.lift fun i => if i = 0 then Multiplicative.ofAdd 1 else 1
+
+/-- The height `π g` as an integer. -/
+def height (g : FreeGroup (Fin 2)) : ℤ := Multiplicative.toAdd (heightHom g)
+
+/-- The kernel `H` of the height. -/
+abbrev H : Subgroup (FreeGroup (Fin 2)) := heightHom.ker
+
+theorem height_mul (g k : FreeGroup (Fin 2)) : height (g * k) = height g + height k := by
+  simp [height]
+
+theorem height_inv (g : FreeGroup (Fin 2)) : height g⁻¹ = -height g := by
+  simp [height]
+
+theorem height_a : height a = 1 := by
+  simp [height, heightHom]
+
+theorem height_b : height b = 0 := by
+  simp [height, heightHom]
+
+theorem height_a_zpow (n : ℤ) : height (a ^ n) = n := by
+  simp [height, heightHom]
+
+theorem height_eq_zero_iff {g : FreeGroup (Fin 2)} : height g = 0 ↔ g ∈ H := by
+  simp [height, MonoidHom.mem_ker]
+
+/-- The `H`-component `g * a ^ (-π g)` of `g`, so that `g = kerPart g * a ^ π g`. -/
+def kerPart (g : FreeGroup (Fin 2)) : H :=
+  ⟨g * a ^ (-height g), height_eq_zero_iff.1 (by rw [height_mul, height_a_zpow]; ring)⟩
+
+theorem kerPart_mul (k : H) (g : FreeGroup (Fin 2)) : kerPart (k * g) = k * kerPart g := by
+  have hk : height k = 0 := height_eq_zero_iff.2 k.2
+  ext
+  simp [kerPart, height_mul, hk, mul_assoc]
+
+theorem kerPart_mul_zpow (h : H) (n : ℤ) : kerPart (h * a ^ n) = h := by
+  have hh : height h = 0 := height_eq_zero_iff.2 h.2
+  ext
+  simp [kerPart, height_mul, hh, height_a_zpow, mul_assoc]
+
+/-- The generators `a ^ n * b * a ^ (-n)` of `H`, for `n : ℤ`. -/
+def kerGen (n : ℤ) : H :=
+  ⟨a ^ n * b * a ^ (-n), height_eq_zero_iff.1 (by
+    rw [height_mul, height_mul, height_a_zpow, height_b, height_a_zpow]; ring)⟩
+
+/-- §2.4: `H` is free on the elements `a ^ n * b * a ^ (-n)`. Route: a reduced word in these
+generators maps to a reduced word of `F₂` with the same number of letters `b^{±1}`, and an element
+of `H`, written as a reduced word in `a` and `b`, is the product of `a ^ n * b^{±1} * a ^ (-n)` over
+its letters `b^{±1}`, with `n` the height of the prefix before each. -/
+theorem bijective_lift_kerGen : Function.Bijective (FreeGroup.lift kerGen) := by
   sorry
 
-/-- §2.4: the `Bool`-valued shift of the product of the free group on countably many generators
-with `ℤ` is universal. -/
-theorem isUniversalCBER_shiftRel_freeGroup_nat_prod_int :
-    IsUniversalCBER (shiftRel (FreeGroup ℕ × Multiplicative ℤ) Bool) :=
+/-- `H` is isomorphic to the free group on countably many generators. -/
+noncomputable def freeGroupNatEquiv : FreeGroup ℕ ≃* H :=
+  (FreeGroup.freeGroupCongr Equiv.intEquivNat.symm).trans
+    (MulEquiv.ofBijective _ bijective_lift_kerGen)
+
+/-- The coding of §2.4: `code p (h * a ^ n)` is `p h n` for `n ≥ 0`, `true` for `n = -1` and
+`false` for `n < -1`. -/
+def code (p : H → ℕ → Bool) (g : FreeGroup (Fin 2)) : Bool :=
+  if 0 ≤ height g then p (kerPart g) (height g).toNat else decide (height g = -1)
+
+theorem measurable_code : Measurable code := by
+  refine measurable_pi_iff.2 fun g => ?_
+  simp only [code]
+  split_ifs
+  · exact (measurable_pi_apply _).comp (measurable_pi_apply _)
+  · exact measurable_const
+
+/-- No height below `-1` carries the value `true`. -/
+theorem neg_one_le_height_of_code (p : H → ℕ → Bool) {g : FreeGroup (Fin 2)}
+    (h : code p g = true) : -1 ≤ height g := by
+  unfold code at h
+  split_ifs at h with h0
+  · omega
+  · simp at h; omega
+
+theorem code_a_inv (p : H → ℕ → Bool) : code p a⁻¹ = true := by
+  simp [code, height_inv, height_a]
+
+theorem code_mul_zpow (p : H → ℕ → Bool) (h : H) (n : ℕ) : code p (h * a ^ (n : ℤ)) = p h n := by
+  have hh : height h = 0 := height_eq_zero_iff.2 h.2
+  unfold code
+  rw [kerPart_mul_zpow, height_mul, hh, height_a_zpow, zero_add]
+  simp
+
+/-- The coding is `H`-equivariant. -/
+theorem code_shift (p : H → ℕ → Bool) (k : H) (g : FreeGroup (Fin 2)) :
+    code (fun h => p (k⁻¹ * h)) g = code p ((k : FreeGroup (Fin 2))⁻¹ * g) := by
+  have hk : height (k : FreeGroup (Fin 2))⁻¹ = 0 := by
+    rw [height_inv, height_eq_zero_iff.2 k.2, neg_zero]
+  have e := kerPart_mul k⁻¹ g
+  simp only [Subgroup.coe_inv] at e
+  simp [code, height_mul, hk, e]
+
+/-- §2.4: the coding is a reduction. A translation by `g` shifts heights by `π g`; the least
+height carrying `true` is `-1` in every code, so a translation between codes lies in `H`, and the
+nonnegative heights recover `p`. -/
+theorem shiftRel_code_iff (p p' : H → ℕ → Bool) :
+    shiftRel H (ℕ → Bool) p p' ↔ shiftRel (FreeGroup (Fin 2)) Bool (code p) (code p') := by
+  constructor
+  · rintro ⟨k, hk⟩
+    have hp' : p' = fun h => p (k⁻¹ * h) := funext hk
+    exact ⟨k, fun g => by rw [hp', code_shift]⟩
+  · rintro ⟨g, hg⟩
+    have h1 : 0 ≤ height g := by
+      have := hg (g * a⁻¹)
+      rw [inv_mul_cancel_left, code_a_inv] at this
+      have := neg_one_le_height_of_code p' this
+      rw [height_mul, height_inv, height_a] at this
+      omega
+    have h2 : height g ≤ 0 := by
+      have := hg a⁻¹
+      rw [code_a_inv] at this
+      have := neg_one_le_height_of_code p this.symm
+      rw [height_mul, height_inv, height_inv, height_a] at this
+      omega
+    have hgH : g ∈ H := height_eq_zero_iff.1 (by omega)
+    refine ⟨⟨g, hgH⟩, fun h => funext fun n => ?_⟩
+    have := hg (h * a ^ (n : ℤ))
+    rw [code_mul_zpow, ← mul_assoc] at this
+    have e : g⁻¹ * (h : FreeGroup (Fin 2)) = ((⟨g, hgH⟩⁻¹ * h : H) : FreeGroup (Fin 2)) := by
+      simp
+    rw [e, code_mul_zpow] at this
+    exact this
+
+/-- §2.4: the `(ℕ → Bool)`-valued shift of `H` reduces to the `Bool`-valued shift of `F₂`. -/
+theorem borelReducible_shiftRel_H :
+    (shiftRel H (ℕ → Bool)).BorelReducible (shiftRel (FreeGroup (Fin 2)) Bool) :=
+  Setoid.borelReducible_iff.2 ⟨code, measurable_code, shiftRel_code_iff⟩
+
+end FreeTwo
+
+/-- §2.4 (**Dougherty–Jackson–Kechris**): the `Bool`-valued shift of the free group on two
+generators is universal (CBER, Proposition 6.9), by the derived route through `H ≅ F_∞`. -/
+theorem isUniversalCBER_shiftRel_freeGroup_two :
+    IsUniversalCBER (shiftRel (FreeGroup (Fin 2)) Bool) :=
   ⟨isCBER_shiftRel _ _, fun V _ _ F hF =>
-    (isUniversalCBER_shiftRel_freeGroup_nat.2 V F hF).trans
-      (borelReducible_shiftRel_prod_int _)⟩
+    ((isUniversalCBER_shiftRel_freeGroup_nat.2 V F hF).trans
+      (borelReducible_shiftRel_of_mulEquiv FreeTwo.freeGroupNatEquiv)).trans
+      FreeTwo.borelReducible_shiftRel_H⟩
 
 end CBER
 
