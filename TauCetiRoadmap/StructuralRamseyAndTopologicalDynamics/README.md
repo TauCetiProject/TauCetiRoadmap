@@ -185,7 +185,11 @@ Prove:
 
 - KPT Proposition 5.2: for a Fraïssé order class `K*`, the reduct of its Fraïssé limit to `L` is
   the Fraïssé limit of the reducts iff `K*` is reasonable;
-- KPT Proposition 5.3: `K ∗ LO` has amalgamation iff `K` has strong amalgamation;
+- if `K` has strong amalgamation (RandomGraphs Layer 1), then `K ∗ LO` has amalgamation: order
+  the new points of one factor above, and those of the other below, the image of the base. This
+  is the direction the roadmap uses, and it holds with empty bases;
+- KPT Proposition 5.3, in KPT's setting of nonempty structures: `K ∗ LO` has amalgamation over
+  nonempty bases iff `K` has strong amalgamation over nonempty bases;
 - finite graphs and finite `K_n`-free graphs (`n ≥ 3`) have free, hence strong, amalgamation, and
   form Fraïssé classes (a clique of a free amalgam lies in one factor);
 - *the Henson characterization*: a graph on `ℕ` is a Henson graph iff it is a Fraïssé limit of
@@ -195,8 +199,9 @@ Prove:
 
 *Needs:* Mathlib `IsFraisse`, `IsFraisseLimit`, `IsFraisseLimit.nonempty_equiv`,
 `FirstOrder.Language.sum`, `SimpleGraph.CliqueFree`, `Language.Theory.simpleGraph`,
-`Language.simpleGraphOfStructure`; RandomGraphs §2.2 `exists_isFraisseLimit_of_isFraisse`,
-RandomGraphs §4.2 `isFraisseLimit_radoGraph`.
+`Language.simpleGraphOfStructure`; RandomGraphs Layer 1 (strong amalgamation),
+RandomGraphs §2.2 `exists_isFraisseLimit_of_isFraisse`, RandomGraphs §4.2
+`isFraisseLimit_radoGraph`.
 
 **Checks.**
 
@@ -204,6 +209,10 @@ RandomGraphs §4.2 `isFraisseLimit_radoGraph`.
   `(ℚ, <)` (Mathlib `isFraisseLimit_of_countable_nonempty_dlo`).
 - A Henson graph `H_3` is triangle-free, and every finite triangle-free graph embeds in it as an
   induced subgraph.
+- With empty bases allowed, the equivalence of Proposition 5.3 fails. In the empty language let
+  `K` be the sets with at most one element. Then `K ∗ LO` has amalgamation (two one-point
+  extensions of the empty structure amalgamate in one point), but `K` has no strong amalgamation
+  (RandomGraphs Layer 1, Checks on strong AP). Over nonempty bases both sides hold trivially.
 
 ### Examples
 
