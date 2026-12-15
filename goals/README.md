@@ -125,6 +125,11 @@ an umbrella's included, starts a slug with the roadmap's id, which archival keep
   items, and a choice of route or an unresolved reference holds its section. `tauceti work --goal
   GRH` works from this list. Its stated needs have no cycle, so `cycle-exceptions.toml` sets no edge
   aside for it.
+- **LMFDB** (`LMFDB.toml`, list `LMFDB-items.md`): the definitions and theorems that the objects
+  displayed and searched in the LMFDB rest on, as sections and layers of 27 roadmaps and the 919
+  items they need. It is not assignable: its list publishes what the goal contains and in what
+  order, and no worker takes items from it. Much of what its sections ask is already in the
+  library, and nothing yet records that per section.
 
 ## An example
 
