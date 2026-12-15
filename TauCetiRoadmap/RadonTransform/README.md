@@ -46,7 +46,9 @@ formulas and Layer 5 the Plancherel formula. Layer 6 treats radial functions and
 transforms, and Layer 7 the X-ray and Funk transforms. Layer 2 uses Layer 1; Layer 3 uses
 Layers 1–2; Layers 4–5 use Layers 1–3; Layer 6 uses Layer 1; Layer 7 uses Layers 1–2 and, for
 the Funk transform, Layer 6. Every bold headline with a Lean name is stated in
-`Suggested.lean`; the other headlines are targets of the same standing, stated in prose.
+`Suggested.lean`. The targets in prose are corollaries, variants and comparisons, and the forms of
+6.1 and 6.2 that use the quadratic Weyl integral or the Abel transform of
+FractionalIntegralsAndAbelIntegralEquations.
 
 ## Conventions
 
@@ -166,6 +168,12 @@ Natterer Theorem II.4.1, p. 36.
 **Laplacian** (`radonTransform_laplacian`). For Schwartz `f` and unit `θ`,
 `R (Δ f) (θ, p) = ∂_p² R f (θ, p)`.
 
+**Derivative rules for `C²` data** (`radonTransform_fderiv_laplacian_of_contDiff`). Let `f` be
+`C²` with derivatives of order at most `2` bounded by `C (1 + |x|)^{−N}` for some `N > n − 1`.
+Then for every unit `θ`, every `v` and every `p`, `R (∂_v f) (θ, p) = ⟨v, θ⟩ ∂_p R f (θ, p)` and
+`R (Δ f) (θ, p) = ∂_p² R f (θ, p)` (Helgason (2), p. 3; Rubin (4.1.25), p. 128, for the first
+derivatives). The hypotheses hold for Schwartz `f` and for `f ∈ C_c²`.
+
 **Schwartz in the height** (`exists_schwartzMap_eq_radonTransform`). For Schwartz `f` and unit
 `θ`, `R f (θ, ·)` is a Schwartz function on the line.
 
@@ -173,14 +181,14 @@ Natterer Theorem II.4.1, p. 36.
 and `k ≥ 0` there is a continuous `k`-linear form `M` with `∫ p^k R f (θ, p) dp = M(θ, …, θ)`
 for every unit `θ`.
 
-- Target in prose: first derivatives, `R (∂_v f) (θ, p) = ⟨v, θ⟩ ∂_p R f (θ, p)` (Helgason (2),
-  p. 3; Rubin (4.1.25), p. 128).
 - Target in prose: joint smoothness, `(θ, p) ↦ R f (θ, p)` extends smoothly to a neighbourhood of
   `S^{n−1} × ℝ`, with every derivative rapidly decreasing in `p` uniformly in `θ` (Helgason
   Theorem 2.4, p. 5, the necessity half; Rubin Theorem 4.47, p. 153).
 
 Route: the Laplacian rule from the first-derivative rule: for `v ⊥ θ`, `∂_v f` integrates to `0`
-over each hyperplane, and for `v = θ` differentiation under the integral sign. Rapid decay from
+over each hyperplane, and for `v = θ` differentiation under the integral sign; on the slices
+`1 + |p θ + y| ≥ 1 + |y|`, and `(1 + |y|)^{−N}` is integrable on `θ^⊥` for `N > n − 1`, which
+dominates uniformly in `p`. Rapid decay from
 `|p|^k |R f (θ, p)| ≤ ∫ |⟨x, θ⟩|^k |f(x)| dx` and the same bound for derivatives; or from the
 slice theorem (2.1), since `σ ↦ 𝓕 f (σ θ)` is Schwartz. The moments are the pairing (1.2) with
 `g(p) = p^k`, and `∫ ⟨x, θ⟩^k f(x) dx` is the `k`-linear form `(v₁, …, v_k) ↦ ∫ ∏ ⟨x, vᵢ⟩ f(x) dx`
@@ -192,6 +200,9 @@ on the diagonal.
   `R (Δ f)`, since `Δ f = (4π²|x|² − 2πn) f` and `R(|x|² f)(θ, p) = (p² + (n − 1)/(2π)) e^{−πp²}`.
 - Moments of the Gaussian: `k = 0` gives `1`, `k = 2` gives `1/(2π)` for every `θ`, the form
   `(v, w) ↦ ⟨v, w⟩/(2π)`.
+- `C²` data that are not Schwartz: `f = (1 − |x|²)_+³` on `ℝ³`, whose third radial derivative jumps
+  at `|x| = 1`, has `R f = (π/4)(1 − p²)_+⁴`; at `p = 1/2`, quadrature of `Δ f` over the slice and
+  `∂_p² R f` are both `2.6507188015…`, and `R (∂_θ f) = ∂_p R f = −1.3253594007…`.
 - *Negative control.* For `n ≥ 2`, a function on `S^{n−1} × ℝ` that is even and Schwartz but fails
   the moment condition at `k = 1`: `g(θ, p) = θ₁³ p e^{−πp²}` has `∫ p g dp = θ₁³/(2π)`, which is
   not the restriction of a linear form on `S^{n−1}`, so `g` is not a Radon transform.
@@ -437,8 +448,9 @@ in `p`.
 Route: for even `n`, `(2π|σ|)^{n−1} = (−1)^{(n−2)/2} (−i sign σ)(2πiσ)^{n−1}`. The Hilbert
 transform of the Schwartz function `g = ∂_p^{n−1} R f (θ, ·)` exists at every point and equals
 the odd-difference integral `π⁻¹ ∫_0^∞ (g(p − t) − g(p + t))/t dt` (HilbertTransformOnTheLine
-§1.1), which is continuous in `p` by dominated convergence (bound `2 sup|g′|` on `t ≤ 1` and
-`2 sup|g|/t` beyond, with `g` integrable). It equals `𝓕⁻ (−i sign σ 𝓕 g)` almost everywhere
+§1.1), which is continuous in `p` by dominated convergence (bound `2 sup|g′|` on `t ≤ 1` and,
+for `p` in a bounded set, `2C (1 + t)^{−2}/t` on `t ≥ 1`, since `|g(p ∓ t)| ≤ C (1 + t)^{−2}` for
+Schwartz `g`). It equals `𝓕⁻ (−i sign σ 𝓕 g)` almost everywhere
 (HilbertTransformOnTheLine §1.4, whose symbol comes from
 [HilbertTransformAndLittlewoodPaleyTheory](../HilbertTransformAndLittlewoodPaleyTheory/README.md)
 §2.2), hence everywhere, the right side being continuous as well; 4.1 at `γ = 0` concludes.
@@ -536,26 +548,26 @@ proof, (18)–(20), pp. 10–11.
 `(−D)^{(n−1)/2} F₀ = π^{(n−1)/2} f₀` almost everywhere on `(0, ∞)`, where
 `F₀ = R [f₀(|·|)] (θ, ·)` and `D = (2r)⁻¹ d/dr` (Rubin (4.3.12)).
 
+**Even dimension** (`ae_iterate_radialDeriv_integral_radonTransform_radial`). For even `n ≥ 2`,
+integrable `f₀(|·|)` and unit `θ`,
+`(−D)^{n/2} [∫_r^∞ F₀(s) (s² − r²)^{−1/2} s ds] = ½ π^{n/2} f₀(r)` for almost every `r > 0` (Rubin
+(4.3.14)). At `n = 2` this is the Abel inversion of FractionalIntegralsAndAbelIntegralEquations
+§7.2.
+
 **Radial support theorem** (`ae_eq_zero_of_radonTransform_radial_eq_zero`). For `n ≥ 2`,
 integrable `f₀(|·|)` and `A ≥ 0`: if `R [f₀(|·|)] (θ, p) = 0` for `|p| > A`, then `f₀ = 0` almost
 everywhere on `(A, ∞)`.
 
-- Target in prose: even dimension. For even `n ≥ 2` and integrable `f₀(|·|)`,
-  `f₀(r) = 2π^{−n/2} (−D)^{n/2} ∫_r^∞ F₀(s) (s² − r²)^{−1/2} s ds` almost everywhere on `(0, ∞)`
-  (Rubin (4.3.14)). At `n = 2` this is the Abel inversion of
-  FractionalIntegralsAndAbelIntegralEquations §7.2.
-
-Route: by the Weyl form (6.1), `F₀ = π^{(n−1)/2} I^{k}_{−,2} f₀` with `k = (n − 1)/2`. Odd `n`:
-for `m ≥ 2`, `−D I^m_{−,2} f₀ = I^{m−1}_{−,2} f₀` at every `r > 0`, by differentiation under the
+Route: by the Weyl form (6.1), `F₀ = π^{(n−1)/2} I^{k}_{−,2} f₀` with `k = (n − 1)/2`. Odd `n`: for
+`m ≥ 2`, `−D I^m_{−,2} f₀ = I^{m−1}_{−,2} f₀` at every `r > 0`, by differentiation under the
 integral sign, dominated by `C r^{n−2} |f₀(r)|` on `(r₀/2, ∞)`; and `−D I^1_{−,2} f₀ = f₀` almost
 everywhere by the Lebesgue differentiation theorem. Even `n`:
 `∫_r^∞ F₀(s) (s² − r²)^{−1/2} s ds = (√π/2) I^{1/2}_{−,2} F₀ (r)`, and the semigroup law of the
 quadratic Weyl integrals (FractionalIntegralsAndAbelIntegralEquations §6.1, absolutely convergent
-because `f₀(|·|)` is integrable) gives `I^{1/2}_{−,2} I^{(n−1)/2}_{−,2} f₀ = I^{n/2}_{−,2} f₀`;
-then `(−D)^{n/2}` with the integer order `n/2` as in the odd case
-returns `f₀`, and the constants give `2π^{−n/2}`. Support: both inversion formulas at `r > A`
-read `F₀` only on `(r, ∞)`, where it vanishes; this is the radial step of Helgason's proof of
-Theorem 2.6.
+because `f₀(|·|)` is integrable) gives `I^{1/2}_{−,2} I^{(n−1)/2}_{−,2} f₀ = I^{n/2}_{−,2} f₀`; then
+`(−D)^{n/2}` with the integer order `n/2` as in the odd case returns `f₀`, and the constants give
+`(√π/2) π^{(n−1)/2} = ½ π^{n/2}`. Support: both inversion formulas at `r > A` read `F₀` only on
+`(r, ∞)`, where it vanishes; this is the radial step of Helgason's proof of Theorem 2.6.
 
 **Checks.**
 
@@ -644,7 +656,8 @@ Fourier transform on `θ^⊥` of `P f (θ, ·)` at `ξ` is `𝓕 f (ξ)`.
 **`P^# P`** (`xrayBackprojection_xrayTransform`). For `n ≥ 2` and integrable `f`,
 `P^# P f (x) = 2 ∫ |x − y|^{1−n} f(y) dy` for almost every `x`.
 
-- Target in prose: the plane. For `n = 2` and orthonormal `θ, θ′`, `P f (θ, p θ′) = R f (θ′, p)`.
+**The plane** (`xrayTransform_eq_radonTransform`). For `n = 2`, orthonormal `θ, θ′`, every `f` and
+every `p`, `P f (θ, p θ′) = R f (θ′, p)`.
 
 Route: the slicing equivalence of 1.1 (orthogonalLineEquiv with
 measurePreserving_orthogonalLineEquiv) read with the line `ℝ θ` inside; the slice theorem is
@@ -656,6 +669,9 @@ which is twice the polar-coordinate integral of `|y|^{1−n} f(x + y)`.
 - `f = e^{−π|x|²}` on `ℝ³`: `P f (θ, y) = e^{−π|y|²}`, and at `|x| = 1/2` both sides of `P^# P`
   equal `7.6605265990…`.
 - `P^# 1 = |S^{n−1}|`.
+- The plane: `f(x) = (1 + x₁) e^{−π|x|²}` on `ℝ²`, `θ = (cos 0.4, sin 0.4)`,
+  `θ′ = (−sin 0.4, cos 0.4)`, `p = 0.3`: both sides are `0.6656602871…`; exchanging `θ` and `θ′` on
+  one side gives `0.9619779640…`.
 - *Negative control (constant).* The factor `1` in place of `2` gives `3.8302632995…`.
 - *Negative control (projection).* Evaluating `g` at `x` instead of its projection on `θ^⊥`
   gives `4π e^{−π/4} = 5.7294874907…` for `g(θ, y) = e^{−π|y|²}`.
@@ -675,6 +691,9 @@ Helgason Ch. II, §4A, p. 63.
 sphere, with `f_m = (−1)^{m/2} Γ((n − 1)/2) Γ((m + 1)/2)/(√π Γ((m + n − 1)/2))` for even `m` and
 `f_m = 0` for odd `m`.
 
+**Symmetry** (`integral_funkTransform_mul`). For `n ≥ 2` and continuous `f, g`,
+`∫_{S^{n−1}} (F f) g = ∫_{S^{n−1}} f (F g)`.
+
 **Funk's theorem** (`eq_zero_of_funkTransform_eq_zero`). For `n ≥ 2`, a continuous even `f`
 whose Funk transform vanishes at every unit vector vanishes on the sphere.
 
@@ -688,10 +707,13 @@ the slice theorem (2.1) and Hecke's identity
 §4.3), `R [P e^{−π|·|²}] (θ, 0) = ∫ 𝓕 [P e^{−π|·|²}] (σ θ) dσ`, which is
 `(−i)^m P(θ) Γ((m + 1)/2) π^{−(m+1)/2}` for even `m` and `0` for odd `m`; polar coordinates in
 `θ^⊥` give
-`|S^{n−2}| F Y (θ) Γ((m + n − 1)/2)/(2π^{(m+n−1)/2})` for the same quantity. Funk's theorem: an
-even `f` has only even-degree harmonic components, on which `f_m ≠ 0`; the components of `F f`
-are `f_m` times those of `f`, and Tau Ceti's density of harmonic restrictions
-(`TauCeti/Analysis/MvPolynomial/Sphere.lean`) concludes. Hecke's identity there assumes
+`|S^{n−2}| F Y (θ) Γ((m + n − 1)/2)/(2π^{(m+n−1)/2})` for the same quantity. Symmetry: both
+sides are the integral of `f(x) g(y)` over the orthonormal pairs `(x, y)` with the
+rotation-invariant measure of mass `|S^{n−1}|`. Funk's theorem: let `F f = 0` with `f` even, and let
+`Y` be harmonic homogeneous of degree `m`. For even `m`, `0 = ∫ (F f) Y = f_m ∫ f Y` by symmetry and
+the eigenvalues, with `f_m ≠ 0`; for odd `m`, `∫ f Y = 0` by parity. Tau Ceti's density of harmonic
+restrictions (`TauCeti/Analysis/MvPolynomial/Sphere.lean`) gives `f = 0` on the sphere, for
+`F`-valued `f` through continuous linear functionals. Hecke's identity there assumes
 `polynomialLaplacian P = 0` for `P` homogeneous of degree `ℓ`, the coordinate sum of second
 partial derivatives; Tau Ceti's `MvPolynomial.harmonicSubmodule` is the same condition, homogeneity
 together with vanishing of `∑ᵢ ∂ᵢ² P`, so the two notions of harmonic polynomial coincide.
@@ -704,6 +726,8 @@ together with vanishing of `∑ᵢ ∂ᵢ² P`, so the two notions of harmonic p
 - `n = 4`, `Y = x₁² − x₂²`, `θ = e₁`: the mean of `−x₂²` over `S²` is `−1/3 = f_2`.
 - `n = 2`: the great sphere is two antipodal points and `f_m = (−1)^{m/2}`.
 - Odd harmonic `x₁³ − 3x₁x₂²` on `S²`: the mean vanishes.
+- Symmetry on `S²` for `f = x₁² + x₁x₂`, `g = x₁⁴`: both integrals are `4π/35 = 0.3590391604…`,
+  while `∫ f g = 4π/7`.
 - *Negative control (normalization).* The unnormalized Gegenbauer value `C_2^{(1)}(0) = −1` at
   `n = 4` is not `f_2 = −1/3`.
 - *Negative control (evenness).* `f(x) = x₁` is continuous, odd and nonzero, with `F f = 0`.
@@ -716,8 +740,9 @@ together with vanishing of `∑ᵢ ∂ᵢ² P`, so the two notions of harmonic p
 
 - [SemilinearWaveEquations](../SemilinearWaveEquations/README.md) §10.1 states, as ingredients
   for `f ∈ C_c²`, the Laplacian rule and the radial formula. The radial formula there is the
-  case of 6.1 for continuous `f` with compact support; the Laplacian rule there is for `C_c²`
-  data, which are not Schwartz, so 1.3 here does not contain it, and §10.1 keeps it.
+  case of 6.1 for continuous `f` with compact support, and the Laplacian rule there is the case of
+  compact support of the `C²` rule of 1.3. §10.1 keeps its own statements and does not depend on
+  this roadmap.
 
 ## Scope and ownership
 
@@ -750,10 +775,9 @@ Not owned here:
 - FractionalIntegralsAndAbelIntegralEquations owns the quadratic Weyl integral with its
   semigroup law (§6.1) and the Abel transform with its inversion (§§7.1–7.2), consumed at
   6.1–6.2. Its Scope names this roadmap as the owner of the radial transform in dimension
-  `n ≥ 3`; 6.1 here is stated for `n ≥ 2`, and at `n = 2` the radial transform is that roadmap's
-  Abel transform, which it keeps.
+  `n ≥ 2`; at `n = 2` the radial transform is that roadmap's Abel transform, which it keeps.
 - [SemilinearWaveEquations](../SemilinearWaveEquations/README.md) §10.1 keeps its Laplacian rule
-  for `C_c²` data; see *Downstream consumers*.
+  and radial formula for `C_c²` data, which are cases of 1.3 and 6.1; see *Downstream consumers*.
 - [IntegralGeometryOfConvexBodies](../IntegralGeometryOfConvexBodies/README.md) §4.3 owns the
   motion-invariant measure on affine flats. The product `dθ dp` on `S^{n−1} × ℝ` used here is a
   double cover of the hyperplanes; with directions carrying the rotation probability, its
@@ -817,12 +841,12 @@ Not owned here:
 - §2.2: the principal value on inverse transforms of `L¹` has symbol `−i sign ξ` (4.3, through
   HilbertTransformOnTheLine §1.4).
 
-### From FourierTransformPositivityInversionAndClassicalPairs
+### From [FourierTransformPositivityInversionAndClassicalPairs][FourierPairs]
 
 - §3.3: for integrable `f : EuclideanSpace ℝ ι → ℂ` with compact support, `𝓕 f` is the
   restriction of an entire function on `ℂ^ι` (2.2).
 
-### From HilbertTransformOnTheLine
+### From [HilbertTransformOnTheLine](../HilbertTransformOnTheLine/README.md)
 
 - §1.1: the definitions `hilbertTruncated`, `HasHilbertTransformAt` and `hilbertTransform`, and
   existence of the principal value at every point for Schwartz functions (4.3).
@@ -855,9 +879,8 @@ Not owned here:
 
 ## Prior formalization
 
-- **lean-SFIT** (commit `33d8c89`, module paths under `SFIT/Radon/`; each credited declaration
-  depends only on the three standard axioms by `#print axioms` against the existing build, not
-  rebuilt): the definitions in `Basic/RadonTransform.lean` and `Basic/Multiplier.lean` (there the
+- **lean-SFIT** (commit `33d8c89`, module paths under `SFIT/Radon/`) proves without `sorry`: the
+  definitions in `Basic/RadonTransform.lean` and `Basic/Multiplier.lean` (there the
   Radon transform integrates against a measure on `E` and the Riesz multiplier uses `|ξ|^{−γ}`
   without `2π`); 1.1 slicing, integrability, the `L¹` bound and evenness in
   `Basic/RadonTransform.lean`; 1.2, the Laplacian and moment items of 1.3, 2.1 and injectivity on
@@ -881,3 +904,5 @@ Not owned here:
   Analysis*, 2nd ed., Encyclopedia of Mathematics and its Applications 191, Cambridge University
   Press, 2027. §§4.1–4.3, 4.5–4.6 and 6.1.
 - S. R. Deans, *The Radon Transform and Some of Its Applications*, Wiley, 1983. §§2.5 and 3.7.
+
+[FourierPairs]: ../FourierTransformPositivityInversionAndClassicalPairs/README.md

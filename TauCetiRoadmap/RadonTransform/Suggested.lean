@@ -7,8 +7,14 @@ import TauCeti.RingTheory.MvPolynomial.Harmonic
 
 **This file is not the roadmap.** The roadmap is `README.md`; this file states the headlines of
 the roadmap that carry a Lean name, each with every conclusion the README attaches to it, with
-`sorry` proofs and the definitions needed to state them. It is not an exhaustive acceptance test:
-the other headlines of the README are targets of the same standing, stated in prose.
+`sorry` proofs and the definitions needed to state them. The other targets of the README are in
+prose, for one of two reasons:
+* they need a definition that a sibling roadmap owns and that is not at the pins: the Weyl form of
+  the radial transform (6.1) and the identifications at `n = 2` with the Abel transform (6.1, 6.2),
+  which use the quadratic Weyl integral and the Abel transform of
+  FractionalIntegralsAndAbelIntegralEquations §§6.1 and 7.1;
+* they are left in prose by choice, as corollaries, variants and comparisons of the stated ones; no
+  definition is missing for them.
 
 The space is a finite-dimensional real inner product space `E` of dimension `n`, with Lebesgue
 measure `volume`; data take values in a complete complex normed space `F`, so that Bochner
@@ -99,6 +105,18 @@ theorem radonTransform_comp_add (f : E → F) {θ : E} (hθ : ‖θ‖ = 1) (t :
 /-- README 1.3. The Laplacian: for Schwartz `f` and unit `θ`, `R (Δ f) (θ, p) = ∂_p² R f (θ, p)`. -/
 theorem radonTransform_laplacian (f : 𝓢(E, ℂ)) {θ : E} (hθ : ‖θ‖ = 1) (p : ℝ) :
     radonTransform (Δ (f : E → ℂ)) θ p = iteratedDeriv 2 (radonTransform (f : E → ℂ) θ) p := by
+  sorry
+
+/-- README 1.3. Derivative rules for `C²` data: if the derivatives of `f` of order at most `2` are
+bounded by `C (1 + ‖x‖)^{-N}` with `N > n - 1`, then `R (∂_v f) (θ, p) = ⟪v, θ⟫ ∂_p R f (θ, p)` and
+`R (Δ f) (θ, p) = ∂_p² R f (θ, p)` for unit `θ`. This contains Schwartz and `C_c²` data. -/
+theorem radonTransform_fderiv_laplacian_of_contDiff {f : E → F} (hf : ContDiff ℝ 2 f) {C N : ℝ}
+    (hN : (Module.finrank ℝ E : ℝ) - 1 < N)
+    (hb : ∀ k ≤ 2, ∀ x, ‖iteratedFDeriv ℝ k f x‖ ≤ C * (1 + ‖x‖) ^ (-N)) {θ : E} (hθ : ‖θ‖ = 1)
+    (p : ℝ) :
+    (∀ v : E, radonTransform (fun x ↦ fderiv ℝ f x v) θ p =
+        ⟪v, θ⟫ • deriv (radonTransform f θ) p) ∧
+      radonTransform (Δ f) θ p = iteratedDeriv 2 (radonTransform f θ) p := by
   sorry
 
 /-- README 1.3. Rapid decay in the height: for Schwartz `f` and unit `θ`, `R f (θ, ·)` is a
@@ -290,6 +308,19 @@ theorem ae_iterate_radialDeriv_radonTransform_radial (hn : Odd (Module.finrank �
         (π ^ (((Module.finrank ℝ E : ℝ) - 1) / 2)) • f₀ r := by
   sorry
 
+/-- README 6.2. Radial inversion in even dimension: for even `n ≥ 2` and integrable `f₀ ∘ ‖·‖`,
+`(-D)^{n/2} [∫_r^∞ F₀ (s) (s² - r²)^{-1/2} s ds] = ½ π^{n/2} f₀ (r)` for almost every `r > 0`,
+where `F₀ = R f (θ, ·)` and `D = (2r)⁻¹ d/dr`. -/
+theorem ae_iterate_radialDeriv_integral_radonTransform_radial (hn : Even (Module.finrank ℝ E))
+    (hn2 : 2 ≤ Module.finrank ℝ E) {f₀ : ℝ → F} (hf : Integrable fun x : E ↦ f₀ ‖x‖)
+    {θ : E} (hθ : ‖θ‖ = 1) :
+    ∀ᵐ r ∂volume.restrict (Ioi (0 : ℝ)),
+      ((fun g : ℝ → F ↦ fun s ↦ (-(2 * s)⁻¹) • deriv g s)^[Module.finrank ℝ E / 2])
+          (fun r ↦ ∫ s in Ioi r, ((s ^ 2 - r ^ 2) ^ (-(1 / 2) : ℝ) * s) •
+            radonTransform (fun x ↦ f₀ ‖x‖) θ s) r =
+        (π ^ ((Module.finrank ℝ E : ℝ) / 2) / 2) • f₀ r := by
+  sorry
+
 /-- README 6.2. The radial support theorem: for `n ≥ 2`, integrable radial `f = f₀ ∘ ‖·‖` and
 `A ≥ 0`, if `R f (θ, p) = 0` for `|p| > A`, then `f₀ = 0` almost everywhere on `(A, ∞)`. -/
 theorem ae_eq_zero_of_radonTransform_radial_eq_zero (hn : 2 ≤ Module.finrank ℝ E) {f₀ : ℝ → F}
@@ -368,6 +399,13 @@ theorem fourier_xrayTransform {f : E → F} (hf : Integrable f) {θ : E} (hθ : 
     𝓕 (fun y : (ℝ ∙ θ)ᗮ ↦ xrayTransform f θ y) ξ = 𝓕 f ξ := by
   sorry
 
+/-- README 7.1. The plane: for `n = 2` and orthonormal `θ, θ'`, `P f (θ, p θ') = R f (θ', p)` for
+every `f` and `p`. -/
+theorem xrayTransform_eq_radonTransform (hn : Module.finrank ℝ E = 2) (f : E → F) {θ θ' : E}
+    (hθ : ‖θ‖ = 1) (hθ' : ‖θ'‖ = 1) (h : ⟪θ, θ'⟫ = 0) (p : ℝ) :
+    xrayTransform f θ (p • θ') = radonTransform f θ' p := by
+  sorry
+
 /-- README 7.1. The dual X-ray transform `P^# g (x) = ∫_{S^{n-1}} g (θ, x - ⟪x, θ⟫ θ) dθ`. -/
 def xrayBackprojection (g : E → E → F) (x : E) : F :=
   ∫ θ : Metric.sphere (0 : E) 1, g θ (x - ⟪x, (θ : E)⟫ • (θ : E)) ∂(volume : Measure E).toSphere
@@ -398,6 +436,14 @@ theorem funkTransform_harmonic {n : ℕ} (hn : 2 ≤ n) {m : ℕ} {Y : MvPolynom
             Real.Gamma (((m : ℝ) + 1) / 2) /
             (Real.sqrt π * Real.Gamma (((m : ℝ) + n - 1) / 2)) else 0) *
           MvPolynomial.eval (⇑θ) Y : ℝ) : ℂ) := by
+  sorry
+
+/-- README 7.2. Symmetry of the Funk transform: for `n ≥ 2` and continuous `f, g`,
+`∫ (F f) g = ∫ f (F g)` over the unit sphere. -/
+theorem integral_funkTransform_mul (hn : 2 ≤ Module.finrank ℝ E) {f g : E → ℂ}
+    (hf : Continuous f) (hg : Continuous g) :
+    ∫ θ : Metric.sphere (0 : E) 1, funkTransform f θ * g θ ∂(volume : Measure E).toSphere =
+      ∫ θ : Metric.sphere (0 : E) 1, f θ * funkTransform g θ ∂(volume : Measure E).toSphere := by
   sorry
 
 /-- README 7.2. Funk's theorem: for `n ≥ 2`, a continuous even function whose Funk transform
