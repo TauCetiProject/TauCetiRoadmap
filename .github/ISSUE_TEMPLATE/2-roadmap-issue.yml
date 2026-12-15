@@ -337,6 +337,7 @@ body:
         - EtaleHomotopyTypes
         - EtaleMassFormula
         - EuclideanJordanAlgebras
+        - EulerAndNorlundPolynomials
         - EulerSystemsAndKolyvaginSystems
         - EulerSystemsCyclotomicMainConjecture
         - EulerianPosetsAndCdIndex
@@ -358,6 +359,7 @@ body:
         - ExponentialIntegrators
         - ExponentialSumsAndCircleMethodPartII
         - FactorRigidity
+        - FactorizationOfPolynomials
         - FairDivision
         - FaltingsFinitenessAndIsogenyTheorems
         - FaltingsFinitenessAndIsogenyTheoremsPartII
@@ -1002,6 +1004,7 @@ body:
         - SpanningTreesAndShortestPaths
         - SpatialCoxAndClusterProcesses
         - SpatialLinearPredictionAndLikelihood
+        - SpatialPointPatternStatistics
         - SpatialPointProcessFoundations
         - SpecialFunctionsAffineHeisenbergGroups
         - SpecialFunctionsAiry
@@ -1027,6 +1030,7 @@ body:
         - SpecialFunctionsRankOneSymmetricSpaces
         - SpecialFunctionsSU11MatrixElements
         - SpecialFunctionsSU2MatrixElements
+        - SpecialFunctionsSpheroidal
         - SpecialFunctionsStruve
         - SpecialFunctionsTheta
         - SpectralGraphBounds
