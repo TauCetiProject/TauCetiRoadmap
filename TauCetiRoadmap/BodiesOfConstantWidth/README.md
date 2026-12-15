@@ -30,25 +30,27 @@ almost everywhere is such a support function; and every nonempty compact convex 
 constant width `w` is arbitrarily close to a Reuleaux polygon of width `w` (finitely many discs
 of radius `w`), among which the Reuleaux triangle has the least area.
 
-The support function and the width are those of MeanWidthAndCauchyFormulas, which proves Barbier's
-theorem and leaves the Blaschke–Lebesgue theorem to this roadmap. The upper bound `π w² / 4`,
-attained only by discs, is Tau Ceti's isodiametric inequality.
+The support function and the width are Tau Ceti's, whose calculus there (support points exist,
+the diameter is the greatest width) gives the support-point bounds of 1.1 directly.
+MeanWidthAndCauchyFormulas proves Barbier's theorem for these bodies and leaves the
+Blaschke–Lebesgue theorem to this roadmap. The upper bound `π w² / 4`, attained only by discs, is
+Tau Ceti's isodiametric inequality.
 
-Layer 1 is the theory in any dimension: support points (1.1), strict convexity (1.2), the
-characterizations (1.3), completion (1.4) and the concentric balls (1.5). Layer 2 is the plane:
-regular Reuleaux polygons (2.1, 2.2), the Blaschke–Lebesgue theorem (2.3), and its inputs
-(2.4–2.7).
+Layer 1 is the theory in any dimension: support points (1.1, not a target), strict convexity
+(1.2), the characterizations (1.3), completion (1.4) and the concentric balls (1.5). Layer 2 is
+the plane: regular Reuleaux polygons (2.1, 2.2), the Blaschke–Lebesgue theorem (2.3), and its
+inputs (2.4–2.7).
 
 ## Conventions
 
 - `E` is a real inner product space with inner product `⟪x, u⟫`; from 1.2 on it is
   finite-dimensional. Sets are added pointwise, `K − K = {x − y | x, y ∈ K}`.
-- **Support function and width.** `realSupportFunction K u`, written `h_K(u)`, and
-  `widthFunction K u = h_K(u) + h_K(−u)`, written `w_K(u)`, are copied verbatim from
-  MeanWidthAndCauchyFormulas §§1.1–1.2, together with the support function of
-  ConvexAnalysisAndDuality §2.1 they are built on. `h_K(u)` is the real value of the supremum of
-  `⟪x, u⟫` over `K`; it is `0` for the empty set and in directions where `K` is unbounded, so the
-  statements assume `K` nonempty and compact.
+- **Support function and width.** `Set.realSupportFunction K u`, written `h_K(u)`, and
+  `Set.widthFunction K u = h_K(u) + h_K(−u)`, written `w_K(u)`, are the pinned Tau Ceti's
+  (`TauCeti/Analysis/Convex/SupportFunction.lean`, `TauCeti/Analysis/Convex/Width.lean`), built on
+  its `TauCeti.supportFunction` for the inner product pairing. `h_K(u)` is the real value of the
+  supremum of `⟪x, u⟫` over `K`; it is `0` for the empty set and in directions where `K` is
+  unbounded, so the statements assume `K` nonempty and compact.
 - **Constant width.** `HasConstantWidth K w` says that `w_K(u) = w` for every `u` in the unit
   sphere. In the zero space the sphere is empty and every set has every constant width, so
   statements that would fail there assume `E` nontrivial.
@@ -76,30 +78,34 @@ regular Reuleaux polygons (2.1, 2.2), the Blaschke–Lebesgue theorem (2.3), and
 
 ### 1.1 Support points and double normals
 
-Prove `HasConstantWidth.supportPoint_spec`: let `K ⊆ E` be nonempty, compact, of constant width
-`w`. Then for all unit vectors `u`, `v`:
+`HasConstantWidth.supportPoint_spec`: let `K ⊆ E` be nonempty, compact, of constant width `w`.
+Then for all unit vectors `u`, `v`:
 
 - if `x ∈ K` is a support point in the direction `u` and `y ∈ K` one in the direction `−u`, then
   `x − y = w u`;
 - if `x` and `y` are support points in the directions `u` and `v`, then `‖x − y‖ ≤ w ‖u − v‖`.
 
-(Proved here; for plane sets of width `1` the last bound appears in the weaker form
+This is a consequence of Tau Ceti and not a target: `Suggested.lean` proves it from Tau Ceti's
+`IsCompact.isGreatest_widthFunction_sphere` and `IsCompact.isGreatest_realSupportFunction`, by the
+argument below. (For plane sets of width `1` the last bound appears in the weaker form
 `|γ(θ₁) − γ(θ₂)| ≤ |θ₁ − θ₂|` in Hynd, Proposition 2.14 (v), p. 11.) *Route.* If a unit vector
-exists, `E` is nontrivial and MeanWidthAndCauchyFormulas 1.2 (`widthFunction_spec`) says that
-`diam K` is the greatest width over the unit sphere, so `diam K = w`; otherwise every clause is
-vacuous. Support points exist by MeanWidthAndCauchyFormulas 1.1 (`realSupportFunction_spec`, the
-greatest value is attained).
+exists, `E` is nontrivial and `IsCompact.isGreatest_widthFunction_sphere` says that `diam K` is
+the greatest width over the unit sphere, so `diam K = w`; otherwise every clause is vacuous.
+Support points exist by `IsCompact.isGreatest_realSupportFunction` (the greatest value is
+attained).
 
 1. *Double normals.* For `x`, `y` as in the first clause,
    `⟪x − y, u⟫ = h_K(u) + h_K(−u) = w`, while `⟪x − y, u⟫ ≤ ‖x − y‖ ≤ diam K = w`
-   (`real_inner_le_norm`, `Metric.dist_le_diam_of_mem`). So `⟪x − y, u⟫ = ‖x − y‖ ‖u‖`, and the
-   equality case of Cauchy–Schwarz (`inner_eq_norm_mul_iff_real`) gives `x − y = ‖x − y‖ u = w u`.
+   (`real_inner_le_norm`, `Metric.dist_le_diam_of_mem`). So
+   `‖x − y − w u‖² = ‖x − y‖² − 2w ⟪x − y, u⟫ + w² ≤ w² − 2w² + w² = 0` (`norm_sub_sq_real`),
+   and `x − y = w u`.
 2. *Lipschitz bound.* Let `x' = x − w u` and `y' = y − w v`. A support point in the direction `−u`
    exists, and by step 1 it equals `x − w u`, so `x' ∈ K`; likewise `y' ∈ K`. Since `x, y' ∈ K`,
    `‖x − y + w v‖ = ‖x − y'‖ ≤ w`, which expands (`norm_add_sq_real`, `‖v‖ = 1`) to
    `‖x − y‖² + 2w ⟪x − y, v⟫ ≤ 0`; likewise `‖y − x'‖ ≤ w` gives `‖x − y‖² − 2w ⟪x − y, u⟫ ≤ 0`.
    Adding, `‖x − y‖² ≤ w ⟪x − y, u − v⟫ ≤ w ‖x − y‖ ‖u − v‖`, and dividing by `‖x − y‖`
-   (when it is not `0`) gives the claim.
+   (when it is not `0`) gives the claim; when it is `0`, the claim is `0 ≤ w ‖u − v‖`, and
+   `w = w_K(u) ≥ 0` by `Set.widthFunction_nonneg`.
 
 **Checks.**
 - The disc of radius `w/2` about `c` in the plane has `x_u = c + (w/2) u`, so
@@ -110,9 +116,9 @@ greatest value is attained).
   `(0, 1)` and `(0, 0)` one in the direction `(0, −1)`, and their difference `(1, 1)` is not a
   multiple of `(0, 1)`.
 
-*Needs:* MeanWidthAndCauchyFormulas 1.1 (`realSupportFunction_spec`), 1.2 (`widthFunction_spec`);
-Mathlib `real_inner_le_norm`, `inner_eq_norm_mul_iff_real`, `Metric.dist_le_diam_of_mem`,
-`norm_add_sq_real`.
+*Needs:* Tau Ceti `IsCompact.isGreatest_realSupportFunction`,
+`IsCompact.isGreatest_widthFunction_sphere`, `Set.widthFunction_nonneg`; Mathlib
+`real_inner_le_norm`, `Metric.dist_le_diam_of_mem`, `norm_add_sq_real`, `norm_sub_sq_real`.
 
 ### 1.2 Interior points and strict convexity
 
@@ -142,7 +148,7 @@ Otherwise:
 - Convexity is needed: the boundary circle of a disc of radius `w/2` has the widths of the disc,
   constant `w`, and no interior point.
 
-*Needs:* 1.1; MeanWidthAndCauchyFormulas 1.1 (`realSupportFunction_spec`); Mathlib
+*Needs:* 1.1; Tau Ceti `IsCompact.isGreatest_realSupportFunction`; Mathlib
 `Convex.interior_nonempty_iff_affineSpan_eq_top`,
 `geometric_hahn_banach_open_point`, `InnerProductSpace.toDual`,
 `Convex.closure_interior_eq_closure_of_nonempty_interior`.
@@ -159,19 +165,20 @@ compact and convex, and `w ∈ ℝ`. The following are equivalent:
 
 (Proved here.) *Route.* Two facts are used repeatedly. First, the support function is positively
 homogeneous in the direction: `⟪x, c u⟫ = c ⟪x, u⟫`, so for `c ≥ 0` the greatest value on `K`
-(MeanWidthAndCauchyFormulas 1.1) scales by `c`. Second, *separation*: if `S` is closed and convex
-and `z ∉ S`, then `geometric_hahn_banach_point_closed` and `InnerProductSpace.toDual` give a unit
-vector `u` with `⟪z, u⟫ > ⟪s, u⟫` for all `s ∈ S`.
+(`IsCompact.isGreatest_realSupportFunction`) scales by `c`. Second, *separation*: if `S` is
+closed and convex and `z ∉ S`, then `geometric_hahn_banach_point_closed` and
+`InnerProductSpace.toDual` give a unit vector `u` with `⟪z, u⟫ > ⟪s, u⟫` for all `s ∈ S`.
 
 1. *(a) ⇒ (b).* `K − K` is compact (the image of `K ×ˢ K` under subtraction), convex and
-   nonempty. By MeanWidthAndCauchyFormulas 1.2, `h_{K−K}(u) = w_K(u)`, which is `w ‖u‖` for every
+   nonempty. By `Set.widthFunction_eq_realSupportFunction_sub`, `h_{K−K}(u) = w_K(u)`, which is
+   `w ‖u‖` for every
    `u` by (a) and homogeneity (and `0` at `u = 0`). If `z ∈ K − K` and `‖z‖ > w`, then
    `u = z / ‖z‖` gives `⟪z, u⟫ = ‖z‖ > w = h_{K−K}(u)`, impossible. If `‖z‖ ≤ w` and `z ∉ K − K`,
    separation gives a unit `u` with `⟪z, u⟫ > h_{K−K}(u) = w ≥ ‖z‖`, impossible.
 2. *(b) ⇒ (a).* The ball `closedBall 0 w` is nonempty, so `w ≥ 0`, and its greatest value of
    `⟪·, u⟫` is `w` for a unit `u` (at `w u`). So `w_K(u) = h_{K−K}(u) = w`.
-3. *(a) ⇒ (c).* By MeanWidthAndCauchyFormulas 1.2 (the diameter is the greatest width),
-   `diam K = w`, so `K ⊆ closedBall x w` for every
+3. *(a) ⇒ (c).* By `IsCompact.isGreatest_widthFunction_sphere` (the diameter is the greatest
+   width), `diam K = w`, so `K ⊆ closedBall x w` for every
    `x ∈ K`. If `z ∉ K`, separation gives a unit `u` with `⟪z, u⟫ > h_K(u)`; let `y` be a support
    point in the direction `−u`, so `⟪y, u⟫ = −h_K(−u)`. Then
    `dist z y ≥ ⟪z − y, u⟫ > h_K(u) + h_K(−u) = w`, so `z ∉ closedBall y w`.
@@ -182,10 +189,10 @@ vector `u` with `⟪z, u⟫ > ⟪s, u⟫` for all `s ∈ S`.
    `x, y ∈ K` (`Metric.dist_le_diam_of_mem`), so `K ⊆ ⋂ x ∈ K, closedBall x w`, and the second
    clause gives the reverse inclusion.
 5. *(c) ⇒ (a).* By (c) and step 4, `w ≥ 0` and `diam K ≤ w`, so `w_K(u) ≤ diam K ≤ w` for unit
-   `u` (MeanWidthAndCauchyFormulas 1.2). If `w = 0`, (c) makes `K` a single point, of width `0`.
-   Let `w > 0`, fix a unit `u`, and let `l ∈ K` minimize `⟪·, u⟫` (`IsCompact.exists_isMinOn`),
-   so `⟪l, u⟫ = −h_K(−u)`. It suffices to show `p = l + w u ∈ K`, since then
-   `w_K(u) ≥ ⟪p, u⟫ − ⟪l, u⟫ = w`. By (c) this means `‖y − p‖ ≤ w` for every `y ∈ K`.
+   `u` (`IsCompact.isGreatest_widthFunction_sphere`). If `w = 0`, (c) makes `K` a single point, of
+   width `0`. Let `w > 0`, fix a unit `u`, and let `l ∈ K` minimize `⟪·, u⟫`
+   (`IsCompact.exists_isMinOn`), so `⟪l, u⟫ = −h_K(−u)`. It suffices to show `p = l + w u ∈ K`,
+   since then `w_K(u) ≥ ⟪p, u⟫ − ⟪l, u⟫ = w`. By (c) this means `‖y − p‖ ≤ w` for every `y ∈ K`.
 
    Let `A = {x ∈ K | ‖l − x‖ = w}`, compact. If `A` is empty, `‖l − x‖ ≤ w − η` on `K` for some
    `η > 0` (compactness), so by (c) the ball of radius `η` about `l` lies in `K`, and `l − η u ∈ K`
@@ -224,8 +231,9 @@ vector `u` with `⟪z, u⟫ > ⟪s, u⟫` for all `s ∈ S`.
   has diameter `1` but widths down to `√3/2`, and is not complete: the Reuleaux triangle on it
   (2.1) is within distance `1` of all three vertices.
 
-*Needs:* MeanWidthAndCauchyFormulas 1.1 (`realSupportFunction_spec`), 1.2
-(`widthFunction_spec`); Mathlib `geometric_hahn_banach_point_closed`, `InnerProductSpace.toDual`,
+*Needs:* Tau Ceti `IsCompact.isGreatest_realSupportFunction`,
+`Set.widthFunction_eq_realSupportFunction_sub`, `IsCompact.isGreatest_widthFunction_sphere`;
+Mathlib `geometric_hahn_banach_point_closed`, `InnerProductSpace.toDual`,
 `IsCompact.exists_isMinOn`, `Metric.diam_le_of_forall_dist_le`, `convexHull_min`,
 `convex_closedBall`, `Metric.isCompact_of_isClosed_isBounded`, `norm_sub_sq_real`.
 
@@ -265,7 +273,7 @@ and `K` nonempty, compact, convex, of constant width `w`. There are `c ∈ E` an
 
 (Proved here.) *Route.* Let `f(c') = max over x ∈ K of ‖x − c'‖`, which is `1`-Lipschitz and tends
 to infinity; it attains its minimum `R` at some `c` (`Continuous.exists_forall_le`), which gives
-the first and third clauses. By MeanWidthAndCauchyFormulas 1.2, `diam K = w`, and
+the first and third clauses. By `IsCompact.isGreatest_widthFunction_sphere`, `diam K = w`, and
 `R ≤ f(x₀) ≤ w` for any `x₀ ∈ K`.
 
 1. *Inner ball.* If `‖z − c‖ ≤ w − R`, then `‖z − x‖ ≤ (w − R) + R = w` for every `x ∈ K`, so
@@ -286,30 +294,32 @@ the first and third clauses. By MeanWidthAndCauchyFormulas 1.2, `diam K = w`, an
 - Constant width is needed: the square `[−1, 1]²` has `R = √2` and `r = 1`, but its widths range
   over `[2, 2√2]`.
 
-*Needs:* 1.3; MeanWidthAndCauchyFormulas 1.2 (`widthFunction_spec`); Mathlib
+*Needs:* 1.3; Tau Ceti `IsCompact.isGreatest_widthFunction_sphere`; Mathlib
 `Continuous.exists_forall_le`, `Metric.dist_le_diam_of_mem`.
 
 ### Examples
 
 - Uniqueness of support points: if `x`, `x'` are support points in a unit direction `u` and `y` is
-  one in the direction `−u` (it exists by MeanWidthAndCauchyFormulas 1.1), then 1.1 gives
-  `x − y = w u = x' − y`, so `x = x'`: each unit direction has exactly one support point `x_u`.
+  one in the direction `−u` (it exists by `IsCompact.isGreatest_realSupportFunction`), then 1.1
+  gives `x − y = w u = x' − y`, so `x = x'`: each unit direction has exactly one support point
+  `x_u`.
 - For `w ≥ 0` the ball `closedBall c (w/2)` has constant width `w`: in a unit direction `u` the
   greatest value of `⟪·, u⟫` on it is `⟪c, u⟫ + w/2`, at `c + (w/2) u`.
 - Let `E` have dimension `n ≥ 1`, `K` be nonempty, compact, convex, of constant width `w`, and
-  `ρ = w √(n / (2(n + 1)))`. Jung's theorem for finite sets (TopologicalDataAnalysis §6.1, route
-  of the Vietoris–Rips lemma) puts a finite set of diameter `δ` in a closed ball of radius
-  `δ √(n / (2(n + 1)))`. It extends to `K`: a finite `F ⊆ K` has diameter at most `diam K = w`,
-  so some point lies within `ρ` of every point of `F`, that is, the compact balls
+  `ρ = w √(n / (2(n + 1)))`. Jung's theorem for finite sets, Tau Ceti's
+  `TauCeti.exists_mem_convexHull_dist_le_mul_sqrt_finrank`
+  (`TauCeti/Analysis/InnerProductSpace/Jung.lean`), puts a nonempty finite set whose points are
+  pairwise at most `δ` apart within `δ √(n / (2(n + 1)))` of one point. It extends to `K`: the
+  points of a nonempty finite `F ⊆ K` are pairwise at most `diam K = w` apart, so some point lies
+  within `ρ` of every point of `F`, that is, the compact balls
   `closedBall x ρ`, `x ∈ K`, have the finite intersection property; a point `c` common to all of
   them gives `K ⊆ closedBall c ρ`. So `R ≤ ρ` in 1.5, and `closedBall c' (w − ρ) ⊆ K` for the
   centre `c'` of 1.5: the inradius is at least `w (1 − √(n / (2(n + 1))))`.
 
 ### Dependencies
 
-1.1: MeanWidthAndCauchyFormulas 1.1, 1.2; Mathlib. 1.2: 1.1, MeanWidthAndCauchyFormulas 1.1,
-Mathlib. 1.3: MeanWidthAndCauchyFormulas 1.1, 1.2, Mathlib. 1.4: 1.3, Mathlib. 1.5: 1.3,
-MeanWidthAndCauchyFormulas 1.2, Mathlib. Examples: 1.1, 1.5, MeanWidthAndCauchyFormulas 1.1.
+1.1: Tau Ceti, Mathlib. 1.2: 1.1, Tau Ceti, Mathlib. 1.3: Tau Ceti, Mathlib. 1.4: 1.3, Mathlib.
+1.5: 1.3, Tau Ceti, Mathlib. Examples: 1.1, 1.5, Tau Ceti.
 
 ## Layer 2: Reuleaux polygons and the Blaschke–Lebesgue theorem
 
@@ -370,8 +380,8 @@ edge `[v_{k+m}, v_{k+m+1}]` of `P`. Indeed `P ⊆ K` (step 1 of 2.1 and convexit
 (`S_k` is the convex hull of the arc `Γ` of 2.1 step 4, which lies in `K`), and a point of
 `K \ P` lies beyond some edge, hence in the corresponding `S_k`. The segment `S_k` lies over its
 edge (its angle `π/n` is less than `π`), so the pieces meet only in segments, which are null
-(`Measure.addHaar_affineSubspace`). `P` is the union of `n` isosceles triangles with apex `0`,
-legs `ρ` and apex angle `2π/n`, each of area `(ρ²/2) sin(2π/n)`, and `S_k` has area
+(`MeasureTheory.Measure.addHaar_affineSubspace`). `P` is the union of `n` isosceles triangles with
+apex `0`, legs `ρ` and apex angle `2π/n`, each of area `(ρ²/2) sin(2π/n)`, and `S_k` has area
 `(w²/2)(π/n − sin(π/n))`, a sector minus a triangle. Both are integrals of regions between graphs
 after a rotation (`volume_regionBetween_eq_integral`, `LinearIsometryEquiv.measurePreserving`).
 With `ρ² = w² / (4 cos²(π/(2n)))`, `sin(2π/n) = 2 sin(π/n) cos(π/n)` and
@@ -384,7 +394,8 @@ With `ρ² = w² / (4 cos²(π/(2n)))`, `sin(2π/n) = 2 sin(π/n) cos(π/n)` and
   decrease to `π/2`, so the areas increase to `π w² / 4`, the area of the disc of diameter `w`.
 - `w ≥ 0` is needed: for `w < 0` the set is empty and the formula gives a positive value.
 
-*Needs:* 2.1; Mathlib `Measure.addHaar_affineSubspace`, `volume_regionBetween_eq_integral`,
+*Needs:* 2.1; Mathlib `MeasureTheory.Measure.addHaar_affineSubspace`,
+`volume_regionBetween_eq_integral`,
 `LinearIsometryEquiv.measurePreserving`, `Real.sin_two_mul`, `Real.tan_eq_sin_div_cos`.
 
 ### 2.3 The Blaschke–Lebesgue theorem
@@ -427,12 +438,12 @@ constant width `w`, and `h = angularSupportFunction K`. Then
 - `0 ≤ h″(θ) + h(θ) ≤ w` for almost every `θ`.
 
 (Hynd, Lemma 2.4, p. 7, and Proposition 2.5, p. 8, for compact convex `K` and `w = 1`; the route
-below does not use convexity.) *Route.* By MeanWidthAndCauchyFormulas 1.2, `w ≥ 0`.
+below does not use convexity.) *Route.* By `Set.widthFunction_nonneg`, `w ≥ 0`.
 
 1. `e^{i(θ + π)} = −e^{iθ}`, so the first clause is the constant width at the unit vector
    `u(θ) = e^{iθ}`.
-2. Each direction has a support point (MeanWidthAndCauchyFormulas 1.1), and only one (Examples of
-   Layer 1); call it `γ(θ)`. By 1.1, `‖γ(θ) − γ(φ)‖ ≤ w ‖u(θ) − u(φ)‖ ≤ w |θ − φ|`.
+2. Each direction has a support point (`IsCompact.isGreatest_realSupportFunction`), and only one
+   (Examples of Layer 1); call it `γ(θ)`. By 1.1, `‖γ(θ) − γ(φ)‖ ≤ w ‖u(θ) − u(φ)‖ ≤ w |θ − φ|`.
 3. For `τ ≠ 0`, `h(θ + τ) ≥ ⟪γ(θ), u(θ + τ)⟫` and `h(θ) ≥ ⟪γ(θ + τ), u(θ)⟫`, with equality in
    `h(θ) = ⟪γ(θ), u(θ)⟫` and `h(θ + τ) = ⟪γ(θ + τ), u(θ + τ)⟫`. So the difference quotient
    `(h(θ + τ) − h(θ)) / τ` lies between `⟪γ(θ), (u(θ + τ) − u(θ)) / τ⟫` and
@@ -459,8 +470,9 @@ below does not use convexity.) *Route.* By MeanWidthAndCauchyFormulas 1.2, `w �
   one-sided derivatives at `0` are `−1` and `1`.
 - A point `{p}` (`w = 0`) has `h(θ) = ⟪p, u(θ)⟫` and `h″ + h = 0`.
 
-*Needs:* 1.1 and its Examples; MeanWidthAndCauchyFormulas 1.1 (`realSupportFunction_spec`), 1.2
-(`widthFunction_spec`); Mathlib `contDiff_one_iff_deriv`, `LipschitzWith.ae_differentiableAt_real`.
+*Needs:* 1.1 and its Examples; Tau Ceti `IsCompact.isGreatest_realSupportFunction`,
+`Set.widthFunction_nonneg`; Mathlib `contDiff_one_iff_deriv`,
+`LipschitzWith.ae_differentiableAt_real`.
 
 ### 2.5 Support functions of constant width
 
@@ -487,8 +499,8 @@ Proposition 2.1 by mollification; the route below is direct.) *Route.* `h` is `2
 4. `K` is an intersection of closed half-planes, hence closed and convex, and nonempty by step 3.
    It is bounded: `z ≠ 0` is `‖z‖ u(φ)` with `φ = arg z`, and `‖z‖ = ⟪z, u(φ)⟫ ≤ max h`. So `K`
    is compact, and by step 3 the greatest value of `⟪·, u(θ)⟫` on `K` is `h(θ)`
-   (MeanWidthAndCauchyFormulas 1.1). Every unit vector is some `u(θ)`, and `−u(θ) = u(θ + π)`,
-   so the width in that direction is `h(θ) + h(θ + π) = w`.
+   (`IsCompact.isGreatest_realSupportFunction`). Every unit vector is some `u(θ)`, and
+   `−u(θ) = u(θ + π)`, so the width in that direction is `h(θ) + h(θ + π) = w`.
 
 **Checks.**
 - `h(θ) = w/2 + ⟪c, u(θ)⟫` with `w ≥ 0` has `h″ + h = w/2` and gives `K = closedBall c (w/2)`.
@@ -498,7 +510,7 @@ Proposition 2.1 by mollification; the route below is direct.) *Route.* `h` is `2
   function of `K` is not `h`.
 - `w = 0`: `h(θ) = ⟪p, u(θ)⟫` gives `K = {p}`.
 
-*Needs:* MeanWidthAndCauchyFormulas 1.1 (`realSupportFunction_spec`); Mathlib
+*Needs:* Tau Ceti `IsCompact.isGreatest_realSupportFunction`; Mathlib
 `LipschitzOnWith.absolutelyContinuousOnInterval`,
 `AbsolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul`.
 
@@ -508,15 +520,16 @@ Prove `HasConstantWidth.exists_isReuleauxPolygon_hausdorffDist_le`: if `K ⊆ �
 compact, convex, of constant width `w`, and `ε > 0`, then some Reuleaux polygon `P` of width `w`
 has `hausdorffDist P K ≤ ε`.
 
-(Hynd, Proposition 3.1, pp. 13–15, for `w = 1`, with support functions within `ε`; Hynd
-attributes it to Blaschke.) *Route.* By MeanWidthAndCauchyFormulas 1.2, `w ≥ 0` and
-`diam K = w`. If `w = 0`, `K = {p}` is itself a Reuleaux polygon (`V = {p}`). Let `w > 0`.
+(Hynd, Proposition 3.1, pp. 13–16, for `w = 1`, with support functions within `ε`; Hynd
+attributes it to Blaschke.) *Route.* By `Set.widthFunction_nonneg` and
+`IsCompact.isGreatest_widthFunction_sphere`, `w ≥ 0` and `diam K = w`. If `w = 0`, `K = {p}` is
+itself a Reuleaux polygon (`V = {p}`). Let `w > 0`.
 
 1. *Support functions bound the Hausdorff distance.* Let `A`, `B ⊆ ℂ` be nonempty, compact,
    convex, `η ≥ 0`, and `|h_A(u) − h_B(u)| ≤ η` for unit `u`. The set `cthickening η B` is closed
-   and convex (`isClosed_cthickening`, `Convex.cthickening`), and each of its points is within
-   `η` of a point of `B` (`IsCompact.exists_infDist_eq_dist`), so `⟪z, u⟫ ≤ h_B(u) + η` on it.
-   A point `a ∈ A` outside it would be separated from it as in 1.3 by a unit `u` with
+   and convex (`Metric.isClosed_cthickening`, `Convex.cthickening`), and each of its points is
+   within `η` of a point of `B` (`IsCompact.exists_infDist_eq_dist`), so `⟪z, u⟫ ≤ h_B(u) + η` on
+   it. A point `a ∈ A` outside it would be separated from it as in 1.3 by a unit `u` with
    `⟪a, u⟫ > h_B(u) + η ≥ h_A(u)`, impossible. With the symmetric statement,
    `Metric.hausdorffDist_le_of_mem_dist` gives `hausdorffDist A B ≤ η`.
 2. *Regularization* (Hynd, step 1). Let `h = angularSupportFunction K`, `M = max |h|`, and for
@@ -536,14 +549,19 @@ attributes it to Blaschke.) *Route.* By MeanWidthAndCauchyFormulas 1.2, `w ≥ 0
    `a_i = γ(θ_i)` for `0 ≤ i ≤ n`. For `1 ≤ i ≤ n`, `0 < ‖a_i − a_{i−1}‖ ≤ wπ/n < 2w` (step 3
    and 1.1), and `z_i` is the one of the two points at distance `w` from `a_{i−1}` and `a_i` that
    lies within `w` of `γ(θ_i + π)` and `γ(θ_{i−1} + π)`; then `a_{i−1} − z_i = w u(φ_i)` and
-   `a_i − z_i = w u(ψ_i)` with `θ_{i−1} ≤ φ_i ≤ ψ_i ≤ θ_i` (Hynd, (3.1), p. 14). Let `h_P` be
+   `a_i − z_i = w u(ψ_i)` with `θ_{i−1} ≤ φ_i ≤ ψ_i ≤ θ_i` (Hynd, (3.1), p. 14). Hynd asserts
+   this ordering; it follows from `diam K_δ = w`. With `d = (φ_i − θ_{i−1})/2` and
+   `γ(θ_{i−1} + π) = a_{i−1} − w u(θ_{i−1})` (1.1),
+   `‖z_i + w u(t) − γ(θ_{i−1} + π)‖² = w² (1 + 4 sin d (sin d − sin(t − φ_i + d)))`, which exceeds
+   `w²` for `φ_i < t < φ_i + π − 2d` when `d < 0`; as `0 < ψ_i − φ_i < π`, `φ_i < θ_{i−1}` would
+   put `a_i` farther than `w` from a point of `K_δ`. Symmetrically `ψ_i ≤ θ_i`. Let `h_P` be
    `⟪a_{i−1}, u(θ)⟫` on `[θ_{i−1}, φ_i]`, `w + ⟪z_i, u(θ)⟫` on `[φ_i, ψ_i]`, `⟪a_i, u(θ)⟫` on
    `[ψ_i, θ_i]`, and `h_P(θ + π) = w − h_P(θ)` for `θ ∈ [0, π]`. Adjacent pieces agree with
    their derivatives at `φ_i`, `ψ_i` (because `a_{i−1} − z_i = w u(φ_i)`, `a_i − z_i = w u(ψ_i)`
    and `⟪u, u′⟫ = 0`) and at `π`, `2π` (because `a_n = a_0 − w u(0)` by 1.1). So `h_P` is `C¹`
    with Lipschitz derivative, `h_P″ + h_P ∈ {0, w}` off the finitely many break points, and by
    2.5 it is the support function of a nonempty compact convex `P` of constant width `w`.
-   As in Hynd, p. 15, with the bound `‖γ(θ) − γ(φ)‖ ≤ w |θ − φ|` of 1.1:
+   As in Hynd, pp. 15–16, with the bound `‖γ(θ) − γ(φ)‖ ≤ w |θ − φ|` of 1.1:
    on `[θ_{i−1}, φ_i]`, `|h − h_P| ≤ ‖γ(θ) − a_{i−1}‖ ≤ wπ/n`, likewise on `[ψ_i, θ_i]`, and on
    `[φ_i, ψ_i]`, `|h − h_P| ≤ ‖γ(θ) − a_i‖ + w ‖u(ψ_i) − u(θ)‖ ≤ 2wπ/n`; by symmetry the same
    holds on `[π, 2π]`. By step 1, `hausdorffDist P K_δ ≤ ε/2`, so `hausdorffDist P K ≤ ε`
@@ -555,8 +573,8 @@ attributes it to Blaschke.) *Route.* By MeanWidthAndCauchyFormulas 1.2, `w ≥ 0
    (`a_i` on `[ψ_i, φ_{i+1}]`, `a_0` on `[0, φ_1]`, `a_n` on `[ψ_n, π]`, `z_i` on
    `[φ_i + π, ψ_i + π]`), each of length at most `2π/n < π`; the two kinds alternate. Each
    `v ∈ V` is a support point of `P`, so `v ∈ P` and `P ⊆ closedBall v w` (`diam P = w`,
-   MeanWidthAndCauchyFormulas 1.2). Conversely let `z` lie in every `closedBall v w`, `v ∈ V`. On
-   an arc interval about `c`, `⟪z, u(θ)⟫ ≤ w + ⟪c, u(θ)⟫ = h_P(θ)`. On a vertex interval
+   `IsCompact.isGreatest_widthFunction_sphere`). Conversely let `z` lie in every `closedBall v w`,
+   `v ∈ V`. On an arc interval about `c`, `⟪z, u(θ)⟫ ≤ w + ⟪c, u(θ)⟫ = h_P(θ)`. On a vertex interval
    `[α, β]` of `v`, the ends belong to arc intervals, so `⟪z, u(α)⟫ ≤ ⟪v, u(α)⟫` and
    `⟪z, u(β)⟫ ≤ ⟪v, u(β)⟫`; as `β − α < π`, each `u(θ)` with `θ ∈ [α, β]` is a nonnegative
    combination of `u(α)` and `u(β)`, so `⟪z, u(θ)⟫ ≤ ⟪v, u(θ)⟫ = h_P(θ)`. By 2.5, `z ∈ P`. So
@@ -573,9 +591,9 @@ attributes it to Blaschke.) *Route.* By MeanWidthAndCauchyFormulas 1.2, `w ≥ 0
   `w/2` from that line on the other side is at distance at least `w/2` from `P`. So
   `hausdorffDist P S ≥ w/2`, and the statement fails for `w > 0`, `ε < w/2`.
 
-*Needs:* 1.1, 1.3 (its separation step), 2.4, 2.5; MeanWidthAndCauchyFormulas 1.2
-(`widthFunction_spec`); Mathlib `isClosed_cthickening`, `Convex.cthickening`,
-`IsCompact.exists_infDist_eq_dist`, `Metric.hausdorffDist_le_of_mem_dist`,
+*Needs:* 1.1, 1.3 (its separation step), 2.4, 2.5; Tau Ceti `Set.widthFunction_nonneg`,
+`IsCompact.isGreatest_widthFunction_sphere`; Mathlib `Metric.isClosed_cthickening`,
+`Convex.cthickening`, `IsCompact.exists_infDist_eq_dist`, `Metric.hausdorffDist_le_of_mem_dist`,
 `Metric.hausdorffDist_triangle`, `geometric_hahn_banach_point_closed`.
 
 ### 2.7 The least area among Reuleaux polygons
@@ -587,10 +605,10 @@ Prove `IsReuleauxPolygon.volume_reuleauxPolygon_three_le`: if `P` is a Reuleaux 
 pp. 19–21, for `w = 1`.) *Route.* `P` is nonempty, so `w ≥ 0`. If `w = 0`, `P` is a point and
 `reuleauxPolygon 3 0 = {0}`; both have area `0`. Let `w > 0`. Multiplication by `w⁻¹` maps `P` to
 a Reuleaux polygon of width `1` and `reuleauxPolygon 3 w` to `reuleauxPolygon 3 1` (the vertices
-are linear in `w`), and areas scale by `w²` (`Measure.addHaar_smul`). For `w = 1`, take `V`
-with no disc superfluous; its points are the vertices of `P`, the boundary consists of `N = |V|`
-arcs, each centred at a vertex and joining two vertices at distance `1` from it, and `N` is odd
-(Hynd, p. 2). If `N > 3`, choose neighbouring vertices `c`, `d` at the least distance and let
+are linear in `w`), and areas scale by `w²` (`MeasureTheory.Measure.addHaar_smul`). For `w = 1`,
+take `V` with no disc superfluous; its points are the vertices of `P`, the boundary consists of
+`N = |V|` arcs, each centred at a vertex and joining two vertices at distance `1` from it, and `N`
+is odd (Hynd, p. 2). If `N > 3`, choose neighbouring vertices `c`, `d` at the least distance and let
 `q` be the opposite vertex; Hynd's construction (pp. 19–21) replaces the arc from `c` to `d` by
 two arcs through a new vertex `p`, and the two arcs of the boundary that end at `q` by one arc
 about `p`. The result is a Reuleaux polygon `P′` in which `c`, `d`, `q` are no longer vertices,
@@ -608,50 +626,63 @@ which preserves `volume` (`LinearIsometryEquiv.measurePreserving` and translatio
   intersection of closed discs of radius `w`, of area `0 < (π − √3) w²/2` for `w > 0`, and of
   width `0`.
 
-*Needs:* 2.1 (the triangle case); Mathlib `Measure.addHaar_smul`,
+*Needs:* 2.1 (the triangle case); Mathlib `MeasureTheory.Measure.addHaar_smul`,
 `LinearIsometryEquiv.measurePreserving`; Hynd, Lemmas 3.2–3.3 and pp. 19–21 (the reduction step).
 
 ### Examples
 
-- The upper bound: by MeanWidthAndCauchyFormulas 1.2, `diam K = w`, so Tau Ceti's isodiametric
-  inequality `TauCeti.volume_le_volume_closedBall_diam_div_two` gives `volume K ≤ π w² / 4`
-  (`Complex.volume_closedBall`), with equality only for discs of radius `w/2`
-  (`TauCeti.volume_eq_volume_closedBall_diam_div_two_iff_exists_eq`). With 2.3, every plane set of
-  constant width `w` has area in `[(π − √3) w²/2, π w²/4]`.
+- The upper bound: let `K ⊆ ℂ` be nonempty, compact, convex, of constant width `w`. By
+  `IsCompact.isGreatest_widthFunction_sphere`, `diam K = w`, so Tau Ceti's isodiametric inequality
+  `MeasureTheory.Measure.addHaar_le_addHaar_closedBall_diam_div_two` (bounded set, any additive
+  Haar measure) gives `volume K ≤ π w² / 4` (`Complex.volume_closedBall`), with equality only for
+  discs of radius `w/2`
+  (`MeasureTheory.Measure.addHaar_eq_addHaar_closedBall_diam_div_two_iff_exists_eq`, closed,
+  bounded, nonempty set), both in `TauCeti/MeasureTheory/Measure/Lebesgue/Isodiametric.lean`. With
+  2.3, every such `K` has area in `[(π − √3) w²/2, π w²/4]`.
 - Barbier's theorem (MeanWidthAndCauchyFormulas 4.4) gives the regular Reuleaux `n`-gon of width
   `w` the perimeter `π w`: `n` arcs of radius `w` and angle `π/n`.
 
 ### Dependencies
 
-2.1: Mathlib. 2.2: 2.1, Mathlib. 2.3: 2.6, 2.7, Mathlib. 2.4: 1.1, MeanWidthAndCauchyFormulas
-1.1, 1.2, Mathlib. 2.5: MeanWidthAndCauchyFormulas 1.1, Mathlib. 2.6: 1.1, 1.3, 2.4, 2.5,
-MeanWidthAndCauchyFormulas 1.2, Mathlib. 2.7: 2.1, Mathlib, Hynd. Examples:
-MeanWidthAndCauchyFormulas 1.2 and 4.4, Tau Ceti.
+2.1: Mathlib. 2.2: 2.1, Mathlib. 2.3: 2.6, 2.7, Mathlib. 2.4: 1.1, Tau Ceti, Mathlib. 2.5: Tau
+Ceti, Mathlib. 2.6: 1.1, 1.3, 2.4, 2.5, Tau Ceti, Mathlib. 2.7: 2.1, Mathlib, Hynd. Examples:
+MeanWidthAndCauchyFormulas 4.4, Tau Ceti.
 
 ## Scope and ownership
 
-Owned here: the predicate of constant width on top of the width function, its support-point
-calculus, strict convexity, the four characterizations, completion, the concentric balls, the
-regular Reuleaux polygons with their width and area, the regularity of the support function of a
-plane set of constant width and its converse, Reuleaux polygons and the approximation by them,
-the least area among them, and the Blaschke–Lebesgue inequality.
+Owned here: the predicate of constant width on top of the width function, strict convexity, the four
+characterizations, completion, the concentric balls, the regular Reuleaux polygons with their width
+and area, the regularity of the support function of a plane set of constant width and its converse,
+Reuleaux polygons and the approximation by them, the least area among them, and the
+Blaschke–Lebesgue inequality.
 
 Left to other roadmaps and the libraries:
-- MeanWidthAndCauchyFormulas owns the support function and the width (§§1.1–1.2, copied verbatim
-  in `Suggested.lean`), their calculus, and Barbier's theorem (§4.4); none of these is restated.
-  ConvexAnalysisAndDuality §2.1 owns `supportFunction` (copied verbatim).
-- The pinned Tau Ceti proves the isodiametric inequality with its equality case, which is the
-  upper area bound for constant width (Examples of Layer 2).
-- The intrinsic volumes, Steiner's formula and Kubota's formulas of convex bodies are not treated
-  here; no constant-width statement of that theory is used.
+- The pinned Tau Ceti has the support function and the width with their calculus:
+  `TauCeti.supportFunction` and `Set.realSupportFunction` in
+  `TauCeti/Analysis/Convex/SupportFunction.lean`, with `IsCompact.isGreatest_realSupportFunction`
+  (support points exist); `Set.widthFunction` in `TauCeti/Analysis/Convex/Width.lean`, with
+  `Set.widthFunction_nonneg`, `Set.widthFunction_eq_realSupportFunction_sub` and
+  `IsCompact.isGreatest_widthFunction_sphere` (the diameter of a compact set is its greatest width).
+  The support-point calculus of 1.1 follows from these; `Suggested.lean` proves it, and it is not a
+  target.
+- The pinned Tau Ceti proves Jung's theorem for finite sets,
+  `TauCeti.exists_mem_convexHull_dist_le_mul_sqrt_finrank`
+  (`TauCeti/Analysis/InnerProductSpace/Jung.lean`), used in the Examples of Layer 1, and the
+  isodiametric inequality with its equality case,
+  `MeasureTheory.Measure.addHaar_le_addHaar_closedBall_diam_div_two` and
+  `MeasureTheory.Measure.addHaar_eq_addHaar_closedBall_diam_div_two_iff_exists_eq`
+  (`TauCeti/MeasureTheory/Measure/Lebesgue/Isodiametric.lean`), the upper area bound for constant
+  width (Examples of Layer 2).
+- MeanWidthAndCauchyFormulas owns Barbier's theorem (§4.4), used in an Example and not restated.
+- IntegralGeometryOfConvexBodies owns the intrinsic volumes, Steiner's formula and Kubota's
+  formulas of convex bodies; no statement of that theory is used here.
 
 Not treated: the equality case of the Blaschke–Lebesgue theorem (only Reuleaux triangles), the
 area formula `(1/2) ∫₀^{2π} (h² − h′²) dθ` of Hynd, Proposition 2.17 and Remark 2.18, which the
 route of 2.3 replaces by a limit of parallel sets, bodies of constant width in dimension `3` and
-the open minimal-volume problem there, sets of constant width in normed spaces, Jung's theorem,
-Borsuk's problem, and universal covers. Jung's theorem for finite sets is part of
-TopologicalDataAnalysis §6.1, a target within the route of its Vietoris–Rips lemma; the Examples
-of Layer 1 use it and extend it to compact sets by the finite intersection property.
+the open minimal-volume problem there, sets of constant width in normed spaces, Borsuk's problem,
+and universal covers. Jung's theorem for finite sets is Tau Ceti's (above); the Examples of
+Layer 1 extend it to compact sets by the finite intersection property.
 
 **Prior formalization.** Two public Lean collections and one benchmark statement contain
 neighbouring material; none states a theorem of this roadmap.
@@ -682,17 +713,16 @@ neighbouring material; none states a theorem of this roadmap.
   machine-found Lean proof of it (Appendix D.3; the files are listed, not published).
   Bodies of constant width in dimension `3` are not treated here.
 
-For the corollary in the Examples of Layer 1, Jung's theorem for finite sets is part of
-TopologicalDataAnalysis §6.1, and the Examples write out its extension to compact sets; atlas-lean's
-`jung` covers bounded sets, under the licence notice above. The definitions here are those of
-MeanWidthAndCauchyFormulas, not of any of these developments.
+The corollary in the Examples of Layer 1 uses Tau Ceti's Jung theorem for finite sets and writes
+out its extension to compact sets. The support function and the width here are Tau Ceti's, not
+those of any of these developments.
 
 ## Exact supplier contracts
 
 ### From Mathlib
 
-- Inner products and norms: `real_inner_le_norm`, `inner_eq_norm_mul_iff_real` (equality in
-  Cauchy–Schwarz), `norm_add_sq_real`, `norm_sub_sq_real`, `InnerProductSpace.toDual`.
+- Inner products and norms: `real_inner_le_norm`, `norm_add_sq_real`, `norm_sub_sq_real`,
+  `InnerProductSpace.toDual`.
 - Metric: `Metric.dist_le_diam_of_mem` (bounded set), `Metric.diam_le_of_forall_dist_le`
   (nonnegative bound), `Metric.diam_nonneg`, `Metric.isCompact_of_isClosed_isBounded` (proper
   space), `IsCompact.exists_isMinOn`, `Continuous.exists_forall_le` (tends to infinity along
@@ -701,7 +731,7 @@ MeanWidthAndCauchyFormulas, not of any of these developments.
   `Metric.infDist_le_hausdorffDist_of_mem` (finite Hausdorff edistance),
   `Metric.hausdorffDist_le_of_mem_dist` (nonnegative bound), `Metric.hausdorffDist_triangle`
   (finite Hausdorff edistance), `IsCompact.exists_infDist_eq_dist` (nonempty compact set),
-  `Metric.mem_cthickening_of_dist_le`, `isClosed_cthickening`, `Convex.cthickening`.
+  `Metric.mem_cthickening_of_dist_le`, `Metric.isClosed_cthickening`, `Convex.cthickening`.
 - Calculus: `contDiff_one_iff_deriv`, `LipschitzWith.ae_differentiableAt_real`,
   `LipschitzOnWith.absolutelyContinuousOnInterval`,
   `AbsolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul` (both factors absolutely
@@ -712,38 +742,39 @@ MeanWidthAndCauchyFormulas, not of any of these developments.
   `Convex.closure_interior_eq_closure_of_nonempty_interior`, `convexHull_min`, `convexHull_diam`,
   `convex_closedBall`, `convex_iInter`.
 - Order: `zorn_subset_nonempty`.
-- Measure: `Measure.addHaar_smul`, `Measure.addHaar_affineSubspace` (proper affine subspace),
-  `volume_regionBetween_eq_integral` (integrable bounds, measurable base),
+- Measure: `MeasureTheory.Measure.addHaar_smul`, `MeasureTheory.Measure.addHaar_affineSubspace`
+  (proper affine subspace), `volume_regionBetween_eq_integral` (integrable bounds, measurable base),
   `LinearIsometryEquiv.measurePreserving`, `Complex.volume_closedBall`,
   `tendsto_measure_cthickening_of_isCompact` (measure finite on compacts), `ge_of_tendsto`.
 - Trigonometry: `Real.sin_two_mul`, `Real.tan_eq_sin_div_cos`, `Real.pi_lt_d2`.
 
 ### From Tau Ceti
 
-- `TauCeti.volume_le_volume_closedBall_diam_div_two` (bounded set) and
-  `TauCeti.volume_eq_volume_closedBall_diam_div_two_iff_exists_eq` (closed, bounded, nonempty), in
-  `TauCeti/MeasureTheory/Measure/Lebesgue/Isodiametric.lean`; Examples of Layer 2 only.
+- `TauCeti.supportFunction` and `Set.realSupportFunction` (definitions), with
+  `IsCompact.isGreatest_realSupportFunction` (nonempty compact `K`: `h_K(u)` is the greatest value
+  of `⟪x, u⟫` on `K`), in `TauCeti/Analysis/Convex/SupportFunction.lean`.
+- `Set.widthFunction` (definition), with `Set.widthFunction_nonneg` (bounded `K`: `w_K ≥ 0`),
+  `Set.widthFunction_eq_realSupportFunction_sub` (bounded `K`: `w_K = h_{K−K}`), in
+  `TauCeti/Analysis/Convex/Width.lean`, and `IsCompact.isGreatest_widthFunction_sphere` (nontrivial
+  `E`, compact `K`: `diam K` is the greatest width over the unit sphere), in the same file.
+- `TauCeti.exists_mem_convexHull_dist_le_mul_sqrt_finrank` (finite-dimensional `E`, nonempty
+  finite set with pairwise distances at most `δ`), in
+  `TauCeti/Analysis/InnerProductSpace/Jung.lean`; Examples of Layer 1 only.
+- `MeasureTheory.Measure.addHaar_le_addHaar_closedBall_diam_div_two` (bounded set, additive Haar
+  measure) and `MeasureTheory.Measure.addHaar_eq_addHaar_closedBall_diam_div_two_iff_exists_eq`
+  (closed, bounded, nonempty set), in `TauCeti/MeasureTheory/Measure/Lebesgue/Isodiametric.lean`;
+  Examples of Layer 2 only.
 
 ### From TauCetiRoadmap.MeanWidthAndCauchyFormulas
 
-- §1.1 `realSupportFunction` (definition, copied verbatim) and `realSupportFunction_spec`: for
-  nonempty compact `K`, `h_K(u)` is the greatest value of `⟪x, u⟫` on `K`.
-- §1.2 `widthFunction` (definition, copied verbatim) and `widthFunction_spec`: for nontrivial `E`
-  and nonempty compact `K`, `w_K = h_{K−K}`, `w_K ≥ 0`, and `diam K` is the greatest width over
-  the unit sphere.
 - §4.4 `euclideanHausdorffMeasure_frontier_eq_of_constant_width` (Barbier), in an Example only.
-
-### From TauCetiRoadmap.ConvexAnalysisAndDuality
-
-- §2.1 `supportFunction` (definition, copied verbatim through MeanWidthAndCauchyFormulas). No
-  theorem of that roadmap is used.
 
 ## References
 
 - R. Hynd, *The Blaschke–Lebesgue theorem revisited*, arXiv:2303.04359v2 (2024): Lemma 2.4,
   p. 7; Propositions 2.5 and 2.7, p. 8; Example 2.10, p. 9; Proposition 2.14, p. 11;
   Proposition 2.17 and Remark 2.18, pp. 12–13; Example 2.19, p. 13; Proposition 3.1 and its
-  proof, pp. 13–15; Lemmas 3.2–3.3, pp. 17–18; proof of the Blaschke–Lebesgue theorem,
+  proof, pp. 13–16; Lemmas 3.2–3.3, pp. 17–18; proof of the Blaschke–Lebesgue theorem,
   pp. 19–21.
 - E. M. Harrell II, *A direct proof of a theorem of Blaschke and Lebesgue*, arXiv:math/0009137v1
   (2000), Corollary 2, p. 6 (a variational proof).

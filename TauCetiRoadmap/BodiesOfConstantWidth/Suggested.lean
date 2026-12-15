@@ -1,19 +1,23 @@
 import Mathlib
+import TauCeti.Analysis.Convex.Width
 
 /-!
 # Bodies of constant width: target signatures
 
 The roadmap is `README.md`; this file is not the roadmap. It states the roadmap's theorems
-against the pinned Mathlib, with the few definitions they need, every theorem with `sorry` and
-every definition with a real body.
+against the pinned Mathlib and Tau Ceti, with the few definitions they need, every target with
+`sorry` and every definition with a real body.
 
-`E` is a real inner product space. The support function and the width are those of
-MeanWidthAndCauchyFormulas §§1.1–1.2 (copied verbatim below, with the support function of
-ConvexAnalysisAndDuality §2.1 they are built on): `h_K(u)` is the `EReal.toReal` of
+`E` is a real inner product space. The support function and the width are the pinned Tau
+Ceti's `Set.realSupportFunction` (`TauCeti/Analysis/Convex/SupportFunction.lean`) and
+`Set.widthFunction` (`TauCeti/Analysis/Convex/Width.lean`): `h_K(u)` is the `EReal.toReal` of
 `⨆ x ∈ K, ⟪x, u⟫`, so it is `0` for the empty set, and `w_K(u) = h_K(u) + h_K(-u)`. A set has
 constant width `w` when its width is `w` in every unit direction; the statements assume the set
 nonempty and compact (and convex where it matters). Layer 2 works in the complex plane `ℂ` with
 its real inner product and Lebesgue measure `volume`.
+
+Section 1.1 is a consequence of Tau Ceti's width calculus and not a target of the roadmap; it is
+proved below. Every other theorem is stated with `sorry`.
 -/
 
 noncomputable section
@@ -22,41 +26,6 @@ open MeasureTheory Set Metric Module
 open scoped Pointwise RealInnerProductSpace
 
 namespace TauCetiRoadmap.BodiesOfConstantWidth
-
-/-! ## Local copies: ConvexAnalysisAndDuality §2.1 and MeanWidthAndCauchyFormulas §§1.1–1.2
-
-The definitions below are copied verbatim, with their `variable` lines, because a roadmap's Lean
-file does not import another roadmap's module. No statement of those roadmaps is copied; the
-README routes cite MeanWidthAndCauchyFormulas `realSupportFunction_spec` (§1.1) and
-`widthFunction_spec` (§1.2). -/
-
-namespace ConvexAnalysisAndDuality
-
-variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
-
-/-- Conventions (copied verbatim from ConvexAnalysisAndDuality §2.1). The support function
-`σ_C(y) = ⨆ x ∈ C, B x y`, equal to `⊥` for empty `C`. -/
-def supportFunction (B : E →ₗ[ℝ] F →ₗ[ℝ] ℝ) (C : Set E) (y : F) : EReal :=
-  ⨆ x ∈ C, (B x y : EReal)
-
-end ConvexAnalysisAndDuality
-
-section Support
-
-variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-
-/-- Conventions (copied verbatim from MeanWidthAndCauchyFormulas §1.1). The real support function
-`h_K(u) = sup_{x ∈ K} ⟪x, u⟫`, the real value of the support function of
-ConvexAnalysisAndDuality §2.1 for the inner product pairing. -/
-def realSupportFunction (K : Set E) (u : E) : ℝ :=
-  (ConvexAnalysisAndDuality.supportFunction (innerₗ E) K u).toReal
-
-/-- Conventions (copied verbatim from MeanWidthAndCauchyFormulas §1.2). The width of `K` in the
-direction `u`: `w_K(u) = h_K(u) + h_K(-u)`. -/
-def widthFunction (K : Set E) (u : E) : ℝ :=
-  realSupportFunction K u + realSupportFunction K (-u)
-
-end Support
 
 /-! ## Layer 1: bodies of constant width in a Euclidean space -/
 
@@ -72,7 +41,9 @@ def HasConstantWidth (K : Set E) (w : ℝ) : Prop :=
 /-- 1.1. Support points and double normals. For a nonempty compact set of constant width `w`
 and unit vectors `u`, `v`: a support point `x` in the direction `u` (a point of `K` with
 `⟪x, u⟫ = h_K(u)`) and a support point `y` in the direction `-u` satisfy `x - y = w u`, and
-support points `x`, `y` in the directions `u`, `v` satisfy `‖x - y‖ ≤ w ‖u - v‖`. -/
+support points `x`, `y` in the directions `u`, `v` satisfy `‖x - y‖ ≤ w ‖u - v‖`. A consequence
+of Tau Ceti's `IsCompact.isGreatest_widthFunction_sphere` and
+`IsCompact.isGreatest_realSupportFunction`, proved here. -/
 theorem HasConstantWidth.supportPoint_spec {K : Set E} {w : ℝ} (hK : IsCompact K)
     (hne : K.Nonempty) (hw : HasConstantWidth K w) :
     (∀ u ∈ sphere (0 : E) 1, ∀ x ∈ K, ∀ y ∈ K, ⟪x, u⟫ = realSupportFunction K u →
@@ -80,7 +51,42 @@ theorem HasConstantWidth.supportPoint_spec {K : Set E} {w : ℝ} (hK : IsCompact
     (∀ u ∈ sphere (0 : E) 1, ∀ v ∈ sphere (0 : E) 1, ∀ x ∈ K, ∀ y ∈ K,
       ⟪x, u⟫ = realSupportFunction K u → ⟪y, v⟫ = realSupportFunction K v →
       ‖x - y‖ ≤ w * ‖u - v‖) := by
-  sorry
+  have hd {u : E} (hu : u ∈ sphere (0 : E) 1) : diam K = w := by
+    have : Nontrivial E := ⟨⟨u, 0, by rintro rfl; simp at hu⟩⟩
+    obtain ⟨v, hv, h⟩ := hK.isGreatest_widthFunction_sphere.1; rw [← h, hw v hv]
+  have hn {x y : E} (hx : x ∈ K) (hy : y ∈ K) : ‖x - y‖ ≤ diam K :=
+    dist_eq_norm x y ▸ dist_le_diam_of_mem hK.isBounded hx hy
+  have hdn {u : E} (hu : u ∈ sphere (0 : E) 1) {x y : E} (hx : x ∈ K) (hy : y ∈ K)
+      (hxu : ⟪x, u⟫ = realSupportFunction K u) (hyu : ⟪y, -u⟫ = realSupportFunction K (-u)) :
+      x - y = w • u := by
+    have hin : ⟪x - y, u⟫ = w := by
+      rw [inner_sub_left, ← hw u hu, widthFunction_def, ← hxu, ← hyu, inner_neg_right]; ring
+    have h0 : ‖x - y - w • u‖ ^ 2 ≤ 0 := by
+      rw [norm_sub_sq_real, real_inner_smul_right, hin, norm_smul, Real.norm_eq_abs,
+        mem_sphere_zero_iff_norm.1 hu, mul_one, sq_abs]
+      nlinarith [norm_nonneg (x - y), hd hu ▸ hn hx hy]
+    exact sub_eq_zero.1 (norm_eq_zero.1 (by nlinarith [norm_nonneg (x - y - w • u)]))
+  refine ⟨fun u hu x hx y hy => hdn hu hx hy, fun u hu v hv x hx y hy hxu hyv => ?_⟩
+  obtain ⟨x', hx', hx'u⟩ := (hK.isGreatest_realSupportFunction hne (-u)).1
+  obtain ⟨y', hy', hy'v⟩ := (hK.isGreatest_realSupportFunction hne (-v)).1
+  have h1 := hd hu ▸ hn hx hy'
+  have h2 := hd hu ▸ hn hy hx'
+  rw [show y' = y - w • v by rw [← hdn hv hy hy' hyv hy'v]; abel] at h1
+  rw [show x' = x - w • u by rw [← hdn hu hx hx' hxu hx'u]; abel] at h2
+  rw [show x - (y - w • v) = (x - y) + w • v by abel] at h1
+  rw [show y - (x - w • u) = -((x - y) - w • u) by abel, norm_neg] at h2
+  have a1 := pow_le_pow_left₀ (norm_nonneg _) h1 2
+  have a2 := pow_le_pow_left₀ (norm_nonneg _) h2 2
+  rw [norm_add_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs,
+    mem_sphere_zero_iff_norm.1 hv, mul_one, sq_abs] at a1
+  rw [norm_sub_sq_real, real_inner_smul_right, norm_smul, Real.norm_eq_abs,
+    mem_sphere_zero_iff_norm.1 hu, mul_one, sq_abs] at a2
+  have cs := real_inner_le_norm (x - y) (u - v)
+  rw [inner_sub_right] at cs
+  have hw0 : 0 ≤ w := (hw u hu) ▸ widthFunction_nonneg hK.isBounded u
+  rcases (norm_nonneg (x - y)).eq_or_lt with h | h
+  · rw [← h]; positivity
+  · nlinarith [norm_nonneg (u - v)]
 
 variable [FiniteDimensional ℝ E]
 
