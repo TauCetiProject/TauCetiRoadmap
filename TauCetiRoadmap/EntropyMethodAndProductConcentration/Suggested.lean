@@ -7,8 +7,8 @@ public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.KantorovichRubi
 public import TauCeti.InformationTheory.KullbackLeibler.Variational
 public import TauCeti.InformationTheory.KullbackLeibler.Pinsker
 public import TauCeti.InformationTheory.KullbackLeibler.ChainRule
-public import TauCeti.Probability.McDiarmid
-public import TauCeti.Probability.Moments.Bernstein
+public import TauCeti.Probability.McDiarmid.Basic
+public import TauCeti.Probability.Moments.Bernstein.Basic
 
 /-!
 # The entropy method and concentration on product spaces: target signatures

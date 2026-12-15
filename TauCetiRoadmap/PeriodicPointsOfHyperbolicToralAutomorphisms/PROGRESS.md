@@ -1,0 +1,12 @@
+# Progress log: PeriodicPointsOfHyperbolicToralAutomorphisms
+
+An append-only record of what landed on the PeriodicPointsOfHyperbolicToralAutomorphisms roadmap, one section per window of
+merged pull requests, oldest first. Generated; the prose is not security-validated.
+For a current snapshot instead, read `STATUS.md` beside this file.
+
+<!--tauceti-progress:v1 {"from_sha":"f0d29c019383ec5452ed3191a8a2473dadf810b6","prs":["forgejo:https://git.taucetiproject.org/taucetiproject/tauceti@1#13198"],"roadmap":"PeriodicPointsOfHyperbolicToralAutomorphisms","to_sha":"faebe01bee4552a699d4676eca129a782bc73317"}-->
+## PeriodicPointsOfHyperbolicToralAutomorphisms: 2026-12-07 to 2026-12-07 (`f0d29c0` to `faebe01`)
+
+The first headline theorem of this roadmap has landed: [the periodic points of a toral automorphism are exactly its rational points](https://taucetiproject.org/docs/TauCeti/Dynamics/PeriodicPts/ToralEndomorphism.html#TauCeti.mem_periodicPts_toralEndomorphism_iff_isOfFinAddOrder). For an integer matrix `A` with `det A = ±1` and `det(1 − Aⁿ) ≠ 0` for every `n > 0`, a point of the torus is periodic under `f_A` if and only if it has finite order (https://git.taucetiproject.org/taucetiproject/tauceti/pulls/13198). The two halves are proved separately: when `det A = ±1`, [every point of finite order is periodic](https://taucetiproject.org/docs/TauCeti/Dynamics/PeriodicPts/ToralEndomorphism.html#TauCeti.mem_periodicPts_toralEndomorphism_of_isOfFinAddOrder), because `f_A` is injective and so permutes each finite torsion subgroup; and when no `det(1 − Aⁿ)` vanishes, [every periodic point has finite order](https://taucetiproject.org/docs/TauCeti/Dynamics/PeriodicPts/ToralEndomorphism.html#TauCeti.isOfFinAddOrder_of_mem_periodicPts_toralEndomorphism), its order in fact dividing `|det(1 − Aⁿ)|`.
+
+Along the way the fixed-point count was restated for iterates of the toral endomorphism itself: [the `n`-th iterate has `|det(1 − Aⁿ)|` fixed points](https://taucetiproject.org/docs/TauCeti/Dynamics/PeriodicPts/ToralEndomorphism.html#TauCeti.natCard_fixedPoints_iterate_toralEndomorphism) in the `Nat.card` sense, so infinitely many exactly when the determinant vanishes. Supporting lemmas identify iterates of `f_A` with `f_{Aⁿ}` and their fixed sets with kernels. The examples file checks the cat map, whose periodic points are the torsion points of the two-torus and whose square has five fixed points, and the doubling map of the circle, where `1/2` has finite order but is not periodic, showing the determinant hypothesis cannot be dropped.

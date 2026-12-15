@@ -142,11 +142,14 @@ theorem ghpCost_comp_le [PseudoEMetricSpace X] [MeasurableSpace X] [PseudoEMetri
   sorry
 
 /-- 1.4: a correspondence of distortion at most `2 η` gives the metric coupling
-`x, y ↦ inf_{(x', y') ∈ C} d(x, x') + η + d(y', y)`, whose cross distances on `C` are at most `η`. -/
+`x, y ↦ inf_{(x', y') ∈ C} d(x, x') + η + d(y', y)`. Its cross distances on `C` and the
+Hausdorff distance between the two carriers are at most `η`. -/
 theorem isMetricCoupling_of_isCorrespondence {X Y : Type} [MetricSpace X] [MetricSpace Y]
     {C : Set (X × Y)} (hC : TopologicalDataAnalysis.IsCorrespondence C) {η : ℝ≥0∞}
     (hη : TopologicalDataAnalysis.distortion C ≤ 2 * η) :
-    TauCeti.IsMetricCoupling fun x y ↦ ⨅ p ∈ C, edist x p.1 + η + edist p.2 y :=
+    ∃ (hf : TauCeti.IsMetricCoupling
+      (fun (x : X) (y : Y) ↦ ⨅ (p : X × Y) (_ : p ∈ C), edist x p.1 + η + edist p.2 y)),
+      @hausdorffEDist (X ⊕ Y) hf.pseudoEMetricSpace (range Sum.inl) (range Sum.inr) ≤ η :=
   sorry
 
 /-- 1.4: conversely, the pairs at cross distance less than `r` form a correspondence of distortion
@@ -182,8 +185,8 @@ theorem ghpEDist_le_of_isometry [PseudoEMetricSpace X] [MeasurableSpace X] [Pseu
     [MeasurableSpace Y] [PseudoEMetricSpace Z] [MeasurableSpace Z] [OpensMeasurableSpace Z]
     {T : X → Z} {S : Y → Z} (hT : Isometry T) (hS : Isometry S) {μ : Measure X} {ν : Measure Y}
     (hTm : AEMeasurable T μ) (hSm : AEMeasurable S ν) :
-    ghpEDist μ ν ≤ hausdorffEDist (range T) (range S) + levyProkhorovEDist (μ.map T) (ν.map S) :=
-  sorry
+    ghpEDist μ ν ≤ hausdorffEDist (range T) (range S) + levyProkhorovEDist (μ.map T) (ν.map S) := by
+  exact (iInf₂_le _ _).trans (ghpCost_of_isometry_le hT hS hTm hSm)
 
 /-- 2.1: conversely, the distance is approached by compact common ambient spaces in the universe of
 the two carriers. -/
@@ -744,10 +747,22 @@ theorem GHPSpace.lipschitzWith_toGHSpace : LipschitzWith 1 GHPSpace.toGHSpace :=
 theorem RootedGHPSpace.lipschitzWith_forgetRoot : LipschitzWith 1 RootedGHPSpace.forgetRoot :=
   sorry
 
-/-- 6.2: the Gromov–Prokhorov distance is at most the Gromov–Hausdorff–Prokhorov distance. -/
+/-- 6.2: a sanity check that the two distances share their metric couplings. The Gromov–Prokhorov
+cost is the Lévy–Prokhorov term of the Gromov–Hausdorff–Prokhorov cost. -/
 theorem gromovProkhorovEDist_le_ghpEDist [PseudoEMetricSpace X] [MeasurableSpace X]
     [PseudoEMetricSpace Y] [MeasurableSpace Y] (μ : Measure X) (ν : Measure Y) :
     TauCeti.gromovProkhorovEDist μ ν ≤ ghpEDist μ ν :=
+  sorry
+
+/-- 6.2: convergence of whole-carrier classes implies Gromov–Prokhorov convergence. -/
+theorem tendsto_gromovProkhorovEDist_of_tendsto_toGHPSpace {X : ℕ → Type u}
+    [∀ n : ℕ, MetricSpace (X n)] [∀ n : ℕ, CompactSpace (X n)] [∀ n : ℕ, Nonempty (X n)]
+    [∀ n : ℕ, MeasurableSpace (X n)] [∀ n : ℕ, BorelSpace (X n)]
+    {Y : Type v} [MetricSpace Y] [CompactSpace Y] [Nonempty Y] [MeasurableSpace Y] [BorelSpace Y]
+    (μ : ∀ n : ℕ, ProbabilityMeasure (X n)) (ν : ProbabilityMeasure Y)
+    (h : Tendsto (fun n : ℕ ↦ toGHPSpace (X n) (μ n)) atTop (𝓝 (toGHPSpace Y ν))) :
+    Tendsto (fun n : ℕ ↦ TauCeti.gromovProkhorovEDist (μ n : Measure (X n)) (ν : Measure Y))
+      atTop (𝓝 (0 : ℝ≥0∞)) :=
   sorry
 
 /-- 6.3: the common-ambient condition of OptimalTransport §15.6, written out for compact
@@ -850,20 +865,21 @@ theorem continuous_toRootedGHPSpace [MetricSpace X] [CompactSpace X] [Nonempty X
 
 /-- 7.2: a family of laws of random classes is tight exactly when the laws of the underlying
 compact metric spaces are tight. -/
-theorem GHPSpace.isTightMeasureSet_iff (S : Set (Measure GHPSpace)) :
-    letI : MeasurableSpace GromovHausdorff.GHSpace := borel _
+theorem GHPSpace.isTightMeasureSet_iff {m : MeasurableSpace GromovHausdorff.GHSpace}
+    [@BorelSpace GromovHausdorff.GHSpace _ m] (S : Set (Measure GHPSpace)) :
     IsTightMeasureSet S ↔
-      IsTightMeasureSet ((fun P : Measure GHPSpace ↦ P.map GHPSpace.toGHSpace) '' S) :=
+      IsTightMeasureSet ((fun P : Measure GHPSpace ↦ @Measure.map _ _ _ m GHPSpace.toGHSpace P)
+        '' S) :=
   sorry
 
 /-- 7.2: tightness of a family of measures on rooted classes is equivalent to tightness of the
 pushed measures after forgetting both root and measure. -/
-theorem RootedGHPSpace.isTightMeasureSet_iff (S : Set (Measure RootedGHPSpace)) :
-    letI : MeasurableSpace GromovHausdorff.GHSpace := borel _
+theorem RootedGHPSpace.isTightMeasureSet_iff {m : MeasurableSpace GromovHausdorff.GHSpace}
+    [@BorelSpace GromovHausdorff.GHSpace _ m] (S : Set (Measure RootedGHPSpace)) :
     IsTightMeasureSet S ↔
       IsTightMeasureSet
-        ((fun P : Measure RootedGHPSpace ↦ P.map (GHPSpace.toGHSpace ∘ RootedGHPSpace.forgetRoot))
-          '' S) :=
+        ((fun P : Measure RootedGHPSpace ↦
+          @Measure.map _ _ _ m (GHPSpace.toGHSpace ∘ RootedGHPSpace.forgetRoot) P) '' S) :=
   sorry
 
 /-- 7.3: the matrix of distances between `k` points. -/
