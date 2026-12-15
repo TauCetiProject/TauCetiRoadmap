@@ -267,7 +267,7 @@ Define a pure inner twist of G as a triple `(G', ψ, z)` with ψ an inner twist 
 `z ∈ Z¹(Γ, G(F^sep))` such that `ψ⁻¹ ∘ σ(ψ) = Ad(z(σ))` for all σ; an isomorphism
 `(G'₁, ψ₁, z₁) → (G'₂, ψ₂, z₂)` is a pair `(f, g)` with `g ∈ G(F^sep)`, `z₂(σ) = g z₁(σ) σ(g)⁻¹`
 and `f ∘ ψ₁ = ψ₂ ∘ Ad(g)`, f an F-isomorphism (Kaletha, *Rigid inner forms*, §1, p. 2, and §5.1,
-p. 28; Gan–Gross–Prasad, §9, p. 30).
+pp. 28–29; Gan–Gross–Prasad, §9, p. 30).
 
 - Isomorphism classes of pure inner twists are in bijection with `H¹(F, G)`.
 - Every automorphism of a pure inner twist is conjugation by an element of `G'(F)`
@@ -349,7 +349,7 @@ and global fields*, §§2.3–2.7, pp. 8–9, §10.2, p. 46, and Definition 10.2
 - `H¹(F, G)` embeds in `B(F, G)` as the kernel of the Newton map; for a torus T,
   `B(F, T) ≅ X_*(T)_Γ` (Kottwitz, §1.3.3, p. 3, and (1.3), p. 2).
 - For a central torus `Z ⊂ G'` with quotient G, `B(F, G') → B(F, G)` is surjective and maps basic
-  classes onto basic classes (Kottwitz, Proposition 10.4, pp. 50–51).
+  classes onto basic classes (Kottwitz, Proposition 10.4, p. 50).
 - For connected reductive G there is a natural map `κ_G : B(F, G)_basic → π₁(G)_Γ`
   (Kottwitz, §11.5, p. 53); for `F = ℂ`, `B(ℂ, G)_basic = X_*(C(G))` with `C(G)` the maximal central
   torus (Kottwitz, §13.4, p. 66).
@@ -402,8 +402,9 @@ pp. 10–11, and §3.2, p. 12).
   (Tate's theorem); local duality computes `H²(Γ, u_{E/F,n}) ≅ ℤ/(n, [E:F])`; for `H¹`, Shapiro's
   lemma identifies `H¹(Γ, Res_{E/F}μ_n)` with `Eˣ/Eˣⁿ`, and norm groups of large extensions lie in
   `n`-th powers by local existence.
-- `Hom(u_{E/F,n}, Z)^Γ ≅ Hom(μ_n, Z)^{N_{E/F}}` for finite multiplicative Z split over E, so that
-  `Gal(E/F)` acts on `Hom(μ_n, Z)` and its norm is defined (Kaletha, (3.3), p. 10).
+- `Hom(u_{E/F,n}, Z)^Γ ≅ Hom(μ_n, Z)^{N_{E/F}}` for finite multiplicative Z split over E, where
+  `Gal(E/F)` acts on `Hom(μ_n, Z)` and the superscript denotes the kernel of the norm `N_{E/F}` on
+  `Hom(μ_n, Z)` (Kaletha, (3.3), p. 10).
 
 *Needs:* ArithmeticGaloisDuality §R02.1.2 (Tate's inverse-limit theorem), §R02.1.5 (continuous
 extensions classified by `H²`, automorphisms by `Z¹`), §R02.4.2 (local terms, archimedean included);
@@ -778,8 +779,8 @@ fixed points of `Ad ∘ φ` on the simply connected cover `Ĝ_sc` of `Ĝ_der`, w
 `Z(Ĝ)^Γ`, for extended pure inner twists;
 (d) for a finite central `Z ⊂ G`, `S⁺_φ`, the preimage of `S_φ` in the dual `Ĝ̄` of `G/Z`, and
 `π₀(S⁺_φ)` with the map from `π₀(Z(Ĝ̄)⁺)`, for rigid inner twists realized by Z
-(Kaletha, *Rigid inner forms*, (1.1), p. 1, p. 2, and §5.4, p. 41; Kaletha, *Rigid inner forms vs
-isocrystals*, §4, p. 13).
+(Kaletha, *Rigid inner forms*, (1.1), p. 1, p. 2, (1.2), p. 3, and §5.4, p. 41; Kaletha, *Rigid
+inner forms vs isocrystals*, §4, p. 13).
 
 - `π₀(S_φ / Z(Ĝ)^Γ)` is the quotient of `π₀(S_φ)` by the image of `π₀(Z(Ĝ)^Γ)`, which need not
   inject.
@@ -1070,15 +1071,12 @@ restriction to `𝔸_Fˣ` is `ω_{E/F}^{(1−κ)/2}` (Mok, (2.1.6), p. 8, and (2
 differs from that of Ĝ has even multiplicity, and,
 for `Sp_{2n}` and `SO_{2n}`, `∏ ω_{μ_i}^{ℓ_i b_i}` equals 1, resp. η. The parity of `μ ⊠ ν_b` is
 the type of μ (symplectic or orthogonal, ModularityAndLanglandsExtensions §3.4; for unitary groups
-the sign of AutomorphicLFunctionsAndLocalFactors §AL.4.1.3: exactly one of the two partial Asai
-L-functions `L^S(s, μ, As^±)` of a unitary conjugate self-dual cuspidal μ has a pole at `s = 1`, and
-μ is conjugate orthogonal when it is `As⁺`, conjugate symplectic when it is `As⁻`) multiplied by
+the sign of μ stated below: conjugate orthogonal or conjugate symplectic) multiplied by
 `(−1)^{b−1}`, a type being read as a sign (orthogonal and conjugate orthogonal `+1`, symplectic and
 conjugate symplectic `−1`); the parity of Ĝ is symplectic for `Sp_{2n}(ℂ)`, orthogonal for
 `SO_N(ℂ)`, and `(−1)^{N−1}κ` for unitary groups. The discrete parameters `Ψ₂(G)` are the elliptic ones in `Ψ(G)`
-(Mok, Definitions 2.4.3 and 2.4.5, pp. 23–24; for the sign, Mok, §2.5, (2.5.9) and the paragraph
-before Theorem 2.5.4, pp. 35–36, and Theorem 2.5.4(a), p. 36; Arthur, outline §2, p. 7, and §4,
-p. 10; Arthur, *The endoscopic classification*, §1.4 of the monograph).
+(Mok, Definitions 2.4.3 and 2.4.5, pp. 23–24, and, for `Ψ₂`, Definition 2.4.7, p. 25; Arthur,
+outline §2, p. 7, and §4, p. 10; Arthur, *The endoscopic classification*, §1.4 of the monograph).
 
 - Equivalently, the representation of Mok's group `L_ψ × SL₂(ℂ)`, built from the types instead of
   Mok's Theorem 2.4.2, preserves a nondegenerate form of the type of Ĝ (with the determinant
@@ -1086,8 +1084,52 @@ p. 10; Arthur, *The endoscopic classification*, §1.4 of the monograph).
   irreducible self-dual constituents of the opposite sign have even multiplicity
   (Gan–Gross–Prasad, §§3–4, pp. 7–14).
 
+The sign of a conjugate self-dual cuspidal representation. Let μ be a unitary cuspidal automorphic
+representation of `GL_m(𝔸_E)`, S a finite set of places of F containing the archimedean places and
+those at which `E/F` or μ ramifies, and `L^S(s, μ, As^±)` the partial Asai L-functions of
+AutomorphicLFunctionsAndLocalFactors §AL.4.1.3, whose notation (the Satake parameters `α_i` at an
+inert place, the Satake matrices `A_w`, `A_w̄` at a split one) is used below. Prove: (i) both `L^S(s, μ, As^±)` continue
+meromorphically to ℂ and have no zero on the line `Re(s) = 1`; (ii) if `μ^c ≅ μ^∨`, exactly one of
+them has a pole at `s = 1`, the pole is simple, and which of the two has it does not depend on S.
+Call such a μ **conjugate orthogonal** when `L^S(s, μ, As⁺)` has the pole and **conjugate
+symplectic** when `L^S(s, μ, As⁻)` has it (Flicker, *Twisted tensors and Euler products*, the
+paragraph after the Theorem on p. 297, for (i) for `As⁺`; Mok, §2.5, (2.5.9) and the paragraph
+before Theorem 2.5.4, pp. 35–36, for (ii), and Theorem 2.5.4(a), p. 36, for the names).
+
+- Route for (i). The quasi-split unitary group in `2m` variables attached to `E/F` has a Siegel
+  parabolic subgroup with Levi subgroup `Res_{E/F} GL_m` and abelian unipotent radical, on whose
+  dual Lie algebra the L-group of the Levi acts by one of the two Asai representations (by `As⁺`
+  for the L-action written down by Flicker). Langlands' method applies to the Eisenstein series
+  induced from μ: its constant term along the Siegel parabolic is given by the intertwining
+  operator, which continues meromorphically and, on vectors spherical outside S and in a suitable
+  normalization of the induction parameter s, is `L^S(s, μ, As)/L^S(s + 1, μ, As)` times finitely
+  many local operators, `As` being that Asai representation; as the Asai Euler product converges
+  absolutely on `Re(s) > 2` (AutomorphicLFunctionsAndLocalFactors §AL.4.1.2, all its Frobenius
+  eigenvalues having absolute value less than `q_v` by §AL.3.3.8), this continues it to ℂ strip by
+  strip. Shahidi's theorem for the same Eisenstein series gives the absence of zeros on
+  `Re(s) = 1`; the paragraph of Flicker cited above derives both the continuation and this
+  nonvanishing in this way. For the other sign apply this to `μ ⊗ (χ ∘ det)`, χ a unitary character of
+  `𝔸_Eˣ/Eˣ` with `χ|_{𝔸_Fˣ} = ω_{E/F}`: at a place `v ∉ S` where χ is unramified, `χ_w(ϖ_v) = ω_{E/F}(ϖ_v) = −1`
+  at an inert place negates the `α_i` and keeps the `α_i α_j`, and
+  `χ_w(ϖ_v) χ_w̄(ϖ_v) = ω_{E/F}(ϖ_v) = 1` at a split place keeps `A_w ⊗ A_w̄`, so
+  `L_v(s, μ ⊗ (χ ∘ det), As^±) = L_v(s, μ, As^∓)`; the finitely many other places outside S
+  contribute unramified Asai factors of μ, which are holomorphic and nonzero on `Re(s) ≥ 1` by
+  the same bound.
+- Route for (ii). The factorization of §AL.4.1.3 holds on `Re(s) > 2`, where the three Euler
+  products converge absolutely (§AL.4.1.2 with the bound of §AL.3.3.8), hence as meromorphic
+  functions. When `μ^c ≅ μ^∨` its left side is `L^S(s, μ × μ^∨)`, which has a simple pole at
+  `s = 1` (AutomorphicLFunctionsAndLocalFactors §§AL.3.6.1 and AL.3.6.3). By (i) neither factor vanishes at `s = 1`, so their orders there are at
+  most 0 and add up to −1: one is −1 and the other 0. An unramified Asai factor at `v ∉ S` is
+  finite and nonzero at `s = 1`, since `|α_i| < q_w^{1/2} = q_v` at an inert place and the products
+  of eigenvalues of `A_w` and `A_w̄` have absolute value less than `q_v` at a split one (§AL.3.3.8),
+  so enlarging S changes neither order.
+
 *Needs:* §7.1; ModularityAndLanglandsExtensions §3.4; AutomorphicLFunctionsAndLocalFactors
-§AL.4.1.3 (signed Asai L-functions and the sign of a conjugate self-dual cuspidal representation).
+§AL.4.1.3 (Asai factors and the factorization of `L^S(s, μ × μ^c)`), §AL.4.1.2 (partial Euler
+products), §AL.3.3.8 (the Jacquet–Shalika bound) and §§AL.3.6.1, AL.3.6.3 (the simple pole of
+`L^S(s, μ × μ^∨)` at `s = 1`); AutomorphicSpectralTheory §§1.2–1.15a (Eisenstein series, constant
+terms, intertwining operators and their continuation), §2.4 (meromorphic continuation of the
+intertwining operators) and §2.5 (their factorization over the places).
 
 **Checks.**
 
@@ -1160,7 +1202,8 @@ The `SO_{2n+1}` parity examples and the non-discrete `μ ⊞ μ^∨ ⊞ 1` for `
 ### Dependencies
 
 Layer 6; AutomorphicFormsOnReductiveGroups §§2.5, 3.2, 4.2; AutomorphicLFunctionsAndLocalFactors
-§§AL.R.4, AL.3.7.2 and AL.4.1.3; ModularityAndLanglandsExtensions §3.4;
+§§AL.R.4, AL.3.3.8, AL.3.6.1, AL.3.6.3, AL.3.7.2, AL.4.1.2 and AL.4.1.3; AutomorphicSpectralTheory
+§§1.2–1.15a, 2.4 and 2.5; ModularityAndLanglandsExtensions §3.4;
 EndoscopicTransferAndUnitaryTraceComparison §§11.0d–11.0e, 11.0g–11.0h;
 SmoothRepresentationsOfLocalGroups SR.5.2.
 
@@ -1181,7 +1224,8 @@ their Weil–Deligne form and coefficient-general Weil and Galois parameters (La
 the four component groups and temperedness (Layer 4); Whittaker data as conjugacy classes over
 every local field, with genericity over archimedean fields, assignments, L-packets and
 enhancements (Layer 5); local Arthur parameters (Layer 6); and formal
-global Arthur parameters of quasi-split classical groups with their localizations (Layer 7).
+global Arthur parameters of quasi-split classical groups with their localizations, and the sign of
+a conjugate self-dual cuspidal representation (Layer 7).
 
 It leaves to named roadmaps:
 
@@ -1207,8 +1251,9 @@ It leaves to named roadmaps:
   3.17, 5.3, LocalLanglandsCorrespondenceForG2;
 - the `GLₙ` correspondences: SmoothRepresentationsOfLocalGroups SR.5.2 (`rec`) and
   AutomorphicFormsOnReductiveGroups §2.5 (`recGL`);
-- the type of a self-dual cuspidal representation: ModularityAndLanglandsExtensions §3.4, and the
-  sign of a conjugate self-dual one: AutomorphicLFunctionsAndLocalFactors §AL.4.1.3.
+- the type of a self-dual cuspidal representation: ModularityAndLanglandsExtensions §3.4; the Asai
+  factors and the factorization of `L^S(s, μ × μ^c)`: AutomorphicLFunctionsAndLocalFactors
+  §AL.4.1.3; Eisenstein series and intertwining operators: AutomorphicSpectralTheory.
 
 Narrower forms, recorded as agreement Checks: ExceptionalThetaCorrespondencesForG2 §§0.7–0.8 (split
 groups, p-adic fields of characteristic 0; §§3.1, 3.2, 4.1, 4.2, 5.3);
@@ -1292,22 +1337,21 @@ fields of characteristic 0), §1.9 (abelianization, and surjectivity from a fund
 
 ### From TauCetiRoadmap.AutomorphicLFunctionsAndLocalFactors
 
-§AL.R.4 (isobaric sums) and §AL.3.7.2 (strong multiplicity one for isobaric sums), in §7.1, and
-§AL.4.1.3 (*signs of conjugate self-dual cuspidal representations*), in §7.2: for a quadratic
-extension `E/F` of number fields and a unitary cuspidal representation μ of `GL_m(𝔸_E)` with
-`μ^c ≅ μ^∨`, the partial Asai L-functions `L^S(s, μ, As^±)`, defined by their unramified factors,
-satisfy `L^S(s, μ × μ^c) = L^S(s, μ, As⁺) L^S(s, μ, As⁻)`, continue meromorphically and do not
-vanish on `Re(s) = 1`, and exactly one of them has a pole at `s = 1`; which one does not depend on
-S. The continuation of the Asai functions and their nonvanishing on `Re(s) = 1` are taken from the
-Langlands–Shahidi theory of the Siegel parabolic subgroup of the quasi-split unitary group in `2m`
-variables, whose Levi subgroup is `Res_{E/F} GL_m` and whose L-group acts on the Lie algebra of
-the dual unipotent radical by an Asai representation (Flicker, *Twisted tensors and Euler
-products*, the paragraph after the Theorem on p. 297; Mok, §2.5, pp. 35–36), the other sign
-following by a twist by a character χ of `𝔸_Eˣ/Eˣ` with `χ|_{𝔸_Fˣ} = ω_{E/F}`; the rest of its
-proof uses §§AL.4.1.1, AL.4.1.2 (unramified factors of a representation of the L-group, here the
-Asai representations, and partial Euler products), §§AL.3.6.1 and AL.3.6.3 (the simple pole of
-the partial `L^S(s, μ × μ^∨)` at `s = 1`) and §AL.3.3.8 (the Jacquet–Shalika bound, for the
-independence of S).
+§AL.R.4 (isobaric sums) and §AL.3.7.2 (strong multiplicity one for isobaric sums), in §7.1;
+§AL.4.1.3 (*Asai factors over a quadratic extension*), in §7.2: for a quadratic extension `E/F` of
+number fields and a unitary cuspidal representation μ of `GL_m(𝔸_E)`, the unramified Asai factors
+`L_v(s, μ, As^±)` and the factorization `L^S(s, μ × μ^c) = L^S(s, μ, As⁺) L^S(s, μ, As⁻)` of Euler
+products, place by place; §AL.4.1.2 (absolute convergence of partial Euler products under a
+uniform bound on the Frobenius eigenvalues), §AL.3.3.8 (the Jacquet–Shalika bound) and §§AL.3.6.1,
+AL.3.6.3 (the simple pole of `L^S(s, μ × μ^∨)` at `s = 1`), in §7.2.
+
+### From TauCetiRoadmap.AutomorphicSpectralTheory
+
+§§1.2–1.15a (Eisenstein series of a connected reductive group over a number field, their constant
+terms, the intertwining operators and their meromorphic continuation), §2.4 (continuation of the
+intertwining operators) and §2.5 (factorization of the global intertwining operator into local
+ones, with an Euler-product scalar on vectors spherical outside S), applied in §7.2 to the Siegel
+parabolic subgroup of the quasi-split unitary group in `2m` variables.
 
 ### From TauCetiRoadmap.BunGAndNewtonStrata
 
@@ -1365,8 +1409,9 @@ Layer 2 (Jacobson–Morozov and conjugacy of `sl₂`-triples), in §3.2.
 ## References
 
 - T. Kaletha, *Rigid inner forms of real and p-adic groups*, Ann. of Math. 184 (2016); arXiv
-  1304.3292v5.
-- T. Kaletha, *Rigid inner forms vs isocrystals*, J. Eur. Math. Soc. (2018); arXiv 1502.00650v2.
+  1304.3292v5; the page numbers cited are those of the arXiv version.
+- T. Kaletha, *Rigid inner forms vs isocrystals*, J. Eur. Math. Soc. (2018); arXiv 1502.00650v2;
+  the page numbers cited are those of the arXiv version.
 - R. E. Kottwitz, *B(G) for all local and global fields*, arXiv 1401.5728v1.
 - T. J. Haines, *The stable Bernstein center and test functions for Shimura varieties*, arXiv
   1304.6293v3.
@@ -1374,9 +1419,10 @@ Layer 2 (Jacobson–Morozov and conjugacy of `sl₂`-triples), in §3.2.
   154 (2010); the page numbers cited are those of the authors' preprint of 1 March 2010 on the
   first author's page.
 - W. T. Gan, B. H. Gross, D. Prasad, *Symplectic local root numbers, central critical L-values, and
-  restriction problems*, Astérisque 346 (2012); arXiv 0909.2999v1.
+  restriction problems*, Astérisque 346 (2012); arXiv 0909.2999v1; the page numbers cited are those
+  of the arXiv version.
 - C. P. Mok, *Endoscopic classification of representations of quasi-split unitary groups*, Mem.
-  AMS 235 (2015); arXiv 1206.0882v5.
+  AMS 235 (2015); arXiv 1206.0882v5; the page numbers cited are those of the arXiv version.
 - Y. Z. Flicker, *Twisted tensors and Euler products*, Bull. Soc. Math. France 116 (1988),
   295–313.
 - J. Arthur, *Unipotent automorphic representations: conjectures*, Astérisque 171–172 (1989).
@@ -1386,7 +1432,7 @@ Layer 2 (Jacobson–Morozov and conjugacy of `sl₂`-triples), in §3.2.
 - A. Borel, *Automorphic L-functions*, Proc. Sympos. Pure Math. 33, Part 2 (1979), cited by section.
 - L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, arXiv 2102.13459v4.
 - D. Hansen, T. Kaletha, J. Weinstein, *On the Kottwitz conjecture for local shtuka spaces*, Forum
-  Math. Pi (2022); arXiv 1709.06651v4.
+  Math. Pi (2022); arXiv 1709.06651v4; the page numbers cited are those of the arXiv version.
 - P. Dillery, *Rigid inner forms over local function fields*, Adv. Math. 430 (2023); arXiv
   2008.04472v4.
 - J. Lust, S. Stevens, *On depth zero L-packets for classical groups*, Proc. London Math. Soc. 121
