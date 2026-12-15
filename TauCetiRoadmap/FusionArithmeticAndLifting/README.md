@@ -89,9 +89,9 @@ Source: EGNO Theorem 9.15.9. The additional comparisons and APIs stated here are
 
 Prove that every Hopf algebra of prime vector-space dimension over algebraically closed characteristic-zero k is isomorphic to k[C_p]. Establish semisimplicity first, using the distinguished-character/S⁴ and antipode-trace argument; the fusion-category classification alone does not prove this first step. Prove the sub-Hopf freeness and group-like-order divisibility inputs from the regular projective-module comparison. For a semisimple quasi-Hopf algebra of dimension p construct its twist equivalence with the cyclic group algebra carrying the corresponding associator. Classify semisimple Hopf algebras of dimension p² as group algebras of C_(p²) or C_p×C_p, including the fibre-functor and pointed-category comparisons.
 
-*Needs:* §2.1; DistinguishedObjectsAndQuasiHopfIntegrals §§2.1–2.3, 3.2, 4.2; FiniteTensorAndExactModuleCategories §0.5; ConcreteFusionCategories §§0.1–0.2, 3.3; QuasiHopfAlgebrasAndTwists §§1.2, 2.1.
-
 Source: [EGNO] Corollaries 9.14.6–9.14.7 and 9.14.10; Zhu, Hopf algebras of prime dimension (1994).
+
+*Needs:* §2.1; DistinguishedObjectsAndQuasiHopfIntegrals §§2.1–2.3, 3.2, 4.2; FiniteTensorAndExactModuleCategories §0.5; ConcreteFusionCategories §§0.1–0.2, 3.3; QuasiHopfAlgebrasAndTwists §§1.2, 2.1.
 
 ### 2.5 Rank-two categorifications
 

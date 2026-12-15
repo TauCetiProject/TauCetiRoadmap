@@ -10,6 +10,7 @@ TensorGroupActionsAndEquivariantization supplies local modules and de-equivarian
 - An étale algebra is commutative and separable. Connected means Hom(𝟙,A)≅k. Separability includes an A-bimodule section of multiplication and is not replaced by semisimplicity of the underlying object.
 - Right A-modules and their local subcategory use the actual relative tensor product. The braiding on all modules is not assumed.
 - C^rev has the same tensor category and inverse reversed braiding. Witt equivalence uses braided equivalences and actual Drinfeld centres, not equality of S/T matrices.
+- In a nondegenerate C a Lagrangian algebra is a connected étale algebra A with FPdim(A)²=FPdim(C), equivalently C_A^loc≃Vec_k once §1.1 is proved.
 - Completely anisotropic means there is no nontrivial connected étale algebra. Weak anisotropy of cores is specified with the acting symmetry group; it is a different condition.
 - Gauss-sum assertions carry their spherical/ribbon and positivity hypotheses explicitly.
 
@@ -101,9 +102,11 @@ Source: EGNO §8.27.3; DGNO cores. The cited papers supply the detailed targets.
 
 ### 4.2 Independence and anisotropy
 
-Prove that choices of maximal E yield braided equivalent cores with conjugate identified symmetry images Γ. Construct the comparison through intersections and the relevant de-equivariantization functors. Prove that the core has no nontrivial Γ-stable Tannakian subcategory and deduce the weak-anisotropy statement invariant under all braided autoequivalences. Give its dimension and transparent-centre comparisons with their degeneracy hypotheses. Do not replace this condition by complete anisotropy.
+Prove that choices of maximal E yield braided equivalent cores with conjugate identified symmetry images Γ. Construct the comparison through intersections and the relevant de-equivariantization functors. Prove that the core has no nontrivial Γ-stable Tannakian subcategory and deduce the weak-anisotropy statement invariant under all braided autoequivalences. Prove
+FPdim(Core_E(C))=FPdim(E′)/|G|=FPdim(C)FPdim(E∩C′)/|G|².
+Prove that the core is nondegenerate iff the Müger centre C′ is Tannakian, and in particular that a nondegenerate C has nondegenerate core. Keep this condition distinct from complete anisotropy.
 
-Source: EGNO §8.27.3; DGNO independence of cores. The cited papers supply the detailed targets.
+Source: EGNO §8.27.3; DGNO Theorem 5.9, Proposition 5.14, Corollary 5.15 and §5.5.2. The cited papers supply the detailed targets.
 
 *Needs:* §4.1; §§0.2, 1.1; TensorGroupActionsAndEquivariantization §§2.1–2.2, 3.2.
 
@@ -126,5 +129,5 @@ Use metric pointed categories, Ising constructions and positive spherical Gauss 
 ## References
 
 - Etingof, Gelaki, Nikshych and Ostrik, Tensor Categories, AMS, 2015, §8.27.1 and §8.27.3, with §§8.8 and 8.23 as construction inputs.
-- Davydov, Müger, Nikshych and Ostrik, The Witt group of non-degenerate braided fusion categories, Journal für die reine und angewandte Mathematik 677 (2013).
-- Drinfeld, Gelaki, Nikshych and Ostrik, On braided fusion categories I, Selecta Mathematica 16 (2010).
+- Davydov, Müger, Nikshych and Ostrik, [The Witt group of non-degenerate braided fusion categories](https://arxiv.org/html/1009.2117), Journal für die reine und angewandte Mathematik 677 (2013), especially §§3–5 and Theorem 5.13.
+- Drinfeld, Gelaki, Nikshych and Ostrik, [On braided fusion categories I](https://arxiv.org/html/0906.0620), Selecta Mathematica 16 (2010), §5 for cores and their symmetry images.
