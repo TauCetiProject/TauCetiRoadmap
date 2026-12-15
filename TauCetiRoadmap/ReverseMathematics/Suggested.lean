@@ -20,6 +20,11 @@ roadmap. Every definition below has a real body, and `sorry` marks target theore
 `wkl_isTotal`, `kl_isTotal`, `rt_isTotal`, `srt2_isTotal`, and `coh_isTotal` included as totality
 sanity checks on the benchmark problem definitions).
 
+Why `TauCetiRoadmap.SecondOrderArithmetic.Suggested` is imported: `SecondOrderArithmetic` owns
+`SecondOrder.Model`, `CodedSet`, `CodedReal`, `RCA0`/`WKL0`/`ACA0`, `IsTuringIdeal`, and the coded
+tree/sequence carriers on which Layers 1–4 and `≤_ω` are built; Tau Ceti does not implement them
+at the pin.
+
 Several README headlines are omitted from this file where intermediate carriers or predicates are
 not declared here:
 - the full `WKL₀` and `ACA₀` Big Three `List.TFAE` bundles (§4.1: lacking coded first-order syntax
